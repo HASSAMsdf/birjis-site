@@ -1,0 +1,29 @@
+[
+ {
+  "key": "ex.rod_length",
+  "value": 9,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "needs_review",
+  "note": "مثال الكتاب: طول قضيب الفولاذ"
+ },
+ {
+  "key": "ex.rod_rise",
+  "value": 34,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "needs_review",
+  "note": "مثال الكتاب: ارتفاع الحرارة من 21 إلى 55"
+ },
+ {
+  "key": "ex.rod_growth",
+  "value": 0.04,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "needs_review",
+  "note": "مثال الكتاب: أربعة أجزاء من مئة من الإنش"
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "boyles_law",
+  "en": "Boyle's law",
+  "ar": "قانون بويل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "charles_law",
+  "en": "Charles's law",
+  "ar": "قانون شارل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "general_gas_law",
+  "en": "General gas law",
+  "ar": "القانون العام للغازات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

@@ -1,0 +1,309 @@
+{
+ "id": "E116",
+ "track": "engineer",
+ "section": 1,
+ "module": "E13",
+ "order": 116,
+ "title_ar": "قراءة الميكرومتر الخارجي",
+ "title_en": "Reading an outside micrometer",
+ "ata": [
+  "20",
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يسمّي الأجزاء الثابتة والمتحركة في الميكرومتر الخارجي.",
+  "أن يشرح لماذا تساوي لفة الكشتبان قسماً صغيراً واحداً على الجلبة.",
+  "أن يقرأ الميكرومتر بجمع ثلاثة أعداد.",
+  "أن يقيس قطعة بلا أن يتلف القطعة ولا إطار الأداة.",
+  "أن يعرف أين يُستعمل الميكرومتر في محرك 172S."
+ ],
+ "objectives_en": [
+  "Name the fixed and the moving parts of an outside micrometer.",
+  "Explain why one turn of the thimble equals one small division on the barrel.",
+  "Read a micrometer by adding three figures.",
+  "Measure a part without harming the part or the frame of the tool.",
+  "Know where the micrometer is used on the 172S engine."
+ ],
+ "summary_ar": "الميكرومتر الخارجي لولب دقيق يحوّل لفة واحدة إلى خطوة صغيرة معروفة. تعلّم أجزاءه، واقرأه بجمع ثلاثة أعداد، واحمه من الأخطاء التي تفسد صفره.",
+ "summary_en": "An outside micrometer is a fine screw that turns one revolution into a small known step. Learn its parts, read it by adding three figures, and protect it from what spoils its zero.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حين لا تكفي المسطرة ولا القدمة",
+   "heading_en": "When neither rule nor caliper is enough",
+   "text": "محامل عمود المرفق في محرك 172S تدور على طبقة رقيقة من الزيت. إذا تآكل العمود قليلاً اتسع الفراغ وهبط ضغط الزيت. لا ترى عينك هذا التآكل، ولا تراه المسطرة، لأن أصغر ما تقرؤه المسطرة جزء من أربعة وستين من الإنش أو جزء من مئة.\n\nلذلك يُقاس العمود بالميكرومتر الخارجي (Outside micrometer)، وهو يقرأ جزءاً من ألف من الإنش. ثم تُقارن القراءة بجدول الحدود في دليل الصانع. وقبل المقارنة حوّل أي كسر إلى عدد عشري (الدرس E111).",
+   "text_en": "The crankshaft bearings of the 172S engine run on a thin film of oil. If the shaft wears a little, the gap grows and the oil pressure falls. Your eye does not see that wear, and neither does the rule, because the smallest thing a rule reads is one sixty-fourth of an inch or one hundredth.\n\nSo the shaft is measured with an outside micrometer, which reads one thousandth of an inch. The reading is then compared with the table of limits in the maker's manual. Before you compare, change any fraction to a decimal (lesson E111)."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أجزاء ثابتة واثنان يتحركان",
+   "heading_en": "Three fixed parts and two that move",
+   "text": "الثابت: الإطار (Frame) على شكل حدوة، والسندان (Anvil) وهو الوجه الذي تستند إليه القطعة، والجلبة (Barrel) وعليها خط أفقي وتدريج.\n\nوالمتحرك: عمود القياس (Spindle) الذي يقترب من السندان، والكشتبان (Thimble) الذي تديره بأصابعك وعلى حافته تدريج دائري. وفي طرف كثير من الميكرومترات سقاطة (Ratchet stop) تنزلق حين يكتمل التلامس، فلا تضغط أكثر من اللازم.",
+   "text_en": "Fixed: the frame, shaped like a horseshoe; the anvil, which is the face the part rests against; and the barrel, which carries a horizontal line and a scale.\n\nMoving: the spindle, which comes towards the anvil, and the thimble, which you turn with your fingers and which has a round scale on its edge. At the end of many micrometers there is a ratchet stop that slips once contact is made, so that you do not press more than needed."
+  },
+  {
+   "type": "text",
+   "heading": "السر في اللولب",
+   "heading_en": "The secret is the screw",
+   "text": "عمود القياس لولب فيه أربعون سناً في كل إنش. فإذا لففت الكشتبان لفة كاملة تقدّم العمود سناً واحداً، أي {{fact:mic.turn}}. وهذا بالضبط طول القسم الصغير على الجلبة.\n\nوحافة الكشتبان مقسومة إلى 25 قسماً متساوياً. فكل قسم جزء واحد من 25 من تلك الخطوة، أي {{fact:mic.thimble_div}}. هكذا صارت حركة تراها بسهولة على الدائرة تمثّل حركة لا تراها بين الفكين.\n\nوكل أربع لفات تكشف رقماً جديداً على الجلبة، وقيمة الرقم الواحد {{fact:mic.numeral}}.",
+   "text_en": "The spindle is a screw with forty threads in every inch. Turn the thimble one full turn and the spindle moves one thread, which is {{fact:mic.turn}}. That is exactly the length of the small division on the barrel.\n\nThe edge of the thimble is divided into 25 equal parts. So each part is one of 25 parts of that step, which is {{fact:mic.thimble_div}}. In this way a movement that you see easily on the circle stands for a movement between the faces that you cannot see.\n\nEvery four turns uncover a new numeral on the barrel, and one numeral is worth {{fact:mic.numeral}}."
+  },
+  {
+   "type": "text",
+   "heading": "القراءة: ثلاثة أعداد تُجمع",
+   "heading_en": "The reading: three figures added",
+   "text": "اقرأ دائماً بالترتيب نفسه. أولاً آخر رقم ظاهر على الجلبة. ثانياً عدد الأقسام الصغيرة الظاهرة بعده، واضربها في قيمة القسم. ثالثاً خط الكشتبان المقابل للخط الأفقي. ثم اجمع.\n\nمثال: آخر رقم 3، وبعده ثلاثة أقسام صغيرة، والخط 13 من الكشتبان على الخط الأفقي. فالقراءة 0.300 + 0.075 + 0.013 = 0.388.",
+   "text_en": "Always read in the same order. First, the last numeral that you can see on the barrel. Second, the number of small divisions showing after it, multiplied by the value of a division. Third, the thimble line that faces the horizontal line. Then add.\n\nExample: the last numeral is 3, three small divisions follow it, and line 13 of the thimble is on the horizontal line. So the reading is 0.300 + 0.075 + 0.013 = 0.388."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "micrometer_turn",
+   "caption": "الكشتبان يدور فيكشف أقسام الجلبة، والقراءة تُبنى من ثلاثة أعداد.",
+   "caption_en": "The thimble turns and uncovers the divisions of the barrel, and the reading is built from three figures.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الوجهان متلامسان. حافة الكشتبان على صفر الجلبة، وصفره على الخط الأفقي.",
+     "text_en": "The two faces touch. The edge of the thimble is at the zero of the barrel, and its own zero is on the horizontal line."
+    },
+    {
+     "at": 0.13,
+     "show": 0.36,
+     "text": "أدر الكشتبان وعُدّ: كل لفة تكشف قسماً صغيراً واحداً، وبعد أربع لفات يظهر الرقم 1.",
+     "text_en": "Turn the thimble and count: every turn uncovers one small division, and after four turns the numeral 1 appears."
+    },
+    {
+     "at": 0.4,
+     "show": 0.55,
+     "text": "افتح أوسع من القطعة، أدخلها، ثم أغلق بلمسة خفيفة. الكشتبان توقف، والآن اقرأ.",
+     "text_en": "Open wider than the part, put it in, then close with a light touch. The thimble has stopped; now read."
+    },
+    {
+     "at": 0.58,
+     "show": 0.75,
+     "text": "على الجلبة: آخر رقم ظاهر 3، وبعده ثلاثة أقسام صغيرة. اكتب 0.300 ثم 0.075.",
+     "text_en": "On the barrel: the last numeral showing is 3, and three small divisions follow it. Write 0.300, then 0.075."
+    },
+    {
+     "at": 0.78,
+     "show": 0.97,
+     "text": "على الكشتبان: الخط 13 على الخط الأفقي، فاكتب 0.013. المجموع 0.388.",
+     "text_en": "On the thimble: line 13 is on the horizontal line, so write 0.013. The sum is 0.388."
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "آخر رقم ظاهر 2، وبعده قسم صغير واحد، والكشتبان على 7. كم القراءة؟",
+   "q_en": "The last numeral showing is 2, one small division follows, and the thimble is at 7. What is the reading?",
+   "a_ar": "0.200 + 0.025 + 0.007 = 0.232.",
+   "a_en": "0.200 + 0.025 + 0.007 = 0.232."
+  },
+  {
+   "type": "steps",
+   "title": "قِس قطعة أسطوانية",
+   "title_en": "Measure a round part",
+   "items": [
+    "نظّف وجهي القياس والقطعة، وتأكد أن الأداة ضمن موعد معايرتها.",
+    "أغلق الميكرومتر أو استعمل قطعة معيارية، وتحقق من الصفر.",
+    "احمل الإطار في راحة يدك ليبقى الإبهام والسبابة حرّين لإدارة الكشتبان.",
+    "ضع القطعة على السندان، وأدر حتى تلامس خفيف أو حتى تنزلق السقاطة.",
+    "اقرأ، ثم أعد القياس في اتجاه ثانٍ وفي موضع آخر، فالعمود قد يتآكل من جهة واحدة."
+   ],
+   "items_en": [
+    "Clean the two measuring faces and the part, and make sure the tool is within its calibration date.",
+    "Close the micrometer, or use a gauge block, and check the zero.",
+    "Hold the frame in the palm of your hand, so that the thumb and forefinger are free to turn the thimble.",
+    "Set the part against the anvil and turn until there is light contact or until the ratchet slips.",
+    "Read, then measure again in another direction and at another place, because a shaft can wear on one side."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الميكرومتر ليس ملزمة",
+   "title_en": "A micrometer is not a clamp",
+   "text": "الشد الزائد يفتح الإطار فلا يعود إلى شكله، وجرّ القطعة بين الوجهين يبريهما، والسقطة الواحدة قد تفسد الدقة نهائياً. الميكرومتر الذي سقط لا يُستعمل قبل فحصه ومعايرته وفق تعليمات صانعه.",
+   "text_en": "Overtightening springs the frame so that it does not return to its shape, dragging the part between the faces wears them, and a single drop may spoil the accuracy for good. A micrometer that was dropped is not used until it is checked and calibrated by its maker's instructions."
+  },
+  {
+   "type": "text",
+   "heading": "الرقم الرابع: ميكرومتر بورنية",
+   "heading_en": "The fourth figure: a micrometer with a vernier",
+   "text": "إذا وقع الخط الأفقي بين خطين على الكشتبان فبعض الميكرومترات تعطيك الجزء الباقي. على جلبتها ورنية من عشرة خطوط، تقسم قسم الكشتبان إلى عشرة، فتقرأ {{fact:mic.vernier_div}}. والطريقة هي طريقة الدرس E115 نفسها: ابحث عن الخط المنطبق تماماً، ورقمه هو الرقم الرابع.",
+   "text_en": "If the horizontal line falls between two lines of the thimble, some micrometers give you the remaining part. Their barrel carries a vernier of ten lines that divides a thimble division into ten, so you read {{fact:mic.vernier_div}}. The method is the same as in lesson E115: look for the line that lines up exactly, and its number is the fourth figure."
+  },
+  {
+   "type": "text",
+   "heading": "أين تستعمله على محرك 172S؟",
+   "heading_en": "Where do you use it on the 172S engine?",
+   "text": "عند تجديد المحرك يقيس الفني محاور عمود المرفق، وأقطار المكابس في عدة اتجاهات، وأعمدة الأذرع المتأرجحة. وساق الصمام مثال جميل: إذا استطال الصمام رقّ ساقه قرب الرأس، فتكشفه قراءة أصغر في ذلك الموضع.\n\nأما الأقطار الداخلية فلا يدخلها هذا الميكرومتر مباشرة. لها أدوات ناقلة في الدرس E118، ثم تُقاس الأداة نفسها بالميكرومتر.",
+   "text_en": "At overhaul the technician measures the journals of the crankshaft, the pistons in several directions, and the rocker shafts. The valve stem is a fine example: when a valve stretches, its stem becomes thinner near the head, and a smaller reading at that place gives it away.\n\nThis micrometer cannot enter an inside diameter directly. For that there are transfer tools in lesson E118, and then the tool itself is measured with the micrometer."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: عمود المرفق والصمامات",
+   "label_en": "Show on the aircraft: the crankshaft and the valves",
+   "parts": [
+    "crankshaft",
+    "valves"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر خطأ أن تنسى قسماً صغيراً، فتنقص القراءة لفة كاملة. راجعها بالقدمة أو المسطرة: يجب أن تتقارب القراءتان. وثاني خطأ أن تقرأ والقطعة مائلة، فيكبر القطر.\n\nالخلاصة: رقم، ثم أقسام صغيرة، ثم كشتبان، ثم جمع. لمسة خفيفة، وصفر مفحوص، وقراءتان على الأقل قبل أن تحكم على القطعة.",
+   "text_en": "The best-known mistake is to miss a small division, so that the reading is short by one full turn. Check it against the caliper or the rule: the two readings must be close. The second mistake is to read while the part is tilted, which makes the diameter larger.\n\nIn short: numeral, then small divisions, then thimble, then add. A light touch, a checked zero, and at least two readings before you judge the part."
+  }
+ ],
+ "key_terms": [
+  "micrometer",
+  "anvil",
+  "spindle",
+  "barrel",
+  "thimble",
+  "ratchet_stop",
+  "vernier",
+  "calibration",
+  "crankshaft"
+ ],
+ "facts_used": [
+  "mic.turn",
+  "mic.thimble_div",
+  "mic.numeral",
+  "mic.vernier_div"
+ ],
+ "parts": [
+  "crankshaft",
+  "valves",
+  "engine_io360"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "آخر رقم ظاهر على الجلبة 4، ولا قسم صغيراً بعده، والكشتبان على 9. ما القراءة؟",
+   "q_en": "The last numeral showing on the barrel is 4, no small division follows, and the thimble is at 9. What is the reading?",
+   "choices_ar": [
+    "0.490",
+    "0.409",
+    "0.049",
+    "4.9"
+   ],
+   "choices_en": [
+    "0.490",
+    "0.409",
+    "0.049",
+    "4.9"
+   ],
+   "answer": 1,
+   "explain_ar": "0.400 + 0.000 + 0.009 = 0.409. الكشتبان يعطي أجزاء الألف.",
+   "explain_en": "0.400 + 0.000 + 0.009 = 0.409. The thimble gives the thousandths."
+  },
+  {
+   "q_ar": "لماذا تساوي لفة الكشتبان الكاملة قسماً صغيراً واحداً على الجلبة؟",
+   "q_en": "Why does one full turn of the thimble equal one small division on the barrel?",
+   "choices_ar": [
+    "لأن القسم الصغير يساوي المسافة بين سنين في اللولب",
+    "لأن الكشتبان بطول الجلبة",
+    "لأن السقاطة توقفه هناك",
+    "لأن الإطار ينثني بهذا المقدار"
+   ],
+   "choices_en": [
+    "Because the small division equals the distance between two threads of the screw",
+    "Because the thimble is as long as the barrel",
+    "Because the ratchet stops it there",
+    "Because the frame bends by that much"
+   ],
+   "answer": 0,
+   "explain_ar": "اللولب يتقدم سناً واحداً في كل لفة، والقسم الصغير مرسوم بطول هذه الخطوة.",
+   "explain_en": "The screw advances one thread a turn, and the small division is drawn as long as that step."
+  },
+  {
+   "q_ar": "أي جزأين يتحركان؟",
+   "q_en": "Which two parts move?",
+   "choices_ar": [
+    "الإطار والسندان",
+    "السندان والجلبة",
+    "الجلبة والإطار",
+    "الكشتبان وعمود القياس"
+   ],
+   "choices_en": [
+    "The frame and the anvil",
+    "The anvil and the barrel",
+    "The barrel and the frame",
+    "The thimble and the spindle"
+   ],
+   "answer": 3,
+   "explain_ar": "الإطار والجلبة والسندان ثابتة، والكشتبان يدير عمود القياس.",
+   "explain_en": "The frame, the barrel and the anvil are fixed; the thimble turns the spindle."
+  },
+  {
+   "q_ar": "سقط ميكرومتر على الأرض ولا أثر عليه. ماذا تفعل؟",
+   "q_en": "A micrometer fell on the floor and shows no mark. What do you do?",
+   "choices_ar": [
+    "تستعمله للقياسات غير المهمة",
+    "تشده بقوة ليعود إطاره",
+    "تعزله حتى يُفحص ويُعاير وفق تعليمات صانعه",
+    "تطرح قسماً واحداً من كل قراءة"
+   ],
+   "choices_en": [
+    "Use it for unimportant measurements",
+    "Tighten it hard to bring the frame back",
+    "Set it aside until it is checked and calibrated by its maker's instructions",
+    "Subtract one division from every reading"
+   ],
+   "answer": 2,
+   "explain_ar": "السقطة قد تفسد الدقة بلا أثر ظاهر، ولا يثبت سلامته إلا الفحص والمعايرة.",
+   "explain_en": "A drop can spoil the accuracy without a visible mark; only a check and calibration prove that it is sound."
+  },
+  {
+   "q_ar": "قست ساق صمام فكانت أرق قرب الرأس من بقية الساق. ماذا يعني ذلك؟",
+   "q_en": "You measured a valve stem and it was thinner near the head than elsewhere. What does it mean?",
+   "choices_ar": [
+    "الميكرومتر يحتاج زيتاً",
+    "الصمام استطال",
+    "الدليل ضيق",
+    "القراءة مقلوبة"
+   ],
+   "choices_en": [
+    "The micrometer needs oil",
+    "The valve has stretched",
+    "The guide is tight",
+    "The reading is upside down"
+   ],
+   "answer": 1,
+   "explain_ar": "المعدن الذي استطال رقّ في ذلك الموضع، فالقطر الأصغر علامة الاستطالة.",
+   "explain_en": "The metal that stretched became thinner there, so the smaller diameter is the sign of stretch."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-19, 11-22 to 11-24 (micrometers, Figures 11-36 to 11-39)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-8, 10-9 (rocker shafts, crankshaft journals), 10-11, 10-12 (pistons, valve stretch)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قيم أقسام الميكرومتر: الرقم على الجلبة، واللفة، وقسم الكشتبان، وقسم الورنية.",
+   "reason": "mic.* (facts.d/E116.json) are needs_review: read on p. 11-22 and 11-23 of FAA-H-8083-30B."
+  },
+  {
+   "claim_ar": "استعمال السقاطة لتثبيت قوة التلامس.",
+   "reason": "FAA-H-8083-30B p. 11-23 names the ratchet stop in Figure 11-36 without explaining it; its purpose is general workshop knowledge."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

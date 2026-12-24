@@ -1,0 +1,321 @@
+{
+ "id": "P103",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 103,
+ "title_ar": "تسليم واستلام القيادة",
+ "title_en": "Positive exchange of flight controls",
+ "acs": [
+  "II.B"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يقع خطر حقيقي حين لا يعرف الطياران من يقود الآن.",
+  "أن يقول العبارات الثلاث بترتيبها، ويربط كل عبارة بما تفعله اليدان والقدمان.",
+  "أن يسلّم القيادة ويستلمها دون لحظة فارغة ولا لحظة تنازع.",
+  "أن يتصرف حين يشك، وحين يأخذ المدرب القيادة فجأة."
+ ],
+ "objectives_en": [
+  "Explain why there is real danger when two pilots do not know who is flying now.",
+  "Say the three phrases in order, and tie each phrase to what the hands and feet do.",
+  "Hand over and take the controls without an empty moment and without a struggle.",
+  "Act correctly when in doubt, and when the instructor suddenly takes the controls."
+ ],
+ "summary_ar": "كيف تنتقل قيادة 172S بين الطالب والمدرب: العبارات الثلاث، وما تفعله اليدان والقدمان مع كل عبارة، ولماذا تتداخل القبضتان لحظة، وماذا تفعل حين تشك في من يقود.",
+ "summary_en": "How the controls of the 172S pass between student and instructor: the three phrases, what the hands and feet do with each one, why the two holds overlap for a moment, and what to do when you doubt who is flying.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يشرح المدرب شيئاً على الخريطة، فيرفع الطالب يده عن العجلة لينظر. المدرب يظن أن الطالب يطير، والطالب يظن أن المدرب يطير. لا أحد يطير. الطائرة المتوازنة لا تصرخ: تميل ببطء، ثم ينخفض الأنف، ثم ترتفع السرعة، وقد تمر لحظات قبل أن ينتبه أحد.\n\nوالعكس خطر أيضاً: يظن كل منهما أنه هو الذي يطير، فيضغط أحدهما يميناً والآخر يساراً. حوادث كثيرة وقعت لأن المدرب والطالب لم يتفقا على من يمسك القيادة. الحل لا يحتاج جهازاً، بل ثلاث عبارات قصيرة تقال كل مرة.",
+   "text_en": "The instructor is explaining something on the chart, and the student lifts a hand off the wheel to look. The instructor thinks that the student is flying; the student thinks that the instructor is flying. Nobody is flying. A trimmed airplane does not shout: it banks slowly, then the nose drops, then the airspeed rises, and some moments may pass before anyone notices.\n\nThe opposite is dangerous too: each one thinks that he is the one flying, so one presses right and the other presses left. Many accidents have happened because instructor and student had not agreed on who was holding the controls. The answer needs no equipment, only three short phrases, said every time."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي ينتقل؟",
+   "heading_en": "What is handed over?",
+   "text": "في 172S التي نتدرب عليها عجلتان وزوجان من الدواسات، مربوطة ببعضها: إذا أدار الطالب عجلته دارت عجلة المدرب. أما الخانق والموازنة وذراع القلابات فواحدة في الوسط يصل إليها الاثنان. فالطائرة نفسها لا تقول من يقودها الآن.\n\nحين نقول «القيادة معك» نعني كل ما يحكم مسار الطائرة: العجلة والدواسات والخانق، ومعها مسؤولية النظر إلى الخارج والمحافظة على الوضع والاتجاه. لا يُسلَّم نصفها. إن أراد المدرب أن يمسك جزءاً فقط قاله بوضوح: «أنا على الدواسات، وأنت على العجلة».",
+   "text_en": "The 172S that we train in has two wheels and two pairs of pedals that are connected: when the student turns his wheel, the instructor's wheel turns. The throttle, the trim and the flap lever are single, in the middle, within reach of both. So the airplane itself does not say who is flying it now.\n\nWhen we say “you have the controls” we mean everything that governs the airplane's path: the wheel, the pedals and the throttle, and with them the duty to look outside and to hold the attitude and heading. Half of it is not handed over. If the instructor wants to hold only one part, he says so clearly: “I am on the pedals, you are on the wheel”."
+  },
+  {
+   "type": "text",
+   "heading": "العبارات الثلاث",
+   "heading_en": "The three phrases",
+   "text": "اسم الإجراء التسليم المؤكد لأدوات التحكم (Positive exchange of flight controls)، وقد عرفته باختصار في الدرس P071. هنا نربطه باليدين. من يسلّم يقول: You have the flight controls، أي القيادة معك، ويداه وقدماه ما زالت على الأدوات. من يستلم يضع يديه وقدميه أولاً، ثم يقول: I have the flight controls، أي القيادة معي. ثم يعيد الأول: You have the flight controls، وينظر ليرى يدي الآخر على العجلة، وبعدها فقط يرفع يديه وقدميه.\n\nلاحظ التداخل: توجد لحظة تمسك فيها أربع أيدٍ، وهذه اللحظة مقصودة. التداخل القصير آمن لأن الأول توقف عن الضغط ويمسك بخفة. أما الفراغ، حتى لو كان قصيراً، فليس آمناً.",
+   "text_en": "The procedure is called the positive exchange of flight controls; you met it briefly in lesson P071. Here we tie it to the hands. The one handing over says “You have the flight controls”, with his hands and feet still on the controls. The one taking over first puts his hands and feet on, and then says “I have the flight controls”. Then the first one repeats “You have the flight controls”, looks to see the other's hands on the wheel, and only after that takes his own hands and feet away.\n\nNotice the overlap: there is a moment when four hands are holding, and it is there on purpose. A short overlap is safe because the first pilot has stopped pressing and holds lightly. A gap, even a short one, is not safe."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "control_handover",
+   "caption": "القيادة تنتقل بثلاث عبارات، ولا تبقى لحظة فارغة",
+   "caption_en": "The controls pass with three phrases, and no empty moment is left",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "المدرب يقود: يد على العجلة ويد على الخانق. الطالب يداه على ساقيه.",
+     "text_en": "The instructor is flying: one hand on the wheel and one on the throttle. The student's hands rest on his legs."
+    },
+    {
+     "at": 0.115,
+     "show": 0.2,
+     "text": "العبارة الأولى من المدرب: القيادة معك. يداه ما زالتا على الأدوات.",
+     "text_en": "The first phrase, from the instructor: you have the controls. His hands are still on them."
+    },
+    {
+     "at": 0.255,
+     "show": 0.35,
+     "text": "يمسك الطالب أولاً، ثم يقول العبارة الثانية: القيادة معي. الآن يمسك الاثنان.",
+     "text_en": "The student first takes hold and then says the second phrase: I have the controls. Now both are holding."
+    },
+    {
+     "at": 0.395,
+     "show": 0.49,
+     "text": "يعيد المدرب العبارة وينظر إلى يدي الطالب، وبعدها فقط يرفع يديه.",
+     "text_en": "The instructor repeats the phrase and looks at the student's hands, and only after that lifts his own."
+    },
+    {
+     "at": 0.545,
+     "show": 0.645,
+     "text": "الإعادة بالترتيب نفسه: يبقى الطالب ممسكاً حتى يسمع المدرب يقول إن القيادة معه.",
+     "text_en": "Giving them back follows the same order: the student keeps holding until he hears the instructor say that he has the controls."
+    },
+    {
+     "at": 0.755,
+     "show": 0.87,
+     "text": "من دون كلام: رفع المدرب يديه وظن كل واحد أن الآخر يقود. الطائرة تنزل ولا أحد يمسكها.",
+     "text_en": "Without a word: the instructor has let go, and each one thinks that the other is flying. The airplane descends and nobody holds it."
+    },
+    {
+     "at": 0.885,
+     "show": 1,
+     "text": "ينتهي الشك بعبارة واحدة ويدين على الأدوات: القيادة معي.",
+     "text_en": "One phrase and two hands on the controls end the doubt: I have the controls."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "التسليم مع ما تفعله اليدان والقدمان",
+   "title_en": "The exchange, with what the hands and feet do",
+   "items": [
+    "اختر لحظة هادئة: الجناحان مستويان، والطائرة متوازنة، والجو حولك خالٍ.",
+    "من يسلّم يقول العبارة الأولى، ويبقى ممسكاً.",
+    "من يستلم يمسك العجلة والخانق ويضع قدميه، ثم يقول العبارة الثانية.",
+    "من يسلّم يعيد العبارة الأولى، وينظر، ثم يرفع يديه وقدميه.",
+    "من استلم يقول بصوت مسموع ما سيحافظ عليه: الارتفاع والاتجاه."
+   ],
+   "items_en": [
+    "Choose a calm moment: wings level, the airplane trimmed, and the sky around you clear.",
+    "The one handing over says the first phrase and keeps holding.",
+    "The one taking over holds the wheel and throttle, places his feet, and then says the second phrase.",
+    "The one handing over repeats the first phrase, looks, and then lifts his hands and feet off.",
+    "The one who has taken over says aloud what he will hold: the altitude and the heading."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: عجلتا التحكم والدواسات المزدوجة والمقعدان",
+   "label_en": "Show on the airplane: the two control wheels, the dual pedals and the two seats",
+   "parts": [
+    "control_wheel",
+    "rudder_pedals",
+    "seats_rails"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: عجلة التحكم والخانق وعجلة الموازنة",
+   "label_en": "Show in the cockpit: the control wheel, the throttle and the trim wheel",
+   "panel": "nxi",
+   "hotspots": [
+    "control_wheel",
+    "throttle",
+    "trim_wheel_indicator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حين تعيد القيادة",
+   "heading_en": "When you give the controls back",
+   "text": "الإجراء هو نفسه في الاتجاه المعاكس، والقاعدة الأهم للطالب: ابقَ على الأدوات حتى تسمع المدرب يقول I have the flight controls. لا تتركها لأنك رأيت يده تتحرك، ولا لأنك قلت العبارة الأولى وظننت أنه سمعها. قد يكون في سماعته صوت المراقب في تلك اللحظة.\n\nاتفق مع مدربك على هذا كله قبل الطيران، في الإحاطة على الأرض: من يقود متى، وماذا تقولان، وماذا يحدث إن انقطع الصوت بين السماعتين.",
+   "text_en": "The procedure is the same in the other direction, and the most important rule for the student is this: stay on the controls until you hear the instructor say “I have the flight controls”. Do not let go because you saw his hand move, nor because you said the first phrase and assumed that he heard it. At that moment his headset may be filled with the controller's voice.\n\nAgree on all of this with your instructor before the flight, in the briefing on the ground: who flies when, what you both say, and what happens if the sound between the headsets fails."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إن شككت فتكلم",
+   "title_en": "If in doubt, speak",
+   "text": "إن لم تكن متأكداً من يقود فلا تنتظر: أمسك العجلة بخفة واسأل بصوت عالٍ «من يقود؟». وإن قال المدرب I have the flight controls فجأة، قرب الأرض مثلاً، فاترك الأدوات فوراً وارفع قدميك، ثم أكد بعبارتك. المقاومة ولو لحظة قد تمنعه من إنقاذ الموقف. وفي الطوارئ يبقى الترتيب نفسه: الطائرة تُطار أولاً، ثم الكلام، والإجراء في POH.",
+   "text_en": "If you are not sure who is flying, do not wait: hold the wheel lightly and ask aloud “Who is flying?”. And if the instructor suddenly says “I have the flight controls”, near the ground for example, let go at once and lift your feet, then confirm with your phrase. Resisting, even for a moment, may stop him from saving the situation. In an emergency the order stays the same: first the airplane is flown, then comes the talking, and the procedure is in the POH."
+  },
+  {
+   "type": "check",
+   "q_ar": "قلت للمدرب You have the flight controls، فأجاب «نعم» وهو يكتب. هل تترك العجلة؟",
+   "q_en": "You said “You have the flight controls” to the instructor, and he answered “yes” while writing. Do you let go of the wheel?",
+   "a_ar": "لا. «نعم» ليست العبارة المطلوبة، ويداه على القلم لا على العجلة. أبقى ممسكاً وأعيد العبارة، حتى أسمع I have the flight controls وأرى يديه على الأدوات.",
+   "a_en": "No. “Yes” is not the phrase, and his hands are on the pencil and not on the wheel. I keep holding and repeat the phrase until I hear “I have the flight controls” and see his hands on the controls."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول العبارة وترفع يدك في اللحظة نفسها. وأن تستلم بالكلام قبل أن تمسك. وأن تسلّم في منتصف انعطاف أو وسط مناورة دون حاجة. وأن تنسى قدميك على الدواسات بعد التسليم فتقاوم المدرب دون أن تدري. وأن تلمس العجلة «لتساعد» وهي ليست معك.",
+   "text_en": "Saying the phrase and lifting your hand at the same instant. Taking over in words before you are holding. Handing over in the middle of a turn or a maneuver without need. Forgetting your feet on the pedals after the exchange, so that you resist the instructor without knowing it. Touching the wheel “to help” when it is not yours."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "العبارة الأولى عرض، والثانية استلام باليدين والقدمين، والثالثة تأكيد بالعين. لا يرفع أحد يده قبل أن تكتمل الثلاث، ولا يبقى أي شك في من يقود. وحين تشك تكلم، وحين يأخذ المدرب القيادة اترك فوراً. والمرجع إحاطة مدربك قبل كل طيران.",
+   "text_en": "The first phrase is an offer, the second is taking over with hands and feet, and the third is a confirmation with the eyes. Nobody lifts a hand before all three are complete, and there is never any doubt about who is flying. When in doubt, speak; when the instructor takes the controls, let go at once. Your reference is your instructor's briefing before every flight."
+  }
+ ],
+ "key_terms": [
+  "positive_exchange_of_controls",
+  "dual_controls",
+  "control_pressure",
+  "throttle",
+  "rudder",
+  "trim_tab",
+  "pilot_in_command",
+  "workload_management"
+ ],
+ "facts_used": [],
+ "parts": [
+  "control_wheel",
+  "rudder_pedals",
+  "seats_rails"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "throttle",
+  "trim_wheel_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى يرفع من يسلّم القيادة يديه عن العجلة؟",
+   "q_en": "When does the pilot who hands over take his hands off the wheel?",
+   "choices_ar": [
+    "حين يقول You have the flight controls أول مرة",
+    "حين يرى يد الآخر تقترب من العجلة",
+    "بعد العبارة الثالثة ورؤية يدي الآخر على الأدوات",
+    "بعد أن يعد ثلاث عدّات"
+   ],
+   "choices_en": [
+    "When he says “You have the flight controls” the first time",
+    "When he sees the other's hand coming near the wheel",
+    "After the third phrase, once he has seen the other's hands on the controls",
+    "After counting to three"
+   ],
+   "answer": 2,
+   "explain_ar": "العبارتان الأولى والثانية لا تكفيان وحدهما؛ الثالثة مع النظر تؤكد أن القيادة انتقلت فعلاً.",
+   "explain_en": "The first two phrases are not enough by themselves; the third, together with a look, confirms that the controls have really passed."
+  },
+  {
+   "q_ar": "لماذا يكون التداخل القصير بين القبضتين مقصوداً؟",
+   "q_en": "Why is a short overlap of the two holds intended?",
+   "choices_ar": [
+    "حتى لا توجد لحظة لا يمسك فيها أحد",
+    "حتى يضغط الطياران بقوة أكبر معاً",
+    "لأن العجلة ثقيلة على شخص واحد",
+    "لأن العجلتين غير مرتبطتين"
+   ],
+   "choices_en": [
+    "So that there is no moment when nobody holds",
+    "So that the two pilots press harder together",
+    "Because the wheel is too heavy for one person",
+    "Because the two wheels are not connected"
+   ],
+   "answer": 0,
+   "explain_ar": "الهدف ألا يبقى فراغ. الأول يمسك بخفة دون ضغط حتى يستلم الثاني، ثم يرفع يديه.",
+   "explain_en": "The aim is that no gap remains. The first pilot holds lightly without pressing until the second has taken over, and then lifts his hands off."
+  },
+  {
+   "q_ar": "قرب الأرض قال المدرب فجأة I have the flight controls. ماذا تفعل أولاً؟",
+   "q_en": "Near the ground the instructor suddenly says “I have the flight controls”. What do you do first?",
+   "choices_ar": [
+    "أسأله عن السبب وأنا أمسك العجلة",
+    "أساعده بالضغط في الاتجاه الذي أراه صحيحاً",
+    "أترك العجلة وأبقي قدمي على الدواسات بقوة",
+    "أترك كل الأدوات فوراً، ثم أؤكد بالعبارة"
+   ],
+   "choices_en": [
+    "Ask him why while I hold the wheel",
+    "Help him by pressing in the direction that I think is right",
+    "Let go of the wheel and keep my feet firmly on the pedals",
+    "Let go of all the controls at once, and then confirm with the phrase"
+   ],
+   "answer": 3,
+   "explain_ar": "لا وقت للنقاش. أي ضغط منك على العجلة أو الدواسات يقاوم يده، لأن الأدوات مرتبطة. الأسئلة تأتي بعد أن تهدأ الطائرة.",
+   "explain_en": "There is no time to discuss. Any pressure of yours on the wheel or pedals works against his hand, because the controls are connected. Questions come after things have calmed down."
+  },
+  {
+   "q_ar": "ماذا يشمل «القيادة معك» في 172S؟",
+   "q_en": "What does “you have the controls” include in the 172S?",
+   "choices_ar": [
+    "عجلة التحكم فقط",
+    "العجلة والدواسات والخانق والنظر إلى الخارج",
+    "الراديو والخريطة",
+    "الدواسات فقط، لأن العجلة مشتركة"
+   ],
+   "choices_en": [
+    "Only the control wheel",
+    "The wheel, the pedals, the throttle and looking outside",
+    "The radio and the chart",
+    "Only the pedals, because the wheel is shared"
+   ],
+   "answer": 1,
+   "explain_ar": "القيادة هي كل ما يحكم مسار الطائرة، ومعه مسؤولية النظر. إن أراد أحدهما جزءاً فقط فليقله بوضوح.",
+   "explain_en": "The controls are everything that governs the airplane's path, and with them the duty to look out. If one pilot wants only a part, he must say so clearly."
+  },
+  {
+   "q_ar": "لا تعرف من يقود الآن. ما أفضل تصرف؟",
+   "q_en": "You do not know who is flying now. What is the best action?",
+   "choices_ar": [
+    "أمسك العجلة بخفة وأسأل بصوت عالٍ",
+    "أنتظر حتى تميل الطائرة لأتأكد",
+    "أضغط العجلة لأرى إن كان أحد يقاوم",
+    "أفترض أن المدرب يقود لأنه أكثر خبرة"
+   ],
+   "choices_en": [
+    "Hold the wheel lightly and ask aloud",
+    "Wait until the airplane banks, to be sure",
+    "Press the wheel to see whether anyone resists",
+    "Assume that the instructor is flying, because he has more experience"
+   ],
+   "answer": 0,
+   "explain_ar": "الشك نفسه هو الخطر، والسؤال ينهيه في لحظة. الافتراض هو سبب الحوادث التي وُضع هذا الإجراء من أجلها.",
+   "explain_en": "The doubt itself is the danger, and a question ends it in a moment. Assuming is the cause of the accidents for which this procedure was made."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 1, p. 1-16 (three-step exchange of flight controls, briefing before flight, visual check, accidents from misunderstanding)"
+  },
+  {
+   "id": "ACS",
+   "loc": "p. 75 (Positive Exchange of Flight Controls: three steps and the visual check)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-6 and 7-12 (flight controls and pedestal); Section 6, equipment list (copilot control wheel, rudder and brake pedals)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وجود عجلة ودواسات للمقعد الأيمن في الطائرة التي تتدرب عليها.",
+   "reason": "قائمة معدات IM تذكرها للطراز؛ تُراجع قائمة معدات الطائرة نفسها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

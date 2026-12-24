@@ -1,0 +1,38 @@
+[
+ {
+  "key": "sg.aluminum",
+  "value": 2.7,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, Figure 5-1, p. 5-3",
+  "status": "needs_review",
+  "note": "الكثافة النسبية للألمنيوم كما في جدول الشكل 5-1"
+ },
+ {
+  "key": "sg.lead",
+  "value": 11.4,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, Figure 5-1, p. 5-3",
+  "status": "needs_review",
+  "note": "الكثافة النسبية للرصاص كما في جدول الشكل 5-1"
+ },
+ {
+  "key": "sg.gasoline",
+  "value": 0.72,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, Figure 5-1, p. 5-3",
+  "status": "needs_review",
+  "note": "الكثافة النسبية للبنزين كما في جدول الشكل 5-1"
+ },
+ {
+  "key": "water.lb_per_gal",
+  "value": 8.35,
+  "unit": "lb/gal",
+  "source_id": "GEN",
+  "loc": "Glossary, p. G-10 (Standard weights)",
+  "status": "needs_review",
+  "note": "وزن غالون الماء في قائمة الأوزان القياسية بالمعجم"
+ }
+]

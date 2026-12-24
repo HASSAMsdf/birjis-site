@@ -1,0 +1,296 @@
+{
+ "id": "P119",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 119,
+ "title_ar": "الانعراج المعاكس",
+ "title_en": "Adverse yaw",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن تشرح لماذا يتحرك الأنف عكس الانعطاف حين تدير العجلة وحدها",
+  "أن تكشف الانعراج المعاكس من الأنف والكرة",
+  "أن تضع الدواسة في الوقت الصحيح عند دخول الانعطاف والخروج منه",
+  "أن تذكر متى يكون الانعراج المعاكس أشد"
+ ],
+ "objectives_en": [
+  "Explain why the nose moves away from the turn when you use the wheel alone",
+  "Spot adverse yaw from the nose and from the ball",
+  "Use the pedal at the right moment when entering and leaving a turn",
+  "Say when adverse yaw is strongest"
+ ],
+ "summary_ar": "تدير العجلة يميناً، فيرتفع الجناح الأيسر ومعه مقاومة أكبر تسحب الأنف يساراً. هذا هو الانعراج المعاكس (Adverse yaw)، وعلاجه دواسة في جهة العجلة، في الوقت نفسه، وبالقدر الذي تبقى معه الكرة في الوسط.",
+ "summary_en": "You turn the wheel right, the left wing rises and carries more drag, and that pulls the nose left. This is adverse yaw. The cure is pedal on the same side as the wheel, at the same moment, and just enough to keep the ball in the middle.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في أول انعطاف لك ستختار جبلاً أمامك وتدير العجلة يميناً. وستفاجأ: الأنف يتحرك يساراً أولاً، ثم يعود ويلحق بالانعطاف. الطائرة ليست معطلة، وأنت لم تخطئ الاتجاه. نسيت قدمك فقط.\n\nمرّ بك هذا الأثر باختصار في الدرس P013. هنا نفهم سببه، ونتعلم أن نراه وأن نمنعه.",
+   "text_en": "In your first turn you will pick a mountain ahead and turn the wheel right. You will be surprised: the nose first moves left, then comes back and follows the turn. The aircraft is not faulty, and you did not turn the wrong way. You only forgot your feet.\n\nYou met this effect briefly in lesson P013. Here we understand its cause, and learn to see it and prevent it."
+  },
+  {
+   "type": "text",
+   "heading": "السبب: مقاومتان غير متساويتين",
+   "heading_en": "The cause: two unequal drags",
+   "text": "تدير العجلة يميناً، فينزل الجنيح (Aileron) الأيسر ويرتفع الأيمن. الجناح الأيسر يصنع الآن رفعاً أكبر فيصعد، والأيمن رفعاً أقل فينزل. هذا ما تريده.\n\nلكن الرفع الأكبر له ثمن عرفته في الدرس P117: مقاومة مستحثة (Induced drag) أكبر. فيُسحب الجناح الأيسر إلى الخلف أكثر من الأيمن، ويدور الأنف يساراً، عكس الانعطاف. ولهذا سمي الانعراج المعاكس (Adverse yaw).",
+   "text_en": "You turn the wheel right: the left aileron goes down and the right one goes up. The left wing now makes more lift and rises, the right one makes less and goes down. That is what you want.\n\nBut more lift has a price that you met in lesson P117: more induced drag. So the left wing is pulled back harder than the right one, and the nose turns left, away from the turn. That is why it is called adverse yaw."
+  },
+  {
+   "type": "show3d",
+   "label": "السطوح التي تصنعه والسطح الذي يعالجه",
+   "label_en": "The surfaces that make it and the one that cures it",
+   "parts": [
+    "aileron",
+    "rudder",
+    "rudder_pedals",
+    "wing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "كيف تراه؟",
+   "heading_en": "How do you see it?",
+   "text": "ثلاث علامات. الأولى الأنف: ضعه على نقطة بعيدة وراقبه في لحظة إدارة العجلة. إن تحرك عكس الانعطاف فهذا هو. والثانية الكرة: مؤشر الانزلاق (Slip/skid indicator) يخرج من الوسط نحو الجناح المنخفض. والثالثة جسمك: تشعر أنك تنزلق على المقعد نحو داخل الانعطاف.\n\nفي العدادات الكلاسيكية تجد الكرة داخل منسق الانعطاف. وفي الشاشة الرقمية تجد مكانها قطعة صغيرة تحت مثلث الميلان في أعلى مؤشر الموقف.",
+   "text_en": "Three signs. The first is the nose: put it on a distant point and watch it at the moment you turn the wheel. If it moves away from the turn, that is adverse yaw. The second is the ball: the slip/skid indicator leaves the middle toward the low wing. The third is your body: you feel you are sliding on the seat toward the inside of the turn.\n\nIn the classic instruments the ball is in the turn coordinator. On the digital display its place is taken by a small bar under the bank triangle at the top of the attitude indicator."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "yaw_wrong_way",
+   "caption": "الأنف يهرب إلى الجهة الأخرى",
+   "caption_en": "The nose escapes to the other side",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "العجلة يميناً بلا دواسة: الجناح الأيسر يصعد ويحمل مقاومة أكبر من الأيمن.",
+     "text_en": "Wheel to the right, no pedal: the left wing rises and carries more drag than the right one."
+    },
+    {
+     "at": 0.19,
+     "show": 0.39,
+     "text": "فيُسحب الأنف يساراً عكس الانعطاف. الجبل ينزاح يميناً، والكرة تخرج نحو الجناح المنخفض.",
+     "text_en": "So the nose is pulled left, away from the turn. The mountain slides to the right, and the ball runs toward the low wing."
+    },
+    {
+     "at": 0.43,
+     "show": 0.6,
+     "text": "نعيد ومع العجلة الدواسة اليمنى في اللحظة نفسها: الأنف يتبع الانعطاف والكرة في الوسط.",
+     "text_en": "Again, with the right pedal at the same moment as the wheel: the nose follows the turn and the ball stays in the middle."
+    },
+    {
+     "at": 0.62,
+     "show": 0.8,
+     "text": "ثبت الميلان: تعود العجلة وتُخفف الدواسة معها، وتتساوى المقاومتان، والانعطاف يستمر.",
+     "text_en": "The bank is set: the wheel comes back and the pedal eases with it, the two drags are about equal, and the turn goes on."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "وللخروج عجلة ودواسة إلى اليسار معاً، لأن الجناح الأيمن هو الصاعد الآن.",
+     "text_en": "To roll out, wheel and pedal to the left together, because now the right wing is the rising one."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "العلاج: عجلة ودواسة معاً",
+   "title_en": "The cure: wheel and pedal together",
+   "items": [
+    "أدر العجلة، واضغط في اللحظة نفسها دواسة الجهة نفسها.",
+    "راقب الأنف: إذا سبق الميلان فقد ضغطت مبكراً أو كثيراً. وإذا ذهب عكس الانعطاف فقد تأخرت أو ضغطت قليلاً.",
+    "حين تصل إلى الميلان المطلوب أعد العجلة نحو الوسط وخفف الدواسة معها.",
+    "للخروج افعل العكس: عجلة ودواسة معاً نحو الجناح المرتفع."
+   ],
+   "items_en": [
+    "Turn the wheel, and at the same moment press the pedal on the same side.",
+    "Watch the nose: if it moves before the bank you pressed too early or too much. If it goes away from the turn you were late or pressed too little.",
+    "When you reach the wanted bank, bring the wheel back toward the middle and ease the pedal with it.",
+    "To roll out do the reverse: wheel and pedal together toward the high wing."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "راقب الكرة وأنت تدير العجلة",
+   "label_en": "Watch the ball while you turn the wheel",
+   "panel": "classic",
+   "hotspots": [
+    "turn_coordinator",
+    "ai"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "متى يكون أشد؟",
+   "heading_en": "When is it strongest?",
+   "text": "في السرعة البطيئة. الهواء هناك ضعيف الضغط على السطوح، فتحتاج إلى حركة جنيح أكبر، وزاوية الهجوم كبيرة، فيكبر فرق المقاومة. ودفة الاتجاه (Rudder) نفسها أضعف، فتحتاج إلى ضغط أكثر من قدمك. لذلك تلاحظه في الاقتراب والطيران البطيء أكثر من الطيران السريع. وكلما أدرت العجلة أكثر أو أسرع كبر الأثر، فالحركة الهادئة نصف العلاج.\n\nوالمصممون يخففونه بأن يرتفع أحد الجنيحين أكثر مما ينزل الآخر، أو بجنيح تبرز حافته في الهواء حين يرتفع. راجع الدرس E048. لكنه لا يختفي، وقدمك تكمل الباقي.",
+   "text_en": "At low airspeed. There the air presses weakly on the surfaces, so you need more aileron; the angle of attack is large, so the difference in drag grows. The rudder itself is weaker, so it needs more pressure from your foot. That is why you notice it on the approach and in slow flight more than in fast flight. The more or the faster you turn the wheel, the larger the effect, so a calm movement is half the cure.\n\nDesigners reduce it by letting one aileron rise more than the other goes down, or with an aileron whose edge sticks out into the air when it rises. See lesson E048. But it does not disappear, and your foot does the rest."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قرب الأرض وببطء: لا تنسَ الكرة",
+   "title_en": "Slow and near the ground: mind the ball",
+   "text": "في الانعطاف الأخير قبل المدرج تطير ببطء وعلى ارتفاع قليل. انعطاف غير متناسق مع سرعة ناقصة قد ينتهي بانهيار ينقلب إلى دوران لا يكفي الارتفاع للخروج منه. كرة في الوسط، وميلان معتدل، وسرعة محفوظة. وإن فاتك خط المدرج فأعد المحاولة.",
+   "text_en": "In the last turn before the runway you fly slowly and with little altitude. An uncoordinated turn with a low airspeed can end in a stall that turns into a spin, with not enough altitude to recover. Ball in the middle, moderate bank, airspeed held. If you overshoot the runway line, go around."
+  },
+  {
+   "type": "check",
+   "q_ar": "تخرج من انعطاف إلى اليمين. أي دواسة تضغط مع العجلة، ولماذا؟",
+   "q_en": "You are rolling out of a right turn. Which pedal goes with the wheel, and why?",
+   "a_ar": "اليسرى. تدير العجلة يساراً نحو الجناح المرتفع، فينزل الجنيح الأيمن ويصعد الجناح الأيمن بمقاومة أكبر تسحب الأنف يميناً. الدواسة اليسرى تلغي ذلك.",
+   "a_en": "The left one. You turn the wheel left, toward the high wing. The right aileron goes down and the right wing rises with more drag, which pulls the nose right. The left pedal cancels it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "إدارة العجلة والقدمان على الأرض. وضغط الدواسة بعد أن يهرب الأنف. وإبقاء الدواسة مضغوطة بعد أن يثبت الميلان. والظن أن الدواسة هي التي تصنع الانعطاف؛ الذي يصنعه هو ميل الرفع.\n\nالخلاصة: الجناح الصاعد يحمل مقاومة أكبر فيسحب الأنف إليه. عجلة ودواسة معاً، ثم تخفيفهما معاً، والكرة في الوسط دائماً.",
+   "text_en": "Turning the wheel with your feet on the floor. Pressing the pedal after the nose has already escaped. Holding the pedal after the bank is set. Thinking that the pedal makes the turn; what makes it is the leaning lift.\n\nIn short: the rising wing carries more drag and pulls the nose toward itself. Wheel and pedal together, then ease both together, and the ball always in the middle."
+  }
+ ],
+ "key_terms": [
+  "adverse_yaw",
+  "induced_drag",
+  "aileron",
+  "rudder",
+  "coordinated_flight",
+  "slip_skid_indicator",
+  "differential_aileron",
+  "frise_aileron",
+  "stall"
+ ],
+ "facts_used": [],
+ "parts": [
+  "aileron",
+  "rudder",
+  "rudder_pedals",
+  "wing",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "turn_coordinator",
+  "ai",
+  "attitude"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تدير العجلة يساراً بلا دواسة. إلى أين يتحرك الأنف أولاً؟",
+   "q_en": "You turn the wheel left without a pedal. Where does the nose move first?",
+   "choices_ar": [
+    "إلى اليسار",
+    "إلى الأسفل",
+    "إلى اليمين",
+    "لا يتحرك"
+   ],
+   "choices_en": [
+    "To the left",
+    "Down",
+    "To the right",
+    "It does not move"
+   ],
+   "answer": 2,
+   "explain_ar": "الجناح الأيمن يصعد بمقاومة أكبر، فيسحب الأنف يميناً.",
+   "explain_en": "The right wing rises with more drag, and pulls the nose to the right."
+  },
+  {
+   "q_ar": "لماذا يحمل الجناح الصاعد مقاومة أكبر؟",
+   "q_en": "Why does the rising wing carry more drag?",
+   "choices_ar": [
+    "لأنه يصنع رفعاً أكبر، والمقاومة المستحثة ثمن الرفع",
+    "لأنه أثقل",
+    "لأن المروحة تدفعه",
+    "لأن العجلة تحته"
+   ],
+   "choices_en": [
+    "Because it makes more lift, and induced drag is the price of lift",
+    "Because it is heavier",
+    "Because the propeller pushes it",
+    "Because the wheel is below it"
+   ],
+   "answer": 0,
+   "explain_ar": "الجنيح النازل يزيد الرفع، ومعه المقاومة المستحثة.",
+   "explain_en": "The aileron that goes down adds lift, and induced drag with it."
+  },
+  {
+   "q_ar": "متى تحتاج إلى أكبر ضغط على الدواسة؟",
+   "q_en": "When do you need the most pedal pressure?",
+   "choices_ar": [
+    "بسرعة عالية وحركة عجلة صغيرة",
+    "بعد أن يثبت الميلان المتوسط",
+    "في الطيران المستقيم السريع",
+    "بسرعة بطيئة وحركة عجلة كبيرة"
+   ],
+   "choices_en": [
+    "At high speed with a small wheel movement",
+    "After a medium bank is set",
+    "In fast straight flight",
+    "At low airspeed with a large wheel movement"
+   ],
+   "answer": 3,
+   "explain_ar": "عند البطء تكبر حركة الجنيح وفرق المقاومة، وتضعف الدفة.",
+   "explain_en": "When slow, the aileron movement and the difference in drag grow, and the rudder is weaker."
+  },
+  {
+   "q_ar": "بدأ الأنف يتحرك قبل أن يبدأ الميلان. ما الخطأ؟",
+   "q_en": "The nose starts to move before the bank starts. What is wrong?",
+   "choices_ar": [
+    "العجلة سبقت الدواسة",
+    "الدواسة سبقت العجلة",
+    "السرعة عالية",
+    "القلّابات نازلة"
+   ],
+   "choices_en": [
+    "The wheel came before the pedal",
+    "The pedal came before the wheel",
+    "The airspeed is high",
+    "The flaps are down"
+   ],
+   "answer": 1,
+   "explain_ar": "الدفة بدأت مبكراً. ابدأ الاثنتين معاً.",
+   "explain_en": "The rudder came too soon. Start both together."
+  },
+  {
+   "q_ar": "استقر الميلان المتوسط والكرة في الوسط. ماذا تفعل بالدواسة؟",
+   "q_en": "A medium bank is set and the ball is in the middle. What do you do with the pedal?",
+   "choices_ar": [
+    "تخففها مع إعادة العجلة",
+    "تضغطها أكثر",
+    "تضغط الدواسة الأخرى بقوة",
+    "تضغط الاثنتين"
+   ],
+   "choices_en": [
+    "Ease it as the wheel comes back",
+    "Press it harder",
+    "Press the other pedal hard",
+    "Press both"
+   ],
+   "answer": 0,
+   "explain_ar": "حين يعود الجنيحان إلى الوسط يختفي سبب الأثر، فلا حاجة لإبقاء الضغط.",
+   "explain_en": "When the ailerons are back in the middle the cause is gone, so the pressure is no longer needed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, Ailerons, Adverse Yaw and the designs that reduce it, p. 6-3 to 6-5; Glossary, p. G-1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Turns: rudder and adverse yaw, p. 3-11 to 3-13; timing of the rudder, p. 3-15 to 3-17"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Flight Controls, ailerons and rudder, p. 7-5"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

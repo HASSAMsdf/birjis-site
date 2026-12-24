@@ -1,0 +1,56 @@
+[
+ {
+  "key": "ex.tackle_load",
+  "value": 200,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-10",
+  "status": "needs_review",
+  "note": "مثال الكتاب: وزن على أربعة حبال"
+ },
+ {
+  "key": "ex.tackle_effort",
+  "value": 50,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-10",
+  "status": "needs_review",
+  "note": "مثال الكتاب: القوة اللازمة، ربع الوزن"
+ },
+ {
+  "key": "ex.ramp_load",
+  "value": 1600,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-11 and p. 5-12",
+  "status": "needs_review",
+  "note": "مثال الكتاب: وزن الطائرة على المنحدر"
+ },
+ {
+  "key": "ex.ramp_length",
+  "value": 24,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-11",
+  "status": "needs_review",
+  "note": "مثال الكتاب: طول المنحدر"
+ },
+ {
+  "key": "ex.ramp_height",
+  "value": 6,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-11",
+  "status": "needs_review",
+  "note": "مثال الكتاب: ارتفاع المنحدر"
+ },
+ {
+  "key": "ex.ramp_effort",
+  "value": 400,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-12",
+  "status": "needs_review",
+  "note": "مثال الكتاب: القوة الناتجة بإهمال الاحتكاك"
+ }
+]

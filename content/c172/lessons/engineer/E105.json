@@ -1,0 +1,292 @@
+{
+ "id": "E105",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 105,
+ "title_ar": "الاحتكاك: الساكن والانزلاقي والتدحرجي",
+ "title_en": "Friction: static, sliding and rolling",
+ "ata": [
+  "32",
+  "79"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تفرّق بين الاحتكاك الساكن والانزلاقي والتدحرجي، وترتبها من الأكبر إلى الأصغر.",
+  "أن تحسب قوة الاحتكاك من معامله ومن القوة العمودية.",
+  "أن تشرح لماذا توقف العجلة التي ما زالت تدور الطائرةَ أسرع من العجلة المقفلة.",
+  "أن تميّز أين نريد الاحتكاك في السيسنا وأين نحاربه."
+ ],
+ "objectives_en": [
+  "Tell static, sliding and rolling friction apart, and put them in order from the largest to the smallest.",
+  "Work out the friction force from its coefficient and from the normal force.",
+  "Explain why a wheel that keeps turning stops the aircraft sooner than a locked one.",
+  "Tell where we want friction on the Cessna and where we fight it."
+ ],
+ "summary_ar": "الاحتكاك يقاوم الحركة، وهو أكبر ما يكون قبل أن تبدأ، وأقل حين ينزلق الجسم، وأقل بكثير حين يتدحرج. عليه تعتمد المكابح والإطارات، وضده تعمل المحامل والزيت.",
+ "summary_en": "Friction resists movement. It is largest just before movement starts, smaller when a body slides, and far smaller when it rolls. Brakes and tires depend on it; bearings and oil work against it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "عدو في مكان، وصديق في آخر",
+   "heading_en": "An enemy in one place, a friend in another",
+   "text": "لولا الاحتكاك (Friction) لما وقفت سيسنا على مدرج، ولما ثبتت صامولة على برغي، ولما استطعت أن تمشي حول الطائرة. ومع ذلك يصرف الفني ساعات ليقلله: يشحّم محمل العجلة، ويغيّر الزيت، ويبدّل بكرة لا تدور. السؤال الصحيح ليس «هل الاحتكاك جيد؟» بل «هل أريده هنا؟».",
+   "text_en": "Without friction a Cessna would not stop on a runway, a nut would not stay on a bolt, and you could not walk around the aircraft. And yet the technician spends hours to reduce it: he greases the wheel bearing, changes the oil and replaces a pulley that does not turn. The right question is not \"is friction good?\" but \"do I want it here?\"."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أنواع بالترتيب",
+   "heading_en": "Three kinds, in order",
+   "text": "اسحب طائرة مكابحها مشدودة. في البداية لا يحدث شيء: كلما زدت الشد زاد احتكاك الإطار بالأرض بالمقدار نفسه. هذا هو الاحتكاك الساكن (Static friction)، وهو يكبر معك حتى يبلغ حداً لا يتجاوزه.\n\nعند هذا الحد تفلت العجلة وتنزلق على الأرض. الآن يعمل الاحتكاك الانزلاقي (Sliding friction)، وهو أقل من ذلك الحد، فتشعر أن الحمل خفّ فجأة.\n\nثم حرّر المكابح: تدور العجلة، ولا يبقى إلا الاحتكاك التدحرجي (Rolling friction)، وهو أصغرها بكثير. لهذا اخترع الناس العجلة، ولهذا يحرّك شخص واحد السيسنا على أرض مستوية.",
+   "text_en": "Pull an aircraft whose brakes are set. At first nothing happens: the harder you pull, the more the friction between the tire and the ground grows, by the same amount. This is static friction, and it grows with you up to a limit that it cannot pass.\n\nAt that limit the wheel breaks loose and slides on the ground. Now sliding friction is at work, and it is smaller than that limit, so you feel that the load suddenly became lighter.\n\nNow release the brakes: the wheel turns, and only rolling friction is left, which is by far the smallest. This is why people invented the wheel, and why one person can move a Cessna on level ground."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "friction_steps",
+   "caption": "عجلة واحدة تمر بالأنواع الثلاثة، والخط في الأسفل يرسم قوة الاحتكاك في كل لحظة.",
+   "caption_en": "One wheel goes through all three kinds, and the line on the graph shows the friction force at every moment.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.29,
+     "text": "المكبح مشدود وتزيد الشد: يكبر الاحتكاك الساكن معك، ولا تتحرك العجلة.",
+     "text_en": "The brake is set and you pull harder: static friction grows with you, and the wheel does not move."
+    },
+    {
+     "at": 0.31,
+     "show": 0.53,
+     "text": "يبلغ الاحتكاك حده فيفلت الإطار وينزلق: تنزل القوة، وتُبرد في الإطار بقعة مسطحة.",
+     "text_en": "Friction reaches its limit and the tire breaks loose and slides: the force drops, and a flat spot is ground into the tire."
+    },
+    {
+     "at": 0.55,
+     "show": 0.76,
+     "text": "تحرّر المكبح فتدور العجلة، ولا يبقى إلا الاحتكاك التدحرجي قرب الصفر.",
+     "text_en": "You release the brake and the wheel turns; only rolling friction is left, close to zero."
+    },
+    {
+     "at": 0.78,
+     "show": 1,
+     "text": "وداخل المحور الفكرة نفسها: بكرات مخروطية تتدحرج بين العجلة ومحورها بدل أن ينزلق المعدن على المعدن.",
+     "text_en": "Inside the hub it is the same idea: tapered rollers roll between the wheel and its axle, instead of metal sliding on metal."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المعادلة القصيرة",
+   "heading_en": "The short formula",
+   "text": "قوة الاحتكاك = معامل الاحتكاك × القوة العمودية. القوة العمودية هي ما يضغط السطحين أحدهما على الآخر، وعلى أرض مستوية هي وزن الجسم. ومعامل الاحتكاك (Coefficient of friction) رقم بلا وحدة يصف السطحين معاً: مادتهما ونعومتهما وما بينهما من ماء أو زيت.\n\nمثال الكتاب: كتلة حديد ملساء وزنها {{fact:ex.block_weight}} على سطح أملس، والمعامل {{fact:ex.block_mu}}، فقوة الاحتكاك {{fact:ex.block_friction}}. أما إطار المطاط المتدحرج على الخرسانة فمعامله نحو {{fact:friction.rolling_tire}}، أي جزء من خمسين من الحمل.\n\nوفي هذا الحساب البسيط لا تدخل مساحة التلامس. ضع الكتلة على وجهها العريض أو الضيق، فالقوة هي هي ما دام السطح واحداً.",
+   "text_en": "Friction force = coefficient of friction × normal force. The normal force is what presses the two surfaces together, and on level ground it is the weight of the body. The coefficient of friction is a number without a unit that describes both surfaces together: their material, their smoothness and the water or oil between them.\n\nThe handbook's example: a smooth iron block that weighs {{fact:ex.block_weight}} on a smooth surface, with a coefficient of {{fact:ex.block_mu}}, gives a friction force of {{fact:ex.block_friction}}. A rubber tire rolling on concrete has a coefficient of about {{fact:friction.rolling_tire}}, which is one fiftieth of the load.\n\nIn this simple sum the contact area does not appear. Lay the block on its wide face or on its narrow one: the force is the same as long as the surface is the same."
+  },
+  {
+   "type": "text",
+   "heading": "في المكابح: نوعان معاً",
+   "heading_en": "In the brakes: two kinds at once",
+   "text": "حين تضغط أعلى الدواسة تضغط البطانات (Brake lining) على القرص الدائر، وبينهما احتكاك انزلاقي مقصود: يبطئ العجلة ويحوّل حركة الطائرة إلى حرارة. وفي الوقت نفسه تتدحرج العجلة، فنقطة الإطار التي تلامس المدرج لا تنزلق عليه، وتمسكه باحتكاك ساكن. وهذا هو الاحتكاك الذي يوقف الطائرة فعلاً.\n\nاضغط أكثر من اللازم فتُقفل العجلة. ينزلق الإطار كله، وينزل الاحتكاك من الساكن إلى الانزلاقي، فتطول مسافة التوقف وتُبرد في الإطار بقعة مسطحة (Flat spot). يذكر كتيب الطيران أن أفضل فرملة تكون والعجلة على وشك الانزلاق، لكنها ما زالت تدور. راجع الدرسين E059 وE060.",
+   "text_en": "When you press the top of the pedal, the brake linings press on the turning disc, and between them there is sliding friction on purpose: it slows the wheel and turns the motion of the aircraft into heat. At the same time the wheel rolls, so the point of the tire that touches the runway does not slide on it, and holds it with static friction. This is the friction that really stops the aircraft.\n\nPress too hard and the wheel locks. The whole tire slides, and the friction drops from static to sliding, so the stopping distance grows and a flat spot is ground into the tire. The flying handbook says that braking is best when the wheel is just about to skid but still turns. See lessons E059 and E060."
+  },
+  {
+   "type": "show3d",
+   "label": "المكبح القرصي: بطانات تضغط على قرص يدور مع العجلة",
+   "label_en": "The disc brake: linings press on a disc that turns with the wheel",
+   "parts": [
+    "brake_disc",
+    "brake_lining",
+    "brake_caliper",
+    "main_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "أين نحاربه؟",
+   "heading_en": "Where do we fight it?",
+   "text": "في محمل العجلة لا ينزلق المحور داخل العجلة، بل تتدحرج بينهما بكرات مخروطية صغيرة، فيتحول الانزلاق إلى تدحرج. والشحم يمنع المعدن من لمس المعدن ويبعد الماء. محمل بلا شحم يسخن وقد يتلف، ودرسه E058.\n\nوفي المحرك يفصل غشاء من الزيت بين السطوح: بدل احتكاك معدن بمعدن يبقى احتكاك السائل نفسه، وهو أقل بكثير. إن انقطع الغشاء التقى المعدنان في ثوانٍ. لهذا يهتم الطيار بضغط الزيت من أول لحظة في التشغيل.",
+   "text_en": "In the wheel bearing the axle does not slide inside the wheel; small tapered rollers roll between them, so sliding becomes rolling. The grease keeps metal from touching metal and keeps water out. A bearing without grease runs hot and may be ruined; its lesson is E058.\n\nIn the engine a film of oil separates the surfaces: instead of metal rubbing on metal, only the friction of the fluid itself is left, and that is far smaller. If the film breaks, the two metals meet within seconds. This is why the pilot cares about oil pressure from the first moment after the start."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قطرة في المكان الخطأ",
+   "title_en": "One drop in the wrong place",
+   "text": "الزيت أو الشحم على بطانة المكبح ينقص الاحتكاك حيث نحتاجه، وفي عجلة واحدة يجرّ الطائرة إلى الجهة الأخرى. لا ترش مزيتاً قرب القرص، ولا تلمس البطانات بيد مشحّمة، وإن تلوثت فاتبع دليل الصيانة.",
+   "text_en": "Oil or grease on a brake lining reduces friction exactly where we need it, and in one wheel only it pulls the aircraft to the other side. Do not spray lubricant near the disc, do not touch the linings with greasy hands, and if they are contaminated, follow the maintenance manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "كرسي ثقيل لا يتحرك حين تدفعه بقوة صغيرة. كم يساوي الاحتكاك في هذه اللحظة؟",
+   "q_en": "A heavy chair does not move when you push it with a small force. How large is the friction at that moment?",
+   "a_ar": "يساوي قوة دفعك تماماً، لا أكثر. الاحتكاك الساكن يكبر مع الدفع حتى حده الأقصى، ثم ينزلق الكرسي.",
+   "a_en": "Exactly as large as your push, no more. Static friction grows with the push up to its limit, and then the chair slides."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تظن أن قوة الاحتكاك الساكن ثابتة. الثابت هو حدها الأقصى.\n\nثانياً: أن تقفل العجلات لتقف أسرع. القفل يطيل المسافة ويتلف الإطار.\n\nثالثاً: أن تشحّم كل ما يصدر صوتاً. بعض القطع مصنوعة لتحتك.\n\nرابعاً: أن تنسى الاحتكاك وأنت تقرأ مفتاح العزم: أغلب العزم يذهب فيه، كما في الدرس E031.",
+   "text_en": "First: thinking that the force of static friction is constant. What is constant is its limit.\n\nSecond: locking the wheels to stop sooner. Locking makes the distance longer and ruins the tire.\n\nThird: greasing everything that makes a noise. Some parts are made to rub.\n\nFourth: forgetting friction when you read a torque wrench: most of the torque goes into it, as in lesson E031."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الاحتكاك الساكن يكبر مع الشد حتى حد، ثم ينزل إلى الانزلاقي، والتدحرجي أصغر منهما بكثير. قوته معامل في قوة عمودية. نريده بين البطانة والقرص وبين الإطار والمدرج، ونهرب منه في المحامل والمحرك بالتدحرج والشحم والزيت.",
+   "text_en": "Static friction grows with the pull up to a limit, then drops to sliding friction, and rolling friction is far smaller than both. Its force is a coefficient times the normal force. We want it between lining and disc and between tire and runway, and we escape it in the bearings and the engine by rolling, grease and oil."
+  }
+ ],
+ "key_terms": [
+  "friction",
+  "static_friction",
+  "sliding_friction",
+  "rolling_friction",
+  "brake_lining",
+  "wheel_bearing",
+  "flat_spot"
+ ],
+ "facts_used": [
+  "ex.block_weight",
+  "ex.block_mu",
+  "ex.block_friction",
+  "friction.rolling_tire"
+ ],
+ "parts": [
+  "brake_disc",
+  "brake_lining",
+  "brake_caliper",
+  "main_wheel_tire",
+  "wheel_bearing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "تسحب طائرة مكابحها مشدودة ولم تتحرك بعد. ما الصحيح عن الاحتكاك؟",
+   "q_en": "You pull an aircraft whose brakes are set and it has not moved yet. Which is right about the friction?",
+   "choices_ar": [
+    "يساوي شدّك ويكبر معه حتى حد",
+    "ثابت من أول لحظة",
+    "صفر لأن الطائرة لا تتحرك",
+    "أصغر من الاحتكاك التدحرجي"
+   ],
+   "choices_en": [
+    "It equals your pull and grows with it up to a limit",
+    "It is constant from the first moment",
+    "It is zero because the aircraft does not move",
+    "It is smaller than rolling friction"
+   ],
+   "answer": 0,
+   "explain_ar": "الاحتكاك الساكن يعادل القوة المؤثرة ما دام الجسم ساكناً، وله حد أقصى.",
+   "explain_en": "Static friction balances the applied force while the body is still, and it has a limit."
+  },
+  {
+   "q_ar": "لماذا تطول مسافة التوقف حين تُقفل العجلات؟",
+   "q_en": "Why does the stopping distance grow when the wheels lock?",
+   "choices_ar": [
+    "لأن وزن الطائرة ينقص",
+    "لأن القرص يبرد",
+    "لأن الإطار ينزلق، والانزلاقي أقل من الساكن",
+    "لأن المحامل تتوقف عن العمل"
+   ],
+   "choices_en": [
+    "Because the weight of the aircraft falls",
+    "Because the disc cools down",
+    "Because the tire slides, and sliding friction is less than static friction",
+    "Because the bearings stop working"
+   ],
+   "answer": 2,
+   "explain_ar": "العجلة الدائرة تمسك المدرج باحتكاك ساكن، والمقفلة تنزلق باحتكاك أقل.",
+   "explain_en": "A turning wheel grips the runway with static friction, and a locked one slides with less friction."
+  },
+  {
+   "q_ar": "كتلة على أرض مستوية، وضاعفت الوزن فوقها. ماذا يحدث لقوة الاحتكاك الانزلاقي؟",
+   "q_en": "A block is on level ground and you double the weight on it. What happens to the sliding friction force?",
+   "choices_ar": [
+    "تبقى كما هي",
+    "تتضاعف",
+    "تصير النصف",
+    "تختفي"
+   ],
+   "choices_en": [
+    "It stays the same",
+    "It doubles",
+    "It becomes half",
+    "It disappears"
+   ],
+   "answer": 1,
+   "explain_ar": "القوة تساوي المعامل في القوة العمودية، والقوة العمودية تضاعفت.",
+   "explain_en": "The force is the coefficient times the normal force, and the normal force doubled."
+  },
+  {
+   "q_ar": "ما وظيفة البكرات المخروطية في محمل العجلة؟",
+   "q_en": "What do the tapered rollers in the wheel bearing do?",
+   "choices_ar": [
+    "تزيد وزن العجلة",
+    "تضغط البطانات على القرص",
+    "تقفل العجلة عند الوقوف",
+    "تحوّل الانزلاق إلى تدحرج فيقل الاحتكاك"
+   ],
+   "choices_en": [
+    "They make the wheel heavier",
+    "They press the linings on the disc",
+    "They lock the wheel when parked",
+    "They turn sliding into rolling, so friction falls"
+   ],
+   "answer": 3,
+   "explain_ar": "التدحرج احتكاكه أصغر بكثير من الانزلاق، والشحم يكمل العمل.",
+   "explain_en": "Rolling has far less friction than sliding, and the grease completes the job."
+  },
+  {
+   "q_ar": "وقع زيت على بطانة مكبح العجلة اليسرى وحدها. ماذا تتوقع عند الفرملة؟",
+   "q_en": "Oil fell on the brake lining of the left wheel only. What do you expect when you brake?",
+   "choices_ar": [
+    "تنحرف الطائرة إلى اليمين لأن المكبح الأيمن أقوى",
+    "تنحرف إلى اليسار لأن الزيت أثقل",
+    "تقف أسرع من المعتاد",
+    "لا فرق، لأن السائل الهيدروليكي زيت أيضاً"
+   ],
+   "choices_en": [
+    "The aircraft swerves to the right, because the right brake is stronger",
+    "It swerves to the left, because the oil is heavier",
+    "It stops sooner than usual",
+    "No difference, because hydraulic fluid is also an oil"
+   ],
+   "answer": 0,
+   "explain_ar": "الاحتكاك قلّ في اليسار، فالجهة اليمنى تبطئ أكثر وتجرّ الأنف نحوها.",
+   "explain_en": "Friction fell on the left, so the right side slows more and pulls the nose toward it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-5 to 5-6"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, p. 9-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-42"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-1"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الكتلة: وزن {{fact:ex.block_weight}} ومعامل {{fact:ex.block_mu}} وقوة {{fact:ex.block_friction}}.",
+   "reason": "Proposed facts ex.block_* (facts.d/E105.json), the handbook's own example, read in GEN p. 5-5; the page calls the same number a coefficient of sliding friction and of starting friction. To be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "معامل الاحتكاك التدحرجي لإطار مطاط على الخرسانة نحو {{fact:friction.rolling_tire}}.",
+   "reason": "Proposed fact friction.rolling_tire (facts.d/E105.json), read in GEN p. 5-6; to be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

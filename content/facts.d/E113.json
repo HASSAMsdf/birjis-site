@@ -1,0 +1,8 @@
+[
+ {"key": "ex.panel_length", "value": 24, "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-18", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول لوح الأرضية."},
+ {"key": "ex.panel_width", "value": 12, "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-18", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض لوح الأرضية."},
+ {"key": "ex.panel_area", "value": 288, "unit": "sq in", "source_id": "GEN", "loc": "Chapter 3, p. 3-18", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مساحة اللوح الناتجة."},
+ {"key": "ex.bore", "value": 5.5, "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-22", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر الداخلي للأسطوانة."},
+ {"key": "ex.stroke", "value": 5.4, "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-22", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. شوط المكبس."},
+ {"key": "ex.disp_cylinder", "value": 128.29, "unit": "cu in", "source_id": "GEN", "loc": "Chapter 3, p. 3-22", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. إزاحة أسطوانة واحدة."}
+]

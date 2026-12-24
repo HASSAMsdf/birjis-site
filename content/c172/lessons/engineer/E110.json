@@ -1,0 +1,311 @@
+{
+ "id": "E110",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 110,
+ "title_ar": "الاهتزاز والرنين والقوة الطاردة",
+ "title_en": "Vibration, resonance and centrifugal force",
+ "ata": [
+  "61",
+  "71",
+  "51"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تفرّق بين تردد الاهتزاز وسعته.",
+  "أن تشرح لماذا تهتز قطعة بعنف عند دورات معيّنة ثم تهدأ فوقها.",
+  "أن تتوقع أثر مضاعفة الدورات على القوة الطاردة.",
+  "أن تستعمل مدى الدورات الذي يظهر فيه الاهتزاز دليلاً على مصدره."
+ ],
+ "objectives_en": [
+  "Tell the frequency of a vibration from its amplitude.",
+  "Explain why a part shakes violently at one RPM and calms down above it.",
+  "Predict what doubling the RPM does to the centrifugal force.",
+  "Use the RPM range in which a vibration appears as a clue to its source."
+ ],
+ "summary_ar": "لكل قطعة في السيسنا تردد تحب أن تهتز به. إذا وافقته نبضات المحرك كبرت الهزة بسرعة، وهذا هو الرنين. والقوة الطاردة تكبر مع مربع الدورات، فيصير خلل صغير في المروحة هزة كبيرة.",
+ "summary_en": "Every part of the Cessna has a frequency at which it likes to shake. If the pulses of the engine match it, the shaking grows fast, and this is resonance. And centrifugal force grows with the square of the RPM, so a small fault in the propeller becomes a big shake.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "هزة لا تظهر إلا هنا",
+   "heading_en": "A shake that appears only here",
+   "text": "يقول الطيار: «شيء في اللوحة يطن، لكن عند دورات واحدة فقط. أزيدها أو أنقصها قليلاً فيسكت». يشغّل الفني المحرك على دورات مختلفة ولا يسمع شيئاً، ثم يمر بتلك النقطة فيطن حامل صغير بقوة. لم يرتخِ البرغي في لحظة ثم يُشد وحده. ما حدث له اسم: رنين.",
+   "text_en": "The pilot says: \"Something in the panel buzzes, but only at one RPM. I add or take off a little, and it is quiet.\" The technician runs the engine at different RPM and hears nothing, then passes that point, and a small bracket buzzes loudly. A screw did not come loose for a moment and then tighten itself. What happened has a name: resonance."
+  },
+  {
+   "type": "text",
+   "heading": "تردد وسعة",
+   "heading_en": "Frequency and amplitude",
+   "text": "الاهتزاز (Vibration) حركة ذهاب وإياب تتكرر. نصفه برقمين. التردد (Frequency) كم مرة يتكرر في الثانية، والسعة (Amplitude) كم يبتعد عن مكانه في كل مرة.\n\nمن أين يأتي في السيسنا؟ محركها يبلغ {{fact:engine.power_rpm}}، أي 45 دورة كل ثانية. وفي كل دورة تشتعل أسطوانتان من الأربع، فتأتي 90 نبضة في الثانية. كل قطعة مثبتة على الطائرة تحس بهذه النبضات: الأنابيب، والحوامل، والهوائيات، والصفائح.",
+   "text_en": "Vibration is a back and forth motion that repeats. We describe it with two numbers. Frequency is how many times it repeats in a second, and amplitude is how far it moves from its place each time.\n\nWhere does it come from on the Cessna? Its engine reaches {{fact:engine.power_rpm}}, which is 45 turns every second. In each turn two of the four cylinders fire, so 90 pulses come every second. Every part fixed to the aircraft feels these pulses: pipes, brackets, antennas and skins."
+  },
+  {
+   "type": "text",
+   "heading": "الرنين: دفعة في وقتها",
+   "heading_en": "Resonance: a push at the right time",
+   "text": "ادفع أرجوحة دفعات صغيرة. إن جاءت كل دفعة مع عودتها ارتفعت كثيراً، وإن جاءت في غير وقتها لم يحدث شيء يُذكر. لكل قطعة تردد طبيعي (Natural frequency) تهتز به إن نقرتها وتركتها. القطعة القصيرة الصلبة ترددها أعلى، والطويلة المرنة أو الثقيلة ترددها أقل.\n\nحين يساوي تردد النبضات هذا التردد تصل كل دفعة في وقتها، فتكبر السعة أضعافاً: هذا هو الرنين (Resonance). وفوقه تهدأ القطعة من جديد، لأن الدفعات صارت أسرع من أن تتبعها.\n\nومن هنا تحذير من تعليمات الإصلاح: رقعة أقوى أو أصلب من الأصل ليست أفضل. هي تغيّر التردد الطبيعي للهيكل في ذلك المكان، وقد تنقله إلى دورات يعمل عليها المحرك كل يوم.",
+   "text_en": "Push a swing with small pushes. If each push comes as the swing returns, it goes very high; if it comes at the wrong time, almost nothing happens. Every part has a natural frequency at which it shakes if you tap it and let it go. A short, stiff part has a higher one, and a long, flexible or heavy part has a lower one.\n\nWhen the frequency of the pulses equals this one, every push arrives at the right time, and the amplitude grows many times over: this is resonance. Above it the part calms down again, because the pushes are now too fast for it to follow.\n\nThis gives a warning from the repair instructions: a patch that is stronger or stiffer than the original is not better. It changes the natural frequency of the structure at that place, and may move it to an RPM at which the engine runs every day."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "shake_rpm",
+   "caption": "ثلاث قطع على قاعدة واحدة يهزها ثقل صغير زائد على شفرة. الطول والهزة مبالغ فيهما.",
+   "caption_en": "Three parts on one base, shaken by a small extra weight on a blade. Lengths and shaking are exaggerated.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "دورات قليلة: الثقل الزائد يهز القاعدة، والقطع الثلاث تكاد لا تتحرك.",
+     "text_en": "Low RPM: the extra weight shakes the base, and the three parts hardly move."
+    },
+    {
+     "at": 0.24,
+     "show": 0.44,
+     "text": "الدورات توافق التردد الطبيعي للهوائي الطويل، فيهتز وحده بعنف.",
+     "text_en": "The RPM matches the natural frequency of the long antenna, and it alone shakes violently."
+    },
+    {
+     "at": 0.48,
+     "show": 0.7,
+     "text": "زد الدورات: يهدأ الهوائي، وتأتي نوبة الأنبوب الأقصر.",
+     "text_en": "Add RPM: the antenna calms down, and it is the turn of the shorter pipe."
+    },
+    {
+     "at": 0.76,
+     "show": 1,
+     "text": "وانظر إلى السهم على المروحة: ضعف الدورات يعني أربعة أمثال القوة الطاردة.",
+     "text_en": "And look at the arrow on the propeller: twice the RPM means four times the centrifugal force."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "القوة الطاردة",
+   "heading_en": "Centrifugal force",
+   "text": "اربط حجراً بخيط وأدره. الخيط يشد الحجر إلى المركز ليبقيه على الدائرة: هذه القوة الجاذبة المركزية (Centripetal force). والحجر يشد الخيط إلى الخارج بالمقدار نفسه: هذه القوة الطاردة (Centrifugal force). هي أكبر قوة تقع على المروحة (Propeller)، وتحاول أن تقلع الشفرتين من وسطها.\n\nمقدارها يكبر مع الكتلة، ويكبر مع مربع السرعة. ضاعف الدورات تصير أربعة أمثال. مثال الكتاب: وزن {{fact:ex.spin_weight}} على دائرة نصف قطرها {{fact:ex.spin_radius}} بسرعة {{fact:ex.spin_speed}} يشد إلى الخارج بقوة {{fact:ex.spin_force}}.\n\nالشفرتان المتساويتان تتعادلان. فإن نقص من إحداهما شيء، أو علق طين في مخروط المروحة، بقي فرق صغير يدور مع العمود ويهز المحرك مرة في كل دورة، ويكبر بسرعة مع الدورات. لهذا تُوازن المروحة، كما في الدرس E090.",
+   "text_en": "Tie a stone to a string and swing it round. The string pulls the stone toward the center to keep it on the circle: this is centripetal force. The stone pulls the string outward by the same amount: this is centrifugal force. It is the largest force on the propeller, and it tries to tear the two blades out of the hub.\n\nIt grows with the mass, and it grows with the square of the speed. Double the RPM and it becomes four times as large. The handbook's example: a weight of {{fact:ex.spin_weight}} on a circle with a radius of {{fact:ex.spin_radius}} at a speed of {{fact:ex.spin_speed}} pulls outward with a force of {{fact:ex.spin_force}}.\n\nTwo equal blades cancel each other. If something is missing from one of them, or mud sticks inside the spinner, a small difference is left that turns with the shaft and shakes the engine once in every turn, and it grows fast with the RPM. This is why the propeller is balanced, as in lesson E090."
+  },
+  {
+   "type": "show3d",
+   "label": "المروحة ومخروطها، والقاعدة التي تحمل المحرك وتخفف هزّته",
+   "label_en": "The propeller and its spinner, and the mount that carries the engine and softens its shaking",
+   "parts": [
+    "propeller",
+    "spinner",
+    "engine_mount"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ الاهتزاز قبل أن تفتح شيئاً",
+   "title_en": "Read the vibration before you open anything",
+   "items": [
+    "اسأل: في كل الدورات أم في مدى ضيق؟",
+    "في كل الدورات مع تغير في الشدة: ابدأ بالمروحة، تتبعها وزاويتها وتوازنها.",
+    "في مدى ضيق فقط: فكّر في الرنين، قطعة أو توافق بين المحرك والمروحة.",
+    "اسأل: متى بدأ، وماذا تغيّر قبله؟ مروحة بُدّلت أو حامل فُك أو رقعة أُضيفت.",
+    "سجّل الدورات التي سمعته عندها، فهي أول ما يحتاجه من يأتي بعدك."
+   ],
+   "items_en": [
+    "Ask: at every RPM, or in a narrow range?",
+    "At every RPM with a changing strength: start with the propeller, its track, blade angle and balance.",
+    "In a narrow range only: think of resonance, in a part or in the match of engine and propeller.",
+    "Ask: when did it start, and what changed before it? A propeller replaced, a bracket removed, a patch added.",
+    "Write down the RPM at which you heard it; it is the first thing the next person needs."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "مدى دورات ممنوع",
+   "title_en": "A forbidden RPM range",
+   "text": "في بعض الطائرات المكبسية لوحة تمنع البقاء في مدى معيّن من الدورات، لأن المروحة ترنّ فيه وقد تنكسر. اعبره بسرعة ولا تستقر عليه. واقرأ دائماً كتيب طائرتك أنت، فالمنع يتبع تركيبة المحرك والمروحة.",
+   "text_en": "Some piston aircraft carry a placard that forbids staying in a certain RPM range, because the propeller resonates there and may break. Pass through it quickly and do not settle on it. Always read the handbook of your own aircraft, because the limit follows the combination of engine and propeller."
+  },
+  {
+   "type": "text",
+   "heading": "كيف نهدّئ الاهتزاز؟",
+   "heading_en": "How do we calm vibration?",
+   "text": "ثلاث طرق في السيسنا. نقلل المصدر: مروحة موزونة ومحرك منتظم. ونعزله: عازل الاهتزاز (Vibration isolator) المطاطي بين المحرك وقاعدته، ودرسه E069. ونمتصه: مخمد الاهتزاز (Shimmy damper) على العجلة الأمامية يحوّل الهزة إلى حرارة، ودرسه E057. وما يبقى يُتعب المعدن مع الوقت، ولهذا نبحث عن شقوق صغيرة قرب نقاط التثبيت.",
+   "text_en": "There are three ways on the Cessna. We reduce the source: a balanced propeller and an even-running engine. We isolate it: the rubber vibration isolator between the engine and its mount, lesson E069. And we absorb it: the shimmy damper on the nosewheel turns the shaking into heat, lesson E057. What is left tires the metal with time, and this is why we look for small cracks near the attachment points."
+  },
+  {
+   "type": "check",
+   "q_ar": "حامل كان يطن عند دورات منخفضة. قصّره الفني وجعله أصلب، فسكت هناك. هل انتهت المشكلة؟",
+   "q_en": "A bracket buzzed at a low RPM. The technician made it shorter and stiffer, and there it is quiet. Is the problem solved?",
+   "a_ar": "ليس بالضرورة. ارتفع تردده الطبيعي، وقد يرن الآن عند دورات أعلى، ربما دورات الطيران نفسها. الإصلاح يكون ببيانات معتمدة ثم بتجربة على كل المدى.",
+   "a_en": "Not necessarily. Its natural frequency has gone up, and it may now resonate at a higher RPM, perhaps the one used in cruise. The repair follows approved data and is then tried over the whole range."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تظن أن الهزة تكبر دائماً مع الدورات. الرنين له قمة ثم هدوء.\n\nثانياً: أن تعالج الطنين بشد البرغي أكثر من حده.\n\nثالثاً: أن تظن أن ضعف الدورات يعني ضعف القوة الطاردة. هي أربعة أمثال.\n\nرابعاً: أن تعد الاهتزاز إزعاجاً فقط. هو بداية كسر.",
+   "text_en": "First: thinking that shaking always grows with RPM. Resonance has a peak and then calm.\n\nSecond: curing a buzz by tightening the screw beyond its limit.\n\nThird: thinking that twice the RPM means twice the centrifugal force. It is four times.\n\nFourth: calling vibration only a nuisance. It is the start of a break."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "لكل قطعة تردد طبيعي. إذا وافقته النبضات كبرت السعة أضعافاً، وفوقه تهدأ. والقوة الطاردة تكبر مع مربع الدورات، ففرق صغير في المروحة هزة كبيرة. اسأل أولاً: عند أي دورات؟",
+   "text_en": "Every part has a natural frequency. If the pulses match it, the amplitude grows many times over, and above it the part calms down. Centrifugal force grows with the square of the RPM, so a small difference in the propeller is a big shake. Ask first: at which RPM?"
+  }
+ ],
+ "key_terms": [
+  "vibration",
+  "natural_frequency",
+  "resonance",
+  "centrifugal_force",
+  "vibration_isolator",
+  "shimmy_damper",
+  "propeller"
+ ],
+ "facts_used": [
+  "engine.power_rpm",
+  "ex.spin_weight",
+  "ex.spin_radius",
+  "ex.spin_speed",
+  "ex.spin_force"
+ ],
+ "parts": [
+  "propeller",
+  "spinner",
+  "engine_mount",
+  "shimmy_damper"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "قطعة تهتز بعنف عند دورات واحدة وتهدأ فوقها وتحتها. ما التفسير؟",
+   "q_en": "A part shakes violently at one RPM and is calm above and below it. What explains it?",
+   "choices_ar": [
+    "المحرك يتوقف عند تلك الدورات",
+    "تردد النبضات وافق ترددها الطبيعي",
+    "القوة الطاردة اختفت",
+    "القطعة صارت أثقل"
+   ],
+   "choices_en": [
+    "The engine stops at that RPM",
+    "The frequency of the pulses matched its natural frequency",
+    "The centrifugal force disappeared",
+    "The part became heavier"
+   ],
+   "answer": 1,
+   "explain_ar": "هذا هو الرنين: كل دفعة تأتي في وقتها فتكبر السعة.",
+   "explain_en": "This is resonance: every push comes at the right time, and the amplitude grows."
+  },
+  {
+   "q_ar": "ضاعفت دورات المروحة. ماذا يحدث للقوة الطاردة على الشفرة؟",
+   "q_en": "You double the RPM of the propeller. What happens to the centrifugal force on the blade?",
+   "choices_ar": [
+    "تبقى كما هي",
+    "تتضاعف",
+    "تصير النصف",
+    "تصير أربعة أمثال"
+   ],
+   "choices_en": [
+    "It stays the same",
+    "It doubles",
+    "It becomes half",
+    "It becomes four times as large"
+   ],
+   "answer": 3,
+   "explain_ar": "تتبع مربع السرعة: اثنان في اثنين يساوي أربعة.",
+   "explain_en": "It follows the square of the speed: two times two is four."
+  },
+  {
+   "q_ar": "أي قطعة ترددها الطبيعي أعلى، والمادة واحدة؟",
+   "q_en": "Which part has the higher natural frequency, if the material is the same?",
+   "choices_ar": [
+    "القصيرة الصلبة",
+    "الطويلة المرنة",
+    "الطويلة وفي طرفها ثقل",
+    "كلها متساوية"
+   ],
+   "choices_en": [
+    "The short, stiff one",
+    "The long, flexible one",
+    "The long one with a weight at its end",
+    "They are all equal"
+   ],
+   "answer": 0,
+   "explain_ar": "الصلابة ترفع التردد، والكتلة والطول يخفضانه.",
+   "explain_en": "Stiffness raises the frequency; mass and length lower it."
+  },
+  {
+   "q_ar": "اهتزاز في كل مدى الدورات تتغير شدته فقط. أين تبدأ البحث؟",
+   "q_en": "A vibration over the whole RPM range, only its strength changes. Where do you start looking?",
+   "choices_ar": [
+    "في إطار العجلة الأمامية",
+    "في مقياس الدورات",
+    "في المروحة: التتبع والزاوية والتوازن",
+    "في مقابس الراديو"
+   ],
+   "choices_en": [
+    "At the nose tire",
+    "At the tachometer",
+    "At the propeller: track, blade angle and balance",
+    "At the radio connectors"
+   ],
+   "answer": 2,
+   "explain_ar": "خلل المروحة يهز في كل الدورات، والرنين يظهر في مدى ضيق.",
+   "explain_en": "A propeller fault shakes at every RPM, while resonance appears in a narrow range."
+  },
+  {
+   "q_ar": "لماذا لا تجعل رقعة الإصلاح أصلب من الأصل؟",
+   "q_en": "Why not make a repair patch stiffer than the original?",
+   "choices_ar": [
+    "لأنها تنقص الوزن",
+    "لأن الطلاء لا يثبت عليها",
+    "لأنها تمنع الهواء",
+    "لأنها تركّز الإجهاد وتغيّر التردد الطبيعي للهيكل"
+   ],
+   "choices_en": [
+    "Because it reduces the weight",
+    "Because paint does not stick to it",
+    "Because it blocks the air",
+    "Because it concentrates stress and changes the natural frequency of the structure"
+   ],
+   "answer": 3,
+   "explain_ar": "الإصلاح يعيد القوة الأصلية، لا أقل منها ولا أصلب.",
+   "explain_en": "A repair restores the original strength, neither less nor stiffer."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-17 to 5-18 and pp. 5-31 to 5-32"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-25; Chapter 7, pp. 7-3 to 7-4 and p. 7-22; Chapter 8, p. 8-17"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, paragraph 4-50, p. 4-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, engine operating limits"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال القوة الطاردة: وزن {{fact:ex.spin_weight}} ونصف قطر {{fact:ex.spin_radius}} وسرعة {{fact:ex.spin_speed}} وقوة {{fact:ex.spin_force}}.",
+   "reason": "Proposed facts ex.spin_* (facts.d/E110.json), the handbook's own example, read in GEN pp. 5-17 to 5-18 and recalculated; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "القطعة القصيرة الصلبة ترددها الطبيعي أعلى، والطويلة أو الثقيلة أقل.",
+   "reason": "Plain mechanics of vibration. The handbook pages that were read say that stiffness changes the resonant frequency (AC 43.13-1B, 4-50) but not in which direction; a page that says it should be added."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

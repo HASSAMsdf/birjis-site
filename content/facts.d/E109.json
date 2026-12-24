@@ -1,0 +1,38 @@
+[
+ {
+  "key": "ex.bottle_p1",
+  "value": 750,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "needs_review",
+  "note": "مثال الكتاب: ضغط مقاس قبل التسخين"
+ },
+ {
+  "key": "ex.bottle_t1",
+  "value": 70,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "needs_review",
+  "note": "مثال الكتاب: الحرارة الأولى"
+ },
+ {
+  "key": "ex.bottle_p2",
+  "value": 851,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "needs_review",
+  "note": "مثال الكتاب: ضغط مقاس بعد التسخين"
+ },
+ {
+  "key": "ex.bottle_t2",
+  "value": 140,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "needs_review",
+  "note": "مثال الكتاب: الحرارة الثانية"
+ }
+]

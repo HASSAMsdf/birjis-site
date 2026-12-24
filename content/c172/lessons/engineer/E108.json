@@ -1,0 +1,311 @@
+{
+ "id": "E108",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 108,
+ "title_ar": "الضغط: المطلق والمقاس والتفاضلي",
+ "title_en": "Pressure: absolute, gauge and differential",
+ "ata": [
+  "32",
+  "34",
+  "37"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تعرّف الضغط بأنه قوة على مساحة، وتحسبه من مثال بسيط.",
+  "أن تحوّل بين الضغط المقاس والضغط المطلق.",
+  "أن تشرح لماذا يقرأ مقياس الإطار الفارغ صفراً وفيه هواء.",
+  "أن تصنّف أجهزة السيسنا: مطلق، أو مقاس، أو تفاضلي."
+ ],
+ "objectives_en": [
+  "Define pressure as force on an area, and work it out from a simple example.",
+  "Convert between gauge pressure and absolute pressure.",
+  "Explain why the gauge on a flat tire reads zero although there is air in it.",
+  "Sort the instruments of the Cessna: absolute, gauge or differential."
+ ],
+ "summary_ar": "كل رقم ضغط يجيب عن سؤال: أكثر من ماذا؟ من الفراغ التام فهو مطلق، ومن الهواء حولك فهو مقاس، ومن نقطة أخرى فهو تفاضلي. إطار السيسنا ومقياس ارتفاعها وعداد سرعتها أمثلة على الثلاثة.",
+ "summary_en": "Every pressure number answers a question: more than what? More than a perfect vacuum, and it is absolute; more than the air around you, and it is gauge; more than another point, and it is differential. The Cessna's tire, altimeter and airspeed indicator are examples of the three.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "إطار فارغ ليس فارغاً",
+   "heading_en": "A flat tire is not empty",
+   "text": "إطار السيسنا على الأرض منبسط، ومقياس الضغط يقرأ صفراً. هل فيه هواء؟ نعم، وضغطه مثل ضغط الهواء من حولك تماماً. المقياس لا يكذب، لكنه يجيب عن سؤال آخر: كم يزيد ما في الداخل على ما في الخارج؟ من لا يعرف أي سؤال يجيب عنه جهازه يقرأ رقماً صحيحاً ويفهمه خطأ.",
+   "text_en": "The Cessna's tire is flat on the ground, and the pressure gauge reads zero. Is there air in it? Yes, and its pressure is exactly the pressure of the air around you. The gauge does not lie, but it answers another question: by how much is the inside more than the outside? Whoever does not know which question his instrument answers reads a right number and understands it wrongly."
+  },
+  {
+   "type": "text",
+   "heading": "الضغط قوة على مساحة",
+   "heading_en": "Pressure is force on an area",
+   "text": "الضغط (Pressure) هو القوة مقسومة على المساحة التي تقع عليها. مثال الكتاب: وزن {{fact:ex.press_load}} على مساحة {{fact:ex.press_area}} يعطي {{fact:ex.press_result}}. الوزن نفسه على مساحة أصغر يعطي ضغطاً أكبر، ولهذا يخدش كعب ضيق سطحاً يحمل قدماً كاملة بلا ضرر.\n\nوالهواء يضغط أيضاً لأن فوقك عموداً منه يصل إلى آخر الغلاف الجوي. في اليوم القياسي عند سطح البحر يساوي الضغط الجوي (Atmospheric pressure) {{fact:atm.sl_psi}}، ويكتبه الطيارون بوحدة أخرى: {{fact:isa.sl_press_inhg}}. وكلما صعدت قصر العمود الذي فوقك فقل الضغط: على ارتفاع عشرة آلاف قدم يبقى منه نحو الثلثين.",
+   "text_en": "Pressure is the force divided by the area it acts on. The handbook's example: a weight of {{fact:ex.press_load}} on an area of {{fact:ex.press_area}} gives {{fact:ex.press_result}}. The same weight on a smaller area gives more pressure, which is why a narrow heel dents a surface that carries a whole foot without harm.\n\nAir presses too, because above you stands a column of it that reaches to the end of the atmosphere. On a standard day at sea level, atmospheric pressure is {{fact:atm.sl_psi}}, and pilots write it in another unit: {{fact:isa.sl_press_inhg}}. The higher you climb, the shorter the column above you and the lower the pressure: at an altitude of ten thousand feet about two thirds of it are left."
+  },
+  {
+   "type": "text",
+   "heading": "المطلق والمقاس",
+   "heading_en": "Absolute and gauge",
+   "text": "الضغط المطلق (Absolute pressure) يبدأ العد من الفراغ التام، حيث لا هواء ولا ضغط. والضغط المقاس (Gauge pressure) يبدأ العد من ضغط الهواء حولك. والعلاقة بينهما جمع بسيط: المطلق = المقاس + ضغط الجو.\n\nخذ إطار السيسنا الأمامي: ضغطه {{fact:tire.nose_pressure}}، وهذا مقاس. أضف {{fact:atm.sl_psi}} فيكون المطلق 59.7 بالوحدة نفسها. الفني يستعمل الرقم الأول لأن ما يحمل الطائرة هو الزيادة على الخارج. والرقم الثاني تحتاجه في قوانين الغازات فقط، ودرسها E109.",
+   "text_en": "Absolute pressure starts counting from a perfect vacuum, where there is no air and no pressure. Gauge pressure starts counting from the pressure of the air around you. The relation between them is a simple sum: absolute = gauge + atmospheric.\n\nTake the Cessna's nose tire: its pressure is {{fact:tire.nose_pressure}}, and this is gauge pressure. Add {{fact:atm.sl_psi}} and the absolute pressure is 59.7 in the same unit. The technician uses the first number, because what carries the aircraft is the surplus over the outside. The second one you need only in the gas laws, and their lesson is E109."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "pressure_zero",
+   "caption": "كل عمود يقف على الفراغ التام. المقياس لا يرى إلا الجزء الأصفر.",
+   "caption_en": "Each column stands on a perfect vacuum. The gauge sees only the amber part.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "إطار منبسط: الضغط في الداخل مثل الخارج، فلا فرق، والمقياس يقرأ صفراً.",
+     "text_en": "A flat tire: the pressure inside is the same as outside, so there is no difference and the gauge reads zero."
+    },
+    {
+     "at": 0.22,
+     "show": 0.45,
+     "text": "تنفخه إلى {{fact:tire.nose_pressure}}: هذا هو المقاس، أي الزيادة على الجو. والمطلق هو العمود كله من الفراغ.",
+     "text_en": "You inflate it to {{fact:tire.nose_pressure}}: this is gauge pressure, the surplus over the atmosphere. Absolute is the whole column from the vacuum up."
+    },
+    {
+     "at": 0.47,
+     "show": 0.7,
+     "text": "تصعد الطائرة فيهبط عمود الجو. لم يدخل الإطار هواء، ومع ذلك زادت قراءة المقياس.",
+     "text_en": "The aircraft climbs and the outside column sinks. No air went into the tire, and yet the gauge reads more."
+    },
+    {
+     "at": 0.74,
+     "show": 1,
+     "text": "وفي نظام الفاكيوم ينزل الداخل تحت الجو (الرسم مكبّر): المقياس يقرأ مقدار النقص.",
+     "text_en": "In the vacuum system the inside falls below the atmosphere (drawn larger): the gauge reads how far it has dropped."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "صمام الإطار الأمامي: هنا يوضع المقياس فيقرأ الزيادة على الخارج",
+   "label_en": "The valve of the nose tire: the gauge goes here and reads the surplus over the outside",
+   "parts": [
+    "nose_wheel_tire",
+    "tire_valve"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "التفاضلي: الفرق بين نقطتين",
+   "heading_en": "Differential: the gap between two points",
+   "text": "الضغط التفاضلي (Differential pressure) فرق بين ضغطين في مكانين، ولا يهم كم كل واحد منهما. عداد السرعة (Airspeed indicator) مثال: يدخله الضغط الكلي من أنبوب البيتو والضغط الساكن من الفتحة الجانبية، ولا يعرض إلا الفرق بينهما. الطائرة واقفة: الضغطان متساويان والعداد صفر. راجع الدرس E094.\n\nومقياس الفاكيوم (Suction gauge) يقيس كم نقص ضغط النظام عن الجو: من {{fact:vac.normal}} في التشغيل الطبيعي. الفراغ هنا ليس شيئاً يسحب، بل ضغط أقل، والهواء الخارجي هو الذي يندفع نحوه، ويدير في طريقه الجيروسكوبات.",
+   "text_en": "Differential pressure is the difference between two pressures in two places, and it does not matter how large each of them is. The airspeed indicator is an example: it takes in the total pressure from the pitot tube and the static pressure from the port on the side, and shows only the difference. With the aircraft standing still, the two are equal and the indicator reads zero. See lesson E094.\n\nThe suction gauge measures how far the pressure of the system has dropped below the atmosphere: {{fact:vac.normal}} in normal operation. The vacuum here is not something that pulls, but a lower pressure, and it is the outside air that rushes toward it and spins the gyros on its way."
+  },
+  {
+   "type": "steps",
+   "title": "أي سؤال يجيب عنه الجهاز؟",
+   "title_en": "Which question does the instrument answer?",
+   "items": [
+    "مقياس الارتفاع (Altimeter): مطلق. فيه علبة مفرغة مغلقة، والهواء الساكن يضغط عليها.",
+    "ضغط الزيت: مقاس. والمحرك متوقف يقرأ صفراً.",
+    "ضغط الإطار والدعامة الأمامية: مقاس.",
+    "عداد السرعة: تفاضلي، بين الكلي والساكن.",
+    "مقياس الفاكيوم: تفاضلي، بين النظام والجو."
+   ],
+   "items_en": [
+    "The altimeter: absolute. It has a sealed capsule emptied of air, and the static air presses on it.",
+    "Oil pressure: gauge. With the engine stopped it reads zero.",
+    "The pressure of the tire and of the nose strut: gauge.",
+    "The airspeed indicator: differential, between total and static.",
+    "The suction gauge: differential, between the system and the atmosphere."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "ثلاثة أجهزة وثلاثة أسئلة: السرعة والارتفاع والفاكيوم",
+   "label_en": "Three instruments and three questions: airspeed, altitude and vacuum",
+   "panel": "classic",
+   "hotspots": [
+    "asi",
+    "altimeter",
+    "ammeter_vacuum"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تتجاوز المقياس بحدسك",
+   "title_en": "Do not outguess the gauge",
+   "text": "إذا قرأ مقياس صفراً والقطعة ما زالت مشدودة، فلا تفترض أنها فرغت. تأكد أولاً أن المقياس سليم وأن الصمام مفتوح. دعامة أو إطار فيهما ضغط يقذفان الأجزاء إن فُتحا.",
+   "text_en": "If a gauge reads zero and the part is still tight, do not assume that it is empty. First make sure that the gauge is sound and the valve is open. A strut or a tire with pressure in it throws its parts out when it is opened."
+  },
+  {
+   "type": "check",
+   "q_ar": "نفخت إطاراً عند سطح البحر، ثم طارت الطائرة إلى مطار جبلي وبقيت حرارة الإطار كما هي. ماذا يقرأ المقياس هناك؟",
+   "q_en": "You inflated a tire at sea level, then the aircraft flew to a mountain airfield, and the tire kept the same temperature. What does the gauge read there?",
+   "a_ar": "أكثر قليلاً. الهواء داخله لم يتغير فالضغط المطلق ثابت، لكن الجو خف، فكبرت الزيادة التي يقيسها المقياس.",
+   "a_en": "A little more. The air inside has not changed, so the absolute pressure is the same, but the atmosphere is thinner, so the surplus that the gauge measures has grown."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تفهم الصفر على المقياس «لا هواء». هو «لا فرق».\n\nثانياً: أن تجمع ضغط الجو على رقم في دليل الصيانة. الدليل يكتب المقاس ما لم يقل غير ذلك.\n\nثالثاً: أن تقول إن الفاكيوم يشفط. الضغط الأعلى هو الذي يدفع.\n\nرابعاً: أن تقارن قراءتين بوحدتين مختلفتين. {{fact:unit.psi_inhg}} تقابل رطلاً واحداً على الإنش المربع.",
+   "text_en": "First: reading zero on a gauge as \"no air\". It means \"no difference\".\n\nSecond: adding atmospheric pressure to a number in the maintenance manual. The manual gives gauge pressure unless it says otherwise.\n\nThird: saying that a vacuum sucks. It is the higher pressure that pushes.\n\nFourth: comparing two readings in different units. {{fact:unit.psi_inhg}} corresponds to one pound per square inch."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الضغط قوة على مساحة. المطلق يُعد من الفراغ، والمقاس من الجو، والتفاضلي من نقطة أخرى. المطلق يساوي المقاس زائد ضغط الجو. الإطار والزيت يُقرآن مقاسين، والارتفاع مطلقاً، والسرعة والفاكيوم فرقين.",
+   "text_en": "Pressure is force on an area. Absolute is counted from a vacuum, gauge from the atmosphere, and differential from another point. Absolute equals gauge plus atmospheric. Tires and oil are read as gauge pressure, altitude as absolute, and airspeed and vacuum as differences."
+  }
+ ],
+ "key_terms": [
+  "atmospheric_pressure",
+  "absolute_pressure",
+  "gauge_pressure",
+  "differential_pressure",
+  "airspeed_indicator",
+  "suction_gauge"
+ ],
+ "facts_used": [
+  "ex.press_load",
+  "ex.press_area",
+  "ex.press_result",
+  "atm.sl_psi",
+  "isa.sl_press_inhg",
+  "tire.nose_pressure",
+  "vac.normal",
+  "unit.psi_inhg"
+ ],
+ "parts": [
+  "nose_wheel_tire",
+  "tire_valve",
+  "pitot_static"
+ ],
+ "cockpit": [
+  "asi",
+  "altimeter",
+  "ammeter_vacuum"
+ ],
+ "quiz": [
+  {
+   "q_ar": "مقياس على إطار منبسط يقرأ صفراً. ما الضغط المطلق في داخله؟",
+   "q_en": "A gauge on a flat tire reads zero. What is the absolute pressure inside it?",
+   "choices_ar": [
+    "يساوي ضغط الجو",
+    "صفر",
+    "أقل من ضغط الجو",
+    "ضعف ضغط الجو"
+   ],
+   "choices_en": [
+    "It equals atmospheric pressure",
+    "Zero",
+    "Less than atmospheric pressure",
+    "Twice atmospheric pressure"
+   ],
+   "answer": 0,
+   "explain_ar": "المطلق = المقاس + الجو، والمقاس صفر، فيبقى ضغط الجو.",
+   "explain_en": "Absolute = gauge + atmospheric, and gauge is zero, so atmospheric pressure is left."
+  },
+  {
+   "q_ar": "أي جهاز في السيسنا يقيس الضغط المطلق؟",
+   "q_en": "Which instrument of the Cessna measures absolute pressure?",
+   "choices_ar": [
+    "مقياس ضغط الزيت",
+    "عداد السرعة",
+    "مقياس الارتفاع",
+    "مقياس ضغط الإطار"
+   ],
+   "choices_en": [
+    "The oil pressure gauge",
+    "The airspeed indicator",
+    "The altimeter",
+    "The tire gauge"
+   ],
+   "answer": 2,
+   "explain_ar": "علبته المفرغة تقارن الهواء الساكن بالفراغ.",
+   "explain_en": "Its evacuated capsule compares the static air with a vacuum."
+  },
+  {
+   "q_ar": "طائرة واقفة بلا ريح. لماذا يقرأ عداد السرعة صفراً؟",
+   "q_en": "An aircraft is parked with no wind. Why does the airspeed indicator read zero?",
+   "choices_ar": [
+    "لأن الهواء بلا ضغط",
+    "لأن العداد مطفأ كهربائياً",
+    "لأن ضغط الجو لا يدخل الأنبوب",
+    "لأن الضغط الكلي يساوي الساكن فلا فرق"
+   ],
+   "choices_en": [
+    "Because the air has no pressure",
+    "Because the indicator is switched off",
+    "Because atmospheric pressure does not enter the tube",
+    "Because total and static pressure are equal, so there is no difference"
+   ],
+   "answer": 3,
+   "explain_ar": "الجهاز تفاضلي: يعرض الفرق، والفرق صفر.",
+   "explain_en": "The instrument is differential: it shows the difference, and the difference is zero."
+  },
+  {
+   "q_ar": "الوزن نفسه وُضع على نصف المساحة. ماذا يحدث للضغط؟",
+   "q_en": "The same weight is put on half the area. What happens to the pressure?",
+   "choices_ar": [
+    "ينقص إلى النصف",
+    "يتضاعف",
+    "لا يتغير",
+    "يصير صفراً"
+   ],
+   "choices_en": [
+    "It falls to half",
+    "It doubles",
+    "It does not change",
+    "It becomes zero"
+   ],
+   "answer": 1,
+   "explain_ar": "الضغط قوة على مساحة. نصّف المساحة يتضاعف الضغط.",
+   "explain_en": "Pressure is force on area. Halve the area and the pressure doubles."
+  },
+  {
+   "q_ar": "ماذا يعني رقم على مقياس الفاكيوم؟",
+   "q_en": "What does a number on the suction gauge mean?",
+   "choices_ar": [
+    "كم نقص ضغط النظام عن ضغط الجو",
+    "كم بقي من الهواء في النظام",
+    "سرعة المضخة",
+    "الضغط المطلق في الجيروسكوب"
+   ],
+   "choices_en": [
+    "How far the pressure of the system is below the atmosphere",
+    "How much air is left in the system",
+    "The speed of the pump",
+    "The absolute pressure in the gyro"
+   ],
+   "answer": 0,
+   "explain_ar": "هو قراءة تفاضلية تحت ضغط الجو، بوحدة إنش زئبق.",
+   "explain_en": "It is a differential reading below atmospheric pressure, in inches of mercury."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-22 to 5-23 and p. 5-34"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-6 to 10-7 and p. 10-10"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-45; Section 8, tire pressure"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الضغط: وزن {{fact:ex.press_load}} على {{fact:ex.press_area}} يعطي {{fact:ex.press_result}}.",
+   "reason": "Proposed facts ex.press_* (facts.d/E108.json), the handbook's own example, read in GEN p. 5-22; to be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

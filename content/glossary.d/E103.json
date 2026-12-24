@@ -1,0 +1,23 @@
+[
+ {
+  "id": "lever",
+  "en": "Lever (simple machine)",
+  "ar": "الرافعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "fulcrum",
+  "en": "Fulcrum",
+  "ar": "المرتكز",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "mechanical_advantage",
+  "en": "Mechanical advantage",
+  "ar": "الفائدة الميكانيكية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

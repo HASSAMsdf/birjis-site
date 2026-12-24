@@ -1,0 +1,315 @@
+{
+ "id": "E101",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 101,
+ "title_ar": "الكتلة والوزن والكثافة",
+ "title_en": "Mass, weight and density",
+ "ata": [
+  "08",
+  "28"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تفرّق بين الكتلة والوزن، وتشرح لماذا يتغير الوزن ولا تتغير الكتلة.",
+  "أن تحسب الكثافة من الوزن والحجم، وتقرأ الكثافة النسبية لمادة.",
+  "أن تحوّل غالونات الوقود في سيسنا 172S إلى وزن يدخل حساب الحمولة.",
+  "أن تشرح لماذا يُختار معدن كثيف لثقل موازنة الجنيح ومعدن خفيف للهيكل."
+ ],
+ "objectives_en": [
+  "Tell mass from weight, and explain why weight can change while mass does not.",
+  "Work out density from weight and volume, and read the specific gravity of a material.",
+  "Turn the gallons of fuel in a Cessna 172S into a weight for the loading calculation.",
+  "Explain why a dense metal is chosen for the aileron balance weight and a light one for the airframe."
+ ],
+ "summary_ar": "الكتلة مقدار المادة، والوزن قوة الجاذبية عليها، والكثافة وزن وحدة الحجم. بهذه الثلاثة تعرف كم يزن خزان ممتلئ، ولماذا يكفي ثقل صغير في مقدمة الجنيح، ولماذا ينزل الماء تحت الوقود.",
+ "summary_en": "Mass is the amount of matter, weight is the pull of gravity on it, and density is the weight of a unit of volume. With these three you know what a full tank weighs, why a small weight is enough in the nose of the aileron, and why water sinks under the fuel.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "خزان ممتلئ، فكم وزنه؟",
+   "heading_en": "A full tank: how much does it weigh?",
+   "text": "يعرض مقياس الوقود في سيسنا 172S الكمية بالغالونات، أما الوزن الأقصى للطائرة فمكتوب بالأرطال. لا يكفي إذن أن تعرف كم غالوناً في الخزان، بل يجب أن تعرف كم يزن الغالون. الجواب في ثلاث كلمات يخلط الناس بينها كل يوم: الكتلة والوزن والكثافة.\n\nمن يفرّق بينها يحسب الحمولة بلا تخمين، ويفهم لماذا يكفي ثقل صغير في مقدمة الجنيح، ولماذا يستقر الماء في قاع الخزان لا فوق الوقود.",
+   "text_en": "The fuel gauge of a Cessna 172S shows the quantity in gallons, but the maximum weight of the aircraft is written in pounds. So it is not enough to know how many gallons are in the tank; you must know what a gallon weighs. The answer lies in three words that people mix up every day: mass, weight and density.\n\nWhoever keeps them apart works out the loading without guessing, and understands why a small weight is enough in the nose of the aileron, and why water settles at the bottom of the tank and not on top of the fuel."
+  },
+  {
+   "type": "text",
+   "heading": "الكتلة ثابتة، والوزن قوة",
+   "heading_en": "Mass stays, weight is a force",
+   "text": "الكتلة (Mass) هي مقدار المادة في الجسم. خذ برغياً في يدك: ما فيه من معدن هو نفسه في الهنجر، وعلى قمة جبل، وفي مركبة فضائية. والوزن (Weight) قوة: هو شدّ الأرض لهذه المادة نحو مركزها. فالوزن حاصل ضرب الكتلة في تسارع الجاذبية، وإذا ضعفت الجاذبية نقص الوزن وبقيت الكتلة كما هي.\n\nعلى سطح الأرض يسير الاثنان معاً: جسم كتلته ضعف كتلة غيره، وزنه ضعف وزنه. لهذا يكفينا الميزان في الهنجر. لكن الكتلة هي التي تقاوم تغيير السرعة: طائرة خفيفة على عجلات ملساء تحتاج دفعة صغيرة لتتحرك، والطائرة المحمّلة تحتاج دفعة أكبر لتبلغ السرعة نفسها في الوقت نفسه.",
+   "text_en": "Mass is the amount of matter in a body. Take a bolt in your hand: the metal in it is the same in the hangar, on a mountain top and in a spacecraft. Weight is a force: it is the pull of the earth on this matter toward its center. So weight is mass multiplied by the acceleration of gravity, and if gravity gets weaker the weight falls while the mass stays as it is.\n\nOn the surface of the earth the two go together: a body with twice the mass of another has twice its weight. This is why a scale is enough for us in the hangar. But it is mass that resists a change of speed: a light aircraft on smooth wheels needs a small push to move, and a loaded aircraft needs a larger push to reach the same speed in the same time."
+  },
+  {
+   "type": "text",
+   "heading": "الكثافة: كم وزناً في هذا الحيز؟",
+   "heading_en": "Density: how much weight in this space?",
+   "text": "الكثافة (Density) وزن وحدة الحجم. اقسم وزن الجسم على حجمه تخرج كثافته. كثافة الماء مثلاً {{fact:water.density}}. والتعريف العلمي الدقيق يقسم الكتلة على الحجم، لكن ورشة الطيران التي تعمل بالأرطال تستعمل الوزن مباشرة.\n\nالماء مرجع سهل، لذلك نقيس المواد به. الكثافة النسبية (Specific gravity) هي نسبة كثافة المادة إلى كثافة الماء، ولا وحدة لها. إن كانت أكبر من الواحد غرقت المادة في الماء، وإن كانت أصغر طفت. الألمنيوم {{fact:sg.aluminum}}، والرصاص {{fact:sg.lead}}، فقطعة الرصاص تزن أكثر من أربعة أمثال قطعة ألمنيوم بحجمها. أما البنزين {{fact:sg.gasoline}}، فهو أخف من الماء.",
+   "text_en": "Density is the weight of a unit of volume. Divide the weight of a body by its volume and you have its density. The density of water, for example, is {{fact:water.density}}. The exact scientific definition divides mass by volume, but an aviation shop that works in pounds uses weight directly.\n\nWater is an easy reference, so we measure materials against it. Specific gravity is the ratio of the density of a material to the density of water, and it has no unit. If it is greater than one, the material sinks in water; if it is smaller, it floats. Aluminum is {{fact:sg.aluminum}} and lead is {{fact:sg.lead}}, so a piece of lead weighs more than four times a piece of aluminum of the same size. Gasoline is {{fact:sg.gasoline}}, so it is lighter than water."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "density_scale",
+   "caption": "الميزان يقارن الوزن، والعين تقارن الحجم، والكثافة هي ما بينهما.",
+   "caption_en": "The balance compares weight, the eye compares volume, and density is what links the two.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "تضع مكعبين بالحجم نفسه: ينزل طرف الرصاص، لأنه أكثف من الألمنيوم.",
+     "text_en": "You put on two cubes of the same volume: the lead side goes down, because lead is denser than aluminum."
+    },
+    {
+     "at": 0.25,
+     "show": 0.47,
+     "text": "يكبر مكعب الألمنيوم حتى يستوي الميزان: صار الوزن نفسه، لكن في حجم يزيد على أربعة أمثال.",
+     "text_en": "The aluminum cube grows until the beam is level: the weight is now the same, but in more than four times the volume."
+    },
+    {
+     "at": 0.5,
+     "show": 0.73,
+     "text": "تدخل قطعة الرصاص في مقدمة الجنيح أمام خط المفصلة، وقطعة الألمنيوم التي تزن وزنها لا يتسع لها المكان.",
+     "text_en": "The piece of lead goes into the nose of the aileron, ahead of the hinge line; the piece of aluminum that weighs the same does not fit there."
+    },
+    {
+     "at": 0.78,
+     "show": 1,
+     "text": "تسخّن الوقود في وعاء واحد: يرتفع سطحه ويبقى الميزان مستوياً، فالوزن نفسه والكثافة أقل.",
+     "text_en": "You warm the fuel in one container: its surface rises and the beam stays level, so the weight is the same and the density is lower."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "وزن كبير في مكان ضيق",
+   "heading_en": "A large weight in a narrow place",
+   "text": "في مقدمة كل جنيح من جنيحي السيسنا أثقال موازنة أمام خط المفصلة، وعملها تشرحه بطاقة القطعة والدرس E046. المطلوب هناك وزن محدد في حيز ضيق. لو صُنع الثقل من ألمنيوم لاحتاج أكثر من أربعة أمثال حجم الرصاص، ولما دخل في مقدمة الجنيح. لذلك تُصنع أثقال الموازنة في الطائرات عادةً من الرصاص أو الفولاذ.\n\nوالهيكل عكس ذلك تماماً: نريد جسماً كبيراً بوزن قليل، فنختار سبيكة الألمنيوم. السؤال نفسه له جوابان، والكثافة هي التي تحكم.",
+   "text_en": "In the front of each aileron of the Cessna there are balance weights ahead of the hinge line; the part card and lesson E046 explain what they do. What is wanted there is a set weight in a narrow space. If the weight were made of aluminum it would need more than four times the volume of lead, and it would not fit in the nose of the aileron. This is why balance weights in aircraft are usually made of lead or steel.\n\nThe airframe is the exact opposite: we want a large body with little weight, so we choose aluminum alloy. The same question has two answers, and density decides."
+  },
+  {
+   "type": "show3d",
+   "label": "ثقل موازنة الجنيح في مقدمته، أمام خط المفصلة",
+   "label_en": "The aileron balance weight in the nose of the aileron, ahead of the hinge line",
+   "parts": [
+    "aileron_balance_weight",
+    "aileron"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "من الغالون إلى الرطل",
+   "title_en": "From gallon to pound",
+   "items": [
+    "ابدأ من الماء: وزن الغالون منه {{fact:water.lb_per_gal}}.",
+    "اضربه في الكثافة النسبية للبنزين {{fact:sg.gasoline}}، يخرج الوزن المعتمد في الحساب: {{fact:fuel.avgas_lb_per_gal}}.",
+    "اضرب وزن الغالون في الوقود القابل للاستعمال في الخزانين، وهو {{fact:fuel.usable}}.",
+    "قارن الناتج بالوزن الأقصى للإقلاع {{fact:weight.max_takeoff_landing}}: الخزانان الممتلئان وحدهما نحو ثُمن هذا الوزن."
+   ],
+   "items_en": [
+    "Start from water: a gallon of it weighs {{fact:water.lb_per_gal}}.",
+    "Multiply it by the specific gravity of gasoline, {{fact:sg.gasoline}}, and you get the weight used in the calculation: {{fact:fuel.avgas_lb_per_gal}}.",
+    "Multiply the weight of a gallon by the usable fuel in both tanks, which is {{fact:fuel.usable}}.",
+    "Compare the result with the maximum takeoff weight, {{fact:weight.max_takeoff_landing}}: two full tanks alone are about one eighth of it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الحرارة تغيّر الحجم لا الوزن",
+   "heading_en": "Heat changes the volume, not the weight",
+   "text": "سخّن وعاء وقود: لم تُضف إليه شيئاً، فوزنه كما هو، لكنه يتمدد ويرتفع سطحه. الوزن نفسه في حجم أكبر يعني كثافة أقل. لذلك غالون الوقود البارد أثقل قليلاً من غالون الوقود الدافئ. وحين توزن الطائرة وفي خزاناتها وقود، يُقاس وزن الغالون بالمكثاف (Hydrometer): أنبوب زجاجي مثقّل يطفو في السائل، وكلما كان السائل أكثف طفا أعلى. والأداة نفسها تكشف شحن البطارية المفتوحة، لأن محلولها يكون أكثف وهي مشحونة.\n\nأما الهواء فأثر الحرارة والضغط فيه أكبر بكثير، وهذا أصل الارتفاع الكثافي في الدرس P040.",
+   "text_en": "Warm a container of fuel: you added nothing to it, so its weight is the same, but it expands and its surface rises. The same weight in a larger volume means a lower density. So a gallon of cold fuel is slightly heavier than a gallon of warm fuel. When an aircraft is weighed with fuel in its tanks, the weight of a gallon is measured with a hydrometer: a weighted glass tube that floats in the liquid, and the denser the liquid, the higher it floats. The same tool shows the charge of a vented battery, because its liquid is denser when it is charged.\n\nIn air the effect of heat and pressure is far greater, and this is the root of density altitude in lesson P040."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الأكثف ينزل إلى الأسفل",
+   "title_en": "The denser one goes to the bottom",
+   "text": "الماء أكثف من البنزين ولا يختلط به، فيستقر تحته. لهذا توضع صمامات أخذ العينات في أخفض نقاط نظام الوقود، ولهذا تصل أول قطرات الماء إلى المحرك قبل الوقود إن أهملت التصريف. راجع الدرس E075.",
+   "text_en": "Water is denser than gasoline and does not mix with it, so it settles under it. This is why the sampling valves are at the lowest points of the fuel system, and why water can reach the engine before the fuel does if you skip the draining. See lesson E075."
+  },
+  {
+   "type": "check",
+   "q_ar": "عبّأت وعاءً واحداً بالماء ثم أفرغته وعبّأته بالبنزين. ما الذي تغيّر: الحجم أم الوزن أم الكثافة؟",
+   "q_en": "You filled one container with water, then emptied it and filled it with gasoline. What changed: the volume, the weight or the density?",
+   "a_ar": "الحجم بقي كما هو لأن الوعاء نفسه. الكثافة صارت أقل لأن البنزين أخف من الماء، فصار الوزن أقل أيضاً.",
+   "a_en": "The volume stayed the same, because the container is the same. The density became lower, because gasoline is lighter than water, and so the weight became lower too."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تقول «الرصاص أثقل من الألمنيوم» وتنسى الحجم. طن من الألمنيوم يزن طناً من الرصاص، والفرق في الحيز.\n\nثانياً: أن تجمع غالونات الوقود مع أرطال الركاب. حوّل أولاً ثم اجمع.\n\nثالثاً: أن تستعمل وزن غالون البنزين لسائل آخر. لكل سائل كثافته، والزيت أثقل من البنزين.",
+   "text_en": "First: saying \"lead is heavier than aluminum\" and forgetting the volume. A ton of aluminum weighs the same as a ton of lead; the difference is in the space.\n\nSecond: adding gallons of fuel to pounds of passengers. Convert first, then add.\n\nThird: using the weight of a gallon of gasoline for another liquid. Every liquid has its own density, and oil is heavier than gasoline."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الكتلة مقدار المادة ولا تتغير بالمكان. الوزن قوة الجاذبية على هذه الكتلة. الكثافة وزن وحدة الحجم، والكثافة النسبية تقارنها بالماء. نختار معدناً كثيفاً حيث يضيق المكان، وخفيفاً حيث يكبر الجسم، ونحوّل الوقود من حجم إلى وزن قبل كل حساب حمولة.",
+   "text_en": "Mass is the amount of matter and does not change with place. Weight is the force of gravity on that mass. Density is the weight of a unit of volume, and specific gravity compares it with water. We choose a dense metal where space is narrow and a light one where the body is large, and we turn fuel from volume into weight before every loading calculation."
+  }
+ ],
+ "key_terms": [
+  "mass",
+  "weight",
+  "density",
+  "specific_gravity",
+  "hydrometer",
+  "balance_weight"
+ ],
+ "facts_used": [
+  "water.density",
+  "sg.aluminum",
+  "sg.lead",
+  "sg.gasoline",
+  "water.lb_per_gal",
+  "fuel.avgas_lb_per_gal",
+  "fuel.usable",
+  "weight.max_takeoff_landing"
+ ],
+ "parts": [
+  "aileron_balance_weight",
+  "aileron",
+  "fuel_tank",
+  "fuel_sampler_drain"
+ ],
+ "cockpit": [
+  "fuel_qty_l_r"
+ ],
+ "quiz": [
+  {
+   "q_ar": "حُمل برغي من سطح الأرض إلى مكان تكون فيه الجاذبية أضعف. ما الذي يتغير؟",
+   "q_en": "A bolt is taken from the surface of the earth to a place where gravity is weaker. What changes?",
+   "choices_ar": [
+    "كتلته فقط",
+    "كتلته ووزنه معاً",
+    "وزنه فقط",
+    "كثافة معدنه النسبية"
+   ],
+   "choices_en": [
+    "Only its mass",
+    "Both its mass and its weight",
+    "Only its weight",
+    "The specific gravity of its metal"
+   ],
+   "answer": 2,
+   "explain_ar": "الكتلة مقدار المادة ولم ينقص منها شيء. الوزن شدّ الجاذبية، فينقص حين تضعف.",
+   "explain_en": "Mass is the amount of matter and nothing of it was lost. Weight is the pull of gravity, so it falls when gravity is weaker."
+  },
+  {
+   "q_ar": "مكعبان بالحجم نفسه، أحدهما رصاص والآخر ألمنيوم. ماذا تقول عنهما؟",
+   "q_en": "Two cubes have the same size, one of lead and one of aluminum. What can you say about them?",
+   "choices_ar": [
+    "الرصاص أثقل لأن كثافته أكبر",
+    "متساويان وزناً لأن حجمهما واحد",
+    "الألمنيوم أثقل لأنه أصلب",
+    "لا يمكن المقارنة بلا معرفة الجاذبية"
+   ],
+   "choices_en": [
+    "The lead one is heavier because it is denser",
+    "They weigh the same because they have the same volume",
+    "The aluminum one is heavier because it is harder",
+    "They cannot be compared without knowing the gravity"
+   ],
+   "answer": 0,
+   "explain_ar": "الحجم واحد، فالأكثف هو الأثقل.",
+   "explain_en": "The volume is the same, so the denser one is the heavier one."
+  },
+  {
+   "q_ar": "لماذا تُصنع أثقال موازنة أسطح التحكم عادةً من الرصاص أو الفولاذ لا من الألمنيوم؟",
+   "q_en": "Why are the balance weights of control surfaces usually made of lead or steel and not of aluminum?",
+   "choices_ar": [
+    "لأن الألمنيوم يذوب في حرارة الجو",
+    "لأنهما أرخص من كل المعادن",
+    "لأن الوزن الأقل يمنع الرفرفة دائماً",
+    "لأنهما يعطيان الوزن المطلوب في حيز صغير"
+   ],
+   "choices_en": [
+    "Because aluminum melts at air temperature",
+    "Because they are the cheapest of all metals",
+    "Because less weight always prevents flutter",
+    "Because they give the weight wanted in a small space"
+   ],
+   "answer": 3,
+   "explain_ar": "المطلوب وزن محدد في مكان ضيق أمام المفصلة، والمعدن الكثيف يعطيه في حجم أصغر.",
+   "explain_en": "What is wanted is a set weight in a narrow place ahead of the hinge, and a dense metal gives it in a smaller volume."
+  },
+  {
+   "q_ar": "وقفت الطائرة في الشمس وارتفع سطح الوقود في الخزان دون أن تضيف شيئاً. ما الصحيح؟",
+   "q_en": "The aircraft stood in the sun and the fuel level in the tank rose without anything being added. Which is right?",
+   "choices_ar": [
+    "زاد وزن الوقود وزاد حجمه",
+    "بقي الوزن وزاد الحجم فقلّت الكثافة",
+    "زادت الكثافة لأن السطح ارتفع",
+    "نقص الوزن لأن الوقود الدافئ أخف"
+   ],
+   "choices_en": [
+    "The fuel gained both weight and volume",
+    "The weight stayed, the volume grew, so the density fell",
+    "The density rose because the level rose",
+    "The weight fell because warm fuel is lighter"
+   ],
+   "answer": 1,
+   "explain_ar": "الحرارة تمدد السائل ولا تضيف إليه مادة: الوزن نفسه في حجم أكبر، أي كثافة أقل.",
+   "explain_en": "Heat expands the liquid and adds no matter to it: the same weight in a larger volume, which means a lower density."
+  },
+  {
+   "q_ar": "مقياس الوقود يعطي الكمية بالغالونات. ما الخطوة الصحيحة قبل إضافتها إلى حساب الحمولة؟",
+   "q_en": "The fuel gauge gives the quantity in gallons. What is the right step before you add it to the loading calculation?",
+   "choices_ar": [
+    "تضرب الغالونات في وزن غالون الماء",
+    "تجمع الغالونات مع الأرطال مباشرة",
+    "تضرب الغالونات في وزن غالون البنزين",
+    "تقسم الغالونات على الكثافة النسبية"
+   ],
+   "choices_en": [
+    "Multiply the gallons by the weight of a gallon of water",
+    "Add the gallons to the pounds directly",
+    "Multiply the gallons by the weight of a gallon of gasoline",
+    "Divide the gallons by the specific gravity"
+   ],
+   "answer": 2,
+   "explain_ar": "الوزن يساوي الحجم مضروباً في وزن وحدة الحجم لهذا السائل نفسه.",
+   "explain_en": "Weight equals volume multiplied by the weight of a unit of volume of that very liquid."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-1 to 5-3 and p. 5-16"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 6, pp. 6-11 to 6-12; Chapter 12, p. 12-90; Glossary, p. G-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-38"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5; Section 2, weight limits and fuel"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الكثافة النسبية للألمنيوم {{fact:sg.aluminum}} وللرصاص {{fact:sg.lead}} وللبنزين {{fact:sg.gasoline}}.",
+   "reason": "Proposed facts sg.* (facts.d/E101.json), read in GEN Figure 5-1, p. 5-3; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "وزن غالون الماء {{fact:water.lb_per_gal}}.",
+   "reason": "Proposed fact water.lb_per_gal (facts.d/E101.json), read in GEN Glossary, p. G-10; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "وزن غالون البنزين المستعمل في الحساب {{fact:fuel.avgas_lb_per_gal}}.",
+   "reason": "Existing fact fuel.avgas_lb_per_gal is needs_review; the same value is printed in GEN p. 6-11 and p. G-10 and in the sample loading problem of the information manual."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

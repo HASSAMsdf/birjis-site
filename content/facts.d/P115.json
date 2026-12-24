@@ -1,0 +1,29 @@
+[
+ {
+  "key": "perf.sf_roll_heavy",
+  "value": 995,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-5 (Sheet 1 of 3), p. 5-14 (PDF p.127)",
+  "status": "needs_review",
+  "note": "مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2550 lb، مدرج معبّد مستوٍ جاف بلا ريح، قلابات 10 درجات، تقنية المدرج القصير"
+ },
+ {
+  "key": "perf.sf_roll_light",
+  "value": 705,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)",
+  "status": "needs_review",
+  "note": "مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2200 lb، بالشروط نفسها"
+ },
+ {
+  "key": "weight.sf_table_light",
+  "value": 2200,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)",
+  "status": "needs_review",
+  "note": "أخف وزن له جدول إقلاع قصير في كتاب المعلومات"
+ }
+]

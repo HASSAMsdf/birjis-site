@@ -1,0 +1,37 @@
+[
+ {
+  "id": "wingtip",
+  "en": "Wingtip",
+  "ar": "طرف الجناح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ آخر الجناح من جهته الخارجية، ومنه يقرأ الطيار الميلان على الأفق"
+ },
+ {
+  "id": "pitch_attitude",
+  "en": "Pitch attitude",
+  "ar": "وضع الأنف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الزاوية بين المحور الطولي للطائرة والأفق"
+ },
+ {
+  "id": "bank_attitude",
+  "en": "Bank attitude",
+  "ar": "وضع الميلان",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الزاوية بين المحور العرضي للطائرة والأفق"
+ },
+ {
+  "id": "natural_horizon",
+  "en": "Natural horizon",
+  "ar": "الأفق الطبيعي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الخط الذي تلتقي عنده السماء بالأرض أو الماء كما تراه العين"
+ },
+ {
+  "id": "chasing_instruments",
+  "en": "Chasing the instruments",
+  "ar": "مطاردة المؤشرات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تصحيح متأخر وزائد لأن العين على المؤشر لا على الأفق"
+ }
+]

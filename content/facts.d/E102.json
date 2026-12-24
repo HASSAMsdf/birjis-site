@@ -1,0 +1,29 @@
+[
+ {
+  "key": "ex.cart_pull",
+  "value": 90,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-5 and p. 5-6 (Figure 5-5)",
+  "status": "needs_review",
+  "note": "مثال الكتاب: قوة سحب عربة محمّلة، أي مقاومة تدحرجها"
+ },
+ {
+  "key": "ex.cart_distance",
+  "value": 200,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-4 and p. 5-6 (Figure 5-5)",
+  "status": "needs_review",
+  "note": "مثال الكتاب: مسافة سحب العربة"
+ },
+ {
+  "key": "ex.cart_work",
+  "value": 18000,
+  "unit": "ft-lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6",
+  "status": "needs_review",
+  "note": "مثال الكتاب: ناتج ضرب القوة في المسافة"
+ }
+]

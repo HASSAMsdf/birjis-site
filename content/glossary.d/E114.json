@@ -1,0 +1,8 @@
+[
+ {"id": "conversion_factor", "en": "Conversion factor", "ar": "معامل التحويل", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "unit_cancellation", "en": "Unit cancellation", "ar": "اختصار الوحدات", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "us_gallon", "en": "US gallon", "ar": "الغالون الأمريكي", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "imperial_gallon", "en": "Imperial gallon", "ar": "الغالون الإمبراطوري", "ata": "28", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "quart", "en": "Quart", "ar": "الكوارت", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "metric_system", "en": "Metric system", "ar": "النظام المتري", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

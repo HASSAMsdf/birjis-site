@@ -1,0 +1,56 @@
+[
+ {
+  "key": "ex.lever_load",
+  "value": 500,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "needs_review",
+  "note": "مثال الكتاب: المقاومة في رافعة من الصنف الأول"
+ },
+ {
+  "key": "ex.lever_load_arm",
+  "value": 12,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "needs_review",
+  "note": "مثال الكتاب: بعد المقاومة عن المرتكز"
+ },
+ {
+  "key": "ex.lever_effort_arm",
+  "value": 60,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "needs_review",
+  "note": "مثال الكتاب: بعد القوة عن المرتكز"
+ },
+ {
+  "key": "ex.lever_effort",
+  "value": 100,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "needs_review",
+  "note": "مثال الكتاب: القوة الناتجة من تساوي العزمين"
+ },
+ {
+  "key": "ex.lever_effort_travel",
+  "value": 10,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "needs_review",
+  "note": "مثال الكتاب: مسافة نزول القوة"
+ },
+ {
+  "key": "ex.lever_load_travel",
+  "value": 2,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "needs_review",
+  "note": "مثال الكتاب: مسافة ارتفاع المقاومة"
+ }
+]

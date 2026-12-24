@@ -1,0 +1,296 @@
+{
+ "id": "E104",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 104,
+ "title_ar": "البكرات والتروس والسطوح المائلة",
+ "title_en": "Pulleys, gears and inclined planes",
+ "ata": [
+  "27",
+  "71",
+  "80"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تعدّ الحبال التي تحمل الثقل وتعرف منها القوة اللازمة لرفعه.",
+  "أن تشرح لماذا بكرات كابلات التحكم في السيسنا تغيّر الاتجاه ولا تضاعف القوة.",
+  "أن تتوقع أي ترس يدور أسرع وأيهما يعطي عزماً أكبر.",
+  "أن ترى المنحدر في سن البرغي وفي المشغّل اللولبي، وتحسب فائدته."
+ ],
+ "objectives_en": [
+  "Count the ropes that carry the load and know from them the force needed to lift it.",
+  "Explain why the control cable pulleys of the Cessna change the direction and do not multiply the force.",
+  "Predict which gear turns faster and which one gives more torque.",
+  "See the inclined plane in a bolt thread and in a screw actuator, and work out its advantage."
+ ],
+ "summary_ar": "البكرة المتحركة والترس الكبير والمنحدر الطويل تفعل الشيء نفسه: قوة أقل على مسافة أطول. وفي سيسنا 172S تراها في رافعة المحرك، وفي ترس بادئ التشغيل، وفي لولب لسان الموازنة.",
+ "summary_en": "The movable pulley, the large gear and the long ramp all do the same thing: less force over a longer distance. On a Cessna 172S you meet them in the engine hoist, in the gear of the starter and in the screw of the trim tab.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "محرك معلّق بيد واحدة",
+   "heading_en": "An engine hanging from one hand",
+   "text": "يتدلى محرك السيسنا من رافعة في الهنجر، وفنيّ واحد يشد الحبل فيرتفع المحرك. ثم انظر إلى يده: تشد كثيراً من الحبل، والمحرك لا يرتفع إلا قليلاً. رأيت في الدرس E103 هذه المقايضة نفسها في الرافعة. هنا ثلاث آلات تصنعها بطرق أخرى: البكرة، والترس، والسطح المائل.",
+   "text_en": "The engine of a Cessna hangs from a hoist in the hangar, and one technician pulls the rope and the engine rises. Now look at his hands: they pull in a lot of rope, and the engine rises only a little. You saw this same trade in the lever in lesson E103. Here three machines make it in other ways: the pulley, the gear and the inclined plane."
+  },
+  {
+   "type": "text",
+   "heading": "البكرات: عدّ الحبال",
+   "heading_en": "Pulleys: count the ropes",
+   "text": "البكرة (Pulley) عجلة محززة يمر عليها حبل أو كابل. إذا كانت ثابتة في السقف فهي لا توفر شيئاً من القوة: تشد بقدر الوزن تماماً. فائدتها الوحيدة أنها تغيّر الاتجاه، فتشد إلى الأسفل ويرتفع الثقل إلى الأعلى.\n\nعلّق البكرة بالثقل نفسه لتصير متحركة. صار الثقل محمولاً على حبلين، فتشد نصف الوزن، لكنك تسحب من الحبل ضعف ما يرتفع الثقل. واجمع بكرات ثابتة ومتحركة تحصل على مجموعة البكرات (Block and tackle). القاعدة سهلة: عدّ الحبال التي تحمل الثقل. مثال الكتاب: أربعة حبال ووزن {{fact:ex.tackle_load}}، فالقوة ربعه: {{fact:ex.tackle_effort}}. والحبل الذي في يدك لا يُعدّ إن كان يشد إلى الأسفل، لأنه لا يحمل الثقل.",
+   "text_en": "A pulley is a grooved wheel over which a rope or a cable passes. If it is fixed to the ceiling, it saves you no force: you pull exactly as much as the weight. Its only use is that it changes the direction, so you pull down and the load goes up.\n\nHang the pulley on the load itself, and it becomes movable. The load now hangs on two ropes, so you pull half the weight, but you take in twice as much rope as the load rises. Put fixed and movable pulleys together and you have a block and tackle. The rule is easy: count the ropes that carry the load. The handbook's example: four ropes and a weight of {{fact:ex.tackle_load}}, so the force is a quarter of it: {{fact:ex.tackle_effort}}. The rope in your hand does not count if it pulls down, because it does not carry the load."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "rope_count",
+   "caption": "الثقل يرتفع المقدار نفسه في كل مرة. قارن سهم القوة بطول الحبل الذي سحبته يدك.",
+   "caption_en": "The load rises by the same amount each time. Compare the force arrow with the length of rope your hand pulled.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.23,
+     "text": "بكرة ثابتة: الثقل على حبل واحد، فتشد بقدر الوزن كله وتسحب بقدر ما يرتفع.",
+     "text_en": "A fixed pulley: the load is on one rope, so you pull as much as the whole weight and take in as much rope as it rises."
+    },
+    {
+     "at": 0.25,
+     "show": 0.47,
+     "text": "بكرة متحركة: حبلان يحملان الثقل، فتشد نصف القوة وتسحب ضعف الطول.",
+     "text_en": "A movable pulley: two ropes carry the load, so you pull half the force and take in twice the length."
+    },
+    {
+     "at": 0.49,
+     "show": 0.73,
+     "text": "أربعة حبال تحمل الثقل: ربع القوة، وأربعة أمثال الطول.",
+     "text_en": "Four ropes carry the load: a quarter of the force, and four times the length."
+    },
+    {
+     "at": 0.75,
+     "show": 1,
+     "text": "والمنحدر مثلها: طوله أربعة أمثال ارتفاعه، فتدفع العجلة إلى الميزان بربع الوزن.",
+     "text_en": "The ramp does the same: it is four times as long as it is high, so you push the wheel onto the scale with a quarter of the weight."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "بكرات السيسنا ثابتة",
+   "heading_en": "The pulleys of the Cessna are fixed",
+   "text": "في السيسنا بكرات كثيرة على طريق كابلات التحكم، من تحت الأرضية إلى مخروط الذيل وداخل الجناحين. كلها مثبتة في الهيكل، فهي تغيّر اتجاه الكابل فقط، وقوة الكابل قبل البكرة وبعدها واحدة تقريباً. فإن سألك أحد أين تتضاعف قوة يد الطيار، فالجواب في الأذرع لا في البكرات. لهذا يكون عيب البكرة شيئاً آخر: احتكاكاً، أو بكرة لا تدور فيحفر فيها الكابل. راجع الدرسين E047 وE052.",
+   "text_en": "The Cessna has many pulleys on the way of its control cables, from under the floor to the tailcone and inside the wings. All of them are fixed to the structure, so they only change the direction of the cable, and the force in the cable is almost the same before and after the pulley. If somebody asks where the force of the pilot's hand is multiplied, the answer is in the arms, not in the pulleys. This is why a pulley fails in another way: by friction, or by not turning, so that the cable cuts a groove in it. See lessons E047 and E052."
+  },
+  {
+   "type": "show3d",
+   "label": "بكرات كابلات التحكم: ثابتة في الهيكل، تغيّر الاتجاه",
+   "label_en": "The control cable pulleys: fixed to the structure, they change the direction",
+   "parts": [
+    "pulley",
+    "control_cable"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "التروس: دورات أم عزم",
+   "heading_en": "Gears: RPM or torque",
+   "text": "الترس (Gear) عجلة مسننة تدفع أسنانُها أسنانَ ترس آخر، فيدور الاثنان في اتجاهين متعاكسين. إذا أدار ترس صغير ترساً كبيراً دار الكبير أبطأ وكان عزمه أكبر. وإذا كان الكبير هو الذي يدير، دار الصغير أسرع وعزمه أقل. والنسبة هي نسبة عدد الأسنان.\n\nهذا ما يفعله بادئ التشغيل (Starter) في السيسنا: محرك كهربائي صغير سريع، في مقدمته ترس صغير يعشّق حلقة تروس كبيرة خلف المروحة. فيدور عمود المرفق ببطء، لكن بعزم يكفي ليدفع المكابس في شوط الانضغاط. راجع الدرس E088.",
+   "text_en": "A gear is a toothed wheel whose teeth push the teeth of another gear, so the two turn in opposite directions. If a small gear drives a large one, the large one turns more slowly and has more torque. If the large one is the driver, the small one turns faster and has less torque. The ratio is the ratio of the numbers of teeth.\n\nThis is what the starter of the Cessna does: a small, fast electric motor with a small gear at its front, which meshes with a large ring gear behind the propeller. So the crankshaft turns slowly, but with enough torque to push the pistons through the compression stroke. See lesson E088."
+  },
+  {
+   "type": "text",
+   "heading": "المنحدر، والمنحدر الملفوف",
+   "heading_en": "The ramp, and the ramp wrapped around",
+   "text": "السطح المائل (Inclined plane) يرفع الثقل على طريق طويل بدل رفعه عمودياً. فائدته طول المنحدر مقسوماً على ارتفاعه. لهذا تُدفع الطائرة الخفيفة على منحدر صغير لتصعد عجلاتها فوق الموازين بدل رفعها. مثال الكتاب: وزن {{fact:ex.ramp_load}}، ومنحدر طوله {{fact:ex.ramp_length}} وارتفاعه {{fact:ex.ramp_height}}، فالقوة {{fact:ex.ramp_effort}} قبل حساب الاحتكاك.\n\nوالبرغي منحدر ملفوف حول أسطوانة: كل لفة ترفع الصامولة سناً واحداً. السن الناعم منحدر أقل ميلاً، ففائدته أكبر. وبالفكرة نفسها يعمل مشغّل لسان الموازنة ومشغّل القلابات في السيسنا: دورات كثيرة سهلة تصير حركة قصيرة قوية. ومع الميل القليل يمنع الاحتكاك اللولب من الرجوع وحده، فيبقى اللسان حيث تركته.",
+   "text_en": "An inclined plane raises a load along a long way instead of lifting it straight up. Its advantage is the length of the ramp divided by its height. This is why a light aircraft is pushed up a small ramp to bring its wheels onto the scales instead of being jacked. The handbook's example: a weight of {{fact:ex.ramp_load}}, and a ramp {{fact:ex.ramp_length}} long and {{fact:ex.ramp_height}} high, so the force is {{fact:ex.ramp_effort}} before friction is counted.\n\nA bolt is a ramp wrapped around a cylinder: each turn raises the nut by one thread. A fine thread is a gentler ramp, so its advantage is greater. The trim tab actuator and the flap actuator of the Cessna work by the same idea: many easy turns become a short, strong movement. And with a gentle slope, friction keeps the screw from turning back by itself, so the tab stays where you left it."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قوة صغيرة لا تعني حملاً صغيراً",
+   "title_en": "A small force does not mean a small load",
+   "text": "خطاف السقف في مجموعة البكرات يحمل الوزن كله، وفوقه قوة شدّك حين تشد إلى الأسفل. ويدك لا تشعر بذلك. افحص الخطاف والحبل وسعة الرافعة قبل الرفع، ولا تقف تحت الحمل.",
+   "text_en": "The ceiling hook of a block and tackle carries the whole weight, plus the force of your pull when you pull down. Your hand does not feel that. Check the hook, the rope and the capacity of the hoist before you lift, and do not stand under the load."
+  },
+  {
+   "type": "check",
+   "q_ar": "بكرات تحمل المحرك على أربعة حبال. كم تسحب من الحبل ليرتفع المحرك شبراً واحداً؟",
+   "q_en": "Pulleys carry the engine on four ropes. How much rope do you pull in to raise the engine by one hand span?",
+   "a_ar": "أربعة أشبار. كل حبل من الأربعة يجب أن يقصر شبراً. ربع القوة، وأربعة أمثال المسافة.",
+   "a_en": "Four hand spans. Each of the four ropes must become one span shorter. A quarter of the force, and four times the distance."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تعدّ البكرات بدل الحبال التي تحمل الثقل.\n\nثانياً: أن تظن أن بكرات كابلات التحكم تخفف جهد الطيار.\n\nثالثاً: أن تنتظر من تروس أن تزيد الدورات والعزم معاً. لا آلة تفعل ذلك.\n\nرابعاً: أن تنسى الاحتكاك: القوة الحقيقية أكبر دائماً من الحساب.",
+   "text_en": "First: counting the pulleys instead of the ropes that carry the load.\n\nSecond: thinking that the control cable pulleys make the pilot's work lighter.\n\nThird: expecting gears to increase RPM and torque together. No machine does that.\n\nFourth: forgetting friction: the real force is always larger than the calculated one."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "البكرة الثابتة تغيّر الاتجاه، والمتحركة تنصّف القوة، وعدد الحبال الحاملة هو الفائدة الميكانيكية. الترس الصغير الذي يدير كبيراً يبدّل الدورات بالعزم. والمنحدر يبدّل الارتفاع بالطول، والبرغي منحدر ملفوف. والثمن في الجميع واحد: مسافة أطول.",
+   "text_en": "A fixed pulley changes the direction, a movable one halves the force, and the number of carrying ropes is the mechanical advantage. A small gear that drives a large one trades RPM for torque. A ramp trades height for length, and a bolt is a ramp wrapped around. The price is the same in all of them: a longer distance."
+  }
+ ],
+ "key_terms": [
+  "pulley",
+  "block_and_tackle",
+  "gear",
+  "inclined_plane",
+  "mechanical_advantage",
+  "starter",
+  "trim_actuator"
+ ],
+ "facts_used": [
+  "ex.tackle_load",
+  "ex.tackle_effort",
+  "ex.ramp_load",
+  "ex.ramp_length",
+  "ex.ramp_height",
+  "ex.ramp_effort"
+ ],
+ "parts": [
+  "pulley",
+  "control_cable",
+  "starter_motor",
+  "elevator_trim_tab",
+  "wing_flaps",
+  "trim_wheel_indicator"
+ ],
+ "cockpit": [
+  "trim_wheel_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "بكرة واحدة مثبتة في السقف، والحبل يمر فوقها إلى يدك. ما فائدتها؟",
+   "q_en": "One pulley is fixed to the ceiling and the rope passes over it to your hand. What is it good for?",
+   "choices_ar": [
+    "تنصّف القوة",
+    "تضاعف سرعة الثقل",
+    "تنقص وزن الثقل",
+    "تغيّر اتجاه الشد فقط"
+   ],
+   "choices_en": [
+    "It halves the force",
+    "It doubles the speed of the load",
+    "It reduces the weight of the load",
+    "It only changes the direction of the pull"
+   ],
+   "answer": 3,
+   "explain_ar": "الثقل معلّق بحبل واحد، فالقوة تساوي الوزن. تربح الاتجاه فقط.",
+   "explain_en": "The load hangs on one rope, so the force equals the weight. You gain only the direction."
+  },
+  {
+   "q_ar": "كيف تعرف الفائدة الميكانيكية لمجموعة بكرات بنظرة واحدة؟",
+   "q_en": "How do you know the mechanical advantage of a block and tackle at a glance?",
+   "choices_ar": [
+    "بعدد البكرات الثابتة",
+    "بعدد الحبال التي تحمل الثقل",
+    "بطول الحبل كله",
+    "بقطر أكبر بكرة"
+   ],
+   "choices_en": [
+    "By the number of fixed pulleys",
+    "By the number of ropes that carry the load",
+    "By the length of the whole rope",
+    "By the diameter of the largest pulley"
+   ],
+   "answer": 1,
+   "explain_ar": "الوزن موزع على الحبال الحاملة بالتساوي، فعددها هو الفائدة.",
+   "explain_en": "The weight is shared equally by the carrying ropes, so their number is the advantage."
+  },
+  {
+   "q_ar": "ترس بادئ التشغيل صغير، وحلقة التروس كبيرة. ماذا يعطي هذا التعشيق للمحرك؟",
+   "q_en": "The starter gear is small and the ring gear is large. What does this mesh give the engine?",
+   "choices_ar": [
+    "دوراناً أبطأ من البادئ وعزماً أكبر",
+    "دوراناً أسرع وعزماً أكبر",
+    "دوراناً أسرع وعزماً أقل",
+    "الدوران نفسه والعزم نفسه"
+   ],
+   "choices_en": [
+    "Slower turning than the starter, and more torque",
+    "Faster turning and more torque",
+    "Faster turning and less torque",
+    "The same turning and the same torque"
+   ],
+   "answer": 0,
+   "explain_ar": "صغير يدير كبيراً: تنقص الدورات ويزيد العزم.",
+   "explain_en": "A small one drives a large one: the RPM falls and the torque rises."
+  },
+  {
+   "q_ar": "منحدر طوله أربعة أمثال ارتفاعه. ما القوة اللازمة لدفع العجلة عليه، بإهمال الاحتكاك؟",
+   "q_en": "A ramp is four times as long as it is high. What force is needed to push the wheel up it, ignoring friction?",
+   "choices_ar": [
+    "أربعة أمثال الوزن",
+    "مثل الوزن",
+    "ربع الوزن",
+    "لا قوة، لأن العجلة تدور"
+   ],
+   "choices_en": [
+    "Four times the weight",
+    "Equal to the weight",
+    "A quarter of the weight",
+    "No force, because the wheel turns"
+   ],
+   "answer": 2,
+   "explain_ar": "الفائدة هي الطول على الارتفاع، أي أربعة، فالقوة ربع الوزن.",
+   "explain_en": "The advantage is length over height, which is four, so the force is a quarter of the weight."
+  },
+  {
+   "q_ar": "لماذا يبقى لسان الموازنة في مكانه حين تترك عجلة الموازنة؟",
+   "q_en": "Why does the trim tab stay in place when you let go of the trim wheel?",
+   "choices_ar": [
+    "لأن الهواء لا يضغط عليه",
+    "لأن ميل اللولب قليل فيمنع الاحتكاك رجوعه",
+    "لأن البكرات تقفل الكابل كهربائياً",
+    "لأن الطيار يمسك العجلة دائماً"
+   ],
+   "choices_en": [
+    "Because the air does not press on it",
+    "Because the slope of the screw is gentle and friction keeps it from turning back",
+    "Because the pulleys lock the cable electrically",
+    "Because the pilot always holds the wheel"
+   ],
+   "answer": 1,
+   "explain_ar": "المشغّل اللولبي يحوّل الدوران إلى دفع، ولا يسمح للدفع أن يصير دوراناً بسهولة.",
+   "explain_en": "The screw actuator turns rotation into a push, and does not easily let a push become rotation."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-9 to 5-12"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-52"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال مجموعة البكرات: وزن {{fact:ex.tackle_load}} على أربعة حبال وقوة {{fact:ex.tackle_effort}}.",
+   "reason": "Proposed facts ex.tackle_* (facts.d/E104.json), the handbook's own example, read in GEN p. 5-10; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "مثال المنحدر: وزن {{fact:ex.ramp_load}} وطول {{fact:ex.ramp_length}} وارتفاع {{fact:ex.ramp_height}} وقوة {{fact:ex.ramp_effort}}.",
+   "reason": "Proposed facts ex.ramp_* (facts.d/E104.json), the handbook's own example, read in GEN pp. 5-11 to 5-12; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "مشغّل لسان الموازنة ومشغّل القلابات في 172S آليتان لولبيتان، ويحتفظ اللسان بموضعه.",
+   "reason": "As in lessons E049 and E051; AF p. 2-52 speaks of jackscrew trim actuators in general. The type on this aircraft should be confirmed in the maintenance manual."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

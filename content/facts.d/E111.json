@@ -1,0 +1,9 @@
+[
+ {"key": "ex.bolt_shank", "value": "3 1/8", "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-4", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول ساق البرغي."},
+ {"key": "ex.bolt_thread", "value": "1 5/16", "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-4", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول الجزء المسنَّن."},
+ {"key": "ex.bolt_grip", "value": "1 13/16", "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-4", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول القبضة الناتج."},
+ {"key": "ex.hex_head", "value": "0.3123", "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-7", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض رأس البرغي السداسي."},
+ {"key": "ex.hex_socket", "value": "5/16", "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-7", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مقاس المفتاح الصندوقي المناسب."},
+ {"key": "ex.actuator_shaft", "value": "2.1938", "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-6", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. قطر عمود قبل التقريب."},
+ {"key": "ex.actuator_shaft_round", "value": 2.2, "unit": "in", "source_id": "GEN", "loc": "Chapter 3, p. 3-6", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر نفسه بعد التقريب إلى أقرب عُشر."}
+]

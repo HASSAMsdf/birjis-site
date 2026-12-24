@@ -1,0 +1,308 @@
+{
+ "id": "P112",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 112,
+ "title_ar": "الخروج من الدوران على اتجاه",
+ "title_en": "Rolling out on a heading",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تشرح لماذا يبدأ الخروج من الانعطاف قبل الاتجاه المطلوب",
+  "أن تحسب المبادرة: نصف زاوية الميلان",
+  "أن تنفّذ الخروج بالجنيحات والدواسة معاً مع تخفيف السحب",
+  "أن تختار ميلاناً صغيراً لتغيير صغير في الاتجاه"
+ ],
+ "objectives_en": [
+  "Explain why the rollout begins before the heading wanted",
+  "Work out the lead: half the angle of bank",
+  "Fly the rollout with aileron and rudder together while you ease the back pressure",
+  "Choose a small bank for a small change of heading"
+ ],
+ "summary_ar": "الطائرة تنعطف ما دام فيها ميلان. لذلك تبدأ الخروج من الدوران (Rollout) قبل الاتجاه المطلوب بنصف زاوية الميلان، وتخفف السحب وأنت تعود إلى المستوي.",
+ "summary_en": "The aircraft turns as long as there is any bank. So you begin the rollout half the angle of bank before the heading wanted, and ease the back pressure as you return to level.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يقول لك المراقب: «انعطف يميناً إلى الشرق». تنعطف جيداً، ثم تجد الأنف قد تجاوز الشرق، فتعود، فتتجاوزه من الجهة الأخرى. لم يكن الانعطاف هو المشكلة، بل نهايته.\n\nفي الدرس P086 عرفت القاعدة بسطر واحد. هنا ترى من أين جاءت، وكيف تنفّذها بيدك وقدمك في سيسنا 172S.",
+   "text_en": "The controller tells you: \"turn right to the east\". You turn well, then you find the nose past east, so you come back, and pass it from the other side. The turn was not the problem; its end was.\n\nLesson P086 gave you the rule in one line. Here you see where it comes from, and how to fly it with hand and foot in a Cessna 172S."
+  },
+  {
+   "type": "text",
+   "heading": "ما دام هناك ميلان فهناك انعطاف",
+   "heading_en": "While there is bank there is a turn",
+   "text": "الخروج من الدوران (Rollout) هو إعادة الجناحين إلى المستوي حتى يتوقف الانعطاف. وهو لا يحدث في لحظة: الميلان ينقص شيئاً فشيئاً، والطائرة تبقى تنعطف في أثناء ذلك، لكن أبطأ فأبطأ، حتى يستوي الجناحان.\n\nفإن بدأت الخروج والأنف على الاتجاه المطلوب، أضاف هذا الجزء الأخير درجات لم تردها. لذلك تبدأ قبله، وتترك الطائرة تكمل الباقي وهي تستوي.",
+   "text_en": "The rollout is bringing the wings back to level so that the turn stops. It does not happen in an instant: the bank falls little by little, and meanwhile the aircraft keeps turning, only slower and slower, until the wings are level.\n\nIf you begin the rollout with the nose on the heading wanted, this last part adds degrees that you did not want. So you begin before it, and let the aircraft finish the rest while it levels."
+  },
+  {
+   "type": "text",
+   "heading": "كم تبادر؟ نصف الميلان",
+   "heading_en": "How much lead? Half the bank",
+   "text": "قاعدة AFH وIFH واحدة: بادر بنصف زاوية الميلان. مثال AFH: ميلان {{fact:afh.rollout_bank}}، فتبدأ الخروج قبل الاتجاه بمقدار {{fact:afh.rollout_lead}}.\n\nولماذا يزيد الميلان المبادرة؟ لأن الميلان الأكبر يعني انعطافاً أسرع، ويحتاج وقتاً ليزول. والقاعدة تقريبية: إن أعدت الجناحين ببطء احتجت إلى أكثر، وإن أعدتهما بسرعة احتجت إلى أقل. لذلك اجعل سرعة الدخول والخروج واحدة كل مرة، فتعرف مبادرتك أنت بالتجربة.",
+   "text_en": "The AFH and the IFH give the same rule: lead by half the angle of bank. The AFH example: with {{fact:afh.rollout_bank}} of bank you begin the rollout {{fact:afh.rollout_lead}} before the heading.\n\nWhy does more bank need more lead? Because more bank means a faster turn, and it needs time to go away. The rule is approximate: if you level the wings slowly you need more, if you level them quickly you need less. So roll in and out at the same rate every time, and you will find your own lead by practice."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "rollout_heading",
+   "caption": "نصف الميلان قبل الاتجاه",
+   "caption_en": "Half the bank before the heading",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "انعطاف إلى اليمين من الشمال نحو الشرق. الميلان ثابت، ودائرة الاتجاه تدور تحت العلامة.",
+     "text_en": "A right turn from north toward east. The bank is steady, and the heading card turns under the mark."
+    },
+    {
+     "at": 0.16,
+     "show": 0.34,
+     "text": "نقسم زاوية الميلان نصفين، ونضع نصفاً على الدائرة قبل الاتجاه المطلوب.",
+     "text_en": "We cut the angle of bank in two and lay one half on the card before the heading wanted."
+    },
+    {
+     "at": 0.36,
+     "show": 0.54,
+     "text": "حين يصل طرف هذا النصف إلى العلامة تبدأ الخروج. الانعطاف يتباطأ، ويقف على الاتجاه نفسه.",
+     "text_en": "When the edge of that half reaches the mark you begin the rollout. The turn slows down and stops on the heading itself."
+    },
+    {
+     "at": 0.56,
+     "show": 0.79,
+     "text": "وهنا بدأ الخروج والأنف على الاتجاه المطلوب، فأضاف الاستواء درجات زائدة وتجاوزه.",
+     "text_en": "Here the rollout begins with the nose on the heading wanted, so the leveling adds extra degrees and passes it."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "ميلان صغير يعني مبادرة صغيرة: انعطاف هادئ يسهل إيقافه على الاتجاه.",
+     "text_en": "A small bank means a small lead: a calm turn that is easy to stop on the heading."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "الخروج من الدوران خطوة بخطوة",
+   "title_en": "The rollout step by step",
+   "items": [
+    "قبل الانعطاف: انظر في جهته، ثم ضع علامة الاتجاه (Heading bug) على الاتجاه المطلوب.",
+    "احسب نصف الميلان الذي ستستعمله، واعرف أين تبدأ الخروج.",
+    "عند نقطة المبادرة أدر المقود نحو الجناح المرتفع، ومعه الدواسة في الجهة نفسها.",
+    "خفف السحب كلما نقص الميلان، فالرفع يعود كله إلى الأعلى والأنف يريد أن يرتفع.",
+    "حين يستوي الجناحان أعد الجنيحات والدواسة إلى الوسط، وانظر إلى الأفق.",
+    "تأكد من الاتجاه والارتفاع والكرة، وصحح الفرق بانعطاف خفيف."
+   ],
+   "items_en": [
+    "Before the turn: look in its direction, then set the heading bug on the heading wanted.",
+    "Take half of the bank that you will use, and know where the rollout begins.",
+    "At the lead point turn the yoke toward the high wing, with rudder on the same side.",
+    "Ease the back pressure as the bank falls: the lift is all upward again and the nose wants to rise.",
+    "When the wings are level bring the ailerons and the rudder back to neutral, and look at the horizon.",
+    "Check the heading, the altitude and the ball, and correct what is left with a shallow turn."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اليد والقدم معاً، ثم تخفيف السحب",
+   "heading_en": "Hand and foot together, then ease the pull",
+   "text": "الخروج انعطاف بالعكس: جنيحات ودواسة نحو الجناح المرتفع. الجنيحات وحدها تسبب الانعراج المعاكس (الدرس P119)، فينزلق الأنف مبتعداً عن الجهة التي تدير إليها المقود.\n\nفي الانعطاف كنت تسحب المقود قليلاً لأن الرفع مائل. وحين يستوي الجناحان لا تحتاج هذا السحب. إن أبقيته صعدت الطائرة. وإن كنت قد ضبطت الموازنة في انعطاف حاد فقد تحتاج ضغطاً أمامياً حتى تعيد ضبطها.",
+   "text_en": "The rollout is a turn entry the other way round: aileron and rudder toward the high wing. Ailerons alone cause adverse yaw (lesson P119), and the nose swings away from the side you turn the yoke to.\n\nIn the turn you were pulling a little because the lift was tilted. With the wings level you no longer need that pull. If you keep it, the aircraft climbs. And if you trimmed in a steep turn you may need forward pressure until you trim again."
+  },
+  {
+   "type": "text",
+   "heading": "تغيير صغير في الاتجاه",
+   "heading_en": "A small change of heading",
+   "text": "لا تستعمل ميلاناً كبيراً لتغيّر الاتجاه قليلاً. قاعدة IFH: لا تجعل الميلان أكبر من عدد الدرجات التي تريد أن تنعطفها. ومثاله: ميلان {{fact:ifh.rollout_small_bank}} ومبادرة {{fact:ifh.rollout_small_lead}}.\n\nفي 172S بلوحة NXi تقرأ الاتجاه أعلى دائرة البوصلة في مؤشر الوضع الأفقي (HSI). في الانعطاف يميناً يزيد رقم الاتجاه، فتبدأ الخروج عند رقم أقل من المطلوب. وفي الانعطاف يساراً ينقص، فتبدأ عند رقم أكبر. وفي اللوحة التقليدية تقرأ مؤشر الاتجاه (Heading indicator). لا تعتمد في أثناء الانعطاف على البوصلة المغناطيسية، فهي تخطئ ما دام هناك ميلان.",
+   "text_en": "Do not use a large bank to change the heading a little. The IFH rule: do not bank more than the number of degrees you want to turn. Its example: {{fact:ifh.rollout_small_bank}} of bank and a lead of {{fact:ifh.rollout_small_lead}}.\n\nIn a 172S with the NXi panel you read the heading at the top of the compass rose on the horizontal situation indicator (HSI). In a right turn the heading number grows, so you begin the rollout at a smaller number than the one wanted. In a left turn it falls, so you begin at a larger one. On the classic panel you read the heading indicator. Do not rely on the magnetic compass during the turn, because it is in error while there is bank."
+  },
+  {
+   "type": "cockpit",
+   "label": "علامة الاتجاه والدائرة التي تتحرك عليها",
+   "label_en": "The heading bug and the rose it moves on",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "hdg_knob",
+    "attitude",
+    "control_wheel"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "عينك على الأفق، لا على الرقم",
+   "title_en": "Eyes on the horizon, not on the number",
+   "text": "اختر قبل الخروج معلماً على الأفق في الاتجاه المطلوب: جبلاً أو برجاً أو طرف بحيرة. توقف الأنف عليه، ثم أكّد بنظرة إلى الاتجاه. من يحدّق في الأرقام وهي تدور ينسى الارتفاع والطائرات الأخرى.",
+   "text_en": "Before the rollout pick a mark on the horizon in the direction you want: a hill, a tower, the end of a lake. Stop the nose on it, then confirm with a glance at the heading. Whoever stares at the turning numbers forgets the altitude and the other aircraft."
+  },
+  {
+   "type": "check",
+   "q_ar": "تنعطف يساراً بميلان {{fact:afh.rollout_bank}} نحو الشمال. أين تبدأ الخروج، وبأي يد وقدم؟",
+   "q_en": "You are turning left at {{fact:afh.rollout_bank}} of bank toward north. Where do you begin the rollout, and with which hand and foot?",
+   "a_ar": "قبل الشمال بمقدار {{fact:afh.rollout_lead}}، أي عند اتجاه إلى الشرق قليلاً من الشمال. تدير المقود يميناً نحو الجناح المرتفع مع الدواسة اليمنى، وتخفف السحب كلما استوى الجناحان.",
+   "a_en": "{{fact:afh.rollout_lead}} before north, that is, at a heading a little to the east of north. You turn the yoke right, toward the high wing, with right rudder, and ease the pull as the wings come level."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "البدء والأنف على الاتجاه المطلوب. والخروج بالجنيحات بلا دواسة. وإبقاء السحب فتصعد الطائرة. وإعادة الجناحين بسرعة مرة وببطء مرة، فلا تتعلم مبادرتك. واستعمال ميلان كبير لتغيير صغير.\n\nالخلاصة: ما دام هناك ميلان فهناك انعطاف. بادر بنصف الميلان، بيد وقدم معاً، وخفف السحب، وتوقف على معلم في الأفق. ومدربك يحكم على نعومة الخروج قبل دقته.",
+   "text_en": "Beginning with the nose on the heading wanted. Rolling out with ailerons and no rudder. Keeping the pull, so that the aircraft climbs. Leveling the wings quickly one time and slowly the next, so that you never learn your own lead. Using a large bank for a small change.\n\nIn short: while there is bank there is a turn. Lead by half the bank, with hand and foot together, ease the pull, and stop on a mark on the horizon. Your instructor judges how smooth the rollout is before how exact it is."
+  }
+ ],
+ "key_terms": [
+  "rollout",
+  "heading_bug",
+  "heading_indicator",
+  "coordinated_flight",
+  "adverse_yaw",
+  "aileron",
+  "rudder",
+  "slip_skid_indicator",
+  "attitude_flying"
+ ],
+ "facts_used": [
+  "afh.rollout_bank",
+  "afh.rollout_lead",
+  "ifh.rollout_small_bank",
+  "ifh.rollout_small_lead"
+ ],
+ "parts": [
+  "aileron",
+  "rudder",
+  "elevator",
+  "control_wheel",
+  "rudder_pedals"
+ ],
+ "cockpit": [
+  "hsi",
+  "hdg_knob",
+  "attitude",
+  "control_wheel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تبدأ الخروج قبل الاتجاه المطلوب؟",
+   "q_en": "Why do you begin the rollout before the heading wanted?",
+   "choices_ar": [
+    "لأن الطائرة تبقى تنعطف حتى يستوي الجناحان",
+    "لأن مؤشر الاتجاه يقرأ أقل من الحقيقة دائماً",
+    "لأن الدواسة لا تعمل عند الاتجاه المطلوب",
+    "لأن الريح تدفع الأنف"
+   ],
+   "choices_en": [
+    "Because the aircraft keeps turning until the wings are level",
+    "Because the heading indicator always reads low",
+    "Because the rudder does not work at the heading wanted",
+    "Because the wind pushes the nose"
+   ],
+   "answer": 0,
+   "explain_ar": "الميلان ينقص على مراحل، ومعه يبقى انعطاف يتباطأ. المبادرة تترك مكاناً لهذا الجزء الأخير.",
+   "explain_en": "The bank falls in stages, and a slowing turn stays with it. The lead leaves room for this last part."
+  },
+  {
+   "q_ar": "انعطفت بميلان {{fact:afh.rollout_bank}}. متى تبدأ الخروج حسب AFH؟",
+   "q_en": "You are turning at {{fact:afh.rollout_bank}} of bank. When do you begin the rollout according to the AFH?",
+   "choices_ar": [
+    "عند الاتجاه المطلوب تماماً",
+    "قبله بقدر زاوية الميلان كلها",
+    "قبله بمقدار {{fact:afh.rollout_lead}}",
+    "بعده بقليل"
+   ],
+   "choices_en": [
+    "Exactly at the heading wanted",
+    "Before it by the whole angle of bank",
+    "{{fact:afh.rollout_lead}} before it",
+    "A little after it"
+   ],
+   "answer": 2,
+   "explain_ar": "المبادرة نصف الميلان، ونصف {{fact:afh.rollout_bank}} هو {{fact:afh.rollout_lead}}.",
+   "explain_en": "The lead is half the bank, and half of {{fact:afh.rollout_bank}} is {{fact:afh.rollout_lead}}."
+  },
+  {
+   "q_ar": "خرجت من انعطاف واستوى الجناحان، لكن الطائرة بدأت تصعد. ما السبب الأقرب؟",
+   "q_en": "You have rolled out and the wings are level, but the aircraft starts to climb. What is the most likely reason?",
+   "choices_ar": [
+    "ضغطت الدواسة اليمنى",
+    "أبقيت السحب الذي كنت تحتاجه في الانعطاف",
+    "القدرة نقصت",
+    "علامة الاتجاه في غير مكانها"
+   ],
+   "choices_en": [
+    "You pressed the right rudder",
+    "You kept the pull that the turn needed",
+    "The power fell",
+    "The heading bug is in the wrong place"
+   ],
+   "answer": 1,
+   "explain_ar": "في المستوي يعود الرفع كله إلى الأعلى، فيصبح السحب القديم زائداً. خففه مع نقص الميلان.",
+   "explain_en": "In level flight all the lift points up again, so the old pull is too much. Ease it as the bank falls."
+  },
+  {
+   "q_ar": "تريد أن تغيّر الاتجاه بمقدار {{fact:ifh.rollout_small_bank}} فقط. ما الميلان المناسب؟",
+   "q_en": "You want to change heading by only {{fact:ifh.rollout_small_bank}}. Which bank is suitable?",
+   "choices_ar": [
+    "ميلان حاد حتى تنتهي بسرعة",
+    "الميلان لا يهم",
+    "بلا ميلان وبالدواسة وحدها",
+    "ميلان لا يزيد على عدد هذه الدرجات"
+   ],
+   "choices_en": [
+    "A steep bank, to finish quickly",
+    "The bank does not matter",
+    "No bank, with rudder alone",
+    "A bank no greater than that number of degrees"
+   ],
+   "answer": 3,
+   "explain_ar": "الميلان الصغير يعطي انعطافاً بطيئاً يسهل إيقافه. والدواسة وحدها تجعل الطائرة تنزلق إلى الخارج.",
+   "explain_en": "A small bank gives a slow turn that is easy to stop. Rudder alone makes the aircraft skid."
+  },
+  {
+   "q_ar": "في الخروج من انعطاف إلى اليمين، إلى أين تدير المقود وأي دواسة تضغط؟",
+   "q_en": "Rolling out of a right turn, where do you turn the yoke and which rudder pedal do you press?",
+   "choices_ar": [
+    "يميناً مع اليمنى",
+    "يساراً مع اليمنى",
+    "يساراً مع اليسرى",
+    "لا تلمس المقود، بل الدواسة وحدها"
+   ],
+   "choices_en": [
+    "Right, with right rudder",
+    "Left, with right rudder",
+    "Left, with left rudder",
+    "Leave the yoke alone and use rudder only"
+   ],
+   "answer": 2,
+   "explain_ar": "الجناح المرتفع في الانعطاف يميناً هو الأيسر، فالمقود والدواسة نحو اليسار معاً، ثم إلى الوسط حين تستوي.",
+   "explain_en": "In a right turn the high wing is the left one, so yoke and rudder go left together, then back to neutral when you are level."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Establishing a Turn, rollout, p. 3-16; common errors in level turns, p. 3-17"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Turns to Predetermined Headings, p. 7-20 to 7-21"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, adverse yaw and use of rudder in the rollout, p. 6-3 to 6-4"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أمثلة زاوية الميلان ومقدار المبادرة عند الخروج من الانعطاف",
+   "reason": "حقائق afh.rollout_* و ifh.rollout_small_* مقترحة من الصفحات المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,306 @@
+{
+ "id": "E118",
+ "track": "engineer",
+ "section": 1,
+ "module": "E13",
+ "order": 118,
+ "title_ar": "شرائح قياس الخلوص ومقاييس الثقوب الصغيرة",
+ "title_en": "Feeler gauges and small-hole gauges",
+ "ata": [
+  "20",
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يقيس خلوصاً ضيقاً بشرائح القياس ويعرف القراءة الصحيحة من الاحتكاك الخفيف.",
+  "أن يشرح فكرة «تدخل ولا تدخل» بحدين.",
+  "أن يعرف متى تخطئ الشريحة المسطحة ويحل محلها سلك مدوّر.",
+  "أن ينقل قطر ثقب صغير إلى الميكرومتر بمقياس الثقوب الصغيرة."
+ ],
+ "objectives_en": [
+  "Measure a narrow clearance with feeler gauges and know the right reading from the light drag.",
+  "Explain the idea of go and no-go with two limits.",
+  "Know when a flat blade misleads and a round wire takes its place.",
+  "Carry the diameter of a small hole to a micrometer with a small-hole gauge."
+ ],
+ "summary_ar": "كيف تقيس الفراغ نفسه لا القطعة: شرائح فولاذية تتحسس الخلوص بين سطحين، ومقياس يتمدد داخل ثقب صغير ثم يحمل قطره إلى الميكرومتر.",
+ "summary_en": "How to measure the space itself and not the part: steel blades that feel the clearance between two surfaces, and a gauge that expands inside a small hole and then carries its diameter to the micrometer.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "كيف تقيس فراغاً؟",
+   "heading_en": "How do you measure a space?",
+   "text": "القدمة والميكرومتر يمسكان جسماً. لكن في محرك 172S أشياء مهمة ليست أجساماً بل فراغات: المسافة بين حلقة المكبس وجدار مجراها، والفجوة بين قطبي شمعة الإشعال، وثقب دليل الصمام. إذا كبر الفراغ تسرّب الزيت أو الغاز، وإذا صغر احتك المعدن بالمعدن وسخن.\n\nالفراغ المقصود بين قطعتين يسمى الخلوص (Clearance)، ولقياسه حيلة بسيطة: املأه بشيء تعرف سُمكه.",
+   "text_en": "A caliper and a micrometer grip a body. But some important things in the 172S engine are not bodies but spaces: the distance between a piston ring and the wall of its groove, the gap between the two electrodes of a spark plug, the hole of a valve guide. If the space grows, oil or gas leaks; if it shrinks, metal rubs on metal and heats up.\n\nAn intended space between two parts is called the clearance, and there is a simple trick to measure it: fill it with something whose thickness you know."
+  },
+  {
+   "type": "text",
+   "heading": "شرائح قياس الخلوص: القياس باللمس",
+   "heading_en": "Feeler gauges: measuring by touch",
+   "text": "شرائح قياس الخلوص (Feeler gauge) رقائق من فولاذ مجلوخ بدقة، سُمك كل شريحة معروف ومكتوب عليها، وتُجمع في حافظة كالمروحة اليدوية. وتسمى أيضاً مقياس السُّمك (Thickness gauge).\n\nالقراءة ليست بالعين بل باليد. شريحة أرق من الخلوص تدخل وتتحرك فيه بحرية. وشريحة أسمك منه لا تدخل. والشريحة التي تدخل وأنت تحس باحتكاك خفيف عليها هي التي تساوي الخلوص.",
+   "text_en": "Feeler gauges are strips of precisely ground steel. The thickness of each blade is known and written on it, and they are held together in a case like a folding fan. They are also called a thickness gauge.\n\nYou do not read them with the eye but with the hand. A blade thinner than the clearance goes in and moves about freely. A blade thicker than it does not go in. The blade that goes in while you feel a light drag on it is the one that equals the clearance."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "feeler_gap",
+   "caption": "شرائح تتحسس الخلوص فوق حلقة المكبس، ثم كرة تتمدد في ثقب ضيق وتحمل قطره إلى الميكرومتر. الفراغ مكبّر كثيراً.",
+   "caption_en": "Blades feel the clearance above a piston ring, then a ball expands in a narrow hole and carries its diameter to the micrometer. The space is much enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "شريحة رقمها 3 تدخل فوق الحلقة وتتحرك بحرية. إذن الخلوص أكبر منها.",
+     "text_en": "Blade number 3 goes in above the ring and moves freely. So the clearance is larger than it."
+    },
+    {
+     "at": 0.18,
+     "show": 0.31,
+     "text": "الشريحة 5 تقف عند حافة المجرى. إذن الخلوص أصغر منها.",
+     "text_en": "Blade 5 stops at the edge of the groove. So the clearance is smaller than it."
+    },
+    {
+     "at": 0.35,
+     "show": 0.51,
+     "text": "الشريحة 4 تدخل وأنت تحس باحتكاك خفيف. هذه هي القراءة.",
+     "text_en": "Blade 4 goes in and you feel a light drag. That is the reading."
+    },
+    {
+     "at": 0.55,
+     "show": 0.75,
+     "text": "ثقب ضيق مستدير: لا شريحة هنا. أدخل الكرة مضمومة، ثم أدر المقبض حتى تلمس الجدار.",
+     "text_en": "A narrow round hole: no blade here. Put the ball in closed, then turn the handle until it touches the wall."
+    },
+    {
+     "at": 0.78,
+     "show": 0.97,
+     "text": "اسحبها كما هي، وقِسها بالميكرومتر. عرض الكرة هو قطر الثقب.",
+     "text_en": "Withdraw it as it is and measure it with the micrometer. The width of the ball is the diameter of the hole."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "تدخل ولا تدخل",
+   "heading_en": "Go and no-go",
+   "text": "دليل الصانع لا يعطي رقماً واحداً، بل حداً أدنى وحداً أعلى. فاختر شريحتين: واحدة بسُمك الحد الأدنى ويجب أن تدخل، وأخرى أسمك قليلاً من الحد الأعلى ويجب ألا تدخل. بهذا تحكم على القطعة بلا أن تعرف خلوصها بالضبط.\n\nوالفكرة نفسها تنفع في صفائح البدن: برشام مسحوب ثابت الرأس لا تدخل تحت رأسه شريحة رقيقة جداً لأكثر من نصف محيطه.",
+   "text_en": "The maker's manual does not give one figure but a minimum and a maximum. So choose two blades: one as thick as the minimum, which must go in, and one slightly thicker than the maximum, which must not. In this way you judge the part without knowing its exact clearance.\n\nThe same idea serves on the sheet metal of the airframe: under the head of a well-seated blind rivet, a very thin blade does not go in for more than half of its circumference."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: حلقات المكبس والصمامات وشمعة الإشعال",
+   "label_en": "Show on the aircraft: the piston rings, the valves and the spark plug",
+   "parts": [
+    "piston_rings",
+    "valves",
+    "spark_plug"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "حين تخطئ الشريحة المسطحة",
+   "heading_en": "When a flat blade is wrong",
+   "text": "الشريحة المسطحة تصدق بين سطحين مستويين فقط. في شمعة الإشعال ذات الأقطاب الكبيرة وجه القطب الأرضي مقوّس ليلائم استدارة القطب المركزي. فتستند الشريحة إلى الحافتين وتترك فراغاً في الوسط، وتقرأ أقل من الفجوة الحقيقية.\n\nلذلك تُقاس فجوة الشمعة بسلك مدوّر، يُدخل موازياً لمحور القطب المركزي وبلا ميل. وخطوات خدمة الشمعة في الدرس E084.",
+   "text_en": "A flat blade tells the truth only between two flat surfaces. In a massive-electrode spark plug, the face of the ground electrode is curved to suit the round centre electrode. The blade rests on the two edges and leaves a space in the middle, so it reads less than the real gap.\n\nThat is why the plug gap is measured with a round wire, put in parallel to the axis of the centre electrode and without any tilt. The steps of plug service are in lesson E084."
+  },
+  {
+   "type": "text",
+   "heading": "الثقب الصغير: قِس الأداة لا الثقب",
+   "heading_en": "The small hole: measure the tool, not the hole",
+   "text": "ثقب دليل الصمام أضيق من أن يدخله فك قدمة أو ميكرومتر، والشريحة لا تقيس دائرة. هنا تأتي أدوات النقل: تأخذ القطر من الداخل وتحمله إلى الخارج.\n\nمقياس الثقوب الصغيرة (Small-hole gauge) في طرفه كرة مشقوقة نصفين، وفي مقبضه لولب يباعد بينهما. تدخله مضموماً، وتفتحه حتى تحس باحتكاك خفيف، ثم تسحبه وتقيس الكرة بالميكرومتر (الدرس E116).\n\nوللثقوب الأكبر، مثل مسند مسمار المكبس، مقياس تلسكوبي (Telescoping gauge): ذراعان ينفرجان حتى الجدارين ثم يُقفلان، ويُقاس طولهما بالميكرومتر.",
+   "text_en": "The hole of a valve guide is too narrow for the jaw of a caliper or for a micrometer, and a blade does not measure a circle. This is where transfer tools come in: they take the diameter from inside and carry it outside.\n\nA small-hole gauge has at its end a ball that is split in two halves, and in its handle a screw that spreads them. You put it in closed, open it until you feel a light drag, then withdraw it and measure the ball with a micrometer (lesson E116).\n\nFor larger holes, such as the boss of the piston pin, there is a telescoping gauge: two arms spread to the two walls and are then locked, and their length is measured with the micrometer."
+  },
+  {
+   "type": "steps",
+   "title": "انقل قطر ثقب صغير",
+   "title_en": "Carry over the diameter of a small hole",
+   "items": [
+    "نظّف الثقب والأداة، وأدخل المقياس مضموماً تماماً.",
+    "أدر المقبض ببطء وحرّك الأداة برفق حتى تحس باحتكاك خفيف على الجدار.",
+    "اسحبها من غير أن تلمس المقبض.",
+    "قِس أعرض موضع في الكرة بميكرومتر فُحص صفره، وبلمسة خفيفة حتى لا تنضم.",
+    "أعد القياس في اتجاه متعامد وعند طرفي الثقب، فالدليل يتآكل بيضوياً."
+   ],
+   "items_en": [
+    "Clean the hole and the tool, and put the gauge in fully closed.",
+    "Turn the handle slowly and rock the tool gently until you feel a light drag on the wall.",
+    "Withdraw it without touching the handle.",
+    "Measure the widest place of the ball with a micrometer whose zero was checked, with a light touch so that the ball does not close.",
+    "Repeat at right angles and at both ends of the hole, because a guide wears oval."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تدفع شريحة بالقوة",
+   "title_en": "Never force a blade",
+   "text": "الشريحة التي تُدفع بالقوة تنثني أو تنكسر، وقد تبقى قطعتها داخل المحرك. وعُدّ شرائحك بعد العمل. وإذا جمعت شريحتين فامسحهما أولاً، فالزيت بينهما يزيد السُّمك. وخذ حرارة القياس من الدليل: الخلوص والمحرك ساخن غيره وهو بارد.",
+   "text_en": "A blade that is forced bends or breaks, and a piece of it may stay inside the engine. Count your blades after the work. If you put two blades together, wipe them first, because oil between them adds thickness. And take the temperature for the measurement from the manual: the clearance of a hot engine is not that of a cold one."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء أن تتوقف عند أول شريحة تدخل، وهي أرق من الخلوص. جرّب الأسمك حتى لا تدخل، ثم ارجع واحدة. ثم الميل: الشريحة المائلة تحتك قبل وقتها. ثم فتح مقياس الثقوب بقوة، فيقرأ أكبر من الثقب أو يخدشه.\n\nالخلاصة: املأ الفراغ بسُمك معلوم واقرأ الاحتكاك الخفيف. سطحان مستويان لهما شريحة، وفجوة الشمعة لها سلك مدوّر، والثقب الصغير له كرة تتمدد ثم ميكرومتر. والحكم لجدول الحدود في دليل الصانع.",
+   "text_en": "The best-known mistake is to stop at the first blade that goes in, which is thinner than the clearance. Try thicker ones until one does not go in, then go back by one. Next is tilt: a tilted blade drags too early. Then comes opening the small-hole gauge by force, so that it reads larger than the hole or scratches it.\n\nIn short: fill the space with a known thickness and read the light drag. Two flat surfaces take a blade, a plug gap takes a round wire, and a small hole takes a ball that expands and then a micrometer. And the table of limits in the maker's manual is the judge."
+  }
+ ],
+ "key_terms": [
+  "clearance",
+  "feeler_gauge",
+  "go_no_go",
+  "wire_gauge",
+  "small_hole_gauge",
+  "telescoping_gauge",
+  "micrometer",
+  "spark_plug_gap",
+  "valve_guide"
+ ],
+ "facts_used": [],
+ "parts": [
+  "piston_rings",
+  "valves",
+  "spark_plug",
+  "cylinder_assembly"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "دخلت الشريحة وتحركت بحرية إلى أعلى وإلى أسفل. ماذا تفعل؟",
+   "q_en": "The blade went in and moved freely up and down. What do you do?",
+   "choices_ar": [
+    "تسجل سُمكها على أنه الخلوص",
+    "تجرّب شريحة أسمك",
+    "تجرّب شريحة أرق",
+    "تضغط السطحين معاً"
+   ],
+   "choices_en": [
+    "Record its thickness as the clearance",
+    "Try a thicker blade",
+    "Try a thinner blade",
+    "Press the two surfaces together"
+   ],
+   "answer": 1,
+   "explain_ar": "الحركة الحرة تعني أن الخلوص أكبر من الشريحة. زد السُّمك حتى تحس باحتكاك خفيف.",
+   "explain_en": "Free movement means that the clearance is larger than the blade. Go thicker until you feel a light drag."
+  },
+  {
+   "q_ar": "في فحص «تدخل ولا تدخل» دخلت الشريحة التي يجب ألا تدخل. ما الحكم؟",
+   "q_en": "In a go and no-go check, the blade that must not go in went in. What is the verdict?",
+   "choices_ar": [
+    "الخلوص أقل من الحد الأدنى",
+    "الشريحة متسخة حتماً",
+    "القطعة سليمة",
+    "الخلوص تجاوز الحد الأعلى"
+   ],
+   "choices_en": [
+    "The clearance is below the minimum",
+    "The blade must be dirty",
+    "The part is good",
+    "The clearance is beyond the maximum"
+   ],
+   "answer": 3,
+   "explain_ar": "هذه الشريحة أسمك من الحد الأعلى، فدخولها يعني أن الخلوص أكبر من المسموح.",
+   "explain_en": "That blade is thicker than the maximum, so if it goes in, the clearance is larger than allowed."
+  },
+  {
+   "q_ar": "لماذا تُقاس فجوة الشمعة ذات الأقطاب الكبيرة بسلك مدوّر؟",
+   "q_en": "Why is the gap of a massive-electrode plug measured with a round wire?",
+   "choices_ar": [
+    "لأن وجه القطب الأرضي مقوّس فتخطئ الشريحة المسطحة",
+    "لأن السلك أرخص",
+    "لأن الشريحة توصل الكهرباء",
+    "لأن السلك ينثني داخل الفجوة"
+   ],
+   "choices_en": [
+    "Because the face of the ground electrode is curved, so a flat blade misleads",
+    "Because wire is cheaper",
+    "Because a blade conducts electricity",
+    "Because the wire bends inside the gap"
+   ],
+   "answer": 0,
+   "explain_ar": "الشريحة تستند إلى حافتي القوس فتقرأ أقل من الفجوة الحقيقية.",
+   "explain_en": "The blade rests on the two edges of the curve, so it reads less than the real gap."
+  },
+  {
+   "q_ar": "ما الذي يقيسه الميكرومتر بعد استعمال مقياس الثقوب الصغيرة؟",
+   "q_en": "What does the micrometer measure after a small-hole gauge has been used?",
+   "choices_ar": [
+    "طول المقبض",
+    "عمق الثقب",
+    "قطر الكرة التي تمددت داخل الثقب",
+    "سُمك جدار الدليل"
+   ],
+   "choices_en": [
+    "The length of the handle",
+    "The depth of the hole",
+    "The diameter of the ball that expanded inside the hole",
+    "The thickness of the guide wall"
+   ],
+   "answer": 2,
+   "explain_ar": "الكرة حملت قطر الثقب إلى الخارج، فالأداة ناقلة وليست قارئة.",
+   "explain_en": "The ball carried the diameter of the hole outside; the tool transfers, it does not read."
+  },
+  {
+   "q_ar": "قطر دليل صمام في اتجاه أكبر منه في الاتجاه المتعامد معه. على ماذا يدل؟",
+   "q_en": "A valve guide has a larger diameter in one direction than at right angles to it. What does it show?",
+   "choices_ar": [
+    "القياس الثاني ملغى",
+    "الدليل تآكل بيضوياً",
+    "الكرة مشقوقة",
+    "الثقب غير نافذ"
+   ],
+   "choices_en": [
+    "The second measurement is void",
+    "The guide has worn oval",
+    "The ball is split",
+    "The hole does not go through"
+   ],
+   "answer": 1,
+   "explain_ar": "لهذا تُؤخذ قراءتان متعامدتان: قراءة واحدة لا تكشف الشكل البيضوي.",
+   "explain_en": "That is why two readings at right angles are taken: a single reading does not show an oval shape."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Glossary (feeler gages)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-5, 10-8 to 10-11 (thickness, feeler and telescoping gauges)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-38 (round wire gauge, Figure 4-63)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, p. 8-10 (Figure 8-5)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-40 (feeler gauge under a rivet head)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-22 to 11-24 (micrometer)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وصف مقياس الثقوب الصغيرة وطريقة استعماله، وآلية المقياس التلسكوبي.",
+   "reason": "The small-hole gauge does not appear in the FAA handbooks at hand; FAA-H-8083-32B p. 10-9 to 10-11 covers telescoping gauges read by a micrometer without describing their mechanism. General workshop knowledge; check against a tool manual."
+  },
+  {
+   "claim_ar": "تآكل دليل الصمام بشكل بيضوي.",
+   "reason": "General engine knowledge; FAA-H-8083-32B p. 10-4 describes out-of-round wear for the rocker shaft bosses. Check against the maker's overhaul manual."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

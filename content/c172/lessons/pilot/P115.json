@@ -1,0 +1,288 @@
+{
+ "id": "P115",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 115,
+ "title_ar": "قوانين نيوتن الثلاثة في الطيران",
+ "title_en": "Newton's three laws in flight",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن تشرح القانون الأول: ما يتحرك بسرعة ثابتة يبقى كذلك حتى تغيّره قوة",
+  "أن تطبّق القانون الثاني على الإقلاع: القوة والكتلة والتسارع",
+  "أن تشرح بالقانون الثالث كيف تدفع المروحة الطائرة وكيف يرفعها الجناح",
+  "أن تميّز بين قوتين متوازنتين على جسم واحد وقوتي الفعل ورد الفعل على جسمين"
+ ],
+ "objectives_en": [
+  "Explain the first law: what moves at a steady speed keeps doing so until a force changes it",
+  "Apply the second law to the takeoff: force, mass and acceleration",
+  "Explain with the third law how the propeller pushes the aircraft and how the wing holds it up",
+  "Tell two balanced forces on one body from action and reaction on two bodies"
+ ],
+ "summary_ar": "ثلاثة قوانين تفسّر كل حركة في رحلتك: لا تتغير السرعة بلا قوة، والقوة نفسها تسرّع الخفيف أكثر من الثقيل، وكل دفعة يقابلها دفعة مساوية على الجسم الآخر.",
+ "summary_en": "Three laws explain every motion of your flight: speed does not change without a force, the same force accelerates the light more than the heavy, and every push is met by an equal push on the other body.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "لماذا تبقى الطائرة مسرعة في الجو والقوى عليها متوازنة؟ ولماذا تطول مسافة الإقلاع مع راكبين في الخلف؟ وكيف تدفع مروحة تدور في الهواء طائرة كاملة إلى الأمام؟\n\nثلاثة قوانين وضعها نيوتن تجيب عن هذه الأسئلة كلها. وبعدها تفهم الدرس P010 عن القوى الأربع من داخله، لا حفظاً.",
+   "text_en": "Why does the aircraft keep its speed in the air when the forces on it are balanced? Why does the takeoff run grow with two passengers in the back? How can a propeller turning in air push a whole aircraft forward?\n\nThree laws written by Newton answer all of these. After them you understand lesson P010 on the four forces from the inside, not by heart."
+  },
+  {
+   "type": "text",
+   "heading": "القانون الأول: القصور الذاتي",
+   "heading_en": "The first law: inertia",
+   "text": "الجسم الساكن يبقى ساكناً، والمتحرك بسرعة ثابتة في خط مستقيم يبقى كذلك، حتى تأتي قوة تغيّر حاله. هذا الميل إلى بقاء الحال اسمه القصور الذاتي (Inertia).\n\nسيسنا 172S الواقفة على الساحة لا تتحرك حتى تدفعها المروحة دفعاً كافياً. وفي الطيران المستوي الثابت تساوي قوة الدفع المقاومة، ويساوي الرفع الوزن. المجموع صفر، فلا تتغير السرعة ولا الاتجاه. القوى المتوازنة لا توقف الطائرة، بل تتركها كما هي. وإذا كبحت بقوة على الأرض انزلقت الأشياء غير المربوطة في المقصورة إلى الأمام، لأنها تريد أن تكمل طريقها.",
+   "text_en": "A body at rest stays at rest, and a body moving at a steady speed in a straight line keeps doing so, until a force changes its state. This tendency to stay as it is is called inertia.\n\nA Cessna 172S standing on the ramp does not move until the propeller pushes hard enough. In steady level flight thrust equals drag and lift equals weight. The sum is zero, so neither speed nor direction changes. Balanced forces do not stop the aircraft; they leave it as it is. And if you brake hard on the ground, loose things in the cabin slide forward, because they want to go on their way."
+  },
+  {
+   "type": "text",
+   "heading": "القانون الثاني: القوة والكتلة والتسارع",
+   "heading_en": "The second law: force, mass and acceleration",
+   "text": "إذا لم تتوازن القوى تغيّرت السرعة. ومقدار التغير، أي التسارع (Acceleration)، يزيد مع القوة وينقص مع الكتلة: القوة تساوي الكتلة مضروبة في التسارع. وإذا تضاعفت الكتلة والقوة كما هي صار التسارع نصفه.\n\nانظر إلى جدولي الإقلاع القصير في كتاب 172S عند مستوى البحر والحرارة نفسها. بوزن {{fact:weight.max_takeoff_landing}} تتدحرج الطائرة {{fact:perf.sf_roll_heavy}}، وبوزن {{fact:weight.sf_table_light}} تتدحرج {{fact:perf.sf_roll_light}} فقط. المحرك واحد، لكن الأثقل يتسارع أبطأ، ويحتاج أيضاً إلى سرعة أكبر ليترك الأرض. لذلك تحسب المسافة بوزن يومك أنت، لا بوزن أمس.",
+   "text_en": "If the forces are not balanced the speed changes. How much it changes, the acceleration, grows with the force and falls with the mass: force equals mass times acceleration. With twice the mass and the same force the acceleration is half.\n\nLook at the two short field takeoff tables in the book of the 172S, at sea level and at the same temperature. At {{fact:weight.max_takeoff_landing}} the aircraft rolls {{fact:perf.sf_roll_heavy}}; at {{fact:weight.sf_table_light}} it rolls only {{fact:perf.sf_roll_light}}. The engine is the same, but the heavier aircraft accelerates more slowly, and it also needs a higher speed to leave the ground. So you work out the distance for today's weight, not yesterday's."
+  },
+  {
+   "type": "text",
+   "heading": "القانون الثالث: الفعل ورد الفعل",
+   "heading_en": "The third law: action and reaction",
+   "text": "إذا دفع جسم جسماً آخر، دفعه الآخر بقوة مساوية في الاتجاه المعاكس. القوتان معاً دائماً، لكنهما على جسمين مختلفين.\n\nالمروحة تدفع الهواء إلى الخلف، فيدفع الهواء المروحة إلى الأمام، ومعها الطائرة: هذه هي قوة الدفع. والجناح يوجّه الهواء إلى الأسفل، فيدفعه الهواء إلى الأعلى: هذا جانب من قصة الرفع. قف خلف طائرة أدارت محركها تشعر بالفعل الأول على وجهك، ولذلك لا نقف هناك.",
+   "text_en": "If one body pushes another, the other pushes back with an equal force in the opposite direction. The two forces always come together, but they act on two different bodies.\n\nThe propeller pushes the air back, and the air pushes the propeller forward, and the aircraft with it: this is thrust. The wing turns the air downward, and the air pushes the wing upward: this is one side of the story of lift. Stand behind an aircraft with its engine running and you feel the first action on your face, which is why nobody should stand there."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "newton_dots",
+   "caption": "ثلاثة قوانين في ثلاث صور",
+   "caption_en": "Three laws in three pictures",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.27,
+     "text": "الطائرة تترك نقطة كل زمن متساوٍ. الدفع يساوي المقاومة، فالمسافات بين النقاط متساوية: سرعة ثابتة.",
+     "text_en": "The aircraft leaves a dot at equal times. Thrust equals drag, so the distances between the dots are equal: a steady speed."
+    },
+    {
+     "at": 0.29,
+     "show": 0.45,
+     "text": "في الإقلاع لا يوازن الدفعَ شيء يكفي، فتتباعد النقاط: السرعة تزيد. هذا هو التسارع.",
+     "text_en": "On takeoff nothing balances the thrust, so the dots open out: the speed grows. This is acceleration."
+    },
+    {
+     "at": 0.46,
+     "show": 0.6,
+     "text": "الدفع واحد والحمل مختلف. المحمّلة تتسارع أقل، فتبقى خلف الخفيفة.",
+     "text_en": "The thrust is the same, the load is not. The loaded one accelerates less and stays behind the light one."
+    },
+    {
+     "at": 0.61,
+     "show": 0.79,
+     "text": "المروحة تدفع الهواء إلى الخلف، والهواء يدفعها إلى الأمام: قوتان متساويتان على جسمين.",
+     "text_en": "The propeller pushes the air back and the air pushes it forward: two equal forces on two bodies."
+    },
+    {
+     "at": 0.81,
+     "show": 1,
+     "text": "والجناح يوجّه الهواء إلى الأسفل، فيدفعه الهواء إلى الأعلى. القانون نفسه يحمل الطائرة.",
+     "text_en": "The wing turns the air downward, and the air pushes the wing up. The same law holds the aircraft up."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "خلط شائع: الرفع والوزن ليسا فعلاً ورد فعل",
+   "title_en": "A common mix-up: lift and weight are not action and reaction",
+   "text": "الرفع والوزن قوتان على جسم واحد هو الطائرة. تتساويان في الطيران الثابت لأن السرعة لا تتغير، أي بالقانونين الأول والثاني. أما رد الفعل على الرفع فهو دفع الجناح للهواء إلى الأسفل. لو كان الرفع رد فعل للوزن لتساويا دائماً، ولما استطعت أن تصعد أو تنعطف.",
+   "text_en": "Lift and weight are two forces on one body, the aircraft. They are equal in steady flight because the velocity does not change, that is, by the first and second laws. The reaction to lift is the push of the wing on the air, downward. If lift were the reaction to weight the two would always be equal, and you could never start a climb or a turn."
+  },
+  {
+   "type": "show3d",
+   "label": "المروحة والجناح: جزآن يدفعان الهواء",
+   "label_en": "The propeller and the wing: two parts that push air",
+   "parts": [
+    "propeller",
+    "wing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "القوانين الثلاثة في إقلاع واحد",
+   "title_en": "The three laws in one takeoff",
+   "items": [
+    "الفرامل مشدودة والمحرك يدور: القوى متوازنة، والطائرة ساكنة. القانون الأول.",
+    "ترفع قدمك عن الفرامل: يزيد الدفع على المقاومة والاحتكاك، فتتسارع. القانون الثاني.",
+    "مع زيادة السرعة تكبر المقاومة، فيقل الفائض ويقل التسارع. القانون الثاني أيضاً.",
+    "طوال ذلك تدفع المروحة الهواء إلى الخلف والهواء يدفعها إلى الأمام. القانون الثالث.",
+    "في الطريق يتساوى الدفع والمقاومة من جديد، فتثبت السرعة. عدنا إلى القانون الأول."
+   ],
+   "items_en": [
+    "Brakes held and engine running: the forces are balanced and the aircraft is still. The first law.",
+    "You release the brakes: thrust is greater than drag and friction, so it accelerates. The second law.",
+    "As the speed grows the drag grows, so less is left over and the acceleration falls. The second law again.",
+    "All the while the propeller pushes the air back and the air pushes it forward. The third law.",
+    "In cruise thrust and drag are equal again, so the speed is steady. We are back at the first law."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "172S تطير مستوية بسرعة ثابتة. يقول زميلك: «الدفع أكبر من المقاومة، وإلا لما تقدمت». هل هو على حق؟",
+   "q_en": "A 172S flies level at a steady speed. A friend says: \"Thrust is greater than drag, or it would not move forward.\" Is he right?",
+   "a_ar": "لا. لو كان الدفع أكبر لزادت السرعة. الطائرة تتقدم لأنها كانت تتقدم، والقوتان متساويتان فلا شيء يغيّر سرعتها. هذا هو القانون الأول.",
+   "a_en": "No. If thrust were greater the speed would grow. The aircraft moves forward because it was already moving forward, and the two forces are equal, so nothing changes its speed. This is the first law."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "ظن أن الحركة الثابتة تحتاج قوة زائدة. وظن أن مسافة الإقلاع ثابتة مهما كان الوزن. وعدّ الرفع والوزن فعلاً ورد فعل. ونسيان أن الأشياء في المقصورة لها قصور ذاتي أيضاً، فتربطها قبل الحركة.\n\nالخلاصة: قوى متوازنة تعني سرعة ثابتة. وقوة زائدة تعني تسارعاً، والأثقل يتسارع أقل. ولكل دفعة دفعة تقابلها على الجسم الآخر.",
+   "text_en": "Thinking that steady motion needs extra force. Thinking that the takeoff distance is the same whatever the weight. Taking lift and weight for action and reaction. Forgetting that the things in the cabin have inertia too, and should be tied down before you move.\n\nIn short: balanced forces mean a steady speed. Extra force means acceleration, and the heavier one accelerates less. Every push is met by a push on the other body."
+  }
+ ],
+ "key_terms": [
+  "inertia",
+  "acceleration",
+  "mass",
+  "thrust",
+  "drag",
+  "lift",
+  "weight",
+  "propeller"
+ ],
+ "facts_used": [
+  "weight.max_takeoff_landing",
+  "perf.sf_roll_heavy",
+  "weight.sf_table_light",
+  "perf.sf_roll_light"
+ ],
+ "parts": [
+  "propeller",
+  "wing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "طائرة تطير مستوية بسرعة ثابتة وفي خط مستقيم. ماذا نعرف عن القوى عليها؟",
+   "q_en": "An aircraft flies level, at a steady speed and in a straight line. What do we know about the forces on it?",
+   "choices_ar": [
+    "الدفع أكبر من المقاومة",
+    "الرفع أكبر من الوزن",
+    "لا قوى عليها",
+    "مجموعها صفر"
+   ],
+   "choices_en": [
+    "Thrust is greater than drag",
+    "Lift is greater than weight",
+    "There are no forces on it",
+    "Their sum is zero"
+   ],
+   "answer": 3,
+   "explain_ar": "السرعة والاتجاه لا يتغيران، فالقوى متوازنة. هذا هو القانون الأول.",
+   "explain_en": "Speed and direction do not change, so the forces are balanced. This is the first law."
+  },
+  {
+   "q_ar": "الدفع واحد وكتلة الطائرة زادت. ماذا يحدث للتسارع في بداية الإقلاع؟",
+   "q_en": "The thrust is the same and the mass of the aircraft has grown. What happens to the acceleration at the start of the takeoff?",
+   "choices_ar": [
+    "يزيد",
+    "ينقص",
+    "لا يتغير",
+    "يصبح صفراً دائماً"
+   ],
+   "choices_en": [
+    "It grows",
+    "It falls",
+    "It does not change",
+    "It is always zero"
+   ],
+   "answer": 1,
+   "explain_ar": "التسارع يساوي القوة مقسومة على الكتلة، فكلما كبرت الكتلة نقص التسارع وطالت مسافة الإقلاع.",
+   "explain_en": "Acceleration is force divided by mass, so the greater the mass, the smaller the acceleration and the longer the takeoff run."
+  },
+  {
+   "q_ar": "ما رد الفعل على دفع المروحة للهواء إلى الخلف؟",
+   "q_en": "What is the reaction to the propeller pushing the air back?",
+   "choices_ar": [
+    "دفع الهواء للمروحة إلى الأمام",
+    "وزن الطائرة",
+    "المقاومة على الجناح",
+    "احتكاك العجلات"
+   ],
+   "choices_en": [
+    "The air pushing the propeller forward",
+    "The weight of the aircraft",
+    "The drag on the wing",
+    "The friction of the wheels"
+   ],
+   "answer": 0,
+   "explain_ar": "الفعل ورد الفعل بين الجسمين نفسيهما: المروحة والهواء.",
+   "explain_en": "Action and reaction are between the same two bodies: the propeller and the air."
+  },
+  {
+   "q_ar": "لماذا لا يُعدّ الرفع رد فعل للوزن؟",
+   "q_en": "Why is lift not the reaction to weight?",
+   "choices_ar": [
+    "لأن الرفع أكبر دائماً",
+    "لأن الوزن ليس قوة",
+    "لأنهما على جسم واحد، والفعل ورد الفعل على جسمين",
+    "لأن الجناح لا يلمس الهواء"
+   ],
+   "choices_en": [
+    "Because lift is always greater",
+    "Because weight is not a force",
+    "Because both act on one body, while action and reaction act on two",
+    "Because the wing does not touch the air"
+   ],
+   "answer": 2,
+   "explain_ar": "رد الفعل على الرفع هو دفع الجناح للهواء إلى الأسفل. أما تساوي الرفع والوزن فخاص بالطيران الثابت.",
+   "explain_en": "The reaction to lift is the wing pushing the air down. Lift equals weight only in steady flight."
+  },
+  {
+   "q_ar": "كبحت بقوة على الأرض فانزلقت حقيبة غير مربوطة إلى الأمام. أي قانون تراه؟",
+   "q_en": "You brake hard on the ground and a loose bag slides forward. Which law do you see?",
+   "choices_ar": [
+    "القانون الثالث وحده",
+    "القانون الأول: القصور الذاتي",
+    "لا علاقة لها بالقوانين",
+    "قانون الرفع"
+   ],
+   "choices_en": [
+    "Only the third law",
+    "The first law: inertia",
+    "The laws have nothing to do with it",
+    "The law of lift"
+   ],
+   "answer": 1,
+   "explain_ar": "الحقيبة تريد أن تكمل بسرعتها السابقة. الطائرة أبطأت، ولم تكبح الحقيبةَ قوة كافية.",
+   "explain_en": "The bag wants to go on at its old speed. The aircraft has slowed down, and no force was strong enough to slow the bag."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 4, Newton's Basic Laws of Motion, p. 4-5 to 4-6; Chapter 5, steady flight and thrust, p. 5-2 to 5-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, Newton's Laws of Motion, p. 2-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 5, Figure 5-5 Short Field Takeoff Distance, sheets 1 and 3, p. 5-14 and 5-16"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسافتا التدحرج في جدولي الإقلاع القصير بوزنين مختلفين",
+   "reason": "حقائق perf.sf_roll_* و weight.sf_table_light مقترحة من جدول الشكل 5-5 في كتاب المعلومات، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

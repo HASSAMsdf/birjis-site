@@ -1,0 +1,296 @@
+{
+ "id": "P113",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 113,
+ "title_ar": "كلمات المقطع: الوتر والتقوس والحافة الأمامية",
+ "title_en": "Airfoil words: chord, camber, leading edge",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تسمّي أجزاء مقطع الجناح: الحافة الأمامية والحافة الخلفية والسطحين",
+  "أن تميّز خط الوتر المستقيم من خط التقوس الوسطي المنحني",
+  "أن تشرح معنى التقوس وكيف تزيده القلّابات",
+  "أن تفرّق بين زاوية التركيب الثابتة وزاوية الهجوم المتغيرة"
+ ],
+ "objectives_en": [
+  "Name the parts of a wing section: leading edge, trailing edge and the two surfaces",
+  "Tell the straight chord line from the curved mean camber line",
+  "Explain what camber means and how the flaps increase it",
+  "Tell the fixed angle of incidence from the changing angle of attack"
+ ],
+ "summary_ar": "اقطع الجناح من الأمام إلى الخلف ترَ المقطع الانسيابي (Airfoil). خط الوتر مستقيم بين حافتيه، وخط التقوس الوسطي في منتصف سمكه، والفرق بينهما هو التقوس الذي تزيده القلّابات.",
+ "summary_en": "Cut the wing from front to back and you see the airfoil. The chord line runs straight between its two edges, the mean camber line runs in the middle of its thickness, and the gap between them is the camber, which the flaps increase.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الدروس القادمة ستسمع: «زاوية الهجوم تُقاس من خط الوتر»، و«القلّابات تزيد التقوس»، و«الهواء انفصل قرب الحافة الخلفية». هذه جمل سهلة لمن يعرف كلماتها، وغامضة لمن لا يعرفها.\n\nهنا نتعلم كلمات المقطع، كلمة بعد كلمة، على جناح سيسنا 172S.",
+   "text_en": "In the coming lessons you will hear: \"angle of attack is measured from the chord line\", \"flaps increase the camber\", \"the air separated near the trailing edge\". These sentences are easy for someone who knows the words and dark for someone who does not.\n\nHere we learn the words of the section, one after another, on the wing of the Cessna 172S."
+  },
+  {
+   "type": "text",
+   "heading": "المقطع الانسيابي",
+   "heading_en": "The airfoil",
+   "text": "تخيل أنك قطعت الجناح بسكين من الأمام إلى الخلف، ثم نظرت إلى وجه القطع. الشكل الذي تراه هو المقطع الانسيابي (Airfoil): شكل يعطي قوة نافعة حين يمر عليه الهواء.\n\nوليس الجناح وحده كذلك. فالكتاب PHAK يعدّ المروحة ودفة الاتجاه وحتى لسان الموازنة مقاطع انسيابية أيضاً. مروحة طائرتك جناح صغير يدور.",
+   "text_en": "Imagine that you cut the wing with a knife from front to back and looked at the cut. The shape you see is the airfoil: a shape that gives a useful force when air passes over it.\n\nThe wing is not the only one. The PHAK counts the propeller, the rudder and even a trim tab as airfoils. The propeller of your aircraft is a small wing that turns."
+  },
+  {
+   "type": "text",
+   "heading": "الحافتان والسطحان",
+   "heading_en": "Two edges and two surfaces",
+   "text": "الحافة الأمامية (Leading edge) هي الجزء المستدير الذي يلقى الهواء أولاً. والحافة الخلفية (Trailing edge) هي الجزء الرقيق في الخلف، حيث يلتقي هواء السطح العلوي بهواء السطح السفلي.\n\nفي 172S تجد في الحافة الأمامية للجناح الأيسر فتحة صغيرة هي فتحة منبه الانهيار (الدرس P025). وعلى الحافة الخلفية تتعلق الجنيحات والقلّابات. قف عند طرف الجناح في الفحص الخارجي وانظر على طوله: ترى المقطع كاملاً تقريباً.",
+   "text_en": "The leading edge is the rounded part that meets the air first. The trailing edge is the thin part at the back, where the air of the upper surface meets the air of the lower surface.\n\nOn the 172S there is a small opening in the leading edge of the left wing: the stall warning inlet (lesson P025). On the trailing edge hang the ailerons and the flaps. Stand at the wingtip during the walk-around and look along the wing: you see almost the whole section."
+  },
+  {
+   "type": "text",
+   "heading": "خطان: مستقيم ومنحنٍ",
+   "heading_en": "Two lines: one straight, one curved",
+   "text": "خط الوتر (Chord line) خط مستقيم وهمي بين الحافة الأمامية والحافة الخلفية. لا يراعي شكل السطحين، بل يصل طرفين فقط. وطوله يسمى الوتر (Chord)، أي عرض الجناح من الأمام إلى الخلف.\n\nوخط التقوس الوسطي (Mean camber line) يمر في منتصف السمك: كل نقطة عليه على بعد واحد من السطح العلوي ومن السطح السفلي. فإذا كان السطح العلوي أكثر انحناءً ارتفع هذا الخط فوق خط الوتر.",
+   "text_en": "The chord line is an imaginary straight line between the leading edge and the trailing edge. It takes no notice of the shape of the surfaces; it only joins two ends. Its length is called the chord, the width of the wing from front to back.\n\nThe mean camber line runs in the middle of the thickness: every point on it is equally far from the upper and from the lower surface. If the upper surface is more curved, this line rises above the chord line."
+  },
+  {
+   "type": "text",
+   "heading": "التقوس",
+   "heading_en": "Camber",
+   "text": "التقوس (Camber) هو مقدار ابتعاد المقطع عن خط الوتر، أي انحناؤه. وفي المقطع المعتاد يكون السطح العلوي أوضح انحناءً، والسفلي أقرب إلى المستوي. وإذا تساوى السطحان انطبق الخطان، وسمي المقطع متماثلاً.\n\nزيادة التقوس تزيد الرفع الذي يعطيه المقطع. وهذا ما تفعله القلّابات في 172S: تنزل من الحافة الخلفية فيزيد انحناء المقطع كله، ويتغير خط الوتر أيضاً لأن أحد طرفيه نزل. والجنيح يفعل الشيء نفسه في طرف الجناح: ينزل فيزيد التقوس، ويصعد فينقص.",
+   "text_en": "Camber is how far the section bends away from the chord line. In a usual section the upper surface is clearly curved and the lower one is nearer to flat. If the two surfaces are alike the two lines fall on each other, and the section is called symmetrical.\n\nMore camber gives more lift from the section. That is what the flaps of the 172S do: they come down from the trailing edge, so the whole section bends more, and the chord line changes too because one of its ends has moved down. The aileron does the same near the wingtip: going down it adds camber, going up it takes camber away."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "camber_ball",
+   "caption": "كلمات المقطع ترسم نفسها",
+   "caption_en": "The words of the section draw themselves",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "نقطع جناح الطائرة من الأمام إلى الخلف، وننظر إلى وجه القطع: هذا هو المقطع.",
+     "text_en": "We cut the wing of the aircraft from front to back and look at the cut: this is the section."
+    },
+    {
+     "at": 0.17,
+     "show": 0.385,
+     "text": "الهواء يلقى الحافة الأمامية أولاً ويترك الحافة الخلفية. والخط المستقيم بينهما هو خط الوتر.",
+     "text_en": "The air meets the leading edge first and leaves the trailing edge. The straight line between them is the chord line."
+    },
+    {
+     "at": 0.4,
+     "show": 0.52,
+     "text": "كرة تتدحرج داخل المقطع وتلمس السطحين دائماً. مركزها يرسم خط التقوس الوسطي.",
+     "text_en": "A ball rolls inside the section and always touches both surfaces. Its center draws the mean camber line."
+    },
+    {
+     "at": 0.65,
+     "show": 0.79,
+     "text": "السطح العلوي أكثر انحناءً، فارتفع الخط المنحني عن المستقيم. هذا الابتعاد هو التقوس.",
+     "text_en": "The upper surface is more curved, so the bent line rises above the straight one. That distance is the camber."
+    },
+    {
+     "at": 0.81,
+     "show": 1,
+     "text": "تنزل القلّابة فتنزل معها الحافة الخلفية. خط الوتر يتغير، والتقوس يزيد.",
+     "text_en": "The flap comes down and the trailing edge goes with it. The chord line changes, and the camber grows."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "الجناح والقلّابة والجنيح وفتحة المنبه",
+   "label_en": "The wing, flap, aileron and warning inlet",
+   "parts": [
+    "wing",
+    "wing_flaps",
+    "aileron",
+    "stall_warning_inlet"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "زاويتان لا زاوية واحدة",
+   "title_en": "Two angles, not one",
+   "text": "زاوية التركيب (Angle of incidence) هي الزاوية بين خط الوتر والمحور الطولي للطائرة. حددها المصمم حين ركّب الجناح، ولا يغيّرها الطيار. أما زاوية الهجوم (Angle of attack) فبين خط الوتر والريح النسبية، وتتغير في كل لحظة (الدرس P011 ثم P114).",
+   "text_en": "The angle of incidence is the angle between the chord line and the longitudinal axis of the aircraft. The designer set it when the wing was put on, and the pilot cannot change it. The angle of attack is between the chord line and the relative wind, and it changes all the time (lesson P011, then P114)."
+  },
+  {
+   "type": "steps",
+   "title": "في الفحص الخارجي: انظر إلى المقطع",
+   "title_en": "In the walk-around: look at the section",
+   "items": [
+    "مرّر نظرك على الحافة الأمامية للجناح وللذيل: ابحث عن انبعاج أو أثر اصطدام.",
+    "انظر إلى فتحة منبه الانهيار في الجناح الأيسر: يجب أن تكون نظيفة ومفتوحة.",
+    "أنزل القلّابات ولاحظ كيف ينحني المقطع عند الحافة الخلفية.",
+    "أي انبعاج في الحافة الأمامية تعرضه على فني الصيانة قبل الطيران، لأن شكل المقطع هو الذي يصنع الرفع."
+   ],
+   "items_en": [
+    "Look along the leading edge of the wing and of the tail: search for a dent or the mark of an impact.",
+    "Look at the stall warning inlet in the left wing: it must be clean and open.",
+    "Lower the flaps and notice how the section bends at the trailing edge.",
+    "Show any dent in the leading edge to a mechanic before the flight, because the shape of the section is what makes the lift."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أنزلت القلّابات في 172S. أي كلمتين من كلمات هذا الدرس تغيّر معناهما على المقطع؟",
+   "q_en": "You have lowered the flaps of the 172S. Which two words of this lesson have changed on the section?",
+   "a_ar": "التقوس وخط الوتر. زاد التقوس لأن الجزء الخلفي انحنى إلى الأسفل، وتغيّر خط الوتر لأن الحافة الخلفية نزلت. أما زاوية التركيب فهي للجناح كما رُكّب، وأنت لم تغيّر تركيبه.",
+   "a_en": "Camber and chord line. The camber grew because the rear part bent down, and the chord line changed because the trailing edge moved down. The angle of incidence belongs to the wing as it was put on, and you have not moved that."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخلط بين خط الوتر المستقيم وخط التقوس المنحني. وظن التقوس سمكاً: قد يكون المقطع سميكاً وبلا تقوس. وتسمية زاوية التركيب زاوية هجوم. وظن أن المقطع للجناح وحده.\n\nالخلاصة: الهواء يلقى الحافة الأمامية ويترك الحافة الخلفية. خط الوتر مستقيم بينهما، وخط التقوس الوسطي في منتصف السمك، والتقوس هو الابتعاد بينهما. القلّابات تزيد التقوس.",
+   "text_en": "Mixing up the straight chord line and the curved camber line. Taking camber for thickness: a section can be thick and have no camber. Calling the angle of incidence an angle of attack. Thinking that only the wing has a section.\n\nIn short: the air meets the leading edge and leaves the trailing edge. The chord line is straight between them, the mean camber line runs in the middle of the thickness, and camber is the distance between the two. Flaps increase the camber."
+  }
+ ],
+ "key_terms": [
+  "airfoil",
+  "leading_edge",
+  "trailing_edge",
+  "chord_line",
+  "mean_camber_line",
+  "camber",
+  "angle_of_incidence",
+  "angle_of_attack",
+  "flaps",
+  "stall_warning_inlet"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "aileron",
+  "stall_warning_inlet",
+  "propeller",
+  "rudder",
+  "elevator_trim_tab"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما خط الوتر؟",
+   "q_en": "What is the chord line?",
+   "choices_ar": [
+    "خط في منتصف سمك المقطع",
+    "خط مستقيم بين الحافة الأمامية والحافة الخلفية",
+    "خط بين طرفي الجناحين",
+    "اتجاه الهواء القادم"
+   ],
+   "choices_en": [
+    "A line in the middle of the thickness",
+    "A straight line between the leading edge and the trailing edge",
+    "A line between the two wingtips",
+    "The direction of the oncoming air"
+   ],
+   "answer": 1,
+   "explain_ar": "خط الوتر يصل الحافتين فقط ولا يتبع انحناء السطحين.",
+   "explain_en": "The chord line only joins the two edges; it does not follow the curve of the surfaces."
+  },
+  {
+   "q_ar": "متى ينطبق خط التقوس الوسطي على خط الوتر؟",
+   "q_en": "When does the mean camber line lie on the chord line?",
+   "choices_ar": [
+    "في المقطع المتماثل",
+    "حين تنزل القلّابات كلها",
+    "حين تزيد السرعة",
+    "في كل مقطع سميك"
+   ],
+   "choices_en": [
+    "In a symmetrical section",
+    "With the flaps fully down",
+    "When the airspeed grows",
+    "In every thick section"
+   ],
+   "answer": 0,
+   "explain_ar": "إذا تساوى السطحان مرّ منتصف السمك على الخط المستقيم نفسه، فيكون التقوس صفراً.",
+   "explain_en": "If the two surfaces are alike the middle of the thickness runs along the straight line itself, so the camber is zero."
+  },
+  {
+   "q_ar": "أي هذه الزوايا لا يغيّرها الطيار؟",
+   "q_en": "Which of these angles can the pilot not change?",
+   "choices_ar": [
+    "زاوية الهجوم",
+    "زاوية الميلان",
+    "وضع الأنف",
+    "زاوية التركيب"
+   ],
+   "choices_en": [
+    "Angle of attack",
+    "Angle of bank",
+    "The nose attitude",
+    "Angle of incidence"
+   ],
+   "answer": 3,
+   "explain_ar": "زاوية التركيب بين خط الوتر والمحور الطولي، ويحددها تصميم الطائرة.",
+   "explain_en": "The angle of incidence is between the chord line and the longitudinal axis, and the design of the aircraft sets it."
+  },
+  {
+   "q_ar": "ماذا تفعل القلّابة حين تنزل من الحافة الخلفية؟",
+   "q_en": "What does a flap do when it comes down from the trailing edge?",
+   "choices_ar": [
+    "تنقص التقوس",
+    "تغيّر زاوية تركيب الجناح",
+    "تزيد التقوس وتغيّر خط الوتر",
+    "لا تؤثر في شكل المقطع"
+   ],
+   "choices_en": [
+    "It reduces the camber",
+    "It changes the wing's angle of incidence",
+    "It increases the camber and changes the chord line",
+    "It does not affect the shape of the section"
+   ],
+   "answer": 2,
+   "explain_ar": "الجزء الخلفي ينحني إلى الأسفل فيزيد انحناء المقطع، والحافة الخلفية تنزل فيتغير الخط الواصل بينها وبين الحافة الأمامية.",
+   "explain_en": "The rear part bends down, so the section bends more, and the trailing edge moves down, so the line that joins it to the leading edge changes."
+  },
+  {
+   "q_ar": "أين فتحة منبه الانهيار في 172S؟",
+   "q_en": "Where is the stall warning inlet on the 172S?",
+   "choices_ar": [
+    "على الحافة الخلفية للجناح الأيمن",
+    "على غطاء المحرك",
+    "في الحافة الأمامية للجناح الأيسر",
+    "على دفة الاتجاه"
+   ],
+   "choices_en": [
+    "On the trailing edge of the right wing",
+    "On the engine cowling",
+    "In the leading edge of the left wing",
+    "On the rudder"
+   ],
+   "answer": 2,
+   "explain_ar": "توضع حيث يلقى المقطع الهواء أولاً، لأن الضغط هناك يتغير مع زاوية الهجوم.",
+   "explain_en": "It sits where the section meets the air first, because the pressure there changes with the angle of attack."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 4, Newton's Basic Laws of Motion and airfoil terms with Figure 4-5, p. 4-6 to 4-7; Chapter 6, flaps and camber, p. 6-8; Glossary, p. G-2 to G-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, Shape of the Airfoil and Angle of Incidence, p. 2-4 to 2-5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, leading edges in the preflight inspection, p. 2-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, wings, ailerons and flaps, p. 7-5; stall warning system, p. 7-46"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

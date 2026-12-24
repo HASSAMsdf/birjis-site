@@ -1,0 +1,23 @@
+[
+ {
+  "id": "conduction",
+  "en": "Conduction",
+  "ar": "التوصيل الحراري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "convection",
+  "en": "Convection",
+  "ar": "الحمل الحراري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "thermal_radiation",
+  "en": "Radiation (of heat)",
+  "ar": "الإشعاع الحراري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "key": "ex.spin_weight",
+  "value": 10,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-17",
+  "status": "needs_review",
+  "note": "مثال الكتاب: وزن يدور على دائرة"
+ },
+ {
+  "key": "ex.spin_radius",
+  "value": 3,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-17",
+  "status": "needs_review",
+  "note": "مثال الكتاب: نصف قطر الدائرة"
+ },
+ {
+  "key": "ex.spin_speed",
+  "value": 500,
+  "unit": "ft/s",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-17",
+  "status": "needs_review",
+  "note": "مثال الكتاب: السرعة على الدائرة"
+ },
+ {
+  "key": "ex.spin_force",
+  "value": 25880,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-18",
+  "status": "needs_review",
+  "note": "مثال الكتاب: القوة الناتجة"
+ }
+]

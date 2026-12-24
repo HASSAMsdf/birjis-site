@@ -1,0 +1,6 @@
+[
+ {"key": "ex.trip_short", "value": 300, "unit": "SM", "source_id": "GEN", "loc": "Chapter 3, p. 3-8", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المعروفة (الكتاب يقول miles)."},
+ {"key": "ex.trip_short_fuel", "value": 24, "unit": "gal", "source_id": "GEN", "loc": "Chapter 3, p. 3-8", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. وقود الرحلة المعروفة."},
+ {"key": "ex.trip_long", "value": 750, "unit": "SM", "source_id": "GEN", "loc": "Chapter 3, p. 3-8", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المطلوبة (الكتاب يقول miles)."},
+ {"key": "ex.trip_long_fuel", "value": 60, "unit": "gal", "source_id": "GEN", "loc": "Chapter 3, p. 3-10", "status": "needs_review", "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. الوقود المطلوب، وهو جواب المثال."}
+]

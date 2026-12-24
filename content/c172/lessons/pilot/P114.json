@@ -1,0 +1,289 @@
+{
+ "id": "P114",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 114,
+ "title_ar": "الريح النسبية",
+ "title_en": "Relative wind",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تعرّف الريح النسبية وتحدد اتجاهها من مسار الطيران",
+  "أن تفرّق بين الريح النسبية وريح الطقس",
+  "أن تشرح لماذا تأتي الريح النسبية من الأسفل في النزول ومن الأعلى في الصعود",
+  "أن تربط اتجاه الريح النسبية بزاوية الهجوم"
+ ],
+ "objectives_en": [
+  "Define relative wind and find its direction from the flight path",
+  "Tell relative wind from the wind of the weather",
+  "Explain why the relative wind comes from below in a descent and from above in a climb",
+  "Link the direction of the relative wind to the angle of attack"
+ ],
+ "summary_ar": "الريح النسبية (Relative wind) هي الهواء الذي تصنعه حركة الطائرة نفسها: موازية لمسار الطيران ومعاكسة له دائماً، مهما كان وضع الأنف ومهما كانت ريح الطقس.",
+ "summary_en": "Relative wind is the air flow that the aircraft's own motion makes: always parallel to the flight path and opposite to it, whatever the nose attitude and whatever the wind of the weather.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أخرج يدك من نافذة سيارة مسرعة في يوم هادئ. الهواء يضرب كفك، مع أن أوراق الشجر ساكنة. أنت صنعت هذه الريح بحركتك.\n\nالجناح يعيش في هذه الريح وحدها. منها يُقاس كل شيء: زاوية الهجوم، والسرعة على الشاشة، واتجاه الرفع والمقاومة. ومن لا يعرف من أين تأتي يخلط بين وضع الأنف وزاوية الهجوم، وهذا خلط خطر.",
+   "text_en": "Put your hand out of the window of a fast car on a calm day. The air strikes your palm although the leaves on the trees do not move. You made that wind by moving.\n\nThe wing lives in this wind alone. Everything is measured from it: the angle of attack, the airspeed on the display, the direction of lift and of drag. Whoever does not know where it comes from mixes up nose attitude and angle of attack, and that is a dangerous mistake."
+  },
+  {
+   "type": "text",
+   "heading": "ما الريح النسبية؟",
+   "heading_en": "What is relative wind?",
+   "text": "الريح النسبية (Relative wind) هي تيار الهواء كما يلقاه الجناح بسبب حركة الطائرة. ولها قاعدتان لا استثناء فيهما: هي موازية لمسار الطيران، وهي معاكسة له في الاتجاه. فإن عرفت إلى أين تذهب الطائرة، عرفت من أين تأتي الريح النسبية.\n\nانتبه إلى كلمة «تذهب». المسار هو الطريق الذي يرسمه مركز الثقل في الهواء، وليس الجهة التي ينظر إليها الأنف. وإذا كانت الطائرة واقفة والهواء ساكن فلا ريح نسبية ولا رفع.",
+   "text_en": "Relative wind is the flow of air as the wing meets it because the aircraft moves. It has two rules without exception: it is parallel to the flight path, and it is opposite to it in direction. If you know where the aircraft is going, you know where the relative wind comes from.\n\nNotice the word \"going\". The path is the way that the center of gravity draws in the air, not the direction in which the nose looks. If the aircraft stands still in still air there is no relative wind and no lift."
+  },
+  {
+   "type": "text",
+   "heading": "ريح الطقس شيء آخر",
+   "heading_en": "The wind of the weather is something else",
+   "text": "ريح الطقس حركة كتلة الهواء كلها فوق الأرض. والطائرة تطير داخل هذه الكتلة وتنجرف معها، كسمكة تسبح في نهر. الجناح لا يشعر بالنهر، بل بالماء الذي يمر عليه.\n\nمثال PHAK: طائرة سرعتها في الهواء {{fact:phak.wind_ex_air}}. مع ريح أمامية {{fact:phak.wind_ex_wind}} تصبح سرعتها الأرضية (Groundspeed) {{fact:phak.wind_ex_head}}، ومع ريح خلفية مثلها {{fact:phak.wind_ex_tail}}. أما الريح النسبية على الجناح فلم تتغير في الحالتين. لذلك تطير بسرعة شريط السرعة، لا بسرعة الأرض تحتك. والهبات شأن آخر: هي تغيّر سريع في الهواء نفسه، فتصل إلى الجناح.",
+   "text_en": "The wind of the weather is the whole mass of air moving over the ground. The aircraft flies inside that mass and drifts with it, like a fish swimming in a river. The wing does not feel the river, only the water that passes over it.\n\nThe PHAK example: an aircraft flies at {{fact:phak.wind_ex_air}} through the air. With a headwind of {{fact:phak.wind_ex_wind}} its groundspeed becomes {{fact:phak.wind_ex_head}}, and with a tailwind of the same strength {{fact:phak.wind_ex_tail}}. The relative wind on the wing has not changed in either case. That is why you fly by the airspeed tape and not by the speed of the ground below. Gusts are another matter: they are a quick change in the air itself, so the wing does feel them."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "relative_wind",
+   "caption": "بالونات في الهواء تُريك الريح النسبية",
+   "caption_en": "Balloons in the air show you the relative wind",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الطائرة واقفة والهواء ساكن. البالونات المعلّقة في الهواء لا تتحرك: لا ريح نسبية.",
+     "text_en": "The aircraft stands and the air is still. The balloons hanging in the air do not move: there is no relative wind."
+    },
+    {
+     "at": 0.2,
+     "show": 0.37,
+     "text": "الآن تطير ونحن نطير بجانبها. البالونات تأتي من الأمام، عكس المسار تماماً.",
+     "text_en": "Now it flies and we fly beside it. The balloons come from ahead, exactly against the path."
+    },
+    {
+     "at": 0.4,
+     "show": 0.58,
+     "text": "تهب ريح أمامية تحمل الهواء كله. الأرض تمر أبطأ، والبالونات بسرعتها نفسها: الجناح لم يشعر بشيء.",
+     "text_en": "A headwind carries the whole air. The ground passes more slowly, the balloons as fast as before: the wing has felt nothing."
+    },
+    {
+     "at": 0.62,
+     "show": 0.78,
+     "text": "تنزل الطائرة وأنفها قرب الأفق. الريح النسبية تأتي من الأسفل، عكس المسار النازل.",
+     "text_en": "The aircraft descends with its nose near the horizon. The relative wind comes from below, against the descending path."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "وفي الصعود تأتي من الأعلى قليلاً. القاعدة واحدة: عكس المسار دائماً.",
+     "text_en": "In a climb it comes a little from above. The rule is the same: always against the path."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في الصعود والنزول",
+   "heading_en": "In the climb and in the descent",
+   "text": "في الطيران المستوي تأتي الريح النسبية من الأمام أفقياً. وفي النزول يتجه المسار إلى الأسفل، فتأتي من الأمام ومن الأسفل قليلاً. وفي الصعود يتجه المسار إلى الأعلى، فتأتي من الأمام ومن الأعلى قليلاً.\n\nوزاوية الهجوم هي ما بين خط الوتر وهذه الريح (الدرسان P011 وP113). تخيل 172S تنزل بسرعة منخفضة وأنفها قريب من الأفق. الأنف يبدو بريئاً، لكن الريح النسبية تأتي من الأسفل، فزاوية الهجوم أكبر مما يبدو. وكلما هبطت الطائرة أسرع والأنف في مكانه كبرت الزاوية.",
+   "text_en": "In level flight the relative wind comes from ahead, horizontally. In a descent the path points down, so it comes from ahead and a little from below. In a climb the path points up, so it comes from ahead and a little from above.\n\nThe angle of attack is what lies between the chord line and this wind (lessons P011 and P113). Picture a 172S descending slowly with its nose near the horizon. The nose looks innocent, but the relative wind comes from below, so the angle of attack is larger than it looks. The faster the aircraft sinks with the nose held in place, the larger the angle becomes."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تقرؤها الطائرة؟",
+   "heading_en": "How does the aircraft read it?",
+   "text": "تحت الجناح الأيسر في 172S أنبوب بيتو (Pitot tube) يتجه إلى الأمام. تدخل فيه الريح النسبية فيرتفع الضغط بداخله، ومن هذا الضغط يأتي رقم السرعة على الشاشة. لذلك تقرأ سرعتك في الهواء، لا على الأرض. وقبل الإقلاع والطائرة واقفة لا يقرأ شيئاً يُذكر، إلا إذا هبّت ريح أمامية قوية.\n\nوشفرة المروحة جناح أيضاً، لكنها تدور وتتقدم معاً، فتأتيها ريحها النسبية من اتجاه الحركتين معاً، لا من أمام الطائرة فقط.",
+   "text_en": "Under the left wing of the 172S a pitot tube points forward. The relative wind enters it and raises the pressure inside, and from this pressure comes the airspeed on the display. So you read your speed through the air, not over the ground. Before takeoff, with the aircraft standing, it reads next to nothing, unless a strong wind blows from the front.\n\nA propeller blade is a wing too, but it turns and moves forward at the same time, so its relative wind comes from the two motions together, not only from ahead of the aircraft."
+  },
+  {
+   "type": "show3d",
+   "label": "أنبوب بيتو تحت الجناح الأيسر",
+   "label_en": "The pitot tube under the left wing",
+   "parts": [
+    "pitot_mast",
+    "wing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "السرعة في الهواء على الشاشة",
+   "label_en": "Speed through the air on the display",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "attitude",
+    "aoa_indicator"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الأنف لا يخبرك من أين تأتي الريح",
+   "title_en": "The nose does not tell you where the wind comes from",
+   "text": "لا يوجد وضع للأنف يحميك من الانهيار. إذا كان المسار نازلاً والأنف مرفوعاً فقد تكون زاوية الهجوم كبيرة، والأفق يبدو عادياً. اسأل دائماً سؤالين: إلى أين تذهب الطائرة؟ وإلى أين يشير الجناح؟",
+   "text_en": "No nose attitude protects you from a stall. If the path goes down and the nose is held up, the angle of attack can be large while the horizon looks ordinary. Always ask two questions: where is the aircraft going, and where does the wing point?"
+  },
+  {
+   "type": "check",
+   "q_ar": "تطير في 172S بسرعة ثابتة على شريط السرعة، ثم تدخل منطقة فيها ريح أمامية ثابتة. ماذا يتغير: الرفع، أم السرعة الأرضية، أم كلاهما؟",
+   "q_en": "You are flying a 172S at a steady airspeed on the tape, and you come into an area with a steady headwind. What changes: the lift, the groundspeed, or both?",
+   "a_ar": "السرعة الأرضية وحدها تنقص. الجناح يلقى الريح النسبية نفسها، فيبقى الرفع كما هو. والفرق الذي تلاحظه هو أن الأرض تحتك تمر أبطأ، وأن الرحلة تطول.",
+   "a_en": "Only the groundspeed falls. The wing meets the same relative wind, so the lift stays as it was. The difference you notice is that the ground below passes more slowly and that the trip takes longer."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "ظن الريح النسبية ريح الطقس. وظن أنها تأتي من الجهة التي ينظر إليها الأنف دائماً. وقياس زاوية الهجوم من الأفق. وظن أن الريح الخلفية تنقص الرفع في طيران ثابت.\n\nالخلاصة: الطائرة تصنع ريحها بحركتها. اتجاهها عكس المسار تماماً، ومنها تُقاس زاوية الهجوم وتُقرأ السرعة. وريح الطقس تنقل الهواء كله وتنقلك معه.",
+   "text_en": "Taking the relative wind for the wind of the weather. Thinking that it always comes from where the nose is looking. Measuring the angle of attack from the horizon. Thinking that a tailwind lowers the lift in steady flight.\n\nIn short: the aircraft makes its own wind by moving. Its direction is exactly against the path; the angle of attack is measured from it and the airspeed is read from it. The wind of the weather carries the whole air and carries you with it."
+  }
+ ],
+ "key_terms": [
+  "relative_wind",
+  "angle_of_attack",
+  "chord_line",
+  "groundspeed",
+  "true_airspeed",
+  "pitot_tube",
+  "airspeed_indicator",
+  "propeller",
+  "stall"
+ ],
+ "facts_used": [
+  "phak.wind_ex_air",
+  "phak.wind_ex_wind",
+  "phak.wind_ex_head",
+  "phak.wind_ex_tail"
+ ],
+ "parts": [
+  "pitot_mast",
+  "wing",
+  "propeller"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude",
+  "aoa_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما اتجاه الريح النسبية؟",
+   "q_en": "What is the direction of the relative wind?",
+   "choices_ar": [
+    "من الجهة التي ينظر إليها الأنف دائماً",
+    "من الجهة التي تأتي منها ريح الطقس",
+    "موازية لمسار الطيران ومعاكسة له",
+    "عمودية على خط الوتر"
+   ],
+   "choices_en": [
+    "Always from where the nose is looking",
+    "From where the wind of the weather comes",
+    "Parallel to the flight path and opposite to it",
+    "At right angles to the chord line"
+   ],
+   "answer": 2,
+   "explain_ar": "حركة الطائرة هي التي تصنعها، فاتجاهها عكس اتجاه الحركة تماماً.",
+   "explain_en": "The motion of the aircraft makes it, so its direction is exactly against that motion."
+  },
+  {
+   "q_ar": "طائرة تطير بسرعة ثابتة في الهواء، وتحولت الريح من أمامية إلى خلفية ثابتة. ما الذي تغيّر؟",
+   "q_en": "An aircraft keeps a steady speed through the air and the wind changes from a steady headwind to a steady tailwind. What has changed?",
+   "choices_ar": [
+    "السرعة الأرضية",
+    "الرفع",
+    "زاوية الهجوم",
+    "الريح النسبية على الجناح"
+   ],
+   "choices_en": [
+    "The groundspeed",
+    "The lift",
+    "The angle of attack",
+    "The relative wind on the wing"
+   ],
+   "answer": 0,
+   "explain_ar": "الهواء كله يحمل الطائرة معه، والجناح لا يشعر إلا بحركته داخل هذا الهواء.",
+   "explain_en": "The whole air carries the aircraft along, and the wing feels only its motion within that air."
+  },
+  {
+   "q_ar": "تنزل الطائرة وأنفها على الأفق. من أين تأتي الريح النسبية؟",
+   "q_en": "The aircraft descends with its nose on the horizon. Where does the relative wind come from?",
+   "choices_ar": [
+    "من الأمام والأعلى",
+    "من الأمام والأسفل",
+    "من الخلف",
+    "من الأمام أفقياً تماماً"
+   ],
+   "choices_en": [
+    "From ahead and above",
+    "From ahead and below",
+    "From behind",
+    "From ahead, exactly horizontal"
+   ],
+   "answer": 1,
+   "explain_ar": "المسار نازل، والريح النسبية عكسه، فتأتي من الأسفل قليلاً. لذلك زاوية الهجوم أكبر مما يوحي به الأنف.",
+   "explain_en": "The path goes down and the relative wind is against it, so it comes a little from below. That is why the angle of attack is larger than the nose suggests."
+  },
+  {
+   "q_ar": "ما الذي يعطي مؤشر السرعة في 172S قراءته؟",
+   "q_en": "What gives the airspeed indication of the 172S its reading?",
+   "choices_ar": [
+    "دوران العجلات",
+    "سرعة المروحة",
+    "مرور الأرض تحت الطائرة",
+    "ضغط الريح النسبية في أنبوب بيتو"
+   ],
+   "choices_en": [
+    "The turning of the wheels",
+    "The speed of the propeller",
+    "The ground passing under the aircraft",
+    "The pressure of the relative wind in the pitot tube"
+   ],
+   "answer": 3,
+   "explain_ar": "أنبوب بيتو تحت الجناح الأيسر يواجه الريح النسبية، فتقرأ سرعتك في الهواء.",
+   "explain_en": "The pitot tube under the left wing faces the relative wind, so you read your speed through the air."
+  },
+  {
+   "q_ar": "طائرة واقفة على الساحة والهواء ساكن. ما الصحيح؟",
+   "q_en": "An aircraft stands on the ramp in still air. What is true?",
+   "choices_ar": [
+    "لا ريح نسبية ولا رفع",
+    "الريح النسبية من الأمام",
+    "الرفع يساوي الوزن",
+    "زاوية الهجوم حرجة"
+   ],
+   "choices_en": [
+    "There is no relative wind and no lift",
+    "The relative wind comes from ahead",
+    "Lift equals weight",
+    "The angle of attack is critical"
+   ],
+   "answer": 0,
+   "explain_ar": "الريح النسبية تأتي من الحركة. بلا حركة في الهواء لا يصنع الجناح رفعاً.",
+   "explain_en": "Relative wind comes from motion. Without motion through the air the wing makes no lift."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, angle of attack and steady flight, p. 5-2 to 5-3; relative wind on a propeller blade, p. 5-29; Chapter 16, Effect of Wind, p. 16-8 to 16-10; Glossary, Relative wind, p. G-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Pitot-Static System and Instruments, p. 7-41"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أمثلة السرعة في الهواء والسرعة الأرضية مع ريح أمامية وخلفية",
+   "reason": "حقائق phak.wind_ex_* مقترحة من مثال PHAK في الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
