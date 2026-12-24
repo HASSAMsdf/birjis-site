@@ -1,0 +1,322 @@
+{
+ "id": "P141",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 141,
+ "title_ar": "نسيم البحر ونسيم البر",
+ "title_en": "Sea breeze and land breeze",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يهب نسيم البحر نهاراً ونسيم البر ليلاً.",
+  "أن يصف دورة الهواء كاملة: قرب السطح وفي الأعلى.",
+  "أن يتعرف على وصول مقدمة النسيم من كيس الريح والغيوم والحرارة.",
+  "أن يخطط لاختيار المدرج في مطار ساحلي قبل أن تنقلب الريح."
+ ],
+ "objectives_en": [
+  "Explain why the sea breeze blows by day and the land breeze by night.",
+  "Describe the whole circulation of the air: near the surface and aloft.",
+  "Recognize the arrival of the front of the breeze from the wind sock, the clouds and the temperature.",
+  "Plan the choice of runway at a coastal airport before the wind turns around."
+ ],
+ "summary_ar": "تصل إلى مطار ساحلي بعد الظهر فتجد الريح عكس ريح الصباح تماماً. هنا تفهم من أين جاءت، ومتى تصل، وكيف تنقلب مرة أخرى في الليل، وماذا تفعل بمدرجك حين يحدث ذلك.",
+ "summary_en": "You arrive at a coastal airport in the afternoon and find the wind exactly opposite to the morning wind. Here you understand where it came from, when it arrives, how it turns around again at night, and what to do about your runway when it happens.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أقلعت في الصباح من مطار قرب البحر والريح شبه ساكنة. وعند العودة بعد الظهر كان كيس الريح ممدوداً من البحر نحو اليابسة، والمدرج المستعمل صار الآخر. لم تمر جبهة، ولم يتغير الضغط العام. الشاطئ نفسه صنع هذه الريح، وسيقلبها في الليل.\n\nالدرس P138 شرح لماذا تسخن اليابسة أسرع من الماء. هنا نبني على ذلك ريحاً كاملة، لها موعد يومي يمكنك أن تتوقعه.",
+   "text_en": "You took off in the morning from an airport near the sea with almost no wind. When you came back in the afternoon, the wind sock stood out from the sea toward the land, and the other runway was in use. No front had passed, and the general pressure had not changed. The coast itself made this wind, and at night it will turn it around.\n\nLesson P138 explained why land heats up faster than water. Here we build a complete wind on that idea, a wind with a daily timetable that you can expect."
+  },
+  {
+   "type": "text",
+   "heading": "النهار: من البحر إلى اليابسة",
+   "heading_en": "By day: from the sea to the land",
+   "text": "بعد ساعات من الشمس تصبح اليابسة أسخن من البحر. الهواء فوقها يسخن ويخف، فيصبح الضغط قرب سطحها أقل قليلاً. والهواء فوق الماء أبرد وأثقل، فالضغط هناك أعلى قليلاً. والهواء ينتقل من الضغط الأعلى إلى الأقل، كما في الدرس P139. فتهب ريح من البحر نحو اليابسة: هذا هو نسيم البحر (Sea breeze).\n\nالدورة لها أربعة أضلاع: هواء بارد يدخل من البحر قرب السطح، وهواء دافئ يصعد فوق اليابسة، ثم يعود في الأعلى نحو البحر، ثم ينزل فوق الماء. لذلك قد تكون الريح فوقك عكس الريح على المدرج.\n\nوأثر كوريوليس الذي قرأته في الدرس P140 لا يكاد يظهر هنا. المسافة قصيرة والعمر ساعات، فتهب الريح مباشرة تقريباً من البارد إلى الدافئ.",
+   "text_en": "After hours of sunshine the land becomes hotter than the sea. The air over it warms and becomes lighter, so the pressure near its surface is slightly lower. The air over the water is cooler and heavier, so the pressure there is slightly higher. Air moves from the higher pressure to the lower, as in lesson P139. So a wind blows from the sea to the land: this is the sea breeze.\n\nThe circulation has four sides: cool air comes in from the sea near the surface, warm air rises over the land, then goes back aloft toward the sea, then sinks over the water. That is why the wind above you may be opposite to the wind on the runway.\n\nThe Coriolis effect that you read about in lesson P140 hardly shows here. The distance is short and the life is only hours, so the wind blows almost straight from cool to warm."
+  },
+  {
+   "type": "text",
+   "heading": "الليل: من اليابسة إلى البحر",
+   "heading_en": "By night: from the land to the sea",
+   "text": "بعد الغروب تبرد اليابسة أسرع من الماء. فيصير البحر هو الجهة الأدفأ، وتنعكس الدورة كلها: هواء اليابسة البارد يجري نحو البحر، ويصعد الهواء فوق الماء. هذا نسيم البر (Land breeze). تجده في الليل والصباح الباكر، وهو في العادة أضعف من نسيم البحر.\n\nوالاسم يدلك دائماً على المصدر: نسيم البحر يأتي من البحر، ونسيم البر يأتي من البر. مثل كل ريح، نسميها من حيث تأتي.",
+   "text_en": "After sunset the land cools faster than the water. The sea becomes the warmer side, and the whole circulation turns around: the cool air of the land flows toward the sea, and the air rises over the water. This is the land breeze. You find it at night and in the early morning, and it is usually weaker than the sea breeze.\n\nThe name always tells you the source: the sea breeze comes from the sea, and the land breeze comes from the land. Like every wind, it is named for where it comes from."
+  },
+  {
+   "type": "text",
+   "heading": "مقدمة النسيم",
+   "heading_en": "The front of the breeze",
+   "text": "نسيم البحر لا يظهر في كل مكان معاً. يدخل على شكل لسان من هواء أبرد وأرطب، ويتقدم من الشاطئ إلى الداخل. حدّه الأمامي يسمى جبهة نسيم البحر (Sea breeze front). حين يمر بالمطار يتغير اتجاه الريح، وتنخفض الحرارة، وترتفع الرطوبة.\n\nوقد ترى فوق هذا الحد صفاً من الغيوم الركامية، لأن الهواء الدافئ يُرفع هناك. وإن كان الهواء رطباً وغير مستقر فقد تنمو زخات. أما إذا كان جافاً أو مستقراً فلا غيمة، والريح تنقلب مع ذلك بلا علامة في السماء.",
+   "text_en": "The sea breeze does not appear everywhere at once. It comes in as a tongue of cooler, moister air and advances from the shore inland. Its leading edge is called the sea breeze front. When it passes the airport, the wind changes direction, the temperature falls and the humidity rises.\n\nAbove this edge you may see a row of cumulus clouds, because the warm air is lifted there. If the air is moist and unstable, showers may grow. If it is dry or stable there is no cloud, and the wind turns around all the same with no sign in the sky."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "sea_land_breeze",
+   "caption": "يوم كامل على ساحل فيه مطار. الارتفاعات مرسومة أكبر من حقيقتها.",
+   "caption_en": "A whole day on a coast with an airfield. Heights are drawn larger than they are.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "الصباح: حرارة اليابسة والبحر متقاربة، فلا ريح، وكيس الريح متدلٍ.",
+     "text_en": "Morning: the land and the sea have nearly the same temperature, so there is no wind and the wind sock hangs."
+    },
+    {
+     "at": 0.15,
+     "show": 0.31,
+     "text": "تعلو الشمس. اليابسة تسخن بسرعة، والبحر لا يكاد يتغير.",
+     "text_en": "The sun climbs. The land heats up quickly, and the sea hardly changes."
+    },
+    {
+     "at": 0.33,
+     "show": 0.52,
+     "text": "الهواء الدافئ يصعد فوق اليابسة، فيدخل تحته لسان من هواء البحر. حين تصل مقدمته يمتد كيس الريح نحو الداخل.",
+     "text_en": "The warm air rises over the land, and a tongue of sea air comes in under it. When its front arrives, the wind sock stands out inland."
+    },
+    {
+     "at": 0.56,
+     "show": 0.64,
+     "text": "الريح الآن من البحر، فتهبط الطائرة نحو البحر لتكون الريح أمامية.",
+     "text_en": "The wind now comes from the sea, so the airplane lands toward the sea to have the wind ahead."
+    },
+    {
+     "at": 0.73,
+     "show": 0.99,
+     "text": "في الليل تبرد اليابسة أكثر من البحر، فتنعكس الدورة: نسيم البر من اليابسة إلى البحر، وهو أضعف.",
+     "text_en": "At night the land cools more than the sea, so the circulation turns around: the land breeze goes from the land to the sea, and it is weaker."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يعني هذا لطيار 172S؟",
+   "heading_en": "What does this mean for a 172S pilot?",
+   "text": "طائرتك خفيفة، والريح المستعرضة تشعر بها. أعلى ريح مستعرضة جُرّبت في إثبات 172S كانت {{fact:wind.max_demo_xwind}}. هذا رقم مُثبت وليس حداً تشغيلياً، والحد الحقيقي هو مهارتك اليوم.\n\nعلى الاقتراب، قد تعبر مقدمة النسيم وأنت على المسار النهائي. فتتحول ريح أمامية إلى مستعرضة أو خلفية خلال لحظات، وتتغير سرعتك الجوية معها. فالدرس P143 عن قص الريح يخصك هنا أيضاً.\n\nوللنسيم وجه نافع: هواؤه أبرد وأكثف، فيتحسن أداء الإقلاع قليلاً. وله وجه آخر: هواء البحر الرطب قد يحمل معه ضباب الانتقال (Advection fog) إلى الساحل. راجع الدرس P047.",
+   "text_en": "Your airplane is light, and it feels a crosswind. The highest crosswind tried in the demonstration of the 172S was {{fact:wind.max_demo_xwind}}. This is a demonstrated value, not an operating limit, and the real limit is your skill today.\n\nOn approach, you may cross the front of the breeze while you are on final. A headwind can turn into a crosswind or a tailwind within moments, and your airspeed changes with it. So lesson P143 about wind shear concerns you here as well.\n\nThe breeze has a useful side: its air is cooler and denser, so takeoff performance improves a little. It also has another side: moist sea air can carry advection fog to the coast. See lesson P047."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: السرعة ومؤشر الاتجاه",
+   "label_en": "Show in the cockpit: airspeed and heading",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "hsi",
+    "throttle"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل رحلة إلى مطار ساحلي",
+   "title_en": "Before a flight to a coastal airport",
+   "items": [
+    "اسأل: هل اليوم مشمس، والريح العامة ضعيفة؟ عندها يكون النسيم أوضح ما يكون.",
+    "قارن تقارير METAR للمطار في ساعات متتالية: هل دارت الريح نحو البحر؟",
+    "حدد مدرجين قبل الوصول: واحداً لنسيم البحر، وآخر لوقت سكونه أو انقلابه.",
+    "من الجو، انظر إلى كيس الريح والدخان وصف الغيوم الموازي للساحل.",
+    "إن انقلبت الريح وأنت على المسار النهائي ولم يستقر الاقتراب، فأعد المحاولة ثم اختر مدرجك من جديد."
+   ],
+   "items_en": [
+    "Ask: is the day sunny, with a weak general wind? That is when the breeze is clearest.",
+    "Compare the METAR reports of the airport over several hours: has the wind turned to come from the sea?",
+    "Choose two runways before you arrive: one for the sea breeze, and one for when it is calm or turned around.",
+    "From the air, look at the wind sock, at smoke, and at a row of clouds parallel to the coast.",
+    "If the wind turns while you are on final and the approach is not stable, go around, then choose your runway again."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تهبط بريح خلفية لأن الصباح كان كذلك",
+   "title_en": "Do not land with a tailwind because the morning was like that",
+   "text": "أخطر ما في النسيم أنه يقلب الريح فوق المدرج نفسه. الريح الخلفية تزيد سرعتك الأرضية ومسافة هبوطك. لا تعتمد على ريح الإقلاع: انظر إلى كيس الريح قبل كل هبوط.",
+   "text_en": "The most dangerous thing about the breeze is that it turns the wind around over the same runway. A tailwind raises your groundspeed and your landing distance. Do not rely on the wind you took off with: look at the wind sock before every landing."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "ليس البحر وحده",
+   "title_en": "Not only the sea",
+   "text": "البحيرة الكبيرة تفعل الشيء نفسه نهاراً، ويسمى نسيم البحيرة. والبحيرة الضحلة أضعف أثراً لأن ماءها يسخن بسرعة. ولا تتوقع هذا الأثر من نهر ضيق.",
+   "text_en": "A large lake does the same by day, and it is called a lake breeze. A shallow lake has a weaker effect because its water warms up quickly. Do not expect this effect from a narrow river."
+  },
+  {
+   "type": "check",
+   "q_ar": "الساعة الثالثة بعد الظهر، يوم صيفي مشمس، والبحر إلى الغرب من المطار. من أي جهة تتوقع الريح، ونحو أي جهة تهبط؟",
+   "q_en": "It is three in the afternoon on a sunny summer day, and the sea lies to the west of the airport. From which side do you expect the wind, and in which direction do you land?",
+   "a_ar": "الريح من الغرب، من البحر. فتهبط نحو الغرب، ومقدمتك إلى البحر، كي تكون الريح أمامية.",
+   "a_en": "The wind comes from the west, from the sea. So you land toward the west, with your nose to the sea, to have the wind ahead."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تخلط الاسم بالاتجاه: نسيم البحر يذهب نحو اليابسة، لا نحو البحر. وأن تتوقعه في يوم غائم أو في ريح عامة قوية تغلبه. وأن تظن أن السماء الصافية تعني أن شيئاً لن يتغير. وأن تحسب الريح في الأعلى مثل ريح المدرج، مع أن الهواء يعود فوقك في الاتجاه المعاكس.",
+   "text_en": "Mixing up the name and the direction: the sea breeze goes toward the land, not toward the sea. Expecting it on a cloudy day or in a strong general wind that overpowers it. Thinking that a clear sky means that nothing will change. Taking the wind aloft to be like the wind on the runway, although the air above you is going back the opposite way."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الهواء قرب السطح يجري من الجهة الأبرد إلى الجهة الأدفأ. نهاراً البحر أبرد، فالنسيم من البحر. وليلاً اليابسة أبرد، فالنسيم من البر وهو أضعف. وبين الاثنين تنقلب الريح، وينقلب معها المدرج المناسب. كيس الريح يقول لك أيهما وصل.",
+   "text_en": "Air near the surface flows from the cooler side to the warmer side. By day the sea is cooler, so the breeze comes from the sea. By night the land is cooler, so the breeze comes from the land, and it is weaker. Between the two the wind turns around, and the suitable runway turns around with it. The wind sock tells you which one has arrived."
+  }
+ ],
+ "key_terms": [
+  "sea_breeze",
+  "land_breeze",
+  "sea_breeze_front",
+  "pressure_gradient",
+  "convection",
+  "cumulus_cloud",
+  "wind_sock",
+  "advection_fog",
+  "max_demonstrated_crosswind",
+  "metar"
+ ],
+ "facts_used": [
+  "wind.max_demo_xwind"
+ ],
+ "parts": [],
+ "cockpit": [
+  "airspeed_tape",
+  "hsi",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تهب الريح نهاراً من البحر نحو اليابسة؟",
+   "q_en": "Why does the wind blow from the sea to the land by day?",
+   "choices_ar": [
+    "لأن البحر أسخن من اليابسة",
+    "لأن الهواء فوق اليابسة الساخنة يصعد فيحل محله هواء البحر الأبرد",
+    "لأن الأرض تدور نحو الشرق",
+    "لأن الأمواج تدفع الهواء"
+   ],
+   "choices_en": [
+    "Because the sea is hotter than the land",
+    "Because the air over the hot land rises and the cooler sea air replaces it",
+    "Because the Earth turns to the east",
+    "Because the waves push the air"
+   ],
+   "answer": 1,
+   "explain_ar": "اليابسة تسخن أسرع، فيصعد هواؤها ويقل الضغط قرب سطحها، فيدخل هواء البحر.",
+   "explain_en": "The land heats up faster, so its air rises and the pressure near its surface drops, and the sea air comes in."
+  },
+  {
+   "q_ar": "في أي وقت تتوقع نسيم البر؟",
+   "q_en": "At what time do you expect the land breeze?",
+   "choices_ar": [
+    "عند الظهر",
+    "في العصر",
+    "في الليل والصباح الباكر",
+    "في أي وقت تكون فيه السماء غائمة"
+   ],
+   "choices_en": [
+    "At noon",
+    "In the late afternoon",
+    "At night and in the early morning",
+    "At any time when the sky is cloudy"
+   ],
+   "answer": 2,
+   "explain_ar": "اليابسة تبرد ليلاً أسرع من الماء، فيصير هواؤها هو الأثقل ويجري نحو البحر.",
+   "explain_en": "At night the land cools faster than the water, so its air is the heavier and flows toward the sea."
+  },
+  {
+   "q_ar": "كيس الريح في مطار ساحلي كان متدلياً، ثم امتد فجأة من جهة البحر وانخفضت الحرارة. ماذا حدث؟",
+   "q_en": "The wind sock at a coastal airport was hanging, then it suddenly stood out from the sea side and the temperature fell. What happened?",
+   "choices_ar": [
+    "مرت مقدمة نسيم البحر",
+    "بدأ نسيم البر",
+    "انقلبت الحرارة مع الارتفاع",
+    "توقفت الريح في الأعلى"
+   ],
+   "choices_en": [
+    "The front of the sea breeze passed",
+    "The land breeze began",
+    "The temperature turned around with height",
+    "The wind aloft stopped"
+   ],
+   "answer": 0,
+   "explain_ar": "المقدمة هي الحد الأمامي لهواء البحر الأبرد والأرطب، وعلامتها تغير الريح والحرارة.",
+   "explain_en": "The front is the leading edge of the cooler, moister sea air, and its signs are the change of wind and temperature."
+  },
+  {
+   "q_ar": "في أي يوم يكون نسيم البحر أوضح ما يكون؟",
+   "q_en": "On what day is the sea breeze clearest?",
+   "choices_ar": [
+    "يوم غائم وممطر",
+    "يوم تمر فيه جبهة",
+    "ليلة شتوية صافية",
+    "يوم صيفي مشمس والريح العامة ضعيفة"
+   ],
+   "choices_en": [
+    "A cloudy, rainy day",
+    "A day when a front passes",
+    "A clear winter night",
+    "A sunny summer day with a weak general wind"
+   ],
+   "answer": 3,
+   "explain_ar": "يحتاج النسيم فرق حرارة كبيراً، وريحاً عامة لا تغلبه.",
+   "explain_en": "The breeze needs a large difference of temperature, and a general wind that does not overpower it."
+  },
+  {
+   "q_ar": "أقلعت صباحاً نحو اليابسة في ريح خفيفة من جهتها، وعدت عصراً إلى المطار الساحلي نفسه. ما أول شيء تفعله؟",
+   "q_en": "You took off in the morning toward the land, in a light wind from that side, and you return to the same coastal airport in the late afternoon. What do you do first?",
+   "choices_ar": [
+    "أهبط في الاتجاه نفسه لأنني أعرفه",
+    "أهبط بريح خلفية لأنها ضعيفة عند البحر",
+    "أتأكد من اتجاه الريح الآن قبل اختيار المدرج",
+    "أطير فوق البحر حتى الليل"
+   ],
+   "choices_en": [
+    "Land in the same direction because I know it",
+    "Land with a tailwind because it is weak near the sea",
+    "Check the direction of the wind now, before choosing the runway",
+    "Fly over the sea until night"
+   ],
+   "answer": 2,
+   "explain_ar": "بين الصباح والعصر تنقلب الريح على السواحل، فالمدرج المناسب قد يكون الآخر.",
+   "explain_en": "Between morning and late afternoon the wind turns around on coasts, so the suitable runway may be the other one."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Convective Currents, pp. 12-7 to 12-9 (Figure 12-13)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Fog, p. 12-15"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Local Winds, pp. 10-8 to 10-9 (Figure 10-12)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Sea Breeze and Sea Breeze Front, pp. 10-9 to 10-11 (Figures 10-13 and 10-14)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Land Breeze and Lake Breeze, pp. 10-11 to 10-13 (Figure 10-16)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Tailwind and Variable Wind/Sudden Wind Shift, pp. 10-17 to 10-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Crosswind Landing, p. 4-47 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

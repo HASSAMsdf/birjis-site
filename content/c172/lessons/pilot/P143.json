@@ -1,0 +1,341 @@
+{
+ "id": "P143",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 143,
+ "title_ar": "قص الريح على ارتفاع منخفض",
+ "title_en": "Low-level wind shear",
+ "acs": [],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف قص الرياح ويذكر أين يظهر قرب الأرض بلا عاصفة رعدية.",
+  "أن يشرح لماذا تنقص السرعة الجوية أولاً حين تختفي ريح أمامية.",
+  "أن يتعرف على العلامات المبكرة في السرعة والمسار والقدرة.",
+  "أن يصف التصرف: قدرة كاملة، وضعية طبيعية، وإعادة المحاولة.",
+  "أن يبلّغ عن قص الرياح بصيغة تفيد الطيار التالي."
+ ],
+ "objectives_en": [
+  "Define wind shear and state where it appears near the ground without a thunderstorm.",
+  "Explain why the airspeed drops first when a headwind disappears.",
+  "Recognize the early signs in the airspeed, the path and the power.",
+  "Describe the response: full power, a normal attitude, and a go-around.",
+  "Report wind shear in a form that helps the next pilot."
+ ],
+ "summary_ar": "على الاقتراب تنقص السرعة فجأة مع أنك لم تلمس شيئاً. الريح الأمامية التي كانت تحملك اختفت في لحظة. هنا ترى بالضبط ماذا يحدث أولاً، ولماذا يهبط الأنف وحده، وما الذي تفعله في الثواني القليلة المتاحة.",
+ "summary_en": "On approach the speed suddenly drops although you touched nothing. The headwind that was carrying you disappeared in a moment. Here you see exactly what happens first, why the nose goes down by itself, and what to do in the few seconds you have.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "على الاقتراب أنت بطيء وقريب من الأرض. فإذا تغيرت الريح فجأة تغيرت سرعتك الجوية معها، ولا يبقى تحتك ارتفاع كثير لتستعيدها. قص الرياح (Wind shear) هو تغير مفاجئ كبير في سرعة الريح أو اتجاهها على مسافة قصيرة.\n\nالدرس P048 شرح أعنف أنواعه: التيار الهابط الانفجاري (Microburst) تحت العاصفة، وذاك تتجنبه كله. هذا الدرس عن الآلية نفسها، وعن قص رياح قد تلقاه في يوم بلا عاصفة.",
+   "text_en": "On approach you are slow and close to the ground. If the wind changes suddenly, your airspeed changes with it, and not much altitude is left under you to get it back. Wind shear is a sudden, large change in the speed or direction of the wind over a short distance.\n\nLesson P048 explained its most violent kind, the microburst under a thunderstorm, and that one you avoid completely. This lesson is about the mechanism itself, and about wind shear that you may meet on a day without a storm."
+  },
+  {
+   "type": "text",
+   "heading": "السرعة الجوية مجموع شيئين",
+   "heading_en": "Airspeed is the sum of two things",
+   "text": "حين تطير في ريح أمامية تكون سرعتك الجوية (Airspeed) هي سرعتك الأرضية (Groundspeed)، أي سرعتك بالنسبة إلى الأرض، زائد الريح الأمامية. الجناح لا يهمه إلا المجموع.\n\nطائرتك لها كتلة، فسرعتها الأرضية لا تتغير في لحظة. أما الريح فقد تتغير في لحظة. فإذا اختفى جزء من الريح الأمامية بقيت السرعة الأرضية كما هي، ونقصت السرعة الجوية بالمقدار نفسه فوراً. هذا أول ما يحدث، قبل أي حركة تشعر بها.\n\nثم تتبعها الحلقات الأخرى: سرعة أقل، فرفع أقل، فمعدل نزول أكبر. والطائرة موازنة على سرعة الاقتراب، فتخفض أنفها وحدها لتستعيد تلك السرعة، وهذا يزيد النزول.",
+   "text_en": "When you fly into a headwind, your airspeed is your groundspeed, that is, your speed over the ground, plus the headwind. The wing cares only about the sum.\n\nYour airplane has mass, so its groundspeed cannot change in a moment. The wind can. If part of the headwind disappears, the groundspeed stays as it was, and the airspeed drops by the same amount at once. This is the first thing that happens, before any movement that you feel.\n\nThen come the other links: less speed, so less lift, so a higher rate of descent. The airplane is trimmed for the approach speed, so it lowers its nose by itself to get that speed back, and this makes the descent steeper."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "headwind_drop",
+   "caption": "اقتراب يعبر حداً تكاد الريح الأمامية تختفي تحته. والشريط في الأسفل يجمع السرعة الأرضية والريح.",
+   "caption_en": "An approach across a level below which the headwind almost disappears. The bar at the bottom adds the groundspeed and the wind.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "فوق الخط ريح أمامية قوية. السرعة الجوية هي السرعة الأرضية زائد هذه الريح، والمجموع عند السرعة المطلوبة.",
+     "text_en": "Above the line there is a strong headwind. The airspeed is the groundspeed plus this wind, and the sum is on target."
+    },
+    {
+     "at": 0.22,
+     "show": 0.375,
+     "text": "تعبر الطائرة الخط فتكاد الريح تختفي. السرعة الأرضية لم تتغير بعد، فتنقص السرعة الجوية فوراً.",
+     "text_en": "The airplane crosses the line and the wind almost disappears. The groundspeed has not changed yet, so the airspeed drops at once."
+    },
+    {
+     "at": 0.39,
+     "show": 0.545,
+     "text": "الآن ينقص الرفع، وينزل الأنف وحده، وتغوص الطائرة تحت المسار.",
+     "text_en": "Now the lift drops, the nose goes down by itself, and the airplane sinks below the path."
+    },
+    {
+     "at": 0.56,
+     "show": 0.735,
+     "text": "قدرة كاملة والأنف عند وضعية طبيعية: يتوقف النزول، وتبتعد الطائرة صاعدة لتعيد المحاولة.",
+     "text_en": "Full power and the nose at a normal attitude: the descent stops, and the airplane climbs away to go around."
+    },
+    {
+     "at": 0.785,
+     "show": 0.985,
+     "text": "الحالة المعاكسة: تزيد الريح الأمامية فجأة، فتقفز السرعة الجوية وترتفع الطائرة فوق المسار.",
+     "text_en": "The opposite case: the headwind suddenly grows, so the airspeed jumps and the airplane rises above the path."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "والحالة المعاكسة",
+   "heading_en": "And the opposite case",
+   "text": "إذا زادت الريح الأمامية فجأة قفزت السرعة الجوية، وارتفع الأنف، وصعدت الطائرة فوق المسار. يبدو هذا مريحاً، فيسحب الطيار الخانق. لكن هذه القفزة قد تكون الإنذار الوحيد: قد يأتي بعدها فقدان أكبر، فتجد نفسك بلا قدرة في أسوأ لحظة.\n\nلذلك عامل كل زيادة كبيرة مفاجئة كأنها نصف القصة، خاصة قرب عاصفة. ولا تعتمد عليها أيضاً: قد يأتي الفقدان مباشرة من غير زيادة قبله.",
+   "text_en": "If the headwind suddenly grows, the airspeed jumps, the nose rises, and the airplane climbs above the path. This feels comfortable, so the pilot closes the throttle. But the jump may be the only warning: a larger loss may follow it, and you find yourself without power at the worst moment.\n\nSo treat every large, sudden gain as half of the story, especially near a storm. Do not rely on it either: the loss may come directly, with no gain before it."
+  },
+  {
+   "type": "text",
+   "heading": "أين تلقاه من غير عاصفة؟",
+   "heading_en": "Where do you meet it without a storm?",
+   "text": "يظهر عند حد بين هواءين مختلفين: عند عبور جبهة، وعند حد نسيم البحر (الدرس P141)، وفوق تضاريس، ومع ريح قوية في الأعلى وهواء ساكن تحتها. والأخير شائع في ليلة صافية، حين يفصل الانقلاب الحراري (Temperature inversion) بين الاثنين كما يشرح الدرس P147. كيس الريح على الأرض متدلٍ، والريح فوقه قوية.\n\nوفي تعريف FAA هو قص رياح منخفض إذا تغيرت الريح {{fact:awh.llws_change}} أو أكثر لكل {{fact:awh.llws_step}} من الارتفاع، في طبقة يزيد سمكها على ضعف ذلك، ضمن أدنى {{fact:awh.llws_below}} فوق السطح.",
+   "text_en": "It appears at a boundary between two different kinds of air: when a front passes, at the edge of a sea breeze (lesson P141), over rough terrain, and with a strong wind aloft above still air. The last one is common on a clear night, when a temperature inversion separates the two, as lesson P147 explains. The wind sock on the ground hangs, and the wind above it is strong.\n\nIn the FAA definition it is low-level wind shear if the wind changes by {{fact:awh.llws_change}} or more for every {{fact:awh.llws_step}} of height, in a layer more than twice that thick, within the lowest {{fact:awh.llws_below}} above the surface."
+  },
+  {
+   "type": "text",
+   "heading": "كم لديك من هامش في 172S؟",
+   "heading_en": "How much margin do you have in the 172S?",
+   "text": "تقترب بالقلابات الكاملة بسرعة {{fact:speed.approach_flaps30}}، وسرعة الانهيار في هذا الوضع عند الوزن الأقصى {{fact:speed.vs_kias_flaps30}}. فالهامش بينهما قليل. والقص الذي يغيّر السرعة أكثر من {{fact:awh.severe_shear}} يسمى شديداً في بعض المراجع. أي أن قصاً واحداً من هذا النوع قد يأكل معظم هامشك.\n\nوالوقت قليل أيضاً: قد لا يتاح إلا {{fact:awh.shear_time}} لتعرف ما يحدث وتتصرف. لهذا يفيد الاقتراب المستقر: حين يكون كل شيء ثابتاً يظهر التغير فوراً. ومن يضيف القدرة قليلاً قليلاً لينقذ السرعة قد يخفي العلامة عن نفسه.",
+   "text_en": "You approach with full flaps at {{fact:speed.approach_flaps30}}, and the stalling speed in this configuration at maximum weight is {{fact:speed.vs_kias_flaps30}}. So the margin between them is small. Some references call a shear severe when it changes the airspeed by more than {{fact:awh.severe_shear}}. That means that one shear of this kind may eat up most of your margin.\n\nTime is short as well: only {{fact:awh.shear_time}} may be available to recognize it and act. This is why a stable approach helps: when everything is steady, a change shows at once. A pilot who adds power little by little to save the speed may hide the sign from himself."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: السرعة والموقف والخانق والقلابات",
+   "label_en": "Show in the cockpit: airspeed, attitude, throttle and flaps",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "attitude",
+    "throttle",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ماذا تفعل إذا نقصت السرعة فجأة؟",
+   "title_en": "What do you do if the speed suddenly drops?",
+   "items": [
+    "قدرة كاملة فوراً. لا تنتظر لترى إن كانت السرعة ستعود.",
+    "أوقف نزول الأنف: أبقه عند وضعية طبيعية، ولا تطارد السرعة بخفضه. ولا ترفعه إلى حد يطلق منبه الانهيار. فإن سمعت المنبه فأرخِ عجلة القيادة قليلاً أولاً حتى يسكت.",
+    "أعد المحاولة كما في دليل 172S: القلابات إلى {{fact:flaps.setting_20}}، ثم الصعود بسرعة {{fact:speed.balked_landing}}.",
+    "بعد أن تصبح في أمان أخبر البرج أو التردد.",
+    "لا تعد إلى المسار نفسه حتى يتغير السبب، أو اذهب إلى مطار آخر."
+   ],
+   "items_en": [
+    "Full power at once. Do not wait to see whether the speed comes back.",
+    "Stop the nose from dropping: keep it at a normal attitude, and do not chase the speed by lowering it. Do not raise it so far that the stall warning sounds. If you hear it, first ease the control wheel forward a little until it stops.",
+    "Go around as in the 172S handbook: flaps to {{fact:flaps.setting_20}}, then climb at {{fact:speed.balked_landing}}.",
+    "When you are safe, tell the tower or the frequency.",
+    "Do not return to the same path until the cause has changed, or go to another airport."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "بلّغ بأرقام، لا بكلمتي «موجب» و«سالب»",
+   "title_en": "Report with numbers, not with \"positive\" and \"negative\"",
+   "text": "اذكر كم فقدت أو كسبت وعلى أي ارتفاع. مثال AIM: فقدان {{fact:aim.shear_ex_loss}} عند {{fact:aim.shear_ex_height}}. عبارة «قص سالب» فهمها بعضهم أنه لا يوجد قص.",
+   "text_en": "Say how much you lost or gained and at what altitude. The AIM example: a loss of {{fact:aim.shear_ex_loss}} at {{fact:aim.shear_ex_height}}. Some people have understood \"negative shear\" to mean that there was no shear."
+  },
+  {
+   "type": "check",
+   "q_ar": "ليلة صافية، وكيس الريح متدلٍ. وعلى المسار النهائي تحتاج قدرة أكثر من المعتاد وسرعتك الأرضية منخفضة. ماذا يعني هذا؟",
+   "q_en": "A clear night, and the wind sock hangs. On final you need more power than usual and your groundspeed is low. What does it mean?",
+   "a_ar": "فوقك ريح أمامية قوية والهواء عند الأرض ساكن. في مكان ما تحتك ستختفي هذه الريح، وتنقص سرعتك الجوية. استعد لقدرة كاملة ولإعادة المحاولة.",
+   "a_en": "There is a strong headwind at your level and still air at the ground. Somewhere below you this wind will disappear, and your airspeed will drop. Be ready for full power and a go-around."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن السرعة الأرضية هي التي تتغير أولاً. وأن تسحب الخانق كله حين تقفز السرعة. وأن تخفض الأنف قرب الأرض لتستعيد سرعة ضاعت. وأن تربط قص الرياح بالعواصف وحدها، فتنسى الليل الصافي والجبهات والسواحل. وأن تهبط لأن الطائرة التي قبلك هبطت: الريح تتغير بين طائرة وأخرى.",
+   "text_en": "Thinking that the groundspeed is what changes first. Closing the throttle completely when the speed jumps. Lowering the nose near the ground to regain speed that was lost. Linking wind shear only with thunderstorms, and forgetting clear nights, fronts and coasts. Landing because the airplane before you landed: the wind changes between one airplane and the next."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "السرعة الجوية هي السرعة الأرضية زائد الريح الأمامية. تختفي الريح، فتنقص السرعة الجوية فوراً، ثم الرفع، ثم ينزل الأنف والمسار. القفزة إلى أعلى قد تسبق الفقدان. الرد واحد: قدرة كاملة، وضعية طبيعية، وإعادة المحاولة، ثم بلاغ بالأرقام.",
+   "text_en": "Airspeed is groundspeed plus the headwind. The wind disappears, so the airspeed drops at once, then the lift, then the nose and the path go down. A jump upward may come before the loss. The response is one: full power, a normal attitude, a go-around, and then a report with numbers."
+  }
+ ],
+ "key_terms": [
+  "wind_shear",
+  "microburst",
+  "indicated_airspeed",
+  "groundspeed",
+  "headwind_component",
+  "temperature_inversion",
+  "stabilized_approach",
+  "go_around",
+  "stall_warning",
+  "weather_front"
+ ],
+ "facts_used": [
+  "awh.llws_change",
+  "awh.llws_step",
+  "awh.llws_below",
+  "speed.approach_flaps30",
+  "speed.vs_kias_flaps30",
+  "awh.severe_shear",
+  "awh.shear_time",
+  "flaps.setting_20",
+  "speed.balked_landing",
+  "aim.shear_ex_loss",
+  "aim.shear_ex_height"
+ ],
+ "parts": [],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude",
+  "throttle",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ريح أمامية تنقص فجأة وأنت على الاقتراب. ما الذي يتغير أولاً؟",
+   "q_en": "A headwind suddenly drops while you are on approach. What changes first?",
+   "choices_ar": [
+    "السرعة الأرضية تزيد",
+    "دورات المحرك تنقص",
+    "الارتفاع يزيد",
+    "السرعة الجوية تنقص"
+   ],
+   "choices_en": [
+    "The groundspeed grows",
+    "The engine speed drops",
+    "The altitude grows",
+    "The airspeed drops"
+   ],
+   "answer": 3,
+   "explain_ar": "كتلة الطائرة تبقي سرعتها الأرضية كما هي لحظات، فينقص المجموع بمقدار الريح التي ذهبت.",
+   "explain_en": "The mass of the airplane keeps its groundspeed for some moments, so the sum drops by the wind that has gone."
+  },
+  {
+   "q_ar": "لماذا ينزل الأنف وحده بعد فقدان السرعة؟",
+   "q_en": "Why does the nose go down by itself after the loss of speed?",
+   "choices_ar": [
+    "لأن الطائرة موازنة على سرعة أعلى فتحاول العودة إليها",
+    "لأن القلابات انطوت",
+    "لأن الريح تدفع الذيل إلى الأسفل",
+    "لأن الوقود تحرك إلى الأمام"
+   ],
+   "choices_en": [
+    "Because the airplane is trimmed for a higher speed and tries to return to it",
+    "Because the flaps retracted",
+    "Because the wind pushes the tail down",
+    "Because the fuel moved forward"
+   ],
+   "answer": 0,
+   "explain_ar": "هذه نتيجة الاستقرار الطولي والموازنة. وهي قرب الأرض تزيد معدل النزول.",
+   "explain_en": "This is the result of longitudinal stability and trim. Near the ground it increases the rate of descent."
+  },
+  {
+   "q_ar": "سرعتك قفزت فجأة على المسار النهائي وصرت فوق المسار. ما أفضل تفسير؟",
+   "q_en": "Your speed suddenly jumped on final and you are above the path. What is the best interpretation?",
+   "choices_ar": [
+    "انتهى الخطر",
+    "مؤشر السرعة معطل بالتأكيد",
+    "ربما يأتي بعدها فقدان، فأستعد لإعادة المحاولة",
+    "يجب إغلاق الخانق والهبوط بسرعة"
+   ],
+   "choices_en": [
+    "The danger is over",
+    "The airspeed indicator has certainly failed",
+    "A loss may follow, so I get ready to go around",
+    "I should close the throttle and land quickly"
+   ],
+   "answer": 2,
+   "explain_ar": "الزيادة الكبيرة المفاجئة قد تكون علامة على نقص قادم.",
+   "explain_en": "A large sudden gain may be the sign of a loss that is coming."
+  },
+  {
+   "q_ar": "أي وضع يناسب قص رياح منخفضاً بلا عاصفة؟",
+   "q_en": "Which situation suits low-level wind shear without a storm?",
+   "choices_ar": [
+    "ظهيرة ريحها خفيفة على كل المستويات",
+    "ليلة صافية فيها انقلاب حراري وريح قوية فوقه",
+    "ضباب ساكن بلا ريح في الأعلى",
+    "الطيران فوق البحر في هواء ساكن"
+   ],
+   "choices_en": [
+    "Midday with light wind at all levels",
+    "A clear night with an inversion and a strong wind above it",
+    "Still fog with no wind aloft",
+    "Flying over the sea in still air"
+   ],
+   "answer": 1,
+   "explain_ar": "الانقلاب يفصل هواءً ساكناً قرب الأرض عن ريح قوية فوقه، والحد بينهما هو مكان القص.",
+   "explain_en": "The inversion separates still air near the ground from a strong wind above it, and the shear is at the boundary."
+  },
+  {
+   "q_ar": "أي بلاغ أفيد للطيار الذي بعدك؟",
+   "q_en": "Which report is most useful to the pilot behind you?",
+   "choices_ar": [
+    "قص رياح سالب على المسار النهائي",
+    "الجو سيئ",
+    "فقدان سرعة بمقدار محدد عند ارتفاع محدد",
+    "هبطنا بسلام"
+   ],
+   "choices_en": [
+    "Negative wind shear on final",
+    "The weather is bad",
+    "A loss of a stated amount of speed at a stated altitude",
+    "We landed safely"
+   ],
+   "answer": 2,
+   "explain_ar": "المقدار والارتفاع يخبرانه ماذا يتوقع وأين.",
+   "explain_en": "The amount and the altitude tell him what to expect and where."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Low-Level Wind Shear, p. 12-11"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 19, Wind Shear and Non-Convective Low-Level Wind Shear, pp. 19-7 to 19-9 (Figures 19-7 and 19-8)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 22, Wind shear encounters, pp. 22-12 to 22-14 and 22-16 to 22-18"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-1-22, Wind Shear PIREPs, pp. 7-1-61 to 7-1-62"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Go-Arounds (Rejected Landings), p. 9-10; Chapter 5, stall recovery, pp. 5-15 to 5-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Balked Landing, p. 4-47 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قص الرياح المنخفض: تغير {{fact:awh.llws_change}} أو أكثر لكل {{fact:awh.llws_step}} ضمن أدنى {{fact:awh.llws_below}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "القص الشديد يغيّر السرعة أكثر من {{fact:awh.severe_shear}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الوقت المتاح للتعرف والتصرف قد يكون {{fact:awh.shear_time}} فقط.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال البلاغ: فقدان {{fact:aim.shear_ex_loss}} عند {{fact:aim.shear_ex_height}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

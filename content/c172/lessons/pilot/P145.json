@@ -1,0 +1,340 @@
+{
+ "id": "P145",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 145,
+ "title_ar": "الرطوبة ونقطة الندى والفرق بينهما",
+ "title_en": "Humidity, dew point and spread",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرّق بين نقطة الندى والرطوبة النسبية، ويقول ماذا يخبره كل منهما.",
+  "أن يشرح لماذا يظهر الماء حين يبرد الهواء مع أن بخاره لم يزد.",
+  "أن يقرأ الفرق بين الحرارة ونقطة الندى في التقرير ويتوقع الضباب منه.",
+  "أن يقدّر ارتفاع قاعدة الغيوم الركامية من الفرق، ويعرف حدود هذا التقدير."
+ ],
+ "objectives_en": [
+  "Tell dew point and relative humidity apart, and say what each one tells him.",
+  "Explain why water appears when air cools although no vapor was added.",
+  "Read the spread between temperature and dew point in a report and expect fog from it.",
+  "Estimate the base of cumulus clouds from the spread, and know the limits of the estimate."
+ ],
+ "summary_ar": "رقمان بجانب بعضهما في كل تقرير طقس: الحرارة ونقطة الندى. حين يقتربان يستعد الهواء ليظهر ماءه: ندى أو ضباب أو غيمة. هنا تفهم السبب، ثم تستعمله لتوقع الضباب وتقدير قاعدة الغيوم.",
+ "summary_en": "Two numbers stand side by side in every weather report: temperature and dew point. When they come close, the air gets ready to show its water as dew, fog or cloud. Here you understand why, and then you use it to expect fog and to estimate the cloud base.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تخطط لرحلة قصيرة تعود منها بعد الغروب. السماء صافية والرؤية ممتازة. لكن رقمين في التقرير يقتربان من بعضهما مع كل ساعة. من يفهمهما يعود قبل أن يغطي الضباب المدرج، ومن لا يفهمهما يتفاجأ.\n\nالدرس P047 عرّف نقطة الندى بجملة. هنا ندخل إلى الآلية نفسها.",
+   "text_en": "You plan a short flight and you will come back after sunset. The sky is clear and the visibility is excellent. But two numbers in the report come closer to each other every hour. The pilot who understands them is back before fog covers the runway; the one who does not is surprised.\n\nLesson P047 defined the dew point in one sentence. Here we look into the mechanism itself."
+  },
+  {
+   "type": "text",
+   "heading": "الهواء الدافئ يتسع لبخار أكثر",
+   "heading_en": "Warm air has room for more vapor",
+   "text": "بخار الماء (Water vapor) غاز لا تراه. والهواء يتسع لكمية محدودة منه، وهذه السعة تكبر كلما زادت الحرارة.\n\nخذ متراً مكعباً من الهواء عند مستوى سطح البحر. عند {{fact:phak.vap_t30}} يتسع لنحو {{fact:phak.vap_c30}} من البخار، وعند {{fact:phak.vap_t20}} لنحو {{fact:phak.vap_c20}}، وعند {{fact:phak.vap_t10}} لنحو {{fact:phak.vap_c10}} فقط. أي إن السعة تنزل إلى النصف تقريباً مع كل نزول بهذا القدر.",
+   "text_en": "Water vapor is a gas that you cannot see. Air has room for a limited amount of it, and this room grows as the temperature rises.\n\nTake one cubic meter of air at sea level. At {{fact:phak.vap_t30}} it has room for about {{fact:phak.vap_c30}} of vapor, at {{fact:phak.vap_t20}} for about {{fact:phak.vap_c20}}, and at {{fact:phak.vap_t10}} for only about {{fact:phak.vap_c10}}. So the room falls to about half with every drop of this size."
+  },
+  {
+   "type": "text",
+   "heading": "رقمان مختلفان عن الماء نفسه",
+   "heading_en": "Two different numbers about the same water",
+   "text": "الرطوبة النسبية (Relative humidity) تقول كم امتلأ الهواء مقارنة بما يتسع له الآن. الهواء الذي فيه {{fact:phak.vap_c20}} عند {{fact:phak.vap_t30}} ممتلئ إلى نحو {{fact:phak.vap_rh}} فقط. فإذا برد تغيرت النسبة، والبخار لم يتغير.\n\nنقطة الندى (Dew point) هي الحرارة التي إذا برد إليها هذا الهواء امتلأ تماماً، أي صار مشبعاً. وهي في مثالنا {{fact:phak.vap_t20}}. فهي تخبرك بكمية الماء الموجودة فعلاً. لا تتغير حين يبرد الهواء قبل التشبع، وترتفع حين يأتي هواء أرطب.\n\nلذلك لا تكفي الرطوبة النسبية وحدها. هواء بارد نسبته عالية قد يحمل ماء أقل من هواء حار نسبته منخفضة.",
+   "text_en": "Relative humidity says how full the air is compared with the room it has now. Air that holds {{fact:phak.vap_c20}} at {{fact:phak.vap_t30}} is only about {{fact:phak.vap_rh}} full. When it cools, the percentage changes and the vapor does not.\n\nThe dew point is the temperature to which this air must cool to be completely full, that is, saturated. In our example it is {{fact:phak.vap_t20}}. So it tells you how much water is really there. It does not change while the air cools before saturation, and it rises when more humid air arrives.\n\nThat is why relative humidity alone is not enough. Cold air with a high percentage can carry less water than hot air with a low one."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يحدث بعد نقطة الندى؟",
+   "heading_en": "What happens past the dew point?",
+   "text": "إذا استمر التبريد بعد الامتلاء لم يبق للبخار الزائد مكان، فيتحول إلى قطرات. هذا هو التكاثف (Condensation). في مثالنا، إذا نزلت الحرارة إلى {{fact:phak.vap_t10}} خرج {{fact:phak.vap_out}} من الماء من كل متر مكعب.\n\nأين تظهر القطرات؟ على جناح برد في الليل: ندى. وقرب الأرض: ضباب. وفي الأعلى، حيث يبرد الهواء لأنه صعد: غيمة. وإذا كان السطح تحت درجة التجمد ظهر الصقيع بدلاً من الندى، وهو موضوع الدرس P151.",
+   "text_en": "If the cooling goes on after the air is full, there is no room left for the extra vapor, and it turns into droplets. This is condensation. In our example, if the temperature falls to {{fact:phak.vap_t10}}, {{fact:phak.vap_out}} of water comes out of every cubic meter.\n\nWhere do the droplets appear? On a wing that became cold at night: dew. Near the ground: fog. Higher up, where the air cools because it has risen: a cloud. If the surface is below freezing, frost appears instead of dew, and that is the subject of lesson P151."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تستعمل الفرق؟",
+   "heading_en": "How do you use the spread?",
+   "text": "الفرق بين الحرارة ونقطة الندى (Temperature–dew point spread) يقيس كم بقي قبل التشبع. في METAR تجد الرقمين معاً بينهما خط مائل، بالدرجات المئوية، كما في الدرس P050.\n\nفرق كبير: هواء بعيد عن التشبع. وفرق صغير يضيق بعد الغروب، مع سماء صافية وريح خفيفة: توقع ضباباً قبل الفجر. ولا يكفي تقرير واحد؛ انظر إلى ثلاثة متتالية لترى كم يضيق الفرق في كل مرة.\n\nلكن الفرق على السطح لا يخبرك بالمطر. المطر يحتاج هواء مشبعاً في طبقة سميكة في الأعلى.",
+   "text_en": "The temperature–dew point spread measures how much is left before saturation. In a METAR you find the two numbers together with a slash between them, in degrees Celsius, as in lesson P050.\n\nA large spread: air that is far from saturation. A small spread that narrows after sunset, with a clear sky and a light wind: expect fog before dawn. One report is not enough; look at three in a row to see how much the spread narrows each time.\n\nBut the spread at the surface does not tell you about rain. Rain needs saturated air through a thick layer higher up."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "vapour_night",
+   "caption": "متر مكعب من الهواء في ليلة واحدة. عدد النقاط هو الماء كله.",
+   "caption_en": "One cubic meter of air through one night. The number of dots is all the water.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "بعد الظهر: الهواء دافئ وسعته كبيرة، والبخار يملأ أكثر من نصفها بقليل.",
+     "text_en": "Afternoon: the air is warm and has a lot of room, and the vapor fills a little more than half of it."
+    },
+    {
+     "at": 0.2,
+     "show": 0.33,
+     "text": "المساء: الحرارة تنزل والسعة تصغر. عدد نقاط البخار لم يتغير، ونقطة الندى ثابتة.",
+     "text_en": "Evening: the temperature falls and the room shrinks. The number of vapor dots has not changed, and the dew point is steady."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "وصلت الحرارة إلى نقطة الندى. انتهى الفرق، وامتلأ الهواء.",
+     "text_en": "The temperature has reached the dew point. The spread is gone, and the air is full."
+    },
+    {
+     "at": 0.6,
+     "show": 0.84,
+     "text": "يبرد أكثر فلا يجد البخار الزائد مكاناً: قطرات على الجناح، وضباب يغطي المطار.",
+     "text_en": "It cools more, and the extra vapor finds no room: droplets on the wing, and fog that covers the airport."
+    },
+    {
+     "at": 0.87,
+     "show": 1,
+     "text": "بعد الشروق تعود السعة وتتبخر القطرات، ويتسع الفرق من جديد.",
+     "text_en": "After sunrise the room comes back, the droplets evaporate, and the spread opens again."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قدّر قاعدة الغيوم الركامية",
+   "title_en": "Estimate the base of cumulus clouds",
+   "items": [
+    "الهواء الصاعد يبرد بنحو {{fact:awh.dry_rate}}، ونقطة نداه تنزل بنحو {{fact:awh.dew_rate}}.",
+    "إذن يضيق الفرق بينهما بنحو {{fact:awh.close_rate}}. هذا معدل التقارب.",
+    "مثال: الحرارة {{fact:awh.lcl_t}} ونقطة الندى {{fact:awh.lcl_td}}. الفرق {{fact:awh.lcl_spread}}.",
+    "اقسم الفرق على معدل التقارب: القاعدة عند نحو {{fact:awh.lcl_h}} فوق سطح الأرض.",
+    "هذا تقدير للغيوم التي يصنعها هواء صاعد من السطح. لا تستعمله للغيوم الطبقية، ولا بدلاً من التقرير."
+   ],
+   "items_en": [
+    "Rising air cools by about {{fact:awh.dry_rate}}, and its dew point falls by about {{fact:awh.dew_rate}}.",
+    "So the spread between them narrows by about {{fact:awh.close_rate}}. This is the closing rate.",
+    "Example: the temperature is {{fact:awh.lcl_t}} and the dew point is {{fact:awh.lcl_td}}. The spread is {{fact:awh.lcl_spread}}.",
+    "Divide the spread by the closing rate: the base is at about {{fact:awh.lcl_h}} above the ground.",
+    "This is an estimate for clouds that are made by air rising from the surface. Do not use it for layered clouds, or instead of the report."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "شاشة 172S تعرض حرارة الهواء الخارجي، وليس في الطائرة حساس للرطوبة. فنقطة الندى تأخذها من التقرير، لا من لوحتك.\n\nوالتكاثف يحدث داخل خزانات الوقود أيضاً: الهواء فوق الوقود يبرد ليلاً فيترك ماءه على الجدار. لذلك ينصح دليل الطائرة بملء الخزانات بعد الرحلة إن سمح وزن الرحلة التالية، وبسحب عينات الوقود قبل كل رحلة. أما ضباب الزجاج من الداخل فعلاجه في الدرس E081.",
+   "text_en": "The display of the 172S shows the outside air temperature, and the airplane has no humidity sensor. So you take the dew point from the report, not from your panel.\n\nCondensation also happens inside the fuel tanks: the air above the fuel cools at night and leaves its water on the walls. That is why the airplane's handbook advises filling the tanks after the flight, if the weight of the next flight allows it, and taking fuel samples before every flight. Lesson E081 deals with mist on the inside of the windshield."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: أين يتجمع ماء التكاثف في نظام الوقود",
+   "label_en": "Show on the model: where condensed water gathers in the fuel system",
+   "parts": [
+    "fuel_tank",
+    "fuel_reservoir_tank",
+    "fuel_strainer",
+    "fuel_sampler_drain"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الفرق الصغير إنذار مبكر",
+   "title_en": "A small spread is an early warning",
+   "text": "رؤية ممتازة الآن مع فرق يكاد ينتهي لا تعني ليلة سهلة. خطط لمطار بديل حرارته أبعد عن نقطة نداه، واحمل وقوداً يوصلك إليه.",
+   "text_en": "Excellent visibility now with a spread that is almost gone does not mean an easy night. Plan an alternate airport where the temperature is farther from the dew point, and carry the fuel to reach it."
+  },
+  {
+   "type": "check",
+   "q_ar": "الحرارة تنزل بعد الغروب ونقطة الندى ثابتة. ماذا يحدث للرطوبة النسبية، ولكمية البخار؟",
+   "q_en": "The temperature falls after sunset and the dew point stays the same. What happens to the relative humidity, and to the amount of vapor?",
+   "a_ar": "الرطوبة النسبية تزيد لأن سعة الهواء تصغر. وكمية البخار لا تتغير، ونقطة الندى الثابتة دليل ذلك.",
+   "a_en": "The relative humidity grows because the air's room gets smaller. The amount of vapor does not change, and the steady dew point is the proof."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تنظر إلى الرطوبة النسبية وتنسى نقطة الندى. وأن تقرأ تقريراً واحداً ولا ترى الاتجاه. وأن تستعمل حساب القاعدة لغيوم طبقية. وأن تتوقع المطر من فرق صغير على السطح وحده.",
+   "text_en": "Looking at the relative humidity and forgetting the dew point. Reading a single report and not seeing the trend. Using the base calculation for layered clouds. Expecting rain from a small spread at the surface alone."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الهواء البارد يتسع لبخار أقل. نقطة الندى تقول كم ماء فيه، والفرق يقول كم بقي حتى يظهر. فرق يضيق في ليلة صافية هادئة ينذر بالضباب. والفرق نفسه يعطيك تقديراً لقاعدة الغيوم الركامية.",
+   "text_en": "Cold air has room for less vapor. The dew point says how much water is in it, and the spread says how much is left before it shows. A spread that narrows on a clear, calm night warns of fog. The same spread gives you an estimate of the base of cumulus clouds."
+  }
+ ],
+ "key_terms": [
+  "water_vapor",
+  "relative_humidity",
+  "humidity",
+  "dew_point",
+  "temp_dewpoint_spread",
+  "condensation",
+  "radiation_fog",
+  "metar"
+ ],
+ "facts_used": [
+  "phak.vap_t30",
+  "phak.vap_c30",
+  "phak.vap_t20",
+  "phak.vap_c20",
+  "phak.vap_t10",
+  "phak.vap_c10",
+  "phak.vap_rh",
+  "phak.vap_out",
+  "awh.dry_rate",
+  "awh.dew_rate",
+  "awh.close_rate",
+  "awh.lcl_t",
+  "awh.lcl_td",
+  "awh.lcl_spread",
+  "awh.lcl_h"
+ ],
+ "parts": [
+  "fuel_tank",
+  "fuel_reservoir_tank",
+  "fuel_strainer",
+  "fuel_sampler_drain"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "برد الهواء قرب الأرض ليلاً عشر درجات ولم يصل إلى التشبع. ما الذي تغير؟",
+   "q_en": "At night the air near the ground cooled by ten degrees and did not reach saturation. What changed?",
+   "choices_ar": [
+    "نقطة الندى نزلت بالقدر نفسه",
+    "زادت كمية البخار",
+    "زادت الرطوبة النسبية، وكمية البخار بقيت كما هي",
+    "لم يتغير شيء"
+   ],
+   "choices_en": [
+    "The dew point fell by the same amount",
+    "The amount of vapor grew",
+    "The relative humidity grew, and the amount of vapor stayed the same",
+    "Nothing changed"
+   ],
+   "answer": 2,
+   "explain_ar": "السعة تصغر مع البرودة، فالبخار نفسه يملأ نسبة أكبر منها.",
+   "explain_en": "The room shrinks as the air cools, so the same vapor fills a larger part of it."
+  },
+  {
+   "q_ar": "أي رقم يخبرك بكمية الماء الموجودة فعلاً في الهواء؟",
+   "q_en": "Which number tells you how much water is really in the air?",
+   "choices_ar": [
+    "نقطة الندى",
+    "الرطوبة النسبية وحدها",
+    "الضغط الجوي",
+    "سرعة الريح"
+   ],
+   "choices_en": [
+    "The dew point",
+    "The relative humidity alone",
+    "The air pressure",
+    "The wind speed"
+   ],
+   "answer": 0,
+   "explain_ar": "الرطوبة النسبية تقول كم اقترب الهواء من الامتلاء، ونقطة الندى تتبع كمية البخار.",
+   "explain_en": "Relative humidity says how close the air is to being full, and the dew point follows the amount of vapor."
+  },
+  {
+   "q_ar": "ليلة صافية وريح خفيفة، والفرق يضيق في ثلاثة تقارير متتالية. ماذا تتوقع؟",
+   "q_en": "A clear night with a light wind, and the spread narrows in three reports in a row. What do you expect?",
+   "choices_ar": [
+    "عاصفة رعدية قريبة",
+    "تحسن الرؤية",
+    "ريحاً قوية",
+    "ضباباً في آخر الليل"
+   ],
+   "choices_en": [
+    "A thunderstorm nearby",
+    "Better visibility",
+    "A strong wind",
+    "Fog late in the night"
+   ],
+   "answer": 3,
+   "explain_ar": "سطح الأرض يبرد، والهواء فوقه يقترب من نقطة نداه.",
+   "explain_en": "The ground cools, and the air above it comes close to its dew point."
+  },
+  {
+   "q_ar": "الفرق على السطح {{fact:awh.lcl_spread}} والرقمان يقتربان بنحو {{fact:awh.close_rate}}. أين قاعدة الغيوم الركامية؟",
+   "q_en": "The spread at the surface is {{fact:awh.lcl_spread}} and the two numbers close by about {{fact:awh.close_rate}}. Where is the base of the cumulus clouds?",
+   "choices_ar": [
+    "عند سطح الأرض",
+    "عند نحو {{fact:awh.lcl_h}} فوق سطح الأرض",
+    "لا يمكن أن تتكون غيوم",
+    "عند أعلى الغلاف الجوي"
+   ],
+   "choices_en": [
+    "At the ground",
+    "At about {{fact:awh.lcl_h}} above the ground",
+    "No cloud can form",
+    "At the top of the atmosphere"
+   ],
+   "answer": 1,
+   "explain_ar": "الفرق مقسوماً على معدل التقارب يعطي عدد آلاف الأقدام.",
+   "explain_en": "The spread divided by the closing rate gives the number of thousands of feet."
+  },
+  {
+   "q_ar": "لماذا يُنصح بملء خزانات 172S بعد آخر رحلة؟",
+   "q_en": "Why is it advised to fill the tanks of the 172S after the last flight?",
+   "choices_ar": [
+    "كي يبرد الوقود أسرع",
+    "لأن الوقود يتبخر من الأنابيب",
+    "ليقل الهواء فوق الوقود، فيقل ماء التكاثف",
+    "لأن القانون يمنع الخزان الفارغ"
+   ],
+   "choices_en": [
+    "So that the fuel cools faster",
+    "Because fuel evaporates from the lines",
+    "So that there is less air above the fuel, and less condensed water",
+    "Because the law forbids an empty tank"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء الرطب داخل الخزان يبرد ليلاً ويترك ماءه على الجدران، فينزل إلى القاع.",
+   "explain_en": "The humid air in the tank cools at night and leaves its water on the walls, and it runs down to the bottom."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Moisture and Temperature; Relative Humidity; Temperature/Dew Point Relationship, pp. 12-13 to 12-14 (Figure 12-20)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 6, Saturation, Relative Humidity, Dewpoint and Spread, pp. 6-3 to 6-5"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 12, Vertical Motion Effects, pp. 12-2 to 12-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Drain Valves, p. 7-42; Section 8, storage, p. 8-13 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سعة المتر المكعب من الهواء للبخار عند {{fact:phak.vap_t30}} و{{fact:phak.vap_t20}} و{{fact:phak.vap_t10}} هي {{fact:phak.vap_c30}} و{{fact:phak.vap_c20}} و{{fact:phak.vap_c10}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الرطوبة النسبية في المثال {{fact:phak.vap_rh}}، والماء المتكاثف {{fact:phak.vap_out}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الهواء الصاعد غير المشبع يبرد بنحو {{fact:awh.dry_rate}} ونقطة نداه بنحو {{fact:awh.dew_rate}}، فيقترب الرقمان بنحو {{fact:awh.close_rate}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال القاعدة: {{fact:awh.lcl_t}} و{{fact:awh.lcl_td}}، الفرق {{fact:awh.lcl_spread}}، والقاعدة {{fact:awh.lcl_h}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

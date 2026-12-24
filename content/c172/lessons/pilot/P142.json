@@ -1,0 +1,320 @@
+{
+ "id": "P142",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 142,
+ "title_ar": "الريح قرب الأرض: العوائق",
+ "title_en": "Wind near the ground: obstructions",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح كيف يكسر المبنى أو التل جريان الريح ويصنع دوامات خلفه.",
+  "أن يذكر العوامل التي تزيد شدة هذا الاضطراب.",
+  "أن يحدد من مخطط المطار واتجاه الريح أين سيجد الهواء المضطرب.",
+  "أن يطبق اقتراباً مناسباً في الهواء المضطرب، ويعرف متى يعيد المحاولة."
+ ],
+ "objectives_en": [
+  "Explain how a building or a hill breaks the flow of the wind and makes eddies behind it.",
+  "Name the factors that make this turbulence stronger.",
+  "Tell from the airport diagram and the wind direction where the rough air will be.",
+  "Fly a suitable approach in turbulent air, and know when to go around."
+ ],
+ "summary_ar": "الريح على كيس الريح ثابتة، ومع ذلك تهتز طائرتك وتغوص في آخر ثوانٍ قبل المدرج. السبب قد يكون صف الحظائر بجانبه. تعلم أين تختبئ الدوامات خلف العوائق وكيف تستعد لها.",
+ "summary_en": "The wind on the wind sock is steady, and still your airplane shakes and sinks in the last seconds before the runway. The reason may be the row of hangars beside it. Learn where eddies hide behind obstructions and how to prepare for them.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "اقتراب جيد، والسرعة مضبوطة، وتصحيح الريح المستعرضة ثابت. ثم تنزل الطائرة تحت مستوى سقوف الحظائر، فيميل جناح، وتغوص الطائرة، ويختفي نصف الريح ثم يعود. لم تخطئ أنت. دخلت الهواء المكسور خلف المباني.\n\nالدرس P138 كان عن هواء تحركه حرارة الأرض. وهذا الدرس عن ريح تكسرها الأشياء الواقفة على الأرض. والاثنان يجتمعان بعد ظهر يوم حار وريحه قوية.",
+   "text_en": "A good approach, the speed is right, and the crosswind correction is steady. Then the airplane comes below the level of the hangar roofs, a wing drops, the airplane sinks, and half of the wind disappears and then comes back. You did nothing wrong. You flew into the broken air behind the buildings.\n\nLesson P138 was about air that is moved by the heat of the ground. This lesson is about wind that is broken by things standing on the ground. The two come together on a hot afternoon with a strong wind."
+  },
+  {
+   "type": "text",
+   "heading": "الريح مثل ماء في نهر فيه صخرة",
+   "heading_en": "The wind is like a river with a rock in it",
+   "text": "في أرض مكشوفة تجري الريح ناعمة. وحين يعترضها مبنى تصعد فوقه وتلتف حوله، ولا تستطيع أن تنزل خلفه فوراً بهدوء. فتتكسر إلى دوامات (Eddies): كتل صغيرة من الهواء تدور وتتحرك مع الريح. هذا هو الاضطراب الميكانيكي (Mechanical turbulence).\n\nهناك جهتان لكل عائق. الجهة المواجهة للريح (Windward) هواؤها أنعم ويصعد. والجهة المحمية من الريح (Leeward) فيها الدوامات والهواء النازل. الطيار يخاف من الجهة الثانية.",
+   "text_en": "Over open ground the wind flows smoothly. When a building stands in its way, it climbs over it and bends around it, and it cannot come down behind it at once and calmly. So it breaks into eddies: small masses of air that turn and travel with the wind. This is mechanical turbulence.\n\nEvery obstruction has two sides. On the windward side, which faces the wind, the air is smoother and rises. On the leeward side, sheltered from the wind, are the eddies and the sinking air. The second side is the one a pilot worries about."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يزيده شدة؟",
+   "heading_en": "What makes it stronger?",
+   "text": "أربعة أشياء: ريح أقوى، وعائق أكبر، وسطح أخشن، وحالة استقرار الهواء.\n\nوالدوامات لا تبقى عند الجدار. الريح تحملها معها، فقد تجدها فوق المدرج مع أن المبنى بعيد عنه. في الهواء غير المستقر تكون الدوامات أكبر لكنها تتفكك بسرعة. وفي الهواء المستقر تكون أصغر لكنها تعيش أطول. ومعنى الاستقرار هنا يشرحه الدرس P146.\n\nوالعوائق ليست حظائر فقط: صف أشجار، أو جرف، أو تل، أو جبل. ومع الجبال يصبح الأمر أخطر: الهواء على الجهة المحمية ينزل مع السفح وقد يدفع الطائرة نحوه، والتيارات الهابطة في الأودية الضيقة قد تكون شديدة.",
+   "text_en": "Four things: a stronger wind, a larger obstruction, a rougher surface, and the stability of the air.\n\nThe eddies do not stay at the wall. The wind carries them along, so you may meet them over the runway although the building is far from it. In unstable air the eddies are larger but break up quickly. In stable air they are smaller but live longer. Lesson P146 explains what stability means here.\n\nObstructions are not only hangars: a row of trees, a bluff, a hill or a mountain. With mountains it becomes more dangerous: the air on the leeward side flows down the slope and may push the airplane toward it, and the downdrafts in narrow valleys can be severe."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تشعر به في 172S؟",
+   "heading_en": "What do you feel in the 172S?",
+   "text": "الهبّة (Gust) تغيّر في سرعة الريح بين قمة وهدوء، وفي التعريف المستعمل لا يقل الفرق عن {{fact:awh.gust_variation}}. عندما تأتي هبّة من الأمام تزيد سرعتك الجوية ويزيد الرفع، فترتفع الطائرة لحظة. وحين تنتهي تنقص السرعة والرفع معاً، فتغوص.\n\nوفي ريح مستعرضة يحدث شيء آخر. أنت تنزل بجناح منخفض نحو الريح لتبقى فوق الخط. تحت مستوى السقوف تضعف الريح فجأة، ويبقى تصحيحك كما هو، فتنزلق الطائرة نحو المبنى. ثم تعود الريح دفعة واحدة وتعيدك إلى الجهة الأخرى.",
+   "text_en": "A gust is a change of wind speed between a peak and a lull, and in the definition used here the difference is at least {{fact:awh.gust_variation}}. When a gust comes from ahead, your airspeed grows and the lift grows, and the airplane rises for a moment. When it ends, speed and lift drop together, and the airplane sinks.\n\nIn a crosswind something else happens. You come down with one wing low into the wind to stay over the line. Below the level of the roofs the wind suddenly weakens while your correction stays as it was, so the airplane slides toward the building. Then the wind comes back all at once and carries you to the other side."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "hangar_wake",
+   "caption": "منظر من خلف الطائرة على امتداد المدرج، والريح من اليسار. الدوامات مرسومة أكبر من حقيقتها.",
+   "caption_en": "Seen from behind the airplane along the runway, with the wind from the left. The eddies are drawn larger than they are.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "ريح منتظمة من اليسار. هواؤها القريب من الأرض يصطدم بالحظيرة فيصعد فوق سقفها.",
+     "text_en": "A steady wind from the left. Its air near the ground meets the hangar and climbs over its roof."
+    },
+    {
+     "at": 0.17,
+     "show": 0.34,
+     "text": "خلف الحظيرة تتكسر الريح إلى دوامات، والريح تحملها فوق المدرج.",
+     "text_en": "Behind the hangar the wind breaks into eddies, and the wind carries them over the runway."
+    },
+    {
+     "at": 0.37,
+     "show": 0.53,
+     "text": "الطائرة ما زالت فوق مستوى السقف. الريح ثابتة، والجناح الأيسر المنخفض يوازنها.",
+     "text_en": "The airplane is still above the level of the roof. The wind is steady, and the low left wing balances it."
+    },
+    {
+     "at": 0.56,
+     "show": 0.637,
+     "text": "تحت مستوى السقف تأتي الريح متقطعة: تنزلق الطائرة ويتأرجح جناحاها، وتغوص.",
+     "text_en": "Below the level of the roof the wind comes in puffs: the airplane slides, its wings rock, and it sinks."
+    },
+    {
+     "at": 0.77,
+     "show": 0.95,
+     "text": "المرة الثانية: سرعة أعلى قليلاً، وتصحيحات صغيرة، والقدرة باقية حتى تلمس العجلات.",
+     "text_en": "The second time: a slightly higher speed, small corrections, and power kept until the wheels touch."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إن غصت خلف العائق",
+   "title_en": "If you sink behind the obstruction",
+   "text": "العلاج الأول قدرة أكثر، مع إبقاء السرعة. وإن لم يستقر الجناحان والمسار بسرعة فقدرة كاملة وأعد المحاولة. لا تحاول إنقاذ اقتراب فاشل قرب الأرض. راجع الدرسين P084 وP085.",
+   "text_en": "The first cure is more power while you keep the speed. If the wings and the path do not settle quickly, apply full power and go around. Do not try to save a failed approach near the ground. See lessons P084 and P085."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تطير الاقتراب؟",
+   "heading_en": "How do you fly the approach?",
+   "text": "في الهواء المضطرب تستعمل اقتراباً بالقدرة، وبسرعة أعلى قليلاً من المعتاد. دليل 172S نفسه يقول إن السرعة الأعلى قليلاً مناسبة في الهواء المضطرب. وكثير من الطيارين يضيفون نصف فرق الهبّات (Gust factor)، أي نصف الفرق بين الهبّة والريح الثابتة. مثال دليل FAA: السرعة العادية {{fact:afh.gust_ex_normal}} وفرق الهبّات {{fact:afh.gust_ex_gust}}، فتصبح السرعة {{fact:afh.gust_ex_result}} بعد إسقاط الكسر. والحكم الأخير لدليل طائرتك.\n\nوإن كانت الريح مستعرضة وفيها هبّات فاستعمل قلابات أقل من الكاملة، بأقل وضع يسمح به طول المدرج. ولا تغلق الخانق مبكراً: قد يزيد ذلك معدل النزول فجأة، فتهبط بقوة. أبقِ شيئاً من القدرة إلى لحظة الملامسة، ثم أعد الخانق إلى الخمول، لأن دليل 172S يريده على الخمول حين تلمس العجلات الرئيسية الأرض. وتذكّر أن السرعة الزائدة تطيل الهبوط.",
+   "text_en": "In turbulent air you use a power-on approach at a speed slightly above the usual one. The 172S handbook itself says that a slightly higher speed is suitable in turbulent air. Many pilots add half of the gust factor, that is, half of the difference between the gust and the steady wind. The FAA handbook's example: the normal speed is {{fact:afh.gust_ex_normal}} and the gust factor is {{fact:afh.gust_ex_gust}}, so the speed becomes {{fact:afh.gust_ex_result}} with the fraction dropped. Your airplane's handbook has the last word.\n\nIf the wind is a gusty crosswind, use less than full flaps, the smallest setting that the runway length allows. Do not close the throttle early: that may suddenly increase the rate of descent and give you a hard landing. Keep some power up to the moment of touchdown and then bring the throttle to idle, because the 172S handbook wants it at idle as the main wheels touch the ground. Remember that the extra speed makes the landing longer."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: السرعة والخانق والمقود والقلابات",
+   "label_en": "Show in the cockpit: airspeed, throttle, control wheel and flaps",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "throttle",
+    "control_wheel",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ العوائق قبل أن تصل",
+   "title_en": "Read the obstructions before you arrive",
+   "items": [
+    "خذ مخطط المطار وارسم عليه سهم الريح.",
+    "ابحث عن الحظائر والأشجار والتلال التي تقع في الجهة التي تأتي منها الريح.",
+    "مد خطاً من كل عائق مع اتجاه الريح: أين يقطع المسار النهائي أو المدرج؟ هناك توقع الاهتزاز.",
+    "في الدائرة انظر إلى الدخان والغبار وحركة الأشجار، لا إلى كيس الريح وحده.",
+    "قرر مسبقاً: سرعتك، ووضع القلابات، والنقطة التي ستعيد عندها المحاولة."
+   ],
+   "items_en": [
+    "Take the airport diagram and draw the wind arrow on it.",
+    "Look for hangars, trees and hills on the side that the wind comes from.",
+    "Draw a line from each obstruction along the wind: where does it cross the final path or the runway? Expect the bumps there.",
+    "In the pattern look at smoke, dust and moving trees, not only at the wind sock.",
+    "Decide in advance: your speed, your flap setting, and the point where you will go around."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "الريح من الشمال قوية، والمدرج شرق‑غرب، وصف الحظائر جنوب المدرج. هل ستجد دواماتها فوق المدرج؟",
+   "q_en": "The wind from the north is strong, the runway lies east-west, and the row of hangars is south of the runway. Will you find their eddies over the runway?",
+   "a_ar": "لا. الريح تحمل الدوامات إلى الجنوب، بعيداً عن المدرج. لو كانت الحظائر شمال المدرج لوقع المدرج في الجهة المحمية.",
+   "a_en": "No. The wind carries the eddies to the south, away from the runway. If the hangars were north of the runway, the runway would lie on the leeward side."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تثق بكيس ريح يقف في مكان مكشوف، ومنطقة الملامسة خلف مبنى. وأن تسحب الخانق كله لأنك سريع قليلاً. وأن تترك تصحيح الريح ثابتاً مع أن الريح تغيرت. وأن تطير قرب الجهة المحمية من جبل لأنها تبدو هادئة. وأن تظن أن هذه الطريقة وحدها تكفي للجبال: قبل أول رحلة جبلية خذ تدريباً مع مدرب يعرف الجبال.",
+   "text_en": "Trusting a wind sock that stands in the open while the touchdown area lies behind a building. Closing the throttle completely because you are a little fast. Leaving the wind correction as it is although the wind has changed. Flying close to the leeward side of a mountain because it looks calm. Thinking that this method alone is enough for mountains: before your first mountain flight take training with an instructor who knows mountains."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "العائق يكسر الريح، والريح تحمل الدوامات إلى الجهة المحمية. الشدة تزيد مع قوة الريح وحجم العائق. ارسم سهم الريح على مخطط المطار، وتوقع المكان، واقترب بقدرة وسرعة أعلى قليلاً، وكن مستعداً لإعادة المحاولة.",
+   "text_en": "An obstruction breaks the wind, and the wind carries the eddies to the leeward side. The strength grows with the force of the wind and the size of the obstruction. Draw the wind arrow on the airport diagram, expect the place, approach with power and a slightly higher speed, and be ready to go around."
+  }
+ ],
+ "key_terms": [
+  "mechanical_turbulence",
+  "eddy",
+  "leeward_side",
+  "turbulence",
+  "gust_factor",
+  "wind_sock",
+  "crosswind_component",
+  "stabilized_approach",
+  "go_around",
+  "atmospheric_stability"
+ ],
+ "facts_used": [
+  "awh.gust_variation",
+  "afh.gust_ex_normal",
+  "afh.gust_ex_gust",
+  "afh.gust_ex_result"
+ ],
+ "parts": [],
+ "cockpit": [
+  "airspeed_tape",
+  "throttle",
+  "control_wheel",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين تجد الدوامات بالنسبة إلى المبنى؟",
+   "q_en": "Where do you find the eddies in relation to the building?",
+   "choices_ar": [
+    "في الجهة التي تأتي منها الريح",
+    "فوق السقف مباشرة فقط",
+    "في الجهة المحمية، وتحملها الريح بعيداً عنه",
+    "على جانبيه بالتساوي"
+   ],
+   "choices_en": [
+    "On the side that the wind comes from",
+    "Only right above the roof",
+    "On the leeward side, and the wind carries them away from it",
+    "Equally on both sides"
+   ],
+   "answer": 2,
+   "explain_ar": "الريح تصعد فوق المبنى ثم تتكسر خلفه، والدوامات تسافر معها.",
+   "explain_en": "The wind climbs over the building and then breaks behind it, and the eddies travel with it."
+  },
+  {
+   "q_ar": "تنزل بجناح منخفض نحو ريح مستعرضة، ثم تدخل خلف حظيرة فتضعف الريح فجأة. ماذا يحدث إن لم تغيّر شيئاً؟",
+   "q_en": "You come down with a wing low into a crosswind, then you get behind a hangar and the wind suddenly weakens. What happens if you change nothing?",
+   "choices_ar": [
+    "تنزلق الطائرة نحو جهة الجناح المنخفض",
+    "تبقى فوق خط الوسط",
+    "ترتفع السرعة الجوية كثيراً",
+    "تدور الطائرة حول ذيلها"
+   ],
+   "choices_en": [
+    "The airplane slides toward the side of the low wing",
+    "It stays over the centerline",
+    "The airspeed rises a lot",
+    "The airplane turns around its tail"
+   ],
+   "answer": 0,
+   "explain_ar": "التصحيح كان يوازن الريح. حين تختفي الريح يبقى الميل وحده فيحرك الطائرة.",
+   "explain_en": "The correction was balancing the wind. When the wind disappears only the bank is left, and it moves the airplane."
+  },
+  {
+   "q_ar": "لماذا لا تغلق الخانق تماماً قبل اللمس في هواء مضطرب؟",
+   "q_en": "Why do you not close the throttle completely before touchdown in turbulent air?",
+   "choices_ar": [
+    "لأن المحرك يتوقف",
+    "لأن القلابات تنطوي",
+    "لأن كيس الريح يتوقف عن العمل",
+    "لأن معدل النزول قد يزيد فجأة فتهبط بقوة"
+   ],
+   "choices_en": [
+    "Because the engine stops",
+    "Because the flaps retract",
+    "Because the wind sock stops working",
+    "Because the rate of descent may suddenly grow and give a hard landing"
+   ],
+   "answer": 3,
+   "explain_ar": "القدرة المتبقية تعطيك سيطرة على النزول حتى تلمس العجلات الرئيسية.",
+   "explain_en": "The power that is left gives you control of the descent until the main wheels touch."
+  },
+  {
+   "q_ar": "أي تغيير يجعل الاضطراب خلف الحظائر أشد؟",
+   "q_en": "Which change makes the turbulence behind the hangars stronger?",
+   "choices_ar": [
+    "ريح أضعف",
+    "ريح أقوى",
+    "عائق أصغر",
+    "سطح أملس"
+   ],
+   "choices_en": [
+    "A weaker wind",
+    "A stronger wind",
+    "A smaller obstruction",
+    "A smooth surface"
+   ],
+   "answer": 1,
+   "explain_ar": "الشدة تزيد مع سرعة الريح وحجم العائق وخشونة السطح.",
+   "explain_en": "The strength grows with the wind speed, the size of the obstruction and the roughness of the surface."
+  },
+  {
+   "q_ar": "في الهواء المستقر، ما الذي يميز الدوامات خلف العائق؟",
+   "q_en": "In stable air, what is special about the eddies behind an obstruction?",
+   "choices_ar": [
+    "أكبر وتتفكك بسرعة",
+    "لا تتكون أبداً",
+    "أصغر وتتلاشى ببطء",
+    "تسير عكس الريح"
+   ],
+   "choices_en": [
+    "Larger, and they break up quickly",
+    "They never form",
+    "Smaller, and they die away slowly",
+    "They travel against the wind"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء غير المستقر يصنع دوامات أكبر لكنه يفككها بسرعة، والمستقر بالعكس.",
+   "explain_en": "Unstable air makes larger eddies but breaks them up quickly, and stable air does the opposite."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Effect of Obstructions on Wind, pp. 12-8 and 12-10 to 12-11 (Figures 12-15 and 12-16)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 19, Mechanical Turbulence, pp. 19-4 to 19-5 (Figure 19-4)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Gust, p. 10-17"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Turbulent Air Approach and Landing, p. 9-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Short Field Landing and Crosswind Landing, pp. 4-46 to 4-47 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الفرق بين قمة الهبّة وهدوئها لا يقل عن {{fact:awh.gust_variation}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال الدليل: {{fact:afh.gust_ex_normal}} مع فرق هبّات {{fact:afh.gust_ex_gust}} تعطي {{fact:afh.gust_ex_result}}.",
+   "reason": "الأرقام الثلاثة مقروءة من الصفحة المذكورة في content/facts.d. نصف مقدار الهبّات في المثال فيه كسر، والدليل يقرّبه إلى الأسفل. وتنتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,32 @@
+// P144: dust over an airfield, one afternoon and the evening after it (AWH 18.1.7, p. 18-10; fig. 24-3, p. 24-15). Strong wind over hot bare ground lifts it; the observer on the ground sees along a short level way; the pilot sees the tree right below
+// (a short way through the dust) and not the runway ahead (a long slanted way through the same dust). After sunset the air calms and the dust sinks slowly. The round picture is what the pilot sees at the end of the ray.
+// The dust is one and the same in both looks: only the length of the way through it differs. Lengths are a drawing: the real slanted way is much longer than here, so the ray fades faster on it than its drawn length alone would give.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, sky, sun, side, run, runEye, tree, tower, person, house, line, arrow, disc, fade, box } from "../draw.js";
+const N = 170, h1 = (i, k) => Math.abs(Math.sin(i * 127.1 + k * 311.7) * 43758.5) % 1;
+export default {
+  id: "dust_slant", kind: "flight", dur: 34,
+  labels: { "ريح قوية": "Strong wind", "أرض جافة ساخنة": "Hot dry ground", "طبقة الغبار": "Dust layer", "رؤية أفقية": "Level view", "إلى الأسفل": "Straight down", "نحو المدرج": "Toward the runway", "طريق قصير": "Short way", "طريق طويل": "Long way", "بعد الغروب": "After sunset", "الغبار ينزل": "The dust settles" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), gy = H * 0.86, D = mix(C.accent, C.struct, 0.3), up = seg(p, 0.03, 0.17), eve = seg(p, 0.75, 0.82), set = seg(p, 0.8, 1), blow = seg(p, 0, 0.04) * (1 - seg(p, 0.74, 0.8)), top = gy - H * 0.33 * up * (1 - 0.6 * set), ground = mix(C.bg, C.accent, lerp(0.36, 0.13, eve));
+    sky(g, 0, 0, W, gy, C, { top: lerp(0.24, 0.05, eve), low: lerp(0.4, 0.12, eve) }); if (eve < 1) fade(g, 1 - eve, () => sun(g, W * 0.9, lerp(H * 0.12, H * 0.5, eve), 13 * z, C));
+    g.fillStyle = ground; g.fillRect(0, gy, W, H - gy); for (let i = 0; i < 15; i++) { const x = h1(i, 0.618) * W, y = gy + 6 * z + h1(i, 0.37) * (H - gy - 12 * z); line(g, [[x, y], [x + 11 * z, y + 2 * z], [x + 18 * z, y - 1.5 * z]], alpha(C.bg, 0.4), 1.3); }
+    // the airfield on the left, the tree and the house on the right
+    const rx = W * 0.2, px = W * 0.76, L = Math.min(W * 0.25, H * 0.28), ay = H * 0.41, ex = px - L * 0.14, ey = ay - L * 0.03; run(g, W * 0.06, gy, W * 0.28, C, 6 * z); tower(g, W * 0.42, gy, 32 * z, C); tree(g, ex, gy, 24 * z, C); house(g, ex + 26 * z, gy, 17 * z, C);
+    // the dust: a veil, thicker near the ground, and grains that the turning air keeps up
+    const V = g.createLinearGradient(0, top, 0, gy); V.addColorStop(0, alpha(D, 0.1)); V.addColorStop(0.14, alpha(D, 0.34)); V.addColorStop(1, alpha(D, 0.52 + 0.16 * set)); g.fillStyle = V; g.fillRect(0, top, W, gy - top);
+    for (let i = 0; i < N; i++) { const u = h1(i, 0.7548), v = h1(i, 0.5698), s = (u + p * (1.6 + v) * 1.3 * 1) % 1, x = (blow > 0 || eve > 0 ? (u + Math.min(p, 0.78) * (1.6 + v) * 1.4) % 1 : u) * (W + 20) - 10, wob = (1 - eve) * Math.sin(p * 90 + i) * 5 * z, y = gy - 2 - v * (gy - top) * 0.97 + wob; if (up > 0.02) disc(g, x, Math.min(y, gy - 1), (0.8 + h1(i, 0.31) * 1.1) * z, alpha(mix(D, C.ink, 0.25), 0.75 * up)); }
+    if (blow > 0.02) fade(g, blow, () => { for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const x = ((i / 4 + j * 0.31 + p * 6) % 1) * (W + 60 * z) - 40 * z, y = gy - H * (0.05 + j * 0.095); arrow(g, x, y, x + 24 * z, y, alpha(C.sys, p < 0.2 ? 0.95 : 0.4), 2.2 * z, 7 * z); } });
+    if (p < 0.19) { T("ريح قوية", W * 0.3, H * 0.45, { at: "c", c: C.sys, w: 700 }); T("أرض جافة ساخنة", W * 0.6, gy + 24 * z, { at: "c", c: C.accent, w: 700, bg: null }); }
+    // the observer: a short level way to the tower
+    if (p > 0.19 && p < 0.37) fade(g, seg(p, 0.19, 0.22) * (1 - seg(p, 0.35, 0.37)), () => { const X = W * 0.68, y = gy - 21 * z, u = seg(p, 0.23, 0.29); person(g, X, gy, 25 * z, C, { face: -1 }); g.setLineDash([]); line(g, [[X - 5 * z, y], [lerp(X, W * 0.42 + 5 * z, u), y]], C.hyd, 2.8 * z); if (u > 0.9) disc(g, W * 0.42, y, 9 * z, null, C.hyd, 2.6 * z); T("رؤية أفقية", (X + W * 0.42) / 2, y, { at: "t", d: 7 * z, c: C.hyd, w: 700 }); T("طبقة الغبار", W * 0.25, top, { at: "t", d: 6 * z, c: D, w: 700 }); line(g, [[0, top], [W, top]], alpha(D, 0.8), 1.5, { dash: [6, 5] }); });
+    // the pilot above the layer: two looks through the same dust
+    const fly = p > 0.37 && p < 0.79; if (fly) fade(g, seg(p, 0.37, 0.4) * (1 - seg(p, 0.76, 0.79)), () => {
+      const down = p < 0.555, u = down ? seg(p, 0.42, 0.48) : seg(p, 0.57, 0.65), tx = down ? ex : rx, q = [tx, gy - (down ? 14 * z : 1)], len = Math.hypot(q[0] - ex, q[1] - ey), top0 = (top - ey) / (q[1] - ey), k = 3.0 / (gy - top), n = 46; side(g, px, ay, L, 0, C, { prop: true });
+      for (let i = 0; i < n * u; i++) { const a = i / n, b = (i + 1) / n, d = Math.max(0, a - top0) * len, f = Math.exp(-k * d * (down ? 0.28 : 0.62)); line(g, [[lerp(ex, q[0], a), lerp(ey, q[1], a)], [lerp(ex, q[0], b), lerp(ey, q[1], b)]], alpha(down ? C.hyd : C.power, 0.06 + 0.94 * f), 3.4 * z); }
+      disc(g, ex, ey, 3.6 * z, C.ink); const R = Math.min(W * 0.15, H * 0.15), cx = W * 0.2, cy = H * 0.22, see = seg(u, 0.85, 1);
+      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip(); g.fillStyle = mix(C.bg, C.accent, 0.3); g.fillRect(cx - R, cy - R, 2 * R, 2 * R); if (down) { disc(g, cx - R * 0.15, cy, R * 0.34, mix(C.bg, C.hyd, 0.75)); disc(g, cx - R * 0.27, cy - R * 0.1, R * 0.14, mix(C.bg, C.hyd, 0.95)); box(g, cx + R * 0.34, cy - R * 0.2, R * 0.38, R * 0.42, 1, mix(C.panel, C.struct, 0.9), C.ink, 1.2); line(g, [[cx + R * 0.53, cy - R * 0.2], [cx + R * 0.53, cy + R * 0.22]], C.ink, 1.2); } else runEye(g, cx, cy - R * 0.62, cy + R * 0.75, R * 0.5, C); g.fillStyle = alpha(D, lerp(1, down ? 0.25 : 0.95, see)); g.fillRect(cx - R, cy - R, 2 * R, 2 * R); g.restore(); disc(g, cx, cy, R, null, down ? C.hyd : C.power, 3 * z);
+      T(down ? "إلى الأسفل" : "نحو المدرج", cx, cy + R, { at: "b", d: 5 * z, c: down ? C.hyd : C.power, w: 700 }); if (u > 0.9) T(down ? "طريق قصير" : "طريق طويل", down ? ex : (ex + rx) / 2 + 12 * z, down ? (top + gy) / 2 : (top + gy) / 2 - 14 * z, { at: down ? "l" : "c", d: 10 * z }); });
+    if (p > 0.8) { T("بعد الغروب", W / 2, H * 0.1, { at: "c", c: C.accent, w: 700 }); T("الغبار ينزل", W * 0.5, top, { at: "t", d: 34 * z, c: D, w: 700 }); for (const x of [0.2, 0.5, 0.8]) arrow(g, W * x, top - 26 * z, W * x, top - 4 * z, D, 3 * z, 9 * z); line(g, [[0, top], [W, top]], alpha(D, 0.8), 1.5, { dash: [6, 5] }); }
+  },
+};

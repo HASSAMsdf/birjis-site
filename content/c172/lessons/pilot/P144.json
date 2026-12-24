@@ -1,0 +1,372 @@
+{
+ "id": "P144",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 144,
+ "title_ar": "الغبار والرهج والرمل",
+ "title_en": "Dust, haze and sand",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يفرّق بين الرهج والدخان والغبار والرمل، ويعرف متى يظهر كل واحد.",
+  "أن يشرح كيف يرتفع الغبار نهاراً ولماذا يبقى بعد هدوء الريح.",
+  "أن يشرح لماذا قد لا يرى المدرج مع أن الرؤية المبلغة مقبولة.",
+  "أن يقرأ رموز الغبار والرهج في تقرير METAR.",
+  "أن يفحص في 172S ما يتأثر بالغبار قبل الرحلة وبعدها."
+ ],
+ "objectives_en": [
+  "Tell haze, smoke, dust and sand apart, and know when each one appears.",
+  "Explain how dust is lifted by day and why it stays after the wind has dropped.",
+  "Explain why he may not see the runway although the reported visibility is acceptable.",
+  "Read the codes for dust and haze in a METAR.",
+  "Check on the 172S what dust affects, before and after the flight."
+ ],
+ "summary_ar": "التقرير يقول إن الرؤية مقبولة، وأنت فوق المطار ولا ترى المدرج. الغبار لا يحجب بالتساوي في كل اتجاه. هنا تتعلم كيف يرتفع الغبار، ومتى يهبط، وكيف تقرؤه في التقرير، وماذا يفعل بطائرتك.",
+ "summary_en": "The report says the visibility is acceptable, and you are over the airport and cannot see the runway. Dust does not hide things equally in every direction. Here you learn how dust rises, when it settles, how to read it in a report, and what it does to your airplane.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في البلاد الحارة الجافة لا يأتي سوء الرؤية من الضباب وحده. الغبار قد يخفض الرؤية إلى الصفر في ثوانٍ، وقد يبقى معلقاً أياماً بعد أن تهدأ الريح. وهو يدخل إلى المحرك وإلى فتحات الأجهزة أيضاً.\n\nالدرس P047 ذكر هذه الأسباب بسطر واحد. هنا نفصلها، ونتعلم متى نقول: اليوم لا نطير.",
+   "text_en": "In hot, dry countries poor visibility does not come only from fog. Dust can bring the visibility down to zero in seconds, and it can hang in the air for days after the wind has dropped. It also gets into the engine and into the openings of the instruments.\n\nLesson P047 mentioned these causes in one line. Here we take them one by one, and learn when to say: today we do not fly."
+  },
+  {
+   "type": "text",
+   "heading": "أربعة أشياء تعكر الهواء",
+   "heading_en": "Four things that make the air murky",
+   "text": "الرهج (Haze)، ويسمى في دروسنا الأخرى الضباب الدخاني: جسيمات صغيرة جداً لا تراها العين واحدة واحدة. يبدو مزرقاً أمام خلفية داكنة، ومصفراً أمام خلفية مضيئة. يظهر في الهواء المستقر، وله سقف واضح: فوقه الرؤية صافية، وعنده وتحته الرؤية المائلة نحو الأرض ضعيفة.\n\nالدخان (Smoke): جسيمات من احتراق. وهو سام أيضاً، وفيه أول أكسيد الكربون.\n\nالغبار (Dust): تراب ناعم من أرض مكشوفة. يرتفع عالياً ويسافر بعيداً.\n\nالرمل (Sand): حبات أكبر وأثقل. تبقى قرب الأرض، ومعظمها ضمن أدنى {{fact:awh.sand_height}}. لذلك العاصفة الرملية (Sandstorm) محلية ومنخفضة، والعاصفة الغبارية (Dust storm) واسعة وعالية.",
+   "text_en": "Haze: particles so small that the eye cannot see them one by one. It looks bluish against a dark background and yellowish against a bright one. It appears in stable air and it has a clear top: above it the visibility is good, and at it and below it the slanted view toward the ground is poor.\n\nSmoke: particles from burning. It is also poisonous, and it contains carbon monoxide.\n\nDust: fine soil from open ground. It rises high and travels far.\n\nSand: larger and heavier grains. They stay near the ground, most of them within the lowest {{fact:awh.sand_height}}. That is why a sandstorm is local and low, and a dust storm is wide and high."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يرتفع الغبار، ومتى ينزل؟",
+   "heading_en": "How does dust rise, and when does it settle?",
+   "text": "يحتاج الغبار إلى ثلاثة أشياء: أرض جافة ناعمة التربة، وريح سطح لا تقل عن نحو {{fact:awh.dust_wind}}، وهواء غير مستقر سخنته الأرض فيرفعه. لذلك تكون ذروته في نهار حار وريحه قوية. ارتفاع الطبقة في المتوسط {{fact:awh.dust_height}}، وقد يزيد كثيراً.\n\nبعد الغروب تبرد الأرض، ويستقر الهواء، ويتكون انقلاب حراري. عندها يبدأ الغبار بالنزول بمعدل يقارب {{fact:awh.dust_settle}}. احسبها: طبقة عالية تحتاج ساعات طويلة، وقد تحتاج أياماً. والمطر أسرع منظف.\n\nوهناك نوع يأتي بلا إنذار طويل: الهبوب (Haboob). هواء بارد يهبط من عاصفة رعدية ويندفع فوق الأرض، فيرفع أمامه جداراً من الغبار. الجدار يعني عاصفة رعدية خلفه، ومعها قص رياح.",
+   "text_en": "Dust needs three things: dry ground with fine soil, a surface wind of at least about {{fact:awh.dust_wind}}, and unstable air, heated by the ground, that carries it up. So it is at its worst on a hot day with a strong wind. The layer is {{fact:awh.dust_height}} high on average, and it can be much higher.\n\nAfter sunset the ground cools, the air becomes stable, and an inversion forms. Then the dust begins to settle at about {{fact:awh.dust_settle}}. Work it out: a high layer needs many hours, and it may need days. Rain is the fastest cleaner.\n\nOne kind comes without a long warning: the haboob. Cold air comes down from a thunderstorm and rushes over the ground, and it lifts a wall of dust ahead of it. The wall means a thunderstorm behind it, and wind shear with it."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا ترى المدرج؟",
+   "heading_en": "Why can you not see the runway?",
+   "text": "الرؤية في التقرير أفقية، مقيسة على الأرض. وأنت تنظر من الأعلى نحو المدرج بخط مائل. هذه هي الرؤية المائلة (Slant range visibility)، وهي في الغبار أضعف من المبلغة عادة.\n\nانظر إلى الأسفل مباشرة: يعبر نظرك الطبقة من أقصر طريق، فترى البيوت والأشجار. وانظر إلى المدرج أمامك: يعبر نظرك الغبار نفسه بطريق مائل أطول بكثير، فلا ترى شيئاً. من هنا يأتي الفخ: ترى الأرض تحتك فتظن أن الاقتراب ممكن.\n\nوقد لا تجد المطار من الجو مع أن الرؤية المبلغة {{fact:awh.dust_vis_ex}} أو أكثر. واتجاه الشمس يهم أيضاً: وجهك إليها يجعل الأمر أسوأ.",
+   "text_en": "The visibility in the report is horizontal, measured on the ground. You look from above toward the runway along a slanted line. This is the slant range visibility, and in dust it is usually worse than the reported one.\n\nLook straight down: your view crosses the layer by the shortest way, and you see houses and trees. Look at the runway ahead: your view crosses the same dust by a much longer slanted way, and you see nothing. This is where the trap comes from: you see the ground below you, and you think that the approach is possible.\n\nYou may not find the airport from the air although the reported visibility is {{fact:awh.dust_vis_ex}} or more. The direction of the sun matters too: facing it makes things worse."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "dust_slant",
+   "caption": "الغبار نفسه من الأرض ومن الجو. المسافات مرسومة أقصر من حقيقتها.",
+   "caption_en": "The same dust from the ground and from the air. Distances are drawn shorter than they are.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "ريح قوية فوق أرض جافة ساخنة، والهواء مضطرب: الغبار يرتفع ويملأ طبقة كاملة.",
+     "text_en": "A strong wind over hot dry ground, and the air is turbulent: the dust rises and fills a whole layer."
+    },
+    {
+     "at": 0.2,
+     "show": 0.33,
+     "text": "الراصد على الأرض ينظر أفقياً فيرى البرج. هذه هي الرؤية التي في التقرير.",
+     "text_en": "The observer on the ground looks level and sees the tower. This is the visibility in the report."
+    },
+    {
+     "at": 0.38,
+     "show": 0.53,
+     "text": "الطيار ينظر إلى الأسفل مباشرة: طريق قصير داخل الغبار، فيرى الشجرة والبيت.",
+     "text_en": "The pilot looks straight down: a short way through the dust, so he sees the tree and the house."
+    },
+    {
+     "at": 0.56,
+     "show": 0.74,
+     "text": "وينظر نحو المدرج: الغبار نفسه، لكن الطريق المائل أطول، فتضيع الصورة قبل أن تصل.",
+     "text_en": "He looks toward the runway: the same dust, but the slanted way is longer, so the picture is lost before it arrives."
+    },
+    {
+     "at": 0.77,
+     "show": 1,
+     "text": "بعد الغروب تهدأ الريح ويستقر الهواء، فينزل الغبار ببطء ويتجمع قرب الأرض.",
+     "text_en": "After sunset the wind drops and the air becomes stable, so the dust settles slowly and gathers near the ground."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تقرؤه في METAR؟",
+   "heading_en": "How do you read it in a METAR?",
+   "text": "راجع الدرس P050 لقراءة التقرير كله. أما رموز هذا الدرس فهي: HZ رهج، وFU دخان، وDU غبار منتشر، وSA رمل. وإذا سبقها BL فالريح ترفعها الآن: BLDU غبار تثيره الريح. وDS عاصفة غبارية، وSS عاصفة رملية، وPO زوابع غبارية.\n\nوانظر إلى الريح مع الرمز. DU مع ريح تشتد قد يعني أن الأسوأ قادم. وDU مع ريح ضعيفة يعني غباراً معلقاً ينزل ببطء.",
+   "text_en": "See lesson P050 for reading the whole report. The codes for this lesson are: HZ haze, FU smoke, DU widespread dust, and SA sand. If BL comes before them, the wind is lifting them now: BLDU is blowing dust. DS is a dust storm, SS is a sandstorm, and PO means dust whirls.\n\nLook at the wind together with the code. DU with a strengthening wind may mean that the worst is still to come. DU with a light wind means dust that hangs and settles slowly."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تكمل تحت طبقة الغبار",
+   "title_en": "Do not press on under the dust layer",
+   "text": "إذا بدأت الرؤية تنقص أمامك فاستدر مبكراً نحو الهواء الصافي أو مطار بديل، ما دمت ترى خلفك. ولا تقترب من جدار غبار: خلفه هواء بارد عنيف. الرؤية قد تصل إلى الصفر في ثوانٍ، ولا وقت للتفكير حينها.",
+   "text_en": "If the visibility ahead begins to drop, turn early toward the clear air or an alternate airport, while you can still see behind you. Do not go near a wall of dust: violent cold air is behind it. The visibility can reach zero in seconds, and then there is no time to think."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل الغبار بطائرة 172S؟",
+   "heading_en": "What does dust do to a 172S?",
+   "text": "هواء المحرك يدخل عبر مرشح هواء السحب (Induction air filter) في مقدمة الغطاء. إن انسد المرشح بالغبار فتح شفط المحرك باب الهواء البديل، فيدخل هواء غير مرشح من داخل الغطاء، وتنقص القدرة عند فتح الخانق كاملاً نحو {{fact:induction.alt_air_power_loss}}. وتفاصيل البلى الذي يصنعه الغبار في الدرس E079.\n\nوفتحة الضغط الساكن وأنبوب بيتو صغيران، والغبار أو الطين الجاف فيهما يعطيان قراءة سرعة وارتفاع خاطئة. والزجاج الأمامي من البلاستيك: إن مسحته بقماش جاف جرّ القماش حبات الغبار فوقه فخدشته، وشحنه بكهرباء ساكنة تجذب غباراً أكثر. اغسله بالماء أولاً.\n\nأما الأرض المفروشة بالحصى فتؤذي أطراف المروحة. دليل 172S ينصح بدورات منخفضة عند الدرج فوقها، وبدفع الخانق ببطء عند بدء الإقلاع كي تتحرك الطائرة قبل أن تعلو الدورات.",
+   "text_en": "The engine's air comes in through the induction air filter at the front of the cowling. If dust blocks the filter, the engine's suction opens the alternate air door, unfiltered air comes in from inside the cowling, and the power at full throttle drops by about {{fact:induction.alt_air_power_loss}}. Lesson E079 explains the wear that dust causes.\n\nThe static port and the pitot tube are small, and dust or dry mud in them gives wrong airspeed and altitude readings. The windshield is plastic: a dry cloth drags the dust grains over it, so they scratch it, and it charges it with static electricity, which attracts more dust. Wash it with water first.\n\nGround covered with loose gravel harms the propeller tips. The 172S handbook advises a low engine speed when you taxi over it, and a slow advance of the throttle at the start of the takeoff, so that the airplane moves before the engine speed gets high."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: ما يدخل منه الغبار",
+   "label_en": "Show on the model: where dust gets in",
+   "parts": [
+    "induction_air_filter",
+    "air_box",
+    "alternate_air_door",
+    "pitot_static",
+    "static_port",
+    "windshield"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "في يوم مغبر",
+   "title_en": "On a dusty day",
+   "items": [
+    "قبل القرار: اقرأ تقريرين متتاليين أو أكثر. هل الرؤية تتحسن أم تسوء، وهل الريح تشتد؟",
+    "ضع لنفسك حداً للرؤية أعلى من حد القانون، لأن المائلة أضعف من الأفقية.",
+    "في الفحص الخارجي: المرشح نظيف، وفتحة الضغط الساكن مفتوحة، وغطاء بيتو مرفوع، والأنبوب سالك.",
+    "قبل الإقلاع والهبوط ابحث عن زوابع غبارية فوق المدرج وحوله، ولا تعبرها. وبعضها لا يُرى لأنه لا يحمل غباراً.",
+    "بعد الرحلة: أعد الأغطية، وأخبر الفني إن طرت في غبار كثيف."
+   ],
+   "items_en": [
+    "Before the decision: read two or more reports in a row. Is the visibility getting better or worse, and is the wind growing?",
+    "Set yourself a visibility limit higher than the legal one, because the slanted view is worse than the level one.",
+    "On the preflight inspection: the filter is clean, the static port is open, the pitot cover is off, and the tube is clear.",
+    "Before takeoff and landing look for dust devils over the runway and around it, and do not fly through them. Some cannot be seen because they carry no dust.",
+    "After the flight: put the covers back on, and tell the technician if you flew in thick dust."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "هدأت الريح عند الغروب، والسماء ما زالت مصفرة. هل تقلع بعد ساعة؟",
+   "q_en": "The wind dropped at sunset, and the sky is still yellowish. Do you take off an hour later?",
+   "a_ar": "على الأغلب لا. الغبار ينزل ببطء، والطبقة العالية تحتاج ساعات. وفي أول الليل يتجمع قرب الأرض. انتظر تقريراً يبين أن الرؤية تحسنت فعلاً.",
+   "a_en": "Most likely not. Dust settles slowly, and a high layer needs hours. Early in the night it gathers near the ground. Wait for a report that shows that the visibility has really improved."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تثق بالرقم المبلغ وتنسى أنه أفقي. وأن تظن أن هدوء الريح يعني صفاء الجو. وأن تقترب من جدار الغبار لتصوره. وأن تمسح الزجاج وهو جاف. وأن تترك فتحات الطائرة بلا أغطية في ساحة مفتوحة.",
+   "text_en": "Trusting the reported number and forgetting that it is horizontal. Thinking that calm wind means clear air. Going near a wall of dust to photograph it. Wiping the windshield while it is dry. Leaving the openings of the airplane without covers on an open ramp."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الريح القوية والأرض الحارة ترفعان الغبار، والهواء الهادئ ينزله ببطء. الرؤية المائلة نحو المدرج أضعف من الرقم المبلغ. اقرأ الرمز مع الريح، وضع حداً أعلى، واستدر مبكراً، وافحص المرشح والفتحات والزجاج. ودليل طائرتك وتعليمات بلدك هما المرجع.",
+   "text_en": "Strong wind and hot ground lift the dust, and calm air lets it settle slowly. The slanted view toward the runway is worse than the reported number. Read the code together with the wind, set a higher limit, turn back early, and check the filter, the openings and the windshield. Your airplane's handbook and the rules of your country are the reference."
+  }
+ ],
+ "key_terms": [
+  "haze",
+  "dust_storm",
+  "sandstorm",
+  "slant_range_visibility",
+  "haboob",
+  "dust_devil",
+  "prevailing_visibility",
+  "metar",
+  "induction_air_filter",
+  "alternate_air_door",
+  "temperature_inversion",
+  "atmospheric_stability"
+ ],
+ "facts_used": [
+  "awh.sand_height",
+  "awh.dust_wind",
+  "awh.dust_height",
+  "awh.dust_settle",
+  "awh.dust_vis_ex",
+  "induction.alt_air_power_loss"
+ ],
+ "parts": [
+  "induction_air_filter",
+  "air_box",
+  "alternate_air_door",
+  "pitot_static",
+  "static_port",
+  "windshield"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "الرؤية المبلغة مقبولة، وترى البيوت تحتك مباشرة، لكنك لا ترى المدرج أمامك. لماذا؟",
+   "q_en": "The reported visibility is acceptable, and you see the houses right below you, but you do not see the runway ahead. Why?",
+   "choices_ar": [
+    "نظرك المائل يعبر الغبار بطريق أطول بكثير",
+    "المطار نقل مكانه",
+    "الغبار موجود فوق المدرج فقط دائماً",
+    "التقرير يقيس الرؤية من الجو"
+   ],
+   "choices_en": [
+    "Your slanted view crosses the dust by a much longer way",
+    "The airport has moved",
+    "Dust is always only over the runway",
+    "The report measures the visibility from the air"
+   ],
+   "answer": 0,
+   "explain_ar": "الطريق المائل داخل الطبقة أطول بكثير من الطريق العمودي، فترى ما تحتك ولا ترى ما أمامك. ورقم التقرير يقاس أفقياً عند الأرض، فلا يخبرك بذلك.",
+   "explain_en": "The slanted way through the layer is much longer than the vertical one, so you see what is below you and not what is ahead. The number in the report is measured level at the ground, so it does not tell you this."
+  },
+  {
+   "q_ar": "أي ظروف ترفع الغبار أكثر؟",
+   "q_en": "Which conditions lift the most dust?",
+   "choices_ar": [
+    "ليل بارد وريح ساكنة",
+    "مطر مستمر",
+    "ظهيرة حارة وأرض جافة وريح قوية",
+    "ضباب في الصباح"
+   ],
+   "choices_en": [
+    "A cold night with calm wind",
+    "Steady rain",
+    "A hot midday, dry ground and a strong wind",
+    "Morning fog"
+   ],
+   "answer": 2,
+   "explain_ar": "الريح تحمله، والهواء غير المستقر فوق الأرض الساخنة يرفعه.",
+   "explain_en": "The wind picks it up, and the unstable air over the hot ground carries it upward."
+  },
+  {
+   "q_ar": "ما الفرق الأهم بين العاصفة الرملية والعاصفة الغبارية؟",
+   "q_en": "What is the main difference between a sandstorm and a dust storm?",
+   "choices_ar": [
+    "الرملية تحدث ليلاً فقط",
+    "الرمل أثقل فيبقى قرب الأرض، والغبار يرتفع عالياً",
+    "الغبارية لا تؤثر في الرؤية",
+    "لا فرق بينهما"
+   ],
+   "choices_en": [
+    "A sandstorm happens only at night",
+    "Sand is heavier and stays near the ground, and dust rises high",
+    "A dust storm does not affect visibility",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explain_ar": "حبات الرمل أكبر، ومعظمها يبقى قريباً جداً من السطح.",
+   "explain_en": "Sand grains are larger, and most of them stay very close to the surface."
+  },
+  {
+   "q_ar": "انسد مرشح هواء السحب في 172S أثناء الطيران. ماذا يحدث؟",
+   "q_en": "The induction air filter of the 172S becomes blocked in flight. What happens?",
+   "choices_ar": [
+    "يتوقف المحرك حتماً",
+    "تزيد القدرة",
+    "لا يتغير شيء",
+    "يفتح باب الهواء البديل ويدخل هواء غير مرشح وتنقص القدرة"
+   ],
+   "choices_en": [
+    "The engine certainly stops",
+    "The power grows",
+    "Nothing changes",
+    "The alternate air door opens, unfiltered air comes in, and the power drops"
+   ],
+   "answer": 3,
+   "explain_ar": "شفط المحرك يفتح الباب ذا النابض، فيبقى المحرك يعمل بقدرة أقل وبلا حماية من الغبار.",
+   "explain_en": "The engine's suction opens the spring-loaded door, so the engine keeps running with less power and without protection from dust."
+  },
+  {
+   "q_ar": "ترى في الأفق جداراً من الغبار يتقدم وفوقه غيمة ضخمة. ما القرار؟",
+   "q_en": "On the horizon you see a wall of dust moving forward with a huge cloud above it. What do you decide?",
+   "choices_ar": [
+    "أمر فوقه بسرعة",
+    "أبتعد عنه وأهبط في مكان آخر أو أبقى على الأرض",
+    "أنتظر داخله حتى يمر",
+    "أطير تحته قرب الأرض"
+   ],
+   "choices_en": [
+    "Pass over it quickly",
+    "Stay away from it, and land somewhere else or stay on the ground",
+    "Wait inside it until it passes",
+    "Fly under it near the ground"
+   ],
+   "answer": 1,
+   "explain_ar": "هذا هواء هابط من عاصفة رعدية، ومعه قص رياح ورؤية قد تصل إلى الصفر.",
+   "explain_en": "This is air coming down from a thunderstorm, with wind shear and a visibility that can reach zero."
+  },
+  {
+   "q_ar": "في تقرير METAR ظهر BLDU. ماذا يعني؟",
+   "q_en": "BLDU appears in a METAR. What does it mean?",
+   "choices_ar": [
+    "غبار تثيره الريح الآن",
+    "ضباب خفيف",
+    "مطر متجمد",
+    "سماء صافية"
+   ],
+   "choices_en": [
+    "Dust that the wind is lifting now",
+    "Light fog",
+    "Freezing rain",
+    "A clear sky"
+   ],
+   "answer": 0,
+   "explain_ar": "BL تعني أن الريح ترفعه، وDU تعني غباراً.",
+   "explain_en": "BL means that the wind is lifting it, and DU means dust."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 18, Haze and Smoke, p. 18-9"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 18, Dust Storm, Sandstorm and Haboob, pp. 18-10 to 18-11"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 16, Dust Devils, pp. 16-13 to 16-14"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, Present Weather codes and Obscuration, pp. 24-13 to 24-15 (Figure 24-3)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Low-Level Wind Shear, p. 12-11; Air Masses, p. 12-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Preflight Inspection and Taxiing, pp. 4-10, 4-24, 4-27 and 4-30; Section 7, Air Induction System, p. 7-35; Section 8, Windshield and Windows, p. 8-24 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ريح السطح التي ترفع الغبار لا تقل عن نحو {{fact:awh.dust_wind}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "ارتفاع طبقة العاصفة الغبارية في المتوسط {{fact:awh.dust_height}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الغبار ينزل في الهواء الهادئ بمعدل يقارب {{fact:awh.dust_settle}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "معظم الرمل ضمن أدنى {{fact:awh.sand_height}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "قد لا يُرى المطار من الجو مع رؤية سطح {{fact:awh.dust_vis_ex}} أو أكثر.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
