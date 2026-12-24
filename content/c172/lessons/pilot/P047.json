@@ -46,6 +46,44 @@
    "text_en": "Stable air resists vertical movement: if you push it upward, it returns. Its clouds are stratus, spread out horizontally; its air is smooth; and its visibility is often poor, because dust and smoke stay close to the ground.\n\nUnstable air, once lifted, keeps rising on its own. Its clouds are heaped cumulus; it brings turbulence and showers, but good visibility outside the showers. So the shape of the clouds alone tells you a great deal about the flight."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "air_stability",
+   "caption": "الدفعة نفسها، وهواءان مختلفان",
+   "caption_en": "The same push, two different kinds of air",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "كتلتان صغيرتان من الهواء تُدفعان إلى أعلى بالمقدار نفسه، وكل كتلة تبرد وهي تصعد.",
+     "text_en": "Two small parcels of air are pushed up by the same amount, and each one cools as it rises."
+    },
+    {
+     "at": 0.17,
+     "show": 0.27,
+     "text": "تتوقف الدفعة. في الهواء المستقر تجد الكتلة نفسها أبرد مما حولها فتعود إلى مستواها، وفي غير المستقر تبقى أدفأ فتواصل الصعود وحدها.",
+     "text_en": "The push stops. In stable air the parcel finds itself colder than its surroundings and goes back to its level; in unstable air it stays warmer and keeps rising on its own."
+    },
+    {
+     "at": 0.31,
+     "show": 0.555,
+     "text": "الصاعدة تبرد حتى نقطة الندى فتبدأ غيمة ركامية تعلو. أما غيوم الهواء المستقر فطبقة منبسطة.",
+     "text_en": "The rising parcel cools to the dew point, and a cumulus cloud begins and builds upward. The clouds of stable air are a flat layer."
+    },
+    {
+     "at": 0.62,
+     "show": 0.795,
+     "text": "تعبر الطائرة الهواء غير المستقر: اضطراب وزخات، لكن الرؤية جيدة خارجها.",
+     "text_en": "The airplane crosses the unstable air: turbulence and showers, but good visibility outside them."
+    },
+    {
+     "at": 0.82,
+     "text": "ثم الهواء المستقر: طيران هادئ، لكن الغبار والدخان محبوسان قرب الأرض فتسوء الرؤية.",
+     "text_en": "Then the stable air: a smooth flight, but dust and smoke stay trapped near the ground, so the visibility is poor."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "تصنيف الغيوم",
    "heading_en": "Cloud classification",

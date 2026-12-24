@@ -46,6 +46,44 @@
    "text_en": "Turbulence in and around a thunderstorm can be severe enough to cause loss of control or to exceed the structural load limits. Hail can fall outside the cloud, under its spreading anvil, in air that looks clear. Lightning can blind the pilot at night and damage the instruments. And inside the cloud, ice can accumulate rapidly.\n\nThe greatest danger is near the ground: the microburst, a column of descending air that spreads out in every direction at the ground. On the approach, your airspeed first increases with a headwind, then the wind turns into a tailwind along with a downdraft, and you lose airspeed and altitude together. The gust front ahead of the storm causes wind shear and a sudden change in the wind on the runway before the rain arrives.\n\nThe altimeter reading also changes with the rapid pressure changes around the storm."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "microburst_path",
+   "caption": "اقتراب يمر تحت التيار الهابط الانفجاري",
+   "caption_en": "An approach that passes under a microburst",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "عمود هواء ينزل تحت العاصفة، وعند الأرض ينتشر في كل اتجاه. وهو بين طائرتك والمدرج.",
+     "text_en": "A column of air comes down under the storm and spreads out in every direction at the ground. It lies between your airplane and the runway."
+    },
+    {
+     "at": 0.15,
+     "show": 0.355,
+     "text": "تقابلك أولاً ريح أمامية: تقفز السرعة الجوية فوق المطلوبة، وترتفع الطائرة فوق المسار. لا تفرح بها، فهي العلامة الأولى.",
+     "text_en": "You meet a headwind first: the airspeed jumps above the target and the airplane rises above the path. Do not welcome it; it is the first sign."
+    },
+    {
+     "at": 0.375,
+     "show": 0.6,
+     "text": "ثم التيار الهابط، وبعده ريح خلفية: تخسر السرعة والارتفاع معاً، وأنت قريب من الأرض.",
+     "text_en": "Then comes the downdraft, and after it a tailwind: you lose airspeed and altitude together, close to the ground."
+    },
+    {
+     "at": 0.64,
+     "show": 0.825,
+     "text": "نعود إلى العلامة الأولى: القدرة الكاملة فوراً، وتلغي الاقتراب وتصعد وأنت تدور بعيداً عن العاصفة.",
+     "text_en": "Back to the first sign: full power at once, you go around and climb while turning away from the storm."
+    },
+    {
+     "at": 0.86,
+     "text": "ولا ترجع إلى الاقتراب حتى تزول العاصفة: عندها تثبت السرعة، وتبقى الطائرة على المسار.",
+     "text_en": "And you do not come back to the approach until the storm has passed: then the airspeed is steady and the airplane stays on the path."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "أنواع الاضطراب",
    "heading_en": "Types of turbulence",

@@ -46,6 +46,44 @@
    "text_en": "Ice adds weight, greatly increases drag, reduces lift because it distorts the airfoil, and reduces propeller thrust if it builds up on the blades. The result is that the airplane stalls at a smaller angle of attack and a higher airspeed than you are used to, and the stall warning may not give you its usual alert. The horizontal stabilizer can also ice up, weakening pitch control.\n\nFrost on the wing before takeoff is not a minor matter: its roughness disrupts the airflow over the upper surface, so the takeoff distance increases and the airplane may not be able to take off safely. Remove all frost, snow and ice before takeoff.\n\nIce can block the pitot tube, so the airspeed reading becomes wrong, and block the static port, so the altitude and vertical speed readings freeze and the airspeed is in error. That is why there is pitot heat and an alternate static source."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ice_shapes",
+   "caption": "كيف يلتصق الجليد بالحافة الأمامية، وماذا يفعل بالانهيار؟",
+   "caption_en": "How does ice stick to the leading edge, and what does it do to the stall?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "داخل الغيمة ماء ما زال سائلاً تحت درجة التجمد: قطرات صغيرة أو كبيرة تتجه إلى الحافة الأمامية للجناح.",
+     "text_en": "Inside the cloud there is water still liquid below freezing: small droplets, or large drops, heading for the leading edge of the wing."
+    },
+    {
+     "at": 0.16,
+     "show": 0.36,
+     "text": "القطرات الصغيرة تتجمد لحظة اصطدامها، فيتكوّن عند الحافة الأمامية جليد خشن أبيض حليبي.",
+     "text_en": "The small droplets freeze the instant they strike, so rough, milky-white rime ice forms at the leading edge."
+    },
+    {
+     "at": 0.38,
+     "show": 0.58,
+     "text": "القطرات الكبيرة تسيل إلى الخلف قبل أن تتجمد، فيتكوّن جليد شفاف أملس وثقيل يمتد خلف الحافة الأمامية.",
+     "text_en": "The large drops run back before they freeze, so smooth, heavy clear ice forms and reaches behind the leading edge."
+    },
+    {
+     "at": 0.61,
+     "show": 0.81,
+     "text": "ارفع جناحين معاً، نظيفاً وعليه جليد: عند الزاوية نفسها ينهار الذي شوّهه الجليد، وقد لا يسبقه المنبه.",
+     "text_en": "Raise two wings together, one clean and one iced: at the same angle the one distorted by ice stalls, and the warning may not come first."
+    },
+    {
+     "at": 0.83,
+     "text": "أما النظيف فينبهك أولاً، ثم ينهار عند زاوية أكبر. لذلك لا تنتظر مع الجليد: اخرج منه فوراً.",
+     "text_en": "The clean one warns you first, then stalls at a larger angle. So do not wait with ice: get out of it immediately."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "warn",
    "title": "172S ليست مصممة للجليد",
