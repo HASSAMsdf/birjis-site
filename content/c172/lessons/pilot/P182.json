@@ -1,0 +1,326 @@
+{
+ "id": "P182",
+ "track": "pilot",
+ "section": 1,
+ "module": "P19",
+ "order": 182,
+ "title_ar": "الأذن الوسطى والجيوب",
+ "title_en": "Middle ear and sinus",
+ "acs": [
+  "I.H"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمي الفراغات المملوءة بالهواء في الرأس، والطريق الذي يتعادل به ضغط كل منها.",
+  "أن يشرح لماذا يأتي الألم في النزول أكثر من الصعود.",
+  "أن يميز بين انسداد الأذن وانسداد الجيوب من مكان الألم.",
+  "أن يعادل ضغط أذنيه مبكراً وبلطف، وأن يعدل نزوله إذا تألم أحد.",
+  "أن يقرر عدم الطيران وهو مزكوم، ولا يعتمد على البخاخ."
+ ],
+ "objectives_en": [
+  "Name the air-filled spaces in the head, and the way each of them equalizes its pressure.",
+  "Explain why pain comes in the descent more than in the climb.",
+  "Tell an ear block from a sinus block by the place of the pain.",
+  "Equalize the ears early and gently, and adjust the descent if someone is in pain.",
+  "Decide not to fly with a cold, and not to rely on a spray."
+ ],
+ "summary_ar": "في رأسك فراغات مملوءة بالهواء، وضغط المقصورة يتغير حولها مع كل صعود ونزول. إذا انسد طريق واحد منها جاء ألم شديد في وقت تحتاج فيه إلى تركيزك كله. هنا تعرف أين الألم، ولماذا، وكيف تمنعه قبل أن تقلع.",
+ "summary_en": "There are air-filled spaces in your head, and the cabin pressure around them changes with every climb and descent. If the way out of one of them is blocked, severe pain comes just when you need all your attention. Here you learn where the pain is, why it comes, and how to prevent it before you take off.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أقلعت وأنت مزكوم قليلاً، وكان الصعود مريحاً. ثم بدأت النزول نحو المطار، فجاء ألم حاد فوق حاجبك أو في أذنك. صار سمعك ضعيفاً، والمدرج أمامك، والمراقبة الجوية تكلمك. هذا أسوأ وقت للألم.\n\nالدرس P100 بيّن حركة طبلة الأذن في الصعود والنزول. هنا نرى الفراغات كلها، ونتعلم كيف تمنع الانسداد، وكيف تخطط نزولك له، ومتى تبقى على الأرض.",
+   "text_en": "You took off with a slight cold, and the climb was comfortable. Then you began the descent to the airport, and a sharp pain came above your eyebrow or in your ear. Your hearing became weak, the runway is ahead of you, and air traffic control is talking to you. This is the worst time for pain.\n\nLesson P100 showed how the eardrum moves in the climb and the descent. Here we see all the spaces, and learn how to prevent a block, how to plan your descent for it, and when to stay on the ground."
+  },
+  {
+   "type": "text",
+   "heading": "فراغات مملوءة بالهواء",
+   "heading_en": "Spaces filled with air",
+   "text": "الأذن الوسطى (Middle ear) تجويف صغير خلف الطبلة. طريقه إلى الهواء أنبوب ضيق ينتهي في الحلق، اسمه قناة استاكيوس (Eustachian tube). هذه القناة مغلقة عادة، وتفتح حين تبلع أو تمضغ أو تتثاءب.\n\nوالجيوب الأنفية (Sinuses) تجاويف في عظام الوجه، تتصل بالأنف بفتحات ضيقة. يهمنا منها اثنان: الجيب الجبهي (Frontal sinus) فوق كل حاجب، والجيب الفكي (Maxillary sinus) في أعلى كل خد، فوق جذور الأسنان العليا.\n\nما دام الطريق مفتوحاً، يدخل الهواء ويخرج، ويبقى ضغط كل فراغ مساوياً لضغط المقصورة. فلا تشعر بشيء.",
+   "text_en": "The middle ear is a small cavity behind the eardrum. Its way to the air is a narrow tube that ends in the throat, called the Eustachian tube. This tube is normally closed, and it opens when you swallow, chew or yawn.\n\nThe sinuses are cavities in the bones of the face, joined to the nose by narrow openings. Two of them matter to us: the frontal sinus above each eyebrow, and the maxillary sinus in the upper part of each cheek, above the roots of the upper teeth.\n\nAs long as the way is open, air goes in and out, and the pressure of each space stays equal to the cabin pressure. So you feel nothing."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا النزول أصعب من الصعود؟",
+   "heading_en": "Why is the descent harder than the climb?",
+   "text": "في الصعود يقل ضغط المقصورة، فيتمدد الهواء المحبوس ويدفع طريقه إلى الخارج بنفسه. تشعر بامتلاء في أذنك، ثم بانفتاح.\n\nوفي النزول يحدث العكس. ضغط المقصورة يزيد، والهواء في الداخل أقل ضغطاً.\n\nفي الأذن يشد هذا الفرق جدران قناة استاكيوس، فتضيق ولا تفتح وحدها. عليك أنت أن تفتحها. وفي الجيوب يبدأ الأمر بالاحتقان: ينتفخ ما حول الفتحة الضيقة بسبب زكام أو حساسية، ثم يكبر فرق الضغط فقد تنسد تماماً. وبعد الانسداد يزيد الفرق مع كل قدم تنزلها، ويزيد معه الألم.\n\nقرب سطح البحر يتغير الضغط الجوي نحو {{fact:isa.press_lapse}}. يبدو رقماً صغيراً، لكن فرقاً بسيطاً على جانبي الطبلة يكفي لتشعر بالضيق.",
+   "text_en": "In the climb the cabin pressure falls, so the trapped air expands and pushes its own way out. You feel fullness in your ear, then it clears.\n\nIn the descent the opposite happens. The cabin pressure rises, and the air inside is at a lower pressure.\n\nIn the ear this difference pulls on the walls of the Eustachian tube, so the tube narrows and does not open by itself. You have to open it. In the sinuses it begins with congestion: a cold or an allergy swells the tissue around the narrow opening, then the pressure difference grows and the opening may be plugged completely. After the block the difference grows with every foot you descend, and the pain grows with it.\n\nNear sea level the pressure changes by about {{fact:isa.press_lapse}}. It looks like a small number, but a slight difference between the two sides of the eardrum is enough for you to feel discomfort."
+  },
+  {
+   "type": "text",
+   "heading": "أين الألم؟",
+   "heading_en": "Where is the pain?",
+   "text": "انسداد الأذن الوسطى والجيوب نوعان، ومكان الألم يفرق بينهما.\n\nانسداد الأذن (Ear block): ألم شديد في الأذن وضعف في السمع. قد يبقى ضعف السمع من ساعات إلى أيام، وقد تتمزق الطبلة أو يتجمع سائل خلفها.\n\nانسداد الجيوب (Sinus block): ألم شديد فوق الحاجب إن كان الجيب الجبهي، أو في الخد إن كان الفكي. وقد تؤلمك أسنانك العليا وهي سليمة. وقد يخرج من الأنف مخاط فيه دم. وهو أيضاً يأتي في النزول غالباً.",
+   "text_en": "There are two kinds of block, in the middle ear and in the sinuses, and the place of the pain tells them apart.\n\nEar block: severe pain in the ear and weak hearing. The weak hearing can last from hours to days, and the eardrum can rupture or fluid can collect behind it.\n\nSinus block: severe pain above the eyebrow if it is the frontal sinus, or in the cheek if it is the maxillary one. Your upper teeth may ache although they are healthy. Bloody mucus may come from the nose. This one, too, comes mostly in the descent."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "sinus_block",
+   "caption": "الجيوب من الأمام: جانب سالك وجانب محتقن في الرحلة نفسها. النقاط هواء.",
+   "caption_en": "The sinuses from the front: one side clear and one side congested on the same flight. The dots are air.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "أربعة فراغات فيها هواء: جيب جبهي فوق كل حاجب، وجيب فكي في كل خد. ولكل منها فتحة إلى الأنف.",
+     "text_en": "Four spaces with air in them: a frontal sinus above each eyebrow and a maxillary sinus in each cheek. Each has an opening to the nose."
+    },
+    {
+     "at": 0.11,
+     "show": 0.27,
+     "text": "في الصعود يقل ضغط المقصورة، فيخرج الهواء المتمدد من الجانبين، حتى من الفتحة المحتقنة.",
+     "text_en": "In the climb the cabin pressure falls, and the expanding air leaves on both sides, even through the swollen opening."
+    },
+    {
+     "at": 0.38,
+     "show": 0.5,
+     "text": "يبدأ النزول ويزيد ضغط المقصورة. الجانب السالك يمتلئ، والفتحة المحتقنة تنسد.",
+     "text_en": "The descent begins and the cabin pressure rises. The clear side fills, and the swollen opening plugs."
+    },
+    {
+     "at": 0.52,
+     "show": 0.62,
+     "text": "كلما نزلت كبر الفرق بين الخطين، وجاء الألم فوق الحاجب وفي الخد، وربما في الأسنان العليا.",
+     "text_en": "The more you descend, the wider the gap between the two lines, and pain comes above the eyebrow and in the cheek, perhaps in the upper teeth."
+    },
+    {
+     "at": 0.64,
+     "show": 0.76,
+     "text": "يوقف الطيار النزول، فيتوقف الفرق عن الزيادة. هذا يعطي الفتحة وقتاً.",
+     "text_en": "The pilot stops the descent, and the gap stops growing. This gives the opening time."
+    },
+    {
+     "at": 0.78,
+     "show": 1,
+     "text": "ثم ينزل ببطء، فقد تنفتح ويلحق ضغط الجيب بضغط المقصورة. وأضمن وقاية ألا تطير مزكوماً.",
+     "text_en": "Then he descends slowly, so it may open, and the sinus pressure catches up with the cabin. The surest prevention is not to fly with a cold."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "عادل الضغط مبكراً",
+   "title_en": "Equalize early",
+   "items": [
+    "ابدأ مع أول النزول، ولا تنتظر الألم. الفرق الصغير يفتح بسهولة، والكبير يغلق الطريق.",
+    "ابلع، أو تثاءب، أو حرك فكك كأنك تمضغ. كرر ذلك طوال النزول.",
+    "إن لم يكف: أغلق فمك وأنفك وانفخ ببطء ولطف. هذه مناورة فالسالفا (Valsalva maneuver). لا تنفخ بقوة أبداً.",
+    "إن لم ينجح أو زاد الألم فأوقف النزول إن سمح الوضع، ثم أكمله بمعدل أبطأ. أخبر المراقبة الجوية أنك تحتاج إلى ذلك.",
+    "إن لم ينفتح الانسداد بعد الهبوط بقليل فراجع طبيباً، ولا تقلع مرة أخرى قبل ذلك."
+   ],
+   "items_en": [
+    "Start with the first part of the descent, and do not wait for pain. A small difference opens easily, and a large one closes the way.",
+    "Swallow, yawn, or move your jaw as if you were chewing. Repeat it all through the descent.",
+    "If that is not enough: close your mouth and nose and blow slowly and gently. This is the Valsalva maneuver. Never blow hard.",
+    "If it does not work or the pain grows, stop the descent if the situation allows, then continue at a slower rate. Tell air traffic control that you need to.",
+    "If the block does not clear shortly after landing, see a doctor, and do not take off again before that."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الزكام سبب كافٍ لتأجيل الرحلة",
+   "title_en": "A cold is reason enough to put the flight off",
+   "text": "أضمن وقاية ألا تطير وأنت مزكوم أو محتقن أو ملتهب الحلق. البخاخ والقطرات لا تحمي حماية كافية عادة. وحبوب الاحتقان لها آثار جانبية تضعف أداء الطيار. اسأل الطبيب الفاحص الجوي قبل أي دواء.",
+   "text_en": "The surest prevention is not to fly when you have a cold, are congested or have a sore throat. Sprays and drops usually do not protect well enough. Decongestant pills have side effects that weaken a pilot's performance. Ask the aviation medical examiner before taking any medicine."
+  },
+  {
+   "type": "text",
+   "heading": "في سيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "مقصورة 172S غير مضغوطة، فأذنك تعيش كل قدم يعرضها شريط الارتفاع. والضغط الذي يدفع على طبلتك هو نفسه، تقريباً، الذي تأخذه الفتحة الساكنة لمقياس الارتفاع.\n\nلهذا خطط النزول مبكراً. نزول طويل وهادئ أرحم بأذنك من نزول متأخر وسريع. راقب مؤشر السرعة العمودية بجانب شريط الارتفاع، واسأل ركابك عن آذانهم قبل أن تبدأ. وأيقظ النائم منهم، ليبلع ويعادل ضغط أذنيه بنفسه.\n\nوتذكر أن الأذن المسدودة تسمع أقل: الراديو، وبوق تحذير الانهيار، وصوت المحرك. ارفع صوت السماعة، وكرر ما فهمته من المراقبة، واعتمد أكثر على عينيك وعلى شريط السرعة.",
+   "text_en": "The cabin of the 172S is not pressurized, so your ear lives through every foot that the altitude tape shows. The pressure that pushes on your eardrum is nearly the same one that the static port takes for the altimeter.\n\nSo plan the descent early. A long, gentle descent is kinder to your ears than a late, fast one. Watch the vertical speed indicator beside the altitude tape, and ask your passengers about their ears before you start. Wake anyone who is asleep, so he can swallow and equalize his own ears.\n\nAnd remember that a blocked ear hears less: the radio, the stall warning horn, and the sound of the engine. Turn up the headset, read back what you understood from the controller, and rely more on your eyes and on the airspeed tape."
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: شريط الارتفاع ومعدل النزول، وصوت الراديو",
+   "label_en": "On the panel: the altitude tape and the rate of descent, and the radio volume",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "com_vol_sq",
+    "audio_panel"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: ما قد يضعف سماعه، والفتحة الساكنة",
+   "label_en": "Show on the model: what you may hear less, and the static port",
+   "parts": [
+    "stall_horn",
+    "headset_jacks",
+    "static_port"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت في النزول، وراكبك يمسك خده ويقول إن أسنانه العليا تؤلمه فجأة. ماذا تظن، وماذا تفعل؟",
+   "q_en": "You are in the descent, and your passenger holds his cheek and says his upper teeth suddenly hurt. What do you suspect, and what do you do?",
+   "a_ar": "الأقرب انسداد في الجيب الفكي، لأنه فوق جذور الأسنان العليا. أوقف النزول إن استطعت، ثم أكمل ببطء، وأخبر المراقبة الجوية. وإن بقي الألم بعد الهبوط بقليل فليراجع طبيباً.",
+   "a_en": "Most likely a block of the maxillary sinus, because it lies above the roots of the upper teeth. Stop the descent if you can, then continue slowly, and tell air traffic control. If the pain stays shortly after landing, he should see a doctor."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول «زكام خفيف» لأن الصعود كان مريحاً، والمشكلة تنتظرك في النزول. وأن تنتظر الألم ثم تبدأ بالبلع. وأن تنفخ بقوة. وأن تعتمد على بخاخ الأنف كأنه تصريح بالطيران. وأن تنزل بسرعة لتهبط قبل أن يشتد الألم، فيشتد أكثر.",
+   "text_en": "Saying \"just a light cold\" because the climb was comfortable, while the problem is waiting in the descent. Waiting for the pain and only then starting to swallow. Blowing hard. Relying on a nasal spray as if it were permission to fly. Descending fast to land before the pain gets worse, which makes it worse."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الأذن الوسطى والجيوب فراغات فيها هواء، ولكل منها طريق ضيق. في الصعود يخرج الهواء وحده، وفي النزول تحتاج إلى مساعدته. عادل الضغط مبكراً وبلطف، وانزل ببطء، وراجع طبيباً إن بقي الانسداد. ولا تطر مزكوماً.",
+   "text_en": "The middle ear and the sinuses are spaces with air in them, and each has a narrow way out. In the climb the air leaves by itself, and in the descent it needs your help. Equalize early and gently, descend slowly, and see a doctor if the block remains. And do not fly with a cold."
+  }
+ ],
+ "key_terms": [
+  "middle_ear_block",
+  "middle_ear",
+  "eustachian_tube",
+  "sinuses",
+  "sinus_block",
+  "valsalva_maneuver",
+  "atmospheric_pressure",
+  "aviation_medical_examiner"
+ ],
+ "facts_used": [
+  "isa.press_lapse"
+ ],
+ "parts": [
+  "stall_horn",
+  "headset_jacks",
+  "static_port"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "com_vol_sq",
+  "audio_panel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يخرج الهواء من الأذن الوسطى وحده في الصعود، ولا يدخلها وحده في النزول؟",
+   "q_en": "Why does air leave the middle ear by itself in the climb, but not enter it by itself in the descent?",
+   "choices_ar": [
+    "لأن الطائرة أسرع في النزول",
+    "لأن الضغط الأقل في الداخل يضيق قناة استاكيوس في النزول",
+    "لأن الهواء أبرد في النزول",
+    "لأن الطبلة تختفي في الصعود"
+   ],
+   "choices_en": [
+    "Because the airplane is faster in the descent",
+    "Because the lower pressure inside narrows the Eustachian tube in the descent",
+    "Because the air is colder in the descent",
+    "Because the eardrum disappears in the climb"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء المتمدد يفتح طريقه إلى الخارج. أما في النزول فالضغط الأقل في الداخل يشد جدران القناة، فتحتاج أن تفتحها بنفسك.",
+   "explain_en": "Expanding air opens its own way out. In the descent the lower pressure inside pulls on the walls of the tube, so you have to open it yourself."
+  },
+  {
+   "q_ar": "ألم حاد فوق الحاجب بدأ مع النزول وأنت مزكوم. ما الأقرب؟",
+   "q_en": "A sharp pain above the eyebrow began with the descent while you have a cold. What is most likely?",
+   "choices_ar": [
+    "انسداد الأذن الوسطى",
+    "نقص الأكسجين",
+    "انسداد الجيب الجبهي",
+    "فرط التنفس"
+   ],
+   "choices_en": [
+    "An ear block",
+    "Hypoxia",
+    "A frontal sinus block",
+    "Hyperventilation"
+   ],
+   "answer": 2,
+   "explain_ar": "الجيب الجبهي فوق الحاجب. والاحتقان يغلق فتحته الضيقة حين يزيد ضغط المقصورة.",
+   "explain_en": "The frontal sinus is above the eyebrow. Congestion closes its narrow opening as the cabin pressure rises."
+  },
+  {
+   "q_ar": "متى تبدأ بالبلع لمعادلة الضغط؟",
+   "q_en": "When do you start swallowing to equalize the pressure?",
+   "choices_ar": [
+    "مع أول النزول",
+    "بعد أن يصير الألم شديداً",
+    "بعد الهبوط",
+    "في الصعود فقط"
+   ],
+   "choices_en": [
+    "With the first part of the descent",
+    "After the pain becomes severe",
+    "After landing",
+    "Only in the climb"
+   ],
+   "answer": 0,
+   "explain_ar": "الفرق الصغير يفتح بسهولة. وإن انتظرت أغلق الفرق الكبير الطريق.",
+   "explain_en": "A small difference opens easily. If you wait, the large difference closes the way."
+  },
+  {
+   "q_ar": "زكامك متوسط، ورششت بخاخ الأنف فتحسن نفَسك. هل تطير؟",
+   "q_en": "You have a moderate cold, and a nasal spray made your breathing better. Do you fly?",
+   "choices_ar": [
+    "نعم، البخاخ يكفي",
+    "نعم، إذا كانت الرحلة عالية",
+    "نعم، إذا أخذت حبة احتقان أيضاً",
+    "لا، البخاخ لا يحمي حماية كافية عادة"
+   ],
+   "choices_en": [
+    "Yes, the spray is enough",
+    "Yes, if the flight is high",
+    "Yes, if you also take a decongestant pill",
+    "No, a spray usually does not protect well enough"
+   ],
+   "answer": 3,
+   "explain_ar": "تحسن النفَس على الأرض لا يضمن أن الفتحات الضيقة ستبقى مفتوحة في النزول. وحبوب الاحتقان لها آثار جانبية تضعف الأداء.",
+   "explain_en": "Breathing better on the ground does not guarantee that the narrow openings will stay open in the descent. And decongestant pills have side effects that weaken performance."
+  },
+  {
+   "q_ar": "راكب يتألم من أذنه في النزول، والبلع لا يساعد. ما أفضل تصرف؟",
+   "q_en": "A passenger's ear hurts in the descent, and swallowing does not help. What is the best action?",
+   "choices_ar": [
+    "تنزل أسرع لتنتهي",
+    "توقف النزول إن أمكن، ثم تكمله ببطء",
+    "تطلب منه أن ينفخ بأقصى قوة",
+    "تفتح التدفئة"
+   ],
+   "choices_en": [
+    "Descend faster to get it over with",
+    "Stop the descent if possible, then continue it slowly",
+    "Ask him to blow as hard as he can",
+    "Turn on the heat"
+   ],
+   "answer": 1,
+   "explain_ar": "حين يتوقف النزول يتوقف الفرق عن الزيادة، وتجد القناة فرصة لتفتح. والنفخ القوي قد يضر.",
+   "explain_en": "When the descent stops, the difference stops growing, and the tube gets a chance to open. Blowing hard can do harm."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Middle Ear and Sinus Problems, p. 17-5 (Figure 17-2)"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-2b Ear Block and 8-1-2c Sinus Block, p. 8-1-5"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عند ألم الأذن أو الجيوب في النزول: أوقف النزول إن سمح الوضع، ثم أكمله بمعدل أبطأ.",
+   "reason": "استنتاج من PHAK 17-5 (النزول البطيء يخفف الألم)، وليس إجراءً منصوصاً في الصفحة. ينتظر رأي مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,27 @@
+// P183: one semicircular canal seen from above the head in a long turn to the right. The wall turns with the head, the fluid lags, then catches up, then runs on when the turn stops; the hairs bend only while the two
+// differ. Beside it the attitude indicator (always right) and the same picture as the pilot feels it.
+import { cl, seg, alpha, mix, split, z1, tags, line, disc, poly, curve, horizon, box, tick, cross, PI2, at as put } from "../draw.js";
+const N = 240, W1 = (p) => seg(p, 0.16, 0.235) - seg(p, 0.61, 0.685), TAU = 0.075;
+export default {
+  id: "ear_canal", kind: "diagram", dur: 24,
+  labels: { "جدار القناة": "Canal wall", "السائل": "Fluid", "الشعيرات": "Hairs", "مؤشر الموقف": "Attitude indicator", "ما تشعر به": "What you feel" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, [A, B] = split(W, H, wide ? 0.58 : 0.64), z = z1(W, H), T = tags(g, W, H, C, env); let w = 0, f = 0, wa = 0, fa = 0; const dt = 1 / N; for (let i = 0; i < p * N; i++) { w = W1(i * dt); f += (w - f) * dt / TAU; wa += w * dt; fa += f * dt; }
+    w = W1(p); const lag = w - f, SPIN = 13, a0 = wa * SPIN, af = fa * SPIN, cx = A[0] + A[2] / 2, cy = A[1] + A[3] / 2, R = Math.min(A[2] * 0.43, A[3] * 0.405), ri = R * 0.6, mid = (R + ri) / 2, bent = cl(Math.abs(lag) / 0.3, 0, 1), fluid = C.ctrl;
+    // the ring: wall outside and inside with its marks, the fluid between
+    disc(g, cx, cy, R + 6 * z, mix(C.panel, C.struct, 0.75), C.ink, 2); disc(g, cx, cy, R, mix(C.bg, fluid, 0.34)); for (let i = 0; i < 26; i++) { const a = af + i * 2.39996, r = ri + (R - ri) * (0.16 + 0.68 * ((i * 0.7549) % 1)), sm = Math.min(0.32, 0.32 * f); line(g, Array.from({ length: 6 }, (_, k) => [cx + Math.cos(a - sm * k / 5) * r, cy + Math.sin(a - sm * k / 5) * r]), alpha(mix(fluid, C.ink, 0.35), 0.9), 3 * z); disc(g, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 2.8 * z, mix(fluid, C.ink, 0.35)); }
+    disc(g, cx, cy, ri, mix(C.panel, C.struct, 0.75), C.ink, 2); disc(g, cx, cy, ri - 6 * z, C.bg); for (let i = 0; i < 12; i++) { const a = a0 + i / 12 * PI2; line(g, [[cx + Math.cos(a) * (R + 1 * z), cy + Math.sin(a) * (R + 1 * z)], [cx + Math.cos(a) * (R + 6 * z), cy + Math.sin(a) * (R + 6 * z)]], C.ink, 2.4 * z); }
+    // the head from above with its headset turns with the wall
+    put(cx, cy, a0, () => { const r = ri * 0.52; poly(g, [[-r * 0.2, -r * 1.02], [0, -r * 1.36], [r * 0.2, -r * 1.02]], mix(C.panel, C.struct, 0.9), C.muted, 1.5); g.beginPath(); g.ellipse(0, 0, r * 0.84, r * 1.06, 0, 0, PI2); g.fillStyle = mix(C.panel, C.struct, 0.6); g.fill(); g.strokeStyle = C.muted; g.lineWidth = 2; g.stroke(); line(g, [[-r * 0.9, 0], [r * 0.9, 0]], C.ink, 4 * z); for (const k of [-1, 1]) box(g, k * r * 0.92 - 5 * z, -r * 0.34, 10 * z, r * 0.68, 4 * z, mix(C.panel, C.hyd, 0.45), C.ink, 1.4); }, g);
+    // the hairs: fixed to the wall, their tips carried by the fluid
+    const base = a0 + Math.PI * 0.12 - (a0 % PI2 > 0 ? 0 : 0), P = (r, a) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r], bend = -lag * 0.92, col = bent > 0.35 ? C.accent : C.ink; const flap = [], flap2 = []; for (let i = 0; i <= 8; i++) { const u = i / 8, r = R - (R - ri) * 0.9 * u, k = bend * u * u; flap.push(P(r, base - 0.11 * (1 - u * 0.55) + k)); flap2.push(P(r, base + 0.11 * (1 - u * 0.55) + k)); } poly(g, [...flap, ...flap2.reverse()], alpha(col, 0.36), col, 2); for (const o of [-0.055, 0, 0.055]) line(g, Array.from({ length: 8 }, (_, i) => { const u = i / 7; return P(R - (R - ri) * 0.8 * u, base + o * (1 - u * 0.4) + bend * u * u * 0.85); }), col, 2.4 * z);
+    // how fast the wall and the fluid go: arrows along the ring
+    const arc = (r, a, L, c, lw) => { if (L < 0.06) return; const q = Array.from({ length: 14 }, (_, i) => P(r, a + L * i / 13)); line(g, q.slice(0, -1), c, lw); const e = q[13], b = a + L + Math.PI / 2, h = 10 * z; poly(g, [e, [e[0] - Math.cos(b - 0.45) * h, e[1] - Math.sin(b - 0.45) * h], [e[0] - Math.cos(b + 0.45) * h, e[1] - Math.sin(b + 0.45) * h]], c); }; arc(R + 14 * z, -2.5, 0.95 * w, C.ink, 3.4 * z); arc(mid, -2.5, 0.95 * f, mix(fluid, C.ink, 0.15), 4.4 * z);
+    // the instrument and the feeling
+    line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 1.5); const tb = 25 * w, fb = 25 * cl(lag / 0.42, -1, 1), off = Math.abs(tb - fb) > 9, n = 24 * z, hw = wide ? B[2] - 60 * z : (B[2] - 42 * z) / 2, hh = wide ? (B[3] - 2 * n - 26 * z) / 2 : B[3] - n - 10 * z, x1 = B[0] + (wide ? 30 : 14) * z, y1 = B[1] + n, x2 = wide ? x1 : B[0] + B[2] / 2 + 7 * z, y2 = wide ? y1 + hh + n + 8 * z : y1;
+    const show = (x, y, b, c) => { horizon(g, x, y, hw, hh, 2, b, C, { r: 8 }); box(g, x, y, hw, hh, 8, null, c, 3); }; show(x1, y1, tb, C.hyd); g.save(); g.globalAlpha = 0.72; show(x2, y2, fb, off ? C.accent : C.muted); g.restore(); (off ? cross : tick)(g, x2 + hw - 13 * z, y2 + hh - 13 * z, 9 * z, C, off ? C.accent : C.hyd); tick(g, x1 + hw - 13 * z, y1 + hh - 13 * z, 9 * z, C);
+    T("مؤشر الموقف", x1 + hw / 2, y1, { at: "t", d: 2 * z, c: C.hyd }); T("ما تشعر به", x2 + hw / 2, y2, { at: "t", d: 2 * z, c: off ? C.accent : C.ink }); if (!wide || W > 640) T.keep([cx - R * 0.72, cy - R * 0.72, R * 1.44, R * 1.44]);
+    const hp = P(R + 6 * z, base), sx = hp[0] >= cx ? 1 : -1; T("الشعيرات", hp[0], hp[1], { at: sx > 0 ? "rbt" : "lbt", d: 12 * z, c: col, lead: true }); T("جدار القناة", A[0] + 4, A[1] + 14 * z, { at: "r", d: 2, c: C.ink }); T("السائل", A[0] + 4, A[1] + A[3] - 14 * z, { at: "r", d: 2, c: mix(fluid, C.ink, 0.35) });
+  },
+};
