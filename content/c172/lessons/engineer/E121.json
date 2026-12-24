@@ -37,7 +37,7 @@
    "type": "text",
    "heading": "رافعتان على مسمار واحد",
    "heading_en": "Two levers on one pin",
-   "text": "الزردية رافعتان متقاطعتان على مرتكز واحد. المقبضان طويلان والفكان قصيران، فتصل قوة يدك إلى الفكين مضاعفة. ولهذا تفصيل نافع: كلما اقترب الشيء من المرتكز زادت القوة عليه. عند القص أدخل السلك إلى عمق الحدين قرب المرتكز، لا عند طرفيهما.\n\nويُذكر مقاس الزردية بطولها الكلي، لا بعرض فكيها.",
+   "text": "الزردية رافعتان متقاطعتان على مرتكز (Fulcrum) واحد. المقبضان طويلان والفكان قصيران، فتصل قوة يدك إلى الفكين مضاعفة. ولهذا تفصيل نافع: كلما اقترب الشيء من المرتكز زادت القوة عليه. عند القص أدخل السلك إلى عمق الحدين قرب المرتكز، لا عند طرفيهما.\n\nويُذكر مقاس الزردية بطولها الكلي، لا بعرض فكيها.",
    "text_en": "A pair of pliers is two levers crossed on one fulcrum. The handles are long and the jaws are short, so the force of your hand reaches the jaws multiplied. This has a useful detail: the closer a thing is to the fulcrum, the greater the force on it. When you cut, put the wire deep between the edges, near the fulcrum, not at their tips.\n\nThe size of pliers is given by their overall length, not by the width of the jaws."
   },
   {
@@ -76,16 +76,19 @@
     },
     {
      "at": 0.2,
+     "show": 0.375,
      "text": "اسحب المقبض: الزردية تدور كلها حول محورها، والطرفان يلتفان جدلاً منتظماً والسلك مشدود.",
      "text_en": "Pull the knob: the whole tool spins about its axis, and the two ends wind into an even twist while the wire is tight."
     },
     {
      "at": 0.46,
+     "show": 0.63,
      "text": "الجدل وصل إلى الرأس الثاني: طرف في الثقب وطرف حول الرأس، ثم ذيل قصير بعدهما.",
      "text_en": "The twist has reached the second head: one end in the hole and one around the head, then a short pigtail after them."
     },
     {
      "at": 0.66,
+     "show": 0.7,
      "text": "القاطعة المائلة تقص الزائد قرب مرتكزها، والقصاصة ممسوكة. ثم يُثنى الذيل نحو القطعة.",
      "text_en": "The diagonal cutters cut the extra near their fulcrum, and the clipping is held. Then the pigtail is bent toward the part."
     },
@@ -105,7 +108,7 @@
     "مرّر السلك في ثقب الرأس الأول، ولف الطرف الآخر حول الرأس، بحيث يسحب في جهة الشد.",
     "امسك طرفي السلك من نهايتهما، فالجزء الذي عضته أسنان الفكين مجروح وسيُقص.",
     "اقفل الفكين، ثم اسحب المقبض حتى يصل الجدل إلى ما قبل الثقب الثاني بقليل.",
-    "افتح القفل، ومرّر طرفاً في الثقب الثاني والآخر حول الرأس، واجدل ذيلاً قصيراً.",
+    "افتح القفل، ومرّر طرفاً في الثقب الثاني والآخر حول الرأس، واجدل بعده ذيلاً مجدولاً قصيراً (Pigtail).",
     "قص الزائد ويدك الأخرى تمسك الطرف المقصوص، ثم اثنِ الذيل نحو القطعة."
    ],
    "items_en": [
@@ -147,7 +150,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "قص مسمار فولاذي بالزردية الإبرية. إدارة صامولة بزردية لأنها أقرب. إمساك السلك من وسطه فيبقى الجرح في الجزء العامل. سحب المقبض والسلك مرتخٍ. ترك الذيل قائماً يمزق كمّاً أو كفاً. وترك القصاصة حيث سقطت لأنها «صغيرة».",
-   "text_en": "Cutting a steel pin with needle-nose pliers. Turning a nut with pliers because they are nearer. Gripping the wire in its middle, so that the nick stays in the working part. Pulling the knob while the wire is slack. Leaving the pigtail standing to tear a sleeve or a palm. And leaving a clipping where it fell because it is «small»."
+   "text_en": "Cutting a steel pin with needle-nose pliers. Turning a nut with pliers because they are nearer. Gripping the wire in its middle, so that the nick stays in the working part. Pulling the knob while the wire is slack. Leaving the pigtail standing to tear a sleeve or a palm. And leaving a clipping where it fell because it is \"small\"."
   },
   {
    "type": "text",

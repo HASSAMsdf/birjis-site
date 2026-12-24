@@ -30,8 +30,8 @@
    "type": "text",
    "heading": "مسمار صغير يوقف طائرة",
    "heading_en": "A small screw that stops an airplane",
-   "text": "جاء موعد فحص الجناح في 172S. لفتح غطاء فتحة فحص في السطح السفلي تفك بضعة مسامير لولبية صغيرة. فإذا انزلق المفك تمزق شق أحدها، ولم يعد يدور في أي اتجاه. دقيقة من العجلة تصير ساعة من الثقب والاستخراج فوق قشرة الجناح.\n\nالمسامير اللولبية وأنواعها في الدرس E029. هنا نتعلم الجهة الأخرى: طرف المفك، وكيف يملأ الشق الذي صُنع له.",
-   "text_en": "The wing inspection of a 172S is due. To open an inspection hole in the lower surface you undo a few small screws. If the screwdriver slips, the slot of one of them tears, and it no longer turns either way. A minute of haste becomes an hour of drilling and extracting on top of the wing skin.\n\nScrews and their kinds are in lesson E029. Here we learn the other side: the tip of the screwdriver, and how it fills the slot it was made for."
+   "text": "جاء موعد فحص الجناح في 172S. لفتح غطاء فتحة فحص في السطح السفلي تفك بضعة مسامير لولبية صغيرة. فإذا انزلق المفك تمزق شق أحدها، ولم يعد يدور في أي اتجاه. دقيقة من العجلة تصير ساعة من الثقب والاستخراج على قشرة الجناح.\n\nالمسامير اللولبية وأنواعها في الدرس E029. هنا نتعلم الجهة الأخرى: طرف المفك، وكيف يملأ الشق الذي صُنع له.",
+   "text_en": "The wing inspection of a 172S is due. To open an inspection hole in the lower surface you undo a few small screws. If the screwdriver slips, the slot of one of them tears, and it no longer turns either way. A minute of haste becomes an hour of drilling and extracting on the wing skin.\n\nScrews and their kinds are in lesson E029. Here we learn the other side: the tip of the screwdriver, and how it fills the slot it was made for."
   },
   {
    "type": "text",
@@ -93,7 +93,7 @@
    "type": "text",
    "heading": "على 172S: أغطية المحرك وألواح الفحص",
    "heading_en": "On the 172S: cowling and inspection covers",
-   "text": "المثبت السريع (Quick-release fastener) في غطاء المحرك رأسه يُدار بالمفك ربع دورة فقط. لا تحتاج إلى قوة كبيرة: ادفع الرأس وأدره. إن قاوم فالخلل في المقبس أو في محاذاة اللوح، لا في ذراعك. وإن تآكلت حواف شقه فلن يمسك المفك، فيُستبدل المثبت قبل أن يعلق.\n\nأما أغطية فتحات الفحص وأغطية العجلات فتثبتها مسامير لولبية تدخل غالباً في صواميل ألواح (Nutplate) مبرشمة خلف القشرة. ابدأ كل مسمار بيدك دورة أو دورتين. المسمار الذي يدخل مائلاً يقطع سن الصامولة خلف القشرة، ولا تراها.",
+   "text": "المثبت السريع (Quick-release fastener) في غطاء المحرك رأسه يُدار بالمفك ربع دورة فقط. لا تحتاج إلى قوة كبيرة: ادفع الرأس وأدره. إن قاوم فالخلل في المقبس أو في محاذاة اللوح، لا في ذراعك. وإن تآكلت حواف شقه فلن يمسك المفك، فيُستبدل المثبت قبل أن يعلق.\n\nأما أغطية فتحات الفحص وأغطية العجلات فتثبتها مسامير لولبية تدخل غالباً في صواميل ألواح ثابتة (Nutplate) مبرشمة خلف القشرة. ابدأ كل مسمار بيدك دورة أو دورتين. المسمار الذي يدخل مائلاً يقطع سن الصامولة خلف القشرة، ولا تراها.",
    "text_en": "The quick-release fastener of the cowling has a head that the screwdriver turns only a quarter of a turn. It needs no great force: push the head in and turn. If it resists, the fault is in the receptacle or in the alignment of the panel, not in your arm. And if the edges of its slot are worn, the screwdriver will not hold; the fastener is replaced before it jams.\n\nInspection covers and wheel fairings are held by screws that usually go into nutplates riveted behind the skin. Start each screw by hand for a turn or two. A screw that goes in crooked cuts the thread of the nut behind the skin, where you cannot see it."
   },
   {
@@ -134,7 +134,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أخذ أول مفك تصل إليه اليد. نصل أضيق من ثلاثة أرباع الشق. مفك متصالب من الشكل الآخر لأنه «دخل قليلاً». طرف متآكل لم يُستبدل. الإدارة دون ضغط. وإعادة مسمار ممزق الشق إلى مكانه، فيصير مشكلة لمن يأتي في الفحص القادم.",
-   "text_en": "Taking the first screwdriver within reach. A blade narrower than three quarters of the slot. A cross-point screwdriver of the other shape because it «went in a little». A worn tip that was not replaced. Turning without pressing. And putting back a screw with a torn slot, which becomes a problem for the one who comes at the next inspection."
+   "text_en": "Taking the first screwdriver within reach. A blade narrower than three quarters of the slot. A cross-point screwdriver of the other shape because it \"went in a little\". A worn tip that was not replaced. Turning without pressing. And putting back a screw with a torn slot, which becomes a problem for the one who comes at the next inspection."
   },
   {
    "type": "text",
@@ -224,7 +224,7 @@
    "q_ar": "لماذا تبدأ المسمار بيدك قبل المفك الكهربائي؟",
    "q_en": "Why do you start a screw by hand before the power screwdriver?",
    "choices_ar": [
-    "لتسخن اللولبة",
+    "لتسخن الأسنان",
     "لتوفير البطارية",
     "حتى لا يدخل المسمار مائلاً ويقطع سن الصامولة",
     "لأن المفك الكهربائي لا يدور إلى اليمين"

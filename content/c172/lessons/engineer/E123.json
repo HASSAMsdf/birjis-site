@@ -104,6 +104,7 @@
     },
     {
      "at": 0.47,
+     "show": 0.52,
      "text": "خفف الضغط قبل الخروج. الطبقة الأخيرة رقيقة، والضغط الزائد يدفعها بدل أن يقطعها.",
      "text_en": "Ease the pressure before the exit. The last layer is thin, and too much pressure pushes it out instead of cutting it."
     },
@@ -303,6 +304,10 @@
   {
    "claim_ar": "لا قفازات ولا أكمام واسعة قرب الريشة.",
    "reason": "General workshop safety; not in the pages read."
+  },
+  {
+   "claim_ar": "رايش من جهة واحدة يعني أن شفة واحدة تعمل، فيتسع الثقب عن قياس الريشة.",
+   "reason": "General workshop practice; FAA-H-8083-30B p. 11-13 asks only that both lips have the same length and angle."
   }
  ],
  "reviewed_by": null,

@@ -61,15 +61,15 @@
    "type": "text",
    "heading": "السنابك: الطرف يحدد العمل",
    "heading_en": "Punches: the tip decides the job",
-   "text": "سنبك التخطيط (Prick punch) طرفه حاد، يضع نقطة صغيرة على خط الرسم بضربة خفيفة. لا تطرقه بقوة فينحني.\n\nسنبك المركز (Center punch) أثقل وطرفه أعرض زاوية، يصنع حفرة تبدأ منها الريشة، كما في الدرس E123. ولا يُطرق حتى يتقعر المعدن حول الحفرة أو تبرز من الجهة الأخرى.\n\nالسنبك المخروطي (Drive punch) طرفه مستوٍ وجسمه يتسع نحو الأعلى، فهو قصير متين يبدأ تحريك مسمار عالق.\n\nالسنبك المستقيم (Pin punch) طرفه مستوٍ وساقه بقطر واحد، فيتبع المسمار إلى آخر الثقب. ويسمى أيضاً (Drift punch).",
-   "text_en": "A prick punch has a sharp tip and puts a small dot on a layout line with a light blow. Do not hit it hard, or it bends.\n\nA center punch is heavier and its tip has a wider angle; it makes the dent where a drill starts, as in lesson E123. It is not struck so hard that the metal sinks around the dent or the dent shows on the other side.\n\nA drive punch has a flat tip and a body that widens upward, so it is short and stout and starts a stuck pin moving.\n\nA pin punch has a flat tip and a shank of one diameter, so it follows the pin to the end of the hole. It is also called a drift punch."
+   "text": "سنبك التخطيط (Prick punch) طرفه حاد، يضع نقطة صغيرة على خط الرسم بضربة خفيفة. لا تطرقه بقوة فينحني.\n\nسنبك المركز (Center punch) جسمه أثقل وطرفه مخروط مدبب، يصنع حفرة تبدأ منها الريشة، كما في الدرس E123. ولا يُطرق حتى يتقعر المعدن حول الحفرة أو تبرز من الجهة الأخرى.\n\nالسنبك المخروطي (Drive punch) طرفه مستوٍ وجسمه يتسع نحو الأعلى، فهو قصير متين يبدأ تحريك مسمار عالق.\n\nالسنبك المستقيم (Pin punch) طرفه مستوٍ وساقه بقطر واحد، فيتبع المسمار إلى آخر الثقب. ويسمى أيضاً (Drift punch).",
+   "text_en": "A prick punch has a sharp tip and puts a small dot on a layout line with a light blow. Do not hit it hard, or it bends.\n\nA center punch has a heavier body and a tip ground to a point; it makes the dent where a drill starts, as in lesson E123. It is not struck so hard that the metal sinks around the dent or the dent shows on the other side.\n\nA drive punch has a flat tip and a body that widens upward, so it is short and stout and starts a stuck pin moving.\n\nA pin punch has a flat tip and a shank of one diameter, so it follows the pin to the end of the hole. It is also called a drift punch."
   },
   {
    "type": "text",
    "heading": "مسمار عالق: الترتيب الصحيح",
    "heading_en": "A stuck pin: the right order",
-   "text": "لا تبدأ بطرف مدبب أبداً، فهو يفتح رأس المسمار داخل الثقب ويزيده تعلقاً. ابدأ بالسنبك المخروطي لأنه لا ينثني. وحين يلامس جسمه حافة الثقب توقف، وإلا وسّعت الثقب، وأكمل بالمستقيم.\n\nوإن كان المسمار عنيداً في أوله، فضع على رأسه قطعة رقيقة من نحاس أو ألومنيوم واطرق عليها بالمطرقة حتى يتحرك.\n\nواسند القطعة من الخلف حول الثقب بخشب أو كتلة مثقوبة. بلا سند ينثني الصفيح الرقيق مع كل ضربة، ويحمل الهيكل ما لم يُصمم له.",
-   "text_en": "Never start with a pointed tip: it opens up the head of the pin inside the hole and makes it stick harder. Start with the drive punch, because it does not bend. When its body touches the edge of the hole, stop, or you will widen the hole, and go on with the pin punch.\n\nIf the pin is stubborn at the start, lay a thin piece of copper or aluminum on its head and strike that with the hammer until the pin moves.\n\nAnd support the part from behind, around the hole, with wood or a drilled block. Without support, thin sheet bends at every blow, and the structure carries what it was not designed for."
+   "text": "لا تبدأ بطرف مدبب أبداً، فهو يفتح رأس المسمار داخل الثقب ويزيده تعلقاً. ابدأ بالسنبك المخروطي لأنه لا ينثني. وحين يلامس جسمه حافة الثقب توقف، وإلا وسّعت الثقب، وأكمل بالمستقيم.\n\nوإن كان المسمار عنيداً في أوله، فضع على رأسه قطعة رقيقة من نحاس أو ألومنيوم واطرق عليها بالمطرقة حتى يتحرك.\n\nواسند القطعة من الخلف حول الثقب بخشب أو كتلة مثقوبة. بلا سند ينثني الصفيح الرقيق مع كل ضربة، ويحمل الهيكل ما لم يُصمم له. ومثال ذلك في المحرك: إن أُخرج مسمار المكبس بطارد أُسندت ذراع التوصيل، حتى لا تحمل صدمة الضرب.",
+   "text_en": "Never start with a pointed tip: it opens up the head of the pin inside the hole and makes it stick harder. Start with the drive punch, because it does not bend. When its body touches the edge of the hole, stop, or you will widen the hole, and go on with the pin punch.\n\nIf the pin is stubborn at the start, lay a thin piece of copper or aluminum on its head and strike that with the hammer until the pin moves.\n\nAnd support the part from behind, around the hole, with wood or a drilled block. Without support, thin sheet bends at every blow, and the structure carries what it was not designed for. The engine gives an example: when a piston pin is driven out with a drift, the connecting rod is supported so that it does not take the shock of the blows."
   },
   {
    "type": "motion",
@@ -85,6 +85,7 @@
     },
     {
      "at": 0.24,
+     "show": 0.387,
      "text": "مسمار سليم والسنبك المخروطي: وجهه المستوي يدفع المسمار كله، وجسمه المتين لا ينثني.",
      "text_en": "A sound pin and the drive punch: its flat face pushes the whole pin, and its stout body does not bend."
     },

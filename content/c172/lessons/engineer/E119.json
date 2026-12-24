@@ -39,8 +39,8 @@
    "type": "text",
    "heading": "المقاس يُؤخذ من الوجهين",
    "heading_en": "The size is taken across the flats",
-   "text": "للصامولة العادية ستة أوجه وستة أركان. رقم المفتاح هو المسافة بين وجهين متقابلين، لا قطر البرغي. مثال من كتاب المحركات على أحد نوعي سلك الإشعال: لولبة قطرها {{fact:ex.lead_nut_thread}}، ومفتاح صامولتها {{fact:ex.lead_nut_wrench}}. فلا تختر المفتاح من قطر البرغي، بل جرّبه على الصامولة نفسها.\n\nالمفتاح الصحيح ينزلق على الأوجه بخلوص لا يكاد يُحس. إن تأرجح قبل أن يمسك فهو أوسع من اللازم، وسيضغط على الأركان وحدها.",
-   "text_en": "An ordinary nut has six flats and six corners. The number on a wrench is the distance between two opposite flats, not the diameter of the bolt. An example from the powerplant handbook, for one of the two kinds of ignition lead: a thread of {{fact:ex.lead_nut_thread}}, and a wrench of {{fact:ex.lead_nut_wrench}} for its nut. So do not choose the wrench from the bolt's diameter; try it on the nut itself.\n\nThe right wrench slides onto the flats with a clearance you can hardly feel. If it rocks before it grips, it is too wide, and it will press on the corners alone."
+   "text": "للصامولة العادية ستة أوجه وستة أركان. رقم المفتاح هو المسافة بين وجهين متقابلين، لا قطر البرغي. مثال من كتاب المحركات على صامولة أحد نوعي سلك الإشعال: قطر أسنانها {{fact:ex.lead_nut_thread}}، ومفتاحها {{fact:ex.lead_nut_wrench}}. فلا تختر المفتاح من قطر البرغي، بل جرّبه على الصامولة نفسها.\n\nالمفتاح الصحيح ينزلق على الأوجه بخلوص لا يكاد يُحس. إن تأرجح قبل أن يمسك فهو أوسع من اللازم، وسيضغط على الأركان وحدها.",
+   "text_en": "An ordinary nut has six flats and six corners. The number on a wrench is the distance between two opposite flats, not the diameter of the bolt. An example from the powerplant handbook, for the nut on one of the two kinds of ignition lead: its thread is {{fact:ex.lead_nut_thread}} across, and its wrench is {{fact:ex.lead_nut_wrench}}. So do not choose the wrench from the bolt's diameter; try it on the nut itself.\n\nThe right wrench slides onto the flats with a clearance you can hardly feel. If it rocks before it grips, it is too wide, and it will press on the corners alone."
   },
   {
    "type": "text",
@@ -48,6 +48,41 @@
    "heading_en": "Open end or box end?",
    "text": "المفتاح المفتوح (Open-end wrench) له فكان متوازيان. يدخل على الصامولة من جانبها، لكنه يمسك وجهين من ستة، ويضغط عند طرفيهما.\n\nالمفتاح الحلقي (Box-end wrench) حلقة تحيط بالصامولة كلها، فتتوزع القوة على الأركان الستة ولا ينفرج فك. ولهذا نستعمله لفك صامولة مشدودة ولآخر الشد. وعيبه أنك ترفعه وتعيده مع كل نقلة، فبعد أن ترتخي الصامولة يصير المفتوح أسرع. والمفتاح المركّب (Combination wrench) يجمعهما: طرف حلقي وطرف مفتوح بالمقاس نفسه.",
    "text_en": "An open-end wrench has two parallel jaws. It goes onto the nut from the side, but it grips two flats of the six, and it presses near their ends.\n\nA box-end wrench is a ring that surrounds the whole nut, so the force is shared among all six corners and no jaw can spread. That is why we use it to break loose a tight nut and for the last of the tightening. Its drawback is that you lift it off and put it back at every stroke, so once the nut is loose the open end is quicker. A combination wrench joins the two: a box end and an open end of the same size."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wrench_grip",
+   "caption": "أربعة مفاتيح على صامولة واحدة تُرى من فوق: أين يضغط كل منها، وكيف تدور به في مكان ضيق.",
+   "caption_en": "Four wrenches on one nut seen from above: where each one presses, and how you turn it in a tight place.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "مفتاح أوسع من الصامولة: يدور قليلاً وحده ثم يمسك الأركان فقط، فيأكلها والصامولة واقفة.",
+     "text_en": "A wrench wider than the nut: it turns a little by itself, then catches only the corners and eats them while the nut stands still."
+    },
+    {
+     "at": 0.22,
+     "text": "المقاس الصحيح يركب على وجهين. يضغط الفكان عند ركنين متقابلين، والصامولة تدور معهما.",
+     "text_en": "The right size sits on two flats. The jaws press at two opposite corners, and the nut turns with them."
+    },
+    {
+     "at": 0.4,
+     "text": "الحلقي يحيط بالصامولة كلها. القوة نفسها موزعة على ستة أركان، ولا فك ينفرج.",
+     "text_en": "The box end surrounds it all. The same force is shared by six corners, and no jaw can spread."
+    },
+    {
+     "at": 0.56,
+     "show": 0.733,
+     "text": "المكان ضيق والمقبض اصطدم. أخرج المفتاح واقلبه: عاد المقبض إلى أول المجال، والصامولة لم تتحرك.",
+     "text_en": "The space is narrow and the handle has hit. Take the wrench off and turn it over: the handle is back at the start, and the nut has not moved."
+    },
+    {
+     "at": 0.8,
+     "text": "القابل للضبط: الفك الثابت في جهة اليد، والدوران نحو الفك المتحرك. الضغط الأكبر على القطعة الثابتة.",
+     "text_en": "The adjustable wrench: fixed jaw on the hand's side, turning toward the movable jaw. The greater pressure is on the solid piece."
+    }
+   ]
   },
   {
    "type": "text",
@@ -77,7 +112,7 @@
    "type": "text",
    "heading": "المفتاح القابل للضبط: فك ثابت وفك متحرك",
    "heading_en": "The adjustable wrench: a fixed jaw and a movable jaw",
-   "text": "المفتاح القابل للضبط (Adjustable wrench) فكه الأعلى قطعة واحدة مع المقبض، وفكه الآخر يتحرك ببرغي صغير. هو حل للطوارئ ولا يغني عن المقاسات الثابتة. اضبطه حتى يلامس الوجهين بلا فراغ. ثم اجعل الفك الثابت في الجهة التي تضغط عليها يدك، فيدور المفتاح نحو الفك المتحرك. هكذا يقع الضغط الأكبر، قرب أصل الفك، على القطعة القوية.",
+   "text": "المفتاح القابل للضبط (Adjustable wrench) أحد فكيه قطعة واحدة مع المقبض، والآخر يتحرك ببرغي صغير. هو حل للطوارئ ولا يغني عن المقاسات الثابتة. اضبطه حتى يلامس الوجهين بلا فراغ. ثم اجعل الفك الثابت في الجهة التي تضغط عليها يدك، فيدور المفتاح نحو الفك المتحرك. هكذا يقع الضغط الأكبر، قرب أصل الفك، على القطعة القوية.",
    "text_en": "In an adjustable wrench one jaw is a single piece with the handle, and the other moves by a small screw. It is a stopgap and does not replace the fixed sizes. Set it until it touches both flats with no gap. Then put the fixed jaw on the side where your hand presses, so that the wrench turns toward the movable jaw. In this way the greater pressure, near the root of the jaw, falls on the strong piece."
   },
   {
@@ -119,7 +154,7 @@
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
    "text": "أخذ مفتاح أوسع لأن الصحيح بعيد. إدخال نصف عمق الفك فقط. وضع أنبوب على المقبض لتطويله. استعمال الزردية بدل المفتاح. ترك اللقمة تميل على الشمعة. وإعادة صامولة مدوّرة الأركان إلى الطائرة لأنها «ما زالت تُشد»، والصحيح استبدالها.",
-   "text_en": "Taking a wider wrench because the right one is far away. Putting the jaw only half way on. Slipping a pipe over the handle to lengthen it. Using pliers instead of a wrench. Letting the socket lean on the spark plug. And putting a nut with rounded corners back on the airplane because «it still tightens», when the right thing is to replace it."
+   "text_en": "Taking a wider wrench because the right one is far away. Putting the jaw only half way on. Slipping a pipe over the handle to lengthen it. Using pliers instead of a wrench. Letting the socket lean on the spark plug. And putting a nut with rounded corners back on the airplane because \"it still tightens\", when the right thing is to replace it."
   },
   {
    "type": "text",
@@ -157,7 +192,7 @@
    "q_ar": "ماذا يعني الرقم المكتوب على المفتاح؟",
    "q_en": "What does the number on a wrench mean?",
    "choices_ar": [
-    "قطر لولبة البرغي",
+    "قطر أسنان البرغي",
     "طول المقبض",
     "المسافة بين وجهين متقابلين من الصامولة",
     "أكبر عزم مسموح"
@@ -169,7 +204,7 @@
     "The highest torque allowed"
    ],
    "answer": 2,
-   "explain_ar": "المفتاح يركب على الأوجه، فمقاسه هو المسافة بين وجهين متقابلين. قطر اللولبة أصغر من ذلك.",
+   "explain_ar": "المفتاح يركب على الأوجه، فمقاسه هو المسافة بين وجهين متقابلين. قطر الأسنان أصغر من ذلك.",
    "explain_en": "The wrench goes onto the flats, so its size is the distance between two opposite flats. The thread's diameter is smaller than that."
   },
   {
@@ -264,7 +299,7 @@
   },
   {
    "id": "GEN",
-   "loc": "Chapter 9, p. 9-10 (do not pull a line into place with the nut)"
+   "loc": "Chapter 9, p. 9-12 (hold the connector with a second wrench so that it does not turn)"
   }
  ],
  "disclaimer": true,
