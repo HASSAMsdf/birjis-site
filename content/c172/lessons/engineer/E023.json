@@ -102,6 +102,44 @@
    "text_en": "The hangar door is the narrowest point of the move. Before going in, judge the clearance at both wingtips and at the top of the tail. The Information Manual points out something you might not expect: when the aircraft rolls over uneven ground, the nose shock strut bounces, so the tail rises and falls and may touch a door or a low ceiling. A deflated nose tire or an under-inflated strut lowers the nose and so raises the tail even more.\n\nIn tight spaces, move very slowly, and stop and look for yourself if in doubt; there is no need to rush a tow."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "hangar_tail",
+   "caption": "الذيل لا يبقى على ارتفاع واحد",
+   "caption_en": "The tail does not stay at one height",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "قبل الباب تقدّر ثلاث مسافات: طرفا الجناح وقمة الذيل، وعند كل طرف جناح مراقب.",
+     "text_en": "Before the door you judge three clearances: both wingtips and the top of the tail, with a wing walker at each tip."
+    },
+    {
+     "at": 0.16,
+     "show": 0.39,
+     "text": "تدخل بسرعة المشي على أرض مستوية، فتبقى قمة الذيل تحت ارتفاع الباب.",
+     "text_en": "You go in at walking speed on level ground, and the top of the tail stays below the door height."
+    },
+    {
+     "at": 0.41,
+     "show": 0.6,
+     "text": "تنزل العجلة الأمامية في أرض غير مستوية وتنضغط الدعامة: ينخفض الأنف فيرتفع الذيل نحو الباب. إشارة قف!",
+     "text_en": "The nosewheel drops on uneven ground and the strut compresses: the nose goes down, so the tail rises toward the door. A stop signal!"
+    },
+    {
+     "at": 0.66,
+     "show": 0.81,
+     "text": "يتوقف الجميع فوراً وينظرون، ثم تتحرك الطائرة أبطأ. تصعد العجلة فينزل الذيل ويمر.",
+     "text_en": "Everyone stops at once and looks, then the aircraft moves on more slowly. The wheel climbs out, the tail comes down and passes."
+    },
+    {
+     "at": 0.83,
+     "text": "دعامة ناقصة الضغط أو إطار أمامي مفرغ يخفضان الأنف دائماً، فالذيل أعلى من الباب قبل أن تدخل.",
+     "text_en": "An under-inflated strut or a deflated nose tire keeps the nose low, so the tail is higher than the door before you even go in."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "قضيب السحب والمروحة",

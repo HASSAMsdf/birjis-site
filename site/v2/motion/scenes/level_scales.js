@@ -1,0 +1,34 @@
+// E022: why the aircraft is levelled before the scales are read. Nose high, the weight leans back onto the main wheels, and since the arms belong to the level aircraft the calculated centre of gravity falls behind the true one.
+// Levelled, the two meet. Then the tare: a chock left on one scale counts as aircraft until it is taken off the reading. The tilt is drawn larger than life; the readings follow from the drawing, no value is given.
+import { seg, lerp, alpha, mix, split, z1, tags, side, sideAt, ground, wheel, line, box, disc, dial, poly, arrow, tick, label, D2R } from "../draw.js";
+const tilt = (p) => 8 * (1 - seg(p, 0.41, 0.6)), chock = (p) => seg(p, 0.66, 0.72), off = (p) => seg(p, 0.86, 0.93);
+export default {
+  id: "level_scales", kind: "diagram", dur: 22,
+  labels: { "ميزان الماء": "Spirit level", "الأنف مرتفع": "Nose high", "مستوية": "Level", "العجلة الأمامية": "Nosewheel", "العجلتان الرئيسيتان": "Main wheels", "المركز الحقيقي": "True CG", "المركز المحسوب": "Calculated CG", "حاجز على الميزان": "Chock on the scale", "التارة": "Tare", "الدعامة الأمامية": "Nose strut" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const [A, B] = split(W, H, W / H > 1.35 ? 0.6 : 0.5), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0, a = tilt(p), r = a * D2R, t = chock(p), k = off(p), read = seg(p, 0.02, 0.1), flat = a < 0.4;
+    // the aircraft on its scales: it turns about the main wheels, the nose strut takes up the difference
+    const len = Math.min(A[2] * 0.9, A[3] * 1.8), x0 = A[0] + A[2] * 0.5 - len * 0.14, gy = A[1] + A[3] * (wide ? 0.74 : 0.9), y0 = gy - ground(len), M = sideAt("main_wheel_tire", x0, y0, len), N = sideAt("nose_wheel_tire", x0, y0, len), rm = gy - M[1], rn = gy - N[1], rot = (x, y) => { const X = x - M[0], Y = y - M[1]; return [M[0] + X * Math.cos(r) - Y * Math.sin(r), M[1] + X * Math.sin(r) + Y * Math.cos(r)]; };
+    const cg = [lerp(M[0], N[0], 0.27), y0 + len * 0.015], G = rot(...cg), share = (M[0] - G[0]) / (M[0] - N[0]);
+    line(g, [[A[0] + 8, gy + 11 * z], [A[0] + A[2] - 8, gy + 11 * z]], C.muted, 2); for (const [q, c] of [[N, 1.45], [M, 1.4]]) box(g, q[0] - 13 * z * c, gy, 26 * z * c, 10 * z, 2, mix(C.panel, C.sys, 0.5), C.sys, 1.5);
+    const o = rot(x0, y0); side(g, o[0], o[1], len, a, C, { gear: false }); const m1 = rot(M[0], M[1] - rm * 2.4), q1 = rot(N[0], N[1] - rn * 2.1), lit = p > 0.38 && p < 0.63 ? C.accent : C.ink; line(g, [m1, M], mix(C.panel, C.ink, 0.6), 4.5 * z); line(g, [q1, [lerp(q1[0], N[0], 0.45), lerp(q1[1], N[1], 0.45)]], mix(C.panel, C.ink, 0.6), 6 * z); line(g, [q1, N], lit, 3 * z); wheel(g, M[0], M[1], rm, 0.4, C); wheel(g, N[0], N[1], rn, 0.4, C);
+    // a chock left on the nosewheel's scale
+    if (t > 0.02) { const X = N[0] - rn - 3 * z, Y = gy - 40 * z * (1 - t); poly(g, [[X + 5 * z, Y], [X - 8 * z, Y], [X - 5 * z, Y - 10 * z]], C.accent, C.ink, 1.2); }
+    // the centre of gravity of the aircraft itself, and its weight straight down
+    const mark = (x, y, s) => { disc(g, x, y, s, C.ink, C.bg, 1.4); for (const q of [0, Math.PI]) { g.fillStyle = C.bg; g.beginPath(); g.moveTo(x, y); g.arc(x, y, s * 0.8, q, q + Math.PI / 2); g.fill(); } }; line(g, [[G[0], G[1]], [G[0], gy]], alpha(C.ink, 0.7), 1.4, { dash: [4, 4] }); mark(G[0], G[1], 6 * z);
+    // the spirit level, magnified (where it stands is in the data sheet)
+    const lw = Math.min(150 * z, A[2] * 0.5), lx = A[0] + A[2] * 0.5 - lw / 2, ly = A[1] + (wide ? A[3] * 0.17 : 8 * z), lh = 20 * z, lc = flat ? C.hyd : C.accent; box(g, lx, ly, lw, lh, lh / 2, mix(C.bg, C.hyd, 0.3), C.muted, 1.8); for (const d of [-1, 1]) line(g, [[lx + lw / 2 + d * 13 * z, ly + 2], [lx + lw / 2 + d * 13 * z, ly + lh - 2]], C.ink, 1.6); disc(g, lx + lw / 2 - lw * 0.33 * a / 8, ly + lh / 2, 7 * z, mix(C.bg, C.ink, 0.85), lc, 2);
+    T.keep([lx, ly, lw, lh]); T.keep([N[0] - len * 0.15, y0 - len * 0.14, len * 0.95, gy - y0 + len * 0.17]); T("ميزان الماء", lx, ly + lh / 2, { at: "l", d: 6, c: C.muted, mw: lx - A[0] - 8 }); T(flat ? "مستوية" : "الأنف مرتفع", lx + lw, ly + lh / 2, { at: "r", d: 6, c: lc, mw: A[0] + A[2] - lx - lw - 8 });
+    line(g, wide ? [[B[0], 12], [B[0], H - 12]] : [[12, B[1] + 4], [W - 12, B[1] + 4]], C.line, 1);
+    // what the two scales say
+    const R = Math.min(B[2] * 0.17, B[3] * 0.175), dy = B[1] + B[3] * (wide ? 0.27 : 0.225), nx = B[0] + B[2] * 0.24, mx = B[0] + B[2] * 0.76, gross = share + 0.11 * t, nv = gross - 0.11 * k, tot = nv + 1 - share, calc = nv / tot; for (const [X, v, f] of [[nx, nv, 0.27], [mx, 1 - share, 0.73]]) { dial(g, X, dy, R, read * v * 0.98, C, { c: C.sys, arcs: [...(p > 0.385 ? [[f * 0.98 - 0.02, f * 0.98 + 0.02, C.hyd]] : []), ...(f < 0.5 && t > 0.05 ? [[f * 0.98 + 0.02, gross * 0.98, C.accent]] : [])] }); T.keep([X - R, dy - R, 2 * R, 2 * R]); }
+    if (p > 0.17 && p < 0.385) { const e = seg(p, 0.17, 0.24), x1 = nx + R + 12 * z, x2 = mx - R - 12 * z; arrow(g, x1, dy, lerp(x1, x2, e), dy, C.accent, 3 * z, 9 * z); }
+    T("العجلة الأمامية", nx, dy + R, { at: "b", d: 3 }); T("العجلتان الرئيسيتان", mx, dy + R, { at: "b", d: 3 });
+    // the arms: the nosewheel's on the left, the main wheels' on the right, and the point where the two readings balance
+    const y = B[1] + B[3] * (wide ? 0.74 : 0.77), s0 = B[0] + B[2] * 0.1, s1 = B[0] + B[2] * 0.9, at = (v) => lerp(s1, s0, v); line(g, [[s0, y], [s1, y]], C.struct, 5 * z); for (const X of [s0, s1]) { line(g, [[X, y - 9 * z], [X, y + 9 * z]], C.ink, 2.4 * z); } disc(g, s0, y + 0, 5 * z, C.sys); disc(g, s1, y, 5 * z, C.sys);
+    if (p > 0.15) { const X = at(0.27), Q = at(calc), off = Math.abs(Q - X) > 3, c = off ? C.accent : C.hyd; mark(X, y, 8 * z); if (p > 0.22) { poly(g, [[Q, y - 10 * z], [Q - 7 * z, y - 22 * z], [Q + 7 * z, y - 22 * z]], c, C.bg, 1); if (off) line(g, [[X, y + 13 * z], [Q, y + 13 * z]], C.accent, 2.4 * z); T.keep([Math.min(X, Q) - 9 * z, y - 9 * z, Math.abs(X - Q) + 18 * z, 18 * z]); T("المركز المحسوب", Q, y - 22 * z, { at: "t", d: 2, c }); } T("المركز الحقيقي", X, y + 13 * z, { at: "b", d: 4 }); }
+    const note = (n, X, Y) => { const e = wide ? [A[0] + 10 * z, gy + 34 * z] : [A[0] + 10 * z, ly + lh + 24 * z]; line(g, [[X, Y], [e[0], wide ? e[1] : Y], [e[0], e[1]]].slice(wide ? 1 : 0), alpha(C.accent, 0.8), 1.4); if (wide) line(g, [[e[0], e[1]], [e[0], Y], [X, Y]], alpha(C.accent, 0.8), 1.4); label(g, env.t(n), A[0] + 6 * z, e[1] + (wide ? 8 : -8) * z, { a: "left", s: T.fs, w: 600, c: C.accent }); };
+    if (p > 0.4 && p < 0.64) note("الدعامة الأمامية", N[0] - 4 * z, N[1] - rn * 1.7); if (t > 0.5 && p < 0.86) note("حاجز على الميزان", N[0] - rn - 9 * z, gy - 5 * z); if (t > 0.6) T("التارة", nx + R, dy - R * 0.5, { at: "r", d: 5, c: C.accent }); if (k > 0.05) arrow(g, nx + R * 1.2, dy + R * 0.1, nx + R * 1.2, dy + R * 0.75, C.accent, 2.4 * z, 8 * z); if (p > 0.92) tick(g, at(0.27) - 62 * z, y - 22 * z - T.fs, 8 * z, C);
+  },
+};
