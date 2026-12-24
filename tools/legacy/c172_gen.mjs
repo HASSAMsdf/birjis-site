@@ -77,6 +77,7 @@
 // older phones keep the whole app), charset utf8 (Arabic stays readable for the leak probes) and is checked here, and again in
 // tests/c172_gen_test.mjs, for strings that would break the page or leak: </script, <script, <!--, a line starting -->, import(,
 // the review copy's markers and a paid field used as an object key.
+import { createHash } from "node:crypto";
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
 import { CORE as MO_CORE, scenePacks } from "../motion/pack.mjs";
 import * as esbuild from "esbuild";
@@ -275,17 +276,19 @@ function shapes(pieces) {
       const A = T.filter((t) => (t[0][ax] + t[1][ax] + t[2][ax]) / 3 < mid), B = T.filter((t) => (t[0][ax] + t[1][ax] + t[2][ax]) / 3 >= mid);
       if (A.length && B.length) return cut(A, d + 1).concat(cut(B, d + 1)); }
     return [{ o, b: box(P) }]; };
-  const L = pieces.flatMap((T) => cut(T, 0));   // known: a pair's joint outline is worked out once, not again after every join (a part of a hundred fasteners)
-  L.forEach((x) => { x.known = new Map(); });
-  for (;;) { let best = null;
-    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j];
-      if (Math.max(a.b[0], b.b[0]) - Math.min(a.b[2], b.b[2]) > 20 || Math.max(a.b[1], b.b[1]) - Math.min(a.b[3], b.b[3]) > 20) continue;
-      let m = a.known.get(b); if (!m) { const P = a.o.h.concat(b.o.h), o = outline(P); a.known.set(b, (m = { o, b: box(P), known: new Map() })); }
-      const o = m.o, add = o.area - a.o.area - b.o.area;
-      if (o.area <= 1.15 * (a.o.area + b.o.area) + 20 && (!best || add < best.add)) best = { i, j, add, m }; }
-    if (!best) break; L.splice(best.j, 1); L.splice(best.i, 1, best.m); }
+  // every pair that may become one is worked out once and kept; the pair that adds least goes first, and of equals the one that stands first in the list (n: an outline's place in it; a joined one takes the earlier place)
+  let L = pieces.flatMap((T) => cut(T, 0)), pairs = []; L.forEach((x, n) => { x.n = n; });
+  const pair = (a, b) => { if (Math.max(a.b[0], b.b[0]) - Math.min(a.b[2], b.b[2]) > 20 || Math.max(a.b[1], b.b[1]) - Math.min(a.b[3], b.b[3]) > 20) return;
+    const P = a.o.h.concat(b.o.h), o = outline(P), S = a.o.area + b.o.area; if (o.area <= 1.15 * S + 20) pairs.push({ a, b, add: o.area - a.o.area - b.o.area, m: { o, b: box(P), n: a.n } }); };
+  for (let i = 0; i < L.length; i++) for (let k = i + 1; k < L.length; k++) pair(L[i], L[k]);
+  while (pairs.length) { const { a, b, m } = pairs.reduce((q, r) => (r.add < q.add || (r.add === q.add && (r.a.n < q.a.n || (r.a.n === q.a.n && r.b.n < q.b.n))) ? r : q));
+    pairs = pairs.filter((r) => r.a !== a && r.a !== b && r.b !== a && r.b !== b); L = L.filter((x) => x !== b).map((x) => (x === a ? m : x)); for (const x of L) if (x !== m) x.n < m.n ? pair(x, m) : pair(m, x); }
   return L.map((x) => x.o).sort((a, b) => b.area - a.area);
 }
+// shapes() is slow and depends on its input alone, so its answers are kept between runs in node_modules/.cache, under a name made from the input and from the functions' own text; without that folder it only takes longer
+const KEEP = path.join(ROOT, "node_modules/.cache/birjis-outlines"), KEY = shapes.toString() + outline.toString() + f1.toString();
+function kept(pieces) { const f = path.join(KEEP, createHash("sha1").update(KEY).update(JSON.stringify(pieces)).digest("hex") + ".json"); try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { /* not worked out yet */ }
+  const r = shapes(pieces); try { fs.mkdirSync(KEEP, { recursive: true }); fs.writeFileSync(f + "." + process.pid, JSON.stringify(r)); fs.renameSync(f + "." + process.pid, f); } catch { /* no such folder here */ } return r; }
 function views(geo, PCAT) {
   let X0 = Infinity, X1 = -Infinity, Y1 = -Infinity, Z0 = Infinity, Z1 = -Infinity;
   for (const { pieces } of Object.values(geo)) for (const p of pieces) for (let i = 0; i < p.length; i += 3) { X0 = Math.min(X0, p[i]); X1 = Math.max(X1, p[i]); Y1 = Math.max(Y1, p[i + 1]); Z0 = Math.min(Z0, p[i + 2]); Z1 = Math.max(Z1, p[i + 2]); }
@@ -294,7 +297,7 @@ function views(geo, PCAT) {
   const tris = (p, f) => { const T = []; for (let i = 0; i < p.length; i += 9) T.push([f(p, i), f(p, i + 3), f(p, i + 6)]); return T; };
   const plan = [], side = [], small = [[], []], O = {};
   for (const c of PCAT) { const g = geo[c.id]; if (!g || !g.pieces.length) throw new Error(`data: part ${c.id} not built by the model`);
-    O[c.id] = [shapes(g.pieces.map((p) => tris(p, toPlan))), shapes(g.pieces.map((p) => tris(p, toSide)))]; }
+    O[c.id] = [toPlan, toSide].map((f) => kept(g.pieces.map((p) => tris(p, f)))); }
   // a part's outline that is exactly an outline of a part inside it (the spinner on the propeller) is drawn by that part only, as long as
   // the outer part keeps an outline of its own
   const key = (o) => o.pts.split(" ").sort().join(" ");   // the same corners, whichever comes first
