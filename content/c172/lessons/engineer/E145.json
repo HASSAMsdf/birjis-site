@@ -1,0 +1,318 @@
+{
+ "id": "E145",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 145,
+ "title_ar": "توقيت الصمامات والتراكب",
+ "title_en": "Valve timing and overlap",
+ "ata": [
+  "72"
+ ],
+ "level": "advanced",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يفتح كل صمام قبل شوطه ويغلق بعده.",
+  "أن يقرأ مخطط توقيت الصمامات ويحسب مدة الفتح والتراكب.",
+  "أن يحدد موضع التراكب في الدورة ويذكر فائدته وعيبه عند الخمول.",
+  "أن يذكر ما يحفظ التوقيت في محرك السيسنا وما يغيره مع الزمن."
+ ],
+ "objectives_en": [
+  "Explain why each valve opens before its stroke and closes after it.",
+  "Read a valve timing chart and work out how long a valve is open and how long the overlap lasts.",
+  "Place the overlap in the cycle and name its benefit and its drawback at idle.",
+  "Name what keeps the timing in the Cessna's engine and what changes it with time."
+ ],
+ "summary_ar": "الصمام لا يفتح في أول شوطه ولا يغلق في آخره. تتبع مواعيده على مخطط دائري، وتعرف لماذا يبكر ولماذا يتأخر، وما الذي يحدث حين يفتح الصمامان معاً، ومن يحفظ هذا التوقيت في محرك السيسنا.",
+ "summary_en": "A valve does not open at the start of its stroke or close at the end. Follow its events on a circular chart, learn why it is early and why it is late, what happens when both valves are open, and what keeps this timing in the Cessna's engine.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "الهواء لا يطيع في لحظة",
+   "heading_en": "Air does not obey in an instant",
+   "text": "في الدرس E141 كان كل صمام يفتح في أول شوطه ويغلق في آخره. رسم سهل للفهم، لكن لو صنعت محركاً هكذا لخرج ضعيفاً ساخناً.\n\nالسبب أن للصمام وللغاز وزناً. الصمام يحتاج وقتاً حتى يرتفع عن مقعده، والغاز الواقف يحتاج وقتاً حتى يتحرك، والغاز المتحرك لا يقف فجأة. فيبدأ المهندسون مبكراً وينتهون متأخراً. مواعيد الفتح والإغلاق هذه هي توقيت الصمامات (Valve timing).",
+   "text_en": "In lesson E141 each valve opened at the start of its stroke and closed at the end. That picture is easy to follow, but an engine built like that would come out weak and hot.\n\nThe reason is that both the valve and the gas have weight. The valve needs time to rise from its seat, standing gas needs time to start moving, and moving gas does not stop at once. So engineers start early and finish late. These opening and closing times are the valve timing."
+  },
+  {
+   "type": "text",
+   "heading": "الساعة هي عمود المرفق",
+   "heading_en": "The clock is the crankshaft",
+   "text": "لا نقيس بالثواني، لأن الثانية تختلف مع الدورات. نقيس بزاوية عمود المرفق عن النقطة الميتة: قبل القمة، أو بعد القمة، أو قبل الأسفل، أو بعد الأسفل. فتح الصمام قبل النقطة الميتة سبق (Valve lead)، وإغلاقه بعدها تأخر (Valve lag).\n\nوالرقم المكتوب هو بداية الفتح، لا اللحظة التي يصير فيها الصمام مفتوحاً تماماً.",
+   "text_en": "We do not measure in seconds, because a second means something different at every speed. We measure by the angle of the crankshaft from dead center: before top, after top, before bottom, or after bottom. Opening a valve before dead center is valve lead, and closing it after dead center is valve lag.\n\nAnd the number that is written is the start of opening, not the moment when the valve is fully open."
+  },
+  {
+   "type": "text",
+   "heading": "أربعة مواعيد وأسبابها",
+   "heading_en": "Four events and their reasons",
+   "text": "يبدأ السحب قبل القمة: حين ينزل المكبس يجد الصمام مرتفعاً والطريق مفتوحاً. لو بكّر كثيراً لعاد غاز ساخن إلى أنبوب السحب.\n\nويغلق السحب بعد الأسفل: الشحنة مسرعة، فتستمر في الدخول والمكبس قد بدأ يصعد ببطء. لو تأخر كثيراً لدفعها المكبس إلى الخارج.\n\nويفتح العادم قبل الأسفل: أخذنا معظم الشغل، وما بقي من ضغط يطرد الغاز بنفسه، فتبرد الأسطوانة ولا يتعب المكبس في دفعه.\n\nويغلق العادم بعد القمة: الغاز الخارج مسرع، فيخفض الضغط خلفه ويسحب آخر البقايا. هذا كنس الأسطوانة (Scavenging).",
+   "text_en": "Intake opens before the top: when the piston goes down it finds the valve raised and the way open. If it opened far too early, hot gas would go back into the intake pipe.\n\nIntake closes after the bottom: the charge is moving fast, so it keeps coming in while the piston has only begun to rise slowly. If it closed far too late, the piston would push the charge out again.\n\nExhaust opens before the bottom: we have taken most of the work, and the pressure that is left drives the gas out by itself, so the cylinder cools and the piston does not labor to push it.\n\nExhaust closes after the top: the gas going out is fast, so it lowers the pressure behind it and pulls out the last remains. This is scavenging."
+  },
+  {
+   "type": "text",
+   "heading": "التراكب: الصمامان مفتوحان معاً",
+   "heading_en": "Overlap: both valves open",
+   "text": "اجمع الأول والأخير تجد زمناً حول القمة، بين العادم والسحب، يكون فيه الصمامان مفتوحين معاً. هذا تراكب الصمامات (Valve overlap). فيه يجر العادم الخارج الشحنة الجديدة خلفه: تنظف الأسطوانة، ويدخل خليط أكثر، وتبرد الشحنة رأسها ووجه الصمام.\n\nوله وجه آخر عند الخمول. الخانق شبه مغلق، فالضغط في أنبوب السحب أقل من ضغط العادم، فيرجع بعض الغاز المحترق إلى الأسطوانة ويأخذ مكان شحنة جديدة. لذلك لا يطيل المهندسون التراكب كما يشاؤون: ما ينفع عند القدرة العالية يضر عند الخمول.",
+   "text_en": "Put the first and the last together and you find a time around the top, between exhaust and intake, when both valves are open. This is valve overlap. During it the outgoing exhaust draws the new charge in behind it: the cylinder is cleaned, more mixture comes in, and the charge cools the head and the face of the valve.\n\nIt has another side at idle. The throttle is almost closed, so the pressure in the intake pipe is lower than the exhaust pressure, and some burned gas comes back into the cylinder and takes the place of fresh charge. So engineers cannot make the overlap as long as they like: what helps at high power hurts at idle."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "valve_clock",
+   "caption": "زاوية عمود المرفق ساعة، والأسطوانة في اللحظة نفسها (زوايا مثال الكتاب)",
+   "caption_en": "The crank angle as a clock, and the cylinder at the same moment (angles of the handbook's example)",
+   "steps": [
+    {
+     "at": 0,
+     "text": "المكبس يصعد نحو القمة ليطرد العادم. قبل أن يصل يبدأ صمام السحب بالفتح.",
+     "text_en": "The piston rises toward the top to push out exhaust. Before it arrives, the intake valve starts to open."
+    },
+    {
+     "at": 0.19,
+     "text": "شوط السحب ينتهي عند الأسفل، والصمام ما زال مفتوحاً: الشحنة المسرعة تستمر في الدخول ثم يغلق.",
+     "text_en": "The intake stroke ends at the bottom, but the valve is still open: the fast charge keeps coming in, and then it closes."
+    },
+    {
+     "at": 0.38,
+     "text": "انضغاط والصمامان مغلقان، وشرارة قبل القمة، ثم قدرة. وقبل الأسفل يفتح العادم فيطرده ما بقي من ضغط.",
+     "text_en": "Compression with both valves closed, a spark before the top, then power. Before the bottom the exhaust opens, and the pressure that is left drives it out."
+    },
+    {
+     "at": 0.58,
+     "show": 0.7,
+     "text": "حول القمة يفتح السحب قبل أن يغلق العادم. الخارج يجر الداخل خلفه: هذا التراكب.",
+     "text_en": "Around the top the intake opens before the exhaust closes. What goes out draws in what comes behind it: this is the overlap."
+    },
+    {
+     "at": 0.78,
+     "text": "افرد الدائرة خطاً مستقيماً: كل صمام أطول من شوطه، والمنحنيان يتداخلان حول القمة فقط.",
+     "text_en": "Unroll the circle into a straight line: each valve is open longer than its stroke, and the two curves overlap only around the top."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "احسب من مخطط الكتاب",
+   "title_en": "Work it out from the handbook's chart",
+   "items": [
+    "المثال: السحب يفتح {{fact:timing.ex_intake_opens}} قبل القمة ويغلق {{fact:timing.ex_intake_closes}} بعد الأسفل.",
+    "الشوط نصف دورة، أي 180. فالسحب مفتوح 50 + 180 + 30 = 260، أي أطول من شوطه بكثير.",
+    "العادم يفتح {{fact:timing.ex_exhaust_opens}} قبل الأسفل ويغلق {{fact:timing.ex_exhaust_closes}} بعد القمة: 30 + 180 + 25 = 235.",
+    "التراكب ما قبل القمة وما بعدها: 50 + 25 = {{fact:timing.ex_overlap}}."
+   ],
+   "items_en": [
+    "The example: intake opens {{fact:timing.ex_intake_opens}} before the top and closes {{fact:timing.ex_intake_closes}} after the bottom.",
+    "A stroke is half a turn, 180. So the intake is open for 50 + 180 + 30 = 260, much longer than its stroke.",
+    "Exhaust opens {{fact:timing.ex_exhaust_opens}} before the bottom and closes {{fact:timing.ex_exhaust_closes}} after the top: 30 + 180 + 25 = 235.",
+    "Overlap is what lies before the top and what lies after it: 50 + 25 = {{fact:timing.ex_overlap}}."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "مثال، لا توقيت محركك",
+   "title_en": "An example, not your engine's timing",
+   "text": "هذه زوايا مخطط تعليمي، لا زوايا محرك 172S. وفي الصفحة نفسها يعطي النص لإغلاق السحب مدى آخر: {{fact:timing.intake_close_range}} بعد الأسفل. فالمواعيد تختلف كثيراً من محرك إلى آخر، ومصدر توقيت محركك دليل صانعه وحده.",
+   "text_en": "These are the angles of a teaching chart, not of the 172S engine. On the same page the text gives another range for the intake closing: {{fact:timing.intake_close_range}} after the bottom. The events differ a lot from one engine to another, and the only source for your engine's timing is its maker's manual."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الصمامات، وعمود الكامات الذي يحفظ المواعيد، وعمود المرفق الذي يديره",
+   "label_en": "Show on the airplane: the valves, the camshaft that keeps the times, and the crankshaft that turns it",
+   "parts": [
+    "valves",
+    "camshaft",
+    "crankshaft",
+    "cylinder_assembly"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "من يحفظ التوقيت في السيسنا؟",
+   "heading_en": "Who keeps the timing in the Cessna?",
+   "text": "شكل الكامة يحدد متى وكم يفتح الصمام. وترس عمود الكامات المعشّق مع ترس عمود المرفق يربط المواعيد بموضع المكبس. لذلك لا يضبط الطيار ولا فني الخط هذا التوقيت: يُثبَّت عند تجميع المحرك حسب دليل صانعه. سن واحد خطأ يزيح مواعيد كل الصمامات.\n\nلكن التوقيت قد يضعف وحده. كامة تآكل رأسها ترفع الصمام أقل، فيقل ما يدخل. ورافعة لا تعمل كما يجب تترك خلوصاً في الآلية، فيفتح الصمام متأخراً ويغلق مبكراً ويقصر التراكب. راجع الدرس E066 عن الآلية نفسها.",
+   "text_en": "The shape of the cam decides when and how far a valve opens. The camshaft gear, meshed with the crankshaft gear, ties the events to the position of the piston. So neither the pilot nor the line technician adjusts this timing: it is fixed when the engine is assembled, as its maker's manual says. One tooth wrong shifts the events of every valve.\n\nBut the timing can weaken by itself. A cam with a worn nose lifts the valve less, so less comes in. A lifter that does not work as it should leaves clearance in the linkage, so the valve opens late and closes early and the overlap gets shorter. See lesson E066 about the linkage itself."
+  },
+  {
+   "type": "check",
+   "q_ar": "المكبس في القمة والصمامان مرتفعان قليلاً عن مقعديهما. في أي نقطة من الدورة أنت، وهل تصلح هذه النقطة لاختبار الانضغاط؟",
+   "q_en": "The piston is at the top and both valves are slightly off their seats. Where in the cycle are you, and is this point good for a compression test?",
+   "a_ar": "أنت بين العادم والسحب، في التراكب. لا تصلح: الهواء يخرج من الصمامين. أدر عمود المرفق دورة كاملة تصل إلى قمة الانضغاط والصمامان مغلقان.",
+   "a_en": "You are between exhaust and intake, in the overlap. It is not good: air escapes through both valves. Turn the crankshaft one full turn and you reach the top of compression with both valves closed."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«التراكب عيب في التصميم.» هو مقصود، ويختار المهندسون طوله.\n\n«التراكب عند قمة الانضغاط.» لو حدث هناك لهرب الضغط كله. هو في القمة الأخرى.\n\n«توقيت الصمامات هو توقيت الشرارة.» الأول من عمود الكامات، والثاني من المغناطيسين، ويُضبط كل واحد وحده (راجع E083).",
+   "text_en": "\"Overlap is a design fault.\" It is intended, and engineers choose its length.\n\n\"Overlap happens at the top of compression.\" If it did, all the pressure would escape. It happens at the other top.\n\n\"Valve timing is spark timing.\" The first comes from the camshaft and the second from the magnetos, and each is set separately (see E083)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الصمام يفتح قبل شوطه ويغلق بعده، لأن الصمام والغاز يحتاجان وقتاً. المواعيد تُقاس بزاوية عمود المرفق، ويحفظها شكل الكامة وتعشيق الترسين. والتراكب حول القمة بين العادم والسحب يكنس الأسطوانة ويملؤها. والزوايا الصحيحة من دليل المحرك فقط.",
+   "text_en": "A valve opens before its stroke and closes after it, because the valve and the gas need time. The events are measured by the angle of the crankshaft, and kept by the shape of the cam and the meshing of the two gears. The overlap around the top between exhaust and intake cleans the cylinder and fills it. And the right angles come only from the engine manual."
+  }
+ ],
+ "key_terms": [
+  "valve_timing",
+  "valve_lead",
+  "valve_lag",
+  "valve_overlap",
+  "scavenging",
+  "camshaft",
+  "crankshaft",
+  "top_dead_center",
+  "bottom_dead_center",
+  "hydraulic_lifter"
+ ],
+ "facts_used": [
+  "timing.ex_intake_opens",
+  "timing.ex_intake_closes",
+  "timing.ex_exhaust_opens",
+  "timing.ex_exhaust_closes",
+  "timing.ex_overlap",
+  "timing.intake_close_range"
+ ],
+ "parts": [
+  "valves",
+  "camshaft",
+  "crankshaft",
+  "cylinder_assembly"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يغلق صمام السحب بعد أن يعبر المكبس الأسفل؟",
+   "q_en": "Why does the intake valve close after the piston has passed the bottom?",
+   "choices_ar": [
+    "حتى يهرب بعض الضغط",
+    "لأن الشحنة المسرعة تستمر في الدخول",
+    "حتى يبرد الزيت",
+    "لأن الشرارة لم تأتِ بعد"
+   ],
+   "choices_en": [
+    "To let some pressure escape",
+    "Because the fast-moving charge keeps coming in",
+    "To cool the oil",
+    "Because the spark has not come yet"
+   ],
+   "answer": 1,
+   "explain_ar": "للغاز وزن وسرعة، فيملأ الأسطوانة أكثر والمكبس يكاد لا يصعد.",
+   "explain_en": "Gas has weight and speed, so it fills the cylinder more while the piston has hardly risen."
+  },
+  {
+   "q_ar": "أين يقع تراكب الصمامات؟",
+   "q_en": "Where does valve overlap happen?",
+   "choices_ar": [
+    "حول القمة بين الانضغاط والقدرة",
+    "حول الأسفل بين السحب والانضغاط",
+    "طوال شوط السحب",
+    "حول القمة بين العادم والسحب"
+   ],
+   "choices_en": [
+    "Around the top between compression and power",
+    "Around the bottom between intake and compression",
+    "During the whole intake stroke",
+    "Around the top between exhaust and intake"
+   ],
+   "answer": 3,
+   "explain_ar": "السحب يفتح قبل القمة، والعادم يغلق بعدها.",
+   "explain_en": "Intake opens before the top and exhaust closes after it."
+  },
+  {
+   "q_ar": "صمام يفتح 20 قبل القمة ويغلق 40 بعد الأسفل. كم يبقى مفتوحاً من دوران عمود المرفق؟",
+   "q_en": "A valve opens 20 before the top and closes 40 after the bottom. For how much crankshaft travel is it open?",
+   "choices_ar": [
+    "240",
+    "180",
+    "60",
+    "220"
+   ],
+   "choices_en": [
+    "240",
+    "180",
+    "60",
+    "220"
+   ],
+   "answer": 0,
+   "explain_ar": "20 + 180 + 40 = 240. لا تنس الشوط نفسه.",
+   "explain_en": "20 + 180 + 40 = 240. Do not forget the stroke itself."
+  },
+  {
+   "q_ar": "المحرك عند الخمول والخانق شبه مغلق. ماذا يفعل التراكب؟",
+   "q_en": "The engine idles with the throttle almost closed. What does overlap do?",
+   "choices_ar": [
+    "يزيد القدرة",
+    "لا أثر له",
+    "يسمح لغاز محترق أن يرجع ويختلط بالشحنة",
+    "يغلق صمام العادم"
+   ],
+   "choices_en": [
+    "It adds power",
+    "It has no effect",
+    "It lets burned gas come back and mix with the charge",
+    "It closes the exhaust valve"
+   ],
+   "answer": 2,
+   "explain_ar": "ضغط أنبوب السحب أقل من ضغط العادم، فينعكس الجريان.",
+   "explain_en": "The pressure in the intake pipe is lower than the exhaust pressure, so the flow turns around."
+  },
+  {
+   "q_ar": "رافعة صمام تركت خلوصاً كبيراً في الآلية. ما الأثر؟",
+   "q_en": "A valve lifter leaves a large clearance in the linkage. What is the effect?",
+   "choices_ar": [
+    "يفتح الصمام مبكراً ويغلق متأخراً",
+    "يفتح الصمام متأخراً ويغلق مبكراً",
+    "يدور عمود الكامات أسرع",
+    "يتقدم توقيت الشرارة"
+   ],
+   "choices_en": [
+    "The valve opens early and closes late",
+    "The valve opens late and closes early",
+    "The camshaft turns faster",
+    "The spark timing advances"
+   ],
+   "answer": 1,
+   "explain_ar": "جزء من حركة الكامة يضيع في سد الخلوص قبل أن يتحرك الصمام.",
+   "explain_en": "Part of the cam's movement is lost closing the clearance before the valve moves."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-25 and 1-26 (valve timing, lead, lag, overlap, Figure 1-37)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-27 (exhaust valve opening, scavenging, intake opening)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-18 to 1-20 (cam lobe shape, camshaft gear, hydraulic lifters and clearance)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-33 and 10-34 (overlap at idle, clearance and overlap)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (overhead valve engine)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زوايا مخطط توقيت الصمامات",
+   "reason": "مثال تعليمي من Figure 1-37، وليست توقيت محرك 172S. ونص الصفحة يعطي لإغلاق السحب ولفتح العادم مدى خارج رقمي المخطط"
+  },
+  {
+   "claim_ar": "محرك 172S برافعات هيدروليكية وعمود كامات فوق عمود المرفق",
+   "reason": "تفصيل قيد التحقق في E065"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

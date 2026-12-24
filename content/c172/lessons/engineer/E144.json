@@ -1,0 +1,346 @@
+{
+ "id": "E144",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 144,
+ "title_ar": "القدرة البيانية والمفقودة والفرملية",
+ "title_en": "Indicated, friction and brake horsepower",
+ "ata": [
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف القدرات الثلاث ويحدد أين تقاس كل واحدة.",
+  "أن يحسب القدرة البيانية من متوسط الضغط والمساحة والشوط والدفعات.",
+  "أن يعدّد أين تُصرف القدرة المفقودة في محرك السيسنا.",
+  "أن يشرح كيف تقيس فرملة بروني القدرة، ولماذا يلزم العزم والدورات معاً."
+ ],
+ "objectives_en": [
+  "Define the three powers and say where each one is measured.",
+  "Work out indicated power from mean pressure, area, stroke and pushes.",
+  "List where friction power is spent in the Cessna's engine.",
+  "Explain how a Prony brake measures power, and why torque and revolutions are both needed."
+ ],
+ "summary_ar": "القدرة نفسها لها أسماء حسب مكان قياسها. تتبعها من الغاز فوق المكبس، إلى ما يصرفه المحرك على نفسه، إلى ما يصل إلى مروحة السيسنا. مع حساب كامل بأرقام كتاب محرك الطائرة، وخطأ مطبعي فيه.",
+ "summary_en": "One power has several names, depending on where it is measured. Follow it from the gas above the piston, through what the engine spends on itself, to what reaches the Cessna's propeller. With a full sum from the powerplant handbook, and a misprint in it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ماذا تعني B؟",
+   "heading_en": "What does the B mean?",
+   "text": "في دليل السيسنا 172S قدرة المحرك {{fact:engine.power}}. لماذا لم يكتفوا بكلمة حصان؟ لأن المحرك الواحد له أكثر من قدرة، حسب المكان الذي تقيس فيه: عند تاج المكبس، أو عند عمود المروحة.\n\nبين المكانين يصرف المحرك جزءاً من قدرته على نفسه. إذا عرفت أين يذهب هذا الجزء عرفت أين تبحث حين تضعف الطائرة.",
+   "text_en": "In the Cessna 172S handbook the engine's power is {{fact:engine.power}}. Why did they not just write horsepower? Because one engine has more than one power, depending on where you measure: at the crown of the piston, or at the propeller shaft.\n\nBetween the two places the engine spends part of its power on itself. If you know where that part goes, you know where to look when the airplane is weak."
+  },
+  {
+   "type": "text",
+   "heading": "القدرة البيانية: عند المكبس",
+   "heading_en": "Indicated power: at the piston",
+   "text": "الضغط فوق المكبس لا يثبت لحظة: يبلغ أقصاه بعد القمة بقليل ثم يهبط والمكبس ينزل. فيستبدله المهندسون بضغط ثابت متخيل يعطي الشغل نفسه، ويسمونه متوسط الضغط الفعال (Mean effective pressure).\n\nومنه تخرج القدرة البيانية (Indicated horsepower): الضغط في مساحة المكبس قوة. القوة في الشوط شغل دفعة واحدة. والشغل في عدد الدفعات كل دقيقة وفي عدد الأسطوانات هو القدرة. والاسم من جهاز يوصل بالأسطوانة ويسجل ضغطها طوال الدورة، ولا علاقة له بمؤشرات القمرة.",
+   "text_en": "The pressure above the piston never stands still: it is highest just after the top and then falls as the piston goes down. So engineers replace it with an imagined steady pressure that does the same work, and call it the mean effective pressure.\n\nFrom it comes the indicated horsepower: pressure times piston area is a force. Force times stroke is the work of one push. That work times the pushes per minute and times the number of cylinders is the power. The name comes from a device that is attached to the cylinder and records its pressure through the whole cycle; it has nothing to do with the indicators in the cockpit."
+  },
+  {
+   "type": "steps",
+   "title": "مثال الكتاب: محرك باثنتي عشرة أسطوانة",
+   "title_en": "The handbook's example: a twelve-cylinder engine",
+   "items": [
+    "القوة: {{fact:power.ex_imep}} × {{fact:power.ex_area}} = 3920 تقريباً بالرطل.",
+    "شغل الدفعة: 3920 × {{fact:power.ex_stroke}} = 1960.",
+    "الدفعات في الدقيقة لكل أسطوانة نصف الدورات: {{fact:power.ex_rpm}} تعطي 1500.",
+    "اضرب 1960 × 1500 × 12، ثم اقسم على {{fact:unit.hp_ftlb_min}} للحصان. الناتج {{fact:power.ex_ihp}} تقريباً."
+   ],
+   "items_en": [
+    "Force: {{fact:power.ex_imep}} × {{fact:power.ex_area}} = about 3920, in pounds.",
+    "Work of one push: 3920 × {{fact:power.ex_stroke}} = 1960.",
+    "Pushes per minute in each cylinder are half the revolutions: {{fact:power.ex_rpm}} gives 1500.",
+    "Multiply 1960 × 1500 × 12, then divide by {{fact:unit.hp_ftlb_min}} for one horsepower. The result is about {{fact:power.ex_ihp}}."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "خطأ مطبعي في الكتاب",
+   "title_en": "A misprint in the handbook",
+   "text": "في صفحة هذا المثال طُبع الضغط 1.65 بدل 165. احسب بالرقم المطبوع يخرج جزء من مئة من القدرة المكتوبة تحته، وهو محال لمحرك بهذا الحجم. تقدير الجواب قبل الحساب يكشف فاصلة في غير مكانها.",
+   "text_en": "On the page of this example the pressure is printed as 1.65 instead of 165. Work it out with the printed number and you get one hundredth of the power written under it, which is impossible for an engine of that size. Estimating the answer before you calculate catches a decimal point in the wrong place."
+  },
+  {
+   "type": "text",
+   "heading": "القدرة المفقودة: ضريبة المحرك على نفسه",
+   "heading_en": "Friction power: the tax the engine pays itself",
+   "text": "القدرة المفقودة (Friction horsepower) لا تعني الاحتكاك وحده. فيها احتكاك حلقات المكابس والمحامل، وسحب الخليط وطرد العادم (ويسمى الضخ)، وإدارة الملحقات. ومن ملحقات محرك السيسنا: مغناطيسان، ومضخة زيت، ومضخة وقود، ومولد يدور بسير.\n\nيقول كتاب محرك الطائرة إنها قد تبلغ {{fact:power.friction_share}} من البيانية. وهي لا تختفي: يصير أكثرها حرارة، ويحمل الزيت جزءاً منها إلى مبرده.",
+   "text_en": "Friction horsepower does not mean rubbing alone. It holds the rubbing of piston rings and bearings, drawing in the mixture and pushing out the exhaust (called pumping), and driving the accessories. Among the accessories of the Cessna's engine are two magnetos, an oil pump, a fuel pump, and an alternator turned by a belt.\n\nThe powerplant handbook says that it may reach {{fact:power.friction_share}} of the indicated power. It does not vanish: most of it becomes heat, and the oil carries part of that heat to its cooler."
+  },
+  {
+   "type": "text",
+   "heading": "القدرة الفرملية: ما يصل إلى المروحة",
+   "heading_en": "Brake power: what reaches the propeller",
+   "text": "ما يبقى هو القدرة الفرملية (Brake horsepower). الاسم من طريقة قياسها، لا من فرامل العجلات. في فرملة بروني (Prony brake) يلتف طوق على عمود المحرك ويُشد حتى يحمّله. العمود يريد أن يدير الطوق معه، فتضغط ذراع الطوق على ميزان. القوة في طول الذراع عزم، والعزم مع الدورات قدرة.\n\nمثال الكتاب: {{fact:power.ex_force}} على ذراع {{fact:power.ex_arm}} تعطي {{fact:power.ex_moment}}. اضرب في 2π وفي {{fact:power.ex_rpm}} واقسم على 33,000 تجد {{fact:power.ex_bhp}}. ولا يكفي أحدهما وحده: شُدّ الطوق حتى يقف المحرك، فتذهب الدورات وتصير القدرة صفراً مهما كان العزم.",
+   "text_en": "What remains is the brake horsepower. The name comes from the way it is measured, not from the wheel brakes. In a Prony brake a collar is wrapped around the engine's shaft and tightened until it loads the shaft. The shaft wants to carry the collar around, so the collar's arm presses on a scale. Force times arm length is torque, and torque with revolutions is power.\n\nThe handbook's example: {{fact:power.ex_force}} on an arm of {{fact:power.ex_arm}} gives {{fact:power.ex_moment}}. Multiply by 2π and by {{fact:power.ex_rpm}}, divide by 33,000, and you get {{fact:power.ex_bhp}}. Neither is enough alone: tighten the collar until the engine stops, and the revolutions are gone and the power is zero, whatever the torque."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "power_river",
+   "caption": "من ضغط متغير في الأسطوانة إلى ميزان على العمود",
+   "caption_en": "From a changing pressure in the cylinder to a scale at the shaft",
+   "steps": [
+    {
+     "at": 0,
+     "text": "شوط القدرة: يبلغ الضغط أقصاه بعد القمة بقليل ثم يهبط والمكبس يبتعد. المساحة تحت الخط هي الشغل.",
+     "text_en": "The power stroke: the pressure is highest just after the top, then falls as the piston moves away. The area under the line is the work."
+    },
+    {
+     "at": 0.18,
+     "text": "سوِّ القمة بالمنخفض يخرج مستطيل بالمساحة نفسها. ارتفاعه متوسط الضغط الفعال، ومنه تُحسب القدرة البيانية.",
+     "text_en": "Level the peak into the low part and you get a rectangle of the same area. Its height is the mean effective pressure, and indicated power is worked out from it."
+    },
+    {
+     "at": 0.36,
+     "text": "قدرة الأسطوانات الأربع نهر واحد. تخرج منه ثلاثة فروع: الاحتكاك، والضخ أي سحب الخليط وطرد العادم، وإدارة الملحقات.",
+     "text_en": "The power of the four cylinders is one river. Three streams leave it: friction, pumping (drawing in the mixture and pushing out the exhaust), and driving accessories."
+    },
+    {
+     "at": 0.57,
+     "text": "ما يبقى يصل العمود. نشد الطوق حوله فتضغط الذراع على الميزان: قوة في ذراع هي العزم.",
+     "text_en": "What is left reaches the shaft. We tighten the collar around it and the arm presses on the scale: force times arm is torque."
+    },
+    {
+     "at": 0.79,
+     "text": "العزم مع الدورات قدرة فرملية. ومروحة السيسنا تأخذ {{fact:engine.power}} عند {{fact:engine.power_rpm}}.",
+     "text_en": "Torque with revolutions is brake power. The Cessna's propeller takes {{fact:engine.power}} at {{fact:engine.power_rpm}}."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة من أين تُصرف القدرة: الحلقات، ومضخة الزيت، والمغناطيسان، ومضخة الوقود، وسير المولد، والمروحة في الآخر",
+   "label_en": "Show on the airplane where the power is spent: rings, oil pump, magnetos, fuel pump, alternator belt, and the propeller at the end",
+   "parts": [
+    "piston_rings",
+    "oil_pump",
+    "magnetos",
+    "engine_fuel_pump",
+    "alternator_belt",
+    "propeller"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "كم حصاناً في أسطوانات السيسنا؟",
+   "heading_en": "How many horsepower in the Cessna's cylinders?",
+   "text": "الكفاءة الميكانيكية (Mechanical efficiency) هي الفرملية على البيانية، وتقترب في محرك الطائرة العادي من {{fact:power.mech_eff}}. لو كان محرك السيسنا كذلك لاحتاجت أسطواناته أن تصنع نحو 200 حتى يصل 180 إلى العمود. هذا تقدير للفهم، لا رقم من دليله.\n\nوبعد العمود تأخذ المروحة حصتها. في مثال الكتاب مروحة كفاءتها {{fact:power.prop_eff}}، أي أن الباقي يضيع في الهواء. فقدرة الدفع أقل من الفرملية دائماً.",
+   "text_en": "Mechanical efficiency is brake power over indicated power, and in an average airplane engine it comes close to {{fact:power.mech_eff}}. If the Cessna's engine were like that, its cylinders would have to make about 200 so that 180 reach the shaft. This is an estimate for understanding, not a number from its handbook.\n\nAfter the shaft the propeller takes its share. The handbook's example is a propeller of {{fact:power.prop_eff}} efficiency; the rest is lost in the air. So thrust power is always less than brake power."
+  },
+  {
+   "type": "cockpit",
+   "label": "لا مؤشر للقدرة هنا: ترى الدورات فقط",
+   "label_en": "No power gauge here: you see only the revolutions",
+   "panel": "nxi",
+   "hotspots": [
+    "tach",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "المحرك يدور على الأرض بلا حركة للطائرة. أي الثلاث تساوي صفراً: البيانية، أم الفرملية، أم لا شيء منها؟",
+   "q_en": "The engine runs on the ground and the airplane does not move. Which of these is zero: indicated, brake, or neither?",
+   "a_ar": "لا شيء منها. الغاز يدفع المكابس، والعمود يدير المروحة ضد الهواء، فتصله قدرة. الذي يساوي صفراً هو شغل الدفع على الطائرة، لأنها لم تتحرك.",
+   "a_en": "Neither. The gas pushes the pistons, and the shaft turns the propeller against the air, so power reaches it. What is zero is the work of thrust on the airplane, because it has not moved."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«متوسط الضغط الفعال ضغط يمكن قياسه.» هو رقم محسوب، ولا يقف الضغط عنده.\n\n«احسب دفعة لكل دورة.» الدفعة كل دورتين لكل أسطوانة، ولهذا أخذنا نصف الدورات.\n\n«كل ضعف في القدرة احتكاك.» الأغلب أن الضعف بدأ في الأسطوانة: هواء أو وقود أو شرارة أو انضغاط ناقص. عندها تهبط البيانية نفسها.",
+   "text_en": "\"The mean effective pressure can be measured.\" It is a calculated number, and the pressure does not stay at it.\n\n\"Count one push per turn.\" It is one push every two turns in each cylinder, which is why we took half the revolutions.\n\n\"Every loss of power is friction.\" Most often the weakness began in the cylinder: too little air, fuel, spark or compression. Then the indicated power itself falls."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "البيانية ما يصنعه الغاز. المفقودة ما يأخذه المحرك لنفسه. الفرملية ما يصل إلى المروحة، وهي الرقم في الدليل. البيانية ناقص المفقودة تساوي الفرملية. والقدرة دائماً عزم مع دورات، لا أحدهما.",
+   "text_en": "Indicated power is what the gas makes. Friction power is what the engine takes for itself. Brake power is what reaches the propeller, and it is the number in the handbook. Indicated minus friction equals brake. And power is always torque together with revolutions, never one of them."
+  }
+ ],
+ "key_terms": [
+  "indicated_horsepower",
+  "friction_horsepower",
+  "brake_horsepower",
+  "mean_effective_pressure",
+  "mechanical_efficiency",
+  "prony_brake",
+  "horsepower",
+  "moment",
+  "power_stroke"
+ ],
+ "facts_used": [
+  "engine.power",
+  "power.ex_imep",
+  "power.ex_area",
+  "power.ex_stroke",
+  "power.ex_rpm",
+  "unit.hp_ftlb_min",
+  "power.ex_ihp",
+  "power.friction_share",
+  "power.ex_force",
+  "power.ex_arm",
+  "power.ex_moment",
+  "power.ex_bhp",
+  "engine.power_rpm",
+  "power.mech_eff",
+  "power.prop_eff"
+ ],
+ "parts": [
+  "piston_rings",
+  "oil_pump",
+  "magnetos",
+  "engine_fuel_pump",
+  "alternator_belt",
+  "propeller"
+ ],
+ "cockpit": [
+  "tach",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما القدرة التي في دليل 172S؟",
+   "q_en": "Which power is the one in the 172S handbook?",
+   "choices_ar": [
+    "التي يصنعها الغاز على المكابس",
+    "التي تصل إلى عمود المروحة",
+    "التي تضيع في الاحتكاك",
+    "التي تدفع الطائرة بعد المروحة"
+   ],
+   "choices_en": [
+    "What the gas makes on the pistons",
+    "What reaches the propeller shaft",
+    "What is lost in friction",
+    "What pushes the airplane after the propeller"
+   ],
+   "answer": 1,
+   "explain_ar": "الحرف B يعني فرملية: ما قيس على العمود.",
+   "explain_en": "The letter B means brake: what was measured at the shaft."
+  },
+  {
+   "q_ar": "محرك بيانيته 100 وفرمليته 88 بالوحدة نفسها. كم المفقودة؟",
+   "q_en": "An engine has 100 indicated and 88 brake, in the same unit. How much is friction power?",
+   "choices_ar": [
+    "188",
+    "88",
+    "1.14",
+    "12"
+   ],
+   "choices_en": [
+    "188",
+    "88",
+    "1.14",
+    "12"
+   ],
+   "answer": 3,
+   "explain_ar": "المفقودة = البيانية − الفرملية.",
+   "explain_en": "Friction = indicated − brake."
+  },
+  {
+   "q_ar": "لماذا نضرب في نصف الدورات عند حساب القدرة البيانية؟",
+   "q_en": "Why do we multiply by half the revolutions when we work out indicated power?",
+   "choices_ar": [
+    "لأن كل أسطوانة تدفع مرة كل دورتين",
+    "لأن نصف القدرة يضيع",
+    "لأن المروحة تدور بنصف السرعة",
+    "لأن الأسطوانات متقابلة"
+   ],
+   "choices_en": [
+    "Because each cylinder pushes once in two turns",
+    "Because half the power is lost",
+    "Because the propeller turns at half speed",
+    "Because the cylinders face each other"
+   ],
+   "answer": 0,
+   "explain_ar": "دورة الأشواط الأربعة تأخذ دورتين من عمود المرفق.",
+   "explain_en": "The four-stroke cycle takes two turns of the crankshaft."
+  },
+  {
+   "q_ar": "شددت طوق فرملة بروني حتى وقف المحرك. كم القدرة التي تحسبها؟",
+   "q_en": "You tighten the collar of a Prony brake until the engine stops. What power do you calculate?",
+   "choices_ar": [
+    "أعلى قدرة، لأن الشد أكبر",
+    "نصف القدرة",
+    "صفر، مهما كانت قراءة الميزان",
+    "تساوي قراءة الميزان"
+   ],
+   "choices_en": [
+    "The highest power, because the grip is tightest",
+    "Half the power",
+    "Zero, whatever the scale reads",
+    "The same as the scale reading"
+   ],
+   "answer": 2,
+   "explain_ar": "القدرة عزم في دورات، ولا دورات هنا. المحرك الواقف لا يعطي قدرة.",
+   "explain_en": "Power is torque times revolutions, and there are no revolutions here. A stopped engine gives no power."
+  },
+  {
+   "q_ar": "أي هذه ليس من القدرة المفقودة؟",
+   "q_en": "Which of these is not part of friction power?",
+   "choices_ar": [
+    "إدارة مضخة الزيت",
+    "احتكاك حلقات المكابس",
+    "طرد العادم من الأسطوانة",
+    "مقاومة الهواء لجناح الطائرة"
+   ],
+   "choices_en": [
+    "Driving the oil pump",
+    "Rubbing of the piston rings",
+    "Pushing exhaust out of the cylinder",
+    "Air drag on the airplane's wing"
+   ],
+   "answer": 3,
+   "explain_ar": "مقاومة الجناح خارج المحرك، وتغلبها قوة الدفع.",
+   "explain_en": "Wing drag is outside the engine; thrust overcomes it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-30 and 1-31 (indicated horsepower, Figure 1-39)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-31 to 1-33 (Prony brake, brake, friction and thrust horsepower, mean effective pressures)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-35 (mechanical efficiency)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 and 7-23 (180 horsepower at 2700 RPM, accessories, engine-driven fuel pump)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, p. 5-6 (one horsepower as 33,000 ft-lb per minute)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال القدرة البيانية",
+   "reason": "الصفحة تطبع الضغط 1.65 والجواب لا يخرج إلا بـ165. أُخذ الصحيح وذُكر الخطأ"
+  },
+  {
+   "claim_ar": "مثال فرملة بروني",
+   "reason": "الأرقام مثال للحساب في الكتاب، وليست لمحرك 172S"
+  },
+  {
+   "claim_ar": "نسبة القدرة المفقودة والكفاءة الميكانيكية وكفاءة المروحة",
+   "reason": "قيم عامة من كتاب محرك الطائرة، لا من وثائق محرك 172S"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

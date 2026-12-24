@@ -1,0 +1,310 @@
+{
+ "id": "E147",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 147,
+ "title_ar": "الخليط: الغني والفقير وأفضل قدرة",
+ "title_en": "Mixture: rich, lean and best power",
+ "ata": [
+  "73"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح لماذا تُقاس نسبة الخليط بالوزن.",
+  "أن ترتّب من الغني إلى الفقير: أفضل قدرة، وذروة حرارة العادم، وأفضل اقتصاد.",
+  "أن تفسّر كيف يبرّد الوقود الزائد الاحتراق.",
+  "أن تعرف أين يسمح دليل السيسنا بالإفقار وأين يمنعه."
+ ],
+ "objectives_en": [
+  "Explain why the mixture ratio is measured by weight.",
+  "Put in order, from rich to lean, best power, peak exhaust temperature and best economy.",
+  "Explain how extra fuel cools the burning.",
+  "Know where the manual of the Cessna allows leaning and where it forbids it."
+ ],
+ "summary_ar": "ليست كل الخلائط التي تحترق سواء. من الغني إلى الفقير تمر بأفضل قدرة أولاً، ثم بأعلى حرارة عادم، ثم بمنطقة يقل فيها الوقود وتقل القدرة. اعرف ترتيبها فتعرف ماذا تقول لك شاشة المحرك.",
+ "summary_en": "Not every mixture that burns gives the same result. From rich to lean you pass best power first, then the highest exhaust temperature, then a region where both fuel and power drop. Know the order, and you know what the engine display is telling you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "سؤال على شاشة المحرك",
+   "heading_en": "A question on the engine display",
+   "text": "طالب يراقب حرارة غازات العادم (Exhaust gas temperature, EGT) في الطيران المستوي. يدير مقبض الخليط ببطء، فترتفع الحرارة، ثم تقف عند قمة، ثم تنزل. يقول: «القمة هي أقوى نقطة، فأتركه عندها». هل هو على حق؟\n\nلا. أقوى نقطة مرّت قبل القمة بقليل ولم ينتبه لها. هذا الدرس عن شكل هذه الرحلة من الغني إلى الفقير. أما خطوات الإفقار في الرحلة فمكانها الدرس P019.",
+   "text_en": "A student watches the exhaust gas temperature (EGT) in level flight. He turns the mixture knob slowly; the temperature rises, stops at a peak, then drops. He says: \"The peak is the strongest point, so I leave it there.\" Is he right?\n\nNo. The strongest point passed a little before the peak, and he did not notice it. This lesson is about the shape of that trip from rich to lean. The steps of leaning in flight belong to lesson P019."
+  },
+  {
+   "type": "text",
+   "heading": "النسبة بالوزن لا بالحجم",
+   "heading_en": "A ratio by weight, not by volume",
+   "text": "الوقود لا يحترق وحده، بل مع الأكسجين الذي في الهواء. ونسبة الخليط (Mixture ratio) هي وزن الهواء إلى وزن الوقود. لماذا الوزن؟ لأن حجم الهواء يتغير كثيراً مع الحرارة والضغط، أما وزنه فيخبرك كم من الأكسجين دخل فعلاً.\n\nعند النسبة {{fact:mix.correct}} يكفي الهواء كل الوقود بلا زيادة من أحدهما. هذا هو الخليط الصحيح كيميائياً (Stoichiometric mixture). فيه وقود أكثر؟ هو خليط غني (Rich mixture). فيه وقود أقل؟ هو خليط فقير (Lean mixture). ويبقى الخليط قابلاً للاحتراق في الأسطوانة بين {{fact:mix.rich_limit}} في أقصى الغنى و{{fact:mix.lean_limit}} في أقصى الفقر تقريباً. خارج هذا المدى تنطفئ الشعلة.",
+   "text_en": "Fuel does not burn alone, but with the oxygen in the air. The mixture ratio is the weight of the air to the weight of the fuel. Why weight? Because the volume of air changes a lot with temperature and pressure, while its weight tells you how much oxygen really came in.\n\nAt the ratio {{fact:mix.correct}} the air is just enough for all the fuel, with nothing left of either. This is the stoichiometric (chemically correct) mixture. More fuel in it? It is a rich mixture. Less fuel in it? It is a lean mixture. The mixture can still burn in a cylinder between about {{fact:mix.rich_limit}} at the richest and {{fact:mix.lean_limit}} at the leanest. Outside this range the flame goes out."
+  },
+  {
+   "type": "text",
+   "heading": "قمتان لا قمة واحدة",
+   "heading_en": "Two peaks, not one",
+   "text": "ابدأ من الغني جداً وأنقص الوقود قليلاً قليلاً، والهواء ثابت.\n\nأولاً ترتفع القدرة والحرارة معاً، لأن وقوداً أقل يخرج بلا احتراق. ثم تبلغ القدرة أعلاها، والخليط ما زال غنياً قليلاً: هذا خليط أفضل قدرة (Best power mixture)، قرب {{fact:mix.max_power}}. الزيادة الصغيرة من الوقود هنا تسرّع الاحتراق وتضيف كتلة إلى الغاز الذي يدفع المكبس (Piston).\n\nأنقص أكثر تبدأ القدرة بالنزول والحرارة ما زالت تصعد، حتى تبلغ ذروتها عند الخليط الصحيح كيميائياً. لا وقود زائد يبرّد، ولا هواء زائد يبرّد.\n\nبعد الذروة ينزل الاثنان معاً. لكن الوقود ينقص أسرع من القدرة، فيصير وقود كل حصان أقل. يستمر ذلك حتى خليط أفضل اقتصاد (Best economy mixture). وبعده يصير الاحتراق بطيئاً بارداً، ويخشن المحرك.",
+   "text_en": "Start from very rich and take off the fuel little by little, with the air unchanged.\n\nFirst power and temperature rise together, because less fuel leaves unburned. Then power reaches its highest, while the mixture is still slightly rich: this is the best power mixture, near {{fact:mix.max_power}}. The small extra fuel here speeds up the burning and adds mass to the gas that pushes the piston.\n\nTake off more, and power begins to drop while the temperature still climbs, until it peaks at the chemically correct mixture. There is no extra fuel to cool it, and no extra air to cool it.\n\nAfter the peak both drop together. But the fuel drops faster than the power, so each horsepower costs less fuel. This goes on until the best economy mixture. Beyond it the burning becomes slow and cool, and the engine runs rough."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "mixture_peaks",
+   "caption": "كل دائرة هواء تكفي نقطة وقود واحدة. المنحنيان للشكل والترتيب، لا للقراءة.",
+   "caption_en": "Each circle of air is enough for one dot of fuel. The curves show shape and order; they are not for reading values.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "غني كامل: نقاط وقود كثيرة بلا هواء يحرقها، فتبرّد الاحتراق.",
+     "text_en": "Full rich: many dots of fuel have no air to burn with, so they cool the burning."
+    },
+    {
+     "at": 0.2,
+     "show": 0.38,
+     "text": "تسحب المقبض قليلاً: القدرة تبلغ أعلاها وما زال وقود قليل زائداً.",
+     "text_en": "You pull the knob a little: power reaches its highest with a little fuel still left over."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "لا زيادة من وقود ولا هواء: حرارة العادم في ذروتها، والقدرة بدأت تنزل.",
+     "text_en": "Nothing left of fuel or air: exhaust temperature is at its peak, and power has begun to drop."
+    },
+    {
+     "at": 0.62,
+     "show": 0.76,
+     "text": "أفقر من ذلك: دوائر هواء فارغة، وينزل المنحنيان. هذه المنطقة غير معتمدة لمحرك السيسنا.",
+     "text_en": "Leaner still: empty circles of air, and both curves drop. This region is not approved for the engine of the Cessna."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "تعيد المقبض إلى الجهة الغنية: هنا ضبط الدليل الموصى به، قبل الذروة بقليل.",
+     "text_en": "You move the knob back to the rich side: here is the recommended setting of the manual, a little before the peak."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الوقود الزائد مبرّد",
+   "heading_en": "Extra fuel is a coolant",
+   "text": "لماذا تقلع والمقبض إلى الأمام كاملاً، وأفضل قدرة ليست عند أغنى نقطة؟ لأن الحرارة عند القدرة العالية هي الخطر. الوقود الذي لا يجد هواءً يمتص حرارة وهو يتبخر، ويبقى معه رأس الأسطوانة في الحد الآمن، ويبتعد الاحتراق الانفجاري (Detonation). تدفع وقوداً أكثر لدقائق قليلة وتشتري سلامة المحرك.\n\nلذلك يطلب دليل 172S الخليط الغني كاملاً فوق {{fact:lean.power_limit}} من القدرة. الإفقار بمؤشر حرارة العادم لما هو عند هذا الحد أو تحته.",
+   "text_en": "Why do you take off with the knob fully forward, if best power is not at the richest point? Because at high power, heat is the danger. The fuel that finds no air takes up heat as it evaporates; it keeps the cylinder head within its safe limit and keeps detonation away. You spend more fuel for a few minutes and buy the safety of the engine.\n\nThis is why the 172S manual asks for full rich mixture above {{fact:lean.power_limit}} of power. Leaning with the exhaust temperature is for this limit and below."
+  },
+  {
+   "type": "text",
+   "heading": "أربع أسطوانات، أربعة خلائط",
+   "heading_en": "Four cylinders, four mixtures",
+   "text": "محرك السيسنا بحقن الوقود (Fuel injection): فوهة لكل أسطوانة، ولا مكربن. ومع ذلك لا تأخذ الأسطوانات الخليط نفسه تماماً، لأن أنابيب السحب غير متساوية الطول، وحرارة الهواء فيها مختلفة، والفوهات بينها فروق صغيرة. لذلك تعرض الشاشة حرارة العادم لكل واحدة.\n\nويفهم الفني من ذلك شيئين. الأسطوانة التي تبلغ ذروتها أولاً هي أفقرها. وإن زاد الفرق بين الأسطوانات على نحو {{fact:lean.egt_spread}} فنظام الحقن يحتاج إلى صيانة، راجع الدرس E078.\n\nفي هذه الطائرة يسمّي الدليل ضبطين فقط. الموصى به: أبرد من الذروة بمقدار {{fact:lean.rec_rich}} من الجهة الغنية. وأفضل اقتصاد: عند الذروة نفسها. ولم يعتمد صانع المحرك التشغيل أفقر من ذروة أفقر أسطوانة. فالمنطقة التي بعد الذروة في الكتب العامة ليست لك هنا.",
+   "text_en": "The engine of the Cessna has fuel injection: one nozzle for each cylinder, and no carburetor. Even so, the cylinders do not get exactly the same mixture, because the intake pipes are not equal in length, the air temperature in them differs, and there are small differences between the nozzles. So the display shows the exhaust temperature of each one.\n\nThe technician understands two things from this. The cylinder that peaks first is the leanest. And if the difference between the cylinders is more than about {{fact:lean.egt_spread}}, the injection system needs maintenance; see lesson E078.\n\nOn this aircraft the manual names only two settings. Recommended: cooler than the peak by {{fact:lean.rec_rich}} on the rich side. Best economy: at the peak itself. And the engine maker has not approved running leaner than the peak of the leanest cylinder. So the region beyond the peak in the general books is not yours here."
+  },
+  {
+   "type": "cockpit",
+   "label": "مقبض الخليط وشاشة حرارة العادم",
+   "label_en": "The mixture knob and the exhaust temperature display",
+   "panel": "nxi",
+   "hotspots": [
+    "mixture",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "فوهة الحقن تعطي الوقود، وأنبوب العادم يحمل دليل احتراقه",
+   "label_en": "The injection nozzle gives the fuel, and the exhaust pipe carries the evidence of its burning",
+   "parts": [
+    "fuel_injection_nozzle",
+    "fuel_air_control_unit",
+    "exhaust_riser"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "الدرجة نفسها على جهتين",
+   "title_en": "The same temperature on two sides",
+   "text": "أبرد من الذروة قد يعني غنياً أو فقيراً، والمؤشر وحده لا يقول أيهما. اعرف من أين جئت: زد الوقود قليلاً. إن ارتفعت الحرارة كنت على الجهة الفقيرة، وإن نزلت كنت على الغنية.",
+   "text_en": "Cooler than the peak may mean rich or lean, and the gauge alone does not say which. Know where you came from: add a little fuel. If the temperature rises you were on the lean side; if it drops you were on the rich side."
+  },
+  {
+   "type": "check",
+   "q_ar": "أسطوانة واحدة حرارة عادمها أعلى من أخواتها والخليط على الجهة الغنية. هل هي أغنى أم أفقر؟",
+   "q_en": "One cylinder has a higher exhaust temperature than the others while the mixture is on the rich side. Is it richer or leaner?",
+   "a_ar": "الأرجح أنها أفقر. على الجهة الغنية كل نقص في الوقود يقرّب من الذروة ويرفع الحرارة. قد تكون فوهتها ضاقت.",
+   "a_en": "Most likely leaner. On the rich side, every drop in fuel moves closer to the peak and raises the temperature. Its nozzle may have become narrower."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الذروة أقوى نقطة.» الذروة أعلى حرارة. أعلى قدرة قبلها على الجهة الغنية.\n\n«كلما زاد الوقود زادت القدرة.» حتى نقطة. بعدها يبرّد الوقود الزائد الاحتراق ويبطئه، وتنزل القدرة، ويتسخ ما في الأسطوانة.\n\n«أدرت المقبض ولم يتغير شيء.» المؤشر يحتاج إلى ثوانٍ حتى يستجيب. أدر قليلاً وانتظر.\n\n«ضبطته مرة وانتهيت.» كل تغيير في الارتفاع أو القدرة يحتاج إلى ضبط جديد.",
+   "text_en": "\"The peak is the strongest point.\" The peak is the highest temperature. The highest power is before it, on the rich side.\n\n\"The more fuel, the more power.\" Up to a point. After it the extra fuel cools and slows the burning, power drops, and the inside of the cylinder gets dirty.\n\n\"I turned the knob and nothing changed.\" The gauge needs some seconds to respond. Turn a little and wait.\n\n\"I set it once and I am done.\" Every change of altitude or power needs a new setting."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "نسبة الخليط وزن هواء إلى وزن وقود. من الغني إلى الفقير: أفضل قدرة، ثم ذروة حرارة العادم، ثم أفضل اقتصاد في الكتب العامة. وعلى السيسنا يقف بك الدليل عند الذروة، ويوصي بما قبلها بقليل، ويطلب الغني كاملاً عند القدرة العالية.",
+   "text_en": "The mixture ratio is the weight of air to the weight of fuel. From rich to lean: best power, then peak exhaust temperature, then best economy in the general books. On the Cessna the manual stops you at the peak, recommends a little before it, and asks for full rich at high power."
+  }
+ ],
+ "key_terms": [
+  "mixture",
+  "leaning",
+  "mixture_ratio",
+  "stoichiometric_mixture",
+  "rich_mixture",
+  "lean_mixture",
+  "best_power_mixture",
+  "best_economy_mixture",
+  "exhaust_gas_temperature",
+  "fuel_injection",
+  "detonation"
+ ],
+ "facts_used": [
+  "lean.egt_spread",
+  "lean.power_limit",
+  "lean.rec_rich",
+  "mix.correct",
+  "mix.lean_limit",
+  "mix.max_power",
+  "mix.rich_limit"
+ ],
+ "parts": [
+  "fuel_injection_nozzle",
+  "fuel_air_control_unit",
+  "exhaust_riser"
+ ],
+ "cockpit": [
+  "mixture",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تنقص الوقود ببطء من الغني الكامل. ما الذي تمر به أولاً؟",
+   "q_en": "You slowly take off fuel from full rich. What do you pass first?",
+   "choices_ar": [
+    "ذروة حرارة العادم",
+    "أفضل قدرة",
+    "أفضل اقتصاد",
+    "انطفاء الشعلة"
+   ],
+   "choices_en": [
+    "Peak exhaust temperature",
+    "Best power",
+    "Best economy",
+    "The flame going out"
+   ],
+   "answer": 1,
+   "explain_ar": "أفضل قدرة تقع والخليط ما زال غنياً قليلاً، قبل ذروة الحرارة.",
+   "explain_en": "Best power lies where the mixture is still slightly rich, before the temperature peak."
+  },
+  {
+   "q_ar": "لماذا تُقاس نسبة الخليط بالوزن؟",
+   "q_en": "Why is the mixture ratio measured by weight?",
+   "choices_ar": [
+    "لأن الوقود أثقل من الهواء",
+    "لأن حجم الهواء يتغير مع الحرارة والضغط",
+    "لأن المضخة تقيس الوزن",
+    "لأن الوزن أسهل حساباً في الطيران"
+   ],
+   "choices_en": [
+    "Because fuel is heavier than air",
+    "Because the volume of air changes with temperature and pressure",
+    "Because the pump measures weight",
+    "Because weight is easier to calculate in flight"
+   ],
+   "answer": 1,
+   "explain_ar": "الحجم نفسه من الهواء قد يحمل أكسجيناً أكثر أو أقل، أما الوزن فيقول كم دخل منه.",
+   "explain_en": "The same volume of air may carry more or less oxygen, while the weight says how much came in."
+  },
+  {
+   "q_ar": "ما الذي يجعل حرارة العادم في ذروتها عند الخليط الصحيح كيميائياً؟",
+   "q_en": "What puts the exhaust temperature at its peak at the chemically correct mixture?",
+   "choices_ar": [
+    "القدرة هناك في أعلاها",
+    "الهواء هناك أكثر",
+    "الاحتراق هناك أبطأ",
+    "لا وقود زائد ولا هواء زائد يبرّد الاحتراق"
+   ],
+   "choices_en": [
+    "Power is highest there",
+    "There is more air there",
+    "The burning is slower there",
+    "There is no extra fuel and no extra air to cool the burning"
+   ],
+   "answer": 3,
+   "explain_ar": "كل زيادة لا تحترق، من وقود أو هواء، تأخذ من الحرارة. عند الخليط الصحيح لا زيادة.",
+   "explain_en": "Anything extra that does not burn, fuel or air, takes some of the heat. At the correct mixture nothing is extra."
+  },
+  {
+   "q_ar": "ماذا يقول دليل 172S عن القدرة فوق {{fact:lean.power_limit}}؟",
+   "q_en": "What does the 172S manual say about power above {{fact:lean.power_limit}}?",
+   "choices_ar": [
+    "الخليط غني كامل",
+    "الخليط عند الذروة",
+    "الخليط أفقر من الذروة",
+    "اختر ما يناسبك"
+   ],
+   "choices_en": [
+    "Mixture full rich",
+    "Mixture at the peak",
+    "Mixture leaner than the peak",
+    "Choose what suits you"
+   ],
+   "answer": 0,
+   "explain_ar": "عند القدرة العالية يبرّد الوقود الزائد الأسطوانات ويبعد الاحتراق الانفجاري.",
+   "explain_en": "At high power the extra fuel cools the cylinders and keeps detonation away."
+  },
+  {
+   "q_ar": "زدت الوقود قليلاً فارتفعت حرارة العادم. أين كنت؟",
+   "q_en": "You added a little fuel and the exhaust temperature rose. Where were you?",
+   "choices_ar": [
+    "على الجهة الغنية",
+    "عند أفضل قدرة",
+    "على الجهة الفقيرة",
+    "عند الذروة تماماً"
+   ],
+   "choices_en": [
+    "On the rich side",
+    "At best power",
+    "On the lean side",
+    "Exactly at the peak"
+   ],
+   "answer": 2,
+   "explain_ar": "على الجهة الفقيرة يقرّبك الوقود من الذروة فترتفع الحرارة. وهذه الجهة غير معتمدة لمحرك 172S.",
+   "explain_en": "On the lean side fuel brings you closer to the peak, so the temperature rises. This side is not approved for the 172S engine."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-3 to 2-5, Figure 2-2; Chapter 10, p. 10-31, Figure 10-44"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Leaning Using Exhaust Gas Temperature (EGT), pp. 4-34 to 4-36, Figure 4-4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Exhaust Gas Temperature, pp. 7-20 to 7-21"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نسب الخليط: {{fact:mix.correct}} للصحيح كيميائياً، و{{fact:mix.max_power}} لأعلى قدرة تقريباً، وحدود الاحتراق {{fact:mix.rich_limit}} و{{fact:mix.lean_limit}}.",
+   "reason": "Proposed facts mix.* (facts.d/E147.json), read in PP p. 2-4. The page gives about 12:1 for maximum power (0.083) and also a best power band of 0.0725 to 0.080, which does not contain it; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "ضبط الإفقار على هذه الطائرة: {{fact:lean.rec_rich}} على الجهة الغنية من الذروة، والغني كاملاً فوق {{fact:lean.power_limit}}، وفرق الأسطوانات نحو {{fact:lean.egt_spread}}.",
+   "reason": "Proposed facts lean.* (facts.d/E147.json), read in NAV3-IM Section 4 pp. 4-34 to 4-36; to be confirmed by a second reader against the POH of the aircraft."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

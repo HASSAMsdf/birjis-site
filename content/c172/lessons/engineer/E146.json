@@ -1,0 +1,325 @@
+{
+ "id": "E146",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 146,
+ "title_ar": "الاحتراق الطبيعي والتفجر والاشتعال المسبق",
+ "title_en": "Normal combustion, detonation and preignition",
+ "ata": [
+  "72",
+  "74"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصف الاحتراق الطبيعي من الشرارة إلى أعلى ضغط.",
+  "أن يفرق بين التفجر والاشتعال المسبق بترتيب الأحداث.",
+  "أن يذكر أسباب كل واحد وعلاماته وكيف يجلب أحدهما الآخر.",
+  "أن يبدأ البحث عن السبب في محرك السيسنا من المكان الصحيح."
+ ],
+ "objectives_en": [
+  "Describe normal combustion from the spark to the highest pressure.",
+  "Tell detonation from preignition by the order of events.",
+  "Name the causes and signs of each, and how one brings the other.",
+  "Start looking for the cause in the Cessna's engine in the right place."
+ ],
+ "summary_ar": "لهب يمشي، أو ضربة مطرقة، أو نار قبل موعدها. ترى الثلاثة داخل غرفة الاحتراق نفسها، وتتعلم السؤال الواحد الذي يفصل التفجر عن الاشتعال المسبق، ومن أين تبدأ حين تجد أثر أحدهما في محرك السيسنا.",
+ "summary_en": "A flame that walks, a hammer blow, or a fire before its time. See all three inside the same combustion chamber, learn the one question that separates detonation from preignition, and know where to start when you find traces of either in the Cessna's engine.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مكبس فيه ثقب",
+   "heading_en": "A piston with a hole in it",
+   "text": "وصل إلى الورشة مكبس في تاجه ثقب. قال واحد: تفجر. وقال آخر: اشتعال مسبق. الاسمان يُخلطان كل يوم، مع أن السؤال الذي يفصل بينهما واحد: هل اشتعلت الشحنة بالشرارة أولاً، أم سبقها شيء آخر؟\n\nوتنبيه عن الاسم: التفجر هنا هو نفسه «الاحتراق الانفجاري» (Detonation) في دروس الطيار.",
+   "text_en": "A piston with a hole in its crown came to the shop. One said: detonation. Another said: preignition. The two names are mixed up every day, yet one question separates them: was the charge lit by the spark first, or did something else come before it?\n\nA note about the Arabic name: the word in the title and the one in the pilot lessons both mean detonation."
+  },
+  {
+   "type": "text",
+   "heading": "الاحتراق الطبيعي دفعة لا ضربة",
+   "heading_en": "Normal combustion is a push, not a blow",
+   "text": "في كل أسطوانة شمعتان. تقدحان قبل القمة بقليل، فتبدأ من كل واحدة جبهة لهب (Flame front) تمشي في الخليط بانتظام، نحو {{fact:comb.flame_speed}}، وتأكل الخليط الذي أمامها. تلتقي الجبهتان، ويبلغ الضغط أقصاه والمكبس قد عبر القمة بقليل. ارتفاع سريع لكنه أملس، كيد تدفع المكبس.\n\nولأن اللهب يحتاج هذا الزمن تأتي الشرارة قبل القمة لا عندها (راجع الدرس E145).",
+   "text_en": "Each cylinder has two plugs. They fire a little before the top, and from each one a flame front walks steadily through the mixture, at about {{fact:comb.flame_speed}}, eating the mixture ahead of it. The two fronts meet, and the pressure is highest when the piston has just passed the top. The rise is fast but smooth, like a hand pushing the piston.\n\nBecause the flame needs this time, the spark comes before the top and not at it (see lesson E145)."
+  },
+  {
+   "type": "text",
+   "heading": "التفجر: بعد الشرارة",
+   "heading_en": "Detonation: after the spark",
+   "text": "يبدأ كل شيء كما يجب: شرارة، ثم جبهتان. لكن آخر الشحنة (End gas)، أي ما لم يحترق بعد، يُعصر مرتين: اللهب يتمدد نحوه، والمكبس الصاعد يضيّق المكان عليه. لكل وقود حد من الضغط والحرارة. إذا تجاوزه آخر الشحنة اشتعل كله من نفسه في لحظة واحدة.\n\nالدفعة صارت ضربة مطرقة. يقفز الضغط قفزة حادة، وتضطرب الغازات الحارة وتكشط تاج المكبس ورأس الأسطوانة. والضرب المتكرر يقعّر التاج، ويكسر الحواف التي بين حلقات المكبس، وقد يفتح في التاج ثقباً.\n\nما يقرب آخر الشحنة من حده: وقود درجته أقل من المطلوب، وخليط فقير عند قدرة عالية، ورأس ساخن من تبريد ضعيف أو صعود حاد طويل، وشرارة أبكر من المحدد.",
+   "text_en": "Everything starts as it should: a spark, then two fronts. But the end gas, the part that has not burned yet, is squeezed twice: the flame expands toward it, and the rising piston leaves it less room. Every fuel has a limit of pressure and temperature. If the end gas passes it, all of it lights by itself in one instant.\n\nThe push has become a hammer blow. The pressure jumps sharply, and the hot gas churns and scrubs the crown of the piston and the head of the cylinder. Repeated blows dish the crown, break the lands between the piston rings, and may burn a hole through the crown.\n\nWhat brings the end gas closer to its limit: fuel of a lower grade than required, a lean mixture at high power, a hot head from poor cooling or a long steep climb, and a spark earlier than specified."
+  },
+  {
+   "type": "text",
+   "heading": "الاشتعال المسبق: قبل الشرارة",
+   "heading_en": "Preignition: before the spark",
+   "text": "هنا لا تنتظر الشحنة أحداً. في الأسطوانة نقطة ساخنة إلى حد التوهج: قطعة كربون أو رصاص، أو حافة صمام متشقق، أو عازل شمعة مكسور، أو شمعة أسخن مما يسمح به المحرك (E084). يصل إليها الخليط وهو ينضغط فيشتعل قبل موعده.\n\nالاحتراق نفسه قد يكون أملس. المصيبة في توقيته: الغاز يتمدد والمكبس ما زال يصعد، فيضغط أحدهما على الآخر. تهبط القدرة وترتفع الحرارة بسرعة. وتأتي الشرارة بعد ذلك والخليط قد احترق أو كاد.\n\nولا تسمِّ شرارة مبكرة اشتعالاً مسبقاً. إن كان المغناطيس مضبوطاً خطأ فالسبب توقيت، لا نقطة ساخنة، والعلاج مختلف.",
+   "text_en": "Here the charge waits for nobody. In the cylinder there is a spot hot enough to glow: a piece of carbon or lead, the edge of a cracked valve, a broken plug insulator, or a plug hotter than the engine allows (E084). The mixture reaches it while it is being compressed, and lights before its time.\n\nThe burning itself may be smooth. The trouble is its timing: the gas expands while the piston is still rising, so each presses against the other. Power drops and temperature climbs quickly. The spark comes afterward, when the mixture has burned or nearly so.\n\nAnd do not call an early spark preignition. If the magneto is set wrong, the cause is timing and not a hot spot, and the cure is different."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "three_flames",
+   "caption": "غرفة الاحتراق من جهة المكبس، والمكبس نفسه، والضغط مع زاوية عمود المرفق",
+   "caption_en": "The combustion chamber seen from the piston, the piston itself, and the pressure against the crank angle",
+   "steps": [
+    {
+     "at": 0,
+     "text": "طبيعي: تقدح الشمعتان قبل القمة، وتلتقي الجبهتان، ويبلغ الضغط أقصاه بعد القمة بقليل.",
+     "text_en": "Normal: both plugs fire before the top, the two fronts meet, and the pressure is highest just after the top."
+    },
+    {
+     "at": 0.2,
+     "text": "البداية نفسها. لكن آخر الشحنة عند الجانبين يُعصر بين اللهب والجدار ويسخن حتى يقترب من حده.",
+     "text_en": "The same start. But the end gas at the sides is squeezed between the flames and the wall and heats up until it is near its limit."
+    },
+    {
+     "at": 0.38,
+     "show": 0.45,
+     "text": "تفجر: يشتعل آخر الشحنة كله في لحظة، بعد الشرارة. قفزة ضغط حادة تضرب المكبس وتخدش تاجه.",
+     "text_en": "Detonation: all of the end gas lights in one instant, after the spark. A sharp pressure jump hits the piston and scars its crown."
+    },
+    {
+     "at": 0.58,
+     "text": "اشتعال مسبق: نقطة متوهجة تشعل الخليط قبل الشرارة، والغاز يدفع مكبساً ما زال يصعد.",
+     "text_en": "Preignition: a glowing spot lights the mixture before the spark, and the gas pushes on a piston that is still rising."
+    },
+    {
+     "at": 0.8,
+     "text": "الثلاثة على خط واحد. ابحث عن الشرارة: قبلها لهب، فهو مسبق. بعدها انفجار، فهو تفجر.",
+     "text_en": "All three on one line. Look for the spark: a flame before it means preignition; an explosion after it means detonation."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كل واحد يجلب الآخر",
+   "heading_en": "Each one brings the other",
+   "text": "ضربات التفجر تخشّن السطح وتسخّنه فتصنع نقطة ساخنة. والاشتعال المسبق يرفع الحرارة والضغط فيقرّب آخر الشحنة من حده. لذلك كثيراً ما تجد أثر الاثنين في أسطوانة واحدة، ولا يكفي أن تبدل المكبس وتترك السبب.",
+   "text_en": "The blows of detonation roughen and heat the surface and so make a hot spot. Preignition raises temperature and pressure and so brings the end gas closer to its limit. That is why you often find traces of both in one cylinder, and why it is not enough to change the piston and leave the cause."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تنتظر أن تسمعه",
+   "title_en": "Do not wait to hear it",
+   "text": "التفجر الخفيف والمتوسط قد لا يشعر به أحد في القمرة، ولا يُعرف إلا حين يُفتح المحرك. لا تجعل «لم نشعر بشيء» دليلاً على سلامة الأسطوانة. أما الاشتعال المسبق فيظهر غالباً: خشونة، وارتداد لهب، وقفزة في حرارة رأس الأسطوانة.",
+   "text_en": "Light and medium detonation may not be felt by anyone in the cockpit, and is known only when the engine is opened. Do not take \"we felt nothing\" as proof that the cylinder is sound. Preignition usually shows itself: roughness, backfiring, and a jump in cylinder head temperature."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الشمعات والصمامات، وبخاخ الوقود، وصفيحة التبريد بين الأسطوانات",
+   "label_en": "Show on the airplane: plugs and valves, the fuel nozzle, and the cooling baffle between the cylinders",
+   "parts": [
+    "spark_plug",
+    "valves",
+    "fuel_injection_nozzle",
+    "intercylinder_baffle",
+    "cylinder_assembly"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "ابحث عن السبب في السيسنا",
+   "title_en": "Look for the cause in the Cessna",
+   "items": [
+    "الوقود: هل هو من الدرجة التي على لوحة الجناح، وهل دخل الخزان وقود آخر؟",
+    "أسطوانة واحدة أم كلها؟ واحدة تعني غالباً بخاخاً مسدوداً يفقرها، أو صفيحة تبريد منحرفة، أو شمعة خاطئة.",
+    "الأسطوانات كلها: توقيت المغناطيسين، ودرجة الوقود، وطريقة التشغيل.",
+    "انظر بالمنظار الداخلي إلى تاج المكبس وحواف الصمامات وعوازل الشمعات (E068).",
+    "راجع حرارات الأسطوانات المسجلة، ثم اتبع دليل صانع المحرك. لا إعادة إلى الخدمة قبل معرفة السبب."
+   ],
+   "items_en": [
+    "The fuel: is it the grade on the wing placard, and has any other fuel gone into the tank?",
+    "One cylinder or all of them? One usually means a clogged nozzle that leans it, a displaced baffle, or a wrong plug.",
+    "All the cylinders: magneto timing, fuel grade, and the way the engine was operated.",
+    "Look with the borescope at the piston crown, the valve edges and the plug insulators (E068).",
+    "Review the recorded cylinder temperatures, then follow the engine maker's manual. No return to service before the cause is known."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "الحرارة على شاشة المحرك، ومقبض الخليط الذي يبعد التفجر حين تكون القدرة عالية",
+   "label_en": "Temperatures on the engine display, and the mixture control that keeps detonation away at high power",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "mixture",
+    "throttle"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "شمعتا الأسطوانة سليمتان وتوقيتهما صحيح. قدحتا، ثم اشتعل ربع الشحنة الأخير دفعة واحدة. أي الاثنين هذا؟",
+   "q_en": "Both plugs are sound and timed correctly. They fired, and then the last quarter of the charge lit all at once. Which of the two is this?",
+   "a_ar": "تفجر. الشرارة جاءت أولاً وبدأ احتراق طبيعي، ثم انفجر آخر الشحنة. لو كان اشتعالاً مسبقاً لبدأ اللهب قبل أن تقدح الشمعتان.",
+   "a_en": "Detonation. The spark came first and normal burning began, then the end gas exploded. If it were preignition, the flame would have started before the plugs fired."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الاحتراق الطبيعي انفجار.» هو لهب يمشي. الانفجار هو العطل.\n\n«وقود بدرجة أعلى يعالج كل اشتعال مسبق.» نقطة متوهجة تشعل الخليط قبل موعده. أزل النقطة.\n\n«الخليط الغني دائماً أسلم.» يبعد التفجر عند القدرة العالية، لكنه عند القدرة المنخفضة يوسخ الشمعات (E147).",
+   "text_en": "\"Normal combustion is an explosion.\" It is a flame that walks. The explosion is the fault.\n\n\"A higher fuel grade cures every preignition.\" A glowing spot lights the mixture before its time. Remove the spot.\n\n\"A rich mixture is always safer.\" It keeps detonation away at high power, but at low power it fouls the plugs (E147)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطبيعي: شرارة، ثم جبهتا لهب، ثم دفعة ملساء بعد القمة. التفجر: شرارة أولاً، ثم آخر الشحنة ينفجر من نفسه. الاشتعال المسبق: نقطة ساخنة أولاً، والشرارة تأتي متأخرة. اسأل دائماً: ماذا سبق ماذا؟",
+   "text_en": "Normal: spark, then two flame fronts, then a smooth push after the top. Detonation: spark first, then the end gas explodes by itself. Preignition: a hot spot first, and the spark comes late. Always ask: which came before which?"
+  }
+ ],
+ "key_terms": [
+  "normal_combustion",
+  "flame_front",
+  "end_gas",
+  "detonation",
+  "preignition",
+  "cylinder_hot_spot",
+  "spark_plug",
+  "compression_ratio",
+  "heat_range",
+  "top_dead_center"
+ ],
+ "facts_used": [
+  "comb.flame_speed"
+ ],
+ "parts": [
+  "spark_plug",
+  "valves",
+  "fuel_injection_nozzle",
+  "intercylinder_baffle",
+  "cylinder_assembly"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "mixture",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الترتيب الصحيح لأحداث التفجر؟",
+   "q_en": "What is the right order of events in detonation?",
+   "choices_ar": [
+    "نقطة ساخنة، ثم لهب، ثم شرارة",
+    "انفجار، ثم شرارة، ثم لهب",
+    "شرارة، ثم لهب، ثم انفجار آخر الشحنة",
+    "شرارة، ثم انفجار الشحنة كلها فوراً"
+   ],
+   "choices_en": [
+    "Hot spot, then flame, then spark",
+    "Explosion, then spark, then flame",
+    "Spark, then flame, then the end gas explodes",
+    "Spark, then the whole charge explodes at once"
+   ],
+   "answer": 2,
+   "explain_ar": "يبدأ الاحتراق طبيعياً بالشرارة، ثم ينفجر ما بقي أمام اللهب.",
+   "explain_en": "Burning starts normally with the spark, and then what is left ahead of the flame explodes."
+  },
+  {
+   "q_ar": "عازل شمعة مكسور يتوهج أثناء الانضغاط. ماذا يحدث؟",
+   "q_en": "A broken plug insulator glows during compression. What happens?",
+   "choices_ar": [
+    "اشتعال مسبق",
+    "احتراق طبيعي أسرع",
+    "لا شيء حتى تقدح الشمعة",
+    "ينغلق صمام السحب"
+   ],
+   "choices_en": [
+    "Preignition",
+    "Faster normal combustion",
+    "Nothing until the plug fires",
+    "The intake valve closes"
+   ],
+   "answer": 0,
+   "explain_ar": "نقطة متوهجة تشعل الخليط قبل الشرارة.",
+   "explain_en": "A glowing spot lights the mixture before the spark."
+  },
+  {
+   "q_ar": "أي تصرف يقرب المحرك من التفجر؟",
+   "q_en": "Which action brings the engine closer to detonation?",
+   "choices_ar": [
+    "إغناء الخليط عند الإقلاع",
+    "خفض المقدمة في الصعود لزيادة هواء التبريد",
+    "سحب الخانق قليلاً",
+    "إفقار شديد والخانق كامل قرب سطح البحر"
+   ],
+   "choices_en": [
+    "Enriching the mixture for takeoff",
+    "Lowering the nose in the climb for more cooling air",
+    "Pulling the throttle back a little",
+    "Leaning hard at full throttle near sea level"
+   ],
+   "answer": 3,
+   "explain_ar": "خليط فقير عند قدرة عالية يرفع حرارة آخر الشحنة وضغطها.",
+   "explain_en": "A lean mixture at high power raises the temperature and pressure of the end gas."
+  },
+  {
+   "q_ar": "لماذا يبلغ الضغط أقصاه بعد القمة لا قبلها في الاحتراق الطبيعي؟",
+   "q_en": "Why is the pressure highest after the top and not before it in normal combustion?",
+   "choices_ar": [
+    "لأن الشمعة تقدح بعد القمة",
+    "لأن اللهب يحتاج زمناً ليعبر الغرفة",
+    "لأن صمام العادم يفتح عند القمة",
+    "لأن المكبس يقف طويلاً"
+   ],
+   "choices_en": [
+    "Because the plug fires after the top",
+    "Because the flame needs time to cross the chamber",
+    "Because the exhaust valve opens at the top",
+    "Because the piston stands still for long"
+   ],
+   "answer": 1,
+   "explain_ar": "تبدأ الشرارة قبل القمة، ويصل اللهب إلى آخر الشحنة بعدها بقليل، والمكبس بدأ ينزل.",
+   "explain_en": "The spark starts before the top, and the flame reaches the end of the charge a little after it, when the piston has started down."
+  },
+  {
+   "q_ar": "حرارة أسطوانة واحدة ترتفع وحدها، وفي منظارها أثر تفجر. بماذا تبدأ؟",
+   "q_en": "One cylinder runs hot by itself, and the borescope shows traces of detonation in it. Where do you start?",
+   "choices_ar": [
+    "توقيت المغناطيسين",
+    "درجة الوقود في الخزانين",
+    "بخاخ هذه الأسطوانة وصفائح تبريدها وشمعتاها",
+    "خطوة المروحة"
+   ],
+   "choices_en": [
+    "Magneto timing",
+    "The fuel grade in both tanks",
+    "This cylinder's nozzle, cooling baffles and plugs",
+    "The pitch of the propeller"
+   ],
+   "answer": 2,
+   "explain_ar": "العطل في أسطوانة واحدة سببه غالباً عندها. التوقيت والوقود يصيبان الجميع.",
+   "explain_en": "A fault in one cylinder usually has its cause there. Timing and fuel affect all of them."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-29 and 10-30 (combustion process, detonation, pre-ignition, Figures 10-42 and 10-43)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-29 and 1-34 (which comes first, compression and detonation)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-19 and 7-20 (causes, one may cause the other)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-64 (engine monitor reads all cylinder head temperature sensors)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سرعة اللهب في الاحتراق الطبيعي",
+   "reason": "قيمة تقريبية عامة من كتاب محرك الطائرة، لا قياس لمحرك 172S"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

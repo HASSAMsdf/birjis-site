@@ -1,0 +1,311 @@
+{
+ "id": "E143",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 143,
+ "title_ar": "سعة المحرك ونسبة الانضغاط",
+ "title_en": "Displacement and compression ratio",
+ "ata": [
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يحسب سعة محرك من المساحة والشوط وعدد الأسطوانات، ونصيب الأسطوانة الواحدة منها.",
+  "أن يعرّف حجم الخلوص ويحسب نسبة الانضغاط من حجمين.",
+  "أن يشرح لماذا تعطي نسبة أعلى شغلاً أكثر، وما الذي يحدها.",
+  "أن يفرق بين نسبة الانضغاط واختبار الانضغاط."
+ ],
+ "objectives_en": [
+  "Work out an engine's displacement from area, stroke and number of cylinders, and the share of one cylinder.",
+  "Define the clearance volume and work out the compression ratio from two volumes.",
+  "Explain why a higher ratio gives more work, and what limits it.",
+  "Tell the compression ratio from the compression test."
+ ],
+ "summary_ar": "السعة تقول كم خليطاً يدخل، ونسبة الانضغاط تقول كم يُعصر. تحسب الاثنتين بأرقام كتاب محرك الطائرة، وتتجنب فخ حجم الخلوص، وتعرف لماذا تحدد لوحة الوقود على جناح السيسنا درجة الوقود.",
+ "summary_en": "Displacement says how much mixture comes in, and the compression ratio says how hard it is squeezed. You work out both with the powerplant handbook's numbers, avoid the clearance volume trap, and see why the fuel placard on the Cessna's wing names a grade.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "رقمان على محرك واحد",
+   "heading_en": "Two numbers for one engine",
+   "text": "محركان لهما الحجم نفسه تماماً. الأول يعمل بوقود عادي بلا مشكلة، والثاني يحتاج وقوداً أعلى مقاومة وإلا آذى مكابسه. ما الفرق وحجمهما واحد؟\n\nالحجم يقول كم خليطاً يمكن أن يدخل. وهناك رقم آخر يقول إلى أي حد يُعصر ما دخل. الأول سعة المحرك، والثاني نسبة الانضغاط (Compression ratio). من يخلط بينهما يظن أن محركاً كبيراً يضغط أكثر، وهذا غير صحيح.",
+   "text_en": "Two engines have exactly the same size. The first runs on ordinary fuel without trouble, and the second needs a fuel with more resistance or it harms its pistons. What is the difference if their size is the same?\n\nSize says how much mixture can come in. Another number says how hard what came in is squeezed. The first is the engine's displacement, and the second is the compression ratio. Whoever mixes them up believes that a big engine squeezes harder, and that is not true."
+  },
+  {
+   "type": "text",
+   "heading": "السعة: ما تمسحه المكابس",
+   "heading_en": "Displacement: what the pistons sweep",
+   "text": "حسبت إزاحة المكابس (Piston displacement) في الدرس E113: مساحة المكبس في الشوط في عدد الأسطوانات. وهي نفسها التي يسميها الناس سعة المحرك.\n\nخذ مثال كتاب محرك الطائرة لمحرك كبير فيه أربع عشرة أسطوانة. القطر {{fact:ex.bore}} والشوط مثله. مساحة المكبس {{fact:disp.ex_area}}. اضربها في الشوط يخرج {{fact:disp.ex_cylinder}} لكل أسطوانة. واضرب في 14 يخرج {{fact:disp.ex_total}} تقريباً.\n\nوالآن بالعكس على محرك 172S: إزاحته {{fact:engine.displacement}} في أربع أسطوانات، فنصيب كل واحدة الربع: 360 ÷ 4 = 90 من الوحدة نفسها.\n\nوانتبه إلى القطر: يدخل في الحساب مرتين لأنه مربّع. ضاعف الشوط وحده تتضاعف السعة، وضاعف القطر وحده تصير أربعة أمثالها.",
+   "text_en": "You worked out the piston displacement in lesson E113: piston area times stroke times number of cylinders. It is what people call the size of the engine.\n\nTake the powerplant handbook's example of a large engine with fourteen cylinders. The bore is {{fact:ex.bore}} and the stroke is the same. The piston area is {{fact:disp.ex_area}}. Multiply it by the stroke and you get {{fact:disp.ex_cylinder}} for each cylinder. Multiply by 14 and you get about {{fact:disp.ex_total}}.\n\nNow go backward on the 172S engine: its displacement is {{fact:engine.displacement}} in four cylinders, so each one has a quarter: 360 ÷ 4 = 90 of the same unit.\n\nAnd watch the bore: it enters the sum twice because it is squared. Double only the stroke and the displacement doubles; double only the bore and it becomes four times as big."
+  },
+  {
+   "type": "text",
+   "heading": "المكبس لا يلمس الرأس",
+   "heading_en": "The piston never touches the head",
+   "text": "حين يصل المكبس إلى النقطة الميتة العليا يبقى فوقه حيز صغير، فيه تجلس الصمامات والشمعتان ويبدأ الاحتراق. هذا حجم الخلوص (Clearance volume). لا يمسحه المكبس أبداً، فلا يدخل في السعة. لكنه هو الذي يحدد كم يُعصر الخليط.\n\nفوق المكبس وهو في الأسفل: الحجم الممسوح ومعه حجم الخلوص. وفوقه وهو في الأعلى: حجم الخلوص وحده. نسبة الانضغاط هي الأول على الثاني.",
+   "text_en": "When the piston reaches top dead center a small space is left above it, where the valves and the two plugs sit and where burning begins. This is the clearance volume. The piston never sweeps it, so it is not part of the displacement. But it is what decides how hard the mixture is squeezed.\n\nAbove the piston at the bottom: the swept volume together with the clearance volume. Above it at the top: the clearance volume alone. The compression ratio is the first over the second."
+  },
+  {
+   "type": "steps",
+   "title": "احسبها بمثال الكتاب",
+   "title_en": "Work it out with the handbook's example",
+   "items": [
+    "الحجم والمكبس في الأسفل: {{fact:ratio.volume_bdc}}.",
+    "الحجم والمكبس في الأعلى: {{fact:ratio.volume_tdc}}.",
+    "اقسم الأول على الثاني: 140 ÷ 20 = 7. تُكتب {{fact:ratio.example}} وتُقرأ سبعة إلى واحد.",
+    "الفخ: المكبس مسح 140 − 20 = 120 فقط. لو قسمت الممسوح على الخلوص خرج 6، وهذا خطأ. أعد حجم الخلوص إلى البسط: 120 + 20."
+   ],
+   "items_en": [
+    "Volume with the piston at the bottom: {{fact:ratio.volume_bdc}}.",
+    "Volume with the piston at the top: {{fact:ratio.volume_tdc}}.",
+    "Divide the first by the second: 140 ÷ 20 = 7. It is written {{fact:ratio.example}} and read seven to one.",
+    "The trap: the piston swept only 140 − 20 = 120. Divide the swept volume by the clearance and you get 6, which is wrong. Put the clearance volume back on top: 120 + 20."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "seven_into_one",
+   "caption": "سبعة أجزاء تنضغط في جزء واحد، ثم الشوط نفسه مع خلوص أكبر",
+   "caption_en": "Seven parts squeezed into one, then the same stroke with a larger clearance",
+   "steps": [
+    {
+     "at": 0,
+     "text": "المكبس في أسفل شوطه. الحيز كله بينه وبين الرأس مقسوم سبعة أجزاء متساوية.",
+     "text_en": "The piston is at the bottom of its stroke. The whole space between it and the head is cut into seven equal parts."
+    },
+    {
+     "at": 0.17,
+     "text": "يصعد المكبس فيمسح ستة أجزاء: هذه إزاحته. والجزء السابع لا يصله أبداً: حجم الخلوص.",
+     "text_en": "The piston rises and sweeps six parts: that is its displacement. It never reaches the seventh part: the clearance volume."
+    },
+    {
+     "at": 0.34,
+     "text": "الشحنة التي كانت في سبعة أجزاء صارت في جزء واحد: سبعة إلى واحد، لا ستة.",
+     "text_en": "The charge that filled seven parts is now in one part: seven to one, not six."
+    },
+    {
+     "at": 0.52,
+     "text": "سعة المحرك هي الحجم الممسوح في الأسطوانات الأربع معاً. حجم الخلوص ليس منها.",
+     "text_en": "The engine's displacement is the swept volume of all four cylinders together. The clearance volume is not part of it."
+    },
+    {
+     "at": 0.71,
+     "text": "الشوط نفسه مع خلوص مضاعف: ثمانية أجزاء في جزأين. السعة واحدة، والنسبة هبطت إلى أربعة.",
+     "text_en": "The same stroke with twice the clearance: eight parts into two. Same displacement, but the ratio falls to four."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا نعصر أصلاً؟",
+   "heading_en": "Why squeeze at all?",
+   "text": "فكر في نابض: كلما ضغطته أكثر دفع أكثر حين تتركه. وكذلك الخليط. الغاز الذي احترق في حيز صغير يبدأ بضغط أعلى، ثم يتمدد إلى حيز أكبر منه مرات كثيرة وهو يدفع المكبس، فيتحول جزء أكبر من حرارته إلى شغل بدل أن يخرج مع العادم. قدرة أكبر من الوقود نفسه.\n\nوالثمن حرارة أعلى في رأس الأسطوانة، وخليط أقرب إلى الانفجار بدل الاحتراق الهادئ (تفصيله في الدرس E146). لذلك تضع درجة الوقود سقفاً لنسبة الانضغاط. وهنا معنى اللوحة عند فتحة الوقود في السيسنا: المسموح 100LL الأزرق أو الدرجة 100 الأخضر. هي ليست توصية بل جزء من تصميم الأسطوانة.",
+   "text_en": "Think of a spring: the more you press it, the more it pushes when you let go. So does the mixture. Gas that burned in a small space starts at a higher pressure, then expands into a space many times bigger while it pushes the piston, so a larger part of its heat turns into work instead of leaving with the exhaust. More power from the same fuel.\n\nThe price is a hotter cylinder head, and a mixture closer to exploding instead of burning quietly (details in lesson E146). So the fuel grade puts a ceiling on the compression ratio. That is the meaning of the placard at the fuel filler of the Cessna: blue 100LL or green grade 100 is allowed. It is not advice; it is part of the design of the cylinder."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأسطوانات، وفيها حلقات المكابس، ولوحة الوقود على الجناح",
+   "label_en": "Show on the airplane: the cylinders with the piston rings inside, and the fuel placard on the wing",
+   "parts": [
+    "cylinder_assembly",
+    "piston_rings",
+    "crankshaft",
+    "fuel_cap_placard"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "النسبة لا تقيسها، والانضغاط تقيسه",
+   "title_en": "You do not measure the ratio; you measure compression",
+   "text": "نسبة الانضغاط هندسة: شوط وشكل مكبس ورأس. لا تنقص حين تتآكل الحلقات. الذي ينقص هو قدرة الأسطوانة على حبس الضغط، وهذا ما يكشفه اختبار الانضغاط في الدرس E067. فلا تكتب في السجل أن النسبة نزلت.",
+   "text_en": "The compression ratio is geometry: a stroke, and the shape of a piston and a head. It does not drop when the rings wear. What drops is the cylinder's ability to hold pressure, and that is what the compression test in lesson E067 shows. So do not write in the logbook that the ratio went down."
+  },
+  {
+   "type": "check",
+   "q_ar": "محرك بإزاحة ثابتة رُكّبت له مكابس تاجها أعلى، فصغر حجم الخلوص. ماذا يحدث للسعة وللنسبة؟",
+   "q_en": "An engine keeps its displacement but gets pistons with a taller crown, so the clearance volume gets smaller. What happens to the displacement and to the ratio?",
+   "a_ar": "السعة لا تتغير، لأن القطر والشوط كما هما. والنسبة ترتفع، لأن المقسوم عليه صغر. ولهذا لا يُستبدل مكبس بآخر يشبهه إلا بما يسمح به دليل المحرك.",
+   "a_en": "The displacement does not change, because bore and stroke are the same. The ratio rises, because the number you divide by became smaller. That is why a piston is never replaced by a similar one unless the engine manual allows it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«النسبة سبعة، إذن يرتفع الضغط سبع مرات.» أكثر من ذلك، لأن الخليط يسخن وهو ينضغط (الدرس E109).\n\n«السعة هي حجم الأسطوانة كله.» هي ما يمسحه المكبس فقط.\n\n«المحرك يسحب سعته كلها في كل دورة.» محرك رباعي الأشواط يحتاج دورتين لذلك (E141).\n\nونسبة الانضغاط لمحرك 172S لا تجدها في دليل الطيار. مكانها وثائق صانع المحرك، فلا تنقلها من الذاكرة.",
+   "text_en": "\"The ratio is seven, so the pressure rises seven times.\" It rises more than that, because the mixture heats up while it is squeezed (lesson E109).\n\n\"Displacement is the whole volume of the cylinder.\" It is only what the piston sweeps.\n\n\"The engine takes in its whole displacement in every turn.\" A four-stroke engine needs two turns for that (E141).\n\nYou will not find the compression ratio of the 172S engine in the pilot's handbook. Its place is the engine maker's documents, so do not quote it from memory."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "السعة مساحة في شوط في عدد الأسطوانات: كم يدخل. ونسبة الانضغاط الحجم كله في الأسفل على حجم الخلوص في الأعلى: كم يُعصر. محركان بسعة واحدة قد يختلفان في النسبة. ونسبة أعلى تعني شغلاً أكثر من الوقود نفسه، وحرارة أعلى، ووقوداً أكثر مقاومة للانفجار.",
+   "text_en": "Displacement is area times stroke times number of cylinders: how much comes in. The compression ratio is the whole volume at the bottom over the clearance volume at the top: how hard it is squeezed. Two engines of one displacement can differ in ratio. A higher ratio means more work from the same fuel, more heat, and a fuel that resists exploding better."
+  }
+ ],
+ "key_terms": [
+  "piston_displacement",
+  "compression_ratio",
+  "clearance_volume",
+  "swept_volume",
+  "cylinder_bore",
+  "piston_stroke",
+  "top_dead_center",
+  "bottom_dead_center",
+  "compression_stroke"
+ ],
+ "facts_used": [
+  "ex.bore",
+  "disp.ex_area",
+  "disp.ex_cylinder",
+  "disp.ex_total",
+  "engine.displacement",
+  "ratio.volume_bdc",
+  "ratio.volume_tdc",
+  "ratio.example"
+ ],
+ "parts": [
+  "cylinder_assembly",
+  "piston_rings",
+  "crankshaft",
+  "fuel_cap_placard"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "حجم الأسطوانة والمكبس في الأسفل ستة أمثال حجم الخلوص. كم نسبة الانضغاط؟",
+   "q_en": "With the piston at the bottom the volume is six times the clearance volume. What is the compression ratio?",
+   "choices_ar": [
+    "5:1",
+    "7:1",
+    "6:1",
+    "لا تُعرف بلا الشوط"
+   ],
+   "choices_en": [
+    "5:1",
+    "7:1",
+    "6:1",
+    "Unknown without the stroke"
+   ],
+   "answer": 2,
+   "explain_ar": "الحجم في الأسفل يشمل حجم الخلوص، فاقسمه عليه مباشرة: 6 إلى 1.",
+   "explain_en": "The volume at the bottom already includes the clearance volume, so divide directly: 6 to 1."
+  },
+  {
+   "q_ar": "المكبس يمسح ثمانية أمثال حجم الخلوص. كم نسبة الانضغاط؟",
+   "q_en": "The piston sweeps eight times the clearance volume. What is the compression ratio?",
+   "choices_ar": [
+    "9:1",
+    "8:1",
+    "7:1",
+    "16:1"
+   ],
+   "choices_en": [
+    "9:1",
+    "8:1",
+    "7:1",
+    "16:1"
+   ],
+   "answer": 0,
+   "explain_ar": "الممسوح ثمانية، ومعه حجم الخلوص واحد، فالحجم في الأسفل تسعة.",
+   "explain_en": "Eight parts are swept and one part is clearance, so the volume at the bottom is nine."
+  },
+  {
+   "q_ar": "ضوعف قطر الأسطوانة وبقي الشوط. ماذا يحدث للسعة؟",
+   "q_en": "The bore is doubled and the stroke is kept. What happens to the displacement?",
+   "choices_ar": [
+    "تتضاعف مرتين",
+    "لا تتغير",
+    "تصير ثلاثة أمثالها",
+    "تصير أربعة أمثالها"
+   ],
+   "choices_en": [
+    "It doubles",
+    "It does not change",
+    "It becomes three times as big",
+    "It becomes four times as big"
+   ],
+   "answer": 3,
+   "explain_ar": "المساحة تتبع مربع القطر: 2 × 2 = 4.",
+   "explain_en": "The area follows the square of the bore: 2 × 2 = 4."
+  },
+  {
+   "q_ar": "ما الذي يحد من رفع نسبة الانضغاط؟",
+   "q_en": "What limits raising the compression ratio?",
+   "choices_ar": [
+    "طول المروحة",
+    "مقاومة الوقود للانفجار وحرارة رأس الأسطوانة",
+    "عدد الشمعات",
+    "سعة خزان الزيت"
+   ],
+   "choices_en": [
+    "The length of the propeller",
+    "The fuel's resistance to exploding and the cylinder head temperature",
+    "The number of plugs",
+    "The oil capacity"
+   ],
+   "answer": 1,
+   "explain_ar": "نسبة أعلى تعطي ضغطاً وحرارة أعلى، فيقترب الخليط من الانفجار.",
+   "explain_en": "A higher ratio gives higher pressure and temperature, so the mixture comes closer to exploding."
+  },
+  {
+   "q_ar": "أسطوانة حلقاتها متآكلة. ما الذي تغيّر؟",
+   "q_en": "A cylinder has worn rings. What has changed?",
+   "choices_ar": [
+    "نسبة الانضغاط نقصت",
+    "الإزاحة نقصت",
+    "قدرتها على حبس الضغط نقصت",
+    "حجم الخلوص كبر كثيراً"
+   ],
+   "choices_en": [
+    "The compression ratio dropped",
+    "The displacement dropped",
+    "Its ability to hold pressure dropped",
+    "The clearance volume grew a lot"
+   ],
+   "answer": 2,
+   "explain_ar": "النسبة والإزاحة من الأبعاد. التسرب يكشفه اختبار الانضغاط.",
+   "explain_en": "Ratio and displacement come from dimensions. Leakage is shown by the compression test."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-28 and 1-29 (piston displacement and its example)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-29 and 1-30 (compression ratio, 140 to 20, Figure 1-38)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-34 (higher ratio, more work, hotter head, detonation)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, p. 1-4 (four cylinders, 360 cu. in. displacement)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, p. 2-16 (approved fuel grades and colors)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الإزاحة في كتاب محرك الطائرة (محرك بأربع عشرة أسطوانة)",
+   "reason": "كل أرقامه المذكورة مقروءة في الصفحة، وتنتظر المراجعة"
+  },
+  {
+   "claim_ar": "مثال نسبة الانضغاط في كتاب محرك الطائرة",
+   "reason": "كل أرقامه المذكورة مقروءة في الصفحة، وتنتظر المراجعة. النسبة مثال، وليست نسبة محرك 172S"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
