@@ -6,7 +6,7 @@
 ## 1. أين
 | الشيء | الملف |
 |---|---|
-| أشكال القطع من رقم 101 | `site/v2/viewer/parts/<المكان>.js` (ملف لكل مكان: `wing.js`، `fuselage.js`، `tail.js`، `gear.js`، `cabin.js`، `panel.js`)، ومسجَّل بـ`parts/index.js` |
+| أشكال القطع من رقم 101 | `site/v2/viewer/parts/<المكان>.js` (ملف لكل مكان: `wing.js`، `fuselage.js`، `tail.js`، `gear.js`، `cabin.js`، `panel.js`، `controls.js`)، ومسجَّل بـ`parts/index.js` |
 | الأدوات المشتركة وما تراه القطع من مقاسات | نهاية `site/v2/viewer/model.js` (`addDetails`) |
 | اسم القطعة ورقمها وأمها | `content/catalog/parts.json` (يولَّد: لا يُعدَّل باليد) من `docs/C172-EXPANSION-*.md` و`content/catalog/expansion.json` |
 | البطاقة | `content/c172/parts/<id>.json` |

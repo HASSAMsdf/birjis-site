@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Pictures of the 3D model's parts, without a build: for each part id three pictures (in its place, its close-up in amber, taken out with its
 // parent), its triangles, its box in millimetres, and what is wrong (no mesh, no explode, far from its parent, too heavy).
-// usage: node tools/parts/look.cjs <id,id,…|new> --out <folder> [--place=wing|fuselage|tail|gear|cabin|panel] [--dir=x,y,z] (where the camera stands from the part, model axes; +X nose, +Y up, +Z right)
+// usage: node tools/parts/look.cjs <id,id,…|new> --out <folder> [--place=wing|fuselage|tail|gear|cabin|panel|controls] [--dir=x,y,z] (where the camera stands from the part, model axes; +X nose, +Y up, +Z right)
 // --place: build with the parts of that file only (another file that is half written then does no harm). env NODE_PATH=$(npm root -g) for Playwright. `new`: every part made in site/v2/viewer/parts/
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path'), esbuild = require('esbuild');
 const ROOT = path.resolve(__dirname, '../..'), A = process.argv.slice(2), OUT = path.resolve(A[A.indexOf('--out') + 1] || '.'), ids = (A[0] || 'new'), dir = (A.find((a) => a.startsWith('--dir=')) || '').slice(6), place = (A.find((a) => a.startsWith('--place=')) || '').slice(8);

@@ -1568,5 +1568,245 @@
   "title_en": "Access panels and inspection openings",
   "title_ar": "ألواح الوصول وفتحات الفحص",
   "sources_hint": "AF ch1"
+ },
+ {
+  "id": "E158",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 158,
+  "title_en": "Hinges and hinge pins",
+  "title_ar": "المفصلات ومساميرها",
+  "sources_hint": "AF ch1"
+ },
+ {
+  "id": "E159",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 159,
+  "title_en": "Sealants on the airframe",
+  "title_ar": "مواد منع التسرب على الهيكل",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E160",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 160,
+  "title_en": "Drain holes and trapped water",
+  "title_ar": "ثقوب التصريف والماء المحبوس",
+  "sources_hint": "AF ch1"
+ },
+ {
+  "id": "E161",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 161,
+  "title_en": "Lightning, static and bonding straps",
+  "title_ar": "الصاعقة والشحنة الساكنة وأشرطة الربط الكهربائي",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E162",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 162,
+  "title_en": "Fuel grades and colours",
+  "title_ar": "درجات الوقود وألوانها",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E163",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 163,
+  "title_en": "Fueling step by step with bonding",
+  "title_ar": "التزود بالوقود خطوة بخطوة مع الربط الكهربائي",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E164",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 164,
+  "title_en": "Checking and adding engine oil",
+  "title_ar": "فحص زيت المحرك وإضافته",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E165",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 165,
+  "title_en": "Checking tire pressure",
+  "title_ar": "فحص ضغط الإطارات",
+  "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E166",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 166,
+  "title_en": "Washing the airplane",
+  "title_ar": "غسل الطائرة",
+  "sources_hint": "GEN ch8"
+ },
+ {
+  "id": "E167",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 167,
+  "title_en": "Cleaning the windshield without scratches",
+  "title_ar": "تنظيف الزجاج الأمامي بلا خدوش",
+  "sources_hint": "GEN ch8"
+ },
+ {
+  "id": "E168",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 168,
+  "title_en": "Fire extinguisher classes",
+  "title_ar": "أصناف الحرائق ومطافئها",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E169",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 169,
+  "title_en": "Hearing, eye and hand protection",
+  "title_ar": "حماية السمع والعينين واليدين",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E170",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 170,
+  "title_en": "Marshalling signals",
+  "title_ar": "إشارات توجيه الطائرة",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "E171",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 171,
+  "title_en": "Propeller danger zone",
+  "title_ar": "منطقة خطر المروحة",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E172",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 172,
+  "title_en": "Chemicals and safety data sheets",
+  "title_ar": "المواد الكيميائية ونشرات سلامتها",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E173",
+  "track": "engineer",
+  "module": "E18",
+  "module_title_ar": "الخدمة الأرضية اليومية",
+  "order": 173,
+  "title_en": "Foreign object damage (FOD)",
+  "title_ar": "أضرار الأجسام الغريبة",
+  "sources_hint": "GEN ch1"
+ },
+ {
+  "id": "E174",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 174,
+  "title_en": "How to look: light, mirror and touch",
+  "title_ar": "كيف تفحص: الضوء والمرآة واللمس",
+  "sources_hint": "GEN ch10"
+ },
+ {
+  "id": "E175",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 175,
+  "title_en": "Work order and task card",
+  "title_ar": "أمر العمل وبطاقة المهمة",
+  "sources_hint": "GEN ch2"
+ },
+ {
+  "id": "E176",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 176,
+  "title_en": "Drawing lines, views and sections",
+  "title_ar": "خطوط الرسم ومساقطه ومقاطعه",
+  "sources_hint": "GEN ch4"
+ },
+ {
+  "id": "E177",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 177,
+  "title_en": "Dimensions and tolerances",
+  "title_ar": "الأبعاد والتفاوتات",
+  "sources_hint": "GEN ch4"
+ },
+ {
+  "id": "E178",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 178,
+  "title_en": "Tagging removed parts",
+  "title_ar": "وسم القطع المفكوكة",
+  "sources_hint": "GEN ch2"
+ },
+ {
+  "id": "E179",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 179,
+  "title_en": "Independent check of a flight control",
+  "title_ar": "الفحص المستقل لأداة تحكم",
+  "sources_hint": "GEN ch14"
+ },
+ {
+  "id": "E180",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 180,
+  "title_en": "Shift handover in maintenance",
+  "title_ar": "تسليم النوبة في الصيانة",
+  "sources_hint": "GEN ch14"
+ },
+ {
+  "id": "E181",
+  "track": "engineer",
+  "module": "E19",
+  "module_title_ar": "طريقة الفحص والتوثيق",
+  "order": 181,
+  "title_en": "Suspected unapproved parts",
+  "title_ar": "القطع المشكوك باعتمادها",
+  "sources_hint": "GEN ch2"
  }
 ]

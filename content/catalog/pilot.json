@@ -1618,5 +1618,305 @@
   "title_en": "ATIS, AWOS and ASOS",
   "title_ar": "البث الآلي لمعلومات المطار والطقس",
   "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P163",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 163,
+  "title_en": "Transponder codes",
+  "title_ar": "رموز جهاز المستجيب",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P164",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 164,
+  "title_en": "Taxiing in wind: control positions",
+  "title_ar": "الدرج في الريح: وضع أدوات التحكم",
+  "sources_hint": "AFH ch2"
+ },
+ {
+  "id": "P165",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 165,
+  "title_en": "Hot spots on an airport diagram",
+  "title_ar": "النقاط الساخنة على مخطط المطار",
+  "sources_hint": "PHAK ch14"
+ },
+ {
+  "id": "P166",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 166,
+  "title_en": "Lining up and the centerline",
+  "title_ar": "الاصطفاف على خط الوسط",
+  "sources_hint": "AFH ch6"
+ },
+ {
+  "id": "P167",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 167,
+  "title_en": "Latitude and longitude",
+  "title_ar": "خطوط العرض والطول",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P168",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 168,
+  "title_en": "Time zones and Zulu time",
+  "title_ar": "المناطق الزمنية والتوقيت العالمي",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P169",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 169,
+  "title_en": "True, magnetic and compass heading",
+  "title_ar": "الاتجاه الحقيقي والمغناطيسي واتجاه البوصلة",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P170",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 170,
+  "title_en": "Variation and deviation",
+  "title_ar": "الانحراف المغناطيسي وانحراف البوصلة",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P171",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 171,
+  "title_en": "Measuring a course with a plotter",
+  "title_ar": "قياس المسار بالمنقلة الملاحية",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P172",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 172,
+  "title_en": "Wind drift and crab angle",
+  "title_ar": "الانجراف بالريح وزاوية التصحيح",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P173",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 173,
+  "title_en": "Time, speed and distance",
+  "title_ar": "الوقت والسرعة والمسافة",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P174",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 174,
+  "title_en": "Fuel burn and reserve",
+  "title_ar": "استهلاك الوقود والاحتياطي",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P175",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 175,
+  "title_en": "Choosing checkpoints",
+  "title_ar": "اختيار نقاط العبور",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P176",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 176,
+  "title_en": "The navigation log",
+  "title_ar": "سجل الملاحة",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P177",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 177,
+  "title_en": "Filing and closing a VFR flight plan",
+  "title_ar": "تقديم خطة الطيران وإغلاقها",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P178",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 178,
+  "title_en": "How GPS finds your position",
+  "title_ar": "كيف يحدد GPS موقعك",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P179",
+  "track": "pilot",
+  "module": "P18",
+  "module_title_ar": "الملاحة خطوة بخطوة",
+  "order": 179,
+  "title_en": "Terrain and obstacle heights on a chart",
+  "title_ar": "ارتفاعات التضاريس والعوائق على الخريطة",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P180",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 180,
+  "title_en": "Hypoxia: four types",
+  "title_ar": "نقص الأكسجين: أربعة أنواع",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P181",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 181,
+  "title_en": "Hyperventilation",
+  "title_ar": "فرط التنفس",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P182",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 182,
+  "title_en": "Middle ear and sinus",
+  "title_ar": "الأذن الوسطى والجيوب",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P183",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 183,
+  "title_en": "Spatial disorientation and the inner ear",
+  "title_ar": "فقدان الاتجاه والأذن الداخلية",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P184",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 184,
+  "title_en": "Visual illusions on approach",
+  "title_ar": "الخدع البصرية في الاقتراب",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P185",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 185,
+  "title_en": "Night vision: rods and cones",
+  "title_ar": "الرؤية الليلية: العصي والمخاريط",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P186",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 186,
+  "title_en": "Dehydration, heat and fatigue",
+  "title_ar": "الجفاف والحر والتعب",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P187",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 187,
+  "title_en": "Motion sickness",
+  "title_ar": "دوار الحركة",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P188",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 188,
+  "title_en": "Alcohol, medicine and IMSAFE",
+  "title_ar": "الكحول والدواء وقائمة IMSAFE",
+  "sources_hint": "PHAK ch17"
+ },
+ {
+  "id": "P189",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 189,
+  "title_en": "Hazardous attitudes",
+  "title_ar": "المواقف الخطرة",
+  "sources_hint": "PHAK ch2"
+ },
+ {
+  "id": "P190",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 190,
+  "title_en": "The PAVE checklist",
+  "title_ar": "قائمة PAVE",
+  "sources_hint": "PHAK ch2"
+ },
+ {
+  "id": "P191",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 191,
+  "title_en": "Single-pilot resource management",
+  "title_ar": "إدارة الموارد لطيار واحد",
+  "sources_hint": "PHAK ch2"
+ },
+ {
+  "id": "P192",
+  "track": "pilot",
+  "module": "P19",
+  "module_title_ar": "الإنسان في القمرة",
+  "order": 192,
+  "title_en": "Passenger briefing",
+  "title_ar": "إيجاز الركاب",
+  "sources_hint": "AFH ch2"
  }
 ]
