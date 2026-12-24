@@ -93,8 +93,8 @@
    "tone": "info",
    "title": "اتجاه الأسهم في كل دروسنا",
    "title_en": "The direction of the arrows in all our lessons",
-   "text": "قبل اكتشاف الإلكترون اتفق العلماء على أن التيار يخرج من الموجب ويعود إلى السالب. هذا هو التيار الاصطلاحي (Conventional current)، وعليه أسهم الرموز في مخططات الطائرات. الإلكترونات في المعدن تتحرك في الاتجاه المعاكس، وبعض الكتب ترسم أسهمها على حركة الإلكترونات. الحسابات واحدة في الحالتين، والمهم ألا تخلط. من هنا إلى آخر دروس الكهرباء: السهم من الموجب إلى السالب خارج المصدر.",
-   "text_en": "Before the electron was discovered, scientists agreed that current leaves the positive terminal and returns to the negative one. This is conventional current, and the arrows in the symbols of aircraft diagrams follow it. In a metal the electrons move the opposite way, and some books draw their arrows along the motion of the electrons. The calculations are the same either way; what matters is not to mix the two. From here to the last lesson on electricity: the arrow goes from positive to negative outside the source."
+   "text": "قبل اكتشاف الإلكترون اتفق العلماء على أن التيار يخرج من الموجب ويعود إلى السالب. هذا هو التيار الاصطلاحي (Conventional current)، وعليه أسهم الرموز في مخططات الطائرات. الإلكترونات في المعدن تتحرك في الاتجاه المعاكس، وكتب الصيانة الأمريكية التي نأخذ منها ترسم أسهمها على حركة الإلكترونات. الحسابات واحدة في الحالتين، والمهم ألا تخلط. من هنا إلى آخر دروس الكهرباء: السهم من الموجب إلى السالب خارج المصدر.",
+   "text_en": "Before the electron was discovered, scientists agreed that current leaves the positive terminal and returns to the negative one. This is conventional current, and the arrows in the symbols of aircraft diagrams follow it. In a metal the electrons move the opposite way, and the American maintenance handbooks that we use as sources draw their arrows along the motion of the electrons. The calculations are the same either way; what matters is not to mix the two. From here to the last lesson on electricity: the arrow goes from positive to negative outside the source."
   },
   {
    "type": "text",
@@ -128,8 +128,8 @@
    "type": "check",
    "q_ar": "مفتاح مصباح مفتوح، والمصباح مطفأ. هل يوجد جهد بين طرفي المفتاح؟ وهل يمر تيار؟",
    "q_en": "The switch of a lamp is open and the lamp is off. Is there a voltage across the switch? Is there a current?",
-   "a_ar": "نعم يوجد جهد: طرف متصل بالموجب، والطرف الآخر متصل بالهيكل عبر المصباح. ولا يمر تيار لأن الطريق مقطوع. لهذا يُحدث طرف مكشوف شرارة إذا لامس معدن الهيكل، حتى حين لا يعمل عليه شيء.",
-   "a_en": "Yes, there is a voltage: one side is connected to the positive, and the other side to the airframe through the lamp. No current flows, because the path is broken. This is why a bare terminal sparks when it touches the metal of the airframe, even when nothing on it is running."
+   "a_ar": "نعم يوجد جهد: طرف متصل بالموجب، والطرف الآخر متصل بالهيكل عبر المصباح. ولا يمر تيار لأن الطريق مقطوع. لهذا يُحدث طرف مكشوف متصل بالموجب شرارة إذا لامس معدن الهيكل، حتى حين لا يعمل عليه شيء.",
+   "a_en": "Yes, there is a voltage: one side is connected to the positive, and the other side to the airframe through the lamp. No current flows, because the path is broken. This is why a bare terminal that is connected to the positive side sparks when it touches the metal of the airframe, even when nothing on it is running."
   },
   {
    "type": "text",
@@ -281,6 +281,14 @@
   {
    "id": "IM",
    "loc": "Section 7, p. 7-29 to 7-34 (electrical system, master switch, ammeter)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, p. 11-9 to 11-10 (the arrow in a symbol follows conventional flow)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-50 (volts and amps on the engine strip)"
   }
  ],
  "disclaimer": true,

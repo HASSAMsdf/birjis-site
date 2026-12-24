@@ -71,8 +71,8 @@
     },
     {
      "at": 0.8,
-     "text": "ينقطع الكابل قبل الناقل: تتوقف كل الفروع معاً، مع أن الأجهزة نفسها سليمة.",
-     "text_en": "The cable before the bus breaks: all the branches stop together, although the units themselves are good."
+     "text": "ينقطع الكابل قبل الناقل: يتوقف الفرعان الباقيان معاً، مع أن جهازيهما سليمان.",
+     "text_en": "The cable before the bus breaks: the two remaining branches stop together, although their units are good."
     }
    ]
   },
@@ -80,7 +80,7 @@
    "type": "text",
    "heading": "مقاومة أكثر، ومجموع أقل!",
    "heading_en": "More resistors, less resistance!",
-   "text": "هنا يخطئ كثيرون. في التوالي تزيد المقاومة الكلية كلما أضفت جزءاً. وفي التوازي تنقص، لأنك تفتح طريقاً جديداً للتيار. في المثال السابق مقاومة كل فرع {{fact:ex.par_r}}، والمقاومة الكلية {{fact:ex.par_rt}} فقط. والقاعدة: المجموع أصغر دائماً من أصغر فرع.\n\nالمعنى العملي: كل مفتاح ترفعه في القمرة ينزل المقاومة التي يراها المولد، فيرتفع التيار الذي يعطيه.",
+   "text": "هنا يخطئ كثيرون. في التوالي تزيد المقاومة الكلية كلما أضفت جزءاً. وفي التوازي تنقص، لأنك تفتح طريقاً جديداً للتيار. في المثال السابق مقاومة كل فرع {{fact:ex.par_r}}، والمقاومة الكلية {{fact:ex.par_rt}} فقط. والقاعدة: المجموع أصغر دائماً من أصغر فرع.\n\nالمعنى العملي: كل مفتاح ترفعه في القمرة يخفض المقاومة التي يراها المولد، فيرتفع التيار الذي يعطيه.",
    "text_en": "Many people go wrong here. In series the total resistance grows with every part you add. In parallel it falls, because you are opening a new path for the current. In the example above each branch has {{fact:ex.par_r}}, and the total resistance is only {{fact:ex.par_rt}}. The rule: the total is always smaller than the smallest branch.\n\nWhat it means in practice: every switch you turn on in the cockpit lowers the resistance that the alternator sees, so the current that it delivers goes up."
   },
   {
@@ -98,13 +98,13 @@
     "جهاز واحد لا يعمل وجيرانه على الناقل نفسه يعملون: العطل داخل فرعه. اتبع سلسلته كما في E130.",
     "كل أجهزة ناقل واحد لا تعمل: العطل قبل القضيب، في الكابل أو القاطع الذي يغذيه.",
     "كل الأجهزة ضعيفة معاً: المصدر، أو وصلة في الكابل المشترك الذي يمر فيه المجموع كله.",
-    "قاطع واحد يفصل من جديد: قصر أو حمل زائد في ذلك الفرع وحده."
+    "قاطع واحد مفصول: قصر أو حمل زائد في ذلك الفرع وحده، فلا تُعده قبل أن تعرف السبب (E092)."
    ],
    "items_en": [
     "One unit does not work and its neighbors on the same bus do: the fault is inside its branch. Follow its chain as in E130.",
     "No unit on one bus works: the fault is before the bar, in the cable or the breaker that feeds it.",
     "All the units are weak together: the source, or a joint in the shared cable that carries the whole sum.",
-    "One breaker keeps opening: a short circuit or an overload in that branch alone."
+    "One breaker has opened: a short circuit or an overload in that branch alone; do not reset it before you know the cause (E092)."
    ]
   },
   {

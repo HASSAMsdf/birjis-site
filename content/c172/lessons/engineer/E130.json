@@ -147,8 +147,8 @@
    "tone": "safety",
    "title": "القياس والدائرة حية",
    "title_en": "Measuring on a live circuit",
-   "text": "قياس الهبوط يحتاج دائرة تعمل. أبعد الخواتم والساعة، وأبقِ طرفي المقياس معزولين عن الهيكل: طرف ينزلق من مرابط الناقل إلى المعدن يصنع قصراً. ولا تقس في حجرة فيها أبخرة وقود، واتبع خطوات دليل الصيانة.",
-   "text_en": "Measuring a drop needs a working circuit. Take off rings and watch, and keep the meter leads clear of the airframe: a lead that slips from a bus terminal onto the metal makes a short circuit. Do not measure in a bay with fuel vapor, and follow the steps of the maintenance manual."
+   "text": "قياس الهبوط يحتاج دائرة تعمل. أبعد الخواتم والساعة، وأبقِ طرفي المقياس معزولين عن الهيكل: رأس معدني يلمس مربط الناقل ومعدن الهيكل في اللحظة نفسها يصنع قصراً. ولا تقس في حجرة فيها أبخرة وقود، واتبع خطوات دليل الصيانة.",
+   "text_en": "Measuring a drop needs a working circuit. Take off rings and watch, and keep the meter leads clear of the airframe: a metal tip that touches a bus terminal and the metal of the airframe at the same moment makes a short circuit. Do not measure in a bay with fuel vapor, and follow the steps of the maintenance manual."
   },
   {
    "type": "text",
@@ -314,7 +314,11 @@
   },
   {
    "id": "IM",
-   "loc": "Section 7, p. 7-29 to 7-39 (24-volt battery, exterior lighting)"
+   "loc": "Section 7, p. 7-29 (24-volt battery) and p. 7-37 (exterior lighting)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-46 (Figure 7-7, sheet 2) and p. 7-54 (landing light breaker on bus 1)"
   }
  ],
  "disclaimer": true,

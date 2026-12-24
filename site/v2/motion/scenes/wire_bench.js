@@ -14,7 +14,7 @@ export default {
     const x0 = 34 * z, full = W - 34 * z - x0, wl = full * (0.5 + 0.5 * L), x1 = x0 + wl, y = H * 0.27, rw = 13 * z * Math.sqrt(1 + A), by = y + 46 * z;
     box(g, 12 * z, by, W - 24 * z, 9 * z, 3, mix(C.panel, C.struct, 0.5), C.muted, 1.2); const n = 12; for (let i = 0; i <= n; i++) line(g, [[x0 + full * i / n, by + 9 * z], [x0 + full * i / n, by + (i % 6 ? 14 : 19) * z]], C.muted, 1.3);
     // leads: from the plus of the battery to the left clamp, from the right clamp through the ammeter back to the minus
-    const ly = H - 60 * z, bx = 28 * z, bw = 62 * z, bh = 44 * z, dx = W * 0.5, dr = Math.min(52 * z, (H - by - 40 * z) * 0.4), dy = by + 34 * z + dr, low = H - 16 * z, thin = { w: 4 * z, gap: 22 * z, bare: true }, pl = [[bx + bw * 0.22, ly - 6 * z], [bx + bw * 0.22, by + 30 * z], [x0 - 18 * z, by + 30 * z], [x0 - 18 * z, y], [x0, y]], pr = [[x1, y], [x1 + 18 * z, y], [x1 + 18 * z, by + 30 * z], [dx + dr + 26 * z, by + 30 * z], [dx + dr + 26 * z, dy], [dx + dr, dy]], pb = [[dx - dr, dy], [dx - dr - 16 * z, dy], [dx - dr - 16 * z, low], [bx + bw * 0.78, low], [bx + bw * 0.78, ly - 6 * z]];
+    const ly = H - 60 * z, bx = 28 * z, bw = 62 * z, bh = 44 * z, dx = W * 0.5, dr = Math.min(52 * z, (H - by - 40 * z) * 0.4), dy = by + 34 * z + dr, thin = { w: 4 * z, gap: 22 * z, bare: true }, pl = [[bx + bw * 0.22, ly - 6 * z], [bx + bw * 0.22, by + 30 * z], [x0 - 18 * z, by + 30 * z], [x0 - 18 * z, y], [x0, y]], pr = [[x1, y], [x1 + 18 * z, y], [x1 + 18 * z, by + 30 * z], [dx + dr + 26 * z, by + 30 * z], [dx + dr + 26 * z, dy], [dx + dr, dy]], pb = [[dx - dr, dy], [dx - dr - 16 * z, dy], [dx - dr - 16 * z, ly - 18 * z], [bx + bw * 0.78, ly - 18 * z], [bx + bw * 0.78, ly - 6 * z]];
     for (const q of [pl, pr, pb]) { line(g, q, C.struct, 4 * z); pipe(g, q, C, C.accent, 1, k, thin); }
     for (const x of [x0, x1]) { box(g, x - 9 * z, y - 24 * z, 18 * z, by - y + 24 * z, 3, mix(C.panel, C.struct, 0.6), C.muted, 1.4); disc(g, x, y - 24 * z, 6 * z, C.struct, C.ink, 1.2); }
     // the wire: a tube with its section drawn at the right end; the heat is a glow, the joint a green-white waist
@@ -31,6 +31,6 @@ export default {
     const gx = W - 52 * z, gh = 2 * dr, gy = dy - dr + 8 * z, gw = 24 * z; box(g, gx, gy, gw, gh, 5, mix(C.panel, C.bg, 0.4), C.muted, 1.4); const v = cl(r / 2.6, 0, 1); g.fillStyle = b > 0.5 ? C.power : C.sys; g.fillRect(gx + 3, gy + gh - 3 - (gh - 6) * v, gw - 6, (gh - 6) * v); line(g, [[gx - 6 * z, gy + gh - 3 - (gh - 6) / 2.6], [gx + gw + 6 * z, gy + gh - 3 - (gh - 6) / 2.6]], C.ink, 2, { dash: [4, 3] }); T.keep([gx, gy, gw, gh]); T("المقاومة", gx + gw / 2, gy + gh, { at: "b", d: 2, c: b > 0.5 ? C.power : C.sys });
     // what changed
     const say = (t, c) => T(t, x0 + wl / 2, y - Math.max(rw, 14 * z), { at: "t", d: 12 * z, c }); if (p < 0.2) say("السلك", C.ink); else if (p < 0.4) { say("ضعف الطول", C.accent); arrow(g, x0 + wl * 0.5 + 70 * z, y - 33 * z, x1, y - 33 * z, C.accent, 2.4, 9); arrow(g, x0 + wl * 0.5 - 70 * z, y - 33 * z, x0, y - 33 * z, C.accent, 2.4, 9); } else if (p < 0.6) say("ضعف المقطع", C.accent); else if (p < 0.8) say("السلك ساخن", C.accent); else if (b > 0.3) say("وصلة متآكلة", C.power);
-    T("الجهد نفسه", bx + bw / 2, ly - 8 * z, { at: "t", d: 8 * z, c: C.hyd });
+    T("الجهد نفسه", bx + bw, ly + bh / 2, { at: "r", d: 9 * z, c: C.hyd });
   },
 };

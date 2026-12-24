@@ -15,13 +15,13 @@
  "objectives_ar": [
   "أن يحسب قدرة حمل من جهده وتياره.",
   "أن يشرح لماذا تتضاعف الحرارة أربع مرات حين يتضاعف التيار.",
-  "أن يميز بين الجزء الأسخن في سلسلة والجهاز الأكبر قدرة على ناقل.",
+  "أن يميز بين الجزء الذي تتولد فيه أكبر حرارة في سلسلة والجهاز الأكبر قدرة على ناقل.",
   "أن يشرح كيف يفصل القاطع الحراري قبل أن يحترق عازل السلك."
  ],
  "objectives_en": [
   "Work out the power of a load from its voltage and current.",
   "Explain why the heat becomes four times as great when the current doubles.",
-  "Tell the hottest part of a series chain from the unit with the most power on a bus.",
+  "Tell the part of a series chain where the most heat is made from the unit with the most power on a bus.",
   "Explain how a thermal breaker opens before the insulation of the wire burns."
  ],
  "summary_ar": "التيار نفسه يمر في أنبوب بيتو وفي سلكه، فلماذا يسخن الأول وحده؟ القدرة جهد في تيار، والحرارة تتبع مربع التيار، والقاطع ينحني قبل أن يحترق العازل.",
@@ -52,8 +52,8 @@
    "type": "text",
    "heading": "أين تظهر الحرارة؟",
    "heading_en": "Where does the heat appear?",
-   "text": "عندك الآن سؤالان مختلفان، ولكل منهما جواب.\n\nداخل سلسلة واحدة التيار واحد، فالجزء الأكبر مقاومة هو الأسخن. ملف التسخين في أنبوب بيتو مقاومته أكبر بكثير من سلكه، فتظهر الحرارة فيه لا في السلك. وطرف سلك مرتخٍ أو متآكل صار هو أيضاً مقاومة صغيرة، وكل حرارته في بقعة ضيقة، فيحترق الطرف وبقية السلك سليم.\n\nأما على الناقل فالجهد واحد، والجهاز الأقل مقاومة هو الذي يأخذ القدرة الأكبر، لأنه يسحب تياراً أكبر. مثاله: {{fact:ex.pow_r2}} على {{fact:ex.pow_v}} تأخذ {{fact:ex.pow_w4}}، ونصف هذه المقاومة يأخذ ضعف القدرة.",
-   "text_en": "You now have two different questions, and each has its own answer.\n\nInside one series chain the current is the same, so the part with the most resistance is the hottest. The heating element in the pitot tube has far more resistance than its wire, so the heat appears in the element and not in the wire. A loose or corroded wire end has also become a small resistance, and all its heat is in one narrow spot, so the end burns while the rest of the wire is good.\n\nOn the bus, however, the voltage is the same, and the unit with less resistance takes more power, because it draws more current. For example, {{fact:ex.pow_r2}} on {{fact:ex.pow_v}} takes {{fact:ex.pow_w4}}, and half that resistance takes twice the power."
+   "text": "عندك الآن سؤالان مختلفان، ولكل منهما جواب.\n\nداخل سلسلة واحدة التيار واحد، فالجزء الأكبر مقاومة هو الذي تتولد فيه أكبر حرارة. ملف التسخين في أنبوب بيتو مقاومته أكبر بكثير من سلكه، فتظهر الحرارة فيه لا في السلك. وطرف سلك مرتخٍ أو متآكل صار هو أيضاً مقاومة صغيرة، وكل حرارته في بقعة ضيقة، فيحترق الطرف وبقية السلك سليم.\n\nأما على الناقل فالجهد واحد، والجهاز الأقل مقاومة هو الذي يأخذ القدرة الأكبر، لأنه يسحب تياراً أكبر. مثاله: {{fact:ex.pow_r2}} على {{fact:ex.pow_v}} تأخذ {{fact:ex.pow_w4}}، ونصف هذه المقاومة يأخذ ضعف القدرة.",
+   "text_en": "You now have two different questions, and each has its own answer.\n\nInside one series chain the current is the same, so the part with the most resistance is where the most heat is made. The heating element in the pitot tube has far more resistance than its wire, so the heat appears in the element and not in the wire. A loose or corroded wire end has also become a small resistance, and all its heat is in one narrow spot, so the end burns while the rest of the wire is good.\n\nOn the bus, however, the voltage is the same, and the unit with less resistance takes more power, because it draws more current. For example, {{fact:ex.pow_r2}} on {{fact:ex.pow_v}} takes {{fact:ex.pow_w4}}, and half that resistance takes twice the power."
   },
   {
    "type": "motion",
@@ -88,8 +88,8 @@
    "type": "text",
    "heading": "حرارة نريدها وحرارة نهرب منها",
    "heading_en": "Heat we want and heat we avoid",
-   "text": "في 172S حرارة مطلوبة: ملف أنبوب بيتو، وفتيل المصباح الذي يتوهج لأنه ساخن جداً. وكل ما عدا ذلك ضائع: حرارة الأسلاك والوصلات والمولد نفسه.\n\nوالقاطع يستعمل الحرارة ليحميك منها. في النوع الحراري شريط من معدنين ملتصقين، يمر فيه التيار. إن زاد التيار سخن الشريط، وتمدد معدن منه أكثر من الآخر فانحنى، وأفلت المزلاج فانفتحت الدائرة قبل أن يحترق عازل السلك. والقصر أسوأ الحالات: مقاومة شبه معدومة، فتيار هائل، فحرارة بمربعه خلال لحظات. تفاصيل القواطع وأسباب فصلها في E092.",
-   "text_en": "The 172S has heat that is wanted: the element in the pitot tube, and the filament of a lamp, which glows because it is very hot. All the rest is waste: the heat of the wires, of the joints and of the alternator itself.\n\nThe breaker uses heat to protect you from heat. In the thermal type there is a strip of two metals bonded together, and the current passes through it. If the current is too large the strip gets hot, one metal expands more than the other, so the strip bends and lets go of the catch, and the circuit opens before the wire's insulation burns. A short circuit is the worst case: almost no resistance, so a huge current, so heat by its square within moments. The details of breakers and why they open are in E092."
+   "text": "في 172S حرارة مطلوبة: ملف أنبوب بيتو، وفتيل المصباح المتوهج، فهو يضيء لأنه ساخن جداً. وكل ما عدا ذلك ضائع: حرارة الأسلاك والوصلات والمولد نفسه.\n\nوالقاطع يستعمل الحرارة ليحميك منها. في النوع الحراري شريط من معدنين ملتصقين، يمر فيه التيار. إن زاد التيار سخن الشريط، وتمدد معدن منه أكثر من الآخر فانحنى، وأفلت المزلاج فانفتحت الدائرة قبل أن يحترق عازل السلك. والقصر أسوأ الحالات: مقاومة شبه معدومة، فتيار هائل، فحرارة بمربعه خلال لحظات. تفاصيل القواطع وأسباب فصلها في E092.",
+   "text_en": "The 172S has heat that is wanted: the element in the pitot tube, and the filament of an incandescent lamp, which gives light because it is very hot. All the rest is waste: the heat of the wires, of the joints and of the alternator itself.\n\nThe breaker uses heat to protect you from heat. In the thermal type there is a strip of two metals bonded together, and the current passes through it. If the current is too large the strip gets hot, one metal expands more than the other, so the strip bends and lets go of the catch, and the circuit opens before the wire's insulation burns. A short circuit is the worst case: almost no resistance, so a huge current, so heat by its square within moments. The details of breakers and why they open are in E092."
   },
   {
    "type": "steps",
@@ -305,7 +305,7 @@
   },
   {
    "id": "NAV3-IM",
-   "loc": "Section 7 (pitot heat switch and breaker, electrical buses)"
+   "loc": "Section 7, p. 7-46 (Figure 7-7, sheet 2: pitot heat breaker and switch on bus 2) and p. 7-59 (pitot heat)"
   }
  ],
  "disclaimer": true,

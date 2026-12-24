@@ -96,14 +96,14 @@
    "type": "text",
    "heading": "مقاس السلك",
    "heading_en": "The size of a wire",
-   "text": "يُقاس سلك الطائرة بمقاس السلك الأمريكي (American wire gauge, AWG). انتبه: الرقم الأكبر يعني سلكاً أرفع. السلك بالمقاس 20 أرفع بكثير من المقاس 10، ومقاومة الطول نفسه منه نحو عشرة أضعاف.\n\nلذلك لا يختار المهندس المقاس بالعين. الجداول تنظر إلى التيار الذي سيمر، وإلى طول السلك من المصدر إلى الجهاز، ثم تعطي أرفع سلك يبقى الهبوط والحرارة فيه ضمن المسموح. والدرس E092 يشرح لماذا يُختار القاطع بعد ذلك ليحمي السلك.",
-   "text_en": "Aircraft wire is sized by the American wire gauge (AWG). Careful: a larger number means a thinner wire. Wire of size 20 is much thinner than size 10, and the same length of it has about ten times the resistance.\n\nSo a technician does not choose the size by eye. The tables look at the current that will flow and at the length of the wire from the source to the unit, and then give the thinnest wire in which the drop and the heat stay within what is allowed. Lesson E092 explains why the breaker is then chosen to protect the wire."
+   "text": "يُقاس سلك الطائرة بمقاس السلك الأمريكي (American wire gauge, AWG). انتبه: الرقم الأكبر يعني سلكاً أرفع. السلك بالمقاس 20 أرفع بكثير من المقاس 10، ومقاومة الطول نفسه منه نحو عشرة أضعاف.\n\nلذلك لا يختار المهندس المقاس بالعين. الجداول تنظر إلى التيار الذي سيمر، وإلى طول السلك من المصدر إلى الجهاز، ثم تعطي أرفع سلك يبقى الهبوط والحرارة فيه ضمن المسموح. وهذا جواب سؤالنا الأول: تيار البادئ كبير جداً، فلو مر في سلك رفيع لضاع فيه جزء كبير من الجهد وسخن السلك. وتيار الضوء صغير، فيكفيه سلك رفيع. والدرس E092 يشرح لماذا يُختار القاطع بعد ذلك ليحمي السلك.",
+   "text_en": "Aircraft wire is sized by the American wire gauge (AWG). Careful: a larger number means a thinner wire. Wire of size 20 is much thinner than size 10, and the same length of it has about ten times the resistance.\n\nSo a technician does not choose the size by eye. The tables look at the current that will flow and at the length of the wire from the source to the unit, and then give the thinnest wire in which the drop and the heat stay within what is allowed. This answers our first question: the starter current is very large, so in a thin wire a large part of the voltage would be lost and the wire would get hot. The current of a light is small, so a thin wire is enough for it. Lesson E092 explains why the breaker is then chosen to protect the wire."
   },
   {
    "type": "text",
    "heading": "مقاومة نريدها ومقاومة لا نريدها",
    "heading_en": "Resistance we want, resistance we do not want",
-   "text": "في 172S مقاومات وُضعت عمداً. في اللوحة التناظرية يقرأ مؤشر حرارة الزيت مجساً في علبة ملحقات المحرك تتغير مقاومته مع الحرارة. ومرسل كمية الوقود مقاومة متغيرة تحركها عوامة، كما في E082. وضوء الخرائط أسفل مقود القيادة تعتّمه مقاومة متغيرة تديرها بإصبعك.\n\nوالمقاومة الأخرى تأتي وحدها: طرف مرتخٍ، أو سطح تأريض (Grounding) عليه تآكل أو طلاء، أو كبسة ضعيفة دخلتها الرطوبة. طريق كان واسعاً صار ضيقاً في نقطة واحدة. وهي لا تظهر للعين دائماً، لكنها تقلل التيار في الدائرة كلها.",
+   "text": "في 172S مقاومات وُضعت عمداً. في اللوحة التناظرية يقرأ مؤشر حرارة الزيت مجساً في علبة ملحقات المحرك تتغير مقاومته مع الحرارة. ومرسل كمية الوقود مقاومة متغيرة تحركها عوامة، كما في E082. وضوء الخرائط أسفل عجلة التحكم تعتّمه مقاومة متغيرة تديرها بإصبعك.\n\nوالمقاومة الأخرى تأتي وحدها: طرف مرتخٍ، أو سطح تأريض (Grounding) عليه تآكل أو طلاء، أو كبسة ضعيفة دخلتها الرطوبة. طريق كان واسعاً صار ضيقاً في نقطة واحدة. وهي لا تظهر للعين دائماً، لكنها تقلل التيار في الدائرة كلها.",
    "text_en": "The 172S has resistances put there on purpose. On the analog panel, the oil temperature indicator reads a probe in the engine accessory case whose resistance changes with temperature. The fuel quantity transmitter is a variable resistor moved by a float, as in E082. And the map light under the control wheel is dimmed by a variable resistor that you turn with a finger.\n\nThe other kind comes by itself: a loose terminal, a grounding surface with corrosion or paint on it, a weak crimp that let moisture in. A road that was wide has become narrow at one point. You cannot always see it, but it cuts the current in the whole circuit."
   },
   {
@@ -296,7 +296,7 @@
   },
   {
    "id": "GEN",
-   "loc": "Chapter 12, p. 12-81 to 12-82 (checking resistance, source removed)"
+   "loc": "Chapter 12, p. 12-80 to 12-82 (ohmmeter with its own battery, checking resistance, source removed)"
   },
   {
    "id": "AC43.13",
