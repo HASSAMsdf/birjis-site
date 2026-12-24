@@ -3539,20 +3539,6 @@
    "parent": "nose_gear_strut"
   },
   {
-   "no": 389,
-   "id": "strut_metering_pin",
-   "group": "DD",
-   "group_title_ar": "العجلات والمكابح من الداخل",
-   "name_en": "Strut metering pin",
-   "name_ar": "إبرة تنظيم التدفق في الدعامة",
-   "ata": "32",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "TEARDOWN",
-   "parent": "nose_gear_strut"
-  },
-  {
    "no": 390,
    "id": "strut_seal",
    "group": "DD",
