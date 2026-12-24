@@ -620,7 +620,10 @@ async function flightCode() {
   // ---- geometry: the drawn model (content/c172/model-nodes.json, the C7M boxes) placed as 186j places it, and the CG range
   const GEO = rd("content/c172/model-nodes.json").geometry, box = (id) => { const g = GEO[id]; if (!g) throw new Error(`flight: model part ${id} missing from content/c172/model-nodes.json`); return g; };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity; for (const g of Object.values(GEO)) { x0 = Math.min(x0, g.center[0] - g.size[0] / 2); x1 = Math.max(x1, g.center[0] + g.size[0] / 2); y0 = Math.min(y0, g.center[1] - g.size[1] / 2); }
-  const cw = box("cowling_baffling"), fu = box("fuselage"), mw = box("main_wheel_tire"), nw = box("nose_wheel_tire"), se = box("seats_rails");
+  const cw = box("cowling_baffling"), fu = box("fuselage"), mw = box("main_wheel_tire"), nw = box("nose_wheel_tire");
+  // the seats as a whole: the rails and the three seats, each a part of its own
+  const SEATS = ["seats_rails", "pilot_seat", "front_passenger_seat", "rear_seat"], span = (i, k) => SEATS.map(box).map((g) => g.center[i] + (k * g.size[i]) / 2), se = { center: [], size: [] };
+  for (const i of [0, 1, 2]) { const a = Math.min(...span(i, -1)), b = Math.max(...span(i, 1)); se.center.push((a + b) / 2); se.size.push(b - a); }
   // the datum is the LOWER front face of the firewall: on the drawing the cowling's joint line is stepped, its lower part (where the nose
   // strut meets the fuselage) ahead of the upper one, so the cowling box's aft face is not the datum. The model's data file gives it
   const dx = rd("data/c172s-training-values.json").values.find((v) => v.id === "cg.datum_x");
@@ -637,7 +640,7 @@ async function flightCode() {
   // cabin roof under the wing, so the pilot looks over the glare shield and the cowling; the seats box's top was below the cowling's top
   const dp = box("g1000_displays_gi275"), wk = box("wing_skin"), eyeY = (dp.center[1] + dp.size[1] / 2 + wk.center[1] - wk.size[1] / 2) / 2;
   if (!(eyeY > cw.center[1] + cw.size[1] / 2 && eyeY > dp.center[1] + dp.size[1] / 2 && eyeY < wk.center[1] - wk.size[1] / 2)) throw new Error("flight: the eye is not above the panel and the cowling and under the wing");
-  put(AC + "eye", "solve", [MD[3], "model:g1000_displays_gi275", "model:wing_skin", MD[4]], "pilot eye [right, up, back] in the app's model frame (nose at −L/2): the left front seat (left quarter, front half of the seats box), halfway up between the top of the instrument panel (the displays box) and the cabin roof under the wing (the wing skin's bottom)",
+  put(AC + "eye", "solve", [...SEATS.map((id) => "model:" + id), "model:g1000_displays_gi275", "model:wing_skin", MD[4]], "pilot eye [right, up, back] in the app's model frame (nose at −L/2): the left front seat (left quarter, front half of the box round the rails and the three seats), halfway up between the top of the instrument panel (the displays box) and the cabin roof under the wing (the wing skin's bottom)",
     [se.center[2] - se.size[2] / 4, eyeY - y0, (x0 + x1) / 2 - (se.center[0] + se.size[0] / 4)], { to: "the drawn model: over the glare shield and the cowling, under the wing (the seat view, 186o)" });
   for (const f of ["thTail", "qmax", "pmax", "rmax", "fin"]) put(AC + f, "shared", [SH("FPH_AC.b737." + f)], { thTail: "tail-strike pitch (deg)", qmax: "pitch-rate limit (rad/s)", pmax: "roll-rate limit (rad/s)", rmax: "ground yaw-rate limit (rad/s)", fin: "yaw stiffness (the c172 has no asymmetric thrust)" }[f] + ", as the 737", B737[f]);
 
