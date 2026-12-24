@@ -1,0 +1,20 @@
+[
+ {
+  "key": "ex.lead_nut_thread",
+  "value": "5/8",
+  "unit": "in",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-8",
+  "status": "needs_review",
+  "note": "Example: the 5/8-24 ignition lead nut (barrel thread diameter)."
+ },
+ {
+  "key": "ex.lead_nut_wrench",
+  "value": "3/4",
+  "unit": "in",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-8",
+  "status": "needs_review",
+  "note": "Example: wrench size on the 5/8-24 ignition lead nut."
+ }
+]

@@ -1,0 +1,37 @@
+// P121: the aircraft from behind, the slope of its wings enlarged. A gust lowers the right wing, the lift leans, the aircraft slides to the right and the air now comes from the right: one and the same air meets the right
+// wing from below and the left one from above (the two cuts show the angle and the lift of each wing), and the unequal lifts roll it level. Then the side area above the centre of gravity, pushed by that air, does the same.
+import { seg, lerp, alpha, mix, split, z1, tags, side, sky, cloud, line, arrow, poly, disc, fade, D2R } from "../draw.js";
+const bank = (p) => 16 * (seg(p, 0.17, 0.25) - seg(p, 0.65, 0.76)) + 15 * (seg(p, 0.8, 0.84) - seg(p, 0.93, 0.995)), slip = (p) => seg(p, 0.33, 0.4) * (1 - seg(p, 0.68, 0.77)) + seg(p, 0.83, 0.87) * (1 - seg(p, 0.95, 1)), dif = (p) => seg(p, 0.5, 0.58) * (1 - seg(p, 0.67, 0.76));
+const FOIL = [[-0.5, 0], [-0.47, -0.055], [-0.3, -0.115], [0, -0.108], [0.28, -0.055], [0.5, 0], [0.2, 0.012], [-0.4, 0.035]];
+export default {
+  id: "dihedral_return", kind: "flight", dur: 26,
+  labels: { "الزاوية الزوجية": "Dihedral", "مكبّرة هنا": "Enlarged here", "الرفع": "Lift", "هبّة": "Gust", "الانزلاق الجانبي": "Sideslip", "هواء من الجانب": "Air from the side", "الجناح الأيسر": "Left wing", "الجناح الأيمن": "Right wing", "زاوية الهجوم": "Angle of attack", "يعود إلى الاستواء": "Rolls level", "مركز الثقل": "Center of gravity", "فوق مركز الثقل": "Above the center" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const [A, B] = split(W, H, 0.6), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0, b = bank(p), s = slip(p), d = dif(p), keel = p > 0.785, cs = Math.cos(b * D2R), sn = Math.sin(b * D2R), dh = Math.tan(lerp(3, 11, seg(p, 0.03, 0.11)) * D2R);
+    const u = Math.min(A[2] * 0.8, A[3] * 1.5) / 11, x = A[0] + A[2] * 0.5 + 10 * z * s, y = A[1] + A[3] * (wide ? 0.52 : 0.6) + 4 * z * s, M = (a, c) => [x + (a * cs - c * sn) * u, y + (a * sn + c * cs) * u], wy = (a) => -0.14 - Math.abs(a) * dh;   // M: a point of the aircraft in metres, a to its right, c down; wy: the wing's height there
+    const V = (a, e, c, w = 3.4) => arrow(g, ...a, ...e, c, w * z, w * 2.8 * z), cg = (X, Y) => { disc(g, X, Y, 5 * z, C.bg, C.ink, 2 * z); disc(g, X, Y, 2 * z, C.ink); };
+    g.save(); g.beginPath(); g.rect(...A); g.clip(); sky(g, ...A, C); cloud(g, A[0] + (0.95 - seg(p, 0.33, 0.75) * 0.4) * A[2], A[1] + 0.14 * A[3], 60 * z, C, { c: mix(C.bg, C.ink, 0.24) });
+    const f = mix(C.panel, C.struct, 0.42), e = mix(C.panel, C.ink, 0.6), pl = (q, F = f, E = e) => poly(g, q.map((v) => M(...v)), F, E, 1.4), rod = (a, c, i, j, w) => line(g, [M(a, c), M(i, j)], e, w * u), hot = keel && s > 0.3;
+    for (const k of [-1, 1]) { rod(k * 0.4, 1.35, k * 1.36, 1.72, 0.12); rod(k * 1.36, 1.6, k * 1.36, 1.92, 0.2); rod(k * 0.48, 1.05, k * 2.6, wy(2.6), 0.09); }
+    pl([[-0.52, 0.1], [0.52, 0.1], [0.56, 0.8], [0.42, 1.36], [-0.42, 1.36], [-0.56, 0.8]]); const hc = hot ? [alpha(C.accent, 0.6), C.accent] : []; if (hot) pl([[-0.52, 0.1], [0.52, 0.1], [0.56, 0.72], [-0.56, 0.72]], ...hc);
+    for (const k of [-1, 1]) pl([[0, -0.14], [k * 5.5, wy(5.5) - 0.04], [k * 5.5, wy(5.5) + 0.08], [k * 0.5, 0.12], [0, 0.12]]); rod(-1.72, 0.7, 1.72, 0.7, 0.1); pl([[-0.07, -0.85], [0.07, -0.85], [0.08, 0.7], [-0.08, 0.7]], ...hc);
+    fade(g, seg(p, 0.02, 0.06) * (1 - seg(p, 0.17, 0.2)), () => { for (const k of [-1, 1]) { pl([[k * 0.5, 0.1], [k * 5.5, wy(5.5) + 0.1], [k * 5.5, 0.1]], alpha(C.accent, 0.4), null); line(g, [M(k * 0.5, 0.1), M(k * 5.6, 0.1)], C.ink, 1.3, { dash: [4, 4] }); } }); if (p > 0.05 && p < 0.17) { T("الزاوية الزوجية", ...M(3.9, 0.1), { at: "b", d: 6, c: C.accent }); T("مكبّرة هنا", ...M(-3.9, 0.1), { at: "b", d: 6, c: C.muted }); }
+    // the lift of each wing, square to the wings; the gust; the pull of the leaning lift
+    const LEN = A[3] * 0.24 / u, up = wy(2.6), Y = M(4.4, 0)[1] - u * 1.4; if (!keel) { for (const k of [-1, 1]) V(M(k * 2.6, up), M(k * 2.6, up - LEN * (1 + k * 0.42 * d)), C.hyd, 3.7); if (p < 0.16 || p > 0.27 && p < 0.64) T("الرفع", ...M(2.6, up - LEN * 0.8), { at: "r", d: 9, c: C.hyd }); }
+    const gu = seg(p, 0.165, 0.19) * (1 - seg(p, 0.25, 0.27)), mv = seg(p, 0.25, 0.29) * (1 - seg(p, 0.62, 0.67)); fade(g, gu, () => { for (const k of [4, 4.8]) V([x + k * u, Y - 26 * z], [x + k * u, Y], C.accent); }); if (gu > 0.6) T("هبّة", x + 4.4 * u, Y - 26 * z, { at: "t", d: 3, c: C.accent });
+    fade(g, mv, () => V(M(0.9, 2.3), M(3, 2.3), C.accent, 4.4)); if (mv > 0.6 && p > 0.33) T("الانزلاق الجانبي", ...M(0.9, 2.3), { at: "lb", d: 8, c: C.accent });
+    // the air from the side, along the line from tip to tip: under the right wing, on top of the left one
+    fade(g, s, () => { if (keel) for (const c of [-0.68, -0.1, 0.42]) V(M(3.1, c), M(c > 0.2 ? 0.7 : 0.18, c), C.ctrl); else for (const c of [-0.45, -0.75, -1.02]) { const a = (-c - 0.14) / dh, q = 0.35 * Math.sin(p * 90 + c * 9); V(M(a + 2.2 + q, c), M(a + 0.1, c), C.ctrl, 2.8); V(M(1.7 - a + q, c), M(0.05 - a, c), C.ctrl, 2.8); } });
+    if (s > 0.6 && p < 0.66) T("هواء من الجانب", A[0] + A[2] - 6, wide ? M(5.5, 0)[1] + 60 * z : A[1] + A[3] * 0.9, { at: "l", d: 0, c: C.ctrl });
+    const back = seg(p, 0.65, 0.68) * (1 - seg(p, 0.775, 0.785)) + seg(p, 0.92, 0.94), q = [1.8, 1, 0.2, -0.6, -2].map((a) => [x + (5.75 - a * a * 0.1) * u, y + a * u]); fade(g, back, () => { line(g, q.slice(0, 4), C.hyd, 3.4 * z); V(q[3], q[4], C.hyd); }); if (back > 0.6) T("يعود إلى الاستواء", x + 4 * u, y + 2 * u, { at: "b", d: 4, c: C.hyd });
+    if (keel) cg(...M(0, 0.86)); g.restore(); line(g, wide ? [[B[0], 10], [B[0], H - 10]] : [[10, B[1]], [W - 10, B[1]]], C.line, 1.2);
+    if (!keel) { // the two wings in section, nose to the left: the angle between the chord and the air, and the lift
+      const c = Math.min(B[2] * (wide ? 0.46 : 0.27), B[3] * (wide ? 0.32 : 0.6)); for (const k of [-1, 1]) {
+        const X = B[0] + B[2] * (wide ? 0.68 : k < 0 ? 0.33 : 0.82), Y = B[1] + B[3] * (wide ? (k < 0 ? 0.35 : 0.83) : 0.68), w = (9 + k * 7 * d) * D2R, n = [X - c * 0.5, Y], K = c * 0.78, o = [n[0] - K * Math.cos(w), Y + K * Math.sin(w)], a = X - c * 0.16, t = Y - c * 0.12, L = c * (0.62 + k * 0.3 * d);
+        poly(g, [n, [n[0] - K, Y], o], alpha(C.accent, 0.45)); line(g, [n, [n[0] - K, Y]], C.ink, 1.3, { dash: [4, 4] }); V(o, n, d > 0.05 ? C.ctrl : C.sys, 3); poly(g, FOIL.map((v) => [X + v[0] * c, Y + v[1] * c]), mix(C.panel, C.struct, 0.6), C.ink, 1.8); V([a, t], [a, t - L], C.hyd, 3.7);
+        T.keep([X - c * 0.5, Y - c * 0.13, c, c * 0.18]); T(k < 0 ? "الجناح الأيسر" : "الجناح الأيمن", X + c * 0.06, Y + c * 0.05, { at: "b", d: 6, c: C.ink }); if (k > 0 && d > 0.5) T("زاوية الهجوم", n[0] - K * 0.55, Y, { at: "t", d: 6, c: C.accent }); } }
+    else { const l = Math.min(B[2] * 0.92, B[3] * (wide ? 1.6 : 2.4)), X = B[0] + B[2] * 0.5 - l * 0.13, Y = B[1] + B[3] * (wide ? 0.46 : 0.52), h = Y + l * 0.02, a = X - l * 0.065, t = [a + l * 0.42, h + l * 0.12]; side(g, X, Y, l, 0, C, {}); g.save(); g.beginPath(); g.rect(B[0], B[1], B[2], h - B[1]); g.clip(); side(g, X, Y, l, 0, C, { fill: mix(C.panel, C.accent, 0.6), edge: C.accent }); g.restore();
+      line(g, [[X - l * 0.36, h], [X + l * 0.62, h]], C.ink, 1.6, { dash: [4, 4] }); line(g, [[a, h], [a + l * 0.1, t[1]], [t[0] - 8, t[1]]], C.muted, 1.2); cg(a, h); T("مركز الثقل", ...t, { at: "c", c: C.ink }); T("فوق مركز الثقل", X + l * 0.2, Y - l * 0.1, { at: "t", d: 5, c: C.accent }); }
+  },
+};

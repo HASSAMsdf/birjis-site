@@ -1,0 +1,23 @@
+[
+ {
+  "id": "gyroscope",
+  "en": "Gyroscope",
+  "ar": "جيروسكوب",
+  "status": "needs_review",
+  "note": "قرص يدور بسرعة عالية داخل إطار؛ خاصيتاه الصلابة في الفراغ والمبادرة (PHAK 8-15)."
+ },
+ {
+  "id": "turn_and_slip_indicator",
+  "en": "Turn-and-slip indicator",
+  "ar": "مؤشر الانعطاف والانزلاق",
+  "status": "needs_review",
+  "note": "الجهاز الأقدم من منسق الانعطاف: إبرة وكرة، ويحس بالانعطاف وحده (PHAK 8-16)."
+ },
+ {
+  "id": "inclinometer",
+  "en": "Inclinometer (the ball)",
+  "ar": "مؤشر الميلان",
+  "status": "needs_review",
+  "note": "الأنبوب المقوّس والكرة تحت منسق الانعطاف؛ لا يقيس ميلان الطائرة (PHAK 8-18)."
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "tachometer",
+  "en": "Tachometer",
+  "ar": "عداد الدورات",
+  "status": "needs_review",
+  "note": "يبيّن دورات عمود المرفق في الدقيقة (PHAK 7-5، IM 7-20)."
+ }
+]

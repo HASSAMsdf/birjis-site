@@ -1,0 +1,29 @@
+[
+ {
+  "key": "drill.point_angle",
+  "value": "118",
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-12",
+  "status": "needs_review",
+  "note": "Twist drill, cutting angle for most drilling, both sides together"
+ },
+ {
+  "key": "drill.lip_clearance",
+  "value": "12–15",
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-13, Figure 11-19 (and p. 11-17, Figure 11-22)",
+  "status": "needs_review",
+  "note": "Heel angle, called lip clearance in the figure"
+ },
+ {
+  "key": "drill.pilot_from",
+  "value": "3/16",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-19",
+  "status": "needs_review",
+  "note": "Pilot drilling is recommended for holes of this size and larger"
+ }
+]

@@ -1,0 +1,337 @@
+{
+ "id": "P128",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 128,
+ "title_ar": "مقياس الارتفاع وضبط الضغط",
+ "title_en": "The altimeter and the pressure setting",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح كيف تقيس كبسولات مغلقة الارتفاع بلا أن تراه",
+  "أن تقرأ وجه المقياس ذي العقارب بالترتيب الصحيح",
+  "أن تقول ماذا يفعل زر الضبط بالعقارب",
+  "أن تفحص المقياس على الأرض قبل كل طيران"
+ ],
+ "objectives_en": [
+  "Explain how sealed capsules measure altitude without seeing it",
+  "Read the face with several hands in the right order",
+  "Say what the setting knob does to the hands",
+  "Check the altimeter on the ground before every flight"
+ ],
+ "summary_ar": "مقياس الارتفاع بارومتر يعرض الضغط على شكل أقدام. لا يفرّق بين طائرة تصعد وضغط يهبط، لذلك تعطيه أنت ضغط المكان بزر صغير. اقرأ العقرب القصير أولاً ثم الطويل، وقارن القراءة بارتفاع المطار قبل أن تتحرك.",
+ "summary_en": "The altimeter is a barometer that shows pressure as feet. It cannot tell a climbing aircraft from a falling pressure, so you give it the local pressure with a small knob. Read the short hand first and then the long one, and compare the reading with the field elevation before you move.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تركت الطائرة مساءً ومقياس الارتفاع يقرأ ارتفاع المطار تماماً. ترجع صباحاً، والطائرة في مكانها، لكن المقياس يقول إنها أعلى بمئات الأقدام. لم يلمسه أحد، ولم يتعطل. الذي تغيّر هو الهواء.\n\nفهم هذه القصة الصغيرة هو فهم الجهاز كله. ومن يطير دون أن يفهمها يحمل الخطأ نفسه معه إلى الجبل.",
+   "text_en": "In the evening you left the aircraft with the altimeter reading exactly the field elevation. In the morning the aircraft is in its place, but the altimeter says that it is hundreds of feet higher. Nobody has touched it, and it has not failed. What has changed is the air.\n\nTo understand this little story is to understand the whole instrument. Anyone who flies without understanding it carries the same error along to the mountain."
+  },
+  {
+   "type": "text",
+   "heading": "بارومتر يتكلم بالأقدام",
+   "heading_en": "A barometer that speaks in feet",
+   "text": "داخل مقياس الارتفاع (Altimeter) كومة كبسولات معدنية رقيقة، أُفرغت من الهواء وأُغلقت. لها مرونة كالنابض. يصل الضغط الساكن (Static pressure) إلى العلبة حولها ويعصرها. إذا صعدت الطائرة قلّ الضغط، فانتفخت الكبسولات قليلاً، وتحركت التروس والعقارب.\n\nالجهاز إذن يقيس الضغط وحده. وصانعه حوّل الضغط إلى أقدام على فرض أن الجو قياسي (راجع الدرس P045). فإذا لم يكن الجو كذلك، وجب أن تصحّح له.",
+   "text_en": "Inside the altimeter is a stack of thin metal capsules, emptied of air and sealed. They are elastic, like a spring. The static pressure reaches the case around them and squeezes them. When the aircraft climbs the pressure is lower, so the capsules swell a little and move the gears and the hands.\n\nSo the instrument measures only pressure. Its maker turned the pressure into feet on the assumption of a standard atmosphere (see lesson P045). If the atmosphere is not like that, you have to correct it."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تقرأ العقارب؟",
+   "title_en": "How do you read the hands?",
+   "items": [
+    "العقرب ذو المثلث، إن وُجد: عشرات الآلاف. في طيران التدريب يبقى قرب الصفر، لكن انظر إليه مرة.",
+    "العقرب القصير العريض: الآلاف. خذ الرقم الذي عبره، لا الرقم الذي يقترب منه. بين الواحد والاثنين تعني ألفاً وشيئاً.",
+    "العقرب الطويل: المئات. وكل علامة صغيرة بين رقمين عشرون قدماً.",
+    "اجمعها بصوتك: ألف، وستمئة. ثم انظر من جديد وتأكد."
+   ],
+   "items_en": [
+    "The hand with the triangle, if there is one: tens of thousands. In training flights it stays near zero, but look at it once.",
+    "The short wide hand: thousands. Take the number that it has passed, not the one that it is nearing. Between one and two means one thousand and something.",
+    "The long hand: hundreds. Each small mark between two numbers is twenty feet.",
+    "Put it together aloud: one thousand, six hundred. Then look again and make sure."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "نافذة الضغط والزر",
+   "heading_en": "The pressure window and the knob",
+   "text": "على الوجه نافذة صغيرة فيها ضغط ضبط مقياس الارتفاع (Altimeter setting)، وتسمى نافذة كولسمان. تدير الزر فيتحرك تدريج النافذة والعقارب معاً. إذا رفعت الضغط المضبوط زادت القراءة، وإذا أنزلته نقصت، بنسبة {{fact:isa.press_lapse}} تقريباً.\n\nمثال من دليل الطيران: طائرة واقفة، وهبط الضغط من {{fact:altset.before}} إلى {{fact:altset.after}}. يرتفع المقياس نحو {{fact:altset.rise}} دون أن تتحرك الطائرة. تضبط الضغط الجديد، فترجع القراءة إلى ارتفاع المطار.",
+   "text_en": "On the face is a small window with the altimeter setting, called the Kollsman window. When you turn the knob, the scale in the window and the hands move together. If you raise the setting the reading grows, and if you lower it the reading falls, at a rate of about {{fact:isa.press_lapse}}.\n\nAn example from the handbook: an aircraft is parked, and the pressure falls from {{fact:altset.before}} to {{fact:altset.after}}. The altimeter rises by about {{fact:altset.rise}} without the aircraft moving. You set the new pressure, and the reading goes back to the field elevation."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "altimeter_night",
+   "caption": "ليلة واحدة على الأرض",
+   "caption_en": "One night on the ground",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "تصعد الطائرة ويقل الضغط، فتنتفخ الكبسولات المفرّغة وتدور العقارب.",
+     "text_en": "The aircraft climbs and the pressure falls, so the sealed capsules swell and the hands turn."
+    },
+    {
+     "at": 0.18,
+     "show": 0.32,
+     "text": "اقرأ القصير أولاً: عبر الواحد ولم يصل إلى الاثنين. ألف، لا ألفان.",
+     "text_en": "Read the short hand first: it has passed one and has not reached two. One thousand, not two."
+    },
+    {
+     "at": 0.34,
+     "show": 0.48,
+     "text": "ثم الطويل: على الستة. ستمئة. المجموع ألف وستمئة قدم.",
+     "text_en": "Then the long one: on six. Six hundred. Together, one thousand six hundred feet."
+    },
+    {
+     "at": 0.55,
+     "show": 0.7,
+     "text": "الآن الطائرة على الأرض، وضغط الجو يهبط في الليل. الكبسولات لا تعرف السبب، فتنتفخ، ويصعد العقرب والطائرة واقفة.",
+     "text_en": "Now the aircraft is on the ground, and the pressure of the air falls during the night. The capsules do not know why; they swell, and the hand climbs while the aircraft stands still."
+    },
+    {
+     "at": 0.73,
+     "show": 0.85,
+     "text": "تضبط الضغط الجديد بالزر، فيرجع العقرب إلى ارتفاع المطار.",
+     "text_en": "You set the new pressure with the knob, and the hand goes back to the field elevation."
+    },
+    {
+     "at": 0.87,
+     "show": 1,
+     "text": "للزر مقياسه: بوصة كاملة تحرك العقرب القصير رقماً كاملاً. لذلك خطأ صغير في الضبط خطأ كبير في الارتفاع.",
+     "text_en": "The knob has its own scale: one full inch moves the short hand by one full number. So a small error in the setting is a large error in altitude."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "فحص ما قبل الطيران",
+   "title_en": "The check before flight",
+   "items": [
+    "خذ ضغط المطار من البرج أو من التقرير الآلي، واضبطه.",
+    "قارن القراءة بارتفاع المطار المنشور على الخريطة.",
+    "إذا زاد الفرق على {{fact:altset.tolerance}} فلا تعتمد عليه، وسلّمه إلى ورشة مرخّصة.",
+    "اضبط المقياس الاحتياطي على الضغط نفسه. ودوّن الضغط في ورقتك، لتقارنه بضغط المحطة التالية في الطريق."
+   ],
+   "items_en": [
+    "Get the pressure of the field from the tower or the automatic report, and set it.",
+    "Compare the reading with the field elevation published on the chart.",
+    "If the difference is more than {{fact:altset.tolerance}}, do not rely on it, and hand it over to a certificated repair station.",
+    "Set the standby altimeter to the same pressure. Write the pressure down, so that you can compare it with that of the next station on the way."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "المقياس ذو العقارب وزره في القمرة التقليدية",
+   "label_en": "The altimeter with hands and its knob in the classic cockpit",
+   "panel": "classic",
+   "hotspots": [
+    "altimeter",
+    "alt_static"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "الشريط وزر BARO على الشاشة",
+   "label_en": "The tape and the BARO knob of the display",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "crs_baro",
+    "standby_2017_2022"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "وعلى الشاشة الرقمية؟",
+   "heading_en": "And on the digital display?",
+   "text": "لا كبسولات هناك ولا عقارب. حاسوب بيانات الهواء يقيس الضغط الساكن نفسه، ويكتب الارتفاع رقماً داخل صندوق على الشريط، وتحته الضغط المضبوط. زال خطر قراءة العقرب الخطأ، لكن الباقي كما هو: الشريط أيضاً يصعد إذا هبط ضغط الجو، ويحتاج أيضاً إلى ضغط المطار من يدك.",
+   "text_en": "There are no capsules there and no hands. The air data computer measures the same static pressure and writes the altitude as a number in a box on the tape, with the pressure setting under it. The danger of misreading a hand is gone, but the rest is the same: the tape too climbs when the pressure of the air falls, and it too needs the field pressure from your hand."
+  },
+  {
+   "type": "show3d",
+   "label": "فتحة الضغط الساكن التي تغذيه، على جنب المقدمة الأيسر",
+   "label_en": "The static port that feeds it, on the left side of the nose",
+   "parts": [
+    "pitot_static"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "انتبه إلى الوحدة",
+   "title_en": "Mind the unit",
+   "text": "في بلد يُعطى الضغط ببوصات الزئبق، وفي بلد آخر بالهكتوباسكال. إذا سمعت رقماً لا يشبه ما في نافذتك فلا تخمّن، واسأل عن الوحدة. ضبط خاطئ يضعك أخفض بكثير مما تقرأ، ولا يظهر أي تحذير على الجهاز.",
+   "text_en": "In one country the pressure is given in inches of mercury, in another in hectopascals. If you hear a number that does not look like what is in your window, do not guess: ask for the unit. A wrong setting puts you much lower than you read, and the instrument shows no warning at all."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على الأرض، وأدرت الزر فزاد الضغط في النافذة. ماذا يحدث للعقارب، ولماذا؟",
+   "q_en": "You are on the ground and you turn the knob so that the pressure in the window grows. What do the hands do, and why?",
+   "a_ar": "تزيد القراءة. أنت قلت للجهاز إن الضغط عند مستوى البحر أعلى، والضغط حولك لم يتغير، فاستنتج أنك أبعد عن مستوى البحر، أي أعلى.",
+   "a_en": "The reading grows. You told the instrument that the pressure at sea level is higher, while the pressure around you has not changed, so it concludes that you are farther from sea level, that is, higher."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: قراءة العقرب القصير على الرقم القادم، فتزيد ألف قدم من خيالك. والثاني: ضبط المقياس الرئيسي ونسيان الاحتياطي. والثالث: تدوير الزر حتى تصح القراءة دون النظر إلى الضغط في النافذة، فيختفي عطل كان يجب أن تراه.\n\nالخلاصة: ضغط أقل يعني كبسولات أسمن ورقماً أكبر، سواء صعدت أم هبط ضغط الجو. أعطِ الجهاز ضغط مكانك، وتأكد منه على الأرض. وماذا تعني القراءة بعد ذلك؟ هذا موضوع الدرس P129.",
+   "text_en": "First mistake: reading the short hand as the coming number, which adds a thousand feet of imagination. Second: setting the main altimeter and forgetting the standby. Third: turning the knob until the reading is right without looking at the pressure in the window, which hides a fault that you should have seen.\n\nIn short: less pressure means thicker capsules and a larger number, whether you climb or the pressure of the atmosphere falls. Give the instrument the pressure of the place where you are, and check it on the ground. What does the reading mean after that? That is the subject of lesson P129."
+  }
+ ],
+ "key_terms": [
+  "altimeter",
+  "altimeter_setting",
+  "static_pressure",
+  "static_port",
+  "standard_atmosphere"
+ ],
+ "facts_used": [
+  "isa.press_lapse",
+  "altset.before",
+  "altset.after",
+  "altset.rise",
+  "altset.tolerance"
+ ],
+ "parts": [
+  "pitot_static",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "altimeter",
+  "altitude_tape",
+  "crs_baro",
+  "alt_static",
+  "standby_2017_2022"
+ ],
+ "quiz": [
+  {
+   "q_ar": "العقرب القصير بين الثلاثة والأربعة، والطويل على الاثنين. كم الارتفاع؟",
+   "q_en": "The short hand is between three and four, and the long one is on two. What is the altitude?",
+   "choices_ar": [
+    "أربعة آلاف ومئتا قدم",
+    "ثلاثة آلاف ومئتا قدم",
+    "ألفان وثلاثمئة قدم",
+    "ثلاثمئة وعشرون قدماً"
+   ],
+   "choices_en": [
+    "Four thousand two hundred feet",
+    "Three thousand two hundred feet",
+    "Two thousand three hundred feet",
+    "Three hundred and twenty feet"
+   ],
+   "answer": 1,
+   "explain_ar": "خذ من القصير الرقم الذي عبره، ومن الطويل المئات.",
+   "explain_en": "From the short hand take the number that it has passed, and from the long one the hundreds."
+  },
+  {
+   "q_ar": "هبط ضغط الجو والطائرة واقفة. ماذا يعرض المقياس قبل أن تضبطه؟",
+   "q_en": "The pressure of the air has fallen while the aircraft is parked. What does the altimeter show before you set it?",
+   "choices_ar": [
+    "ارتفاعاً أكبر من ارتفاع المطار",
+    "ارتفاعاً أقل من ارتفاع المطار",
+    "صفراً",
+    "ارتفاع المطار نفسه"
+   ],
+   "choices_en": [
+    "More than the field elevation",
+    "Less than the field elevation",
+    "Zero",
+    "Exactly the field elevation"
+   ],
+   "answer": 0,
+   "explain_ar": "الجهاز يفسر نقص الضغط صعوداً.",
+   "explain_en": "The instrument takes less pressure for a climb."
+  },
+  {
+   "q_ar": "ما الذي يحرك الكبسولات داخل المقياس؟",
+   "q_en": "What moves the capsules inside the altimeter?",
+   "choices_ar": [
+    "ضغط بيتو",
+    "سرعة الطائرة",
+    "دوران المحرك",
+    "الضغط الساكن حولها"
+   ],
+   "choices_en": [
+    "The pitot pressure",
+    "The airspeed of the aircraft",
+    "The rotation of the engine",
+    "The static pressure around them"
+   ],
+   "answer": 3,
+   "explain_ar": "يصل الضغط الساكن إلى العلبة، والكبسولات داخلها مفرّغة ومغلقة.",
+   "explain_en": "The static pressure reaches the case, and the capsules in it are emptied and sealed."
+  },
+  {
+   "q_ar": "ضبطت ضغط المطار الصحيح، والقراءة تختلف عن ارتفاع المطار أكثر مما يسمح به الدليل. ماذا تفعل؟",
+   "q_en": "You have set the right field pressure, and the reading differs from the field elevation by more than the handbook allows. What do you do?",
+   "choices_ar": [
+    "أدير الزر حتى تصح القراءة",
+    "أطير وأتذكر الفرق",
+    "لا أعتمد عليه، وأسلّمه إلى ورشة مرخّصة",
+    "أستعمل عداد السرعة بدلاً عنه"
+   ],
+   "choices_en": [
+    "I turn the knob until the reading is right",
+    "I fly and remember the difference",
+    "I do not rely on it, and hand it over to a certificated repair station",
+    "I use the airspeed indicator in its place"
+   ],
+   "answer": 2,
+   "explain_ar": "تدوير الزر يخفي العطل ولا يصلحه.",
+   "explain_en": "Turning the knob hides the fault and does not repair it."
+  },
+  {
+   "q_ar": "رفعت الضغط في النافذة بوصة زئبق كاملة. كيف تتغير القراءة؟",
+   "q_en": "You raise the pressure in the window by one full inch of mercury. How does the reading change?",
+   "choices_ar": [
+    "تنقص مئة قدم",
+    "لا تتغير",
+    "تزيد نحو ألف قدم",
+    "تصير صفراً"
+   ],
+   "choices_en": [
+    "It falls by a hundred feet",
+    "It does not change",
+    "It grows by about a thousand feet",
+    "It becomes zero"
+   ],
+   "answer": 2,
+   "explain_ar": "العقارب والتدريج مربوطان معاً: بوصة واحدة تعادل نحو ألف قدم.",
+   "explain_en": "The hands and the scale are geared together: one inch is worth about a thousand feet."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Altimeter, Setting the Altimeter and Altimeter Operation, p. 8-3 to 8-7"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, Sensitive Altimeter, p. 5-3 to 5-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Altimeter, p. 7-43; Pitot-Static System, p. 7-41 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال هبوط الضغط والطائرة واقفة وزيادة القراءة",
+   "reason": "الحقائق altset.before وaltset.after وaltset.rise مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  },
+  {
+   "claim_ar": "أكبر فرق مقبول بين قراءة المقياس وارتفاع المطار",
+   "reason": "الحقيقة altset.tolerance مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

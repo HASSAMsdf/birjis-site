@@ -1,0 +1,316 @@
+{
+ "id": "P129",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 129,
+ "title_ar": "أنواع الارتفاع",
+ "title_en": "Types of altitude",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن تسأل عن كل ارتفاع: من أين يُقاس؟",
+  "أن تفرّق بين الأنواع الخمسة وتقول لأي عمل يصلح كل واحد",
+  "أن تحصل على الارتفاع الضغطي من مقياسك",
+  "أن تشرح لماذا تتصرف الطائرة في يوم حار كأنها أعلى"
+ ],
+ "objectives_en": [
+  "Ask of every altitude: where is it measured from?",
+  "Tell the five types apart and say what each one is good for",
+  "Get the pressure altitude from your altimeter",
+  "Explain why the aircraft behaves on a hot day as if it were higher"
+ ],
+ "summary_ar": "الارتفاع رقم لا معنى له حتى تقول من أين قِسته. من البحر: حقيقي. من الأرض تحتك: مطلق. ما يقرؤه المقياس: مبين. من مستوى الضغط القياسي: ضغطي. وصحّحه بالحرارة: كثافي، وهو الذي يشعر به الجناح والمحرك.",
+ "summary_en": "An altitude is a number without a meaning until you say where you measured it from. From the sea: true. From the ground below you: absolute. What the altimeter reads: indicated. From the standard pressure level: pressure. Correct that for the temperature: density, the one that the wing and the engine feel.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يقول لك زميلك: «نحن على ثلاثة آلاف». فوق البحر هذا هواء كثير تحتك. وفوق هضبة عالية قد تكون الأشجار قريبة من العجلات. الرقم واحد، والخطر مختلف.\n\nلذلك لا يكتفي الطيار بالرقم، بل يسأل: ثلاثة آلاف قدم فوق ماذا؟ في هذا الدرس خمسة أجوبة، ولكل جواب عمل. وتعرف من الدرس P128 كيف يقيس الجهاز وكيف تضبطه.",
+   "text_en": "Your friend says: \"We are at three thousand.\" Over the sea that is a lot of air below you. Over a high plateau the trees may be close to the wheels. The number is one, and the danger is different.\n\nThat is why a pilot is not content with the number but asks: three thousand feet above what? In this lesson there are five answers, and each has its job. From lesson P128 you know how the instrument measures and how to set it."
+  },
+  {
+   "type": "steps",
+   "title": "خمسة ارتفاعات، وخمس بدايات",
+   "title_en": "Five altitudes, five starting points",
+   "items": [
+    "الارتفاع الحقيقي (True altitude): من سطح البحر المتوسط (MSL). الجبال والأبراج والمطارات مكتوبة على الخريطة بهذا النوع.",
+    "الارتفاع المطلق (Absolute altitude): من الأرض التي تحتك الآن (AGL). يتغير كلما تغيرت التضاريس، ومقياس الضغط لا يراه.",
+    "الارتفاع المبين (Indicated altitude): ما تقرؤه وقد ضبطت ضغط المكان. تطير به، ويفصل بينك وبين الطائرات الأخرى.",
+    "الارتفاع الضغطي (Pressure altitude): ما تقرؤه وقد ضبطت {{fact:isa.sl_press_inhg}}. بدايته ليست البحر، بل المستوى الذي يكون الضغط عنده قياسياً.",
+    "الارتفاع الكثافي (Density altitude): الارتفاع الضغطي مصحّحاً بالحرارة. لا يعرضه أي عقرب، وتحسبه أنت."
+   ],
+   "items_en": [
+    "True altitude: from mean sea level (MSL). Mountains, towers and airports are written on the chart in this type.",
+    "Absolute altitude: from the ground that is below you now (AGL). It changes whenever the terrain changes, and a pressure altimeter does not see it.",
+    "Indicated altitude: what you read with the local pressure set. You fly by it, and it keeps you apart from other aircraft.",
+    "Pressure altitude: what you read with {{fact:isa.sl_press_inhg}} set. It does not start from the sea but from the level where the pressure is standard.",
+    "Density altitude: the pressure altitude corrected for the temperature. No hand shows it; you work it out."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "five_rulers",
+   "caption": "طائرة واحدة، وخمس مساطر",
+   "caption_en": "One aircraft, five rulers",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "طائرة واحدة على خط واحد. كم ارتفاعها؟ الجواب يعتمد على نقطة البداية.",
+     "text_en": "One aircraft on one line. How high is it? The answer depends on the starting point."
+    },
+    {
+     "at": 0.14,
+     "show": 0.28,
+     "text": "الحقيقي: من سطح البحر. به كُتبت أرقام الجبال والمطارات.",
+     "text_en": "True: from sea level. The numbers of mountains and airports are written in it."
+    },
+    {
+     "at": 0.3,
+     "show": 0.43,
+     "text": "المطلق: من الأرض تحتك. تمر التلال فتقصر المسطرة، والطائرة لم تنزل.",
+     "text_en": "Absolute: from the ground below you. The hills pass and the ruler gets shorter, though the aircraft has not descended."
+    },
+    {
+     "at": 0.48,
+     "show": 0.6,
+     "text": "المبين: ما يقرؤه المقياس وقد ضبطت ضغط المكان. قريب من الحقيقي، والحرارة تصنع الفرق الصغير.",
+     "text_en": "Indicated: what the altimeter reads with the local pressure set. It is close to the true one, and the temperature makes the small difference."
+    },
+    {
+     "at": 0.62,
+     "show": 0.76,
+     "text": "الضغطي: تضبط الضغط القياسي، فتبدأ المسطرة من المستوى الذي يوجد عنده هذا الضغط. ضغط اليوم منخفض، فهو تحت البحر.",
+     "text_en": "Pressure: you set the standard pressure, so the ruler starts from the level where that pressure is found. Today's pressure is low, so it lies under the sea."
+    },
+    {
+     "at": 0.79,
+     "show": 1,
+     "text": "الكثافي: اليوم حار والهواء أخف. الطائرة في مكانها، لكن جناحها ومحركها يعملان كأنها هناك في الأعلى.",
+     "text_en": "Density: the day is hot and the air is thinner. The aircraft is in its place, but its wing and engine work as if it were up there."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المبين والحقيقي: قريبان، لا متساويان",
+   "heading_en": "Indicated and true: close, not equal",
+   "text": "إذا كان الضبط صحيحاً وكان الهواء قريباً من الجو القياسي، فالمبين يساوي الحقيقي تقريباً. أما الهواء البارد فيضغط طبقات الجو إلى بعضها، فتصير أخفض مما تقرأ. والهواء الحار يباعد بينها، فتصير أعلى قليلاً. الضبط يصحّح الضغط، ولا يصحّح الحرارة.\n\nوالمطلق يحتاج إلى عمل منك: اطرح ارتفاع الأرض على الخريطة من ارتفاعك. افعل ذلك قبل أن تصل إلى التلال، لا فوقها.",
+   "text_en": "If the setting is right and the air is close to the standard atmosphere, the indicated altitude is about equal to the true one. But cold air presses the layers of the atmosphere together, so you are lower than you read. Hot air spreads them apart, so you are a little higher. The setting corrects the pressure, not the temperature.\n\nThe absolute altitude needs some work from you: subtract the height of the ground on the chart from your altitude. Do it before you reach the hills, not over them."
+  },
+  {
+   "type": "text",
+   "heading": "الضغطي والكثافي: لأداء الطائرة",
+   "heading_en": "Pressure and density: for the performance",
+   "text": "جداول الأداء في كتيب 172S تدخلها بالارتفاع الضغطي والحرارة. لتحصل عليه على الأرض: دوّن الضبط الحالي، ثم اضبط {{fact:isa.sl_press_inhg}}، واقرأ، ثم أعد الضبط الأول فوراً.\n\nوخذ مثال دليل الطيران: مطار ارتفاعه {{fact:altex.field}}. الحرارة القياسية هناك {{fact:altex.temp_std}}، فيكون الضغطي والكثافي متساويين. فإذا بلغت الحرارة {{fact:altex.temp_hot}} صار الكثافي {{fact:altex.da_hot}}. وإذا نزلت إلى {{fact:altex.temp_cold}} صار {{fact:altex.da_cold}} فقط. المدرج لم يتحرك، لكن الهواء فوقه تغيّر. وأثر ذلك في الإقلاع في الدرس P040.",
+   "text_en": "You enter the performance tables in the 172S handbook with the pressure altitude and the temperature. To get it on the ground: write down the present setting, then set {{fact:isa.sl_press_inhg}}, read, and set the first pressure again at once.\n\nTake the example of the handbook: an airport at {{fact:altex.field}}. The standard temperature there is {{fact:altex.temp_std}}, so the pressure and the density altitude are equal. If the temperature reaches {{fact:altex.temp_hot}}, the density altitude becomes {{fact:altex.da_hot}}. If it falls to {{fact:altex.temp_cold}}, it is only {{fact:altex.da_cold}}. The runway has not moved, but the air over it has changed. What this does to the takeoff is in lesson P040."
+  },
+  {
+   "type": "cockpit",
+   "label": "حيث تقرأ المبين وتغيّر الضبط",
+   "label_en": "Where you read the indicated altitude and change the setting",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "crs_baro"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "وفي القمرة التقليدية: المقياس، ونافذة الارتفاع الضغطي أعلى عداد السرعة",
+   "label_en": "And in the classic cockpit: the altimeter, and the pressure altitude window at the top of the airspeed indicator",
+   "panel": "classic",
+   "hotspots": [
+    "altimeter",
+    "asi"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "كل هذه الأنواع تبدأ من ضغط واحد يدخل من هنا",
+   "label_en": "All these types begin with one pressure that comes in here",
+   "parts": [
+    "pitot_static"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "أعد الضبط",
+   "title_en": "Set it back",
+   "text": "بعد أن تقرأ الارتفاع الضغطي أعد ضغط المطار قبل أي شيء آخر. من ينسى ذلك يقلع بقراءة خاطئة، ولا يلاحظ إلا إذا قارنها بارتفاع المطار.",
+   "text_en": "After you have read the pressure altitude, set the field pressure again before anything else. Someone who forgets takes off with a wrong reading, and notices only if he compares it with the field elevation."
+  },
+  {
+   "type": "check",
+   "q_ar": "المقياس ثابت على رقم واحد، والأرض تحتك ترتفع نحو جبل. أي ارتفاع ثابت، وأيها يتغير؟",
+   "q_en": "The altimeter stays on one number, and the ground below you rises toward a mountain. Which altitude stays the same, and which one changes?",
+   "a_ar": "المبين ثابت، والحقيقي ثابت تقريباً. والذي ينقص هو المطلق، أي المسافة بينك وبين الأرض. ولا يوجد في 172S التقليدية جهاز يعرضه، فالخريطة وعينك هما الجهاز.",
+   "a_en": "The indicated altitude stays the same, and the true one almost. The one that shrinks is the absolute altitude, the distance between you and the ground. A classic 172S has no instrument that shows it; the chart and your eyes are the instrument."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: أن تقارن ارتفاعك فوق الأرض برقم الجبل على الخريطة. رقم الجبل من سطح البحر. والثاني: أن تطير بالارتفاع الكثافي. هو للحساب، لا للطيران. والثالث: أن تظن أن الضغطي هو الصحيح دائماً لأن اسمه قياسي.\n\nالخلاصة: قل النوع مع الرقم. الحقيقي والمطلق للعوائق، والمبين لتطير، والضغطي لتدخل الجداول، والكثافي لتعرف كيف ستتصرف الطائرة.",
+   "text_en": "First mistake: comparing your height above the ground with the number of the mountain on the chart. The number of the mountain is from sea level. Second: flying by the density altitude. It is for working out, not for flying. Third: thinking that the pressure altitude is always the right one because it is called standard.\n\nIn short: say the type with the number. True and absolute for obstacles, indicated to fly by, pressure to enter the tables, and density to know how the aircraft will behave."
+  }
+ ],
+ "key_terms": [
+  "true_altitude",
+  "absolute_altitude",
+  "indicated_altitude",
+  "pressure_altitude",
+  "density_altitude",
+  "altimeter_setting",
+  "standard_atmosphere"
+ ],
+ "facts_used": [
+  "isa.sl_press_inhg",
+  "altex.field",
+  "altex.temp_std",
+  "altex.temp_hot",
+  "altex.da_hot",
+  "altex.temp_cold",
+  "altex.da_cold"
+ ],
+ "parts": [
+  "pitot_static"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "crs_baro",
+  "altimeter",
+  "asi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "على الخريطة برج مكتوب بجانبه ارتفاع من سطح البحر. بأي ارتفاع تقارنه؟",
+   "q_en": "A tower on the chart has its height above sea level written beside it. Which altitude do you compare it with?",
+   "choices_ar": [
+    "المطلق",
+    "الكثافي",
+    "الحقيقي، ويقترب منه المبين إذا كان الضبط صحيحاً",
+    "الضغطي"
+   ],
+   "choices_en": [
+    "Absolute",
+    "Density",
+    "True, to which the indicated one is close if the setting is right",
+    "Pressure"
+   ],
+   "answer": 2,
+   "explain_ar": "كلاهما يُقاس من سطح البحر.",
+   "explain_en": "Both are measured from sea level."
+  },
+  {
+   "q_ar": "كيف تقرأ الارتفاع الضغطي؟",
+   "q_en": "How do you read the pressure altitude?",
+   "choices_ar": [
+    "أضبط الضغط القياسي في النافذة وأقرأ المقياس",
+    "أطرح ارتفاع الأرض من القراءة",
+    "أنظر إلى الشاشة المتعددة الوظائف",
+    "أضيف الحرارة إلى القراءة"
+   ],
+   "choices_en": [
+    "I set the standard pressure in the window and read the altimeter",
+    "I subtract the height of the ground from the reading",
+    "I look at the multi-function display",
+    "I add the temperature to the reading"
+   ],
+   "answer": 0,
+   "explain_ar": "عند ضبط الضغط القياسي تُقاس القراءة من مستواه.",
+   "explain_en": "With the standard pressure set, the reading is measured from its level."
+  },
+  {
+   "q_ar": "الحرارة أعلى من القياسية. كيف يكون الارتفاع الكثافي؟",
+   "q_en": "The temperature is above standard. How is the density altitude?",
+   "choices_ar": [
+    "مساوياً للضغطي",
+    "أقل من الضغطي",
+    "صفراً",
+    "أعلى من الضغطي"
+   ],
+   "choices_en": [
+    "Equal to the pressure altitude",
+    "Lower than the pressure altitude",
+    "Zero",
+    "Higher than the pressure altitude"
+   ],
+   "answer": 3,
+   "explain_ar": "الهواء الحار أخف، فتتصرف الطائرة كأنها أعلى.",
+   "explain_en": "Hot air is thinner, so the aircraft behaves as if it were higher."
+  },
+  {
+   "q_ar": "أي ارتفاع ينقص وأنت تطير مستوياً نحو أرض أعلى؟",
+   "q_en": "Which altitude shrinks while you fly level toward higher ground?",
+   "choices_ar": [
+    "المبين",
+    "المطلق",
+    "الضغطي",
+    "الكثافي"
+   ],
+   "choices_en": [
+    "Indicated",
+    "Absolute",
+    "Pressure",
+    "Density"
+   ],
+   "answer": 1,
+   "explain_ar": "هو وحده يُقاس من الأرض التي تحتك.",
+   "explain_en": "It is the only one measured from the ground below you."
+  },
+  {
+   "q_ar": "بأي ارتفاع تدخل جداول أداء 172S مع الحرارة؟",
+   "q_en": "With which altitude do you enter the 172S performance tables, together with the temperature?",
+   "choices_ar": [
+    "المطلق",
+    "المبين",
+    "الضغطي",
+    "الحقيقي"
+   ],
+   "choices_en": [
+    "Absolute",
+    "Indicated",
+    "Pressure",
+    "True"
+   ],
+   "answer": 2,
+   "explain_ar": "الضغط والحرارة معاً يعطيان الكثافة، والجدول يحسبها عنك.",
+   "explain_en": "Pressure and temperature together give the density, and the table works it out for you."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Types of Altitude, p. 8-6 and 8-7; Effect of Nonstandard Pressure and Temperature, p. 8-4 and 8-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Pressure Altitude and Density Altitude, p. 11-3 and 11-4"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, Inherent Altimeter Error, p. 5-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Airspeed Indicator (pressure altitude window), p. 7-42 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال المطار المرتفع وارتفاعه الكثافي في الحر والبرد",
+   "reason": "الحقائق altex.field وaltex.temp_std وaltex.temp_hot وaltex.da_hot وaltex.temp_cold وaltex.da_cold مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

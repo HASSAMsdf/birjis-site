@@ -1,0 +1,7 @@
+[
+ {"key": "ex.ohm_r", "value": 20, "unit": "Ω", "source_id": "GEN", "loc": "Chapter 12, p. 12-17 (example)", "status": "needs_review", "note": "مثال الكتاب على قانون أوم: المقاومة"},
+ {"key": "ex.ohm_v1", "value": 10, "unit": "V", "source_id": "GEN", "loc": "Chapter 12, p. 12-17 (example)", "status": "needs_review", "note": "مثال الكتاب على قانون أوم: الجهد الأول"},
+ {"key": "ex.ohm_i1", "value": 0.5, "unit": "A", "source_id": "GEN", "loc": "Chapter 12, p. 12-17 (example)", "status": "needs_review", "note": "مثال الكتاب على قانون أوم: التيار الأول، 10 ÷ 20"},
+ {"key": "ex.ohm_v2", "value": 60, "unit": "V", "source_id": "GEN", "loc": "Chapter 12, p. 12-17 (example)", "status": "needs_review", "note": "مثال الكتاب على قانون أوم: الجهد الثاني"},
+ {"key": "ex.ohm_i2", "value": 3, "unit": "A", "source_id": "GEN", "loc": "Chapter 12, p. 12-17 (example)", "status": "needs_review", "note": "مثال الكتاب على قانون أوم: التيار الثاني، 60 ÷ 20"}
+]

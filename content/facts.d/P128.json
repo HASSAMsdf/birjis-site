@@ -1,0 +1,6 @@
+[
+ {"key":"altset.before","value":29.98,"unit":"inHg","source_id":"PHAK","loc":"Chapter 8, Altimeter Operation, p. 8-6","status":"needs_review","note":"مثال الدليل نفسه: ضغط الضبط قبل هبوط ضغط الجو والطائرة واقفة"},
+ {"key":"altset.after","value":29.68,"unit":"inHg","source_id":"PHAK","loc":"Chapter 8, Altimeter Operation, p. 8-6","status":"needs_review","note":"مثال الدليل نفسه: ضغط الضبط بعد الهبوط"},
+ {"key":"altset.rise","value":300,"unit":"ft","source_id":"PHAK","loc":"Chapter 8, Altimeter Operation, p. 8-6","status":"needs_review","note":"نحو؛ زيادة القراءة في مثال الدليل والطائرة واقفة: الفرق بين الضغطين مضروباً في ألف قدم لكل بوصة"},
+ {"key":"altset.tolerance","value":75,"unit":"ft","source_id":"PHAK","loc":"Chapter 8, Instrument Check, p. 8-7","status":"needs_review","note":"أكبر فرق عن ارتفاع المطار الممسوح قبل إرسال الجهاز إلى ورشة مرخّصة؛ ومثله في دليل الطيران بالأجهزة ص 5-5"}
+]

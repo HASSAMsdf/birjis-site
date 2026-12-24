@@ -1,0 +1,302 @@
+{
+ "id": "E134",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 134,
+ "title_ar": "الحث الكهرومغناطيسي",
+ "title_en": "Electromagnetic induction",
+ "ata": [
+  "24",
+  "74"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يذكر الشرط الذي يظهر به جهد مستحث في ملف.",
+  "أن يربط قوة المجال وعدد اللفات وسرعة التغيّر بما يعطيه مولد 172S.",
+  "أن يستعمل قانون لنز ليتوقع اتجاه التيار المستحث ومقاومته للحركة.",
+  "أن يشرح الجهد العالي الذي يظهر حين ينقطع تيار ملف."
+ ],
+ "objectives_en": [
+  "State the condition for an induced voltage to appear in a coil.",
+  "Relate field strength, number of turns and speed of change to what the 172S alternator delivers.",
+  "Use Lenz's law to predict the direction of the induced current and how it resists the motion.",
+  "Explain the high voltage that appears when the current of a coil is cut."
+ ],
+ "summary_ar": "لماذا تضيء الشاشات ساعات والبطارية صغيرة: مجال يتغير داخل ملف يصنع جهداً، والتيار الناتج يقاوم الحركة، فيدفع المحرك ثمن كل أمبير عبر سير المولد.",
+ "summary_en": "Why the screens stay lit for hours with a small battery: a field that changes inside a coil makes a voltage, and the current it drives resists the motion, so the engine pays for every ampere through the alternator belt.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "بطارية الطائرة تكفي وقتاً محدوداً، ومع ذلك تطير ساعات والشاشات مضاءة. وفي E133 رأيت أن التيار يصنع مغناطيساً، وسألنا: هل يصنع المغناطيس تياراً؟\n\nنعم، بشرط واحد يغفل عنه كثيرون. ومن يفهم هذا الشرط يفهم المولد والمغانيط معاً، ويعرف لماذا تظهر رسالة الجهد المنخفض أحياناً أثناء التدرج البطيء ثم تختفي وحدها، ولماذا تكون المروحة خطرة والمفتاح الرئيسي مطفأ.",
+   "text_en": "The airplane's battery lasts a limited time, and yet you fly for hours with the screens lit. In E133 you saw that current makes a magnet, and we asked: does a magnet make a current?\n\nYes, on one condition that many people miss. Whoever understands this condition understands the alternator and the magnetos together, and knows why the low-voltage message sometimes appears during a slow taxi and then goes away by itself, and why a propeller is dangerous with the master switch off."
+  },
+  {
+   "type": "text",
+   "heading": "الشرط: أن يتغير المجال",
+   "heading_en": "The condition: the field must change",
+   "text": "ضع مغناطيساً قوياً داخل ملف واتركه. لا يحدث شيء مهما انتظرت. حرّكه فيظهر جهد بين طرفي الملف، ويختفي لحظة يقف. الذي يصنع الجهد ليس المجال، بل تغيّر المجال الذي يمر في اللفات. هذا هو الحث الكهرومغناطيسي (Electromagnetic induction)، ونسمي الجهد الناتج الجهد المستحث (Induced voltage).\n\nولا يهم أيهما يتحرك: المغناطيس نحو الملف أو الملف نحو المغناطيس. ولا يلزم أن يتحرك شيء أصلاً إن كان المجال نفسه يكبر أو ينهار.",
+   "text_en": "Put a strong magnet inside a coil and leave it there. Nothing happens, however long you wait. Move it and a voltage appears between the ends of the coil, and it disappears the moment the magnet stops. What makes the voltage is not the field but the change of the field that passes through the turns. This is electromagnetic induction, and we call the result the induced voltage.\n\nIt does not matter which of them moves: the magnet toward the coil or the coil toward the magnet. Nothing needs to move at all if the field itself grows or collapses."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء تزيده",
+   "heading_en": "Three things make it larger",
+   "text": "يكبر الجهد المستحث إذا كان المجال أقوى، أو كانت اللفات أكثر، أو كان التغيّر أسرع.\n\nوالسرعة هي التي تراها من مقعدك. المحرك يدير المولد المتناوب بسير، فإذا كانت الدورات منخفضة والأحمال كثيرة قد لا يكفي الجهد، فتظهر رسالة الجهد المنخفض، ثم تختفي حين ترفع الدورات. ووحدة التحكم تعوض ما تستطيع بالعامل الأول: تزيد تيار ملف المجال فيقوى المغناطيس، كما في E091. أما العامل الثاني، عدد اللفات، فقد حدده الصانع ولا يتغير.",
+   "text_en": "The induced voltage grows if the field is stronger, if there are more turns, or if the change is faster.\n\nSpeed is the one you see from your seat. The engine drives the alternator with a belt, so when the RPM is low and many loads are on, the voltage may not be enough and the low-voltage message appears, then goes out when you raise the RPM. The control unit makes up what it can with the first factor: it raises the current in the field winding and so strengthens the magnet, as in E091. The second factor, the number of turns, was fixed by the manufacturer and does not change."
+  },
+  {
+   "type": "text",
+   "heading": "التيار المستحث يقاوم سببه",
+   "heading_en": "The induced current resists its cause",
+   "text": "إن كانت الدائرة مغلقة مر تيار، وصار الملف نفسه مغناطيساً. فأي قطب يواجه مغناطيسك؟ دائماً القطب الذي يعاكس ما تفعله. تقرّب القطب الشمالي فيصير وجه الملف شمالياً ويدفعه. تبعده فيصير الوجه جنوبياً ويشده. هذا قانون لنز (Lenz's law).\n\nومعناه بسيط: لا كهرباء مجاناً. كلما سحبت تياراً أكبر قاوم المولد الدوران أكثر، فأخذ من المحرك قدرة أكبر عبر السير. ومولد بلا حمل يدور بسهولة. ولو كان القانون بالعكس لدفع التيار نفسه المغناطيس، ولصنعت الآلة طاقتها من لا شيء.",
+   "text_en": "If the circuit is closed a current flows, and the coil itself becomes a magnet. So which pole faces your magnet? Always the one that opposes what you are doing. Bring the north pole closer and the face of the coil becomes north and pushes it away. Pull it back and the face becomes south and holds on to it. This is Lenz's law.\n\nIts meaning is simple: there is no free electricity. The more current you draw, the more the alternator resists turning, and the more power it takes from the engine through the belt. An alternator without a load turns easily. If the law were the other way round, the current would push the magnet along by itself, and the machine would make its energy out of nothing."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "magnet_coil",
+   "caption": "الجهد من الحركة، لا من المغناطيس وحده",
+   "caption_en": "The voltage comes from the motion, not from the magnet alone",
+   "steps": [
+    {
+     "at": 0,
+     "text": "يدخل القطب الشمالي في الملف: تتحرك الإبرة، ويصير الوجه القريب شمالياً فيدفع المغناطيس إلى الخلف.",
+     "text_en": "The north pole goes into the coil: the needle moves, and the near face becomes north and pushes the magnet back."
+    },
+    {
+     "at": 0.22,
+     "text": "يقف المغناطيس داخل الملف: المجال قوي لكنه لا يتغير، فتعود الإبرة إلى الصفر.",
+     "text_en": "The magnet stops inside the coil: the field is strong but does not change, so the needle returns to zero."
+    },
+    {
+     "at": 0.42,
+     "text": "تسحبه إلى الخارج: ينعكس التيار في اللفات، ويصير الوجه القريب جنوبياً فيشد المغناطيس إليه.",
+     "text_en": "You pull it out: the current in the turns reverses, and the near face becomes south and holds the magnet back."
+    },
+    {
+     "at": 0.61,
+     "text": "تحرّكه ذهاباً وإياباً أسرع: يكبر الجهد ويضيء المصباح، والتيار ينعكس مع كل حركة.",
+     "text_en": "You move it to and fro faster: the voltage grows and the lamp lights up, and the current reverses with every stroke."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حين يقاوم الملف نفسه",
+   "heading_en": "When a coil resists itself",
+   "text": "ملف المرحّل الذي عرفته في E133 يصنع مجاله الخاص. حين تطفئه ينهار هذا المجال بسرعة، فيستحث في الملف نفسه جهداً يحاول أن يبقي التيار ماراً. هذا هو الحث الذاتي (Self-induction). وكلما كان القطع أسرع كان الجهد أعلى، وقد يفوق جهد البطارية بكثير، فتقفز شرارة بين نقاط المفتاح.\n\nهذا الأثر مطلوب في مغناطيس الإشعال، فهو أصل الشرارة (E083). وهو غير مرغوب قرب الأجهزة الحساسة، ولهذا يطلب دليل الطائرة إطفاء مفتاح الإلكترونيات قبل تشغيل المفتاح الرئيسي أو إطفائه وقبل بدء المحرك. وسترى في E136 قطعة صغيرة تخمد هذا الجهد عند ملفات المرحّلات.",
+   "text_en": "The contactor coil that you met in E133 makes its own field. When you switch it off this field collapses quickly, and induces in the coil itself a voltage that tries to keep the current flowing. This is self-induction. The faster the break, the higher the voltage, and it can be far above the battery voltage, so a spark jumps between the contacts of the switch.\n\nThis effect is wanted in a magneto, where it is the origin of the spark (E083). It is unwanted near sensitive equipment, which is why the airplane's handbook asks for the avionics switch to be off before the master switch is turned on or off and before engine start. In E136 you will see a small part that quiets this voltage at the contactor coils."
+  },
+  {
+   "type": "steps",
+   "title": "المولد لا يعطي شيئاً؟ ثلاثة أسئلة",
+   "title_en": "No output from the alternator? Three questions",
+   "items": [
+    "هل يوجد مجال؟ مفتاح ALT، وقاطع مجال المولد، ووحدة التحكم، وملف المجال.",
+    "هل توجد حركة؟ السير موجود ومشدود ولا ينزلق.",
+    "هل الطريق مغلق إلى الناقل؟ الكابل والوصلات والقاطع.",
+    "إن كانت الأجوبة كلها نعم فالعيب داخل المولد. واتبع خطوات العزل في E091 ودليل الصيانة."
+   ],
+   "items_en": [
+    "Is there a field? The ALT switch, the alternator field breaker, the control unit and the field winding.",
+    "Is there motion? The belt is there, tight, and does not slip.",
+    "Is the path to the bus closed? The cable, the joints and the breaker.",
+    "If every answer is yes, the fault is inside the alternator. Follow the isolation steps in E091 and in the maintenance manual."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المولد وسيره، ومغناطيسا الإشعال. كلها مغانط تدور قرب ملفات",
+   "label_en": "Show on the airplane: the alternator with its belt, and the two magnetos. All are magnets that turn near coils",
+   "parts": [
+    "alternator_belt",
+    "magnetos"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط بيانات المحرك حيث الجهد وتيار البطارية، والمفتاح الرئيسي",
+   "label_en": "Show in the cockpit: the engine data strip with the voltage and the battery current, and the master switch",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "master_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المفتاح الرئيسي لا يؤمّن المروحة",
+   "title_en": "The master switch does not make the propeller safe",
+   "text": "مغناطيس الإشعال لا يأخذ شيئاً من البطارية. تكفي حركة يد للمروحة ليدور مغناطيسه ويستحث جهد شرارة إن كان سلكه الأرضي مقطوعاً. عامل المروحة دائماً كأنها حية، كما في E071.",
+   "text_en": "A magneto takes nothing from the battery. Moving the propeller by hand is enough to turn its magnet and induce a spark voltage if its ground lead is broken. Always treat the propeller as live, as in E071."
+  },
+  {
+   "type": "check",
+   "q_ar": "مغناطيس ساكن داخل ملف، والدائرة مغلقة، والمجال قوي جداً. كم يقرأ مقياس التيار؟",
+   "q_en": "A magnet is at rest inside a coil, the circuit is closed, and the field is very strong. What does the ammeter read?",
+   "a_ar": "صفراً. المجال لا يتغير، فلا جهد مستحث ولا تيار.",
+   "a_en": "Zero. The field is not changing, so there is no induced voltage and no current."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المغناطيس القوي يعطي كهرباء دائماً.» القوة وحدها لا تكفي، لا بد من تغيّر.\n\n«قانون لنز يعني أن المجال المستحث يعاكس مجال المغناطيس دائماً.» هو يعاكس التغيّر. حين يبتعد المغناطيس يكون المجال المستحث في اتجاه مجاله ليعوّض النقص.\n\n«المولد يأخذ من المحرك القدرة نفسها دائماً.» يأخذ بقدر الأحمال التي تشغّلها.",
+   "text_en": "\"A strong magnet always gives electricity.\" Strength alone is not enough; there must be a change.\n\n\"Lenz's law means that the induced field always points against the field of the magnet.\" It opposes the change. When the magnet moves away, the induced field points the same way as the magnet's field, to make up for the loss.\n\n\"The alternator always takes the same power from the engine.\" It takes as much as the loads you switch on."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "مجال يتغير داخل ملف يصنع جهداً. مجال أقوى ولفات أكثر وتغيّر أسرع تعني جهداً أكبر. والتيار الناتج يقاوم سببه، فتدفع أنت الثمن من قدرة المحرك. وملف يُقطع تياره فجأة يصنع جهداً عالياً بنفسه. وحين يدور المغناطيس دورة بعد دورة ينعكس التيار كل مرة، وهذا موضوع E137. وقبله تعرّف في E135 على قطعة تخزن الشحنة نفسها.",
+   "text_en": "A field that changes inside a coil makes a voltage. A stronger field, more turns and a faster change mean more voltage. The resulting current resists its cause, so you pay for it with engine power. A coil whose current is cut suddenly makes a high voltage by itself. When the magnet turns round and round, the current reverses each time, and that is the subject of E137. Before that, E135 introduces a part that stores charge itself."
+  }
+ ],
+ "key_terms": [
+  "electromagnetic_induction",
+  "induced_voltage",
+  "lenz_law",
+  "self_induction",
+  "magnetic_field",
+  "alternator",
+  "field_winding",
+  "alternator_control_unit",
+  "magneto",
+  "contactor"
+ ],
+ "facts_used": [],
+ "parts": [
+  "alternator_belt",
+  "magnetos"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "master_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى يظهر جهد مستحث في ملف؟",
+   "q_en": "When does an induced voltage appear in a coil?",
+   "choices_ar": [
+    "كلما كان قربه مغناطيس",
+    "حين يكون سلكه من حديد",
+    "حين تصله ببطارية ثابتة",
+    "حين يتغير المجال الذي يمر في لفاته"
+   ],
+   "choices_en": [
+    "Whenever a magnet is near it",
+    "When its wire is made of iron",
+    "When you connect it to a steady battery",
+    "When the field through its turns changes"
+   ],
+   "answer": 3,
+   "explain_ar": "مجال ثابت لا يستحث شيئاً مهما كان قوياً.",
+   "explain_en": "A steady field induces nothing, however strong it is."
+  },
+  {
+   "q_ar": "تظهر رسالة الجهد المنخفض أثناء التدرج البطيء مع أحمال كثيرة، وتختفي حين ترتفع الدورات. ما التفسير الأقرب؟",
+   "q_en": "The low-voltage message appears during a slow taxi with many loads on, and goes away when the RPM rises. What is the most likely explanation?",
+   "choices_ar": [
+    "البطارية تالفة",
+    "المولد يدور ببطء فلا يكفي ما يستحثه للأحمال",
+    "القاطع يفصل ويرجع وحده",
+    "عدد اللفات ينقص عند البرودة"
+   ],
+   "choices_en": [
+    "The battery is bad",
+    "The alternator turns slowly, so what it induces is not enough for the loads",
+    "The breaker opens and closes by itself",
+    "The number of turns falls when it is cold"
+   ],
+   "answer": 1,
+   "explain_ar": "سرعة التغيّر أحد العوامل الثلاثة، وهي تتبع دورات المحرك.",
+   "explain_en": "The speed of the change is one of the three factors, and it follows the engine RPM."
+  },
+  {
+   "q_ar": "تسحب القطب الشمالي لمغناطيس بعيداً عن ملف دائرته مغلقة. ما القطب الذي يظهر على وجه الملف القريب؟",
+   "q_en": "You pull the north pole of a magnet away from a coil in a closed circuit. Which pole appears on the near face of the coil?",
+   "choices_ar": [
+    "جنوبي يشد المغناطيس إليه",
+    "شمالي يدفعه أبعد",
+    "لا قطب لأن المغناطيس يبتعد",
+    "يتبدل عشوائياً"
+   ],
+   "choices_en": [
+    "South, which holds the magnet back",
+    "North, which pushes it farther away",
+    "No pole, because the magnet is leaving",
+    "It changes at random"
+   ],
+   "answer": 0,
+   "explain_ar": "التيار المستحث يعاكس التغيّر: أنت تبعده، فالملف يحاول أن يبقيه.",
+   "explain_en": "The induced current opposes the change: you are taking the magnet away, so the coil tries to keep it."
+  },
+  {
+   "q_ar": "تشغّل أحمالاً كثيرة في الطيران. ماذا يحدث على سير المولد؟",
+   "q_en": "You switch on many loads in flight. What happens at the alternator belt?",
+   "choices_ar": [
+    "يخف الحمل عليه لأن التيار يساعد الدوران",
+    "لا يتغير شيء",
+    "يزيد الحمل عليه لأن المولد يقاوم الدوران أكثر",
+    "يتوقف السير"
+   ],
+   "choices_en": [
+    "It is relieved, because the current helps the rotation",
+    "Nothing changes",
+    "It is loaded more, because the alternator resists turning more",
+    "The belt stops"
+   ],
+   "answer": 2,
+   "explain_ar": "تيار أكبر يعني مجالاً معاكساً أقوى، فقدرة أكبر من المحرك.",
+   "explain_en": "More current means a stronger opposing field, so more power from the engine."
+  },
+  {
+   "q_ar": "لماذا تقفز شرارة عند فتح مفتاح يغذي ملفاً كبيراً؟",
+   "q_en": "Why does a spark jump when you open a switch that feeds a large coil?",
+   "choices_ar": [
+    "لأن البطارية ترفع جهدها",
+    "لأن مقاومة السلك تختفي",
+    "لأن مجال الملف ينهار بسرعة فيستحث جهداً عالياً",
+    "لأن الملف يصير مكثفاً"
+   ],
+   "choices_en": [
+    "Because the battery raises its voltage",
+    "Because the resistance of the wire disappears",
+    "Because the field of the coil collapses quickly and induces a high voltage",
+    "Because the coil turns into a capacitor"
+   ],
+   "answer": 2,
+   "explain_ar": "الحث الذاتي يحاول أن يبقي التيار ماراً، والجهد يكبر مع سرعة الانهيار.",
+   "explain_en": "Self-induction tries to keep the current flowing, and the voltage grows with the speed of the collapse."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-44 to 12-45 (generator principles, induced current, Lenz's law)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-56 to 12-57 (inductance, self-inductance)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-1 to 4-6 (collapse of the primary field in a magneto)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 to 7-35 (alternator, avionics master caution, low voltage at low RPM)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

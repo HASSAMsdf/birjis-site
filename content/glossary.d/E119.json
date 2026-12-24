@@ -1,0 +1,51 @@
+[
+ {
+  "id": "open_end_wrench",
+  "en": "Open-end wrench",
+  "ar": "المفتاح المفتوح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مفتاح بفكين متوازيين يدخل على الصامولة من جانبها."
+ },
+ {
+  "id": "box_end_wrench",
+  "en": "Box-end wrench",
+  "ar": "المفتاح الحلقي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مفتاح بحلقة تحيط بالصامولة كلها."
+ },
+ {
+  "id": "combination_wrench",
+  "en": "Combination wrench",
+  "ar": "المفتاح المركّب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طرف حلقي وطرف مفتوح بالمقاس نفسه."
+ },
+ {
+  "id": "socket_wrench",
+  "en": "Socket (wrench)",
+  "ar": "اللقمة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كأس بشكل الصامولة يدخل المقبض في ظهرها المربع."
+ },
+ {
+  "id": "ratchet_handle",
+  "en": "Ratchet handle",
+  "ar": "مقبض السقاطة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يدير اللقمة في جهة ويرجع حراً في الأخرى."
+ },
+ {
+  "id": "adjustable_wrench",
+  "en": "Adjustable wrench",
+  "ar": "المفتاح القابل للضبط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فك ثابت وفك يتحرك ببرغي."
+ },
+ {
+  "id": "flare_nut_wrench",
+  "en": "Flare nut wrench",
+  "ar": "مفتاح صواميل الأنابيب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حلقة مفتوحة بعرض الأنبوب."
+ }
+]

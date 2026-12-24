@@ -1,0 +1,309 @@
+{
+ "id": "P132",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 132,
+ "title_ar": "الجيروسكوب: الثبات والمبادرة",
+ "title_en": "Gyroscope: rigidity and precession",
+ "acs": [],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يصف الجيروسكوب: القرص والحاملان، ولماذا يكون القرص حراً.",
+  "أن يشرح الصلابة في الفراغ، وما يزيدها وما ينقصها.",
+  "أن يحدد أين يظهر أثر دفعة على قرص دوّار، بربع دورة في اتجاه الدوران.",
+  "أن ينسب كل جهاز في لوحة 172S التقليدية إلى القانون الذي يقوم عليه.",
+  "أن يشرح لماذا ينحرف مؤشر الاتجاه، ولماذا يكذب القرص البطيء."
+ ],
+ "objectives_en": [
+  "Describe the gyroscope: the disk, the two gimbals, and why the disk is free.",
+  "Explain rigidity in space, and what makes it stronger or weaker.",
+  "Work out where a push on a spinning disk shows its effect, a quarter turn on in the direction of rotation.",
+  "Match each instrument of the round-gauge 172S panel with the law it is built on.",
+  "Explain why the heading indicator drifts, and why a slow disk lies."
+ ],
+ "summary_ar": "كيف يعرف جهاز مغلق أين الأفق؟ قرص يدور داخل حلقتين، وقانونان: يبقى في مستواه، وإذا دُفع مال بعد ربع دورة. وماذا يحدث لمؤشرات 172S حين يبطئ القرص.",
+ "summary_en": "How does a closed instrument know where the horizon is? A disk that spins inside two rings, and two laws: it keeps its plane, and when pushed it tilts a quarter turn later. And what happens to the 172S indicators when the disk slows down.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في غيمة لا ترى أفقاً، ومع ذلك يرسم لك مؤشر الموقف (Attitude indicator) أفقاً ثابتاً والطائرة تتحرك حوله. كيف يعرف جهاز مغلق في اللوحة أين الأعلى وأين الأسفل؟\n\nالجواب في قانونين يتبعهما كل قرص يدور. من يفهمهما يفهم ثلاثة أجهزة في لوحة 172S التقليدية، ويعرف كذلك متى يكذب كل منها.",
+   "text_en": "In a cloud you see no horizon, and yet the attitude indicator draws you a steady one, with the airplane moving around it. How does a closed instrument in the panel know where up and down are?\n\nThe answer is in two laws that every spinning disk follows. Whoever understands them understands three instruments of the round-gauge 172S panel, and also knows when each of them lies."
+  },
+  {
+   "type": "text",
+   "heading": "قرص ثقيل داخل حلقتين",
+   "heading_en": "A heavy disk inside two rings",
+   "text": "الجيروسكوب (Gyroscope) قرص ثقيل بالنسبة إلى حجمه، يدور بسرعة عالية على محامل قليلة الاحتكاك. ويُعلَّق في حلقة تدور داخل حلقة أخرى، وكل حلقة منهما تسمى الحامل (Gimbal). بحلقتين يستطيع الجهاز كله أن يميل إلى أي جهة والقرص حر، لا تجبره القاعدة على أن يميل معها.\n\nوإذا أُلغيت إحدى الحلقتين فقد القرص حرية الحركة في جهة واحدة. هذا مقصود في منسق الانعطاف (Turn coordinator): هناك نريد أن تصل حركة الطائرة إلى القرص حتى نقيسها.",
+   "text_en": "A gyroscope is a disk that is heavy for its size and spins at high speed on bearings with little friction. It hangs in a ring that turns inside another ring; each of these rings is called a gimbal. With two rings the whole instrument can lean to any side while the disk stays free, and the base cannot force it to lean too.\n\nIf one of the two rings is left out, the disk loses its freedom in one direction. In the turn coordinator this is done on purpose: there we want the motion of the airplane to reach the disk, so that we can measure it."
+  },
+  {
+   "type": "text",
+   "heading": "القانون الأول: الصلابة في الفراغ",
+   "heading_en": "The first law: rigidity in space",
+   "text": "القرص الذي يدور يحتفظ بمستوى دورانه. حرّك القاعدة كيف شئت، فيبقى محوره يشير إلى الجهة نفسها. هذه هي الصلابة في الفراغ (Rigidity in space)، وهي «الثبات» في عنوان الدرس. تزداد مع سرعة الدوران ومع ثقل الحافة. ولهذا تشعر أن عجلة الدراجة تصير أثبت كلما أسرعت.\n\nفي مؤشر الموقف يدور القرص أفقياً ومحوره قائم. تميل الطائرة ويبقى القرص مستوياً، فيصير هو الأفق المرسوم. وفي مؤشر الاتجاه (Heading indicator) يدور القرص قائماً ومحوره أفقي. تدور الطائرة حوله، فيبيّن كم درجة دارت.",
+   "text_en": "A spinning disk keeps its plane of rotation. Move the base as you like, and its axis goes on pointing the same way. This is rigidity in space. It grows with the speed of rotation and with the weight of the rim. That is why a bicycle wheel feels steadier the faster you ride.\n\nIn the attitude indicator the disk spins flat, with its axis upright. The airplane banks and the disk stays level, so it becomes the horizon you see. In the heading indicator the disk spins upright, with its axis level. The airplane turns around it, and so it shows how many degrees it has turned."
+  },
+  {
+   "type": "text",
+   "heading": "القانون الثاني: المبادرة",
+   "heading_en": "The second law: precession",
+   "text": "ادفع حافة القرص إلى الأسفل وهو يدور. تتوقع أن ينزل المكان الذي دفعته، لكنه لا ينزل. ينزل مكان آخر، بعد ربع دورة في اتجاه الدوران. هذه هي المبادرة الجيروسكوبية (Gyroscopic precession).\n\nالسبب أن كل جزء من الحافة يمر تحت إصبعك وهو يجري. الدفعة تعطيه سرعة صغيرة إلى الأسفل تضاف إلى جريانه، فيبدأ بالنزول هناك ويبلغ أخفض موضع له بعد ربع دورة. وكلما زادت الدفعة أسرع القرص في ميله، وكلما زادت سرعة الدوران أبطأ.",
+   "text_en": "Push the rim of the disk down while it spins. You expect the place that you pushed to go down, but it does not. Another place goes down, a quarter turn further on in the direction of rotation. This is gyroscopic precession.\n\nThe reason is that every piece of the rim passes under your finger while it is running. The push gives it a small downward speed on top of its running, so it begins to go down there and reaches its lowest place a quarter turn later. The harder the push, the faster the disk tilts; the faster the spin, the slower it tilts."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "gyro_quarter",
+   "caption": "القرص الدوّار: يبقى، ثم يميل في غير مكان الدفعة",
+   "caption_en": "The spinning disk: it stays, and then it tilts away from the push",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.07,
+     "text": "قرص ثقيل يدور بسرعة داخل حاملين، فهو حر أن يبقى كما هو مهما تحركت القاعدة.",
+     "text_en": "A heavy rotor spins fast inside two gimbals, so it is free to stay as it is however the base moves."
+    },
+    {
+     "at": 0.12,
+     "show": 0.265,
+     "text": "تميل القاعدة جانباً ثم إلى الأمام، والقرص يبقى مستوياً. هكذا يبقى أفق مؤشر الموقف ثابتاً.",
+     "text_en": "The base leans to the side and then forward, and the rotor stays level. This is how the horizon of the attitude indicator stays steady."
+    },
+    {
+     "at": 0.35,
+     "show": 0.515,
+     "text": "تدفع الحافة إلى الأسفل. لا تنزل حيث دفعت، بل بعد ربع دورة في اتجاه الدوران.",
+     "text_en": "You push the rim down. It does not go down where you pushed, but a quarter turn further on in the direction of rotation."
+    },
+    {
+     "at": 0.58,
+     "show": 0.75,
+     "text": "أبطأ القرص وجاءته الدفعة نفسها: مال في المكان نفسه، لكن أكثر بكثير.",
+     "text_en": "The rotor has slowed down and gets the same push: it tilts at the same place, but much further."
+    },
+    {
+     "at": 0.81,
+     "show": 1,
+     "text": "والقرص البطيء تأخذه القاعدة معها حين تميل: لم يعد أفقاً تثق به. هذا ما يفعله فاكيوم ضعيف.",
+     "text_en": "And a slow rotor is carried along when the base leans: it is no longer a horizon to trust. This is what weak vacuum does."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أي قانون في أي جهاز؟",
+   "heading_en": "Which law in which instrument?",
+   "text": "مؤشر الموقف ومؤشر الاتجاه يقومان على الصلابة. ومنسق الانعطاف يقوم على المبادرة: دوران الطائرة هو الدفعة، وميل القرص هو القراءة، ونابض يعيده إلى الوسط حين ينتهي الانعطاف. تفصيله في الدرس P131.\n\nوتلقى المبادرة خارج اللوحة أيضاً: مروحة 172S قرص كبير يدور، فإذا غيّرت اتجاه المقدمة ظهر أثر ذلك بعد ربع دورة. راجع الدرس P014.",
+   "text_en": "The attitude indicator and the heading indicator are built on rigidity. The turn coordinator is built on precession: the turning of the airplane is the push, the tilt of the disk is the reading, and a spring brings it back to the middle when the turn ends. Lesson P131 has the details.\n\nYou also meet precession outside the panel: the propeller of the 172S is a large spinning disk, so when you change the direction of the nose, the effect appears a quarter turn later. See lesson P014."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الأجهزة الثلاثة التي فيها قرص دوّار، ومعها مقياس الفاكيوم",
+   "label_en": "Show in the cockpit: the three instruments with a spinning disk, and the suction gauge with them",
+   "panel": "classic",
+   "hotspots": [
+    "ai",
+    "heading_indicator",
+    "turn_coordinator",
+    "ammeter_vacuum"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المروحة، أكبر قرص دوّار فيها",
+   "label_en": "Show on the airplane: the propeller, its largest spinning disk",
+   "parts": [
+    "propeller"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "لماذا ينحرف مؤشر الاتجاه؟",
+   "heading_en": "Why does the heading indicator drift?",
+   "text": "احتكاك المحامل دفعة صغيرة لا تتوقف، فيبتعد القرص ببطء عن مستواه. هذا انحراف بالمبادرة.\n\nوهناك سبب ثانٍ لا علاقة له بعيب في الجهاز. القرص ثابت في الفراغ، والأرض تدور تحته: {{fact:phak.earth_rate}} في كل ساعة. فقد يخطئ المؤشر بهذا المقدار في ساعة، والجهاز سليم تماماً. لهذا تضبطه على البوصلة المغناطيسية (Magnetic compass) نحو كل {{fact:phak.hi_realign}}، في طيران مستقيم ثابت.",
+   "text_en": "Bearing friction is a small push that never stops, so the disk slowly leaves its plane. This is drift by precession.\n\nThere is a second reason, and it is no fault of the instrument. The disk is fixed in space, and the Earth turns under it: {{fact:phak.earth_rate}} in every hour. So the indicator can be wrong by this amount after an hour, with the instrument in perfect order. This is why you set it to the magnetic compass about every {{fact:phak.hi_realign}}, in straight and steady flight."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قرص بطيء أخطر من قرص واقف",
+   "title_en": "A slow disk is more dangerous than a stopped one",
+   "text": "في 172S يدير تيار الهواء قرصي مؤشر الموقف ومؤشر الاتجاه. والمدى المطلوب للفاكيوم {{fact:vac.normal}}. إذا نقص عنه أبطأ القرصان وضعفت صلابتهما، فيميل الأفق ببطء ولا يسقط فجأة. فلا تنتظر أن يبدو الجهاز معطلاً: انظر إلى مقياس الفاكيوم، وقارن المؤشر بمنسق الانعطاف.",
+   "text_en": "In the 172S a stream of air spins the disks of the attitude indicator and the heading indicator. The vacuum has to be in the range {{fact:vac.normal}}. Below it both disks slow down and lose rigidity, so the horizon leans slowly instead of falling over at once. So do not wait for the instrument to look broken: look at the suction gauge, and compare the indicator with the turn coordinator."
+  },
+  {
+   "type": "check",
+   "q_ar": "وضعت قرصاً يدور على الطاولة، ودفعت حافته القريبة منك إلى الأسفل. القرص يدور فتجري حافته القريبة إلى يمينك. أي جهة تنزل؟",
+   "q_en": "You have a spinning disk on the table and push down the edge near you. The disk turns so that the edge near you runs to your right. Which side goes down?",
+   "a_ar": "الجهة اليمنى. ابدأ من مكان الدفعة، وامشِ ربع دورة في اتجاه الدوران، فتصل إلى اليمين.",
+   "a_en": "The right side. Start at the place of the push and go a quarter turn in the direction of rotation, and you arrive at the right."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن مؤشر الاتجاه يعرف الشمال. هو يحفظ الاتجاه الذي ضبطته عليه فقط. وأن تظن أن الشاشة الرقمية فيها هذه الأقراص: نظامها AHRS يستعمل مستشعرات بلا قرص دوّار، راجع الدرس P029. وأن تحسب مكان الميل عكس اتجاه الدوران. وأن تقلع قبل أن تأخذ الأقراص وقتها حتى تبلغ سرعتها.",
+   "text_en": "Thinking that the heading indicator knows north. It only keeps the heading you have set. Thinking that the digital display has these disks: its AHRS uses sensors with no spinning disk, see lesson P029. Working out the place of the tilt against the direction of rotation. Taking off before the disks have had time to come up to speed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القرص الدوّار يحتفظ بمستواه: هذه الصلابة، وعليها مؤشر الموقف ومؤشر الاتجاه. وإذا دُفع مال بعد ربع دورة في اتجاه الدوران: هذه المبادرة، وعليها منسق الانعطاف، ومنها جزء من انحراف مؤشر الاتجاه. والاثنتان تتبعان سرعة الدوران، فالفاكيوم الضعيف يجعل الجهاز يكذب بهدوء. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "A spinning disk keeps its plane: this is rigidity, and the attitude indicator and the heading indicator rely on it. When it is pushed it tilts a quarter turn further on in the direction of rotation: this is precession; the turn coordinator relies on it, and part of the heading indicator's drift comes from it. Both depend on the speed of rotation, so weak vacuum makes the instrument lie quietly. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "gyroscope",
+  "gimbal",
+  "rigidity_in_space",
+  "gyroscopic_precession",
+  "attitude_indicator",
+  "heading_indicator",
+  "turn_coordinator",
+  "vacuum_system",
+  "suction_gauge",
+  "magnetic_compass",
+  "ahrs"
+ ],
+ "facts_used": [
+  "phak.earth_rate",
+  "phak.hi_realign",
+  "vac.normal"
+ ],
+ "parts": [
+  "propeller"
+ ],
+ "cockpit": [
+  "ai",
+  "heading_indicator",
+  "turn_coordinator",
+  "ammeter_vacuum"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يفعل القرص الدوّار الحر حين تميل القاعدة التي تحمله؟",
+   "q_en": "What does a free spinning disk do when the base that carries it leans?",
+   "choices_ar": [
+    "يبقى في مستوى دورانه",
+    "يميل معها بالزاوية نفسها",
+    "يميل عكسها بضعف الزاوية",
+    "يتوقف عن الدوران"
+   ],
+   "choices_en": [
+    "It stays in its plane of rotation",
+    "It leans with it by the same angle",
+    "It leans the other way by twice the angle",
+    "It stops spinning"
+   ],
+   "answer": 0,
+   "explain_ar": "هذه هي الصلابة في الفراغ. الحاملان يسمحان للقاعدة أن تتحرك، والقرص يحتفظ بمستواه.",
+   "explain_en": "This is rigidity in space. The gimbals let the base move, and the disk keeps its plane."
+  },
+  {
+   "q_ar": "أين يظهر أثر دفعة على حافة قرص دوّار؟",
+   "q_en": "Where does the effect of a push on the rim of a spinning disk appear?",
+   "choices_ar": [
+    "في مكان الدفعة نفسه",
+    "في الجهة المقابلة تماماً",
+    "قبل ربع دورة، عكس الدوران",
+    "بعد ربع دورة في اتجاه الدوران"
+   ],
+   "choices_en": [
+    "At the place of the push itself",
+    "Exactly on the opposite side",
+    "A quarter turn earlier, against the rotation",
+    "A quarter turn later, in the direction of rotation"
+   ],
+   "answer": 3,
+   "explain_ar": "المبادرة تنقل الأثر ربع دورة إلى الأمام في اتجاه الدوران.",
+   "explain_en": "Precession carries the effect a quarter turn forward, in the direction of rotation."
+  },
+  {
+   "q_ar": "أي مؤشر يقوم على المبادرة لا على الصلابة؟",
+   "q_en": "Which instrument is built on precession and not on rigidity?",
+   "choices_ar": [
+    "مؤشر الموقف",
+    "منسق الانعطاف",
+    "مؤشر الاتجاه",
+    "البوصلة المغناطيسية"
+   ],
+   "choices_en": [
+    "The attitude indicator",
+    "The turn coordinator",
+    "The heading indicator",
+    "The magnetic compass"
+   ],
+   "answer": 1,
+   "explain_ar": "حركة الطائرة تدفع قرصه فيميل، وميله هو القراءة. أما البوصلة فلا قرص دوّار فيها.",
+   "explain_en": "The motion of the airplane pushes its disk, the disk tilts, and the tilt is the reading. The compass has no spinning disk at all."
+  },
+  {
+   "q_ar": "انخفض الفاكيوم تحت مداه في 172S ذات اللوحة التقليدية. لماذا لا تثق بمؤشر الموقف؟",
+   "q_en": "The vacuum has dropped below its range in a 172S with the round-gauge panel. Why do you not trust the attitude indicator?",
+   "choices_ar": [
+    "لأن ضوءه ينطفئ",
+    "لأنه يقفز إلى الوضع المقلوب فوراً",
+    "لأن القرص أبطأ فضعفت صلابته، فيميل بهدوء",
+    "لأنه يصير مؤشر اتجاه"
+   ],
+   "choices_en": [
+    "Because its light goes out",
+    "Because it jumps upside down at once",
+    "Because the disk is slower and has lost rigidity, so it leans quietly",
+    "Because it becomes a heading indicator"
+   ],
+   "answer": 2,
+   "explain_ar": "الصلابة تنقص مع سرعة الدوران، فيخرج القرص عن مستواه ببطء، بلا علامة واضحة.",
+   "explain_en": "Rigidity falls with the speed of rotation, so the disk leaves its plane slowly, with no clear sign."
+  },
+  {
+   "q_ar": "مؤشر الاتجاه سليم والفاكيوم طبيعي، ومع ذلك يختلف عن البوصلة بعد مدة. ما أحد الأسباب؟",
+   "q_en": "The heading indicator is healthy and the vacuum is normal, and yet after a while it differs from the compass. What is one of the reasons?",
+   "choices_ar": [
+    "الأرض تدور تحت قرص ثابت في الفراغ",
+    "البوصلة تدير قرصه إلى الخلف",
+    "الكرة خرجت عن الوسط",
+    "المؤشر يبحث عن الشمال ببطء"
+   ],
+   "choices_en": [
+    "The Earth turns under a disk that is fixed in space",
+    "The compass turns its disk backward",
+    "The ball has left the center",
+    "The indicator is slowly looking for north"
+   ],
+   "answer": 0,
+   "explain_ar": "القرص يحتفظ باتجاهه في الفراغ والأرض تدور، ويضاف إلى ذلك احتكاك المحامل. لذلك تعيد ضبطه على البوصلة.",
+   "explain_en": "The disk keeps its direction in space while the Earth turns, and bearing friction adds to it. This is why you set it to the compass again."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Gyroscopic Principles, Rigidity in Space and Precession, pp. 8-15 to 8-16 (Figures 8-18 and 8-19); Sources of Power, p. 8-16; Attitude Indicator, p. 8-18; Heading Indicator, p. 8-20; Instrument Check, p. 8-22"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, Gyroscopic Systems, p. 5-16; Attitude Indicator, p. 5-19; Heading Indicator and Turn Indicators, pp. 5-20 to 5-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Vacuum System and Instruments, Attitude Indicator, Directional Indicator, pp. 7-43 to 7-45"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الأرض تدور {{fact:phak.earth_rate}} في كل ساعة، وقد يخطئ مؤشر الاتجاه بهذا المقدار في ساعة.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

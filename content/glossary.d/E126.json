@@ -1,0 +1,44 @@
+[
+ {
+  "id": "thread_tap",
+  "en": "Tap",
+  "ar": "ذكر القلاووظ",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يقطع أسناناً داخل ثقب."
+ },
+ {
+  "id": "thread_die",
+  "en": "Die (threading)",
+  "ar": "كفة القلاووظ",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تقطع أسناناً على قضيب."
+ },
+ {
+  "id": "taper_tap",
+  "en": "Taper tap",
+  "ar": "الذكر طويل الشطف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يبدأ القطع."
+ },
+ {
+  "id": "bottoming_tap",
+  "en": "Bottoming tap",
+  "ar": "الذكر بلا شطف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يكمل الأسنان حتى القاع."
+ },
+ {
+  "id": "cleanout_tap",
+  "en": "Spark plug bushing cleanout tap",
+  "ar": "ذكر التنظيف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يزيل الكربون من أسنان جلبة الشمعة."
+ },
+ {
+  "id": "thread_insert",
+  "en": "Wire thread insert",
+  "ar": "الوليجة السلكية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نابض سلكي يصير سناً جديداً داخل الثقب."
+ }
+]

@@ -1,0 +1,6 @@
+[
+ {"id": "capacitor", "en": "Capacitor", "ar": "المكثف", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "dielectric", "en": "Dielectric", "ar": "العازل الكهربائي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "capacitance", "en": "Capacitance", "ar": "السعة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "time_constant", "en": "Time constant", "ar": "الثابت الزمني", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

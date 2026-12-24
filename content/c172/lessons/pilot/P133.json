@@ -1,0 +1,333 @@
+{
+ "id": "P133",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 133,
+ "title_ar": "البوصلة المغناطيسية: أخطاء الدوران والتسارع",
+ "title_en": "Magnetic compass: turning and acceleration errors",
+ "acs": [],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح الميل المغناطيسي، ولماذا لا يؤثر في بطاقة مستوية.",
+  "أن يستنتج جهة الخطأ في أي حالة من جملة واحدة: الطرف الشمالي ينزلق نحو الجهة المنخفضة.",
+  "أن يوقف الانعطاف قبل الشمال وبعد الجنوب، ويقدّر المقدار بالقاعدة التقريبية.",
+  "أن يتوقع القراءة عند التسارع والتباطؤ شرقاً وغرباً (ANDS)."
+ ],
+ "objectives_en": [
+  "Explain magnetic dip, and why it does not upset a level card.",
+  "Work out the direction of the error in any case from one sentence: the north end slides toward the low side.",
+  "Stop a turn before north and after south, and estimate the amount with the rule of thumb.",
+  "Predict the reading when speeding up and slowing down on east and west (ANDS)."
+ ],
+ "summary_ar": "لماذا تكذب البوصلة في الانعطاف وعند تغيّر السرعة؟ المجال المغناطيسي يشد الطرف الشمالي إلى الأسفل، فينزلق نحو الجهة المنخفضة. وكيف تصل بها إلى الاتجاه المطلوب.",
+ "summary_en": "Why does the compass lie in a turn and in a change of speed? The magnetic field pulls the north end down, so it slides toward the low side. And how to reach the heading you want with it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "انطفأت الشاشة، وبقيت البوصلة المغناطيسية (Magnetic compass) وحدها تعرف أين الشمال. تنعطف نحوه، وتوقف الانعطاف حين تقرأ N، ثم تستوي الطائرة فتجد أنك تجاوزت الشمال بكثير.\n\nلم تتعطل البوصلة. هي تخطئ في كل انعطاف وفي كل تغيّر للسرعة، بطريقة ثابتة يمكن توقعها. ذكر الدرس P029 أسماء هذه الأخطاء، وهنا ترى من أين تأتي وكيف تحسب لها.",
+   "text_en": "The display has gone dark, and the magnetic compass is the only thing left that knows where north is. You turn toward it, stop the turn when you read N, and then the wings come level and you find that you are far past north.\n\nThe compass has not failed. It errs in every turn and in every change of speed, in a fixed way that you can expect. Lesson P029 named these errors; here you see where they come from and how to allow for them."
+  },
+  {
+   "type": "text",
+   "heading": "مغناطيسان على عوامة",
+   "heading_en": "Two magnets on a float",
+   "text": "داخل البوصلة عوامة تسبح في سائل، عليها مغناطيسان، وحولها بطاقة الاتجاهات. تبقى البطاقة مع الشمال، والطائرة هي التي تدور حولها. ومركز ثقل العوامة أخفض من نقطة ارتكازها، فتتأرجح مثل بندول: تبقى مستوية في الطيران الثابت، وتميل مع الطائرة في الانعطاف.",
+   "text_en": "Inside the compass a float swims in liquid; it carries two magnets, and around it runs the card with the directions. The card stays with north, and it is the airplane that turns around it. The float's center of gravity is lower than its pivot, so it swings like a pendulum: it stays level in steady flight, and it tilts with the airplane in a turn."
+  },
+  {
+   "type": "text",
+   "heading": "المجال المغناطيسي مائل",
+   "heading_en": "The magnetic field slopes",
+   "text": "خطوط المجال المغناطيسي للأرض أفقية عند خط الاستواء المغناطيسي فقط. وكلما ابتعدت عنه مالت أكثر: في نصف الكرة الشمالي تشير إلى الشمال وإلى الأسفل معاً. هذا هو الميل المغناطيسي (Magnetic dip).\n\nفللمجال جزء أفقي يوجّه البوصلة، وجزء يشد الطرف الشمالي للمغناطيس إلى الأسفل. ما دامت البطاقة مستوية لا يستطيع الجزء الثاني أن يديرها. لكن حين تميل البطاقة ينزلق الطرف الشمالي نحو جهتها المنخفضة، كما تتدحرج كرة على لوح مائل. من هذه الجملة تخرج كل أخطاء هذا الدرس.",
+   "text_en": "The lines of the Earth's magnetic field are level only at the magnetic equator. The further you are from it, the more they slope: in the northern hemisphere they point north and down at the same time. This is magnetic dip.\n\nSo the field has a level part, which steers the compass, and a part that pulls the north end of the magnet down. While the card is level, the second part cannot turn it. But when the card tilts, the north end slides toward its low side, as a ball rolls on a sloping board. Every error in this lesson comes out of that one sentence."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "compass_tilt",
+   "caption": "الطرف الشمالي ينزلق نحو الجهة المنخفضة",
+   "caption_en": "The north end slides toward the low side",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الطائرة مستوية، والبطاقة مستوية معها. الشد إلى الأسفل موجود دائماً، لكنه لا يدير بطاقة مستوية، فالقراءة صحيحة.",
+     "text_en": "The airplane is level, and so is the card. The downward pull is always there, but it cannot turn a level card, so the reading is right."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "تنعطف يساراً إلى الشمال فتميل البطاقة معك، وينزلق طرفها الشمالي إلى اليسار. وصلت إلى الشمال والبوصلة متأخرة عنك.",
+     "text_en": "You turn left to north. The card tilts with you and its north end slides left. You have reached north, and the compass lags behind you."
+    },
+    {
+     "at": 0.49,
+     "show": 0.69,
+     "text": "تنعطف يميناً إلى الجنوب، فينزلق الطرف الشمالي إلى اليمين. هذه المرة سبقتك القراءة: تجاوزت الجنوب وأنت لم تتجاوزه.",
+     "text_en": "You turn right to south, and the north end slides right. This time the reading is ahead of you: it has passed south and you have not."
+    },
+    {
+     "at": 0.78,
+     "show": 0.845,
+     "text": "تتجه شرقاً وتزيد السرعة، فينخفض طرف البطاقة الأمامي وينزلق الشمال نحوه. تقرأ دوراناً إلى الشمال ولم تدر.",
+     "text_en": "You head east and speed up. The front of the card goes low and north slides toward it. You read a turn to north, and you have not turned."
+    },
+    {
+     "at": 0.875,
+     "show": 0.935,
+     "text": "تتباطأ فينخفض طرفها الخلفي: القراءة تذهب إلى الجنوب، والاتجاه ما زال شرقاً.",
+     "text_en": "You slow down and its rear edge goes low: the reading goes to south, while the heading is still east."
+    },
+    {
+     "at": 0.965,
+     "show": 1,
+     "text": "ثبتت السرعة واستوت الطائرة، فعادت القراءة صحيحة. الآن تقرأ البوصلة.",
+     "text_en": "The speed is steady and the wings are level, and the reading is right again. Now you read the compass."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الشمال تقف قبله، والجنوب تتجاوزه",
+   "heading_en": "Stop before north, go past south",
+   "text": "عند الانعطاف نحو الشمال تتأخر القراءة عن الاتجاه الفعلي، فتوقف الانعطاف قبل أن تصل البوصلة إلى الاتجاه المطلوب. وعند الانعطاف نحو الجنوب تسبق القراءة الاتجاه الفعلي، فتترك البوصلة تتجاوز المطلوب ثم توقف الانعطاف.\n\nوكم تترك؟ يعطي دليل FAA قاعدة تقريبية: {{fact:phak.turn_rule_base}} ونصف خط العرض (Latitude). فعند خط عرض {{fact:phak.turn_rule_lat}} يصير المقدار {{fact:phak.turn_rule_sum}}. ويزيد الخطأ كلما اقتربت من القطب. أما الانعطاف إلى الشرق أو الغرب فلا يحتاج تقريباً إلى هذا التصحيح، لأن الطرف الشمالي يكون على الجهة المنخفضة أو المرتفعة نفسها، فلا يجد جانباً ينزلق إليه.",
+   "text_en": "When you turn toward north the reading lags behind the real heading, so you stop the turn before the compass reaches the heading you want. When you turn toward south the reading runs ahead of the real heading, so you let the compass pass the heading you want and then stop the turn.\n\nHow much do you allow? The FAA handbook gives a rule of thumb: {{fact:phak.turn_rule_base}} plus half the latitude. At a latitude of {{fact:phak.turn_rule_lat}} this makes {{fact:phak.turn_rule_sum}}. The error grows as you come nearer to the pole. A turn to east or west needs almost none of this correction, because the north end is then on the low side or on the high side itself and has no side to slide to."
+  },
+  {
+   "type": "text",
+   "heading": "السرعة: ANDS",
+   "heading_en": "Speed: ANDS",
+   "text": "في اتجاه الشرق أو الغرب يأتي الخطأ من تغيّر السرعة. تتسارع الطائرة فتتأخر الكتلة السفلى للعوامة بسبب القصور الذاتي (Inertia)، ويرتفع طرف البطاقة الخلفي وينخفض الأمامي. فتُظهر البوصلة دوراناً إلى الشمال. والتباطؤ يفعل العكس، فتُظهر دوراناً إلى الجنوب. احفظها بكلمة ANDS: التسارع شمال، والتباطؤ جنوب (Accelerate North, Decelerate South).\n\nوفي اتجاه الشمال أو الجنوب لا يظهر هذا الخطأ، لأن الميل يقع على خط المغناطيس نفسه.",
+   "text_en": "On an east or west heading the error comes from a change of speed. The airplane speeds up and the low mass of the float stays behind because of its inertia, so the rear edge of the card goes up and the front edge goes down. The compass shows a turn to north. Slowing down does the opposite, and it shows a turn to south. Remember it with the word ANDS: Accelerate North, Decelerate South.\n\nOn a north or south heading this error does not appear, because the tilt then lies along the line of the magnet itself."
+  },
+  {
+   "type": "steps",
+   "title": "انعطاف بالبوصلة وحدها",
+   "title_en": "A turn with the compass alone",
+   "items": [
+    "اقرأ البوصلة والطائرة مستوية وسرعتها ثابتة.",
+    "احسب من البداية أين توقف الانعطاف: قبل المطلوب نحو الشمال، وبعده نحو الجنوب.",
+    "انعطف بميل قليل ثابت وبمعدل ثابت.",
+    "أوقف الانعطاف عند القراءة التي حسبتها، واترك البطاقة حتى تهدأ.",
+    "اقرأ مرة ثانية، وصحّح الباقي بانعطاف صغير."
+   ],
+   "items_en": [
+    "Read the compass with the wings level and the speed steady.",
+    "Work out at the start where you will stop the turn: before the target toward north, after it toward south.",
+    "Turn with a small steady bank and at a steady rate.",
+    "Stop the turn at the reading you worked out, and let the card settle.",
+    "Read again, and correct the rest with a small turn."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: البوصلة أعلى الزجاج الأمامي",
+   "label_en": "Show in the cockpit: the compass at the top of the windshield",
+   "panel": "classic",
+   "hotspots": [
+    "magnetic_compass",
+    "heading_indicator",
+    "turn_coordinator"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الزجاج الأمامي، والبوصلة معلقة خلفه",
+   "label_en": "Show on the airplane: the windshield; the compass hangs behind it",
+   "parts": [
+    "windshield"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "تبقى هذه البوصلة في 172S بنوعي اللوحة، التقليدية والرقمية، وتعمل بلا كهرباء وبلا فاكيوم. ولأن خطأ الدوران أصغر في اتجاه الشرق أو الغرب، ينصح دليلها من يضطر إلى النزول خلال غيمة بلا مؤشر موقف أن يختار أحد هذين الاتجاهين، حتى تقل حركة البطاقة. أما الاتجاه في الشاشة فيأتي من المقياس المغناطيسي (Magnetometer) ومن مستشعرات الحركة معاً، فلا يتبع هذه الأخطاء.",
+   "text_en": "The 172S keeps this compass with both kinds of panel, round gauges and displays, and it works with no electricity and no vacuum. Because the turning error is smaller on an east or west heading, the airplane's handbook advises a pilot who has to descend through cloud with no attitude indicator to choose one of these two headings, so that the card swings less. The heading on the display comes from the magnetometer together with motion sensors, so it does not follow these errors."
+  },
+  {
+   "type": "check",
+   "q_ar": "تتجه غرباً في طيران مستوٍ وتسحب الخانق فتتباطأ الطائرة. إلى أين تتحرك القراءة؟",
+   "q_en": "You are heading west in level flight and pull back the throttle, so the airplane slows down. Which way does the reading move?",
+   "a_ar": "إلى الجنوب. التباطؤ جنوب، في الشرق وفي الغرب على السواء. انتظر حتى تثبت السرعة ثم اقرأ.",
+   "a_en": "Toward south. Decelerate South, on east and on west alike. Wait for the speed to become steady, and then read."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تضبط مؤشر الاتجاه على البوصلة أثناء انعطاف أو تسارع، فتنقل الخطأ إلى جهاز سليم. وأن تطارد بطاقة تتأرجح: ثبّت الطائرة وخذ الوسط بين الطرفين. وأن تطبق هذه القواعد جنوب خط الاستواء كما هي، وهناك تنعكس لأن المجال يشد الطرف الآخر إلى الأسفل. والعراق في نصف الكرة الشمالي، فالقواعد هنا كما قرأتها.",
+   "text_en": "Setting the heading indicator to the compass during a turn or while speeding up, which carries the error into a healthy instrument. Chasing a card that swings: hold the airplane steady and take the middle between the two ends. Using these rules unchanged south of the equator, where they reverse, because there the field pulls the other end down. Iraq is in the northern hemisphere, so here the rules are as you have read them."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المجال المغناطيسي يشد الطرف الشمالي إلى الأسفل، فإذا مالت البطاقة انزلق نحو الجهة المنخفضة. نحو الشمال تتأخر القراءة فتقف قبله، ونحو الجنوب تسبق فتتجاوزه، وفي الشرق والغرب تذكّر ANDS. ولا تقرأ البوصلة إلا في طيران مستوٍ ثابت السرعة. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "The magnetic field pulls the north end down, so when the card tilts, it slides toward the low side. Toward north the reading lags, so you stop before it; toward south it leads, so you go past it; on east and west remember ANDS. Read the compass only in level flight at a steady speed. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "magnetic_compass",
+  "magnetic_dip",
+  "latitude",
+  "inertia",
+  "acceleration",
+  "compass_heading",
+  "compass_deviation",
+  "heading_indicator",
+  "magnetometer"
+ ],
+ "facts_used": [
+  "phak.turn_rule_base",
+  "phak.turn_rule_lat",
+  "phak.turn_rule_sum"
+ ],
+ "parts": [
+  "windshield"
+ ],
+ "cockpit": [
+  "magnetic_compass",
+  "heading_indicator",
+  "turn_coordinator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا لا يخطئ الجزء الهابط من المجال المغناطيسي قراءة بوصلة مستوية؟",
+   "q_en": "Why does the downward part of the magnetic field not upset the reading of a level compass?",
+   "choices_ar": [
+    "لأن السائل يحجبه",
+    "لأن الشد إلى الأسفل لا يستطيع أن يدير بطاقة مستوية",
+    "لأنه غير موجود في نصف الكرة الشمالي",
+    "لأن المحرك يلغيه"
+   ],
+   "choices_en": [
+    "Because the liquid blocks it",
+    "Because a downward pull cannot turn a level card",
+    "Because it does not exist in the northern hemisphere",
+    "Because the engine cancels it"
+   ],
+   "answer": 1,
+   "explain_ar": "الشد الرأسي لا يدير بطاقة أفقية. حين تميل البطاقة يصير له جزء على سطحها، فتدور.",
+   "explain_en": "A vertical pull does not turn a level card. When the card tilts, part of the pull lies along its surface, and it turns."
+  },
+  {
+   "q_ar": "في نصف الكرة الشمالي، تنعطف إلى الشمال بالبوصلة وحدها. متى توقف الانعطاف؟",
+   "q_en": "In the northern hemisphere you turn to north with the compass alone. When do you stop the turn?",
+   "choices_ar": [
+    "حين تقرأ N تماماً",
+    "بعد أن تتجاوز N بمقدار كبير",
+    "حين تقرأ S",
+    "قبل أن تصل القراءة إلى N"
+   ],
+   "choices_en": [
+    "Exactly when you read N",
+    "After it has passed N by a large amount",
+    "When you read S",
+    "Before the reading reaches N"
+   ],
+   "answer": 3,
+   "explain_ar": "القراءة تتأخر عن الاتجاه الفعلي قرب الشمال، فإذا انتظرت N تجاوزته.",
+   "explain_en": "Near north the reading lags behind the real heading, so if you wait for N you overshoot it."
+  },
+  {
+   "q_ar": "تتجه شرقاً وتدفع الخانق فتتسارع. ماذا تُظهر البوصلة في نصف الكرة الشمالي؟",
+   "q_en": "You head east and push the throttle, so you speed up. What does the compass show in the northern hemisphere?",
+   "choices_ar": [
+    "دوراناً إلى الشمال والاتجاه ثابت",
+    "دوراناً إلى الجنوب والاتجاه ثابت",
+    "لا تغيّر أبداً",
+    "دوراناً كاملاً"
+   ],
+   "choices_en": [
+    "A turn to north, with the heading unchanged",
+    "A turn to south, with the heading unchanged",
+    "No change at all",
+    "A full turn around"
+   ],
+   "answer": 0,
+   "explain_ar": "ANDS: التسارع شمال. الطرف الأمامي للبطاقة ينخفض، فينزلق الطرف الشمالي نحوه.",
+   "explain_en": "ANDS: Accelerate North. The front edge of the card goes low, and the north end slides toward it."
+  },
+  {
+   "q_ar": "خط العرض {{fact:phak.turn_rule_lat}} وتنعطف إلى الجنوب. ماذا تقول القاعدة التقريبية؟",
+   "q_en": "The latitude is {{fact:phak.turn_rule_lat}} and you turn to south. What does the rule of thumb say?",
+   "choices_ar": [
+    "أوقف الانعطاف حين تقرأ S",
+    "أوقفه قبل S بمقدار {{fact:phak.turn_rule_sum}}",
+    "أوقفه بعد S بمقدار {{fact:phak.turn_rule_sum}}",
+    "لا تستعمل البوصلة إلى الجنوب"
+   ],
+   "choices_en": [
+    "Stop the turn when you read S",
+    "Stop it {{fact:phak.turn_rule_sum}} before S",
+    "Stop it {{fact:phak.turn_rule_sum}} after S",
+    "Do not use the compass toward south"
+   ],
+   "answer": 2,
+   "explain_ar": "القراءة تسبق الاتجاه الفعلي قرب الجنوب، فتتركها تتجاوزه بالمقدار الذي تعطيه القاعدة.",
+   "explain_en": "Near south the reading runs ahead of the real heading, so you let it pass by the amount that the rule gives."
+  },
+  {
+   "q_ar": "متى تضبط مؤشر الاتجاه على البوصلة؟",
+   "q_en": "When do you set the heading indicator to the compass?",
+   "choices_ar": [
+    "في منتصف الانعطاف",
+    "والسرعة تزداد بعد الإقلاع",
+    "في طيران مستوٍ وسرعة ثابتة والبطاقة هادئة",
+    "في أي لحظة، فالفرق صغير"
+   ],
+   "choices_en": [
+    "In the middle of the turn",
+    "While the speed is growing after takeoff",
+    "In level flight at a steady speed, with the card at rest",
+    "At any moment, because the difference is small"
+   ],
+   "answer": 2,
+   "explain_ar": "عندها تكون البطاقة مستوية ولا يديرها الشد إلى الأسفل، فتكون القراءة صحيحة.",
+   "explain_en": "Then the card is level and the downward pull does not turn it, so the reading is right."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Magnetic Compass, pp. 8-23 to 8-24; Dip Errors, p. 8-25; Northerly and Southerly Turning Errors, Acceleration Error, p. 8-26 (Figures 8-36 and 8-37); Oscillation Error, p. 8-27"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, Magnetic Compass, pp. 5-10 to 5-14 (Figures 5-20 and 5-21)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Vacuum System Failure, Emergency Descent Through Clouds, pp. 3-16 to 3-17"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Emergency Operation in Clouds (AHRS failed), pp. 3-26 to 3-28; Section 7, Standby Instruments, p. 7-11; Attitude and Heading Reference System, p. 7-64"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القاعدة التقريبية {{fact:phak.turn_rule_base}} ونصف خط العرض.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال الدليل عند خط عرض {{fact:phak.turn_rule_lat}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مقدار التصحيح في المثال {{fact:phak.turn_rule_sum}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

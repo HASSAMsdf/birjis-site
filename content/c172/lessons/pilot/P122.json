@@ -1,0 +1,293 @@
+{
+ "id": "P122",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 122,
+ "title_ar": "القوى في الصعود والانزلاق",
+ "title_en": "Forces in a climb and a glide",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تقسم الوزن إلى جزء عمودي على المسار وجزء على طول المسار",
+  "أن تفسر لماذا يحتاج الصعود المستقر إلى قوة دفع أكبر لا إلى رفع أكبر",
+  "أن تفسر من أين تأتي القوة الأمامية في الانزلاق والمحرك ساكت",
+  "أن تربط زاوية الانزلاق بنسبة الرفع إلى المقاومة"
+ ],
+ "objectives_en": [
+  "Split the weight into a part across the path and a part along the path",
+  "Explain why a steady climb needs more thrust, not more lift",
+  "Explain where the forward force comes from in a glide with a silent engine",
+  "Connect the glide angle with the lift-to-drag ratio"
+ ],
+ "summary_ar": "الوزن يشير دائماً إلى الأرض، والمسار هو الذي يميل. في الصعود يقع جزء من الوزن إلى الخلف فتحمله قوة الدفع، وفي الانزلاق يقع الجزء نفسه إلى الأمام فيحل محل المحرك.",
+ "summary_en": "The weight always points at the earth; it is the path that tilts. In a climb a part of the weight points rearward and the thrust carries it; in a glide the same part points forward and takes the place of the engine.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "بعد الإقلاع تصعد 172S والخانق مفتوح كله، ومع ذلك تطير أبطأ مما تطير مستوية بالقدرة نفسها. وبعد ساعة تغلق الخانق فوق الحقل، فتنزلق وسرعتها ثابتة بلا محرك. من أخذ قوة المحرك في الأولى، ومن قام مقامه في الثانية؟\n\nالجواب واحد في الحالتين: جزء من الوزن. عرفت في الدرس P010 أن القوى تتوازن في الصعود والهبوط المستقرين. هنا ترى هذا الجزء بعينك، وتستعمله في قرار قد تحتاجه يوم يسكت المحرك.",
+   "text_en": "After takeoff the 172S climbs with the throttle wide open, and yet it flies slower than it would fly level with the same power. An hour later you close the throttle over the field and it glides at a constant airspeed with no engine. Who took the engine's force in the first case, and who took its place in the second?\n\nThe answer is the same in both: a part of the weight. You learned in lesson P010 that the forces balance in a steady climb and descent. Here you see that part with your own eyes, and you use it in a decision that you may need on the day the engine goes quiet."
+  },
+  {
+   "type": "text",
+   "heading": "الوزن لا يميل، المسار يميل",
+   "heading_en": "The weight does not tilt, the path does",
+   "text": "تخيل عربة على طريق. على الأرض المستوية لا يدفعها وزنها إلى أي جهة. على طريق صاعد يشدها إلى الخلف، وعلى طريق نازل يدفعها إلى الأمام. وزنها لم يتغير ولم يتغير اتجاهه؛ الذي تغيّر هو ميل الطريق.\n\nمسار الطائرة في الهواء هو طريقها. لذلك نقسم الوزن جزأين: جزءاً عمودياً على المسار يحمله الرفع، وجزءاً على طول المسار. في الطيران المستوي لا يوجد جزء على طول المسار أبداً، وكلما زاد ميل المسار كبر هذا الجزء.",
+   "text_en": "Imagine a cart on a road. On level ground its weight pushes it nowhere. On a road going up it pulls it back, and on a road going down it pushes it forward. The weight has not changed and neither has its direction; what changed is the slope of the road.\n\nThe path of the aircraft through the air is its road. So we split the weight into two parts: a part across the path, which the lift carries, and a part along the path. In level flight there is no part along the path at all, and the more the path tilts, the larger this part grows."
+  },
+  {
+   "type": "text",
+   "heading": "الصعود: الدفع يحمل حملين",
+   "heading_en": "The climb: thrust carries two loads",
+   "text": "في الصعود المستقر يقع هذا الجزء إلى الخلف، مع المقاومة. فعلى قوة الدفع أن تساوي المقاومة وفوقها جزء الوزن. مثال دليل الطيار: صعود بزاوية {{fact:phak.climb_example_angle}} يحتاج إلى قوة دفع تساوي المقاومة ومعها {{fact:phak.climb_example_weight}} من الوزن.\n\nأما الرفع فلا يزيد. الجزء العمودي على المسار أصغر قليلاً من الوزن كله، فيكفيه رفع أصغر قليلاً. لحظة رفع الأنف فقط يكبر الرفع قليلاً حتى ينحني المسار إلى أعلى، ثم يعود إلى نحو ما كان عليه.\n\nلذلك تحدد القوة الفائضة زاوية الصعود: ما يبقى من الدفع بعد المقاومة هو كل ما تستطيع أن ترفع به جزء الوزن. مع الوزن الأكبر والارتفاع الأعلى يصغر الفائض، فتصغر الزاوية، حتى تأتي إلى ارتفاع لا فائض فيه ولا صعود.",
+   "text_en": "In a steady climb this part points rearward, together with the drag. So the thrust has to equal the drag and the part of the weight on top of it. The example in the pilot's handbook: a climb at an angle of {{fact:phak.climb_example_angle}} needs a thrust equal to the drag plus {{fact:phak.climb_example_weight}} of the weight.\n\nThe lift, however, does not grow. The part across the path is a little smaller than the whole weight, so a slightly smaller lift is enough. Only at the moment when the nose is raised does the lift grow a little, until the path curves upward; then it returns to about what it was.\n\nThat is why the excess force sets the angle of the climb: what is left of the thrust after the drag is all you have to carry the part of the weight. With more weight and at a higher altitude the excess shrinks and the angle shrinks with it, until you come to an altitude with no excess and no climb."
+  },
+  {
+   "type": "text",
+   "heading": "الهبوط بالمحرك، ثم الانزلاق",
+   "heading_en": "Descending with power, then gliding",
+   "text": "حين يميل المسار إلى أسفل ينتقل جزء الوزن إلى الأمام، فيصير مع قوة الدفع. إذا تركت الخانق كما كان زادت السرعة. لذلك تنقص القدرة كلما بدأت هبوطاً وأنت تريد السرعة نفسها.\n\nأنقص الخانق حتى يغلق، ومل بالمسار حتى يساوي جزء الوزن المقاومة كلها. هذا هو الانزلاق (Glide): الوزن وحده يدفع الطائرة، وثمن ذلك ارتفاع تخسره كل ثانية. الارتفاع هنا هو وقودك.",
+   "text_en": "When the path tilts down, the part of the weight moves to the front and works with the thrust. If you leave the throttle as it was, the airspeed rises. So you reduce power whenever you start a descent and want the same airspeed.\n\nReduce the throttle until it is closed, and tilt the path until the part of the weight equals the whole drag. This is the glide: the weight alone drives the aircraft, and the price is height, which you lose every second. Height is your fuel here."
+  },
+  {
+   "type": "text",
+   "heading": "كم تميل؟ اسأل المقاومة",
+   "heading_en": "How steep? Ask the drag",
+   "text": "كلما قلّت المقاومة كفاها جزء أصغر من الوزن، فمال المسار أقل ووصلت أبعد. والقاعدة بسيطة: المسافة إلى الارتفاع كالرفع إلى المقاومة. هذه هي نسبة الرفع إلى المقاومة (Lift-to-drag ratio)، وأفضل قيمة لها عند سرعة أفضل انزلاق (Best glide speed).\n\nفي 172S هذه السرعة {{fact:speed.best_glide}} عند الوزن الأقصى، وتقطع الطائرة بها في هواء ساكن نحو {{fact:glide.nm_per_1000ft}} والقلّابات مرفوعة. أي نحو تسع خطوات إلى الأمام مقابل خطوة إلى أسفل.\n\nوالوزن؟ الطائرة الأثقل تحتاج إلى سرعة أكبر، لكن زاويتها هي نفسها إذا طارت بسرعتها المناسبة، فتصل إلى المكان نفسه أسرع.",
+   "text_en": "The less the drag, the smaller the part of the weight that covers it, so the path tilts less and you reach farther. The rule is simple: distance is to height as lift is to drag. This is the lift-to-drag ratio, and it has its best value at the best glide speed.\n\nIn the 172S this speed is {{fact:speed.best_glide}} at maximum weight, and with it the aircraft covers about {{fact:glide.nm_per_1000ft}} in still air with the flaps up. That is about nine steps forward for one step down.\n\nAnd the weight? A heavier aircraft needs a higher airspeed, but its angle is the same if it flies at its proper speed, so it reaches the same place sooner."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "path_weight",
+   "caption": "أين يقع جزء الوزن من المسار؟",
+   "caption_en": "Where does the part of the weight point?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "مسار مستوٍ: الوزن عمودي عليه، فلا يدفع إلى الأمام ولا إلى الخلف. قوة الدفع تقابل المقاومة وحدها.",
+     "text_en": "Level path: the weight is square to it and pushes neither forward nor rearward. The thrust faces the drag alone."
+    },
+    {
+     "at": 0.16,
+     "show": 0.34,
+     "text": "مال المسار إلى أعلى وبقي الوزن رأسياً. صار له جزء على طول المسار يشد إلى الخلف، فالجهة الخلفية أطول. كبّرنا الزاوية لتراها.",
+     "text_en": "The path has tilted up and the weight is still vertical. It now has a part along the path that pulls rearward, so the rearward side is longer. The angle is enlarged so that you can see it."
+    },
+    {
+     "at": 0.36,
+     "show": 0.5,
+     "text": "تدفع الخانق، فتكبر قوة الدفع حتى تساوي المقاومة وجزء الوزن معاً. الرفع لم يكبر.",
+     "text_en": "You push the throttle in, and the thrust grows until it equals the drag and the part of the weight together. The lift has not grown."
+    },
+    {
+     "at": 0.52,
+     "show": 0.65,
+     "text": "سكت المحرك والأنف مرفوع: لا شيء إلى الأمام، وكل شيء إلى الخلف. السرعة تهبط الآن.",
+     "text_en": "The engine has quit with the nose high: nothing pulls forward and everything pulls rearward. The airspeed is falling now."
+    },
+    {
+     "at": 0.67,
+     "show": 0.82,
+     "text": "أنزلت الأنف: انتقل جزء الوزن نفسه إلى الأمام، وصار يساوي المقاومة. الوزن هو محركك في الانزلاق.",
+     "text_en": "You have lowered the nose: the same part of the weight has moved to the front and now equals the drag. In a glide the weight is your engine."
+    },
+    {
+     "at": 0.85,
+     "show": 1,
+     "text": "المسار الحقيقي أقل ميلاً: نحو تسع قطع إلى الأمام مقابل قطعة إلى أسفل، كالرفع إلى المقاومة. في 172S نحو {{fact:glide.nm_per_1000ft}}.",
+     "text_en": "The real path is less steep: about nine pieces forward for one piece down, like the lift to the drag. In the 172S about {{fact:glide.nm_per_1000ft}}."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "شاهد في القمرة: الخانق يغيّر الدفع، وشريط السرعة يخبرك هل القوى متوازنة على طول المسار",
+   "label_en": "See it in the cockpit: the throttle changes the thrust, and the airspeed tape tells you whether the forces along the path are in balance",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "airspeed_tape",
+    "attitude",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المحرك سكت وأنت تصعد: الأنف أولاً",
+   "title_en": "The engine quits while you climb: the nose first",
+   "text": "في لحظة سكوت المحرك يبقى الأنف مرفوعاً ويبقى جزء الوزن إلى الخلف مع المقاومة، ولا شيء يقابلهما. تهبط السرعة بسرعة. ادفع المقود إلى الأمام فوراً حتى ينقلب ذلك الجزء إلى الأمام، وثبّت سرعة أفضل انزلاق، ثم فكّر في الباقي. الخطوات كاملة في قائمة طائرتك وفي الدرس P095.",
+   "text_en": "At the moment the engine quits, the nose is still high and the part of the weight still points rearward with the drag, and nothing answers them. The airspeed falls fast. Push the control wheel forward at once until that part swings to the front, hold best glide speed, and only then think about the rest. The full steps are in your aircraft's checklist and in lesson P095."
+  },
+  {
+   "type": "check",
+   "q_ar": "تنزلق بسرعة أفضل انزلاق وترى أنك لن تصل إلى الحقل. ترفع الأنف قليلاً. ماذا يحدث للمقاومة ولزاوية المسار؟",
+   "q_en": "You are gliding at best glide speed and see that you will not reach the field. You raise the nose a little. What happens to the drag and to the angle of the path?",
+   "a_ar": "تبطؤ الطائرة عن أفضل سرعة، فتزيد المقاومة. والمقاومة الأكبر يلزمها جزء أكبر من الوزن، أي مسار أشد ميلاً. تصل إلى مكان أقرب، لا أبعد.",
+   "a_en": "The aircraft slows below the best speed, so the drag grows. More drag needs a larger part of the weight, that is, a steeper path. You reach a nearer place, not a farther one."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: أن الطائرة تصعد لأن الرفع أكبر من الوزن. ذلك صحيح للحظة فقط، حين ينحني المسار. والثاني: أن الطائرة المنزلقة بلا قوة تدفعها. الوزن يدفعها. والثالث: أن سحب المقود يمد الانزلاق، والعكس هو الصحيح.\n\nالخلاصة: انظر إلى المسار واسأل أين يقع جزء الوزن. مستوٍ: لا جزء. صاعد: إلى الخلف، ويدفع الثمنَ المحرك. نازل: إلى الأمام، ويدفع الثمنَ الارتفاع.",
+   "text_en": "First mistake: the aircraft climbs because lift is greater than weight. That is true only for a moment, while the path curves. Second: a gliding aircraft has no force driving it. The weight drives it. Third: pulling the wheel stretches the glide; the opposite is true.\n\nIn short: look at the path and ask where the part of the weight points. Level: there is no part. Climbing: rearward, and the engine pays. Descending: forward, and the height pays."
+  }
+ ],
+ "key_terms": [
+  "lift",
+  "weight",
+  "thrust",
+  "drag",
+  "lift_drag_ratio",
+  "best_glide_speed",
+  "glide_range",
+  "angle_of_attack"
+ ],
+ "facts_used": [
+  "phak.climb_example_angle",
+  "phak.climb_example_weight",
+  "speed.best_glide",
+  "glide.nm_per_1000ft"
+ ],
+ "parts": [
+  "propeller",
+  "wing"
+ ],
+ "cockpit": [
+  "throttle",
+  "airspeed_tape",
+  "attitude",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يتغير في الوزن حين تنتقل الطائرة من الطيران المستوي إلى الصعود؟",
+   "q_en": "What changes about the weight when the aircraft goes from level flight to a climb?",
+   "choices_ar": [
+    "يصير له جزء على طول المسار إلى الخلف",
+    "يكبر",
+    "يميل مع الأنف",
+    "ينتقل إلى الذيل"
+   ],
+   "choices_en": [
+    "It gains a part along the path, pointing rearward",
+    "It becomes larger",
+    "It tilts with the nose",
+    "It moves to the tail"
+   ],
+   "answer": 0,
+   "explain_ar": "الوزن ثابت في مقداره واتجاهه؛ ميل المسار هو الذي يعطيه جزءاً إلى الخلف.",
+   "explain_en": "The weight keeps its size and direction; the tilt of the path gives it a rearward part."
+  },
+  {
+   "q_ar": "في صعود مستقر بسرعة ثابتة، ماذا تساوي قوة الدفع؟",
+   "q_en": "In a steady climb at a constant airspeed, what does the thrust equal?",
+   "choices_ar": [
+    "المقاومة فقط",
+    "الوزن كله",
+    "المقاومة وجزء الوزن الذي على طول المسار",
+    "الرفع"
+   ],
+   "choices_en": [
+    "The drag only",
+    "The whole weight",
+    "The drag and the part of the weight along the path",
+    "The lift"
+   ],
+   "answer": 2,
+   "explain_ar": "القوتان إلى الخلف هما المقاومة وجزء الوزن، والدفع يقابلهما معاً.",
+   "explain_en": "The two rearward forces are the drag and the part of the weight, and the thrust answers both."
+  },
+  {
+   "q_ar": "المحرك ساكت والطائرة تنزلق بسرعة ثابتة. ما القوة التي تقابل المقاومة؟",
+   "q_en": "The engine is silent and the aircraft glides at a constant airspeed. Which force answers the drag?",
+   "choices_ar": [
+    "لا قوة، الطائرة تسير بالقصور فقط",
+    "الرفع",
+    "دفع المروحة الدائرة في الهواء",
+    "جزء الوزن الذي على طول المسار"
+   ],
+   "choices_en": [
+    "None; it moves by inertia alone",
+    "The lift",
+    "The thrust of the windmilling propeller",
+    "The part of the weight along the path"
+   ],
+   "answer": 3,
+   "explain_ar": "المسار المائل إلى أسفل يجعل جزءاً من الوزن إلى الأمام، وهو يساوي المقاومة. المروحة الدائرة بالهواء تزيد المقاومة ولا تدفع.",
+   "explain_en": "The downward path turns a part of the weight forward, and it equals the drag. A windmilling propeller adds drag; it does not push."
+  },
+  {
+   "q_ar": "تبدأ هبوطاً وتريد السرعة نفسها التي كنت تطير بها مستوياً. ماذا تفعل بالقدرة؟",
+   "q_en": "You start a descent and want the same airspeed as in level flight. What do you do with the power?",
+   "choices_ar": [
+    "تزيدها",
+    "تنقصها",
+    "لا تغيّرها",
+    "تغلق الخانق دائماً"
+   ],
+   "choices_en": [
+    "Increase it",
+    "Reduce it",
+    "Leave it",
+    "Always close the throttle"
+   ],
+   "answer": 1,
+   "explain_ar": "صار جزء من الوزن يساعد قوة الدفع، فيلزمك دفع أقل للسرعة نفسها.",
+   "explain_en": "A part of the weight now helps the thrust, so you need less thrust for the same airspeed."
+  },
+  {
+   "q_ar": "طائرتان متشابهتان، إحداهما أثقل، تنزلقان في هواء ساكن من الارتفاع نفسه، وكل منهما بأفضل سرعة لوزنها. من يصل أبعد؟",
+   "q_en": "Two similar aircraft, one heavier, glide in still air from the same height, each at the best speed for its weight. Which reaches farther?",
+   "choices_ar": [
+    "الأثقل",
+    "الأخف",
+    "تصلان إلى المسافة نفسها، والأثقل أسرع",
+    "لا يمكن أن تنزلق الأثقل"
+   ],
+   "choices_en": [
+    "The heavier one",
+    "The lighter one",
+    "Both reach the same distance, the heavier one sooner",
+    "The heavier one cannot glide"
+   ],
+   "answer": 2,
+   "explain_ar": "الزاوية تحددها نسبة الرفع إلى المقاومة لا الوزن.",
+   "explain_en": "The angle is set by the lift-to-drag ratio, not by the weight."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Forces in Climbs, p. 5-23 and 5-24, Figures 5-36 and 5-37; Forces in Descents, p. 5-24 and 5-25"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Climb Performance, excess thrust and angle of climb, p. 11-6 to 11-8"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Descents and Glides, glide ratio, best glide speed and weight, p. 3-20 to 3-23"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Figure 3-1, Maximum Glide, p. 3-14 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زاوية الصعود ونسبة الوزن في مثال دليل الطيار",
+   "reason": "الحقيقتان phak.climb_example_angle و phak.climb_example_weight مقترحتان من الصفحة المطبوعة المذكورة، وتنتظران مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

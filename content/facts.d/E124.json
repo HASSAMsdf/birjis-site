@@ -1,0 +1,29 @@
+[
+ {
+  "key": "ream.allowance",
+  "value": "0.003–0.007",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-13",
+  "status": "needs_review",
+  "note": "How much undersize a hole is drilled before reaming"
+ },
+ {
+  "key": "csk.angle",
+  "value": "100",
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-14 (also FAA-H-8083-31B p. 4-41)",
+  "status": "needs_review",
+  "note": "Included angle of the standard countersink"
+ },
+ {
+  "key": "csk.pilot_gap",
+  "value": "0.002",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-41",
+  "status": "needs_review",
+  "note": "The pilot is about this much smaller than the hole"
+ }
+]

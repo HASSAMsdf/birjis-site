@@ -1,0 +1,4 @@
+[
+ {"key":"phak.climb_example_angle","value":10,"unit":"°","source_id":"PHAK","loc":"Chapter 5, p. 5-24","status":"needs_review","note":"زاوية الصعود في مثال الكتاب لحساب جزء الوزن الذي على طول المسار"},
+ {"key":"phak.climb_example_weight","value":17,"unit":"%","source_id":"PHAK","loc":"Chapter 5, p. 5-24","status":"needs_review","note":"نسبة الوزن التي تضاف إلى المقاومة في مثال الصعود نفسه؛ وهي جيب الزاوية المذكورة"}
+]

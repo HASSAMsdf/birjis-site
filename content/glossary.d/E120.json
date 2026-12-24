@@ -1,0 +1,44 @@
+[
+ {
+  "id": "common_screwdriver",
+  "en": "Common (flat-blade) screwdriver",
+  "ar": "المفك العادي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مفك بنصل مستوٍ للرؤوس ذات الشق الواحد."
+ },
+ {
+  "id": "phillips_recess",
+  "en": "Phillips recess",
+  "ar": "شكل فيليبس",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رأس متصالب مركزه أعرض قليلاً، ومفكه مفلطح الطرف."
+ },
+ {
+  "id": "reed_prince_recess",
+  "en": "Reed & Prince recess",
+  "ar": "شكل ريد وبرنس",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رأس متصالب دقيق المركز، ومفكه مدبب الطرف."
+ },
+ {
+  "id": "offset_screwdriver",
+  "en": "Offset screwdriver",
+  "ar": "المفك المنحني",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طرفاه مثنيان بزاوية قائمة لمكان ضيق."
+ },
+ {
+  "id": "quick_release_fastener",
+  "en": "Quick-release fastener (turn lock fastener)",
+  "ar": "المثبت السريع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الاسم نفسه في بطاقة cowl_fastener."
+ },
+ {
+  "id": "slip_clutch",
+  "en": "Slip clutch",
+  "ar": "القابض الانزلاقي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يتوقف عن نقل الدوران فوق قوة مضبوطة."
+ }
+]

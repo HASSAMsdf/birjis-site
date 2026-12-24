@@ -1,0 +1,8 @@
+[
+ {"key":"altex.field","value":5048,"unit":"ft","source_id":"PHAK","loc":"Chapter 8, Types of Altitude, p. 8-7","status":"needs_review","note":"مثال الدليل نفسه: ارتفاع المطار عن سطح البحر"},
+ {"key":"altex.temp_std","value":5,"unit":"°C","source_id":"PHAK","loc":"Chapter 8, Types of Altitude, p. 8-7","status":"needs_review","note":"مثال الدليل نفسه: الحرارة القياسية عند ذلك الارتفاع"},
+ {"key":"altex.temp_hot","value":30,"unit":"°C","source_id":"PHAK","loc":"Chapter 8, Types of Altitude, p. 8-7","status":"needs_review","note":"مثال الدليل نفسه: يوم حار"},
+ {"key":"altex.da_hot","value":7855,"unit":"ft","source_id":"PHAK","loc":"Chapter 8, Types of Altitude, p. 8-7","status":"needs_review","note":"مثال الدليل نفسه: الارتفاع الكثافي في اليوم الحار؛ أُعيد حسابه بمعادلة الجو القياسي فكان قريباً جداً"},
+ {"key":"altex.temp_cold","value":-25,"unit":"°C","source_id":"PHAK","loc":"Chapter 8, Types of Altitude, p. 8-7","status":"needs_review","note":"مثال الدليل نفسه: يوم بارد جداً"},
+ {"key":"altex.da_cold","value":1232,"unit":"ft","source_id":"PHAK","loc":"Chapter 8, Types of Altitude, p. 8-7","status":"needs_review","note":"مثال الدليل نفسه: الارتفاع الكثافي في اليوم البارد؛ أُعيد حسابه بمعادلة الجو القياسي فكان قريباً جداً"}
+]

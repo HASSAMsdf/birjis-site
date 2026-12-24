@@ -1,0 +1,310 @@
+{
+ "id": "P121",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 121,
+ "title_ar": "زاوية الجناحين وأثر الجانب",
+ "title_en": "Dihedral and keel effect",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تشير إلى الزاوية الزوجية على الطائرة وتميّزها من زاوية التركيب",
+  "أن تشرح خطوة بخطوة كيف يعيد الانزلاق الجانبي الجناح المنخفض إلى مكانه",
+  "أن تشرح أثر الجانب ولماذا تهم المساحة التي فوق مركز الثقل",
+  "أن تتوقع متى تساعدك هذه الصفة ومتى لا تساعدك"
+ ],
+ "objectives_en": [
+  "Point to the dihedral on the aircraft and tell it from the angle of incidence",
+  "Explain step by step how the sideslip brings the low wing back up",
+  "Explain the keel effect and why the area above the center of gravity matters",
+  "Predict when this quality helps you and when it does not"
+ ],
+ "summary_ar": "طرفا جناحي 172S أعلى قليلاً من جذريهما. حين ينخفض جناح تنزلق الطائرة نحوه، فيلقى هواءً أكثر من تحته ويرتفع. ومساحة الجانب فوق مركز الثقل تساعد في الاتجاه نفسه.",
+ "summary_en": "The tips of the 172S wings are a little higher than the roots. When one wing drops, the aircraft slides toward it, that wing meets more air from below, and it rises. The side area above the center of gravity helps the same way.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تطير مستوياً في 172S، فتخفض هبّة صغيرة الجناح الأيمن. لا تلمس شيئاً. يبقى الجناح منخفضاً لحظة، ثم يعود ببطء إلى الاستواء. من أعاده؟\n\nعرفت اسم هذه الصفة في الدرس P012: الاستقرار الجانبي (Lateral stability). هنا ترى كيف يعمل. وله في هذه الطائرة سببان واضحان: ميل الجناحين إلى أعلى، ومساحة الجانب التي فوق مركز الثقل.",
+   "text_en": "You are flying a 172S level when a small gust drops the right wing. You touch nothing. The wing stays low for a moment, then slowly comes back level. What brought it back?\n\nYou met the name of this quality in lesson P012: lateral stability. Here you see how it works. On this aircraft it has two clear causes: the upward slope of the wings, and the side area that lies above the center of gravity."
+  },
+  {
+   "type": "text",
+   "heading": "زاوية تراها من الأمام",
+   "heading_en": "An angle you see from the front",
+   "text": "قف أمام 172S على الساحة وانظر إلى الجناحين. طرفاهما أعلى قليلاً من جذريهما، كحرف V مفتوح جداً. الزاوية بين الجناح والخط الأفقي هي الزاوية الزوجية للجناح (Dihedral)، وهي في العادة صغيرة لا تتجاوز بضع درجات.\n\nلا تخلطها بزاوية التركيب في الدرس P113. تلك تُرى من الجنب، بين الوتر وطول الطائرة. وهذه تُرى من الأمام أو من الخلف.",
+   "text_en": "Stand in front of a 172S on the ramp and look at the wings. The tips are a little higher than the roots, like a very open letter V. The angle between the wing and the horizontal is the dihedral, and it is usually small, no more than a few degrees.\n\nDo not mix it up with the angle of incidence of lesson P113. That one is seen from the side, between the chord and the length of the aircraft. This one is seen from the front or from behind."
+  },
+  {
+   "type": "show3d",
+   "label": "انظر من الأمام: طرفا الجناحين والمثبت العمودي",
+   "label_en": "Look from the front: the wingtips and the vertical stabilizer",
+   "parts": [
+    "wing_skin",
+    "wingtip",
+    "vertical_stabilizer"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "من الهبّة إلى الاستواء",
+   "title_en": "From the gust back to level",
+   "items": [
+    "تخفض الهبّة الجناح الأيمن، فيميل الرفع مع الطائرة إلى اليمين.",
+    "يشد الرفع المائل الطائرة إلى جانبها المنخفض، فتتحرك إلى الأمام وإلى اليمين معاً. هذا هو الانزلاق الجانبي (Sideslip).",
+    "صارت الريح النسبية (Relative wind) تأتي من الأمام ومن اليمين قليلاً، لأنها دائماً عكس المسار.",
+    "الجناح الأيمن يعلو كلما ابتعدت نحو طرفه، فيصيبه الهواء الجانبي من تحته قليلاً: تكبر زاوية هجومه ويكبر رفعه.",
+    "الجناح الأيسر يصيبه الهواء نفسه من فوقه قليلاً: تصغر زاوية هجومه ويصغر رفعه.",
+    "يدحرج فرق الرفعين الطائرة إلى الاستواء، فيختفي الانزلاق ويختفي الفرق معه."
+   ],
+   "items_en": [
+    "The gust drops the right wing, and the lift leans to the right with the aircraft.",
+    "The leaning lift pulls the aircraft toward its low side, so it moves forward and to the right together. This is the sideslip.",
+    "The relative wind now comes from ahead and a little from the right, because it is always opposite to the path.",
+    "The right wing rises toward its tip, so the sideways air meets it a little from below: its angle of attack grows and its lift grows.",
+    "The same air meets the left wing a little from above: its angle of attack shrinks and its lift shrinks.",
+    "The difference between the two lifts rolls the aircraft level; the sideslip ends and the difference ends with it."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "dihedral_return",
+   "caption": "كيف يعيد الهواء الجناح المنخفض إلى مكانه",
+   "caption_en": "How the air brings the low wing back up",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "من الخلف: طرفا الجناحين أعلى قليلاً من جذريهما. الهواء يأتي من الأمام، فالرفع متساوٍ على الجناحين.",
+     "text_en": "From behind: the wingtips are a little higher than the roots. The air comes from ahead, so the lift is equal on both wings."
+    },
+    {
+     "at": 0.16,
+     "show": 0.31,
+     "text": "تخفض هبّة الجناح الأيمن. يميل الرفع معه، فيشد الطائرة إلى اليمين.",
+     "text_en": "A gust drops the right wing. The lift leans with it and pulls the aircraft to the right."
+    },
+    {
+     "at": 0.33,
+     "show": 0.47,
+     "text": "تنزلق الطائرة إلى جانبها المنخفض، فتشعر بهواء يأتي من ذلك الجانب.",
+     "text_en": "The aircraft slides toward its low side, so it feels air coming from that side."
+    },
+    {
+     "at": 0.49,
+     "show": 0.62,
+     "text": "يصيب الهواء الجناح الأيمن من تحته والأيسر من فوقه: زاوية هجوم أكبر ورفع أكبر في الأيمن، وأصغر في الأيسر.",
+     "text_en": "The air meets the right wing from below and the left one from above: a larger angle of attack and more lift on the right, less on the left."
+    },
+    {
+     "at": 0.64,
+     "show": 0.74,
+     "text": "يدحرج فرق الرفعين الطائرة إلى الاستواء، ويختفي الانزلاق.",
+     "text_en": "The difference between the lifts rolls the aircraft level, and the sideslip fades."
+    },
+    {
+     "at": 0.79,
+     "show": 0.9,
+     "text": "أثر الجانب في هبّة ثانية: يضغط الهواء على المساحة الملونة فوق مركز الثقل، فيدفع أعلى الطائرة ويرفع الجناح المنخفض.",
+     "text_en": "The keel effect in a second gust: the air presses on the colored area above the center of gravity, pushes the top of the aircraft and raises the low wing."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أثر الجانب",
+   "heading_en": "The keel effect",
+   "text": "انظر الآن إلى الطائرة من الجنب، وارسم خطاً أفقياً يمر بمركز الثقل. فوق الخط المثبت العمودي ودفة الاتجاه وأعلى المقصورة. والطائرات المستقرة جانبياً تُبنى بحيث يقع أكثر جانبها فوق هذا الخط.\n\nحين تنزلق الطائرة إلى اليمين يضغط الهواء على جانبها الأيمن. ولأن أكثر المساحة المضغوطة فوق مركز الثقل، يندفع أعلى الطائرة إلى اليسار ويرتفع الجناح الأيمن. هذا أثر الجانب (Keel effect)، وهو يعمل مع الزاوية الزوجية لا ضدها.\n\nوللجناح العالي نصيب أيضاً: يقدّر دليل الطيار أنه يعمل كأن في الجناح بضع درجات زائدة من الزاوية الزوجية، مقارنة بجناح منخفض.",
+   "text_en": "Now look at the aircraft from the side and draw a horizontal line through the center of gravity. Above the line are the vertical stabilizer, the rudder and the top of the cabin. Aircraft that are stable in roll are built so that most of their side lies above this line.\n\nWhen the aircraft slides to the right, the air presses on its right side. Because most of the pressed area is above the center of gravity, the top of the aircraft is pushed to the left and the right wing rises. This is the keel effect, and it works with the dihedral, not against it.\n\nThe high wing has a share too: the pilot's handbook estimates that it acts as if the wing had a few more degrees of dihedral, compared with a low wing."
+  },
+  {
+   "type": "text",
+   "heading": "تعمل على الانزلاق، لا على الميلان",
+   "heading_en": "It answers the sideslip, not the bank",
+   "text": "لاحظ أن شيئاً في الخطوات السابقة لم يقس الميلان. لو مالت الطائرة بلا انزلاق جانبي لما عرف الجناحان أيهما الأخفض. لذلك تضعف هذه الصفة في الدوران المنسق (الدرس P109)، لأن الهواء فيه يأتي من الأمام.\n\nوتلمس النتيجة بيدك. في ميلان خفيف، حتى نحو {{fact:afh.shallow_turn_bank}}، تحاول الطائرة أن تستوي ببطء، فتُبقي ضغطاً خفيفاً على المقود. وفي ميلان متوسط تبقى على ميلانها والمقود في الوسط. وفي الميلان الحاد تميل إلى أن تزيده وحدها، كما في الدرس P087.",
+   "text_en": "Notice that nothing in the steps above measured the bank. If the aircraft banked with no sideslip, the wings would not know which of them is lower. That is why this quality is weak in a coordinated turn (lesson P109), where the air comes from ahead.\n\nYou feel the result in your hand. In a shallow bank, up to about {{fact:afh.shallow_turn_bank}}, the aircraft slowly tries to level itself, so you keep a light pressure on the control wheel. In a medium bank it stays where it is with the wheel centered. In a steep bank it tends to steepen by itself, as in lesson P087."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا يزيدها المصمم؟",
+   "heading_en": "Why not build in more of it?",
+   "text": "لأن المثبت العمودي يعمل في الوقت نفسه: هو يدير الأنف نحو الريح، والزاوية الزوجية تدحرج الطائرة بعيداً عنها. إذا غلبت الزاوية تمايلت الطائرة بجناحيها وأنفها معاً، وهذا هو التمايل الهولندي (Dutch roll). وإذا غلب المثبت دخلت الطائرة المتروكة، ببطء شديد، في نزول حلزوني.\n\nويختار أكثر المصممين الجانب الثاني لأنه أبطأ وأسهل تصحيحاً. ومعنى ذلك أن الطائرة لا تطير بلا يد إلى ما لا نهاية.",
+   "text_en": "Because the vertical stabilizer works at the same time: it turns the nose into the wind, while the dihedral rolls the aircraft away from it. If the dihedral wins, the aircraft rocks with its wings and nose together, and this is the Dutch roll. If the stabilizer wins, an aircraft left alone slips, very slowly, into a spiral dive.\n\nMost designers choose the second side, because it is slower and easier to correct. It means that the aircraft does not fly hands off for ever."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الاستقرار مساعد، لا طيار",
+   "title_en": "Stability is a helper, not a pilot",
+   "text": "لا تترك الطائرة لاستقرارها وعيناك في الخريطة. قد يبدأ ميلان صغير لا تشعر به، ثم يكبر ومعه السرعة. انظر إلى الجناحين والأفق كل بضع ثوانٍ. وإن دخلت في نزول حلزوني فسوِّ الجناحين أولاً، ثم ارفع الأنف بلطف: السحب وأنت مائل يشد الحلزون ويزيد الحمل على الهيكل.",
+   "text_en": "Do not leave the aircraft to its stability while your eyes are on the map. A small bank that you do not feel can begin, then grow, and the airspeed with it. Look at the wings and the horizon every few seconds. If you are in a spiral dive, level the wings first and then raise the nose gently: pulling while banked tightens the spiral and adds load on the structure."
+  },
+  {
+   "type": "check",
+   "q_ar": "تهبط بانزلاق أمامي (الدرس P083): الجناح الأيسر منخفض والدواسة اليمنى مضغوطة. لماذا تبقى يدك تدير المقود إلى اليسار طوال الانزلاق؟",
+   "q_en": "You are descending in a forward slip (lesson P083): the left wing is low and the right pedal is pressed. Why does your hand keep the control wheel turned left all through the slip?",
+   "a_ar": "لأن الهواء يأتي الآن من جهة الجناح الأيسر المنخفض. الزاوية الزوجية وأثر الجانب يحاولان رفعه، فتمنعهما بالجنيحين حتى تنهي الانزلاق.",
+   "a_en": "Because the air now comes from the side of the low left wing. The dihedral and the keel effect try to raise it, and you hold them off with the ailerons until you end the slip."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر خطأ أن الجناح المنخفض يرتفع لأنه صار أفقياً أكثر من الآخر. الهواء لا يعرف أين الأفق؛ الذي يغيّر الرفع هو الانزلاق. والثاني أن وزن الجسم تحت الجناح العالي يعيده كالبندول. الوزن يمر بمركز الثقل نفسه، فلا يستطيع أن يدير الطائرة حوله؛ الذي يديرها هو الهواء.\n\nالخلاصة: ينخفض جناح، فتنزلق الطائرة نحوه، فيلقى هواءً أكثر من تحته ويضغط الهواء على الجانب فوق مركز الثقل، فيرتفع الجناح. لا انزلاق، لا تصحيح.",
+   "text_en": "The best-known mistake is that the low wing rises because it has become more horizontal than the other. The air does not know where the horizon is; what changes the lift is the sideslip. The second is that the weight of the fuselage under a high wing swings it back like a pendulum. The weight acts through the center of gravity itself, so it cannot turn the aircraft around it; the air does that.\n\nIn short: a wing drops, the aircraft slides toward it, that wing meets more air from below and the air presses on the side above the center of gravity, and the wing rises. No sideslip, no correction."
+  }
+ ],
+ "key_terms": [
+  "dihedral",
+  "lateral_stability",
+  "keel_effect",
+  "sideslip",
+  "relative_wind",
+  "angle_of_attack",
+  "center_of_gravity",
+  "vertical_stabilizer",
+  "dutch_roll",
+  "spiral_dive"
+ ],
+ "facts_used": [
+  "afh.shallow_turn_bank"
+ ],
+ "parts": [
+  "wing_skin",
+  "wingtip",
+  "vertical_stabilizer",
+  "rudder",
+  "fuselage"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "من أين تُرى الزاوية الزوجية للجناح؟",
+   "q_en": "From where do you see the dihedral of the wing?",
+   "choices_ar": [
+    "من الجنب، بين الوتر وطول الطائرة",
+    "من الأمام أو الخلف، بين الجناح والخط الأفقي",
+    "من الأعلى، بين الجناح ومحور الطائرة",
+    "من مقعد الطيار، بين الأنف والأفق"
+   ],
+   "choices_en": [
+    "From the side, between the chord and the length of the aircraft",
+    "From the front or behind, between the wing and the horizontal",
+    "From above, between the wing and the axis of the aircraft",
+    "From the pilot's seat, between the nose and the horizon"
+   ],
+   "answer": 1,
+   "explain_ar": "هي ارتفاع الطرف عن الجذر، ولا يظهر ذلك إلا من الأمام أو من الخلف.",
+   "explain_en": "It is the height of the tip above the root, and that shows only from the front or from behind."
+  },
+  {
+   "q_ar": "ما الذي يجعل الجناح المنخفض ينتج رفعاً أكبر؟",
+   "q_en": "What makes the low wing produce more lift?",
+   "choices_ar": [
+    "أنه صار أقرب إلى الأرض",
+    "أن الوزن انتقل إليه",
+    "أن الطيار أدار المقود",
+    "أن الانزلاق جعل الهواء يصيبه من تحته أكثر"
+   ],
+   "choices_en": [
+    "It is nearer the ground",
+    "The weight has moved onto it",
+    "The pilot turned the control wheel",
+    "The sideslip makes the air meet it more from below"
+   ],
+   "answer": 3,
+   "explain_ar": "الانزلاق الجانبي يكبّر زاوية هجوم الجناح المنخفض ويصغّر زاوية الآخر.",
+   "explain_en": "The sideslip makes the angle of attack of the low wing larger and that of the other one smaller."
+  },
+  {
+   "q_ar": "تنزلق الطائرة إلى اليمين. أين يجب أن يكون أكثر جانبها حتى يساعد ضغط الهواء على رفع الجناح الأيمن؟",
+   "q_en": "The aircraft is sliding to the right. Where must most of its side be, so that the pressure of the air helps to raise the right wing?",
+   "choices_ar": [
+    "فوق مركز الثقل",
+    "تحت مركز الثقل",
+    "أمام مركز الثقل",
+    "عند مركز الثقل تماماً"
+   ],
+   "choices_en": [
+    "Above the center of gravity",
+    "Below the center of gravity",
+    "Ahead of the center of gravity",
+    "Exactly at the center of gravity"
+   ],
+   "answer": 0,
+   "explain_ar": "الدفع إلى اليسار فوق مركز الثقل يحرك أعلى الطائرة إلى اليسار فيرتفع الجناح الأيمن.",
+   "explain_en": "A push to the left above the center of gravity moves the top of the aircraft to the left, and the right wing rises."
+  },
+  {
+   "q_ar": "لماذا يضعف أثر الزاوية الزوجية في الدوران المنسق؟",
+   "q_en": "Why is the effect of dihedral weak in a coordinated turn?",
+   "choices_ar": [
+    "لأن السرعة أكبر",
+    "لأن الجناح يصير مستقيماً",
+    "لأن الهواء يأتي من الأمام ولا يكاد يوجد انزلاق جانبي",
+    "لأن المثبت العمودي يتوقف عن العمل"
+   ],
+   "choices_en": [
+    "Because the airspeed is higher",
+    "Because the wing becomes straight",
+    "Because the air comes from ahead and there is hardly any sideslip",
+    "Because the vertical stabilizer stops working"
+   ],
+   "answer": 2,
+   "explain_ar": "الزاوية الزوجية تعمل على الانزلاق لا على الميلان نفسه.",
+   "explain_en": "Dihedral answers the sideslip, not the bank itself."
+  },
+  {
+   "q_ar": "تركت المقود زمناً، ثم وجدت الطائرة في ميلان كبير وأنفها منخفض وسرعتها تزيد. ماذا تفعل أولاً؟",
+   "q_en": "You left the control wheel for a while and now find the aircraft steeply banked, nose low, with the airspeed rising. What do you do first?",
+   "choices_ar": [
+    "تسوّي الجناحين",
+    "تسحب المقود بقوة",
+    "تنتظر حتى تعود وحدها",
+    "تنزل القلّابات"
+   ],
+   "choices_en": [
+    "Level the wings",
+    "Pull hard on the wheel",
+    "Wait until it comes back by itself",
+    "Lower the flaps"
+   ],
+   "answer": 0,
+   "explain_ar": "في النزول الحلزوني يشد السحبُ وأنت مائل الدورانَ ويزيد الحمل؛ لذلك تُسوّى الأجنحة أولاً ثم يُرفع الأنف بلطف.",
+   "explain_en": "In a spiral dive, pulling while banked tightens the turn and adds load; so the wings are leveled first and then the nose is raised gently."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Lateral Stability, dihedral, wing location, keel effect, Figures 5-28 to 5-31, p. 5-17 to 5-19; Dutch roll and spiral instability, p. 5-20"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, Lateral Stability and Dutch Roll, p. 5-42"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Level Turns, shallow, medium and steep turns, p. 3-12"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1, Three View, front view, p. 1-2"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حد الميلان الخفيف الذي تستوي فيه الطائرة ببطء وحدها",
+   "reason": "الحقيقة afh.shallow_turn_bank مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

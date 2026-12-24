@@ -1,0 +1,294 @@
+{
+ "id": "E120",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 120,
+ "title_ar": "المفكات وأشكال رؤوس البراغي",
+ "title_en": "Screwdrivers and screw recesses",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يختار نصلاً مستوياً يملأ الشق، ويشرح لماذا يتلفه النصل الضيق.",
+  "أن يميز شكلي الرأس المتصالب ومفك كل منهما.",
+  "أن يفك مثبتات غطاء المحرك وألواح الفحص دون إتلاف رؤوسها.",
+  "أن يذكر ما لا يجوز فعله بالمفك."
+ ],
+ "objectives_en": [
+  "Choose a flat blade that fills the slot, and explain why a narrow one ruins it.",
+  "Tell the two shapes of cross recess apart, and the screwdriver of each.",
+  "Undo cowl fasteners and inspection covers without ruining their heads.",
+  "Name what must not be done with a screwdriver."
+ ],
+ "summary_ar": "طرف المفك يجب أن يملأ الشق عرضاً وعمقاً. كيف تختار النصل المستوي، وكيف تميز شكلي الرأس المتصالب، وكيف تفك مثبتات غطاء المحرك دون إتلافها.",
+ "summary_en": "The tip of a screwdriver must fill the slot in width and depth. How to choose a flat blade, how to tell the two shapes of cross recess apart, and how to undo cowl fasteners without ruining them.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مسمار صغير يوقف طائرة",
+   "heading_en": "A small screw that stops an airplane",
+   "text": "جاء موعد فحص الجناح في 172S. لفتح غطاء فتحة فحص في السطح السفلي تفك بضعة مسامير لولبية صغيرة. فإذا انزلق المفك تمزق شق أحدها، ولم يعد يدور في أي اتجاه. دقيقة من العجلة تصير ساعة من الثقب والاستخراج فوق قشرة الجناح.\n\nالمسامير اللولبية وأنواعها في الدرس E029. هنا نتعلم الجهة الأخرى: طرف المفك، وكيف يملأ الشق الذي صُنع له.",
+   "text_en": "The wing inspection of a 172S is due. To open an inspection hole in the lower surface you undo a few small screws. If the screwdriver slips, the slot of one of them tears, and it no longer turns either way. A minute of haste becomes an hour of drilling and extracting on top of the wing skin.\n\nScrews and their kinds are in lesson E029. Here we learn the other side: the tip of the screwdriver, and how it fills the slot it was made for."
+  },
+  {
+   "type": "text",
+   "heading": "النصل المستوي: املأ الشق",
+   "heading_en": "The flat blade: fill the slot",
+   "text": "المفك العادي (Common screwdriver) نصله مستوٍ، وهو للرؤوس ذات الشق الواحد. اختر أكبر مفك يدخل نصله في الشق دخولاً جيداً. والحد الأدنى أن يملأ النصل ثلاثة أرباع الشق.\n\nلماذا؟ النصل يدفع جداري الشق عند ركنين متقابلين. كلما ابتعد الركنان زادت ذراع القوة، فكفت قوة أصغر. نصل بنصف العرض يحتاج إلى ضعف القوة عند كل ركن ليعطي العزم نفسه، وحافة الشق لا تتحمل ذلك فتتمزق. وقد يقفز النصل فيخدش القشرة بجانب المسمار.",
+   "text_en": "A common screwdriver has a flat blade and is for heads with a single slot. Choose the largest screwdriver whose blade goes well into the slot. As a minimum, the blade fills three quarters of the slot.\n\nWhy? The blade pushes the two walls of the slot at two opposite corners. The farther apart the corners are, the longer the arm of the force, and the smaller the force that is enough. A blade of half the width needs twice the force at each corner to give the same torque; the edge of the slot cannot bear that and tears. And the blade may jump out and scratch the skin next to the screw."
+  },
+  {
+   "type": "text",
+   "heading": "الرأس المتصالب: شكلان لا يتبادلان",
+   "heading_en": "The cross recess: two shapes that do not interchange",
+   "text": "في الرأس المتصالب (Recessed head) شق على شكل صليب، فيمسك المفك أربعة أجنحة بدل ركنين. وفي الطائرات شكلان شائعان يتشابهان من بعيد:\n\nشكل فيليبس (Phillips): مركز الصليب أعرض قليلاً، وطرف المفك مفلطح.\n\nشكل ريد وبرنس (Reed & Prince): صليب كامل دقيق المركز، وطرف المفك مدبب.\n\nالمفك المفلطح لا ينزل إلى قاع الصليب الدقيق، والمدبب لا يملأ المركز العريض. في الحالتين يمسك المفك حافة قصيرة، فيتلف الرأس والمفك معاً. ولكل شكل مقاسات أيضاً: لفيليبس مقاسان شائعان، رقم 1 للمسامير الأصغر ورقم 2 للأكبر منها.",
+   "text_en": "A recessed head has a slot in the form of a cross, so the screwdriver grips four wings instead of two corners. On airplanes there are two common shapes that look alike from afar:\n\nThe Phillips shape: the centre of the cross is slightly larger, and the tip of the screwdriver is blunt.\n\nThe Reed & Prince shape: a perfect cross with a fine centre, and the tip of the screwdriver is pointed.\n\nThe blunt screwdriver does not go down to the bottom of the fine cross, and the pointed one does not fill the wide centre. In both cases the screwdriver holds only a short edge, and both the head and the screwdriver are ruined. Each shape also has sizes: the Phillips has two common ones, number 1 for the smaller screws and number 2 for larger ones."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "screw_bite",
+   "caption": "طرف المفك في رأس المسمار: من فوق وفي مقطع من الجنب. المقاسات مكبّرة.",
+   "caption_en": "The tip of a screwdriver in the head of a screw: from above and in a section from the side. The sizes are enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "نصل بنصف عرض الشق. يدفع الجدارين عند ركنين قريبين من الوسط، فالقوة كبيرة وتتمزق الحافة.",
+     "text_en": "A blade of half the slot's width. It pushes the walls at two corners near the middle, so the force is large and the edge tears."
+    },
+    {
+     "at": 0.24,
+     "text": "نصل يملأ الشق. الركنان بعيدان عن الوسط، فتكفي قوة أصغر ويدور المسمار مع المفك.",
+     "text_en": "A blade that fills the slot. The corners are far from the middle, so a smaller force is enough and the screw turns with the screwdriver."
+    },
+    {
+     "at": 0.44,
+     "text": "رأس متصالب مركزه عريض ومفك طرفه مفلطح: ينزل إلى القاع، وتمسك الأجنحة الأربعة بعمق.",
+     "text_en": "A cross with a wide centre and a blunt screwdriver: it goes down to the bottom, and the four wings hold deep."
+    },
+    {
+     "at": 0.66,
+     "show": 0.76,
+     "text": "المفك المفلطح نفسه في صليب دقيق المركز: يعلق قبل القاع ولا يمسك إلا حافة قصيرة.",
+     "text_en": "The same blunt screwdriver in a cross with a fine centre: it sticks above the bottom and holds only a short edge."
+    },
+    {
+     "at": 0.8,
+     "text": "أدِره بقوة فيقفز من مكانه: المفك دار والمسمار واقف، وأجنحة الصليب تآكلت.",
+     "text_en": "Turn it hard and it jumps out: the screwdriver turned, the screw stood still, and the wings of the cross are chewed."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اليد خلف المفك",
+   "heading_en": "The hand behind the screwdriver",
+   "text": "نظّف الشق أولاً، فطلاء أو أوساخ في قاعه ترفع الطرف. ضع المفك على خط المسمار تماماً، لا مائلاً. اضغط إلى الأمام ثم أدر، ولا تدر قبل أن تضغط.\n\nوحين لا يسمح المكان بمفك قائم يوجد المفك المنحني (Offset screwdriver): طرفاه مثنيان بزاوية قائمة عن الساق. تدير المسمار قليلاً بطرف، ثم تكمل بالطرف الآخر، فيعمل في مجال ضيق.",
+   "text_en": "Clean the slot first; paint or dirt at its bottom lifts the tip. Put the screwdriver exactly in line with the screw, not leaning. Press forward and then turn; do not turn before you press.\n\nWhere there is no room for an upright screwdriver there is the offset screwdriver: both of its ends are bent at a right angle to the shank. You turn the screw a little with one end and go on with the other, so it works in a narrow space."
+  },
+  {
+   "type": "text",
+   "heading": "على 172S: أغطية المحرك وألواح الفحص",
+   "heading_en": "On the 172S: cowling and inspection covers",
+   "text": "المثبت السريع (Quick-release fastener) في غطاء المحرك رأسه يُدار بالمفك ربع دورة فقط. لا تحتاج إلى قوة كبيرة: ادفع الرأس وأدره. إن قاوم فالخلل في المقبس أو في محاذاة اللوح، لا في ذراعك. وإن تآكلت حواف شقه فلن يمسك المفك، فيُستبدل المثبت قبل أن يعلق.\n\nأما أغطية فتحات الفحص وأغطية العجلات فتثبتها مسامير لولبية تدخل غالباً في صواميل ألواح (Nutplate) مبرشمة خلف القشرة. ابدأ كل مسمار بيدك دورة أو دورتين. المسمار الذي يدخل مائلاً يقطع سن الصامولة خلف القشرة، ولا تراها.",
+   "text_en": "The quick-release fastener of the cowling has a head that the screwdriver turns only a quarter of a turn. It needs no great force: push the head in and turn. If it resists, the fault is in the receptacle or in the alignment of the panel, not in your arm. And if the edges of its slot are worn, the screwdriver will not hold; the fastener is replaced before it jams.\n\nInspection covers and wheel fairings are held by screws that usually go into nutplates riveted behind the skin. Start each screw by hand for a turn or two. A screw that goes in crooked cuts the thread of the nut behind the skin, where you cannot see it."
+  },
+  {
+   "type": "show3d",
+   "label": "مثبت غطاء المحرك وغطاء فتحة الفحص",
+   "label_en": "The cowl fastener and the inspection cover",
+   "parts": [
+    "cowl_fastener",
+    "wing_inspection_plate"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "المفك الكهربائي",
+   "title_en": "The power screwdriver",
+   "text": "المفك الكهربائي يريح اليد حين تفك عشرات المسامير. لكن له قابضاً انزلاقياً (Slip clutch) تضبط قوته: إن ضبطته عالياً دار الطرف فوق الرأس وأتلفه. ابدأ المسمار بيدك واضبط القابض منخفضاً. ولا تستعمل المثقاب مكانه، فلا قابض فيه يوقف القوة.",
+   "text_en": "A power screwdriver spares the hand when you undo dozens of screws. But it has a slip clutch whose force you set: set too high, the tip spins on top of the head and ruins it. Start the screw by hand and set the clutch low. And do not use a drill in its place: it has no clutch to stop the force."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المفك ليس عتلة ولا إزميلاً",
+   "title_en": "A screwdriver is not a lever or a chisel",
+   "text": "لا ترفع به لوحاً ولا تطرق عليه، ولا تختبر به دائرة كهربائية: الشرر يحرق طرفه وقد يلحمه بالقطعة فيصنع دائرة قصيرة. ولا تمسك القطعة الصغيرة بيدك وأنت تفك مسمارها، بل ثبتها في الملزمة أو على الطاولة، فالمفك المنزلق يدخل في الكف.",
+   "text_en": "Do not pry a panel with it, do not hammer on it, and do not test an electric circuit with it: the arc burns its tip and may weld it to the part and make a short circuit. And do not hold a small part in your hand while you undo its screw; clamp it in a vise or rest it on the bench, because a screwdriver that slips goes into the palm."
+  },
+  {
+   "type": "check",
+   "q_ar": "أمامك رأس متصالب. كيف تعرف بنظرة أي مفك يناسبه؟",
+   "q_en": "You have a recessed head in front of you. How do you see at a glance which screwdriver suits it?",
+   "a_ar": "انظر إلى مركز الصليب: إن كان أعرض من الأذرع قليلاً فالمفك مفلطح الطرف، وإن كان صليباً دقيقاً كاملاً فالمفك مدبب. ثم تأكد أن الطرف ينزل إلى القاع ولا يتأرجح.",
+   "a_en": "Look at the centre of the cross: if it is slightly larger, the screwdriver has a blunt tip; if it is a fine, perfect cross, the screwdriver is pointed. Then check that the tip goes down to the bottom and does not rock."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أخذ أول مفك تصل إليه اليد. نصل أضيق من ثلاثة أرباع الشق. مفك متصالب من الشكل الآخر لأنه «دخل قليلاً». طرف متآكل لم يُستبدل. الإدارة دون ضغط. وإعادة مسمار ممزق الشق إلى مكانه، فيصير مشكلة لمن يأتي في الفحص القادم.",
+   "text_en": "Taking the first screwdriver within reach. A blade narrower than three quarters of the slot. A cross-point screwdriver of the other shape because it «went in a little». A worn tip that was not replaced. Turning without pressing. And putting back a screw with a torn slot, which becomes a problem for the one who comes at the next inspection."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطرف يملأ الشق عرضاً وعمقاً، وإلا أكله. في الشق الواحد اختر أكبر نصل يدخل. وفي المتصالب ميّز المركز العريض من الدقيق ولا تخلط بينهما. اضغط على خط المسمار ثم أدر، وابدأ التركيب بيدك. والمفك للمسامير فقط.",
+   "text_en": "The tip fills the slot in width and depth, or else it eats it. For a single slot choose the largest blade that goes in. For a cross, tell the wide centre from the fine one and do not mix them. Press in line with the screw and then turn, and start the screw by hand. And a screwdriver is for screws only."
+  }
+ ],
+ "key_terms": [
+  "common_screwdriver",
+  "phillips_recess",
+  "reed_prince_recess",
+  "offset_screwdriver",
+  "slip_clutch",
+  "quick_release_fastener",
+  "nutplate",
+  "access_panel"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cowl_fastener",
+  "wing_inspection_plate",
+  "wheel_fairing",
+  "cowl_upper"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "نصل المفك يملأ نصف عرض الشق فقط. ماذا يحدث؟",
+   "q_en": "The blade fills only half the width of the slot. What happens?",
+   "choices_ar": [
+    "يدور المسمار أسرع",
+    "تزيد القوة عند ركني النصل فتتمزق حافة الشق",
+    "يقل الضغط على الشق",
+    "لا فرق ما دام النصل حاداً"
+   ],
+   "choices_en": [
+    "The screw turns faster",
+    "The force at the blade's corners rises and the edge of the slot tears",
+    "The pressure on the slot falls",
+    "No difference as long as the blade is sharp"
+   ],
+   "answer": 1,
+   "explain_ar": "العزم نفسه بذراع أقصر يحتاج إلى قوة أكبر عند كل ركن، فتتمزق الحافة.",
+   "explain_en": "The same torque with a shorter arm needs a larger force at each corner, so the edge tears."
+  },
+  {
+   "q_ar": "بماذا يتميز مفك شكل فيليبس؟",
+   "q_en": "What marks a screwdriver of the Phillips shape?",
+   "choices_ar": [
+    "طرفه مدبب كالإبرة",
+    "نصله مستوٍ",
+    "له ستة أجنحة",
+    "طرفه مفلطح لأن مركز الشق أعرض"
+   ],
+   "choices_en": [
+    "Its tip is pointed like a needle",
+    "Its blade is flat",
+    "It has six wings",
+    "Its tip is blunt because the centre of the recess is larger"
+   ],
+   "answer": 3,
+   "explain_ar": "مركز شق فيليبس أعرض قليلاً، فطرف مفكه مفلطح. أما المدبب فلشكل ريد وبرنس.",
+   "explain_en": "The centre of the Phillips recess is slightly larger, so its screwdriver has a blunt tip. The pointed one is for the Reed & Prince shape."
+  },
+  {
+   "q_ar": "مثبت غطاء المحرك لا يُقفل رغم أنك تضغط وتدير. ما الأصح؟",
+   "q_en": "A cowl fastener does not lock although you press and turn. What is the best thing to do?",
+   "choices_ar": [
+    "تفحص محاذاة اللوح والمقبس",
+    "تأخذ مفكاً أطول وتضاعف القوة",
+    "تطرق على رأس المفك",
+    "تترك المثبت وتعتمد على جيرانه"
+   ],
+   "choices_en": [
+    "Check the alignment of the panel and the receptacle",
+    "Take a longer screwdriver and double the force",
+    "Hammer on the screwdriver",
+    "Leave it and rely on its neighbours"
+   ],
+   "answer": 0,
+   "explain_ar": "المثبت السريع يُقفل بربع دورة وقوة قليلة. المقاومة تعني خللاً في المحاذاة أو المقبس.",
+   "explain_en": "A quick-release fastener locks with a quarter turn and little force. Resistance means a fault in the alignment or the receptacle."
+  },
+  {
+   "q_ar": "لماذا تبدأ المسمار بيدك قبل المفك الكهربائي؟",
+   "q_en": "Why do you start a screw by hand before the power screwdriver?",
+   "choices_ar": [
+    "لتسخن اللولبة",
+    "لتوفير البطارية",
+    "حتى لا يدخل المسمار مائلاً ويقطع سن الصامولة",
+    "لأن المفك الكهربائي لا يدور إلى اليمين"
+   ],
+   "choices_en": [
+    "To warm the thread",
+    "To save the battery",
+    "So that the screw does not go in crooked and cut the thread of the nut",
+    "Because a power screwdriver does not turn to the right"
+   ],
+   "answer": 2,
+   "explain_ar": "باليد تحس بالسن وهي تدخل مستقيمة. المفك الكهربائي يدفع المسمار المائل فيتلف سن صامولة اللوح.",
+   "explain_en": "By hand you feel the thread go in straight. A power screwdriver drives a crooked screw on and ruins the thread of the nutplate."
+  },
+  {
+   "q_ar": "أي من هذه استعمال صحيح للمفك؟",
+   "q_en": "Which of these is a right use of a screwdriver?",
+   "choices_ar": [
+    "رفع حافة لوح ملتصق",
+    "فك مسمار مثبت في قطعة مشدودة في الملزمة",
+    "اختبار وجود الكهرباء بالشرر",
+    "نحت حافة معدنية بالطرق عليه"
+   ],
+   "choices_en": [
+    "Prying up the edge of a stuck panel",
+    "Undoing a screw in a part that is clamped in a vise",
+    "Testing for electricity by a spark",
+    "Chiseling a metal edge by hammering on it"
+   ],
+   "answer": 1,
+   "explain_ar": "المفك صُنع لغرض واحد: شد المسامير وفكها. وتثبيت القطعة يحمي يدك إن انزلق.",
+   "explain_en": "A screwdriver is made for one purpose: tightening and loosening screws. Clamping the part protects your hand if it slips."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-1 to 11-2 (screwdrivers, Figures 11-2 and 11-3)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-64 to 7-65 (turn lock fasteners), p. 7-67 to 7-68 (screws and nut plates)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-62 to 2-63 (inspection panels closed after work)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الضغط على خط المسمار قبل الإدارة، وتنظيف قاع الشق قبل وضع المفك.",
+   "reason": "General workshop practice; FAA-H-8083-30B p. 11-1 to 11-2 gives the fit and the shapes but not these two points in words."
+  },
+  {
+   "claim_ar": "مسامير ألواح الفحص وأغطية العجلات في 172S تدخل غالباً في صواميل ألواح.",
+   "reason": "General light-aircraft practice (FAA-H-8083-30B p. 7-68 for nut plates on inspection panels); check the exact hardware against the 172S parts catalogue."
+  },
+  {
+   "claim_ar": "تفسير تمزق الشق بذراع القوة.",
+   "reason": "Our own statics: the same torque over half the arm needs twice the force; the handbook gives only the rule of 75 percent of the slot."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

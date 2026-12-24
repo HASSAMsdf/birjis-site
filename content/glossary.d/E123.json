@@ -1,0 +1,37 @@
+[
+ {
+  "id": "twist_drill",
+  "en": "Twist drill",
+  "ar": "الريشة الحلزونية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لقمة ثقب بأخاديد حلزونية."
+ },
+ {
+  "id": "drill_flute",
+  "en": "Flute",
+  "ar": "الأخدود الحلزوني",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مجرى يصعد فيه الرايش."
+ },
+ {
+  "id": "chip_swarf",
+  "en": "Chips",
+  "ar": "الرايش",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يقطعه الحد من المعدن."
+ },
+ {
+  "id": "pilot_hole",
+  "en": "Pilot hole",
+  "ar": "الثقب الدليلي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ثقب صغير يسبق الريشة الكبيرة."
+ },
+ {
+  "id": "drill_stop",
+  "en": "Drill stop",
+  "ar": "وقّاف الريشة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يحدد عمق دخول الريشة."
+ }
+]

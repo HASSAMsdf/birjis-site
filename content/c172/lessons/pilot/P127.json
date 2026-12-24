@@ -1,0 +1,316 @@
+{
+ "id": "P127",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 127,
+ "title_ar": "عداد السرعة وأقواسه",
+ "title_en": "The airspeed indicator and its arcs",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح كيف يصير فرق ضغطين حركة إبرة",
+  "أن تقرأ حدّي كل قوس وتقول ماذا يعنيان",
+  "أن تقول ماذا تفعل حين تدخل الإبرة كل لون",
+  "أن تذكر سرعتين مهمتين لا يرسمهما العداد"
+ ],
+ "objectives_en": [
+  "Explain how a difference of two pressures becomes the movement of a needle",
+  "Read the two ends of each arc and say what they mean",
+  "Say what to do when the needle enters each colour",
+  "Name two important airspeeds that the indicator does not show"
+ ],
+ "summary_ar": "عداد السرعة يقيس فرقاً بين ضغطين ويعرضه بالعقد. أقواسه حدود الطائرة مرسومة على وجهه: الأبيض للقلّابات، والأخضر للطيران العادي، والأصفر للهواء الأملس، والأحمر لا يُتجاوز. وما لا يرسمه عليك أن تحفظه.",
+ "summary_en": "The airspeed indicator measures the difference between two pressures and shows it in knots. Its arcs are the limits of the aircraft drawn on its face: white for the flaps, green for normal flight, yellow for smooth air, and red not to be exceeded. What it does not show, you must remember.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الاقتراب عينك على المدرج، ولا وقت لحفظ جدول. لذلك رسم المصمم الحدود المهمة بالألوان على وجه العداد نفسه. نظرة واحدة تكفي: الإبرة في أي لون؟ وهل هذا اللون مناسب لما أفعله الآن؟\n\nفي الدرس P024 رأيت أنبوب بيتو وفتحة الضغط الساكن، وفي الدرس P028 رأيت أخطاء العداد. هنا نبني وجهه قطعة قطعة.",
+   "text_en": "On the approach your eyes are on the runway, and there is no time to recall a table. So the designer drew the important limits in colour on the face of the indicator itself. One look is enough: which colour is the needle in? Does that colour suit what I am doing now?\n\nIn lesson P024 you saw the pitot tube and the static port, and in lesson P028 the errors of the indicator. Here we build up its face piece by piece."
+  },
+  {
+   "type": "text",
+   "heading": "من الضغط إلى الإبرة",
+   "heading_en": "From the pressure to the needle",
+   "text": "داخل مؤشر السرعة الجوية (Airspeed indicator) كبسولة معدنية رقيقة. يدخلها ضغط أنبوب بيتو (Pitot tube)، ويحيط بها الضغط الساكن (Static pressure). حين تقف الطائرة في هواء ساكن يتساوى الضغطان، فتبقى الكبسولة مضغوطة والإبرة على الصفر. وحين تتحرك يزيد ضغط بيتو وحده، فتنتفخ الكبسولة، وتنقل روافع صغيرة حركتها إلى الإبرة.\n\nلاحظ أن العداد لا يعرف السرعة، بل يعرف الفرق. لذلك يخطئ إذا انسد أحد المصدرين، ولذلك أيضاً يفيدك: الجناح يشعر بالضغط نفسه.\n\nقبل الحركة يجب أن تقرأ الإبرة صفراً أو قريباً منه. وفي أول الجري على المدرج تأكد من أنها بدأت ترتفع.",
+   "text_en": "Inside the airspeed indicator there is a thin metal capsule. The pressure of the pitot tube goes into it, and the static pressure surrounds it. When the aircraft stands in still air the two pressures are equal, so the capsule stays flat and the needle is at zero. When it moves, only the pitot pressure grows, so the capsule swells, and small levers carry its movement to the needle.\n\nNote that the indicator does not know the airspeed; it knows the difference. That is why it is wrong when one of the two sources is blocked, and it is also why it helps you: the wing feels the same pressure.\n\nBefore you move, the needle must read zero or near it. At the start of the takeoff roll, make sure that it has begun to rise."
+  },
+  {
+   "type": "steps",
+   "title": "الأقواس واحداً واحداً في 172S",
+   "title_en": "The arcs of the 172S, one by one",
+   "items": [
+    "القوس الأبيض {{fact:speed.arc_white}}: مدى القلّابات. أسفله سرعة الانهيار عند أكبر وزن والقلّابات منزلة كلها. وأعلاه أقصى سرعة والقلّابات منزلة. فإذا كانت الإبرة فوقه فلا تنزل القلّابات كلها.",
+    "القوس الأخضر {{fact:speed.arc_green}}: الطيران العادي. أسفله سرعة الانهيار والقلّابات مرفوعة، وأعلاه أقصى سرعة تطيرها في هواء خشن قليلاً، وتسمى أقصى سرعة انسياب للهيكل.",
+    "القوس الأصفر {{fact:speed.arc_yellow}}: حذر. لا تدخله إلا في هواء أملس، ولا تحرك المقود بحدّة وأنت فيه.",
+    "الخط الأحمر {{fact:speed.redline}}: السرعة التي لا تُتجاوز (VNE)، في أي حال. فوقها قد يتضرر الهيكل."
+   ],
+   "items_en": [
+    "White arc {{fact:speed.arc_white}}: the flap range. Its lower end is the stall speed at the greatest weight with the flaps fully down. Its upper end is the highest airspeed with the flaps down. So if the needle is above it, do not lower the flaps fully.",
+    "Green arc {{fact:speed.arc_green}}: normal flight. Its lower end is the stall speed with the flaps up; its upper end is the highest airspeed for air that is a little rough, called the maximum structural cruising speed.",
+    "Yellow arc {{fact:speed.arc_yellow}}: caution. Enter it only in smooth air, and do not move the controls sharply while you are in it.",
+    "Red line {{fact:speed.redline}}: the never-exceed speed (VNE), in any condition. Above it the structure may be damaged."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "arcs_appear",
+   "caption": "الوجه يتلوّن مع الطيران",
+   "caption_en": "The face gets its colours as you fly",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "الطائرة واقفة. الضغط داخل الكبسولة يساوي الضغط حولها، فالإبرة على الصفر.",
+     "text_en": "The aircraft is parked. The pressure inside the capsule equals the pressure around it, so the needle is at zero."
+    },
+    {
+     "at": 0.15,
+     "show": 0.28,
+     "text": "بدأت الجري. ضغط بيتو يكبر، فتنتفخ الكبسولة وتتحرك الإبرة.",
+     "text_en": "The takeoff roll begins. The pitot pressure grows, the capsule swells and the needle moves."
+    },
+    {
+     "at": 0.31,
+     "show": 0.44,
+     "text": "القوس الأبيض: القلّابات منزلة كلها مسموحة داخله فقط.",
+     "text_en": "White arc: full flaps are allowed only inside it."
+    },
+    {
+     "at": 0.46,
+     "show": 0.58,
+     "text": "القوس الأخضر: القلّابات مرفوعة، والطيران عادي.",
+     "text_en": "Green arc: flaps up, normal flight."
+    },
+    {
+     "at": 0.6,
+     "show": 0.72,
+     "text": "القوس الأصفر: مسموح ما دام الهواء أملس، وبيد هادئة.",
+     "text_en": "Yellow arc: allowed as long as the air is smooth, and with a quiet hand."
+    },
+    {
+     "at": 0.74,
+     "show": 0.85,
+     "text": "الخط الأحمر: لا تصل إليه أبداً، مهما كان الهواء.",
+     "text_en": "Red line: never get to it, whatever the air is like."
+    },
+    {
+     "at": 0.88,
+     "show": 1,
+     "text": "اضطرب الهواء، فأبطأت إلى سرعة المناورة. لا أحد يستطيع رسمها، لأنها تنزل كلما خفّت الطائرة.",
+     "text_en": "The air gets rough, so you slow down to the maneuvering speed. Nobody can paint it, because it goes down as the aircraft gets lighter."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الأقواس تتداخل، وهذا مقصود",
+   "heading_en": "The arcs overlap, and that is intended",
+   "text": "الأبيض يبدأ قبل الأخضر وينتهي داخله. بداية كل منهما سرعة انهيار، والفرق بينهما هو ما تكسبه من القلّابات. فإذا كانت الإبرة بين البدايتين، فأنت تطير بفضل القلّابات وحدها. لا ترفعها دفعة واحدة هناك.\n\nوالسرعات على الوجه مرسومة لأكبر وزن. حين تخف الطائرة تنهار عند سرعة أصغر قليلاً من بداية القوس (راجع الدرس P116). وفي الانعطاف الحاد يحدث العكس، فقد تنهار والإبرة في وسط الأخضر.\n\nوشريط السرعة على الشاشة الرقمية يحمل الألوان نفسها، ويزيد عليها لوناً أحمر تحت بداية الأبيض: تحذير من سرعة منخفضة جداً. فالأحمر على الشريط في الطرفين، وعلى العداد الدائري في الطرف الأعلى فقط.",
+   "text_en": "The white arc begins before the green and ends inside it. Each begins at a stall speed, and the difference between them is what the flaps give you. So if the needle is between the two beginnings, only the flaps keep you flying. Do not raise them all at once there.\n\nThe airspeeds on the face are drawn for the greatest weight. When the aircraft is lighter it stalls at an airspeed a little below the start of the arc (see lesson P116). In a steep turn the opposite happens: it may stall with the needle in the middle of the green.\n\nThe airspeed tape on the digital display carries the same colours and adds a red one below the start of the white: a warning of a very low airspeed. So the red is at both ends of the tape, and only at the upper end of the round indicator."
+  },
+  {
+   "type": "cockpit",
+   "label": "العداد الدائري في القمرة التقليدية",
+   "label_en": "The round indicator in the classic cockpit",
+   "panel": "classic",
+   "hotspots": [
+    "asi",
+    "pitot_heat"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "الألوان نفسها على شريط السرعة",
+   "label_en": "The same colours on the airspeed tape",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "standby_2017_2022",
+    "standby_gi275"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "من أين يأتي الضغطان: الأنبوب تحت الجناح الأيسر والفتحة على جنب المقدمة",
+   "label_en": "Where the two pressures come from: the tube under the left wing and the port on the side of the nose",
+   "parts": [
+    "pitot_static",
+    "pitot_mast"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ما لا يرسمه العداد",
+   "title_en": "What the indicator does not show",
+   "text": "سرعة المناورة (Maneuvering speed) ليست على الوجه، لأنها تتغير مع الوزن: {{fact:speed.va_2550}} والطائرة ممتلئة، وتنزل إلى {{fact:speed.va_1900}} وهي خفيفة. تحتاج إليها في الهواء المضطرب (الدرس P041). وكذلك سرعة أول وضع للقلّابات، {{fact:speed.vfe_10}}، فهي أعلى من نهاية الأبيض. تجد الاثنتين في كتيب الطائرة وعلى لوحات القمرة.",
+   "text_en": "The maneuvering speed is not on the face, because it changes with the weight: {{fact:speed.va_2550}} with a full aircraft, going down to {{fact:speed.va_1900}} when it is light. You need it in rough air (lesson P041). The same goes for the airspeed of the first flap setting, {{fact:speed.vfe_10}}, which is above the end of the white arc. You find both in the aircraft's handbook and on the placards in the cockpit."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت في نزول والإبرة في الأصفر، والهواء أملس. فجأة تبدأ مطبات. ماذا تفعل؟",
+   "q_en": "You are descending with the needle in the yellow, and the air is smooth. Suddenly it gets bumpy. What do you do?",
+   "a_ar": "أخفض القدرة وأرفع الأنف بلطف حتى تعود الإبرة إلى الأخضر، ثم إلى سرعة المناورة المناسبة لوزني إن اشتدت المطبات. لا أشد المقود فجأة، فالشد نفسه حمل على الجناح.",
+   "a_en": "I reduce power and raise the nose gently until the needle is back in the green, and then to the maneuvering speed for my weight if the bumps get stronger. I do not pull suddenly, because the pull itself is a load on the wing."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: أن الطائرة لا تنهار ما دامت الإبرة في الأخضر. الانهيار زاوية هجوم، لا لون. والثاني: أن السرعة المقروءة هي سرعتك فوق الأرض. والثالث: أن الأصفر منطقة ممنوعة دائماً. هو مسموح بشرط الهواء الأملس. والرابع: أن تنتظر الخط الأحمر لتبطئ. ابدأ حين تقترب منه.\n\nالخلاصة: فرق ضغطين يحرك الإبرة، والألوان تقول لك ما يسمح به الهيكل والقلّابات. اقرأ اللون أولاً، ثم الرقم.",
+   "text_en": "First mistake: the aircraft does not stall as long as the needle is in the green. A stall is an angle of attack, not a colour. Second: the airspeed that you read is your speed over the ground. Third: the yellow is always forbidden. It is allowed on the condition of smooth air. Fourth: waiting for the red line before you slow down. Start as you get near it.\n\nIn short: a difference of two pressures moves the needle, and the colours tell you what the structure and the flaps allow. Read the colour first, then the number."
+  }
+ ],
+ "key_terms": [
+  "airspeed_indicator",
+  "pitot_tube",
+  "static_pressure",
+  "indicated_airspeed",
+  "never_exceed_speed",
+  "maneuvering_speed",
+  "flap_extended_speed"
+ ],
+ "facts_used": [
+  "speed.arc_white",
+  "speed.arc_green",
+  "speed.arc_yellow",
+  "speed.redline",
+  "speed.va_2550",
+  "speed.va_1900",
+  "speed.vfe_10"
+ ],
+ "parts": [
+  "pitot_static",
+  "pitot_mast",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "asi",
+  "airspeed_tape",
+  "pitot_heat",
+  "standby_2017_2022",
+  "standby_gi275"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يقيسه عداد السرعة في الحقيقة؟",
+   "q_en": "What does the airspeed indicator really measure?",
+   "choices_ar": [
+    "سرعة الطائرة فوق الأرض",
+    "دورات المحرك",
+    "الفرق بين ضغط بيتو والضغط الساكن",
+    "كثافة الهواء وحدها"
+   ],
+   "choices_en": [
+    "The speed of the aircraft over the ground",
+    "The engine rpm",
+    "The difference between the pitot pressure and the static pressure",
+    "The air density alone"
+   ],
+   "answer": 2,
+   "explain_ar": "الفرق ينفخ الكبسولة، والكبسولة تحرك الإبرة.",
+   "explain_en": "The difference swells the capsule, and the capsule moves the needle."
+  },
+  {
+   "q_ar": "الإبرة عند نهاية القوس الأبيض تماماً وتزيد. ماذا يعني ذلك؟",
+   "q_en": "The needle is right at the upper end of the white arc and rising. What does that mean?",
+   "choices_ar": [
+    "تقترب من الانهيار",
+    "لا يجوز أن تبقى القلّابات منزلة كلها فوق هذا الحد",
+    "بلغت أقصى سرعة للطائرة",
+    "يجب أن تنزل القلّابات الآن"
+   ],
+   "choices_en": [
+    "You are close to a stall",
+    "Full flaps may not stay down above this limit",
+    "You have reached the highest airspeed of the aircraft",
+    "You must lower the flaps now"
+   ],
+   "answer": 1,
+   "explain_ar": "أعلى القوس الأبيض هو أقصى سرعة والقلّابات منزلة.",
+   "explain_en": "The upper end of the white arc is the highest airspeed with the flaps down."
+  },
+  {
+   "q_ar": "متى يجوز الطيران في القوس الأصفر؟",
+   "q_en": "When may you fly in the yellow arc?",
+   "choices_ar": [
+    "في الهواء الأملس وبحذر",
+    "في أي وقت",
+    "عند الهبوط فقط",
+    "والقلّابات منزلة"
+   ],
+   "choices_en": [
+    "In smooth air, and with caution",
+    "At any time",
+    "Only for the landing",
+    "With the flaps down"
+   ],
+   "answer": 0,
+   "explain_ar": "المطبات عند هذه السرعات تضع حملاً كبيراً على الهيكل.",
+   "explain_en": "Bumps at these airspeeds put a large load on the structure."
+  },
+  {
+   "q_ar": "لماذا لا توجد سرعة المناورة على وجه العداد؟",
+   "q_en": "Why is the maneuvering speed not on the face of the indicator?",
+   "choices_ar": [
+    "لأنها سرية",
+    "لأنها أكبر من الخط الأحمر",
+    "لأنها لا تفيد الطيار",
+    "لأنها تتغير مع وزن الطائرة"
+   ],
+   "choices_en": [
+    "Because it is secret",
+    "Because it is above the red line",
+    "Because it is of no use to the pilot",
+    "Because it changes with the weight of the aircraft"
+   ],
+   "answer": 3,
+   "explain_ar": "تنزل كلما خفّت الطائرة، فلا يصلح لها خط ثابت.",
+   "explain_en": "It goes down as the aircraft gets lighter, so a fixed line would not suit it."
+  },
+  {
+   "q_ar": "الإبرة بين بداية الأبيض وبداية الأخضر والقلّابات منزلة كلها. ما الخطر؟",
+   "q_en": "The needle is between the start of the white arc and the start of the green, with full flaps. What is the danger?",
+   "choices_ar": [
+    "لو رفعت القلّابات دفعة واحدة انهارت الطائرة",
+    "سيتضرر الهيكل",
+    "ستتعطل القلّابات",
+    "لا خطر أبداً"
+   ],
+   "choices_en": [
+    "If you raised the flaps all at once the aircraft would stall",
+    "The structure will be damaged",
+    "The flaps will fail",
+    "There is no danger at all"
+   ],
+   "answer": 0,
+   "explain_ar": "تحت بداية الأخضر لا يكفي الجناح وحده عند أكبر وزن.",
+   "explain_en": "Below the start of the green the wing alone is not enough at the greatest weight."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Airspeed Indicator, Figures 8-7 and 8-8, p. 8-8 to 8-10"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Airspeed Limitations and Airspeed Indicator Markings, p. 2-4 and 2-5; Section 7, Airspeed Indicator, p. 7-42 (facts only)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Airspeed Indicator Markings, p. 2-5 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

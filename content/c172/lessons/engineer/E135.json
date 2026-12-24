@@ -1,0 +1,318 @@
+{
+ "id": "E135",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 135,
+ "title_ar": "المكثفات",
+ "title_en": "Capacitors",
+ "ata": [
+  "24",
+  "33"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يصف ما يحدث في مكثف يُشحن ويُفصل ويُفرَّغ.",
+  "أن يشرح لماذا يمنع المكثف التيار الثابت ويسمح بأثر المتغير.",
+  "أن يذكر ما يزيد السعة وكيف تُجمع المكثفات على التوازي.",
+  "أن يتعامل بأمان مع وحدة وميض أُطفئ مفتاحها."
+ ],
+ "objectives_en": [
+  "Describe what happens in a capacitor that is charged, disconnected and discharged.",
+  "Explain why a capacitor blocks steady current and lets the effect of changing current through.",
+  "Name what increases capacitance and how capacitors add up in parallel.",
+  "Handle a strobe unit safely after its switch has been turned off."
+ ],
+ "summary_ar": "كيف تخرج ومضة قوية من سلك رفيع، ولماذا تبقى وحدة الوميض خطرة بعد إطفائها: لوحان وعازل يمتلئان على مهل ويفرغان دفعة واحدة، في طرف الجناح وفي المغناطيس.",
+ "summary_en": "How a powerful flash comes out of a thin wire, and why a strobe unit stays dangerous after it is switched off: two plates and an insulator that fill slowly and empty all at once, at the wing tip and in the magneto.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "ضوء الوميض في طرف الجناح يُرى من بعيد في وضح النهار، ومع ذلك يصله سلك رفيع لا يحتمل تياراً كبيراً. ويقول لك زميلك: «أطفأت المفتاح، لكن لا تلمس الوحدة الآن.» كيف تخرج ومضة قوية من سلك رفيع؟ وماذا بقي هناك بعد إطفاء المفتاح؟\n\nالجواب في السؤالين قطعة واحدة: خزان صغير للشحنة، يمتلئ على مهل ويفرغ دفعة واحدة. وقد مر عليك اسمه في E083 وE093، وهنا ترى كيف يعمل.",
+   "text_en": "The strobe light at the wing tip is seen from far away in broad daylight, and yet it is fed by a thin wire that cannot carry a large current. And a colleague tells you: \"I turned the switch off, but do not touch the unit now.\" How does a powerful flash come out of a thin wire? And what was left behind after the switch was turned off?\n\nThe answer to both questions is one part: a small store for charge that fills slowly and empties all at once. You met its name in E083 and E093; here you see how it works."
+  },
+  {
+   "type": "text",
+   "heading": "لوحان وبينهما عازل",
+   "heading_en": "Two plates with an insulator between them",
+   "text": "المكثف (Capacitor) في أبسط صوره لوحان معدنيان متقابلان لا يتلامسان، بينهما مادة عازلة تسمى العازل الكهربائي (Dielectric). صِله بمصدر جهد فتندفع الشحنة في السلكين: يصير لوح موجباً ولوح سالباً، ويتجاذب اللوحان عبر العازل فتبقى الشحنة محبوسة.\n\nلاحظ أن الشحنة لا تعبر العازل. التيار يمر في السلكين فقط، يدخل إلى لوح ويخرج من الآخر، ما دام المكثف يمتلئ. وحين يتساوى جهده مع جهد المصدر يقف كل شيء.",
+   "text_en": "In its simplest form a capacitor is two metal plates that face each other without touching, with an insulating material between them called the dielectric. Connect it to a source and charge rushes along the two wires: one plate becomes positive and the other negative, and the plates attract each other across the insulator, so the charge stays trapped.\n\nNotice that the charge does not cross the insulator. The current flows only in the two wires, into one plate and out of the other, as long as the capacitor is filling. When its voltage equals the voltage of the source, everything stops."
+  },
+  {
+   "type": "text",
+   "heading": "تيار كبير ثم صفر",
+   "heading_en": "A large current, then zero",
+   "text": "في اللحظة الأولى يكون المكثف فارغاً، فلا شيء يقاوم التيار إلا مقاومة السلك: يتصرف كأنه قصر. ثم يرتفع جهده فيقل التيار شيئاً فشيئاً، وفي النهاية يتصرف كأنه دائرة مفتوحة.\n\nوتقاس السرعة بالثابت الزمني (Time constant)، وهو حاصل ضرب المقاومة في السعة. بعد ثابت زمني واحد يبلغ الجهد نحو {{fact:ex.rc_tau1}} من جهد المصدر، وبعد خمسة ثوابت نحو {{fact:ex.rc_tau5}}. فمقاومة أكبر أو مكثف أكبر يعني امتلاء أبطأ. والتفريغ يتبع القاعدة نفسها: في طريق مقاومته صغيرة جداً يفرغ في لمح البصر.\n\nومن هنا القاعدة التي ستسمعها كثيراً: المكثف يمنع التيار الثابت، ويسمح بأثر التيار المتغير.",
+   "text_en": "At the first instant the capacitor is empty, so nothing holds the current back except the resistance of the wire: it behaves like a short circuit. Then its voltage rises and the current falls little by little, and in the end it behaves like an open circuit.\n\nThe speed is measured by the time constant, which is the resistance multiplied by the capacitance. After one time constant the voltage has reached about {{fact:ex.rc_tau1}} of the source voltage, and after five about {{fact:ex.rc_tau5}}. So a larger resistance or a larger capacitor means slower filling. Emptying follows the same rule: through a path with very little resistance it empties in the blink of an eye.\n\nFrom here comes the rule that you will often hear: a capacitor blocks steady current and lets the effect of changing current through."
+  },
+  {
+   "type": "text",
+   "heading": "كم يتسع؟",
+   "heading_en": "How much does it hold?",
+   "text": "السعة (Capacitance) هي مقدار الشحنة التي يخزنها المكثف لكل وحدة جهد، ووحدتها الفاراد. الفاراد كبير جداً، فتجد على القطع أجزاء منه مثل الميكروفاراد. وتزيد السعة إذا كبرت مساحة اللوحين، أو اقتربا، أو تغيّر العازل إلى مادة أفضل.\n\nوحين تصل مكثفين على التوازي تُجمع مساحتاهما فتُجمع السعتان: {{fact:ex.cap_a}} مع {{fact:ex.cap_b}} تعطيان {{fact:ex.cap_sum}}. وعلى التوالي تكون السعة الكلية أصغر من أصغرهما. فالقاعدة هنا عكس قاعدة المقاومات في E130 وE131.",
+   "text_en": "Capacitance is the amount of charge that a capacitor stores for each unit of voltage, and its unit is the farad. A farad is very large, so on real parts you find fractions of it such as the microfarad. Capacitance grows if the plates are larger, if they are closer together, or if the insulator is changed to a better material.\n\nWhen you connect two capacitors in parallel, their areas add up and so do their capacitances: {{fact:ex.cap_a}} with {{fact:ex.cap_b}} gives {{fact:ex.cap_sum}}. In series the total capacitance is smaller than the smallest. So the rule here is the reverse of the rule for resistances in E130 and E131."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "strobe_cap",
+   "caption": "يمتلئ على مهل، ويحتفظ، ثم يفرغ في لحظة",
+   "caption_en": "It fills slowly, keeps its charge, then empties in an instant",
+   "steps": [
+    {
+     "at": 0,
+     "text": "يُغلق المفتاح: يبدأ التيار كبيراً ثم يضعف، والشحنة تتجمع على اللوحين ولا تعبر العازل.",
+     "text_en": "The switch closes: the current starts large and then weakens, and charge gathers on the two plates without crossing the insulator."
+    },
+    {
+     "at": 0.26,
+     "text": "امتلأ المكثف: جهده مثل جهد المصدر، فلا تيار مع أن المفتاح ما زال مغلقاً.",
+     "text_en": "The capacitor is full: its voltage equals the source voltage, so no current flows although the switch is still closed."
+    },
+    {
+     "at": 0.44,
+     "text": "تفتح المفتاح. المصدر انفصل، لكن الشحنة محبوسة والجهد باقٍ. هنا يقع الخطر.",
+     "text_en": "You open the switch. The source is cut off, but the charge is trapped and the voltage remains. This is where the danger lies."
+    },
+    {
+     "at": 0.65,
+     "text": "يصير الغاز في الأنبوب طريقاً سهلاً: تخرج الشحنة كلها في لحظة، فتخرج ومضة.",
+     "text_en": "The gas in the tube becomes an easy path: the whole charge leaves in an instant, and out comes a flash."
+    },
+    {
+     "at": 0.72,
+     "text": "ثم يعود المزود يملؤه بتيار صغير، فومضة بعد ومضة ما دام المفتاح مغلقاً.",
+     "text_en": "Then the power pack fills it again with a small current, flash after flash, as long as the switch is closed."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في 172S",
+   "heading_en": "On the 172S",
+   "text": "في وحدة الوميض ذات أنبوب الغاز يرفع مزود الطاقة الجهد ويملأ مكثفاً بتيار صغير، ثم يفرغه مرة واحدة في الأنبوب فيومض الغاز. الطاقة نفسها، لكنها صُرفت في زمن أقصر بكثير، فصارت القدرة هائلة. تذكّر من E132 أن القدرة طاقة على زمن.\n\nوفي مغناطيس الإشعال مكثف عبر نقاط القاطع يستقبل اندفاع التيار لحظة تنفتح، فلا تحترق بالشرر (E083). وفي مخطط الكهرباء بدليل الطائرة مكثف عند مخرج المولد: يمتلئ حين يعلو الجهد ويفرغ حين يهبط، فيصير الجهد أهدأ. وفي طائرات أخرى يقيس مكثف كمية الوقود، أما 172S فتستعمل مقاومة متغيرة (E082).",
+   "text_en": "In a strobe unit with a gas tube, the power supply raises the voltage and fills a capacitor with a small current, then empties it all at once into the tube, and the gas flashes. It is the same energy, but spent in a much shorter time, so the power is enormous. Remember from E132 that power is energy over time.\n\nIn a magneto a capacitor across the breaker points takes up the rush of current at the moment they open, so that they are not burned by sparking (E083). In the electrical diagram of the airplane's handbook there is a capacitor at the alternator output: it fills when the voltage rises and empties when it falls, so the voltage becomes steadier. In other airplanes a capacitor measures the fuel quantity, but the 172S uses a variable resistance (E082)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المفتاح مطفأ والخطر باقٍ",
+   "title_en": "The switch is off, the danger remains",
+   "text": "المكثف المشحون لا يحتاج مصدراً ليصعقك. قبل فتح وحدة وميض أو مزودها أطفئ الطاقة وانتظر المدة المكتوبة في تعليمات صانعها، وفرّغ المكثف بالطريقة المذكورة فيها فقط. لا تفرغه بمفك براغٍ.",
+   "text_en": "A charged capacitor needs no source to shock you. Before you open a strobe unit or its power supply, turn the power off, wait for the time written in its manufacturer's instructions, and discharge the capacitor only in the way given there. Do not discharge it with a screwdriver."
+  },
+  {
+   "type": "steps",
+   "title": "اختبار مكثف بالأوميتر",
+   "title_en": "Testing a capacitor with an ohmmeter",
+   "items": [
+    "أخرجه من الدائرة، وتأكد أنه مفرّغ تماماً.",
+    "صِل طرفي الأوميتر به: بطارية المقياس تبدأ بملئه.",
+    "السليم يبدأ قرب الصفر ثم تصعد القراءة حتى تبلغ ما لا نهاية. والأكبر سعة يحتاج وقتاً أطول.",
+    "قراءة تبقى قرب الصفر: العازل مثقوب. وقراءة تقف في الوسط: العازل يسرّب."
+   ],
+   "items_en": [
+    "Take it out of the circuit and make sure that it is completely discharged.",
+    "Connect the two leads of the ohmmeter to it: the battery of the meter starts to fill it.",
+    "A good one starts near zero, then the reading climbs until it reaches infinity. A larger capacitance takes longer.",
+    "A reading that stays near zero: the insulator is punctured. A reading that stops halfway: the insulator leaks."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ضوءا الوميض في طرفي الجناحين، ومغناطيسا الإشعال",
+   "label_en": "Show on the airplane: the strobe lights at the wing tips, and the two magnetos",
+   "parts": [
+    "strobe_lights",
+    "magnetos"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح الوميض بين مفاتيح الأضواء، وقاطعه على الناقل الثاني",
+   "label_en": "Show in the cockpit: the strobe switch among the light switches, and its breaker on the second bus",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches",
+    "cb_bus2"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "شحنت مكثفاً ثم فصلته عن المصدر. كم يقرأ الفولتميتر على طرفيه بعد لحظات؟",
+   "q_en": "You charged a capacitor and then disconnected it from the source. What does a voltmeter across it read moments later?",
+   "a_ar": "جهد المصدر تقريباً. الشحنة محبوسة على اللوحين ولا طريق لها، إلا ما يتسرب ببطء، ومنه ما يمر في المقياس نفسه.",
+   "a_en": "Almost the voltage of the source. The charge is trapped on the plates and has no path, except for what leaks away slowly, some of it through the meter itself."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المكثف بطارية صغيرة.» البطارية تصنع جهدها بتفاعل كيميائي وتدوم. المكثف يخزن ما وضعته فيه فقط، ويفرغ في لحظة.\n\n«التيار يعبر من لوح إلى لوح.» لا يعبر العازل السليم شيء. فإن عبر فقد ثُقب المكثف.\n\n«أي مكثف له السعة نفسها يصلح بديلاً.» انظر أيضاً إلى جهده المسموح به: إن زاد الجهد عليه انثقب العازل. وانظر إلى قطبيه، فالنوع الإلكتروليتي له طرف موجب وطرف سالب ولا يُعكس.",
+   "text_en": "\"A capacitor is a small battery.\" A battery makes its voltage by a chemical reaction, and it lasts. A capacitor stores only what you put into it, and it empties in an instant.\n\n\"The current crosses from plate to plate.\" Nothing crosses a good insulator. If something does, the capacitor has been punctured.\n\n\"Any capacitor with the same capacitance will do as a replacement.\" Look at its voltage rating too: too much voltage punctures the insulator. And look at its polarity: the electrolytic type has a positive and a negative end and must not be reversed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المكثف لوحان وعازل. يمتلئ بتيار كبير يتناقص حتى الصفر، ويحتفظ بجهده بعد الفصل، ويفرغ بسرعة إن وجد طريقاً سهلاً. لهذا يومض طرف الجناح، ولهذا تنتظر قبل أن تلمسه. وفي E136 قطعة أخرى لا تخزن شيئاً، لكنها تقرر في أي اتجاه يمر التيار.",
+   "text_en": "A capacitor is two plates and an insulator. It fills with a large current that falls to zero, it keeps its voltage after it is disconnected, and it empties quickly if it finds an easy path. That is why the wing tip flashes, and why you wait before touching it. E136 introduces another part, which stores nothing but decides which way the current may flow."
+  }
+ ],
+ "key_terms": [
+  "capacitor",
+  "dielectric",
+  "capacitance",
+  "time_constant",
+  "strobe_light",
+  "strobe_power_supply",
+  "magneto_capacitor",
+  "insulator",
+  "voltage",
+  "capacitance_fuel_gauge"
+ ],
+ "facts_used": [
+  "ex.rc_tau1",
+  "ex.rc_tau5",
+  "ex.cap_a",
+  "ex.cap_b",
+  "ex.cap_sum"
+ ],
+ "parts": [
+  "strobe_lights",
+  "magnetos"
+ ],
+ "cockpit": [
+  "electrical_switches",
+  "cb_bus2"
+ ],
+ "quiz": [
+  {
+   "q_ar": "وصلت مكثفاً فارغاً بمصدر جهد ثابت. كيف يتغير التيار؟",
+   "q_en": "You connect an empty capacitor to a steady source. How does the current change?",
+   "choices_ar": [
+    "يبدأ كبيراً ثم ينزل إلى الصفر",
+    "يبدأ من الصفر ويزداد دائماً",
+    "يبقى ثابتاً",
+    "لا يمر تيار أبداً"
+   ],
+   "choices_en": [
+    "It starts large and falls to zero",
+    "It starts at zero and keeps growing",
+    "It stays constant",
+    "No current ever flows"
+   ],
+   "answer": 0,
+   "explain_ar": "كلما ارتفع جهد المكثف قل الفرق بينه وبين المصدر، فقل التيار.",
+   "explain_en": "As the voltage of the capacitor rises, the difference between it and the source shrinks, and so does the current."
+  },
+  {
+   "q_ar": "كيف تصنع وحدة الوميض ومضة قوية من تيار صغير؟",
+   "q_en": "How does a strobe unit make a powerful flash from a small current?",
+   "choices_ar": [
+    "تأخذ التيار من بطارية ثانية",
+    "تغيّر مقاومة السلك",
+    "تخزن الطاقة في مكثف على مهل ثم تصرفها في لحظة",
+    "تعكس اتجاه التيار"
+   ],
+   "choices_en": [
+    "It takes the current from a second battery",
+    "It changes the resistance of the wire",
+    "It stores energy in a capacitor slowly and then spends it in an instant",
+    "It reverses the current"
+   ],
+   "answer": 2,
+   "explain_ar": "القدرة طاقة على زمن. الزمن القصير يجعل القدرة كبيرة والطاقة هي نفسها.",
+   "explain_en": "Power is energy over time. A short time makes the power large while the energy is the same."
+  },
+  {
+   "q_ar": "مكثفان متساويان على التوازي. كيف تكون السعة الكلية؟",
+   "q_en": "Two equal capacitors in parallel. What is the total capacitance?",
+   "choices_ar": [
+    "نصف سعة أحدهما",
+    "ضعف سعة أحدهما",
+    "مثل سعة أحدهما",
+    "صفر"
+   ],
+   "choices_en": [
+    "Half of one of them",
+    "Twice one of them",
+    "The same as one of them",
+    "Zero"
+   ],
+   "answer": 1,
+   "explain_ar": "التوازي يجمع مساحات الألواح، فتُجمع السعات. المقاومات تفعل العكس.",
+   "explain_en": "Parallel connection adds the plate areas, so the capacitances add up. Resistances do the opposite."
+  },
+  {
+   "q_ar": "الأوميتر على مكثف مفصول يبقى قرب الصفر ولا يصعد. ما الحكم؟",
+   "q_en": "An ohmmeter on a disconnected capacitor stays near zero and does not climb. What is the verdict?",
+   "choices_ar": [
+    "مكثف سليم وكبير السعة",
+    "مكثف مشحون",
+    "المقياس معطل حتماً",
+    "العازل مثقوب والمكثف مقصور"
+   ],
+   "choices_en": [
+    "A good capacitor with a large capacitance",
+    "A charged capacitor",
+    "The meter is certainly faulty",
+    "The insulator is punctured and the capacitor is shorted"
+   ],
+   "answer": 3,
+   "explain_ar": "السليم يمتلئ من بطارية المقياس فتصعد القراءة. قد يكون الصعود بطيئاً في مكثف كبير، لكنه يحدث.",
+   "explain_en": "A good one fills from the battery of the meter and the reading climbs. In a large capacitor the climb may be slow, but it happens."
+  },
+  {
+   "q_ar": "أطفأت مفتاح الوميض وتريد فك الوحدة. ماذا تفعل أولاً؟",
+   "q_en": "You turned the strobe switch off and want to remove the unit. What do you do first?",
+   "choices_ar": [
+    "تلمس الطرفين بسرعة لتتأكد",
+    "تفكها فوراً لأن المفتاح مطفأ",
+    "تنتظر مدة التفريغ وتتبع تعليمات الصانع",
+    "تعيد تشغيل المفتاح مرتين"
+   ],
+   "choices_en": [
+    "Touch the terminals quickly to make sure",
+    "Remove it at once, because the switch is off",
+    "Wait for the discharge time and follow the manufacturer's instructions",
+    "Turn the switch on again twice"
+   ],
+   "answer": 2,
+   "explain_ar": "المكثف يبقى مشحوناً بعد قطع المصدر، وجهد الوميض عالٍ.",
+   "explain_en": "The capacitor stays charged after the source is cut, and the strobe voltage is high."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-50 to 12-54 (capacitance, capacitors in DC, time constant, factors, series and parallel)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-81 (testing a capacitor with an ohmmeter) and p. 12-111 (filtering with a capacitor)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-101 (strobe light: discharge of a capacitor in a xenon tube)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-30B (electrical schematic) and p. 7-37 (strobe light on each wing tip)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نسبتا الشحن بعد ثابت زمني واحد وخمسة، ومثال جمع السعات.",
+   "reason": "FAA-H-8083-30B p. 12-50 and p. 12-54, read on the pages; 63 and 99 percent agree with 1 − 1/e and 1 − 1/e^5. The keys are new and wait for the fact review."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

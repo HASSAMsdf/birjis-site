@@ -1,0 +1,321 @@
+{
+ "id": "E121",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 121,
+ "title_ar": "الزرديات والقواطع وزردية سلك الأمان",
+ "title_en": "Pliers, cutters and safety-wire pliers",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يختار الزردية المناسبة من شكل فكيها.",
+  "أن يشرح لماذا يُوضع السلك قرب المرتكز عند القص.",
+  "أن يستعمل زردية سلك الأمان: إمساك وقفل وسحب.",
+  "أن ينهي السلك بذيل مثني وقصاصة معدودة."
+ ],
+ "objectives_en": [
+  "Choose the right pliers from the shape of their jaws.",
+  "Explain why wire is put near the fulcrum when it is cut.",
+  "Use safety-wire pliers: grip, lock and pull.",
+  "Finish the wire with a bent pigtail and a counted clipping."
+ ],
+ "summary_ar": "أي زردية لأي عمل، ولماذا تقص قرب المرتكز، وكيف تقفل زردية سلك الأمان على الطرفين ثم تدور حين تسحب مقبضها، وماذا تفعل بالذيل والقصاصة.",
+ "summary_en": "Which pliers for which job, why you cut near the fulcrum, how safety-wire pliers lock onto the two ends and then spin when you pull the knob, and what to do with the pigtail and the clipping.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطعة سلك أقصر من ظفرك",
+   "heading_en": "A piece of wire shorter than your fingernail",
+   "text": "بعد تبديل مرشح الزيت على محرك 172S يُؤمَّن المرشح بسلك. جدلت السلك، ثم قصصت طرفه الزائد، فطارت القصاصة وسقطت خلف المحرك. وبقي الطرف الآخر بارزاً كالإبرة، ينتظر يد من يأتي بعدك.\n\nأدوات هذا العمل من عائلة واحدة: الزرديات (Pliers). مبدأ سلك الأمان واتجاهه في الدرس E030، وهنا نتعلم اليد التي تمسك وتجدل وتقص.",
+   "text_en": "After you change the oil filter on a 172S engine, the filter is secured with wire. You twisted the wire, then cut off the extra end, and the clipping flew away and fell behind the engine. And the other end was left sticking out like a needle, waiting for the hand of the one who comes after you.\n\nThe tools of this job are one family: pliers. The principle of safety wire and its direction are in lesson E030; here we learn the hand that holds, twists and cuts."
+  },
+  {
+   "type": "text",
+   "heading": "رافعتان على مسمار واحد",
+   "heading_en": "Two levers on one pin",
+   "text": "الزردية رافعتان متقاطعتان على مرتكز واحد. المقبضان طويلان والفكان قصيران، فتصل قوة يدك إلى الفكين مضاعفة. ولهذا تفصيل نافع: كلما اقترب الشيء من المرتكز زادت القوة عليه. عند القص أدخل السلك إلى عمق الحدين قرب المرتكز، لا عند طرفيهما.\n\nويُذكر مقاس الزردية بطولها الكلي، لا بعرض فكيها.",
+   "text_en": "A pair of pliers is two levers crossed on one fulcrum. The handles are long and the jaws are short, so the force of your hand reaches the jaws multiplied. This has a useful detail: the closer a thing is to the fulcrum, the greater the force on it. When you cut, put the wire deep between the edges, near the fulcrum, not at their tips.\n\nThe size of pliers is given by their overall length, not by the width of the jaws."
+  },
+  {
+   "type": "text",
+   "heading": "لكل شكل عمل",
+   "heading_en": "Each shape has its job",
+   "text": "الزردية الإبرية (Needle-nose pliers): فكان طويلان رفيعان، لمسك الأشياء الصغيرة وضبطها في مكان ضيق. وهي رقيقة، فالضغط الزائد يعوج فكيها.\n\nزردية منقار البط (Duckbill pliers): فكان عريضان مستويان رقيقان، مخصصة لجدل سلك الأمان باليد.\n\nالزردية مدوّرة الفكين (Roundnose pliers): لثني المعدن الرقيق، لا للعمل الثقيل.\n\nالقاطعة المائلة (Diagonal cutters): حدان قصيران مائلان، تقص السلك والمسمار الفاصل والبرشامة والمسمار الصغير. ومعها يُنزع سلك الأمان القديم.",
+   "text_en": "Needle-nose pliers: two long thin jaws, for holding small things and adjusting them in a tight place. They are delicate, and too much pressure bends the jaws.\n\nDuckbill pliers: two wide, flat, thin jaws, kept for twisting safety wire by hand.\n\nRoundnose pliers: for crimping thin metal, not for heavy work.\n\nDiagonal cutters: two short slanted edges that cut wire, cotter pins, rivets and small screws. Old safety wire is removed with them too."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قاعدتان للزردية",
+   "title_en": "Two rules for pliers",
+   "text": "الأولى: لا تحمّلها فوق طاقتها، فإذا اعوج الفك أو تثلم الحد صارت بلا فائدة. والثانية: لا تدر بها صامولة. أسنان الفكين تأكل الأركان في ثوانٍ أكثر مما تأكله سنوات من الخدمة. للصامولة مفتاح، كما في الدرس E119.",
+   "text_en": "First: do not load them beyond their capacity; once a jaw is sprung or an edge is nicked they are useless. Second: do not turn a nut with them. In a few seconds the teeth of the jaws eat more of the corners than years of service. A nut has a wrench, as in lesson E119."
+  },
+  {
+   "type": "text",
+   "heading": "زردية سلك الأمان: تمسك وتقفل وتدور",
+   "heading_en": "Safety-wire pliers: grip, lock and spin",
+   "text": "زردية سلك الأمان (Safety-wire pliers) تجمع ثلاثة أعمال. فكاها يمسكان طرفي السلك، ومعهما حد للقص. وبين المقبضين جلبة (Sleeve) تسحبها فتقفل الفكين، فتترك يدك المقبضين والسلك ما زال ممسوكاً. وفي نهايتها مقبض صغير على ساق حلزونية: تسحبه إلى الخلف فتدور الزردية كلها حول محورها ويُجدل الطرفان.\n\nالجدل المنتظم يأتي من شد ثابت: اسحب المقبض على خط السلك، والسلك مشدود طول الوقت. إن ارتخى صار الجدل واسعاً، وإن زدت الدورات صار السلك قاسياً وانكسر.",
+   "text_en": "Safety-wire pliers do three jobs. The jaws hold both ends of the wire, and a cutting edge sits beside them. Between the handles is a sleeve; you pull it and it locks the jaws, so your hand can leave the handles while the wire is still held. At the far end is a small knob on a spiral rod: you pull it back, and the whole tool spins about its axis and twists the two ends together.\n\nAn even twist comes from a steady pull: draw the knob in line with the wire, with the wire tight all the time. If it goes slack the twist becomes loose; if you add too many turns the wire becomes hard and breaks."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wire_twister",
+   "caption": "زردية سلك الأمان بين برغيين يُرى رأساهما من فوق. تُعرض أداة واحدة وسلك واحد من أوله إلى آخره.",
+   "caption_en": "Safety-wire pliers between two bolts whose heads are seen from above: one tool and one wire from beginning to end.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "السلك يمر في ثقب الرأس الأول ويلتف حوله. الفكان يمسكان الطرفين، والجلبة تنسحب فتقفلهما.",
+     "text_en": "The wire goes through the hole of the first head and around it. The jaws grip both ends, and the sleeve slides back and locks them."
+    },
+    {
+     "at": 0.2,
+     "text": "اسحب المقبض: الزردية تدور كلها حول محورها، والطرفان يلتفان جدلاً منتظماً والسلك مشدود.",
+     "text_en": "Pull the knob: the whole tool spins about its axis, and the two ends wind into an even twist while the wire is tight."
+    },
+    {
+     "at": 0.46,
+     "text": "الجدل وصل إلى الرأس الثاني: طرف في الثقب وطرف حول الرأس، ثم ذيل قصير بعدهما.",
+     "text_en": "The twist has reached the second head: one end in the hole and one around the head, then a short pigtail after them."
+    },
+    {
+     "at": 0.66,
+     "text": "القاطعة المائلة تقص الزائد قرب مرتكزها، والقصاصة ممسوكة. ثم يُثنى الذيل نحو القطعة.",
+     "text_en": "The diagonal cutters cut the extra near their fulcrum, and the clipping is held. Then the pigtail is bent toward the part."
+    },
+    {
+     "at": 0.84,
+     "text": "إن حاول الأول أن يرتخي شدّ السلك، والسلك يسحب الثاني في جهة الشد، فلا يتحرك أي منهما.",
+     "text_en": "If the first tries to loosen it pulls the wire, and the wire draws the second in the tightening direction, so neither moves."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من البرغي إلى الذيل",
+   "title_en": "From the bolt to the pigtail",
+   "items": [
+    "شد القطعتين إلى العزم المحدد أولاً، وخذ سلكاً جديداً من المقاس الذي يحدده الدليل.",
+    "مرّر السلك في ثقب الرأس الأول، ولف الطرف الآخر حول الرأس، بحيث يسحب في جهة الشد.",
+    "امسك طرفي السلك من نهايتهما، فالجزء الذي عضته أسنان الفكين مجروح وسيُقص.",
+    "اقفل الفكين، ثم اسحب المقبض حتى يصل الجدل إلى ما قبل الثقب الثاني بقليل.",
+    "افتح القفل، ومرّر طرفاً في الثقب الثاني والآخر حول الرأس، واجدل ذيلاً قصيراً.",
+    "قص الزائد ويدك الأخرى تمسك الطرف المقصوص، ثم اثنِ الذيل نحو القطعة."
+   ],
+   "items_en": [
+    "Tighten both parts to the specified torque first, and take new wire of the size the manual gives.",
+    "Pass the wire through the hole of the first head, and bring the other end around the head, so that it pulls in the tightening direction.",
+    "Grip the two ends near their tips; the part bitten by the teeth of the jaws is nicked and will be cut off.",
+    "Lock the jaws, then pull the knob until the twist reaches just short of the second hole.",
+    "Unlock, pass one end through the second hole and the other around the head, and twist a short pigtail.",
+    "Cut off the extra while your other hand holds the end being cut, then bend the pigtail toward the part."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "مواضع سلك الأمان: مرشح الزيت ووصلات الشد",
+   "label_en": "Where safety wire is used: the oil filter and the turnbuckles",
+   "parts": [
+    "oil_filter",
+    "turnbuckle"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "العين والقصاصة",
+   "title_en": "The eye and the clipping",
+   "text": "السلك المشدود يقفز لحظة القص. البس النظارة الواقية، ووجّه الطرف بعيداً عن الوجوه، وأمسكه قبل أن تقص. ثم عدّ القصاصات: السلك المقصوص من الأجسام الغريبة الضارة (FOD)، وقطعة منه فوق المحرك قد تصل بين طرفين كهربائيين أو تدخل في وصلة متحركة.",
+   "text_en": "Tight wire jumps at the moment it is cut. Wear safety glasses, point the end away from faces, and hold it before you cut. Then count the clippings: cut wire is foreign object debris (FOD), and a piece of it on top of the engine may bridge two electrical terminals or get into a moving joint."
+  },
+  {
+   "type": "check",
+   "q_ar": "جدلت السلك وبدا مرتباً، لكنك تستطيع أن تحركه بإصبعك من جانب إلى جانب. هل تقبله؟",
+   "q_en": "You twisted the wire and it looks neat, but you can move it from side to side with a finger. Do you accept it?",
+   "a_ar": "لا. السلك المرتخي يسمح للبرغي أن يدور قليلاً قبل أن يمسكه. قصه وابدأ بسلك جديد، ولا تجدله أكثر لتشده، فالجدل الزائد يضعفه.",
+   "a_en": "No. A slack wire lets the bolt turn a little before it holds. Cut it off and start with new wire, and do not twist it more to tighten it, because overtwisting weakens it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "قص مسمار فولاذي بالزردية الإبرية. إدارة صامولة بزردية لأنها أقرب. إمساك السلك من وسطه فيبقى الجرح في الجزء العامل. سحب المقبض والسلك مرتخٍ. ترك الذيل قائماً يمزق كمّاً أو كفاً. وترك القصاصة حيث سقطت لأنها «صغيرة».",
+   "text_en": "Cutting a steel pin with needle-nose pliers. Turning a nut with pliers because they are nearer. Gripping the wire in its middle, so that the nick stays in the working part. Pulling the knob while the wire is slack. Leaving the pigtail standing to tear a sleeve or a palm. And leaving a clipping where it fell because it is «small»."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الزردية رافعتان: ضع ما تقصه قرب المرتكز. الإبرية للأماكن الضيقة، ومنقار البط للجدل، والمائلة للقص، ولا واحدة منها للصواميل. زردية سلك الأمان تقفل ثم تدور بسحب مقبضها، والسلك مشدود دائماً. وتنتهي المهمة حين يُثنى الذيل وتكون القصاصة في العلبة.",
+   "text_en": "Pliers are two levers: put what you cut near the fulcrum. Needle-nose for tight places, duckbill for twisting, diagonal for cutting, and none of them for nuts. Safety-wire pliers lock and then spin when you pull the knob, with the wire always tight. And the job ends when the pigtail is bent and the clipping is in the box."
+  }
+ ],
+ "key_terms": [
+  "needle_nose_pliers",
+  "duckbill_pliers",
+  "roundnose_pliers",
+  "diagonal_cutters",
+  "safety_wire_pliers",
+  "safety_wire",
+  "double_twist_method",
+  "pigtail",
+  "cotter_pin",
+  "fod",
+  "fulcrum"
+ ],
+ "facts_used": [],
+ "parts": [
+  "oil_filter",
+  "turnbuckle",
+  "control_cable"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أين تضع السلك بين حدي القاطعة لتقصه بأقل جهد؟",
+   "q_en": "Where between the edges of the cutters do you put the wire to cut it with the least effort?",
+   "choices_ar": [
+    "عند طرفي الحدين",
+    "في منتصف المقبضين",
+    "في عمق الحدين قرب المرتكز",
+    "لا فرق"
+   ],
+   "choices_en": [
+    "At the tips of the edges",
+    "Halfway along the handles",
+    "Deep between the edges, near the fulcrum",
+    "It makes no difference"
+   ],
+   "answer": 2,
+   "explain_ar": "كلما قصرت المسافة إلى المرتكز زادت القوة على السلك.",
+   "explain_en": "The shorter the distance to the fulcrum, the greater the force on the wire."
+  },
+  {
+   "q_ar": "ما الزردية المخصصة لجدل سلك الأمان باليد؟",
+   "q_en": "Which pliers are kept for twisting safety wire by hand?",
+   "choices_ar": [
+    "منقار البط",
+    "الإبرية",
+    "مدوّرة الفكين",
+    "القاطعة المائلة"
+   ],
+   "choices_en": [
+    "Duckbill",
+    "Needle-nose",
+    "Roundnose",
+    "Diagonal cutters"
+   ],
+   "answer": 0,
+   "explain_ar": "فكا منقار البط عريضان مستويان، فيمسكان الطرفين معاً دون انزلاق.",
+   "explain_en": "The jaws of duckbill pliers are wide and flat, so they hold both ends together without slipping."
+  },
+  {
+   "q_ar": "ما الذي يجعل زردية سلك الأمان تدور؟",
+   "q_en": "What makes safety-wire pliers spin?",
+   "choices_ar": [
+    "فتح المقبضين وإغلاقهما",
+    "محرك كهربائي صغير",
+    "طرق خفيف على المقبض",
+    "سحب المقبض الصغير على ساقه الحلزونية والفكان مقفلان"
+   ],
+   "choices_en": [
+    "Opening and closing the handles",
+    "A small electric motor",
+    "Light tapping on the handle",
+    "Pulling the small knob on its spiral rod while the jaws are locked"
+   ],
+   "answer": 3,
+   "explain_ar": "الجلبة تقفل الفكين أولاً، ثم يحوّل سحب المقبض على الساق الحلزونية الحركة المستقيمة إلى دوران.",
+   "explain_en": "The sleeve locks the jaws first, then pulling the knob on the spiral rod turns the straight movement into rotation."
+  },
+  {
+   "q_ar": "لماذا تمسك السلك من نهايتي طرفيه؟",
+   "q_en": "Why do you grip the wire near the tips of its two ends?",
+   "choices_ar": [
+    "ليصير الجدل أوسع",
+    "حتى يُقص الجزء الذي جرحته أسنان الفكين",
+    "لأن الوسط أسخن",
+    "ليقل عدد الدورات"
+   ],
+   "choices_en": [
+    "To make the twist looser",
+    "So that the part nicked by the teeth of the jaws is cut off",
+    "Because the middle is hotter",
+    "To reduce the number of turns"
+   ],
+   "answer": 1,
+   "explain_ar": "الجرح نقطة انكسار. إن بقي في طرف يُقص فلا ضرر منه.",
+   "explain_en": "A nick is a breaking point. If it stays in an end that is cut off, it does no harm."
+  },
+  {
+   "q_ar": "قصصت الذيل فطارت القصاصة ولم تجدها. ماذا تفعل؟",
+   "q_en": "You cut the tail and the clipping flew off and you cannot find it. What do you do?",
+   "choices_ar": [
+    "تغلق الغطاء وتكمل",
+    "تكتب في السجل أن السلك ناقص",
+    "تبحث عنها حتى تجدها قبل الإغلاق",
+    "تشغّل المحرك لتخرج مع الهواء"
+   ],
+   "choices_en": [
+    "Close the cowling and carry on",
+    "Write in the record that the wire is short",
+    "Look for it until you find it before closing",
+    "Run the engine so that the air blows it out"
+   ],
+   "answer": 2,
+   "explain_ar": "القصاصة جسم غريب ضار. مكانها غير معروف يعني أن العمل لم ينته.",
+   "explain_en": "A clipping is foreign object debris. If its place is unknown, the job is not finished."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-3 to 11-4 (pliers, Figure 11-4)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-53 (safety-wire pliers, Figure 2-92; direction of pull)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-77 to 7-80 (safety wire: new wire, pigtail, no overtwisting)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, p. 7-22 (Figure 7-4, wire twister), 7-23 (Figure 7-5)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-17 (oil filter: cut the safety wire)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-4 (foreign object damage and tool control)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القص قرب المرتكز يعطي قوة أكبر.",
+   "reason": "Simple lever mechanics (FAA-H-8083-30B Chapter 3, levers); the tool pages do not state it for cutters."
+  },
+  {
+   "claim_ar": "إمساك الطرف المقصوص باليد، والقصاصة قد تصل بين طرفين كهربائيين.",
+   "reason": "General workshop practice; the handbook lists safety wire among foreign objects (p. 1-4) without this example."
+  },
+  {
+   "claim_ar": "آلية زردية سلك الأمان (الساق الحلزونية).",
+   "reason": "FAA-H-8083-31B p. 2-53, Figure 2-92 shows the lock and the spin when the knob is pulled; the spiral rod is seen in the figure and is not named in the text."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

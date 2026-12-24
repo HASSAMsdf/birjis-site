@@ -1,0 +1,5 @@
+[
+ {"id": "parallel_circuit", "en": "Parallel circuit", "ar": "دائرة التوازي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "kirchhoff_current_law", "en": "Kirchhoff's current law", "ar": "قانون كيرشوف للتيار", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "short_circuit", "en": "Short circuit", "ar": "دائرة القصر", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

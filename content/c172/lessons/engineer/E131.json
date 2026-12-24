@@ -1,0 +1,316 @@
+{
+ "id": "E131",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 131,
+ "title_ar": "دوائر التوازي: قضيب التوزيع",
+ "title_en": "Parallel circuits: the bus bar",
+ "ata": [
+  "24"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف دائرة التوازي ويشرح لماذا يصل الجهد نفسه إلى كل فرع.",
+  "أن يجمع تيارات الفروع ليجد تيار المصدر.",
+  "أن يفسر لماذا تنقص المقاومة الكلية كلما أضيف فرع.",
+  "أن يستعمل سؤال «جهاز واحد أم كلها؟» ليحدد مكان العطل في 172S."
+ ],
+ "objectives_en": [
+  "Define a parallel circuit and explain why the same voltage reaches every branch.",
+  "Add the branch currents to find the source current.",
+  "Explain why the total resistance falls whenever a branch is added.",
+  "Use the question \"one unit or all of them?\" to place a fault on the 172S."
+ ],
+ "summary_ar": "لماذا يحترق ضوء ولا تنطفئ بقية الأجهزة: قضيب مشترك تخرج منه الفروع، جهد واحد للجميع، وتيارات تُجمع عند المصدر، وكيف يدلك ذلك على مكان العطل في سيسنا 172S.",
+ "summary_en": "Why one light burns out and the rest of the equipment keeps working: a shared bar with branches, one voltage for all, currents that add up at the source, and how this points to the place of a fault on the Cessna 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "احترق مصباح التدرج في الليل، ومع ذلك بقيت أضواء الملاحة والشاشات والراديو تعمل كأن شيئاً لم يحدث. وفي E130 تعلمت أن قطعاً واحداً يوقف سلسلة التوالي كلها. فكيف نجت بقية الأجهزة؟\n\nلأنها ليست حلقات في سلسلة واحدة. كل جهاز له طريقه الخاص من نقطة مشتركة إلى الهيكل. وهذه الفكرة هي التي تجعل نظام الطائرة يفقد جهازاً ولا يفقد كل شيء، وهي التي تقول لك من أول نظرة أين تبحث عن العطل.",
+   "text_en": "The taxi light burned out at night, and yet the navigation lights, the screens and the radio kept working as if nothing had happened. In E130 you learned that one break stops a whole series chain. So how did the other units survive?\n\nBecause they are not links in one chain. Each unit has its own path from a shared point to the airframe. This idea lets the airplane's system lose one unit without losing everything, and it tells you at first glance where to look for a fault."
+  },
+  {
+   "type": "text",
+   "heading": "جهد واحد وطرق كثيرة",
+   "heading_en": "One voltage, many paths",
+   "text": "في دائرة التوازي (Parallel circuit) تتصل الأجهزة كلها بين النقطتين نفسيهما، فيصل إلى كل منها جهد المصدر كاملاً. وكل طريق منها يسمى فرعاً.\n\nوالنقطة المشتركة في الطائرة قضيب معدني غليظ مقاومته تكاد لا تُذكر. هذا هو قضيب التوزيع (Bus bar)، ونسميه في بقية الدروس الناقل الكهربائي. من جهة يصله كابل واحد من المصدر، ومن الجهة الأخرى تخرج منه الفروع، كل فرع بقاطعه. والنقطة المشتركة الثانية هي معدن الهيكل.\n\nلاحظ أن الفرع نفسه سلسلة: قاطع ثم مفتاح ثم جهاز. فأغلب دوائر الطائرة خليط: فروع على التوازي، وداخل كل فرع أجزاء على التوالي.",
+   "text_en": "In a parallel circuit all the units are connected between the same two points, so the full source voltage reaches each of them. Each of the paths is called a branch.\n\nThe shared point in an airplane is a thick metal bar whose resistance is next to nothing. This is the bus bar, which the other lessons call the electrical bus. On one side a single cable from the source reaches it, and on the other side the branches leave it, each with its own breaker. The second shared point is the metal of the airframe.\n\nNotice that a branch is itself a chain: a breaker, then a switch, then the unit. So most aircraft circuits are a mixture: branches in parallel, and inside each branch, parts in series."
+  },
+  {
+   "type": "text",
+   "heading": "التيارات تُجمع",
+   "heading_en": "The currents add up",
+   "text": "كل فرع يأخذ تياره وحده بقانون أوم، ولا يهمه ما يأخذه جاره. وما يدخل القضيب يساوي مجموع ما يخرج منه: هذا قانون كيرشوف للتيار (Kirchhoff's current law).\n\nمثال الكتاب: مصدر جهده {{fact:ex.par_v}} وثلاثة فروع متساوية، مقاومة كل منها {{fact:ex.par_r}}. يمر في كل فرع {{fact:ex.par_i}}، فالمجموع عند المصدر {{fact:ex.par_it}}. افصل فرعاً واحداً فيصبح المجموع {{fact:ex.par_it2}}، ولا يتغير شيء في الفرعين الباقيين.",
+   "text_en": "Each branch takes its own current by Ohm's law and does not care what its neighbor takes. What enters the bar equals the sum of what leaves it: this is Kirchhoff's current law.\n\nThe handbook's example: a source of {{fact:ex.par_v}} and three equal branches, each with a resistance of {{fact:ex.par_r}}. In each branch {{fact:ex.par_i}} flows, so the total at the source is {{fact:ex.par_it}}. Disconnect one branch and the total becomes {{fact:ex.par_it2}}, while nothing changes in the two that remain."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "bus_streams",
+   "caption": "عرض كل مجرى هو تياره، والمجرى المشترك مجموعها",
+   "caption_en": "The width of each stream is its current, and the shared stream is their sum",
+   "steps": [
+    {
+     "at": 0,
+     "text": "مفتاح واحد مغلق: مجرى رفيع من المولد إلى الناقل فأضواء الملاحة، ثم يعود في معدن الهيكل.",
+     "text_en": "One switch is closed: a thin stream runs from the alternator to the bus and the navigation lights, and returns through the airframe."
+    },
+    {
+     "at": 0.25,
+     "text": "تشغّل ضوء التدرج وتسخين بيتو: يعرض المجرى المشترك مع كل مفتاح، والجهد يكاد لا يتحرك.",
+     "text_en": "You switch on the taxi light and the pitot heat: the shared stream widens with every switch, and the voltage hardly moves."
+    },
+    {
+     "at": 0.57,
+     "text": "يحترق ضوء التدرج فيختفي مجراه وحده: ينقص المجموع بقدره، والفرعان الآخران كما كانا.",
+     "text_en": "The taxi light burns out and only its stream disappears: the total falls by that much, and the other two branches are as before."
+    },
+    {
+     "at": 0.8,
+     "text": "ينقطع الكابل قبل الناقل: تتوقف كل الفروع معاً، مع أن الأجهزة نفسها سليمة.",
+     "text_en": "The cable before the bus breaks: all the branches stop together, although the units themselves are good."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مقاومة أكثر، ومجموع أقل!",
+   "heading_en": "More resistors, less resistance!",
+   "text": "هنا يخطئ كثيرون. في التوالي تزيد المقاومة الكلية كلما أضفت جزءاً. وفي التوازي تنقص، لأنك تفتح طريقاً جديداً للتيار. في المثال السابق مقاومة كل فرع {{fact:ex.par_r}}، والمقاومة الكلية {{fact:ex.par_rt}} فقط. والقاعدة: المجموع أصغر دائماً من أصغر فرع.\n\nالمعنى العملي: كل مفتاح ترفعه في القمرة ينزل المقاومة التي يراها المولد، فيرتفع التيار الذي يعطيه.",
+   "text_en": "Many people go wrong here. In series the total resistance grows with every part you add. In parallel it falls, because you are opening a new path for the current. In the example above each branch has {{fact:ex.par_r}}, and the total resistance is only {{fact:ex.par_rt}}. The rule: the total is always smaller than the smallest branch.\n\nWhat it means in practice: every switch you turn on in the cockpit lowers the resistance that the alternator sees, so the current that it delivers goes up."
+  },
+  {
+   "type": "text",
+   "heading": "في 172S",
+   "heading_en": "On the 172S",
+   "text": "في طائرات G1000 ناقلان كهربائيان رئيسيان، وبجانبهما الناقل الأساسي وناقل التغذية المتبادلة وناقلا الإلكترونيات. ضوء الهبوط والمنارة والقلابات فروع على الناقل الأول. وتسخين أنبوب بيتو وضوء التدرج وأضواء الملاحة والوميض فروع على الناقل الثاني. لذلك لا يُطفئ عطل ناقل واحد كل الأضواء.\n\nوالمولد يستطيع أن يعطي حتى {{fact:elec.alternator}}. فمجموع تيارات الفروع وتيار شحن البطارية يجب أن يبقى تحت هذا الحد. إن زاد الطلب أو توقف المولد غطت البطارية الفرق وبدأت تفرغ. وهذا سبب تخفيف الأحمال (Load shedding) في الدرس P097.",
+   "text_en": "Airplanes with the G1000 have two main electrical buses, and beside them the essential bus, the crossfeed bus and two avionics buses. The landing light, the beacon and the flaps are branches on the first bus. The pitot heat, the taxi light, the navigation lights and the strobes are branches on the second. So losing one bus does not put out all the lights.\n\nThe alternator can deliver up to {{fact:elec.alternator}}. The currents of all the branches plus the battery charging current must stay under this limit. If the demand is greater, or the alternator stops, the battery makes up the difference and begins to run down. That is the reason for load shedding in lesson P097."
+  },
+  {
+   "type": "steps",
+   "title": "جهاز واحد أم كل الأجهزة؟",
+   "title_en": "One unit or all of them?",
+   "items": [
+    "جهاز واحد لا يعمل وجيرانه على الناقل نفسه يعملون: العطل داخل فرعه. اتبع سلسلته كما في E130.",
+    "كل أجهزة ناقل واحد لا تعمل: العطل قبل القضيب، في الكابل أو القاطع الذي يغذيه.",
+    "كل الأجهزة ضعيفة معاً: المصدر، أو وصلة في الكابل المشترك الذي يمر فيه المجموع كله.",
+    "قاطع واحد يفصل من جديد: قصر أو حمل زائد في ذلك الفرع وحده."
+   ],
+   "items_en": [
+    "One unit does not work and its neighbors on the same bus do: the fault is inside its branch. Follow its chain as in E130.",
+    "No unit on one bus works: the fault is before the bar, in the cable or the breaker that feeds it.",
+    "All the units are weak together: the source, or a joint in the shared cable that carries the whole sum.",
+    "One breaker keeps opening: a short circuit or an overload in that branch alone."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: وحدة توزيع الطاقة، وأحمال على فروع مختلفة: أضواء الملاحة، وضوءا الهبوط والدرج، وأنبوب بيتو",
+   "label_en": "Show on the airplane: the power distribution box, and loads on different branches: navigation lights, landing and taxi lights, pitot tube",
+   "parts": [
+    "power_distribution_jbox",
+    "navigation_lights",
+    "landing_taxi_lights",
+    "pitot_static"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: قواطع الناقلين، كل زر فرع، ومفاتيح الأحمال",
+   "label_en": "Show in the cockpit: the breakers of the two buses, each button a branch, and the load switches",
+   "panel": "nxi",
+   "hotspots": [
+    "cb_bus1",
+    "cb_bus2",
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أضفت جهازاً جديداً إلى الناقل. ماذا يحدث لجهد الناقل، وللمقاومة الكلية، ولتيار المصدر؟",
+   "q_en": "You added a new unit to the bus. What happens to the bus voltage, to the total resistance and to the source current?",
+   "a_ar": "الجهد يبقى كما هو تقريباً ما دام المصدر قادراً، والمقاومة الكلية تنقص، وتيار المصدر يزيد بمقدار تيار الجهاز الجديد. لذلك تحتاج الإضافة إلى تحليل أحمال كما في E092.",
+   "a_en": "The voltage stays almost the same as long as the source can cope, the total resistance falls, and the source current grows by the current of the new unit. That is why an addition needs a load analysis, as in E092."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«التيار يختار أسهل طريق.» التيار يمر في كل الطرق معاً، لكن الفرع الأقل مقاومة يأخذ حصة أكبر.\n\n«الجهد يُقسَّم بين الأجهزة على الناقل.» الذي يُقسَّم في التوازي هو التيار. الجهد واحد للجميع.\n\n«القاطع في لوحة الناقل يحمي الناقل كله.» كل قاطع يحمي سلك فرعه وحده.",
+   "text_en": "\"Current takes the easiest path.\" Current takes all the paths at once, but the branch with less resistance gets a larger share.\n\n\"The voltage is shared among the units on the bus.\" What is shared in parallel is the current. The voltage is the same for all.\n\n\"The breaker on the bus panel protects the whole bus.\" Each breaker protects the wire of its own branch only."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "في التوازي جهد واحد وتيارات كثيرة. الناقل قضيب مشترك تخرج منه الفروع، وتيار المصدر مجموع تياراتها، والمقاومة الكلية تنقص مع كل فرع جديد. لذلك يتعطل جهاز ويبقى جاره، ولذلك يصل المولد إلى حده حين تكثر الأحمال. اسأل أولاً: جهاز واحد أم كلها؟ ثم ابحث. وتفاصيل نواقل الطائرة في E091 وP023.",
+   "text_en": "In parallel there is one voltage and many currents. The bus is a shared bar from which the branches leave, the source current is the sum of theirs, and the total resistance falls with every new branch. That is why one unit fails and its neighbor lives on, and why the alternator reaches its limit when there are many loads. Ask first: one unit or all of them? Then search. The details of the airplane's buses are in E091 and P023."
+  }
+ ],
+ "key_terms": [
+  "parallel_circuit",
+  "bus_bar",
+  "kirchhoff_current_law",
+  "series_circuit",
+  "essential_bus",
+  "load_shedding",
+  "circuit_breaker",
+  "electrical_load_analysis",
+  "alternator",
+  "short_circuit"
+ ],
+ "facts_used": [
+  "ex.par_v",
+  "ex.par_r",
+  "ex.par_i",
+  "ex.par_it",
+  "ex.par_it2",
+  "ex.par_rt",
+  "elec.alternator"
+ ],
+ "parts": [
+  "power_distribution_jbox",
+  "navigation_lights",
+  "landing_taxi_lights",
+  "pitot_static"
+ ],
+ "cockpit": [
+  "cb_bus1",
+  "cb_bus2",
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ثلاثة أضواء على التوازي، واحترق أحدها. ماذا يحدث للضوءين الباقيين؟",
+   "q_en": "Three lights in parallel, and one burns out. What happens to the other two?",
+   "choices_ar": [
+    "ينطفئان",
+    "يعملان كما كانا",
+    "يخفتان إلى النصف",
+    "يحترقان بعده"
+   ],
+   "choices_en": [
+    "They go out",
+    "They work as before",
+    "They dim to half",
+    "They burn out next"
+   ],
+   "answer": 1,
+   "explain_ar": "الجهد على كل فرع لم يتغير، وكل فرع له طريقه.",
+   "explain_en": "The voltage across each branch has not changed, and each branch has its own path."
+  },
+  {
+   "q_ar": "أضفت فرعاً على التوازي. ماذا حدث للمقاومة الكلية؟",
+   "q_en": "You added a branch in parallel. What happened to the total resistance?",
+   "choices_ar": [
+    "زادت بمقدار مقاومة الفرع",
+    "لم تتغير",
+    "صارت تساوي أكبر مقاومة",
+    "نقصت"
+   ],
+   "choices_en": [
+    "It grew by the resistance of the branch",
+    "It did not change",
+    "It became equal to the largest resistance",
+    "It fell"
+   ],
+   "answer": 3,
+   "explain_ar": "فتحت للتيار طريقاً إضافياً، فصار الجريان أسهل.",
+   "explain_en": "You opened an extra path for the current, so flowing became easier."
+  },
+  {
+   "q_ar": "فرعان على ناقل واحد، مقاومة الأول ضعف مقاومة الثاني. كيف يتوزع التيار؟",
+   "q_en": "Two branches on one bus; the first has twice the resistance of the second. How is the current shared?",
+   "choices_ar": [
+    "الأول يأخذ نصف ما يأخذه الثاني",
+    "الأول يأخذ ضعف الثاني",
+    "بالتساوي لأن الجهد واحد",
+    "كله يمر في الثاني"
+   ],
+   "choices_en": [
+    "The first takes half of what the second takes",
+    "The first takes twice what the second takes",
+    "Equally, because the voltage is the same",
+    "All of it goes through the second"
+   ],
+   "answer": 0,
+   "explain_ar": "الجهد واحد، فالتيار يعاكس المقاومة: ضعف المقاومة يعني نصف التيار.",
+   "explain_en": "The voltage is the same, so the current goes against the resistance: twice the resistance means half the current."
+  },
+  {
+   "q_ar": "كل الأضواء على الناقلين خافتة معاً. أين تبدأ؟",
+   "q_en": "All the lights on both buses are dim together. Where do you start?",
+   "choices_ar": [
+    "بمصباح ضوء الهبوط",
+    "بقاطع أضواء الملاحة",
+    "بالمصدر والوصلات المشتركة قبل الناقلين",
+    "بمفتاح ضوء التدرج"
+   ],
+   "choices_en": [
+    "With the landing light bulb",
+    "With the breaker of the navigation lights",
+    "With the source and the shared joints before the buses",
+    "With the taxi light switch"
+   ],
+   "answer": 2,
+   "explain_ar": "عيب في فرع واحد لا يُضعف بقية الفروع. ما يشترك فيه الجميع هو المصدر وطريقه.",
+   "explain_en": "A defect in one branch does not weaken the others. What they all share is the source and its path."
+  },
+  {
+   "q_ar": "لماذا يهم مجموع تيارات الفروع في 172S؟",
+   "q_en": "Why does the sum of the branch currents matter on the 172S?",
+   "choices_ar": [
+    "لأنه يحدد لون الأسلاك",
+    "لأن للمولد تياراً أقصى، وما زاد عليه تدفعه البطارية فتفرغ",
+    "لأنه يرفع جهد الناقل",
+    "لأن القواطع تُجمع قيمها عند الناقل"
+   ],
+   "choices_en": [
+    "Because it sets the color of the wires",
+    "Because the alternator has a maximum current, and the battery supplies anything above it and runs down",
+    "Because it raises the bus voltage",
+    "Because the breaker ratings add up at the bus"
+   ],
+   "answer": 1,
+   "explain_ar": "المولد والبطارية يعطيان معاً ما تطلبه الفروع. حين لا يكفي المولد يصبح تيار البطارية سالباً.",
+   "explain_en": "The alternator and the battery together supply what the branches ask for. When the alternator is not enough, the battery current goes negative."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-40 to 12-42 (parallel DC circuits, Kirchhoff's current law, current dividers, series-parallel circuits)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-84 to 12-85 (open and short in a parallel circuit)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-46 to 9-50 (light aircraft: distribution bus and avionics bus)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 to 7-35 (buses, 60-amp alternator, ammeter)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43 to 7-46 (electrical buses and the loads on them)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام مثال دائرة التوازي.",
+   "reason": "Worked example of FAA-H-8083-30B p. 12-85, read on the page; the arithmetic was checked. The keys are new and wait for the fact review."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,11 @@
+[
+ {"id": "electric_charge", "en": "Electric charge", "ar": "الشحنة الكهربائية", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "free_electron", "en": "Free electron", "ar": "الإلكترون الحر", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "conductor", "en": "Conductor (of electricity)", "ar": "المادة الموصلة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "insulator", "en": "Insulator (of electricity)", "ar": "المادة العازلة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "voltage", "en": "Voltage (electromotive force, potential difference)", "ar": "الجهد", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "electric_current", "en": "Electric current", "ar": "التيار الكهربائي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "closed_circuit", "en": "Closed (complete) circuit", "ar": "الدائرة المغلقة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "conventional_current", "en": "Conventional current (from positive to negative)", "ar": "التيار الاصطلاحي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "direct_current", "en": "Direct current (DC)", "ar": "التيار المستمر", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

@@ -1,0 +1,282 @@
+{
+ "id": "P124",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 124,
+ "title_ar": "منطقة الأوامر المعكوسة",
+ "title_en": "The region of reversed command",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تقرأ منحنى القدرة اللازمة وتجد أقل نقطة فيه",
+  "أن تفسر كيف تطير الطائرة مستوية بسرعتين والخانق على وضع واحد",
+  "أن تتوقع نتيجة سحب المقود على كل جهة من المنحنى",
+  "أن تخرج من المنطقة المعكوسة وأنت قريب من الأرض"
+ ],
+ "objectives_en": [
+  "Read the power-required curve and find its lowest point",
+  "Explain how an aircraft can fly level at two airspeeds with one throttle setting",
+  "Predict the result of pulling the wheel on each side of the curve",
+  "Get out of the reversed region when you are near the ground"
+ ],
+ "summary_ar": "تحت سرعة أقل قدرة تنعكس القاعدة: كلما أبطأت احتجت إلى قدرة أكبر. هناك يجعلك سحب المقود تهبط بدل أن تصعد، والعلاج هو الخانق ثم أنف أخفض قليلاً.",
+ "summary_en": "Below the airspeed of least power the rule turns around: the slower you fly, the more power you need. There, pulling the wheel makes you sink instead of climb, and the cure is the throttle, then a slightly lower nose.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طيار على اقتراب منخفض وبطيء يرى أنه لن يصل إلى المدرج. يسحب المقود. يرتفع الأنف، فيظن أن الطائرة ستصعد، لكنها تهبط أسرع. يسحب أكثر، فتهبط أكثر.\n\nيده فعلت ما تفعله كل يوم في الطيران السريع، ونالت النتيجة المعاكسة. عرفت في الدرس P085 اسم هذا المكان: منطقة الأمر المعكوس (Region of reversed command). هنا ترى لماذا تنعكس النتيجة، وكيف تخرج.",
+   "text_en": "A pilot on a low, slow approach sees that he will not reach the runway. He pulls the wheel. The nose rises and he expects the aircraft to climb, but it sinks faster. He pulls more, and it sinks more.\n\nHis hand did what it does every day in fast flight, and got the opposite result. In lesson P085 you learned the name of this place: the region of reversed command. Here you see why the result turns around, and how you get out."
+  },
+  {
+   "type": "text",
+   "heading": "كم قدرة يحتاج الطيران المستوي؟",
+   "heading_en": "How much power does level flight need?",
+   "text": "في الدرس P118 رسمت المقاومة مع السرعة فخرج وادٍ. القدرة (Power) هي المقاومة مضروبة في السرعة، ولها وادٍ أيضاً: منحنى القدرة اللازمة. إلى اليمين تطير سريعاً فتحتاج إلى قدرة كبيرة. إلى أقصى اليسار تطير بطيئاً والأنف مرفوع، والمقاومة المستحثة كبيرة، فتحتاج إلى قدرة كبيرة أيضاً. وبينهما سرعة تكفيها أقل قدرة.\n\nيمين هذه السرعة هو الجهة المألوفة: لتطير أسرع تزيد القدرة، ولتطير أبطأ تنقصها. وعلى يسارها ينقلب ذلك: لتحفظ الارتفاع وأنت أبطأ عليك أن تزيد القدرة. هذه هي المنطقة المعكوسة.",
+   "text_en": "In lesson P118 you drew the drag against the airspeed and got a valley. Power is drag multiplied by airspeed, and it has a valley too: the power-required curve. On the right you fly fast and need a lot of power. At the far left you fly slowly with the nose high, the induced drag is large, and you need a lot of power again. Between them is an airspeed for which the least power is enough.\n\nTo the right of this airspeed is the familiar side: to fly faster you add power, and to fly slower you reduce it. To the left it turns around: to hold your altitude at a slower airspeed you must add power. That is the reversed region."
+  },
+  {
+   "type": "text",
+   "heading": "خانق واحد وسرعتان",
+   "heading_en": "One throttle, two airspeeds",
+   "text": "ارسم خطاً أفقياً على ارتفاع القدرة التي يعطيها الخانق الآن. يقطع الخط المنحنى في نقطتين. أي أن الطائرة تستطيع أن تطير مستوية بسرعتين مختلفتين والخانق لم يتحرك: واحدة سريعة وأنفها منخفض، وواحدة بطيئة وأنفها مرفوع. جسم الطائرة هو نفسه والقدرة هي نفسها.\n\nوما بين المنحنى والخط هو كل القصة. إذا كان الخط فوق المنحنى فعندك فائض تصعد به. وإذا كان المنحنى فوق الخط فعندك نقص تدفعه من ارتفاعك.",
+   "text_en": "Draw a horizontal line at the height of the power that the throttle gives now. The line cuts the curve at two points. So the aircraft can fly level at two different airspeeds without any movement of the throttle: a fast one with the nose low, and a slow one with the nose high. The aircraft is the same and the power is the same.\n\nWhat lies between the curve and the line is the whole story. If the line is above the curve you have extra power, and you climb with it. If the curve is above the line you are short of power, and you pay for it with your height."
+  },
+  {
+   "type": "text",
+   "heading": "السحبة نفسها ونتيجتان",
+   "heading_en": "The same pull, two results",
+   "text": "الآن اسحب المقود قليلاً في الحالتين، والخانق ثابت. تبطؤ الطائرتان معاً. السريعة تنزل على المنحنى نحو أسفل الوادي، فتحتاج إلى أقل مما عندها، فتصعد. والبطيئة تصعد على الجدار الأيسر مبتعدة عن أسفل الوادي، فتحتاج إلى أكثر مما عندها، فتهبط.\n\nقد ترتفع البطيئة لحظة أول السحب، لأنها تبادل سرعة بارتفاع. لكن هذه اللحظة قصيرة وثمنها نقص أكبر بعدها.",
+   "text_en": "Now pull the wheel a little in both cases, with the throttle fixed. Both aircraft slow down. The fast one moves down the curve toward the bottom of the valley, needs less than it has, and climbs. The slow one moves up the left wall, away from the bottom, needs more than it has, and sinks.\n\nThe slow one may rise for a moment when you first pull, because it trades airspeed for height. But that moment is short, and its price is a larger shortage afterward."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "same_pull",
+   "caption": "السحبة نفسها، ونتيجتان",
+   "caption_en": "The same pull, two results",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "القدرة التي يحتاجها الطيران المستوي: كبيرة وأنت سريع، وكبيرة وأنت بطيء جداً، وبينهما أقل قدرة.",
+     "text_en": "The power that level flight needs: large when you are fast, large when you are very slow, and least in between."
+    },
+    {
+     "at": 0.18,
+     "show": 0.34,
+     "text": "ثبّت الخانق: خط واحد يقطع المنحنى في نقطتين. طائرتان على الارتفاع نفسه، واحدة بطيئة وأنفها مرفوع، وواحدة سريعة.",
+     "text_en": "Fix the throttle: one line cuts the curve at two points. Two aircraft at the same height, one slow with its nose high, one fast."
+    },
+    {
+     "at": 0.36,
+     "show": 0.54,
+     "text": "تسحب السريعة: تبطؤ نحو أسفل الوادي، فتحتاج إلى أقل مما عندها. الفائض يرفعها.",
+     "text_en": "You pull in the fast one: it slows toward the bottom of the valley and needs less than it has. The extra power lifts it."
+    },
+    {
+     "at": 0.56,
+     "show": 0.76,
+     "text": "تسحب البطيئة السحبة نفسها: تبطؤ مبتعدة عن أسفل الوادي، فتحتاج إلى أكثر مما عندها. تهبط والأنف مرفوع.",
+     "text_en": "You pull the slow one in the same way: it slows away from the bottom of the valley and needs more than it has. It sinks with its nose high."
+    },
+    {
+     "at": 0.78,
+     "show": 1,
+     "text": "العلاج: خانق أكبر وأنف أخفض قليلاً. تزيد السرعة، تعبر أسفل الوادي، ويعود الفائض فتصعد.",
+     "text_en": "The cure: more throttle and a slightly lower nose. The airspeed grows, it reaches the bottom of the valley, the extra power is back and it climbs."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "ثلاثة أشياء تراقبها على الاقتراب معاً: السرعة، والأنف، والخانق",
+   "label_en": "Three things you watch together on the approach: airspeed, nose and throttle",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "attitude",
+    "throttle",
+    "aoa_indicator",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أين تلتقي بها في 172S؟",
+   "heading_en": "Where do you meet it in the 172S?",
+   "text": "على الاقتراب القصير والقلّابات كلها منزلة. القلّابات تزيد المقاومة فترفع المنحنى كله، فتحتاج إلى خانق أكبر عند كل سرعة. لذلك يطير هذا الاقتراب بقدرة لا بخانق مغلق، وبسرعة دقيقة: {{fact:speed.short_approach}}.\n\nوبعد الإقلاع من مدرج ترابي ناعم. ترتفع الطائرة قرب الأرض بسرعة صغيرة لأن التأثير الأرضي (Ground effect) ينقص مقاومتها. إذا رفعت الأنف لتصعد قبل أن تزيد السرعة خرجت من هذا التأثير على الجدار الأيسر، وقد لا يكفي الخانق المفتوح كله. لذلك يبقى الطيار قريباً من الأرض حتى تكبر السرعة، ثم يصعد (الدرس P079).",
+   "text_en": "On a short-field approach with the flaps fully down. Flaps add drag and lift the whole curve, so you need more throttle at every airspeed. That is why this approach is flown with power and not with a closed throttle, and at an exact airspeed: {{fact:speed.short_approach}}.\n\nAnd after takeoff from a soft field. The aircraft lifts off at a low airspeed close to the ground because ground effect reduces its drag. If you raise the nose to climb before the airspeed has grown, you leave this effect on the left wall, and even a wide-open throttle may not be enough. So the pilot stays close to the ground until the airspeed has grown, and then climbs (lesson P079)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "منخفض وبطيء: الخانق أولاً",
+   "title_en": "Low and slow: the throttle first",
+   "text": "إن وجدت نفسك تهبط والأنف مرفوع والسرعة تنقص، فلا تسحب. افتح الخانق كله، وأرخِ المقود قليلاً حتى تزيد السرعة، ثم اصعد. خفض الأنف وحده بلا قدرة يعيد السرعة أيضاً، لكنه يأكل ارتفاعاً قد لا تملكه قرب الأرض. وإن لم يعجبك الاقتراب فأعد المحاولة مبكراً (الدرس P084).",
+   "text_en": "If you find yourself sinking with the nose high and the airspeed falling, do not pull. Open the throttle fully, relax the wheel a little until the airspeed grows, then climb. Lowering the nose alone, without power, also brings the airspeed back, but it eats height that you may not have near the ground. And if you do not like the approach, go around early (lesson P084)."
+  },
+  {
+   "type": "check",
+   "q_ar": "الاسم يقول إن الأوامر معكوسة. فهل يجعلك إنقاص الخانق في هذه المنطقة تطير أسرع؟",
+   "q_en": "The name says that the commands are reversed. So does reducing the throttle in this region make you fly faster?",
+   "a_ar": "لا. إنقاص الخانق يجعلك تهبط أو تبطؤ كما في كل مكان. المعكوس هو حاجتك: لتبقى على ارتفاعك بسرعة أقل يلزمك خانق أكبر.",
+   "a_en": "No. Reducing the throttle makes you sink or slow down, as it does everywhere. What is reversed is your need: to stay at your altitude at a lower airspeed you need more throttle."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: أن رفع الأنف يعني الصعود دائماً. الصعود يحتاج إلى قدرة فائضة، والأنف لا يصنعها. والثاني: الخلط بين أسفل وادي المقاومة وأسفل وادي القدرة؛ أقل قدرة تكون عند سرعة أصغر. والثالث: أن المنطقة المعكوسة هي الانهيار نفسه. الجناح فيها ما زال يعمل، لكنك قريب من الانهيار.\n\nالخلاصة: لكل خانق سرعتان. على الجهة السريعة يرفعك السحب، وعلى الجهة البطيئة يهبط بك. إذا كنت منخفضاً وبطيئاً فالقدرة أولاً.",
+   "text_en": "First mistake: raising the nose always means climbing. A climb needs extra power, and the nose does not make it. Second: mixing up the bottom of the drag valley with the bottom of the power valley; the least power is at a lower airspeed. Third: the reversed region is the stall itself. The wing still works there, but you are near the stall.\n\nIn short: each throttle setting has two airspeeds. On the fast side a pull lifts you, and on the slow side it sinks you. If you are low and slow, power comes first."
+  }
+ ],
+ "key_terms": [
+  "region_of_reversed_command",
+  "power",
+  "total_drag",
+  "induced_drag",
+  "ground_effect",
+  "angle_of_attack",
+  "flaps"
+ ],
+ "facts_used": [
+  "speed.short_approach"
+ ],
+ "parts": [
+  "propeller",
+  "wing",
+  "wing_flaps",
+  "elevator"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude",
+  "throttle",
+  "aoa_indicator",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في المنطقة المعكوسة تريد أن تطير أبطأ وتحفظ ارتفاعك. ماذا تفعل بالقدرة؟",
+   "q_en": "In the reversed region you want to fly slower and hold your altitude. What do you do with the power?",
+   "choices_ar": [
+    "تنقصها",
+    "تزيدها",
+    "تتركها كما هي",
+    "تغلق الخانق"
+   ],
+   "choices_en": [
+    "Reduce it",
+    "Increase it",
+    "Leave it as it is",
+    "Close the throttle"
+   ],
+   "answer": 1,
+   "explain_ar": "على يسار أقل قدرة تكبر القدرة اللازمة كلما أبطأت.",
+   "explain_en": "To the left of the least power, the power needed grows as you slow down."
+  },
+  {
+   "q_ar": "تطير سريعاً على الجهة اليمنى من المنحنى وتسحب المقود قليلاً والخانق ثابت. ماذا يحدث؟",
+   "q_en": "You are flying fast on the right side of the curve and pull the wheel a little with the throttle fixed. What happens?",
+   "choices_ar": [
+    "تهبط الطائرة فوراً",
+    "تبقى مستوية وتزيد سرعتها",
+    "ينهار الجناح",
+    "تبطؤ وتصعد لأن القدرة اللازمة نقصت"
+   ],
+   "choices_en": [
+    "The aircraft sinks at once",
+    "It stays level and speeds up",
+    "The wing stalls",
+    "It slows and climbs because the power needed has fallen"
+   ],
+   "answer": 3,
+   "explain_ar": "أبطأت نحو أسفل الوادي، فصار عندك فائض.",
+   "explain_en": "You slowed toward the bottom of the valley, so you have extra power."
+  },
+  {
+   "q_ar": "لماذا ترتفع القدرة اللازمة عند السرعات الصغيرة جداً؟",
+   "q_en": "Why does the power needed rise at very low airspeeds?",
+   "choices_ar": [
+    "لأن المقاومة المستحثة تكبر كثيراً مع زاوية الهجوم الكبيرة",
+    "لأن المحرك يضعف",
+    "لأن الوزن يزيد",
+    "لأن مقاومة العجلات تكبر"
+   ],
+   "choices_en": [
+    "Because the induced drag grows a lot with the large angle of attack",
+    "Because the engine weakens",
+    "Because the weight increases",
+    "Because the drag of the wheels grows"
+   ],
+   "answer": 0,
+   "explain_ar": "الجناح يصنع الرفع نفسه بسرعة أقل، وثمن ذلك مقاومة مستحثة أكبر.",
+   "explain_en": "The wing makes the same lift at a lower airspeed, and the price is more induced drag."
+  },
+  {
+   "q_ar": "أنت منخفض على الاقتراب القصير، والأنف مرفوع، والسرعة تنقص، وتهبط. ما أول ما تفعله؟",
+   "q_en": "You are low on a short approach, nose high, airspeed falling, and sinking. What do you do first?",
+   "choices_ar": [
+    "تسحب المقود أكثر",
+    "ترفع القلّابات كلها فوراً",
+    "تفتح الخانق وترخي المقود قليلاً",
+    "تدير الطائرة نحو المدرج بميلان كبير"
+   ],
+   "choices_en": [
+    "Pull the wheel more",
+    "Raise the flaps fully at once",
+    "Open the throttle and relax the wheel a little",
+    "Turn toward the runway with a large bank"
+   ],
+   "answer": 2,
+   "explain_ar": "النقص نقص قدرة. الخانق يسده، والأنف الأخفض قليلاً يعيد السرعة.",
+   "explain_en": "What is short is power. The throttle fills it, and a slightly lower nose brings the airspeed back."
+  },
+  {
+   "q_ar": "كم سرعة تستطيع بها الطائرة أن تطير مستوية وثابتة بوضع واحد للخانق فوق أقل قدرة؟",
+   "q_en": "At how many airspeeds can the aircraft fly steady and level with one throttle setting above the least power?",
+   "choices_ar": [
+    "سرعة واحدة",
+    "ولا سرعة",
+    "سرعتان",
+    "كل السرعات"
+   ],
+   "choices_en": [
+    "One",
+    "None",
+    "Two",
+    "All of them"
+   ],
+   "answer": 2,
+   "explain_ar": "خط القدرة يقطع المنحنى مرتين: مرة على الجهة البطيئة ومرة على الجهة السريعة، ما دامت السرعة البطيئة فوق سرعة الانهيار.",
+   "explain_en": "The power line cuts the curve twice, once on the slow side and once on the fast side, as long as the slow airspeed is above the stall."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Region of Reversed Command, p. 11-11 and 11-12, Figure 11-14"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 4, Additional Role for the Elevator, front side and backside of the power required curve, Figure 4-4, p. 4-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, drag and power curves, Figures 11-5 and 11-6, p. 11-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Short Field Landing, approach airspeed (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

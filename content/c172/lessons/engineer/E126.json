@@ -1,0 +1,288 @@
+{
+ "id": "E126",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 126,
+ "title_ar": "قلاووظ الأسنان وإصلاحها",
+ "title_en": "Taps, dies and thread repair",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميز ذكر القلاووظ من كفته، والذكور الثلاثة من شطف أطرافها.",
+  "أن يبدأ كل سن بأصابعه ويعرف لماذا.",
+  "أن يختار أداة تنظيف تناسب الجلبة أو الوليجة السلكية.",
+  "أن يرتب خطوات تركيب وليجة سلكية ويعرف متى لا تُصلح الأسنان."
+ ],
+ "objectives_en": [
+  "Tell the tap from the die, and the three taps by the taper of their ends.",
+  "Start every thread with the fingers and know why.",
+  "Choose a cleaning tool that suits a bushing or a wire insert.",
+  "Put the steps of fitting a wire insert in order and know when threads are not repaired."
+ ],
+ "summary_ar": "كيف يقطع ذكر القلاووظ وكفته الأسنان، وكيف تحمي أسنان ثقب شمعة الإشعال في محرك 172S، وكيف تعيد الوليجة السلكية ثقباً تالفاً إلى قياسه حين يسمح الدليل.",
+ "summary_en": "How a tap and a die cut threads, how to protect the threads of a spark plug hole in the 172S engine, and how a wire insert brings a ruined hole back to its size when the manual allows it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "السن الأضعف يخسر",
+   "heading_en": "The weaker thread loses",
+   "text": "شمعة إشعال من فولاذ تدخل في رأس أسطوانة من سبيكة ألومنيوم. أدرها مائلة بمفتاح، فلن تتلف الشمعة، بل تتلف الأسنان اللينة في الرأس. وثقب بأسنان ممزقة لا يمسك الشمعة ولا يمنع تسرب الغاز.\n\nلهذا عليك أن تعرف ثلاثة أشياء: كيف تُقطع الأسنان، وكيف تُصان، ومتى يجوز إصلاحها.",
+   "text_en": "A steel spark plug goes into a cylinder head of aluminum alloy. Turn it in crooked with a wrench, and it is not the plug that is ruined but the soft threads in the head. A hole with torn threads does not hold the plug and does not keep the gas in.\n\nThat is why you need to know three things: how threads are cut, how they are cared for, and when they may be repaired."
+  },
+  {
+   "type": "text",
+   "heading": "ذكر القلاووظ وكفته",
+   "heading_en": "The tap and the die",
+   "text": "ذكر القلاووظ (Tap) يشبه مسماراً لولبياً من فولاذ مقسّى، وفيه أخاديد طولية تصنع حواف قاطعة. تديره في ثقب فيقطع أسناناً داخلية. وكفة القلاووظ (Die) عكسه: حلقة تدور على قضيب فتقطع أسناناً خارجية. ويُدار الذكر بمقبض ذي ذراعين، والكفة بحامل خاص بها.\n\nالثقب قبل الذكر أضيق من قطر المسمار، ليبقى معدن تُقطع منه الأسنان. وقياس الريشة لكل سن تجده في جدول، لا بالتقدير.",
+   "text_en": "A tap looks like a screw of hardened steel with grooves along it that make cutting edges. You turn it into a hole and it cuts internal threads. A die is the opposite: a ring that turns on a rod and cuts external threads. The tap is turned with a two-armed handle, and the die with a holder of its own.\n\nThe hole before tapping is narrower than the screw, so that metal is left for the threads to be cut from. The drill size for each thread is in a table; it is not guessed."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة ذكور للثقب الواحد",
+   "heading_en": "Three taps for one hole",
+   "text": "تُباع ذكور اليد في طقم من ثلاثة، قطرها واحد والفرق في طول الشطف عند الطرف. الأول طويل الشطف (Taper tap): تتدرج أسنانه الأولى من لا شيء إلى الارتفاع الكامل، فيبدأ مستقيماً وبقوة أقل. ويكفي وحده في صفيحة رقيقة ينفذ منها كلها. والثاني متوسط الشطف (Plug tap) يكمل في المعدن السميك. والثالث بلا شطف (Bottoming tap) يقطع أسناناً كاملة حتى قاع الثقب الأعمى.",
+   "text_en": "Hand taps come in sets of three. Their diameter is the same, and the difference is the length of the taper at the end. The first is the taper tap: its first threads rise from nothing to full height, so it starts straight and with less force. In thin material that it can go right through, it is enough by itself. The second, the plug tap, carries on in thick metal. The third, the bottoming tap, has no taper and cuts full threads to the bottom of a blind hole."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تصون الأسنان",
+   "title_en": "How to care for threads",
+   "items": [
+    "ابدأ كل مسمار وكل شمعة بأصابعك عدة لفات. إن قاوم من أول لفة فأخرجه وانظر، ولا تأخذ المفتاح.",
+    "نظّف جلبة الشمعة بذكر التنظيف (Cleanout tap)، بعد أن تملأ أخاديده بشحم نظيف يمسك الكربون فلا يسقط في الأسطوانة.",
+    "أدخله بأصابعك أولاً وعلى خط الثقب.",
+    "أما الوليجة السلكية فلا يدخلها ذكر أبداً، فهو يتلفها. تُنظف بفرشاة سلك مدوّرة، دون لمس سطح ارتكاز الحشية.",
+    "لا تُصلح سن برغي أو صامولة تالفين بكفة: استبدلهما (الدرس E028)."
+   ],
+   "items_en": [
+    "Start every screw and every plug with your fingers for several turns. If it resists on the first turn, take it out and look; do not reach for the wrench.",
+    "Clean a spark plug bushing with a cleanout tap, after filling its grooves with clean grease that holds the carbon so that it does not fall into the cylinder.",
+    "Start it with your fingers first, and in line with the hole.",
+    "A wire thread insert, though, never sees a tap, which would ruin it. It is cleaned with a round wire brush, without touching the seat of the gasket.",
+    "Do not repair the thread of a damaged bolt or nut with a die: replace them (lesson E028)."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الوليجة السلكية: سن جديد أقوى",
+   "heading_en": "The wire insert: a new, stronger thread",
+   "text": "حين تتلف أسنان في قطعة غالية كرأس الأسطوانة، قد يسمح دليل الصانع بوليجة سلكية (Thread insert): نابض من سلك فولاذ مقاوم للصدأ، مقطعه معيّن. وجهه الخارجي يستقر في أسنان جديدة أوسع، ووجهه الداخلي يصير سناً بالقياس الأصلي.\n\nالخطوات: ثقب يزيل الأسنان التالفة، ثم ذكر خاص بقياس الوليجة، ثم فحص الأسنان الجديدة بمقياس، ثم لف الوليجة حتى تنزل لفتها الأخيرة تحت السطح بربع لفة إلى نصف لفة. وفي طرفها لسان يدفعه المقبض، ويُكسر ويُخرج من الثقب النافذ.\n\nوالمصانع نفسها تركّب هذه الولائج في محركات جديدة، لأن الألومنيوم لين والشمعة تُفك وتُركب مرات كثيرة.",
+   "text_en": "When threads are ruined in an expensive part such as a cylinder head, the maker's manual may allow a wire thread insert: a coil of stainless steel wire with a diamond-shaped section. Its outer side sits in new, wider threads, and its inner side becomes a thread of the original size.\n\nThe steps: a drill removes the damaged threads, then a special tap to the size of the insert, then the new threads are checked with a gauge, then the insert is wound in until its last coil lies a quarter to half a turn below the surface. At its end there is a tang that the tool pushes; in a through hole it is broken off and taken out.\n\nThe factories themselves fit these inserts in new engines, because aluminum is soft and the plug is removed and fitted many times."
+  },
+  {
+   "type": "show3d",
+   "label": "شمعة الإشعال ورأس الأسطوانة",
+   "label_en": "The spark plug and the cylinder head",
+   "parts": [
+    "spark_plug",
+    "cylinder_assembly"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "thread_insert",
+   "caption": "مقطع في ثقب شمعة في رأس ألومنيوم. الأسنان تتلف أمامك ثم تعود بوليجة سلكية.",
+   "caption_en": "A section through a spark plug hole in an aluminum head. The threads are ruined in front of you and then come back with a wire insert.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "شمعة بدأت مائلة بالمفتاح: سنها الفولاذي يمزق أول أسنان الألومنيوم.",
+     "text_en": "A plug started crooked with a wrench: its steel thread tears the first aluminum threads."
+    },
+    {
+     "at": 0.2,
+     "text": "الريشة تزيل الأسنان التالفة كلها وتترك جداراً أملس أوسع.",
+     "text_en": "The drill removes all the damaged threads and leaves a smooth, wider wall."
+    },
+    {
+     "at": 0.38,
+     "text": "الذكر يقطع أسناناً جديدة أوسع. أسنانه الأولى ناقصة فيبدأ مستقيماً وبقوة أقل.",
+     "text_en": "The tap cuts new, wider threads. Its first threads are incomplete, so it starts straight and with less force."
+    },
+    {
+     "at": 0.6,
+     "text": "الوليجة السلكية تُلف في السن الجديد حتى تنزل تحت السطح، ثم يُكسر لسانها ويُخرج.",
+     "text_en": "The wire insert is wound into the new thread until it lies below the surface; then its tang is broken off and taken out."
+    },
+    {
+     "at": 0.8,
+     "text": "وجه الوليجة الداخلي سن بالقياس الأصلي. الشمعة تدخل بأصابعك، مستقيمة، وبلا مقاومة.",
+     "text_en": "The inner side of the insert is a thread of the original size. The plug goes in with your fingers, straight and without resistance."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ليس كل ثقب يُصلح",
+   "title_en": "Not every hole is repaired",
+   "text": "إن كانت الجلبة نفسها مرتخية في رأس الأسطوانة، أو تلفت أسنانها بتركيب مائل، فالمرجع يستبدل الأسطوانة. ولا تثقب رأس أسطوانة في مكانه من غير تعليمات الصانع: الرايش يسقط على المكبس.",
+   "text_en": "If the bushing itself is loose in the cylinder head, or its threads are ruined by a crooked start, the reference replaces the cylinder. And do not drill a cylinder head in place without the maker's instructions: the chips fall on the piston."
+  },
+  {
+   "type": "check",
+   "q_ar": "شمعة دارت لفة واحدة بأصابعك ثم توقفت. ما الاحتمالان، وماذا تفعل؟",
+   "q_en": "A plug turned one turn with your fingers and then stopped. What are the two possibilities, and what do you do?",
+   "a_ar": "إما أنها دخلت مائلة، وإما أن في الأسنان كربوناً أو ضرراً. تخرجها وتنظر في أسنانها وأسنان الثقب، وتنظف بالأداة التي تناسب الجلبة أو الوليجة، ثم تبدأ من جديد بأصابعك.",
+   "a_en": "Either it went in crooked, or there is carbon or damage in the threads. You take it out, look at its threads and those of the hole, clean with the tool that suits a bushing or an insert, and start again with your fingers."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء شائعة: البدء بالمفتاح. ذكر في وليجة سلكية. قطع أسنان في ثقب لم تأخذ قياسه من الجدول. وترك لسان الوليجة في ثقب نافذ فوق الأسطوانة.\n\nالخلاصة: الذكر للداخل والكفة للخارج. الطويل الشطف يبدأ والذي بلا شطف يصل إلى القاع. الأصابع تحمي الأسنان قبل المفتاح، والوليجة السلكية تعيد الثقب إلى قياسه بأسنان أقوى، حين يسمح الدليل.",
+   "text_en": "Common mistakes: starting with the wrench. A tap in a wire insert. Tapping a hole whose size was not taken from the table. And leaving the tang of an insert in a through hole above the cylinder.\n\nSummary: the tap is for the inside and the die for the outside. The long taper starts, and the one with no taper reaches the bottom. Fingers protect the threads before the wrench does, and a wire insert brings the hole back to its size with stronger threads, when the manual allows it."
+  }
+ ],
+ "key_terms": [
+  "thread_tap",
+  "thread_die",
+  "taper_tap",
+  "bottoming_tap",
+  "cleanout_tap",
+  "thread_insert",
+  "spark_plug"
+ ],
+ "facts_used": [],
+ "parts": [
+  "spark_plug",
+  "cylinder_assembly",
+  "engine_io360"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الأداة التي تقطع أسناناً داخل ثقب؟",
+   "q_en": "Which tool cuts threads inside a hole?",
+   "choices_ar": [
+    "كفة القلاووظ",
+    "موسّع الثقوب",
+    "ذكر القلاووظ",
+    "المخوش"
+   ],
+   "choices_en": [
+    "The die",
+    "The reamer",
+    "The tap",
+    "The countersink"
+   ],
+   "answer": 2,
+   "explain_ar": "الذكر يدخل الثقب ويقطع أسناناً داخلية، والكفة تلف على قضيب وتقطع أسناناً خارجية.",
+   "explain_en": "The tap goes into a hole and cuts internal threads; the die turns on a rod and cuts external ones."
+  },
+  {
+   "q_ar": "ثقب أعمى تريد أسنانه كاملة حتى القاع. بأي ذكر تنهيه؟",
+   "q_en": "You want full threads to the bottom of a blind hole. Which tap finishes it?",
+   "choices_ar": [
+    "طويل الشطف",
+    "ذكر التنظيف",
+    "متوسط الشطف",
+    "الذي بلا شطف"
+   ],
+   "choices_en": [
+    "The taper tap",
+    "The cleanout tap",
+    "The plug tap",
+    "The bottoming tap"
+   ],
+   "answer": 3,
+   "explain_ar": "الشطف يترك أسناناً ناقصة في القاع. الذكر بلا شطف يكملها بعد أن بدأ غيره.",
+   "explain_en": "A taper leaves incomplete threads at the bottom. The tap with no taper completes them after the others have started."
+  },
+  {
+   "q_ar": "كيف تنظف وليجة سلكية في ثقب الشمعة؟",
+   "q_en": "How do you clean a wire insert in a spark plug hole?",
+   "choices_ar": [
+    "بفرشاة سلك مدوّرة",
+    "بذكر التنظيف",
+    "بمبرد مدوّر",
+    "بريشة أصغر"
+   ],
+   "choices_en": [
+    "With a round wire brush",
+    "With a cleanout tap",
+    "With a round file",
+    "With a smaller drill bit"
+   ],
+   "answer": 0,
+   "explain_ar": "الذكر يتلف الوليجة. وهو لجلبة النحاس أو الفولاذ وحدها.",
+   "explain_en": "A tap ruins the insert. It is only for a brass or steel bushing."
+  },
+  {
+   "q_ar": "لماذا تُدار الشمعة بالأصابع أولاً؟",
+   "q_en": "Why is the plug turned with the fingers first?",
+   "choices_ar": [
+    "لأنها ساخنة",
+    "لأن الأصابع تحس بالميل قبل أن تتلف الأسنان",
+    "لأن المفتاح لا يصل",
+    "لتوفير الوقت"
+   ],
+   "choices_en": [
+    "Because it is hot",
+    "Because fingers feel a crooked start before the threads are ruined",
+    "Because the wrench does not reach",
+    "To save time"
+   ],
+   "answer": 1,
+   "explain_ar": "المفتاح يعطيك قوة تكفي لقطع الألومنيوم اللين دون أن تشعر.",
+   "explain_en": "A wrench gives you enough force to cut soft aluminum without feeling it."
+  },
+  {
+   "q_ar": "أين تستقر اللفة الأخيرة من الوليجة السلكية؟",
+   "q_en": "Where does the last coil of a wire insert sit?",
+   "choices_ar": [
+    "بارزة فوق السطح",
+    "في قاع الثقب",
+    "تحت السطح بقليل",
+    "لا يهم"
+   ],
+   "choices_en": [
+    "Standing above the surface",
+    "At the bottom of the hole",
+    "Slightly below the surface",
+    "It does not matter"
+   ],
+   "answer": 2,
+   "explain_ar": "بربع لفة إلى نصف لفة تحت السطح، فلا ترفع القطعة التي تُركب فوقها ولا تعلق بها الشمعة.",
+   "explain_en": "A quarter to half a turn below the surface, so that it does not lift the part fitted on top and the plug does not catch it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-14 and 11-18 to 11-19 (taps and dies, Figures 11-25 to 11-27)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-48 to 7-50 (repair of internal threads, bushings and wire inserts, Figures 7-31 and 7-32)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-37 (cleaning spark plug bushings and inserts)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-15 (bushings and inserts in the cylinder head)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ما في رأس أسطوانة محرك 172S: جلبة أم وليجة.",
+   "reason": "The handbook (p. 1-15) says that both are used; which one this engine has comes from the engine maker's documents, so the lesson does not say."
+  },
+  {
+   "claim_ar": "سماح دليل الصانع بتركيب وليجة في رأس الأسطوانة.",
+   "reason": "FAA-H-8083-30B p. 7-49 refers to the manufacturer's instructions; not read for this engine."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

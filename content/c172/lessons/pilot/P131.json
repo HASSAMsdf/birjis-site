@@ -1,0 +1,317 @@
+{
+ "id": "P131",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 131,
+ "title_ar": "منسق الدوران ومؤشر الميلان",
+ "title_en": "Turn coordinator and inclinometer",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرّق بين الميلان والدحرجة ومعدل الانعطاف.",
+  "أن يشرح لماذا يحس منسق الانعطاف بالدحرجة أولاً ثم بالانعطاف.",
+  "أن يقرأ علامة المعدل القياسي، ويشرح لماذا لا تعني زاوية ميلان ثابتة.",
+  "أن يفحص الجهاز والكرة وهو يدرج على الأرض.",
+  "أن يذكر ما يبقى من أجهزة الجيروسكوب في 172S حين يتوقف الفاكيوم."
+ ],
+ "objectives_en": [
+  "Tell bank, roll and rate of turn apart.",
+  "Explain why the turn coordinator feels the roll first and then the turn.",
+  "Read the standard-rate mark, and explain why it does not mean a fixed bank angle.",
+  "Check the instrument and the ball while taxiing.",
+  "Name the gyroscopic instrument that is left in the 172S when the vacuum stops."
+ ],
+ "summary_ar": "الطائرة الصغيرة في منسق الانعطاف ليست أفقاً. ماذا تقول وأنت تدحرج الطائرة، وماذا تقول حين يثبت الميلان، ولماذا يبقى هذا الجهاز وحده في 172S حين يتوقف الفاكيوم.",
+ "summary_en": "The small airplane in the turn coordinator is not a horizon. What it says while you roll, what it says when the bank is steady, and why it is the one that is left in the 172S when the vacuum stops.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في لوحة 172S التقليدية ثلاثة أجهزة فيها جيروسكوب (Gyroscope)، أي قرص يدور بسرعة عالية. اثنان منها يعملان بالفاكيوم: مؤشر الموقف (Attitude indicator) ومؤشر الاتجاه (Heading indicator). والثالث يعمل بالكهرباء: منسق الانعطاف (Turn coordinator)، وهو الجهاز الذي يسميه عنوان الدرس «منسق الدوران».\n\nفإذا توقفت مضختا الفاكيوم في الطيران صار هذا الجهاز الصغير هو الذي يخبرك هل جناحاك مستويان. لكنه لا يتكلم لغة الأفق. من يظن أن طائرته الصغيرة تبيّن زاوية الميلان يقرؤها خطأ في أسوأ وقت.",
+   "text_en": "The round-gauge panel of the 172S has three instruments with a gyroscope in them, that is, a disk that spins at high speed. Two of them run on vacuum: the attitude indicator and the heading indicator. The third runs on electricity: the turn coordinator.\n\nSo if both vacuum pumps stop in flight, this small instrument is the one that tells you whether your wings are level. But it does not speak the language of the horizon. Whoever thinks that its small airplane shows the bank angle misreads it at the worst moment."
+  },
+  {
+   "type": "text",
+   "heading": "جهاز واحد يحس بحركتين",
+   "heading_en": "One instrument that feels two motions",
+   "text": "فرّق أولاً بين كلمتين. الميلان (Bank) زاوية ثابتة للجناحين. والدحرجة (Roll) حركة: الجناحان يتحركان الآن من زاوية إلى أخرى.\n\nفي الجهاز الأقدم، مؤشر الانعطاف والانزلاق (Turn-and-slip indicator)، إطار الجيروسكوب مستقيم مع محور الطائرة الطولي، فلا يحس إلا بدوران المقدمة. أما في منسق الانعطاف فالإطار مائل إلى الأعلى، ولذلك يحس بالدحرجة وبالانعطاف معاً. ولهذا يجيبك أسرع: يبدأ الجهاز بالحركة حين يبدأ الجناح بالنزول، قبل أن تدور المقدمة شيئاً يُذكر.\n\nوالنتيجة أن الطائرة الصغيرة تقول شيئين بالترتيب. ما دمت تدحرج الطائرة فهي تبيّن سرعة الدحرجة. وحين يثبت الميلان لا يبقى إلا معدل الانعطاف (Rate of turn)، أي سرعة تغيّر اتجاه المقدمة.",
+   "text_en": "First separate two words. Bank is an angle at which the wings stay. Roll is a motion: the wings are moving from one angle to another right now.\n\nIn the older instrument, the turn-and-slip indicator, the frame of the gyroscope is in line with the airplane's longitudinal axis, so it feels only the turning of the nose. In the turn coordinator the frame is tilted upward, and so it feels roll and turn together. This is why it answers sooner: the instrument begins to move when the wing begins to go down, before the nose has turned to speak of.\n\nThe result is that the small airplane says two things, one after the other. As long as you are rolling, it shows how fast you roll. When the bank is steady, only the rate of turn is left, that is, how fast the direction of the nose changes."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "canted_gyro",
+   "caption": "الميلان نفسه، والطائرة الصغيرة تقول شيئاً آخر",
+   "caption_en": "The same bank, and the small airplane says something else",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "الجناحان مستويان والمقدمة ثابتة: لا دحرجة ولا انعطاف، فالطائرة الصغيرة مستوية.",
+     "text_en": "Wings level and nose steady: no roll and no turn, so the small airplane is level."
+    },
+    {
+     "at": 0.12,
+     "show": 0.185,
+     "text": "تدحرج الطائرة بسرعة إلى اليمين. الميلان ما زال قليلاً، لكن الطائرة الصغيرة مالت كثيراً: هي تحس بالدحرجة.",
+     "text_en": "You roll quickly to the right. The bank is still small, but the small airplane has leaned a lot: it feels the roll."
+    },
+    {
+     "at": 0.27,
+     "show": 0.4,
+     "text": "ثبت الميلان فانتهت الدحرجة. بقي الانعطاف وحده، والجناح الصغير عند علامة المعدل القياسي.",
+     "text_en": "The bank is steady, so the roll has ended. Only the turn is left, and the small wing is at the standard-rate mark."
+    },
+    {
+     "at": 0.46,
+     "show": 0.64,
+     "text": "تبطئ والميلان لم يتغير: صارت المقدمة تدور أسرع، فتجاوز الجناح الصغير العلامة. هو لا يقيس الميلان.",
+     "text_en": "You slow down and the bank has not changed: the nose now goes round faster, so the small wing passes the mark. It does not measure bank."
+    },
+    {
+     "at": 0.69,
+     "show": 0.82,
+     "text": "في هذه السرعة يكفي ميلان أقل ليعود الجناح إلى العلامة.",
+     "text_en": "At this speed less bank is enough to bring the wing back to the mark."
+    },
+    {
+     "at": 0.855,
+     "show": 1,
+     "text": "تخرج من الانعطاف: تنتهي الدحرجة والانعطاف معاً، فتستوي الطائرة الصغيرة.",
+     "text_en": "You roll out: the roll and the turn end together, and the small airplane is level again."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: منسق الانعطاف، والطائرة الصغيرة، والعلامتان في كل جهة",
+   "label_en": "Show in the cockpit: the turn coordinator, its small airplane and the two marks on each side",
+   "panel": "classic",
+   "hotspots": [
+    "turn_coordinator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "العلامة السفلى: المعدل القياسي",
+   "heading_en": "The lower mark: standard rate",
+   "text": "في كل جهة علامتان. العليا للجناحين المستويين. والسفلى للانعطاف بالمعدل القياسي (Standard rate turn): {{fact:phak.standard_rate}}. بهذا المعدل تعرف بالساعة وحدها متى تكمل نصف دورة.\n\nلا تربط العلامة بزاوية ميلان محفوظة. معدل الانعطاف يزيد مع الميلان وينقص مع السرعة. لذلك يحتاج المعدل نفسه إلى ميلان أكبر في السرعة العالية، وإلى ميلان أقل وأنت بطيء. الذي يخبرك بالزاوية هو مؤشر الموقف، ومنسق الانعطاف يخبرك بالنتيجة.",
+   "text_en": "There are two marks on each side. The upper one is for level wings. The lower one is for a standard rate turn: {{fact:phak.standard_rate}}. At this rate a clock alone tells you when you have completed half a circle.\n\nDo not tie the mark to a bank angle learned by heart. The rate of turn grows with bank and shrinks with speed. So the same rate needs more bank at high speed, and less bank when you are slow. The attitude indicator tells you the angle; the turn coordinator tells you the result."
+  },
+  {
+   "type": "text",
+   "heading": "مؤشر الميلان: اسم يخدع",
+   "heading_en": "The inclinometer: a name that misleads",
+   "text": "تحت الطائرة الصغيرة أنبوب مقوّس فيه سائل وكرة. اسمه في كتب FAA مؤشر الميلان (Inclinometer)، لكنه لا يقيس ميلان الطائرة. إنه يبيّن هل يناسب الانعطاف الميلان، وهذا درس كامل: راجع الدرسين P109 وP110.\n\nوهو جهاز مستقل وُضع هنا لأن الاثنين يُقرآن معاً: الطائرة الصغيرة تعطيك جهة الانعطاف ومعدله، والكرة تعطيك جودته. ولا يحتاج إلى كهرباء ولا إلى فاكيوم.",
+   "text_en": "Under the small airplane is a curved tube with liquid and a ball in it. FAA books call it the inclinometer, but it does not measure the airplane's bank. It shows whether the turn suits the bank, and that is a whole lesson: see lessons P109 and P110.\n\nIt is a separate instrument, placed here because the two are read together: the small airplane gives you the direction and the rate of the turn, and the ball gives you its quality. It needs neither electricity nor vacuum."
+  },
+  {
+   "type": "text",
+   "heading": "أين تجده في 172S؟",
+   "heading_en": "Where is it in the 172S?",
+   "text": "في اللوحة التقليدية هو أمام الطيار، ويتغذى من ناقل الإلكترونيات عبر قاطع اسمه TURN COORD. وفي طرازات الشاشات الأقدم ذات الطيار الآلي KAP 140 بقي منسق انعطاف كهربائي خلف اللوحة لا تراه: يرسل سرعة الدحرجة إلى الطيار الآلي.\n\nأما الذي تقرؤه في الشاشة فموزّع في مكانين. معدل الانعطاف خط يمتد من أعلى قرص الاتجاه، وعنده علامتان لنصف المعدل القياسي وللمعدل القياسي. وبدل الكرة قطعة بيضاء تحت مؤشر الميلان.",
+   "text_en": "On the round-gauge panel it is in front of the pilot, fed from the avionics bus through a breaker named TURN COORD. In older display-panel models with the KAP 140 autopilot, an electric turn coordinator is still there behind the panel, where you cannot see it: it sends the roll rate to the autopilot.\n\nWhat you read on the display is spread over two places. The rate of turn is a line that grows from the top of the heading dial, with marks for half standard rate and for standard rate. In place of the ball there is a white piece under the roll pointer."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: قرص الاتجاه، وفي أعلاه علامتا معدل الانعطاف",
+   "label_en": "Show in the cockpit: the heading dial, with the two rate-of-turn marks at its top",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "فحصه قبل الإقلاع",
+   "title_en": "Checking it before takeoff",
+   "items": [
+    "والطائرة واقفة: الأنبوب مملوء بالسائل بلا فقاعات، والكرة في أخفض مكان، ولا علامة عطل على وجه الجهاز.",
+    "في الدرج المستقيم: الطائرة الصغيرة مستوية.",
+    "في انعطاف على الأرض: تشير الطائرة الصغيرة إلى جهة الانعطاف، وتتحرك الكرة إلى الجهة المعاكسة."
+   ],
+   "items_en": [
+    "With the airplane standing still: the tube is full of liquid without bubbles, the ball is at its lowest place, and there is no failure flag on the face.",
+    "While taxiing straight: the small airplane is level.",
+    "In a turn on the ground: the small airplane shows the direction of the turn, and the ball moves to the opposite side."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إن دخلت غيمة وتعطل الفاكيوم",
+   "title_en": "If you enter a cloud and the vacuum has failed",
+   "text": "يضع دليل 172S لهذه الحالة إجراء طوارئ يعتمد على منسق الانعطاف الكهربائي وحده، وفيه انعطاف هادئ بالمعدل القياسي للعودة. اقرأه في قسم الطوارئ من دليل طائرتك مع مدربك. ولا يُقصد بهذا أن تطير في الغيوم: المطلوب من طيار الطيران بالرؤية أن يبقى خارجها.",
+   "text_en": "For this case the 172S handbook has an emergency procedure that relies on the electric turn coordinator alone, with a gentle standard-rate turn to go back. Read it in the emergency section of your airplane's handbook with your instructor. This does not mean flying in clouds: a pilot under visual flight rules has to stay out of them."
+  },
+  {
+   "type": "check",
+   "q_ar": "مدرب يبدأ دحرجة سريعة إلى اليسار، فتميل الطائرة الصغيرة بعيداً تحت العلامة ثم تعود إليها. هل قلّ الميلان؟",
+   "q_en": "An instructor starts a quick roll to the left; the small airplane leans well past the mark and then comes back to it. Has the bank become smaller?",
+   "a_ar": "لا. في البداية أضاف الجهاز سرعة الدحرجة إلى معدل الانعطاف. وحين ثبت الميلان اختفت الدحرجة وبقي الانعطاف وحده. انتظر حتى تنتهي الدحرجة ثم اقرأ المعدل.",
+   "a_en": "No. At first the instrument added the roll to the rate of turn. When the bank became steady the roll disappeared and only the turn was left. Wait until the roll has ended, and then read the rate."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقرأ الطائرة الصغيرة كأنها أفق وتستنتج منها زاوية الميلان. وأن تقرأ المعدل وأنت ما زلت تدحرج الطائرة. وأن تبحث فيها عن ارتفاع المقدمة: هي لا تحس به أبداً، فراقب السرعة والارتفاع معها. وأن تطارد حركاتها الصغيرة في الهواء المضطرب بدل أن تأخذ متوسطها.",
+   "text_en": "Reading the small airplane as a horizon and working out the bank angle from it. Reading the rate while you are still rolling. Looking to it for the height of the nose: it never feels that, so watch airspeed and altitude with it. Chasing its small movements in rough air instead of taking their average."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "منسق الانعطاف جيروسكوب إطاره مائل، فيحس بالدحرجة أولاً ثم بمعدل الانعطاف. علامته السفلى معدل، لا زاوية: الميلان نفسه يعطي انعطافاً أسرع حين تبطئ. والكرة تحته تحكم على جودة الانعطاف. وهو كهربائي، فيبقى حين يتوقف الفاكيوم. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "The turn coordinator is a gyroscope in a tilted frame, so it feels the roll first and then the rate of turn. Its lower mark is a rate, not an angle: the same bank gives a faster turn when you slow down. The ball under it judges the quality of the turn. It is electric, so it stays when the vacuum stops. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "turn_coordinator",
+  "turn_and_slip_indicator",
+  "inclinometer",
+  "gyroscope",
+  "roll",
+  "bank",
+  "rate_of_turn",
+  "standard_rate_turn",
+  "slip_skid_indicator",
+  "attitude_indicator",
+  "vacuum_system"
+ ],
+ "facts_used": [
+  "phak.standard_rate"
+ ],
+ "parts": [],
+ "cockpit": [
+  "turn_coordinator",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا تبيّن الطائرة الصغيرة بعد أن يثبت الميلان؟",
+   "q_en": "What does the small airplane show once the bank is steady?",
+   "choices_ar": [
+    "زاوية الميلان بالدرجات",
+    "ارتفاع المقدمة عن الأفق",
+    "معدل الانعطاف وجهته",
+    "مقدار الانزلاق"
+   ],
+   "choices_en": [
+    "The bank angle in degrees",
+    "How high the nose is above the horizon",
+    "The rate and the direction of the turn",
+    "How much the airplane is slipping"
+   ],
+   "answer": 2,
+   "explain_ar": "حين تنتهي الدحرجة لا يبقى للجيروسكوب إلا دوران المقدمة، فتبيّن الطائرة الصغيرة معدل الانعطاف وجهته.",
+   "explain_en": "When the roll has ended, only the turning of the nose is left for the gyroscope, so the small airplane shows the rate and direction of the turn."
+  },
+  {
+   "q_ar": "لماذا يستجيب منسق الانعطاف للدحرجة، ولا يستجيب لها مؤشر الانعطاف والانزلاق؟",
+   "q_en": "Why does the turn coordinator answer to roll, while the turn-and-slip indicator does not?",
+   "choices_ar": [
+    "لأن إطار الجيروسكوب فيه مائل إلى الأعلى",
+    "لأنه يعمل بالفاكيوم",
+    "لأن الكرة فيه أثقل",
+    "لأنه موصول بالجُنيحين"
+   ],
+   "choices_en": [
+    "Because its gyroscope frame is tilted upward",
+    "Because it runs on vacuum",
+    "Because its ball is heavier",
+    "Because it is connected to the ailerons"
+   ],
+   "answer": 0,
+   "explain_ar": "الإطار المستقيم يحس بالانعطاف وحده. وإمالته تجعله يحس بالدحرجة والانعطاف معاً.",
+   "explain_en": "A straight frame feels only the turn. Tilting it makes it feel roll and turn together."
+  },
+  {
+   "q_ar": "أنت في انعطاف ثابت والجناح الصغير على العلامة. أبطأت الطائرة وأبقيت الميلان نفسه. ماذا ترى؟",
+   "q_en": "You are in a steady turn with the small wing on the mark. You slow down and keep the same bank. What do you see?",
+   "choices_ar": [
+    "يعود الجناح الصغير إلى الاستواء",
+    "يبقى على العلامة",
+    "تخرج الكرة إلى الخارج حتماً",
+    "يتجاوز الجناح الصغير العلامة"
+   ],
+   "choices_en": [
+    "The small wing returns to level",
+    "It stays on the mark",
+    "The ball always runs to the outside",
+    "The small wing passes the mark"
+   ],
+   "answer": 3,
+   "explain_ar": "السرعة الأقل مع الميلان نفسه تعطي معدل انعطاف أكبر، والجهاز يبيّن المعدل لا الزاوية.",
+   "explain_en": "A lower speed at the same bank gives a higher rate of turn, and the instrument shows the rate, not the angle."
+  },
+  {
+   "q_ar": "تنعطف يميناً وأنت تدرج على الأرض، والجهاز سليم. ماذا تتوقع؟",
+   "q_en": "You turn right while taxiing, and the instrument is healthy. What do you expect?",
+   "choices_ar": [
+    "الطائرة الصغيرة إلى اليسار والكرة إلى اليسار",
+    "الطائرة الصغيرة إلى اليمين والكرة إلى اليسار",
+    "الطائرة الصغيرة إلى اليمين والكرة إلى اليمين",
+    "لا يتحرك شيء حتى تطير"
+   ],
+   "choices_en": [
+    "The small airplane to the left and the ball to the left",
+    "The small airplane to the right and the ball to the left",
+    "The small airplane to the right and the ball to the right",
+    "Nothing moves until you fly"
+   ],
+   "answer": 1,
+   "explain_ar": "الطائرة الصغيرة تتبع جهة الانعطاف، والكرة يدفعها القصور الذاتي إلى خارج الانعطاف لأن الجناحين مستويان على الأرض.",
+   "explain_en": "The small airplane follows the direction of the turn, and inertia carries the ball to the outside, because on the ground the wings are level."
+  },
+  {
+   "q_ar": "توقف الفاكيوم في 172S ذات اللوحة التقليدية. أي جهاز يبقى يعمل؟",
+   "q_en": "The vacuum has stopped in a 172S with the round-gauge panel. Which instrument keeps working?",
+   "choices_ar": [
+    "مؤشر الموقف",
+    "مؤشر الاتجاه",
+    "منسق الانعطاف",
+    "لا شيء من الثلاثة"
+   ],
+   "choices_en": [
+    "The attitude indicator",
+    "The heading indicator",
+    "The turn coordinator",
+    "None of the three"
+   ],
+   "answer": 2,
+   "explain_ar": "مؤشر الموقف ومؤشر الاتجاه يعملان بالفاكيوم، أما منسق الانعطاف فكهربائي.",
+   "explain_en": "The attitude indicator and the heading indicator run on vacuum; the turn coordinator is electric."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Turn Indicators, Turn-and-Slip Indicator and Turn Coordinator, pp. 8-16 to 8-17 (Figure 8-21); Inclinometer and Instrument Check, p. 8-18"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Rate of Turn, pp. 5-38 to 5-39 (Figures 5-55 to 5-58)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, Turn Indicators and Turn Coordinator, pp. 5-21 to 5-22 (Figure 5-34); taxi check, pp. 5-37 to 5-38; Chapter 7, Turn Coordinator, pp. 7-7 to 7-8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Emergency Operation in Clouds (Total Vacuum System Failure), pp. 3-16 to 3-17; Section 7, Instrument Panel, pp. 7-9 to 7-11 (Figure 7-2); Vacuum System and Instruments, p. 7-43"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Center Panel Layout, p. 7-11; Attitude Indicator, p. 7-16; Horizontal Situation Indicator, p. 7-18"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

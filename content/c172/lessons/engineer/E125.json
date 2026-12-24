@@ -1,0 +1,293 @@
+{
+ "id": "E125",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 125,
+ "title_ar": "البرادة وإزالة الحواف الحادة",
+ "title_en": "Filing and deburring",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يُزال النتوء من كل حافة وكل ثقب.",
+  "أن يبرد بضغط في الذهاب وبلا ضغط في الإياب، ومقبض على المبرد دائماً.",
+  "أن يختار المبرد من أسنانه وشكله وينظفه.",
+  "أن يصف كيف يُنعّم حزّ في مروحة ألومنيوم ومتى لا يجوز ذلك."
+ ],
+ "objectives_en": [
+  "Explain why the burr is removed from every edge and every hole.",
+  "File with pressure forward and none on the return, always with a handle on the file.",
+  "Choose a file by its teeth and shape, and clean it.",
+  "Describe how a nick in an aluminum propeller is blended, and when it may not be."
+ ],
+ "summary_ar": "أسنان المبرد تقطع إلى الأمام فقط، والنحاتة المحشورة تخدش. كيف تبرد حافة وتزيل نتوء ثقب، وكيف يُنعّم حزّ في مروحة 172S ضمن حدود صانعها.",
+ "summary_en": "The teeth of a file cut forward only, and a jammed filing scratches. How to file an edge and deburr a hole, and how a nick in the 172S propeller is blended within its maker's limits.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حافة حادة تعمل ضدك",
+   "heading_en": "A sharp edge works against you",
+   "text": "كل قص أو ثقب في المعدن يترك على الحافة نتوءاً (Burr): شفة رقيقة مرفوعة، حادة كشفرة. تجرح يدك، وتخدش الصفيحة المجاورة، وتبعد القطعتين فلا تنطبقان.\n\nوهناك ضرر أبطأ. كل خدش أو زاوية حادة يتجمع عندها الإجهاد، ومن هناك تبدأ شقوق الكلال. لهذا ينهي الفني كل حافة قطعها على 172S، ولو كانت لوحاً صغيراً من ألواح توجيه الهواء حول الأسطوانات. وأداته الأولى المبرد (File).",
+   "text_en": "Every cut or hole in metal leaves a burr on the edge: a thin raised lip, sharp as a blade. It cuts your hand, scratches the sheet beside it, and holds two parts apart so that they do not fit.\n\nThere is a slower harm too. Stress gathers at every scratch and sharp corner, and fatigue cracks begin there. That is why a technician finishes every edge he cuts on a 172S, even if it is a small baffle that guides air around the cylinders. The first tool for this is the file."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يقطع المبرد",
+   "heading_en": "How a file cuts",
+   "text": "وجه المبرد صفوف من أسنان صغيرة، مائلة كلها إلى الأمام، أي نحو طرفه البعيد عن المقبض. كل سن إزميل صغير يرفع نحاتة (Filing). لذلك يقطع المبرد في شوط الذهاب وحده. في شوط الإياب ارفع ضغطك عنه، فالضغط في الإياب لا يقطع شيئاً، بل يثلم الأسنان.\n\nوبين الأسنان فراغات تستقر فيها النحاتة. فإن انحشرت فيها وبقيت، صار المبرد أملس في مكان، وحفر خدشاً عميقاً في مكان آخر.",
+   "text_en": "The face of a file is rows of small teeth, all leaning forward, that is, toward the end away from the handle. Each tooth is a small chisel that lifts a filing. So a file cuts on the forward stroke only. On the return stroke take your pressure off it: pressure on the way back cuts nothing and dulls the teeth.\n\nBetween the teeth there are gaps where the filings settle. If they jam there and stay, the file becomes smooth in one place and digs a deep scratch in another."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "file_teeth",
+   "caption": "المبرد من الجنب، وتحته الأسنان مكبرة وهي تلمس المعدن. راقب ما تفعله في الذهاب وفي الإياب.",
+   "caption_en": "The file from the side, and below it the teeth enlarged where they touch the metal. Watch what they do on the way forward and on the way back.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الذهاب بضغط: كل سن مائل إلى الأمام يرفع نحاتة، وتستقر في الفراغ أمامه.",
+     "text_en": "Forward with pressure: every tooth leans forward, lifts a filing, and the filing settles in the gap ahead of it."
+    },
+    {
+     "at": 0.25,
+     "text": "الإياب بلا ضغط: ظهر السن لا يقطع. من يضغط هنا يثلم الأسنان فقط.",
+     "text_en": "Back without pressure: the back of a tooth does not cut. Pressing here only dulls the teeth."
+    },
+    {
+     "at": 0.42,
+     "text": "نحاتة انحشرت وبقيت. تبرز أعلى من الأسنان، فتحفر خدشاً عميقاً في كل شوط.",
+     "text_en": "A filing has jammed and stayed. It stands out beyond the teeth, so it digs a deep scratch at every stroke."
+    },
+    {
+     "at": 0.6,
+     "text": "وجه المبرد من تحت: الفرشاة تمر على امتداد الفراغات لا عبرها، فتخرج النحاتة منها.",
+     "text_en": "The face of the file from below: the card runs along the gaps, not across them, and brings the filings out."
+    },
+    {
+     "at": 0.76,
+     "text": "وهذه حافة صفيحة مقصوصة: نتوء حاد يرتفع عنها. بضعة أشواط مائلة خفيفة تزيله.",
+     "text_en": "And this is the edge of a cut sheet: a sharp burr rises from it. A few light slanted strokes remove it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اختر المبرد",
+   "heading_en": "Choose the file",
+   "text": "انظر أولاً إلى الأسنان. المبرد مفرد القطع (Single cut) له صف واحد من الأسنان، ويترك سطحاً أنعم. والمزدوج (Double cut) له صفان متقاطعان، ويزيل معدناً أكثر. والأسنان الخشنة للبدء، والناعمة للإنهاء.\n\nثم انظر إلى الشكل، فهو يتبع الموضع: المسطح للحواف والأسطح، والمدوّر للثقوب والأقواس، والمثلث للزوايا الداخلية، ونصف المدوّر يجمع بين وجهين. والمبرد اليدوي له حافة ملساء بلا أسنان تسمى الحافة الآمنة (Safe edge)، تنفع حين تبرد في زاوية ولا تريد أن تقطع الجدار المجاور.",
+   "text_en": "Look first at the teeth. A single-cut file has one row of teeth and leaves a smoother surface. A double-cut file has two crossing rows and removes more metal. Coarse teeth are for starting, fine ones for finishing.\n\nThen look at the shape, which follows the place: flat for edges and surfaces, round for holes and curves, triangular for inside corners, and half-round for two faces in one. The hand file has one smooth edge with no teeth, called the safe edge; it is useful when you file in a corner and do not want to cut the wall beside it."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تبرد",
+   "title_en": "How to file",
+   "items": [
+    "ركّب مقبضاً على ذيل المبرد (Tang) قبل كل شيء. الذيل مدبب ويخترق الكف.",
+    "ثبّت القطعة في الملزمة، وضع بينهما فكين لينين حتى لا يترك الفولاذ أثراً عليها.",
+    "المقبض في راحة يدك وإبهامك فوقه، وأصابع اليد الأخرى تمسك طرف المبرد.",
+    "اضغط في الذهاب بشوط طويل منتظم، وخفف في الإياب.",
+    "للإنهاء استعمل البرادة بالعرض (Drawfiling): أمسك المبرد من طرفيه، واسحبه بالعرض على طول الحافة. الأسنان عندئذ تقص قصاً رفيعاً وتترك سطحاً أنعم.",
+    "نظّف الأسنان كل بضعة أشواط: انقر الطرف على الطاولة، ثم فرشاة المبرد (File card) على امتداد الفراغات."
+   ],
+   "items_en": [
+    "Fit a handle on the tang of the file before anything else. The tang is pointed and goes through a palm.",
+    "Hold the part in the vise with soft jaws between them, so that the steel leaves no mark on it.",
+    "The handle sits in your palm with your thumb on top, and the fingers of the other hand hold the end of the file.",
+    "Press on the way forward with a long even stroke, and ease off on the way back.",
+    "To finish, use drawfiling: hold the file at both ends and draw it crosswise along the edge. The teeth then make a fine shearing cut and leave a smoother surface.",
+    "Clean the teeth every few strokes: tap the end on the bench, then use a file card along the gaps."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "إزالة النتوء من ثقب",
+   "heading_en": "Taking the burr off a hole",
+   "text": "للثقب لا حاجة إلى مبرد. خذ ريشة أكبر من الثقب أو مخوشاً، وأدره بأصابعك لا بالمحرك، لفة أو لفتين بخفة. المحرك يحفر مخروطاً في لحظة، وتكون قد خوّشت ثقباً لم يُطلب تخويشه (راجع الدرس E124). وافعل ذلك على الوجهين. تريد أن يزول النتوء، لا أن تضيع الحافة.",
+   "text_en": "A hole does not need a file. Take a drill bit larger than the hole, or a countersink, and turn it with your fingers and not with the motor, lightly, a turn or two. A motor cuts a cone in an instant, and you have countersunk a hole that nobody asked you to countersink (see lesson E124). Do it on both faces. You want the burr gone, not the edge lost."
+  },
+  {
+   "type": "text",
+   "heading": "المبرد على مروحة 172S",
+   "heading_en": "The file on the 172S propeller",
+   "text": "مروحة 172S من سبيكة ألومنيوم، والحصى يترك حزوزاً على حافتها الأمامية (الدرس E089). الحزّ حاد القاع، فيجمع الإجهاد. والتنعيم (Blending) بمبرد ناعم ثم صنفرة يحوله إلى انخفاض ضحل واسع كالصحن، يصل إلى أعمق نقطة في الضرر ويزيل المعدن المرفوع حوله. تبدأ بعيداً عن الحافة قليلاً وتحافظ على شكلها، ولا تطرق المعدن لتغطي الحزّ به. وكل ذلك ضمن حدود صانع المروحة، ومن شخص مخول. أما الشق فلا يُبرد أبداً.",
+   "text_en": "The propeller of the 172S is aluminum alloy, and stones leave nicks in its leading edge (lesson E089). A nick has a sharp bottom, so it gathers stress. Blending with a fine file and then abrasive paper turns it into a shallow, wide, saucer-shaped depression that reaches the deepest point of the damage and removes the metal raised around it. You start a little away from the edge and keep its shape, and you do not hammer metal over the nick to cover it. All of this stays within the propeller maker's limits and is done by an authorized person. A crack is never filed."
+  },
+  {
+   "type": "show3d",
+   "label": "شفرة المروحة وطرفها",
+   "label_en": "The propeller blade and its tip",
+   "parts": [
+    "propeller",
+    "propeller_tip"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "مبرد لكل معدن",
+   "title_en": "One file for each metal",
+   "text": "مبرد عمل على الفولاذ يحمل بين أسنانه ذرات منه. إن برّدت به الألومنيوم زرعتها في سطحه، والمعدنان المختلفان مع الرطوبة يبدآن تآكلاً. خصص مبارد للألومنيوم وعلّمها، واحفظ المبارد في حامل يفصل بينها، جافة.",
+   "text_en": "A file that has worked on steel carries particles of it between its teeth. If you file aluminum with it, you plant them in the surface, and two different metals with moisture begin to corrode. Keep files for aluminum only and mark them, and store files dry in a rack that keeps them apart."
+  },
+  {
+   "type": "check",
+   "q_ar": "تبرد حافة ألومنيوم، وفجأة ظهر خدش أعمق من أثر المبرد المعتاد. ما السبب، وماذا تفعل؟",
+   "q_en": "You are filing an aluminum edge and suddenly a scratch deeper than the usual file marks appears. What is the cause, and what do you do?",
+   "a_ar": "نحاتة محشورة بين الأسنان تبرز وتحفر. توقف، ونظف المبرد بفرشاته، ثم أزل الخدش بأشواط خفيفة أو ببرادة بالعرض.",
+   "a_en": "A filing jammed between the teeth sticks out and digs in. Stop, clean the file with its card, then remove the scratch with light strokes or by drawfiling."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء شائعة: مبرد بلا مقبض. ضغط في الاتجاهين. إدارة أداة النتوء بالمحرك. مبرد واحد للفولاذ والألومنيوم. وترك الحافة حادة لأنها «لا تُرى».\n\nالخلاصة: السن يقطع إلى الأمام فقط، والفراغ النظيف يحمل النحاتة، والشكل يتبع الموضع. أنهِ كل قطع بحافة ملساء بلا نتوء، وحوّل الحزّ إلى انخفاض ضحل ضمن الحدود المسموحة.",
+   "text_en": "Common mistakes: a file with no handle. Pressure in both directions. Turning the deburring tool with a motor. One file for steel and aluminum. And leaving an edge sharp because it \"cannot be seen\".\n\nSummary: a tooth cuts forward only, a clean gap carries the filings, and the shape follows the place. Finish every cut with a smooth edge that has no burr, and turn a nick into a shallow depression within the permitted limits."
+  }
+ ],
+ "key_terms": [
+  "hand_file",
+  "drawfiling",
+  "file_card",
+  "safe_edge",
+  "deburring",
+  "blending",
+  "galvanic_corrosion"
+ ],
+ "facts_used": [],
+ "parts": [
+  "propeller",
+  "propeller_tip",
+  "cowling_baffling"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "في أي شوط يقطع المبرد؟",
+   "q_en": "On which stroke does a file cut?",
+   "choices_ar": [
+    "في الذهاب والإياب",
+    "في الإياب فقط",
+    "في الذهاب فقط",
+    "في أي اتجاه تضغط فيه"
+   ],
+   "choices_en": [
+    "Both ways",
+    "The return stroke only",
+    "The forward stroke only",
+    "Whichever way you press"
+   ],
+   "answer": 2,
+   "explain_ar": "أسنانه مائلة نحو طرفه البعيد عن المقبض، فلا تمسك المعدن إلا في الذهاب.",
+   "explain_en": "Its teeth lean toward the end away from the handle, so they catch the metal only on the way forward."
+  },
+  {
+   "q_ar": "ما نتيجة نحاتة محشورة بين أسنان المبرد؟",
+   "q_en": "What does a filing jammed between a file's teeth do?",
+   "choices_ar": [
+    "تحفر خدشاً عميقاً في القطعة",
+    "تبرّد المبرد",
+    "تجعل القطع أسرع",
+    "لا شيء"
+   ],
+   "choices_en": [
+    "It digs a deep scratch in the part",
+    "It cools the file",
+    "It makes the cutting faster",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain_ar": "تبرز أعلى من الأسنان فتخدش، وتمنع ما حولها من القطع.",
+   "explain_en": "It stands higher than the teeth, so it scratches, and it keeps those around it from cutting."
+  },
+  {
+   "q_ar": "كيف تزيل النتوء من ثقب صغير في صفيحة؟",
+   "q_en": "How do you take the burr off a small hole in a sheet?",
+   "choices_ar": [
+    "بريشة أكبر في المثقاب بأقصى سرعة",
+    "بمطرقة",
+    "بترك البرشامة تسحقه",
+    "بريشة أكبر أو مخوش يُدار باليد"
+   ],
+   "choices_en": [
+    "With a larger bit in the drill at full speed",
+    "With a hammer",
+    "By letting the rivet crush it",
+    "With a larger bit or a countersink turned by hand"
+   ],
+   "answer": 3,
+   "explain_ar": "اليد تزيل الشفة وحدها. المحرك يحفر مخروطاً ويضعف الحافة.",
+   "explain_en": "By hand only the lip goes. A motor cuts a cone and weakens the edge."
+  },
+  {
+   "q_ar": "لماذا يُحوَّل الحزّ في حافة المروحة إلى انخفاض ضحل واسع؟",
+   "q_en": "Why is a nick in a propeller edge turned into a shallow, wide depression?",
+   "choices_ar": [
+    "ليصير أجمل",
+    "ليتوزع الإجهاد بدل أن يتجمع عند قاع حاد",
+    "ليخف وزن المروحة",
+    "ليثبت عليه الطلاء"
+   ],
+   "choices_en": [
+    "To look better",
+    "So that stress spreads instead of gathering at a sharp bottom",
+    "To make the propeller lighter",
+    "To make the paint hold"
+   ],
+   "answer": 1,
+   "explain_ar": "القاع الحاد يجمع الإجهاد ومنه يبدأ الشق. والحدود من صانع المروحة.",
+   "explain_en": "A sharp bottom gathers stress and a crack starts there. The limits come from the propeller maker."
+  },
+  {
+   "q_ar": "لماذا لا تستعمل مبرد الفولاذ على الألومنيوم؟",
+   "q_en": "Why not use a file from steel work on aluminum?",
+   "choices_ar": [
+    "لأنه أثقل",
+    "لأن أسنانه تنكسر على الألومنيوم",
+    "لأنه يترك ذرات فولاذ في السطح فيبدأ تآكل",
+    "لأنه يسخن بسرعة"
+   ],
+   "choices_en": [
+    "Because it is heavier",
+    "Because its teeth break on aluminum",
+    "Because it leaves steel particles in the surface and corrosion starts",
+    "Because it heats up fast"
+   ],
+   "answer": 2,
+   "explain_ar": "معدنان مختلفان مع رطوبة يكوّنان خلية تآكل. لذلك تُخصص مبارد لكل معدن.",
+   "explain_en": "Two different metals with moisture form a corrosion cell. That is why files are kept for each metal."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-9 to 11-13 (files, crossfiling, drawfiling, care of files, Figures 11-16 to 11-18)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-14 and 4-40 (burrs and how they are removed from holes)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraph 8-73, p. 8-29 to 8-30 (nicks in aluminum propellers, Figures 8-24 and 8-25)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الفكان اللينان في الملزمة، ومبارد مخصصة للألومنيوم.",
+   "reason": "General workshop practice; GEN p. 11-12 only says that a dirty file can contaminate different metals."
+  },
+  {
+   "claim_ar": "تنعيم حزّ المروحة.",
+   "reason": "AC 43.13-1B p. 8-29 describes it unless the maker's instructions say otherwise; check the propeller maker's instructions for the 172S."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

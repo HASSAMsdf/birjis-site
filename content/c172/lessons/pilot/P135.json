@@ -1,0 +1,317 @@
+{
+ "id": "P135",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 135,
+ "title_ar": "عداد الدورات ومؤشرات المحرك",
+ "title_en": "Tachometer and engine gauges",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يشرح ماذا يقيس عداد الدورات في 172S، ولماذا هو دليل القدرة مع مروحة ثابتة الخطوة.",
+  "أن يتوقع اتجاه الدورات حين تتغير السرعة والخانق ثابت.",
+  "أن يشرح لماذا تعطي الدورات نفسها قدرة أقل في الارتفاع.",
+  "أن يفرّق بين المؤشرات السريعة والبطيئة ويقرأها معاً."
+ ],
+ "objectives_en": [
+  "Explain what the tachometer of the 172S measures, and why it is the guide to power with a fixed-pitch propeller.",
+  "Predict which way the revolutions go when the airspeed changes with the throttle fixed.",
+  "Explain why the same revolutions give less power at altitude.",
+  "Tell the fast gauges from the slow ones and read them together."
+ ],
+ "summary_ar": "لماذا تصعد الدورات ويدك بعيدة عن الخانق؟ ثلاثة أشياء تحرّك عداد الدورات في 172S، ومؤشرات أخرى يجيب بعضها فوراً ويتأخر بعضها دقائق. كيف تقرؤها معاً.",
+ "summary_en": "Why do the revolutions climb with your hand off the throttle? Three things move the tachometer of the 172S, and of the other gauges some answer at once and some are minutes late. How to read them together.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تخفض المقدمة لتنزل، ويدك بعيدة عن الخانق، فترى عداد الدورات يصعد نحو الخط الأحمر وحده. هل في المحرك عطل؟ لا. هذا ما تفعله كل مروحة ثابتة الخطوة، ومن لا يعرفه يتجاوز حد المحرك وهو يظن أنه لم يلمس شيئاً.\n\nمؤشرات المحرك لا تعطي أرقاماً فقط. كل منها يقيس مكاناً محدداً وله سرعته الخاصة في الاستجابة. هنا تتعلم كيف تقرؤها معاً.",
+   "text_en": "You lower the nose to descend, with your hand off the throttle, and you see the tachometer climb toward the red line by itself. Is something wrong with the engine? No. Every fixed-pitch propeller does this, and whoever does not know it goes past the engine's limit while thinking that nothing was touched.\n\nEngine gauges do more than give numbers. Each of them measures one definite place, and each answers at its own speed. Here you learn to read them together."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يقيس عداد الدورات؟",
+   "heading_en": "What does the tachometer measure?",
+   "text": "عداد الدورات (Tachometer) يبيّن كم مرة يدور عمود المرفق في الدقيقة. وفي 172S تدور المروحة مع العمود مباشرة، فالرقم واحد للاثنين. في اللوحة التقليدية يدير المحرك هذا العداد ميكانيكياً. ومع الشاشات يأخذ مستشعر سرعة الدوران من المأخذ نفسه في مؤخرة المحرك ويرسلها كهربائياً.\n\nوالمروحة ثابتة الخطوة (Fixed-pitch propeller)، فلا يوجد مقياس آخر للقدرة: الدورات هي دليلك. على ارتفاع ثابت، دورات أكثر تعني قدرة أكثر. والحد الأعلى {{fact:engine.tach_redline}}.",
+   "text_en": "The tachometer shows how many times a minute the crankshaft turns. On the 172S the propeller turns directly with the crankshaft, so one number serves both. On the round-gauge panel the engine drives this gauge mechanically. With displays, a sensor picks up the speed at the same drive at the back of the engine and sends it electrically.\n\nThe propeller is a fixed-pitch propeller, so there is no other gauge for power: the revolutions are your guide. At a constant altitude, more revolutions mean more power. The upper limit is {{fact:engine.tach_redline}}."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: من المروحة إلى مأخذ عداد الدورات في مؤخرة المحرك",
+   "label_en": "Show on the airplane: from the propeller to the tachometer drive at the back of the engine",
+   "parts": [
+    "propeller",
+    "crankshaft",
+    "tach_drive"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء تحرّك المؤشر",
+   "heading_en": "Three things move the pointer",
+   "text": "الأول الخانق (Throttle)، وهو الذي تتوقعه. والثاني سرعة الطائرة. شفرة المروحة جناح صغير، والهواء يصل إليها من جمع حركتين: دورانها وتقدم الطائرة. حين تزيد السرعة تصغر زاوية هجوم الشفرة، فيخف حمل الهواء عليها، ويديرها المحرك أسرع والخانق في مكانه. وحين تبطئ الطائرة يحدث العكس.\n\nوالثالث كثافة الهواء. في الارتفاع تعطيك الدورات نفسها قدرة أقل، لأن الهواء أرق. لهذا ترتفع نهاية القوس الأخضر على عداد 172S مع الارتفاع.",
+   "text_en": "The first is the throttle, the one you expect. The second is the speed of the airplane. A propeller blade is a small wing, and the air reaches it as the sum of two motions: its own turning and the airplane's forward motion. When the airspeed grows, the blade's angle of attack gets smaller, the air load on it gets lighter, and the engine turns it faster with the throttle where it was. When the airplane slows down, the opposite happens.\n\nThe third is the density of the air. At altitude the same revolutions give you less power, because the air is thinner. That is why the end of the green arc on the 172S tachometer goes up with altitude."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "prop_unload",
+   "caption": "الدورات تتحرك واليد ثابتة. الزوايا مرسومة أكبر من حقيقتها.",
+   "caption_en": "The revolutions move while the hand is still. The angles are drawn larger than they are.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "طيران مستوٍ. الشفرة تصعد بدورانها وتتقدم مع الطائرة، والهواء يصل إليها مائلاً بزاوية هجوم صغيرة.",
+     "text_en": "Level flight. The blade moves up as it turns and forward with the airplane, and the air meets it at a small angle of attack."
+    },
+    {
+     "at": 0.2,
+     "show": 0.365,
+     "text": "تخفض المقدمة والخانق ثابت. زاد التقدم فصغرت الزاوية وخف الحمل، فأسرعت المروحة نحو الخط الأحمر.",
+     "text_en": "You lower the nose with the throttle fixed. The forward speed grew, the angle and the load got smaller, and the propeller ran up toward the red line."
+    },
+    {
+     "at": 0.39,
+     "show": 0.51,
+     "text": "تسحب الخانق قبل أن يصل المؤشر إلى الحد، فتعود الدورات إلى القوس الأخضر.",
+     "text_en": "You bring the throttle back before the pointer reaches the limit, and the revolutions return to the green arc."
+    },
+    {
+     "at": 0.56,
+     "show": 0.725,
+     "text": "والآن ترفع المقدمة والخانق ثابت: نقص التقدم فكبرت الزاوية وزاد الحمل، فهبطت الدورات.",
+     "text_en": "Now you raise the nose with the throttle fixed: the forward speed fell, the angle and the load grew, and the revolutions dropped."
+    },
+    {
+     "at": 0.77,
+     "show": 1,
+     "text": "وفي الأعلى تدفع الخانق لتبقى الدورات نفسها، ومع ذلك القدرة أقل: الهواء صار أرق.",
+     "text_en": "Higher up you push the throttle in to keep the same revolutions, and still the power is less: the air has become thinner."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مؤشرات سريعة ومؤشرات بطيئة",
+   "heading_en": "Fast gauges and slow gauges",
+   "text": "الدورات وضغط الزيت يجيبان فوراً، لأن أحدهما يتبع المحرك نفسه والآخر يأتي من المضخة. ولذلك تنظر إلى الضغط أول ما يشتغل المحرك. وتدفق الوقود (Fuel flow) يتبع يدك على الخانق والخليط.\n\nحرارة غازات العادم (Exhaust gas temperature) تُقاس في العادم، وتتبع نسبة الوقود إلى الهواء، فهي أداة الإفقار. وحرارة رأس الأسطوانة (Cylinder head temperature) قراءة مباشرة لحرارة المعدن. أما حرارة الزيت فهي الأبطأ: قراءة غير مباشرة ومتأخرة، وقد تحتاج بعد تشغيل بارد إلى دقائق حتى تتحرك. فمن ينتظر الزيت ليخبره أن المحرك يسخن يعرف متأخراً.",
+   "text_en": "Revolutions and oil pressure answer at once, because the first follows the engine itself and the second comes from the pump. That is why you look at the pressure as soon as the engine starts. Fuel flow follows your hand on the throttle and the mixture.\n\nThe exhaust gas temperature is measured in the exhaust and follows the ratio of fuel to air, so it is the tool for leaning. The cylinder head temperature is a direct reading of the heat of the metal. The oil temperature is the slowest: it is an indirect and late reading, and after a cold start it can take minutes to move. So whoever waits for the oil to tell that the engine is getting hot finds out late."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط مؤشرات المحرك والخانق مع الشاشات",
+   "label_en": "Show in the cockpit: the engine strip and the throttle with displays",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "throttle",
+    "mixture"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "مسح من خمس نظرات",
+   "title_en": "A scan of five looks",
+   "items": [
+    "الدورات: هل هي ما ضبطته؟ وإن تغيّرت، هل تغيّرت السرعة أو الارتفاع أو الخانق؟",
+    "ضغط الزيت: داخل الأخضر، وحدّه الأدنى {{fact:oil.press_min}}.",
+    "حرارة الزيت وحرارة الرؤوس: أين هي، وإلى أين تتجه؟",
+    "تدفق الوقود وحرارة العادم: هل يناسبان الخليط الذي اخترته؟",
+    "ثم قارن: قراءة واحدة غريبة والباقي طبيعي قد تكون مستشعراً، وقراءتان تتفقان على مشكلة تصدّقهما."
+   ],
+   "items_en": [
+    "Revolutions: are they what you set? If they have changed, has the airspeed, the altitude or the throttle changed?",
+    "Oil pressure: in the green; its lower limit is {{fact:oil.press_min}}.",
+    "Oil temperature and head temperature: where are they, and which way are they going?",
+    "Fuel flow and exhaust temperature: do they fit the mixture you chose?",
+    "Then compare: one strange reading with the rest normal may be a sensor; two readings that agree on a problem are to be believed."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قبل أن تخفض المقدمة",
+   "title_en": "Before you lower the nose",
+   "text": "في كل نزول بقدرة، خفّف الخانق قليلاً مع خفض المقدمة، وعينك على الدورات. الخط الأحمر حد للمحرك وللمروحة، لا يفرّق بين من دفع الخانق ومن ترك السرعة تزيد.",
+   "text_en": "In every descent with power, ease the throttle back a little as you lower the nose, with an eye on the revolutions. The red line is a limit for the engine and for the propeller, and it makes no difference between a pilot who pushed the throttle and one who let the speed grow."
+  },
+  {
+   "type": "check",
+   "q_ar": "تصعد بكامل الخانق والدورات أقل مما رأيته في الطيران المستوي بكامل الخانق. هل ضعف المحرك؟",
+   "q_en": "You climb with full throttle and the revolutions are lower than in level flight with full throttle. Has the engine become weak?",
+   "a_ar": "ليس بالضرورة. سرعة الصعود أقل، فزاوية هجوم الشفرة أكبر وحملها أثقل، والدورات تنقص. قارن دائماً بالدورات التي تعرفها لهذه المرحلة نفسها.",
+   "a_en": "Not necessarily. The climb speed is lower, so the blade's angle of attack is larger and its load is heavier, and the revolutions fall. Always compare with the revolutions that you know for the same phase of flight."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تضبط الدورات قبل أن تثبت السرعة، ثم تتعجب لأنها تغيّرت. اضبط، وانتظر ثبات السرعة، ثم اضبط مرة ثانية. وأن تظن أن الدورات نفسها تعني القدرة نفسها في كل ارتفاع. وأن تقلع بعد بداية باردة لأن الضغط جيد، والحرارة لم تتحرك بعد، ولم تتبع دليل الطائرة. وأن تُفقر بحرارة العادم والقدرة عالية.",
+   "text_en": "Setting the revolutions before the airspeed is steady and then wondering why they changed. Set them, wait for the speed to settle, and set them again. Thinking that the same revolutions mean the same power at every altitude. Taking off after a cold start because the pressure is good, while the temperature has not moved yet and the airplane's handbook has not been followed. Leaning by exhaust temperature at high power."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "مع مروحة ثابتة الخطوة، الدورات دليل القدرة، وتحركها ثلاثة أشياء: الخانق والسرعة وكثافة الهواء. الدورات والضغط يجيبان فوراً، وحرارة الزيت تتأخر. اقرأ المؤشرات معاً، واسأل عن الاتجاه لا عن الرقم وحده. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "With a fixed-pitch propeller the revolutions are the guide to power, and three things move them: throttle, airspeed and air density. Revolutions and pressure answer at once, and oil temperature comes late. Read the gauges together, and ask about the direction, not only about the number. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "tachometer",
+  "fixed_pitch_propeller",
+  "throttle",
+  "blade_angle",
+  "angle_of_attack",
+  "relative_wind",
+  "engine_indication_system",
+  "fuel_flow",
+  "exhaust_gas_temperature",
+  "cylinder_head_temperature",
+  "air_density",
+  "leaning"
+ ],
+ "facts_used": [
+  "engine.tach_redline",
+  "oil.press_min"
+ ],
+ "parts": [
+  "propeller",
+  "crankshaft",
+  "tach_drive"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "throttle",
+  "mixture"
+ ],
+ "quiz": [
+  {
+   "q_ar": "خفضت المقدمة والخانق ثابت. لماذا تزيد الدورات في 172S؟",
+   "q_en": "You lowered the nose with the throttle fixed. Why do the revolutions rise on the 172S?",
+   "choices_ar": [
+    "لأن الوقود ينزل أسرع",
+    "لأن خطوة المروحة تتغير وحدها",
+    "لأن زاوية هجوم الشفرة صغرت فخف الحمل عليها",
+    "لأن العداد يقيس السرعة الجوية"
+   ],
+   "choices_en": [
+    "Because the fuel flows down faster",
+    "Because the pitch of the propeller changes by itself",
+    "Because the blade's angle of attack got smaller and its load lighter",
+    "Because the gauge measures airspeed"
+   ],
+   "answer": 2,
+   "explain_ar": "السرعة الأكبر تجعل الهواء يصل إلى الشفرة بزاوية أصغر، فتدور أسهل. والخطوة لا تتغير في هذه المروحة.",
+   "explain_en": "A higher airspeed makes the air meet the blade at a smaller angle, so it turns more easily. The pitch of this propeller does not change."
+  },
+  {
+   "q_ar": "الدورات نفسها قرب سطح البحر وعلى ارتفاع كبير. ماذا عن القدرة؟",
+   "q_en": "The same revolutions near sea level and at a high altitude. What about the power?",
+   "choices_ar": [
+    "أقل في الأعلى",
+    "أكبر في الأعلى",
+    "متساوية تماماً",
+    "لا علاقة للهواء بها"
+   ],
+   "choices_en": [
+    "Less at altitude",
+    "More at altitude",
+    "Exactly equal",
+    "The air has nothing to do with it"
+   ],
+   "answer": 0,
+   "explain_ar": "القدرة تعتمد على كثافة الهواء، والهواء في الأعلى أرق.",
+   "explain_en": "Power depends on the density of the air, and the air is thinner higher up."
+  },
+  {
+   "q_ar": "أي مؤشر هو الأبطأ بعد تشغيل المحرك في صباح بارد؟",
+   "q_en": "Which gauge is the slowest after the engine starts on a cold morning?",
+   "choices_ar": [
+    "الدورات",
+    "ضغط الزيت",
+    "تدفق الوقود",
+    "حرارة الزيت"
+   ],
+   "choices_en": [
+    "Revolutions",
+    "Oil pressure",
+    "Fuel flow",
+    "Oil temperature"
+   ],
+   "answer": 3,
+   "explain_ar": "الزيت يسخن ببطء، وقد تمر دقائق قبل أن يتحرك مؤشره. أما ضغطه فيجب أن يظهر سريعاً.",
+   "explain_en": "The oil warms slowly, and minutes can pass before its pointer moves. Its pressure, however, has to appear quickly."
+  },
+  {
+   "q_ar": "رقم واحد على شريط المحرك صار غريباً، وكل المؤشرات الأخرى طبيعية والمحرك ناعم. ما أول تفكيرك؟",
+   "q_en": "One number on the engine strip has become strange, while all the other gauges are normal and the engine is smooth. What is your first thought?",
+   "choices_ar": [
+    "المحرك سيتوقف خلال ثوانٍ",
+    "أطفئ المحرك فوراً",
+    "قد يكون المستشعر، فأراقب وأقارن وأتبع دليل الطائرة",
+    "أتجاهله حتى نهاية الرحلة"
+   ],
+   "choices_en": [
+    "The engine will stop in seconds",
+    "Shut the engine down at once",
+    "It may be the sensor, so I watch, compare and follow the airplane's handbook",
+    "I ignore it until the end of the flight"
+   ],
+   "answer": 2,
+   "explain_ar": "المؤشرات يؤكد بعضها بعضاً. قراءة وحيدة شاذة تستحق المراقبة والاستعداد، لا الذعر ولا الإهمال.",
+   "explain_en": "The gauges confirm one another. A single odd reading deserves watching and readiness, not panic and not neglect."
+  },
+  {
+   "q_ar": "ما أفضل طريقة لضبط دورات الطريق بعد الاستواء؟",
+   "q_en": "What is the best way to set cruise revolutions after leveling off?",
+   "choices_ar": [
+    "أضبطها مرة واحدة والسرعة ما زالت تزيد",
+    "أضبطها، وأنتظر ثبات السرعة، ثم أصححها",
+    "أترك الخانق كاملاً دائماً",
+    "أضبطها بالخليط فقط"
+   ],
+   "choices_en": [
+    "Set them once while the speed is still growing",
+    "Set them, wait for the speed to settle, and then correct them",
+    "Always leave the throttle fully in",
+    "Set them with the mixture only"
+   ],
+   "answer": 1,
+   "explain_ar": "السرعة تغيّر الدورات، فالضبط الأول تقريبي والثاني هو الصحيح. راجع الدرس P111.",
+   "explain_en": "Airspeed changes the revolutions, so the first setting is rough and the second is the right one. See lesson P111."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Fixed-Pitch Propeller, pp. 7-5 to 7-6; Oil Systems, pp. 7-16 to 7-17; Engine Cooling Systems and Exhaust Systems (oil, CHT and EGT gauges), p. 7-18"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Basic Propeller Principles, pp. 5-28 to 5-30 (Figure 5-44)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Feel of the Airplane (engine sound and pitch attitude), p. 3-3; Chapter 10, p. 10-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Powerplant Instrument Markings, p. 2-6; Section 7, Engine Instruments, pp. 7-19 to 7-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Instruments, pp. 7-29 to 7-33"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

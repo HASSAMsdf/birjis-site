@@ -1,0 +1,291 @@
+{
+ "id": "E128",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 128,
+ "title_ar": "الشحنة والجهد والتيار",
+ "title_en": "Electric charge, voltage and current",
+ "ata": [
+  "24"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميّز بين الشحنة والجهد والتيار، ويذكر وحدة الجهد ووحدة التيار.",
+  "أن يشرح لماذا يكون الجهد دائماً بين نقطتين.",
+  "أن يتتبع التيار الاصطلاحي في دائرة مغلقة من الموجب إلى السالب.",
+  "أن يفرّق في 172S بين ما تقوله قراءة الفولت وما تقوله قراءة الأمبير."
+ ],
+ "objectives_en": [
+  "Tell charge, voltage and current apart, and name the units of voltage and current.",
+  "Explain why voltage is always between two points.",
+  "Follow conventional current around a closed circuit from positive to negative.",
+  "Tell what the volt reading says from what the amp reading says on the 172S."
+ ],
+ "summary_ar": "ما الذي يتحرك في السلك، وما الذي يدفعه، وكم يمر منه: الشحنة والجهد والتيار من الصفر، مع اتجاه الأسهم الذي نعتمده في كل دروس الكهرباء، ومثالها دائرة ضوء في سيسنا 172S.",
+ "summary_en": "What moves in a wire, what pushes it and how much of it passes: charge, voltage and current from zero, with the arrow direction used in all the lessons on electricity, and a light circuit of the Cessna 172S as the example.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "تضغط المفتاح الرئيسي والمحرك متوقف، فتضيء الشاشة وتقرأ في شريط مؤشرات المحرك رقمين كهربائيين: فولت وأمبير. زميلك يقول «الكهرباء جيدة»، لكن أي الرقمين قرأ؟ بطارية ضعيفة قد تُظهر جهداً يبدو سليماً ما دام لا شيء يعمل، والأمبير وحده لا يقول لك إن كان المصدر قوياً. الرقمان يجيبان عن سؤالين مختلفين، ومن يخلط بينهما يبدأ البحث عن العطل من المكان الخطأ.\n\nهذا أول دروس أساسيات الكهرباء. نبني فيه ثلاث أفكار فقط: الشحنة، والجهد، والتيار. وعليها تقوم الدروس التسعة التالية كلها.",
+   "text_en": "You press the master switch with the engine stopped. The screen comes on, and in the engine strip you read two electrical numbers: volts and amps. A colleague says \"the electricity is fine\", but which of the two did he read? A weak battery can show a voltage that looks healthy as long as nothing is running, and the amps alone do not tell you whether the source is strong. The two numbers answer two different questions, and whoever mixes them up starts looking for the fault in the wrong place.\n\nThis is the first lesson on the basics of electricity. It builds only three ideas: charge, voltage and current. All of the next nine lessons stand on them."
+  },
+  {
+   "type": "text",
+   "heading": "الشحنة: ما الذي يتحرك؟",
+   "heading_en": "Charge: what is it that moves?",
+   "text": "كل مادة مؤلفة من ذرات. في مركز الذرة نواة موجبة الشحنة، وحولها إلكترونات سالبة الشحنة. الشحنة الكهربائية (Electric charge) خاصية في هذه الجسيمات: المتشابهة تتنافر، والمختلفة تتجاذب. والذرة في حالتها العادية متعادلة، لأن الموجب فيها يساوي السالب.\n\nفي النحاس يكون الإلكترون الخارجي ضعيف الارتباط بذرته، فيفلت منها ويتنقل بين الذرات. هذا هو الإلكترون الحر (Free electron). والمادة التي فيها إلكترونات حرة كثيرة مادة موصلة (Conductor) مثل النحاس والألمنيوم. أما الزجاج والسيراميك والبلاستيك فتمسك إلكتروناتها بقوة، فكل منها مادة عازلة (Insulator).\n\nانظر إلى أي سلك في الطائرة: قلب من معدن موصل، وغلاف من مادة عازلة. القلب طريق، والغلاف جدار.",
+   "text_en": "Every material is made of atoms. At the center of the atom is a nucleus with a positive charge, and around it are electrons with a negative charge. Electric charge is a property of these particles: like charges repel each other, unlike charges attract. An atom in its normal state is neutral, because it has as much positive as negative.\n\nIn copper, the outer electron is loosely held by its atom, so it breaks away and wanders between the atoms. This is a free electron. A material with many free electrons is a conductor, such as copper and aluminum. Glass, ceramic and plastic hold their electrons tightly, so each of them is an insulator.\n\nLook at any wire in the airplane: a core of conducting metal and a jacket of insulating material. The core is the road, the jacket is the wall."
+  },
+  {
+   "type": "text",
+   "heading": "الجهد: ما الذي يدفع؟",
+   "heading_en": "Voltage: what does the pushing?",
+   "text": "الإلكترونات الحرة تتحرك في السلك عشوائياً، فلا ينتج عنها شيء مفيد. تحتاج إلى دفعة في اتجاه واحد. في البطارية تفاعل كيميائي يجمع فائضاً من الإلكترونات عند القطب السالب، ويترك نقصاً عند القطب الموجب. الفرق بين القطبين هو الجهد (Voltage)، ووحدته الفولت.\n\nتخيل خزاني ماء بينهما أنبوب. إن كان المستوى فيهما واحداً فلا يجري الماء مهما كان عالياً. الذي يحركه هو الفرق بينهما. كذلك الجهد: هو دائماً بين نقطتين، ولا معنى لجهد نقطة وحدها. لذلك للفولتميتر طرفان.\n\nفي 172S النقطة الثانية هي معدن هيكل الطائرة، لأن القطب السالب موصول به. فقولنا إن بطاريتها {{fact:elec.battery}} يعني: بين قطبها الموجب وبين معدن الهيكل.",
+   "text_en": "The free electrons in a wire move at random, and nothing useful comes of that. They need a push in one direction. In a battery, a chemical reaction gathers a surplus of electrons at the negative terminal and leaves a shortage at the positive terminal. The difference between the two terminals is the voltage, and its unit is the volt.\n\nPicture two water tanks with a pipe between them. If the level in both is the same, no water flows, however high it is. What moves the water is the difference between them. Voltage is the same: it is always between two points, and the voltage of one point alone means nothing. That is why a voltmeter has two leads.\n\nOn the 172S the second point is the metal of the airframe, because the negative terminal is connected to it. So when we say that its battery is {{fact:elec.battery}}, we mean: between its positive terminal and the metal of the airframe."
+  },
+  {
+   "type": "text",
+   "heading": "التيار: كم يمر في الثانية؟",
+   "heading_en": "Current: how much passes each second?",
+   "text": "صِل القطبين بطريق موصل متصل من أوله إلى آخره، يمر بمصباح مثلاً. هذه دائرة مغلقة (Closed circuit)، وفيها تتحرك الشحنات كلها في اتجاه واحد. التيار الكهربائي (Electric current) هو كمية الشحنة التي تعبر مقطع السلك في كل ثانية، ووحدته الأمبير. إذن الجهد دفع، والتيار جريان.\n\nومع أن الإلكترون نفسه يزحف ببطء شديد، يضيء المصباح في اللحظة نفسها. تخيل أنبوباً مملوءاً بالكرات: تدفع كرة من طرف فتخرج كرة من الطرف الآخر فوراً. السلك مملوء بالإلكترونات قبل أن تغلق المفتاح، فتبدأ كلها الحركة معاً.\n\nوإن انقطع الطريق في أي موضع توقف الجريان كله: مفتاح مرفوع، أو سلك مقطوع، أو برغي أرضي سقط. الجهد باقٍ بين قطبي البطارية، والتيار صفر.",
+   "text_en": "Join the two terminals with a conducting path that is unbroken from end to end, for example through a lamp. This is a closed circuit, and in it all the charges move in one direction. Electric current is the amount of charge that crosses a section of the wire every second, and its unit is the ampere. So voltage is a push, and current is a flow.\n\nAlthough each electron only creeps along, the lamp lights at that same moment. Picture a tube full of balls: push one ball in at one end, and a ball drops out of the other end at once. The wire is full of electrons before you close the switch, so they all start to move together.\n\nIf the path is broken anywhere, the whole flow stops: an open switch, a cut wire, or a ground screw that has fallen out. The voltage is still there between the battery terminals, and the current is zero."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "charge_drift",
+   "caption": "نافذة على داخل السلك: دفع، ثم زحف جماعي",
+   "caption_en": "A window into the wire: a push, then everyone creeps together",
+   "steps": [
+    {
+     "at": 0,
+     "text": "المفتاح مفتوح: مؤشر الجهد مرفوع ومؤشر التيار على الصفر، والإلكترونات الحرة تهتز في السلك بلا اتجاه.",
+     "text_en": "The switch is open: the voltage gauge is up and the current gauge is at zero, and the free electrons in the wire shake with no direction."
+    },
+    {
+     "at": 0.19,
+     "text": "تغلق المفتاح، فتبدأ كل الإلكترونات الزحف معاً في السلك كله، ويضيء المصباح في الحال.",
+     "text_en": "You close the switch, all the electrons in the whole wire start to creep together, and the lamp lights at once."
+    },
+    {
+     "at": 0.4,
+     "text": "تابع الإلكترون المحاط بدائرة: يزحف ببطء. لكن كثيراً غيره يعبر الخط المتقطع كل ثانية، وهذا هو التيار.",
+     "text_en": "Follow the circled electron: it creeps slowly. But many others cross the dashed line every second, and that is the current."
+    },
+    {
+     "at": 0.6,
+     "text": "أسهم التيار الاصطلاحي تخرج من الموجب، وتمر بالمصباح، وتعود إلى السالب عبر الهيكل: عكس زحف الإلكترونات.",
+     "text_en": "The arrows of conventional current leave the positive terminal, pass through the lamp and return to the negative one through the airframe: opposite to the creep of the electrons."
+    },
+    {
+     "at": 0.82,
+     "text": "تفتح المفتاح: يتوقف الجريان في الدائرة كلها، ويبقى الجهد بين قطبي البطارية كما كان.",
+     "text_en": "You open the switch: the flow stops in the whole circuit, and the voltage between the battery terminals stays as it was."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "اتجاه الأسهم في كل دروسنا",
+   "title_en": "The direction of the arrows in all our lessons",
+   "text": "قبل اكتشاف الإلكترون اتفق العلماء على أن التيار يخرج من الموجب ويعود إلى السالب. هذا هو التيار الاصطلاحي (Conventional current)، وعليه أسهم الرموز في مخططات الطائرات. الإلكترونات في المعدن تتحرك في الاتجاه المعاكس، وبعض الكتب ترسم أسهمها على حركة الإلكترونات. الحسابات واحدة في الحالتين، والمهم ألا تخلط. من هنا إلى آخر دروس الكهرباء: السهم من الموجب إلى السالب خارج المصدر.",
+   "text_en": "Before the electron was discovered, scientists agreed that current leaves the positive terminal and returns to the negative one. This is conventional current, and the arrows in the symbols of aircraft diagrams follow it. In a metal the electrons move the opposite way, and some books draw their arrows along the motion of the electrons. The calculations are the same either way; what matters is not to mix the two. From here to the last lesson on electricity: the arrow goes from positive to negative outside the source."
+  },
+  {
+   "type": "text",
+   "heading": "الدائرة نفسها في 172S",
+   "heading_en": "The same circuit on the 172S",
+   "text": "تتبع ضوءاً واحداً بالتيار الاصطلاحي: من القطب الموجب للبطارية، إلى المرحّل الذي يغلقه المفتاح الرئيسي، إلى الناقل الكهربائي وقاطعه ومفتاحه، إلى المصباح، ثم إلى معدن الهيكل، ومنه إلى القطب السالب. الهيكل هو سلك العودة، كما في الدرس E091.\n\nالبطارية تدفع في اتجاه واحد لا يتبدل، فتيارها تيار مستمر (Direct current, DC).\n\nوالآن فكرة خزاني الماء مرة ثانية. البطارية {{fact:elec.battery}}، والنظام مع المولد {{fact:elec.system}}. جهد المولد أعلى، فالفرق يدفع التيار إلى داخل البطارية فتُشحن. وعند إطفاء المولد ينعكس الأمر: البطارية هي المصدر، ومقياس التيار (Ammeter) يُظهر تفريغاً. انظر في الشريط: الفولت يقول كم الدفع، والأمبير يقول كم يجري وإلى أين.",
+   "text_en": "Follow one light with conventional current: from the positive terminal of the battery, to the contactor that the master switch closes, to the electrical bus with its breaker and switch, to the lamp, then into the metal of the airframe, and through it back to the negative terminal. The airframe is the return wire, as in lesson E091.\n\nThe battery pushes in one direction that never changes, so its current is direct current (DC).\n\nNow the idea of the two water tanks once more. The battery is {{fact:elec.battery}}, and the system with the alternator is {{fact:elec.system}}. The voltage of the alternator is higher, so the difference drives current into the battery and charges it. When the alternator is off, it is the other way round: the battery is the source, and the ammeter shows a discharge. Look at the strip: the volts say how strong the push is, the amps say how much flows and which way."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البطارية ووحدة توزيع الطاقة على الجدار الناري",
+   "label_en": "Show on the airplane: the battery and the power distribution box on the firewall",
+   "parts": [
+    "battery",
+    "power_distribution_jbox",
+    "firewall"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: المفتاح الرئيسي، وقراءتا الفولت والأمبير في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the master switch, and the volt and amp readings in the engine strip",
+   "panel": "nxi",
+   "hotspots": [
+    "master_switch",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مفتاح مصباح مفتوح، والمصباح مطفأ. هل يوجد جهد بين طرفي المفتاح؟ وهل يمر تيار؟",
+   "q_en": "The switch of a lamp is open and the lamp is off. Is there a voltage across the switch? Is there a current?",
+   "a_ar": "نعم يوجد جهد: طرف متصل بالموجب، والطرف الآخر متصل بالهيكل عبر المصباح. ولا يمر تيار لأن الطريق مقطوع. لهذا يُحدث طرف مكشوف شرارة إذا لامس معدن الهيكل، حتى حين لا يعمل عليه شيء.",
+   "a_en": "Yes, there is a voltage: one side is connected to the positive, and the other side to the airframe through the lamp. No current flows, because the path is broken. This is why a bare terminal sparks when it touches the metal of the airframe, even when nothing on it is running."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«مرّ في السلك أربعة وعشرون فولتاً.» الجهد لا يمر، هو فرق بين نقطتين. الذي يمر هو التيار.\n\n«البطارية تخزن الكهرباء كما يخزن الخزان الماء.» البطارية تخزن طاقة كيميائية، والشحنات التي تخرج من قطب تعود إلى القطب الآخر.\n\n«المصباح استهلك التيار.» كمية الشحنة التي تدخل المصباح تخرج منه كاملة. الذي أخذه المصباح هو الطاقة.\n\n«الجهد سليم فالدائرة سليمة.» الجهد دليل على وجود الدفع فقط، ولا يثبت أن الطريق متصل.",
+   "text_en": "\"Twenty-four volts went through the wire.\" Voltage does not go through anything; it is a difference between two points. What goes through is the current.\n\n\"The battery stores electricity the way a tank stores water.\" A battery stores chemical energy, and the charges that leave one terminal come back to the other.\n\n\"The lamp used up the current.\" All of the charge that enters the lamp leaves it again. What the lamp took is energy.\n\n\"The voltage is good, so the circuit is good.\" Voltage only proves that the push is there; it does not prove that the path is complete."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الشحنة هي ما يتحرك، والجهد هو الدفع بين نقطتين، والتيار هو ما يمر في كل ثانية. يلزم للتيار مصدر وطريق مغلق. نرسم الأسهم من الموجب إلى السالب، ونعلم أن الإلكترونات تزحف عكسها. وفي 172S يعود التيار إلى البطارية عبر معدن الهيكل. والسؤال التالي: ما الذي يحدد كم يمر مع الدفع نفسه؟ هذا موضوع المقاومة في الدرس E129.",
+   "text_en": "Charge is what moves, voltage is the push between two points, and current is what passes every second. Current needs a source and a closed path. We draw the arrows from positive to negative, and we know that the electrons creep the other way. On the 172S the current returns to the battery through the metal of the airframe. The next question: what decides how much passes with the same push? That is resistance, in lesson E129."
+  }
+ ],
+ "key_terms": [
+  "electric_charge",
+  "free_electron",
+  "conductor",
+  "insulator",
+  "voltage",
+  "electric_current",
+  "closed_circuit",
+  "conventional_current",
+  "direct_current",
+  "ammeter",
+  "single_wire_system"
+ ],
+ "facts_used": [
+  "elec.battery",
+  "elec.system"
+ ],
+ "parts": [
+  "battery",
+  "power_distribution_jbox",
+  "firewall"
+ ],
+ "cockpit": [
+  "master_switch",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "البطارية موصولة ومفتاح المصباح مفتوح. ما الصحيح؟",
+   "q_en": "The battery is connected and the lamp switch is open. What is true?",
+   "choices_ar": [
+    "لا جهد ولا تيار",
+    "يوجد تيار ولا يوجد جهد",
+    "يوجد جهد ولا يوجد تيار",
+    "يوجد الاثنان"
+   ],
+   "choices_en": [
+    "No voltage and no current",
+    "There is current but no voltage",
+    "There is voltage but no current",
+    "There are both"
+   ],
+   "answer": 2,
+   "explain_ar": "المصدر يدفع دائماً، لكن الطريق مقطوع فلا تتحرك الشحنات.",
+   "explain_en": "The source always pushes, but the path is broken, so the charges do not move."
+  },
+  {
+   "q_ar": "ما الذي يقيسه الأمبير؟",
+   "q_en": "What does the ampere measure?",
+   "choices_ar": [
+    "كمية الشحنة التي تعبر مقطع السلك في كل ثانية",
+    "الفرق في الدفع بين نقطتين",
+    "سرعة الإلكترون الواحد",
+    "كمية الطاقة في البطارية"
+   ],
+   "choices_en": [
+    "The amount of charge that crosses a section of the wire every second",
+    "The difference in push between two points",
+    "The speed of a single electron",
+    "The amount of energy in the battery"
+   ],
+   "answer": 0,
+   "explain_ar": "التيار معدل جريان: كم يمر في الثانية. والفرق بين نقطتين هو الجهد.",
+   "explain_en": "Current is a rate of flow: how much passes each second. The difference between two points is the voltage."
+  },
+  {
+   "q_ar": "على أي اتجاه تُرسم أسهم التيار في هذه الدروس؟",
+   "q_en": "Which way are the current arrows drawn in these lessons?",
+   "choices_ar": [
+    "مع حركة الإلكترونات",
+    "من السالب إلى الموجب خارج المصدر",
+    "يتغير الاتجاه من رسم إلى آخر",
+    "من الموجب إلى السالب خارج المصدر"
+   ],
+   "choices_en": [
+    "Along the motion of the electrons",
+    "From negative to positive outside the source",
+    "The direction changes from one drawing to the next",
+    "From positive to negative outside the source"
+   ],
+   "answer": 3,
+   "explain_ar": "هذا هو التيار الاصطلاحي، وحركة الإلكترونات في المعدن عكسه.",
+   "explain_en": "This is conventional current; the electrons in the metal move the opposite way."
+  },
+  {
+   "q_ar": "لماذا يضيء المصباح فوراً مع أن الإلكترون يزحف ببطء؟",
+   "q_en": "Why does the lamp light at once although an electron only creeps?",
+   "choices_ar": [
+    "لأن الإلكترونات تسرع كثيراً عند إغلاق المفتاح",
+    "لأن السلك مملوء بالإلكترونات أصلاً فتتحرك كلها معاً",
+    "لأن المصباح يخزن شحنة من المرة السابقة",
+    "لأن الجهد يقطع السلك بدل التيار"
+   ],
+   "choices_en": [
+    "Because the electrons speed up greatly when the switch closes",
+    "Because the wire is already full of electrons, so they all move together",
+    "Because the lamp stores charge from the last time",
+    "Because voltage crosses the wire instead of current"
+   ],
+   "answer": 1,
+   "explain_ar": "كأنبوب مملوء بالكرات: كرة تدخل من طرف فتخرج أخرى من الطرف الآخر في الحال.",
+   "explain_en": "Like a tube full of balls: one ball goes in at one end and another drops out of the other end at once."
+  },
+  {
+   "q_ar": "المولد يعمل في 172S، وجهده أعلى من جهد البطارية. أين يتجه تيار البطارية؟",
+   "q_en": "The alternator of the 172S is working and its voltage is above that of the battery. Where does the battery current go?",
+   "choices_ar": [
+    "إلى داخل البطارية فتُشحن",
+    "من البطارية إلى المولد",
+    "لا يتحرك لأن الجهدين يتعادلان",
+    "إلى الهيكل مباشرة"
+   ],
+   "choices_en": [
+    "Into the battery, and charges it",
+    "From the battery to the alternator",
+    "It does not move, because the two voltages cancel",
+    "Straight to the airframe"
+   ],
+   "answer": 0,
+   "explain_ar": "الفرق هو الذي يدفع، والدفع من الجهد الأعلى إلى الأقل، كما بين خزاني ماء.",
+   "explain_en": "It is the difference that drives, from the higher voltage to the lower one, as between two water tanks."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-1 to 12-4 (atoms, free electrons, conductors and insulators, charges)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-14 to 12-18 (conventional current and electron flow, electromotive force, current)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 to 7-34 (electrical system, master switch, ammeter)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

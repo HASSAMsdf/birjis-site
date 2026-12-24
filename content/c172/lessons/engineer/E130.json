@@ -1,0 +1,330 @@
+{
+ "id": "E130",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 130,
+ "title_ar": "دوائر التوالي",
+ "title_en": "Series circuits",
+ "ata": [
+  "24"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف دائرة التوالي ويشرح لماذا يكون التيار فيها واحداً.",
+  "أن يجمع المقاومات ويحسب التيار بقانون أوم.",
+  "أن يقسم الجهد على المقاومات ويستعمل قانون كيرشوف للجهد.",
+  "أن يحدد بالفولتميتر وصلة سيئة أو قطعاً في دائرة ضوء."
+ ],
+ "objectives_en": [
+  "Define a series circuit and explain why the current in it is the same everywhere.",
+  "Add the resistances and work out the current with Ohm's law.",
+  "Share the voltage among the resistances and use Kirchhoff's voltage law.",
+  "Use a voltmeter to locate a bad joint or an open in a light circuit."
+ ],
+ "summary_ar": "ضوء خافت وبطارية سليمة: كيف يُقسَّم الجهد في طريق واحد بين القاطع والمفتاح والوصلات والمصباح، وكيف تجد بالفولتميتر الوصلة التي تأخذ حصة ليست لها.",
+ "summary_en": "A dim light and a healthy battery: how the voltage is shared out along a single path between the breaker, the switch, the joints and the lamp, and how a voltmeter finds the joint that takes a share it should not have.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "ضوء الهبوط خافت والمصباح جديد. قست الجهد عند الناقل فوجدته سليماً، وقسته عند المصباح فوجدته أقل بكثير. لم يخرج شيء من السلك، ولم يتسرب شيء. فأين ذهب الجهد؟\n\nمن يعرف دائرة التوالي يعرف الجواب قبل أن يفتح أي لوح: أخذته مقاومة لا يجب أن تكون هناك، في مكان ما بين الناقل والمصباح. وهذا الدرس يعلمك كيف تجدها بالقياس لا بالتخمين.",
+   "text_en": "The landing light is dim and the lamp is new. You measured the voltage at the bus and found it good, and you measured it at the lamp and found it much lower. Nothing came out of the wire and nothing leaked away. So where did the voltage go?\n\nWhoever knows the series circuit knows the answer before opening any panel: it was taken by a resistance that should not be there, somewhere between the bus and the lamp. This lesson teaches you to find it by measuring, not by guessing."
+  },
+  {
+   "type": "text",
+   "heading": "طريق واحد، تيار واحد",
+   "heading_en": "One path, one current",
+   "text": "دائرة التوالي (Series circuit) هي التي تتصل أجزاؤها طرفاً بطرف، فلا يجد التيار إلا طريقاً واحداً. خذ ضوء الهبوط في 172S: من الناقل إلى القاطع، فالمفتاح، فالسلك، فالمصباح، فمعدن الهيكل. كلها حلقات في سلسلة واحدة.\n\nومن هذا تأتي القاعدة الأولى: التيار واحد في كل نقطة. لا يقل بعد المصباح، ولا يزيد عند المفتاح، لأنه لا يوجد مكان آخر يذهب إليه. فمقياس التيار يعطي القراءة نفسها أينما أدخلته في السلسلة.",
+   "text_en": "A series circuit is one whose parts are joined end to end, so the current finds only one path. Take the landing light of the 172S: from the bus to the breaker, to the switch, to the wire, to the lamp, to the metal of the airframe. All of them are links in one chain.\n\nFrom this comes the first rule: the current is the same at every point. It is not smaller after the lamp and not larger at the switch, because there is nowhere else for it to go. An ammeter gives the same reading wherever you put it into the chain."
+  },
+  {
+   "type": "text",
+   "heading": "المقاومات تُجمع",
+   "heading_en": "Resistances add up",
+   "text": "القاعدة الثانية: المقاومة الكلية مجموع المقاومات. في مثال الكتاب مصدر جهده {{fact:ex.series_v}}، ومقاومتان {{fact:ex.series_r1}} و{{fact:ex.series_r2}}. المجموع {{fact:ex.series_rt}}، وبقانون أوم يكون التيار {{fact:ex.series_i}}.\n\nوالتيار يحدده المجموع، لا أكبر مقاومة وحدها. فلو تضاعف المجموع لنزل التيار إلى النصف في الدائرة كلها، ولو كانت الزيادة في وصلة صغيرة لا يراها أحد.",
+   "text_en": "The second rule: the total resistance is the sum of the resistances. In the handbook's example the source is {{fact:ex.series_v}}, and there are two resistances, {{fact:ex.series_r1}} and {{fact:ex.series_r2}}. The sum is {{fact:ex.series_rt}}, and by Ohm's law the current is {{fact:ex.series_i}}.\n\nIt is the sum that sets the current, not the largest resistance alone. If the sum doubled, the current would fall to half in the whole circuit, even if the increase were in a small joint that nobody sees."
+  },
+  {
+   "type": "text",
+   "heading": "الجهد يُقسَّم",
+   "heading_en": "The voltage is shared out",
+   "text": "القاعدة الثالثة: كل مقاومة تأخذ حصتها من الجهد، والحصة على قدر المقاومة. نسمي هذه الحصة هبوط الجهد (Voltage drop). في المثال السابق المقاومة الثانية ثلاثة أضعاف الأولى، فتأخذ ثلاثة أرباع الجهد وتترك الربع للأولى.\n\nومجموع الحصص يساوي جهد المصدر تماماً، لا أكثر ولا أقل. هذا قانون كيرشوف للجهد (Kirchhoff's voltage law). ومثاله في الكتاب: حصة {{fact:ex.kvl_a}} وحصة {{fact:ex.kvl_b}}، فالمصدر {{fact:ex.kvl_s}}.\n\nتخيل الجهد ارتفاعاً على درج. المصدر يرفعك إلى الأعلى، وكل مقاومة درجة تنزل بها، وفي نهاية الدورة تعود إلى المستوى الذي بدأت منه. في دائرة سليمة ينزل الدرج كله تقريباً عند المصباح، لأن مقاومة المفتاح والأسلاك تكاد لا تُذكر.",
+   "text_en": "The third rule: every resistance takes its share of the voltage, and the share is in proportion to the resistance. We call this share the voltage drop. In the example above the second resistance is three times the first, so it takes three quarters of the voltage and leaves one quarter to the first.\n\nThe shares add up exactly to the voltage of the source, no more and no less. This is Kirchhoff's voltage law. The handbook's example: one share of {{fact:ex.kvl_a}} and one of {{fact:ex.kvl_b}}, so the source is {{fact:ex.kvl_s}}.\n\nPicture voltage as height on a staircase. The source lifts you to the top, each resistance is a step down, and at the end of the loop you are back at the level where you started. In a healthy circuit almost the whole staircase goes down at the lamp, because the resistance of the switch and the wires is next to nothing."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "voltage_stairs",
+   "caption": "الجهد درج ينزل عند كل مقاومة",
+   "caption_en": "Voltage is a staircase that goes down at every resistance",
+   "steps": [
+    {
+     "at": 0,
+     "text": "طريق واحد من الناقل إلى الهيكل: مقياسا التيار قبل المصباح وبعده متساويان، والدرج كله ينزل عند المصباح.",
+     "text_en": "One path from the bus to the airframe: the ammeters before and after the lamp agree, and the whole staircase goes down at the lamp."
+    },
+    {
+     "at": 0.22,
+     "text": "تتآكل وصلة قبل المصباح فتظهر درجة ثانية: يخفت المصباح، ويقل التيار في المقياسين معاً.",
+     "text_en": "A joint before the lamp corrodes and a second step appears: the lamp dims, and the current falls on both ammeters together."
+    },
+    {
+     "at": 0.43,
+     "text": "تضع طرفي الفولتميتر على جانبي المفتاح: القراءة قرب الصفر، فالمفتاح سليم.",
+     "text_en": "You put the leads of the voltmeter on the two sides of the switch: the reading is near zero, so the switch is good."
+    },
+    {
+     "at": 0.59,
+     "text": "تنقلهما إلى جانبي الوصلة: ترتفع الإبرة. هذه هي الحصة المسروقة من المصباح.",
+     "text_en": "You move them to the two sides of the joint: the needle rises. This is the share stolen from the lamp."
+    },
+    {
+     "at": 0.8,
+     "text": "تنفصل الوصلة تماماً: لا تيار ولا ضوء، ويقف جهد الناقل كله على موضع القطع.",
+     "text_en": "The joint comes apart completely: no current and no light, and the whole bus voltage stands across the break."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مصادر على التوالي",
+   "heading_en": "Sources in series",
+   "text": "الجهود تُجمع أيضاً حين نصل المصادر طرفاً بطرف، الموجب بالسالب. خلية الرصاص الحمضية الواحدة تعطي نحو {{fact:ex.lead_cell}} فقط. صِل اثنتي عشرة خلية على التوالي داخل صندوق واحد فتحصل على بطارية جهدها {{fact:elec.battery}} مثل بطارية 172S. وخلية واحدة معكوسة أو تالفة تنقص المجموع كله.",
+   "text_en": "Voltages also add up when sources are joined end to end, positive to negative. A single lead-acid cell gives only about {{fact:ex.lead_cell}}. Put twelve cells in series inside one case and you get a battery of {{fact:elec.battery}}, like the one in the 172S. One cell that is reversed or bad lowers the whole sum."
+  },
+  {
+   "type": "steps",
+   "title": "ابحث عن الدرجة الزائدة بالفولتميتر",
+   "title_en": "Find the extra step with a voltmeter",
+   "items": [
+    "شغّل الحمل. من دون تيار لا يوجد هبوط، فالوصلة السيئة تبدو سليمة.",
+    "قِس بين الناقل والهيكل: هذا ارتفاع الدرج كله.",
+    "ضع طرفي المقياس على جانبي كل جزء: القاطع، ثم المفتاح، ثم الوصلة، ثم نقطة التأريض.",
+    "قراءة قريبة من الصفر تعني جزءاً سليماً. وقراءة واضحة على وصلة تعني أنها هي التي أكلت الجهد.",
+    "إن ظهر جهد المصدر كله على جزء واحد والحمل لا يعمل، فالدائرة مفتوحة (Open circuit) عند ذلك الجزء."
+   ],
+   "items_en": [
+    "Switch the load on. Without current there is no drop, so a bad joint looks good.",
+    "Measure between the bus and the airframe: that is the height of the whole staircase.",
+    "Put the two leads of the meter across each part: the breaker, then the switch, then the joint, then the ground point.",
+    "A reading near zero means a good part. A clear reading across a joint means that this joint is eating the voltage.",
+    "If the whole source voltage appears across one part and the load does not work, the circuit is open at that part."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: السلسلة من البطارية إلى وحدة توزيع الطاقة إلى أضواء الهبوط والدرج",
+   "label_en": "Show on the airplane: the chain from the battery to the power distribution box to the landing and taxi lights",
+   "parts": [
+    "battery",
+    "power_distribution_jbox",
+    "landing_taxi_lights"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفاتيح الأضواء، وقاطع ضوء الهبوط بين قواطع الناقل الأول",
+   "label_en": "Show in the cockpit: the light switches, and the landing light breaker among the breakers of the first bus",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches",
+    "cb_bus1"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "المصباح مطفأ والمفتاح مغلق. الفولتميتر يقرأ صفراً على المصباح، ويقرأ جهد الناقل كله على نقطة التأريض. أين العطل؟",
+   "q_en": "The lamp is out and the switch is closed. The voltmeter reads zero across the lamp and the full bus voltage across the ground point. Where is the fault?",
+   "a_ar": "نقطة التأريض مقطوعة. لا يمر تيار، فلا هبوط على المصباح السليم، والجهد كله واقف عند القطع.",
+   "a_en": "The ground point is open. No current flows, so there is no drop across the good lamp, and the whole voltage stands across the break."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "القياس والدائرة حية",
+   "title_en": "Measuring on a live circuit",
+   "text": "قياس الهبوط يحتاج دائرة تعمل. أبعد الخواتم والساعة، وأبقِ طرفي المقياس معزولين عن الهيكل: طرف ينزلق من مرابط الناقل إلى المعدن يصنع قصراً. ولا تقس في حجرة فيها أبخرة وقود، واتبع خطوات دليل الصيانة.",
+   "text_en": "Measuring a drop needs a working circuit. Take off rings and watch, and keep the meter leads clear of the airframe: a lead that slips from a bus terminal onto the metal makes a short circuit. Do not measure in a bay with fuel vapor, and follow the steps of the maintenance manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«قست الجهد عند المصباح وهو مفصول فوجدته كاملاً، فالسلك سليم.» من دون تيار لا يظهر الهبوط. قِس والمصباح يعمل.\n\n«أركّب مصباحاً أقوى ليعوّض الخفوت.» المصباح الأقوى يسحب تياراً أكبر، فيزيد الهبوط على الوصلة السيئة وتسخن أكثر.\n\n«التيار يضعف كلما ابتعد عن البطارية.» التيار واحد في السلسلة كلها. الذي ينزل هو الجهد.",
+   "text_en": "\"I measured the voltage at the lamp socket with the lamp removed and it was full, so the wire is good.\" Without current the drop does not show. Measure with the lamp working.\n\n\"I will fit a stronger lamp to make up for the dimness.\" A stronger lamp draws more current, so the drop across the bad joint grows and the joint gets hotter.\n\n\"The current gets weaker the farther it is from the battery.\" The current is the same in the whole chain. What goes down is the voltage."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "في دائرة التوالي طريق واحد وتيار واحد. المقاومات تُجمع، والجهد يُقسَّم بينها على قدرها، ومجموع الحصص هو جهد المصدر. وصلة سيئة تسرق من المصباح حصة، وقطع واحد يوقف الجميع. لكن أضواء الطائرة لا تنطفئ كلها حين يحترق مصباح، لأنها ليست موصولة ببعضها على التوالي. كيف إذن؟ الجواب في الدرس E131. وقياس الهبوط على كابلات البادئ في E088.",
+   "text_en": "In a series circuit there is one path and one current. The resistances add up, the voltage is shared among them in proportion, and the shares add up to the source voltage. A bad joint steals a share from the lamp, and a single break stops everything. Yet the airplane's lights do not all go out when one lamp burns out, because they are not in series with one another. How are they connected, then? The answer is in lesson E131. Measuring the drop on the starter cables is in E088."
+  }
+ ],
+ "key_terms": [
+  "series_circuit",
+  "voltage_drop",
+  "kirchhoff_voltage_law",
+  "open_circuit",
+  "ohms_law",
+  "electrical_resistance",
+  "voltage",
+  "lead_acid_battery",
+  "circuit_breaker",
+  "grounding"
+ ],
+ "facts_used": [
+  "ex.series_v",
+  "ex.series_r1",
+  "ex.series_r2",
+  "ex.series_rt",
+  "ex.series_i",
+  "ex.kvl_a",
+  "ex.kvl_b",
+  "ex.kvl_s",
+  "ex.lead_cell",
+  "elec.battery"
+ ],
+ "parts": [
+  "battery",
+  "power_distribution_jbox",
+  "landing_taxi_lights"
+ ],
+ "cockpit": [
+  "electrical_switches",
+  "cb_bus1"
+ ],
+ "quiz": [
+  {
+   "q_ar": "مقاومتان على التوالي، الثانية ضعف الأولى. كيف يُقسَّم الجهد؟",
+   "q_en": "Two resistances in series, the second twice the first. How is the voltage shared?",
+   "choices_ar": [
+    "بالتساوي",
+    "تأخذه الأولى كله",
+    "الثانية تأخذ الثلثين والأولى الثلث",
+    "كل واحدة تأخذ جهد المصدر كاملاً"
+   ],
+   "choices_en": [
+    "Equally",
+    "The first takes all of it",
+    "The second takes two thirds and the first one third",
+    "Each takes the full source voltage"
+   ],
+   "answer": 2,
+   "explain_ar": "التيار واحد، فالهبوط على قدر المقاومة: حصتان للثانية وحصة للأولى.",
+   "explain_en": "The current is the same, so the drop follows the resistance: two shares for the second and one for the first."
+  },
+  {
+   "q_ar": "في سلسلة من قاطع ومفتاح ومصباح، أين يكون التيار أكبر؟",
+   "q_en": "In a chain of breaker, switch and lamp, where is the current largest?",
+   "choices_ar": [
+    "هو نفسه في كل نقطة",
+    "عند القاطع لأنه الأول",
+    "بعد المصباح",
+    "داخل المصباح فقط"
+   ],
+   "choices_en": [
+    "It is the same at every point",
+    "At the breaker, because it comes first",
+    "After the lamp",
+    "Only inside the lamp"
+   ],
+   "answer": 0,
+   "explain_ar": "طريق واحد يعني أن ما يدخل كل جزء يخرج منه.",
+   "explain_en": "One path means that what enters each part also leaves it."
+  },
+  {
+   "q_ar": "الضوء خافت، والفولتميتر يقرأ جزءاً واضحاً من جهد الناقل على مفتاح مغلق. ماذا تستنتج؟",
+   "q_en": "The light is dim and a voltmeter reads a clear part of the bus voltage across a closed switch. What do you conclude?",
+   "choices_ar": [
+    "المفتاح سليم لأن الجهد يصل إليه",
+    "المصباح هو العيب",
+    "البطارية ضعيفة",
+    "نقاط المفتاح فيها مقاومة زائدة"
+   ],
+   "choices_en": [
+    "The switch is good because the voltage reaches it",
+    "The lamp is the fault",
+    "The battery is weak",
+    "The switch contacts have extra resistance"
+   ],
+   "answer": 3,
+   "explain_ar": "المفتاح المغلق السليم يكاد لا يظهر عليه جهد. القراءة عليه هي الحصة المسروقة من المصباح.",
+   "explain_en": "A good closed switch shows almost no voltage. The reading across it is the share stolen from the lamp."
+  },
+  {
+   "q_ar": "لماذا تُوصل خلايا بطارية الطائرة على التوالي؟",
+   "q_en": "Why are the cells of an aircraft battery connected in series?",
+   "choices_ar": [
+    "ليقل وزنها",
+    "لتُجمع جهودها حتى تبلغ جهد البطارية",
+    "ليمر في كل خلية تيار مختلف",
+    "لتعمل البطارية إن تلفت إحدى الخلايا"
+   ],
+   "choices_en": [
+    "To make it lighter",
+    "So that their voltages add up to the battery voltage",
+    "So that a different current passes through each cell",
+    "So that the battery works on if one cell fails"
+   ],
+   "answer": 1,
+   "explain_ar": "المصادر الموصولة طرفاً بطرف تُجمع جهودها، وتيارها واحد.",
+   "explain_en": "Sources joined end to end add their voltages, and they carry one and the same current."
+  },
+  {
+   "q_ar": "لماذا يجب أن يكون الحمل شغالاً حين تبحث عن وصلة سيئة بالفولتميتر؟",
+   "q_en": "Why must the load be running when you look for a bad joint with a voltmeter?",
+   "choices_ar": [
+    "لأن الفولتميتر يأخذ طاقته من الحمل",
+    "لأن الجهد لا يوجد من دون تيار",
+    "لأن الهبوط يساوي التيار مضروباً في المقاومة، ومن دون تيار يكون صفراً",
+    "ليبرد السلك"
+   ],
+   "choices_en": [
+    "Because the voltmeter takes its power from the load",
+    "Because there is no voltage without current",
+    "Because the drop is the current times the resistance, and without current it is zero",
+    "So that the wire cools down"
+   ],
+   "answer": 2,
+   "explain_ar": "الجهد موجود من دون تيار، لكن الهبوط على الوصلة لا يظهر إلا حين يمر فيها تيار.",
+   "explain_en": "Voltage exists without current, but the drop across a joint only appears when current passes through it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-33 to 12-37 (series DC circuits, voltage drops, sources in series, Kirchhoff's voltage law)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-82 to 12-84 (tracing opens and shorts in a series circuit)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-89 (lead-acid cells in series)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-20 (6 or 12 lead-acid cells in series)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 to 7-39 (24-volt battery, exterior lighting)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام مثالي دائرة التوالي وقانون كيرشوف، والجهد الاسمي للخلية الواحدة.",
+   "reason": "Worked examples of FAA-H-8083-30B, read on the printed pages given in each fact; the arithmetic was checked. The keys are new and wait for the fact review."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

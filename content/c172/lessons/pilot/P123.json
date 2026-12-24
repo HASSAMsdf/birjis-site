@@ -1,0 +1,295 @@
+{
+ "id": "P123",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 123,
+ "title_ar": "القوى في الدوران",
+ "title_en": "Forces in a turn",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تقسم الرفع في الدوران إلى جزء رأسي وجزء أفقي",
+  "أن تقول أي جزء يدير الطائرة وإلى أين يشير دائماً",
+  "أن تفسر لماذا تهبط الطائرة إذا مالت ولم تسحب المقود",
+  "أن تتوقع كيف يغيّر الميلان والسرعة حجم الدائرة"
+ ],
+ "objectives_en": [
+  "Split the lift in a turn into a vertical part and a horizontal part",
+  "Say which part turns the aircraft and where it always points",
+  "Explain why the aircraft sinks if it banks and you do not pull",
+  "Predict how bank and airspeed change the size of the circle"
+ ],
+ "summary_ar": "لا تدور الطائرة بالدفة بل برفع مائل. جزؤه الأفقي يشدها نحو مركز الدائرة، وجزؤه الرأسي يحمل الوزن. فإذا ملت فاسحب قليلاً حتى يكفي الجزء الرأسي.",
+ "summary_en": "An aircraft does not turn by its rudder but by a leaning lift. The horizontal part pulls it toward the center of the circle, and the vertical part carries the weight. So when you bank, pull a little until the vertical part is enough again.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "السيارة تدور لأن العجلات تدفع الطريق إلى الجانب. والقارب يدور بدفته. والطائرة في الهواء بلا طريق تستند إليه. فمن أين تأتي القوة التي تحني مسارها؟\n\nمن الجناح نفسه. تميل الطائرة فيميل الرفع معها، ويصير جزء منه جانبياً. هذا كل السر. ومن يفهمه يعرف وحده لماذا تهبط الطائرة في الدوران، ولماذا يسحب المقود، ولماذا يحتاج أحياناً إلى قدرة أكبر.",
+   "text_en": "A car turns because its wheels push the road sideways. A boat turns with its rudder. An aircraft is in the air, with no road to push against. So where does the force that bends its path come from?\n\nFrom the wing itself. The aircraft banks, the lift leans with it, and a part of the lift becomes sideways. That is the whole secret. Whoever understands it knows why the aircraft sinks in a turn, why the pilot pulls the wheel, and why more power is sometimes needed."
+  },
+  {
+   "type": "text",
+   "heading": "لا مسار منحنٍ بلا قوة إلى الداخل",
+   "heading_en": "No curved path without an inward force",
+   "text": "عرفت في الدرس P115 أن الجسم المتحرك يبقى على خط مستقيم ما لم تدفعه قوة. لذلك يحتاج المسار الدائري إلى قوة تشد إلى الداخل طوال الوقت، كالخيط الذي يمسك حجراً تديره بيدك. اسمها القوة الجاذبة المركزية (Centripetal force).\n\nفي الطائرة لا خيط. الذي يقوم مقامه هو الجزء الأفقي من الرفع، وهو يشير دائماً إلى مركز الدائرة، أينما كانت الطائرة عليها.",
+   "text_en": "You learned in lesson P115 that a moving body stays on a straight line unless a force pushes it. So a circular path needs a force that pulls inward all the time, like the string that holds a stone you swing with your hand. It is called the centripetal force.\n\nThe aircraft has no string. What takes its place is the horizontal part of the lift, and it always points to the center of the circle, wherever the aircraft is on it."
+  },
+  {
+   "type": "text",
+   "heading": "سهم واحد يعمل عملين",
+   "heading_en": "One arrow, two jobs",
+   "text": "الرفع عمودي على الجناحين دائماً. والجناحان مستويان يكون كله إلى أعلى ويحمل الوزن. فإذا مالت الطائرة مال السهم معها، ونقرؤه جزأين: جزءاً رأسياً يحمل الوزن، وجزءاً أفقياً يدير الطائرة.\n\nوالميلان وحده لا يزيد طول السهم. فما أخذه الجزء الأفقي نقص من الجزء الرأسي، وصار أقصر من الوزن، فتبدأ الطائرة تهبط. كلما زاد الميلان كبر النقص.",
+   "text_en": "The lift is always square to the wings. With the wings level all of it points up and carries the weight. When the aircraft banks, the arrow leans with it, and we read it as two parts: a vertical part that carries the weight, and a horizontal part that turns the aircraft.\n\nBanking alone does not make the arrow longer. What the horizontal part has taken is missing from the vertical part, which is now shorter than the weight, so the aircraft begins to sink. The more you bank, the larger the shortage."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "turn_center",
+   "caption": "سهم الرفع يميل، فيدير الطائرة",
+   "caption_en": "The lift arrow leans, and the aircraft turns",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "جناحان مستويان: الرفع كله إلى أعلى ويساوي الوزن. لا قوة إلى الجانب، فالمسار مستقيم.",
+     "text_en": "Wings level: all of the lift points up and equals the weight. There is no force to the side, so the path is straight."
+    },
+    {
+     "at": 0.16,
+     "show": 0.34,
+     "text": "مالت الطائرة وطول الرفع لم يتغير. جزؤه الأفقي حنى المسار، وجزؤه الرأسي لم يعد يبلغ ما يحتاجه الوزن، فهي تهبط.",
+     "text_en": "The aircraft has banked and the lift is as long as before. Its horizontal part has bent the path, and its vertical part no longer reaches what the weight needs, so it sinks."
+    },
+    {
+     "at": 0.36,
+     "show": 0.5,
+     "text": "سحبت المقود قليلاً: طال الرفع حتى بلغ جزؤه الرأسي ما يحتاجه الوزن. توقف الهبوط.",
+     "text_en": "You have pulled the wheel a little: the lift has grown until its vertical part reaches what the weight needs. The sinking has stopped."
+    },
+    {
+     "at": 0.52,
+     "show": 0.8,
+     "text": "أينما كانت الطائرة على الدائرة يشير الجزء الأفقي إلى مركزها. هو الخيط الذي يمسكها.",
+     "text_en": "Wherever the aircraft is on the circle, the horizontal part points to its center. It is the string that holds it."
+    },
+    {
+     "at": 0.83,
+     "show": 1,
+     "text": "سوّيت الجناحين: اختفى الجزء الأفقي، فأكملت الطائرة على خط مستقيم. لم يدفعها شيء إلى الخارج.",
+     "text_en": "You have leveled the wings: the horizontal part is gone, and the aircraft goes straight on. Nothing has pushed it outward."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ما تفعله يدك، ولماذا",
+   "title_en": "What your hand does, and why",
+   "items": [
+    "تميل بالجنيحين مع دواسة الجهة نفسها. الجنيحان يصنعان الميلان، والدواسة تبقي الأنف على المسار (الدرسان P109 وP119).",
+    "تعيد المقود إلى الوسط حين تبلغ الميلان الذي تريده. الميلان باقٍ والدوران مستمر.",
+    "تسحب المقود قليلاً: تكبر زاوية الهجوم ويطول سهم الرفع، حتى يعود جزؤه الرأسي مساوياً للوزن.",
+    "زاوية هجوم أكبر تعني مقاومة أكبر، فتنقص السرعة قليلاً. في الدوران الحاد تزيد القدرة لتحفظها.",
+    "عند الخروج تسوّي الجناحين وترخي السحب معاً، وإلا صار الرفع زائداً وصعدت الطائرة (الدرس P112)."
+   ],
+   "items_en": [
+    "You bank with the ailerons and the pedal of the same side. The ailerons make the bank, and the pedal keeps the nose on the path (lessons P109 and P119).",
+    "You bring the wheel back to the center when you reach the bank you want. The bank stays, and the turn goes on.",
+    "You pull the wheel back a little: the angle of attack grows and the lift arrow becomes longer, until its vertical part equals the weight again.",
+    "A larger angle of attack means more drag, so the airspeed drops a little. In a steep turn you add power to hold it.",
+    "On the way out you level the wings and relax the pull together; otherwise there is too much lift and the aircraft climbs (lesson P112)."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "شاهد في القمرة: مقياس الميلان فوق الأفق، ثم شريط الارتفاع الذي يخبرك هل سحبت بما يكفي",
+   "label_en": "See it in the cockpit: the bank scale above the horizon, then the altitude tape that tells you whether you have pulled enough",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "altitude_tape",
+    "airspeed_tape",
+    "hsi",
+    "control_wheel",
+    "throttle"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم تكبر الدائرة؟",
+   "heading_en": "How large is the circle?",
+   "text": "حجم الدائرة يحدده أمران. الأول الميلان: ميلان أكبر يعني جزءاً أفقياً أكبر، فتضيق الدائرة وتدور أسرع. والثاني السرعة: الطائرة الأسرع يصعب ثني مسارها. بالميلان نفسه، إذا تضاعفت السرعة صار نصف قطر الدائرة أربعة أضعاف.\n\nلذلك تستطيع 172S أن تدور في مساحة صغيرة لأنها بطيئة، لا لأن فيها شيئاً خاصاً. ولذلك أيضاً يخرج عن خط المدرج من يدخل الدوران الأخير بسرعة أكبر من المعتاد وبالميلان المعتاد نفسه.",
+   "text_en": "Two things set the size of the circle. The first is the bank: more bank means a larger horizontal part, so the circle is tighter and you turn faster. The second is the airspeed: the path of a faster aircraft is harder to bend. With the same bank, if the speed doubles, the radius of the circle becomes four times as large.\n\nSo a 172S can turn in a small space because it is slow, not because there is something special in it. And for the same reason, a pilot who enters the last turn faster than usual with the usual bank flies out past the line of the runway."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تشدّ الدوران بالسحب قرب الأرض",
+   "title_en": "Do not tighten the turn by pulling near the ground",
+   "text": "السحب في الدوران يزيد حمل الجناح ويرفع سرعة الانهيار (الدرس P015). عند ميلان {{fact:phak.bank_60}} يحمل الجناح {{fact:phak.lf_bank_60}}، أي ضعف الوزن. فإذا رأيت أن الدوران لن يكفي لتصل إلى خط المدرج، فلا تزد الميلان والسحب وأنت منخفض وبطيء. اخرج من الدوران، وأعد المحاولة من جديد.",
+   "text_en": "Pulling in a turn adds load to the wing and raises the stall speed (lesson P015). At a bank of {{fact:phak.bank_60}} the wing carries {{fact:phak.lf_bank_60}}, which is twice the weight. So if you see that the turn will not bring you to the line of the runway, do not add bank and pull while you are low and slow. Leave the turn, go around, and try again."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت في دوران إلى اليمين بارتفاع ثابت. سوّيت الجناحين فجأة. إلى أين تذهب الطائرة: إلى خارج الدائرة أم إلى مكان آخر؟",
+   "q_en": "You are turning right at a constant height. You suddenly level the wings. Where does the aircraft go: out of the circle, away from its center, or somewhere else?",
+   "a_ar": "تسير على خط مستقيم في الاتجاه الذي كان أنفها يشير إليه لحظة التسوية، أي مماساً للدائرة. لا شيء يدفعها إلى الخارج؛ الذي حدث أن الشد إلى الداخل انتهى.",
+   "a_en": "It goes straight on in the direction in which its nose pointed at that moment, that is, along the tangent of the circle. Nothing pushes it outward; the pull inward has simply ended."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: أن الدواسة هي التي تدير الطائرة. الدواسة توجّه الأنف فقط، والرفع المائل هو الذي يحني المسار. والثاني: أن هناك قوة حقيقية تدفع الطائرة إلى الخارج. القوة الطاردة (Centrifugal force) هي ما تشعر به أنت، لأن جسمك يريد أن يكمل على خط مستقيم والمقعد يثنيه. والثالث: أن المقود يبقى مداراً طوال الدوران.\n\nالخلاصة: مِل فيميل الرفع. جزؤه الأفقي يشير إلى المركز ويدير الطائرة، وجزؤه الرأسي يحمل الوزن، والسحب القليل يعيد إليه ما نقص.",
+   "text_en": "First mistake: the pedal turns the aircraft. The pedal only points the nose; the leaning lift bends the path. Second: a real force pushes the aircraft outward. Centrifugal force is what you feel, because your body wants to go straight on and the seat bends its path. Third: the wheel stays turned all through the turn.\n\nIn short: bank, and the lift leans. Its horizontal part points to the center and turns the aircraft, its vertical part carries the weight, and a small pull gives back what is missing."
+  }
+ ],
+ "key_terms": [
+  "lift",
+  "weight",
+  "centripetal_force",
+  "centrifugal_force",
+  "bank",
+  "rate_of_turn",
+  "coordinated_turn",
+  "load_factor",
+  "angle_of_attack"
+ ],
+ "facts_used": [
+  "phak.bank_60",
+  "phak.lf_bank_60"
+ ],
+ "parts": [
+  "wing",
+  "aileron",
+  "elevator",
+  "rudder"
+ ],
+ "cockpit": [
+  "attitude",
+  "altitude_tape",
+  "airspeed_tape",
+  "hsi",
+  "control_wheel",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما القوة التي تحني مسار الطائرة في الدوران؟",
+   "q_en": "Which force bends the path of the aircraft in a turn?",
+   "choices_ar": [
+    "دفع دفة الاتجاه",
+    "قوة الدفع من المروحة",
+    "الجزء الأفقي من الرفع",
+    "القوة الطاردة"
+   ],
+   "choices_en": [
+    "The push of the rudder",
+    "The thrust of the propeller",
+    "The horizontal part of the lift",
+    "Centrifugal force"
+   ],
+   "answer": 2,
+   "explain_ar": "الرفع المائل له جزء أفقي يشير إلى مركز الدائرة. الدفة تبقي الأنف على المسار فقط.",
+   "explain_en": "The leaning lift has a horizontal part that points to the center of the circle. The rudder only keeps the nose on the path."
+  },
+  {
+   "q_ar": "مالت الطائرة ولم تسحب المقود. لماذا تهبط؟",
+   "q_en": "The aircraft has banked and you have not pulled the wheel. Why does it sink?",
+   "choices_ar": [
+    "لأن الجزء الرأسي من الرفع صار أقصر من الوزن",
+    "لأن الوزن زاد",
+    "لأن الجناح المنخفض انهار",
+    "لأن المروحة ضعفت"
+   ],
+   "choices_en": [
+    "Because the vertical part of the lift is now shorter than the weight",
+    "Because the weight has increased",
+    "Because the low wing has stalled",
+    "Because the propeller has weakened"
+   ],
+   "answer": 0,
+   "explain_ar": "طول الرفع لم يتغير، لكن جزءاً منه ذهب إلى الجانب.",
+   "explain_en": "The length of the lift has not changed, but a part of it has gone to the side."
+  },
+  {
+   "q_ar": "تدور بالميلان نفسه ولكن بسرعة مضاعفة. ماذا يحدث لنصف قطر الدائرة؟",
+   "q_en": "You turn with the same bank but at twice the speed. What happens to the radius of the circle?",
+   "choices_ar": [
+    "لا يتغير",
+    "ينقص إلى النصف",
+    "يتضاعف",
+    "يصير أربعة أضعاف"
+   ],
+   "choices_en": [
+    "It does not change",
+    "It becomes half",
+    "It doubles",
+    "It becomes four times as large"
+   ],
+   "answer": 3,
+   "explain_ar": "نصف القطر يتبع مربع السرعة إذا بقي الميلان ثابتاً.",
+   "explain_en": "With a constant bank, the radius follows the square of the speed."
+  },
+  {
+   "q_ar": "بلغت الميلان الذي تريده في دوران متوسط. أين يكون المقود في الدحرجة؟",
+   "q_en": "You have reached the bank you want in a medium turn. Where is the wheel in roll?",
+   "choices_ar": [
+    "مداراً إلى جهة الدوران",
+    "قريباً من الوسط",
+    "مداراً بكامله إلى الجهة الأخرى",
+    "لا يهم مكانه"
+   ],
+   "choices_en": [
+    "Turned toward the turn",
+    "Near the center",
+    "Turned fully the other way",
+    "Its place does not matter"
+   ],
+   "answer": 1,
+   "explain_ar": "الجنيحان يغيّران الميلان. حين تثبت على الميلان تعيدهما إلى نحو الوسط ويستمر الدوران.",
+   "explain_en": "The ailerons change the bank. When the bank is set, you return them to about the center and the turn goes on."
+  },
+  {
+   "q_ar": "ما القوة الطاردة التي تشعر بها في الدوران؟",
+   "q_en": "What is the centrifugal force that you feel in a turn?",
+   "choices_ar": [
+    "دفع الهواء على جانب البدن",
+    "إحساس سببه أن جسمك يريد أن يكمل على خط مستقيم",
+    "جزء الوزن إلى الجانب",
+    "قوة يصنعها الجناح الخارجي"
+   ],
+   "choices_en": [
+    "The push of the air on the side of the fuselage",
+    "A feeling caused by your body wanting to go straight on",
+    "A sideways part of the weight",
+    "A force made by the outer wing"
+   ],
+   "answer": 1,
+   "explain_ar": "القوة الحقيقية على الطائرة تشير إلى الداخل؛ وما تشعر به هو قصورك.",
+   "explain_en": "The real force on the aircraft points inward; what you feel is your own inertia."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Forces in Turns, p. 5-22 to 5-24, Figure 5-34; Rate of Turn and Radius of Turn, p. 5-38 to 5-40, Figures 5-56 to 5-60"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Level Turns, p. 3-11 to 3-13; Turn Radius, Figure 3-14, p. 3-14"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Load Factors in Steep Turns, Figure 5-53, p. 5-34"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

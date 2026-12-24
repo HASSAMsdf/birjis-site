@@ -1,0 +1,302 @@
+{
+ "id": "E136",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 136,
+ "title_ar": "الثنائيات: تيار باتجاه واحد",
+ "title_en": "Diodes: one-way current",
+ "ata": [
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يحدد المصعد والمهبط والاتجاه المسموح في رمز الثنائي.",
+  "أن يشرح ما يحدث للحاجز في الانحياز الأمامي والعكسي.",
+  "أن يذكر أربعة أماكن يعمل فيها ثنائي في 172S وعمله في كل منها.",
+  "أن يحكم على ثنائي من قراءتي أوميتر."
+ ],
+ "objectives_en": [
+  "Identify the anode, the cathode and the permitted direction in the symbol of a diode.",
+  "Explain what happens to the barrier in forward and in reverse bias.",
+  "Name four places where a diode works on the 172S, and its job in each.",
+  "Judge a diode from two ohmmeter readings."
+ ],
+ "summary_ar": "لماذا يعيش الناقل الأساسي حين يموت ناقل رئيسي: باب بلا أجزاء متحركة يمرر التيار في اتجاه واحد، وأين تجده في سيسنا 172S، وكيف تعرف أنه مقصور أو مقطوع.",
+ "summary_en": "Why the essential bus lives when a main bus dies: a door with no moving parts that lets current through one way only, where to find it on the Cessna 172S, and how to tell that it is shorted or open.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "في طائرة 172S بلوحة G1000 يفقد أحد الناقلين الرئيسيين كهرباءه، وتبقى الشاشة الأساسية والراديو الأول يعملان. لم يحوّل أحد مفتاحاً، ولم يتحرك أي مرحّل. ولم يسحب الناقل الميت شيئاً من الناقل السليم، مع أن الاثنين موصولان بالنقطة نفسها.\n\nالذي قرر ذلك قطعة بحجم الأصبع، بلا أجزاء متحركة، تعرف شيئاً واحداً: التيار يمر من هنا، ولا يرجع. من دونها كان عطل ناقل سيجر معه كل شيء.",
+   "text_en": "In a 172S with the G1000 panel, one of the two main buses loses its power, and the primary display and the first radio keep working. Nobody moved a switch, and no contactor moved. The dead bus did not drain anything from the good one either, although both are connected to the same point.\n\nWhat decided this is a finger-sized part with nothing moving in it, which knows only one thing: current passes this way and does not come back. Without it, the failure of one bus would have dragged everything down with it."
+  },
+  {
+   "type": "text",
+   "heading": "باب يفتح إلى جهة واحدة",
+   "heading_en": "A door that opens one way",
+   "text": "الثنائي (Diode) له طرفان: المصعد (Anode) والمهبط (Cathode). إذا كان جهد المصعد أعلى مرّ التيار من المصعد إلى المهبط، ومقاومته قليلة. وإذا كان جهد المهبط أعلى لم يمر شيء.\n\nوفي المخطط رمزه مثلث يلامس خطاً. رأس المثلث يشير إلى اتجاه التيار الاصطلاحي المسموح، والخط هو المهبط. وعلى القطع الصغيرة يدل شريط مرسوم على طرف المهبط. هنا تظهر فائدة التيار الاصطلاحي الذي اخترناه في E128: السهم في الرمز يتبعه.",
+   "text_en": "A diode has two ends: the anode and the cathode. If the anode is at the higher voltage, current flows from the anode to the cathode with little resistance. If the cathode is at the higher voltage, nothing flows.\n\nIn a diagram its symbol is a triangle touching a line. The tip of the triangle points in the direction in which conventional current may flow, and the line is the cathode. On small parts a painted band marks the cathode end. Here the conventional current that we chose in E128 pays off: the arrow in the symbol follows it."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يحدث في الداخل؟",
+   "heading_en": "What happens inside?",
+   "text": "الثنائي قطعة سيليكون واحدة نصفاها مختلفان. نصف نوعه N فيه إلكترونات زائدة، ونصف نوعه P فيه أماكن ناقصة تسمى ثقوباً، تتصرف كشحنات موجبة. وعند التقاء النصفين منطقة رقيقة خالية من النوعين، هي الحاجز.\n\nصِل الموجب بـP والسالب بـN: تندفع الشحنات من الجهتين نحو الحاجز فيضيق وينهار، ويمر التيار. هذا هو الانحياز الأمامي (Forward bias). اعكس القطبين: تنسحب الشحنات بعيداً، ويتسع الحاجز، ويقف التيار. هذا هو الانحياز العكسي (Reverse bias).\n\nوالمرور ليس مجانياً. يبقى على الثنائي هبوط صغير أقل من فولت واحد، يتحول إلى حرارة. ولهذا تُركّب ثنائيات التيار الكبير على معدن يبردها.",
+   "text_en": "A diode is a single piece of silicon with two different halves. The N-type half has spare electrons, and the P-type half has empty places called holes, which behave like positive charges. Where the halves meet there is a thin zone empty of both: this is the barrier.\n\nConnect plus to P and minus to N: charges from both sides are pushed toward the barrier, it narrows and gives way, and current flows. This is forward bias. Turn the poles round: the charges are pulled away, the barrier widens and the current stops. This is reverse bias.\n\nPassing through is not free. A small drop of less than one volt stays across the diode and turns into heat. That is why diodes for large currents are mounted on metal that cools them."
+  },
+  {
+   "type": "text",
+   "heading": "أربعة أبواب في 172S",
+   "heading_en": "Four doors on the 172S",
+   "text": "الأول عند الناقل الأساسي: يصله ثنائي من كل ناقل رئيسي. الناقل الأعلى جهداً يغذيه، والناقل الميت لا يسحب منه، لأن ثنائيه يصير في انحياز عكسي.\n\nالثاني في دائرة الطاقة الخارجية: إن جاءت العربة بقطبين معكوسين منع الثنائي تيار ملف المرحّل، فلا يغلق المرحّل ولا يصل الجهد المعكوس إلى الطائرة.\n\nالثالث عبر ملفات المرحّلات: وهو في العمل العادي لا يمرر شيئاً. وحين تفتح المفتاح وينهار المجال، كما في E134، يعطي تيار الملف طريقاً يدور فيه حتى يهدأ، فلا يقفز جهد عالٍ إلى الأسلاك.\n\nالرابع داخل المولد المتناوب: مجموعة ثنائيات تجعل تياره في اتجاه واحد، وتمنع البطارية من أن تفرغ فيه والمحرك متوقف. وسترى في E137 التيار الذي يدخلها.",
+   "text_en": "The first is at the essential bus: a diode reaches it from each main bus. The bus with the higher voltage feeds it, and a dead bus cannot draw from it, because its diode goes into reverse bias.\n\nThe second is in the external power circuit: if the ground cart arrives with its poles reversed, the diode blocks the current of the contactor coil, so the contactor does not close and the reversed voltage never reaches the airplane.\n\nThe third is across the coils of the contactors: in normal work it passes nothing. When you open the switch and the field collapses, as in E134, it gives the coil's current a path to circle in until it dies down, so no high voltage jumps into the wiring.\n\nThe fourth is inside the alternator: a set of diodes makes its current flow in one direction, and keeps the battery from running down into it when the engine is stopped. In E137 you will see the current that goes into them."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "diode_door",
+   "caption": "الناقل الأساسي يعيش من أي ناقل سليم، ولا يعطي الناقل الميت شيئاً",
+   "caption_en": "The essential bus lives from any good bus and gives the dead one nothing",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الناقلان يعملان: الحاجز ضيق في الثنائيين، فينزل التيار من P إلى N ويغذي الناقل الأساسي من الجهتين.",
+     "text_en": "Both buses are live: the barrier is narrow in both diodes, so current runs down from P to N and feeds the essential bus from both sides."
+    },
+    {
+     "at": 0.26,
+     "text": "يموت الناقل الأول: يتسع حاجز ثنائيه وينغلق الباب، والناقل الثاني يحمل الأحمال وحده.",
+     "text_en": "The first bus dies: the barrier in its diode widens and the door shuts, and the second bus carries the loads alone."
+    },
+    {
+     "at": 0.52,
+     "text": "تخيل سلكاً مكان الثنائي: يصعد التيار إلى الناقل الميت وأحماله، فيهبط الجهد وتخفت الشاشة.",
+     "text_en": "Imagine a wire in place of the diode: current climbs into the dead bus and its loads, the voltage sags and the screen goes dim."
+    },
+    {
+     "at": 0.78,
+     "text": "أعد الثنائي: ينقطع التيار الراجع في الحال، وتعود الشاشة والراديو كما كانا.",
+     "text_en": "Put the diode back: the backflow stops at once, and the screen and the radio are as they were."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "أقارب الثنائي",
+   "title_en": "Relatives of the diode",
+   "text": "الثنائي الباعث للضوء (LED) يحوّل طاقة الشحنات عند الحاجز إلى ضوء بدل الحرارة، ولهذا هو أيضاً لا يضيء إن عكسته. وثنائي زينر (Zener diode) مصنوع ليمرر التيار العكسي عند جهد محدد ثابت، فتستعمله وحدة تحكم المولد مرجعاً تقيس عليه الجهد.",
+   "text_en": "A light-emitting diode (LED) turns the energy of the charges at the barrier into light instead of heat, and that is why it, too, does not light if you reverse it. A Zener diode is made to let reverse current through at one fixed voltage, so an alternator control unit uses it as the reference against which it measures the voltage."
+  },
+  {
+   "type": "steps",
+   "title": "افحص ثنائياً خارج دائرته",
+   "title_en": "Check a diode out of its circuit",
+   "items": [
+    "افصل الطاقة وافصل طرفاً واحداً منه على الأقل، حتى لا تقيس ما حوله.",
+    "قِس بالأوميتر في اتجاه، ثم بدّل الطرفين وقِس ثانية.",
+    "السليم يمرر في اتجاه واحد فقط: قراءة منخفضة في واحد، وما لا نهاية تقريباً في الآخر.",
+    "منخفضة في الاتجاهين: مقصور، باب لا ينغلق. ما لا نهاية في الاتجاهين: مقطوع، باب لا ينفتح."
+   ],
+   "items_en": [
+    "Turn the power off and disconnect at least one of its ends, so that you do not measure what is around it.",
+    "Measure with an ohmmeter in one direction, then swap the leads and measure again.",
+    "A good one passes in one direction only: a low reading one way, and almost infinity the other way.",
+    "Low in both directions: shorted, a door that does not shut. Infinity in both: open, a door that does not open."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: وحدة توزيع الطاقة، ومقبس الطاقة الخارجية، والمولد",
+   "label_en": "Show on the airplane: the power distribution box, the external power receptacle and the alternator",
+   "parts": [
+    "power_distribution_jbox",
+    "external_power_receptacle",
+    "alternator_belt"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: قواطع الناقل الأساسي، وقواطع الناقلين اللذين يغذيانه",
+   "label_en": "Show in the cockpit: the breakers of the essential bus, and those of the two buses that feed it",
+   "panel": "nxi",
+   "hotspots": [
+    "cb_ess_bus",
+    "cb_bus1",
+    "cb_bus2"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "ثنائي الناقل الأول نحو الناقل الأساسي صار مقطوعاً من الداخل. ماذا يلاحظ الطيار اليوم؟ ومتى يظهر العطل؟",
+   "q_en": "The diode from the first bus to the essential bus has gone open inside. What does the pilot notice today, and when does the fault show?",
+   "a_ar": "لا شيء اليوم، لأن الناقل الثاني يغذي الناقل الأساسي وحده. يظهر العطل يوم يفقد الناقل الثاني كهرباءه، وعندها لا يبقى طريق احتياطي. لذلك تُفحص الطرق الاحتياطية وحدها، ولا يكفي أن كل شيء يعمل.",
+   "a_en": "Nothing today, because the second bus feeds the essential bus on its own. The fault shows on the day the second bus loses power, and then there is no spare path left. That is why spare paths are checked one by one: it is not enough that everything works."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الثنائي يحمي من التيار الزائد.» هو يحدد الاتجاه لا المقدار. حماية السلك عمل القاطع، والثنائي نفسه يحترق إن زاد تياره.\n\n«الثنائي لا مقاومة له في الاتجاه المسموح.» يبقى هبوط صغير وحرارة.\n\n«استبدلته وعكست اتجاهه، سيعمل بضعف أقل.» ثنائي معكوس عند الناقل الأساسي لا يغذيه أبداً، ومعكوس عبر ملف مرحّل يصنع قصراً حين تشغّل المفتاح.",
+   "text_en": "\"A diode protects against too much current.\" It sets the direction, not the amount. Protecting the wire is the breaker's work, and the diode itself burns out if its current is too large.\n\n\"A diode has no resistance in the forward direction.\" A small drop and some heat remain.\n\n\"I replaced it the wrong way round; it will just work a little worse.\" A reversed diode at the essential bus never feeds it, and a reversed diode across a contactor coil makes a short circuit when you turn the switch on."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الثنائي باب بلا مفصلات: مصعد أعلى جهداً يفتحه، ومهبط أعلى جهداً يغلقه، لأن الحاجز بين P وN يضيق أو يتسع. به يعيش الناقل الأساسي من أي ناقل سليم، ولا تدخل طاقة خارجية معكوسة، ويهدأ ملف المرحّل. وبقي سؤال: ما التيار الذي ينعكس مرات كثيرة في الثانية حتى نحتاج أن نقوّمه؟ الجواب في E137.",
+   "text_en": "A diode is a door without hinges: a higher voltage at the anode opens it, and a higher voltage at the cathode shuts it, because the barrier between P and N narrows or widens. With it the essential bus lives from any good bus, reversed external power stays out, and a contactor coil calms down. One question is left: what kind of current reverses so many times a second that we need to rectify it? The answer is in E137."
+  }
+ ],
+ "key_terms": [
+  "diode",
+  "forward_bias",
+  "reverse_bias",
+  "zener_diode",
+  "essential_bus",
+  "rectifier",
+  "led_light",
+  "contactor",
+  "self_induction",
+  "conventional_current"
+ ],
+ "facts_used": [],
+ "parts": [
+  "power_distribution_jbox",
+  "external_power_receptacle",
+  "alternator_belt"
+ ],
+ "cockpit": [
+  "cb_ess_bus",
+  "cb_bus1",
+  "cb_bus2"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى يمر التيار في ثنائي؟",
+   "q_en": "When does current flow through a diode?",
+   "choices_ar": [
+    "حين يكون جهد المهبط أعلى",
+    "في الاتجاهين إن كان الجهد عالياً بما يكفي للعمل العادي",
+    "حين يكون جهد المصعد أعلى من جهد المهبط",
+    "حين يسخن فقط"
+   ],
+   "choices_en": [
+    "When the cathode is at the higher voltage",
+    "In both directions in normal work",
+    "When the anode is at a higher voltage than the cathode",
+    "Only when it is hot"
+   ],
+   "answer": 2,
+   "explain_ar": "هذا هو الانحياز الأمامي: الحاجز يضيق ويمر التيار مع سهم الرمز.",
+   "explain_en": "This is forward bias: the barrier narrows and current flows along the arrow of the symbol."
+  },
+  {
+   "q_ar": "مات الناقل الأول في طائرة G1000. لماذا لا يسحب الناقل الميت كهرباء الناقل الأساسي؟",
+   "q_en": "The first bus of a G1000 airplane has died. Why does the dead bus not draw power from the essential bus?",
+   "choices_ar": [
+    "لأن ثنائيه صار في انحياز عكسي",
+    "لأن قاطعاً ينفتح وحده",
+    "لأن الطيار فصله",
+    "لأن الأسلاك بينهما طويلة"
+   ],
+   "choices_en": [
+    "Because its diode has gone into reverse bias",
+    "Because a breaker opens by itself",
+    "Because the pilot disconnected it",
+    "Because the wires between them are long"
+   ],
+   "answer": 0,
+   "explain_ar": "جهد الناقل الأساسي أعلى من جهد الناقل الميت، فالباب مغلق في ذلك الاتجاه.",
+   "explain_en": "The essential bus is at a higher voltage than the dead bus, so the door is shut in that direction."
+  },
+  {
+   "q_ar": "في رمز الثنائي، إلى أين يشير رأس المثلث؟",
+   "q_en": "In the symbol of a diode, where does the tip of the triangle point?",
+   "choices_ar": [
+    "إلى الطرف الأسخن",
+    "إلى اتجاه حركة الإلكترونات",
+    "إلى الموجب دائماً",
+    "إلى اتجاه التيار الاصطلاحي المسموح"
+   ],
+   "choices_en": [
+    "To the hotter end",
+    "In the direction in which the electrons move",
+    "Always toward plus",
+    "In the direction in which conventional current may flow"
+   ],
+   "answer": 3,
+   "explain_ar": "السهم يتبع التيار الاصطلاحي من المصعد إلى المهبط. الإلكترونات تتحرك عكسه.",
+   "explain_en": "The arrow follows conventional current from anode to cathode. The electrons move the other way."
+  },
+  {
+   "q_ar": "الأوميتر يعطي قراءة منخفضة في الاتجاهين على ثنائي مفصول. ما حاله؟",
+   "q_en": "An ohmmeter gives a low reading in both directions on a disconnected diode. What is its condition?",
+   "choices_ar": [
+    "سليم",
+    "مقصور ولا يمنع الرجوع",
+    "مقطوع",
+    "مركب بالعكس"
+   ],
+   "choices_en": [
+    "Good",
+    "Shorted, and it no longer blocks backflow",
+    "Open",
+    "Fitted the wrong way round"
+   ],
+   "answer": 1,
+   "explain_ar": "السليم يمرر في اتجاه واحد فقط.",
+   "explain_en": "A good one passes in one direction only."
+  },
+  {
+   "q_ar": "ما عمل الثنائي الموصول عبر ملف مرحّل؟",
+   "q_en": "What does a diode connected across a contactor coil do?",
+   "choices_ar": [
+    "يزيد قوة المغناطيس",
+    "يشغّل المرحّل من دون مفتاح",
+    "يعطي تيار الملف طريقاً حين يُفتح المفتاح فلا يظهر جهد عالٍ",
+    "يحمي الملف من البرد"
+   ],
+   "choices_en": [
+    "It makes the magnet stronger",
+    "It closes the contactor without a switch",
+    "It gives the coil's current a path when the switch opens, so no high voltage appears",
+    "It protects the coil from cold"
+   ],
+   "answer": 2,
+   "explain_ar": "المجال المنهار يحاول إبقاء التيار ماراً، والثنائي يتركه يدور ويهدأ.",
+   "explain_en": "The collapsing field tries to keep the current flowing, and the diode lets it circle and die down."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-95 to 12-99 (semiconductors, PN junction, forward and reverse bias)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-103 (rectifier, Zener and light-emitting diodes)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-38 to 9-39 (alternator diodes, Zener diode in the control unit), p. 9-48 to 9-49 (reverse current, reverse polarity diode) and p. 9-59 (diode between buses)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43 to 7-46 (electrical schematic: diodes to the essential bus)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-30B (electrical schematic: diodes at the relays and external power)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,310 @@
+{
+ "id": "E123",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 123,
+ "title_ar": "ثقب نظيف: الريشة والسرعة والضغط",
+ "title_en": "Drilling a clean hole: bits, speed and pressure",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمي أجزاء الريشة الحلزونية ويشرح ما يقطع منها وما لا يقطع.",
+  "أن يغير عدد الدورات بحسب القطر والمعدن.",
+  "أن يثقب بعلامة سنبك وزاوية قائمة وضغط يخف عند الخروج.",
+  "أن يعرف من الرايش وشكل الثقب ما الخطأ."
+ ],
+ "objectives_en": [
+  "Name the parts of a twist drill and explain which of them cut and which do not.",
+  "Change the number of turns with the diameter and the metal.",
+  "Drill with a punch mark, a right angle and a pressure that eases at the exit.",
+  "Tell from the chips and the shape of the hole what went wrong."
+ ],
+ "summary_ar": "كيف تقطع الريشة الحلزونية، ولماذا تنزلق بلا علامة، وكيف تختار السرعة والضغط، ولماذا يترك المثقاب المائل ثقباً لا تملؤه البرشامة في جناح 172S.",
+ "summary_en": "How a twist drill cuts, why it walks without a mark, how to choose speed and pressure, and why a tilted drill leaves a hole that the rivet does not fill in the wing of a 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثقب صغير، ومشكلة كبيرة",
+   "heading_en": "A small hole, a big problem",
+   "text": "في جناح 172S آلاف البرشام، ولكل برشامة ثقب. فإن كان الثقب بيضوياً أو أوسع من اللازم لم يملأه جسم البرشامة، وضعفت الوصلة في هذا الموضع. وإن بقي على حافته نتوء (Burr) لم تنطبق الصفيحتان.\n\nالثقب النظيف ليس حظاً. تصنعه أربعة أشياء: ريشة سليمة، وسرعة تناسب المعدن، وضغط خفيف ثابت، وزاوية قائمة.",
+   "text_en": "There are thousands of rivets in the wing of a 172S, and every rivet has a hole. If the hole is oval or too wide, the body of the rivet does not fill it and the joint is weaker at that spot. And if a burr stays on its edge, the two sheets do not lie flat on each other.\n\nA clean hole is not luck. Four things make it: a sound bit, a speed that suits the metal, a light and steady pressure, and a right angle."
+  },
+  {
+   "type": "text",
+   "heading": "الريشة: من أين تقطع",
+   "heading_en": "The bit: where it cuts",
+   "text": "الريشة الحلزونية (Twist drill) قضيب فولاذ مقسّى، ساقه في ظرف المثقاب. رأسها مخروطي، وعليه حافتان قاطعتان تسميان الشفتين. وفي جسمها أخدودان حلزونيان (Flutes) يصعد فيهما الرايش (Chips).\n\nزاوية الرأس الشائعة {{fact:drill.point_angle}}، نصفها على كل جهة من المحور. وخلف كل شفة ينخفض المعدن بزاوية خلوص {{fact:drill.lip_clearance}}، ولولا هذا الانخفاض لاحتكت الريشة ولم تقطع.\n\nوفي قمة الرأس حافة قصيرة لا تقطع بل تعصر المعدن. لهذا يفيد الثقب الدليلي (Pilot hole): ثقب صغير يسبق الريشة الكبيرة فيزيل المعدن من تحت هذه الحافة. ويُنصح به من قطر {{fact:drill.pilot_from}} فما فوق.",
+   "text_en": "A twist drill is a hardened steel rod whose shank sits in the chuck of the drill motor. Its point is a cone with two cutting edges called lips. Its body has two spiral grooves, the flutes, in which the chips climb.\n\nThe common point angle is {{fact:drill.point_angle}}, half of it on each side of the axis. Behind each lip the metal falls away at a clearance angle of {{fact:drill.lip_clearance}}; without it the bit would rub and not cut.\n\nAt the very tip there is a short edge that does not cut but squeezes the metal. That is why a pilot hole helps: a small hole that goes before the large bit and takes the metal away from under this edge. It is recommended from a diameter of {{fact:drill.pilot_from}} upward."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "انظر إلى الرايش",
+   "title_en": "Look at the chips",
+   "text": "شفتان متساويتان في الطول والزاوية تخرجان رايشاً متشابهاً من الجهتين. رايش من جهة واحدة يعني أن شفة واحدة تعمل، فيتسع الثقب عن قياس الريشة. اشحذ الريشة عند أول علامة تثلم، وافحصها بمقياس الزاوية.",
+   "text_en": "Two lips equal in length and angle send out similar chips on both sides. Chips on one side only mean that one lip is working, and the hole becomes wider than the bit. Sharpen the bit at the first sign of dullness and check it with a drill gauge."
+  },
+  {
+   "type": "text",
+   "heading": "السرعة",
+   "heading_en": "Speed",
+   "text": "المهم هو سرعة حافة الريشة على المعدن، لا عدد الدورات وحده. الألومنيوم يحتمل سرعة قطع نحو ستة أضعاف ما يحتمله الفولاذ الطري. ولنفس سرعة القطع تحتاج الريشة التي قطرها نصف قطر الأخرى إلى ضعف عدد الدورات. القاعدة إذن: ريشة أكبر أو معدن أصلب، دورات أقل.\n\nوالصفيح الرقيق يُثقب عادةً جافاً. أما الثقب العميق فيحتاج إلى مزلّق قطع، وإلى سحب الريشة بين حين وآخر حتى يخرج الرايش ولا ينحشر.",
+   "text_en": "What matters is the speed of the bit's edge over the metal, not the number of turns alone. Aluminum accepts a cutting speed about six times that of mild steel. And for the same cutting speed, a bit of half the diameter needs double the number of turns. So the rule is: a larger bit or a harder metal, fewer turns.\n\nThin sheet is normally drilled dry. A deep hole needs a cutting lubricant, and the bit must be drawn out now and then so that the chips come out and do not pack."
+  },
+  {
+   "type": "steps",
+   "title": "خطوات ثقب نظيف",
+   "title_en": "Steps for a clean hole",
+   "items": [
+    "اعرف ما خلف الصفيحة: أسلاك، وكابلات تحكم، وخزان وقود. واضبط وقّافاً (Drill stop) على الريشة يحدد العمق.",
+    "ضع علامة بسنبك المركز كما في الدرس E122، بعرض حافة قمة الريشة. أصغر من ذلك تنزلق الريشة، وأكبر يتشوه المعدن.",
+    "اختبر الريشة: أدرها في الهواء وتأكد أنها لا تتذبذب. الريشة المنحنية توسع الثقب.",
+    "ثبّت الصفيحة وضع خلفها خشباً.",
+    "ابدأ ببطء وبضغط خفيف، وقف بعد بضع دورات وانظر هل بدأت في العلامة.",
+    "أكمل بزاوية قائمة على السطح، ودع الريشة تقطع بنفسها.",
+    "خفف الضغط قبل أن تخرج من الجهة الأخرى. ثم أزل النتوء ونظّف الرايش."
+   ],
+   "items_en": [
+    "Know what is behind the sheet: wires, control cables, a fuel tank. And set a drill stop on the bit to limit the depth.",
+    "Make a center punch mark as in lesson E122, about as wide as the edge at the tip of the bit. Smaller, and the bit walks; larger, and the metal deforms.",
+    "Test the bit: spin it in the air and see that it does not wobble. A bent bit makes the hole wider.",
+    "Clamp the sheet and put wood behind it.",
+    "Start slowly with light pressure, stop after a few turns and see whether the bit has started on the mark.",
+    "Go on at a right angle to the surface, and let the bit do the cutting.",
+    "Ease the pressure before the bit comes out on the other side. Then remove the burr and clean away the chips."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تخفف في النهاية؟",
+   "heading_en": "Why ease off at the end?",
+   "text": "في اللحظة الأخيرة تبقى تحت الرأس طبقة رقيقة لا تقاوم. إن بقيت تضغط بالقوة نفسها دفعت الريشة هذه الطبقة بدل أن تقطعها، فتخرج فجأة، ويكبر النتوء، وقد يصطدم الظرف بالسطح أو تصل الريشة إلى ما خلفه.\n\nوالزاوية المائلة خطأ آخر لا يصلحه شيء: ريشة مستديرة تدخل مائلة تترك على السطح فتحة بيضوية، ولا تملؤها برشامة مستديرة.",
+   "text_en": "In the last moment only a thin layer is left under the point, and it does not resist. If you keep the same force, the bit pushes this layer out instead of cutting it: it breaks through suddenly, the burr grows, and the chuck may hit the surface or the bit may reach what is behind it.\n\nA tilted angle is another mistake, and nothing repairs it: a round bit that enters at a slant leaves an oval opening in the surface, and a round rivet does not fill it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "drill_bite",
+   "caption": "مقطع في صفيحة وخشبة خلفها. الريشة تُجرّب بلا علامة ثم بعلامة، ثم قائمة ثم مائلة.",
+   "caption_en": "A section through a sheet with wood behind it. The bit is tried with no mark and then with one, then square and then tilted.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "بلا علامة سنبك لا تجد القمة مكاناً تستقر فيه، فتنزلق الريشة وتخدش السطح.",
+     "text_en": "With no punch mark the tip finds no place to sit, so the bit walks and scratches the surface."
+    },
+    {
+     "at": 0.2,
+     "text": "في العلامة تستقر، وتقطع الشفتان معاً، فيصعد رايش متساوٍ في الأخدودين.",
+     "text_en": "In the mark it sits still and both lips cut, so equal chips climb in the two flutes."
+    },
+    {
+     "at": 0.47,
+     "text": "خفف الضغط قبل الخروج. الطبقة الأخيرة رقيقة، والضغط الزائد يدفعها بدل أن يقطعها.",
+     "text_en": "Ease the pressure before the exit. The last layer is thin, and too much pressure pushes it out instead of cutting it."
+    },
+    {
+     "at": 0.66,
+     "text": "أبعد الخشبة وانظر: نتوء صغير حول فتحة الخروج، يُزال قبل البرشمة.",
+     "text_en": "Take the wood away and look: a small burr around the exit, to be removed before riveting."
+    },
+    {
+     "at": 0.8,
+     "text": "الريشة المائلة تترك فتحة بيضوية، ولا يملؤها جسم برشامة مستدير.",
+     "text_en": "A tilted bit leaves an oval opening, and the round body of a rivet does not fill it."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "ما تحت قشرة الجناح: أضلاع وعوارض وكابلات",
+   "label_en": "Under the wing skin: ribs, spars and cables",
+   "parts": [
+    "wing_skin",
+    "wing_rib",
+    "front_spar",
+    "control_cable"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قبل أن تضغط الزناد",
+   "title_en": "Before you pull the trigger",
+   "text": "نظارة على العينين، والقطعة مثبتة لا في يدك، وبلا قفازات أو أكمام واسعة قرب الريشة. وقرب الوقود استعمل المثقاب الهوائي، فالكهربائي قد يطلق شرارة. في 172S خزانا الوقود داخل الجناحين، فلا ثقب هناك قبل تفريغ وتهوية حسب الدليل.",
+   "text_en": "Glasses on your eyes, the part clamped and not in your hand, and no gloves or loose sleeves near the bit. Near fuel use the pneumatic drill, because an electric one may throw a spark. On the 172S the fuel tanks are inside the wings, so there is no drilling there before draining and venting by the manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "ثقبت بريشة جديدة، فخرج الثقب أوسع من قياسها. ما أول شيئين تفحصهما؟",
+   "q_en": "You drilled with a new bit and the hole came out wider than its size. What are the first two things you check?",
+   "a_ar": "هل الريشة منحنية، وذلك بإدارتها في الهواء، وهل شفتاها متساويتان في الطول والزاوية.",
+   "a_en": "Whether the bit is bent, by spinning it in the air, and whether its two lips are equal in length and angle."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الضغط بقوة لأن الريشة متثلمة. نسيان علامة السنبك. ثقب كبير بلا ثقب دليلي. الثقب إلى فراغ لا تعرف ما فيه. وترك الرايش بين الصفيحتين.",
+   "text_en": "Pressing hard because the bit is dull. Forgetting the punch mark. A large hole with no pilot hole. Drilling into a space without knowing what is in it. And leaving chips between two sheets."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ريشة حادة متساوية الشفتين، وعلامة سنبك، ودورات أقل كلما كبرت الريشة أو صلب المعدن، وضغط خفيف يخف أكثر عند الخروج، وزاوية قائمة طول الوقت. وللثقوب الدقيقة تأتي بعد الريشة أداة أخرى تجدها في الدرس E124.",
+   "text_en": "A sharp bit with equal lips, a punch mark, fewer turns as the bit grows or the metal hardens, a light pressure that gets lighter at the exit, and a right angle all the way. For precise holes another tool follows the drill; you will find it in lesson E124."
+  }
+ ],
+ "key_terms": [
+  "twist_drill",
+  "drill_flute",
+  "chip_swarf",
+  "pilot_hole",
+  "deburring",
+  "center_punch",
+  "drill_stop"
+ ],
+ "facts_used": [
+  "drill.point_angle",
+  "drill.lip_clearance",
+  "drill.pilot_from"
+ ],
+ "parts": [
+  "wing_skin",
+  "wing_rib",
+  "front_spar",
+  "control_cable"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا تُصنع علامة بسنبك المركز قبل الثقب؟",
+   "q_en": "Why is a mark made with a center punch before drilling?",
+   "choices_ar": [
+    "لتبريد الريشة",
+    "لتثبيت قمة الريشة فلا تنزلق عن مكانها",
+    "لتوسيع الثقب",
+    "لإزالة الطلاء"
+   ],
+   "choices_en": [
+    "To cool the bit",
+    "To hold the tip of the bit so that it does not walk away",
+    "To widen the hole",
+    "To remove the paint"
+   ],
+   "answer": 1,
+   "explain_ar": "قمة الريشة لا تقطع بل تعصر، فتنزلق على سطح أملس إن لم تجد حفرة تستقر فيها.",
+   "explain_en": "The tip of the bit squeezes instead of cutting, so it slides on a smooth surface unless it finds a dent to sit in."
+  },
+  {
+   "q_ar": "انتقلت من ريشة صغيرة إلى ريشة بضعف قطرها في المعدن نفسه. ماذا تفعل بعدد الدورات؟",
+   "q_en": "You go from a small bit to one of double the diameter in the same metal. What do you do with the number of turns?",
+   "choices_ar": [
+    "تضاعفه",
+    "تبقيه كما هو",
+    "تجعله أربعة أضعاف",
+    "تخفضه إلى النصف"
+   ],
+   "choices_en": [
+    "Double it",
+    "Keep it the same",
+    "Make it four times higher",
+    "Cut it to half"
+   ],
+   "answer": 3,
+   "explain_ar": "محيط الريشة تضاعف، فنصف الدورات يعطي سرعة الحافة نفسها.",
+   "explain_en": "The bit's circumference has doubled, so half the turns give the same edge speed."
+  },
+  {
+   "q_ar": "الريشة على وشك أن تخرج من الجهة الأخرى. ما الصواب؟",
+   "q_en": "The bit is about to come out on the other side. What is right?",
+   "choices_ar": [
+    "تخفيف الضغط",
+    "زيادة الضغط",
+    "إمالة المثقاب",
+    "إيقاف الدوران ودفعها باليد"
+   ],
+   "choices_en": [
+    "Ease the pressure",
+    "Increase the pressure",
+    "Tilt the drill",
+    "Stop the rotation and push it through by hand"
+   ],
+   "answer": 0,
+   "explain_ar": "الطبقة الأخيرة رقيقة. الضغط الزائد يدفعها بدل قطعها، فيكبر النتوء وتقفز الريشة.",
+   "explain_en": "The last layer is thin. Too much pressure pushes it out instead of cutting it, so the burr grows and the bit jumps through."
+  },
+  {
+   "q_ar": "ما نتيجة ريشة تدخل مائلة؟",
+   "q_en": "What is the result of a bit that enters tilted?",
+   "choices_ar": [
+    "ثقب أصغر",
+    "ثقب أنعم",
+    "فتحة بيضوية لا تملؤها البرشامة",
+    "لا شيء إن كان المعدن ليناً"
+   ],
+   "choices_en": [
+    "A smaller hole",
+    "A smoother hole",
+    "An oval opening that the rivet does not fill",
+    "Nothing, if the metal is soft"
+   ],
+   "answer": 2,
+   "explain_ar": "أسطوانة مائلة تقطع السطح المستوي في شكل بيضوي، ولا علاقة لذلك بليونة المعدن.",
+   "explain_en": "A tilted cylinder cuts a flat surface in an oval shape, whatever the softness of the metal."
+  },
+  {
+   "q_ar": "أي مثقاب يُفضل قرب مواد قابلة للاشتعال؟",
+   "q_en": "Which drill is preferred near flammable materials?",
+   "choices_ar": [
+    "الكهربائي",
+    "الهوائي",
+    "الكبير",
+    "أي مثقاب إن كانت الريشة مبللة"
+   ],
+   "choices_en": [
+    "The electric one",
+    "The pneumatic one",
+    "The large one",
+    "Any drill, if the bit is wet"
+   ],
+   "answer": 1,
+   "explain_ar": "شرارة المحرك الكهربائي خطر حريق. والهوائي لا يعفيك من التفريغ والتهوية.",
+   "explain_en": "The spark of an electric motor is a fire hazard. The pneumatic one does not free you from draining and venting."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-12 to 11-13 and 11-17 (twist drills, sharpening, Figures 11-19 and 11-22)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-14 to 4-20 (hole drilling, drill speed, bits, lubrication, drill stops, hole drilling techniques)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-39 to 4-40 (hole preparation, drilling, burrs)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زاوية رأس الريشة وزاوية الخلوص وقطر الثقب الدليلي.",
+   "reason": "FAA-H-8083-30B p. 11-12, 11-13 and FAA-H-8083-31B p. 4-19; pending a human check. AF p. 4-17 gives another point angle for aluminum bits, so the lesson calls it the common one."
+  },
+  {
+   "claim_ar": "لا قفازات ولا أكمام واسعة قرب الريشة.",
+   "reason": "General workshop safety; not in the pages read."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

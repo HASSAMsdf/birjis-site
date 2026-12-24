@@ -1,0 +1,300 @@
+{
+ "id": "E124",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 124,
+ "title_ar": "توسيع الثقوب وتخويشها",
+ "title_en": "Reaming and countersinking",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يحتاج ثقب البرغي إلى ضبط لا تحتاجه البرشامة.",
+  "أن يستعمل موسّع الثقوب بطبقة رقيقة واتجاه واحد.",
+  "أن يضبط عمق التخويش على خردة ويحكم عليه من رأس البرشامة.",
+  "أن يعرف متى يتوقف ويرجع إلى بيانات الصانع قبل توسيع ثقب."
+ ],
+ "objectives_en": [
+  "Explain why a bolt hole needs a precision that a rivet hole does not.",
+  "Use a reamer with a thin layer and one direction.",
+  "Set the depth of a countersink on scrap and judge it by the rivet head.",
+  "Know when to stop and go to the maker's data before enlarging a hole."
+ ],
+ "summary_ar": "موسّع الثقوب يكشط طبقة رقيقة ويدور في اتجاه واحد، والمخوش يصنع مقعداً مخروطياً بعمق مضبوط. ولماذا لا يوسَّع ثقب متآكل في وصلة دعامة جناح 172S بلا بيانات.",
+ "summary_en": "A reamer scrapes a thin layer and turns one way only, and a countersink cuts a conical seat to an exact depth. And why a worn hole in the wing strut joint of a 172S is not reamed without data.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثقب البرغي ليس ثقب البرشامة",
+   "heading_en": "A bolt hole is not a rivet hole",
+   "text": "في الدرس E123 صنعت ثقباً نظيفاً للبرشامة. والبرشامة متسامحة: جسمها ينتفخ عند البرشمة ويملأ الثقب. أما البرغي فلا ينتفخ. إن كان ثقبه أوسع منه بقليل، لم يحمل البرغي نصيبه من الحمل حتى تنزلق القطعتان ويلامس جداره.\n\nخذ برغي وصلة دعامة جناح 172S: قوة الجناح كلها تعبر من هنا. لهذا تُنهى ثقوب الوصلات الدقيقة بأداة غير الريشة. ولرؤوس البرشام التي يجب ألا تبرز في الهواء أداة ثالثة. هذا الدرس عن الاثنتين.",
+   "text_en": "In lesson E123 you made a clean hole for a rivet. A rivet is forgiving: its body swells when it is driven and fills the hole. A bolt does not swell. If its hole is a little wider than the bolt, the bolt does not carry its share of the load until the two parts slip and touch it.\n\nTake the bolt in the wing strut joint of a 172S: the load of the wing passes through here. That is why the holes of precise joints are finished with a tool other than the drill. And for rivet heads that must not stand up in the airflow there is a third tool. This lesson is about both."
+  },
+  {
+   "type": "text",
+   "heading": "موسّع الثقوب",
+   "heading_en": "The reamer",
+   "text": "موسّع الثقوب (Reamer) قضيب عليه شفرات طولية، لا يثقب بل يكشط طبقة رقيقة من جدار ثقب موجود، فيخرج أملس وبقياس مضبوط. التوسيع (Reaming) إذن عمل يتبع الثقب ولا يحل محله.\n\nاثقب أولاً بريشة أصغر من القياس النهائي بمقدار {{fact:ream.allowance}}. إن تركت أكثر من ذلك حُمّلت الشفرات فوق طاقتها، وهي مقساة إلى حد الهشاشة وتتكسر حوافها.\n\nالقطع كله في طرفه المشطوف. أما الأخاديد الطويلة فممر للرايش والمزلّق، لا تطرد الرايش كما تفعل أخاديد الريشة. والموسّع حلزوني الشفرات أقل اهتزازاً من المستقيم. وللثقب الأعمى، أي الذي لا ينفذ، موسّع بلا شطف يصل إلى القاع.",
+   "text_en": "A reamer is a rod with blades along it. It does not drill; it scrapes a thin layer from the wall of a hole that is already there, so the hole comes out smooth and exactly to size. Reaming, then, follows drilling and does not replace it.\n\nFirst drill with a bit smaller than the final size by {{fact:ream.allowance}}. If you leave more, the blades are overloaded, and they are hardened to the point of being brittle, so their edges chip.\n\nAll the cutting is done at the beveled end. The long grooves are a way out for chips and a way in for lubricant; they do not throw the chips out as the flutes of a drill do. A reamer with spiral blades chatters less than a straight one. And for a blind hole, one that does not go through, there is a reamer without a bevel that reaches the bottom."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "اتجاه واحد فقط",
+   "title_en": "One direction only",
+   "text": "أدر الموسّع في اتجاه القطع وهو يدخل، وأدره في الاتجاه نفسه وهو يخرج. إن عكسته انحشر الرايش بين ظهر الشفرة والجدار، وخدش السطح الذي تعبت في تنعيمه. وأدره ببطء وانتظام بلا توقف، فالارتجاج يترك آثاراً على الجدار.",
+   "text_en": "Turn the reamer in the cutting direction as it goes in, and in the same direction as it comes out. If you reverse it, the chips wedge between the back of the blade and the wall and scratch the surface that you worked to smooth. And turn it slowly and evenly without stopping, because chatter leaves marks on the wall."
+  },
+  {
+   "type": "text",
+   "heading": "ثقب متآكل: هل توسعه؟",
+   "heading_en": "A worn hole: may you ream it?",
+   "text": "قد تجد ثقب برغي صار بيضوياً من حركة البرغي فيه. يبدو الحل سهلاً: وسّعه وركّب برغياً أكبر. لكن الثقب الأكبر أقرب إلى حافة القطعة، والمعدن الباقي حوله أقل. لذلك لا يوسَّع ثقب في عضو هيكلي حرج قبل الرجوع إلى صانع الطائرة أو بياناته. عملك هنا أن تقيس، وتوقف الاستعمال، وتسأل.",
+   "text_en": "You may find a bolt hole that has become oval because the bolt moved in it. The solution looks easy: ream it and fit a larger bolt. But the larger hole is closer to the edge of the part, and less metal remains around it. So no hole in a critical structural member is reamed before going to the aircraft manufacturer or its data. Your job here is to measure, to stop using the part, and to ask."
+  },
+  {
+   "type": "show3d",
+   "label": "دعامة الجناح: برغي وصلتها يحمل قوة كبيرة",
+   "label_en": "The wing strut: the bolt of its joint carries a large load",
+   "parts": [
+    "wing_strut",
+    "front_spar"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "التخويش: مقعد مخروطي للرأس",
+   "heading_en": "Countersinking: a conical seat for the head",
+   "text": "البرشامة الغاطسة رأسها مخروط مقلوب، وكذلك المسمار الغاطس. والتخويش (Countersinking) قطع مخروط بالزاوية نفسها عند فم الثقب، فيستوي الرأس مع سطح القشرة. والزاوية الشائعة في الطائرات {{fact:csk.angle}}، وتوجد غيرها، فطابق زاوية الأداة مع زاوية الرأس.\n\nالسر كله في العمق. ضحل: يبرز الرأس. مضبوط: يستوي. عميق: يغوص الرأس، ويأكل المخروط جدار الثقب حتى يصير حافة كالسكين عند الوجه الآخر. هذه الحافة لا تسند البرشامة، ومنها يبدأ شق الكلال. وإن كانت الصفيحة أرق من أن تُخوَّش، فالحل التنقير (Dimpling) كما في الدرس E044.",
+   "text_en": "A flush rivet has a head like an upside-down cone, and so does a flush screw. Countersinking is cutting a cone of the same angle at the mouth of the hole, so that the head lies level with the skin. The common angle on aircraft is {{fact:csk.angle}}; there are others, so match the angle of the tool to that of the head.\n\nThe whole secret is depth. Shallow: the head stands proud. Right: it lies flush. Deep: the head sinks, and the cone eats the wall of the hole until it becomes a knife edge at the other face. That edge does not support the rivet, and a fatigue crack begins there. And if the sheet is too thin to countersink, the answer is dimpling, as in lesson E044."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ream_sink",
+   "caption": "أولاً نظرة على محور الثقب والموسّع يدور فيه، ثم مقطع في صفيحة خُوّشت فيها ثلاثة ثقوب بثلاثة أعماق.",
+   "caption_en": "First a view along the axis of the hole with the reamer turning in it, then a section through a sheet with three holes countersunk to three depths.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "نظرة على محور الثقب: جدار ما بعد الريشة خشن، والثقب أضيق قليلاً من القياس.",
+     "text_en": "A view along the axis of the hole: the wall left by the drill is rough, and the hole is slightly under size."
+    },
+    {
+     "at": 0.16,
+     "text": "الموسّع يدور في اتجاه القطع: كل شفرة تكشط طبقة رقيقة، والرايش يستقر أمامها.",
+     "text_en": "The reamer turns in the cutting direction: every blade scrapes a thin layer, and the chips settle in front of it."
+    },
+    {
+     "at": 0.4,
+     "text": "اعكسه فينحشر الرايش بين ظهر الشفرة والجدار، ويخدش ما نعّمته. أخرجه وهو يدور في اتجاه القطع.",
+     "text_en": "Reverse it and the chips wedge between the back of the blade and the wall and scratch your smooth surface. Take it out still turning in the cutting direction."
+    },
+    {
+     "at": 0.56,
+     "text": "والآن المخوش: دليله في الثقب، ووقّافه على السطح. ثلاثة أعماق في صفيحة واحدة.",
+     "text_en": "Now the countersink: its pilot in the hole and its stop on the surface. Three depths in one sheet."
+    },
+    {
+     "at": 0.8,
+     "text": "الضحل يبرز رأسه، والمضبوط يستوي، والعميق يغوص وتبقى تحته حافة كالسكين.",
+     "text_en": "The shallow one lets the head stand proud, the right one lies flush, and the deep one sinks and leaves a knife edge under it."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "كيف تضبط العمق",
+   "title_en": "How to set the depth",
+   "items": [
+    "استعمل مخوشاً بوقّاف (Microstop countersink): جلبة تستند إلى السطح وتمنع القاطع من النزول أكثر مما ضبطت.",
+    "اختر قاطعاً له دليل (Pilot) يدخل الثقب، أصغر منه بنحو {{fact:csk.pilot_gap}}، فيبقى المخروط في الوسط.",
+    "جرّب على قطعة خردة بالسماكة نفسها، وضع فيها برشامة، ومرّر ظفرك أو مسطرة فوق الرأس.",
+    "زد العمق بخطوات صغيرة. ما قُطع لا يعود.",
+    "اعمل بسرعة منخفضة وضغط ثابت، وأسند الصفيحة الرقيقة من الخلف. الارتجاج يترك مقعداً مضلعاً."
+   ],
+   "items_en": [
+    "Use a microstop countersink: a sleeve that rests on the surface and keeps the cutter from going deeper than you set.",
+    "Choose a cutter with a pilot that enters the hole, smaller than it by about {{fact:csk.pilot_gap}}, so that the cone stays centered.",
+    "Try it on scrap of the same thickness, put a rivet in it, and pass your fingernail or a straightedge over the head.",
+    "Increase the depth in small steps. What is cut does not come back.",
+    "Work at low speed with steady pressure, and back up thin sheet. Chatter leaves a seat with many sides."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "خوّشت ثقباً على قطعة التجربة، فغاص رأس البرشامة تحت السطح. هل تملأ الفرق وتكمل؟",
+   "q_en": "You countersunk a hole in the scrap piece, and the rivet head sank below the surface. Do you fill the difference and go on?",
+   "a_ar": "لا. قلل العمق على الأداة وجرّب ثقباً جديداً في الخردة. لو كان هذا في القشرة لصار المعدن حول الثقب أضعف، ووجب الرجوع إلى دليل الصانع.",
+   "a_en": "No. Reduce the depth on the tool and try a new hole in the scrap. In the skin, the metal around the hole would now be weaker, and you would have to go to the maker's manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "توسيع ثقب ضيق جداً دفعة واحدة. عكس الدوران لإخراج الموسّع. ضبط العمق على القشرة نفسها لا على خردة. زاوية قاطع لا تطابق رأس البرشامة. وتوسيع ثقب هيكلي بلا بيانات.",
+   "text_en": "Reaming a hole that is far too small in one go. Reversing to get the reamer out. Setting the depth on the skin itself and not on scrap. A cutter angle that does not match the rivet head. And enlarging a structural hole without data."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الريشة تفتح، والموسّع ينعّم ويضبط، والمخوش يصنع مقعداً للرأس. الموسّع يأخذ طبقة رقيقة ويدور في اتجاه واحد. والتخويش عمقه محسوب على خردة: لا بارز ولا غائص، ولا حافة كالسكين.",
+   "text_en": "The drill opens, the reamer smooths and sizes, and the countersink makes a seat for the head. The reamer takes a thin layer and turns one way only. The depth of a countersink is set on scrap: neither proud nor sunk, and never a knife edge."
+  }
+ ],
+ "key_terms": [
+  "reamer",
+  "reaming",
+  "countersinking",
+  "microstop_countersink",
+  "countersink_pilot",
+  "knife_edge",
+  "dimpling",
+  "edge_distance"
+ ],
+ "facts_used": [
+  "ream.allowance",
+  "csk.angle",
+  "csk.pilot_gap"
+ ],
+ "parts": [
+  "wing_strut",
+  "front_spar",
+  "wing_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يُثقب الثقب أصغر قليلاً قبل التوسيع؟",
+   "q_en": "Why is the hole drilled a little small before reaming?",
+   "choices_ar": [
+    "ليبقى للموسّع طبقة رقيقة يكشطها",
+    "لأن الموسّع لا يدخل إلا بالطرق",
+    "لأن الثقب يضيق مع الوقت",
+    "ليبرد المعدن"
+   ],
+   "choices_en": [
+    "So that a thin layer is left for the reamer to scrape",
+    "Because the reamer goes in only by hammering",
+    "Because holes shrink with time",
+    "To let the metal cool"
+   ],
+   "answer": 0,
+   "explain_ar": "بلا طبقة لا يقطع الموسّع، وبطبقة سميكة تتكسر شفراته.",
+   "explain_en": "With no layer the reamer does not cut, and with a thick one its blades chip."
+  },
+  {
+   "q_ar": "كيف تخرج الموسّع من الثقب؟",
+   "q_en": "How do you take the reamer out of the hole?",
+   "choices_ar": [
+    "بعكس الدوران",
+    "بالطرق عليه من الخلف",
+    "بالاستمرار في اتجاه القطع نفسه مع السحب",
+    "بتركه حتى يسقط"
+   ],
+   "choices_en": [
+    "By reversing it",
+    "By hammering it from behind",
+    "By going on in the same cutting direction while pulling",
+    "By letting it drop out"
+   ],
+   "answer": 2,
+   "explain_ar": "العكس يحشر الرايش بين ظهر الشفرة والجدار فيخدشه.",
+   "explain_en": "Reversing wedges chips between the back of the blade and the wall and scratches it."
+  },
+  {
+   "q_ar": "ما خطر التخويش العميق في صفيحة رقيقة؟",
+   "q_en": "What is the danger of a deep countersink in thin sheet?",
+   "choices_ar": [
+    "يزيد وزن الطائرة",
+    "يجعل الرأس يبرز",
+    "لا خطر إن كانت البرشامة قوية",
+    "يترك حافة كالسكين تبدأ منها الشقوق"
+   ],
+   "choices_en": [
+    "It adds weight to the aircraft",
+    "It makes the head stand proud",
+    "None, if the rivet is strong",
+    "It leaves a knife edge where cracks begin"
+   ],
+   "answer": 3,
+   "explain_ar": "المخروط يأكل جدار الثقب كله، فلا يبقى معدن يسند البرشامة.",
+   "explain_en": "The cone eats the whole wall of the hole, and no metal is left to support the rivet."
+  },
+  {
+   "q_ar": "ثقب برغي في وصلة دعامة الجناح صار بيضوياً. ما أول تصرف؟",
+   "q_en": "A bolt hole in the wing strut joint has become oval. What is the first thing to do?",
+   "choices_ar": [
+    "توسيعه لبرغي أكبر فوراً",
+    "إيقاف العمل والرجوع إلى بيانات الصانع",
+    "شد الصامولة أكثر",
+    "ملء الفراغ بحلقة"
+   ],
+   "choices_en": [
+    "Ream it at once for a larger bolt",
+    "Stop and go to the maker's data",
+    "Tighten the nut more",
+    "Fill the gap with a washer"
+   ],
+   "answer": 1,
+   "explain_ar": "الثقب الأكبر يقلل المسافة من الحافة والمعدن الباقي. القرار في عضو حرج للصانع.",
+   "explain_en": "A larger hole reduces the edge distance and the metal left. In a critical member the decision is the maker's."
+  },
+  {
+   "q_ar": "ما وظيفة الدليل في رأس المخوش؟",
+   "q_en": "What does the pilot on a countersink do?",
+   "choices_ar": [
+    "يبقي المخروط في وسط الثقب",
+    "يزيد السرعة",
+    "يقطع نتوء الجهة الأخرى",
+    "يقيس قطر البرشامة"
+   ],
+   "choices_en": [
+    "It keeps the cone centered in the hole",
+    "It raises the speed",
+    "It cuts the burr on the other side",
+    "It measures the rivet's diameter"
+   ],
+   "answer": 0,
+   "explain_ar": "بلا دليل يميل القاطع، فيخرج المقعد غير متمركز.",
+   "explain_en": "Without a pilot the cutter leans, and the seat comes out off center."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-13 to 11-14 and 11-17 (reamers and countersinks, Figure 11-23)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-17 (reamers) and 4-40 to 4-41 (countersinking, Figure 4-91)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-47 to 7-48 (bolt holes, oversized holes in critical members)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, paragraph 7-39, p. 7-6 (bolt fit)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقدار ما يُترك للتوسيع وزاوية المخوش وفرق الدليل عن الثقب.",
+   "reason": "FAA-H-8083-30B p. 11-13, 11-14 and FAA-H-8083-31B p. 4-41; pending a human check."
+  },
+  {
+   "claim_ar": "فحص الرأس بالظفر أو بمسطرة.",
+   "reason": "General workshop practice; the handbook only asks for a flush surface and a trial on scrap."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,297 @@
+{
+ "id": "P138",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 138,
+ "title_ar": "تسخين الأرض والحمل الهوائي",
+ "title_en": "Heating of the Earth and convection",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح كيف تنتقل حرارة الشمس إلى الهواء عبر سطح الأرض.",
+  "أن يذكر أي السطوح يسخن بسرعة وأيها ببطء، ولماذا.",
+  "أن يصف دورة الهواء بين أرض ساخنة وسطح أبرد.",
+  "أن يتوقع أثر الأرض تحت مسار الاقتراب ويصححه بالقدرة."
+ ],
+ "objectives_en": [
+  "Explain how the heat of the sun reaches the air through the surface of the ground.",
+  "State which surfaces heat up quickly and which slowly, and why.",
+  "Describe the circulation of air between hot ground and a cooler surface.",
+  "Expect the effect of the ground under the approach path and correct it with power."
+ ],
+ "summary_ar": "لماذا تغوص الطائرة فوق الماء وترتفع فوق حقل جاف في الاقتراب نفسه؟ كيف تسخن الشمس الأرض بلا تساوٍ، وكيف يتحرك الهواء بسبب ذلك، وكيف تقرأ الأرض قبل أن تهبط.",
+ "summary_en": "Why does the airplane sink over water and rise over a dry field on the same approach? How the sun heats the ground unevenly, how the air moves because of it, and how to read the ground before you land.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "اقتراب الصباح كان سهلاً. وعند الثانية بعد الظهر، على المدرج نفسه وبالإعدادات نفسها، تغوص الطائرة فوق بركة الماء، ثم يرفعها شيء فوق الحقل الجاف، فتتجاوز نقطة التصويب. الريح خفيفة، ولم تغيّر أنت شيئاً. الذي تغيّر هو الأرض: صار بعضها أسخن بكثير من بعض.\n\nهذا الدرس يشرح كيف تحرك الشمس الهواء من الأسفل، وكيف تتوقع ذلك بنظرة إلى الأرض. الرياح المحلية ذكرها الدرس P046، والاستقرار الدرس P047.",
+   "text_en": "The morning approach was easy. At two in the afternoon, on the same runway and with the same settings, the airplane sinks over the pond, then something lifts it over the dry field, and it goes past the aiming point. The wind is light, and you changed nothing. What changed is the ground: some of it has become much hotter than the rest.\n\nThis lesson explains how the sun moves the air from below, and how you can expect it with one look at the ground. Lesson P046 mentions local winds, and lesson P047 explains stability."
+  },
+  {
+   "type": "text",
+   "heading": "الشمس تسخن الأرض، والأرض تسخن الهواء",
+   "heading_en": "The sun heats the ground, and the ground heats the air",
+   "text": "معظم حرارة الهواء القريب منا لا يأتي من الشمس مباشرة. الشمس تسخن السطح بالإشعاع الحراري (Thermal radiation)، والسطح يسخن طبقة الهواء الرقيقة التي تلمسه، ثم تنقل حركة الهواء هذه الحرارة إلى الأعلى. هذا النقل بالحركة هو الحمل الحراري (Convection)، ويسمى أيضاً الحمل الهوائي.",
+   "text_en": "Most of the heat of the air near us does not come directly from the sun. The sun heats the surface by thermal radiation, the surface heats the thin layer of air that touches it, and then the motion of the air carries this heat upward. This transport by motion is convection."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تسخن الأرض بالتساوي؟",
+   "heading_en": "Why does the ground not heat evenly?",
+   "text": "الرمل والصخر والأرض المحروثة والإسفلت تمتص حرارة الشمس بسرعة وتعطيها بسرعة. والماء والشجر أبطأ. يحتاج الماء إلى حرارة أكثر من خمسة أضعاف ما يحتاجه الرمل ليسخن بالمقدار نفسه، والشمس تدخل فيه إلى عمق، وحركته توزع الحرارة. لذلك تحرق رمال الشاطئ قدميك والماء بجانبها بارد.\n\nفي بلد مثل العراق ترى هذا كله في رحلة قصيرة: نهر، وبساتين، ثم أرض جرداء، ثم طريق معبد.",
+   "text_en": "Sand, rock, plowed ground and asphalt take in the heat of the sun quickly and give it off quickly. Water and trees are slower. Water needs more than five times as much heat as sand to warm up by the same amount, the sun reaches deep into it, and its motion spreads the heat. That is why the sand of a beach burns your feet while the water beside it is cool.\n\nIn a country like Iraq you see all of this on one short flight: a river, orchards, then bare land, then a paved road."
+  },
+  {
+   "type": "text",
+   "heading": "هواء يصعد وهواء ينزل",
+   "heading_en": "Air that rises and air that sinks",
+   "text": "الهواء فوق البقعة الساخنة يتمدد فيخف، فيصعد فقاعات أو أعمدة: هذا هو التيار الحراري الصاعد (Thermal). ولا يبقى مكانه فارغاً: هواء أبرد ينزل حوله، فوق الماء أو الشجر، ويجري قرب الأرض ليحل محله. الصعود ضيق وأسرع، والنزول واسع وأبطأ.\n\nوالهواء الصاعد يبرد. فإذا برد حتى التشبع ظهرت فوقه غيمة ركامية (Cumulus cloud)، وهي علامة في السماء تقول: تحتي هواء يصعد. وفي الهواء الجاف لا توجد غيمة، والتيار موجود مع ذلك، ولا تعرف به إلا حين تهتز الطائرة.",
+   "text_en": "The air over the hot spot expands and becomes lighter, and it rises in bubbles or columns: this is a thermal. Its place does not stay empty: cooler air sinks around it, over the water or the trees, and flows along the ground to replace it. The rising part is narrow and faster, and the sinking part is wide and slower.\n\nRising air cools. If it cools until it is saturated, a cumulus cloud appears on top of it, a sign in the sky that says: below me the air is rising. In dry air there is no cloud, but the current is there all the same, and you learn of it only when the airplane shakes."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "uneven_ground",
+   "caption": "الاقتراب نفسه صباحاً وبعد الظهر. الانحراف مرسوم أكبر من حقيقته.",
+   "caption_en": "The same approach in the morning and in the afternoon. The deviation is drawn larger than it is.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الصباح: السطحان بحرارة متقاربة والهواء ساكن. تنزل الطائرة على خطها إلى نقطة التصويب.",
+     "text_en": "Morning: the two surfaces have nearly the same temperature and the air is still. The airplane comes down its line to the aiming point."
+    },
+    {
+     "at": 0.21,
+     "show": 0.37,
+     "text": "تعلو الشمس. الأرض الجرداء تسخن بسرعة، والماء لا يكاد يتغير.",
+     "text_en": "The sun climbs. The bare field heats up quickly, and the water hardly changes."
+    },
+    {
+     "at": 0.39,
+     "show": 0.53,
+     "text": "فوق الحقل الساخن يصعد الهواء وتظهر غيمة ركامية، وفوق الماء ينزل هواء أبرد ليحل محله.",
+     "text_en": "Over the hot field the air rises and a cumulus cloud appears, and over the water cooler air sinks to replace it."
+    },
+    {
+     "at": 0.555,
+     "show": 0.76,
+     "text": "الاقتراب نفسه بلا أي تغيير: تغوص الطائرة تحت الخط فوق الماء، ثم يرفعها الحقل فتتجاوز نقطة التصويب.",
+     "text_en": "The same approach with nothing changed: the airplane sinks below the line over the water, then the field lifts it and it passes the aiming point."
+    },
+    {
+     "at": 0.79,
+     "show": 1,
+     "text": "من يتوقع ذلك يزيد القدرة قليلاً فوق الماء ويخففها فوق الحقل، فيبقى قريباً من خطه.",
+     "text_en": "Whoever expects it adds a little power over the water and reduces it over the field, and stays close to the line."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تفعل في 172S؟",
+   "heading_en": "What do you do on the 172S?",
+   "text": "طائرتك خفيفة، فتشعر بكل تيار. في الطريق اصعد فوق الغيوم الركامية الصغيرة إن سمحت قواعد الطيران البصري: الهواء فوقها أهدأ غالباً. واختر الصباح الباكر أو قبيل الغروب لرحلات التدريب الأولى، فالحمل أقوى في عصر يوم صيفي ريحه خفيفة.\n\nوإن اهتزت الطائرة فأبقِ المقدمة على الأفق والجناحين مستويين، ودع الارتفاع يتغير قليلاً. لا تطارد مؤشر السرعة العمودية. وإن اشتد الاضطراب فأبطئ إلى سرعة المناورة المناسبة لوزنك أو أقل، كما يقول دليل الطائرة.",
+   "text_en": "Your airplane is light, so you feel every current. En route, climb above the small cumulus clouds if visual flight rules allow: the air above them is usually smoother. Choose the early morning or the time before sunset for the first training flights, because convection is stronger on a summer afternoon with light wind.\n\nIf the airplane shakes, keep the nose on the horizon and the wings level, and let the altitude change a little. Do not chase the vertical speed indicator. If the turbulence gets strong, slow down to the maneuvering speed for your weight or less, as the airplane's handbook says."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الموقف والسرعة والخانق",
+   "label_en": "Show in the cockpit: attitude, airspeed and throttle",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "airspeed_tape",
+    "throttle"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "نظرة إلى الأرض قبل الاقتراب",
+   "title_en": "A look at the ground before the approach",
+   "items": [
+    "ما الذي تحت مسارك النهائي؟ ماء، أم شجر، أم أرض جرداء، أم موقف سيارات؟",
+    "فوق الماء والشجر توقع أن تغوص: يدك جاهزة لقدرة أكثر.",
+    "فوق الأرض الجرداء والإسفلت توقع أن ترتفع: قدرة أقل، ولا تدفع المقدمة بقوة.",
+    "إن لم تعد إلى خطك وسرعتك فأعد المحاولة. راجع الدرس P085."
+   ],
+   "items_en": [
+    "What lies under your final approach path? Water, trees, bare ground or a parking lot?",
+    "Over water and trees expect to sink: your hand is ready for more power.",
+    "Over bare ground and asphalt expect to be lifted: less power, and no strong push on the nose.",
+    "If you do not come back to your line and speed, go around. See lesson P085."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "في الليل ينقلب الأمر",
+   "title_en": "At night it turns around",
+   "text": "بعد الغروب تبرد اليابسة أسرع من الماء. فيصير الهواء فوق الماء هو الأدفأ، وتنعكس الدورة: نسيم من البر إلى الماء بدل نسيم البحر. وفوق اليابسة يبرد الهواء القريب من الأرض، فيهدأ الحمل، وقد ينشأ انقلاب حراري كما في الدرس P134.",
+   "text_en": "After sunset the land cools faster than the water. The air over the water is then the warmer one, and the circulation turns around: a breeze from the land to the water instead of a sea breeze. Over the land the air near the ground cools, so convection dies down, and a temperature inversion may form as in lesson P134."
+  },
+  {
+   "type": "check",
+   "q_ar": "يوم صيفي بلا غيمة واحدة والريح خفيفة. هل يعني هذا هواءً هادئاً على ارتفاع منخفض بعد الظهر؟",
+   "q_en": "A summer day without a single cloud and with light wind. Does this mean smooth air at low altitude in the afternoon?",
+   "a_ar": "لا. إذا كان الهواء جافاً صعدت التيارات بلا غيمة تدل عليها. توقع اهتزازاً فوق الأرض الساخنة.",
+   "a_en": "No. If the air is dry, the currents rise without a cloud to mark them. Expect bumps over the hot ground."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن الشمس تسخن الهواء مباشرة من الأعلى. وأن تصحح الغوص برفع المقدمة وحدها فتخسر السرعة. وأن تنسى القدرة الزائدة بعد أن تعبر الماء. وأن تطير تحت غيمة ركامية وتتوقع هواءً هادئاً. وأن تخلط بين هذه التيارات المعتادة والعاصفة الرعدية: تلك تبتعد عنها ولا تصححها.",
+   "text_en": "Thinking that the sun heats the air directly from above. Correcting the sink with the nose alone and losing speed. Forgetting the extra power after you have crossed the water. Flying under a cumulus cloud and expecting smooth air. Confusing these ordinary currents with a thunderstorm: that you stay away from, you do not correct for it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الشمس تسخن الأرض، والأرض تسخن الهواء، لكن ليس بالتساوي. فوق الجاف والمعبد يصعد الهواء، وفوق الماء والشجر ينزل. اقرأ الأرض تحت مسارك قبل أن تقرأها الطائرة لك، وصحح بالقدرة مبكراً وبقليل. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "The sun heats the ground and the ground heats the air, but not evenly. Over dry and paved ground the air rises, and over water and trees it sinks. Read the ground under your path before the airplane reads it to you, and correct with power early and by a little. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "convection",
+  "thermal",
+  "thermal_radiation",
+  "cumulus_cloud",
+  "sea_breeze",
+  "land_breeze",
+  "air_density",
+  "temperature_inversion",
+  "turbulence"
+ ],
+ "facts_used": [],
+ "parts": [],
+ "cockpit": [
+  "attitude",
+  "airspeed_tape",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "من أين يأخذ الهواء القريب من الأرض معظم حرارته نهاراً؟",
+   "q_en": "Where does the air near the ground get most of its heat by day?",
+   "choices_ar": [
+    "من السطح الذي سخنته الشمس",
+    "من الشمس مباشرة",
+    "من الغيوم",
+    "من الريح"
+   ],
+   "choices_en": [
+    "From the surface that the sun has heated",
+    "Directly from the sun",
+    "From the clouds",
+    "From the wind"
+   ],
+   "answer": 0,
+   "explain_ar": "الشمس تسخن السطح، والسطح يسخن الهواء الذي يلمسه، والحمل ينقله إلى الأعلى.",
+   "explain_en": "The sun heats the surface, the surface heats the air that touches it, and convection carries it upward."
+  },
+  {
+   "q_ar": "اقتراب بعد ظهر يوم حار، والمسار يمر فوق بحيرة قبل المدرج مباشرة. ماذا تتوقع؟",
+   "q_en": "An approach on a hot afternoon, with the path crossing a lake just before the runway. What do you expect?",
+   "choices_ar": [
+    "ترتفع الطائرة فوق البحيرة",
+    "لا فرق بين الماء واليابسة",
+    "تزيد السرعة وحدها",
+    "تميل إلى الغوص تحت المسار"
+   ],
+   "choices_en": [
+    "The airplane is lifted over the lake",
+    "No difference between water and land",
+    "The speed grows by itself",
+    "It tends to sink below the path"
+   ],
+   "answer": 3,
+   "explain_ar": "فوق الماء الأبرد ينزل الهواء، وقد تهبط قبل المدرج إن لم تنتبه.",
+   "explain_en": "The air sinks over the cooler water, and you may land short if you are not careful."
+  },
+  {
+   "q_ar": "لماذا يسخن الرمل أسرع من الماء تحت الشمس نفسها؟",
+   "q_en": "Why does sand heat up faster than water under the same sun?",
+   "choices_ar": [
+    "لأن الرمل أقرب إلى الشمس",
+    "لأن الماء يحتاج حرارة أكثر بكثير ليسخن بالمقدار نفسه",
+    "لأن الماء لا يمتص شيئاً من الشمس",
+    "لأن الرمل يعكس الضوء كله"
+   ],
+   "choices_en": [
+    "Because sand is closer to the sun",
+    "Because water needs much more heat to warm up by the same amount",
+    "Because water takes in nothing from the sun",
+    "Because sand reflects all the light"
+   ],
+   "answer": 1,
+   "explain_ar": "والشمس تدخل في عمق الماء وحركته توزع الحرارة، أما الرمل فيسخن سطحه فقط.",
+   "explain_en": "The sun also reaches deep into the water and its motion spreads the heat, while only the surface of the sand heats up."
+  },
+  {
+   "q_ar": "سماء فيها غيوم ركامية صغيرة متفرقة بعد الظهر. أين الهواء الأهدأ غالباً؟",
+   "q_en": "A sky with small scattered cumulus clouds in the afternoon. Where is the air usually smoothest?",
+   "choices_ar": [
+    "تحت الغيوم مباشرة",
+    "داخل الغيوم",
+    "فوق قمم الغيوم",
+    "قرب الأرض فوق الحقول الجافة"
+   ],
+   "choices_en": [
+    "Right under the clouds",
+    "Inside the clouds",
+    "Above the tops of the clouds",
+    "Near the ground over the dry fields"
+   ],
+   "answer": 2,
+   "explain_ar": "قمة الغيمة تبين تقريباً أين يتوقف التيار الصاعد. فوقها يهدأ الهواء.",
+   "explain_en": "The top of the cloud shows roughly where the rising current stops. Above it the air is smooth."
+  },
+  {
+   "q_ar": "دخلت تياراً صاعداً في الطيران المستوي. ما التصرف الجيد؟",
+   "q_en": "You fly into a rising current in level flight. What is a good response?",
+   "choices_ar": [
+    "أدفع المقود بقوة لأعود إلى الارتفاع فوراً",
+    "أثبّت الوضعية وأسمح بتغير صغير في الارتفاع",
+    "أسحب القدرة إلى الخمول",
+    "أبسط القلابات كلها"
+   ],
+   "choices_en": [
+    "Push hard to get back to the altitude at once",
+    "Hold the attitude and allow a small change of altitude",
+    "Pull the power to idle",
+    "Extend all the flaps"
+   ],
+   "answer": 1,
+   "explain_ar": "التيارات ضيقة وتنتهي سريعاً. والحركات القوية تضيف حملاً على الجناح.",
+   "explain_en": "The currents are narrow and soon over. Strong movements add load to the wing."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Convective Currents, pp. 12-7 to 12-9 (Figures 12-12 to 12-14)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 5, Heat Transfer and Thermal Response, pp. 5-7 to 5-10 (Table 5-4, Figure 5-6)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 19, Convective Turbulence, pp. 19-1 to 19-2"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Sea Breeze and Land Breeze, pp. 10-8 to 10-12"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

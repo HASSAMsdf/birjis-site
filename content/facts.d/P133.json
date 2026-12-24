@@ -1,0 +1,29 @@
+[
+ {
+  "key": "phak.turn_rule_base",
+  "value": 15,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Southerly Turning Errors, p. 8-26",
+  "status": "needs_review",
+  "note": "الجزء الثابت من القاعدة التقريبية لتصحيح خطأ الدوران في البوصلة (15 درجة ونصف خط العرض)."
+ },
+ {
+  "key": "phak.turn_rule_lat",
+  "value": 30,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Southerly Turning Errors, p. 8-26",
+  "status": "needs_review",
+  "note": "خط العرض في مثال الدليل."
+ },
+ {
+  "key": "phak.turn_rule_sum",
+  "value": 30,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Southerly Turning Errors, p. 8-26",
+  "status": "needs_review",
+  "note": "ناتج المثال: 15 + 15 = 30. الصفحة المقابلة في IFH (5-13) تطبعه خطأ «15° + 15° + 30°»."
+ }
+]

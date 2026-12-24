@@ -1,0 +1,37 @@
+[
+ {
+  "id": "reamer",
+  "en": "Reamer",
+  "ar": "موسّع الثقوب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يكشط طبقة رقيقة من جدار ثقب موجود."
+ },
+ {
+  "id": "reaming",
+  "en": "Reaming",
+  "ar": "التوسيع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إنهاء الثقب بالموسّع إلى قياسه."
+ },
+ {
+  "id": "microstop_countersink",
+  "en": "Microstop countersink",
+  "ar": "المخوش ذو الوقّاف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جلبة تحدد عمق القطع."
+ },
+ {
+  "id": "countersink_pilot",
+  "en": "Pilot (of a countersink)",
+  "ar": "دليل المخوش",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طرف أسطواني يدخل الثقب ويوسّط القاطع."
+ },
+ {
+  "id": "knife_edge",
+  "en": "Knife edge",
+  "ar": "الحافة كالسكين",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يبقى من جدار ثقب خُوّش أعمق من اللازم."
+ }
+]

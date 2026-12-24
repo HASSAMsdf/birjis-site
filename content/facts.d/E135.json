@@ -1,0 +1,7 @@
+[
+ {"key": "ex.rc_tau1", "value": 63, "unit": "%", "source_id": "GEN", "loc": "Chapter 12, p. 12-50", "status": "needs_review", "note": "جهد المكثف بعد ثابت زمني واحد، نسبة من جهد المصدر"},
+ {"key": "ex.rc_tau5", "value": 99, "unit": "%", "source_id": "GEN", "loc": "Chapter 12, p. 12-50", "status": "needs_review", "note": "جهد المكثف بعد خمسة ثوابت زمنية تقريباً، نسبة من جهد المصدر"},
+ {"key": "ex.cap_a", "value": 330, "unit": "μF", "source_id": "GEN", "loc": "Chapter 12, p. 12-54 (example, capacitors in parallel)", "status": "needs_review", "note": "مثال الكتاب على التوازي: السعة الأولى"},
+ {"key": "ex.cap_b", "value": 220, "unit": "μF", "source_id": "GEN", "loc": "Chapter 12, p. 12-54 (example, capacitors in parallel)", "status": "needs_review", "note": "مثال الكتاب على التوازي: السعة الثانية"},
+ {"key": "ex.cap_sum", "value": 550, "unit": "μF", "source_id": "GEN", "loc": "Chapter 12, p. 12-54 (example, capacitors in parallel)", "status": "needs_review", "note": "مثال الكتاب على التوازي: المجموع، 330 + 220"}
+]

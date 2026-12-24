@@ -1,0 +1,30 @@
+[
+ {
+  "id": "hand_file",
+  "en": "File",
+  "ar": "المبرد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أداة قطع يدوية وجهها أسنان صغيرة."
+ },
+ {
+  "id": "drawfiling",
+  "en": "Drawfiling",
+  "ar": "البرادة بالعرض",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سحب المبرد بعرضه على طول الحافة."
+ },
+ {
+  "id": "file_card",
+  "en": "File card",
+  "ar": "فرشاة المبرد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تنظف الفراغات بين الأسنان."
+ },
+ {
+  "id": "safe_edge",
+  "en": "Safe edge",
+  "ar": "الحافة الآمنة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حافة المبرد الملساء بلا أسنان."
+ }
+]

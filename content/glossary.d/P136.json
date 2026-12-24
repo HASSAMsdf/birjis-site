@@ -1,0 +1,9 @@
+[
+ {
+  "id": "airspeed_tape",
+  "en": "Airspeed tape",
+  "ar": "شريط السرعة",
+  "status": "needs_review",
+  "note": "عرض السرعة المبينة شريطاً متحركاً خلف نافذة ثابتة (PHAK 8-12، NAV3-IM 7-17)."
+ }
+]

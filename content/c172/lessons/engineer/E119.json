@@ -1,0 +1,288 @@
+{
+ "id": "E119",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 119,
+ "title_ar": "المفاتيح واللقم: اختيار المناسب",
+ "title_en": "Wrenches and sockets: choosing the right one",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يختار مقاس المفتاح من المسافة بين وجهي الصامولة.",
+  "أن يقارن بين المفتوح والحلقي واللقمة من حيث مواضع الإمساك.",
+  "أن يقلب المفتاح المفتوح ليعمل في مجال ضيق.",
+  "أن يدير المفتاح القابل للضبط في الجهة الصحيحة.",
+  "أن يعرف لماذا تحتاج خطوط الوقود والمكابح إلى مفتاح خاص."
+ ],
+ "objectives_en": [
+  "Choose the size of a wrench from the distance across the nut's flats.",
+  "Compare the open end, the box end and the socket by where they grip.",
+  "Turn an open-end wrench over to work in a narrow space.",
+  "Turn an adjustable wrench in the right direction.",
+  "Know why fuel and brake lines need a special wrench."
+ ],
+ "summary_ar": "كيف يمسك كل مفتاح الصامولة، ومتى تختار الحلقي أو المفتوح أو اللقمة، وفي أي جهة تدير المفتاح القابل للضبط، ولماذا تأكل المقاسات الخاطئة أركان الصامولة.",
+ "summary_en": "How each wrench grips a nut, when to choose a box end, an open end or a socket, which way to turn an adjustable wrench, and why wrong sizes eat the corners of the nut.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مفتاح خاطئ يصنع عطلاً",
+   "heading_en": "A wrong wrench makes a fault",
+   "text": "تخيّل فنياً يفك خط وقود على محرك 172S بمفتاح أوسع قليلاً من الصامولة. دار المفتاح، ولم تدر الصامولة. ومع المحاولة الثانية صارت أركانها مدوّرة، فلم يعد أي مفتاح يمسكها، لا للفك ولا للشد. بدأ العمل بصامولة سليمة وانتهى بقطعة تالفة.\n\nالمفتاح يحوّل قوة يدك إلى دوران، ويمر كل ذلك من بضعة مواضع صغيرة على الصامولة. اختيار المفتاح هو اختيار هذه المواضع. أما مقدار الشد فتعلّمته في الدرس E031، وهنا نتعلم الإمساك.",
+   "text_en": "Imagine a mechanic undoing a fuel line on a 172S engine with a wrench slightly wider than the nut. The wrench turned, the nut did not. At the second try its corners were rounded, and no wrench could hold it any more, neither to loosen nor to tighten. The job began with a sound nut and ended with a ruined part.\n\nA wrench turns the force of your hand into rotation, and all of it passes through a few small places on the nut. Choosing the wrench is choosing these places. How much to tighten you learned in lesson E031; here we learn how to grip."
+  },
+  {
+   "type": "text",
+   "heading": "المقاس يُؤخذ من الوجهين",
+   "heading_en": "The size is taken across the flats",
+   "text": "للصامولة العادية ستة أوجه وستة أركان. رقم المفتاح هو المسافة بين وجهين متقابلين، لا قطر البرغي. مثال من كتاب المحركات على أحد نوعي سلك الإشعال: لولبة قطرها {{fact:ex.lead_nut_thread}}، ومفتاح صامولتها {{fact:ex.lead_nut_wrench}}. فلا تختر المفتاح من قطر البرغي، بل جرّبه على الصامولة نفسها.\n\nالمفتاح الصحيح ينزلق على الأوجه بخلوص لا يكاد يُحس. إن تأرجح قبل أن يمسك فهو أوسع من اللازم، وسيضغط على الأركان وحدها.",
+   "text_en": "An ordinary nut has six flats and six corners. The number on a wrench is the distance between two opposite flats, not the diameter of the bolt. An example from the powerplant handbook, for one of the two kinds of ignition lead: a thread of {{fact:ex.lead_nut_thread}}, and a wrench of {{fact:ex.lead_nut_wrench}} for its nut. So do not choose the wrench from the bolt's diameter; try it on the nut itself.\n\nThe right wrench slides onto the flats with a clearance you can hardly feel. If it rocks before it grips, it is too wide, and it will press on the corners alone."
+  },
+  {
+   "type": "text",
+   "heading": "مفتوح أم حلقي؟",
+   "heading_en": "Open end or box end?",
+   "text": "المفتاح المفتوح (Open-end wrench) له فكان متوازيان. يدخل على الصامولة من جانبها، لكنه يمسك وجهين من ستة، ويضغط عند طرفيهما.\n\nالمفتاح الحلقي (Box-end wrench) حلقة تحيط بالصامولة كلها، فتتوزع القوة على الأركان الستة ولا ينفرج فك. ولهذا نستعمله لفك صامولة مشدودة ولآخر الشد. وعيبه أنك ترفعه وتعيده مع كل نقلة، فبعد أن ترتخي الصامولة يصير المفتوح أسرع. والمفتاح المركّب (Combination wrench) يجمعهما: طرف حلقي وطرف مفتوح بالمقاس نفسه.",
+   "text_en": "An open-end wrench has two parallel jaws. It goes onto the nut from the side, but it grips two flats of the six, and it presses near their ends.\n\nA box-end wrench is a ring that surrounds the whole nut, so the force is shared among all six corners and no jaw can spread. That is why we use it to break loose a tight nut and for the last of the tightening. Its drawback is that you lift it off and put it back at every stroke, so once the nut is loose the open end is quicker. A combination wrench joins the two: a box end and an open end of the same size."
+  },
+  {
+   "type": "text",
+   "heading": "حين لا يجد المقبض مكاناً",
+   "heading_en": "When the handle has no room",
+   "text": "حجرة المحرك ضيقة، والمقبض يصطدم بأنبوب بعد حركة قصيرة. انظر إلى المفتاح المفتوح: فكاه مائلان عن خط المقبض. هذا الميل مقصود. حرّك المقبض حتى يصطدم، ثم أخرج المفتاح واقلبه على وجهه الآخر وأعده. عاد المقبض إلى أول المجال والصامولة في مكانها. فبدل أن تحتاج إلى سدس دورة في كل نقلة يكفيك نصفها.\n\nوفي الحلقي اثنتا عشرة زاوية داخلية بدل ست، فيركب على الصامولة في مواضع أكثر ويعمل في مجال أضيق.",
+   "text_en": "The engine compartment is tight, and the handle hits a pipe after a short stroke. Look at the open-end wrench: its jaws are set at a slant to the handle. This slant is there on purpose. Swing the handle until it hits, take the wrench off, turn it over onto its other face and put it back. The handle is at the start of its room again, and the nut has not moved. Instead of a sixth of a turn at each stroke you need only half of that.\n\nA box end has twelve points inside instead of six, so it goes onto the nut in more positions and works in an even narrower space."
+  },
+  {
+   "type": "text",
+   "heading": "اللقمة ومقابضها",
+   "heading_en": "The socket and its handles",
+   "text": "اللقمة (Socket) كأس داخلها على شكل الصامولة، ولها في ظهرها ثقب مربع يدخل فيه المقبض. تصل إلى صامولة في عمق لا يصل إليه مفتاح. ومقبض السقاطة (Ratchet handle) يدير اللقمة في جهة ويرجع حراً في الأخرى، فلا ترفعها. وبينهما قد تضع وصلة تطويل.\n\nشمعة الإشعال في محرك 172S مثال واضح: تحتاج إلى لقمة عميقة تبتلع الشمعة. يد تدير المقبض، واليد الثانية تمسك اللقمة على خط الشمعة. إن مالت اللقمة تضررت الشمعة، كما في الدرس E084.",
+   "text_en": "A socket is a cup shaped inside like the nut, with a square hole in its back that takes the handle. It reaches a nut deep down where no wrench can. A ratchet handle turns the socket one way and swings back freely the other way, so you do not lift it off. Between the two you may put an extension bar.\n\nThe spark plug of the 172S engine is a clear example: it needs a deep socket that swallows the plug. One hand turns the handle, the other holds the socket in line with the plug. If the socket tilts, the plug is damaged, as in lesson E084."
+  },
+  {
+   "type": "show3d",
+   "label": "شمعة الإشعال: لقمة عميقة على خط واحد",
+   "label_en": "Spark plug: a deep socket held in line",
+   "parts": [
+    "spark_plug",
+    "cylinder_assembly"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "المفتاح القابل للضبط: فك ثابت وفك متحرك",
+   "heading_en": "The adjustable wrench: a fixed jaw and a movable jaw",
+   "text": "المفتاح القابل للضبط (Adjustable wrench) فكه الأعلى قطعة واحدة مع المقبض، وفكه الآخر يتحرك ببرغي صغير. هو حل للطوارئ ولا يغني عن المقاسات الثابتة. اضبطه حتى يلامس الوجهين بلا فراغ. ثم اجعل الفك الثابت في الجهة التي تضغط عليها يدك، فيدور المفتاح نحو الفك المتحرك. هكذا يقع الضغط الأكبر، قرب أصل الفك، على القطعة القوية.",
+   "text_en": "In an adjustable wrench one jaw is a single piece with the handle, and the other moves by a small screw. It is a stopgap and does not replace the fixed sizes. Set it until it touches both flats with no gap. Then put the fixed jaw on the side where your hand presses, so that the wrench turns toward the movable jaw. In this way the greater pressure, near the root of the jaw, falls on the strong piece."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "صواميل الأنابيب لها مفتاحها",
+   "title_en": "Line nuts have their own wrench",
+   "text": "خطوط الوقود والمكابح تنتهي بصواميل لا تدخلها حلقة كاملة، لأن الأنبوب يخرج منها. مفتاح صواميل الأنابيب (Flare nut wrench) حلقة فيها فتحة بعرض الأنبوب: يمر الأنبوب من الفتحة، ثم تمسك الحلقة معظم الأركان. وأمسك الجسم الآخر بمفتاح الإسناد (Backup wrench) حتى لا يلتوي الأنبوب، كما في الدرس E078.",
+   "text_en": "Fuel and brake lines end in nuts that no full ring can go over, because the tube comes out of them. A flare nut wrench is a ring with a gap as wide as the tube: the tube passes through the gap, then the ring grips most of the corners. And hold the other body with a backup wrench so that the tube does not twist, as in lesson E078."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تختار",
+   "title_en": "How to choose",
+   "items": [
+    "اختر النوع: لقمة أو حلقي كلما أمكن، ثم المفتوح، والقابل للضبط آخر الحلول.",
+    "جرّب المقاس: ادفع المفتاح إلى آخره على الصامولة وتأكد أنه لا يتأرجح.",
+    "انظر أين ستذهب يدك إن أفلت المفتاح، وأبعدها عن الحواف.",
+    "حرّك المقبض بقوة ثابتة لا بضربات.",
+    "أنهِ الشد بمفتاح العزم على القيمة التي يعطيها دليل الصيانة."
+   ],
+   "items_en": [
+    "Choose the type: a socket or a box end wherever possible, then an open end, and an adjustable wrench last of all.",
+    "Try the size: push the wrench fully onto the nut and check that it does not rock.",
+    "Look where your hand will go if the wrench slips, and keep it clear of edges.",
+    "Move the handle with a steady force, not with jerks.",
+    "Finish the tightening with a torque wrench to the value the maintenance manual gives."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "المقبض إلى يمينك وتسحبه إلى أسفل. أين تجعل الفك الثابت: في الأعلى أم في الأسفل؟",
+   "q_en": "The handle is to your right and you pull it down. Where do you put the fixed jaw: above or below?",
+   "a_ar": "في الأعلى. يدك تضغط من فوق المقبض، والفك الثابت في جهة اليد، والدوران نحو الفك المتحرك في الأسفل.",
+   "a_en": "Above. Your hand presses from above the handle, the fixed jaw is on the hand's side, and the wrench turns toward the movable jaw below."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أخذ مفتاح أوسع لأن الصحيح بعيد. إدخال نصف عمق الفك فقط. وضع أنبوب على المقبض لتطويله. استعمال الزردية بدل المفتاح. ترك اللقمة تميل على الشمعة. وإعادة صامولة مدوّرة الأركان إلى الطائرة لأنها «ما زالت تُشد»، والصحيح استبدالها.",
+   "text_en": "Taking a wider wrench because the right one is far away. Putting the jaw only half way on. Slipping a pipe over the handle to lengthen it. Using pliers instead of a wrench. Letting the socket lean on the spark plug. And putting a nut with rounded corners back on the airplane because «it still tightens», when the right thing is to replace it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المفتاح يمسك الأوجه، والمقاس الخاطئ يأكل الأركان. الحلقي واللقمة يمسكان الستة، والمفتوح يمسك اثنين ويربح السرعة. اقلب المفتوح في المكان الضيق. وفي القابل للضبط يدور المفتاح نحو الفك المتحرك. ولخطوط الوقود والمكابح مفتاحها المفتوح الحلقة.",
+   "text_en": "A wrench grips the flats, and a wrong size eats the corners. A box end and a socket grip all six; an open end grips two and gains speed. In a tight place turn the open end over. An adjustable wrench turns toward its movable jaw. And fuel and brake lines have their own split-ring wrench."
+  }
+ ],
+ "key_terms": [
+  "open_end_wrench",
+  "box_end_wrench",
+  "combination_wrench",
+  "socket_wrench",
+  "ratchet_handle",
+  "adjustable_wrench",
+  "flare_nut_wrench",
+  "backup_wrench",
+  "torque_wrench",
+  "nut"
+ ],
+ "facts_used": [
+  "ex.lead_nut_thread",
+  "ex.lead_nut_wrench"
+ ],
+ "parts": [
+  "spark_plug",
+  "cylinder_assembly",
+  "fuel_injection_nozzle",
+  "brake_line"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعني الرقم المكتوب على المفتاح؟",
+   "q_en": "What does the number on a wrench mean?",
+   "choices_ar": [
+    "قطر لولبة البرغي",
+    "طول المقبض",
+    "المسافة بين وجهين متقابلين من الصامولة",
+    "أكبر عزم مسموح"
+   ],
+   "choices_en": [
+    "The diameter of the bolt's thread",
+    "The length of the handle",
+    "The distance between two opposite flats of the nut",
+    "The highest torque allowed"
+   ],
+   "answer": 2,
+   "explain_ar": "المفتاح يركب على الأوجه، فمقاسه هو المسافة بين وجهين متقابلين. قطر اللولبة أصغر من ذلك.",
+   "explain_en": "The wrench goes onto the flats, so its size is the distance between two opposite flats. The thread's diameter is smaller than that."
+  },
+  {
+   "q_ar": "صامولة مشدودة بقوة، والمكان يسمح بأي مفتاح. بماذا تبدأ الفك؟",
+   "q_en": "A nut is very tight, and there is room for any wrench. What do you start with?",
+   "choices_ar": [
+    "بالمفتاح الحلقي، ثم المفتوح بعد أن ترتخي",
+    "بالمفتوح، ثم الحلقي بعد أن ترتخي",
+    "بالزردية",
+    "بالمفتاح القابل للضبط"
+   ],
+   "choices_en": [
+    "The box end, then the open end once it is loose",
+    "The open end, then the box end once it is loose",
+    "Pliers",
+    "The adjustable wrench"
+   ],
+   "answer": 0,
+   "explain_ar": "الحلقي يوزع القوة على الأركان الستة فلا ينزلق. وبعد أن ترتخي الصامولة يصير المفتوح أسرع.",
+   "explain_en": "The box end shares the force among six corners and does not slip. Once the nut is loose the open end is quicker."
+  },
+  {
+   "q_ar": "لماذا يميل فكا المفتاح المفتوح عن خط المقبض؟",
+   "q_en": "Why are the jaws of an open-end wrench set at a slant to the handle?",
+   "choices_ar": [
+    "ليصير المفتاح أخف",
+    "ليزيد عزم الشد",
+    "ليمسك ستة أركان",
+    "ليعمل في مجال ضيق حين تقلبه على وجهه الآخر"
+   ],
+   "choices_en": [
+    "To make the wrench lighter",
+    "To raise the torque",
+    "To grip six corners",
+    "To work in a narrow space when you turn it over"
+   ],
+   "answer": 3,
+   "explain_ar": "قلب المفتاح يعيد المقبض إلى أول المجال دون أن تتحرك الصامولة، فتكفي نصف النقلة.",
+   "explain_en": "Turning the wrench over brings the handle back to the start of its room without moving the nut, so half the stroke is enough."
+  },
+  {
+   "q_ar": "تستعمل مفتاحاً قابلاً للضبط. كيف تديره؟",
+   "q_en": "You are using an adjustable wrench. How do you turn it?",
+   "choices_ar": [
+    "نحو الفك الثابت",
+    "نحو الفك المتحرك، والفك الثابت في جهة يدك",
+    "في أي جهة، فلا فرق",
+    "بضربات قصيرة من المطرقة على المقبض"
+   ],
+   "choices_en": [
+    "Toward the fixed jaw",
+    "Toward the movable jaw, with the fixed jaw on your hand's side",
+    "Either way, it makes no difference",
+    "With short hammer blows on the handle"
+   ],
+   "answer": 1,
+   "explain_ar": "الضغط الأكبر يقع على الفك الذي في جهة اليد قرب أصله، فاجعله الفك الثابت.",
+   "explain_en": "The greater pressure falls on the jaw on the hand's side, near its root, so make that the fixed jaw."
+  },
+  {
+   "q_ar": "ما المفتاح المناسب لصامولة خط الوقود على أنبوب متصل؟",
+   "q_en": "Which wrench suits the nut of a fuel line on a connected tube?",
+   "choices_ar": [
+    "لقمة عميقة",
+    "حلقي مغلق",
+    "مفتاح صواميل الأنابيب",
+    "مفتاح سداسي داخلي"
+   ],
+   "choices_en": [
+    "A deep socket",
+    "A closed box end",
+    "A flare nut wrench",
+    "A hexagonal key"
+   ],
+   "answer": 2,
+   "explain_ar": "الأنبوب يمنع دخول الحلقة المغلقة واللقمة. الفتحة في مفتاح صواميل الأنابيب تمرر الأنبوب ثم تمسك الحلقة معظم الأركان.",
+   "explain_en": "The tube keeps a closed ring and a socket out. The gap in a flare nut wrench lets the tube through, and the ring then grips most of the corners."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-4 to 11-5 (wrenches, Figures 11-6 to 11-10)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-8 (ignition lead nut sizes), p. 4-36 (deep socket, Figure 4-60)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-2 (sockets and box-end wrenches wherever possible)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-10 (do not pull a line into place with the nut)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقاسا المثال ex.lead_nut_thread وex.lead_nut_wrench من صفحة مقروءة، ولم يراجعهما إنسان بعد.",
+   "reason": "New facts proposed in content/facts.d/E119.json from FAA-H-8083-32B p. 4-8; waiting for human verification."
+  },
+  {
+   "claim_ar": "توزيع الضغط على فكي المفتاح: الأكبر قرب أصل الفك الذي في جهة اليد.",
+   "reason": "FAA-H-8083-30B p. 11-5 gives only the rule (pull on the side of the fixed jaw); the reason is our own statics of a two-point grip."
+  },
+  {
+   "claim_ar": "وضع أنبوب على المقبض خطأ، والصامولة المدوّرة الأركان تُستبدل.",
+   "reason": "General workshop practice; the handbook pages read do not state it in these words."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

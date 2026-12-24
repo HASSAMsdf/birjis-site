@@ -1,0 +1,16 @@
+[
+ {
+  "id": "thermal",
+  "en": "Thermal",
+  "ar": "التيار الحراري الصاعد",
+  "status": "needs_review",
+  "note": "هواء دافئ يصعد من بقعة ساخنة (AWH 19-2)."
+ },
+ {
+  "id": "land_breeze",
+  "en": "Land breeze",
+  "ar": "نسيم البر",
+  "status": "needs_review",
+  "note": "ريح ليلية من اليابسة نحو الماء (PHAK 12-8، AWH 10-11)."
+ }
+]

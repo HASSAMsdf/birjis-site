@@ -1,0 +1,37 @@
+[
+ {
+  "id": "needle_nose_pliers",
+  "en": "Needle-nose pliers",
+  "ar": "الزردية الإبرية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فكان طويلان رفيعان لمكان ضيق."
+ },
+ {
+  "id": "duckbill_pliers",
+  "en": "Duckbill pliers",
+  "ar": "زردية منقار البط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فكان عريضان مستويان لجدل سلك الأمان."
+ },
+ {
+  "id": "roundnose_pliers",
+  "en": "Roundnose pliers",
+  "ar": "الزردية مدوّرة الفكين",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لثني المعدن الرقيق."
+ },
+ {
+  "id": "diagonal_cutters",
+  "en": "Diagonal cutters (dikes)",
+  "ar": "القاطعة المائلة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حدان قصيران مائلان للقص."
+ },
+ {
+  "id": "safety_wire_pliers",
+  "en": "Safety-wire pliers (wire twister)",
+  "ar": "زردية سلك الأمان",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تقفل على الطرفين وتدور بسحب مقبضها."
+ }
+]

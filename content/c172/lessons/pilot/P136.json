@@ -1,0 +1,319 @@
+{
+ "id": "P136",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 136,
+ "title_ar": "شريط السرعة وسهم الاتجاه",
+ "title_en": "Speed tape and trend vector",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يقرأ شريط السرعة: نافذة ثابتة وأرقام تتحرك خلفها.",
+  "أن يشرح ماذا يبيّن طرف سهم الاتجاه، ومتى لا يظهر السهم.",
+  "أن يحسب طول السهم من معدل التغير.",
+  "أن يصل إلى سرعة مطلوبة بلا تجاوز: يبدأ التصحيح حين يلمسها طرف السهم."
+ ],
+ "objectives_en": [
+  "Read the airspeed tape: a fixed window with numbers moving behind it.",
+  "Explain what the tip of the trend vector shows, and when there is no arrow.",
+  "Work out the length of the arrow from the rate of change.",
+  "Reach a wanted speed without overshooting: start the correction when the tip touches it."
+ ],
+ "summary_ar": "الرقم يقول أين أنت الآن، وسهم صغير بجانبه يقول أين ستكون بعد ثوانٍ. كيف تقرأ شريط السرعة في 172S، وتبدأ التصحيح قبل أن يظهر الخطأ بدل أن تطارد الرقم.",
+ "summary_en": "The number says where you are now, and a small arrow beside it says where you will be in a few seconds. How to read the airspeed tape of the 172S and start correcting before the error appears, instead of chasing the number.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الاقتراب تريد سرعة معيّنة. تنتظر حتى يظهر الرقم المطلوب ثم تدفع الخانق، فتمر السرعة عنه وتهبط تحته. تزيد القدرة، فتصعد فوقه. وهكذا تطارد الرقم حتى المدرج.\n\nالمشكلة أن الرقم يقول أين أنت الآن، والطائرة تحتاج وقتاً حتى تستجيب. وعلى حافة شريط السرعة (Airspeed tape) في 172S خط صغير يقول إلى أين أنت ذاهب. من يقرؤه يصحح قبل أن يظهر الخطأ.",
+   "text_en": "On the approach you want a certain speed. You wait until the number is right and then push the throttle, and the speed runs through it and drops below. You add power, and it climbs above. And so you chase the number all the way to the runway.\n\nThe trouble is that the number says where you are now, while the airplane needs time to answer. On the edge of the airspeed tape of the 172S is a small line that says where you are going. Whoever reads it corrects before the error appears."
+  },
+  {
+   "type": "text",
+   "heading": "شريط يتحرك ونافذة ثابتة",
+   "heading_en": "A moving tape and a fixed window",
+   "text": "على العداد الدائري يتحرك المؤشر والأرقام ثابتة. وعلى الشريط العكس: النافذة ثابتة في الوسط، والأرقام تمر خلفها، والكبير منها في الأعلى. حين تزيد السرعة ينزل الشريط، فلا تحكم من حركته: اقرأ النافذة. وراجع الدرس P030 لألوان الشريط ومكانه.\n\nفقدت بذلك شيئاً. زاوية المؤشر الدائري كانت تقول لك بنظرة واحدة إن كانت السرعة عالية أو قليلة، وسرعة دورانه تقول كم تتغير. سهم الاتجاه (Trend vector) يعيد إليك هذه المعلومة الثانية.",
+   "text_en": "On the round dial the pointer moves and the numbers stand still. On the tape it is the other way around: the window stands still in the middle, and the numbers pass behind it, with the larger ones at the top. When the speed grows the tape moves down, so do not judge by its motion: read the window. See lesson P030 for the colors of the tape and where it is.\n\nSomething is lost with this. The angle of the round pointer told you at a glance whether the speed was high or low, and how fast it turned told you how quickly the speed was changing. The trend vector gives you this second piece of information back."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط السرعة، ومعه شريط الارتفاع ومؤشر الوضع الأفقي",
+   "label_en": "Show in the cockpit: the airspeed tape, with the altitude tape and the horizontal situation indicator",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "altitude_tape",
+    "hsi"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تتأخر السرعة عن يدك؟",
+   "heading_en": "Why does the speed lag behind your hand?",
+   "text": "للطائرة كتلة، ولهذه الكتلة قصور ذاتي (Inertia): هي تميل إلى أن تبقى على سرعتها. حين تدفع الخانق تتغير القوة فوراً، أما السرعة فتتغير شيئاً فشيئاً. لذلك من يصحح بعد أن يرى الخطأ في الرقم يصحح متأخراً دائماً. تحتاج إلى معلومة تسبق الرقم بقليل، وهذه هي وظيفة السهم.",
+   "text_en": "The airplane has mass, and this mass has inertia: it tends to keep its speed. When you push the throttle, the force changes at once, but the speed changes little by little. So whoever corrects after seeing the error in the number always corrects late. You need a piece of information that runs a little ahead of the number, and that is the job of the arrow."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يقول طول السهم؟",
+   "heading_en": "What does the length of the arrow say?",
+   "text": "حاسوب بيانات الهواء (Air data computer) يقيس كم تتغير السرعة كل لحظة، ويرسم خطاً من النافذة إلى السرعة التي ستصلها بعد {{fact:phak.trend_time}} إن بقي التغير كما هو. فإذا كانت السرعة تنقص عقدة واحدة كل ثانية، يصل طرف السهم إلى سرعة أقل بست عقد.\n\nالقاعدة نفسها على شريط الارتفاع. مثال دليل FAA: صعود {{fact:ifh.trend_vs}}، فاقسمه على ستين لتعرف ما تصعده في الثانية، ثم اضرب في ست: يصل السهم إلى {{fact:ifh.trend_rise}} فوقك. وعند الاتجاه يفعل سهم الانعطاف الشيء نفسه.\n\nوإذا لم تر سهماً فالقيمة ثابتة، أو أن جزءاً من النظام تعطل فلا يستطيع حسابه.",
+   "text_en": "The air data computer measures how much the speed changes from moment to moment, and draws a line from the window to the speed that you will have after {{fact:phak.trend_time}} if the change goes on as it is. So if the speed is falling by one knot every second, the tip of the arrow reaches a speed six knots lower.\n\nThe same rule holds on the altitude tape. The FAA handbook's example is a climb of {{fact:ifh.trend_vs}}: divide it by sixty to find what you climb in a second, then multiply by six, and the arrow reaches {{fact:ifh.trend_rise}} above you. At the heading, the turn arrow does the same.\n\nIf you see no arrow, the value is steady, or some part of the system has failed and it cannot be worked out."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "trend_lead",
+   "caption": "تهدئة السرعة مرتين: بالرقم، ثم بالسهم",
+   "caption_en": "Slowing down twice: by the number, then by the arrow",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "السرعة ثابتة، فلا يوجد سهم. تريد أن تهدأ إلى السرعة التي عليها العلامة السماوية.",
+     "text_en": "The speed is steady, so there is no arrow. You want to slow down to the speed with the cyan mark."
+    },
+    {
+     "at": 0.1,
+     "show": 0.19,
+     "text": "تسحب الخانق فتنقص السرعة، ويمتد السهم إلى الأسفل: طرفه هو السرعة القادمة.",
+     "text_en": "You bring the throttle back and the speed falls. The arrow stretches downward: its tip is the speed that is coming."
+    },
+    {
+     "at": 0.26,
+     "show": 0.35,
+     "text": "من يراقب الرقم وحده ينتظر حتى يصل، ثم يدفع الخانق. فات الأوان: السرعة نزلت تحت المدى.",
+     "text_en": "Whoever watches only the number waits until it arrives and then pushes the throttle. Too late: the speed has gone below the range."
+    },
+    {
+     "at": 0.57,
+     "show": 0.675,
+     "text": "مرة ثانية من البداية. هذه المرة تنظر إلى الطرف: لمس العلامة والرقم ما زال أعلى منها. الآن تدفع الخانق.",
+     "text_en": "Again from the start. This time you look at the tip: it has touched the mark while the number is still above it. Now you push the throttle."
+    },
+    {
+     "at": 0.73,
+     "show": 1,
+     "text": "تُبقي الطرف على العلامة، فيقصر السهم كلما اقتربت، ويختفي حين تصل. لم تتجاوز ولم تطارد.",
+     "text_en": "You keep the tip on the mark. The arrow gets shorter as you come closer and is gone when you arrive. No overshoot and no chase."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "كيف تستعمله في كل مرحلة",
+   "title_en": "How to use it in each phase",
+   "items": [
+    "الإقلاع: سهم إلى الأعلى يعني أن السرعة تزيد. وإن قصر قبل سرعة الرفع فالتسارع يضعف، فاسأل لماذا.",
+    "الاستواء بعد الصعود: حين يقترب الطرف من سرعة الطريق، ابدأ بتخفيف القدرة.",
+    "الاقتراب: سهم إلى الأسفل والرقم ما زال في {{fact:speed.approach_flaps30}} إنذار مبكر. صحّح بالمقدمة والقدرة معاً، راجع الدرس P085.",
+    "الطيران المستوي: سهم قصير لا يذهب يعني أن شيئاً لم يتوازن بعد. صحّح قليلاً ثم اضبط الموازنة."
+   ],
+   "items_en": [
+    "Takeoff: an arrow upward means that the speed is growing. If it gets short before the lift-off speed, the acceleration is fading, so ask why.",
+    "Leveling off after a climb: when the tip comes near the cruise speed, start to reduce the power.",
+    "Approach: an arrow downward while the number is still within {{fact:speed.approach_flaps30}} is an early warning. Correct with pitch and power together, see lesson P085.",
+    "Level flight: a short arrow that does not go away means that something is not in balance yet. Correct a little, and then trim."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "الأفق أولاً ثم السهم",
+   "title_en": "The horizon first, and then the arrow",
+   "text": "السهم نتيجة، ووضعية الطائرة هي السبب. غيّر وضعية المقدمة أو القدرة، ثبّتها، ثم انظر ماذا فعل السهم. من يحرّك المقود مع كل رعشة في السهم يصنع موجة لا تنتهي. وفي الهواء المضطرب يقفز السهم مع كل هبّة، فخذ وسط حركته.",
+   "text_en": "The arrow is a result, and the attitude of the airplane is the cause. Change the pitch attitude or the power, hold it, and then see what the arrow did. Whoever moves the control wheel with every flicker of the arrow makes a wave that never ends. In rough air the arrow jumps with every gust, so take the middle of its motion."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المأخذ الذي يقيس الضغط، والشاشات التي ترسم السهم",
+   "label_en": "Show on the airplane: the pickup that senses the pressure, and the displays that draw the arrow",
+   "parts": [
+    "pitot_static",
+    "g1000_displays_gi275"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "على الاقتراب النافذة تعرض السرعة الصحيحة تماماً، والسهم طويل إلى الأسفل. هل أنت بخير؟",
+   "q_en": "On approach the window shows exactly the right speed, and the arrow is long and points down. Are you all right?",
+   "a_ar": "لا. السرعة صحيحة في هذه اللحظة فقط، وبعد ثوانٍ ستكون أقل بكثير. أخفض المقدمة قليلاً أو أضف قدرة الآن.",
+   "a_en": "No. The speed is right only at this moment, and in a few seconds it will be much lower. Lower the nose a little or add power now."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقرأ السهم كأنه السرعة الحالية. وأن تظنه وعداً: هو يفترض أن التغير يبقى كما هو، وكل حركة منك تغيّره. وأن تثبّت عينيك عليه وتنسى الخارج. وأن تبحث عنه في اللوحة التقليدية: هناك تراقب سرعة حركة المؤشر نفسه. وأن تتجاهل علامة X حمراء على الشريط لأن الأرقام كانت طبيعية قبل قليل.",
+   "text_en": "Reading the arrow as if it were the present speed. Taking it as a promise: it assumes that the change goes on as it is, and everything you do changes it. Fixing your eyes on it and forgetting the outside. Looking for it on the round-gauge panel: there you watch how fast the pointer itself moves. Ignoring a red X on the tape because the numbers were normal a moment ago."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "النافذة تقول أين أنت، والسهم يقول أين ستكون بعد ثوانٍ إن لم يتغير شيء. ابدأ التصحيح حين يلمس طرفه السرعة المطلوبة، وأبقِ الطرف عليها حتى يختفي السهم. السرعة تأتيك ولا تطاردها. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "The window says where you are, and the arrow says where you will be in a few seconds if nothing changes. Start your correction when its tip touches the speed you want, and keep the tip there until the arrow is gone. The speed comes to you, and you do not chase it. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "airspeed_tape",
+  "trend_vector",
+  "adc",
+  "indicated_airspeed",
+  "airspeed_indicator",
+  "rate_of_turn",
+  "pfd",
+  "acceleration",
+  "inertia"
+ ],
+ "facts_used": [
+  "phak.trend_time",
+  "ifh.trend_vs",
+  "ifh.trend_rise",
+  "speed.approach_flaps30",
+  "speed.arc_white",
+  "speed.arc_green"
+ ],
+ "parts": [
+  "pitot_static",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "altitude_tape",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يبيّن طرف سهم الاتجاه على شريط السرعة؟",
+   "q_en": "What does the tip of the trend vector on the airspeed tape show?",
+   "choices_ar": [
+    "السرعة الحقيقية",
+    "السرعة التي ستصلها بعد ثوانٍ إن بقي التغير كما هو",
+    "سرعة الريح",
+    "السرعة التي لا تُتجاوز"
+   ],
+   "choices_en": [
+    "The true airspeed",
+    "The speed that you will have in a few seconds if the change goes on as it is",
+    "The speed of the wind",
+    "The never-exceed speed"
+   ],
+   "answer": 1,
+   "explain_ar": "الحاسوب يأخذ معدل التغير الحالي ويمدّه بضع ثوانٍ إلى الأمام.",
+   "explain_en": "The computer takes the present rate of change and extends it a few seconds ahead."
+  },
+  {
+   "q_ar": "تهدأ إلى سرعة الاقتراب. متى تضيف القدرة حتى لا تنزل تحتها؟",
+   "q_en": "You are slowing to the approach speed. When do you add power so as not to go below it?",
+   "choices_ar": [
+    "حين تصل النافذة إلى السرعة المطلوبة",
+    "بعد أن تنزل السرعة تحتها",
+    "حين يلمس طرف السهم السرعة المطلوبة",
+    "حين يختفي السهم"
+   ],
+   "choices_en": [
+    "When the window reaches the speed you want",
+    "After the speed has gone below it",
+    "When the tip of the arrow touches the speed you want",
+    "When the arrow disappears"
+   ],
+   "answer": 2,
+   "explain_ar": "طرف السهم يسبق الرقم، فيعطي الطائرة وقتاً حتى تستجيب.",
+   "explain_en": "The tip runs ahead of the number, so it gives the airplane time to answer."
+  },
+  {
+   "q_ar": "لا ترى سهماً على شريط السرعة، والشريط يعمل. ما التفسير المعتاد؟",
+   "q_en": "You see no arrow on the airspeed tape, and the tape is working. What is the usual explanation?",
+   "choices_ar": [
+    "السرعة ثابتة",
+    "السرعة صفر",
+    "الطائرة تنهار",
+    "الشاشة باللون الليلي"
+   ],
+   "choices_en": [
+    "The speed is steady",
+    "The speed is zero",
+    "The airplane is stalling",
+    "The display is in its night colors"
+   ],
+   "answer": 0,
+   "explain_ar": "السهم يبيّن التغير، فإذا لم يوجد تغير لم يوجد سهم.",
+   "explain_en": "The arrow shows change, so where there is no change there is no arrow."
+  },
+  {
+   "q_ar": "السرعة تزيد عقدتين كل ثانية. أين يصل طرف السهم بعد {{fact:phak.trend_time}}؟",
+   "q_en": "The speed is growing by two knots every second. Where does the tip of the arrow reach after {{fact:phak.trend_time}}?",
+   "choices_ar": [
+    "عقدتين فوق السرعة الحالية",
+    "ست عقد فوقها",
+    "ثماني عقد فوقها",
+    "اثنتي عشرة عقدة فوقها"
+   ],
+   "choices_en": [
+    "Two knots above the present speed",
+    "Six knots above it",
+    "Eight knots above it",
+    "Twelve knots above it"
+   ],
+   "answer": 3,
+   "explain_ar": "اثنتان في كل ثانية على مدى ست ثوانٍ: 2 × 6 = 12.",
+   "explain_en": "Two in each second over six seconds: 2 × 6 = 12."
+  },
+  {
+   "q_ar": "السهم يرتعش صعوداً ونزولاً في هواء مضطرب. ما التصرف الجيد؟",
+   "q_en": "The arrow flickers up and down in rough air. What is a good response?",
+   "choices_ar": [
+    "أحرّك المقود مع كل رعشة",
+    "أثبّت الوضعية والقدرة وآخذ وسط الحركة",
+    "أغلق الخانق",
+    "أطفئ الشاشة"
+   ],
+   "choices_en": [
+    "Move the control wheel with every flicker",
+    "Hold attitude and power, and take the middle of the motion",
+    "Close the throttle",
+    "Switch the display off"
+   ],
+   "answer": 1,
+   "explain_ar": "الهبّات تغيّر السرعة لحظياً. الوضعية الثابتة تعطيك سرعة متوسطة صحيحة.",
+   "explain_en": "Gusts change the speed from moment to moment. A steady attitude gives you the right speed on average."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Electronic Flight Display, Trend Vectors and Air Data Computer, pp. 8-12 to 8-15 (Figures 8-16 and 8-17)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 6, Trend Indicators, pp. 6-26 to 6-27 (Figures 6-35 to 6-38)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Flight Instruments, Airspeed Indicator, p. 7-17; Air Data Computer, p. 7-64"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سهم الاتجاه يتوقع القيمة بعد {{fact:phak.trend_time}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال دليل FAA: صعود {{fact:ifh.trend_vs}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "في المثال يصل السهم إلى {{fact:ifh.trend_rise}} فوق الارتفاع الحالي.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

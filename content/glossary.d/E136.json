@@ -1,0 +1,6 @@
+[
+ {"id": "diode", "en": "Diode", "ar": "الثنائي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "forward_bias", "en": "Forward bias", "ar": "الانحياز الأمامي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "reverse_bias", "en": "Reverse bias", "ar": "الانحياز العكسي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "zener_diode", "en": "Zener diode", "ar": "ثنائي زينر", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

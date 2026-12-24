@@ -1,0 +1,307 @@
+{
+ "id": "P125",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 125,
+ "title_ar": "أنواع القلابات",
+ "title_en": "Types of flaps",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تذكر ما يفعله القلّاب بالمقطع: تقوس أكبر، وأحياناً مساحة أكبر",
+  "أن تميّز الأنواع الأربعة من شكل الحركة وحده",
+  "أن تشرح لماذا يفيد الشق في إبقاء الهواء ملتصقاً",
+  "أن تجد نوع قلّابات 172S وتربطه بأوضاعها"
+ ],
+ "objectives_en": [
+  "Say what a flap does to the section: more camber, and sometimes more area",
+  "Tell the four types apart by the way they move",
+  "Explain why the slot helps to keep the air attached",
+  "Find the type of the 172S flaps and connect it with their settings"
+ ],
+ "summary_ar": "أربعة أشكال لفكرة واحدة: زد تقوس الجناح لتطير أبطأ. البسيط يدور على مفصلة، والمنشقّ يفتح لوحاً من تحت، وذو الشق يترك فجوة يمر منها الهواء، وفاولر ينزلق إلى الخلف أولاً. وقلّابات 172S ذات شق واحد.",
+ "summary_en": "Four shapes for one idea: give the wing more camber so that you can fly slower. The plain flap turns on a hinge, the split flap opens a plate underneath, the slotted flap leaves a gap for the air, and the Fowler flap slides back first. The 172S flaps have a single slot.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "الجناح الذي يناسب الطيران السريع لا يناسب الهبوط. السريع يحب مقطعاً رقيقاً قليل المقاومة، والهبوط يحتاج إلى رفع كبير بسرعة صغيرة. بدل أن تحمل جناحين، تغيّر الطائرة شكل جناحها: تنزل القلّابات (Flaps).\n\nلكن القلّاب ليس شكلاً واحداً. في الساحة نفسها قد ترى قلّاباً يدور كباب، وآخر ينزلق إلى الخلف. إذا فهمت الفرق فهمت لماذا تتصرف كل طائرة بطريقتها، ولماذا اختير لـ172S هذا النوع بالذات.",
+   "text_en": "A wing that suits fast flight does not suit a landing. Fast flight likes a slim section with little drag, and a landing needs a lot of lift at a low airspeed. Instead of carrying two wings, the aircraft changes the shape of the one it has: it lowers the flaps.\n\nBut there is more than one kind of flap. On the same ramp you may see one that turns like a door and another that slides back. If you understand the difference, you understand why each aircraft behaves in its own way, and why this type was chosen for the 172S."
+  },
+  {
+   "type": "text",
+   "heading": "الفكرة المشتركة",
+   "heading_en": "The idea they share",
+   "text": "كل قلّاب ينزل مؤخرة المقطع، فيكبر تقوسه (Camber، الدرس P113) ويدفع الجناح الهواء إلى أسفل أكثر. النتيجة رفع أكبر عند السرعة نفسها، أو الرفع نفسه عند سرعة أصغر. لذلك تنخفض سرعة الانهيار.\n\nوهناك ثمن: المقاومة. الجزء الأول من النزول يعطي رفعاً كثيراً ومقاومة قليلة. ويذكر دليل الطيران أن ما بعد نحو {{fact:afh.flap_drag_knee}} يضيف مقاومة كبيرة. والقلّاب لا يزيد زاوية الهجوم الحرجة، بل قد ينقصها قليلاً: إنه يعطيك رفعاً أكبر قبل أن تصل إليها.",
+   "text_en": "Every flap lowers the rear of the section, so its camber grows (lesson P113) and the wing pushes the air down more. The result is more lift at the same airspeed, or the same lift at a lower one. That is why the stall speed goes down.\n\nThere is a price: drag. The first part of the travel gives a lot of lift and little drag. The flying handbook says that beyond about {{fact:afh.flap_drag_knee}} the drag added is large. And a flap does not raise the critical angle of attack; it may even lower it a little. It gives you more lift before you get there."
+  },
+  {
+   "type": "steps",
+   "title": "الأنواع الأربعة",
+   "title_en": "The four types",
+   "items": [
+    "القلّاب البسيط (Plain flap): مؤخرة الجناح نفسها تدور على مفصلة كأنها جنيح ينزل فقط. بسيط وخفيف، لكن الهواء ينفصل عن ظهره عند الزوايا الكبيرة.",
+    "القلّاب المنشقّ (Split flap): ينفتح لوح من السطح السفلي ويبقى السطح العلوي مكانه. رفعه أكبر قليلاً من البسيط، ومقاومته أكبر بكثير، لأنه يترك خلفه هواءً مضطرباً.",
+    "القلابات ذات الشق (Slotted flap): قطعة منفصلة لها مقدمة مستديرة. حين تنزل تنفتح فجوة بينها وبين الجناح. يمر الهواء من تحت الجناح عبر الفجوة فيغذي الهواء المتعب على ظهر القلّاب ويبقيه ملتصقاً. لذلك يزيد أقصى رفع أكثر من النوعين السابقين.",
+    "قلّاب فاولر (Fowler flap): ينزلق إلى الخلف على سكك أولاً، فيزيد مساحة الجناح مع تقوسه، ثم ينزل. هو الأقوى والأكثر تعقيداً، لذلك تراه غالباً على الطائرات الكبيرة."
+   ],
+   "items_en": [
+    "Plain flap: the rear of the wing itself turns on a hinge, like an aileron that only goes down. Simple and light, but the air lets go of its back at large angles.",
+    "Split flap: a plate opens from the lower surface while the upper surface stays in place. Its lift is a little greater than that of the plain flap and its drag much greater, because it leaves disturbed air behind it.",
+    "Slotted flap: a separate piece with a rounded nose. As it goes down, a gap opens between it and the wing. Air from under the wing passes through the gap, feeds the tired air on the back of the flap and keeps it attached. So the greatest lift grows more than with the two types above.",
+    "Fowler flap: it slides back on tracks first, so that it adds wing area as well as camber, and then goes down. It is the strongest and the most complicated, so you see it mostly on large aircraft."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "four_flaps",
+   "caption": "أربع طرق لإنزال مؤخرة الجناح",
+   "caption_en": "Four ways to lower the rear of a wing",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "المقطع والقلّابات مرفوعة: الهواء يمر أملس فوقه وتحته.",
+     "text_en": "The section with the flaps up: the air passes smoothly above and below."
+    },
+    {
+     "at": 0.15,
+     "show": 0.28,
+     "text": "البسيط: المؤخرة كلها تدور على مفصلة. يكبر التقوس، ويبدأ الهواء ينفصل عن ظهرها.",
+     "text_en": "Plain: the whole rear turns on a hinge. The camber grows, and the air begins to let go of its back."
+    },
+    {
+     "at": 0.31,
+     "show": 0.44,
+     "text": "المنشقّ: السطح العلوي لا يتحرك، وينزل لوح من تحت. خلفه دوامات واسعة، أي مقاومة كبيرة.",
+     "text_en": "Split: the upper surface does not move, and a plate comes down underneath. Broad eddies behind it mean a lot of drag."
+    },
+    {
+     "at": 0.47,
+     "show": 0.6,
+     "text": "ذو الشق: تنفتح فجوة، فيمر هواء من تحت الجناح ويبقي الهواء ملتصقاً بظهر القلّاب.",
+     "text_en": "Slotted: a gap opens, air from under the wing passes through and keeps the flow attached to the back of the flap."
+    },
+    {
+     "at": 0.64,
+     "show": 0.79,
+     "text": "فاولر: ينزلق إلى الخلف أولاً فتكبر المساحة، ثم ينزل فيكبر التقوس.",
+     "text_en": "Fowler: it slides back first, so the area grows, and then it goes down, so the camber grows."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "وأنت؟ قلّابات 172S ذات شق واحد. انظر إلى الفجوة في جولة ما قبل الطيران.",
+     "text_en": "And yours? The 172S has single-slot flaps. Look for the gap on your walk-around."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أين 172S بين هؤلاء؟",
+   "heading_en": "Where does the 172S stand?",
+   "text": "قلّابات 172S من النوع ذي الشق الواحد، بحسب كتيب المعلومات. اذهب إلى الطائرة والقلّابات منزلة وانظر من الجنب: ترى الفجوة بين الجناح ومقدمة القلّاب. وستراه أيضاً يتحرك على بكرات داخل سكك، فيرجع قليلاً وهو ينزل. هذا الرجوع القليل يفتح الشق، ولا يزيد المساحة كما يفعل فاولر.\n\nالأوضاع هي {{fact:flaps.settings}}. الأول يعطي رفعاً أكثر مما يعطي مقاومة، ولهذا يُسمح به للإقلاع. والأخير يعطي مقاومة كبيرة تفيدك في اقتراب أشد ميلاً دون أن تزيد السرعة. حدود السرعة لكل وضع في الدرس P025، والمحرك والسكك والبكرات في الدرس E051.",
+   "text_en": "The flaps of the 172S are of the single-slot type, according to the information manual. Go to the aircraft with the flaps down and look from the side: you see the gap between the wing and the nose of the flap. You will also see that it moves on rollers inside tracks, so it goes back a little as it goes down. This small movement opens the slot; it does not add area the way a Fowler flap does.\n\nThe settings are {{fact:flaps.settings}}. The first gives more lift than drag, which is why it is allowed for takeoff. The last gives a lot of drag, which helps you to approach more steeply without gaining airspeed. The airspeed limit of each setting is in lesson P025, and the motor, tracks and rollers are in lesson E051."
+  },
+  {
+   "type": "show3d",
+   "label": "القلّاب ومقدمته المستديرة والشق أمامها",
+   "label_en": "The flap, its rounded nose and the slot ahead of it",
+   "parts": [
+    "wing_flaps",
+    "flap_pushrod",
+    "flap_switch_indicator"
+   ],
+   "mode": "explode"
+  },
+  {
+   "type": "cockpit",
+   "label": "رافعة القلّابات ومؤشرها على اللوحة",
+   "label_en": "The flap lever and its indicator on the panel",
+   "panel": "nxi",
+   "hotspots": [
+    "flap_lever_indicator",
+    "airspeed_tape"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "الأنف يتحرك مع القلّابات",
+   "title_en": "The nose moves with the flaps",
+   "text": "إنزال القلّابات يغيّر مكان الرفع على الجناح ويغيّر الهواء الذي يصل إلى الذيل. لذلك يرتفع الأنف في طائرة وينخفض في أخرى، حسب نوع القلّاب ومكان الجناح والذيل. في 172S يميل الأنف عادة إلى الارتفاع. أنزلها وضعاً بعد وضع، وامسك الأنف بيدك، ثم وازن (الدرس P107).",
+   "text_en": "Lowering the flaps changes where the lift acts on the wing and changes the air that reaches the tail. So the nose goes up in one aircraft and down in another, depending on the type of flap and the place of the wing and tail. In the 172S the nose usually tends to rise. Lower them one setting at a time, hold the nose with your hand, then trim (lesson P107)."
+  },
+  {
+   "type": "check",
+   "q_ar": "ترى قلّاباً منزلاً، والسطح العلوي للجناح فوقه مستمر حتى الطرف الخلفي لم يتحرك. أي نوع هذا، وما الذي تتوقعه من مقاومته؟",
+   "q_en": "You see a lowered flap, and the upper surface of the wing above it still runs unbroken to the trailing edge. Which type is it, and what do you expect of its drag?",
+   "a_ar": "قلّاب منشقّ. لوح نزل من السطح السفلي وحده، وخلفه فراغ يملؤه هواء مضطرب، فمقاومته كبيرة حتى عند زوايا صغيرة.",
+   "a_en": "A split flap. Only a plate has come down from the lower surface, and the space behind it fills with disturbed air, so its drag is large even at small angles."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: أن كل قلّاب يزيد مساحة الجناح. فاولر وحده يفعل ذلك بوضوح. والثاني: أن الشق عيب في الصنع يجب سده. هو أهم ما في القلّاب. والثالث: أن القلّابات تمنع الانهيار. هي تنزل سرعته فقط.\n\nالخلاصة: اسأل ثلاثة أسئلة عن أي قلّاب. هل السطح العلوي يتحرك؟ هل تنفتح فجوة؟ هل ينزلق إلى الخلف؟ أجوبتك تعطيك اسمه، وتخبرك بما سيفعل.",
+   "text_en": "First mistake: every flap adds wing area. Only the Fowler flap clearly does. Second: the slot is a building fault that should be sealed. It is the most important thing about the flap. Third: flaps prevent a stall. They only lower its airspeed.\n\nIn short: ask three questions about any flap. Does the upper surface move? Does a gap open? Does it slide back? Your answers give you its name and tell you what it will do."
+  }
+ ],
+ "key_terms": [
+  "flaps",
+  "slotted_flap",
+  "plain_flap",
+  "split_flap",
+  "fowler_flap",
+  "camber",
+  "drag",
+  "angle_of_attack"
+ ],
+ "facts_used": [
+  "afh.flap_drag_knee",
+  "flaps.settings"
+ ],
+ "parts": [
+  "wing_flaps",
+  "flap_pushrod",
+  "flap_switch_indicator",
+  "wing"
+ ],
+ "cockpit": [
+  "flap_lever_indicator",
+  "airspeed_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يبقي الهواء ملتصقاً بظهر القلّاب ذي الشق؟",
+   "q_en": "What keeps the air attached to the back of a slotted flap?",
+   "choices_ar": [
+    "هواء من تحت الجناح يمر عبر الفجوة",
+    "خشونة سطح القلّاب",
+    "دفع المروحة وحده",
+    "ثقل القلّاب"
+   ],
+   "choices_en": [
+    "Air from under the wing passing through the gap",
+    "The roughness of the flap surface",
+    "The slipstream alone",
+    "The weight of the flap"
+   ],
+   "answer": 0,
+   "explain_ar": "الهواء الخارج من الشق أنشط من الهواء البطيء على السطح، فيؤخر انفصاله.",
+   "explain_en": "The air leaving the slot has more energy than the slow air on the surface, so it delays the separation."
+  },
+  {
+   "q_ar": "أي نوع يزيد مساحة الجناح بوضوح؟",
+   "q_en": "Which type clearly adds wing area?",
+   "choices_ar": [
+    "البسيط",
+    "المنشقّ",
+    "فاولر",
+    "كلها بالقدر نفسه"
+   ],
+   "choices_en": [
+    "Plain",
+    "Split",
+    "Fowler",
+    "All of them equally"
+   ],
+   "answer": 2,
+   "explain_ar": "فاولر ينزلق إلى الخلف على سكك قبل أن ينزل.",
+   "explain_en": "The Fowler flap slides back on tracks before it goes down."
+  },
+  {
+   "q_ar": "ما نوع قلّابات 172S بحسب كتيب المعلومات؟",
+   "q_en": "Which type are the 172S flaps, according to the information manual?",
+   "choices_ar": [
+    "بسيطة",
+    "ذات شق واحد",
+    "منشقّة",
+    "ذات ثلاثة شقوق"
+   ],
+   "choices_en": [
+    "Plain",
+    "Single-slot",
+    "Split",
+    "Triple-slotted"
+   ],
+   "answer": 1,
+   "explain_ar": "يصفها كتيب المعلومات بأنها ذات شق واحد.",
+   "explain_en": "The information manual describes them as the single-slot type."
+  },
+  {
+   "q_ar": "لماذا مقاومة القلّاب المنشقّ أكبر من مقاومة البسيط؟",
+   "q_en": "Why does a split flap have more drag than a plain one?",
+   "choices_ar": [
+    "لأنه أثقل",
+    "لأنه يزيد مساحة الجناح",
+    "لأنه يرفع زاوية الهجوم الحرجة",
+    "لأن الهواء يضطرب في الفراغ خلف اللوح"
+   ],
+   "choices_en": [
+    "Because it is heavier",
+    "Because it adds wing area",
+    "Because it raises the critical angle of attack",
+    "Because the air is disturbed in the space behind the plate"
+   ],
+   "answer": 3,
+   "explain_ar": "بين السطح العلوي الثابت واللوح النازل فراغ تملؤه الدوامات.",
+   "explain_en": "Between the fixed upper surface and the lowered plate is a space full of eddies."
+  },
+  {
+   "q_ar": "أنزلت القلّابات والسرعة ثابتة في 172S. ما الصحيح؟",
+   "q_en": "You have lowered the flaps at a constant airspeed in a 172S. Which is right?",
+   "choices_ar": [
+    "لم تعد الطائرة تستطيع أن تنهار",
+    "صارت سرعة الانهيار أصغر، لكن الانهيار ممكن",
+    "صارت المقاومة أقل",
+    "لم يتغير الرفع عند أي زاوية هجوم"
+   ],
+   "choices_en": [
+    "The aircraft can no longer stall",
+    "The stall speed is lower, but a stall is still possible",
+    "The drag is lower",
+    "The lift has not changed at any angle of attack"
+   ],
+   "answer": 1,
+   "explain_ar": "القلّابات تعطي رفعاً أكبر قبل زاوية الهجوم الحرجة، ولا تلغي هذه الزاوية.",
+   "explain_en": "Flaps give more lift before the critical angle of attack; they do not remove that angle."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, Flaps, the four common types and Figure 6-17, p. 6-8 and 6-9"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 12, Function of Flaps and Flap Effectiveness, p. 12-1 to 12-4"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, Flaps, p. 5-45, Figure 5-73, p. 5-47"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, Flaps, p. 1-26 to 1-28"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Wing Flap System, single-slot type, p. 7-13 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زاوية القلّاب التي تبدأ بعدها المقاومة تكبر كثيراً",
+   "reason": "الحقيقة afh.flap_drag_knee مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

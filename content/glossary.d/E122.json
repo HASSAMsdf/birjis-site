@@ -1,0 +1,58 @@
+[
+ {
+  "id": "ball_peen_hammer",
+  "en": "Ball-peen hammer",
+  "ar": "المطرقة كروية الظهر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وجه مستوٍ وظهر كروي."
+ },
+ {
+  "id": "soft_faced_hammer",
+  "en": "Soft-faced hammer",
+  "ar": "المطرقة لينة الوجه",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وجه من خشب أو نحاس أو جلد أو بلاستيك."
+ },
+ {
+  "id": "mallet",
+  "en": "Mallet",
+  "ar": "المدقة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رأس من خشب أو جلد أو مطاط."
+ },
+ {
+  "id": "prick_punch",
+  "en": "Prick punch",
+  "ar": "سنبك التخطيط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نقطة خفيفة على خط الرسم."
+ },
+ {
+  "id": "center_punch",
+  "en": "Center punch",
+  "ar": "سنبك المركز",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حفرة تبدأ منها الريشة."
+ },
+ {
+  "id": "drive_punch",
+  "en": "Drive punch (tapered or starting punch)",
+  "ar": "السنبك المخروطي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طرف مستوٍ وجسم يتسع، لبدء تحريك المسمار."
+ },
+ {
+  "id": "pin_punch",
+  "en": "Pin punch (drift punch)",
+  "ar": "السنبك المستقيم",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ساق بقطر واحد لإكمال الإخراج."
+ },
+ {
+  "id": "soft_drift",
+  "en": "Drift (non-metallic)",
+  "ar": "الطارد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قضيب ينقل الضربة دون جرح القطعة."
+ }
+]

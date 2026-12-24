@@ -1,0 +1,5 @@
+[
+ {"id": "series_circuit", "en": "Series circuit", "ar": "دائرة التوالي", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "kirchhoff_voltage_law", "en": "Kirchhoff's voltage law", "ar": "قانون كيرشوف للجهد", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "open_circuit", "en": "Open circuit (a break in the path)", "ar": "الدائرة المفتوحة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

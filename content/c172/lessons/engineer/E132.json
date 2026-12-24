@@ -1,0 +1,321 @@
+{
+ "id": "E132",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 132,
+ "title_ar": "القدرة الكهربائية والحرارة",
+ "title_en": "Electric power and heat",
+ "ata": [
+  "24",
+  "30"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يحسب قدرة حمل من جهده وتياره.",
+  "أن يشرح لماذا تتضاعف الحرارة أربع مرات حين يتضاعف التيار.",
+  "أن يميز بين الجزء الأسخن في سلسلة والجهاز الأكبر قدرة على ناقل.",
+  "أن يشرح كيف يفصل القاطع الحراري قبل أن يحترق عازل السلك."
+ ],
+ "objectives_en": [
+  "Work out the power of a load from its voltage and current.",
+  "Explain why the heat becomes four times as great when the current doubles.",
+  "Tell the hottest part of a series chain from the unit with the most power on a bus.",
+  "Explain how a thermal breaker opens before the insulation of the wire burns."
+ ],
+ "summary_ar": "التيار نفسه يمر في أنبوب بيتو وفي سلكه، فلماذا يسخن الأول وحده؟ القدرة جهد في تيار، والحرارة تتبع مربع التيار، والقاطع ينحني قبل أن يحترق العازل.",
+ "summary_en": "The same current runs through the pitot tube and through its wire, so why does only the first get hot? Power is voltage times current, heat follows the square of the current, and the breaker bends before the insulation burns.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "أنبوب بيتو يسخن حتى يذيب الثلج، والسلك الذي يغذيه يبقى بارداً. التيار فيهما واحد، لأنهما سلسلة واحدة كما تعلمت في E130. ثم يفتح فني لوحاً فيجد طرف سلك بني اللون وعازله متصلباً، مع أن التيار لم يزد أمبيراً واحداً.\n\nلماذا يسخن جزء ويبرد جزء والتيار واحد؟ جواب هذا السؤال يفسر لك السخان والمصباح والقاطع ورائحة الاحتراق في القمرة، بقانون واحد.",
+   "text_en": "The pitot tube gets hot enough to melt ice, while the wire that feeds it stays cool. The current in both is the same, because they are one series chain, as you learned in E130. Then a technician opens a panel and finds a wire end turned brown with its insulation gone hard, although the current had not grown by a single ampere.\n\nWhy does one part heat up and another stay cool with the same current? The answer explains the heater, the lamp, the breaker and the smell of burning in the cockpit, all with one law."
+  },
+  {
+   "type": "text",
+   "heading": "القدرة: طاقة في كل ثانية",
+   "heading_en": "Power: energy per second",
+   "text": "في E102 عرفت أن القدرة هي سرعة إنجاز الشغل. والقدرة الكهربائية (Electric power) هي المعنى نفسه: كمية الطاقة التي يحوّلها الجهاز في كل ثانية إلى ضوء أو حركة أو حرارة. وحدتها الواط. فجهاز يحوّل {{fact:ex.pow_e}} في {{fact:ex.pow_t}} قدرته {{fact:ex.pow_w1}}.\n\nولا تحتاج ساعة لتعرفها: اضرب الجهد في التيار. حمل على {{fact:ex.pow_v}} يسحب {{fact:ex.pow_i}} قدرته {{fact:ex.pow_w2}}. ومن هنا تستطيع أن تقارن الكهرباء بالمحرك، لأن الحصان الواحد يساوي {{fact:unit.hp_watts}}.",
+   "text_en": "In E102 you learned that power is how fast work gets done. Electric power means the same thing: the amount of energy that a unit converts every second into light, motion or heat. Its unit is the watt. A unit that converts {{fact:ex.pow_e}} in {{fact:ex.pow_t}} has a power of {{fact:ex.pow_w1}}.\n\nYou do not need a clock to find it: multiply the voltage by the current. A load on {{fact:ex.pow_v}} that draws {{fact:ex.pow_i}} has a power of {{fact:ex.pow_w2}}. From here you can compare electricity with the engine, because one horsepower equals {{fact:unit.hp_watts}}."
+  },
+  {
+   "type": "text",
+   "heading": "الحرارة تتبع مربع التيار",
+   "heading_en": "Heat follows the square of the current",
+   "text": "في كل مقاومة تتحول الطاقة إلى حرارة. والقدرة هنا تساوي المقاومة مضروبة في مربع التيار، أي في التيار مرتين. مثال الكتاب: {{fact:ex.pow_i}} في مقاومة {{fact:ex.pow_r1}} تعطي {{fact:ex.pow_w3}}.\n\nلماذا المربع؟ لأنك إن ضاعفت التيار في السلك نفسه مرت شحنات ضعف العدد في كل ثانية، واحتاج دفعها ضعف الجهد أيضاً. ضعف في ضعف يساوي أربعة. وثلاثة أضعاف التيار تعطي تسعة أضعاف الحرارة. لذلك لا يحتمل السلك زيادة كبيرة، ولو بدت على مقياس التيار بسيطة.",
+   "text_en": "In every resistance energy turns into heat. The power here equals the resistance times the square of the current, that is, times the current twice. The handbook's example: {{fact:ex.pow_i}} in a resistance of {{fact:ex.pow_r1}} gives {{fact:ex.pow_w3}}.\n\nWhy the square? If you double the current in the same wire, twice as many charges pass every second, and pushing them also takes twice the voltage. Twice times twice is four. Three times the current gives nine times the heat. That is why a wire cannot take a large excess, even if it looks modest on an ammeter."
+  },
+  {
+   "type": "text",
+   "heading": "أين تظهر الحرارة؟",
+   "heading_en": "Where does the heat appear?",
+   "text": "عندك الآن سؤالان مختلفان، ولكل منهما جواب.\n\nداخل سلسلة واحدة التيار واحد، فالجزء الأكبر مقاومة هو الأسخن. ملف التسخين في أنبوب بيتو مقاومته أكبر بكثير من سلكه، فتظهر الحرارة فيه لا في السلك. وطرف سلك مرتخٍ أو متآكل صار هو أيضاً مقاومة صغيرة، وكل حرارته في بقعة ضيقة، فيحترق الطرف وبقية السلك سليم.\n\nأما على الناقل فالجهد واحد، والجهاز الأقل مقاومة هو الذي يأخذ القدرة الأكبر، لأنه يسحب تياراً أكبر. مثاله: {{fact:ex.pow_r2}} على {{fact:ex.pow_v}} تأخذ {{fact:ex.pow_w4}}، ونصف هذه المقاومة يأخذ ضعف القدرة.",
+   "text_en": "You now have two different questions, and each has its own answer.\n\nInside one series chain the current is the same, so the part with the most resistance is the hottest. The heating element in the pitot tube has far more resistance than its wire, so the heat appears in the element and not in the wire. A loose or corroded wire end has also become a small resistance, and all its heat is in one narrow spot, so the end burns while the rest of the wire is good.\n\nOn the bus, however, the voltage is the same, and the unit with less resistance takes more power, because it draws more current. For example, {{fact:ex.pow_r2}} on {{fact:ex.pow_v}} takes {{fact:ex.pow_w4}}, and half that resistance takes twice the power."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "heat_square",
+   "caption": "التيار ضلع المربع، والحرارة مساحته",
+   "caption_en": "The current is the side of the square, the heat is its area",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تيار عادي يمر في القاطع ثم في السلك: مربع واحد من الحرارة كل ثانية، والسلك فاتر.",
+     "text_en": "A normal current passes through the breaker and then the wire: one tile of heat each second, and the wire is barely warm."
+    },
+    {
+     "at": 0.25,
+     "text": "يتضاعف التيار: ضلعان بدل ضلع، فأربعة مربعات. ترتفع حرارة السلك إلى مستوى جديد أعلى بكثير.",
+     "text_en": "The current doubles: a side of two instead of one, so four tiles. The wire's temperature climbs to a much higher level."
+    },
+    {
+     "at": 0.5,
+     "text": "حمل زائد: ثلاثة أضعاف التيار وتسعة مربعات. يسخن الشريط ذو المعدنين مع السلك وينحني.",
+     "text_en": "An overload: three times the current and nine tiles. The two-metal strip heats up with the wire and bends."
+    },
+    {
+     "at": 0.76,
+     "text": "يفلت الخطاف فيرفع النابض الذراع: لا تيار ولا حرارة، والسلك يبرد قبل أن يبلغ حد العازل.",
+     "text_en": "The hook slips off and the spring lifts the lever: no current and no heat, and the wire cools before it reaches the insulation limit."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حرارة نريدها وحرارة نهرب منها",
+   "heading_en": "Heat we want and heat we avoid",
+   "text": "في 172S حرارة مطلوبة: ملف أنبوب بيتو، وفتيل المصباح الذي يتوهج لأنه ساخن جداً. وكل ما عدا ذلك ضائع: حرارة الأسلاك والوصلات والمولد نفسه.\n\nوالقاطع يستعمل الحرارة ليحميك منها. في النوع الحراري شريط من معدنين ملتصقين، يمر فيه التيار. إن زاد التيار سخن الشريط، وتمدد معدن منه أكثر من الآخر فانحنى، وأفلت المزلاج فانفتحت الدائرة قبل أن يحترق عازل السلك. والقصر أسوأ الحالات: مقاومة شبه معدومة، فتيار هائل، فحرارة بمربعه خلال لحظات. تفاصيل القواطع وأسباب فصلها في E092.",
+   "text_en": "The 172S has heat that is wanted: the element in the pitot tube, and the filament of a lamp, which glows because it is very hot. All the rest is waste: the heat of the wires, of the joints and of the alternator itself.\n\nThe breaker uses heat to protect you from heat. In the thermal type there is a strip of two metals bonded together, and the current passes through it. If the current is too large the strip gets hot, one metal expands more than the other, so the strip bends and lets go of the catch, and the circuit opens before the wire's insulation burns. A short circuit is the worst case: almost no resistance, so a huge current, so heat by its square within moments. The details of breakers and why they open are in E092."
+  },
+  {
+   "type": "steps",
+   "title": "من لوحة الجهاز إلى التيار",
+   "title_en": "From the nameplate to the current",
+   "items": [
+    "اقرأ القدرة على الجهاز أو المصباح بالواط.",
+    "اقسمها على جهد الناقل: الناتج هو التيار بالأمبير.",
+    "قارنه بقيمة قاطع الفرع: يجب أن يكون أقل منها بهامش.",
+    "أضفه إلى تيارات بقية الأحمال، وقارن المجموع بما يعطيه المولد كما في E131."
+   ],
+   "items_en": [
+    "Read the power in watts on the unit or the lamp.",
+    "Divide it by the bus voltage: the result is the current in amperes.",
+    "Compare it with the rating of the branch breaker: it must be below it with a margin.",
+    "Add it to the currents of the other loads, and compare the total with what the alternator delivers, as in E131."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أنبوب بيتو المسخّن، والمولد وسيره الذي يأخذ القدرة من المحرك",
+   "label_en": "Show on the airplane: the heated pitot tube, and the alternator with the belt that takes its power from the engine",
+   "parts": [
+    "pitot_static",
+    "alternator_belt"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح تسخين بيتو بين مفاتيح الأحمال، وقاطعه على الناقل الثاني",
+   "label_en": "Show in the cockpit: the pitot heat switch among the load switches, and its breaker on the second bus",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches",
+    "cb_bus2"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "المولد يعطي حتى {{fact:elec.alternator}} على {{fact:elec.system}}. اضرب ثم اقسم على {{fact:unit.hp_watts}}. ماذا تقول النتيجة عن المحرك؟",
+   "q_en": "The alternator delivers up to {{fact:elec.alternator}} at {{fact:elec.system}}. Multiply, then divide by {{fact:unit.hp_watts}}. What does the result say about the engine?",
+   "a_ar": "المولد عند حده يخرج ما يزيد قليلاً على حصانين. فالمحرك يدفع إلى السير أكثر من ذلك، لأن جزءاً يضيع حرارة. الكهرباء في الطائرة وقود محترق.",
+   "a_en": "At its limit the alternator puts out a little over two horsepower. So the engine pushes more than that into the belt, because part of it is lost as heat. Electricity in an airplane is burned fuel."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ساخن من دون أن يبدو كذلك",
+   "title_en": "Hot without looking hot",
+   "text": "أنبوب بيتو لا يتوهج وهو يحرق الجلد، فلا تلمسه بعد تشغيل التسخين. وإن شممت رائحة عازل محترق في القمرة فاتبع قائمة الطوارئ في دليل الطائرة، ولا تُعد قاطعاً لترى إن كان سيثبت.",
+   "text_en": "The pitot tube does not glow, yet it burns skin, so do not touch it after the heat has been on. If you smell burning insulation in the cockpit, follow the emergency checklist in the airplane's handbook, and do not push a breaker back in to see whether it will hold."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«ضعف التيار يعني ضعف الحرارة.» يعني أربعة أضعاف.\n\n«المقاومة الأكبر تسخن أكثر دائماً.» في السلسلة نعم. أما على ناقل جهده ثابت فالمقاومة الأقل هي التي تأخذ القدرة الأكبر.\n\n«الوصلة سخنت لأن التيار زاد.» قد يكون التيار كما هو، والذي زاد هو مقاومة الوصلة.",
+   "text_en": "\"Twice the current means twice the heat.\" It means four times.\n\n\"A larger resistance always gets hotter.\" In a series chain, yes. But on a bus with a fixed voltage, the smaller resistance takes the larger power.\n\n\"The joint got hot because the current went up.\" The current may be the same as before; what went up is the resistance of the joint."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القدرة جهد في تيار، والحرارة في المقاومة تتبع مربع التيار. في السلسلة يسخن الجزء الأكبر مقاومة، ولهذا يسخن أنبوب بيتو ويحترق الطرف المرتخي. وعلى الناقل يأخذ الجهاز الأقل مقاومة أكبر قدرة. القاطع ينحني بالحرارة فيفصل قبل أن يحترق العازل. وفي E133 ترى أثراً آخر للتيار غير الحرارة: المغناطيسية.",
+   "text_en": "Power is voltage times current, and the heat in a resistance follows the square of the current. In a chain the part with the most resistance heats up, which is why the pitot tube gets hot and a loose wire end burns. On the bus the unit with the least resistance takes the most power. The breaker bends with the heat and opens before the insulation burns. In E133 you will meet another effect of current besides heat: magnetism."
+  }
+ ],
+ "key_terms": [
+  "electric_power",
+  "power",
+  "horsepower",
+  "electrical_resistance",
+  "ohms_law",
+  "series_circuit",
+  "bus_bar",
+  "circuit_breaker",
+  "short_circuit",
+  "pitot_heat"
+ ],
+ "facts_used": [
+  "ex.pow_e",
+  "ex.pow_t",
+  "ex.pow_w1",
+  "ex.pow_v",
+  "ex.pow_i",
+  "ex.pow_w2",
+  "unit.hp_watts",
+  "ex.pow_r1",
+  "ex.pow_w3",
+  "ex.pow_r2",
+  "ex.pow_w4",
+  "elec.alternator",
+  "elec.system"
+ ],
+ "parts": [
+  "pitot_static",
+  "alternator_belt"
+ ],
+ "cockpit": [
+  "electrical_switches",
+  "cb_bus2"
+ ],
+ "quiz": [
+  {
+   "q_ar": "صار التيار في سلك ثلاثة أضعاف ما كان. كم صارت الحرارة المتولدة فيه كل ثانية؟",
+   "q_en": "The current in a wire became three times what it was. How much heat does it now produce each second?",
+   "choices_ar": [
+    "ثلاثة أضعاف",
+    "ستة أضعاف",
+    "تسعة أضعاف",
+    "لم تتغير لأن السلك نفسه"
+   ],
+   "choices_en": [
+    "Three times",
+    "Six times",
+    "Nine times",
+    "No change, because it is the same wire"
+   ],
+   "answer": 2,
+   "explain_ar": "الحرارة تتبع مربع التيار: ثلاثة في ثلاثة.",
+   "explain_en": "Heat follows the square of the current: three times three."
+  },
+  {
+   "q_ar": "في دائرة تسخين بيتو، لماذا يسخن الملف ولا يسخن السلك؟",
+   "q_en": "In the pitot heat circuit, why does the element get hot and not the wire?",
+   "choices_ar": [
+    "مقاومة الملف أكبر بكثير، والتيار فيهما واحد",
+    "التيار في الملف أكبر",
+    "السلك أقرب إلى البطارية",
+    "الهواء يبرد السلك فقط"
+   ],
+   "choices_en": [
+    "The element has far more resistance, and the current in both is the same",
+    "The current in the element is larger",
+    "The wire is closer to the battery",
+    "Only the wire is cooled by the air"
+   ],
+   "answer": 0,
+   "explain_ar": "في سلسلة واحدة تتوزع الحرارة على قدر المقاومة.",
+   "explain_en": "In one chain the heat is shared out in proportion to the resistance."
+  },
+  {
+   "q_ar": "مصباحان على ناقل واحد، الأول أقل مقاومة. أيهما قدرته أكبر؟",
+   "q_en": "Two lamps on one bus; the first has less resistance. Which has more power?",
+   "choices_ar": [
+    "الثاني لأن مقاومته أكبر",
+    "متساويان لأن الجهد واحد",
+    "لا يمكن أن نعرف",
+    "الأول لأنه يسحب تياراً أكبر على الجهد نفسه"
+   ],
+   "choices_en": [
+    "The second, because it has more resistance",
+    "They are equal, because the voltage is the same",
+    "We cannot tell",
+    "The first, because it draws more current at the same voltage"
+   ],
+   "answer": 3,
+   "explain_ar": "القدرة جهد في تيار. الجهد واحد، فصاحب التيار الأكبر قدرته أكبر.",
+   "explain_en": "Power is voltage times current. The voltage is the same, so the lamp with more current has more power."
+  },
+  {
+   "q_ar": "وجدت طرف سلك محترق اللون والقاطع لم يفصل. ما التفسير الأقرب؟",
+   "q_en": "You find a discolored wire end and the breaker never opened. What is the most likely explanation?",
+   "choices_ar": [
+    "السلك كله أدق من اللازم",
+    "وصلة مرتخية: مقاومة صغيرة تحوّل طاقة كثيرة في بقعة ضيقة",
+    "القاطع تالف حتماً",
+    "الجهد كان منخفضاً"
+   ],
+   "choices_en": [
+    "The whole wire is too thin",
+    "A loose joint: a small resistance that converts a lot of energy in a narrow spot",
+    "The breaker is certainly bad",
+    "The voltage was low"
+   ],
+   "answer": 1,
+   "explain_ar": "القاطع يشعر بالتيار، والتيار كان عادياً. الذي زاد هو مقاومة الطرف، فلا تنتظر من القاطع أن يكشفه.",
+   "explain_en": "A breaker senses current, and the current was normal. What went up is the resistance of the end, so do not expect a breaker to find it."
+  },
+  {
+   "q_ar": "مصباح مكتوب عليه قدرته بالواط. كيف تعرف تياره على الناقل؟",
+   "q_en": "A lamp is marked with its power in watts. How do you find its current on the bus?",
+   "choices_ar": [
+    "تضرب القدرة في الجهد",
+    "تقسم الجهد على القدرة",
+    "تقسم القدرة على الجهد",
+    "تأخذ جذر القدرة"
+   ],
+   "choices_en": [
+    "Multiply the power by the voltage",
+    "Divide the voltage by the power",
+    "Divide the power by the voltage",
+    "Take the square root of the power"
+   ],
+   "answer": 2,
+   "explain_ar": "القدرة جهد في تيار، فالتيار قدرة مقسومة على الجهد.",
+   "explain_en": "Power is voltage times current, so current is power divided by voltage."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-21 to 12-22 (power and energy)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-28 to 12-29 (circuit protection devices, thermal circuit breaker)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29 and p. 7-41 (alternator, heated pitot system)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7 (pitot heat switch and breaker, electrical buses)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام أمثلة القدرة الكهربائية.",
+   "reason": "Worked examples of FAA-H-8083-30B p. 12-21 and 12-22, read on the pages; the arithmetic was checked. The keys are new and wait for the fact review."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

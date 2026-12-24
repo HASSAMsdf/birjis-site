@@ -1,0 +1,301 @@
+{
+ "id": "P137",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 137,
+ "title_ar": "مؤشر زاوية الهجوم",
+ "title_en": "Angle of attack indicator",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يشرح ماذا يعرض مؤشر زاوية الهجوم، ولماذا لا تكفي السرعة وحدها.",
+  "أن يذكر لماذا يعني الضوء نفسه الهامش نفسه بأوزان وميلانات مختلفة.",
+  "أن يفرّق بين المؤشر الاستشاري ومنبه الانهيار في 172S.",
+  "أن يعدد حدود المؤشر: الصقيع والقلابات والمعايرة والمجس."
+ ],
+ "objectives_en": [
+  "Explain what the angle of attack indicator shows, and why airspeed alone is not enough.",
+  "State why the same light means the same margin at different weights and banks.",
+  "Tell the advisory indicator from the stall warning of the 172S.",
+  "List the limits of the indicator: frost, flaps, calibration and the probe."
+ ],
+ "summary_ar": "السرعة تتغير مع الوزن والميلان، أما الزاوية التي ينهار عندها الجناح فلا. ماذا تقول أضواء مؤشر زاوية الهجوم في 172S، وكيف تستعملها في الانعطاف والاقتراب، ومتى تخدعك.",
+ "summary_en": "Stall speed changes with weight and bank, but the angle at which the wing stalls does not. What the lights of the 172S angle of attack indicator tell you, how to use them in turns and on approach, and when they deceive you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تعلمت أن الجناح ينهار عند زاوية، لا عند سرعة (راجع الدرس P011). لكن كل ما أمامك يقيس السرعة، والزاوية لا تراها. فتستعمل رقم سرعة الانهيار من الدليل، وهو رقم صحيح في حالة واحدة فقط: طيران مستوٍ متناسق بلا تسارع، وبوزن واحد.\n\nمؤشر زاوية الهجوم (AOA indicator) يعرض ما كان مخفياً. وهو جهاز بسيط، لكن من لا يعرف حدوده يثق به حيث لا يجب.",
+   "text_en": "You learned that the wing stalls at an angle, not at a speed (see lesson P011). But everything in front of you measures speed, and the angle cannot be seen. So you use the stall speed from the handbook, and that number is right in one case only: level, coordinated flight without acceleration, at one weight.\n\nThe angle of attack indicator shows what was hidden. It is a simple device, but whoever does not know its limits trusts it where it should not be trusted."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يعرض؟",
+   "heading_en": "What does it show?",
+   "text": "تخيّل منحنى: كلما كبرت زاوية الهجوم (Angle of attack) زاد معامل الرفع، حتى يصل إلى قمة. القمة عند زاوية الهجوم الحرجة (Critical angle of attack)، وبعدها ينزل. الجناح في كل لحظة نقطة على هذا المنحنى.\n\nالمؤشر يقول لك أين النقطة وكم بقي إلى القمة. هذا الباقي هو الهامش قبل الانهيار. ولأن القمة لا تتغير مع الوزن ولا الميلان ولا الحرارة ولا ارتفاع الكثافة ولا مركز الثقل، فالضوء نفسه يعني الهامش نفسه في كل هذه الحالات، ما دام وضع القلابات واحداً. فإذا أنزلت القلابات صار للجناح شكل آخر ومنحنى آخر، فلا تقارن ضوءاً بضوء بين وضعين مختلفين.\n\nولا تقيس كل الأجهزة الزاوية بالطريقة نفسها: بعضها يستعمل مجساً، وبعضها ريشة صغيرة يوجهها الهواء، ثم يحسبها من أكثر من قياس.",
+   "text_en": "Imagine a curve: as the angle of attack grows, the lift coefficient grows, until it reaches a peak. The peak is at the critical angle of attack, and after it the curve goes down. At every moment the wing is a point on this curve.\n\nThe indicator tells you where the point is and how much is left to the peak. What is left is the margin before the stall. And because the peak does not change with weight, bank, temperature, density altitude or center of gravity, the same light means the same margin in all these cases, as long as the flap setting is the same. When you lower the flaps, the wing has another shape and another curve, so do not compare light with light between two flap settings.\n\nNot every device measures the angle in the same way: some use a probe and some use a small vane that the air turns, and then they work the angle out from more than one measurement."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر زاوية الهجوم قرب البوصلة، وشريط السرعة",
+   "label_en": "Show in the cockpit: the angle of attack indicator near the compass, and the airspeed tape",
+   "panel": "nxi",
+   "hotspots": [
+    "aoa_indicator",
+    "airspeed_tape",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في 172S",
+   "heading_en": "On the 172S",
+   "text": "منذ {{fact:cockpit.aoa_since}} صار المؤشر قياسياً في هذه الطائرة: عمود أضواء صغير أعلى اللوحة، على يسار البوصلة، فتراه وعيناك إلى الخارج. الأضواء تتدرج كلما اقترب الجناح من الزاوية الحرجة.\n\nهو جهاز استشاري. التحذير الأساسي يبقى منبه الانهيار (Stall warning) الذي يصفر قبل الانهيار بهامش {{fact:stall_warning.margin}}، وله فتحته الخاصة في الجناح الأيسر. راجع الدرس E098. الفرق بينهما أن المنبه صامت حتى آخر الهامش، والمؤشر يريك الهامش وهو ينقص.",
+   "text_en": "Since {{fact:cockpit.aoa_since}} the indicator has been standard on this airplane: a small column of lights at the top of the panel, to the left of the compass, so you see it while your eyes are outside. The lights step up as the wing comes closer to the critical angle.\n\nIt is an advisory device. The primary warning is still the stall warning, whose horn sounds before the stall with a margin of {{fact:stall_warning.margin}} and which has its own inlet in the left wing. See lesson E098. The difference is that the horn is silent until the end of the margin, while the indicator shows you the margin as it shrinks."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الجناح وفتحة منبه الانهيار في حافته الأمامية",
+   "label_en": "Show on the airplane: the wing and the stall warning inlet in its leading edge",
+   "parts": [
+    "wing",
+    "stall_warning_inlet"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "lift_margin",
+   "caption": "أين الجناح على منحنى الرفع؟ الأضواء رسم مبسّط، وليست أضواء طائرتك.",
+   "caption_en": "Where is the wing on its lift curve? The lights are a simple drawing, not the lights of your airplane.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "طيران سريع: زاوية هجوم صغيرة، ونقطة منخفضة على المنحنى، وهامش واسع قبل الزاوية الحرجة.",
+     "text_en": "Fast flight: a small angle of attack, a low point on the curve, and a wide margin before the critical angle."
+    },
+    {
+     "at": 0.16,
+     "show": 0.39,
+     "text": "تبطئ للاقتراب فتكبر الزاوية. النقطة تصعد، والهامش يضيق، والأضواء تتبعها.",
+     "text_en": "You slow down for the approach and the angle grows. The point climbs, the margin narrows, and the lights follow."
+    },
+    {
+     "at": 0.41,
+     "show": 0.58,
+     "text": "تنعطف وتبقي الأضواء نفسها. النقطة لم تتحرك، لكن السرعة اللازمة صارت أعلى: الجناح يحمل أكثر.",
+     "text_en": "You turn and keep the same lights. The point has not moved, but the speed you need is higher: the wing carries more."
+    },
+    {
+     "at": 0.6,
+     "show": 0.715,
+     "text": "تترك السرعة تعود إلى ما كانت عليه وأنت مائل. كانت كافية والجناحان مستويان، أما الآن فتصل النقطة إلى القمة.",
+     "text_en": "You let the speed go back to what it was while still banked. It was enough with the wings level, but now the point reaches the peak."
+    },
+    {
+     "at": 0.83,
+     "show": 1,
+     "text": "وعلى جناح عليه صقيع ينفصل الهواء باكراً. الأضواء كما هي، لكن الهامش الحقيقي أصغر بكثير مما تعرضه.",
+     "text_en": "And on a wing with frost the air leaves it early. The lights are the same, but the real margin is much smaller than they show."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "كيف تستعمله",
+   "title_en": "How to use it",
+   "items": [
+    "في الاقتراب المستقر اعرف أي ضوء يقابل سرعتك الصحيحة. إن اختلف الاثنان، فابحث عن السبب: وزن آخر أو قلابات أخرى أو سرعة غير صحيحة.",
+    "في الانعطاف نحو النهائي ألقِ نظرة عليه: هنا يكبر معامل الحمل والسرعة لا تقول لك ذلك.",
+    "إن صعدت الأضواء نحو التحذير فخفف الضغط الخلفي أولاً، ثم سوِّ الجناحين، ثم القدرة.",
+    "تعلّمه في الجو مع مدربك على ارتفاع آمن: في الطيران البطيء والانهيارات، حتى تعرف متى يضيء كل ضوء."
+   ],
+   "items_en": [
+    "On a stable approach, know which light goes with your correct speed. If the two do not agree, look for the reason: another weight, other flaps or a wrong speed.",
+    "In the turn to final, take a glance at it: here the load factor grows, and the airspeed does not tell you so.",
+    "If the lights climb toward the warning, first ease the back pressure, then level the wings, then add power.",
+    "Learn it in the air with your instructor at a safe altitude, in slow flight and stalls, so that you know when each light comes on."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ما لا يعرفه المؤشر",
+   "title_en": "What the indicator does not know",
+   "text": "الجليد والصقيع يجعلان الجناح ينهار عند زاوية أصغر، والمؤشر معاير على جناح نظيف. وبعض المؤشرات لا يحسب وضع القلابات. ودقته تعتمد على معايرته، والمجس غير المدفأ قد يتجمد. الهامش الذي تراه هو هامش جناح سليم ومؤشر سليم.",
+   "text_en": "Ice and frost make the wing stall at a smaller angle, while the indicator is calibrated for a clean wing. Some indicators do not take the flap position into account. Its accuracy depends on its calibration, and an unheated probe can freeze. The margin you see is the margin of a sound wing and a sound indicator."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرتان متماثلتان، إحداهما خفيفة والأخرى بوزنها الأقصى، والقلابات نفسها، والأضواء نفسها على المؤشر. أيهما أسرع؟",
+   "q_en": "Two identical airplanes, one light and one at maximum weight, with the same flaps and the same lights on the indicator. Which one is faster?",
+   "a_ar": "الثقيلة. عند الزاوية نفسها تحتاج سرعة أكبر لتصنع رفعاً أكبر. والهامش قبل الانهيار واحد في الاثنتين.",
+   "a_en": "The heavy one. At the same angle it needs a higher speed to make more lift. The margin before the stall is the same in both."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظنه بديلاً عن السرعة: هو يكملها، والحدود الأخرى كلها سرعات. وأن تطارده بحركات سريعة، خاصة في هواء مضطرب حيث تقفز الزاوية مع كل هبّة. وأن تعده تحذيراً أساسياً وتهمل المنبه. وأن تطير بمؤشر لا تعرف نوعه: اقرأ ملحق دليل الطيران الخاص به.",
+   "text_en": "Thinking that it replaces airspeed: it completes it, and all the other limits are speeds. Chasing it with quick movements, above all in rough air, where the angle jumps with every gust. Treating it as the primary warning and neglecting the horn. Flying with an indicator whose type you do not know: read its own supplement in the flight manual."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "السرعة تسأل: كم أنا سريع؟ والمؤشر يسأل: كم بقي للجناح؟ الضوء نفسه هو الهامش نفسه، مهما كان الوزن أو الميلان، ما دام الجناح نظيفاً. هو يساعدك على رؤية الخطر مبكراً، والعلاج يبقى واحداً: خفّض الزاوية. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "Airspeed asks: how fast am I? The indicator asks: how much does the wing have left? The same light is the same margin, whatever the weight or the bank, as long as the wing is clean. It helps you see the danger early, and the cure is still one: reduce the angle. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "aoa_indicator",
+  "angle_of_attack",
+  "critical_angle_of_attack",
+  "stall",
+  "stall_warning",
+  "load_factor",
+  "relative_wind",
+  "density_altitude"
+ ],
+ "facts_used": [
+  "cockpit.aoa_since",
+  "stall_warning.margin"
+ ],
+ "parts": [
+  "wing",
+  "stall_warning_inlet"
+ ],
+ "cockpit": [
+  "aoa_indicator",
+  "airspeed_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعرض مؤشر زاوية الهجوم؟",
+   "q_en": "What does an angle of attack indicator show?",
+   "choices_ar": [
+    "ارتفاع المقدمة فوق الأفق",
+    "السرعة الحقيقية",
+    "معدل الصعود",
+    "زاوية الهجوم الحالية وقربها من الزاوية الحرجة"
+   ],
+   "choices_en": [
+    "How far the nose is above the horizon",
+    "The true airspeed",
+    "The rate of climb",
+    "The present angle of attack and how close it is to the critical angle"
+   ],
+   "answer": 3,
+   "explain_ar": "هو يقيس الهامش الباقي قبل الانهيار. ارتفاع المقدمة شيء آخر، راجع الدرس P011.",
+   "explain_en": "It shows the margin that is left before the stall. The pitch of the nose is another thing, see lesson P011."
+  },
+  {
+   "q_ar": "في انعطاف مائل تبقي الأضواء نفسها التي كانت في الطيران المستوي. ماذا عن السرعة؟",
+   "q_en": "In a banked turn you keep the same lights as in level flight. What about the airspeed?",
+   "choices_ar": [
+    "أقل",
+    "أعلى",
+    "نفسها تماماً",
+    "صفر"
+   ],
+   "choices_en": [
+    "Lower",
+    "Higher",
+    "Exactly the same",
+    "Zero"
+   ],
+   "answer": 1,
+   "explain_ar": "الزاوية نفسها تعطي معامل الرفع نفسه، والجناح يحتاج رفعاً أكبر في الانعطاف، فلا بد من سرعة أعلى.",
+   "explain_en": "The same angle gives the same lift coefficient, and the wing needs more lift in the turn, so the speed has to be higher."
+  },
+  {
+   "q_ar": "أي شيء من هذه يغيّر الزاوية الحرجة نفسها؟",
+   "q_en": "Which of these changes the critical angle itself?",
+   "choices_ar": [
+    "صقيع على الجناح",
+    "وزن أكبر",
+    "يوم حار",
+    "ميلان أكبر"
+   ],
+   "choices_en": [
+    "Frost on the wing",
+    "More weight",
+    "A hot day",
+    "A steeper bank"
+   ],
+   "answer": 0,
+   "explain_ar": "الصقيع يفسد سطح الجناح فينفصل الهواء باكراً. أما الوزن والحرارة والميلان فتغيّر سرعة الانهيار لا زاويته.",
+   "explain_en": "Frost spoils the surface of the wing, so the air leaves it early. Weight, temperature and bank change the stall speed, not the stall angle."
+  },
+  {
+   "q_ar": "أيهما التحذير الأساسي من الانهيار في 172S؟",
+   "q_en": "Which is the primary stall warning on the 172S?",
+   "choices_ar": [
+    "مؤشر زاوية الهجوم",
+    "سهم الاتجاه على شريط السرعة",
+    "منبه الانهيار",
+    "مؤشر السرعة العمودية"
+   ],
+   "choices_en": [
+    "The angle of attack indicator",
+    "The trend vector on the airspeed tape",
+    "The stall warning horn",
+    "The vertical speed indicator"
+   ],
+   "answer": 2,
+   "explain_ar": "المؤشر استشاري: يساعدك على رؤية الهامش وهو ينقص. والمنبه هو التحذير.",
+   "explain_en": "The indicator is advisory: it helps you see the margin as it shrinks. The horn is the warning."
+  },
+  {
+   "q_ar": "في الانعطاف نحو النهائي صعدت الأضواء نحو التحذير. ما أول فعل؟",
+   "q_en": "In the turn to final the lights climb toward the warning. What do you do first?",
+   "choices_ar": [
+    "أزيد الميلان لأنهي الانعطاف",
+    "أخفف الضغط الخلفي على المقود",
+    "أرفع القلابات كلها",
+    "أنتظر حتى يصفر المنبه"
+   ],
+   "choices_en": [
+    "Bank more to finish the turn",
+    "Ease the back pressure on the control wheel",
+    "Raise all the flaps",
+    "Wait until the horn sounds"
+   ],
+   "answer": 1,
+   "explain_ar": "الأضواء تقول إن الزاوية كبيرة، والذي يصغّرها هو تخفيف السحب.",
+   "explain_en": "The lights say that the angle is large, and what makes it smaller is easing the pull."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Angle of Attack Indicators, pp. 5-26 to 5-28 (Figures 5-41 and 5-42); ice and frost on the wing, p. 5-26"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5, Stall Recognition and Angle of Attack Indicators, pp. 5-13 to 5-15 (Figure 5-9)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Angle of Attack Indicators, pp. 8-22 to 8-23"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "AoA indicator"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Stall Warning System, p. 7-62"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

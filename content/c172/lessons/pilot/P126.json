@@ -1,0 +1,282 @@
+{
+ "id": "P126",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 126,
+ "title_ar": "أنواع أدوات الموازنة",
+ "title_en": "Types of trim devices",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح الفرق بين تخفيف الحمل عن يدك وتحريك الأنف",
+  "أن تصف أنواع الألسنة بسؤالين: من يحركها، وإلى أي جهة",
+  "أن تشرح لماذا يخفف اللسان المعادل يدك ويثقلها اللسان المعاكس",
+  "أن تسمّي أداتي الموازنة في 172S وتعرف من يضبط كل واحدة"
+ ],
+ "objectives_en": [
+  "Explain the difference between taking the load off your hand and moving the nose",
+  "Describe the types of tab with two questions: what moves it, and which way",
+  "Explain why a balance tab lightens your hand and an anti-servo tab loads it",
+  "Name the two trim devices of the 172S and who sets each one"
+ ],
+ "summary_ar": "كل أداة موازنة تجعل الهواء يعمل بدل يدك، لكن بطرق مختلفة. لسان يضبطه الطيار، ولسان يتبع الدفة وحده في الاتجاه المضاد، ولسان يتحرك معها، وصفيحة تُثنى على الأرض، ومثبت يتحرك كله. في 172S اثنان منها فقط.",
+ "summary_en": "Every trim device makes the air work in place of your hand, but in different ways: a tab that the pilot sets, a tab that follows the surface by itself the opposite way, a tab that moves with it, a plate bent on the ground, and a stabilizer that moves as a whole. The 172S has only two of them.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تقف أمام ذيل طائرتين. على الأولى قطعة صغيرة عند حافة دفة الارتفاع. وعلى الثانية قطعة تشبهها تماماً، لكنها تتحرك وحدها كلما حرّكت الذيل بيدك. الشكل واحد والعمل متضاد: الأولى تريح يد الطيار، والثانية قد تثقلها عمداً.\n\nمن يعرف طائرة واحدة فقط يظن أن كل لسان لسان موازنة. وهذا الظن خطر على من يفحص أو يطير طرازاً جديداً.",
+   "text_en": "You are standing in front of the tails of two aircraft. On the first there is a small piece at the edge of the elevator. On the second there is a piece that looks just the same, but it moves by itself whenever you move the tail by hand. The shape is one and the jobs are opposite: the first rests the pilot's hand, the second may load it on purpose.\n\nSomeone who knows only one aircraft thinks that every tab is a trim tab. That is a dangerous idea for anyone who inspects or flies a new model."
+  },
+  {
+   "type": "text",
+   "heading": "مبدأ واحد: دفعة صغيرة بذراع طويلة",
+   "heading_en": "One principle: a small push on a long arm",
+   "text": "اللسان سطح صغير عند الطرف الخلفي لسطح تحكم. هو صغير، لكنه بعيد عن مفصلة السطح، فتكفي دفعة هواء صغيرة عليه لتدير السطح كله (راجع العزم في الدرس P110).\n\nالقاعدة: اللسان النازل يدفعه الهواء إلى أعلى، فيرفع معه مؤخرة السطح. واللسان المرتفع يدفع المؤخرة إلى أسفل. لذلك يتحرك لسان الموازنة (Trim tab) عكس السطح الذي يمسكه.",
+   "text_en": "A tab is a small surface at the trailing edge of a control surface. It is small, but it is far from the hinge of that surface, so a small push of the air on it is enough to turn the whole surface (see the moment in lesson P110).\n\nThe rule: the air pushes a lowered tab up, and the trailing edge of the surface goes up with it. A raised tab pushes the trailing edge down. That is why a trim tab moves opposite to the surface that it holds."
+  },
+  {
+   "type": "steps",
+   "title": "ستة أشكال، وسؤالان لكل شكل",
+   "title_en": "Six forms, and two questions for each",
+   "items": [
+    "لسان الموازنة: يحركه الطيار بعجلة أو مفتاح، عكس السطح. يبقى مكانه حتى تغيّره.",
+    "اللسان المعادل (Balance tab): يربطه قضيب بالجزء الثابت، فيتحرك وحده عكس السطح كلما تحرك. يخفف يد الطيار على سطح ثقيل الحركة.",
+    "اللسان المعاكس (Anti-servo tab): يعبر القضيب إلى الجهة الأخرى، فيتحرك اللسان مع السطح في الاتجاه نفسه ويقاومه. تجده على الذيل المتحرك كله (Stabilator)، لأن هذا الذيل خفيف وحساس أكثر مما يجب.",
+    "اللسان المؤازر (Servo tab): يد الطيار تحرك اللسان وحده، والهواء على اللسان يحرك السطح الكبير. تجده على الطائرات الكبيرة.",
+    "اللسان المضبوط على الأرض (Ground-adjustable tab): صفيحة ثابتة تُثنى قليلاً على الأرض، ثم تُجرَّب الطائرة، ثم تُثنى من جديد إن لزم.",
+    "المثبت القابل للضبط (Adjustable stabilizer): لا لسان. برغي رافع يميل المثبت الأفقي كله، فيتغير حمل الذيل من أصله."
+   ],
+   "items_en": [
+    "Trim tab: the pilot moves it with a wheel or a switch, opposite to the surface. It stays there until you change it.",
+    "Balance tab: a rod ties it to the fixed part, so it moves by itself opposite to the surface whenever that moves. It lightens the pilot's hand on a heavy surface.",
+    "Anti-servo tab: the rod crosses to the other side, so the tab moves with the surface, the same way, and resists it. You find it on a one-piece moving tail (stabilator), because such a tail is too light and sensitive.",
+    "Servo tab: the pilot's hand moves only the tab, and the air on the tab moves the large surface. You find it on large aircraft.",
+    "Ground-adjustable tab: a fixed plate that is bent a little on the ground; then the aircraft is flown, and the plate is bent again if needed.",
+    "Adjustable stabilizer: no tab. A jackscrew tilts the whole horizontal stabilizer, so the tail load changes at its source."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "tab_family",
+   "caption": "اليد نفسها، وأربعة ذيول",
+   "caption_en": "The same hand, four tails",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "ترفع مؤخرة أربعة ذيول معاً. انظر إلى الشريط: الحمل على يدك ليس واحداً. الخط المتقطع هو الحمل بلا لسان.",
+     "text_en": "You raise the trailing edges of four tails together. Look at the bar: the load on your hand is not the same. The dashed line is the load without a tab."
+    },
+    {
+     "at": 0.14,
+     "show": 0.31,
+     "text": "لسان الموازنة: تشدّ أولاً، ثم تضبطه أنت بالعجلة. ينزل، فيدفعه الهواء إلى أعلى، ويزول الحمل.",
+     "text_en": "Trim tab: you pull first, then you set it yourself with the wheel. It goes down, the air pushes it up, and the load is gone."
+    },
+    {
+     "at": 0.33,
+     "show": 0.49,
+     "text": "اللسان المعادل: القضيب يدفعه إلى أسفل وحده كلما ارتفع السطح. يساعدك الهواء، فيصغر الحمل ولا يزول.",
+     "text_en": "Balance tab: the rod pushes it down by itself whenever the surface goes up. The air helps you, so the load gets smaller but does not go away."
+    },
+    {
+     "at": 0.51,
+     "show": 0.67,
+     "text": "اللسان المعاكس: القضيب يعبر إلى الجهة الأخرى، فيرتفع اللسان مع الذيل. الهواء يدفعه ضدك، ويكبر الحمل عمداً.",
+     "text_en": "Anti-servo tab: the rod crosses to the other side, so the tab rises with the tail. The air pushes it against you, and the load grows on purpose."
+    },
+    {
+     "at": 0.69,
+     "show": 0.84,
+     "text": "المثبت القابل للضبط: لا لسان. البرغي ينزل مقدمة المثبت كله، فيزول الحمل.",
+     "text_en": "Adjustable stabilizer: no tab. The screw lowers the nose of the whole stabilizer, and the load is gone."
+    },
+    {
+     "at": 0.88,
+     "show": 1,
+     "text": "وفي 172S؟ لسان الموازنة في الأعلى، تضبطه من المقعد. ولدفة الاتجاه لسان يُثنى على الأرض.",
+     "text_en": "And in the 172S? The trim tab at the top, which you set from the seat. The rudder has a tab that is bent on the ground."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الموجود في 172S؟",
+   "heading_en": "What does the 172S have?",
+   "text": "اثنان فقط، بحسب كتيب المعلومات. الأول لسان موازنة على دفة الارتفاع، تحركه عجلة مركّبة عمودياً في الوسط. لفّها إلى الأمام ينزل الأنف، ولفّها إلى الخلف يرفعه. والثاني لسان في أسفل الحافة الخلفية لدفة الاتجاه، يُضبط على الأرض فقط.\n\nاستعمال العجلة في الدرس P107، وفحص اتجاه اللسان في الدرس E049. وما ينقص هنا معلومة أيضاً: لا موازنة للجنيحات من المقعد، ولا لدفة الاتجاه. فإذا احتاجت الطائرة دواسة في الصعود، فقدمك هي أداة الموازنة.",
+   "text_en": "Only two, according to the information manual. The first is a trim tab on the elevator, moved by a wheel mounted vertically in the middle. Rolling it forward lowers the nose, rolling it aft raises it. The second is a tab at the bottom of the trailing edge of the rudder, and it is set only on the ground.\n\nThe use of the wheel is in lesson P107, and the check of the tab's direction is in lesson E049. What is missing is information too: there is no trim for the ailerons from the seat, and none for the rudder. If the aircraft needs a pedal in the climb, your foot is the trim device."
+  },
+  {
+   "type": "show3d",
+   "label": "لسانان على ذيل 172S: واحد من المقعد وواحد من الأرض",
+   "label_en": "Two tabs on the 172S tail: one set from the seat, one on the ground",
+   "parts": [
+    "elevator_trim_tab",
+    "trim_tab_pushrod",
+    "rudder_fixed_tab",
+    "elevator"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "عجلة الموازنة ومؤشرها",
+   "label_en": "The trim wheel and its indicator",
+   "panel": "classic",
+   "hotspots": [
+    "trim_wheel_indicator",
+    "control_wheel"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تثنِ لساناً بيدك",
+   "title_en": "Do not bend a tab by hand",
+   "text": "لسان دفة الارتفاع سطح متحرك له مفصلة وقضيب، فثنيه يفسده. ولسان دفة الاتجاه يُثنى فعلاً، لكن هذا عمل صيانة، وله حدوده في دليل الصيانة، ثم يُجرَّب بالطيران. إن لاحظت أن الطائرة تنحرف دائماً إلى جهة واحدة في الطيران المستوي، فاكتب الملاحظة وسلّمها إلى الفني.",
+   "text_en": "The elevator tab is a moving surface with a hinge and a rod, so bending it ruins it. The rudder tab really is bent, but that is maintenance work with its limits in the maintenance manual, and then it is tried in flight. If you notice that the aircraft always drifts to one side in level cruise, write it down and give it to the technician."
+  },
+  {
+   "type": "check",
+   "q_ar": "ترفع مؤخرة ذيل طائرة غريبة بيدك، فيرتفع اللسان عند طرفه أيضاً، أكثر من الذيل. أي لسان هذا، وماذا سيشعر الطيار؟",
+   "q_en": "You lift the trailing edge of an unfamiliar aircraft's tail by hand, and the tab at its edge rises too, more than the tail does. Which tab is it, and what will the pilot feel?",
+   "a_ar": "لسان معاكس. الهواء يدفع اللسان المرتفع إلى أسفل، أي ضد حركة الطيار. فيشعر بمقاومة تزيد كلما زاد تحريك المقود، ولا يبالغ في الحركة.",
+   "a_en": "An anti-servo tab. The air pushes the raised tab down, that is, against the pilot's movement. So he feels a resistance that grows as he moves the wheel further, and he does not overdo it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: أن الموازنة تزيد قدرة دفة الارتفاع. هي تمسك الموضع بدلاً عنك فقط. والثاني: أن حركة اللسان وحده أثناء جولة الفحص عطل دائماً. في طائرات أخرى هي عمله الطبيعي، وفي 172S ليست كذلك. والثالث: أن تتوقع في كل طائرة عجلة في المكان نفسه. في بعضها ذراع تدوير، وفي بعضها مفتاح كهربائي.\n\nالخلاصة: انظر إلى اللسان واسأل: من يحركه؟ وهل يذهب مع السطح أم ضده؟ ضده يعني راحة لليد، ومعه يعني مقاومة لها.",
+   "text_en": "First mistake: trim adds to the power of the elevator. It only holds the position in your place. Second: a tab that moves by itself on the walk-around is always a fault. In other aircraft it is the normal job of the tab; in the 172S it is not. Third: expecting a wheel in the same place in every aircraft. Some have a crank, and some have an electric switch.\n\nIn short: look at the tab and ask: what moves it? Does it go with the surface or against it? Against means rest for the hand, with means resistance to it."
+  }
+ ],
+ "key_terms": [
+  "trim_tab",
+  "balance_tab",
+  "anti_servo_tab",
+  "servo_tab",
+  "ground_adjustable_tab",
+  "adjustable_stabilizer",
+  "stabilator",
+  "trim_wheel"
+ ],
+ "facts_used": [],
+ "parts": [
+  "elevator_trim_tab",
+  "trim_tab_pushrod",
+  "rudder_fixed_tab",
+  "elevator",
+  "trim_wheel_indicator"
+ ],
+ "cockpit": [
+  "trim_wheel_indicator",
+  "control_wheel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يميّز اللسان المعادل من لسان الموازنة؟",
+   "q_en": "What sets a balance tab apart from a trim tab?",
+   "choices_ar": [
+    "يوجد على الجناح فقط",
+    "يتحرك مع السطح في الاتجاه نفسه",
+    "يتحرك وحده كلما تحرك السطح، لأن قضيباً يربطه بالجزء الثابت",
+    "لا يؤثر فيه الهواء"
+   ],
+   "choices_en": [
+    "It is found only on the wing",
+    "It moves with the surface, the same way",
+    "It moves by itself whenever the surface moves, because a rod ties it to the fixed part",
+    "The air has no effect on it"
+   ],
+   "answer": 2,
+   "explain_ar": "الاثنان يتحركان عكس السطح. الفرق في من يحركهما.",
+   "explain_en": "Both move opposite to the surface. The difference is what moves them."
+  },
+  {
+   "q_ar": "لماذا يضع المصمم لساناً معاكساً على ذيل متحرك كله؟",
+   "q_en": "Why does a designer put an anti-servo tab on a one-piece moving tail?",
+   "choices_ar": [
+    "ليقلل حساسية الذيل ويعطي الطيار مقاومة يشعر بها",
+    "ليجعل الذيل أخف على اليد",
+    "ليرفع سرعة الطائرة",
+    "ليحل محل دفة الاتجاه"
+   ],
+   "choices_en": [
+    "To make the tail less sensitive and give the pilot a resistance to feel",
+    "To make the tail lighter on the hand",
+    "To make the aircraft faster",
+    "To replace the rudder"
+   ],
+   "answer": 0,
+   "explain_ar": "اللسان يذهب مع الذيل، فيدفعه الهواء عائداً نحو الوسط.",
+   "explain_en": "The tab goes with the tail, so the air pushes the tail back toward the middle."
+  },
+  {
+   "q_ar": "كيف تُضبط الموازنة الاتجاهية في 172S؟",
+   "q_en": "How is the yaw trim of the 172S set?",
+   "choices_ar": [
+    "بمفتاح على المقود",
+    "بعجلة ثانية بين المقعدين",
+    "تضبط نفسها في الطيران",
+    "بثني لسان دفة الاتجاه على الأرض، وهو عمل صيانة"
+   ],
+   "choices_en": [
+    "With a switch on the control wheel",
+    "With a second wheel between the seats",
+    "It sets itself in flight",
+    "By bending the rudder tab on the ground, which is maintenance work"
+   ],
+   "answer": 3,
+   "explain_ar": "اللسان في أسفل الحافة الخلفية لدفة الاتجاه يُضبط على الأرض فقط.",
+   "explain_en": "The tab at the bottom of the rudder's trailing edge is set only on the ground."
+  },
+  {
+   "q_ar": "تلفّ عجلة الموازنة في 172S إلى الخلف. إلى أين يتحرك اللسان؟",
+   "q_en": "You roll the trim wheel of a 172S aft. Which way does the tab move?",
+   "choices_ar": [
+    "إلى أعلى، فينزل الأنف",
+    "إلى أسفل، فترتفع مؤخرة الدفة ويرتفع الأنف",
+    "لا يتحرك حتى تشد المقود",
+    "إلى جهة دفة الاتجاه"
+   ],
+   "choices_en": [
+    "Up, so the nose goes down",
+    "Down, so the trailing edge of the elevator goes up and the nose rises",
+    "It does not move until you pull the wheel",
+    "Toward the rudder"
+   ],
+   "answer": 1,
+   "explain_ar": "اللسان يتحرك عكس الدفة. نزوله يرفع مؤخرتها، فينزل الذيل ويرتفع الأنف.",
+   "explain_en": "The tab moves opposite to the elevator. When it goes down the trailing edge goes up, the tail goes down and the nose rises."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, Trim Systems, Figures 6-20 to 6-23, p. 6-10 to 6-12"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, Tabs, p. 5-44 and 5-45"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, Tabs, Figures 1-69 to 1-73 and 1-76, p. 1-30 to 1-33"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Airframe, Flight Controls and Trim System, p. 7-6 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

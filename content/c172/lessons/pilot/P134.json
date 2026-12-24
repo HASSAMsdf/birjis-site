@@ -1,0 +1,312 @@
+{
+ "id": "P134",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 134,
+ "title_ar": "حرارة الهواء الخارجي",
+ "title_en": "Outside air temperature",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يحدد من أين تأتي قراءة OAT في 172S بنوعي اللوحة.",
+  "أن يحسب الحرارة القياسية لارتفاع ما ويقارنها بالقراءة.",
+  "أن يشرح لماذا قد تزيد الحرارة مع الارتفاع، ولماذا يخطئ من يحسب مستوى التجمد من المتوسط.",
+  "أن يستعمل القراءة في الأداء والسرعة الحقيقية وتجنب الجليد."
+ ],
+ "objectives_en": [
+  "Say where the OAT reading of the 172S comes from, on both kinds of panel.",
+  "Work out the standard temperature for an altitude and compare it with the reading.",
+  "Explain why temperature can rise with altitude, and why working out the freezing level from the average can be wrong.",
+  "Use the reading for performance, for true airspeed and for keeping out of ice."
+ ],
+ "summary_ar": "رقم صغير في أسفل الشاشة تأتي منه ثلاثة قرارات: طول المدرج، والسرعة الحقيقية، والجليد. من أين يأتي، وكيف يتغير مع الارتفاع، ولماذا لا تثق بالمتوسط وحده.",
+ "summary_en": "A small number at the bottom of the display feeds three decisions: runway length, true airspeed and ice. Where it comes from, how it changes with altitude, and why you do not trust the average alone.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في أسفل الشاشة رقم صغير لا ينظر إليه كثير من الطلاب: حرارة الهواء الخارجي (Outside air temperature)، ويُكتب OAT. من هذا الرقم تأتي ثلاثة قرارات: كم من المدرج تحتاج، وكم سرعتك الحقيقية، وهل يتكون الجليد على الجناح في الغيمة التي أمامك.\n\nومن يعرف كيف تتغير الحرارة مع الارتفاع يقرأ الرقم القادم قبل أن يظهر.",
+   "text_en": "At the bottom of the display is a small number that many students never look at: the outside air temperature, written OAT. Three decisions come from this number: how much runway you need, what your true speed is, and whether ice will form on the wing in the cloud ahead of you.\n\nAnd whoever knows how temperature changes with altitude reads the next number before it appears."
+  },
+  {
+   "type": "text",
+   "heading": "من أين يأتي الرقم؟",
+   "heading_en": "Where does the number come from?",
+   "text": "في كثير من الطائرات الخفيفة مقياس بسيط: شريط من معدنين ملفوف كالنابض، يلتف أو ينفك مع الحرارة فيدير مؤشراً. شرح الدرس E107 هذا الشريط.\n\nأما 172S ذات الشاشات ففي أعلى مقصورتها مجس حرارة (Temperature probe) يلامسه الهواء. يرسل قراءته إلى حاسوب بيانات الهواء (Air data computer)، ومنه إلى نافذة OAT على الحافة السفلى للشاشة الرئيسية. وفي اللوحة التقليدية تقرؤها من الجهاز الرقمي في أعلى يسار اللوحة، مع الساعة والجهد.",
+   "text_en": "Many light aircraft have a simple gauge: a strip of two metals wound like a spring, which winds or unwinds with temperature and so turns a pointer. Lesson E107 explained this strip.\n\nThe 172S with displays has a temperature probe on top of the cabin, out in the air. It sends its reading to the air data computer, and from there it goes to the OAT window on the lower edge of the main display. On the round-gauge panel you read it from the digital unit at the upper left, with the clock and the voltage."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الساعة وحرارة الهواء في اللوحة التقليدية",
+   "label_en": "Show in the cockpit: the clock and air temperature on the round-gauge panel",
+   "panel": "classic",
+   "hotspots": [
+    "clock_oat_voltmeter",
+    "asi"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ينقص مع الارتفاع، في المتوسط",
+   "heading_en": "It falls with altitude, on average",
+   "text": "في الجو القياسي (Standard atmosphere) تبدأ الحرارة عند سطح البحر من {{fact:isa.sl_temp_c}}، ثم تنقص {{fact:isa.temp_lapse}}. فبعد ثلاث خطوات، كل خطوة ألف قدم، يكون الحساب 15 − 2 × 3 = 9. بهذا الحساب تعرف إن كان هواء اليوم أدفأ من القياسي أو أبرد.\n\nلكن هذا متوسط، ولا يتحقق بالضبط إلا نادراً. قد تثبت الحرارة في طبقة كاملة، وقد تزيد مع الارتفاع، وهذا الانقلاب الحراري (Temperature inversion). ويتكوّن كثيراً فوق اليابسة في ليلة صافية هادئة الريح: تبرد الأرض بسرعة ويبرد معها الهواء الملامس لها، ويبقى ما فوقه أدفأ.",
+   "text_en": "In the standard atmosphere the temperature starts at {{fact:isa.sl_temp_c}} at sea level and then falls {{fact:isa.temp_lapse}}. So after three steps of a thousand feet each, the sum is 15 − 2 × 3 = 9. With this sum you know whether today's air is warmer or colder than standard.\n\nBut this is an average, and it is seldom exactly true. The temperature can stay the same through a whole layer, and it can even rise with altitude: this is a temperature inversion. It often forms over land on a clear night with little wind: the ground cools fast and cools the air that touches it, while the air above stays warmer."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "sounding_climb",
+   "caption": "صباح بارد صافٍ: ما يقرؤه المجس، لا ما يقوله المتوسط",
+   "caption_en": "A cold clear morning: what the probe reads, not what the average says",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "الخط المتقطع هو الجو القياسي: ينقص كلما صعدت. والنقطة هي ما يقرؤه المجس الآن، وهو أبرد بكثير.",
+     "text_en": "The dashed line is the standard atmosphere: it falls as you climb. The dot is what the probe reads now, and it is much colder."
+    },
+    {
+     "at": 0.17,
+     "show": 0.315,
+     "text": "تصعد فتزيد الحرارة بدل أن تنقص: الأرض بردت في الليل، والهواء فوقها أدفأ منها.",
+     "text_en": "You climb, and the temperature goes up instead of down: the ground cooled overnight, and the air above is warmer than it."
+    },
+    {
+     "at": 0.33,
+     "show": 0.53,
+     "text": "ثم تنقص، وتصل إلى التجمد في ارتفاع أخفض بكثير من الذي يعطيه الخط القياسي، وهو الدائرة الفارغة.",
+     "text_en": "Then it falls, and you reach freezing far lower than the standard line says, which is the empty circle."
+    },
+    {
+     "at": 0.56,
+     "show": 0.71,
+     "text": "غيمة وحرارة تحت الصفر: يتكون الجليد على الحواف الأمامية. من وثق بالمتوسط لم يتوقعه هنا.",
+     "text_en": "A cloud and a temperature below zero: ice forms on the leading edges. Whoever trusted the average did not expect it here."
+    },
+    {
+     "at": 0.76,
+     "show": 0.85,
+     "text": "تنزل إلى هواء حرارته فوق الصفر، وقد رأيته في طريقك صاعداً. القراءة تقول لك أين هو.",
+     "text_en": "You descend to air above freezing, which you met on the way up. The reading tells you where it is."
+    },
+    {
+     "at": 0.88,
+     "show": 1,
+     "text": "بعد الظهر سخنت الأرض والهواء القريب منها، واختفى الانقلاب. وفي الأعلى لم يتغير شيء يُذكر.",
+     "text_en": "In the afternoon the ground and the air near it have warmed, and the inversion is gone. Higher up almost nothing has changed."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ثلاثة استعمالات للرقم",
+   "title_en": "Three uses of the number",
+   "items": [
+    "الأداء: تدخل جداول الإقلاع والصعود بالارتفاع الضغطي والحرارة. هواء أدفأ يعني كثافة أقل ومدرجاً أطول، راجع الدرس P040.",
+    "السرعة الحقيقية: السرعة المبينة نفسها تعني سرعة حقيقية أعلى حين يكون الهواء أدفأ أو أعلى. الحاسوب يحسبها من الضغط والحرارة.",
+    "الجليد: رطوبة مرئية وحرارة عند التجمد أو دونه تعني خطر جليد، راجع الدرس P049."
+   ],
+   "items_en": [
+    "Performance: you enter the takeoff and climb tables with pressure altitude and temperature. Warmer air means less density and more runway, see lesson P040.",
+    "True airspeed: the same indicated airspeed means a higher true airspeed when the air is warmer or higher. The computer works it out from pressure and temperature.",
+    "Ice: visible moisture and a temperature at or below freezing mean a risk of ice, see lesson P049."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "كيف تفعلها في اللوحة التقليدية؟",
+   "title_en": "How do you do it on the round-gauge panel?",
+   "text": "في عداد السرعة التقليدي في 172S نافذة صغيرة في الأعلى وزر في أسفل اليسار. تدير الزر حتى يقابل الارتفاع الضغطي حرارة الهواء، فتقرأ السرعة الحقيقية من النافذة السفلى. أما مع الشاشات فالحاسوب يفعل ذلك في كل لحظة.",
+   "text_en": "The round airspeed indicator of the 172S has a small window at the top and a knob at the lower left. You turn the knob until the pressure altitude lines up with the air temperature, and you read the true airspeed in the lower window. With displays, the computer does this at every moment."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: مأخذ الضغط والشاشات، ومنهما ومن المجس تأتي السرعة الحقيقية",
+   "label_en": "Show on the airplane: the pressure pickup and the displays; with the probe they give the true airspeed",
+   "parts": [
+    "pitot_static",
+    "g1000_displays_gi275"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "صفر على الشاشة ليس حداً آمناً",
+   "title_en": "Zero on the display is not a safe line",
+   "text": "الرقم حرارة الهواء، لا حرارة الجناح. طائرة نزلت من هواء بارد جداً تبقى قشرتها باردة مدة، وقد يتكون عليها جليد والهواء أدفأ من التجمد بقليل. والطيران في ظروف تجمد معروفة ممنوع في 172S. وإذا دخلتها بلا قصد، فدليلها يطلب أن تعود أو تغيّر الارتفاع إلى حرارة لا تساعد على الجليد.",
+   "text_en": "The number is the temperature of the air, not of the wing. An airplane that has come down from very cold air keeps a cold skin for a while, and ice can form on it with the air slightly warmer than freezing. Flight into known icing conditions is prohibited in the 172S. If you enter them by accident, its handbook tells you to turn back or to change altitude to a temperature that helps ice less."
+  },
+  {
+   "type": "check",
+   "q_ar": "تصعد في صباح صافٍ، والقراءة زادت بدل أن تنقص. هل المجس معطل؟",
+   "q_en": "You are climbing on a clear morning and the reading has gone up instead of down. Is the probe faulty?",
+   "a_ar": "غالباً لا. مررت في انقلاب حراري: الأرض بردت ليلاً وبرّدت الهواء الملامس لها. واصل المراقبة، فستعود القراءة إلى النقصان فوقه.",
+   "a_en": "Probably not. You have passed through a temperature inversion: the ground cooled overnight and cooled the air that touches it. Keep watching; above it the reading will start to fall again."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تحسب مستوى التجمد من المتوسط وتطير بلا أن تنظر إلى القراءة. وأن تأخذ حرارة الصباح لإقلاع بعد الظهر. وأن تدخل جدولاً بالمئوي ورقمك بالفهرنهايت. وأن تنظر إلى الرقم مرة واحدة قبل الإقلاع ثم تنساه.",
+   "text_en": "Working out the freezing level from the average and then flying without looking at the reading. Using the morning's temperature for an afternoon takeoff. Entering a Celsius table with a Fahrenheit number. Looking at the number once before takeoff and then forgetting it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "حرارة الهواء الخارجي رقم صغير يدخل في الأداء وفي السرعة الحقيقية وفي قرار الجليد. تنقص مع الارتفاع في المتوسط، لكن هواء اليوم له خطه الخاص، وقد يزيد أولاً ثم ينقص. احسب ما تتوقعه، ثم صدّق ما تقرؤه. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "The outside air temperature is a small number that goes into performance, into true airspeed and into the decision about ice. It falls with altitude on average, but today's air has a line of its own, and it may rise first and then fall. Work out what you expect, and then believe what you read. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "outside_air_temperature",
+  "temperature_probe",
+  "temperature_inversion",
+  "freezing_level",
+  "standard_atmosphere",
+  "adc",
+  "bimetallic_thermometer",
+  "true_airspeed",
+  "indicated_airspeed",
+  "pressure_altitude",
+  "structural_icing"
+ ],
+ "facts_used": [
+  "isa.sl_temp_c",
+  "isa.temp_lapse",
+  "temp.water_freeze_c"
+ ],
+ "parts": [
+  "pitot_static",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "clock_oat_voltmeter",
+  "asi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين مجس حرارة الهواء في 172S ذات الشاشات؟",
+   "q_en": "Where is the air temperature probe on the 172S with displays?",
+   "choices_ar": [
+    "في مدخل هواء المحرك",
+    "تحت الذيل",
+    "في أعلى المقصورة",
+    "داخل أنبوب البيتو"
+   ],
+   "choices_en": [
+    "In the engine air inlet",
+    "Under the tail",
+    "On top of the cabin",
+    "Inside the pitot tube"
+   ],
+   "answer": 2,
+   "explain_ar": "المجس في أعلى المقصورة، ويتصل بحاسوب بيانات الهواء.",
+   "explain_en": "The probe is on top of the cabin and is connected to the air data computer."
+  },
+  {
+   "q_ar": "في الجو القياسي، كم الحرارة المئوية بعد خمس خطوات كل منها ألف قدم فوق سطح البحر؟",
+   "q_en": "In the standard atmosphere, what is the Celsius temperature five steps of a thousand feet above sea level?",
+   "choices_ar": [
+    "5",
+    "10",
+    "15",
+    "25"
+   ],
+   "choices_en": [
+    "5",
+    "10",
+    "15",
+    "25"
+   ],
+   "answer": 0,
+   "explain_ar": "تبدأ من 15 وتطرح درجتين في كل خطوة: 15 − 2 × 5 = 5.",
+   "explain_en": "You start at 15 and take away two degrees at each step: 15 − 2 × 5 = 5."
+  },
+  {
+   "q_ar": "متى يتكوّن الانقلاب الحراري الملامس للأرض عادةً؟",
+   "q_en": "When does a temperature inversion at the ground usually form?",
+   "choices_ar": [
+    "ظهر يوم مشمس",
+    "في عاصفة رعدية",
+    "في ريح قوية",
+    "في ليلة صافية هادئة الريح"
+   ],
+   "choices_en": [
+    "At noon on a sunny day",
+    "In a thunderstorm",
+    "In a strong wind",
+    "On a clear night with little wind"
+   ],
+   "answer": 3,
+   "explain_ar": "تشع الأرض حرارتها وتبرد أسرع من الهواء الذي فوقها، والريح الضعيفة لا تخلطهما.",
+   "explain_en": "The ground radiates its heat and cools faster than the air above, and the light wind does not mix them."
+  },
+  {
+   "q_ar": "السرعة المبينة ثابتة والارتفاع الضغطي ثابت، ودخلت هواء أدفأ. ماذا يحدث للسرعة الحقيقية؟",
+   "q_en": "The indicated airspeed and the pressure altitude are constant, and you enter warmer air. What happens to the true airspeed?",
+   "choices_ar": [
+    "تنقص",
+    "تزيد",
+    "تصير صفراً",
+    "لا علاقة لها بالحرارة"
+   ],
+   "choices_en": [
+    "It falls",
+    "It rises",
+    "It becomes zero",
+    "It has nothing to do with temperature"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء الأدفأ أقل كثافة، فتحتاج سرعة حقيقية أعلى لتعطي الضغط نفسه في الأنبوب.",
+   "explain_en": "Warmer air is less dense, so it takes a higher true airspeed to give the same pressure in the tube."
+  },
+  {
+   "q_ar": "القراءة فوق التجمد بقليل، وقد نزلت الآن من هواء بارد جداً إلى مطر خفيف. ما الصحيح؟",
+   "q_en": "The reading is slightly above freezing, and you have just come down from very cold air into light rain. What is right?",
+   "choices_ar": [
+    "الجليد مستحيل فوق الصفر",
+    "قد تكون قشرة الطائرة أبرد من التجمد، فراقب الجليد",
+    "الرقم حرارة الجناح",
+    "أطفئ تسخين البيتو"
+   ],
+   "choices_en": [
+    "Ice is impossible above zero",
+    "The skin of the airplane may be colder than freezing, so watch for ice",
+    "The number is the temperature of the wing",
+    "Turn the pitot heat off"
+   ],
+   "answer": 1,
+   "explain_ar": "المجس يقيس الهواء. وقشرة طائرة بردت في الأعلى تحتاج وقتاً حتى تسخن.",
+   "explain_en": "The probe measures the air. The skin of an airplane that has cooled up high takes time to warm."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Outside Air Temperature (OAT) Gauge, p. 8-28; Air Data Computer, p. 8-14"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 5, Temperature Variations with Altitude, pp. 5-11 to 5-12; Chapter 20, Structural Icing, pp. 20-3 to 20-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Clock / O.A.T. Indicator, p. 7-62; Air Data Computer, p. 7-64"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Inadvertent Icing Encounter, p. 3-9; Section 7, Airspeed Indicator, p. 7-42; Clock / O.A.T. Indicator, p. 7-46"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

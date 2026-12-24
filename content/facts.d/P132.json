@@ -1,0 +1,11 @@
+[
+ {
+  "key": "phak.earth_rate",
+  "value": 15,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Heading Indicator, p. 8-20",
+  "status": "needs_review",
+  "note": "دوران الأرض في كل ساعة، وهو الخطأ الذي قد يظهر في مؤشر الاتجاه بعد ساعة؛ والرقم نفسه في IFH p. 5-20."
+ }
+]

@@ -1,0 +1,34 @@
+// E120: the tip of a screwdriver in the head of a screw, from above (left) and cut from the side (right): a blade half as wide as the slot tears it, one that fills it turns it;
+// a blunt cross tip goes to the bottom of its own recess and sticks high in the pointed one, then slips. Unit: the radius of the head.
+import { seg, segLin, lerp, alpha, mix, tags, line, arrow, disc, poly, fade, label, at, box, D2R, PI2 } from "../draw.js";
+export default {
+  id: "screw_bite", kind: "diagram", dur: 22,
+  labels: { "نصل ضيق": "Narrow blade", "نصل يملأ الشق": "Blade fills the slot", "المفك المناسب": "The right tip", "المفك الخاطئ": "The wrong tip", "من فوق": "From above", "مقطع": "Section", "حافة ممزقة": "Torn edge", "إلى القاع": "To the bottom", "فراغ": "Gap", "رأس تالف": "Ruined head" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const R = Math.min(W * 0.225, H * 0.33), ax = W * 0.26, ay = H * 0.56, bx = W * 0.75, u = Math.min(R * 0.86, H * 0.27), by = H * 0.56, T = tags(g, W, H, C, env), st = mix(C.panel, C.struct, 0.72), ed = mix(C.panel, C.ink, 0.8), B = mix(C.panel, C.ctrl, 0.62), A = C.accent, X = C.power;
+    const ph = (a, b) => Math.min(a ? segLin(p, a + 0.006, a + 0.016) : 1, 1 - segLin(p, b, b + 0.008)), hd = (t, c) => T.keep(label(g, env.t(t), W / 2, 18, { s: 15, w: 700, c: c || C.ink })), Q = (x, y) => [bx + x * u, by + y * u];
+    label(g, env.t("من فوق"), ax, H - 14, { s: 12, c: C.muted }); label(g, env.t("مقطع"), bx, H - 14, { s: 12, c: C.muted }); T.keep([0, H - 26, W, 26]); line(g, [[W / 2, 44], [W / 2, H - 34]], C.line, 1.2);
+    const rect = (l, t, c, e) => { const q = [[-l, -t], [l, -t], [l, t], [-l, t]].map((q) => q.map((v) => v * R)); poly(g, q, c, e, 1.5); };
+    const turnArrow = (a, c) => { const r = R * 1.16, q = []; for (let i = 0; i <= 12; i++) q.push([ax + r * Math.cos((-70 + i * 4) * D2R), ay + r * Math.sin((-70 + i * 4) * D2R)]); line(g, q, c, 3); arrow(g, ...q[10], ...q[12], c, 3, 10); };
+    const push = (x, y, s, k, a, c) => at(ax, ay, a * D2R, () => { arrow(g, x * R, y * R, x * R, (y + s * k) * R, c, 3.6, 9); disc(g, x * R, y * R, 4, c); }, g);
+    // the head cut in two, w its recess [half width, depth] ...; the shank with its thread
+    const cut = (rec, y = 0.12, z = 0.68) => { poly(g, [...(rec[0][0] > -1 ? [[-1, 0]] : []), ...rec, ...(rec[0][0] > -1 ? [[1, 0]] : []), [1, y], [0.42, z], [0.42, 1.36], [-0.42, 1.36], [-0.42, z], [-1, y]].map((q) => Q(...q)), st, ed, 2); for (let i = 0; i < 5; i++) { const y = 0.86 + i * 0.12; line(g, [Q(-0.42, y), Q(0.42, y - 0.07)], alpha(C.ink, 0.35), 1.2); } };
+    // 1, 2: the flat blade, w half its width, a the head's angle, b the blade's
+    const flat = (w, t, a, b, f, c) => { disc(g, ax, ay, R, st, ed, 2); at(ax, ay, a * D2R, () => { rect(0.995, 0.13, C.bg, ed); disc(g, 0, -R * 0.6, 3, C.ink); }, g); for (let i = 0; i <= 6; i++) if (b - a > 6) at(ax, ay, lerp(a + 5, b, i / 6) * D2R, () => rect(w, t, C.bg), g); at(ax, ay, b * D2R, () => rect(w, t, B, C.ctrl), g); if (f > 0) { push(w, t, 1, f, b, c); push(-w, -t, -1, f, b, c); }
+      poly(g, [[-1, 0], [1, 0], [1, 0.4], [-1, 0.4]].map((q) => Q(...q)), mix(C.panel, C.struct, 0.3), C.muted, 1.4); cut([[-1, 0.36], [1, 0.36]], 0.72, 0.72); poly(g, [[-w, 0.35], [w, 0.35], [w, -0.12], [w * 0.62 + 0.05, -0.62], [0.24, -0.9], [0.24, -1.42], [-0.24, -1.42], [-0.24, -0.9], [-w * 0.62 - 0.05, -0.62], [-w, -0.12]].map((q) => Q(...q)), B, C.ctrl, 2); };
+    let v;
+    if ((v = ph(0, 0.24)) > 0) fade(g, v, () => { hd("نصل ضيق", X); const b = 5.4 * seg(p, 0.03, 0.07) + 15 * seg(p, 0.12, 0.2); flat(0.48, 0.085, 0, b, 0.46 * seg(p, 0.06, 0.1), X); turnArrow(0, C.ctrl); for (const s of [-1, 1]) { const q = [Q(s * 0.52, 0.18), Q(s * 0.98, 0.18)]; line(g, q, alpha(X, 0.8), 1.5, { dash: [4, 4] }); }
+      if (b > 12) { for (const s of [-1, 1]) for (let i = 0; i < 4; i++) disc(g, ax + s * R * (0.3 + i * 0.1), ay + s * R * (0.21 + 0.03 * (i % 2)), 2, X); T("حافة ممزقة", ax, ay - R, { at: "tb", d: 5, c: X }); } });
+    if ((v = ph(0.24, 0.44)) > 0) fade(g, v, () => { hd("نصل يملأ الشق"); const a = 42 * seg(p, 0.29, 0.41); flat(0.93, 0.115, a, a + 0.9, 0.23 * seg(p, 0.26, 0.285), A); turnArrow(0, C.ctrl); });
+    // 3, 4, 5: a cross; c the half width of its middle, w of its wings; the tip's own turn b
+    const cross = (c, w, col, e, k = 0.62) => { const q = []; for (let i = 0; i < 4; i++) for (const [x, y] of [[c, -w - (c - w) * 0.5], [k, -w], [k, w], [c, w + (c - w) * 0.5]]) q.push([(x * Math.cos(i * 90 * D2R) - y * Math.sin(i * 90 * D2R)) * R, (x * Math.sin(i * 90 * D2R) + y * Math.cos(i * 90 * D2R)) * R]); poly(g, q, col, e, 1.6); };
+    const tip = (d) => poly(g, [[-0.17, 0], [0.17, 0], [0.52, -0.62], [0.52, -1.5], [-0.52, -1.5], [-0.52, -0.62]].map(([x, y]) => Q(x, y + d)), B, C.ctrl, 2);
+    if ((v = ph(0.44, 0.66)) > 0) fade(g, v, () => { hd("المفك المناسب"); const d = lerp(-0.5, 0.6, seg(p, 0.46, 0.52)), a = 45 * seg(p, 0.55, 0.64), on = seg(p, 0.515, 0.54); disc(g, ax, ay, R, st, ed, 2); at(ax, ay, a * D2R, () => { cross(0.24, 0.1, C.bg, ed); disc(g, 0, -R * 0.82, 3, C.ink); if (on > 0) fade(g, on, () => cross(0.22, 0.085, B, C.ctrl, 0.59)); if (on > 0.5) for (let i = 0; i < 4; i++) at(0, 0, i * 90 * D2R, () => disc(g, R * 0.52, R * 0.095, 4, A), g); }, g);
+      cut([[-0.52, 0], [-0.18, 0.61], [0.18, 0.61], [0.52, 0]]); tip(d); if (on > 0.5) { for (const s of [-1, 1]) line(g, [Q(s * 0.5, 0.03), Q(s * 0.18, 0.59)], A, 4); const q = Q(0, 0.62); T("إلى القاع", q[0], q[1] + u * 0.25, { at: "b", d: 3, c: A }); } turnArrow(0, a > 0 ? C.ctrl : alpha(C.ctrl, 0.25)); });
+    if ((v = ph(0.66, 2)) > 0) fade(g, v, () => { hd("المفك الخاطئ", X); const j = seg(p, 0.84, 0.94), d = lerp(-0.5, 0.488, seg(p, 0.68, 0.74)) - 0.16 * Math.sin(j * Math.PI * 3) ** 2 - 0.3 * seg(p, 0.95, 0.98), b = 100 * j, on = seg(p, 0.735, 0.76) * (1 - seg(p, 0.95, 0.975)), ch = seg(p, 0.86, 0.95); disc(g, ax, ay, R, st, ed, 2); disc(g, ax, ay - R * 0.82, 3, C.ink); at(ax, ay, 0, () => cross(0.075, 0.065, C.bg, ed, 0.6), g);
+      if (ch > 0) { const q = []; for (let i = 0; i < 60; i++) { const t = i / 60 * PI2; q.push([ax + R * Math.cos(t) * (0.14 + ch * (0.17 + 0.05 * Math.sin(i * 2.4))), ay + R * Math.sin(t) * (0.14 + ch * (0.17 + 0.05 * Math.sin(i * 2.4)))]); } poly(g, q, C.bg, X, 2); }
+      if (on > 0) fade(g, on * 0.9, () => at(ax, ay, b * D2R, () => cross(0.17, 0.06, B, C.ctrl, 0.34), g));
+      cut([[-0.5, 0], [-0.3 - 0.13 * ch, 0.3], [-0.15 - 0.12 * ch, 0.52 - 0.06 * ch], [0, 0.74], [0.15 + 0.12 * ch, 0.52 - 0.06 * ch], [0.3 + 0.13 * ch, 0.3], [0.5, 0]]); tip(d); if (on > 0.4 && !ch) { for (const s of [-1, 1]) disc(g, ...Q(s * 0.17, 0.488), 5, X); const q = Q(0, 0.6); line(g, [q, Q(0.75, 0.6)], X, 1.4); T("فراغ", q[0] + u * 0.75, q[1], { at: "rb", d: 4, c: X }); } if (ch > 0.6) T("رأس تالف", ax, ay - R, { at: "tb", d: 5, c: X }); turnArrow(0, j > 0 ? C.ctrl : alpha(C.ctrl, 0.25)); });
+  },
+};

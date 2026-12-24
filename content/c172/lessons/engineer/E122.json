@@ -1,0 +1,298 @@
+{
+ "id": "E122",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 122,
+ "title_ar": "المطارق والسنابك",
+ "title_en": "Hammers, punches and drifts",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يختار بين المطرقة الفولاذية ولينة الوجه والمدقة.",
+  "أن يضرب بوجه مستوٍ من المرفق وبنظارة واقية.",
+  "أن يميز سنابك التعليم من سنابك الإخراج من شكل أطرافها.",
+  "أن يخرج مسماراً عالقاً بالترتيب الصحيح مع سند من الخلف."
+ ],
+ "objectives_en": [
+  "Choose between a steel hammer, a soft-faced hammer and a mallet.",
+  "Strike with a flat face from the elbow, wearing safety glasses.",
+  "Tell marking punches from driving punches by the shape of their tips.",
+  "Drive out a stuck pin in the right order, with support from behind."
+ ],
+ "summary_ar": "أي مطرقة لأي سطح، ولماذا يزيد السنبك المدبب المسمار تعلقاً، ومتى تنتقل من المخروطي إلى المستقيم، وأين يُستعمل الطارد غير المعدني على 172S.",
+ "summary_en": "Which hammer for which surface, why a pointed punch makes a pin stick harder, when to go from the tapered punch to the straight one, and where a non-metallic drift is used on the 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ضربة واحدة تكفي لإتلاف قطعة",
+   "heading_en": "One blow is enough to ruin a part",
+   "text": "مسمار محوري علق في ثقبه في وصلة على 172S. أخذ أحدهم أقرب أداة مدببة وطرق عليها، فاتسع رأس المسمار وعلق أكثر. وضربة أخرى مائلة تركت حفرة في الحافة المجاورة، وصارت الحفرة بداية شق.\n\nالمطرقة تجمع قوة كبيرة في لحظة قصيرة وعلى مساحة صغيرة. عملك أن تختار ثلاثة أشياء قبل الضربة: وجه المطرقة، وشكل طرف السنبك الذي ينقل الضربة، وما يسند القطعة من الخلف.",
+   "text_en": "A pin was stuck in its hole in a joint on a 172S. Somebody took the nearest pointed tool and hammered on it; the head of the pin spread and the pin stuck even harder. And another blow, struck at a slant, left a dent in the edge beside it, and the dent became the beginning of a crack.\n\nA hammer gathers a large force into a short moment and a small area. Your job is to choose three things before the blow: the face of the hammer, the shape of the punch tip that carries the blow, and what supports the part from behind."
+  },
+  {
+   "type": "text",
+   "heading": "وجه صلب أم لين؟",
+   "heading_en": "A hard face or a soft one?",
+   "text": "المطرقة الفولاذية تطرق أداة من فولاذ: سنبكاً أو إزميلاً. ومنها المطرقة كروية الظهر (Ball-peen hammer) التي تراها في كل ورشة.\n\nالمطرقة لينة الوجه (Soft-faced hammer) وجهها من خشب أو نحاس أصفر أو رصاص أو جلد خام أو مطاط صلب أو بلاستيك. تستعملها حين تطرق سطح القطعة نفسه ولا تريد أثراً عليه. ولا تطرق بها رأس سنبك ولا برغياً ولا مسماراً، فهي التي تتلف. والمدقة (Mallet) رأسها من خشب أو جلد أو مطاط، وتصلح لتشكيل الصفائح الرقيقة دون طيات حادة.\n\nمثال على محرك 172S: غطاء علبة الأذرع المتأرجحة إذا التصق بعد فك مثبتاته يُحرَّر بطرق خفيف بمطرقة من جلد أو بلاستيك، ولا يُرفع بمفك.",
+   "text_en": "A steel hammer strikes a steel tool: a punch or a chisel. The ball-peen hammer that you see in every shop is one of them.\n\nA soft-faced hammer has a face of wood, brass, lead, rawhide, hard rubber or plastic. You use it when you strike the surface of the part itself and want no mark on it. Do not strike a punch head, a bolt or a nail with it, because the hammer is what gets ruined. A mallet has a head of wood, rawhide or rubber and is good for shaping thin sheet without sharp creases.\n\nAn example on the 172S engine: a rocker box cover that sticks after its fasteners are out is freed by light taps with a rawhide or plastic hammer, never pried off with a screwdriver."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تضرب",
+   "title_en": "How to strike",
+   "items": [
+    "تأكد أن الرأس ثابت على المقبض وأن وجهه أملس، بلا حفر ولا شظايا.",
+    "البس النظارة الواقية: معدن على معدن قد يطلق شظية.",
+    "اجعل ساعدك امتداداً للمقبض، وحرّك المرفق لا الرسغ.",
+    "اضرب بالوجه كله مستوياً على السنبك. الضربة المائلة تزلق السنبك وتجرح ما حوله."
+   ],
+   "items_en": [
+    "Check that the head is tight on the handle and that its face is smooth, with no dents or chips.",
+    "Wear safety glasses: metal on metal may throw a chip.",
+    "Make your forearm an extension of the handle, and move the elbow, not the wrist.",
+    "Strike with the whole face flat on the punch. A slanted blow makes the punch slip and scars what is around it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "السنابك: الطرف يحدد العمل",
+   "heading_en": "Punches: the tip decides the job",
+   "text": "سنبك التخطيط (Prick punch) طرفه حاد، يضع نقطة صغيرة على خط الرسم بضربة خفيفة. لا تطرقه بقوة فينحني.\n\nسنبك المركز (Center punch) أثقل وطرفه أعرض زاوية، يصنع حفرة تبدأ منها الريشة، كما في الدرس E123. ولا يُطرق حتى يتقعر المعدن حول الحفرة أو تبرز من الجهة الأخرى.\n\nالسنبك المخروطي (Drive punch) طرفه مستوٍ وجسمه يتسع نحو الأعلى، فهو قصير متين يبدأ تحريك مسمار عالق.\n\nالسنبك المستقيم (Pin punch) طرفه مستوٍ وساقه بقطر واحد، فيتبع المسمار إلى آخر الثقب. ويسمى أيضاً (Drift punch).",
+   "text_en": "A prick punch has a sharp tip and puts a small dot on a layout line with a light blow. Do not hit it hard, or it bends.\n\nA center punch is heavier and its tip has a wider angle; it makes the dent where a drill starts, as in lesson E123. It is not struck so hard that the metal sinks around the dent or the dent shows on the other side.\n\nA drive punch has a flat tip and a body that widens upward, so it is short and stout and starts a stuck pin moving.\n\nA pin punch has a flat tip and a shank of one diameter, so it follows the pin to the end of the hole. It is also called a drift punch."
+  },
+  {
+   "type": "text",
+   "heading": "مسمار عالق: الترتيب الصحيح",
+   "heading_en": "A stuck pin: the right order",
+   "text": "لا تبدأ بطرف مدبب أبداً، فهو يفتح رأس المسمار داخل الثقب ويزيده تعلقاً. ابدأ بالسنبك المخروطي لأنه لا ينثني. وحين يلامس جسمه حافة الثقب توقف، وإلا وسّعت الثقب، وأكمل بالمستقيم.\n\nوإن كان المسمار عنيداً في أوله، فضع على رأسه قطعة رقيقة من نحاس أو ألومنيوم واطرق عليها بالمطرقة حتى يتحرك.\n\nواسند القطعة من الخلف حول الثقب بخشب أو كتلة مثقوبة. بلا سند ينثني الصفيح الرقيق مع كل ضربة، ويحمل الهيكل ما لم يُصمم له.",
+   "text_en": "Never start with a pointed tip: it opens up the head of the pin inside the hole and makes it stick harder. Start with the drive punch, because it does not bend. When its body touches the edge of the hole, stop, or you will widen the hole, and go on with the pin punch.\n\nIf the pin is stubborn at the start, lay a thin piece of copper or aluminum on its head and strike that with the hammer until the pin moves.\n\nAnd support the part from behind, around the hole, with wood or a drilled block. Without support, thin sheet bends at every blow, and the structure carries what it was not designed for."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "pin_out",
+   "caption": "مقطع في ثقب فيه مسمار عالق، وتحته كتلة سند مثقوبة. ثلاثة سنابك تُجرّب عليه بالترتيب.",
+   "caption_en": "A section through a hole with a stuck pin in it, and a drilled support block below. Three punches are tried on it in turn.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "سنبك المركز مدبب: يفتح رأس المسمار إلى الجانبين فيضغط على الجدار ويعلق أكثر.",
+     "text_en": "A center punch is pointed: it opens the head of the pin sideways, which presses on the wall and sticks harder."
+    },
+    {
+     "at": 0.24,
+     "text": "مسمار سليم والسنبك المخروطي: وجهه المستوي يدفع المسمار كله، وجسمه المتين لا ينثني.",
+     "text_en": "A sound pin and the drive punch: its flat face pushes the whole pin, and its stout body does not bend."
+    },
+    {
+     "at": 0.48,
+     "text": "جسمه يتسع، والآن يلامس حافة الثقب. توقف هنا، فضربة أخرى توسّع الثقب.",
+     "text_en": "Its body widens, and now it touches the edge of the hole. Stop here: one more blow would enlarge the hole."
+    },
+    {
+     "at": 0.62,
+     "text": "السنبك المستقيم ساقه بقطر واحد: يتبع المسمار حتى يسقط، والكتلة المثقوبة تسند الصفيحة.",
+     "text_en": "The pin punch has a shank of one diameter: it follows the pin until it drops, while the drilled block supports the sheet."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الطارد اللين",
+   "heading_en": "The soft drift",
+   "text": "الطارد (Drift) قضيب ينقل الضربة إلى قطعة لا يجوز أن يجرحها الفولاذ. مثالان على 172S: الحلقة الخارجية لمحمل العجلة تُخرج عادةً بتسخين نصف العجلة ثم بالضغط أو بطارد غير معدني. وصمام عالق في دليله قد يُحرَّر بطارد من ألياف يوضع على الذراع المتأرجحة فوق ساق الصمام، إن أجازت تعليمات صانع المحرك ذلك وحدها. في الحالتين يلامس الطارد القطعة قبل الضربة، حتى لا يصير الفراغ ضربة ثانية.",
+   "text_en": "A drift is a rod that carries the blow to a part that steel must not scar. Two examples on the 172S: the outer ring of a wheel bearing is usually taken out by heating the wheel half and then pressing it or tapping it with a non-metallic drift. And a valve stuck in its guide may be freed with a fiber drift placed on the rocker arm over the valve stem, only if the engine maker's instructions allow it. In both cases the drift touches the part before the blow, so that the gap does not become a second blow."
+  },
+  {
+   "type": "show3d",
+   "label": "محمل العجلة ونصف العجلة",
+   "label_en": "The wheel bearing and the wheel half",
+   "parts": [
+    "wheel_bearing",
+    "wheel_half"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "السنبك المتفلطح",
+   "title_en": "The mushroomed punch",
+   "text": "رأس السنبك يتفلطح مع الزمن وتتدلى حوافه، فتطير منها شظايا عند الضرب. أزل الحواف المتدلية بالجلخ قبل الاستعمال أو أخرج السنبك من الخدمة. وكذلك مطرقة وجهها محفور: تنقل حفرها إلى كل ما تضربه.",
+   "text_en": "The head of a punch mushrooms with time and its edges hang over, and chips fly from them when it is struck. Grind off the overhanging edges before use, or take the punch out of service. The same goes for a hammer whose face is dented: it copies its dents onto everything it strikes."
+  },
+  {
+   "type": "check",
+   "q_ar": "مسمار مستقيم يبرز قليلاً فوق ثقبه، وهو عالق. أي سنبك تأخذ أولاً، ومتى تبدله؟",
+   "q_en": "A straight pin stands slightly above its hole and is stuck. Which punch do you take first, and when do you change it?",
+   "a_ar": "السنبك المخروطي أولاً لأنه متين لا ينثني. أبدله بالمستقيم حين يقترب جسمه المتسع من حافة الثقب.",
+   "a_en": "The drive punch first, because it is stout and does not bend. I change to the pin punch when its widening body comes near the edge of the hole."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "إخراج مسمار بسنبك المركز. الطرق بالمستقيم الرفيع على مسمار لم يتحرك بعد، فينثني. مطرقة لينة على رأس سنبك. ضرب القطعة مباشرة بالفولاذ. الطرق بلا سند من الخلف. والإمساك بالسنبك مائلاً.",
+   "text_en": "Taking a pin out with a center punch. Hammering a thin pin punch on a pin that has not moved yet, so that it bends. A soft hammer on a punch head. Striking the part itself with steel. Hammering with no support behind. And holding the punch at a slant."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "فولاذ على سنبك، ووجه لين على القطعة. المدبب للتعليم فقط، والمخروطي ليبدأ، والمستقيم ليكمل، والطارد اللين لما لا يجوز جرحه. واضرب من المرفق بوجه مستوٍ، ونظارتك على عينك، والسند خلف القطعة.",
+   "text_en": "Steel on a punch, a soft face on the part. The pointed one is only for marking, the tapered one starts, the straight one finishes, and the soft drift is for what must not be scarred. And strike from the elbow with a flat face, with glasses on your eyes and a support behind the part."
+  }
+ ],
+ "key_terms": [
+  "ball_peen_hammer",
+  "soft_faced_hammer",
+  "mallet",
+  "prick_punch",
+  "center_punch",
+  "drive_punch",
+  "pin_punch",
+  "soft_drift",
+  "bearing_cup"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wheel_bearing",
+  "wheel_half",
+  "valves",
+  "rocker_box_cover"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا لا يُخرج مسمار عالق بسنبك المركز؟",
+   "q_en": "Why is a stuck pin not taken out with a center punch?",
+   "choices_ar": [
+    "لأنه أقصر من اللازم",
+    "لأن طرفه المدبب يوسع رأس المسمار فيزداد تعلقاً",
+    "لأنه أخف من اللازم",
+    "لأنه يصدأ"
+   ],
+   "choices_en": [
+    "Because it is too short",
+    "Because its pointed tip spreads the head of the pin, which then sticks harder",
+    "Because it is too light",
+    "Because it rusts"
+   ],
+   "answer": 1,
+   "explain_ar": "الطرف المدبب يفتح المعدن إلى الجانبين فيضغط على جدار الثقب.",
+   "explain_en": "The pointed tip opens the metal sideways, so it presses on the wall of the hole."
+  },
+  {
+   "q_ar": "تطرق على رأس سنبك فولاذي. أي مطرقة تختار؟",
+   "q_en": "You are striking the head of a steel punch. Which hammer do you choose?",
+   "choices_ar": [
+    "مطرقة جلدية",
+    "مدقة خشبية",
+    "مطرقة وجهها من رصاص",
+    "مطرقة فولاذية وجهها أملس"
+   ],
+   "choices_en": [
+    "A rawhide hammer",
+    "A wooden mallet",
+    "A lead-faced hammer",
+    "A steel hammer with a smooth face"
+   ],
+   "answer": 3,
+   "explain_ar": "المطرقة اللينة تتلف بسرعة إذا طُرق بها فولاذ. وجهها للقطع التي لا يجوز جرحها.",
+   "explain_en": "A soft hammer is quickly ruined when it strikes steel. Its face is for parts that must not be scarred."
+  },
+  {
+   "q_ar": "متى تترك السنبك المخروطي وتأخذ المستقيم؟",
+   "q_en": "When do you leave the drive punch and take the pin punch?",
+   "choices_ar": [
+    "حين يلامس جسمه المتسع حافة الثقب",
+    "قبل أن يتحرك المسمار",
+    "حين يخرج المسمار كله",
+    "لا تبدلهما أبداً"
+   ],
+   "choices_en": [
+    "When its widening body touches the edge of the hole",
+    "Before the pin has moved",
+    "When the pin is completely out",
+    "You never change them"
+   ],
+   "answer": 0,
+   "explain_ar": "لو تابعت لدخل الجزء العريض في الثقب ووسّعه. الساق المستقيمة تمر فيه كله.",
+   "explain_en": "If you went on, the wide part would enter the hole and enlarge it. The straight shank passes all the way through."
+  },
+  {
+   "q_ar": "ما فائدة السند خلف القطعة عند الطرق؟",
+   "q_en": "What is the use of the support behind a part when you hammer?",
+   "choices_ar": [
+    "يجعل الصوت أعلى",
+    "يبرّد السنبك",
+    "يمنع القطعة من الانثناء ويحمل الضربة بدل الهيكل",
+    "يثبت المسمار في مكانه"
+   ],
+   "choices_en": [
+    "It makes the sound louder",
+    "It cools the punch",
+    "It keeps the part from bending and takes the blow instead of the structure",
+    "It keeps the pin in its place"
+   ],
+   "answer": 2,
+   "explain_ar": "بلا سند ينثني الصفيح وتنتقل الصدمة إلى الهيكل أو إلى ذراع التوصيل.",
+   "explain_en": "Without support the sheet bends and the shock goes into the structure or the connecting rod."
+  },
+  {
+   "q_ar": "كيف تخرج الحلقة الخارجية لمحمل العجلة عادةً؟",
+   "q_en": "How is the outer ring of a wheel bearing usually taken out?",
+   "choices_ar": [
+    "بإزميل على حافتها",
+    "بتسخين نصف العجلة ثم الضغط أو طارد غير معدني",
+    "بسنبك المركز",
+    "بمفك عريض"
+   ],
+   "choices_en": [
+    "With a chisel on its edge",
+    "By heating the wheel half and then pressing or a non-metallic drift",
+    "With a center punch",
+    "With a wide screwdriver"
+   ],
+   "answer": 1,
+   "explain_ar": "التسخين يوسع الصرّة، والطارد غير المعدني لا يجرح السطح المصقول. والتفصيل في دليل الصيانة.",
+   "explain_en": "Heating expands the hub, and a non-metallic drift does not scar the polished surface. The details are in the maintenance manual."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-1 to 11-3 (hammers, mallets and punches, Figures 11-1 and 11-5)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-45 to 4-46 (rivet shank driven out with a drift punch, support from behind)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-39 (bearing cup removed with heat and a non-metallic drift)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-39 to 10-42 (fiber drift on a rocker arm, rawhide mallet on a rocker box cover, piston pin drift)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تفلطح رأس السنبك وشظاياه وإزالتها بالجلخ.",
+   "reason": "General workshop safety; not in the pages read of FAA-H-8083-30B Chapter 11."
+  },
+  {
+   "claim_ar": "تحرير صمام عالق بطارد من ألياف.",
+   "reason": "FAA-H-8083-32B p. 10-39 to 10-40 describes it and limits it to what the engine manufacturer approves; check the maker's instructions for the 172S engine."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

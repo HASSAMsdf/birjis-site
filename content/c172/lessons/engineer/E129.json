@@ -1,0 +1,320 @@
+{
+ "id": "E129",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 129,
+ "title_ar": "المقاومة وما يغيرها",
+ "title_en": "Resistance and what changes it",
+ "ata": [
+  "24"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يستعمل قانون أوم ليتوقع كيف يتغير التيار مع الجهد والمقاومة.",
+  "أن يذكر العوامل الأربعة التي تحدد مقاومة السلك واتجاه أثر كل منها.",
+  "أن يقرأ مقاس السلك الأمريكي قراءة صحيحة: رقم أكبر، سلك أرفع.",
+  "أن يميّز في 172S بين مقاومة وُضعت عمداً ومقاومة سببها عيب."
+ ],
+ "objectives_en": [
+  "Use Ohm's law to predict how the current changes with voltage and resistance.",
+  "Name the four things that set the resistance of a wire and which way each one works.",
+  "Read the American wire gauge correctly: a larger number, a thinner wire.",
+  "Tell a resistance put there on purpose from one caused by a defect on the 172S."
+ ],
+ "summary_ar": "لماذا كابل البادئ غليظ وسلك الضوء رفيع: قانون أوم، والعوامل الأربعة التي تغيّر مقاومة السلك، ومقاس السلك، والفرق بين مقاومة مفيدة في مجس ومقاومة ضارة في وصلة.",
+ "summary_en": "Why the starter cable is thick and a light wire is thin: Ohm's law, the four things that change the resistance of a wire, the wire gauge, and the difference between a useful resistance in a probe and a harmful one in a joint.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "قارن بين سلكين في الطائرة نفسها. الكابل الذي يغذي بادئ التشغيل غليظ، والأسلاك التي تذهب إلى الأضواء رفيعة. البطارية التي تغذيهما واحدة، فلماذا هذا الفرق في السُّمك؟\n\nثم انظر إلى مؤشر حرارة الزيت في اللوحة التناظرية: كيف يعرف المؤشر حرارة الزيت في محرك أمامه، ولا يصل بينهما إلا سلك؟\n\nالجواب في الحالتين فكرة واحدة هي المقاومة. مرة نريدها صغيرة إلى أقصى حد، ومرة نجعلها هي الرسالة نفسها.",
+   "text_en": "Compare two wires on the same airplane. The cable that feeds the starter is thick, and the wires that go to the lights are thin. The battery that feeds both is the same, so why the difference in thickness?\n\nThen look at the oil temperature indicator on the analog panel: how does it know how hot the oil is in an engine in front of it, with only a wire between them?\n\nThe answer in both cases is one idea: resistance. In one place we want it as small as possible, in the other we make it the message itself."
+  },
+  {
+   "type": "text",
+   "heading": "ما هي المقاومة؟",
+   "heading_en": "What is resistance?",
+   "text": "عرفت في E128 أن الجهد يدفع الإلكترونات الحرة في السلك. لكنها لا تسير في طريق فارغ: تصطدم في كل لحظة بذرات المعدن. هذه الإعاقة هي المقاومة الكهربائية (Electrical resistance)، ووحدتها الأوم.\n\nالعلاقة بسيطة وتسمى قانون أوم (Ohm's law): التيار يساوي الجهد مقسوماً على المقاومة. ارفع الجهد فيزيد التيار، وارفع المقاومة فينقص.\n\nمثال من الكتاب: مقاومة قيمتها {{fact:ex.ohm_r}}. ضع عليها {{fact:ex.ohm_v1}} فيمر فيها {{fact:ex.ohm_i1}}. اجعل الجهد ستة أضعاف، أي {{fact:ex.ohm_v2}}، فيصبح التيار ستة أضعاف، أي {{fact:ex.ohm_i2}}. ومن الأرقام نفسها تستخرج المقاومة: الجهد مقسوماً على التيار.",
+   "text_en": "You know from E128 that voltage pushes the free electrons in a wire. But they do not travel on an empty road: at every moment they collide with the atoms of the metal. This hindrance is electrical resistance, and its unit is the ohm.\n\nThe relation is simple and is called Ohm's law: the current equals the voltage divided by the resistance. Raise the voltage and the current grows; raise the resistance and it falls.\n\nAn example from the handbook: a resistance of {{fact:ex.ohm_r}}. Put {{fact:ex.ohm_v1}} across it and {{fact:ex.ohm_i1}} passes. Make the voltage six times as high, that is {{fact:ex.ohm_v2}}, and the current becomes six times as large, that is {{fact:ex.ohm_i2}}. From the same numbers you can get the resistance back: the voltage divided by the current."
+  },
+  {
+   "type": "steps",
+   "title": "أربعة أشياء تحدد مقاومة السلك",
+   "title_en": "Four things set the resistance of a wire",
+   "items": [
+    "المادة: الفضة والنحاس والذهب والألمنيوم أفضل المعادن توصيلاً. سلك الألمنيوم أعلى مقاومة من سلك نحاس بالقطر نفسه، لكنه أخف منه بكثير.",
+    "الطول: ضاعف الطول تتضاعف المقاومة، فالتيار ينزل إلى النصف مع الدفع نفسه.",
+    "مساحة المقطع: ضاعف المساحة تنزل المقاومة إلى النصف، لأن الطريق صار أوسع.",
+    "الحرارة: مقاومة أغلب المعادن تزيد كلما سخنت. والكربون من المواد التي تنقص مقاومتها بالحرارة."
+   ],
+   "items_en": [
+    "The material: silver, copper, gold and aluminum are the best conductors. An aluminum wire has more resistance than a copper wire of the same diameter, but it is much lighter.",
+    "The length: double the length and the resistance doubles, so with the same push the current falls to half.",
+    "The area of the section: double the area and the resistance falls to half, because the road is wider.",
+    "The temperature: the resistance of most metals rises as they get hotter. Carbon is one of the materials whose resistance falls with heat."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wire_bench",
+   "caption": "الدفع نفسه، والسلك هو الذي يتغير",
+   "caption_en": "The same push, only the wire changes",
+   "steps": [
+    {
+     "at": 0,
+     "text": "سلك بين مشبكين، والبطارية تدفع بالجهد نفسه طوال التجربة. احفظ موضع إبرة التيار الآن.",
+     "text_en": "A wire between two clamps, and the battery pushes with the same voltage all through the test. Remember where the current needle stands now."
+    },
+    {
+     "at": 0.19,
+     "text": "تجعل السلك ضعف طوله: تتضاعف المقاومة، وينزل التيار إلى النصف.",
+     "text_en": "You make the wire twice as long: the resistance doubles, and the current falls to half."
+    },
+    {
+     "at": 0.39,
+     "text": "تجعل مساحة مقطعه ضعف ما كانت: يتسع الطريق، فتعود المقاومة والتيار كما كانا.",
+     "text_en": "You double the area of its section: the road is wider, so the resistance and the current go back to what they were."
+    },
+    {
+     "at": 0.59,
+     "text": "يسخن السلك: مقاومة النحاس تزيد مع الحرارة، فينقص التيار قليلاً.",
+     "text_en": "The wire gets hot: the resistance of copper grows with temperature, so the current falls a little."
+    },
+    {
+     "at": 0.79,
+     "show": 0.97,
+     "text": "يبرد السلك، لكن وصلة فيه تآكلت: نقطة ضيقة واحدة ترفع مقاومة الدائرة كلها، فينزل التيار في كل مكان.",
+     "text_en": "The wire cools, but a joint in it has corroded: one narrow point raises the resistance of the whole circuit, and the current falls everywhere."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مقاس السلك",
+   "heading_en": "The size of a wire",
+   "text": "يُقاس سلك الطائرة بمقاس السلك الأمريكي (American wire gauge, AWG). انتبه: الرقم الأكبر يعني سلكاً أرفع. السلك بالمقاس 20 أرفع بكثير من المقاس 10، ومقاومة الطول نفسه منه نحو عشرة أضعاف.\n\nلذلك لا يختار المهندس المقاس بالعين. الجداول تنظر إلى التيار الذي سيمر، وإلى طول السلك من المصدر إلى الجهاز، ثم تعطي أرفع سلك يبقى الهبوط والحرارة فيه ضمن المسموح. والدرس E092 يشرح لماذا يُختار القاطع بعد ذلك ليحمي السلك.",
+   "text_en": "Aircraft wire is sized by the American wire gauge (AWG). Careful: a larger number means a thinner wire. Wire of size 20 is much thinner than size 10, and the same length of it has about ten times the resistance.\n\nSo a technician does not choose the size by eye. The tables look at the current that will flow and at the length of the wire from the source to the unit, and then give the thinnest wire in which the drop and the heat stay within what is allowed. Lesson E092 explains why the breaker is then chosen to protect the wire."
+  },
+  {
+   "type": "text",
+   "heading": "مقاومة نريدها ومقاومة لا نريدها",
+   "heading_en": "Resistance we want, resistance we do not want",
+   "text": "في 172S مقاومات وُضعت عمداً. في اللوحة التناظرية يقرأ مؤشر حرارة الزيت مجساً في علبة ملحقات المحرك تتغير مقاومته مع الحرارة. ومرسل كمية الوقود مقاومة متغيرة تحركها عوامة، كما في E082. وضوء الخرائط أسفل مقود القيادة تعتّمه مقاومة متغيرة تديرها بإصبعك.\n\nوالمقاومة الأخرى تأتي وحدها: طرف مرتخٍ، أو سطح تأريض (Grounding) عليه تآكل أو طلاء، أو كبسة ضعيفة دخلتها الرطوبة. طريق كان واسعاً صار ضيقاً في نقطة واحدة. وهي لا تظهر للعين دائماً، لكنها تقلل التيار في الدائرة كلها.",
+   "text_en": "The 172S has resistances put there on purpose. On the analog panel, the oil temperature indicator reads a probe in the engine accessory case whose resistance changes with temperature. The fuel quantity transmitter is a variable resistor moved by a float, as in E082. And the map light under the control wheel is dimmed by a variable resistor that you turn with a finger.\n\nThe other kind comes by itself: a loose terminal, a grounding surface with corrosion or paint on it, a weak crimp that let moisture in. A road that was wide has become narrow at one point. You cannot always see it, but it cuts the current in the whole circuit."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البطارية وبادئ التشغيل، وعلبة الملحقات حيث مجس حرارة الزيت، وخزان الوقود حيث المرسل",
+   "label_en": "Show on the airplane: the battery and the starter, the accessory case with the oil temperature probe, and the fuel tank with the transmitter",
+   "parts": [
+    "battery",
+    "starter_motor",
+    "accessory_housing",
+    "fuel_tank"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر حرارة الزيت ومؤشرا الوقود في اللوحة التناظرية",
+   "label_en": "Show in the cockpit: the oil temperature indicator and the fuel indicators on the analog panel",
+   "panel": "classic",
+   "hotspots": [
+    "oil_temp_press",
+    "fuel_qty_l_r"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "طال مسار سلك إلى ضعف طوله الأصلي. كيف تعيد مقاومته كما كانت؟",
+   "q_en": "A wire run has become twice as long as before. How do you bring its resistance back to what it was?",
+   "a_ar": "بسلك مساحة مقطعه ضعف الأول. الطول ضاعف المقاومة، والمساحة ترجعها إلى النصف. ومساحة المقطع هي ما يهم، لا القطر: مضاعفة القطر تجعل المساحة أربعة أضعاف.",
+   "a_en": "With a wire whose section has twice the area. The length doubled the resistance, and the area halves it again. It is the area that counts, not the diameter: doubling the diameter makes the area four times as large."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قِس المقاومة والدائرة بلا مصدر",
+   "title_en": "Measure resistance with the source removed",
+   "text": "مقياس المقاومة (Ohmmeter) يدفع تياره من بطارية في داخله ويحسب المقاومة منه. افصل مصدر الطاقة واعزل القطعة عن الدائرة قبل القياس، وإلا تلف المقياس أو أعطاك رقماً لا معنى له، لأن التيار يجد طريقاً آخر حول القطعة.",
+   "text_en": "An ohmmeter pushes its own current from a battery inside it and works out the resistance from that. Remove the power source and isolate the part from the circuit before you measure. Otherwise the meter is damaged or gives you a number that means nothing, because the current finds another way around the part."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«رقم المقاس أكبر، فالسلك أقوى.» العكس صحيح: الرقم الأكبر سلك أرفع ومقاومة أعلى.\n\n«السلك مقاومته صفر.» مقاومته صغيرة لا معدومة، ومع تيار كبير كتيار البادئ يظهر أثرها.\n\n«أستبدل السلك بما عندي في الورشة.» مقاس السلك ونوعه جزء من تصميم الدائرة، والبديل يحدده دليل الصيانة.",
+   "text_en": "\"The gauge number is larger, so the wire is stronger.\" It is the other way round: a larger number is a thinner wire with more resistance.\n\n\"A wire has zero resistance.\" It is small, not absent, and with a large current such as that of the starter you can see its effect.\n\n\"I will replace the wire with what I have in the shop.\" The size and type of the wire are part of the design of the circuit, and the maintenance manual gives the replacement."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المقاومة تعيق التيار، وقانون أوم يربط الثلاثة: التيار يساوي الجهد مقسوماً على المقاومة. مقاومة السلك تزيد مع الطول، وتنقص مع مساحة المقطع، وتتغير بالمادة والحرارة. نستعمل المقاومة في المجسات وفي التعتيم، ونحاربها في الأسلاك والوصلات. فماذا يحدث إن اجتمعت مقاومتان في طريق واحد؟ هذا هو الدرس E130.",
+   "text_en": "Resistance hinders the current, and Ohm's law ties the three together: the current equals the voltage divided by the resistance. The resistance of a wire grows with its length, falls with the area of its section, and changes with the material and the temperature. We use resistance in probes and dimmers, and we fight it in wires and joints. What happens when two resistances stand on one path? That is lesson E130."
+  }
+ ],
+ "key_terms": [
+  "electrical_resistance",
+  "ohms_law",
+  "american_wire_gauge",
+  "ohmmeter",
+  "variable_resistor",
+  "fuel_quantity_transmitter",
+  "voltage",
+  "electric_current",
+  "free_electron",
+  "corrosion",
+  "grounding"
+ ],
+ "facts_used": [
+  "ex.ohm_r",
+  "ex.ohm_v1",
+  "ex.ohm_i1",
+  "ex.ohm_v2",
+  "ex.ohm_i2"
+ ],
+ "parts": [
+  "battery",
+  "starter_motor",
+  "accessory_housing",
+  "fuel_tank"
+ ],
+ "cockpit": [
+  "oil_temp_press",
+  "fuel_qty_l_r"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ضاعفت طول السلك ومساحة مقطعه معاً. ماذا حدث لمقاومته؟",
+   "q_en": "You doubled both the length of a wire and the area of its section. What happened to its resistance?",
+   "choices_ar": [
+    "صارت أربعة أضعاف",
+    "بقيت كما كانت",
+    "نزلت إلى النصف",
+    "تضاعفت"
+   ],
+   "choices_en": [
+    "It became four times as large",
+    "It stayed as it was",
+    "It fell to half",
+    "It doubled"
+   ],
+   "answer": 1,
+   "explain_ar": "الطول يضاعفها والمساحة تنصّفها، فيلغي أحدهما الآخر.",
+   "explain_en": "The length doubles it and the area halves it, so the two cancel."
+  },
+  {
+   "q_ar": "الجهد ثابت والمقاومة صارت ضعف ما كانت. كيف يتغير التيار؟",
+   "q_en": "The voltage is constant and the resistance has doubled. How does the current change?",
+   "choices_ar": [
+    "ينزل إلى النصف",
+    "يتضاعف",
+    "لا يتغير",
+    "يتوقف"
+   ],
+   "choices_en": [
+    "It falls to half",
+    "It doubles",
+    "It does not change",
+    "It stops"
+   ],
+   "answer": 0,
+   "explain_ar": "التيار يساوي الجهد مقسوماً على المقاومة: قسمة على ضعف العدد تعطي النصف.",
+   "explain_en": "The current equals the voltage divided by the resistance: dividing by twice the number gives half."
+  },
+  {
+   "q_ar": "أيهما أعلى مقاومة لمتر واحد من سلك النحاس؟",
+   "q_en": "Which has the higher resistance for one meter of copper wire?",
+   "choices_ar": [
+    "المقاس 10",
+    "كلاهما سواء لأن المعدن واحد",
+    "الأغلظ منهما",
+    "المقاس 20"
+   ],
+   "choices_en": [
+    "Size 10",
+    "Both the same, because the metal is the same",
+    "The thicker of the two",
+    "Size 20"
+   ],
+   "answer": 3,
+   "explain_ar": "رقم المقاس الأكبر يعني مقطعاً أصغر، والمقطع الأصغر أعلى مقاومة.",
+   "explain_en": "A larger gauge number means a smaller section, and a smaller section has more resistance."
+  },
+  {
+   "q_ar": "كيف يصل خبر حرارة الزيت إلى المؤشر التناظري في 172S؟",
+   "q_en": "How does the news of the oil temperature reach the analog indicator on the 172S?",
+   "choices_ar": [
+    "بأنبوب ينقل الزيت إلى اللوحة",
+    "بمجس يفتح الدائرة عند السخونة فقط",
+    "بمجس تتغير مقاومته مع الحرارة",
+    "بسلك يتمدد ويدير الإبرة"
+   ],
+   "choices_en": [
+    "Through a tube that carries oil to the panel",
+    "Through a probe that only opens the circuit when hot",
+    "Through a probe whose resistance changes with temperature",
+    "Through a wire that expands and turns the needle"
+   ],
+   "answer": 2,
+   "explain_ar": "الجهد معروف، فتغير المقاومة يغيّر التيار، والمؤشر يترجم ذلك إلى حرارة.",
+   "explain_en": "The voltage is known, so a change of resistance changes the current, and the indicator turns that into a temperature."
+  },
+  {
+   "q_ar": "قبل قياس مقاومة قطعة بمقياس المقاومة، ماذا تفعل؟",
+   "q_en": "What do you do before you measure the resistance of a part with an ohmmeter?",
+   "choices_ar": [
+    "تشغّل الدائرة على حمل كامل",
+    "تفصل المصدر وتعزل القطعة عن الدائرة",
+    "ترفع الجهد إلى أعلى قيمة",
+    "توصل المقياس بين المصدر والهيكل"
+   ],
+   "choices_en": [
+    "Run the circuit at full load",
+    "Remove the source and isolate the part from the circuit",
+    "Raise the voltage to its highest value",
+    "Connect the meter between the source and the airframe"
+   ],
+   "answer": 1,
+   "explain_ar": "المقياس يستعمل بطاريته الداخلية، وأي مصدر آخر أو طريق موازٍ يفسد القراءة وقد يتلفه.",
+   "explain_en": "The meter uses its own battery, and any other source or parallel path spoils the reading and may damage it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-17 to 12-20 (Ohm's law, factors affecting resistance, resistivity)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-21 (Figure 12-43, copper wire table)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-81 to 12-82 (checking resistance, source removed)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, p. 11-21 (wire size, voltage drop, resistance)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-20 (oil temperature probe), 7-25 (fuel quantity transmitters), 7-38 (control wheel map light)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام مثال قانون أوم.",
+   "reason": "Worked example of FAA-H-8083-30B p. 12-17, read on the page; the arithmetic was checked. The keys are new and wait for the fact review."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

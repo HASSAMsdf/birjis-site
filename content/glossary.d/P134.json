@@ -1,0 +1,23 @@
+[
+ {
+  "id": "outside_air_temperature",
+  "en": "Outside air temperature (OAT)",
+  "ar": "حرارة الهواء الخارجي",
+  "status": "needs_review",
+  "note": "حرارة الهواء حول الطائرة كما يقرؤها المجس (PHAK 8-28)."
+ },
+ {
+  "id": "temperature_probe",
+  "en": "Temperature probe",
+  "ar": "مجس الحرارة",
+  "status": "needs_review",
+  "note": "العنصر الذي يلامس الهواء ويقيس حرارته؛ في 172S بالشاشات في أعلى المقصورة (NAV3-IM 7-64)."
+ },
+ {
+  "id": "temperature_inversion",
+  "en": "Temperature inversion",
+  "ar": "الانقلاب الحراري",
+  "status": "needs_review",
+  "note": "طبقة تزيد فيها الحرارة مع الارتفاع (AWH 5-12)."
+ }
+]
