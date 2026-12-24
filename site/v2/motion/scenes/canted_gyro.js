@@ -17,7 +17,7 @@ export default {
     const x1 = P1[0] + P1[2] / 2, y1 = P1[1] + P1[3] * 0.56, sp = Math.min(P1[2] * 0.82, P1[3] * 1.5); line(g, [[P1[0] + 6, y1], [P1[0] + P1[2] - 6, y1]], alpha(C.ink, 0.5), 1.3, { dash: [6, 5] });
     if (Math.abs(b) > 2) { const q = [[x1, y1]]; for (let i = 0; i <= 10; i++) q.push([x1 + Math.cos(b * i / 10 * D2R) * sp * 0.44, y1 + Math.sin(b * i / 10 * D2R) * sp * 0.44]); poly(g, q, alpha(C.sys, 0.3)); }
     rear(g, x1, y1, sp, b, C); T("من الخلف", P1[0] + 6, P1[1] + 13 * z, { at: "r", d: 0, c: C.muted, s: T.fs - 1 });
-    if (Math.abs(b) > 9) T(p > 0.56 && p < 0.69 ? "الميلان لم يتغير" : "الميلان", x1 + Math.cos(b * 0.5 * D2R) * sp * 0.44, y1 + Math.sin(b * 0.5 * D2R) * sp * 0.44 + 4 * z, { at: up ? "bT" : "bB", d: up ? 16 * z : 26 * z, c: C.sys });
+    if (Math.abs(b) > 9) { const k = p > 0.56 && p < 0.69 ? "الميلان لم يتغير" : "الميلان"; if (up) T(k, x1 + Math.cos(b * 0.5 * D2R) * sp * 0.44, y1 + Math.sin(b * 0.5 * D2R) * sp * 0.44 + 4 * z, { at: "bT", d: 16 * z, c: C.sys }); else T(k, P1[0] + P1[2] - 6, P1[1] + P1[3] - 23 * z, { at: "l", d: 0, c: C.sys }); }
     let h = 0; for (let i = 0; i < 60; i++) h += rate(p * (i + 0.5) / 60) * p / 60 * 210; const x2 = P2[0] + P2[2] / 2, y2 = P2[1] + P2[3] * 0.5, L = Math.min(P2[2], P2[3] - 26 * z) * 0.4, R = L * 1.0, dir = (d, k) => [x2 + Math.sin(d * D2R) * R * k, y2 - Math.cos(d * D2R) * R * k], hd = h - 60;
     disc(g, x2, y2, R * 1.06, null, alpha(C.ink, 0.25), 1.4); for (let d = 0; d < 360; d += 30) line(g, [dir(d, 1.0), dir(d, 1.12)], alpha(C.ink, 0.4), 1.6);
     top(g, x2, y2, L, hd, C); arrow(g, ...dir(hd, 0.36), ...dir(hd, 0.36 + 0.6 * v), slow ? C.sys : C.ink, 3 * z, 9 * z);

@@ -138,8 +138,8 @@
    "tone": "safety",
    "title": "صفر على الشاشة ليس حداً آمناً",
    "title_en": "Zero on the display is not a safe line",
-   "text": "الرقم حرارة الهواء، لا حرارة الجناح. طائرة نزلت من هواء بارد جداً تبقى قشرتها باردة مدة، وقد يتكون عليها جليد والهواء أدفأ من التجمد بقليل. والطيران في ظروف تجمد معروفة ممنوع في 172S. وإذا دخلتها بلا قصد، فدليلها يطلب أن تعود أو تغيّر الارتفاع إلى حرارة لا تساعد على الجليد.",
-   "text_en": "The number is the temperature of the air, not of the wing. An airplane that has come down from very cold air keeps a cold skin for a while, and ice can form on it with the air slightly warmer than freezing. Flight into known icing conditions is prohibited in the 172S. If you enter them by accident, its handbook tells you to turn back or to change altitude to a temperature that helps ice less."
+   "text": "الرقم حرارة الهواء، لا حرارة الجناح. طائرة نزلت من هواء بارد جداً تبقى قشرتها باردة مدة، وقد يتكون عليها جليد والهواء أدفأ من التجمد بقليل. والطيران في ظروف تجمد معروفة ممنوع في 172S. وإذا دخلتها بلا قصد، فدليلها يطلب أن تعود، أو أن تغيّر الارتفاع لتجد حرارة يقل فيها تكوّن الجليد.",
+   "text_en": "The number is the temperature of the air, not of the wing. An airplane that has come down from very cold air keeps a cold skin for a while, and ice can form on it with the air slightly warmer than freezing. Flight into known icing conditions is prohibited in the 172S. If you enter them by accident, its handbook tells you to turn back, or to change altitude to find a temperature at which ice is less likely to form."
   },
   {
    "type": "check",
@@ -301,7 +301,7 @@
   },
   {
    "id": "IM",
-   "loc": "Section 3, Inadvertent Icing Encounter, p. 3-9; Section 7, Airspeed Indicator, p. 7-42; Clock / O.A.T. Indicator, p. 7-46"
+   "loc": "Section 2, Kinds of Operation Limits (known icing), p. 2-10; Section 3, Inadvertent Icing Encounter, p. 3-9; Section 7, Airspeed Indicator, p. 7-42; Clock / O.A.T. Indicator, p. 7-46"
   }
  ],
  "disclaimer": true,

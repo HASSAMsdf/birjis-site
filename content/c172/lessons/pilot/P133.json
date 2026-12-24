@@ -111,14 +111,14 @@
    "items": [
     "اقرأ البوصلة والطائرة مستوية وسرعتها ثابتة.",
     "احسب من البداية أين توقف الانعطاف: قبل المطلوب نحو الشمال، وبعده نحو الجنوب.",
-    "انعطف بميل قليل ثابت وبمعدل ثابت.",
+    "انعطف بميلان قليل ثابت وبمعدل ثابت. في الميلان الشديد تضطرب البوصلة ولا يُعتمد عليها.",
     "أوقف الانعطاف عند القراءة التي حسبتها، واترك البطاقة حتى تهدأ.",
     "اقرأ مرة ثانية، وصحّح الباقي بانعطاف صغير."
    ],
    "items_en": [
     "Read the compass with the wings level and the speed steady.",
     "Work out at the start where you will stop the turn: before the target toward north, after it toward south.",
-    "Turn with a small steady bank and at a steady rate.",
+    "Turn with a small steady bank and at a steady rate. At a steep bank the compass becomes erratic and cannot be relied on.",
     "Stop the turn at the reading you worked out, and let the card settle.",
     "Read again, and correct the rest with a small turn."
    ]

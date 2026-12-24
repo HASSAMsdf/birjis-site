@@ -10,7 +10,7 @@
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
-  "أن يصف الجيروسكوب: القرص والحاملان، ولماذا يكون القرص حراً.",
+  "أن يصف الجيروسكوب: القرص وحلقتا التعليق، ولماذا يكون القرص حراً.",
   "أن يشرح الصلابة في الفراغ، وما يزيدها وما ينقصها.",
   "أن يحدد أين يظهر أثر دفعة على قرص دوّار، بربع دورة في اتجاه الدوران.",
   "أن ينسب كل جهاز في لوحة 172S التقليدية إلى القانون الذي يقوم عليه.",
@@ -37,7 +37,7 @@
    "type": "text",
    "heading": "قرص ثقيل داخل حلقتين",
    "heading_en": "A heavy disk inside two rings",
-   "text": "الجيروسكوب (Gyroscope) قرص ثقيل بالنسبة إلى حجمه، يدور بسرعة عالية على محامل قليلة الاحتكاك. ويُعلَّق في حلقة تدور داخل حلقة أخرى، وكل حلقة منهما تسمى الحامل (Gimbal). بحلقتين يستطيع الجهاز كله أن يميل إلى أي جهة والقرص حر، لا تجبره القاعدة على أن يميل معها.\n\nوإذا أُلغيت إحدى الحلقتين فقد القرص حرية الحركة في جهة واحدة. هذا مقصود في منسق الانعطاف (Turn coordinator): هناك نريد أن تصل حركة الطائرة إلى القرص حتى نقيسها.",
+   "text": "الجيروسكوب (Gyroscope) قرص ثقيل بالنسبة إلى حجمه، يدور بسرعة عالية على محامل قليلة الاحتكاك. ويُركَّب في حلقة تدور داخل حلقة أخرى، وكل واحدة منهما تسمى حلقة التعليق (Gimbal). بحلقتين يستطيع الجهاز كله أن يميل إلى أي جهة والقرص حر، لا تجبره القاعدة على أن يميل معها.\n\nوإذا أُلغيت إحدى الحلقتين فقد القرص حرية الحركة في جهة واحدة. هذا مقصود في منسق الانعطاف (Turn coordinator): هناك نريد أن تصل حركة الطائرة إلى القرص حتى نقيسها.",
    "text_en": "A gyroscope is a disk that is heavy for its size and spins at high speed on bearings with little friction. It hangs in a ring that turns inside another ring; each of these rings is called a gimbal. With two rings the whole instrument can lean to any side while the disk stays free, and the base cannot force it to lean too.\n\nIf one of the two rings is left out, the disk loses its freedom in one direction. In the turn coordinator this is done on purpose: there we want the motion of the airplane to reach the disk, so that we can measure it."
   },
   {
@@ -64,7 +64,7 @@
     {
      "at": 0,
      "show": 0.07,
-     "text": "قرص ثقيل يدور بسرعة داخل حاملين، فهو حر أن يبقى كما هو مهما تحركت القاعدة.",
+     "text": "قرص ثقيل يدور بسرعة داخل حلقتي تعليق، فهو حر أن يبقى كما هو مهما تحركت القاعدة.",
      "text_en": "A heavy rotor spins fast inside two gimbals, so it is free to stay as it is however the base moves."
     },
     {
@@ -125,8 +125,8 @@
    "type": "text",
    "heading": "لماذا ينحرف مؤشر الاتجاه؟",
    "heading_en": "Why does the heading indicator drift?",
-   "text": "احتكاك المحامل دفعة صغيرة لا تتوقف، فيبتعد القرص ببطء عن مستواه. هذا انحراف بالمبادرة.\n\nوهناك سبب ثانٍ لا علاقة له بعيب في الجهاز. القرص ثابت في الفراغ، والأرض تدور تحته: {{fact:phak.earth_rate}} في كل ساعة. فقد يخطئ المؤشر بهذا المقدار في ساعة، والجهاز سليم تماماً. لهذا تضبطه على البوصلة المغناطيسية (Magnetic compass) نحو كل {{fact:phak.hi_realign}}، في طيران مستقيم ثابت.",
-   "text_en": "Bearing friction is a small push that never stops, so the disk slowly leaves its plane. This is drift by precession.\n\nThere is a second reason, and it is no fault of the instrument. The disk is fixed in space, and the Earth turns under it: {{fact:phak.earth_rate}} in every hour. So the indicator can be wrong by this amount after an hour, with the instrument in perfect order. This is why you set it to the magnetic compass about every {{fact:phak.hi_realign}}, in straight and steady flight."
+   "text": "احتكاك المحامل دفعة صغيرة لا تتوقف، فيبتعد القرص ببطء عن مستواه. هذا انحراف بالمبادرة.\n\nوهناك سبب ثانٍ لا علاقة له بعيب في الجهاز. القرص ثابت في الفراغ، والأرض تدور تحته: {{fact:phak.earth_rate}} في كل ساعة. فقد يصل خطأ المؤشر في ساعة إلى هذا المقدار، والجهاز سليم تماماً. لهذا تضبطه على البوصلة المغناطيسية (Magnetic compass) نحو كل {{fact:phak.hi_realign}}، في طيران مستقيم ثابت.",
+   "text_en": "Bearing friction is a small push that never stops, so the disk slowly leaves its plane. This is drift by precession.\n\nThere is a second reason, and it is no fault of the instrument. The disk is fixed in space, and the Earth turns under it: {{fact:phak.earth_rate}} in every hour. So the error of the indicator can reach this amount in an hour, with the instrument in perfect order. This is why you set it to the magnetic compass about every {{fact:phak.hi_realign}}, in straight and steady flight."
   },
   {
    "type": "callout",
@@ -202,7 +202,7 @@
     "It stops spinning"
    ],
    "answer": 0,
-   "explain_ar": "هذه هي الصلابة في الفراغ. الحاملان يسمحان للقاعدة أن تتحرك، والقرص يحتفظ بمستواه.",
+   "explain_ar": "هذه هي الصلابة في الفراغ. حلقتا التعليق تسمحان للقاعدة أن تتحرك، والقرص يحتفظ بمستواه.",
    "explain_en": "This is rigidity in space. The gimbals let the base move, and the disk keeps its plane."
   },
   {
@@ -300,7 +300,7 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "الأرض تدور {{fact:phak.earth_rate}} في كل ساعة، وقد يخطئ مؤشر الاتجاه بهذا المقدار في ساعة.",
+   "claim_ar": "الأرض تدور {{fact:phak.earth_rate}} في كل ساعة، وقد يصل خطأ مؤشر الاتجاه في ساعة إلى هذا المقدار.",
    "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
   }
  ],

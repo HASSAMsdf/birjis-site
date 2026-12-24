@@ -7,7 +7,7 @@ const tip = (p) => 11 * segLin(p, 0.38, 0.52) * (p < 0.57) + 33 * segLin(p, 0.63
 const veil = (p) => cl(1 - Math.min(Math.abs(p - 0.57), Math.abs(p - 0.8)) / 0.018, 0, 1);
 export default {
   id: "gyro_quarter", kind: "model", dur: 26, three: "prop",
-  labels: { "القرص": "Rotor", "الحاملان": "Gimbals", "القاعدة تميل": "The base leans", "القرص يبقى مستوياً": "The rotor stays level", "الدفعة": "The push", "ينزل هنا": "It goes down here", "ربع دورة": "Quarter turn", "يدور بسرعة": "Spinning fast", "يدور ببطء": "Spinning slowly", "الدفعة نفسها": "The same push", "مال مع القاعدة": "Carried by the base" },
+  labels: { "القرص": "Rotor", "حلقتا التعليق": "Gimbals", "القاعدة تميل": "The base leans", "القرص يبقى مستوياً": "The rotor stays level", "الدفعة": "The push", "ينزل هنا": "It goes down here", "ربع دورة": "Quarter turn", "يدور بسرعة": "Spinning fast", "يدور ببطء": "Spinning slowly", "الدفعة نفسها": "The same push", "مال مع القاعدة": "Carried by the base" },
   facts: [],
   build(THREE) {
     const root = new THREE.Group(), at = {}, mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.2, side: THREE.DoubleSide, ...o }), M = { steel: mat(0x8b949d), rim: mat(0x69737e), blue: mat(0x2f78c4), teal: mat(0x1c8f91), dark: mat(0x30363c), amber: mat(0xe88f0c) };
@@ -32,7 +32,7 @@ export default {
   over(g, W, H, p, C, env) {
     const z = z1(W, H), T = tags(g, W, H, C, env), a = (k) => env.at(k), f = push(p), ti = Math.max(0, tip(p)), v = veil(p);
     if (f > 0.05) { const s = a("f0"), e = a("f"); arrow(g, ...s, ...e, C.accent, 5 * z, 13 * z); T(slow(p) ? "الدفعة نفسها" : "الدفعة", ...s, { at: "lt", d: 8, c: C.accent, w: 700 }); if (ti > 2.5) { const q = []; for (let i = 0; i <= 8; i++) q.push(a("a" + i)); line(g, q, C.ink, 2.6 * z, { dash: [6, 5] }); const s2 = a("q0"), e2 = a("q"); arrow(g, ...s2, ...e2, C.sys, 5 * z, 13 * z); T("ينزل هنا", ...s2, { at: "rt", d: 8, c: C.sys, w: 700 }); T("ربع دورة", ...q[4], { at: "b", d: 13 }); } }
-    else if (p < 0.12) { T("القرص", ...a("wheel"), { at: "tl", d: 26 * z, lead: true }); T("الحاملان", ...a("o"), { at: "bl", d: 16 * z, lead: true }); }
+    else if (p < 0.12) { T("القرص", ...a("wheel"), { at: "tl", d: 26 * z, lead: true }); T("حلقتا التعليق", ...a("o"), { at: "bl", d: 16 * z, lead: true }); }
     else if (p > 0.15 && p < 0.3) { T("القاعدة تميل", 8, H - 14 * z, { at: "r", d: 0 }); T("القرص يبقى مستوياً", 8, 16 * z, { at: "r", d: 0, c: C.hyd, w: 700 }); } else if (late(p) > 0.5) { T("مال مع القاعدة", 8, 16 * z, { at: "r", d: 0, c: C.caution, w: 700 }); }
     T(slow(p) ? "يدور ببطء" : "يدور بسرعة", W - 8, H - 14 * z, { at: "l", d: 0, c: slow(p) ? C.caution : C.muted });
     if (v > 0.02) { g.fillStyle = alpha(C.bg, v); g.fillRect(0, 0, W, H); }
