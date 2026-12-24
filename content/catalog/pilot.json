@@ -1198,5 +1198,205 @@
   "title_en": "Wing planform and washout",
   "title_ar": "شكل الجناح والتواؤه",
   "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P121",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 121,
+  "title_en": "Dihedral and keel effect",
+  "title_ar": "زاوية الجناحين وأثر الجانب",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P122",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 122,
+  "title_en": "Forces in a climb and a glide",
+  "title_ar": "القوى في الصعود والانزلاق",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P123",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 123,
+  "title_en": "Forces in a turn",
+  "title_ar": "القوى في الدوران",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P124",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 124,
+  "title_en": "The region of reversed command",
+  "title_ar": "منطقة الأوامر المعكوسة",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P125",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 125,
+  "title_en": "Types of flaps",
+  "title_ar": "أنواع القلابات",
+  "sources_hint": "PHAK ch6"
+ },
+ {
+  "id": "P126",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 126,
+  "title_en": "Types of trim devices",
+  "title_ar": "أنواع أدوات الموازنة",
+  "sources_hint": "PHAK ch6"
+ },
+ {
+  "id": "P127",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 127,
+  "title_en": "The airspeed indicator and its arcs",
+  "title_ar": "عداد السرعة وأقواسه",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P128",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 128,
+  "title_en": "The altimeter and the pressure setting",
+  "title_ar": "مقياس الارتفاع وضبط الضغط",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P129",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 129,
+  "title_en": "Types of altitude",
+  "title_ar": "أنواع الارتفاع",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P130",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 130,
+  "title_en": "Vertical speed: trend before rate",
+  "title_ar": "السرعة الرأسية: الميل قبل المعدل",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P131",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 131,
+  "title_en": "Turn coordinator and inclinometer",
+  "title_ar": "منسق الدوران ومؤشر الميلان",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P132",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 132,
+  "title_en": "Gyroscope: rigidity and precession",
+  "title_ar": "الجيروسكوب: الثبات والمبادرة",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P133",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 133,
+  "title_en": "Magnetic compass: turning and acceleration errors",
+  "title_ar": "البوصلة المغناطيسية: أخطاء الدوران والتسارع",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P134",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 134,
+  "title_en": "Outside air temperature",
+  "title_ar": "حرارة الهواء الخارجي",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P135",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 135,
+  "title_en": "Tachometer and engine gauges",
+  "title_ar": "عداد الدورات ومؤشرات المحرك",
+  "sources_hint": "PHAK ch7"
+ },
+ {
+  "id": "P136",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 136,
+  "title_en": "Speed tape and trend vector",
+  "title_ar": "شريط السرعة وسهم الاتجاه",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P137",
+  "track": "pilot",
+  "module": "P15",
+  "module_title_ar": "الأجهزة خطوة بخطوة",
+  "order": 137,
+  "title_en": "Angle of attack indicator",
+  "title_ar": "مؤشر زاوية الهجوم",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P138",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 138,
+  "title_en": "Heating of the Earth and convection",
+  "title_ar": "تسخين الأرض والحمل الهوائي",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P139",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 139,
+  "title_en": "High and low pressure systems",
+  "title_ar": "أنظمة الضغط المرتفع والمنخفض",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P140",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 140,
+  "title_en": "Coriolis effect and wind direction",
+  "title_ar": "أثر كوريوليس واتجاه الريح",
+  "sources_hint": "PHAK ch12"
  }
 ]
