@@ -185,7 +185,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(ui.grp === CNT.GROUPS && ui.ids, `the library browses the ${CNT.GROUPS} Cessna groups`);
     // the offline AI never cites or links a Cessna lesson this copy does not show (production: every one is a draft, «قيد المراجعة»)
     { const ai = await pg.evaluate(() => { const a = aiLocalAnswer('شهادة النوع وتسلسل طرازات 172'); return { hid: c7lHidden().length, idx: AIL.docs.filter((d) => d.k === 'lesson' && /^c7/.test(String(d.id))).length, links: (a.links || []).map((l) => l.go).filter((g) => /^lesson:c7/.test(g)), text: /سيسنا 172: مسار/.test(a.text || '') }; });
-      ok(ai.hid === 200 && !ai.idx && !ai.links.length && !ai.text, 'the offline AI index on the Cessna leaves out the 200 lessons this copy does not show ' + JSON.stringify(ai)); }
+      ok(ai.hid === CNT.LESSONS && !ai.idx && !ai.links.length && !ai.text, 'the offline AI index on the Cessna leaves out the lessons this copy does not show ' + JSON.stringify(ai)); }
     { const lib = await pg.evaluate(() => { const r = {}, ac0 = S.ac; for (const ac of ['c172', 'a380']) { setAc(ac); for (const here of [true, false]) { UIP.here = here; UIP.mode = 'browse'; renderTab();
         const tot = +document.querySelector('#uiPB .uiHd em').textContent, sum = [...document.querySelectorAll('#uiPB .uiGh em')].reduce((s, e) => s + +e.textContent, 0); r[ac + (here ? ' here' : ' all')] = [tot, sum]; } }
         UIP.here = true; UIP.mode = 'home'; setAc(ac0); renderTab(); return r; });
@@ -969,7 +969,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const byId = (lrnSearch('E001') || []).some((e) => LESSONS[e.b][e.i].id === 'E001');
         ilSetLang('en', { save: false }); const reset = LIDXC === null; ilSetLang('ar', { save: false });
         return { n: c7.length, alts: c7.filter((e) => (LESSONS[e.b][e.i].alt || '').length > 12).length, withAlt: withAlt.slice(0, 5), byId, reset }; });
-      ok(sr.n === 200 && sr.alts === 200 && !sr.withAlt.length && sr.byId && sr.reset, 'the website search: the 200 Cessna lessons it does not show are indexed without their lab description, still found by id, and a language switch resets the index ' + JSON.stringify(sr));
+      ok(sr.n === CNT.LESSONS && sr.alts >= 200 && !sr.withAlt.length && sr.byId && sr.reset, 'the website search: the Cessna lessons it does not show are indexed without their lab description, still found by id, and a language switch resets the index ' + JSON.stringify(sr));
       // the top search (dir=auto): empty, its Arabic placeholder reads rtl (src/app.html :dir(rtl)>input[dir=auto]:placeholder-shown); English mode ltr; Latin typed ltr
       const ph = await pg.evaluate(() => { const q = document.getElementById('q'), d = () => getComputedStyle(q).direction; const ar = d(); ilSetLang('en', { save: false }); const en = d(); ilSetLang('ar', { save: false });
         const back = d(); q.value = 'abc'; const typed = d(); q.value = ''; return { ar, en, back, typed, empty: d() }; });

@@ -150,7 +150,7 @@ fs.mkdirSync(OUT, { recursive: true });
       // the Lessons tab in English: a Cessna book counts «100 lessons» (plural), as the library books count theirs
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(700);
       const bc = await pg.evaluate(() => ['c7e', 'c7p', 'asy'].map((b) => (document.querySelector(`.lbk[data-book="${b}"] em`) || {}).textContent || ''));
-      ok(bc[0] === '100 lessons' && bc[1] === '100 lessons' && /^\d+ lessons$/.test(bc[2]), 'English: the Cessna books count «100 lessons» ' + JSON.stringify(bc));
+      ok(bc[0] === CNT.ENG + ' lessons' && bc[1] === CNT.PIL + ' lessons' && /^\d+ lessons$/.test(bc[2]), 'English: the Cessna books count their lessons ' + JSON.stringify(bc));
       await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(400); ok(await pg.evaluate('!document.getElementById("ck7Ar")'), 'back in Arabic: the note is gone');
     } catch (e) { ok(false, `en: ${String(e).slice(0, 300)}`); }
     await done(S, 'en'); }

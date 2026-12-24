@@ -48,8 +48,8 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       ok(lt[0].length > 0 && lt[0].every(v => v === '274') && lt[1].length > 0 && lt[1].every(v => v === '14'), `${T}: Home lessons and books tiles say 274 and 14 (${JSON.stringify(lt)})`);
       // the Cessna books come after the 14 library books, so every walk of the books (the Claude copies' first 25, lesson of the day) meets the library first
       const bk = await pg.evaluate('({k:Object.keys(LESSONS), l:Object.keys(LBOOK), n:[LESSONS.c7e.length,LESSONS.c7p.length], ac:[LBOOK.c7e.ac,LBOOK.c7p.ac], st:dlStats()})');
-      ok(bk.k[0] === 'itf' && bk.k.join() === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && bk.l.join() === bk.k.join() && bk.n.join() === '100,100' && bk.ac.join() === 'c172,c172' && bk.st.lessons === 274 && bk.st.books === 14,
-        `${T}: Object.keys(LESSONS)[0] is "itf", the 14 library books first, then the two Cessna books of 100 lessons; dlStats() still 274 / 14 ${JSON.stringify([bk.k.slice(-3), bk.n, bk.st])}`);
+      ok(bk.k[0] === 'itf' && bk.k.join() === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && bk.l.join() === bk.k.join() && bk.n.join() === [CNT.ENG, CNT.PIL].join() && bk.ac.join() === 'c172,c172' && bk.st.lessons === 274 && bk.st.books === 14,
+        `${T}: Object.keys(LESSONS)[0] is "itf", the 14 library books first, then the two Cessna books; dlStats() still 274 / 14 ${JSON.stringify([bk.k.slice(-3), bk.n, bk.st])}`);
       // lesson of the day, the daily plan and the journey: no Cessna lesson here (all drafts), and the same picks as before the Cessna books
       const lod = await pg.evaluate(LOD_PROBE);
       ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `${T}: lesson of the day (730 days), the daily plan and the journey never land on a Cessna lesson under review, and keep the library's picks ${JSON.stringify(lod).slice(0, 300)}`);

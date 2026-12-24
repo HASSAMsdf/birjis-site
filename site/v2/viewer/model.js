@@ -237,19 +237,19 @@ export function buildC172({ detail = true } = {}) {
   const sys = (id) => M["sys_" + id], named = (geo, mat, name) => Object.assign(new THREE.Mesh(geo, mat), { name });
 
   // ===== A. airframe: the body, with real openings for the windshield, the windows and the doors
-  const isGlass = (c) => c === "ws" || c === "dwin" || c === "win";
+  const isGlass = (c) => c === "ws" || c === "dwin" || c === "win" || c === "winR";
   const fuseX = [FW, 1.43, WS0[0], 1.64, 1.75, 1.87, WS1[0], (WS1[0] + DOOR[0]) / 2, DOOR[0], DOOR[0] + 0.08, 2.43, 2.72, DOOR[1] - 0.08, DOOR[1], RSW[0], RSW[0] + 0.08, 3.43, RW0, RSW[1], 3.86, 3.96, 4.04, RW1, RWX[1], 4.35, 4.6, 5.05, 5.5, 5.9, 6.3, 6.71, 7.13, 7.45, TAILX];
   const fcls = (xm, b, side) => { if (xm > WS0[0] && xm < WS1[0] && b >= 5) return "ws";
     if (xm > DOOR[0] && xm < DOOR[1] && b >= 1 && b <= 4) return b === 4 ? "dwin" : b === 1 ? "doorStripe" : "door";
-    if ((xm > RSW[0] && xm < RSW[1] && b === 4) || (xm > RW0 && xm < RW1 && b === 6)) return "win";
+    if (xm > RSW[0] && xm < RSW[1] && b === 4) return "win"; if (xm > RW0 && xm < RW1 && b === 6) return "winR";
     return b === 0 ? "belly" : b === 1 ? (side > 0 ? "stripeR" : "stripeL") : "skin"; };
-  const FG = bodyGrid(fuseX), FS = shellSoups(fuseX, FG, fcls, isGlass, { ws: "skin", dwin: "door", win: "skin" }, "fw", "skin");
+  const FG = bodyGrid(fuseX), FS = shellSoups(fuseX, FG, fcls, isGlass, { ws: "skin", dwin: "door", win: "skin", winR: "skin" }, "fw", "skin");
   // the cabin lining: the same cells a little inside the skin, facing in, with a floor and two end walls (what shows through the glass)
   const cabX = [FW + 0.02, ...fuseX.filter((X) => X > FW + 0.03 && X <= RWX[1] + 1e-6)], LG = bodyGrid(cabX, 0.02);
-  const LS = shellSoups(cabX, LG, (xm, b, side) => { const c = fcls(xm, b, side); return isGlass(c) ? c : c === "door" || c === "doorStripe" ? "doorIn" : "in"; }, isGlass, { ws: "in", dwin: "doorIn", win: "in" }, "in", "in");
+  const LS = shellSoups(cabX, LG, (xm, b, side) => { const c = fcls(xm, b, side); return isGlass(c) ? c : c === "door" || c === "doorStripe" ? "doorIn" : "in"; }, isGlass, { ws: "in", dwin: "doorIn", win: "in", winR: "in" }, "in", "in");
   for (const k of ["in", "doorIn"]) flip(LS[k]);
   const FLOOR = d("cabin.floor_h"); cabX.forEach((X, i) => { if (!i) return; const a = sectionAt(cabX[i - 1], 0.02), b = sectionAt(X, 0.02), za = halfAt(a, FLOOR), zb = halfAt(b, FLOOR); quad(LS.in, [a.x, FLOOR, -za], [a.x, FLOOR, za], [b.x, FLOOR, zb], [b.x, FLOOR, -zb]); });
-  const [gSkin, gBelly, gSR, gSL, gFw, gWs, gDoor, gDoorS, gDwin, gWin] = solids(["skin", "belly", "stripeR", "stripeL", "fw", "ws", "door", "doorStripe", "dwin", "win"].map((k) => FS[k] || []), 40), [gIn, gDoorIn] = solids([LS.in, LS.doorIn], 40);
+  const [gSkin, gBelly, gSR, gSL, gFw, gWs, gDoor, gDoorS, gDwin, gWin, gWinR] = solids(["skin", "belly", "stripeR", "stripeL", "fw", "ws", "door", "doorStripe", "dwin", "win", "winR"].map((k) => FS[k] || []), 40), [gIn, gDoorIn] = solids([LS.in, LS.doorIn], 40);
   // seams: the door's outline along its own cells, the baggage door's on the left side
   const gridN = (i, j) => { const P = FG, a = P[i][(j + RING - 1) % RING], b = P[i][(j + 1) % RING], c = P[Math.max(0, i - 1)][j], e = P[Math.min(P.length - 1, i + 1)][j], p = P[i][j], s = sectionAt(fuseX[i]);
     const n = new THREE.Vector3().crossVectors(V(b[0] - a[0], b[1] - a[1], b[2] - a[2]), V(e[0] - c[0], e[1] - c[1], e[2] - c[2])).normalize(); if (n.y * (p[1] - s.wy) + n.z * p[2] < 0) n.negate(); return [n.x, n.y, n.z]; };
@@ -257,20 +257,20 @@ export function buildC172({ detail = true } = {}) {
   for (const side of [1, -1]) { const gj = (m) => (side > 0 ? m : RING - m), line = (cells) => ribbon(doorSeam, cells.map(([i, m]) => FG[i][gj(m)]), cells.map(([i, m]) => gridN(i, gj(m))), 0.014);
     const rows = Array.from({ length: JB[5] - JB[1] + 1 }, (_, k) => JB[1] + k), cols = Array.from({ length: iD1 - iD0 + 1 }, (_, k) => iD0 + k);
     line(rows.map((m) => [iD0, m])); line(rows.map((m) => [iD1, m])); line(cols.map((i) => [i, JB[1]])); line(cols.map((i) => [i, JB[5]])); line(cols.map((i) => [i, JB[4]])); }
-  part("fuselage", [[gSkin, M.paint], [gBelly, M.stripe2, "belly_stripe"], [gSR, M.stripe, "side_stripe_r"], [gSL, M.stripe, "side_stripe_l"], [gFw, M.metal, "firewall_face"], [gWin, M.glass, "cabin_windows"], [gIn, M.liner, "cabin_liner"],
+  part("fuselage", [[gSkin, M.paint], [gBelly, M.stripe2, "belly_stripe"], [merge([gSR, gSL]), M.stripe, "side_stripe"], [gFw, M.metal, "firewall_face"], [gWin, M.glass, "cabin_windows"], [gWinR, M.glass, "rear_window_glass"], [gIn, M.liner, "cabin_liner"],
     [solid(seamBox([], d("baggage_door.box"), -1, 0.012), 60), M.dark, "fuselage_seams"],
-    [merge([ball(0.05, 0.016, 0.05, -0.05, sectionAt(2.67).bot - 0.004, 0.12), sweep([[mx(4.5), TOP(4.5) - 0.01, 0.1], [mx(4.62), TOP(4.5) + 0.16, 0.1], [mx(4.85), TOP(4.5) + 0.42, 0.1]], [0.005, 0.005], [0, 0, 1], 6)]), M.dark, "antennas_body"]],   // a belly antenna and the emergency transmitter's whip
+    [ball(0.05, 0.016, 0.05, -0.05, sectionAt(2.67).bot - 0.004, 0.12), M.dark, "antennas_body"], [sweep([[mx(4.5), TOP(4.5) - 0.01, 0.1], [mx(4.62), TOP(4.5) + 0.16, 0.1], [mx(4.85), TOP(4.5) + 0.42, 0.1]], [0.005, 0.005], [0, 0, 1], 6), M.dark, "elt_whip"]],   // a belly antenna and the emergency transmitter's whip
     { system: "structure", explode: [0, 0, 0] });
 
   // the wing: one piece from the centreline to each tip, the cabin roof under its middle
   const FL = d("flap.span_y"), AL = d("aileron.span_y"), GAP = 0.006, fc0 = (z) => 1 - d("flap.chord") / wingAt(z).c, ac0 = (z) => 1 - d("aileron.chord") / wingAt(z).c;
   const TIPZ = d("wing.tip_end_y"), wingParts = [];
-  for (const side of [1, -1]) { const S = side > 0 ? "_r" : "_l", st = (zz, f) => zz.map((z) => wingSt(z, side, f ? { c1: f(z) - GAP / wingAt(z).c } : undefined));
-    wingParts.push([merge([foil(st(steps(0, FL[0] + 0.01, 2))), foil(st(steps(FL[0] + 0.01, FL[1] - 0.012, 2), fc0)), foil(st([FL[1] - 0.012, AL[0] + 0.012])), foil(st(steps(AL[0] + 0.012, AL[1], 4), ac0)), foil(st([AL[1], ZE]))]), M.paint, "wing_skin" + S]); }
+  for (const side of [1, -1]) { const st = (zz, f) => zz.map((z) => wingSt(z, side, f ? { c1: f(z) - GAP / wingAt(z).c } : undefined));
+    wingParts.push(merge([foil(st(steps(0, FL[0] + 0.01, 2))), foil(st(steps(FL[0] + 0.01, FL[1] - 0.012, 2), fc0)), foil(st([FL[1] - 0.012, AL[0] + 0.012])), foil(st(steps(AL[0] + 0.012, AL[1], 4), ac0)), foil(st([AL[1], ZE]))])); }
   const wing = part("wing", [], { system: "structure", explode: [0, 0.35, 0] });
   const comA = (z) => { const b = wingPt(z, 0.42, 1), h = d("antenna.com_height"); return foil([0, 0.5, 1].map((k) => ({ p: [b[0] - 0.14 * k, b[1] - 0.01 + h * k, z], c: lerp(0.075, 0.035, k), u: [-1, 0, 0], v: [0, 0, 1], t: 0.16 })), { n: 5 }); };
   const landing = d("light.landing_y").map((z) => { const p = wingPt(-z, 0, 0); return ball(0.045, 0.03, 0.055, p[0] - 0.034, p[1], p[2]); });
-  part("wing_skin", [...wingParts, [merge([comA(0.24), comA(-0.24)]), M.paint, "antennas_top"], [ball(0.055, 0.02, 0.055, ...wingPt(0.001, 0.24, 1)), M.dark, "gps_antenna"], [merge(landing), M.light_white, "landing_lights"]], { system: "structure", parent: wing });
+  part("wing_skin", [[merge(wingParts), M.paint, "wing_skin_mesh"], [merge([comA(0.24), comA(-0.24)]), M.paint, "antennas_top"], [ball(0.055, 0.02, 0.055, ...wingPt(0.001, 0.24, 1)), M.dark, "gps_antenna"], [merge(landing), M.light_white, "landing_lights"]], { system: "structure", parent: wing });
   // spars, ribs (schematic, inside the wing)
   const sparG = (frac, h) => merge([1, -1].map((s) => tube([wingPt(0.6 * s, frac), wingPt(ZT * s, frac), wingPt(5.2 * s, frac)], h, 16)));
   part("front_spar", [[sparG(0.24, 0.035), sys("structure")]], { system: "structure", schematic: true, internal: true, parent: wing });
@@ -306,7 +306,7 @@ export function buildC172({ detail = true } = {}) {
     return merge([at(pad(0.46, 0.12, w, 0.045), x, CT - 0.06, z, 0, 0, 0.05), at(pad(0.1, backH, w - 0.03, 0.045), b[0], b[1], z, 0, 0, LEAN), head && at(pad(0.085, headH, 0.24, 0.035), h[0], h[1], z, 0, 0, LEAN),
       at(box(0.34, baseH, w - 0.1), x, FLOOR + 0.03 + baseH / 2, z)]); };
   const SFX = mx(d("seat.front_x")), SFY = d("seat.front_y"), SW = d("seat.width");
-  part("seats_rails", [[merge([seat(SFX, -SFY, SW, true), seat(SFX, SFY, SW, true), seat(mx(d("seat.rear_x")), 0, d("seat.rear_width"), false), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, -SFY), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, SFY)]), M.seat]], { system: "cabin", internal: true, seen: true, explode: [0, 0.4, 0] });
+  part("seats_rails", [[seat(SFX, -SFY, SW, true), M.seat, "seat_left"], [seat(SFX, SFY, SW, true), M.seat, "seat_right"], [seat(mx(d("seat.rear_x")), 0, d("seat.rear_width"), false), M.seat, "seat_rear"], [merge([at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, -SFY), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, SFY)]), M.seat]], { system: "cabin", internal: true, seen: true, explode: [0, 0.4, 0] });
   part("safety_belts", [[merge([-0.26, 0.26].map((z) => merge([tube([[-0.06, 1.46, z - 0.15], [0.05, 1.16, z], [0.1, 0.96, z + 0.16]], 0.012, 10), tube([[0.08, 0.94, z - 0.2], [0.08, 0.94, z + 0.2]], 0.01, 6)]))), sys("cabin")]], { system: "cabin", internal: true, explode: [0, 0.45, 0] });
   // instrument panel area (cockpit parts live on it)
   const panelX = mx(d("panel.x")), [PB, PT] = d("panel.box_h"), PW = d("panel.width"), PY = (PB + PT) / 2;

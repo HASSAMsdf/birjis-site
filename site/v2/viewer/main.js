@@ -160,7 +160,7 @@ function boot() {
     // what sits on the skin goes with it under the cut: the lights, the antennas, the seams and the small inlets wear materials of their own (a lamp, the dark
     // one the cabin shares), so the plane that opened the skin left them standing in the air (the beacon was an orange dot over the cut: the picture boards).
     // The dark ones get a copy of the dark material that only they wear; the gear, the propeller, the tubes and the cabin's parts stay whole as before
-    const ON_SKIN = /^(beacon|tail_light|nav_light_[lr]|strobes|landing_lights|antennas_body|gps_antenna|fuselage_seams|door_seams|air_inlets|stall_warning_inlet)$/;
+    const ON_SKIN = /^(beacon|tail_light|nav_light_[lr]|strobes|landing_lights|antennas_body|elt_whip|gps_antenna|fuselage_seams|door_seams|air_inlets|stall_warning_inlet)$/;
     const skinDark = mats.dark.clone(); M.root.traverse((o) => { if (o.isMesh && ON_SKIN.test(o.name) && o.material === mats.dark) o.material = skinDark; });
     const CUT = [...SHELL, mats.light_red, mats.light_green, mats.light_white, skinDark];
 
