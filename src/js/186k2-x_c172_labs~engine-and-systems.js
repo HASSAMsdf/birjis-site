@@ -994,7 +994,7 @@ var OL={c1:a("دائرة الزيت: حوض رطب","The oil circuit: wet sump")
  qLow:a("ضغط ينخفض وحرارة ترتفع","Pressure falling, temperature rising"),qCold:a("تشغيل بارد","Cold start"),
  zG:a("ضمن المدى","Within range"),zL:a("تحت الحد الأدنى","Below the minimum"),zH:a("فوق الحد الأعلى","Above the maximum"),zN:a("تحت المدى الطبيعي","Below the normal range"),zA:a("فوق المدى الطبيعي","Above the normal range"),
  mOk:a("المحرك سليم على الأرجح","The engine is probably fine"),mHot:a("سرعة أعلى، خليط أغنى، قدرة أقل","More speed, richer mixture, less power"),
- mLoss:a("فقدان زيت محتمل: اهبط في أقرب مكان مناسب","Possible oil loss: land at the nearest suitable place"),mInd:a("قد يكون المؤشر، لكن عامله كحقيقي","May be the indication, but treat it as real"),
+ mLoss:a("فقدان زيت محتمل: انزل بأقرب مكان مناسب","Possible oil loss: land at the nearest suitable place"),mInd:a("قد يكون المؤشر، لكن عامله كحقيقي","May be the indication, but treat it as real"),
  mCold:a("انتظر حتى يدفأ الزيت","Wait for the oil to warm up"),rZp:a("الضغط","Pressure"),rZt:a("الحرارة","Temperature"),
  /* cooling */
  inlet:a("فتحتا الغطاء","Cowling inlets"),hiP:a("ضغط مرتفع فوق الأسطوانات","High pressure above the cylinders"),loP:a("ضغط منخفض تحتها","Low pressure below"),

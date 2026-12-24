@@ -554,7 +554,7 @@ LAB.aoa_stall=function(P){
     var vs=st.fl?(wr?wr[0]:0):(gr?gr[0]:0), vm=vs*1.3, sp=st.sd, back=st.spd<vm, hn=st.spd<vs*1.09;
     var y0=head(g,W,C,M,AO.capSl,back?AO.back:AO.fSl1,{line:back?C.fuel:C.accent,tag:G.rel});
     var cw=M.ph?W-2*M.pad:W*0.56, cb={x:M.pad+M.fs*1.2,y:y0+M.sm+6,w:cw-M.fs*1.6,h:H-y0-M.pad-M.sm*2-22};
-    var lo=Math.round(wr?wr[0]*0.95:25), hi=Math.round(v10!=null?v10:125), X=chart(g,cb,C,M,[lo,hi],[0.3,1.25],{xl:AO.spd+" · KIAS",yl:AO.preq});
+    var lo=Math.round(wr?wr[0]*0.95:24), hi=Math.round(v10!=null?v10:125), X=chart(g,cb,C,M,[lo,hi],[0.3,1.25],{xl:AO.spd+" · KIAS",yl:AO.preq});
     g.save(); g.beginPath(); g.rect(cb.x,cb.y,cb.w,cb.h); g.clip();
     g.save(); g.fillStyle=K.alpha(C.fuel,0.1); g.fillRect(X.X(Math.max(lo,vs)),cb.y,X.X(vm)-X.X(Math.max(lo,vs)),cb.h); g.restore();
     curve(g,function(v){ return [X.X(v),X.Y(Math.min(1.25,preqF(v,st.fl)))]; },Math.max(lo,vs),hi,40,C.ink,2);
@@ -2156,7 +2156,7 @@ LAB.abnormal_flight=function(P){
   else { ctl.push({k:"v",ar:AB.v,min:60,max:175,step:1,v:100,f:function(v){ return nf(v)+" KIAS"; }},{k:"cd",ar:AB.cond,min:0,max:2,step:1,v:0,f:function(v){ return CONDS[v|0]; }},
       {k:"fl",ar:AB.fl,min:0,max:2,step:1,v:0,f:function(v){ return v===0?AB.up0:v===1?(F10?nf(F10)+"°":"1"):(F30?nf(F30)+"°":"2"); }}); tog.push({k:"kt",ar:AB.kit,v:false}); eq=[AB.posG,AB.dLevel]; }
 
-  function flapDeg(stage){ return stage>=3?(F30!=null?F30:37):stage>=2?(F20!=null?F20:25):stage>=1?(F10!=null?F10:13):0; }
+  function flapDeg(stage){ return stage>=3?(F30!=null?F30:37):stage>=2?(F20!=null?F20:24):stage>=1?(F10!=null?F10:13):0; }
   function flapC(s){ return s<=1?s*flapDeg(1):s<=2?lerp(flapDeg(1),flapDeg(2),s-1):lerp(flapDeg(2),flapDeg(3),Math.min(1,s-2)); }
   function flapTxt(stage){ var d=stage>=3?F30:stage>=2?F20:stage>=1?F10:0; return stage===0?AB.up0:d?nf(d)+"°":G.poh; }
   function gsv(c){ return c===-2?(VBL!=null?VBL:64):c===-3?(VY!=null?VY:66):VT; }

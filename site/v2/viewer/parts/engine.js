@@ -1,7 +1,158 @@
-// The small parts of the engine's core (docs/PARTS-3D-HOWTO.md): crankcase, crankshaft, camshaft, cylinders, pistons, rods, valves, accessory housing. Each shape is written in the aircraft's own axes (metres, +X forward, +Y up,
-// +Z right) at its place on the drawn aircraft; K is the kit of site/v2/viewer/model.js (addDetails). E(x, y, z) is a point given from the middle of the engine, as model.js gives them.
-// A thickness, a number of teeth or a bolt circle below is a choice of the picture, not a dimension of the engine.
+// The small parts of the engine's core (docs/PARTS-3D-HOWTO.md): crankcase, crankshaft, camshaft, cylinders, pistons, rods, valves, accessory housing. Each shape is written from the middle of the engine
+// (metres, +X forward, +Y up, +Z right; the crankshaft lies on the x axis, the camshaft above it) and A() puts it at its place on the drawn aircraft; K is the kit of site/v2/viewer/model.js (addDetails).
+// Where the shapes come from: the FAA powerplant handbook, chapter 1 (an opposed engine taken apart, Figure 1-6; the four-throw crankshaft, Figure 1-7; the plain rod, Figure 1-11; the piston, Figures 1-13 and 1-14) and the
+// engine text of the information manual's Section 7. A thickness, a number of teeth, fins or bolts and a bolt circle below is a choice of the picture, not a dimension of the engine.
 export function engine(K) {
-  const { EX, EY } = K, E = (x, y, z) => [EX + x, EY + y, z];
-  void E;
+  const { THREE, M, EX, EY, CYL, HP, rad, lerp, at, box, cyl, lathe, merge, solid, ringSoup, outward, detail, pair, redraw, parts, find, twins } = K;
+  const A = (g) => at(g, EX, EY, 0), TAU = Math.PI * 2, sq = Math.hypot;
+
+  // ---- the engine in numbers, kept together: what turns, slides or hangs on something else is worked out from these
+  const R = 0.035, ZP = 0.185, LR = sq(ZP, R);      // the crank's throw; how far out the piston pins stand with the throws upright (as drawn); the rod from centre to centre
+  const THROW = [1, -1, -1, 1];                     // which way each cylinder's crankpin points, up or down (PP Figure 1-7: the outer two together, the inner two opposite)
+  const JR = 0.0295, PINR = 0.026, BORE = 0.0655;   // main journals, crankpins, the cylinders' bore
+  const CAMY = 0.1, VX = 0.03, VY = 0.03;           // the camshaft's height; the valves stand VX before and behind their cylinder's middle, VY above it (behind: intake, on the injector's side; before: exhaust)
+  const GX = [-0.385, -0.357];                      // the plane of the timing gears, inside the accessory housing
+  const HEAD = [0.282, 0.382], PAD = 0.118;         // the cylinder head along the cylinder; the crankcase's machined pads
+  const N = "engine";
+
+  // ---- shapes
+  const ring = (r, n, a0 = 0, a1 = TAU, y = 0, z = 0) => Array.from({ length: n }, (_, k) => { const a = a0 + ((a1 - a0) * k) / (a1 - a0 === TAU ? n : n - 1); return [y + r * Math.cos(a), z + r * Math.sin(a)]; });
+  // a flat band between two lines of [y, z] points (the same number in each), x0 to x1 thick: a closed ring, or open with two ends
+  const band = (o, i, x0, x1, closed) => { const S = o.map((p, k) => [[x0, ...p], [x1, ...p], [x1, ...i[k]], [x0, ...i[k]]]); if (closed) S.push(S[0]); return solid(outward(ringSoup(S, !closed, !closed)), 35); };
+  const slab = (o, x0, x1) => solid(outward(ringSoup([x0, x1].map((x) => o.map((p) => [x, ...p])))), 35);   // a flat plate of one outline
+  const pipe = (x0, x1, r1, r0, n) => band(ring(r1, n), ring(r0, n), x0, x1, true);
+  const inside = (g) => { for (const [k, s] of [["position", 1], ["normal", -1]]) { const a = g.attributes[k].array; for (let o = 0; o < a.length; o += 9) for (let j = 0; j < 9; j++) { if (j < 3) a[o + j] *= s; else if (j < 6) { const t = a[o + j]; a[o + j] = a[o + j + 3] * s; a[o + j + 3] = t * s; } } } return g; };   // the same skin seen from its other side
+  const alongX = (r, h, n, x, y, z) => at(cyl(r, r, h, n), x, y, z, 0, 0, HP), alongZ = (r, h, n, x, y, z) => at(cyl(r, r, h, n), x, y, z, HP, 0, 0);
+  const square = (h, n, e, z, x, y = 0, hy = h) => Array.from({ length: n }, (_, k) => { const a = ((k + 0.5) / n) * TAU, c = Math.cos(a), s = Math.sin(a); return [x + Math.sign(c) * Math.abs(c) ** (2 / e) * h, y + Math.sign(s) * Math.abs(s) ** (2 / e) * hy, z]; });   // a rounded square across a cylinder
+
+  // ===== the crankcase: two halves that meet on the upright plane through the crankshaft, four pads with the cylinders' openings, a web at each main bearing, the nose round the front bearing
+  const CX = [-0.31, 0.29];
+  { const half = [[0.15, 0.03], [0.138, 0.066], [0.118, 0.1], [0.09, PAD], [-0.09, PAD], [-0.12, 0.106], [-0.15, 0.1]], outl = (d) => { const h = half.map(([y, z]) => [y - Math.sign(y) * (Math.abs(y) > 0.1 ? d : 0), z - d]); return [...h, ...h.slice().reverse().map(([y, z]) => [y, -z])]; };
+    const O = outl(0), I = outl(0.007), n = O.length, T = [], q = (a, b, c, e) => T.push(...a, ...b, ...c, ...a, ...c, ...e);
+    const wall = (P, out) => { for (let k = 0; k < n; k++) { if (k === 3 || k === n - 5) continue; const a = P[k], b = P[(k + 1) % n], c = [[CX[0], ...a], [CX[0], ...b], [CX[1], ...b], [CX[1], ...a]]; if (out) q(...c); else q(...c.reverse()); } };   // all round but for the two sides, which carry the cylinders
+    const side = (s, z, out) => { const F = (x, y) => [x, y, z * s], put = (a, b, c, e) => (out === s > 0 ? q(a, b, c, e) : q(e, c, b, a)), mine = CYL.filter((c) => c[1] === s).map((c) => c[0]).sort((a, b) => a - b), H = 0.085, r = 0.0715, m = 16, c0 = Math.atan2(0.09, H), qd = [0, c0 / 2, c0, (c0 + HP) / 2], TH = [...qd, HP, ...qd.slice(1).reverse().map((v) => Math.PI - v)].flatMap((v) => [v, v + Math.PI]).sort((v, w) => v - w), th = (j) => TH[j % 16];
+      let x = CX[0]; for (const c of [...mine, null]) { const e = c === null ? CX[1] : c - H; put(F(x, -0.09), F(e, -0.09), F(e, 0.09), F(x, 0.09)); if (c === null) break; x = c + H;
+        for (let k = 0; k < m; k++) { const P = (j, k2) => { const a = th(j), u = Math.cos(a), v = Math.sin(a), g = k2 ? 1 / Math.max(Math.abs(u) / H, Math.abs(v) / 0.09) : r; return F(c + u * g, v * g); }; put(P(k, 0), P(k, 1), P(k + 1, 1), P(k + 1, 0)); }
+        if (out) for (let k = 0; k < m; k++) { const P = (j, zz) => { const a = th(j); return [c + r * Math.cos(a), r * Math.sin(a), zz * s]; }; const g = [P(k, z), P(k + 1, z), P(k + 1, z - 0.007), P(k, z - 0.007)]; if (s > 0) q(...g); else q(...g.reverse()); } } };
+    wall(O, false); wall(I, true); for (const s of [1, -1]) { side(s, PAD, true); side(s, PAD - 0.007, false); }
+    const about = (P, r) => P.map((_, k) => { const a = ((k + 0.5) / P.length) * TAU; return [r * Math.cos(a), r * Math.sin(a)]; });
+    const web = (x, w) => band(I, about(I, 0.034), x - w, x + w, true), nose = [[CX[1], O], [0.302, O.map(([y, z]) => [y * 0.72, z * 0.72])], [0.33, about(O, 0.055)], [0.365, about(O, 0.052)], [0.365, about(O, 0.0465)], [0.349, about(O, 0.0465)], [0.349, about(O, 0.034)]];
+    const lug = (y, s) => at(cyl(0.013, 0.018, 0.034, 8), -0.297, y, 0.113 * s, HP * s * 0.9, 0, 0);
+    redraw("crankcase", A(merge([solid(T, 35), solid(outward(ringSoup(nose.map(([x, P]) => P.map((p) => [x, ...p])), false, false)), 35), web(0, 0.012), web(-0.27, 0.012),
+      at(box(0.57, 0.014, 0.018), -0.012, 0.155, 0), ...[-0.25, -0.12, 0.1, 0.23].map((x) => alongZ(0.0055, 0.036, 6, x, 0.154, 0)), ...[1, -1].flatMap((s) => [lug(0.112, s), lug(-0.108, s), at(box(0.57, 0.012, 0.012), -0.012, -0.143, 0.105 * s), ...(s > 0 ? [-0.065, 0.2, 0.245] : [-0.245, -0.2, 0.065]).map((x) => at(box(0.009, 0.17, 0.011), x, -0.005, PAD * s))])]))); }
+
+  // ===== the crankshaft: the front journal with the propeller flange, the middle and the rear journal, four crankpins between their cheeks. Turned a half turn about the middle of each pair of throws it is
+  // the same shape again, and as long before the middle as behind it: the app's engine lab reads the throws from this mesh
+  const XE = 0.405, FL = 0.0545, hull = (y, r) => { const c = ring(JR + 0.004, 7, rad(90), rad(270)), d = ring(r, 7, rad(-90), rad(90), Math.abs(y)); return [...d, ...c].map(([a, b]) => [a * Math.sign(y), b * Math.sign(y)]); };
+  const cheek = (y, x0, x1) => slab(hull(y, 0.0295), x0, x1), neck = (r, x0, x1) => lathe([[r + 0.0035, x0], [r, x0 + 0.0035], [r, x1 - 0.0035], [r + 0.0035, x1]], 12, "x", 60), jrn = (x0, x1) => lathe([[JR, x0], [JR, x1]], 14, "x");
+  const PINW = 0.0145, fly = (a, y) => { const S = [[-0.0505, 0.0295, 0], [-0.024, 0.041, 0.0135], [0.024, 0.041, -0.0135], [0.0505, 0.0295, 0]]; return solid(outward(ringSoup(S.map(([x, h, o], k) => ring(1, 14).map(([p, t]) => [a + x, (k < 2 ? -y : y) + (o ? Math.sign(o) * y * 0.4 : 0) + p * h, t * 0.0295])))), 35); };
+  { const G = []; CYL.forEach(([x], i) => { const s = Math.sign(x) || 1, inner = Math.abs(x) < 0.1, m = inner ? -s : s, c = x + m * PINW, y = THROW[i] * R; G.push(at(neck(PINR, x - PINW, x + PINW), 0, y, 0), cheek(y, c, c + m * 0.0155)); });
+    G.push(jrn(-0.0405, 0.0405), fly(0.135, THROW[3] * R), fly(-0.135, THROW[1] * R));
+    G.push(jrn(0.2295, 0.3895), lathe([[JR, 0.388], [FL, 0.392], [FL, XE - 0.0025], [0.019, XE - 0.0025], [0.019, 0.396], [0, 0.396]], 18, "x"), ...ring(0.0425, 6).map((p) => at(lathe([[0, 0.3865], [0.0088, 0.3865], [0.0088, XE], [0.0056, XE], [0, XE - 0.006]], 6, "x"), 0, ...p)));   // the flange and, through it, the six bushings the propeller's bolts go into
+    G.push(jrn(-0.3385, -0.2295), lathe([[JR, -0.3385], [0.023, -0.3385], [0.023, -0.356], [0.0138, -0.356], [0.0138, -0.387]], 12, "x"), alongX(0.0125, XE - 0.386, 6, -(XE + 0.386) / 2, 0, 0));
+    redraw("crankshaft", A(merge(G))); }
+
+  // ===== the camshaft: a lobe for every valve, three plain journals, the flange its gear is bolted to. The lobes stand as they do with the crankshaft as drawn: in each cylinder the exhaust valve opens before the intake,
+  // half a turn of the cam (one turn of the crank) after the opposite cylinder. The lab turns the part about its own origin, so the origin is put on the cam's own line (the crankshaft's before: the cam swung round it)
+  const cam = parts.get("camshaft"); cam.position.y = CAMY; cam.updateMatrixWorld(true);
+  { const fire = [90, 450, 270, 630], peak = { e: 250, i: 470 };   // crank degrees from here to each cylinder's firing top centre; from there to the middle of its exhaust and of its intake opening
+    const lobe = (x, g) => { const n = 12, p = Array.from({ length: n }, (_, k) => { const a = (k / n) * TAU, c = Math.cos(a), r = 0.0148 + 0.0122 * Math.max(0, c) ** 3; return [r * Math.cos(a + g), r * Math.sin(a + g)]; }); return at(slab(p, x - 0.0075, x + 0.0075), 0, CAMY, 0); };
+    const dir = (i, k) => { const open = fire[i] + peak[k]; return rad(CYL[i][1] > 0 ? 90 : 270) - rad(open / 2); };   // the lobe points at its own side of the engine when the crank has turned to `open`
+    const jour = (x, w) => at(lathe([[0.011, x - w], [0.0165, x - w], [0.0165, x + w], [0.011, x + w]], 12, "x"), 0, CAMY, 0);
+    redraw("camshaft", A(merge([alongX(0.011, 0.645, 10, -0.0275, CAMY, 0), jour(-0.27, 0.016), jour(0, 0.014), jour(0.275, 0.016), at(lathe([[0.011, -0.341], [0.0285, -0.341], [0.0285, -0.35], [0, -0.35]], 16, "x"), 0, CAMY, 0), ...CYL.flatMap(([x], i) => [lobe(x - VX, dir(i, "i")), lobe(x + VX, dir(i, "e"))])]))); }
+
+  // ===== a cylinder: a steel barrel with its fins and the skirt that reaches into the case, the head with deeper fins, the rocker box at the top of its outer end, the two ports underneath.
+  // Left free for the parts that hang here next: the pushrod tubes come over the top fins from the case (y about 0.12) to the inner wall of the rocker box, the rockers turn in the box above the valve stems
+  const BOX = { hx: 0.053, y0: -0.004, y1: 0.088, z: 0.424 };
+  const cylinder = ([x, s]) => { const Z = (r, z) => [r, z * s], fins = (z0, z1, k, lo, hi) => Array.from({ length: k }, (_, j) => { const p = (z1 - z0) / k, z = z0 + j * p; return [[lo, z], [hi, z + p * 0.7]]; }).flat(), g = (a) => at(a, x, 0, 0);
+    const barrel = g(inside(lathe([[0.002, 0.3], [0.045, 0.296], [BORE, 0.281], [BORE, 0.104], [0.0695, 0.104], [0.0695, 0.119]].map(([r, z]) => Z(r, z)), 14, "z").rotateZ(Math.PI / 14))), out = g(lathe([[0.0755, 0.127], ...fins(0.13, 0.27, 5, 0.0705, 0.0885), [0.0705, 0.271]].map(([r, z]) => Z(r, z)), 12, "z", 30));
+    const foot = solid(outward(ringSoup([[0.069, 2, 0.1178], [0.0835, 5, 0.1178], [0.0835, 5, 0.1275], [0.0695, 2, 0.1275]].map(([h, e, z]) => square(h, 12, e, z * s, x)), false, false)), 35), hf = fins(HEAD[0] - 0.013, HEAD[1] + 0.0065, 5, 0.0725, 0.0965).map(([h, z]) => [z, h]), head = solid(outward(ringSoup(hf.map(([z, h]) => square(h, 16, 2.9, z * s, x)), false, true)), 30);
+    const rb = [HEAD[1] - 0.02, BOX.z].map((z) => square(BOX.hx, 12, 6, z * s, x, (BOX.y0 + BOX.y1) / 2, (BOX.y1 - BOX.y0) / 2)), port = (z, r, w) => { const oct = (a, b, y) => Array.from({ length: 8 }, (_, k) => { const t = ((k + 0.5) / 8) * TAU, c = Math.cos(t), v = Math.sin(t); return [x + Math.sign(c) * a * (Math.abs(c) > 0.5 ? 1 : 0.62), y, z * s + Math.sign(v) * b * (Math.abs(v) > 0.5 ? 1 : 0.5)]; });
+      return solid(outward(ringSoup([oct(r + 0.002, r, -0.07), oct(w, r * 1.04, -0.104), oct(w, r * 1.04, -0.111), ring(r - 0.0045, 8, TAU / 16, TAU / 16 + TAU).map(([a, b]) => [x + a, -0.111, z * s + b]), ring(r - 0.0045, 8, TAU / 16, TAU / 16 + TAU).map(([a, b]) => [x + a, -0.08, z * s + b])], false, true)), 35); };   // a port: a cast boss under the head that ends in a flange with the opening in it
+    return merge([barrel, out, foot, head, solid(outward(ringSoup(rb, false, true)), 35), port(0.299, 0.0225, 0.036), port(0.346, 0.021, 0.032)]); };
+  redraw("cylinder_assembly", A(merge(CYL.map(cylinder))));
+
+  // the rocker boxes' covers: a flange on the box, a pressed dome, a screw at each corner
+  redraw("rocker_box_cover", A(merge(CYL.map(([x, s]) => { const cy = (BOX.y0 + BOX.y1) / 2, hy = (BOX.y1 - BOX.y0) / 2, S = [[BOX.z, 3], [BOX.z + 0.004, 3], [BOX.z + 0.004, -5], [BOX.z + 0.017, -7], [BOX.z + 0.025, -14]];
+    return merge([solid(outward(ringSoup(S.map(([z, d]) => square(BOX.hx + d / 1000, 16, d > 0 ? 7 : 5, z * s, x, cy, hy + d / 1000)))), 50), ...[1, -1].flatMap((a) => [1, -1].map((b) => alongZ(0.0038, 0.005, 6, x + a * (BOX.hx - 0.0055), cy + b * (hy - 0.0055), (BOX.z + 0.006) * s)))]); }))));
+
+  // the valves, shut: the head in the roof of the combustion chamber, the stem up into the rocker box; the intake's head is the bigger
+  redraw("valves", A(merge(CYL.flatMap(([x, s]) => [[-VX, 0.0235], [VX, 0.0205]].map(([o, r]) => at(lathe([[0, 0.29], [r, 0.29], [r, 0.2925], [r * 0.42, 0.2985], [0.0045, 0.308], [0.0045, 0.4395], [0, 0.4395]].map(([a, z]) => [a, z * s]), 10, "z"), x + o, VY * 0.9, 0))))));
+
+  // ===== the pistons and the rods, one mesh a cylinder, drawn with the throws upright: every piston half way
+  const at0 = CYL.map(([x, s], i) => { const c = [THROW[i] * R, 0], u = [-c[0] / LR, (s * ZP) / LR]; return new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, u[1], -u[0]), new THREE.Vector3(0, u[0], u[1])).setPosition(x, c[0], c[1]); });
+  const onRod = (i, g) => A(g.clone().applyMatrix4(at0[i])), onPin = (i, g) => A(at(g, CYL[i][0], 0, CYL[i][1] * ZP, CYL[i][1] > 0 ? 0 : Math.PI, 0, 0));   // a shape given from the crankpin, +Z along the rod to the piston; a shape given from the piston pin, +Z out to the crown
+  const PR = 0.0643, SEG = 14, GROOVE = [[0.0425, 0.0021], [0.0335, 0.0021], [0.0225, 0.0032]], CROWN = 0.052, SKIRT = -0.036;
+  const piston = lathe([[0, CROWN], [PR - 0.0006, CROWN], ...GROOVE.flatMap(([z, h]) => [[PR, z + h], [0.0585, z], [PR, z - h]]), [PR, SKIRT], [0.0555, 0.0235], [0, 0.028]], SEG, "z", 30).rotateZ(Math.PI / SEG);
+  const boss = (d) => lathe([[0.0113, 0.0145 * d], [0.0185, 0.0145 * d], [0.0185, 0.0575 * d]], 8, "x");   // the two bosses in the skirt that carry the piston pin
+  const whole = merge([piston, boss(1), boss(-1)]); CYL.forEach((_, i) => redraw("piston_rings", onPin(i, whole), "piston_" + (i + 1)));
+  const mir = (P) => [...P, ...P.slice(0, -1).reverse().map(([y, z]) => [-y, z])], BIG = 0.0292, W = 0.0105, EYE = 0.0136;
+  const upper = mir([[0.0425, 0.0002], [0.0425, 0.014], [0.0305, 0.0145], [0.0245, 0.0265], [0.014, 0.0335], [0, 0.0345]]), lower = mir([[0.0425, -0.0002], [0.0425, -0.012], [0.0305, -0.0125], [0.0268, -0.0255], [0.0155, -0.0345], [0, -0.0375]]);
+  const arc = (P, r, up) => P.map((_, k) => { const a = (k / (P.length - 1)) * Math.PI; return [r * Math.cos(a), r * Math.sin(a) * up]; });
+  const beam = ([w, t, b, z]) => [[w, b], [w, -b], [w - t, -b], [w - t, -0.0024], [t - w, -0.0024], [t - w, -b], [-w, -b], [-w, b], [t - w, b], [t - w, 0.0024], [w - t, 0.0024], [w - t, b]].map(([y, x]) => [x, y, z]);   // the shank: an H across
+  const rod = merge([band(upper, arc(upper, BIG, 1), -W, W, false), solid(outward(ringSoup([[0.0215, 0.005, 0.0088, 0.0295], [0.0145, 0.0042, 0.0078, LR - 0.0155]].map(beam), false, false)), 35), at(pipe(-0.0098, 0.0098, 0.0195, EYE, 14), 0, 0, LR)]);
+  CYL.forEach((_, i) => redraw("connecting_rod", onRod(i, rod), "rod_" + (i + 1)));
+
+  // In the lab the page turns the crankshaft and writes a simple swing on these eight meshes. Their place is worked out here from the crankshaft's angle instead: each rod's big end stays on its crankpin and its small end on the
+  // piston pin, whatever the angle. At rest (angle 0) both are where they are drawn, and what is mounted on them goes along
+  const crank = parts.get("crankshaft"), pose = (i, a) => { const s = CYL[i][1], y = THROW[i] * R * Math.cos(a), z = THROW[i] * R * Math.sin(a), p = z + s * Math.sqrt(LR * LR - y * y); return { y, z, p, g: Math.atan2(p - z, -y) }; };
+  const ex = new THREE.Vector3(1, 0, 0), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3(), qt = new THREE.Quaternion();
+  CYL.forEach((_, i) => { const r0 = pose(i, 0), set = (me, f) => { me.updateMatrix = function () { f(pose(i, crank.rotation.x)); this.matrix.compose(v, qt, one); this.matrixWorldNeedsUpdate = true; }; };
+    set(find("piston_" + (i + 1)), (q) => { v.set(0, 0, q.p - r0.p); qt.identity(); });
+    set(find("rod_" + (i + 1)), (q) => { const g = q.g - r0.g; qt.setFromAxisAngle(ex, g); v.set(0, q.y - r0.y * Math.cos(g), q.z - r0.y * Math.sin(g)); }); });
+
+  // ===== the accessory housing on the back of the case: a cast cover arched over the timing gears, its flange and screws, round pads for what is bolted on behind (the magnetos, the filter, the pumps)
+  { const H = [[0.158, 0.018], [0.142, 0.056], [0.112, 0.094], [0.06, 0.11], [-0.075, 0.11], [-0.108, 0.098], [-0.122, 0.06]], P = [...H, ...H.slice().reverse().map(([y, z]) => [y, -z])], k = (d) => P.map(([y, z]) => { const cy = 0.015, l = sq(y - cy, z); return [cy + (y - cy) * (1 - d / l), z * (1 - d / l)]; });
+    const S = [[-0.392, 0.026], [-0.386, 0.018], [-0.31, 0.015], [-0.31, 0], [-0.318, 0], [-0.318, 0.009], [-0.398, 0.012], [-0.41, 0.022]], pad = (y, z, r, deep) => at(lathe([...(deep ? [[r * 0.72, -0.335]] : []), [r, deep ? -0.362 : -0.4], [r, -0.4135], [0, -0.4135]], 12, "x"), 0, y, z);   // a pad on the cover's back; at a corner it is the end of a boss that grows out of the cover's side
+    redraw("accessory_housing", A(merge([solid(outward(ringSoup(S.map(([x, d]) => k(d).map((p) => [x, ...p])))), 35), pad(CAMY, 0.075, 0.032, true), pad(CAMY, -0.075, 0.032, true), pad(-0.075, 0, 0.034), pad(-0.075, -0.078, 0.026, true), pad(0.02, 0.06, 0.019),
+      ...k(0.0055).filter((_, j) => j % 2 === 0 || j === 7 || j === 6).map((p) => alongX(0.0042, 0.006, 6, -0.3205, ...p))]))); }
+  // the tachometer drive: a small flanged housing on the back of it, the big union nut and the end of the drive's sheath
+  redraw("tach_drive", A(merge([at(lathe([[0, -0.4125], [0.0175, -0.4125], [0.0175, -0.417], [0.0105, -0.418], [0.0105, -0.4265], [0, -0.4265]], 14, "x"), 0, 0.02, 0.06), alongX(0.0125, 0.0115, 6, -0.4322, 0.02, 0.06), at(lathe([[0.0085, -0.4375], [0.0085, -0.444], [0.006, -0.445], [0.006, -0.452], [0, -0.452]], 10, "x"), 0, 0.02, 0.06), ...[1, -1].map((q) => alongX(0.0032, 0.004, 6, -0.4185, 0.02 + q * 0.0138, 0.06))])));
+
+  // the baffle between the two cylinders of each side: a thin sheet that hugs the fins underneath and closes the gap, so the cooling air must go between the fins; the rod and its nut that pull it up
+  { const piece = (s) => { const [a, b] = CYL.filter((c) => c[1] === s).map((c) => c[0]).sort((p, q) => p - q), m = (a + b) / 2, e = 2.9;
+      const S = [[0.165, 0], [0.271, 0], [0.276, 1], [0.372, 1]].map(([z, head]) => { const L = [-64, -52, -40, -28, -17].map((g) => { const c = Math.cos(rad(g)), v = Math.sin(rad(g)), r = head ? 0.098 / (c ** e + (-v) ** e) ** (1 / e) : 0.0905; return [a + r * c, r * v]; }), line = [...L, [m, -0.012], ...L.slice().reverse().map(([x, y]) => [2 * m - x, y])];
+        return [...line.map(([x, y]) => [x, y, z * s]), ...line.slice().reverse().map(([x, y]) => [x, y - 0.0028, z * s])]; }), T = ringSoup(S, false, false);
+      for (const [k, q] of [[0, 1], [S.length - 1, 0]]) { const e = S[k], n = e.length / 2; for (let j = 0; j < n - 1; j++) { const c = [e[j], e[j + 1], e[2 * n - 2 - j], e[2 * n - 1 - j]]; if (q) c.reverse(); T.push(...c[0], ...c[1], ...c[2], ...c[0], ...c[2], ...c[3]); } }
+      return merge([solid(outward(T), 35), at(cyl(0.0028, 0.0028, 0.1, 6), m, 0.022, 0.27 * s), at(cyl(0.0065, 0.0065, 0.005, 6), m, -0.0185, 0.27 * s), at(box(0.09, 0.004, 0.016), m, 0.071, 0.27 * s)]); };
+    redraw("intercylinder_baffle", A(merge([piece(1), piece(-1)]))); }
+
+  // ===================================================== the new parts
+  const D = { system: N, internal: true };
+  // ---- on the crankshaft and its case
+  const halves = (x0, x1, r0, r1, turn, n = 8, which = [0, Math.PI]) => which.map((g) => { const a = rad(1.6), l = ring(r1, n + 1, g + turn + a, g + turn + Math.PI - a), i = ring(r0, n + 1, g + turn + a, g + turn + Math.PI - a); return band(l, i, x0, x1, false); });   // two half shells with a hair's gap between them
+  // the right shells are the part's own node, the left ones follow it as in a mirror: taken off, each goes to its own half of the case, not through the shaft
+  pair("main_bearing", ["crankshaft", "crankshaft"], (side) => [[A(merge([[0.244, 0.336], [-0.0265, 0.0265], [-0.3, -0.24]].flatMap(([a, b]) => halves(a, b, JR + 0.0007, 0.0334, 0, 8, [side > 0 ? 0 : Math.PI])))), M.metal]], { ...D, explode: [0, 0, 0.3], look: [0.7, 0.55, 1] });
+  // teeth: four points each, root root tip tip
+  const teeth = (n, r0, r1) => Array.from({ length: n * 4 }, (_, k) => { const q = [-0.2, 0.2, 0.35, 0.65][k % 4] + ((k / 4) | 0), a = (q / n) * TAU, r = k % 4 < 2 ? r0 : r1; return [r * Math.cos(a), r * Math.sin(a)]; });
+  // its pitch line stands a third of the way to the camshaft: the cam's gear has twice as many teeth (it turns at half the speed)
+  { const o = teeth(18, 0.0302, 0.0362); detail("crankshaft_gear", "crankshaft", [[A(band(o, o.map(([y, z]) => { const l = sq(y, z); return [(y / l) * 0.0142, (z / l) * 0.0142]; }), GX[0] + 0.0005, GX[1], true)), M.metal]], { ...D, explode: [-0.22, 0, 0], look: [-1, 0.45, 0.6] }); }
+  detail("crankshaft_oil_seal", "crankshaft", [[A(lathe([[0.0452, 0.3505], [0.0452, 0.3625], [0.0405, 0.3625], [0.038, 0.355], [0.0328, 0.3615], [0.03, 0.3565], [0.0335, 0.3505], [0.0452, 0.3505]], 20, "x")), M.dark]], { ...D, explode: [0.24, 0, 0], look: [1, 0.35, 0.7] });
+  // the wheel it sits on also has the groove of the alternator's belt (powerplant.js draws the belt in it)
+  { const HB = 0.067, prof = [[0.021, XE + 0.0003], [FL + 0.0015, XE + 0.0003], [FL + 0.0015, 0.373], [HB, 0.373], [HB - 0.009, 0.38], [HB, 0.387], [0.1255, 0.387], [0.1255, 0.4], [HB, 0.398], [HB - 0.008, 0.4125], [0.021, 0.4125], [0.021, XE + 0.0003]], n = 48, tooth = [[0.1225, -0.42], [0.1225, 0.42], [0.1325, 0.17], [0.1325, -0.17]];
+    const T = Array.from({ length: n }, (_, k) => { const [a, b] = [0.3882, 0.3988].map((x) => tooth.map(([r, q]) => { const t = ((k + q) / n) * TAU; return [x, r * Math.cos(t), r * Math.sin(t)]; })), quad = (p, q, u, w) => [...p, ...q, ...u, ...p, ...u, ...w]; return [...quad(a[3], a[2], a[1], a[0]), ...quad(b[0], b[1], b[2], b[3]), ...[1, 2, 3].flatMap((j) => { const m = (j + 1) % 4; return quad(a[j], a[m], b[m], b[j]); })]; }).flat();   // a tooth: front, back, tip and two flanks; its foot is in the rim
+    detail("starter_ring_gear", "crankshaft", [[A(merge([lathe(prof, 18, "x", 30), solid(T, 20)])), M.metal]], { ...D, explode: [0.36, 0, 0], look: [0.75, 0.4, 0.9] }); }
+  // the bolts that go through both halves beside each main bearing; their ends stand out on the pads
+  detail("crankcase_through_bolt", "crankcase", [[A(merge([[-0.27, 0.118, 0.13], [0, 0.13, 0.13], [0.27, 0.13, 0.118]].flatMap(([x, zl, zr]) => { const [r, l] = x === 0 ? [zr, zl] : x > 0 ? [0.118, 0.1295] : [0.1295, 0.118]; return [0.075, -0.075].flatMap((y) => [alongZ(0.0052, r + l + 0.022, 8, x, y, (r - l) / 2), alongZ(0.0098, 0.008, 6, x, y, r + 0.004), alongZ(0.0098, 0.008, 6, x, y, -l - 0.004)]); }))), M.metal]], { ...D, explode: [0, 0, 0.42], look: [0.55, 0.75, 1] });
+
+  // ---- one of each for every cylinder, mounted on that cylinder's own rod or piston mesh, so it moves with it in the lab. The part's own node is on the front cylinder of the right side. The viewer moves the other nodes with it as
+  // in a mirror (z turned over): for the other cylinder of the same side the node therefore hangs in a holder turned half round
+  const G0 = 2, four = (id, on, mk, o) => { const g = detail(id, on + (G0 + 1), mk(G0), o);
+    CYL.forEach(([, s], i) => { if (i === G0) return; let host = find(on + (i + 1)); if (s === CYL[G0][1]) { const h = new THREE.Group(); h.rotation.x = Math.PI; host.add(h); host = h; }
+      const t = new THREE.Group(); t.name = id + "_" + (i + 1); t.userData = { ...g.userData, twin: true }; host.add(t); t.updateWorldMatrix(true, false); const inv = t.matrixWorld.clone().invert();
+      for (const [geo, mat] of mk(i)) { const me = new THREE.Mesh(geo.applyMatrix4(inv), mat); me.name = t.name + "_mesh"; me.castShadow = false; t.add(me); } t.updateMatrixWorld(true); twins.push([g, t]); }); return g; };
+  // the bearings' shells and the seal sit in the case: in the lab the shaft they are mounted on turns inside them, and they stand still
+  const back = new THREE.Matrix4(); for (const g of [parts.get("main_bearing"), find("main_bearing_l"), parts.get("crankshaft_oil_seal")]) g.updateMatrix = function () { this.matrix.compose(this.position, this.quaternion, this.scale).premultiply(back.makeRotationX(-crank.rotation.x)); this.matrixWorldNeedsUpdate = true; };
+
+  const perRod = (id, geo, mat, o) => four(id, "rod_", (i) => [[onRod(i, geo), mat]], { ...D, ...o }), perPiston = (id, geo, mat, o) => four(id, "piston_", (i) => [[onPin(i, geo), mat]], { ...D, ...o });
+  perRod("rod_cap", band(lower, arc(lower, BIG, -1), -W, W, false), M.metal, { explode: [0, 0, -0.2], look: [0.8, 0.5, -0.7] });   // the rod's own mesh ends at the joint; choosing the rod draws its cap too
+  const BY = 0.0366; perRod("rod_bolt", merge([1, -1].flatMap((s) => [alongZ(0.0033, 0.037, 6, 0, BY * s, -0.0005), alongZ(0.0058, 0.0045, 6, 0, BY * s, 0.0163), alongZ(0.0058, 0.0055, 6, 0, BY * s, -0.015)])), M.dark, { explode: [0, 0, 0.24], look: [0.9, 0.5, 0.5] });
+  perRod("rod_bearing", merge(halves(-0.0096, 0.0096, PINR + 0.0002, BIG - 0.0001, 0)), M.metal, { explode: [0, 0, -0.26], look: [0.9, 0.45, -0.5] });
+  perRod("piston_pin_bushing", at(pipe(-0.0104, 0.0104, EYE - 0.0001, 0.0114, 12), 0, 0, LR), M.metal, { explode: [0.18, 0, 0], look: [1, 0.5, 0.6] });
+  perPiston("piston_pin", pipe(-0.052, 0.052, 0.0112, 0.0066, 12), M.metal, { explode: [0.24, 0, 0], look: [0.7, 0.55, 1] });
+  perPiston("piston_pin_plug", merge([1, -1].map((s) => lathe([[0, 0.0637], [0.0082, 0.0632], [0.0109, 0.0612], [0.0109, 0.0522], [0.0064, 0.0522], [0.0064, 0.0462], [0, 0.0462]].map(([r, x]) => [r, x * s]), 8, "x"))), M.dark, { explode: [0.32, 0, 0], look: [0.85, 0.4, 1] });
+  // a ring is cut: its two ends stand a little apart, so that it can be spread over the piston
+  const cut = (sec, z, g) => { const n = SEG, S = Array.from({ length: n + 1 }, (_, k) => { const a = ((g + k + 0.5) / n) * TAU + (k === 0 ? 0.045 : k === n ? -0.045 : 0); return sec.map(([r, h]) => [r * Math.cos(a), r * Math.sin(a), z + h]); }); return solid(outward(ringSoup(S)), 35); };
+  perPiston("compression_ring", merge([[GROOVE[0][0], 1], [GROOVE[1][0], 8]].map(([z, g]) => cut([[0.0653, -0.0016], [0.0653, 0.0016], [0.0592, 0]], z, g))), M.metal, { explode: [0, 0, 0.34], look: [0.55, 0.6, 1] });
+  perPiston("oil_control_ring", cut([[0.0653, -0.0026], [0.0636, 0], [0.0653, 0.0026], [0.0596, 0.0012], [0.0596, -0.0012]], GROOVE[2][0], 5), M.metal, { explode: [0, 0, 0.26], look: [0.55, 0.6, 1] });
 }

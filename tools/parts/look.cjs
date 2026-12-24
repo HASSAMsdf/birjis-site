@@ -23,7 +23,7 @@ window.together = (list) => { M.root.updateMatrixWorld(true); const mine = [], b
 window.shots = (id, dir, inside) => { const g = P[id]; if (!g) return { id, err: "not in the model" }; M.root.updateMatrixWorld(true);
   const mine = []; g.traverse((o) => { if (o.isMesh && o.userData.part === id) mine.push(o); }); if (!mine.length) return { id, err: "no mesh of its own" };
   const all = new THREE.Box3(); mine.forEach((o) => all.expandByObject(o, true));
-  let tris = 0; mine.concat(twinOf[id] ? twinOf[id].children : []).forEach((o) => (tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3));
+  let tris = 0; mine.concat(twinOf[id] ? twinOf[id].children.filter((o) => o.isMesh) : []).forEach((o) => (tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3));
   // one piece of the part, from the side the viewer looks at it (model.js closeUp); the first 100 parts: their whole box
   const F = g.userData.focus, v = new THREE.Vector3(), q0 = F && closeUp(g), c = F ? new THREE.Vector3(F[0], F[1], F[2]) : all.getCenter(new THREE.Vector3()), R = Math.max((F ? F[3] : size(all).length()) / 2, 0.02), d = dir ? new THREE.Vector3(...dir) : F ? new THREE.Vector3(...q0.pos).sub(new THREE.Vector3(...q0.target)) : new THREE.Vector3(0.55, 0.35, c.z < -0.02 ? -1 : 1); d.normalize();
   const shot = (k) => { cam.position.copy(c).addScaledVector(d, (R * k) / Math.sin((cam.fov * Math.PI) / 360)); cam.near = 0.005; cam.lookAt(c); cam.updateProjectionMatrix(); sun.position.copy(cam.position).add(new THREE.Vector3(0.6, 1.5, 0.4)); sun.target.position.copy(c); r.render(S, cam); return r.domElement.toDataURL("image/png"); };
