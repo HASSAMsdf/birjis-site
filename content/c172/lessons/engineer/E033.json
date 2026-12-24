@@ -97,6 +97,56 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "corrosion_removal",
+   "caption": "من نقطة بيضاء إلى سطح محمي",
+   "caption_en": "From a white spot to a protected surface",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "من فوق ترى انتفاخاً صغيراً في الطلاء ونقطة بيضاء. وفي المقطع حفرة أوسع وأعمق مما تتوقع.",
+     "text_en": "From above you see a small blister in the paint and a white dot. In the cut section there is a pit wider and deeper than you expect."
+    },
+    {
+     "at": 0.18,
+     "show": 0.34,
+     "text": "تزيل الطلاء المحيط حتى ترى حدود التآكل كاملة، لا النقطة وحدها.",
+     "text_en": "You remove the surrounding paint until you see the full extent of the corrosion, not only the dot."
+    },
+    {
+     "at": 0.36,
+     "show": 0.445,
+     "text": "تزيل نواتج التآكل كلها بوسادة كشط غير معدنية حتى يظهر المعدن السليم.",
+     "text_en": "You remove all the corrosion products with a nonmetallic abrasive pad until sound metal shows."
+    },
+    {
+     "at": 0.5,
+     "show": 0.59,
+     "text": "حافة الحفرة الحادة تزاحم خطوط الإجهاد عند قاعها، ومن هناك قد يبدأ شق.",
+     "text_en": "The sharp pit crowds the stress lines at its bottom, and a crack may start from there."
+    },
+    {
+     "at": 0.6,
+     "show": 0.69,
+     "text": "تنعّم حواف الحفرة حتى تصير منخفضاً واسعاً أملس، فتتباعد الخطوط وتمر بانسيابية.",
+     "text_en": "You blend the edges of the pit into a wide, smooth hollow, and the lines spread out and pass easily."
+    },
+    {
+     "at": 0.71,
+     "show": 0.83,
+     "text": "تقيس العمق بعد التنظيف وتقارنه بالحد في الدليل. ما تجاوز الحد إصلاح هيكلي ببيانات معتمدة.",
+     "text_en": "You measure the depth after cleaning and compare it with the limit in the manual. Anything beyond the limit is a structural repair with approved data."
+    },
+    {
+     "at": 0.85,
+     "text": "ثم تعيد الحماية بترتيبها: طلاء التحويل الكيميائي على المعدن، ثم الأساسي، ثم النهائي.",
+     "text_en": "Then you restore the protection in its order: the chemical conversion coating on the metal, then the primer, then the topcoat."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "ملاحظات على المعالجة",
    "heading_en": "Notes on treatment",
