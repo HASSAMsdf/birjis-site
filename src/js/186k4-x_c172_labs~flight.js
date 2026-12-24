@@ -2159,7 +2159,7 @@ LAB.abnormal_flight=function(P){
   function flapDeg(stage){ return stage>=3?(F30!=null?F30:37):stage>=2?(F20!=null?F20:25):stage>=1?(F10!=null?F10:13):0; }
   function flapC(s){ return s<=1?s*flapDeg(1):s<=2?lerp(flapDeg(1),flapDeg(2),s-1):lerp(flapDeg(2),flapDeg(3),Math.min(1,s-2)); }
   function flapTxt(stage){ var d=stage>=3?F30:stage>=2?F20:stage>=1?F10:0; return stage===0?AB.up0:d?nf(d)+"°":G.poh; }
-  function gsv(c){ return c===-2?(VBL!=null?VBL:63):c===-3?(VY!=null?VY:66):VT; }
+  function gsv(c){ return c===-2?(VBL!=null?VBL:64):c===-3?(VY!=null?VY:66):VT; }
   function gkAt(p){ var k=Math.min(4,Math.floor(p)), f=Math.min(1,p-k), a1=GK[k], c1=GK[k+1]; return [lerp(a1[0],c1[0],f),lerp(a1[1],c1[1],f),lerp(a1[2],c1[2],f),lerp(a1[3],c1[3],f),lerp(gsv(a1[4]),gsv(c1[4]),f)]; }
   /* an airfoil with its flap at d degrees; x,y leading edge, c chord */
   function airfoil(g,x,y,c,d,C){ g.save(); g.translate(x,y); g.fillStyle=K.mix(C.panel,C.struct,0.45); g.strokeStyle=K.mix(C.panel,C.ink,0.6); g.lineWidth=1.2;
@@ -2220,7 +2220,7 @@ LAB.abnormal_flight=function(P){
     /* side panel: attitude, airspeed and the height comparison */
     if(pw){ var sx=b.x, aR=Math.min(pw*0.2,b.h*0.15), aX=sx+aR+6, aY=b.y+aR+6, late=st.dl, ff=fl?Math.min(1,(cyc-3)/(late?3.2:0.8)):0;
       var pit=!fl?8:late?lerp(8,10,ff):lerp(8,-3,ff); adi(g,aX,aY,aR,pit,0,C);
-      var vy=VY!=null?VY:66, Vc=!fl?vy:late?lerp(vy,GRN?GRN[0]:52,ff):lerp(vy,E70!=null?E70:63,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
+      var vy=VY!=null?VY:66, Vc=!fl?vy:late?lerp(vy,GRN?GRN[0]:52,ff):lerp(vy,E70!=null?E70:64,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
       tape(g,tX+14,aY-aR,tW,tH,C,M,{lo:30,hi:95,v:Vc,marks:mk,arcs:GRN?[[GRN[0],Math.min(GRN[1],95),K.alpha(C.hyd,0.8),5]]:[],vc:late&&fl?C.power:C.accent});
       var msg=!fl?AB.climb:late?AB.stall:AB.lower; K.plate(g,msg,sx+pw/2,aY+aR+M.sm+8,C,{s:M.sm,c:late&&fl?C.power:C.ink,line:late&&fl?C.power:C.line,box:[sx,sx+pw],mw:pw-6});
       /* bars */ var by=aY+aR+M.sm*2+26, bw=pw-12, hmax=Math.max(st.h,e.need)*1.1;

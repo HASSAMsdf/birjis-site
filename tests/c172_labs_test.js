@@ -117,7 +117,7 @@ const writes = new Set(); let LABS = {}, MAP = {};
       let n = null; if (x.type === 'LogicalExpression' && x.operator === '||' && isF(x.left)) n = num(x.right); if (x.type === 'ConditionalExpression' && tv(x.test)) n = num(x.alternate);
       if (n != null && n >= 5 && n !== 100 && FV.has(n)) bad.push(`${f.slice(7, 12)} «${src.slice(x.start, x.end).slice(0, 50)}»`);
       kids(x, (c) => w(c, sh)); })(ast, new Set()); }
-  ok(!bad.length, `no lab falls back to a literal that is a verified fact value when a fact read comes back empty ${bad.slice(0, 6).join(' | ')}`);
+  ok(!bad.length, `no lab falls back to a literal that is a verified fact value when a fact read comes back empty ${bad.slice(0, 40).join(' | ')}`);
   // (b) the two runs, with a recording canvas
   const run = (mode) => { const out = {}, rec = []; const g = new Proxy({ measureText: (t) => ({ width: String(t).length * 6 }), fillText: (t) => rec.push(String(t)), strokeText: (t) => rec.push(String(t)), getLineDash: () => [],
       createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), createConicGradient: () => ({ addColorStop() {} }), createPattern: () => null, isPointInPath: () => false, getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) },
