@@ -1,0 +1,35 @@
+// P057: how the receiver knows where you are, and how it can be lied to. The travel time of a signal is a distance, a distance is an arc, and the arcs meet in one place. One more satellite finds the one that is wrong. Noise drowns the
+// weak signals; false signals make arcs that meet just as neatly, somewhere else. Magenta = what the screen shows, the airplane = where you are. Seen from the side; nothing here is to scale.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, side, sky, land, house, line, disc, box, poly, label, fade, cross, tick, PI2 } from "../draw.js";
+const SAT = [[0.07, 0.24], [0.27, 0.07], [0.68, 0.07], [0.92, 0.2], [0.48, 0.12]], MG = "#E05CE0";
+export default {
+  id: "gps_ranges", kind: "diagram", dur: 28,
+  labels: { "زمن الوصول = بُعد": "Travel time = distance", "أين على القوس؟": "Where on the arc?", "موقعك": "Your position", "قمر إضافي": "Extra satellite", "تنبيه": "Alert", "تشويش": "Jamming", "بث مزيف": "False signals", "على الشاشة": "On the screen", "أنت هنا": "You are here", "لا تنبيه": "No alert" },
+  facts: ["gps.min_sats_3d"],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), gy = H * 0.86, P = [W * 0.4, H * 0.62], Q = [W * 0.7, H * 0.55], at = ([u, v]) => [u * W, v * H], bad = seg(p, 0.37, 0.42) * (1 - seg(p, 0.48, 0.5)), jam = seg(p, 0.5, 0.55) * (1 - seg(p, 0.645, 0.665)), sp = seg(p, 0.67, 0.72), mv = seg(p, 0.72, 0.785), end = seg(p, 0.83, 0.88);
+    sky(g, 0, 0, W, gy, C, { top: 0.06, low: 0.26 }); land(g, 0, gy, W, H - gy, C);
+    // under you a lake, under the place on the screen a town; a VOR station on the left, the liar on the right
+    g.beginPath(); g.ellipse(P[0], gy + 1, W * 0.14, 9 * z, 0, 0, Math.PI); g.fillStyle = mix(C.bg, C.ctrl, 0.75); g.fill(); for (const [d, w] of [[-26, 13], [-10, 16], [8, 12], [22, 15]]) house(g, Q[0] + d * z, gy, w * z, C);
+    const vor = [W * 0.09, gy]; box(g, vor[0] - 13 * z, gy - 9 * z, 26 * z, 9 * z, 1, mix(C.panel, C.struct, 0.6), C.muted); poly(g, [[vor[0] - 5 * z, gy - 9 * z], [vor[0] + 5 * z, gy - 9 * z], [vor[0], gy - 27 * z]], C.panel, end ? C.hyd : C.muted, 1.6);
+    // a range as an arc about its satellite: grows with the travelling signal, then stays, brightest near where it is needed
+    const arc = (s, to, u, c, w = 2.4, half = 115 * z, ray = 1) => { if (u <= 0) return; const r = Math.hypot(to[0] - s[0], to[1] - s[1]) * u, o = Math.min(1.1, half / Math.max(r, 1)), a = Math.atan2(to[1] - s[1], to[0] - s[0]); g.save(); g.beginPath(); g.rect(0, 0, W, gy); g.clip(); g.beginPath(); g.arc(...s, r, a - o, a + o); g.strokeStyle = c; g.lineWidth = w; g.stroke(); g.restore(); if (ray) line(g, [s, [s[0] + Math.cos(a) * r, s[1] + Math.sin(a) * r]], alpha(C.sys, 0.3), 1.2, { dash: [2, 6], off: -p * 900 }); };
+    const alive = (1 - jam) * (1 - sp), g1 = segLin(p, 0.02, 0.1), g2 = segLin(p, 0.16, 0.25), one = seg(p, 0.1, 0.12) * (1 - seg(p, 0.16, 0.2)); fade(g, alive, () => { const S = SAT.map(at); arc(S[0], P, g1, one ? C.accent : C.sys, 2.6, lerp(115, 190, one) * z); for (const i of [1, 2, 3]) arc(S[i], P, g2 * (i === 2 ? 1 - 0.17 * bad : 1), i === 2 && bad > 0.5 ? C.caution : C.sys, 2.6); arc(S[4], P, segLin(p, 0.33, 0.38), C.sys, 2.6); });
+    // satellites
+    const sat = ([x, y], c) => { for (const k of [-1, 1]) box(g, x + k * 13 * z - 7 * z, y - 4 * z, 14 * z, 8 * z, 1, mix(C.panel, C.ctrl, 0.6), c, 1.2); box(g, x - 5 * z, y - 6 * z, 10 * z, 12 * z, 2, mix(C.panel, C.struct, 0.7), c, 1.5); }; SAT.forEach((s, i) => fade(g, i === 4 ? seg(p, 0.32, 0.35) : 1, () => sat(at(s), i === 2 && bad > 0.5 ? C.caution : C.ink)));
+    // noise from the ground
+    fade(g, jam, () => { for (const i of [0, 1, 2, 3]) { const s = at(SAT[i]); line(g, [s, [lerp(s[0], P[0], 0.62), lerp(s[1], P[1], 0.62)]], C.sys, 1.6, { dash: [3, 6], off: -p * 700 }); } const n = [[0, gy]]; for (let i = 0; i <= 50; i++) n.push([i / 50 * W, gy - S0(i, p) * H * 0.42]); n.push([W, gy]); poly(g, n, alpha(C.caution, 0.24), C.caution, 1.8); });
+    // the liar: a mast whose false signals meet in one place too
+    const m = [W * 0.93, gy]; fade(g, sp, () => { line(g, [[m[0] - 8 * z, gy], [m[0], gy - 44 * z], [m[0] + 8 * z, gy]], C.power, 2.4); disc(g, m[0], gy - 44 * z, 4 * z, C.power); for (let i = 0; i < 3; i++) { const u = (p * 22 + i / 3) % 1; disc(g, m[0], gy - 44 * z, (8 + 34 * u) * z, null, alpha(C.power, 1 - u), 2); } for (const i of [0, 1, 2, 3]) arc(at(SAT[i]), [lerp(P[0], Q[0], mv), lerp(P[1], Q[1], mv)], 1, alpha(C.power, 0.9), 2.2, 92 * z, 0); line(g, [[m[0], gy - 44 * z], P], alpha(C.power, 0.7), 1.8, { dash: [4, 6], off: -p * 700 }); });
+    // the airplane, and what the screen says
+    const L = Math.min(76 * z, W * 0.19); if (one) for (const k of [-0.72, 0.5]) fade(g, one * 0.5, () => { const s = at(SAT[0]), r = Math.hypot(P[0] - s[0], P[1] - s[1]), a = Math.atan2(P[1] - s[1], P[0] - s[0]) + k; side(g, s[0] + Math.cos(a) * r, s[1] + Math.sin(a) * r, L * 0.8, 0, C, { flip: true, ghost: true }); }); side(g, ...P, L, 0, C, { flip: true, prop: true }); T.keep([P[0] - L * 0.55, P[1] - L * 0.2, L * 1.1, L * 0.36]);
+    const fix = seg(p, 0.25, 0.29) * (1 - jam) , M = [lerp(P[0], Q[0], mv), lerp(P[1], Q[1], mv)]; fade(g, fix, () => { disc(g, ...M, 9 * z, null, MG, 3); disc(g, ...M, 3 * z, MG); if (mv > 0.05) line(g, [P, M], MG, 1.6, { dash: [3, 5] }); }); if (mv > 0.9) T.keep([M[0] - 11 * z, M[1] - 11 * z, 22 * z, 22 * z]);
+    // the way out: the ground under you and a VOR that needs no satellite
+    fade(g, end, () => { line(g, [[vor[0], gy - 27 * z], [P[0] - L * 0.45, P[1]]], C.hyd, 3); line(g, [[P[0], P[1] + L * 0.15], [P[0], gy - 2]], C.hyd, 2.6, { dash: [6, 5] }); tick(g, P[0], gy - 14 * z, 9 * z, C); line(g, [[Q[0], Q[1] + 12 * z], [Q[0], gy - 18 * z]], C.power, 2, { dash: [4, 5] }); cross(g, Q[0], (Q[1] + gy) / 2, 9 * z, C); });
+    // names
+    const by = H - 13 * z, al = (t, c, a) => a > 0.9 && T(t, W * 0.5, by, { at: "c", c, s: T.fs + 2, bg: C.bg }); if (one > 0.9) { T("زمن الوصول = بُعد", W * 0.305, H * 0.33, { at: "c", c: C.accent }); T("أين على القوس؟", W * 0.5, by, { at: "c", c: C.accent }); } if (fix > 0.9 && p < 0.33) T("موقعك", ...P, { at: "b", d: L * 0.2, c: MG });
+    if (p > 0.24 && p < 0.33) { T(env.fact("gps.min_sats_3d"), W * 0.48 - 24 * z, H * 0.19, { at: "c", c: C.sys, s: 24 * z, raw: true, bg: null }); sat([W * 0.48 + 14 * z, H * 0.19], C.sys); } if (p > 0.36 && p < 0.48) T("قمر إضافي", ...at(SAT[4]), { at: "b", d: 9 * z, c: C.sys }); al("تنبيه", C.caution, bad); if (jam > 0.9) { T("تشويش", W * 0.75, H * 0.5, { at: "c", c: C.caution }); al("تنبيه", C.caution, jam); }
+    if (mv > 0.9) { T("على الشاشة", ...M, { at: "t", d: 14 * z, c: MG }); T("أنت هنا", ...P, { at: "t", d: L * 0.22 }); if (p < 0.82) al("لا تنبيه", C.power, 1); } if (end > 0.9) T("VOR", vor[0], gy, { at: "b", d: 3, c: C.hyd, raw: true }); if (sp > 0.9 && p < 0.82) T("بث مزيف", m[0], gy - 50 * z, { at: "t", d: 34 * z, c: C.power });
+  },
+};
+const S0 = (i, p) => 0.55 + 0.45 * Math.sin(i * 12.9 + p * 420) * Math.cos(i * 4.1 - p * 260);

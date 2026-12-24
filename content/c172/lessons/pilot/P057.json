@@ -93,6 +93,50 @@
    "text_en": "The signal coming from space is very weak by the time it reaches the ground, so it is easy to block. GNSS jamming drowns the signals in noise, so the receiver loses its position and usually gives you an alert. GNSS spoofing is more dangerous: it transmits false signals, so the receiver shows a wrong position that looks reasonable, and there may be no alert at all. Other systems in the airplane that rely on position or time may also be affected.\n\nIn the Middle East these events are reported often. Their signs: a jump in position, a map that does not match the ground, a ground track that does not agree with your heading and the known wind, or a strange groundspeed. When that happens, switch to VOR stations, pilotage and dead reckoning, and inform air traffic control. Before the flight, check NOTAMs for known interference areas."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "gps_ranges",
+   "caption": "كيف تلتقي الأقواس على موقعك، وكيف تُخدع؟",
+   "caption_en": "How the arcs meet at your position, and how they are fooled",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "إشارة من قمر واحد: زمن وصولها يعطي بُعدك عنه. أنت على هذا القوس، لكن لا تعرف أين عليه.",
+     "text_en": "A signal from one satellite: its travel time gives your distance from it. You are on this arc, but you do not know where on it."
+    },
+    {
+     "at": 0.155,
+     "show": 0.305,
+     "text": "تلتقي أقواس {{fact:gps.min_sats_3d}} أقمار في مكان واحد: موقعك في ثلاثة أبعاد مع الوقت.",
+     "text_en": "The arcs of {{fact:gps.min_sats_3d}} satellites meet in one place: your position in three dimensions, with the time."
+    },
+    {
+     "at": 0.32,
+     "show": 0.465,
+     "text": "بإشارة قمر إضافي يفحص الجهاز الباقين، وهذا هو RAIM: قوس لا يمر بالمكان نفسه يعني قمراً بياناته خاطئة، فيأتيك تنبيه.",
+     "text_en": "With the signal of an extra satellite the receiver checks the others, and this is RAIM: an arc that does not pass through the same place means a satellite with wrong data, and you get an alert."
+    },
+    {
+     "at": 0.49,
+     "show": 0.63,
+     "text": "التشويش ضجيج يغرق الإشارات الضعيفة، فيفقد الجهاز الموقع. وينبهك عادة.",
+     "text_en": "Jamming is noise that drowns the weak signals, so the receiver loses the position. It usually alerts you."
+    },
+    {
+     "at": 0.66,
+     "show": 0.805,
+     "text": "الانتحال أخطر: إشارات مزيفة تلتقي أقواسها بانتظام في مكان آخر. الشاشة تنقلك إليه، وقد لا يظهر أي تنبيه.",
+     "text_en": "Spoofing is more dangerous: false signals whose arcs meet neatly in another place. The screen moves you there, and there may be no alert at all."
+    },
+    {
+     "at": 0.82,
+     "text": "الشاشة تضعك فوق بلدة، وتحتك بحيرة: خريطة لا تطابق الأرض. انتقل إلى VOR والمعالم والحساب الميت، وأبلغ المراقبة الجوية.",
+     "text_en": "The screen puts you over a town, and below you is a lake: a map that does not match the ground. Change to VOR, landmarks and dead reckoning, and tell air traffic control."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشتان اللتان تعرضان الخطة والخريطة والإبرة الأرجوانية",
    "label_en": "Show on the airplane: the two displays that show the flight plan, the map and the magenta needle",

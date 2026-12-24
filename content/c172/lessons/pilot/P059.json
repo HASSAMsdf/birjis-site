@@ -71,6 +71,50 @@
    "text_en": "In flight there is no time for the plotter and full calculations. To estimate the heading, lay a pencil on the chart from your position to the alternate, and compare it with the compass rose printed around the nearest VOR station: it is oriented to magnetic north, so you read the magnetic direction almost directly. To estimate the distance, measure with your thumb or your pencil against the chart's scale. Then compute the time from the groundspeed you know from the previous leg of the flight, and the fuel from the time and the fuel flow.\n\nAfter the turn, pick up the first clear checkpoint on the new course by pilotage (P054), to confirm you are on the right line."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "divert_pencil",
+   "caption": "تحويل بقلم وخريطة: من نقطة القرار إلى البديل",
+   "caption_en": "Diverting with a pencil and a chart: from the decision point to the alternate",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "تقترب من نقطة القرار والطقس يسوء أمامك على المسار. تقود الطائرة أولاً: تثبّت الارتفاع والاتجاه.",
+     "text_en": "You are nearing a decision point, and the weather ahead on the route is getting worse. You fly the airplane first: hold the altitude and the heading."
+    },
+    {
+     "at": 0.18,
+     "show": 0.33,
+     "text": "المطار الأقرب خلف الطقس نفسه الذي تهرب منه، فتختار البديل المناسب الذي طريقه صافٍ.",
+     "text_en": "The nearest airport lies beyond the very weather you are escaping, so you choose the suitable alternate with a clear way to it."
+    },
+    {
+     "at": 0.35,
+     "show": 0.52,
+     "text": "تضع قلماً من موقعك إلى البديل، ثم تنقله موازياً لنفسه إلى وردة البوصلة، فتقرأ الاتجاه المغناطيسي تقريباً.",
+     "text_en": "You lay a pencil from your position to the alternate, then slide it parallel to itself onto the compass rose, and read the approximate magnetic direction."
+    },
+    {
+     "at": 0.53,
+     "show": 0.64,
+     "text": "تستدير فوراً نحو البديل بالاتجاه التقريبي، وتسجّل وقت التحويل وموقعك.",
+     "text_en": "You turn promptly toward the alternate on the approximate heading, and note the time of the diversion and your position."
+    },
+    {
+     "at": 0.66,
+     "show": 0.8,
+     "text": "تقدّر الزمن والوقود من السرعة الأرضية: المهم ما يبقى عند الوصول، ويجب ألا يقل عن الاحتياطي.",
+     "text_en": "You estimate the time and the fuel from the groundspeed: what counts is what is left on arrival, and it must not be less than the reserve."
+    },
+    {
+     "at": 0.82,
+     "text": "تلتقط أول نقطة مراجعة على المسار الجديد لتتأكد من الخط، ثم تبلغ المراقبة الجوية.",
+     "text_en": "You pick up the first checkpoint on the new course to confirm the line, then inform air traffic control."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "التحويل على G1000 NXi-style",
    "heading_en": "Diverting on the G1000 NXi-style panel",

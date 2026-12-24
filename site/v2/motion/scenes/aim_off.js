@@ -1,0 +1,31 @@
+// P060: lost. You are somewhere in a circle that grows with time (each faint aircraft is a place where you may be). Aimed at the city itself, some of them reach the river to its left and some to its right: no way to know where to turn.
+// Aimed on purpose to the left of it, all of them reach the river on the left: the turn is to the right for every one, and the river leads to the city. A drawing, not to scale.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, top, line, disc, box, arrow, tick, label, fade } from "../draw.js";
+const G = [[0, 0], [-0.92, 0.14], [0.92, -0.18], [0.46, 0.8], [-0.46, -0.76]];
+export default {
+  id: "aim_off", kind: "flight", dur: 24,
+  labels: { "آخر موقع مؤكد": "Last confirmed position", "نقطة مراجعة لم تظهر": "Checkpoint not seen", "دائرة الشك": "Circle of uncertainty", "معلم خطي": "Line feature", "مدينة ومطار": "City and airport", "يمين أم يسار؟": "Right or left?", "انحراف متعمد": "Deliberate offset", "كلها إلى اليسار": "All to the left", "استدر يميناً": "Turn right", "موقعك معروف": "Position known" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), m = Math.min(W, H * 1.2), RY = (x) => H * (0.2 + 0.028 * Math.sin(x / W * 7 + 0.6)), cx = 0.75 * W, L = [0.15 * W, 0.93 * H], E = [0.36 * W, 0.66 * H], fly = segLin(p, 0.57, 0.75), ex = 0.85 * m * 0.21 * cl(fly * 2 - 1, 0, 1), go = seg(p, 0.79, 0.96), rad = m * (0.015 + 0.125 * segLin(p, 0.02, 0.34) + 0.07 * fly), hw = m * 0.21;
+    g.fillStyle = mix(C.bg, C.hyd, 0.13); g.fillRect(0, 0, W, H); for (const [a, b, c, d] of [[0, 0.46, 1, 0.38], [0.58, 1, 0.66, 0.2], [0.1, 0.2, 0.04, 1]]) line(g, [[a * W, b * H], [(a + c) / 2 * W + 6 * z, (b + d) / 2 * H], [c * W, d * H]], mix(C.bg, C.struct, 0.3), 1.6);
+    // the river and the city on it
+    const river = (x0, x1, c, w) => { const q = []; for (let i = 0; i <= 40; i++) { const x = lerp(x0, x1, i / 40); q.push([x, RY(x)]); } line(g, q, c, w, { cap: "butt" }); }, lit = p > 0.36; river(-10, W + 10, mix(C.bg, C.fuel, lit ? 0.75 : 0.45), 9 * z);
+    const cy = RY(cx); for (const [i, j, s] of [[-20, -30, 11], [-6, -36, 15], [10, -29, 10], [22, -34, 12], [-14, -17, 9], [4, -18, 11], [20, -17, 9]]) box(g, cx + i * z - s * z / 2, cy + j * z - s * z / 2, s * z, s * z, 1, mix(C.panel, C.struct, 0.75)); const ay = cy + 24 * z; disc(g, cx, ay, 10 * z, alpha(C.accent, 0.2), C.accent, 2); line(g, [[cx - 6 * z, ay + 2 * z], [cx + 6 * z, ay - 2 * z]], C.accent, 3 * z);
+    // the way flown since the last place that was sure
+    const u = segLin(p, 0, 0.34), c0 = [lerp(L[0], E[0], u), lerp(L[1], E[1], u)], c = [c0[0], c0[1] - fly * (E[1] - RY(E[0]))]; line(g, [L, c0], C.ink, 1.8, { dash: [6, 5] }); disc(g, L[0], L[1], 6 * z, C.hyd, C.bg, 1.5); const kx = lerp(L[0], E[0], 0.34) + 34 * z, ky = lerp(L[1], E[1], 0.34) - 4 * z; if (p < 0.36) { disc(g, kx, ky, 10 * z, null, C.muted, 1.6); label(g, "?", kx, ky, { s: 13 * z, w: 700, c: C.muted }); }
+    // the aim: at the city, then moved to the left of it
+    const as = seg(p, 0.37, 0.42), tx = lerp(cx, E[0], seg(p, 0.55, 0.6)), two = as * (1 - seg(p, 0.55, 0.58)), one = seg(p, 0.6, 0.64); if (as && p < 0.78) { const y = RY(tx); fade(g, as, () => arrow(g, E[0], E[1] - (p > 0.56 ? fly * (E[1] - y) * 0.92 : 0), tx, y + 6 * z, C.accent, 2.6, 10)); }
+    if (two > 0.02) fade(g, two, () => { river(cx - hw, cx + hw, C.caution, 9 * z); }); if (one) fade(g, one, () => river(E[0] - hw, E[0] + hw, C.hyd, 9 * z));
+    const wh = Math.max(two, one * (1 - seg(p, 0.7, 0.76))); if (wh > 0.02) fade(g, wh, () => G.forEach(([i, j]) => { const X = tx + i * hw, a0 = [c[0] + i * rad, c[1] + j * rad - ex]; if (a0[1] > RY(X)) line(g, [a0, [X, RY(X)]], alpha(C.accent, 0.7), 1.3, { dash: [3, 4] }); disc(g, X, RY(X), 3.6 * z, C.ink); }));
+    if (fly) { const q = [E, [E[0], Math.max(RY(E[0]), c[1])]]; if (go) for (let i = 1; i <= 16; i++) { const x = lerp(E[0], lerp(E[0], cx - 26 * z, go), i / 16); q.push([x, RY(x)]); } line(g, q, C.ink, 2); }
+    // where you may be: the circle, and one faint aircraft for some of its points; all fly the same heading
+    const cf = 1 - seg(p, 0.7, 0.755); fade(g, cf, () => disc(g, c[0], c[1], rad, alpha(C.accent, 0.14), C.accent, 2)); const h0 = Math.atan2(E[0] - L[0], L[1] - E[1]) * 180 / Math.PI, hd = h0 * (1 - seg(p, 0.55, 0.6)), Rf = hw, all = seg(p, 0.12, 0.24);
+    G.forEach(([i, j], n) => { const x0 = c0[0] + i * rad, y = c0[1] + j * rad - fly * (E[1] - RY(E[0])) - ex, xr = E[0] + i * Rf, yr = RY(xr), hit = fly > 0 && y <= yr, x = go ? lerp(xr, cx - 26 * z, go) : x0, k = go && hit ? cl(go * 5, 0, 1) : 0; fade(g, n ? all * 0.6 * (1 - seg(go, 0.6, 0.95)) : 1, () => top(g, x, hit ? RY(x) : y, lerp(n ? 28 : 36, n ? 24 : 27, fly) * z, lerp(hd, 90, k), C)); });
+    if (go && p < 0.95) arrow(g, E[0], RY(E[0]) - 24 * z, cx - 44 * z, RY(cx) - 24 * z, C.accent, 3, 11); if (go > 0.9) tick(g, cx + 17 * z, ay, 9 * z * seg(go, 0.9, 1), C);
+    T.keep([cx - 28 * z, cy - 44 * z, 56 * z, 80 * z]); T.keep([c[0] - rad * 0.8, c[1] - rad * 0.8, rad * 1.6, rad * 1.6]); T.keep([0, H * 0.17, W, H * 0.07]);
+    T("مدينة ومطار", cx, ay + 10 * z, { at: "b", d: 5, c: C.accent }); if (p < 0.55) T("آخر موقع مؤكد", L[0], L[1], { at: "br", d: 7 * z, c: C.hyd }); if (p < 0.13) T("نقطة مراجعة لم تظهر", kx, ky, { at: "r", d: 14 * z, c: C.muted }); if (p > 0.16 && p < 0.6) T("دائرة الشك", c[0] + rad * 0.7, c[1] + rad * 0.7, { at: "rbl", d: 8 * z, c: C.accent }); if (lit && p < 0.55) T("معلم خطي", W * 0.17, RY(W * 0.17), { at: "tb", d: 9 * z, c: C.fuel });
+    if (two > 0.6) T("يمين أم يسار؟", cx - hw * 0.3, cy - 44 * z, { at: "tl", d: 4, c: C.caution }); if (one > 0.5 && p < 0.8) { T("كلها إلى اليسار", E[0], RY(E[0]), { at: "t", d: 10 * z, c: C.hyd }); } if (p > 0.58 && p < 0.78) { const y = E[1]; line(g, [[E[0], y], [cx, y], [cx, ay + 34 * z]], C.ink, 1.6, { dash: [4, 4] }); for (const x of [E[0], cx]) line(g, [[x, y - 6 * z], [x, y + 6 * z]], C.ink, 1.6); T("انحراف متعمد", (E[0] + cx) / 2, y, { at: "bt", d: 5 }); }
+    if (go > 0.05 && p < 0.95) T("استدر يميناً", (E[0] + cx) / 2 - 20 * z, RY(E[0]) - 26 * z, { at: "t", d: 6, c: C.accent }); if (p > 0.96) T("موقعك معروف", cx - 46 * z, ay + 4 * z, { at: "lb", d: 8, c: C.hyd });
+  },
+};

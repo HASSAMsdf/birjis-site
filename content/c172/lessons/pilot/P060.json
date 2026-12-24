@@ -67,6 +67,44 @@
    "text_en": "Draw a circle of uncertainty on the chart: its center is your estimated position from the last confirmed position, the time since then, the groundspeed and the heading, and its radius grows with time. Search inside it for large landmarks: a lake, a city, a junction of major roads or a distinctive mountain. Work from large features to small ones, not the other way around.\n\nIf you find nothing, choose a line feature that cannot be missed, such as a large river, a highway, a railroad or a coastline, and head for it at roughly a right angle. When you reach it you know you are on a known line, and then you follow it to a city or an airport. It is smart to aim deliberately a little to one side, so that when you reach it you know which way to turn."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "aim_off",
+   "caption": "لماذا تتعمد الانحراف إلى جانب المدينة",
+   "caption_en": "Why you aim to one side of the city on purpose",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "مرّ الوقت ولم تظهر نقطة المراجعة. تعترف بأنك لا تعرف موقعك، وتحافظ على الاتجاه والارتفاع.",
+     "text_en": "The time has passed and the checkpoint has not appeared. You admit that you do not know your position, and hold the heading and altitude."
+    },
+    {
+     "at": 0.14,
+     "show": 0.35,
+     "text": "أنت في مكان ما داخل دائرة الشك: مركزها موقعك المقدر، ونصف قطرها يكبر مع الزمن.",
+     "text_en": "You are somewhere inside the circle of uncertainty: its center is your estimated position, and its radius grows with time."
+    },
+    {
+     "at": 0.37,
+     "show": 0.53,
+     "text": "إن صوّبت نحو المدينة نفسها فقد تصل إلى النهر على يمينها أو على يسارها، ولا تعرف إلى أين تستدير.",
+     "text_en": "If you aim at the city itself you may reach the river to the right of it or to the left, and you do not know which way to turn."
+    },
+    {
+     "at": 0.55,
+     "show": 0.66,
+     "text": "فتتعمد الانحراف إلى اليسار، وتتجه إلى النهر عمودياً تقريباً: من أي نقطة في الدائرة تصل إلى يسار المدينة.",
+     "text_en": "So you aim to the left on purpose and head for the river at roughly a right angle: from any point in the circle you arrive to the left of the city."
+    },
+    {
+     "at": 0.78,
+     "text": "عند النهر تعرف اتجاه الاستدارة: يميناً. تتبع النهر حتى المدينة، فيصير موقعك معروفاً.",
+     "text_en": "At the river you know which way to turn: right. You follow the river to the city, and your position is known."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "تحديد الموقع بالأجهزة",
    "heading_en": "Fixing position with the instruments",

@@ -90,6 +90,49 @@
    "text_en": "Under the FAA model, a VFR flight plan is optional for most flights, but it is a safety net. You file it with a Flight Service Station (FSS) by phone or online, and in it you state: the airplane's registration, type and equipment, the true airspeed, the departure airport and time, the altitude, the route, the destination, the estimated time en route, the fuel on board in hours, the number of persons on board, the airplane's color, and your name and how to contact you.\n\nThe flight plan does not activate itself: after takeoff, contact the Flight Service Station to activate it, and after landing, close it. If it is not closed within {{fact:flightplan.sar_after_eta}} after the estimated time of arrival, search and rescue procedures begin, first with communications, then with a search along your filed route. So if you change your route or your destination, let them know.\n\nAnd remember that the flight plan you enter in the navigation system (P033) is something else; the Flight Service Station does not know about it."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "flight_plan_life",
+   "caption": "خطة الطيران المقدَّمة: من ينتبه إن لم تصل؟",
+   "caption_en": "The filed flight plan: who notices if you do not arrive?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تقدّم الخطة فتصل إلى محطة خدمات الطيران وتبقى هناك غير مفعّلة. لا أحد ينتظرك بعد.",
+     "text_en": "You file the plan: it reaches the Flight Service Station and stays there, not active. Nobody is expecting you yet."
+    },
+    {
+     "at": 0.135,
+     "show": 0.28,
+     "text": "بعد الإقلاع تتصل بالمحطة فتفعّلها، ويبدأ العد نحو الوقت المقدر للوصول.",
+     "text_en": "After takeoff you call the station and it activates the plan, and the count toward the estimated time of arrival begins."
+    },
+    {
+     "at": 0.3,
+     "show": 0.505,
+     "text": "في الطريق تغيّر وجهتك وتهبط في مطار آخر، ولا تخبر أحداً. الخطة ما زالت مفعّلة، ويمر وقت الوصول المقدر.",
+     "text_en": "On the way you change your destination and land at another airport, and you tell nobody. The plan is still active, and the estimated time of arrival passes."
+    },
+    {
+     "at": 0.52,
+     "show": 0.655,
+     "text": "تمر {{fact:flightplan.sar_after_eta}} والخطة لم تُغلق، فتبدأ إجراءات البحث والإنقاذ بالاتصالات أولاً: هل رآك أحد؟",
+     "text_en": "{{fact:flightplan.sar_after_eta}} pass and the plan has not been closed, so the search and rescue procedures begin, first with calls: has anyone seen you?"
+    },
+    {
+     "at": 0.67,
+     "show": 0.835,
+     "text": "ثم يبدأ البحث على طول مسارك المقدَّم، لا حيث أنت. وقد تكون طائرة أخرى بحاجة إلى هذه الفرق فعلاً.",
+     "text_en": "Then the search starts along your filed route, not where you are. And another aircraft may really need these teams."
+    },
+    {
+     "at": 0.85,
+     "text": "اتصال واحد يغلق الخطة وينهي البحث. أبلغهم حين تغيّر وجهتك، وأغلق خطتك فور الهبوط.",
+     "text_en": "One call closes the plan and ends the search. Tell them when you change your destination, and close your plan as soon as you land."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح صفحة الخطة ومقبض إدارة الرحلة والخريطة، لتدخل المسار نفسه الذي في سجلك",
    "label_en": "Show in the cockpit: the flight plan (FPL) key, the FMS knob and the map, to enter the same route that is in your log",
