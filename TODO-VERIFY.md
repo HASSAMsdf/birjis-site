@@ -727,3 +727,49 @@
 - **P160:** AIM prints no explicit list of what is not read back; that part is inference and is listed in needs_review.
 - **P161:** The acoustic reason for niner and the remark that Arabic has no P or V are general knowledge without a page; both are in needs_review.
 - **P162:** AIM lists more AWOS levels than AWH; the lesson does not count them. AIM p. 7-1-35 range is in nautical miles; AIM p. 4-1-11 does not name the mile of the visibility limit.
+
+## دروس التوسعة E158–E175 وP163–P179: ما تركه المراجع المستقل مفتوحاً (2026-12-24)
+
+الدروس كلها مسودات. الحقائق اللي قراها المراجع على صفحتها صارت `verified`؛ مصطلحات `content/glossary.d/` الجديدة كلها `needs_review` وتنتظر موافقة. هاي النقاط اللي تحتاج شخص أو مصدر ما موجود بالمكتبة:
+
+- **E158:** The advice in the check question (hinge pins on one straight line, shims) is sound practice, but I found no library page that says it. Glossary proposals piano_hinge, hinge_lug and clevis_pin need approval.
+- **E159:** Five glossary proposals (sealant, fillet_seal, wet_installation, sealant_cure, application_life) need approval.
+- **E161:** Whether the 172S has bonding jumpers, and where, needs the maintenance manual. Four glossary proposals (static_wick, precipitation_static, corona, bonding_jumper) need approval.
+- **E163:** The grounding point on the 172S is not named in the information manual, so it must come from the maintenance manual. AF p. 14-56 describes only the truck-to-aircraft bond, so local procedures may differ; the lesson says so.
+- **E164:** That every installation has its own dipstick is standard practice, but I found no library page that says it. The level for short flights between minimum and full stays in needs_review.
+- **E165:** The five tire facts are still needs_review and wait for approval.
+- **E166:** Two claims need the maintenance manual: that a jet passes a wheel bearing seal and drives out grease, and the list of 172S openings to cover. Glossary proposals alkaline_cleaner, grease_fitting and paint_wax need approval. For all nine lessons the validator still counts 10 errors: nine 'unknown scene' (allowed) and one 'src/js/*.gen.js out of date', which I was told not to regenerate.
+- **E167:** E043 used to recommend a windshield cover in the sun, against the manual (p. 8-24): corrected the same day.
+- **E168:** 'The letters differ between the standards of different countries' has no page in the library (E027 says the same); it is in needs_review. The two FAA books disagree on halon for class A and D fires and on carbon dioxide for class A; the safer reading is used and noted.
+- **E169:** No library page was found for three practice statements, all in needs_review: no gloves near a drill press or lathe, a glove wet inside is worse than none, and a call may be missed with hearing protection on.
+- **E170:** The crossed arms mean 'Stop' in the AIM but 'Emergency stop' in GEN and AFH. The lesson tells the student so openly; which set a given school or airfield uses is a local matter.
+- **E171:** The route behind the wing and the knee-to-head comparison are our own wording and are in needs_review. The part cards fin_tip and nav_antenna seem to still use the old word 'rotating light'; they are not mine to edit.
+- **E172:** The current US rule on safety data sheets is believed to fix a standard order of sections, unlike GEN p. 1-2. I could not open the rule (ecfr.gov and osha.gov are refused by the network here). A reviewer should confirm it; it is in needs_review.
+- **E175:** The detail of the axle nut and cotter pin, and that the wheel fairing hides it, should be confirmed in the 172S maintenance manual, which is not in the library. The lesson also needs an app build that has the parts main_axle, wheel_half, wheel_bearing, tire_valve and brake_disc.
+- **P163:** The local VFR code and the use of the alarm codes in Iraq need the Iraqi publication.
+- **P165:** The definition of a hot spot is not printed word for word in the library pages (PHAK gives only the example). Compare it with the FAA hot spot publication.
+- **P166:** That the spinner is hidden from the left seat is a judgement, not a printed fact. A 172S instructor could confirm it.
+- **P167:** Sixty minutes in a degree is a definition. PHAK p. G-17 names degrees, minutes and seconds without the count.
+- **P169:** The 028/021/023 example is the PHAK p. 16-20 flight log; its variation of 6.30 E is rounded there to 7.
+- **P170:** The 25 degree warning is only in the older round-gauge manual (IM p. 3-11); a text search of the NAV III manual did not find it.
+- **P171:** Reading the small scale over a parallel is worked out from the figure's numbers, not printed as an instruction. How the flight plan page shows the course should be compared with the display guide.
+- **P174:** 14 CFR 91.151 is not in the local source library, so I could not open the rule itself: match it with eCFR. The reserve in Iraq must come from the local rule.
+- **P176:** Handbook inconsistency, rightly left out of the lesson: PHAK Figure 16-26 (p. 16-20) prints 8,000 ft while the text on the same page chooses 5,500 ft.
+- **P177:** Handbook contradiction: PHAK 16-21 says an unactivated plan is held 1 hour, AIM 5-1-5 d says 2 hours. The lesson uses the AIM (newer) and says so in needs_review. The times and the office in Iraq must come from the local AIP.
+- **P178:** The narrow-angle explanation of poor satellite geometry is plain geometry: AIM 1-1-36 says only that unsuitable geometry makes the error too large. A government source that describes it is still wanted.
+- **P179:** IAC 2 has no id in content/sources.json, and one quiz question rests on it: a person should add it. The Chart Users' Guide page seen is a single page dated 2023 by the writer; match it with the current edition. PHAK 16-20 calls the 2,900 ft MEF the 'highest elevation'; the lesson rightly names it an MEF.
+
+## دفعة القطع الثالثة من التوسعة (28 قطعة: المقصورة ولوحة الأجهزة وأجهزة التحكم، 2026-12-24)
+
+كل قطعة رسمها كاتب ودقّقها مراجع مستقل. المفتوح:
+
+- **`rear_vent` متوقفة:** الفتحتان الخلفيتان هما الزوج الثاني بقطعة `overhead_vent` المرسومة أصلاً (NAV III Figure 7-8). تنفتح إذا انقسمت `overhead_vent` لقطعتين.
+- **`headset_jacks`:** مكان المقابس يختلف بين الدليلين (NAV III: جدار الجنب، IM الأقدم: مسند الذراع)؛ الرسم على نسخة الشاشات.
+- **`baggage_tiedown_ring`:** قائمة المعدات بيها عشر حلقات تثبيت، ونص القسم 7 ست؛ البطاقة ما تذكر عدداً.
+- **`ap_disconnect` و`fuel_shutoff_knob`:** اللون الأحمر من المعتاد بالطائرات، ما مكتوب بصفحة انفتحت.
+- **`light_switches` و`elt_remote_switch`:** ترتيب المفاتيح من اليسار لليمين، وأي جهة هي ON بمفتاح جهاز الاستغاثة، من الصور لا من نص.
+- **`power_outlet`:** حدود التيار مكتوبة (NAV III ص 7-70) وما دخلت الحقائق بعد.
+- **`hour_meter`:** الاسم الشائع «Hobbs» بدأ اسماً تجارياً؛ يبقى مذكوراً لأن طلبة الطيران يسمعونه، والقرار للمالك إذا يريده يروح.
+- **`cabin_placards`:** مكان كل لوحة تنبيه تقريبي.
+- **`pitot_heat_switch`:** قيمة القاطع تختلف بين نسختي 172S: مفتاح وقاطع بقطعة وحدة (IM القسم 7) مقابل قاطع منفصل (NAV III ص 7-59)؛ الدروس والبطاقة تسمّي النسختين.
+- **رسم الأساس:** خطا الوقود من الخزانين يمران داخل المقصورة إلى مقبض المختار، ولازم ينتهون بجانبي الصمام تحت الأرضية؛ `control_lock` صندوق بسيط؛ مربع المفتاح الرئيسي أكبر من الحقيقي، ولهذا `dimmer_knobs` بجنبه.
