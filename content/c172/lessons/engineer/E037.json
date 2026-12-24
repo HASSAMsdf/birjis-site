@@ -43,6 +43,50 @@
    "text_en": "The Aviation Maintenance Technician Handbook—General begins its chapter on human factors with a simple fact: humans make errors however experienced they are, and reprimand alone does not prevent the next error. What is needed is a system that makes error harder and catches it if it happens.\n\nDistinguish the types of error, because their remedies differ. A slip: you know what you want, but your hand does something else, such as removing the wrong nut. A lapse: you forget a step, such as securing the oil cap. A mistake in decision: you choose a wrong method because you do not know or have misunderstood. A violation, on the other hand, is a deliberate decision to bypass the procedure, such as working from memory instead of the maintenance manual. Lapses are addressed by checklists and verification, lack of knowledge by training, and violations by leadership and shop culture.\n\nThe buildup of causes is often explained with the “Swiss cheese” model: every layer of defense has holes, and an accident happens when the holes line up, such as a vague procedure, a tired technician and a second inspection that was not done."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "interrupted_job",
+   "caption": "مكالمة واحدة وخطوة منسية",
+   "caption_en": "One phone call and a forgotten step",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "فني يغيّر الزيت خطوة بعد خطوة. وصل إلى قفل غطاء التعبئة، والغطاء ما زال مرفوعاً.",
+     "text_en": "A mechanic changes the oil step by step. He has come to securing the filler cap, and the cap is still off."
+    },
+    {
+     "at": 0.19,
+     "show": 0.32,
+     "text": "يرن الهاتف فيترك العمل، ولا يضع علامة حيث توقف.",
+     "text_en": "The phone rings and he leaves the job, and he puts no mark where he stopped."
+    },
+    {
+     "at": 0.36,
+     "show": 0.53,
+     "text": "يعود إلى المكان الذي يظن أنه توقف عنده: يغلق غطاء المحرك، والخطوة التي قبله لم تتم.",
+     "text_en": "He comes back to where he thinks he stopped: he closes the cowling, and the step before it was not done."
+    },
+    {
+     "at": 0.55,
+     "show": 0.69,
+     "text": "في الصباح يخرج الزيت من الفتحة، ويراه الطيار على الزجاج الأمامي. هذا سهو، لا جهل ولا إهمال.",
+     "text_en": "In the morning the oil comes out of the opening, and the pilot sees it on the windshield. This is a lapse, not ignorance or carelessness."
+    },
+    {
+     "at": 0.71,
+     "show": 0.88,
+     "text": "المكالمة نفسها مرة ثانية: يضع علامة حيث توقف، ويرجع خطوات إلى الوراء قبل أن يكمل، فيجد الغطاء مفتوحاً.",
+     "text_en": "The same call again: he puts a mark where he stopped, and goes back a few steps before he continues, so he finds the cap open."
+    },
+    {
+     "at": 0.89,
+     "text": "يقفل غطاء التعبئة أولاً، ثم يغلق غطاء المحرك. الخطأ متوقع، والقائمة والعلامة تكشفانه قبل الطيران.",
+     "text_en": "He secures the filler cap first, then closes the cowling. The error is to be expected, and the list and the mark catch it before the flight."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "نموذج PEAR",
    "heading_en": "The PEAR model",

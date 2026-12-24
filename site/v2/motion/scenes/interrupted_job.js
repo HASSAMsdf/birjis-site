@@ -1,0 +1,31 @@
+// E037: how a careful man forgets a step. An oil change, the phone rings, he comes back to where he thinks he stopped and closes the cowling over a filler cap that is not secured: in the morning there is oil on the
+// windshield. Then the same call with a mark on the job card and a few steps gone back before going on (FAA-H-8083-30B, ch. 14). The real aircraft's nose above, the job card below.
+import { seg, segLin, lerp, alpha, mix, split, z1, tags, line, label, arrow, path, curve, disc, box, fade, list, person, radio, cross } from "../draw.js";
+const open = (p) => 1 - seg(p, 0.42, 0.49) + seg(p, 0.71, 0.75) - seg(p, 0.94, 0.985), cap = (p) => 1 - seg(p, 0.89, 0.93), fly = (p) => seg(p, 0.55, 0.59) - seg(p, 0.7, 0.72);
+const parts = (W, H) => split(W, H, W / H > 1.35 ? 0.56 : 0.5), ENG = ["crankcase", "cylinder_assembly", "rocker_box_cover", "oil_filler_dipstick", "engine_mount", "firewall", "ignition_harness", "magnetos", "crankshaft"];
+export default {
+  id: "interrupted_job", kind: "model", dur: 28, three: "aircraft",
+  labels: { "تصريف الزيت": "Drain the oil", "تبديل الفلتر": "Change the filter", "تعبئة الزيت": "Fill the oil", "قفل غطاء التعبئة": "Secure the filler cap", "إغلاق غطاء المحرك": "Close the cowling", "غطاء التعبئة": "Filler cap", "زيت على الزجاج": "Oil on the windshield", "توقفت هنا": "Stopped here", "بلا علامة": "No mark", "الهاتف يرن": "Phone rings", "مقفل": "Secured" },
+  facts: [],
+  rect: (W, H) => parts(W, H)[0],
+  view: (p, C) => ({ anim: { propeller: fly(p) > 0.1 ? p * 60 : 0 }, solid: open(p) > 0.02 ? ENG : [], move: { cowling_baffling: [0, 1.9 * open(p), 0], oil_filler_dipstick: [0, 0.22 * cap(p) * Math.min(1, open(p) * 3), 0] }, glow: open(p) > 0.02 ? { oil_filler_dipstick: cap(p) < 0.5 ? C.hyd : C.accent } : {}, cam: { fit: ["spinner", "windshield", "crankcase"], dir: [0.35, 0.55, -1], k: 0.95, fov: 28 } }),
+  over(g, W, H, p, C, env) {
+    const [A, B] = parts(W, H), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0, ltr = env.lang === "en", call = seg(p, 0.19, 0.22) - seg(p, 0.35, 0.38), second = p > 0.71;
+    line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 1.5);
+    let q = env.at("oil_filler_dipstick"); const o = env.at("windshield");
+    if (q && open(p) > 0.92) T(cap(p) < 0.4 ? "مقفل" : "غطاء التعبئة", q[0], q[1] - 6, { at: "rt", d: 16 * z, lead: true, c: cap(p) < 0.4 ? C.hyd : C.accent });
+    // the oil leaves the open filler and runs back over the glass
+    const f = fly(p); if (f > 0.02 && o && q) { const oil = mix(C.accent, C.bg, 0.45), u = seg(p, 0.57, 0.67), U = Math.hypot(o[0] - q[0], o[1] - q[1]) / 100; g.save(); g.globalAlpha = f; for (let i = 0; i < 10; i++) { const k = 0.04 + 0.62 * ((i * 0.618) % 1), n = 0.35 + 0.5 * ((i * 0.37) % 1), s = [o[0] + lerp(-54, -8, k) * U, o[1] + lerp(10, 55, k) * U], q1 = path(curve([[q[0] + 4 * U, q[1] + (k * 22 - 4) * U], [lerp(q[0], s[0], 0.55), lerp(q[1], s[1], 0.55) - 4 * U], s, [s[0] + 40 * n * U, s[1] + lerp(-31, 6, k) * n * U], [s[0] + 80 * n * U, s[1] + lerp(-51, 20, k) * n * U]], 5)).part(0, seg(u, k * 0.2, 0.55 + n * 0.5)), v = (1.4 + 2.4 * ((i * 0.53) % 1)) * U; if (q1.length) { line(g, q1, oil, v); disc(g, ...q1[q1.length - 1], v * 0.95, oil); } } g.restore(); if (u > 0.7) T("زيت على الزجاج", Math.min(o[0], A[0] + A[2] - 84 * z), o[1] - 30 * U, { at: "tr", d: 8, c: C.power }); }
+    // the job card: which row he is on, what is ticked
+    const h = (B[3] - 20) / 5, x = B[0] + B[2] * 0.3, w = B[2] * 0.7 - (wide ? 34 : 92), y = B[1] + 10, Y = (r) => y + h * (r + 0.5), rows = ["تصريف الزيت", "تبديل الفلتر", "تعبئة الزيت", "قفل غطاء التعبئة", "إغلاق غطاء المحرك"], done = second ? [1, 1, 1, p > 0.925, p > 0.98] : [p > 0.05, p > 0.1, p > 0.155, 0, p > 0.48];
+    const at = second ? (p < 0.75 ? 3 : p < 0.8 ? lerp(3, 0, seg(p, 0.75, 0.8)) : p < 0.93 ? lerp(0, 3, segLin(p, 0.81, 0.87)) : lerp(3, 4, seg(p, 0.93, 0.95))) : p < 0.17 ? Math.min(2, Math.floor(p / 0.055)) : p < 0.4 ? 3 : 4, away = call > 0.3 || f > 0.02;
+    box(g, x - 6, y - 5, w + 12, h * 5 + 10, 6, alpha(C.panel, 0.9), C.muted, 1.4); list(g, x, y, w, rows.map((t, i) => [env.t(t), done[i] ? 1 : 0]), C, { h, now: away ? -1 : Math.round(at), ltr, s: T.fs });
+    T.keep([x - 6, y - 5, w + 12, h * 5 + 10]); if (p > 0.5 && p < 0.71) { box(g, x, Y(3) - h * 0.45, w, h * 0.9, 5, alpha(C.power, 0.16), C.power, 1.5); cross(g, ltr ? x + 13 : x + w - 13, Y(3), 7, C); }
+    // the mark he leaves where he stopped
+    const tg = (t, a, f) => fade(g, a, () => { const b = wide ? [ltr ? x + w - 100 : x + 4, Y(3) + Math.min(13, h * 0.24), 96, Math.min(22, h * 0.4)] : [x + w + 10, Y(3) - 12, 76, 24]; if (!wide) line(g, [[x + w + 2, Y(3)], [b[0], Y(3)]], f ? C.accent : C.muted, 4); box(g, ...b, 5, f ? C.accent : C.bg, null); if (!f) line(g, [[b[0], b[1]], [b[0] + b[2], b[1]], [b[0] + b[2], b[1] + b[3]], [b[0], b[1] + b[3]]], C.muted, 1.4, { dash: [4, 4], close: true }); label(g, env.t(t), b[0] + b[2] / 2, b[1] + b[3] / 2, { s: Math.min(13, T.fs), w: 700, c: f ? C.bg : C.muted, mw: b[2] - 8 }); });
+    if (second) { tg("توقفت هنا", 1, true); const e = x + w + (wide ? 16 : 48), u = seg(p, 0.75, 0.8); if (u > 0 && p < 0.93) { line(g, [[e, Y(3) - (wide ? 0 : 14)], [e, lerp(Y(3) - 14, Y(0), Math.min(1, u * 1.3))]], C.accent, 3); if (u > 0.8) arrow(g, e, Y(0), x + w + 3, Y(0), C.accent, 3, 10); } } else tg("بلا علامة", seg(p, 0.23, 0.27) - seg(p, 0.55, 0.59), false);
+    // the technician and his phone
+    const ph = Math.min(B[3] * 0.62, B[2] * 0.75), fx = B[0] + B[2] * lerp(0.15, 0.13, call), fy = B[1] + B[3] - 10, tx = x - 12, ty = Y(at); person(g, fx, fy, ph, C, away && f < 0.02 ? { face: -1, reach: [fx - ph * 0.07, fy - ph * 0.88], vest: C.ctrl } : { reach: f > 0.02 ? undefined : [lerp(fx, tx, 0.72), lerp(fy - ph * 0.6, ty, 0.72)], vest: C.ctrl });
+    if (!away) arrow(g, tx - 14 * z, ty, tx, ty, C.accent, 3 * z, 9 * z); if (call > 0.02) { g.save(); g.globalAlpha = call; box(g, fx - ph * 0.13, fy - ph * 0.98, ph * 0.08, ph * 0.18, 2, C.accent); radio(g, fx - ph * 0.12, fy - ph * 0.92, 20 * z, p * 40, C.accent, -2.4); g.restore(); if (call > 0.8) T("الهاتف يرن", Math.max(fx, B[0] + 44), fy - ph, { at: "t", d: 14 * z, c: C.accent }); }
+  },
+};
