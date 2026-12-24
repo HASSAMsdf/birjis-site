@@ -193,7 +193,12 @@ ${arts.join("\n")}
   function show(){ var h=location.hash.slice(1), views=$$("main > [data-v]"), el=null;
     try{ h=decodeURIComponent(h); }catch(e){}
     views.forEach(function(v){ if(v.dataset.v===h) el=v; }); if(!el) el=views[0];
-    views.forEach(function(v){ v.hidden=v!==el; }); window.scrollTo({top:0,left:0,behavior:"instant"}); if(window.BJMO) BJMO.mountMotions(el,{facts:BJMO_FACTS}); }
+    views.forEach(function(v){ v.hidden=v!==el; }); window.scrollTo({top:0,left:0,behavior:"instant"}); fill(el); }
+  /* a lesson or a card whose text is in a file of its own (the Claude copy, splitLessons): it comes when it is opened, once */
+  function fill(el){ var from=el.dataset.from, art=window.BJ_ART||{}, id=el.dataset.v; if(!from){ if(window.BJMO) BJMO.mountMotions(el,{facts:BJMO_FACTS}); return; }
+    if(art[id]!=null){ el.innerHTML=art[id]; delete el.dataset.from; if(!el.hidden) fill(el); return; }
+    var w=$(".rv-wait",el), s=document.createElement("script"), fail=function(){ w.innerHTML='ما وصل النص. تأكد من الإنترنت. <button type="button" class="btn">حاول مرة ثانية</button>'; $("button",w).onclick=function(){ w.textContent="يفتح…"; fill(el); }; };
+    s.src=from; s.onload=function(){ if((window.BJ_ART||{})[id]!=null) fill(el); else fail(); }; s.onerror=fail; document.head.appendChild(s); }
   addEventListener("hashchange",show); show();
   $$(".rv-tabs [data-for]").forEach(function(b){ b.addEventListener("click",function(){ tab=b.dataset.for;
     $$(".rv-tabs [data-for]").forEach(function(x){ x.setAttribute("aria-selected",x===b?"true":"false"); }); filter(); }); });
@@ -201,10 +206,10 @@ ${arts.join("\n")}
     $$(".rv-list").forEach(function(ul){ ul.hidden=q?false:ul.dataset.list!==tab;
       $$("li",ul).forEach(function(li){ li.hidden=!!q&&(li.classList.contains("grp")||li.textContent.toLowerCase().indexOf(q)<0); }); }); }
   $("#q").addEventListener("input",filter);
-  $$(".quizf").forEach(function(f){ f.addEventListener("submit",function(e){ e.preventDefault(); var right=0, qs=$$(".q",f);
+  document.addEventListener("submit",function(e){ var f=e.target.closest(".quizf"); if(!f) return; e.preventDefault(); var right=0, qs=$$(".q",f);
     qs.forEach(function(q){ var a=+q.dataset.a, pick=$("input:checked",q); $$("label",q).forEach(function(l,j){ l.classList.toggle("right",j===a); l.classList.remove("wrong"); });
       if(pick&&+pick.value!==a) pick.closest("label").classList.add("wrong"); if(pick&&+pick.value===a) right++; $(".why",q).hidden=false; });
-    $(".score",f).textContent="نتيجتك: "+right+" من "+qs.length+" ("+Math.round(right/qs.length*100)+"%)"; }); });
+    $(".score",f).textContent="نتيجتك: "+right+" من "+qs.length+" ("+Math.round(right/qs.length*100)+"%)"; });
 })();
 </script>
 `;
@@ -288,6 +293,11 @@ const REVIEW = {
 const noNotes = (o) => Object.fromEntries(Object.entries(o).map(([k, { needs_review, ...d }]) => [k, d]));
 const OPEN = { lessons: zpay({ lessons: noNotes(RV_LESSONS), facts: usedFacts(RV_LESSONS), glossary: Object.fromEntries([...rvTerms].filter((t) => GLOSS[t]).sort().map((t) => [t, { ar: GLOSS[t].ar, en: GLOSS[t].en, status: GLOSS[t].status }])),
     sources: Object.fromEntries([...rvSrc].filter((x) => SOURCES[x]).sort().map((x) => [x, SOURCES[x]])) }), parts: zpay({ parts: noNotes(RV_PARTS), facts: usedFacts(RV_PARTS) }) };
+// the same texts one file a module: the app of dist/claude takes a module's file when one of its lessons is opened (186l c7lFar)
+const openPacks = () => { const by = {}; for (const [id, L] of Object.entries(noNotes(RV_LESSONS))) (by[L.module] ||= {})[id] = L;
+  return Object.fromEntries(Object.entries(by).map(([m, X]) => { const v = Object.values(X), T = new Set(v.flatMap((L) => L.key_terms || [])), S = new Set(v.flatMap((L) => (L.sources || []).map((x) => x.id)));
+    return [m, zpay({ lessons: X, facts: usedFacts(X), glossary: Object.fromEntries([...T].filter((t) => GLOSS[t]).sort().map((t) => [t, { ar: GLOSS[t].ar, en: GLOSS[t].en, status: GLOSS[t].status }])),
+      sources: Object.fromEntries([...S].filter((x) => SOURCES[x]).sort().map((x) => [x, SOURCES[x]])) })]; })); };
 const rvJs = (p) => (p ? `{n:${p.n},z:"${p.z}"}` : "null");
 const RV_SCRIPT = `<script>/* the owner's private review copy only (tools/pages/review_book.mjs): the Cessna 172 lessons, detailed part cards and cockpit mode texts for the app */
 window.BIRJIS_C172_REVIEW={lessons:${rvJs(REVIEW.lessons)},parts:${rvJs(REVIEW.parts)},ckmodes:${rvJs(REVIEW.ckmodes)}};
@@ -436,8 +446,20 @@ const REP_ART = REPORT ? arts[0] : "", REP_CARD = REPORT ? (html.match(/<div cla
 if (REPORT && (!REP_CARD || html.split(REP_ART).length !== 2)) throw new Error("claude copy: the report is not where it was in the review page");
 const lessonsBody = html.slice(html.indexOf("<style>")).split(REP_ART || "\0").join("").split(REP_CARD || "\0").join("").replace(/<section class="review">[\s\S]*?<\/section>/g, ""), lessonsHead = html.slice(0, html.indexOf("<style>"));
 if (!/^<title>/.test(lessonsHead)) throw new Error("claude copy: the review page starts differently");
-fs.writeFileSync(path.join(CL, "lessons.html"), `${HEAD("بيرجس: دروس سيسنا 172")}\n` + swap(lessonsBody, [["atlas.html", "index.html"], ['<div class="rv-in"><a class="rv-brand"', `<div class="rv-in">${BACK}<a class="rv-brand"`], ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["افتح التطبيق القديم", "افتح التطبيق"], ["التطبيق القديم (", "التطبيق ("], ["كصفحة ثانية بهذه النسخة", "بهذه النسخة"], [". هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).", "."], ['</style>\n<div dir="rtl" lang="ar">', '</style>\n</head>\n<body>\n<div dir="rtl" lang="ar">'],
-  ['<div class="rv-stats">', `<div class="rv-app"><p>${GAME}: كل زر بالقمرة يشتغل، ومهمات بدرجات، وطيران حر.</p><a class="btn" href="flight.html">افتحها</a></div>\n<div class="rv-stats">`]], "lessons.html") + "</body>\n</html>\n");
+const FULL_LESSONS = `${HEAD("بيرجس: دروس سيسنا 172")}\n` + swap(lessonsBody, [["atlas.html", "index.html"], ['<div class="rv-in"><a class="rv-brand"', `<div class="rv-in">${BACK}<a class="rv-brand"`], ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["افتح التطبيق القديم", "افتح التطبيق"], ["التطبيق القديم (", "التطبيق ("], ["كصفحة ثانية بهذه النسخة", "بهذه النسخة"], [". هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).", "."], ['</style>\n<div dir="rtl" lang="ar">', '</style>\n</head>\n<body>\n<div dir="rtl" lang="ar">'],
+  ['<div class="rv-stats">', `<div class="rv-app"><p>${GAME}: كل زر بالقمرة يشتغل، ومهمات بدرجات، وطيران حر.</p><a class="btn" href="flight.html">افتحها</a></div>\n<div class="rv-stats">`]], "lessons.html") + "</body>\n</html>\n";
+// The words of the lessons and of the part cards stand beside the page, one file a module or a group, named by its contents, and come when
+// a lesson or a card is opened: all of them in one page made it slow to open and grew with every new lesson (a file over 9 MB is not reviewed).
+function splitLessons(page) { const files = {}, home = {}, put = {}, name = {};
+  for (const t of ["engineer", "pilot"]) for (const c of CAT[t]) home[c.id] = `les-${c.module.toLowerCase()}`; for (const c of PCAT) home[pid(c.id)] = `card-${c.group.toLowerCase()}`;
+  const RE = /<article class="lesson" data-v="([\w-]+)" hidden>\n([\s\S]*?)\n<\/article>/g; let left = 0;
+  for (const [, id, html] of page.matchAll(RE)) { if (!home[id]) { left++; continue; } (put[home[id]] ||= {})[id] = html; }
+  for (const [k, v] of Object.entries(put)) { const js = `(function(a){${Object.entries(v).map(([i, h]) => `a[${JSON.stringify(i)}]=${JSON.stringify(h)};`).join("\n")}})(window.BJ_ART=window.BJ_ART||{});\n`; name[k] = `${k}.${crypto.createHash("sha256").update(js).digest("hex").slice(0, 10)}.js`; files[name[k]] = js; }
+  const n1 = Object.keys(home).length, n2 = Object.values(put).reduce((a, v) => a + Object.keys(v).length, 0); if (left || n1 !== n2) throw new Error(`claude copy: ${n2} of ${n1} lessons and cards found in the lessons page, ${left} unknown`);
+  const light = page.replace(RE, (_, id, html) => { const top = html.match(/^<p class="crumbs">[\s\S]*?<\/h1>(?:<p class="en">[\s\S]*?<\/p>)?/); if (!top) throw new Error(`claude copy: ${id} has no heading`);
+    return `<article class="lesson" data-v="${id}" data-from="${name[home[id]]}" hidden>\n${top[0]}\n<p class="muted rv-wait" role="status">يفتح…</p>\n</article>`; });
+  return { page: light, files }; }
+{ const { page, files } = splitLessons(FULL_LESSONS); fs.writeFileSync(path.join(CL, "lessons.html"), page); for (const [f, js] of Object.entries(files)) fs.writeFileSync(path.join(CL, f), js); }
 // index.html: the app with the Cessna's text (atlas.html), and for this copy only a card to the game on Home and over the Cessna's Cockpit
 // and Flight tabs (the app itself is not touched: these are its own global functions, wrapped after its script). The copy is
 // open (the owner's choice) and has no accounts: ACCT.off, as for a deployment without the account function, so nothing is locked and the
@@ -497,7 +519,9 @@ const splitPage = (html) => {
   const S = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].filter((m) => m[1].length > 5e5); if (S.length !== 3) throw new Error(`claude copy: ${S.length} heavy scripts in index.html, expected three.js, the app and the lessons`);
   const [three, app, texts] = S.map((m) => m[1]); if (!/Three\.js Authors/.test(three.slice(0, 300)) || !app.includes(";window.birjisUp=1;") || !texts.includes("window.BIRJIS_C172_REVIEW=")) throw new Error("claude copy: the heavy scripts of index.html are not in their order");
   const long = [/^const ILDATA=\{.*$/m, /^var C7MO_SRC=.*$/m].map((q) => { const m = app.match(new RegExp(q.source, "gm")); if (!m || m.length !== 1) throw new Error(`claude copy: ${q} is there ${m ? m.length : 0} times`); return m[0]; });
-  const tags = [out("three", three), out("data", long.join("\n")) + "\n" + out("app", long.reduce((t, l) => t.replace(l, () => ""), app)), out("lessons", texts)];
+  const full = rvJs(OPEN.lessons), at1 = {}; if (texts.split(full).length !== 2) throw new Error("claude copy: the lessons' texts are not in the page once");
+  for (const [m, p] of Object.entries(openPacks())) { const js = `(window.BJ_TXT=window.BJ_TXT||{}).${m}=${rvJs(p)};\n`, f = `txt-${m.toLowerCase()}.${crypto.createHash("sha256").update(js).digest("hex").slice(0, 10)}.js`; files[f] = js; at1[m] = f; }
+  const tags = [out("three", three), out("data", long.join("\n")) + "\n" + out("app", long.reduce((t, l) => t.replace(l, () => ""), app)), out("lessons", texts.replace(full, () => `{at:${JSON.stringify(at1)}}`))];
   let page = "", at = 0; S.forEach((m, i) => { page += html.slice(at, m.index) + tags[i]; at = m.index + m[0].length; }); page += html.slice(at);
   return { page, files };
 };
@@ -533,7 +557,7 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
 if(h[0]==="#"){e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t){t.scrollIntoView();if(t.tabIndex<0)t.tabIndex=-1;t.focus({preventScroll:true})}else BJL.hash=h}
 else if(/^(index|c172|lessons|flight)\\.html/.test(h)){e.preventDefault();up({bj:"go",to:h})}});})();`;
 const packPage = (name) => {
-  let t = fs.readFileSync(path.join(CL, `${name}.html`), "utf8"), faces1 = name === "flight" ? facesAll : faces;
+  let t = name === "lessons" ? FULL_LESSONS : fs.readFileSync(path.join(CL, `${name}.html`), "utf8"), faces1 = name === "flight" ? facesAll : faces;
   if (t.split(faces1).length !== 2) throw new Error(`one file: ${name}.html does not carry the fonts once`);
   t = t.replace(faces1, () => "/*BJ-FACES*/").replace(/<script>([\s\S]*?)<\/script>/g, (_, js1) => "<script>" + js1
     .replace(/(?<![\w$.])(?:window\.)?location\.(hash|search|pathname|reload|href|origin)\b/g, "BJL.$1").replace(/(?<![\w$.])(?:window\.)?history\.(pushState|replaceState|back|state)\b/g, "BJH.$1") + "</script>");

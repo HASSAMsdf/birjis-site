@@ -229,11 +229,20 @@ function c7lFrame(b,i,html,scroll){
 /* ---- the lesson's text in this copy ----
    The review copy: C7_INLINE.lessons (186j), written by tools/pages/review_book.mjs alone, opened once. Accepted forms: an object
    {lessons:{E001:<lesson json>,…}, facts, glossary, sources} (shared maps), the same as JSON text, or {z,n} raw-deflate (dlrUnz, 107);
-   or one entry per id {E001:{lesson, facts, glossary, sources, draft}} like the /api/lesson/1/<id> answer. */
+   or one entry per id {E001:{lesson, facts, glossary, sources, draft}} like the /api/lesson/1/<id> answer.
+   The open Claude copy: {at:{E1:"txt-e1.<mark>.js",…}}. Its texts stand beside the page, one file a module (window.BJ_TXT.E1={z,n} of the first
+   form), and come when a lesson of that module is opened, by the website's own way (c7lGet): loading line, then the text or «أعد المحاولة». */
 let C7L_IN=null;
+function c7lFar(l){ const d=typeof C7_INLINE!=="undefined"&&C7_INLINE.lessons; return d&&d.at&&d.at[l.mod]||""; }
+function c7lPack(mod,src){
+  const put=()=>{ const p=(window.BJ_TXT||{})[mod]; if(!p) return false; const d=JSON.parse(dlrUnz(p.z,p.n)); delete BJ_TXT[mod]; C7L_IN=C7L_IN||{lessons:{}};
+    for(const k of ["lessons","facts","glossary","sources"]) C7L_IN[k]=Object.assign(C7L_IN[k]||{},d[k]); return true; };
+  return new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src;
+    s.onload=()=>{ s.remove(); try{ put()?ok():no(new Error("empty")); }catch(e){ no(e); } }; s.onerror=()=>{ s.remove(); no(new Error("missing")); }; document.head.appendChild(s); });
+}
 function c7lInline(id){
   try{
-    if(!C7L_IN){ let d=typeof C7_INLINE!=="undefined"&&C7_INLINE.lessons; if(!d) return null;
+    if(!C7L_IN){ let d=typeof C7_INLINE!=="undefined"&&C7_INLINE.lessons; if(!d||d.at) return null;
       if(typeof d==="string") d=JSON.parse(d); else if(typeof d.z==="string"&&d.n&&!d.lessons) d=JSON.parse(dlrUnz(d.z,d.n));
       C7L_IN=d; }
     const d=C7L_IN;
@@ -405,7 +414,9 @@ function c7lGet(b,i,scroll){
 }
 async function c7lFetch(b,i){
   const l=LESSONS[b][i], id=l.id; let st=0, j=null; C7L_NET.busy[id]=1;
-  try{ const r=await fetch("/api/lesson/1/"+encodeURIComponent(id),{credentials:"same-origin",cache:"no-store"}); st=r.status; j=await r.json().catch(()=>null); }catch(e){ st=0; }
+  const far=c7lFar(l);
+  if(far) try{ if(!c7lInline(id)) await c7lPack(l.mod,far); j=c7lInline(id); st=j?200:404; }catch(e){ st=0; }
+  else try{ const r=await fetch("/api/lesson/1/"+encodeURIComponent(id),{credentials:"same-origin",cache:"no-store"}); st=r.status; j=await r.json().catch(()=>null); }catch(e){ st=0; }
   delete C7L_NET.busy[id];
   const L=j&&j.lesson;
   if(st===200&&!(L&&typeof L==="object"&&(L.id==null||L.id===id)&&Array.isArray(L.body)&&Array.isArray(L.quiz))) st=0;   /* an answer without this lesson is a failure */
@@ -428,7 +439,7 @@ document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closes
     if(st==="review") return c7lFrame(b,i,c7lNote("rev"),scroll);
     if(st==="absent") return c7lFrame(b,i,c7lAbsent(l),scroll);
     if(acLocked("lesson",b,i)) return c7lFrame(b,i,c7lLock(),scroll);
-    if(!l._doc&&st==="inline"){ const d=c7lInline(l.id); if(d) c7lFill(l,d); }
+    if(!l._doc&&st==="inline"){ const d=c7lInline(l.id); if(d) c7lFill(l,d); else if(c7lFar(l)) return c7lGet(b,i,scroll); }
     if(!l._doc&&st==="fetch") return c7lGet(b,i,scroll);
     if(!l._doc) return c7lFrame(b,i,c7lNote("rev"),scroll);   /* the review copy without this lesson's text */
     const r=orig(b,i,scroll); c7lPick(); return r;
