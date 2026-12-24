@@ -482,7 +482,7 @@ const GL = !HAS3D ? null : (()=>{
     });
     if(!n){ goal.t.set(0,B.c.H*0.22,0); goal.r=fitR(); goal.on=true; return; }
     const ctr=box.getCenter(new V3()), sz=box.getSize(new V3());
-    const minR=tight?5.5:(xr?R0*0.12:((host.clientWidth<520)?R0*0.55:R0*0.25));
+    const minR=tight?5.5:(xr?R0*0.12:(B.c7Near?1.5:(host.clientWidth<520)?R0*0.55:R0*0.25));   /* (c7) the Cessna: a magneto or a strainer is framed by its own size, not from across the hangar */
     goal.t.copy(ctr); goal.r=Math.max(minR,Math.min(R0*1.05,sz.length()*1.7)); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]};
   }
   function place(){
