@@ -1,0 +1,105 @@
+{
+ "id": "door_handle_interior",
+ "no": 200,
+ "section": 1,
+ "group": "S",
+ "ata": "52",
+ "name_ar": "مقبض الباب الداخلي",
+ "name_en": "Interior door handle",
+ "function_ar": "مقبض مدمج مع مسند الذراع على الوجه الداخلي لكل باب، له ثلاثة أوضاع: فتح وإغلاق وقفل.",
+ "function_en": "A handle built into the arm rest on the inside of each door, with three positions: open, close and lock.",
+ "description_ar": "المقبض الداخلي (Interior door handle, ATA 52) ومسند الذراع قطعة واحدة على الوجه الداخلي لكل باب، وعند قاعدته لوحة بأوضاعه الثلاثة. الوضع الأوسط هو الإغلاق (CLOSE): المقبض قائم، ونابض يعيده إلى هذا الوضع. إلى الأمام القفل (LOCK): ينزل المقبض حتى يستوي مع المسند، وتمسكه آلية تجاوز المنتصف (Over-center) فلا يرجع إلا بيدك. وإلى الخلف، بعد وضع الإغلاق، الفتح (OPEN). والفرق بين الإغلاق والقفل هو أهم ما في هذه القطعة: باب مغلق غير مقفل يبدو سليماً من بعيد، لكن المطلوب قبل الطيران أن يكون البابان مقفلين. وللمقبض عمل ثان عند ترك الطائرة: الباب الأيمن بلا قفل بمفتاح، فتقفله بهذا المقبض من الداخل، ثم تخرج من الباب الأيسر وتقفله بالمفتاح. مثال من الساحة: قال الراكب إن بابه مغلق. نظر المدرب فرأى المقبض قائماً لا مستوياً مع المسند، فطلب منه أن يدفعه إلى الأمام، ثم دفعا الباب باليد فلم يتحرك.",
+ "description_en": "The interior door handle (ATA 52) and the arm rest are one unit on the inside of each door, with a placard of its three positions at its base. The middle position is CLOSE: the handle stands up, and a spring returns it there. Forward is LOCK: the handle goes down until it is flush with the arm rest, and an over-center mechanism holds it so that only your hand brings it back. Aft, past the CLOSE position, is OPEN. The difference between closed and locked is the most important thing about this part: a door that is closed but not locked looks fine from a distance, yet before flight both doors are required to be locked. The handle has a second job when you leave the airplane: the right door has no key lock, so you lock it from inside with this handle, then get out through the left door and lock that one with the key. A ramp example: a passenger said his door was closed. The instructor looked and saw the handle standing up, not flush with the arm rest. He asked him to push it forward, then they pushed on the door by hand and it did not move.",
+ "location_ar": "على الوجه الداخلي لكل باب من بابي المقصورة، مع مسند الذراع، تحت النافذة وبجانب المقعد الأمامي.",
+ "location_en": "On the inside of each of the two cabin doors, with the arm rest, below the window and beside the front seat.",
+ "mesh_nodes": [
+  "door_handle_interior"
+ ],
+ "camera": {
+  "pos": [
+   0.68,
+   1.6,
+   -0.29
+  ],
+  "target": [
+   0.13,
+   1.13,
+   0.51
+  ]
+ },
+ "explode": [
+  0,
+  0.05,
+  -0.2
+ ],
+ "inspection_ar": [
+  "أغلق الباب وانقل المقبض إلى القفل ثم أعده: الحركة سلسة، والمقبض يبقى في القفل وحده ولا يرتد.",
+  "انقل المقبض إلى الفتح ثم اتركه: يجب أن يعيده النابض إلى وضع الإغلاق.",
+  "ادفع الباب باليد وهو مقفل: لا يتحرك ولا يُسمع فيه ارتخاء.",
+  "افحص تثبيت المقبض ومسند الذراع بالباب: لا برغي مرتخ ولا شق، فالركاب يستندون إليه.",
+  "تأكد أن لوحة الأوضاع الثلاثة عند قاعدة المقبض موجودة ومقروءة."
+ ],
+ "inspection_en": [
+  "Close the door, move the handle to lock and bring it back: it moves smoothly, and it stays in lock by itself without springing back.",
+  "Move the handle to open and let it go: the spring must return it to the close position.",
+  "Push on the door by hand while it is locked: it does not move and nothing sounds loose in it.",
+  "Inspect how the handle and the arm rest are attached to the door: no loose screw and no crack, because passengers lean on it.",
+  "Make sure the placard of the three positions at the base of the handle is there and can be read."
+ ],
+ "pilot_notes_ar": [
+  "قبل الطيران انظر إلى المقبضين بعينك: المقفل مستوٍ مع مسند الذراع، والقائم غير مقفل.",
+  "قبل التشغيل أرِ الراكب كيف يقفل بابه وكيف يفتحه وحده إذا احتاج إلى الخروج.",
+  "لا تفتح الباب عمداً في الطيران. وإن انفتح وحده فقد الطائرة أولاً، ثم اتبع إجراء دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Before flight, look at both handles yourself: the locked one is flush with the arm rest, and one that stands up is not locked.",
+  "Before engine start, show your passenger how to lock the door and how to open it alone if there is a need to get out.",
+  "Do not open the door on purpose in flight. If it opens by itself, fly the airplane first, then follow the procedure in your airplane's handbook."
+ ],
+ "related": [
+  "cabin_door",
+  "door_handle_exterior",
+  "door_window",
+  "door_stop"
+ ],
+ "lessons": [
+  "P018",
+  "E043",
+  "P071",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-17 and 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-26 and 7-27; Section 4, p. 4-16"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, p. 2-25 (passenger briefing: exit doors)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-17"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المقبض ومسند الذراع ومقاسهما وارتفاعهما على الباب.",
+   "reason": "الدليل يصف المقبض ومسنده وأوضاعه الثلاثة بالكلام بلا رسم؛ الشكل والمكان الدقيق اختيار في الرسم، ويُطابق مع صور الطائرة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "مسند الذراع والمقبض قطعة واحدة تُثبَّت ببراغٍ.",
+   "reason": "الدليل يسميه مقبضاً ومسند ذراع معاً؛ طريقة التثبيت تُطابق مع دليل الصيانة."
+  }
+ ]
+}

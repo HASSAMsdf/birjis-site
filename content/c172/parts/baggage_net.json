@@ -1,0 +1,107 @@
+{
+ "id": "baggage_net",
+ "no": 209,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "شبكة الأمتعة",
+ "name_en": "Baggage net",
+ "function_ar": "شبكة بأشرطة تُربط بحلقات في المقصورة، فتبقي الأمتعة في مكانها خلف المقعد الخلفي.",
+ "function_en": "A net with straps that hook to rings in the cabin and keep the baggage in its place behind the rear seat.",
+ "description_ar": "شبكة الأمتعة (Baggage net, ATA 25) شبكة من النايلون بأربعة أشرطة، وهي تجهيز قياسي في 172S. تُربط بحلقات تثبيت (Eyebolt) عددها ست: اثنتان على الأرضية قرب الجانبين أمام باب الأمتعة، واثنتان على الأرضية في الخلف، واثنتان تحت الزجاج الخلفي. أي حلقات تستعمل؟ يعتمد ذلك على مكان الأمتعة. في المنطقة الأولى وحدها: الأماميتان مع الخلفيتين على الأرضية، أو مع اللتين تحت الزجاج إذا كانت الأمتعة عالية. في الثانية وحدها: الخلفيتان واللتان تحت الزجاج. وفي المنطقتين معاً: الست كلها. الشبكة لا تزيد الوزن المسموح: حد المنطقتين معاً يبقى {{fact:bag.total_max}}. عملها أن تمنع الحركة، لأن حقيبة تنزلق إلى الخلف تغيّر مركز الثقل، وحقيبة تطير إلى الأمام في اضطراب أو توقف مفاجئ تصيب الركاب. مثال من الساحة: ربط طالب الشبكة فوق الحقائب ثم هزها بيده فتحركت حقيبة صغيرة من تحت الحافة. شد الأشرطة من جديد ووضع الصغيرة تحت الكبيرة.",
+ "description_en": "The baggage net (ATA 25) is a nylon net with four straps, and it is standard equipment on the 172S. It is tied to six eyebolts: two on the floor near the sides ahead of the baggage door, two on the floor at the rear, and two below the rear window. Which eyebolts do you use? That depends on where the baggage is. In the first area only: the two forward ones with the two rear ones on the floor, or with the two below the window if the baggage is high. In the second area only: the two rear ones and the two below the window. In both areas together: all six. The net does not raise the allowed weight: the limit for both areas together stays {{fact:bag.total_max}}. Its job is to stop movement, because a bag that slides aft changes the center of gravity, and a bag that flies forward in turbulence or a sudden stop strikes the occupants. A ramp example: a student tied the net over the bags, then shook it by hand and a small bag moved out from under the edge. He tightened the straps again and put the small one under the large one.",
+ "location_ar": "في حيّز الأمتعة خلف المقعد الخلفي، فوق الأمتعة، وأشرطتها إلى حلقات الأرضية أو الحلقتين تحت الزجاج الخلفي.",
+ "location_en": "In the baggage space behind the rear seat, over the baggage, with its straps to the rings on the floor or the two below the rear window.",
+ "mesh_nodes": [
+  "baggage_net"
+ ],
+ "camera": {
+  "pos": [
+   -3.57,
+   2.09,
+   -1.25
+  ],
+  "target": [
+   -1.29,
+   0.95,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص النسيج والعقد: لا تمزق ولا تنسّل ولا أثر حرارة أو مادة كيميائية.",
+  "جرّب كل شريط وقفله: يشد ويبقى مشدوداً، ويُفك باليد.",
+  "افحص الحلقات الست: موجودة ومثبتة، ولا شق في الأرضية أو الجانب حولها.",
+  "تأكد أن لوحة حدود الوزن على باب الأمتعة موجودة ومقروءة."
+ ],
+ "inspection_en": [
+  "Inspect the webbing and the knots: no tear, no fraying, and no mark of heat or chemicals.",
+  "Try each strap and its buckle: it tightens and stays tight, and it is released by hand.",
+  "Inspect the six rings: present and secure, with no crack in the floor or the side around them.",
+  "Make sure the weight limit placard on the baggage door is there and can be read."
+ ],
+ "pilot_notes_ar": [
+  "زِن الأمتعة أولاً ثم اربطها: الشبكة لا تصلح حمولة زائدة.",
+  "بعد الربط هز الحمل بيدك من كل جهة. إن تحرك الآن فسيتحرك في الاضطراب.",
+  "ضع الأثقل في الأسفل وإلى الأمام داخل المنطقة، ولا تترك غرضاً صغيراً خارج الشبكة.",
+  "إن طرت بلا أمتعة فاربط الشبكة نفسها أو أبعدها، حتى لا تتحرك أشرطتها."
+ ],
+ "pilot_notes_en": [
+  "Weigh the baggage first and then tie it down: the net does not cure an overload.",
+  "After tying it, shake the load by hand from every side. If it moves now, it will move in turbulence.",
+  "Put the heaviest at the bottom and forward within the area, and do not leave a small item outside the net.",
+  "If you fly without baggage, tie the net itself down or take it out, so that its straps do not move about."
+ ],
+ "related": [
+  "baggage_compartment",
+  "baggage_door",
+  "rear_seat",
+  "rear_window"
+ ],
+ "lessons": [
+  "P037",
+  "P038",
+  "E100",
+  "P018"
+ ],
+ "facts_used": [
+  "bag.total_max"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-8, Figure 6-4, p. 6-10, and p. 6-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, pp. 6-9 and 6-19"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-14"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الشبكة وعدد خيوطها ومسار أشرطتها.",
+   "reason": "الدليل يثبت المادة وأربعة أشرطة وست حلقات بأماكنها؛ نسيج الشبكة ومسار الأشرطة فوق الحمل اختيار في الرسم."
+  },
+  {
+   "claim_ar": "رُسمت الشبكة مربوطة بالحلقات الأربع على الأرضية، والحلقتان تحت الزجاج الخلفي فارغتان.",
+   "reason": "هذا واحد من الترتيبين اللذين يذكرهما الدليل للمنطقة الأولى."
+  },
+  {
+   "claim_ar": "ارتفاع الحلقتين تحت الزجاج الخلفي.",
+   "reason": "من الرسم الصغير في Figure 6-4؛ مقدّر بالعين."
+  }
+ ]
+}

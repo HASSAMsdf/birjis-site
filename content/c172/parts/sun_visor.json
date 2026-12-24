@@ -1,0 +1,105 @@
+{
+ "id": "sun_visor",
+ "no": 203,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "حاجب الشمس",
+ "name_en": "Sun visor",
+ "function_ar": "لوحان خلف أعلى الزجاج الأمامي، واحد أمام كل مقعد أمامي، يُنزَلان ليحجبا الشمس المنخفضة عن العين.",
+ "function_en": "Two plates behind the top of the windshield, one in front of each front seat, turned down to keep a low sun out of the eyes.",
+ "description_ar": "حاجب الشمس (Sun visor, ATA 25) لوح صغير يدور على محور خلف الحافة العليا للزجاج الأمامي. في الطائرة اثنان، واحد للطيار وواحد للراكب الأمامي، وهما في قائمة المعدات تجهيز قياسي لا معدة مطلوبة للاعتماد. وتذكر القائمة أيضاً نوعاً اختيارياً في بعض الطائرات، فقد تجد شكلاً مختلفاً. فائدته تظهر حين تكون الشمس منخفضة أمامك: الوهج يجعلك تغمض عينيك وتدمعان، وقد يحجب عنك مدرجاً أو طائرة أخرى. ينزل الحاجب فيغطي الشمس وحدها، وتبقى بقية الزجاج للنظر. لكن له ثمناً: ما يحجب الشمس يحجب أيضاً جزءاً من السماء، وطائرة قادمة من جهته لا تراها. لذلك ينزل بقدر الحاجة ويرجع بعدها. وهو لا يحل محل النظارة الشمسية، لأن الوهج يأتي من الغيوم والماء أيضاً لا من الشمس وحدها. مثال من الورشة: حاجب ينزل وحده مع الاهتزاز أمام عين الطيار. محوره ارتخى ولم يعد يمسكه. العطل صغير، لكن مكانه أمام العين عند الهبوط يجعل إصلاحه قبل الطيران منطقياً.",
+ "description_en": "The sun visor (ATA 25) is a small plate that turns on a pivot behind the upper edge of the windshield. The airplane has two, one for the pilot and one for the front passenger, and in the equipment list they are standard equipment, not equipment required for certification. The list also mentions an optional kind on some airplanes, so you may find a different shape. Its use shows when the sun is low ahead of you: glare makes you squint and your eyes water, and it may hide a runway or another airplane from you. The visor comes down and covers the sun alone, and the rest of the windshield stays free to look through. But it has a price: what hides the sun also hides part of the sky, and you do not see an airplane coming from that side. So it is lowered only as far as needed and raised afterwards. It does not take the place of sunglasses, because glare also comes from clouds and water and not from the sun alone. A shop example: a visor drops by itself with the vibration, in front of the pilot's eyes. Its pivot has become loose and no longer holds it. The fault is small, but its place in front of the eyes during landing makes it sensible to repair it before flight.",
+ "location_ar": "في أعلى المقصورة خلف الحافة العليا للزجاج الأمامي، واحد أمام كل مقعد أمامي.",
+ "location_en": "At the top of the cabin, behind the upper edge of the windshield, one in front of each front seat.",
+ "mesh_nodes": [
+  "sun_visor"
+ ],
+ "camera": {
+  "pos": [
+   1.95,
+   2.03,
+   0.55
+  ],
+  "target": [
+   0.58,
+   1.76,
+   0
+  ]
+ },
+ "explode": [
+  -0.12,
+  -0.16,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك الحاجب إلى أوضاعه كلها: يدور بمقاومة ثابتة ويبقى حيث تتركه.",
+  "افحص المحور والحامل وبراغي التثبيت: لا ارتخاء ولا شق، فالقطعة السائبة قد تقع على أدوات التحكم.",
+  "تأكد أن اللوح لا يضغط على الزجاج الأمامي ولا يخدشه في أي وضع.",
+  "افحص اللوح نفسه: لا حافة مكسورة ولا غطاء متقشر، ولا أوراق معلقة به تسقط في الطيران."
+ ],
+ "inspection_en": [
+  "Move the visor through all its positions: it turns with steady resistance and stays where you leave it.",
+  "Inspect the pivot, the bracket and the mounting screws: nothing loose and no crack, because a loose piece may fall on the controls.",
+  "Make sure the plate does not press on the windshield or scratch it in any position.",
+  "Inspect the plate itself: no broken edge, no peeling cover, and no papers clipped to it that could fall in flight."
+ ],
+ "pilot_notes_ar": [
+  "قبل الدرج اضبط الحاجب وجرّب أنه لا ينزل وحده.",
+  "أنزله بقدر ما يغطي الشمس، ثم حرّك رأسك وانظر حوله بحثاً عن الطائرات.",
+  "ارفعه حين لا تحتاج إليه، وخصوصاً في دائرة المطار، حتى لا يحجب عنك الحركة.",
+  "احمل نظارة شمسية مناسبة أيضاً، فالحاجب لا يمنع الوهج المنعكس."
+ ],
+ "pilot_notes_en": [
+  "Before taxi, set the visor and check that it does not drop by itself.",
+  "Lower it just enough to cover the sun, then move your head and look around it for other airplanes.",
+  "Raise it when you do not need it, especially in the traffic pattern, so that it does not hide traffic from you.",
+  "Carry suitable sunglasses too, because the visor does not stop reflected glare."
+ ],
+ "related": [
+  "windshield",
+  "headliner",
+  "pilot_seat",
+  "front_passenger_seat"
+ ],
+ "lessons": [
+  "P068",
+  "E012",
+  "P071",
+  "P100"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, pp. 6-20 and 6-24 (equipment list)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-19 (equipment list)"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-8"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل اللوح والمحور والحامل ومقاسها ومدى دورانها.",
+   "reason": "قائمة المعدات تثبت أنهما اثنان وتعطي بعدهما الطولي، ولا يوجد رسم؛ الشكل اختيار في الرسم ويُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "الحاجب يبقى في مكانه باحتكاك المحور، وقد يرتخي فينزل وحده.",
+   "reason": "فهم عام لهذا النوع من القطع؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

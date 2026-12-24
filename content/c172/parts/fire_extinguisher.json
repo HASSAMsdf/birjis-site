@@ -1,0 +1,111 @@
+{
+ "id": "fire_extinguisher",
+ "no": 208,
+ "section": 1,
+ "group": "S",
+ "ata": "26",
+ "name_ar": "مطفأة المقصورة",
+ "name_en": "Cabin fire extinguisher",
+ "function_ar": "مطفأة يدوية على الأرضية بين المقعدين الأماميين، لحريق صغير داخل المقصورة.",
+ "function_en": "A hand-held extinguisher on the floor between the front seats, for a small fire inside the cabin.",
+ "description_ar": "مطفأة المقصورة (Cabin fire extinguisher, ATA 26) أسطوانة صغيرة تجلس في حامل على الأرضية بين المقعدين الأماميين، ليصل إليها الطيار وهو جالس. يمسكها طوق يُفتح باليد. في أعلاها ذراع التشغيل ومؤشر ضغط، ومسمار بحلقة يمنع الضغط على الذراع بالخطأ. المطفأة الموصوفة في دليلي المعلومات تعمل بالهالون (Halon 1211)، وهو مناسب لحريق السوائل والكهرباء. وإنتاجه توقف لأنه يضر طبقة الأوزون، فقد تجد في طائرة أحدث عاملاً آخر. اقرأ لوحتها. الاستعمال بسيط لكنه يحتاج تدريباً: تفتح الطوق، وتمسكها قائمة، وتسحب المسمار، وتضغط الذراع، وتوجه الفوهة إلى قاعدة اللهب عند حافته القريبة، ثم تتقدم بحركة سريعة من جانب إلى جانب. وتفرغ في ثوانٍ قليلة، فلا تبدأ وأنت بعيد. بعد الإطفاء هوِّ المقصورة، لأن العامل يتحلل بالحرارة إلى غازات ضارة. مثال من الساحة: وجد طالب المؤشر خارج المنطقة الخضراء. المطفأة موجودة، لكنها لا تُحسب جاهزة، فأبلغ الصيانة.",
+ "description_en": "The cabin fire extinguisher (ATA 26) is a small bottle that sits in a holder on the floor between the front seats, so that the pilot can reach it while seated. A clamp that opens by hand holds it. At its top are the operating lever and a pressure gauge, and a pin with a ring keeps the lever from being pressed by mistake. The extinguisher described in the two Information Manuals uses Halon 1211, which suits liquid and electrical fires. Its production has stopped because it harms the ozone layer, so you may find another agent in a newer airplane. Read its label. Using it is simple but needs practice: you open the clamp, hold it upright, pull the pin, press the lever, aim the nozzle at the base of the flame at its near edge, then move forward with a fast side-to-side motion. It empties in a few seconds, so do not begin while you are far away. After the fire is out, ventilate the cabin, because heat breaks the agent down into harmful gases. A ramp example: a student found the gauge outside the green zone. The extinguisher was there, but it does not count as ready, so he told maintenance.",
+ "location_ar": "على أرضية المقصورة بين المقعدين الأماميين، في حامل بطوق.",
+ "location_en": "On the cabin floor between the front seats, in a holder with a clamp.",
+ "mesh_nodes": [
+  "fire_extinguisher"
+ ],
+ "camera": {
+  "pos": [
+   0.53,
+   1.38,
+   -0.01
+  ],
+  "target": [
+   0.19,
+   0.69,
+   -0.01
+  ]
+ },
+ "explode": [
+  -0.42,
+  0.06,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى المؤشر: يجب أن يكون في المنطقة الخضراء.",
+  "تأكد أن مسمار الأمان في مكانه وأن الذراع لم يُضغط.",
+  "افتح الطوق وأغلقه: يتحرر بسرعة باليد، ثم يمسك المطفأة بلا حركة.",
+  "افحص تثبيت الحامل بالأرضية، والأسطوانة والفوهة: لا تآكل ولا انبعاج ولا انسداد.",
+  "راجع بطاقة المطفأة ومواعيد فحصها حسب صانعها. وبعد أي استعمال تُعاد تعبئتها عند جهة مؤهلة."
+ ],
+ "inspection_en": [
+  "Look at the gauge: it must be in the green zone.",
+  "Make sure the safety pin is in place and the lever has not been pressed.",
+  "Open the clamp and close it: it comes free quickly by hand, then holds the extinguisher without movement.",
+  "Inspect how the holder is attached to the floor, and the bottle and nozzle: no corrosion, no dent and no blockage.",
+  "Check the extinguisher's tag and its inspection dates as its manufacturer requires. After any use, a qualified agency refills it."
+ ],
+ "pilot_notes_ar": [
+  "فحصها قبل كل طيران بند في الفحص داخل المقصورة: المؤشر في الأخضر والمسمار مثبت.",
+  "عرّف الراكب مكانها وطريقة استعمالها في شرح ما قبل الطيران.",
+  "في الحريق اتبع قائمة دليل طائرتك أولاً: قطع المصدر جزء من الإطفاء، والمطفأة لا تعوض عنه.",
+  "لا تضعها سائبة على المقعد أو الأرض: تعود دائماً إلى حاملها."
+ ],
+ "pilot_notes_en": [
+  "Checking it before each flight is an item of the preflight inspection inside the cabin: gauge in the green and pin secure.",
+  "Tell your passenger where it is and how it is used in the briefing before flight.",
+  "In a fire, follow the checklist in your airplane's handbook first: cutting off the source is part of putting the fire out, and the extinguisher does not replace it.",
+  "Do not leave it loose on a seat or the floor: it always goes back to its holder."
+ ],
+ "related": [
+  "seats_rails",
+  "floor_panel",
+  "pilot_seat",
+  "front_passenger_seat"
+ ],
+ "lessons": [
+  "E099",
+  "P096",
+  "P069",
+  "P071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-71 and 7-72; Section 4, p. 4-8; Section 6, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-49 and 7-50; Section 6, p. 6-20"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 17, pp. 17-9 and 17-10 and Figure 17-11"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, p. 2-25 (passenger briefing)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المطفأة بين المقعدين الأماميين في كل طائرات 172S.",
+   "reason": "دليل NAV III يقول بين المقعدين الأماميين، ودليل النسخة الأقدم يقول قرب مقعد الطيار؛ والبعد الطولي واحد في قائمتي المعدات. الاتجاه (الرأس إلى الأمام) اختيار في الرسم."
+  },
+  {
+   "claim_ar": "شكل المطفأة وطوقها وحاملها ومقاسها.",
+   "reason": "الشكل العام من مطفأة الطيران العام في AF Figure 17-11 ومن وصف الدليل؛ المقاس مقدّر بالعين."
+  },
+  {
+   "claim_ar": "عامل الإطفاء في الطائرات الأحدث.",
+   "reason": "الدليلان المتاحان يذكران الهالون؛ النوع الحالي يُطابق مع قائمة معدات الطائرة نفسها."
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "id": "headliner",
+ "no": 204,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "بطانة السقف",
+ "name_en": "Headliner",
+ "function_ar": "غطاء السقف الداخلي للمقصورة: يستر البنية والأسلاك فوق الرؤوس ويعطي سطحاً نظيفاً حول الأضواء والفتحات.",
+ "function_en": "The inner cover of the cabin roof: it hides the structure and wiring overhead and gives a clean surface around the lights and vents.",
+ "description_ar": "بطانة السقف (Headliner, ATA 25) غطاء خفيف تحت بنية السقف، يمتد فوق المقاعد من أعلى الزجاج الأمامي إلى الخلف. ليست من البنية ولا تحمل حملاً من الجناح. عملها أن تستر ما فوقها وأن تترك مكاناً لما يُستعمل من تحتها: لوحة سقف وسطية فيها السماعة وأضواء المقصورة، وفتحات الهواء العلوية، وبكرات أحزمة الكتف. لكنها تستر العيب أيضاً. فالجناح مثبت فوقها مباشرة، والماء الذي يدخل من حول النوافذ أو من السقف قد يسير خلفها ويظهر بعيداً عن مصدره. لذلك البقعة على البطانة سؤال لا مسألة تنظيف: من أين جاء الماء؟ ومادتها ليست أي قماش. يذكر AC 43.13 بطانات السقف بين ما يجب أن يحقق متطلبات مقاومة اللهب، والتغيير يُسجل ومعه ما يثبت ذلك. مثال من الورشة: رأى الفني حلقة بنية قرب الزاوية الخلفية. لم يمسحها، بل رفع طرف البطانة فوجد برشاماً عليه تآكل تحت مانع تسرب متشقق.",
+ "description_en": "The headliner (ATA 25) is a light cover below the roof structure that runs above the seats from the top of the windshield aft. It is not structure and carries no load from the wing. Its job is to hide what is above it and to leave room for what is used from below: a center overhead console with the speaker and the cabin lights, the overhead air vents, and the reels of the shoulder harnesses. But it hides defects too. The wing is attached right above it, and water that gets in around the windows or through the roof may run behind it and show up far from where it entered. So a stain on the headliner is a question, not a cleaning job: where did the water come from? Its material is not just any cloth. AC 43.13 names ceiling liners among the things that must meet flame-resistance requirements, and a change is recorded together with what proves it. A shop example: a technician saw a brown ring near the rear corner. He did not wipe it off; he lifted the edge of the headliner and found corroded rivets under a cracked sealant.",
+ "location_ar": "سقف المقصورة من الداخل، فوق المقاعد كلها، من أعلى الزجاج الأمامي إلى ما قبل الزجاج الخلفي.",
+ "location_en": "The inside of the cabin roof, above all the seats, from the top of the windshield to just before the rear window.",
+ "mesh_nodes": [
+  "headliner"
+ ],
+ "camera": {
+  "pos": [
+   2.21,
+   4.93,
+   -0.31
+  ],
+  "target": [
+   -0.13,
+   1.81,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.35,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن البقع والرطوبة والانتفاخ، وخصوصاً عند الزوايا وحول النوافذ، ثم ابحث عن مصدر الماء.",
+  "تأكد أن البطانة مشدودة ومثبتة عند حوافها: قطعة متدلية قد تعيق الرؤية أو تصل إلى أدوات التحكم.",
+  "افحص ما حول الأضواء وفتحات الهواء وبكرات الأحزمة: لا تمزق، ولا حافة تمسك الحزام.",
+  "عند إصلاحها أو تغييرها تأكد من وثائق مقاومة اللهب للمادة، وسجّل العمل.",
+  "حين تُرفع البطانة لأي سبب افحص ما خلفها: التآكل والأسلاك ووصلات السقف."
+ ],
+ "inspection_en": [
+  "Look for stains, dampness and bulges, especially at the corners and around the windows, then look for the source of the water.",
+  "Make sure the headliner is tight and held at its edges: a hanging piece may block the view or reach the controls.",
+  "Inspect around the lights, the air vents and the belt reels: no tear, and no edge that catches the harness.",
+  "When it is repaired or replaced, check the flame-resistance documents of the material and record the work.",
+  "Whenever the headliner is raised for any reason, inspect what is behind it: corrosion, wiring and the roof fittings."
+ ],
+ "pilot_notes_ar": [
+  "بقعة جديدة أو ماء يقطر بعد المطر يستحق بلاغاً للصيانة، لا قطعة قماش فقط.",
+  "نظّفها بلطف وبقليل من الرغوة، ولا تشبعها بالماء أو بالمذيب.",
+  "لا تعلّق بها شيئاً، ولا تلصق عليها حوامل أجهزة."
+ ],
+ "pilot_notes_en": [
+  "A new stain, or water that drips after rain, deserves a report to maintenance and not just a cloth.",
+  "Clean it gently with a little foam, and do not soak it with water or solvent.",
+  "Do not hang anything from it, and do not stick device mounts on it."
+ ],
+ "related": [
+  "fuselage",
+  "dome_light",
+  "overhead_vent",
+  "inertia_reel",
+  "sun_visor"
+ ],
+ "lessons": [
+  "E012",
+  "E033",
+  "E043",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, par. 9-60 to 9-64"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, pp. 8-24 and 8-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-37 and 7-47; Section 6, Figure 6-4, p. 6-10; Section 8, p. 8-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-55 and 7-67; Section 8, p. 8-26"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في 172S بطانة سقف منفصلة عن البنية، بهذا الشكل وهذه الحدود.",
+   "reason": "دليل المعلومات يرسم خط السقف الداخلي (Figure 6-4) ويذكر لوحة السقف الوسطية، ولا يستعمل اسم البطانة ولا يصف مادتها أو تقسيمها؛ تُطابق مع دليل الصيانة وصور الطائرة."
+  },
+  {
+   "claim_ar": "شكل لوحة السقف الوسطية وشبكة السماعة ودرزات البطانة وشريط حافتها العريض.",
+   "reason": "اختيار في الرسم؛ المصدر يذكر اللوحة وما فيها بالكلام فقط."
+  },
+  {
+   "claim_ar": "مثال الماء الذي يسير خلف البطانة والتآكل تحتها.",
+   "reason": "مثال تعليمي من فهم عام لمواضع تجمع الماء؛ لا يخص حالة منشورة."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "id": "floor_panel",
+ "no": 205,
+ "section": 1,
+ "group": "S",
+ "ata": "53",
+ "name_ar": "لوح أرضية المقصورة",
+ "name_en": "Cabin floor panel",
+ "function_ar": "ألواح تغطي أرضية المقصورة فوق البنية: تمشي عليها وتحمي ما تحتها، ويُرفع بعضها للوصول إليه.",
+ "function_en": "Panels that cover the cabin floor above the structure: you walk on them, they protect what is below, and some are lifted to reach it.",
+ "description_ar": "لوح الأرضية (Cabin floor panel, ATA 53) جزء من الأرضية التي تقف عليها داخل المقصورة. الأرضية ليست قطعة واحدة: ألواح تجلس على بنية الجسم، وما يُرفع منها للفحص يُثبت عادةً ببراغٍ. ولأن الفني لا يصل إلى ظهر البرغي، يصف كتاب الفنيين العام صواميل ثابتة في البنية (Nut plate) تُربط بها ألواح الأرضية بالمقويات وببعضها. تحت الألواح عالم كامل: خطوط وقود وكابلات تحكم، ويذكر دليل المعلومات مضخة الوقود الإضافية تحت لوح الأرضية. ومن فوقها السكك التي تمسك المقاعد وحامل المطفأة. وأسفل الجسم أدنى نقطة، فتتجمع فيه المياه والأوساخ والزيت، ويبدأ التآكل حيث لا تراه. لذلك رفع اللوح وقت الفحص ليس عملاً زائداً. مثال من الورشة: انسكبت علبة عصير تحت المقعد الخلفي ومُسح سطح السجاد فقط. بعد أشهر رُفع اللوح فوُجد تحته أثر لزج رطب وبداية تآكل. وقبل إعادة اللوح عدّ الفني البراغي والأدوات، فبرغي منسي هناك قد يصل إلى كابل.",
+ "description_en": "A cabin floor panel (ATA 53) is part of the floor you stand on inside the cabin. The floor is not one piece: it is panels that sit on the fuselage structure, and those that are lifted for an inspection are normally held by screws. Because the technician cannot reach the back of the screw, the general technicians' handbook describes nuts fixed in the structure (nut plates), which secure floorboards to the stringers and to each other. Below the panels there is a whole world: fuel lines and control cables, and the Information Manual places the auxiliary fuel pump under the floorboard. Above them are the rails that hold the seats and the holder of the fire extinguisher. The bottom of the fuselage is the lowest point, so water, dirt and oil collect in it, and corrosion begins where you do not see it. That is why lifting a panel during an inspection is not extra work. A shop example: a carton of juice spilled under the rear seat and only the top of the carpet was wiped. Months later the panel was lifted, and below it there was a sticky, damp trace and the start of corrosion. Before putting the panel back, the technician counted the screws and the tools, because a screw forgotten there may reach a cable.",
+ "location_ar": "أرضية المقصورة من خلف الجدار الناري، تحت الدواسات والمقاعد الأمامية، إلى ما تحت المقعد الخلفي.",
+ "location_en": "The cabin floor from behind the firewall, under the pedals and the front seats, to below the rear seat.",
+ "mesh_nodes": [
+  "floor_panel"
+ ],
+ "camera": {
+  "pos": [
+   1.2,
+   1.62,
+   1.51
+  ],
+  "target": [
+   0.7,
+   0.62,
+   0.27
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الألواح: لا انبعاج ولا شق ولا لوح يتحرك تحت القدم.",
+  "افحص البراغي وصواميلها الثابتة: لا برغي ناقص ولا رأس بارز يمسك حذاءً أو سكة مقعد.",
+  "ارفع الألواح التي يطلبها برنامج الفحص، وابحث تحتها عن الماء والزيت والتآكل، وتأكد أن فتحات التصريف مفتوحة.",
+  "افحص ما يمر تحتها: خطوط الوقود وكابلات التحكم والأسلاك، ولا شيء يحتك باللوح.",
+  "قبل الإغلاق عدّ الأدوات والبراغي وانظر بالمصباح: لا غرض متروك قرب كابل أو بكرة."
+ ],
+ "inspection_en": [
+  "Inspect the panels: no dent, no crack, and no panel that moves under the foot.",
+  "Inspect the screws and their fixed nuts: no missing screw and no raised head that catches a shoe or a seat rail.",
+  "Lift the panels that the inspection program calls for, look below them for water, oil and corrosion, and make sure the drain holes are open.",
+  "Inspect what runs below them: fuel lines, control cables and wiring, with nothing rubbing on the panel.",
+  "Before closing, count the tools and screws and look with a light: nothing left near a cable or a pulley."
+ ],
+ "pilot_notes_ar": [
+  "رائحة وقود في المقصورة سبب كافٍ لعدم التشغيل: خطوط الوقود تمر تحت الأرضية.",
+  "امسح ما ينسكب فوراً وأبلغ الصيانة إن كثر، فالسائل ينزل تحت الألواح.",
+  "لا تترك قلماً أو زجاجة على الأرضية: قد تنزلق تحت الدواسات.",
+  "لا تضع حملاً ثقيلاً مركّزاً على نقطة صغيرة من الأرضية."
+ ],
+ "pilot_notes_en": [
+  "A smell of fuel in the cabin is enough reason not to start: fuel lines run below the floor.",
+  "Wipe up a spill at once and tell maintenance if it is a large one, because the liquid goes down below the panels.",
+  "Do not leave a pen or a bottle on the floor: it may slide under the pedals.",
+  "Do not put a heavy load concentrated on a small spot of the floor."
+ ],
+ "related": [
+  "fuselage",
+  "seats_rails",
+  "fire_extinguisher",
+  "aux_fuel_pump",
+  "control_cable"
+ ],
+ "lessons": [
+  "E041",
+  "E012",
+  "E033",
+  "E127",
+  "E011"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-68 (nut plates)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-12 (bilge areas)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-20 and Figure 6-4, pp. 6-10 and 6-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-71"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد الألواح وحدودها وأماكن براغيها كما في الرسم.",
+   "reason": "لا يوجد مصدر عام يرسم تقسيم أرضية 172S؛ التقسيم اختيار في الرسم ويُطابق مع كتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "ألواح أرضية 172S مثبتة ببراغٍ في صواميل ثابتة.",
+   "reason": "كتاب GEN يصف هذه الطريقة لألواح الأرضية في الطائرات عموماً، لا في هذا الطراز وحده."
+  },
+  {
+   "claim_ar": "خطوط الوقود وكابلات التحكم تمر تحت الأرضية بين الجدار الناري والمقعد الخلفي.",
+   "reason": "مضخة الوقود الإضافية تحت الأرضية من قائمة معدات IM؛ مسار الخطوط والكابلات من مخططات النظام العامة ويُطابق مع دليل الصيانة."
+  }
+ ]
+}

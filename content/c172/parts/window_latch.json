@@ -1,0 +1,103 @@
+{
+ "id": "window_latch",
+ "no": 201,
+ "section": 1,
+ "group": "S",
+ "ata": "56",
+ "name_ar": "مزلاج نافذة الباب",
+ "name_en": "Door window latch",
+ "function_ar": "مزلاج على الحافة السفلى لإطار نافذة كل باب يبقيها مغلقة، وتديره إلى الأعلى لتفتحها.",
+ "function_en": "A latch on the lower edge of the window frame of each door: it keeps the window closed, and you turn it upward to open it.",
+ "description_ar": "مزلاج نافذة الباب (Door window latch, ATA 56) قطعة يد صغيرة على الحافة السفلى لإطار النافذة، وفي كل باب واحد منها. فيه موضع تثبيت (Detent)، أي نقطة يستقر فيها المزلاج ولا يتركها إلا إذا دفعته يدك. تديره إلى الأعلى فيتحرر الإطار من أسفله، ثم يساعد ذراع بنابض النافذة على الدوران إلى الخارج ويمسكها هناك. فلكل واحد عمله: المزلاج يمسك النافذة وهي مغلقة، والذراع يمسكها وهي مفتوحة. ولهذا إذا ارتخت نافذة مغلقة فابدأ بالمزلاج، وإذا لم تبق مفتوحة فابدأ بالذراع. ويسمح دليل المعلومات بفتحها في الطيران حتى {{fact:speed.windows_open_max}}. وإغلاق النافذتين بند في قائمة ما قبل الإقلاع. مثال من الورشة: شكا طيار من صفير يبدأ بعد الإقلاع. كانت حشوة الباب سليمة، لكن المزلاج يدور بلا مقاومة تُذكر، والإطار يتحرك قليلاً إذا دُفع من الداخل. وجد الفني موضع التثبيت مهترئاً، فأصلحه حسب دليل الصيانة.",
+ "description_en": "The door window latch (ATA 56) is a small hand-operated part on the lower edge of the window frame, and there is one in each door. It has a detent, a point where the latch settles and which it does not leave unless your hand pushes it. You turn it upward and the bottom of the frame is freed, then a spring-loaded arm helps the window swing outward and holds it there. So each one has its job: the latch holds the window when it is closed, and the arm holds it when it is open. That is why you start with the latch if a closed window is loose, and with the arm if the window does not stay open. The Information Manual allows opening it in flight up to {{fact:speed.windows_open_max}}. Closing both windows is an item on the checklist before takeoff. A shop example: a pilot complained of a whistle that began after takeoff. The door seal was good, but the latch turned with almost no resistance, and the frame moved a little when it was pushed from inside. The technician found the detent worn and repaired it as the maintenance manual describes.",
+ "location_ar": "على الوجه الداخلي لكل باب، عند الحافة السفلى لإطار النافذة التي تُفتح.",
+ "location_en": "On the inside of each door, at the lower edge of the frame of the window that opens.",
+ "mesh_nodes": [
+  "window_latch"
+ ],
+ "camera": {
+  "pos": [
+   0.26,
+   1.41,
+   0.16
+  ],
+  "target": [
+   0.04,
+   1.29,
+   0.52
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.16
+ ],
+ "inspection_ar": [
+  "أدر المزلاج في الاتجاهين: يجب أن تشعر بموضع التثبيت، وألا يدور بلا مقاومة.",
+  "أغلق النافذة وادفع إطارها من الداخل بلطف: لا يتحرك ولا يبتعد عن الباب.",
+  "افحص المزلاج وقطعته المقابلة وبراغيهما: لا ارتخاء ولا اهتراء ولا شق في إطار النافذة حولهما.",
+  "افتح النافذة وتأكد أن الذراع ذا النابض يمسكها، وأنها تعود إلى مكانها دون أن تعلق."
+ ],
+ "inspection_en": [
+  "Turn the latch both ways: you must feel the detent, and it must not turn without resistance.",
+  "Close the window and push gently on its frame from inside: it does not move or come away from the door.",
+  "Inspect the latch, the piece it engages and their screws: nothing loose, no wear, and no crack in the window frame around them.",
+  "Open the window and make sure the spring-loaded arm holds it, and that it goes back into place without sticking."
+ ],
+ "pilot_notes_ar": [
+  "بعد إغلاق النافذة ادفعها بيدك وانظر إلى المزلاج: يجب أن يكون في موضعه.",
+  "أغلق النافذتين قبل الإقلاع. وإن نسيت واحدة فلا تنشغل بها قرب الأرض.",
+  "لا تفتح النافذة في الطيران فوق {{fact:speed.windows_open_max}}، وراجع دليل طائرتك.",
+  "الفتحة مفيدة في الحر على الأرض، لكن ثبّت أوراقك أولاً."
+ ],
+ "pilot_notes_en": [
+  "After closing the window, push on it by hand and look at the latch: it must be in its place.",
+  "Close both windows before takeoff. If you forget one, do not be distracted by it near the ground.",
+  "Do not open the window in flight above {{fact:speed.windows_open_max}}, and check your airplane's handbook.",
+  "An open window is useful in the heat on the ground, but secure your papers first."
+ ],
+ "related": [
+  "cabin_door",
+  "door_window",
+  "door_handle_interior",
+  "door_seal"
+ ],
+ "lessons": [
+  "E043",
+  "P018",
+  "E012",
+  "P071"
+ ],
+ "facts_used": [
+  "speed.windows_open_max"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-27; Section 4, p. 4-18; Section 6, p. 6-22"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-17"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان المزلاج في وسط الحافة السفلى، وشكله وشكل القطعة المقابلة له.",
+   "reason": "الدليل يثبت أنه على الحافة السفلى للإطار وأن فيه موضع تثبيت، ولا يرسمه؛ الشكل والمكان على طول الحافة اختيار في الرسم."
+  },
+  {
+   "claim_ar": "اهتراء موضع التثبيت يسبب ارتخاء النافذة وصفيراً.",
+   "reason": "مثال تعليمي من فهم عام؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

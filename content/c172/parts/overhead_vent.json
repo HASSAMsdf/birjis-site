@@ -1,0 +1,107 @@
+{
+ "id": "overhead_vent",
+ "no": 206,
+ "section": 1,
+ "group": "S",
+ "ata": "21",
+ "name_ar": "فتحة الهواء العلوية",
+ "name_en": "Overhead fresh-air vent",
+ "function_ar": "مخرج هواء قابل للتعديل في أعلى المقصورة: يعطي كل راكب هواءً خارجياً يفتحه ويوجهه بيده.",
+ "function_en": "An adjustable air outlet in the upper cabin: it gives each occupant outside air to open and aim by hand.",
+ "description_ar": "فتحة الهواء العلوية (Overhead fresh-air vent, ATA 21) هي الطرف الذي تلمسه بيدك من تهوية الجناح. الهواء يدخل من فتحة عند جذر الجناح ويخرج هنا. واحدة قرب كل زاوية عليا من الزجاج الأمامي للمقعدين الأماميين، واثنتان لركاب الخلف. وهي ليست كل مخارج الهواء: مخطط الدليل يبيّن أيضاً مخرجين سفليين في مقدمة المقصورة. تحرّكها بيدك لتزيد الهواء أو تقطعه، وتوجهه إلى وجهك أو بعيداً عنه. وهي لا ترتبط بمقبضي التدفئة والهواء في لوحة القيادة، ولا يمر هواؤها قرب العادم. لهذا هي أول ما تفتحه مع إغلاق التدفئة إذا شككت بأول أكسيد الكربون. وتفيد أيضاً من يشعر بالدوار: هواء بارد على الوجه ونظر إلى الأفق. أما في حريق المقصورة فالأمر مختلف: الهواء قد يغذي النار، فاتبع قائمة دليل طائرتك ولا تفتحها من تلقاء نفسك. مثال من الساحة: اشتكى راكب خلفي من الحر والفتحة أمامه مغلقة. لم يكن يعرف أنها تُفتح، لأن أحداً لم يشرحها له قبل التشغيل.",
+ "description_en": "The overhead fresh-air vent (ATA 21) is the end of the wing ventilation that you touch with your hand. Air enters through an opening at the wing root and comes out here. There is one near each upper corner of the windshield for the front seats, and two for the rear passengers. These are not all the air outlets: the diagram in the manual also shows two lower outlets in the forward cabin. You move it by hand to increase the air or shut it off, and aim it at your face or away from it. It is not connected to the heat and air knobs on the panel, and its air does not pass near the exhaust. That is why it is the first thing you open, together with shutting off the heat, if you suspect carbon monoxide. It also helps someone who feels airsick: cool air on the face and eyes on the horizon. In a cabin fire it is different: air may feed the fire, so follow the checklist in your airplane's handbook and do not open it on your own idea. A ramp example: a rear passenger complained of the heat with the vent in front of him closed. He did not know that it opens, because nobody had explained it to him before engine start.",
+ "location_ar": "في أعلى المقصورة: واحدة قرب كل زاوية عليا من الزجاج الأمامي، وواحدة عالية في كل جانب أمام المقعد الخلفي بقليل.",
+ "location_en": "In the upper cabin: one near each upper corner of the windshield, and one high on each side, a little ahead of the rear seat.",
+ "mesh_nodes": [
+  "overhead_vent"
+ ],
+ "camera": {
+  "pos": [
+   0.2,
+   1.66,
+   0.07
+  ],
+  "target": [
+   0.44,
+   1.78,
+   0.39
+  ]
+ },
+ "explode": [
+  0,
+  -0.16,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك كل فتحة من الإغلاق إلى الفتح الكامل: لا تعلق، وتبقى حيث تتركها.",
+  "افحص التثبيت بالبطانة وحلقة الفوهة: لا ارتخاء ولا كسر ولا قطعة سائبة.",
+  "انظر داخل الفوهة بالمصباح: لا غبار متراكم ولا عش حشرات ولا أثر ماء.",
+  "قارن الجهتين: تدفق ضعيف من فتحة واحدة يعني انسداداً أو أنبوباً منفصلاً خلفها، أو مدخلاً مسدوداً في الجناح."
+ ],
+ "inspection_en": [
+  "Move each vent from closed to fully open: it does not stick, and it stays where you leave it.",
+  "Inspect how it is held in the lining and the ring of its mouth: nothing loose, broken or free to fall.",
+  "Look inside the mouth with a light: no dust built up, no insect nest and no trace of water.",
+  "Compare the two sides: weak flow from one vent means a blockage or a separated duct behind it, or a blocked inlet in the wing."
+ ],
+ "pilot_notes_ar": [
+  "اشرح الفتحة للركاب قبل التشغيل: كيف تُفتح وكيف تُوجَّه.",
+  "على الأرض هواؤها ضعيف لأنه يعتمد على حركة الطائرة. لا تحكم عليها قبل الطيران.",
+  "عند رائحة عادم أو صداع: أغلق التدفئة، وافتح الفتحات، واتبع إجراء دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Explain the vent to your passengers before engine start: how it opens and how it is aimed.",
+  "On the ground its air is weak, because it depends on the airplane's motion. Do not judge it before flight.",
+  "If you smell exhaust or have a headache: shut off the heat, open the vents, and follow the procedure in your airplane's handbook."
+ ],
+ "related": [
+  "cabin_heat_air_controls",
+  "cabin_air_inlet",
+  "headliner",
+  "defroster_outlets"
+ ],
+ "lessons": [
+  "E081",
+  "P027",
+  "P100",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-39 and 7-40 and Figure 7-8; Section 6, p. 6-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-57 to 7-59 and Figure 7-8; Section 6, p. 6-18"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, p. 17-12"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-10"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الفتحة: كمّ بحلقة ومقبض صغير في وسطه.",
+   "reason": "من الرسم الصغير في Figure 7-8؛ المقاس وطريقة الفتح (سحب أو تدوير) تُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "مكان الفتحتين الخلفيتين: عاليتان في الجانبين أمام المقعد الخلفي بقليل.",
+   "reason": "قائمة المعدات تعطي بعدهما الطولي (أمام المقعد الخلفي) ولا تذكر الارتفاع؛ وُضعتا على حافة البطانة فوق الباب."
+  },
+  {
+   "claim_ar": "هواء الفتحة لا يمر قرب العادم.",
+   "reason": "من مسار الهواء في Figure 7-8 (مدخل في الجناح)؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

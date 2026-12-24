@@ -1,0 +1,117 @@
+{
+ "id": "dome_light",
+ "no": 207,
+ "section": 1,
+ "group": "S",
+ "ata": "33",
+ "name_ar": "ضوء سقف المقصورة",
+ "name_en": "Cabin dome light",
+ "function_ar": "ضوء ثابت في سقف المقصورة ينير المقعد الخلفي، ومفتاحه زر بجانبه يشغّل معه ضوأي الخدمة تحت الجناحين.",
+ "function_en": "A fixed light in the cabin ceiling for the rear seat; the push button beside it also turns on the two courtesy lights under the wings.",
+ "description_ar": "ضوء سقف المقصورة (Cabin dome light, ATA 33) ضوء واحد ثابت في لوحة السقف الوسطية، ينير القسم الخلفي كله إنارة عامة. يختلف عن الأضواء الأمامية في اللوحة نفسها: تلك تدور فيوجهها الطيار إلى ما يقرأه، وهذا لا يتحرك. مفتاحه زر قربه: ضغطة تشغّل وضغطة ثانية تطفئ. والزر نفسه يشغّل ضوأي الخدمة تحت الجناحين، فتضيء الثلاثة معاً. وهذا مفيد في البحث عن العطل: إن انطفأ ضوء السقف وحده فابدأ بمصباحه، وإن انطفأت الثلاثة فابدأ بالقاطع والزر. ومكان هذا الضوء المناسب هو الساحة لا الطيران الليلي. العين تحتاج وقتاً طويلاً حتى تعتاد الظلام، وضوء قوي يمحو ذلك في ثوانٍ. مثال من الساحة: فتحت راكبة خلفية ضوء السقف في الاقتراب الليلي لتبحث عن هاتفها. انعكس الضوء على الزجاج الأمامي وضعفت رؤية الطيار للمدرج. طلب إطفاءه، وكان الأفضل أن يشرح ذلك قبل الإقلاع.",
+ "description_en": "The cabin dome light (ATA 33) is a single fixed light in the center overhead console that gives general light to the whole rear section. It differs from the front lights in the same console: those turn, so the pilot aims them at what he is reading, and this one does not move. Its switch is a button near it: one push turns it on and a second push turns it off. The same button turns on the two courtesy lights under the wings, so the three light up together. That helps in finding a fault: if the dome light alone is out, start with its bulb; if all three are out, start with the circuit breaker and the button. The right place for this light is the ramp, not flight at night. The eye needs a long time to get used to the dark, and a bright light wipes that out in seconds. A ramp example: a rear passenger turned on the dome light during a night approach to look for her phone. The light reflected in the windshield and the pilot saw the runway less well. He asked her to turn it off; it would have been better to explain it before takeoff.",
+ "location_ar": "في لوحة السقف على خط وسط المقصورة، فوق مقدمة المقعد الخلفي وخلف بكرتي حزامي المقعدين الأماميين.",
+ "location_en": "In the overhead console on the centerline of the cabin, above the front of the rear seat and behind the harness reels of the front seats.",
+ "mesh_nodes": [
+  "dome_light"
+ ],
+ "camera": {
+  "pos": [
+   -0.3,
+   1.54,
+   -0.18
+  ],
+  "target": [
+   -0.5,
+   1.87,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل الزر: يجب أن يضيء ضوء السقف وضوءا الخدمة معاً، وأن تنطفئ الثلاثة بالضغطة الثانية.",
+  "افحص العدسة: لا كسر ولا اصفرار، ومثبتة لا تسقط على راكب.",
+  "استعمل مصباحاً من النوع المحدد للطائرة، وابحث عن أثر حرارة على العدسة أو البطانة حولها.",
+  "افحص الأسلاك الظاهرة خلف الضوء وتثبيتها عند رفع اللوحة: لا احتكاك ولا عازل متشقق."
+ ],
+ "inspection_en": [
+  "Push the button: the dome light and both courtesy lights must come on together, and all three must go out with the second push.",
+  "Inspect the lens: not broken or yellowed, and held so that it cannot fall on a passenger.",
+  "Use a bulb of the type specified for the airplane, and look for heat marks on the lens or the lining around it.",
+  "Inspect the visible wiring behind the light and how it is secured when the console is opened: no rubbing and no cracked insulation."
+ ],
+ "pilot_notes_ar": [
+  "قبل ترك الطائرة ليلاً انظر تحت الجناح: ضوء الخدمة المضاء يعني أن الزر ما زال يعمل ويستهلك البطارية.",
+  "اشرح للركاب في الخلف ألا يستعملوا هذا الضوء أثناء الطيران ليلاً إلا بعد سؤالك.",
+  "للقراءة ليلاً استعمل ضوءاً خافتاً موجهاً، لا ضوء السقف.",
+  "إن لم يعمل فافحص القاطع. إن وجدته قافزاً فلا تُعده إلا إذا لم يكن هناك دخان ولا رائحة، والضوء مطفأ من زره. وإن قفز ثانية فاتركه وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Before leaving the airplane at night, look under the wing: a lit courtesy light means the button is still on and using the battery.",
+  "Explain to passengers in the rear not to use this light in flight at night without asking you.",
+  "To read at night, use a dim, aimed light and not the dome light.",
+  "If it does not work, check the circuit breaker. If it is open, reset it only when there is no smoke or smell, and with the light turned off at its button. If it opens a second time, leave it and tell maintenance."
+ ],
+ "related": [
+  "fuselage",
+  "courtesy_light",
+  "headliner",
+  "battery"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P018",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-37 and 7-38"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-54 to 7-57"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, pp. 11-4 and 11-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, p. 17-23"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-103"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المكان الدقيق للضوء على طول لوحة السقف.",
+   "reason": "الدليل يثبت أنه في لوحة السقف وأنه للقسم الخلفي ولا يعطي بعداً؛ وُضع خلف بكرتي المقعدين الأماميين حتى لا يتداخل معهما."
+  },
+  {
+   "claim_ar": "شكل الإطار والعدسة والزر.",
+   "reason": "اختيار في الرسم؛ يُطابق مع صور الطائرة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "نوع المصدر الضوئي (مصباح عادي أو LED) في الطائرات الأحدث.",
+   "reason": "الدليلان من سنوات سابقة ويتحدثان عن مصباح يحترق؛ يُطابق مع دليل الطائرة الأحدث."
+  }
+ ]
+}
