@@ -1,0 +1,31 @@
+// P147: an inversion from its birth to its end (AWH 5.8.3, p. 5-12; 19.2.3.1, pp. 19-5 and 19-6; PHAK p. 12-13). The colour of the air is its temperature: blue cold, amber warm. Clear calm night: the ground gives off its heat and cools the air that touches it.
+// Smoke from a chimney rises, meets the warmer air and spreads flat under it: a lid. At dawn an airplane climbs through: its thermometer goes up instead of down, the view is dull, and at the top it meets another wind and a short shake; above it the air is clear.
+// Then the sun heats the ground, the bubbles mix the layer from below and the lid breaks. No heights and no figures: the layer can be thin or thick.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, sun, land, side, house, tower, run, line, arrow, disc, fade, box, PI2 } from "../draw.js";
+const h1 = (i, k) => Math.abs(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
+export default {
+  id: "night_lid", kind: "flight", dur: 34,
+  labels: { "ليل صافٍ هادئ": "Clear, calm night", "الفجر": "Dawn", "بعد ساعات": "Hours later", "هواء بارد": "Cold air", "هواء أدفأ": "Warmer air", "حرارة تخرج من الأرض": "Heat leaves the ground", "الغطاء": "The lid", "ريح أقوى": "Stronger wind", "الحرارة تزيد": "Temperature rises", "هواء صاعد": "Rising air" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), gy = H * 0.86, ly = H * 0.44, cool = seg(p, 0.03, 0.18), day = seg(p, 0.42, 0.55) * 0.55 + 0.45 * seg(p, 0.78, 0.86), brk = seg(p, 0.82, 0.98), lid = cool * (1 - brk), smoke = seg(p, 0.21, 0.38);
+    g.fillStyle = mix(C.bg, C.ctrl, lerp(0.1, 0.34, day)); g.fillRect(0, 0, W, gy);
+    // the air by its temperature
+    const G = g.createLinearGradient(0, H * 0.08, 0, gy), warm = alpha(C.accent, 0.42 * lid), k = (ly - H * 0.08) / (gy - H * 0.08); G.addColorStop(0, alpha(C.accent, 0)); G.addColorStop(k * 0.72, alpha(C.accent, 0.12 * lid)); G.addColorStop(k, warm); G.addColorStop(lerp(k, 1, 0.22), alpha(C.ctrl, 0.12 * lid)); G.addColorStop(1, alpha(C.ctrl, 0.62 * lid)); g.fillStyle = G; g.fillRect(0, H * 0.08, W, gy - H * 0.08);
+    if (day < 0.5) fade(g, 1 - day * 2, () => { for (let i = 0; i < 22; i++) disc(g, h1(i, 1) * W, h1(i, 2) * ly * 0.8 + 4, 1.1, alpha(C.ink, 0.7)); }); if (p > 0.42) sun(g, W * 0.91, lerp(gy - 4 * z, H * 0.13, seg(p, 0.45, 0.55) * 0.3 + 0.7 * seg(p, 0.77, 0.9)), 11 * z, C);
+    // ground, chimney, runway
+    land(g, 0, gy, W, H - gy, C); if (brk > 0) { g.fillStyle = alpha(C.accent, 0.4 * brk); g.fillRect(0, gy, W, 4 * z); } run(g, W * 0.03, gy, W * 0.42, C, 5 * z); const hx = W * 0.72, chx = hx + 9 * z, top = gy - 40 * z; tower(g, W * 0.54, gy, 34 * z, C); house(g, hx, gy, 30 * z, C); if (day < 0.5) box(g, hx - 9 * z, gy - 13 * z, 7 * z, 7 * z, 1, C.accent); box(g, chx, gy - 40 * z, 6 * z, 22 * z, 1, mix(C.panel, C.struct, 0.7), C.muted, 1);
+    // the smoke: up, then flat under the lid, then carried away in the mixed air
+    if (smoke > 0) for (let i = 0; i < 120; i++) { const u = h1(i, 3), v = (h1(i, 4) + p * 5) % 1, flat = i > 30, sx = flat ? chx + 3 * z + (u - 0.62) * W * 1.15 * smoke : chx + 3 * z + Math.sin(v * 9 + i) * 3 * z * (1 + 2 * v), sy = flat ? ly + (6 + 24 * h1(i, 5)) * z * (0.6 + 0.4 * smoke) : lerp(top, ly + 22 * z, v * cl(smoke * 2, 0, 1)); if (flat && smoke < 0.4) continue; const my = lerp(gy - 6, H * 0.1, h1(i, 6)); disc(g, sx, lerp(sy, my, brk), (flat ? 6 : 4 + 3 * v) * z, alpha(mix(C.struct, C.ink, 0.3), (flat ? 0.2 * seg(smoke, 0.4, 0.8) : 0.34) * (1 - 0.78 * brk))); }
+    if (lid > 0.3) fade(g, (lid - 0.3) * 1.4, () => line(g, [[0, ly], [W, ly]], C.accent, 1.8, { dash: [8, 6] }));
+    T(p < 0.42 ? "ليل صافٍ هادئ" : p < 0.78 ? "الفجر" : "بعد ساعات", W / 2, H * 0.055, { at: "c", w: 700, c: C.accent });
+    // 1: heat leaves the ground
+    if (p < 0.22) fade(g, seg(p, 0.01, 0.05) * (1 - seg(p, 0.19, 0.22)), () => { for (let i = 0; i < 6; i++) { const x = W * (0.09 + i * 0.165), u = (p * 14 + i * 0.37) % 1, y = gy - 6 - u * 34 * z, q = []; for (let j = 0; j <= 12; j++) q.push([x + Math.sin(j * 1.05) * 3.4 * z, y - j * 2 * z]); g.save(); g.globalAlpha *= Math.sin(u * Math.PI); line(g, q, C.accent, 2.4 * z); g.restore(); } T("حرارة تخرج من الأرض", W / 2, gy + 20 * z, { at: "c", c: C.accent, w: 700 }); });
+    if (p > 0.1 && p < 0.42) { T("هواء أدفأ", W * 0.22, ly, { at: "t", d: 12 * z, c: C.accent, w: 700 }); T("هواء بارد", W * 0.22, gy - 26 * z, { at: "c", c: C.ctrl, w: 700 }); } if (p > 0.3 && p < 0.76) T("الغطاء", W * 0.8, ly, { at: "t", d: 8 * z, w: 700, c: p > 0.42 ? C.ink : C.accent });
+    // 3 and 4: the climb through it, with the airplane's own thermometer
+    if (p > 0.42 && p < 0.81) { const u = segLin(p, 0.43, 0.765), L = Math.min(W * 0.25, H * 0.3), a = cl((u - 0.12) / 0.88, 0, 1), xx = lerp(W * 0.1, W * 0.72, u), y0 = gy - L * 0.125, yy = lerp(y0, H * 0.23, a), n = Math.max(0, 1 - Math.abs(yy - ly) / (26 * z)), yv = yy + n * Math.sin(p * 330) * 4 * z; fade(g, 1 - seg(p, 0.775, 0.8), () => { side(g, xx, yv, L, a > 0 ? 9 + n * Math.sin(p * 210) * 9 : 0, C, { prop: true, flip: true }); const h = cl((gy - yy) / (gy - ly), 0, 1), t = yy > ly ? 0.18 + 0.68 * h : 0.86 - 0.32 * (ly - yy) / (ly - H * 0.23), tx = xx - L * 0.72, ty = yv - 20 * z; box(g, tx - 4.5 * z, ty, 9 * z, 36 * z, 4.5 * z, C.panel, C.ink, 1.5); g.fillStyle = C.accent; g.fillRect(tx - 2 * z, ty + 33 * z - 30 * z * t, 4 * z, 30 * z * t); disc(g, tx, ty + 37 * z, 6.5 * z, C.accent, C.ink, 1.3); if (yy > ly + 14 * z && a > 0.1) T("الحرارة تزيد", xx, yv, { at: "b", d: 17 * z, c: C.accent, w: 700 }); }); }
+    if (p > 0.6 && p < 0.8) fade(g, seg(p, 0.6, 0.64) * (1 - seg(p, 0.77, 0.8)), () => { for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) { const x = ((i / 4 + j * 0.13 + p * 5) % 1) * (W + 60) - 40; arrow(g, x + 26 * z, ly - (22 + j * 26) * z, x, ly - (22 + j * 26) * z, alpha(C.sys, 0.85), 2.4 * z, 7 * z); } T("ريح أقوى", W * 0.24, H * 0.17, { at: "c", c: C.sys, w: 700 }); });
+    // 5: the sun mixes it from below
+    if (p > 0.8) { for (let i = 0; i < 6; i++) { const x = W * (0.1 + i * 0.16), y = lerp(gy, lerp(ly + 30 * z, H * 0.16, brk), (p * 7 + i * 0.41) % 1); disc(g, x, y, 8 * z, alpha(C.accent, 0.3), C.accent, 1.6); arrow(g, x, y - 9 * z, x, y - 22 * z, C.accent, 2.6 * z, 7 * z); } T("هواء صاعد", W * 0.5, gy + 20 * z, { at: "c", c: C.accent, w: 700 }); }
+  },
+};

@@ -1,0 +1,323 @@
+{
+ "id": "P149",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 149,
+ "title_ar": "الجبهة الدافئة",
+ "title_en": "The warm front",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يرسم مقطع الجبهة الدافئة: من يصعد فوق من، وإلى أي جهة يمتد الميل.",
+  "أن يذكر تسلسل الغيوم قبل الجبهة ويربطه بانخفاض السقف.",
+  "أن يصف ما يتغير عند العبور: الريح والحرارة والضغط والرؤية.",
+  "أن يتخذ قرار العودة أو الانتظار مبكراً، وهو ما زال في جو جيد."
+ ],
+ "objectives_en": [
+  "Draw a cross-section of a warm front: which air climbs over which, and which way the slope reaches.",
+  "Name the order of the clouds ahead of the front, and connect it with the lowering ceiling.",
+  "Describe what changes as it passes: wind, temperature, pressure and visibility.",
+  "Decide early to turn back or to wait, while he is still in good weather."
+ ],
+ "summary_ar": "الجبهة الدافئة لا تفاجئك؛ ترسل رسائلها قبلها بمسافة طويلة. خيوط عالية، ثم ستار، ثم صفيحة رمادية، ثم مطر. هنا تتعلم لماذا يأتي هذا الترتيب، ولماذا ينزل السقف فوقك كلما اقتربت منها.",
+ "summary_en": "A warm front does not surprise you; it sends its messages far ahead of itself. High threads, then a veil, then a gray sheet, then rain. Here you learn why they come in this order, and why the ceiling comes down on you as you approach it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تقلع تحت سماء شبه صافية. بعد ساعة تنزل قليلاً كي تبقى تحت الغيوم. وبعدها تنزل قليلاً مرة أخرى. كل نزول يبدو صغيراً ومعقولاً، حتى تجد نفسك قريباً من الأرض، والمطر أمامك، والرؤية تضيق.\n\nهذا فخ الجبهة الدافئة: التغير فيها بطيء، فلا يوقظك شيء. الدرس P046 عرّف الجبهات كلها. هنا ندخل إلى هذه الواحدة.",
+   "text_en": "You take off under an almost clear sky. An hour later you go down a little to stay below the clouds. Then you go down a little again. Each descent seems small and reasonable, until you find yourself close to the ground with rain ahead and the visibility closing in.\n\nThis is the trap of the warm front: it changes slowly, so nothing wakes you up. Lesson P046 defined all the fronts. Here we go inside this one."
+  },
+  {
+   "type": "text",
+   "heading": "من يصعد فوق من؟",
+   "heading_en": "Which air climbs over which?",
+   "text": "الجبهة الدافئة (Warm front) حد يتقدم فيه هواء دافئ ليأخذ مكان هواء بارد. الهواء البارد أثقل، فلا يبتعد بسهولة، ويبقى ملتصقاً بالأرض كإسفين. فيصعد الدافئ فوقه على ميل خفيف جداً.\n\nوالمهم هنا اتجاه الميل: يمتد إلى الأمام، فوق الهواء البارد الذي لم تصل إليه الجبهة بعد. لذلك يبدأ طقسها بعيداً أمامها، قبل أن تصل هي إلى مطارك بوقت طويل. وهي بطيئة: سرعتها عادة {{fact:phak.warm_front_speed}}.",
+   "text_en": "A warm front is a boundary where warm air advances to take the place of cold air. The cold air is heavier, so it does not leave easily, and it stays on the ground like a wedge. The warm air climbs over it on a very gentle slope.\n\nWhat matters here is the direction of the slope: it reaches forward, over the cold air that the front has not yet reached. That is why its weather begins far ahead of it, long before the front itself comes to your airport. It is also slow: its usual speed is {{fact:phak.warm_front_speed}}."
+  },
+  {
+   "type": "steps",
+   "title": "تسلسل الغيوم وأنت تقترب",
+   "title_en": "The order of the clouds as you approach",
+   "items": [
+    "سمحاقية (Cirrus): خيوط عالية. الجبهة ما زالت بعيدة.",
+    "سمحاقية طبقية (Cirrostratus): ستار رقيق يغطي السماء.",
+    "طبقية متوسطة (Altostratus): صفيحة رمادية تبهت خلفها الشمس. القاعدة تنزل.",
+    "طبقية مزنية (Nimbostratus): سميكة ومنخفضة، ومطر مستمر، ورؤية ضعيفة، وقد يظهر ضباب."
+   ],
+   "items_en": [
+    "Cirrus: high threads. The front is still far away.",
+    "Cirrostratus: a thin veil that covers the sky.",
+    "Altostratus: a gray sheet that dulls the sun. The base is coming down.",
+    "Nimbostratus: thick and low, with steady rain and poor visibility, and fog may appear."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "warm_front_flight",
+   "caption": "مقطع من الجنب. الميل مرسوم أشد كثيراً من حقيقته، والمسافات مضغوطة.",
+   "caption_en": "A side view. The slope is drawn much steeper than it is, and the distances are pressed together.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الهواء البارد ملتصق بالأرض. الدافئ يتقدم ويصعد فوقه على ميل يمتد إلى الأمام.",
+     "text_en": "The cold air keeps to the ground. The warm air advances and climbs over it, on a slope that reaches forward."
+    },
+    {
+     "at": 0.2,
+     "show": 0.41,
+     "text": "تتكون الغيوم على الميل كله: خيوط عالية بعيدة، ثم ستار، ثم صفيحة، ثم مطر قرب الجبهة.",
+     "text_en": "Clouds form along the whole slope: high threads far away, then a veil, then a sheet, then rain near the front."
+    },
+    {
+     "at": 0.42,
+     "show": 0.63,
+     "text": "طائرة تأتي من اليمين. المسافة بين الأرض والغيوم تضيق، فتضطر إلى النزول.",
+     "text_en": "An airplane comes from the right. The space between the ground and the clouds narrows, and it is forced down."
+    },
+    {
+     "at": 0.66,
+     "show": 0.77,
+     "text": "القرار: يهبط قبل المطر الكثيف وينتظر، بدل أن يكمل تحت سقف ينزل.",
+     "text_en": "The decision: it lands before the heavy rain and waits, instead of going on under a falling ceiling."
+    },
+    {
+     "at": 0.785,
+     "show": 1,
+     "text": "تعبر الجبهة ببطء: الهواء أدفأ، والريح دارت من الجنوب الشرقي إلى الجنوب الغربي، والصفيحة تتقطع.",
+     "text_en": "The front passes slowly: the air is warmer, the wind has turned from southeast to southwest, and the sheet breaks up."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف يظهر ذلك في التقارير؟",
+   "heading_en": "How does it show in the reports?",
+   "text": "في مثال من دليل FAA لمعرفة الطيار تطير نحو جبهة دافئة، وتقرأ تقرير كل محطة على الطريق. عند الإقلاع غيوم عالية متفرقة ورؤية ممتازة. في المحطة التالية سقف عند {{fact:phak.wf_c1}} ورؤية {{fact:phak.wf_v1}}. ثم سقف عند {{fact:phak.wf_c2}} ورؤية {{fact:phak.wf_v2}} مع مطر. وعند الجبهة سقف عند {{fact:phak.wf_c3}} ورؤية {{fact:phak.wf_v3}}.\n\nلاحظ أن الأرقام كلها تسير في اتجاه واحد. والقرار الصحيح في المثال: توقف قبل المحطة الأخيرة، وانتظر عبور الجبهة، وقد يمتد ذلك إلى يومين.",
+   "text_en": "In an example from the FAA's pilot knowledge handbook you fly toward a warm front, and you read the report of every station on the way. At takeoff there are scattered high clouds and excellent visibility. At the next station the ceiling is at {{fact:phak.wf_c1}} and the visibility {{fact:phak.wf_v1}}. Then the ceiling is at {{fact:phak.wf_c2}} and the visibility {{fact:phak.wf_v2}} with rain. At the front the ceiling is at {{fact:phak.wf_c3}} and the visibility {{fact:phak.wf_v3}}.\n\nNotice that all the numbers go the same way. The right decision in the example: stop before the last station and wait for the front to pass, and that may take up to two days."
+  },
+  {
+   "type": "steps",
+   "title": "قبل العبور، وعنده، وبعده (نصف الكرة الشمالي)",
+   "title_en": "Before, during and after the passage (northern hemisphere)",
+   "items": [
+    "الريح: قبله من الجنوب والجنوب الشرقي، وعنده متغيرة، وبعده من الجنوب والجنوب الغربي.",
+    "الحرارة: قبله باردة، وعنده تزيد بثبات، وبعده أدفأ.",
+    "الضغط: ينزل حتى تعبر الجبهة، ثم يستوي، ثم يرتفع قليلاً وينزل ثانية.",
+    "الرؤية: ضعيفة قبله، وتتحسن بعده، وقد يبقى رهج لفترة قصيرة."
+   ],
+   "items_en": [
+    "Wind: before it, from the south-southeast; during it, variable; after it, from the south-southwest.",
+    "Temperature: cool before it, rising steadily during it, and warmer after it.",
+    "Pressure: it falls until the front passes, then levels off, then rises a little and falls again.",
+    "Visibility: poor before it, better after it, and haze may stay for a short time."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ما الذي قد يختبئ في الصفيحة؟",
+   "title_en": "What may hide in the sheet?",
+   "text": "إذا كان الهواء الدافئ غير مستقر فقد تنمو عواصف رعدية داخل الغيوم الطبقية ولا تراها. وإذا كان الهواء البارد تحت درجة التجمد فالمطر النازل فيه قد يتجمد على طائرتك. راجع الدرسين P048 وP049.",
+   "text_en": "If the warm air is unstable, thunderstorms can grow inside the layered clouds, and you do not see them. If the cold air is below freezing, the rain that falls through it may freeze on your airplane. See lessons P048 and P049."
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "أنت لا تستطيع الصعود فوق هذه الغيوم ولا الدخول فيها برؤية. الذي تملكه هو الوقت والاتجاه. الجو خلفك أفضل من الجو أمامك، فالاستدارة هي أسهل مخرج ما دمت لم تتأخر. ضع قبل الإقلاع رقمين: سقفاً ورؤية تستدير عندهما بلا نقاش مع نفسك.\n\nولأن الضغط ينزل كلما اقتربت، اضبط مقياس الارتفاع من كل محطة تمر بها. إن تركته على ضبط الإقلاع فسيقرأ أعلى من ارتفاعك الحقيقي، والسقف ينزل فوقك في الوقت نفسه.",
+   "text_en": "You cannot climb over these clouds, and you cannot enter them under VFR. What you do have is time and direction. The weather behind you is better than the weather ahead, so turning back is the easiest way out as long as you are not late. Set two numbers before takeoff: a ceiling and a visibility at which you turn back without arguing with yourself.\n\nBecause the pressure falls as you approach, set the altimeter from every station that you pass. If you leave it on the takeoff setting, it will read higher than you really are, while the ceiling is coming down on you."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط الارتفاع ومقبض ضبط الضغط",
+   "label_en": "Show in the cockpit: the altitude tape and the pressure setting knob",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "crs_baro"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "السماء فوقك ستار رقيق، والشمس وراءه باهتة، والتقرير أمامك يقول سقفاً أخفض من الذي قبله. ماذا تفعل؟",
+   "q_en": "The sky above you is a thin veil with a dull sun behind it, and the report ahead gives a lower ceiling than the one before. What do you do?",
+   "a_ar": "أعتبرها رسالة من جبهة دافئة. أسأل عن المحطات التي بعدها، وأختار الآن مطاراً أتوقف فيه أو أعود، قبل أن أضطر إلى النزول.",
+   "a_en": "I take it as a message from a warm front. I ask about the stations beyond, and I choose now an airport to stop at, or I turn back, before I am forced to descend."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن ترسم ميل الجبهة الدافئة مائلاً إلى الخلف؛ هو يمتد إلى الأمام. وأن تنتظر المطر لتقرر. وأن تظن أن الغيوم الطبقية آمنة لأنها هادئة. وأن تخطط لعبورها بعد ساعة كما تفعل مع جبهة سريعة.",
+   "text_en": "Drawing the slope of a warm front leaning backward; it reaches forward. Waiting for the rain before deciding. Thinking that layered clouds are safe because they are calm. Planning for it to pass in an hour, as you would for a fast front."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الجبهة الدافئة هواء دافئ يصعد ببطء فوق إسفين بارد أمامه. ميلها الخفيف يرسل الغيوم قبلها: خيوط، ثم ستار، ثم صفيحة، ثم مطر، وكل واحدة أخفض. اقرأ الاتجاه لا الرقم وحده، واستدر مبكراً، واضبط مقياس الارتفاع في الطريق.",
+   "text_en": "A warm front is warm air that climbs slowly over a cold wedge ahead of it. Its gentle slope sends the clouds ahead: threads, a veil, a sheet, then rain, each lower than the last. Read the trend and not only the number, turn back early, and set the altimeter on the way."
+  }
+ ],
+ "key_terms": [
+  "warm_front",
+  "weather_front",
+  "air_mass",
+  "cirrus_cloud",
+  "cirrostratus",
+  "altostratus",
+  "nimbostratus",
+  "ceiling",
+  "freezing_rain",
+  "embedded_thunderstorm"
+ ],
+ "facts_used": [
+  "phak.warm_front_speed",
+  "phak.wf_c1",
+  "phak.wf_v1",
+  "phak.wf_c2",
+  "phak.wf_v2",
+  "phak.wf_c3",
+  "phak.wf_v3"
+ ],
+ "parts": [],
+ "cockpit": [
+  "altitude_tape",
+  "crs_baro"
+ ],
+ "quiz": [
+  {
+   "q_ar": "إلى أين يمتد ميل الجبهة الدافئة؟",
+   "q_en": "Which way does the slope of a warm front reach?",
+   "choices_ar": [
+    "إلى الأمام، فوق الهواء البارد الذي لم تصل إليه بعد",
+    "إلى الخلف، فوق الهواء الدافئ",
+    "عمودياً إلى الأعلى",
+    "لا ميل لها"
+   ],
+   "choices_en": [
+    "Forward, over the cold air that it has not reached yet",
+    "Backward, over the warm air",
+    "Straight up",
+    "It has no slope"
+   ],
+   "answer": 0,
+   "explain_ar": "لهذا تظهر الغيوم والمطر قبل وصول الجبهة على السطح.",
+   "explain_en": "That is why the clouds and the rain appear before the front arrives at the surface."
+  },
+  {
+   "q_ar": "ما أول غيوم تراها عادة وأنت تقترب من جبهة دافئة بعيدة؟",
+   "q_en": "Which clouds do you usually see first as you approach a distant warm front?",
+   "choices_ar": [
+    "الطبقية المزنية",
+    "الركامية المزنية",
+    "السمحاقية",
+    "الضباب"
+   ],
+   "choices_en": [
+    "Nimbostratus",
+    "Cumulonimbus",
+    "Cirrus",
+    "Fog"
+   ],
+   "answer": 2,
+   "explain_ar": "الميل في أبعد نقطة أعلى ما يكون، فغيومه هناك عالية ورقيقة.",
+   "explain_en": "The slope is highest at its farthest point, so the clouds there are high and thin."
+  },
+  {
+   "q_ar": "ماذا يحدث للسقف كلما اقتربت من الجبهة؟",
+   "q_en": "What happens to the ceiling as you come closer to the front?",
+   "choices_ar": [
+    "يرتفع",
+    "يبقى ثابتاً",
+    "يختفي",
+    "ينخفض"
+   ],
+   "choices_en": [
+    "It rises",
+    "It stays the same",
+    "It disappears",
+    "It lowers"
+   ],
+   "answer": 3,
+   "explain_ar": "الحد بين الهواءين ينزل نحو الأرض كلما اقتربت من موضعها على السطح.",
+   "explain_en": "The boundary between the two airs comes down to the ground as you approach its position at the surface."
+  },
+  {
+   "q_ar": "ماذا يفعل الضغط قبل وصول الجبهة الدافئة؟",
+   "q_en": "What does the pressure do before the warm front arrives?",
+   "choices_ar": [
+    "يرتفع بسرعة",
+    "ينزل",
+    "لا يتغير أبداً",
+    "يتذبذب كل دقيقة"
+   ],
+   "choices_en": [
+    "It rises quickly",
+    "It falls",
+    "It never changes",
+    "It swings every minute"
+   ],
+   "answer": 1,
+   "explain_ar": "ينزل حتى تعبر، ثم يستوي. لذلك تحدّث ضبط مقياس الارتفاع في الطريق.",
+   "explain_en": "It falls until the front passes and then levels off. That is why you update the altimeter setting on the way."
+  },
+  {
+   "q_ar": "ما أفضل وقت لقرار العودة؟",
+   "q_en": "When is the best time to decide to turn back?",
+   "choices_ar": [
+    "بعد أن يبدأ المطر على الزجاج",
+    "حين يصبح السقف أدنى مما أستطيع",
+    "مبكراً، حين يبدأ الاتجاه بالسوء وأنا في جو جيد",
+    "بعد دخول الغيمة"
+   ],
+   "choices_en": [
+    "After rain begins on the windshield",
+    "When the ceiling is lower than I can manage",
+    "Early, when the trend turns bad and I am still in good weather",
+    "After entering the cloud"
+   ],
+   "answer": 2,
+   "explain_ar": "الجو خلفك أفضل، لكن هذا المخرج يضيق مع الوقت.",
+   "explain_en": "The weather behind you is better, but this way out narrows with time."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Fronts and Warm Front, pp. 12-18 to 12-20 (Figure 12-25)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 11, Fronts and Warm Front, pp. 11-4 to 11-5"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 18, Frontal Fog, pp. 18-6 to 18-7; Chapter 20, icing below a front, pp. 20-4 to 20-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Introduction, Performance - Specifications, p. ii; Section 2, Kinds of Operation Limits, p. 2-11; Section 4, altimeters set before takeoff and in the descent, pp. 4-16 and 4-20 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سرعة الجبهة الدافئة عادة {{fact:phak.warm_front_speed}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "أرقام مثال الطيران نحو الجبهة: {{fact:phak.wf_c1}} و{{fact:phak.wf_v1}}، ثم {{fact:phak.wf_c2}} و{{fact:phak.wf_v2}}، ثم {{fact:phak.wf_c3}} و{{fact:phak.wf_v3}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

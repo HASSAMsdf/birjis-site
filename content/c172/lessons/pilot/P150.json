@@ -1,0 +1,328 @@
+{
+ "id": "P150",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 150,
+ "title_ar": "الجبهة الباردة",
+ "title_en": "The cold front",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يرسم مقطع الجبهة الباردة، ويقول لماذا يكون طقسها في شريط ضيق.",
+  "أن يصف الريح والحرارة ونقطة الندى والضغط قبل العبور وعنده وبعده.",
+  "أن يعرّف خط العواصف، ويقول أين قد يظهر بالنسبة للجبهة.",
+  "أن يقرر الهبوط والانتظار، ويربط 172S قبل وصول الجبهة.",
+  "أن يتوقع هبّات وريحاً مستعرضة بعد أن تصفو السماء."
+ ],
+ "objectives_en": [
+  "Draw a cross-section of a cold front, and say why its weather is in a narrow band.",
+  "Describe the wind, temperature, dew point and pressure before, during and after the passage.",
+  "Define a squall line, and say where it may appear relative to the front.",
+  "Decide to land and wait, and tie down the 172S before the front arrives.",
+  "Expect gusts and a crosswind after the sky has cleared."
+ ],
+ "summary_ar": "الجبهة الباردة تصل بسرعة، وتجمع طقسها العنيف في شريط ضيق، ثم تترك وراءها سماء صافية وريحاً قوية. هنا ترى لماذا، وتقرأ عبورها من ثلاثة أشياء: الريح والحرارة والضغط.",
+ "summary_en": "A cold front arrives quickly, packs its violent weather into a narrow band, and then leaves a clear sky and a strong wind behind it. Here you see why, and you read its passage from three things: the wind, the temperature and the pressure.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ظهيرة دافئة ورطبة، والسماء فيها غيوم متكومة. إلى الغرب خط داكن. بعد أقل من ساعة تدور الريح فجأة، ويهطل مطر غزير، وتنخفض الحرارة كأن أحداً فتح باباً. ثم تصفو السماء.\n\nمن يعرف هذا الترتيب يكون على الأرض وطائرته مربوطة. ومن لا يعرفه قد يكون على الاقتراب في تلك الدقائق.",
+   "text_en": "It is a warm, humid noon, and there are heaped clouds in the sky. To the west there is a dark line. Less than an hour later the wind turns suddenly, heavy rain falls, and the temperature drops as if someone had opened a door. Then the sky clears.\n\nThe pilot who knows this order is on the ground and his airplane is tied down. The one who does not may be on the approach in those very minutes."
+  },
+  {
+   "type": "text",
+   "heading": "محراث من الهواء البارد",
+   "heading_en": "A plow of cold air",
+   "text": "الجبهة الباردة (Cold front) حد يتقدم فيه هواء بارد كثيف ليأخذ مكان هواء دافئ. الهواء البارد أثقل فيبقى قرب الأرض، ويندفع تحت الدافئ كالمحراث، ويقذفه إلى الأعلى.\n\nاحتكاكه بالأرض يبطئ أسفله، فيصبح وجهه حاداً. والميل هنا يعود إلى الخلف، فوق الهواء البارد الذي عبر. قارن ذلك بالجبهة الدافئة في الدرس P149: ميلها خفيف ويمتد إلى الأمام.\n\nالنتيجة: الهواء الدافئ يصعد بسرعة وفي مكان واحد. لذلك تبني الجبهة غيومها عمودياً، في شريط ضيق عند موضعها على السطح أو أمامه بقليل. وسرعتها عادة {{fact:phak.cold_front_speed}}، أي أسرع من الدافئة، وقد تصل السريعة جداً إلى {{fact:phak.cold_front_max}}.",
+   "text_en": "A cold front is a boundary where cold, dense air advances to take the place of warm air. The cold air is heavier, so it stays near the ground, pushes under the warm air like a plow, and throws it upward.\n\nFriction with the ground slows its lower part, so its face becomes steep. Here the slope leans backward, over the cold air that has already passed. Compare it with the warm front in lesson P149: that slope is gentle and reaches forward.\n\nThe result: the warm air rises quickly and in one place. So the front builds its clouds upward, in a narrow band at its position on the surface or just ahead of it. Its usual speed is {{fact:phak.cold_front_speed}}, which is faster than a warm front, and a very fast one can reach {{fact:phak.cold_front_max}}."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "cold_front_record",
+   "caption": "جبهة باردة تعبر مطاراً، وتحتها مسجل للحرارة والضغط. الميل مرسوم أشد كثيراً من حقيقته.",
+   "caption_en": "A cold front crosses an airport, with a recorder of temperature and pressure below it. The slope is drawn much steeper than it is.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الهواء البارد يندفع قرب الأرض تحت الدافئ ويقذفه إلى الأعلى. ميله حاد ويعود إلى الخلف.",
+     "text_en": "The cold air pushes along the ground under the warm air and throws it upward. Its slope is steep and leans back."
+    },
+    {
+     "at": 0.25,
+     "show": 0.41,
+     "text": "في المطار الهواء ما زال دافئاً. الضغط ينزل، والريح من الجنوب الغربي، والغيوم تبنى عمودياً.",
+     "text_en": "At the airport the air is still warm. The pressure falls, the wind is from the southwest, and the clouds build upward."
+    },
+    {
+     "at": 0.52,
+     "show": 0.635,
+     "text": "العبور: مطر غزير وهبّات. الريح تدور، والحرارة تهبط، والضغط يصل إلى أدناه.",
+     "text_en": "The passage: heavy rain and gusts. The wind turns, the temperature drops, and the pressure reaches its lowest."
+    },
+    {
+     "at": 0.66,
+     "show": 0.82,
+     "text": "بعده: سماء تصفو، وهواء أبرد، وضغط يرتفع، وريح من الغرب والشمال الغربي ما زالت قوية.",
+     "text_en": "After it: the sky clears, the air is colder, the pressure rises, and the wind from the west-northwest is still strong."
+    },
+    {
+     "at": 0.85,
+     "show": 1,
+     "text": "الطقس العنيف كله كان في شريط ضيق. لذلك تنتظر الطائرة مربوطة ولا تحاول عبوره.",
+     "text_en": "All the violent weather was in a narrow band. That is why the airplane waits, tied down, and does not try to cross it."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل العبور، وعنده، وبعده (نصف الكرة الشمالي)",
+   "title_en": "Before, during and after the passage (northern hemisphere)",
+   "items": [
+    "قبله: هواء دافئ ونقطة ندى عالية، وضغط ينزل، وغيوم سمحاقية أو ركامية برجية.",
+    "عنده: ريح متغيرة وفيها هبّات، ومطر غزير، وربما برق وبرد. الحرارة ونقطة الندى تنخفضان بسرعة، والضغط يصل إلى أدنى قيمة.",
+    "بعده: ريح من الغرب والشمال الغربي، وهواء أبرد وأجف، وضغط يرتفع، ورؤية جيدة، وغيوم تقل."
+   ],
+   "items_en": [
+    "Before it: warm air with a high dew point, falling pressure, and cirrus or towering cumulus.",
+    "During it: a variable, gusty wind and heavy rain, perhaps with lightning and hail. The temperature and the dew point drop quickly, and the pressure reaches its lowest value.",
+    "After it: wind from the west-northwest, colder and drier air, rising pressure, good visibility, and fewer clouds."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يحدد شدتها؟",
+   "heading_en": "What decides how strong it is?",
+   "text": "الهواء الدافئ الذي أمامها. إن كان مستقراً ورطباً ظهرت سماء مطبقة ومطر قد يمتد مسافة خلف الجبهة. وإن كان غير مستقر نمت عواصف رعدية. وإن كان جافاً فقد لا ترى إلا القليل من الغيوم، لكن الريح تدور مع ذلك.\n\nوأمام جبهة سريعة قد يتكون خط العواصف (Squall line): صف متصل من العواصف الرعدية يسبقها أحياناً بمسافة {{fact:phak.squall_ahead}}. فلا تعتبر نفسك بعيداً لأن الجبهة على الخريطة ما زالت بعيدة.",
+   "text_en": "The warm air ahead of it. If that air is stable and humid, there is an overcast sky with rain that may extend for some distance behind the front. If it is unstable, thunderstorms grow. If it is dry, you may see only a few clouds, but the wind still turns.\n\nAhead of a fast front a squall line may form: a continuous row of thunderstorms, sometimes as far as {{fact:phak.squall_ahead}} ahead of it. So do not count yourself far away because the front is still far away on the map."
+  },
+  {
+   "type": "text",
+   "heading": "العبور في الأرقام",
+   "heading_en": "The passage in numbers",
+   "text": "في مثال من دليل FAA لمعرفة الطيار محطتان تفصل بينهما جبهة باردة. أمامها الحرارة {{fact:phak.cf_t_ahead}} ومطر غزير مع رعد والرؤية {{fact:phak.cf_v_ahead}}. وخلفها الحرارة {{fact:phak.cf_t_behind}} والرؤية {{fact:phak.cf_v_behind}}. المحطتان على الطريق نفسه وفي الساعة نفسها.\n\nلذلك قارن تقارير المحطات التي في الغرب منك بتقرير مطارك. فرق كبير في الحرارة مع ريح دارت يعني أن الجبهة بينكما.",
+   "text_en": "In an example from the FAA's pilot knowledge handbook, a cold front lies between two stations. Ahead of it the temperature is {{fact:phak.cf_t_ahead}}, with heavy rain and thunder and a visibility of {{fact:phak.cf_v_ahead}}. Behind it the temperature is {{fact:phak.cf_t_behind}} and the visibility is {{fact:phak.cf_v_behind}}. The two stations are on the same route and at the same hour.\n\nSo compare the reports of the stations west of you with the report of your own airport. A large difference in temperature together with a wind that has turned means that the front is between you."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تمر تحت الشريط ولا فوقه",
+   "title_en": "Do not pass under the band or over it",
+   "text": "قمم عواصف الجبهة أعلى من قدرة طائرة صغيرة، وتحتها تيارات هابطة وقص رياح. والصف قد يمتد مئات الأميال فلا تلتف حوله بسهولة. القرار الوحيد الجيد: اهبط قبلها وانتظر. عبورها يأخذ ساعات قليلة، لا أياماً.",
+   "text_en": "The tops of the storms on the front are above the ability of a small airplane, and below them there are downdrafts and wind shear. The line may be hundreds of miles long, so it is not easy to go around it. The only good decision: land ahead of it and wait. Its passage takes a few hours, not days."
+  },
+  {
+   "type": "steps",
+   "title": "172S على الأرض والجبهة قادمة",
+   "title_en": "The 172S on the ground with the front coming",
+   "items": [
+    "اترك وقتاً كافياً: الريح قد تسبق المطر بدقائق.",
+    "اضبط فرامل الوقوف، وركّب قفل عجلة القيادة، وقفل الدفة إن وجد.",
+    "اربط الجناحين والذيل من حلقات الربط بحبال قوية، والأنف أيضاً، حسب دليل الطائرة.",
+    "ركّب غطاء أنبوب بيتو، وأغلق الأبواب والنوافذ، وانتظر في مبنى."
+   ],
+   "items_en": [
+    "Leave enough time: the wind may come minutes before the rain.",
+    "Set the parking brake, and install the control wheel lock, and the rudder lock if there is one.",
+    "Tie the wings and the tail by their tie-down rings with strong ropes, and the nose as well, as the airplane's handbook says.",
+    "Put the pitot cover on, close the doors and windows, and wait in a building."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: نقاط الربط وقفل أدوات التحكم",
+   "label_en": "Show on the model: the tie-down points and the control lock",
+   "parts": [
+    "wing_tiedown_ring",
+    "tail_tiedown_ring",
+    "control_lock"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "عبرت الجبهة، والسماء زرقاء، والرؤية ممتازة. ما الذي تفحصه قبل أن تقلع؟",
+   "q_en": "The front has passed, the sky is blue, and the visibility is excellent. What do you check before you take off?",
+   "a_ar": "الريح أولاً: دارت إلى الغرب والشمال الغربي، وفيها هبّات. أحسب مركبتها المستعرضة على المدرج، وأقارنها بأقصى ريح مستعرضة مثبتة لـ172S، وهي {{fact:wind.max_demo_xwind}}، وبحدي أنا، وأضبط مقياس الارتفاع من جديد لأن الضغط يرتفع.",
+   "a_en": "The wind first: it has turned to west-northwest, and it is gusty. I work out its crosswind component on the runway, compare it with the maximum demonstrated crosswind of the 172S, {{fact:wind.max_demo_xwind}}, and with my own limit, and I set the altimeter again because the pressure is rising."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تسابق الجبهة إلى المطار. وأن تبحث عن فجوة بين العواصف. وأن تقلع فور أن تصفو السماء وتنسى الهبّات. وأن تخلط بين الجبهتين: الباردة سريعة وضيقة وحادة، والدافئة بطيئة وواسعة وخفيفة الميل.",
+   "text_en": "Racing the front to the airport. Looking for a gap between the storms. Taking off as soon as the sky clears and forgetting the gusts. Mixing up the two fronts: the cold one is fast, narrow and steep, and the warm one is slow, wide and gentle."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الجبهة الباردة محراث يقذف الهواء الدافئ إلى الأعلى عند حدها. طقسها عنيف وضيق وسريع، وقد يسبقها خط عواصف. ثلاث علامات للعبور: الريح تدور، والحرارة تهبط، والضغط ينتهي نزوله ويبدأ بالصعود. اهبط قبلها، واربط الطائرة، واحترم الريح بعدها.",
+   "text_en": "A cold front is a plow that throws the warm air upward at its edge. Its weather is violent, narrow and fast, and a squall line may run ahead of it. Three signs of the passage: the wind turns, the temperature drops, and the pressure stops falling and begins to rise. Land before it, tie the airplane down, and respect the wind after it."
+  }
+ ],
+ "key_terms": [
+  "cold_front",
+  "weather_front",
+  "air_mass",
+  "cumulonimbus",
+  "towering_cumulus",
+  "squall_line",
+  "dew_point",
+  "wind_shear"
+ ],
+ "facts_used": [
+  "phak.cold_front_speed",
+  "phak.cold_front_max",
+  "phak.squall_ahead",
+  "phak.cf_t_ahead",
+  "phak.cf_v_ahead",
+  "phak.cf_t_behind",
+  "phak.cf_v_behind",
+  "wind.max_demo_xwind"
+ ],
+ "parts": [
+  "wing_tiedown_ring",
+  "tail_tiedown_ring",
+  "control_lock"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يكون طقس الجبهة الباردة في شريط ضيق؟",
+   "q_en": "Why is the weather of a cold front in a narrow band?",
+   "choices_ar": [
+    "لأنها لا تحمل رطوبة",
+    "لأن وجهها حاد فيصعد الهواء الدافئ بسرعة وفي مكان واحد",
+    "لأنها لا تتحرك",
+    "لأن ميلها يمتد بعيداً إلى الأمام"
+   ],
+   "choices_en": [
+    "Because it carries no moisture",
+    "Because its face is steep, so the warm air rises quickly and in one place",
+    "Because it does not move",
+    "Because its slope reaches far forward"
+   ],
+   "answer": 1,
+   "explain_ar": "الميل الخفيف في الجبهة الدافئة هو الذي ينشر الطقس على مساحة واسعة.",
+   "explain_en": "It is the gentle slope of a warm front that spreads the weather over a wide area."
+  },
+  {
+   "q_ar": "ماذا يفعل الضغط عند عبور الجبهة الباردة؟",
+   "q_en": "What does the pressure do as a cold front passes?",
+   "choices_ar": [
+    "يبقى ثابتاً",
+    "ينزل بعد العبور أكثر",
+    "يصل إلى أدنى قيمة ثم يبدأ بالارتفاع",
+    "يرتفع قبل العبور ثم ينزل"
+   ],
+   "choices_en": [
+    "It stays the same",
+    "It falls further after the passage",
+    "It reaches its lowest value and then begins to rise",
+    "It rises before the passage and then falls"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء البارد الكثيف خلف الجبهة أثقل، فيزيد الضغط بعدها.",
+   "explain_en": "The dense cold air behind the front is heavier, so the pressure rises after it."
+  },
+  {
+   "q_ar": "من أين تهب الريح بعد عبور جبهة باردة نموذجية في نصف الكرة الشمالي؟",
+   "q_en": "Where does the wind blow from after a typical cold front in the northern hemisphere?",
+   "choices_ar": [
+    "من الغرب والشمال الغربي",
+    "من الجنوب الشرقي",
+    "من الشرق",
+    "تتوقف تماماً"
+   ],
+   "choices_en": [
+    "From the west-northwest",
+    "From the southeast",
+    "From the east",
+    "It stops completely"
+   ],
+   "answer": 0,
+   "explain_ar": "دوران الريح من أوضح علامات العبور.",
+   "explain_en": "The turn of the wind is one of the clearest signs of the passage."
+  },
+  {
+   "q_ar": "على الخريطة الجبهة الباردة بعيدة عنك، لكن أمامها خط عواصف. ماذا يعني ذلك؟",
+   "q_en": "On the map the cold front is far from you, but there is a squall line ahead of it. What does that mean?",
+   "choices_ar": [
+    "الجو آمن حتى تصل الجبهة نفسها",
+    "الخط يظهر خلف الجبهة دائماً",
+    "الخط مجرد غيوم رقيقة",
+    "الطقس العنيف قد يصلك قبل الجبهة بوقت طويل"
+   ],
+   "choices_en": [
+    "The weather is safe until the front itself arrives",
+    "The line always appears behind the front",
+    "The line is only thin cloud",
+    "The violent weather may reach you long before the front"
+   ],
+   "answer": 3,
+   "explain_ar": "خط العواصف قد يسبق الجبهة بمسافة كبيرة.",
+   "explain_en": "A squall line may run a long way ahead of the front."
+  },
+  {
+   "q_ar": "صفت السماء بعد العبور. ما الخطر الباقي على إقلاع 172S؟",
+   "q_en": "The sky has cleared after the passage. What danger remains for a takeoff in a 172S?",
+   "choices_ar": [
+    "الضباب الكثيف",
+    "هبّات وريح مستعرضة قوية",
+    "ارتفاع كبير في الحرارة",
+    "لا خطر أبداً"
+   ],
+   "choices_en": [
+    "Thick fog",
+    "Gusts and a strong crosswind",
+    "A large rise in temperature",
+    "No danger at all"
+   ],
+   "answer": 1,
+   "explain_ar": "الجبهة السريعة تترك وراءها ريحاً مضطربة فيها هبّات.",
+   "explain_en": "A fast front leaves a turbulent, gusty wind behind it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Cold Front, Flight Toward an Approaching Cold Front, and Comparison of Cold and Warm Fronts, pp. 12-20 to 12-21 (Figure 12-26)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 11, Fronts and Cold Front, pp. 11-4 to 11-7"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 12, Frontal Lift, p. 12-7; Chapter 22, Squall Line, p. 22-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, Tie-Down, p. 8-11 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سرعة الجبهة الباردة عادة {{fact:phak.cold_front_speed}}، والسريعة جداً {{fact:phak.cold_front_max}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "خط العواصف قد يسبق الجبهة بمسافة {{fact:phak.squall_ahead}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مثال الجبهة: أمامها {{fact:phak.cf_t_ahead}} و{{fact:phak.cf_v_ahead}}، وخلفها {{fact:phak.cf_t_behind}} و{{fact:phak.cf_v_behind}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,309 @@
+{
+ "id": "P148",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 148,
+ "title_ar": "عائلات السحب",
+ "title_en": "Cloud families",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يفك اسم أي غيمة إلى كلمتين أو ثلاث ويصف شكلها منها.",
+  "أن يضع العائلات الأساسية في مستوياتها الثلاثة: منخفضة ومتوسطة وعالية.",
+  "أن يقول ماذا تعني كل عائلة لطيار 172S: السقف، أو الجليد، أو الاضطراب.",
+  "أن يميز الغيمة ذات النمو الرأسي ويبتعد عنها."
+ ],
+ "objectives_en": [
+  "Take the name of any cloud apart into two or three words, and describe its look from them.",
+  "Place the basic families in their three levels: low, middle and high.",
+  "Say what each family means for a 172S pilot: ceiling, ice or turbulence.",
+  "Recognize a cloud with vertical development and stay away from it."
+ ],
+ "summary_ar": "أسماء الغيوم تبدو كثيرة، وهي في الحقيقة كلمات قليلة تتكرر. تعلم الكلمات فتقرأ الاسم كأنه وصف: شكله، وارتفاعه، وهل ينزل منه مطر. ثم اعرف أي العائلات تصل إليها طائرتك، وأيها لا تقترب منه.",
+ "summary_en": "Cloud names seem many, but they are really a few words that repeat. Learn the words, and you read the name as a description: the shape, the height, and whether rain falls from it. Then learn which families your airplane can reach, and which one you never go near.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "الغيمة رسالة مكتوبة في السماء. شكلها يقول هل الهواء مستقر، وارتفاعها يقول أين رطوبته، وتغيرها من ساعة إلى ساعة يقول ما القادم. والطيار الذي يعرف العائلات يفهم التقرير، ويصف ما يراه بكلمة واحدة لطيار آخر.\n\nالدرس P047 عرّف الأشكال بسطر. هنا نرتب العائلات كلها، ونسمي السحب غيوماً كما في دروسنا الأخرى.",
+   "text_en": "A cloud is a message written in the sky. Its shape says whether the air is stable, its height says where the moisture is, and its change from hour to hour says what is coming. A pilot who knows the families understands the report, and can describe what he sees to another pilot in one word.\n\nLesson P047 defined the shapes in one line. Here we put all the families in order."
+  },
+  {
+   "type": "steps",
+   "title": "كلمات تصنع كل الأسماء",
+   "title_en": "The words that make every name",
+   "items": [
+    "ركامية (Cumulus): متكومة كالقطن، وقاعدتها مستوية. يصنعها هواء صاعد.",
+    "طبقية (Stratus): طبقة ممتدة بلا ملامح. يصنعها هواء مستقر.",
+    "سمحاقية (Cirrus): خيوط رفيعة عالية من بلورات الجليد.",
+    "مزنية (Nimbo أو Nimbus): ينزل منها هطول.",
+    "متوسطة (Alto): من المستوى المتوسط، لا من الأعلى كما يوحي اللفظ.",
+    "ممزقة (Fracto): قطع بأطراف غير منتظمة. وعدسية (Lenticularis): كالعدسة، فوق الجبال مع ريح قوية."
+   ],
+   "items_en": [
+    "Cumulus: heaped like cotton, with a flat base. Rising air makes them.",
+    "Stratus: a wide sheet without features. Stable air makes them.",
+    "Cirrus: thin, high threads of ice crystals.",
+    "Nimbo or nimbus: precipitation falls from it.",
+    "Alto: from the middle level, not from the top as the word suggests.",
+    "Fracto: torn, in ragged pieces. Lenticularis: shaped like a lens, above mountains in a strong wind."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة مستويات",
+   "heading_en": "Three levels",
+   "text": "تخيل السماء بيتاً من ثلاثة طوابق. وارتفاع قاعدة الغيمة فوق سطح الأرض هو الذي يحدد طابقها. المنخفضة من السطح إلى نحو {{fact:phak.cloud_low}}، وفيها الطبقية (Stratus) والطبقية الركامية (Stratocumulus) والطبقية المزنية (Nimbostratus). والضباب غيمة طبقية لامست الأرض.\n\nوالمتوسطة من هناك إلى نحو {{fact:phak.cloud_mid}}، وفيها الطبقية المتوسطة (Altostratus) والركامية المتوسطة (Altocumulus). والعالية فوقها، وفيها السمحاقية (Cirrus) والسمحاقية الطبقية (Cirrostratus) والسمحاقية الركامية (Cirrocumulus).\n\nهذه الحدود تقريبية. تتداخل المستويات، وتختلف بين المناطق الباردة والحارة، فلا تعاملها كجدار.",
+   "text_en": "Think of the sky as a house with three floors. The height of its base above the ground decides the floor of a cloud. Low clouds are from the surface to about {{fact:phak.cloud_low}}: stratus, stratocumulus and nimbostratus. Fog is a stratus cloud that touches the ground.\n\nMiddle clouds are from there to about {{fact:phak.cloud_mid}}: altostratus and altocumulus. High clouds are above them: cirrus, cirrostratus and cirrocumulus.\n\nThese limits are approximate. The levels overlap, and they differ between cold and hot regions, so do not treat them as a wall."
+  },
+  {
+   "type": "text",
+   "heading": "العائلة الرابعة لا تلتزم بطابق",
+   "heading_en": "The fourth family does not keep to a floor",
+   "text": "الغيوم ذات النمو الرأسي (Vertical development) تبدأ قاعدتها منخفضة أو متوسطة، ثم يعلو رأسها. تبدأ ركامية صغيرة، فإن واصلت الصعود صارت ركامية برجية (Towering cumulus)، ثم ركامية مزنية (Cumulonimbus)، وقمتها قد تنبسط كالسندان.\n\nالبرجية دليل على هواء غير مستقر حولها وداخلها. والركامية المزنية هي العاصفة الرعدية: برد، وبرق، وقص رياح، وتيارات عنيفة. وقد تختبئ داخل غيوم أخرى فلا تراها، وتسمى حينها مطمورة (Embedded).\n\nفي تقرير METAR يضاف الحرفان CB إلى طبقة الركامية المزنية، وTCU إلى طبقة البرجية. هذان هما الرمزان اللذان لا تمر عليهما مروراً سريعاً.",
+   "text_en": "Clouds with vertical development have a low or middle base, and then their heads grow. One begins as a small cumulus; if it keeps rising it becomes a towering cumulus, and then a cumulonimbus, whose top may spread out like an anvil.\n\nA towering cumulus is a sign of unstable air around it and inside it. A cumulonimbus is the thunderstorm: hail, lightning, wind shear and violent currents. It can hide inside other clouds so that you do not see it, and then it is called embedded.\n\nIn a METAR, the letters CB are added to a layer of cumulonimbus, and TCU to a layer of towering cumulus. These are the two codes that you never skim over."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "cloud_floors",
+   "caption": "السماء كبيت من ثلاثة طوابق. الحدود تقريبية والأحجام للتمييز فقط.",
+   "caption_en": "The sky as a house with three floors. The limits are approximate, and the sizes are only for recognition.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "ثلاثة أشكال تصنع معظم الأسماء: متكومة، وطبقات، وخيوط.",
+     "text_en": "Three shapes make most of the names: heaped, layered and fibrous."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "الطابق المنخفض: صفيحة رمادية، وصفيحة من كتل، وصفيحة ينزل منها المطر. من هنا يأتي السقف المنخفض.",
+     "text_en": "The low floor: a gray sheet, a sheet made of lumps, and a sheet that rains. Low ceilings come from here."
+    },
+    {
+     "at": 0.41,
+     "show": 0.58,
+     "text": "الطابق المتوسط: ستار تبهت خلفه الشمس، وصفوف من كتل صغيرة. وسقف خدمة 172S داخله.",
+     "text_en": "The middle floor: a veil with a dull sun behind it, and rows of small lumps. The service ceiling of the 172S is inside it."
+    },
+    {
+     "at": 0.59,
+     "show": 0.74,
+     "text": "الطابق العالي من بلورات الجليد: خيوط، وستار رقيق حول الشمس، وتموجات صغيرة.",
+     "text_en": "The high floor is ice crystals: threads, a thin veil around the sun, and small ripples."
+    },
+    {
+     "at": 0.77,
+     "show": 1,
+     "text": "وغيمة لا تلتزم بطابق: ركامية تكبر حتى تعبر المستويات كلها وتمطر وتبرق. الطائرة تبتعد.",
+     "text_en": "And one cloud that keeps to no floor: a heap that grows through every level, with rain and lightning. The airplane turns away."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ابتعد عن الركامية المزنية",
+   "title_en": "Stay away from the cumulonimbus",
+   "text": "لا تمر تحتها، ولا بين اثنتين متقاربتين، ولا تحاول الصعود فوقها. الدرس P048 يعطي مسافة الابتعاد عن العاصفة الشديدة: {{fact:wx.ts_avoid_distance}} على الأقل.",
+   "text_en": "Do not pass under it, or between two that are close together, and do not try to climb over it. Lesson P048 gives the distance to keep from a severe thunderstorm: at least {{fact:wx.ts_avoid_distance}}."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تعني العائلات لطيار 172S؟",
+   "heading_en": "What do the families mean for a 172S pilot?",
+   "text": "المنخفضة تقرر هل تطير أصلاً. هي التي تصنع السقف المنخفض وتضيق الرؤية، وتتغير بسرعة. السقف (Ceiling) هو أدنى طبقة مكسورة أو مطبقة، وطيار الرؤية يبقى تحتها بالمسافة التي في الدرس P008.\n\nوالمتوسطة قد تصل إليها: سقف الخدمة في 172S هو {{fact:perf.service_ceiling}}، أي داخل هذا المستوى. وقد يكون فيها ماء سائل أبرد من درجة التجمد، فهي مكان للجليد، والطيران في جليد معروف ممنوع في هذه الطائرة. راجع الدرس P049.\n\nوالعالية فوق قدرتك. لكنها تستحق النظر: سمحاقية تزداد سماكة وتنخفض قد تكون أول رسالة من جبهة دافئة، وهي في الدرس P149.",
+   "text_en": "Low clouds decide whether you fly at all. They make the low ceiling, they narrow the visibility, and they change quickly. The ceiling is the lowest broken or overcast layer, and a VFR pilot stays below it by the distance in lesson P008.\n\nYou can reach the middle ones: the service ceiling of the 172S is {{fact:perf.service_ceiling}}, which is inside this level. They may contain liquid water that is colder than freezing, so this is a place for ice, and flight into known icing is prohibited in this airplane. See lesson P049.\n\nThe high ones are above your ability. But they are worth a look: cirrus that thickens and lowers may be the first message from a warm front, which is lesson P149."
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ السماء في ثلاث نظرات",
+   "title_en": "Read the sky in three looks",
+   "items": [
+    "الشكل: متكومة أم صفيحة؟ من هنا تعرف الهواء: مضطرب أم هادئ.",
+    "القاعدة: كم ترتفع، وهل تتطابق مع التقرير؟ قارنها بارتفاع دائرة المطار.",
+    "التغير: انظر بعد نصف ساعة. قاعدة تنخفض، أو رأس يعلو، أو صفيحة تسمك: كل واحدة سبب لإعادة القرار."
+   ],
+   "items_en": [
+    "Shape: heaps or a sheet? This tells you about the air: bumpy or smooth.",
+    "Base: how high is it, and does it agree with the report? Compare it with the traffic pattern altitude.",
+    "Change: look again after half an hour. A base that lowers, a head that grows, a sheet that thickens: each one is a reason to decide again."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "سمعت في التقرير اسم Altocumulus. ما شكلها؟ وفي أي مستوى؟",
+   "q_en": "You hear the name altocumulus in the report. What does it look like, and in which level is it?",
+   "a_ar": "متكومة صغيرة في صفوف أو كتل، لأن الاسم فيه Cumulus. وفي المستوى المتوسط، لأن أوله Alto.",
+   "a_en": "Small heaps in rows or patches, because the name contains cumulus. In the middle level, because it begins with alto."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تترجم Alto إلى «عالية». وأن تحفظ الارتفاعات وكأنها حدود ثابتة. وأن تطمئن لركامية بيضاء جميلة وهي تكبر أمامك. وأن تنسى أن الضباب من عائلة الغيوم المنخفضة، فيصبح السقف على الأرض.",
+   "text_en": "Translating alto as \"high\". Memorizing the heights as if they were fixed limits. Feeling safe about a pretty white cumulus while it grows in front of you. Forgetting that fog belongs to the family of low clouds, and then the ceiling is on the ground."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الاسم وصف: ركامية متكومة، وطبقية صفيحة، وسمحاقية خيوط، ومزنية ينزل منها مطر، وAlto من المستوى المتوسط. المنخفضة تصنع السقف، والمتوسطة قد تحمل جليداً، والعالية رسالة من بعيد. والتي تعبر المستويات كلها لا تقترب منها.",
+   "text_en": "The name is a description: cumulus is a heap, stratus a sheet, cirrus threads, nimbo brings rain, and alto is the middle level. The low ones make the ceiling, the middle ones may carry ice, and the high ones are a message from far away. The one that crosses all the levels you do not go near."
+  }
+ ],
+ "key_terms": [
+  "cumulus_cloud",
+  "stratus_cloud",
+  "cirrus_cloud",
+  "altostratus",
+  "altocumulus",
+  "nimbostratus",
+  "stratocumulus",
+  "towering_cumulus",
+  "cumulonimbus",
+  "ceiling"
+ ],
+ "facts_used": [
+  "phak.cloud_low",
+  "phak.cloud_mid",
+  "wx.ts_avoid_distance",
+  "perf.service_ceiling"
+ ],
+ "parts": [],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما معنى Nimbo في اسم Nimbostratus؟",
+   "q_en": "What does nimbo mean in the name nimbostratus?",
+   "choices_ar": [
+    "ينزل منها هطول",
+    "عالية",
+    "ممزقة",
+    "تتكون فوق الجبال"
+   ],
+   "choices_en": [
+    "Precipitation falls from it",
+    "High",
+    "Torn",
+    "It forms over mountains"
+   ],
+   "answer": 0,
+   "explain_ar": "والباقي من الاسم، Stratus، يعني أنها طبقة.",
+   "explain_en": "The rest of the name, stratus, means that it is a layer."
+  },
+  {
+   "q_ar": "في أي مستوى توجد غيوم Altostratus؟",
+   "q_en": "In which level are altostratus clouds?",
+   "choices_ar": [
+    "المنخفض",
+    "العالي",
+    "على سطح الأرض",
+    "المتوسط"
+   ],
+   "choices_en": [
+    "Low",
+    "High",
+    "On the ground",
+    "Middle"
+   ],
+   "answer": 3,
+   "explain_ar": "Alto في أسماء الغيوم تعني المستوى المتوسط.",
+   "explain_en": "In cloud names, alto means the middle level."
+  },
+  {
+   "q_ar": "مم تتكون غيوم Cirrus؟",
+   "q_en": "What are cirrus clouds made of?",
+   "choices_ar": [
+    "غبار",
+    "بلورات جليد",
+    "قطرات مطر كبيرة",
+    "دخان"
+   ],
+   "choices_en": [
+    "Dust",
+    "Ice crystals",
+    "Large raindrops",
+    "Smoke"
+   ],
+   "answer": 1,
+   "explain_ar": "هي عالية جداً وباردة، وتبدو كالخيوط.",
+   "explain_en": "They are very high and cold, and they look like threads."
+  },
+  {
+   "q_ar": "أمامك ركامية يرتفع رأسها بسرعة وقاعدتها داكنة. ما القرار الصحيح في 172S؟",
+   "q_en": "Ahead of you is a cumulus whose head grows fast and whose base is dark. What is the right decision in a 172S?",
+   "choices_ar": [
+    "أصعد فوقها",
+    "أمر تحتها مباشرة قبل المطر",
+    "أغير المسار وأبتعد مبكراً",
+    "أدخلها لأقيس الحرارة"
+   ],
+   "choices_en": [
+    "Climb over it",
+    "Pass right under it before the rain",
+    "Change course and turn away early",
+    "Enter it to measure the temperature"
+   ],
+   "answer": 2,
+   "explain_ar": "قد تصبح ركامية مزنية. لا تستطيع 172S الصعود فوقها، وتحتها رياح هابطة وقص.",
+   "explain_en": "It may become a cumulonimbus. A 172S cannot climb over it, and below it there are downdrafts and shear."
+  },
+  {
+   "q_ar": "لماذا يهم المستوى المنخفض طيار الرؤية أكثر من غيره؟",
+   "q_en": "Why does the low level matter most to a VFR pilot?",
+   "choices_ar": [
+    "لأنه يصنع السقف ويضيق الرؤية ويتغير بسرعة",
+    "لأن فيه بلورات جليد فقط",
+    "لأنه لا يظهر في التقارير",
+    "لأنه أبرد المستويات"
+   ],
+   "choices_en": [
+    "Because it makes the ceiling, narrows the visibility and changes quickly",
+    "Because it contains only ice crystals",
+    "Because it does not appear in reports",
+    "Because it is the coldest level"
+   ],
+   "answer": 0,
+   "explain_ar": "السقف المنخفض قد يمنع الطيران بالرؤية كله.",
+   "explain_en": "A low ceiling can stop VFR flying altogether."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Clouds, pp. 12-15 to 12-17 (Figure 12-22); Ceiling, p. 12-17"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 12, Cloud Forms and Cloud Levels, pp. 12-8 to 12-9 (Tables 12-2 and 12-3)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, Sky Condition, p. 24-17"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Introduction, Performance - Specifications, p. ii; Section 2, Kinds of Operation Limits, p. 2-11 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حد الغيوم المنخفضة نحو {{fact:phak.cloud_low}} فوق السطح.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "حد الغيوم المتوسطة نحو {{fact:phak.cloud_mid}} فوق السطح.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

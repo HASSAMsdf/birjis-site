@@ -1,0 +1,311 @@
+{
+ "id": "P146",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 146,
+ "title_ar": "الهواء المستقر وغير المستقر",
+ "title_en": "Stable and unstable air",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح معنى استقرار الهواء بفقاعة هواء تُدفع إلى الأعلى.",
+  "أن يقارن حرارة الفقاعة بحرارة ما حولها ويقول: تعود أم تصعد.",
+  "أن يشرح لماذا يكون الهواء نفسه مستقراً في الصباح وغير مستقر بعد الظهر.",
+  "أن يعرف الحالتين من الغيوم والرؤية وحركة الطائرة.",
+  "أن يستعمل حرارة الهواء الخارجي في صعود 172S ليقدّر استقرار الطبقة."
+ ],
+ "objectives_en": [
+  "Explain what stable air means with a bubble of air that is pushed upward.",
+  "Compare the temperature of the bubble with that of the air around it, and say whether it sinks back or rises.",
+  "Explain why the same air is stable in the morning and unstable in the afternoon.",
+  "Recognize the two cases from the clouds, the visibility and the motion of the airplane.",
+  "Use the outside air temperature in a 172S climb to judge how stable a layer is."
+ ],
+ "summary_ar": "رحلتان في اليوم نفسه وفوق المطار نفسه: الأولى ملساء كالزجاج، والثانية كلها مطبات. الذي تغير هو استقرار الهواء. هنا تتعلم سؤالاً واحداً يفسر الحالتين: هل الهواء الصاعد أدفأ من جيرانه أم أبرد؟",
+ "summary_en": "Two flights on the same day over the same airport: the first is as smooth as glass, and the second is all bumps. What changed is the stability of the air. Here you learn one question that explains both cases: is the rising air warmer or colder than its neighbors?",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "استقرار الهواء يقرر أشياء كثيرة قبل أن تقلع: هل الرحلة ملساء أم متعبة، وهل الغيوم صفائح أم أبراج، وهل الغبار يبقى قرب الأرض أم يتبدد.\n\nالدرس P047 وصف النتيجة. هنا نصل إلى السبب، ونتعلم كيف يتغير الجواب بين الصباح والظهيرة. وانتبه: استقرار الطائرة في الدرس P012 معنى آخر، وهو عودة الطائرة نفسها إلى وضعيتها.",
+   "text_en": "The stability of the air decides many things before you take off: whether the flight is smooth or tiring, whether the clouds are sheets or towers, and whether dust stays near the ground or is carried away.\n\nLesson P047 described the result. Here we reach the cause, and learn how the answer changes between morning and midday. Note that the stability of the airplane in lesson P012 has another meaning: the airplane itself returning to its attitude."
+  },
+  {
+   "type": "text",
+   "heading": "السؤال الواحد",
+   "heading_en": "The one question",
+   "text": "تخيل فقاعة من الهواء عند سطح الأرض. شيء ما يدفعها إلى الأعلى: تل، أو ريح تصطدم بمبنى، أو أرض ساخنة. كلما صعدت قل الضغط حولها، فتمددت وبردت. وهذا التبريد له معدل شبه ثابت ما دام الهواء غير مشبع: نحو {{fact:awh.dry_rate}}.\n\nوالآن أوقفها عند ارتفاع ما، واسأل: هل هي أبرد من الهواء حولها أم أدفأ؟\n\nإن كانت أبرد فهي أثقل، فتعود إلى الأسفل. هذا هواء مستقر (Stable air). وإن كانت أدفأ فهي أخف، فتواصل الصعود وحدها. هذا هواء غير مستقر (Unstable air). وإن تساوتا بقيت مكانها.",
+   "text_en": "Imagine a bubble of air at the surface. Something pushes it upward: a hill, wind striking a building, or hot ground. As it rises, the pressure around it falls, so it expands and cools. This cooling has an almost fixed rate as long as the air is not saturated: about {{fact:awh.dry_rate}}.\n\nNow stop it at some height and ask: is it colder or warmer than the air around it?\n\nIf it is colder, it is heavier, and it goes back down. This is stable air. If it is warmer, it is lighter, and it keeps rising by itself. This is unstable air. If the two are equal, it stays where it is."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "same_push",
+   "caption": "السماء والمخطط على مقياس ارتفاع واحد. الخطوط للمقارنة وليست قياساً.",
+   "caption_en": "The sky and the chart share one height scale. The lines are for comparison, not a measurement.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "صباح: حرارة الهواء المحيط تنزل ببطء مع الارتفاع. دفعة ترفع الفقاعة فتبرد أسرع منه.",
+     "text_en": "Morning: the temperature of the air around it falls slowly with height. A push lifts the bubble, and it cools faster than that air."
+    },
+    {
+     "at": 0.19,
+     "show": 0.275,
+     "text": "عند الارتفاع نفسه الفقاعة أبرد، فهي أثقل وتعود وحدها. هواء مستقر وطيران أملس.",
+     "text_en": "At the same height the bubble is colder, so it is heavier and sinks back by itself. Stable air, and a smooth flight."
+    },
+    {
+     "at": 0.37,
+     "show": 0.5,
+     "text": "الشمس سخنت الأرض، فانتقل أسفل الخط الأزرق نحو الأدفأ. الأعلى لم يتغير.",
+     "text_en": "The sun has heated the ground, so the bottom of the blue line has moved toward warmer. The top has not changed."
+    },
+    {
+     "at": 0.505,
+     "show": 0.645,
+     "text": "الدفعة نفسها: الفقاعة تبقى أدفأ من جيرانها فتصعد وحدها حتى يلتقي الخطان. والطائرة تهتز.",
+     "text_en": "The same push: the bubble stays warmer than its neighbors, so it rises by itself until the two lines meet. The airplane is shaken."
+    },
+    {
+     "at": 0.757,
+     "show": 1,
+     "text": "ومع الرطوبة تبدأ الغيمة، والتكاثف يبطئ تبريد الفقاعة، فتبقى أدفأ وتصعد أعلى.",
+     "text_en": "With moisture a cloud begins, and condensation slows the cooling of the bubble, so it stays warmer and climbs higher."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يختلف الجواب؟",
+   "heading_en": "Why does the answer differ?",
+   "text": "الفقاعة تبرد بالمعدل نفسه دائماً تقريباً. الذي يتغير هو الهواء الذي تصعد فيه، أي سرعة نزول حرارته مع الارتفاع. وهذه السرعة في المتوسط {{fact:isa.temp_lapse}}، لكنها تختلف من يوم إلى يوم ومن طبقة إلى طبقة.\n\nحرارة تنزل ببطء مع الارتفاع: الفقاعة تصبح أبرد من جيرانها بسرعة، فالطبقة مستقرة. وأشدها استقراراً طبقة تزيد فيها الحرارة مع الارتفاع، وهي الانقلاب الحراري في الدرس P147.\n\nحرارة تنزل بسرعة مع الارتفاع: الفقاعة تبقى أدفأ من جيرانها، فالطبقة غير مستقرة.",
+   "text_en": "The bubble cools at almost the same rate every time. What changes is the air through which it rises, that is, how fast the temperature of that air falls with height. On average it is {{fact:isa.temp_lapse}}, but it differs from day to day and from layer to layer.\n\nTemperature that falls slowly with height: the bubble soon becomes colder than its neighbors, so the layer is stable. The most stable of all is a layer in which the temperature rises with height, and that is the inversion in lesson P147.\n\nTemperature that falls quickly with height: the bubble stays warmer than its neighbors, so the layer is unstable."
+  },
+  {
+   "type": "text",
+   "heading": "من يغير الاستقرار؟",
+   "heading_en": "What changes the stability?",
+   "text": "الشمس أولاً. تسخن الأرض في النهار فيسخن أسفل الطبقة وحده، ويزيد فرق الحرارة بين الأسفل والأعلى: يقل الاستقرار. وفي الليل تبرد الأرض ويبرد الأسفل: يزيد الاستقرار. ويكون هذا التغير أشد فوق اليابسة، وتحت سماء صافية، ومع هواء جاف وريح خفيفة.\n\nوالريح أيضاً: هواء بارد يعبر فوق أرض أدفأ يسخن من أسفله فيقل استقراره. وهواء دافئ يعبر فوق سطح أبرد يبرد من أسفله فيستقر.\n\nوالهواء الهابط في الضغط المرتفع، كما في الدرس P139، يزيد الاستقرار.",
+   "text_en": "The sun comes first. By day it heats the ground, only the bottom of the layer becomes warm, and the temperature difference between bottom and top grows: stability decreases. At night the ground cools and the bottom cools with it: stability increases. This change is strongest over land, under a clear sky, with dry air and a light wind.\n\nThe wind matters too: cold air that crosses warmer ground is heated from below and becomes less stable. Warm air that crosses a colder surface is cooled from below and becomes stable.\n\nAir that sinks in a high, as in lesson P139, increases the stability."
+  },
+  {
+   "type": "text",
+   "heading": "حين يكون الهواء رطباً",
+   "heading_en": "When the air is humid",
+   "text": "إذا وصلت الفقاعة إلى نقطة نداها ظهرت الغيمة، كما في الدرس P145. والتكاثف يطلق حرارة داخل الفقاعة، فتبرد بعدها بمعدل أبطأ. فتبقى أدفأ من جيرانها مدة أطول، وتصعد أعلى.\n\nلهذا قد يكون الهواء مستقراً ما دام جافاً، وغير مستقر بعد أن تبدأ الغيمة. ويسمى ذلك عدم الاستقرار المشروط (Conditional instability): يحتاج إلى دفعة توصله إلى ارتفاع التكاثف، ثم ينطلق وحده. ومن هنا تنمو الغيوم التي تصبح عواصف رعدية.",
+   "text_en": "When the bubble reaches its dew point, a cloud appears, as in lesson P145. Condensation releases heat inside the bubble, so from then on it cools more slowly. It stays warmer than its neighbors for longer, and it climbs higher.\n\nThat is why air can be stable as long as it is dry, and unstable once the cloud has begun. This is called conditional instability: it needs a push that brings it to the level of condensation, and then it goes on by itself. The clouds that become thunderstorms grow from this."
+  },
+  {
+   "type": "steps",
+   "title": "ماذا ترى من مقعدك؟",
+   "title_en": "What do you see from your seat?",
+   "items": [
+    "هواء مستقر: طيران أملس، وغيوم كالصفائح أو ضباب، ورؤية ضعيفة لأن الغبار والدخان لا يصعدان.",
+    "هواء غير مستقر: مطبات، وغيوم متكومة تنمو إلى الأعلى، وزخات، ورؤية جيدة بين الزخات.",
+    "هواء جاف غير مستقر: المطبات موجودة والسماء بلا غيمة واحدة. لا تنتظر الغيمة لتصدق."
+   ],
+   "items_en": [
+    "Stable air: a smooth ride, sheet-like clouds or fog, and poor visibility because dust and smoke cannot rise.",
+    "Unstable air: bumps, heaped clouds that grow upward, showers, and good visibility between the showers.",
+    "Dry unstable air: the bumps are there and the sky has not a single cloud. Do not wait for a cloud to believe it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "راقب حرارة الهواء الخارجي وأنت تصعد. إن نزلت أسرع من المتوسط فالطبقة أقل استقراراً، وتوقع مطبات. وإن نزلت ببطء، أو ثبتت، أو زادت، فالطبقة مستقرة.\n\nولأن النهار يهز الهواء، تكون دروس الهبوط الأولى أسهل في الصباح الباكر. وإن دخلت هواء خشناً فاخفض السرعة إلى ما دون سرعة المناورة. وهي في 172S عند الوزن الأقصى {{fact:speed.va_2550}}، وأقل منها عند وزن أخف. ثم حافظ على الوضعية، ولا تلاحق كل مطب بيدك.",
+   "text_en": "Watch the outside air temperature as you climb. If it falls faster than the average, the layer is less stable, and you can expect bumps. If it falls slowly, stays the same or rises, the layer is stable.\n\nBecause the daytime shakes the air, the first landing lessons are easier early in the morning. If you enter rough air, slow down below the maneuvering speed. In the 172S it is {{fact:speed.va_2550}} at maximum weight, and lower at a lighter weight. Then hold the attitude, and do not chase every bump with your hand."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: حرارة الهواء في اللوحة التقليدية، وعداد السرعة",
+   "label_en": "Show in the cockpit: the air temperature on the round-gauge panel, and the airspeed indicator",
+   "panel": "classic",
+   "hotspots": [
+    "clock_oat_voltmeter",
+    "asi"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "هواء الصباح أملس والرؤية فيه ضعيفة. وبعد الظهر تحسنت الرؤية وبدأت المطبات. هل السبب واحد؟",
+   "q_en": "The morning air is smooth and the visibility is poor. In the afternoon the visibility improves and the bumps begin. Is there one cause?",
+   "a_ar": "نعم. سخنت الشمس الأرض فقل الاستقرار. صار الهواء يصعد وينزل، فحمل الغبار والدخان إلى الأعلى وهز الطائرة أيضاً.",
+   "a_en": "Yes. The sun heated the ground and stability decreased. The air began to rise and sink, so it carried the dust and smoke upward and shook the airplane as well."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "قاعدة للحفظ",
+   "title_en": "A rule to remember",
+   "text": "المستقر: أملس ومعتم. غير المستقر: صافٍ ومتعب. لا يوجد هواء كامل؛ اختر وقتك حسب تدريب اليوم.",
+   "text_en": "Stable: smooth and murky. Unstable: clear and tiring. There is no perfect air; choose your time by what you are training today."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن الهواء الدافئ يصعد دائماً؛ المهم أن يكون أدفأ مما حوله عند الارتفاع نفسه. وأن تساوي بين «مستقر» و«جيد للطيران»؛ فالضباب والرهج يظهران في الهواء المستقر. وأن تحكم من السطح وحده وتنسى الطبقات فوقه.",
+   "text_en": "Thinking that warm air always rises; what matters is that it is warmer than the air around it at the same height. Taking \"stable\" to mean \"good for flying\"; fog and haze appear in stable air. Judging from the surface alone and forgetting the layers above it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ادفع فقاعة وقارن: أبرد من جيرانها تعود، وأدفأ منهم تصعد. الشمس على الأرض تقلل الاستقرار، والليل يزيده، والرطوبة تطيل الصعود. الغيوم والرؤية والمطبات تخبرك بالحالة، وحرارة الهواء في صعودك تؤكدها.",
+   "text_en": "Push a bubble and compare: colder than its neighbors, it goes back; warmer, it rises. Sun on the ground reduces stability, the night increases it, and moisture lengthens the climb. Clouds, visibility and bumps tell you the case, and the air temperature in your climb confirms it."
+  }
+ ],
+ "key_terms": [
+  "atmospheric_stability",
+  "air_parcel",
+  "lapse_rate",
+  "conditional_instability",
+  "temperature_inversion",
+  "convection",
+  "turbulence",
+  "cumulus_cloud",
+  "stratus_cloud"
+ ],
+ "facts_used": [
+  "awh.dry_rate",
+  "isa.temp_lapse",
+  "speed.va_2550"
+ ],
+ "parts": [],
+ "cockpit": [
+  "clock_oat_voltmeter",
+  "asi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "دُفعت فقاعة هواء إلى الأعلى فوجدت نفسها أبرد مما حولها. ماذا تفعل؟",
+   "q_en": "A bubble of air is pushed upward and finds itself colder than the air around it. What does it do?",
+   "choices_ar": [
+    "تصعد أسرع",
+    "تعود إلى الأسفل لأنها أثقل",
+    "تختفي",
+    "تسخن وتبقى مكانها"
+   ],
+   "choices_en": [
+    "It rises faster",
+    "It goes back down because it is heavier",
+    "It disappears",
+    "It warms up and stays there"
+   ],
+   "answer": 1,
+   "explain_ar": "الأبرد أكثف. عودتها هي معنى الهواء المستقر.",
+   "explain_en": "The colder air is denser. Its return is what stable air means."
+  },
+  {
+   "q_ar": "لماذا يقل استقرار الهواء بعد الظهر فوق أرض جافة؟",
+   "q_en": "Why does the air over dry ground become less stable in the afternoon?",
+   "choices_ar": [
+    "لأن الريح تتوقف",
+    "لأن الضغط يزيد",
+    "لأن الأرض تسخن أسفل الطبقة فتزيد سرعة نزول الحرارة مع الارتفاع",
+    "لأن الهواء في الأعلى يسخن أكثر"
+   ],
+   "choices_en": [
+    "Because the wind stops",
+    "Because the pressure rises",
+    "Because the ground heats the bottom of the layer, so the temperature falls faster with height",
+    "Because the air at the top warms more"
+   ],
+   "answer": 2,
+   "explain_ar": "الأسفل وحده يسخن، فيكبر الفرق بينه وبين الأعلى.",
+   "explain_en": "Only the bottom is heated, so the difference between it and the top grows."
+  },
+  {
+   "q_ar": "في صعودك تزيد حرارة الهواء الخارجي مع الارتفاع. ما حال هذه الطبقة؟",
+   "q_en": "In your climb the outside air temperature rises with height. What is this layer like?",
+   "choices_ar": [
+    "مستقرة جداً",
+    "غير مستقرة جداً",
+    "لا علاقة للحرارة بالاستقرار",
+    "ستتحول إلى عاصفة رعدية حالاً"
+   ],
+   "choices_en": [
+    "Very stable",
+    "Very unstable",
+    "Temperature has nothing to do with stability",
+    "It will turn into a thunderstorm at once"
+   ],
+   "answer": 0,
+   "explain_ar": "أي فقاعة تصعد فيها تصبح أبرد من جيرانها فوراً. هذا انقلاب حراري.",
+   "explain_en": "Any bubble that rises in it is at once colder than its neighbors. This is an inversion."
+  },
+  {
+   "q_ar": "ماذا يفعل التكاثف بفقاعة صاعدة؟",
+   "q_en": "What does condensation do to a rising bubble?",
+   "choices_ar": [
+    "يوقفها فوراً",
+    "يجعلها تبرد أسرع",
+    "لا يؤثر فيها",
+    "يطلق حرارة فتبرد أبطأ وقد تصعد أعلى"
+   ],
+   "choices_en": [
+    "It stops it at once",
+    "It makes it cool faster",
+    "It has no effect on it",
+    "It releases heat, so it cools more slowly and may climb higher"
+   ],
+   "answer": 3,
+   "explain_ar": "لهذا تنمو الغيوم الركامية بعد أن تبدأ.",
+   "explain_en": "That is why cumulus clouds grow once they have begun."
+  },
+  {
+   "q_ar": "سماء بلا غيوم، وظهيرة حارة، وأرض جافة. ماذا تتوقع عند الاقتراب؟",
+   "q_en": "A cloudless sky, a hot midday and dry ground. What do you expect on the approach?",
+   "choices_ar": [
+    "هواء أملس لأن السماء صافية",
+    "ضباباً كثيفاً",
+    "مطبات من هواء غير مستقر جاف",
+    "جليداً على الجناح"
+   ],
+   "choices_en": [
+    "Smooth air because the sky is clear",
+    "Thick fog",
+    "Bumps from dry unstable air",
+    "Ice on the wing"
+   ],
+   "answer": 2,
+   "explain_ar": "الصعود والهبوط يحدثان بلا غيمة إذا كان الهواء جافاً.",
+   "explain_en": "Air rises and sinks without a cloud when it is dry."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 13, Atmospheric Stability, pp. 13-1 to 13-9 and 13-11"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 12, Vertical Motion Effects, pp. 12-2 to 12-4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Atmospheric Stability, pp. 12-12 to 12-13; Air Masses, p. 12-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Airspeed Limitations, p. 2-4; Section 4, Maximum Recommended Turbulent Air Penetration Speed, p. 4-5 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الهواء الصاعد غير المشبع يبرد بنحو {{fact:awh.dry_rate}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

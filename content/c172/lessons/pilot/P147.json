@@ -1,0 +1,308 @@
+{
+ "id": "P147",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 147,
+ "title_ar": "الانقلاب الحراري",
+ "title_en": "Inversions",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف الانقلاب الحراري ويقول لماذا هو طبقة شديدة الاستقرار.",
+  "أن يذكر أربع طرق يتكون بها، ومنها الليلة الصافية الهادئة.",
+  "أن يشرح لماذا يُحبس تحته الدخان والغبار والرطوبة.",
+  "أن يتوقع تغير الريح والمطب القصير عند عبور قمته صعوداً ونزولاً."
+ ],
+ "objectives_en": [
+  "Define a temperature inversion, and say why it is a very stable layer.",
+  "Name four ways in which it forms, the clear calm night among them.",
+  "Explain why smoke, dust and moisture are trapped under it.",
+  "Expect a change of wind and a short bump when he crosses its top, in the climb and in the descent."
+ ],
+ "summary_ar": "في صباح بارد تصعد فتزيد الحرارة بدلاً من أن تنقص. هذا انقلاب حراري. هو غطاء لا تراه، يحبس تحته الدخان والرطوبة، وقد يخفي فوقه ريحاً مختلفة. هنا تتعلم كيف يولد، وكيف ينكسر، وأين ينتظرك.",
+ "summary_en": "On a cold morning you climb, and the temperature rises instead of falling. This is an inversion. It is a lid that you cannot see: it traps smoke and moisture below it, and it may hide a different wind above it. Here you learn how it is born, how it breaks, and where it waits for you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "الفجر، والسماء صافية، وكيس الريح لا يتحرك. فوق المدينة طبقة رمادية حافتها العليا مستوية كأنها قُصّت بمسطرة. تقلع، والهواء أملس، والرؤية أمامك سيئة. ثم تهتز الطائرة لحظات، وتتغير السرعة، وتخرج إلى سماء زرقاء.\n\nكل ما رأيته سببه شيء واحد: الحرارة زادت مع الارتفاع.",
+   "text_en": "It is dawn, the sky is clear, and the wind sock does not move. Over the town there is a gray layer whose upper edge is flat, as if it had been cut with a ruler. You take off, the air is smooth, and the visibility ahead is bad. Then the airplane shakes for a moment, the airspeed changes, and you come out into a blue sky.\n\nEverything that you saw has one cause: the temperature rose with height."
+  },
+  {
+   "type": "text",
+   "heading": "ما الانقلاب الحراري؟",
+   "heading_en": "What is an inversion?",
+   "text": "الحرارة تنقص مع الارتفاع في المتوسط، بنحو {{fact:isa.temp_lapse}}، كما في الدرس P134. الانقلاب الحراري (Temperature inversion) طبقة يحدث فيها العكس: كلما صعدت زادت الحرارة، حتى قمة الطبقة.\n\nتذكّر سؤال الدرس P146. فقاعة هواء تصعد في هذه الطبقة تبرد، وما حولها يزداد دفئاً. فتصبح أبرد من جيرانها فوراً وتعود. لذلك هي من أشد الطبقات استقراراً، والهواء داخلها أملس.",
+   "text_en": "On average the temperature falls with height, by about {{fact:isa.temp_lapse}}, as in lesson P134. A temperature inversion is a layer in which the opposite happens: the higher you go, the warmer it is, up to the top of the layer.\n\nRemember the question of lesson P146. A bubble of air that rises in this layer cools, while the air around it gets warmer. It is at once colder than its neighbors, and it goes back. So this is one of the most stable layers of all, and the air inside it is smooth."
+  },
+  {
+   "type": "steps",
+   "title": "كيف يولد؟",
+   "title_en": "How is it born?",
+   "items": [
+    "ليلة صافية هادئة فوق اليابسة: تفقد الأرض حرارتها بسرعة، ويبرد الهواء الذي يلامسها، وما فوقه بمئات قليلة من الأقدام يكاد لا يتغير. هذا انقلاب سطحي (Surface-based inversion).",
+    "وادٍ في الليل: الهواء البارد الأثقل يتجمع في القاع ويُحبس فيه.",
+    "جبهة: هواء دافئ يمتد فوق هواء بارد. سترى ذلك في الدرس P149.",
+    "ضغط مرتفع: هواء يهبط من أعلى فينضغط ويسخن، فيصنع طبقة دافئة فوقنا."
+   ],
+   "items_en": [
+    "A clear, calm night over land: the ground loses its heat quickly, the air that touches it cools, and the air a few hundred feet above hardly changes. This is a surface-based inversion.",
+    "A valley at night: the cold, heavier air gathers at the bottom and is trapped there.",
+    "A front: warm air spreads over cold air. You will see it in lesson P149.",
+    "A high: air sinks from above, is compressed and warms, and makes a warm layer above us."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "غطاء لا تراه",
+   "heading_en": "A lid that you cannot see",
+   "text": "لأن الهواء تحت القمة لا يستطيع الصعود، يبقى كل ما فيه تحتها: دخان، وغبار، ورهج، وبخار ماء. وإن كان الهواء رطباً ظهر ضباب أو غيمة طبقية منخفضة.\n\nلهذا ترى الدخان من مدخنة يصعد قليلاً ثم ينبسط أفقياً. حافته المستوية علامة ترسم لك الغطاء. فوقها رؤية ممتازة، وداخلها رؤية مائلة ضعيفة كما في الدرس P144. وقد لا ترى المطار إلا حين تكون فوقه تقريباً.",
+   "text_en": "Because the air below the top cannot rise, everything in it stays below: smoke, dust, haze and water vapor. If the air is humid, fog or a low sheet of stratus appears.\n\nThat is why you see smoke from a chimney rise a little and then spread out flat. Its level edge is a sign that draws the lid for you. Above it the visibility is excellent, and inside it the slanted view is poor, as in lesson P144. You may not see the airport until you are almost above it."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "night_lid",
+   "caption": "لون الهواء حرارته: الأزرق بارد والكهرماني أدفأ.",
+   "caption_en": "The color of the air is its temperature: blue is cold and amber is warmer.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "ليلة صافية هادئة: الأرض تفقد حرارتها، فيبرد الهواء الملامس لها، ويبقى ما فوقه أدفأ.",
+     "text_en": "A clear, calm night: the ground loses its heat, so the air that touches it cools and the air above it stays warmer."
+    },
+    {
+     "at": 0.21,
+     "show": 0.4,
+     "text": "الدخان يصعد قليلاً، ثم يجد فوقه هواء أدفأ منه فينبسط. هذا هو الغطاء.",
+     "text_en": "The smoke rises a little, then finds air above it that is warmer than itself, and spreads flat. This is the lid."
+    },
+    {
+     "at": 0.42,
+     "show": 0.545,
+     "text": "تقلع الطائرة عند الفجر، ومقياس حرارتها يزيد كلما صعدت. الهواء أملس والرؤية ضعيفة.",
+     "text_en": "The airplane takes off at dawn, and its thermometer goes up as it climbs. The air is smooth and the visibility is poor."
+    },
+    {
+     "at": 0.6,
+     "show": 0.76,
+     "text": "عند القمة ريح أقوى من التي على السطح: مطب قصير وتغير في السرعة، ثم هواء صافٍ.",
+     "text_en": "At the top the wind is stronger than at the surface: a short bump and a change of airspeed, then clear air."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "بعد ساعات تسخن الأرض، فيصعد الهواء من أسفل ويختلط، وينكسر الغطاء ويتبدد الدخان.",
+     "text_en": "Hours later the ground is warm, so air rises from below and mixes, the lid breaks and the smoke is carried away."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المفاجأة عند القمة",
+   "heading_en": "The surprise at the top",
+   "text": "الهواء تحت الغطاء مفصول عن الهواء الذي فوقه، فلكل منهما ريحه. قد تكون الريح على السطح ساكنة، وفوق القمة قوية. الحد بينهما مكان لقص الرياح (Wind shear)، وقد يصنع اضطراباً قصيراً في سماء صافية.\n\nعند الصعود تهتز لحظات وتتغير السرعة الجوية المبينة. وعند النزول ليلاً للاقتراب الأمر أهم: ريح أمامية قوية قد تختفي تحت القمة، فتنقص سرعتك الجوية. وعلاج ذلك في الدرس P143.",
+   "text_en": "The air under the lid is cut off from the air above it, so each has its own wind. The wind at the surface may be calm, and above the top it may be strong. The boundary between them is a place for wind shear, and it can make a short stretch of turbulence in a clear sky.\n\nIn the climb you are shaken for a moment and the indicated airspeed changes. In the descent for an approach at night it matters more: a strong headwind may disappear below the top, and your airspeed drops. Lesson P143 has the remedy."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "مطر يتجمد تحت هواء دافئ",
+   "title_en": "Rain that freezes under warm air",
+   "text": "إذا كان السطح تحت درجة التجمد وفوقه طبقة أدفأ، فقد ينزل المطر من الطبقة الدافئة ويتجمد على طائرتك. حبات جليد صغيرة على الأرض قد تعني أن المطر المتجمد فوقك. لا تصعد لتجرب؛ راجع الدرس P049.",
+   "text_en": "If the surface is below freezing and there is a warmer layer above it, rain may fall from the warm layer and freeze on your airplane. Small pellets of ice at the ground may mean that there is freezing rain above you. Do not climb to find out; see lesson P049."
+  },
+  {
+   "type": "text",
+   "heading": "كيف ينكسر؟",
+   "heading_en": "How does it break?",
+   "text": "الشمس تسخن الأرض، والأرض تسخن الهواء من أسفل. تبدأ فقاعات صغيرة بالصعود، ويرتفع الهواء المخلوط شيئاً فشيئاً حتى يصل إلى الغطاء ويمحوه. عندها يتبدد الدخان، وتتحسن الرؤية، وتبدأ المطبات.\n\nغيوم سميكة فوق الطبقة تؤخر ذلك لأنها تحجب الشمس. وفي يوم قصير بارد قد يبقى الغطاء إلى الظهر أو أكثر.",
+   "text_en": "The sun heats the ground, and the ground heats the air from below. Small bubbles begin to rise, and the mixed air grows upward little by little until it reaches the lid and wipes it out. Then the smoke is carried away, the visibility improves, and the bumps begin.\n\nThick clouds above the layer delay this because they block the sun. On a short, cold day the lid may last until noon or longer."
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "مجس حرارة الهواء الخارجي هو كاشف الانقلاب عندك. بعد الإقلاع راقب الرقم: إن زاد وأنت تصعد فأنت داخل الطبقة، وحين يعود إلى النقصان تكون قد عبرت قمتها. احفظ هذا الارتفاع؛ ستعبره مرة ثانية في طريق النزول.\n\nولا تندهش إن قل معدل الصعود قليلاً عند دخول الهواء الأدفأ؛ فهو أقل كثافة، والمحرك والجناح يعطيان فيه أقل. راجع الدرس P040.",
+   "text_en": "The outside air temperature probe is your inversion detector. After takeoff watch the number: if it rises while you climb, you are inside the layer, and when it begins to fall again you have crossed its top. Remember this altitude; you will cross it a second time on the way down.\n\nDo not be surprised if the rate of climb drops a little when you enter the warmer air; it is less dense, and the engine and the wing give less in it. See lesson P040."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: مجس حرارة الهواء والشاشات التي تعرض الرقم",
+   "label_en": "Show on the model: the air temperature probe and the displays that show the number",
+   "parts": [
+    "oat_probe",
+    "g1000_displays_gi275"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "الريح على المدرج ساكنة قبل الفجر، والحرارة زادت في الصعود الأول. ماذا تتوقع في طريق العودة؟",
+   "q_en": "The wind on the runway is calm before dawn, and the temperature rose in your first climb. What do you expect on the way back?",
+   "a_ar": "رؤية أضعف تحت القمة، وتغيراً في الريح عند عبورها، فأراقب السرعة هناك وأكون مستعداً لزيادة القدرة أو لإعادة المحاولة.",
+   "a_en": "Poorer visibility below the top, and a change of wind as I cross it. So I watch the airspeed there, and I am ready to add power or to go around."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقرأ ريحاً ساكنة على السطح فتظنها ساكنة في كل ارتفاع. وأن تفسر الهواء الأملس بأنه علامة جو جيد. وأن تنزل في الطبقة المعتمة بلا خطة لمطار بديل. وأن تظن أن الانقلاب يحدث على السطح فقط.",
+   "text_en": "Reading a calm wind at the surface and thinking that it is calm at every height. Taking smooth air as a sign of good weather. Descending into the murky layer without a plan for an alternate airport. Thinking that an inversion happens only at the surface."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الانقلاب الحراري طبقة تزيد فيها الحرارة مع الارتفاع. يولد في ليلة صافية هادئة، أو في وادٍ، أو مع جبهة، أو تحت هواء هابط. داخله هواء أملس ورؤية ضعيفة، وعند قمته ريح مختلفة. تكشفه بمجس الحرارة وبدخان ينبسط، وتكسره الشمس.",
+   "text_en": "An inversion is a layer in which the temperature rises with height. It is born on a clear, calm night, in a valley, with a front, or under sinking air. Inside it the air is smooth and the visibility poor, and at its top the wind is different. You find it with the temperature probe and by smoke that spreads flat, and the sun breaks it."
+  }
+ ],
+ "key_terms": [
+  "temperature_inversion",
+  "surface_based_inversion",
+  "atmospheric_stability",
+  "wind_shear",
+  "haze",
+  "radiation_fog",
+  "stratus_cloud",
+  "freezing_rain",
+  "outside_air_temperature"
+ ],
+ "facts_used": [
+  "isa.temp_lapse"
+ ],
+ "parts": [
+  "oat_probe",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يحدث للحرارة داخل طبقة الانقلاب كلما صعدت؟",
+   "q_en": "What happens to the temperature inside an inversion as you climb?",
+   "choices_ar": [
+    "تنقص بسرعة",
+    "تنقص ببطء",
+    "تبقى صفراً",
+    "تزيد حتى قمة الطبقة"
+   ],
+   "choices_en": [
+    "It falls quickly",
+    "It falls slowly",
+    "It stays at zero",
+    "It rises up to the top of the layer"
+   ],
+   "answer": 3,
+   "explain_ar": "الزيادة مع الارتفاع هي تعريف الانقلاب الحراري.",
+   "explain_en": "A rise with height is what the word inversion means."
+  },
+  {
+   "q_ar": "أي ليلة تصنع انقلاباً سطحياً قوياً فوق اليابسة؟",
+   "q_en": "Which night makes a strong surface-based inversion over land?",
+   "choices_ar": [
+    "غائمة وعاصفة",
+    "صافية وريحها خفيفة",
+    "ممطرة",
+    "أي ليلة بلا فرق"
+   ],
+   "choices_en": [
+    "Cloudy and windy",
+    "Clear with a light wind",
+    "Rainy",
+    "Any night, there is no difference"
+   ],
+   "answer": 1,
+   "explain_ar": "الأرض تفقد حرارتها إلى السماء الصافية، والهواء الهادئ لا يختلط بما فوقه.",
+   "explain_en": "The ground loses its heat to the clear sky, and the quiet air does not mix with the air above it."
+  },
+  {
+   "q_ar": "لماذا ينبسط دخان المدخنة أفقياً تحت الانقلاب؟",
+   "q_en": "Why does chimney smoke spread out flat under an inversion?",
+   "choices_ar": [
+    "يصبح أبرد مما حوله فيتوقف صعوده",
+    "الريح تدفعه إلى الأسفل دائماً",
+    "الدخان ثقيل كالرمل",
+    "الشمس تجذبه"
+   ],
+   "choices_en": [
+    "It becomes colder than the air around it and stops rising",
+    "The wind always pushes it down",
+    "Smoke is as heavy as sand",
+    "The sun attracts it"
+   ],
+   "answer": 0,
+   "explain_ar": "الهواء الذي فوقه أدفأ وأخف، فلا يجد الدخان قوة تصعد به.",
+   "explain_en": "The air above it is warmer and lighter, so nothing carries the smoke upward."
+  },
+  {
+   "q_ar": "في نزولك ليلاً تعبر قمة انقلاب، وفوقها ريح أمامية قوية وتحتها هواء ساكن. ماذا يحدث أولاً؟",
+   "q_en": "In a night descent you cross the top of an inversion, with a strong headwind above it and calm air below. What happens first?",
+   "choices_ar": [
+    "ترتفع السرعة الجوية المبينة",
+    "لا يتغير شيء",
+    "تنقص السرعة الجوية المبينة",
+    "يتوقف المحرك"
+   ],
+   "choices_en": [
+    "The indicated airspeed rises",
+    "Nothing changes",
+    "The indicated airspeed falls",
+    "The engine stops"
+   ],
+   "answer": 2,
+   "explain_ar": "فقدت الريح الأمامية ولم تتغير سرعتك الأرضية بعد. هذا قص رياح.",
+   "explain_en": "You lost the headwind, and your groundspeed has not changed yet. This is wind shear."
+  },
+  {
+   "q_ar": "ما الذي يكسر الانقلاب السطحي عادة؟",
+   "q_en": "What usually breaks a surface-based inversion?",
+   "choices_ar": [
+    "برودة أول الليل",
+    "تسخين الشمس للأرض",
+    "زيادة الدخان",
+    "هبوط الطائرات"
+   ],
+   "choices_en": [
+    "The cooling of the early night",
+    "The sun heating the ground",
+    "More smoke",
+    "Airplanes that land"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء يسخن من أسفل ويختلط صعوداً حتى يمحو الطبقة.",
+   "explain_en": "The air is heated from below and mixes upward until it wipes out the layer."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Inversion, p. 12-13; Precipitation (ice pellets), p. 12-17"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 5, Temperature Inversion, p. 5-12"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 19, Wind Shear Turbulence and Temperature Inversion, pp. 19-5 to 19-6"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 13, processes that change stability, pp. 13-8 to 13-9; Chapter 17, Subtropical High-Pressure Belts, p. 17-2"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 18, Haze and Smoke, p. 18-9; Dust Storm, p. 18-10"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
