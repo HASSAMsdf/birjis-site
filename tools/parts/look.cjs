@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Pictures of the 3D model's parts, without a build: for each part id three pictures (in its place, its close-up in amber, taken out with its
 // parent), its triangles, its box in millimetres, and what is wrong (no mesh, no explode, far from its parent, too heavy).
-// usage: node tools/parts/look.cjs <id,id,…|new> --out <folder> [--place=wing|fuselage|tail|gear|cabin|panel|controls|engine|powerplant|fuel] [--dir=x,y,z] (where the camera stands from the part, model axes; +X nose, +Y up, +Z right)
+// usage: node tools/parts/look.cjs <id,id,…|new> --out <folder> [--place=wing|fuselage|tail|gear|cabin|panel|controls|engine|powerplant|fuel|valvetrain|oil|servo|ignition, or several with commas between] [--dir=x,y,z] (where the camera stands from the part, model axes; +X nose, +Y up, +Z right)
 // --inside: for a part in the engine, a tank or a strut: everything round it is glass, its parent a little less so. --together: also parts-all.png, all the ids at once in their places from three sides, the rest as glass
 // --place: build with the parts of that file only (another file that is half written then does no harm). env NODE_PATH=$(npm root -g) for Playwright. `new`: every part made in site/v2/viewer/parts/
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path'), esbuild = require('esbuild');
@@ -41,7 +41,7 @@ window.shots = (id, dir, inside) => { const g = P[id]; if (!g) return { id, err:
 window.ok = 1;`;
 (async () => { fs.mkdirSync(OUT, { recursive: true });
   const js = (await esbuild.build({ stdin: { contents: page, resolveDir: ROOT, loader: 'js' }, absWorkingDir: ROOT, bundle: true, write: false, format: 'esm', alias: { three: path.join(ROOT, 'node_modules/three-v2') },
-    plugins: place ? [{ name: 'place', setup(b) { b.onLoad({ filter: /viewer[\\/]parts[\\/]index\.js$/ }, () => ({ contents: `import { ${place} } from "./${place}.js"; export const DETAILS = [${place}];`, loader: 'js' })); } }] : [] })).outputFiles[0].text;
+    plugins: place ? [{ name: 'place', setup(b) { b.onLoad({ filter: /viewer[\\/]parts[\\/]index\.js$/ }, () => ({ contents: `${place.split(',').map((p) => `import { ${p} } from "./${p}.js";`).join(' ')} export const DETAILS = [${place}];`, loader: 'js' })); } }] : [] })).outputFiles[0].text;
   const srv = http.createServer((q, s) => { const f = q.url === '/b.js'; s.writeHead(200, { 'Content-Type': f ? 'text/javascript' : 'text/html; charset=utf-8' }); s.end(f ? js : '<!doctype html><meta charset=utf8><script type=module src=/b.js></script>'); }); await new Promise((o) => srv.listen(0, '127.0.0.1', o));
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await b.newPage({ viewport: { width: 1300, height: 900 } }), errs = []; pg.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 600))); pg.on('console', (m) => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errs.push(m.text().slice(0, 300)); });
   await pg.goto(`http://127.0.0.1:${srv.address().port}/`); await pg.waitForFunction('window.ok', null, { timeout: 30000 }).catch(() => {}); if (errs.length) { console.log(errs.join('\n')); process.exit(1); }
