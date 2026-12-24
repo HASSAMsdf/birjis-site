@@ -1,0 +1,105 @@
+{
+ "id": "fuel_cap_placard",
+ "no": 123,
+ "section": 1,
+ "group": "N",
+ "ata": "11",
+ "name_ar": "لوحة بيانات فتحة الوقود",
+ "name_en": "Fuel filler placard",
+ "function_ar": "لوحة إرشادية بجانب غطاء الوقود تقول أي وقود يُوضع في الخزان وكم يتسع.",
+ "function_en": "A placard beside the fuel cap that says which fuel goes into the tank and how much it holds.",
+ "description_ar": "لوحة بيانات فتحة الوقود (Fuel filler placard, ATA 11) هي آخر ما يقرؤه من يزود الطائرة قبل أن يفتح الغطاء. تقول شيئين: نوع الوقود المسموح، وهو بنزين الطيران 100LL أو رتبة 100 على الأقل، والسعة القابلة للاستعمال، وهي {{fact:fuel.usable_per_tank}} في كل خزان. وتذكر أيضاً كمية أقل، وهي {{fact:fuel.reduced_usable_per_tank}}، حين يصل الوقود إلى أسفل المؤشر داخل الفتحة؛ وهذا يفيد من يريد حمولة أكبر ووقوداً أقل. اللوحة جزء من حدود التشغيل، فلا تُنزع ولا تُغطى بطلاء. ووجود وقود خاطئ في الخزان قد يوقف المحرك بعد الإقلاع. مثال من الساحة: عادت الطائرة من الطلاء واللوحة اليمنى مفقودة. سأل عامل التزويد: أي وقود؟ أجابه الطالب من دليل الطائرة، ثم سجّل العطل حتى تُركّب لوحة جديدة.",
+ "description_en": "The fuel filler placard (ATA 11) is the last thing that whoever fuels the airplane reads before opening the cap. It says two things: the fuel that is allowed, which is 100LL aviation gasoline or at least grade 100, and the usable capacity, which is {{fact:fuel.usable_per_tank}} in each tank. It also gives a smaller quantity, {{fact:fuel.reduced_usable_per_tank}}, when the fuel reaches the bottom of the indicator inside the opening; this helps anyone who wants more load and less fuel. The placard is part of the operating limitations, so it is not removed or painted over. The wrong fuel in the tank may stop the engine after takeoff. A ramp example: the airplane came back from painting with the right placard missing. The fueler asked: which fuel? The student answered from the airplane's manual, then recorded the fault so that a new placard would be fitted.",
+ "location_ar": "على السطح العلوي لكل جناح، قرب غطاء تعبئة الوقود.",
+ "location_en": "On the upper surface of each wing, near the fuel filler cap.",
+ "mesh_nodes": [
+  "fuel_cap_placard"
+ ],
+ "camera": {
+  "pos": [
+   0.37,
+   2.38,
+   1.02
+  ],
+  "target": [
+   0.12,
+   2.07,
+   0.88
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن لوحة موجودة عند كل فتحة، على الجناحين.",
+  "اقرأها كاملة: لا حرف ممحو ولا رقم باهت من الشمس أو الوقود.",
+  "تأكد أن حوافها ملتصقة أو مثبتة ولا ترتفع عن القشرة.",
+  "بعد طلاء أو إصلاح في الجناح تأكد أن اللوحة أُعيدت إلى مكانها.",
+  "طابق نص اللوحة الجديدة مع قسم الحدود في دليل الطائرة نفسها."
+ ],
+ "inspection_en": [
+  "Make sure that there is a placard at each opening, on both wings.",
+  "Read all of it: no worn-off letter and no number faded by the sun or by fuel.",
+  "Make sure that its edges are bonded or fixed and do not lift from the skin.",
+  "After painting or repair of the wing, make sure that the placard has been put back in its place.",
+  "Match the text of a new placard with the limitations section of that airplane's own manual."
+ ],
+ "pilot_notes_ar": [
+  "قف مع عامل التزويد واقرأ معه نوع الوقود من اللوحة قبل فتح الغطاء.",
+  "تأكد أن سلك الربط الكهربائي موصول قبل أن يُفتح الغطاء.",
+  "لا تعتمد على الرقم وحده: انظر إلى الوقود داخل الخزان وخذ عينة وتأكد أنها نظيفة وبلون الوقود المطلوب."
+ ],
+ "pilot_notes_en": [
+  "Stand with the fueler and read the fuel type from the placard together before the cap is opened.",
+  "Make sure that the bonding wire is connected before the cap is opened.",
+  "Do not rely on the number alone: look at the fuel inside the tank, and take a sample and make sure that it is clean and has the color of the required fuel."
+ ],
+ "related": [
+  "fuel_filler_cap",
+  "fuel_tank",
+  "refuel_step"
+ ],
+ "lessons": [
+  "E025",
+  "E026",
+  "E027",
+  "P070",
+  "P020",
+  "P069"
+ ],
+ "facts_used": [
+  "fuel.usable_per_tank",
+  "fuel.reduced_usable_per_tank"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, p. 2-21; Section 4, p. 4-9"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, p. 2-13"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-33, p. 8-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, pp. 14-6 to 14-7 and 14-51 to 14-55"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع اللوحة خلف الغطاء مباشرة، ومقاسها وعدد أسطرها.",
+   "reason": "المصدر يقول قرب غطاء الفتحة فقط؛ المكان والمقاس من اختيار الرسم، وأسطر اللوحة في المجسّم خطوط بلا نص مقروء."
+  },
+  {
+   "claim_ar": "نص اللوحة وأرقامها لكل نسخة من الطائرة.",
+   "reason": "النص من دليل طراز 172S NAV III ومن الدليل الأقدم للطراز 172S؛ تُطابق اللوحة مع دليل الطائرة نفسها، وقد يختلف نوع الوقود المسموح بعد تعديل رسمي على الطائرة."
+  }
+ ]
+}

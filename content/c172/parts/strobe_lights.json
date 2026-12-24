@@ -1,0 +1,105 @@
+{
+ "id": "strobe_lights",
+ "no": 117,
+ "section": 1,
+ "group": "N",
+ "ata": "33",
+ "name_ar": "الأضواء الوامضة لمنع التصادم",
+ "name_en": "Anti-collision strobe lights",
+ "function_ar": "ضوءان على طرفي الجناح يعطيان ومضات بيضاء قصيرة وقوية حتى يلاحظ الآخرون الطائرة من بعيد.",
+ "function_en": "Two lights on the wingtips that give short, strong white flashes so that others notice the airplane from far away.",
+ "description_ar": "الأضواء الوامضة لمنع التصادم (Anti-collision strobe lights, ATA 33) ضوء على كل طرف من طرفي الجناح، خلف ضوء الملاحة مباشرة وأبرز منه إلى الخارج. ضوء الملاحة يقول أين جانب الطائرة، والوميض يقول: انتبه، هنا طائرة. في النوع التقليدي تشحن وحدة قدرة مكثفاً، ثم يتفرغ بجهد عالٍ في أنبوب مغلق فيه غاز الزينون، فيلمع لحظة. وتعمل مع المنارة التي فوق الذيل، وهي ضوء آخر لمنع التصادم. ودليل طراز 172S NAV III يطلب نظام الوميض في كل أنواع التشغيل، نهاراً وليلاً. لكن لها حداً مهماً: لا تُستعمل داخل السحاب، لأن الومضات ترتد من قطرات الماء وقد تسبب دواراً وفقدان الإحساس بالاتجاه، وخصوصاً ليلاً. مثال من الساحة: كان الطالب يدرج ليلاً خلف طائرة أخرى وأضواؤه الوامضة تعمل. طلب منه المدرب إطفاءها حتى لا يبهر الطيار الآخر، ثم شغّلها قبل الإقلاع.",
+ "description_en": "The anti-collision strobe lights (ATA 33) are one light on each wingtip, right behind the navigation light and standing out further than it. The navigation light says which side of the airplane this is, and the flash says: look out, there is an airplane here. In the traditional type a power supply charges a capacitor, which then discharges at high voltage into a sealed tube of xenon gas, and the tube lights up for an instant. They work together with the beacon on top of the tail, which is another anti-collision light. The manual of the 172S NAV III model requires the strobe system for every kind of operation, day and night. But they have an important limit: they are not used inside cloud, because the flashes bounce back from the water droplets and may cause vertigo and a loss of orientation, especially at night. A ramp example: a student was taxiing at night behind another airplane with his strobes on. The instructor asked him to turn them off so as not to dazzle the other pilot, then he turned them on before takeoff.",
+ "location_ar": "على طرفي الجناح، ضوء على كل طرف خلف ضوء الملاحة مباشرة.",
+ "location_en": "On the two wingtips, one light on each tip right behind the navigation light.",
+ "mesh_nodes": [
+  "strobe_lights"
+ ],
+ "camera": {
+  "pos": [
+   11.2,
+   10.98,
+   -14.85
+  ],
+  "target": [
+   0.31,
+   2.07,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.18,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل المفتاح وتأكد من بعيد أن الطرفين يومضان؛ طرف واحد لا يومض عطل يُبلَّغ.",
+  "افحص الغطاء الشفاف: لا شرخ ولا رطوبة ولا اسوداد في الأنبوب.",
+  "تأكد أن الضوء وقاعدته ثابتان، وأن الأسلاك والأرضي بلا ارتخاء.",
+  "قبل فك أي وحدة اقطع القدرة وانتظر الوقت الذي يحدده صانعها حتى يفرغ المكثف.",
+  "بعد الإصلاح جرّب الضوءين معاً مع بقية الأضواء."
+ ],
+ "inspection_en": [
+  "Turn on the switch and make sure from a distance that both tips flash; one tip that does not flash is a fault to report.",
+  "Inspect the clear cover: no crack, no moisture and no blackening of the tube.",
+  "Make sure that the light and its base are secure and that the wires and the ground connection are not loose.",
+  "Before removing any unit, turn off the power and wait the time its manufacturer specifies for the capacitor to discharge.",
+  "After a repair, test both lights together with the rest of the lights."
+ ],
+ "pilot_notes_ar": [
+  "أطفئ الوميض على الأرض إذا كان يبهر العاملين أو طياراً آخر، وأطفئه عند دخول السحاب.",
+  "تشغيله قبل الإقلاع بند في قائمة الفحص؛ لا تعتمد على الذاكرة.",
+  "لا تنظر إلى الضوء من قرب وهو يعمل."
+ ],
+ "pilot_notes_en": [
+  "Turn off the strobes on the ground if they dazzle ground crew or another pilot, and turn them off when entering cloud.",
+  "Turning them on before takeoff is an item in the checklist; do not rely on memory.",
+  "Do not look at the light from close up while it is on."
+ ],
+ "related": [
+  "wingtip",
+  "navigation_lights",
+  "beacon_light"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P068",
+  "P075",
+  "P066"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 2, p. 2-14; Section 4, p. 4-18; Figure 1-1, p. 1-3"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-101 and Figure 9-174"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الومضات بيضاء، والضوء من النوع الذي يعمل بمكثف وأنبوب زينون.",
+   "reason": "دليل الطائرة يذكر ضوءاً وامضاً على كل طرف ولا يذكر لونه ولا نوعه؛ الوصف من كتاب AF وللنوع التقليدي. قد تكون الطائرة الأحدث بأضواء LED؛ يُطابق مع وثائق الطائرة."
+  },
+  {
+   "claim_ar": "الضوء خلف ضوء الملاحة مباشرة وأبرز منه إلى الخارج.",
+   "reason": "قيس تقريباً من رسم المناظر (Figure 1-1) في دليل المعلومات، لا من نص. شكل الغطاء الشفاف، والقاعدة المشتركة مع ضوء الملاحة، على مثال صورة طرف الجناح في كتاب AF (Figure 9-174) لا من صورة لهذه الطائرة."
+  },
+  {
+   "claim_ar": "مكان وحدة القدرة.",
+   "reason": "لم تجده المصادر المتاحة ولذلك لم يُكتب؛ يُحسم من دليل الصيانة."
+  }
+ ]
+}

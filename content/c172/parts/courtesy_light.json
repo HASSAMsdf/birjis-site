@@ -1,0 +1,100 @@
+{
+ "id": "courtesy_light",
+ "no": 118,
+ "section": 1,
+ "group": "N",
+ "ata": "33",
+ "name_ar": "ضوء الخدمة تحت الجناح",
+ "name_en": "Underwing courtesy light",
+ "function_ar": "ضوء غاطس في السطح السفلي لكل جناح ينير الأرض عند باب المقصورة لمن يركب أو ينزل ليلاً.",
+ "function_en": "A light let into the lower surface of each wing that lights the ground by the cabin door for anyone getting in or out at night.",
+ "description_ar": "ضوء الخدمة تحت الجناح (Underwing courtesy light, ATA 33) ليس من أضواء الطيران، بل ضوء راحة وأمان على الأرض. في كل جناح ضوء واحد، مثبت داخل السطح السفلي حتى لا يبرز في الهواء، ويوجه نوره نحو منطقة الباب. فالمقاعد عالية وبجانب الباب دعامة وعجلة، ومن ينزل في الظلام قد يتعثر. ومفتاحه ليس مع مفاتيح الأضواء الخارجية: هو زر الضوء الخلفي في سقف المقصورة نفسه، ضغطة تشغّل وضغطة ثانية تطفئ. ولهذا يضيء معه ضوء السقف الخلفي. وهذا الاشتراك يفيد في البحث عن العطل: إن لم يعمل الاثنان فالسبب غالباً في المصدر أو المفتاح، وإن لم يعمل واحد فقط فالسبب غالباً في مصباحه. مثال من الساحة: نزل الركاب ليلاً ونسي الطالب الزر مضغوطاً. رأى المدرب بقعة ضوء على الأرض تحت الجناح، فأطفأه قبل أن يترك الطائرة.",
+ "description_en": "The underwing courtesy light (ATA 33) is not one of the lights for flight; it is a light for comfort and safety on the ground. There is one light in each wing, mounted inside the lower surface so that it does not stick out into the air, and it sends its light toward the door area. The seats are high, and beside the door there are a strut and a wheel, so anyone getting out in the dark may trip. Its switch is not with the exterior light switches: it is the same button as the rear light in the cabin ceiling, one press for on and a second press for off. That is why the rear ceiling light comes on with it. This sharing helps in finding a fault: if neither works, the cause is usually in the supply or the switch, and if only one does not work, the cause is usually its own lamp. A ramp example: passengers got out at night and a student forgot the button on. The instructor saw a patch of light on the ground under the wing and turned it off before leaving the airplane.",
+ "location_ar": "في السطح السفلي لكل جناح، إلى الخارج قليلاً من باب المقصورة، بين الجسم والدعامة.",
+ "location_en": "In the lower surface of each wing, a little outboard of the cabin door, between the fuselage and the strut.",
+ "mesh_nodes": [
+  "courtesy_light"
+ ],
+ "camera": {
+  "pos": [
+   -0.11,
+   1.57,
+   1.5
+  ],
+  "target": [
+   -0.26,
+   1.89,
+   1.27
+  ]
+ },
+ "explode": [
+  0,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط الزر وتأكد أن الضوءين تحت الجناحين وضوء السقف الخلفي تعمل كلها.",
+  "افحص الغطاء: لا شرخ ولا رطوبة ولا بقعة سوداء من الحرارة.",
+  "تأكد أن الإطار ومساميره ثابتة ومستوية مع قشرة الجناح.",
+  "ابحث حول الضوء عن بقعة زرقاء؛ الوقود قريب، والبقعة الزرقاء قد تدل على تسرب.",
+  "إذا لم يعمل ضوء واحد فابدأ بالمصباح، وإذا لم يعمل أي منها فابدأ بالقاطع والمفتاح."
+ ],
+ "inspection_en": [
+  "Press the button and make sure that both lights under the wings and the rear ceiling light all work.",
+  "Inspect the cover: no crack, no moisture and no dark spot from heat.",
+  "Make sure that the rim and its screws are secure and flush with the wing skin.",
+  "Look around the light for a blue stain; fuel is near, and a blue stain may point to a leak.",
+  "If one light does not work, start with the lamp, and if none of them works, start with the circuit breaker and the switch."
+ ],
+ "pilot_notes_ar": [
+  "أطفئه بعد نزول الركاب؛ الضوء المنسي يستهلك البطارية.",
+  "لا تعتبره من أضواء الطيران الليلي؛ هو لا يدل الطائرات الأخرى عليك.",
+  "استعمله لتري الراكب الدعامة والعجلة قبل أن ينزل."
+ ],
+ "pilot_notes_en": [
+  "Turn it off after the passengers have got out; a forgotten light uses up the battery.",
+  "Do not count it as one of the lights for night flying; it does not show you to other airplanes.",
+  "Use it to show the passenger the strut and the wheel before he gets out."
+ ],
+ "related": [
+  "wing_skin",
+  "cabin_door",
+  "landing_taxi_lights",
+  "navigation_lights"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 6, p. 6-22"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-54 to 7-55 and 7-57"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ضوء واحد في كل جناح.",
+   "reason": "نص الدليل يمكن أن يُفهم ضوءين في كل جناح؛ لكن قائمة المعدات تقول مجموعة من ضوءين، والدليل الأقدم يعدّ الضوءين مع ضوء السقف الخلفي ثلاثة أضواء."
+  },
+  {
+   "claim_ar": "موضع الضوء إلى الخارج قليلاً من باب المقصورة، بين الجسم والدعامة.",
+   "reason": "الدليل يقول إن الضوء في السطح السفلي وينير منطقة الباب، وقائمة المعدات تعطي ذراعاً يقع فوق الجزء الخلفي من الباب؛ أما بُعده عن الجسم فمن اختيار الرسم. رسم المناظر (Figure 1-1) يضع لوح خزان الوقود في هذا الجزء من الجناح، فقد يكون الضوء أمام الخزان أو خلفه؛ يُحسم من صور الطائرة أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "الشكل الدائري والإطار ومساميره.",
+   "reason": "من اختيار الرسم؛ المصدر يقول إن الضوء غاطس في السطح السفلي فقط."
+  },
+  {
+   "claim_ar": "الترتيب المقترح لتتبع العطل: المصباح أو المصدر.",
+   "reason": "استنتاج من اشتراك الأضواء بمفتاح واحد؛ يُطابق مع مخطط الأسلاك في دليل الصيانة."
+  }
+ ]
+}

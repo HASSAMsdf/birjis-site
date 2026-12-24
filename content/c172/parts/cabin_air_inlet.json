@@ -1,0 +1,95 @@
+{
+ "id": "cabin_air_inlet",
+ "no": 120,
+ "section": 1,
+ "group": "N",
+ "ata": "21",
+ "name_ar": "مدخل هواء المقصورة عند جذر الجناح",
+ "name_en": "Wing root cabin air inlet",
+ "function_ar": "فتحة في الحافة الأمامية لكل جناح قرب الجسم تُدخل هواءً خارجياً نقياً إلى مخارج التهوية في المقصورة.",
+ "function_en": "An opening in the leading edge of each wing near the fuselage that brings fresh outside air to the ventilation outlets in the cabin.",
+ "description_ar": "مدخل هواء المقصورة عند جذر الجناح (Wing root cabin air inlet, ATA 21) فتحة صغيرة تواجه الهواء القادم. حركة الطائرة نفسها تدفع الهواء إلى الداخل، ولذلك يكون التدفق ضعيفاً والطائرة واقفة، ويقوى مع السرعة. يذهب الهواء إلى مخارج قابلة للتعديل، منها مخرج قرب كل زاوية عليا من الزجاج الأمامي، ومخرجان للمقعد الخلفي. يفتحها الراكب ويوجهها بيده. وهذه التهوية منفصلة عن مقبضي التدفئة والهواء في لوحة القيادة، وهواؤها لا يمر على العادم. ولهذا يفيد فتحها مع إغلاق التدفئة إذا شممت رائحة عادم أو شككت بأول أكسيد الكربون. مثال من الساحة: قال الطالب إن المخرج الأيمن لا يعطي هواءً والأيسر يعمل. لم يفك المخرج أولاً، بل نظر إلى الحافة الأمامية فوجد عشاً من الطين يسد الفتحة اليمنى، فأبلغ الصيانة لتنظيفها.",
+ "description_en": "The wing root cabin air inlet (ATA 21) is a small opening that faces the oncoming air. The motion of the airplane itself pushes the air in, so the flow is weak while the airplane is standing still and grows stronger with speed. The air goes to adjustable outlets, among them one near each upper corner of the windshield, and two for the rear seat. The occupant opens and aims them by hand. This ventilation is separate from the heat and air knobs on the instrument panel, and its air does not pass over the exhaust. That is why opening it, with the heat shut off, helps if you smell exhaust or suspect carbon monoxide. A ramp example: a student said that the right outlet gave no air while the left one worked. He did not take the outlet apart first; he looked at the leading edge and found a mud nest blocking the right opening, and reported it to maintenance for cleaning.",
+ "location_ar": "في الحافة الأمامية لكل جناح، قريباً من جانب المقصورة وإلى الداخل من الدعامة.",
+ "location_en": "In the leading edge of each wing, close to the side of the cabin and inboard of the strut.",
+ "mesh_nodes": [
+  "cabin_air_inlet"
+ ],
+ "camera": {
+  "pos": [
+   1.01,
+   2,
+   0.91
+  ],
+  "target": [
+   0.62,
+   1.95,
+   0.77
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر داخل الفتحتين: لا عش ولا حشرات ولا ورق ولا بقايا شمع أو طلاء.",
+  "افحص الحافة حول الفتحة: لا انبعاج ولا شرخ ولا جزء رخو.",
+  "افتح كل مخرج في المقصورة وأغلقه: يتحرك بسلاسة ويبقى على وضعه.",
+  "لا تدفع الشيء العالق إلى الداخل؛ اسحبه أو اطلب فك الخط."
+ ],
+ "inspection_en": [
+  "Look inside both openings: no nest, no insects, no paper and no leftover wax or paint.",
+  "Inspect the edge around the opening: no dent, no crack and no loose piece.",
+  "Open and close each outlet in the cabin: it moves smoothly and stays where it is set.",
+  "Do not push a stuck object further in; pull it out or ask for the line to be disconnected."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى الفتحتين في الفحص الخارجي، وخصوصاً بعد وقوف طويل في الخارج.",
+  "إذا شممت رائحة عادم فأغلق التدفئة وافتح مخارج الهواء، ثم اهبط في أقرب وقت آمن.",
+  "لا تنتظر هواءً قوياً منها أثناء الوقوف؛ هي تعمل بحركة الطائرة."
+ ],
+ "pilot_notes_en": [
+  "Look at both openings on the walk-around, especially after long parking outside.",
+  "If you smell exhaust, shut off the heat and open the air outlets, then land as soon as it is safe.",
+  "Do not expect a strong flow from them while parked; they work by the motion of the airplane."
+ ],
+ "related": [
+  "wing_skin",
+  "wing_root_fairing",
+  "cabin_heat_air_controls",
+  "defroster_outlets"
+ ],
+ "lessons": [
+  "E081",
+  "P027",
+  "P100",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-57 to 7-59 and Figure 7-8; Section 4, p. 4-24"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-39 to 7-40 and Figure 7-8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, p. 17-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الفتحة بيضوية وبحافة بارزة قليلاً، وموضعها على طول الحافة الأمامية.",
+   "reason": "قيس تقريباً من المنظر الأمامي في رسم المناظر (Figure 1-1)؛ مخطط التهوية (Figure 7-8) يبين فتحة في كل جناح بلا مقاسات. البروز من اختيار الرسم؛ يُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "هواء كل جناح يصل إلى مخارج جهته وحدها.",
+   "reason": "مخطط التهوية (Figure 7-8) يرسم من كل جناح خطاً مستقلاً إلى مخرجين أماميين ومخرج خلفي في جهته، والنص لا يقوله صراحة؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

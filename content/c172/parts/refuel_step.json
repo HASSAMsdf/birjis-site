@@ -1,0 +1,100 @@
+{
+ "id": "refuel_step",
+ "no": 121,
+ "section": 1,
+ "group": "N",
+ "ata": "53",
+ "name_ar": "درجة التزود بالوقود",
+ "name_en": "Refueling step",
+ "function_ar": "موطئ قدم صغير يساعد على الصعود لرؤية سطح الجناح العلوي وغطاء الوقود.",
+ "function_en": "A small foothold that helps you climb up to see the upper surface of the wing and the fuel cap.",
+ "description_ar": "درجة التزود بالوقود (Refueling step, ATA 53) جزء من مجموعة فيها درجات ومقابض، مذكورة في قائمة معدات الطائرة الأساسية. سببها بسيط: الجناح عالٍ، وغطاء الوقود على سطحه العلوي، والطيار يحتاج أن يرى الوقود بعينه ويرى الجليد والتلف فوق الجناح. تضع قدمك على الدرجة وتمسك المقبض، فترتفع بما يكفي لتنظر. الدرجة تحمل قدماً في مكان محدد، وليست دعوة لأن تقف في أي مكان: قشرة الجناح والأغطية الانسيابية لا تتحمل الوزن إلا حيث تسمح وثائق الطائرة. والسلم الثابت أكثر أماناً متى توفر. مثال من الساحة: كان الحذاء مبللاً بعد المطر، فانزلقت قدم الطالب عن الدرجة وضربت غطاء الدعامة. طلب المدرب فحص الغطاء قبل الرحلة، ثم أكمل فحص الوقود من سلم.",
+ "description_en": "The refueling step (ATA 53) is part of a set of steps and handles that is in the airplane's standard equipment list. The reason for it is simple: the wing is high, the fuel cap is on its upper surface, and the pilot needs to see the fuel with his own eyes and to see any ice or damage on top of the wing. You put your foot on the step and hold the handle, and you rise enough to look. The step carries a foot in one set place, and it is not an invitation to stand anywhere: the wing skin and the fairings do not bear weight except where the airplane's documents allow it. A steady ladder is safer whenever there is one. A ramp example: shoes were wet after rain, and a student's foot slipped off the step and hit the strut fairing. The instructor asked for the fairing to be checked before the flight, then finished the fuel check from a ladder.",
+ "location_ar": "في المجسّم على الجزء السفلي من كل دعامة قرب الجسم؛ وثائق الطائرة تحدد الموضع الدقيق.",
+ "location_en": "In the model, on the lower part of each strut near the fuselage; the airplane's documents give the exact place.",
+ "mesh_nodes": [
+  "refuel_step"
+ ],
+ "camera": {
+  "pos": [
+   0.79,
+   1.11,
+   1.09
+  ],
+  "target": [
+   0.56,
+   0.87,
+   0.8
+  ]
+ },
+ "explode": [
+  0,
+  0.22,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك الدرجة بيدك: لا ارتخاء ولا دوران على ما ثُبتت عليه.",
+  "افحص التثبيت: المسامير كاملة ولا شروخ حولها.",
+  "افحص سطح الدعامة عند حواف الدرجة: لا خدش ولا انبعاج ولا تآكل تحتها.",
+  "تأكد أن السطح المانع للانزلاق غير متآكل ولا مغطى بزيت أو طين.",
+  "بعد انزلاق أو صدمة افحص الدعامة وغطاءها الانسيابي أيضاً."
+ ],
+ "inspection_en": [
+  "Move the step with your hand: no looseness and no turning on what it is fixed to.",
+  "Inspect the attachment: the screws are all present and there are no cracks around them.",
+  "Inspect the surface of the strut at the edges of the step: no scratch, no dent and no corrosion under it.",
+  "Make sure that the non-slip surface is not worn or covered with oil or mud.",
+  "After a slip or a knock, inspect the strut and its fairing too."
+ ],
+ "pilot_notes_ar": [
+  "نظف حذاءك قبل الصعود، واصعد ببطء ويدك على المقبض.",
+  "لا تضع قدمك على غطاء انسيابي ولا على جنيح أو قلاب بدل الدرجة.",
+  "إذا كانت الدرجة مبللة أو عليها جليد فاستعمل سلماً."
+ ],
+ "pilot_notes_en": [
+  "Clean your shoes before you climb, and go up slowly with your hand on the handle.",
+  "Do not put your foot on a fairing, an aileron or a flap instead of the step.",
+  "If the step is wet or icy, use a ladder."
+ ],
+ "related": [
+  "wing_strut",
+  "refuel_handle",
+  "fuel_filler_cap",
+  "strut_fairing_lower"
+ ],
+ "lessons": [
+  "P070",
+  "P069",
+  "E027"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-6; Section 6, equipment list, ATA 53"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, preflight note; Section 6, p. 6-23, equipment list, ATA 53"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-56"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الدرجة على الجزء السفلي من الدعامة وعلى الجهتين.",
+   "reason": "دليل الطائرة يثبت وجود درجات ومقابض ولا يذكر مكانها ولا عددها. ملخصات بحث لم تُفتح صفحاتها تذكر لطراز 172S درجة على الدعامة يميناً ويساراً، ودرجة أخرى على جانب الجسم الأمامي قرب غطاء المحرك يُصعد عليها أولاً؛ الثانية لم تُرسم. يُحسم العدد والموضع من كتالوج قطع الهيكل أو صور الطائرة."
+  },
+  {
+   "claim_ar": "شكل الدرجة وطوق التثبيت والسطح المانع للانزلاق.",
+   "reason": "من اختيار الرسم؛ لا رسم منشوراً مفتوحاً لها بين المصادر المتاحة."
+  },
+  {
+   "claim_ar": "القشرة والأغطية الانسيابية لا تتحمل الوزن إلا حيث تسمح الوثائق.",
+   "reason": "قاعدة عامة من كتاب AF عن السير على الجناح في الأماكن المحددة فقط؛ حدود هذه الطائرة تُطابق مع دليل الصيانة."
+  }
+ ]
+}

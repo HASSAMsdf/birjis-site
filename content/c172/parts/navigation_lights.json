@@ -1,0 +1,110 @@
+{
+ "id": "navigation_lights",
+ "no": 116,
+ "section": 1,
+ "group": "N",
+ "ata": "33",
+ "name_ar": "أضواء الملاحة على طرفي الجناح",
+ "name_en": "Wingtip navigation lights",
+ "function_ar": "ضوءان ثابتان على طرفي الجناح، أحمر يساراً وأخضر يميناً، يدلّان من يراهما على جانب الطائرة واتجاهها.",
+ "function_en": "Two steady lights on the wingtips, red on the left and green on the right, that tell anyone who sees them which side of the airplane it is and where it is heading.",
+ "description_ar": "أضواء الملاحة على طرفي الجناح (Wingtip navigation lights, ATA 33) تسمى أيضاً أضواء الموقع. الأحمر على الطرف الأيسر، والأخضر على الطرف الأيمن، ومعهما ضوء أبيض ثالث في الذيل له بطاقة أخرى. مهمتها أن يراك غيرك، لا أن تنير لك الطريق. من يرى لوناً واحداً يعرف أي جانب من طائرتك أمامه، ومن يرى اللونين معاً ينظر إلى ترتيبهما: الأخضر عن يساره والأحمر عن يمينه يعني أنك قد تكون متجهاً نحوه، والعكس يعني أنكما في اتجاه واحد. الضوء ثابت لا يومض، ومكانه في الزاوية الأمامية من الطرف، وضوء الوميض خلفه مباشرة. يشغّلها الطيار بمفتاح واحد، ويحمي دائرتها قاطع كهربائي. وتُضاء من غروب الشمس إلى شروقها، على الأرض وفي الجو، ودليل طراز 172S NAV III يضعها بين المعدات المطلوبة للطيران الليلي. مثال من الساحة: قبل رحلة مسائية وجد الطالب الضوء الأخضر مطفأً والأحمر يعمل. لم يقل إن ضوءاً واحداً يكفي، لأن من يراه من بعيد سيقرأ اتجاه الطائرة خطأً. أبلغ الصيانة ولم يقلع ليلاً.",
+ "description_en": "The wingtip navigation lights (ATA 33) are also called position lights. The red one is on the left tip and the green one is on the right tip, and with them goes a third, white light at the tail that has its own card. Their job is to let others see you, not to light your way. Whoever sees one color knows which side of your airplane is in front of him, and whoever sees both colors together looks at their order: green on his left and red on his right means that you may be coming toward him, and the reverse means that you are both going the same way. The light is steady and does not flash; it sits at the front corner of the tip, with the strobe light right behind it. The pilot turns them on with one switch, and a circuit breaker protects their circuit. They are lit from sunset to sunrise, on the ground and in the air, and the manual of the 172S NAV III model lists them among the equipment required for night flight. A ramp example: before an evening flight a student found the green light out and the red one working. He did not say that one light was enough, because anyone seeing it from far away would read the airplane's direction wrongly. He reported it to maintenance and did not take off at night.",
+ "location_ar": "على طرفي الجناح عند الزاوية الأمامية: الأحمر على الطرف الأيسر والأخضر على الطرف الأيمن.",
+ "location_en": "On the two wingtips at the front corner: red on the left tip and green on the right tip.",
+ "mesh_nodes": [
+  "navigation_lights"
+ ],
+ "camera": {
+  "pos": [
+   11.22,
+   10.94,
+   -14.78
+  ],
+  "target": [
+   0.38,
+   2.07,
+   0
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل المفتاح وقف أمام كل طرف: أحمر على يسار الطائرة وأخضر على يمينها كما يراها الجالس في مقعد الطيار، والضوء ثابت.",
+  "انقر جسم الضوء برفق وهو يعمل؛ إن رمش فابحث عن وصلة رخوة قبل الرحلة.",
+  "افحص العدسة: لا شرخ ولا رطوبة ولا لون باهت.",
+  "تأكد أن الضوء ثابت في طرف الجناح، وأن الطرف حوله بلا شروخ من صدمة.",
+  "بعد استبدال مصباح أو عدسة طابق النوع واللون مع وثائق الطائرة؛ لون في الجهة الخطأ يعكس المعنى."
+ ],
+ "inspection_en": [
+  "Turn on the switch and stand in front of each tip: red on the airplane's left and green on its right, as seen from the pilot's seat, and the light is steady.",
+  "Tap the body of the light gently while it is on; if it blinks, look for a loose connection before the flight.",
+  "Inspect the lens: no crack, no moisture and no faded color.",
+  "Make sure that the light is secure in the wingtip and that the tip around it has no cracks from an impact.",
+  "After a lamp or lens is replaced, match the type and color with the airplane's documents; a color on the wrong side reverses the meaning."
+ ],
+ "pilot_notes_ar": [
+  "قبل رحلة ليلية شغّل كل الأضواء لحظة أثناء الدوران حول الطائرة، وتأكد منها بعينك.",
+  "إذا رأيت أخضر على يسارك وأحمر على يمينك فالطائرة الأخرى قد تكون متجهة نحوك؛ راقبها واستعد لتغيير اتجاهك.",
+  "إذا خرجت الطائرة من حظيرة مزدحمة فافحص ضوءي الطرفين، فقد يكون شيء ما صدمهما."
+ ],
+ "pilot_notes_en": [
+  "Before a night flight turn on all the lights for a moment during the walk-around, and check them with your own eyes.",
+  "If you see green on your left and red on your right, the other airplane may be heading toward you; watch it and be ready to change direction.",
+  "If the airplane has come out of a crowded hangar, check the two tip lights, because something may have hit them."
+ ],
+ "related": [
+  "wingtip",
+  "strobe_lights",
+  "tail_light",
+  "beacon_light"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P004",
+  "P009",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 4, p. 4-24; Section 2, p. 2-14; Figure 1-1, p. 1-3"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, pp. 11-6 and 11-8"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-100 to 9-101, Figures 9-174 and 9-175"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الأحمر على الطرف الأيسر والأخضر على الطرف الأيمن في 172S بالذات.",
+   "reason": "دليل الطائرة يذكر أضواء ملاحة على طرفي الجناح ولا يذكر ألوانها؛ اللون والجهة من كتابي AFH وAF لكل الطائرات."
+  },
+  {
+   "claim_ar": "الضوء في الزاوية الأمامية من الطرف وضوء الوميض خلفه مباشرة.",
+   "reason": "قيس تقريباً من رسم المناظر (Figure 1-1) في دليل المعلومات، لا من نص؛ يُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "شكل العدسة والقاعدة، ونوع المصباح.",
+   "reason": "الدليل لا يصفها. في المجسّم قاعدة واحدة مطلية وانسيابية تحمل ضوء الملاحة وضوء الوميض معاً، على مثال صورة طرف الجناح في كتاب AF (Figure 9-174)، والمقاسات من اختيار الرسم. نوع المصباح يختلف حسب الطائرة ولم يُذكر في البطاقة. يُطابق مع كتالوج قطع الهيكل."
+  }
+ ]
+}
