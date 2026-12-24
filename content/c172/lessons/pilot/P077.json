@@ -97,6 +97,50 @@
    "text_en": "Close to the runway the flare begins: you raise the nose gradually with the elevator to reduce the rate of descent, and smoothly bring the power back to idle. Shift your gaze toward the far end of the runway to judge your height. The rate at which you raise the nose must match the rate of descent: raising it too quickly makes the airplane balloon upward, and too slowly makes it strike the ground.\n\nClose to the surface, ground effect appears: the wing's induced drag decreases, so the airplane floats if its airspeed is too high. Do not push the yoke to force it down; hold the attitude and gradually increase the back pressure.\n\nHave the throttle at idle at the moment of touchdown, and let the two main wheels touch first while the nose is still up. In this attitude the airplane reaches the runway at the slowest possible speed, so the rollout is shorter and you do not need heavy braking. Do not rush the nosewheel: back pressure on the yoke keeps it off the ground until the airspeed decays; then lower it gently, so the nose landing gear (ATA 32) does not take a blow that could be avoided.\n\nAfter that, keep the centerline with the rudder pedals while the yoke is still held back, and use the brakes only as much as needed. This is the landing roll, and it ends when you exit the runway and cross the hold line (see lesson P075)."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "aiming_point",
+   "caption": "نقطة التصويب في الزجاج: ثابتة أم تتحرك؟",
+   "caption_en": "The aiming point in the windshield: steady or moving?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "المدرج يكبر ونقطة التصويب ثابتة في مكانها من الزجاج: أنت على المسار.",
+     "text_en": "The runway grows and the aiming point stays in its place in the windshield: you are on the glidepath."
+    },
+    {
+     "at": 0.2,
+     "show": 0.35,
+     "text": "تصعد النقطة في الزجاج: أنت تنخفض وستلمس الأرض قبلها. زد القدرة وارفع الأنف قليلاً.",
+     "text_en": "The point rises in the windshield: you are getting low and will touch down short of it. Add power and raise the nose slightly."
+    },
+    {
+     "at": 0.43,
+     "show": 0.555,
+     "text": "تنزل النقطة في الزجاج: أنت عالٍ وستتجاوزها. قلّل القدرة وأخفض الأنف قليلاً.",
+     "text_en": "The point moves down in the windshield: you are high and will overshoot it. Reduce power and lower the nose slightly."
+    },
+    {
+     "at": 0.64,
+     "show": 0.78,
+     "text": "قرب المدرج تنقل نظرك إلى طرفه البعيد، وترفع الأنف تدريجياً، وتسحب القدرة إلى الحد الأدنى.",
+     "text_en": "Close to the runway you shift your gaze to its far end, raise the nose gradually and bring the power back to idle."
+    },
+    {
+     "at": 0.82,
+     "show": 0.9,
+     "text": "تلامس العجلتان الرئيسيتان أولاً، والأنف ما زال مرفوعاً.",
+     "text_en": "The two main wheels touch first, with the nose still up."
+    },
+    {
+     "at": 0.92,
+     "text": "تبقي المقود مسحوباً حتى تهدأ السرعة، ثم تنزل العجلة الأمامية برفق.",
+     "text_en": "You keep the yoke held back until the airspeed decays, then the nosewheel comes down gently."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلّابات ودفة الارتفاع ولسان موازنتها وجهاز الهبوط",
    "label_en": "Show on the airplane: the flaps, the elevator and its trim tab, and the landing gear",

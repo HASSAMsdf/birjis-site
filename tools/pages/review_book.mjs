@@ -22,7 +22,7 @@
 // server: the two answers it asks for (who is signed in, the paid mode texts) come from the page itself. It holds the paid content, open:
 // it never goes to dist/site or dist/app, and to a link only when the owner says so.
 // Run: node tools/pages/review_book.mjs   (after npm run build; tests/review_book_test.js checks the result)
-import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import crypto from "node:crypto"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { flightData } from "./flight_data.mjs";
@@ -484,20 +484,37 @@ const RES = (f) => fs.readFileSync(path.join(ROOT, "tools/rescue", f), "utf8").t
 const RESCUE = `<style>${RES("rescue.css")}</style>
 <script>window.birjisLogo="data:image/png;base64,${fs.readFileSync(path.join(ROOT, "tools/site_static/logo.png")).toString("base64")}";
 ${RES("rescue.js")}
-document.addEventListener("DOMContentLoaded",function(){ if(!window.birjisUp) birjisRescue.show("boot"); });</script>`;
+document.addEventListener("DOMContentLoaded",function(){ if(!window.birjisUp||window.birjisMiss) birjisRescue.show("boot"); });</script>`;
+// The heavy scripts stand beside the page as files of their own (2026-12-24: with everything inside it index.html had grown to 9.8 MB, and the
+// host answered that it could not review it, so people outside could not open that version; at 9.6 MB it could). Same scripts, same order: a
+// plain <script src> waits like an inline one. The name holds a mark of the contents, so a new page never runs with an old copy of a file.
+// A file that does not arrive shows the card with «إعادة التحميل». The two long texts of the app's script (the English layer, the motions)
+// are declarations of their own and go before it. dist/one keeps the page in one piece (FULL_INDEX).
+let FULL_INDEX = "";
+const splitPage = (html) => {
+  const files = {}, out = (name, js) => { js = js.trim() + "\n"; try { new vm.Script(js); } catch (e) { throw new Error(`claude copy: ${name}.js does not parse: ${e.message}`); }
+    const f = `${name}.${crypto.createHash("sha256").update(js).digest("hex").slice(0, 10)}.js`; files[f] = js; return `<script src="${f}" onerror="birjisMiss=1"></script>`; };
+  const S = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].filter((m) => m[1].length > 5e5); if (S.length !== 3) throw new Error(`claude copy: ${S.length} heavy scripts in index.html, expected three.js, the app and the lessons`);
+  const [three, app, texts] = S.map((m) => m[1]); if (!/Three\.js Authors/.test(three.slice(0, 300)) || !app.includes(";window.birjisUp=1;") || !texts.includes("window.BIRJIS_C172_REVIEW=")) throw new Error("claude copy: the heavy scripts of index.html are not in their order");
+  const long = [/^const ILDATA=\{.*$/m, /^var C7MO_SRC=.*$/m].map((q) => { const m = app.match(new RegExp(q.source, "gm")); if (!m || m.length !== 1) throw new Error(`claude copy: ${q} is there ${m ? m.length : 0} times`); return m[0]; });
+  const tags = [out("three", three), out("data", long.join("\n")) + "\n" + out("app", long.reduce((t, l) => t.replace(l, () => ""), app)), out("lessons", texts)];
+  let page = "", at = 0; S.forEach((m, i) => { page += html.slice(at, m.index) + tags[i]; at = m.index + m[0].length; }); page += html.slice(at);
+  return { page, files };
+};
 if (fs.existsSync(atlas)) { const page = fs.readFileSync(path.join(OUT, "atlas.html"), "utf8"), t = page.match(/<title>([^<]*)<\/title>\n/), at = page.lastIndexOf("</script>") + 9;
   if (!t) throw new Error("claude copy: atlas.html has no title");
   const main = page.lastIndexOf("</script>", page.indexOf("window.BIRJIS_C172_REVIEW")); if (main < 1e6) throw new Error("claude copy: the app's script is not where it was");   // the app's script ends before the owner's texts
   const app = page.slice(0, main).trimEnd() + "\n;window.birjisUp=1;\n" + page.slice(main, at) + "\n" + APP_JS + page.slice(at);
   const gf = app.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n/), pre = app.match(/<link rel="preconnect"[^>]*>\n/g) || []; if (!gf || pre.length !== 2) throw new Error("claude copy: the app's font links are not where they were");
-  fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: سيسنا 172 التفاعلية لطلبة الطيران: مجسّم ثلاثي الأبعاد، ودروس، وقمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. An interactive Cessna 172 for aviation students, in Arabic: a 3D model, lessons, a live cockpit and a flight simulator game.")}
+  FULL_INDEX = `${HEAD(t[1], "بيرجس: سيسنا 172 التفاعلية لطلبة الطيران: مجسّم ثلاثي الأبعاد، ودروس، وقمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. An interactive Cessna 172 for aviation students, in Arabic: a 3D model, lessons, a live cockpit and a flight simulator game.")}
 <script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true,hold:true};</script>
 ${RESCUE}
 ${GM_CSS}
 ` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""],
     ['<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', `<script>${THREE_JS}</script>`], [pre[0], ""], [pre[1], ""], [gf[0], `<style id="bjF">${facesAll}</style>\n`],
     ["const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};", "const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false, off:true};"],
-    [rvJs(REVIEW.lessons), rvJs(OPEN.lessons)], [rvJs(REVIEW.parts), rvJs(OPEN.parts)]], "index.html")); }
+    [rvJs(REVIEW.lessons), rvJs(OPEN.lessons)], [rvJs(REVIEW.parts), rvJs(OPEN.parts)]], "index.html");
+  const { page: light, files } = splitPage(FULL_INDEX); fs.writeFileSync(path.join(CL, "index.html"), light); for (const [f, js] of Object.entries(files)) fs.writeFileSync(path.join(CL, f), js); }
 console.log(`claude copy (full, open): dist/claude/ ${fs.readdirSync(CL).map((f) => `${f} ${Math.round(fs.statSync(path.join(CL, f)).size / 1024)} KB`).join(", ")}`);
 
 // ---------- dist/one/birjis.html: the same four pages in ONE file that needs nothing else, not even the network (2026-12-22, the owner:
@@ -553,7 +570,7 @@ const OVER_JS = `<script>/* the one-file copy only (tools/pages/review_book.mjs)
 </script>
 `;
 if (fs.existsSync(atlas)) {
-  const app = fs.readFileSync(path.join(CL, "index.html"), "utf8");
+  const app = FULL_INDEX;
   const at = app.indexOf(APP_JS); if (at < 0) throw new Error("one file: the app has no card script");
   let one = app.slice(0, at) + APP_JS + ["flight", "c172", "lessons"].map(packPage).join("\n") + "\n" + OVER_JS + app.slice(at + APP_JS.length);
   const F1 = `<style id="bjF">${facesAll}</style>\n`;   // three.js and the fonts are inside index.html already; the packed pages take the fonts from here

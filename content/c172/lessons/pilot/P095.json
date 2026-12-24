@@ -62,6 +62,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "glide_reach",
+   "caption": "ارتفاعك دائرة: ماذا يقع داخلها، ومتى تنزل القلابات",
+   "caption_en": "Your height is a circle: what lies inside it, and when the flaps come down",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "سكت المحرك. تأخذ سرعة أفضل انزلاق {{fact:speed.best_glide}} فوراً. ما تستطيع بلوغه دائرة تضيق كلما نزلت، والريح تزيحها معها.",
+     "text_en": "The engine has quit. You take the best glide speed {{fact:speed.best_glide}} immediately. What you can reach is a circle that shrinks as you descend, and the wind shifts it along."
+    },
+    {
+     "at": 0.17,
+     "show": 0.29,
+     "text": "المطار البعيد خارج الدائرة. إن سحبت المقود لتصل إليه ضاقت الدائرة أكثر: السحب يقصّر الانزلاق.",
+     "text_en": "The far airport is outside the circle. If you pull the wheel to reach it, the circle gets even smaller: pulling shortens the glide."
+    },
+    {
+     "at": 0.32,
+     "show": 0.45,
+     "text": "تختار حقلاً طويلاً قريباً داخل الدائرة بهامش، والهبوط فيه مواجه للريح. وتترك الطريق: فيه أسلاك وسيارات.",
+     "text_en": "You choose a long, nearby field inside the circle with a margin, where the landing is into the wind. You leave the road: it has wires and cars."
+    },
+    {
+     "at": 0.47,
+     "show": 0.66,
+     "text": "تصل إلى النقطة المفتاحية مقابل مكان الملامسة، وتقارن ارتفاعك بما يحتاجه الطريق الباقي. الزائد يُصحَّح، والناقص لا يُكسب.",
+     "text_en": "You reach the key position abeam the touchdown point and compare your height with what the rest of the way needs. Too much can be corrected; too little cannot be regained."
+    },
+    {
+     "at": 0.68,
+     "show": 0.88,
+     "text": "القلابات مرفوعة في الانعطاف. حين تتأكد أنك ستصل تنزلها، فينتهي الارتفاع الزائد وتبقى السرعة منخفضة.",
+     "text_en": "The flaps stay up in the turn. When you are sure you will make it, you lower them: the extra height is used up and the speed stays low."
+    },
+    {
+     "at": 0.92,
+     "text": "تلمس الأرض في الثلث الأول من الحقل، فيبقى أمامك معظم طوله لتتوقف.",
+     "text_en": "You touch down in the first third of the field, so most of its length is still ahead of you to stop."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "إن سمح الارتفاع: حاول إعادة التشغيل",
    "heading_en": "If altitude permits: attempt a restart",

@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
 (async () => { const a = process.argv.slice(2), W = +(a.find((x) => x.startsWith('--w=')) || '--w=390').slice(4), page = a.includes('--page'), [out, ids] = a.filter((x) => !x.startsWith('--')), D = path.join(__dirname, '../../dist/claude'), errs = [];
   fs.mkdirSync(out, { recursive: true });
-  const s = http.createServer((q, r) => { let p = q.url.split('?')[0]; if (p === '/') p = '/index.html'; const f = path.join(D, p); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(r); }); await new Promise((o) => s.listen(0, '127.0.0.1', o));
+  const s = http.createServer((q, r) => { let p = q.url.split('?')[0]; if (p === '/') p = '/index.html'; const f = path.join(D, p); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': /\.js$/.test(f) ? 'text/javascript' : 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(r); }); await new Promise((o) => s.listen(0, '127.0.0.1', o));
   const b = await chromium.launch();
   await Promise.all(['ar', 'en'].map(async (lang) => { const m = W < 900, c = await b.newContext({ viewport: { width: W, height: m ? 844 : 800 }, isMobile: m, hasTouch: m, deviceScaleFactor: 1.5 }), pg = await c.newPage(), shots = [];
     pg.on('pageerror', (e) => errs.push(lang + ' ' + String(e).slice(0, 200))); await pg.goto(`http://127.0.0.1:${s.address().port}/`); await pg.waitForFunction('typeof setTab==="function"&&typeof bwClose==="function"'); await pg.waitForTimeout(800);

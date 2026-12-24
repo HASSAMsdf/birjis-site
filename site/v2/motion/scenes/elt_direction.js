@@ -1,0 +1,31 @@
+// E097: the emergency transmitter in the tail of the real aircraft, and the same unit opened under it. The nose is on the left in both. In a violent stop the mass in the crash sensor keeps going toward the nose and closes the switch.
+// Mounted backward, the same stop throws the mass away from its contact: silence. With the coaxial cable off, the unit works and nothing leaves the antenna.
+import { seg, lerp, alpha, mix, z1, tags, pipe, line, arrow, disc, box, spring, rocker, radio, cross, tick, fade } from "../draw.js";
+// what the camera frames (the tail, metres: forward, up, right) and the camera itself, so that a place of the aircraft can be put on the picture
+const CT = [-1.84, 1.4775, 0], SZ = [3.79, 1.795, 0.72], DIR = [0.12, 0.22, -1], KK = 1, FOV = 28, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
+const proj = (b) => { const A = b[2] / b[3], h = Math.tan(FOV * Math.PI / 360), d = unit(DIR), r = Math.max(SZ[1] / 2 / h, Math.max(SZ[0], SZ[2]) / 2 / h / A, Math.hypot(...SZ) * 0.42 / h / Math.max(1, A)) * KK + Math.min(SZ[0], SZ[2]) / 2, rt = unit([d[2], 0, -d[0]]), up = [d[1] * rt[2] - d[2] * rt[1], d[2] * rt[0] - d[0] * rt[2], d[0] * rt[1] - d[1] * rt[0]]; return (q) => { const w = q.map((v, i) => v - CT[i]), m = r - dot(w, d); return [b[0] + (dot(w, rt) / (m * h * A) + 1) / 2 * b[2], b[1] + (1 - dot(w, up) / (m * h)) / 2 * b[3]]; }; };
+const rect = (W, H) => [0, 0, W, H * 0.45], hits = [[0.24, 0.41], [0.52, 0.62], [0.7, 0.81]], face = (p) => 1 - 2 * seg(p, 0.43, 0.48) + 2 * seg(p, 0.64, 0.68), off = (p) => p > 0.645 && p < 0.83, stop = (p) => hits.some(([a, b]) => p > a && p < b), shut = (p) => stop(p) && face(p) > 0;
+export default {
+  id: "elt_direction", kind: "model", dur: 24, three: "aircraft", rect,
+  labels: { "الجهاز": "The unit", "الهوائي": "Antenna", "مقدمة الطائرة": "Airplane's nose", "حساس الصدمة": "Crash sensor", "الكابل المحوري": "Coaxial cable", "تباطؤ عنيف": "Violent deceleration", "اتجاه معاكس": "Facing backward", "الكابل مفكوك": "Cable disconnected" },
+  facts: [],
+  view: (p, C) => ({ ghost: "rest", solid: ["elt"], glow: { elt: C.accent }, cam: { fit: ["elt", "tailcone_bulkhead", "vertical_stabilizer"], dir: DIR, k: KK, fov: FOV } }),
+  over(g, W, H, p, C, env) {
+    const A = rect(W, H), P = proj(A), z = z1(W, H), T = tags(g, W, H, C, env), y0 = A[3], h = H - y0, X = (u) => u * W, k = p * 700 * z, on = shut(p), send = on && !off(p), e = P([-0.61, 1, 0]), m = P([-0.95, 1.42, 0]), ant = [m[0] + 5 * z, m[1] - 24 * z], N = (t, x, y, o) => T(t, x, y, { c: C.ink, d: 7, ...o });
+    // the aircraft: the unit, its cable and the antenna on the back of the tail
+    pipe(g, [e, m], C, C.accent, on ? (off(p) ? 0.4 : 1) : 0, k, { w: 3 * z, gap: 11 * z }); line(g, [m, ant], C.ink, 2.6 * z); if (send) for (const a of [0, Math.PI]) radio(g, ...ant, 34 * z, p * 12, C.accent, a);
+    g.fillStyle = C.bg; g.fillRect(0, y0, W, h); line(g, [[0, y0], [W, y0]], C.line, 1.5);
+    // the unit, opened: it turns round when it is mounted the other way
+    const uw = X(0.52), cx = X(0.32), uy = y0 + h * 0.3, uh = h * 0.5, f = face(p), cy = uy + uh * 0.64, x = (u) => cx + u * uw * f, hit = Math.max(...hits.map(([a, b]) => seg(p, a, a + 0.03) * (1 - seg(p, b - 0.01, b)))), dir = f > 0 ? 1 : -1, mu = lerp(-0.08, dir > 0 ? -0.292 : 0.02, hit), mr = uh * 0.15;
+    box(g, cx - Math.abs(uw * f) / 2, uy, Math.abs(uw * f), uh, 8, mix(C.bg, C.accent, 0.16), C.accent, 2); arrow(g, x(0.36), uy + uh * 0.18, x(-0.4), uy + uh * 0.18, f > 0 ? C.accent : C.caution, 5 * z, 14 * z);
+    // the crash sensor: a mass held back by a spring, and the contact on the side of the case's arrow
+    const sx = [x(-0.42), x(0.18)].sort((a, b) => a - b); box(g, sx[0], cy - uh * 0.22, sx[1] - sx[0], uh * 0.44, 6, C.bg, C.muted, 1.6); for (const s of [-1, 1]) line(g, [[x(-0.42), cy + s * uh * 0.1], [x(-0.36), cy + s * uh * 0.1]], on ? C.accent : C.struct, 5 * z, { cap: "butt" }); spring(g, x(0.18), cy, x(mu) + mr * dir, cy, 7, 7 * z, C.struct, 2 * z); disc(g, x(mu), cy, mr, C.struct, on ? C.accent : C.ink, 2); rocker(g, x(0.34), cy, uh * 0.36, 0.5, C, C.struct);
+    // the cable to the antenna through the skin, with its connector
+    const ax = X(0.83), sy = y0 + h * 0.3, by = H - h * 0.09, nx = X(0.72), gap = 9 * z * (off(p) ? 1 : 0), cab = { w: 6 * z, gap: 15 * z }; pipe(g, [[cx, uy + uh], [cx, by], [nx - gap, by]], C, C.accent, on ? 1 : 0, k, cab); pipe(g, [[nx + gap, by], [ax, by], [ax, sy]], C, C.accent, send ? 1 : 0, k, cab); for (const s of [-1, 1]) box(g, nx + s * gap + (s < 0 ? -12 * z : 0), by - 7 * z, 12 * z, 14 * z, 2, C.struct, off(p) ? C.power : C.ink, 1.4);
+    line(g, [[X(0.66), sy], [W, sy]], mix(C.panel, C.struct, 0.7), 7 * z, { cap: "butt" }); const tip = [ax + 6 * z, sy - h * 0.16]; line(g, [[ax, sy - 3 * z], tip], C.ink, 4 * z); if (send) for (const a of [0, Math.PI]) radio(g, tip[0], tip[1], 40 * z, p * 12, C.accent, a); if (on && off(p)) { cross(g, nx, by, 8 * z, C); fade(g, 0.55, () => { for (const a of [0, Math.PI]) radio(g, ...tip, 15 * z, p * 12, C.accent, a); }); }
+    // the stop itself: the aircraft is held back, toward the tail
+    const st = hits.find(([a, b]) => p > a - 0.02 && p < b); if (st) fade(g, seg(p, st[0] - 0.02, st[0] + 0.01), () => { arrow(g, X(0.2), y0 + h * 0.2, X(0.44), y0 + h * 0.2, C.power, 6 * z, 15 * z); N("تباطؤ عنيف", X(0.32), y0 + h * 0.17, { at: "t", d: 2, c: C.power }); }); else { arrow(g, X(0.17), y0 + h * 0.14, X(0.05), y0 + h * 0.14, C.muted, 2.6 * z, 9 * z); N("مقدمة الطائرة", X(0.18), y0 + h * 0.14, { at: "r", c: C.muted, d: 4 }); }
+    if (Math.abs(f) > 0.6) T("ARM", x(0.34), cy + uh * 0.27, { raw: true, at: "c", bg: null }); if (p > 0.86) for (const q of [[x(-0.44), uy], [nx, by - 15 * z], [x(0.44), cy]]) tick(g, ...q, 9 * z, C); if (p < 0.19) { N("الجهاز", ...e, { at: "lb", d: 12 * z, c: C.accent }); N("الهوائي", ...ant, { at: "lt", d: 6 * z }); N("حساس الصدمة", X(0.27), uy + uh, { at: "b", d: 3, mw: X(0.3) }); N("الكابل المحوري", ax, (sy + by) / 2, { at: "l", mw: X(0.2) }); }
+    if (f < -0.5) N("اتجاه معاكس", X(0.27), uy + uh, { at: "b", d: 3, c: C.caution, mw: X(0.3) }); if (off(p) && p > 0.67) N("الكابل مفكوك", nx - 2, by - 8 * z, { at: "t", d: 5, c: C.power, mw: X(0.21) });
+  },
+};

@@ -94,6 +94,50 @@
    "text_en": "If the nose starts to drop and the altitude decreases, do not pull hard on the control wheel while you are in the steep bank. Pulling here tightens the turn and raises the load factor more than it raises the nose. The AFH describes the correction: reduce the bank first, then raise the nose to regain the altitude, then return to the desired bank.\n\nIf the nose is allowed to drop and the bank to increase, the airplane enters a spiral dive and the airspeed builds quickly. The recovery: reduce the power, level the wings, then pull back gently (lesson P017)."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "steep_turn",
+   "caption": "الانعطاف الحاد إلى اليمين: الرفع والوزن والارتفاع",
+   "caption_en": "A steep turn to the right: lift, weight and altitude",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.185,
+     "text": "تميل الطائرة فيميل الرفع معها، ويصير جزؤه العمودي أقصر من الوزن، فيبدأ الارتفاع بالنقصان.",
+     "text_en": "The airplane banks and the lift tilts with it; its vertical part becomes shorter than the weight, so the altitude starts to decrease."
+    },
+    {
+     "at": 0.2,
+     "show": 0.35,
+     "text": "تسحب المقود وتزيد القدرة، فيكبر الرفع كله حتى يعود جزؤه العمودي مساوياً للوزن.",
+     "text_en": "You pull back and add power, and the whole lift grows until its vertical part equals the weight again."
+    },
+    {
+     "at": 0.38,
+     "show": 0.52,
+     "text": "الجناح الخارجي أسرع ورفعه أكبر، فيميل الميل إلى الزيادة. تمسكه بقليل من الجنيح المعاكس.",
+     "text_en": "The outer wing is faster and lifts more, so the bank tends to increase. You hold it with a little opposite aileron."
+    },
+    {
+     "at": 0.56,
+     "show": 0.695,
+     "text": "الخطأ: نقص الارتفاع فسحبت بقوة وأنت في الميل الحاد. يضيق الانعطاف أكثر مما يرتفع الأنف.",
+     "text_en": "The mistake: altitude is lost and you pull hard while in the steep bank. The turn tightens more than the nose rises."
+    },
+    {
+     "at": 0.71,
+     "show": 0.82,
+     "text": "الصحيح: تقلل الميل أولاً، ثم ترفع الأنف لتستعيد الارتفاع، ثم تعود إلى الميل المطلوب.",
+     "text_en": "The right way: reduce the bank first, then raise the nose to regain the altitude, then return to the desired bank."
+    },
+    {
+     "at": 0.88,
+     "text": "تبدأ الخروج قبل اتجاه الدخول بنحو نصف زاوية الميل، وترخي السحب وتخفض القدرة معاً.",
+     "text_en": "You start the rollout before the entry heading by about half the bank angle, and relax the pull and reduce the power together."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح ودعامته والجنيح ودفة الارتفاع ودفة الاتجاه",
    "label_en": "Show on the airplane: the wing and its strut, the aileron, the elevator and the rudder",

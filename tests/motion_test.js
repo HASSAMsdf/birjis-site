@@ -96,7 +96,7 @@ const parts = {
   },
 };
 (async () => {
-  const s = http.createServer((q, r) => { const f = path.join(DIR, q.url.split('?')[0]); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(r); }); await new Promise((r) => s.listen(0, r));
+  const s = http.createServer((q, r) => { const f = path.join(DIR, q.url.split('?')[0]); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': /\.js$/.test(f) ? 'text/javascript' : 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(r); }); await new Promise((r) => s.listen(0, r));
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), base = `http://127.0.0.1:${s.address().port}`;
   for (const k of (process.env.MOTION_PART || 'phone,desk,calm,copy,labels,view,sweepa,sweepb').split(',')) try { await parts[k](b, base); } catch (e) { ok(false, `${k}: ${String(e.stack || e).slice(0, 500)}`); }
   await b.close(); s.close(); console.log(bad.length ? `MOTION FAILED: ${bad.length} of ${n}` : `MOTION OK: ${n} checks`); process.exit(bad.length ? 1 : 0);

@@ -65,6 +65,44 @@
    "text_en": "At rotation speed, pull the yoke back smoothly until the nosewheel lifts, and hold the takeoff attitude; the airplane will leave the ground when it is ready. Do not pull it off early, or it will float in ground effect and then settle back onto the runway, and do not hold it on the ground longer than necessary.\n\nAfter liftoff, set the climb attitude by reference to the horizon, then check the airspeed and adjust the attitude in small amounts until it settles at climb speed, and trim. Stay on the extended runway centerline and correct for drift with a wind correction angle into the wind; right rudder is still needed to keep the slip/skid indicator centered. If you took off with flaps, retract them after clearing obstacles and reaching a safe altitude and sufficient airspeed according to the POH, and expect the attitude to drop slightly as they come up.\n\nOnce at a safe altitude, transition to the cruise climb: a slightly lower nose gives you a better view of traffic ahead and better engine cooling. Monitor oil temperature and cylinder head temperature, and lean the mixture at altitude according to the POH. Turn from the departure leg according to the airport's traffic pattern procedures (lesson P063)."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "takeoff_view",
+   "caption": "الإقلاع كما تراه من مقعدك",
+   "caption_en": "The takeoff as you see it from your seat",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "تصطف على خط المنتصف، وتنظر إلى طرف المدرج البعيد لا إلى الأنف.",
+     "text_en": "You line up on the centerline and look at the far end of the runway, not at the nose."
+    },
+    {
+     "at": 0.16,
+     "show": 0.325,
+     "text": "تدفع الخانق إلى أقصاه بسلاسة، وتفحص في الثواني الأولى: الدورات، والزيت، والسرعة التي بدأت ترتفع. إن غاب واحد منها فألغِ الإقلاع.",
+     "text_en": "You push the throttle fully forward, smoothly, and check in the first seconds: RPM, oil, and the airspeed starting to rise. If one is missing, reject the takeoff."
+    },
+    {
+     "at": 0.335,
+     "show": 0.435,
+     "text": "يميل الأنف إلى اليسار فيبدو المدرج منزاحاً إلى اليمين: تعيده بالدواسة اليمنى، وتخففها كلما زادت السرعة.",
+     "text_en": "The nose goes left, so the runway seems to slide to the right: you bring it back with the right pedal, and ease it as the airspeed increases."
+    },
+    {
+     "at": 0.54,
+     "show": 0.72,
+     "text": "عند سرعة رفع الأنف تسحب المقود بسلاسة: ينزل الأفق خلف الأنف، وتغادر الطائرة الأرض حين تكون جاهزة.",
+     "text_en": "At rotation speed you pull the control wheel back smoothly: the horizon drops behind the nose, and the airplane leaves the ground when it is ready."
+    },
+    {
+     "at": 0.77,
+     "text": "تثبّت وضع الصعود على الأفق ثم تراجع السرعة: يختفي المدرج تحت الأنف، وتبقى على امتداد خط منتصفه.",
+     "text_en": "You set the climb attitude by the horizon, then check the airspeed: the runway disappears under the nose, and you stay on its extended centerline."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "traffic_pattern",
    "caption": "بعد الإقلاع تصعد على امتداد المدرج في ضلع المغادرة، ثم تنعطف حسب إجراءات دائرة المطار أو تغادرها.",

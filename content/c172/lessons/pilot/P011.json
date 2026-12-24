@@ -47,6 +47,44 @@
    "caption_en": "Wing section: the chord line and the relative wind, with the angle of attack between them."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "aoa_attitude",
+   "caption": "الأنف شيء وزاوية الهجوم شيء آخر",
+   "caption_en": "The nose is one thing, the angle of attack is another",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "في الطيران المستوي تأتي الريح النسبية من الأمام، وبينها وبين خط الوتر زاوية هجوم صغيرة.",
+     "text_en": "In level flight the relative wind comes from ahead, and the angle of attack between it and the chord line is small."
+    },
+    {
+     "at": 0.18,
+     "show": 0.38,
+     "text": "في الصعود يرتفع الأنف، لكن المسار يرتفع معه، فتبقى زاوية الهجوم معتدلة.",
+     "text_en": "In a climb the nose is high, but the flight path rises with it, so the angle of attack stays moderate."
+    },
+    {
+     "at": 0.4,
+     "show": 0.58,
+     "text": "في النزول البطيء يعود الأنف قرب الأفق، لكن الريح النسبية تأتي من الأسفل، فتكبر الزاوية.",
+     "text_en": "In a slow descent the nose is back near the horizon, but the relative wind comes from below, so the angle grows."
+    },
+    {
+     "at": 0.6,
+     "show": 0.8,
+     "text": "تسحب المقود قليلاً: تتجاوز الزاوية الحد الحرج، فينفصل الهواء عن السطح العلوي ويهبط الرفع. انهيار، والأنف غير مرتفع.",
+     "text_en": "You pull the control wheel a little: the angle passes the critical one, the air separates from the upper surface and lift drops. A stall, and the nose is not high."
+    },
+    {
+     "at": 0.82,
+     "text": "ترخي السحب فينخفض الأنف: تصغر الزاوية، ويلتصق الهواء بالسطح العلوي، ويعود الرفع.",
+     "text_en": "You relax the pull and the nose drops: the angle gets smaller, the air attaches to the upper surface again, and lift returns."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "كيف يصنع الجناح الرفع؟",
    "heading_en": "How does the wing create lift?",

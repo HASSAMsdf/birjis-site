@@ -105,6 +105,51 @@
    "text_en": "After the recovery, the student wants to stop the loss of altitude quickly, so he pulls back hard on the control wheel before the airspeed has increased enough, and the airplane stalls a second time. This is the secondary stall. Pull back gradually, and watch the horn and the airspeed. And be careful on the other side too: with the nose low the airspeed builds quickly, so do not exceed the flap extended airspeed limit."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "stall_recovery",
+   "caption": "من الاقتراب إلى الانهيار والاستعادة، ثم الانهيار الثانوي",
+   "caption_en": "From the approach to the stall and the recovery, then the secondary stall",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "نزول مستقر بسرعة الاقتراب والقلابات نازلة: زاوية الهجوم بعيدة عن الحرجة، والهواء ملتصق بالجناح.",
+     "text_en": "A stabilized descent at approach airspeed with the flaps down: the angle of attack is well below critical, and the air follows the wing."
+    },
+    {
+     "at": 0.14,
+     "show": 0.32,
+     "text": "القدرة إلى الخمول، وتسحب المقود فيرتفع الأنف: السرعة تنقص، وزاوية الهجوم تقترب من الحرجة.",
+     "text_en": "Power to idle, and you pull the control wheel so the nose rises: the airspeed drops, and the angle of attack nears the critical one."
+    },
+    {
+     "at": 0.34,
+     "show": 0.44,
+     "text": "تتجاوز الزاوية الحرجة: ينفصل الهواء عن أعلى الجناح ويقل الرفع فجأة، فتنزل الطائرة والأنف مرتفع.",
+     "text_en": "It passes the critical angle: the air separates from the top of the wing and the lift drops suddenly, so the airplane sinks with its nose high."
+    },
+    {
+     "at": 0.46,
+     "show": 0.545,
+     "text": "أولاً المقود إلى الأمام: تصغر زاوية الهجوم، فيعود الهواء إلى الجناح.",
+     "text_en": "First the control wheel forward: the angle of attack gets smaller, and the air follows the wing again."
+    },
+    {
+     "at": 0.55,
+     "show": 0.77,
+     "text": "ثم تسوّي الجناحين، ثم القدرة الكاملة، ثم القلابات على مراحل، وتصعد بسحب متدرج.",
+     "text_en": "Then you level the wings, then full power, then the flaps in stages, and you climb with a gradual pull."
+    },
+    {
+     "at": 0.78,
+     "show": 0.9,
+     "text": "أما إن سحبت بقوة قبل أن تزيد السرعة فتتجاوز الزاوية الحرجة ثانية: هذا هو الانهيار الثانوي.",
+     "text_en": "But if you pull hard before the airspeed has built up, you pass the critical angle again: this is the secondary stall."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح والقلابات ودفة الارتفاع والجنيح ودفة الاتجاه",
    "label_en": "Show on the airplane: the wing, the flaps, the elevator, the aileron and the rudder",

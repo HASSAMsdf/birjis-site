@@ -74,6 +74,44 @@
    "text_en": "The system is tested with a pitot-static test set: a calibrated unit connected through rubber adapters fitted over the pitot tube and the static port, which controls both pressures together and displays the reference values.\n\nIn a static system leak test on an unpressurized airplane such as the 172, the system pressure is lowered slowly until the indicated altitude rises {{fact:leaktest.static_altitude_rise}} above the airplane's altitude at the time of the test; then the test set is isolated from the system and the altimeter is watched for {{fact:leaktest.static_hold_time}} without pumping, and it must not lose more than {{fact:leaktest.static_max_loss}}. In a pitot line leak test, pitot pressure is raised to an indicated airspeed set by the maintenance manual, and the drop is watched against the criterion the same manual gives.\n\nThe rule for protecting the instruments is always the same: pitot pressure stays equal to or higher than static pressure at all times, no instrument's limits are exceeded, and pressures are changed and returned to ambient slowly."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "static_leak",
+   "caption": "كيف يكشف مقياس الارتفاع التسرب؟",
+   "caption_en": "How does the altimeter reveal a leak?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "المحولات المطاطية على أنبوب بيتو والفتحة الساكنة، وعليها شرائط حمراء ظاهرة. جهاز الاختبار يتحكم الآن في الضغطين معاً.",
+     "text_en": "The rubber adapters are on the pitot tube and the static port, with visible red streamers. The test set now controls both pressures together."
+    },
+    {
+     "at": 0.2,
+     "show": 0.39,
+     "text": "يُخفض الضغط ببطء: يقل الهواء في علبة المقياس فتتمدد الكبسولة ويصعد المؤشر. ضغط بيتو يبقى مساوياً للساكن أو أعلى منه.",
+     "text_en": "The pressure is lowered slowly: there is less air in the altimeter case, so the capsule expands and the pointer climbs. Pitot pressure stays equal to static pressure or above it."
+    },
+    {
+     "at": 0.41,
+     "show": 0.59,
+     "text": "يُعزل جهاز الاختبار عن الخط ويُراقب مقياس الارتفاع دون ضخ. المؤشر لا ينزل، فالخط محكم.",
+     "text_en": "The test set is isolated from the line and the altimeter is watched without pumping. The pointer does not fall, so the line is tight."
+    },
+    {
+     "at": 0.61,
+     "show": 0.81,
+     "text": "إن كانت وصلة مرتخية دخل منها هواء المقصورة، فيرتفع الضغط وتنكمش الكبسولة وينزل المؤشر. ابدأ بالوصلة التي فُكّت أخيراً.",
+     "text_en": "If a connection is loose, cabin air enters through it, so the pressure rises, the capsule shrinks and the pointer falls. Start with the connection that was disconnected last."
+    },
+    {
+     "at": 0.83,
+     "text": "بعد الإصلاح وإعادة الاختبار يُعاد الضغط ببطء إلى ضغط الجو، ثم تُرفع المحولات والشرائط، فلا تطير الطائرة وفتحتها مسدودة.",
+     "text_en": "After the repair and a repeat test, the pressure is returned slowly to ambient, then the adapters and streamers come off, so the airplane does not fly with a blocked port."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "خطوات عامة لاختبار التسرب",
    "title_en": "General steps for the leak test",

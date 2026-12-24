@@ -69,6 +69,43 @@
    "text_en": "To descend, reduce the power and hold the level attitude until the airspeed decreases to the descent airspeed, then lower the nose and retrim. You can also descend with partial power at a higher airspeed, but do not enter the yellow arc ({{fact:speed.arc_yellow}}) except in smooth air.\n\nIn a power-off glide, the best glide speed {{fact:speed.best_glide}} gives the greatest distance, according to the IM (lesson P095). To level off from a descent, start before the desired altitude: add power and raise the nose to the level attitude together, then trim."
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "attitude_view",
+   "caption": "من يتحرك أولاً: الأنف أم القدرة؟",
+   "caption_en": "Which moves first: the nose or the power?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "في الطيران المستوي يبقى غطاء المحرك في موقعه المعتاد تحت الأفق، والخطوط كلها ثابتة.",
+     "text_en": "In level flight the engine cowling stays in its usual position below the horizon, and all the lines are steady."
+    },
+    {
+     "at": 0.16,
+     "show": 0.26,
+     "text": "في الانعطاف إلى اليسار يميل الأفق أمامك، وترفع الأنف قليلاً لتبقى على ارتفاعك.",
+     "text_en": "In a turn to the left the horizon tilts in front of you, and you raise the nose slightly to hold your altitude."
+    },
+    {
+     "at": 0.36,
+     "show": 0.55,
+     "text": "للصعود ترفع الأنف أولاً ثم تزيد القدرة، فتنقص السرعة وتستقر، ثم تضبط الموازنة.",
+     "text_en": "To climb you raise the nose first, then add power; the airspeed decreases and settles, then you trim."
+    },
+    {
+     "at": 0.56,
+     "text": "للتسوية تخفض الأنف، وتنتظر حتى تزيد السرعة، وبعدها فقط تخفض القدرة، ثم الموازنة.",
+     "text_en": "To level off you lower the nose, wait for the airspeed to increase, and only then reduce the power, then trim."
+    },
+    {
+     "at": 0.745,
+     "text": "وللنزول ينعكس الترتيب: القدرة أولاً، ثم تنقص السرعة والأنف ثابت، ثم تخفض الأنف وتوازن.",
+     "text_en": "For a descent the order is reversed: power first, then the airspeed decreases with the nose held level, then you lower the nose and trim."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "four_forces",
    "caption": "القوى الأربع: في الطيران الثابت، مستوياً كان أو صاعداً أو نازلاً، تتوازن القوى، لكن مركّباتها تتغير في الصعود والنزول، وفي الانعطاف يلزم رفع إضافي.",

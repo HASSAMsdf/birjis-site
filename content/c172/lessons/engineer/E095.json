@@ -86,6 +86,44 @@
    "text_en": "A vacuum failure is insidious: when vacuum weakens, the gyro slows down, so the attitude indicator slowly tilts or the heading indicator drifts, usually without any flag or warning on the instrument itself. The only clues are the suction gauge, the annunciator and cross-checking the instruments. A dry pump can also fail suddenly, without warning, when its vanes break.\n\nThe AHRS, on the other hand, monitors itself: if it loses its data or judges it unreliable, a red X (ATA 31) appears over the attitude or the heading, and heading alone may fail if it loses the magnetometer data. But heading can be wrong without any flag if the magnetic environment around the magnetometer changes, such as a steel part or a new current-carrying wire close to it."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "gyro_vacuum",
+   "caption": "عطل صامت، وعطل يعلن نفسه",
+   "caption_en": "One fault is silent, the other announces itself",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الفاكيوم: المضختان تسحبان هواء المقصورة عبر المرشح، فيضرب عجلة الجيروسكوب ويديرها. دورانها يثبّت مؤشر الموقف.",
+     "text_en": "Vacuum: the two pumps draw cabin air through the filter, and it strikes the gyro wheel and turns it. The spin holds the attitude indicator steady."
+    },
+    {
+     "at": 0.19,
+     "show": 0.29,
+     "text": "AHRS: مستشعرات ذات حالة صلبة تقيس معدل الدوران والتسارع على المحاور الثلاثة، والحاسوب يحسب منها الموقف. لا جزء يدور، والميلان نفسه يظهر في المؤشرين.",
+     "text_en": "AHRS: solid-state sensors measure rate of rotation and acceleration on the three axes, and the computer calculates attitude from them. No part spins, and both indicators show the same bank."
+    },
+    {
+     "at": 0.38,
+     "show": 0.54,
+     "text": "تتعطل المضخة اليمنى فيضيء VAC R. المضخة اليسرى تكفي والمقياس في مداه، لكن الطائرة فقدت احتياطها.",
+     "text_en": "The right pump fails and VAC R lights. The left pump is enough and the gauge is in its range, but the airplane has lost its backup."
+    },
+    {
+     "at": 0.56,
+     "show": 0.82,
+     "text": "يتشقق خرطوم فيضعف الفاكيوم: تبطئ العجلة ويميل المؤشر ببطء بلا أي علم عليه. الدليل عند مقياس الفاكيوم ولوحة التنبيه ومقارنة الأجهزة.",
+     "text_en": "A hose cracks and the vacuum weakens: the wheel slows and the indicator slowly leans, with no flag on it. The clues are the suction gauge, the annunciator and comparing the instruments."
+    },
+    {
+     "at": 0.84,
+     "text": "أما AHRS فيراقب نفسه: إذا فقد بياناته ظهرت علامة X حمراء مكان الموقف فوراً.",
+     "text_en": "The AHRS monitors itself: if it loses its data, a red X appears in place of the attitude at once."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "بنود الفحص في كل نظام",
    "title_en": "Inspection items for each system",

@@ -101,6 +101,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "red_x_source",
+   "caption": "ما الذي فُقد؟ يدلّك على من تعطل",
+   "caption_en": "What is lost tells you which unit failed",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الشاشة لا تقيس شيئاً: حرارة الزيت يقيسها حساس، وتقرؤها وحدة واجهة المحرك، ثم تعرضها الشاشة.",
+     "text_en": "The display measures nothing: a sensor measures oil temperature, the engine interface unit reads it, and then the display shows it."
+    },
+    {
+     "at": 0.19,
+     "show": 0.35,
+     "text": "علامة X على حرارة الزيت وحدها وباقي المؤشرات سليمة: افحص الحساس أو سلكه أو موصله.",
+     "text_en": "A red X on oil temperature alone, with the other indications good: check the sensor, its wire or its connector."
+    },
+    {
+     "at": 0.37,
+     "show": 0.52,
+     "text": "كل مؤشرات المحرك مفقودة معاً: افحص طاقة وحدة الواجهة، ثم وصلتها، ثم الوحدة نفسها.",
+     "text_en": "All the engine indications are gone together: check the interface unit's power, then its connection, then the unit itself."
+    },
+    {
+     "at": 0.54,
+     "show": 0.68,
+     "text": "السرعة والارتفاع مفقودان والموقف سليم: مصدرهما حاسوب بيانات الهواء ADC، فابدأ بطاقته وقاطعه ووصلته.",
+     "text_en": "Airspeed and altitude are gone and attitude is good: both come from the Air Data Computer, ADC, so start with its power, breaker and connection."
+    },
+    {
+     "at": 0.7,
+     "show": 0.84,
+     "text": "الموقف والاتجاه مفقودان والسرعة سليمة: المصدر نظام AHRS.",
+     "text_en": "Attitude and heading are gone and airspeed is good: the source is the AHRS."
+    },
+    {
+     "at": 0.86,
+     "text": "شاشة مظلمة والوحدات كلها سليمة: تنتقل أجهزة الطيران ومؤشرات المحرك إلى الشاشة الأخرى في الوضع الاحتياطي.",
+     "text_en": "One display is dark and all the units are good: the flight instruments and engine indications move to the other display in reversionary mode."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "استبدال وحدة ليس تركيب قطعة فقط",
    "heading_en": "Replacing a unit is not just installing a part",

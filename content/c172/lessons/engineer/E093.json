@@ -108,6 +108,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "light_fault",
+   "caption": "المطفأ يدلّك على مكان العطل",
+   "caption_en": "What is dark tells you where the fault is",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "التيار يمر بالقاطع والمفتاح، ثم يتفرع إلى أضواء الموقع: أحمر على الطرف الأيسر، وأخضر على الأيمن، وأبيض في المؤخرة.",
+     "text_en": "Current goes through the breaker and the switch, then splits to the position lights: red on the left tip, green on the right, and white at the tail."
+    },
+    {
+     "at": 0.22,
+     "show": 0.41,
+     "text": "ضوء واحد لا يعمل؟ الاثنان الآخران يثبتان أن التغذية سليمة. افحص عند الضوء: المصباح، ثم الموصل والأرضي المحلي.",
+     "text_en": "One light does not work? The other two prove that the feed is good. Look at the light itself: the lamp, then the connector and the local ground."
+    },
+    {
+     "at": 0.43,
+     "show": 0.61,
+     "text": "الأضواء الثلاثة لا تعمل؟ العطل قبل التفرع: القاطع، أو المفتاح، أو سلك التغذية.",
+     "text_en": "None of the three works? The fault is before the split: the circuit breaker, the switch or the feed wire."
+    },
+    {
+     "at": 0.63,
+     "show": 0.824,
+     "text": "ضوء خافت يومض مع اهتزاز الجناح، والمصباح جديد: وصلة الأرضي في الطرف مرتخية أو متآكلة، فهي مقاومة إضافية.",
+     "text_en": "A dim light that flickers as the wing shakes, with a new lamp: the ground connection at the tip is loose or corroded, so it adds resistance."
+    },
+    {
+     "at": 0.86,
+     "text": "تنظف الوصلة وتُحكمها حسب الدليل، وتفحص السلك عند الطرف، فيعود الضوء إلى سطوعه.",
+     "text_en": "You clean the connection and tighten it according to the manual, inspect the wire at the tip, and the light is bright again."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "جهد عالٍ وحرارة وارتفاع",

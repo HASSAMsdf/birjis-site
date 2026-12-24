@@ -65,6 +65,44 @@
    "text_en": "The flare is short, because the airspeed leaves no room for a long float. Touch down on the main wheels with power off, at the lowest airspeed you can control, on the chosen point. Do not try to “plant” the airplane on the point by pushing the yoke; if you float past it, the decision is a go-around, not forcing it onto the ground.\n\nAfter touchdown, lower the nosewheel gently and brake heavily. The IM calls for retracting the flaps after touchdown, which reduces the wing's lift and puts more weight on the wheels, so braking improves; make sure it is the flap lever in your hand before you move it. Keep the yoke back while braking, and keep the centerline with the pedals. Brake hard without locking the wheels: a locked wheel skids, so braking becomes less effective and the tire is damaged, and on a wet runway hydroplaning can occur."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "short_landing",
+   "caption": "هبوطان على المدرج نفسه: السرعة الدقيقة والسرعة الزائدة",
+   "caption_en": "Two landings on the same runway: the exact airspeed and a little too much",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "طائرتان تعبران العائق بالقلابات الكاملة: الأولى بسرعة الاقتراب القصير {{fact:speed.short_approach}}، والثانية أسرع قليلاً.",
+     "text_en": "Two airplanes cross the obstacle with full flaps: the first at the short-field approach speed, {{fact:speed.short_approach}}, the second a little faster."
+    },
+    {
+     "at": 0.18,
+     "show": 0.34,
+     "text": "الأولى تسويتها قصيرة وتلمس على النقطة المختارة بلا قدرة، والثانية تطفو فوق المدرج وتتجاوز النقطة.",
+     "text_en": "The first has a short flare and touches down on the chosen point with power off; the second floats above the runway and passes the point."
+    },
+    {
+     "at": 0.36,
+     "show": 0.5,
+     "text": "تجاوزت الثانية نقطة القرار وهي ما زالت تطفو: القدرة الكاملة وإعادة المحاولة، لا دفع المقود.",
+     "text_en": "The second has passed the decision point and is still floating: full power and a go-around, not a push on the yoke."
+    },
+    {
+     "at": 0.52,
+     "show": 0.68,
+     "text": "الأولى تُنزل عجلتها الأمامية وتسحب قلاباتها: يقل الرفع ويزيد الحمل على العجلات، فتتحسن الفرملة.",
+     "text_en": "The first lowers its nosewheel and retracts its flaps: the lift decreases and the load on the wheels grows, so the braking improves."
+    },
+    {
+     "at": 0.7,
+     "text": "فرملة قوية دون أن تقفل العجلات، فتتوقف ويبقى أمامها مدرج.",
+     "text_en": "Heavy braking without locking the wheels, and it stops with runway left ahead of it."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها وجهاز الهبوط الرئيسي والمكابح",
    "label_en": "Show on the airplane: the flaps, the elevator and its trim tab, the main landing gear and the brakes",

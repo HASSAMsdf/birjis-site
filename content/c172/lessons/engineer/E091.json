@@ -51,6 +51,44 @@
    "text_en": "The alternator is the power source in flight. The engine drives it with a belt, and its rating according to the Information Manual is {{fact:elec.alternator}}. Inside it, the field winding sits on the rotating part; a small current feeds it and creates a magnetic field. Around it are stationary windings in which alternating current is generated, and the internal rectifier diodes then convert it to direct current.\n\nThe alternator control unit senses system voltage and varies the field winding current, so the voltage stays constant as loads and RPM change. It also contains overvoltage protection: if the voltage rises above a set limit, it cuts off the field current and so takes the alternator off line. It also triggers the low-voltage alert when the voltage drops below {{fact:elec.low_volts}}.\n\nThe main battery is a lead-acid battery rated at {{fact:elec.battery}}, deliberately lower than system voltage, so the alternator charges it as long as the alternator is working. NXi airplanes also have a standby battery that powers the essential bus alone for at least {{fact:elec.stby_batt_min}}, and airplanes delivered after {{fact:cockpit.gi275_after}} have an internal battery in the electronic standby instrument that keeps it running for at least {{fact:elec.gi275_batt_min}}. There is also an external power receptacle, connected through its own contactor."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "alternator_field",
+   "caption": "كيف يبقى جهد الناقل ثابتاً؟",
+   "caption_en": "What keeps the bus voltage constant?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "يدير المحرك الجزء الدوار بالسير. وحدة التحكم ترسل تياراً صغيراً إلى ملف المجال، فيصنع مجالاً مغناطيسياً.",
+     "text_en": "The engine turns the rotating part with the belt. The control unit sends a small current to the field winding, and it makes a magnetic field."
+    },
+    {
+     "at": 0.18,
+     "show": 0.35,
+     "text": "يمر المجال على الملفات الثابتة فيتولد فيها تيار متناوب، وثنائيات المقوّم تجعله تياراً مستمراً يغذي الناقل.",
+     "text_en": "The field sweeps past the stationary windings and generates alternating current in them, and the rectifier diodes turn it into direct current that feeds the bus."
+    },
+    {
+     "at": 0.37,
+     "show": 0.53,
+     "text": "جهد النظام {{fact:elec.system}} أعلى من جهد البطارية {{fact:elec.battery}}، فيدخل التيار إليها ويشحنها، ثم يعود عبر هيكل الطائرة.",
+     "text_en": "System voltage, {{fact:elec.system}}, is higher than the battery's {{fact:elec.battery}}, so current flows into the battery and charges it, then returns through the airframe."
+    },
+    {
+     "at": 0.55,
+     "show": 0.74,
+     "text": "تشغّل ضوء الهبوط فينخفض الجهد لحظة. وحدة التحكم تقيس ذلك وتزيد تيار المجال، فيعود الجهد كما كان.",
+     "text_en": "You turn on the landing light and the voltage drops for a moment. The control unit senses it and raises the field current, and the voltage comes back."
+    },
+    {
+     "at": 0.76,
+     "text": "تنقطع دائرة المجال، فيتوقف التوليد. ينخفض الجهد تحت {{fact:elec.low_volts}} فيظهر التنبيه، ويخرج التيار من البطارية بدل أن يدخلها.",
+     "text_en": "The field circuit opens and generation stops. The voltage drops below {{fact:elec.low_volts}}, the alert appears, and current flows out of the battery instead of into it."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "electrical_bus_172s",
    "caption": "المولد والبطارية يغذيان الناقل الرئيسي عبر وحدة توزيع الطاقة، والبطارية الاحتياطية تحمل الناقل الأساسي، وناقلا الإلكترونيات خلف مفتاحهما.",

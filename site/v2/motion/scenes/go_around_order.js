@@ -1,0 +1,29 @@
+// P084: the go-around in its order: power, then attitude with forward pressure and right rudder, then the flaps one stage at a time. The real surfaces above, the path under them;
+// in between, the same moment with the flaps retracted all at once: it sinks to the runway.
+import { seg, lerp, z1, tags, side, sideAt, sky, land, hills, run, line, arrow, plunger, label, cross, fade, radio } from "../draw.js";
+const kf = (p, k) => { let i = 0; while (i < k.length - 2 && p > k[i + 1][0]) i++; return lerp(k[i][1], k[i + 1][1], seg(p, k[i][0], k[i + 1][0])); }, lin = (p, k) => { let i = 0; while (i < k.length - 2 && p > k[i + 1][0]) i++; return lerp(k[i][1], k[i + 1][1], Math.min(1, (p - k[i][0]) / (k[i + 1][0] - k[i][0]))); };
+const FL = (p) => kf(p, [[0.4, 1], [0.48, 2 / 3], [0.58, 2 / 3], [0.63, 0], [0.735, 0], [0.75, 2 / 3], [0.77, 2 / 3], [0.82, 1 / 3], [0.9, 1 / 3], [0.96, 0]]), HOLD = (p) => seg(p, 0.22, 0.3) * (1 - 0.7 * seg(p, 0.42, 0.52)), bad = (p) => p > 0.57 && p < 0.742;
+const hx = (x) => { const d = x - 0.36, k = Math.sqrt(d * d + 0.008) - 0.09; return 0.2 + k * (d < 0 ? 1.15 : 1.3); };   // the height along the way: down, level, up
+export default {
+  id: "go_around_order", kind: "model", dur: 24, three: "aircraft",
+  labels: { "الخانق": "Throttle", "القلابات": "Flaps", "مرفوعة": "Up", "دفع المقود": "Yoke forward", "الدواسة اليمنى": "Right pedal", "تهبط نحو الأرض": "Sinks to the ground", "القدرة": "Power" },
+  facts: ["flaps.setting_10", "flaps.setting_20", "flaps.setting_30", "speed.balked_landing"],
+  rect: (W, H) => (W / H > 1.9 ? [0, 0, W * 0.5, H] : [0, 0, W, H * 0.54]),
+  view: (p, C) => { const h = HOLD(p), gl = p < 0.2 ? { propeller: C.ctrl } : p < 0.39 ? { elevator: C.accent, rudder: C.ctrl } : { wing_flaps: bad(p) ? C.power : C.accent }; return { anim: { elevator: 0.5 + 0.32 * h, rudder: 0.5 + 0.4 * h, wing_flaps: FL(p), propeller: 14 * p + 40 * Math.max(0, p - 0.07) }, ghost: "rest", glow: gl, cam: { fit: ["wing_skin", "rudder"], dir: [-1, 0.42, -0.6], k: 1, fov: 28 } }; },
+  over(g, W, H, p, C, env) {
+    const wide = W / H > 1.9, z = z1(W, H), T = tags(g, W, H, C, env), A = wide ? [0, 0, W * 0.5, H] : [0, 0, W, H * 0.54], B = wide ? [W * 0.5, 0, W * 0.5, H] : [0, H * 0.54, W, H * 0.46], f = FL(p), h = HOLD(p), no = bad(p);
+    // the two controls in the hand: the throttle goes in once and stays; the flaps come up by stages
+    const pull = 0.85 * (1 - seg(p, 0.05, 0.11)), px = A[0] + 72 * z, py = A[1] + 22 * z; plunger(g, px, py, 9 * z, pull, C, C.ctrl); label(g, env.t("الخانق"), px - 26 * z, py + 24 * z, { s: T.fs, w: 600, c: C.ctrl }); T.keep([px - 60 * z, py - 14 * z, 80 * z, 50 * z]);
+    const n = f * 3, st = Math.abs(n - Math.round(n)) < 0.03 ? Math.round(n) : -1, fx = A[0] + A[2] - 56 * z, fc = no ? C.power : C.accent; label(g, env.t("القلابات"), fx, A[1] + 16 * z, { s: T.fs, w: 600, c: fc }); if (st >= 0) label(g, st ? env.fact("flaps.setting_" + st * 10) : env.t("مرفوعة"), fx, A[1] + 38 * z, { s: 17 * Math.min(z, 1.3), w: 700, c: fc, mono: !!st }); T.keep([fx - 40 * z, A[1] + 4, 80 * z, 48 * z]);
+    // the path: an aircraft stands on the runway, ours comes down, levels and climbs
+    g.save(); g.beginPath(); g.rect(...B); g.clip(); const gy = B[1] + B[3] * 0.87, hh = B[3] * 0.72, len = Math.min(B[2] * 0.21, B[3] * 0.42); sky(g, B[0], B[1], B[2], gy - B[1], C); hills(g, B[0], gy + 1, B[2], B[3] * 0.12, C); land(g, B[0], gy, B[2], B[1] + B[3] - gy, C); run(g, B[0] + B[2] * 0.2, gy, B[2], C, 7 * z);
+    const X = lin(p, [[0, 0.05], [0.18, 0.24], [0.4, 0.42], [0.57, 0.55], [0.745, 0.55], [1, 0.87]]), P = (x) => [B[0] + x * B[2], gy - hx(x) * hh], pit = kf(p, [[0.08, -3], [0.16, 5], [0.22, 5], [0.3, 1], [0.4, 3], [0.55, 6]]), craft = (x, y, a, o) => { const m = sideAt("main_wheel_tire", 0, 0, len, a, true); side(g, x - m[0], y - m[1] - len * 0.0266, len, a, C, { flip: true, prop: true, turn: { wing_flaps: 30 * f, elevator: 18 * h }, ...o }); };
+    { const l = len * 0.72, m = sideAt("main_wheel_tire", 0, 0, l, 0, true), x = B[0] + B[2] * 0.89; side(g, x - m[0], gy - m[1] - l * 0.0266, l, 0, C, { flip: true, edge: C.caution }); }
+    const q = []; for (let i = 0; i <= 40; i++) q.push(P(lerp(0, X, i / 40))); line(g, q, C.hyd, 2.6, { dash: [7, 5] }); const c = P(X), w = (no ? 1 : 0) * seg(p, 0.57, 0.59) * (1 - seg(p, 0.73, 0.742)); fade(g, 1 - 0.72 * w, () => craft(...c, pit, { turn: { wing_flaps: no ? 20 : 30 * f, elevator: 18 * h }, hi: p > 0.4 && !no ? { wing_flaps: C.accent } : {} }));
+    if (w > 0) fade(g, w, () => { const u = seg(p, 0.61, 0.68), G = (v) => [c[0] + v * B[2] * 0.09, lerp(c[1], gy, v * v)], k = []; for (let i = 0; i <= 12; i++) k.push(G(u * i / 12)); line(g, k, C.power, 2.6, { dash: [5, 4] }); craft(...G(u), 5, { edge: C.power, hi: { wing_flaps: C.power } }); if (u > 0.95) cross(g, c[0] - len * 0.35, gy - len * 0.1, 9 * z, C); });
+    if (p > 0.95) radio(g, c[0] + len * 0.05, c[1] - len * 0.35, 15 * z, p * 6, C.sys, -Math.PI / 2); g.restore(); line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 2); T.keep([c[0] - len * 0.6, c[1] - len * 0.35, len * 1.2, len * 0.35]); if (no && p > 0.64) T("تهبط نحو الأرض", c[0] - len * 0.4, gy - len * 0.3, { at: "l", d: len * 0.35, c: C.power });
+    // the hands and feet on the attitude
+    if (h > 0.4 && p < 0.4) { const e = env.at("elevator"), r = env.at("rudder"); if (e) { arrow(g, e[0], e[1] + 4 * z, e[0], e[1] + 30 * z, C.accent, 4, 12); T("دفع المقود", e[0], e[1] + 30 * z, { at: "bl", d: 5, c: C.accent }); } if (r) { arrow(g, r[0] + 8 * z, r[1], r[0] + 36 * z, r[1], C.ctrl, 4, 12); T("الدواسة اليمنى", r[0] + 36 * z, r[1], { at: "rt", d: 5, c: C.ctrl }); } } if (p > 0.09 && p < 0.2) { const e = env.at("propeller"); if (e) T("القدرة", e[0], e[1], { at: "tT", d: 22 * z, c: C.ctrl }); }
+    if (p > 0.44 && !no && p < 0.9) T(env.fact("speed.balked_landing"), c[0] - len * 0.1, c[1] - len * 0.36, { raw: true, at: "t", d: 5, c: C.hyd });
+  },
+};

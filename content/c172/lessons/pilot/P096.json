@@ -80,6 +80,51 @@
    "text_en": "Its first sign is often the smell of burning insulation, then smoke, and a circuit breaker may pop at the same time. The logic: remove all sources of electrical power. In G1000 airplanes, including the NXi, the master switch is not enough: the standby battery powers the essential bus as long as its switch is in ARM, so turn that switch off as well, as the checklist calls for. Then close the air and heat vents, use the extinguisher if there are flames, and turn off the avionics switch and all the other switches except the ignition.\n\nWhen you are sure the fire is out, open the air vents to clear the smoke and the extinguishing agent. If you need electrical power to reach a nearby airport, restore it as the checklist says, one circuit at a time with a pause between them, and watch for smoke. Do not reset a circuit breaker that has popped, and leave the suspect circuit off. With the electrical power off you fly on the standby instruments and the compass, and the flaps do not work."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "fire_feeds",
+   "caption": "لكل حريق ما يغذيه: الوقود في المحرك، والكهرباء خلف اللوحة",
+   "caption_en": "Every fire has something that feeds it: fuel in the engine, electricity behind the panel",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "حريق في المحرك: الوقود يصل إليه ويغذيه، والدخان يمر مع هواء التدفئة عبر الجدار الناري إلى المقصورة.",
+     "text_en": "An engine fire: fuel reaches it and feeds it, and smoke passes with the heating air through the firewall into the cabin."
+    },
+    {
+     "at": 0.17,
+     "show": 0.335,
+     "text": "تقطع ما يغذيه: الخليط إلى القطع، ثم صمام قطع الوقود مسحوب. يتوقف الوقود فتصغر النار.",
+     "text_en": "You cut what feeds it: mixture to cutoff, then the fuel shutoff valve pulled. The fuel stops and the fire shrinks."
+    },
+    {
+     "at": 0.355,
+     "show": 0.5,
+     "text": "تطفئ المفتاح الرئيسي وتغلق التدفئة والهواء، فيبقى الدخان أمام الجدار الناري. ثم تهبط بلا محرك، ولا تعيد تشغيله.",
+     "text_en": "You turn off the master switch and close the heat and air, so the smoke stays ahead of the firewall. Then you land without the engine and do not restart it."
+    },
+    {
+     "at": 0.545,
+     "show": 0.665,
+     "text": "الحريق الكهربائي: دخان من تحت اللوحة. تطفئ المفتاح الرئيسي، وشاشة الطيران ما زالت تعمل. من أين تأتيها الكهرباء؟",
+     "text_en": "The electrical fire: smoke from under the panel. You turn off the master switch, and the flight display is still working. Where does its electricity come from?"
+    },
+    {
+     "at": 0.68,
+     "show": 0.83,
+     "text": "من البطارية الاحتياطية: وضعها ARM يغذي الناقل الأساسي. تطفئها أيضاً، وتغلق التدفئة والهواء حتى لا تتغذى النار.",
+     "text_en": "From the standby battery: its ARM position feeds the essential bus. You turn it off too, and close the heat and air so the fire is not fed."
+    },
+    {
+     "at": 0.85,
+     "show": 0.925,
+     "text": "حين تتأكد أن النار انطفأت تفتح الهواء، فيخرج الدخان وغاز المطفأة. ثم تهبط في أقرب مكان مناسب.",
+     "text_en": "When you are sure the fire is out, you open the air, and the smoke and the extinguisher gas leave. Then you land at the nearest suitable place."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخليط وصمام قطع الوقود والمفتاح الرئيسي والبطارية الاحتياطية ومفتاح الإلكترونيات والتدفئة",
    "label_en": "Show in the cockpit: the mixture, fuel shutoff valve, master switch, standby battery, avionics switch and cabin heat",

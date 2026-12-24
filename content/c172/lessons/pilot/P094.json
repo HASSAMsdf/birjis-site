@@ -63,6 +63,50 @@
    "text_en": "The general rule in the AFH: land approximately straight ahead; returning to the runway at low altitude is not advisable. This return is sometimes called the \"impossible turn,\" for clear reasons:\n\nFirst, a quick turn needs a steep bank, and bank raises the stall speed and the load factor, while a pilot under pressure pulls back on the yoke to hold altitude. This is the recipe for a stall in the turn followed by a spin close to the ground.\n\nSecond, a half turn is not enough: after the turn the airplane is offset to the side of the runway centerline, so it needs another turn to line up with it.\n\nThird, the wind that was ahead of you on takeoff is now behind you, which increases your groundspeed and the landing distance.\n\nAnd the altitude lost in the turn is greater than most pilots think. Some instructors, after a carefully planned trial at a safe altitude, agree with the student on an altitude below which turning back is never to be considered. This decision is built through training, not improvisation, and we do not give you a general number for it here."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "turn_back",
+   "caption": "العطل نفسه بقرارين: أمامك أو الرجوع إلى المدرج",
+   "caption_en": "The same failure with two decisions: ahead or back to the runway",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.22,
+     "text": "يسكت المحرك في الصعود والمقدمة مرتفعة: السرعة تنقص بسرعة نحو سرعة الانهيار.",
+     "text_en": "The engine quits in the climb with the nose high: the airspeed drops quickly toward the stall speed."
+    },
+    {
+     "at": 0.23,
+     "show": 0.335,
+     "text": "تخفّض المقدمة فوراً إلى وضع الانزلاق: {{fact:speed.engine_fail_after_to_noflap}} والقلابات مرفوعة. ثبّت السرعة ثم انظر أمامك.",
+     "text_en": "You lower the nose immediately to the glide attitude: {{fact:speed.engine_fail_after_to_noflap}} with the flaps up. Hold the airspeed, then look ahead."
+    },
+    {
+     "at": 0.34,
+     "show": 0.58,
+     "text": "تهبط أمامك تقريباً، وتغيّر الاتجاه قليلاً فقط لتتجنب عائقاً: الجناحان مستويان، والملامسة بأقل سرعة ممكنة.",
+     "text_en": "You land roughly straight ahead and change direction only slightly to avoid an obstacle: wings level, and touchdown at the lowest possible airspeed."
+    },
+    {
+     "at": 0.6,
+     "show": 0.75,
+     "text": "لو انعطفت راجعاً: الانعطاف السريع يحتاج ميلاناً كبيراً، والميلان يرفع سرعة الانهيار، والارتفاع ينقص.",
+     "text_en": "If you turned back instead: a quick turn needs a steep bank, the bank raises the stall speed, and the height is running out."
+    },
+    {
+     "at": 0.77,
+     "show": 0.85,
+     "text": "وبعد نصف دورة أنت بعيد جانباً عن خط المدرج، فتحتاج انعطافاً ثانياً، والريح صارت خلفك.",
+     "text_en": "And after half a turn you are off to the side of the runway line, so you need a second turn, and the wind is now behind you."
+    },
+    {
+     "at": 0.87,
+     "text": "على ارتفاع منخفض ينتهي الارتفاع قبل أن تصطف مع المدرج. لذلك القرار: أمامك.",
+     "text_en": "At a low height, the height is gone before you line up with the runway. That is why the decision is: ahead."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "load_factor",
    "caption": "كلما زاد الميلان زاد معامل الحمل وارتفعت سرعة الانهيار؛ لذلك الانعطاف الحاد بلا محرك قرب الأرض خطير.",

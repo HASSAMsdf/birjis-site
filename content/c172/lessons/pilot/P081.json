@@ -81,6 +81,50 @@
    "text_en": "The obstacle clearance speed is close to the best angle-of-climb speed, that is, the speed that gives the most altitude for each foot of distance you travel. If you climb faster than that, your path becomes flatter, and you may not clear the obstacle. If you climb slower, drag increases and your path gets worse, not better, and you get closer to a stall at a low altitude. So raise the nose smoothly to the climb attitude, then adjust it in small amounts to hold the airspeed, and look outside more than at the tape.\n\nDo not retract the flaps before clearing the obstacle and reaching the speed: retracting them early costs the wing some lift, so the airplane sinks slightly in the worst possible place."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "short_takeoff",
+   "caption": "سرعة واحدة تعطي أشد مسار صعود",
+   "caption_en": "One airspeed gives the steepest climb path",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "تقف في أول المدرج تماماً، والقلابات {{fact:flaps.setting_10}}، والفرامل مضغوطة: كل متر خلفك ضائع.",
+     "text_en": "You stop at the very beginning of the runway, with flaps {{fact:flaps.setting_10}} and the brakes held: every foot behind you is wasted."
+    },
+    {
+     "at": 0.1,
+     "show": 0.225,
+     "text": "تدفع الخانق إلى أقصاه، وتنتظر حتى تبلغ الدورات المدى الثابت {{fact:engine.static_rpm}}، ثم تحرر الفرامل.",
+     "text_en": "You advance the throttle to full, wait until the RPM reaches the static range of {{fact:engine.static_rpm}}, then release the brakes."
+    },
+    {
+     "at": 0.27,
+     "show": 0.55,
+     "text": "ترفع الأنف وتصعد بسرعة تجاوز العائق، {{fact:speed.short_takeoff_50ft}} عند الوزن الأقصى، فتمر فوق الأشجار.",
+     "text_en": "You rotate and climb at the obstacle clearance speed, {{fact:speed.short_takeoff_50ft}} at the maximum weight, and pass above the trees."
+    },
+    {
+     "at": 0.58,
+     "show": 0.69,
+     "text": "لو صعدت أسرع من ذلك لصار المسار أكثر انبساطاً، فقد لا تتجاوز العائق.",
+     "text_en": "If you climbed faster than that your path would be flatter, and you might not clear the obstacle."
+    },
+    {
+     "at": 0.72,
+     "show": 0.83,
+     "text": "ولو صعدت أبطأ والأنف أعلى لزادت المقاومة وساء المسار أيضاً، واقتربت من الانهيار الهوائي.",
+     "text_en": "If you climbed slower, with the nose higher, the drag would increase and the path would get worse too, and you would be closer to a stall."
+    },
+    {
+     "at": 0.86,
+     "text": "بعد العائق تخفض الأنف قليلاً وتتسارع إلى {{fact:speed.vy_sl}}، ثم تسحب القلابات ببطء.",
+     "text_en": "After the obstacle you lower the nose slightly and accelerate to {{fact:speed.vy_sl}}, then retract the flaps slowly."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات والمروحة ودفة الارتفاع ولسان موازنتها والمكابح",
    "label_en": "Show on the airplane: the flaps, the propeller, the elevator and its trim tab, and the brakes",

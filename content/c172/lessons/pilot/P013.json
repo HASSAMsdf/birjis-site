@@ -113,6 +113,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "controls_check",
+   "caption": "«حرة وصحيحة»: كل حركة وسطحها، ثم كابل معكوس",
+   "caption_en": "“Free and correct”: each movement and its surface, then a reversed cable",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تدير المقود إلى اليسار حتى آخره: يرتفع الجنيح الأيسر وينزل الأيمن.",
+     "text_en": "You turn the control wheel fully to the left: the left aileron rises and the right one goes down."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "تديره إلى اليمين: يرتفع الجنيح الأيمن وينزل الأيسر.",
+     "text_en": "You turn it to the right: the right aileron rises and the left one goes down."
+    },
+    {
+     "at": 0.4,
+     "show": 0.56,
+     "text": "تسحب المقود: ترتفع دفة الارتفاع. راقبها إن رأيتها، أو اطلب من غيرك مراقبتها.",
+     "text_en": "You pull the control wheel back: the elevator rises. Watch it if you can see it, or ask someone else to watch it."
+    },
+    {
+     "at": 0.58,
+     "show": 0.72,
+     "text": "تدفع المقود: تنزل دفة الارتفاع.",
+     "text_en": "You push the control wheel forward: the elevator goes down."
+    },
+    {
+     "at": 0.79,
+     "text": "المقود إلى اليسار، لكن الجنيح الأيسر نزل: كابل موصول بالعكس. الحركة حرة لكنها غير صحيحة، فلا تُقلع.",
+     "text_en": "The control wheel is to the left, but the left aileron went down: a cable is connected backward. The movement is free but not correct, so do not take off."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "قفل منسي أو موازنة خاطئة",

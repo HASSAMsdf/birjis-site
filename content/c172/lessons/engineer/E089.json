@@ -87,6 +87,49 @@
    "text_en": "A small nick with sharp edges is dealt with by blending: removing a little metal with a file and abrasive paper until the resulting depression is smooth, with no corners, so that the stress spreads out instead of concentrating. But when blending is allowed, where on the blade, and to what depth are determined by the propeller manufacturer's data alone; we explain the method in lesson E090.\n\nA crack, however, is not blended out to make it disappear: if you suspect a line that looks like a crack, confirm it with liquid penetrant inspection (ATA 51), and a confirmed crack means the propeller goes to a certificated repair station or is rejected. A bent blade is never straightened in the field, because cold straightening can hide internal cracks. Pitting corrosion under the paint is revealed by removing the paint in the suspect area, and is then evaluated against the same limits."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "propeller_crack",
+   "caption": "ماذا تخفي الأوساخ على الشفرة؟",
+   "caption_en": "What does the dirt on the blade hide?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "المفتاح خارج القفل والمروحة ساكنة. الحشرات والزيت تغطي الحافة الأمامية، فلا ترى تحتها شيئاً.",
+     "text_en": "The key is out and the propeller is still. Insects and oil cover the leading edge, so you can see nothing under them."
+    },
+    {
+     "at": 0.16,
+     "show": 0.315,
+     "text": "تنظف الشفرة، فيظهر حزّ على الحافة الأمامية في الجزء الخارجي، وهو الأسرع والأكثر تعرضاً للحصى.",
+     "text_en": "You clean the blade, and a nick appears on the leading edge of the outer part, which moves fastest and is most exposed to stones."
+    },
+    {
+     "at": 0.33,
+     "show": 0.44,
+     "text": "بالعدسة المكبرة ترى خطاً رفيعاً يبدأ من قاع الحزّ: أهو خدش أم شق؟",
+     "text_en": "With the magnifying glass you see a fine line that starts at the bottom of the nick: is it a scratch or a crack?"
+    },
+    {
+     "at": 0.48,
+     "show": 0.645,
+     "text": "تتأكد بالسائل النافذ: يدخل في الخط، وبعد المسح يخرج منه لون واضح. هذا شق.",
+     "text_en": "You confirm it with liquid penetrant: it enters the line, and after wiping, a clear color comes back out. This is a crack."
+    },
+    {
+     "at": 0.665,
+     "show": 0.818,
+     "text": "لو طارت الطائرة هكذا لشدّت القوة الطاردة الشفرة، فيكبر الشق مع كل دورة حتى ينفصل الطرف.",
+     "text_en": "If the airplane flew like this, the centrifugal force would pull on the blade and the crack would grow with every turn until the tip separated."
+    },
+    {
+     "at": 0.83,
+     "text": "حزّ بلا شق وضمن حدود صانع المروحة يُنعَّم. أما الشق فلا يُنعَّم، بل تذهب المروحة إلى محطة إصلاح معتمدة أو تُرفض.",
+     "text_en": "A nick with no crack and within the propeller manufacturer's limits is blended. A crack is not blended: the propeller goes to a certificated repair station or is rejected."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "ارتطام المروحة ليس خدشاً",
