@@ -65,6 +65,44 @@
    "text_en": "Stop before the two solid lines of the holding position marking, and do not let any part of the airplane cross the line. The red sign with the runway numbers beside you confirms that you are facing a runway. At some airports there are flashing yellow lights at the hold line, or a row of red lights in the pavement called a stop bar: do not cross it while it is lit, even if you receive a clearance, and ask the tower.\n\nBefore crossing or entering, make sure the clearance is for your airplane and for this particular runway, because similar call signs can deceive you. Then look both ways, especially toward final approach, and do not stop on the runway while crossing it."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "clearance_path",
+   "caption": "إلى أين يصل تصريح الدرج؟",
+   "caption_en": "How far does a taxi clearance go?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تصريحك إلى المدرج 27 عبر الممر A. لكن الطريق المضاء ينتهي عند أول خط انتظار: المدرج 18.",
+     "text_en": "Your clearance is to runway 27 via taxiway A. But the lit route ends at the first hold line: runway 18."
+    },
+    {
+     "at": 0.19,
+     "show": 0.3,
+     "text": "تتوقف قبل الخطين المتصلين واللوحة الحمراء بجانبك، وطائرة تهبط أمامك على المدرج 18.",
+     "text_en": "You stop before the two solid lines, with the red sign beside you, while an airplane lands ahead of you on runway 18."
+    },
+    {
+     "at": 0.39,
+     "show": 0.56,
+     "text": "تصريح العبور لطائرة 234، ونداؤك 235. هي تعبر، وأنت تبقى مكانك وتسأل البرج إن شككت.",
+     "text_en": "The crossing clearance is for 234, and your call sign is 235. It crosses; you stay where you are, and ask the tower if in doubt."
+    },
+    {
+     "at": 0.59,
+     "show": 0.69,
+     "text": "الآن التصريح لك ولهذا المدرج. تنظر إلى الجهتين، ثم تعبر ولا تتوقف على المدرج.",
+     "text_en": "Now the clearance is for you and for this runway. You look both ways, then cross without stopping on the runway."
+    },
+    {
+     "at": 0.73,
+     "text": "وينتهي الطريق من جديد عند خط انتظار المدرج 27: دخوله يحتاج إلى تصريح آخر.",
+     "text_en": "The route ends again at the hold line of runway 27: entering it needs another clearance."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "دخول المدرج والإقلاع",
    "heading_en": "Entering the runway and taking off",

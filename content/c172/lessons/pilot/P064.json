@@ -89,6 +89,44 @@
    "text_en": "A readback means repeating the important instructions back word for word, followed by your call sign, so the controller hears what you understood and corrects any error at once. Read back runway assignments, hold short instructions, clearances to enter, cross, take off from or land on a runway, and altitudes, headings, frequencies and transponder codes.\n\nRoger is never enough as a reply to a hold short instruction. In the FAA model, section 91.123 requires the pilot in command (PIC) to comply with a clearance they have accepted, so if you do not understand it, ask before you act."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "readback_loop",
+   "caption": "كيف تكشف إعادة القراءة الخطأ",
+   "caption_en": "How a readback uncovers an error",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.128,
+     "text": "يقول البرج: Line up and wait، أي ادخل المدرج وانتظر. وأنت تتوقع تصريح الإقلاع.",
+     "text_en": "The tower says: Line up and wait. You are expecting a takeoff clearance."
+    },
+    {
+     "at": 0.14,
+     "show": 0.3,
+     "text": "فتسمع ما تتوقعه لا ما قيل: تفهمها Cleared for takeoff.",
+     "text_en": "So you hear what you expect, not what was said: you understand Cleared for takeoff."
+    },
+    {
+     "at": 0.33,
+     "show": 0.522,
+     "text": "إن رددت بكلمة Roger وحدها عرف البرج أنك استلمت، لا ماذا فهمت. فتبدأ الإقلاع وطائرة تعبر أمامك.",
+     "text_en": "If you answer only Roger, the tower knows that you received the message, not what you understood. You start the takeoff while an airplane crosses ahead of you."
+    },
+    {
+     "at": 0.55,
+     "show": 0.712,
+     "text": "وإن أعدت القراءة بكلماتها ثم نداء طائرتك، سمع البرج ما فهمته وظهر له الفرق.",
+     "text_en": "If you read it back word for word, then give your call sign, the tower hears what you understood and sees the difference."
+    },
+    {
+     "at": 0.73,
+     "text": "يصحح الخطأ في الحال، وتعيد القراءة صحيحة، فتدخل المدرج وتنتظر عليه تصريح الإقلاع.",
+     "text_en": "The tower corrects the error at once, you read it back correctly, then you enter the runway and wait there for the takeoff clearance."
+    }
+   ]
+  },
+  {
    "type": "check",
    "q_ar": "قال لك البرج: Cessna One Two Three Alpha Bravo, hold short runway two seven. ماذا ترد؟",
    "q_en": "The tower tells you: Cessna One Two Three Alpha Bravo, hold short runway two seven. What do you reply?",
