@@ -258,6 +258,9 @@ function c7View(k){
       if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`;
       if(PAD[r[0]]&&!i) c7Pads(q,PAD[r[0]],small(r[1]).filter(o=>o[0]!==r[0]).map(o=>o[1])).forEach(s=>{ b[3]+=`<polygon class="hs hit pad" data-id="${id}" aria-hidden="true" style="${C7_PAD}" points="${s}"/>`; }); });
     reg.push([k,r[1],id]); if(r[1]!=="int") tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); });
+  /* the small parts (V.s): drawn only while chosen (app.html, .layer-sm), with a ring round each piece that is hard to see; found by the list, the search and the 3D view */
+  const sm=(V.s||[]).map(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return ""; rows.push([r[0],"sm"].concat(r.slice(1))); reg.push([k,"sm",id]);
+    return r.slice(1).map(q=>{ const b=c7Box(q); return `<polygon class="hs" data-id="${id}" data-sys="${p.sys}" aria-hidden="true" points="${q}"/>`+(Math.max(b[2]-b[0],b[3]-b[1])<24?`<circle class="hs line" data-id="${id}" aria-hidden="true" cx="${Math.round((b[0]+b[2])*5)/10}" cy="${Math.round((b[1]+b[3])*5)/10}" r="13" style="fill:none"/>`:""); }).join(""); }).join("");
   const ext=L.ext.join(""), int=L.int.join("");
   const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
   /* the drawing's viewBox is the aircraft plus a margin (the frame's empty band is not drawn), so the parts come out larger */
@@ -265,7 +268,7 @@ function c7View(k){
     for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } }));
   if(gl) y1=Math.max(y1,V.gy);
   const vb=x1>x0&&y1>y0?[Math.max(0,x0-8),Math.max(0,y0-8),Math.min(V.w,x1+8)-Math.max(0,x0-8),Math.min(V.h,y1+8)-Math.max(0,y0-8)].map(v=>Math.round(v*10)/10).join(" "):`0 0 ${V.w} ${V.h}`;
-  return C7V[k]={svg:`<svg class="c7v" viewBox="${vb}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g></svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
+  return C7V[k]={svg:`<svg class="c7v" viewBox="${vb}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g>${sm?`<g class="layer-sm">${sm}</g>`:""}</svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
 }
 (function(){
   const oViews=views, oThumb=partThumb, oBest=bestView;
@@ -280,7 +283,7 @@ function c7View(k){
     const key="c172|"+id+"|"+view; if(THUMBS[key]!==undefined) return THUMBS[key];
     const V=c7View(view==="side"?"side":"plan"), r=V.rows.find(q=>"c7_"+q[0]===id);
     if(!r) return (THUMBS[key]="");
-    const hl=r[1]==="int"?r.slice(2).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
+    const hl=r[1]!=="ext"?r.slice(2).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
     /* a part too small to see at thumbnail size (every outline under 24 units across: the trim tab, the drains, a cap) gets a ring
        around each of its outlines */
     const bx=r.slice(2).map(q=>{ const n=q.split(/[ ,]/).map(Number), xs=n.filter((v,i)=>i%2===0), ys=n.filter((v,i)=>i%2===1);

@@ -4,9 +4,12 @@
 // that lies on it and ribs inside: in its place only the frame shows, and what comes off (or stands alone) is a whole half. How wide a frame or a strip is drawn is a choice of the picture, not a dimension of the aircraft.
 import TV from "../../../../data/c172s-training-values.json";
 
+const D = Object.fromEntries(TV.values.map((v) => [v.id, v.value]));
+const d = (id) => { if (!(id in D)) throw new Error("c172 fuselage parts: no training value " + id); return D[id]; };   // the viewer gets only the rows named here (viewerValues in tools/legacy/c172_gen.mjs)
+
 export function fuselage(K) {
   const { THREE, V, M, detail, pair, adopt, both, find, sectionAt, solid, outward, ringSoup, merge, sweep, lathe, at, lerp, clamp, steps, mx, HUB, FW, WS1, EX } = K;
-  const STEP = 1.5 * TV.values.find((v) => v.id === "cowl.fastener_pitch").value;   // a little wider than the row painted on the skin (detail.js), so that each fastener is a piece of its own to look at
+  const STEP = 1.5 * d("cowl.fastener_pitch");   // a little wider than the row painted on the skin (detail.js), so that each fastener is a piece of its own to look at
   const boxOf = (n) => new THREE.Box3().setFromObject(find(n)), CF = mx(0) - boxOf("cowling_baffling_mesh").max.x, FX = CF + 0.066;   // the cowl's front face; the joint behind its nose cap
 
   // ---- the body's skin as a surface: a point at data X and section angle a (0 the right side, a quarter turn the crown, half a turn the left side), and its outward normal

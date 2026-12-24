@@ -113,7 +113,7 @@ if (DATA) {
   // fields, and no paid field name in the data at all (as a key or anywhere in its text)
   const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots", "tours", "hotspots_en"], json = JSON.stringify(D);
   ok(same(Object.keys(D), KEYS), `C7D has exactly its public fields (${Object.keys(D).join(", ")})`);
-  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar", "summary_en", "materials_en", "fasteners_en", "q_en", "a_en"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "value_en", "unit_en", "status", "source_id", "title", "title_en", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
+  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar", "summary_en", "materials_en", "fasteners_en", "q_en", "a_en"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "value_en", "unit_en", "status", "source_id", "title", "title_en", "url", "license", "plan", "side", "w", "h", "gy", "r", "s"]), odd = [];
   const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots|hotspots_en)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
   keysOf(D, ""); ok(!paidIn.length && !odd.length && !LEAK.hitsIn(json).length, `C7D holds no paid field name and no field but its own (${[...paidIn, ...odd].slice(0, 6).join(", ")})`);
   // the texts exactly as content/ has them (the catalog is the fixed contract; these may hold the digits of a title such as «172»)
@@ -149,7 +149,9 @@ if (DATA) {
   ok(D.specs.length === SPEC_ROWS.length && D.specs.length >= 20 && !specBad.length, `C7D.specs: ${D.specs.length} rows, each a VERIFIED fact written out as factText with its source, labels without numbers ${specBad.join(", ")}`);
   // the 2D views: every part once in each, on its layer, inside the frame
   for (const v of ["plan", "side"]) { const V = D.views[v], ids = V.r.map((r) => r[0]), inF = V.r.every((r) => r.slice(2).every((s) => s.split(" ").length >= 3 && s.split(" ").every((q) => { const [x, y] = q.split(",").map(Number); return x >= 0 && x <= V.w && y >= 0 && y <= V.h; })));
-    ok(ids.length === CNT.PARTS && new Set(ids).size === CNT.PARTS && V.r.every((r) => r[1] === (D.parts.find((p) => p[0] === r[0])[5] ? "int" : "ext")) && inF, `C7D.views.${v}: the ${ids.length} parts once each, on their layer (ext/int), each outline inside the ${V.w}×${V.h} frame`); }
+    const big = PC.filter((c) => c.no <= 100).length, sm = (V.s || []).map((r) => r[0]), smF = (V.s || []).every((r) => r.length > 1 && r.slice(1).every((s) => s.split(" ").length >= 3 && s.split(" ").every((q) => { const [x, y] = q.split(",").map(Number); return x >= 0 && x <= V.w && y >= 0 && y <= V.h; })));
+    ok(sm.length === CNT.PARTS - big && new Set([...ids, ...sm]).size === CNT.PARTS && smF, `C7D.views.${v}: the ${sm.length} small parts in a list of their own, each with its outlines inside the frame`);
+    ok(ids.length === big && new Set(ids).size === big && V.r.every((r) => r[1] === (D.parts.find((p) => p[0] === r[0])[5] ? "int" : "ext")) && inF, `C7D.views.${v}: the ${ids.length} parts once each, on their layer (ext/int), each outline inside the ${V.w}×${V.h} frame`); }
   // the guided tours: site/v2/viewer/tours.js as it is, each with its English (TOUR_EN), its parts and lesson in the catalog, a known
   // mode, no digit in a step text and no Arabic in the English
   { const T = await loadTours(), pid = new Set(PC.map((c) => c.id)), lid = new Set(CAT.map((c) => c.id)), AR = /[\u0600-\u06FF]/;

@@ -268,12 +268,14 @@ function shapes(pieces) {
       const A = T.filter((t) => (t[0][ax] + t[1][ax] + t[2][ax]) / 3 < mid), B = T.filter((t) => (t[0][ax] + t[1][ax] + t[2][ax]) / 3 >= mid);
       if (A.length && B.length) return cut(A, d + 1).concat(cut(B, d + 1)); }
     return [{ o, b: box(P) }]; };
-  const L = pieces.flatMap((T) => cut(T, 0));
+  const L = pieces.flatMap((T) => cut(T, 0));   // known: a pair's joint outline is worked out once, not again after every join (a part of a hundred fasteners)
+  L.forEach((x) => { x.known = new Map(); });
   for (;;) { let best = null;
     for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j];
       if (Math.max(a.b[0], b.b[0]) - Math.min(a.b[2], b.b[2]) > 20 || Math.max(a.b[1], b.b[1]) - Math.min(a.b[3], b.b[3]) > 20) continue;
-      const P = a.o.h.concat(b.o.h), o = outline(P), add = o.area - a.o.area - b.o.area;
-      if (o.area <= 1.15 * (a.o.area + b.o.area) + 20 && (!best || add < best.add)) best = { i, j, add, m: { o, b: box(P) } }; }
+      let m = a.known.get(b); if (!m) { const P = a.o.h.concat(b.o.h), o = outline(P); a.known.set(b, (m = { o, b: box(P), known: new Map() })); }
+      const o = m.o, add = o.area - a.o.area - b.o.area;
+      if (o.area <= 1.15 * (a.o.area + b.o.area) + 20 && (!best || add < best.add)) best = { i, j, add, m }; }
     if (!best) break; L.splice(best.j, 1); L.splice(best.i, 1, best.m); }
   return L.map((x) => x.o).sort((a, b) => b.area - a.area);
 }
@@ -283,17 +285,19 @@ function views(geo, PCAT) {
   const L = X1 - X0, span = Z1 - Z0, sp = Math.min(372 / span, 340 / L), py0 = (400 - L * sp) / 2, ss = Math.min(372 / L, 138 / Y1), sx0 = (400 - L * ss) / 2, gy = 152;
   const toPlan = (p, i) => [200 + p[i + 2] * sp, py0 + (X1 - p[i]) * sp], toSide = (p, i) => [sx0 + (X1 - p[i]) * ss, gy - p[i + 1] * ss];
   const tris = (p, f) => { const T = []; for (let i = 0; i < p.length; i += 9) T.push([f(p, i), f(p, i + 3), f(p, i + 6)]); return T; };
-  const plan = [], side = [], O = {};
+  const plan = [], side = [], small = [[], []], O = {};
   for (const c of PCAT) { const g = geo[c.id]; if (!g || !g.pieces.length) throw new Error(`data: part ${c.id} not built by the model`);
     O[c.id] = [shapes(g.pieces.map((p) => tris(p, toPlan))), shapes(g.pieces.map((p) => tris(p, toSide)))]; }
   // a part's outline that is exactly an outline of a part inside it (the spinner on the propeller) is drawn by that part only, as long as
   // the outer part keeps an outline of its own
   const key = (o) => o.pts.split(" ").sort().join(" ");   // the same corners, whichever comes first
   const own = (id, v) => { const inner = new Set((geo[id].kids || []).flatMap((k) => (O[k] ? O[k][v].map(key) : []))), keep = O[id][v].filter((o) => !inner.has(key(o))); return keep.length ? keep : O[id][v]; };
-  for (const c of PCAT) { const layer = geo[c.id].internal ? "int" : "ext", po = own(c.id, 0), so = own(c.id, 1);
+  // the small parts (no over 100) are a list of their own, [id, outlines…]: the drawing shows one only when it is chosen, so that its regions stay big enough for a finger
+  for (const c of PCAT) { if (c.no > 100) { [0, 1].forEach((v) => small[v].push([c.id, ...own(c.id, v).map((o) => o.pts)])); continue; }
+    const layer = geo[c.id].internal ? "int" : "ext", po = own(c.id, 0), so = own(c.id, 1);
     plan.push([[c.id, layer, ...po.map((o) => o.pts)], po.reduce((s, o) => s + o.area, 0)]); side.push([[c.id, layer, ...so.map((o) => o.pts)], so.reduce((s, o) => s + o.area, 0)]); }
   const order = (a) => a.sort((x, y) => y[1] - x[1] || (x[0][0] < y[0][0] ? -1 : 1)).map((x) => x[0]);
-  return { plan: { w: 400, h: 400, r: order(plan) }, side: { w: 400, h: 176, gy, r: order(side) } };
+  return { plan: { w: 400, h: 400, r: order(plan), s: small[0] }, side: { w: 400, h: 176, gy, r: order(side), s: small[1] } };
 }
 async function dataCode() {
   const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], free = freeLessonIds();

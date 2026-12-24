@@ -215,10 +215,10 @@ function hinge(parent, piv, a, b, axis) { const w = new THREE.Group(); w.name = 
 export const CYL = [[-0.2, 1], [-0.07, -1], [0.07, 1], [0.2, -1]];   // engine cylinders [x, side]: horizontally opposed, staggered
 /** which of the small parts are drawn in this picture (both viewers ask before each one). rows: {n: its meshes, z: the size of one piece in metres, at: its place in the world, near: it
     or what carries it is chosen}; k = pixels of one metre seen from one metre away. A part is drawn when it is chosen, or at least 9 pixels across; of the parts far from the camera only
-    the biggest, up to 8 meshes, and of the close ones in the picture up to 40, so the drawing stays as light with hundreds of parts as it was with none */
+    the biggest, up to 4 meshes, and of the close ones in the picture up to 40, so the drawing stays as light with hundreds of parts as it was with none */
 export function chooseSmall(rows, cam, k, v) {
   const L = []; for (const r of rows) { r.on = r.near; if (r.near) continue; const d = Math.max(0.1, cam.position.distanceTo(r.at)); if ((r.z * k) / d < 9) continue; const far = d > 5; if (!far) { v.copy(r.at).project(cam); if (Math.abs(v.x) > 1.15 || Math.abs(v.y) > 1.15 || v.z > 1) continue; } L.push([r, far, far ? r.z : r.z / d]); }
-  const left = [40, 8]; for (const [r, far] of L.sort((a, b) => b[2] - a[2])) { const q = far ? 1 : 0; if (left[q] >= r.n) { left[q] -= r.n; r.on = true; } } }
+  const left = [40, 4]; for (const [r, far] of L.sort((a, b) => b[2] - a[2])) { const q = far ? 1 : 0; if (left[q] >= r.n) { left[q] -= r.n; r.on = true; } } }
 /** where to stand to look at one of the small parts (site/v2/viewer/parts/): {pos, target} in model axes, off = how far the part has moved out. The side: the part's own
     `look`, else the side it comes off to */
 export function closeUp(g, off = [0, 0, 0]) { const [x, y, z, s] = g.userData.focus, e = g.userData.explode, l = Math.hypot(...e) || 1, k = g.userData.look || [e[0] / l + 0.45, e[1] / l + 0.2, e[2] / l + (z < -0.02 ? -0.5 : 0.5)], n = Math.hypot(...k), r = Math.max(0.42, s * 2.3), t = [x + off[0], y + off[1], z + off[2]];

@@ -182,7 +182,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('GL.setAnim("c7_aileron", ANIM.c7_aileron.v0, false)');
     // the Cessna's own library groups, part of the day and the offline AI index
     const ui = await pg.evaluate(() => ({ grp: uiGrpList().length, ids: uiGrpList().every(g => g.id.startsWith('c7')), pod: uiPartOfDay(), hits: ailSearch('الجنيح').filter(x => x[1].k === 'part').slice(0, 5).map(x => x[1].id) }));
-    ok(ui.grp === 13 && ui.ids, 'the library browses the 13 Cessna groups');
+    ok(ui.grp === CNT.GROUPS && ui.ids, `the library browses the ${CNT.GROUPS} Cessna groups`);
     // the offline AI never cites or links a Cessna lesson this copy does not show (production: every one is a draft, «قيد المراجعة»)
     { const ai = await pg.evaluate(() => { const a = aiLocalAnswer('شهادة النوع وتسلسل طرازات 172'); return { hid: c7lHidden().length, idx: AIL.docs.filter((d) => d.k === 'lesson' && /^c7/.test(String(d.id))).length, links: (a.links || []).map((l) => l.go).filter((g) => /^lesson:c7/.test(g)), text: /سيسنا 172: مسار/.test(a.text || '') }; });
       ok(ai.hid === 200 && !ai.idx && !ai.links.length && !ai.text, 'the offline AI index on the Cessna leaves out the 200 lessons this copy does not show ' + JSON.stringify(ai)); }
@@ -571,13 +571,13 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const half = await pg.evaluate(() => { c7Extra([['انهيار: زززز ججج', 'Stall: test words']]); const r = {}; for (const ac of ['a380', 'c172']) { setAc(ac); r[ac] = [ilT('انهيار: زززز ججج'), ilT('انهيار')]; } return r; });
     ok(half.a380[0] === 'Stall: test words' && half.c172[0] === 'Stall: test words' && half.a380[1] === half.c172[1] && !/[\u0621-\u064A]/.test(half.a380[1]), 'a Cessna text the dictionary only half translates reads in the Cessna\'s English on every aircraft: ' + JSON.stringify(half));
     ok(await pg.evaluate('C7D.parts.every(r=>ilT(r[1])===r[2])'), 'on the Cessna every part name is its catalog English name');
-    // the parts library on the Cessna: the browse line and the 13 group titles in English
+    // the parts library on the Cessna: the browse line and the group titles in English
     await pg.evaluate('setAc("c172"); setTab("parts")'); await pg.waitForTimeout(700);
     const AR = /[\u0600-\u06FF]/;
     const sub = await pg.evaluate('(document.querySelector("#uiPB .uiBt small")||{}).textContent||""'); ok(sub && !AR.test(sub), 'English: the browse line has no Arabic: ' + sub);
     await pg.evaluate('document.querySelector("#uiPB [data-uibrowse]").click()'); await pg.waitForTimeout(600);
     const gt = await pg.evaluate('[...document.querySelectorAll("#uiPB .uiGh b")].map(e=>e.textContent)');
-    ok(gt.length === 13 && gt.every(t => t && !AR.test(t)), 'English: the 13 Cessna group titles are English: ' + JSON.stringify(gt.filter(t => AR.test(t))));
+    ok(gt.length === CNT.GROUPS && gt.every(t => t && !AR.test(t)), `English: the ${CNT.GROUPS} Cessna group titles are English: ` + JSON.stringify(gt.filter(t => AR.test(t))));
     await pg.evaluate('document.querySelector("#uiPB [data-uihome]").click()'); await pg.waitForTimeout(300);
     // E1 in English: the lab's button and box
     await pg.evaluate('c7xLab(true)'); await pg.waitForTimeout(500);
