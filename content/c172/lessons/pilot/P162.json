@@ -1,0 +1,328 @@
+{
+ "id": "P162",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 162,
+ "title_ar": "البث الآلي لمعلومات المطار والطقس",
+ "title_en": "ATIS, AWOS and ASOS",
+ "acs": [
+  "III.A",
+  "I.C"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يميز تسجيل ATIS من بث المحطة الآلية بمصدره وعمره ومحتواه.",
+  "أن يفكك تسجيل ATIS إلى قطعه ويكتبها.",
+  "أن يذكر حرف التسجيل في أول نداء ويعرف متى يعيد الاستماع.",
+  "أن يشرح حدود المحطة الآلية: مكان واحد، ومتوسط زمني، وأنواع لا تقيس كل شيء."
+ ],
+ "objectives_en": [
+  "To tell an ATIS recording from the broadcast of an automated station by its source, its age and its content.",
+  "To take an ATIS recording apart into its pieces and write them down.",
+  "To state the letter of the recording in the first call and know when to listen again.",
+  "To explain the limits of an automated station: one place, an average over time, and types that do not measure everything."
+ ],
+ "summary_ar": "صوت يتكرر على الراديو يعطيك الريح والضغط والمدرج قبل أن تنادي. تعلّم كيف يختلف تسجيل ATIS بحرفه عن محطة AWOS أو ASOS التي تقيس كل دقيقة، ومتى يكون الخبر قديماً.",
+ "summary_en": "A repeating voice on the radio gives you the wind, the pressure and the runway before you call. Learn how an ATIS recording with its letter differs from an AWOS or ASOS station that measures every minute, and when the news is old.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "قبل أن تكلم أحداً في المطار تحتاج إلى الريح، وضغط مقياس الارتفاع، والمدرج المستعمل. لو سأل كل طيار البرج عنها لما بقي وقت لأي أمر آخر على التردد. ولو كان المطار بلا برج فلن تجد من تسأله في الليل.\n\nالحل صوت يتكرر وحده على تردد خاص. تدير الراديو إليه، وتسمع، وتكتب، ثم تنادي. لكن هناك نوعين من هذا الصوت، وعمر الخبر يختلف بينهما. ومن يخلط بينهما قد يهبط بخبر قديم.",
+   "text_en": "Before you talk to anybody at an airport you need the wind, the pressure for the altimeter, and the runway in use. If every pilot asked the tower for them, there would be no time on the frequency for any other instruction. And at an airport without a tower there is nobody to ask at night.\n\nThe answer is a voice that repeats by itself on its own frequency. You tune the radio to it, listen, write, and then call. But there are two kinds of this voice, and the age of the news differs between them. Someone who mixes them up may land on old news."
+  },
+  {
+   "type": "text",
+   "heading": "ATIS: تسجيل له حرف",
+   "heading_en": "ATIS: a recording with a letter",
+   "text": "نشرة معلومات المطار الآلية (ATIS) تسجيل يُعاد بلا توقف في المطارات المزدحمة التي فيها برج. فيه الطقس والمدرج المستعمل وملاحظات مهمة عن المطار، وليس فيه أي أمر لك.\n\nلكل تسجيل حرف من الأبجدية الصوتية. يُسجل جديد مع كل رصد رسمي، أي كل ساعة عادة، أو قبلها إذا تغير الطقس كثيراً أو تغير المدرج، فينتقل الحرف: بعد Sierra يأتي Tango. فالحرف ليس زينة، بل هو تاريخ الخبر. وحين تقول في أول نداء Information Sierra received يعرف المراقب بالضبط ماذا سمعت، فلا يعيده عليك.",
+   "text_en": "The Automatic Terminal Information Service (ATIS) is a recording that repeats without stopping at busy airports that have a tower. It holds the weather, the runway in use and important notes about the airport, and no instruction for you.\n\nEvery recording has a letter of the phonetic alphabet. A new one is made with every official observation, that is, usually every hour, or earlier if the weather changes a lot or the runway changes, and the letter moves on: after Sierra comes Tango. So the letter is not a decoration, it is the date of the news. When you say in your first call \"Information Sierra received\", the controller knows exactly what you heard and does not repeat it to you."
+  },
+  {
+   "type": "text",
+   "heading": "AWOS وASOS: آلة تقيس وتتكلم",
+   "heading_en": "AWOS and ASOS: a machine that measures and speaks",
+   "text": "محطة الرصد الآلية (AWOS أو ASOS) أجهزة قياس على أرض المطار، وحاسوب، وصوت آلي. تعيد القياس كل دقيقة وتبثه، ليلاً ونهاراً، حتى حيث لا يوجد برج. وتُستقبل حتى مسافة {{fact:awos.radio_range}} على الأكثر، وكثيراً ما تستطيع سماعها بالهاتف قبل أن تخرج من البيت.\n\nليس لها حرف، ولا تعرف المدرج المستعمل. وليست كل محطة كاملة: أبسطها AWOS-A يعطي ضغط مقياس الارتفاع فقط، وAWOS-1 يضيف الريح والحرارة ونقطة الندى، وAWOS-2 الرؤية، وAWOS-3 السقف. أما ASOS فشبكة الرصد الأساسية في الولايات المتحدة، وتقيس أكثر من معظمها. نوع المحطة وترددها في دليل المطارات (Chart Supplement).",
+   "text_en": "An automated weather station (AWOS or ASOS) is a set of measuring instruments on the airport, a computer, and a machine voice. It measures again every minute and broadcasts the result, day and night, even where there is no tower. It can be received out to {{fact:awos.radio_range}} at most, and you can often hear it by telephone before you leave home.\n\nIt has no letter, and it does not know the runway in use. And not every station is complete: the simplest, AWOS-A, gives only the altimeter setting, AWOS-1 adds the wind, the temperature and the dew point, AWOS-2 the visibility, and AWOS-3 the ceiling. ASOS is the main observing network of the United States, and it measures more than most of them. The type and the frequency of the station are in the Chart Supplement."
+  },
+  {
+   "type": "steps",
+   "title": "تسجيل ATIS قطعة قطعة",
+   "title_en": "An ATIS recording piece by piece",
+   "items": [
+    "Sahl Airport information Sierra: اسم المطار (متخيَّل) والحرف.",
+    "One four zero zero zulu: وقت الرصد بالتوقيت العالمي. قارنه بساعتك.",
+    "Wind three five zero at eight: الريح من 350 مغناطيسي بسرعة ثماني عقد.",
+    "Visibility one zero, ceiling four thousand five hundred broken: الرؤية والسقف.",
+    "Temperature two four, dew point one eight: الحرارة ونقطة الندى.",
+    "Altimeter three zero one zero: ضغط مقياس الارتفاع، 30.10.",
+    "Runway three three in use. Advise on initial contact you have information Sierra: المدرج، وطلب أن تذكر الحرف."
+   ],
+   "items_en": [
+    "Sahl Airport information Sierra: the name of the airport (imaginary) and the letter.",
+    "One four zero zero zulu: the time of the observation in UTC. Compare it with your clock.",
+    "Wind three five zero at eight: the wind from 350 magnetic at eight knots.",
+    "Visibility one zero, ceiling four thousand five hundred broken: the visibility and the ceiling.",
+    "Temperature two four, dew point one eight: the temperature and the dew point.",
+    "Altimeter three zero one zero: the altimeter setting, 30.10.",
+    "Runway three three in use. Advise on initial contact you have information Sierra: the runway, and the request that you state the letter."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "السكوت له معنى",
+   "title_en": "Silence has a meaning",
+   "text": "قد لا تسمع في ATIS سقفاً ولا رؤية. ليس هذا نسياناً: يجوز حذفهما حين يكون السقف أعلى من {{fact:atis.omit_ceiling}} والرؤية أكثر من {{fact:atis.omit_visibility}}. أما المحطة الآلية فإن قالت Missing فمعناه أن جهاز القياس موجود ولا يعطي قراءة، فلا تفترض أن القيمة جيدة.",
+   "text_en": "You may hear no ceiling and no visibility on ATIS. This is not forgetfulness: they may be left out when the ceiling is above {{fact:atis.omit_ceiling}} and the visibility is more than {{fact:atis.omit_visibility}}. But if an automated station says \"Missing\", it means that the sensor is there and gives no reading, so do not assume that the value is good."
+  },
+  {
+   "type": "text",
+   "heading": "ما لا تراه المحطة",
+   "heading_en": "What the station does not see",
+   "text": "المحطة تقيس ما يصل إلى أجهزتها في مكان واحد. الضباب عند بداية المدرج قد لا يكون وصل إليها بعد، والغيوم تُعرف فقط حين تمر فوقها.\n\nوهي لا تعطي اللحظة نفسها بل متوسطاً: الرؤية متوسط دقائق، والغيوم متوسط نصف ساعة. والتصميم يميل إلى الحذر: هي أسرع في إعلان السوء منها في إعلان التحسن. فإن انقشع ضباب كثيف فجأة فقد تمر {{fact:awos.fog_clear_delay}} قبل أن تقول ذلك. لذلك انظر إلى المطار وإلى كم الريح (الدرس P152). وإن خالفت عينك الصوت فخذ بالأسوأ منهما.",
+   "text_en": "The station measures what reaches its instruments in one place. Fog at the beginning of the runway may not have reached it yet, and clouds are known only when they pass over it.\n\nAnd it does not give the moment itself but an average: the visibility is an average of minutes, and the clouds an average of half an hour. The design leans to caution: it is quicker to announce that things got worse than that they got better. If dense fog clears suddenly, up to {{fact:awos.fog_clear_delay}} may pass before it says so. So look at the airport and at the windsock (lesson P152). And if your eye and the voice disagree, take the worse of the two."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: من التردد إلى الضبط",
+   "label_en": "Show in the cockpit: from the frequency to the setting",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "com_vol_sq",
+    "audio_panel",
+    "crs_baro"
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "fog_and_letter",
+   "caption": "كم عمر الخبر الذي تسمعه؟",
+   "caption_en": "How old is the news that you hear?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "تسجيل ATIS يخرج من البرج بحرفه Sierra، ويُعاد كما هو حتى يصدر غيره.",
+     "text_en": "The ATIS recording leaves the tower with its letter Sierra, and repeats unchanged until a new one is made."
+    },
+    {
+     "at": 0.15,
+     "show": 0.28,
+     "text": "المحطة الآلية بلا حرف. تقيس عند أجهزتها، وتتكلم من جديد كل دقيقة.",
+     "text_en": "The automated station has no letter. It measures at its own instruments, and speaks afresh every minute."
+    },
+    {
+     "at": 0.32,
+     "show": 0.45,
+     "text": "يأتي ضباب من جهة الاقتراب. أنت تراه، ولا أحد من الصوتين يعرف به بعد.",
+     "text_en": "Fog comes from the approach side. You see it, and neither of the two voices knows about it yet."
+    },
+    {
+     "at": 0.49,
+     "show": 0.66,
+     "text": "وصل إلى الأجهزة، فتهبط قراءة المحطة خطوة بعد خطوة. وSierra ما زال يقول إن الرؤية جيدة.",
+     "text_en": "It reaches the instruments, and the station's reading drops step by step. Sierra still says that the visibility is good."
+    },
+    {
+     "at": 0.7,
+     "show": 0.8,
+     "text": "رصد خاص، فتسجيل جديد بالحرف التالي: Tango.",
+     "text_en": "A special observation, and so a new recording with the next letter: Tango."
+    },
+    {
+     "at": 0.84,
+     "show": 0.97,
+     "text": "تنادي بالحرف الجديد، فيعرف المراقب أن خبرك هو الأحدث.",
+     "text_en": "You call with the new letter, and the controller knows that your news is the latest."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "على سيسنا 172S بشاشات G1000",
+   "title_en": "On a Cessna 172S with G1000 screens",
+   "items": [
+    "خذ التردد من دليل المطارات أو الخريطة، وضعه في جهاز الاتصال الثاني، وأبقِ الأول للبرج.",
+    "اختر سماع الجهاز الثاني من لوحة الصوت، والإرسال يبقى على الأول.",
+    "اسمع مرتين: مرة تكتب، ومرة تتحقق. والأفضل قبل الوصول، وأنت أقل انشغالاً.",
+    "اضبط الضغط بمقبض BARO، واختر المدرج، ثم نادِ واذكر الحرف."
+   ],
+   "items_en": [
+    "Take the frequency from the Chart Supplement or the chart, put it in the second communication radio, and keep the first for the tower.",
+    "Select the second radio for listening on the audio panel, while transmitting stays on the first.",
+    "Listen twice: once to write, and once to check. Best before you arrive, while you are less busy.",
+    "Set the pressure with the BARO knob, choose the runway, and then call and state the letter."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "سمعت Sierra قبل نصف ساعة، ثم سمعت طائرة أخرى تقول للبرج: Information Tango. ماذا تفعل؟",
+   "q_en": "You heard Sierra half an hour ago, and then you hear another aircraft say to the tower: Information Tango. What do you do?",
+   "a_ar": "صدر تسجيل جديد، ففيه شيء تغير. عد إلى تردد ATIS وسجّل Tango قبل أن تنادي. فإن لم يسمح الوقت فقل الحقيقة: عندك Sierra، وسيعطيك المراقب ما تغير.",
+   "a_en": "A new recording is out, so something in it has changed. Go back to the ATIS frequency and copy Tango before you call. If time does not allow, tell the truth: you have Sierra, and the controller will give you what changed."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول Have numbers، أي «عندي الأرقام»، وتظن أنها تعني ATIS: هي تعني الريح والمدرج والضغط فقط، ولا تصلح بديلاً من الحرف. وأن تطلب من المحطة الآلية شيئاً: لا أحد يسمعك هناك. وأن تعد المدرج في ATIS تصريحاً بالهبوط عليه. وأن تكتب الحرف وتنسى الضغط.",
+   "text_en": "Saying \"Have numbers\" and thinking that it means ATIS: it means only the wind, the runway and the pressure, and it does not replace the letter. Asking the automated station for something: nobody hears you there. Taking the runway in ATIS as a clearance to land on it. And writing down the letter while forgetting the pressure."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ATIS تسجيل من البرج له حرف وعمر قد يبلغ ساعة. وAWOS وASOS قياس يتجدد كل دقيقة، من مكان واحد وبمتوسط. اسمع، واكتب، واضبط، ثم نادِ بالحرف. هذه خدمات الولايات المتحدة كما يصفها دليل AIM، فابحث عن خدمات بلدك في دليل معلومات الطيران المحلي.",
+   "text_en": "ATIS is a recording from the tower with a letter and an age of up to an hour. AWOS and ASOS are a measurement renewed every minute, from one place and averaged. Listen, write, set, and then call with the letter. These are the services of the United States as the AIM describes them, so look up those of your country in the local aeronautical information publication."
+  }
+ ],
+ "key_terms": [
+  "atis",
+  "metar",
+  "speci",
+  "phonetic_alphabet",
+  "utc",
+  "ceiling",
+  "prevailing_visibility",
+  "altimeter_setting",
+  "chart_supplement",
+  "magnetic_heading"
+ ],
+ "facts_used": [
+  "awos.radio_range",
+  "atis.omit_ceiling",
+  "atis.omit_visibility",
+  "awos.fog_clear_delay"
+ ],
+ "parts": [],
+ "cockpit": [
+  "com_knob",
+  "com_vol_sq",
+  "audio_panel",
+  "crs_baro"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يخبرك به حرف ATIS؟",
+   "q_en": "What does the ATIS letter tell you?",
+   "choices_ar": [
+    "رقم المدرج",
+    "نوع أجهزة القياس",
+    "أي تسجيل سمعته، فيُعرف هل هو الأحدث",
+    "أن الهبوط مسموح"
+   ],
+   "choices_en": [
+    "The runway number",
+    "The type of the sensors",
+    "Which recording you heard, and so whether it is the latest",
+    "That landing is allowed"
+   ],
+   "answer": 2,
+   "explain_ar": "كل تسجيل جديد يأخذ الحرف التالي.",
+   "explain_en": "Every new recording takes the next letter."
+  },
+  {
+   "q_ar": "مطار بلا برج فيه AWOS-1. أي معلومة لن تجدها فيه عادة؟",
+   "q_en": "An airport without a tower has an AWOS-1. Which item will you usually not get from it?",
+   "choices_ar": [
+    "السقف",
+    "الريح",
+    "ضغط مقياس الارتفاع",
+    "نقطة الندى"
+   ],
+   "choices_en": [
+    "The ceiling",
+    "The wind",
+    "The altimeter setting",
+    "The dew point"
+   ],
+   "answer": 0,
+   "explain_ar": "السقف يأتي مع AWOS-3.",
+   "explain_en": "The ceiling comes with AWOS-3."
+  },
+  {
+   "q_ar": "المحطة تقول إن الرؤية جيدة، وأنت ترى ضباباً على بداية المدرج. ما الأصح؟",
+   "q_en": "The station says that the visibility is good, and you see fog on the beginning of the runway. What is right?",
+   "choices_ar": [
+    "المحطة أدق من عينك دائماً",
+    "أهبط بسرعة قبل أن تتغير القراءة",
+    "أطلب من المحطة قياساً جديداً",
+    "المحطة تقيس مكانها فقط، فآخذ بما أراه من سوء"
+   ],
+   "choices_en": [
+    "The station is always more exact than your eye",
+    "I land quickly before the reading changes",
+    "I ask the station for a new measurement",
+    "The station measures only its own place, so I act on the bad conditions that I see"
+   ],
+   "answer": 3,
+   "explain_ar": "هي ترى مكاناً واحداً وبمتوسط زمني.",
+   "explain_en": "It sees one place only, and averaged over time."
+  },
+  {
+   "q_ar": "لماذا لا تقول Have numbers بدل الحرف؟",
+   "q_en": "Why do you not say \"Have numbers\" instead of the letter?",
+   "choices_ar": [
+    "لأنها أطول",
+    "لأنها تعني الريح والمدرج والضغط فقط، لا أنك سمعت التسجيل",
+    "لأنها كلمة قديمة",
+    "لأنها تعني أن لديك طارئاً"
+   ],
+   "choices_en": [
+    "Because it is longer",
+    "Because it means only the wind, the runway and the pressure, not that you heard the recording",
+    "Because it is an old phrase",
+    "Because it means that you have an emergency"
+   ],
+   "answer": 1,
+   "explain_ar": "قد يكون في التسجيل إغلاق أو ملاحظة لم تسمعها.",
+   "explain_en": "The recording may contain a closure or a note that you have not heard."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-1-13, Automatic Terminal Information Service, pp. 4-1-10 to 4-1-12; 7-1-10b to 7-1-10d, AWOS and ASOS, pp. 7-1-34 to 7-1-39"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, 24.3, ASOS and AWOS, pp. 24-2 to 24-4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Automated Terminal Information Service, p. 14-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, GDU 1040 displays, p. 7-62; GMA 1347 audio panel, p. 7-63; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مدى استقبال بث AWOS: {{fact:awos.radio_range}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "تأخر إعلان انقشاع الضباب: {{fact:awos.fog_clear_delay}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "حد السقف لحذفه من ATIS: {{fact:atis.omit_ceiling}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "حد الرؤية لحذفها من ATIS: {{fact:atis.omit_visibility}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

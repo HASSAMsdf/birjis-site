@@ -1,0 +1,311 @@
+{
+ "id": "P161",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 161,
+ "title_ar": "الأبجدية الصوتية والأرقام",
+ "title_en": "Phonetic alphabet and numbers",
+ "acs": [
+  "III.A"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن ينطق كلمات الأبجدية الصوتية لحروف نداء طائرته بلا تردد.",
+  "أن ينطق الأرقام كما في جدول AIM، ومنها niner وfife.",
+  "أن يقرأ المدرج والاتجاه والارتفاع والتردد والوقت، كلاً بقاعدته.",
+  "أن يفسر لماذا تصمد الكلمة في الضجيج أكثر من الحرف."
+ ],
+ "objectives_en": [
+  "To say the words of the phonetic alphabet for the letters of his call sign without hesitation.",
+  "To pronounce the digits as in the AIM table, including \"niner\" and \"fife\".",
+  "To read a runway, a heading, an altitude, a frequency and a time, each by its own rule.",
+  "To explain why a word survives noise better than a letter."
+ ],
+ "summary_ar": "الحروف تتشابه في الراديو، ولهذا لكل حرف كلمة ولكل رقم نطق. تعلّم الأبجدية الصوتية، ولماذا صارت التسعة niner، وكيف تقرأ المدرج والاتجاه والارتفاع والتردد.",
+ "summary_en": "Letters sound alike on the radio, so every letter has a word and every digit a pronunciation. Learn the phonetic alphabet, why nine became \"niner\", and how to read a runway, a heading, an altitude and a frequency.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "قل بصوت عالٍ: B، ثم D، ثم P. الحروف الثلاثة تنتهي بالصوت نفسه، ولا يفرق بينها إلا بداية قصيرة جداً. والراديو فيه ضجيج، وأصوات متداخلة، ومحرك يهدر أمامك. فإذا ضاعت البداية بقي صوت واحد لا يدل على حرف.\n\nوعلى التردد نفسه قد تكون طائرتان لا يفرق بين ندائيهما إلا حرف. لذلك لا ينطق الطيار الحرف، بل ينطق كلمة كاملة متفقاً عليها. هذه هي الأبجدية الصوتية (ICAO phonetic alphabet).",
+   "text_en": "Say aloud: B, then D, then P. The three letters end in the same sound, and only a very short beginning separates them. The radio has noise, voices that overlap, and an engine roaring in front of you. If the beginning is lost, one sound is left that points to no letter.\n\nAnd on the same frequency there may be two aircraft whose call signs differ by one letter only. That is why a pilot does not say the letter but a whole agreed word. This is the ICAO phonetic alphabet."
+  },
+  {
+   "type": "steps",
+   "title": "الكلمات كلها، وطريقة نطقها",
+   "title_en": "All the words, and how to say them",
+   "items": [
+    "Alfa (AL-FAH)، Bravo (BRAH-VOH)، Charlie (CHAR-LEE)، Delta (DELL-TAH)، Echo (ECK-OH)",
+    "Foxtrot (FOKS-TROT)، Golf (GOLF)، Hotel (HOH-TEL)، India (IN-DEE-AH)، Juliett (JEW-LEE-ETT)",
+    "Kilo (KEY-LOH)، Lima (LEE-MAH)، Mike (MIKE)، November (NO-VEM-BER)، Oscar (OSS-CAH)",
+    "Papa (PAH-PAH)، Quebec (KEH-BECK)، Romeo (ROW-ME-OH)، Sierra (SEE-AIR-RAH)، Tango (TANG-GO)",
+    "Uniform (YOU-NEE-FORM)، Victor (VIK-TAH)، Whiskey (WISS-KEY)، Xray (ECKS-RAY)، Yankee (YANG-KEY)، Zulu (ZOO-LOO)"
+   ],
+   "items_en": [
+    "Alfa (AL-FAH), Bravo (BRAH-VOH), Charlie (CHAR-LEE), Delta (DELL-TAH), Echo (ECK-OH)",
+    "Foxtrot (FOKS-TROT), Golf (GOLF), Hotel (HOH-TEL), India (IN-DEE-AH), Juliett (JEW-LEE-ETT)",
+    "Kilo (KEY-LOH), Lima (LEE-MAH), Mike (MIKE), November (NO-VEM-BER), Oscar (OSS-CAH)",
+    "Papa (PAH-PAH), Quebec (KEH-BECK), Romeo (ROW-ME-OH), Sierra (SEE-AIR-RAH), Tango (TANG-GO)",
+    "Uniform (YOU-NEE-FORM), Victor (VIK-TAH), Whiskey (WISS-KEY), Xray (ECKS-RAY), Yankee (YANG-KEY), Zulu (ZOO-LOO)"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الأرقام لها نطقها أيضاً",
+   "heading_en": "Digits have their own pronunciation too",
+   "text": "0 = ZEE-RO، 1 = WUN، 2 = TOO، 3 = TREE، 4 = FOW-ER، 5 = FIFE، 6 = SIX، 7 = SEV-EN، 8 = AIT، 9 = NIN-ER.\n\nلاحظ التسعة والخمسة. في الإنجليزية العادية nine وfive بينهما صوت علة واحد مشترك، فيسهل الخلط بينهما في الضجيج. لذلك تُنطق التسعة في الراديو بمقطعين: niner، وتُنطق الخمسة بمقطع واحد: fife. فإذا احترت بينهما فعُدّ: مقطعان تسعة، ومقطع واحد خمسة. والحركة التالية تريك كيف ينجو الفرق من الضجيج.",
+   "text_en": "0 = ZEE-RO, 1 = WUN, 2 = TOO, 3 = TREE, 4 = FOW-ER, 5 = FIFE, 6 = SIX, 7 = SEV-EN, 8 = AIT, 9 = NIN-ER.\n\nLook at nine and five. In everyday English \"nine\" and \"five\" share one vowel sound, so they are easily confused in noise. That is why nine is said on the radio with two syllables, \"niner\", and five with one, \"fife\". So if you hesitate between the two, count: two syllables are a nine, one is a five. The next motion shows you how the difference survives the noise."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "sound_through_noise",
+   "caption": "ماذا يبقى من صوتك بعد الضجيج؟",
+   "caption_en": "What is left of your voice after the noise?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "ثلاثة حروف على تردد هادئ. لكل حرف بداية قصيرة مختلفة، ثم الصوت الطويل نفسه.",
+     "text_en": "Three letters on a quiet frequency. Each has a short beginning of its own, then the same long sound."
+    },
+    {
+     "at": 0.15,
+     "show": 0.31,
+     "text": "جاء الضجيج، فضاعت البدايات القصيرة. وصل الصوت نفسه ثلاث مرات: أي حرف هذا؟",
+     "text_en": "Noise comes, and the short beginnings are lost. The same sound arrives three times: which letter is it?"
+    },
+    {
+     "at": 0.35,
+     "show": 0.5,
+     "text": "الآن الكلمات، وفي الضجيج نفسه. لكل كلمة أصواتها الطويلة، فتعرفها مع أن بداياتها ضاعت.",
+     "text_en": "Now the words, in the same noise. Each word has long sounds of its own, so you know it although its beginnings are lost."
+    },
+    {
+     "at": 0.54,
+     "show": 0.68,
+     "text": "الرقمان nine وfive لهما صوت طويل واحد، فيصلان متشابهين.",
+     "text_en": "The digits \"nine\" and \"five\" have one and the same long sound, so they arrive alike."
+    },
+    {
+     "at": 0.72,
+     "show": 0.84,
+     "text": "مع niner مقطعان، ومع fife مقطع واحد. عاد الفرق، وصار يُعدّ عدّاً.",
+     "text_en": "\"Niner\" has two beats and \"fife\" one. The difference is back, and you can count it."
+    },
+    {
+     "at": 0.87,
+     "show": 0.985,
+     "text": "وهكذا تقرأ نداء طائرتك: كل رقم وحده، والحرف بكلمته.",
+     "text_en": "And this is how you read your call sign: every digit alone, and the letter by its word."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تقول العدد؟",
+   "heading_en": "How do you say a number?",
+   "text": "القاعدة العامة: كل رقم وحده. المدرج 27 هو two seven وليس twenty-seven، والاتجاه 100 هو heading one zero zero. واتجاه الريح والاتجاهات كلها ثلاثة أرقام دائماً، حتى لو بدأت بصفر: zero zero five.\n\nوالارتفاعات والسقوف لها قاعدتها: قل عدد الآلاف ثم thousand، وعدد المئات ثم hundred. فالعدد 4500 يصبح four thousand five hundred. وإذا كانت الآلاف رقمين فافصلهما: 12500 هو one two thousand five hundred.\n\nوالتردد 122.1 تقوله one two two point one. هذه ممارسة FAA، أما ICAO فتقول decimal مكان point. والساعة أربعة أرقام: 0920 هي zero niner two zero، وكلمة Zulu بعدها تعني التوقيت العالمي المنسق.",
+   "text_en": "The general rule: every digit by itself. Runway 27 is \"two seven\", not \"twenty-seven\", and heading 100 is \"heading one zero zero\". The wind direction and all directions always have three digits, even when they start with zero: \"zero zero five\".\n\nAltitudes and ceilings have their own rule: say the number of thousands and then \"thousand\", and the number of hundreds and then \"hundred\". So the number 4500 becomes \"four thousand five hundred\". And if the thousands have two digits, separate them: 12500 is \"one two thousand five hundred\".\n\nThe frequency 122.1 is said \"one two two point one\". This is FAA practice, while ICAO says \"decimal\" in place of \"point\". The time has four digits: 0920 is \"zero niner two zero\", and the word \"Zulu\" after it means Coordinated Universal Time."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: أرقام تنطقها كل رحلة",
+   "label_en": "Show in the cockpit: digits that you speak on every flight",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "crs_baro",
+    "hdg_knob",
+    "mic_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "تدرّب والطائرة واقفة: اقرأ من الشاشة التردد ورمز المرسل المجيب وضغط ضبط مقياس الارتفاع والاتجاه، رقماً رقماً وبصوت مسموع. ثم اقرأ نداء الطائرة المكتوب على جانب بدنها. إن قلتها كلها بلا توقف فأنت جاهز لأول نداء.",
+   "text_en": "Practice while the aircraft is parked: read the frequency, the transponder code, the altimeter setting and the heading from the screen, digit by digit and aloud. Then read the call sign painted on the side of the fuselage. If you can say all of them without stopping, you are ready for your first call."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "للمتحدث بالعربية",
+   "title_en": "For an Arabic speaker",
+   "text": "ليس في العربية صوتا P وV، فيخرج الأول B والثاني F. الكلمة تنقذك: حتى لو نطقت Papa بباء عربية، فلن يظنها أحد Bravo. لكن لا تترجم الكلمات ولا تستبدلها بكلمات من عندك، فكل من على التردد ينتظر الكلمات نفسها.",
+   "text_en": "Arabic does not have the sounds P and V, so the first comes out as B and the second as F. The word saves you: even if you say Papa with an Arabic B, nobody will take it for Bravo. But do not translate the words or replace them with words of your own, because everybody on the frequency expects the same ones."
+  },
+  {
+   "type": "check",
+   "q_ar": "كيف تقرأ على الراديو: الاتجاه 095، والارتفاع 3500، والمدرج 19؟",
+   "q_en": "How do you read on the radio: heading 095, altitude 3500, and runway 19?",
+   "a_ar": "Heading zero niner five، ثم three thousand five hundred، ثم runway one niner. التسعة niner في كل مكان، والارتفاع وحده يأخذ thousand وhundred.",
+   "a_en": "\"Heading zero niner five\", then \"three thousand five hundred\", then \"runway one niner\". Nine is \"niner\" everywhere, and only the altitude takes \"thousand\" and \"hundred\"."
+  },
+  {
+   "type": "text",
+   "heading": "متى تستعملها؟",
+   "heading_en": "When do you use it?",
+   "text": "استعمل الكلمات في نداء طائرتك عند أول اتصال مع المراقبة، وفي أسماء الممرات والحروف المفردة دائماً، ومع كل كلمة يصعب فهمها: تهجّها حرفاً حرفاً. ولا تتهجّ كل شيء: المدن والأوامر المألوفة تقال كما هي. وللنداءات نفسها راجع الدرس P064، ولإعادة قراءتها راجع الدرس P160.",
+   "text_en": "Use the words in your aircraft's call sign when you first contact air traffic control, for taxiway names and single letters always, and for every word that is hard to understand: spell it letter by letter. But do not spell everything: cities and familiar instructions are said as they are. For the calls themselves see lesson P064, and for reading them back see lesson P160."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول twenty-seven للمدرج، أو nine بلا مقطعها الثاني. وأن تسقط الصفر من الاتجاه 095 فيسمع المراقب رقمين ويسأل عن الثالث. وأن تسرع في ندائك لأنك حفظته، مع أن السامع يسمعه أول مرة. وأن تخترع كلمة حين تنسى الصحيحة.",
+   "text_en": "Saying \"twenty-seven\" for the runway, or \"nine\" without its second syllable. Dropping the zero of heading 095, so that the controller hears two digits and asks for the third. Rushing through your call sign because you know it by heart, although the listener hears it for the first time. And inventing a word when you forget the right one."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الحرف كلمة، والرقم وحده، والتسعة niner. الارتفاع بالآلاف والمئات، والاتجاه ثلاثة أرقام، والوقت أربعة. الهدف أن يصل المعنى حتى لو أكل الضجيج نصف الصوت. تعلّمت هنا ممارسة FAA، فاسأل مدربك عن الفروق في بلدك.",
+   "text_en": "A letter is a word, a digit stands alone, and nine is \"niner\". An altitude goes by thousands and hundreds, a direction has three digits, and the time four. The aim is that the meaning arrives even if noise eats half of the sound. You learned FAA practice here, so ask your instructor about the differences in your country."
+  }
+ ],
+ "key_terms": [
+  "phonetic_alphabet",
+  "utc",
+  "squawk_code",
+  "altimeter_setting",
+  "readback"
+ ],
+ "facts_used": [],
+ "parts": [],
+ "cockpit": [
+  "com_knob",
+  "crs_baro",
+  "hdg_knob",
+  "mic_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يقول الطيار Bravo وDelta بدل B وD؟",
+   "q_en": "Why does a pilot say Bravo and Delta instead of B and D?",
+   "choices_ar": [
+    "لأنهما أقصر",
+    "لأن الحرفين يتشابهان في الصوت، أما الكلمتان فتبقيان مختلفتين في الضجيج",
+    "لأن الراديو لا ينقل الحروف",
+    "لإخفاء النداء عن الآخرين"
+   ],
+   "choices_en": [
+    "Because they are shorter",
+    "Because the two letters sound alike, while the two words stay different in noise",
+    "Because the radio does not carry letters",
+    "To hide the call sign from others"
+   ],
+   "answer": 1,
+   "explain_ar": "الحرفان ينتهيان بالصوت نفسه، والكلمتان بأصوات مختلفة.",
+   "explain_en": "The two letters end in the same sound, the two words in different sounds."
+  },
+  {
+   "q_ar": "كيف تنطق المدرج 29؟",
+   "q_en": "How do you say runway 29?",
+   "choices_ar": [
+    "Twenty-nine",
+    "Two nine hundred",
+    "Twenty niner",
+    "Two niner"
+   ],
+   "choices_en": [
+    "Twenty-nine",
+    "Two nine hundred",
+    "Twenty niner",
+    "Two niner"
+   ],
+   "answer": 3,
+   "explain_ar": "كل رقم وحده، والتسعة niner.",
+   "explain_en": "Each digit alone, and nine is \"niner\"."
+  },
+  {
+   "q_ar": "أي نطق صحيح للارتفاع 11500 في ممارسة FAA؟",
+   "q_en": "Which is right for the altitude 11500 in FAA practice?",
+   "choices_ar": [
+    "One one thousand five hundred",
+    "Eleven thousand five hundred",
+    "One one five zero zero",
+    "Eleven point five"
+   ],
+   "choices_en": [
+    "One one thousand five hundred",
+    "Eleven thousand five hundred",
+    "One one five zero zero",
+    "Eleven point five"
+   ],
+   "answer": 0,
+   "explain_ar": "رقما الآلاف منفصلان، ثم thousand، ثم المئات.",
+   "explain_en": "The two digits of the thousands are separated, then comes \"thousand\", and then the hundreds."
+  },
+  {
+   "q_ar": "سمعت في الضجيج رقماً من مقطعين: AI ثم ER. ما الأرجح؟",
+   "q_en": "In noise you heard a digit of two syllables, AI and then ER. What is the most likely?",
+   "choices_ar": [
+    "خمسة",
+    "ثمانية",
+    "تسعة",
+    "واحد"
+   ],
+   "choices_en": [
+    "Five",
+    "Eight",
+    "Nine",
+    "One"
+   ],
+   "answer": 2,
+   "explain_ar": "niner بمقطعين، وfife وait وwun بمقطع واحد.",
+   "explain_en": "\"Niner\" has two syllables, while \"fife\", \"ait\" and \"wun\" have one."
+  },
+  {
+   "q_ar": "ماذا تعني كلمة Zulu بعد أربعة أرقام للوقت؟",
+   "q_en": "What does the word Zulu mean after the four digits of a time?",
+   "choices_ar": [
+    "التوقيت العالمي المنسق",
+    "التوقيت المحلي",
+    "وقت الغروب",
+    "أن الوقت تقريبي"
+   ],
+   "choices_en": [
+    "Coordinated Universal Time",
+    "Local time",
+    "The time of sunset",
+    "That the time is approximate"
+   ],
+   "answer": 0,
+   "explain_ar": "Zulu هي حرف Z، وتدل على UTC.",
+   "explain_en": "Zulu is the letter Z, and it stands for UTC."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-2-7, Phonetic Alphabet, and TBL 4-2-2, pp. 4-2-7 to 4-2-9; 4-2-8, Figures, pp. 4-2-9 to 4-2-10; 4-2-9, Altitudes and Flight Levels, and 4-2-10, Directions, p. 4-2-10; 4-2-12, Time, p. 4-2-11"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, pp. 14-23 to 14-24 (Figure 14-41)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Before Takeoff (altimeter setting on the PFD), p. 4-16; Section 7, displays, p. 7-62, and transponder, p. 7-64; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الأصوات الساكنة القصيرة تضيع في الضجيج قبل أصوات العلة، ولهذا أضيف المقطع الثاني إلى niner.",
+   "reason": "AIM 4-2-7 يذكر تشابه النداءات في السماع ويعطي النطق، ولا يشرح السبب الصوتي ولا سبب niner. الشرح من علم الأصوات العام، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "ليس في العربية الفصحى صوتا P وV.",
+   "reason": "معلومة لغوية عامة بلا صفحة في مكتبة المصادر، وتنتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
