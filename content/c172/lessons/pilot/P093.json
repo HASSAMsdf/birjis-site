@@ -50,6 +50,44 @@
    "text_en": "Autokinesis: if you stare at a single stationary light for many seconds, it appears to move. The solution is to keep your eyes moving and not to stare.\n\nFalse horizon: a sloping cloud layer, or lights on the ground that look like stars, can make you believe the horizon is somewhere it is not, so the airplane banks without you feeling it. Believe the attitude indicator.\n\nBlack-hole approach: you approach over dark terrain or water toward a lit runway, and you see nothing in between. The pilot feels higher than he really is, so he descends more than necessary, and he may touch down short of the runway. Use the visual glideslope indicator (VGSI) if there is one, watch the altitude and the rate of descent, and fly a stabilized approach at the usual angle.\n\nTaking off toward total darkness can give you the illusion that the nose is pitching up too much, so you push it toward the ground; fly by the instruments until you are established in the climb."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "black_hole_approach",
+   "caption": "الاقتراب فوق أرض مظلمة: ما تحسه وما يحدث",
+   "caption_en": "An approach over dark ground: what you feel and what happens",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تترك أضواء المدينة خلفك وتتجه نحو المدرج بالزاوية المعتادة. بينك وبينه أرض مظلمة لا ترى فيها شيئاً.",
+     "text_en": "You leave the city lights behind you and head for the runway on the normal angle. Between you and it is dark ground where you see nothing."
+    },
+    {
+     "at": 0.19,
+     "show": 0.38,
+     "text": "بلا معالم تقارن بها تحس أنك أعلى من الحقيقة، فتنزل أكثر من اللازم، ويهبط المسار تحت الزاوية المعتادة.",
+     "text_en": "With no landmarks to compare with, you feel higher than you really are, so you descend more than necessary and your path sags below the normal angle."
+    },
+    {
+     "at": 0.4,
+     "show": 0.56,
+     "text": "مؤشر الانحدار البصري كله أحمر: أنت منخفض. إن أكملت لمست الأرض قبل المدرج.",
+     "text_en": "The visual glideslope lights are all red: you are too low. If you continue, you touch down short of the runway."
+    },
+    {
+     "at": 0.58,
+     "show": 0.79,
+     "text": "المرة الثانية: تتبع المؤشر، وتراقب الارتفاع ومعدل النزول. ضوءان أبيضان وضوءان أحمران: أنت على الزاوية.",
+     "text_en": "The second time: you follow the indicator and watch the altitude and the rate of descent. Two white lights and two red lights: you are on the angle."
+    },
+    {
+     "at": 0.81,
+     "text": "اقتراب مستقر بالزاوية المعتادة يصل بك إلى المدرج، مهما قالت لك عينك.",
+     "text_en": "A stabilized approach on the usual angle brings you to the runway, whatever your eyes tell you."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "التحضير والفحص (بكلماتنا؛ المرجع POH طائرتك ومدربك)",
    "title_en": "Preparation and preflight (in our own words; your references are your airplane's POH and your instructor)",

@@ -109,6 +109,51 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "unusual_attitude",
+   "caption": "اقرأ أين المقدمة، ثم استعد بالترتيب الصحيح",
+   "caption_en": "Read where the nose is, then recover in the right order",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "السرعة تتناقص والارتفاع يزيد: المقدمة مرتفعة. اعرف ذلك قبل أن تحرك المقود.",
+     "text_en": "The airspeed is decreasing and the altitude is increasing: the nose is high. Know this before you move the control wheel."
+    },
+    {
+     "at": 0.18,
+     "show": 0.31,
+     "text": "تدفع المقود إلى الأمام وتزيد القدرة، ثم تسوّي الجناحين بالجنيحات والدواسة معاً.",
+     "text_en": "You push the control wheel forward and add power, then you level the wings with ailerons and rudder together."
+    },
+    {
+     "at": 0.4,
+     "show": 0.52,
+     "text": "السرعة تتزايد والارتفاع ينقص: المقدمة منخفضة، والطائرة مائلة.",
+     "text_en": "The airspeed is increasing and the altitude is decreasing: the nose is low, and the airplane is banked."
+    },
+    {
+     "at": 0.54,
+     "show": 0.66,
+     "text": "خطأ: السحب والطائرة مائلة يدفع الرفع إلى الجنب، فيضيق الانعطاف ويزيد معامل الحمل، والمقدمة تبقى منخفضة.",
+     "text_en": "Wrong: pulling while the airplane is banked sends the lift sideways, so the turn tightens and the load factor grows, and the nose stays low."
+    },
+    {
+     "at": 0.68,
+     "show": 0.83,
+     "text": "الصحيح: خفّض القدرة، ثم سوِّ الجناحين أولاً، فيعود الرفع إلى الأعلى.",
+     "text_en": "Right: reduce the power, then level the wings first, and the lift points up again."
+    },
+    {
+     "at": 0.85,
+     "show": 0.915,
+     "text": "ثم ارفع المقدمة بسلاسة إلى الأفق دون سحب عنيف: حد معامل الحمل والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}}.",
+     "text_en": "Then raise the nose smoothly to the horizon without pulling abruptly: the limit load factor with the flaps up is {{fact:load.normal_pos_flaps_up}}."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "load_factor",
    "caption": "معامل الحمل يزيد مع الميلان، والسحب في انعطاف حاد يزيده أكثر؛ لذلك تُسوّى الجناحان قبل رفع المقدمة.",

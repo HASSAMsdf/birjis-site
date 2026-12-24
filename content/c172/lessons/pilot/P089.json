@@ -50,6 +50,51 @@
    "text_en": "As the airspeed decreases, the angle of attack must increase to keep the lift equal to the weight, so the induced drag grows. In this region, the slower you fly, the more power you need to hold your altitude (lesson P085). That is why you correct the altitude mainly with power and the airspeed mainly with the nose attitude, and the two work together.\n\nHigh power at low airspeed increases the left-turning tendencies (lesson P014), so you need noticeable right rudder to keep the slip/skid indicator centered."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "slow_flight",
+   "caption": "الارتفاع ثابت والسرعة تنقص: ماذا يحدث للأنف والقدرة؟",
+   "caption_en": "The altitude stays and the airspeed drops: what happens to the nose and the power?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.06,
+     "text": "في الطيران المعتاد السريع زاوية الهجوم صغيرة، وقدرتك تساوي ما يلزم لحفظ الارتفاع.",
+     "text_en": "In normal, faster flight the angle of attack is small, and your power equals what is needed to hold the altitude."
+    },
+    {
+     "at": 0.08,
+     "show": 0.32,
+     "text": "تخفّض القدرة وترفع الأنف تدريجياً: السرعة تنقص، وزاوية الهجوم تكبر، والارتفاع ثابت.",
+     "text_en": "You reduce the power and raise the nose gradually: the airspeed drops, the angle of attack grows, and the altitude stays."
+    },
+    {
+     "at": 0.35,
+     "show": 0.555,
+     "text": "تنزل القلابات، ثم تضيف قدرة قبل السرعة المطلوبة: على يسار أسفل المنحنى كلما أبطأت احتجت قدرة أكبر.",
+     "text_en": "You extend the flaps, then add power before the target airspeed: to the left of the curve's lowest point, the slower you fly, the more power you need."
+    },
+    {
+     "at": 0.57,
+     "show": 0.715,
+     "text": "القدرة العالية مع السرعة المنخفضة تسحب الأنف إلى اليسار، فتضغط الدواسة اليمنى حتى تعود الكرة إلى الوسط.",
+     "text_en": "High power at a low airspeed pulls the nose to the left, so you press the right pedal until the ball returns to the center."
+    },
+    {
+     "at": 0.73,
+     "show": 0.785,
+     "text": "بدأ الارتفاع ينقص والسرعة صحيحة: القدرة أقل من اللازم. لا ترفع الأنف، بل أضف قدرة.",
+     "text_en": "The altitude starts to decrease while the airspeed is correct: the power is less than needed. Do not raise the nose; add power."
+    },
+    {
+     "at": 0.86,
+     "show": 0.94,
+     "text": "للخروج: قدرة كاملة ودواسة يمنى، وتخفض الأنف بما يحفظ الارتفاع، وتسحب القلابات على مراحل مع ازدياد السرعة.",
+     "text_en": "To recover: full power and right pedal, lower the nose just enough to hold the altitude, and retract the flaps in stages as the airspeed increases."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "الدخول والطيران (بكلماتنا؛ اتبع مدربك وPOH طائرتك)",
    "title_en": "Entry and flight (in our own words; follow your instructor and your airplane's POH)",

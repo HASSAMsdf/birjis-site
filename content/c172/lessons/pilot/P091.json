@@ -43,6 +43,51 @@
    "text_en": "The nose is much higher than in the power-off stall, because thrust supports part of the weight and delays the loss of airspeed. And the spiraling slipstream from the propeller over the wing sometimes makes the stall more abrupt.\n\nWith high power and low airspeed, the left-turning tendencies are at their strongest (lesson P014). If you do not apply enough right rudder, the flight becomes uncoordinated, so one wing stalls before the other and drops. This is the beginning of a spin if it is not corrected. That is why coordination matters more in this stall than in any other."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "departure_stall",
+   "caption": "الانهيار نفسه مرتين: بدون دواسة يمنى كافية، ثم بها",
+   "caption_en": "The same stall twice: without enough right rudder, then with it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "قرب سرعة الإقلاع تضبط القدرة وترفع الأنف: يصير أعلى بكثير، لأن جزءاً من الدفع يحمل الوزن ويؤخر نقص السرعة.",
+     "text_en": "Close to takeoff airspeed you set the power and raise the nose: it goes much higher, because part of the thrust supports the weight and delays the loss of airspeed."
+    },
+    {
+     "at": 0.2,
+     "show": 0.35,
+     "text": "قدرة عالية وسرعة منخفضة: ينعرج الأنف نحو اليسار، وتخرج الكرة نحو اليمين إن لم تضغط الدواسة اليمنى.",
+     "text_en": "High power and low airspeed: the nose yaws to the left, and the ball goes out to the right if you do not press the right pedal."
+    },
+    {
+     "at": 0.37,
+     "show": 0.47,
+     "text": "والطيران غير متناسق ينهار جناح قبل الآخر وينخفض: هذه بداية الدوران اللولبي إن لم تُصحح.",
+     "text_en": "In uncoordinated flight one wing stalls before the other and drops: this is the beginning of a spin if it is not corrected."
+    },
+    {
+     "at": 0.5,
+     "show": 0.66,
+     "text": "المرة الثانية: تضغط الدواسة اليمنى باستمرار والأنف يرتفع، فتبقى الكرة في الوسط.",
+     "text_en": "The second time: you hold right rudder continuously as the nose goes up, so the ball stays centered."
+    },
+    {
+     "at": 0.68,
+     "show": 0.77,
+     "text": "يحدث الانهيار والجناحان مستويان: ينزل الأنف أمامك دون أن ينخفض جناح.",
+     "text_en": "The stall comes with the wings level: the nose drops ahead of you and no wing drops."
+    },
+    {
+     "at": 0.78,
+     "show": 0.875,
+     "text": "للاستعادة تدفع المقود أولاً حتى تصغر زاوية الهجوم. الأنف كان أعلى، فقد تحتاج حركة أكبر، دون عنف. ثم تصعد.",
+     "text_en": "To recover, you push the control wheel forward first to reduce the angle of attack. The nose was higher, so you may need a larger movement, but not an abrupt one. Then you climb."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "الدخول (بكلماتنا؛ اتبع مدربك وPOH طائرتك)",
    "title_en": "Entry (in our own words; follow your instructor and your airplane's POH)",
