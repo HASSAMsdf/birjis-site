@@ -225,6 +225,9 @@ async function toursData(PC, CAT) {
   if (bad.length) throw new Error(`data: ${bad.join("; ")}`);
   return rows;
 }
+// later parts (no over 100) that the 2D drawing always shows, by themselves and not in the outline of the part they are mounted on: the nose wheel's
+// fairing was an outline of wheel_fairing before it became a part; within the fork's outline it hid the strut, the wheel and the sampler drain from a tap
+const LONE = ["nose_wheel_fairing"];
 // the model, built here on three r128 by the very C7M code the app runs: every part's vertices in world space (its whole subtree)
 async function modelPoints() {
   const ctx = { console }; ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
@@ -233,7 +236,8 @@ async function modelPoints() {
   // per part: its pieces, each the triangles (x,y,z ×3, world space) of one connected run of a mesh (triangles that share a vertex
   // position): merged geometries keep their separate solids apart (the two fuel tanks, the four cable runs, the three fairings)
   return vm.runInContext(`(() => { const M = C7M.buildC172(); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
-    for (const [id, g] of Object.entries(M.parts)) { const pieces = []; g.traverse((m) => { if (!m.isMesh) return;
+    const LONE = ${JSON.stringify(LONE)}, own = (o, fn) => { fn(o); for (const c of o.children) if (!(c.userData && LONE.includes(c.userData.part_id))) own(c, fn); };   // a part's outline: with the small parts mounted on it, but for LONE
+    for (const [id, g] of Object.entries(M.parts)) { const pieces = []; own(g, (m) => { if (!m.isMesh) return;
       const p = m.geometry.attributes.position, ix = m.geometry.index, nt = ix ? ix.count : p.count, at = (t) => (ix ? ix.getX(t) : t);
       const up = Array.from({ length: p.count }, (_, i) => i), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) up[a] = b; };
       const seen = new Map(); for (let i = 0; i < p.count; i++) { const k = Math.round(p.getX(i) * 1e4) + "," + Math.round(p.getY(i) * 1e4) + "," + Math.round(p.getZ(i) * 1e4); if (seen.has(k)) join(i, seen.get(k)); else seen.set(k, i); }
@@ -302,7 +306,7 @@ function views(geo, PCAT) {
   const own = (id, v) => { const kids = (geo[id].kids || []).filter((k) => O[k]), inner = new Set(kids.flatMap((k) => O[k][v].map(key))), wide = big.has(id) ? kids.filter((k) => big.has(k)).flatMap((k) => O[k][v]) : [];
     const keep = O[id][v].filter((o) => !inner.has(key(o)) && !wide.some((k) => within(o, k))); return keep.length ? keep : O[id][v]; };
   // the small parts (no over 100) are a list of their own, [id, outlines…]: the drawing shows one only when it is chosen, so that its regions stay big enough for a finger
-  for (const c of PCAT) { if (c.no > 100) { [0, 1].forEach((v) => small[v].push([c.id, ...own(c.id, v).map((o) => o.pts)])); continue; }
+  for (const c of PCAT) { if (c.no > 100 && !LONE.includes(c.id)) { [0, 1].forEach((v) => small[v].push([c.id, ...own(c.id, v).map((o) => o.pts)])); continue; }
     const layer = geo[c.id].internal ? "int" : "ext", po = own(c.id, 0), so = own(c.id, 1);
     plan.push([[c.id, layer, ...po.map((o) => o.pts)], po.reduce((s, o) => s + o.area, 0)]); side.push([[c.id, layer, ...so.map((o) => o.pts)], so.reduce((s, o) => s + o.area, 0)]); }
   const order = (a) => a.sort((x, y) => y[1] - x[1] || (x[0][0] < y[0][0] ? -1 : 1)).map((x) => x[0]);
