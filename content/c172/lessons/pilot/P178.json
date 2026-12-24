@@ -1,0 +1,326 @@
+{
+ "id": "P178",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 178,
+ "title_ar": "كيف يحدد GPS موقعك",
+ "title_en": "How GPS finds your position",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح كيف يتحول زمن سفر الإشارة إلى مسافة.",
+  "أن يصف ما يضيفه كل قمر: كرة، ثم دائرة، ثم نقطتان.",
+  "أن يعلل الحاجة إلى القمر الرابع بخطأ ساعة الجهاز.",
+  "أن يذكر أربعة أسباب تجعل الموقع أسوأ.",
+  "أن يميز ارتفاع GPS من قراءة مقياس الارتفاع، ويعرف بأيهما يطير."
+ ],
+ "objectives_en": [
+  "Explain how the travel time of a signal becomes a distance.",
+  "Describe what each satellite adds: a sphere, then a circle, then two points.",
+  "Explain the need for the fourth satellite by the error of the receiver's clock.",
+  "Name four things that make the position worse.",
+  "Tell the GPS altitude from the altimeter reading, and know which one to fly by."
+ ],
+ "summary_ar": "كيف يخرج موقع دقيق من إشارات تحمل الوقت؟ نبني الموقع كرة بعد كرة، ونكتشف أن القمر الرابع موجود لأن ساعة جهازك ليست دقيقة. ثم نرى ما الذي يفسد الحساب، ولماذا لا تأخذ ارتفاعك من الأقمار.",
+ "summary_en": "How does a precise position come out of signals that carry the time? We build the position sphere by sphere, and discover that the fourth satellite is there because your receiver's clock is not precise. Then we see what spoils the calculation, and why you do not take your altitude from satellites.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تنظر إلى الشاشة فترى طائرة صغيرة فوق الطريق بالضبط، فتصدقها. لكن هذه الصورة ليست ملاحظة، بل نتيجة حساب. ومن يعرف كيف حُسبت يعرف متى يشك فيها.\n\nفي الدرس P057 تستعمل النظام العالمي لتحديد المواقع (Global Positioning System, GPS) في الملاحة. هنا نفتح الصندوق: من أين يأتي الموقع؟ ولماذا لا تكفي ثلاثة أقمار؟ وما الذي يفسد الحساب؟",
+   "text_en": "You look at the display and see a small airplane exactly over the road, and you believe it. But that picture is not an observation; it is the result of a calculation. Whoever knows how it was calculated knows when to doubt it.\n\nIn lesson P057 you use the Global Positioning System (GPS) for navigation. Here we open the box: where does the position come from? Why are three satellites not enough? And what spoils the calculation?"
+  },
+  {
+   "type": "text",
+   "heading": "المسافة من الزمن",
+   "heading_en": "Distance from time",
+   "text": "كل قمر صناعي يبث رسالة فيها شيئان: أين هو، ومتى أرسلها. وجهاز الاستقبال (Receiver) في طائرتك لا يرسل شيئاً، بل يستمع فقط. يقارن وقت الإرسال بوقت الوصول، فيعرف كم سافرت الإشارة.\n\nالإشارة تسير بسرعة نحو {{fact:ifh.signal_speed}}. اضرب زمن السفر في السرعة، يخرج بُعدك عن القمر. إذن كل شيء مبني على قياس الزمن.",
+   "text_en": "Every satellite broadcasts a message with two things in it: where it is, and when it sent the message. The receiver in your airplane sends nothing; it only listens. It compares the time of sending with the time of arrival, and so it knows how long the signal traveled.\n\nThe signal travels at about {{fact:ifh.signal_speed}}. Multiply the travel time by the speed and you get your distance from the satellite. So everything is built on measuring time."
+  },
+  {
+   "type": "text",
+   "heading": "من البُعد إلى الكرة",
+   "heading_en": "From distance to sphere",
+   "text": "إذا عرفت بُعدك عن قمر واحد، فأنت على سطح كرة مركزها ذلك القمر. القمر الثاني يعطي كرة ثانية، والكرتان تتقاطعان في دائرة. والكرة الثالثة تقطع الدائرة في نقطتين: واحدة عند الأرض، والأخرى عالية في الفضاء. فتبدو المسألة محلولة بثلاثة أقمار.\n\nلاحظ أننا استعملنا المسافات وحدها. لا يوجد في هذا الحساب اتجاه، بعكس محطة VOR التي تعطيك اتجاهاً (P056).",
+   "text_en": "If you know your distance from one satellite, you are on the surface of a sphere centered on that satellite. The second satellite gives a second sphere, and the two spheres cut each other in a circle. The third sphere cuts that circle at two points: one by the Earth, the other high up in space. So the problem looks solved with three satellites.\n\nNotice that we used distances only. There is no direction in this calculation, unlike a VOR station, which gives you a direction (P056)."
+  },
+  {
+   "type": "text",
+   "heading": "القمر الرابع يصحح الساعة",
+   "heading_en": "The fourth satellite corrects the clock",
+   "text": "في الأقمار ساعات ذرية دقيقة جداً. أما ساعة جهازك فأبسط، وقد تخطئ بجزء صغير من الثانية. وعند هذه السرعة لا يوجد خطأ صغير: جزء واحد من ألف جزء من الثانية يعني {{fact:gps.clock_ms_error}}، بالميل البري، في كل مسافة.\n\nلهذا تسمى المسافة المحسوبة المسافة الزائفة (Pseudorange): هي حساب من الزمن، وفيه خطأ ساعتك. لكن الساعة واحدة، فالخطأ واحد في كل المسافات. عندك إذن أربعة مجاهيل: خط العرض، وخط الطول، والارتفاع، وخطأ الساعة. وأربعة مجاهيل تحتاج إلى {{fact:gps.min_sats_3d}} أقمار على الأقل.",
+   "text_en": "The satellites carry very precise atomic clocks. Your receiver's clock is simpler, and may be wrong by a small part of a second. And at this speed there is no small error: one thousandth of a second means {{fact:gps.clock_ms_error}}, in statute miles, in every distance.\n\nThat is why the calculated distance is called a pseudorange: it is worked out from time, and it carries the error of your clock. But there is only one clock, so the error is the same in all the distances. So you have four unknowns: latitude, longitude, altitude and the clock error. And four unknowns need at least {{fact:gps.min_sats_3d}} satellites."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "four_spheres",
+   "caption": "كل بُعد كرة. الرسم ليس بمقياس الواقع: الأقمار الحقيقية أبعد بكثير.",
+   "caption_en": "Every distance is a sphere. The drawing is not to scale: the real satellites are much farther away.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "قمر واحد: تعرف بُعدك عنه، ولا تعرف الجهة. فأنت في أي مكان على سطح هذه الكرة.",
+     "text_en": "One satellite: you know your distance from it, not the direction. So you are anywhere on the surface of this sphere."
+    },
+    {
+     "at": 0.17,
+     "show": 0.335,
+     "text": "قمران: الكرتان تتقاطعان في دائرة، وأنت في مكان ما على هذه الدائرة.",
+     "text_en": "Two satellites: the two spheres cut each other in a circle, and you are somewhere on that circle."
+    },
+    {
+     "at": 0.36,
+     "show": 0.53,
+     "text": "ثلاثة أقمار: الكرة الثالثة تقطع الدائرة في نقطتين. واحدة عند الأرض، والأخرى عالية في الفضاء.",
+     "text_en": "Three satellites: the third sphere cuts the circle at two points. One is by the Earth, the other high up in space."
+    },
+    {
+     "at": 0.56,
+     "show": 0.76,
+     "text": "لكن ساعة الجهاز سابقة قليلاً، فكل كرة أكبر من حقيقتها بالمقدار نفسه. تلتقي الثلاث في موقع خاطئ، والرابعة لا تصل إليه. هكذا ينكشف الخطأ.",
+     "text_en": "But the receiver's clock is a little ahead, so every sphere is too big by the same amount. The three meet at a wrong position, and the fourth does not reach it. That is how the error shows."
+    },
+    {
+     "at": 0.78,
+     "show": 0.985,
+     "text": "يعدّل الجهاز ساعته حتى تلتقي الكرات {{fact:gps.min_sats_3d}} في نقطة واحدة. هذا موقعك، ومعه الوقت الصحيح.",
+     "text_en": "The receiver adjusts its clock until all {{fact:gps.min_sats_3d}} spheres meet at one point. That is your position, and with it the right time."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يجعل الموقع أسوأ؟",
+   "heading_en": "What makes the position worse?",
+   "text": "أولاً، أقمار قليلة. الجهاز لا يستعمل قمراً منخفضاً جداً قرب الأفق، والجبل أو البناء قد يخفي غيره.\n\nثانياً، أقمار متجمعة في جهة واحدة من السماء. عندئذ تتقاطع الكرات بزاوية ضيقة، فيصير خطأ صغير في المسافة خطأ كبيراً في الموقع. والأقمار تتحرك، فالمكان الذي كان جيداً أمس قد لا يكون كذلك اليوم.\n\nثالثاً، إشارة تأخرت: في الغلاف المتأين (Ionosphere)، وهو طبقة عالية مشحونة كهربائياً، أو لأنها انعكست عن جسم صلب قبل أن تصل. يصحح الجهاز أثر الطبقة، ويبقى خطأ صغير.\n\nرابعاً، طائرتك نفسها: عند تغيير الميلان أو الميل قد يخفي جسمها قمراً عن الهوائي.",
+   "text_en": "First, few satellites. The receiver does not use a satellite that is very low near the horizon, and a mountain or a building may hide others.\n\nSecond, satellites gathered on one side of the sky. The spheres then cross at a narrow angle, so a small error in a distance becomes a big error in the position. And the satellites move, so a place that was good yesterday may not be good today.\n\nThird, a delayed signal: in the ionosphere, a high, electrically charged layer, or because it bounced off a hard object before it arrived. The receiver corrects the effect of the layer, and a small error remains.\n\nFourth, your own airplane: when the bank or the pitch changes, its body may hide a satellite from the antenna."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الهوائيان على سقف المقصورة. في طراز اللوحة الرقمية يخدمان الاتصال وGPS معاً، والهوائي المنخفض المنفصل في طراز العدادات الدائرية",
+   "label_en": "Show on the airplane: the two antennas on the cabin roof. On the digital-panel version they serve both communication and GPS; the separate low antenna belongs to the round-gauge version",
+   "parts": [
+    "com_antenna",
+    "gps_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "في 172S: السقف واللوحة",
+   "heading_en": "In the 172S: the roof and the panel",
+   "text": "هوائيات GPS في 172S على سقف المقصورة، لأنه يرى أكبر جزء من السماء. افحص تثبيتها وحالتها في الجولة حول الطائرة. وإذا لم يجد الجهاز موقعاً داخل الحظيرة، فالسقف هو الذي يخفي الأقمار.\n\nفي طراز اللوحة الرقمية جهازا استقبال، ولكل منهما هوائي. والساعة على شاشة الطيران الرئيسية تأخذ وقتها من GPS: هذا هو المجهول الرابع وقد صار معلوماً. وقبل الإقلاع يطلب دليل الطائرة أن تفحص حالة الأقمار من صفحتها على الشاشة متعددة الوظائف. لا تنتظر رسالة: فقدان الجهاز الثاني لا يظهر له تنبيه.",
+   "text_en": "The GPS antennas of the 172S are on the cabin roof, because it sees the largest part of the sky. Check their attachment and condition on the walkaround. And if the receiver finds no position inside the hangar, it is the roof that hides the satellites.\n\nThe digital-panel version has two receivers, each with its own antenna. And the clock on the primary flight display takes its time from GPS: this is the fourth unknown, now known. Before takeoff the airplane's manual asks you to check the state of the satellites on their page of the multi-function display. Do not wait for a message: the loss of the second receiver is not announced."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ارتفاع GPS ليس ارتفاعك",
+   "title_en": "GPS altitude is not your altitude",
+   "text": "الأقمار كلها فوقك، ولا يوجد قمر تحتك يضبط الحساب من الأسفل، فخطأ الارتفاع قد يكون كبيراً. وبقية الطائرات والمراقب يستعملون مقياس الارتفاع الذي يعمل بضغط الهواء. اضبطه على الضغط المحلي وطر به، ولا تنزل لأن رقماً من GPS قال إنك أعلى.",
+   "text_en": "All the satellites are above you and none is below to pin the calculation down, so the altitude error can be large. And the other airplanes and the controller use the altimeter, which works by air pressure. Set it to the local pressure and fly by it, and do not descend because a GPS number said that you are higher."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخريطة المتحركة التي ترسم موقعك، وشريط الارتفاع الذي يعمل بضغط الهواء",
+   "label_en": "Show in the cockpit: the moving map that draws your position, and the altitude tape, which works by air pressure",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "جهاز يرى ثلاثة أقمار فقط. كيف قد يعطيك خط العرض وخط الطول مع ذلك؟",
+   "q_en": "A receiver sees only three satellites. How may it still give you latitude and longitude?",
+   "a_ar": "إذا عرف الارتفاع من مصدر آخر بقيت ثلاثة مجاهيل، وتكفيها ثلاثة أقمار. هذا موقع ببعدين فقط، ودقته من دقة ذلك الارتفاع، ولا يوجد قمر زائد يكشف الخطأ.",
+   "a_en": "If it knows the altitude from another source, three unknowns are left, and three satellites are enough for them. This is only a two-dimensional position, it is only as good as that altitude, and there is no spare satellite to reveal an error."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول إن الأقمار «تراك». هي لا تعرف بوجودك، وجهازك وحده يحسب. وأن تظن القمر الرابع للارتفاع فقط: الأقمار كلها تحل المجاهيل الأربعة معاً. وأن تعتقد أن أربعة أقمار تكشف قمراً مخطئاً: هذا يحتاج إلى قمر زائد (P057). وأن تنسى أن الخريطة على الشاشة قد تكون قديمة، حتى لو كان الموقع دقيقاً.",
+   "text_en": "Saying that the satellites “see you”. They do not know that you exist; your receiver alone does the calculation. Thinking that the fourth satellite is only for altitude: all the satellites solve the four unknowns together. Believing that four satellites reveal a faulty one: that takes a spare satellite (P057). And forgetting that the map on the display may be out of date, even when the position is accurate."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الزمن يعطي المسافة، والمسافة تعطي كرة، والكرات تلتقي عند موقعك. في ساعة الجهاز خطأ واحد يدخل كل المسافات، والقمر الرابع يكشفه. يسوء الموقع بأقمار قليلة أو متجمعة، وبإشارة متأخرة أو محجوبة. قارن GPS دائماً بالخريطة والسجل وبما تراه من النافذة، وخذ ارتفاعك من مقياس الارتفاع.",
+   "text_en": "Time gives distance, distance gives a sphere, and the spheres meet at your position. The receiver's clock has one error that enters every distance, and the fourth satellite reveals it. The position gets worse with few satellites or satellites gathered together, and with a delayed or blocked signal. Always compare GPS with the chart, the log and what you see from the window, and take your altitude from the altimeter."
+  }
+ ],
+ "key_terms": [
+  "gps",
+  "pseudorange",
+  "latitude",
+  "longitude",
+  "ionosphere",
+  "antenna",
+  "moving_map",
+  "raim"
+ ],
+ "facts_used": [
+  "ifh.signal_speed",
+  "gps.clock_ms_error",
+  "gps.min_sats_3d"
+ ],
+ "parts": [
+  "com_antenna",
+  "gps_antenna"
+ ],
+ "cockpit": [
+  "mfd",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "كيف يعرف الجهاز بُعده عن القمر؟",
+   "q_en": "How does the receiver know its distance from a satellite?",
+   "choices_ar": [
+    "يرسل نبضة إلى القمر ويقيس زمن رجوع صداها",
+    "يقيس قوة الإشارة، فالضعيفة أبعد",
+    "يقيس زاوية القمر فوق الأفق",
+    "يضرب زمن سفر الإشارة في سرعتها"
+   ],
+   "choices_en": [
+    "It sends a pulse to the satellite and times the echo",
+    "It measures the signal's strength: weaker means farther",
+    "It measures the satellite's angle above the horizon",
+    "It multiplies the signal's travel time by its speed"
+   ],
+   "answer": 3,
+   "explain_ar": "الجهاز يستمع ولا يرسل. وقت الإرسال مكتوب في الرسالة، ووقت الوصول تقيسه ساعة الجهاز.",
+   "explain_en": "The receiver listens and sends nothing. The sending time is written in the message, and the receiver's clock measures the arrival time."
+  },
+  {
+   "q_ar": "لماذا لا تكفي ثلاثة أقمار لموقع بثلاثة أبعاد؟",
+   "q_en": "Why are three satellites not enough for a three-dimensional position?",
+   "choices_ar": [
+    "لأن خطأ ساعة الجهاز مجهول رابع",
+    "لأن أحدها يكون دائماً تحت الأفق",
+    "لأن القمر الرابع هو الذي يرسم الخريطة",
+    "لأن كل قمر يغطي بلداً واحداً"
+   ],
+   "choices_en": [
+    "Because the receiver's clock error is a fourth unknown",
+    "Because one of them is always below the horizon",
+    "Because it is the fourth satellite that draws the map",
+    "Because each satellite covers one country"
+   ],
+   "answer": 0,
+   "explain_ar": "خط العرض وخط الطول والارتفاع وخطأ الساعة أربعة مجاهيل، وكل قمر يعطي معلومة واحدة.",
+   "explain_en": "Latitude, longitude, altitude and the clock error are four unknowns, and each satellite gives one piece of information."
+  },
+  {
+   "q_ar": "تعرف بُعدك الصحيح عن قمرين فقط. أين قد تكون؟",
+   "q_en": "You know only your correct distances from two satellites. Where may you be?",
+   "choices_ar": [
+    "على خط مستقيم بين القمرين",
+    "عند نقطة واحدة معروفة",
+    "على دائرة",
+    "في أي مكان على سطح الكرتين"
+   ],
+   "choices_en": [
+    "On a straight line between the two satellites",
+    "At one known point",
+    "On a circle",
+    "Anywhere on the surface of the two spheres"
+   ],
+   "answer": 2,
+   "explain_ar": "أنت على الكرتين معاً، والكرتان لا تشتركان إلا في دائرة. القمر الثالث يترك منها نقطتين.",
+   "explain_en": "You are on both spheres at once, and the two spheres share only a circle. The third satellite leaves two points of it."
+  },
+  {
+   "q_ar": "العدد نفسه من الأقمار في كل حالة. أيها يعطي أسوأ موقع؟",
+   "q_en": "The same number of satellites in every case. Which one gives the worst position?",
+   "choices_ar": [
+    "أقمار موزعة في كل جهات السماء",
+    "أقمار متجمعة في جهة واحدة",
+    "قمر فوق الرأس وبقيتها حولك",
+    "أقمار موزعة وطائرتك مستوية"
+   ],
+   "choices_en": [
+    "Satellites spread over all sides of the sky",
+    "Satellites gathered on one side",
+    "One satellite overhead and the rest around you",
+    "Satellites spread out and your airplane level"
+   ],
+   "answer": 1,
+   "explain_ar": "الكرات القادمة من جهة واحدة تتقاطع بزاوية ضيقة، فيكبر أثر كل خطأ صغير في المسافة.",
+   "explain_en": "Spheres that come from one side cross at a narrow angle, so the effect of every small distance error grows."
+  },
+  {
+   "q_ar": "ارتفاع GPS أعلى مما يعرضه مقياس الارتفاع المضبوط. ماذا تفعل؟",
+   "q_en": "The GPS altitude is higher than the correctly set altimeter shows. What do you do?",
+   "choices_ar": [
+    "تنزل حتى يصير ارتفاع GPS كما خططت",
+    "تأخذ متوسط الرقمين وتطير عليه",
+    "تطير بمقياس الارتفاع المضبوط",
+    "تغير ضبط المقياس حتى يطابق GPS"
+   ],
+   "choices_en": [
+    "You descend until the GPS altitude is what you planned",
+    "You take the average of the two numbers and fly it",
+    "You fly by the correctly set altimeter",
+    "You change the altimeter setting until it matches GPS"
+   ],
+   "answer": 2,
+   "explain_ar": "خطأ الارتفاع في GPS قد يكون كبيراً، وكل من حولك يطير بالضغط. وتغيير الضبط يفسد القراءة الصحيحة الوحيدة عندك.",
+   "explain_en": "The altitude error of GPS can be large, and everyone around you flies by pressure. And changing the setting spoils the only correct reading you have."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Global Positioning System, pp. 16-31 and 16-32"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 3, Global Positioning System (GPS), p. 3-13"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, GPS Components and Function of GPS, pp. 9-25 and 9-26; Space Wave, p. 9-2; GPS errors, p. 9-31"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-17, System Overview, p. 1-1-25; RAIM and satellite geometry, p. 1-1-36"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, preflight antenna check, p. 4-8, and Before Takeoff, GPS note, p. 4-17; Section 7, clock, p. 7-62, GPS receivers, p. 7-63, and antennas, p. 7-67 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سرعة الإشارة {{fact:ifh.signal_speed}} وخطأ {{fact:gps.clock_ms_error}}",
+   "reason": "الأول مطبوع في IFH ص 9-26. والثاني محسوب منه بالقسمة على ألف. ينتظران تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "الأقمار المتجمعة في جهة واحدة تعطي موقعاً أسوأ",
+   "reason": "AIM ص 1-1-36 يذكر أن هندسة الأقمار غير المناسبة تكبّر خطأ الموقع، ولا يصف شكلها. الشرح بالزاوية الضيقة هندسة عامة، وينتظر مصدراً حكومياً يصفه بالنص."
+  },
+  {
+   "claim_ar": "موقع ببعدين من ثلاثة أقمار عندما يُعرف الارتفاع من مصدر آخر",
+   "reason": "PHAK ص 3-13 يذكر أن ثلاثة أقمار تعطي موقعاً ببعدين، ولا يذكر من أين يأتي الارتفاع. التعليل من عدد المجاهيل، وينتظر مصدراً حكومياً يقوله بالنص."
+  },
+  {
+   "claim_ar": "فحص حالة الأقمار قبل الإقلاع، والساعة التي تأخذ وقتها من GPS، والجهازان والهوائيان",
+   "reason": "من دليل 172S NAV III القديم (2005/2006). يُطابَق مع دليل طائرتك، فقد يختلف في النسخ الأحدث."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

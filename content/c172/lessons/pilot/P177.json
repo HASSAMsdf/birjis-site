@@ -1,0 +1,321 @@
+{
+ "id": "P177",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 177,
+ "title_ar": "تقديم خطة الطيران وإغلاقها",
+ "title_en": "Filing and closing a VFR flight plan",
+ "acs": [
+  "I.D",
+  "VI.D"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميز بين خطة مقدَّمة ومفعَّلة ومغلقة، ومن ينقلها من حالة إلى أخرى.",
+  "أن يرتب خطوات التقديم والتفعيل والتحديث والإغلاق.",
+  "أن يفسر لماذا تُقدَّم خطة لكل مرحلة.",
+  "أن يصف ماذا يحدث عندما لا تُغلق الخطة، ويسأل عن القاعدة المحلية."
+ ],
+ "objectives_en": [
+  "Tell a filed, an active and a closed plan apart, and who moves it from one state to the next.",
+  "Put the steps of filing, activating, updating and closing in order.",
+  "Explain why a plan is filed for each leg.",
+  "Describe what happens when a plan is not closed, and ask for the local rule."
+ ],
+ "summary_ar": "خطة الطيران لا تعمل لمجرد أنك قدمتها. نتابع حياتها من التقديم إلى التفعيل إلى الإغلاق، ونرى لماذا تُكتب خطة لكل مرحلة، ومتى يبدأ البحث إذا صمت الطيار، ولماذا لا يغلقها البرج.",
+ "summary_en": "A flight plan does not work just because you filed it. We follow its life from filing to activation to closing, and see why each leg gets its own plan, when the search begins if the pilot goes silent, and why the tower does not close it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تخيل أن المحرك توقف وهبطت في حقل بعيد، والراديو لا يصل إلى أحد. متى سيبدأ أحد بالبحث عنك؟ الجواب قررته أنت قبل الإقلاع. في مراجعة لمهمات بحث في الولايات المتحدة، من طار بلا خطة طيران انتظر في العادة {{fact:aim.no_plan_alert}} حتى قلقت عائلته وأبلغت.\n\nشرح الدرس P058 ماذا تكتب في خطة الطيران (Flight plan)، وتسمى أيضاً خطة الرحلة. هذا الدرس عن حياتها: كيف تُقدَّم، ومتى تعمل، ومن يغلقها، وماذا يحدث إذا نسيت.",
+   "text_en": "Imagine that the engine has stopped and you have landed in a remote field where the radio reaches nobody. When will someone start looking for you? You decided the answer before takeoff. In a review of search missions in the United States, those who flew without a flight plan usually waited {{fact:aim.no_plan_alert}} until their family became worried and raised the alarm.\n\nLesson P058 explained what you write in a flight plan. This lesson is about its life: how it is filed, when it works, who closes it, and what happens if you forget."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث حالات، لا حالتان",
+   "heading_en": "Three states, not two",
+   "text": "الخطة المقدَّمة (Filed) ورقة محفوظة فقط. لا أحد يراقب ساعتها. إذا لم تفعّلها فإنها تُحذف في العادة بعد {{fact:aim.proposal_hold}} من وقت الإقلاع الذي كتبته.\n\nالخطة المفعَّلة (Active) هي التي تعمل: منذ أن تبلغ محطة خدمات الطيران (Flight Service Station) بوقت إقلاعك، يصبح لك وقت مقدر للوصول (Estimated time of arrival, ETA) ينتظرونك عنده.\n\nالخطة المغلقة (Closed) انتهت، ولن يبحث أحد. ولا ينتقل شيء من حالة إلى حالة وحده: أنت من يفعل ذلك في كل مرة.",
+   "text_en": "A filed plan is only a stored sheet. Nobody is watching its clock. If you do not activate it, it is normally dropped {{fact:aim.proposal_hold}} after the departure time you wrote.\n\nAn active plan is the one that works: from the moment you give the Flight Service Station your departure time, you have an estimated time of arrival (ETA) at which they expect you.\n\nA closed plan is finished, and nobody will search. Nothing moves from one state to the next on its own: you do it every time."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "البرج لا يفعّلها ولا يغلقها",
+   "title_en": "The tower neither activates nor closes it",
+   "text": "مراقب البرج يصرّح لك بالإقلاع والهبوط، لكنه لا يعرف أصلاً أن لك خطة طيران بالرؤية. قولك له «وصلت» لا يغلقها. اتصل بمحطة خدمات الطيران نفسها. وإذا لم تستطع الوصول إليها، فاطلب صراحة من أي وحدة مراقبة جوية أن تنقل طلب الإغلاق.",
+   "text_en": "The tower controller clears you to take off and land, but does not even know that you have a VFR flight plan. Telling the tower “I have arrived” does not close it. Contact the Flight Service Station itself. If you cannot reach it, ask any air traffic control facility explicitly to relay your closing request."
+  },
+  {
+   "type": "steps",
+   "title": "من التقديم إلى الإغلاق",
+   "title_en": "From filing to closing",
+   "items": [
+    "قدّم الخطة قبل الإقلاع بالهاتف أو عبر موقع أو تطبيق، واحتفظ بوقت الوصول المقدر في سجل الملاحة (P176).",
+    "بعد الإقلاع أبلغ محطة خدمات الطيران بوقت إقلاعك الفعلي، فتصير الخطة مفعَّلة.",
+    "في الطريق أبلغ عن موقعك من حين إلى آخر. ليس مطلوباً، لكنه يضيّق منطقة البحث.",
+    "إذا تغيّر زمن رحلتك بمقدار {{fact:aim.ete_change}} أو أكثر، فأعطهم وقت وصول جديداً.",
+    "إذا هبطت في مطار غير وجهتك، فأبلغهم واذكر الوجهة الأصلية.",
+    "بعد الهبوط أغلق الخطة فوراً، قبل أن تربط الطائرة وتغادر."
+   ],
+   "items_en": [
+    "File the plan before takeoff by phone, website or app, and keep the estimated time of arrival in your navigation log (P176).",
+    "After takeoff, give the Flight Service Station your actual departure time, and the plan becomes active.",
+    "On the way, report your position from time to time. It is not required, but it narrows the search area.",
+    "If your flight time changes by {{fact:aim.ete_change}} or more, give them a new arrival time.",
+    "If you land at an airport other than your destination, tell them, and name the original destination.",
+    "After landing, close the plan at once, before you tie the airplane down and leave."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "خطة لكل مرحلة",
+   "heading_en": "One plan for each leg",
+   "text": "رحلة فيها توقفان يمكن أن تُكتب في خطة واحدة إلى المطار الأخير. هذا يبدو أسهل، لكنه يؤخر البحث: ساعة الخطة لا تنتظرك إلا عند آخر مطار. إذا حدث شيء في المرحلة الثانية، فلن يسأل عنك أحد إلى أن يمر وقت الوصول الأخير.\n\nلذلك قدّم خطة إلى أول هبوط مقصود، وأغلقها هناك، ثم افتح التالية.",
+   "text_en": "A flight with two stops can be written as one plan to the last airport. That looks easier, but it delays the search: the plan's clock waits for you only at the last airport. If something happens on the second leg, nobody will ask about you until the final arrival time has passed.\n\nSo file a plan to the first intended landing, close it there, and then open the next."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "two_bells",
+   "caption": "الرحلة نفسها والحادث نفسه مرتين. الفرق الوحيد: خطة واحدة إلى آخر مطار، أو خطة لكل مرحلة.",
+   "caption_en": "The same flight and the same accident, twice. The only difference: one plan to the last airport, or a plan for each leg.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "ثلاث مراحل. في الأعلى خطة واحدة إلى آخر مطار. في الأسفل خطة لكل مرحلة. الشريط هو الوقت الذي تغطيه كل خطة.",
+     "text_en": "Three legs. Above, one plan to the last airport. Below, a plan for each leg. The bar is the time each plan covers."
+    },
+    {
+     "at": 0.14,
+     "show": 0.34,
+     "text": "هبطت في المطار الأول. في الأسفل أغلقت خطة وفتحت التالية. في الأعلى لا تفعل شيئاً.",
+     "text_en": "You have landed at the first airport. Below, you closed one plan and opened the next. Above, you do nothing."
+    },
+    {
+     "at": 0.36,
+     "show": 0.53,
+     "text": "في المرحلة الثانية هبطت اضطرارياً في حقل. الراديو لا يصل إلى أحد. الوقت يمر.",
+     "text_en": "On the second leg you made a forced landing in a field. The radio reaches nobody. Time goes by."
+    },
+    {
+     "at": 0.55,
+     "show": 0.73,
+     "text": "في الأسفل مر وقت الوصول والخطة لم تُغلق. بعد {{fact:flightplan.sar_after_eta}} بدأ البحث، والنهار ما زال معك.",
+     "text_en": "Below, the arrival time passed and the plan was not closed. After {{fact:flightplan.sar_after_eta}} the search began, while you still have daylight."
+    },
+    {
+     "at": 0.75,
+     "show": 0.985,
+     "text": "في الأعلى ينتظرونك عند آخر مطار فقط. الجرس يرن بعد مرحلة كاملة، وقد حل الليل.",
+     "text_en": "Above, they expect you only at the last airport. The bell rings a whole leg later, and night has fallen."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يحدث إذا لم تُغلق؟",
+   "heading_en": "What happens if it is not closed?",
+   "text": "إذا مر {{fact:flightplan.sar_after_eta}} بعد وقت وصولك المقدر ولم تصل منك كلمة، تبدأ إجراءات البحث والإنقاذ (Search and rescue). لا فرق عند المحطة بين طائرة سقطت وطيار يشرب الشاي ونسي هاتفه: الاثنان صمت.\n\nنسيانك يشغل ناساً وطائرات قد يحتاجها غيرك في اللحظة نفسها. وإذا تذكرت متأخراً فاتصل فوراً، ولا تنتظر حتى يجدوك.",
+   "text_en": "If {{fact:flightplan.sar_after_eta}} pass after your estimated arrival and no word has come from you, search and rescue procedures begin. To the station there is no difference between an airplane that is down and a pilot who is drinking tea and forgot the phone: both are silence.\n\nYour forgetting ties up people and aircraft that someone else may need at that same moment. If you remember late, call at once; do not wait until they find you."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: جهاز ELT في مخروط الذيل وهوائيه على ظهره",
+   "label_en": "Show on the airplane: the ELT in the tailcone and its antenna on top",
+   "parts": [
+    "elt",
+    "elt_antenna"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "الخطة وجهاز ELT: شبكتان",
+   "heading_en": "The plan and the ELT: two safety nets",
+   "text": "في مخروط ذيل 172S جهاز إرسال تحديد الموقع في الطوارئ (Emergency Locator Transmitter, ELT)، وهو يعمل عند الاصطدام. لكنه قد لا يعمل بعد هبوط هادئ في حقل، أو قد ينكسر هوائيه. خطة الطيران لا تحتاج إلى بطارية: صمتك وحده يشغّلها.\n\nاكتب في الخطة ما يساعد الباحث: عدد الأشخاص، ولون الطائرة، والتحمّل (Endurance)، أي أطول زمن تبقى فيه في الجو بوقودك. احسبه من الوقود القابل للاستعمال، وهو {{fact:fuel.usable}} في 172S بخزانين ممتلئين، لا من السعة الكلية.",
+   "text_en": "In the tailcone of the 172S there is an emergency locator transmitter (ELT), which works on impact. But it may not trigger after a gentle landing in a field, or its antenna may break. A flight plan needs no battery: your silence alone sets it off.\n\nWrite in the plan what helps a searcher: the number of people, the color of the airplane, and the endurance, which is the longest time your fuel can keep you in the air. Calculate it from the usable fuel, {{fact:fuel.usable}} in the 172S with full tanks, not from the total capacity."
+  },
+  {
+   "type": "text",
+   "heading": "القاعدة المحلية تقرر",
+   "heading_en": "The local rule decides",
+   "text": "الأوقات في هذا الدرس من كتاب المعلومات الجوية الأمريكي. هناك خطة الطيران بالرؤية غير مطلوبة عادة داخل البلاد، لكنها مطلوبة عند السفر إلى دولة أخرى. في بلدك قد تكون إلزامية، وقد تُقدَّم إلى جهة أخرى، وبأوقات مختلفة. ارجع إلى دليل الطيران المحلي (AIP) واسأل مدربك: من أفتح معه، ومن أغلق معه، وبعد كم دقيقة يبدأ البحث؟",
+   "text_en": "The times in this lesson come from the U.S. aeronautical information manual. There, a VFR flight plan is not normally required inside the country, but it is required when you fly to another country. In your country it may be compulsory, filed with a different office, and with different times. Look in the local AIP and ask your instructor: with whom do I open it, with whom do I close it, and after how many minutes does the search begin?"
+  },
+  {
+   "type": "check",
+   "q_ar": "قدّمت خطة بوقت إقلاع مفترض، أي أنها تتفعّل وحدها في ذلك الوقت. ثم تأخرت على الأرض ساعة ولم تخبر أحداً. ما الخطر؟",
+   "q_en": "You filed with an assumed departure time, meaning that the plan becomes active by itself at that time. Then you were delayed on the ground for an hour and told nobody. What is the danger?",
+   "a_ar": "الخطة تعمل وأنت ما زلت على الأرض. وقت الوصول المقدر سيمر وأنت في الجو، فيبدأ البحث عن طائرة سليمة. أبلغ المحطة بوقت إقلاعك الفعلي أو بوقت وصول جديد.",
+   "a_en": "The plan is running while you are still on the ground. The estimated arrival will pass while you are in the air, and a search will begin for an airplane that is fine. Give the station your actual departure time or a new arrival time."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "تقديم الخطة ثم الإقلاع دون تفعيلها، والظن أنك محمي. الاعتماد على البرج في إغلاقها. تغيير الوجهة في الجو دون إبلاغ أحد. خطة واحدة لرحلة ذات توقفات. تأجيل الإغلاق إلى ما بعد القهوة. ومن لا يقدّم خطة أصلاً ولا يخبر أحداً على الأرض بوجهته وطريقه.",
+   "text_en": "Filing the plan and then taking off without activating it, believing that you are protected. Relying on the tower to close it. Changing destination in the air without telling anyone. One plan for a flight with stops. Putting off the closing until after the coffee. And filing nothing at all, and telling nobody on the ground your destination and route."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الخطة المقدَّمة تنام، والمفعَّلة تنتظرك، والمغلقة انتهت، وأنت من ينقلها بين الحالات. قدّم خطة لكل مرحلة، وفعّلها بعد الإقلاع، وأبلغ عن كل تغيير كبير. أغلقها فور الهبوط مع محطة خدمات الطيران، لا مع البرج. إذا لم تُغلق فإن البحث يبدأ بعد وقت وصولك المقدر بقليل، حسب قاعدة بلدك.",
+   "text_en": "A filed plan sleeps, an active plan waits for you, a closed plan is finished, and you are the one who moves it between states. File one plan for each leg, activate it after takeoff, and report every big change. Close it right after landing with the Flight Service Station, not with the tower. If it is not closed, the search begins shortly after your estimated arrival, according to the rule in your country."
+  }
+ ],
+ "key_terms": [
+  "flight_plan",
+  "flight_service_station",
+  "estimated_time_of_arrival",
+  "search_and_rescue",
+  "elt",
+  "endurance"
+ ],
+ "facts_used": [
+  "aim.no_plan_alert",
+  "aim.proposal_hold",
+  "aim.ete_change",
+  "flightplan.sar_after_eta",
+  "fuel.usable"
+ ],
+ "parts": [
+  "elt",
+  "elt_antenna"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "قدّمت خطة طيران بالهاتف وأقلعت دون أي اتصال آخر. ما حالة الخطة؟",
+   "q_en": "You filed a flight plan by phone and took off without any further contact. What state is the plan in?",
+   "choices_ar": [
+    "مفعَّلة، لأن البرج أبلغ عن إقلاعك",
+    "مقدَّمة فقط، وستُحذف بعد مدة",
+    "مغلقة، لأن الطائرة غادرت المطار",
+    "مفعَّلة تلقائياً لحظة الإقلاع"
+   ],
+   "choices_en": [
+    "Active, because the tower reported your takeoff",
+    "Only filed, and it will be dropped after a while",
+    "Closed, because the airplane left the airport",
+    "Active automatically at the moment of takeoff"
+   ],
+   "answer": 1,
+   "explain_ar": "لا أحد يفعّل الخطة غيرك، إلا إذا اتفقت مع المحطة على وقت إقلاع مفترض. الخطة النائمة لا تطلق أي بحث.",
+   "explain_en": "Nobody activates the plan but you, unless you agreed with the station on an assumed departure time. A sleeping plan starts no search."
+  },
+  {
+   "q_ar": "هبطت في مطار فيه برج وقلت للمراقب إنك أنهيت رحلتك. ماذا بقي عليك؟",
+   "q_en": "You landed at an airport with a tower and told the controller that you have finished your flight. What is left for you to do?",
+   "choices_ar": [
+    "لا شيء، فالبرج يغلق الخطة عند الهبوط",
+    "أن تنتظر حتى تتصل بك المحطة",
+    "أن تغلق الخطة بنفسك مع محطة خدمات الطيران",
+    "أن تطفئ جهاز ELT لتغلق الخطة"
+   ],
+   "choices_en": [
+    "Nothing, the tower closes the plan on landing",
+    "Wait until the station calls you",
+    "Close the plan yourself with the Flight Service Station",
+    "Switch off the ELT to close the plan"
+   ],
+   "answer": 2,
+   "explain_ar": "البرج لا يعرف أن لك خطة بالرؤية. أغلقها مع المحطة، أو اطلب صراحة من وحدة مراقبة أن تنقل الإغلاق.",
+   "explain_en": "The tower does not know that you have a VFR plan. Close it with the station, or ask a control facility explicitly to relay the closing."
+  },
+  {
+   "q_ar": "لماذا يفضَّل أن تقدّم خطة منفصلة لكل مرحلة من الرحلة؟",
+   "q_en": "Why is it better to file a separate plan for each leg of the flight?",
+   "choices_ar": [
+    "ليبدأ البحث أبكر إذا حدث شيء في مرحلة مبكرة",
+    "لتقل كمية الوقود المطلوبة",
+    "لأن الخطة الواحدة ممنوعة في كل بلد",
+    "ليعرف البرج ترتيب هبوطك"
+   ],
+   "choices_en": [
+    "So that the search begins earlier if something happens on an early leg",
+    "To reduce the fuel required",
+    "Because a single plan is forbidden in every country",
+    "So that the tower knows your landing order"
+   ],
+   "answer": 0,
+   "explain_ar": "ساعة الخطة مرتبطة بوقت الوصول المكتوب فيها. خطة تنتهي عند أول مطار تنبه المحطة بعد المرحلة الأولى، لا بعد الأخيرة.",
+   "explain_en": "The plan's clock is tied to the arrival time written in it. A plan that ends at the first airport alerts the station after the first leg, not after the last."
+  },
+  {
+   "q_ar": "الريح أبطأ رحلتك كثيراً، وستصل متأخراً ساعة. ما التصرف الصحيح؟",
+   "q_en": "The wind has slowed your flight a lot and you will arrive an hour late. What is the right action?",
+   "choices_ar": [
+    "تزيد القدرة إلى أقصاها لتصل في الوقت",
+    "تغلق الخطة في الجو حتى لا يبحثوا",
+    "لا تفعل شيئاً لأنك ستصل على أي حال",
+    "تتصل بالمحطة وتعطيها وقت وصول جديداً"
+   ],
+   "choices_en": [
+    "You go to full power to arrive on time",
+    "You close the plan in the air so that they do not search",
+    "You do nothing, because you will arrive anyway",
+    "You call the station and give a new arrival time"
+   ],
+   "answer": 3,
+   "explain_ar": "وقت وصول جديد يبقي الحماية ويمنع بحثاً بلا داعٍ. إغلاق الخطة في الجو يتركك بلا حماية في ما بقي من رحلتك.",
+   "explain_en": "A new arrival time keeps the protection and prevents a needless search. Closing the plan in the air leaves you without protection on the rest of your flight."
+  },
+  {
+   "q_ar": "ما الذي يطلق البحث في خطة طيران مفعَّلة؟",
+   "q_en": "What sets off the search with an active flight plan?",
+   "choices_ar": [
+    "إشارة من جهاز ELT فقط",
+    "مرور وقت الوصول المقدر دون إغلاق",
+    "هبوط الطائرة خارج مطار",
+    "اتصال من عائلة الطيار فقط"
+   ],
+   "choices_en": [
+    "Only a signal from the ELT",
+    "The estimated arrival passing without a closing",
+    "The airplane landing away from an airport",
+    "Only a call from the pilot's family"
+   ],
+   "answer": 1,
+   "explain_ar": "المحطة لا ترى الطائرة. هي ترى ساعة مر وقتها وخطة لم تُغلق. لهذا يكون البحث ممكناً حتى لو لم يعمل أي جهاز في الطائرة.",
+   "explain_en": "The station does not see the airplane. It sees a time that has passed and a plan that was not closed. That is why a search is possible even if nothing in the airplane works."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "Chapter 5, Section 1, 5-1-5, pp. 5-1-18 and 5-1-19; 5-1-14, p. 5-1-29"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 6, Section 2, 6-2-6, pp. 6-2-7 and 6-2-8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Filing a VFR Flight Plan, pp. 16-21 and 16-22"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الخطة غير المفعَّلة تُحذف بعد {{fact:aim.proposal_hold}}",
+   "reason": "من AIM 5-1-5 ص 5-1-19. ويذكر PHAK ص 16-21 مدة أقصر؛ أُخذ برقم AIM لأنه الأحدث. ينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "إبلاغ تغيّر زمن الرحلة {{fact:aim.ete_change}} أو أكثر، والانتظار {{fact:aim.no_plan_alert}} بلا خطة",
+   "reason": "من AIM 6-2-6 ص 6-2-8. الرقم الثاني من مراجعة قديمة لمهمات بحث أمريكية، ومعروض كمثال لا كقاعدة. ينتظران تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "القواعد المحلية",
+   "reason": "أوقات الدرس أمريكية. متطلبات خطة الطيران في العراق من AIP المحلي ولم تُراجَع هنا."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,355 @@
+{
+ "id": "P179",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 179,
+ "title_ar": "ارتفاعات التضاريس والعوائق على الخريطة",
+ "title_en": "Terrain and obstacle heights on a chart",
+ "acs": [
+  "I.D",
+  "VI.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يحسب ارتفاع الأرض عند قاعدة عائق من رقميه.",
+  "أن يشرح كيف يُصنع رقم أقصى ارتفاع خطوة بعد خطوة.",
+  "أن يعلل لماذا يحتاج فوق هذا الرقم إلى هامش من عنده.",
+  "أن يذكر عوائق لا تظهر على الخريطة، وأين يبحث عنها."
+ ],
+ "objectives_en": [
+  "Calculate the ground elevation at the base of an obstruction from its two numbers.",
+  "Explain step by step how a Maximum Elevation Figure is made.",
+  "Explain why he needs a margin of his own above this figure.",
+  "Name obstructions that the chart does not show, and where to look for them."
+ ],
+ "summary_ar": "على الخريطة ثلاثة أرقام للارتفاع قرب كل برج. نتعلم أن نطرح لنعرف الأرض، ونرى كيف يُصنع رقم أقصى ارتفاع من أعلى نقطة في المربع، ولماذا يمر من يطير عليه فوق البرج بقليل فقط. ثم نعرف ما لا ترسمه الخريطة.",
+ "summary_en": "A chart gives three height numbers near every tower. We learn to subtract to know the ground, and see how the Maximum Elevation Figure is made from the highest point of the quadrangle, and why whoever flies at it passes only just over the tower. Then we learn what the chart does not show.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ترى على الخريطة برجاً، وبجانبه بين قوسين {{fact:chart.ex_tower_agl}}. ومقياس ارتفاعك يقرأ أعلى من ذلك بكثير، فتطمئن وتكمل. لكن قمة هذا البرج قد تكون أعلى منك.\n\nفي الدرس P053 عرفت معنى الرقمين بجانب العائق (Obstruction)، ورأيت رقم أقصى ارتفاع. هنا نحسب بهذه الأرقام: كم ارتفاع الأرض تحت البرج؟ من أين يأتي رقم المربع؟ ولماذا لا يكفي أن تطير عليه؟",
+   "text_en": "You see a tower on the chart, and beside it in parentheses {{fact:chart.ex_tower_agl}}. Your altimeter reads much more than that, so you relax and carry on. But the top of this tower may be higher than you.\n\nIn lesson P053 you learned what the two numbers beside an obstruction mean, and you saw the Maximum Elevation Figure. Here we calculate with these numbers: how high is the ground under the tower? Where does the quadrangle's figure come from? And why is it not enough to fly at it?"
+  },
+  {
+   "type": "text",
+   "heading": "رقمان وطرح واحد",
+   "heading_en": "Two numbers and one subtraction",
+   "text": "كل ارتفاع يُقاس من مكان ما. الرقم العريض هو قمة العائق فوق متوسط مستوى سطح البحر (Mean Sea Level, MSL). والرقم بين القوسين هو طوله فوق مستوى سطح الأرض (Above Ground Level, AGL).\n\nمقياس الارتفاع المضبوط يبدأ من سطح البحر أيضاً، فقارنه بالرقم العريض وحده. أما الرقم بين القوسين فله عمل آخر: اطرحه من العريض، يخرج ارتفاع الأرض عند قاعدة البرج. وبه تعرف كم أنت فوق الأرض نفسها.\n\nوفي المناطق المزدحمة قد يُحذف الرقم الذي بين القوسين.",
+   "text_en": "Every height is measured from somewhere. The bold number is the top of the obstruction above Mean Sea Level (MSL). The number in parentheses is its height Above Ground Level (AGL).\n\nA correctly set altimeter also starts from sea level, so compare it with the bold number only. The number in parentheses has another job: subtract it from the bold one, and you get the elevation of the ground at the base of the tower. With it you know how high you are above the ground itself.\n\nIn congested areas the number in parentheses may be left out."
+  },
+  {
+   "type": "text",
+   "heading": "الأرض بين الأبراج",
+   "heading_en": "The land between the towers",
+   "text": "للأرض نفسها خطوط الارتفاع المتساوي (Contour lines): كل خط يمر بنقاط لها الارتفاع نفسه. إذا تقاربت الخطوط فالمنحدر شديد، وإذا تباعدت فالأرض أقرب إلى الاستواء. والألوان تقول لك من نظرة واحدة: أخضر فاتح للمنخفض، وبني غامق للأعلى.",
+   "text_en": "The land itself has contour lines: each line passes through points of the same elevation. Where the lines are close together the slope is steep, and where they are far apart the land is nearer to level. The colors tell you at a glance: light green for the low land, dark brown for the highest."
+  },
+  {
+   "type": "text",
+   "heading": "رقم واحد للمربع كله",
+   "heading_en": "One figure for the whole quadrangle",
+   "text": "تقسم الخريطة القطاعية (Sectional chart) إلى مربعات، ضلع كل منها نصف درجة عرضاً ونصف درجة طولاً. وفي كل مربع رقم أقصى ارتفاع (Maximum Elevation Figure, MEF). هو لا يخص مكاناً معيناً، بل أعلى شيء في المربع كله، أرضاً كان أو عائقاً.\n\nيبدأ صانع الخريطة من أعلى نقطة، ويزيد عليها ما يغطي خطأ القياس. وإذا كانت الأرض هي الأعلى، يزيد أيضاً ما يغطي عائقاً قصيراً غير مرسوم. ثم يقرّب الناتج إلى المئة التالية، إلى الأعلى دائماً.",
+   "text_en": "The sectional chart is divided into quadrangles, each half a degree of latitude by half a degree of longitude. In each one there is a Maximum Elevation Figure (MEF). It does not belong to a particular place, but to the highest thing in the whole quadrangle, whether land or obstruction.\n\nThe chart maker starts from the highest point and adds enough to cover a survey error. If the land is the highest, he also adds enough to cover a short obstacle that is not charted. Then he rounds the result to the next hundred, always upward."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "mef_built",
+   "caption": "كيف يُصنع رقم أقصى ارتفاع. الارتفاعات مكبّرة، والأرض مخترعة للتدريب.",
+   "caption_en": "How a Maximum Elevation Figure is made. The heights are exaggerated, and the land is invented for training.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "هذا مربع واحد من الخريطة. ننزل عليه سطحاً مستوياً حتى يلمس أعلى شيء فيه، أينما كان. هنا هي قمة الجبل.",
+     "text_en": "This is one quadrangle of the chart. We lower a flat sheet onto it until it touches the highest thing in it, wherever it is. Here it is the mountain's summit."
+    },
+    {
+     "at": 0.18,
+     "show": 0.38,
+     "text": "نرفع السطح مرتين: مرة لأن القياس قد يخطئ، ومرة لأن عائقاً قصيراً قد يقف على القمة ولا تظهره الخريطة.",
+     "text_en": "We raise the sheet twice: once because the survey may be in error, and once because a short obstacle may stand on the summit without appearing on the chart."
+    },
+    {
+     "at": 0.4,
+     "show": 0.56,
+     "text": "ثم نرفعه إلى المئة التالية على المقياس. هذا هو رقم أقصى ارتفاع: رقم كبير للآلاف، ورقم صغير للمئات.",
+     "text_en": "Then we raise it to the next hundred on the scale. This is the Maximum Elevation Figure: a big digit for the thousands and a small one for the hundreds."
+    },
+    {
+     "at": 0.58,
+     "show": 0.755,
+     "text": "في المربع المجاور البرج هو الأعلى. هو نفسه مرسوم على الخريطة، فلا نزيد إلا خطأ القياس والتقريب. الهامش فوقه أصغر.",
+     "text_en": "In the next quadrangle the tower is the highest. It is on the chart itself, so we add only the survey error and the rounding. The margin above it is smaller."
+    },
+    {
+     "at": 0.78,
+     "show": 0.985,
+     "text": "من يطير على الرقم تماماً يمر فوق البرج بقليل. زد هامشك أنت، وطر أعلى.",
+     "text_en": "Whoever flies exactly at the figure passes just over the tower. Add your own margin and fly higher."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "مثال من كتاب التدريب",
+   "title_en": "An example from the training handbook",
+   "items": [
+    "أعلى الأبراج قرب مسار الرحلة قممها على {{fact:chart.ex_tower_msl}} فوق سطح البحر، وبجانب أحدها بين القوسين {{fact:chart.ex_tower_agl}}.",
+    "اطرح: الأرض عند قاعدة هذا البرج على {{fact:chart.ex_ground}}.",
+    "رقم أقصى ارتفاع في المربع نفسه {{fact:chart.ex_mef}}. تراه على الخريطة اثنين كبيرة وتسعة صغيرة.",
+    "اطرح مرة أخرى: الرقم أعلى من قمة البرج بـ{{fact:chart.ex_mef_over}} فقط.",
+    "اختار الكتاب للرحلة {{fact:chart.ex_cruise}}، فبقي هامش واسع فوق كل العوائق."
+   ],
+   "items_en": [
+    "The tallest towers near the course have their tops at {{fact:chart.ex_tower_msl}} above sea level, and beside one of them stands {{fact:chart.ex_tower_agl}} in parentheses.",
+    "Subtract: the ground at the base of this tower is at {{fact:chart.ex_ground}}.",
+    "The Maximum Elevation Figure of the same quadrangle is {{fact:chart.ex_mef}}. On the chart you see it as a big two and a small nine.",
+    "Subtract again: the figure is only {{fact:chart.ex_mef_over}} above the top of the tower.",
+    "The handbook chose {{fact:chart.ex_cruise}} for the flight, so a wide margin was left above all the obstructions."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "رقم أقصى ارتفاع ليس ارتفاع طيران",
+   "title_en": "The MEF is not an altitude to fly",
+   "text": "الرقم يقول أين ينتهي الخطر المعروف، لا أين تبدأ السلامة. وهو لا يعرف شيئاً عن هواء هابط، ولا عن خطأ في مقياسك، ولا عن برج بُني أمس. أضف هامشك أنت، ثم تحقق من الارتفاعات الدنيا الآمنة (P009). وزد الهامش ليلاً وعندما تضعف الرؤية.",
+   "text_en": "The figure says where the known danger ends, not where safety begins. It knows nothing about sinking air, about an error in your altimeter, or about a tower built yesterday. Add your own margin, then check the minimum safe altitudes (P009). Add more margin at night and when visibility is poor."
+  },
+  {
+   "type": "text",
+   "heading": "ما لا تراه على الخريطة",
+   "heading_en": "What you do not see on the chart",
+   "text": "ترسم الخريطة عادة العوائق التي يزيد طولها على {{fact:chart.obst_min_agl}} فوق الأرض، والحد أعلى داخل المدن الملونة بالأصفر. وما هو أقصر قد يكون هناك بلا رمز، مثل كثير من خطوط الكهرباء. والبرج الجديد قد يُبنى بعد صدور الخريطة، فابحث عنه في النوتام (NOTAM).\n\nوالبرج أعرض مما يبدو. أسلاك التثبيت تمتد بعيداً حوله، ولا تكاد تُرى. فابتعد عن أي برج هيكلي {{fact:obst.guy_clear}} أفقياً على الأقل.",
+   "text_en": "The chart usually shows obstructions that are more than {{fact:chart.obst_min_agl}} above the ground, and the limit is higher inside towns colored yellow. Shorter ones may be there without a symbol, such as many power lines. A new tower may be built after the chart was issued, so look for it in the NOTAMs.\n\nAnd a tower is wider than it looks. Its guy wires reach far out around it and can hardly be seen. So stay at least {{fact:obst.guy_clear}} horizontally from any skeletal tower."
+  },
+  {
+   "type": "text",
+   "heading": "في طائرتك 172S",
+   "heading_en": "In your 172S",
+   "text": "مقياس الارتفاع يعمل بضغط يدخل من فتحة الضغط الساكن. فالمقارنة بالخريطة صحيحة فقط إذا ضبطته على الضغط المحلي. وفي هواء أبرد من المعياري تكون أخفض مما يقرأ، حتى مع ضبط صحيح (P129).\n\nوفي طراز اللوحة الرقمية تعرض الشاشة متعددة الوظائف التضاريس القريبة. لكن دليل الطائرة يمنع أن تجعلها وسيلتك الأساسية لتجنب الأرض: هي للوعي فقط. وفوق الجبال العالية قد يقترب رقم أقصى ارتفاع من السقف العملي لطائرتك، وهو {{fact:perf.service_ceiling}}. عندئذ اختر طريقاً حول الجبل، لا فوقه.",
+   "text_en": "The altimeter works by pressure that enters through the static port. So the comparison with the chart is right only if you have set it to the local pressure. And in air colder than standard you are lower than it reads, even with a correct setting (P129).\n\nOn the digital-panel version the multi-function display shows the nearby terrain. But the airplane's manual prohibits using it as your primary means of avoiding the ground: it is for awareness only. Over high mountains the Maximum Elevation Figure may come close to your airplane's service ceiling, which is {{fact:perf.service_ceiling}}. Then choose a way around the mountain, not over it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: فتحة الضغط الساكن، ومنها يأخذ مقياس الارتفاع ضغطه",
+   "label_en": "Show on the airplane: the static port, from which the altimeter takes its pressure",
+   "parts": [
+    "pitot_static"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط الارتفاع ومقبض ضبط الضغط، والخريطة على الشاشة متعددة الوظائف",
+   "label_en": "Show in the cockpit: the altitude tape and the pressure setting knob, and the map on the multi-function display",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "crs_baro",
+    "mfd"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "بجانب عائق رقم عريض فقط، ولا شيء بين قوسين. ماذا تعرف، وماذا ينقصك؟",
+   "q_en": "Beside an obstruction there is only a bold number, and nothing in parentheses. What do you know, and what is missing?",
+   "a_ar": "تعرف قمته فوق سطح البحر، وهذا يكفي لتقارنها بمقياس ارتفاعك المضبوط. ينقصك طوله، فلا تستطيع حساب الأرض تحته. خذ ارتفاع الأرض من خطوط الارتفاع المتساوي أو من مطار قريب.",
+   "a_en": "You know its top above sea level, and that is enough to compare with your correctly set altimeter. What is missing is its height, so you cannot calculate the ground below it. Take the ground elevation from the contour lines or from a nearby airport."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقارن مقياس الارتفاع بالرقم الذي بين القوسين. وأن تظن رقم أقصى ارتفاع ارتفاع الأرض تحتك: قد يكون سببه برج واحد في طرف المربع. وأن تنظر إلى المربع الذي أنت فيه وتنسى المربع التالي على المسار. وأن تعتقد أن مكاناً بلا رمز هو مكان بلا عوائق.",
+   "text_en": "Comparing the altimeter with the number in parentheses. Thinking that the Maximum Elevation Figure is the elevation of the ground below you: one tower at the edge of the quadrangle may be the reason for it. Looking at the quadrangle you are in and forgetting the next one on the course. And believing that a place without a symbol is a place without obstructions."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "قارن مقياس ارتفاعك بالرقم العريض، واطرح منه الرقم الذي بين القوسين لتعرف الأرض. ورقم أقصى ارتفاع هو أعلى شيء معروف في المربع مع زيادة صغيرة، لا ارتفاع آمن. اقرأه في كل مربع على مسارك، وخذ الأعلى، ثم زد هامشك.",
+   "text_en": "Compare your altimeter with the bold number, and subtract the number in parentheses from it to know the ground. The Maximum Elevation Figure is the highest known thing in the quadrangle plus a small addition, not a safe altitude. Read it in every quadrangle on your course, take the highest one, then add your own margin."
+  }
+ ],
+ "key_terms": [
+  "maximum_elevation_figure",
+  "sectional_chart",
+  "msl",
+  "agl",
+  "obstruction",
+  "contour_line",
+  "indicated_altitude",
+  "true_altitude",
+  "notam"
+ ],
+ "facts_used": [
+  "chart.ex_tower_agl",
+  "chart.ex_tower_msl",
+  "chart.ex_ground",
+  "chart.ex_mef",
+  "chart.ex_mef_over",
+  "chart.ex_cruise",
+  "chart.obst_min_agl",
+  "obst.guy_clear",
+  "perf.service_ceiling"
+ ],
+ "parts": [
+  "pitot_static"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "crs_baro",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "كيف تعرف ارتفاع الأرض عند قاعدة برج مرسوم؟",
+   "q_en": "How do you find the ground elevation at the base of a charted tower?",
+   "choices_ar": [
+    "تأخذ الرقم الذي بين القوسين كما هو مكتوب بجانب الرمز",
+    "تطرح الرقم بين القوسين من الرقم العريض",
+    "تجمع الرقمين المكتوبين بجانب الرمز",
+    "تقرأ رقم أقصى ارتفاع في المربع"
+   ],
+   "choices_en": [
+    "You take the number in parentheses as it is written beside the symbol",
+    "You subtract the number in parentheses from the bold one",
+    "You add the two numbers written beside the symbol",
+    "You read the Maximum Elevation Figure of the quadrangle"
+   ],
+   "answer": 1,
+   "explain_ar": "العريض من سطح البحر إلى القمة، وما بين القوسين من الأرض إلى القمة. الفرق هو الأرض.",
+   "explain_en": "The bold number is from sea level to the top, and the one in parentheses is from the ground to the top. The difference is the ground."
+  },
+  {
+   "q_ar": "تطير على رقم أقصى ارتفاع تماماً، وأعلى شيء في المربع برج. ما وضعك فوقه؟",
+   "q_en": "You fly exactly at the Maximum Elevation Figure, and the highest thing in the quadrangle is a tower. Where are you above it?",
+   "choices_ar": [
+    "أنت تحت قمته حتماً",
+    "أنت على الارتفاع الأدنى القانوني فوقه",
+    "هامشك فوقه واسع في كل حال",
+    "تمر فوق قمته بمسافة صغيرة"
+   ],
+   "choices_en": [
+    "You are certainly below its top",
+    "You are at the legal minimum altitude above it",
+    "Your margin above it is wide in any case",
+    "You pass above its top by a small distance"
+   ],
+   "answer": 3,
+   "explain_ar": "الزيادة فوق البرج هي خطأ القياس والتقريب فقط. الهامش الذي يحميك عليك أن تضيفه أنت.",
+   "explain_en": "What is added above the tower is only the survey error and the rounding. The margin that protects you is yours to add."
+  },
+  {
+   "q_ar": "في مربع جبل، وفي مربع آخر برج، وقمتاهما على الارتفاع نفسه. أي رقم أقصى ارتفاع أكبر؟",
+   "q_en": "One quadrangle has a mountain and another a tower, with their tops at the same elevation. Which Maximum Elevation Figure is higher?",
+   "choices_ar": [
+    "رقم مربع الجبل، لأن عائقاً قد يقف عليه",
+    "رقم مربع البرج، لأن الأبراج أخطر من الجبال",
+    "الرقمان متساويان، لأن القمتين متساويتان",
+    "لا رقم لمربع فيه برج"
+   ],
+   "choices_en": [
+    "The mountain's, because an obstacle may stand on it",
+    "The tower's, because towers are more dangerous than mountains",
+    "The two are equal, because the tops are equal",
+    "A quadrangle with a tower has no figure"
+   ],
+   "answer": 0,
+   "explain_ar": "للأرض تُزاد زيادتان: لخطأ القياس، ولعائق قصير غير مرسوم. وللبرج تُزاد الأولى فقط.",
+   "explain_en": "Two additions are made for land: for the survey error and for a short uncharted obstacle. For a tower only the first is made."
+  },
+  {
+   "q_ar": "لا يوجد أي رمز عائق على جزء من مسارك. ماذا تستنتج؟",
+   "q_en": "There is no obstruction symbol on a part of your course. What do you conclude?",
+   "choices_ar": [
+    "المكان خالٍ من الأسلاك والأبراج، فلا حاجة إلى النوتام",
+    "قد توجد عوائق قصيرة أو جديدة لم تُرسم",
+    "يجوز لك أن تنخفض هناك كما تشاء",
+    "الخريطة قديمة ولا تصلح"
+   ],
+   "choices_en": [
+    "The place is free of wires and towers, so there is no need for NOTAMs",
+    "There may be short or new obstructions that are not charted",
+    "You may descend there as you like",
+    "The chart is old and of no use"
+   ],
+   "answer": 1,
+   "explain_ar": "العوائق القصيرة لا تُرسم عادة، والجديدة قد لا تكون وصلت إلى الخريطة. راجع النوتام وابقَ عالياً.",
+   "explain_en": "Short obstructions are usually not charted, and new ones may not have reached the chart yet. Check the NOTAMs and stay high."
+  },
+  {
+   "q_ar": "يوم شديد البرودة، والمقياس مضبوط على الضغط المحلي. كيف يكون هامشك الحقيقي فوق الجبل؟",
+   "q_en": "A very cold day, and the altimeter is set to the local pressure. What is your real margin above the mountain?",
+   "choices_ar": [
+    "أكبر مما تحسبه من المقياس",
+    "كما تحسبه بالضبط، لأن الضبط صحيح",
+    "أصغر مما تحسبه من المقياس",
+    "لا علاقة للحرارة بمقياس الارتفاع"
+   ],
+   "choices_en": [
+    "Larger than you work out from the altimeter",
+    "Exactly as you work it out, because the setting is correct",
+    "Smaller than you work out from the altimeter",
+    "Temperature has nothing to do with the altimeter"
+   ],
+   "answer": 2,
+   "explain_ar": "في الهواء البارد تكون أخفض مما يقرأ المقياس. وأرقام الخريطة ارتفاعات حقيقية، فيضيق الهامش.",
+   "explain_en": "In cold air you are lower than the altimeter reads. The chart's numbers are true altitudes, so the margin shrinks."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Charting the Course, pp. 16-18 and 16-20; Figure 16-25, p. 16-19"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Types of Altitude, p. 8-6; effect of temperature, p. 8-4; Chapter 12, contour lines, p. 12-12"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, Terrain, p. 2-9 (use of maximum elevation figures)"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-6-4, Obstructions to Flight, pp. 7-6-3 and 7-6-4; 9-1-5, Sectional Charts, p. 9-1-1"
+  },
+  {
+   "id": "CUG",
+   "loc": "VFR Terms and Symbols, land colors, obstacles and Maximum Elevation Figure, p. 12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, G1000 Limitations, p. 2-18 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زيادات رقم أقصى ارتفاع: خطأ القياس دائماً، وعائق قصير غير مرسوم للأرض فقط، ثم التقريب إلى المئة التالية",
+   "reason": "من المواصفة الحكومية الأمريكية للخرائط القطاعية IAC 2 (17 June 2024)، الفقرة 3.9.8.7.2، ص 3-83 و3-84. فُتحت وقُرئت، ولا معرّف لها بعد في sources.json. والتقريب إلى المئة في CUG ص 12 أيضاً. لم تُكتب مقادير الزيادات في الدرس."
+  },
+  {
+   "claim_ar": "مثال الكتاب: {{fact:chart.ex_tower_msl}} و{{fact:chart.ex_tower_agl}} و{{fact:chart.ex_mef}}",
+   "reason": "يسمي PHAK ص 16-20 الرقم الأخير «أعلى ارتفاع» على المسار، والشكل 16-25 يبين أنه رقم أقصى ارتفاع المطبوع في المربع، لا ارتفاع أرض. كتبه الدرس باسمه الصحيح. والرقم بين القوسين مقروء من صورة الخريطة نفسها."
+  },
+  {
+   "claim_ar": "حد رسم العوائق {{fact:chart.obst_min_agl}}",
+   "reason": "من صفحة CUG واحدة منشورة سنة 2023. وفي المدن الملونة بالأصفر حد أعلى. يُطابَق مع الطبعة الحالية."
+  },
+  {
+   "claim_ar": "منع استعمال خريطة التضاريس وسيلة أساسية",
+   "reason": "من دليل 172S NAV III القديم (2005/2006) ص 2-18. يُطابَق مع دليل طائرتك."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

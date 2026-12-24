@@ -1,0 +1,321 @@
+{
+ "id": "P176",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 176,
+ "title_ar": "سجل الملاحة",
+ "title_en": "The navigation log",
+ "acs": [
+  "VI.A",
+  "I.D"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يحوّل المسار الحقيقي إلى اتجاه البوصلة في سطر واحد.",
+  "أن يملأ سطراً لكل نقطة عبور بالمسافة والزمن المقدر.",
+  "أن يتحقق من مجموع المسافات ويضيف زمن الصعود.",
+  "أن يقارن الزمن الفعلي بالمقدر ويصحح المراحل الباقية والوقود.",
+  "أن يستعمل السجل لفحص خطة الرحلة على الشاشة."
+ ],
+ "objectives_en": [
+  "Turn a true course into a compass heading in one line.",
+  "Fill in one line per checkpoint with distance and estimated time.",
+  "Check the total of the distances and add the climb time.",
+  "Compare actual with estimated time and correct the remaining legs and the fuel.",
+  "Use the log to check the flight plan on the display."
+ ],
+ "summary_ar": "نملأ سجل الملاحة خانة خانة لرحلة واحدة: سطر يصل بين المسار واتجاه البوصلة، وجدول لكل نقطة بمسافتها وزمنها. ثم نطير الرحلة ونتعلم كيف يصحح زمن فعلي واحد كل ما بقي من الورقة.",
+ "summary_en": "We fill in the navigation log box by box for one flight: a line that links the course to the compass heading, and a table with the distance and time for every checkpoint. Then we fly it and learn how one actual time corrects everything that is left on the sheet.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الجو تتكلم وتراقب وتقود في الوقت نفسه، ولا يبقى لك عقل فارغ للحساب. سجل الملاحة (Navigation log) ورقة تنجز فيها الحساب كله على الأرض، وتترك خانات فارغة تملؤها فوق كل نقطة.\n\nعرّفك الدرس P054 على السجل. هنا نملؤه خانة خانة لرحلة الدرس P175 نفسها، من مطار الوادي إلى مطار التلال، ثم نرى ماذا يحدث له عندما تختلف الريح عن التوقع.",
+   "text_en": "In the air you talk, watch and fly at the same time, and there is no spare mind left for arithmetic. The navigation log is a sheet on which you finish all the calculation on the ground, and leave empty boxes that you fill in above each checkpoint.\n\nLesson P054 introduced the log. Here we fill it in box by box for the same flight as in lesson P175, from Wadi airport to Tilal airport, and then see what happens to it when the wind differs from the forecast."
+  },
+  {
+   "type": "text",
+   "heading": "جزآن في ورقة واحدة",
+   "heading_en": "Two parts on one sheet",
+   "text": "الجزء الأول سطر واحد للرحلة كلها: من المسار إلى الاتجاه الذي ستقرؤه على البوصلة. والجزء الثاني جدول، فيه سطر لكل نقطة عبور: المسافة من النقطة السابقة، والزمن المقدر، وخانة فارغة للزمن الفعلي، والسرعة الأرضية المقدرة والفعلية، وملاحظات مثل الترددات والمجال الجوي.\n\nالأرقام التالية من مثال كتاب التدريب، لطائرة سرعتها الجوية الحقيقية {{fact:phak.log_tas}}. في طائرتك خذ السرعة والتدفق من جداول 172S لارتفاعك.",
+   "text_en": "The first part is one line for the whole flight: from the course to the heading you will read on the compass. The second part is a table with one line for each checkpoint: the distance from the previous one, the estimated time, an empty box for the actual time, the estimated and actual groundspeed, and remarks such as frequencies and airspace.\n\nThe numbers below come from the training handbook's example, for an airplane with a true airspeed of {{fact:phak.log_tas}}. For your own airplane, take the speed and the fuel flow from the 172S tables for your altitude."
+  },
+  {
+   "type": "steps",
+   "title": "السطر الأول: من المسار إلى البوصلة",
+   "title_en": "The first line: from the course to the compass",
+   "items": [
+    "المسار الحقيقي (True course) كما قسته بالمنقلة: {{fact:phak.log_tc}}.",
+    "الريح {{fact:phak.log_wind}} من الشمال، فزاوية تصحيح الريح {{fact:phak.log_wca}} إلى اليسار. اطرحها، والاتجاه الحقيقي {{fact:phak.log_th}}.",
+    "الاختلاف المغناطيسي {{fact:phak.log_var}} شرقاً. الشرق يُطرح، فالاتجاه المغناطيسي {{fact:phak.log_mh}}.",
+    "بطاقة الانحراف في هذا المثال تضيف {{fact:phak.log_dev}}، فاتجاه البوصلة {{fact:phak.log_ch}}.",
+    "السرعة الأرضية من مثلث الرياح (P172): {{fact:phak.log_gs}}، لأن جزءاً من الريح يأتي من الأمام."
+   ],
+   "items_en": [
+    "The true course as you measured it with the plotter: {{fact:phak.log_tc}}.",
+    "The wind is {{fact:phak.log_wind}} from the north, so the wind correction angle is {{fact:phak.log_wca}} to the left. Subtract it, and the true heading is {{fact:phak.log_th}}.",
+    "The magnetic variation is {{fact:phak.log_var}} east. East is subtracted, so the magnetic heading is {{fact:phak.log_mh}}.",
+    "The deviation card in this example adds {{fact:phak.log_dev}}, so the compass heading is {{fact:phak.log_ch}}.",
+    "The groundspeed from the wind triangle (P172): {{fact:phak.log_gs}}, because part of the wind comes from ahead."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الجدول: سطر لكل نقطة",
+   "heading_en": "The table: one line for each checkpoint",
+   "text": "المراحل الخمس، من المطار إلى الجسر فالسد فالبلدة فالمقلع فالوجهة: {{fact:phak.log_leg1}}، ثم {{fact:phak.log_leg2}}، ثم {{fact:phak.log_leg3}}، ثم {{fact:phak.log_leg4}}، ثم {{fact:phak.log_leg5}}. اجمعها وقارنها بطول الخط كله، {{fact:phak.log_total}}. إذا اختلفا ففي القياس خطأ.\n\nاقسم كل مرحلة على السرعة الأرضية (P173). المرحلة الأولى {{fact:phak.log_t1}}، والرابعة وهي الأطول {{fact:phak.log_t4}}. وأضف {{fact:phak.log_climb}} للصعود، لأن الطائرة تصعد أبطأ مما تطير مستوية. المجموع {{fact:phak.log_ete}}، ووقودها {{fact:phak.log_fuel}} قبل أن تضيف التشغيل والاحتياطي (P174).",
+   "text_en": "The five legs, from the airport to the bridge, the dam, the town, the quarry and the destination: {{fact:phak.log_leg1}}, then {{fact:phak.log_leg2}}, then {{fact:phak.log_leg3}}, then {{fact:phak.log_leg4}}, then {{fact:phak.log_leg5}}. Add them up and compare with the length of the whole line, {{fact:phak.log_total}}. If the two differ, there is an error in the measuring.\n\nDivide each leg by the groundspeed (P173). The first leg takes {{fact:phak.log_t1}}, and the fourth, the longest, {{fact:phak.log_t4}}. Add {{fact:phak.log_climb}} for the climb, because the airplane climbs more slowly than it cruises. The total is {{fact:phak.log_ete}}, and its fuel is {{fact:phak.log_fuel}} before you add the start and the reserve (P174)."
+  },
+  {
+   "type": "text",
+   "heading": "في الجو: ثلاث خطوات فوق كل نقطة",
+   "heading_en": "In the air: three steps above each checkpoint",
+   "text": "اكتب الوقت الفعلي لحظة تمر فوق النقطة. قارنه بالمقدر. ثم صحح ما بقي.\n\nوالتصحيح أسهل مما يبدو. إذا أخذت المرحلة زمناً أطول بربع مما قدرت، فالمراحل الباقية ستأخذ أطول بربع أيضاً، ما دام الاتجاه والريح والقدرة كما هي. ومع كل دقيقة زائدة يزيد الوقود المحروق، فراجع الهامش قبل أن تكمل.",
+   "text_en": "Write the actual time at the moment you pass over the checkpoint. Compare it with the estimate. Then correct what is left.\n\nThe correction is easier than it looks. If the leg took a quarter longer than you estimated, the remaining legs will take a quarter longer too, as long as the heading, the wind and the power stay the same. And with every extra minute more fuel is burned, so check your margin before you go on."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "log_stairs",
+   "caption": "رحلة P175 نفسها، وأزمنة السجل مرسومة شرائط: في الأعلى ما قدرته، وتحته ما حدث.",
+   "caption_en": "The same flight as P175, with the times of the log drawn as bars: above, your estimate; below, what happened.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "على الأرض: اكتب لكل مرحلة زمنها المقدر. كل مرحلة تبدأ حيث انتهت التي قبلها، وآخرها هو وقت الوصول.",
+     "text_en": "On the ground: write the estimated time of every leg. Each leg starts where the one before it ended, and the last one gives the arrival time."
+    },
+    {
+     "at": 0.2,
+     "show": 0.375,
+     "text": "فوق الجسر، اكتب الزمن الفعلي تحت المقدر. تطابقا.",
+     "text_en": "Over the bridge, write the actual time under the estimate. They match."
+    },
+    {
+     "at": 0.38,
+     "show": 0.54,
+     "text": "ريح أمامية أقوى. السد جاء متأخراً: الجزء الأحمر هو ربع الزمن المقدر، زائداً عليه.",
+     "text_en": "A stronger headwind. The dam came late: the red part is a quarter of the estimated time, on top of it."
+    },
+    {
+     "at": 0.55,
+     "show": 0.67,
+     "text": "صحح ما بقي: كل مرحلة باقية تطول بربع زمنها، ووقت الوصول يتحرك إلى اليمين.",
+     "text_en": "Correct what is left: every remaining leg grows by a quarter of its time, and the arrival time moves to the right."
+    },
+    {
+     "at": 0.68,
+     "show": 0.985,
+     "text": "البلدة والمقلع والمطار تأتي في أوقاتها الجديدة. السجل ما زال صادقاً لأنك صححته.",
+     "text_en": "The town, the quarry and the airport come at their new times. The log is still true because you corrected it."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "لا تصحح من نقطة واحدة قصيرة",
+   "title_en": "Do not correct from one short leg",
+   "text": "في مرحلة من بضع دقائق، تأخرك في رؤية النقطة نصف دقيقة يبدو ريحاً قوية. إذا كان الفرق صغيراً فاكتبه وانتظر النقطة التالية. إذا تكرر في الاتجاه نفسه فهو ريح، وعندها عدّل. والمرحلة التي فيها الصعود لا تصلح للحكم على الريح.",
+   "text_en": "On a leg of a few minutes, being half a minute late in spotting the checkpoint looks like a strong wind. If the difference is small, write it down and wait for the next checkpoint. If it repeats in the same direction, it is wind, and then you adjust. The leg that contains the climb is no good for judging the wind."
+  },
+  {
+   "type": "cockpit",
+   "label": "جرّب على اللوحة: مفاتيح TMR/REF للمؤقت، ومفتاح FPL لصفحة خطة الرحلة، والبوصلة المغناطيسية",
+   "label_en": "Try it on the panel: the TMR/REF softkey for the timer, the FPL key for the flight plan page, and the magnetic compass",
+   "panel": "nxi",
+   "hotspots": [
+    "pfd_softkeys",
+    "fpl",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "والشاشة، ألا تكفي؟",
+   "heading_en": "And the display, is it not enough?",
+   "text": "على لوحة NXi تعرض صفحة خطة الرحلة النقاط والمسارات والمسافات بينها. لكنها تعمل على ما أدخلته أنت: نقطة خاطئة تعطي خطاً خاطئاً بدقة عالية. السجل الورقي يفحصها قبل الإقلاع، فمجموع المسافات والمسار الأول يجب أن يتطابقا في الاثنين.\n\nوإذا انطفأت الشاشات، فالورقة على ركبتك تحمل الاتجاه والوقت لكل نقطة. يكفيك معها البوصلة وساعة.",
+   "text_en": "On the NXi panel, the flight plan page shows the waypoints, the courses and the distances between them. But it works on what you entered: a wrong waypoint gives a wrong line with great precision. The paper log checks it before takeoff, because the total distance and the first course must match on both.\n\nAnd if the displays go dark, the sheet on your knee holds the heading and the time for every checkpoint. All you need with it is the compass and a watch."
+  },
+  {
+   "type": "check",
+   "q_ar": "مررت فوق البلدة أبكر من الوقت المقدر، وتكرر ذلك في نقطتين. ماذا تستنتج، وماذا تعدّل؟",
+   "q_en": "You passed the town earlier than estimated, and the same happened at two checkpoints. What do you conclude, and what do you adjust?",
+   "a_ar": "السرعة الأرضية أكبر من المقدرة، فالريح تساعد أكثر مما توقعت. أقصّر أزمنة المراحل الباقية بالنسبة نفسها، وأقدّم وقت الوصول، وأبدأ التفكير في النزول أبكر.",
+   "a_en": "The groundspeed is higher than estimated, so the wind is helping more than expected. I shorten the remaining times in the same proportion, bring the arrival time forward, and start thinking about the descent earlier."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "كتابة الوقت الفعلي بعد النقطة بدقائق من الذاكرة. نسيان الصعود، فتبدو أول نقطة متأخرة دائماً. جمع الاختلاف الشرقي بدل طرحه. تصحيح وقت الوصول ونسيان تصحيح الوقود. ملء السجل في الجو والرأس إلى الأسفل، بينما السماء أمامك بلا مراقب.",
+   "text_en": "Writing the actual time from memory minutes after the checkpoint. Forgetting the climb, so that the first checkpoint always looks late. Adding an easterly variation instead of subtracting it. Correcting the arrival time and forgetting to correct the fuel. Filling in the log in the air with your head down, while nobody is watching the sky ahead."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "سطر واحد يحوّل المسار إلى اتجاه البوصلة، وجدول يعطي كل مرحلة مسافتها وزمنها. اجمع المسافات وقارنها بالخط كله، وأضف زمن الصعود. فوق كل نقطة: اكتب الوقت، وقارن، وصحح ما بقي بالنسبة نفسها، ومعه الوقود. السجل يفحص الشاشة قبل الإقلاع، ويحل محلها إذا انطفأت.",
+   "text_en": "One line turns the course into a compass heading, and a table gives every leg its distance and time. Add up the distances and compare them with the whole line, and add the climb time. Above each checkpoint: write the time, compare, and correct what is left in the same proportion, the fuel included. The log checks the display before takeoff, and replaces it if it goes dark."
+  }
+ ],
+ "key_terms": [
+  "navigation_log",
+  "checkpoint",
+  "true_course",
+  "wind_correction_angle",
+  "compass_heading",
+  "groundspeed",
+  "magnetic_variation"
+ ],
+ "facts_used": [
+  "phak.log_tas",
+  "phak.log_tc",
+  "phak.log_wind",
+  "phak.log_wca",
+  "phak.log_th",
+  "phak.log_var",
+  "phak.log_mh",
+  "phak.log_dev",
+  "phak.log_ch",
+  "phak.log_gs",
+  "phak.log_leg1",
+  "phak.log_leg2",
+  "phak.log_leg3",
+  "phak.log_leg4",
+  "phak.log_leg5",
+  "phak.log_total",
+  "phak.log_t1",
+  "phak.log_t4",
+  "phak.log_climb",
+  "phak.log_ete",
+  "phak.log_fuel"
+ ],
+ "parts": [],
+ "cockpit": [
+  "pfd_softkeys",
+  "fpl",
+  "magnetic_compass"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى تملأ خانة الزمن المقدر، ومتى تملأ خانة الزمن الفعلي؟",
+   "q_en": "When do you fill in the estimated time, and when the actual time?",
+   "choices_ar": [
+    "الاثنتان بعد الهبوط",
+    "المقدر على الأرض، والفعلي فوق كل نقطة",
+    "الاثنتان على الأرض قبل الإقلاع",
+    "المقدر فوق كل نقطة، والفعلي على الأرض"
+   ],
+   "choices_en": [
+    "Both after landing",
+    "The estimate on the ground, the actual above each checkpoint",
+    "Both on the ground before takeoff",
+    "The estimate above each checkpoint, the actual on the ground"
+   ],
+   "answer": 1,
+   "explain_ar": "التقدير حساب هادئ قبل الرحلة، والفعلي قياس لحظة المرور. الفرق بينهما هو الذي يكشف الريح.",
+   "explain_en": "The estimate is calm arithmetic before the flight, and the actual is a measurement at the moment of passing. The difference between them is what reveals the wind."
+  },
+  {
+   "q_ar": "مجموع مسافات المراحل لا يساوي طول خط المسار كله. ماذا يعني ذلك؟",
+   "q_en": "The leg distances do not add up to the length of the whole course line. What does it mean?",
+   "choices_ar": [
+    "أن الريح غيّرت المسافة",
+    "أن الصعود أضاف مسافة",
+    "أن الطائرة ستصل متأخرة",
+    "أن في القياس أو الجمع خطأ"
+   ],
+   "choices_en": [
+    "The wind changed the distance",
+    "The climb added distance",
+    "The airplane will arrive late",
+    "There is an error in the measuring or the adding"
+   ],
+   "answer": 3,
+   "explain_ar": "المسافة على الأرض لا تتغير بالريح ولا بالصعود. إذا اختلف المجموع فأعد القياس قبل أن تحسب أي زمن.",
+   "explain_en": "The distance over the ground does not change with the wind or the climb. If the totals differ, measure again before you calculate any time."
+  },
+  {
+   "q_ar": "أخذت مرحلة مستوية زمناً أطول بربع من المقدر، وتأكد ذلك في التي بعدها. ماذا تتوقع للمراحل الباقية؟",
+   "q_en": "A level leg took a quarter longer than estimated, and the next one confirmed it. What do you expect for the remaining legs?",
+   "choices_ar": [
+    "أن تطول كل منها بربع زمنها المقدر",
+    "أن تعود إلى أزمنتها المقدرة",
+    "أن تقصر لتعويض التأخر",
+    "أن تطول بالدقائق نفسها لكل مرحلة"
+   ],
+   "choices_en": [
+    "Each grows by a quarter of its estimated time",
+    "They return to their estimated times",
+    "They become shorter to make up for the delay",
+    "Each grows by the same number of minutes"
+   ],
+   "answer": 0,
+   "explain_ar": "السرعة الأرضية الأقل تطيل كل زمن بالنسبة نفسها. المرحلة الأطول تزيد دقائق أكثر من القصيرة، لا الدقائق نفسها.",
+   "explain_en": "A lower groundspeed stretches every time in the same proportion. A longer leg gains more minutes than a short one, not the same number."
+  },
+  {
+   "q_ar": "الاختلاف المغناطيسي شرقي. كيف تنتقل من الاتجاه الحقيقي إلى المغناطيسي؟",
+   "q_en": "The magnetic variation is easterly. How do you go from true heading to magnetic heading?",
+   "choices_ar": [
+    "تجمعه",
+    "تتجاهله إذا كان صغيراً",
+    "تطرحه",
+    "تضربه في السرعة الأرضية"
+   ],
+   "choices_en": [
+    "You add it",
+    "You ignore it if it is small",
+    "You subtract it",
+    "You multiply it by the groundspeed"
+   ],
+   "answer": 2,
+   "explain_ar": "الشرق يُطرح والغرب يُجمع. إهماله يضعك خارج المسار أكثر كلما ابتعدت.",
+   "explain_en": "East is subtracted and west is added. Ignoring it puts you farther off course the longer you fly."
+  },
+  {
+   "q_ar": "لماذا لا تحكم على الريح من المرحلة الأولى بعد الإقلاع؟",
+   "q_en": "Why do you not judge the wind from the first leg after takeoff?",
+   "choices_ar": [
+    "لأن الريح لا تهب قرب المطارات",
+    "لأن فيها الصعود، وسرعته أقل من سرعة الطيران المستوي",
+    "لأن المؤقت لا يعمل إلا بعد النقطة الأولى",
+    "لأن السجل لا خانة فيه لهذه المرحلة"
+   ],
+   "choices_en": [
+    "Because no wind blows near airports",
+    "Because it contains the climb, which is slower than cruise flight",
+    "Because the timer does not work until the first checkpoint",
+    "Because the log has no box for this leg"
+   ],
+   "answer": 1,
+   "explain_ar": "الزمن في المرحلة الأولى خليط من الصعود والطيران المستوي، والريح قرب الأرض غير الريح في ارتفاعك. احكم من المراحل المستوية.",
+   "explain_en": "The time on the first leg is a mixture of climb and level flight, and the wind near the ground differs from the wind at your altitude. Judge from the level legs."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Figure 16-26, Pilot's planning sheet and visual flight log, p. 16-20; Charting the Course, pp. 16-20 and 16-21"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كل أرقام المثال: من {{fact:phak.log_tc}} إلى {{fact:phak.log_ch}}، والمراحل، والأزمنة، و{{fact:phak.log_fuel}}",
+   "reason": "من PHAK ص 16-20 و16-21، قُرئت من الشكل والنص، وأعيد حساب زاوية الريح والسرعة الأرضية والأزمنة والمجاميع والوقود فتطابقت بعد التقريب. تنتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "ارتفاع الطيران لم يُذكر",
+   "reason": "الشكل 16-26 يطبع ارتفاعاً غير الارتفاع الذي يختاره النص في الصفحة نفسها والشكل 16-27؛ لذلك تُرك الارتفاع خارج الدرس."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
