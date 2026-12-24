@@ -56,6 +56,43 @@
    "text_en": "Chock the aircraft, make sure the ignition switch is off with the key removed and the master switch is off, and treat the propeller as if the engine could start. Then look before washing: oil stains on the belly, exhaust traces, and fluid streaks on the firewall are evidence of a leak or crack that washing may erase. Photograph them and note their locations.\n\nNext, open the cowling and the access panels in the wings, the belly and the tailcone, and the interior trim panels that expose the baggage area and the aft fuselage. Put the screws of each panel in a bag marked with its location, because their lengths differ, and a longer screw in the wrong place may touch a wire or a cable. Clean with cleaning agents the Maintenance Manual permits, cover the static port, the pitot tube and the induction air inlet before washing, and do not aim a strong water jet at the engine's electrical accessories."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "wash_evidence",
+   "caption": "الغسيل يمحو دليلاً ويكشف عيباً، فالترتيب مهم",
+   "caption_en": "The wash erases one clue and reveals a defect, so the order matters",
+   "steps": [
+    {
+     "at": 0,
+     "text": "قبل الغسيل تنظر إلى بطن الطائرة: خط زيت يمتد من حجرة المحرك إلى الخلف.",
+     "text_en": "Before washing you look at the belly: a line of oil runs aft from the engine compartment."
+    },
+    {
+     "at": 0.16,
+     "show": 0.3,
+     "text": "تصوّر الأثر وتدوّن موقعه أولاً، لأنه دليلك إلى مصدر التسرب.",
+     "text_en": "You photograph the trace and note its location first, because it is your clue to the source of the leak."
+    },
+    {
+     "at": 0.33,
+     "show": 0.5,
+     "text": "ثم تنزع غطاء المحرك وتفتح ألواح الوصول، فتظهر البنية التي كانت مخفية.",
+     "text_en": "Then you take off the cowling and open the access panels, and the structure that was hidden comes into view."
+    },
+    {
+     "at": 0.53,
+     "show": 0.69,
+     "text": "تنظّف القشرة: يختفي أثر الزيت، ويظهر عند برشامة شق كان تحت الأوساخ.",
+     "text_en": "You clean the skin: the oil trace disappears, and at a rivet a crack appears that was under the dirt."
+    },
+    {
+     "at": 0.71,
+     "text": "تفحص بترتيب ثابت من الأمام إلى الخلف، وتدوّن كل ملاحظة بموقعها قبل الإصلاح.",
+     "text_en": "You inspect in a fixed order from front to back, and record every finding with its location before any repair."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال والمفتاح الرئيسي، وتحقق أنهما مطفآن قبل الاقتراب من المروحة",
    "label_en": "Show in the cockpit: the ignition switch and the master switch, and confirm both are off before going near the propeller",

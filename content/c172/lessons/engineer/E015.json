@@ -75,6 +75,43 @@
    "text_en": "Remove the inspection panels your checklist specifies, then look for:\n\nWrinkling and dents in the skin, especially near the strut and spar fittings; wrinkling may mean the structure has been overloaded.\n\nWorking rivets: a dark trace around the rivet head on the painted surface, formed from aluminum powder as the rivet moves in its hole.\n\nCracks at the edges of openings, attachment points and bolt holes, and corrosion at the strut and spar fittings and in the carry-through spar. Australia's aviation authority has published a bulletin on carry-through spar corrosion in the 172.\n\nFuel stains: a dry blue stain under the wing may indicate a leak from the integral tank, because low-lead aviation gasoline is dyed blue.\n\nFinally, the hinges of the ailerons and flaps, their bearings, rods and cables behind the inspection panels, and the drain holes, which must stay open."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "wing_wrinkle",
+   "caption": "ماذا يقول تجعّد صغير في قشرة الجناح؟",
+   "caption_en": "What does a small wrinkle in the wing skin tell you?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تحت القشرة عارضتان وأضلاع، والدعامة تسند الجناح من أسفل، ويلتقي الجناحان عند القسم الأوسط في سقف المقصورة.",
+     "text_en": "Under the skin are two spars and the ribs, the strut supports the wing from below, and the two wings meet at the center section in the cabin roof."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "في الطيران يدفع الرفع الجناح إلى أعلى، وتشدّه الدعامة إلى جسم الطائرة.",
+     "text_en": "In flight lift pushes the wing up, and the strut, in tension, holds it to the fuselage."
+    },
+    {
+     "at": 0.43,
+     "show": 0.59,
+     "text": "في مطب شديد قد يتجاوز الحمل الحد، والانثناء أكبر ما يكون عند وصلة الدعامة، فتتجعد القشرة العلوية هناك.",
+     "text_en": "In severe turbulence the load may exceed the limit; the bending is greatest at the strut fitting, so the upper skin wrinkles there."
+    },
+    {
+     "at": 0.61,
+     "show": 0.77,
+     "text": "تعود الطائرة إلى الأرض ويزول الحمل، لكن التجعد يبقى: هذا هو الدليل الذي تبحث عنه.",
+     "text_en": "The aircraft is back on the ground and the load is gone, but the wrinkle stays: this is the evidence you look for."
+    },
+    {
+     "at": 0.79,
+     "text": "لا تكتفي بتدوينه: قبل أي إعادة للخدمة تفتح لوح الفحص وتبحث تحته في العارضة ووصلة الدعامة، فقد يكون هناك شق.",
+     "text_en": "You do not just note it: before any return to service you open the inspection panel and look under it at the spar and the strut fitting, where there may be a crack."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "مجموعة الذيل",
    "heading_en": "The empennage",
