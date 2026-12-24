@@ -1,0 +1,104 @@
+{
+ "id": "fin_tip",
+ "no": 160,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "غطاء طرف الزعنفة",
+ "name_en": "Fin tip cap",
+ "function_ar": "غطاء يغلق أعلى المثبت العمودي ويحمل المنارة الوامضة.",
+ "function_en": "A cap that closes the top of the vertical stabilizer and carries the flashing beacon.",
+ "description_ar": "غطاء طرف الزعنفة (Fin tip cap, ATA 55) هو القطعة التي تغلق النهاية العليا للمثبت العمودي (Vertical stabilizer, ATA 55). تظهر في رسم الطائرة الجانبي في دليل المعلومات قطعة مستقلة فوق خط فاصل، وفوقها المنارة الوامضة (Flashing beacon, ATA 33) التي يحدد الدليل موضعها في أعلى الزعنفة. وخلف الغطاء مباشرة يتحرك قرن موازنة دفة الاتجاه، لذلك ينتهي الغطاء قبل حافة الدفة ويبقى بينهما فراغ صغير يجب ألا يضيق. الغطاء ثابت لا يتحرك ولا تصله أدوات التحكم؛ فائدته أن يكمل شكل الزعنفة ويغلق داخلها ويحمل الضوء، وتمر أسلاك المنارة إليه من داخل الزعنفة. ولأنه من أعلى نقاط الطائرة يصعب أن تراه من الأرض، فيمر عليه شق صغير أو مسمار ناقص دون أن يُلاحظ. مثال من الورشة: بعد استبدال المنارة يستعمل الفني منصة ثابتة لا سلّماً مسنوداً على الذيل، ويتأكد من تثبيت الغطاء ومن مسار السلك، ثم يحرّك زميله دفة الاتجاه إلى الجهتين ليتأكد أن شيئاً لا يحتك.",
+ "description_en": "The fin tip cap (ATA 55) is the piece that closes the upper end of the vertical stabilizer (ATA 55). In the side view in the Information Manual it appears as a separate piece above a joint line, and on top of it is the flashing beacon (ATA 33), which the manual places at the top of the fin. Right behind the cap moves the rudder balance horn, so the cap ends short of the rudder and a small gap remains between them that must not close up. The cap is fixed: it does not move and no control reaches it; its use is to complete the shape of the fin, close its inside and carry the light, and the beacon wiring reaches it through the inside of the fin. Because it is one of the highest points of the airplane, it is hard to see from the ground, so a small crack or a missing screw may go unnoticed. A shop example: after replacing the beacon, the technician uses a stable work stand, not a ladder leaning on the tail, checks that the cap is secured and how the wire is routed, and then a colleague moves the rudder to both sides to confirm that nothing rubs.",
+ "location_ar": "في أعلى المثبت العمودي، أمام الطرف العلوي لدفة الاتجاه وتحت المنارة.",
+ "location_en": "At the top of the vertical stabilizer, ahead of the upper end of the rudder and below the beacon.",
+ "mesh_nodes": [
+  "fin_tip"
+ ],
+ "camera": {
+  "pos": [
+   -4.34,
+   2.83,
+   -0.9
+  ],
+  "target": [
+   -5,
+   2.29,
+   0
+  ]
+ },
+ "explode": [
+  0.35,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الغطاء من منصة ثابتة: لا شقوق عند ثقوب التثبيت ولا على الحافة، وكل المثبّتات موجودة ومحكمة.",
+  "تأكد أن المنارة ثابتة وعدستها سليمة ونظيفة، وأن السلك لا يحتك بحافة معدنية.",
+  "حرّك دفة الاتجاه إلى الجهتين وراقب الفراغ بين الغطاء وقرن الموازنة: لا احتكاك ولا أثر طلاء مكشوط.",
+  "بعد أي صدمة بباب الهنجر افحص الغطاء وما تحته من أعلى الزعنفة، وحدّد مادة الغطاء قبل اختيار طريقة الإصلاح."
+ ],
+ "inspection_en": [
+  "Inspect the cap from a stable work stand: no cracks at the fastener holes or on the edge, and all fasteners present and tight.",
+  "Make sure the beacon is secure, its lens is intact and clean, and the wire does not chafe on a metal edge.",
+  "Move the rudder to both sides and watch the gap between the cap and the balance horn: no rubbing and no scraped paint.",
+  "After any hit on a hangar door, inspect the cap and the top of the fin beneath it, and identify the cap's material before choosing a repair method."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي ابتعد خطوات عن الذيل حتى ترى أعلاه: الغطاء في مكانه والمنارة سليمة.",
+  "شغّل المنارة وانظر إليها من خارج الطائرة قبل الطيران؛ من مقعدك لا تستطيع رؤيتها.",
+  "لا تستعمل المنارة داخل السحب، كما ينبّه دليل المعلومات: ضوؤها المنعكس من قطرات الماء، خصوصاً في الليل، قد يسبب الدوار وفقدان الاتجاه."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, step back from the tail until you can see its top: the cap is in place and the beacon is intact.",
+  "Turn the beacon on and look at it from outside the airplane before flight; you cannot see it from your seat.",
+  "Do not use the beacon inside clouds, as the Information Manual warns: its light reflected from water droplets, especially at night, can cause vertigo and loss of orientation."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "rudder_horn_balance",
+  "rudder",
+  "dorsal_fin",
+  "stabilizer_tip"
+ ],
+ "lessons": [
+  "E093",
+  "E045",
+  "E042",
+  "E015"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-63"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37 (exterior lighting)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "غطاء طرف الزعنفة في 172S قطعة مستقلة تُركّب فوق خط فاصل وتحمل المنارة.",
+   "reason": "الخط الفاصل وموضع المنارة من الرسم الجانبي في NAV3-IM (Figure 1-1) وموضع المنارة من IM (Section 7)؛ النص لا يصف الغطاء نفسه، فيُطابق مع دليل الصيانة أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "مادة الغطاء وطريقة تثبيته.",
+   "reason": "لم تُوجد في مصدر عام؛ لذلك لا تذكر البطاقة مادة، وتطلب تحديدها قبل الإصلاح."
+  },
+  {
+   "claim_ar": "تمر أسلاك المنارة من داخل الزعنفة إلى الغطاء.",
+   "reason": "استنتاج من موضع المنارة؛ مسار الأسلاك يُطابق مع مخططات دليل الصيانة."
+  }
+ ]
+}

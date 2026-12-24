@@ -1,0 +1,305 @@
+{
+ "id": "E109",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 109,
+ "title_ar": "قوانين الغازات في الورشة",
+ "title_en": "Gas laws in the hangar",
+ "ata": [
+  "32",
+  "12"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تفسّر ضغط الغاز بحركة جزيئاته واصطدامها بالجدران.",
+  "أن تتوقع ما يحدث للضغط حين يقل الحجم أو ترتفع الحرارة.",
+  "أن تحسب بالضغط المطلق والحرارة المطلقة، لا بقراءة المقياس.",
+  "أن تشرح لماذا تُنفخ الدعامة الأمامية بلا حمل ويُقاس الإطار وهو بارد."
+ ],
+ "objectives_en": [
+  "Explain the pressure of a gas by the motion of its molecules and their hits on the walls.",
+  "Predict what happens to the pressure when the volume falls or the temperature rises.",
+  "Calculate with absolute pressure and absolute temperature, not with the reading of the gauge.",
+  "Explain why the nose strut is inflated unloaded and why the tire is measured cold."
+ ],
+ "summary_ar": "الهواء المحبوس في دعامة السيسنا وإطارها يتبع قانونين بسيطين: نصّف حجمه يتضاعف ضغطه، وسخّنه يرتفع ضغطه. والشرط واحد: أن تعد من الصفر الحقيقي للضغط والحرارة.",
+ "summary_en": "The air trapped in the Cessna's strut and tires follows two simple laws: halve its volume and its pressure doubles, heat it and its pressure rises. There is one condition: count from the true zero of pressure and of temperature.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مقياس سليم وقراءتان",
+   "heading_en": "One good gauge, two readings",
+   "text": "قاس فني إطار السيسنا صباحاً فكان على القيمة المعتمدة. ثم قاسه بعد الظهر والطائرة تحت الشمس فوجده أعلى. لم ينفخه أحد. هل يُفرغ الفني الهواء الزائد؟ إن فعل وجد الإطار ناقصاً في فجر الغد. الهواء يتبع قوانين لا ترى الساعة، بل الحجم والحرارة.",
+   "text_en": "A technician measured the Cessna's tire in the morning, and it was at the approved value. He measured it again in the afternoon with the aircraft in the sun and found it higher. Nobody had inflated it. Should he let the extra air out? If he does, he will find it low at dawn tomorrow. Air follows laws that do not look at the clock but at volume and temperature."
+  },
+  {
+   "type": "text",
+   "heading": "الضغط طرقات لا تنتهي",
+   "heading_en": "Pressure is endless knocking",
+   "text": "الغاز جزيئات متباعدة تتحرك بلا توقف وتصطدم بالجدران. كل صدمة دفعة صغيرة، ومجموع الدفعات هو الضغط. إذن هناك طريقتان لرفع الضغط من غير إضافة هواء: ضيّق المكان فتصل الجزيئات إلى الجدار أكثر، أو سخّنها فتتحرك أسرع وتطرق أكثر وأقوى.",
+   "text_en": "A gas is molecules far apart that never stop moving and keep hitting the walls. Each hit is a small push, and all the pushes together are the pressure. So there are two ways to raise the pressure without adding air: make the space smaller, so that the molecules reach the wall more often, or heat them, so that they move faster and knock more often and harder."
+  },
+  {
+   "type": "text",
+   "heading": "قانون بويل: الحجم",
+   "heading_en": "Boyle's law: volume",
+   "text": "إذا بقيت الحرارة ثابتة فالضغط المطلق × الحجم رقم لا يتغير. نصّف الحجم يتضاعف الضغط. هذا قانون بويل (Boyle's law).\n\nطبّقه على الدعامة الأمامية. تُنفخ بالهواء إلى {{fact:strut.nose_pressure}} وهي ممتدة وبلا حمل. هذا مقاس، فالمطلق 45 + 14.7 = 59.7. ضع عليها وزناً حتى ينكمش مكان الهواء إلى النصف: يصير المطلق 59.7 × 2 = 119.4، ويقرأ المقياس 119.4 − 14.7 = 104.7، لا 90. هذا حساب للفهم وليس قيمة صيانة. وهو يشرح شيئاً مهماً: قراءة الدعامة تتغير مع الحمل، ولذلك تُنفخ بلا حمل.",
+   "text_en": "If the temperature stays constant, absolute pressure × volume is a number that does not change. Halve the volume and the pressure doubles. This is Boyle's law.\n\nApply it to the nose strut. It is inflated with air to {{fact:strut.nose_pressure}} while it is extended and unloaded. That is gauge pressure, so the absolute pressure is 45 + 14.7 = 59.7. Put weight on it until the space of the air shrinks to half: the absolute pressure becomes 59.7 × 2 = 119.4, and the gauge reads 119.4 − 14.7 = 104.7, not 90. This sum is for understanding and is not a maintenance value. It explains something important: the reading of the strut changes with the load, and this is why it is inflated unloaded."
+  },
+  {
+   "type": "show3d",
+   "label": "الدعامة الأمامية: هواء محبوس فوق السائل",
+   "label_en": "The nose strut: air trapped above the fluid",
+   "parts": [
+    "nose_gear_strut",
+    "nose_strut_piston"
+   ],
+   "mode": "cutaway"
+  },
+  {
+   "type": "text",
+   "heading": "قانون شارل: الحرارة",
+   "heading_en": "Charles's law: temperature",
+   "text": "إذا بقي الضغط ثابتاً كبر الحجم مع الحرارة، وإذا بقي الحجم ثابتاً ارتفع الضغط معها. هذا قانون شارل (Charles's law)، وفي الحالتين النسبة إلى الحرارة المطلقة، أي المعدودة من الصفر المطلق {{fact:temp.abs_zero_c}}.\n\nالإطار حجمه ثابت تقريباً. سخّنه من عشرين إلى خمسين درجة مئوية: بالكلفن من 293 إلى 323، أي زيادة نحو العُشر، فيزيد ضغطه المطلق نحو العُشر أيضاً. من يحسب بالمئوي يقسم خمسين على عشرين، فيظن أن الضغط صار مرتين ونصفاً مما كان.\n\nوهذا مثال الكتاب لقنينة أكسجين في الشمس: من {{fact:ex.bottle_t1}} إلى {{fact:ex.bottle_t2}} يرتفع ضغطها المقاس من {{fact:ex.bottle_p1}} إلى {{fact:ex.bottle_p2}}.",
+   "text_en": "If the pressure stays constant, the volume grows with the temperature, and if the volume stays constant, the pressure rises with it. This is Charles's law, and in both cases the proportion is to the absolute temperature, counted from absolute zero, {{fact:temp.abs_zero_c}}.\n\nThe volume of a tire is almost constant. Heat it from twenty to fifty degrees Celsius: in Kelvin from 293 to 323, a rise of about one tenth, so its absolute pressure also rises by about one tenth. Whoever calculates in Celsius divides fifty by twenty and thinks that the pressure has become two and a half times as large.\n\nThis is the handbook's example of an oxygen bottle in the sun: from {{fact:ex.bottle_t1}} to {{fact:ex.bottle_t2}} its gauge pressure rises from {{fact:ex.bottle_p1}} to {{fact:ex.bottle_p2}}."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "gas_knocks",
+   "caption": "عشرون جزيئاً في حجرة هواء الدعامة الأمامية. كل ومضة صفراء على الجدار صدمة، ومجموعها هو الضغط.",
+   "caption_en": "Twenty molecules in the air chamber of the nose strut. Each amber flash on a wall is a hit, and all the hits together are the pressure.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الجزيئات تتحرك بلا توقف وتطرق الجدران. الطرقات هي الضغط.",
+     "text_en": "The molecules never stop moving and knock on the walls. The knocks are the pressure."
+    },
+    {
+     "at": 0.2,
+     "show": 0.44,
+     "text": "حمل يدفع العجلة فينتصف حجم الهواء: الطرقات والضغط المطلق يتضاعفان، ومساحة المستطيل تبقى ثابتة.",
+     "text_en": "A load pushes the wheel and halves the volume of the air: the knocks and the absolute pressure double, and the area of the rectangle stays the same."
+    },
+    {
+     "at": 0.52,
+     "show": 0.75,
+     "text": "حجم ثابت وشمس: الجزيئات أسرع، والضغط يرتفع في خط مستقيم.",
+     "text_en": "Constant volume and sun: the molecules are faster, and the pressure rises in a straight line."
+    },
+    {
+     "at": 0.77,
+     "show": 1,
+     "text": "مدّ الخط إلى الوراء يصل إلى الصفر عند {{fact:temp.abs_zero_c}}: من هناك تُعد الحرارة في الحساب.",
+     "text_en": "Extend the line backward and it reaches zero at {{fact:temp.abs_zero_c}}: that is where the temperature is counted from in the sum."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "الطريقة الآمنة للحساب",
+   "title_en": "The safe way to calculate",
+   "items": [
+    "أضف ضغط الجو إلى قراءة المقياس لتحصل على المطلق.",
+    "حوّل الحرارة إلى مطلقة: المئوي + 273، أو الفهرنهايت + 460.",
+    "اضرب الضغط المطلق في نسبة الحرارة (الجديدة ÷ القديمة)، واقسمه على نسبة الحجم (الجديد ÷ القديم).",
+    "اطرح ضغط الجو لتعود إلى ما يقرؤه المقياس.",
+    "اسأل نفسك: ضاق المكان أو سخن الغاز؟ إذن يجب أن يزيد الجواب."
+   ],
+   "items_en": [
+    "Add atmospheric pressure to the reading of the gauge to get the absolute pressure.",
+    "Convert the temperature to absolute: Celsius + 273, or Fahrenheit + 460.",
+    "Multiply the absolute pressure by the temperature ratio (new ÷ old), and divide it by the volume ratio (new ÷ old).",
+    "Take away atmospheric pressure to return to what the gauge reads.",
+    "Ask yourself: did the space shrink or the gas get hotter? Then the answer must be larger."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الاثنان معاً في الورشة",
+   "heading_en": "Both together in the workshop",
+   "text": "في الواقع يتغير الحجم والحرارة معاً، والقانون العام للغازات يجمع القانونين. اضغط الغاز بسرعة فتسخنه أيضاً، ولهذا تسخن مضخة اليد وأنت تنفخ. وهذا ما يحدث في أسطوانة المحرك في شوط الانضغاط: يضيق المكان ويسخن الخليط، فيرتفع الضغط للسببين معاً. وبالعكس، الغاز الذي يخرج من قنينة مضغوطة يتمدد ويبرد.",
+   "text_en": "In reality volume and temperature change together, and the general gas law joins the two laws. Compress a gas quickly and you heat it too, which is why a hand pump gets warm while you use it. The same happens in the engine cylinder during the compression stroke: the space shrinks and the mixture heats up, so the pressure rises for both reasons. The other way round, gas that leaves a pressurized bottle expands and cools."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قنينة في الشمس",
+   "title_en": "A bottle in the sun",
+   "text": "كل غاز مضغوط يزيد ضغطه بالحرارة: قنينة أكسجين، أو مطفأة، أو إطار مخزن. لا تتركها قرب مصدر حرارة، ولا تملأ شيئاً ساخناً إلى حده ثم تعتمد القراءة حين يبرد.",
+   "text_en": "Every compressed gas gains pressure with heat: an oxygen bottle, a fire extinguisher, a stored tire. Do not leave them near a source of heat, and do not fill something hot to its limit and then trust the reading when it cools."
+  },
+  {
+   "type": "check",
+   "q_ar": "الإطار قرأ أعلى بعد الظهر. ماذا يفعل الفني؟",
+   "q_en": "The tire read higher in the afternoon. What does the technician do?",
+   "a_ar": "لا يُفرغ منه هواءً. القيمة المعتمدة لإطار بارد، فيقيس من جديد حين يبرد. راجع الدرس E059.",
+   "a_en": "He lets no air out. The approved value is for a cold tire, so he measures again when it has cooled. See lesson E059."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تضاعف قراءة المقياس حين ينتصف الحجم. ضاعف المطلق.\n\nثانياً: أن تحسب النسبة بالمئوي أو الفهرنهايت.\n\nثالثاً: أن تنفخ الدعامة والطائرة واقفة على عجلتها.\n\nرابعاً: أن تطبّق القانونين على السائل. الزيت في الدعامة يكاد لا ينضغط، والهواء وحده هو النابض.",
+   "text_en": "First: doubling the reading of the gauge when the volume is halved. Double the absolute pressure.\n\nSecond: working out the ratio in Celsius or Fahrenheit.\n\nThird: inflating the strut while the aircraft stands on its wheel.\n\nFourth: applying the two laws to a liquid. The oil in the strut can hardly be compressed; the air alone is the spring."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ضغط الغاز صدمات جزيئاته. بويل: نصف الحجم ضعف الضغط المطلق عند حرارة ثابتة. شارل: الضغط المطلق يتبع الحرارة المطلقة عند حجم ثابت. لهذا تُنفخ الدعامة ممتدة بلا حمل، ويُقاس الإطار بارداً، وتبقى القنينة بعيدة عن الشمس.",
+   "text_en": "The pressure of a gas is the hits of its molecules. Boyle: half the volume, double the absolute pressure, at constant temperature. Charles: absolute pressure follows absolute temperature at constant volume. This is why the strut is inflated extended and unloaded, the tire is measured cold, and the bottle is kept out of the sun."
+  }
+ ],
+ "key_terms": [
+  "boyles_law",
+  "charles_law",
+  "absolute_pressure",
+  "gauge_pressure",
+  "absolute_zero",
+  "shock_strut"
+ ],
+ "facts_used": [
+  "strut.nose_pressure",
+  "temp.abs_zero_c",
+  "ex.bottle_t1",
+  "ex.bottle_t2",
+  "ex.bottle_p1",
+  "ex.bottle_p2"
+ ],
+ "parts": [
+  "nose_gear_strut",
+  "nose_strut_piston",
+  "nose_wheel_tire",
+  "tire_valve"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "هواء محبوس ضُغط ببطء إلى نصف حجمه وبقيت حرارته ثابتة. ماذا يحدث لضغطه المطلق؟",
+   "q_en": "Trapped air is slowly compressed to half its volume at constant temperature. What happens to its absolute pressure?",
+   "choices_ar": [
+    "ينتصف",
+    "يتضاعف",
+    "لا يتغير",
+    "يصير أربعة أمثال"
+   ],
+   "choices_en": [
+    "It halves",
+    "It doubles",
+    "It does not change",
+    "It becomes four times as large"
+   ],
+   "answer": 1,
+   "explain_ar": "الضغط المطلق في الحجم ثابت: نصف الحجم يعني ضعف الضغط.",
+   "explain_en": "Absolute pressure times volume is constant: half the volume means double the pressure."
+  },
+  {
+   "q_ar": "لماذا يُحدَّد ضغط الدعامة الأمامية وهي ممتدة وبلا حمل؟",
+   "q_en": "Why is the pressure of the nose strut specified for the extended, unloaded strut?",
+   "choices_ar": [
+    "لأن الهواء يخرج إن كانت محملة",
+    "لأن السائل يتجمد تحت الحمل",
+    "لأن المقياس لا يعمل تحت الحمل",
+    "لأن الحمل يصغّر حجم الهواء فتتغير القراءة مع الوزن"
+   ],
+   "choices_en": [
+    "Because the air escapes when it is loaded",
+    "Because the fluid freezes under load",
+    "Because the gauge does not work under load",
+    "Because the load makes the air space smaller, so the reading changes with the weight"
+   ],
+   "answer": 3,
+   "explain_ar": "بلا حمل يكون الحجم معروفاً دائماً، فتكون القراءة قابلة للمقارنة.",
+   "explain_en": "Without load the volume is always the same, so the reading can be compared."
+  },
+  {
+   "q_ar": "أي حرارة تدخل في قانون شارل؟",
+   "q_en": "Which temperature goes into Charles's law?",
+   "choices_ar": [
+    "المطلقة، من الصفر المطلق",
+    "المئوية كما يقرؤها المقياس",
+    "الفهرنهايت كما هي",
+    "فرق الحرارة فقط"
+   ],
+   "choices_en": [
+    "The absolute one, from absolute zero",
+    "Celsius, as the thermometer reads it",
+    "Fahrenheit as it is",
+    "Only the temperature difference"
+   ],
+   "answer": 0,
+   "explain_ar": "النسبة لا تصح إلا إذا بدأ العد من الصفر الحقيقي.",
+   "explain_en": "The ratio is right only if you count from the true zero."
+  },
+  {
+   "q_ar": "ما الذي يرفع ضغط إطار تحت الشمس؟",
+   "q_en": "What raises the pressure in a tire that stands in the sun?",
+   "choices_ar": [
+    "هواء يدخل من الصمام",
+    "المطاط يصير أثقل",
+    "الجزيئات تتحرك أسرع فتطرق الجدار أكثر وأقوى",
+    "ضغط الجو يزيد"
+   ],
+   "choices_en": [
+    "Air coming in through the valve",
+    "The rubber gets heavier",
+    "The molecules move faster and hit the wall more often and harder",
+    "Atmospheric pressure rises"
+   ],
+   "answer": 2,
+   "explain_ar": "عدد الجزيئات لم يتغير، والحجم ثابت تقريباً، والسرعة زادت.",
+   "explain_en": "The number of molecules has not changed, the volume is almost constant, and the speed has grown."
+  },
+  {
+   "q_ar": "قرأ المقياس ضغطاً معيناً ثم انتصف حجم الهواء بحرارة ثابتة. ماذا يقرأ الآن؟",
+   "q_en": "A gauge reads a certain pressure, then the air volume halves at constant temperature. What does it read now?",
+   "choices_ar": [
+    "ضعف القراءة تماماً",
+    "أكثر من ضعف القراءة",
+    "القراءة نفسها",
+    "نصف القراءة"
+   ],
+   "choices_en": [
+    "Exactly twice the reading",
+    "More than twice the reading",
+    "The same reading",
+    "Half the reading"
+   ],
+   "answer": 1,
+   "explain_ar": "المطلق هو الذي يتضاعف. وحين تطرح ضغط الجو مرة واحدة يبقى أكثر من ضعف المقاس.",
+   "explain_en": "It is the absolute pressure that doubles. When you take away the atmosphere once, more than twice the gauge pressure is left."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, p. 5-18 and pp. 5-23 to 5-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, servicing: nose gear shock strut"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال قنينة الأكسجين: من {{fact:ex.bottle_p1}} عند {{fact:ex.bottle_t1}} إلى {{fact:ex.bottle_p2}} عند {{fact:ex.bottle_t2}}.",
+   "reason": "Proposed facts ex.bottle_* (facts.d/E109.json), the handbook's own example, read in GEN p. 5-25 and recalculated; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "حساب الدعامة عند نصف الحجم مثال للفهم.",
+   "reason": "Boyle's law applied to the verified strut and sea level pressures, with constant temperature assumed. It is not a servicing value; how far the strut really compresses is not stated."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

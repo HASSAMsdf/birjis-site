@@ -1,0 +1,119 @@
+{
+ "id": "trim_tab_pushrod",
+ "no": 165,
+ "section": 1,
+ "group": "Q",
+ "ata": "27",
+ "name_ar": "قضيب دفع لسان الموازنة",
+ "name_en": "Trim tab push-pull rod",
+ "function_ar": "قضيب ينقل حركة مشغّل الموازنة من المثبت الأفقي إلى لسان الموازنة على دفة الارتفاع.",
+ "function_en": "A rod that carries the motion of the trim actuator from the horizontal stabilizer to the trim tab on the elevator.",
+ "description_ar": "قضيب دفع لسان الموازنة (Trim tab push-pull rod, ATA 27) هو الوصلة الأخيرة في نظام الموازنة. تدير عجلة الموازنة كابلات تصل إلى مشغّل لسان الموازنة (Trim tab actuator)، وهو داخل المثبت الأفقي (Horizontal stabilizer, ATA 55) كما يذكر دليل المعلومات. يحوّل المشغّل الدوران إلى حركة مستقيمة قصيرة، والقضيب يحملها إلى ذراع صغيرة على اللسان: إذا دفع دار اللسان في جهة، وإذا سحب دار في الجهة الأخرى. ولأنه يعمل بالدفع والسحب معاً يجب أن يكون مستقيماً، فالقضيب المنحني يغيّر موضع اللسان ويضعف عند الدفع. وفي كل طرف من هذا النوع من القضبان نهاية ملولبة تُضبط بها المسافة، وتثبّتها صامولة قفل (Checknut) حتى لا تدور وحدها. وأهمية القضيب أكبر من حجمه: هو الذي يمسك اللسان في مكانه، فإذا انفصل طرفه أو ارتخى بقي اللسان حراً في الهواء وقد يبدأ الرفرفة (Flutter). مثال من الورشة: بعد تبديل المشغّل لا يكفي أن يتحرك اللسان؛ يتأكد الفني من تأمين مسماري الطرفين، ثم من أن تدوير العجلة إلى الأمام يعطي خفض الأنف.",
+ "description_en": "The trim tab push-pull rod (ATA 27) is the last link in the trim system. The trim wheel turns cables that reach the trim tab actuator, which is inside the horizontal stabilizer (ATA 55), as the Information Manual states. The actuator changes the rotation into a short straight motion, and the rod carries it to a small arm on the tab: when it pushes, the tab turns one way, and when it pulls, the tab turns the other way. Because it works by both pushing and pulling, it must be straight; a bent rod changes the position of the tab and is weaker when it pushes. At each end of this kind of rod is a threaded end used to adjust the length, and a checknut holds it so that it does not turn by itself. The rod matters more than its size suggests: it is what holds the tab in place, so if one end comes off or works loose, the tab is free in the airflow and may start to flutter. A shop example: after the actuator is changed, it is not enough that the tab moves; the technician makes sure the bolts at both ends are safetied, and then that turning the wheel forward gives nose down.",
+ "location_ar": "تحت النصف الأيمن من دفة الارتفاع قرب الجذر، بين المثبت الأفقي ولسان الموازنة.",
+ "location_en": "Under the right half of the elevator near the root, between the horizontal stabilizer and the trim tab.",
+ "mesh_nodes": [
+  "trim_tab_pushrod"
+ ],
+ "camera": {
+  "pos": [
+   -5.18,
+   0.16,
+   0.98
+  ],
+  "target": [
+   -4.74,
+   0.84,
+   0.25
+  ]
+ },
+ "explode": [
+  -0.04,
+  -0.28,
+  0
+ ],
+ "inspection_ar": [
+  "افحص القضيب على طوله: مستقيم، بلا انبعاج ولا تآكل ولا أثر احتكاك بقشرة الدفة.",
+  "تأكد أن مسماري الطرفين موجودان ومؤمَّنان، وأن صامولة القفل محكمة.",
+  "حرّك اللسان برفق وراقب كل طرف وحده لتعرف أين الارتخاء: في وصلة القضيب، أو في ذراع اللسان، أو في المشغّل.",
+  "أدر عجلة الموازنة في مداها كله وراقب القضيب: حركة سلسة، بلا انثناء ولا تعلق، وفي كل مواضع دفة الارتفاع.",
+  "بعد أي عمل على النظام تأكد من الاتجاه: العجلة إلى الأمام تخفض الأنف وترفع اللسان، والعجلة إلى الخلف عكس ذلك."
+ ],
+ "inspection_en": [
+  "Inspect the rod along its length: straight, with no dents, no corrosion and no sign of rubbing on the elevator skin.",
+  "Make sure the bolts at both ends are present and safetied, and that the checknut is tight.",
+  "Move the tab gently and watch each end on its own to find where the looseness is: in the rod's joint, in the tab's arm or in the actuator.",
+  "Turn the trim wheel through its whole range and watch the rod: smooth motion, with no bending and no sticking, at all positions of the elevator.",
+  "After any work on the system, confirm the direction: wheel forward trims nose down and raises the tab, and wheel aft does the opposite."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انحنِ وانظر تحت الدفة اليمنى: القضيب موصول من الطرفين ومستقيم، واللسان ثابت.",
+  "إذا كانت الطائرة خارجة من صيانة كبيرة فافحص اتجاه الموازنة وحريتها مرتين قبل الطيران، كما ينصح دليل المعلومات.",
+  "لا تدفع القضيب ولا اللسان باليد لتغيير وضعهما؛ استعمل عجلة الموازنة فقط."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, bend down and look under the right elevator: the rod is connected at both ends and straight, and the tab is firm.",
+  "If the airplane has just come out of major maintenance, check the direction and freedom of the trim twice before flight, as the Information Manual advises.",
+  "Do not push the rod or the tab by hand to change their position; use the trim wheel only."
+ ],
+ "related": [
+  "elevator_trim_tab",
+  "trim_tab_hinge",
+  "trim_wheel_indicator",
+  "elevator",
+  "horizontal_stabilizer",
+  "control_cable"
+ ],
+ "lessons": [
+  "E049",
+  "E047",
+  "E053",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-44, 2-45; Figure 2-79"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, para. 4-36"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-10, 6-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8, 4-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-46, 2-52"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "يمر القضيب تحت دفة الارتفاع اليمنى ويتصل بذراع أسفل اللسان قرب طرفه الداخلي.",
+   "reason": "وجود الوصلة بين المشغّل واللسان من مخطط الموازنة في دليل المعلومات (Figure 7-1)؛ مرورها من الأسفل استُنتج من عدم ظهورها في الرسم العلوي (Figure 1-1)، فيُطابق مع الطائرة أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "للقضيب في 172S نهايات ملولبة وصامولة قفل ومسماران في طرفيه.",
+   "reason": "وصف عام لقضبان الدفع والسحب من كتاب هيكل الطائرة (Chapter 2)؛ تفاصيل قضيب هذه الطائرة غير منشورة في مصدر عام."
+  },
+  {
+   "claim_ar": "طول القضيب ونقطة خروجه من المثبت في المجسم.",
+   "reason": "رُسما تقديراً؛ يُطابقان مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "يحوّل مشغّل الموازنة دوران العجلة إلى حركة مستقيمة قصيرة يحملها القضيب.",
+   "reason": "وجود المشغّل في المثبت الأفقي من دليل المعلومات (Section 7)، وطريقة عمله وصف عام لمشغّلات الموازنة اللولبية (AF، Chapter 2، p. 2-52)؛ تفاصيل مشغّل 172S تُطابق مع دليل الصيانة."
+  }
+ ]
+}

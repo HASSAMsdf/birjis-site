@@ -7,6 +7,7 @@
 // (390x844 and 1440x900) of the main screens: `node tests/regression.js --shots docs/screenshots/before`.
 // usage: node tests/regression.js [--shots DIR]     (after ./build.sh && python3 tools/mksite.py)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const CNT = require('./lib/counts.cjs');
 const ROOT = path.dirname(__dirname), SITE = process.env.SMOKE_SITE || ROOT + '/dist/site';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
@@ -47,8 +48,8 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       ok(lt[0].length > 0 && lt[0].every(v => v === '274') && lt[1].length > 0 && lt[1].every(v => v === '14'), `${T}: Home lessons and books tiles say 274 and 14 (${JSON.stringify(lt)})`);
       // the Cessna books come after the 14 library books, so every walk of the books (the Claude copies' first 25, lesson of the day) meets the library first
       const bk = await pg.evaluate('({k:Object.keys(LESSONS), l:Object.keys(LBOOK), n:[LESSONS.c7e.length,LESSONS.c7p.length], ac:[LBOOK.c7e.ac,LBOOK.c7p.ac], st:dlStats()})');
-      ok(bk.k[0] === 'itf' && bk.k.join() === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && bk.l.join() === bk.k.join() && bk.n.join() === '100,100' && bk.ac.join() === 'c172,c172' && bk.st.lessons === 274 && bk.st.books === 14,
-        `${T}: Object.keys(LESSONS)[0] is "itf", the 14 library books first, then the two Cessna books of 100 lessons; dlStats() still 274 / 14 ${JSON.stringify([bk.k.slice(-3), bk.n, bk.st])}`);
+      ok(bk.k[0] === 'itf' && bk.k.join() === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && bk.l.join() === bk.k.join() && bk.n.join() === [CNT.ENG, CNT.PIL].join() && bk.ac.join() === 'c172,c172' && bk.st.lessons === 274 && bk.st.books === 14,
+        `${T}: Object.keys(LESSONS)[0] is "itf", the 14 library books first, then the two Cessna books; dlStats() still 274 / 14 ${JSON.stringify([bk.k.slice(-3), bk.n, bk.st])}`);
       // lesson of the day, the daily plan and the journey: no Cessna lesson here (all drafts), and the same picks as before the Cessna books
       const lod = await pg.evaluate(LOD_PROBE);
       ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `${T}: lesson of the day (730 days), the daily plan and the journey never land on a Cessna lesson under review, and keep the library's picks ${JSON.stringify(lod).slice(0, 300)}`);
@@ -101,7 +102,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(500);
       await pg.click('.top .seg [data-ac="c172"]'); await pg.waitForFunction('S.ac==="c172"', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
       const c7 = await pg.evaluate('({path:location.pathname, pressed:[...document.querySelectorAll(".top .seg [aria-pressed=true]")].map(b=>b.dataset.ac), vis:Object.keys(PARTS).filter(partVisible).length, other:Object.keys(PARTS).filter(partVisible).some(k=>!k.startsWith("c7_")), key:typeof GL!=="undefined"&&GL.dbg()?GL.dbg().key:null})');
-      ok(c7.path === '/' && JSON.stringify(c7.pressed) === '["c172"]' && c7.vis === 100 && !c7.other && (c7.key === null || c7.key === 'c172'), `${T}: the 172 button picks the Cessna inside the app, with its 100 parts ${JSON.stringify(c7)}`);
+      ok(c7.path === '/' && JSON.stringify(c7.pressed) === '["c172"]' && c7.vis === CNT.PARTS && !c7.other && (c7.key === null || c7.key === 'c172'), `${T}: the 172 button picks the Cessna inside the app, with its ${CNT.PARTS} parts ${JSON.stringify(c7)}`);
       await shot('08-c172-app');
       for (const t of ['spec', 'mat', 'learn', 'ckpt', 'fly', 'amm', 'parts']) { await pg.evaluate(`setTab(${JSON.stringify(t)})`); await pg.waitForTimeout(600); ok(await pg.evaluate(`S.tab===${JSON.stringify(t)}&&S.ac==="c172"`), `${T}: with the Cessna picked, section ${t} opens`); }
       await pg.evaluate(`document.querySelector('[data-ac="a380"]').click()`); await pg.waitForTimeout(1200); ok(await pg.evaluate('S.ac==="a380"'), `${T}: back to the A380`);
@@ -118,13 +119,13 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
         await pg.waitForSelector('#v3d'); await pg.waitForTimeout(1500);
         const hub = await pg.evaluate(() => ({ path: location.pathname, v3d: !!document.querySelector('#viewer #v3d[data-parts]'), parts: JSON.parse(document.querySelector('#v3d').dataset.parts).length,
           eng: !!document.querySelector('.hero a[href="/c172/lessons/#engineer"]'), pil: !!document.querySelector('.hero a[href="/c172/lessons/#pilot"]'), viewer: !!document.querySelector('.hero a[href="#viewer"]'), list: document.querySelectorAll('#viewer details .items li').length }));
-        ok(hub.path === '/c172/' && hub.v3d && hub.parts === 100 && hub.list === 100, `${T}: the section-1 card's link lands on /c172/ with the 3D viewer of 100 parts ${JSON.stringify(hub)}`);
+        ok(hub.path === '/c172/' && hub.v3d && hub.parts === CNT.PARTS && hub.list === CNT.PARTS, `${T}: the section-1 card's link lands on /c172/ with the 3D viewer of ${CNT.PARTS} parts ${JSON.stringify(hub)}`);
         ok(hub.eng && hub.pil && hub.viewer, `${T}: /c172/ offers the engineer and pilot lessons and the 3D viewer at the top`);
         await shot('08b-c172-hub');
         // the hub's «افتح في التطبيق» comes back to the app with the Cessna picked; ?ac= and ?tab= together open that section of it
         await Promise.all([pg.waitForURL((u) => u.pathname === '/' && u.search === '?ac=c172', { timeout: 15000 }), pg.click('.hero .toolbar a[href="/?ac=c172"]')]);
         await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
-        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===100'), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===' + CNT.PARTS), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
         await pg.goto(URL + '?ac=c172&tab=spec', { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
         ok(await pg.evaluate('S.ac==="c172"&&S.tab==="spec"'), `${T}: /?ac=c172&tab=spec opens the Cessna's specifications`);
         // the cockpit deep link (186e → 186k c7Cockpit): the Cessna's Cockpit tab on the classic panel, both hotspots lit, the first one's

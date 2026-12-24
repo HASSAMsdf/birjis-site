@@ -1,0 +1,124 @@
+{
+ "id": "pilot_seat",
+ "no": 190,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "مقعد الطيار",
+ "name_en": "Pilot seat",
+ "function_ar": "المقعد الأمامي الأيسر: يحمل الطيار ويضعه حيث يصل إلى كل أدوات التحكم ويرى ما أمامه.",
+ "function_en": "The left front seat: it carries the pilot and puts every control within reach and the view ahead in sight.",
+ "description_ar": "مقعد الطيار (Pilot seat, ATA 25) هو المقعد الأمامي الأيسر. منه تأتي المسافة إلى الدواسات، وارتفاع العين فوق اللوحة، وثبات الجسم في مكانه. لذلك يُضبط بثلاث طرق: إلى الأمام والخلف، وإلى الأعلى والأسفل، وزاوية الظهر. ولكل طريقة أداة تحت مقدمة المقعد. ينزلق المقعد على سكته (Seat rail)، ويمسكه فيها مسمار القفل (Seat lock pin) حين يدخل في ثقوبها. وهنا الخطر المعروف: إن لم يدخل المسمار فقد ينزلق المقعد إلى الخلف مع تسارع الإقلاع، فتبتعد القدم عن الدواسة، وتشد اليد عجلة التحكم دون قصد. وللمقعد مسند رأس، وحزام للحوض والكتف. مثال من الورشة: يكتب طيار «المقعد يتحرك قليلاً». يجلس الفني فيه ويجرب القفل في أكثر من موضع، ثم يفحص ثقوب السكة؛ فالحركة الصغيرة قد تأتي من مسمار مهترئ أو من ثقب صار بيضاوياً.",
+ "description_en": "The pilot seat (ATA 25) is the left front seat. It decides the distance to the pedals, the height of the eye above the panel, and how firmly the body stays in place. So it adjusts in three ways: forward and back, up and down, and the angle of the back. Each has its own control under the front of the seat. The seat slides on its rail, and the seat lock pin holds it there when it enters the rail holes. Here is the known danger: if the pin has not entered, the seat may slide back with the takeoff acceleration, the foot moves away from the pedal, and the hand pulls the control wheel without meaning to. The seat has a headrest, and a belt for the lap and the shoulder. A shop example: a pilot writes \"the seat moves a little\". The technician sits in it, tries the lock in more than one position, and then inspects the rail holes; a small movement can come from a worn pin or from a hole that has become oval.",
+ "location_ar": "في مقدمة المقصورة على اليسار، خلف لوحة العدادات وبجانب باب الطيار، فوق سكته.",
+ "location_en": "At the front of the cabin on the left, behind the instrument panel and beside the pilot's door, on its rail.",
+ "mesh_nodes": [
+  "pilot_seat"
+ ],
+ "camera": {
+  "pos": [
+   1.17,
+   1.95,
+   -1.74
+  ],
+  "target": [
+   0.08,
+   1.06,
+   -0.26
+  ]
+ },
+ "explode": [
+  0,
+  0.06,
+  -0.75
+ ],
+ "inspection_ar": [
+  "اجلس في المقعد وحرّكه على مداه كله: يتحرك بنعومة، ويقفل في كل موضع تجربه.",
+  "افحص مسمار القفل وثقوب السكة: المسمار يدخل كاملاً، والثقب دائري لا بيضاوي.",
+  "جرّب ضبط الارتفاع وضبط الظهر: كل أداة تعمل، والمقعد يثبت بعد تركها.",
+  "افحص الهيكل والوسائد: لا شق ولا انثناء ولا تمزق، ولا شيء ساقط تحت المقعد قرب السكة.",
+  "عند تنظيف القماش استعمل أقل ماء يكفي؛ الماء الذي يحمل أملاحاً من القماش قد يسبب تآكل الهيكل والسكة إن كانا من الألمنيوم."
+ ],
+ "inspection_en": [
+  "Sit in the seat and move it over its whole travel: it moves smoothly and locks in every position you try.",
+  "Inspect the lock pin and the rail holes: the pin goes in fully, and the hole is round, not oval.",
+  "Try the height adjustment and the back adjustment: each control works, and the seat stays firm after you let go.",
+  "Inspect the frame and the cushions: no crack, no bend, no tear, and nothing dropped under the seat near the rail.",
+  "When cleaning the fabric, use only as much water as needed; water that carries salts out of the fabric can corrode the frame and the rail if they are aluminum."
+ ],
+ "pilot_notes_ar": [
+  "اضبط المسافة أولاً، ثم الارتفاع، ثم الظهر، قبل تشغيل المحرك.",
+  "بعد كل ضبط ادفع بجسمك إلى الأمام وإلى الخلف. المقعد المقفل لا يتحرك على سكته.",
+  "قبل الإقلاع والهبوط اجعل ظهر المقعد في أقصى وضع قائم، وتأكد أن المقعد والحزام ثابتان.",
+  "إن لم يثبت المقعد فلا تطِر به، وبلّغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Adjust the distance first, then the height, then the back, before starting the engine.",
+  "After every adjustment, push with your body forward and back. A locked seat does not move on its rail.",
+  "Before takeoff and landing, set the seat back to its most upright position and make sure the seat and the belt are secure.",
+  "If the seat does not hold, do not fly with it; report it to maintenance."
+ ],
+ "related": [
+  "seats_rails",
+  "seat_position_handle",
+  "seat_height_crank",
+  "seat_recline_lever",
+  "headrest",
+  "seat_rail_stop",
+  "front_passenger_seat",
+  "belt_buckle",
+  "rudder_pedals"
+ ],
+ "lessons": [
+  "P102",
+  "P018",
+  "P071",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14; Section 4, pp. 4-11, 4-15 and 4-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22; Section 4, pp. 4-12, 4-16 and 4-22"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 and Figure 2-5"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-25; Chapter 10, pp. 10-2 and 10-13"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  },
+  {
+   "id": "SAFO10016",
+   "loc": "p. 1"
+  },
+  {
+   "id": "SAFO09002",
+   "loc": "p. 1"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "انزلاق مقعد الطيار إلى الخلف عند الإقلاع خطر معروف في هذه العائلة من الطائرات.",
+   "reason": "SAFO 09002 يتكلم عن انزلاق المقاعد في الطرازات الأقدم، وSAFO 10016 عن خروج المقعد من سكته في الإقلاع والهبوط ويذكر 172؛ ولا يسمي أي منهما 172S. أثر الانزلاق على القدم واليد استنتاج."
+  },
+  {
+   "claim_ar": "شكل المقعد ومقاساته في المجسّم.",
+   "reason": "الشكل مبسّط من الرسم والصور؛ الدليل يصف الضبط ولا يعطي مقاسات."
+  },
+  {
+   "claim_ar": "مادة هيكل المقعد وسكته.",
+   "reason": "GEN يتكلم عن الألمنيوم في مقاعد الطائرات عموماً؛ مادة مقعد 172S تُطابق مع دليل الصيانة."
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "id": "E106",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 106,
+ "title_ar": "انتقال الحرارة: التوصيل والحمل والإشعاع",
+ "title_en": "Heat transfer: conduction, convection and radiation",
+ "ata": [
+  "71",
+  "78",
+  "21"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تفرّق بين التوصيل والحمل والإشعاع بمثال من السيسنا لكل واحد.",
+  "أن تتبع حرارة الاحتراق من داخل الأسطوانة حتى الهواء الخارج من الغطاء.",
+  "أن تشرح لماذا للأسطوانة زعانف، ولماذا هي من معدن يوصّل جيداً.",
+  "أن تختار كيف توقف الحرارة حين لا تريدها: عازل، أو لوح حاجز، أو هواء."
+ ],
+ "objectives_en": [
+  "Tell conduction, convection and radiation apart, with an example from the Cessna for each.",
+  "Follow the heat of combustion from inside the cylinder to the air that leaves the cowling.",
+  "Explain why a cylinder has fins, and why they are made of a metal that conducts well.",
+  "Choose how to stop heat where you do not want it: an insulator, a screen or air."
+ ],
+ "summary_ar": "الحرارة تمشي من الساخن إلى البارد بثلاث طرق: باللمس، ومع هواء يتحرك، وبأشعة تعبر الفراغ. وفي محرك السيسنا تعمل الثلاث معاً، ومن يفهمها يعرف لماذا للأسطوانة زعانف وللعادم حاجز.",
+ "summary_en": "Heat travels from hot to cold in three ways: by touch, with moving air, and by rays that cross empty space. In the engine of the Cessna all three work together, and whoever understands them knows why the cylinder has fins and the exhaust has a screen.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "أين تذهب الحرارة؟",
+   "heading_en": "Where does the heat go?",
+   "text": "في كل ثانية يحترق وقود داخل أسطوانات السيسنا، ومعظم طاقته لا يصل إلى المروحة، بل يصير حرارة. لو بقيت هذه الحرارة في المعدن لتلف المحرك في وقت قصير. نصفها تقريباً يخرج مع العادم، والباقي يدخل في جدران المحرك ويجب أن يخرج منها. فمن أي طريق يخرج؟",
+   "text_en": "Every second fuel burns inside the cylinders of the Cessna, and most of its energy never reaches the propeller but becomes heat. If this heat stayed in the metal, the engine would soon be ruined. About half of it leaves with the exhaust, and the rest goes into the walls of the engine and has to get out of them. By which road does it leave?"
+  },
+  {
+   "type": "text",
+   "heading": "قاعدة واحدة قبل الطرق الثلاث",
+   "heading_en": "One rule before the three ways",
+   "text": "الحرارة (Heat) طاقة، وهي تنتقل دائماً من الأسخن إلى الأبرد. لا يوجد شيء اسمه «برد يدخل»: حين تلمس مروحة باردة في الشتاء، الحرارة تخرج من يدك. وكلما كبر الفرق بين الجسمين أسرع الانتقال. إذا تساوت حرارتهما توقف.",
+   "text_en": "Heat is energy, and it always moves from the hotter to the colder. There is no such thing as \"cold coming in\": when you touch a cold propeller in winter, heat leaves your hand. The larger the difference between the two bodies, the faster the transfer. When their temperatures are equal, it stops."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث طرق في محرك واحد",
+   "heading_en": "Three ways in one engine",
+   "text": "التوصيل (Conduction) انتقال باللمس داخل المادة أو بين جسمين متلامسين: جزيئات تهتز بشدة تهز جاراتها، وتمر الطاقة من واحدة إلى التي تليها. هكذا تعبر الحرارة جدار الأسطوانة (Cylinder) إلى أطراف زعانف التبريد (Cooling fins).\n\nالحمل الحراري (Convection) انتقال مع سائل أو غاز يتحرك. يلمس الهواء الزعنفة فيسخن، ثم يمضي بالحرارة ويأتي مكانه هواء بارد. إن تحرك الهواء وحده لأن الساخن يرتفع فهو حمل طبيعي، وإن دفعته مروحة أو سرعة الطائرة فهو حمل قسري. محرك السيسنا يعيش على النوع الثاني.\n\nالإشعاع (Radiation) موجات تخرج من كل جسم ساخن، تسير بسرعة الضوء في خط مستقيم، ولا تحتاج إلى مادة تحملها. هكذا تصل حرارة الشمس إلى مقصورة الطائرة، وهكذا يسخّن أنبوب العادم سلكاً قريباً منه من غير أن يلمسه. ولأنها تسير في خط مستقيم يوقفها لوح تضعه بينهما.",
+   "text_en": "Conduction is transfer by touch, inside a material or between two bodies in contact: molecules that shake hard shake their neighbors, and the energy passes from one to the next. This is how heat crosses the wall of the cylinder to the tips of the cooling fins.\n\nConvection is transfer with a liquid or a gas that moves. The air touches the fin, warms up, goes away with the heat, and cold air takes its place. If the air moves by itself because hot air rises, it is natural convection; if a propeller or the speed of the aircraft pushes it, it is forced convection. The engine of the Cessna lives on the second kind.\n\nRadiation is waves that leave every hot body, travel at the speed of light in a straight line and need no material to carry them. This is how the heat of the sun reaches the cabin, and how an exhaust pipe heats a wire near it without touching it. Because the waves go in a straight line, a plate placed between the two stops them."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "heat_ways",
+   "caption": "أسطوانة تنظر إليها من طرفها، وبجانبها أنبوب عادم قرب سلك. الأصفر ساخن.",
+   "caption_en": "A cylinder seen from its end, and an exhaust pipe near a wire. Amber is hot.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.24,
+     "text": "توصيل: جزيئات المعدن الساخنة تهز جاراتها، فتصل الحرارة من الغاز إلى طرف الزعنفة.",
+     "text_en": "Conduction: hot metal molecules shake their neighbors, and the heat gets from the gas to the tip of the fin."
+    },
+    {
+     "at": 0.27,
+     "show": 0.52,
+     "text": "حمل: هواء بارد يمر بين الزعانف ويخرج دافئاً، فتبرد أطرافها.",
+     "text_en": "Convection: cold air passes between the fins and leaves warm, so their tips cool."
+    },
+    {
+     "at": 0.55,
+     "show": 0.76,
+     "text": "إشعاع: أشعة تخرج من أنبوب العادم في خطوط مستقيمة وتسخّن سلكاً لا يلمسه.",
+     "text_en": "Radiation: rays leave the exhaust pipe in straight lines and heat a wire that it does not touch."
+    },
+    {
+     "at": 0.78,
+     "show": 1,
+     "text": "ضع لوحاً بينهما فتتوقف الأشعة عنده ويبرد السلك.",
+     "text_en": "Put a plate between them: the rays stop there and the wire cools."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "طريق الحرارة: جدار الأسطوانة وزعانفها، ثم الهواء الذي توجهه الحواجز",
+   "label_en": "The road of the heat: the cylinder wall and its fins, then the air that the baffles guide",
+   "parts": [
+    "cylinder_assembly",
+    "intercylinder_baffle",
+    "cowling_baffling"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "المواد ليست سواء",
+   "heading_en": "Materials are not equal",
+   "text": "الألمنيوم يوصّل الحرارة نحو ثلاثة أمثال ما يوصّله الحديد، لذلك تُصنع منه رؤوس الأسطوانات وزعانفها، والنحاس أفضل منه. السوائل أضعف من المعادن، والغازات أضعف من الجميع. ومن هنا سران: الهواء الساكن عازل ممتاز، ولهذا تعمل مواد العزل بحبس الهواء في داخلها. والهواء المتحرك مبرّد ممتاز، لأنه لا يعتمد على التوصيل بل يحمل الحرارة ويذهب.\n\nوللزعانف سبب آخر: هي تكبّر السطح الذي يلمسه الهواء أضعافاً. إن انكسر منها جزء كبير أو سدّتها الأوساخ ظهرت بقعة ساخنة في الأسطوانة، ودرس التبريد E070 يشرح كيف توجه الحواجز الهواء إلى الزعانف.",
+   "text_en": "Aluminum conducts heat about three times as well as iron, which is why cylinder heads and their fins are made of it, and copper is better still. Liquids are poorer than metals, and gases are the poorest of all. Two secrets follow. Still air is an excellent insulator, and this is why insulating materials work by trapping air inside them. And moving air is an excellent coolant, because it does not rely on conduction: it takes the heat and goes.\n\nThe fins have another reason: they make the surface that the air touches many times larger. If a large part of them is broken off or blocked with dirt, a hot spot appears on the cylinder, and the cooling lesson E070 explains how the baffles guide the air to the fins."
+  },
+  {
+   "type": "text",
+   "heading": "مثال كامل: تدفئة المقصورة",
+   "heading_en": "A complete example: cabin heat",
+   "text": "تتبع الحرارة في السيسنا إلى قدمي الطيار. الغاز الساخن يلمس جدار كاتم صوت العادم (Muffler)، فتعبر الحرارة الجدار بالتوصيل. حول الكاتم غلاف التسخين (Heat shroud)، وبينهما هواء نقي من الخارج يمر على الجدار فيأخذ الحرارة. ثم يحملها في الأنبوب إلى المقصورة: هذا حمل قسري.\n\nالهواء والعادم لا يلتقيان أبداً، فالحرارة وحدها تعبر المعدن. لكن شقاً صغيراً في الجدار يسمح للغاز السام أن يعبر معها، ولهذا يُفحص هذا الجزء بعناية. راجع الدرس E081.",
+   "text_en": "Follow the heat in the Cessna to the pilot's feet. The hot gas touches the wall of the exhaust muffler, and the heat crosses the wall by conduction. Around the muffler there is a heat shroud, and between the two, clean outside air passes over the wall and picks the heat up. Then it carries the heat through the duct to the cabin: this is forced convection.\n\nThe air and the exhaust never meet; only the heat crosses the metal. But a small crack in the wall lets the poisonous gas cross with it, and this is why this part is inspected with care. See lesson E081."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المعدن الساخن لا يغيّر شكله",
+   "title_en": "Hot metal looks the same",
+   "text": "بعد إطفاء المحرك يتوقف الحمل القسري وتبقى الحرارة في المعدن وقتاً طويلاً. قرّب ظهر يدك من جانب أنبوب العادم بلا لمس: الدفء الذي تشعر به إشعاع يحذّرك. وإن لم تشعر بشيء فلا تعدّ ذلك إذناً باللمس، بل انتظر حتى يبرد المعدن.",
+   "text_en": "After the engine stops, forced convection stops too, and the heat stays in the metal for a long time. Bring the back of your hand near the side of the exhaust pipe without touching: the warmth you feel is radiation warning you. Feeling nothing is not a permission to touch; wait until the metal has cooled."
+  },
+  {
+   "type": "check",
+   "q_ar": "ضمادة عزل حول أنبوب ساخن انضغطت وتبللت بالزيت. هل تعزل كما كانت؟",
+   "q_en": "An insulating wrap around a hot pipe is crushed and soaked with oil. Does it insulate as before?",
+   "a_ar": "لا. كانت تعزل بالهواء المحبوس فيها. الضغط أخرج الهواء، والزيت حلّ محله، والسائل يوصّل أفضل من الهواء.",
+   "a_en": "No. It insulated by the air trapped in it. The crushing pushed the air out, oil took its place, and a liquid conducts better than air."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تقول إن البرد يدخل. الحرارة هي التي تخرج.\n\nثانياً: أن تظن أن الهواء موصّل جيد لأنه يبرّد المحرك. هو يبرّد لأنه يتحرك.\n\nثالثاً: أن تبعد السلك عن العادم قليلاً وتظنه آمناً. الإشعاع لا يحتاج إلى لمس.\n\nرابعاً: أن تخلط بين الحرارة (Heat) ودرجة الحرارة (Temperature). الأولى طاقة تنتقل، والثانية قياس، ودرسها E107.",
+   "text_en": "First: saying that the cold comes in. It is the heat that goes out.\n\nSecond: thinking that air is a good conductor because it cools the engine. It cools because it moves.\n\nThird: moving a wire a little away from the exhaust and thinking it is safe. Radiation needs no touch.\n\nFourth: mixing up heat and temperature. The first is energy that moves, the second is a measurement, and its lesson is E107."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الحرارة تنتقل من الأسخن إلى الأبرد: توصيل باللمس، وحمل مع هواء أو سائل يتحرك، وإشعاع في خط مستقيم بلا وسيط. في الأسطوانة توصيل إلى الزعانف ثم حمل مع الهواء. أوقف التوصيل بعازل، والإشعاع بلوح، وساعد الحمل بهواء يتحرك.",
+   "text_en": "Heat moves from the hotter to the colder: conduction by touch, convection with moving air or liquid, and radiation in a straight line with nothing in between. In the cylinder it is conduction to the fins and then convection with the air. Stop conduction with an insulator and radiation with a plate, and help convection with moving air."
+  }
+ ],
+ "key_terms": [
+  "conduction",
+  "convection",
+  "thermal_radiation",
+  "cooling_fins",
+  "muffler",
+  "heat_shroud"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cylinder_assembly",
+  "intercylinder_baffle",
+  "cowling_baffling",
+  "muffler_heat_shroud",
+  "tailpipe",
+  "firewall"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "كيف تصل الحرارة من داخل الأسطوانة إلى طرف الزعنفة؟",
+   "q_en": "How does heat get from inside the cylinder to the tip of the fin?",
+   "choices_ar": [
+    "بالإشعاع عبر الهواء",
+    "بالتوصيل داخل المعدن",
+    "بالحمل الطبيعي",
+    "مع الوقود"
+   ],
+   "choices_en": [
+    "By radiation through the air",
+    "By conduction inside the metal",
+    "By natural convection",
+    "With the fuel"
+   ],
+   "answer": 1,
+   "explain_ar": "داخل المعدن تهز الجزيئات جاراتها وتمر الطاقة من واحدة إلى أخرى.",
+   "explain_en": "Inside the metal the molecules shake their neighbors, and the energy passes from one to the next."
+  },
+  {
+   "q_ar": "ماذا يحدث للزعانف إذا توقف الهواء حول الأسطوانة والمحرك يعمل؟",
+   "q_en": "What happens to the fins if the air around the cylinder stops while the engine runs?",
+   "choices_ar": [
+    "تبرد أسرع لأن الهواء عازل",
+    "لا يتغير شيء، فالمعدن يوصّل",
+    "ينتقل البرد إلى داخل الأسطوانة",
+    "تسخن لأن الحمل الذي يأخذ حرارتها توقف"
+   ],
+   "choices_en": [
+    "They cool faster because air is an insulator",
+    "Nothing changes, because the metal conducts",
+    "Cold moves into the cylinder",
+    "They get hot, because the convection that took their heat away has stopped"
+   ],
+   "answer": 3,
+   "explain_ar": "التوصيل ما زال يجلب الحرارة إلى الزعانف، ولا أحد يحملها بعيداً.",
+   "explain_en": "Conduction still brings heat to the fins, and nothing carries it away."
+  },
+  {
+   "q_ar": "سلك يمر قرب أنبوب العادم ولا يلمسه، وغلافه يذوب. ما أفضل تفسير وحل؟",
+   "q_en": "A wire passes near the exhaust pipe without touching it, and its cover is melting. What is the best explanation and cure?",
+   "choices_ar": [
+    "إشعاع، والحل لوح حاجز وإبعاد السلك",
+    "توصيل، والحل دهان السلك",
+    "كهرباء زائدة حتماً",
+    "لا تفسير، فالسلك لا يلمس الأنبوب"
+   ],
+   "choices_en": [
+    "Radiation; the cure is a screen, and moving the wire away",
+    "Conduction; the cure is painting the wire",
+    "Certainly too much current",
+    "No explanation, since the wire does not touch the pipe"
+   ],
+   "answer": 0,
+   "explain_ar": "الإشعاع يسير في خط مستقيم بلا وسيط، واللوح يقطعه.",
+   "explain_en": "Radiation travels in a straight line with nothing in between, and a plate cuts it off."
+  },
+  {
+   "q_ar": "لماذا تحبس مواد العزل هواءً ساكناً؟",
+   "q_en": "Why do insulating materials trap still air?",
+   "choices_ar": [
+    "لأن الهواء الساكن يحمل الحرارة بعيداً",
+    "لأن الهواء أثقل من المعدن",
+    "لأن الهواء موصّل ضعيف جداً حين لا يتحرك",
+    "لأن الهواء يعكس الضوء"
+   ],
+   "choices_en": [
+    "Because still air carries the heat away",
+    "Because air is heavier than metal",
+    "Because air is a very poor conductor when it does not move",
+    "Because air reflects light"
+   ],
+   "answer": 2,
+   "explain_ar": "الغازات أضعف الموصّلات، وحبسها يمنع الحمل أيضاً.",
+   "explain_en": "Gases are the poorest conductors, and trapping them prevents convection too."
+  },
+  {
+   "q_ar": "في تدفئة المقصورة، ما الذي يعبر جدار كاتم الصوت السليم؟",
+   "q_en": "In the cabin heating, what crosses the wall of a sound muffler?",
+   "choices_ar": [
+    "الحرارة وحدها",
+    "العادم والهواء معاً",
+    "الهواء النقي نحو العادم",
+    "الوقود غير المحترق"
+   ],
+   "choices_en": [
+    "Only the heat",
+    "The exhaust and the air together",
+    "The clean air toward the exhaust",
+    "The unburned fuel"
+   ],
+   "answer": 0,
+   "explain_ar": "الحرارة تعبر المعدن بالتوصيل، والغازان يبقيان منفصلين ما دام الجدار سليماً.",
+   "explain_en": "Heat crosses the metal by conduction, and the two gases stay apart as long as the wall is sound."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-18 to 5-21"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-32 to 6-33"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-23"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

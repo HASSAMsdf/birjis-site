@@ -1,0 +1,299 @@
+{
+ "id": "P108",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 108,
+ "title_ar": "دورات الاستطلاع والنظر خارج القمرة",
+ "title_en": "Clearing turns and looking outside",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يشرح لماذا لا يكفي النظر إلى الأمام قبل المناورة.",
+  "أن ينفذ دورتي استطلاع متعاكستين في 172S بالترتيب الصحيح.",
+  "أن يرفع الجناح ويسمي ما نظر إليه بصوت مسموع قبل كل انعطاف.",
+  "أن يعرف متى يستطلع في الصعود والنزول والطيران المستوي، ومتى يلغي المناورة."
+ ],
+ "objectives_en": [
+  "Explain why looking ahead is not enough before a maneuver.",
+  "Fly two opposite clearing turns in the 172S in the right order.",
+  "Raise the wing and call out what has been looked at before every turn.",
+  "Know when to clear in climbs, descents and level flight, and when to cancel the maneuver."
+ ],
+ "summary_ar": "كيف تتأكد أن السماء حولك خالية قبل أي مناورة في 172S: ترفع الجناح وتنظر، ثم تدور ربع دورة وتعود بربع دورة، وتقول بصوت مسموع ما رأيت. وماذا تفعل إن وجدت طائرة.",
+ "summary_en": "How to make sure that the sky around you is empty before any maneuver in the 172S: raise the wing and look, then make a quarter turn and a quarter turn back, and say aloud what you have seen. And what to do if you find another airplane.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أنت على وشك أن تتدرب على الطيران البطيء. ستبطئ وتغير ارتفاعك قليلاً، وعينك ستنشغل بالسرعة. الجو صافٍ وما أمامك خالٍ. لكن طائرة أسرع منك تقترب من خلف ذيلك على ارتفاعك، ولم ترها لأنك لم تنظر إلى هناك.\n\nالمناورة تأخذك إلى مكان لم تكن ذاهباً إليه، فلا بد أن تعرف قبلها أنه خالٍ. هذا عمل دورة الاستطلاع (Clearing turn)، وتسمى أيضاً منعطف الاستطلاع. كيف تتحرك عينك في المسح شرحه الدرس P068؛ هنا نتعلم كيف تحرك الطائرة لتكشف ما لا تصل إليه عينك.",
+   "text_en": "You are about to practice slow flight. You will slow down and your altitude will change a little, and your eyes will be busy with the airspeed. The weather is clear and there is nothing ahead. But a faster airplane is coming up behind your tail at your altitude, and you have not seen it because you have not looked there.\n\nA maneuver takes you to a place where you were not going, so you must know beforehand that it is empty. This is the job of the clearing turn. How the eyes move in a scan is explained in lesson P068; here we learn how to move the airplane so that it uncovers what your eyes cannot reach."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تخفي عنك 172S؟",
+   "heading_en": "What does the 172S hide from you?",
+   "text": "جناحها عالٍ، فيحجب ما فوقه في الطيران المستوي. وحين تميل ينزل الجناح الذي في جهة الانعطاف فيحجب المكان الذي أنت ذاهب إليه. غطاء المحرك يحجب ما تحت الأنف، ويحجب ما أمامك حين يرتفع الأنف في الصعود. وخلف ذيلك تكاد لا ترى شيئاً من مقعدك. وأعمدة الزجاج الأمامي تكفي لإخفاء طائرة بعيدة كاملة، فحرّك رأسك قليلاً وأنت تنظر.",
+   "text_en": "Its wing is high, so in level flight it hides what is above it. When you bank, the wing on the side of the turn goes down and hides the place where you are going. The cowling hides what is under the nose, and it hides what is ahead when the nose is up in a climb. Behind your tail you can see almost nothing from your seat. And the posts of the windshield are enough to hide a whole distant airplane, so move your head a little while you look."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الجناح العالي والزجاج الأمامي وغطاء المحرك، وهي ما يحجب نظرك",
+   "label_en": "Show on the airplane: the high wing, the windshield and the cowling, which block your view",
+   "parts": [
+    "wing",
+    "windshield",
+    "cowling_baffling"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "دورتان متعاكستان قبل المناورة",
+   "title_en": "Two opposite turns before the maneuver",
+   "items": [
+    "ارفع الجناح الذي في جهة الانعطاف قليلاً، وانظر تحته، وقل: «خالٍ يساراً».",
+    "انعطف ربع دورة إلى اليسار بميلان خفيف أو متوسط، وعينك تسبق الأنف.",
+    "وأنت تنعطف امسح أمامك، ثم فوقك وتحتك، ثم ما كان خلف ذيلك وصار الآن على جانبك.",
+    "ارفع الجناح الأيمن وانظر، وقل: «خالٍ يميناً»، ثم عد بربع دورة إلى اتجاهك الأول.",
+    "ابدأ المناورة فوراً. إن تأخرت أعد الاستطلاع، لأن السماء تتغير."
+   ],
+   "items_en": [
+    "Raise the wing on the side of the turn a little, look under it, and say “clear left”.",
+    "Make a quarter turn to the left with a shallow or medium bank, your eyes ahead of the nose.",
+    "While you turn, scan ahead, then above and below, and then what was behind your tail and is now beside you.",
+    "Raise the right wing, look, say “clear right”, and come back to your first heading with a quarter turn.",
+    "Start the maneuver at once. If you wait, clear again, because the sky changes."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "عادة، وليست رقماً ثابتاً",
+   "title_en": "A habit, not a fixed number",
+   "text": "كتيب الطيران AFH يذكر أن بعض برامج التدريب تشترط ربعَي دورة متعاكسين قبل كل مناورة، وأن غيرها يستعمل طريقة أخرى. المهم هو النتيجة: أن تعرف أن المكان الذي ستذهب إليه خالٍ. اتبع طريقة مدربك.",
+   "text_en": "The Airplane Flying Handbook says that some training programs require two opposite quarter turns before every maneuver, and that others use another method. What counts is the result: that you know the place where you are going to be empty. Follow your instructor's method."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "clearing_turns",
+   "caption": "ربع دورة يكشف ما كان خلف الذيل",
+   "caption_en": "A quarter turn uncovers what was behind the tail",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "في الطيران المستوي تصل عينك إلى الأمام والجانبين. ما خلف الذيل يبقى دون نظر.",
+     "text_en": "In level flight your eyes reach ahead and to both sides. What is behind the tail stays unseen."
+    },
+    {
+     "at": 0.095,
+     "show": 0.2,
+     "text": "قبل الانعطاف يساراً: ارفع الجناح الأيسر قليلاً وانظر تحته، وقل «خالٍ يساراً».",
+     "text_en": "Before a left turn: raise the left wing a little, look under it, and say “clear left”."
+    },
+    {
+     "at": 0.23,
+     "show": 0.42,
+     "text": "ربع دورة إلى اليسار: صار ما كان خلفك على جانبك، وظهرت فيه طائرة.",
+     "text_en": "A quarter turn to the left: what was behind you is now beside you, and an airplane has appeared in it."
+    },
+    {
+     "at": 0.465,
+     "show": 0.605,
+     "text": "لا تبدأ المناورة. انتظر حتى تمر الطائرة من خلفك وتبتعد.",
+     "text_en": "Do not start the maneuver. Wait until the airplane has passed behind you and moved away."
+    },
+    {
+     "at": 0.615,
+     "show": 0.655,
+     "text": "ارفع الجناح الأيمن وانظر، ثم ارجع بربع دورة إلى اتجاهك الأول.",
+     "text_en": "Raise the right wing and look, and then come back to your first heading with a quarter turn."
+    },
+    {
+     "at": 0.67,
+     "show": 1,
+     "text": "نظرت إلى الدائرة كلها حولك. الآن فقط ابدأ المناورة.",
+     "text_en": "You have looked at the whole circle around you. Only now start the maneuver."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في غير المناورات أيضاً",
+   "heading_en": "Not only before maneuvers",
+   "text": "في الصعود والنزول الطويلين يوصي AIM بميلانات لطيفة يميناً ويساراً، بقدر يبقي المسح مستمراً. في الصعود تكشف ما أخفاه الأنف المرتفع، وفي النزول تكشف ما تحتك. وفي الطيران المستوي الطويل اكسر الخط المستقيم كل فترة لتنظر. ويسبق الاستطلاع كل انعطاف، مهما كان صغيراً، وكل تدريب على الطيران البطيء أو الانهيار الهوائي (Stall). وقبل أن تدخل المدرج امسح طريق الاقتراب.\n\nلا تدخل دائرة المطار وأنت تنزل: قد تكون فوق طائرة لا تراك ولا تراها. وقرب محطات الملاحة وحيث تلتقي الطرق ضاعف انتباهك.\n\nويطلب AIM من المتدرب أن يقول ما ينظر إليه بصوت مسموع: خالٍ يساراً، يميناً، فوق، تحت. فالكلام يذكّرك بأن تنظر فعلاً.",
+   "text_en": "In long climbs and descents the AIM recommends gentle banks to the left and right, often enough to keep the scan going. In a climb they uncover what the raised nose hides; in a descent they uncover what is below you. In long level flight, break the straight line from time to time and look. Clearing also comes before every turn, however small, and before every practice of slow flight or of a stall. Before you enter the runway, scan the approach path.\n\nDo not enter the traffic pattern while descending: you may be above an airplane that does not see you and that you do not see. Near navigation stations and where routes meet, be twice as attentive.\n\nThe AIM also asks students to say aloud what they are looking at: clear left, right, above, below. Speaking aloud reminds you to really look."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الشاشة متعددة الوظائف التي قد تعرض الحركة، ومؤشر الوضع الأفقي لتحفظ اتجاهك الأول",
+   "label_en": "Show in the cockpit: the multi-function display, which may show traffic, and the horizontal situation indicator, to remember your first heading",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd",
+    "hsi"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "في منتصف ربع الدورة الأول رأيت طائرة على يسارك على ارتفاعك. ماذا تفعل بالمناورة؟",
+   "q_en": "In the middle of the first quarter turn you see an airplane on your left at your altitude. What do you do about the maneuver?",
+   "a_ar": "لا أبدأها. أخبر مدربي بمكانها، وأبتعد عن طريقها مع مراعاة أولوية المرور، ولا أرفع عيني عنها حتى تبتعد. ثم أعيد الاستطلاع من أوله، فقد تكون معها طائرة أخرى.",
+   "a_en": "I do not start it. I tell my instructor where it is, keep out of its way with regard to right-of-way, and do not take my eyes off it until it is gone. Then I clear again from the beginning, because another one may be with it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تدور ربع دورة وعينك على مؤشر الاتجاه، فتكون قد دُرت ولم تنظر. وأن تنعطف قبل أن ترفع الجناح. وأن تستطلع ثم تتحدث دقائق وتبدأ بعدها. وأن تنسى ما تحتك قبل مناورة تفقد فيها ارتفاعاً. وأن تكتفي بشاشة الحركة: ليست كل طائرة تظهر عليها.",
+   "text_en": "Making the quarter turn with your eyes on the heading indicator, so that you have turned and not looked. Turning before raising the wing. Clearing, then talking for some minutes and starting after that. Forgetting what is below you before a maneuver that loses altitude. Relying on the traffic display alone: not every airplane appears on it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ما لا تراه من مقعدك تكشفه بتحريك الطائرة. ارفع الجناح وانظر، در ربع دورة، ارفع الآخر وانظر، عد بربع دورة، ثم ابدأ فوراً. قل ما رأيت بصوت مسموع، وألغِ إن رأيت طائرة. والطريقة المعتمدة عندك هي طريقة مدربك ومدرستك.",
+   "text_en": "What you cannot see from your seat, you uncover by moving the airplane. Raise the wing and look, make a quarter turn, raise the other wing and look, come back with a quarter turn, and then start at once. Say aloud what you have seen, and cancel if you see an airplane. The method to use is the one of your instructor and your school."
+  }
+ ],
+ "key_terms": [
+  "clearing_turn",
+  "see_and_avoid",
+  "scanning",
+  "right_of_way",
+  "traffic_advisory",
+  "ads_b",
+  "windshield",
+  "cowling"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing",
+  "windshield",
+  "cowling_baffling"
+ ],
+ "cockpit": [
+  "mfd",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تدور ربع دورة ولا تكتفي بالالتفات برأسك؟",
+   "q_en": "Why make a quarter turn and not just turn your head?",
+   "choices_ar": [
+    "ليعتاد الراكب على الميلان",
+    "لأن ما خلف الذيل يصير بعدها على جانبك حيث تراه",
+    "لتخفض السرعة قبل المناورة",
+    "لتبرد المحرك"
+   ],
+   "choices_en": [
+    "So that the passenger gets used to the bank",
+    "Because what is behind the tail is then beside you, where you can see it",
+    "To reduce the airspeed before the maneuver",
+    "To cool the engine"
+   ],
+   "answer": 1,
+   "explain_ar": "ما خلفك لا يصل إليه نظرك من المقعد. تدوير الطائرة ينقله إلى نافذتك الجانبية.",
+   "explain_en": "Your eyes cannot reach what is behind you from the seat. Turning the airplane moves it into your side window."
+  },
+  {
+   "q_ar": "ستنعطف يساراً في 172S. ماذا ترفع أولاً، ولماذا؟",
+   "q_en": "You are going to turn left in the 172S. What do you raise first, and why?",
+   "choices_ar": [
+    "الأنف، لأرى فوق الغطاء",
+    "الجناح الأيمن، لأنه الأبعد عني",
+    "القلّابات، لأنها تحجب النظر",
+    "الجناح الأيسر، لأنه سينزل ويحجب جهة الانعطاف"
+   ],
+   "choices_en": [
+    "The nose, to see over the cowling",
+    "The right wing, because it is farther from me",
+    "The flaps, because they block the view",
+    "The left wing, because it will go down and hide the side of the turn"
+   ],
+   "answer": 3,
+   "explain_ar": "في الطائرة عالية الجناح ينزل الجناح في جهة الانعطاف فوق ما تريد أن تراه. ترفعه لحظة وتنظر قبل أن تنعطف.",
+   "explain_en": "In a high-wing airplane, the wing on the side of the turn comes down over what you want to see. You raise it for a moment and look before you turn."
+  },
+  {
+   "q_ar": "أنهيت الاستطلاع، ثم شرح المدرب خطوة لعدة دقائق. ماذا تفعل قبل أن تبدأ؟",
+   "q_en": "You have finished clearing, and then the instructor explained a step for several minutes. What do you do before you start?",
+   "choices_ar": [
+    "أستطلع من جديد",
+    "أبدأ، فقد استطلعت",
+    "أنظر إلى شاشة الحركة فقط",
+    "أزيد السرعة لأقطع المنطقة"
+   ],
+   "choices_en": [
+    "I clear again",
+    "I start, because I have cleared",
+    "I look only at the traffic display",
+    "I go faster to leave the area"
+   ],
+   "answer": 0,
+   "explain_ar": "الطائرات تتحرك بسرعة. ما كان خالياً قبل دقائق قد لا يكون خالياً الآن.",
+   "explain_en": "Airplanes move fast. What was empty some minutes ago may not be empty now."
+  },
+  {
+   "q_ar": "في صعود طويل في جو صافٍ، ما الذي يوصي به AIM؟",
+   "q_en": "In a long climb in clear weather, what does the AIM recommend?",
+   "choices_ar": [
+    "أن تنظر إلى السرعة فقط حتى تستوي",
+    "أن ترفع الأنف أكثر لتصل أسرع",
+    "ميلانات لطيفة يميناً ويساراً مع مسح مستمر",
+    "أن تطفئ الأضواء لترى أفضل"
+   ],
+   "choices_en": [
+    "Look only at the airspeed until you level off",
+    "Raise the nose more, to get there sooner",
+    "Gentle banks left and right with a continuous scan",
+    "Switch off the lights to see better"
+   ],
+   "answer": 2,
+   "explain_ar": "الأنف المرتفع يحجب ما أمامك. الميلان اللطيف في الجهتين يكشفه، والمسح لا ينقطع.",
+   "explain_en": "The raised nose hides what is ahead. A gentle bank to each side uncovers it, and the scan does not stop."
+  },
+  {
+   "q_ar": "ما فائدة أن تقول «خالٍ يساراً» بصوت مسموع؟",
+   "q_en": "What is the use of saying “clear left” aloud?",
+   "choices_ar": [
+    "يسمعك المراقب ويسمح لك",
+    "تذكّرك بأن تنظر فعلاً، ويعرف مدربك ما نظرت إليه",
+    "شرط لتشغيل الطيار الآلي",
+    "لا فائدة منها"
+   ],
+   "choices_en": [
+    "The controller hears you and gives you permission",
+    "It makes you really look, and your instructor knows what you have looked at",
+    "It is a condition for switching on the autopilot",
+    "It has no use"
+   ],
+   "answer": 1,
+   "explain_ar": "الكلمة تربط العادة بالنظر، وتكشف للمدرب جهة نسيتها.",
+   "explain_en": "The word ties the habit to the look, and shows your instructor which side you have forgotten."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 1, pp. 1-10 to 1-12 (see and avoid, blind spots, clearing procedures and clearing turns)"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-4-15, pp. 4-4-16 to 4-4-18 (visual clearing procedures: takeoff, climbs and descents, level flight, pattern entry, training calls, high-wing airplane, blind spots, ADS-B In)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, pp. 14-28 and 14-30 (clearing procedures and blind spots)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

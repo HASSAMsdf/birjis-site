@@ -1,0 +1,109 @@
+{
+ "id": "com_antenna",
+ "no": 143,
+ "section": 1,
+ "group": "O",
+ "ata": "23",
+ "name_ar": "هوائي الاتصال",
+ "name_en": "COM antenna",
+ "function_ar": "هوائيان على سقف المقصورة ترسل بهما أجهزة الاتصال كلام الطيار وتستقبل المراقبة الجوية.",
+ "function_en": "Two antennas on top of the cabin through which the communication radios send the pilot's voice and receive air traffic control.",
+ "description_ar": "هوائي الاتصال (COM antenna, ATA 23) قضيب رفيع مائل إلى الخلف على سقف المقصورة، ومنه اثنان: الأيمن لجهاز الاتصال الأول والأيسر للثاني حسب دليل طراز اللوحة الرقمية، وفيه يخدم كل هوائي الملاحة بالأقمار (GPS) أيضاً. موجات الاتصال تسير بخط النظر، فالجبل أو بدن الطائرة قد يحجبها، ولهذا فالسقف مكان جيد وللارتفاع أثر في المدى. والهوائي ليس القضيب وحده: يشرح كتاب هيكل الطائرة أن سطح الجسم المعدني تحته هو نصفه الثاني. لذلك يؤثر تآكل تحت القاعدة أو سوء التلامس في الصوت كما يؤثر كسر القضيب. مثال من الورشة: شكا طيار أن الصوت ضعيف في الجهاز الثاني وحده. بدل فتح اللوحة بدأ الفني من الخارج، فوجد المانع حول قاعدة الهوائي الأيسر متشققاً وتحته تآكل. وجود جهازين بهوائيين يساعدك على التشخيص: بدّل بينهما، فإن صلح أحدهما فالعطل في مسار الآخر.",
+ "description_en": "The COM antenna (ATA 23) is a thin rod leaning to the rear on top of the cabin, and there are two of them: the right one serves the first communication radio and the left one the second, according to the manual of the digital-panel version, in which each antenna also serves satellite navigation (GPS). Communication waves travel by line of sight, so a mountain or the airplane's own body can block them; that is why the roof is a good place and why altitude affects the range. The antenna is not the rod alone: the airframe handbook explains that the metal surface of the fuselage under it is its second half. So corrosion under the base or a poor contact affects the sound just as a broken rod does. A workshop example: a pilot complained that the sound was weak on the second radio only. Instead of opening the panel, the mechanic started outside and found the sealant around the base of the left antenna cracked, with corrosion under it. Having two radios with two antennas helps you find the fault: switch between them, and if one works well the fault is in the path of the other.",
+ "location_ar": "على سقف المقصورة بين الجناحين، واحد على كل جانب من خط الوسط، قرب مستوى الحافة الخلفية للبابين.",
+ "location_en": "On top of the cabin between the wings, one on each side of the centerline, near the level of the rear edge of the doors.",
+ "mesh_nodes": [
+  "com_antenna"
+ ],
+ "camera": {
+  "pos": [
+   0.68,
+   3.08,
+   -1.5
+  ],
+  "target": [
+   -0.42,
+   2.18,
+   0
+  ]
+ },
+ "explode": [
+  -0.05,
+  0.25,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك القاعدة وحاول تحريكها برفق: لا ارتخاء، ولا مثبت ناقصاً، ولا شق في الغلاف أو في الجلد حولها.",
+  "افحص المانع حول القاعدة: إن تشقق أو نقص دخل الماء إلى الوصلة وإلى سقف المقصورة.",
+  "ابحث عن التآكل عند القاعدة: هو يضعف الربط الكهربائي (Bonding) بين الهوائي وجلد الطائرة.",
+  "افحص القضيب بحثاً عن الانثناء والكسر، والكابل من الداخل وتثبيته ووصلته.",
+  "إضافة هوائي أو نقله تعديل على الجلد: يحتاج بيانات وتقوية وسجلاً، لا ثقباً فقط."
+ ],
+ "inspection_en": [
+  "Hold the base and try to move it gently: no looseness, no missing fastener, and no crack in the housing or in the skin around it.",
+  "Inspect the sealant around the base: if it is cracked or missing, water gets into the connector and the cabin roof.",
+  "Look for corrosion at the base: it weakens the electrical bonding between the antenna and the airplane's skin.",
+  "Inspect the rod for bending and breakage, and from the inside the cable, its support and its connector.",
+  "Adding or moving an antenna is an alteration of the skin: it needs data, reinforcement and a record, not just a hole."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الهوائيات كلها: ثابتة في مكانها وحالتها العامة سليمة.",
+  "إن ضعف الاتصال فجرّب الجهاز الثاني، ثم الارتفاع إن سمح الموقف، قبل أن تحكم أن الجهاز تعطل.",
+  "لا تمسك الهوائي ولا تسند إليه شيئاً حين تصعد لفحص الوقود فوق الجناح."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around look at all the antennas: firmly attached and in good general condition.",
+  "If communication is weak, try the second radio, then altitude if the situation allows, before you decide that the radio has failed.",
+  "Do not hold the antenna or rest anything against it when you climb up to check the fuel on top of the wing."
+ ],
+ "related": [
+  "fuselage",
+  "wing_skin",
+  "cabin_door"
+ ],
+ "lessons": [
+  "E016",
+  "E096",
+  "P032",
+  "P064",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7 (avionics support equipment: antennas)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1 (figure 1-1), Section 4 (preflight inspection) and Section 6 (equipment list)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6 (equipment list)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11 (antennas; antenna installation)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12 (antenna inspection)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بُعد الهوائيين عن خط الوسط، وارتفاع القضيب وميله وشكل القاعدة.",
+   "reason": "المكان الطولي من ذراع قائمة المعدات (Section 6)، والبعد الجانبي مقروء بالعين من رسم figure 1-1، والارتفاع قيمة تدريبية غير مؤكدة؛ يُطابق مع صور الطائرة ووثائق تركيب الهوائي."
+  },
+  {
+   "claim_ar": "في الطائرات ذات العدادات الدائرية هوائيات الاتصال وحدها وهوائي GPS منفصل.",
+   "reason": "قائمة معدات دليل 2004 تذكرها منفصلة ولا ترسم مكانها؛ التجهيز يختلف من طائرة إلى أخرى."
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "rudder_horn_balance",
+ "no": 167,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "قرن موازنة دفة الاتجاه",
+ "name_en": "Rudder balance horn",
+ "function_ar": "امتداد في أعلى دفة الاتجاه أمام خط المفصلة يحمل ثقل موازنة يقاوم الرفرفة.",
+ "function_en": "An extension at the top of the rudder ahead of the hinge line that carries a balance weight to resist flutter.",
+ "description_ar": "قرن موازنة دفة الاتجاه (Rudder balance horn, ATA 55) هو الجزء العلوي من دفة الاتجاه (Rudder, ATA 55/27) الذي يمتد إلى أمام خط المفصلة (Hinge line) فوق الزاوية الخلفية للمثبت العمودي، وهذه الزاوية مقطوعة بميل ليدخل القرن في مكانها كما يظهر في رسم الطائرة الجانبي. ويذكر دليل المعلومات أن في هذا الامتداد ثقل موازنة (Balance weight). ووظيفته مثل وظيفة قرني دفة الارتفاع: يقرّب مركز ثقل السطح من خط المفصلة أو يجعله أمامه، فلا تكبر الهزة الصغيرة في الهواء إلى رفرفة (Flutter). لكنه هنا قرن واحد في الأعلى لأن الدفة سطح واحد. وانتبه للاسم: يوجد أيضاً قرن الدفة (Rudder horn) في أسفلها، وهو ذراع تشد بها الكابلات الدفة، ولا علاقة له بالموازنة؛ فإذا قرأت في سجل الصيانة كلمة «قرن» فاعرف أيهما المقصود. وحين تتحرك الدفة يميناً يتحرك القرن يساراً خلف غطاء طرف الزعنفة، فيظهر جانبه في تيار الهواء. مثال من الورشة: بعد إصلاح قشرة الدفة برقعة صغيرة يتذكر الفني قبل التركيب أن الرقعة خلف المفصلة وأن أثرها في التوازن كبير، فلا تعود الدفة إلى الطائرة قبل فحص توازنها.",
+ "description_en": "The rudder balance horn (ATA 55) is the upper part of the rudder (ATA 55/27) that reaches ahead of the hinge line, over the rear corner of the vertical stabilizer; that corner is cut off on a slope to make room for the horn, as the side view of the airplane shows. The Information Manual states that this extension contains a balance weight. Its job is the same as that of the two elevator horns: it brings the surface's center of gravity closer to the hinge line or ahead of it, so that a small shake in the airflow does not grow into flutter. Here, though, there is one horn at the top, because the rudder is a single surface. Mind the name: there is also a rudder horn at the bottom, which is an arm by which the cables pull the rudder and has nothing to do with balance; so when you read the word \"horn\" in a maintenance record, know which one is meant. When the rudder moves right, the horn moves left behind the fin tip cap, and its side shows in the airflow. A shop example: after repairing the rudder skin with a small patch, the technician remembers before installing it that the patch is behind the hinge and has a large effect on the balance, so the rudder does not go back on the airplane before its balance is checked.",
+ "location_ar": "في أعلى دفة الاتجاه، خلف غطاء طرف الزعنفة وفوق أعلى مفصلة.",
+ "location_en": "At the top of the rudder, behind the fin tip cap and above the highest hinge.",
+ "mesh_nodes": [
+  "rudder_horn_balance"
+ ],
+ "camera": {
+  "pos": [
+   -4.61,
+   2.76,
+   -0.9
+  ],
+  "target": [
+   -5.27,
+   2.22,
+   0
+  ]
+ },
+ "explode": [
+  0.05,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "من منصة ثابتة افحص القرن: لا شقوق في قشرته، ولا برشام مرتخٍ، ولا صوت ثقل مرتخٍ عند هزّه برفق.",
+  "حرّك الدفة إلى الجهتين وتأكد أن القرن لا يلمس غطاء طرف الزعنفة ولا أعلى المثبت.",
+  "ابحث عن التآكل حول الثقل وعن ماء محبوس في الدفة، وتأكد أن فتحات التصريف مفتوحة.",
+  "بعد الطلاء أو الإصلاح لا تُركّب الدفة قبل فحص توازنها بإجراء دليل الصيانة، ولا يُضاف ثقل أو يُنزع إلا به."
+ ],
+ "inspection_en": [
+  "From a stable work stand, inspect the horn: no cracks in its skin, no loose rivets and no sound of a loose weight when it is shaken gently.",
+  "Move the rudder to both sides and make sure the horn does not touch the fin tip cap or the top of the stabilizer.",
+  "Look for corrosion around the weight and for water trapped in the rudder, and make sure the drain holes are open.",
+  "After painting or repair, do not install the rudder before its balance is checked with the maintenance manual's procedure, and do not add or remove weight except by it."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي حرّك الدفة قليلاً وانظر إلى أعلاها: القرن يتحرك عكس الحافة الخلفية ولا يحتك بشيء.",
+  "إذا لاحظت خدشاً أو انثناء في أعلى الدفة بعد الخروج من الهنجر فلا تطر قبل أن تراه الصيانة.",
+  "في الشتاء لا يكفي تنظيف سطح الدفة؛ الثلج المحبوس داخلها أو المتجمد عند القرن يغيّر توازنها."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, move the rudder a little and look at its top: the horn moves opposite to the trailing edge and rubs on nothing.",
+  "If you notice a scratch or bend at the top of the rudder after leaving the hangar, do not fly before maintenance has looked at it.",
+  "In winter, cleaning the surface of the rudder is not enough; snow trapped inside it or frozen at the horn changes its balance."
+ ],
+ "related": [
+  "rudder",
+  "fin_tip",
+  "rudder_hinge",
+  "elevator_horn_balance",
+  "vertical_stabilizer"
+ ],
+ "lessons": [
+  "E042",
+  "E046",
+  "E050",
+  "E015"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-36 to 2-38"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, para. 4-36"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقدار امتداد القرن أمام خط المفصلة وارتفاعه في المجسم.",
+   "reason": "وجوده وثقله من دليل المعلومات (Section 7)، وشكله مقدَّر من رسمي Figure 1-1 وFigure 7-1؛ الدليل لا يعطي مقاسات."
+  },
+  {
+   "claim_ar": "مادة ثقل الموازنة وطريقة تثبيته.",
+   "reason": "لم تُوجد في مصدر عام لهذه الطائرة؛ تُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "في أسفل دفة الاتجاه قرن (ذراع) تتصل به الكابلات.",
+   "reason": "من بطاقة دفة الاتجاه والدرس E050؛ يُطابق مع رسوم دليل الصيانة."
+  },
+  {
+   "claim_ar": "بروز القرن أمام خط المفصلة في المجسم أقصر مما يظهر في رسم الطائرة الجانبي.",
+   "reason": "قيس بالتقريب من صورة NAV3-IM، Figure 1-1، واختُصر حتى لا يلمس المنارة المرسومة على غطاء طرف الزعنفة؛ يُضبط مع موضع المنارة."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "strut_fairing_lower",
+ "no": 103,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "الغطاء الانسيابي السفلي للدعامة",
+ "name_en": "Lower strut fairing",
+ "function_ar": "غطاء انسيابي صغير يلف التقاء الدعامة بأسفل جسم الطائرة، فيقلل المقاومة ويخفي الوصلة تحته.",
+ "function_en": "A small streamlined cover around the joint between the strut and the lower fuselage; it reduces drag and hides the fitting under it.",
+ "description_ar": "الغطاء الانسيابي السفلي للدعامة (Lower strut fairing, ATA 57) يلف الطرف السفلي للدعامة عند جانب الجسم، قرب الزاوية السفلى للباب. تحته الوصلة التي تربط الدعامة بهيكل الجسم عند قاعدة عمود الباب الأمامي. وظيفته أن يغلق الزاوية بين الدعامة والجسم بشكل ناعم حتى لا يضطرب الهواء خلفها. مكانه المنخفض يعرّضه لرذاذ العجلات والطين والحصى، ولأقدام الركاب وهم يصعدون وينزلون. لذلك يُبحث فيه خصوصاً عن شق أو مسمار مرتخٍ. ولأنه أخفض نقطة في الدعامة فالماء النازل عليها يصل إليه، فيهم أن يبقى المكان نظيفاً جافاً. مثال من الورشة: وجد الطالب الغطاء مشقوقاً فظنه عيباً شكلياً. رفعه الفني فوجد الشق من ركلة حذاء، ثم فحص الوصلة تحته قبل أن يركّب غطاءً سليماً.",
+ "description_en": "The lower strut fairing (ATA 57) surrounds the bottom end of the strut at the side of the fuselage, near the lower corner of the door. Under it is the fitting that joins the strut to the fuselage structure at the base of the forward door post. Its job is to close the corner between the strut and the fuselage with a smooth shape, so that the air behind it is not disturbed. Its low position exposes it to spray, mud and gravel from the wheels, and to the feet of passengers climbing in and out. So it is checked especially for a crack or a loose screw. And because it is the lowest point of the strut, water running down the strut reaches it, so the area must be kept clean and dry. A shop example: a student found the fairing cracked and took it for a cosmetic fault. The technician removed it, saw that the crack came from a kick, and inspected the fitting under it before he fitted a good fairing.",
+ "location_ar": "على جانبي أسفل الجسم، حول الطرف السفلي لكل دعامة عند قاعدة عمود الباب الأمامي.",
+ "location_en": "On both sides of the lower fuselage, around the bottom end of each strut at the base of the forward door post.",
+ "mesh_nodes": [
+  "strut_fairing_lower"
+ ],
+ "camera": {
+  "pos": [
+   0.99,
+   0.92,
+   1.22
+  ],
+  "target": [
+   0.6,
+   0.69,
+   0.57
+  ]
+ },
+ "explode": [
+  0,
+  -0.3,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الغطاء ثابت على الجسم وأن مساميره كاملة ومشدودة.",
+  "ابحث عن الشقوق والكسور من الحصى أو الأقدام، وعن طين متجمع خلف الحافة.",
+  "ارفعه حين تطلب بطاقة العمل ذلك، وافحص وصلة الدعامة بالجسم والهيكل حولها: التآكل، والشقوق، وتأمين البراغي.",
+  "نظّف مكانه وجففه قبل إعادته، ولا تسد طريق خروج الماء بمانع تسرب زائد."
+ ],
+ "inspection_en": [
+  "Make sure that the fairing is secure on the fuselage and that its screws are all present and tight.",
+  "Look for cracks and breaks from gravel or feet, and for mud packed behind the edge.",
+  "Remove it when the work card calls for it, and inspect the strut-to-fuselage fitting and the structure around it: corrosion, cracks, and the safetying of the bolts.",
+  "Clean and dry the area before refitting it, and do not block the way out for water with excess sealant."
+ ],
+ "pilot_notes_ar": [
+  "انظر إليه وأنت تفتح الباب: كسر أو مسمار ناقص يُبلَّغ للصيانة.",
+  "نبّه الركاب ألا يضعوا أقدامهم على الدعامة أو على غطائها عند الصعود؛ استعمل الدرجة المخصصة.",
+  "بعد العمل من ساحة موحلة أو حصوية أعطِ هذا المكان نظرة أطول."
+ ],
+ "pilot_notes_en": [
+  "Look at it as you open the door: a break or a missing screw is reported to maintenance.",
+  "Tell passengers not to put their feet on the strut or its fairing when they climb in; use the step provided.",
+  "After operating from a muddy or gravel surface, give this area a longer look."
+ ],
+ "related": [
+  "wing_strut",
+  "strut_fairing_upper",
+  "fuselage",
+  "cabin_door",
+  "main_gear_strut"
+ ],
+ "lessons": [
+  "E040",
+  "E045",
+  "E033",
+  "P010",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5; Section 8, p. 8-11"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Figure 1-1, p. 1-3"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على الطرف السفلي لدعامة 172S غطاء انسيابي بيضوي الحافة تثبته مسامير.",
+   "reason": "رسم المناظر الثلاثة في دليل المعلومات (Figure 1-1) يُظهر اتساعاً بيضوياً عند الطرف السفلي، ولا نص يصفه. شكلها وعدد مساميرها على المجسّم من اختيار الرسم؛ يُطابق مع دليل الصيانة أو كتالوج قطع الهيكل أو صور الطائرة."
+  },
+  {
+   "claim_ar": "مكان الغطاء المنخفض يعرّضه للطين والحصى وأقدام الركاب.",
+   "reason": "استنتاج من موضعه قرب العجلات والباب، وليس من مصدر منشور؛ يراجعه مهندس صيانة."
+  }
+ ]
+}

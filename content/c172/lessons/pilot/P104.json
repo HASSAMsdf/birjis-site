@@ -1,0 +1,306 @@
+{
+ "id": "P104",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 104,
+ "title_ar": "الطيران بالوضعية: الأنف والأفق",
+ "title_en": "Attitude flying: nose and horizon",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف وضع الطائرة، ويميز وضع الأنف من وضع الجناحين بالنسبة إلى الأفق.",
+  "أن يختار نقطة مرجع على الزجاج الأمامي ويستعملها لإبقاء الأنف في مكانه.",
+  "أن يسوّي الجناحين بمقارنة طرفيهما مع الأفق، لا بالنظر إلى الأنف وحده.",
+  "أن يطبق الدورة: ضع الوضع من الخارج، تأكد بنظرة إلى الأجهزة، صحّح من الخارج.",
+  "أن يشرح لماذا تقود مطاردة المؤشرات إلى موجة في الارتفاع، ومتى يصبح غياب الأفق خطراً."
+ ],
+ "objectives_en": [
+  "Define an airplane's attitude, and tell the nose's attitude from the wings' attitude relative to the horizon.",
+  "Choose a reference point on the windshield and use it to keep the nose in its place.",
+  "Level the wings by comparing both wingtips with the horizon, not by looking at the nose alone.",
+  "Apply the cycle: set the attitude from outside, confirm with a glance at the instruments, correct from outside.",
+  "Explain why chasing the instruments makes the altitude a wave, and when a missing horizon becomes a danger."
+ ],
+ "summary_ar": "كيف تطير 172S بعينك خارج القمرة: نقطة مرجع على الزجاج للأنف، وطرفا الجناحين للميلان، ونظرة قصيرة إلى الأجهزة للتأكد، ولماذا تصنع مطاردة المؤشرات موجة في الارتفاع.",
+ "summary_en": "How to fly the 172S with your eyes outside: a reference point on the glass for the nose, the two wingtips for the bank, a short glance at the instruments to confirm, and why chasing the instruments makes the altitude a wave.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يطلب المدرب من الطالب أن يبقى على ارتفاع واحد. الطالب يحدّق في شريط الارتفاع: نزل الرقم قليلاً فسحب، صعد فدفع، ثم نزل أكثر فسحب أكثر. بعد دقيقة صارت الطائرة ترتفع وتنخفض مثل قارب على الموج. يقول المدرب: «غطِّ الشاشة وانظر إلى الخارج»، فتهدأ الطائرة.\n\nالأفق أكبر جهاز أمامك، ولا يتأخر. تعلّمت في الدرس P086 أن للطيران أربع مهارات أساسية؛ كلها تبدأ من هذه: أن ترى وضع الطائرة على الأفق.",
+   "text_en": "The instructor asks the student to stay at one altitude. The student stares at the altitude tape: the number drops a little, so he pulls; it climbs, so he pushes; then it drops more, so he pulls more. A minute later the airplane is going up and down like a boat on the waves. The instructor says “cover the display and look outside”, and the airplane settles.\n\nThe horizon is the biggest instrument in front of you, and it is never late. In lesson P086 you learned that flying has four basic skills; all of them start with this one: seeing the airplane's attitude on the horizon."
+  },
+  {
+   "type": "text",
+   "heading": "ما معنى الوضع؟",
+   "heading_en": "What does attitude mean?",
+   "text": "وضع الطائرة (Attitude) زاوية بين محور فيها وبين الأفق الطبيعي (Natural horizon)، أي الخط الذي تلتقي عنده السماء بالأرض. لها جزءان. وضع الأنف (Pitch attitude): كم يرتفع خط الأنف والذيل فوق الأفق أو ينخفض تحته. ووضع الميلان (Bank attitude): كم يميل الخط الواصل بين طرفي الجناحين عن الأفق.\n\nالوضع ليس اتجاه الحركة. قد يكون الأنف مرتفعاً والطائرة تنزل. الدرس P011 يفرق بين وضع الأنف والمسار الذي تسير فيه الطائرة. لكن إذا ثبّتّ الوضع وثبّتّ القدرة حصلت على أداء معروف، ولهذا يسمى الأسلوب الطيران بالوضع (Attitude flying).",
+   "text_en": "An airplane's attitude is the angle between an axis in it and the natural horizon, the line where the sky meets the ground. It has two parts. The pitch attitude: how far the line from nose to tail points above or below the horizon. The bank attitude: how far the line between the two wingtips is tilted from the horizon.\n\nAttitude is not the direction of motion. The nose may be high while the airplane descends. Lesson P011 separates the nose's attitude from the path that the airplane follows. But when you hold the attitude and hold the power you get a known performance, and that is why the method is called attitude flying."
+  },
+  {
+   "type": "text",
+   "heading": "الأنف: نقطة على الزجاج",
+   "heading_en": "The nose: a point on the glass",
+   "text": "في الطيران المستوي في 172S ترى الأفق فوق غطاء المحرك (Cowling) بمسافة. اجلس كما في الدرس P102، ثم اختر نقطة على الزجاج الأمامي (Windshield) أمام عينك مباشرة تقع على الأفق. قد يضع المدرب علامة صغيرة تُمسح. إذا بقيت النقطة على الأفق فوضع الأنف لم يتغير. إذا صعدت فوقه فالأنف ارتفع، وإذا نزلت تحته فالأنف انخفض.\n\nاختر النقطة أمامك أنت، لا في منتصف الغطاء. مقعدك إلى يسار محور الطائرة، ومنتصف الغطاء يخدعك في الانعطاف. وهذه النقطة تبقى صالحة في كل ارتفاع، لأن الأفق يبعد كلما صعدت لكنه يبقى في مكانه من نظرك.",
+   "text_en": "In level flight in the 172S you see the horizon some distance above the cowling. Sit as in lesson P102, then choose a point on the windshield straight in front of your eyes that lies on the horizon. The instructor may put a small mark there that can be wiped off. If the point stays on the horizon, the nose's attitude has not changed. If it goes above the horizon the nose has risen; if it goes below, the nose has dropped.\n\nChoose the point in front of you, not at the middle of the cowling. Your seat is to the left of the airplane's axis, and the middle of the cowling misleads you in a turn. The point is good at every altitude, because the horizon gets farther away as you climb but stays in the same place in your view."
+  },
+  {
+   "type": "text",
+   "heading": "الجناحان: قارن الطرفين",
+   "heading_en": "The wings: compare the two tips",
+   "text": "الجزء الذي تراه من الأفق فوق الغطاء قصير، فلا يكشف ميلاناً صغيراً. انظر إلى طرفي الجناحين. جناح 172S عالٍ، فيقف الطرفان فوق الأفق. إذا كانت المسافة بين كل طرف والأفق متساوية فالجناحان مستويان. وإذا اقترب أحدهما من الأفق فالطائرة تميل نحوه، وستنعطف نحوه.\n\nلا تنظر إلى اليسار وحده لأن مقعدك في اليسار؛ يدك ستضغط في الجهة التي تنظر إليها دون أن تدري. والنظر إلى الطرفين يفيدك مرتين: تسوّي الجناحين، وترى الطائرات الأخرى.",
+   "text_en": "The piece of horizon that you see over the cowling is short, so it does not show a small bank. Look at the two wingtips. The 172S has a high wing, so the tips stand above the horizon. If the distance from each tip to the horizon is the same, the wings are level. If one tip comes closer to the horizon, the airplane is banking toward it and will turn toward it.\n\nDo not look only to the left because your seat is on the left; your hand will press toward the side that you look at without your knowing it. Looking at both tips helps you twice: you level the wings, and you see other aircraft."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الموقف وشريط الارتفاع، وهما للتأكد بعد النظر إلى الخارج",
+   "label_en": "Show in the cockpit: the attitude indicator and the altitude tape, used to confirm after looking outside",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "altitude_tape",
+    "hsi"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الزجاج الأمامي وغطاء المحرك وطرف الجناح",
+   "label_en": "Show on the airplane: the windshield, the engine cowling and the wingtip",
+   "parts": [
+    "windshield",
+    "cowling_baffling",
+    "wingtip"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ضع، تأكد، صحّح",
+   "heading_en": "Set, confirm, correct",
+   "text": "يوصي كتيب الطيران AFH بأن يكون نحو تسعة أعشار انتباهك خارج القمرة، ونحو عُشره فقط في الداخل. الترتيب هكذا: ضع الوضع على الأفق وثبّته. ثم ألقِ نظرة قصيرة على شريط الارتفاع والاتجاه. إن كان الارتفاع يتغير فعد بعينك إلى الخارج أولاً، وحرّك النقطة قليلاً على الأفق، وانتظر، ثم تأكد ثانية. وبعد أن يثبت كل شيء أزل الضغط عن يدك بالموازنة (الدرس P107).\n\nالسر في الانتظار. الأنف يتحرك فوراً حين تضغط، والارتفاع يحتاج وقتاً حتى يتغير. من يصحح وعينه على الرقم يصحح متأخراً وبأكثر من اللازم، فتبدأ مطاردة المؤشرات (Chasing the instruments).",
+   "text_en": "The Airplane Flying Handbook advises that about nine tenths of your attention be outside the cockpit and only about one tenth inside. The order is this: set the attitude on the horizon and hold it. Then glance briefly at the altitude tape and the heading. If the altitude is changing, bring your eyes outside first, move the point a little on the horizon, wait, and then confirm again. When everything is steady, take the pressure off your hand with the trim (lesson P107).\n\nThe secret is the waiting. The nose moves at once when you press, while the altitude needs time to change. A pilot who corrects with his eyes on the number corrects late and too much, and that is how chasing the instruments begins."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "horizon_gap",
+   "caption": "الأفق يخبرك فوراً، والارتفاع يتبعه متأخراً",
+   "caption_en": "The horizon tells you at once, and the altitude follows late",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "طيران مستوٍ: نقطة المرجع على الأفق، وطرفا الجناحين فوقه بالمسافة نفسها.",
+     "text_en": "Level flight: the reference dot is on the horizon, and both wingtips stand above it by the same distance."
+    },
+    {
+     "at": 0.145,
+     "show": 0.255,
+     "text": "ارتفع الأنف: النقطة فوق الأفق فوراً، وخط الارتفاع بدأ يصعد بعدها.",
+     "text_en": "The nose has risen: the dot is above the horizon at once, and the altitude line starts to climb after it."
+    },
+    {
+     "at": 0.315,
+     "show": 0.4,
+     "text": "العين في الخارج: تنزل النقطة قليلاً تحت الأفق حتى يعود الارتفاع، ثم تعود إليه.",
+     "text_en": "Eyes outside: the dot goes a little below the horizon until the altitude comes back, and then returns to it."
+    },
+    {
+     "at": 0.485,
+     "show": 0.61,
+     "text": "ميلان إلى اليسار: يقترب طرف الجناح الأيسر من الأفق ويبتعد الأيمن عنه.",
+     "text_en": "A bank to the left: the left wingtip comes close to the horizon and the right one moves away from it."
+    },
+    {
+     "at": 0.625,
+     "show": 0.715,
+     "text": "سوِّ الجناحين حتى تتساوى المسافتان، لا حتى يبدو الأنف مستوياً.",
+     "text_en": "Level the wings until the two distances are equal, not until the nose looks level."
+    },
+    {
+     "at": 0.735,
+     "show": 0.87,
+     "text": "العين على المؤشرات: كل تصحيح يأتي متأخراً وزائداً، فيصير خط الارتفاع موجة.",
+     "text_en": "Eyes on the instruments: every correction comes late and too large, and the altitude line becomes a wave."
+    },
+    {
+     "at": 0.885,
+     "show": 1,
+     "text": "العين إلى الخارج ثانية: ثبّت النقطة على الأفق وانتظر، فيستقر الارتفاع.",
+     "text_en": "Eyes outside again: hold the dot on the horizon and wait, and the altitude settles."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "حين لا ترى أفقاً",
+   "title_en": "When you see no horizon",
+   "text": "غيوم أو ضباب خفيف فوق الماء أو ليل بلا أضواء قد تخفي الأفق، وقد يظهر خط غيم مائل كأنه أفق، وهو الأفق الكاذب (False horizon). هذا الأسلوب لا يعمل دون أفق حقيقي. إن بدأ الأفق يختفي فعد إلى حيث كنت تراه مبكراً وأخبر مدربك. ودخول السحاب دون تدريب وإذن للطيران بالأجهزة حالة طارئة: الدرس P092 يشرح كيف تخرج منه، والدرس P093 يشرح الأفق الكاذب في الليل.",
+   "text_en": "Clouds, light haze over water or a night without lights may hide the horizon, and a sloping cloud line may look like one: a false horizon. This method does not work without a true horizon. If the horizon starts to disappear, go back early to where you could see it and tell your instructor. Entering cloud without instrument training and a clearance is an emergency: lesson P092 explains how to get out of it, and lesson P093 explains false horizons at night."
+  },
+  {
+   "type": "check",
+   "q_ar": "النقطة على الزجاج ثابتة على الأفق، لكن شريط الارتفاع يصعد ببطء. ماذا تفعل بعينك وبيدك؟",
+   "q_en": "The point on the glass is steady on the horizon, but the altitude tape is slowly climbing. What do you do with your eyes and your hand?",
+   "a_ar": "أعود بعيني إلى الخارج وأخفض النقطة قليلاً تحت الأفق بضغط خفيف، وأثبّتها وأنتظر، ثم ألقي نظرة على الشريط. هذا هو الوضع الجديد للطيران المستوي بهذه السرعة والقدرة.",
+   "a_en": "I bring my eyes back outside and lower the point a little below the horizon with a light pressure, hold it there and wait, and then glance at the tape. That is the new level attitude for this airspeed and power."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "التصحيح والعين ما زالت على الشاشة. وتسوية الجناحين بالنظر إلى الأنف فقط. وتغيير الجلسة أثناء الطيران، فتتحرك النقطة والطائرة لم تتحرك. وحركات كبيرة لانحراف صغير. ونسيان أن الوضع نفسه يعطي أداء آخر إذا تغيرت القدرة.",
+   "text_en": "Correcting while the eyes are still on the display. Leveling the wings by looking only at the nose. Changing how you sit during the flight, so that the point moves although the airplane has not. Large movements for a small deviation. Forgetting that the same attitude gives another performance when the power changes."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الوضع زاويتان على الأفق: الأنف تقيسه بنقطة على الزجاج، والميلان تقيسه بطرفي الجناحين. ضع الوضع من الخارج، وتأكد بنظرة قصيرة إلى الداخل، وصحح من الخارج، وانتظر. وإن غاب الأفق فلا تكمل. والمرجع مدربك وPOH طائرتك.",
+   "text_en": "Attitude is two angles on the horizon: you measure the nose with a point on the glass, and the bank with the two wingtips. Set the attitude from outside, confirm with a short glance inside, correct from outside, and wait. If the horizon is gone, do not continue. Your reference is your instructor and the POH of your airplane."
+  }
+ ],
+ "key_terms": [
+  "attitude_flying",
+  "pitch_attitude",
+  "bank_attitude",
+  "natural_horizon",
+  "false_horizon",
+  "attitude_indicator",
+  "chasing_instruments",
+  "windshield",
+  "cowling",
+  "wingtip"
+ ],
+ "facts_used": [],
+ "parts": [
+  "windshield",
+  "cowling_baffling",
+  "wingtip"
+ ],
+ "cockpit": [
+  "attitude",
+  "altitude_tape",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما أفضل مرجع لتعرف أن الجناحين مستويان؟",
+   "q_en": "What is the best reference to know that the wings are level?",
+   "choices_ar": [
+    "مسافة متساوية بين طرفي الجناحين والأفق",
+    "شكل غطاء المحرك أمامك",
+    "شريط الارتفاع ثابت",
+    "صوت المحرك لا يتغير"
+   ],
+   "choices_en": [
+    "An equal distance between the two wingtips and the horizon",
+    "The shape of the cowling in front of you",
+    "A steady altitude tape",
+    "An engine sound that does not change"
+   ],
+   "answer": 0,
+   "explain_ar": "المسافة بين الطرفين كبيرة، فأصغر ميلان يظهر فيها. الجزء القصير من الأفق فوق الغطاء يخفي الميلان الصغير، والارتفاع والصوت لا يقولان شيئاً عن الجناحين.",
+   "explain_en": "The distance between the two tips is large, so the smallest bank shows in it. The short piece of horizon over the cowling hides a small bank, and the altitude and the sound say nothing about the wings."
+  },
+  {
+   "q_ar": "النقطة على الزجاج صعدت فوق الأفق ولم يتغير الارتفاع بعد. ماذا حدث؟",
+   "q_en": "The point on the glass has gone above the horizon and the altitude has not changed yet. What has happened?",
+   "choices_ar": [
+    "مؤشر الارتفاع معطل",
+    "الأفق نزل لأن الطائرة أعلى",
+    "انخفض الأنف وستنزل الطائرة",
+    "ارتفع الأنف، والارتفاع سيتبعه بعد قليل"
+   ],
+   "choices_en": [
+    "The altitude indicator has failed",
+    "The horizon has gone down because the airplane is higher",
+    "The nose has dropped and the airplane will descend",
+    "The nose has risen, and the altitude will follow a little later"
+   ],
+   "answer": 3,
+   "explain_ar": "الوضع يتغير فوراً والأداء يتبعه متأخراً. من يصحح الوضع الآن لا يحتاج أن يصحح الارتفاع بعد قليل.",
+   "explain_en": "The attitude changes at once and the performance follows late. If you correct the attitude now, you will not have to correct the altitude in a moment."
+  },
+  {
+   "q_ar": "كيف توزع انتباهك في الطيران المستوي في جو صافٍ؟",
+   "q_en": "How do you share your attention in level flight in clear weather?",
+   "choices_ar": [
+    "نصفه في الداخل ونصفه في الخارج",
+    "معظمه في الخارج مع نظرات قصيرة إلى الداخل",
+    "كله على مؤشر الموقف",
+    "كله في الخارج دون أي نظرة إلى الداخل"
+   ],
+   "choices_en": [
+    "Half inside and half outside",
+    "Most of it outside, with short glances inside",
+    "All of it on the attitude indicator",
+    "All of it outside, with no glance inside at all"
+   ],
+   "answer": 1,
+   "explain_ar": "الأفق يعطي الوضع ويكشف الطائرات الأخرى، والأجهزة تؤكد الأداء. النظرة القصيرة تكفي، والتحديق يصنع المطاردة.",
+   "explain_en": "The horizon gives the attitude and shows other aircraft, and the instruments confirm the performance. A short glance is enough; staring makes the chase."
+  },
+  {
+   "q_ar": "صعدت من ارتفاع منخفض إلى ارتفاع أكبر بكثير ثم استويت بالسرعة نفسها. أين تضع نقطة المرجع؟",
+   "q_en": "You climbed from a low altitude to a much higher one and leveled off at the same airspeed. Where do you put the reference point?",
+   "choices_ar": [
+    "أعلى بكثير من الأفق",
+    "على طرف الجناح",
+    "على الأفق كما كانت تقريباً",
+    "على نقطة على الأرض أمامك"
+   ],
+   "choices_en": [
+    "Far above the horizon",
+    "On the wingtip",
+    "On the horizon, about where it was",
+    "On a point on the ground ahead of you"
+   ],
+   "answer": 2,
+   "explain_ar": "الأفق يبعد مع الارتفاع لكنه يبقى تقريباً بمستوى عينك، فتبقى النقطة صالحة. النقاط على الأرض تتغير زاويتها كلما اقتربت منها.",
+   "explain_en": "The horizon gets farther away with altitude but stays about level with your eye, so the point remains good. Points on the ground change their angle as you come closer."
+  },
+  {
+   "q_ar": "لماذا تصير الطائرة كأنها على موج حين يطارد الطالب شريط الارتفاع؟",
+   "q_en": "Why does the airplane seem to ride on waves when the student chases the altitude tape?",
+   "choices_ar": [
+    "لأن الشريط يعرض رقماً خاطئاً",
+    "لأن الارتفاع يتأخر عن الأنف، فيأتي كل تصحيح متأخراً وزائداً",
+    "لأن دفة الارتفاع ترتخي",
+    "لأن الهواء يضطرب دائماً حول الطائرة"
+   ],
+   "choices_en": [
+    "Because the tape shows a wrong number",
+    "Because the altitude lags behind the nose, so every correction comes late and too large",
+    "Because the elevator goes slack",
+    "Because the air around the airplane is always turbulent"
+   ],
+   "answer": 1,
+   "explain_ar": "حين يصل الرقم إلى المطلوب يكون الأنف قد تجاوز الوضع الصحيح، فيعبر الارتفاع إلى الجهة الأخرى وتتكرر الدورة.",
+   "explain_en": "By the time the number reaches the wanted value the nose is already past the right attitude, so the altitude runs through to the other side and the cycle repeats."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, pp. 3-4 to 3-9 (attitude flying, pitch and bank attitude, integrated instruction, nose and wingtip references, chasing the instruments); p. 3-15 (parallax from the left seat)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1 (three-view drawing: high wing); Section 7, p. 7-14 (adjustable front seats)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-16 (attitude indicator on the PFD)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

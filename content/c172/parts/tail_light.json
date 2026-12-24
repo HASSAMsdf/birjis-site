@@ -1,0 +1,112 @@
+{
+ "id": "tail_light",
+ "no": 171,
+ "section": 1,
+ "group": "Q",
+ "ata": "33",
+ "name_ar": "ضوء الذيل الأبيض",
+ "name_en": "Tail navigation light",
+ "function_ar": "ضوء أبيض في أعلى دفة الاتجاه، يراه في الظلام من يكون خلف الطائرة.",
+ "function_en": "A white light at the top of the rudder, seen in the dark by anyone behind the airplane.",
+ "description_ar": "ضوء الذيل الأبيض (Tail navigation light, ATA 33) واحد من ثلاثة أضواء موقع (Position lights): الأحمر على طرف الجناح الأيسر، والأخضر على الأيمن، والأبيض في الخلف. مكانه في أعلى دفة الاتجاه (Rudder, ATA 55/27)، ووجهه إلى الخلف داخل انتفاخ انسيابي صغير. الألوان الثلاثة لغة بين الطيارين في الليل: من يرى الأبيض وحده فالأرجح أنه خلف طائرة، ومن يرى الأحمر عن يمينه والأخضر عن يساره فالطائرة قد تكون متجهة نحوه. تعمل الأضواء الثلاثة من مفتاح واحد وقاطع واحد، وهذا يساعد في التشخيص: إن انطفأت كلها فالعطل في الجزء المشترك، وإن انطفأ واحد فالعطل في فرعه. ولضوء الذيل خصوصية، فهو على سطح متحرك، ولا بد لسلكه أن يعبر من الزعنفة إلى الدفة ويتحرك معها. مثال من الورشة: يعمل ضوءا الجناحين وينقطع ضوء الذيل أحياناً. يضيئه الفني ويحرّك زميله الدفة ببطء إلى الجهتين؛ إذا رمش الضوء عند موضع معين فالبحث يبدأ من السلك قرب المفصلة، لا من المصباح.",
+ "description_en": "The white tail light (ATA 33) is one of three position lights: red on the left wingtip, green on the right one, and white at the back. It sits at the top of the rudder (ATA 55/27), facing aft in a small streamlined bulge. The three colors are a language between pilots at night: whoever sees the white one alone is most likely behind an airplane, and for whoever sees the red on his right and the green on his left, the airplane may be heading toward him. The three lights work from one switch and one breaker, and this helps in troubleshooting: if all of them are out, the fault is in the shared part, and if one is out, the fault is in its own branch. The tail light has a peculiarity: it is on a moving surface, and its wire has to cross from the fin to the rudder and move with it. A shop example: both wing lights work and the tail light cuts out now and then. The technician turns it on and a colleague moves the rudder slowly to both sides; if the light blinks at one position, the search starts with the wire near the hinge, not with the lamp.",
+ "location_ar": "عند أعلى الحافة الخلفية لدفة الاتجاه، ووجهه إلى الخلف.",
+ "location_en": "At the top of the rudder's trailing edge, facing aft.",
+ "mesh_nodes": [
+  "tail_light"
+ ],
+ "camera": {
+  "pos": [
+   -4.98,
+   2.67,
+   -0.9
+  ],
+  "target": [
+   -5.64,
+   2.13,
+   0
+  ]
+ },
+ "explode": [
+  -0.22,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أضئ أضواء الموقع وافحص الثلاثة معاً: اللون صحيح في كل موضع، والأبيض ظاهر من الخلف بلا حاجب.",
+  "افحص الغطاء الشفاف وثباته: لا شقوق ولا عتامة ولا رطوبة، ولا حركة باليد.",
+  "انقر على وحدة الضوء برفق وهي مضاءة: إن رمشت فابحث عن وصلة مرتخية.",
+  "حرّك دفة الاتجاه إلى الجهتين والضوء مضاء: لا انقطاع، والسلك لا يُشد ولا يحتك بحافة معدنية.",
+  "إذا غيّر الإصلاح وزن ما خلف خط مفصلة الدفة فراجع موازنتها حسب دليل الصيانة قبل إعادة الطائرة إلى الخدمة."
+ ],
+ "inspection_en": [
+  "Turn on the position lights and check all three together: the right color in each place, and the white one visible from behind with nothing in the way.",
+  "Inspect the clear cover and its attachment: no cracks, no clouding, no moisture, and no movement by hand.",
+  "Tap the light unit gently while it is on: if it blinks, look for a loose connection.",
+  "Move the rudder to both sides with the light on: no interruption, and the wire is neither pulled tight nor chafing on a metal edge.",
+  "If a repair changed the weight behind the rudder hinge line, check the rudder's balance by the maintenance manual before returning the airplane to service."
+ ],
+ "pilot_notes_ar": [
+  "قبل طيران ليلي أضئ الأضواء وامشِ حول الطائرة؛ من مقعدك لا ترى ضوء الذيل.",
+  "أضواء الموقع مطلوبة من غروب الشمس إلى شروقها، في الجو وعلى الأرض. إن تعطل واحد منها فلا تبدأ رحلة ليلية قبل إصلاحه.",
+  "إذا رأيت أمامك في الليل ضوءاً أبيض وحده فقد تكون تلحق بطائرة: راقب إن كان يكبر، واترك مسافة آمنة."
+ ],
+ "pilot_notes_en": [
+  "Before a night flight, turn the lights on and walk around the airplane; you cannot see the tail light from your seat.",
+  "Position lights are required from sunset to sunrise, in the air and on the ground. If one of them has failed, do not start a night flight before it is repaired.",
+  "If you see a single white light ahead of you at night, you may be catching up with an airplane: watch whether it grows, and leave a safe distance."
+ ],
+ "related": [
+  "rudder",
+  "rudder_horn_balance",
+  "beacon_light",
+  "wingtip"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P009"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 2, p. 2-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-100 to 9-103; Chapter 2, p. 2-36"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, pp. 11-6 and 11-8"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-24"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لون ضوء الذيل في 172S أبيض.",
+   "reason": "IM وNAV3-IM يذكران ضوء ملاحة في أعلى الدفة دون لونه؛ اللون من AFH (Chapter 11) وAF (Chapter 9) لأضواء الموقع عموماً."
+  },
+  {
+   "claim_ar": "شكل الغلاف الانسيابي وبروز العدسة إلى الخلف كما في المجسّم.",
+   "reason": "من الرسم الجانبي الصغير في Figure 1-1؛ تُطابق التفاصيل مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "سلك الضوء يعبر من الزعنفة إلى الدفة قرب المفصلة.",
+   "reason": "استنتاج من موضع الضوء على سطح متحرك؛ المسار ونقطة العبور يُطابقان مع مخططات دليل الصيانة."
+  }
+ ]
+}

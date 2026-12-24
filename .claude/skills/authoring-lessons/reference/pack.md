@@ -312,6 +312,118 @@
 - `stall_warning.margin` = 5–10 kt [IM Section 7, Stall Warning System, p. 7-46; Section 4, Stalls, p. 4-30] v — بوق التحذير الهوائي يرن قبل سرعة الانهيار بهذا الفرق، بكل أوضاع الطيران والقلابات
 - `fuel.avgas_lb_per_gal` = 6 lb/gal [PHAK Chapter 10, Weight Changes, p. 10-2; also p. 10-5, p. 10-7 and Chapter 11, p. 11-24] v — وزن البنزين avgas لكل غالون مثل ما يذكره PHAK ويستعمله بأمثلة الوزن والتوازن؛ رقم عام للتخطيط، مو خاص بسيسنا
 - `phak.prop_efficiency_range` = 50–87 % [PHAK Chapter 5, Basic Propeller Principles, pp. 5-29 to 5-30] v — كفاءة المروحة = القدرة الدافعة (THP) ÷ قدرة المحرك (BHP)، وتتغير حسب انزلاق المروحة؛ مدى عام من PHAK، مو رقم مروحة 172S. نفس الصفحة: كفاءة المروحة الثابتة الخطوة واطئة جداً والطائرة واقفة أو ببداية الدحرجة
+- `unit.inch_mm` = 25.4 mm [GEN Figure 3-23, p. 3-22] v — إنش واحد
+- `unit.inch_cm` = 2.54 cm [GEN Figure 3-23, p. 3-22] v — إنش واحد
+- `unit.foot_inches` = 12 in [GEN Figure 3-23, p. 3-22] v — قدم واحد
+- `unit.foot_cm` = 30.48 cm [GEN Figure 3-23, p. 3-22] v — قدم واحد
+- `unit.meter_feet` = 3.28 ft [GEN Chapter 5, p. 5-4] v — متر واحد
+- `unit.mm_inch` = 0.0394 in [GEN Figure 3-23, p. 3-22] v — مليمتر واحد
+- `unit.sqft_sqin` = 144 sq in [GEN Figure 3-23, p. 3-22] v — قدم مربع واحد
+- `unit.sqin_sqcm` = 6.45 sq cm [GEN Figure 3-23, p. 3-22] v — إنش مربع واحد
+- `unit.cuft_cuin` = 1728 cu in [GEN Figure 3-23, p. 3-22] v — قدم مكعب واحد
+- `unit.gallon_quarts` = 4 qt [GEN Figure 3-23, p. 3-22] v — غالون أمريكي واحد
+- `unit.gallon_liters` = 3.785 L [GEN Figure 3-23, p. 3-22] v — غالون أمريكي واحد
+- `unit.gallon_cuin` = 231 cu in [GEN Figure 3-23, p. 3-22] v — غالون أمريكي واحد
+- `unit.quart_liters` = 0.9463 L [GEN Figure 3-23, p. 3-22] v — كوارت واحد
+- `unit.liter_gallons` = 0.264 gal [GEN Figure 3-23, p. 3-22] v — لتر واحد
+- `unit.pound_kg` = 0.4536 kg [GEN Figure 3-23, p. 3-22] v — رطل واحد
+- `unit.pound_ounces` = 16 oz [GEN Figure 3-23, p. 3-22] v — رطل واحد
+- `unit.kg_pounds` = 2.2 lb [GEN Figure 3-23, p. 3-22] v — كيلوغرام واحد
+- `unit.pound_newtons` = 4.448 N [GEN Chapter 5, p. 5-4] v — قوة رطل واحد
+- `unit.hp_ftlb_s` = 550 ft-lb/s [GEN Chapter 5, p. 5-6] v — حصان واحد
+- `unit.hp_ftlb_min` = 33000 ft-lb/min [GEN Chapter 5, p. 5-6] v — حصان واحد
+- `unit.hp_watts` = 746 W [GEN Chapter 5, p. 5-6; Chapter 12, p. 12-21] v — حصان واحد
+- `unit.btu_ftlb` = 778 ft-lb [GEN Chapter 5, p. 5-19] v — وحدة حرارية بريطانية واحدة
+- `unit.psi_inhg` = 2.04 inHg [GEN Chapter 5, p. 5-22] v — psi واحد
+- `unit.psi_mbar` = 68.9 mbar [GEN Chapter 5, p. 5-22] v — psi واحد
+- `atm.sl_psi` = 14.7 psi [GEN Chapter 5, p. 5-22] v — ضغط الجو القياسي عند سطح البحر
+- `atm.sl_mmhg` = 760 mmHg [GEN Chapter 5, p. 5-22] v — ضغط الجو القياسي عند سطح البحر
+- `isa.sl_press_inhg` = 29.92 inHg [GEN Chapter 5, p. 5-22] v — ضغط الجو القياسي عند سطح البحر
+- `temp.water_freeze_c` = 0 °C [GEN Chapter 5, p. 5-21] v — تجمد الماء النقي
+- `temp.water_boil_c` = 100 °C [GEN Chapter 5, p. 5-21] v — غليان الماء النقي في الظروف القياسية
+- `temp.water_freeze_f` = 32 °F [GEN Chapter 5, p. 5-21] v — تجمد الماء النقي
+- `temp.water_boil_f` = 212 °F [GEN Chapter 5, p. 5-21] v — غليان الماء النقي في الظروف القياسية
+- `temp.abs_zero_c` = -273 °C [GEN Chapter 5, p. 5-21, Figure 5-31] v — الصفر المطلق (مقرّب)
+- `temp.abs_zero_f` = -460 °F [GEN Figure 5-31, p. 5-22] v — الصفر المطلق (مقرّب)
+- `water.density` = 62.4 lb/cu ft [GEN Chapter 5, p. 5-2] v — كثافة الماء
+- `avgas.heat` = 18900 BTU/lb [GEN Chapter 5, p. 5-19] v — الطاقة الحرارية في رطل من وقود الطيران
+- `sg.aluminum` = 2.7  [GEN Chapter 5, Figure 5-1, p. 5-3] v — الكثافة النسبية للألمنيوم كما في جدول الشكل 5-1
+- `sg.lead` = 11.4  [GEN Chapter 5, Figure 5-1, p. 5-3] v — الكثافة النسبية للرصاص كما في جدول الشكل 5-1
+- `sg.gasoline` = 0.72  [GEN Chapter 5, Figure 5-1, p. 5-3] v — الكثافة النسبية للبنزين كما في جدول الشكل 5-1
+- `water.lb_per_gal` = 8.35 lb/gal [GEN Glossary, p. G-10 (Standard weights)] v — وزن غالون الماء في قائمة الأوزان القياسية بالمعجم
+- `ex.cart_pull` = 90 lb [GEN Chapter 5, p. 5-5 and p. 5-6 (Figure 5-5)] v — مثال الكتاب: قوة سحب عربة محمّلة، أي مقاومة تدحرجها
+- `ex.cart_distance` = 200 ft [GEN Chapter 5, p. 5-4 and p. 5-6 (Figure 5-5)] v — مثال الكتاب: مسافة سحب العربة
+- `ex.cart_work` = 18000 ft-lb [GEN Chapter 5, p. 5-6] v — مثال الكتاب: ناتج ضرب القوة في المسافة
+- `ex.lever_load` = 500 lb [GEN Chapter 5, p. 5-8] v — مثال الكتاب: المقاومة في رافعة من الصنف الأول
+- `ex.lever_load_arm` = 12 in [GEN Chapter 5, p. 5-8] v — مثال الكتاب: بعد المقاومة عن المرتكز
+- `ex.lever_effort_arm` = 60 in [GEN Chapter 5, p. 5-8] v — مثال الكتاب: بعد القوة عن المرتكز
+- `ex.lever_effort` = 100 lb [GEN Chapter 5, p. 5-8] v — مثال الكتاب: القوة الناتجة من تساوي العزمين
+- `ex.lever_effort_travel` = 10 in [GEN Chapter 5, p. 5-8] v — مثال الكتاب: مسافة نزول القوة
+- `ex.lever_load_travel` = 2 in [GEN Chapter 5, p. 5-8] v — مثال الكتاب: مسافة ارتفاع المقاومة
+- `ex.tackle_load` = 200 lb [GEN Chapter 5, p. 5-10] v — مثال الكتاب: وزن على أربعة حبال
+- `ex.tackle_effort` = 50 lb [GEN Chapter 5, p. 5-10] v — مثال الكتاب: القوة اللازمة، ربع الوزن
+- `ex.ramp_load` = 1600 lb [GEN Chapter 5, p. 5-11 and p. 5-12] v — مثال الكتاب: وزن الطائرة على المنحدر
+- `ex.ramp_length` = 24 in [GEN Chapter 5, p. 5-11] v — مثال الكتاب: طول المنحدر
+- `ex.ramp_height` = 6 in [GEN Chapter 5, p. 5-11] v — مثال الكتاب: ارتفاع المنحدر
+- `ex.ramp_effort` = 400 lb [GEN Chapter 5, p. 5-12] v — مثال الكتاب: القوة الناتجة بإهمال الاحتكاك
+- `ex.block_weight` = 40 lb [GEN Chapter 5, p. 5-5] v — مثال الكتاب: وزن كتلة حديد ملساء
+- `ex.block_mu` = 0.3  [GEN Chapter 5, p. 5-5] v — مثال الكتاب: معامل الاحتكاك بين الكتلة والسطح
+- `ex.block_friction` = 12 lb [GEN Chapter 5, p. 5-5] v — مثال الكتاب: ناتج ضرب المعامل في الوزن
+- `friction.rolling_tire` = 0.02  [GEN Chapter 5, p. 5-6] v — معامل الاحتكاك التدحرجي لإطار مطاط على خرسانة أو أسفلت، تقريبي
+- `ex.rod_length` = 9 ft [GEN Chapter 5, p. 5-22] v — مثال الكتاب: طول قضيب الفولاذ
+- `ex.rod_rise` = 34 °C [GEN Chapter 5, p. 5-22] v — مثال الكتاب: ارتفاع الحرارة من 21 إلى 55
+- `ex.rod_growth` = 0.04 in [GEN Chapter 5, p. 5-22] v — مثال الكتاب: أربعة أجزاء من مئة من الإنش
+- `ex.press_load` = 100 lb [GEN Chapter 5, p. 5-22] v — مثال الكتاب: وزن على كتلة
+- `ex.press_area` = 10 in² [GEN Chapter 5, p. 5-22] v — مثال الكتاب: مساحة سطح الكتلة
+- `ex.press_result` = 10 psi [GEN Chapter 5, p. 5-22] v — مثال الكتاب: القوة مقسومة على المساحة
+- `ex.bottle_p1` = 750 psi [GEN Chapter 5, p. 5-25] v — مثال الكتاب: ضغط مقاس قبل التسخين
+- `ex.bottle_t1` = 70 °F [GEN Chapter 5, p. 5-25] v — مثال الكتاب: الحرارة الأولى
+- `ex.bottle_p2` = 851 psi [GEN Chapter 5, p. 5-25] v — مثال الكتاب: ضغط مقاس بعد التسخين
+- `ex.bottle_t2` = 140 °F [GEN Chapter 5, p. 5-25] v — مثال الكتاب: الحرارة الثانية
+- `ex.spin_weight` = 10 lb [GEN Chapter 5, p. 5-17] v — مثال الكتاب: وزن يدور على دائرة
+- `ex.spin_radius` = 3 ft [GEN Chapter 5, p. 5-17] v — مثال الكتاب: نصف قطر الدائرة
+- `ex.spin_speed` = 500 ft/s [GEN Chapter 5, p. 5-17] v — مثال الكتاب: السرعة على الدائرة
+- `ex.spin_force` = 25880 lb [GEN Chapter 5, p. 5-18] v — مثال الكتاب: القوة الناتجة
+- `ex.bolt_shank` = 3 1/8 in [GEN Chapter 3, p. 3-4] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول ساق البرغي.
+- `ex.bolt_thread` = 1 5/16 in [GEN Chapter 3, p. 3-4] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول الجزء المسنَّن.
+- `ex.bolt_grip` = 1 13/16 in [GEN Chapter 3, p. 3-4] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول القبضة الناتج.
+- `ex.hex_head` = 0.3123 in [GEN Chapter 3, p. 3-7] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض رأس البرغي السداسي.
+- `ex.hex_socket` = 5/16 in [GEN Chapter 3, p. 3-7] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مقاس المفتاح الصندوقي المناسب.
+- `ex.actuator_shaft` = 2.1938 in [GEN Chapter 3, p. 3-6] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. قطر عمود قبل التقريب.
+- `ex.actuator_shaft_round` = 2.2 in [GEN Chapter 3, p. 3-6] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر نفسه بعد التقريب إلى أقرب عُشر.
+- `ex.trip_short` = 300 SM [GEN Chapter 3, p. 3-8] v — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المعروفة (الكتاب يقول miles).
+- `ex.trip_short_fuel` = 24 gal [GEN Chapter 3, p. 3-8] v — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. وقود الرحلة المعروفة.
+- `ex.trip_long` = 750 SM [GEN Chapter 3, p. 3-8] v — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المطلوبة (الكتاب يقول miles).
+- `ex.trip_long_fuel` = 60 gal [GEN Chapter 3, p. 3-10] v — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. الوقود المطلوب، وهو جواب المثال.
+- `ex.panel_length` = 24 in [GEN Chapter 3, p. 3-18] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول لوح الأرضية.
+- `ex.panel_width` = 12 in [GEN Chapter 3, p. 3-18] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض لوح الأرضية.
+- `ex.panel_area` = 288 sq in [GEN Chapter 3, p. 3-18] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مساحة اللوح الناتجة.
+- `ex.bore` = 5.5 in [GEN Chapter 3, p. 3-22] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر الداخلي للأسطوانة.
+- `ex.stroke` = 5.4 in [GEN Chapter 3, p. 3-22] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. شوط المكبس.
+- `ex.disp_cylinder` = 128.29 cu in [GEN Chapter 3, p. 3-22] v — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. إزاحة أسطوانة واحدة.
+- `conv.imperial_gallon` = 4.546 L [IM Section 1, p. 1-21, Figure 1-6 (sheet 1)] v — الغالون الإمبراطوري باللتر: عنوان الجدول والجدول نفسه. عنوان الصفحة 1-22 يطبع رقماً آخر يخالف الجدول، وهو خطأ مطبعي.
+- `conv.half_inch_mm` = 12.7 mm [GEN Chapter 3, p. 3-9, Figure 3-6] v — نصف الإنش بالمليمتر في جدول الكسور والأعداد العشرية والمليمترات.
+- `mic.numeral` = 0.100 in [GEN Chapter 11, p. 11-22] v — قيمة الرقم الواحد على جلبة الميكرومتر الخارجي: عُشر الإنش.
+- `mic.turn` = 0.025 in [GEN Chapter 11, p. 11-22, 11-23] v — تقدّم عمود القياس في لفة كاملة للكشتبان، من لولب فيه أربعون سناً في الإنش.
+- `mic.thimble_div` = 0.001 in [GEN Chapter 11, p. 11-22] v — قيمة القسم الواحد على حافة الكشتبان المقسومة إلى 25 جزءاً.
+- `mic.vernier_div` = 0.0001 in [GEN Chapter 11, p. 11-23] v — قيمة قسم الورنية على ميكرومتر ذي ورنية.
+- `afh.leveloff_climb_rate` = 500 ft/min [AFH Chapter 3, p. 3-20] v — مثال الكتاب لمعدل صعود عند شرح الاستواء؛ والمعدل نفسه مثال IFH للنزول، p. 7-17
+- `afh.leveloff_climb_lead` = 50 ft [AFH Chapter 3, p. 3-20] v — عُشر معدل الصعود في مثال الكتاب
+- `afh.leveloff_descent_rate` = 1000 ft/min [AFH Chapter 3, p. 3-21] v — مثال الكتاب لمعدل نزول بقدرة جزئية عند شرح الاستواء
+- `afh.leveloff_descent_lead` = 100 ft [AFH Chapter 3, p. 3-21] v — عُشر معدل النزول في مثال الكتاب
+- `ifh.leveloff_faster_lead` = 100–150 ft [IFH Chapter 7, p. 7-17] v — مبادرة الاستواء من نزول بمعدل 500 ft/min حين تكون سرعة الاستواء أعلى من سرعة النزول
+- `afh.rollout_bank` = 30 ° [AFH Chapter 3, p. 3-16] v — مثال الكتاب لزاوية الميلان عند شرح المبادرة بنصف الميلان
+- `afh.rollout_lead` = 15 ° [AFH Chapter 3, p. 3-16] v — نصف زاوية الميلان في مثال الكتاب
+- `ifh.rollout_small_bank` = 10 ° [IFH Chapter 7, p. 7-20] v — مثال الكتاب لميلان صغير في تغيير صغير للاتجاه
+- `ifh.rollout_small_lead` = 5 ° [IFH Chapter 7, p. 7-20] v — نصف زاوية الميلان في مثال الكتاب
+- `phak.wind_ex_air` = 120 kt [PHAK Chapter 16, p. 16-9] v — سرعة الطائرة في الهواء في مثال الكتاب عن أثر الريح
+- `phak.wind_ex_wind` = 20 kt [PHAK Chapter 16, p. 16-9] v — سرعة الريح في المثال نفسه
+- `phak.wind_ex_head` = 100 kt [PHAK Chapter 16, p. 16-9] v — السرعة الأرضية مع الريح الأمامية: السرعة في الهواء ناقص الريح
+- `phak.wind_ex_tail` = 140 kt [PHAK Chapter 16, p. 16-9] v — السرعة الأرضية مع الريح الخلفية: السرعة في الهواء زائد الريح
+- `perf.sf_roll_heavy` = 995 ft [IM Section 5, Figure 5-5 (Sheet 1 of 3), p. 5-14 (PDF p.127)] v — مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2550 lb، مدرج معبّد مستوٍ جاف بلا ريح، قلابات 10 درجات، تقنية المدرج القصير
+- `perf.sf_roll_light` = 705 ft [IM Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)] v — مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2200 lb، بالشروط نفسها
+- `weight.sf_table_light` = 2200 lb [IM Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)] v — أخف وزن له جدول إقلاع قصير في كتاب المعلومات
+- `im.fairings_gain` = 2 kt [IM Introduction, Performance – Specifications (Continued), NOTE, p. iii (PDF p.4)] v — زيادة تقريبية في السرعة مع الأغطية الانسيابية؛ وباقي أرقام الأداء لا تتغير معها
 - `o320.power` = 160 hp [W172 Variants: 172N and 172P (verify)] n — القدرة المقننة لمحرك O-320 في طرازي 172N و172P (O-320-H2AD في 172N وO-320-D2J في 172P حسب بحث سابق)؛ تحقق في TCDS 3A12 وPOH الطراز، ولا تنطبق على طائرات معدّلة بشهادة نوع إضافية
 - `reg.pax_currency_days` = 90 days [CFR61 61.57(a)] n — المدة السابقة التي تُعدّ فيها الإقلاعات والهبوطات لحداثة حمل الركاب؛ من الذاكرة: تحقق في eCFR
 - `reg.pax_currency_landings` = 3  [CFR61 61.57(a)(b)] n — عدد الإقلاعات والهبوطات المطلوبة لحداثة حمل الركاب نهاراً، والعدد نفسه ليلاً حتى التوقف الكامل؛ من الذاكرة: تحقق في eCFR
@@ -320,7 +432,6 @@
 - `msa.other_height` = 500 ft [CFR91 91.119(c)] n — الارتفاع الأدنى فوق السطح خارج المناطق المكتظة؛ من الذاكرة: تحقق في eCFR
 - `reg.vfr_reserve_day` = 30 min [CFR91 91.151(a)(1)] n — احتياطي الوقود الأدنى للطيران بالرؤية نهاراً في طائرة ذات جناح ثابت، بسرعة الطيران المستوي العادية بعد الوصول إلى أول نقطة هبوط مقصودة؛ من الذاكرة: تحقق في eCFR
 - `reg.vfr_reserve_night` = 45 min [CFR91 91.151(a)(2)] n — احتياطي الوقود الأدنى للطيران بالرؤية ليلاً في طائرة ذات جناح ثابت، بسرعة الطيران المستوي العادية؛ من الذاكرة: تحقق في eCFR
-- `isa.sl_press_inhg` = 29.92 inHg [PHAK Chapter 4 / Chapter 12 (verify)] n — ضغط الجو القياسي عند مستوى البحر بوحدة الإنش زئبق؛ من الذاكرة: تحقق في PHAK
 - `nav.vor_cdi_full_scale` = 10 ° [PHAK Chapter 16, VOR navigation (verify)] n — نحو؛ الانحراف عن المسار المختار الذي يقابل انحراف إبرة VOR إلى حافة المؤشر؛ بعض المراجع تذكر مدى قريباً من هذه القيمة. من الذاكرة: تحقق في PHAK وIFH
 - `nav.gps_cdi_enroute` = 2.0 NM [IFH Chapter 9, GPS CDI scaling (verify); CRG / NXi Pilot's Guide (CDI scaling, flight phase)] n — الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية في مرحلة الطيران بين المطارات، لأجهزة الاستقبال التي تدعم WAAS مثل G1000 NXi؛ الأجهزة الأقدم دون WAAS تستعمل مقياساً أوسع بين المطارات؛ من الذاكرة: تحقق في IFH وAIM وCRG
 - `pattern.downwind_offset` = 0.5–1 SM [AFH Chapter 8 (Airport traffic patterns: downwind leg) (verify)] n — نحو؛ بُعد الضلع الموازي عن المدرج كما يصفه AFH (يذكر الميل دون تحديد نوعه)؛ من الذاكرة: تحقق في AFH
@@ -914,6 +1025,85 @@
 - `weight_balance_record` | سجل الوزن والاتزان | Weight and balance record (current empty weight and CG report)
 - `adverse_loading_check` | فحص التحميل الأسوأ | Adverse-loading check (forward and aft CG extremes)
 - `ballast` | الصابورة | Ballast (permanent or temporary)
+- `mass` | الكتلة | Mass
+- `density` | الكثافة | Density
+- `specific_gravity` | الكثافة النسبية | Specific gravity
+- `hydrometer` | المكثاف | Hydrometer
+- `force` | القوة | Force
+- `work` | الشغل | Work (force times distance)
+- `power` | القدرة | Power (work divided by time)
+- `horsepower` | الحصان | Horsepower
+- `lever` | الرافعة | Lever (simple machine)
+- `fulcrum` | المرتكز | Fulcrum
+- `mechanical_advantage` | الفائدة الميكانيكية | Mechanical advantage
+- `block_and_tackle` | مجموعة البكرات | Block and tackle
+- `gear` | الترس | Gear (toothed wheel)
+- `inclined_plane` | السطح المائل | Inclined plane
+- `friction` | الاحتكاك | Friction
+- `static_friction` | الاحتكاك الساكن | Static (starting) friction
+- `sliding_friction` | الاحتكاك الانزلاقي | Sliding friction
+- `rolling_friction` | الاحتكاك التدحرجي | Rolling friction
+- `coefficient_of_friction` | معامل الاحتكاك | Coefficient of friction
+- `conduction` | التوصيل الحراري | Conduction
+- `convection` | الحمل الحراري | Convection
+- `thermal_radiation` | الإشعاع الحراري | Radiation (of heat)
+- `celsius` | المقياس المئوي | Celsius scale
+- `fahrenheit` | مقياس فهرنهايت | Fahrenheit scale
+- `absolute_zero` | الصفر المطلق | Absolute zero
+- `thermal_expansion` | التمدد الحراري | Thermal expansion
+- `bimetallic_thermometer` | المقياس ثنائي المعدن | Bimetallic thermometer
+- `absolute_pressure` | الضغط المطلق | Absolute pressure
+- `gauge_pressure` | الضغط المقاس | Gauge pressure
+- `differential_pressure` | الضغط التفاضلي | Differential pressure
+- `boyles_law` | قانون بويل | Boyle's law
+- `charles_law` | قانون شارل | Charles's law
+- `general_gas_law` | القانون العام للغازات | General gas law
+- `vibration` | الاهتزاز | Vibration
+- `natural_frequency` | التردد الطبيعي | Natural frequency
+- `resonance` | الرنين | Resonance (mechanical)
+- `centrifugal_force` | القوة الطاردة | Centrifugal force
+- `centripetal_force` | القوة الجاذبة المركزية | Centripetal force
+- `fraction` | الكسر | Fraction (numerator over denominator)
+- `decimal_equivalent` | المكافئ العشري للكسر | Decimal equivalent of a fraction
+- `common_denominator` | المقام المشترك | Common denominator
+- `rounding_off` | التقريب | Rounding off
+- `ratio` | النسبة | Ratio
+- `proportion` | التناسب | Proportion
+- `percentage` | النسبة المئوية | Percentage
+- `gear_ratio` | نسبة التروس | Gear ratio
+- `wing_loading` | حِمل الجناح | Wing loading
+- `area_measure` | المساحة | Area (of a surface)
+- `volume_measure` | الحجم | Volume
+- `trapezoid` | شبه المنحرف | Trapezoid
+- `mean_chord` | الوتر المتوسط | Mean chord (average chord)
+- `cylinder_bore` | القطر الداخلي للأسطوانة | Cylinder bore (inside diameter)
+- `piston_stroke` | شوط المكبس | Piston stroke
+- `piston_displacement` | إزاحة المكابس | Piston displacement
+- `conversion_factor` | معامل التحويل | Conversion factor
+- `unit_cancellation` | اختصار الوحدات | Unit cancellation
+- `us_gallon` | الغالون الأمريكي | US gallon
+- `imperial_gallon` | الغالون الإمبراطوري | Imperial gallon
+- `quart` | الكوارت | Quart
+- `metric_system` | النظام المتري | Metric system
+- `steel_rule` | المسطرة الفولاذية | Steel rule
+- `parallax_error` | خطأ زاوية النظر | Parallax error
+- `vernier_caliper` | القدمة ذات الورنية | Vernier caliper
+- `vernier` | الورنية | Vernier scale
+- `depth_gauge` | مقياس العمق | Depth gauge
+- `anvil` | سندان الميكرومتر | Anvil
+- `spindle` | عمود القياس | Spindle
+- `barrel` | الجلبة المدرّجة | Barrel
+- `thimble` | الكشتبان | Thimble
+- `ratchet_stop` | سقاطة الميكرومتر | Ratchet stop
+- `total_indicator_reading` | قراءة المؤشر الكلية | Total indicator reading
+- `end_play` | الخلوص المحوري | End play
+- `v_block` | كتلة V | V-block
+- `clearance` | الخلوص | Clearance
+- `feeler_gauge` | شرائح قياس الخلوص | Feeler gauge (thickness gauge)
+- `go_no_go` | فحص تدخل ولا تدخل | Go / no-go check
+- `wire_gauge` | مقياس السلك المدوّر | Round wire gauge
+- `small_hole_gauge` | مقياس الثقوب الصغيرة | Small-hole gauge
+- `telescoping_gauge` | المقياس التلسكوبي | Telescoping gauge
 - `private_pilot_certificate` | شهادة الطيار الخاص | Private pilot certificate
 - `pilot_in_command` | قائد الطائرة | Pilot in command (PIC)
 - `category_class_rating` | تأهيل الفئة والصنف | Category and class rating
@@ -1410,6 +1600,47 @@
 - `vestibular_illusion` | خدعة الأذن الداخلية | Vestibular illusion
 - `the_leans` | خدعة الميلان | The leans
 - `graveyard_spiral` | الحلزون القاتل | Graveyard spiral
+- `control_pressure` | الضغط على أدوات التحكم | Control pressure
+- `friction_lock` | قفل احتكاك الخانق | Throttle friction lock
+- `seat_lock_pin` | مسمار قفل المقعد | Seat lock pin
+- `inertia_reel` | بكرة القصور الذاتي | Inertia reel
+- `dual_controls` | أدوات التحكم المزدوجة | Dual controls
+- `wingtip` | طرف الجناح | Wingtip
+- `pitch_attitude` | وضع الأنف | Pitch attitude
+- `bank_attitude` | وضع الميلان | Bank attitude
+- `natural_horizon` | الأفق الطبيعي | Natural horizon
+- `chasing_instruments` | مطاردة المؤشرات | Chasing the instruments
+- `pitch` | الانحدار | Pitch
+- `roll` | الدحرجة | Roll
+- `yaw` | الانعراج | Yaw
+- `bank` | الميلان | Bank
+- `longitudinal_axis` | المحور الطولي | Longitudinal axis
+- `lateral_axis` | المحور العرضي | Lateral axis
+- `vertical_axis` | المحور العمودي | Vertical axis
+- `trim_wheel` | عجلة الموازنة | Trim wheel
+- `coordinated_turn` | الدوران المنسق | Coordinated turn
+- `slip` | الانزلاق للداخل | Slip
+- `skid` | الانزلاق للخارج | Skid
+- `rate_of_turn` | معدل الانعطاف | Rate of turn
+- `level_off` | الاستواء | Level-off
+- `rollout` | الخروج من الدوران | Rollout
+- `trailing_edge` | الحافة الخلفية | Trailing edge
+- `camber` | التقوس | Camber
+- `mean_camber_line` | خط التقوس الوسطي | Mean camber line
+- `angle_of_incidence` | زاوية التركيب | Angle of incidence
+- `inertia` | القصور الذاتي | Inertia
+- `acceleration` | التسارع | Acceleration
+- `form_drag` | مقاومة الشكل | Form drag
+- `interference_drag` | مقاومة التداخل | Interference drag
+- `skin_friction_drag` | احتكاك السطح | Skin friction drag
+- `boundary_layer` | الطبقة الحدّية | Boundary layer
+- `total_drag` | المقاومة الكلية | Total drag
+- `wing_planform` | شكل الجناح من الأعلى | Planform
+- `wing_root` | جذر الجناح | Wing root
+- `wingspan` | الباع | Wingspan
+- `taper` | التضيّق | Taper
+- `aspect_ratio` | نسبة الباع إلى الوتر | Aspect ratio
+- `washout` | التواء الجناح | Washout
 
 ## القطع (id | عربي) — من content/catalog/parts.json
 
@@ -1513,6 +1744,83 @@
 - `pitot_static` أنبوب بيتو المسخّن وفتحة الضغط الساكن
 - `g1000_displays_gi275` شاشات G1000 NXi والجهاز الاحتياطي GI 275
 - `elt` جهاز إرسال تحديد الموقع في الطوارئ
+- `wing_root_fairing` غطاء جذر الجناح الانسيابي
+- `strut_fairing_upper` الغطاء الانسيابي العلوي للدعامة
+- `strut_fairing_lower` الغطاء الانسيابي السفلي للدعامة
+- `wing_tiedown_ring` حلقة ربط الجناح
+- `wing_inspection_plate` غطاء فتحة فحص الجناح
+- `aileron_hinge` مفصلة الجنيح
+- `aileron_balance_weight` ثقل موازنة الجنيح
+- `aileron_pushrod` قضيب دفع الجنيح
+- `flap_pushrod` قضيب دفع القلاب
+- `stall_warning_inlet` فتحة تحذير الانهيار
+- `pitot_mast` حامل أنبوب بيتو
+- `landing_taxi_lights` أضواء الهبوط والدرج
+- `light_lens` عدسة ضوء الهبوط
+- `cowl_upper` الغطاء العلوي للمحرك
+- `cowl_lower` الغطاء السفلي للمحرك
+- `cowl_fastener` مثبت الغطاء السريع
+- `oil_access_door` باب الوصول إلى الزيت
+- `cooling_air_inlet` فتحتا دخول هواء التبريد
+- `cooling_air_outlet` مخرج هواء التبريد
+- `breather_tube` مخرج أنبوب تنفس علبة المرفق
+- `spinner_bulkhead` قاعدة مخروط المروحة
+- `propeller_tip` طرف شفرة المروحة
+- `windshield_retainer` شريط تثبيت الزجاج الأمامي
+- `dorsal_fin` الزعنفة الظهرية
+- `fin_tip` غطاء طرف الزعنفة
+- `stabilizer_tip` طرف المثبت الأفقي
+- `elevator_horn_balance` قرن موازنة دفة الارتفاع
+- `elevator_hinge` مفصلة دفة الارتفاع
+- `trim_tab_hinge` مفصلة لسان الموازنة
+- `trim_tab_pushrod` قضيب دفع لسان الموازنة
+- `rudder_hinge` مفصلة دفة الاتجاه
+- `rudder_horn_balance` قرن موازنة دفة الاتجاه
+- `rudder_fixed_tab` لسان دفة الاتجاه المضبوط على الأرض
+- `gear_leg_fairing` الغطاء الانسيابي لساق العجلة الرئيسية
+- `main_axle` محور العجلة الرئيسية
+- `brake_caliper` كالبر المكبح
+- `brake_disc` قرص المكبح
+- `brake_lining` بطانة المكبح
+- `brake_line` أنبوب المكبح
+- `wheel_half` نصف الجنط
+- `wheel_bearing` محمل العجلة
+- `tire_valve` صمام الإطار
+- `nose_strut_piston` مكبس دعامة الأنف
+- `navigation_lights` أضواء الملاحة على طرفي الجناح
+- `strobe_lights` الأضواء الوامضة لمنع التصادم
+- `courtesy_light` ضوء الخدمة تحت الجناح
+- `wing_static_wicks` فتائل تفريغ الشحنة على الجناح
+- `cabin_air_inlet` مدخل هواء المقصورة عند جذر الجناح
+- `refuel_step` درجة التزود بالوقود
+- `refuel_handle` مقبض التزود بالوقود
+- `fuel_cap_placard` لوحة بيانات فتحة الوقود
+- `door_window` نافذة الباب القابلة للفتح
+- `rear_side_window` النافذة الجانبية الخلفية
+- `rear_window` الزجاج الخلفي
+- `door_hinge` مفصلة باب المقصورة
+- `door_handle_exterior` مقبض الباب الخارجي
+- `door_stop` مصد الباب
+- `door_seal` حشوة إحكام الباب
+- `baggage_door` باب الأمتعة
+- `baggage_door_latch` مزلاج باب الأمتعة وقفله
+- `com_antenna` هوائي الاتصال
+- `nav_antenna` هوائي الملاحة
+- `beacon_light` الضوء الأحمر الوامض
+- `tail_light` ضوء الذيل الأبيض
+- `tail_static_wicks` فتائل تفريغ الشحنة على الذيل
+- `tailcone_cap` غطاء مؤخرة الجسم
+- `stabilizer_fairing` الغطاء الانسيابي بين المثبت والجسم
+- `pilot_seat` مقعد الطيار
+- `front_passenger_seat` مقعد الراكب الأمامي
+- `rear_seat` المقعد الخلفي
+- `headrest` مسند الرأس
+- `seat_position_handle` مقبض تقديم المقعد وتأخيره
+- `seat_recline_lever` أداة إمالة ظهر المقعد
+- `seat_height_crank` مقبض رفع المقعد
+- `seat_rail_stop` مصد سكة المقعد
+- `belt_buckle` إبزيم حزام الأمان
+- `inertia_reel` بكرة حزام الكتف
 
 ## نقاط القمرة (الملحق D، استخدم المعرفات الإنجليزية الصغيرة فقط)
 

@@ -1,0 +1,92 @@
+{
+ "id": "seat_height_crank",
+ "no": 196,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "مقبض رفع المقعد",
+ "name_en": "Seat height crank",
+ "function_ar": "ذراع تديره فيرتفع المقعد الأمامي أو ينخفض، حتى تصل عينك إلى المستوى المناسب للرؤية.",
+ "function_en": "A crank you turn to raise or lower a front seat until your eye is at the right level to see.",
+ "description_ar": "مقبض رفع المقعد (Seat height crank, ATA 25) ذراع كبير يُدار باليد، مكانه تحت الزاوية اليمنى من المقعد الأمامي، يمين الجالس. وللمقعدين الأماميين الترتيب نفسه، أما المقعد الخلفي فقاعدته ثابتة ولا يرتفع. تدير الذراع فيتغيّر الارتفاع بالتدريج، وتتوقف عند المستوى المريح. الارتفاع هنا مسألة رؤية قبل أن يكون راحة: العين المنخفضة لا ترى إلا اللوحة وغطاء المحرك، والعين المرتفعة ترى الأفق والمدرج، ويجب أن يبقى فراغ بين الرأس والسقف. واجلس بالارتفاع نفسه كل مرة، فالطيار يتعلم شكل المدرج والأنف من هذا المستوى. مثال من الورشة: ذراع ثقيل في اتجاه الرفع وخفيف في اتجاه الخفض. الحمل على المقعد يفسر جزءاً من ذلك، فيجربه الفني والمقعد فارغ. إن بقي ثقيلاً فالبحث في الآلية: وسخ، أو نقص تزييت، أو جزء معوج.",
+ "description_en": "The seat height crank (ATA 25) is a large crank turned by hand, under the right-hand corner of the front seat, on the occupant's right. Both front seats are arranged the same way, while the rear seat has a fixed bottom and does not rise. You turn the crank, the height changes gradually, and you stop at a comfortable level. Height is a matter of seeing before it is a matter of comfort: a low eye sees only the panel and the cowling, a high eye sees the horizon and the runway, and there must still be space between the head and the ceiling. Sit at the same height every time, because the pilot learns the picture of the runway and the nose from this level. A shop example: a crank is heavy when raising and light when lowering. The load on the seat explains part of that, so the technician tries it with the seat empty. If it is still heavy, the search moves to the mechanism: dirt, lack of lubrication, or a bent part.",
+ "location_ar": "تحت الزاوية الأمامية اليمنى من كل مقعد أمامي، على يمين الجالس.",
+ "location_en": "Under the right front corner of each front seat, on the occupant's right.",
+ "mesh_nodes": [
+  "seat_height_crank"
+ ],
+ "camera": {
+  "pos": [
+   0.62,
+   0.91,
+   0.16
+  ],
+  "target": [
+   0.36,
+   0.73,
+   0.44
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أدر الذراع من أدنى ارتفاع إلى أعلاه وبالعكس: حركة منتظمة بلا توقف ولا قفز.",
+  "اجلس في المقعد بعد الضبط: يبقى الارتفاع ثابتاً ولا ينزل وحده.",
+  "افحص الذراع ومقبضه وتثبيته: لا ارتخاء ولا انثناء.",
+  "انظر إلى الآلية تحت المقعد: لا وسخ متراكم ولا جزء معوج أو مفقود، والتزييت حسب دليل الصيانة فقط.",
+  "تأكد أن الذراع لا يلامس الهيكل أو المقعد المجاور في دورته كلها."
+ ],
+ "inspection_en": [
+  "Turn the crank from the lowest height to the highest and back: an even movement with no stops and no jumps.",
+  "Sit in the seat after adjusting: the height stays and does not sink by itself.",
+  "Inspect the crank, its knob and its attachment: nothing loose and nothing bent.",
+  "Look at the mechanism under the seat: no built-up dirt, no bent or missing part, and lubrication only by the maintenance manual.",
+  "Make sure the crank does not touch the frame or the next seat anywhere in its full turn."
+ ],
+ "pilot_notes_ar": [
+  "اضبط الارتفاع بعد المسافة، حتى ترى الأفق فوق اللوحة ويبقى فراغ فوق رأسك.",
+  "بعد تغيير الارتفاع جرّب الدواسات والعجلة مرة ثانية؛ فالمسافة إليها قد تغيّرت.",
+  "اضبطه على الأرض قبل التشغيل، ولا تنشغل بالذراع وأنت تطير."
+ ],
+ "pilot_notes_en": [
+  "Adjust the height after the distance, until you see the horizon above the panel with space left above your head.",
+  "After changing the height, try the pedals and the wheel again; the distance to them may have changed.",
+  "Adjust it on the ground before engine start, and do not busy yourself with the crank while flying."
+ ],
+ "related": [
+  "seats_rails",
+  "pilot_seat",
+  "front_passenger_seat",
+  "seat_position_handle",
+  "seat_recline_lever",
+  "headrest"
+ ],
+ "lessons": [
+  "P102"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14; Figure 7-4, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22; Figure 7-4, p. 7-25"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الذراع وطوله ومقبضه في المجسّم.",
+   "reason": "من الرسم الصغير في Figure 7-4 وكلمة «كبير» في الدليل؛ لا مقاسات في المصدر."
+  },
+  {
+   "claim_ar": "آلية الرفع تحت المقعد.",
+   "reason": "لا تظهر في الدليل ولم تُرسم؛ أسباب ثقل الذراع أمثلة عامة تُطابق مع دليل الصيانة."
+  }
+ ]
+}

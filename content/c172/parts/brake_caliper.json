@@ -1,0 +1,129 @@
+{
+ "id": "brake_caliper",
+ "no": 177,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "كالبر المكبح",
+ "name_en": "Brake caliper",
+ "function_ar": "الجزء الثابت من المكبح: يمسك بحافة القرص، ويحوّل ضغط السائل إلى قوة تضغط البطانتين عليه.",
+ "function_en": "The fixed part of the brake: it holds the edge of the disc and turns fluid pressure into a force that presses the linings on it.",
+ "description_ar": "كالبر المكبح (Brake caliper, ATA 32) هو الجزء الذي لا يدور من المكبح القرصي. يحيط بحافة القرص من الوجهين، ويصله سائل المكابح من الأسطوانة الرئيسية المتصلة بدواسة الطيار في الجهة نفسها. وفي جسمه أسطوانة أو أكثر، في كل منها مكبس (Piston): يدخل السائل المضغوط خلف المكبس، فيدفع صفيحة الضغط وبطانتها نحو القرص. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر كيف تتساوى القوة على الوجهين في النوع الشائع على الطائرات الخفيفة: القرص ثابت على العجلة، والكالبر هو الذي يطفو، إذ ينزلق على مسماري تثبيت (Anchor bolts) داخل جلبات في صفيحة مربوطة بالمحور، فيتوسط القرص وحده. ولهذا فإن حرية الانزلاق نصف عمل الكالبر: مسمار صدئ أو جاف يترك بطانة تضغط وأخرى لا تعمل، أو يترك المكبح يجرّ بعد رفع القدم. وفي الكالبر فتحة لإخراج الهواء من السائل (Bleed). مثال من الورشة: مكبح يجرّ في جهة واحدة، فيُسحب الكالبر من جلباته ويُنظف المسماران، ثم يعود إلى عمله.",
+ "description_en": "The brake caliper (ATA 32) is the part of the disc brake that does not turn. It surrounds the edge of the disc on both faces, and brake fluid reaches it from the master cylinder connected to the pilot's pedal on the same side. In its body are one or more cylinders, each with a piston: the fluid under pressure enters behind the piston, which pushes the pressure plate and its lining toward the disc. The airframe handbook explains in its thirteenth chapter how the force becomes equal on both faces in the type common on light airplanes: the disc is fixed on the wheel, and it is the caliper that floats, because it slides on two anchor bolts inside bushings in a plate attached to the axle, so it centers itself on the disc. That is why freedom to slide is half of the caliper's work: a rusty or dry bolt leaves one lining pressing and the other not working, or leaves the brake dragging after the foot is lifted. The caliper has a port for releasing air from the fluid (bleed). A shop example: a brake drags on one side, so the caliper is drawn out of its bushings and the two bolts are cleaned, and then it works again.",
+ "location_ar": "على الجهة الداخلية لكل عجلة رئيسية، حول حافة القرص من الأمام تقريباً، عند المحور في أسفل الساق، وتغطيه أغطية العجلة والمكبح.",
+ "location_en": "On the inboard side of each main wheel, around the edge of the disc roughly at the front, by the axle at the foot of the leg, covered by the wheel and brake fairings.",
+ "mesh_nodes": [
+  "brake_caliper"
+ ],
+ "camera": {
+  "pos": [
+   0.37,
+   0.21,
+   0.95
+  ],
+  "target": [
+   0.02,
+   0.25,
+   1.18
+  ]
+ },
+ "explode": [
+  0.32,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن سائل حول المكبس ووصلة الأنبوب؛ أي أثر رطب يُتتبع إلى مصدره قبل الرحلة التالية.",
+  "في النوع الطافي حرّك الكالبر باليد على مسماري التثبيت: يجب أن ينزلق بحرية بلا التصاق ولا لعب زائد.",
+  "افحص جسم الكالبر بحثاً عن الشقوق والتآكل، وتأكد أن البراغي كلها موجودة ومؤمّنة.",
+  "بعد أي فتح للدائرة أو حين تصير الدواسة إسفنجية أخرج الهواء حسب دليل الصيانة، واستعمل السائل المحدد وحده.",
+  "عند تركيب الكالبر شد براغيه بالقيمة المكتوبة في دليل الصيانة، ولا تستبدلها ببراغٍ غير مطابقة."
+ ],
+ "inspection_en": [
+  "Look for fluid around the piston and the line connection; any wet trace is followed to its source before the next flight.",
+  "In the floating type, move the caliper by hand on its two anchor bolts: it must slide freely, without sticking and without too much play.",
+  "Inspect the body of the caliper for cracks and corrosion, and make sure all the bolts are present and safetied.",
+  "After any opening of the circuit, or when the pedal becomes spongy, release the air as the maintenance manual directs, and use only the specified fluid.",
+  "When fitting the caliper, tighten its bolts to the value written in the maintenance manual, and do not replace them with bolts that do not match."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الأرض تحت العجلة وإلى الكالبر من الجهة الداخلية: بقعة سائل توقف الرحلة.",
+  "دواسة إسفنجية أو شوط طويل بفرملة ضعيفة علامة هواء أو تسرب أو بطانة منتهية؛ لا تقلع بها.",
+  "إن احتجت قدرة أكثر من المعتاد لتتحرك الطائرة فقد يكون المكبح يجرّ؛ توقف وابحث عن السبب."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the ground under the wheel and at the caliper from the inboard side: a spot of fluid stops the flight.",
+  "A spongy pedal, or long travel with weak braking, is a sign of air, a leak or a worn-out lining; do not take off with it.",
+  "If you need more power than usual to move the airplane, the brake may be dragging; stop and look for the cause."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_lining",
+  "brake_disc",
+  "brake_line",
+  "brake_master_cylinder",
+  "main_axle"
+ ],
+ "lessons": [
+  "E060",
+  "E061",
+  "E014",
+  "E031",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22, 7-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-42 – 13-45"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-67 – 13-73"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كالبر 172S من النوع الطافي على مسماري تثبيت داخل صفيحة مربوطة بالمحور.",
+   "reason": "كتاب هيكل الطائرة (Chapter 13) يصف هذا النوع على الطائرات الخفيفة؛ دليل المعلومات لا يذكر نوع الكالبر. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "الكالبر عند الحافة الأمامية للقرص.",
+   "reason": "استنتاج من قائمة المعدات (Section 6): ذراع مجموعة المكبح أقرب إلى الأمام من ذراع العجلة؛ الزاوية الدقيقة في المجسم اختيار في الرسم."
+  },
+  {
+   "claim_ar": "عدد المكابس والبراغي كما في المجسم.",
+   "reason": "اختيار في الرسم؛ العدد يختلف بين الأنواع ولا مصدر عام يحدده لهذا الطراز."
+  },
+  {
+   "claim_ar": "مسمار تثبيت صدئ أو جاف يترك بطانة تضغط وأخرى لا تعمل، أو يترك المكبح يجرّ.",
+   "reason": "استنتاج من طريقة عمل الكالبر الطافي في كتاب هيكل الطائرة (Chapter 13)؛ الكتاب يعدد أسباباً أخرى للجرّ ولا يذكر المسمار نصاً."
+  }
+ ]
+}

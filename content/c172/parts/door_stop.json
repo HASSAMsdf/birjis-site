@@ -1,0 +1,95 @@
+{
+ "id": "door_stop",
+ "no": 139,
+ "section": 1,
+ "group": "O",
+ "ata": "52",
+ "name_ar": "مصد الباب",
+ "name_en": "Door stop",
+ "function_ar": "يحد فتح باب المقصورة حتى لا تدفعه الريح أو اليد أبعد مما تتحمله مفصلاته.",
+ "function_en": "Limits how far the cabin door opens, so that the wind or a hand does not push it farther than its hinges can take.",
+ "description_ar": "مصد الباب (Door stop, ATA 52) آلية صغيرة يذكرها دليل المعلومات في كل باب من بابي المقصورة. تصل عادةً بين قائم الباب الأمامي والباب نفسه: يتحرك جزؤها مع الباب حين يُفتح، حتى يصل إلى نهاية مداه فيوقفه بهدوء بدل أن يتوقف على المفصلات أو على الجسم. قيمته تظهر في الريح: الباب المفتوح سطح عريض، وهبة من الخلف ترميه إلى الأمام بقوة. من دون المصد تأخذ المفصلات والقائم الصدمة كلها. ومكانه عادةً في الداخل قرب المفصلات، فلا يراه الطيار إلا إذا نظر إليه والباب مفتوح. لذلك يُنسى حتى ينكسر. مثال من الساحة: فتح طالب الباب وظهره للريح وتركه من يده ليأخذ حقيبته. ضربته هبة ففتحته إلى آخره بصوت عالٍ. بدا الباب سليماً، لكن الفني وجد مثبت المصد على القائم مرتخياً وثقبه متسعاً. من سمع صوتاً كهذا يفحص المصد والمفصلات قبل أن يغلق الباب ويطير.",
+ "description_en": "The door stop (ATA 52) is a small mechanism that the Information Manual lists for each of the two cabin doors. It usually connects the front door post and the door itself: one part of it moves with the door as it opens, until it reaches the end of its travel and stops the door gently, instead of letting the door stop on its hinges or against the fuselage. Its value shows in the wind: an open door is a wide surface, and a gust from behind throws it forward hard. Without the stop, the hinges and the post take the whole shock. It is usually inside, near the door's hinges, so the pilot sees it only if he looks at it with the door open. That is why it is forgotten until it breaks. A ramp example: a student opened the door with his back to the wind and let go of it to take his bag. A gust hit it and threw it fully open with a loud bang. The door looked sound, but the mechanic found the stop's fastener on the post loose and its hole enlarged. Whoever hears a bang like that inspects the stop and the hinges before closing the door and flying.",
+ "location_ar": "عند كل باب من بابي المقصورة؛ يضعه المجسّم في الداخل عند الحافة الأمامية بين الباب وقائمه الأمامي، وهذا مكان تقريبي.",
+ "location_en": "At each of the two cabin doors; the model puts it inside at the front edge, between the door and the front door post, which is an approximate place.",
+ "mesh_nodes": [
+  "door_stop"
+ ],
+ "camera": {
+  "pos": [
+   0.21,
+   1.19,
+   -0.09
+  ],
+  "target": [
+   0.42,
+   1,
+   0.51
+  ]
+ },
+ "explode": [
+  0,
+  0.1,
+  -0.25
+ ],
+ "inspection_ar": [
+  "افتح الباب ببطء إلى آخر مداه: يجب أن يوقفه المصد وحده، لا المفصلات ولا الجسم.",
+  "افحص طرفيه على القائم وعلى الباب: لا مثبت مرتخياً ولا ثقب متسعاً ولا شق حوله.",
+  "افحص الجزء المتحرك ونابضه إن وُجد بحثاً عن الانثناء والكسر والتآكل، وجرّبه عدة مرات.",
+  "إن فتحت الريح الباب بعنف فافحص المفصلات وقائم الباب والجلد حوله أيضاً، لا المصد وحده."
+ ],
+ "inspection_en": [
+  "Open the door slowly to the end of its travel: the stop alone must stop it, not the hinges and not the fuselage.",
+  "Inspect its two ends on the post and on the door: no loose fastener, no enlarged hole and no crack around them.",
+  "Inspect the moving part, and its spring if there is one, for bending, breakage and corrosion, and work it several times.",
+  "If the wind has thrown the door open violently, inspect the hinges, the door post and the skin around it as well, not the stop alone."
+ ],
+ "pilot_notes_ar": [
+  "أوقف الطائرة ووجهها إلى الريح إن أمكن، وأمسك الباب بيدك حين تفتحه.",
+  "المصد يحد الفتح ولا يحرس الباب: لا تترك الباب مفتوحاً وحده في الريح أو قرب مروحة دائرة."
+ ],
+ "pilot_notes_en": [
+  "Park the airplane facing the wind if you can, and hold the door with your hand as you open it.",
+  "The stop limits the opening, it does not guard the door: do not leave the door open on its own in the wind or near a turning propeller."
+ ],
+ "related": [
+  "cabin_door",
+  "door_hinge",
+  "door_handle_exterior"
+ ],
+ "lessons": [
+  "E043",
+  "P018",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7 (entrance doors and cabin windows)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المصد: ذراع على قائم الباب يمر في دليل على الباب وعليه نابض، ومكانه بالارتفاع.",
+   "reason": "دليل المعلومات يثبت وجود آلية مصد في كل باب ولا يصفها. ذكرُ نابض ودبوس مشبكي جاء من ملخص بحث عن دليل صيانة الطراز لم تُفتح صفحته؛ الشكل والمكان المرسومان تقديريان ويُطابقان مع دليل الصيانة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "المصد يوقف الباب قبل أن تحمل المفصلات الصدمة.",
+   "reason": "وظيفة أي مصد باب عموماً؛ لا نص لها عن هذا الطراز في المصادر المفتوحة."
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[
+ {"id": "ratio", "en": "Ratio", "ar": "النسبة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "proportion", "en": "Proportion", "ar": "التناسب", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "percentage", "en": "Percentage", "ar": "النسبة المئوية", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "gear_ratio", "en": "Gear ratio", "ar": "نسبة التروس", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

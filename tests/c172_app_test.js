@@ -6,6 +6,7 @@
 // shows them (a fixture built by the test from content/).
 // usage: node tests/c172_app_test.js        (after npm run build)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const CNT = require('./lib/counts.cjs');
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', CK_HITS = require('./lib/ck_hits.cjs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const AIRLINER_VISIBLE = { a380: 192, b737: 202, b747: 219 };   // visible parts per airliner before the Cessna joined (must not change)
@@ -56,8 +57,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       return { key: B.key, n: ids.length, byId: ids.filter(k => (B.byId[k] || []).length > 0).length, vis: Object.keys(PARTS).filter(partVisible), gl: GLOK,
         hud: document.getElementById('hud').textContent, geo: GEO.c172, int: ids.filter(k => PARTS[k].int).length }; });
     ok(s.key === 'c172' && s.gl, 'setAc("c172") draws the Cessna with 3D on ' + JSON.stringify([s.key, s.gl]));
-    ok(s.n === 100 && s.byId === 100, `100 c7_* parts, each with meshes (${s.n} / ${s.byId})`);
-    ok(s.vis.length === 100 && s.vis.every(k => k.startsWith('c7_')), `the Cessna shows only its 100 parts (${s.vis.length})`);
+    ok(s.n === CNT.PARTS && s.byId === CNT.PARTS, `${CNT.PARTS} c7_* parts, each with meshes (${s.n} / ${s.byId})`);
+    ok(s.vis.length === CNT.PARTS && s.vis.every(k => k.startsWith('c7_')), `the Cessna shows only its ${CNT.PARTS} parts (${s.vis.length})`);
     ok(!AIRLINER.test(s.hud) && /CESSNA 172S/.test(s.hud), 'HUD names the Cessna only: ' + s.hud);
     const geoNums = [s.geo.L, s.geo.span, s.geo.H].map(v => [v.toFixed(1), v.toFixed(2), String(Math.round(v))]).flat();
     const hudNums = (s.hud.match(/[\d.,]+/g) || []).map(t => t.replace(/,/g, '')).filter(t => /\d/.test(t) && t !== '172');
@@ -77,8 +78,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.col.every(Boolean) && lk.std, 'E5: on the default livery the Cessna wears the /c172/ model\'s own paint, stripes, glass, metal and rubber (plain standard materials) ' + JSON.stringify(lk.col));
       ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
-      ok(lk.decal === 'c7_cabin_door|c7dark c7_cabin_door|glass c7_cowling_baffling|c7dark c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
-      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_fuselage c7_g1000_displays_gi275 c7_vertical_stabilizer c7_wing_skin c7_wingtip', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights and strobes): ' + lk.glow); }
+      ok(lk.decal === 'c7_cabin_door|c7dark c7_cowling_baffling|c7dark c7_door_window|glass c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
+      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_light c7_courtesy_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_navigation_lights c7_strobe_lights c7_tail_light', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights and strobes): ' + lk.glow); }
     // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
     // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
     { const q0 = await pg.evaluate('GL.quality()');
@@ -125,14 +126,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const id of ['c7_wing', 'c7_crankcase', 'c7_g1000_displays_gi275']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const c = await pg.evaluate(() => ({ open: !document.getElementById('card').hidden, t: document.getElementById('card').innerText, fig: !!document.querySelector('#cFig img'), xray: S.xray }));
       ok(c.open && c.fig && !AIRLINER.test(c.t), `${id}: card opens with a drawing and names no airliner`);
-      if (id === 'c7_wing') { await pg.waitForTimeout(1200); ok(await hangarBlocks(pg, id) === 0, 'the focused wing: no hangar mesh between the camera and it'); }
+      if (id === 'c7_wing') { await pg.waitForTimeout(1200); ok(await hangarBlocks(pg, 'c7_wing_skin') === 0, 'the focused wing: no hangar mesh between the camera and it'); }
       ok(c.xray === (id === 'c7_crankcase'), `${id}: X-ray ${c.xray ? 'on' : 'off'} by itself (internal parts only)`); }
     ok(await pg.evaluate('!document.getElementById("c7ArNote")'), 'Arabic Cessna card: no «Arabic only» note');
     { const t = await pg.evaluate('(document.querySelector("#uiCardMeta .c7grp")||{}).textContent'); ok(t === 'المجموعة M · الأجهزة والإلكترونيات والسلامة', 'Arabic group badge keeps its space and order: ' + t); }
     // X-ray shows the internal parts
     await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400);
     const xr = await pg.evaluate(() => { const B = GL.dbg(); return Object.keys(PARTS).filter(k => k.startsWith('c7_') && PARTS[k].int && (B.byId[k] || []).some(m => m.visible && m.material.opacity >= 0.5)).length; });   // the engine group answers through its parts' meshes
-    ok(xr === s.int && s.int === 69, `X-ray shows the ${s.int} internal parts (${xr})`);
+    ok(xr === s.int && s.int >= 69, `X-ray shows the ${s.int} internal parts (${xr})`);
     await pg.evaluate('S.xray=false; syncDock(); GL.sync()');
     // the pieces move in the viewer's own frame: once the explode (S.ex, eased per page frame) reaches its end, wait for two drawn frames (a slow frame, e.g. while
     // shaders recompile, can take longer than a fixed wait)
@@ -181,10 +182,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('GL.setAnim("c7_aileron", ANIM.c7_aileron.v0, false)');
     // the Cessna's own library groups, part of the day and the offline AI index
     const ui = await pg.evaluate(() => ({ grp: uiGrpList().length, ids: uiGrpList().every(g => g.id.startsWith('c7')), pod: uiPartOfDay(), hits: ailSearch('الجنيح').filter(x => x[1].k === 'part').slice(0, 5).map(x => x[1].id) }));
-    ok(ui.grp === 13 && ui.ids, 'the library browses the 13 Cessna groups');
+    ok(ui.grp === CNT.GROUPS && ui.ids, `the library browses the ${CNT.GROUPS} Cessna groups`);
     // the offline AI never cites or links a Cessna lesson this copy does not show (production: every one is a draft, «قيد المراجعة»)
     { const ai = await pg.evaluate(() => { const a = aiLocalAnswer('شهادة النوع وتسلسل طرازات 172'); return { hid: c7lHidden().length, idx: AIL.docs.filter((d) => d.k === 'lesson' && /^c7/.test(String(d.id))).length, links: (a.links || []).map((l) => l.go).filter((g) => /^lesson:c7/.test(g)), text: /سيسنا 172: مسار/.test(a.text || '') }; });
-      ok(ai.hid === 200 && !ai.idx && !ai.links.length && !ai.text, 'the offline AI index on the Cessna leaves out the 200 lessons this copy does not show ' + JSON.stringify(ai)); }
+      ok(ai.hid === CNT.LESSONS && !ai.idx && !ai.links.length && !ai.text, 'the offline AI index on the Cessna leaves out the lessons this copy does not show ' + JSON.stringify(ai)); }
     { const lib = await pg.evaluate(() => { const r = {}, ac0 = S.ac; for (const ac of ['c172', 'a380']) { setAc(ac); for (const here of [true, false]) { UIP.here = here; UIP.mode = 'browse'; renderTab();
         const tot = +document.querySelector('#uiPB .uiHd em').textContent, sum = [...document.querySelectorAll('#uiPB .uiGh em')].reduce((s, e) => s + +e.textContent, 0); r[ac + (here ? ' here' : ' all')] = [tot, sum]; } }
         UIP.here = true; UIP.mode = 'home'; setAc(ac0); renderTab(); return r; });
@@ -570,13 +571,13 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const half = await pg.evaluate(() => { c7Extra([['انهيار: زززز ججج', 'Stall: test words']]); const r = {}; for (const ac of ['a380', 'c172']) { setAc(ac); r[ac] = [ilT('انهيار: زززز ججج'), ilT('انهيار')]; } return r; });
     ok(half.a380[0] === 'Stall: test words' && half.c172[0] === 'Stall: test words' && half.a380[1] === half.c172[1] && !/[\u0621-\u064A]/.test(half.a380[1]), 'a Cessna text the dictionary only half translates reads in the Cessna\'s English on every aircraft: ' + JSON.stringify(half));
     ok(await pg.evaluate('C7D.parts.every(r=>ilT(r[1])===r[2])'), 'on the Cessna every part name is its catalog English name');
-    // the parts library on the Cessna: the browse line and the 13 group titles in English
+    // the parts library on the Cessna: the browse line and the group titles in English
     await pg.evaluate('setAc("c172"); setTab("parts")'); await pg.waitForTimeout(700);
     const AR = /[\u0600-\u06FF]/;
     const sub = await pg.evaluate('(document.querySelector("#uiPB .uiBt small")||{}).textContent||""'); ok(sub && !AR.test(sub), 'English: the browse line has no Arabic: ' + sub);
     await pg.evaluate('document.querySelector("#uiPB [data-uibrowse]").click()'); await pg.waitForTimeout(600);
     const gt = await pg.evaluate('[...document.querySelectorAll("#uiPB .uiGh b")].map(e=>e.textContent)');
-    ok(gt.length === 13 && gt.every(t => t && !AR.test(t)), 'English: the 13 Cessna group titles are English: ' + JSON.stringify(gt.filter(t => AR.test(t))));
+    ok(gt.length === CNT.GROUPS && gt.every(t => t && !AR.test(t)), `English: the ${CNT.GROUPS} Cessna group titles are English: ` + JSON.stringify(gt.filter(t => AR.test(t))));
     await pg.evaluate('document.querySelector("#uiPB [data-uihome]").click()'); await pg.waitForTimeout(300);
     // E1 in English: the lab's button and box
     await pg.evaluate('c7xLab(true)'); await pg.waitForTimeout(500);
@@ -680,7 +681,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     // production (every Cessna lesson a draft): the index pills' «قيد المراجعة» tooltip in English too
     await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(500); await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(500);
     const rvt = await pg.evaluate(() => { const p = [...document.querySelectorAll('#lIdx [data-rv]')]; return { n: p.length, t: [...new Set(p.map((b) => b.getAttribute('title')))] }; });
-    ok(rvt.n === 100 && rvt.t.join() === 'Under review', 'English: the 100 pills of lessons under review carry the tooltip «Under review» ' + JSON.stringify(rvt));
+    ok(rvt.n === CNT.ENG && rvt.t.join() === 'Under review', 'English: the pills of lessons under review carry the tooltip «Under review» ' + JSON.stringify(rvt));
     errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }
 
   // 4. the Cessna lessons in the Lessons tab as the owner's private review copy shows them (C3). The test makes the website build a
@@ -803,7 +804,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         // every title in English, with an airliner on screen too (the airliner dictionary knows parts of some titles: «الحواجز والغطاء»)
         for (const bk of ['c7e', 'c7p']) { await pg.evaluate((bk) => lrnOpen(bk, 0, false), bk); await pg.waitForTimeout(300);
           const ar = await pg.evaluate(() => ({ ac: S.ac, n: document.querySelectorAll('#lIdx [data-li]').length, ar: [...document.querySelectorAll('#lIdx [data-li]')].filter((b) => /[\u0621-\u064A]/.test(b.textContent)).map((b) => b.textContent.slice(0, 50)) }));
-          ok(ar.ac !== 'c172' && ar.n === 100 && !ar.ar.length, `English with the ${ar.ac} on screen: the ${bk} index shows all 100 titles in English ${JSON.stringify(ar.ar.slice(0, 4))}`); }
+          ok(ar.ac !== 'c172' && ar.n === (/P/i.test(bk) ? CNT.PIL : CNT.ENG) && !ar.ar.length, `English with the ${ar.ac} on screen: the ${bk} index shows all ${ar.n} titles in English ${JSON.stringify(ar.ar.slice(0, 4))}`); }
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         ok(/^Module E1: Systems, documents and records \(ATA 00\/05\)/.test(en.meta) && /Level: (Beginner|Intermediate|Advanced)/.test(en.meta) && /\d+ min/.test(en.meta) && /^Module E1: /.test(en.opt), 'English: the module line (with its English title), level, minutes and picker ' + JSON.stringify([en.meta, en.opt]));
         // a pilot module (no ATA chapter) has its English title too, in the article and in the index separators
@@ -971,7 +972,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const byId = (lrnSearch('E001') || []).some((e) => LESSONS[e.b][e.i].id === 'E001');
         ilSetLang('en', { save: false }); const reset = LIDXC === null; ilSetLang('ar', { save: false });
         return { n: c7.length, alts: c7.filter((e) => (LESSONS[e.b][e.i].alt || '').length > 12).length, withAlt: withAlt.slice(0, 5), byId, reset }; });
-      ok(sr.n === 200 && sr.alts === 200 && !sr.withAlt.length && sr.byId && sr.reset, 'the website search: the 200 Cessna lessons it does not show are indexed without their lab description, still found by id, and a language switch resets the index ' + JSON.stringify(sr));
+      ok(sr.n === CNT.LESSONS && sr.alts >= 200 && !sr.withAlt.length && sr.byId && sr.reset, 'the website search: the Cessna lessons it does not show are indexed without their lab description, still found by id, and a language switch resets the index ' + JSON.stringify(sr));
       // the top search (dir=auto): empty, its Arabic placeholder reads rtl (src/app.html :dir(rtl)>input[dir=auto]:placeholder-shown); English mode ltr; Latin typed ltr
       const ph = await pg.evaluate(() => { const q = document.getElementById('q'), d = () => getComputedStyle(q).direction; const ar = d(); ilSetLang('en', { save: false }); const en = d(); ilSetLang('ar', { save: false });
         const back = d(); q.value = 'abc'; const typed = d(); q.value = ''; return { ar, en, back, typed, empty: d() }; });

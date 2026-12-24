@@ -1,0 +1,296 @@
+{
+ "id": "E115",
+ "track": "engineer",
+ "section": 1,
+ "module": "E13",
+ "order": 115,
+ "title_ar": "قراءة المسطرة الفولاذية والقدمة ذات الورنية",
+ "title_en": "Reading a steel rule and a vernier caliper",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يختار حافة المسطرة الفولاذية المناسبة ويقرأها من فوقها مباشرة.",
+  "أن يسمّي أجزاء القدمة ذات الورنية واستعمال كل جزء.",
+  "أن يشرح لماذا تقرأ الورنية أعشار القسم الواحد.",
+  "أن يقرأ قدمة ذات ورنية: القسم الكامل أولاً، ثم الخط المنطبق.",
+  "أن يختار الأداة بحسب الدقة المطلوبة."
+ ],
+ "objectives_en": [
+  "Choose the right edge of a steel rule and read it from straight above.",
+  "Name the parts of a vernier caliper and what each is used for.",
+  "Explain why a vernier reads tenths of one division.",
+  "Read a vernier caliper: the whole division first, then the line that lines up.",
+  "Choose the tool by the accuracy that is needed."
+ ],
+ "summary_ar": "كيف تقرأ المسطرة الفولاذية بلا خطأ نظر، وكيف تمسك القدمة ذات الورنية قطعة وتقرأ عُشر القسم من خط واحد ينطبق.",
+ "summary_en": "How to read a steel rule without an error of sight, and how a vernier caliper grips a part and gives a tenth of a division from one line that lines up.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "القطعة ليست أدق من قياسها",
+   "heading_en": "A part is no more accurate than its measurement",
+   "text": "تريد أن تعرف كم بقي من بطانة المكبح في سيسنا 172S، أو أن تقيس المسافة بين برشامتين في رقعة على البدن. إذا قرأت أداتك خطأ فكل ما بعدها خطأ: القطعة التي تصنعها لا تكون أدق من القياس الذي بدأت به.\n\nفي هذا الدرس أداتان. المسطرة الفولاذية (Steel rule) للأبعاد التي يكفيها جزء من أربعة وستين من الإنش. والقدمة ذات الورنية (Vernier caliper) لما هو أدق. والكسور نفسها شرحها الدرس E111.",
+   "text_en": "You want to know how much is left of a brake lining on the Cessna 172S, or to measure the distance between two rivets in a patch on the fuselage. If you read your tool wrongly, everything after it is wrong: the part you make cannot be more accurate than the measurement you started from.\n\nThere are two tools in this lesson. The steel rule is for dimensions where one sixty-fourth of an inch is good enough. The vernier caliper is for what must be finer. The fractions themselves are explained in lesson E111."
+  },
+  {
+   "type": "text",
+   "heading": "المسطرة الفولاذية: أربع حواف",
+   "heading_en": "The steel rule: four edges",
+   "text": "المسطرة صلبة أو مرنة. المرنة تنثني، لكن لا تثنها عمداً لأنها تنكسر بسهولة. وعلى وجهيها أربع حواف، كل حافة مقسومة قسمة مختلفة: الثمن، ثم جزء من ستة عشر، ثم من اثنين وثلاثين، ثم من أربعة وستين.\n\nابدأ بالحافة الخشنة لتعرف الموضع، ثم انتقل إلى الحافة الأدق إذا وقع طرف القطعة بين خطين. وانظر من فوق الخط مباشرة: المسطرة لها سُمك، والنظر المائل قد يزيح القراءة خطاً كاملاً. ويسمى هذا خطأ زاوية النظر (Parallax error).\n\nوإذا كان طرف المسطرة متآكلاً فالصفر تالف. ابدأ القياس من خط الإنش الأول، ثم اطرح إنشاً واحداً من القراءة.",
+   "text_en": "A rule is either rigid or flexible. The flexible one bends, but do not bend it on purpose, because it breaks easily. Its two faces carry four edges, each divided differently: eighths, then sixteenths, then thirty-seconds, then sixty-fourths.\n\nStart with the coarse edge to find the place, then move to a finer edge if the part ends between two lines. Look from straight above the line: a rule has thickness, and a slanted look can shift the reading by a whole line. This is called parallax error.\n\nIf the end of the rule is worn, its zero is damaged. Start from the first inch line, then subtract one inch from the reading."
+  },
+  {
+   "type": "text",
+   "heading": "القدمة ذات الورنية: فكان ومسطرة",
+   "heading_en": "The vernier caliper: two jaws and a rule",
+   "text": "القدمة مسطرة ثُبّت على طرفها فك، وينزلق عليها فك ثانٍ. الفكان الكبيران يمسكان القطعة من الخارج: قطر مسمار أو سُمك قرص. والفكان الصغيران يُفتحان داخل ثقب ليقيساه من الداخل. وفي بعض القدمات مقياس العمق (Depth gauge): ساق رفيعة تخرج من الطرف لتقيس عمق ثقب غير نافذ.\n\nوالقراءة ثلاثة أنواع: ورنية تقرؤها بعينك، أو مؤشر دائري، أو شاشة رقمية. النوعان الأخيران أسرع، لكن الورنية بلا بطارية ولا تروس، ومن فهمها فهم الميكرومتر الدقيق أيضاً.",
+   "text_en": "The caliper is a rule with one jaw fixed at its end and a second jaw that slides along it. The two large jaws grip a part from outside: the diameter of a pin or the thickness of a disc. The two small jaws open inside a hole to measure it from within. Some calipers also have a depth gauge: a thin rod that comes out of the end to measure the depth of a hole that does not go through.\n\nThere are three kinds of reading: a vernier that you read by eye, a round dial, or a digital screen. The last two are quicker, but a vernier needs no battery and no gears, and whoever understands it understands the finest micrometer too."
+  },
+  {
+   "type": "text",
+   "heading": "سر الورنية: عشرة مقابل تسعة",
+   "heading_en": "The secret of the vernier: ten against nine",
+   "text": "الورنية (Vernier) مسطرة صغيرة على الفك المتحرك. طولها تسعة أقسام من المسطرة الرئيسية، لكنها مقسومة إلى عشرة. إذن كل قسم فيها أقصر من القسم الرئيسي بعُشر واحد.\n\nإذا تحرك الفك عُشر قسم انطبق خطها الأول على خط رئيسي. وإذا تحرك أربعة أعشار انطبق خطها الرابع. فلا تقدّر بعينك أين يقع الصفر بين خطين، بل ابحث عن الخط الوحيد المنطبق، ورقمه هو عدد الأعشار.\n\nوالمبدأ نفسه في منقلة قياس زاوية ريشة المروحة: عشر نقاط على الورنية تساوي تسع نقاط على تدريج الدرجات.",
+   "text_en": "The vernier is a small scale on the sliding jaw. It is as long as nine divisions of the main scale, but it is divided into ten. So each of its divisions is one tenth shorter than a main division.\n\nIf the jaw moves one tenth of a division, its first line falls in line with a main line. If it moves four tenths, its fourth line does. So you do not guess where the zero lies between two lines; you look for the only line that lines up, and its number is the number of tenths.\n\nThe same principle is in the protractor that measures the propeller blade angle: ten points on the vernier equal nine points on the degree scale."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "vernier_caliper",
+   "caption": "القدمة تغلق على مسمار، والعدسة تكبّر الورنية: خط كامل قبل الصفر، ثم خط واحد ينطبق.",
+   "caption_en": "The caliper closes on a pin and the lens enlarges the vernier: one whole line before the zero, then one line that lines up.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الفكان مغلقان والصفر على الصفر. انظر إلى العدسة: عشرة أقسام على الورنية تقابل تسعة أقسام على المسطرة.",
+     "text_en": "The jaws are closed and zero is on zero. Look in the lens: ten divisions of the vernier stand against nine divisions of the rule."
+    },
+    {
+     "at": 0.14,
+     "show": 0.35,
+     "text": "افتح الفك، أدخل المسمار، ثم أغلق برفق. الورنية انتقلت مع الفك مسافة تساوي قطر المسمار.",
+     "text_en": "Open the jaw, put the pin in, then close gently. The vernier has moved with the jaw by the diameter of the pin."
+    },
+    {
+     "at": 0.38,
+     "show": 0.51,
+     "text": "اقرأ عند صفر الورنية لا عند طرف الفك: تجاوز الخط 13 ولم يصل إلى الذي بعده.",
+     "text_en": "Read at the zero of the vernier, not at the edge of the jaw: it has passed line 13 and has not reached the next one."
+    },
+    {
+     "at": 0.54,
+     "show": 0.76,
+     "text": "امشِ على خطوط الورنية. الفرق يصغر خطاً بعد خط، حتى ينطبق الخط 4 وحده تماماً.",
+     "text_en": "Walk along the lines of the vernier. The offset shrinks line by line until line 4 alone lines up exactly."
+    },
+    {
+     "at": 0.79,
+     "show": 0.97,
+     "text": "اجمع القراءتين: 13 وأربعة أعشار، فالقراءة 13.4 من أقسام المسطرة.",
+     "text_en": "Add the two readings: 13 and four tenths, so the reading is 13.4 divisions of the rule."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ القدمة في خمس خطوات",
+   "title_en": "Read the caliper in five steps",
+   "items": [
+    "نظّف الفكين والقطعة، وأغلق الفكين بلا قطعة: يجب أن ينطبق الصفر على الصفر.",
+    "أغلق الفكين على القطعة برفق، وجسم القدمة عمودي على ما تقيسه.",
+    "اقرأ آخر خط رئيسي تجاوزه صفر الورنية.",
+    "ابحث عن خط الورنية المنطبق تماماً على خط رئيسي، واقرأ رقمه.",
+    "اجمع القراءتين، وأعد القياس في موضع ثانٍ."
+   ],
+   "items_en": [
+    "Clean the jaws and the part, and close the jaws with nothing between them: zero must line up with zero.",
+    "Close the jaws gently on the part, with the body of the caliper square to what you measure.",
+    "Read the last main line that the zero of the vernier has passed.",
+    "Look for the vernier line that lines up exactly with a main line, and read its number.",
+    "Add the two readings, and measure again at a second place."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "اقرأ قيمة القسم أولاً",
+   "title_en": "First read what a division is worth",
+   "text": "الورنية في هذا الدرس من عشرة أقسام لتسهيل الشرح. وعلى قدمات أخرى أقسام أكثر، وقيمة القسم مكتوبة على الأداة نفسها. القاعدة لا تتغير: قسم كامل، ثم الخط المنطبق مضروباً في القيمة المكتوبة.",
+   "text_en": "The vernier in this lesson has ten divisions to make it easy to explain. Other calipers have more, and the value of a division is written on the tool itself. The rule does not change: the whole division, then the line that lines up times the written value."
+  },
+  {
+   "type": "text",
+   "heading": "على الطائرة: أي أداة؟",
+   "heading_en": "On the aircraft: which tool?",
+   "text": "على 172S تكفي المسطرة لتباعد البرشامات، وللتحقق من شوط سطح تحكم حين يعطيه الدليل بالإنش. وتناسب القدمة قطر مسمار أو سُمك صفيحة. أما قرص المكبح وعمود المرفق، وحدودهما بأجزاء من ألف من الإنش، فلهما الميكرومتر في الدرس E116.\n\nوالقاعدة: اقرأ السماح في الرسم أو الدليل أولاً (الدرس E035)، ثم اختر أداة تقرأ أدق منه.",
+   "text_en": "On the 172S a rule is enough for rivet spacing, and for checking the travel of a control surface when the manual gives it in inches. A caliper suits the diameter of a pin or the thickness of a sheet. The brake disc and the crankshaft, whose limits are in thousandths of an inch, need the micrometer of lesson E116.\n\nThe rule is: read the tolerance on the drawing or in the manual first (lesson E035), then choose a tool that reads finer than it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الجنيح وقرص المكبح وبطانته",
+   "label_en": "Show on the aircraft: the aileron, the brake disc and its lining",
+   "parts": [
+    "aileron",
+    "brake_disc",
+    "brake_lining"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء قراءة طرف الفك أو طرف الورنية بدل صفرها. ثم الضغط بقوة على الفك فتنضغط القطعة أو يميل الفك. ثم القياس بأداة سقطت ولم يُفحص صفرها. احفظ الأداتين جافتين في غلافهما، ولا تستعملهما مفكاً ولا مكشطة.\n\nالخلاصة: في المسطرة اختر الحافة وانظر من فوق. وفي القدمة خط كامل قبل الصفر، ثم خط واحد منطبق. وصفر سليم قبل كل قياس.",
+   "text_en": "The best-known mistake is to read at the edge of the jaw or the edge of the vernier instead of at its zero. Next is to press hard on the jaw, so that the part is squeezed or the jaw tilts. Then comes measuring with a tool that was dropped and whose zero nobody checked. Keep both tools dry in their cases, and never use them as a screwdriver or a scraper.\n\nIn short: with the rule, choose the edge and look from above. With the caliper, one whole line before the zero, then one line that lines up. And a good zero before every measurement."
+  }
+ ],
+ "key_terms": [
+  "steel_rule",
+  "parallax_error",
+  "vernier_caliper",
+  "vernier",
+  "depth_gauge",
+  "tolerance",
+  "fraction"
+ ],
+ "facts_used": [],
+ "parts": [
+  "aileron",
+  "brake_disc",
+  "brake_lining"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا تنظر من فوق خط المسطرة مباشرة؟",
+   "q_en": "Why do you look from straight above the line of the rule?",
+   "choices_ar": [
+    "حتى لا تنثني المسطرة",
+    "لأن الخطوط لا تُرى من الجنب",
+    "لأن سُمك المسطرة يزيح القراءة إذا نظرت مائلاً",
+    "لأن الحافة الدقيقة في الوسط"
+   ],
+   "choices_en": [
+    "So that the rule does not bend",
+    "Because the lines cannot be seen from the side",
+    "Because the thickness of the rule shifts the reading if you look at a slant",
+    "Because the fine edge is in the middle"
+   ],
+   "answer": 2,
+   "explain_ar": "الخط فوق القطعة بسُمك المسطرة، فالنظر المائل يضعه مقابل نقطة أخرى.",
+   "explain_en": "The line sits above the part by the thickness of the rule, so a slanted look sets it against another point."
+  },
+  {
+   "q_ar": "ورنية من عشرة أقسام تغطي تسعة أقسام رئيسية. كم ينقص قسمها عن القسم الرئيسي؟",
+   "q_en": "A vernier of ten divisions covers nine main divisions. How much shorter is its division than a main one?",
+   "choices_ar": [
+    "عُشراً واحداً",
+    "تسعة أعشار",
+    "نصفاً",
+    "لا ينقص شيئاً"
+   ],
+   "choices_en": [
+    "One tenth",
+    "Nine tenths",
+    "A half",
+    "Nothing at all"
+   ],
+   "answer": 0,
+   "explain_ar": "طول القسم تسعة أعشار القسم الرئيسي، فالفرق عُشر، وهذا الفرق هو دقة الورنية.",
+   "explain_en": "The division is nine tenths of a main division, so the difference is a tenth, and that difference is what the vernier can resolve."
+  },
+  {
+   "q_ar": "تجاوز صفر الورنية الخط 13، وانطبق الخط الرابع منها. ما القراءة؟",
+   "q_en": "The zero of the vernier has passed line 13, and its fourth line lines up. What is the reading?",
+   "choices_ar": [
+    "17",
+    "4.13",
+    "14.3",
+    "13.4"
+   ],
+   "choices_en": [
+    "17",
+    "4.13",
+    "14.3",
+    "13.4"
+   ],
+   "answer": 3,
+   "explain_ar": "القسم الكامل قبل الصفر هو 13، والخط المنطبق يعطي أربعة أعشار، والمجموع 13.4.",
+   "explain_en": "The whole division before the zero is 13, the line that lines up gives four tenths, and the sum is 13.4."
+  },
+  {
+   "q_ar": "أغلقت الفكين بلا قطعة فلم ينطبق الصفر على الصفر. ماذا تفعل؟",
+   "q_en": "You close the jaws on nothing and zero does not line up with zero. What do you do?",
+   "choices_ar": [
+    "تقيس وتتجاهل الفرق لأنه صغير",
+    "لا تعتمد القراءة: نظّف الفكين وأعد الفحص، وإن بقي الفرق فاعزل الأداة",
+    "تضغط الفكين بقوة حتى ينطبق",
+    "تقيس من الداخل بدل الخارج"
+   ],
+   "choices_en": [
+    "Measure and ignore the difference, since it is small",
+    "Do not trust the reading: clean the jaws and check again, and if the difference stays, set the tool aside",
+    "Press the jaws hard until it lines up",
+    "Measure inside instead of outside"
+   ],
+   "answer": 1,
+   "explain_ar": "الصفر الخاطئ يدخل في كل قراءة. الوسخ أكثر الأسباب، والأداة المعيبة تُعزل حتى تُعاير.",
+   "explain_en": "A wrong zero enters every reading. Dirt is the usual cause, and a faulty tool is set aside until it is calibrated."
+  },
+  {
+   "q_ar": "أي قياس تناسبه الساق الرفيعة في طرف القدمة؟",
+   "q_en": "Which measurement suits the thin rod at the end of the caliper?",
+   "choices_ar": [
+    "قطر عمود",
+    "تباعد البرشامات",
+    "عمق ثقب غير نافذ",
+    "سُمك قرص"
+   ],
+   "choices_en": [
+    "The diameter of a shaft",
+    "The spacing of rivets",
+    "The depth of a hole that does not go through",
+    "The thickness of a disc"
+   ],
+   "answer": 2,
+   "explain_ar": "الساق تنزل إلى قاع الثقب بينما يستند طرف القدمة إلى سطحه.",
+   "explain_en": "The rod goes down to the bottom of the hole while the end of the caliper rests on its surface."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-14, 11-19, 11-21 (rules)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-25, 11-26 (slide calipers, Figure 11-41)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-23 (vernier scale)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, p. 7-24 (ten vernier points equal nine degree points)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-51 (control surface travel measured with a ruler)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أن الورنية ذات الأقسام العشرة المرسومة في الدرس مثال تعليمي، وأن تقسيم القدمات الفعلية يُقرأ من الأداة.",
+   "reason": "FAA-H-8083-30B p. 11-25 names the vernier caliper without giving its divisions; the ten-against-nine principle is stated for the propeller protractor in FAA-H-8083-32B p. 7-24 and applied here to a teaching scale."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

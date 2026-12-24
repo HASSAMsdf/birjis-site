@@ -3,7 +3,7 @@
 //  - every one of the 100 catalog parts: chosen in the «قطعة» list its card opens with its own name and link, and a real mouse click on the
 //    part in the picture opens the same card. The point to click comes from the viewer's own picking (__v3d.pickAt), looked for as a reader
 //    would: the picture as it is, then the inside view, then (engine parts) the engine lab, each from the standard views and 24 directions.
-//    One part is a group without a shape of its own (the engine: its parts answer the clicks) and can only be chosen in the list;
+//    Two parts are groups without a shape of their own (the wing and the engine: their parts answer the clicks) and can only be chosen in the list;
 //  - the 7 paints, the 3 environments, explode, inside view, airflow, play, engine lab, reset, the alternative text list, the link ?parts=wing;
 //  - what the review of the branch found and the fixes must keep: a part shown alone and everything back, a system whose parts are mounted in the
 //    engine, a lit part that follows the inside view, reset after «play», and, with motion on (no reduced-motion setting): one picture a display
@@ -35,7 +35,8 @@ const pointFor = (id) => { const v = window.__v3d, g = v.parts[id], cam = v.came
     const P = o.geometry.attributes.position, I = o.geometry.index, n = (I ? I.count : P.count) / 3, st = Math.max(1, Math.floor(n / 160)), a = new V(), q = new V(), w = new V();
     for (let t = 0; t < n; t += st) { const i = t * 3, ix = (k) => (I ? I.getX(i + k) : i + k); a.fromBufferAttribute(P, ix(0)); q.fromBufferAttribute(P, ix(1)); w.fromBufferAttribute(P, ix(2));
       const m = a.add(q).add(w).multiplyScalar(1 / 3).applyMatrix4(o.matrixWorld).project(cam); if (m.z < -1 || m.z > 1) continue;
-      const x = r.left + ((m.x + 1) / 2) * r.width, y = r.top + ((1 - m.y) / 2) * r.height; if (x < r.left + 4 || x > r.right - 4 || y < r.top + 4 || y > r.bottom - 4 || y < 4 || y > innerHeight - 4) continue;
+      const x = Math.round(r.left + ((m.x + 1) / 2) * r.width), y = Math.round(r.top + ((1 - m.y) / 2) * r.height);   // whole pixels: a click lands on one, and a thin strip can be one pixel wide
+      if (x < r.left + 4 || x > r.right - 4 || y < r.top + 4 || y > r.bottom - 4 || y < 4 || y > innerHeight - 4) continue;
       out.push([Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)), x, y]); } });
   out.sort((p, q) => p[0] - q[0]); for (const [, x, y] of out.slice(0, 400)) if (document.elementFromPoint(x, y) === c && v.pickAt(x, y) === id) return { x, y }; return null; };
 
@@ -51,7 +52,8 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const st0 = await ev(() => __v3d.state()); R.before = await ev(() => __v3d.stats()); R.pixelRatio = st0.pixelRatio; R.ceiling = st0.ceiling;
   ok(st0.pixelRatio <= cap && st0.ceiling <= cap, `${name}: the pixel ratio stays under ${cap} on a screen of ${opt.deviceScaleFactor} (ratio ${st0.pixelRatio}, ceiling ${st0.ceiling})`);
   ok(R.level === (name === "phone" ? "low" : "high"), `${name}: «تلقائي» starts at ${name === "phone" ? "low" : "high"} (${R.level})`);
-  await settle(1500); ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep when nothing changes`);
+  for (let i = 0; i < 12 && (i < 3 || (await ev(() => __v3d.state().awake))); i++) await settle(500);   // it sleeps about 2.6 s after the last picture here
+  ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep when nothing changes`);
   // the alternative text list: the 100 parts, each a link to its page
   const links = await ev(() => [...document.querySelectorAll('details.mod a[href^="/c172/parts/"]')].map((a) => a.getAttribute("href")));
   ok(CAT.every((p) => links.includes(`/c172/parts/${p.id}/`)) && links.length >= CAT.length, `${name}: the alternative text list holds the ${CAT.length} parts (${links.length} links)`);
@@ -61,13 +63,15 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const info = await ev(() => Object.fromEntries(Object.entries(__v3d.parts).map(([id, g]) => [id, { own: (() => { let n = 0; g.traverse((o) => { if (!o.isMesh || o.userData.fx) return; let q = o; while (q && !(q.userData && q.userData.part_id)) q = q.parent; if (q === g) n++; }); return n; })(), engine: !!__v3d.parts.engine_io360.getObjectById(g.id), seen: !!g.userData.seen }])));
   const xrayOn = () => ev(() => !!document.querySelector('#v3d [data-a="xray"][aria-pressed="true"]')), xray = (on) => ev((on) => { if (!!document.querySelector('#v3d [data-a="xray"][aria-pressed="true"]') !== on) __v3d.setMode("xray", on); }, on);
   // the camera on 24 directions round what it looks at (8 round, at three heights), at the distance it has
-  const orbit = (k) => ev((k) => { const v = __v3d, c = v.controls, cam = v.camera, d = cam.position.distanceTo(c.target), az = ((k % 8) * Math.PI) / 4 + 0.3, el = [0.35, -0.25, 1.05][Math.floor(k / 8)];
-    cam.position.set(c.target.x + d * Math.cos(el) * Math.cos(az), c.target.y + d * Math.sin(el), c.target.z + d * Math.cos(el) * Math.sin(az)); c.update(); v.stats(); }, k);
+  const orbit = (k, near = Infinity) => ev(([k, near]) => { const v = __v3d, c = v.controls, cam = v.camera, d = Math.min(near ?? Infinity, cam.position.distanceTo(c.target)), az = ((k % 8) * Math.PI) / 4 + 0.3, el = [0.35, -0.25, 1.05][Math.floor(k / 8)];
+    cam.position.set(c.target.x + d * Math.cos(el) * Math.cos(az), c.target.y + d * Math.sin(el), c.target.z + d * Math.cos(el) * Math.sin(az)); c.update(); v.stats(); }, [k, near]);
   // a picture drawn with the camera where the last change put it: the point is then looked for with the same camera the click will meet (with a
   // fixed wait instead, a busy machine sometimes looked with the camera of the picture before, and the result differed from run to run)
   const drawn = () => ev(() => { __v3d.controls.update(); __v3d.stats(); });
   const look = async (id, views) => { await drawn(); let pt = await ev(pointFor, id); for (const w of views) { if (pt) break; await ev((w) => __v3d.view(w), w); await drawn(); pt = await ev(pointFor, id); }
-    if (!pt) { if (views.length) { await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); await drawn(); } for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); } } return pt; };
+    if (!pt) { if (views.length) { await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); await drawn(); } for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); }
+      // a small part is drawn when it is big enough on the screen: on a phone a reader pinches closer first, to 5 or 4 m from what the camera looks at
+      if (!pt && views.length) await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); for (const near of [5, 4]) for (let k = 0; views.length && k < 24 && !pt; k++) { await orbit(k, near); pt = await ev(pointFor, id); } } return pt; };
   const noShape = [], noClick = [], how = { normal: [], xray: [], lab: [] }; let listed = 0, clicked = 0;
   for (const p of CAT) {
     await xray(false); await set("pick", p.id); await settle(120); let c = await cardOf();
@@ -89,7 +93,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   R.parts = { total: CAT.length, cardFromList: listed, cardFromClick: clicked, clickedInNormalView: how.normal.length, clickedInInsideView: how.xray.length, clickedInEngineLab: how.lab, groupWithoutShape: noShape, noFreePoint: noClick };
   ok(listed === CAT.length, `${name}: all ${CAT.length} cards open from the list (${listed})`);
   ok(noClick.length === 0 && clicked === CAT.length - noShape.length, `${name}: every part with a shape has a point to click in the picture (${clicked} of ${CAT.length - noShape.length}; without one: ${noClick.join(", ") || "none"})`);
-  ok(noShape.join() === "engine_io360", `${name}: the only part without a shape of its own is the engine group (${noShape.join(", ")})`);
+  ok(noShape.join() === "wing,engine_io360", `${name}: the only parts without a shape of their own are the wing and the engine groups, whose parts answer the clicks (${noShape.join(", ")})`);
   await xray(false); await press("reset"); await settle(400);
 
   // the 7 paints: each one changes the body colour, and the fourth... every one is a different colour
@@ -109,18 +113,19 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   ok(R.exploded.moved >= 60, `${name}: explode moves the parts (${R.exploded.moved} of ${CAT.length} moved)`); await press("explode"); await settle(900);
   ok(far(at0, await where()) === 0, `${name}: after explode every part is back in its place`);
   // inside view, airflow, play, engine lab
-  const insideShown = () => ev(() => Object.values(__v3d.parts).filter((g) => { if (!g.userData.internal) return false; for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).length);
+  const insideShown = () => ev(() => Object.values(__v3d.parts).filter((g) => { if (!g.userData.internal || g.userData.detail) return false; for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).length);
   const in0 = await insideShown(); await press("xray"); const in1 = await insideShown(); R.xray = { insidePartsShown: in1, stats: await ev(() => __v3d.stats()) }; await press("xray");
-  const nInside = await ev(() => Object.values(__v3d.parts).filter((g) => g.userData.internal).length);
+  const nInside = await ev(() => Object.values(__v3d.parts).filter((g) => g.userData.internal && !g.userData.detail).length);   // the small parts (userData.detail) are drawn only when the camera is near them
   ok(in1 === nInside && (await insideShown()) === in0, `${name}: the inside view shows the ${in1} inside parts and hides them again (${in0} seen through the windows)`);
   for (const a of ["flow", "play"]) { await press(a); await settle(500); ok((await ev((a) => document.querySelector(`#v3d [data-a="${a}"]`).getAttribute("aria-pressed"), a)) === "true" && (await ev(() => __v3d.state().awake)), `${name}: «${a}» is on and the picture is moving`); await press(a); }
   await press("lab"); await settle(700); R.lab = { stats: await ev(() => __v3d.stats()) }; ok((await ev(() => document.querySelector('#v3d .vbar [data-a="lab"]').getAttribute("aria-pressed"))) === "true", `${name}: the engine lab opens`);
   await press("reset"); await settle(900);
   // what the review found (fixed since): each of these failed on the code before the fixes
-  const shownIds = () => ev(() => Object.entries(__v3d.parts).filter(([, g]) => { for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).map(([id]) => id).sort().join());
+  const shownIds = () => ev(() => Object.entries(__v3d.parts).filter(([, g]) => { if (g.userData.detail) return false; for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).map(([id]) => id).sort().join());
   const rest0 = await shownIds(); await set("pick", "rudder"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); const alone = await shownIds();
   await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await pg.click("#v3d .vcard .x"); await settle(150);
-  ok(alone === "rudder" && (await shownIds()) === rest0, `${name}: «اعزلها» shows the rudder alone (${alone.slice(0, 80)}) and «أظهر الكل» brings back every part that showed before`);
+  const own = await ev((L) => L.split(",").every((id) => { for (let q = __v3d.parts[id]; q; q = q.parent) if (q === __v3d.parts.rudder) return true; return false; }), alone);
+  ok(alone.split(",").includes("rudder") && own && (await shownIds()) === rest0, `${name}: «اعزلها» shows the rudder alone, with what is mounted on it (${alone.slice(0, 80)}) and «أظهر الكل» brings back every part that showed before`);
   await set("system", "oil"); await settle(300); const oil = await ev(() => { const all = Object.values(__v3d.parts).filter((g) => g.userData.system === "oil"); return [all.filter((g) => { for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).length, all.length]; }); await set("system", ""); await settle(200);
   ok(oil[1] > 0 && oil[0] === oil[1], `${name}: the oil system shows its ${oil[1]} parts, all mounted in the engine (${oil[0]} show)`);
   const litBody = () => ev(() => { let m = null; __v3d.parts.fuselage.traverse((o) => { if (!m && o.isMesh && o.material.name === "paint") m = o.material; }); return m && { opacity: m.opacity, amber: m.emissive.getHexString() === "ffb23e" }; });
@@ -140,9 +145,9 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const lb = [await seen("battery"), await ev(() => document.querySelector('#v3d [data-a="lab"]').getAttribute("aria-pressed"))]; await press("reset"); await settle(700);
   ok(pb.join() === "true,true,اعزلها" && lb.join() === "true,false", `${name}: a part chosen in the list outside the part shown alone, or outside the engine in the lab, shows (alone: ${pb}; lab: ${lb})`);
   const sysLit = (id) => ev((id) => { const g = __v3d.parts[id]; let n = 0; g.traverse((o) => { let q = o; while (q && !(q.userData && q.userData.part_id)) q = q.parent; if (o.isMesh && q === g && o.material.emissiveIntensity === 0.35) n++; }); return n; }, id);
-  await set("system", "structure"); await settle(200); const sl = [await sysLit("wing"), await sysLit("aileron"), await sysLit("wing_flaps")]; await press("lab"); await settle(300); await set("system", "engine"); await settle(200);
+  await set("system", "structure"); await settle(200); const sl = [await sysLit("wing_skin"), await sysLit("aileron"), await sysLit("wing_flaps")]; await press("lab"); await settle(300); await set("system", "engine"); await settle(200);
   const el = [await sysLit("cylinder_assembly"), await sysLit("oil_filter"), await sysLit("magnetos")]; await press("reset"); await settle(700);
-  ok(sl[0] > 0 && !sl[1] && !sl[2] && el[0] > 0 && !el[1] && !el[2], `${name}: a system's colour lights its own parts only, not other systems' parts mounted in them (structure: wing, aileron, flaps ${sl}; engine in the lab: cylinders, oil filter, magnetos ${el})`);
+  ok(sl[0] > 0 && !sl[1] && !sl[2] && el[0] > 0 && !el[1] && !el[2], `${name}: a system's colour lights its own parts only, not other systems' parts mounted in them (structure: wing skin, aileron, flaps ${sl}; engine in the lab: cylinders, oil filter, magnetos ${el})`);
   const shadowSum = () => ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(2); });
   const sh0 = await shadowSum(); await press("lab"); await settle(300); await press("explode"); await settle(300); await press("explode"); await settle(300); await press("lab"); await settle(300); const sh1 = await shadowSum();
   await set("pick", "fuselage"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await press("explode"); await settle(300); await press("explode"); await settle(300); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); const sh2 = await shadowSum(); await press("reset"); await settle(700);
@@ -171,7 +176,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   ok(lfd > 0.05 && lfd < 1.5 && lf2.join() === "0,1.2,0", `${name}: «فكّ القطعة» on the engine in the lab lifts it from the lab's place and puts it back there (${lf1} then ${lf2})`);
   // the cut view (the picture boards): what sits on the skin goes with the skin where the plane takes it away. The beacon on the fin stayed as an orange dot
   // in the air at 80 %, the tail light, the antennas and the seams beside it. A mesh named for a skin piece, drawn wholly on the removed side, must be clipped
-  await press("cut"); const SKIN = ["beacon", "tail_light", "nav_light_l", "nav_light_r", "strobes", "landing_lights", "antennas_body", "gps_antenna", "fuselage_seams", "door_seams", "air_inlets", "stall_warning_inlet"], cutOut = [];
+  await press("cut"); const SKIN = ["beacon", "tail_light", "nav_light_l", "nav_light_r", "strobes", "landing_lights", "antennas_body", "elt_whip", "gps_antenna", "fuselage_seams", "door_seams", "air_inlets", "stall_warning_inlet"], cutOut = [];
   for (const at of [20, 50, 80]) { await ev((at) => { const e = document.querySelector("#v3d .vcut"); e.value = String(at); e.dispatchEvent(new Event("input", { bubbles: true })); }, at); await settle(200);
     cutOut.push(await ev(([at, SKIN]) => { const V = __v3d, W = V.camera.position.constructor, w = new W(), out = { at, seen: 0, left: [] }; let plane = null;
       V.scene.traverse((o) => { if (!plane && o.isMesh && o.material.clippingPlanes && o.material.clippingPlanes.length) plane = o.material.clippingPlanes[0]; }); if (!plane) return { at, noPlane: true };
@@ -199,7 +204,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const strays = await ev(async () => { const v = __v3d, P = v.parts, w = (ms) => new Promise((o) => setTimeout(o, ms)), out = [], iso = () => document.querySelector('#v3d .vcard [data-c="iso"]');
     const partOf = (o) => { for (let x = o; x; x = x.parent) if (x.userData.part_id) return x; return null; }, under = (a, g) => { for (let x = a; x; x = x.parent) if (x === g) return true; return false; };
     const drawn = (o) => { if (!o.layers.isEnabled(0)) return false; for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
-    for (const id of Object.keys(P)) { v.select(id); await w(20); iso().click(); await w(20); const s = new Set(); v.scene.traverse((o) => { if (!o.isMesh || !drawn(o)) return; const own = partOf(o); if (own && !under(own, P[id])) s.add(id + ":" + own.userData.part_id); }); out.push(...s); iso()?.click(); v.select(null); await w(10); }
+    for (const id of Object.keys(P)) { v.select(id); await w(20); iso().click(); await w(20); const s = new Set(); v.scene.traverse((o) => { if (!o.isMesh || !drawn(o)) return; const own = partOf(o); if (own && own.userData.part_id !== id && !under(own, P[id])) s.add(id + ":" + own.userData.part_id); }); out.push(...s); iso()?.click(); v.select(null); await w(10); }
     let off = 0; v.scene.traverse((o) => { if (o.isMesh && !o.layers.isEnabled(0)) off++; }); if (off) out.push(off + " shapes left off the drawn layer"); return out; });
   await press("reset"); await settle(700);
   ok(strays.length === 0, `${name}: none of the ${CAT.length} parts shown alone has a shape of another part drawn beside it, and all are drawn again after (${strays.slice(0, 6).join(", ")})`);

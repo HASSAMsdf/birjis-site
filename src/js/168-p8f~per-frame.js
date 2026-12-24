@@ -54,7 +54,8 @@ function flyFrame(ts){
   let dt=Math.min(0.1,(ts-FLY.last)/1000||0.016); FLY.last=ts; const s=FLY.s; if(!s) return;
   if(!FLY.paused){ const kk=typeof faScale==="function"?faScale():1; FLY.acc+=dt*kk; let n=0; while(FLY.acc>=1/60&&n<6*kk){ flyInputs(1/60); fphUpdate(s,1/60); FLY.acc-=1/60; n++; } if(n>=6*kk) FLY.acc=0; flyEvents(); }   /* fa: time compression runs more steps per frame, same step size */
   FLY.dtF=dt; fgQualityTick(dt); if(typeof faFrame==="function") faFrame(dt); const info=fphInfo(s); if(typeof ftFrame==="function") try{ ftFrame(dt,s,info); }catch(e){}   /* fa: whiteout and world swap on real time */ flyAircraft(info); flyCamera(dt,info); if(typeof ffSndUpdate==="function") try{ ffSndUpdate(info,s,dt); }catch(e){} FLY.W.fx.update(dt,s,info,FLY.paused);
-  FLY.W.update(FLY.cam,s.p,fphEuler(s.q).hdg*Math.PI/180,s.A.b,s.last.agl,info,dt,GEO[FLY.key].L,s.v); FLY.ren.render(FLY.scene,FLY.cam);
+  FLY.W.update(FLY.cam,s.p,fphEuler(s.q).hdg*Math.PI/180,s.A.b,s.last.agl,info,dt,GEO[FLY.key].L,s.v); if(FLY.view!=="cockpit"&&FLY.B&&FLY.B.c7Small) FLY.B.c7Small(FLY.cam,innerHeight,{});   /* the Cessna's small parts: only the ones big enough on the screen (186j) */
+  FLY.ren.render(FLY.scene,FLY.cam);
   flyHud(info,ts); if(ts-FLY.tDom>120){ FLY.tDom=ts; flyDom(info); } if(FLY.view==="cockpit"&&ts-(FLY.tHide||0)>1000){ FLY.tHide=ts; flyCockpitHide(); }
 }
 function flyAircraft(info){

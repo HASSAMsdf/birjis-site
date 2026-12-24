@@ -1,0 +1,321 @@
+{
+ "id": "P111",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 111,
+ "title_ar": "الاستواء بعد الصعود وبعد النزول",
+ "title_en": "Leveling off from a climb and a descent",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تحسب مقدار المبادرة قبل الارتفاع المطلوب: عُشر معدل الصعود أو النزول",
+  "أن ترتّب خطوات الاستواء من الصعود: الأنف، ثم السرعة، ثم القدرة، ثم الموازنة",
+  "أن تشرح لماذا تُضاف القدرة ويُرفع الأنف معاً عند الاستواء من النزول",
+  "أن تتعرّف إلى علامات الاستواء المتأخر والاستواء الحاد وتصححهما"
+ ],
+ "objectives_en": [
+  "Work out the lead before the target altitude: one tenth of the rate of climb or descent",
+  "Put the level-off from a climb in order: nose, then airspeed, then power, then trim",
+  "Explain why power is added and the nose raised together when leveling off from a descent",
+  "Recognize the signs of a late level-off and of an abrupt one, and correct them"
+ ],
+ "summary_ar": "الاستواء (Level-off) نقلة هادئة لا توقف مفاجئ: تبدأ قبل الارتفاع المطلوب بعُشر معدل الصعود أو النزول، وتنتظر السرعة، ثم تضبط القدرة، ثم الموازنة.",
+ "summary_en": "The level-off is a gentle passage, not a sudden stop: you begin one tenth of the rate of climb or descent before the target altitude, wait for the airspeed, then set the power, then the trim.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "كل صعود وكل نزول ينتهي بارتفاع يجب أن تثبت عليه. والمراقب الجوي وطيارو الطائرات الأخرى يعتمدون على أنك هناك فعلاً، لا فوقه ولا تحته. الطالب الذي يصل متأخراً يتجاوز الارتفاع، ثم يعود إليه، ثم يتجاوزه من الجهة الأخرى.\n\nعرفت في الدرس P086 من يتحرك أولاً: الأنف أم القدرة. هنا نتعلم متى تبدأ، وكيف تنتقل بهدوء.",
+   "text_en": "Every climb and every descent ends at an altitude that you must hold. The controller and the pilots of the other aircraft count on you being there, not above it and not below it. A student who arrives late goes through the altitude, comes back to it, then goes through it the other way.\n\nIn lesson P086 you learned what moves first: the nose or the power. Here you learn when to begin, and how to make the passage gently."
+  },
+  {
+   "type": "text",
+   "heading": "الطائرة لا تستوي في لحظة",
+   "heading_en": "The aircraft does not level in an instant",
+   "text": "الاستواء (Level-off) هو الانتقال من الصعود أو النزول إلى الطيران المستوي. وللطائرة كتلة تتحرك صعوداً أو نزولاً، فلا يختفي هذا التحرك في لحظة. حين تخفض الأنف في آخر الصعود تبقى الطائرة تصعد، لكن أبطأ فأبطأ، حتى يصل معدل الصعود إلى الصفر.\n\nلذلك تبدأ قبل الارتفاع المطلوب. ونسمي هذه المسافة «المبادرة» (Lead). فإن بدأت عند الارتفاع نفسه تجاوزته حتماً.",
+   "text_en": "The level-off is the passage from a climb or a descent to level flight. The aircraft has a mass that is moving up or down, and that motion does not vanish in an instant. When you lower the nose at the end of a climb the aircraft keeps climbing, only slower and slower, until the rate of climb reaches zero.\n\nThat is why you begin before the target altitude. This distance is called the lead. If you begin at the altitude itself, you are sure to go through it."
+  },
+  {
+   "type": "text",
+   "heading": "كم تبادر؟ قاعدة العُشر",
+   "heading_en": "How much lead? The one-tenth rule",
+   "text": "يعطي كتاب الطيران AFH قاعدة سهلة: ابدأ قبل الارتفاع بعُشر معدل الصعود أو النزول. احذف صفراً من الرقم الذي يقرؤه مؤشر السرعة العمودية (Vertical speed indicator).\n\nمثال الكتاب للصعود: المعدل {{fact:afh.leveloff_climb_rate}}، فتبدأ قبل الارتفاع بمقدار {{fact:afh.leveloff_climb_lead}}. ومثاله للنزول: المعدل {{fact:afh.leveloff_descent_rate}}، أي الضعف، فتبدأ قبله بمقدار {{fact:afh.leveloff_descent_lead}}، وهو الضعف أيضاً. كلما كان التحرك العمودي أسرع احتاج إلى مسافة أطول ليهدأ.",
+   "text_en": "The Airplane Flying Handbook (AFH) gives an easy rule: begin one tenth of the rate of climb or descent before the altitude. Take one zero off the number that the vertical speed indicator reads.\n\nThe book's example for a climb: at {{fact:afh.leveloff_climb_rate}} you begin {{fact:afh.leveloff_climb_lead}} before the altitude. Its example for a descent: at {{fact:afh.leveloff_descent_rate}}, twice as much, you begin {{fact:afh.leveloff_descent_lead}} before it, which is also twice as much. The faster the vertical motion, the more distance it needs to calm down."
+  },
+  {
+   "type": "steps",
+   "title": "الاستواء من الصعود في سيسنا 172S",
+   "title_en": "Leveling off from a climb in the Cessna 172S",
+   "items": [
+    "راقب الارتفاع وأنت تقترب، واحسب المبادرة من معدل الصعود.",
+    "عند نقطة المبادرة أخفض الأنف ببطء نحو الوضع المستوي، وعينك على الأفق.",
+    "اترك قدرة الصعود كما هي قليلاً؛ الطائرة تحتاجها لتتسارع إلى سرعة الطريق.",
+    "زد الضغط الأمامي قليلاً كلما زادت السرعة، فالأنف يميل إلى الارتفاع.",
+    "حين تصل السرعة المطلوبة خفّض القدرة إلى قدرة الطريق.",
+    "اضبط الموازنة حتى يزول الضغط عن يدك، ثم تأكد من الارتفاع مرة ثانية."
+   ],
+   "items_en": [
+    "Watch the altitude as you come near, and work out the lead from the rate of climb.",
+    "At the lead point lower the nose slowly toward the level attitude, with your eyes on the horizon.",
+    "Leave the climb power as it is for a while; the aircraft needs it to accelerate to cruise speed.",
+    "Add a little forward pressure as the airspeed grows, because the nose tends to rise.",
+    "When the airspeed you want is there, bring the power back to cruise power.",
+    "Trim until the pressure leaves your hand, then check the altitude once more."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "level_off_lead",
+   "caption": "من أين يبدأ الاستواء؟",
+   "caption_en": "Where does the level-off begin?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "تبدأ خفض الأنف عند الارتفاع نفسه، والطائرة ما تزال تصعد، فتتجاوز الخط قبل أن تستوي.",
+     "text_en": "You begin to lower the nose at the altitude itself, and the aircraft is still climbing, so it goes through the line before it levels off."
+    },
+    {
+     "at": 0.215,
+     "show": 0.34,
+     "text": "اقسم معدل الصعود عشرة أقسام، وضع قسماً واحداً تحت الارتفاع المطلوب. هنا تبدأ.",
+     "text_en": "Divide the rate of climb into ten parts and lay one part under the target altitude. This is where you begin."
+    },
+    {
+     "at": 0.35,
+     "show": 0.5,
+     "text": "عند هذا الحد ينزل الأنف بهدوء، ويقل معدل الصعود شيئاً فشيئاً حتى يلامس المسار الخط.",
+     "text_en": "At this limit the nose comes down gently, and the rate of climb fades little by little until the path touches the line."
+    },
+    {
+     "at": 0.51,
+     "show": 0.655,
+     "text": "السرعة تزيد والقدرة في مكانها. حين تصل السرعة المطلوبة تنقص القدرة، ثم تأتي الموازنة.",
+     "text_en": "The airspeed grows with the power where it was. When it is there the power comes back, and then comes the trim."
+    },
+    {
+     "at": 0.665,
+     "show": 0.76,
+     "text": "وفي نزول معدله ضعف ذلك يصبح العُشر ضعفاً أيضاً، فتبدأ أبكر.",
+     "text_en": "In a descent at twice that rate the tenth is twice as big too, so you begin earlier."
+    },
+    {
+     "at": 0.77,
+     "show": 1,
+     "text": "هنا يرتفع الأنف وتزيد القدرة معاً فتبقى السرعة، ثم تضبط الموازنة.",
+     "text_en": "Here the nose rises and the power grows together, so the airspeed holds, and then you trim."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تسحب الخانق مبكراً؟",
+   "heading_en": "Why not pull the throttle back early?",
+   "text": "في الصعود تطير بسرعة أقل من سرعة الطريق. فإن سحبت الخانق لحظة الاستواء بقيت بطيئة، واحتجت إلى رفع الأنف لتحفظ ارتفاعك، وطال الوقت حتى تتسارع.\n\nلكن لا تنسَ القدرة أيضاً. مروحة 172S ثابتة الخطوة، أي أن زاوية شفراتها لا تتغير. فإذا زادت السرعة والخانق في مكانه خفّ الحمل عن المروحة، وارتفع عدد الدورات. راقب مقياس الدورات، ولا تتجاوز الخط الأحمر {{fact:engine.tach_redline}}.",
+   "text_en": "In a climb you fly slower than cruise speed. If you pull the throttle back the moment you level off you stay slow, you have to hold the nose up to keep the altitude, and it takes longer to accelerate.\n\nBut do not forget the power either. The propeller of the 172S is fixed-pitch: the angle of its blades does not change. When the airspeed grows with the throttle where it was, the load on the propeller falls and the revolutions rise. Watch the tachometer, and do not go past the red line, {{fact:engine.tach_redline}}."
+  },
+  {
+   "type": "text",
+   "heading": "الاستواء من النزول",
+   "heading_en": "Leveling off from a descent",
+   "text": "في النزول المعتاد خفّضت القدرة، والجاذبية تساعد على حفظ السرعة. فإذا رفعت الأنف وحده فقدت هذه المساعدة، ونقصت السرعة. لذلك عند نقطة المبادرة تضيف القدرة وترفع الأنف معاً إلى الوضع المستوي.\n\nوإن أردت أن تستوي بسرعة أعلى من سرعة النزول فبادر أكثر: يذكر IFH مبادرة {{fact:ifh.leveloff_faster_lead}} لنزول بمعدل {{fact:afh.leveloff_climb_rate}}. تضيف القدرة أولاً، وتمسك الأنف بضغط أمامي لأن السرعة والقدرة ترفعانه، ثم تستوي. وفي الحالتين تختم بالموازنة.",
+   "text_en": "In a normal descent you have reduced the power, and gravity helps to keep the airspeed. If you raise only the nose you lose that help, and the airspeed falls. So at the lead point you add power and raise the nose together to the level attitude.\n\nIf you want to level off faster than your descent speed, take more lead: the IFH gives {{fact:ifh.leveloff_faster_lead}} for a descent at {{fact:afh.leveloff_climb_rate}}. You add the power first and hold the nose with forward pressure, because airspeed and power raise it, and then you level off. In both cases you finish with the trim."
+  },
+  {
+   "type": "cockpit",
+   "label": "أين تنظر عند الاستواء",
+   "label_en": "Where to look during the level-off",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "airspeed_tape",
+    "attitude",
+    "throttle",
+    "trim_wheel_indicator"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "بهدوء، لا بدفعة",
+   "title_en": "Gently, not with a push",
+   "text": "دفعة قوية على المقود في آخر الصعود تجعلك أنت وما في المقصورة أخف لحظة، وقد تنزل بك تحت الارتفاع الذي وصلته، لأن السرعة لم تزد بعد. غيّر الوضع على مراحل صغيرة، وانظر إلى الأفق، ثم أكّد بشريط الارتفاع.",
+   "text_en": "A hard push on the yoke at the end of a climb makes you and everything in the cabin lighter for a moment, and it can take you below the altitude you had reached, because the airspeed has not grown yet. Change the attitude in small stages, look at the horizon, then confirm with the altitude tape."
+  },
+  {
+   "type": "check",
+   "q_ar": "تصعد في 172S بمعدل {{fact:afh.leveloff_climb_rate}}، ووصلت إلى الارتفاع المطلوب تماماً قبل أن تلمس المقود. ماذا سيحدث، وماذا كان يجب؟",
+   "q_en": "You are climbing in a 172S at {{fact:afh.leveloff_climb_rate}} and you reach exactly the target altitude before you touch the yoke. What will happen, and what should you have done?",
+   "a_ar": "ستتجاوز الارتفاع، لأن الصعود لا يتوقف في لحظة. كان يجب أن تبدأ خفض الأنف بهدوء قبله بمقدار {{fact:afh.leveloff_climb_lead}}. والآن صحح بتغيير صغير في الوضع، ولا تدفع المقود بقوة.",
+   "a_en": "You will go through the altitude, because a climb does not stop in an instant. You should have begun to lower the nose gently {{fact:afh.leveloff_climb_lead}} before it. Now correct with a small change of attitude, and do not push the yoke hard."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "البدء عند الارتفاع نفسه. ودفع المقود بقوة فتفقد ارتفاعاً. وسحب الخانق قبل أن تصل السرعة. ونسيان الخانق على قدرة الصعود. ورفع الأنف من النزول بلا قدرة فتنقص السرعة. والموازنة قبل أن تستقر السرعة، فتعيدها مرة بعد مرة.\n\nالخلاصة: بادر بعُشر المعدل. من الصعود: الأنف، فالسرعة، فالقدرة، فالموازنة. ومن النزول: القدرة والأنف معاً، ثم الموازنة. والحكم الأخير للأفق ثم لشريط الارتفاع، ومعك مدربك وPOH طائرتك.",
+   "text_en": "Beginning at the altitude itself. Pushing the yoke hard, so that you lose altitude. Pulling the throttle back before the airspeed is there. Forgetting the throttle at climb power. Raising the nose out of a descent without power, so that the airspeed falls. Trimming before the airspeed settles, so that you trim again and again.\n\nIn short: lead by one tenth of the rate. From a climb: nose, airspeed, power, trim. From a descent: power and nose together, then trim. The last word belongs to the horizon and then to the altitude tape, with your instructor and the POH of your aircraft."
+  }
+ ],
+ "key_terms": [
+  "level_off",
+  "attitude_flying",
+  "altimeter",
+  "airspeed_indicator",
+  "trim_tab",
+  "elevator",
+  "cruise_climb",
+  "propeller"
+ ],
+ "facts_used": [
+  "afh.leveloff_climb_rate",
+  "afh.leveloff_climb_lead",
+  "afh.leveloff_descent_rate",
+  "afh.leveloff_descent_lead",
+  "engine.tach_redline",
+  "ifh.leveloff_faster_lead"
+ ],
+ "parts": [
+  "elevator",
+  "elevator_trim_tab",
+  "control_wheel",
+  "propeller",
+  "trim_wheel_indicator"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "airspeed_tape",
+  "attitude",
+  "throttle",
+  "trim_wheel_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما مقدار المبادرة المقترح في AFH عند الاستواء؟",
+   "q_en": "How much lead does the AFH suggest for a level-off?",
+   "choices_ar": [
+    "نصف معدل الصعود",
+    "عُشر معدل الصعود أو النزول",
+    "ثابت مهما كان المعدل",
+    "لا مبادرة: تبدأ عند الارتفاع نفسه"
+   ],
+   "choices_en": [
+    "Half the rate of climb",
+    "One tenth of the rate of climb or descent",
+    "The same whatever the rate",
+    "No lead: begin at the altitude itself"
+   ],
+   "answer": 1,
+   "explain_ar": "كلما زاد المعدل احتاج التحرك العمودي إلى مسافة أطول ليهدأ، والعُشر قاعدة سهلة الحساب في الجو.",
+   "explain_en": "The greater the rate, the more distance the vertical motion needs to calm down, and one tenth is easy to work out in the air."
+  },
+  {
+   "q_ar": "استويت من الصعود، والسرعة ما تزال سرعة الصعود. ماذا تفعل بالخانق؟",
+   "q_en": "You have leveled off from a climb and the airspeed is still the climb speed. What do you do with the throttle?",
+   "choices_ar": [
+    "أسحبه إلى قدرة الطريق فوراً",
+    "أسحبه إلى الخمول",
+    "أدفعه وأسحبه حتى يثبت الارتفاع",
+    "أبقيه على قدرة الصعود حتى تصل السرعة المطلوبة"
+   ],
+   "choices_en": [
+    "Pull it back to cruise power at once",
+    "Pull it to idle",
+    "Push and pull it until the altitude holds",
+    "Leave it at climb power until the airspeed I want is there"
+   ],
+   "answer": 3,
+   "explain_ar": "قدرة الصعود هي التي تسرّع الطائرة. تخفضها حين تصل سرعة الطريق، ثم تضبط الموازنة.",
+   "explain_en": "Climb power is what accelerates the aircraft. You reduce it when cruise speed is there, then you trim."
+  },
+  {
+   "q_ar": "لماذا تُضاف القدرة مع رفع الأنف عند الاستواء من النزول؟",
+   "q_en": "Why is power added together with raising the nose when you level off from a descent?",
+   "choices_ar": [
+    "لأن رفع الأنف وحده ينقص السرعة",
+    "لأن المحرك يبرد في المستوي",
+    "لأن الموازنة لا تعمل بلا قدرة",
+    "لأن مؤشر الارتفاع يتأخر"
+   ],
+   "choices_en": [
+    "Because raising the nose alone lowers the airspeed",
+    "Because the engine cools in level flight",
+    "Because the trim does not work without power",
+    "Because the altimeter lags"
+   ],
+   "answer": 0,
+   "explain_ar": "في النزول كانت الجاذبية تساعد على حفظ السرعة. وحين تستوي تأخذ القدرة هذا الدور.",
+   "explain_en": "In the descent gravity helped to keep the airspeed. When you level off, the power takes over that job."
+  },
+  {
+   "q_ar": "دفعت المقود بقوة عند نقطة المبادرة. ما النتيجة الأقرب؟",
+   "q_en": "You push the yoke hard at the lead point. What is the most likely result?",
+   "choices_ar": [
+    "تتجاوز الارتفاع صعوداً",
+    "تزيد السرعة فوراً إلى سرعة الطريق",
+    "تخسر ارتفاعاً وتشعر بخفة في المقعد",
+    "لا فرق عن الخفض الهادئ"
+   ],
+   "choices_en": [
+    "You climb through the altitude",
+    "The airspeed jumps to cruise speed",
+    "You lose altitude and feel light in the seat",
+    "No difference from a gentle lowering"
+   ],
+   "answer": 2,
+   "explain_ar": "الوضع تغيّر أسرع من السرعة، فيقل الرفع وتنزل الطائرة. الخفض الهادئ يترك للسرعة وقتاً لتزيد.",
+   "explain_en": "The attitude changed faster than the airspeed, so lift falls and the aircraft sinks. A gentle lowering gives the airspeed time to grow."
+  },
+  {
+   "q_ar": "بعد الاستواء من الصعود زادت السرعة والخانق في مكانه. ماذا يحدث لدورات محرك 172S؟",
+   "q_en": "After leveling off from a climb the airspeed grows with the throttle where it was. What happens to the revolutions of the 172S engine?",
+   "choices_ar": [
+    "تنقص لأن السرعة زادت",
+    "تزيد لأن المروحة ثابتة الخطوة وخفّ حملها",
+    "تبقى ثابتة لأن شفراتها تغيّر زاويتها",
+    "تصبح صفراً"
+   ],
+   "choices_en": [
+    "They fall because the airspeed grew",
+    "They rise because the propeller is fixed-pitch and its load fell",
+    "They stay the same because the blades change their angle",
+    "They become zero"
+   ],
+   "answer": 1,
+   "explain_ar": "شفرات المروحة ثابتة الزاوية، فتدور أسهل كلما زادت السرعة. لذلك راقب مقياس الدورات وخفّض القدرة في وقتها.",
+   "explain_en": "The blades keep the same angle, so the propeller turns more easily as the airspeed grows. That is why you watch the tachometer and reduce the power in time."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Level-off from a climb, p. 3-20; descents and level-off, p. 3-20 to 3-21"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, sound of the engine with a fixed-pitch propeller, p. 3-3; Chapter 12, fixed-pitch propeller and rpm with airspeed, p. 12-8"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Leveling Off, p. 7-16 to 7-18"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Propeller (two bladed, fixed pitch), p. 7-23"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقادير المبادرة وأمثلتها عند الاستواء من الصعود ومن النزول",
+   "reason": "حقائق afh.leveloff_* و ifh.leveloff_faster_lead مقترحة من الصفحات المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,98 @@
+{
+ "id": "door_hinge",
+ "no": 137,
+ "section": 1,
+ "group": "O",
+ "ata": "52",
+ "name_ar": "مفصلة باب المقصورة",
+ "name_en": "Cabin door hinge",
+ "function_ar": "تحمل باب المقصورة على حافته الأمامية وتدعه يدور إلى الخارج، فيبقى منطبقاً على إطاره.",
+ "function_en": "Carries the cabin door on its front edge and lets it swing outward, so that the door keeps fitting its frame.",
+ "description_ar": "مفصلة الباب (Door hinge, ATA 52) تربط باب المقصورة بقائم الباب الأمامي (Door post). الباب يُفتح من حافته الخلفية حيث المقبض، فمفصلاته على الحافة الأمامية، ويرسم المجسّم في كل باب واحدة عليا وواحدة سفلى. تتكون المفصلة من جزء على الجسم وجزء على الباب، وبينهما دبوس يدوران حوله. حملها أكبر مما يبدو: وزن الباب كله معلق بها وهو مفتوح، والريح تدفعه كشراع. لذلك تكشف المفصلة تاريخ الباب: دبوس مرتخٍ يُنزل الباب قليلاً، فلا يدخل المزلاج في مكانه ولا تنطبق حشوة الإحكام. ويعلّم كتاب الطيران أن الباب الذي يصعب فتحه أو لا ينطبق جيداً يستدعي فحص ما حوله، كقائم الباب، فقد يدل على ضرر في البنية. مثال من الورشة: باب يحتاج رفعة باليد ليُغلق. عدّل الفني المزلاج مرتين، ثم أمسك الباب من حافته ورفعه فتحرك إلى الأعلى. العيب كان في دبوس المفصلة العليا، لا في المزلاج.",
+ "description_en": "The door hinge (ATA 52) joins the cabin door to the front door post. The door opens from its rear edge, where the handle is, so its hinges are on the front edge, and the model draws an upper and a lower one on each door. A hinge has a part on the fuselage and a part on the door, with a pin between them on which they turn. Its load is bigger than it looks: the whole weight of the door hangs on it when the door is open, and the wind pushes the door like a sail. That is why the hinge tells the door's history: a loose pin lets the door drop a little, and then the latch does not enter its place and the seal does not meet its frame. The flying handbook teaches that a door that is hard to open or does not fit snugly calls for an inspection of what is around it, such as the door post, because it may point to structural damage. A workshop example: a door needed a lift by hand to close. The mechanic adjusted the latch twice, then took the door by its edge and lifted, and it moved up. The fault was in the pin of the upper hinge, not in the latch.",
+ "location_ar": "على الحافة الأمامية لكل باب من بابي المقصورة، حيث يلتقي بقائم الباب الأمامي (في المجسّم: مفصلة عليا وأخرى سفلى).",
+ "location_en": "On the front edge of each of the two cabin doors, where it meets the front door post (in the model: an upper hinge and a lower one).",
+ "mesh_nodes": [
+  "door_hinge"
+ ],
+ "camera": {
+  "pos": [
+   0.74,
+   1.31,
+   0.89
+  ],
+  "target": [
+   0.49,
+   1.23,
+   0.56
+  ]
+ },
+ "explode": [
+  0.1,
+  0,
+  0.2
+ ],
+ "inspection_ar": [
+  "افتح الباب وأمسكه من حافته الخلفية وحركه إلى الأعلى والأسفل: أي حركة ظاهرة تعني ارتخاء في الدبوس أو في التثبيت.",
+  "افحص جزأي المفصلة ومثبتاتها على الباب وعلى القائم بحثاً عن الشقوق والارتخاء وأثر الاحتكاك الأسود.",
+  "افحص الدبوس والتآكل حوله: الفولاذ مع الألومنيوم والأوساخ والرطوبة موضع معروف للتآكل في المفصلات.",
+  "بعد التنظيف زيّت المفصلة بالمادة التي يحددها دليل الصيانة، وحرك الباب عدة دورات ليدخل الزيت كله.",
+  "انظر إلى الشق حول الباب المغلق: إن اتسع من الأعلى وضاق من الأسفل فالباب نزل عن مكانه."
+ ],
+ "inspection_en": [
+  "Open the door, hold it by its rear edge and move it up and down: any visible movement means looseness in the pin or in the attachment.",
+  "Inspect both parts of the hinge and their fasteners on the door and on the post for cracks, looseness and black fretting marks.",
+  "Inspect the pin and the corrosion around it: steel against aluminum, with dirt and moisture, is a known place for corrosion in hinges.",
+  "After cleaning, lubricate the hinge with the product the maintenance manual specifies, and move the door through several cycles so that the lubricant works in fully.",
+  "Look at the gap around the closed door: if it is wider at the top and narrower at the bottom, the door has dropped from its place."
+ ],
+ "pilot_notes_ar": [
+  "لا تتكئ على الباب المفتوح ولا تعلّق عليه حقيبة، وأمسكه بيدك في الريح.",
+  "إن احتاج الباب إلى رفع أو دفع قوي ليُغلق فلا تعتد ذلك: أبلغ الصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Do not lean on an open door or hang a bag on it, and hold it with your hand in the wind.",
+  "If the door needs lifting or a hard push to close, do not get used to it: report it to maintenance before the flight."
+ ],
+ "related": [
+  "cabin_door",
+  "door_stop",
+  "door_handle_exterior",
+  "door_seal"
+ ],
+ "lessons": [
+  "E043",
+  "P018",
+  "E033"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (visual preflight assessment)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (entrance doors and cabin windows)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8 (piano-type hinges)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد المفصلات (عليا وسفلى في كل باب) وشكلها ونوع دبوسها ومثبتاتها، ومكانها الدقيق على الحافة الأمامية.",
+   "reason": "دليل المعلومات لا يذكر المفصلات، ومكان المقبض قرب الحافة الخلفية يدل على أنها في الأمام. وجود مفصلة عليا وسفلى جاء من ملخصات بحث عن دليل صيانة الطراز وقوائم قطع لم تُفتح صفحاتها؛ الشكل المرسوم تقديري ويُطابق مع دليل الصيانة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "مادة المفصلة ودبوسها (فولاذ مع ألومنيوم).",
+   "reason": "GEN يصف المفصلات ذات الدبوس الطويل عموماً؛ مادة مفصلة هذا الباب تُطابق مع كتالوج قطع الهيكل."
+  }
+ ]
+}

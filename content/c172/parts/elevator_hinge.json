@@ -1,0 +1,124 @@
+{
+ "id": "elevator_hinge",
+ "no": 163,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "مفصلة دفة الارتفاع",
+ "name_en": "Elevator hinge",
+ "function_ar": "مفصلة تعلّق دفة الارتفاع بالحافة الخلفية للمثبت الأفقي وتحدد خط دورانها.",
+ "function_en": "A hinge that hangs the elevator on the trailing edge of the horizontal stabilizer and sets the line about which it turns.",
+ "description_ar": "مفصلة دفة الارتفاع (Elevator hinge, ATA 55) هي الوصلة التي تحمل دفة الارتفاع (Elevator, ATA 55/27) على المثبت الأفقي (Horizontal stabilizer, ATA 55) وتسمح لها بالدوران إلى الأعلى والأسفل فقط. على كل نصف من الدفة أكثر من مفصلة، وتقع مسامير المفاصل كلها على خط واحد هو خط المفصلة (Hinge line). فكرتها بسيطة: لسان من الجزء الثابت يدخل بين ذراعين من الجزء المتحرك، ومسمار يمر فيها، فيدور السطح حول المسمار وينتقل حمله الهوائي منه إلى المثبت. لذلك يهم المفصلةَ أمران: أن تدور بحرية، وألا يكون فيها ارتخاء، لأن ارتخاء المفاصل من الأشياء التي يُبحث عنها بعد الاهتزاز أو الشك في الرفرفة (Flutter). وأعداؤها الغبار الذي يدخل بين السطحين فيبريهما، والرطوبة التي تسبب التآكل، والريح التي تضرب الدفة وهي واقفة. ويطلب دليل المعلومات انتباهاً خاصاً للمفاصل وقطع تثبيتها ونقاط توقف الحركة إذا وقفت الطائرة خارج الهنجر في الريح. مثال من خط الطيران: يرفع الفني الدفة برفق فيسمع صريراً عند مفصلة واحدة، فينظفها ويفحص مسمارها أولاً، ثم يستعمل مادة التشحيم التي يحددها دليل الصيانة.",
+ "description_en": "The elevator hinge (ATA 55) is the joint that carries the elevator (ATA 55/27) on the horizontal stabilizer (ATA 55) and lets it turn up and down only. Each half of the elevator has more than one hinge, and all the hinge bolts lie on a single line, the hinge line. The idea is simple: a lug from the fixed part goes between two arms from the moving part and a bolt passes through them, so the surface turns about the bolt and its air load passes through it into the stabilizer. So two things matter in a hinge: that it turns freely, and that it has no looseness, because loose hinges are one of the things looked for after vibration or suspected flutter. Its enemies are dust that gets between the two surfaces and wears them, moisture that causes corrosion, and wind that slams the elevator while the airplane is parked. The Information Manual asks for special attention to the hinges, their brackets and the control stops if the airplane has been parked outside in wind. A flight line example: the technician raises the elevator gently and hears a squeak at one hinge, so he first cleans it and inspects its bolt, then uses the lubricant the maintenance manual specifies.",
+ "location_ar": "بين الحافة الخلفية للمثبت الأفقي والحافة الأمامية لدفة الارتفاع، موزعة على طول كل نصف.",
+ "location_en": "Between the trailing edge of the horizontal stabilizer and the leading edge of the elevator, spread along each half.",
+ "mesh_nodes": [
+  "elevator_hinge"
+ ],
+ "camera": {
+  "pos": [
+   -4.69,
+   1.24,
+   1.62
+  ],
+  "target": [
+   -4.57,
+   0.88,
+   1.46
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك الدفة ببطء بين نقطتي توقفها: الحركة سلسة بلا صرير ولا نقطة تعلق.",
+  "أمسك الدفة قرب كل مفصلة وحاول تحريكها إلى الأعلى والأسفل وإلى الجانبين، وقارن أي ارتخاء بحدود دليل الصيانة.",
+  "افحص قطع التثبيت على الجزأين: لا شقوق عند الثقوب ولا انثناء، وكل مسمار مؤمَّن.",
+  "نظّف المفصلة من الغبار والشحم القديم، وابحث عن التآكل، ثم استعمل مادة الوقاية أو التشحيم التي يحددها الدليل.",
+  "إن وُجد سلك ربط كهربائي (Bonding jumper) عبر المفصلة فتأكد أنه سليم ومثبت ولا يعيق الحركة."
+ ],
+ "inspection_en": [
+  "Move the elevator slowly between its stops: the motion is smooth, with no squeak and no point where it sticks.",
+  "Hold the elevator near each hinge and try to move it up and down and sideways, and compare any looseness with the maintenance manual limits.",
+  "Inspect the brackets on both parts: no cracks at the holes and no bending, and every bolt safetied.",
+  "Clean dust and old grease off the hinge, look for corrosion, then use the protective or lubricating product the manual specifies.",
+  "If there is a bonding jumper across the hinge, make sure it is intact and secured and does not hinder the motion."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي حرّك دفة الارتفاع برفق وانظر إلى المفاصل، لا إلى الحافة الخلفية وحدها: حركة حرة ولا مسمار ناقص.",
+  "إذا باتت الطائرة خارج الهنجر في ريح قوية فأعطِ المفاصل ونقاط التوقف وقتاً أطول قبل الطيران.",
+  "ركّب قفل أدوات التحكم عند الوقوف حتى لا تضرب الريح الدفة على مفاصلها، وأزله قبل التشغيل."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, move the elevator gently and look at the hinges, not only at the trailing edge: free motion and no missing bolt.",
+  "If the airplane has spent the night outside in strong wind, give the hinges and stops more time before flight.",
+  "Install the control lock when parked so that the wind does not slam the elevator on its hinges, and remove it before starting."
+ ],
+ "related": [
+  "elevator",
+  "horizontal_stabilizer",
+  "elevator_horn_balance",
+  "rudder_hinge",
+  "trim_tab_hinge",
+  "control_lock"
+ ],
+ "lessons": [
+  "E042",
+  "E049",
+  "E046",
+  "E015",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, para. 4-36"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-13"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, para. 11-193"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-18"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد مفاصل دفة الارتفاع ومواضعها في 172S: رُسم في المجسم مفصلتان على كل نصف.",
+   "reason": "الموضعان من علامات خط المفصلة في الرسم العلوي في NAV3-IM (Figure 1-1)، وقد توجد مفصلة أخرى قرب الجذر لم تتضح في الرسم؛ يُطابق العدد مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل المفصلة: لسان بين ذراعين ومسمار ومحمل.",
+   "reason": "شكل عام لمفاصل أسطح التحكم رُسم للتعليم؛ تفاصيل قطع 172S لم تُوجد في مصدر عام."
+  },
+  {
+   "claim_ar": "وجود سلك ربط كهربائي عبر مفصلة دفة الارتفاع.",
+   "reason": "قاعدة عامة من AC 43.13-1B (Chapter 11)؛ وجوده على هذه المفصلة في 172S غير مؤكد، لذلك كُتب بصيغة الشرط."
+  }
+ ]
+}

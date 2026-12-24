@@ -998,5 +998,205 @@
   "title_en": "Aeromedical factors",
   "title_ar": "العوامل الطبية الجوية",
   "sources_hint": "PHAK 17"
+ },
+ {
+  "id": "P101",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 101,
+  "title_en": "What the pilot does with each hand and foot",
+  "title_ar": "ماذا تفعل كل يد وقدم عند الطيار",
+  "sources_hint": "AFH ch3"
+ },
+ {
+  "id": "P102",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 102,
+  "title_en": "Sitting correctly: seat, belts and view",
+  "title_ar": "الجلوس الصحيح: المقعد والأحزمة والرؤية",
+  "sources_hint": "AFH ch2"
+ },
+ {
+  "id": "P103",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 103,
+  "title_en": "Positive exchange of flight controls",
+  "title_ar": "تسليم واستلام القيادة",
+  "sources_hint": "AFH ch1"
+ },
+ {
+  "id": "P104",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 104,
+  "title_en": "Attitude flying: nose and horizon",
+  "title_ar": "الطيران بالوضعية: الأنف والأفق",
+  "sources_hint": "AFH ch3"
+ },
+ {
+  "id": "P105",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 105,
+  "title_en": "Pitch, roll and yaw",
+  "title_ar": "الانحدار والدحرجة والانعراج",
+  "sources_hint": "PHAK ch6"
+ },
+ {
+  "id": "P106",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 106,
+  "title_en": "Airplane axes and the center of gravity",
+  "title_ar": "محاور الطائرة ومركز الثقل",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P107",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 107,
+  "title_en": "Trimming hands off",
+  "title_ar": "الموازنة حتى ترفع يدك",
+  "sources_hint": "AFH ch3"
+ },
+ {
+  "id": "P108",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 108,
+  "title_en": "Clearing turns and looking outside",
+  "title_ar": "دورات الاستطلاع والنظر خارج القمرة",
+  "sources_hint": "AFH ch1"
+ },
+ {
+  "id": "P109",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 109,
+  "title_en": "Coordinated turn: the ball",
+  "title_ar": "الدوران المنسق: الكرة",
+  "sources_hint": "AFH ch3"
+ },
+ {
+  "id": "P110",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 110,
+  "title_en": "Slip and skid",
+  "title_ar": "الانزلاق للداخل وللخارج",
+  "sources_hint": "AFH ch3"
+ },
+ {
+  "id": "P111",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 111,
+  "title_en": "Leveling off from a climb and a descent",
+  "title_ar": "الاستواء بعد الصعود وبعد النزول",
+  "sources_hint": "AFH ch3"
+ },
+ {
+  "id": "P112",
+  "track": "pilot",
+  "module": "P13",
+  "module_title_ar": "أول درس طيران",
+  "order": 112,
+  "title_en": "Rolling out on a heading",
+  "title_ar": "الخروج من الدوران على اتجاه",
+  "sources_hint": "AFH ch3"
+ },
+ {
+  "id": "P113",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 113,
+  "title_en": "Airfoil words: chord, camber, leading edge",
+  "title_ar": "كلمات المقطع: الوتر والتقوس والحافة الأمامية",
+  "sources_hint": "PHAK ch4"
+ },
+ {
+  "id": "P114",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 114,
+  "title_en": "Relative wind",
+  "title_ar": "الريح النسبية",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P115",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 115,
+  "title_en": "Newton's three laws in flight",
+  "title_ar": "قوانين نيوتن الثلاثة في الطيران",
+  "sources_hint": "PHAK ch4"
+ },
+ {
+  "id": "P116",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 116,
+  "title_en": "Parasite drag and its three kinds",
+  "title_ar": "السحب الطفيلي وأنواعه الثلاثة",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P117",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 117,
+  "title_en": "Induced drag and wingtip vortices",
+  "title_ar": "السحب المستحث ودوامات طرف الجناح",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P118",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 118,
+  "title_en": "The total drag curve",
+  "title_ar": "منحنى السحب الكلي",
+  "sources_hint": "PHAK ch5"
+ },
+ {
+  "id": "P119",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 119,
+  "title_en": "Adverse yaw",
+  "title_ar": "الانعراج المعاكس",
+  "sources_hint": "PHAK ch6"
+ },
+ {
+  "id": "P120",
+  "track": "pilot",
+  "module": "P14",
+  "module_title_ar": "مبادئ الطيران ببساطة",
+  "order": 120,
+  "title_en": "Wing planform and washout",
+  "title_ar": "شكل الجناح والتواؤه",
+  "sources_hint": "PHAK ch5"
  }
 ]

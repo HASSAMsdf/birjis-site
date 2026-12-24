@@ -1,0 +1,95 @@
+{
+ "id": "wing_tiedown_ring",
+ "no": 104,
+ "section": 1,
+ "group": "N",
+ "ata": "10",
+ "name_ar": "حلقة ربط الجناح",
+ "name_en": "Wing tie-down ring",
+ "function_ar": "حلقة معدنية تحت الجناح يُربط بها الحبل أو السلسلة لتثبيت الطائرة الواقفة في الريح.",
+ "function_en": "A metal ring under the wing to which a rope or chain is attached to hold the parked airplane in the wind.",
+ "description_ar": "حلقة ربط الجناح (Wing tie-down ring, ATA 10) نقطة مخصصة لربط الطائرة وهي واقفة. الجناح يولّد رفعاً من أي ريح تمر عليه، حتى والمحرك مطفأ، فقد ترفع عاصفة جناحاً أو تدير الطائرة. الحبل من الحلقة إلى نقطة الربط في الأرض يمنع ذلك. ودليل المعلومات يطلب ربط الجناحين والذيل والأنف في الريح الشديدة، مع قفل عجلة القيادة وغطاء أنبوب بيتو. ويوصي كتاب FAA العام باستعمال حلقات الربط وحدها: الحبل حول الدعامة قد ينزلق ويضغط على مكان لم يُصمم للشد. وبعض الحبال تنكمش إذا ابتلت، فيُترك فيها ارتخاء قليل. مثال من الساحة: ربط طالب الحبل مشدوداً تماماً قبل ليلة ممطرة، فوجده صباحاً يشد الجناح إلى الأسفل. ترك قليل من الارتخاء، وعقدة لا تنفلت، يحلان المشكلتين.",
+ "description_en": "The wing tie-down ring (ATA 10) is a point made for tying the airplane while it is parked. The wing makes lift from any wind that passes over it, even with the engine off, so a gust may lift a wing or turn the airplane. A rope from the ring to the tie-down point in the ground prevents this. The Information Manual calls for tying the wings, the tail and the nose in strong wind, together with the control wheel lock and the pitot tube cover. The FAA general handbook advises using only the tie-down rings: a rope around the strut may slip and press on a place that was not designed for the pull. Some ropes shrink when they get wet, so a little slack is left in them. A ramp example: a student tied the rope completely tight before a rainy night and found it in the morning pulling the wing down. A little slack, and a knot that does not slip, solve both problems.",
+ "location_ar": "تحت كل جناح، قرب الطرف العلوي للدعامة.",
+ "location_en": "Under each wing, near the top end of the strut.",
+ "mesh_nodes": [
+  "wing_tiedown_ring"
+ ],
+ "camera": {
+  "pos": [
+   0.35,
+   1.73,
+   3.02
+  ],
+  "target": [
+   0.17,
+   1.89,
+   2.67
+  ]
+ },
+ "explode": [
+  0,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الحلقة ثابتة في مكانها غير ملتوية، وأن قشرة الجناح حولها بلا تشوه أو شقوق.",
+  "ابحث عن تآكل المعدن حيث يحتك الحبل أو خطاف السلسلة بالحلقة.",
+  "ابحث عن الصدأ والتآكل حول قاعدة التثبيت.",
+  "بعد عاصفة والطائرة مربوطة افحص الحلقتين ومكان تثبيتهما، ومعهما مصدّات أسطح التحكم ومفصلاتها."
+ ],
+ "inspection_en": [
+  "Make sure that the ring is secure and not bent, and that the wing skin around it has no distortion or cracks.",
+  "Look for wear of the metal where the rope or the chain hook rubs on the ring.",
+  "Look for rust and corrosion around the mounting base.",
+  "After a storm with the airplane tied down, inspect both rings and their mountings, together with the control surface stops and hinges."
+ ],
+ "pilot_notes_ar": [
+  "فك ربط الجناحين والذيل بند في قائمة الفحص قبل الطيران: انظر إلى الحلقة بعينك ولا تعتمد على ذاكرتك.",
+  "اربط في الحلقة لا حول الدعامة، واترك ارتخاءً قليلاً في الحبل الذي ينكمش إذا ابتل، واستعمل عقدة لا تنفلت.",
+  "مع الربط ركّب قفل عجلة القيادة وغطاء بيتو كما يطلب دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Disconnecting the wing and tail tie-downs is an item in the preflight checklist: look at the ring with your own eyes and do not rely on memory.",
+  "Tie to the ring and not around the strut, leave a little slack in a rope that shrinks when wet, and use a knot that does not slip.",
+  "When you tie down, also fit the control wheel lock and the pitot cover as your airplane's manual requires."
+ ],
+ "related": [
+  "wing_skin",
+  "wing_strut",
+  "strut_fairing_upper",
+  "control_lock",
+  "pitot_static"
+ ],
+ "lessons": [
+  "E024",
+  "E023",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-9 and 4-11; Section 8, p. 8-11"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-8"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حلقة ربط الجناح في 172S قريبة من الطرف العلوي للدعامة وإلى الخارج منه قليلاً.",
+   "reason": "الدليل يذكر نقطة ربط في كل جناح ولا يحدد مكانها ولا شكلها. الموضع والحلقة على المجسّم تقدير؛ يُطابق مع دليل الصيانة أو صور الطائرة."
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "id": "P105",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 105,
+ "title_ar": "الانحدار والدحرجة والانعراج",
+ "title_en": "Pitch, roll and yaw",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يسمّي الحركات الثلاث: الانحدار والدحرجة والانعراج، ويصف كل واحدة من مقعده.",
+  "أن يربط كل حركة بسطحها وبأداتها في القمرة وبمحورها.",
+  "أن يفرّق بين الدحرجة والميلان، وبين الانعراج والانعطاف.",
+  "أن يعرف الحركة من شكل الأفق في الزجاج: ينزل أو يصعد، أو يميل، أو تنزلق نقطة عليه."
+ ],
+ "objectives_en": [
+  "Name the three motions, pitch, roll and yaw, and describe each one from the seat.",
+  "Tie each motion to its control surface, its control in the cockpit and its axis.",
+  "Tell roll from bank, and yaw from a turn.",
+  "Recognise the motion from the horizon in the windshield: it goes down or up, it tilts, or a point on it slides aside."
+ ],
+ "summary_ar": "ثلاث كلمات تصف كل دوران للطائرة: الانحدار والدحرجة والانعراج. كيف تعرف كل واحدة من شكل الأفق في زجاج 172S، وأي يد أو قدم تصنعها، ولماذا الدحرجة غير الميلان والانعراج غير الانعطاف.",
+ "summary_en": "Three words describe every rotation of the airplane: pitch, roll and yaw. How to recognise each one from the horizon in the windshield of the 172S, which hand or foot makes it, and why roll is not bank and yaw is not a turn.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يقول المدرب: «الأنف ينعرج يساراً». الطالب يسمع كلمة «يساراً» فيدير العجلة إلى اليمين. مالت الطائرة، والأنف ما زال ينعرج. الكلمة كانت تقول له أي طرف يتحرك: القدم، لا اليد.\n\nلكل دوران في الجو اسم من ثلاثة أسماء، ولكل اسم أداة واحدة. من يعرف الاسم يعرف ماذا يحرك.",
+   "text_en": "The instructor says “the nose is yawing left”. The student hears the word “left” and turns the wheel to the right. The airplane has banked, and the nose is still yawing. The word was telling him which limb to move: the foot, not the hand.\n\nEvery rotation in the air has one of three names, and each name has one control. If you know the name, you know what to move."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث كلمات من البحر",
+   "heading_en": "Three words from the sea",
+   "text": "أخذ الطيران هذه الأسماء من السفن. تخيل أن مسماراً يمر بالطائرة عند مركز الثقل (Center of gravity)، وأنها تدور حوله. اتجاه المسمار هو المحور، والدرس P106 يشرح المحاور نفسها. هنا نهتم بما تراه وتشعر به.\n\nفي دروس أخرى قد تقرأ «الميل» بدل الانحدار، و«الدوران» بدل الدحرجة. المعنى واحد. وفي الاتصال مع المدرب ستسمع الكلمات الإنجليزية: pitch و roll و yaw.",
+   "text_en": "Aviation took these names from ships. Imagine that a pin passes through the airplane at its center of gravity, and that the airplane turns about it. The direction of the pin is the axis, and lesson P106 explains the axes themselves. Here we care about what you see and feel.\n\nIn Arabic texts you may meet more than one word for pitch and for roll; the meaning is the same. When you talk with your instructor you will hear the English words: pitch, roll and yaw."
+  },
+  {
+   "type": "text",
+   "heading": "الانحدار (Pitch)",
+   "heading_en": "Pitch",
+   "text": "الأنف يرتفع أو ينخفض. والانحدار هنا اسم للحركتين معاً، إلى الأعلى وإلى الأسفل، لا للنزول وحده. تصنعه دفة الارتفاع (Elevator) في الذيل: تسحب العجلة فترتفع حافتها الخلفية، فتنخفض المؤخرة ويرتفع الأنف. من مقعدك ترى الأفق ينزل خلف غطاء المحرك حين يرتفع الأنف، ويصعد في الزجاج حين ينخفض، ويبقى مستوياً في الحالتين.",
+   "text_en": "The nose goes up or down. Pitch is the name of both motions, up and down. The elevator on the tail makes it: you pull the wheel, its trailing edge rises, the tail goes down and the nose comes up. From your seat you see the horizon sink behind the cowling when the nose rises, and climb in the windshield when the nose drops; in both cases it stays level."
+  },
+  {
+   "type": "text",
+   "heading": "الدحرجة (Roll)، وما يبقى منها",
+   "heading_en": "Roll, and what is left of it",
+   "text": "جناح ينزل وجناح يصعد. يصنعها الجُنيحان (Ailerons): تدير العجلة يميناً فيرتفع الجنيح الأيمن وينزل الأيسر. من مقعدك يميل الأفق كله عكس ميل الطائرة.\n\nالدحرجة حركة، أما الميلان (Bank) فهو الزاوية التي وصلت إليها. ما دامت العجلة مدارة تستمر الدحرجة. فإذا أعدتها إلى الوسط توقفت الدحرجة، وبقي الميلان تقريباً كما هو. هنا يخطئ المبتدئ: ينتظر أن يستوي الجناحان حين يترك العجلة في الوسط، ولا بد له أن يدحرج الطائرة إلى الجهة الأخرى حتى تستوي.",
+   "text_en": "One wing goes down and the other goes up. The ailerons make it: you turn the wheel right, the right aileron rises and the left one goes down. From your seat the whole horizon tilts opposite to the airplane.\n\nRoll is a motion; bank is the angle that you have reached. As long as the wheel is turned, the roll goes on. When you bring it back to the center, the roll stops and the bank stays about as it is. This is where the beginner goes wrong: he expects the wings to come level when the wheel is centered, but he has to roll the airplane the other way to level them."
+  },
+  {
+   "type": "text",
+   "heading": "الانعراج (Yaw)، وليس انعطافاً",
+   "heading_en": "Yaw is not a turn",
+   "text": "الأنف يتحرك يميناً أو يساراً. تصنعه دفة الاتجاه (Rudder): تضغط الدواسة اليمنى فتدفع الدفة المؤخرة إلى اليسار، فيذهب الأنف إلى اليمين. من مقعدك يبقى الأفق مستوياً وفي ارتفاعه، لكن الجبل أو البرج الذي أمامك ينزلق إلى الجانب.\n\nالانعراج يغيّر إلى أين يشير الأنف، ولا يكفي وحده ليغيّر المسار بشكل صحيح. الطائرة تنعطف لأنها مائلة، والدواسة تجعل الأنف يتبع المسار (الدرس P109).",
+   "text_en": "The nose moves right or left. The rudder makes it: you press the right pedal, the rudder pushes the tail to the left, and the nose goes to the right. From your seat the horizon stays level and at the same height, but the mountain or tower in front of you slides to the side.\n\nYaw changes where the nose points; by itself it is not enough to change the path properly. The airplane turns because it is banked, and the pedal makes the nose follow the path (lesson P109)."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "three_pins",
+   "caption": "ثلاث حركات حول مسمار واحد، وما يراه الطيار في كل منها",
+   "caption_en": "Three motions about one pin, and what the pilot sees in each",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.06,
+     "text": "الطائرة من الجنب كأن مسماراً يمر بمركز ثقلها من جناح إلى جناح. هذا هو المحور العرضي.",
+     "text_en": "The airplane from the side, as if a pin passed through its center of gravity from wing to wing. This is the lateral axis."
+    },
+    {
+     "at": 0.095,
+     "show": 0.24,
+     "text": "انحدار: ترتفع دفة الارتفاع فتنخفض المؤخرة ويرتفع الأنف. في الزجاج ينزل الأفق ويبقى مستوياً.",
+     "text_en": "Pitch: the elevator rises, the tail goes down and the nose comes up. In the windshield the horizon sinks and stays level."
+    },
+    {
+     "at": 0.31,
+     "show": 0.445,
+     "text": "دحرجة: من الخلف، يتحرك الجنيحان وينزل الجناح الأيمن. الأفق يميل إلى الجهة الأخرى.",
+     "text_en": "Roll: seen from behind, the ailerons move and the right wing goes down. The horizon tilts the other way."
+    },
+    {
+     "at": 0.455,
+     "show": 0.56,
+     "text": "عاد الجنيحان إلى الوسط: توقفت الدحرجة، والميلان باقٍ كما هو.",
+     "text_en": "The ailerons are back in the center: the roll has stopped, and the bank stays as it was."
+    },
+    {
+     "at": 0.615,
+     "show": 0.77,
+     "text": "انعراج: من فوق، تدفع دفة الاتجاه المؤخرة يساراً فيذهب الأنف يميناً. الجبل ينزلق يساراً والأفق مستوٍ.",
+     "text_en": "Yaw: seen from above, the rudder pushes the tail left and the nose goes right. The mountain slides left and the horizon is level."
+    },
+    {
+     "at": 0.79,
+     "show": 1,
+     "text": "الثلاث معاً: أفق ينزل أو يصعد، وأفق يميل، ونقطة تنزلق إلى الجانب.",
+     "text_en": "The three together: a horizon that sinks or rises, a horizon that tilts, and a point that slides aside."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دفة الارتفاع والجنيح ودفة الاتجاه",
+   "label_en": "Show on the airplane: the elevator, the aileron and the rudder",
+   "parts": [
+    "elevator",
+    "aileron",
+    "rudder"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الموقف يعرض الانحدار والميلان، ومؤشر الوضع الأفقي يعرض الاتجاه",
+   "label_en": "Show in the cockpit: the attitude indicator shows pitch and bank, and the horizontal situation indicator shows the heading",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "hsi",
+    "control_wheel"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الحركات تُقاس منك، وتختلط",
+   "heading_en": "The motions are measured from you, and they mix",
+   "text": "هذه الأسماء نسبة إليك وإلى الطائرة، لا إلى الأرض. السحب يحرك الأنف دائماً من جهة قدميك نحو رأسك. فإذا كانت الطائرة مائلة كثيراً سار الأنف مع السحب على جانب الأفق أكثر مما يرتفع فوقه، ومع ذلك يبقى اسمه انحداراً.\n\nوفي الجو نادراً ما تأتي حركة وحدها. الدحرجة تجر معها انعراجاً معاكساً (الدرس P119). والانعراج يجعل الجناح الخارجي أسرع، فيزيد رفعه وتبدأ دحرجة. وزيادة القدرة تحرك الأنف يساراً (الدرس P014). لذلك تعمل يداك وقدماك معاً.\n\nمؤشر الموقف (Attitude indicator) يعرض الانحدار والميلان، ولا يعرض الانعراج، لأن الأفق لا يتغير به. الانعراج تراه في تغير الاتجاه وفي مؤشر الانزلاق (Slip/skid indicator).",
+   "text_en": "These names are relative to you and the airplane, not to the ground. Pulling always moves the nose from your feet toward your head. So when the airplane is steeply banked, pulling moves the nose along the horizon more than it lifts it above, and it is still called pitch.\n\nIn the air a motion seldom comes alone. A roll drags an adverse yaw with it (lesson P119). A yaw makes the outer wing faster, so its lift grows and a roll begins. Adding power moves the nose to the left (lesson P014). That is why your hands and feet work together.\n\nThe attitude indicator shows pitch and bank and does not show yaw, because yaw does not change the horizon. You see yaw in the changing heading and in the slip/skid indicator."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "اقرأ الأفق أولاً",
+   "title_en": "Read the horizon first",
+   "text": "قبل أن تحرك شيئاً اسأل: ماذا فعل الأفق؟ صعد أو نزل: انحدار، واليد تسحب أو تدفع. مال: دحرجة، واليد تدير. انزلقت نقطة عليه: انعراج، والقدم تضغط. وهذا الترتيب للتعلم في جو صافٍ ومع مدرب.",
+   "text_en": "Before you move anything, ask what the horizon has done. It rose or sank: pitch, and the hand pulls or pushes. It tilted: roll, and the hand turns. A point on it slid aside: yaw, and the foot presses. This is a way to learn, in clear weather and with an instructor."
+  },
+  {
+   "type": "check",
+   "q_ar": "في الإقلاع بقدرة كاملة بقي الأفق مستوياً، لكن نهاية المدرج انزلقت إلى يمين الزجاج. ما اسم الحركة، وبأي طرف تصححها؟",
+   "q_en": "During takeoff with full power the horizon stayed level, but the end of the runway slid to the right in the windshield. What is the motion called, and which limb corrects it?",
+   "a_ar": "انعراج إلى اليسار: الأنف ذهب يساراً فبدا كل ما أمامه يذهب يميناً. أصححه بالقدم اليمنى، لا بالعجلة.",
+   "a_en": "A yaw to the left: the nose went left, so everything ahead seemed to go right. I correct it with the right foot, not with the wheel."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول «الطائرة تلف» دون أن تحدد أي حركة. وأن تصحح الانعراج بالعجلة. وأن تبقي العجلة مدارة بعد أن تصل إلى الميلان المطلوب، فيستمر الجناح في النزول. وأن تظن أن النقطة التي انزلقت يميناً تعني أن الأنف ذهب يميناً.",
+   "text_en": "Saying “the airplane is turning over” without saying which motion it is. Correcting yaw with the wheel. Keeping the wheel turned after you have reached the bank that you want, so that the wing keeps going down. Thinking that a point which slid to the right means that the nose went right."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الانحدار أنف يصعد وينزل بدفة الارتفاع. الدحرجة جناح يصعد وجناح ينزل بالجنيحين، وما يبقى منها ميلان. الانعراج أنف يذهب يميناً ويساراً بدفة الاتجاه، وليس انعطافاً. اقرأ الأفق، سمِّ الحركة، ثم حرك الطرف الصحيح.",
+   "text_en": "Pitch is the nose going up and down, made by the elevator. Roll is one wing going up and the other down, made by the ailerons, and what is left of it is bank. Yaw is the nose going right and left, made by the rudder, and it is not a turn. Read the horizon, name the motion, and then move the right limb."
+  }
+ ],
+ "key_terms": [
+  "pitch",
+  "roll",
+  "yaw",
+  "bank",
+  "elevator",
+  "aileron",
+  "rudder",
+  "center_of_gravity",
+  "adverse_yaw",
+  "attitude_indicator",
+  "slip_skid_indicator"
+ ],
+ "facts_used": [],
+ "parts": [
+  "elevator",
+  "aileron",
+  "rudder"
+ ],
+ "cockpit": [
+  "attitude",
+  "hsi",
+  "control_wheel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "الأفق مستوٍ ونزل في الزجاج نحو غطاء المحرك. ما الحركة؟",
+   "q_en": "The horizon is level and has moved down in the windshield toward the cowling. What is the motion?",
+   "choices_ar": [
+    "دحرجة إلى اليمين",
+    "انحدار إلى أعلى: ارتفع الأنف",
+    "انعراج إلى اليسار",
+    "انحدار إلى أسفل: انخفض الأنف"
+   ],
+   "choices_en": [
+    "A roll to the right",
+    "Pitch up: the nose has risen",
+    "A yaw to the left",
+    "Pitch down: the nose has dropped"
+   ],
+   "answer": 1,
+   "explain_ar": "حين يرتفع الأنف ينزل كل ما في الخارج داخل الزجاج، والأفق يبقى مستوياً لأن الجناحين لم يميلا.",
+   "explain_en": "When the nose rises, everything outside moves down in the windshield, and the horizon stays level because the wings have not banked."
+  },
+  {
+   "q_ar": "أدرت العجلة يميناً ثم أعدتها إلى الوسط عند الميلان المطلوب. ماذا يحدث؟",
+   "q_en": "You turned the wheel right and brought it back to the center at the bank you wanted. What happens?",
+   "choices_ar": [
+    "يستوي الجناحان وحدهما فوراً",
+    "تستمر الدحرجة بالسرعة نفسها",
+    "ينعرج الأنف إلى اليسار بقوة",
+    "تتوقف الدحرجة ويبقى الميلان تقريباً"
+   ],
+   "choices_en": [
+    "The wings come level by themselves at once",
+    "The roll goes on at the same rate",
+    "The nose yaws strongly to the left",
+    "The roll stops and the bank stays about the same"
+   ],
+   "answer": 3,
+   "explain_ar": "العجلة تأمر بحركة الدحرجة لا بزاوية الميلان. لتستوي تحتاج دحرجة في الجهة الأخرى.",
+   "explain_en": "The wheel commands the rolling motion, not the bank angle. To come level you need a roll the other way."
+  },
+  {
+   "q_ar": "برج أمامك انزلق إلى يسار الزجاج والأفق ما زال مستوياً. ماذا فعل الأنف؟",
+   "q_en": "A tower ahead of you slid to the left in the windshield while the horizon stayed level. What did the nose do?",
+   "choices_ar": [
+    "انعرج يميناً",
+    "انعرج يساراً",
+    "ارتفع",
+    "لم يتحرك، والطائرة مالت"
+   ],
+   "choices_en": [
+    "It yawed right",
+    "It yawed left",
+    "It rose",
+    "It did not move; the airplane banked"
+   ],
+   "answer": 0,
+   "explain_ar": "الخارج يبدو كأنه يتحرك عكس الأنف. النقطة ذهبت يساراً لأن الأنف ذهب يميناً.",
+   "explain_en": "The outside seems to move opposite to the nose. The point went left because the nose went right."
+  },
+  {
+   "q_ar": "أي أداة تصنع الانعراج في 172S؟",
+   "q_en": "Which control makes yaw in the 172S?",
+   "choices_ar": [
+    "دفع العجلة وسحبها",
+    "إدارة العجلة",
+    "الدواسات عبر دفة الاتجاه",
+    "عجلة الموازنة في الوسط"
+   ],
+   "choices_en": [
+    "Pushing and pulling the wheel",
+    "Turning the wheel",
+    "The pedals, through the rudder",
+    "The trim wheel in the middle"
+   ],
+   "answer": 2,
+   "explain_ar": "الدواسة تحرك دفة الاتجاه، والدفة تدفع المؤخرة جانباً فيتحرك الأنف إلى الجهة الأخرى.",
+   "explain_en": "The pedal moves the rudder, and the rudder pushes the tail sideways, so the nose moves to the other side."
+  },
+  {
+   "q_ar": "لماذا لا يظهر الانعراج على مؤشر الموقف؟",
+   "q_en": "Why does yaw not show on the attitude indicator?",
+   "choices_ar": [
+    "لأن المؤشر بطيء",
+    "لأنه يعرض الوضع بالنسبة إلى الأفق، والانعراج لا يغيّر الأفق",
+    "لأن الانعراج لا يحدث إلا على الأرض",
+    "لأن المؤشر يعرض السرعة فقط"
+   ],
+   "choices_en": [
+    "Because the indicator is slow",
+    "Because it shows the attitude relative to the horizon, and yaw does not change the horizon",
+    "Because yaw only happens on the ground",
+    "Because the indicator shows only the airspeed"
+   ],
+   "answer": 1,
+   "explain_ar": "الأفق يعطي زاويتين: الأنف والميلان. اتجاه الأنف تراه في مؤشر الاتجاه، والتناسق في مؤشر الانزلاق.",
+   "explain_en": "The horizon gives two angles: the nose and the bank. You see where the nose points on the heading display, and the coordination on the slip/skid indicator."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, pp. 5-12 and 5-13 (axes and the names roll, pitch and yaw); p. 5-20 (yaw makes the outer wing faster); Chapter 6, pp. 6-3, 6-5 and 6-8 (ailerons, elevator, rudder)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, p. 3-2 (the pilot as the reference for each control); p. 3-4 (yaw is not relative to the natural horizon)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6 (ailerons, elevator and rudder of the 172S)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,104 @@
+{
+ "id": "wing_static_wicks",
+ "no": 119,
+ "section": 1,
+ "group": "N",
+ "ata": "23",
+ "name_ar": "فتائل تفريغ الشحنة على الجناح",
+ "name_en": "Wing static wicks",
+ "function_ar": "قضبان رفيعة عند الحافة الخلفية تفرّغ شحنة الكهرباء الساكنة في الهواء بهدوء حتى لا تشوش على الراديو.",
+ "function_en": "Thin rods at the trailing edge that bleed the static charge off into the air quietly, so that it does not disturb the radio.",
+ "description_ar": "فتائل تفريغ الشحنة على الجناح (Wing static wicks, ATA 23) قطع صغيرة تحمي الاتصال لا الهيكل. حين تطير الطائرة في مطر أو ثلج تتجمع شحنة كهربائية على قشرتها. وإذا كبرت خرجت من الأطراف بنبضات قصيرة، ويسمعها الطيار ضجيجاً في السماعة، وقد تضعف أجهزة الاتصال والملاحة. الفتيلة تعطي الشحنة طريقاً سهلاً عند الحافة الخلفية، بعيداً عن الهوائيات. ولهذا يجب أن تتصل قاعدتها كهربائياً بالمعدن اتصالاً جيداً: فتيلة رخوة أو قاعدة متآكلة لا تعمل كما يجب. ويضعف أثر الفتيلة مع العمر، لذلك يفحصها فني مؤهل دورياً ولا يكتفي بأنها موجودة. وهي تخفف التشويش ولا تلغيه دائماً. مثال من الساحة: اشتكى طيار من خشخشة في الراديو كلما دخل المطر. وجد الفني فتيلة مكسورة عند قاعدتها على الجنيح، وكانت أجهزة الراديو نفسها سليمة.",
+ "description_en": "The wing static wicks (ATA 23) are small pieces that protect communication, not the structure. When the airplane flies in rain or snow, an electric charge gathers on its skin. If it grows large, it leaves from the extremities in short pulses; the pilot hears it as noise in the headset, and the communication and navigation equipment may weaken. The wick gives the charge an easy way out at the trailing edge, away from the antennas. That is why its base must have a good electrical connection to the metal: a loose wick or a corroded base does not work as it should. A wick loses its effect with age, so a qualified technician checks it periodically and is not satisfied just because it is there. It reduces the interference, and it does not always remove it. A ramp example: a pilot complained of crackling in the radio every time he entered rain. The technician found a wick broken at its base on the aileron, and the radios themselves were sound.",
+ "location_ar": "في المجسّم عند الحافة الخلفية للجنيحين قرب طرفي الجناح، وتتجه إلى الخلف؛ وثائق الطائرة تحدد كل المواضع.",
+ "location_en": "In the model, at the trailing edge of the two ailerons near the wingtips, pointing aft; the airplane's documents give all the places.",
+ "mesh_nodes": [
+  "wing_static_wicks"
+ ],
+ "camera": {
+  "pos": [
+   -0.97,
+   2.33,
+   4.88
+  ],
+  "target": [
+   -0.76,
+   2.06,
+   4.63
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "عدّ الفتائل وقارنها بوثائق الطائرة؛ الناقصة أو المكسورة تُستبدل.",
+  "تأكد أن كل فتيلة ثابتة في قاعدتها، والقاعدة ثابتة على القشرة بلا تآكل ولا طلاء يعزلها.",
+  "ابحث عن تآكل في رأس الفتيلة وعن اهتراء على طولها.",
+  "نقر صغيرة في معدن القاعدة قد تدل على صاعقة؛ أوقف العمل وأبلغ عنها.",
+  "افحصها دورياً، ومرة على الأقل في كل فحص سنوي، وقس التوصيل كما يحدد دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Count the wicks and compare them with the airplane's documents; a missing or broken one is replaced.",
+  "Make sure that each wick is secure in its base, and the base is secure on the skin with no corrosion or insulating paint.",
+  "Look for erosion at the tip of the wick and for wear along its length.",
+  "Small pits in the metal of the base may point to a lightning strike; stop and report them.",
+  "Check them periodically, at least once at every annual inspection, and measure the electrical bond as the maintenance manual specifies."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي مرّر نظرك على الفتائل كلها، ولا تمسك الجنيح منها؛ قد تنكسر.",
+  "انتبه لعينيك وأنت تنحني خلف الجناح؛ القضيب رفيع ولا يُرى جيداً.",
+  "قد ينقطع الراديو في مطر أو ثلج شديد حتى والفتائل سليمة؛ تجنب تلك المنطقة إن استطعت، وإلا فخفف السرعة وتوقع انقطاعاً مؤقتاً."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around run your eyes over all the wicks, and do not hold the aileron by them; they may break.",
+  "Mind your eyes when you bend down behind the wing; the rod is thin and hard to see.",
+  "The radio may be lost in heavy rain or snow even with sound wicks; avoid that area if you can, and otherwise reduce speed and expect a temporary loss."
+ ],
+ "related": [
+  "aileron",
+  "tail_static_wicks",
+  "com_antenna",
+  "wingtip"
+ ],
+ "lessons": [
+  "E096",
+  "E092",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-70; Section 6, equipment list, ATA 23"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-48; Section 6, equipment list, ATA 23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-73 to 11-74"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, par. 12-9 c, p. 12-4"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 11, p. 11-3"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الفتائل على الحافة الخلفية للجنيحين في 172S، وعددها على كل جنيح.",
+   "reason": "دليل الطائرة يقول إنها في نقاط مختلفة من الهيكل، وقائمة المعدات تعطي مجموع الطائرة كلها وذراعه بلا توزيع. كتاب AF يذكر الحافة الخلفية لأسطح التحكم وأطراف الجناح. رُسمت ثلاث على كل جنيح لأن الباقي على الذيل يكمل مجموع القائمة، وذراع المجموعة يوافق هذا التوزيع تقريباً بمقاسات المجسّم؛ هذا حساب لا مصدر، ولذلك لم يُذكر العدد في البطاقة. يُحسم من دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل القاعدة وتثبيتها بمسامير صغيرة.",
+   "reason": "من اختيار الرسم؛ كتاب AF يذكر المسامير والبراشيم واللاصق طرقاً ممكنة."
+  }
+ ]
+}

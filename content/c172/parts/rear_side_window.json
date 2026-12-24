@@ -1,0 +1,105 @@
+{
+ "id": "rear_side_window",
+ "no": 135,
+ "section": 1,
+ "group": "O",
+ "ata": "56",
+ "name_ar": "النافذة الجانبية الخلفية",
+ "name_en": "Rear side window",
+ "function_ar": "نافذة ثابتة على كل جانب خلف باب المقصورة، تعطي الركاب الخلفيين الضوء والرؤية ولا تُفتح.",
+ "function_en": "A fixed window on each side behind the cabin door that gives the rear passengers light and a view; it does not open.",
+ "description_ar": "النافذة الجانبية الخلفية (Rear side window, ATA 56) لوح بلاستيك شفاف على كل جانب، خلف الباب وبجانب المقعد الخلفي. يصفها دليل المعلومات بأنها ثابتة لا تُفتح، بخلاف نافذة الباب. لا تحمل مزلاجاً ولا مفصلاً، فكل ما يُفحص فيها ثلاثة أشياء: اللوح، وحافته، والمانع بينهما. البلاستيك يتمدد وينكمش مع الحرارة أكثر من المعدن حوله، لذلك تُمسك حافته من غير أن تُعصر، ويُملأ الفراغ بمادة تمنع الماء. فإن تصلبت هذه المادة دخل الماء ونزل خلف البطانة حيث لا يراه أحد. وللطيار فيها فائدة أيضاً: يرى منها إلى الجانب والخلف حين يلتفت. مثال من الهنجر: وجد طالب خدوشاً متوازية في أسفل النافذة اليسرى، كلها من الداخل. السبب لم يكن الهواء ولا التنظيف، بل إبزيم حزام يُترك معلقاً بجانب المقعد فيحتك بالبلاستيك مع كل اهتزاز. الدرس: قبل أن تلمّع الخدش اسأل من أين جاء.",
+ "description_en": "The rear side window (ATA 56) is a pane of transparent plastic on each side, behind the door and beside the rear seat. The Information Manual describes it as fixed: it does not open, unlike the door window. It has no latch and no hinge, so there are only three things to inspect: the pane, its edge, and the seal between them. The plastic expands and contracts with temperature more than the metal around it, so its edge is held without being squeezed, and the gap is filled with a material that keeps water out. If that material hardens, water gets in and runs down behind the lining where nobody sees it. It is useful to the pilot too: he sees to the side and rear through it when he turns his head. A hangar example: a student found parallel scratches at the bottom of the left window, all of them on the inside. The cause was neither the wind nor the cleaning but a belt buckle left hanging beside the seat, rubbing on the plastic with every vibration. The lesson: before you polish a scratch, ask where it came from.",
+ "location_ar": "على جانبي الجسم خلف بابي المقصورة، بجانب المقعد الخلفي؛ وعلى الجانب الأيسر أمام باب الأمتعة وأعلى منه.",
+ "location_en": "On both sides of the fuselage behind the cabin doors, beside the rear seat; on the left side it is ahead of the baggage door and higher than it.",
+ "mesh_nodes": [
+  "rear_side_window"
+ ],
+ "camera": {
+  "pos": [
+   0.51,
+   2.48,
+   -1.8
+  ],
+  "target": [
+   -0.81,
+   1.4,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.35
+ ],
+ "inspection_ar": [
+  "افحص اللوح من الداخل والخارج بحثاً عن الشقوق والخدوش العميقة والتشقق الشعري، والضوء مائل عليه.",
+  "ابدأ بالحافة والزوايا وما حول المثبتات: هناك يُضغط البلاستيك ومن هناك يبدأ الشق.",
+  "افحص المانع حول اللوح: لا تصلب ولا انفصال، وابحث عن أثر ماء على البطانة تحته.",
+  "اغسل الغبار بالماء والصابون الخفيف قبل أي مسح، فالمسح الجاف يخدش ويجذب الغبار بالكهرباء الساكنة."
+ ],
+ "inspection_en": [
+  "Inspect the pane inside and outside for cracks, deep scratches and crazing, with the light falling on it at an angle.",
+  "Start with the edge, the corners and the area around the fasteners: that is where the plastic is squeezed and where a crack starts.",
+  "Inspect the seal around the pane: no hardening and no separation, and look for a water trace on the lining below it.",
+  "Wash the dust off with water and mild soap before any wiping: dry wiping scratches and attracts dust through static electricity."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص قبل الطيران تأكد أن النافذة نظيفة وبلا شقوق.",
+  "نبّه الركاب الخلفيين أنها لا تُفتح، وأن التهوية من الفتحات ومن نافذتي البابين على الأرض."
+ ],
+ "pilot_notes_en": [
+  "In the preflight inspection make sure the window is clean and has no cracks.",
+  "Tell the rear passengers that it does not open, and that ventilation comes from the vents, and from the two door windows on the ground."
+ ],
+ "related": [
+  "fuselage",
+  "door_window",
+  "rear_window",
+  "windshield"
+ ],
+ "lessons": [
+  "E043",
+  "E012",
+  "E041",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7 (entrance doors and cabin windows)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1 (figure 1-1) and Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8 (windshield and windows)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 3, Section 4"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريقة تثبيت اللوح في إطاره ونوع المانع حوله.",
+   "reason": "المبدأ (الخلوص ومنع الضغط) من AC 43.13-1B وكتاب هيكل الطائرة؛ تركيب هذه النافذة نفسها يُطابق مع دليل الصيانة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "شكل النافذة ومقاسها ومكانها الدقيق على المجسّم.",
+   "reason": "قيم تدريبية غير مؤكدة في ملف قيم المجسّم؛ ورسم دليل المعلومات يبيّن حافتها الخلفية مائلة أكثر مما في المجسّم."
+  }
+ ]
+}

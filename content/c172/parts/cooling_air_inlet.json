@@ -1,0 +1,103 @@
+{
+ "id": "cooling_air_inlet",
+ "no": 128,
+ "section": 1,
+ "group": "O",
+ "ata": "71",
+ "name_ar": "فتحتا دخول هواء التبريد",
+ "name_en": "Cooling air inlets",
+ "function_ar": "فتحتان في مقدمة غطاء المحرك على جانبي مخروط المروحة، يدخل منهما الهواء الذي يبرّد الأسطوانات.",
+ "function_en": "Two openings in the front of the engine cowling, one on each side of the spinner, through which the air that cools the cylinders enters.",
+ "description_ar": "فتحتا دخول هواء التبريد (Cooling air inlets, ATA 71) أول محطة في طريق التبريد: واحدة على كل جانب من مخروط المروحة. تقدُّم الطائرة وتيار المروحة يدفعان الهواء فيهما، فيدخل المنطقة المغلقة فوق المحرك ويبطؤ هناك ويرتفع ضغطه، ثم ينزل بين الأسطوانات. لا تخلطهما بالفتحة التي في أسفل المقدمة: تلك مدخل هواء السحب الذي يحترق مع الوقود، أما هاتان فهواؤهما يمر على المحرك من الخارج. ويشرح كتاب محرك الطائرة أن معظم الهواء القادم يمر حول الغطاء ولا يدخل منه للتبريد إلا جزء صغير، لذلك يجب أن يكون شكله من الخارج انسيابياً، والحافة المستديرة لكل فتحة تساعد التيارين على الانقسام بسلاسة. وللجو شديد البرودة عدّة شتاء اختيارية فيها لوحان يُركّبان على هاتين الفتحتين، مكتوب عليهما متى يُرفعان. مثال من المطار: وقفت طائرة أياماً في الربيع، فبنى طائر عشه خلف الفتحة اليسرى. من بعيد تبدو الفتحة سوداء كالعادة، ولا يرى العش إلا من ينحني وينظر بمصباح.",
+ "description_en": "The cooling air inlets (ATA 71) are the first stop on the cooling path: one on each side of the propeller spinner. The airplane's forward motion and the propeller blast push air into them; it enters the closed zone above the engine, slows down there and rises in pressure, then goes down between the cylinders. Do not confuse them with the opening low on the nose: that one is the inlet for the induction air that burns with the fuel, while the air from these two passes over the engine from outside. The Powerplant Handbook explains that most of the oncoming air flows around the cowling and only a small part enters it for cooling, so its outside must be streamlined, and the rounded edge of each inlet helps the two streams divide smoothly. For very cold weather there is an optional winterization kit with two plates that are fitted to these two openings, marked with when they must be removed. An airport example: an airplane was parked for several days in spring, and a bird built its nest behind the left inlet. From a distance the opening looks black as usual, and only someone who bends down and looks with a flashlight sees the nest.",
+ "location_ar": "في الوجه الأمامي لغطاء المحرك خلف المروحة، واحدة على يمين مخروط المروحة وأخرى على يساره.",
+ "location_en": "In the front face of the engine cowling behind the propeller, one to the right of the spinner and one to its left.",
+ "mesh_nodes": [
+  "cooling_air_inlet"
+ ],
+ "camera": {
+  "pos": [
+   2.59,
+   1.46,
+   0.51
+  ],
+  "target": [
+   2.1,
+   1.38,
+   0.23
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر بمصباح داخل الفتحتين: لا عش ولا خرقة ولا أداة ولا أوراق على زعانف الأسطوانات الأمامية.",
+  "افحص حافة كل فتحة بحثاً عن الشقوق والانبعاج وضربات الحصى، فهي أول ما يستقبل الهواء.",
+  "افحص الوصل بين باطن الفتحة والحاجز خلفها: الفجوة هناك تُضيع الهواء قبل أن يصل إلى الأسطوانات.",
+  "إن كانت عدّة الشتاء مركّبة فتأكد من ثبات اللوحين ومن وجود لوحات التنبيه عليهما وعلى لوحة العدادات."
+ ],
+ "inspection_en": [
+  "Look into both inlets with a flashlight: no nest, rag, tool or leaves on the fins of the front cylinders.",
+  "Inspect the edge of each inlet for cracks, dents and stone damage, because it is the first thing to meet the air.",
+  "Inspect the join between the inside of the inlet and the baffle behind it: a gap there loses air before it reaches the cylinders.",
+  "If the winterization kit is fitted, make sure both plates are secure and that the placards are present on them and on the instrument panel."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي تأكد أن الفتحتين خاليتان، وارفع أغطية الوقوف عنهما قبل تشغيل المحرك.",
+  "إن وجدت عشاً فلا تكتفِ بسحب ما تراه: قد تبقى قطع منه بين الأسطوانات، فاطلب من الصيانة أن تنظر.",
+  "الهواء الداخل والطائرة واقفة أقل بكثير منه في الطيران؛ راقب حرارة المحرك في الانتظار الطويل، ووجّه المقدمة نحو الريح إن أمكن.",
+  "إن كان لوحا الشتاء مركّبين فاقرأ ما كُتب عليهما وقارنه بحرارة الجو قبل الإقلاع."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection make sure both inlets are clear, and take off the parking covers before starting the engine.",
+  "If you find a nest, do not just pull out what you can see: pieces of it may remain between the cylinders, so ask maintenance to look.",
+  "Much less air enters while the airplane stands still than in flight; watch the engine temperature during a long wait, and point the nose into the wind if you can.",
+  "If the winter plates are fitted, read what is marked on them and compare it with the outside air temperature before takeoff."
+ ],
+ "related": [
+  "cowling_baffling",
+  "cooling_air_outlet",
+  "cowl_upper",
+  "spinner",
+  "intercylinder_baffle",
+  "induction_air_filter"
+ ],
+ "lessons": [
+  "E070",
+  "E013",
+  "P069",
+  "P073"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4; Section 9, Supplement 4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل حافة الفتحتين ومقاسهما في 172S.",
+   "reason": "دليل المعلومات يثبت عددهما ومكانهما (Section 7 وFigure 1-1) بلا مقاس؛ الشكل المرسوم من رسم الأبعاد."
+  },
+  {
+   "claim_ar": "حرارة الجو التي تُرفع عندها ألواح عدّة الشتاء.",
+   "reason": "مذكورة في ملحق عدّة الشتاء من دليل NAV III (Section 9, Supplement 4) وليست بعد مفتاحاً في content/facts؛ لذلك لم تُكتب القيمة هنا."
+  }
+ ]
+}

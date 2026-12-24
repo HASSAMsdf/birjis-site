@@ -1,0 +1,112 @@
+{
+ "id": "main_axle",
+ "no": 176,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "محور العجلة الرئيسية",
+ "name_en": "Main wheel axle",
+ "function_ar": "المحور القصير عند أسفل الساق الرئيسية: تدور حوله العجلة على محاملها، وينقل وزن الطائرة إليها.",
+ "function_en": "The short axle at the foot of the main gear leg: the wheel turns around it on its bearings, and it passes the airplane's weight to the wheel.",
+ "description_ar": "محور العجلة الرئيسية (Main wheel axle, ATA 32) قطعة قصيرة عند الطرف السفلي لكل ساق رئيسية، تتجه إلى الخارج وتدخل في وسط العجلة. المحور لا يدور: العجلة تدور حوله على محاملها، والحمل ينتقل من الساق إلى المحور، ثم إلى المحامل فالعجلة فالإطار. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن المحور في جهاز الهبوط ذي الفولاذ النابضي يُثبت بالبراغي على شفة في أسفل الساق (Axle flange)، وأن رقائق مستدقة (Shims) توضع بينهما لتصحيح ميل العجلة واتجاهها، أي محاذاتها. وعلى الشفة نفسها تُثبت صفيحة المكبح غير الدوارة (Torque plate)، فتنتقل قوة الفرملة منها إلى الساق. وعند الطرف الخارجي صامولة تحفظ العجلة والمحامل في مكانها: إن كانت رخوة تحركت العجلة وتضررت المحامل، وإن شُدّت أكثر من اللازم سخنت المحامل. لذلك تُؤخذ قيمة الشد من دليل الصيانة وحده. مثال من الورشة: عجلة مرفوعة عن الأرض تتأرجح جانبياً باليد، فتُفحص الصامولة والمحامل قبل أي شيء آخر.",
+ "description_en": "The main wheel axle (ATA 32) is a short part at the lower end of each main gear leg; it points outward and goes into the middle of the wheel. The axle does not turn: the wheel turns around it on its bearings, and the load passes from the leg to the axle, then to the bearings, the wheel and the tire. The airframe handbook explains in its thirteenth chapter that on spring-steel landing gear the axle is bolted to a flange at the foot of the leg (axle flange), and that tapered shims are placed between them to correct the tilt and direction of the wheel, that is, its alignment. The non-rotating plate of the brake (torque plate) is attached to the same flange, so the braking force passes through it to the leg. At the outer end a nut holds the wheel and the bearings in place: if it is loose, the wheel moves and the bearings are damaged; if it is overtightened, the bearings overheat. That is why the torque value is taken only from the maintenance manual. A shop example: a wheel raised off the ground rocks sideways by hand, so the nut and the bearings are checked before anything else.",
+ "location_ar": "عند أسفل كل ساق رئيسية يميناً ويساراً، يمتد إلى الخارج داخل وسط العجلة، ولا يظهر من الخارج.",
+ "location_en": "At the foot of each main gear leg, right and left, running outward inside the middle of the wheel; it cannot be seen from outside.",
+ "mesh_nodes": [
+  "main_axle"
+ ],
+ "camera": {
+  "pos": [
+   -0.22,
+   0.25,
+   0.69
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.26
+  ]
+ },
+ "explode": [
+  0,
+  -0.04,
+  -0.45
+ ],
+ "inspection_ar": [
+  "بعد نزع العجلة نظّف المحور وافحص سطحه: خدوش، أو نقر تآكل، أو أثر احتكاك حيث تجلس المحامل.",
+  "افحص سنّ اللولب عند الطرف الخارجي، وحالة الصامولة ووسيلة قفلها.",
+  "تأكد من سلامة البراغي التي تثبت المحور على الساق وإحكامها.",
+  "إن ظهر على الإطار تآكل غير متساوٍ فاطلب فحص المحاذاة، ولا تغيّر الرقائق بين المحور والشفة إلا حسب دليل الصيانة.",
+  "شد صامولة المحور بالقيمة والطريقة المكتوبتين في دليل الصيانة، وأدر العجلة أثناء الشد، ثم ركّب وسيلة القفل."
+ ],
+ "inspection_en": [
+  "With the wheel removed, clean the axle and inspect its surface: scratches, corrosion pits, or signs of rubbing where the bearings sit.",
+  "Inspect the thread at the outer end, and the condition of the nut and its locking device.",
+  "Make sure the bolts that hold the axle to the leg are in good condition and secure.",
+  "If the tire shows uneven wear, ask for an alignment check, and change the shims between the axle and the flange only as the maintenance manual directs.",
+  "Tighten the axle nut to the value and by the method written in the maintenance manual, turn the wheel while tightening, then fit the locking device."
+ ],
+ "pilot_notes_ar": [
+  "المحور مخفي خلف العجلة وغطائها، فابحث عن علاماته: عجلة مائلة على غير عادتها، أو إطار متآكل من حافة واحدة.",
+  "بعد هبوط عنيف أو انزلاق جانبي على المدرج أبلغ الصيانة، فالمحور وبراغيه يحملان صدمة العجلة.",
+  "اهتزاز أو صوت طحن من عجلة أثناء الدرج سبب للتوقف وطلب الفحص."
+ ],
+ "pilot_notes_en": [
+  "The axle is hidden behind the wheel and its fairing, so look for its signs: a wheel tilted in an unusual way, or a tire worn on one edge.",
+  "After a hard landing or a sideways skid on the runway, tell maintenance, because the axle and its bolts carry the shock of the wheel.",
+  "Vibration or a grinding sound from a wheel while taxiing is a reason to stop and ask for an inspection."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "wheel_bearing",
+  "wheel_half",
+  "brake_caliper",
+  "main_gear_strut"
+ ],
+ "lessons": [
+  "E058",
+  "E055",
+  "E014",
+  "E060",
+  "E028",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-16"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-36, 13-44"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-21"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في 172S يُثبت المحور على شفة في أسفل الساق ببراغٍ، وبينهما رقائق محاذاة.",
+   "reason": "وصف عام لجهاز الهبوط ذي الفولاذ النابضي في كتاب هيكل الطائرة (Chapter 13) وAC 43.13-1B (9-21)؛ دليل المعلومات يذكر الساق النابضية والعجلة الرئيسية ولا يذكر محورها ولا طريقة تثبيته. يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد براغي الشفة وشكل الصامولة ووسيلة قفلها كما في المجسم.",
+   "reason": "اختيار في الرسم؛ لا مصدر عام يحددها لهذا الطراز."
+  }
+ ]
+}

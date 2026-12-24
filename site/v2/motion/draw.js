@@ -33,7 +33,7 @@ export const box = (g, x, y, w, h, r, fill, edge, lw = 1.5) => { rr(g, x, y, w, 
 export const at = (x, y, a, f, g) => { g.save(); g.translate(x, y); g.rotate(a); f(g); g.restore(); };
 
 // ---- the aircraft: the 3D model's own outlines (VIEWS, made by tools/legacy/c172_gen.mjs)
-const PT = {}, pts = (v, id) => { const k = v + id; if (PT[k]) return PT[k]; const r = VIEWS && VIEWS[v].r.find((e) => e[0] === id); return (PT[k] = r ? r.slice(2).map((s) => s.trim().split(/\s+/).map((q) => q.split(",").map(Number))) : []); };
+const PT = {}, pts = (v, id) => { const k = v + id; if (PT[k]) return PT[k]; const r = VIEWS && (VIEWS[v].r.find((e) => e[0] === id) || (VIEWS[v].s || []).filter((e) => e[0] === id).map((e) => [e[0], "", ...e.slice(1)])[0]); return (PT[k] = r ? r.slice(2).map((s) => s.trim().split(/\s+/).map((q) => q.split(",").map(Number))) : []); };
 const SIDE = ["fuselage", "wing_strut", "horizontal_stabilizer", "elevator", "vertical_stabilizer", "rudder", "cowling_baffling", "windshield", "cabin_door", "wing", "wing_flaps", "aileron", "main_gear_strut", "wheel_fairing", "main_wheel_tire", "nose_gear_strut", "nose_wheel_tire", "spinner"];
 const TOP = ["fuselage", "cowling_baffling", "windshield", "wing_strut", "wing", "wingtip", "aileron", "wing_flaps", "horizontal_stabilizer", "elevator", "vertical_stabilizer", "rudder", "spinner", "propeller"];
 const BB = { side: [[14, 386], [14, 152]], plan: [[14, 386], [44, 356]] };

@@ -1,0 +1,338 @@
+{
+ "id": "P101",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 101,
+ "title_ar": "ماذا تفعل كل يد وقدم عند الطيار",
+ "title_en": "What the pilot does with each hand and foot",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يحدد عمل كل يد وكل قدم للطيار الجالس في المقعد الأيسر من 172S.",
+  "أن يتوقع جواب الطائرة حين يدير عجلة التحكم أو يسحبها أو يدفعها، وحين يضغط دواسة.",
+  "أن يشرح لماذا يطير الطيار بضغط الأصابع لا بقبضة مشدودة، وكيف يريح قدميه على الدواسات.",
+  "أن يميز بين استعمال الدواسات في الجو واستعمالها على الأرض.",
+  "أن يرتّب أعمال اليد اليمنى بين الخانق وعجلة الموازنة وذراع القلابات دون أن ينسى الخانق."
+ ],
+ "objectives_en": [
+  "State the job of each hand and each foot of a pilot sitting in the left seat of the 172S.",
+  "Predict how the airplane answers when the control wheel is turned, pulled or pushed, and when a pedal is pressed.",
+  "Explain why a pilot flies with finger pressure and not with a tight grip, and how the feet rest on the pedals.",
+  "Tell the use of the pedals in the air from their use on the ground.",
+  "Order the right hand's work between the throttle, the trim wheel and the flap lever without forgetting the throttle."
+ ],
+ "summary_ar": "توزيع العمل على يدي الطيار وقدميه في 172S: اليسرى على عجلة التحكم، واليمنى على الخانق ثم الموازنة والقلابات، والقدمان على الدواسات، وكيف تمسك وتضغط بلطف.",
+ "summary_en": "How the work is shared between the pilot's hands and feet in the 172S: the left hand on the control wheel, the right on the throttle and then the trim and flaps, the feet on the pedals, and how to hold and press gently.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الدرس الأول يمسك كثير من الطلاب عجلة التحكم بكلتا اليدين كأنها مقود سيارة، ويشدون عليها، وينسون أقدامهم. ثم يطلب المدرب تخفيف القدرة، فتترك اليد العجلة وتبحث عن الخانق (Throttle)، والعين تنزل معها، فتميل الطائرة دون أن ينتبه أحد.\n\nالطائرة لا تُقاد بيد واحدة ولا بيدين على شيء واحد. لكل يد عمل، ولكل قدم عمل، وهي تعمل معاً. حين تعرف مكان كل طرف قبل أن يدور المحرك يبقى انتباهك للأفق وللطائرات حولك.",
+   "text_en": "In the first lesson many students hold the control wheel with both hands like the steering wheel of a car, grip it hard, and forget their feet. Then the instructor asks for less power, the hand leaves the wheel and searches for the throttle, the eyes go down with it, and the airplane banks without anyone noticing.\n\nAn airplane is not flown with one hand, nor with two hands on one thing. Each hand has a job, each foot has a job, and they work together. When you know the place of each one before the engine turns, your attention stays free for the horizon and for the aircraft around you."
+  },
+  {
+   "type": "text",
+   "heading": "اليد اليسرى: عجلة التحكم",
+   "heading_en": "The left hand: the control wheel",
+   "text": "يجلس الطالب في 172S في المقعد الأيسر، فتكون يده اليسرى على عجلة التحكم (Control wheel) ويده اليمنى حرة لما في وسط القمرة. العجلة تحرّك سطحين: الجُنيحين (Aileron) حين تديرها، ودفة الارتفاع (Elevator) حين تسحبها أو تدفعها. عمل هذه الأسطح نفسها في الدرس P013.\n\nفكّر بجسمك أنت، لا بالأرض. تدير العجلة إلى اليمين فينخفض الجناح الأيمن نحو جهتك اليمنى. تسحبها فيقترب الأنف من رأسك، وتدفعها فيبتعد عنه. هذه القاعدة تبقى صحيحة حتى والطائرة مائلة في انعطاف.",
+   "text_en": "In the 172S the student sits in the left seat, so the left hand is on the control wheel and the right hand is free for what stands in the middle of the cockpit. The wheel moves two surfaces: the ailerons when you turn it, and the elevator when you pull or push it. What these surfaces do is in lesson P013.\n\nThink of your own body, not of the ground. Turn the wheel right and the right wing goes down, toward your right side. Pull it and the nose comes closer to your head; push it and the nose moves away. This rule stays true even when the airplane is banked in a turn."
+  },
+  {
+   "type": "text",
+   "heading": "ضغط لا حركة",
+   "heading_en": "Pressure, not movement",
+   "text": "أمسك العجلة بخفة بأصابعك، لا بكفّك كله. ما يحكم الطائرة هو الضغط على أدوات التحكم (Control pressure)، لا مقدار ما تتحركه العجلة. حين تزيد السرعة يضرب الهواء الأسطح بقوة أكبر، فتقسو العجلة ويكفي ضغط صغير. وحين تبطئ الطائرة ترتخي العجلة، فتحتاج حركة أكبر للجواب نفسه.\n\nوالقبضة المشدودة تحرمك من الإحساس: لا تشعر بالضغط الصغير الذي يخبرك أن الطائرة تغيرت سرعتها أو أنها تحتاج موازنة.",
+   "text_en": "Hold the wheel lightly with your fingers, not with the whole palm. What controls the airplane is the pressure on the controls (control pressure), not how far the wheel moves. As the airspeed grows the air strikes the surfaces harder, so the wheel gets firm and a small pressure is enough. As the airplane slows down the wheel goes soft, and you need a larger movement for the same answer.\n\nA tight grip also takes away your feel: you do not notice the small pressure that tells you that the airspeed has changed or that the airplane needs trimming."
+  },
+  {
+   "type": "text",
+   "heading": "القدمان: الدواسات",
+   "heading_en": "The feet: the pedals",
+   "text": "ضع كعبيك على الأرضية ليحملا وزن القدمين، واضغط بمقدمة القدم. الدواستان مرتبطتان: إذا تقدمت اليمنى رجعت اليسرى، فأرخِ القدم الأخرى حين تضغط واحدة، ولا تضغط الاثنتين إحداهما ضد الأخرى.\n\nفي الجو تحرّك الدواسات دفة الاتجاه (Rudder): الدواسة اليمنى تدير الأنف إلى يمينك. عملها أن تُبقي الطائرة متناسقة، لا أن تديرها وحدها، وسترى ذلك في الدرس P109. وعلى الأرض تتغير المهمة: الدواسات نفسها توجّه العجلة الأمامية، والجزء العلوي منها مكابح أطراف الدواسات (Toe brakes). لذلك أبقِ أطراف قدميك منخفضة في الإقلاع، حتى لا تفرمل وأنت لا تقصد. تفصيل الدرج في الدرس P073.",
+   "text_en": "Put your heels on the floor so that they carry the weight of your feet, and press with the ball of the foot. The two pedals are linked: when the right one goes forward the left one comes back, so relax one foot when you press with the other, and do not press both feet against each other.\n\nIn the air the pedals move the rudder: the right pedal turns the nose to your right. Their job is to keep the airplane coordinated, not to turn it alone, as you will see in lesson P109. On the ground the task changes: the same pedals steer the nosewheel, and their upper part works the toe brakes. So keep your toes low during the takeoff, or you will brake without meaning to. Taxiing in detail is in lesson P073."
+  },
+  {
+   "type": "text",
+   "heading": "اليد اليمنى: الخانق أولاً",
+   "heading_en": "The right hand: the throttle first",
+   "text": "الخانق في 172S مقبض فوق المنصة الوسطى: إلى الأمام قدرة أكثر، وإلى الخلف قدرة أقل. وعند قاعدته حلقة مخرّشة هي قفل احتكاك الخانق (Throttle friction lock)، تديرها حتى لا يزحف المقبض حين تترك يدك. وبجانبه مقبض الخليط (Mixture) الأحمر، وحول حافته نتوءات بارزة تميّزه أصابعك دون أن تنظر. وسحبه إلى آخره يقطع الوقود عن المحرك، فانظر إليه قبل أن تحركه.\n\nتترك اليد اليمنى الخانق لعمل قصير: تدير عجلة الموازنة (Trim wheel) على المنصة، أو تحرّك ذراع القلابات (Flap lever)، أو تضبط الراديو، ثم تعود. وفي الاقتراب والهبوط تبقى على الخانق طوال الوقت، لأنك قد تحتاج القدرة فجأة.",
+   "text_en": "The throttle of the 172S is a knob above the center pedestal: forward for more power, back for less. At its base a knurled ring is the throttle friction lock; you turn it so that the knob does not creep when your hand leaves it. Next to it is the red mixture knob, with raised points around its edge so that your fingers know it without your eyes. Pulling it all the way back cuts the fuel to the engine, so look at it before you move it.\n\nThe right hand leaves the throttle for short jobs: it turns the trim wheel on the pedestal, moves the flap lever, or sets a radio, and then it comes back. During the approach and landing it stays on the throttle all the time, because you may need power suddenly."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "hands_feet",
+   "caption": "كل طرف وعمله: ماذا تفعل اليد والقدم، وماذا تجيب الطائرة",
+   "caption_en": "Each limb and its job: what the hand or foot does, and how the airplane answers",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.06,
+     "text": "مكان البداية: اليسرى على العجلة، واليمنى على الخانق، والكعبان على الأرضية ومقدمة القدمين على الدواستين.",
+     "text_en": "The starting position: the left hand on the wheel, the right on the throttle, heels on the floor and the balls of the feet on the pedals."
+    },
+    {
+     "at": 0.13,
+     "show": 0.225,
+     "text": "اليد اليسرى تدير العجلة إلى اليمين، فينخفض الجناح الأيمن.",
+     "text_en": "The left hand turns the wheel to the right, and the right wing goes down."
+    },
+    {
+     "at": 0.3,
+     "show": 0.39,
+     "text": "اليد نفسها تسحب العجلة، فيرتفع الأنف نحو رأس الطيار.",
+     "text_en": "The same hand pulls the wheel, and the nose rises toward the pilot's head."
+    },
+    {
+     "at": 0.46,
+     "show": 0.55,
+     "text": "القدم اليمنى تضغط وترجع اليسرى، فينتقل الأنف إلى اليمين.",
+     "text_en": "The right foot presses while the left one comes back, and the nose moves to the right."
+    },
+    {
+     "at": 0.62,
+     "show": 0.74,
+     "text": "اليد اليمنى تدفع الخانق إلى الأمام، فتزيد القدرة.",
+     "text_en": "The right hand pushes the throttle forward, and the power increases."
+    },
+    {
+     "at": 0.76,
+     "show": 0.832,
+     "text": "تترك اليد اليمنى الخانق لعمل قصير: عجلة الموازنة، ثم ذراع القلابات.",
+     "text_en": "The right hand leaves the throttle for a short job: the trim wheel, then the flap lever."
+    },
+    {
+     "at": 0.91,
+     "show": 1,
+     "text": "تعود اليد إلى الخانق، والأطراف تعمل معاً: عجلة ودواسة في جهة واحدة لانعطاف متناسق.",
+     "text_en": "The hand is back on the throttle and the limbs work together: wheel and pedal to the same side for a coordinated turn."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: عجلة التحكم والخانق والخليط وعجلة الموازنة وذراع القلابات",
+   "label_en": "Show in the cockpit: the control wheel, throttle, mixture, trim wheel and flap lever",
+   "panel": "nxi",
+   "hotspots": [
+    "control_wheel",
+    "throttle",
+    "mixture",
+    "trim_wheel_indicator",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: عجلة التحكم والدواسات وما تحركه: الجُنيح ودفة الارتفاع ودفة الاتجاه",
+   "label_en": "Show on the airplane: the control wheel, the pedals and what they move: the aileron, the elevator and the rudder",
+   "parts": [
+    "control_wheel",
+    "rudder_pedals",
+    "trim_wheel_indicator",
+    "aileron",
+    "elevator",
+    "rudder"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "تمرين على الأرض والمحرك متوقف",
+   "title_en": "A practice on the ground, engine off",
+   "items": [
+    "اضبط المقعد حتى تصل قدماك إلى الدواسات كاملة (الدرس P102).",
+    "ضع اليد اليسرى على العجلة بالأصابع، واليمنى على الخانق، والكعبين على الأرضية.",
+    "أغمض عينيك، والمس الخانق ثم عجلة الموازنة ثم ذراع القلابات، وعد إلى الخانق كل مرة.",
+    "قل بصوت عالٍ ما تفعله الطائرة مع كل ضغط: «عجلة يمين، جناح أيمن ينخفض»."
+   ],
+   "items_en": [
+    "Adjust the seat until your feet reach full pedal travel (lesson P102).",
+    "Put the left hand on the wheel with the fingers, the right hand on the throttle, and the heels on the floor.",
+    "Close your eyes, touch the throttle, then the trim wheel, then the flap lever, and come back to the throttle each time.",
+    "Say aloud what the airplane does with each pressure: “wheel right, right wing down”."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "حين يكون معك مدرب",
+   "title_en": "When an instructor is with you",
+   "text": "في 172S عجلتان ومجموعتا دواسات، وكل ما تضغطه يشعر به المدرب. لا تقاومه، ولا تترك الأدوات قبل أن يتم التسليم بالكلام (الدرس P103). ولا تسند يدك على الخانق أو الخليط لتعدّل جلستك.",
+   "text_en": "The 172S has two wheels and two sets of pedals, and the instructor feels everything that you press. Do not fight the instructor, and do not let go of the controls before the exchange has been completed in words (lesson P103). And never lean on the throttle or the mixture to change how you sit."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت في الاقتراب، ويدك اليمنى نقلت ذراع القلابات إلى الموضع التالي. أين تذهب بعد ذلك مباشرة؟",
+   "q_en": "You are on the approach, and your right hand has moved the flap lever to the next position. Where does it go right after that?",
+   "a_ar": "تعود إلى الخانق. القلابات تغيّر توازن الطائرة وسرعتها، فقد أحتاج القدرة حالاً، واليد اليسرى تمسك الوضع بالعجلة في هذه الأثناء.",
+   "a_en": "Back to the throttle. The flaps change the airplane's balance and airspeed, so I may need power at once, while the left hand holds the attitude with the wheel."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "القبضة المشدودة على العجلة. وقدمان على الأرضية بدل الدواسات، أو قدمان تضغطان معاً. ومحاولة إدارة الطائرة بالعجلة مثل السيارة: العجلة تُميل الجناح، والميلان هو الذي يدير المسار. وترك الخانق في الاقتراب. وسحب مقبض الخليط بدل الخانق دون نظر.",
+   "text_en": "A tight grip on the wheel. Feet on the floor instead of the pedals, or two feet pressing at once. Trying to steer with the wheel as in a car: the wheel banks the wing, and it is the bank that turns the flight path. Leaving the throttle during the approach. Pulling the mixture knob instead of the throttle without looking."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اليد اليسرى على العجلة بالأصابع، تُميل وترفع وتخفض. القدمان على الدواسات والكعبان على الأرضية، تحركان الأنف يميناً ويساراً وتوجّهان الطائرة على الأرض. اليد اليمنى على الخانق، تتركه لعمل قصير ثم تعود. اضغط بلطف، وفكّر بما تفعله الطائرة بالنسبة إلى جسمك. والمرجع مدربك وPOH طائرتك.",
+   "text_en": "The left hand is on the wheel, held with the fingers: it banks, raises and lowers. The feet are on the pedals with the heels on the floor: they move the nose right and left, and steer the airplane on the ground. The right hand is on the throttle, leaves it for a short job and comes back. Press gently, and think of what the airplane does relative to your body. Your reference is your instructor and the POH of your airplane."
+  }
+ ],
+ "key_terms": [
+  "control_pressure",
+  "friction_lock",
+  "aileron",
+  "elevator",
+  "rudder",
+  "throttle",
+  "mixture",
+  "toe_brakes",
+  "flaps",
+  "trim_tab"
+ ],
+ "facts_used": [],
+ "parts": [
+  "control_wheel",
+  "rudder_pedals",
+  "trim_wheel_indicator",
+  "aileron",
+  "elevator",
+  "rudder"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "throttle",
+  "mixture",
+  "trim_wheel_indicator",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أنت في المقعد الأيسر من 172S. أين يداك في الاقتراب والهبوط؟",
+   "q_en": "You are in the left seat of the 172S. Where are your hands during the approach and landing?",
+   "choices_ar": [
+    "كلتاهما على عجلة التحكم",
+    "اليسرى على العجلة واليمنى على الخانق",
+    "اليسرى على الخانق واليمنى على العجلة",
+    "اليسرى على العجلة واليمنى على عجلة الموازنة"
+   ],
+   "choices_en": [
+    "Both on the control wheel",
+    "The left on the wheel and the right on the throttle",
+    "The left on the throttle and the right on the wheel",
+    "The left on the wheel and the right on the trim wheel"
+   ],
+   "answer": 1,
+   "explain_ar": "اليد اليسرى تمسك الوضع بالعجلة، واليمنى جاهزة للقدرة إن احتجتها فجأة. الموازنة والقلابات أعمال قصيرة تعود اليد بعدها إلى الخانق.",
+   "explain_en": "The left hand holds the attitude with the wheel, and the right is ready for power if you need it suddenly. Trim and flaps are short jobs, after which the hand comes back to the throttle."
+  },
+  {
+   "q_ar": "سحبت العجلة والطائرة مائلة في انعطاف. إلى أين يتحرك الأنف؟",
+   "q_en": "You pull the wheel while the airplane is banked in a turn. Which way does the nose move?",
+   "choices_ar": [
+    "نحو السماء دائماً مهما كان الميلان",
+    "إلى الجناح المنخفض",
+    "نحو رأس الطيار",
+    "بعيداً عن رأس الطيار"
+   ],
+   "choices_en": [
+    "Always toward the sky, whatever the bank",
+    "Toward the low wing",
+    "Toward the pilot's head",
+    "Away from the pilot's head"
+   ],
+   "answer": 2,
+   "explain_ar": "الطيار هو المرجع: السحب يقرّب الأنف من رأسه، والدفع يبعده، سواء كان الجناحان مستويين أو مائلين.",
+   "explain_en": "The pilot is the reference: pulling brings the nose toward the pilot's head and pushing moves it away, whether the wings are level or banked."
+  },
+  {
+   "q_ar": "لماذا تحتاج حركة أكبر للعجلة حين تبطئ الطائرة؟",
+   "q_en": "Why do you need a larger wheel movement when the airplane slows down?",
+   "choices_ar": [
+    "لأن الكابلات ترتخي مع انخفاض السرعة",
+    "لأن المحرك يعطي قدرة أقل للأسطح",
+    "لأن الطائرة تصبح أثقل",
+    "لأن الهواء يضرب الأسطح بقوة أقل"
+   ],
+   "choices_en": [
+    "Because the cables go slack at low airspeed",
+    "Because the engine gives less power to the surfaces",
+    "Because the airplane becomes heavier",
+    "Because the air strikes the surfaces with less force"
+   ],
+   "answer": 3,
+   "explain_ar": "قوة السطح من سرعة الهواء عليه. بسرعة منخفضة تقل هذه القوة، فتشعر أن العجلة رخوة وتحركها أكثر. الكابلات والوزن لم يتغيرا.",
+   "explain_en": "A surface gets its force from the speed of the air on it. At a low airspeed this force is smaller, so the wheel feels soft and you move it more. The cables and the weight have not changed."
+  },
+  {
+   "q_ar": "كيف تضع قدميك في الإقلاع؟",
+   "q_en": "How do you place your feet during the takeoff?",
+   "choices_ar": [
+    "الكعبان على الأرضية، والضغط بمقدمة القدم على أسفل الدواستين",
+    "القدمان مرفوعتان وأطرافهما على أعلى الدواستين",
+    "قدم واحدة على دواسة والأخرى على الأرضية",
+    "ضغط متساوٍ وقوي على الدواستين معاً"
+   ],
+   "choices_en": [
+    "Heels on the floor, pressing the lower part of the pedals with the ball of the foot",
+    "Feet raised with the toes on the upper part of the pedals",
+    "One foot on a pedal and the other on the floor",
+    "Equal and strong pressure on both pedals together"
+   ],
+   "answer": 0,
+   "explain_ar": "الجزء العلوي من الدواستين للمكابح، فالضغط عليه يفرمل العجلات أثناء الدرج. والضغط على الاثنتين معاً لا يوجّه شيئاً.",
+   "explain_en": "The upper part of the pedals works the brakes, so pressing it brakes the wheels during the roll. Pressing both together steers nothing."
+  },
+  {
+   "q_ar": "ما فائدة النتوءات حول مقبض الخليط الأحمر؟",
+   "q_en": "What is the use of the raised points around the red mixture knob?",
+   "choices_ar": [
+    "تمنع المقبض من الدوران",
+    "تجعل أصابعك تميّزه عن الخانق",
+    "تزيد سرعة استجابة المحرك",
+    "تقفل الخانق على وضعه"
+   ],
+   "choices_en": [
+    "They stop the knob from turning",
+    "They let your fingers tell it from the throttle",
+    "They make the engine respond faster",
+    "They lock the throttle in place"
+   ],
+   "answer": 1,
+   "explain_ar": "المقبضان متجاوران، وسحب الخليط إلى آخره يوقف المحرك. الشكل واللون يمنعان الخلط بينهما، وقفل الخانق شيء آخر عند قاعدته.",
+   "explain_en": "The two knobs are side by side, and pulling the mixture all the way stops the engine. The shape and the colour prevent a mix-up; the throttle's lock is another thing, at its base."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, pp. 3-2 and 3-3 (the pilot as the reference; control pressures, grip and feet); Chapter 9, p. 9-9 (one hand on the throttle); Chapter 2, pp. 2-19 and 2-20 (steering with the rudder pedals and brakes while taxiing); Chapter 6, p. 6-3 (feet on the rudder part of the pedals, not on the brakes, for the takeoff)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-3 (controls soft at low airspeed and firm at high airspeed; what each control moves)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-6 (control wheel and pedals), 7-9 and 7-12 (panel and pedestal layout, nosewheel steering), 7-19 (throttle, friction lock and mixture knob)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "يذكر IM أن مقبض الخليط أحمر وحول محيطه نتوءات بارزة، وأن قفل احتكاك الخانق حلقة مخرّشة عند قاعدته.",
+   "reason": "دليل 2004؛ يُطابَق مع POH الطائرات بنظام G1000 NXi-style."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

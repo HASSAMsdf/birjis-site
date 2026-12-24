@@ -1,6 +1,7 @@
 // Procedural Cessna 172S for Birjis (original geometry written in code: no third-party model, no logos, no registration marks).
-// Every one of the 100 teaching parts of content/catalog/parts.json is an Object3D named with its part_id
-// (userData: {part_id, system, explode:[x,y,z], schematic}). Internal parts (spars, ribs, cables, engine internals, fuel lines…)
+// Every teaching part of content/catalog/parts.json is an Object3D named with its part_id
+// (userData: {part_id, system, explode:[x,y,z], schematic, detail}). The first 100 are built here; the later ones, small things mounted on them
+// (hinges, lights, handles, switches), in site/v2/viewer/parts/ (docs/PARTS-3D-HOWTO.md): `detail` parts, drawn only when they are big enough on the screen. Internal parts (spars, ribs, cables, engine internals, fuel lines…)
 // are schematic and hidden until X-ray / systems / cutaway / the engine lab. Units: metres, +X forward, +Y up, +Z right.
 // Every dimension of the aircraft is read from data/c172s-training-values.json (training values: most are estimates or measured
 // off a drawing, see `verified` there); only the look (how square a section is, where the paint lines run, how fine the mesh is)
@@ -9,9 +10,10 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import TV from "../../../data/c172s-training-values.json";
+import { DETAILS } from "./parts/index.js";
 
 export const SYS = { structure: "#8A9BA7", cabin: "#C9B48A", tail: "#8A9BA7", controls: "#5FA4EA", gear: "#A98AE0", engine: "#9AA3AD", oil: "#D9822B", fuel: "#E0A642", induction: "#3CC4C6", ignition: "#F0705F", prop: "#B8BEC6", electrical: "#6FA8FF", instruments: "#52C28A" };
-const GROUP_SYS = { A: "structure", B: "cabin", C: "tail", D: "controls", E: "gear", F: "engine", G: "oil", H: "fuel", I: "induction", J: "ignition", K: "prop", L: "electrical", M: "instruments" };
+const GROUP_SYS = { A: "structure", B: "cabin", C: "tail", D: "controls", E: "gear", F: "engine", G: "oil", H: "fuel", I: "induction", J: "ignition", K: "prop", L: "electrical", M: "instruments", N: "structure", O: "structure", Q: "tail", R: "gear", S: "cabin", T: "instruments" };
 
 export function materials() {
   const lamp = (name, color, emissive, k) => new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: k, roughness: 0.25, metalness: 0, name });
@@ -21,6 +23,7 @@ export function materials() {
     stripe2: new THREE.MeshStandardMaterial({ color: 0x1b2433, roughness: 0.4, metalness: 0.05, name: "stripe2" }),
     glass: new THREE.MeshStandardMaterial({ color: 0x223040, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.38, depthWrite: false, name: "glass" }),
     metal: new THREE.MeshStandardMaterial({ color: 0xc3c8ce, roughness: 0.3, metalness: 1, name: "metal" }),                 // bare aluminium and steel
+    plate: new THREE.MeshStandardMaterial({ color: 0xe2e5e9, roughness: 0.45, metalness: 0.1, name: "plate" }),               // small covers and fairings in the body colour (they are not on the painted skin's detail sheet)
     dark: new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.55, metalness: 0.3, name: "dark" }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.93, metalness: 0, name: "rubber" }),              // tyres
     interior: new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.8, metalness: 0.05, name: "interior" }),
@@ -210,32 +213,43 @@ function hinge(parent, piv, a, b, axis) { const w = new THREE.Group(); w.name = 
   const inv = w.matrix.clone().invert(); return (g) => g.applyMatrix4(inv); }
 
 export const CYL = [[-0.2, 1], [-0.07, -1], [0.07, 1], [0.2, -1]];   // engine cylinders [x, side]: horizontally opposed, staggered
+/** which of the small parts are drawn in this picture (both viewers ask before each one). rows: {n: its meshes, z: the size of one piece in metres, at: its place in the world, near: it
+    or what carries it is chosen}; k = pixels of one metre seen from one metre away. A part is drawn when it is chosen, or at least 9 pixels across; of the parts far from the camera only
+    the biggest, up to 4 meshes, and of the close ones in the picture up to 40, so the drawing stays as light with hundreds of parts as it was with none */
+export function chooseSmall(rows, cam, k, v) { cam.updateWorldMatrix(true, false);   // the choice is made before the picture is drawn: where the camera stands now, not where it stood in the picture before
+  const L = []; for (const r of rows) { r.on = r.near; if (r.near) continue; const d = Math.max(0.1, cam.position.distanceTo(r.at)); if ((r.z * k) / d < 9) continue; const far = d > 5; if (!far) { v.copy(r.at).project(cam); if (Math.abs(v.x) > 1.15 || Math.abs(v.y) > 1.15 || v.z > 1) continue; } L.push([r, far, far ? r.z : r.z / d]); }
+  const left = [40, 4]; for (const [r, far] of L.sort((a, b) => b[2] - a[2])) { const q = far ? 1 : 0; if (left[q] >= r.n) { left[q] -= r.n; r.on = true; } } }
+/** where to stand to look at one of the small parts (site/v2/viewer/parts/): {pos, target} in model axes, off = how far the part has moved out. The side: the part's own
+    `look`, else the side it comes off to */
+export function closeUp(g, off = [0, 0, 0]) { const [x, y, z, s] = g.userData.focus, e = g.userData.explode, l = Math.hypot(...e) || 1, k = g.userData.look || [e[0] / l + 0.45, e[1] / l + 0.2, e[2] / l + (z < -0.02 ? -0.5 : 0.5)], n = Math.hypot(...k), r = Math.max(0.42, s * 2.3), t = [x + off[0], y + off[1], z + off[2]];
+  return { pos: t.map((v, i) => v + (k[i] / n) * r), target: t, r }; }
 /** where the inside view stands and looks (model axes), from the data file's panel and seats */
 export const CABIN = { eye: [0.12, 1.5, -0.27], look: [mx(d("panel.x")), 1.36, -0.2] };
 
-export function buildC172() {
+/** the aircraft; detail false: without the small parts of site/v2/viewer/parts/ (the flight pages draw it from outside) */
+export function buildC172({ detail = true } = {}) {
   const M = materials(), root = new THREE.Group(); root.name = "c172";
   const parts = new Map();
   const part = (id, meshes, o = {}) => {
-    const g = new THREE.Group(); g.name = id; g.userData = { part_id: id, system: o.system, explode: o.explode || [0, 0, 0], schematic: !!o.schematic, internal: !!o.internal, seen: !!o.seen };   // seen: an inside part that shows through the windows
+    const g = new THREE.Group(); g.name = id; g.userData = { part_id: id, system: o.system, explode: o.explode || [0, 0, 0], schematic: !!o.schematic, internal: !!o.internal, seen: !!o.seen, ...(o.look ? { look: o.look } : {}) };   // seen: an inside part that shows through the windows
     for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(geo, mat); me.name = name || id + "_mesh"; me.castShadow = !o.internal; g.add(me); }
     if (o.pos) g.position.set(...o.pos); (o.parent || root).add(g); parts.set(id, g); return g; };
   const sys = (id) => M["sys_" + id], named = (geo, mat, name) => Object.assign(new THREE.Mesh(geo, mat), { name });
 
   // ===== A. airframe: the body, with real openings for the windshield, the windows and the doors
-  const isGlass = (c) => c === "ws" || c === "dwin" || c === "win";
+  const isGlass = (c) => c === "ws" || c === "dwin" || c === "win" || c === "winR";
   const fuseX = [FW, 1.43, WS0[0], 1.64, 1.75, 1.87, WS1[0], (WS1[0] + DOOR[0]) / 2, DOOR[0], DOOR[0] + 0.08, 2.43, 2.72, DOOR[1] - 0.08, DOOR[1], RSW[0], RSW[0] + 0.08, 3.43, RW0, RSW[1], 3.86, 3.96, 4.04, RW1, RWX[1], 4.35, 4.6, 5.05, 5.5, 5.9, 6.3, 6.71, 7.13, 7.45, TAILX];
   const fcls = (xm, b, side) => { if (xm > WS0[0] && xm < WS1[0] && b >= 5) return "ws";
     if (xm > DOOR[0] && xm < DOOR[1] && b >= 1 && b <= 4) return b === 4 ? "dwin" : b === 1 ? "doorStripe" : "door";
-    if ((xm > RSW[0] && xm < RSW[1] && b === 4) || (xm > RW0 && xm < RW1 && b === 6)) return "win";
+    if (xm > RSW[0] && xm < RSW[1] && b === 4) return "win"; if (xm > RW0 && xm < RW1 && b === 6) return "winR";
     return b === 0 ? "belly" : b === 1 ? (side > 0 ? "stripeR" : "stripeL") : "skin"; };
-  const FG = bodyGrid(fuseX), FS = shellSoups(fuseX, FG, fcls, isGlass, { ws: "skin", dwin: "door", win: "skin" }, "fw", "skin");
+  const FG = bodyGrid(fuseX), FS = shellSoups(fuseX, FG, fcls, isGlass, { ws: "skin", dwin: "door", win: "skin", winR: "skin" }, "fw", "skin");
   // the cabin lining: the same cells a little inside the skin, facing in, with a floor and two end walls (what shows through the glass)
   const cabX = [FW + 0.02, ...fuseX.filter((X) => X > FW + 0.03 && X <= RWX[1] + 1e-6)], LG = bodyGrid(cabX, 0.02);
-  const LS = shellSoups(cabX, LG, (xm, b, side) => { const c = fcls(xm, b, side); return isGlass(c) ? c : c === "door" || c === "doorStripe" ? "doorIn" : "in"; }, isGlass, { ws: "in", dwin: "doorIn", win: "in" }, "in", "in");
+  const LS = shellSoups(cabX, LG, (xm, b, side) => { const c = fcls(xm, b, side); return isGlass(c) ? c : c === "door" || c === "doorStripe" ? "doorIn" : "in"; }, isGlass, { ws: "in", dwin: "doorIn", win: "in", winR: "in" }, "in", "in");
   for (const k of ["in", "doorIn"]) flip(LS[k]);
   const FLOOR = d("cabin.floor_h"); cabX.forEach((X, i) => { if (!i) return; const a = sectionAt(cabX[i - 1], 0.02), b = sectionAt(X, 0.02), za = halfAt(a, FLOOR), zb = halfAt(b, FLOOR); quad(LS.in, [a.x, FLOOR, -za], [a.x, FLOOR, za], [b.x, FLOOR, zb], [b.x, FLOOR, -zb]); });
-  const [gSkin, gBelly, gSR, gSL, gFw, gWs, gDoor, gDoorS, gDwin, gWin] = solids(["skin", "belly", "stripeR", "stripeL", "fw", "ws", "door", "doorStripe", "dwin", "win"].map((k) => FS[k] || []), 40), [gIn, gDoorIn] = solids([LS.in, LS.doorIn], 40);
+  const [gSkin, gBelly, gSR, gSL, gFw, gWs, gDoor, gDoorS, gDwin, gWin, gWinR] = solids(["skin", "belly", "stripeR", "stripeL", "fw", "ws", "door", "doorStripe", "dwin", "win", "winR"].map((k) => FS[k] || []), 40), [gIn, gDoorIn] = solids([LS.in, LS.doorIn], 40);
   // seams: the door's outline along its own cells, the baggage door's on the left side
   const gridN = (i, j) => { const P = FG, a = P[i][(j + RING - 1) % RING], b = P[i][(j + 1) % RING], c = P[Math.max(0, i - 1)][j], e = P[Math.min(P.length - 1, i + 1)][j], p = P[i][j], s = sectionAt(fuseX[i]);
     const n = new THREE.Vector3().crossVectors(V(b[0] - a[0], b[1] - a[1], b[2] - a[2]), V(e[0] - c[0], e[1] - c[1], e[2] - c[2])).normalize(); if (n.y * (p[1] - s.wy) + n.z * p[2] < 0) n.negate(); return [n.x, n.y, n.z]; };
@@ -243,21 +257,20 @@ export function buildC172() {
   for (const side of [1, -1]) { const gj = (m) => (side > 0 ? m : RING - m), line = (cells) => ribbon(doorSeam, cells.map(([i, m]) => FG[i][gj(m)]), cells.map(([i, m]) => gridN(i, gj(m))), 0.014);
     const rows = Array.from({ length: JB[5] - JB[1] + 1 }, (_, k) => JB[1] + k), cols = Array.from({ length: iD1 - iD0 + 1 }, (_, k) => iD0 + k);
     line(rows.map((m) => [iD0, m])); line(rows.map((m) => [iD1, m])); line(cols.map((i) => [i, JB[1]])); line(cols.map((i) => [i, JB[5]])); line(cols.map((i) => [i, JB[4]])); }
-  part("fuselage", [[gSkin, M.paint], [gBelly, M.stripe2, "belly_stripe"], [gSR, M.stripe, "side_stripe_r"], [gSL, M.stripe, "side_stripe_l"], [gFw, M.metal, "firewall_face"], [gWin, M.glass, "cabin_windows"], [gIn, M.liner, "cabin_liner"],
+  part("fuselage", [[gSkin, M.paint], [gBelly, M.stripe2, "belly_stripe"], [merge([gSR, gSL]), M.stripe, "side_stripe"], [gFw, M.metal, "firewall_face"], [gWin, M.glass, "cabin_windows"], [gWinR, M.glass, "rear_window_glass"], [gIn, M.liner, "cabin_liner"],
     [solid(seamBox([], d("baggage_door.box"), -1, 0.012), 60), M.dark, "fuselage_seams"],
-    [merge([ball(0.05, 0.016, 0.05, -0.05, sectionAt(2.67).bot - 0.004, 0.12), sweep([[mx(4.5), TOP(4.5) - 0.01, 0.1], [mx(4.62), TOP(4.5) + 0.16, 0.1], [mx(4.85), TOP(4.5) + 0.42, 0.1]], [0.005, 0.005], [0, 0, 1], 6)]), M.dark, "antennas_body"],   // a belly antenna and the emergency transmitter's whip
-    [ball(0.03, 0.022, 0.022, mx(TAILX) - 0.02, (TOP(TAILX) + BOT(TAILX)) / 2, 0), M.light_white, "tail_light"]],
+    [ball(0.05, 0.016, 0.05, -0.05, sectionAt(2.67).bot - 0.004, 0.12), M.dark, "antennas_body"], [sweep([[mx(4.5), TOP(4.5) - 0.01, 0.1], [mx(4.62), TOP(4.5) + 0.16, 0.1], [mx(4.85), TOP(4.5) + 0.42, 0.1]], [0.005, 0.005], [0, 0, 1], 6), M.dark, "elt_whip"]],   // a belly antenna and the emergency transmitter's whip
     { system: "structure", explode: [0, 0, 0] });
 
   // the wing: one piece from the centreline to each tip, the cabin roof under its middle
   const FL = d("flap.span_y"), AL = d("aileron.span_y"), GAP = 0.006, fc0 = (z) => 1 - d("flap.chord") / wingAt(z).c, ac0 = (z) => 1 - d("aileron.chord") / wingAt(z).c;
   const TIPZ = d("wing.tip_end_y"), wingParts = [];
-  for (const side of [1, -1]) { const S = side > 0 ? "_r" : "_l", st = (zz, f) => zz.map((z) => wingSt(z, side, f ? { c1: f(z) - GAP / wingAt(z).c } : undefined));
-    wingParts.push([merge([foil(st(steps(0, FL[0] + 0.01, 2))), foil(st(steps(FL[0] + 0.01, FL[1] - 0.012, 2), fc0)), foil(st([FL[1] - 0.012, AL[0] + 0.012])), foil(st(steps(AL[0] + 0.012, AL[1], 4), ac0)), foil(st([AL[1], ZE]))]), M.paint, "wing_skin" + S]); }
+  for (const side of [1, -1]) { const st = (zz, f) => zz.map((z) => wingSt(z, side, f ? { c1: f(z) - GAP / wingAt(z).c } : undefined));
+    wingParts.push(merge([foil(st(steps(0, FL[0] + 0.01, 2))), foil(st(steps(FL[0] + 0.01, FL[1] - 0.012, 2), fc0)), foil(st([FL[1] - 0.012, AL[0] + 0.012])), foil(st(steps(AL[0] + 0.012, AL[1], 4), ac0)), foil(st([AL[1], ZE]))])); }
   const wing = part("wing", [], { system: "structure", explode: [0, 0.35, 0] });
   const comA = (z) => { const b = wingPt(z, 0.42, 1), h = d("antenna.com_height"); return foil([0, 0.5, 1].map((k) => ({ p: [b[0] - 0.14 * k, b[1] - 0.01 + h * k, z], c: lerp(0.075, 0.035, k), u: [-1, 0, 0], v: [0, 0, 1], t: 0.16 })), { n: 5 }); };
   const landing = d("light.landing_y").map((z) => { const p = wingPt(-z, 0, 0); return ball(0.045, 0.03, 0.055, p[0] - 0.034, p[1], p[2]); });
-  part("wing_skin", [...wingParts, [merge([comA(0.24), comA(-0.24)]), M.paint, "antennas_top"], [ball(0.055, 0.02, 0.055, ...wingPt(0.001, 0.24, 1)), M.dark, "gps_antenna"], [merge(landing), M.light_white, "landing_lights"]], { system: "structure", parent: wing });
+  part("wing_skin", [[merge(wingParts), M.paint, "wing_skin_mesh"], [merge([comA(0.24), comA(-0.24)]), M.paint, "antennas_top"], [ball(0.055, 0.02, 0.055, ...wingPt(0.001, 0.24, 1)), M.dark, "gps_antenna"], [merge(landing), M.light_white, "landing_lights"]], { system: "structure", parent: wing });
   // spars, ribs (schematic, inside the wing)
   const sparG = (frac, h) => merge([1, -1].map((s) => tube([wingPt(0.6 * s, frac), wingPt(ZT * s, frac), wingPt(5.2 * s, frac)], h, 16)));
   part("front_spar", [[sparG(0.24, 0.035), sys("structure")]], { system: "structure", schematic: true, internal: true, parent: wing });
@@ -270,8 +283,9 @@ export function buildC172() {
   const HALF = d("wing.span") / 2, tipL = (side, back) => { const p = wingPt(ZE * side, 0.2 + back, 0); return ball(0.04, 0.022, (HALF - TIPZ + 0.03) / 2, p[0], wingAt(TIPZ).y + 0.01, ((TIPZ - 0.03 + HALF) / 2) * side); };
   part("wingtip", [[merge([tipG(1), tipG(-1)]), M.paint], [tipL(1, 0), M.light_green, "nav_light_r"], [tipL(-1, 0), M.light_red, "nav_light_l"], [merge([tipL(1, 0.2), tipL(-1, 0.2)]), M.light_white, "strobes"]], { system: "structure", explode: [0, 0, 0.3], parent: wing });
   // struts: from the lower side of the body to the wing's underside, a streamlined section with a fairing at each end
+  const onSkin = (g, s) => { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const z = halfAt(sectionAt(mx(0) - P.getX(i)), P.getY(i)); if (P.getZ(i) * s < z) P.setZ(i, z * s); } return g; };   // nothing of it stands inside the cabin: it starts at the skin
   const ST = d("strut.top"), SB = d("strut.bottom"), strutG = (s) => { const a = [mx(SB[0]) - 0.02, SB[2], SB[1] * s], b = wingPt(ST[1] * s, (WX - mx(ST[0])) / wingAt(ST[1]).c, -1, -0.01), e = [d("strut.chord") / 2, d("strut.thickness") / 2];
-    return merge([sweep(steps(0, 1, 4).map((k) => [0, 1, 2].map((i) => lerp(a[i], b[i], k))), e, [1, 0, 0], 12), ball(0.1, 0.04, 0.05, a[0], a[1] + 0.01, a[2] + 0.02 * s), ball(0.1, 0.035, 0.05, b[0], b[1] + 0.01, b[2])]); };
+    return onSkin(merge([sweep(steps(0, 1, 4).map((k) => [0, 1, 2].map((i) => lerp(a[i], b[i], k))), e, [1, 0, 0], 12), ball(0.1, 0.04, 0.05, a[0], a[1] + 0.01, a[2] + 0.02 * s), ball(0.1, 0.035, 0.05, b[0], b[1] + 0.01, b[2])]), s); };
   part("wing_strut", [[merge([strutG(1), strutG(-1)]), M.paint]], { system: "structure", explode: [0, -0.2, 0] });
   const ringAt = (X, k = 0.96) => { const s = sectionAt(X); return at(new THREE.TorusGeometry(1, 0.03 / Math.max(s.hw, 0.1), 6, 24), s.x, (s.top + s.bot) / 2, 0, 0, HP, 0, s.hw * k, ((s.top - s.bot) / 2) * k, 1); };
   part("tailcone_bulkhead", [[merge([4.9, 5.9, 6.9].map((X) => ringAt(X, 0.9))), sys("structure")]], { system: "structure", schematic: true, internal: true });
@@ -293,7 +307,7 @@ export function buildC172() {
     return merge([at(pad(0.46, 0.12, w, 0.045), x, CT - 0.06, z, 0, 0, 0.05), at(pad(0.1, backH, w - 0.03, 0.045), b[0], b[1], z, 0, 0, LEAN), head && at(pad(0.085, headH, 0.24, 0.035), h[0], h[1], z, 0, 0, LEAN),
       at(box(0.34, baseH, w - 0.1), x, FLOOR + 0.03 + baseH / 2, z)]); };
   const SFX = mx(d("seat.front_x")), SFY = d("seat.front_y"), SW = d("seat.width");
-  part("seats_rails", [[merge([seat(SFX, -SFY, SW, true), seat(SFX, SFY, SW, true), seat(mx(d("seat.rear_x")), 0, d("seat.rear_width"), false), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, -SFY), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, SFY)]), M.seat]], { system: "cabin", internal: true, seen: true, explode: [0, 0.4, 0] });
+  part("seats_rails", [[seat(SFX, -SFY, SW, true), M.seat, "seat_left"], [seat(SFX, SFY, SW, true), M.seat, "seat_right"], [seat(mx(d("seat.rear_x")), 0, d("seat.rear_width"), false), M.seat, "seat_rear"], [merge([at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, -SFY), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, SFY)]), M.seat]], { system: "cabin", internal: true, seen: true, explode: [0, 0.4, 0] });
   part("safety_belts", [[merge([-0.26, 0.26].map((z) => merge([tube([[-0.06, 1.46, z - 0.15], [0.05, 1.16, z], [0.1, 0.96, z + 0.16]], 0.012, 10), tube([[0.08, 0.94, z - 0.2], [0.08, 0.94, z + 0.2]], 0.01, 6)]))), sys("cabin")]], { system: "cabin", internal: true, explode: [0, 0.45, 0] });
   // instrument panel area (cockpit parts live on it)
   const panelX = mx(d("panel.x")), [PB, PT] = d("panel.box_h"), PW = d("panel.width"), PY = (PB + PT) / 2;
@@ -332,7 +346,8 @@ export function buildC172() {
   const rud = part("rudder", [], { system: "tail", explode: [-0.7, 0.3, 0] }); rud.userData.hinge = "y";
   const toRud = hinge(tail, rud, [mx(RH0[0]), RH0[1], 0], [mx(RH1[0]), RH1[1], 0], "y"), SH = [1.92, 2.08];   // the amber band across the rudder
   const rudG = (hs, capA, capB) => toRud(foil(hs.map((h) => vSt(h, (le, c) => ({ c0: (hingeX(h) - le) / c }))), { nose: true, capA, capB }));
-  rud.add(named(merge([rudG([RBOT, 0.86, RT0[1], 1.35, 1.7, SH[0]], true, false), rudG([SH[1], RT1[1], 2.25, FTOP], false, true)]), M.paint, "rudder_mesh"), named(rudG(SH, false, false), M.stripe, "rudder_stripe"));
+  rud.add(named(merge([rudG([RBOT, 0.86, RT0[1], 1.35, 1.7, SH[0]], true, false), rudG([SH[1], RT1[1], 2.25, FTOP], false, true)]), M.paint, "rudder_mesh"), named(rudG(SH, false, false), M.stripe, "rudder_stripe"),
+    named(toRud(ball(0.026, 0.024, 0.013, mx(rudTE(RT1[1] - 0.05)) - 0.01, RT1[1] - 0.05, 0)), M.light_white, "tail_light"));   // the tail navigation light: at the top of the rudder, looking back
 
   // ===== D. flight controls: each surface behind a visible gap, turning about its own hinge line
   for (const [id, z0, z1, c0f] of [["aileron", AL[0] + 0.018, AL[1] - 0.006, ac0], ["wing_flaps", FL[0] + 0.016, FL[1] - 0.018, fc0]]) {
@@ -362,9 +377,9 @@ export function buildC172() {
   const wheel = (R, w) => lathe([[0, -0.3], [0.5, -0.3], [0.55, -0.38], [0.8, -0.5], [0.95, -0.4], [1, -0.18], [1, 0.18], [0.95, 0.4], [0.8, 0.5], [0.55, 0.38], [0.5, 0.3], [0, 0.3]].map(([r, h]) => [r * R, h * w]), 24, "z");
   part("main_gear_strut", [[merge([1, -1].map((s) => sweep([[mx(LT[0]), LT[2], LT[1] * s], [MX + 0.01, 0.5, (MZ - 0.55) * s], [MX, 0.33, (MZ - 0.2) * s], [MX, RM + 0.03, (MZ - 0.09) * s]], (k) => [lerp(0.075, 0.045, k), lerp(0.024, 0.02, k)], [1, 0, 0], 10))), M.paint]], { system: "gear", explode: [0, -0.35, 0], parent: gearG });
   part("main_wheel_tire", [[merge([1, -1].map((s) => wheel(RM, WM).translate(MX, RM, MZ * s))), M.rubber]], { system: "gear", explode: [0, -0.45, 0], parent: gearG });
-  const NT = d("gear.nose_strut_top"), nTop = [mx(NT[0]), NT[1] + 0.05, 0], nAx = [NX, RN, 0], nMid = [lerp(nTop[0], nAx[0], 0.55), lerp(nTop[1], nAx[1], 0.55), 0], shown = d("gear.nose_strut_showing"), nDir = V(nAx[0] - nTop[0], nAx[1] - nTop[1], 0).normalize(), nLow = [nMid[0] + nDir.x * shown, nMid[1] + nDir.y * shown, 0];
+  const NT = d("gear.nose_strut_top"), nTop = [mx(NT[0]), NT[1] + 0.05, 0], nAx = [NX, RN, 0], nMid = [lerp(nTop[0], nAx[0], 0.4), lerp(nTop[1], nAx[1], 0.4), 0], shown = d("gear.nose_strut_showing"), nDir = V(nAx[0] - nTop[0], nAx[1] - nTop[1], 0).normalize(), nLow = [nMid[0] + nDir.x * shown, nMid[1] + nDir.y * shown, 0];
   part("nose_gear_strut", [[merge([sweep([nTop, nMid], [0.034, 0.034], [0, 0, 1], 12), sweep([nMid, nLow], [0.021, 0.021], [0, 0, 1], 10), sweep([[nMid[0] - 0.02, nMid[1] + 0.02, 0], [nMid[0] - 0.09, nMid[1] - 0.04, 0], [nLow[0] - 0.02, nLow[1] - 0.03, 0]], [0.012, 0.02], [0, 0, 1], 6)]), M.metal]], { system: "gear", explode: [0.2, -0.35, 0], parent: gearG });
-  part("nose_gear_fork", [[merge([sweep([nLow, [nLow[0] + nDir.x * 0.05, nLow[1] + nDir.y * 0.05, 0]], [0.03, 0.05], [0, 0, 1], 10), ...[-1, 1].map((s) => sweep([[nLow[0] + nDir.x * 0.04, nLow[1] + nDir.y * 0.04, 0.03 * s], [lerp(nLow[0], NX, 0.5), lerp(nLow[1], RN, 0.45), (WN / 2 + 0.018) * s], [NX, RN, (WN / 2 + 0.018) * s]], [0.022, 0.009], [1, 0, 0], 8))]), M.metal]], { system: "gear", explode: [0.2, -0.45, 0], parent: gearG });
+  part("nose_gear_fork", [[merge([sweep([nLow, [nLow[0] + nDir.x * 0.05, nLow[1] + nDir.y * 0.05, 0]], [0.03, 0.05], [0, 0, 1], 10), ...[-1, 1].map((s) => sweep([[nLow[0] + nDir.x * 0.04, nLow[1] + nDir.y * 0.04, 0.03 * s], [lerp(nLow[0], NX, 0.65), lerp(nLow[1], RN, 0.61), (WN / 2 + 0.018) * s], [NX, RN, (WN / 2 + 0.018) * s]], [0.022, 0.009], [1, 0, 0], 8))]), M.metal]], { system: "gear", explode: [0.2, -0.45, 0], parent: gearG });
   part("nose_wheel_tire", [[wheel(RN, WN).translate(NX, RN, 0), M.rubber]], { system: "gear", explode: [0.2, -0.55, 0], parent: gearG });
   part("steering_bungee", [[merge([-0.12, 0.12].map((z) => tube([[nTop[0] - 0.04, nTop[1] + 0.02, z], [pedX + 0.05, 0.72, z * 1.6]], 0.012, 6))), sys("gear")]], { system: "gear", internal: true, explode: [0.3, -0.2, 0], parent: gearG });
   part("shimmy_damper", [[at(cyl(0.016, 0.016, 0.18, 10), nMid[0] + 0.03, nMid[1] + 0.03, 0.07, 0, 0, Math.PI / 2.4), sys("gear")]], { system: "gear", explode: [0.4, -0.3, 0.1], parent: gearG });
@@ -372,7 +387,7 @@ export function buildC172() {
   const pant = (x, z, L, H, W, b) => body(steps(0, 1, 13).map((t) => { const u = t ** 1.5, um = 0.36, k = u <= um ? Math.max(0.07, Math.sin((HP * u) / um) ** 0.7) : Math.max(0.05, Math.cos((HP * (u - um)) / (1 - um)) ** 0.85), c = 0.46 + 0.16 * (u - um);
     return sec(x + (0.4 - u) * L, (W / 2) * k, b + H * (c + (1 - 0.46) * k), b + H * (c - 0.46 * k), 2.6, 0.5); }), 16).translate(0, 0, z);
   part("wheel_fairing", [[merge([...[1, -1].map((s) => pant(MX, MZ * s, d("fairing.main_length"), d("fairing.main_height"), d("fairing.main_width"), d("fairing.main_bottom_h"))), pant(NX, 0, d("fairing.nose_length"), d("fairing.nose_height"), d("fairing.nose_width"), d("fairing.nose_bottom_h"))]), M.paint]], { system: "gear", explode: [0, -0.25, 0], parent: gearG });
-  part("disc_brake", [[merge([1, -1].map((s) => merge([at(cyl(0.085, 0.085, 0.012, 16), MX, RM, (MZ - WM / 2 - 0.012) * s, HP, 0, 0), at(box(0.05, 0.07, 0.04), MX + 0.06, RM + 0.03, (MZ - WM / 2 - 0.015) * s)]))), M.tip]], { system: "gear", internal: true, explode: [0, -0.5, 0], parent: gearG });
+  part("disc_brake", [[merge([1, -1].map((s) => merge([...(detail ? [] : [at(cyl(0.085, 0.085, 0.012, 16), MX, RM, (MZ - WM / 2 - 0.012) * s, HP, 0, 0)]), at(box(0.05, 0.07, 0.04), MX + 0.06, RM + 0.03, (MZ - WM / 2 - 0.015) * s)]))), M.tip]], { system: "gear", internal: true, explode: [0, -0.5, 0], parent: gearG });
   part("brake_master_cylinder", [[merge([-0.36, -0.18].map((z) => at(cyl(0.014, 0.014, 0.12, 8), pedX - 0.02, 0.88, z, 0, 0, 0.5))), sys("gear")]], { system: "gear", internal: true, explode: [0.2, -0.1, 0], parent: gearG });
 
   // ===== F. engine (inside the cowl; scaled up in the engine lab)
@@ -394,16 +409,16 @@ export function buildC172() {
   // ===== G. oil
   part("oil_pump", [[at(box(0.05, 0.06, 0.06), -0.425, -0.08, 0), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_sump_screen", [[at(box(0.4, 0.1, 0.2), 0.02, -0.21, 0), sys("oil")]], { system: "oil", internal: true, parent: eng });
-  part("oil_filler_dipstick", [[at(cyl(0.012, 0.012, 0.2, 8), -0.28, 0.07, -0.1, 0.4, 0, 0.3), sys("oil")]], { system: "oil", internal: true, parent: eng });
+  part("oil_filler_dipstick", [[at(cyl(0.012, 0.012, 0.2, 8), -0.28, 0.07, 0.1, -0.4, 0, 0.3), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_filter", [[at(cyl(0.035, 0.035, 0.07, 12), -0.42, 0.07, -0.06, 0, 0, HP), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_cooler", [[at(box(0.03, 0.14, 0.2), -0.43, 0.06, 0.28), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_cooler_bypass_valve", [[at(cyl(0.015, 0.015, 0.05, 8), -0.4, 0.1, 0.2), sys("oil")]], { system: "oil", internal: true, parent: eng });
 
-  // ===== H. fuel (tanks in the wings, lines to the engine)
-  const tankG = (s) => foil(steps(0.78, 2.45, 2).map((z) => wingSt(z, s, { c0: 0.27, c1: 0.62, t: AF.t * 0.8 })), { n: 5 });
+  // ===== H. fuel (tanks in the wings, lines to the engine). How far out the tank bay reaches and where the filler cap is: measured on Figure 1-1 of the NAV III manual (p. 1-3, seen from above)
+  const tankG = (s) => foil(steps(0.64, 1.83, 2).map((z) => wingSt(z, s, { c0: 0.27, c1: 0.62, t: AF.t * 0.8 })), { n: 5 });
   part("fuel_tank", [[merge([tankG(1), tankG(-1)]), sys("fuel")]], { system: "fuel", internal: true, explode: [0, 0.5, 0] });
-  part("fuel_filler_cap", [[merge([1, -1].map((s) => at(cyl(0.04, 0.04, 0.016, 14), ...wingPt(1.9 * s, 0.3, 1, 0.004)))), M.metal]], { system: "fuel", explode: [0, 0.6, 0] });
-  const ventP = wingPt(-1.6, 0.36, -1);
+  part("fuel_filler_cap", [[merge([1, -1].map((s) => at(cyl(0.04, 0.04, 0.016, 14), ...wingPt(0.88 * s, 0.25, 1, 0.004)))), M.metal]], { system: "fuel", explode: [0, 0.6, 0] });
+  const ventP = wingPt(-2.29, 0.46, -1);   // behind the top of the strut (IM section 7: near the wing strut; its place across is measured on Figure 1-1)
   part("fuel_vent_line", [[tube([[ventP[0], ventP[1] + 0.03, ventP[2]], [ventP[0] + 0.02, ventP[1] - 0.06, ventP[2]], [ventP[0] + 0.1, ventP[1] - 0.12, ventP[2]]], 0.008, 8), sys("fuel")]], { system: "fuel", explode: [0, 0.4, -0.2] });
   const strainer = [fwS.x + 0.07, 0.8, -0.2];
   part("fuel_sampler_drain", [[merge([...[1, -1].map((s) => at(cyl(0.012, 0.012, 0.03, 8), ...wingPt(0.9 * s, 0.45, -1, 0.012))), at(cyl(0.012, 0.012, 0.03, 8), strainer[0], sectionAt(FW - 0.07).bot - 0.012, -0.12)]), M.metal]], { system: "fuel", explode: [0, -0.3, 0] });
@@ -461,7 +476,7 @@ export function buildC172() {
   part("spinner", [[lathe([[0, sBase], [SR, sBase], [SR, sBase + 0.02], ...steps(0, 1, 9).slice(1).map((u) => [SR * (1 - u ** 1.5) ** 0.75, sBase + 0.02 + (SL - 0.02) * u])], 24, "x"), M.paint]], { system: "prop", explode: [0.7, 0, 0], parent: prop });
 
   // ===== L. electrical
-  part("battery", [[at(box(0.18, 0.16, 0.12), fwS.x + 0.11, EY - 0.04, 0.3), sys("electrical")]], { system: "electrical", internal: true, explode: [0.3, 0.4, 0.2] });
+  part("battery", [[at(box(0.18, 0.16, 0.12), fwS.x + 0.11, EY - 0.04, -0.3), sys("electrical")]], { system: "electrical", internal: true, explode: [0.3, 0.4, 0.2] });
   part("alternator_belt", [[merge([at(cyl(0.05, 0.05, 0.08, 14), 0.37, -0.06, -0.14, 0, 0, HP), at(new THREE.TorusGeometry(0.09, 0.008, 6, 20), 0.42, 0.02, -0.08, 0, HP, 0)]), sys("electrical")]], { system: "electrical", internal: true, parent: eng });
   part("alternator_control_unit", [[at(box(0.04, 0.08, 0.1), fwS.x + 0.04, EY - 0.1, -0.3), sys("electrical")]], { system: "electrical", internal: true });
   part("power_distribution_jbox", [[at(box(0.06, 0.16, 0.16), fwS.x + 0.05, EY - 0.26, 0.3), sys("electrical")]], { system: "electrical", internal: true });
@@ -478,7 +493,42 @@ export function buildC172() {
   // stall-warning inlet (the brief's alternate parts list) stays a mesh of the wing skin, not a numbered part
   wing.add(named(at(box(0.012, 0.02, 0.06), ...wingPt(-1.6, 0.004, -1, 0.002)), M.dark, "stall_warning_inlet"));
 
+  // the small parts, each on the part that carries it (site/v2/viewer/parts/)
+  const twins = [];
+  if (detail) addDetails({ part, parts, root, M, sys, twins, wing, tail, gearG, eng, prop, FL, AL, fc0, ac0, TIPZ, ST, SB, FLOOR, panelX, PB, PT, PW, PY, HTY, HTS, HLE, HTE, HTIP, EH, HORN, EIN, TT, TC, htSt, FB, FT, FTOP, RH0, RH1, RT0, RT1, RBOT, finLE, hingeX, rudTE, vSt, beaconX, pedX, fwS, EX, EY, RM, WM, RN, WN, NX, MX, MZ, LT, nTop, nAx, nMid, nLow, nDir, SFX, SFY, SW, CT, LEAN, backH, headH });
+
   // tag systems, record every part
   const cat = {}; for (const [id, g] of parts) { cat[id] = g; g.traverse((o) => { if (o.isMesh) o.userData.part = id; }); }
-  return { root, parts: cat, materials: M, groups: { wing, tail, gear: gearG, engine: eng, prop }, sys: GROUP_SYS };
+  for (const [g, t] of twins) t.traverse((o) => { if (o.isMesh) o.userData.part = g.userData.part_id; });
+  return { root, parts: cat, twins, materials: M, groups: { wing, tail, gear: gearG, engine: eng, prop }, sys: GROUP_SYS };
+}
+
+// ---- the small parts (site/v2/viewer/parts/*.js). Their geometry is written in the aircraft's own axes and metres, wherever they are mounted
+function addDetails(A) {
+  const { part, parts, root, twins } = A, find = (n) => root.getObjectByName(n), G = (p) => (typeof p === "string" ? parts.get(p) || find(p) : p);
+  root.updateMatrixWorld(true);
+  const toFrame = (o) => { const inv = o.matrixWorld.clone().invert(); return (g) => g.applyMatrix4(inv); };
+  const put = (g, meshes, to) => { for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(to(geo), mat); me.name = name || g.name + "_mesh"; me.castShadow = !g.userData.internal; g.add(me); } g.updateMatrixWorld(true); return g; };
+  // a new part mounted on `on` (a part id, or the name of a group such as the pivot "aileron_r"). always: big enough to be drawn in every view
+  const detail = (id, on, meshes, o = {}) => { const host = G(on); if (!host) throw new Error(`parts: ${id} is mounted on ${on}, which is not there`);
+    const g = part(id, [], { ...o, parent: host }); g.userData.detail = !o.always; g.updateMatrixWorld(true); return put(g, meshes, toFrame(g)); };
+  // the same part on both sides of a moving surface: `ons` = [right, left] pivots, mk(side) its meshes on that side (1 right, -1 left). One part, two nodes: the left one follows the right one
+  const pair = (id, ons, mk, o = {}) => { const g = detail(id, ons[0], mk(1), o), t = new THREE.Group(); t.name = id + "_l"; t.userData = { ...g.userData, twin: true }; G(ons[1]).add(t); t.updateMatrixWorld(true); put(t, mk(-1), toFrame(t)); twins.push([g, t]); return g; };
+  // a shape the model already has (a mesh of the part `from`) becomes a part of its own, in the same place
+  const adopt = (id, from, names, o = {}) => { const host = G(from), g = part(id, [], { ...o, parent: host }); g.userData.detail = !o.always;
+    for (const n of names) { const me = host.getObjectByName(n); if (!me) throw new Error(`parts: ${id}: no mesh ${n} in ${from}`); g.add(me); } g.updateMatrixWorld(true); return g; };
+  // a shape drawn with +Y out of the skin and +X forward, set on the body's side (X, H from the data file's frame, side 1 right, -1 left) or on the wing (z signed, chord fraction u, s 1 upper, -1 lower)
+  const frame = (n, x) => { const y = V(...n).normalize(), z = new THREE.Vector3().crossVectors(V(...x), y).normalize(), x1 = new THREE.Vector3().crossVectors(y, z); return new THREE.Matrix4().makeBasis(x1, y, z); };
+  const onBody = (g, X, H, side, lift = 0) => { const p = skinP(X, H, side), n = skinN(X, H, side); return g.clone().applyMatrix4(frame(n, [1, 0, 0]).setPosition(p[0] + n[0] * lift, p[1] + n[1] * lift, p[2] + n[2] * lift)); };
+  const onWing = (g, z, u, s, lift = 0) => { const a = wingPt(z, Math.max(0.001, u - 0.02), s), b = wingPt(z, u + 0.02, s), t = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], p = wingPt(z, u, s), n = new THREE.Vector3().crossVectors(V(0, 0, 1), V(...t)).normalize(); if (n.y * s < 0) n.negate();
+    return g.clone().applyMatrix4(frame([n.x, n.y, n.z], t).setPosition(p[0] + n.x * lift, p[1] + n.y * lift, p[2] + n.z * lift)); };
+  const both = (f) => merge([f(1), f(-1)]), under = (o, g) => { for (let q = o; q; q = q.parent) if (q.userData.part_id) return q === g; return false; };   // o is a shape of g itself, not of a part mounted on g
+  const K = { ...A, THREE, V, HP, rad, lerp, clamp, steps, tab, solid, solids, sec, body, sweep, lathe, foil, ribbon, ringSoup, outward, box, pad, cyl, ball, tube, at, merge, seamBox, wingAt, wingSt, wingPt, skinP, skinN, sectionAt, halfAt, mx, HUB, FW, TAILX, ZR, ZT, ZE, AF, DOOR, SILL, RSW, RWX, WS0, WS1, TOP, BOT, nacaT, nacaC, find, detail, pair, adopt, onBody, onWing, both };
+  for (const f of DETAILS) f(K);
+  // where to look at a part and how big one piece of it is: [x, y, z, diagonal] of one of its pieces (a part may be several alike along the wing), on the right side when it has one
+  root.updateMatrixWorld(true);
+  for (const g of parts.values()) { if (g.userData.detail === undefined) continue; let T = []; const v = V(0, 0, 0);
+    g.traverse((o) => { if (!o.isMesh || !under(o, g)) return; const P = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : P.count; for (let i = 0; i < n; i += 3) { const b = new THREE.Box3(); for (let k = 0; k < 3; k++) b.expandByPoint(v.fromBufferAttribute(P, ix ? ix.getX(i + k) : i + k).applyMatrix4(o.matrixWorld)); T.push(b); } });
+    for (const [ax, gap] of [["z", 0.1], ["x", 0.15], ["y", 0.15]]) { T.sort((a, b) => a.min[ax] - b.min[ax]); const C = []; let end = -Infinity; for (const b of T) { if (b.min[ax] > end + gap) C.push([]); C[C.length - 1].push(b); end = Math.max(end, b.max[ax]); } const R = ax === "z" && C.length > 1 ? C.filter((c) => c[0].max.z > 0) : C; T = R[(R.length / 2) | 0] || T; }
+    const b = new THREE.Box3(); T.forEach((q) => b.union(q)); const c = b.getCenter(V(0, 0, 0)); g.userData.focus = [c.x, c.y, c.z, b.getSize(V(0, 0, 0)).length()]; }
 }

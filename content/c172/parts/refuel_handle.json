@@ -1,0 +1,96 @@
+{
+ "id": "refuel_handle",
+ "no": 122,
+ "section": 1,
+ "group": "N",
+ "ata": "53",
+ "name_ar": "مقبض التزود بالوقود",
+ "name_en": "Refueling assist handle",
+ "function_ar": "مقبض لليد يثبّت توازنك وأنت تصعد لفحص الوقود وسطح الجناح العلوي.",
+ "function_en": "A grip for the hand that steadies you as you climb up to check the fuel and the upper surface of the wing.",
+ "description_ar": "مقبض التزود بالوقود (Refueling assist handle, ATA 53) شريك درجة التزود بالوقود: القدم على الدرجة واليد على المقبض. بدونه يمسك الناس ما يجدونه أمامهم، وغالباً يكون هوائياً أو أنبوباً أو حافة زجاج، وهذه لا تتحمل وزن إنسان. المقبض صغير، لكن الحمل عليه يأتي سحباً إلى الخارج، فالمهم ليس القضيب وحده بل ما تحته: مسامير التثبيت وقشرة الجسم حولها. لذلك يبحث الفني عن شقوق تبدأ من ثقوب المسامير، وعن قشرة انتفخت قليلاً. مثال من الساحة: أحس الطالب بحركة خفيفة حين سحب المقبض. لم يشد المسمار بنفسه، بل نزل وأبلغ الصيانة، وأكمل فحص الوقود من سلم.",
+ "description_en": "The refueling assist handle (ATA 53) is the partner of the refueling step: the foot on the step and the hand on the handle. Without it people hold whatever is in front of them, often an antenna, a tube or the edge of a window, and these do not bear a person's weight. The handle is small, but the load on it comes as an outward pull, so what matters is not the bar alone but what is under it: the attaching screws and the fuselage skin around them. That is why the technician looks for cracks that start at the screw holes, and for skin that has bulged a little. A ramp example: a student felt a slight movement when he pulled the handle. He did not tighten the screw himself; he got down, reported it to maintenance, and finished the fuel check from a ladder.",
+ "location_ar": "في المجسّم على كتف الجسم أمام قاعدة الزجاج الأمامي، على الجهتين؛ وثائق الطائرة تحدد الموضع الدقيق.",
+ "location_en": "In the model, on the shoulder of the fuselage ahead of the base of the windshield, on both sides; the airplane's documents give the exact place.",
+ "mesh_nodes": [
+  "refuel_handle"
+ ],
+ "camera": {
+  "pos": [
+   1.35,
+   1.74,
+   0.69
+  ],
+  "target": [
+   1.17,
+   1.5,
+   0.37
+  ]
+ },
+ "explode": [
+  0,
+  0.22,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب المقبض باليد برفق قبل أن تعتمد عليه: لا حركة ولا صوت.",
+  "افحص قاعدتيه: المسامير كاملة ومشدودة ولا تآكل حولها.",
+  "ابحث عن شقوق من ثقوب المسامير وعن انتفاخ أو تجعد في قشرة الجسم.",
+  "افحص القضيب: لا انثناء ولا شرخ عند الانحناءين.",
+  "ابحث عن أثر دخول ماء من تحت القاعدتين إلى الداخل."
+ ],
+ "inspection_en": [
+  "Pull the handle gently by hand before you trust it: no movement and no noise.",
+  "Inspect its two feet: the screws are all present and tight, with no corrosion around them.",
+  "Look for cracks from the screw holes and for a bulge or wrinkle in the fuselage skin.",
+  "Inspect the bar: no bend and no crack at the two curves.",
+  "Look for signs of water getting in under the two feet."
+ ],
+ "pilot_notes_ar": [
+  "امسك المقبض لا الهوائيات ولا حافة الزجاج ولا أنبوب بيتو.",
+  "أبقِ يداً على المقبض دائماً وأنت على الدرجة.",
+  "إذا تحرك المقبض في يدك فلا تكمل الصعود؛ انزل وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Hold the handle, not the antennas, the edge of the windshield or the pitot tube.",
+  "Always keep one hand on the handle while you are on the step.",
+  "If the handle moves in your hand, do not go on climbing; get down and report it to maintenance."
+ ],
+ "related": [
+  "fuselage",
+  "refuel_step",
+  "windshield",
+  "fuel_filler_cap"
+ ],
+ "lessons": [
+  "P070",
+  "P069",
+  "E027"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-6; Section 6, equipment list, ATA 53"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, preflight note; Section 6, p. 6-23, equipment list, ATA 53"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-56"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المقبض على كتف الجسم أمام الزجاج الأمامي، وعلى الجهتين.",
+   "reason": "دليل الطائرة يثبت وجود مقابض مساعدة ولا يذكر مكانها. الموضع مستنتج من ذراع المجموعة في قائمة المعدات (وهو أمام أسفل الدعامة) ومن طريقة الصعود؛ يُحسم من كتالوج قطع الهيكل أو صور الطائرة."
+  },
+  {
+   "claim_ar": "شكل المقبض وقاعدتيه ومساميره.",
+   "reason": "من اختيار الرسم؛ لا رسم منشوراً مفتوحاً له بين المصادر المتاحة."
+  }
+ ]
+}

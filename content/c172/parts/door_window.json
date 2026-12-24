@@ -1,0 +1,111 @@
+{
+ "id": "door_window",
+ "no": 134,
+ "section": 1,
+ "group": "O",
+ "ata": "56",
+ "name_ar": "نافذة الباب القابلة للفتح",
+ "name_en": "Openable door window",
+ "function_ar": "نافذة في كل باب من بابي المقصورة تُفتح إلى الخارج للتهوية على الأرض، ولفتحها في الطيران حد للسرعة.",
+ "function_en": "A window in each of the two cabin doors that opens outward for ventilation on the ground; opening it in flight has a speed limit.",
+ "description_ar": "نافذة الباب (Door window, ATA 56) هي الوحيدة التي تُفتح من نوافذ 172S: واحدة في كل باب، أما الجانبية الخلفية والزجاج الخلفي فثابتان. لوحها بلاستيك شفاف، ومزلاجها على الحافة السفلى للإطار. تديره إلى الأعلى فيتحرر اللوح، ثم يساعده ذراع بنابض على الدوران إلى الخارج ويمسكه مفتوحاً. فائدتها الأولى الهواء على الأرض، قبل أن تعطيك فتحات التهوية تياراً كافياً. ولها أدوار في إجراءات الطوارئ بدليل المعلومات: تُفتح عند التنبيه إلى أول أكسيد الكربون، وتُفتح اليسرى في إجراء الجليد لكشط جزء من الزجاج الأمامي إن أمكن، ويدخل منها الماء بعد الهبوط الاضطراري عليه ليتعادل الضغط فينفتح الباب. وحد فتحها في الطيران {{fact:speed.windows_open_max}}. مثال من الساحة: فتح طالب النافذة في يوم حار ونسيها عند بدء الإقلاع. علا الضجيج وطارت ورقة أمامه فتشتت انتباهه. النافذة المفتوحة ليست عطلاً، لكن مكان إغلاقها قائمة ما قبل الإقلاع، لا بعده.",
+ "description_en": "The door window (ATA 56) is the only one of the 172S windows that opens: there is one in each door, while the rear side windows and the rear window are fixed. Its pane is transparent plastic, and its latch is on the lower edge of the frame. You turn the latch upward and the pane is free; a spring-loaded arm then helps it swing outward and holds it open. Its first use is air on the ground, before the vents give you enough flow. It also has roles in the emergency procedures of the Information Manual: it is opened on a carbon monoxide warning, the left one is opened in the icing procedure to scrape part of the windshield if practical, and after a ditching it lets water in so that the pressure equalizes and the door can open. The limit for having it open in flight is {{fact:speed.windows_open_max}}. A ramp example: a student opened the window on a hot day and forgot it at the start of the takeoff. The noise rose, a sheet of paper flew up in front of him and he was distracted. An open window is not a failure, but the place to close it is the before-takeoff checklist, not after it.",
+ "location_ar": "في الجزء العلوي من كل باب من بابي المقصورة، يميناً ويساراً، بجانب المقعدين الأماميين.",
+ "location_en": "In the upper part of each of the two cabin doors, right and left, beside the front seats.",
+ "mesh_nodes": [
+  "door_window"
+ ],
+ "camera": {
+  "pos": [
+   1.51,
+   2.69,
+   -1.99
+  ],
+  "target": [
+   0.05,
+   1.5,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.3
+ ],
+ "inspection_ar": [
+  "افتح النافذة وأغلقها: يدور المزلاج بسهولة، ويمسك اللوح مغلقاً، ولا يهتز اللوح حين تدفعه.",
+  "افحص مفصل اللوح وذراعه ذا النابض: لا ارتخاء ولا مثبت ناقصاً، والذراع يمسك النافذة مفتوحة.",
+  "افحص اللوح بحثاً عن الشقوق والتشقق الشعري (Crazing)، وابدأ بمواضع المزلاج والمفصل حيث يتركز الإجهاد.",
+  "نظّف البلاستيك بمنظف مخصص لزجاج الطائرات وقماش ناعم؛ البنزين والكحول والأسيتون ومنظف الزجاج المنزلي تهاجمه.",
+  "ابحث تحت النافذة من الداخل عن أثر ماء، فهو يدل على لوح لا ينطبق على إطاره."
+ ],
+ "inspection_en": [
+  "Open and close the window: the latch turns easily, holds the pane closed, and the pane does not rattle when you push it.",
+  "Inspect the pane's hinge and its spring-loaded arm: nothing loose, no missing fastener, and the arm holds the window open.",
+  "Inspect the pane for cracks and crazing, starting where the latch and the hinge are attached, because the stress concentrates there.",
+  "Clean the plastic with a cleaner made for aircraft windshields and a soft cloth; gasoline, alcohol, acetone and household glass cleaner attack it.",
+  "Look below the window on the inside for a water trace: it shows a pane that does not fit its frame."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع أغلق النافذتين وثبّت المزلاجين، ثم ادفع كل لوح بيدك.",
+  "لا تتركها مفتوحة فوق {{fact:speed.windows_open_max}}، ولا تُخرج يدك أو غرضاً منها والمروحة تدور.",
+  "إن شممت العادم أو جاءك تنبيه أول أكسيد الكربون فأغلق التدفئة واتبع إجراء دليل طائرتك، وفتح النوافذ من خطواته."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff, close both windows and secure the latches, then push on each pane with your hand.",
+  "Do not leave it open above {{fact:speed.windows_open_max}}, and do not put your hand or an object out of it while the propeller is turning.",
+  "If you smell exhaust or get a carbon monoxide warning, turn off the cabin heat and follow the procedure in your airplane's handbook; opening the windows is one of its steps."
+ ],
+ "related": [
+  "cabin_door",
+  "rear_side_window",
+  "windshield",
+  "door_seal"
+ ],
+ "lessons": [
+  "E043",
+  "P018",
+  "E012",
+  "P027"
+ ],
+ "facts_used": [
+  "speed.windows_open_max"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7 (entrance doors and cabin windows)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3 (ditching; inadvertent icing encounter)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Section 4 and Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8 (windshield and windows)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 3, Section 4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان مفصل النافذة وشكل المزلاج والذراع ذي النابض.",
+   "reason": "دليل المعلومات (Section 7) يثبت المزلاج على الحافة السفلى والذراع والفتح إلى الخارج، ولا يحدد مكان المفصل؛ والمجسّم يرسم اللوح وحده بلا مزلاج ولا ذراع. يُطابق مع كتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "النهي عن إخراج اليد أو غرض من النافذة والمروحة تدور.",
+   "reason": "احتياط عام من ممارسة السلامة، لا نص له في المصادر المذكورة."
+  }
+ ]
+}

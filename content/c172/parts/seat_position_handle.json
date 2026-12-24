@@ -1,0 +1,98 @@
+{
+ "id": "seat_position_handle",
+ "no": 194,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "مقبض تقديم المقعد وتأخيره",
+ "name_en": "Seat fore-and-aft handle",
+ "function_ar": "مقبض ترفعه لتحرير المقعد الأمامي من سكته، فتنزلق به إلى الأمام أو الخلف، وتتركه فيقفل المقعد.",
+ "function_en": "A handle you lift to free a front seat from its rail, slide the seat forward or back, and release to lock it.",
+ "description_ar": "مقبض تقديم المقعد وتأخيره (Seat fore-and-aft handle, ATA 25) تحت وسط إطار المقعد الأمامي، ولكل مقعد أمامي مقبضه. استعماله أربع خطوات: ترفع المقبض، وتحرّك المقعد إلى مكانه، وتترك المقبض، ثم تتأكد أن المقعد قفل. حين ترفعه يخرج مسمار القفل (Seat lock pin) من ثقب السكة، وحين تتركه يعود المسمار ليدخل في ثقب آخر. الخطوة الرابعة هي التي تُنسى. قد يقف المسمار بين ثقبين، فيبدو المقعد ثابتاً وهو غير مقفل، ثم ينزلق مع أول تسارع. لذلك لا يكفي أن تسمع صوت المقبض وهو يرجع، بل ادفع بجسمك. مثال من الورشة: مقبض يرجع ببطء بعد تركه. قد يكون السبب وسخاً أو اعوجاجاً في الوصلة، أو نابضاً ضعيفاً. ينظف الفني الوصلة ويراقب المسمار نفسه وهو يدخل في الثقب، لا المقبض وحده.",
+ "description_en": "The seat fore-and-aft handle (ATA 25) is under the middle of the front seat frame, and each front seat has its own. It is used in four steps: you lift the handle, move the seat to its place, release the handle, and then make sure the seat has locked. When you lift it, the seat lock pin comes out of the rail hole, and when you release it the pin returns to enter another hole. The fourth step is the one that gets forgotten. The pin may stop between two holes, so the seat seems firm while it is not locked, and then slides with the first acceleration. So it is not enough to hear the handle return; push with your body. A shop example: a handle returns slowly after it is released. The cause may be dirt or a bend in the linkage, or a weak spring. The technician cleans the linkage and watches the pin itself entering the hole, not only the handle.",
+ "location_ar": "تحت الحافة الأمامية لكل مقعد أمامي، في الوسط وقريباً من الأرضية.",
+ "location_en": "Under the front edge of each front seat, in the middle and close to the floor.",
+ "mesh_nodes": [
+  "seat_position_handle"
+ ],
+ "camera": {
+  "pos": [
+   0.64,
+   0.94,
+   -0.2
+  ],
+  "target": [
+   0.37,
+   0.7,
+   0.26
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ارفع المقبض واتركه عدة مرات: يتحرك بحرية ويرجع إلى مكانه بسرعة.",
+  "راقب مسمار القفل وأنت تترك المقبض: يدخل كاملاً في ثقب السكة.",
+  "افحص المقبض ووصلته: لا اعوجاج ولا شق ولا مسمار ناقص.",
+  "نظّف ما حول الوصلة والسكة: الرمل وخيوط السجاد قد تمنع المسمار من الدخول كاملاً.",
+  "جرّب القفل في أكثر من موضع على السكة، لا في موضع واحد."
+ ],
+ "inspection_en": [
+  "Lift the handle and release it several times: it moves freely and returns to its place quickly.",
+  "Watch the lock pin as you release the handle: it goes fully into the rail hole.",
+  "Inspect the handle and its linkage: no bend, no crack, no missing fastener.",
+  "Clean around the linkage and the rail: sand and carpet threads may keep the pin from going in fully.",
+  "Try the lock in more than one position on the rail, not in one position only."
+ ],
+ "pilot_notes_ar": [
+  "اضبط المسافة والطائرة واقفة والمحرك متوقف، لا أثناء الدرج ولا في الهواء.",
+  "بعد ترك المقبض ادفع المقعد بجسمك إلى الأمام ثم إلى الخلف؛ قد يتحرك قليلاً ثم يدخل المسمار.",
+  "لا تترك حقيبة أو سماعة قرب المقبض، فقد ترفعه أو تمنع رجوعه."
+ ],
+ "pilot_notes_en": [
+  "Adjust the distance with the airplane standing and the engine stopped, not while taxiing and not in the air.",
+  "After releasing the handle, push the seat with your body forward and then back; it may move a little before the pin drops in.",
+  "Do not leave a bag or a headset near the handle; it could lift the handle or keep it from returning."
+ ],
+ "related": [
+  "seats_rails",
+  "pilot_seat",
+  "front_passenger_seat",
+  "seat_rail_stop",
+  "seat_height_crank",
+  "seat_recline_lever"
+ ],
+ "lessons": [
+  "P102",
+  "P018",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14; Figure 7-4, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22; Figure 7-4, p. 7-25"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 and Figure 2-5"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المقبض يحرّك مسمار القفل بوصلة ونابض.",
+   "reason": "الدليل يصف الرفع والترك، وAFH يذكر مسامير القفل؛ الوصلة والنابض وعدد المسامير يُطابقون مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل المقبض وساقه والوصلة والأنبوب العرضي الذي يحرّكه.",
+   "reason": "من الرسم الصغير في Figure 7-4؛ لا مقاسات في المصدر. الأنبوب في الرسم يصل إلى جهتي الهيكل، ورُسم في المجسّم أقصر ليبقى المقبض ظاهراً."
+  }
+ ]
+}

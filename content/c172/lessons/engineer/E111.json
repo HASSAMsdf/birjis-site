@@ -1,0 +1,302 @@
+{
+ "id": "E111",
+ "track": "engineer",
+ "section": 1,
+ "module": "E13",
+ "order": 111,
+ "title_ar": "الكسور والأعداد العشرية والإنشات على الرسم",
+ "title_en": "Fractions, decimals and inches on a drawing",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يقرأ الكسر على أنه عدد من الأجزاء المتساوية، وأن يبسّطه.",
+  "أن يجمع بُعدين كسريين أو يطرحهما بعد توحيد المقام.",
+  "أن يحوّل الكسر إلى عدد عشري، والعدد العشري إلى أقرب كسر على المسطرة.",
+  "أن يقرّب نتيجة الحساب مرة واحدة إلى الدقة المطلوبة."
+ ],
+ "objectives_en": [
+  "Read a fraction as a number of equal parts, and reduce it.",
+  "Add or subtract two fractional dimensions after finding a common denominator.",
+  "Convert a fraction to a decimal, and a decimal to the nearest fraction on the rule.",
+  "Round a result once, to the accuracy that is needed."
+ ],
+ "summary_ar": "كيف تقرأ الكسور والأعداد العشرية على رسم الطائرة: معنى البسط والمقام، والجمع والطرح والتبسيط، والتحويل بين الكسر والعشري، والتقريب الصحيح في الورشة.",
+ "summary_en": "How to read fractions and decimals on an aircraft drawing: numerator and denominator, adding, subtracting and reducing, converting between the two forms, and rounding correctly in the shop.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "بُعد واحد بلغتين",
+   "heading_en": "One dimension, two languages",
+   "text": "في رسم أبعاد طائرة سيسنا 172S يُكتب خلوص المروحة عن الأرض بالكسر: أحد عشر إنشاً وربع. أما الحاسبة فلا تعرف «الربع»، بل تعرف {{fact:dim.prop_ground_clearance}}. الرقمان بُعد واحد مكتوب بلغتين. المسطرة وكثير من الرسوم تتكلم بالكسور، وأدوات القياس الدقيقة تتكلم بالأعداد العشرية (Decimals)، والفني يترجم بينهما كل يوم.\n\nمن يخطئ في الترجمة يختار مثقباً غير مناسب، أو يقبل قطعة خارج حدودها. شرح الدرس E035 كيف تقرأ الرسم الهندسي نفسه. هنا تتعلم حساب الأعداد المكتوبة عليه.",
+   "text_en": "On the dimension drawing of the Cessna 172S the propeller ground clearance is printed as a fraction: eleven and a quarter inches. A calculator does not know \"a quarter\"; it knows {{fact:dim.prop_ground_clearance}}. The two are one dimension written in two languages. The steel rule and many drawings speak in fractions, precision measuring tools speak in decimals, and the technician translates between them every day.\n\nSomeone who translates wrongly picks an unsuitable drill, or accepts a part that is outside its limits. Lesson E035 explained how to read the engineering drawing itself. Here you learn the arithmetic of the numbers printed on it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المروحة التي يُقاس خلوص طرفها عن الأرض",
+   "label_en": "Show on the aircraft: the propeller whose tip clearance to the ground is measured",
+   "parts": [
+    "propeller",
+    "nose_gear_strut"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "الكسر: كم جزءاً من كم؟",
+   "heading_en": "A fraction: how many parts of how many?",
+   "text": "الكسر (Fraction) عددان بينهما خط. العدد الأسفل هو المقام (Denominator): إلى كم جزء متساوٍ قُسم الإنش. والعدد الأعلى هو البسط (Numerator): كم جزءاً نأخذ. وخط الكسر نفسه علامة قسمة.\n\nتُقسَّم مسطرة الورشة بالتنصيف: نصف، ثم ربع، ثم ثُمن، ثم جزء من ستة عشر، ثم من اثنين وثلاثين، ثم من أربعة وستين. كل تقسيم نصف الذي قبله، ولذلك كلما كبر المقام صغر الجزء. وأصغر تدريجة كسرية على المسطرة جزء واحد من أربعة وستين من الإنش.\n\nويمكن أن يُكتب المقدار نفسه بكسور كثيرة: 20/64 يساوي 10/32 ويساوي 5/16. إذا قسمت البسط والمقام على العدد نفسه لم يتغير المقدار. هذا هو تبسيط الكسر (Reducing)، وينتهي حين لا يبقى عدد يقسم الاثنين معاً.",
+   "text_en": "A fraction is two numbers with a bar between them. The lower one is the denominator: into how many equal parts the inch was divided. The upper one is the numerator: how many of those parts we take. The bar itself is a division sign.\n\nA shop rule is divided by halving: halves, then quarters, then eighths, then sixteenths, then thirty-seconds, then sixty-fourths. Each division is half of the one before, so the larger the denominator, the smaller the part. The smallest fractional division on the rule is one sixty-fourth of an inch.\n\nThe same amount can be written as many fractions: 20/64 equals 10/32 and equals 5/16. If you divide numerator and denominator by the same number, the amount does not change. This is reducing the fraction, and it ends when no number divides both of them any more."
+  },
+  {
+   "type": "text",
+   "heading": "الجمع والطرح: وحّد المقام أولاً",
+   "heading_en": "Adding and subtracting: one denominator first",
+   "text": "لا يُجمع كسران ولا يُطرحان إلا إذا كانت أجزاؤهما من حجم واحد، أي إذا كان المقام واحداً. إليك مثال كتاب الفني العام: برغي طول ساقه {{fact:ex.bolt_shank}}، والجزء المسنَّن منها {{fact:ex.bolt_thread}}. فكم طول القبضة (Grip length)، أي الجزء الأملس الذي يمر في القطع المشدودة؟\n\nحوّل الثُّمن إلى 2/16 فيتوحد المقام. ولأن 2/16 أصغر من 5/16 تستعير واحداً صحيحاً من الثلاثة، وهو 16/16، فيصير لديك اثنان صحيحان و18/16. اطرح الآن: الناتج {{fact:ex.bolt_grip}}. لاحظ أن المثال يعطيك أيضاً الطول الكلي للبرغي ولا تحتاج إليه. الرسوم مليئة بأبعاد لا تخص سؤالك، فاختر البُعد الصحيح قبل أن تحسب.",
+   "text_en": "Two fractions can be added or subtracted only when their parts are of one size, that is, when the denominator is the same. Here is the General handbook's own example: a bolt has a shank length of {{fact:ex.bolt_shank}}, and the threaded part of it is {{fact:ex.bolt_thread}} long. What is the grip length, the smooth part that passes through the clamped parts?\n\nChange the eighth into 2/16 and the denominator is the same. Because 2/16 is smaller than 5/16, borrow one whole from the three, which is 16/16, so you now have two wholes and 18/16. Now subtract: the result is {{fact:ex.bolt_grip}}. Notice that the example also gives you the overall length of the bolt, and you do not need it. Drawings are full of dimensions that have nothing to do with your question, so choose the right one before you calculate."
+  },
+  {
+   "type": "text",
+   "heading": "من الكسر إلى العشري وبالعكس",
+   "heading_en": "From fraction to decimal and back",
+   "text": "إلى العشري: اقسم البسط على المقام. فالكسر 5/16 يعني 5 ÷ 16، أي 0.3125.\n\nإلى الكسر: اضرب العدد العشري في 64، وقرّب الناتج إلى أقرب عدد صحيح. هذا العدد هو البسط، والمقام 64، ثم بسّط. في مثال الكتاب عرض رأس برغي سداسي {{fact:ex.hex_head}}. ناتج الضرب قريب جداً من عشرين، فالكسر 20/64، وبعد التبسيط 5/16. إذن مقاس المفتاح الصندوقي المناسب {{fact:ex.hex_socket}}.",
+   "text_en": "To a decimal: divide the numerator by the denominator. The fraction 5/16 means 5 ÷ 16, which is 0.3125.\n\nTo a fraction: multiply the decimal by 64 and round the product to the nearest whole number. That number is the numerator, 64 is the denominator, and then you reduce. In the handbook's example the width of a hex bolt head is {{fact:ex.hex_head}}. The product is very close to twenty, so the fraction is 20/64, and after reducing it is 5/16. The right socket size is therefore {{fact:ex.hex_socket}}."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "inch_fractions",
+   "caption": "إنش واحد مكبَّر: قسّمه، وعُدّ الأجزاء، وبسّط الكسر، ثم اقرأ الطول نفسه عشرياً.",
+   "caption_en": "One inch, enlarged: divide it, count the parts, reduce the fraction, then read the same length as a decimal.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "هذا إنش واحد مكبَّر على مسطرة بلا تدريجات. لا تستطيع أن تصف به إلا إنشاً كاملاً.",
+     "text_en": "This is one inch, enlarged, on a rule with no divisions. All you can describe with it is a whole inch."
+    },
+    {
+     "at": 0.13,
+     "show": 0.42,
+     "text": "قسّم كل جزء نصفين مرة بعد مرة: أنصاف، ثم أرباع، ثم أثمان، حتى يصير الإنش أربعة وستين جزءاً متساوياً.",
+     "text_en": "Halve every part again and again: halves, then quarters, then eighths, until the inch is sixty-four equal parts."
+    },
+    {
+     "at": 0.45,
+     "show": 0.62,
+     "text": "ضع رأس برغي عند الصفر وعُدّ الأجزاء التي يغطيها: عشرون جزءاً من أربعة وستين.",
+     "text_en": "Set a bolt head at zero and count the parts that it covers: twenty parts out of sixty-four."
+    },
+    {
+     "at": 0.65,
+     "show": 0.8,
+     "text": "ضُمّ كل أربعة أجزاء معاً: صارت خمسة أجزاء من ستة عشر. الطول نفسه لم يتغير، تغيّر اسمه فقط.",
+     "text_en": "Join every four parts together: they become five parts out of sixteen. The length itself has not changed, only its name."
+    },
+    {
+     "at": 0.83,
+     "show": 0.99,
+     "text": "أنزل حافة الرأس على تدريج عشري: تقع بعد ثلاثة أعشار بقليل. هذا هو الكسر نفسه كما تقرؤه الأداة الدقيقة.",
+     "text_en": "Drop the edge of the head onto a decimal scale: it lands a little past three tenths. This is the same fraction as a precision tool reads it."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "قدّر قبل أن تحسب",
+   "title_en": "Estimate before you calculate",
+   "text": "الكسر 5/16 أكبر من ربع وأصغر من نصف، فلا بد أن يقع العشري بين 0.25 و0.5. إذا أعطتك الحاسبة رقماً خارج هذا المدى فالأغلب أنك أدخلت العددين بالترتيب المعكوس.",
+   "text_en": "The fraction 5/16 is more than a quarter and less than a half, so its decimal must lie between 0.25 and 0.5. If the calculator gives you a number outside that range, you entered the two numbers in the wrong order."
+  },
+  {
+   "type": "text",
+   "heading": "التقريب: مرة واحدة وفي النهاية",
+   "heading_en": "Rounding: once, and at the end",
+   "text": "حدّد أولاً كم خانة تحتاج، ثم انظر إلى الرقم الذي على يمين آخر خانة تحتفظ بها. إن كان خمسة أو أكثر فزد الخانة واحداً، وإن كان أقل من خمسة فاتركها كما هي. فقطر عمود في مثال الكتاب {{fact:ex.actuator_shaft}} يصير {{fact:ex.actuator_shaft_round}} إذا قُرّب إلى أقرب عُشر.\n\nأجرِ الحساب كله ثم قرّب الناتج. التقريب في كل خطوة يجمع أخطاء صغيرة في خطأ كبير. ولا تقرّب قراءة لكي تدخلها في حدودها: إذا خرجت القطعة عن الحد قبل التقريب فهي خارج الحد.",
+   "text_en": "First decide how many places you need, then look at the digit to the right of the last place you keep. If it is five or more, raise that place by one; if it is less than five, leave it as it is. In the handbook's example a shaft diameter of {{fact:ex.actuator_shaft}} becomes {{fact:ex.actuator_shaft_round}} when it is rounded to the nearest tenth.\n\nDo the whole calculation, then round the result. Rounding at every step adds small errors into a large one. And never round a reading to bring it inside its limits: if the part is outside the limit before rounding, it is outside the limit."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تقول لك طريقة الكتابة؟",
+   "heading_en": "What the way it is written tells you",
+   "text": "شكل العدد على الرسم رسالة. البُعد الذي يحتاج دقة عالية يُكتب عشرياً، والذي لا يحتاجها قد يُكتب بالكسر. ومع كل بُعد تفاوت مسموح، إما بجانبه أو في الملاحظة العامة في جدول العنوان، كما في الدرس E035. وإذا كان الرسم بالإنش فقد تُكتب الأعداد بلا علامة الإنش. وكثير من الرسوم الحديثة بالمليمتر، فاقرأ الوحدة قبل العدد.",
+   "text_en": "The form of the number on the drawing is a message. A dimension that needs high accuracy is written as a decimal; one that does not may be written as a fraction. Every dimension has a tolerance, either beside it or in the general note in the title block, as in lesson E035. If the drawing is in inches, the numbers may appear without an inch mark. Many modern drawings are in millimeters, so read the unit before the number."
+  },
+  {
+   "type": "check",
+   "q_ar": "القراءة العشرية لثقب مضروبةً في 64 تساوي 48.8. ما أقرب كسر؟",
+   "q_en": "A hole's decimal reading multiplied by 64 gives 48.8. What is the nearest fraction?",
+   "a_ar": "أقرب عدد صحيح هو 49، فالكسر 49/64. ولا يُبسَّط لأنه لا عدد يقسم 49 و64 معاً.",
+   "a_en": "The nearest whole number is 49, so the fraction is 49/64. It cannot be reduced, because no number divides both 49 and 64."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أول خطأ أن تظن الكسر أكبر لأن مقامه أكبر: جزء من أربعة وستين أصغر من جزء من ستة عشر. والثاني أن تجمع البسطين والمقامين معاً بلا توحيد. والثالث أن تطلب من المسطرة ما لا تقدر عليه: إذا كان الحد بأجزاء الألف من الإنش فاستعمل الميكرومتر، وحوّل الكسر إلى عشري أولاً. قراءته في الدرس E116.\n\nالخلاصة: المقام حجم الجزء والبسط عدد الأجزاء. وحّد المقام قبل الجمع والطرح، واقسم لتصل إلى العشري، واضرب في 64 لتعود إلى المسطرة، وقرّب مرة واحدة في النهاية.",
+   "text_en": "The first mistake is to think a fraction is larger because its denominator is larger: one sixty-fourth is smaller than one sixteenth. The second is to add numerators and denominators without a common denominator. The third is to ask of the rule what it cannot do: if the limit is in thousandths of an inch, use a micrometer, and convert the fraction to a decimal first. Reading it is lesson E116.\n\nIn short: the denominator is the size of the part and the numerator is how many parts. Find a common denominator before adding or subtracting, divide to reach the decimal, multiply by 64 to come back to the rule, and round once, at the end."
+  }
+ ],
+ "key_terms": [
+  "fraction",
+  "decimal_equivalent",
+  "common_denominator",
+  "rounding_off",
+  "grip_length",
+  "bolt",
+  "tolerance",
+  "title_block",
+  "micrometer"
+ ],
+ "facts_used": [
+  "dim.prop_ground_clearance",
+  "ex.bolt_shank",
+  "ex.bolt_thread",
+  "ex.bolt_grip",
+  "ex.hex_head",
+  "ex.hex_socket",
+  "ex.actuator_shaft",
+  "ex.actuator_shaft_round"
+ ],
+ "parts": [
+  "propeller",
+  "nose_gear_strut"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي هذه الأبعاد أكبر؟",
+   "q_en": "Which of these dimensions is the largest?",
+   "choices_ar": [
+    "5/16",
+    "9/32",
+    "3/8",
+    "11/64"
+   ],
+   "choices_en": [
+    "5/16",
+    "9/32",
+    "3/8",
+    "11/64"
+   ],
+   "answer": 2,
+   "explain_ar": "وحّد المقام على 64: يصير 3/8 = 24/64، و5/16 = 20/64، و9/32 = 18/64. إذن 3/8 هو الأكبر.",
+   "explain_en": "Put them all over 64: 3/8 = 24/64, 5/16 = 20/64 and 9/32 = 18/64. So 3/8 is the largest."
+  },
+  {
+   "q_ar": "لماذا توحّد المقام قبل أن تطرح كسرين؟",
+   "q_en": "Why do you find a common denominator before subtracting two fractions?",
+   "choices_ar": [
+    "لأن الناتج يجب أن يكون دائماً عدداً عشرياً",
+    "لأن المسطرة لا تقرأ إلا مقاماً واحداً",
+    "لأن الكسر الأصغر يجب أن يُكتب أولاً",
+    "لأنك لا تطرح إلا أجزاءً من حجم واحد"
+   ],
+   "choices_en": [
+    "Because the result must always be a decimal",
+    "Because the rule reads only one denominator",
+    "Because the smaller fraction must be written first",
+    "Because you can subtract only parts of one size"
+   ],
+   "answer": 3,
+   "explain_ar": "المقام هو حجم الجزء. طرح أرباع من أثمان بلا توحيد يشبه طرح إنشات من أقدام.",
+   "explain_en": "The denominator is the size of the part. Subtracting quarters from eighths without a common denominator is like subtracting inches from feet."
+  },
+  {
+   "q_ar": "قراءة عشرية مضروبةً في 64 تساوي 23.98. ما أبسط كسر يناسبها على المسطرة؟",
+   "q_en": "A decimal reading multiplied by 64 gives 23.98. What is the simplest fraction for it on the rule?",
+   "choices_ar": [
+    "3/8",
+    "23/64",
+    "24/32",
+    "12/16"
+   ],
+   "choices_en": [
+    "3/8",
+    "23/64",
+    "24/32",
+    "12/16"
+   ],
+   "answer": 0,
+   "explain_ar": "أقرب عدد صحيح هو 24، فالكسر 24/64. اقسم البسط والمقام على ثمانية فيصير 3/8.",
+   "explain_en": "The nearest whole number is 24, so the fraction is 24/64. Divide numerator and denominator by eight and it becomes 3/8."
+  },
+  {
+   "q_ar": "حسبت بُعداً في أربع خطوات. متى تقرّب؟",
+   "q_en": "You calculate a dimension in four steps. When do you round?",
+   "choices_ar": [
+    "في كل خطوة حتى تبقى الأعداد قصيرة",
+    "مرة واحدة، بعد آخر خطوة",
+    "في أول خطوة فقط",
+    "حين تكون القراءة خارج الحد بقليل"
+   ],
+   "choices_en": [
+    "At every step, to keep the numbers short",
+    "Once, after the last step",
+    "At the first step only",
+    "When the reading is slightly outside the limit"
+   ],
+   "answer": 1,
+   "explain_ar": "التقريب في كل خطوة يجمع أخطاء صغيرة. احسب بالأعداد كاملة ثم قرّب الناتج إلى الدقة المطلوبة.",
+   "explain_en": "Rounding at every step adds up small errors. Calculate with the full numbers, then round the result to the accuracy needed."
+  },
+  {
+   "q_ar": "في رسم أبعاده بالإنش كُتب بُعد بصورة عدد عشري لا كسر. ماذا يعني ذلك غالباً؟",
+   "q_en": "On a drawing in inches one dimension is written as a decimal and not as a fraction. What does that usually mean?",
+   "choices_ar": [
+    "أن البُعد تقريبي ويمكن قياسه عن الورقة",
+    "أن البُعد بالمليمتر",
+    "أن البُعد يحتاج دقة أعلى، فاختر أداة تقرؤها",
+    "أن البُعد بلا تفاوت مسموح"
+   ],
+   "choices_en": [
+    "That the dimension is approximate and may be measured off the paper",
+    "That the dimension is in millimeters",
+    "That the dimension needs higher accuracy, so choose a tool that can read it",
+    "That the dimension has no tolerance"
+   ],
+   "answer": 2,
+   "explain_ar": "يُكتب البُعد الدقيق عشرياً. اختر أداة تقرأ هذه الدقة، وابحث عن التفاوت بجانب البُعد أو في جدول العنوان.",
+   "explain_en": "A precise dimension is written as a decimal. Choose a tool that can read that accuracy, and look for the tolerance beside the dimension or in the title block."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 3, p. 3-2 to 3-7, 3-9"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 4, p. 4-9, 4-20, 4-21"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-14, 11-19, 11-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, p. 1-2, 1-3 (three view and dimensions)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أبعاد مثال البرغي وناتج الطرح.",
+   "reason": "ex.bolt_shank, ex.bolt_thread, ex.bolt_grip (facts.d/E111.json): the worked example of FAA-H-8083-30B p. 3-4; arithmetic checked."
+  },
+  {
+   "claim_ar": "عرض رأس البرغي السداسي ومقاس المفتاح في مثال التحويل إلى كسر.",
+   "reason": "ex.hex_head, ex.hex_socket (facts.d/E111.json): the worked example of FAA-H-8083-30B p. 3-7; arithmetic checked."
+  },
+  {
+   "claim_ar": "قطر العمود قبل التقريب وبعده.",
+   "reason": "ex.actuator_shaft, ex.actuator_shaft_round (facts.d/E111.json): the worked example of FAA-H-8083-30B p. 3-6."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

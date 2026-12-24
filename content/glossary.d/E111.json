@@ -1,0 +1,6 @@
+[
+ {"id": "fraction", "en": "Fraction (numerator over denominator)", "ar": "الكسر", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "decimal_equivalent", "en": "Decimal equivalent of a fraction", "ar": "المكافئ العشري للكسر", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "common_denominator", "en": "Common denominator", "ar": "المقام المشترك", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rounding_off", "en": "Rounding off", "ar": "التقريب", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

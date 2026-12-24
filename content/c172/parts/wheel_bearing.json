@@ -1,0 +1,112 @@
+{
+ "id": "wheel_bearing",
+ "no": 182,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "محمل العجلة",
+ "name_en": "Wheel bearing",
+ "function_ar": "محمل في وسط العجلة: يتركها تدور حول المحور بسهولة، ويحمل الوزن والدفع الجانبي معاً.",
+ "function_en": "A bearing in the middle of the wheel: it lets the wheel turn easily around the axle and carries both the weight and the side thrust.",
+ "description_ar": "محمل العجلة (Wheel bearing, ATA 32) يقع بين المحور الثابت والعجلة الدوارة. ويصف كتاب هيكل الطائرة في فصله الثالث عشر الترتيب المعتاد: في وسط كل نصف من نصفي العجلة تجويف فيه حلقة خارجية من فولاذ مصقول (Bearing cup)، ومحمل بكرات مخروطية (Tapered roller bearing)، وحافظة تمنع خروج الشحم. البكرات مائلة لا موازية للمحور، ولهذا يتحمل المحمل اتجاهين معاً: وزن الطائرة إلى الأسفل، والدفع الجانبي في المنعطف أو عند الهبوط بريح جانبية. وللعجلة بهذا الترتيب محملان متقابلان، داخلي وخارجي، ويرسم المجسم الخارجي وحده. وعدو المحمل ثلاثة: ماء، وتراب، وشحم ناقص. الماء يترك خطوطاً داكنة بتباعد البكرات ثم صدأ، والتراب يخدش السطح، ونقص التزييت يرفع الحرارة فيميل لون المعدن إلى الأزرق. وصامولة المحور جزء من عمله: شدّ ناقص يترك العجلة تتحرك، وشدّ زائد يسخنه. مثال من الورشة: حلقة خارجية تدور في صرّتها، فيُفحص نصف العجلة أيضاً لأن الصرّة تتآكل معها.",
+ "description_en": "The wheel bearing (ATA 32) sits between the fixed axle and the turning wheel. The airframe handbook describes the usual arrangement in its thirteenth chapter: in the middle of each of the two wheel halves is a cavity with an outer ring of polished steel (bearing cup), a tapered roller bearing, and a retainer that keeps the grease in. The rollers are inclined, not parallel to the axle, and for this reason the bearing takes two directions together: the airplane's weight downward, and the side thrust in a turn or when landing in a crosswind. With this arrangement the wheel has two bearings facing each other, inboard and outboard, and the model draws only the outboard one. The bearing has three enemies: water, dirt and too little grease. Water leaves dark streaks spaced like the rollers and then rust, dirt scratches the surface, and poor lubrication raises the heat so the metal turns bluish. The axle nut is part of its work: too little torque lets the wheel move, and too much overheats it. A shop example: an outer ring turns in its boss, so the wheel half is inspected too, because the boss wears with it.",
+ "location_ar": "في وسط كل عجلة رئيسية، بين المحور وصرّة نصف العجلة، ولا يظهر إلا بعد نزع العجلة.",
+ "location_en": "In the middle of each main wheel, between the axle and the boss of the wheel half; it is seen only after the wheel is removed.",
+ "mesh_nodes": [
+  "wheel_bearing"
+ ],
+ "camera": {
+  "pos": [
+   0.12,
+   0.3,
+   1.72
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.35
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.3
+ ],
+ "inspection_ar": [
+  "والعجلة مرفوعة أدرها وحركها جانبياً: خشونة في الدوران أو لعب زائد يعني فك المحمل وفحصه.",
+  "نظّف المحمل بالمذيب الموصى به وفرشاة ناعمة، وجففه دون أن تجعله يدور بالهواء المضغوط، ولا تنظفه بالبخار.",
+  "ابحث على البكرات والحلقة الخارجية عن التقشر، والنقر المنتظم، واللون المائل إلى الأزرق، والخطوط الداكنة، والصدأ؛ أي منها يكفي عادةً للرفض.",
+  "تأكد أن الحلقة الخارجية ثابتة في صرّتها، ولا تخلط محملاً بحلقة محمل آخر، فهما زوج واحد.",
+  "عبّئ المحمل بنوع الشحم الذي يحدده دليل الصيانة وحده، وافحص حافظة الشحم.",
+  "شد صامولة المحور حسب دليل الصيانة: لا سحب على العجلة ولا لعب جانبي."
+ ],
+ "inspection_en": [
+  "With the wheel raised, turn it and move it sideways: rough turning or too much play means the bearing must be removed and inspected.",
+  "Clean the bearing with the recommended solvent and a soft brush, dry it without spinning it with compressed air, and do not steam-clean it.",
+  "Look on the rollers and the outer ring for flaking, evenly spaced dents, a bluish color, dark streaks and rust; any one of them is usually enough for rejection.",
+  "Make sure the outer ring is firm in its boss, and do not mix a bearing with the ring of another bearing, because they are one pair.",
+  "Pack the bearing only with the type of grease the maintenance manual specifies, and inspect the grease retainer.",
+  "Tighten the axle nut as the maintenance manual directs: no drag on the wheel and no side play."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى المحمل في الفحص الخارجي، لكنك تسمعه وتحسه: صوت طحن أو اهتزاز أو طائرة تسحب إلى جهة وأنت لا تضغط المكبح.",
+  "شحم على سطح العجلة أو على المكبح يستحق البلاغ: قد يكون خارجاً من المحمل، وهو يفسد البطانات.",
+  "بعد الدرج في ماء عميق أو طين أخبر الصيانة، فالماء داخل المحمل يبدأ التآكل."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the bearing on the preflight inspection, but you hear and feel it: a grinding sound, vibration, or an airplane pulling to one side while you are not pressing the brake.",
+  "Grease on the wheel surface or on the brake is worth reporting: it may be coming out of the bearing, and it spoils the linings.",
+  "After taxiing through deep water or mud, tell maintenance, because water inside the bearing starts corrosion."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "main_axle",
+  "wheel_half",
+  "brake_disc"
+ ],
+ "lessons": [
+  "E058",
+  "E014",
+  "E059",
+  "E033",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-34 – 13-36"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-38 – 13-40"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7, 9-21"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في عجلة 172S الرئيسية محملان من نوع البكرات المخروطية، داخلي وخارجي.",
+   "reason": "وصف عام للعجلة ذات النصفين في كتاب هيكل الطائرة (Chapter 13)؛ لا نص عام يحدد محامل هذا الطراز. يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد البكرات وحجم المحمل كما في المجسم.",
+   "reason": "اختيار في الرسم؛ لا مصدر عام يحددهما."
+  },
+  {
+   "claim_ar": "الشحم على البطانات يفسدها.",
+   "reason": "ممارسة عامة معروفة؛ يُطابق مع تعليمات صانع المكبح."
+  }
+ ]
+}

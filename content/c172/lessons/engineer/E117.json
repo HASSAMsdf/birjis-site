@@ -1,0 +1,305 @@
+{
+ "id": "E117",
+ "track": "engineer",
+ "section": 1,
+ "module": "E13",
+ "order": 117,
+ "title_ar": "مؤشر القرص: الانحراف الدوراني والخلوص المحوري",
+ "title_en": "Dial indicator: run-out and end play",
+ "ata": [
+  "20",
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح كيف يحوّل مؤشر القرص حركة صغيرة إلى دوران إبرة.",
+  "أن يثبّت المؤشر ويصفّره ويقرأ الانحراف الدوراني الكلي.",
+  "أن يفرّق بين الانحراف الدوراني والخلوص المحوري.",
+  "أن يذكر موضعين على 172S يُستعمل فيهما المؤشر وسبب كل منهما."
+ ],
+ "objectives_en": [
+  "Explain how a dial indicator turns a small movement into the swing of a hand.",
+  "Set up and zero the indicator and read the total run-out.",
+  "Tell run-out from end play.",
+  "Name two places on the 172S where the indicator is used, and why."
+ ],
+ "summary_ar": "مؤشر القرص لا يقيس الطول بل يقيس التغيّر. تعلّم كيف يكشف عموداً منحنياً أو قرص مكبح ملتوياً، وكيف يقيس حركة العمود على طول محوره.",
+ "summary_en": "A dial indicator does not measure length but change. Learn how it finds a bent shaft or a warped brake disc, and how it measures the movement of a shaft along its axis.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "عمود يبدو مستقيماً",
+   "heading_en": "A shaft that looks straight",
+   "text": "لامست مروحة سيسنا 172S الأرض والمحرك يدور. بعد فك المروحة تبدو شفة عمود المرفق سليمة. لكن انحناء لا تراه العين يكفي ليهتز المحرك كله. والقدمة والميكرومتر لا يكشفانه، لأن قطر العمود لم يتغير، بل تغيّر دورانه.\n\nهنا تحتاج أداة تراقب السطح وهو يدور: مؤشر القرص (Dial indicator)، ويسميه المعجم وبعض دروسنا «مقياس الساعة» لأن وجهه كوجه ساعة. الأداة واحدة والاسمان لها.",
+   "text_en": "The propeller of a Cessna 172S touched the ground while the engine was running. With the propeller removed, the crankshaft flange looks sound. But a bend that the eye cannot see is enough to shake the whole engine. A caliper and a micrometer do not find it, because the diameter of the shaft has not changed; the way it turns has.\n\nHere you need a tool that watches the surface while it turns: the dial indicator. In Arabic it has two names, one after its disc and one after a clock face; the tool is the same."
+  },
+  {
+   "type": "text",
+   "heading": "مجس وإبرة وصفر تختاره أنت",
+   "heading_en": "A probe, a hand and a zero that you choose",
+   "text": "في أسفل المؤشر مجس (Probe) يتحرك إلى الداخل والخارج. وآلية دقيقة تربطه بإبرة، فتكبر حركة لا تُرى وتصير دورة واضحة على وجه مقسوم إلى أجزاء من ألف من الإنش.\n\nالمؤشر لا يعطيك طول القطعة. إنه يعطيك التغيّر من نقطة بدأت منها. لذلك تضع المجس على السطح بضغط خفيف، ثم تدير حلقة الوجه حتى يقف الصفر تحت الإبرة. من هذه اللحظة كل حركة للإبرة تعني أن السطح اقترب أو ابتعد.\n\nولأنه يقيس حركة، فأي حركة في الأداة نفسها تدخل في القراءة. ثبّت قاعدته على جسم لا يتحرك.",
+   "text_en": "At the bottom of the indicator is a probe that moves in and out. A fine mechanism links it to a hand, so a movement that cannot be seen grows into a clear turn on a face divided into thousandths of an inch.\n\nThe indicator does not give you the length of a part. It gives you the change from the point where you started. So you set the probe on the surface with light pressure, then turn the ring of the face until zero stands under the hand. From that moment, every movement of the hand means that the surface has come closer or moved away.\n\nBecause it measures movement, any movement of the tool itself enters the reading. Fix its base to something that does not move."
+  },
+  {
+   "type": "text",
+   "heading": "الانحراف الدوراني: من أدنى إلى أعلى",
+   "heading_en": "Run-out: from the lowest to the highest",
+   "text": "ضع العمود على كتلتين فيهما شق على شكل V، وتسمى الواحدة كتلة V (V-block). يدور العمود فيهما بلا أن ينتقل من مكانه. ضع المجس في الوسط، وصفّر، ثم أدر العمود لفة كاملة ببطء.\n\nالعمود السليم لا يحرك الإبرة. أما المنحني فيدور وسطه حول مركز غير مركزه، فيرتفع السطح تحت المجس ثم ينخفض. المسافة الكاملة بين أدنى قراءة وأعلى قراءة هي الانحراف الدوراني (Run-out)، وتسمى قراءة المؤشر الكلية (Total indicator reading).\n\nانتبه: القراءة الكلية ضعف إزاحة المركز. فالمركز يمر مرة فوق محور الدوران ومرة تحته بالمقدار نفسه. فاقرأ في الدليل هل الحد للقراءة الكلية أم للإزاحة.",
+   "text_en": "Lay the shaft on two blocks that have a V-shaped notch, each called a V-block. The shaft turns in them without moving from its place. Set the probe at the middle, zero it, then turn the shaft slowly through one full turn.\n\nA sound shaft does not move the hand. In a bent one the middle turns about a centre that is not its own, so the surface under the probe rises and then falls. The whole distance between the lowest and the highest reading is the run-out, also called the total indicator reading.\n\nTake care: the total reading is twice the offset of the centre. The centre passes once above the axis of rotation and once below it by the same amount. So read in the manual whether the limit is for the total reading or for the offset."
+  },
+  {
+   "type": "text",
+   "heading": "الخلوص المحوري: ادفع ثم اسحب",
+   "heading_en": "End play: push, then pull",
+   "text": "العمود قد يتحرك أيضاً على طول محوره. هذه الحركة هي الخلوص المحوري (End play). قليل منها مقصود، ليبقى مكان للزيت ولتمدد المعدن بالحرارة. وكثير منها يعني أن السطح الذي يصد الدفع قد تآكل.\n\nلقياسه ضع المجس على وجه العمود، في اتجاه المحور لا على جنبه. ادفع العمود إلى آخره وصفّر، ثم اسحبه إلى آخره. القراءة هي الخلوص. وإذا دار العمود أثناء القياس اختلط عليك انحراف الوجه بالخلوص، فحرّكه بلا دوران.",
+   "text_en": "A shaft may also move along its own axis. That movement is the end play. A little of it is intended, to leave room for oil and for metal that grows with heat. A lot of it means that the surface that holds the thrust has worn.\n\nTo measure it, set the probe on the end face of the shaft, in line with the axis and not on its side. Push the shaft all the way in and zero, then pull it all the way out. The reading is the end play. If the shaft turns while you measure, the wobble of the face mixes with the play, so move it without turning."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "dial_runout",
+   "caption": "المؤشر أمام عمود يدور ثم أمام عمود يُدفع ويُسحب. الانحناء مكبّر كثيراً ليظهر.",
+   "caption_en": "The indicator against a turning shaft, then against a shaft that is pushed and pulled. The bend is much enlarged so that it shows.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "المجس يلامس العمود بضغط خفيف. أدر حلقة الوجه حتى يقف الصفر تحت الإبرة.",
+     "text_en": "The probe touches the shaft with light pressure. Turn the ring of the face until zero stands under the hand."
+    },
+    {
+     "at": 0.14,
+     "show": 0.31,
+     "text": "عمود سليم يدور لفة كاملة: المركز ثابت، والإبرة لا تتحرك.",
+     "text_en": "A sound shaft makes a full turn: its centre stays still and the hand does not move."
+    },
+    {
+     "at": 0.34,
+     "show": 0.57,
+     "text": "عمود منحنٍ: طرفاه ثابتان في الكتلتين، ومركز وسطه يدور حول المحور. يبتعد السطح ثم يقترب، والإبرة تمر بالأدنى ثم بالأعلى.",
+     "text_en": "A bent shaft: its ends stay in the V-blocks while the centre of its middle circles the axis. The surface moves away and then comes closer, and the hand passes the lowest and then the highest point."
+    },
+    {
+     "at": 0.6,
+     "show": 0.75,
+     "text": "المسافة كلها بين الأدنى والأعلى هي الانحراف: 6 أقسام، وهي ضعف إزاحة المركز.",
+     "text_en": "The whole distance between lowest and highest is the run-out: 6 divisions, which is twice the offset of the centre."
+    },
+    {
+     "at": 0.78,
+     "show": 0.97,
+     "text": "الآن المجس على وجه الطرف. ادفع العمود وصفّر، ثم اسحبه بلا دوران: القراءة هي الخلوص المحوري.",
+     "text_en": "Now the probe is on the end face. Push the shaft in and zero, then pull it without turning: the reading is the end play."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: عمود المرفق وقرص المكبح ومحمل العجلة",
+   "label_en": "Show on the aircraft: the crankshaft, the brake disc and the wheel bearing",
+   "parts": [
+    "crankshaft",
+    "brake_disc",
+    "wheel_bearing"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "أين تستعمله على 172S؟",
+   "heading_en": "Where do you use it on the 172S?",
+   "text": "شفة المروحة: بعد توقف مفاجئ للمحرك تُفك المروحة، ويُثبت المؤشر على مقدمة المحرك، وتُنزع شمعات الإشعال ليدور العمود بسهولة، ثم يُدار ببطء ربع لفة بعد ربع لفة. إذا تجاوزت القراءة حد الصانع يُنزل المحرك. والعمود المنحني لا يُقوَّم أبداً. وإذا بقيت القراءة ضمن الحد فهذا وحده لا يبرئ المحرك: لصانعه فحص كامل بعد التوقف المفاجئ، ويُنفذ قبل أن يعود إلى الخدمة.\n\nقرص المكبح: القرص الملتوي يجعل المكبح يمسك ويترك مرات كثيرة فيصرّ ويهتز. ويمكن فحصه أحياناً وهو على الطائرة، وقاعدة المؤشر مشدودة على جزء ثابت.\n\nمحمل العجلة: صامولة محور رخوة تترك خلوصاً محورياً زائداً يضرب مسار المحمل حتى يتلف. ضبطها في الدرس E058.\n\nولسان الموازنة كذلك: يُقاس ارتخاؤه بمؤشر عند حافته وأنت تدفعه برفق إلى أعلى ثم إلى أسفل.",
+   "text_en": "The propeller flange: after the engine has stopped suddenly, the propeller is removed, the indicator is clamped to the nose of the engine, and the spark plugs are taken out so that the shaft turns easily. Then it is turned slowly, a quarter turn after a quarter turn. If the reading is beyond the maker's limit, the engine comes off. A bent shaft is never straightened. A reading within the limit does not clear the engine by itself: its maker has a full inspection after a sudden stoppage, and it is done before the engine returns to service.\n\nThe brake disc: a warped disc makes the brake grip and let go many times, so that it squeals and shakes. It can sometimes be checked on the aircraft, with the base of the indicator clamped to a fixed part.\n\nThe wheel bearing: a loose axle nut leaves too much end play, which hammers the bearing race until it is damaged. Its adjustment is in lesson E058.\n\nThe trim tab too: its free play is measured with an indicator at its edge while you push it gently up and then down."
+  },
+  {
+   "type": "steps",
+   "title": "فحص الانحراف في ست خطوات",
+   "title_en": "A run-out check in six steps",
+   "items": [
+    "خذ الحد وموضع القياس من دليل الصانع، لا من طائرة أخرى.",
+    "نظّف السطح وأزل النتوءات، فحبة وسخ تظهر كأنها انحراف.",
+    "ثبّت القاعدة بإحكام، واجعل المجس عمودياً على السطح.",
+    "اضغط المجس قليلاً حتى تتحرك الإبرة، ثم صفّر الوجه.",
+    "أدر القطعة لفة كاملة ببطء، وسجّل أدنى قراءة وأعلى قراءة.",
+    "أعد اللفة: يجب أن تعود الإبرة إلى الصفر في نقطة البداية نفسها، وإلا فالأداة تحركت."
+   ],
+   "items_en": [
+    "Take the limit and the place to measure from the maker's manual, not from another aircraft.",
+    "Clean the surface and remove burrs, for a grain of dirt shows up as run-out.",
+    "Fix the base firmly and set the probe square to the surface.",
+    "Press the probe in slightly until the hand moves, then zero the face.",
+    "Turn the part slowly through one full turn and record the lowest and the highest reading.",
+    "Turn it again: the hand must come back to zero at the same starting point, or else the tool has moved."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المروحة قد تدور",
+   "title_en": "The propeller may turn",
+   "text": "قبل أن تدير عمود المحرك بيدك تأكد أن المغنيتوين والمفتاح الرئيسي مطفأة وأن الوقود مقطوع، واتبع إجراء الدليل. لا تقف في مسار الشفرات أبداً. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Before you turn the engine shaft by hand, make sure that the magnetos and the master switch are off and the fuel is cut, and follow the procedure in the manual. Never stand in the path of the blades. This lesson is for education only."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء قاعدة رخوة، فتقيس حركة الحامل لا حركة القطعة. ثم مجس مائل يعطي قراءة خاطئة. ثم قراءة الأعلى وحده ونسيان الأدنى.\n\nالخلاصة: المؤشر يقيس التغيّر. الانحراف الدوراني هو المسافة بين أدنى قراءة وأعلاها في لفة كاملة. والخلوص المحوري هو الحركة بين دفع وسحب على طول المحور. والحكم دائماً لحد الصانع.",
+   "text_en": "The best-known mistake is a loose base, so that you measure the stand and not the part. Next comes a slanted probe that gives a wrong reading. Then reading only the highest value and forgetting the lowest.\n\nIn short: the indicator measures change. Run-out is the distance between the lowest and the highest reading in one full turn. End play is the movement between a push and a pull along the axis. And the maker's limit is always the judge."
+  }
+ ],
+ "key_terms": [
+  "dial_indicator",
+  "runout",
+  "total_indicator_reading",
+  "end_play",
+  "v_block",
+  "crankshaft_flange",
+  "trim_tab"
+ ],
+ "facts_used": [],
+ "parts": [
+  "crankshaft",
+  "brake_disc",
+  "wheel_bearing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "صفّرت المؤشر ثم أدرت العمود لفة. ذهبت الإبرة إلى 2 تحت الصفر ثم إلى 3 فوقه. ما القراءة الكلية؟",
+   "q_en": "You zeroed the indicator and turned the shaft once. The hand went to 2 below zero and then to 3 above it. What is the total reading?",
+   "choices_ar": [
+    "1",
+    "3",
+    "5",
+    "6"
+   ],
+   "choices_en": [
+    "1",
+    "3",
+    "5",
+    "6"
+   ],
+   "answer": 2,
+   "explain_ar": "القراءة الكلية هي المسافة من الأدنى إلى الأعلى: 2 + 3 = 5.",
+   "explain_en": "The total reading is the distance from the lowest to the highest: 2 + 3 = 5."
+  },
+  {
+   "q_ar": "لماذا لا يكشف الميكرومتر عموداً منحنياً؟",
+   "q_en": "Why does a micrometer not find a bent shaft?",
+   "choices_ar": [
+    "لأن القطر لم يتغير، وتغيّر مكان المركز",
+    "لأن الميكرومتر أقل دقة من المسطرة",
+    "لأن العمود أثقل من أن يُقاس",
+    "لأن الانحناء يصغّر القطر دائماً"
+   ],
+   "choices_en": [
+    "Because the diameter has not changed; the place of the centre has",
+    "Because a micrometer is less accurate than a rule",
+    "Because the shaft is too heavy to measure",
+    "Because a bend always makes the diameter smaller"
+   ],
+   "answer": 0,
+   "explain_ar": "الميكرومتر يقيس بين وجهين متقابلين، أما الانحناء فيظهر حين يدور السطح أمام نقطة ثابتة.",
+   "explain_en": "A micrometer measures between two opposite faces; a bend shows when the surface turns past a fixed point."
+  },
+  {
+   "q_ar": "أين تضع المجس لقياس الخلوص المحوري؟",
+   "q_en": "Where do you set the probe to measure end play?",
+   "choices_ar": [
+    "على جنب العمود في الوسط",
+    "على كتلة V",
+    "على قاعدة المؤشر",
+    "على وجه طرف العمود، في اتجاه المحور"
+   ],
+   "choices_en": [
+    "On the side of the shaft at the middle",
+    "On the V-block",
+    "On the base of the indicator",
+    "On the end face of the shaft, in line with the axis"
+   ],
+   "answer": 3,
+   "explain_ar": "الخلوص حركة على طول المحور، فلا يراه إلا مجس موازٍ للمحور.",
+   "explain_en": "End play is movement along the axis, so only a probe in line with the axis sees it."
+  },
+  {
+   "q_ar": "أعدت اللفة فلم تعد الإبرة إلى الصفر في نقطة البداية. ما أول ما تشك فيه؟",
+   "q_en": "You turned it again and the hand did not come back to zero at the starting point. What do you suspect first?",
+   "choices_ar": [
+    "العمود انحنى أكثر",
+    "قاعدة المؤشر تحركت أو ليست ثابتة",
+    "حد الصانع خاطئ",
+    "العمود قصير"
+   ],
+   "choices_en": [
+    "The shaft has bent further",
+    "The base of the indicator has moved or is not firm",
+    "The maker's limit is wrong",
+    "The shaft is short"
+   ],
+   "answer": 1,
+   "explain_ar": "النقطة نفسها يجب أن تعطي القراءة نفسها. إن اختلفت فالأداة هي التي تحركت.",
+   "explain_en": "The same point must give the same reading. If it does not, it is the tool that has moved."
+  },
+  {
+   "q_ar": "القراءة الكلية على عمود منحنٍ 6 أقسام. كم إزاحة مركزه عن محور الدوران؟",
+   "q_en": "The total reading on a bent shaft is 6 divisions. How far is its centre from the axis of rotation?",
+   "choices_ar": [
+    "12 قسماً",
+    "6 أقسام",
+    "3 أقسام",
+    "صفر"
+   ],
+   "choices_en": [
+    "12 divisions",
+    "6 divisions",
+    "3 divisions",
+    "Zero"
+   ],
+   "answer": 2,
+   "explain_ar": "المركز يمر فوق المحور وتحته بالمقدار نفسه، فالقراءة الكلية ضعف الإزاحة.",
+   "explain_en": "The centre passes above and below the axis by the same amount, so the total reading is twice the offset."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 11, p. 11-24, 11-25 (dial indicator, V-blocks, brake disc)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, p. 8-2 (check after a propeller strike)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-9 (crankshaft run-out)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-22 (radial and thrust loads)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, p. 8-1, 8-2 (sudden stoppage: maker's inspection, shaft turned in quarter turns) and Chapter 4, p. 4-9 (tab free play)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-37 (Figure 13-63, end play), 13-73 (warped disc)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريقة قياس الخلوص المحوري بدفع العمود ثم سحبه، وسبب وجود خلوص قليل مقصود.",
+   "reason": "The library names end play (FAA-H-8083-31B p. 13-37) and thrust loads (FAA-H-8083-32B p. 1-22) but does not describe the push-pull measurement; it is general workshop practice. Check against the maker's overhaul manual."
+  },
+  {
+   "claim_ar": "احتياطات تدوير عمود المحرك باليد.",
+   "reason": "The order of the precautions comes from the approved manual of the aircraft; the lesson names them only in general."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

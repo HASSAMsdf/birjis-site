@@ -1,0 +1,114 @@
+{
+ "id": "inertia_reel",
+ "no": 199,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "بكرة حزام الكتف",
+ "name_en": "Shoulder harness inertia reel",
+ "function_ar": "بكرة في أعلى المقصورة تلف حزام الكتف: تتركه يتحرك مع جسمك، وتقفله عند التباطؤ المفاجئ.",
+ "function_en": "A reel in the upper cabin that winds the shoulder harness: it lets the harness move with your body and locks it in a sudden deceleration.",
+ "description_ar": "بكرة حزام الكتف (Inertia reel, ATA 25) تحل مشكلة بسيطة: حزام مشدود يمنعك من الوصول إلى الأدوات، وحزام مرتخ لا يحميك. لذلك يلتف الحزام على بكرة فيها نابض. تنحني ببطء فيخرج الحزام معك، وترجع فيلتف وحده. أما في التباطؤ المفاجئ فتقفل البكرة ويمسك الحزام جسمك. مكان البكرات في 172S يختلف: بكرتا المقعدين الأماميين على خط وسط المقصورة في أعلاها، وبكرتا المقعد الخلفي في الأعلى أيضاً، كل واحدة إلى الجهة الخارجية من راكبها. ولجزء الحوض من الحزام لفّاف خاص به (Retractor). وبعد فك الحزام يسحبه النابض إلى مكانه. مثال من الورشة: حزام كتف يخرج ولا يرجع. ينظر الفني أولاً إلى النسيج، فقد يكون ملتوياً أو متسخاً عند فتحة البكرة، ثم إلى النابض. أما البكرة نفسها فلا يفتحها، ويستبدلها إذا كانت هي السبب.",
+ "description_en": "The inertia reel (ATA 25) solves a simple problem: a tight harness keeps you from reaching the controls, and a loose one does not protect you. So the harness winds on a reel with a spring in it. Lean forward slowly and the harness comes out with you; sit back and it winds in by itself. In a sudden deceleration the reel locks and the harness holds your body. The reels of the 172S are not all in the same kind of place: the two for the front seats are on the centerline of the upper cabin, and the two for the rear seat are also up high, each on the outboard side of its passenger. The lap part of the belt has a retractor of its own. After the belt is released, the spring draws the harness back to its place. A shop example: a shoulder harness comes out and does not go back. The technician looks first at the webbing, which may be twisted or dirty at the reel opening, and then at the spring. He does not open the reel itself, and replaces it if it is the cause.",
+ "location_ar": "في أعلى المقصورة: بكرتا المقعدين الأماميين على خط الوسط، وبكرة لكل راكب خلفي إلى جهته الخارجية.",
+ "location_en": "In the upper cabin: the two reels of the front seats on the centerline, and one for each rear passenger on the outboard side.",
+ "mesh_nodes": [
+  "inertia_reel"
+ ],
+ "camera": {
+  "pos": [
+   0.37,
+   1.63,
+   0.25
+  ],
+  "target": [
+   -0.27,
+   1.78,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.16,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب الحزام ببطء إلى آخره: يخرج بنعومة، ويرجع وحده كاملاً حين تتركه.",
+  "جرّب القفل كما تصف تعليمات الصانع. المعتاد سحبة سريعة تقفل البكرة، ثم تتحرر حين يرتخي الحزام.",
+  "افحص النسيج على طوله: لا تنسّل ولا قطع ولا التواء، وخصوصاً عند فتحة البكرة.",
+  "افحص تثبيت البكرة بسقف المقصورة أو جانبها: لا ارتخاء ولا شق حولها.",
+  "جرّب البكرات الأربع كلها، لا بكرة الطيار وحدها."
+ ],
+ "inspection_en": [
+  "Pull the harness out slowly to the end: it comes out smoothly, and goes all the way back by itself when you let go.",
+  "Try the lock as the manufacturer's instructions describe. The usual way is a quick pull that locks the reel, which then frees when the harness goes slack.",
+  "Inspect the webbing along its length: no fraying, no cut and no twist, especially at the reel opening.",
+  "Inspect how the reel is attached to the cabin ceiling or side: nothing loose and no crack around it.",
+  "Try all four reels, not only the pilot's."
+ ],
+ "pilot_notes_ar": [
+  "تأكد من قفل البكرة قبل تشغيل المحرك، فهو بند في قائمة الفحص. المعتاد أن تسحب الحزام بسرعة فيقفل.",
+  "بعد الربط انحنِ ببطء إلى الأمام: يجب أن تصل إلى كل الأدوات.",
+  "عند فك الحزام رافقه بيدك إلى مكانه، ولا تتركه يضرب الزجاج أو وجه راكب.",
+  "قد تجد في بعض الطائرات حزاماً يُضبط طوله باليد؛ اقرأ وصفه في دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Make sure the reel locks before engine start; it is an item on the checklist. The usual way is to pull the harness quickly so that it locks.",
+  "After fastening, lean forward slowly: you must be able to reach every control.",
+  "When you release the belt, guide it back by hand; do not let it strike the window or a passenger's face.",
+  "Some airplanes may have a belt whose length is adjusted by hand; read its description in your airplane's manual."
+ ],
+ "related": [
+  "safety_belts",
+  "belt_buckle",
+  "pilot_seat",
+  "front_passenger_seat",
+  "rear_seat"
+ ],
+ "lessons": [
+  "P102",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-15 and 7-17; Figure 7-4, p. 7-16; Section 4, p. 4-11; Section 6, pp. 6-19 and 6-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-23 and 7-24; Figure 7-4, p. 7-25; Section 4, p. 4-12; Section 6, p. 6-19"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, par. 9-46 b, p. 9-37"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تقفل البكرة عند سحب الحزام بسرعة باليد.",
+   "reason": "قائمة الدليل تطلب التأكد من القفل ولا تصف الطريقة؛ النوع الذي يقفل بسحب الحزام يُطابق مع تعليمات صانع البكرة."
+  },
+  {
+   "claim_ar": "شكل البكرات واللوح الذي يحملها.",
+   "reason": "من الرسم الصغير في Figure 7-4؛ المقاسات والبراغي اختيار في الرسم."
+  },
+  {
+   "claim_ar": "شكل بكرتي المقعد الخلفي ومسار حزاميهما وارتفاعهما.",
+   "reason": "الدليل يذكر مكانهما بالكلام فقط؛ رُسمتا بشكل البكرات الأمامية."
+  },
+  {
+   "claim_ar": "لا تُفتح البكرة في الورشة بل تُستبدل.",
+   "reason": "ممارسة عامة؛ AC 43.13 يطلب أن يكون إصلاح الأحزمة بمواصفات معتمدة. يُطابق مع دليل الصيانة."
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "rudder_fixed_tab",
+ "no": 168,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "لسان دفة الاتجاه المضبوط على الأرض",
+ "name_en": "Ground-adjustable rudder tab",
+ "function_ar": "صفيحة صغيرة أسفل الحافة الخلفية لدفة الاتجاه، تُثنى على الأرض لتصحيح انحراف الأنف في التطواف.",
+ "function_en": "A small plate at the lower trailing edge of the rudder that is bent on the ground to correct a yaw tendency in cruise.",
+ "description_ar": "لسان دفة الاتجاه المضبوط على الأرض (Ground-adjustable rudder tab, ATA 55) صفيحة معدنية عند أسفل الحافة الخلفية لدفة الاتجاه (Rudder, ATA 55/27). لا مفصلة لها ولا كابل، ولا يستطيع الطيار تحريكها من المقصورة، وهذا ما يفرقها عن لسان موازنة دفة الارتفاع. تعمل بالمبدأ نفسه: إذا ثُنيت قليلاً إلى اليسار دفعها الهواء إلى اليمين ومعها الحافة الخلفية للدفة، فيميل الأنف إلى اليمين، والعكس صحيح. فائدتها أن تطير الطائرة في التطواف بلا انزلاق جانبي ودون أن يضغط الطيار دواسة طوال الوقت. ويشرح كتيب معارف الطيار أن المقدار الصحيح يُعرف بالتجربة: ثنية صغيرة، ثم طيران، ثم تعديل. ولأن الضبط يناسب حالة طيران واحدة، تبقى الحاجة إلى الدواسة اليمنى في الصعود بقدرة عالية، ولا يعني ذلك أن اللسان خطأ. مثال من خط الطيران: يكتب الطيار أن الطائرة تنحرف يساراً في التطواف والكرة خارج الوسط؛ قبل أن يلمس الفني اللسان يتأكد أن أحداً لم يصدمه، وأن الدفة وعجلة الأنف مضبوطتان، ثم يثنيه قليلاً بأداة مناسبة ويطلب رحلة تجربة.",
+ "description_en": "The ground-adjustable rudder tab (ATA 55) is a metal plate at the lower trailing edge of the rudder (ATA 55/27). It has no hinge and no cable, and the pilot cannot move it from the cabin; that is what sets it apart from the elevator trim tab. It works on the same principle: if it is bent slightly to the left, the air pushes it to the right and with it the rudder's trailing edge, so the nose tends to the right, and the reverse is also true. Its use is to let the airplane fly in cruise without a sideslip and without the pilot pressing a pedal all the time. The Pilot's Handbook of Aeronautical Knowledge explains that the right amount is found by trial: a small bend, then a flight, then an adjustment. Because the setting suits one flight condition, the right pedal is still needed in a high-power climb, and that does not mean the tab is wrong. A flight line example: the pilot writes that the airplane yaws left in cruise with the ball off center; before touching the tab, the technician makes sure nobody has hit it and that the rudder and nosewheel are rigged correctly, then bends it slightly with a suitable tool and asks for a test flight.",
+ "location_ar": "على الحافة الخلفية لدفة الاتجاه عند أسفلها، قرب نهاية مخروط الذيل.",
+ "location_en": "On the trailing edge of the rudder at its base, near the end of the tailcone.",
+ "mesh_nodes": [
+  "rudder_fixed_tab"
+ ],
+ "camera": {
+  "pos": [
+   -5.31,
+   1.06,
+   0.5
+  ],
+  "target": [
+   -5.09,
+   0.98,
+   0
+  ]
+ },
+ "explode": [
+  -0.25,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى اللسان من الخلف: ثنية منتظمة على طوله، بلا التواء ولا شق عند خط الثني.",
+  "افحص تثبيته على الدفة: كل المثبّتات موجودة ومحكمة، ولا حركة باليد.",
+  "قبل أي تعديل تأكد من ضبط الدفة وعجلة الأنف ومن سلامة الذيل، حتى لا يخفي اللسان عيباً آخر.",
+  "عدّل بثنيات صغيرة ثم رحلة تجربة، وسجّل العمل؛ تكرار الثني في المكان نفسه يضعف المعدن."
+ ],
+ "inspection_en": [
+  "Look at the tab from behind: an even bend along its length, with no twist and no crack at the bend line.",
+  "Inspect its attachment to the rudder: all fasteners present and tight, and no movement by hand.",
+  "Before any adjustment, check the rudder and nosewheel rigging and the condition of the tail, so that the tab does not hide another fault.",
+  "Adjust in small bends followed by a test flight, and record the work; repeated bending in the same place weakens the metal."
+ ],
+ "pilot_notes_ar": [
+  "لا تثنِ اللسان بيدك قبل الطيران لتصلح انحرافاً؛ اكتب الملاحظة واترك التعديل للصيانة.",
+  "في الفحص الخارجي تأكد أن أحداً لم يثنِه بالخطأ وهو يمشي خلف الذيل؛ أثر صغير هنا تشعر به في الدواستين.",
+  "قبل أن تبلّغ عن انحراف ثبّت الطائرة في تطواف مستوٍ والجناحان أفقيان، ثم اذكر القدرة والسرعة وأي دواسة تحتاجها لتبقى الكرة في الوسط."
+ ],
+ "pilot_notes_en": [
+  "Do not bend the tab by hand before flight to cure a yaw; write the remark and leave the adjustment to maintenance.",
+  "On the preflight inspection, make sure nobody has bent it by accident while walking behind the tail; a small change here is felt in the pedals.",
+  "Before reporting a yaw, settle the airplane in level cruise with the wings level, then state the power, the speed and which pedal you need to keep the ball centered."
+ ],
+ "related": [
+  "rudder",
+  "elevator_trim_tab",
+  "rudder_hinge",
+  "rudder_pedals",
+  "vertical_stabilizer"
+ ],
+ "lessons": [
+  "E050",
+  "P013",
+  "P014",
+  "E042"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-11, 6-12; Figure 6-22"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-30, 1-31; Figure 1-70"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-30"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل اللسان ومقاسه في المجسم وطريقة تثبيته بالبرشام.",
+   "reason": "وجوده وموضعه عند أسفل الحافة الخلفية من دليل المعلومات (Section 7)، وشكله مقدَّر من الرسم الجانبي (Figure 1-1)؛ طريقة التثبيت رُسمت للتعليم."
+  },
+  {
+   "claim_ar": "مقدار ثني اللسان المسموح والأداة المستعملة.",
+   "reason": "يحددهما دليل الصيانة، ولم يُوجدا في مصدر عام؛ لذلك لا تذكر البطاقة رقماً."
+  },
+  {
+   "claim_ar": "تكرار ثني الصفيحة في المكان نفسه يضعفها.",
+   "reason": "معرفة عامة عن تصلّد المعدن بالثني؛ لا نص خاص بهذه القطعة."
+  },
+  {
+   "claim_ar": "اللسان مرسوم أعلى قليلاً من مكانه حتى لا يلمس الضوء الأبيض المرسوم في نهاية مخروط الذيل.",
+   "reason": "دليل المعلومات (Section 7, p. 7-37) يضع ضوء الملاحة الخلفي في أعلى دفة الاتجاه لا في نهاية مخروط الذيل؛ يُصحَّح موضع الضوء في المجسم، ثم يُنزَّل اللسان إلى أسفل الحافة الخلفية."
+  }
+ ]
+}

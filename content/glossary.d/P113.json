@@ -1,0 +1,30 @@
+[
+ {
+  "id": "trailing_edge",
+  "en": "Trailing edge",
+  "ar": "الحافة الخلفية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الطرف الخلفي للمقطع الانسيابي"
+ },
+ {
+  "id": "camber",
+  "en": "Camber",
+  "ar": "التقوس",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ انحناء المقطع وابتعاده عن خط الوتر"
+ },
+ {
+  "id": "mean_camber_line",
+  "en": "Mean camber line",
+  "ar": "خط التقوس الوسطي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خط متساوي البعد من السطحين العلوي والسفلي"
+ },
+ {
+  "id": "angle_of_incidence",
+  "en": "Angle of incidence",
+  "ar": "زاوية التركيب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الزاوية الثابتة بين خط الوتر والمحور الطولي للطائرة"
+ }
+]

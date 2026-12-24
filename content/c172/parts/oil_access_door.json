@@ -1,0 +1,97 @@
+{
+ "id": "oil_access_door",
+ "no": 127,
+ "section": 1,
+ "group": "O",
+ "ata": "71",
+ "name_ar": "باب الوصول إلى الزيت",
+ "name_en": "Oil access door",
+ "function_ar": "باب صغير في أعلى غطاء المحرك من اليمين، يوصلك إلى غطاء تعبئة الزيت ومقياسه دون فك الغطاء.",
+ "function_en": "A small door on the top right of the engine cowling that gives you access to the oil filler cap and dipstick without removing the cowling.",
+ "description_ar": "باب الوصول إلى الزيت (Oil access door, ATA 71) أكثر أبواب المقدمة استعمالاً، لأن مستوى الزيت يُفحص قبل كل رحلة. يضعه دليل المعلومات في أعلى غطاء المحرك من جهته اليمنى، فوق غطاء التعبئة الذي يقع في يمين مؤخرة المحرك. عمله بسيط: تفتحه فتصل إلى المقياس، وتغلقه فيعود سطح المقدمة أملس. وهو أيضاً نافذة صغيرة على مؤخرة المحرك: نظرة بمصباح تكشف زيتاً مرشوشاً أو خرقة منسية أو عشاً. والخطأ الشائع ليس في الباب بل في ترتيب العمل: يغلقه الطالب قبل أن يتأكد من إحكام غطاء التعبئة، وبعدها لا يراه أحد حتى تنتهي الرحلة. فاجعل الترتيب ثابتاً: اقرأ المستوى، أحكم غطاء التعبئة، انظر إليه مرة أخيرة، ثم أغلق الباب وجرّبه بيدك. مثال من الساحة: ترك طالب الباب مفتوحاً وذهب ليحضر عبوة زيت، فشغله سؤال في الطريق، ثم نسيه وشغّل المحرك. تيار المروحة رفع الباب وضربه بالغطاء حتى انثنى مفصله. لذلك لا تترك الباب مفتوحاً وتبتعد عنه.",
+ "description_en": "The oil access door (ATA 71) is the most used door on the nose, because the oil level is checked before every flight. The Information Manual places it on the top right side of the engine cowling, above the filler cap at the right rear of the engine. Its job is simple: you open it and reach the dipstick, you close it and the surface of the nose is smooth again. It is also a small window onto the rear of the engine: a look with a flashlight shows sprayed oil, a forgotten rag or a nest. The common mistake is not in the door but in the order of the work: the student closes it before making sure the filler cap is tight, and after that nobody sees the cap until the flight is over. So keep a fixed order: read the level, tighten the filler cap, look at it one last time, then close the door and try it with your hand. A ramp example: a student left the door open and went to fetch a bottle of oil, was distracted by a question on the way, then forgot it and started the engine. The propeller blast lifted the door and beat it against the cowling until its hinge bent. So do not leave the door open and walk away from it.",
+ "location_ar": "في أعلى غطاء المحرك من الجهة اليمنى، قرب الجدار الناري، فوق غطاء تعبئة الزيت.",
+ "location_en": "On the top of the engine cowling on the right side, near the firewall, above the oil filler cap.",
+ "mesh_nodes": [
+  "oil_access_door"
+ ],
+ "camera": {
+  "pos": [
+   1.67,
+   1.86,
+   0.66
+  ],
+  "target": [
+   1.52,
+   1.51,
+   0.28
+  ]
+ },
+ "explode": [
+  0,
+  0.22,
+  0.16
+ ],
+ "inspection_ar": [
+  "افتح الباب وأغلقه: يجب أن يتحرك بسهولة ويُقفل بإحكام ولا يهتز حين تضغط عليه.",
+  "افحص المفصل والقفل ومساميرهما بحثاً عن الارتخاء والانثناء والتآكل.",
+  "افحص حافة الفتحة في الغطاء حول الباب بحثاً عن شقوق، وابدأ بزواياها.",
+  "أثر زيت على الغطاء خلف الباب يوجّه البحث أولاً إلى غطاء التعبئة ومانعه وأنبوبه."
+ ],
+ "inspection_en": [
+  "Open and close the door: it must move easily, lock firmly and not rattle when you press on it.",
+  "Inspect the hinge, the latch and their rivets for looseness, bending and wear.",
+  "Inspect the edge of the opening in the cowling around the door for cracks, starting with its corners.",
+  "An oil trace on the cowling behind the door points the search first to the filler cap, its seal and its tube."
+ ],
+ "pilot_notes_ar": [
+  "قبل كل رحلة اقرأ المقياس، وتأكد أن غطاء التعبئة مُحكم، ثم أغلق الباب وتأكد أنه مقفول.",
+  "حسب دليل المعلومات لا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}؛ المكان الذي تعرف منه ذلك هو تحت هذا الباب.",
+  "بعد رحلة قريبة يكون ما تحت الباب ساخناً: افتحه بحذر ولا تلمس ما حول غطاء التعبئة."
+ ],
+ "pilot_notes_en": [
+  "Before every flight read the dipstick, make sure the filler cap is tight, then close the door and make sure it is latched.",
+  "According to the Information Manual the engine is not operated on less than {{fact:oil.min_operate}}; the place where you find that out is under this door.",
+  "Soon after a flight, what is under the door is hot: open it with care and do not touch what is around the filler cap."
+ ],
+ "related": [
+  "cowling_baffling",
+  "cowl_upper",
+  "oil_filler_dipstick",
+  "cowl_fastener"
+ ],
+ "lessons": [
+  "P021",
+  "E026",
+  "E086",
+  "P069"
+ ],
+ "facts_used": [
+  "oil.min_operate"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4 and Section 7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الباب ومقاسه ونوع مفصله وقفله، ومكانه الدقيق على الغطاء.",
+   "reason": "دليل المعلومات (Section 7) يثبت وجوده في أعلى يمين الغطاء فقط؛ الشكل المرسوم تقديري، ويُطابق مع كتالوج قطع الهيكل وصور الطائرة."
+  }
+ ]
+}

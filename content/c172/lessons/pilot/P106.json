@@ -1,0 +1,284 @@
+{
+ "id": "P106",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 106,
+ "title_ar": "محاور الطائرة ومركز الثقل",
+ "title_en": "Airplane axes and the center of gravity",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يسمّي المحاور الثلاثة ويحدد اتجاه كل محور على 172S.",
+  "أن يشرح لماذا تلتقي المحاور في مركز الثقل لا في منتصف الطائرة.",
+  "أن يتوقع اتجاه حركة مركز الثقل حين يضيف راكباً أو حقيبة أو يحرق وقوداً.",
+  "أن يربط تأخر مركز الثقل بقصر ذراع الذيل وضعف التصحيح."
+ ],
+ "objectives_en": [
+  "Name the three axes and point out the direction of each one on the 172S.",
+  "Explain why the axes meet at the center of gravity and not at the middle of the airplane.",
+  "Predict which way the center of gravity moves when a passenger or a bag is added or fuel is burned.",
+  "Connect an aft center of gravity with a shorter tail arm and a weaker correction."
+ ],
+ "summary_ar": "أين تلتقي محاور 172S الثلاثة، ولماذا تدور الطائرة حول مركز ثقلها، وكيف يتحرك هذا المركز ومعه المحاور حين يجلس راكب في الخلف أو توضع حقيبة.",
+ "summary_en": "Where the three axes of the 172S meet, why the airplane turns about its center of gravity, and how this point, and the axes with it, moves when a passenger sits in the back or a bag is loaded.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الدرس P105 تخيلنا مسماراً تدور الطائرة حوله. أين هو بالضبط؟ لو كان ثابتاً في المعدن لما اهتم أحد بمكان الحقائب. لكنه ليس ثابتاً: يتحرك كلما تغيّر الحمل. الطائرة نفسها، بالطيار نفسه، تستجيب بشكل آخر حين يجلس اثنان في الخلف، لأن النقطة التي تدور حولها انتقلت.",
+   "text_en": "In lesson P105 we imagined a pin about which the airplane turns. Where exactly is it? If it were fixed in the metal, nobody would care where the bags go. But it is not fixed: it moves whenever the load changes. The same airplane with the same pilot answers differently when two people sit in the back, because the point about which it turns has moved."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة خطوط متعامدة",
+   "heading_en": "Three lines at right angles",
+   "text": "المحور (Axis) خط تخيلي تدور الطائرة حوله. المحور الطولي (Longitudinal axis) يمتد من الأنف إلى الذيل، وحوله تكون الدحرجة. المحور العرضي (Lateral axis) يوازي الخط الواصل بين طرفي الجناحين، وحوله يكون الانحدار. والمحور العمودي (Vertical axis) يقطع الاثنين بزاوية قائمة، من أسفل المقصورة إلى سقفها، وحوله يكون الانعراج.\n\nالمحاور جزء من الطائرة لا من الأرض. إذا مالت الطائرة مال محورها العمودي معها، ولم يعد يشير إلى السماء مباشرة. لهذا نقول إن الأسماء تُقاس من المقعد.",
+   "text_en": "An axis is an imaginary line about which the airplane turns. The longitudinal axis runs from the nose to the tail, and roll is about it. The lateral axis is parallel to the line between the two wingtips, and pitch is about it. The vertical axis crosses both at a right angle, from the bottom of the cabin to its roof, and yaw is about it.\n\nThe axes belong to the airplane and not to the ground. When the airplane banks, its vertical axis tilts with it and no longer points straight at the sky. That is why we say that the names are measured from the seat."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا مركز الثقل؟",
+   "heading_en": "Why the center of gravity?",
+   "text": "مركز الثقل (Center of gravity) هو النقطة التي تتوازن عندها الطائرة لو عُلّقت منها. وكل جسم حر في الهواء يدور حول هذه النقطة. ارمِ مطرقة وهي تدور: ترى رأسها الثقيل يكاد لا يتأرجح، والمقبض الخفيف يلف حوله، لأن مركز ثقلها قريب من الرأس وليس في منتصفها.\n\nالطائرة على الأرض غير حرة: حين ترفع الأنف في الإقلاع تدور حول ملامسة العجلتين الرئيسيتين للأرض. وفي لحظة ترك الأرض تصير حرة، فتدور حول مركز ثقلها. في 172S يقع هذا المركز تحت الجناح، قريباً من المقعدين الأماميين. لذلك تشعر في مقعدك بأن الأنف يدور حولك، بينما الراكب في الخلف يشعر أنه يصعد وينزل.",
+   "text_en": "The center of gravity is the point at which the airplane would balance if it were hung from it. And every body that is free in the air turns about this point. Throw a hammer so that it spins: you see its heavy head hardly swing while the light handle whirls around it, because its center of gravity is near the head and not at its middle.\n\nAn airplane on the ground is not free: when you raise the nose for takeoff, it turns about the place where the main wheels touch the ground. The moment it leaves the ground it is free, and it turns about its center of gravity. In the 172S this center lies under the wing, close to the two front seats. That is why, in your seat, you feel the nose turning around you, while a passenger in the back feels that he is going up and down."
+  },
+  {
+   "type": "text",
+   "heading": "النقطة تتحرك، والمحاور معها",
+   "heading_en": "The point moves, and the axes go with it",
+   "text": "كل حمل يشد النقطة نحوه، وكلما كان أبعد عنها كان شده أقوى. في 172S مقاعد الطيار والراكب الأمامي قريبة من النقطة، فلا تكاد تحركها. خزانا الوقود في الجناحين قريبان منها أيضاً، فاحتراق الوقود يحركها قليلاً. أما المقعد الخلفي ومنطقتا الأمتعة فبعيدة خلفها، فقد تحركها حقيبة هناك أكثر من شخص يجلس بجانبك.\n\nوحين تتحرك النقطة إلى الخلف ينتقل معها المحور العرضي والمحور العمودي، ويبقى المحور الطولي ممتداً من الأنف إلى الذيل. حساب المكان بالضبط في الدرس P038.",
+   "text_en": "Every load pulls the point toward itself, and the farther away it is, the stronger the pull. In the 172S the seats of the pilot and the front passenger are close to the point, so they hardly move it. The two fuel tanks in the wings are close to it too, so burning fuel moves it only a little. The rear seat and the two baggage areas are far behind it, so a bag there may move it more than a person sitting next to you.\n\nWhen the point moves aft, the lateral axis and the vertical axis go with it, while the longitudinal axis still runs from nose to tail. How to calculate the exact place is in lesson P038."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المقاعد وخزانا الوقود ومقصورة الأمتعة، وهي ما يحرك مركز الثقل",
+   "label_en": "Show on the airplane: the seats, the fuel tanks and the baggage compartment, which move the center of gravity",
+   "parts": [
+    "seats_rails",
+    "fuel_tank",
+    "baggage_compartment",
+    "horizontal_stabilizer"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "ذراع الذيل",
+   "heading_en": "The tail arm",
+   "text": "الذيل يعمل مثل عتلة. قوته تضرب في المسافة بينه وبين مركز الثقل، وهذه المسافة هي ذراع الذيل، وحاصل الضرب هو العزم (Moment) الذي يدير الطائرة. إذا تأخر مركز الثقل اقترب من الذيل، فقصرت الذراع، وصار الذيل أضعف في إعادة الأنف بعد هبّة. هذا أحد أسباب الاستقرار الأقل الذي شرحه الدرس P012.\n\nلهذا يضع المصنّع حداً أمامياً وحداً خلفياً. في 172S يتأخر الحد الأمامي حين تثقل الطائرة، ويبقى الحد الخلفي في مكانه، فيضيق المدى المسموح. الأرقام في مخطط الحدود في POH طائرتك.\n\nوهناك حركة جانبية أيضاً: إذا استُهلك الوقود من خزان واحد أثقل الخزان الآخر جناحه، فتحتاج ضغطاً على العجلة. في 172S يعالجها صمام انتقاء خزان الوقود (Fuel selector valve) حسب قائمة الفحص.",
+   "text_en": "The tail works like a lever. Its force is multiplied by the distance between it and the center of gravity; that distance is the tail arm, and the product is the moment that turns the airplane. When the center of gravity moves aft it comes closer to the tail, the arm becomes shorter, and the tail is weaker at bringing the nose back after a gust. This is one of the causes of the lower stability that lesson P012 explains.\n\nThat is why the manufacturer sets a forward limit and an aft limit. In the 172S the forward limit moves aft when the airplane is heavy while the aft limit stays where it is, so the allowed range becomes narrower. The numbers are in the limits chart in the POH of your airplane.\n\nThere is a sideways movement too: when fuel is used from one tank only, the other tank makes its wing heavier, and you need pressure on the wheel. In the 172S the fuel selector valve takes care of it, as the checklist says."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "axes_crossing",
+   "caption": "تتحرك النقطة مع الحمل، وتنتقل المحاور معها",
+   "caption_en": "The point moves with the load, and the axes go with it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.05,
+     "text": "مركز الثقل نقطة داخل الطائرة، تحت الجناح وقرب المقعدين الأماميين.",
+     "text_en": "The center of gravity is a point inside the airplane, under the wing and near the two front seats."
+    },
+    {
+     "at": 0.065,
+     "show": 0.25,
+     "text": "تلتقي فيه ثلاثة محاور متعامدة: الطولي من الأنف إلى الذيل، والعرضي نحو الطرفين، والعمودي.",
+     "text_en": "Three axes at right angles meet in it: the longitudinal from nose to tail, the lateral toward the tips, and the vertical."
+    },
+    {
+     "at": 0.28,
+     "show": 0.45,
+     "text": "من الجنب: يجلس الطياران قرب النقطة، فلا تكاد تتحرك. الشريط في الأسفل يكبّر مكانها.",
+     "text_en": "From the side: the two pilots sit close to the point, so it hardly moves. The strip below shows its place enlarged."
+    },
+    {
+     "at": 0.475,
+     "show": 0.62,
+     "text": "راكبان وحقيبة في الخلف: تنتقل النقطة إلى الخلف ومعها المحور العمودي، ويضيق المدى المسموح.",
+     "text_en": "Two passengers and a bag behind: the point moves aft and the vertical axis with it, and the allowed range becomes narrower."
+    },
+    {
+     "at": 0.645,
+     "show": 0.77,
+     "text": "حقيبة أخرى في آخر الطائرة: خرجت النقطة من المدى. لا يُقلع بهذا الحمل.",
+     "text_en": "One more bag at the very back: the point has left the range. No takeoff with this load."
+    },
+    {
+     "at": 0.785,
+     "show": 1,
+     "text": "أُنزلت الحقيبة الزائدة. ذراع الذيل الآن أقصر قليلاً مما كانت، فتصحيح الذيل أضعف.",
+     "text_en": "The extra bag is out. The tail arm is now a little shorter than it was, so the tail corrects more weakly."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "نقطة خارج الحدود لا تصلحها يدك",
+   "title_en": "A point outside the limits cannot be cured by hand",
+   "text": "إذا خرج مركز الثقل خلف الحد فقد لا تكفي دفة الارتفاع لخفض الأنف بعد انهيار، وإذا خرج أمام الحد فقد لا تكفي لرفعه في الهبوط. الموازنة لا تعالج ذلك. احسب قبل الرحلة، وانقل الحمل أو أنزله على الأرض، وثبّت الأمتعة حتى لا تنزلق. المرجع POH وسجل وزن طائرتك.",
+   "text_en": "If the center of gravity is behind the limit, the elevator may not be enough to lower the nose after a stall; if it is ahead of the limit, the elevator may not be enough to raise it for landing. Trim does not cure that. Calculate before the flight, move the load or take it off while on the ground, and secure the baggage so that it cannot slide. Your reference is the POH and the weight record of your airplane."
+  },
+  {
+   "type": "check",
+   "q_ar": "نقلت حقيبة من المقعد الأمامي إلى منطقة الأمتعة، ولم يتغير الوزن. ماذا تغيّر؟",
+   "q_en": "You moved a bag from the front seat to the baggage area, and the weight did not change. What has changed?",
+   "a_ar": "تحرك مركز الثقل إلى الخلف ومعه المحوران العرضي والعمودي، وقصرت ذراع الذيل قليلاً. الوزن نفسه، لكن الطائرة أخف في الانحدار وأقل استقراراً، ويجب أن أتأكد أنها ما زالت ضمن الحدود.",
+   "a_en": "The center of gravity has moved aft, with the lateral and vertical axes, and the tail arm is a little shorter. The weight is the same, but the airplane is lighter in pitch and less stable, and I must check that it is still within the limits."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الخلط بين المحور والحركة: الدحرجة حول المحور الطولي، لا العرضي. وأن تظن أن مركز الثقل في منتصف طول الطائرة. وأن تظن أن المحاور ثابتة نحو السماء والأرض. وأن تهتم بالوزن الكلي وتنسى مكانه. وأن تخلط بين المحور العرضي وخط الجناح: المحور يوازي الخط بين الطرفين ويمر بمركز الثقل تحته.",
+   "text_en": "Mixing up the axis and the motion: roll is about the longitudinal axis, not the lateral one. Thinking that the center of gravity is at the middle of the airplane's length. Thinking that the axes stay fixed toward the sky and the ground. Minding the total weight and forgetting where it is. Taking the lateral axis for the line of the wing: the axis is parallel to the line between the tips and passes through the center of gravity below it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ثلاثة محاور متعامدة تلتقي في مركز الثقل، والطائرة في الجو تدور حوله. الحمل البعيد يحرك النقطة أكثر من القريب، والمحوران العرضي والعمودي ينتقلان معها. كلما تأخرت قصرت ذراع الذيل، فابقَ ضمن حدود POH في كل رحلة.",
+   "text_en": "Three axes at right angles meet at the center of gravity, and in the air the airplane turns about it. A distant load moves the point more than a near one, and the lateral and vertical axes go with it. The farther aft it is, the shorter the tail arm, so stay within the limits of the POH on every flight."
+  }
+ ],
+ "key_terms": [
+  "longitudinal_axis",
+  "lateral_axis",
+  "vertical_axis",
+  "center_of_gravity",
+  "moment",
+  "arm",
+  "cg_limits",
+  "weight_and_balance",
+  "horizontal_stabilizer",
+  "fuel_selector_valve",
+  "pitch",
+  "roll",
+  "yaw"
+ ],
+ "facts_used": [],
+ "parts": [
+  "seats_rails",
+  "fuel_tank",
+  "baggage_compartment",
+  "horizontal_stabilizer"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "حول أي محور تكون الدحرجة؟",
+   "q_en": "About which axis does the airplane roll?",
+   "choices_ar": [
+    "العرضي، لأن الجناحين يتحركان",
+    "العمودي",
+    "الطولي، من الأنف إلى الذيل",
+    "حول العجلتين الرئيسيتين"
+   ],
+   "choices_en": [
+    "The lateral one, because the wings move",
+    "The vertical one",
+    "The longitudinal one, from nose to tail",
+    "About the main wheels"
+   ],
+   "answer": 2,
+   "explain_ar": "الجناحان يصعدان وينزلان لأن الطائرة تدور حول الخط الذي يمتد من الأنف إلى الذيل، مثل سيخ يدور.",
+   "explain_en": "The wings go up and down because the airplane turns about the line from nose to tail, like a spit that turns."
+  },
+  {
+   "q_ar": "لماذا تلتقي المحاور في مركز الثقل؟",
+   "q_en": "Why do the axes meet at the center of gravity?",
+   "choices_ar": [
+    "لأن الجسم الحر في الهواء يدور حول مركز ثقله",
+    "لأنه دائماً في منتصف طول الطائرة",
+    "لأن المصنّع رسم علامة هناك",
+    "لأن الجناح أقوى في ذلك المكان"
+   ],
+   "choices_en": [
+    "Because a body that is free in the air turns about its center of gravity",
+    "Because it is always at the middle of the airplane's length",
+    "Because the manufacturer painted a mark there",
+    "Because the wing is strongest there"
+   ],
+   "answer": 0,
+   "explain_ar": "لا علاقة للمنتصف ولا للهيكل. توزيع الوزن وحده يحدد النقطة، ولهذا تتحرك مع الحمل.",
+   "explain_en": "Neither the middle nor the structure matters. The distribution of the weight alone fixes the point, and that is why it moves with the load."
+  },
+  {
+   "q_ar": "أي حمل يحرك مركز ثقل 172S أكثر، إن كان الوزن متساوياً؟",
+   "q_en": "Which load moves the center of gravity of the 172S most, if the weights are equal?",
+   "choices_ar": [
+    "شخص في المقعد الأمامي",
+    "حقيبة في منطقة الأمتعة",
+    "وقود في خزاني الجناحين",
+    "كلها بالقدر نفسه"
+   ],
+   "choices_en": [
+    "A person in a front seat",
+    "A bag in the baggage area",
+    "Fuel in the wing tanks",
+    "All of them equally"
+   ],
+   "answer": 1,
+   "explain_ar": "المقاعد الأمامية والخزانان قريبة من النقطة. الأمتعة بعيدة خلفها، فذراعها أطول وتأثيرها أكبر.",
+   "explain_en": "The front seats and the tanks are close to the point. The baggage is far behind it, so its arm is longer and its effect greater."
+  },
+  {
+   "q_ar": "تأخر مركز الثقل. ماذا حدث لذراع الذيل ولعمله؟",
+   "q_en": "The center of gravity has moved aft. What has happened to the tail arm and its work?",
+   "choices_ar": [
+    "طالت الذراع وقوي التصحيح",
+    "لم تتغير لأن الذيل ثابت",
+    "اختفت قوة الذيل",
+    "قصرت الذراع وضعف التصحيح"
+   ],
+   "choices_en": [
+    "The arm is longer and the correction stronger",
+    "Nothing, because the tail is fixed",
+    "The tail force has disappeared",
+    "The arm is shorter and the correction weaker"
+   ],
+   "answer": 3,
+   "explain_ar": "الذيل في مكانه، لكن المسافة تُقاس من مركز الثقل. حين يقترب المركز تقصر المسافة ويصغر العزم.",
+   "explain_en": "The tail is where it was, but the distance is measured from the center of gravity. When the center comes closer, the distance is shorter and the moment smaller."
+  },
+  {
+   "q_ar": "طائرتك مائلة إلى اليمين بثبات. إلى أين يشير محورها العمودي؟",
+   "q_en": "Your airplane is in a steady bank to the right. Where does its vertical axis point?",
+   "choices_ar": [
+    "مباشرة إلى السماء كما كان",
+    "إلى الأنف",
+    "مال مع الطائرة إلى اليمين",
+    "إلى مركز الأرض دائماً"
+   ],
+   "choices_en": [
+    "Straight at the sky as before",
+    "Toward the nose",
+    "It has tilted to the right with the airplane",
+    "Always to the center of the earth"
+   ],
+   "answer": 2,
+   "explain_ar": "المحاور مربوطة بالطائرة. اسم «العمودي» يصف علاقته بالمحورين الآخرين، لا بالأرض.",
+   "explain_en": "The axes are tied to the airplane. The name “vertical” describes how it stands to the other two axes, not to the ground."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, pp. 5-12 to 5-14 (the three axes through the CG, a free body turns about its CG, moment); Chapter 6, p. 6-5 (tail force and its distance from the CG); Chapter 10, pp. 10-2 and 10-3 (CG moves with the load, lateral balance, fuel near the CG, limits)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, pp. 2-7 and 2-8 (CG limits that change with weight, datum); Section 6, p. 6-9, Figure 6-3 (stations of the seats, fuel and baggage)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

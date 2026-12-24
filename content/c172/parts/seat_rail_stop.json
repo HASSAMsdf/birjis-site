@@ -1,0 +1,104 @@
+{
+ "id": "seat_rail_stop",
+ "no": 197,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "مصد سكة المقعد",
+ "name_en": "Seat rail stop",
+ "function_ar": "قطعة صغيرة مثبّتة على سكة المقعد الأمامي، توقف المقعد قبل أن يخرج من سكته.",
+ "function_en": "A small piece fixed on the rail of a front seat that stops the seat before it can leave its rail.",
+ "description_ar": "مصد سكة المقعد (Seat rail stop, ATA 25) قطعة صغيرة تُثبَّت على السكة التي ينزلق عليها المقعد الأمامي. عمله بسيط: يوقف المقعد قبل أن يخرج من سكته. وهو غير مسمار القفل (Seat lock pin). المسمار يمسك المقعد في الموضع الذي اخترته، والمصد حد أخير إذا تحرك المقعد ولم يمسكه المسمار. لذلك لا يغني أحدهما عن الآخر. وقد أصدرت سلطة الطيران الأمريكية (FAA) تنبيه سلامة لأن مصدات وُجدت ناقصة أو غير مناسبة في طرازات منها 172. ويقول التنبيه إن وجودها مطلوب على كل سكك المقاعد حتى تكون الطائرة صالحة للطيران، وإن المقعد قد يخرج من سكته في الإقلاع أو الهبوط إذا كان المصد مهترئاً أو خطأ أو مركّباً في غير مكانه. مثال من الورشة: أُخرج المقعد لتنظيف السكة ثم أُعيد. قبل أن يوقّع الفني يتأكد أن كل مصد رجع إلى مكانه، ثم يحرّك المقعد إلى آخر مداه في الجهتين ليرى أنه يقف.",
+ "description_en": "The seat rail stop (ATA 25) is a small piece fixed on the rail that a front seat slides on. Its work is simple: it stops the seat before it can leave its rail. It is not the seat lock pin. The pin holds the seat in the position you chose, and the stop is the last limit if the seat moves and the pin has not held it. So neither one replaces the other. The American aviation authority (FAA) issued a safety alert because stops were found missing or improper on models that include the 172. The alert says that they are required on all the seat rails for the airplane to be airworthy, and that a seat could leave its rail during takeoff or landing if a stop is worn, wrong or installed out of place. A shop example: the seat was taken out to clean the rail and then put back. Before signing, the technician makes sure that every stop is back in its place, and then moves the seat to the end of its travel in both directions to see that it stops.",
+ "location_ar": "على سكة كل مقعد أمامي فوق أرضية المقصورة، قرب طرفي السكة.",
+ "location_en": "On the rail of each front seat above the cabin floor, near the two ends of the rail.",
+ "mesh_nodes": [
+  "seat_rail_stop"
+ ],
+ "camera": {
+  "pos": [
+   0.74,
+   0.89,
+   -0.01
+  ],
+  "target": [
+   0.52,
+   0.65,
+   0.26
+  ]
+ },
+ "explode": [
+  0,
+  0.15,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن المصدات موجودة على كل سكة، وأن كل واحد في مكانه الذي يحدده دليل الصيانة.",
+  "افحص كل مصد: لا انثناء ولا شق ولا اهتراء.",
+  "تأكد أن المصد هو القطعة المذكورة في كتالوج قطع هذه الطائرة، لا بديل صُنع في الورشة.",
+  "افحص تثبيت المصد على السكة: لا ارتخاء ولا حركة، ولا شق في السكة من حوله.",
+  "بعد كل إخراج للمقعد وإعادته حرّكه إلى آخر مداه في الجهتين: يقف عند المصد ولا يتجاوزه."
+ ],
+ "inspection_en": [
+  "Make sure the stops are present on every rail, and that each one is in the place given by the maintenance manual.",
+  "Inspect each stop: no bend, no crack and no wear.",
+  "Make sure the stop is the part listed in this airplane's parts catalog, not a substitute made in the shop.",
+  "Inspect how the stop is attached to the rail: nothing loose, no movement, and no crack in the rail around it.",
+  "Every time the seat has been taken out and put back, move it to the end of its travel in both directions: it halts at the stop and does not pass it."
+ ],
+ "pilot_notes_ar": [
+  "لا تعتمد على المصد ليثبّت مقعدك. الذي يثبّته هو مسمار القفل، فتأكد من القفل بعد كل ضبط.",
+  "إذا انزلق المقعد حتى وصل إلى المصد فالقفل لم يمسك. لا تطِر به، وبلّغ الصيانة.",
+  "إن رأيت سكة بلا مصد، أو قطعة صغيرة ساقطة قرب السكة، فاسأل الصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Do not rely on the stop to hold your seat. The lock pin is what holds it, so check the lock after every adjustment.",
+  "If the seat slides until it reaches the stop, the lock did not hold. Do not fly with it; report it to maintenance.",
+  "If you see a rail without a stop, or a small piece lying near the rail, ask maintenance before flying."
+ ],
+ "related": [
+  "seats_rails",
+  "pilot_seat",
+  "front_passenger_seat",
+  "seat_position_handle"
+ ],
+ "lessons": [
+  "E012",
+  "P102",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "SAFO10016",
+   "loc": "p. 1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 and Figure 2-5"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, pp. 10-2 and 10-13"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المصدات مطلوبة على سكك مقاعد 172S أيضاً.",
+   "reason": "SAFO 10016 يذكر 172 بين الطرازات التي وُجدت فيها مصدات ناقصة أو غير مناسبة، ولا يسمي 172S؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "مكان المصدات قرب طرفي السكة.",
+   "reason": "التنبيه يقول «في مواضعها الصحيحة على السكة» ولا يحدد الموضع؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل المصد وبرغيه وعددها في المجسّم.",
+   "reason": "لا رسم له في مصدر مفتوح؛ رُسمت كتلة صغيرة فوق السكة ببرغي عند كل طرف، وللمقعد في المجسّم سكة واحدة مبسّطة."
+  }
+ ]
+}

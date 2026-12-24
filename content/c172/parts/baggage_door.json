@@ -1,0 +1,117 @@
+{
+ "id": "baggage_door",
+ "no": 141,
+ "section": 1,
+ "group": "O",
+ "ata": "52",
+ "name_ar": "باب الأمتعة",
+ "name_en": "Baggage door",
+ "function_ar": "باب على الجانب الأيسر خلف المقصورة تُحمَّل منه الأمتعة من الخارج، وله قفل بالمفتاح.",
+ "function_en": "A door on the left side behind the cabin through which baggage is loaded from outside; it locks with a key.",
+ "description_ar": "باب الأمتعة (Baggage door, ATA 52) لوح في جلد الجسم على الجانب الأيسر فقط، خلف النافذة الجانبية الخلفية ومنخفض عنها. يفتح مباشرة على حجرة الأمتعة، ويمكن الوصول إليها من داخل المقصورة أيضاً. وعليه لوحة إرشادية بحدود الوزن، ومزلاجه نفسه علامة: لوحات دليل المعلومات تقسم الحجرة إلى ما أمام مزلاج الباب وما خلفه. وهو أول بند في فحص الذيل: يُفحص ويُقفل بالمفتاح. والباب الذي ينفتح في الجو يشتت الطيار، وقد يُخرج تيار الهواء ما وراءه. ولأنه في أسفل الجانب، فالماء الذي يدخل من حافته ينزل إلى أسفل الجسم. مثال من المطار: طلب راكب معطفه قبل التشغيل، ففتح الطالب الباب وأغلقه بيده ولم يقفله. في الإقلاع سمع طرقاً من الخلف لا يعرف مصدره. القاعدة بسيطة: كل من يفتح باب الأمتعة بعد الفحص يعيد فحصه من البداية.",
+ "description_en": "The baggage door (ATA 52) is a panel in the fuselage skin on the left side only, behind the rear side window and lower than it. It opens straight into the baggage compartment, which can also be reached from inside the cabin. It carries a placard with the weight limits, and its latch is itself a mark: the placards in the Information Manual divide the compartment into what is forward of the door latch and what is aft of it. It is the first item of the empennage check: it is checked and locked with the key. A baggage door that opens in the air distracts the pilot, and the airflow may carry out what is behind it. Because it is low on the side, water that enters at its edge runs down to the bottom of the fuselage. An airport example: a passenger asked for his coat before the engine start, so the student opened the door and pushed it shut without locking it. During the takeoff he heard a knocking from behind and did not know its source. The rule is simple: whoever opens the baggage door after the check repeats its check from the beginning.",
+ "location_ar": "على الجانب الأيسر من الجسم خلف باب المقصورة، تحت النافذة الجانبية الخلفية وإلى الخلف منها.",
+ "location_en": "On the left side of the fuselage behind the cabin door, below the rear side window and aft of it.",
+ "mesh_nodes": [
+  "baggage_door"
+ ],
+ "camera": {
+  "pos": [
+   -1.6,
+   1.22,
+   -2.12
+  ],
+  "target": [
+   -1.19,
+   0.89,
+   -0.47
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.32
+ ],
+ "inspection_ar": [
+  "افحص مفصلات الباب عند حافته الأمامية: لا دبوس بارزاً ولا ارتخاء ولا تآكل، وحرك الباب عدة دورات بعد التزييت.",
+  "أغلق الباب واضغط على زواياه: يجب أن ينطبق مع الجلد من كل جهة ولا يهتز.",
+  "افحص الحشوة حول الفتحة وأرضية الحجرة قربها بحثاً عن أثر ماء.",
+  "افحص الجلد عند زوايا الفتحة بحثاً عن الشقوق، فالزوايا تركّز الإجهاد.",
+  "تأكد أن لوحة حدود الوزن على الباب موجودة ومقروءة."
+ ],
+ "inspection_en": [
+  "Inspect the hinges of the door at its front edge: no pin sticking out, no looseness and no corrosion, and move the door through several cycles after lubrication.",
+  "Close the door and press on its corners: it must fit flush with the skin on every side and not rattle.",
+  "Inspect the seal around the opening, and the floor of the compartment near it, for a water trace.",
+  "Inspect the skin at the corners of the opening for cracks, because corners concentrate stress.",
+  "Make sure the weight limit placard on the door is present and legible."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي افحصه واقفله بالمفتاح، ثم ادفعه بيدك.",
+  "إن فُتح بعد الفحص لأي سبب فأعد فحصه بنفسك قبل أن تصعد.",
+  "إن انفتح في الطيران فقد الطائرة أولاً، وتجنب المناورات الحادة، واهبط هبوطاً عادياً ثم أغلقه على الأرض."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around, check it and lock it with the key, then push on it with your hand.",
+  "If it is opened after the check for any reason, check it again yourself before you climb in.",
+  "If it opens in flight, fly the airplane first, avoid abrupt maneuvers, make a normal landing, then close it on the ground."
+ ],
+ "related": [
+  "baggage_compartment",
+  "baggage_door_latch",
+  "fuselage",
+  "rear_side_window"
+ ],
+ "lessons": [
+  "P018",
+  "P069",
+  "E041",
+  "E043"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7 (baggage compartment)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2 (placards) and Section 6 (loading; figure 6-4)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1 (figure 1-1) and Section 4 (preflight inspection)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8 (piano-type hinges)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18 (door opening in flight)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصلات الباب على حافته الأمامية، والمجسّم يرسم اثنتين قصيرتين.",
+   "reason": "استنتاج من أن المزلاج قرب الحافة الخلفية في رسمَي دليل المعلومات (figure 1-1 وfigure 6-4)، ولا يظهر المفصل نفسه فيهما. وملخص بحث عن دليل صيانة الطراز، لم تُفتح صفحته، يذكر براغي تثبّت الباب على مفصلاته؛ فعددها وشكلها ومكانها على المجسّم تقديرية، وتُطابق مع دليل الصيانة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "مقاس الباب ومكانه الدقيق على المجسّم.",
+   "reason": "قيم تدريبية غير مؤكدة في ملف قيم المجسّم؛ الدليل يعطي مقاس فتحة الباب في Section 6 ويُضبط عليه لاحقاً. والرسم يبيّن حوافه مائلة قليلاً."
+  },
+  {
+   "claim_ar": "حشوة حول فتحة الباب.",
+   "reason": "من ملخص بحث عن دليل صيانة الطراز لم تُفتح صفحته."
+  },
+  {
+   "claim_ar": "ما قد يحدث لو انفتح الباب في الطيران، والهبوط العادي ثم إغلاقه.",
+   "reason": "AFH (Chapter 18) يتكلم عن أبواب المقصورة عموماً؛ طُبّق مبدؤه هنا على باب الأمتعة."
+  }
+ ]
+}

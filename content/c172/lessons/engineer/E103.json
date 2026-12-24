@@ -1,0 +1,286 @@
+{
+ "id": "E103",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 103,
+ "title_ar": "الروافع والفائدة الميكانيكية",
+ "title_en": "Levers and mechanical advantage",
+ "ata": [
+  "07",
+  "27"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تحدد في أي رافعة المرتكز والقوة والمقاومة، وذراع كل منهما.",
+  "أن تحسب القوة اللازمة من قاعدة تساوي العزمين.",
+  "أن تميّز أصناف الروافع الثلاثة بأمثلة من الهنجر.",
+  "أن تشرح لماذا ما تكسبه في القوة تخسره في المسافة."
+ ],
+ "objectives_en": [
+  "Find the fulcrum, the effort and the resistance in any lever, and the arm of each.",
+  "Work out the force needed from the rule that the two torques are equal.",
+  "Tell the three classes of levers apart with examples from the hangar.",
+  "Explain why what you gain in force you lose in distance."
+ ],
+ "summary_ar": "الرافعة قضيب يدور حول مرتكز، فتغلب قوة صغيرة على ذراع طويلة مقاومة كبيرة على ذراع قصيرة. حتى سيسنا الواقفة على عجلاتها رافعة: تضغط عند ذيلها فيرتفع أنفها. والثمن دائماً مسافة أطول.",
+ "summary_en": "A lever is a bar that turns about a fulcrum, so a small force on a long arm beats a large resistance on a short arm. Even a Cessna standing on its wheels is a lever: press down near its tail and its nose rises. The price is always a longer distance.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "شخص واحد يرفع أنف الطائرة",
+   "heading_en": "One person raises the nose of the aircraft",
+   "text": "تحتاج العجلة الأمامية إلى فحص، ولا رافعة قريبة. يضع زميلك يديه فوق مخروط الذيل، عند حاجز أمام المثبت الأفقي مباشرة، ويضغط، فيرتفع الأنف والمحرك معه. لو وقف تحت المحرك لما رفعه شبراً. الطائرة لم تصر أخف، بل صارت رافعة، وصاحبك اختار الطرف الطويل منها.",
+   "text_en": "The nose wheel needs an inspection, and there is no jack nearby. Your colleague puts his hands on top of the tailcone, at a bulkhead just ahead of the horizontal stabilizer, and presses; the nose rises, and the engine with it. If he stood under the engine he would not lift it a hand's width. The aircraft did not become lighter: it became a lever, and your colleague chose its long end."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء في كل رافعة",
+   "heading_en": "Three things in every lever",
+   "text": "الرافعة (Lever) في هذا الدرس ليست رافعة الهنجر، بل قضيب صلب يدور حول نقطة. والنقطة اسمها المرتكز (Fulcrum). وعلى القضيب قوتان: القوة التي تبذلها أنت، والمقاومة التي تريد أن تغلبها. لكل منهما ذراع، وهي بعدها عن المرتكز.\n\nالقاعدة واحدة في كل الروافع: القوة × ذراعها = المقاومة × ذراعها. أي أن العزم الداخل يساوي العزم الخارج، والعزم شرحه الدرس E102.\n\nفي مثال زميلك المرتكز هو العجلتان الرئيسيتان. وفي طائرة كالسيسنا بعجلة أنفية يقع مركز الثقل أمام العجلتين الرئيسيتين بقليل، فذراع الوزن قصيرة. أما مخروط الذيل فبعيد خلفهما، فذراع يديه طويلة. لذلك تكفي قوة أصغر من الوزن بكثير.",
+   "text_en": "The lever of this lesson is not the hoist of the hangar but a rigid bar that turns about a point. That point is called the fulcrum. Two forces act on the bar: the effort, which you make, and the resistance, which you want to overcome. Each has an arm: its distance from the fulcrum.\n\nThe rule is one for all levers: effort × its arm = resistance × its arm. In other words, the torque that goes in equals the torque that comes out; lesson E102 explained torque.\n\nIn the example of your colleague, the fulcrum is the two main wheels. In an aircraft with a nose wheel, like the Cessna, the center of gravity lies a little ahead of the main wheels, so the arm of the weight is short. The tailcone is far behind them, so the arm of his hands is long. This is why a force much smaller than the weight is enough."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "tail_lever",
+   "caption": "الطائرة على عجلتيها الرئيسيتين رافعة من الصنف الأول.",
+   "caption_en": "The aircraft on its two main wheels is a lever of the first class.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "العجلتان الرئيسيتان مرتكز، والوزن أمامهما بقليل، فذراعه قصيرة. والقضيب في الأسفل هو الرافعة نفسها.",
+     "text_en": "The two main wheels are the fulcrum, and the weight is a little ahead of them, so its arm is short. The bar below is the same lever."
+    },
+    {
+     "at": 0.24,
+     "show": 0.44,
+     "text": "تضغط على مخروط الذيل عند حاجز، لا على المثبت الأفقي: ذراعك طويلة، فترفع الأنف بقوة صغيرة.",
+     "text_en": "You press on the tailcone at a bulkhead, not on the horizontal stabilizer: your arm is long, so a small force raises the nose."
+    },
+    {
+     "at": 0.46,
+     "show": 0.66,
+     "text": "قارن المسافتين: نزل الذيل كثيراً وارتفع الوزن قليلاً. هذا ثمن القوة الصغيرة.",
+     "text_en": "Compare the two distances: the tail went down a lot and the weight rose a little. This is the price of the small force."
+    },
+    {
+     "at": 0.72,
+     "show": 1,
+     "text": "تقرّب يدك من العجلتين إلى نصف الذراع: تحتاج ضعف القوة لترفع الأنف نفسه.",
+     "text_en": "You bring your hand closer to the wheels, to half the arm: you need twice the force to raise the same nose."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "أين تضغط؟",
+   "title_en": "Where do you press?",
+   "text": "اضغط على مخروط الذيل عند حاجز فقط، لأن القشرة بين الحواجز تنبعج. لا تضغط أبداً على المثبت الأفقي أو دفة الارتفاع، وإن بدا الطرف أبعد وذراعه أطول. واسند الأنف بحوامل مناسبة قبل أن يقترب أحد من العجلة، فيد زميلك ليست سنداً. الطريقة الكاملة في دليل الطائرة والدرس E021.",
+   "text_en": "Press on the tailcone at a bulkhead only, because the skin between bulkheads buckles. Never press on the horizontal stabilizer or the elevator, even though the end looks farther away and its arm longer. And support the nose with suitable stands before anyone comes near the wheel: your colleague's hand is not a support. The full method is in the aircraft manual and in lesson E021."
+  },
+  {
+   "type": "text",
+   "heading": "احسبها مرة واحدة",
+   "heading_en": "Work it out once",
+   "text": "مثال من كتاب المهندس العام: مقاومة {{fact:ex.lever_load}} على بعد {{fact:ex.lever_load_arm}} من المرتكز، ويدك على بعد {{fact:ex.lever_effort_arm}} من الجهة الأخرى. ذراعك خمسة أمثال ذراع المقاومة، فتكفيك خُمس القوة: {{fact:ex.lever_effort}}.\n\nنسبة القوة الخارجة إلى القوة الداخلة اسمها الفائدة الميكانيكية (Mechanical advantage)، وهي هنا خمسة. لكن لا شيء مجاناً: إن نزلت يدك {{fact:ex.lever_effort_travel}} ارتفع الثقل {{fact:ex.lever_load_travel}} فقط. الشغل الداخل يساوي الشغل الخارج في أحسن الأحوال. فالرافعة لا تصنع شغلاً، بل تبدّل قوة بمسافة.",
+   "text_en": "An example from the general handbook: a resistance of {{fact:ex.lever_load}} at {{fact:ex.lever_load_arm}} from the fulcrum, and your hand at {{fact:ex.lever_effort_arm}} on the other side. Your arm is five times the arm of the resistance, so one fifth of the force is enough: {{fact:ex.lever_effort}}.\n\nThe ratio of the force that comes out to the force that goes in is called the mechanical advantage, and here it is five. But nothing is free: when your hand goes down {{fact:ex.lever_effort_travel}}, the load rises only {{fact:ex.lever_load_travel}}. At best, the work that goes in equals the work that comes out. A lever does not make work; it trades force for distance."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أصناف",
+   "heading_en": "Three classes",
+   "text": "الصنف الأول: المرتكز في الوسط. مثاله الكماشة، والطائرة على عجلتيها حين تضغط على ذيلها. قد تكسب به قوة أو مسافة حسب طول الذراعين.\n\nالصنف الثاني: المقاومة في الوسط والمرتكز في الطرف. مثاله عربة اليد: العجلة مرتكز، والحمل في الوسط، ويداك في الطرف. تكسب به قوة دائماً.\n\nالصنف الثالث: القوة في الوسط. تبذل قوة أكبر من المقاومة لتكسب مسافة وسرعة. مثاله الجنيح: يدفعه القضيب قريباً من المفصلة، والهواء يقاومه على مساحة أبعد منها. حركة صغيرة للقضيب تعطي حركة كبيرة للحافة الخلفية.",
+   "text_en": "First class: the fulcrum is in the middle. Pliers are one, and so is the aircraft on its two wheels when you press on its tail. It can gain you force or distance, depending on the length of the two arms.\n\nSecond class: the resistance is in the middle and the fulcrum at the end. The wheelbarrow is one: its wheel is the fulcrum, the load is in the middle, and your hands are at the end. It always gains you force.\n\nThird class: the effort is in the middle. You use a force larger than the resistance to gain distance and speed. The aileron is one: the rod pushes it close to the hinge, and the air resists it over an area farther away. A small movement of the rod gives a large movement of the trailing edge."
+  },
+  {
+   "type": "text",
+   "heading": "رافعة مثنية داخل الجناح",
+   "heading_en": "A bent lever inside the wing",
+   "text": "ليس شرطاً أن تكون الرافعة مستقيمة. الذراع الزاوي (Bellcrank) رافعة ذراعاها بينهما زاوية: يشد الكابل ذراعاً، فتدفع الأخرى قضيب الجنيح في اتجاه آخر. إن تساوت الذراعان تغيّر الاتجاه وحده، وإن اختلفتا تغيّر مقدار القوة والمسافة أيضاً. لذلك لا يجوز أن تنقل القضيب من ثقب إلى آخر في ذراع كهذا «لأنه أسهل»: تغيير الذراع يغيّر مدى السطح كله. راجع الدرس E047.",
+   "text_en": "A lever does not have to be straight. A bellcrank is a lever whose two arms have an angle between them: the cable pulls one arm, and the other pushes the rod of the aileron in another direction. If the two arms are equal, only the direction changes; if they differ, the amounts of force and distance change too. This is why you must not move a rod from one hole to another on such an arm \"because it is easier\": changing the arm changes the whole travel of the surface. See lesson E047."
+  },
+  {
+   "type": "show3d",
+   "label": "الذراع الزاوي وقضيبه داخل الجناح، والجنيح",
+   "label_en": "The bellcrank inside the wing, and the aileron",
+   "parts": [
+    "bellcrank",
+    "aileron",
+    "control_cable"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "تقرّب يديك من العجلتين حتى تصير ذراعك نصف ما كانت. ماذا يحدث للقوة التي تحتاجها، وللمسافة التي تنزلها يداك؟",
+   "q_en": "You move your hands toward the main wheels until your arm is half of what it was. What happens to the force you need, and to the distance your hands go down?",
+   "a_ar": "تحتاج ضعف القوة، وتنزل يداك نصف المسافة لترفع الأنف المقدار نفسه. الشغل لم يتغير.",
+   "a_en": "You need twice the force, and your hands go down half the distance to raise the nose by the same amount. The work did not change."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تقيس الذراع من طرف القضيب لا من المرتكز.\n\nثانياً: أن تظن أن الرافعة تزيد الشغل. هي تزيد القوة وتنقص المسافة، أو العكس.\n\nثالثاً: أن تبحث عن أطول ذراع وتنسى ما تتحمله القطعة. أبعد نقطة في ذيل الطائرة ليست نقطة ضغط.\n\nرابعاً: أن تدفع مائلاً وتحسب طول القضيب كله. الذراع هي المسافة العمودية من المرتكز إلى خط القوة، فتقصر كلما مالت دفعتك.",
+   "text_en": "First: measuring the arm from the end of the bar and not from the fulcrum.\n\nSecond: thinking that a lever increases work. It increases the force and reduces the distance, or the other way round.\n\nThird: looking for the longest arm and forgetting what the part can take. The farthest point on the tail of the aircraft is not a place to press.\n\nFourth: pushing at a slant and counting the whole length of the bar. The arm is the perpendicular distance from the fulcrum to the line of the force, so it gets shorter as your push leans over."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "في كل رافعة مرتكز وقوة ومقاومة، والقوة في ذراعها تساوي المقاومة في ذراعها. ذراع أطول تعني قوة أقل ومسافة أكبر. الأصناف ثلاثة حسب ما يقع في الوسط: المرتكز، ثم المقاومة، ثم القوة. وفي السيسنا تراها في كل مكان: من الذيل الذي يرفع الأنف إلى الذراع الزاوي داخل الجناح.",
+   "text_en": "Every lever has a fulcrum, an effort and a resistance, and the effort times its arm equals the resistance times its arm. A longer arm means less force and more distance. There are three classes, by what lies in the middle: the fulcrum, then the resistance, then the effort. In the Cessna you see them everywhere, from the tail that raises the nose to the bellcrank inside the wing."
+  }
+ ],
+ "key_terms": [
+  "lever",
+  "fulcrum",
+  "mechanical_advantage",
+  "moment",
+  "bellcrank",
+  "center_of_gravity"
+ ],
+ "facts_used": [
+  "ex.lever_load",
+  "ex.lever_load_arm",
+  "ex.lever_effort_arm",
+  "ex.lever_effort",
+  "ex.lever_effort_travel",
+  "ex.lever_load_travel"
+ ],
+ "parts": [
+  "bellcrank",
+  "aileron",
+  "control_cable",
+  "tailcone_bulkhead",
+  "horizontal_stabilizer",
+  "main_wheel_tire",
+  "nose_wheel_tire"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "تضغط على مخروط الذيل فيرتفع أنف السيسنا. أين المرتكز؟",
+   "q_en": "You press on the tailcone and the nose of the Cessna rises. Where is the fulcrum?",
+   "choices_ar": [
+    "عند العجلتين الرئيسيتين",
+    "عند العجلة الأمامية",
+    "عند مركز الثقل",
+    "تحت يديك"
+   ],
+   "choices_en": [
+    "At the two main wheels",
+    "At the nose wheel",
+    "At the center of gravity",
+    "Under your hands"
+   ],
+   "answer": 0,
+   "explain_ar": "الطائرة تدور حول العجلتين الرئيسيتين، فهما المرتكز، والوزن أمامهما ويداك خلفهما.",
+   "explain_en": "The aircraft turns about the two main wheels, so they are the fulcrum; the weight is ahead of them and your hands are behind them."
+  },
+  {
+   "q_ar": "ذراع القوة أربعة أمثال ذراع المقاومة. ما القوة اللازمة، بإهمال الاحتكاك؟",
+   "q_en": "The arm of the effort is four times the arm of the resistance. What force is needed, ignoring friction?",
+   "choices_ar": [
+    "أربعة أمثال المقاومة",
+    "مثل المقاومة",
+    "ربع المقاومة",
+    "نصف المقاومة"
+   ],
+   "choices_en": [
+    "Four times the resistance",
+    "Equal to the resistance",
+    "One quarter of the resistance",
+    "Half the resistance"
+   ],
+   "answer": 2,
+   "explain_ar": "القوة في ذراعها تساوي المقاومة في ذراعها، فأربعة أمثال الذراع تعني ربع القوة.",
+   "explain_en": "Effort times its arm equals resistance times its arm, so four times the arm means a quarter of the force."
+  },
+  {
+   "q_ar": "ما الذي تخسره حين تعطيك الرافعة قوة أكبر؟",
+   "q_en": "What do you lose when a lever gives you a larger force?",
+   "choices_ar": [
+    "لا شيء، فالرافعة تصنع شغلاً إضافياً",
+    "مسافة: يتحرك الثقل أقل مما تتحرك يدك",
+    "وزن الثقل ينقص",
+    "اتجاه القوة يصير عكسياً دائماً"
+   ],
+   "choices_en": [
+    "Nothing: the lever makes extra work",
+    "Distance: the load moves less than your hand does",
+    "The load loses weight",
+    "The direction of the force always reverses"
+   ],
+   "answer": 1,
+   "explain_ar": "الشغل الخارج لا يزيد على الداخل، فزيادة القوة ثمنها نقص المسافة.",
+   "explain_en": "The work that comes out is never more than the work that goes in, so more force is paid for with less distance."
+  },
+  {
+   "q_ar": "عربة اليد رافعة من أي صنف، ولماذا؟",
+   "q_en": "Which class of lever is a wheelbarrow, and why?",
+   "choices_ar": [
+    "الأول، لأن المرتكز في الوسط",
+    "الثالث، لأن القوة في الوسط",
+    "ليست رافعة، لأن لها عجلة",
+    "الثاني، لأن الحمل بين العجلة واليدين"
+   ],
+   "choices_en": [
+    "First, because the fulcrum is in the middle",
+    "Third, because the effort is in the middle",
+    "It is not a lever, because it has a wheel",
+    "Second, because the load is between the wheel and the hands"
+   ],
+   "answer": 3,
+   "explain_ar": "العجلة مرتكز في طرف، واليدان في الطرف الآخر، والحمل بينهما: صنف ثانٍ يكسب قوة دائماً.",
+   "explain_en": "The wheel is the fulcrum at one end, the hands are at the other end and the load is between them: a second-class lever, which always gains force."
+  },
+  {
+   "q_ar": "لماذا لا تضغط على المثبت الأفقي مع أن ذراعه أطول؟",
+   "q_en": "Why do you not press on the horizontal stabilizer, although its arm is longer?",
+   "choices_ar": [
+    "لأن الذراع الأطول تحتاج قوة أكبر",
+    "لأن الطائرة سترتفع بسرعة كبيرة",
+    "لأن المثبت ليس موضعاً لهذا الحمل ويتضرر",
+    "لأن المرتكز ينتقل إلى الذيل"
+   ],
+   "choices_en": [
+    "Because a longer arm needs a larger force",
+    "Because the aircraft would rise too fast",
+    "Because the stabilizer is not a place for that load and would be damaged",
+    "Because the fulcrum moves to the tail"
+   ],
+   "answer": 2,
+   "explain_ar": "حساب الذراع صحيح، لكن القطعة لا تتحمل. موضع الضغط هو مخروط الذيل عند حاجز.",
+   "explain_en": "The sum with the arm is right, but the part cannot take it. The place to press is the tailcone, at a bulkhead."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-7 to 5-9"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-12"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الرافعة: مقاومة {{fact:ex.lever_load}} على {{fact:ex.lever_load_arm}}، وقوة {{fact:ex.lever_effort}} على {{fact:ex.lever_effort_arm}}، وحركة اليد {{fact:ex.lever_effort_travel}} مقابل {{fact:ex.lever_load_travel}} للثقل.",
+   "reason": "Proposed facts ex.lever_* (facts.d/E103.json), the handbook's own example numbers, read in GEN p. 5-8; to be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

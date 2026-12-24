@@ -1,0 +1,16 @@
+[
+ {
+  "id": "control_pressure",
+  "en": "Control pressure",
+  "ar": "الضغط على أدوات التحكم",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ القوة التي يضغط بها الطيار على العجلة أو الدواسة، وهي ما يحكم به الطائرة لا مقدار الحركة"
+ },
+ {
+  "id": "friction_lock",
+  "en": "Throttle friction lock",
+  "ar": "قفل احتكاك الخانق",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حلقة عند قاعدة الخانق تزيد احتكاكه حتى لا يتحرك وحده"
+ }
+]

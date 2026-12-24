@@ -1,6 +1,7 @@
 // the faults of the UI tour (docs/UI-FAULTS.md) stay fixed: each block names the fault it guards. After `npm run build` and
 // `node tools/pages/review_book.mjs`. usage: node tests/ui_faults_test.js [site|app|learn|flight]
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const CNT = require('./lib/counts.cjs');
 const ROOT = path.dirname(__dirname), only = process.argv[2] || process.env.UI_PART || '';
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.bin': 'application/octet-stream' };
 const serve = (dir) => new Promise((done) => { const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(dir, p); if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); s.listen(0, '127.0.0.1', () => done(s)); });
@@ -20,7 +21,7 @@ const serve = (dir) => new Promise((done) => { const s = http.createServer((q, r
     const find = async (q) => { await pg.fill('#q', q); return pg.evaluate(() => ({ vis: [...document.querySelectorAll('.items li')].filter((l) => l.checkVisibility()).length, hit: [...document.querySelectorAll('.items li')].filter((l) => !l.hidden).length, open: document.querySelectorAll('.mod[open]').length, out: document.querySelector('.qout').textContent.trim() })); };
     const base = await pg.evaluate(() => document.querySelectorAll('.mod[open]').length), a = await find('مروحه'), a2 = await find('مُروحة'), none = await find('قققق'), back = await find('');
     ok(a.hit > 0 && a.vis === a.hit && a2.hit === a.hit && /نتي?ج|نتائج/.test(a.out), `parts search: what is found is seen, in closed units too, with or without marks (${a.vis} of ${a.hit}, «${a.out}»)`);
-    ok(none.hit === 0 && /لا توجد نتيجة/.test(none.out) && back.open === base && back.hit === 100 && !back.out, 'parts search: nothing found says so; an emptied box puts the list back');
+    ok(none.hit === 0 && /لا توجد نتيجة/.test(none.out) && back.open === base && back.hit === CNT.PARTS && !back.out, 'parts search: nothing found says so; an emptied box puts the list back');
     await shut(pg, 'parts list');
     pg = await open(S + '/c172/lessons/'); await pg.fill('#q', 'الرحلة');
     const l = await pg.evaluate(() => { const btn = document.querySelector('.qout button'); if (!btn) return { txt: document.querySelector('.qout').textContent }; btn.click(); return { txt: btn.textContent, tab: document.querySelector('.tabs [aria-selected=true]').dataset.for, vis: [...document.querySelectorAll('.items li')].filter((x) => x.checkVisibility()).length }; });

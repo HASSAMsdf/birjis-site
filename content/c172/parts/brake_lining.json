@@ -1,0 +1,122 @@
+{
+ "id": "brake_lining",
+ "no": 179,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "بطانة المكبح",
+ "name_en": "Brake lining",
+ "function_ar": "مادة احتكاك تُثبت على صفيحتي الكالبر وتضغط على وجهي القرص؛ صُنعت لتتآكل هي وتُستبدل.",
+ "function_en": "Friction material attached to the two plates of the caliper that presses on both faces of the disc; it is made to wear and be replaced.",
+ "description_ar": "بطانة المكبح (Brake lining, ATA 32) هي الجزء الذي يلامس القرص فعلاً. في المكبح الشائع على الطائرات الخفيفة، كما يصفه كتاب هيكل الطائرة في فصله الثالث عشر، تُثبت البطانات بمسامير برشام على صفيحتين: صفيحة الضغط (Pressure plate) التي يدفعها المكبس، والصفيحة الخلفية (Back plate) على الوجه الآخر للقرص. وحين يضغط الطيار الدواسة يُحصر القرص بينهما فيتولد الاحتكاك. والبطانة مصنوعة لتتآكل وتُبدَّل، وتبديلها في هذا النوع لا يحتاج نزع العجلة، ولهذا يصير سمكها أهم ما يُفحص: إن انتهت المادة وصلت مسامير البرشام أو الصفيحة إلى القرص فخدشته. وفي هذا النوع يظهر طرف البطانة من جانب الكالبر، فيُقاس سمكها دون فك العجلة. والبطانة الجديدة لا تعمل بكامل قوتها فوراً: لها إجراء تهيئة (Burn-in) يحدده صانعها، فرملة هادئة ثم تبريد ثم إعادة. وعدوها الزيت: بطانة شربت شحماً أو سائل مكابح تنزلق ولا تمسك. مثال من الورشة: بطانة متآكلة من طرف واحد قد تدل على كالبر لا ينزلق بحرية.",
+ "description_en": "The brake lining (ATA 32) is the part that actually touches the disc. In the brake common on light airplanes, as the airframe handbook describes it in its thirteenth chapter, the linings are riveted to two plates: the pressure plate, which the piston pushes, and the back plate on the other face of the disc. When the pilot presses the pedal, the disc is squeezed between them and friction is produced. The lining is made to wear and be replaced, and in this type replacing it does not need the wheel removed, and so its thickness is the most important thing to inspect: if the material runs out, the rivets or the plate reach the disc and scratch it. In this type the edge of the lining shows at the side of the caliper, so its thickness is measured without removing the wheel. A new lining does not work at full strength at once: it has a conditioning procedure (burn-in) set by its manufacturer, gentle braking, then cooling, then again. Its enemy is oil: a lining that has soaked up grease or brake fluid slips and does not grip. A shop example: a lining worn at one end may point to a caliper that does not slide freely.",
+ "location_ar": "داخل الكالبر على الجهة الداخلية لكل عجلة رئيسية: بطانة على كل وجه من وجهي القرص.",
+ "location_en": "Inside the caliper on the inboard side of each main wheel: a lining on each of the two faces of the disc.",
+ "mesh_nodes": [
+  "brake_lining"
+ ],
+ "camera": {
+  "pos": [
+   0.3,
+   0,
+   1.01
+  ],
+  "target": [
+   0,
+   0.24,
+   1.19
+  ]
+ },
+ "explode": [
+  0.26,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "قِس أقل سمك متبقٍّ للبطانة وقارنه بالحد المكتوب في دليل الصيانة، على الوجهين وعلى العجلتين.",
+  "قارن الطرفين: تآكل غير متساوٍ قد يعني كالبراً عالقاً أو صفيحة ملتوية، فابحث عن السبب قبل التبديل.",
+  "تأكد أن البطانة ثابتة على صفيحتها: لا مسمار رخو ولا شق ولا قطعة مفقودة.",
+  "ابحث عن شحم أو سائل مكابح على البطانة؛ البطانة الملوثة تُستبدل بعد إصلاح مصدر التسرب.",
+  "بعد التبديل نفّذ إجراء التهيئة الذي يحدده الصانع، ثم افحص المكبح أثناء الدرج: الجهتان متساويتان والدواسة صلبة."
+ ],
+ "inspection_en": [
+  "Measure the least remaining thickness of the lining and compare it with the limit written in the maintenance manual, on both faces and on both wheels.",
+  "Compare the two ends: uneven wear may mean a sticking caliper or a bent plate, so look for the cause before replacing the lining.",
+  "Make sure the lining is firm on its plate: no loose rivet, no crack and no missing piece.",
+  "Look for grease or brake fluid on the lining; a contaminated lining is replaced after the source of the leak is repaired.",
+  "After replacement, carry out the conditioning procedure the manufacturer sets, then check the brake while taxiing: both sides equal and the pedal firm."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى طرف البطانة بمصباح: يجب أن تبقى مادة واضحة بين الصفيحة والقرص.",
+  "اختبر المكابح في أول الدرج: ضعف في جهة واحدة، أو صوت معدن على معدن، يعني العودة إلى الموقف.",
+  "إن تلاشت قوة الفرملة بعد استعمال طويل فاترك المكابح تبرد، ثم أبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the edge of the lining with a flashlight: there must still be clear material between the plate and the disc.",
+  "Test the brakes at the start of taxiing: weakness on one side, or the sound of metal on metal, means going back to the ramp.",
+  "If the braking fades after long use, let the brakes cool, then tell maintenance."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_caliper",
+  "brake_disc",
+  "main_wheel_tire"
+ ],
+ "lessons": [
+  "E060",
+  "E014",
+  "E061",
+  "P073",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-66 – 13-67"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-71 – 13-73"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل مكبح على 172S بطانة على كل وجه من وجهي القرص، مثبتة ببرشام على صفيحتين.",
+   "reason": "وصف كتاب هيكل الطائرة (Chapter 13) للمكبح الشائع في الطائرات الخفيفة؛ يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد البطانات ومسامير البرشام وشكلها كما في المجسم.",
+   "reason": "اختيار في الرسم: قطعة واحدة على كل وجه؛ لا مصدر عام يحدد العدد لهذا الطراز."
+  },
+  {
+   "claim_ar": "الشحم أو سائل المكابح على البطانة يوجب تبديلها.",
+   "reason": "ممارسة عامة معروفة؛ تُطابق مع تعليمات صانع المكبح."
+  },
+  {
+   "claim_ar": "بطانة متآكلة من طرف واحد قد تدل على كالبر لا ينزلق بحرية أو صفيحة ملتوية.",
+   "reason": "استنتاج فني عام؛ كتاب هيكل الطائرة (Chapter 13, p. 13-70) يوجب البحث عن سبب التآكل غير المتساوي ولا يحدد هذا السبب."
+  }
+ ]
+}

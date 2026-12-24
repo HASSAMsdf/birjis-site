@@ -1,0 +1,325 @@
+{
+ "id": "P102",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 102,
+ "title_ar": "الجلوس الصحيح: المقعد والأحزمة والرؤية",
+ "title_en": "Sitting correctly: seat, belts and view",
+ "acs": [
+  "II.B"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يضبط مقعد الطيار في 172S بالترتيب: المسافة، ثم الارتفاع، ثم زاوية الظهر.",
+  "أن يتأكد أن مسمار القفل داخل في ثقب السكة قبل تشغيل المحرك.",
+  "أن يشرح لماذا يغيّر ارتفاع العين مكان الأفق فوق غطاء المحرك، ولماذا يجلس بالطريقة نفسها كل مرة.",
+  "أن يربط حزام الحوض وحزام الكتف ويفحص بكرة الحزام.",
+  "أن يجرب المدى الكامل للعجلة والدواسات قبل أن يقول إنه جاهز."
+ ],
+ "objectives_en": [
+  "Adjust the pilot's seat of the 172S in order: the distance, then the height, then the back angle.",
+  "Make sure that the lock pin is in a hole of the seat rail before the engine starts.",
+  "Explain why the height of the eyes changes where the horizon stands over the cowling, and why to sit the same way every time.",
+  "Fasten the lap belt and the shoulder harness, and check the belt's reel.",
+  "Try the full travel of the wheel and pedals before saying that he is ready."
+ ],
+ "summary_ar": "كيف تجلس في 172S قبل أول درس: المسافة إلى الدواسات، وقفل المقعد على سكته، وارتفاع العين فوق غطاء المحرك، والأحزمة، وتجربة المدى الكامل لأدوات التحكم.",
+ "summary_en": "How to sit in the 172S before the first lesson: the distance to the pedals, the seat locked on its rail, the height of the eyes over the cowling, the belts, and a trial of the full control travel.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طالب قصير يجلس كما ترك المقعدَ مَن قبله. في الدرج يكتشف أن قدمه تصل إلى الدواسة بأطرافها فقط، فتبدأ الطائرة تنحرف ولا يستطيع أن يضغط أكثر. وطالب آخر يجلس منخفضاً، فيقول له المدرب «ضع الأنف تحت الأفق» وهو لا يرى أفقاً أصلاً، بل غطاء المحرك (Cowling).\n\nالجلوس أول إجراء في كل طيران، وليس مسألة راحة. منه تأتي ثلاثة أشياء: أن تصل إلى أدوات التحكم كاملة، وأن ترى ما تحتاجه، وأن يبقى جسمك في مكانه.",
+   "text_en": "A short student sits down in the seat just as the last pilot left it. While taxiing he finds that only his toes reach the pedal, so the airplane starts to drift and he cannot press any further. Another student sits low, and the instructor says “put the nose below the horizon” while he sees no horizon at all, only the engine cowling.\n\nSitting down is the first procedure of every flight, not a matter of comfort. Three things come from it: you reach the controls through their full travel, you see what you need, and your body stays in its place."
+  },
+  {
+   "type": "text",
+   "heading": "المسافة أولاً: القدمان تحكمان",
+   "heading_en": "Distance first: the feet decide",
+   "text": "ابدأ بالمسافة إلى الأمام والخلف. تحت وسط إطار المقعد مقبض: ترفعه، وتحرّك المقعد، ثم تتركه. المقياس هو القدم: يجب أن تضغط كل دواسة إلى آخرها، ومعها المكبح في أعلاها، وركبتك ما زالت مثنية قليلاً، دون أن تمد جسمك أو تنزلق في المقعد.\n\nثم انظر إلى يديك. يجب أن تسحب العجلة إلى آخرها دون أن يوقفها بطنك أو فخذك، وأن تصل يدك اليمنى إلى الخانق وعجلة الموازنة وذراع القلابات وظهرك على المسند. وإن كنت قصيراً فاستعمل وسادة ثابتة خلف ظهرك أو تحتك بعد أن تسأل مدربك، ولا تكتفِ بأطراف أصابع القدم.",
+   "text_en": "Start with the distance forward and back. Under the center of the seat frame there is a handle: you lift it, slide the seat, and let it go. The measure is the foot: you must be able to press each pedal all the way, and the brake at its top, with your knee still a little bent, without stretching your body or sliding down in the seat.\n\nThen look at your hands. You must be able to pull the wheel all the way back without your stomach or thigh stopping it, and your right hand must reach the throttle, the trim wheel and the flap lever with your back against the seat. If you are short, use a firm cushion behind or under you after asking your instructor, and do not settle for the tips of your toes."
+  },
+  {
+   "type": "text",
+   "heading": "القفل: مسمار في ثقب",
+   "heading_en": "The lock: a pin in a hole",
+   "text": "ينزلق المقعد على سكة المقعد (Seat rail)، وفي السكة ثقوب، ومسمار القفل (Seat lock pin) يدخل في واحد منها. حين تترك المقبض قد يقف المسمار بين ثقبين. عندها يبدو المقعد ثابتاً وهو ليس كذلك، وسيتحرك إلى الخلف في أول تسارع. شرح الدرس P018 كيف يقود ذلك إلى حادث في الإقلاع.\n\nالفحص بسيط: بعد أن تترك المقبض ادفع بجسمك إلى الأمام ثم إلى الخلف. إن تحرك المقعد قليلاً ثم قفل فقد دخل المسمار الآن. وإن بقي يتحرك فلا تقلع به.",
+   "text_en": "The seat slides on the seat rail; the rail has holes, and the seat lock pin goes into one of them. When you let the handle go, the pin may stop between two holes. The seat then feels fixed but is not, and it will move back at the first acceleration. Lesson P018 explains how that leads to an accident during the takeoff.\n\nThe check is simple: after letting go of the handle, push with your body forward and then back. If the seat moves a little and then locks, the pin has gone in now. If it keeps moving, do not take off in it."
+  },
+  {
+   "type": "text",
+   "heading": "الارتفاع: أين تقف عينك؟",
+   "heading_en": "Height: where is your eye?",
+   "text": "في 172S يدير ذراع كبير تحت الزاوية اليمنى من المقعد ارتفاعه. ارفعه حتى ترى الأفق بوضوح فوق اللوحة وغطاء المحرك، ويبقى فراغ بين رأسك والسقف. الأفق يظهر دائماً بمستوى عينك تقريباً، أما غطاء المحرك فثابت في الطائرة. فإذا ارتفعت عينك نزل الغطاء تحت الأفق وانكشف لك ما أمامك، وإذا انخفضت صعد الغطاء وغطّاه.\n\nولهذا السبب اجلس بالارتفاع نفسه وبالوضعية نفسها كل مرة. سترى في الدرس P104 أن الطيار يقيس وضع الأنف من المسافة بين الأفق وغطاء المحرك. إن غيّرت ارتفاع عينك تغيرت المسافة، والطائرة لم يتغير فيها شيء.",
+   "text_en": "In the 172S a large crank under the right-hand corner of the seat changes its height. Raise it until you see the horizon clearly above the panel and the cowling, with some room left between your head and the ceiling. The horizon always appears about level with your eye, while the cowling is fixed to the airplane. So when your eye goes up the cowling sinks below the horizon and the view ahead opens; when your eye goes down the cowling rises and covers it.\n\nFor the same reason sit at the same height and in the same posture every time. You will see in lesson P104 that a pilot measures the nose's attitude by the gap between the horizon and the cowling. If you change the height of your eye the gap changes, and nothing has changed in the airplane."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "seat_fit",
+   "caption": "من مقعد غير مضبوط إلى جلسة صحيحة، وما تراه العين في كل خطوة",
+   "caption_en": "From a seat that is not adjusted to a correct position, and what the eye sees at each step",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "المقعد كما تركه غيرك: بعيد ومنخفض. القدم لا تصل إلى الدواسة، والأفق مخفي خلف اللوحة وغطاء المحرك.",
+     "text_en": "The seat as someone else left it: far back and low. The foot falls short of the pedal, and the horizon is hidden behind the panel and the cowling."
+    },
+    {
+     "at": 0.14,
+     "show": 0.275,
+     "text": "ترفع المقبض وتحرّك المقعد إلى الأمام حتى تصل القدم إلى الدواسة.",
+     "text_en": "You lift the handle and slide the seat forward until the foot reaches the pedal."
+    },
+    {
+     "at": 0.285,
+     "show": 0.4,
+     "text": "تترك المقبض: وقف المسمار بين ثقبين. ادفع بجسمك، فالمقعد ما زال يتحرك.",
+     "text_en": "You let the handle go: the pin has stopped between two holes. Push with your body, and the seat still moves."
+    },
+    {
+     "at": 0.415,
+     "show": 0.52,
+     "text": "يتحرك المقعد قليلاً فيدخل المسمار في الثقب. الآن هو مقفل.",
+     "text_en": "The seat moves a little and the pin drops into the hole. Now it is locked."
+    },
+    {
+     "at": 0.535,
+     "show": 0.68,
+     "text": "ترفع المقعد: يبقى الأفق بمستوى العين، وينزل غطاء المحرك تحته في نظرك.",
+     "text_en": "You raise the seat: the horizon stays level with the eye, and the cowling sinks below it in your view."
+    },
+    {
+     "at": 0.69,
+     "show": 0.83,
+     "text": "حزام الحوض منخفض ومشدود، وحزام الكتف من بكرة السقف فوق الصدر.",
+     "text_en": "The lap belt is low and snug, and the shoulder harness comes from the ceiling reel over the chest."
+    },
+    {
+     "at": 0.85,
+     "show": 1,
+     "text": "جرّب المدى الكامل: العجلة إلى آخر السحب، والدواسة إلى آخر الضغط، والظهر على المسند.",
+     "text_en": "Try the full travel: the wheel all the way back, the pedal all the way in, and your back against the seat."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المقاعد وسككها، والأحزمة، والدواسات، والزجاج الأمامي",
+   "label_en": "Show on the airplane: the seats and their rails, the belts, the pedals and the windshield",
+   "parts": [
+    "seats_rails",
+    "safety_belts",
+    "rudder_pedals",
+    "control_wheel",
+    "windshield"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "الظهر والأحزمة",
+   "heading_en": "The back and the belts",
+   "text": "زر في وسط مقدمة المقعد يغيّر زاوية الظهر، وقائمة ما قبل الإقلاع تطلب أن يكون الظهر قائماً. ثم الأحزمة: حزام الأمان (Safety belt)، ويسمى أيضاً حزام الحوض (Lap belt)، منخفض على الحوض ومشدود، لا على البطن. وحزام الكتف (Shoulder harness) على الصدر. في كثير من طائرات 172S يأتيان قطعة واحدة: تسحبها وتدخل اللسان في الإبزيم حتى تسمع صوت القفل.\n\nحزام الكتف يخرج من بكرة القصور الذاتي (Inertia reel) في السقف. تتركك تميل وتصل إلى كل شيء في الحركة الهادئة، وتقفل حين يندفع جسمك فجأة. اسحبها سحبة سريعة قبل التشغيل: يجب أن تقفل.",
+   "text_en": "A button in the middle of the seat's front changes the back's angle, and the before-takeoff checklist asks for an upright back. Then the belts: the safety belt, also called the lap belt, low on the hips and snug, not on the stomach, and the shoulder harness over the chest. In many 172S airplanes the two are one piece: you pull it across and push the link into the buckle until you hear it lock.\n\nThe shoulder harness comes out of an inertia reel in the ceiling. It lets you lean and reach everything while you move calmly, and it locks when your body is thrown forward. Give it a quick pull before starting: it must lock."
+  },
+  {
+   "type": "steps",
+   "title": "ترتيب الجلوس (والقائمة في POH)",
+   "title_en": "The order of sitting down (the checklist is in the POH)",
+   "items": [
+    "نظّف الزجاج وأبعد كل شيء عن الأرضية تحت الدواسات.",
+    "اضبط المسافة: كل دواسة ومكبحها إلى آخر المدى.",
+    "اترك المقبض وادفع بجسمك إلى الأمام والخلف: المقعد مقفل.",
+    "اضبط الارتفاع حتى ترى الأفق فوق اللوحة، ثم زاوية الظهر.",
+    "اربط الأحزمة وجرّب بكرة حزام الكتف بسحبة سريعة.",
+    "تأكد أنك نزعت قفل أدوات التحكم (Control lock)، ثم حرّك العجلة والدواسات في مداها الكامل، والمس كل أداة تحتاجها في الطيران."
+   ],
+   "items_en": [
+    "Clean the windshield and clear everything from the floor under the pedals.",
+    "Set the distance: each pedal and its brake through full travel.",
+    "Let the handle go and push with your body forward and back: the seat is locked.",
+    "Set the height until you see the horizon above the panel, then the back angle.",
+    "Fasten the belts and try the shoulder harness reel with a quick pull.",
+    "Make sure that you have removed the control lock, then move the wheel and pedals through full travel, and touch every control that you need in flight."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تضبط المقعد والطائرة تتحرك",
+   "title_en": "Never adjust the seat while the airplane is moving",
+   "text": "إن اكتشفت أن المقعد غير مناسب وأنت تدرج فتوقف وثبّت الفرامل ثم اضبطه. وإن تحرك مقعدك إلى الخلف في الإقلاع فلا تتمسك بالعجلة: اترك المدرب يأخذ القيادة. وحين تطير وحدك لا يوجد من يأخذ القيادة منك، فحمايتك هي فحص القفل قبل الإقلاع.",
+   "text_en": "If you find while taxiing that the seat is not right, stop, set the brakes and then adjust it. If your seat slides back during the takeoff, do not hold on to the wheel: let the instructor take the controls. When you fly alone there is nobody to take the controls from you, so your protection is the check of the lock before the takeoff."
+  },
+  {
+   "type": "check",
+   "q_ar": "بعد أن تركت المقبض تحرك المقعد قليلاً ثم سمعت صوت قفل. ماذا حدث؟",
+   "q_en": "After you let the handle go, the seat moved a little and then you heard it lock. What happened?",
+   "a_ar": "كان مسمار القفل واقفاً بين ثقبين، ثم دخل في الثقب حين تحرك المقعد. لو لم أدفع بجسمي لبقي المقعد غير مقفل وأنا أظنه ثابتاً.",
+   "a_en": "The lock pin had stopped between two holes, and it went into the hole when the seat moved. Had I not pushed with my body, the seat would have stayed unlocked while I thought that it was fixed."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تترك المقعد كما وجدته. وأن تجلس بعيداً لأن ذلك أريح، فلا تصل إلى آخر الدواسة. وأن تجلس منخفضاً ثم تمد رقبتك لترى. وأن تضع حزام الحوض مرتخياً أو على البطن. وأن تنحني إلى الأمام أثناء الطيران فتتغير صورة الأفق أمامك.",
+   "text_en": "Leaving the seat as you found it. Sitting far back because it is more comfortable, and not reaching the end of the pedal travel. Sitting low and then stretching your neck to see. Wearing the lap belt loose or over the stomach. Leaning forward in flight, so that the picture of the horizon in front of you changes."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القدم تحدد المسافة، والدفع بالجسم يؤكد القفل، والعين تحدد الارتفاع، والحزام يثبّت الجسم، والمدى الكامل يؤكد أن كل شيء صحيح. كرّر الجلسة نفسها في كل طيران حتى تتكرر معها صورة الأفق. والمرجع قائمة POH لطائرتك ومدربك.",
+   "text_en": "The foot sets the distance, a push with the body proves the lock, the eye sets the height, the belt holds the body, and full travel proves that all is right. Repeat the same sitting position on every flight, so that the picture of the horizon repeats with it. Your reference is the POH checklist of your airplane and your instructor."
+  }
+ ],
+ "key_terms": [
+  "seat_rail",
+  "seat_lock_pin",
+  "safety_belt",
+  "shoulder_harness",
+  "inertia_reel",
+  "windshield",
+  "cowling",
+  "control_lock"
+ ],
+ "facts_used": [],
+ "parts": [
+  "seats_rails",
+  "safety_belts",
+  "rudder_pedals",
+  "control_wheel",
+  "windshield"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما المقياس الصحيح لمسافة المقعد من الدواسات؟",
+   "q_en": "What is the right measure of the seat's distance from the pedals?",
+   "choices_ar": [
+    "أن تلمس الدواسة بأطراف أصابعك",
+    "أن تكون ركبتك ممدودة تماماً",
+    "أن تضغط الدواسة ومكبحها إلى آخرهما وركبتك مثنية قليلاً",
+    "أن يلامس صدرك العجلة"
+   ],
+   "choices_en": [
+    "Touching the pedal with the tips of your toes",
+    "Having your knee fully straight",
+    "Pressing the pedal and its brake all the way with the knee a little bent",
+    "Having your chest touch the wheel"
+   ],
+   "answer": 2,
+   "explain_ar": "تحتاج المدى الكامل للدواسة والمكبح دون أن تمد جسمك. والركبة الممدودة أو أطراف الأصابع تعني أن المقعد بعيد.",
+   "explain_en": "You need the full travel of the pedal and the brake without stretching. A straight knee or the tips of your toes mean that the seat is too far back."
+  },
+  {
+   "q_ar": "كيف تتأكد أن المقعد مقفل على سكته؟",
+   "q_en": "How do you make sure that the seat is locked on its rail?",
+   "choices_ar": [
+    "أدفع بجسمي إلى الأمام والخلف بعد ترك المقبض",
+    "أسمع صوت المقبض يعود إلى مكانه",
+    "أنظر إلى مؤشر على اللوحة",
+    "أربط حزام الكتف بشدة"
+   ],
+   "choices_en": [
+    "I push with my body forward and back after letting the handle go",
+    "I hear the handle go back to its place",
+    "I look at an indicator on the panel",
+    "I tighten the shoulder harness"
+   ],
+   "answer": 0,
+   "explain_ar": "المقبض قد يعود والمسمار واقف بين ثقبين. الدفع بالجسم هو الذي يكشف ذلك أو يدخل المسمار في الثقب.",
+   "explain_en": "The handle may go back while the pin stands between two holes. The push with the body is what shows it, or drops the pin into the hole."
+  },
+  {
+   "q_ar": "خفّضت مقعدك في منتصف الدرس والطائرة ما زالت في طيران مستوٍ. ماذا ترى؟",
+   "q_en": "You lower your seat in the middle of the lesson while the airplane stays in level flight. What do you see?",
+   "choices_ar": [
+    "تزيد المسافة بين الأفق وغطاء المحرك، فترى أكثر",
+    "الطائرة تبدأ بالنزول",
+    "لا يتغير شيء لأن الطائرة لم تتحرك",
+    "غطاء المحرك يصعد في نظرك نحو الأفق وقد يغطيه"
+   ],
+   "choices_en": [
+    "The gap between the horizon and the cowling grows, so you see more",
+    "The airplane starts to descend",
+    "Nothing changes, because the airplane has not moved",
+    "The cowling rises in your view toward the horizon and may cover it"
+   ],
+   "answer": 3,
+   "explain_ar": "الأفق يبقى بمستوى العين، والغطاء ثابت في الطائرة، فإذا نزلت العين صعد الغطاء في نظرك. الطائرة لم تتغير، لكن مرجعك تغيّر.",
+   "explain_en": "The horizon stays level with the eye and the cowling is fixed to the airplane, so when the eye goes down the cowling rises in your view. The airplane has not changed, but your reference has."
+  },
+  {
+   "q_ar": "أين يجب أن يكون حزام الحوض؟",
+   "q_en": "Where must the lap belt be?",
+   "choices_ar": [
+    "على البطن ومرتخياً قليلاً للراحة",
+    "منخفضاً على الحوض ومشدوداً",
+    "على الصدر مع حزام الكتف",
+    "خلف الظهر إن كان حزام الكتف مربوطاً"
+   ],
+   "choices_en": [
+    "On the stomach and a little loose for comfort",
+    "Low on the hips and snug",
+    "On the chest with the shoulder harness",
+    "Behind the back if the shoulder harness is fastened"
+   ],
+   "answer": 1,
+   "explain_ar": "عظم الحوض يتحمل شد الحزام في التوقف المفاجئ، والبطن لا يتحمله. والحزام المرتخي يترك الجسم يندفع قبل أن يمسكه.",
+   "explain_en": "The hip bones can take the belt's pull in a sudden stop; the stomach cannot. A loose belt lets the body travel before it holds it."
+  },
+  {
+   "q_ar": "سحبت حزام الكتف سحبة سريعة فلم يقفل واستمر بالخروج. ما القرار الصحيح؟",
+   "q_en": "You give the shoulder harness a quick pull and it does not lock but keeps coming out. What is the right decision?",
+   "choices_ar": [
+    "أطير لأن حزام الحوض يكفي",
+    "أربط عقدة في الحزام",
+    "لا أطير بهذا المقعد، وأبلغ المدرب والصيانة",
+    "أسحبه ببطء حتى يقفل"
+   ],
+   "choices_en": [
+    "Fly, because the lap belt is enough",
+    "Tie a knot in the belt",
+    "Do not fly in this seat, and report it to the instructor and maintenance",
+    "Pull it slowly until it locks"
+   ],
+   "answer": 2,
+   "explain_ar": "البكرة التي لا تقفل عند الحركة المفاجئة لن تمسك جسمك حين تحتاجها. وفي السحب البطيء من الطبيعي أن تبقى حرة.",
+   "explain_en": "A reel that does not lock on a sudden movement will not hold you when you need it. In a slow pull it is normal for it to stay free."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 (belts, seat lock pins and rail holes, windshield); Chapter 3, p. 3-6 (seat position: view over the panel and full pedal travel; same posture for the references)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, p. 2-25 (SAFETY list: seat belts, shoulder harness, seat adjusted and locked)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-14 to 7-17 (front seat adjustments, integrated belt and harness, inertia reels)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-12 and 4-16 (seats and belts adjusted and locked, inertia reel locking checked; seat backs upright before takeoff)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الحزام المدمج مع بكرة سقفية، ومواضع المقبض والذراع والزر في المقعد الأمامي كما يصفها IM.",
+   "reason": "دليل 2004؛ قد تختلف المقاعد والأحزمة (ومنها القابلة للنفخ) في الطائرات الأحدث، فتُطابَق مع POH الطائرة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

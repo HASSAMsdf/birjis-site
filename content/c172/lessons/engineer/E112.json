@@ -1,0 +1,308 @@
+{
+ "id": "E112",
+ "track": "engineer",
+ "section": 1,
+ "module": "E13",
+ "order": 112,
+ "title_ar": "النسبة والتناسب في الورشة",
+ "title_en": "Ratio, percent and proportion in the shop",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يكتب النسبة بين كميتين من النوع نفسه ويبسّطها.",
+  "أن يستنتج نسبة السرعات من نسبة أسنان ترسين متعشقين.",
+  "أن يحل تناسباً فيه مقدار واحد مجهول.",
+  "أن يحسب النسبة المئوية وأن يسأل دائماً: من ماذا؟"
+ ],
+ "objectives_en": [
+  "Write the ratio of two quantities of the same kind and reduce it.",
+  "Work out the speed ratio of two meshed gears from the ratio of their teeth.",
+  "Solve a proportion with one unknown quantity.",
+  "Calculate a percentage, and always ask: of what?"
+ ],
+ "summary_ar": "النسبة والتناسب والنسبة المئوية كما يستعملها الفني: مقارنة كميتين، وتروس المحرك وسرعاتها، وحل تناسب فيه مجهول، وحساب المئة من الكل الصحيح.",
+ "summary_en": "Ratio, proportion and percentage as a technician uses them: comparing two quantities, engine gears and their speeds, solving a proportion with an unknown, and taking a percentage of the right whole.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا نقارن بالقسمة؟",
+   "heading_en": "Why compare by dividing?",
+   "text": "يحمل خزانا سيسنا 172S {{fact:fuel.total}} من الوقود، والقابل للاستعمال منها {{fact:fuel.usable}}. يبقى إذن {{fact:fuel.unusable}} لا تصل إلى المحرك بصورة مضمونة. هل هذا الفرق كبير أم صغير؟ الرقم وحده لا يجيب. تجيب المقارنة بالكل، والمقارنة بالقسمة اسمها النسبة (Ratio).\n\nبهذه الفكرة نفسها تعرف سرعة ترس من سرعة ترس آخر، ووقود رحلة طويلة من وقود رحلة قصيرة، وكم بقي من بطانة المكبح بالقياس إلى سماكتها وهي جديدة.",
+   "text_en": "The two tanks of a Cessna 172S hold {{fact:fuel.total}} of fuel, of which {{fact:fuel.usable}} is usable. That leaves {{fact:fuel.unusable}} that is not sure to reach the engine. Is that difference large or small? The number alone does not answer. A comparison with the whole does, and a comparison by division is called a ratio.\n\nWith the same idea you find the speed of one gear from the speed of another, the fuel for a long trip from the fuel for a short one, and how much of a brake lining is left compared with its thickness when new."
+  },
+  {
+   "type": "text",
+   "heading": "النسبة: الترتيب والوحدة",
+   "heading_en": "A ratio: its order and its unit",
+   "text": "تُكتب النسبة بثلاث صور: كسراً مثل 5/7، أو بنقطتين 5:7، أو بالكلمات «خمسة إلى سبعة». وتُبسَّط كما يُبسَّط الكسر في الدرس E111.\n\nلها شرطان. الأول الترتيب: نسبة خمسة إلى سبعة ليست نسبة سبعة إلى خمسة. والثاني الوحدة: حوّل الكميتين إلى وحدة واحدة قبل أن تقسم. فنسبة قدمين إلى ثمانية إنشات ليست 2:8، بل 24:8، أي 3:1.",
+   "text_en": "A ratio is written in three ways: as a fraction such as 5/7, with a colon, 5:7, or in words, \"five to seven\". It is reduced exactly as a fraction is in lesson E111.\n\nIt has two conditions. The first is order: the ratio of five to seven is not the ratio of seven to five. The second is the unit: bring both quantities to one unit before you divide. The ratio of two feet to eight inches is not 2:8 but 24:8, which is 3:1."
+  },
+  {
+   "type": "text",
+   "heading": "ترسان: الأسنان تتعاكس مع السرعة",
+   "heading_en": "Two gears: teeth and speed are inverse",
+   "text": "نسبة التروس (Gear ratio) هي نسبة عدد أسنان ترسين متعشقين. وعند نقطة التماس تمر الأسنان من الترسين بالعدد نفسه، سناً مقابل سن. فالترس الذي أسنانه أقل يكمل دورته أسرع. لذلك تكون نسبة السرعات مقلوب نسبة الأسنان.\n\nالمثال داخل محرك طائرتك. في المحرك ذي الأسطوانات المتقابلة، مثل محرك 172S، ينقل عمود المرفق دورانه بالتروس إلى عمود الكامات (Camshaft). وفي رسم كتاب محرك الطائرة ترس الكامات ضعف ترس المرفق، فيدور عمود الكامات بنصف سرعة عمود المرفق. وقد يضع الصانع ترساً وسيطاً بينهما، فتبقى النسبة نفسها. وهذا ما يحتاجه المحرك رباعي الأشواط: يُفتح كل صمام مرة واحدة كل دورتين من عمود المرفق. وما تكسبه التروس من عزم موضوع الدرس E104.",
+   "text_en": "The gear ratio is the ratio of the numbers of teeth of two meshed gears. At the point of contact the teeth of both gears pass in equal numbers, tooth for tooth. So the gear with fewer teeth finishes its turn sooner. That is why the speed ratio is the inverse of the teeth ratio.\n\nThe example is inside your aircraft's engine. In an opposed-cylinder engine, such as the engine of the 172S, the crankshaft passes its turning to the camshaft through gears. In the drawing of the Powerplant handbook the cam gear is twice the size of the crankshaft gear, so the camshaft turns at half the speed of the crankshaft. A maker may put an intermediate gear between the two; the ratio stays the same. That is what a four-stroke engine needs: each valve opens once for every two turns of the crankshaft. What gears gain in torque is the subject of lesson E104."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "gear_ratio",
+   "caption": "ترس عمود المرفق وترس عمود الكامات: كم دورة هنا مقابل كم دورة هناك؟ عدد الأسنان في الرسم للتوضيح.",
+   "caption_en": "The crankshaft gear and the camshaft gear: how many turns here for how many turns there? The number of teeth drawn is for illustration.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "ترسان متعشقان: ترس عمود الكامات له ضعف أسنان ترس عمود المرفق. نسبة الأسنان 1:2.",
+     "text_en": "Two meshed gears: the camshaft gear has twice the teeth of the crankshaft gear. The teeth ratio is 1:2."
+    },
+    {
+     "at": 0.12,
+     "show": 0.34,
+     "text": "أدر عمود المرفق دورة كاملة. الأسنان تمر سناً مقابل سن، فلا يكمل الترس الكبير إلا نصف دورة.",
+     "text_en": "Turn the crankshaft through one full turn. The teeth pass one for one, so the large gear completes only half a turn."
+    },
+    {
+     "at": 0.36,
+     "show": 0.57,
+     "text": "أدره دورة ثانية: الآن يكمل عمود الكامات دورته الأولى. نسبة الدورات 2:1، مقلوب نسبة الأسنان.",
+     "text_en": "Turn it a second time: now the camshaft completes its first turn. The turns ratio is 2:1, the inverse of the teeth ratio."
+    },
+    {
+     "at": 0.59,
+     "show": 0.83,
+     "text": "دورتان أخريان للمرفق ودورة أخرى للكامات: 4:2. تضاعف العددان معاً وبقيت النسبة نفسها.",
+     "text_en": "Two more turns of the crankshaft and one more of the camshaft: 4:2. Both numbers doubled and the ratio stayed the same."
+    },
+    {
+     "at": 0.86,
+     "show": 0.99,
+     "text": "نسبتان متساويتان، أي تناسب. اضرب على القطرين: 2 في 2 يساوي 1 في 4.",
+     "text_en": "Two equal ratios make a proportion. Multiply along the diagonals: 2 times 2 equals 1 times 4."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: عمود المرفق وعمود الكامات داخل المحرك",
+   "label_en": "Show on the aircraft: the crankshaft and the camshaft inside the engine",
+   "parts": [
+    "crankshaft",
+    "camshaft"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "التناسب: نسبتان متساويتان",
+   "heading_en": "A proportion: two equal ratios",
+   "text": "إذا تساوت نسبتان سُمّي ذلك تناسباً (Proportion). خذ خزاناً واحداً من 172S: القابل للاستعمال منه {{fact:fuel.usable_per_tank}} من أصل {{fact:fuel.per_tank}}. وفي الخزانين معاً {{fact:fuel.usable}} من أصل {{fact:fuel.total}}. النسبة نفسها، لأن الكميتين تضاعفتا معاً.\n\nوفي كل تناسب يتساوى حاصلا الضرب المتقاطع. فإذا عرفت ثلاثة أعداد عرفت الرابع: اضرب العددين المعلومين المتقابلين على القطر، ثم اقسم على الثالث. مثال كتاب الفني العام: طائرة قطعت {{fact:ex.trip_short}} واستهلكت {{fact:ex.trip_short_fuel}}. كم تحتاج لتقطع {{fact:ex.trip_long}}؟ المسافة الطويلة تساوي القصيرة مضروبة في اثنين ونصف، فاضرب الوقود في اثنين ونصف أيضاً: {{fact:ex.trip_long_fuel}}.",
+   "text_en": "When two ratios are equal, that is called a proportion. Take one tank of the 172S: {{fact:fuel.usable_per_tank}} of it is usable out of {{fact:fuel.per_tank}}. In both tanks together it is {{fact:fuel.usable}} out of {{fact:fuel.total}}. The ratio is the same, because both quantities doubled together.\n\nIn every proportion the two cross products are equal. So if you know three of the numbers, you know the fourth: multiply the two known numbers that face each other along the diagonal, then divide by the third. The General handbook's example: an airplane flew {{fact:ex.trip_short}} and used {{fact:ex.trip_short_fuel}}. How much does it need for {{fact:ex.trip_long}}? The distance is two and a half times as long, so the fuel is two and a half times as much: {{fact:ex.trip_long_fuel}}."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تبني تناسباً بلا خطأ",
+   "title_en": "How to set up a proportion without a mistake",
+   "items": [
+    "اكتب الكمية نفسها في السطر نفسه: المسافات فوق، والوقود تحت.",
+    "اكتب كل حالة في عمودها: الرحلة المعروفة في عمود، والمطلوبة في عمود.",
+    "اضرب العددين المعلومين على القطر، ثم اقسم على العدد الثالث.",
+    "اسأل: هل كان يجب أن يكبر الجواب أم يصغر؟ ثم انظر هل حدث ذلك."
+   ],
+   "items_en": [
+    "Write the same quantity on the same line: distances above, fuel below.",
+    "Write each case in its own column: the known trip in one, the wanted trip in the other.",
+    "Multiply the two known numbers on the diagonal, then divide by the third number.",
+    "Ask: should the answer have grown or shrunk? Then see whether it did."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "التناسب يصدق ما دام المعدل ثابتاً",
+   "title_en": "A proportion holds only while the rate is constant",
+   "text": "مثال الوقود يفترض معدلاً واحداً للرحلتين. في الطيران الحقيقي يتغير الاستهلاك مع الصعود والقدرة والرياح، فلا تخطط لرحلة بهذه الطريقة. التخطيط الصحيح في الدرس P043.",
+   "text_en": "The fuel example assumes one rate for both trips. In real flying the consumption changes with the climb, the power and the wind, so do not plan a flight this way. Correct planning is in lesson P043."
+  },
+  {
+   "type": "text",
+   "heading": "النسبة المئوية: من ماذا؟",
+   "heading_en": "Percentage: of what?",
+   "text": "النسبة المئوية (Percentage) نسبة مقامها مئة: كم جزءاً من كل مئة. اقسم الجزء على الكل ثم اضرب في مئة. وقود 172S القابل للاستعمال: 53 ÷ 56 يساوي نحو 0.946، أي نحو خمسة وتسعين جزءاً من كل مئة.\n\nوالسؤال الذي ينساه المبتدئ هو: مئة من ماذا؟ عندما يفتح باب الهواء البديل والخانق مفتوح بالكامل يفقد المحرك نحو {{fact:induction.alt_air_power_loss}} من قدرته. هذا عُشر القدرة، وليس عشرة أحصنة.",
+   "text_en": "A percentage is a ratio whose denominator is one hundred: how many parts of every hundred. Divide the part by the whole, then multiply by a hundred. The usable fuel of the 172S: 53 ÷ 56 is about 0.946, or about ninety-five parts of every hundred.\n\nThe question a beginner forgets is: a hundred of what? When the alternate air door opens at full throttle, the engine loses about {{fact:induction.alt_air_power_loss}} of its power. That is a tenth of the power, not ten horsepower."
+  },
+  {
+   "type": "check",
+   "q_ar": "نقص مقدار من 100 بعُشره، ثم زاد الناتج بعُشره. هل عاد إلى 100؟",
+   "q_en": "A quantity of 100 drops by a tenth, then the result grows by a tenth. Is it back at 100?",
+   "a_ar": "لا. نزل إلى 90، وعُشر التسعين 9 لا 10، فوصل إلى 99. تغيّر الكل فتغيّر معنى العُشر.",
+   "a_en": "No. It fell to 90, and a tenth of ninety is 9, not 10, so it reached 99. The whole changed, so the tenth changed with it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الأخطاء الشائعة أربعة: قلب ترتيب النسبة، والقسمة قبل توحيد الوحدة، وظن أن الترس الأكبر أسرع، وحساب النسبة المئوية من كل غير الكل المقصود.\n\nالخلاصة: النسبة مقارنة بالقسمة لكميتين من النوع نفسه. ونسبة السرعات مقلوب نسبة الأسنان. وفي التناسب يتساوى حاصلا الضرب المتقاطع. والنسبة المئوية أجزاء من مئة، فاسأل دائماً: من ماذا؟",
+   "text_en": "There are four common mistakes: reversing the order of the ratio, dividing before the units are the same, thinking that the larger gear is faster, and taking a percentage of a whole other than the one that is meant.\n\nIn short: a ratio compares two quantities of the same kind by division. The speed ratio is the inverse of the teeth ratio. In a proportion the two cross products are equal. A percentage is parts of a hundred, so always ask: of what?"
+  }
+ ],
+ "key_terms": [
+  "ratio",
+  "proportion",
+  "percentage",
+  "gear_ratio",
+  "crankshaft",
+  "camshaft",
+  "four_stroke_cycle",
+  "usable_fuel",
+  "unusable_fuel"
+ ],
+ "facts_used": [
+  "fuel.total",
+  "fuel.usable",
+  "fuel.unusable",
+  "fuel.usable_per_tank",
+  "fuel.per_tank",
+  "ex.trip_short",
+  "ex.trip_short_fuel",
+  "ex.trip_long",
+  "ex.trip_long_fuel",
+  "induction.alt_air_power_loss"
+ ],
+ "parts": [
+  "crankshaft",
+  "camshaft",
+  "engine_io360",
+  "fuel_tank"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ترس صغير يدير ترساً كبيراً، ونسبة أسنان الصغير إلى الكبير 3:5. ما نسبة سرعة الصغير إلى سرعة الكبير؟",
+   "q_en": "A small gear drives a large one, and the teeth ratio of the small to the large is 3:5. What is the ratio of the small gear's speed to the large gear's speed?",
+   "choices_ar": [
+    "3:5",
+    "5:3",
+    "1:1",
+    "9:25"
+   ],
+   "choices_en": [
+    "3:5",
+    "5:3",
+    "1:1",
+    "9:25"
+   ],
+   "answer": 1,
+   "explain_ar": "نسبة السرعات مقلوب نسبة الأسنان، فالترس الأقل أسناناً أسرع.",
+   "explain_en": "The speed ratio is the inverse of the teeth ratio, so the gear with fewer teeth is faster."
+  },
+  {
+   "q_ar": "في التناسب 3:4 = X:12، ما قيمة X؟",
+   "q_en": "In the proportion 3:4 = X:12, what is X?",
+   "choices_ar": [
+    "16",
+    "11",
+    "8",
+    "9"
+   ],
+   "choices_en": [
+    "16",
+    "11",
+    "8",
+    "9"
+   ],
+   "answer": 3,
+   "explain_ar": "اضرب 3 في 12 فيكون 36، ثم اقسم على 4 فيكون 9.",
+   "explain_en": "Multiply 3 by 12, which is 36, then divide by 4, which is 9."
+  },
+  {
+   "q_ar": "دار عمود الكامات خمس دورات. كم دورة دار عمود المرفق؟",
+   "q_en": "The camshaft has made five turns. How many turns has the crankshaft made?",
+   "choices_ar": [
+    "عشر دورات",
+    "خمس دورات",
+    "دورتين ونصفاً",
+    "عشرين دورة"
+   ],
+   "choices_en": [
+    "Ten turns",
+    "Five turns",
+    "Two and a half turns",
+    "Twenty turns"
+   ],
+   "answer": 0,
+   "explain_ar": "يدور عمود الكامات بنصف سرعة عمود المرفق، فكل دورة له تقابل دورتين للمرفق.",
+   "explain_en": "The camshaft turns at half the crankshaft's speed, so each of its turns matches two turns of the crankshaft."
+  },
+  {
+   "q_ar": "ما نسبة ثلاثة أقدام إلى أربعة إنشات؟",
+   "q_en": "What is the ratio of three feet to four inches?",
+   "choices_ar": [
+    "3:4",
+    "4:3",
+    "9:1",
+    "12:1"
+   ],
+   "choices_en": [
+    "3:4",
+    "4:3",
+    "9:1",
+    "12:1"
+   ],
+   "answer": 2,
+   "explain_ar": "وحّد الوحدة أولاً: ثلاثة أقدام هي ستة وثلاثون إنشاً. النسبة 36:4، وبعد التبسيط 9:1.",
+   "explain_en": "Bring them to one unit first: three feet are thirty-six inches. The ratio is 36:4, which reduces to 9:1."
+  },
+  {
+   "q_ar": "قال زميلك: «فقد المحرك عُشر قدرته». ما أول ما تحتاج أن تعرفه لتحسب الفقد بالأحصنة؟",
+   "q_en": "Your colleague says: \"The engine lost a tenth of its power.\" What do you need to know first to work out the loss in horsepower?",
+   "choices_ar": [
+    "عدد الأسطوانات",
+    "كمية الوقود في الخزانين",
+    "القدرة التي حُسب العُشر منها",
+    "عدد شفرات المروحة"
+   ],
+   "choices_en": [
+    "The number of cylinders",
+    "The amount of fuel in the tanks",
+    "The power from which the tenth is taken",
+    "The number of propeller blades"
+   ],
+   "answer": 2,
+   "explain_ar": "العُشر نسبة، ولا يصير أحصنة إلا إذا عرفت الكل الذي يؤخذ منه.",
+   "explain_en": "A tenth is a ratio; it becomes horsepower only when you know the whole from which it is taken."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 3, p. 3-7, 3-8, 3-10"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-20, Figure 1-28 (cam drive, opposed engine)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1 and Section 7 (fuel quantities, alternate air)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسافتا الرحلتين والوقود المستهلك في مثال التناسب.",
+   "reason": "ex.trip_short, ex.trip_short_fuel, ex.trip_long, ex.trip_long_fuel (facts.d/E112.json): the worked example of FAA-H-8083-30B p. 3-8 and 3-10; arithmetic checked (750 × 24 ÷ 300 = 60)."
+  },
+  {
+   "claim_ar": "طريقة وصل التروس بين عمود المرفق وعمود الكامات في محرك 172S: مباشرة أم بترس وسيط.",
+   "reason": "FAA-H-8083-32B p. 1-20 and Figure 1-28 show a direct mesh on opposed engines in general and always half speed. Whether this engine model has an intermediate (idler) gear was not confirmed at the maker's parts catalogue; the lesson claims only the half speed."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

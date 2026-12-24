@@ -1,0 +1,97 @@
+{
+ "id": "strut_fairing_upper",
+ "no": 102,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "الغطاء الانسيابي العلوي للدعامة",
+ "name_en": "Upper strut fairing",
+ "function_ar": "غطاء انسيابي صغير يلف التقاء الدعامة بالسطح السفلي للجناح، فيمر الهواء حول الوصلة بنعومة.",
+ "function_en": "A small streamlined cover around the joint between the strut and the lower wing surface, so the air passes smoothly around the fitting.",
+ "description_ar": "الغطاء الانسيابي العلوي للدعامة (Upper strut fairing, ATA 57) يلبس الطرف العلوي للدعامة حيث تلتقي بأسفل الجناح. داخل هذا الركن وصلة فيها حواف وبراغٍ، ولو بقيت مكشوفة لاضطرب الهواء خلفها وزادت المقاومة. الغطاء يتسع تدريجياً من مقطع الدعامة حتى يلامس قشرة الجناح، فيصير الركن الحاد منحنى ناعماً. وهو غطاء فقط: الحمل بين الجناح والدعامة تنقله الوصلة وبراغيها. من هنا قاعدتان: لا تستند إليه ولا تعلّق عليه شيئاً، ولا تحكم على الوصلة من شكله الخارجي. والماء والأوساخ قد تدخل من حافته وتبقى حول الوصلة، فيُرفع في الفحص لرؤية ما تحته. مثال من الورشة: لاحظ الفني خطاً داكناً يخرج من حافة الغطاء على سطح الجناح. لم يمسحه ويمضِ، بل رفع الغطاء وفحص الوصلة أولاً.",
+ "description_en": "The upper strut fairing (ATA 57) fits over the top end of the strut where it meets the underside of the wing. Inside this corner is a fitting with edges and bolts; if it were left bare, the air behind it would be disturbed and drag would rise. The fairing widens gradually from the section of the strut until it touches the wing skin, so the sharp corner becomes a smooth curve. It is only a cover: the fitting and its bolts carry the load between the wing and the strut. Two rules follow: do not lean on it or hang anything from it, and do not judge the fitting by the look of the cover. Water and dirt may enter at its edge and stay around the fitting, so it is removed during an inspection to see what is under it. A shop example: a technician noticed a dark line coming from the edge of the fairing on the wing surface. He did not wipe it off and move on; he removed the fairing and inspected the fitting first.",
+ "location_ar": "تحت كل جناح، حول الطرف العلوي للدعامة عند التقائها بالسطح السفلي للجناح.",
+ "location_en": "Under each wing, around the top end of the strut where it meets the lower surface of the wing.",
+ "mesh_nodes": [
+  "strut_fairing_upper"
+ ],
+ "camera": {
+  "pos": [
+   0.74,
+   1.46,
+   3.01
+  ],
+  "target": [
+   0.32,
+   1.87,
+   2.51
+  ]
+ },
+ "explode": [
+  0,
+  -0.25,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الغطاء ثابت وأن مساميره موجودة، وهزّه بيدك برفق بحثاً عن ارتخاء.",
+  "ابحث عن شقوق حول ثقوب المسامير وعند الحافة الملامسة للجناح.",
+  "ارفعه حين تطلب بطاقة العمل ذلك، وافحص وصلة الدعامة بالجناح: البراغي وتأمينها، والتآكل، والشقوق.",
+  "نظّف المكان وجففه قبل إعادته، وتأكد أن حافته لا تحك قشرة الجناح."
+ ],
+ "inspection_en": [
+  "Make sure that the fairing is secure and its screws are present, and move it gently by hand to look for looseness.",
+  "Look for cracks around the screw holes and at the edge that touches the wing.",
+  "Remove it when the work card calls for it, and inspect the strut-to-wing fitting: the bolts and their safetying, corrosion, and cracks.",
+  "Clean and dry the area before refitting it, and make sure that its edge does not rub the wing skin."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي ارفع نظرك إلى أعلى الدعامة: غطاء مائل أو ناقص مسمار يُبلَّغ للصيانة.",
+  "أي أثر داكن أو سائل يخرج من حافة الغطاء يستحق سؤالاً قبل الطيران.",
+  "لا تربط حبل التثبيت حول الدعامة ولا فوق الغطاء؛ مكانه حلقة ربط الجناح."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around, look up at the top of the strut: a crooked fairing or a missing screw is reported to maintenance.",
+  "Any dark or wet trace coming from the edge of the fairing deserves a question before the flight.",
+  "Do not tie the rope around the strut or over the fairing; it goes on the wing tie-down ring."
+ ],
+ "related": [
+  "wing_strut",
+  "strut_fairing_lower",
+  "wing_tiedown_ring",
+  "wing_root_fairing",
+  "wing_skin"
+ ],
+ "lessons": [
+  "E040",
+  "E045",
+  "E033",
+  "P010",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-10"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-8; Chapter 8, p. 8-11"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على الطرف العلوي لدعامة 172S غطاء انسيابي يتسع حتى يلامس قشرة الجناح وتثبته مسامير.",
+   "reason": "كتاب AF يقول إن لكثير من الدعامات ووصلاتها أغطية، ودليل المعلومات يثبت وصلة الدعامة بالجناح ولا يصف الغطاء. شكلها وعدد مساميرها على المجسّم من اختيار الرسم؛ يُطابق مع دليل الصيانة أو كتالوج قطع الهيكل أو صور الطائرة."
+  }
+ ]
+}

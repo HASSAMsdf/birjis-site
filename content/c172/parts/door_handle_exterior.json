@@ -1,0 +1,106 @@
+{
+ "id": "door_handle_exterior",
+ "no": 138,
+ "section": 1,
+ "group": "O",
+ "ata": "52",
+ "name_ar": "مقبض الباب الخارجي",
+ "name_en": "Exterior door handle",
+ "function_ar": "مقبض غائر قرب الحافة الخلفية لكل باب، تسحبه من طرفه الأمامي إلى الخارج فيتحرر المزلاج وينفتح الباب.",
+ "function_en": "A recessed handle near the rear edge of each door: you pull its front end outward, the latch releases and the door opens.",
+ "description_ar": "المقبض الخارجي (Exterior door handle, ATA 52) يفتح باب المقصورة من الساحة. هو غائر في سطح الباب حتى لا يبرز في الهواء، ومكانه تحت النافذة قرب الحافة الخلفية. تدخل أصابعك عند طرفه الأمامي وتسحبه إلى الخارج فيتحرر المزلاج. وفيه قاعدة خاصة بهذا الطراز يذكرها دليل المعلومات: يبقى المقبض خارجاً ما دام الباب مفتوحاً، ولا يُدفع إلى مكانه إلا بعد أن يُغلق الباب تماماً. أما القفل بالمفتاح فعلى الباب الأيسر وحده. لذلك تُقفل الطائرة بترتيب: الباب الأيمن من الداخل بمقبضه الداخلي، ثم يُغلق الأيسر ويُقفل بمفتاح التشغيل. والمقبض الداخلي قطعة أخرى لها ثلاثة أوضاع: فتح وإغلاق وقفل. مثال من الساحة: خرج راكب ورأى المقبض بارزاً والباب مفتوح، فدفعه ليرتبه ثم صفق الباب. ارتد الباب لأن المزلاج لم يكن في وضع الدخول. الحل ليس صفقة أقوى: اسحب المقبض، أغلق الباب، ثم اخفض المقبض.",
+ "description_en": "The exterior door handle (ATA 52) opens the cabin door from the ramp. It is recessed in the door's surface so that it does not stick out into the airflow, and it is below the window near the rear edge. You put your fingers in at its front end and pull it outward, and the latch releases. It has a rule particular to this model that the Information Manual gives: the handle stays out as long as the door is open, and it is pushed back into place only after the door is fully shut. The key lock is on the left door only. So the airplane is locked in an order: the right door from inside with its inside handle, then the left door is closed and locked with the ignition key. The inside handle is another part, with three positions: open, close and lock. A ramp example: a passenger got out, saw the handle sticking out with the door open, pushed it in to tidy it and then slammed the door. The door bounced back because the latch was not in the position to enter. The answer is not a harder slam: pull the handle, close the door, then lower the handle.",
+ "location_ar": "على السطح الخارجي لكل باب من بابي المقصورة، تحت النافذة وقرب الحافة الخلفية؛ والقفل بالمفتاح على الباب الأيسر وحده.",
+ "location_en": "On the outer surface of each of the two cabin doors, below the window and near the rear edge; the key lock is on the left door only.",
+ "mesh_nodes": [
+  "door_handle_exterior"
+ ],
+ "camera": {
+  "pos": [
+   -0.09,
+   1.36,
+   0.98
+  ],
+  "target": [
+   -0.19,
+   1.23,
+   0.56
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.2
+ ],
+ "inspection_ar": [
+  "شغّل المقبض والباب مفتوح: يخرج ويعود بسلاسة، ولا يعلق ولا يبقى مرتخياً.",
+  "أغلق الباب وتأكد أن المقبض ينزل مع السطح كاملاً: المقبض البارز يعني مزلاجاً لم يدخل.",
+  "افحص المقبض ومحوره وتجويفه بحثاً عن الشقوق والتآكل والأوساخ والجليد التي تمنع حركته.",
+  "جرّب قفل المفتاح على الباب الأيسر، ثم تأكد أن الباب الأيمن يُقفل ويُفتح بمقبضه الداخلي."
+ ],
+ "inspection_en": [
+  "Work the handle with the door open: it comes out and goes back smoothly, and neither sticks nor stays loose.",
+  "Close the door and make sure the handle lies fully flush with the surface: a handle that stands out means a latch that has not engaged.",
+  "Inspect the handle, its pivot and its recess for cracks, corrosion, and dirt or ice that stops its movement.",
+  "Try the key lock on the left door, then make sure the right door locks and unlocks with its inside handle."
+ ],
+ "pilot_notes_ar": [
+  "لا تدفع المقبض إلى الداخل قبل أن يُغلق الباب تماماً، وعلّم الراكب ذلك.",
+  "بعد الإغلاق اقفل البابين بالمقبض الداخلي قبل الطيران، ثم ادفعهما بيدك.",
+  "إن انفتح باب في الطيران فقد الطائرة أولاً ولا تفك حزامك لتصل إليه، ثم اتبع إجراء دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Do not push the handle in before the door is fully shut, and teach your passenger the same.",
+  "After closing, lock both doors with the inside handle before the flight, then push on them with your hand.",
+  "If a door opens in flight, fly the airplane first and do not unfasten your belt to reach it, then follow the procedure in your airplane's handbook."
+ ],
+ "related": [
+  "cabin_door",
+  "door_hinge",
+  "door_stop",
+  "door_window"
+ ],
+ "lessons": [
+  "P018",
+  "E043",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7 (entrance doors and cabin windows)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1 (figure 1-1) and Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6 (figure 6-4)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18 (door opening in flight)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المقبض وتجويفه ومقاسهما.",
+   "reason": "المكان والشكل العام من رسمَي دليل المعلومات (figure 1-1 وfigure 6-4)، والمقاس مقدَّر منهما بالعين؛ يُطابق مع صور الطائرة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "مكان قفل المفتاح على الباب الأيسر.",
+   "reason": "دليل المعلومات يثبت القفل على الباب الأيسر وحده ولا يحدد مكانه، فلم يُرسم على المجسّم."
+  },
+  {
+   "claim_ar": "ارتداد الباب إذا دُفع المقبض وهو مفتوح.",
+   "reason": "الدليل ينهى عن دفع المقبض قبل الإغلاق ولا يشرح ما يحدث؛ التفسير يُطابق مع دليل الصيانة."
+  }
+ ]
+}

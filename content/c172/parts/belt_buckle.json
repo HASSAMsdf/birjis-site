@@ -1,0 +1,111 @@
+{
+ "id": "belt_buckle",
+ "no": 198,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "إبزيم حزام الأمان",
+ "name_en": "Seat belt buckle",
+ "function_ar": "القفل المعدني الذي يدخل فيه لسان الحزام فيثبت حزام الحوض والكتف معاً، ويُفتح بحركة واحدة.",
+ "function_en": "The metal lock that takes the belt's link and holds the lap belt and shoulder harness together, and opens in one movement.",
+ "description_ar": "إبزيم حزام الأمان (Seat belt buckle, ATA 25) هو نقطة القفل في الحزام. تمسك لسان الحزام (Link) بيد واحدة، وتسحبه أمام جسمك، وتدخله في الإبزيم حتى تسمع صوت القفل. لسان واحد يحمل حزام الحوض وحزام الكتف معاً، فإذا فتحت الإبزيم تحررت منهما معاً. ولفتحه طريقتان حسب نوع الإبزيم: ترفع لسان التحرير فيه، أو تضغط زر التحرير. لذلك انظر إلى إبزيم طائرتك قبل أن تشرحه لراكب. وفي رسم الدليل يقف إبزيم كل مقعد أمامي عند الورك من جهة الباب. لأحزمة الطائرات شرط يفرقها عن غيرها: وسيلة القفل معدن على معدن ومن نوع معتمد. مثال من الورشة: إبزيم يقفل مرة ولا يقفل مرة. قد يكون فيه فتات أو قطعة صغيرة تمنع اللسان من الدخول كاملاً. ينظفه الفني ويجربه مرات، وإن بقي الشك فالحزام يُستبدل ولا يُصلح باجتهاد.",
+ "description_en": "The seat belt buckle (ATA 25) is the belt's locking point. You hold the belt's link with one hand, draw it across your body, and push it into the buckle until you hear it snap. One link carries the lap belt and the shoulder harness together, so when you open the buckle you are free of both. It opens in one of two ways, depending on the type of buckle: you lift its release latch, or you press its release button. So look at the buckle in your airplane before you explain it to a passenger. In the manual's drawing, the buckle of each front seat stands at the hip on the door side. Airplane belts have a condition that sets them apart: the latching device is metal to metal and of an approved type. A shop example: a buckle locks one time and not the next. There may be crumbs in it, or a small object that keeps the link from going in fully. The technician cleans it and tries it several times, and if doubt remains the belt is replaced, not repaired by guesswork.",
+ "location_ar": "عند ورك الجالس في كل مقعد، وفي المقعدين الأماميين من جهة الباب.",
+ "location_en": "At the occupant's hip on every seat, and on the door side for the two front seats.",
+ "mesh_nodes": [
+  "belt_buckle"
+ ],
+ "camera": {
+  "pos": [
+   0.11,
+   1.36,
+   0.18
+  ],
+  "target": [
+   0.01,
+   0.89,
+   0.47
+  ]
+ },
+ "explode": [
+  0,
+  0.25,
+  0
+ ],
+ "inspection_ar": [
+  "أدخل اللسان وأخرجه عدة مرات: يقفل بصوت واضح كل مرة، ولا يخرج حين تشده بقوة.",
+  "جرّب التحرير: يفتح بسهولة من أول حركة، ويرجع الزر أو اللسان إلى مكانه.",
+  "افحص اللسان والإبزيم: لا شق ولا انثناء ولا صدأ ولا حافة حادة تقطع النسيج.",
+  "افحص النسيج عند الإبزيم وعند نقطة التثبيت: التنسّل علامة اهتراء، والحزام المتنسّل لا يُعتمد عليه.",
+  "تأكد من وجود علامة TSO على الحزام، وأن أي بديل من نوع معتمد لهذه الطائرة."
+ ],
+ "inspection_en": [
+  "Push the link in and take it out several times: it locks with a clear sound each time and does not come out when you pull hard.",
+  "Try the release: it opens easily on the first movement, and the button or latch returns to its place.",
+  "Inspect the link and the buckle: no crack, no bend, no rust, and no sharp edge that could cut the webbing.",
+  "Inspect the webbing at the buckle and at the attachment point: fraying is a sign of wear, and a frayed belt cannot be relied on.",
+  "Make sure the TSO marking is on the belt, and that any replacement is of a type approved for this airplane."
+ ],
+ "pilot_notes_ar": [
+  "بعد القفل دع الحزام يرجع إلى لفّافه حتى يلتصق بالخصر منخفضاً. وإن بقي يخرج منه أكثر مما يسمح به دليل الطائرة، فهذا الحزام لا يناسب جسم الراكب.",
+  "قبل التشغيل دع كل راكب يربط الإبزيم ويفتحه بنفسه مرة.",
+  "تأكد أن الملابس أو سلك السماعة لم يدخل مع اللسان في الإبزيم.",
+  "تمرّن أن تجد الإبزيم وتفتحه دون أن تنظر إليه."
+ ],
+ "pilot_notes_en": [
+  "After it locks, let the belt go back into its retractor until it sits low and snug on the waist. If more of it still comes out than the airplane's manual allows, this belt does not suit the passenger's size.",
+  "Before engine start, have each passenger fasten and open the buckle once by themselves.",
+  "Make sure clothing or the headset cord did not go into the buckle with the link.",
+  "Practice finding the buckle and opening it without looking at it."
+ ],
+ "related": [
+  "safety_belts",
+  "inertia_reel",
+  "pilot_seat",
+  "front_passenger_seat",
+  "rear_seat"
+ ],
+ "lessons": [
+  "P018",
+  "P071",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-15 and 7-17; Figure 7-4, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-23 and 7-24; Figure 7-4, p. 7-25"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, par. 9-46 b, p. 9-37"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "إبزيم المقعد الأمامي من جهة الباب.",
+   "reason": "من Figure 7-4 في الدليلين؛ النص لا يذكر الجهة، وقد تختلف طائرة رُكّب فيها حزام آخر."
+  },
+  {
+   "claim_ar": "مكان إبزيمي المقعد الخلفي.",
+   "reason": "لا يظهر في المصدر، ولذلك لم يُرسما في المجسّم."
+  },
+  {
+   "claim_ar": "شكل الإبزيم المرسوم ولون زره.",
+   "reason": "رُسم نوع الزر من نوعين يذكرهما الدليل؛ اللون للتوضيح والمقاسات تقريبية."
+  }
+ ]
+}

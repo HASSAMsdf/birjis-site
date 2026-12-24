@@ -4,12 +4,12 @@
    2D drawing and thumbnails, HUD, MCDU tab, AMM note, the flight refusal, the library groups (its cockpit tab: 186k).
    Numbers shown to the student come only from verified C7D facts. GEO.c172 (the model's box) is internal: camera, explode scale
    and hangar size, never printed. The model's axes: v2 +X forward, +Y up, +Z right; the app's: nose at -z, +x right, wheels on y=0. */
-const C7_SYS={A:"struct",C:"struct",B:"sys",L:"sys",M:"sys",D:"ctrl",E:"gear",F:"power",G:"power",I:"power",J:"power",K:"power",H:"fuel"};
+const C7_SYS={A:"struct",C:"struct",B:"sys",L:"sys",M:"sys",D:"ctrl",E:"gear",F:"power",G:"power",I:"power",J:"power",K:"power",H:"fuel",N:"struct",O:"struct",Q:"struct",R:"gear",S:"sys",T:"sys"};
 const C7_IDS=[];   /* c7_<id> in catalog order */
 /* the catalog groups' titles in English (the catalog has group_title_ar only; the library and the card name the group in English) */
 const C7_GRP_EN={A:"Airframe",B:"Doors, windows and cabin",C:"Empennage (tail group)",D:"Flight controls",E:"Landing gear and brakes",F:"Engine",
   G:"Lubrication system",H:"Fuel and injection system",I:"Induction, exhaust and cooling",J:"Ignition and starting",K:"Propeller",L:"Electrical system",
-  M:"Instruments, avionics and safety"};
+  M:"Instruments, avionics and safety",N:"Wing, seen from outside",O:"Fuselage, seen from outside",Q:"Tail, seen from outside",R:"Landing gear, seen from outside",S:"Seats and cabin",T:"Instrument panel and controls"};
 /* a verified fact as text ("180 BHP"), or "" (a fact that waits for review is never shown) */
 function c7Fact(k){ try{ const f=C7D.facts[k]; return f&&f.status==="verified"?C7R.factText(f):""; }catch(e){ return ""; } }
 /* parts of the Home tiles and the cinematic Home: the parts of the aircraft the site shows (the Cessna's 100 while it is the only one) */
@@ -99,7 +99,7 @@ const C7_EXP={wing:[0,0.2,1.5],wing_strut:[0,-0.1,0.75],engine_io360:[1.2,0,0],p
 const C7_EXW=new Set(["fuel_tank","fuel_filler_cap","bellcrank"]);   /* drawn on both sides, out in the wing: each half goes with its wing */
 const C7_EXS=new Set(["wing_strut","cabin_door"]);                   /* drawn on both sides: each half goes out to its own side */
 /* (E5) the model's thin pieces laid on another surface (mesh names): drawn with a polygon offset */
-const C7_DECAL=/^(belly_stripe|side_stripe_[rl]|windshield_mesh|door_windows|door_seams|fuselage_seams|rudder_stripe|air_inlets)$/;
+const C7_DECAL=/^(belly_stripe|side_stripe|windshield_mesh|door_windows|door_seams|fuselage_seams|rudder_stripe|air_inlets)$/;
 const C7_EXR=new Set(["pitot_static","control_cable","turnbuckle","fuel_sampler_drain","fuel_vent_line","fuel_lines"]);   /* from the fuselage out into the wing (a part id or a mesh name) */
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
    resets them each frame); hinges from the model's pivot groups; the trim tab rides on the elevator; prepAnim gives the pivots */
@@ -179,7 +179,7 @@ function c7BuildAircraft(opt){
   const PL=0.35, pgC={};
   const pgDir=q=>{ const k=q.userData.part_id; if(!pgC[k]){ const e=exOf(q); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
   const pgOf=(o,pid)=>{ const r=[]; for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(k&&PARTS["c7_"+k]){ const v=pgDir(q); r.push(["c7_"+k,v.x,v.y,v.z]); } } return r; };
-  const W=new T.Matrix4(), riders=[];
+  const W=new T.Matrix4(), riders=[], small=[], decal=[];
   M.root.traverse(o=>{
     if(!o.isMesh) return;
     let pid=o.userData.part; if(!M.parts[pid]) pid=o.name==="panel_body"?"g1000_displays_gi275":null;   /* the panel body carries the displays */
@@ -187,8 +187,9 @@ function c7BuildAircraft(opt){
     const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay,C7_DECAL.test(o.name)), pg=pgOf(o,pid), pv=pivOf(o), own=pv&&pOf(pv);
     pieces(o,pid,o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld))).forEach(([g,d])=>{
       const m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg};
-      m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);
-      if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id]); return; }   /* the trim tab turns with the elevator */
+      m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m); if(/_stripe$|_seams$|^cowl_belly$/.test(o.name)) decal.push(m);
+      if(M.parts[pid]&&M.parts[pid].userData.detail){ g.computeBoundingBox(); small.push([m,g.boundingBox.getCenter(new T.Vector3()),M.parts[pid].userData.focus[3],pg.map(q=>q[0])]); }
+      if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id,pv.userData.side===-1]); return; }   /* the trim tab turns with the elevator */
       if(pv){ const w=new T.Vector3().setFromMatrixPosition(pv.matrixWorld).applyMatrix4(A), ax=(pv.userData.hinge==="y"?new T.Vector3(0,1,0):new T.Vector3(0,0,1)).transformDirection(pv.matrixWorld).transformDirection(ROT);
         if(pv.userData.side===-1){ ax.negate(); u.mirror=true; u.dir[0]=-u.dir[0]; }   /* the left surface follows the airliners' mirror rule: a diff surface (aileron) deflects the other way, a flap the same way; moveParts mirrors dir[0] back */
         u.piv=[w.x,w.y,w.z]; u.hinge=[[w.x,w.y,w.z],[w.x+ax.x,w.y+ax.y,w.z+ax.z]]; }
@@ -198,7 +199,7 @@ function c7BuildAircraft(opt){
   });
   prepAnim(B);
   const rid=[];
-  riders.forEach(([m,hid])=>{ const host=(B.byId[hid]||[]).find(h=>h.parent===B.root); if(!host){ B.root.add(m); return; }
+  riders.forEach(([m,hid,mir])=>{ const L=(B.byId[hid]||[]).filter(h=>h.parent===B.root), host=L.find(h=>!!h.userData.mirror===mir)||L[0]; if(!host){ B.root.add(m); return; }
     const p=host.userData.P||[0,0,0]; m.geometry.translate(-p[0],-p[1],-p[2]); m.userData.child=true; m.userData.cf=true; host.add(m); rid.push(m); });
   /* a rider pulled by itself (the trim tab) comes off its host; pulled with its host's group it simply rides along (052 calls this
      each frame with the pulled values and the pull length) */
@@ -207,6 +208,14 @@ function c7BuildAircraft(opt){
     (u.pg||[]).forEach(q=>{ if(hp.some(z=>z[0]===q[0])) return; const v=pulled[q[0]]||0; if(v>nv){ nv=v; g=q; } });
     if(!g){ m.position.set(0,0,0); return; }
     rv.set(g[1],g[2],g[3]).multiplyScalar(nv*k).applyQuaternion(hq.copy(m.parent.quaternion).conjugate()); m.position.copy(rv); });
+  /* the small parts (site/v2/viewer/parts/): model.js chooseSmall says which are drawn: the ones big enough on the screen, and the one
+     chosen, isolated or taken off, or what is mounted on it. By the drawn layer (0), so the X-ray and the cockpit view (which use .visible and layer 1) are not undone; 052 calls it before each picture */
+  const sv=new T.Vector3(), rows=small.map(([m,c,z,q])=>{ m.geometry.computeBoundingBox(); m.geometry.boundingBox.getCenter(c); return {m,c,q,n:1,z,at:new T.Vector3(),near:false,on:false}; });
+  B.c7Near={}; Object.keys(M.parts).forEach(id=>{ const f=M.parts[id].userData.detail&&M.parts[id].userData.focus; if(f) B.c7Near["c7_"+id]=[new T.Vector3(f[0],f[1],f[2]).applyMatrix4(A),f[3]]; });
+  B.c7Small=(cam,h,s)=>{ const k=h/(2*Math.tan(cam.fov*Math.PI/360)), near=q=>q.some(i=>i===s.sel||(s.grp&&s.grp.indexOf(i)>=0)||(s.isolate&&s.isolate.has(i))||(s.pulled&&s.pulled.has(i)));
+    const L=rows.filter(r=>{ if(!r.m.visible||(r.m.layers.mask&2)) return false; r.near=near(r.q); r.at.copy(r.c).applyMatrix4(r.m.matrixWorld); return true; }); C7M.chooseSmall(L,cam,k,sv);
+    L.forEach(r=>{ if(r.on) r.m.layers.enable(0); else r.m.layers.disable(0); });
+    decal.forEach(m=>{ if(m.layers.mask&2) return; if(s.layer==="int") m.layers.disable(0); else m.layers.enable(0); }); };   /* the painted stripes and seam lines: an X-ray that looks through the skin does not draw them */
   /* a group part without meshes of its own (the engine) answers for its parts' meshes */
   Object.keys(kids).forEach(id=>{ const k="c7_"+id; if(!B.byId[k]) B.byId[k]=[].concat.apply([],kids[id].map(q=>B.byId[q]||[])); });
   return B;
@@ -250,6 +259,9 @@ function c7View(k){
       if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`;
       if(PAD[r[0]]&&!i) c7Pads(q,PAD[r[0]],small(r[1]).filter(o=>o[0]!==r[0]).map(o=>o[1])).forEach(s=>{ b[3]+=`<polygon class="hs hit pad" data-id="${id}" aria-hidden="true" style="${C7_PAD}" points="${s}"/>`; }); });
     reg.push([k,r[1],id]); if(r[1]!=="int") tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); });
+  /* the small parts (V.s): drawn only while chosen (app.html, .layer-sm), with a ring round each piece that is hard to see; found by the list, the search and the 3D view */
+  const sm=(V.s||[]).map(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return ""; rows.push([r[0],"sm"].concat(r.slice(1))); reg.push([k,"sm",id]);
+    return r.slice(1).map(q=>{ const b=c7Box(q); return `<polygon class="hs" data-id="${id}" data-sys="${p.sys}" aria-hidden="true" points="${q}"/>`+(Math.max(b[2]-b[0],b[3]-b[1])<24?`<circle class="hs line" data-id="${id}" aria-hidden="true" cx="${Math.round((b[0]+b[2])*5)/10}" cy="${Math.round((b[1]+b[3])*5)/10}" r="13" style="fill:none"/>`:""); }).join(""); }).join("");
   const ext=L.ext.join(""), int=L.int.join("");
   const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
   /* the drawing's viewBox is the aircraft plus a margin (the frame's empty band is not drawn), so the parts come out larger */
@@ -257,7 +269,7 @@ function c7View(k){
     for(let i=0;i+1<n.length;i+=2){ x0=Math.min(x0,n[i]); x1=Math.max(x1,n[i]); y0=Math.min(y0,n[i+1]); y1=Math.max(y1,n[i+1]); } }));
   if(gl) y1=Math.max(y1,V.gy);
   const vb=x1>x0&&y1>y0?[Math.max(0,x0-8),Math.max(0,y0-8),Math.min(V.w,x1+8)-Math.max(0,x0-8),Math.min(V.h,y1+8)-Math.max(0,y0-8)].map(v=>Math.round(v*10)/10).join(" "):`0 0 ${V.w} ${V.h}`;
-  return C7V[k]={svg:`<svg class="c7v" viewBox="${vb}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g></svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
+  return C7V[k]={svg:`<svg class="c7v" viewBox="${vb}" role="group" aria-label="${k==="plan"?"منظر علوي":"منظر جانبي"}">${gl}<g class="layer-ext">${ext}</g><g class="layer-int">${int}</g>${sm?`<g class="layer-sm">${sm}</g>`:""}</svg>`,reg,rows,thumbExt:tx,gl,w:V.w,h:V.h};
 }
 (function(){
   const oViews=views, oThumb=partThumb, oBest=bestView;
@@ -272,7 +284,7 @@ function c7View(k){
     const key="c172|"+id+"|"+view; if(THUMBS[key]!==undefined) return THUMBS[key];
     const V=c7View(view==="side"?"side":"plan"), r=V.rows.find(q=>"c7_"+q[0]===id);
     if(!r) return (THUMBS[key]="");
-    const hl=r[1]==="int"?r.slice(2).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
+    const hl=r[1]!=="ext"?r.slice(2).map(q=>`<polygon class="hs" data-id="${id}" points="${q}"/>`).join(""):"";
     /* a part too small to see at thumbnail size (every outline under 24 units across: the trim tab, the drains, a cap) gets a ring
        around each of its outlines */
     const bx=r.slice(2).map(q=>{ const n=q.split(/[ ,]/).map(Number), xs=n.filter((v,i)=>i%2===0), ys=n.filter((v,i)=>i%2===1);

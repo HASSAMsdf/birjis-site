@@ -1,0 +1,327 @@
+{
+ "id": "E107",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 107,
+ "title_ar": "مقاييس الحرارة والتمدد الحراري",
+ "title_en": "Temperature scales and thermal expansion",
+ "ata": [
+  "20",
+  "27",
+  "77"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تحوّل قراءة بين المئوي والفهرنهايت بالاتجاهين، وتختبر جوابك بنقطة تعرفها.",
+  "أن تفرّق بين درجة حرارة وفرق درجات عند التحويل.",
+  "أن تشرح لماذا يتغير شد كابلات التحكم بين الصيف والشتاء.",
+  "أن تصف كيف يصنع معدنان ملتصقان مقياس حرارة."
+ ],
+ "objectives_en": [
+  "Convert a reading between Celsius and Fahrenheit both ways, and test your answer with a point you know.",
+  "Tell a temperature from a temperature difference when you convert.",
+  "Explain why the tension of the control cables changes between summer and winter.",
+  "Describe how two bonded metals make a thermometer."
+ ],
+ "summary_ar": "كتيّب السيسنا يعطي حرارة الزيت بالفهرنهايت والمئوي، والمعادن فيها تطول وتقصر كلما تغيّرت الحرارة. درس عن المقياسين، وعن التمدد الذي يرخي كابلاً ويحرّك مؤشراً.",
+ "summary_en": "The Cessna's handbook gives the oil temperature in Fahrenheit and in Celsius, and the metals in the aircraft grow and shrink whenever the temperature changes. A lesson about the two scales, and about the expansion that slackens a cable and moves a pointer.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "رقمان لحرارة واحدة",
+   "heading_en": "Two numbers for one temperature",
+   "text": "أقصى حرارة للزيت في سيسنا 172S مكتوبة برقمين: {{fact:oil.temp_max_f}} و{{fact:oil.temp_max_c}}. الزيت واحد، والحرارة واحدة، والمقياسان مختلفان. من يخلط بينهما يظن محركاً سليماً محترقاً، أو محركاً يغلي بارداً. وبين الرقمين قاعدة قصيرة تحفظها اليوم.",
+   "text_en": "The maximum oil temperature of the Cessna 172S is written with two numbers: {{fact:oil.temp_max_f}} and {{fact:oil.temp_max_c}}. The oil is the same, the temperature is the same, and the two scales are different. Whoever mixes them up takes a healthy engine for a burned one, or an overheated engine for a cold one. Between the two numbers there is a short rule, and you will learn it today."
+  },
+  {
+   "type": "text",
+   "heading": "مقياسان على أنبوب واحد",
+   "heading_en": "Two scales on one tube",
+   "text": "درجة الحرارة (Temperature) قياس لشدة حركة الجزيئات في المادة. ولكي نرقّمها نختار نقطتين ثابتتين: تجمد الماء وغليانه. المئوي (Celsius) يسميهما {{fact:temp.water_freeze_c}} و{{fact:temp.water_boil_c}}. والفهرنهايت (Fahrenheit) يسميهما {{fact:temp.water_freeze_f}} و{{fact:temp.water_boil_f}}.\n\nبين النقطتين مئة قسم في الأول ومئة وثمانون في الثاني، فكل قسم مئوي يساوي 1.8 قسم فهرنهايت. والبدايتان مختلفتان أيضاً. من هنا المعادلتان: الفهرنهايت = 1.8 × المئوي + 32، والمئوي = (الفهرنهايت − 32) × 5 ÷ 9.",
+   "text_en": "Temperature is a measure of how strongly the molecules of a material move. To put numbers on it we choose two fixed points: the freezing and the boiling of water. Celsius calls them {{fact:temp.water_freeze_c}} and {{fact:temp.water_boil_c}}. Fahrenheit calls them {{fact:temp.water_freeze_f}} and {{fact:temp.water_boil_f}}.\n\nBetween the two points there are one hundred divisions on the first scale and one hundred and eighty on the second, so each Celsius division equals 1.8 Fahrenheit divisions. The starting points differ too. This gives the two formulas: Fahrenheit = 1.8 × Celsius + 32, and Celsius = (Fahrenheit − 32) × 5 ÷ 9."
+  },
+  {
+   "type": "steps",
+   "title": "حوّل حد الزيت بنفسك",
+   "title_en": "Convert the oil limit yourself",
+   "items": [
+    "ابدأ بالحد الفهرنهايتي: 245.",
+    "اطرح بداية المقياس أولاً: 245 − 32 = 213.",
+    "اضرب في 5 واقسم على 9: 213 × 5 ÷ 9 = 118.3.",
+    "قارن بالكتيّب: {{fact:oil.temp_max_c}}. الجواب صحيح.",
+    "اختبر معادلتك دائماً بغليان الماء: 212 يجب أن تعطي 100، وبالاتجاه الآخر 100 يجب أن تعطي 212. إن خرج غير ذلك فراجع ترتيب العمليات."
+   ],
+   "items_en": [
+    "Start with the Fahrenheit limit: 245.",
+    "Take away the start of the scale first: 245 − 32 = 213.",
+    "Multiply by 5 and divide by 9: 213 × 5 ÷ 9 = 118.3.",
+    "Compare with the handbook: {{fact:oil.temp_max_c}}. The answer is right.",
+    "Always test your formula with boiling water: 212 must give 100, and the other way 100 must give 212. If you get anything else, check the order of the steps."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "فرق الدرجات لا يُجمع له 32",
+   "title_en": "A difference gets no 32",
+   "text": "إذا سخن الزيت عشر درجات مئوية فقد سخن ثماني عشرة درجة فهرنهايت، لا خمسين. في الفرق تضرب في 1.8 فقط، لأن البداية تُطرح من الطرفين.",
+   "text_en": "If the oil warms by ten Celsius degrees, it has warmed by eighteen Fahrenheit degrees, not fifty. For a difference you only multiply by 1.8, because the starting point cancels on both sides."
+  },
+  {
+   "type": "cockpit",
+   "label": "حرارتان على لوحة الأجهزة التقليدية: الهواء الخارجي وزيت المحرك",
+   "label_en": "Two temperatures on the classic panel: the outside air and the engine oil",
+   "panel": "classic",
+   "hotspots": [
+    "clock_oat_voltmeter",
+    "oil_temp_press"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المقياس المطلق",
+   "heading_en": "The absolute scale",
+   "text": "هناك حرارة لا يمكن النزول تحتها، تتوقف عندها حركة الجزيئات: الصفر المطلق (Absolute zero)، وهو {{fact:temp.abs_zero_c}} أو {{fact:temp.abs_zero_f}}. المقياس الذي يبدأ منه هو كلفن للمئوي ورانكن للفهرنهايت. لن تراه على لوحة السيسنا، لكن قوانين الغازات في الدرس E109 لا تعمل إلا به.",
+   "text_en": "There is a temperature below which nothing can go, where the motion of the molecules stops: absolute zero, which is {{fact:temp.abs_zero_c}} or {{fact:temp.abs_zero_f}}. The scale that starts from it is Kelvin for Celsius and Rankine for Fahrenheit. You will not see it on the panel of the Cessna, but the gas laws in lesson E109 work only with it."
+  },
+  {
+   "type": "text",
+   "heading": "المعدن يطول",
+   "heading_en": "Metal grows",
+   "text": "سخّن قضيباً فتبتعد جزيئاته قليلاً ويطول: هذا التمدد الحراري (Thermal expansion). مقداره يساوي معامل المادة × الطول × الارتفاع في الحرارة. مثال الكتاب: قضيب فولاذ طوله {{fact:ex.rod_length}} يسخن بمقدار {{fact:ex.rod_rise}} فيطول نحو {{fact:ex.rod_growth}} فقط. قليل، لكن إن منعته من التمدد ضغط بقوة هائلة.\n\nوالمواد لا تتساوى: الألمنيوم يتمدد أكثر من ضعف الفولاذ. ومن هذا الفرق تأتي ثلاث قصص تراها في السيسنا وفي غيرها من الطائرات الخفيفة.",
+   "text_en": "Heat a rod, and its molecules move a little apart and it grows longer: this is thermal expansion. The amount equals the coefficient of the material × the length × the rise in temperature. The handbook's example: a steel rod {{fact:ex.rod_length}} long that warms by {{fact:ex.rod_rise}} grows by only about {{fact:ex.rod_growth}}. That is little, but if you stop it from growing, it pushes with an enormous force.\n\nMaterials are not equal: aluminum expands more than twice as much as steel. From this difference come three stories that you meet on the Cessna and on other light aircraft."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث قصص من فرق واحد",
+   "heading_en": "Three stories from one difference",
+   "text": "الأولى: الهيكل ألمنيوم وكابلات التحكم فولاذ. في البرد يقصر الهيكل أكثر من الكابل فيرتخي الكابل، وفي الحر يشتد. لهذا يُقرأ شد الكابل (Cable tension) مع حرارة المكان، كما في الدرس E047.\n\nالثانية: رأس الأسطوانة ألمنيوم والبرميل فولاذ. عند الصنع يُسخَّن الرأس ويُبرَّد البرميل ثم يُربطان، فإذا تساوت الحرارتان أمسك الرأس بالبرميل وصار الوصل محكماً لا يسرّب الغاز.\n\nالثالثة: ألصق شريطين من معدنين مختلفين. حين يسخنان يطول أحدهما أكثر فينحني الشريط كله ويدير مؤشراً. هذا هو المقياس ثنائي المعدن (Bimetallic thermometer)، وكثيراً ما يقيس حرارة الهواء الخارجي في الطائرات الخفيفة.",
+   "text_en": "The first: the airframe is aluminum and the control cables are steel. In the cold the airframe shrinks more than the cable, so the cable goes slack, and in the heat it tightens. This is why cable tension is read together with the temperature of the place, as in lesson E047.\n\nThe second: the cylinder head is aluminum and the barrel is steel. When they are made, the head is heated and the barrel is chilled, and then they are joined. When the two temperatures become equal, the head grips the barrel and the joint is gastight.\n\nThe third: bond two strips of different metals. When they warm up, one grows more, so the whole strip bends and turns a pointer. This is the bimetallic thermometer, which often measures the outside air temperature in light aircraft."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "two_scales",
+   "caption": "مقياس حرارة واحد يقود المشاهد كلها. التمدد مكبّر كثيراً حتى تراه العين.",
+   "caption_en": "One thermometer drives every scene. The expansion is drawn far too large, so that the eye can see it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.22,
+     "text": "نقطة واحدة على الأنبوب ورقمان لها: تجمد الماء وغليانه بالمئوي والفهرنهايت.",
+     "text_en": "One point on the tube and two numbers for it: the freezing and the boiling of water in Celsius and Fahrenheit."
+    },
+    {
+     "at": 0.27,
+     "show": 0.47,
+     "text": "سخّن قضيبين بالطول نفسه: الألمنيوم يطول أكثر من ضعف ما يطول الفولاذ.",
+     "text_en": "Heat two bars of the same length: aluminum grows more than twice as much as steel."
+    },
+    {
+     "at": 0.52,
+     "show": 0.7,
+     "text": "ألصقهما فلا يستطيع أحدهما أن يطول وحده: ينحني الشريط ويدير مؤشراً.",
+     "text_en": "Bond them, and neither can grow alone: the strip bends and turns a pointer."
+    },
+    {
+     "at": 0.76,
+     "show": 1,
+     "text": "وفي البرد يقصر الهيكل الألمنيوم أكثر من الكابل الفولاذ الذي في داخله، فيرتخي الكابل.",
+     "text_en": "In the cold the aluminum airframe shrinks more than the steel cable inside it, so the cable goes slack."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "كابل التحكم الفولاذي داخل بدن من الألمنيوم",
+   "label_en": "The steel control cable inside an aluminum fuselage",
+   "parts": [
+    "control_cable",
+    "fuselage"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "قست شد كابل الدفة ظهراً في يوم حار فكان على الحد الأعلى. ماذا تتوقع في فجر بارد؟",
+   "q_en": "You measured the rudder cable tension at noon on a hot day, and it was at the upper limit. What do you expect at a cold dawn?",
+   "a_ar": "ينقص الشد، لأن الهيكل يقصر أكثر من الكابل. لا يعني ذلك أن الكابل تلف: الجدول في دليل الصيانة يعطي لكل حرارة قيمتها.",
+   "a_en": "The tension falls, because the airframe shrinks more than the cable. It does not mean the cable has gone bad: the chart in the maintenance manual gives a value for each temperature."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تجمع 32 قبل الضرب. اضرب أولاً ثم اجمع.\n\nثانياً: أن تكتب رقماً بلا حرفه: C أو F.\n\nثالثاً: أن تضبط شد كابل في هنجر دافئ على قيمة يوم بارد.\n\nرابعاً: أن تظن أن الثقب يضيق حين يسخن المعدن حوله. الثقب يتسع مع المعدن، ولهذا يُسخَّن الرأس قبل تركيبه.",
+   "text_en": "First: adding 32 before multiplying. Multiply first, then add.\n\nSecond: writing a number without its letter: C or F.\n\nThird: setting a cable tension in a warm hangar to the value of a cold day.\n\nFourth: thinking that a hole gets smaller when the metal around it is heated. The hole grows with the metal, and this is why the head is heated before it is fitted."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المقياسان يبدآن من مكانين مختلفين وقسماهما مختلفان: اضرب في 1.8 واجمع 32، أو اطرح 32 واضرب في 5 ÷ 9. والمعدن يطول بالحرارة حسب مادته وطوله ومقدار التسخين، والألمنيوم أكثر من ضعف الفولاذ. من هذا الفرق يرتخي كابل، ويُحكم وصل، ويتحرك مؤشر.",
+   "text_en": "The two scales start from different places and have different divisions: multiply by 1.8 and add 32, or take away 32 and multiply by 5 ÷ 9. Metal grows with heat according to its material, its length and the amount of heating, and aluminum more than twice as much as steel. From this difference a cable goes slack, a joint grips and a pointer moves."
+  }
+ ],
+ "key_terms": [
+  "celsius",
+  "fahrenheit",
+  "absolute_zero",
+  "thermal_expansion",
+  "bimetallic_thermometer",
+  "cable_tension"
+ ],
+ "facts_used": [
+  "oil.temp_max_f",
+  "oil.temp_max_c",
+  "temp.water_freeze_c",
+  "temp.water_boil_c",
+  "temp.water_freeze_f",
+  "temp.water_boil_f",
+  "temp.abs_zero_c",
+  "temp.abs_zero_f",
+  "ex.rod_length",
+  "ex.rod_rise",
+  "ex.rod_growth"
+ ],
+ "parts": [
+  "control_cable",
+  "fuselage",
+  "cylinder_assembly"
+ ],
+ "cockpit": [
+  "clock_oat_voltmeter",
+  "oil_temp_press"
+ ],
+ "quiz": [
+  {
+   "q_ar": "قراءة الهواء الخارجي 20 بالمئوي. كم هي بالفهرنهايت؟",
+   "q_en": "The outside air reads 20 in Celsius. What is it in Fahrenheit?",
+   "choices_ar": [
+    "52",
+    "36",
+    "68",
+    "93.6"
+   ],
+   "choices_en": [
+    "52",
+    "36",
+    "68",
+    "93.6"
+   ],
+   "answer": 2,
+   "explain_ar": "20 × 1.8 = 36، ثم 36 + 32 = 68.",
+   "explain_en": "20 × 1.8 = 36, then 36 + 32 = 68."
+  },
+  {
+   "q_ar": "سخن الزيت عشرين درجة مئوية أثناء الإحماء. كم سخن بالفهرنهايت؟",
+   "q_en": "The oil warmed by twenty Celsius degrees during the warm-up. By how much did it warm in Fahrenheit?",
+   "choices_ar": [
+    "ستاً وثلاثين درجة",
+    "ثمانياً وستين درجة",
+    "إحدى عشرة درجة",
+    "عشرين درجة"
+   ],
+   "choices_en": [
+    "Thirty-six degrees",
+    "Sixty-eight degrees",
+    "Eleven degrees",
+    "Twenty degrees"
+   ],
+   "answer": 0,
+   "explain_ar": "هذا فرق لا قراءة: تضرب في 1.8 ولا تجمع 32.",
+   "explain_en": "This is a difference, not a reading: you multiply by 1.8 and do not add 32."
+  },
+  {
+   "q_ar": "لماذا يرتخي كابل التحكم الفولاذي في البرد؟",
+   "q_en": "Why does a steel control cable go slack in the cold?",
+   "choices_ar": [
+    "لأن الفولاذ يطول في البرد",
+    "لأن الهيكل الألمنيوم يقصر أكثر من الكابل",
+    "لأن البكرات تتجمد",
+    "لأن الشحم يخف"
+   ],
+   "choices_en": [
+    "Because steel grows in the cold",
+    "Because the aluminum airframe shrinks more than the cable",
+    "Because the pulleys freeze",
+    "Because the grease gets thinner"
+   ],
+   "answer": 1,
+   "explain_ar": "الاثنان يقصران، لكن الألمنيوم أكثر من ضعف الفولاذ، فتقترب نهايتا الكابل.",
+   "explain_en": "Both shrink, but aluminum more than twice as much as steel, so the ends of the cable come closer together."
+  },
+  {
+   "q_ar": "شريط من معدنين ملتصقين، العلوي يتمدد أكثر. إلى أين ينحني حين يسخن؟",
+   "q_en": "A strip of two bonded metals, the upper one expands more. Which way does it bend when it is heated?",
+   "choices_ar": [
+    "لا ينحني، بل يطول مستقيماً",
+    "إلى الأعلى",
+    "ينفصل دائماً",
+    "إلى الأسفل"
+   ],
+   "choices_en": [
+    "It does not bend but grows straight",
+    "Upward",
+    "It always comes apart",
+    "Downward"
+   ],
+   "answer": 3,
+   "explain_ar": "المعدن الأطول يصير في خارج القوس، فينحني الشريط نحو المعدن الأقصر.",
+   "explain_en": "The longer metal ends up on the outside of the curve, so the strip bends toward the shorter one."
+  },
+  {
+   "q_ar": "كيف تختبر بسرعة أن معادلة التحويل عندك صحيحة؟",
+   "q_en": "How do you quickly test that your conversion formula is right?",
+   "choices_ar": [
+    "بأن تكتبها مرتين",
+    "بأن تجربها على غليان الماء",
+    "بأن تضرب في رقم أكبر",
+    "بأن تقرأ حرارة الزيت"
+   ],
+   "choices_en": [
+    "By writing it twice",
+    "By trying it on boiling water",
+    "By multiplying by a larger number",
+    "By reading the oil temperature"
+   ],
+   "answer": 1,
+   "explain_ar": "100 يجب أن تعطي 212. إن خرج غيرها فراجع ترتيب العمليات.",
+   "explain_en": "100 must give 212. If you get anything else, check the order of the steps."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-21 to 5-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-44 and p. 2-50; Chapter 10, pp. 10-34 to 10-35"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-14"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, oil temperature limit"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال القضيب: طول {{fact:ex.rod_length}} وارتفاع {{fact:ex.rod_rise}} وتمدد نحو {{fact:ex.rod_growth}}.",
+   "reason": "Proposed facts ex.rod_* (facts.d/E107.json), the handbook's own example, read in GEN pp. 5-22 to 5-23; to be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "نوع حساس حرارة الهواء الخارجي في 172S المذكور هنا وصف عام للطائرات الخفيفة.",
+   "reason": "AF p. 10-35 speaks of light aircraft in general. The 172S shows the outside air temperature on a digital instrument, so the text does not say that its sensor is bimetallic."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

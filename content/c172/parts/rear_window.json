@@ -1,0 +1,107 @@
+{
+ "id": "rear_window",
+ "no": 136,
+ "section": 1,
+ "group": "O",
+ "ata": "56",
+ "name_ar": "الزجاج الخلفي",
+ "name_en": "Rear window",
+ "function_ar": "زجاج ثابت خلف المقصورة تحت مؤخرة الجناح، يعطي ضوءاً ورؤية إلى الخلف ولا يُفتح.",
+ "function_en": "A fixed window at the back of the cabin below the rear of the wing that gives light and a view to the rear; it does not open.",
+ "description_ar": "الزجاج الخلفي (Rear window, ATA 56) يغلق مؤخرة المقصورة بين سقفها وأعلى مخروط الذيل، فوق حجرة الأمتعة. هو بلاستيك شفاف منحنٍ كالزجاج الأمامي، ودليل المعلومات يصفه بأنه ثابت لا يُفتح، ورسمه من فوق يبيّن شريطاً طولياً في وسطه. ميله وانحناؤه يكملان خط الجسم، فينزل الهواء من السقف إلى الذيل بهدوء. ولأنه مائل إلى الأعلى تصيبه الشمس طوال النهار: ما يوضع تحته يسخن، والبلاستيك نفسه قد يشيخ أسرع. ولأنه فوق الأمتعة فأكثر خدوشه من الداخل، من حقيبة دُفعت حتى لامسته. والماء الذي يعبر مانعه ينزل إلى الحجرة ثم إلى أسفل الجسم. مثال من المطار: حمّل طالب حقائب عالية وأغلق باب الأمتعة بصعوبة، ولم يلاحظ أن زاوية حقيبة صلبة تضغط على الزجاج. في الهبوط ظهر شق قصير من الحافة. الحمولة كانت ضمن الوزن، لكن أحداً لم ينظر إلى ارتفاعها. ثبّت الأمتعة بالشبكة، واترك بينها وبين الزجاج فراغاً تراه.",
+ "description_en": "The rear window (ATA 56) closes the back of the cabin between its roof and the top of the tailcone, above the baggage compartment. It is curved transparent plastic like the windshield, and the Information Manual describes it as fixed: it does not open; its drawing from above shows a strip running down the middle. Its slope and curve continue the line of the fuselage, so the air flows smoothly from the roof down to the tail. Because it faces upward, the sun reaches it all day: what lies under it gets hot, and the plastic itself may age faster. Because it is above the baggage, most of its scratches are on the inside, from a bag pushed in until it touched it. Water that passes its seal runs down into the compartment and then to the bottom of the fuselage. An airport example: a student loaded tall bags and closed the baggage door with difficulty, without noticing that the corner of a hard case was pressing on the window. On landing a short crack appeared from the edge. The load was within the weight, but nobody had looked at its height. Secure the baggage with the net, and leave a gap you can see between it and the window.",
+ "location_ar": "في مؤخرة المقصورة، خلف سقفها ومؤخرة الجناح وفوق حجرة الأمتعة، ويمتد إلى الجانبين.",
+ "location_en": "At the back of the cabin, behind its roof and the rear of the wing and above the baggage compartment, wrapping round to both sides.",
+ "mesh_nodes": [
+  "rear_window"
+ ],
+ "camera": {
+  "pos": [
+   -0.23,
+   2.43,
+   -1.44
+  ],
+  "target": [
+   -1.28,
+   1.57,
+   0
+  ]
+ },
+ "explode": [
+  -0.25,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الزجاج بحثاً عن الشقوق والتشقق الشعري، وابدأ بحوافه وزواياه.",
+  "افحصه من الداخل فوق الأمتعة: خدوش الحقائب تظهر هناك أولاً.",
+  "افحص المانع حوله، ثم ابحث عن أثر ماء في أرضية حجرة الأمتعة تحته.",
+  "لا تضع غطاءً يلامس البلاستيك مدة طويلة: الرطوبة والرمل بينهما يسببان التشقق الشعري والخدوش."
+ ],
+ "inspection_en": [
+  "Inspect the window for cracks and crazing, starting with its edges and corners.",
+  "Inspect it from the inside above the baggage: the scratches from bags show there first.",
+  "Inspect the seal around it, then look for a water trace on the floor of the baggage compartment below.",
+  "Do not leave a cover touching the plastic for a long time: moisture and sand between them cause crazing and scratches."
+ ],
+ "pilot_notes_ar": [
+  "قبل الرحلة انظر عبره إلى الذيل: إن كان مغبراً أو محجوباً بالأمتعة فقدت رؤيتك إلى الخلف.",
+  "ثبّت الأمتعة بالشبكة ولا تدع شيئاً يلامس الزجاج أو يتحرك نحوه في الاضطراب.",
+  "في الشمس لا تترك تحته أجهزة إلكترونية أو مواد تتأثر بالحرارة."
+ ],
+ "pilot_notes_en": [
+  "Before the flight look through it at the tail: if it is dusty or blocked by baggage, you have lost your view to the rear.",
+  "Secure the baggage with the net, and do not let anything touch the window or shift toward it in turbulence.",
+  "In the sun, do not leave electronic devices or anything sensitive to heat under it."
+ ],
+ "related": [
+  "fuselage",
+  "rear_side_window",
+  "baggage_compartment",
+  "windshield"
+ ],
+ "lessons": [
+  "E043",
+  "E012",
+  "E041",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7 (entrance doors and cabin windows; baggage compartment)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6 (baggage tie-down)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1 (figure 1-1) and Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8 (windshield and windows)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 3, Section 4"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "هل الزجاج الخلفي لوح واحد تحت الشريط الأوسط أم لوحان يلتقيان عنده؛ المجسّم يرسم الشريط فوق سطح زجاج واحد، وعرض الشريط تقديري.",
+   "reason": "دليل المعلومات يسميه «rear windows» بالجمع، والرسم فيه (figure 1-1) يبيّن شريطاً في وسطه ولا يبيّن ما تحته؛ يُطابق مع كتالوج قطع الهيكل وصور الطائرة."
+  },
+  {
+   "claim_ar": "البلاستيك المعرّض للشمس يشيخ أسرع، والماء الداخل من المانع يصل إلى أسفل الجسم.",
+   "reason": "استنتاج عام من AC 43.13-1B (الحماية من الشمس) ومن شكل الجسم، لا نص خاص بهذه النافذة."
+  }
+ ]
+}

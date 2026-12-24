@@ -7,6 +7,7 @@
 // The copy loads three.js r128 from cdnjs and the fonts from Google: both are answered here from node_modules (no network).
 // usage: node tests/c172_test.js        (after ./build.sh)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const CNT = require('./lib/counts.cjs');
 const ROOT = path.dirname(__dirname), APP = ROOT + '/dist/aircraft-atlas.html', OUT = __dirname + '/c172_out', THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
 const PROP = JSON.parse(fs.readFileSync(ROOT + '/content/catalog/parts.json', 'utf8')).parts.find((p) => p.id === 'propeller');
 const TYPES = { '.html': 'text/html; charset=utf-8' };
@@ -51,7 +52,7 @@ fs.mkdirSync(OUT, { recursive: true });
       await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(400);
       await pick(pg, 'c172');
       const st = await pg.evaluate('({ac:S.ac, key:GL.dbg()&&GL.dbg().key, gl:GLOK, pressed:[...document.querySelectorAll(".top .seg [aria-pressed=true]")].map(b=>b.dataset.ac), vis:Object.keys(PARTS).filter(partVisible).length})');
-      ok(st.ac === 'c172' && st.key === 'c172' && st.gl && JSON.stringify(st.pressed) === '["c172"]' && st.vis === 100, `${tag}: the 172 button picks the Cessna in the app's viewer, 3D on, its 100 parts ${JSON.stringify(st)}`);
+      ok(st.ac === 'c172' && st.key === 'c172' && st.gl && JSON.stringify(st.pressed) === '["c172"]' && st.vis === CNT.PARTS, `${tag}: the 172 button picks the Cessna in the app's viewer, 3D on, its ${CNT.PARTS} parts ${JSON.stringify(st)}`);
       const share = await drawn(pg); ok(share > 0.02, `${tag}: the Cessna model is drawn (${(share * 100).toFixed(1)}% of the view)`);
       await pg.screenshot({ path: `${OUT}/c172-${tag.replace(/ /g, '-')}.png` });
       await pg.evaluate('select("c7_propeller")'); await pg.waitForTimeout(800);
@@ -149,7 +150,7 @@ fs.mkdirSync(OUT, { recursive: true });
       // the Lessons tab in English: a Cessna book counts «100 lessons» (plural), as the library books count theirs
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(700);
       const bc = await pg.evaluate(() => ['c7e', 'c7p', 'asy'].map((b) => (document.querySelector(`.lbk[data-book="${b}"] em`) || {}).textContent || ''));
-      ok(bc[0] === '100 lessons' && bc[1] === '100 lessons' && /^\d+ lessons$/.test(bc[2]), 'English: the Cessna books count «100 lessons» ' + JSON.stringify(bc));
+      ok(bc[0] === CNT.ENG + ' lessons' && bc[1] === CNT.PIL + ' lessons' && /^\d+ lessons$/.test(bc[2]), 'English: the Cessna books count their lessons ' + JSON.stringify(bc));
       await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(400); ok(await pg.evaluate('!document.getElementById("ck7Ar")'), 'back in Arabic: the note is gone');
     } catch (e) { ok(false, `en: ${String(e).slice(0, 300)}`); }
     await done(S, 'en'); }

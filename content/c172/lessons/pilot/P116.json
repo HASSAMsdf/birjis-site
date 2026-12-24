@@ -1,0 +1,319 @@
+{
+ "id": "P116",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 116,
+ "title_ar": "السحب الطفيلي وأنواعه الثلاثة",
+ "title_en": "Parasite drag and its three kinds",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن تعرّف المقاومة الطفيلية وتذكر أنواعها الثلاثة",
+  "أن تشير على 172S إلى مثال لكل نوع",
+  "أن تشرح كيف تعمل الأغطية الانسيابية والسطح النظيف",
+  "أن تتوقع كيف تتغير هذه المقاومة حين تتضاعف السرعة"
+ ],
+ "objectives_en": [
+  "Define parasite drag and name its three kinds",
+  "Point to an example of each kind on the 172S",
+  "Explain how fairings and a clean skin work",
+  "Predict how this drag changes when the airspeed doubles"
+ ],
+ "summary_ar": "المقاومة الطفيلية (Parasite drag) لا علاقة لها بصنع الرفع: مقاومة الشكل، ومقاومة التداخل، واحتكاك السطح. كلها تكبر مع مربع السرعة، ولذلك تُلبس العجلات أغطية ويُنظَّف السطح.",
+ "summary_en": "Parasite drag has nothing to do with making lift: form drag, interference drag and skin friction. All of it grows with the square of the airspeed, which is why wheels wear fairings and the skin is kept clean.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الطيران المستوي السريع يصرف محرك 172S معظم جهده على شيء واحد: التغلب على مقاومة الهواء. وكل عجلة مكشوفة أو هوائي أو بقعة طين على الجناح تأخذ من هذا الجهد نصيباً، فتبطئ الطائرة أو تحرق وقوداً أكثر.\n\nفي الدرس P010 عرفت أن المقاومة نوعان. هنا ندخل النوع الأول، ونبحث عنه على الطائرة نفسها.",
+   "text_en": "In fast level flight the engine of the 172S spends most of its effort on one thing: overcoming the drag of the air. Every bare wheel, every antenna, every patch of mud on the wing takes a share, so the aircraft goes slower or burns more fuel.\n\nIn lesson P010 you learned that there are two kinds of drag. Here we go into the first kind and look for it on the aircraft itself."
+  },
+  {
+   "type": "text",
+   "heading": "ما المقاومة الطفيلية؟",
+   "heading_en": "What is parasite drag?",
+   "text": "المقاومة (Drag)، وتسمى السحب أيضاً، هي القوة التي تعاكس حركة الطائرة في الهواء. والمقاومة الطفيلية (Parasite drag) هي الجزء الذي لا يأتي من صنع الرفع. سميت كذلك لأنها تأخذ ولا تعطي.\n\nوهي ثلاثة أنواع: مقاومة الشكل، ومقاومة التداخل، واحتكاك السطح.",
+   "text_en": "Drag is the force that works against the motion of the aircraft through the air. Parasite drag is the part that does not come from making lift. It has this name because it takes and gives nothing.\n\nIt comes in three kinds: form drag, interference drag and skin friction."
+  },
+  {
+   "type": "text",
+   "heading": "مقاومة الشكل",
+   "heading_en": "Form drag",
+   "text": "مقاومة الشكل (Form drag) تأتي من هيئة الجزء. ينفصل الهواء ليمر حوله، ثم يلتقي خلفه. فإن التقى بهدوء كانت المقاومة صغيرة، وإن ترك خلفه منطقة دوامات كبرت. ضع لوحاً مسطحاً في وجه الهواء تجد أسوأ شكل، وضع شكل الدمعة، رأس مدوّر وذيل طويل، تجد من أحسنها.\n\nفي 172S لا تُطوى العجلات. لذلك يُلبس كل منها غطاء انسيابي طويل الذيل، حتى يلتقي الهواء خلفها بهدوء. وغطاء المحرك والهوائيات لها مقاومة شكل أيضاً.",
+   "text_en": "Form drag comes from the shape of a part. The air separates to pass around it, then meets again behind it. If it meets smoothly the drag is small; if it leaves a region of swirls behind, the drag is large. A flat plate facing the air is the worst shape, a teardrop, with a round nose and a long tail, one of the best.\n\nThe wheels of the 172S do not fold away. So each one wears a fairing with a long tail, to let the air meet smoothly behind it. The engine cowling and the antennas have form drag too."
+  },
+  {
+   "type": "text",
+   "heading": "مقاومة التداخل",
+   "heading_en": "Interference drag",
+   "text": "مقاومة التداخل (Interference drag) تنشأ حيث يلتقي جزءان. الهواء الذي يمر على البدن يصطدم بالهواء الذي يمر على الجناح، فتنشأ بينهما دوامات لم تكن لأي منهما وحده. والمثال المشهور جذر الجناح.\n\nفي 172S ابحث عنها أيضاً عند طرفي دعامة الجناح: طرف يلتقي بالجناح وطرف يلتقي بالبدن. العلاج غطاء انسيابي صغير يجعل الركن مدوّراً، فيمتزج التياران بلا صدام.",
+   "text_en": "Interference drag appears where two parts meet. The air passing along the fuselage collides with the air passing over the wing, and swirls appear between them that neither would have had alone. The well-known example is the wing root.\n\nOn the 172S look for it also at the two ends of the wing strut: one meets the wing, the other meets the fuselage. The cure is a small fairing that rounds the corner, so the two streams blend without colliding."
+  },
+  {
+   "type": "text",
+   "heading": "احتكاك السطح",
+   "heading_en": "Skin friction",
+   "text": "احتكاك السطح (Skin friction drag) يأتي من ملامسة الهواء للقشرة. أدنى طبقة من الهواء تكاد تلتصق بالسطح، وتبطئ الطبقة التي فوقها، وهكذا حتى نصل إلى الهواء الحر. هذه المنطقة الرقيقة اسمها الطبقة الحدّية (Boundary layer).\n\nالسطح الخشن يزيد الاحتكاك. لذلك يستعمل المصممون مسامير برشام مستوية الرأس مع السطح، ولذلك تُنظَّف الطائرة وتُلمَّع بالشمع. الطين والحشرات والغبار ليست مسألة منظر فقط.",
+   "text_en": "Skin friction drag comes from the air touching the skin. The lowest layer of air almost sticks to the surface and slows the layer above it, and so on until we reach the free air. This thin region is called the boundary layer.\n\nA rough surface has more friction. That is why designers use rivets whose heads are flush with the skin, and why the aircraft is washed and waxed. Mud, insects and dust are not only a matter of looks."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "parasite_three",
+   "caption": "ثلاثة أماكن، ثلاثة أسباب",
+   "caption_en": "Three places, three causes",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "عجلة مكشوفة في الهواء: ينفصل الهواء حولها ويترك خلفها دوامات. هذه مقاومة الشكل.",
+     "text_en": "A bare wheel in the air stream: the air separates around it and leaves swirls behind. This is form drag."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "نلبسها الغطاء الانسيابي، فيلتقي الهواء بهدوء خلف ذيله وتقل المقاومة.",
+     "text_en": "We put on its fairing, the air meets smoothly behind the tail, and the drag falls."
+    },
+    {
+     "at": 0.35,
+     "show": 0.45,
+     "text": "حيث تلتقي الدعامة بالجناح يصطدم تياران في الركن فيدوران. هذه مقاومة التداخل.",
+     "text_en": "Where the strut meets the wing two streams collide in the corner and swirl. This is interference drag."
+    },
+    {
+     "at": 0.46,
+     "show": 0.58,
+     "text": "غطاء صغير يدوّر الركن، فيمتزج التياران بلا دوامة كبيرة.",
+     "text_en": "A small fairing rounds the corner, and the two streams blend without a large swirl."
+    },
+    {
+     "at": 0.6,
+     "show": 0.83,
+     "text": "على القشرة يلتصق أدنى الهواء ويبطئ ما فوقه. وحين نمسح الأوساخ تصبح هذه الطبقة أرق.",
+     "text_en": "On the skin the lowest air sticks and slows the air above. When the dirt is wiped off, this layer becomes thinner."
+    },
+    {
+     "at": 0.84,
+     "show": 1,
+     "text": "والثلاثة معاً تكبر مع مربع السرعة: ضعف السرعة يعني أربعة أضعاف المقاومة الطفيلية.",
+     "text_en": "All three grow with the square of the airspeed: twice the speed means four times the parasite drag."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "الأماكن الثلاثة على الطائرة",
+   "label_en": "The three places on the aircraft",
+   "parts": [
+    "wheel_fairing",
+    "gear_leg_fairing",
+    "wing_root_fairing",
+    "strut_fairing_upper",
+    "strut_fairing_lower",
+    "wing_skin"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "السرعة تضاعف الثمن أربع مرات",
+   "heading_en": "Speed multiplies the price by four",
+   "text": "المقاومة الطفيلية تزيد مع مربع السرعة. إذا تضاعفت السرعة صارت أربعة أضعاف. لذلك تكاد لا تلاحظها على الأرض، وتحكمك في الطيران السريع: القدرة التي تضيفها قرب أقصى سرعة تذهب كلها تقريباً إلى المقاومة، لا إلى سرعة جديدة.\n\nوكل شيء صغير يُحسب. يذكر كتاب معلومات 172S أن الأغطية الانسيابية تزيد السرعة نحو {{fact:im.fairings_gain}}. قد يبدو هذا قليلاً، لكنه بلا وقود إضافي طوال الرحلة.",
+   "text_en": "Parasite drag grows with the square of the airspeed. If the airspeed doubles it becomes four times as great. So you hardly notice it on the ground, and it rules you in fast flight: the power you add near top speed goes almost entirely into drag, not into new speed.\n\nEvery small thing counts. The information manual of the 172S says that the speed fairings add about {{fact:im.fairings_gain}}. That may look small, but it costs no extra fuel for the whole trip."
+  },
+  {
+   "type": "steps",
+   "title": "في الفحص الخارجي",
+   "title_en": "In the walk-around",
+   "items": [
+    "غطاء كل عجلة: ثابت، بلا شقوق، وبلا طين متراكم بداخله.",
+    "أغطية طرفي الدعامة وجذر الجناح: في مكانها وبراغيها موجودة.",
+    "سطح الجناح والحافة الأمامية: نظيفان. أي صقيع أو جليد يُزال كله قبل الطيران.",
+    "الهوائيات: سليمة وغير مائلة."
+   ],
+   "items_en": [
+    "Each wheel fairing: firmly fixed, no cracks, no mud packed inside.",
+    "The fairings at the ends of the strut and at the wing root: in place, with their screws.",
+    "The wing skin and the leading edge: clean. Any frost or ice is removed completely before flight.",
+    "The antennas: sound and not bent."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "الغطاء الانسيابي ليس زينة",
+   "title_en": "A fairing is not decoration",
+   "text": "إذا وجدت غطاءً انسيابياً ناقصاً أو مشقوقاً فأخبر فني الصيانة قبل الطيران، ولا تفكّه أنت لتطير بدونه. قد تكون له علاقة بأرقام الأداء، وقد ينفصل في الجو ويضرب جزءاً آخر.",
+   "text_en": "If you find a fairing missing or cracked, tell a mechanic before the flight, and do not take it off yourself to fly without it. It may matter for the performance figures, and it could come off in the air and strike another part."
+  },
+  {
+   "type": "check",
+   "q_ar": "وجدت طيناً يملأ غطاء العجلة الرئيسية، وجناحاً مغبراً. أي نوعين من المقاومة يزيدان؟",
+   "q_en": "You find mud filling a main wheel fairing and dust on the wing. Which two kinds of drag grow?",
+   "a_ar": "الغبار على الجناح يزيد احتكاك السطح. والطين إذا غيّر شكل الغطاء أو برز منه زاد مقاومة الشكل. وله ضرر آخر: قد يعيق دوران العجلة. نظّف الاثنين قبل الطيران.",
+   "a_en": "The dust on the wing adds skin friction. The mud adds form drag if it changes the shape of the fairing or sticks out of it. It does another harm as well: it can hinder the wheel from turning. Clean both before the flight."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "ظن أن المقاومة الطفيلية احتكاك فقط. وظن أنها تتضاعف حين تتضاعف السرعة، وهي تصير أربعة أضعاف. وإهمال تنظيف الجناح لأن «الغبار خفيف».\n\nالخلاصة: الشكل يترك دوامات خلفه، والتداخل يصنع دوامات في الأركان، والاحتكاك يبطئ الهواء على القشرة. الأغطية تعالج الأولين، والنظافة تعالج الثالث، والسرعة تضخّم الجميع. والنوع الآخر من المقاومة في الدرس P117.",
+   "text_en": "Thinking that parasite drag is only friction. Thinking that it doubles when the airspeed doubles, when it becomes four times as great. Leaving the wing dirty because \"the dust is light\".\n\nIn short: shape leaves swirls behind it, interference makes swirls in the corners, friction slows the air on the skin. Fairings treat the first two, cleaning treats the third, and speed enlarges them all. The other kind of drag is in lesson P117."
+  }
+ ],
+ "key_terms": [
+  "drag",
+  "parasite_drag",
+  "form_drag",
+  "interference_drag",
+  "skin_friction_drag",
+  "boundary_layer",
+  "relative_wind",
+  "cowling",
+  "antenna",
+  "wing_strut"
+ ],
+ "facts_used": [
+  "im.fairings_gain"
+ ],
+ "parts": [
+  "wheel_fairing",
+  "gear_leg_fairing",
+  "wing_root_fairing",
+  "strut_fairing_upper",
+  "strut_fairing_lower",
+  "wing_skin",
+  "wing_strut",
+  "main_wheel_tire"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي مثال لمقاومة التداخل؟",
+   "q_en": "Which is an example of interference drag?",
+   "choices_ar": [
+    "الغبار على سطح الجناح",
+    "عجلة مكشوفة في الهواء",
+    "دوامات عند التقاء الجناح بالبدن",
+    "ميل قوة الرفع إلى الخلف"
+   ],
+   "choices_en": [
+    "Dust on the wing skin",
+    "A bare wheel in the air stream",
+    "Swirls where the wing meets the fuselage",
+    "The lift leaning backward"
+   ],
+   "answer": 2,
+   "explain_ar": "التداخل يحتاج جزأين يلتقي هواؤهما، وجذر الجناح أوضح مكان.",
+   "explain_en": "Interference needs two parts whose air flows meet, and the wing root is the clearest place."
+  },
+  {
+   "q_ar": "تضاعفت سرعة الطائرة. كم تصبح المقاومة الطفيلية؟",
+   "q_en": "The airspeed has doubled. How large does the parasite drag become?",
+   "choices_ar": [
+    "أربعة أضعاف",
+    "ضعفين",
+    "النصف",
+    "لا تتغير"
+   ],
+   "choices_en": [
+    "Four times as great",
+    "Twice as great",
+    "Half",
+    "It does not change"
+   ],
+   "answer": 0,
+   "explain_ar": "تزيد مع مربع السرعة: اثنان في اثنين أربعة.",
+   "explain_en": "It grows with the square of the airspeed: two times two is four."
+  },
+  {
+   "q_ar": "كيف يقلل غطاء العجلة المقاومة؟",
+   "q_en": "How does a wheel fairing reduce drag?",
+   "choices_ar": [
+    "يجعل العجلة أخف",
+    "يزيد احتكاك السطح",
+    "يصنع رفعاً",
+    "يترك الهواء يلتقي بهدوء خلف العجلة"
+   ],
+   "choices_en": [
+    "It makes the wheel lighter",
+    "It adds skin friction",
+    "It makes lift",
+    "It lets the air meet smoothly behind the wheel"
+   ],
+   "answer": 3,
+   "explain_ar": "الذيل الطويل للغطاء يغلق منطقة الدوامات، فتقل مقاومة الشكل.",
+   "explain_en": "The long tail of the fairing closes the region of swirls, so form drag falls."
+  },
+  {
+   "q_ar": "ما الذي يقلل احتكاك السطح؟",
+   "q_en": "What reduces skin friction?",
+   "choices_ar": [
+    "زيادة السرعة",
+    "سطح نظيف وأملس",
+    "إنزال القلّابات",
+    "إضافة هوائي"
+   ],
+   "choices_en": [
+    "More speed",
+    "A clean, smooth skin",
+    "Lowering the flaps",
+    "Adding an antenna"
+   ],
+   "answer": 1,
+   "explain_ar": "كلما كان السطح أملس بقيت الطبقة البطيئة أرق وأهدأ.",
+   "explain_en": "The smoother the skin, the thinner and calmer the slow layer stays."
+  },
+  {
+   "q_ar": "لماذا سميت هذه المقاومة «طفيلية»؟",
+   "q_en": "Why is this drag called \"parasite\"?",
+   "choices_ar": [
+    "لأنها لا تأتي من صنع الرفع ولا تفيد الطيران",
+    "لأنها تظهر في الحشرات فقط",
+    "لأنها تأتي من المروحة",
+    "لأنها تقل مع السرعة"
+   ],
+   "choices_en": [
+    "Because it does not come from making lift and does not help flight",
+    "Because it appears only with insects",
+    "Because it comes from the propeller",
+    "Because it falls with speed"
+   ],
+   "answer": 0,
+   "explain_ar": "هي ثمن مرور الطائرة في الهواء، ولا يقابلها شيء نافع.",
+   "explain_en": "It is the price of moving through the air, with nothing useful in return."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Drag, Parasite Drag, form, interference and skin friction drag, p. 5-5 to 5-7; growth with the square of the airspeed, p. 5-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, drag and skin friction, p. 2-7 to 2-8; Chapter 1, fairings, p. 1-10 and 1-15 to 1-16"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance – Specifications, note on speed fairings, p. iii; Section 4, cold weather, removal of frost, ice and snow, p. 4-6 and 4-34"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, preflight of leading edges and fairings, p. 2-7; wheel pants, p. 2-10"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقدار ما تضيفه الأغطية الانسيابية إلى سرعة 172S",
+   "reason": "الحقيقة im.fairings_gain مقترحة من ملاحظة في كتاب المعلومات، وتنتظر مراجعة بشرية"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

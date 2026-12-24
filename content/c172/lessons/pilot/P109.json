@@ -1,0 +1,329 @@
+{
+ "id": "P109",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 109,
+ "title_ar": "الدوران المنسق: الكرة",
+ "title_en": "Coordinated turn: the ball",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح ما الذي يدير الطائرة، وما عمل الدواستين في الانعطاف.",
+  "أن يشرح لماذا تبقى الكرة في الوسط والجناحان مائلان.",
+  "أن يجد الكرة، أو القطعة التي حلت مكانها، في لوحتي 172S ويقرأها.",
+  "أن يعيد الكرة إلى الوسط بالدواسة الصحيحة في الانعطاف والصعود."
+ ],
+ "objectives_en": [
+  "Explain what turns the airplane, and what the pedals are for in a turn.",
+  "Explain why the ball stays in the center while the wings are banked.",
+  "Find the ball, or the piece that has replaced it, on both 172S panels, and read it.",
+  "Bring the ball back to the center with the right pedal, in turns and in climbs."
+ ],
+ "summary_ar": "الكرة في 172S تخبرك هل يناسب انعطافك ميلانك. لماذا تبقى في الوسط والجناحان مائلان، وأين تجدها في اللوحة التقليدية والشاشة الرقمية، وأي دواسة تعيدها إلى مكانها.",
+ "summary_en": "The ball in the 172S tells you whether your turn suits your bank. Why it stays in the center while the wings are banked, where to find it on the round-gauge panel and on the digital display, and which pedal brings it back.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "انعطافك الأول يبدو جيداً: الميلان ثابت والارتفاع ثابت. لكن شيئاً خفياً يدفعك نحو الباب، وكأن المقعد يريد أن يتخلص منك. يقول المدرب كلمة واحدة: «الكرة!».\n\nفي اللوحة كرة صغيرة تخبرك بما لا يظهر في الأفق: هل تنعطف الطائرة بالقدر الذي يناسب ميلانها؟ من يقرؤها يعرف أي قدم يحرك، قبل أن يشعر الراكب بشيء.",
+   "text_en": "Your first turn looks good: the bank is steady and the altitude is steady. But something you cannot see is pushing you toward the door, as if the seat wanted to get rid of you. The instructor says one word: “Ball!”\n\nOn the panel there is a small ball that tells you what the horizon does not show: is the airplane turning by the amount that suits its bank? Whoever reads it knows which foot to move, before the passenger feels anything."
+  },
+  {
+   "type": "text",
+   "heading": "من يدير الطائرة؟",
+   "heading_en": "What turns the airplane?",
+   "text": "قوة الرفع (Lift) عمودية على الجناحين. حين تميل الطائرة يميل الرفع معها، فيصير جزء منه يشدها إلى الجانب. هذا الجزء الأفقي هو الذي يدير الطائرة، لا الدواسة.\n\nوما عمل الدواسة إذن؟ أن يبقى الأنف على المسار الذي تسير فيه الطائرة. حين تدير العجلة يهرب الأنف إلى الجهة المعاكسة، وهذا هو الانعراج المعاكس (الدرس P119)، فتمنعه بدفة الاتجاه (Rudder). فإذا ناسب الانعطاف الميلان وتبع الأنف المسار سميناه الدوران المنسق (Coordinated turn). وهو الطيران المتناسق (Coordinated flight) نفسه، ولكن في انعطاف.",
+   "text_en": "Lift acts at right angles to the wings. When the airplane banks, the lift tilts with it, and part of it now pulls the airplane to the side. This horizontal part is what turns the airplane, not the pedal.\n\nWhat is the pedal for, then? To keep the nose on the path that the airplane is following. When you turn the wheel, the nose runs to the opposite side; this is adverse yaw (lesson P119), and you prevent it with the rudder. When the turn suits the bank and the nose follows the path, we call it a coordinated turn. It is the same thing as coordinated flight, but in a turn."
+  },
+  {
+   "type": "text",
+   "heading": "كرة في أنبوب مقوّس",
+   "heading_en": "A ball in a curved tube",
+   "text": "الجهاز بسيط: أنبوب زجاجي مقوّس، فيه سائل يهدّئ الحركة، وكرة تتدحرج إلى أخفض مكان تجده. في الطيران المستوي يشدها الوزن إلى الوسط، بين خطين.\n\nفي الانعطاف يضاف أثر ثانٍ. القصور الذاتي (Inertia) يريد أن تكمل الكرة طريقها مستقيمة والطائرة تنعطف بها، فتبدو كأن قوة تدفعها إلى خارج الانعطاف. هذه هي القوة الطاردة (Centrifugal force). اجمعها مع الوزن تحصل على اتجاه واحد مائل. وحين يناسب الانعطاف الميلان يشير هذا الاتجاه إلى أرضية القمرة تماماً، فلا سبب يحرك الكرة من وسط الأنبوب، مع أن الأنبوب كله مائل مع الطائرة.\n\nويحدث لك ما يحدث للكرة: تشعر أن وزنك يضغطك في المقعد مباشرة، لا إلى الجانب.",
+   "text_en": "The instrument is simple: a curved glass tube, a liquid in it that calms the motion, and a ball that rolls to the lowest place it can find. In level flight its weight pulls it to the center, between two lines.\n\nIn a turn there is a second effect. Inertia wants the ball to go straight on while the airplane turns with it, so it looks as if a force were pushing it to the outside of the turn. This is centrifugal force. Add it to the weight, and you get one slanting direction. When the turn suits the bank, this direction points exactly at the cabin floor, so nothing moves the ball out of the center of the tube, although the whole tube is tilted with the airplane.\n\nWhat happens to the ball happens to you: you feel your weight pressing you straight into the seat, not to the side."
+  },
+  {
+   "type": "text",
+   "heading": "أين تجدها في 172S؟",
+   "heading_en": "Where is it in the 172S?",
+   "text": "في اللوحة التقليدية الكرة في أسفل منسق الانعطاف (Turn coordinator)، تحت صورة الطائرة الصغيرة. وفي الشاشة الرقمية لا توجد كرة: مكانها قطعة بيضاء صغيرة تحت مؤشر الميلان، في أعلى مؤشر الموقف (Attitude indicator). وإذا ابتعدت القطعة عن الوسط بعرضها كاملاً فهذا يساوي ابتعاد الكرة بعرض كرة.\n\nالاثنتان مؤشر الانزلاق (Slip/skid indicator)، وتُقرآن بالطريقة نفسها.",
+   "text_en": "On the round-gauge panel the ball is at the bottom of the turn coordinator, under the picture of the small airplane. On the digital display there is no ball: in its place is a small white piece under the roll pointer, at the top of the attitude indicator. When the piece is off center by its full width, this equals a ball that is off center by the width of one ball.\n\nBoth are the slip/skid indicator, and both are read in the same way."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "ball_in_turn",
+   "caption": "لماذا تبقى الكرة في الوسط والجناحان مائلان؟",
+   "caption_en": "Why does the ball stay in the center while the wings are banked?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "في الطيران المستوي يشد الوزن الكرة إلى أخفض مكان في الأنبوب المقوّس، وهو وسطه.",
+     "text_en": "In level flight the weight pulls the ball to the lowest place of the curved tube, which is its center."
+    },
+    {
+     "at": 0.13,
+     "show": 0.29,
+     "text": "الطائرة واقفة على أرض مائلة. لا انعطاف هنا، فالوزن وحده يدحرج الكرة إلى الجهة المنخفضة.",
+     "text_en": "The airplane is standing on sloping ground. There is no turn, so the weight alone rolls the ball to the low side."
+    },
+    {
+     "at": 0.345,
+     "show": 0.5,
+     "text": "في الجو تنعطف يميناً، فتظهر القوة الطاردة. مجموعها مع الوزن يشير إلى أرضية القمرة، والكرة في الوسط.",
+     "text_en": "In the air you turn right, and centrifugal force appears. Its sum with the weight points at the cabin floor, and the ball is centered."
+    },
+    {
+     "at": 0.535,
+     "show": 0.645,
+     "text": "ميلان أكبر وانعطاف أسرع يناسبه: تكبر القوة الطاردة، وتبقى الكرة في الوسط. هي لا تقيس الميلان.",
+     "text_en": "More bank, and a faster turn that suits it: the centrifugal force grows, and the ball stays centered. It does not measure the bank."
+    },
+    {
+     "at": 0.69,
+     "show": 0.82,
+     "text": "نسيت قدمك فصار الانعطاف أبطأ من اللازم للميلان. صغرت القوة الطاردة، فنزلت الكرة إلى يمينك.",
+     "text_en": "You have forgotten your foot, and the turn is too slow for the bank. The centrifugal force is smaller, so the ball rolls down to your right."
+    },
+    {
+     "at": 0.835,
+     "show": 1,
+     "text": "تضغط الدواسة اليمنى، جهة الكرة: يلحق الأنف بالانعطاف، وتعود الكرة والقطعة البيضاء إلى الوسط.",
+     "text_en": "You press the right pedal, on the side of the ball: the nose catches up with the turn, and the ball and the white piece return to the center."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: منسق الانعطاف والكرة في أسفله",
+   "label_en": "Show in the cockpit: the turn coordinator, with the ball at its bottom",
+   "panel": "classic",
+   "hotspots": [
+    "turn_coordinator"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الموقف في الشاشة، والقطعة البيضاء تحت مؤشر الميلان",
+   "label_en": "Show in the cockpit: the attitude indicator on the display, with the white piece under the roll pointer",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اضغط جهة الكرة",
+   "title_en": "Step on the ball",
+   "items": [
+    "قبل الانعطاف: الجناحان مستويان والكرة في الوسط. إن لم تكن في الوسط فابدأ بها.",
+    "ادخل الانعطاف بالعجلة والدواسة معاً، ثم انظر إلى الكرة نظرة قصيرة.",
+    "إن خرجت إلى اليمين فاضغط الدواسة اليمنى، وإن خرجت إلى اليسار فاليسرى. زد الضغط بهدوء.",
+    "حين تعود إلى الوسط ثبّت القدر الذي يبقيها فيه، ولا تزد.",
+    "عد بعينيك إلى الأفق. وألقِ نظرة أخرى بعد أن يثبت الميلان، ونظرة عند الخروج."
+   ],
+   "items_en": [
+    "Before the turn: wings level and ball centered. If it is not centered, start with that.",
+    "Enter the turn with wheel and pedal together, and then take a short look at the ball.",
+    "If it has gone to the right, press the right pedal; if it has gone to the left, the left one. Increase the pressure calmly.",
+    "When it is back in the center, hold the amount that keeps it there, and no more.",
+    "Look back at the horizon. Take another look when the bank is steady, and one during the rollout."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الدواستان ودفة الاتجاه التي تعيد الأنف إلى المسار",
+   "label_en": "Show on the airplane: the pedals and the rudder, which bring the nose back to the path",
+   "parts": [
+    "rudder_pedals",
+    "rudder"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ليست للانعطاف وحده",
+   "heading_en": "Not only for turns",
+   "text": "في الصعود بقدرة كبيرة يميل الأنف إلى اليسار (الدرس P014)، فتخرج الكرة إلى اليمين والجناحان مستويان، وتعيدها القدم اليمنى. وفي النزول بلا قدرة قد تحتاج إلى ضغط خفيف من القدم اليسرى.\n\nوعلى الأرض تفحص بها الجهاز. قبل الحركة، على أرض مستوية، تكون الكرة في أخفض مكان والأنبوب ممتلئاً بلا فقاعات. ثم انعطف وأنت تسير: صورة الطائرة تشير إلى جهة الانعطاف، والكرة تذهب إلى الجهة المعاكسة، لأنك تنعطف بلا ميلان.\n\nوإن وجدت الكرة خارج الوسط دائماً في الطيران المستوي وقدماك مرتاحتان، فاكتب ذلك لفني الصيانة. لسان دفة الاتجاه في 172S يُضبط على الأرض (الدرس P107).",
+   "text_en": "In a climb with high power the nose tends to the left (lesson P014), so the ball goes to the right while the wings are level, and the right foot brings it back. In a descent without power you may need a light pressure of the left foot.\n\nOn the ground you use it to check the instrument. Before you move, on level ground, the ball is at its lowest place and the tube is full, without bubbles. Then turn while taxiing: the picture of the airplane shows the direction of the turn, and the ball goes to the opposite side, because you are turning without a bank.\n\nIf the ball is always off center in level flight with your feet relaxed, write it down for the maintenance technician. The tab on the rudder of the 172S is adjusted on the ground (lesson P107)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "كرة في الوسط لا تعني أن كل شيء بخير",
+   "title_en": "A centered ball does not mean that all is well",
+   "text": "الكرة لا تقيس الميلان: تبقى في الوسط في ميلان خفيف وفي ميلان حاد. ولا تراقب السرعة ولا الارتفاع. والطائرة المتناسقة تنهار أيضاً إذا زادت زاوية الهجوم (الدرس P011). انظر إليها نظرة قصيرة، ثم عد إلى الأفق وإلى السماء حولك.",
+   "text_en": "The ball does not measure the bank: it stays centered in a shallow bank and in a steep one. It does not watch the airspeed or the altitude. And a coordinated airplane stalls too if the angle of attack is too large (lesson P011). Take a short look at it, and then go back to the horizon and to the sky around you."
+  },
+  {
+   "type": "check",
+   "q_ar": "تنعطف يميناً وقد ثبت الميلان، والكرة إلى يسارك. ماذا تفعل بقدميك، وما السبب المحتمل؟",
+   "q_en": "You are turning right, the bank is steady, and the ball is to your left. What do you do with your feet, and what is the likely cause?",
+   "a_ar": "أتبع الكرة، وهي إلى اليسار: أخفف الدواسة اليمنى أولاً، وإن لم يكفِ ذلك ضغطت اليسرى قليلاً. والسبب المحتمل أن قدمي بقيت تضغط اليمنى بعد أن انتهى الدخول. الدرس P110 يعطي هذا الخطأ اسمه.",
+   "a_en": "I follow the ball, which is on the left: I first ease the right pedal, and if that is not enough I press the left one a little. The likely cause is that my foot kept pressing the right pedal after the entry was over. Lesson P110 gives this error its name."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تحدّق في الكرة وتطاردها، فتنسى الأفق. وأن تضرب الدواسة بقوة، فتقفز الكرة إلى الجهة الأخرى. وأن تستعمل الدواسة لتدير الطائرة. وأن تنسى قدمك اليمنى في الصعود. وأن تظن أن كرة في الوسط تعني جناحين مستويين.",
+   "text_en": "Staring at the ball and chasing it, so that you forget the horizon. Kicking the pedal, so that the ball jumps to the other side. Using the pedal to turn the airplane. Forgetting your right foot in the climb. Thinking that a centered ball means level wings."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الميلان يدير الطائرة، والدواسة تُبقي الأنف على المسار. في الدوران المنسق يشير مجموع الوزن والقوة الطاردة إلى أرضية القمرة، فتبقى الكرة في الوسط. إن خرجت فاضغط الدواسة التي في جهتها بهدوء، ثم ارفع عينيك. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "The bank turns the airplane, and the pedal keeps the nose on the path. In a coordinated turn, the sum of the weight and the centrifugal force points at the cabin floor, so the ball stays in the center. If it leaves, step on its side calmly, and then raise your eyes. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "coordinated_turn",
+  "coordinated_flight",
+  "slip_skid_indicator",
+  "turn_coordinator",
+  "attitude_indicator",
+  "lift",
+  "centrifugal_force",
+  "inertia",
+  "adverse_yaw",
+  "rudder"
+ ],
+ "facts_used": [],
+ "parts": [
+  "rudder_pedals",
+  "rudder"
+ ],
+ "cockpit": [
+  "turn_coordinator",
+  "attitude"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في دوران منسق، ما الذي يغير مسار 172S إلى الجانب؟",
+   "q_en": "In a coordinated turn, what bends the path of the 172S to the side?",
+   "choices_ar": [
+    "دفع دفة الاتجاه للذيل",
+    "ميل المروحة نحو الانعطاف",
+    "الجزء الأفقي من الرفع المائل",
+    "القوة الطاردة"
+   ],
+   "choices_en": [
+    "The push of the rudder on the tail",
+    "The propeller tilting into the turn",
+    "The horizontal part of the tilted lift",
+    "Centrifugal force"
+   ],
+   "answer": 2,
+   "explain_ar": "الرفع عمودي على الجناحين، فإذا مالا صار جزء منه يشد إلى الجانب. الدواسة تُبقي الأنف على المسار فقط.",
+   "explain_en": "Lift acts at right angles to the wings, so when they are banked part of it pulls to the side. The pedal only keeps the nose on the path."
+  },
+  {
+   "q_ar": "لماذا تبقى الكرة في وسط أنبوب مائل في الدوران المنسق؟",
+   "q_en": "Why does the ball stay in the center of a tilted tube in a coordinated turn?",
+   "choices_ar": [
+    "لأن مجموع الوزن والقوة الطاردة يشير إلى أرضية القمرة",
+    "لأن السائل يمسكها فلا تتحرك",
+    "لأن الجهاز كهربائي ويثبتها",
+    "لأن وزنها يختفي في الانعطاف"
+   ],
+   "choices_en": [
+    "Because the sum of the weight and the centrifugal force points at the cabin floor",
+    "Because the liquid holds it so that it cannot move",
+    "Because the instrument is electric and holds it in place",
+    "Because its weight disappears in a turn"
+   ],
+   "answer": 0,
+   "explain_ar": "الكرة حرة وتتدحرج إلى أخفض مكان. وأخفض مكان هنا هو وسط الأنبوب، لأن المجموع عمودي على الأرضية.",
+   "explain_en": "The ball is free and rolls to the lowest place. Here the lowest place is the center of the tube, because the sum is at right angles to the floor."
+  },
+  {
+   "q_ar": "في الصعود والجناحان مستويان، انزاحت القطعة البيضاء في الشاشة إلى اليمين. ماذا تفعل؟",
+   "q_en": "In a climb with the wings level, the white piece on the display has moved to the right. What do you do?",
+   "choices_ar": [
+    "أدير العجلة إلى اليسار",
+    "أضغط الدواسة اليسرى",
+    "أسحب العجلة قليلاً",
+    "أضغط الدواسة اليمنى بهدوء"
+   ],
+   "choices_en": [
+    "I turn the wheel to the left",
+    "I press the left pedal",
+    "I pull the wheel a little",
+    "I press the right pedal calmly"
+   ],
+   "answer": 3,
+   "explain_ar": "القطعة تُقرأ كالكرة: القدم في جهتها. وفي الصعود يميل الأنف إلى اليسار، فالعمل للقدم اليمنى.",
+   "explain_en": "The piece is read like the ball: the foot on its side. In a climb the nose tends to the left, so the work is for the right foot."
+  },
+  {
+   "q_ar": "تسير على أرض مستوية وتنعطف إلى اليسار، والجهاز سليم. أين تذهب الكرة؟",
+   "q_en": "You are taxiing on level ground and turning left, and the instrument is good. Where does the ball go?",
+   "choices_ar": [
+    "إلى اليسار، مع الانعطاف",
+    "إلى اليمين، عكس الانعطاف",
+    "تبقى في الوسط",
+    "تهتز بين الجهتين"
+   ],
+   "choices_en": [
+    "To the left, with the turn",
+    "To the right, away from the turn",
+    "It stays in the center",
+    "It swings between both sides"
+   ],
+   "answer": 1,
+   "explain_ar": "تنعطف بلا ميلان، فتدفعها القوة الطاردة إلى خارج الانعطاف. وهذا فحص تعمله قبل الإقلاع.",
+   "explain_en": "You are turning without a bank, so the centrifugal force pushes it to the outside of the turn. This is a check that you make before takeoff."
+  },
+  {
+   "q_ar": "زاد ميلانك من خفيف إلى حاد، وبقيت الكرة في الوسط. ماذا تعرف من الكرة وحدها؟",
+   "q_en": "Your bank has grown from shallow to steep, and the ball has stayed in the center. What do you know from the ball alone?",
+   "choices_ar": [
+    "أن الجناحين مستويان",
+    "أن السرعة كافية",
+    "أن الانعطاف ما زال يناسب الميلان",
+    "أن الارتفاع لم يتغير"
+   ],
+   "choices_en": [
+    "That the wings are level",
+    "That the airspeed is sufficient",
+    "That the turn still suits the bank",
+    "That the altitude has not changed"
+   ],
+   "answer": 2,
+   "explain_ar": "الكرة تجيب عن سؤال واحد: هل يناسب الانعطاف الميلان؟ الميلان والسرعة والارتفاع لها أجهزتها.",
+   "explain_en": "The ball answers one question: does the turn suit the bank? The bank, the airspeed and the altitude have their own instruments."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Level Turns, pp. 3-11 to 3-13 (the horizontal component of lift turns the airplane, the rudder coordinates it, what the pilot feels; Figure 3-13); p. 3-23 (slight left rudder in a glide); Chapter 5, Coordinated Flight, p. 5-8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Forces in Turns, pp. 5-22 to 5-24 (Figure 5-35); Chapter 8, slip/skid indicator on the display, p. 8-13; Turn Coordinator, Inclinometer and Instrument Check, pp. 8-16 to 8-18"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 3, sensations from centrifugal force, p. 3-7; Chapter 4, Coordination of Rudder and Aileron Controls, pp. 4-11 to 4-12 (in a properly rigged airplane the ball is centered with the wings level); Chapter 5, the ball in the turn-and-slip indicator and turn coordinator, pp. 5-20 to 5-21; taxi check, p. 5-37"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Flight Controls, rudder with a ground-adjustable tab, p. 7-6; Figure 7-2, Instrument Panel (turn coordinator)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Flight Instruments, Attitude Indicator, p. 7-16 (the white piece under the roll pointer in place of the ball)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

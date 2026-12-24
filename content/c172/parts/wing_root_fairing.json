@@ -1,0 +1,98 @@
+{
+ "id": "wing_root_fairing",
+ "no": 101,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "غطاء جذر الجناح الانسيابي",
+ "name_en": "Wing root fairing",
+ "function_ar": "شريط انسيابي يسد الفراغ بين جذر الجناح وجسم الطائرة، فيمر الهواء بنعومة وتقل المقاومة.",
+ "function_en": "A streamlined strip that closes the gap between the wing root and the fuselage, so the air passes smoothly and drag is reduced.",
+ "description_ar": "غطاء جذر الجناح الانسيابي (Wing root fairing, ATA 57) شريط رقيق عند التقاء الجناح بالجسم. في هذه الزاوية يلتقي الهواء الجاري على الجناح بالهواء الجاري على الجسم، فيضطرب أحدهما بالآخر وتنشأ مقاومة التداخل (Interference drag). الغطاء يجعل الانتقال بين السطحين ناعماً، فتقل هذه المقاومة. وهو لا يثبّت الجناح: وصلات الجناح والدعامة هي التي تنقل الحمل، والغطاء يخفيها عن النظر فقط. لهذا يُرفع في الفحص حتى تُرى وصلات الجناح وما حولها. وإذا ارتخى طرفه دخل الهواء تحته وهزّه، فتتسع ثقوب مساميره أو ينكسر. مثال من الورشة: رفع الفني الغطاء فوجد تراباً رطباً متجمعاً حول الوصلة. التراب يحبس الماء، والماء يبدأ التآكل، ولم يكن ذلك ليُرى والغطاء في مكانه.",
+ "description_en": "The wing root fairing (ATA 57) is a thin strip where the wing meets the fuselage. In this corner the air flowing over the wing meets the air flowing along the fuselage; each disturbs the other, and interference drag appears. The fairing makes the change from one surface to the other smooth, so this drag is reduced. It does not hold the wing on: the wing and strut fittings carry the load, and the fairing only hides them from view. That is why it is removed during an inspection, so that the wing fittings and the area around them can be seen. If one end comes loose, air gets under it and shakes it, and its screw holes grow or it breaks. A shop example: a technician removed the fairing and found damp dirt packed around the fitting. Dirt holds water, water starts corrosion, and none of this could have been seen with the fairing in place.",
+ "location_ar": "على جانبي سقف المقصورة، على طول التقاء جذر كل جناح بالجسم.",
+ "location_en": "On both sides of the cabin roof, along the line where each wing root meets the fuselage.",
+ "mesh_nodes": [
+  "wing_root_fairing"
+ ],
+ "camera": {
+  "pos": [
+   1.4,
+   4.28,
+   3.16
+  ],
+  "target": [
+   -0.19,
+   1.97,
+   0.55
+  ]
+ },
+ "explode": [
+  0,
+  0.25,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن كل مساميره موجودة ومشدودة، وأن ثقوبها غير متسعة ولا متشققة.",
+  "ابحث عن شقوق أو تشوه أو حافة مرفوعة عن السطح، وعن أثر احتكاك في الطلاء تحت الحافة.",
+  "ارفعه حين تطلب بطاقة العمل ذلك، وافحص وصلات الجناح وما حولها بحثاً عن التآكل والأوساخ.",
+  "نظّف المكان وجففه قبل إعادة الغطاء، وتأكد أنك لم تترك تحته عدة أو خرقة."
+ ],
+ "inspection_en": [
+  "Make sure that all of its screws are present and tight, and that their holes are not enlarged or cracked.",
+  "Look for cracks, distortion or an edge lifted off the surface, and for rubbing marks in the paint under the edge.",
+  "Remove it when the work card calls for it, and inspect the wing fittings and the area around them for corrosion and dirt.",
+  "Clean and dry the area before refitting the fairing, and make sure that you have not left a tool or a rag under it."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الخط بين الجناح والجسم: يجب أن يكون الغطاء ملتصقاً بلا حافة مرفوعة.",
+  "مسمار ناقص في غطاء انسيابي ليس تفصيلاً شكلياً: أبلغ الصيانة قبل الطيران.",
+  "تذكّر أن الغطاء يقلل المقاومة ولا يحمل الجناح، فسلامته لا تعني أن الوصلة تحته سليمة."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around, look along the line between the wing and the fuselage: the fairing should lie flat with no lifted edge.",
+  "A missing screw in a fairing is not a cosmetic detail: report it to maintenance before the flight.",
+  "Remember that the fairing reduces drag and does not carry the wing, so a good fairing does not mean that the fitting under it is good."
+ ],
+ "related": [
+  "wing_skin",
+  "strut_fairing_upper",
+  "strut_fairing_lower",
+  "wing",
+  "fuselage"
+ ],
+ "lessons": [
+  "E039",
+  "E040",
+  "E045",
+  "E033",
+  "P010",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-15 and Figure 1-33 (p. 1-16)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-6 and Figure 5-8"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Figure 1-1, p. 1-3"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على 172S غطاء انسيابي عند التقاء كل جناح بالجسم، تثبته مسامير لولبية.",
+   "reason": "رسم المناظر الثلاثة في دليل المعلومات (Figure 1-1) يُظهر شريطاً ضيقاً عند جذر كل جناح بلا نص يسميه، وكتاب AF يصف هذا الغطاء للطائرات عموماً. لم نجد في المصادر العامة نصاً عن شكله ومساميره على 172S بالذات. شكلها وعدد مساميرها على المجسّم من اختيار الرسم؛ يُطابق مع دليل الصيانة أو كتالوج قطع الهيكل أو صور الطائرة."
+  }
+ ]
+}

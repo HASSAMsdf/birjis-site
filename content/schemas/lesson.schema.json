@@ -49,7 +49,7 @@
   "order": {
    "type": "integer",
    "minimum": 1,
-   "maximum": 100
+   "maximum": 999
   },
   "title_ar": {
    "type": "string",

@@ -1,0 +1,100 @@
+{
+ "id": "windshield_retainer",
+ "no": 133,
+ "section": 1,
+ "group": "O",
+ "ata": "56",
+ "name_ar": "شريط تثبيت الزجاج الأمامي",
+ "name_en": "Windshield retainer strip",
+ "function_ar": "شريط رفيع على القاعدة الأمامية للزجاج الأمامي، يمسك حافته السفلى على سطح الجسم ويغطي الفاصل بينهما.",
+ "function_en": "A narrow strip along the front base of the windshield that holds its lower edge on the surface of the fuselage and covers the joint between them.",
+ "description_ar": "شريط تثبيت الزجاج الأمامي (Windshield retainer, ATA 56) هو الإطار الرفيع الذي تراه حول أسفل الزجاج: يبدأ من وسط المقدمة ويمتد على الجانبين إلى الخلف، ويظهر في رسم الطائرة بدليل المعلومات على طول هذه الحافة. والزجاج هنا بلاستيك، ويشرح كتاب هيكل الطائرة وAC 43.13-1B لماذا لا يُثبَّت كلوح معدني: البلاستيك يتمدد وينكمش بالحرارة أكثر بكثير من المعدن حوله. لذلك تجلس حافته في مجرى، وبينهما مطاط أو مادة لينة تمنع الماء وتوزع الضغط، ويُترك له خلوص يتحرك فيه. فالعمل توازن بين أمرين: أن تُمسك الحافة حتى لا تخرج من مكانها حين تنكمش في البرد أو يضغط عليها الهواء، وأن لا تُعصر حتى لا تتشقق. مثال من الهنجر: ظهر شق قصير عند أحد المثبتات بعد أسابيع من تركيب زجاج جديد. كان الفني قد شد المثبت بقوة ليوقف تسرب ماء. التسرب يُعالج في المانع لا في الشد: القوة الزائدة تعصر البلاستيك، والشق يبدأ من هناك.",
+ "description_en": "The windshield retainer (ATA 56) is the narrow frame you see around the bottom of the windshield: it starts at the middle of the nose and runs back along both sides, and it appears along this edge in the drawing of the airplane in the Information Manual. The windshield here is plastic, and the Airframe Handbook and AC 43.13-1B explain why it is not fastened like a metal panel: plastic expands and contracts with temperature far more than the metal around it. So its edge sits in a channel with rubber or another soft material between them that keeps water out and spreads the pressure, and it is given clearance to move in. The job is a balance between two things: the edge must be held so that it does not come out of its place when it shrinks in the cold or the air presses on it, and it must not be squeezed, so that it does not crack. A hangar example: a short crack appeared at one of the fasteners weeks after a new windshield was fitted. The technician had tightened the fastener hard to stop a water leak. A leak is cured at the seal, not by tightening: too much force squeezes the plastic, and the crack starts there.",
+ "location_ar": "على الحافة السفلى للزجاج الأمامي حيث يلتقي بسطح الجسم خلف غطاء المحرك، ويمتد من الوسط إلى الجانبين.",
+ "location_en": "On the lower edge of the windshield where it meets the surface of the fuselage behind the engine cowling, running from the middle to both sides.",
+ "mesh_nodes": [
+  "windshield_retainer"
+ ],
+ "camera": {
+  "pos": [
+   2.54,
+   2.73,
+   1.4
+  ],
+  "target": [
+   0.96,
+   1.51,
+   0
+  ]
+ },
+ "explode": [
+  0.2,
+  0.15,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الشريط على طوله: لا طرف مرفوعاً، ولا مثبت ناقصاً أو مرتخياً، ولا تآكل تحت الطلاء.",
+  "انظر إلى الزجاج بمحاذاة الشريط بحثاً عن شقوق قصيرة تبدأ من الحافة أو من ثقب، حيث يُضغط البلاستيك.",
+  "افحص المانع بين الشريط والزجاج: تصلبه أو انفصاله يفتح طريقاً للماء نحو المقصورة.",
+  "عند تركيب زجاج جديد استعمل طريقة الصانع نفسها ومثبتاته بعددها ونوعها، ولا تشد حتى ينضغط البلاستيك.",
+  "كل ثقب في البلاستيك يحتاج خلوصاً حول مثبته كما يحدد الدليل، حتى لا يتشقق عند حافته حين تتغير الحرارة."
+ ],
+ "inspection_en": [
+  "Inspect the strip along its length: no lifted end, no missing or loose fastener, and no corrosion under the paint.",
+  "Look at the windshield beside the strip for short cracks starting from the edge or from a hole, where the plastic is squeezed.",
+  "Inspect the seal between the strip and the windshield: if it hardens or comes away, it opens a path for water into the cabin.",
+  "When fitting a new windshield use the manufacturer's own method and the same number and type of fasteners, and do not tighten until the plastic is squeezed.",
+  "Every hole in the plastic needs clearance around its fastener as the manual specifies, so that it does not crack at its edge when the temperature changes."
+ ],
+ "pilot_notes_ar": [
+  "مرر نظرك على أسفل الزجاج في الفحص الخارجي: شريط مرفوع أو شق يبدأ من تحته يُبلَّغ قبل الطيران.",
+  "ماء قرب الدواسات بعد المطر قد يدخل من هذه الحافة؛ اكتبه في سجل الأعطال حتى يُفحص المانع.",
+  "نظّف حول الشريط بقماش ناعم ومنظف مخصص لزجاج الطائرات، ولا تتكئ على الزجاج وأنت تنظفه."
+ ],
+ "pilot_notes_en": [
+  "Run your eyes along the bottom of the windshield on the preflight inspection: a lifted strip or a crack starting from under it is reported before flight.",
+  "Water near the pedals after rain may be coming in at this edge; write it in the defect log so that the seal is inspected.",
+  "Clean around the strip with a soft cloth and a cleaner made for aircraft windshields, and do not lean on the windshield while cleaning it."
+ ],
+ "related": [
+  "windshield",
+  "cowl_upper",
+  "fuselage",
+  "defroster_outlets"
+ ],
+ "lessons": [
+  "E043",
+  "P018",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شريط التثبيت في 172S معدني، وطريقة ربطه بالجسم (برشام أو براغٍ)، وهل يمر المثبت عبر الزجاج، ونوع المانع تحته.",
+   "reason": "رسم الأبعاد في دليل المعلومات يُظهر الشريط على طول الحافة السفلى فقط؛ وصف المجرى والمانع من الشرح العام في FAA-H-8083-31B (Chapter 7) وAC 43.13-1B (Chapter 3). يُطابق مع كتالوج قطع الهيكل ودليل الصيانة. رؤوس المثبتات المرسومة تقديرية."
+  }
+ ]
+}

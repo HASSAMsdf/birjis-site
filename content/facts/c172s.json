@@ -2789,5 +2789,1013 @@
   "loc": "Chapter 5, Basic Propeller Principles, pp. 5-29 to 5-30",
   "status": "verified",
   "note": "كفاءة المروحة = القدرة الدافعة (THP) ÷ قدرة المحرك (BHP)، وتتغير حسب انزلاق المروحة؛ مدى عام من PHAK، مو رقم مروحة 172S. نفس الصفحة: كفاءة المروحة الثابتة الخطوة واطئة جداً والطائرة واقفة أو ببداية الدحرجة"
+ },
+ {
+  "key": "unit.inch_mm",
+  "value": 25.4,
+  "unit": "mm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "إنش واحد"
+ },
+ {
+  "key": "unit.inch_cm",
+  "value": 2.54,
+  "unit": "cm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "إنش واحد"
+ },
+ {
+  "key": "unit.foot_inches",
+  "value": 12,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم واحد"
+ },
+ {
+  "key": "unit.foot_cm",
+  "value": 30.48,
+  "unit": "cm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم واحد"
+ },
+ {
+  "key": "unit.meter_feet",
+  "value": 3.28,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-4",
+  "status": "verified",
+  "note": "متر واحد"
+ },
+ {
+  "key": "unit.mm_inch",
+  "value": 0.0394,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "مليمتر واحد"
+ },
+ {
+  "key": "unit.sqft_sqin",
+  "value": 144,
+  "unit": "sq in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم مربع واحد"
+ },
+ {
+  "key": "unit.sqin_sqcm",
+  "value": 6.45,
+  "unit": "sq cm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "إنش مربع واحد"
+ },
+ {
+  "key": "unit.cuft_cuin",
+  "value": 1728,
+  "unit": "cu in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم مكعب واحد"
+ },
+ {
+  "key": "unit.gallon_quarts",
+  "value": 4,
+  "unit": "qt",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "غالون أمريكي واحد"
+ },
+ {
+  "key": "unit.gallon_liters",
+  "value": 3.785,
+  "unit": "L",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "غالون أمريكي واحد"
+ },
+ {
+  "key": "unit.gallon_cuin",
+  "value": 231,
+  "unit": "cu in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "غالون أمريكي واحد"
+ },
+ {
+  "key": "unit.quart_liters",
+  "value": 0.9463,
+  "unit": "L",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "كوارت واحد"
+ },
+ {
+  "key": "unit.liter_gallons",
+  "value": 0.264,
+  "unit": "gal",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "لتر واحد"
+ },
+ {
+  "key": "unit.pound_kg",
+  "value": 0.4536,
+  "unit": "kg",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "رطل واحد"
+ },
+ {
+  "key": "unit.pound_ounces",
+  "value": 16,
+  "unit": "oz",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "رطل واحد"
+ },
+ {
+  "key": "unit.kg_pounds",
+  "value": 2.2,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "كيلوغرام واحد"
+ },
+ {
+  "key": "unit.pound_newtons",
+  "value": 4.448,
+  "unit": "N",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-4",
+  "status": "verified",
+  "note": "قوة رطل واحد"
+ },
+ {
+  "key": "unit.hp_ftlb_s",
+  "value": 550,
+  "unit": "ft-lb/s",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6",
+  "status": "verified",
+  "note": "حصان واحد"
+ },
+ {
+  "key": "unit.hp_ftlb_min",
+  "value": 33000,
+  "unit": "ft-lb/min",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6",
+  "status": "verified",
+  "note": "حصان واحد"
+ },
+ {
+  "key": "unit.hp_watts",
+  "value": 746,
+  "unit": "W",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6; Chapter 12, p. 12-21",
+  "status": "verified",
+  "note": "حصان واحد"
+ },
+ {
+  "key": "unit.btu_ftlb",
+  "value": 778,
+  "unit": "ft-lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-19",
+  "status": "verified",
+  "note": "وحدة حرارية بريطانية واحدة"
+ },
+ {
+  "key": "unit.psi_inhg",
+  "value": 2.04,
+  "unit": "inHg",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "psi واحد"
+ },
+ {
+  "key": "unit.psi_mbar",
+  "value": 68.9,
+  "unit": "mbar",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "psi واحد"
+ },
+ {
+  "key": "atm.sl_psi",
+  "value": 14.7,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "ضغط الجو القياسي عند سطح البحر"
+ },
+ {
+  "key": "atm.sl_mmhg",
+  "value": 760,
+  "unit": "mmHg",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "ضغط الجو القياسي عند سطح البحر"
+ },
+ {
+  "key": "isa.sl_press_inhg",
+  "value": 29.92,
+  "unit": "inHg",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "ضغط الجو القياسي عند سطح البحر"
+ },
+ {
+  "key": "temp.water_freeze_c",
+  "value": 0,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "تجمد الماء النقي"
+ },
+ {
+  "key": "temp.water_boil_c",
+  "value": 100,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "غليان الماء النقي في الظروف القياسية"
+ },
+ {
+  "key": "temp.water_freeze_f",
+  "value": 32,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "تجمد الماء النقي"
+ },
+ {
+  "key": "temp.water_boil_f",
+  "value": 212,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "غليان الماء النقي في الظروف القياسية"
+ },
+ {
+  "key": "temp.abs_zero_c",
+  "value": -273,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21, Figure 5-31",
+  "status": "verified",
+  "note": "الصفر المطلق (مقرّب)"
+ },
+ {
+  "key": "temp.abs_zero_f",
+  "value": -460,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Figure 5-31, p. 5-22",
+  "status": "verified",
+  "note": "الصفر المطلق (مقرّب)"
+ },
+ {
+  "key": "water.density",
+  "value": 62.4,
+  "unit": "lb/cu ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-2",
+  "status": "verified",
+  "note": "كثافة الماء"
+ },
+ {
+  "key": "avgas.heat",
+  "value": 18900,
+  "unit": "BTU/lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-19",
+  "status": "verified",
+  "note": "الطاقة الحرارية في رطل من وقود الطيران"
+ },
+ {
+  "key": "sg.aluminum",
+  "value": 2.7,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, Figure 5-1, p. 5-3",
+  "status": "verified",
+  "note": "الكثافة النسبية للألمنيوم كما في جدول الشكل 5-1"
+ },
+ {
+  "key": "sg.lead",
+  "value": 11.4,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, Figure 5-1, p. 5-3",
+  "status": "verified",
+  "note": "الكثافة النسبية للرصاص كما في جدول الشكل 5-1"
+ },
+ {
+  "key": "sg.gasoline",
+  "value": 0.72,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, Figure 5-1, p. 5-3",
+  "status": "verified",
+  "note": "الكثافة النسبية للبنزين كما في جدول الشكل 5-1"
+ },
+ {
+  "key": "water.lb_per_gal",
+  "value": 8.35,
+  "unit": "lb/gal",
+  "source_id": "GEN",
+  "loc": "Glossary, p. G-10 (Standard weights)",
+  "status": "verified",
+  "note": "وزن غالون الماء في قائمة الأوزان القياسية بالمعجم"
+ },
+ {
+  "key": "ex.cart_pull",
+  "value": 90,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-5 and p. 5-6 (Figure 5-5)",
+  "status": "verified",
+  "note": "مثال الكتاب: قوة سحب عربة محمّلة، أي مقاومة تدحرجها"
+ },
+ {
+  "key": "ex.cart_distance",
+  "value": 200,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-4 and p. 5-6 (Figure 5-5)",
+  "status": "verified",
+  "note": "مثال الكتاب: مسافة سحب العربة"
+ },
+ {
+  "key": "ex.cart_work",
+  "value": 18000,
+  "unit": "ft-lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6",
+  "status": "verified",
+  "note": "مثال الكتاب: ناتج ضرب القوة في المسافة"
+ },
+ {
+  "key": "ex.lever_load",
+  "value": 500,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "verified",
+  "note": "مثال الكتاب: المقاومة في رافعة من الصنف الأول"
+ },
+ {
+  "key": "ex.lever_load_arm",
+  "value": 12,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "verified",
+  "note": "مثال الكتاب: بعد المقاومة عن المرتكز"
+ },
+ {
+  "key": "ex.lever_effort_arm",
+  "value": 60,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "verified",
+  "note": "مثال الكتاب: بعد القوة عن المرتكز"
+ },
+ {
+  "key": "ex.lever_effort",
+  "value": 100,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "verified",
+  "note": "مثال الكتاب: القوة الناتجة من تساوي العزمين"
+ },
+ {
+  "key": "ex.lever_effort_travel",
+  "value": 10,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "verified",
+  "note": "مثال الكتاب: مسافة نزول القوة"
+ },
+ {
+  "key": "ex.lever_load_travel",
+  "value": 2,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-8",
+  "status": "verified",
+  "note": "مثال الكتاب: مسافة ارتفاع المقاومة"
+ },
+ {
+  "key": "ex.tackle_load",
+  "value": 200,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-10",
+  "status": "verified",
+  "note": "مثال الكتاب: وزن على أربعة حبال"
+ },
+ {
+  "key": "ex.tackle_effort",
+  "value": 50,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-10",
+  "status": "verified",
+  "note": "مثال الكتاب: القوة اللازمة، ربع الوزن"
+ },
+ {
+  "key": "ex.ramp_load",
+  "value": 1600,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-11 and p. 5-12",
+  "status": "verified",
+  "note": "مثال الكتاب: وزن الطائرة على المنحدر"
+ },
+ {
+  "key": "ex.ramp_length",
+  "value": 24,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-11",
+  "status": "verified",
+  "note": "مثال الكتاب: طول المنحدر"
+ },
+ {
+  "key": "ex.ramp_height",
+  "value": 6,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-11",
+  "status": "verified",
+  "note": "مثال الكتاب: ارتفاع المنحدر"
+ },
+ {
+  "key": "ex.ramp_effort",
+  "value": 400,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-12",
+  "status": "verified",
+  "note": "مثال الكتاب: القوة الناتجة بإهمال الاحتكاك"
+ },
+ {
+  "key": "ex.block_weight",
+  "value": 40,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-5",
+  "status": "verified",
+  "note": "مثال الكتاب: وزن كتلة حديد ملساء"
+ },
+ {
+  "key": "ex.block_mu",
+  "value": 0.3,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-5",
+  "status": "verified",
+  "note": "مثال الكتاب: معامل الاحتكاك بين الكتلة والسطح"
+ },
+ {
+  "key": "ex.block_friction",
+  "value": 12,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-5",
+  "status": "verified",
+  "note": "مثال الكتاب: ناتج ضرب المعامل في الوزن"
+ },
+ {
+  "key": "friction.rolling_tire",
+  "value": 0.02,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6",
+  "status": "verified",
+  "note": "معامل الاحتكاك التدحرجي لإطار مطاط على خرسانة أو أسفلت، تقريبي"
+ },
+ {
+  "key": "ex.rod_length",
+  "value": 9,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "مثال الكتاب: طول قضيب الفولاذ"
+ },
+ {
+  "key": "ex.rod_rise",
+  "value": 34,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "مثال الكتاب: ارتفاع الحرارة من 21 إلى 55"
+ },
+ {
+  "key": "ex.rod_growth",
+  "value": 0.04,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "مثال الكتاب: أربعة أجزاء من مئة من الإنش"
+ },
+ {
+  "key": "ex.press_load",
+  "value": 100,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "مثال الكتاب: وزن على كتلة"
+ },
+ {
+  "key": "ex.press_area",
+  "value": 10,
+  "unit": "in²",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "مثال الكتاب: مساحة سطح الكتلة"
+ },
+ {
+  "key": "ex.press_result",
+  "value": 10,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "مثال الكتاب: القوة مقسومة على المساحة"
+ },
+ {
+  "key": "ex.bottle_p1",
+  "value": 750,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "verified",
+  "note": "مثال الكتاب: ضغط مقاس قبل التسخين"
+ },
+ {
+  "key": "ex.bottle_t1",
+  "value": 70,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "verified",
+  "note": "مثال الكتاب: الحرارة الأولى"
+ },
+ {
+  "key": "ex.bottle_p2",
+  "value": 851,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "verified",
+  "note": "مثال الكتاب: ضغط مقاس بعد التسخين"
+ },
+ {
+  "key": "ex.bottle_t2",
+  "value": 140,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-25",
+  "status": "verified",
+  "note": "مثال الكتاب: الحرارة الثانية"
+ },
+ {
+  "key": "ex.spin_weight",
+  "value": 10,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-17",
+  "status": "verified",
+  "note": "مثال الكتاب: وزن يدور على دائرة"
+ },
+ {
+  "key": "ex.spin_radius",
+  "value": 3,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-17",
+  "status": "verified",
+  "note": "مثال الكتاب: نصف قطر الدائرة"
+ },
+ {
+  "key": "ex.spin_speed",
+  "value": 500,
+  "unit": "ft/s",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-17",
+  "status": "verified",
+  "note": "مثال الكتاب: السرعة على الدائرة"
+ },
+ {
+  "key": "ex.spin_force",
+  "value": 25880,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-18",
+  "status": "verified",
+  "note": "مثال الكتاب: القوة الناتجة"
+ },
+ {
+  "key": "ex.bolt_shank",
+  "value": "3 1/8",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-4",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول ساق البرغي."
+ },
+ {
+  "key": "ex.bolt_thread",
+  "value": "1 5/16",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-4",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول الجزء المسنَّن."
+ },
+ {
+  "key": "ex.bolt_grip",
+  "value": "1 13/16",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-4",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول القبضة الناتج."
+ },
+ {
+  "key": "ex.hex_head",
+  "value": "0.3123",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-7",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض رأس البرغي السداسي."
+ },
+ {
+  "key": "ex.hex_socket",
+  "value": "5/16",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-7",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مقاس المفتاح الصندوقي المناسب."
+ },
+ {
+  "key": "ex.actuator_shaft",
+  "value": "2.1938",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-6",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. قطر عمود قبل التقريب."
+ },
+ {
+  "key": "ex.actuator_shaft_round",
+  "value": 2.2,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-6",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر نفسه بعد التقريب إلى أقرب عُشر."
+ },
+ {
+  "key": "ex.trip_short",
+  "value": 300,
+  "unit": "SM",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-8",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المعروفة (الكتاب يقول miles)."
+ },
+ {
+  "key": "ex.trip_short_fuel",
+  "value": 24,
+  "unit": "gal",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-8",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. وقود الرحلة المعروفة."
+ },
+ {
+  "key": "ex.trip_long",
+  "value": 750,
+  "unit": "SM",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-8",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المطلوبة (الكتاب يقول miles)."
+ },
+ {
+  "key": "ex.trip_long_fuel",
+  "value": 60,
+  "unit": "gal",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-10",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. الوقود المطلوب، وهو جواب المثال."
+ },
+ {
+  "key": "ex.panel_length",
+  "value": 24,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-18",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول لوح الأرضية."
+ },
+ {
+  "key": "ex.panel_width",
+  "value": 12,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-18",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض لوح الأرضية."
+ },
+ {
+  "key": "ex.panel_area",
+  "value": 288,
+  "unit": "sq in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-18",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مساحة اللوح الناتجة."
+ },
+ {
+  "key": "ex.bore",
+  "value": 5.5,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-22",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر الداخلي للأسطوانة."
+ },
+ {
+  "key": "ex.stroke",
+  "value": 5.4,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-22",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. شوط المكبس."
+ },
+ {
+  "key": "ex.disp_cylinder",
+  "value": 128.29,
+  "unit": "cu in",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-22",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. إزاحة أسطوانة واحدة."
+ },
+ {
+  "key": "conv.imperial_gallon",
+  "value": "4.546",
+  "unit": "L",
+  "source_id": "IM",
+  "loc": "Section 1, p. 1-21, Figure 1-6 (sheet 1)",
+  "status": "verified",
+  "note": "الغالون الإمبراطوري باللتر: عنوان الجدول والجدول نفسه. عنوان الصفحة 1-22 يطبع رقماً آخر يخالف الجدول، وهو خطأ مطبعي."
+ },
+ {
+  "key": "conv.half_inch_mm",
+  "value": 12.7,
+  "unit": "mm",
+  "source_id": "GEN",
+  "loc": "Chapter 3, p. 3-9, Figure 3-6",
+  "status": "verified",
+  "note": "نصف الإنش بالمليمتر في جدول الكسور والأعداد العشرية والمليمترات."
+ },
+ {
+  "key": "mic.numeral",
+  "value": "0.100",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-22",
+  "status": "verified",
+  "note": "قيمة الرقم الواحد على جلبة الميكرومتر الخارجي: عُشر الإنش."
+ },
+ {
+  "key": "mic.turn",
+  "value": "0.025",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-22, 11-23",
+  "status": "verified",
+  "note": "تقدّم عمود القياس في لفة كاملة للكشتبان، من لولب فيه أربعون سناً في الإنش."
+ },
+ {
+  "key": "mic.thimble_div",
+  "value": "0.001",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-22",
+  "status": "verified",
+  "note": "قيمة القسم الواحد على حافة الكشتبان المقسومة إلى 25 جزءاً."
+ },
+ {
+  "key": "mic.vernier_div",
+  "value": "0.0001",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-23",
+  "status": "verified",
+  "note": "قيمة قسم الورنية على ميكرومتر ذي ورنية."
+ },
+ {
+  "key": "afh.leveloff_climb_rate",
+  "value": 500,
+  "unit": "ft/min",
+  "source_id": "AFH",
+  "loc": "Chapter 3, p. 3-20",
+  "status": "verified",
+  "note": "مثال الكتاب لمعدل صعود عند شرح الاستواء؛ والمعدل نفسه مثال IFH للنزول، p. 7-17"
+ },
+ {
+  "key": "afh.leveloff_climb_lead",
+  "value": 50,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 3, p. 3-20",
+  "status": "verified",
+  "note": "عُشر معدل الصعود في مثال الكتاب"
+ },
+ {
+  "key": "afh.leveloff_descent_rate",
+  "value": 1000,
+  "unit": "ft/min",
+  "source_id": "AFH",
+  "loc": "Chapter 3, p. 3-21",
+  "status": "verified",
+  "note": "مثال الكتاب لمعدل نزول بقدرة جزئية عند شرح الاستواء"
+ },
+ {
+  "key": "afh.leveloff_descent_lead",
+  "value": 100,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 3, p. 3-21",
+  "status": "verified",
+  "note": "عُشر معدل النزول في مثال الكتاب"
+ },
+ {
+  "key": "ifh.leveloff_faster_lead",
+  "value": "100–150",
+  "unit": "ft",
+  "source_id": "IFH",
+  "loc": "Chapter 7, p. 7-17",
+  "status": "verified",
+  "note": "مبادرة الاستواء من نزول بمعدل 500 ft/min حين تكون سرعة الاستواء أعلى من سرعة النزول"
+ },
+ {
+  "key": "afh.rollout_bank",
+  "value": 30,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 3, p. 3-16",
+  "status": "verified",
+  "note": "مثال الكتاب لزاوية الميلان عند شرح المبادرة بنصف الميلان"
+ },
+ {
+  "key": "afh.rollout_lead",
+  "value": 15,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 3, p. 3-16",
+  "status": "verified",
+  "note": "نصف زاوية الميلان في مثال الكتاب"
+ },
+ {
+  "key": "ifh.rollout_small_bank",
+  "value": 10,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, p. 7-20",
+  "status": "verified",
+  "note": "مثال الكتاب لميلان صغير في تغيير صغير للاتجاه"
+ },
+ {
+  "key": "ifh.rollout_small_lead",
+  "value": 5,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 7, p. 7-20",
+  "status": "verified",
+  "note": "نصف زاوية الميلان في مثال الكتاب"
+ },
+ {
+  "key": "phak.wind_ex_air",
+  "value": 120,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-9",
+  "status": "verified",
+  "note": "سرعة الطائرة في الهواء في مثال الكتاب عن أثر الريح"
+ },
+ {
+  "key": "phak.wind_ex_wind",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-9",
+  "status": "verified",
+  "note": "سرعة الريح في المثال نفسه"
+ },
+ {
+  "key": "phak.wind_ex_head",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-9",
+  "status": "verified",
+  "note": "السرعة الأرضية مع الريح الأمامية: السرعة في الهواء ناقص الريح"
+ },
+ {
+  "key": "phak.wind_ex_tail",
+  "value": 140,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-9",
+  "status": "verified",
+  "note": "السرعة الأرضية مع الريح الخلفية: السرعة في الهواء زائد الريح"
+ },
+ {
+  "key": "perf.sf_roll_heavy",
+  "value": 995,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-5 (Sheet 1 of 3), p. 5-14 (PDF p.127)",
+  "status": "verified",
+  "note": "مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2550 lb، مدرج معبّد مستوٍ جاف بلا ريح، قلابات 10 درجات، تقنية المدرج القصير"
+ },
+ {
+  "key": "perf.sf_roll_light",
+  "value": 705,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)",
+  "status": "verified",
+  "note": "مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2200 lb، بالشروط نفسها"
+ },
+ {
+  "key": "weight.sf_table_light",
+  "value": 2200,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)",
+  "status": "verified",
+  "note": "أخف وزن له جدول إقلاع قصير في كتاب المعلومات"
+ },
+ {
+  "key": "im.fairings_gain",
+  "value": 2,
+  "unit": "kt",
+  "source_id": "IM",
+  "loc": "Introduction, Performance – Specifications (Continued), NOTE, p. iii (PDF p.4)",
+  "status": "verified",
+  "note": "زيادة تقريبية في السرعة مع الأغطية الانسيابية؛ وباقي أرقام الأداء لا تتغير معها"
  }
 ]

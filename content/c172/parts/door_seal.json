@@ -1,0 +1,99 @@
+{
+ "id": "door_seal",
+ "no": 140,
+ "section": 1,
+ "group": "O",
+ "ata": "52",
+ "name_ar": "حشوة إحكام الباب",
+ "name_en": "Door seal",
+ "function_ar": "شريط مطاطي حول حافة باب المقصورة يملأ الفراغ بينه وبين إطاره، فيمنع الماء والهواء والضجيج.",
+ "function_en": "A rubber strip around the edge of the cabin door that fills the gap between it and its frame and keeps out water, air and noise.",
+ "description_ar": "حشوة إحكام الباب (Door seal, ATA 52)، وتسمى مانع التسرب، شريط مطاطي لين يدور حول الباب كله. حين يُغلق الباب ينضغط الشريط بينه وبين الإطار فيسد الفراغ. مقصورة 172S غير مضغوطة، فعمل الحشوة هنا ليس حفظ الضغط، بل منع المطر وتيار الهواء والضجيج. وللماء خطر أبعد من البلل: يعدّ كتاب هيكل الطائرة أسفل الأبواب وإطارات النوافذ من المواضع التي تُفحص بعناية بحثاً عن ضرر الماء والتآكل. والحشوة تتعب من ثلاث جهات: الشمس تصلبها، والأقدام تمزق أسفلها عند الصعود، والباب النازل عن مكانه يضغط جهة ويترك الأخرى. لذلك هي أيضاً مؤشر: موضع مفلطح وموضع لم يُمسّ يعنيان باباً لا ينطبق. مثال من الورشة: شكا طيار صفيراً قرب أذنه في الطيران. لم يكن في الحشوة قطع، لكن ورقة وُضعت عند الزاوية العليا والباب مغلق خرجت بلا مقاومة. الهواء كان يمر من هناك.",
+ "description_en": "The door seal (ATA 52), also called a weatherstrip, is a soft rubber strip that runs all round the door. When the door closes, the strip is squeezed between it and the frame and closes the gap. The cabin of the 172S is not pressurized, so the seal's work here is not to hold pressure but to keep out rain, drafts and noise. Water is a danger beyond getting wet: the airframe handbook counts the area under doors and the window frames among the places inspected in detail for water damage and corrosion. The seal wears from three directions: the sun hardens it, feet tear its lower part when people climb in, and a door that has dropped presses one side and leaves the other. So it is also an indicator: one flattened place and one untouched place mean a door that does not fit. A workshop example: a pilot complained of a whistle near his ear in flight. There was no cut in the seal, but a sheet of paper placed at the upper corner with the door closed came out without resistance. The air was passing there.",
+ "location_ar": "على امتداد حافة كل باب من بابي المقصورة، في الفراغ بين الباب وإطاره في الجسم.",
+ "location_en": "Along the whole edge of each of the two cabin doors, in the gap between the door and its frame in the fuselage.",
+ "mesh_nodes": [
+  "door_seal"
+ ],
+ "camera": {
+  "pos": [
+   -1.6,
+   1.51,
+   3.17
+  ],
+  "target": [
+   0.05,
+   1.19,
+   0.52
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.28
+ ],
+ "inspection_ar": [
+  "مرّر إصبعك على الحشوة كلها: لا تصلب ولا تمزق ولا جزء مفقوداً ولا طرف منفصلاً عن لاصقه.",
+  "ضع ورقة رقيقة على الحافة وأغلق الباب ثم اسحبها: المقاومة المتساوية حول الباب تعني انطباقاً متساوياً.",
+  "ابحث تحت الباب وتحت السجاد القريب عن رطوبة أو تآكل، فالماء يترك أثره بعيداً عن مدخله.",
+  "قبل تبديل الحشوة تأكد أن الباب نفسه منطبق: حشوة جديدة لا تصلح باباً نازلاً ولا مفصلة مرتخية."
+ ],
+ "inspection_en": [
+  "Run your finger along the whole seal: no hardening, no tear, no missing piece and no end separated from its adhesive.",
+  "Place a thin sheet of paper on the edge, close the door and pull it: equal resistance all round the door means an even fit.",
+  "Look below the door and under the carpet near it for moisture or corrosion: water leaves its mark far from where it entered.",
+  "Before replacing the seal, make sure the door itself fits: a new seal does not repair a dropped door or a loose hinge."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص قبل الطيران انظر إلى الحشوة والباب مفتوح، وأبعد عنها طرف الحزام والملابس قبل الإغلاق.",
+  "صفير جديد أو تيار بارد قرب الباب في الطيران لا يعني خطراً بذاته: سجّله وأبلغ الصيانة بعد الهبوط.",
+  "عند الصعود لا تدس على حافة الباب السفلى، فهناك تتمزق الحشوة أولاً."
+ ],
+ "pilot_notes_en": [
+  "In the preflight inspection look at the seal with the door open, and keep belt ends and clothing away from it before closing.",
+  "A new whistle or a cold draft near the door in flight is not a danger in itself: write it down and report it to maintenance after landing.",
+  "When you climb in, do not step on the lower edge of the door opening: that is where the seal tears first."
+ ],
+ "related": [
+  "cabin_door",
+  "door_hinge",
+  "door_window",
+  "baggage_door"
+ ],
+ "lessons": [
+  "E043",
+  "E040",
+  "E012",
+  "E033"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 6 (areas prone to water damage)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 5 (leak detection at door and window seals)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل مقطع الحشوة ومكانها الدقيق: على الباب أم على إطاره، وطريقة لصقها.",
+   "reason": "دليل المعلومات لا يذكرها. وجودها على بابي هذا الطراز جاء من ملخصات بحث عن دليل صيانته وقوائم قطع لم تُفتح صفحاتها؛ الشكل المرسوم تقديري ويُطابق مع دليل الصيانة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "الشمس تصلب الحشوة، والأقدام تمزق أسفلها أولاً، واختبار الورقة.",
+   "reason": "معرفة ورش عامة، لا نص لها في المصادر المذكورة."
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "id": "P117",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 117,
+ "title_ar": "السحب المستحث ودوامات طرف الجناح",
+ "title_en": "Induced drag and wingtip vortices",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن تشرح كيف تتكون دوامة عند طرف الجناح وفي أي اتجاه تدور",
+  "أن تشرح كيف يميل الرفع إلى الخلف فتظهر المقاومة المستحثة",
+  "أن تتوقع كيف تتغير المقاومة المستحثة مع السرعة",
+  "أن تربط ذلك بالطيران البطيء والاقتراب في 172S"
+ ],
+ "objectives_en": [
+  "Explain how a vortex forms at the wingtip and which way it turns",
+  "Explain how the lift leans backward and induced drag appears",
+  "Predict how induced drag changes with the airspeed",
+  "Tie this to slow flight and the approach in the 172S"
+ ],
+ "summary_ar": "المقاومة المستحثة (Induced drag) ثمن الرفع نفسه. يلتف الهواء حول طرفي الجناح فتنشأ دوامتان، وينزل الهواء بينهما، فيميل الرفع قليلاً إلى الخلف. وهي أكبر ما تكون حين تطير بطيئاً.",
+ "summary_en": "Induced drag is the price of lift itself. The air curls round the wingtips into two vortices, the air between them goes down, and the lift leans slightly backward. It is largest when you fly slowly.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "جرّب أن تطير مستوياً، ثم أبطأ فأبطأ. تنقص القدرة في البداية كما تتوقع. ثم يحدث شيء غريب: حتى تبقى على ارتفاعك في السرعات البطيئة جداً تحتاج أن تزيد القدرة، لا أن تنقصها.\n\nالمقاومة الطفيلية في الدرس P116 لا تفسر هذا، لأنها تقل كلما أبطأت. هناك مقاومة ثانية تكبر حين تبطئ، وهي ثمن الرفع.",
+   "text_en": "Try flying level, then slower and slower. At first the power goes down, as you expect. Then something strange happens: to hold your altitude at very low airspeeds you have to add power, not take it off.\n\nThe parasite drag of lesson P116 does not explain this, because it falls as you slow down. There is a second drag that grows when you slow down, and it is the price of lift."
+  },
+  {
+   "type": "text",
+   "heading": "الهواء يهرب من الطرف",
+   "heading_en": "The air escapes at the tip",
+   "text": "حين يصنع الجناح رفعاً يكون الضغط تحته أعلى من الضغط فوقه. والهواء يتحرك من الضغط الأعلى إلى الأقل. في وسط الجناح يقف الجناح نفسه حاجزاً بينهما. أما عند الطرف فلا حاجز: ينزلق الهواء من تحت الجناح إلى الخارج، ثم يصعد حول الطرف، ثم يدخل فوق الجناح.\n\nومع تقدم الطائرة يتحول هذا الالتفاف إلى حبلين من الهواء الدوّار خلفها: دوامات أطراف الجناح (Wingtip vortices). إذا نظرت من خلف الطائرة، تدور دوامة الطرف الأيمن عكس عقارب الساعة، وتدور دوامة الطرف الأيسر مع عقارب الساعة. لا ترى الهواء نفسه، لكنك قد ترى الدوامة خلف طائرة ترش الحقول، حين يلتف الرذاذ عند طرفي جناحها.",
+   "text_en": "When the wing makes lift, the pressure below it is higher than the pressure above it. Air moves from higher to lower pressure. Over the middle of the wing, the wing itself stands between the two. At the tip nothing does: the air slides outward from under the wing, climbs round the tip, and comes in over the top.\n\nAs the aircraft moves on, this curl becomes two ropes of turning air behind it: the wingtip vortices. Seen from behind the aircraft, the vortex at the right tip turns counterclockwise and the one at the left tip clockwise. You cannot see the air itself, but you may see the vortex behind an aircraft that sprays fields, when the spray curls at its wingtips."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يصير الالتفاف مقاومة؟",
+   "heading_en": "How does the curl become drag?",
+   "text": "بين الدوامتين ينزل الهواء خلف الجناح. هذا هو التيار الهابط (Downwash). فالريح النسبية (Relative wind) التي يلقاها الجناح فعلاً تكون مائلة قليلاً إلى الأسفل.\n\nوالرفع عمودي دائماً على الريح التي يلقاها الجناح. فإذا مالت الريح إلى الأسفل، مال الرفع إلى الخلف بالزاوية نفسها. معظمه يبقى إلى الأعلى ويحمل الطائرة، وجزء صغير منه يشير إلى الخلف. هذا الجزء الخلفي هو المقاومة المستحثة (Induced drag). لا تحتاج إلى سطح خشن ولا شكل سيئ: تظهر ما دام هناك رفع.",
+   "text_en": "Between the two vortices the air behind the wing goes down. This is the downwash. So the relative wind that the wing really meets is tilted slightly downward.\n\nLift is always perpendicular to the wind that the wing meets. If that wind tilts downward, the lift leans backward by the same angle. Most of it still points up and carries the aircraft, and a small part of it points backward. That backward part is the induced drag. It needs no rough skin and no bad shape: it is there as long as there is lift."
+  },
+  {
+   "type": "show3d",
+   "label": "طرفا الجناح",
+   "label_en": "The wingtips",
+   "parts": [
+    "wingtip",
+    "wing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "بطيء يعني مقاومة أكبر",
+   "heading_en": "Slow means more drag",
+   "text": "في الطيران المستوي يجب أن يساوي الرفع الوزن في كل السرعات. وفي السرعة البطيئة لا يتحقق ذلك إلا بزاوية هجوم (Angle of attack) أكبر، فيقوى التفاف الهواء عند الطرفين ويميل الرفع أكثر.\n\nالقاعدة: المقاومة المستحثة تتغير عكس مربع السرعة. إذا طارت الطائرة نفسها مستوية بضعف السرعة صارت مقاومتها المستحثة ربع ما كانت. وهذا عكس المقاومة الطفيلية تماماً، فتلك تصير أربعة أضعاف.",
+   "text_en": "In level flight the lift must equal the weight at every airspeed. At a low airspeed that takes a larger angle of attack, so the air curls harder at the tips and the lift leans more.\n\nThe rule: induced drag changes inversely with the square of the airspeed. If the same aircraft flies level at twice the airspeed, its induced drag is one quarter of what it was. This is exactly the opposite of parasite drag, which becomes four times as great."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "induced_lean",
+   "caption": "الرفع يميل، فيصير جزء منه مقاومة",
+   "caption_en": "The lift leans, and part of it becomes drag",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الضغط تحت الجناح أعلى منه فوقه. عند الطرف ينزلق الهواء إلى الخارج ثم إلى الأعلى ثم إلى الداخل.",
+     "text_en": "The pressure is higher below the wing than above it. At the tip the air slides out, then up, then in."
+    },
+    {
+     "at": 0.19,
+     "show": 0.33,
+     "text": "فتنشأ دوامتان: إذا نظرت من الخلف، اليمنى تدور عكس عقارب الساعة، واليسرى مع عقارب الساعة.",
+     "text_en": "Two vortices form: seen from behind, the right one turns counterclockwise and the left one clockwise."
+    },
+    {
+     "at": 0.35,
+     "show": 0.62,
+     "text": "بينهما ينزل الهواء، فتميل الريح التي يلقاها الجناح ويميل الرفع معها إلى الخلف. جزؤه الخلفي هو المقاومة المستحثة.",
+     "text_en": "Between them the air goes down, the wind that the wing meets tilts, and the lift leans backward with it. Its backward part is the induced drag."
+    },
+    {
+     "at": 0.64,
+     "show": 0.84,
+     "text": "في السرعة البطيئة زاوية الهجوم أكبر، والدوامات أقوى، والميل أكبر: مقاومة مستحثة كبيرة.",
+     "text_en": "At a low airspeed the angle of attack is larger, the vortices are stronger and the lean is greater: a large induced drag."
+    },
+    {
+     "at": 0.86,
+     "show": 1,
+     "text": "بضعف السرعة تكفي زاوية صغيرة، فتضعف الدوامات وتصير المقاومة المستحثة الربع.",
+     "text_en": "At twice the airspeed a small angle is enough, the vortices weaken, and the induced drag becomes one quarter."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أين تلقاها في 172S؟",
+   "heading_en": "Where do you meet it in the 172S?",
+   "text": "في الاقتراب بالقلّابات الكاملة يعطي كتاب المعلومات سرعة {{fact:speed.approach_flaps30}}. إذا نزلت تحت السرعة المطلوبة ورفعت الأنف لتبقى على المسار، كبرت المقاومة المستحثة ونقصت السرعة أكثر. الحل قدرة إضافية وأنف أخفض قليلاً، لا أنف أعلى.\n\nوقرب المدرج يحدث العكس: الأرض تمنع الهواء من النزول، فتضعف الدوامات وتقل المقاومة المستحثة وتطفو الطائرة. راجع الدرس P016. والوزن له دور أيضاً: طائرة أثقل عند السرعة نفسها تحتاج رفعاً أكبر، فمقاومتها المستحثة أكبر.",
+   "text_en": "For the approach with full flaps the information manual gives {{fact:speed.approach_flaps30}}. If you drop below the wanted airspeed and raise the nose to stay on the path, the induced drag grows and the airspeed falls further. The cure is more power and a slightly lower nose, not a higher one.\n\nNear the runway the opposite happens: the ground keeps the air from going down, the vortices weaken, the induced drag falls and the aircraft floats. See lesson P016. Weight plays a part as well: a heavier aircraft at the same airspeed needs more lift, so its induced drag is larger."
+  },
+  {
+   "type": "cockpit",
+   "label": "شاهد نقص السرعة وارتفاع زاوية الهجوم معاً",
+   "label_en": "See the airspeed fall and the angle of attack rise together",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "aoa_indicator",
+    "throttle"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "دواماتك ودوامات غيرك",
+   "title_en": "Your vortices and those of others",
+   "text": "كل طائرة تصنع رفعاً تترك دوامتين خلفها. أشدها خلف طائرة ثقيلة بطيئة، وقد تقلب طائرة صغيرة مثل 172S. لا تتبع طائرة كبيرة من تحت مسارها، وراجع قواعد التجنب في الدرس P067.",
+   "text_en": "Every aircraft that makes lift leaves two vortices behind it. The strongest are behind a heavy, slow aircraft, and they can roll over a small one like the 172S. Do not follow a large aircraft from below its path, and go over the avoidance rules in lesson P067."
+  },
+  {
+   "type": "check",
+   "q_ar": "تطير مستوياً بسرعة بطيئة، ثم تسرّع حتى تتضاعف السرعة وتبقى على الارتفاع نفسه. ماذا يحدث لكل من نوعي المقاومة؟",
+   "q_en": "You fly level at a low airspeed, then speed up until the airspeed has doubled, still at the same altitude. What happens to each kind of drag?",
+   "a_ar": "المستحثة تصير الربع، لأن الجناح يصنع الرفع نفسه بزاوية هجوم أصغر. والطفيلية تصير أربعة أضعاف.",
+   "a_en": "The induced drag becomes one quarter, because the wing makes the same lift at a smaller angle of attack. The parasite drag becomes four times as great."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "ظن أن كل مقاومة تقل حين تبطئ. وظن أن الدوامات تأتي من المروحة أو المحرك، وهي من الرفع. ورفع الأنف وحده لعلاج السرعة الناقصة.\n\nالخلاصة: فرق الضغط يلفّ الهواء حول الطرفين، والهواء بينهما ينزل، فيميل الرفع إلى الخلف. بطيء يعني مقاومة مستحثة أكبر، وسريع يعني أصغر. وفي الدرس P118 نجمع النوعين في منحنى واحد.",
+   "text_en": "Thinking that all drag falls when you slow down. Thinking that the vortices come from the propeller or the engine, when they come from lift. Raising the nose alone to cure a low airspeed.\n\nIn short: the pressure difference curls the air round the tips, the air between them goes down, and the lift leans backward. Slow means more induced drag, fast means less. In lesson P118 we put the two kinds together in one curve."
+  }
+ ],
+ "key_terms": [
+  "induced_drag",
+  "wingtip_vortices",
+  "downwash",
+  "relative_wind",
+  "angle_of_attack",
+  "lift",
+  "wake_turbulence",
+  "ground_effect"
+ ],
+ "facts_used": [
+  "speed.approach_flaps30"
+ ],
+ "parts": [
+  "wing",
+  "wingtip",
+  "wing_flaps"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "aoa_indicator",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "متى تكون المقاومة المستحثة أكبر في الطيران المستوي؟",
+   "q_en": "When is induced drag largest in level flight?",
+   "choices_ar": [
+    "عند أقصى سرعة",
+    "عند السرعة البطيئة وزاوية الهجوم الكبيرة",
+    "حين تكون الطائرة واقفة",
+    "لا تتغير مع السرعة"
+   ],
+   "choices_en": [
+    "At top speed",
+    "At a low airspeed and a large angle of attack",
+    "When the aircraft is parked",
+    "It does not change with airspeed"
+   ],
+   "answer": 1,
+   "explain_ar": "الرفع نفسه بسرعة أقل يحتاج زاوية هجوم أكبر، فيميل الرفع أكثر.",
+   "explain_en": "The same lift at a lower airspeed takes a larger angle of attack, so the lift leans more."
+  },
+  {
+   "q_ar": "من خلف الطائرة، كيف تدور دوامة الطرف الأيمن؟",
+   "q_en": "Seen from behind the aircraft, how does the right tip vortex turn?",
+   "choices_ar": [
+    "مع عقارب الساعة",
+    "لا تدور",
+    "تتبع دوران المروحة",
+    "عكس عقارب الساعة"
+   ],
+   "choices_en": [
+    "Clockwise",
+    "It does not turn",
+    "It follows the propeller",
+    "Counterclockwise"
+   ],
+   "answer": 3,
+   "explain_ar": "الهواء يخرج من تحت الجناح، ويصعد حول الطرف، ثم يدخل فوقه نحو البدن.",
+   "explain_en": "The air goes out from under the wing, climbs round the tip, and comes in over the top toward the fuselage."
+  },
+  {
+   "q_ar": "تضاعفت السرعة في طيران مستوٍ. كم تصير المقاومة المستحثة؟",
+   "q_en": "The airspeed doubles in level flight. What does the induced drag become?",
+   "choices_ar": [
+    "ربع ما كانت",
+    "ضعف ما كانت",
+    "أربعة أضعاف",
+    "صفراً"
+   ],
+   "choices_en": [
+    "One quarter of what it was",
+    "Twice what it was",
+    "Four times as great",
+    "Zero"
+   ],
+   "answer": 0,
+   "explain_ar": "تتغير عكس مربع السرعة.",
+   "explain_en": "It changes inversely with the square of the airspeed."
+  },
+  {
+   "q_ar": "ما المقاومة المستحثة بالضبط؟",
+   "q_en": "What exactly is induced drag?",
+   "choices_ar": [
+    "احتكاك الهواء بالقشرة",
+    "دوامات خلف العجلات",
+    "الجزء الخلفي من رفع مائل",
+    "ضغط الهواء على الزجاج الأمامي"
+   ],
+   "choices_en": [
+    "The friction of the air on the skin",
+    "Swirls behind the wheels",
+    "The backward part of a leaning lift",
+    "The air pressing on the windshield"
+   ],
+   "answer": 2,
+   "explain_ar": "التيار الهابط يميل الريح النسبية، فيميل الرفع معها إلى الخلف.",
+   "explain_en": "The downwash tilts the relative wind, and the lift leans backward with it."
+  },
+  {
+   "q_ar": "سرعتك في الاقتراب أقل من المطلوب وأنت تحت المسار. ما العلاج؟",
+   "q_en": "Your approach airspeed is too low and you are below the path. What is the cure?",
+   "choices_ar": [
+    "ترفع الأنف فقط",
+    "تزيد القدرة وتمنع الأنف من الارتفاع",
+    "تسحب الخانق إلى الخلف",
+    "ترفع القلّابات كلها فوراً"
+   ],
+   "choices_en": [
+    "Raise the nose only",
+    "Add power and keep the nose from rising",
+    "Pull the throttle back",
+    "Retract all the flaps at once"
+   ],
+   "answer": 1,
+   "explain_ar": "رفع الأنف وحده يزيد المقاومة المستحثة وينقص السرعة أكثر.",
+   "explain_en": "Raising the nose alone adds induced drag and lowers the airspeed further."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Induced Drag, vortices, downwash and the change with airspeed, p. 5-7 to 5-8; Ground Effect, p. 5-11; Chapter 11, drag at twice the speed, p. 11-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, induced drag, p. 2-8"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 4, slow flight and power, p. 4-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, airspeeds for normal operation, approach with flaps, p. 4-5; normal landing, p. 4-17"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,273 @@
+{
+ "id": "P118",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 118,
+ "title_ar": "منحنى السحب الكلي",
+ "title_en": "The total drag curve",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن ترسم بيدك المنحنيين والمقاومة الكلية التي تجمعهما",
+  "أن تشرح لماذا يوجد للمقاومة الكلية أدنى نقطة",
+  "أن تربط أدنى نقطة بسرعة أفضل انزلاق في 172S",
+  "أن تتوقع ماذا يحدث على جانبي الوادي حين تتغير السرعة"
+ ],
+ "objectives_en": [
+  "Draw by hand the two curves and the total drag that adds them up",
+  "Explain why total drag has a lowest point",
+  "Tie the lowest point to the best glide speed of the 172S",
+  "Predict what happens on the two sides of the valley when the airspeed changes"
+ ],
+ "summary_ar": "المقاومة الكلية مجموع الطفيلية التي تكبر مع السرعة والمستحثة التي تصغر معها. مجموعهما وادٍ له قاع واحد، وقرب قاعه سرعة أفضل انزلاق. أبطأ من القاع أو أسرع منه تكبر المقاومة.",
+ "summary_en": "Total drag is the sum of parasite drag, which grows with airspeed, and induced drag, which shrinks with it. The sum is a valley with one lowest place, and the best glide speed lies there. Slower or faster than that, the drag grows.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "توقف المحرك وأنت على ارتفاع. تنظر إلى حقل بعيد وتسأل: هل أبطئ لأبقى في الجو أطول، أم أسرع لأصل قبل أن أنزل؟ كلا الاختيارين قد يقصّر المسافة. والجواب الصحيح مرسوم في منحنى واحد.\n\nفي الدرسين P116 وP117 عرفت نوعي المقاومة. هنا نجمعهما.",
+   "text_en": "The engine has stopped and you still have altitude. You look at a distant field and ask: do I slow down to stay up longer, or speed up to get there before I come down? Either choice may shorten the distance. The right answer is drawn in a single curve.\n\nIn lessons P116 and P117 you met the two kinds of drag. Here we add them up."
+  },
+  {
+   "type": "text",
+   "heading": "منحنيان متعاكسان",
+   "heading_en": "Two opposite curves",
+   "text": "ارسم محوراً أفقياً للسرعة ومحوراً عمودياً للمقاومة. المقاومة الطفيلية (Parasite drag) تبدأ صغيرة وتصعد: ضعف السرعة يعني أربعة أضعافها. والمقاومة المستحثة (Induced drag) تبدأ كبيرة وتنزل: ضعف السرعة يعني ربعها.\n\nهذا كله في الطيران المستوي، حيث يساوي الرفع الوزن في كل سرعة. فإذا أبطأت رفعت الأنف لتحفظ الارتفاع، وإذا أسرعت خفضته.\n\nخذ 172S مثالاً: في الطيران السريع تأتي أكثر المقاومة من العجلات الثابتة والدعامتين وسطح الطائرة. وقرب سرعة الانهيار تأتي أكثرها من الرفع نفسه، من دوامتي طرفي الجناح.",
+   "text_en": "Draw a horizontal axis for airspeed and a vertical one for drag. Parasite drag starts small and climbs: twice the airspeed means four times as much. Induced drag starts large and comes down: twice the airspeed means one quarter.\n\nAll this is for level flight, where the lift equals the weight at every airspeed. When you slow down you raise the nose to hold the altitude, and when you speed up you lower it.\n\nTake the 172S: in fast flight most of the drag comes from the fixed wheels, the two struts and the skin of the aircraft. Near the stalling speed most of it comes from lift itself, from the two vortices at the wingtips."
+  },
+  {
+   "type": "text",
+   "heading": "المجموع وادٍ",
+   "heading_en": "The sum is a valley",
+   "text": "المقاومة الكلية (Total drag) في أي سرعة هي مجموع الاثنتين: ضع عموداً فوق عمود. على اليسار يحكم العمود المستحث، وعلى اليمين يحكم الطفيلي. وبينهما مكان يكون المجموع فيه أصغر ما يمكن، وعنده يتساوى النوعان.\n\nجرّبه بأرقام بسيطة. ليكن كل نوع عند القاع جزءاً واحداً، فالمجموع جزءان. الآن ضاعف السرعة: الطفيلية أربعة أجزاء والمستحثة ربع جزء، والمجموع أكثر من أربعة. انزل إلى نصف السرعة، لو استطعت الطيران بها، تجد الأربعة والربع نفسيهما، لكنهما تبادلا المكان.",
+   "text_en": "The total drag at any airspeed is the two added together: put one column on top of the other. On the left the induced column rules, on the right the parasite column. Between them is a place where the sum is as small as it can be, and there the two kinds are equal.\n\nTry it with simple numbers. Let each kind be one part at the bottom of the valley, so the sum is two parts. Now double the airspeed: the parasite drag is four parts and the induced a quarter of a part, more than four together. Go down to half the airspeed, if you could fly that slowly, and you find the same four and the same quarter, but they have changed places."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يوجد في القاع؟",
+   "heading_en": "What lies at the bottom?",
+   "text": "في الطيران المستوي الرفع ثابت. فإذا كانت المقاومة أصغر ما يمكن، كانت نسبة الرفع إلى المقاومة (Lift-to-drag ratio) أكبر ما يمكن. وهذه بالضبط سرعة أفضل انزلاق (Best glide speed): أبعد مسافة لكل ارتفاع تخسره في هواء ساكن. وأي سرعة أخرى، أبطأ أو أسرع، تقصّر المسافة.\n\nفي 172S يعطي كتاب المعلومات {{fact:speed.best_glide}} عند الوزن الأقصى. والقاع يتحرك: طائرة أثقل تحتاج رفعاً أكبر فمقاومتها المستحثة أكبر، فينتقل القاع إلى سرعة أعلى. وإنزال القلّابات يزيد المقاومة ويرفع الوادي كله. لذلك يُطلب الانزلاق الطويل بقلّابات مرفوعة.",
+   "text_en": "In level flight the lift is fixed. So when the drag is as small as it can be, the lift-to-drag ratio is as large as it can be. That is exactly the best glide speed: the longest distance for each bit of altitude lost in still air. Any other airspeed, slower or faster, shortens the distance.\n\nFor the 172S the information manual gives {{fact:speed.best_glide}} at maximum weight. The bottom of the valley moves: a heavier aircraft needs more lift, its induced drag is larger, and the bottom shifts to a higher airspeed. Lowering the flaps adds drag and lifts the whole valley. That is why a long glide is flown with the flaps up."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "drag_valley",
+   "caption": "منحنيان متعاكسان ومجموعهما وادٍ",
+   "caption_en": "Two opposite curves whose sum is a valley",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "المقاومة الطفيلية: صغيرة حين تبطئ، وتصعد بسرعة كلما أسرعت.",
+     "text_en": "Parasite drag: small when you are slow, and climbing quickly as you go faster."
+    },
+    {
+     "at": 0.19,
+     "show": 0.35,
+     "text": "المقاومة المستحثة بالعكس: كبيرة حين تبطئ، وتنزل كلما أسرعت.",
+     "text_en": "Induced drag is the reverse: large when you are slow, and coming down as you go faster."
+    },
+    {
+     "at": 0.37,
+     "show": 0.6,
+     "text": "نضع عموداً فوق عمود في كل سرعة، فترسم القمة المقاومة الكلية. والدفع اللازم يساويها في الطيران المستوي.",
+     "text_en": "We put one column on the other at every airspeed, and the top draws the total drag. In level flight the thrust needed equals it."
+    },
+    {
+     "at": 0.62,
+     "show": 0.79,
+     "text": "في القاع يتساوى العمودان، وهناك أقل مقاومة: سرعة أفضل انزلاق في 172S {{fact:speed.best_glide}}.",
+     "text_en": "At the bottom the two columns are equal and the drag is least: the best glide speed of the 172S, {{fact:speed.best_glide}}."
+    },
+    {
+     "at": 0.81,
+     "show": 1,
+     "text": "أبطأ من ذلك يرتفع الأنف وتكبر المقاومة من جديد، فتحتاج دفعاً أكبر لتبقى مستوياً.",
+     "text_en": "Slower than that the nose is higher and the drag grows again, so you need more thrust to stay level."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الجانبان ليسا سواء",
+   "heading_en": "The two sides are not alike",
+   "text": "على الجانب السريع الأمر مريح: إذا أبطأتك هبّة ريح قلّت المقاومة، فتعود السرعة وحدها. أما على الجانب البطيء فالعكس: إذا نقصت السرعة كبرت المقاومة، فتنقص السرعة أكثر. هناك تحتاج إلى الخانق وإلى خفض الأنف قليلاً، وانتباهك كله. راجع الطيران البطيء في الدرس P089، وتسمى هذه المنطقة أحياناً الجانب الخلفي من منحنى القدرة.\n\nوانتبه: أقل مقاومة لا تعني أقل قدرة. القدرة هي المقاومة مضروبة في السرعة، لذلك يقع أقل استهلاك للقدرة عند سرعة أبطأ من سرعة أقل مقاومة.",
+   "text_en": "On the fast side life is easy: if a gust slows you down the drag falls, and the airspeed comes back by itself. On the slow side it is the reverse: if the airspeed drops the drag grows, and the airspeed drops further. There you need the throttle, a slightly lower nose, and all your attention. See slow flight in lesson P089; this region is sometimes called the backside of the power curve.\n\nTake care: least drag does not mean least power. Power is drag multiplied by airspeed, so the least power is needed at a lower airspeed than the least drag."
+  },
+  {
+   "type": "cockpit",
+   "label": "ابحث في شريط السرعة عن مكان القاع",
+   "label_en": "Find the bottom of the valley on the airspeed tape",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "throttle",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تمدّ الانزلاق بالسحب",
+   "title_en": "Never stretch a glide by pulling",
+   "text": "إذا بدا الحقل بعيداً بلا محرك فلا تسحب المقود. السحب ينقلك إلى الجانب البطيء، فتكبر المقاومة وتقصر المسافة ويقترب الانهيار. ثبّت سرعة أفضل انزلاق واختر مكاناً أقرب. راجع الدرس P095.",
+   "text_en": "If the field looks too far with no engine, do not pull back. Pulling takes you to the slow side: the drag grows, the distance shrinks and the stall comes near. Hold the best glide speed and choose a nearer place. See lesson P095."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرتك تنزلق بسرعة أعلى بكثير من سرعة أفضل انزلاق. أي مقاومة تحكم الآن، وماذا يحدث إذا رفعت الأنف بلطف حتى تصل إلى تلك السرعة؟",
+   "q_en": "Your aircraft is gliding much faster than the best glide speed. Which drag rules now, and what happens if you raise the nose gently until you reach that speed?",
+   "a_ar": "تحكم المقاومة الطفيلية. وحين تبطئ إلى سرعة أفضل انزلاق تنزل نحو قاع الوادي، فتقل المقاومة الكلية وتطول المسافة. لكن قف عند هذه السرعة ولا تتجاوزها إلى أبطأ.",
+   "a_en": "Parasite drag rules. As you slow to the best glide speed you go down to the bottom of the valley, the total drag falls and the distance grows. But stop at that speed and do not go slower."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "ظن أن أبطأ يعني دائماً مقاومة أقل. والخلط بين أقل مقاومة وأقل قدرة. ونسيان أن أفضل انزلاق يتغير مع الوزن.\n\nالخلاصة: منحنى يصعد ومنحنى ينزل، ومجموعهما وادٍ. في القاع يتساوى النوعان وتقع سرعة أفضل انزلاق. على يمينه تدفع ثمن السرعة، وعلى يساره تدفع ثمن الرفع.",
+   "text_en": "Thinking that slower always means less drag. Mixing up least drag and least power. Forgetting that the best glide speed changes with weight.\n\nIn short: one curve climbs, one comes down, and their sum is a valley. At the bottom the two kinds are equal and the best glide speed is there. To the right of it you pay for speed, to the left you pay for lift."
+  }
+ ],
+ "key_terms": [
+  "total_drag",
+  "parasite_drag",
+  "induced_drag",
+  "lift_drag_ratio",
+  "best_glide_speed",
+  "drag",
+  "thrust"
+ ],
+ "facts_used": [
+  "speed.best_glide"
+ ],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "wheel_fairing"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "throttle",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يميّز السرعة التي تكون عندها المقاومة الكلية أصغر ما يمكن؟",
+   "q_en": "What marks the airspeed at which total drag is smallest?",
+   "choices_ar": [
+    "لا توجد عندها مقاومة مستحثة",
+    "هي أقصى سرعة للطائرة",
+    "هي سرعة الانهيار",
+    "تتساوى عندها المقاومتان"
+   ],
+   "choices_en": [
+    "There is no induced drag there",
+    "It is the top speed of the aircraft",
+    "It is the stalling speed",
+    "The two kinds of drag are equal there"
+   ],
+   "answer": 3,
+   "explain_ar": "عند القاع يتساوى العمودان، وأي ابتعاد يكبّر أحدهما أكثر مما يصغّر الآخر.",
+   "explain_en": "At the bottom the two columns are equal, and any move away makes one grow more than the other shrinks."
+  },
+  {
+   "q_ar": "توقف المحرك وتريد أبعد مسافة في هواء ساكن. أي سرعة تختار؟",
+   "q_en": "The engine has stopped and you want the longest distance in still air. Which airspeed do you choose?",
+   "choices_ar": [
+    "سرعة أفضل انزلاق",
+    "أبطأ سرعة ممكنة",
+    "أسرع سرعة ممكنة",
+    "سرعة إنزال القلّابات"
+   ],
+   "choices_en": [
+    "The best glide speed",
+    "The slowest possible",
+    "The fastest possible",
+    "The flap extension speed"
+   ],
+   "answer": 0,
+   "explain_ar": "عندها أكبر نسبة رفع إلى مقاومة، فأبعد مسافة لكل ارتفاع.",
+   "explain_en": "It gives the largest lift-to-drag ratio, so the longest distance for the altitude."
+  },
+  {
+   "q_ar": "أنت أبطأ من سرعة أقل مقاومة، ونقصت سرعتك قليلاً في طيران مستوٍ. ماذا يحدث للمقاومة؟",
+   "q_en": "You are slower than the airspeed of least drag, and your airspeed falls a little in level flight. What happens to the drag?",
+   "choices_ar": [
+    "تقل",
+    "تكبر",
+    "لا تتغير",
+    "تصير صفراً"
+   ],
+   "choices_en": [
+    "It falls",
+    "It grows",
+    "It stays the same",
+    "It becomes zero"
+   ],
+   "answer": 1,
+   "explain_ar": "على الجانب البطيء تحكم المقاومة المستحثة، وهي تكبر كلما أبطأت.",
+   "explain_en": "On the slow side induced drag rules, and it grows as you slow down."
+  },
+  {
+   "q_ar": "ماذا يحدث لسرعة أفضل انزلاق حين تكون الطائرة أثقل؟",
+   "q_en": "What happens to the best glide speed when the aircraft is heavier?",
+   "choices_ar": [
+    "تنقص",
+    "تصير سرعة الانهيار",
+    "تزيد",
+    "لا علاقة للوزن بها"
+   ],
+   "choices_en": [
+    "It becomes lower",
+    "It becomes the stalling speed",
+    "It becomes higher",
+    "Weight has nothing to do with it"
+   ],
+   "answer": 2,
+   "explain_ar": "الوزن يزيد المقاومة المستحثة، فينتقل القاع إلى سرعة أعلى. أما نسبة الانزلاق نفسها فلا تتغير.",
+   "explain_en": "Weight adds induced drag, so the bottom of the valley moves to a higher airspeed. The glide ratio itself does not change."
+  },
+  {
+   "q_ar": "لماذا لا تطابق سرعة أقل قدرة سرعة أقل مقاومة؟",
+   "q_en": "Why is the airspeed of least power not the airspeed of least drag?",
+   "choices_ar": [
+    "لأن القدرة هي المقاومة مضروبة في السرعة",
+    "لأن المحرك يتغير",
+    "لأن المقاومة لا علاقة لها بالقدرة",
+    "لأن الوزن يزيد"
+   ],
+   "choices_en": [
+    "Because power is drag multiplied by airspeed",
+    "Because the engine changes",
+    "Because drag has nothing to do with power",
+    "Because the weight grows"
+   ],
+   "answer": 0,
+   "explain_ar": "عند سرعة أبطأ قليلاً تكبر المقاومة قليلاً جداً، لكن السرعة أصغر، فحاصل الضرب أصغر.",
+   "explain_en": "At a slightly lower airspeed the drag is only a little larger, but the airspeed is smaller, so the product is smaller."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Lift/Drag Ratio and Figure 5-6, p. 5-4 to 5-5; induced and parasite drag with airspeed, least drag and least power, p. 5-8; Chapter 11, drag and power curves, p. 11-6"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Glides: best glide, weight, flaps and stretching a glide, p. 3-21 to 3-23; Chapter 4, front side and backside of the power curve, p. 4-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Emergency Procedures, airspeeds for emergency operation, p. 3-3; Figure 3-1, Maximum Glide, p. 3-14"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

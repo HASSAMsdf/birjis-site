@@ -1,0 +1,300 @@
+{
+ "id": "E113",
+ "track": "engineer",
+ "section": 1,
+ "module": "E13",
+ "order": 113,
+ "title_ar": "مساحات وأحجام أشكال الطائرة",
+ "title_en": "Areas and volumes of aircraft shapes",
+ "ata": [
+  "20",
+  "57"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يحسب مساحة المستطيل والمثلث وشبه المنحرف والدائرة.",
+  "أن يشرح لماذا تساوي مساحة الجناح الباع في الوتر المتوسط.",
+  "أن يحسب إزاحة المكابس من القطر الداخلي والشوط وعدد الأسطوانات.",
+  "أن يميّز بين حجم الخزان ومساحة سطحه، ويحوّل الوحدات المربعة والمكعبة."
+ ],
+ "objectives_en": [
+  "Calculate the area of a rectangle, a triangle, a trapezoid and a circle.",
+  "Explain why the area of a wing equals its span times its mean chord.",
+  "Calculate piston displacement from the bore, the stroke and the number of cylinders.",
+  "Tell a tank's volume from its surface area, and convert square and cubic units."
+ ],
+ "summary_ar": "حساب مساحات أشكال الطائرة وأحجامها: من لوح الأرضية إلى مساحة الجناح والوتر المتوسط، ومن مساحة المكبس إلى إزاحة المحرك، ومن حجم الخزان إلى غالونات الوقود.",
+ "summary_en": "Working out the areas and volumes of aircraft shapes: from a floor panel to wing area and mean chord, from piston area to engine displacement, and from tank volume to gallons of fuel.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثلاثة أسئلة من الهنجر",
+   "heading_en": "Three questions from the hangar",
+   "text": "كم من القماش الزجاجي يغطي هذا اللوح؟ كم رطلاً يحمل كل قدم مربع من الجناح؟ كم غالوناً يسع هذا الخزان؟ السؤال الأول والثاني عن المساحة (Area)، أي مقدار السطح. والثالث عن الحجم (Volume)، أي مقدار الحيز في الداخل. الفرق بينهما ليس لغوياً: المساحة تُقاس بوحدات مربعة، والحجم بوحدات مكعبة، ولا تتحول إحداهما إلى الأخرى.",
+   "text_en": "How much glass cloth covers this panel? How many pounds does each square foot of the wing carry? How many gallons does this tank hold? The first and second questions are about area, the amount of surface. The third is about volume, the amount of space inside. The difference is not a matter of words: area is measured in square units and volume in cubic units, and one never converts into the other."
+  },
+  {
+   "type": "text",
+   "heading": "أربعة أشكال تكفيك",
+   "heading_en": "Four shapes are enough",
+   "text": "المستطيل: الطول في العرض. في مثال كتاب الفني العام لوح أرضية طوله {{fact:ex.panel_length}} وعرضه {{fact:ex.panel_width}}، فمساحته {{fact:ex.panel_area}}. وبما أن القدم المربع {{fact:unit.sqft_sqin}}، فاللوح قدمان مربعان. لاحظ أن القدم الطولي {{fact:unit.foot_inches}}، أما القدم المربع فاثنا عشر في اثني عشر.\n\nالمثلث: نصف القاعدة في الارتفاع. شبه المنحرف (Trapezoid)، وهو شكل فيه ضلعان متوازيان مختلفا الطول: نصف مجموع الضلعين المتوازيين في الارتفاع بينهما. الدائرة: العدد π، وهو نحو 3.14، في نصف القطر مضروباً في نفسه. فإذا تضاعف القطر صارت المساحة أربعة أمثالها، لا مثليها.",
+   "text_en": "Rectangle: length times width. In the General handbook's example a floor panel is {{fact:ex.panel_length}} long and {{fact:ex.panel_width}} wide, so its area is {{fact:ex.panel_area}}. Since a square foot is {{fact:unit.sqft_sqin}}, the panel is two square feet. Notice that a foot of length is {{fact:unit.foot_inches}}, but a square foot is twelve by twelve.\n\nTriangle: half the base times the height. Trapezoid, a shape with two parallel sides of different length: half the sum of the parallel sides times the height between them. Circle: the number π, about 3.14, times the radius multiplied by itself. So if the diameter doubles, the area becomes four times as large, not twice."
+  },
+  {
+   "type": "text",
+   "heading": "مساحة الجناح والوتر المتوسط",
+   "heading_en": "Wing area and the mean chord",
+   "text": "وتر الجناح هو عرضه من الحافة الأمامية إلى الحافة الخلفية (راجع الدرس P011). جناح 172S مستطيل قرب البدن، ثم يضيق نحو الطرف. فلا يوجد وتر واحد تضربه في الباع. الحل أن تتخيل جناحاً مستطيلاً له الباع نفسه والمساحة نفسها. عرض هذا المستطيل اسمه الوتر المتوسط (Mean chord)، والقاعدة: مساحة الجناح تساوي الباع في الوتر المتوسط.",
+   "text_en": "A wing's chord is its width from the leading edge to the trailing edge (see lesson P011). The wing of the 172S is rectangular near the fuselage and then narrows toward the tip. So there is no single chord to multiply by the span. The solution is to imagine a rectangular wing with the same span and the same area. The width of that rectangle is called the mean chord, and the rule is: wing area equals span times mean chord."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "mean_chord",
+   "caption": "نصف جناح 172S من الأعلى: كيف يصير الجناح الذي يضيق نحو طرفه مستطيلاً مساوياً له في المساحة؟",
+   "caption_en": "Half of the 172S wing from above: how does a wing that narrows toward its tip become a rectangle of equal area?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "خذ نصف الجناح، فالنصفان متماثلان. وتر الجذر أطول من وتر الطرف، فبأي عرض تضرب؟",
+     "text_en": "Take half of the wing, since the two halves are alike. The root chord is longer than the tip chord, so which width do you multiply by?"
+    },
+    {
+     "at": 0.15,
+     "show": 0.34,
+     "text": "اقطعه حيث يبدأ بالضيق: مستطيل قرب البدن، وشبه منحرف نحو الطرف. مساحة كل منهما سهلة الحساب.",
+     "text_en": "Cut it where it starts to narrow: a rectangle near the fuselage and a trapezoid toward the tip. The area of each is easy to calculate."
+    },
+    {
+     "at": 0.37,
+     "show": 0.54,
+     "text": "أعد القطعتين وارسم فوقهما مستطيلاً بالباع نفسه. يزيد الجناح عنه قليلاً عند الجذر، وينقص عنه عند الطرف.",
+     "text_en": "Put the pieces back and draw a rectangle with the same span over them. The wing is a little wider than it at the root and narrower at the tip."
+    },
+    {
+     "at": 0.57,
+     "show": 0.8,
+     "text": "انقل الزيادة من الجذر إلى فراغ الطرف. إذا اخترت العرض الصحيح ملأته تماماً بلا نقص ولا زيادة.",
+     "text_en": "Move the extra from the root into the gap at the tip. If you chose the right width, it fills the gap exactly, with nothing short and nothing left over."
+    },
+    {
+     "at": 0.83,
+     "show": 0.98,
+     "text": "هذا العرض هو الوتر المتوسط. ومساحة الجناح كله تساوي الباع في الوتر المتوسط.",
+     "text_en": "That width is the mean chord. The area of the whole wing equals the span times the mean chord."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الجناح من الجذر إلى الطرف",
+   "label_en": "Show on the aircraft: the wing from root to tip",
+   "parts": [
+    "wing",
+    "aileron",
+    "wing_flaps",
+    "wingtip"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "طبّقها على طائرتك",
+   "heading_en": "Apply it to your aircraft",
+   "text": "في دليل معلومات 172S مساحة الجناح {{fact:dim.wing_area}} والباع {{fact:dim.wingspan}}. اقسم المساحة على الباع تجد وتراً متوسطاً أقل بقليل من خمسة أقدام.\n\nانتبه إلى الإنشات: الإنش الواحد في الباع ليس عُشر قدم، بل جزء من اثني عشر جزءاً من القدم. حوّل دائماً إلى وحدة واحدة قبل الضرب.\n\nوالمساحة تعطيك حِمل الجناح (Wing loading): اقسم أقصى وزن {{fact:weight.max_takeoff_landing}} على مساحة الجناح، تصل إلى {{fact:loading.wing}} كما في الدليل. هذه طريقة جيدة لتتأكد أنك قرأت الأرقام صحيحة.",
+   "text_en": "In the 172S information manual the wing area is {{fact:dim.wing_area}} and the span is {{fact:dim.wingspan}}. Divide the area by the span and you find a mean chord a little under five feet.\n\nWatch the inches: the one inch in the span is not a tenth of a foot but one part in twelve of a foot. Always change to a single unit before you multiply.\n\nThe area also gives you the wing loading: divide the maximum weight, {{fact:weight.max_takeoff_landing}}, by the wing area and you reach {{fact:loading.wing}}, as in the manual. It is a good way to make sure you read the numbers correctly."
+  },
+  {
+   "type": "text",
+   "heading": "من المساحة إلى الحجم: إزاحة المكابس",
+   "heading_en": "From area to volume: piston displacement",
+   "text": "ارفع أي مساحة مسافة معينة فتمسح حجماً. حجم الصندوق: الطول في العرض في الارتفاع. وحجم الأسطوانة: مساحة دائرتها في ارتفاعها.\n\nالمكبس يفعل هذا في كل شوط. مساحته تأتي من القطر الداخلي للأسطوانة (Bore)، والمسافة هي الشوط (Stroke). إزاحة المكابس (Piston displacement) هي مساحة المكبس في الشوط في عدد الأسطوانات. مثال الكتاب: قطر {{fact:ex.bore}} وشوط {{fact:ex.stroke}} يعطيان {{fact:ex.disp_cylinder}} لكل أسطوانة. أما محرك 172S فإزاحته الكلية {{fact:engine.displacement}} في أربع أسطوانات. ومن هذه الإزاحة جاء العدد 360 في اسم طرازه، كما في الدرس E063.",
+   "text_en": "Raise any area through a distance and it sweeps out a volume. The volume of a box: length times width times height. The volume of a cylinder: the area of its circle times its height.\n\nA piston does this on every stroke. Its area comes from the inside diameter of the cylinder, the bore, and the distance is the stroke. Piston displacement is the piston area times the stroke times the number of cylinders. The handbook's example: a bore of {{fact:ex.bore}} and a stroke of {{fact:ex.stroke}} give {{fact:ex.disp_cylinder}} for each cylinder. The 172S engine has a total displacement of {{fact:engine.displacement}} in four cylinders. That displacement is where the number 360 in its model name comes from, as in lesson E063."
+  },
+  {
+   "type": "text",
+   "heading": "الخزان: حجمه غير سطحه",
+   "heading_en": "A tank: its volume is not its surface",
+   "text": "حجم الخزان يخبرك كم وقوداً يسع. ومساحة سطحه تخبرك كم صفيحة تحتاج لصنعه. وللانتقال من الحجم إلى الوقود: الغالون الأمريكي {{fact:unit.gallon_cuin}}، والقدم المكعب {{fact:unit.cuft_cuin}}. سعة خزانَي 172S معاً {{fact:fuel.total}}. اضرب ثم اقسم تجد أن هذا الوقود كله يشغل سبعة أقدام مكعبة ونصفاً تقريباً.",
+   "text_en": "The volume of a tank tells you how much fuel it holds. Its surface area tells you how much sheet metal is needed to make it. To go from volume to fuel: a US gallon is {{fact:unit.gallon_cuin}}, and a cubic foot is {{fact:unit.cuft_cuin}}. The two tanks of the 172S hold {{fact:fuel.total}} together. Multiply, then divide, and you find that all this fuel takes up about seven and a half cubic feet."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "الوحدة تراقب حسابك",
+   "title_en": "The unit watches over your calculation",
+   "text": "اكتب الوحدة مع كل عدد. إنش في إنش يعطي إنشاً مربعاً، وإنش مربع في إنش يعطي إنشاً مكعباً. إذا خرج جواب المساحة بالإنش وحده بلا تربيع، أو بالإنش المكعب، فقد أخطأت في خطوة.",
+   "text_en": "Write the unit with every number. Inch times inch gives square inch, and square inch times inch gives cubic inch. If the answer for an area comes out in plain inches or in cubic inches, one of your steps is wrong."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول استعمال القطر مكان نصف القطر في مساحة الدائرة، فيخرج الجواب أربعة أمثاله. والثاني كتابة ستة أقدام وثمانية إنشات 6.8، والصحيح نحو 6.67. والثالث تحويل القدم المربع إلى إنشات مربعة بالضرب في اثني عشر مرة واحدة.\n\nالخلاصة: قسّم الشكل الصعب إلى أشكال بسيطة، ووحّد الوحدات، ثم اضرب. مساحة الجناح باع في وتر متوسط، والإزاحة مساحة في شوط في عدد الأسطوانات.",
+   "text_en": "The first mistake is to use the diameter instead of the radius in the area of a circle, which makes the answer four times too large. The second is to write six feet eight inches as 6.8, when it is about 6.67. The third is to change square feet into square inches by multiplying by twelve only once.\n\nIn short: divide a difficult shape into simple ones, bring the units together, then multiply. Wing area is span times mean chord, and displacement is area times stroke times the number of cylinders."
+  }
+ ],
+ "key_terms": [
+  "area_measure",
+  "volume_measure",
+  "trapezoid",
+  "mean_chord",
+  "chord_line",
+  "wing_loading",
+  "cylinder_bore",
+  "piston_stroke",
+  "piston_displacement",
+  "piston"
+ ],
+ "facts_used": [
+  "ex.panel_length",
+  "ex.panel_width",
+  "ex.panel_area",
+  "unit.sqft_sqin",
+  "unit.foot_inches",
+  "dim.wing_area",
+  "dim.wingspan",
+  "weight.max_takeoff_landing",
+  "loading.wing",
+  "ex.bore",
+  "ex.stroke",
+  "ex.disp_cylinder",
+  "engine.displacement",
+  "unit.gallon_cuin",
+  "unit.cuft_cuin",
+  "fuel.total"
+ ],
+ "parts": [
+  "wing",
+  "wingtip",
+  "aileron",
+  "wing_flaps",
+  "fuel_tank",
+  "cylinder_assembly",
+  "engine_io360"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "تضاعف قطر أنبوب. ماذا يحدث لمساحة مقطعه الدائري؟",
+   "q_en": "The diameter of a pipe doubles. What happens to the area of its circular section?",
+   "choices_ar": [
+    "تصير مثليها",
+    "تصير ثمانية أمثالها",
+    "لا تتغير",
+    "تصير أربعة أمثالها"
+   ],
+   "choices_en": [
+    "It becomes twice as large",
+    "It becomes eight times as large",
+    "It does not change",
+    "It becomes four times as large"
+   ],
+   "answer": 3,
+   "explain_ar": "المساحة تتبع نصف القطر مضروباً في نفسه. ضعف نصف القطر يعطي اثنين في اثنين، أي أربعة أمثال.",
+   "explain_en": "The area follows the radius multiplied by itself. Twice the radius gives two times two, that is, four times the area."
+  },
+  {
+   "q_ar": "ما الوتر المتوسط لجناح يضيق نحو طرفه؟",
+   "q_en": "What is the mean chord of a wing that narrows toward its tip?",
+   "choices_ar": [
+    "عرض مستطيل له باع الجناح ومساحته نفسهما",
+    "وتر الجذر دائماً",
+    "وتر الطرف مضروباً في اثنين",
+    "المسافة من طرف الجناح إلى طرفه الآخر"
+   ],
+   "choices_en": [
+    "The width of a rectangle with the same span and the same area as the wing",
+    "Always the root chord",
+    "The tip chord multiplied by two",
+    "The distance from one wingtip to the other"
+   ],
+   "answer": 0,
+   "explain_ar": "نستبدل بالجناح مستطيلاً مساوياً له في الباع والمساحة. عرض هذا المستطيل هو الوتر المتوسط.",
+   "explain_en": "We replace the wing with a rectangle equal to it in span and in area. The width of that rectangle is the mean chord."
+  },
+  {
+   "q_ar": "كيف تكتب ستة أقدام وتسعة إنشات بالأقدام العشرية؟",
+   "q_en": "How do you write six feet nine inches in decimal feet?",
+   "choices_ar": [
+    "6.9",
+    "6.09",
+    "6.75",
+    "6.45"
+   ],
+   "choices_en": [
+    "6.9",
+    "6.09",
+    "6.75",
+    "6.45"
+   ],
+   "answer": 2,
+   "explain_ar": "تسعة من اثني عشر ثلاثة أرباع، أي 0.75. الإنشات أجزاء من اثني عشر لا من عشرة.",
+   "explain_en": "Nine out of twelve is three quarters, which is 0.75. Inches are parts of twelve, not of ten."
+  },
+  {
+   "q_ar": "تريد أن تعرف كم صفيحة ألمنيوم تلزم لصنع خزان. ماذا تحسب؟",
+   "q_en": "You want to know how much aluminum sheet is needed to make a tank. What do you calculate?",
+   "choices_ar": [
+    "حجم الخزان",
+    "مجموع مساحات أوجهه",
+    "طوله فقط",
+    "وزن الوقود فيه"
+   ],
+   "choices_en": [
+    "The tank's volume",
+    "The sum of the areas of its faces",
+    "Its length only",
+    "The weight of the fuel in it"
+   ],
+   "answer": 1,
+   "explain_ar": "الصفيحة سطح، فنحسب مساحة السطح: مجموع مساحات الأوجه. الحجم يخبرك كم وقوداً يسع.",
+   "explain_en": "Sheet is a surface, so we calculate the surface area, the sum of the areas of the faces. The volume tells you how much fuel it holds."
+  },
+  {
+   "q_ar": "محركان لهما القطر الداخلي نفسه وعدد الأسطوانات نفسه، وشوط الأول أطول بالربع. كيف تكون إزاحته؟",
+   "q_en": "Two engines have the same bore and the same number of cylinders, and the first has a stroke longer by a quarter. How does its displacement compare?",
+   "choices_ar": [
+    "مساوية لإزاحة الثاني",
+    "أكبر منها بالربع",
+    "ضعفها",
+    "أصغر منها بالربع"
+   ],
+   "choices_en": [
+    "It is equal to the second's",
+    "It is larger by a quarter",
+    "It is twice as large",
+    "It is smaller by a quarter"
+   ],
+   "answer": 1,
+   "explain_ar": "الإزاحة مساحة المكبس في الشوط في عدد الأسطوانات. إذا ثبت العاملان الآخران كبرت الإزاحة بقدر ما كبر الشوط.",
+   "explain_en": "Displacement is piston area times stroke times the number of cylinders. With the other two unchanged, it grows exactly as the stroke grows."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 3, p. 3-18 to 3-24"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, p. 1-2, 1-3 (dimensions) and the specifications (wing loading)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أبعاد لوح الأرضية ومساحته في مثال المستطيل.",
+   "reason": "ex.panel_length, ex.panel_width, ex.panel_area (facts.d/E113.json): the worked example of FAA-H-8083-30B p. 3-18; arithmetic checked."
+  },
+  {
+   "claim_ar": "قطر الأسطوانة وشوطها وإزاحتها في مثال الإزاحة.",
+   "reason": "ex.bore, ex.stroke, ex.disp_cylinder (facts.d/E113.json): the worked example of FAA-H-8083-30B p. 3-22; arithmetic checked. They are not the 172S engine's dimensions."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,122 @@
+{
+ "id": "brake_line",
+ "no": 180,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "أنبوب المكبح",
+ "name_en": "Brake line",
+ "function_ar": "ينقل سائل المكابح المضغوط من الأسطوانة الرئيسية عند الدواسة إلى الكالبر عند العجلة.",
+ "function_en": "It carries brake fluid under pressure from the master cylinder at the pedal to the caliper at the wheel.",
+ "description_ar": "أنبوب المكبح (Brake line, ATA 32) هو الطريق بين قدم الطيار والعجلة. حسب دليل المعلومات يتصل مكبح كل عجلة رئيسية بخط هيدروليكي بأسطوانة رئيسية على دواسة الطيار في جهته، فللطائرة دائرتان منفصلتان، يمنى ويسرى. وحين يضغط الطيار أعلى الدواسة ينتقل الضغط في السائل {{fact:fluid.hydraulic}} إلى مكبس الكالبر، والسائل لا ينضغط تقريباً، فتصل القوة كاملة. أما الهواء فينضغط، ولهذا تجعل فقاعة صغيرة الدواسة إسفنجية. ويخرج الخط من جسم الطائرة ويتبع ساق الهبوط إلى العجلة، ويمر بمكان قاسٍ: ساق تنثني، وحصى يرتد، وماء وطين. وفي مثل هذه المواضع تُستعمل عادةً أنابيب معدنية حيث لا حركة، وخرطوم مرن حيث توجد حركة أو اهتزاز. ويقول كتاب هيكل الطائرة في فصله الثالث عشر إن كثيراً من تسربات المكابح يظهر عند الوصلات، وإن الشد الزائد يزيد التسرب ولا يعالجه. مثال من الساحة: خيط سائل على ساق العجلة، مصدره وصلة قرب الكالبر، والدواسة ما زالت صلبة لكن الرحلة تُلغى.",
+ "description_en": "The brake line (ATA 32) is the path between the pilot's foot and the wheel. According to the information manual, the brake of each main wheel is connected by a hydraulic line to a master cylinder on the pilot's pedal on its side, so the airplane has two separate circuits, right and left. When the pilot presses the top of the pedal, the pressure travels in the fluid {{fact:fluid.hydraulic}} to the caliper piston, and the fluid hardly compresses, so the whole force arrives. Air does compress, and that is why a small bubble makes the pedal spongy. The line leaves the fuselage and follows the landing gear leg to the wheel, and it passes through a harsh place: a leg that bends, stones thrown up, water and mud. In places like this metal tubes are usually used where nothing moves, and a flexible hose where there is movement or vibration. The airframe handbook says in its thirteenth chapter that many brake leaks appear at the fittings, and that overtightening makes the leak worse and does not cure it. A ramp example: a thread of fluid on the gear leg comes from a fitting near the caliper; the pedal is still firm, but the flight is cancelled.",
+ "location_ar": "من أسفل جسم الطائرة على امتداد كل ساق رئيسية إلى الكالبر على الجهة الداخلية للعجلة، وقد يمر أعلاه خلف غطاء الساق.",
+ "location_en": "From the lower fuselage along each main gear leg to the caliper on the inboard side of the wheel; its upper part may pass behind the leg fairing.",
+ "mesh_nodes": [
+  "brake_line"
+ ],
+ "camera": {
+  "pos": [
+   0.49,
+   -0.19,
+   -0.95
+  ],
+  "target": [
+   -0.03,
+   0.42,
+   0.8
+  ]
+ },
+ "explode": [
+  -0.2,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "تتبع الخط كله من جسم الطائرة إلى الكالبر: جاف، نظيف، مثبت بمشابكه، بلا احتكاك بالساق أو الغطاء.",
+  "افحص الأنبوب المعدني بحثاً عن الخدوش والانبعاج والالتواء والتآكل، خصوصاً عند المشابك.",
+  "افحص الخرطوم المرن بحثاً عن الشقوق والتصلب وانفصال الغلاف؛ خط العلامة المطبوع عليه يكشف إن كان ملتوياً.",
+  "عند تسرب من وصلة لا تكتفِ بزيادة الشد: أزل الضغط وفكها وافحصها، ثم اختبر الدائرة تحت الضغط.",
+  "بعد فتح الخط أخرج الهواء حسب دليل الصيانة، ولا تخلط نوعين من السوائل، فالسائل الخطأ يتلف الحشوات."
+ ],
+ "inspection_en": [
+  "Follow the whole line from the fuselage to the caliper: dry, clean, held by its clamps, and not rubbing on the leg or the fairing.",
+  "Inspect the metal tube for scratches, dents, twisting and corrosion, especially at the clamps.",
+  "Inspect the flexible hose for cracks, hardening and separation of its cover; the marking line printed on it shows whether it is twisted.",
+  "When a fitting leaks, do not just tighten it more: remove the pressure, take it apart and inspect it, then test the circuit under pressure.",
+  "After opening the line, release the air as the maintenance manual directs, and do not mix two types of fluid, because the wrong fluid damages the seals."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي مرّر نظرك على الساق من الخلف ثم على الأرض تحت العجلة: أي أثر سائل يُفحص قبل الطيران.",
+  "اضغط الدواستين قبل تشغيل المحرك: يجب أن تكونا صلبتين متساويتين، ولا تهبطا تحت القدم وهي ثابتة.",
+  "كل جهة لها دائرتها: فقدان أحد المكبحين يترك الآخر، والفرملة به وحده تدير الطائرة نحوه."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, run your eye along the leg from behind and then over the ground under the wheel: any trace of fluid is checked before flight.",
+  "Press both pedals before starting the engine: they must be firm and equal, and must not sink under a steady foot.",
+  "Each side has its own circuit: losing one brake leaves the other, and braking with it alone turns the airplane toward it."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_caliper",
+  "brake_master_cylinder",
+  "main_gear_strut",
+  "gear_leg_fairing"
+ ],
+ "lessons": [
+  "E060",
+  "E032",
+  "E061",
+  "E055",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-67 – 13-70"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7, 9-27, 9-29"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الخط يتبع ساق الهبوط من جسم الطائرة إلى الكالبر، وأعلاه خلف غطاء الساق.",
+   "reason": "دليل المعلومات يذكر خطاً هيدروليكياً يصل الأسطوانة بالمكبح ولا يصف مساره؛ المسار المرسوم على ظهر الساق اختيار معقول يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "أنبوب معدني على الساق وخرطوم مرن عند الكالبر كما في المجسم.",
+   "reason": "قاعدة عامة لاستعمال الأنابيب والخراطيم (FAA-H-8083-30B, Chapter 9)؛ لا نص عام يحدد مكان الخرطوم في هذا الطراز."
+  }
+ ]
+}

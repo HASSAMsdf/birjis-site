@@ -1,0 +1,123 @@
+{
+ "id": "nav_antenna",
+ "no": 169,
+ "section": 1,
+ "group": "Q",
+ "ata": "34",
+ "name_ar": "هوائي الملاحة",
+ "name_en": "NAV antenna",
+ "function_ar": "هوائي استقبال على جانبي الذيل العمودي، يلتقط إشارة محطات VOR وإشارة مسار النزول لأجهزة الملاحة.",
+ "function_en": "A receiving antenna on both sides of the vertical tail that picks up VOR and glideslope signals for the navigation receivers.",
+ "description_ar": "هوائي الملاحة (NAV antenna, ATA 34) قضيبان رفيعان على جانبي المثبت العمودي (Vertical stabilizer, ATA 55)، يمتدان إلى الخارج وإلى الخلف فيظهران من الأعلى كحرف V. هذا الشكل نوع من الهوائي ثنائي القطب (Dipole). يلتقط إشارة محطات VOR وإشارة مسار النزول (Glideslope) من نظام الهبوط بالأجهزة، ويسلّمها إلى مستقبلَي الملاحة؛ وفي النسخة المزودة بشاشات G1000 يقع المستقبلان داخل وحدتي الإلكترونيات المتكاملة. وضع القضيبين أفقي لأن موجة VOR مستقطبة أفقياً، بخلاف هوائي الاتصال القائم فوق المقصورة. والقضيبان نصفا هوائي واحد يؤخذ خرجه من وسطه، فلا يخص كل قضيب جهازاً وحده. ولكل نظام آخر هوائيه: الاتصال وGPS فوق المقصورة، والمرسل المجيب تحتها، ومنارة التحديد (Marker beacon) تحت مخروط الذيل. مثال من الورشة: يكتب الطيار أن مؤشر VOR يتقطع في الجهازين معاً. الجهازان يشتركان في هوائي واحد، فيبدأ الفني به: يفحص القضيبين والقاعدتين والكابل، ولا يبدّل مستقبلاً قبل ذلك.",
+ "description_en": "The NAV antenna (ATA 34) is two slender rods on the two sides of the vertical stabilizer (ATA 55); they reach outward and backward, so from above they look like the letter V. This shape is a kind of dipole antenna. It picks up the signal of VOR stations and the glideslope signal of the instrument landing system and delivers them to the two navigation receivers; in the version with G1000 displays both receivers are inside the two integrated avionics units. The rods lie level because the VOR wave is horizontally polarized, unlike the upright communication antenna on top of the cabin. The two rods are the halves of one antenna, whose output is taken from its middle; it is not one rod for each receiver. Each other system has its own antenna: communication and GPS on top of the cabin, the transponder below it, and the marker beacon under the tailcone. A shop example: the pilot writes that the VOR indicator cuts out on both receivers at once. The two receivers share one antenna, so the technician starts there: he checks the rods, the bases and the cable, and replaces no receiver before that.",
+ "location_ar": "على جانبي المثبت العمودي قرب أعلاه، تحت المنارة الوامضة؛ قضيب إلى اليمين وقضيب إلى اليسار.",
+ "location_en": "On both sides of the vertical stabilizer near its top, below the flashing beacon; one rod to the right and one to the left.",
+ "mesh_nodes": [
+  "nav_antenna"
+ ],
+ "camera": {
+  "pos": [
+   -6.06,
+   3.92,
+   1.35
+  ],
+  "target": [
+   -5.3,
+   2.23,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.25,
+  0
+ ],
+ "inspection_ar": [
+  "افحص القضيبين من منصة ثابتة: موجودان ومستقيمان ومتماثلان، ولا ارتخاء عند القاعدة.",
+  "افحص القاعدتين: العازل سليم بلا شقوق، ومادة الإحكام كاملة حولهما، ولا تآكل على القشرة بجوارهما.",
+  "تأكد من التماس الكهربائي بين القاعدة وقشرة الطائرة، وافحصه بالطريقة التي يحددها دليل الصيانة.",
+  "إذا ضعفت الإشارة أو تقطعت فافحص كابل الهوائي ووصلته بحثاً عن قطع أو قِصر أو تآكل قبل تبديل أي جهاز.",
+  "بعد العمل على الهوائي اختبر النظام: غيّر المسار المختار وراقب حركة المؤشر وتبدّل علامة TO وFROM."
+ ],
+ "inspection_en": [
+  "Inspect the two rods from a stable work stand: present, straight and symmetrical, with no looseness at the base.",
+  "Inspect the two bases: the insulator is intact with no cracks, the sealant around them is complete, and there is no corrosion on the skin next to them.",
+  "Make sure of the electrical bond between the base and the airplane skin, and check it by the method the maintenance manual gives.",
+  "If the signal is weak or cuts out, check the antenna cable and its connector for an open, a short or corrosion before replacing any unit.",
+  "After work on the antenna, test the system: change the selected course and watch the needle move and the TO and FROM flag change."
+ ],
+ "pilot_notes_ar": [
+  "عند الذيل في الفحص الخارجي تطلب قائمة الفحص تفقّد الهوائيات: انظر إلى أعلى الزعنفة وتأكد أن القضيبين في مكانهما وغير منثنيين.",
+  "إشارة VOR تسير بخط النظر: إن ضعفت وأنت منخفض أو خلف جبل فقد لا يكون في الهوائي عيب.",
+  "قبل رحلة بالأجهزة تعتمد على VOR تأكد أن فحص دقة المستقبل مسجّل وساري المفعول؛ ظهور المؤشر وحده لا يثبت أنه صحيح.",
+  "انتبه للقضيبين عند إدخال الطائرة إلى الهنجر أو تغطية الذيل؛ يبرزان عن الزعنفة ويصعب رؤيتهما من الأرض."
+ ],
+ "pilot_notes_en": [
+  "At the tail on the preflight inspection, the checklist calls for a look at the antennas: look up at the top of the fin and make sure both rods are in place and not bent.",
+  "The VOR signal travels by line of sight: if it is weak while you are low or behind a mountain, there may be nothing wrong with the antenna.",
+  "Before an instrument flight that relies on VOR, make sure the receiver accuracy check is recorded and current; a live needle alone does not prove it is right.",
+  "Watch the two rods when putting the airplane in the hangar or covering the tail; they stick out from the fin and are hard to see from the ground."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "fin_tip",
+  "beacon_light",
+  "g1000_displays_gi275"
+ ],
+ "lessons": [
+  "P056",
+  "E096",
+  "E016",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67 (antennas)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, pp. 1-3 to 1-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-18; Section 4, p. 4-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-39, 11-41 to 11-42, 11-48 and 11-73"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, par. 12-9, pp. 12-3 to 12-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-3 and 1-1-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "هوائي الملاحة مركّب قرب أعلى الزعنفة، تحت المنارة مباشرة.",
+   "reason": "نص NAV3-IM (Section 7) يقول على جانبي المثبت العمودي فقط؛ الارتفاع من الرسم في Figure 1-1، ويوافقه ذراع الهوائي في قائمة تجهيزات IM (Section 6). يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "طول القضيبين وزاوية ميلهما إلى الخلف وشكل القاعدة كما في المجسّم.",
+   "reason": "مقيسة من الرسم الصغير في Figure 1-1 لا من نص؛ لذلك لا تذكر البطاقة رقماً."
+  },
+  {
+   "claim_ar": "مستقبلا الملاحة في النسخة ذات العدادات الدائرية يشتركان أيضاً في هذا الهوائي وحده.",
+   "reason": "النص الذي يصف الهوائي هو لنسخة G1000 (NAV3-IM)؛ دليل النسخة الأقدم يذكر هوائي ملاحة واحداً في قائمة التجهيزات ولا يشرح توصيله."
+  },
+  {
+   "claim_ar": "مسار الكابل من القاعدتين ونوع وصلته.",
+   "reason": "لم يُوجد في مصدر عام لهذه الطائرة؛ يُطابق مع مخططات دليل الصيانة."
+  }
+ ]
+}

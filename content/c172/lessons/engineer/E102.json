@@ -1,0 +1,297 @@
+{
+ "id": "E102",
+ "track": "engineer",
+ "section": 1,
+ "module": "E12",
+ "order": 102,
+ "title_ar": "القوة والشغل والقدرة والعزم",
+ "title_en": "Force, work, power and torque",
+ "ata": [
+  "71",
+  "09"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تعرّف القوة والشغل والقدرة والعزم، وتذكر ما تقيسه كل كلمة منها.",
+  "أن تحسب الشغل من القوة والمسافة، وتشرح لماذا لا شغل بلا حركة.",
+  "أن تقارن بين عملين متساويين في الشغل ومختلفين في القدرة.",
+  "أن تشرح كيف تعطي القوة نفسها عزماً أكبر على ذراع أطول، وكيف يجتمع العزم والدورات في قدرة المحرك."
+ ],
+ "objectives_en": [
+  "Define force, work, power and torque, and say what each of them measures.",
+  "Work out work from force and distance, and explain why there is no work without movement.",
+  "Compare two jobs that are equal in work and different in power.",
+  "Explain how the same force gives more torque on a longer arm, and how torque and RPM together make engine power."
+ ],
+ "summary_ar": "القوة دفع أو شد، والشغل قوة تحركت مسافة، والقدرة سرعة إنجاز الشغل، والعزم قوة تعمل على ذراع لتدير شيئاً. أربع كلمات تفسر جرّ الطائرة إلى الهنجر، وشدّ الصامولة، وعمل المحرك.",
+ "summary_en": "Force is a push or a pull, work is a force that moved through a distance, power is how fast the work is done, and torque is a force acting on an arm to turn something. Four words that explain moving the aircraft into the hangar, tightening a nut and the way the engine works.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "تعب بلا شغل",
+   "heading_en": "Tired, with no work done",
+   "text": "تريد إدخال سيسنا إلى الهنجر، فتدفع قضيب السحب بكل قوتك دقائق ولا تتحرك الطائرة، ثم ترى أن أحداً نسي حاجز العجلة خلفها. تعبت حقاً، لكن الفيزياء تقول إنك لم تنجز شغلاً. ليست هذه سخرية، بل تعريف دقيق، ومن دونه لا يفهم المهندس معنى قدرة المحرك ولا عمل الرافعة ولا مفتاح العزم.",
+   "text_en": "You want to move a Cessna into the hangar, so you push on the tow bar with all your strength for minutes and the aircraft does not move; then you see that somebody forgot the chock behind the wheel. You are truly tired, but physics says that you did no work. This is not a joke but an exact definition, and without it an engineer understands neither engine power, nor the hoist, nor the torque wrench."
+  },
+  {
+   "type": "text",
+   "heading": "القوة والشغل",
+   "heading_en": "Force and work",
+   "text": "القوة (Force) دفع أو شد يحاول أن يحرك الجسم أو يغير حركته. وحدتها في النظام الأمريكي الرطل، وفي النظام المتري النيوتن: كل رطل يساوي {{fact:unit.pound_newtons}}.\n\nوالشغل (Work) قوة تغلبت على مقاومة وتحركت مسافة في اتجاهها: الشغل = القوة × المسافة. إن كانت المسافة صفراً فالشغل صفر مهما كبرت القوة. مثال من كتاب المهندس العام: عربة تُسحب بقوة {{fact:ex.cart_pull}} مسافة {{fact:ex.cart_distance}}، فالشغل {{fact:ex.cart_work}}.\n\nانتبه: القوة هنا ليست وزن العربة، بل مقاومة تدحرجها، وهي أقل من وزنها بكثير. لهذا تحرّك الطائرة بيدك على أرض مستوية ولا تقدر أن ترفعها.",
+   "text_en": "Force is a push or a pull that tries to move a body or change its motion. Its unit in the American system is the pound, and in the metric system the newton: each pound equals {{fact:unit.pound_newtons}}.\n\nWork is a force that overcame a resistance and moved through a distance in its own direction: work = force × distance. If the distance is zero, the work is zero however large the force is. An example from the general handbook: a cart is pulled with a force of {{fact:ex.cart_pull}} over a distance of {{fact:ex.cart_distance}}, so the work is {{fact:ex.cart_work}}.\n\nNote that the force here is not the weight of the cart but its resistance to rolling, and that is far less than its weight. This is why you can move the aircraft by hand on level ground and cannot lift it."
+  },
+  {
+   "type": "text",
+   "heading": "القدرة: الشغل والساعة",
+   "heading_en": "Power: work and the clock",
+   "text": "ادفع الطائرة المسافة نفسها بالقوة نفسها مرتين، وفي المرة الثانية بنصف الوقت. الشغل واحد في المرتين، لكن القدرة (Power) تضاعفت، لأن القدرة هي الشغل مقسوماً على الزمن. فالسؤال ليس «كم أنجزت؟» بل «بأي سرعة أنجزت؟».\n\nالوحدة المشهورة هي الحصان (Horsepower): {{fact:unit.hp_ftlb_s}}، أي رفع هذا العدد من الأرطال قدماً واحدة في كل ثانية. ومحرك سيسنا 172S قدرته {{fact:engine.power}}، والحرف B يعني أنها القدرة التي تصل إلى المروحة فعلاً، بعد ما يضيع في احتكاك المحرك. ولو ركّبت محركاً أضعف لبقي الشغل اللازم لرفع الطائرة إلى ارتفاع معين كما هو، لكنها تحتاج وقتاً أطول لتبلغه.",
+   "text_en": "Push the aircraft the same distance with the same force twice, the second time in half the time. The work is the same both times, but the power doubled, because power is work divided by time. So the question is not \"how much did you do?\" but \"how fast did you do it?\".\n\nThe well-known unit is the horsepower: {{fact:unit.hp_ftlb_s}}, which means lifting that number of pounds one foot in every second. The engine of the Cessna 172S has a power of {{fact:engine.power}}; the B means that this is the power that really reaches the propeller, after what friction inside the engine has taken. If you fitted a weaker engine, the work needed to raise the aircraft to a given altitude would stay the same, but it would need more time to get there."
+  },
+  {
+   "type": "text",
+   "heading": "العزم: القوة على ذراع",
+   "heading_en": "Torque: force on an arm",
+   "text": "العزم (Torque) أثر القوة حين تحاول أن تدير شيئاً: العزم = القوة × الذراع، والذراع هنا هي المسافة العمودية من محور الدوران إلى خط القوة. ضع يدك في منتصف المفتاح ثم في طرفه: القوة نفسها تعطي في الطرف ضعف العزم.\n\nوالعزم لا يحتاج حركة. صامولة مشدودة لا تدور، ومع ذلك يقع عليها عزم كامل ما دمت تضغط على المفتاح. لذلك تُكتب وحدة العزم رطل-إنش أو رطل-قدم، وتُكتب وحدة الشغل قدم-رطل، حتى لا يختلط المعنيان. وكيف تستعمل مفتاح العزم درسُه E031.",
+   "text_en": "Torque is the effect of a force that tries to turn something: torque = force × arm, and the arm here is the perpendicular distance from the axis of rotation to the line of the force. Put your hand in the middle of the wrench and then at its end: the same force gives twice the torque at the end.\n\nTorque needs no movement. A tight nut does not turn, and yet the full torque acts on it for as long as you press on the wrench. This is why the unit of torque is written pound-inch or pound-foot, and the unit of work foot-pound, so that the two meanings do not mix. How to use the torque wrench is the subject of lesson E031."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "push_work_power",
+   "caption": "قوة واحدة: تتحرك فتصير شغلاً، وتسرع فتزيد قدرتها، وتبتعد عن المحور فتزيد عزمها.",
+   "caption_en": "One force: moving, it becomes work; faster, it has more power; farther from the axis, it gives more torque.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "تدفع قضيب السحب والعجلة محجوزة: القوة موجودة، لكن عمود الشغل فارغ، لأن شيئاً لم يتحرك.",
+     "text_en": "You push on the tow bar with the wheel chocked: the force is there, but the work column is empty, because nothing moved."
+    },
+    {
+     "at": 0.22,
+     "show": 0.49,
+     "text": "ترفع حاجز العجلة فتتحرك الطائرة، ويرتفع عمود الشغل مع كل خطوة من المسافة.",
+     "text_en": "You take the chock away and the aircraft moves; the work column rises with every step of the distance."
+    },
+    {
+     "at": 0.52,
+     "show": 0.74,
+     "text": "تعيد المسافة نفسها بنصف الوقت: عمود الشغل مثل المرة الأولى، وعمود القدرة ضعفه.",
+     "text_en": "You repeat the same distance in half the time: the work column is as the first time, and the power column is double."
+    },
+    {
+     "at": 0.76,
+     "show": 1,
+     "text": "تنقل القوة نفسها من منتصف المفتاح إلى طرفه: يتضاعف العزم، والصامولة لا تدور، فلا شغل.",
+     "text_en": "You move the same force from the middle of the wrench to its end: the torque doubles, and the nut does not turn, so there is no work."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المحرك: عزم يدور",
+   "heading_en": "The engine: torque that turns",
+   "text": "داخل الأسطوانة تدفع الغازات المكبس، فيدفع ذراع التوصيل عمود المرفق (Crankshaft) على مسافة من محوره. هذه المسافة هي الذراع، فينشأ عزم يدير العمود والمروحة. وحين يكون المكبس في أعلى شوطه تماماً يقع خط القوة على المحور، فلا ذراع ولا عزم في تلك اللحظة، مهما كان الضغط.\n\nفإذا دار العزم صار قدرة. القدرة تتبع حاصل ضرب العزم في الدورات: بالعزم نفسه، ضعف الدورات يعني ضعف القدرة. لذلك تُكتب قدرة المحرك دائماً مع دوراته: {{fact:engine.power}} عند {{fact:engine.power_rpm}}. ومحرك السيسنا يدير المروحة مباشرة بلا تروس، فعزمه هو عزمها ودوراته دوراتها. وفي القمرة ترى الدورات، ولا ترى العزم.",
+   "text_en": "Inside the cylinder the gases push the piston, and the connecting rod pushes the crankshaft at a distance from its axis. That distance is the arm, so a torque appears that turns the shaft and the propeller. When the piston is exactly at the top of its stroke, the line of the force passes through the axis, so at that moment there is no arm and no torque, whatever the pressure is.\n\nWhen torque turns, it becomes power. Power follows the product of torque and RPM: with the same torque, twice the RPM means twice the power. This is why the power of an engine is always written with its speed: {{fact:engine.power}} at {{fact:engine.power_rpm}}. The engine of the Cessna turns the propeller directly, without gears, so its torque is the propeller's torque and its RPM is the propeller's RPM. In the cockpit you see the RPM, and you do not see the torque."
+  },
+  {
+   "type": "show3d",
+   "label": "ذراع التوصيل يدفع عمود المرفق بعيداً عن محوره، فتدور المروحة",
+   "label_en": "The connecting rod pushes the crankshaft away from its axis, and the propeller turns",
+   "parts": [
+    "crankshaft",
+    "connecting_rod",
+    "propeller"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "مؤشر الدورات يعرض السرعة، لا العزم",
+   "label_en": "The RPM indicator shows speed, not torque",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "throttle"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "ترفع رافعتان المحرك نفسه إلى الارتفاع نفسه، والأولى أسرع. أيهما أنجزت شغلاً أكبر، وأيهما قدرتها أكبر؟",
+   "q_en": "Two hoists lift the same engine to the same height, and the first is faster. Which did more work, and which has more power?",
+   "a_ar": "الشغل متساوٍ، لأن القوة والمسافة نفسهما. القدرة أكبر في الأولى، لأنها أنجزته في وقت أقل.",
+   "a_en": "The work is equal, because the force and the distance are the same. The power of the first is greater, because it did the work in less time."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "العزم موجود وإن لم يتحرك شيء",
+   "title_en": "Torque is there even when nothing moves",
+   "text": "لأن الصامولة ساكنة قد تظن أن شيئاً لا يحدث، والعزم في الحقيقة كامل عليها. قف متوازناً حتى لا تسقط إن انزلق المفتاح فجأة. ولا تُطل ذراعه بأنبوب: القوة نفسها تصير عزماً أكبر قد لا تحتمله الوصلة.",
+   "text_en": "Because the nut is still, you may think that nothing is happening, while in fact the full torque acts on it. Stand balanced, so that you do not fall if the wrench slips suddenly. And do not lengthen its arm with a pipe: the same force becomes a larger torque, which the joint may not take."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تحسب الشغل من وزن الشيء وهو يتحرك أفقياً. الذي تغلبه هو المقاومة، لا الوزن.\n\nثانياً: أن تخلط الشغل بالقدرة. الشغل لا يعرف الساعة.\n\nثالثاً: أن تظن أن العزم يحتاج دوراناً، أو أن وحدته هي وحدة الشغل.\n\nرابعاً: أن تذكر قدرة محرك بلا دوراته.",
+   "text_en": "First: working out work from the weight of a thing that moves horizontally. What you overcome is the resistance, not the weight.\n\nSecond: mixing work with power. Work knows nothing of the clock.\n\nThird: thinking that torque needs rotation, or that its unit is the unit of work.\n\nFourth: giving the power of an engine without its RPM."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القوة تدفع أو تشد. إذا تحركت مسافة صارت شغلاً، وإذا قسمت الشغل على الزمن خرجت القدرة. والقوة على ذراع عزم، سواء دار الشيء أم لا. وفي المحرك يجتمع كل ذلك: ضغط يدفع، وذراع مرفق يصنع العزم، ودورات تحوّله إلى قدرة.",
+   "text_en": "Force pushes or pulls. When it moves through a distance it becomes work, and when you divide work by time you get power. Force on an arm is torque, whether the thing turns or not. In the engine all of this comes together: pressure that pushes, a crank arm that makes the torque, and RPM that turns it into power."
+  }
+ ],
+ "key_terms": [
+  "force",
+  "work",
+  "power",
+  "horsepower",
+  "moment",
+  "crankshaft"
+ ],
+ "facts_used": [
+  "unit.pound_newtons",
+  "ex.cart_pull",
+  "ex.cart_distance",
+  "ex.cart_work",
+  "unit.hp_ftlb_s",
+  "engine.power",
+  "engine.power_rpm"
+ ],
+ "parts": [
+  "crankshaft",
+  "connecting_rod",
+  "propeller",
+  "piston_rings"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "دفعت طائرة عجلاتها محجوزة بحواجز، ولم تتحرك. ما مقدار الشغل بمعناه الفيزيائي؟",
+   "q_en": "You pushed an aircraft whose wheels were chocked, and it did not move. How much work was done in the physical sense?",
+   "choices_ar": [
+    "القوة مضروبة في زمن الدفع",
+    "صفر، لأن المسافة صفر",
+    "القوة مضروبة في وزن الطائرة",
+    "كبير، لأنك تعبت"
+   ],
+   "choices_en": [
+    "The force multiplied by the time of the push",
+    "Zero, because the distance is zero",
+    "The force multiplied by the weight of the aircraft",
+    "A large amount, because you got tired"
+   ],
+   "answer": 1,
+   "explain_ar": "الشغل قوة مضروبة في المسافة التي تحركتها. بلا حركة لا شغل، وإن تعبت.",
+   "explain_en": "Work is force multiplied by the distance it moved. Without movement there is no work, even if you are tired."
+  },
+  {
+   "q_ar": "أدخل فريقان الطائرة نفسها المسافة نفسها بالقوة نفسها، والأول أنجز ذلك بنصف الوقت. ما الصحيح؟",
+   "q_en": "Two teams moved the same aircraft the same distance with the same force, and the first did it in half the time. Which is right?",
+   "choices_ar": [
+    "شغل الأول ضعف شغل الثاني",
+    "الشغل والقدرة متساويان",
+    "شغل الأول نصف شغل الثاني",
+    "الشغل متساوٍ وقدرة الأول ضعف قدرة الثاني"
+   ],
+   "choices_en": [
+    "The first did twice the work of the second",
+    "Work and power are both equal",
+    "The first did half the work of the second",
+    "The work is equal and the power of the first is twice that of the second"
+   ],
+   "answer": 3,
+   "explain_ar": "القوة والمسافة نفسهما فالشغل واحد، ونصف الزمن يعني ضعف القدرة.",
+   "explain_en": "The force and the distance are the same, so the work is the same, and half the time means twice the power."
+  },
+  {
+   "q_ar": "نقلت يدك من منتصف مفتاح إلى طرفه وضغطت بالقوة نفسها. ماذا حدث للعزم على الصامولة؟",
+   "q_en": "You moved your hand from the middle of a wrench to its end and pressed with the same force. What happened to the torque on the nut?",
+   "choices_ar": [
+    "تضاعف، لأن الذراع تضاعفت",
+    "بقي كما هو، لأن القوة لم تتغير",
+    "صار نصفه، لأن المسافة زادت",
+    "لا عزم ما دامت الصامولة لم تدر"
+   ],
+   "choices_en": [
+    "It doubled, because the arm doubled",
+    "It stayed the same, because the force did not change",
+    "It halved, because the distance grew",
+    "There is no torque as long as the nut did not turn"
+   ],
+   "answer": 0,
+   "explain_ar": "العزم قوة مضروبة في ذراع، ولا يشترط أن يدور شيء.",
+   "explain_en": "Torque is force multiplied by the arm, and nothing has to turn."
+  },
+  {
+   "q_ar": "لماذا لا يدير ضغط الغازات عمود المرفق حين يكون المكبس في أعلى شوطه تماماً؟",
+   "q_en": "Why does the gas pressure not turn the crankshaft when the piston is exactly at the top of its stroke?",
+   "choices_ar": [
+    "لأن الضغط يساوي صفراً هناك دائماً",
+    "لأن ذراع التوصيل ينفصل عن العمود",
+    "لأن خط القوة يمر بمحور العمود فلا ذراع لها",
+    "لأن المروحة أثقل من المكبس"
+   ],
+   "choices_en": [
+    "Because the pressure there is always zero",
+    "Because the connecting rod separates from the shaft",
+    "Because the line of the force passes through the axis of the shaft, so it has no arm",
+    "Because the propeller is heavier than the piston"
+   ],
+   "answer": 2,
+   "explain_ar": "بلا ذراع لا عزم. حين يبتعد المرفق عن هذا الوضع تظهر الذراع ويظهر العزم.",
+   "explain_en": "Without an arm there is no torque. When the crank moves away from this position, the arm appears and so does the torque."
+  },
+  {
+   "q_ar": "محرك يعطي العزم نفسه لكن دوراته صارت النصف. ماذا حدث لقدرته؟",
+   "q_en": "An engine gives the same torque but its RPM became half. What happened to its power?",
+   "choices_ar": [
+    "تضاعفت",
+    "صارت النصف",
+    "لم تتغير لأن العزم ثابت",
+    "صارت صفراً"
+   ],
+   "choices_en": [
+    "It doubled",
+    "It became half",
+    "It did not change, because the torque is constant",
+    "It became zero"
+   ],
+   "answer": 1,
+   "explain_ar": "القدرة تتبع حاصل ضرب العزم في الدورات، فنصف الدورات بالعزم نفسه نصف القدرة.",
+   "explain_en": "Power follows the product of torque and RPM, so half the RPM with the same torque is half the power."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, pp. 5-4 to 5-7"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, pp. 1-31 to 1-32"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, descriptive data (engine); Section 7, engine; Section 8, towing"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال العربة: قوة {{fact:ex.cart_pull}} ومسافة {{fact:ex.cart_distance}} وشغل {{fact:ex.cart_work}}.",
+   "reason": "Proposed facts ex.cart_* (facts.d/E102.json), the handbook's own example numbers, read in GEN pp. 5-5 to 5-6; to be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

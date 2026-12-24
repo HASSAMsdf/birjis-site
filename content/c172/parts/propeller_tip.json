@@ -1,0 +1,106 @@
+{
+ "id": "propeller_tip",
+ "no": 132,
+ "section": 1,
+ "group": "O",
+ "ata": "61",
+ "name_ar": "طرف شفرة المروحة",
+ "name_en": "Propeller blade tip",
+ "function_ar": "آخر جزء من شفرة المروحة عن محورها: أسرع نقطة فيها، وأول ما يؤذيه الحصى.",
+ "function_en": "The part of the propeller blade farthest from the hub: its fastest point, and the first to be hurt by gravel.",
+ "description_ar": "طرف الشفرة (Propeller blade tip, ATA 61) هو الجزء الأبعد عن المحور. الشفرة كلها تدور معاً، لكن الطرف يقطع في كل دورة دائرة أكبر مما يقطع الجذر، فسرعته في الهواء أعلى. لهذا تلتوي الشفرة: زاويتها عند الطرف أقل منها قرب المحور، حتى يعمل كل مقطع بزاوية مناسبة. ولهذا أيضاً لا يُستهان بخدش صغير هنا، فهو يركّز الإجهاد في المعدن، ودليل المعلومات يخص الخدوش القريبة من الطرفين بالذكر ويطلب معالجتها بسرعة. وقد يغري طرف متضرر بقصّه، لكن AC 43.13-1B يوضح أن المروحة تُصنع غالباً بقطر محدد ليقل الاهتزاز، وأن تقصيرها بلا إذن صريح في وثائق الطراز وصانعَي المحرك والمروحة يجعلها على الأرجح غير صالحة للطيران. مثال من مدرج حصى: فتح طيار الخانق كاملاً والطائرة واقفة ليفحص المحرك، ثم وجد خدوشاً جديدة عند الطرفين. المروحة سحبت الحصى إليها. ولو زاد القدرة بالتدريج والطائرة تتحرك لبقي الحصى خلفها.",
+ "description_en": "The propeller blade tip (ATA 61) is the part farthest from the hub. The whole blade turns together, but in every turn the tip travels a larger circle than the root does, so its speed through the air is higher. That is why the blade is twisted: its angle at the tip is smaller than near the hub, so that each section works at a suitable angle. It is also why a small nick here is not to be taken lightly: it concentrates the stress in the metal, and the Information Manual singles out the nicks near the tips and asks for them to be dealt with quickly. A damaged tip may tempt someone to cut it, but AC 43.13-1B explains that a propeller is often made with a particular diameter to reduce vibration, and that shortening it without explicit permission in the type's documents and from the engine and propeller manufacturers probably makes it unairworthy. A gravel-strip example: a pilot opened the throttle fully with the airplane standing still to check the engine, then found new nicks at both tips. The propeller had pulled the gravel toward it. Had he added power gradually with the airplane rolling, the gravel would have stayed behind it.",
+ "location_ar": "في نهايتي شفرتي المروحة، أبعد نقطتين عن المحور؛ يمر كل طرف قرب الأرض مرة في كل دورة.",
+ "location_en": "At the ends of the two propeller blades, the two points farthest from the hub; each tip passes close to the ground once in every turn.",
+ "mesh_nodes": [
+  "propeller_tip"
+ ],
+ "camera": {
+  "pos": [
+   4.19,
+   2.95,
+   -2.64
+  ],
+  "target": [
+   2.26,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0.25,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الحافة الأمامية قرب الطرف أولاً، ثم بقية الشفرة: خدوش وحفر، وشقوق تبدأ من قعر خدش.",
+  "قارن شكل الطرفين أحدهما بالآخر وابحث عن علامة قصّ أو برادة قديمة؛ عند الشك يُقاس قطر المروحة ويُقارن بوثائق الطراز.",
+  "تنعيم الخدش يتم ضمن حدود صانع المروحة، والطرف المثني لا يُعدَّل في الساحة بل يذهب إلى محطة إصلاح مراوح.",
+  "في فحص التتبع يُقارن مرور الطرفين من نقطة واحدة: الفرق بينهما يكشف شفرة مثنية أو تركيباً غير مستوٍ."
+ ],
+ "inspection_en": [
+  "Inspect the leading edge near the tip first, then the rest of the blade: nicks and pits, and cracks starting from the bottom of a nick.",
+  "Compare the shape of the two tips and look for signs of cutting or old filing; if in doubt, the propeller diameter is measured and compared with the type's documents.",
+  "A nick is dressed out within the propeller manufacturer's limits, and a bent tip is not straightened on the ramp but goes to a propeller repair station.",
+  "In a track check the passage of the two tips past one point is compared: a difference between them reveals a bent blade or an uneven mounting."
+ ],
+ "pilot_notes_ar": [
+  "مرر نظرك على الطرفين وحافتيهما في الفحص الخارجي، وأبلغ عن أي خدش جديد قبل الطيران.",
+  "على أرض فيها حصى سائب ادرج بدورات قليلة، وتجنب فحص المحرك بكامل القدرة وأنت واقف.",
+  "عند الإقلاع من مدرج حصى افتح الخانق بالتدريج، حتى تتحرك الطائرة قبل أن تصل الدورات العالية.",
+  "طرف المروحة الدائرة لا يكاد يُرى: لا تقترب من قوسها أبداً والمحرك يعمل."
+ ],
+ "pilot_notes_en": [
+  "Run your eyes over both tips and their edges on the preflight inspection, and report any new nick before flight.",
+  "On ground with loose gravel taxi at low engine speed, and avoid a full-power engine check while standing still.",
+  "When taking off from a gravel runway open the throttle gradually, so that the airplane is rolling before the engine reaches high speed.",
+  "The tip of a turning propeller can hardly be seen: never go near its arc while the engine is running."
+ ],
+ "related": [
+  "propeller",
+  "spinner",
+  "spinner_bulkhead",
+  "crankshaft"
+ ],
+ "lessons": [
+  "E089",
+  "E090",
+  "P073",
+  "P079",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "P43D",
+   "loc": "(h)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4 and Section 8"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لون طرف الشفرة على 172S.",
+   "reason": "المجسّم يلوّن الطرف حتى يظهر للطالب؛ لا مصدر مقروءاً يحدد لون الطلاء على هذه الطائرة، ويُطابق مع دليل صانع المروحة."
+  }
+ ]
+}

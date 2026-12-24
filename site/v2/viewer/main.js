@@ -9,7 +9,7 @@ import { CSS2DRenderer, CSS2DObject } from "three-v2/examples/jsm/renderers/CSS2
 import { makeEnv, ENVS } from "./envs.js";
 import { skinDetail } from "./detail.js";
 import { makeShade } from "./shade.js";
-import { buildC172, SYS, CYL, TRAVEL, CABIN } from "./model.js";
+import { buildC172, chooseSmall, closeUp, SYS, CYL, TRAVEL, CABIN } from "./model.js";
 import { TOURS } from "./tours.js";
 
 const host = document.getElementById("v3d");
@@ -78,13 +78,16 @@ function boot() {
     const envMap = (e) => { if (!envRT[e]) { pm = pm || new THREE.PMREMGenerator(renderer); envRT[e] = makeEnv(pm, e); if (Object.keys(envRT).length === Object.keys(ENVS).length) { pm.dispose(); pm = null; } } return envRT[e].texture; };
     const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 0.2), sun = new THREE.DirectionalLight(0xffffff, 1.5); scene.add(hemi, sun);
     const M = buildC172(); scene.add(M.root); const P = M.parts, mats = M.materials;
+    // the small parts (viewer/parts/): drawn when they are big enough on the screen (small() below), and never part of the painted skin's sheet
+    const SMALL = Object.values(P).filter((g) => g.userData.detail), NEW = Object.values(P).filter((g) => g.userData.detail !== undefined), TWINS = M.twins || [];
+    for (const g of [...NEW, ...TWINS.map((x) => x[1])]) for (const o of g.children) if (o.isMesh && o.material === mats.paint) o.material = mats.plate;
     // ---- materials by quality level (the model's own are plain standard materials, the same on the app's older three.js)
     const swap = (old, neu) => { M.root.traverse((o) => { if (o.isMesh && o.material === old) o.material = neu; }); old.dispose(); return neu; };
     // the body paint and its two stripes: a clear coat over the colour on medium and high; on low the plain material, a little glossier
     for (const k of ["paint", "stripe", "stripe2"]) { const o = mats[k];
       if (level === "low") o.roughness = 0.28; else mats[k] = swap(o, new THREE.MeshPhysicalMaterial({ name: o.name, color: o.color, roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07 })); }
     // the wing tips are moulded plastic in the body colour: no clear coat
-    mats.plastic = new THREE.MeshStandardMaterial({ name: "plastic", color: mats.paint.color, roughness: 0.55, metalness: 0 }); P.wingtip.traverse((o) => { if (o.isMesh && o.material === mats.paint) o.material = mats.plastic; });
+    mats.plate.color.copy(mats.paint.color); mats.plastic = new THREE.MeshStandardMaterial({ name: "plastic", color: mats.paint.color, roughness: 0.55, metalness: 0 }); P.wingtip.traverse((o) => { if (o.isMesh && o.material === mats.paint) o.material = mats.plastic; });
     // the glass: an ordinary see-through material that mirrors the environment (its reflection is kept strong although the pane is faint)
     Object.assign(mats.glass, { roughness: 0.03, metalness: 0, opacity: 0.42 }); mats.glass.color.set(0x1a2733);
     const controls = new OrbitControls(camera, canvas); controls.enableDamping = !RM; controls.dampingFactor = 0.08; controls.minDistance = 2.2; controls.maxDistance = 24; controls.maxPolarAngle = Math.PI * 0.58; controls.target.set(-1.3, 1.0, 0);
@@ -97,7 +100,7 @@ function boot() {
     const detail = skinDetail(M.root, P, [mats.paint, mats.stripe, mats.stripe2], { size: level === "high" ? 2048 : 1024, relief: level !== "low", anisotropy: level === "low" ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy()) });
     // inside parts are hidden until X-ray, a system, the cutaway or the lab; the seats and the two control wheels stay, they show through the windows
     const rest = (g) => !!g.userData.seen, eng = M.groups.engine; Object.values(P).forEach((g) => { if (g.userData.internal) g.visible = rest(g); });
-    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
+    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.plate, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
     // ---- render on demand
     // a picture is drawn only when something changed (need) or moves; after half a second with nothing to do the frame loop stops, and req() starts it again
@@ -136,7 +139,7 @@ function boot() {
     function contactShadow() { if (mode.lab) { shadowStale = true; return; } shadowStale = false; const iso = mode.iso; if (iso) { mode.iso = null; show(); }
       try { shadowM.map = shade.shadow(); } finally { if (iso) { mode.iso = iso; show(); } } req(); }
     // the occlusion is baked with the aircraft whole and at rest, whatever the page shows at that moment (a lesson's link can open it taken apart)
-    const atRest = (f) => { const keep = Object.values(P).map((g) => [g, g.position.clone(), g.visible]); for (const [g] of keep) { g.position.copy(g.userData.base); g.visible = !g.userData.internal || rest(g); } M.root.updateMatrixWorld(true);
+    const atRest = (f) => { const keep = Object.values(P).map((g) => [g, g.position.clone(), g.visible]); for (const [g] of keep) { g.position.copy(g.userData.base); g.visible = (!g.userData.internal || rest(g)) && !g.userData.detail; } M.root.updateMatrixWorld(true);
       try { f(); } finally { for (const [g, p, v] of keep) { g.position.copy(p); g.visible = v; } M.root.updateMatrixWorld(true); } };
     // parts taken apart or shown alone do not carry their neighbours' shade (a selected part wears a copy of its material, so the meshes are walked too)
     const shaded = () => { const k = mode.explode || mode.iso ? 0 : 1; skin.forEach((m) => (m.aoMapIntensity = k)); M.root.traverse((o) => { if (o.isMesh && o.material.aoMap) o.material.aoMapIntensity = k; }); };
@@ -157,7 +160,7 @@ function boot() {
     // what sits on the skin goes with it under the cut: the lights, the antennas, the seams and the small inlets wear materials of their own (a lamp, the dark
     // one the cabin shares), so the plane that opened the skin left them standing in the air (the beacon was an orange dot over the cut: the picture boards).
     // The dark ones get a copy of the dark material that only they wear; the gear, the propeller, the tubes and the cabin's parts stay whole as before
-    const ON_SKIN = /^(beacon|tail_light|nav_light_[lr]|strobes|landing_lights|antennas_body|gps_antenna|fuselage_seams|door_seams|air_inlets|stall_warning_inlet)$/;
+    const ON_SKIN = /^(beacon|tail_light|nav_light_[lr]|strobes|landing_lights|antennas_body|elt_whip|gps_antenna|fuselage_seams|door_seams|air_inlets|stall_warning_inlet)$/;
     const skinDark = mats.dark.clone(); M.root.traverse((o) => { if (o.isMesh && ON_SKIN.test(o.name) && o.material === mats.dark) o.material = skinDark; });
     const CUT = [...SHELL, mats.light_red, mats.light_green, mats.light_white, skinDark];
 
@@ -166,7 +169,14 @@ function boot() {
     const tag = document.createElement("div"); tag.className = "vlabel"; tag.style.transitionProperty = "none"; /* its place is measured right after it is set: reduced motion gives every element a very short transition */ const labObj = new CSS2DObject(tag); labObj.center.set(0.5, 1.12); labObj.visible = false;   // the name stands over the part, not on it
     scene.add(labObj);
     const menu = (k, v) => { const e = host.querySelector(`.vmore [data-s="${k}"]`); if (e) e.value = v; };   // a menu shows what is on, also when a tour, a click in the picture or reset changed it (choosing the option it already shows would do nothing)
-    const partOf = (o) => { while (o && !o.userData.part_id) o = o.parent; return o; };
+    const partOf = (o) => { while (o && !o.userData.part_id) o = o.parent; return o?.userData.twin ? P[o.userData.part_id] : o; };
+    // a small part is drawn when it is at least so many pixels across, or when it (or what carries it) is the part chosen, linked or shown alone; the left node of a
+    // pair does what the right one does, mirrored. Once before each picture
+    const sc = new THREE.Vector3(), ROWS = SMALL.map((g) => { let n = 0; for (const q of [g, ...TWINS.filter((x) => x[0] === g).map((x) => x[1])]) for (const o of q.children) if (o.isMesh) n++; return { g, n, z: g.userData.focus[3], at: new THREE.Vector3(), near: false, on: false }; });
+    for (const g of SMALL) { g.updateWorldMatrix(true, true); const q = g.userData.focus; g.userData.at = g.worldToLocal(new THREE.Vector3(...q)); g.userData.on = !g.userData.internal || rest(g); }
+    function small() { const k = stage.clientHeight / (2 * Math.tan((camera.fov * Math.PI) / 360)), near = (g) => { for (let x = g; x; x = partOf(x.parent)) if (x === selected || linked.has(x) || (mode.iso && x === P[mode.iso])) return true; return false; };
+      const L = ROWS.filter((r) => { if (!r.g.userData.on) { r.g.visible = false; return false; } r.near = near(r.g); r.at.copy(r.g.userData.at).applyMatrix4(r.g.matrixWorld); return true; }); chooseSmall(L, camera, k, sc); for (const r of L) r.g.visible = r.on;
+      for (const [g, t] of TWINS) { t.visible = g.visible; t.position.set(g.position.x - g.userData.base.x, g.position.y - g.userData.base.y, g.userData.base.z - g.position.z); } }
     const visibleChain = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
     // highlights. A lit mesh wears a private copy of its material; `glow` keeps the material under it. Which light a mesh wears is worked out in one place
     // from everything that asks for one (the part chosen, the part under the pointer, the parts of a tour step or of a lesson link, the system picked), the
@@ -230,8 +240,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // on a phone the part card (at the foot) and the tour box (at the top) cover much of the stage: a part is framed in the part left between them
     function open() { const s = stage.getBoundingClientRect(); if (!s.height || s.width >= 720) return null; const y = (v) => Math.min(1, Math.max(0, (v - s.top) / s.height));
       const a = tourBox.hidden ? 0 : y(tourBox.getBoundingClientRect().bottom), b = y((card.hidden ? host.querySelector(".vbar") : card).getBoundingClientRect().top); return b - a > 0.15 ? [a, b] : null; }
-    function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
-      const dir = camera.position.clone().sub(controls.target).normalize(); let d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); const o = open();
+    function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()); let r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
+      let dir = camera.position.clone().sub(controls.target).normalize(), d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); const o = open(), one = groups.length === 1 && groups[0].userData.detail && !mode.lab ? groups[0] : null;
+      // a small part: the camera goes close to one piece of it, from the side it comes off to (model.js closeUp)
+      if (one) { one.updateWorldMatrix(true, false); c.copy(one.userData.at).applyMatrix4(one.matrixWorld); const q = closeUp(one); dir = new THREE.Vector3(...q.pos).sub(new THREE.Vector3(...q.target)); d = dir.length(); dir.normalize(); r = d * Math.sin((camera.fov * Math.PI) / 360) / k; if (dir.y < 0.1) controls.maxPolarAngle = Math.PI * 0.95; }
+      if (!mode.inside && !mode.lab) controls.minDistance = one ? d * 0.5 : 2.2;
       if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0])))); const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
         const m = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360) * up.y; c.addScaledVector(up, Math.max(m, Math.min(0, low)) / up.y); }   // never under the ground
       // a phone on its side: the card stands beside the part, which is framed in the width that is left
@@ -278,12 +291,13 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       const on = new Set(all.filter((g) => !g.userData.internal || inWanted(g))); if (selected) on.add(selected); for (const g of linked) on.add(g);   // the part chosen always shows, and so do the parts of a tour step or of a lesson link
       for (const g of [...on]) for (let x = partOf(g.parent); x; x = partOf(x.parent)) on.add(x);   // a group stays on for a part mounted in it (the engine holds oil, fuel and ignition parts and has no shape of its own)
       for (const g of all) g.visible = mode.lab ? under(g, eng) && (!isoLab || under(g, iso) || under(iso, g)) : iso ? under(iso, g) || (under(g, iso) && on.has(g)) : on.has(g);
+      for (const g of SMALL) g.userData.on = g.visible;   // small() decides which of them are drawn
       for (const c of M.root.children) if (!c.userData.part_id) c.visible = !mode.lab && !(iso && c.isMesh);   // the gear and tail groups; the panel body (a shape of no part) is not left beside a part shown alone
       // the parts that hold the part shown alone stay on (it sits in them), but their own shapes (the wing's stall-warning inlet beside an aileron, the elevator
       // round its trim tab, the propeller blades round the spinner) are not drawn or clicked: taken off the drawn layer, so a mode that turns them on or off
       // (the turning propeller) is not undone, and put back the next time
       for (const o of HELD) o.layers.enable(0); HELD.clear();
-      if (iso) for (let h = partOf(iso.parent); h; h = partOf(h.parent)) for (const c of h.children) if (!c.userData.part_id && !under(iso, c)) c.traverse((o) => { if (o.layers.isEnabled(0)) { o.layers.disable(0); HELD.add(o); } });
+      if (iso) for (let h = partOf(iso.parent); h; h = partOf(h.parent)) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== iso) hide(x); })(c);
       req(); }
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); show(); }
@@ -378,7 +392,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       controls.update();   // damping and the opening turn go on here; a change fires «change», which asks for a picture
       const baking = !!shade.ao?.pending && !mode.lab && now > aoFrom; if (baking) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end
       if (need || moving) { pace(now);   // before the picture: a change of pixel ratio empties the canvas, and the picture drawn after it in the same frame is what the screen shows
-        if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; idle = 0; } else { idle++; pT = 0; }
+        small(); if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; idle = 0; } else { idle++; pT = 0; }
       if (hook && drawn) { window.__v3d = hook; hook = null; }
       return baking;
     }
@@ -458,10 +472,10 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     addEventListener("pageshow", (e) => { if (e.persisted && !gone) req(); });   // back from the browser's page cache: one picture, in case the canvas was emptied meanwhile
 
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
-    hook = { level, three: THREE.REVISION, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
+    hook = { level, three: THREE.REVISION, detail, shade, stats: () => { small(); renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
-        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: (e) => { setEnv(e); relight(true); }, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
+        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode, ...(g.userData.detail ? { camera: ((q) => ({ pos: r(new THREE.Vector3(...q.pos)), target: r(new THREE.Vector3(...q.target)) }))(closeUp(g)) } : {}) }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: (e) => { setEnv(e); relight(true); }, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
   }
 }
 const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };

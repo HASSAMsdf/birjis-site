@@ -1,0 +1,104 @@
+{
+ "id": "aileron_hinge",
+ "no": 106,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "مفصلة الجنيح",
+ "name_en": "Aileron hinge",
+ "function_ar": "وصلة تثبت الجنيح على مؤخرة الجناح وتسمح له بالدوران صعوداً ونزولاً حول محور واحد.",
+ "function_en": "A joint that holds the aileron on the rear of the wing and lets it turn up and down about one axis.",
+ "description_ar": "مفصلة الجنيح (Aileron hinge, ATA 57) تحمل الجنيح وتحدد الخط الذي يدور حوله. والقوة التي يولدها الجنيح في الهواء تصل عبر المفصلات إلى الجناح، فهي وصلة تحمل حملاً متكرراً في كل رحلة. رُسمت هنا مفصلة من نوع مفصلة البيانو (Piano hinge): وريقة مثبتة على الجناح، ووريقة على الجنيح، وعُقد متداخلة يمر فيها مسمار واحد. أول ما يتلف فيها التآكل بالاحتكاك بين المسمار والعُقد، فيظهر ارتخاء تحس به اليد. والارتخاء خطر لأنه يفتح الباب للرفرفة (Flutter)، وهي اهتزاز سريع قد يكسر السطح. لذلك لا يُكتفى بأن الجنيح يتحرك، بل يُسأل: هل يتحرك فقط في الاتجاه الذي يجب؟ مثال من الساحة: بعد ليلة عاصفة هزّ الطالب الجنيح برفق فسمع نقرة عند إحدى المفصلات. أوقف الرحلة، ووجدت الصيانة وريقة متشققة.",
+ "description_en": "The aileron hinge (ATA 57) carries the aileron and sets the line about which it turns. The force that the aileron makes in the air reaches the wing through the hinges, so this joint carries a repeated load on every flight. A piano hinge is drawn here: one leaf fixed to the wing, one leaf on the aileron, and interleaved knuckles with a single pin through them. The first thing to go is wear between the pin and the knuckles, which shows up as looseness that the hand can feel. Looseness is dangerous because it opens the door to flutter, a rapid vibration that may break the surface. So it is not enough that the aileron moves; the question is whether it moves only in the direction it should. A ramp example: after a stormy night a student moved the aileron gently and heard a click at one of the hinges. He stopped the flight, and maintenance found a cracked leaf.",
+ "location_ar": "على خط التقاء الجنيح بمؤخرة الجناح، في أكثر من موضع على طول الجنيح.",
+ "location_en": "Along the line where the aileron meets the rear of the wing, at more than one place along the aileron.",
+ "mesh_nodes": [
+  "aileron_hinge"
+ ],
+ "camera": {
+  "pos": [
+   -0.63,
+   2.45,
+   4.12
+  ],
+  "target": [
+   -0.54,
+   2.09,
+   3.92
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك الجنيح باليد برفق على كامل مداه: حركة ناعمة بلا احتكاك ولا نقر.",
+  "أمسكه في وضعه المحايد وحاول هزّه صعوداً ونزولاً وعلى طول المفصلة بحثاً عن ارتخاء.",
+  "افحص العُقد والوريقتين بحثاً عن الشقوق، والمسامير بحثاً عن الارتخاء.",
+  "تأكد أن مسمار المفصلة في مكانه وأن تأمينه موجود فلا يخرج.",
+  "ابحث عن التآكل بين العُقد، وزيّت المفصلة وحرّكها كما يحدد دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Move the aileron gently by hand through its full travel: smooth movement with no binding and no clicking.",
+  "Hold it in its neutral position and try to move it up, down and along the hinge to look for looseness.",
+  "Inspect the knuckles and both leaves for cracks, and the fasteners for looseness.",
+  "Make sure that the hinge pin is in place and that its safety device is fitted so that it cannot come out.",
+  "Look for corrosion between the knuckles, and lubricate and cycle the hinge as the maintenance manual specifies."
+ ],
+ "pilot_notes_ar": [
+  "الجنيح بند في قائمة الفحص قبل الطيران: حرية الحركة والتثبيت معاً، لا أحدهما.",
+  "إذا بقيت الطائرة خارجاً في ريح قوية فأعطِ المفصلات والمصدّات نظرة خاصة.",
+  "صوت نقر أو ارتخاء تحسه يدك سبب كافٍ لإيقاف الرحلة وسؤال الصيانة."
+ ],
+ "pilot_notes_en": [
+  "The aileron is an item in the preflight checklist: freedom of movement and security together, not one of them.",
+  "If the airplane was left outside in strong wind, give the hinges and stops a special look.",
+  "A click or looseness that your hand can feel is reason enough to stop the flight and ask maintenance."
+ ],
+ "related": [
+  "aileron",
+  "aileron_balance_weight",
+  "aileron_pushrod",
+  "rear_spar",
+  "wing_skin"
+ ],
+ "lessons": [
+  "E048",
+  "E033",
+  "E030",
+  "E053",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-24 to 1-25; Chapter 2, p. 2-39"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-10; Chapter 6, par. 6-69, p. 6-15; Chapter 9, p. 9-4 (hinge pins and rivets, written for gear doors)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8, 4-12 and 4-25"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصلات جنيح 172S من نوع مفصلة البيانو، بوريقتين وعُقد ومسمار، عند الحافة العليا للفجوة، وعددها كما رُسم.",
+   "reason": "دليل المعلومات يقول إن الجنيحات مفصلية تقليدية فقط. ملخصات بحث عن أدلة صيانة 172 ذكرت مسمار مفصلة وعُقداً، وملخص عن أمر صلاحية أمريكي (AD 83-22-06) لطرازات أقدم من 172 يذكر ست مفصلات لجنيحي الطائرة ومسماراً فاصلاً (Cotter pin) يؤمّن مسمار كل مفصلة، وهو ما رُسم هنا. لم نفتح هذه الوثائق لأن مواقعها خارج شبكة الجلسة، ولا يشمل الأمر 172S. النوع والعدد والموضع على المجسّم تُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "ارتخاء المفصلات قد يؤدي إلى الرفرفة.",
+   "reason": "من الكتيبات العامة ومن الدرس E048؛ حد الارتخاء المسموح لا يُذكر هنا ومكانه دليل الصيانة."
+  }
+ ]
+}

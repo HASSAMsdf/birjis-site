@@ -11,6 +11,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
 const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, the plan and the journey vs the Cessna lessons this copy shows
 const LEAK = require('./lib/leak.cjs');   // the leak tripwires (PLAN 0.1), shared with security_test and c172_gen_test
+const CNT = require('./lib/counts.cjs');
 const ROOT = path.dirname(__dirname), DIR = ROOT + '/dist/review', THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : '';
 const F = (f, hash = '') => pathToFileURL(path.join(DIR, f)).href + hash;
@@ -33,9 +34,9 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
   for (const p of LEAK.payloads(AT)) { let j = null; try { j = JSON.parse(p.text); } catch (e) {} if (!j) continue; if (j.lessons && !RVP.lessons) RVP.lessons = j; else if (j.parts && !RVP.parts) RVP.parts = j; else if (Array.isArray(j.checklist) && !RVP.ck) RVP.ck = j; }
   const CKSRC = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8'));
   const nL = RVP.lessons ? Object.keys(RVP.lessons.lessons).length : 0, nC = RVP.parts ? Object.keys(RVP.parts.parts).length : 0;
-  ok(nL === 200 && Object.values(RVP.lessons.lessons).every((L) => Array.isArray(L.body) && L.quiz.length >= 3 && L.objectives_ar.length) && Object.keys(RVP.lessons.glossary).length > 100 && Object.keys(RVP.lessons.sources).length > 10 && Object.keys(RVP.lessons.facts).length > 100,
-    `atlas.html: the review payload holds the 200 lessons with their facts, glossary terms and sources (${nL} lessons, ${RVP.lessons ? Object.keys(RVP.lessons.glossary).length : 0} terms)`);
-  ok(nC === 100 && Object.values(RVP.parts.parts).every((P) => typeof P.description_ar === 'string' && P.description_ar.length > 80), `atlas.html: the review payload holds the 100 detailed part cards (${nC})`);
+  ok(nL === CNT.LESSONS && Object.values(RVP.lessons.lessons).every((L) => Array.isArray(L.body) && L.quiz.length >= 3 && L.objectives_ar.length) && Object.keys(RVP.lessons.glossary).length > 100 && Object.keys(RVP.lessons.sources).length > 10 && Object.keys(RVP.lessons.facts).length > 100,
+    `atlas.html: the review payload holds every lesson with their facts, glossary terms and sources (${nL} lessons, ${RVP.lessons ? Object.keys(RVP.lessons.glossary).length : 0} terms)`);
+  ok(nC === PCAT.length && Object.values(RVP.parts.parts).every((P) => typeof P.description_ar === 'string' && P.description_ar.length > 80), `atlas.html: the review payload holds the ${PCAT.length} detailed part cards (${nC})`);
   ok(!!RVP.ck && RVP.ck.checklist.length === CKSRC.checklist.length && RVP.ck.checklist[0].step_ar === CKSRC.checklist[0].step_ar && typeof RVP.ck.fail_intro_ar === 'string', `atlas.html: the review payload holds the cockpit mode texts (${RVP.ck ? RVP.ck.checklist.length : 0} checklist steps)`);
   // the English of the paid texts (*_en, CLAUDE.md) travels with its Arabic into this private copy, every one as the content file has it
   { const ens = (o, p = '$', out = []) => { if (Array.isArray(o)) o.forEach((x, i) => ens(x, p + '[' + i + ']', out)); else if (o && typeof o === 'object') for (const k of Object.keys(o)) { if (/_en$/.test(k) && k !== 'title_en' && k !== 'name_en') out.push(p + '.' + k + '=' + JSON.stringify(o[k])); else ens(o[k], p + '.' + k, out); } return out; };
@@ -71,7 +72,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     const S = await open(w, h, F('c172.html')), pg = S.pg, T = `c172.html ${w}px`;
     try {
       await ready(pg); await pg.waitForTimeout(2500);
-      ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: the viewer reports 100 named part nodes`);
+      ok((await pg.evaluate('__v3d.nodes().length')) === PCAT.length, `${T}: the viewer reports ${PCAT.length} named part nodes`);
       ok(await pg.evaluate('document.documentElement.dir==="rtl"&&document.documentElement.lang==="ar"&&!!document.querySelector(".vstage canvas")'), `${T}: rtl, Arabic, a canvas`);
       ok(await pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), `${T}: no sideways scroll`);
       ok(await pg.evaluate('document.fonts.ready.then(()=>[...document.fonts].some((f)=>f.family.includes("IBM Plex Sans Arabic")&&f.status==="loaded"))'), `${T}: the inline Arabic font loaded`);
@@ -113,10 +114,10 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
   { const S = await open(1280, 800, F('index.html')), pg = S.pg, T = 'index.html';
     try {
       const btn = await pg.evaluate('[...document.querySelectorAll("[data-v=index] a.btn")].find((a)=>a.getAttribute("href")==="c172.html")?.textContent||""');
-      ok(btn === 'افتح المجسّم ثلاثي الأبعاد (100 قطعة)', `${T}: the start view has «${btn}» → c172.html`);
+      ok(btn === `افتح المجسّم ثلاثي الأبعاد (${CNT.PARTS} قطعة)`, `${T}: the start view has «${btn}» → c172.html`);
       const L = await pg.evaluate('({site:document.querySelectorAll("a[href^=\\"/c172/?parts\\"]").length, lessons:[...document.querySelectorAll("article[data-v^=E] a.show3d, article[data-v^=P] a.show3d")].map((a)=>a.getAttribute("href")), parts:document.querySelectorAll("article[data-v^=part-] a.show3d[href^=\\"c172.html#parts=\\"]").length})');
       ok(!L.site && L.lessons.length > 50 && L.lessons.every((h) => /^c172\.html#parts=[a-z0-9_,]+(&mode=[a-z]+)?$/.test(h)), `${T}: ${L.lessons.length} lesson links «اعرض على الطائرة» go to c172.html#parts=… (none to the site)`);
-      ok(L.parts === 100, `${T}: every part card has «اعرضها على الطائرة» → c172.html#parts=<id> (${L.parts})`);
+      ok(L.parts === PCAT.length, `${T}: every part card has «اعرضها على الطائرة» → c172.html#parts=<id> (${L.parts})`);
       const pick = L.lessons.find((h) => h.includes(',')) || L.lessons[0], first = decodeURIComponent(pick.split('#parts=')[1]).split(/[,&]/)[0];
       await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.goto(new URL(pick, pg.url()).href)]); await ready(pg); await pg.waitForTimeout(1200);
       ok((await cardTitle(pg)) === NAME[first], `${T}: ${pick} opens c172.html with «${NAME[first]}» selected`);
@@ -141,7 +142,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       ok(one && await pg.evaluate('S.ac==="c172"&&S.tab==="parts"'), `${T}: after an account change there is one section card, the Cessna's, and its redrawn button still opens the viewer`);
       // one aircraft: no selector to pick it from (000-visible.js)
       await pg.waitForFunction('S.ac==="c172"&&(!GLOK||(GL.dbg()&&GL.dbg().key==="c172"))', null, { timeout: 30000 }); await pg.waitForTimeout(600);
-      ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===100&&!document.querySelector(".c7")&&document.querySelector(".top .seg").hidden'), `${T}: the app is on the Cessna, with its 100 parts and no aircraft selector`);
+      ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===' + CNT.PARTS + '&&!document.querySelector(".c7")&&document.querySelector(".top .seg").hidden'), `${T}: the app is on the Cessna, with its parts and no aircraft selector`);
       // the Cessna's text is in this copy: every Cessna item reads "inline", nothing is locked, nothing is asked of a server
       ok(await pg.evaluate('acC7Full()&&!!C7_INLINE.lessons&&!!C7_INLINE.parts&&!!C7_INLINE.ckmodes&&["E001","E002","P100"].every((x)=>c7State("lesson",x)==="inline")&&c7State("part","propeller")==="inline"&&!acLocked("lesson","c7e",1)&&!acLocked("part","c7_propeller")&&!acLocked("cockpit","check")'), `${T}: the review payload fills C7_INLINE; every Cessna lesson, card and cockpit mode is "inline" and open`);
       // every Cessna lesson is readable here: the lesson of the day and the daily plan may offer them, the journey lists both books
@@ -189,7 +190,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       await pg.evaluate('CK7.m&&CK7.m.setMode("explore"); setTab("home")'); await pg.waitForTimeout(600);
       await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('.secv2c a.btn[href="c172.html"]')]);
       ok(pg.url().endsWith('/c172.html'), `${T}: the section-1 card's 3D model link opens c172.html`);
-      await ready(pg); ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T} → c172.html: the new viewer with 100 parts`);
+      await ready(pg); ok((await pg.evaluate('__v3d.nodes().length')) === PCAT.length, `${T} → c172.html: the new viewer with ${PCAT.length} parts`);
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
     S.errs.forEach((e) => fails.push(`${T}: ${e}`)); ok(S.net.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: only the hosts an artifact allows (cdnjs, Google Fonts)`); await S.ctx.close(); }
 
@@ -237,7 +238,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       ok(app['index.html'].startsWith('<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html"};</script>\n') && !/^<!doctype/i.test(app['index.html']), 'dist/app/index.html is the app as a fragment (the artifact wraps it), its Cessna section = c172.html + lessons.html');
       ok(app['index.html'].slice(app['index.html'].indexOf('\n') + 1) === fs.readFileSync(plain, 'utf8') && files.every((f) => !/BIRJIS_C172_REVIEW|full:true|C7_INLINE\.(lessons|parts|ckmodes)=/.test(app[f])), 'dist/app/index.html is that prefix plus dist/aircraft-atlas.html byte for byte: no review payload, no full:true');
       const L = app['lessons.html'], nE = (L.match(/<li data-id="E\d{3}">/g) || []).length, nP = (L.match(/<li data-id="P\d{3}">/g) || []).length, nParts = (L.match(/<li data-id="part-[a-z0-9-]+"><a href="c172\.html#parts=/g) || []).length;
-      ok(nE === 100 && nP === 100 && nParts === 100, `lessons.html: 100 + 100 lesson titles and 100 parts, each part linking the model (${nE}, ${nP}, ${nParts})`);
+      ok(nE === CNT.ENG && nP === CNT.PIL && nParts === PCAT.length, `lessons.html: the lesson titles and the parts, each part linking the model (${nE}, ${nP}, ${nParts})`);
       const http = require('http'), T0 = { '.html': 'text/html; charset=utf-8' };
       const srv = http.createServer((q, r) => { let f = decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/^\/+/, '') || 'index.html'; if (!files.includes(f)) { r.writeHead(404); return r.end(); }
         let body = app[f]; if (f === 'index.html') body = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"></head><body>\n' + body + '\n</body></html>';
@@ -258,7 +259,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
           const card = await pg.evaluate('[...(document.querySelector(".secv2c")||document.body).querySelectorAll("a.btn")].map((a)=>a.getAttribute("href"))');
           ok(JSON.stringify(card) === '["c172.html","lessons.html"]' && await pg.evaluate('!!document.querySelector(".secv2c .secv2b>[data-secac=c172]:first-child")'), `${T}: section-1 Home card opens the Cessna in the app, and links the model and the titles ${JSON.stringify(card)}`);
           await Promise.all([pg.waitForURL((u) => u.pathname.endsWith('/c172.html'), { timeout: 15000 }), pg.click('.secv2c a.btn[href="c172.html"]')]); await ready(pg); await pg.waitForTimeout(1500);
-          ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: the section-1 card's model link opens the new viewer with 100 parts`);
+          ok((await pg.evaluate('__v3d.nodes().length')) === PCAT.length, `${T}: the section-1 card's model link opens the new viewer with ${PCAT.length} parts`);
           await pg.evaluate('__v3d.select("propeller")'); await pg.waitForTimeout(600);
           const C = await pg.evaluate('({card:[...document.querySelectorAll(".vcard a")].map((a)=>a.getAttribute("href")), cockpit:!!document.querySelector(".vbar .vlink"), nav:[...document.querySelectorAll("main > .toolbar a")].map((a)=>a.getAttribute("href"))})');
           ok(JSON.stringify(C.card) === '["lessons.html#part-propeller"]' && !C.cockpit && JSON.stringify(C.nav) === '["lessons.html","index.html"]', `${T} → c172.html: the card links the titles page, the bar no cockpit, the page the titles and the app ${JSON.stringify(C)}`);

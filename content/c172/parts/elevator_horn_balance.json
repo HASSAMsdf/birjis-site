@@ -1,0 +1,110 @@
+{
+ "id": "elevator_horn_balance",
+ "no": 162,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "قرن موازنة دفة الارتفاع",
+ "name_en": "Elevator balance horn",
+ "function_ar": "امتداد في طرف دفة الارتفاع أمام خط المفصلة يحمل ثقل موازنة يقاوم الرفرفة.",
+ "function_en": "An extension at the elevator tip ahead of the hinge line that carries a balance weight to resist flutter.",
+ "description_ar": "قرن موازنة دفة الارتفاع (Elevator balance horn, ATA 55) هو الجزء الذي يتقدم من طرف دفة الارتفاع (Elevator, ATA 55/27) إلى أمام خط المفصلة (Hinge line). في 172S قرن في كل طرف، وداخله ثقل موازنة (Balance weight) كما يذكر دليل المعلومات. لماذا أمام المفصلة؟ لأن معظم سطح الدفة خلفها، فلو تُرك بلا موازنة لكان مركز ثقله خلف المفصلة، وقد تكبر أي هزة صغيرة في الهواء حتى تصير رفرفة (Flutter). ويشرح كتاب هيكل الطائرة أن الموازنة تعني عادةً أن يقع مركز ثقل السطح على خط المفصلة أو أمامه. ولأن الثقل بعيد عن المفصلة يكفي ثقل صغير نسبياً. ويتحرك القرن عكس الحافة الخلفية: حين ترتفع الحافة الخلفية ينزل القرن تحت مستوى طرف المثبت، ويمكنك رؤية ذلك من الجانب. والتوازن يفسده أيضاً ما لا يُرى: ماء محبوس داخل الدفة أو ثلج فيها، أو طبقات طلاء زائدة. مثال من الورشة: بعد ليلة ممطرة ثم صقيع يفحص الفني فتحات التصريف قبل أن يحرّك الدفة، لأن الماء المتجمد خلف المفصلة يغيّر توازنها.",
+ "description_en": "The elevator balance horn (ATA 55) is the part that reaches forward from the tip of the elevator (ATA 55/27) to a point ahead of the hinge line. The 172S has a horn at each tip, and inside it is a balance weight, as the Information Manual states. Why ahead of the hinge? Because most of the elevator lies behind it, so without balancing its center of gravity would be behind the hinge, and any small shake in the airflow could grow into flutter. The Airframe Handbook explains that balancing usually means that the center of gravity of the surface lies at the hinge line or ahead of it. Because the weight is far from the hinge, a relatively small weight is enough. The horn moves opposite to the trailing edge: when the trailing edge goes up, the horn goes down below the level of the stabilizer tip, and you can see this from the side. The balance is also upset by what cannot be seen: water trapped inside the elevator or snow in it, or extra coats of paint. A shop example: after a rainy night followed by frost, the technician checks the drain holes before moving the elevator, because water frozen behind the hinge changes its balance.",
+ "location_ar": "في الطرف الخارجي لكل نصف من دفة الارتفاع، خلف الطرف الثابت للمثبت الأفقي.",
+ "location_en": "At the outer end of each half of the elevator, behind the fixed tip of the horizontal stabilizer.",
+ "mesh_nodes": [
+  "elevator_horn_balance"
+ ],
+ "camera": {
+  "pos": [
+   -1.25,
+   3.72,
+   -4.74
+  ],
+  "target": [
+   -4.72,
+   0.88,
+   0
+  ]
+ },
+ "explode": [
+  -0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن القرن وثقله ثابتان: هزّ الطرف برفق واسمع، فلا صوت قطعة مرتخية داخله.",
+  "افحص القشرة حول القرن بحثاً عن الشقوق والبرشام المرتخي وعن أثر احتكاك بطرف المثبت.",
+  "ابحث عن انتفاخ الطلاء ومسحوق التآكل قرب الثقل، فقد يلتقي هناك معدنان مختلفان.",
+  "تأكد أن فتحات التصريف والتهوية في الدفة مفتوحة، ولا ماء ولا ثلج في داخلها.",
+  "لا تضف ثقلاً ولا تنزعه ولا تصبغ الدفة فوق طلائها القديم إلا بإجراء دليل الصيانة، ثم افحص التوازن."
+ ],
+ "inspection_en": [
+  "Make sure the horn and its weight are secure: shake the tip gently and listen; there must be no sound of a loose piece inside.",
+  "Inspect the skin around the horn for cracks, loose rivets and signs of rubbing against the stabilizer tip.",
+  "Look for blistered paint and corrosion powder near the weight, because two dissimilar metals may meet there.",
+  "Make sure the drain and vent holes in the elevator are open, with no water or snow inside it.",
+  "Do not add or remove weight, or paint the elevator over its old paint, except by the maintenance manual's procedure, and then check the balance."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي ارفع حافة الدفة الخلفية برفق وراقب القرنين: ينزلان معاً، وحركتهما سلسة بلا احتكاك.",
+  "لا تمسك القرن مقبضاً لتحريك الطائرة؛ أي انثناء فيه قد يقرّبه من الطرف الثابت.",
+  "إن شعرت في الطيران باهتزاز سريع في عجلة التحكم فخفّف السرعة بهدوء واهبط في أقرب مكان مناسب، ولا تطر ثانية قبل فحص الصيانة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, raise the elevator's trailing edge gently and watch both horns: they go down together, moving smoothly without rubbing.",
+  "Do not use the horn as a handle to move the airplane; any bend in it may bring it closer to the fixed tip.",
+  "If you feel a rapid vibration in the control wheel in flight, reduce speed smoothly and land at the nearest suitable place, and do not fly again before a maintenance inspection."
+ ],
+ "related": [
+  "elevator",
+  "stabilizer_tip",
+  "elevator_hinge",
+  "rudder_horn_balance",
+  "elevator_trim_tab"
+ ],
+ "lessons": [
+  "E042",
+  "E046",
+  "E049",
+  "E015"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-36 to 2-38"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, para. 4-36"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طول القرن أمام خط المفصلة وشكله في المجسم.",
+   "reason": "وجوده وثقله من دليل المعلومات (Section 7)، وشكله مقدَّر من رسوم Figure 1-1 وFigure 7-1؛ الدليل لا يعطي مقاسات."
+  },
+  {
+   "claim_ar": "مادة ثقل الموازنة وطريقة تثبيته داخل القرن.",
+   "reason": "لم تُوجد في مصدر عام لهذه الطائرة؛ تُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "نصيحة تخفيف السرعة والهبوط عند الشعور باهتزاز في أدوات التحكم.",
+   "reason": "نصيحة عامة للطالب من فهم خطر الرفرفة؛ لم يُوجد لها إجراء مكتوب في دليل المعلومات، ويُرجع إلى POH والمدرّب."
+  }
+ ]
+}

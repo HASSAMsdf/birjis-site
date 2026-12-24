@@ -6,6 +6,7 @@
 // (prompt 5): the lesson opened by the Lessons tab is scanned here, the others are not yet.
 // usage: node tests/one_aircraft_test.js      (after npm run build && node tools/pages/review_book.mjs)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const CNT = require('./lib/counts.cjs');
 const ROOT = path.dirname(__dirname), TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const JET = 'A380|\\b747|\\b737|Airbus|Boeing|بوينغ|بوينج|إيرباص|ايرباص';
 const OLD = 'مهندسي الطيران|مهندسي الطائرات|لمهندسي|الطلبة والمهندسين|والطيارين|للطيارين|اسأل المهندس|Ask the engineer|aircraft engineers|أربع طائرات|four aircraft|الطائرات التفاعلية|Interactive (3D )?aircraft';
@@ -39,8 +40,8 @@ const OLDSTATE = { 'atlas-fly-opts': JSON.stringify({ ac: 'a380', scn: 'approach
     await pg.evaluate('setTab("home")'); await pg.waitForTimeout(400);
     const H = await pg.evaluate(() => ({ tiles: [...document.querySelectorAll('.uiStats [data-uicnt]')].map((x) => +x.dataset.uicnt), hero: [...document.querySelectorAll('.idHero [data-uicnt],.idSec [data-uicnt]')].map((x) => +x.dataset.uicnt), sec: document.querySelectorAll('.secv2c').length, secT: (document.querySelector('.secv2c') || {}).innerText || '', h: !!document.querySelector('.secv2h'),
       les: Object.keys(LESSONS).reduce((a, k) => a + LESSONS[k].filter((l, i) => c7lShown(k, i)).length, 0), books: Object.keys(LESSONS).filter((k) => LESSONS[k].some((l, i) => c7lShown(k, i))).length, c7: ['c7e', 'c7p'].reduce((a, k) => a + LESSONS[k].filter((l, i) => c7lShown(k, i)).length, 0), parts: Object.keys(PARTS).filter((k) => PARTS[k].only === 'c172').length }));
-    ok(H.parts === 100 && H.tiles.join() === [H.parts, H.les, H.books].join(), `${T}: the Home tiles are counted from what shows ${JSON.stringify(H.tiles)} = ${[H.parts, H.les, H.books]}`);
-    ok(H.sec === 1 && !H.h && (H.c7 ? H.secT.includes(String(H.c7)) : !/\b200\b/.test(H.secT)) && H.secT.includes('100'), `${T}: one card, the Cessna's, with this copy's own numbers ${JSON.stringify(H.secT.slice(0, 120))}`);
+    ok(H.parts === CNT.PARTS && H.tiles.join() === [H.parts, H.les, H.books].join(), `${T}: the Home tiles are counted from what shows ${JSON.stringify(H.tiles)} = ${[H.parts, H.les, H.books]}`);
+    ok(H.sec === 1 && !H.h && (H.c7 ? H.secT.includes(String(H.c7)) : !H.secT.includes(String(CNT.LESSONS))) && H.secT.includes(String(CNT.PARTS)), `${T}: one card, the Cessna's, with this copy's own numbers ${JSON.stringify(H.secT.slice(0, 120))}`);
     // the part and the lesson of the day, two years of days; the daily plan
     const D = await pg.evaluate(() => { const o = Date.now, t0 = o.call(Date), p = new Set(), l = new Set(); try { for (let d = 0; d < 730; d++) { Date.now = () => t0 + d * 864e5; const a = uiPartOfDay(), z = uiLessonOfDay(); p.add(PARTS[a && a.id || a] ? PARTS[a && a.id || a].only || 'jet' : 'none'); l.add(/^c7/.test(z.b) ? 'c7' : 'lib'); } } finally { Date.now = o; } return { p: [...p], l: [...l], plan: [...new Set(nextLessons(5).map((x) => (/^c7/.test(x[0]) ? 'c7' : 'lib')))] }; });
     ok(D.p.join() === 'c172' && D.l.join() === (H.c7 ? 'c7' : 'lib') && D.plan.join() === (H.c7 ? 'c7' : 'lib'), `${T}: the part of the day is the Cessna's on 730 days, the lesson of the day and the plan too where this copy shows its lessons ${JSON.stringify(D)}`);

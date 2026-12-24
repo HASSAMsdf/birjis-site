@@ -1,0 +1,112 @@
+{
+ "id": "dorsal_fin",
+ "no": 159,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "الزعنفة الظهرية",
+ "name_en": "Dorsal fin",
+ "function_ar": "سطح ثابت طويل ومنخفض على ظهر الجسم أمام المثبت العمودي، يساند الثبات الاتجاهي.",
+ "function_en": "A long, low fixed surface on top of the fuselage ahead of the vertical stabilizer that supports directional stability.",
+ "description_ar": "الزعنفة الظهرية (Dorsal fin, ATA 55) سطح ثابت يمتد على ظهر الجسم أمام المثبت العمودي (Vertical stabilizer, ATA 55)، ويرتفع قليلاً قليلاً نحو الخلف حتى يلتقي بحافته الأمامية. يذكرها دليل المعلومات ضمن أجزاء المثبت العمودي في 172S، فهي من بنية الذيل وليست هوائياً ولا غطاء يُفتح. فائدتها من فائدة المساحة الجانبية خلف مركز الثقل: إذا انحرف الأنف يميناً أو يساراً ضغط الهواء على جانب الذيل فأعاد الأنف نحو الريح النسبية. ويعدّ كتاب هيكل الطائرة الزعنفة الظهرية الكبيرة من الوسائل التي يزيد بها المصمم الثبات الاتجاهي (Directional stability). ليس فيها جزء متحرك ولا تصل إليها أدوات التحكم، فالطيار يضبط الانعراج بدفة الاتجاه (Rudder, ATA 55/27) وحدها. وتلتقي الزعنفة بالجسم وبالمثبت على خط طويل، وأي وصلة بين صفيحتين مكان تبقى فيه الرطوبة ويبدأ فيه التآكل. مثال من الهنجر: بعد غسل الطائرة يرى الفني خطاً داكناً يخرج من رأس برشام قرب هذه الوصلة، فلا يمسحه ويمضي، بل يفحص البرشام لأن الأثر الداكن قد يدل على حركة بين الصفيحتين.",
+ "description_en": "The dorsal fin (ATA 55) is a fixed surface that runs along the top of the fuselage ahead of the vertical stabilizer (ATA 55) and rises little by little toward the rear until it meets its leading edge. The Information Manual lists it among the parts of the vertical stabilizer on the 172S, so it belongs to the tail structure; it is neither an antenna nor a cover that opens. Its benefit is that of side area behind the center of gravity: if the nose swings right or left, the air presses on the side of the tail and brings the nose back toward the relative wind. The Airframe Handbook counts a large dorsal fin among the means by which a designer increases directional stability. It has no moving part and no control reaches it, so the pilot controls yaw with the rudder (ATA 55/27) alone. The dorsal fin meets the fuselage and the stabilizer along a long line, and any joint between two sheets is a place where moisture stays and corrosion starts. A hangar example: after the airplane is washed, the technician sees a dark streak running from a rivet head near this joint; he does not wipe it off and move on but inspects the rivet, because the dark trace may mean movement between the two sheets.",
+ "location_ar": "على ظهر الجسم خلف المقصورة، من أمام الذيل حتى أسفل الحافة الأمامية للمثبت العمودي.",
+ "location_en": "On top of the fuselage behind the cabin, from ahead of the tail to the foot of the vertical stabilizer's leading edge.",
+ "mesh_nodes": [
+  "dorsal_fin"
+ ],
+ "camera": {
+  "pos": [
+   -0.07,
+   3.65,
+   -3.88
+  ],
+  "target": [
+   -2.91,
+   1.32,
+   0
+  ]
+ },
+ "explode": [
+  0.12,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "انظر على طولها من الأمام ومن الخلف: يجب أن تكون مستقيمة، بلا انبعاج ولا تجعد ولا شقوق.",
+  "افحص خط التقائها بالجسم وبالمثبت العمودي: لا فراغ جديد، ولا مثبّت مرتخٍ، ولا أثر داكن حول رأس برشام.",
+  "ابحث عن التآكل عند الوصلات: طلاء منتفخ أو مسحوق أبيض، خصوصاً في الأماكن التي يبقى فيها الماء.",
+  "بعد أي صدمة في الذيل افحصها مع قشرة الجسم والمثبت العمودي معاً حسب دليل الصيانة، ولا تكتفِ بإصلاح الأثر الظاهر."
+ ],
+ "inspection_en": [
+  "Look along it from the front and from behind: it must be straight, with no dents, wrinkles or cracks.",
+  "Inspect the line where it meets the fuselage and the vertical stabilizer: no new gap, no loose fastener and no dark trace around a rivet head.",
+  "Look for corrosion at the joints: blistered paint or white powder, especially in places where water stays.",
+  "After any impact on the tail, inspect it together with the fuselage skin and the vertical stabilizer per the maintenance manual, and do not stop at repairing the visible mark."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى ظهر الجسم من الجانبين وأنت تمشي نحو الذيل: خط الزعنفة الظهرية مستقيم ولا شيء مرتخٍ عند أسفلها.",
+  "في الطقس البارد أزل الصقيع والثلج عن الذيل كله، ومنه الزعنفة الظهرية؛ الكمية القليلة تُزال أيضاً.",
+  "الثبات الاتجاهي يعيد الأنف نحو الريح النسبية لكنه لا ينسّق الانعطاف بدلاً منك: استعمل الدواستين وراقب مؤشر الانزلاق."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the top of the fuselage from both sides as you walk toward the tail: the line of the dorsal fin is straight and nothing is loose at its foot.",
+  "In cold weather remove frost and snow from the whole tail, including the dorsal fin; even a small amount is removed.",
+  "Directional stability brings the nose back toward the relative wind but does not coordinate the turn for you: use the pedals and watch the slip/skid indicator."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "fuselage",
+  "fin_tip",
+  "rudder",
+  "tailcone_bulkhead"
+ ],
+ "lessons": [
+  "E042",
+  "E015",
+  "E041",
+  "P012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-63"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-19"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, cold weather operation"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الزعنفة الظهرية في المجسم: تبدأ خلف المقصورة وترتفع حتى أسفل الحافة الأمامية للمثبت العمودي.",
+   "reason": "وجودها من دليل المعلومات (Section 7)، وشكلها من رسومه (Figure 1-1 وFigure 7-1)؛ الدليل لا يعطي مقاساتها، فتُطابق مع الطائرة أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "تلتقي الزعنفة الظهرية بالجسم وبالمثبت بوصلات مبرشمة بين صفائح.",
+   "reason": "وصف عام لبنية الطائرات المعدنية؛ مادة هذه القطعة وطريقة تثبيتها في 172S لم تُوجد في مصدر عام."
+  },
+  {
+   "claim_ar": "تساند الزعنفة الظهرية الثبات الاتجاهي في 172S.",
+   "reason": "المبدأ عام من كتاب هيكل الطائرة (Chapter 2)؛ دليل المعلومات يذكر القطعة ولا يذكر مقدار أثرها في هذه الطائرة."
+  }
+ ]
+}

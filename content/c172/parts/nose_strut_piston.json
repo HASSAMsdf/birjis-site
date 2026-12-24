@@ -1,0 +1,129 @@
+{
+ "id": "nose_strut_piston",
+ "no": 184,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "مكبس دعامة الأنف",
+ "name_en": "Nose strut piston",
+ "function_ar": "الأنبوب اللامع الذي ينزلق داخل دعامة الأنف: يصعد عند الصدمة فيدفع الزيت، ويحمل الشوكة والعجلة.",
+ "function_en": "The bright tube that slides inside the nose strut: it moves up on a shock and pushes the oil, and it carries the fork and the wheel.",
+ "description_ar": "مكبس دعامة الأنف (Nose strut piston, ATA 32) هو الجزء السفلي المتحرك من دعامة الهواء والزيت. ويصف كتاب هيكل الطائرة في فصله الثالث عشر الدعامة بأنها أنبوبان يدخل أحدهما في الآخر: الأسطوانة العليا ثابتة على الطائرة، والأنبوب السفلي، ويسمى المكبس، ينزلق داخلها. في الأسفل سائل {{fact:fluid.hydraulic}}، وفوقه هواء مضغوط. حين تصطدم العجلة بالأرض يصعد المكبس فيدفع السائل عبر فتحة ضيقة، فتتحول الصدمة إلى حرارة، ثم يعيد الهواء المضغوط المكبس إلى مكانه. وعند فتحة الأسطوانة حشوة تمنع التسرب وحلقة ماسحة تنظف السطح، وعملهما يعتمد على نعومة الجزء الظاهر: خدش أو صدأ أو طين جاف يجرح الحشوة كلما تحرك المكبس. ووصلات منع الدوران (Torque links) تبقي العجلة باتجاهها وتمنع المكبس من الخروج. والجزء اللامع الظاهر مقياس سريع: إن كاد يختفي فالدعامة فقدت هواءً أو زيتاً. مثال من الساحة: طيار يمسح المكبس بخرقة نظيفة فيجد زيتاً جديداً بعد دقائق، فيعرف أن الحشوة تسرّب.",
+ "description_en": "The nose strut piston (ATA 32) is the lower, moving part of the air and oil strut. The airframe handbook describes the strut in its thirteenth chapter as two tubes, one inside the other: the upper cylinder is fixed to the airplane, and the lower tube, called the piston, slides inside it. At the bottom is the fluid {{fact:fluid.hydraulic}}, and above it is compressed air. When the wheel hits the ground, the piston moves up and pushes the fluid through a narrow opening, so the shock turns into heat, and then the compressed air returns the piston to its place. At the mouth of the cylinder a seal stops leaks and a wiper ring cleans the surface, and their work depends on the smoothness of the visible part: a scratch, rust or dried mud cuts the seal every time the piston moves. The torque links keep the wheel pointing its way and stop the piston from coming out. The bright part that shows is a quick gauge: if it has almost disappeared, the strut has lost air or oil. A ramp example: a pilot wipes the piston with a clean rag and finds fresh oil minutes later, and so knows that the seal is leaking.",
+ "location_ar": "في وسط دعامة الأنف خلف المروحة: يخرج من أسفل الأسطوانة العليا وينتهي عند الشوكة التي تحمل العجلة الأمامية.",
+ "location_en": "In the middle of the nose strut behind the propeller: it comes out of the bottom of the upper cylinder and ends at the fork that carries the nose wheel.",
+ "mesh_nodes": [
+  "nose_strut_piston"
+ ],
+ "camera": {
+  "pos": [
+   1.86,
+   0.69,
+   -0.44
+  ],
+  "target": [
+   1.51,
+   0.52,
+   0
+  ]
+ },
+ "explode": [
+  0.043,
+  -0.164,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الجزء الظاهر من المكبس على محيطه كله: خدوش، ونقر تآكل، وصدأ، وطين جاف.",
+  "ابحث عن زيت على المكبس أو أسفل الأسطوانة: غشاء رقيق قد يكون عادياً، أما السيلان فيعني حشوة تالفة.",
+  "قارن مقدار الامتداد الظاهر بما يحدده دليل الصيانة، ولا تنفخ الدعامة قبل أن تعرف سبب نقصها.",
+  "افحص براغي وصلات منع الدوران ومخمد الاهتزاز، فهي ترتخي بالحمل المتكرر.",
+  "لا تفك الدعامة وفيها هواء مضغوط: يُفتح الصمام ويُفرغ الهواء كله أولاً، وإلا اندفعت الأجزاء وأصابت من حولها."
+ ],
+ "inspection_en": [
+  "Inspect the visible part of the piston all the way around: scratches, corrosion pits, rust and dried mud.",
+  "Look for oil on the piston or at the bottom of the cylinder: a thin film may be normal, but running oil means a damaged seal.",
+  "Compare the amount of extension that shows with what the maintenance manual specifies, and do not inflate the strut before you know why it is low.",
+  "Inspect the bolts of the torque links and the shimmy damper, because they loosen under repeated load.",
+  "Do not take the strut apart with compressed air in it: the valve is opened and all the air is released first, or the parts will shoot out and injure those nearby."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الجزء اللامع: ظاهر، نظيف، جاف. دعامة هابطة تقرّب المروحة من الأرض وتنقل الصدمات إلى هيكل الطائرة.",
+  "امسح المكبس بخرقة نظيفة بعد الدرج في طين أو غبار، لا بأداة معدنية.",
+  "اهبط على العجلتين الرئيسيتين أولاً، وأنزل الأنف برفق؛ دعامة الأنف لم تُصمم لأخذ صدمة الهبوط وحدها."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the bright part: visible, clean, dry. A low strut brings the propeller closer to the ground and passes shocks to the airplane's structure.",
+  "Wipe the piston with a clean rag after taxiing in mud or dust, not with a metal tool.",
+  "Land on the two main wheels first and lower the nose gently; the nose strut was not designed to take the landing shock alone."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_gear_fork",
+  "shimmy_damper",
+  "nose_wheel_tire"
+ ],
+ "lessons": [
+  "E056",
+  "E057",
+  "E014",
+  "E026",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24 – 4-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-7 – 13-10"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب المكبس والحشوة والحلقة الماسحة والفتحة الضيقة داخل دعامة 172S.",
+   "reason": "وصف عام لدعامات الهواء والزيت في كتاب هيكل الطائرة (Chapter 13)؛ دليل المعلومات يذكر النوع فقط. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "طول الجزء الداخلي من المكبس وقطره كما في المجسم.",
+   "reason": "اختيار في الرسم؛ الجزء الظاهر وحده يوافق رسم دليل المعلومات تقريباً."
+  },
+  {
+   "claim_ar": "غشاء رقيق من الزيت على المكبس قد يكون عادياً.",
+   "reason": "ممارسة عامة تذكرها AC 43.13-1B لأذرع المشغلات الهيدروليكية لا لدعامة الأنف نصاً؛ المسموح يُؤخذ من دليل الصيانة."
+  }
+ ]
+}

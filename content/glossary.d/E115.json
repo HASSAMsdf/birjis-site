@@ -1,0 +1,7 @@
+[
+ {"id": "steel_rule", "en": "Steel rule", "ar": "المسطرة الفولاذية", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "parallax_error", "en": "Parallax error", "ar": "خطأ زاوية النظر", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vernier_caliper", "en": "Vernier caliper", "ar": "القدمة ذات الورنية", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vernier", "en": "Vernier scale", "ar": "الورنية", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "depth_gauge", "en": "Depth gauge", "ar": "مقياس العمق", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
