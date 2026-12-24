@@ -107,6 +107,15 @@
    "text_en": "An inclined plane raises a load along a long way instead of lifting it straight up. Its advantage is the length of the ramp divided by its height. This is why a light aircraft is pushed up a small ramp to bring its wheels onto the scales instead of being jacked. The handbook's example: a weight of {{fact:ex.ramp_load}}, and a ramp {{fact:ex.ramp_length}} long and {{fact:ex.ramp_height}} high, so the force is {{fact:ex.ramp_effort}} before friction is counted.\n\nA bolt is a ramp wrapped around a cylinder: each turn raises the nut by one thread. A fine thread is a gentler ramp, so its advantage is greater. The trim tab actuator and the flap actuator of the Cessna work by the same idea: many easy turns become a short, strong movement. And with a gentle slope, friction keeps the screw from turning back by itself, so the tab stays where you left it."
   },
   {
+   "type": "cockpit",
+   "label": "في القمرة: عجلة الموازنة. لفّات كثيرة سهلة منها تصير حركة قصيرة قوية عند لسان الموازنة",
+   "label_en": "In the cockpit: the trim wheel. Many easy turns of it become a short, strong movement at the trim tab",
+   "panel": "nxi",
+   "hotspots": [
+    "trim_wheel_indicator"
+   ]
+  },
+  {
    "type": "callout",
    "tone": "warn",
    "title": "قوة صغيرة لا تعني حملاً صغيراً",

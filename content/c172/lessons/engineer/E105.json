@@ -78,8 +78,8 @@
    "type": "text",
    "heading": "المعادلة القصيرة",
    "heading_en": "The short formula",
-   "text": "قوة الاحتكاك = معامل الاحتكاك × القوة العمودية. القوة العمودية هي ما يضغط السطحين أحدهما على الآخر، وعلى أرض مستوية هي وزن الجسم. ومعامل الاحتكاك (Coefficient of friction) رقم بلا وحدة يصف السطحين معاً: مادتهما ونعومتهما وما بينهما من ماء أو زيت.\n\nمثال الكتاب: كتلة حديد ملساء وزنها {{fact:ex.block_weight}} على سطح أملس، والمعامل {{fact:ex.block_mu}}، فقوة الاحتكاك {{fact:ex.block_friction}}. أما إطار المطاط المتدحرج على الخرسانة فمعامله نحو {{fact:friction.rolling_tire}}، أي جزء من خمسين من الحمل.\n\nوفي هذا الحساب البسيط لا تدخل مساحة التلامس. ضع الكتلة على وجهها العريض أو الضيق، فالقوة هي هي ما دام السطح واحداً.",
-   "text_en": "Friction force = coefficient of friction × normal force. The normal force is what presses the two surfaces together, and on level ground it is the weight of the body. The coefficient of friction is a number without a unit that describes both surfaces together: their material, their smoothness and the water or oil between them.\n\nThe handbook's example: a smooth iron block that weighs {{fact:ex.block_weight}} on a smooth surface, with a coefficient of {{fact:ex.block_mu}}, gives a friction force of {{fact:ex.block_friction}}. A rubber tire rolling on concrete has a coefficient of about {{fact:friction.rolling_tire}}, which is one fiftieth of the load.\n\nIn this simple sum the contact area does not appear. Lay the block on its wide face or on its narrow one: the force is the same as long as the surface is the same."
+   "text": "قوة الاحتكاك = معامل الاحتكاك × القوة العمودية. القوة العمودية هي ما يضغط السطحين أحدهما على الآخر، وعلى أرض مستوية هي وزن الجسم. ومعامل الاحتكاك (Coefficient of friction) رقم بلا وحدة يصف السطحين معاً: مادتهما ونعومتهما وما بينهما من ماء أو زيت.\n\nمثال الكتاب: كتلة حديد ملساء وزنها {{fact:ex.block_weight}} على سطح أملس، والمعامل {{fact:ex.block_mu}}، فقوة الاحتكاك {{fact:ex.block_friction}}. أما إطار المطاط المتدحرج على الخرسانة فمعامله نحو {{fact:friction.rolling_tire}}، أي أن الاحتكاك جزء من خمسين من الحمل.\n\nوفي هذا الحساب البسيط لا تدخل مساحة التلامس. ضع الكتلة على وجهها العريض أو الضيق، فالقوة هي هي ما دام السطح واحداً.",
+   "text_en": "Friction force = coefficient of friction × normal force. The normal force is what presses the two surfaces together, and on level ground it is the weight of the body. The coefficient of friction is a number without a unit that describes both surfaces together: their material, their smoothness and the water or oil between them.\n\nThe handbook's example: a smooth iron block that weighs {{fact:ex.block_weight}} on a smooth surface, with a coefficient of {{fact:ex.block_mu}}, gives a friction force of {{fact:ex.block_friction}}. A rubber tire rolling on concrete has a coefficient of about {{fact:friction.rolling_tire}}, so its friction is one fiftieth of the load.\n\nIn this simple sum the contact area does not appear. Lay the block on its wide face or on its narrow one: the force is the same as long as the surface is the same."
   },
   {
    "type": "text",
@@ -104,8 +104,8 @@
    "type": "text",
    "heading": "أين نحاربه؟",
    "heading_en": "Where do we fight it?",
-   "text": "في محمل العجلة لا ينزلق المحور داخل العجلة، بل تتدحرج بينهما بكرات مخروطية صغيرة، فيتحول الانزلاق إلى تدحرج. والشحم يمنع المعدن من لمس المعدن ويبعد الماء. محمل بلا شحم يسخن وقد يتلف، ودرسه E058.\n\nوفي المحرك يفصل غشاء من الزيت بين السطوح: بدل احتكاك معدن بمعدن يبقى احتكاك السائل نفسه، وهو أقل بكثير. إن انقطع الغشاء التقى المعدنان في ثوانٍ. لهذا يهتم الطيار بضغط الزيت من أول لحظة في التشغيل.",
-   "text_en": "In the wheel bearing the axle does not slide inside the wheel; small tapered rollers roll between them, so sliding becomes rolling. The grease keeps metal from touching metal and keeps water out. A bearing without grease runs hot and may be ruined; its lesson is E058.\n\nIn the engine a film of oil separates the surfaces: instead of metal rubbing on metal, only the friction of the fluid itself is left, and that is far smaller. If the film breaks, the two metals meet within seconds. This is why the pilot cares about oil pressure from the first moment after the start."
+   "text": "في محمل العجلة لا ينزلق المحور داخل العجلة، بل تتدحرج بينهما بكرات مخروطية صغيرة، فيتحول الانزلاق إلى تدحرج. والشحم يمنع المعدن من لمس المعدن ويبعد الماء. محمل بلا شحم يسخن وقد يتلف، ودرسه E058.\n\nوفي المحرك يفصل غشاء من الزيت بين السطوح: بدل احتكاك معدن بمعدن يبقى احتكاك السائل نفسه، وهو أقل بكثير. إن انقطع الغشاء احتك المعدن بالمعدن وتلف سريعاً. لهذا يهتم الطيار بضغط الزيت من أول لحظة في التشغيل.",
+   "text_en": "In the wheel bearing the axle does not slide inside the wheel; small tapered rollers roll between them, so sliding becomes rolling. The grease keeps metal from touching metal and keeps water out. A bearing without grease runs hot and may be ruined; its lesson is E058.\n\nIn the engine a film of oil separates the surfaces: instead of metal rubbing on metal, only the friction of the fluid itself is left, and that is far smaller. If the film breaks, metal rubs on metal and is soon ruined. This is why the pilot cares about oil pressure from the first moment after the start."
   },
   {
    "type": "callout",
@@ -142,6 +142,7 @@
   "static_friction",
   "sliding_friction",
   "rolling_friction",
+  "coefficient_of_friction",
   "brake_lining",
   "wheel_bearing",
   "flat_spot"

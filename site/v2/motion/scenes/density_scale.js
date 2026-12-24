@@ -25,7 +25,7 @@ export default {
       const hx = X(0.25), hy = Y(-0.2), q = h * 0.36, inL = seg(p, 0.56, 0.62), tryA = seg(p, 0.64, 0.7), lx = lerp(X(0.5), X(0.13), inL), ly = lerp(Y(-1.05), Y(-0.02), inL); disc(g, hx, hy, 5 * z, C.panel, C.ink, 2); line(g, [[hx, Y(-0.95)], [hx, Y(0.72)]], alpha(C.ctrl, 0.9), 1.6, { dash: [6, 5] });
       box(g, lx - q / 2, ly - q / 2, q, q, 2, lead, C.accent, 2.4); if (inL > 0.95) tick(g, lx, ly, q * 0.26, C);
       const Q = q * 2.054, ax = X(0.13) + (1 - tryA) * w * 0.55, ay = Y(-0.02) + (1 - tryA) * h * 1.35; if (tryA > 0) fade(g, Math.min(1, tryA * 3), () => { box(g, ax - Q / 2, ay - Q / 2, Q, Q, 2, alpha(alu, 0.22), C.caution, 2.4); if (tryA > 0.95) cross(g, ax + Q / 2, ay + Q / 2, h * 0.12, C, C.caution); });
-      T.keep([X(0), Y(-0.55), w * 0.4, h * 1.1]); T("الجنيح", X(0.6), Y(-0.36), { at: "t", d: 6, c: C.ink }); T("خط المفصلة", hx, Y(-0.95), { at: "t", d: 4, c: C.ctrl }); if (inL > 0.9 && tryA < 0.1) T("رصاص", lx, Y(0.72), { at: "bB", d: 6, c: C.accent }); if (tryA > 0.95) T("ألمنيوم", ax, ay + Q / 2, { at: "bB", d: 8 });
+      T.keep([X(0), Y(-0.55), w * 0.4, h * 1.1]); T("الجنيح", X(0.6), Y(-0.36), { at: "t", d: 6, c: C.ink }); T("خط المفصلة", hx, Y(-0.95), { at: "t", d: 4, c: C.ctrl }); if (inL > 0.9) { if (tryA < 0.1) T("رصاص", lx, Y(0.72), { at: "bB", d: 6, c: C.accent }); else { line(g, [[lx, ly - q / 2], [lx, Y(-0.62)]], alpha(C.accent, 0.8), 1.4); T("رصاص", lx - 6, Y(-0.62), { at: "t", d: 2, c: C.accent }); } } if (tryA > 0.95) T("ألمنيوم", ax, ay + Q / 2, { at: "bB", d: 8 });
     });
   },
 };

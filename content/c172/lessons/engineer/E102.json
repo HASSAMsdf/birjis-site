@@ -45,8 +45,8 @@
    "type": "text",
    "heading": "القدرة: الشغل والساعة",
    "heading_en": "Power: work and the clock",
-   "text": "ادفع الطائرة المسافة نفسها مرتين، في الثانية بنصف الوقت. الشغل واحد في المرتين، لكن القدرة (Power) تضاعفت، لأن القدرة هي الشغل مقسوماً على الزمن. فالسؤال ليس «كم أنجزت؟» بل «بأي سرعة أنجزت؟».\n\nالوحدة المشهورة هي الحصان (Horsepower): {{fact:unit.hp_ftlb_s}}، أي رفع هذا العدد من الأرطال قدماً واحدة في كل ثانية. ومحرك سيسنا 172S قدرته {{fact:engine.power}}. ولو ركّبت محركاً أضعف لبقي الشغل اللازم لرفع الطائرة إلى ارتفاع معين كما هو، لكنها تحتاج وقتاً أطول لتبلغه.",
-   "text_en": "Push the aircraft the same distance twice, the second time in half the time. The work is the same both times, but the power doubled, because power is work divided by time. So the question is not \"how much did you do?\" but \"how fast did you do it?\".\n\nThe well-known unit is the horsepower: {{fact:unit.hp_ftlb_s}}, which means lifting that number of pounds one foot in every second. The engine of the Cessna 172S has a power of {{fact:engine.power}}. If you fitted a weaker engine, the work needed to raise the aircraft to a given altitude would stay the same, but it would need more time to get there."
+   "text": "ادفع الطائرة المسافة نفسها بالقوة نفسها مرتين، وفي المرة الثانية بنصف الوقت. الشغل واحد في المرتين، لكن القدرة (Power) تضاعفت، لأن القدرة هي الشغل مقسوماً على الزمن. فالسؤال ليس «كم أنجزت؟» بل «بأي سرعة أنجزت؟».\n\nالوحدة المشهورة هي الحصان (Horsepower): {{fact:unit.hp_ftlb_s}}، أي رفع هذا العدد من الأرطال قدماً واحدة في كل ثانية. ومحرك سيسنا 172S قدرته {{fact:engine.power}}، والحرف B يعني أنها القدرة التي تصل إلى المروحة فعلاً، بعد ما يضيع في احتكاك المحرك. ولو ركّبت محركاً أضعف لبقي الشغل اللازم لرفع الطائرة إلى ارتفاع معين كما هو، لكنها تحتاج وقتاً أطول لتبلغه.",
+   "text_en": "Push the aircraft the same distance with the same force twice, the second time in half the time. The work is the same both times, but the power doubled, because power is work divided by time. So the question is not \"how much did you do?\" but \"how fast did you do it?\".\n\nThe well-known unit is the horsepower: {{fact:unit.hp_ftlb_s}}, which means lifting that number of pounds one foot in every second. The engine of the Cessna 172S has a power of {{fact:engine.power}}; the B means that this is the power that really reaches the propeller, after what friction inside the engine has taken. If you fitted a weaker engine, the work needed to raise the aircraft to a given altitude would stay the same, but it would need more time to get there."
   },
   {
    "type": "text",
@@ -181,13 +181,13 @@
     "القوة مضروبة في زمن الدفع",
     "صفر، لأن المسافة صفر",
     "القوة مضروبة في وزن الطائرة",
-    "يساوي القدرة التي بذلتها"
+    "كبير، لأنك تعبت"
    ],
    "choices_en": [
     "The force multiplied by the time of the push",
     "Zero, because the distance is zero",
     "The force multiplied by the weight of the aircraft",
-    "It equals the power you spent"
+    "A large amount, because you got tired"
    ],
    "answer": 1,
    "explain_ar": "الشغل قوة مضروبة في المسافة التي تحركتها. بلا حركة لا شغل، وإن تعبت.",
@@ -281,7 +281,7 @@
   },
   {
    "id": "IM",
-   "loc": "Section 7, engine; Section 8, towing"
+   "loc": "Section 1, descriptive data (engine); Section 7, engine; Section 8, towing"
   }
  ],
  "disclaimer": true,
@@ -290,10 +290,6 @@
   {
    "claim_ar": "مثال العربة: قوة {{fact:ex.cart_pull}} ومسافة {{fact:ex.cart_distance}} وشغل {{fact:ex.cart_work}}.",
    "reason": "Proposed facts ex.cart_* (facts.d/E102.json), the handbook's own example numbers, read in GEN pp. 5-5 to 5-6; to be confirmed by a second reader."
-  },
-  {
-   "claim_ar": "محرك 172S يدير المروحة مباشرة بلا علبة تروس.",
-   "reason": "Direct-drive engine as in lesson P019 and the information manual; a second reader should confirm the page."
   }
  ],
  "reviewed_by": null,

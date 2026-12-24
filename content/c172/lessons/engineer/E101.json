@@ -49,6 +49,13 @@
    "text_en": "Density is the weight of a unit of volume. Divide the weight of a body by its volume and you have its density. The density of water, for example, is {{fact:water.density}}. The exact scientific definition divides mass by volume, but an aviation shop that works in pounds uses weight directly.\n\nWater is an easy reference, so we measure materials against it. Specific gravity is the ratio of the density of a material to the density of water, and it has no unit. If it is greater than one, the material sinks in water; if it is smaller, it floats. Aluminum is {{fact:sg.aluminum}} and lead is {{fact:sg.lead}}, so a piece of lead weighs more than four times a piece of aluminum of the same size. Gasoline is {{fact:sg.gasoline}}, so it is lighter than water."
   },
   {
+   "type": "text",
+   "heading": "وزن كبير في مكان ضيق",
+   "heading_en": "A large weight in a narrow place",
+   "text": "في مقدمة كل جنيح من جنيحي السيسنا أثقال موازنة أمام خط المفصلة، وعملها تشرحه بطاقة القطعة والدرس E046. المطلوب هناك وزن محدد في حيز ضيق. لو صُنع الثقل من ألمنيوم لاحتاج أكثر من أربعة أمثال حجم الرصاص، ولما دخل في مقدمة الجنيح. لذلك تُصنع أثقال الموازنة في الطائرات عادةً من الرصاص أو الفولاذ.\n\nوالهيكل عكس ذلك تماماً: نريد جسماً كبيراً بوزن قليل، فنختار سبيكة الألمنيوم. السؤال نفسه له جوابان، والكثافة هي التي تحكم.",
+   "text_en": "In the front of each aileron of the Cessna there are balance weights ahead of the hinge line; the part card and lesson E046 explain what they do. What is wanted there is a set weight in a narrow space. If the weight were made of aluminum it would need more than four times the volume of lead, and it would not fit in the nose of the aileron. This is why balance weights in aircraft are usually made of lead or steel.\n\nThe airframe is the exact opposite: we want a large body with little weight, so we choose aluminum alloy. The same question has two answers, and density decides."
+  },
+  {
    "type": "motion",
    "kind": "diagram",
    "scene": "density_scale",
@@ -82,13 +89,6 @@
    ]
   },
   {
-   "type": "text",
-   "heading": "وزن كبير في مكان ضيق",
-   "heading_en": "A large weight in a narrow place",
-   "text": "في مقدمة كل جنيح من جنيحي السيسنا أثقال موازنة أمام خط المفصلة، وعملها تشرحه بطاقة القطعة والدرس E046. المطلوب هناك وزن محدد في حيز ضيق. لو صُنع الثقل من ألمنيوم لاحتاج أكثر من أربعة أمثال حجم الرصاص، ولما دخل في مقدمة الجنيح. لذلك تُصنع أثقال الموازنة في الطائرات عادةً من الرصاص أو الفولاذ.\n\nوالهيكل عكس ذلك تماماً: نريد جسماً كبيراً بوزن قليل، فنختار سبيكة الألمنيوم. السؤال نفسه له جوابان، والكثافة هي التي تحكم.",
-   "text_en": "In the front of each aileron of the Cessna there are balance weights ahead of the hinge line; the part card and lesson E046 explain what they do. What is wanted there is a set weight in a narrow space. If the weight were made of aluminum it would need more than four times the volume of lead, and it would not fit in the nose of the aileron. This is why balance weights in aircraft are usually made of lead or steel.\n\nThe airframe is the exact opposite: we want a large body with little weight, so we choose aluminum alloy. The same question has two answers, and density decides."
-  },
-  {
    "type": "show3d",
    "label": "ثقل موازنة الجنيح في مقدمته، أمام خط المفصلة",
    "label_en": "The aileron balance weight in the nose of the aileron, ahead of the hinge line",
@@ -104,15 +104,24 @@
    "title_en": "From gallon to pound",
    "items": [
     "ابدأ من الماء: وزن الغالون منه {{fact:water.lb_per_gal}}.",
-    "اضربه في الكثافة النسبية للبنزين {{fact:sg.gasoline}}، يخرج الوزن المعتمد في الحساب: {{fact:fuel.avgas_lb_per_gal}}.",
+    "اضربه في الكثافة النسبية للبنزين {{fact:sg.gasoline}}، يخرج نحو {{fact:fuel.avgas_lb_per_gal}}، وهو الوزن القياسي المستعمل في الحساب.",
     "اضرب وزن الغالون في الوقود القابل للاستعمال في الخزانين، وهو {{fact:fuel.usable}}.",
     "قارن الناتج بالوزن الأقصى للإقلاع {{fact:weight.max_takeoff_landing}}: الخزانان الممتلئان وحدهما نحو ثُمن هذا الوزن."
    ],
    "items_en": [
     "Start from water: a gallon of it weighs {{fact:water.lb_per_gal}}.",
-    "Multiply it by the specific gravity of gasoline, {{fact:sg.gasoline}}, and you get the weight used in the calculation: {{fact:fuel.avgas_lb_per_gal}}.",
+    "Multiply it by the specific gravity of gasoline, {{fact:sg.gasoline}}, and you get about {{fact:fuel.avgas_lb_per_gal}}, the standard weight used in the calculation.",
     "Multiply the weight of a gallon by the usable fuel in both tanks, which is {{fact:fuel.usable}}.",
     "Compare the result with the maximum takeoff weight, {{fact:weight.max_takeoff_landing}}: two full tanks alone are about one eighth of it."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة التقليدية: مقياس الوقود يعطيك غالونات، والتحويل إلى وزن عملك أنت",
+   "label_en": "On the classic panel: the fuel gauge gives you gallons, and turning them into weight is your job",
+   "panel": "classic",
+   "hotspots": [
+    "fuel_qty_l_r"
    ]
   },
   {
@@ -127,7 +136,7 @@
    "tone": "safety",
    "title": "الأكثف ينزل إلى الأسفل",
    "title_en": "The denser one goes to the bottom",
-   "text": "الماء أكثف من البنزين ولا يختلط به، فيستقر تحته. لهذا توضع صمامات أخذ العينات في أخفض نقاط نظام الوقود، ولهذا تصل أول قطرات الماء إلى المحرك قبل الوقود إن أهملت التصريف. راجع الدرس E075.",
+   "text": "الماء أكثف من البنزين ولا يختلط به، فيستقر تحته. لهذا توضع صمامات أخذ العينات في أخفض نقاط نظام الوقود، ولهذا قد يصل الماء إلى المحرك قبل الوقود إن أهملت التصريف. راجع الدرس E075.",
    "text_en": "Water is denser than gasoline and does not mix with it, so it settles under it. This is why the sampling valves are at the lowest points of the fuel system, and why water can reach the engine before the fuel does if you skip the draining. See lesson E075."
   },
   {
@@ -141,7 +150,7 @@
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
-   "text": "أولاً: أن تقول «الرصاص أثقل من الألمنيوم» وتنسى الحجم. طن من الألمنيوم يزن طناً من الرصاص، والفرق في الحيز.\n\nثانياً: أن تجمع غالونات الوقود مع أرطال الركاب. حوّل أولاً ثم اجمع.\n\nثالثاً: أن تستعمل وزن غالون البنزين لسائل آخر. لكل سائل كثافته، والزيت أثقل من البنزين.",
+   "text": "أولاً: أن تقول «الرصاص أثقل من الألمنيوم» وتنسى الحجم. طن من الألمنيوم وطن من الرصاص وزنهما واحد، والفرق في الحيز.\n\nثانياً: أن تجمع غالونات الوقود مع أرطال الركاب. حوّل أولاً ثم اجمع.\n\nثالثاً: أن تستعمل وزن غالون البنزين لسائل آخر. لكل سائل كثافته، والزيت أثقل من البنزين.",
    "text_en": "First: saying \"lead is heavier than aluminum\" and forgetting the volume. A ton of aluminum weighs the same as a ton of lead; the difference is in the space.\n\nSecond: adding gallons of fuel to pounds of passengers. Convert first, then add.\n\nThird: using the weight of a gallon of gasoline for another liquid. Every liquid has its own density, and oil is heavier than gasoline."
   },
   {
@@ -283,7 +292,7 @@
   },
   {
    "id": "GEN",
-   "loc": "Chapter 6, pp. 6-11 to 6-12; Chapter 12, p. 12-90; Glossary, p. G-10"
+   "loc": "Chapter 6, p. 6-12; Chapter 12, p. 12-90; Glossary, p. G-10"
   },
   {
    "id": "AF",
@@ -304,10 +313,6 @@
   {
    "claim_ar": "وزن غالون الماء {{fact:water.lb_per_gal}}.",
    "reason": "Proposed fact water.lb_per_gal (facts.d/E101.json), read in GEN Glossary, p. G-10; to be confirmed by a second reader."
-  },
-  {
-   "claim_ar": "وزن غالون البنزين المستعمل في الحساب {{fact:fuel.avgas_lb_per_gal}}.",
-   "reason": "Existing fact fuel.avgas_lb_per_gal is needs_review; the same value is printed in GEN p. 6-11 and p. G-10 and in the sample loading problem of the information manual."
   }
  ],
  "reviewed_by": null,
