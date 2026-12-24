@@ -1,0 +1,320 @@
+{
+  "id": "P189",
+  "track": "pilot",
+  "section": 1,
+  "module": "P19",
+  "order": 189,
+  "title_ar": "المواقف الخطرة",
+  "title_en": "Hazardous attitudes",
+  "acs": [
+    "I.H"
+  ],
+  "level": "beginner",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يذكر المواقف الخطرة الخمسة والجملة المضادة لكل منها.",
+    "أن يطبق الخطوات الثلاث: ينتبه إلى الفكرة، ويسميها، ويقول الجملة المضادة.",
+    "أن يتعرف على كل موقف من مثال في السيسنا 172S.",
+    "أن يشرح لماذا يكون الرد أسهل عند الجملة الأولى."
+  ],
+  "objectives_en": [
+    "State the five hazardous attitudes and the antidote to each.",
+    "Apply the three steps: notice the thought, label it, and say the antidote.",
+    "Recognize each attitude from an example in the Cessna 172S.",
+    "Explain why the answer is easiest at the first sentence."
+  ],
+  "summary_ar": "خمس أفكار قصيرة تدفع الطيار نحو قرار سيئ، وخمس جمل مضادة تُحفظ عن ظهر قلب. كيف تسمع الفكرة وتسميها وترد عليها مبكراً، مع مثال لكل موقف في السيسنا 172S.",
+  "summary_en": "Five short thoughts that push a pilot toward a bad decision, and five antidotes to learn by heart. How to hear the thought, label it and answer it early, with an example of each attitude in the Cessna 172S.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "قد يعرف الطيار كل قاعدة ويخالفها. ليس لأنه نسيها، بل لأن فكرة قصيرة مرّت في رأسه: «هذه المرة فقط»، أو «بسرعة قبل أن يغلق المطار». الموقف (Attitude) استعداد داخلي يدفعك إلى أن تتصرف بطريقة معينة أمام الناس والأحداث. وحين يدفعك نحو قرار سيئ نسميه موقفاً ذهنياً خطراً (Hazardous attitude)، أو «موقفاً خطراً» باختصار.\n\nذكر الدرس P099 المواقف الخمسة في قائمة ضمن عملية اتخاذ القرار. وهنا نتعلم المهارة نفسها: كيف تسمع الفكرة وهي تبدأ، وكيف ترد عليها قبل أن تصل إلى يدك على المقود.",
+      "text_en": "A pilot may know every rule and still break it. Not because he forgot it, but because a short thought passed through his head: \"just this once\", or \"quickly, before the airport closes\". An attitude is an inner readiness that pushes you to act in a certain way toward people and events. When it pushes you toward a bad decision, we call it a hazardous attitude.\n\nLesson P099 listed the five attitudes as part of the decision process. Here we learn the skill itself: how to hear the thought as it begins, and how to answer it before it reaches your hand on the yoke."
+    },
+    {
+      "type": "text",
+      "heading": "من الفكرة إلى الرد",
+      "heading_en": "From the thought to the answer",
+      "text": "الموقف الخطر لا يظهر على شاشة، لكنه يتكلم دائماً بجملة قصيرة. ولهذا يعطيك دليل الطيار ثلاث خطوات تعمل على الجملة نفسها. الأولى: انتبه إلى الفكرة. والثانية: سمِّها خطرة باسمها، مثل «هذا اندفاع». والثالثة: قل الجملة المضادة (Antidote)، وهي رد قصير محفوظ يعيدك إلى التصرف الصحيح.\n\nيجب أن تحفظ الجمل المضادة حتى تأتي وحدها. في الجو لا يوجد وقت لتبحث عنها. والتوقيت مهم: الفكرة التي ترد عليها مبكراً تكلفك تصحيحاً صغيراً، والتي تتركها تبعدك عن هامش الأمان لحظة بعد لحظة.",
+      "text_en": "A hazardous attitude does not show on any display, but it always speaks in a short sentence. That is why the pilot's handbook gives you three steps that work on the sentence itself. First: notice the thought. Second: label it as hazardous by its name, for example \"this is impulsivity\". Third: say the antidote, a short memorized answer that brings you back to the correct action.\n\nYou must memorize the antidotes so that they come by themselves. In the air there is no time to look for them. Timing matters: a thought that you answer early costs you a small correction, and one that you leave alone takes you away from your safety margin moment by moment."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "thought_antidote",
+      "caption": "خمس أفكار تسحب الطائرة إلى أسفل، وخمسة ردود ترفعها",
+      "caption_en": "Five thoughts pull the airplane down, and five answers bring it back up",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.168,
+          "text": "«لا تأمرني»: تنزل تحت هامش الأمان. سمِّها معاداة للسلطة، وقل: اتبع القواعد. يعود المسار إلى فوق.",
+          "text_en": "\"Don't tell me\": you go below the safety margin. Label it anti-authority and say: follow the rules. The path goes back up."
+        },
+        {
+          "at": 0.193,
+          "show": 0.346,
+          "text": "«افعلها بسرعة»: أول فكرة تأخذك نحو الأسلاك. هذا اندفاع، وجملته المضادة: لا تتعجل، فكّر أولاً.",
+          "text_en": "\"Do it quickly\": the first idea takes you toward the wires. This is impulsivity, and its antidote is: not so fast, think first."
+        },
+        {
+          "at": 0.371,
+          "show": 0.524,
+          "text": "«لن يحدث لي»: تقترب من التل كأنه لا يخصك. هذا شعور بالحصانة، والرد: قد يحدث لي.",
+          "text_en": "\"It won't happen to me\": you get close to the hill as if it did not concern you. This is invulnerability, and the answer is: it could happen to me."
+        },
+        {
+          "at": 0.549,
+          "show": 0.702,
+          "text": "«أستطيع»: تنزل لتمر فوق بيت أصدقائك. هذا تباهٍ، والرد: المجازفة حماقة.",
+          "text_en": "\"I can do it\": you descend to pass over your friends' house. This is macho, and the answer is: taking chances is foolish."
+        },
+        {
+          "at": 0.727,
+          "show": 0.88,
+          "text": "«ما الفائدة؟»: تواصل نحو المطر كأن الأمر ليس بيدك. هذا استسلام، والرد: لست عاجزاً.",
+          "text_en": "\"What's the use?\": you go on toward the rain as if it were out of your hands. This is resignation, and the answer is: I'm not helpless."
+        },
+        {
+          "at": 0.915,
+          "show": 0.985,
+          "text": "انظر إلى الرحلة كلها: خمسة انخفاضات قصيرة، لأن كل فكرة وجدت جملتها المضادة جاهزة.",
+          "text_en": "Look at the whole flight: five short dips, because each thought found its antidote ready."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "المواقف الخمسة في السيسنا 172S",
+      "title_en": "The five attitudes in the Cessna 172S",
+      "items": [
+        "معاداة السلطة (Anti-authority): «لا تأمرني». تترك قائمة الفحص في الجيب، أو تضيف حقيبة فوق الوزن المسموح لأن الحدود «مبالغ فيها». الجملة المضادة: اتبع القواعد، فهي صحيحة في الغالب (Follow the rules. They are usually right).",
+        "الاندفاع (Impulsivity): «افعلها بسرعة». ينفتح باب المقصورة في الجو بصوت مفاجئ، فتترك المقود لتغلقه. باب مفتوح في هذه الطائرة لا يفرض هبوطاً فورياً، لكن المقود المتروك مشكلة. الجملة المضادة: لا تتعجل، فكّر أولاً (Not so fast. Think first).",
+        "الشعور بالحصانة (Invulnerability): «لن يحدث لي». تنظر إلى مؤشري الوقود ولا تصعد لتقيس الخزانين، لأن الوقود كفاك في كل مرة. الجملة المضادة: قد يحدث لي (It could happen to me).",
+        "التباهي (Macho): «أستطيع». تنزل لتمر منخفضاً فوق بيت صديقك، أو تهبط في ريح جانبية أقوى مما تدربت عليه. الجملة المضادة: المجازفة حماقة (Taking chances is foolish).",
+        "الاستسلام (Resignation): «ما الفائدة؟». السحب تنخفض أمامك، فتواصل كأن الأمر خرج من يدك، ولا تستدير ولا تطلب مساعدة من المراقبة الجوية. الجملة المضادة: لست عاجزاً، أستطيع أن أغيّر النتيجة (I'm not helpless. I can make a difference)."
+      ],
+      "items_en": [
+        "Anti-authority: \"Don't tell me.\" You leave the checklist in the pocket, or you add a bag above the allowed weight because the limits are \"exaggerated\". Antidote: \"Follow the rules. They are usually right.\"",
+        "Impulsivity: \"Do it quickly.\" A cabin door opens in flight with a sudden noise, and you let go of the yoke to close it. An open door in this airplane does not force an immediate landing, but an abandoned yoke is a problem. Antidote: \"Not so fast. Think first.\"",
+        "Invulnerability: \"It won't happen to me.\" You look at the two fuel indicators and do not climb up to measure the tanks, because the fuel has been enough every time. Antidote: \"It could happen to me.\"",
+        "Macho: \"I can do it.\" You descend to pass low over a friend's house, or you land in a stronger crosswind than you have trained for. Antidote: \"Taking chances is foolish.\"",
+        "Resignation: \"What's the use?\" The clouds ahead get lower, and you go on as if it were out of your hands; you do not turn back or ask air traffic control for help. Antidote: \"I'm not helpless. I can make a difference.\""
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "أماكن الأمثلة على المجسّم: باب المقصورة، والمقود، وخزان الوقود",
+      "label_en": "The places of the examples on the model: the cabin door, the yoke and the fuel tank",
+      "parts": [
+        "cabin_door",
+        "control_wheel",
+        "fuel_tank"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "السؤال حقك",
+      "title_en": "Asking is your right",
+      "text": "أن تسأل مدربك «لماذا؟»، أو أن تعترض على تعليمات تراها خاطئة، ليس معاداة للسلطة. دليل الطيار يقول إن هذا من حقك دائماً. الموقف الخطر هو أن ترفض القاعدة لأنها قاعدة، دون أن تنظر في سببها.",
+      "text_en": "Asking your instructor \"why?\", or objecting to an instruction that you believe is wrong, is not anti-authority. The pilot's handbook says that this is always your right. The hazardous attitude is to reject a rule because it is a rule, without looking at its reason."
+    },
+    {
+      "type": "text",
+      "heading": "المواقف لا تأتي وحدها",
+      "heading_en": "The attitudes do not come alone",
+      "text": "طيار يريد أن يمر منخفضاً فوق أصدقائه في مزرعة. يبدأ بالتباهي: «سيرون كم أنا ماهر». ثم يتذكر أن القواعد لا تسمح، فترد معاداة السلطة: «قاعدة مبالغ فيها». ثم الحصانة: «فعلتها من قبل ولم يحدث شيء». تقترب أسلاك الكهرباء فيسحب المقود بعنف دون تفكير، وهذا اندفاع، فتنخفض السرعة ويقترب من الانهيار الهوائي (Stall). وينجو بالحظ، فيقول: «ما الفائدة من التخطيط؟»، وهذا استسلام.\n\nانظر أين كان أسهل مكان للتوقف: عند أول جملة، قبل أن تنزل الطائرة متراً واحداً. كل جملة بعدها كانت أصعب، لأن الوقت والارتفاع كانا يقلان.",
+      "text_en": "A pilot wants to pass low over his friends on a farm. He begins with macho: \"they will see how skilled I am\". Then he remembers that the rules do not allow it, and anti-authority answers: \"an exaggerated rule\". Then invulnerability: \"I have done it before and nothing happened\". Power lines come close, and he pulls the yoke hard without thinking, which is impulsivity; the airspeed falls and he gets close to a stall. He escapes by luck and says: \"what is the use of planning?\", which is resignation.\n\nLook where the easiest place to stop was: at the first sentence, before the airplane had descended at all. Every sentence after it was harder, because time and altitude were running out."
+    },
+    {
+      "type": "steps",
+      "title": "كيف تتدرب عليها؟",
+      "title_en": "How do you practice this?",
+      "items": [
+        "احفظ الأزواج الخمسة بصوت عالٍ: الجملة ثم الجملة المضادة.",
+        "اعرف أكثر موقف يزورك. اسأل مدربك، فقد يراه قبل أن تراه أنت.",
+        "قبل الرحلة اسأل: أي ضغط عليّ اليوم، وأي جملة قد أسمعها؟",
+        "في الجو، إذا سمعت الجملة فقل الاسم والجملة المضادة، ثم افعل التصرف الصحيح فوراً: قائمة الفحص، أو الصعود، أو الاستدارة.",
+        "بعد الهبوط اكتب سطراً واحداً: أي جملة سمعت اليوم، ومتى رددت عليها؟"
+      ],
+      "items_en": [
+        "Memorize the five pairs out loud: the sentence, then its antidote.",
+        "Know which attitude visits you most. Ask your instructor; he may see it before you do.",
+        "Before the flight ask: what pressure is on me today, and which sentence might I hear?",
+        "In the air, when you hear the sentence, say its name and the antidote, then do the correct action at once: the checklist, the climb, or the turn back.",
+        "After landing write one line: which sentence did I hear today, and when did I answer it?"
+      ]
+    },
+    {
+      "type": "check",
+      "q_ar": "طيار يقول: «المدرج قصير والريح من الخلف، لكني هبطت هنا عشر مرات». أي موقف هذا، وما الجملة المضادة؟",
+      "q_en": "A pilot says: \"The runway is short and the wind is from behind, but I have landed here ten times.\" Which attitude is this, and what is the antidote?",
+      "a_ar": "الشعور بالحصانة: يأخذ سلامة المرات السابقة دليلاً على هذه المرة. الجملة المضادة: قد يحدث لي. ثم التصرف: يحسب مسافة الهبوط من جدول الأداء لظروف اليوم.",
+      "a_en": "Invulnerability: he takes the safety of earlier times as proof for this time. Antidote: \"It could happen to me.\" Then the action: he works out the landing distance from the performance chart for today's conditions."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تبحث عن هذه المواقف في غيرك فقط. قد يمر أي منها برأس أي طيار، والمجرب أيضاً. فابدأ بنفسك.\n\nأن تكتفي بالجملة دون فعل. الجملة المضادة بداية، وبعدها تصعد أو تستدير أو تلغي.\n\nأن تخلط الثقة بالتباهي. الواثق يعرف حدوده ويقف عندها.\n\nأن تخلط السرعة بالاندفاع. إجراءات الطوارئ المحفوظة تُنفَّذ بسرعة لأنك فكرت فيها على الأرض.",
+      "text_en": "Looking for these attitudes only in others. Any of them may pass through any pilot's head, the experienced one's too. So begin with yourself.\n\nStopping at the sentence without an action. The antidote is a beginning; after it you climb, turn back or cancel.\n\nConfusing confidence with macho. A confident pilot knows his limits and stops at them.\n\nConfusing speed with impulsivity. Memorized emergency procedures are done quickly because you thought about them on the ground."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "المواقف الخطرة خمسة: معاداة السلطة، والاندفاع، والشعور بالحصانة، والتباهي، والاستسلام. لكل منها جملة تبدأ بها وجملة مضادة محفوظة. انتبه إلى الفكرة، وسمِّها، ورد عليها، ثم افعل الصحيح. وأسهل وقت للرد هو الجملة الأولى.",
+      "text_en": "The hazardous attitudes are five: anti-authority, impulsivity, invulnerability, macho and resignation. Each has a sentence with which it begins and a memorized antidote. Notice the thought, label it, answer it, then do the right thing. The easiest time to answer is at the first sentence."
+    }
+  ],
+  "key_terms": [
+    "hazardous_attitude",
+    "antidote",
+    "aeronautical_decision_making",
+    "anti_authority",
+    "impulsivity",
+    "invulnerability",
+    "macho_attitude",
+    "resignation"
+  ],
+  "facts_used": [],
+  "parts": [
+    "cabin_door",
+    "control_wheel",
+    "fuel_tank"
+  ],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "ما الخطوة التي تأتي بعد أن تنتبه إلى فكرة خطرة؟",
+      "q_en": "Which step comes after you notice a hazardous thought?",
+      "choices_ar": [
+        "تنساها وتركز على الراديو",
+        "تسأل الركاب عن رأيهم",
+        "تكتبها في سجل الرحلات",
+        "تسميها خطرة باسمها، ثم تقول الجملة المضادة"
+      ],
+      "choices_en": [
+        "Forget it and concentrate on the radio",
+        "Ask the passengers for their opinion",
+        "Write it in the logbook",
+        "Label it as hazardous by its name, then say the antidote"
+      ],
+      "answer": 3,
+      "explain_ar": "الترتيب: تنتبه إلى الفكرة، ثم تسميها خطرة، ثم تقول الجملة المضادة لها وتتصرف. تجاهلها يتركها تعمل، ورأي الركاب قد يضيف ضغطاً، والكتابة مفيدة بعد الهبوط لا في لحظتها.",
+      "explain_en": "The order is: notice the thought, label it as hazardous, then say its antidote and act. Ignoring it lets it go on working, the passengers' opinion may add pressure, and writing is useful after landing, not at that moment."
+    },
+    {
+      "q_ar": "ينفتح باب المقصورة بعد الإقلاع، فيترك الطيار المقود ويمد يديه إلى الباب. أي موقف خطر هذا؟",
+      "q_en": "A cabin door opens after takeoff, and the pilot lets go of the yoke and reaches for the door with both hands. Which hazardous attitude is this?",
+      "choices_ar": [
+        "الاستسلام",
+        "الاندفاع",
+        "التباهي",
+        "معاداة السلطة"
+      ],
+      "choices_en": [
+        "Resignation",
+        "Impulsivity",
+        "Macho",
+        "Anti-authority"
+      ],
+      "answer": 1,
+      "explain_ar": "فعل أول شيء خطر بباله دون أن يفكر. الجملة المضادة: لا تتعجل، فكّر أولاً. يحافظ أولاً على تحكمه بالطائرة، ثم يتعامل مع الباب بهدوء كما يقول دليل الطائرة.",
+      "explain_en": "He did the first thing that came to mind without thinking. Antidote: \"Not so fast. Think first.\" He first keeps control of the airplane, then deals with the door calmly as the airplane's manual says."
+    },
+    {
+      "q_ar": "ما الجملة المضادة للتباهي؟",
+      "q_en": "What is the antidote to macho?",
+      "choices_ar": [
+        "المجازفة حماقة",
+        "اتبع القواعد، فهي صحيحة في الغالب",
+        "لست عاجزاً",
+        "لا تتعجل"
+      ],
+      "choices_en": [
+        "Taking chances is foolish",
+        "Follow the rules; they are usually right",
+        "I'm not helpless",
+        "Not so fast"
+      ],
+      "answer": 0,
+      "explain_ar": "التباهي يدفعك إلى المخاطرة لتثبت مهارتك، فترد عليه: المجازفة حماقة. «اتبع القواعد» لمعاداة السلطة، و«لست عاجزاً» للاستسلام، و«لا تتعجل» للاندفاع.",
+      "explain_en": "Macho pushes you to take risks to prove your skill, so you answer: \"Taking chances is foolish.\" \"Follow the rules\" is for anti-authority, \"I'm not helpless\" is for resignation, and \"Not so fast\" is for impulsivity."
+    },
+    {
+      "q_ar": "طالب يسأل مدربه: «لماذا نستعمل هذا الترتيب في القائمة؟». هل هذه معاداة للسلطة؟",
+      "q_en": "A student asks his instructor: \"Why do we use this order in the checklist?\" Is this anti-authority?",
+      "choices_ar": [
+        "نعم، كل سؤال رفض للسلطة",
+        "نعم، إلا إذا سأل بعد الهبوط",
+        "لا، فالسؤال حقه، والموقف الخطر هو رفض القاعدة لأنها قاعدة",
+        "لا، لأن القوائم لا سلطة لها"
+      ],
+      "choices_en": [
+        "Yes, every question rejects authority",
+        "Yes, unless he asks after landing",
+        "No; asking is his right, and the hazardous attitude is rejecting a rule because it is a rule",
+        "No, because checklists have no authority"
+      ],
+      "answer": 2,
+      "explain_ar": "دليل الطيار يقول إن من حقك دائماً أن تسأل أو تعترض إن رأيت خطأ. والسؤال عن السبب يساعد الطالب على أن يلتزم بالقاعدة وهو فاهم.",
+      "explain_en": "The pilot's handbook says that it is always your right to question if you believe something is wrong. Asking for the reason helps the student follow the rule with understanding."
+    },
+    {
+      "q_ar": "السحب تنخفض أمام الطيار، فيقول: «لا شيء بيدي الآن»، ويواصل. ما الرد الصحيح؟",
+      "q_en": "The clouds get lower ahead of the pilot; he says \"there is nothing I can do now\" and goes on. What is the right answer?",
+      "choices_ar": [
+        "قد يحدث لي، ثم يواصل بحذر",
+        "لست عاجزاً، أستطيع أن أغيّر النتيجة، ثم يستدير أو يطلب مساعدة",
+        "المجازفة حماقة، ثم يصعد داخل السحب",
+        "لا رد، لأن الطقس لا يتغير"
+      ],
+      "choices_en": [
+        "It could happen to me, then he goes on carefully",
+        "I'm not helpless, I can make a difference, then he turns back or asks for help",
+        "Taking chances is foolish, then he climbs into the cloud",
+        "No answer, because the weather does not change"
+      ],
+      "answer": 1,
+      "explain_ar": "هذا استسلام، وجملته المضادة تعيد القرار إلى الطيار: ما زال يستطيع أن يستدير أو أن يطلب مساعدة المراقبة الجوية. المواصلة ودخول السحب يزيدان الخطر.",
+      "explain_en": "This is resignation, and its antidote gives the decision back to the pilot: he can still turn back or ask air traffic control for help. Going on and entering cloud increase the danger."
+    }
+  ],
+  "sources": [
+    {
+      "id": "PHAK",
+      "loc": "Chapter 2, p. 2-5 and Figure 2-4 (the five hazardous attitudes and their antidotes)"
+    },
+    {
+      "id": "RMH",
+      "loc": "Chapter 3, p. 3-2 and 3-3, Figure 3-2 (one flight that shows all five attitudes)"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area I, Task H, p. 8 (hazardous attitudes)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-26 (accidental opening of a cabin door in flight)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "انفتاح باب المقصورة في الجو لا يفرض هبوطاً فورياً في 172S.",
+      "reason": "من NAV3-IM Section 7, p. 7-26؛ طابقه مع POH طائرتك وإجراء المدرسة."
+    },
+    {
+      "claim_ar": "الأسماء العربية للمواقف الخمسة.",
+      "reason": "اقتراحنا، وهي نفسها في الدرس P099؛ تنتظر مطابقة المعجم الموحد."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}
