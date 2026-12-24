@@ -33,27 +33,14 @@
   "no": {
    "type": "integer",
    "minimum": 1,
-   "maximum": 100
+   "maximum": 999
   },
   "section": {
    "const": 1
   },
   "group": {
-   "enum": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K",
-    "L",
-    "M"
-   ]
+   "type": "string",
+   "pattern": "^[A-Z]{1,2}$"
   },
   "ata": {
    "type": "string"

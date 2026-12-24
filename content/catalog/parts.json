@@ -1313,34 +1313,6 @@
    "parent": "aileron"
   },
   {
-   "no": 109,
-   "id": "flap_track",
-   "group": "N",
-   "group_title_ar": "الجناح من الخارج",
-   "name_en": "Flap track",
-   "name_ar": "سكة القلاب",
-   "ata": "57",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "EXT",
-   "parent": "wing_flaps"
-  },
-  {
-   "no": 110,
-   "id": "flap_roller",
-   "group": "N",
-   "group_title_ar": "الجناح من الخارج",
-   "name_en": "Flap roller",
-   "name_ar": "بكرة القلاب",
-   "ata": "57",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "EXT",
-   "parent": "wing_flaps"
-  },
-  {
    "no": 111,
    "id": "flap_pushrod",
    "group": "N",
