@@ -31,8 +31,8 @@
    "type": "text",
    "heading": "كيف تقيس فراغاً؟",
    "heading_en": "How do you measure a space?",
-   "text": "القدمة والميكرومتر يمسكان جسماً. لكن في محرك 172S أشياء مهمة ليست أجساماً بل فراغات: المسافة بين حلقة المكبس وجدار مجراها، والفجوة بين قطبي شمعة الإشعال، وثقب دليل الصمام. إذا كبر الفراغ تسرّب الزيت أو الغاز، وإذا صغر احتك المعدن بالمعدن وسخن.\n\nالفراغ المقصود بين قطعتين يسمى الخلوص (Clearance)، ولقياسه حيلة بسيطة: املأه بشيء تعرف سُمكه.",
-   "text_en": "A caliper and a micrometer grip a body. But some important things in the 172S engine are not bodies but spaces: the distance between a piston ring and the wall of its groove, the gap between the two electrodes of a spark plug, the hole of a valve guide. If the space grows, oil or gas leaks; if it shrinks, metal rubs on metal and heats up.\n\nAn intended space between two parts is called the clearance, and there is a simple trick to measure it: fill it with something whose thickness you know."
+   "text": "القدمة والميكرومتر يمسكان جسماً. لكن في محرك 172S أشياء مهمة ليست أجساماً بل فراغات: المسافة بين حلقة المكبس وجدار مجراها، والفجوة بين قطبي شمعة الإشعال، وثقب دليل الصمام. حول الحلقة وساق الصمام يتسرب الزيت أو الغاز إذا كبر الفراغ، ويحتك المعدن بالمعدن ويسخن إذا صغر. وفي الشمعة قد لا تقفز الشرارة إذا اتسعت الفجوة.\n\nالفراغ المقصود بين قطعتين يسمى الخلوص (Clearance)، ولقياسه حيلة بسيطة: املأه بشيء تعرف سُمكه.",
+   "text_en": "A caliper and a micrometer grip a body. But some important things in the 172S engine are not bodies but spaces: the distance between a piston ring and the wall of its groove, the gap between the two electrodes of a spark plug, the hole of a valve guide. Around the ring and the valve stem, oil or gas leaks if the space grows, and metal rubs on metal and heats up if it shrinks. In the plug, the spark may not jump if the gap grows too wide.\n\nAn intended space between two parts is called the clearance, and there is a simple trick to measure it: fill it with something whose thickness you know."
   },
   {
    "type": "text",
@@ -274,7 +274,7 @@
   },
   {
    "id": "PP",
-   "loc": "Chapter 4, p. 4-38 (round wire gauge, Figure 4-63)"
+   "loc": "Chapter 4, p. 4-35 (wide gap and misfiring), 4-38 (round wire gauge, Figure 4-63)"
   },
   {
    "id": "AC43.13",

@@ -24,7 +24,7 @@
   "Tell run-out from end play.",
   "Name two places on the 172S where the indicator is used, and why."
  ],
- "summary_ar": "مؤشر القرص لا يقيس الطول بل يقيس التغيّر. تعلّم كيف يكشف عموداً منحنياً أو قرص فرامل ملتوياً، وكيف يقيس حركة العمود على طول محوره.",
+ "summary_ar": "مؤشر القرص لا يقيس الطول بل يقيس التغيّر. تعلّم كيف يكشف عموداً منحنياً أو قرص مكبح ملتوياً، وكيف يقيس حركة العمود على طول محوره.",
  "summary_en": "A dial indicator does not measure length but change. Learn how it finds a bent shaft or a warped brake disc, and how it measures the movement of a shaft along its axis.",
  "body": [
   {
@@ -77,8 +77,8 @@
     {
      "at": 0.34,
      "show": 0.57,
-     "text": "عمود منحنٍ: مركزه يدور حول المحور. يبتعد السطح ثم يقترب، والإبرة تمر بالأدنى ثم بالأعلى.",
-     "text_en": "A bent shaft: its centre circles the axis. The surface moves away and then comes closer, and the hand passes the lowest and then the highest point."
+     "text": "عمود منحنٍ: طرفاه ثابتان في الكتلتين، ومركز وسطه يدور حول المحور. يبتعد السطح ثم يقترب، والإبرة تمر بالأدنى ثم بالأعلى.",
+     "text_en": "A bent shaft: its ends stay in the V-blocks while the centre of its middle circles the axis. The surface moves away and then comes closer, and the hand passes the lowest and then the highest point."
     },
     {
      "at": 0.6,
@@ -96,7 +96,7 @@
   },
   {
    "type": "show3d",
-   "label": "اعرض على الطائرة: عمود المرفق وقرص الفرامل ومحمل العجلة",
+   "label": "اعرض على الطائرة: عمود المرفق وقرص المكبح ومحمل العجلة",
    "label_en": "Show on the aircraft: the crankshaft, the brake disc and the wheel bearing",
    "parts": [
     "crankshaft",
@@ -109,8 +109,8 @@
    "type": "text",
    "heading": "أين تستعمله على 172S؟",
    "heading_en": "Where do you use it on the 172S?",
-   "text": "شفة المروحة: بعد توقف مفاجئ للمحرك تُفك المروحة، ويُثبت المؤشر على مقدمة المحرك، وتُنزع شمعات الإشعال ليدور العمود بسهولة، ثم يُدار ببطء ربع لفة بعد ربع لفة. إذا تجاوزت القراءة حد الصانع يُنزل المحرك. والعمود المنحني لا يُقوَّم أبداً.\n\nقرص الفرامل: القرص الملتوي يجعل الفرامل تمسك وتترك مرات كثيرة فتصرّ وتهتز. ويمكن فحصه أحياناً وهو على الطائرة، وقاعدة المؤشر مشدودة على جزء ثابت.\n\nمحمل العجلة: صامولة محور رخوة تترك خلوصاً محورياً زائداً يضرب مسار المحمل حتى يتلف. ضبطها في الدرس E058.\n\nولسان الموازنة كذلك: يُقاس ارتخاؤه بمؤشر عند حافته وأنت تدفعه برفق إلى أعلى ثم إلى أسفل.",
-   "text_en": "The propeller flange: after the engine has stopped suddenly, the propeller is removed, the indicator is clamped to the nose of the engine, and the spark plugs are taken out so that the shaft turns easily. Then it is turned slowly, a quarter turn after a quarter turn. If the reading is beyond the maker's limit, the engine comes off. A bent shaft is never straightened.\n\nThe brake disc: a warped disc makes the brake grip and let go many times, so that it squeals and shakes. It can sometimes be checked on the aircraft, with the base of the indicator clamped to a fixed part.\n\nThe wheel bearing: a loose axle nut leaves too much end play, which hammers the bearing race until it is damaged. Its adjustment is in lesson E058.\n\nThe trim tab too: its free play is measured with an indicator at its edge while you push it gently up and then down."
+   "text": "شفة المروحة: بعد توقف مفاجئ للمحرك تُفك المروحة، ويُثبت المؤشر على مقدمة المحرك، وتُنزع شمعات الإشعال ليدور العمود بسهولة، ثم يُدار ببطء ربع لفة بعد ربع لفة. إذا تجاوزت القراءة حد الصانع يُنزل المحرك. والعمود المنحني لا يُقوَّم أبداً. وإذا بقيت القراءة ضمن الحد فهذا وحده لا يبرئ المحرك: لصانعه فحص كامل بعد التوقف المفاجئ، ويُنفذ قبل أن يعود إلى الخدمة.\n\nقرص المكبح: القرص الملتوي يجعل المكبح يمسك ويترك مرات كثيرة فيصرّ ويهتز. ويمكن فحصه أحياناً وهو على الطائرة، وقاعدة المؤشر مشدودة على جزء ثابت.\n\nمحمل العجلة: صامولة محور رخوة تترك خلوصاً محورياً زائداً يضرب مسار المحمل حتى يتلف. ضبطها في الدرس E058.\n\nولسان الموازنة كذلك: يُقاس ارتخاؤه بمؤشر عند حافته وأنت تدفعه برفق إلى أعلى ثم إلى أسفل.",
+   "text_en": "The propeller flange: after the engine has stopped suddenly, the propeller is removed, the indicator is clamped to the nose of the engine, and the spark plugs are taken out so that the shaft turns easily. Then it is turned slowly, a quarter turn after a quarter turn. If the reading is beyond the maker's limit, the engine comes off. A bent shaft is never straightened. A reading within the limit does not clear the engine by itself: its maker has a full inspection after a sudden stoppage, and it is done before the engine returns to service.\n\nThe brake disc: a warped disc makes the brake grip and let go many times, so that it squeals and shakes. It can sometimes be checked on the aircraft, with the base of the indicator clamped to a fixed part.\n\nThe wheel bearing: a loose axle nut leaves too much end play, which hammers the bearing race until it is damaged. Its adjustment is in lesson E058.\n\nThe trim tab too: its free play is measured with an indicator at its edge while you push it gently up and then down."
   },
   {
    "type": "steps",
@@ -281,7 +281,7 @@
   },
   {
    "id": "AC43.13",
-   "loc": "Chapter 8, p. 8-2 (shaft turned in quarter turns) and Chapter 4, p. 4-9 (tab free play)"
+   "loc": "Chapter 8, p. 8-1, 8-2 (sudden stoppage: maker's inspection, shaft turned in quarter turns) and Chapter 4, p. 4-9 (tab free play)"
   },
   {
    "id": "AF",

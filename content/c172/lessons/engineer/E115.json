@@ -32,22 +32,22 @@
    "type": "text",
    "heading": "القطعة ليست أدق من قياسها",
    "heading_en": "A part is no more accurate than its measurement",
-   "text": "تريد أن تعرف كم بقي من بطانة فرامل سيسنا 172S، أو أن تقيس المسافة بين مسمارين في رقعة على البدن. إذا قرأت أداتك خطأ فكل ما بعدها خطأ: القطعة التي تصنعها لا تكون أدق من القياس الذي بدأت به.\n\nفي هذا الدرس أداتان. المسطرة الفولاذية (Steel rule) للأبعاد التي يكفيها جزء من أربعة وستين من الإنش. والقدمة ذات الورنية (Vernier caliper) لما هو أدق. والكسور نفسها شرحها الدرس E111.",
+   "text": "تريد أن تعرف كم بقي من بطانة المكبح في سيسنا 172S، أو أن تقيس المسافة بين برشامتين في رقعة على البدن. إذا قرأت أداتك خطأ فكل ما بعدها خطأ: القطعة التي تصنعها لا تكون أدق من القياس الذي بدأت به.\n\nفي هذا الدرس أداتان. المسطرة الفولاذية (Steel rule) للأبعاد التي يكفيها جزء من أربعة وستين من الإنش. والقدمة ذات الورنية (Vernier caliper) لما هو أدق. والكسور نفسها شرحها الدرس E111.",
    "text_en": "You want to know how much is left of a brake lining on the Cessna 172S, or to measure the distance between two rivets in a patch on the fuselage. If you read your tool wrongly, everything after it is wrong: the part you make cannot be more accurate than the measurement you started from.\n\nThere are two tools in this lesson. The steel rule is for dimensions where one sixty-fourth of an inch is good enough. The vernier caliper is for what must be finer. The fractions themselves are explained in lesson E111."
   },
   {
    "type": "text",
    "heading": "المسطرة الفولاذية: أربع حواف",
    "heading_en": "The steel rule: four edges",
-   "text": "المسطرة صلبة أو مرنة. المرنة تنثني، لكن لا تثنها عمداً لأنها تنكسر بسهولة. وعلى وجهيها أربع حواف، كل حافة مقسومة قسمة مختلفة: الثمن، ثم جزء من ستة عشر، ثم من اثنين وثلاثين، ثم من أربعة وستين.\n\nابدأ بالحافة الخشنة لتعرف الموضع، ثم انتقل إلى الحافة الأدق إذا وقعت الحافة بين خطين. وانظر من فوق الخط مباشرة: المسطرة لها سُمك، والنظر المائل يزيح القراءة خطاً كاملاً. ويسمى هذا خطأ زاوية النظر (Parallax error).\n\nوإذا كان طرف المسطرة متآكلاً فالصفر تالف. ابدأ القياس من خط الإنش الأول، ثم اطرح إنشاً واحداً من القراءة.",
-   "text_en": "A rule is either rigid or flexible. The flexible one bends, but do not bend it on purpose, because it breaks easily. Its two faces carry four edges, each divided differently: eighths, then sixteenths, then thirty-seconds, then sixty-fourths.\n\nStart with the coarse edge to find the place, then move to a finer edge if the part ends between two lines. Look from straight above the line: a rule has thickness, and a slanted look shifts the reading by a whole line. This is called parallax error.\n\nIf the end of the rule is worn, its zero is damaged. Start from the first inch line, then subtract one inch from the reading."
+   "text": "المسطرة صلبة أو مرنة. المرنة تنثني، لكن لا تثنها عمداً لأنها تنكسر بسهولة. وعلى وجهيها أربع حواف، كل حافة مقسومة قسمة مختلفة: الثمن، ثم جزء من ستة عشر، ثم من اثنين وثلاثين، ثم من أربعة وستين.\n\nابدأ بالحافة الخشنة لتعرف الموضع، ثم انتقل إلى الحافة الأدق إذا وقع طرف القطعة بين خطين. وانظر من فوق الخط مباشرة: المسطرة لها سُمك، والنظر المائل قد يزيح القراءة خطاً كاملاً. ويسمى هذا خطأ زاوية النظر (Parallax error).\n\nوإذا كان طرف المسطرة متآكلاً فالصفر تالف. ابدأ القياس من خط الإنش الأول، ثم اطرح إنشاً واحداً من القراءة.",
+   "text_en": "A rule is either rigid or flexible. The flexible one bends, but do not bend it on purpose, because it breaks easily. Its two faces carry four edges, each divided differently: eighths, then sixteenths, then thirty-seconds, then sixty-fourths.\n\nStart with the coarse edge to find the place, then move to a finer edge if the part ends between two lines. Look from straight above the line: a rule has thickness, and a slanted look can shift the reading by a whole line. This is called parallax error.\n\nIf the end of the rule is worn, its zero is damaged. Start from the first inch line, then subtract one inch from the reading."
   },
   {
    "type": "text",
    "heading": "القدمة ذات الورنية: فكان ومسطرة",
    "heading_en": "The vernier caliper: two jaws and a rule",
-   "text": "القدمة مسطرة ثُبّت على طرفها فك، وينزلق عليها فك ثانٍ. الفكان الكبيران يمسكان القطعة من الخارج: قطر مسمار أو سُمك قرص. والفكان الصغيران يُفتحان داخل ثقب ليقيساه من الداخل. وفي بعض القدمات ساق رفيعة تخرج من الطرف لقياس عمق ثقب غير نافذ (Depth gauge).\n\nوالقراءة ثلاثة أنواع: ورنية تقرؤها بعينك، أو مؤشر دائري، أو شاشة رقمية. النوعان الأخيران أسرع، لكن الورنية بلا بطارية ولا تروس، ومن فهمها فهم الميكرومتر الدقيق أيضاً.",
-   "text_en": "The caliper is a rule with one jaw fixed at its end and a second jaw that slides along it. The two large jaws grip a part from outside: the diameter of a pin or the thickness of a disc. The two small jaws open inside a hole to measure it from within. On some calipers a thin rod comes out of the end to measure the depth of a hole that does not go through (depth gauge).\n\nThere are three kinds of reading: a vernier that you read by eye, a round dial, or a digital screen. The last two are quicker, but a vernier needs no battery and no gears, and whoever understands it understands the finest micrometer too."
+   "text": "القدمة مسطرة ثُبّت على طرفها فك، وينزلق عليها فك ثانٍ. الفكان الكبيران يمسكان القطعة من الخارج: قطر مسمار أو سُمك قرص. والفكان الصغيران يُفتحان داخل ثقب ليقيساه من الداخل. وفي بعض القدمات مقياس العمق (Depth gauge): ساق رفيعة تخرج من الطرف لتقيس عمق ثقب غير نافذ.\n\nوالقراءة ثلاثة أنواع: ورنية تقرؤها بعينك، أو مؤشر دائري، أو شاشة رقمية. النوعان الأخيران أسرع، لكن الورنية بلا بطارية ولا تروس، ومن فهمها فهم الميكرومتر الدقيق أيضاً.",
+   "text_en": "The caliper is a rule with one jaw fixed at its end and a second jaw that slides along it. The two large jaws grip a part from outside: the diameter of a pin or the thickness of a disc. The two small jaws open inside a hole to measure it from within. Some calipers also have a depth gauge: a thin rod that comes out of the end to measure the depth of a hole that does not go through.\n\nThere are three kinds of reading: a vernier that you read by eye, a round dial, or a digital screen. The last two are quicker, but a vernier needs no battery and no gears, and whoever understands it understands the finest micrometer too."
   },
   {
    "type": "text",
@@ -126,12 +126,12 @@
    "type": "text",
    "heading": "على الطائرة: أي أداة؟",
    "heading_en": "On the aircraft: which tool?",
-   "text": "على 172S تكفي المسطرة لتباعد المسامير، وللتحقق من شوط سطح تحكم حين يعطيه الدليل بالإنش. وتناسب القدمة قطر مسمار أو سُمك صفيحة. أما قرص الفرامل وعمود المحرك، وحدودهما بأجزاء من ألف من الإنش، فلهما الميكرومتر في الدرس E116.\n\nوالقاعدة: اقرأ السماح في الرسم أو الدليل أولاً (الدرس E035)، ثم اختر أداة تقرأ أدق منه.",
-   "text_en": "On the 172S a rule is enough for rivet spacing, and for checking the travel of a control surface when the manual gives it in inches. A caliper suits the diameter of a pin or the thickness of a sheet. The brake disc and the engine shaft, whose limits are in thousandths of an inch, need the micrometer of lesson E116.\n\nThe rule is: read the tolerance on the drawing or in the manual first (lesson E035), then choose a tool that reads finer than it."
+   "text": "على 172S تكفي المسطرة لتباعد البرشامات، وللتحقق من شوط سطح تحكم حين يعطيه الدليل بالإنش. وتناسب القدمة قطر مسمار أو سُمك صفيحة. أما قرص المكبح وعمود المرفق، وحدودهما بأجزاء من ألف من الإنش، فلهما الميكرومتر في الدرس E116.\n\nوالقاعدة: اقرأ السماح في الرسم أو الدليل أولاً (الدرس E035)، ثم اختر أداة تقرأ أدق منه.",
+   "text_en": "On the 172S a rule is enough for rivet spacing, and for checking the travel of a control surface when the manual gives it in inches. A caliper suits the diameter of a pin or the thickness of a sheet. The brake disc and the crankshaft, whose limits are in thousandths of an inch, need the micrometer of lesson E116.\n\nThe rule is: read the tolerance on the drawing or in the manual first (lesson E035), then choose a tool that reads finer than it."
   },
   {
    "type": "show3d",
-   "label": "اعرض على الطائرة: الجنيح وقرص الفرامل وبطانته",
+   "label": "اعرض على الطائرة: الجنيح وقرص المكبح وبطانته",
    "label_en": "Show on the aircraft: the aileron, the brake disc and its lining",
    "parts": [
     "aileron",
@@ -246,7 +246,7 @@
    "q_en": "Which measurement suits the thin rod at the end of the caliper?",
    "choices_ar": [
     "قطر عمود",
-    "تباعد المسامير",
+    "تباعد البرشامات",
     "عمق ثقب غير نافذ",
     "سُمك قرص"
    ],

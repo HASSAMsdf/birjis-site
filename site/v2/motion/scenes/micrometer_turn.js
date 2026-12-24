@@ -3,7 +3,7 @@ import { cl, seg, segLin, lerp, alpha, mix, z1, tags, label, line, box, poly, di
 const V = 0.388, TURN = 0.025;
 export default {
   id: "micrometer_turn", kind: "diagram", dur: 24,
-  labels: { "السندان": "Anvil", "الجلبة": "Barrel", "الكشتبان": "Thimble", "لفات": "Turns" },
+  labels: { "السندان": "Anvil", "عمود القياس": "Spindle", "الجلبة": "Barrel", "الكشتبان": "Thimble", "لفات": "Turns" },
   draw(g, W, H, p, C, env) {
     const z = z1(W, H), wide = W / H > 1.35, T = tags(g, W, H, C, env), a = wide ? [6, H * 0.04, W * 0.38, H * 0.56] : [6, 4, W * 0.66, H * 0.42], m = wide ? [W * 0.39, H * 0.08, W * 0.61 - 10, H * 0.84] : [8, H * 0.47, W - 16, H * 0.5], c = wide ? [W * 0.2, H * 0.62, W * 0.17, H * 0.36] : [W * 0.66, 6, W * 0.32, H * 0.4];
     const x = p < 0.4 ? 0.1 * segLin(p, 0.14, 0.33) : p < 0.47 ? lerp(0.1, 0.45, seg(p, 0.4, 0.45)) : lerp(0.45, V, seg(p, 0.485, 0.54)), steel = mix(C.panel, C.ink, 0.3), dark = mix(C.panel, C.ink, 0.17), r1 = seg(p, 0.6, 0.64), r2 = seg(p, 0.67, 0.71), r3 = seg(p, 0.8, 0.85), sum = seg(p, 0.89, 0.94);
@@ -12,7 +12,7 @@ export default {
       const inn = seg(p, 0.455, 0.485); if (inn > 0) fade(g, inn, () => disc(g, X(V / 2), lerp(cy - q * 0.42, cy, inn), V * q / 2, mix(C.panel, C.hyd, 0.45), C.hyd, 2));
       box(g, X(-0.06), cy - t, q * 0.06, 2 * t, 1, C.ink); box(g, X(x), cy - t, X(1.02) - X(x) + 2, 2 * t, 1, mix(C.panel, C.ink, 0.55), C.ink, 1.2); box(g, X(1.0), cy - q * 0.12, q * 0.8, q * 0.24, 2, steel, C.ink, 1.3); const e = X(1.08 + x); box(g, e, cy - q * 0.15, q * 0.78, q * 0.3, 3, dark, C.accent, 1.8); box(g, e + q * 0.78, cy - q * 0.08, q * 0.12, q * 0.16, 2, steel, C.ink, 1.2);
       const ph = (x / TURN) * PI2; g.save(); g.beginPath(); g.rect(e, cy - q * 0.15, q * 0.78, q * 0.3); g.clip(); for (let i = 0; i < 14; i++) { const u = i / 14 * PI2 - ph; if (Math.cos(u) > 0) line(g, [[e + q * 0.3, cy + Math.sin(u) * q * 0.15], [e + q * 0.72, cy + Math.sin(u) * q * 0.15]], C.muted, 1.1); } g.restore();
-      if (p < 0.13) T("السندان", X(0.42), cy - q * 0.02 + T.fs * 1.7, { at: "c", w: 700, bg: null }); }
+      if (p < 0.13) { line(g, [[X(-0.03), cy], [X(0.2), cy + T.fs * 1.25]], C.accent, 1.4); T("السندان", X(0.42), cy + T.fs * 1.9, { at: "c", w: 700, bg: null, c: C.accent }); line(g, [[X(0.5), cy], [X(0.5), cy - T.fs * 1.3]], C.ink, 1.4); T("عمود القياس", X(0.5), cy - T.fs * 2, { at: "c", w: 700, bg: null }); } }
     // barrel and thimble, large
     const cy = m[1] + m[3] * 0.47, R = m[3] * 0.36, rb = R * 0.78, b0 = m[0] + 20, s = (m[2] - 20 - Math.max(92, m[2] * 0.3)) / 0.45, X = (v) => b0 + v * s, e = X(x), bev = Math.min(20, R * 0.4), num = Math.max(13, 15 * z), lit = (on, c0) => (on ? C.accent : c0);
     g.save(); g.beginPath(); g.rect(m[0], m[1], m[2], m[3]); g.clip(); const gr = g.createLinearGradient(0, cy - rb, 0, cy + rb); gr.addColorStop(0, C.panel); gr.addColorStop(0.4, steel); gr.addColorStop(1, mix(C.panel, C.bg, 0.4)); g.fillStyle = gr; g.fillRect(m[0], cy - rb, e - m[0] + bev, 2 * rb); line(g, [[m[0], cy - rb], [e + bev, cy - rb]], C.ink, 1.6); line(g, [[m[0], cy + rb], [e + bev, cy + rb]], C.ink, 1.6);
