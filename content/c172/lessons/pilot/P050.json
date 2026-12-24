@@ -95,6 +95,49 @@
    "text_en": "After the airport identifier comes the issue time, then the valid period: 1212/1312 means from the twelfth day at twelve hundred to the thirteenth day at the same time, UTC. Then comes the base forecast, in the order you know from the METAR. The letter P before the visibility means more than the value written.\n\nThen come the change groups. FM means “from” a given day, hour and minutes, after which new weather replaces what came before. TEMPO means temporary fluctuations during the stated period, such as the thunderstorm in the example. PROB followed by a percentage means the probability that the phenomenon will occur. BECMG means a gradual change during a period.\n\nAlways read the part that covers your expected arrival time, plus at least one hour before and one hour after it, because flights run late."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "taf_timeline",
+   "caption": "رمز النشرة يصبح طقساً: ماذا يستبدل FM، وماذا تفعل TEMPO؟",
+   "caption_en": "The forecast's code becomes weather: what does FM replace, and what does TEMPO do?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تقرير METAR رصد للحظة واحدة، فهو نقطة على خط الزمن. ونشرة TAF تنبؤ لفترة كاملة، فهي شريط بعدها.",
+     "text_en": "A METAR is an observation of one moment, so it is a point on the time line. A TAF is a forecast for a whole period, so it is a strip after it."
+    },
+    {
+     "at": 0.14,
+     "show": 0.28,
+     "text": "يبدأ مثال الدرس بالتنبؤ الأساسي: ريح من الغرب، ورؤية جيدة، وغيوم متفرقة لا تُعد سقفاً.",
+     "text_en": "The lesson's example starts with the base forecast: wind from the west, good visibility, and scattered clouds that do not count as a ceiling."
+    },
+    {
+     "at": 0.3,
+     "show": 0.46,
+     "text": "عند FM الأولى يحل طقس جديد محل ما قبله كله: الريح والرؤية والطقس والغيوم، ويبقى حتى FM التالية.",
+     "text_en": "At the first FM, new weather replaces everything before it: wind, visibility, weather and clouds, and it stays until the next FM."
+    },
+    {
+     "at": 0.48,
+     "show": 0.575,
+     "text": "أما TEMPO فتقلب مؤقت: تأتي العاصفة الرعدية وينزل السقف ثم يعود ما كان قبلها. وما لم تذكره، كالريح، يبقى كما هو.",
+     "text_en": "TEMPO is a temporary fluctuation: the thunderstorm comes and the ceiling drops, then what was there before returns. What it does not mention, such as the wind, stays the same."
+    },
+    {
+     "at": 0.68,
+     "show": 0.84,
+     "text": "وعند FM الثانية يتبدل الطقس كله مرة أخرى: ريح أخف، ورؤية جيدة، وسماء بلا غيوم.",
+     "text_en": "At the second FM the whole weather changes again: a lighter wind, good visibility and a sky with no clouds."
+    },
+    {
+     "at": 0.85,
+     "text": "اقرأ الجزء الذي يغطي وقت وصولك، ومعه ساعة قبله وساعة بعده على الأقل: هنا يكفي تأخر قصير لتصل مع العاصفة.",
+     "text_en": "Read the part that covers your arrival time, plus at least one hour before and one hour after it: here a short delay is enough for you to arrive with the thunderstorm."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الصيغة في العراق ودول ICAO",
    "heading_en": "The format in Iraq and ICAO countries",

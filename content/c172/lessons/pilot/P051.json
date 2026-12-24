@@ -88,6 +88,45 @@
    "text_en": "The pilot report (PIREP) is the only source that directly observes cloud tops, icing and turbulence in flight. The forecast says icing is possible; the report says an airplane like yours actually found it, here, a short while ago. So read the reports along your route, and pay attention to the aircraft type: light turbulence for a large airplane may be moderate for yours.\n\nAnd file a report yourself whenever you encounter something the forecast did not predict, or good weather where bad weather was forecast. Send it to air traffic control or a flight service station."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "route_products",
+   "caption": "مطاران جيدان وطريق بينهما: من يخبرك بماذا؟",
+   "caption_en": "Two good airports and the way between them: who tells you what?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تقريرا مطاري الإقلاع والوصول جيدان، لكن كل تقرير يرى نقطة، ورحلتك خط. ما بين المطارين ما زال مجهولاً لك.",
+     "text_en": "The reports for the departure and destination airports are good, but each report sees a point, and your flight is a line. What lies between the two airports is still unknown to you."
+    },
+    {
+     "at": 0.17,
+     "text": "خرائط GFA تكشف الطريق كله: سلسلة تلال فوقها غيوم، واضطراب بعدها، وغيمة تنمو قرب الوصول.",
+     "text_en": "The GFA charts uncover the whole way: a chain of hills with clouds over it, turbulence beyond it, and a cloud growing near the destination."
+    },
+    {
+     "at": 0.31,
+     "text": "تنبيه AIRMET من نوع سييرا: الغيوم تحجب القمم، فالطيران بالرؤية هنا قد يضعك بين الغيوم والتضاريس.",
+     "text_en": "An AIRMET Sierra: clouds hide the peaks, so flying VFR here could put you between the clouds and the terrain."
+    },
+    {
+     "at": 0.46,
+     "text": "زولو للجليد: داخل الغيوم فوق مستوى التجمد. وتانغو للاضطراب المتوسط، وهو هنا وراء التلال.",
+     "text_en": "Zulu is for icing: inside the clouds above the freezing level. Tango is for moderate turbulence, here beyond the hills."
+    },
+    {
+     "at": 0.62,
+     "text": "تقرير طيار: طائرة مثل طائرتك مرت من هنا قبل قليل، ووجدت الجليد والاضطراب فعلاً، ورأت قمم الغيوم. هذا رصد لا توقع.",
+     "text_en": "A pilot report: an airplane like yours passed here a short while ago, really met the icing and the turbulence, and saw the cloud tops. This is an observation, not a forecast."
+    },
+    {
+     "at": 0.8,
+     "text": "SIGMET الحملي: عاصفة رعدية على المسار، وهي خطر على كل الطائرات. لا تطر هناك: غيّر المسار أو أجّل الرحلة.",
+     "text_en": "A convective SIGMET: a thunderstorm on the route, and it is a hazard to all aircraft. Do not fly there: change the route or postpone the flight."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "ترتيب مقترح لجمع الطقس قبل الرحلة",
    "title_en": "A suggested order for gathering weather before a flight",

@@ -48,6 +48,49 @@
    "text_en": "Terrain is drawn with contour lines and with colors that shade from green in the lowlands to brown in the high ground, along with the elevations of prominent points.\n\nIn each quadrangle bounded by lines of latitude and longitude there is a large number, the Maximum Elevation Figure (MEF): the large digit is thousands and the small digit is hundreds of feet above mean sea level (MSL). It represents the highest known terrain or obstruction in the quadrangle plus an added margin. It is a number for quick awareness, not a guaranteed safe altitude, because there may be obstructions that are not charted.\n\nObstructions such as towers and antennas have a symbol with two numbers beside it: the number in bold type is the height of the top above mean sea level, and the number in parentheses is its height above ground level (AGL). The altimeter reads your altitude above mean sea level, so the bold number is the one you compare with it directly."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "chart_heights",
+   "caption": "خط واحد من فوق ومن الجنب: من أين يُقاس كل رقم؟",
+   "caption_en": "One line from above and from the side: where is each number measured from?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الخريطة ترى الأرض من فوق. هذا مسارك نفسه من الجنب: الأخضر منخفض، والبني مرتفع.",
+     "text_en": "The chart sees the land from above. Here is the same course from the side: green is low, brown is high."
+    },
+    {
+     "at": 0.16,
+     "show": 0.31,
+     "text": "بجانب رمز البرج رقمان: العريض يقيس قمته من مستوى سطح البحر، وما بين القوسين يقيسها من الأرض تحته.",
+     "text_en": "Beside the tower's symbol are two numbers: the bold one measures its top from sea level, and the one in parentheses measures it from the ground below it."
+    },
+    {
+     "at": 0.33,
+     "show": 0.51,
+     "text": "مقياس الارتفاع يبدأ من سطح البحر أيضاً، فقارنه بالرقم العريض. من يقارنه بالرقم بين القوسين يظن البرج تحته، والقمة أعلى منه.",
+     "text_en": "The altimeter also starts from sea level, so compare it with the bold number. Who compares it with the number in parentheses thinks the tower is below, while its top is higher than the airplane."
+    },
+    {
+     "at": 0.53,
+     "show": 0.685,
+     "text": "رقم أقصى ارتفاع MEF يخص المربع كله: أعلى تضاريس أو عائق معروف فيه مع هامش. هو حد أدنى، فاترك فوقه هامشاً.",
+     "text_en": "The Maximum Elevation Figure, MEF, is for the whole quadrangle: the highest known terrain or obstruction in it plus a margin. It is a minimum, so leave a margin above it."
+    },
+    {
+     "at": 0.7,
+     "show": 0.84,
+     "text": "الدائرة الزرقاء المتقطعة مجال من الفئة D، والرقم في المربع الصغير حدّه الأعلى فوق مستوى سطح البحر.",
+     "text_en": "The dashed blue ring is Class D airspace, and the number in the small box is its ceiling above sea level."
+    },
+    {
+     "at": 0.86,
+     "text": "وعلى المسار قيد طيران مؤقت لا ترسمه الخريطة أصلاً. تجده في النوتام قبل الرحلة.",
+     "text_en": "And on the route there is a temporary flight restriction that the chart does not show at all. You find it in the NOTAMs before the flight."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المطارات",
    "heading_en": "Airports",

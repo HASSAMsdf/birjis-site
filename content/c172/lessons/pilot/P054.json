@@ -74,6 +74,55 @@
    "text_en": "These numbers come together in the navigation log: a line for each leg between two checkpoints, with the course, the headings, the distance, the estimated groundspeed, the time and the fuel, plus empty boxes for the actual time over each checkpoint and for the actual groundspeed.\n\nIn flight, start the timing over a known departure point after you have settled on your heading and speed, not at the moment of takeoff. At every checkpoint, write down the time. If you arrive late, your groundspeed is lower than estimated, so recompute the times for the following checkpoints and the fuel. If you find yourself off to the side of the course, the wind is not what you expected: correct back toward the course, then take up a new heading that increases the correction toward the side you drifted away from."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "plan_vs_ground",
+   "caption": "الحساب يتنبأ، والأرض تؤكد أو تصحح",
+   "caption_en": "The calculation predicts; the ground confirms or corrects",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تبدأ التوقيت فوق نقطة مغادرة معروفة بعد أن تستقر على اتجاهك وسرعتك، لا لحظة الإقلاع.",
+     "text_en": "You start the timing over a known departure point once you are settled on your heading and speed, not at the moment of takeoff."
+    },
+    {
+     "at": 0.15,
+     "show": 0.295,
+     "text": "الطائرة الشاحبة هي حسابك: حان وقت التقاطع. تعرف من الخريطة ما يجب أن يظهر، ثم تبحث عنه على الأرض.",
+     "text_en": "The pale airplane is your calculation: it is time for the crossing. You know from the chart what must appear, and then you look for it on the ground."
+    },
+    {
+     "at": 0.32,
+     "show": 0.44,
+     "text": "تصل إليه على المسار تماماً، لكن متأخراً: الريح الأمامية أقوى من التنبؤ، وسرعتك الأرضية أقل من المقدر. سجّل الوقت.",
+     "text_en": "You reach it exactly on course, but late: the headwind is stronger than forecast, and your groundspeed is lower than estimated. Write down the time."
+    },
+    {
+     "at": 0.46,
+     "show": 0.585,
+     "text": "تعيد الحساب بالسرعة الأرضية الفعلية، فتتأخر أزمنة النقاط التالية كلها، ويعود حسابك إلى مكانك الحقيقي.",
+     "text_en": "You calculate again with the actual groundspeed: the times of all the next points move later, and your calculation returns to where you really are."
+    },
+    {
+     "at": 0.6,
+     "show": 0.69,
+     "text": "والآن تدفعك ريح من يسار المقدمة، فتجد نفسك يمين المسار بدل أن تكون عليه.",
+     "text_en": "Now a wind from the front left pushes you, and you find yourself right of the course instead of on it."
+    },
+    {
+     "at": 0.705,
+     "show": 0.845,
+     "text": "تنعطف يساراً حتى تعود إلى المسار، ثم تتخذ اتجاهاً جديداً مقدمته إلى اليسار قليلاً، فتبقى عليه حتى منعطف النهر.",
+     "text_en": "You turn left until you are back on the course, then take a new heading with the nose a little to the left, and stay on it to the river bend."
+    },
+    {
+     "at": 0.86,
+     "text": "تصل إلى الوجهة في الوقت المعدَّل. ولو تجاوزتها لنبّهك المعلم الخطي الكبير بعدها.",
+     "text_en": "You arrive at the destination at the revised time. Had you flown past it, the large line feature beyond would warn you."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي ومقبض علامة الاتجاه، والبوصلة المغناطيسية، والمؤقت من مفتاح TMR/REF",
    "label_en": "Show in the cockpit: the HSI and the heading bug knob, the magnetic compass, and the timer from the TMR/REF softkey",

@@ -82,6 +82,49 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "personal_ceiling",
+   "caption": "السقف بين حدين: قانوني، لكن هل هو لك؟",
+   "caption_en": "A ceiling between two limits: legal, but is it for you?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "في ساعة هادئة على الأرض تكتب حدك الشخصي للسقف أعلى من الحد القانوني.",
+     "text_en": "In a calm hour on the ground you write your personal ceiling minimum, higher than the legal one."
+    },
+    {
+     "at": 0.16,
+     "show": 0.32,
+     "text": "يوم الرحلة يقع سقف الوجهة بين الحدين: قانوني، لكنه تحت حدك. الركاب ينتظرون، وخطك لا ينزل من أجلهم.",
+     "text_en": "On the day of the flight the ceiling at the destination lies between the two limits: legal, but below yours. The passengers are waiting, and your line does not come down for them."
+    },
+    {
+     "at": 0.33,
+     "show": 0.445,
+     "text": "تؤخر الإقلاع حتى يتحسن الطقس ويرتفع السقف فوق حدك، فتنطلق.",
+     "text_en": "You delay the takeoff until the weather improves and the ceiling rises above your minimum, and then you go."
+    },
+    {
+     "at": 0.46,
+     "show": 0.655,
+     "text": "القرار لا ينتهي بالإقلاع: عند نقطة القرار نزل السقف تحت حدك من جديد.",
+     "text_en": "The decision does not end at takeoff: at the decision point the ceiling has come down below your minimum again."
+    },
+    {
+     "at": 0.66,
+     "show": 0.8,
+     "text": "من يكمل لأنه اقترب من الوجهة يضيق به المكان بين الغيوم والتلال.",
+     "text_en": "Who goes on because the destination is close runs out of room between the clouds and the hills."
+    },
+    {
+     "at": 0.81,
+     "text": "أما أنت فتعود وما زال تحت الغيوم متسع. العودة ليست فشلاً، بل قرار يجعلك تطير غداً.",
+     "text_en": "You turn back while there is still room under the clouds. Turning back is not a failure; it is the decision that lets you fly tomorrow."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "تقدير المخاطر واتخاذ القرار",
    "heading_en": "Assessing risk and making the decision",
