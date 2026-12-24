@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Pictures of the 3D model's parts, without a build: for each part id three pictures (in its place, its close-up in amber, taken out with its
 // parent), its triangles, its box in millimetres, and what is wrong (no mesh, no explode, far from its parent, too heavy).
-// usage: node tools/parts/look.cjs <id,id,…|new> --out <folder> [--place=wing|fuselage|tail|gear|cabin|panel|controls] [--dir=x,y,z] (where the camera stands from the part, model axes; +X nose, +Y up, +Z right)
+// usage: node tools/parts/look.cjs <id,id,…|new> --out <folder> [--place=wing|fuselage|tail|gear|cabin|panel|controls|engine|powerplant|fuel] [--dir=x,y,z] (where the camera stands from the part, model axes; +X nose, +Y up, +Z right)
+// --inside: for a part in the engine, a tank or a strut: everything round it is glass, its parent a little less so. --together: also parts-all.png, all the ids at once in their places from three sides, the rest as glass
 // --place: build with the parts of that file only (another file that is half written then does no harm). env NODE_PATH=$(npm root -g) for Playwright. `new`: every part made in site/v2/viewer/parts/
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path'), esbuild = require('esbuild');
-const ROOT = path.resolve(__dirname, '../..'), A = process.argv.slice(2), OUT = path.resolve(A[A.indexOf('--out') + 1] || '.'), ids = (A[0] || 'new'), dir = (A.find((a) => a.startsWith('--dir=')) || '').slice(6), place = (A.find((a) => a.startsWith('--place=')) || '').slice(8);
+const ROOT = path.resolve(__dirname, '../..'), A = process.argv.slice(2), OUT = path.resolve(A[A.indexOf('--out') + 1] || '.'), ids = (A[0] || 'new'), dir = (A.find((a) => a.startsWith('--dir=')) || '').slice(6), place = (A.find((a) => a.startsWith('--place=')) || '').slice(8), inside = A.includes('--inside'), together = A.includes('--together');
 const CAT = Object.fromEntries(JSON.parse(fs.readFileSync(ROOT + '/content/catalog/parts.json', 'utf8')).parts.map((p) => [p.id, p]));
 const page = `import * as THREE from "three"; import { buildC172, closeUp } from "./site/v2/viewer/model.js";
 const M = buildC172(), P = M.parts, W = 420, H = 300, r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H);
@@ -14,15 +15,21 @@ const amber = new THREE.MeshStandardMaterial({ color: 0xffa21f, roughness: 0.5 }
 const cam = new THREE.PerspectiveCamera(32, W / H, 0.01, 60), size = (b) => b.getSize(new THREE.Vector3());
 window.names = Object.keys(P).filter((k) => P[k].userData.detail !== undefined);
 const twinOf = Object.fromEntries((M.twins || []).map(([g, t]) => [g.userData.part_id, t]));
-window.shots = (id, dir) => { const g = P[id]; if (!g) return { id, err: "not in the model" }; M.root.updateMatrixWorld(true);
+// everything but these parts as glass; gives back what puts the materials back
+const glass = (mine, par) => { const keep = [], dim = ghost.clone(); dim.opacity = 0.07; M.root.traverse((o) => { if (!o.isMesh || mine.includes(o)) return; keep.push([o, o.material]); o.material = par && o.userData.part === par ? ghost : dim; }); return () => keep.forEach(([o, m]) => (o.material = m)); };
+window.together = (list) => { M.root.updateMatrixWorld(true); const mine = [], b = new THREE.Box3(); M.root.traverse((o) => { if (o.isMesh && list.includes(o.userData.part)) { mine.push(o); b.expandByObject(o, true); } }); const vis = Object.values(P).map((q) => [q, q.visible]); vis.forEach(([q]) => (q.visible = true)); const back = glass(mine, null);
+  const c = b.getCenter(new THREE.Vector3()), R = size(b).length() / 2, pics = [[0.7, 0.45, 1], [0.05, 0.1, 1], [-0.8, 0.5, -0.8], [0.02, 1, 0.05], [1, 0.12, 0.05], [0.4, -0.7, 0.8]].map((d) => { const n = new THREE.Vector3(...d).normalize(); cam.position.copy(c).addScaledVector(n, (R * 0.95) / Math.sin((cam.fov * Math.PI) / 360)); cam.near = 0.005; cam.lookAt(c); cam.updateProjectionMatrix(); sun.position.copy(cam.position).add(new THREE.Vector3(0.6, 1.5, 0.4)); sun.target.position.copy(c); r.render(S, cam); return r.domElement.toDataURL("image/png"); });
+  back(); vis.forEach(([q, x]) => (q.visible = x)); return pics; };
+window.shots = (id, dir, inside) => { const g = P[id]; if (!g) return { id, err: "not in the model" }; M.root.updateMatrixWorld(true);
   const mine = []; g.traverse((o) => { if (o.isMesh && o.userData.part === id) mine.push(o); }); if (!mine.length) return { id, err: "no mesh of its own" };
   const all = new THREE.Box3(); mine.forEach((o) => all.expandByObject(o, true));
   let tris = 0; mine.concat(twinOf[id] ? twinOf[id].children : []).forEach((o) => (tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3));
   // one piece of the part, from the side the viewer looks at it (model.js closeUp); the first 100 parts: their whole box
   const F = g.userData.focus, v = new THREE.Vector3(), q0 = F && closeUp(g), c = F ? new THREE.Vector3(F[0], F[1], F[2]) : all.getCenter(new THREE.Vector3()), R = Math.max((F ? F[3] : size(all).length()) / 2, 0.02), d = dir ? new THREE.Vector3(...dir) : F ? new THREE.Vector3(...q0.pos).sub(new THREE.Vector3(...q0.target)) : new THREE.Vector3(0.55, 0.35, c.z < -0.02 ? -1 : 1); d.normalize();
   const shot = (k) => { cam.position.copy(c).addScaledVector(d, (R * k) / Math.sin((cam.fov * Math.PI) / 360)); cam.near = 0.005; cam.lookAt(c); cam.updateProjectionMatrix(); sun.position.copy(cam.position).add(new THREE.Vector3(0.6, 1.5, 0.4)); sun.target.position.copy(c); r.render(S, cam); return r.domElement.toDataURL("image/png"); };
-  const vis = Object.values(P).map((q) => [q, q.visible]); for (const [q] of vis) if (q.userData.internal && q !== g) q.visible = !!q.userData.seen; for (let q = g; q; q = q.parent) q.visible = true;
-  const place = shot(6), old = mine.map((o) => o.material); mine.forEach((o) => (o.material = amber)); const mark = shot(2.2);
+  const vis = Object.values(P).map((q) => [q, q.visible]); for (const [q] of vis) if (q.userData.internal && q !== g) q.visible = inside || !!q.userData.seen; for (let q = g; q; q = q.parent) q.visible = true;
+  const parId = (function up(o) { return !o ? null : o.userData && o.userData.part_id ? o.userData.part_id : up(o.parent); })(g.parent), clear = inside ? glass(mine, parId) : () => {};
+  const place = shot(6), old = mine.map((o) => o.material); mine.forEach((o) => (o.material = amber)); const mark = shot(2.2); clear();
   // taken out: the part moves out of a ghost of everything else
   const keep = []; M.root.traverse((o) => { if (o.isMesh && !mine.includes(o)) { keep.push([o, o.material]); o.material = ghost; } }); const e = new THREE.Vector3(...g.userData.explode).applyQuaternion(g.parent.getWorldQuaternion(new THREE.Quaternion()).invert()), p0 = g.position.clone(); g.position.add(e.multiplyScalar(0.5)); M.root.updateMatrixWorld(true); const out = shot(5);
   g.position.copy(p0); keep.forEach(([o, m]) => (o.material = m)); mine.forEach((o, i) => (o.material = old[i])); vis.forEach(([q, x]) => (q.visible = x)); M.root.updateMatrixWorld(true);
@@ -39,9 +46,10 @@ window.ok = 1;`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await b.newPage({ viewport: { width: 1300, height: 900 } }), errs = []; pg.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 600))); pg.on('console', (m) => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errs.push(m.text().slice(0, 300)); });
   await pg.goto(`http://127.0.0.1:${srv.address().port}/`); await pg.waitForFunction('window.ok', null, { timeout: 30000 }).catch(() => {}); if (errs.length) { console.log(errs.join('\n')); process.exit(1); }
   const want = ids === 'new' ? await pg.evaluate('names') : ids.split(','); let bad = 0; const rows = [];
-  for (const id of want) { const x = await pg.evaluate(([i, d]) => shots(i, d), [id, dir ? dir.split(',').map(Number) : null]), c = CAT[id], w = [];
+  for (const id of want) { const x = await pg.evaluate(([i, d, n]) => shots(i, d, n), [id, dir ? dir.split(',').map(Number) : null, inside]), c = CAT[id], w = [];
     if (x.err) { bad++; console.log(`FAIL ${id}: ${x.err}`); continue; }
     if (!x.explode.some(Boolean)) w.push('no explode'); if (x.tris > 1500) w.push('heavy'); if (x.near != null && x.near > 12) w.push(`${x.near} mm from its parent`); if (c && c.parent && c.parent !== x.parent) w.push(`mounted on ${x.parent}, the catalog says ${c.parent}`); if (!c) w.push('not in the catalog');
     if (w.length) bad++; console.log(`${w.length ? 'LOOK' : 'ok  '} ${id}: on ${x.parent}, ${x.tris} triangles, ${x.mm.join('×')} mm${x.twin ? ' (one side)' : ''}${x.detail ? '' : ', always drawn'}${w.length ? ' <- ' + w.join('; ') : ''}`); rows.push([id, c, x]); }
   for (let i = 0; i < rows.length; i += 5) { await pg.setContent(`<style>body{margin:0;font:15px sans-serif;background:#fff}div{display:grid;grid-template-columns:repeat(3,420px);gap:6px;padding:6px}b{grid-column:1/4}</style>${rows.slice(i, i + 5).map(([id, c, x]) => `<div><b>${id} — ${c ? c.name_en + ' — ' + c.name_ar : ''}</b>${x.pics.map((p) => `<img src="${p}">`).join('')}</div>`).join('')}`); await pg.screenshot({ path: `${OUT}/parts-${1 + i / 5}.png`, fullPage: true }); }
+  if (together) { const all = await pg.evaluate((l) => together(l), rows.map((q) => q[0])); await pg.setContent(`<style>body{margin:0;background:#fff}div{display:grid;grid-template-columns:repeat(2,640px);gap:6px;padding:6px}img{width:640px}</style><div>${all.map((q) => `<img src="${q}">`).join('')}</div>`); await pg.screenshot({ path: `${OUT}/parts-all.png`, fullPage: true }); }
   console.log(`${bad ? bad + ' to look at' : 'all fine'}; pictures: ${OUT}/parts-*.png`); await b.close(); srv.close(); process.exit(0); })();
