@@ -1,0 +1,98 @@
+{
+ "id": "friction_lock",
+ "no": 225,
+ "section": 1,
+ "group": "T",
+ "ata": "76",
+ "name_ar": "قفل احتكاك الخانق",
+ "name_en": "Throttle friction lock",
+ "function_ar": "حلقة مخرشة عند قاعدة ساق الخانق، تُشد فيثبت الخانق حيث وُضع، وتُرخى فيتحرك بحرية.",
+ "function_en": "A knurled ring at the base of the throttle shaft: tightened, it holds the throttle where it was set; loosened, it lets it move freely.",
+ "description_ar": "قفل احتكاك الخانق (Throttle friction lock, ATA 76) حلقة مستديرة مخرشة الحافة حول ساق الخانق، عند خروجها من اللوحة. وهو في 172S جزء من أداة الخانق نفسها، لا مقبض مستقل. يديره الطيار مع عقارب الساعة فيزيد الاحتكاك وتثقل حركة الساق، ويديره عكسها فتخف. وفائدته أن الخانق قد يزحف إلى الخلف حين يرفع الطيار يده عنه، فتنقص القدرة دون قصد. ومع أن اسمه قفل فهو لا يقفل الخانق: المطلوب احتكاك يكفي ليبقى المقبض في مكانه، مع بقاء الطيار قادراً على دفعه وسحبه في أي لحظة. يُضبط في فحص ما قبل الإقلاع، ويُشد بعد فتح الخانق كاملاً في الإقلاع، ثم يُعاد ضبطه في مراحل الطيران الأخرى حسب الحاجة. والتخريش على الحافة يعطي الأصابع قبضة لا تنزلق. مثال من الورشة: كتب طيار أن الخانق لا يثبت في الصعود. أدار الفني الحلقة إلى آخرها فلم يزد الاحتكاك، ففهم أن العيب في أداة الخانق لا في طريقة استعمالها، ورجع إلى دليل الصيانة.",
+ "description_en": "The throttle friction lock (ATA 76) is a round ring with a knurled edge around the throttle shaft, where the shaft comes out of the panel. On the 172S it is part of the throttle control itself, not a separate knob. The pilot turns it clockwise to increase the friction and make the shaft harder to move, and counterclockwise to make it lighter. It is useful because the throttle may creep back when the pilot's hand is off it, and power then drops unintentionally. Although it is called a lock, it does not lock the throttle: the aim is just enough friction to keep the knob in place, while the pilot can still push and pull it at any moment. It is adjusted in the before-takeoff check, tightened after the throttle is fully open on takeoff, and adjusted again in the other phases of flight as needed. The knurled edge gives the fingers a grip that does not slip. A workshop example: a pilot wrote that the throttle would not stay in place in the climb. The technician turned the ring to its end and the friction did not increase, understood that the fault was in the throttle control and not in how it was used, and went to the maintenance manual.",
+ "location_ar": "عند قاعدة ساق الخانق ملاصقاً لوجه لوحة الأجهزة، في أسفل الجزء الأوسط فوق الكونسول.",
+ "location_en": "At the base of the throttle shaft against the face of the instrument panel, at the bottom of the center section above the pedestal.",
+ "mesh_nodes": [
+  "friction_lock"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "والمحرك متوقف، أرخِ القفل وحرك الخانق على مداه كله: حركة حرة لا يبقى فيها أثر شد.",
+  "شد القفل بالتدريج وجرب: يزيد الثقل شيئاً فشيئاً، ويبقى المقبض حيث تتركه.",
+  "أدر الحلقة في الاتجاهين بالأصابع: لا تعلق ولا تقفز ولا تدور فارغة.",
+  "افحص الحافة المخرشة: لا كسر فيها، ولم تصبح ملساء من الاستعمال.",
+  "القفل جزء من أداة تحكم بالمحرك، والملحق D من Part 43 يطلب فحص هذه الأدوات للتركيب السليم والعمل السليم."
+ ],
+ "inspection_en": [
+  "With the engine stopped, loosen the lock and move the throttle through its full travel: free movement, with no drag left.",
+  "Tighten the lock gradually and try it: the drag increases little by little, and the knob stays where you leave it.",
+  "Turn the ring both ways with your fingers: it does not bind, jump or spin without effect.",
+  "Check the knurled edge: it is not broken and not worn smooth from use.",
+  "The lock is part of an engine control, and Appendix D to Part 43 calls for these controls to be inspected for proper installation and proper operation."
+ ],
+ "pilot_notes_ar": [
+  "في الإقلاع أبقِ يدك على الخانق، وشد القفل بعد القدرة الكاملة بقدر يمنع الزحف فقط.",
+  "أرخِه قبل الاقتراب والهبوط حتى تتحرك يدك بالخانق بسهولة ودقة.",
+  "إن نقصت الدورات وحدها فانظر أولاً إلى موضع الخانق وقفله."
+ ],
+ "pilot_notes_en": [
+  "On takeoff keep your hand on the throttle, and after full power tighten the lock only enough to stop the creep.",
+  "Loosen it before the approach and landing so your hand can move the throttle easily and precisely.",
+  "If the engine speed drops by itself, first look at the position of the throttle and its lock."
+ ],
+ "related": [
+  "throttle_control",
+  "mixture_control",
+  "fuel_air_control_unit",
+  "instrument_panel",
+  "center_pedestal"
+ ],
+ "lessons": [
+  "P101",
+  "P019",
+  "P074",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-13 to 7-14 (Figure 7-2), 7-28; Section 4, pp. 4-17, 4-30"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريقة ضغط الحلقة على ساق الخانق من الداخل.",
+   "reason": "الدليل يصف الحلقة واتجاه دورانها ولا يصف ما بداخلها؛ لم تُذكر في النص، وتُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "إرخاء القفل قبل الاقتراب والهبوط.",
+   "reason": "نصيحة مستنتجة من فقرة الدليل عن إعادة الضبط حسب الحاجة؛ لا يذكر الدليل مرحلة الهبوط بالاسم."
+  },
+  {
+   "claim_ar": "قطر الحلقة وعدد أسنان التخريش على المجسم.",
+   "reason": "في صورة اللوحة حلقة معدنية لامعة مخرشة عند قاعدة الساق، ولا مقاس لها في الدليل؛ رُسمت بالنسبة إلى ما حولها."
+  }
+ ]
+}

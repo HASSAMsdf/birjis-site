@@ -1,0 +1,110 @@
+{
+ "id": "cabin_placards",
+ "no": 214,
+ "section": 1,
+ "group": "S",
+ "ata": "11",
+ "name_ar": "لوحات التنبيه في المقصورة",
+ "name_en": "Cabin placards",
+ "function_ar": "كتابات ثابتة في المقصورة تعرض حدود التشغيل والتحذيرات حيث يحتاجها الطيار والركاب.",
+ "function_en": "Fixed written notices in the cabin that show operating limits and warnings where the pilot and passengers need them.",
+ "description_ar": "لوحات التنبيه في المقصورة (Cabin placards, ATA 11) كتابات صغيرة، لكنها جزء من وثائق الطائرة: لوحات الحدود منها يحدد نصها ومكانها قسم الحدود في دليل الطيران، ومخالفتها مخالفة لحد تشغيلي. في 172S لوحة أمام نظر الطيار تلخص المناورات وأنواع الطيران المسموح بها، ولوحة فوق شاشة الطيران الرئيسية فيها سرعة المناورة، ولوحة في أعلى الجزء الأيمن تمنع التدخين. وإلى يسار الشاشة كتلتا تحذير: واحدة عن خلو الوقود من الماء والشوائب، وواحدة عن قفل المقعد قبل الحركة. وهناك لوحات بعيدة عن لوحة الأجهزة: على محدد الوقود، وعند مؤشر القلابات، وفي حجرة الأمتعة، وعلى قفل المقود، وبطاقة تصحيح البوصلة. رُسمت على المجسم كتلتا التحذير وسرعة المناورة ومنع التدخين، والخطوط عليها ترمز إلى الكتابة ولا تُقرأ. وغياب اللوحة عيب لا مسألة شكل. مثال من الفحص: وجد فني أن لوحة سرعة المناورة زالت بعد تنظيف اللوحة. لم يكتب بديلاً بخط يده، بل طلب اللوحة الصحيحة بنصها من كتالوج القطع قبل إعادة الطائرة إلى الخدمة.",
+ "description_en": "The cabin placards (ATA 11) are small notices, but they are part of the airplane's documents: for the limitation placards, the text and the place are set in the limitations section of the flight manual, and going against them is going against an operating limit. In the 172S, a placard in full view of the pilot sums up the maneuvers and the kinds of flight permitted, a placard above the primary flight display gives the maneuvering speed, and a placard on the upper right section prohibits smoking. To the left of the display are two blocks of warnings: one about keeping water and contaminants out of the fuel, and one about locking the seat before moving. There are others away from the instrument panel: on the fuel selector, at the flap indicator, in the baggage compartment, on the control lock, and the compass correction card. On the model the two warning blocks, the maneuvering speed and the smoking placard are drawn, and the lines on them stand for writing and cannot be read. A missing placard is a defect, not a matter of looks. An inspection example: a technician found that the maneuvering speed placard had come off when the panel was cleaned. He did not write a replacement by hand, but ordered the right placard with its text from the parts catalog before returning the airplane to service.",
+ "location_ar": "على لوحة الأجهزة: إلى يسار شاشة الطيران الرئيسية، وفوقها، وفي أعلى الجزء الأيمن؛ وغيرها موزع في المقصورة.",
+ "location_en": "On the instrument panel: to the left of the primary flight display, above it, and on the upper right section; others are spread around the cabin.",
+ "mesh_nodes": [
+  "cabin_placards"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "قارن اللوحات الموجودة بقائمة قسم الحدود في دليل طيران الطائرة نفسها: النص والمكان.",
+  "تأكد أنها كلها مقروءة وملتصقة، ولا يغطيها جهاز أو ملصق آخر.",
+  "بعد أي تعديل أو جهاز جديد اسأل هل يطلب لوحة جديدة، وهل ركبت.",
+  "نظفها بقماش ناعم بلا مذيب قوي يمحو الحبر."
+ ],
+ "inspection_en": [
+  "Compare the placards present with the list in the limitations section of this airplane's own flight manual: text and place.",
+  "Make sure all of them are legible and stuck down, and not covered by a device or another label.",
+  "After any modification or new equipment ask whether it requires a new placard, and whether it was installed.",
+  "Clean them with a soft cloth and no strong solvent that removes the ink."
+ ],
+ "pilot_notes_ar": [
+  "اقرأ اللوحة التي أمامك في كل طائرة جديدة عليك قبل أول رحلة.",
+  "لوحة ناقصة أو غير مقروءة تُسجل عيباً قبل الطيران، فقد تكون شرطاً لصلاحية الطائرة.",
+  "إن اختلف رقم على لوحة عن ذاكرتك فاللوحة ودليل طائرتك هما المرجع."
+ ],
+ "pilot_notes_en": [
+  "Read the placard in front of you in every airplane that is new to you before the first flight.",
+  "A missing or illegible placard is recorded as a defect before flight, because it may be a condition of airworthiness.",
+  "If a number on a placard differs from your memory, the placard and your airplane's manual are the reference."
+ ],
+ "related": [
+  "instrument_panel",
+  "pfd_screen",
+  "fuel_cap_placard",
+  "fuel_selector_valve",
+  "control_lock",
+  "magnetic_compass",
+  "baggage_compartment"
+ ],
+ "lessons": [
+  "E025",
+  "P004",
+  "P005",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, pp. 2-20 to 2-23; Section 7, p. 7-13 (Figure 7-2)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9, p. 9-4"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-5"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان لوحة الحدود العامة على لوحة الأجهزة.",
+   "reason": "الدليل يقول «أمام نظر الطيار كاملاً» ولا يحدد موضعها، ولا تظهر مقروءة في صورة اللوحة، فلم تُرسم على المجسم؛ تُطابق مع الطائرة."
+  },
+  {
+   "claim_ar": "كتلتا التحذير إلى يسار الشاشة: الوقود والمقعد.",
+   "reason": "من صورة اللوحة في الدليل، وكتابتهما مقروءة جزئياً، ولا تردان في قائمة لوحات القسم 2؛ يُطابق نصهما مع الطائرة."
+  },
+  {
+   "claim_ar": "مقاسات اللوحات الثلاث وعدد الأسطر عليها.",
+   "reason": "لا مقاس لها في الدليل؛ رُسمت بما تسعه اللوحة حولها."
+  },
+  {
+   "claim_ar": "نصوص اللوحات في طائرات NXi.",
+   "reason": "المرجع دليل NAV III الأقدم؛ يُطابق مع قسم الحدود في POH الطائرة نفسها."
+  }
+ ]
+}

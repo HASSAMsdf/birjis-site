@@ -1,0 +1,100 @@
+{
+ "id": "ptt_switch",
+ "no": 244,
+ "section": 1,
+ "group": "T",
+ "ata": "23",
+ "name_ar": "زر الإرسال",
+ "name_en": "Push-to-talk switch",
+ "function_ar": "زر على كل عجلة تحكم: يضغطه الطيار أو من يجلس في المقعد الأمامي ليتكلم على الراديو، ويتركه ليسمع.",
+ "function_en": "A button on each control wheel: the pilot or the person in the front seat presses it to talk on the radio, and releases it to listen.",
+ "description_ar": "زر الإرسال (Push-to-talk switch, ATA 23) يبقي يد الطيار على العجلة وهو يتكلم. على كل عجلة زر واحد: في عجلة الطيار عند رأس القرن الأيسر، وفي العجلة الثانية عند رأس القرن الأيمن. والحديث بين السماعات داخل المقصورة لا يحتاج الزر، لأن الميكروفونات تعمل بالصوت؛ أما الإرسال على أجهزة COM فيحتاجه، ولا يرسل بهذا الزر إلا من يجلس في أحد المقعدين الأماميين. واللاقط اليدوي له زر خاص به. والتردد الواحد يتسع لمتكلم واحد في كل لحظة: من يضغط أثناء كلام غيره يشوش عليه ويضيع نداءه هو أيضاً. وأسوأ أعطال الزر أن يبقى مضغوطاً: يرسل الراديو بلا توقف فيُغلق التردد على الجميع، ويسمى ذلك stuck mike. مثال: لم يعد طالب يسمع أحداً على التردد مع أن الصوت مرفوع. كان الزر عالقاً في رأس القرن والراديو يرسل طوال الوقت؛ حرره فعادت الأصوات، ثم كتب الملاحظة للصيانة بدل أن ينساها.",
+ "description_en": "The push-to-talk switch (ATA 23) keeps the pilot's hand on the wheel while talking. Each wheel has one button: on the pilot's wheel at the head of the left horn, and on the other wheel at the head of the right horn. Talking between headsets inside the cabin does not need the button, because the microphones are voice-activated; transmitting on the COM radios does need it, and only the people in the two front seats can transmit with it. The hand microphone has a button of its own. One frequency has room for one speaker at a time: pressing while someone else is talking jams that call and wastes your own. The worst fault of the button is staying pressed: the radio transmits without stopping and the frequency is blocked for everyone; this is called a stuck mike. An example: a student could no longer hear anyone on the frequency although the volume was up. The button was stuck in the head of the horn and the radio was transmitting the whole time; he freed it and the voices came back, and then he wrote it up for maintenance instead of forgetting it.",
+ "location_ar": "على عجلتي التحكم: عند رأس القرن الأيسر في عجلة الطيار، وعند رأس القرن الأيمن في عجلة المقعد الأمامي الأيمن.",
+ "location_en": "On both control wheels: at the head of the left horn on the pilot's wheel, and at the head of the right horn on the right front seat's wheel.",
+ "mesh_nodes": [
+  "ptt_switch"
+ ],
+ "camera": {
+  "pos": [
+   0.9,
+   1.36,
+   -0.01
+  ],
+  "target": [
+   0.77,
+   1.23,
+   0.37
+  ]
+ },
+ "explode": [
+  0.09,
+  0.03,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط كل زر واتركه عدة مرات: يتحرك بوضوح ويعود وحده، ولا يبقى مضغوطاً.",
+  "جرب الإرسال من العجلتين واحدة بعد الأخرى بنداء قصير على تردد مسموح به، واسأل عن وضوح الصوت.",
+  "افحص تثبيت الزر في رأس القرن: لا يدور ولا يغوص، ولا شق حوله.",
+  "افحص أسلاكه على طول العمود المتحرك: لا احتكاك ولا شد عند نهايات الحركة.",
+  "إن لم يرسل زر العجلة فجرب اللاقط اليدوي: إن أرسل الراديو به فابحث عن العطل في الزر أو أسلاكه أو السماعة قبل الراديو."
+ ],
+ "inspection_en": [
+  "Press and release each button several times: it moves clearly, comes back by itself, and does not stay pressed.",
+  "Try transmitting from the two wheels one after the other with a short call on a permitted frequency, and ask how clear the voice is.",
+  "Check that the button is firm in the head of the horn: it does not turn or sink in, and there is no crack around it.",
+  "Check its wires along the moving column: no rubbing, and no pulling at the ends of travel.",
+  "If the wheel button does not transmit, try the hand microphone: if the radio transmits with it, look for the fault in the button, its wires or the headset before the radio."
+ ],
+ "pilot_notes_ar": [
+  "استمع أولاً، ورتب ما ستقوله، ثم اضغط وانتظر لحظة قبل الكلمة الأولى حتى لا تضيع.",
+  "بعد ترك الزر انتظر قليلاً قبل أن تكرر النداء: قد يكون المراقب يكتب أو يرسل على تردد آخر.",
+  "إن صمت التردد على غير العادة فتحقق من الصوت والتردد، ثم من أن الزر ليس عالقاً."
+ ],
+ "pilot_notes_en": [
+  "Listen first, arrange what you will say, then press and wait a moment before the first word so it is not lost.",
+  "After releasing the button, wait a little before repeating the call: the controller may be writing or transmitting on another frequency.",
+  "If the frequency goes unusually quiet, check the volume and the frequency, and then check that the button is not stuck."
+ ],
+ "related": [
+  "control_wheel",
+  "audio_panel",
+  "com_antenna",
+  "g1000_displays_gi275"
+ ],
+ "lessons": [
+  "P064",
+  "P032",
+  "P065"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-14 (Figure 7-2), pp. 7-67, 7-68"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-47"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-2-2"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الزر على الوجه الأمامي لرأس القرن كما رُسم على المجسم.",
+   "reason": "الشكل 7-2 يشير إلى رأس القرن الأيسر في عجلة الطيار ورأس القرن الأيمن في العجلة الثانية، والزر نفسه لا يظهر في الصورة؛ الوجه المرسوم اختيار ولم يُذكر في النص."
+  },
+  {
+   "claim_ar": "لون الزر وشكله وحلقته.",
+   "reason": "لا تظهر في الصورة ولا يصفها النص."
+  },
+  {
+   "claim_ar": "تجربة اللاقط اليدوي لعزل العطل.",
+   "reason": "استنتاج من أن اللاقط والعجلة يرسلان على أجهزة COM نفسها؛ ليس إجراءً منشوراً."
+  }
+ ]
+}

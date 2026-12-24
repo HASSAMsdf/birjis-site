@@ -1,0 +1,104 @@
+{
+ "id": "standby_battery_switch",
+ "no": 232,
+ "section": 1,
+ "group": "T",
+ "ata": "24",
+ "name_ar": "مفتاح البطارية الاحتياطية",
+ "name_en": "Standby battery switch",
+ "function_ar": "مفتاح بثلاثة أوضاع يختبر البطارية الاحتياطية، ويهيئها لتغذية الناقل الأساسي، أو يفصلها.",
+ "function_en": "A three-position switch that tests the standby battery, arms it to feed the essential bus, or disconnects it.",
+ "description_ar": "مفتاح البطارية الاحتياطية (Standby battery switch, ATA 24) مفتاح بعتلة وله ثلاثة أوضاع: ARM وOFF وTEST، وإلى يمينه مصباح اختبار أخضر. وضع TEST لا يثبت وحده، بل يمسكه الطيار بيده قبل تشغيل المحرك، ويراقب المصباح: يجب أن يبقى مضيئاً طوال الاختبار، وانطفاؤه يعني أن شحنتها لا تكفي. ثم يضع المفتاح على ARM ويبقى عليه في الطيران كله، فتُشحن البطارية وتكون جاهزة. فإن توقف المولد وفرغت البطارية الرئيسية، غذت الاحتياطية الناقل الأساسي وحده مدة {{fact:elec.stby_batt_min}} على الأقل. وعليه أهم الأجهزة ومنها شاشة الطيران الرئيسية. أما OFF فيفصلها، فلا تُشحن ولا تساعد عند العطل، لذلك لا يُستعمل إلا بعد إيقاف المحرك أو بأمر القائمة. رُسم المفتاح على المجسم في OFF والمصباح مطفأ. مثال من الساحة: نسي طالب المفتاح على ARM بعد الرحلة، فظلت شاشته مضيئة والمفتاح الرئيسي مطفأ. لم يكن عطلاً، بل بطارية احتياطية تُستهلك.",
+ "description_en": "The standby battery switch (ATA 24) is a lever switch with three positions, ARM, OFF and TEST, and a green test lamp to its right. The TEST position does not hold by itself; the pilot holds it by hand before engine start and watches the lamp: it must stay lit through the whole test, and if it goes out the battery does not have enough charge. He then puts the switch to ARM, and it stays there for the whole flight, so the battery is charged and ready. If the alternator stops and the main battery runs down, the standby battery feeds the essential bus only, for at least {{fact:elec.stby_batt_min}}. The most important equipment is on that bus, including the primary flight display. OFF disconnects the battery, so it is neither charged nor able to help in a failure; that is why it is used only after engine shutdown or when the checklist says so. On the model the switch is drawn at OFF with the lamp dark. A ramp example: a student left the switch at ARM after the flight, and his display stayed lit with the master switch off. It was not a fault, but a standby battery being used up.",
+ "location_ar": "في أعلى يسار لوحة المفاتيح أمام الطيار، فوق المفتاح الرئيسي ومفتاح الإلكترونيات.",
+ "location_en": "At the upper left of the switch panel in front of the pilot, above the master and avionics switches.",
+ "mesh_nodes": [
+  "standby_battery_switch"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اختبر الأوضاع الثلاثة: ARM وOFF يثبتان، وTEST يعود وحده حين تتركه.",
+  "راقب المصباح الأخضر في الاختبار كله، وسجّل أي خفوت أو انطفاء.",
+  "تأكد أن ARM وحده يغذي الناقل الأساسي والمفتاح الرئيسي مطفأ، ثم أعده إلى OFF.",
+  "افحص ثبات العتلة والصامولة والأطراف خلف اللوحة؛ حركة جانبية زائدة في المفتاح تنذر بعطله."
+ ],
+ "inspection_en": [
+  "Test the three positions: ARM and OFF hold, and TEST springs back when you let go.",
+  "Watch the green lamp through the whole test, and record any dimming or going out.",
+  "Make sure ARM alone feeds the essential bus with the master switch off, then return it to OFF.",
+  "Check the lever, the nut and the terminals behind the panel; excess side movement in the switch warns of failure."
+ ],
+ "pilot_notes_ar": [
+  "اختبر قبل التشغيل لا بعده، والتزم بالمدة المكتوبة في قائمة طائرتك.",
+  "بعد التشغيل تأكد أن تيار البطارية الاحتياطية يدل على الشحن.",
+  "آخر المفاتيح بعد الرحلة: المفتاح الرئيسي ثم هذا المفتاح على OFF."
+ ],
+ "pilot_notes_en": [
+  "Test before engine start, not after, and keep to the time in your airplane's checklist.",
+  "After engine start make sure the standby battery current shows charging.",
+  "The last switches after the flight: the master switch, then this switch to OFF."
+ ],
+ "related": [
+  "instrument_panel",
+  "master_avionics_switches",
+  "battery",
+  "pfd_screen",
+  "circuit_breaker_panel",
+  "dimmer_knobs"
+ ],
+ "lessons": [
+  "P023",
+  "P097",
+  "P072",
+  "P075",
+  "E091"
+ ],
+ "facts_used": [
+  "elec.stby_batt_min"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-9, 7-13 to 7-14 (Figure 7-2), 7-48 to 7-50; Section 3, pp. 3-15, 3-18; Section 4, pp. 4-12, 4-23"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Electrical system (standby battery)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, para 11-53 (p. 11-16)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب الأوضاع: ARM في الأعلى وOFF في الوسط وTEST في الأسفل.",
+   "reason": "من ترتيب الأسماء في الدليل ومن صورة اللوحة؛ يُطابق مع الطائرة."
+  },
+  {
+   "claim_ar": "مدة عمل البطارية الاحتياطية.",
+   "reason": "القيمة نفسها في القسم 3 من دليل NAV III وفي المصدر التدريبي؛ تُطابق مع POH الطائرة نفسها ومع حال بطاريتها."
+  },
+  {
+   "claim_ar": "تفقد حركة العتلة وثباتها.",
+   "reason": "قاعدة عامة لفحص المفاتيح من دليل الطرق المقبولة؛ فحص هذا المفتاح بعينه من دليل الصيانة."
+  }
+ ]
+}

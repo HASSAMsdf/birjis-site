@@ -1,0 +1,105 @@
+{
+ "id": "alternate_static_knob",
+ "no": 229,
+ "section": 1,
+ "group": "T",
+ "ata": "34",
+ "name_ar": "مقبض المصدر الساكن البديل",
+ "name_en": "Alternate static source control",
+ "function_ar": "مقبض قرب الخانق يُسحب فتأخذ الأجهزة الضغط الساكن من داخل المقصورة إذا انسدت الفتحة الخارجية.",
+ "function_en": "A knob near the throttle that is pulled so the instruments take static pressure from inside the cabin if the outside port is blocked.",
+ "description_ar": "مقبض المصدر الساكن البديل (Alternate static source control, ATA 34) مقبض صغير يُسحب ويُدفع، ومكانه بجانب الخانق. في الطيران العادي يكون مدفوعاً، فتأخذ الأجهزة الضغط الساكن من الفتحة الخارجية على جانب مقدمة الطائرة. فإن انسدت الفتحة أو دخل خطها ماء أو جليد، سحبه الطيار فينفتح صمام يأخذ الضغط من هواء المقصورة. وهذا الضغط أقل قليلاً من ضغط الخارج عادة، فيقرأ مقياس الارتفاع والسرعة أعلى من الحقيقة، ويُظهر مؤشر السرعة الرأسية صعوداً قصيراً ثم يستقر. ويتغير الضغط داخل المقصورة مع فتح النوافذ والتدفئة والتهوية، لذلك يرجع الطيار إلى جدول التصحيح في دليل طائرته. والمقبض يخدم الشاشة والأجهزة الاحتياطية معاً، لأنها تشترك في المصدر نفسه. مثال: بعد غسل الطائرة أقلع طيار، فبقي مقياس الارتفاع على رقم واحد ومؤشر السرعة الرأسية عند الصفر. سحب المقبض فعادت القراءات تتحرك، وعاد إلى المطار. ووجدت الصيانة شريطاً لاصقاً منسياً على الفتحة.",
+ "description_en": "The alternate static source control (ATA 34) is a small push-pull knob next to the throttle. In normal flight it is pushed in, and the instruments take static pressure from the outside port on the side of the forward fuselage. If the port becomes blocked, or water or ice gets into its line, the pilot pulls the knob and a valve opens that takes the pressure from the cabin air. This pressure is usually slightly lower than outside, so the altimeter and the airspeed read higher than actual, and the vertical speed indicator shows a short climb and then settles. The pressure in the cabin changes with open windows, heating and ventilation, so the pilot refers to the correction table in the airplane's manual. The knob serves the display and the standby instruments together, because they share the same source. An example: after the airplane was washed, a pilot took off, and the altimeter stayed on one number and the vertical speed indicator at zero. He pulled the knob, the readings moved again, and he returned to the airport. Maintenance found a forgotten piece of tape over the port.",
+ "location_ar": "في أسفل الجزء الأوسط من لوحة الأجهزة، إلى يسار الخانق مباشرة.",
+ "location_en": "At the bottom of the center section of the instrument panel, just to the left of the throttle.",
+ "mesh_nodes": [
+  "alternate_static_knob"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب المقبض وادفعه: حركة واضحة حتى النهاية في الاتجاهين، ثم اتركه مدفوعاً.",
+  "افحص الصمام خلف اللوحة وأنابيبه: تثبيت سليم، بلا التواء ولا وصلة مرتخية.",
+  "تأكد أن مدخل الصمام داخل المقصورة مفتوح، لا يغطيه عازل ولا غبار.",
+  "بعد أي فك في خط الضغط الساكن يُجرى اختبار التسرب، والمقبض مدفوع ثم مسحوب، حسب دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Pull and push the knob: clear movement to the end both ways; then leave it pushed in.",
+  "Check the valve behind the panel and its tubes: secure mounting, no kinks and no loose fitting.",
+  "Make sure the valve's inlet inside the cabin is open and not covered by insulation or dust.",
+  "After any opening of the static line a leak test is done, with the knob in and then pulled, according to the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "إن ثبت الارتفاع والسرعة الرأسية عند الصفر وأنت تصعد أو تنزل فاشتبه بالمصدر الساكن.",
+  "بعد السحب تذكّر أن الارتفاع الحقيقي أقل من المقروء، وراجع جدول التصحيح.",
+  "في الفحص الخارجي انظر إلى الفتحة الساكنة؛ المقبض علاج للانسداد لا بديل عن الفحص."
+ ],
+ "pilot_notes_en": [
+  "If the altitude freezes and the vertical speed stays at zero while you climb or descend, suspect the static source.",
+  "After pulling it, remember that your actual altitude is lower than indicated, and check the correction table.",
+  "On the walk-around look at the static port; the knob is a remedy for a blockage, not a substitute for the check."
+ ],
+ "related": [
+  "pitot_static",
+  "static_port",
+  "throttle_control",
+  "standby_indicator",
+  "instrument_panel",
+  "pfd_screen"
+ ],
+ "lessons": [
+  "P024",
+  "E094",
+  "P097",
+  "P028"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-11, 7-13 to 7-14 (Figure 7-2), 7-59; Section 3, p. 3-30; Section 4, p. 4-8; Section 5, Figure 5-1 (Sheet 2)"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, pp. 8-2 to 8-3, 8-11"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-13"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لون المقبض وقطره وشكل الصمام خلف اللوحة.",
+   "reason": "الدليل يذكر مكانه وعمله فقط؛ المقبض الداكن بوسطه الفاتح والحلقة المطبوعة حوله من صورة اللوحة، والصمام خلفها شكل عام."
+  },
+  {
+   "claim_ar": "مدخل الهواء للصمام داخل المقصورة.",
+   "reason": "الدليل يقول إن الضغط من داخل المقصورة ولا يحدد مكان المدخل؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "اختبار التسرب بالوضعين.",
+   "reason": "ترتيب الاختبار يؤخذ من دليل الصيانة."
+  }
+ ]
+}

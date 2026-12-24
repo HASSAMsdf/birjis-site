@@ -1,0 +1,100 @@
+{
+ "id": "elt_remote_switch",
+ "no": 237,
+ "section": 1,
+ "group": "T",
+ "ata": "25",
+ "name_ar": "مفتاح جهاز الطوارئ عن بعد",
+ "name_en": "ELT remote switch",
+ "function_ar": "مفتاح بثلاثة أوضاع يتحكم من القمرة بجهاز الطوارئ في مؤخرة الطائرة، وفي وسطه مصباح يضيء حين يبث.",
+ "function_en": "A three-position switch that controls the emergency transmitter in the tail from the cabin, with a lamp in its center that lights when it transmits.",
+ "description_ar": "مفتاح جهاز الطوارئ عن بعد (ELT remote switch, ATA 25) مفتاح متأرجح في أعلى الجزء الأيمن من اللوحة. يصله سلك بجهاز إرسال تحديد الموقع خلف حاجز المقصورة. وله ثلاثة أوضاع. AUTO هو الوضع العادي: الجهاز ساكن، ويبدأ البث وحده إذا أحس بصدمة قوية. وON يشغّله فوراً، للطوارئ أو للاختبار. وRESET يوقف البث ويعيد الجهاز إلى الاستعداد، ثم يُترك المفتاح ليرجع إلى AUTO. وفي وسط المفتاح مصباح أحمر، إن أضاء فالجهاز يبث الآن. وقبل هبوط اضطراري في منطقة نائية يضعه الطيار على ON ولا ينتظر الصدمة. وقد يتلف السلك في الحادث، لذلك يبقى للجهاز نفسه مفتاح على صندوقه. مثال من المطار: بعد هبوط قاسٍ لاحظ طالب أن المصباح الأحمر مضيء. ضغط مدربه RESET ثم تركه يعود إلى AUTO، فانطفأ، وأخبر البرج أن الإشارة كانت بلا قصد حتى لا يبدأ بحث عن طائرة سليمة.",
+ "description_en": "The ELT remote switch (ATA 25) is a rocker switch at the top of the right section of the panel. A cable connects it to the emergency locator transmitter behind the cabin partition. It has three positions. AUTO is the normal one: the unit is silent and starts transmitting by itself if it senses a strong impact. ON starts it at once, for an emergency or for a test. RESET stops the transmission and makes the unit ready again, and the switch is then let go to return to AUTO. In the center of the switch is a red lamp; if it is lit, the unit is transmitting now. Before a forced landing in a remote area the pilot sets it to ON and does not wait for the impact. The cable may be damaged in the accident, so the unit itself still has a switch on its case. An airport example: after a hard landing a student noticed that the red lamp was lit. His instructor pressed RESET and let the switch return to AUTO, the lamp went out, and he told the tower that the signal was unintentional, so that no search would start for a safe airplane.",
+ "location_ar": "في أعلى الجزء الأيمن من لوحة الأجهزة أمام الراكب، بجانب الشاشة متعددة الوظائف مباشرة.",
+ "location_en": "At the top of the right section of the instrument panel in front of the passenger, right beside the multifunction display.",
+ "mesh_nodes": [
+  "elt_remote_switch"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "المفتاح على AUTO والمصباح مطفأ: هذه أول نظرة في كل فحص.",
+  "لا تضغط ON للتجربة؛ الاختبار في وقته المسموح وبخطوات صانع الجهاز، حتى لا يبدأ بحث كاذب.",
+  "في الاختبار الدوري تأكد أن المصباح في المفتاح ومصباح الجهاز نفسه يضيئان معاً وينطفئان معاً.",
+  "افحص السلك وموصله من اللوحة حتى الجهاز في الذيل: لا قرص ولا شد ولا قابس مرتخٍ."
+ ],
+ "inspection_en": [
+  "The switch at AUTO and the lamp dark: this is the first look in every inspection.",
+  "Do not press ON to try it; test only at the permitted time and by the unit manufacturer's steps, so that no false search starts.",
+  "In the periodic test make sure the lamp in the switch and the lamp on the unit itself come on together and go out together.",
+  "Check the cable and its connector from the panel to the unit in the tail: no pinching, no strain and no loose plug."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى المصباح قبل الرحلة وبعد كل هبوط قاسٍ.",
+  "استمع إلى تردد الطوارئ قبل إطفاء الراديو في نهاية الرحلة؛ إن سمعت النغمة فقد يكون جهازك.",
+  "علّم راكبك مكان المفتاح ووضع ON."
+ ],
+ "pilot_notes_en": [
+  "Look at the lamp before the flight and after every hard landing.",
+  "Listen on the emergency frequency before turning off the radio at the end of the flight; if you hear the tone, it may be your unit.",
+  "Show your passenger where the switch is and which position is ON."
+ ],
+ "related": [
+  "elt",
+  "instrument_panel",
+  "elt_antenna",
+  "mfd_screen",
+  "hour_meter"
+ ],
+ "lessons": [
+  "E097",
+  "P098",
+  "P003",
+  "E016"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-12, 7-13 to 7-14 (Figure 7-2), 7-71; Section 9, Supplement 1, pp. S1-4 to S1-11"
+  },
+  {
+   "id": "AIM",
+   "loc": "6-2-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-64 to 11-65"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع الجهاز المركّب وخطوات اختباره.",
+   "reason": "الدليل يصف جهازين قديمين بترددين تناظريين؛ الطائرة قد تحمل جهازاً أحدث بخطوات أخرى، والمرجع ملحق POH الخاص به."
+  },
+  {
+   "claim_ar": "اتجاه الأوضاع على المفتاح: ON في الأعلى وAUTO في الوسط وRESET في الأسفل.",
+   "reason": "RESET مطبوعة تحت المفتاح في صورة اللوحة، والكلمة العليا يحجبها خط الترقيم فاستُنتج أنها ON؛ يُطابق مع الطائرة. على المجسم رُسم المفتاح في الوسط."
+  }
+ ]
+}

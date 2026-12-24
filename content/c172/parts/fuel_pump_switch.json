@@ -1,0 +1,94 @@
+{
+ "id": "fuel_pump_switch",
+ "no": 234,
+ "section": 1,
+ "group": "T",
+ "ata": "28",
+ "name_ar": "مفتاح مضخة الوقود الإضافية",
+ "name_en": "Auxiliary fuel pump switch",
+ "function_ar": "مفتاح يشغّل مضخة الوقود الكهربائية الإضافية لتهيئة المحرك قبل التشغيل، وعند عطل مضخة المحرك.",
+ "function_en": "A switch that runs the electric auxiliary fuel pump, to prime the engine before starting and if the engine-driven pump fails.",
+ "description_ar": "مفتاح مضخة الوقود الإضافية (Auxiliary fuel pump switch, ATA 28) مفتاح بعتلة عليه اسم FUEL PUMP، تشغيله إلى الأعلى. يصل الكهرباء إلى المضخة الكهربائية في خط الوقود، وهي غير المضخة التي يديرها المحرك. وله ثلاثة استعمالات. الأول تهيئة المحرك البارد: يشغّله الطيار ثواني قليلة والخليط مفتوح حتى يثبت تدفق الوقود، ثم يعيد الخليط إلى القطع ويطفئه. والثاني تخفيف بخار الوقود في الجو الحار حين يتذبذب التدفق. والثالث أهمها: إن تعطلت مضخة المحرك في الطيران هبط التدفق ثم القدرة، فيشغّله الطيار فوراً لتعود. ولا يلزم تشغيله في الإقلاع والهبوط العاديين. وتركه مشغّلاً والمحرك واقف والخليط مفتوح يُغرق المحرك بالوقود. رُسم على المجسم مطفأً. مثال من الساحة: شغّل طالب المضخة وتحدث مع زميله، ثم حاول تشغيل المحرك فلم يعمل، وبدأ الوقود يقطر تحته. أطفأ المدرب المضخة، وابتعدوا عن الوقود المنسكب قبل أي محاولة أخرى.",
+ "description_en": "The auxiliary fuel pump switch (ATA 28) is a lever switch marked FUEL PUMP; up is on. It sends power to the electric pump in the fuel line, which is not the pump driven by the engine. It has three uses. The first is to prime a cold engine: the pilot turns it on for a few seconds with the mixture open until the fuel flow is steady, then returns the mixture to cutoff and turns it off. The second is to reduce fuel vapor in hot weather when the flow fluctuates. The third is the most important: if the engine-driven pump fails in flight, the flow drops and then the power, and the pilot turns this switch on at once to bring them back. It is not needed for a normal takeoff or landing. Leaving it on with the engine stopped and the mixture open floods the engine with fuel. On the model it is drawn off. A ramp example: a student turned the pump on and talked with a colleague, then tried to start the engine; it would not run, and fuel began to drip under it. The instructor turned the pump off, and they moved away from the spilled fuel before any other attempt.",
+ "location_ar": "في لوحة المفاتيح أمام الطيار، في الصف الثاني تحت مفاتيح الأضواء، إلى يسار مفتاح تسخين بيتو.",
+ "location_en": "On the switch panel in front of the pilot, in the second row under the light switches, to the left of the pitot heat switch.",
+ "mesh_nodes": [
+  "fuel_pump_switch"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل المفتاح لحظة والخليط مقطوع: يُسمع صوت المضخة ويظهر أثرها، ثم أطفئه.",
+  "تأكد أن المضخة تتوقف فعلاً حين ترجع العتلة إلى OFF؛ مفتاح تالف من الداخل قد يبقى موصولاً.",
+  "افحص القاطع الخاص بها والأطراف خلف اللوحة: لا سخونة ولا ارتخاء.",
+  "ابحث عن أي أثر وقود حول المضخة وخطوطها بعد كل تشغيل للاختبار."
+ ],
+ "inspection_en": [
+  "Turn the switch on for a moment with the mixture at cutoff: the pump is heard and its effect is seen; then turn it off.",
+  "Make sure the pump really stops when the lever returns to OFF; a switch that has failed inside may stay connected.",
+  "Check its circuit breaker and the terminals behind the panel: no heat and no looseness.",
+  "Look for any trace of fuel around the pump and its lines after each test run."
+ ],
+ "pilot_notes_ar": [
+  "في التهيئة عينك على مؤشر التدفق، ويدك لا تترك المفتاح حتى تطفئه.",
+  "هبوط مفاجئ في التدفق مع فقد القدرة والوقود كافٍ: شغّل المضخة فوراً ثم اهبط في أقرب مكان مناسب.",
+  "قبل الإقلاع تأكد أنه على OFF."
+ ],
+ "pilot_notes_en": [
+  "While priming, keep your eyes on the fuel flow and your hand at the switch until you turn it off.",
+  "A sudden drop in fuel flow with loss of power and enough fuel: turn the pump on at once, then land as soon as practical.",
+  "Before takeoff make sure it is at OFF."
+ ],
+ "related": [
+  "instrument_panel",
+  "aux_fuel_pump",
+  "engine_fuel_pump",
+  "mixture_control",
+  "fuel_air_control_unit",
+  "circuit_breaker_panel",
+  "light_switches"
+ ],
+ "lessons": [
+  "E076",
+  "P072",
+  "P020",
+  "P095"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-10, 7-13 to 7-14 (Figure 7-2), 7-39 to 7-41; Section 4, pp. 4-13, 4-26; Section 3, pp. 3-7, 3-32"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, para 11-53 (p. 11-16)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع المفتاح أول الصف الثاني إلى يسار مفتاح تسخين بيتو.",
+   "reason": "في صورة اللوحة يحجبه المقود، ولا يذكر النص موضعه بين جيرانه؛ يُطابق مع الطائرة."
+  },
+  {
+   "claim_ar": "صوت المضخة وطريقة اختبارها على الأرض.",
+   "reason": "خطوة عامة؛ إجراء الاختبار وشروط السلامة من دليل الصيانة."
+  }
+ ]
+}

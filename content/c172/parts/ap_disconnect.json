@@ -1,0 +1,103 @@
+{
+ "id": "ap_disconnect",
+ "no": 245,
+ "section": 1,
+ "group": "T",
+ "ata": "22",
+ "name_ar": "زر فصل الطيار الآلي",
+ "name_en": "Autopilot disconnect switch",
+ "function_ar": "زر على القرن الأيسر لعجلة الطيار يفصل الطيار الآلي، ويقطع الموازنة الكهربائية ما دام مضغوطاً.",
+ "function_en": "A button on the left horn of the pilot's wheel that disengages the autopilot, and interrupts the electric trim for as long as it is held down.",
+ "description_ar": "زر فصل الطيار الآلي (Autopilot disconnect switch, ATA 22) أقصر طريق لتعود الطائرة إلى يد الطيار. يقف على السطح العلوي للقرن الأيسر في عجلة الطيار، أمام مفتاح الموازنة الكهربائية، فتجده اليد وهي ممسكة بالعجلة. ويسميه ملحق الطيار الآلي A/P DISC/TRIM INT، والاسم يشرح عملين: ضغطة تفصل الطيار الآلي، والاستمرار في الضغط يقطع تغذية الموازنة الكهربائية. ولا يحدث الفصل في صمت: تُسمع نغمة قصيرة ويومض الحرفان AP. وقيمته الكبرى عند الخلل: إن تحركت العجلة أو الموازنة وحدها فأمسك العجلة بقوة، واضغط الزر وأبقه مضغوطاً، ووازن باليد من عجلة الموازنة، ثم افتح قاطع الطيار الآلي. من يترك الزر قبل فتح القاطع يعيد التغذية إلى موازنة معطلة. مثال: في الفحص على الأرض ضغط طالب الزر فانفصل الطيار الآلي، لكنه لم يسمع النغمة. لم يعدّ الفحص ناجحاً وأبلغ الصيانة، لأن الفصل وصوته يُفحصان معاً.",
+ "description_en": "The autopilot disconnect switch (ATA 22) is the shortest way for the airplane to come back to the pilot's hand. It stands on the top face of the left horn of the pilot's wheel, ahead of the electric trim switch, so the hand finds it while holding the wheel. The autopilot supplement calls it A/P DISC/TRIM INT, and the name explains two jobs: a press disengages the autopilot, and keeping it pressed interrupts the power of the electric trim. The disconnect is not silent: a short tone is heard and the letters AP flash. Its greatest value is during a malfunction: if the wheel or the trim moves by itself, hold the wheel firmly, press the button and keep it pressed, trim by hand with the trim wheel, and then open the autopilot circuit breaker. Releasing the button before the breaker is open gives power back to a faulty trim. An example: during the ground check a student pressed the button and the autopilot disengaged, but he did not hear the tone. He did not count the check as passed and told maintenance, because the disconnect and its sound are checked together.",
+ "location_ar": "على السطح العلوي للقرن الأيسر في عجلة الطيار، أمام مفتاح الموازنة الكهربائية. ولا زر مثله على عجلة المقعد الأيمن في صورة الدليل.",
+ "location_en": "On the top face of the left horn of the pilot's wheel, ahead of the electric trim switch. The right seat's wheel has no such button in the manual's picture.",
+ "mesh_nodes": [
+  "ap_disconnect"
+ ],
+ "camera": {
+  "pos": [
+   0.43,
+   1.5,
+   -0.29
+  ],
+  "target": [
+   0.76,
+   1.25,
+   -0.37
+  ]
+ },
+ "explode": [
+  -0.08,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "على الأرض وحسب ملحق الطيار الآلي: شغّل الطيار الآلي ثم اضغط الزر، فينفصل ويُسمع صوت الفصل.",
+  "حرّك نصفي مفتاح الموازنة معاً ثم اضغط الزر وأبقه: تقف عجلة الموازنة، ثم تعود إلى الحركة حين تتركه.",
+  "إن ظلت عجلة الموازنة تدور والزر مضغوط فالنظام معطل؛ طبّق ما يقوله الملحق عن فتح القاطع، وسجل العطل.",
+  "افحص الزر نفسه: يعود وحده، ولا يعلق في حلقته، ولا ترتخي اللوحة التي تحمله.",
+  "افحص أسلاكه داخل القرن وعلى طول العمود المتحرك: لا احتكاك ولا شد."
+ ],
+ "inspection_en": [
+  "On the ground, in accordance with the autopilot supplement: engage the autopilot and press the button; it disengages and the disconnect sound is heard.",
+  "Move both halves of the trim switch together, then press the button and hold it: the trim wheel stops, and moves again when you release the button.",
+  "If the trim wheel keeps turning while the button is pressed, the system has failed; do what the supplement says about opening the circuit breaker, and record the fault.",
+  "Check the button itself: it comes back by itself, does not stick in its collar, and the plate that carries it is not loose.",
+  "Check its wires inside the horn and along the moving column: no rubbing and no pulling."
+ ],
+ "pilot_notes_ar": [
+  "اعرف مكانه باللمس قبل الإقلاع، ولا تعتمد على الطيار الآلي في رحلة لم تجرب فيها هذا الزر.",
+  "افصل ويدك ممسكة بالعجلة: قد يكون الطيار الآلي قد حرّك الموازنة، فتحتاج قوة ظاهرة لحظة الفصل.",
+  "احفظ خطوات الخلل من ملحق طائرتك: العجلة، والزر مضغوطاً، والموازنة باليد، ثم القاطع.",
+  "لا يُشغَّل الطيار الآلي ولوحة الصوت معطلة، كما يحدد الملحق: لن تُسمع نغمة الفصل."
+ ],
+ "pilot_notes_en": [
+  "Know its place by touch before takeoff, and do not rely on the autopilot on a flight for which you have not tested this button.",
+  "Disengage with your hand holding the wheel: the autopilot may have moved the trim, and you may need noticeable force at that moment.",
+  "Learn the malfunction steps from your airplane's supplement: the wheel, the button held down, trimming by hand, then the circuit breaker.",
+  "The autopilot is not used with the audio panel inoperative, as the supplement states: the disconnect tone would not be heard."
+ ],
+ "related": [
+  "control_wheel",
+  "trim_wheel_indicator",
+  "audio_panel",
+  "elevator_trim_tab",
+  "g1000_displays_gi275"
+ ],
+ "lessons": [
+  "P034",
+  "P013",
+  "P107"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-14 (Figure 7-2)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 3, pp. S3-6, S3-8 (Figure S3-1), S3-11, S3-15, S3-17, S3-18, S3-24, S3-25, S3-29"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "اللون الأحمر للزر على المجسم.",
+   "reason": "الصورة والرسم في المصدر بلا ألوان؛ اللون من العرف الشائع ولم يُذكر في النص."
+  },
+  {
+   "claim_ar": "نغمة قصيرة ووميض AP عند الفصل، وخطوات الخلل.",
+   "reason": "من ملحق الطيار الآلي في هذه الطبعة من دليل NAV III؛ الطائرات المجهزة بطيار آلي آخر تتبع ملحقها هي، وقد يختلف شكل الإشارة."
+  },
+  {
+   "claim_ar": "ترك الزر قبل فتح القاطع يعيد التغذية إلى الموازنة.",
+   "reason": "مستنتج من خطوات الفحص في الملحق، حيث تعود عجلة الموازنة إلى الحركة عند ترك الزر."
+  }
+ ]
+}

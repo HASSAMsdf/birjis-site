@@ -1,0 +1,101 @@
+{
+ "id": "circuit_breaker",
+ "no": 231,
+ "section": 1,
+ "group": "T",
+ "ata": "24",
+ "name_ar": "قاطع الدائرة",
+ "name_en": "Circuit breaker",
+ "function_ar": "زر يفصل الدائرة وحده إذا زاد التيار عن حده، فيحمي السلك من السخونة، ويُعاد بالدفع.",
+ "function_en": "A button that opens the circuit by itself when the current is too high, protecting the wire from heat, and is reset by pushing it in.",
+ "description_ar": "قاطع الدائرة (Circuit breaker, ATA 24) مفتاح آلي يحمي السلك قبل الجهاز. إن مر تيار أكبر من حده، بسبب قصر أو حمل زائد، فصل الدائرة وبرز زره إلى الخارج، فيراه الطيار ويعرف أي دائرة توقفت. والمصهر يعمل مرة واحدة ثم يُستبدل، أما القاطع فيُعاد بدفع زره. وهو يفصل من الداخل حتى لو أمسك أحد الزر مدفوعاً، فلا فائدة من الضغط عليه. والقاطع المكبّر هنا هو قاطع مجال المولد ALT FIELD، وله عمل إضافي: تفتحه وحدة التحكم بالمولد إن ارتفع الجهد أكثر مما يجب. والقاعدة أن الفصل رسالة: يُعاد القاطع مرة واحدة إذا سمحت القائمة، فإن فصل ثانية بقي مفصولاً حتى تعرف الصيانة السبب. وراء اللوحة جسم صغير وطرفان، يدخل التيار من أحدهما ويخرج من الآخر. مثال من الورشة: قاطع يفصل كل أسبوع. لم يستبدله الفني فوراً، بل تتبع السلك فوجده يحتك بحافة معدنية.",
+ "description_en": "A circuit breaker (ATA 24) is an automatic switch that protects the wire before the equipment. If more current than its limit flows, because of a short circuit or an overload, it opens the circuit and its button pops out, so the pilot sees it and knows which circuit has stopped. A fuse works once and is then replaced, but a breaker is reset by pushing its button. It opens inside even if someone holds the button in, so holding it does nothing. The breaker shown close up here is the alternator field breaker, ALT FIELD, and it has an extra job: the alternator control unit opens it if the voltage rises too high. The rule is that an open breaker is a message: it is reset once if the checklist allows, and if it opens again it stays open until maintenance knows the cause. Behind the panel are a small body and two terminals; the current goes in at one and out at the other. A workshop example: a breaker opened every week. The technician did not replace it at once, but followed the wire and found it rubbing on a metal edge.",
+ "location_ar": "في لوحة القواطع أمام الطيار؛ والمعروض هنا أول قاطع في مجموعة التغذية المتبادلة، في أعلى يسار اللوحة.",
+ "location_en": "In the circuit breaker panel in front of the pilot; the one shown here is the first of the crossfeed group, at the top left of the panel.",
+ "mesh_nodes": [
+  "circuit_breaker"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب القاطع وأعده بلا حمل: حركة واضحة، ويثبت في الوضعين.",
+  "ابحث عن سبب الفصل المتكرر في السلك والجهاز قبل أن تستبدل القاطع.",
+  "افحص الطرفين خلف اللوحة: مشدودان، بلا تغير لون ولا عازل ذائب.",
+  "البديل بالنوع والقيمة نفسيهما من كتالوج القطع؛ قاطع أكبر يترك السلك بلا حماية."
+ ],
+ "inspection_en": [
+  "Pull the breaker and reset it with no load: clear movement, and it stays in both positions.",
+  "Look for the cause of repeated opening in the wire and the equipment before you replace the breaker.",
+  "Check the two terminals behind the panel: tight, with no discoloration and no melted insulation.",
+  "The replacement is the same type and rating, from the parts catalog; a larger breaker leaves the wire unprotected."
+ ],
+ "pilot_notes_ar": [
+  "قاطع بارز في الطيران: اعرف اسمه، وافتح القائمة، ولا تُعده تلقائياً.",
+  "إن فصل ثانية فاتركه، وخفف الأحمال، وفكر في الهبوط.",
+  "بعد إعادة ALT FIELD راقب الجهد وتيار البطارية: هل عاد الشحن؟"
+ ],
+ "pilot_notes_en": [
+  "A breaker popped in flight: find its name, open the checklist, and do not reset it automatically.",
+  "If it opens again, leave it, reduce the loads, and think about landing.",
+  "After resetting ALT FIELD watch the voltage and the battery current: has charging returned?"
+ ],
+ "related": [
+  "circuit_breaker_panel",
+  "alternator_control_unit",
+  "power_distribution_jbox",
+  "master_avionics_switches",
+  "instrument_panel"
+ ],
+ "lessons": [
+  "E092",
+  "E140",
+  "P097",
+  "P023",
+  "E132"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-46 (Figure 7-7), 7-51 to 7-52"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-99 to 9-100"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paras 11-48 to 11-52 (pp. 11-15 to 11-16), 11-104 (p. 11-49)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-31"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل جسم القاطع وطرفيه خلف اللوحة.",
+   "reason": "شكل عام لقاطع يُدفع للإعادة، لا نموذج القطعة المركبة؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "موضع قاطع ALT FIELD أول مجموعة التغذية المتبادلة في أعلى اليسار.",
+   "reason": "من صورة اللوحة ومخطط الكهرباء في دليل NAV III القديم؛ يُطابق مع لوحة الطائرة."
+  }
+ ]
+}

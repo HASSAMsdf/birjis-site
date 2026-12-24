@@ -1,0 +1,112 @@
+{
+ "id": "toe_brake",
+ "no": 247,
+ "section": 1,
+ "group": "T",
+ "ata": "32",
+ "name_ar": "دواسة المكبح العلوية",
+ "name_en": "Toe brake pedal",
+ "function_ar": "الجزء العلوي من دواسة الدفة: ضغطه بمقدمة القدم يكبح العجلة الرئيسية التي في جهته.",
+ "function_en": "The upper part of a rudder pedal: pressing it with the toes brakes the main wheel on its side.",
+ "description_ar": "دواسة المكبح العلوية (Toe brake pedal, ATA 32) ليست دواسة مستقلة، بل الجزء العلوي من دواسة الدفة. ادفع الدواسة كلها فتتحرك دفة الاتجاه؛ واضغط أعلاها بمقدمة القدم فيعمل المكبح. العملان منفصلان، وقد تجمعهما قدم واحدة. والدواسة اليمنى تكبح العجلة اليمنى، واليسرى تكبح اليسرى، فمن يضغط إحداهما أكثر تدور طائرته نحو جهتها. ويمكن الكبح من المقعدين لأن الدواسات مترابطة، أما الأسطوانتان الرئيسيتان فعند دواستي الطيار فقط، ولذلك رُسمت على المجسم وصلة خلف دواستيه وحدهما. والدواسة تخبر القدم بحال المكبح: مقاومة صلبة تعني نظاماً سليماً، ومقاومة رخوة كالإسفنج تعني غالباً هواء في السائل. مثال: كانت الطائرة تنحرف يساراً في كل درج، والعجلة اليسرى أسخن من اليمنى. لم يكن في المكبح عطل؛ كانت قدم الطالب مستندة إلى أعلى الدواسة اليسرى طوال الوقت.",
+ "description_en": "The toe brake pedal (ATA 32) is not a separate pedal but the upper part of a rudder pedal. Push the whole pedal and the rudder moves; press its top with the toes and the brake works. The two actions are separate, and one foot may do both together. The right pedal brakes the right wheel and the left pedal the left wheel, so pressing one more than the other turns the airplane toward that side. Braking is possible from both seats because the pedals are interconnected, but the two master cylinders are at the pilot's pedals only, which is why the model shows a link behind the pilot's two pedals alone. The pedal tells the foot how the brake is: firm resistance means a healthy system, and soft, spongy resistance usually means air in the fluid. An example: the airplane pulled left every time it taxied, and the left wheel was hotter than the right. There was no fault in the brake; the student's foot was resting on the top of the left pedal the whole time.",
+ "location_ar": "أعلى كل دواسة من دواسات الدفة الأربع، أمام المقعدين الأماميين تحت لوحة العدادات.",
+ "location_en": "At the top of each of the four rudder pedals, in front of the two front seats under the instrument panel.",
+ "mesh_nodes": [
+  "toe_brake"
+ ],
+ "camera": {
+  "pos": [
+   0.77,
+   1.07,
+   0.19
+  ],
+  "target": [
+   1.08,
+   0.84,
+   0.36
+  ]
+ },
+ "explode": [
+  -0.16,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط أعلى كل دواسة من المقعدين: مقاومة صلبة ومتقاربة في الجهتين، ولا تهبط ببطء تحت ضغط ثابت.",
+  "اترك الدواسة: يعود جزؤها العلوي كاملاً وحده بلا تعلق.",
+  "عند دواستي الطيار افحص المفصل والوصلة إلى الأسطوانة: لا لعب زائد ولا تآكل، والتأمين في مكانه.",
+  "افحص سطح الدواسة وما حولها: نظيف وغير زلق، ولا تصل إليه السجادة ولا أي غرض سائب.",
+  "ابحث عن سائل على الوصلة وعلى الأرضية تحتها."
+ ],
+ "inspection_en": [
+  "Press the top of each pedal from both seats: the resistance is firm and similar on both sides, and it does not slowly sink under steady pressure.",
+  "Release the pedal: its upper part comes all the way back by itself, without sticking.",
+  "At the pilot's pedals, check the hinge and the link to the cylinder: no excess play, no wear, and the safetying in place.",
+  "Check the surface of the pedal and the area around it: clean and not slippery, with no carpet or loose object reaching it.",
+  "Look for fluid on the link and on the floor below it."
+ ],
+ "pilot_notes_ar": [
+  "أبقِ قدميك أسفل الدواستين حتى تلمس العجلات المدرج: لا يُلمس المدرج والمكبح مضغوط.",
+  "ارفع مقدمة القدم إلى المكبح دون أن تترك ضغط الدفة، واكبح بثبات ونعومة بعد نزول عجلة الأنف.",
+  "إن ضعف الكبح في الدرج فارفع الضغط ثم اضغط بقوة؛ وإن لانت الدواسة فاضخها. ثم أوقف الطائرة واطلب الصيانة.",
+  "إن انزلقت العجلة فخفف الضغط حتى تدور من جديد."
+ ],
+ "pilot_notes_en": [
+  "Keep your feet low on the pedals until the wheels touch the runway: do not touch down with a brake pressed.",
+  "Move your toes up to the brake without releasing rudder pressure, and brake firmly and smoothly after the nosewheel is down.",
+  "If braking gets weaker while taxiing, let up and then press hard; if the pedal goes soft, pump it. Then stop the airplane and call maintenance.",
+  "If a wheel skids, ease the pressure until it turns again."
+ ],
+ "related": [
+  "rudder_pedals",
+  "brake_master_cylinder",
+  "brake_line",
+  "brake_caliper",
+  "disc_brake"
+ ],
+ "lessons": [
+  "P026",
+  "P073",
+  "E060",
+  "E061"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, pp. 13-42, 13-44, 13-51 to 13-53, 13-67"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, pp. 9-9, 9-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الجزء العلوي ومفصله ووصلته إلى الأسطوانة على المجسم.",
+   "reason": "النص يقول إن الكبح بضغط أعلى الدواسة وإن أسطوانة مثبتة على كل من دواستي الطيار، ولا صورة للدواسة في المصادر العامة؛ الشكل والمفصل عامّان ويُطابقان مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "حرارة العجلة اليسرى في المثال.",
+   "reason": "مثال تعليمي لا يستند إلى حادث منشور."
+  },
+  {
+   "claim_ar": "الدواسة لا تهبط ببطء تحت ضغط ثابت.",
+   "reason": "ملاحظة ورشة عامة عن الأسطوانة الرئيسية؛ المصادر العامة تذكر الدواسة الصلبة والرخوة ولا تذكر هذا الهبوط، ويُطابق مع دليل الصيانة."
+  }
+ ]
+}

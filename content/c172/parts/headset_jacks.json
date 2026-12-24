@@ -1,0 +1,108 @@
+{
+ "id": "headset_jacks",
+ "no": 238,
+ "section": 1,
+ "group": "T",
+ "ata": "23",
+ "name_ar": "مقابس سماعة الرأس",
+ "name_en": "Headset jacks",
+ "function_ar": "مقبسان عند كل مقعد لقابسي سماعة الرأس، واحد للصوت وواحد للميكروفون.",
+ "function_en": "Two jacks at each seat for the plugs of a headset, one for the sound and one for the microphone.",
+ "description_ar": "مقابس سماعة الرأس (Headset jacks, ATA 23) مقبسان في كل مقعد من مقاعد الطائرة الأربعة، مركّبان على جدار المقصورة الجانبي قرب المقعد. ولسماعة الطيران قابسان منفصلان: واحد يحمل الصوت إلى الأذنين، وواحد يحمل كلام الميكروفون إلى لوحة الصوت. ومن لوحة الصوت يتوزع الكلام على بقية السماعات، فيتحدث الأربعة معاً دون صياح. والميكروفونات تُفتح بالصوت، أي تعمل حين يتكلم صاحبها وتصمت حين يسكت. أما الكلام على الراديو فللطيار والراكب الأمامي فقط، بزر الإرسال على عجلة القيادة. والقابس نصف المدخل عيب شائع: يسمع الطيار ولا يسمعه أحد، أو تأتيه خشخشة مع كل حركة. مثال من التدريب: قال طالب إن سماعته تالفة لأن المدرب لا يسمعه. أخرج المدرب قابس الميكروفون ثم أدخله حتى النقرة، فعاد الصوت. ابدأ بالقابسين قبل أن تشك في الراديو.",
+ "description_en": "The headset jacks (ATA 23) are two jacks at each of the airplane's four seats, mounted on the cabin side wall near the seat. An aviation headset has two separate plugs: one carries sound to the ears, and the other carries the microphone's speech to the audio panel. From the audio panel the speech goes to the other headsets, so all four people can talk without shouting. The microphones are opened by voice: each works while its user speaks and is silent when he stops. Speaking on the radio, however, is only for the pilot and the front passenger, with the transmit switch on the control wheel. A plug that is only halfway in is a common fault: the pilot hears but nobody hears him, or he gets crackling with every movement. A training example: a student said his headset was broken because the instructor could not hear him. The instructor took the microphone plug out and pushed it in until it clicked, and the voice came back. Start with the two plugs before you suspect the radio.",
+ "location_ar": "على الجدارين الجانبيين للمقصورة، زوج مقابس قرب كل مقعد أمامي وخلفي.",
+ "location_en": "On the two side walls of the cabin, a pair of jacks near each front and rear seat.",
+ "mesh_nodes": [
+  "headset_jacks"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أدخل قابس سماعة تعرف أنها سليمة في كل مقعد: صوت واضح في الاتجاهين، بلا خشخشة عند تحريك القابس.",
+  "افحص صامولة كل مقبس ولوحته: ثابتة على الجدار لا تدور مع القابس.",
+  "انظر إلى الأسلاك خلف الجدار: عازل سليم وربط يمنع الشد.",
+  "ضوضاء مستمرة في كل السماعات تعني غالباً تأريضاً سيئاً لا مقبساً تالفاً."
+ ],
+ "inspection_en": [
+  "Plug a headset you know is good into every seat: clear sound both ways, with no crackle when the plug is moved.",
+  "Check the nut of each jack and its plate: fixed to the wall and not turning with the plug.",
+  "Look at the wires behind the wall: undamaged insulation, and support that prevents strain.",
+  "Constant noise in all the headsets usually means a poor ground, not a bad jack."
+ ],
+ "pilot_notes_ar": [
+  "أدخل القابسين حتى النهاية قبل تشغيل المحرك، وجرب الكلام مع الراكب.",
+  "مرر السلك بعيداً عن الحزام والأذرع ومقبض الباب.",
+  "احمل سماعة احتياطية أو اعرف مكان الميكروفون اليدوي."
+ ],
+ "pilot_notes_en": [
+  "Push both plugs fully in before engine start, and try talking with your passenger.",
+  "Route the cord clear of the belt, the controls and the door handle.",
+  "Carry a spare headset, or know where the hand-held microphone is."
+ ],
+ "related": [
+  "instrument_panel",
+  "audio_panel",
+  "hand_microphone",
+  "ptt_switch",
+  "cabin_speaker"
+ ],
+ "lessons": [
+  "P032",
+  "P097",
+  "P103",
+  "P065"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-67 to 7-68"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-47"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, para 12-9 (pp. 12-3 to 12-4)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع كل زوج على الجدار وارتفاعه على المجسم.",
+   "reason": "دليل NAV III يقول «على الجدار الجانبي» لكل مقعد بلا موضع دقيق، ودليل العدادات التقليدية يضعها على مسند الذراع؛ تُطابق مع الطائرة."
+  },
+  {
+   "claim_ar": "القابسان مختلفان في القطر، والأكبر للصوت.",
+   "reason": "معروف في سماعات الطيران الخفيف ورُسم على المجسم، لكن لا نص له في المراجع التي قُرئت، فلم يُذكر في البطاقة."
+  },
+  {
+   "claim_ar": "نوع السماعات في الطائرات الأحدث.",
+   "reason": "قد يوجد مقبس واحد لسماعة تأخذ طاقتها من الطائرة؛ يُطابق مع تجهيز الطائرة."
+  },
+  {
+   "claim_ar": "التأريض السيئ سبب الضوضاء في كل السماعات.",
+   "reason": "قاعدة عامة في التشخيص، لا من دليل هذه الطائرة."
+  }
+ ]
+}

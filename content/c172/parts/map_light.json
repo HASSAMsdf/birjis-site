@@ -1,0 +1,101 @@
+{
+ "id": "map_light",
+ "no": 248,
+ "section": 1,
+ "group": "T",
+ "ata": "33",
+ "name_ar": "ضوء الخريطة تحت عجلة التحكم",
+ "name_en": "Control wheel map light",
+ "function_ar": "مصباح صغير أسفل عجلة الطيار ينير حضنه ليقرأ الخريطة ليلاً، وشدته بمقبض مخرش بجانبه.",
+ "function_en": "A small lamp under the pilot's wheel that lights the lap for reading a chart at night, with a knurled knob beside it for brightness.",
+ "description_ar": "ضوء الخريطة تحت عجلة التحكم (Control wheel map light, ATA 33) مصباح صغير في السطح السفلي لعجلة الطيار، يوجه ضوءه إلى الأسفل نحو حضن الطيار حيث يضع الخريطة أو لوح الكتابة. وعلى السطح السفلي نفسه، تحت الذراع الأيمن من العجلة، مقبض مخرش يضبط الشدة: مع عقارب الساعة تزيد، وعكسها تقل. وهنا ما يربك الطالب: المقبض وحده لا يضيء المصباح؛ يُشغَّل مفتاح أضواء الملاحة NAV أولاً ثم تُضبط الشدة. والمصباح جزء من العجلة فيتحرك معها، وتتحرك بقعة الضوء كلما أدارها الطيار. والعين تحتاج وقتاً لتعتاد الظلام، فأقل ضوء يكفي للقراءة هو الأفضل. على المجسم رُسم المصباح أسفل مركز العجلة والمقبض إلى يمينه. مثال: قبل رحلة ليلية أدار طالب المقبض فلم يضئ المصباح، فكاد يكتب أنه محترق؛ ثم شغّل مفتاح NAV فأضاء.",
+ "description_en": "The control wheel map light (ATA 33) is a small lamp in the lower surface of the pilot's wheel that shines down toward the pilot's lap, where the chart or kneeboard is. On the same lower surface, under the right arm of the wheel, a knurled knob sets the brightness: clockwise increases it and counterclockwise decreases it. This is what confuses students: the knob alone does not light the lamp; the NAV light switch is turned on first, and then the brightness is adjusted. The lamp is part of the wheel and moves with it, so the patch of light moves whenever the pilot turns the wheel. The eye needs time to get used to the dark, so the least light that is enough for reading is best. On the model, the lamp is drawn under the center of the wheel and the knob to its right. An example: before a night flight a student turned the knob and the lamp did not light, and he almost wrote it up as burned out; then he turned on the NAV switch and it came on.",
+ "location_ar": "على السطح السفلي لعجلة الطيار فقط؛ والمقبض المخرش تحت ذراعها الأيمن.",
+ "location_en": "On the lower surface of the pilot's wheel only; the knurled knob is under its right arm.",
+ "mesh_nodes": [
+  "map_light"
+ ],
+ "camera": {
+  "pos": [
+   0.48,
+   0.8,
+   -0.13
+  ],
+  "target": [
+   0.75,
+   1.1,
+   -0.23
+  ]
+ },
+ "explode": [
+  0,
+  -0.14,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل مفتاح NAV وأدر المقبض على مداه: تزيد الشدة وتقل بتدرج، بلا رفرفة ولا انقطاع.",
+  "افحص عدسة المصباح وتثبيته: نظيفة، غير مكسورة، ولا يهتز المصباح في مكانه.",
+  "إن لم يضئ فابدأ بمفتاح NAV وقاطعه، ثم بالمصباح نفسه: احتراق المصباح هو السبب الأكثر احتمالاً.",
+  "افحص أسلاكه عند خروجها من العجلة وعلى طول العمود المتحرك: لا احتكاك ولا شد."
+ ],
+ "inspection_en": [
+  "Turn on the NAV switch and turn the knob through its range: the brightness increases and decreases gradually, with no flicker and no break.",
+  "Check the lamp's lens and mounting: clean, not broken, and the lamp does not shake in its place.",
+  "If it does not light, start with the NAV switch and its circuit breaker, and then the bulb itself: a burned-out bulb is the most likely cause.",
+  "Check its wires where they leave the wheel and along the moving column: no rubbing and no pulling."
+ ],
+ "pilot_notes_ar": [
+  "جرّبه قبل كل رحلة ليلية، واحمل معه مصباحاً يدوياً: ضوء واحد لا يكفي.",
+  "أبقِ الشدة على أقل ما يكفي للقراءة، وخفّضها قبل أن تعيد نظرك إلى الخارج.",
+  "ضوء أبيض خافت أصلح لقراءة الخريطة من الأحمر، فالأحمر يغيّر ألوانها."
+ ],
+ "pilot_notes_en": [
+  "Try it before every night flight, and carry a flashlight as well: one light is not enough.",
+  "Keep the brightness at the least that is enough for reading, and turn it down before looking outside again.",
+  "A dim white light is better for reading a chart than a red one, because red changes the chart's colors."
+ ],
+ "related": [
+  "control_wheel",
+  "navigation_lights",
+  "dome_light",
+  "circuit_breaker_panel"
+ ],
+ "lessons": [
+  "P093",
+  "E093"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-14 (Figure 7-2), p. 7-56"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-38"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, p. 11-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, p. 17-24"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع المصباح أسفل مركز العجلة على المجسم.",
+   "reason": "الدليل يقول إن المصباح ومقبضه على السطح السفلي لعجلة الطيار، والشكل 7-2 يحدد المقبض وحده تحت الذراع الأيمن؛ موضع المصباح بالضبط غير مثبت."
+  },
+  {
+   "claim_ar": "شكل المصباح وعدسته وحجم المقبض.",
+   "reason": "لا يظهران في الصورة؛ رُسما بشكل عام يناسب الوصف."
+  }
+ ]
+}

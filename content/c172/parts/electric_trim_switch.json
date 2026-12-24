@@ -1,0 +1,107 @@
+{
+ "id": "electric_trim_switch",
+ "no": 246,
+ "section": 1,
+ "group": "T",
+ "ata": "27",
+ "name_ar": "مفتاح الموازنة الكهربائية",
+ "name_en": "Electric trim switch",
+ "function_ar": "مفتاح من نصفين على القرن الأيسر لعجلة الطيار: يُدفع النصفان معاً فيحرك محرك كهربائي موازنة دفة الارتفاع.",
+ "function_en": "A two-piece switch on the left horn of the pilot's wheel: both halves are moved together, and an electric motor moves the elevator trim.",
+ "description_ar": "مفتاح الموازنة الكهربائية (Electric trim switch, ATA 27) نصفان متجاوران في الطرف القريب من الطيار على السطح العلوي للقرن الأيسر. ادفعهما معاً إلى الأمام (DN) فتعمل الموازنة نحو خفض الأنف، واسحبهما معاً إلى الخلف (UP) فتعمل نحو رفعه، واتركهما فيعودان إلى الوسط وتقف. والمحرك يحرك الموازنة نفسها التي تحركها العجلة اليدوية في الكونسول، فترى العجلة تدور معه. ولماذا نصفان؟ لأن نصفاً وحده لا يحرك شيئاً: إن علق واحد أو لمسته اليد خطأ بقيت الموازنة ساكنة. لذلك يُفحص كل نصف وحده أولاً ثم النصفان معاً. واستعمال المفتاح والطيار الآلي يعمل يفصل الطيار الآلي. وهذا التجهيز مرتبط بالطيار الآلي وقد لا تجده في كل 172S، أما العجلة اليدوية فموجودة دائماً. مثال: دفع طالب النصف الأيسر وحده فتحركت عجلة الموازنة، فظنه يعمل جيداً. الصحيح أنه عطل، فالنصف الواحد يجب ألا يحركها.",
+ "description_en": "The electric trim switch (ATA 27) is two halves side by side at the end nearest the pilot on the top face of the left horn. Push both forward together (DN) and the trim runs toward nose down; pull both aft together (UP) and it runs toward nose up; release them and they return to the center and the trim stops. The motor moves the same trim that the manual wheel in the pedestal moves, so you see the wheel turn with it. Why two halves? Because one half alone moves nothing: if one sticks, or the hand touches it by mistake, the trim stays still. That is why each half is first checked alone and then both together. Using the switch while the autopilot is working disengages the autopilot. This equipment goes with the autopilot and you may not find it in every 172S; the manual wheel is always there. An example: a student pushed the left half alone, the trim wheel moved, and he thought it was working well. In fact it was a fault: one half must not move it.",
+ "location_ar": "على السطح العلوي للقرن الأيسر في عجلة الطيار، في الطرف القريب من الطيار، خلف زر فصل الطيار الآلي.",
+ "location_en": "On the top face of the left horn of the pilot's wheel, at the end nearest the pilot, behind the autopilot disconnect button.",
+ "mesh_nodes": [
+  "electric_trim_switch"
+ ],
+ "camera": {
+  "pos": [
+   0.41,
+   1.49,
+   -0.29
+  ],
+  "target": [
+   0.74,
+   1.24,
+   -0.37
+  ]
+ },
+ "explode": [
+  -0.08,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "ادفع كل نصف وحده إلى الأمام ثم اسحبه إلى الخلف: يجب ألا تتحرك عجلة الموازنة.",
+  "حرّك النصفين معاً في كل اتجاه: تدور العجلة في الاتجاه الصحيح، ويرتفع لسان الموازنة عند خفض الأنف وينخفض عند رفعه.",
+  "أثناء الحركة اضغط زر الفصل وأبقه: تقف العجلة حتى تتركه.",
+  "اترك النصفين: يعودان إلى الوسط وحدهما بلا تعلق.",
+  "افحص تثبيت المفتاح في القرن، وأسلاكه على طول العمود المتحرك."
+ ],
+ "inspection_en": [
+  "Push each half alone forward, then pull it aft: the trim wheel must not move.",
+  "Move both halves together in each direction: the wheel turns in the correct direction, and the trim tab goes up for nose down and down for nose up.",
+  "While it is moving, press the disconnect button and hold it: the wheel stops until you release it.",
+  "Release both halves: they return to the center by themselves, without sticking.",
+  "Check the mounting of the switch in the horn, and its wires along the moving column."
+ ],
+ "pilot_notes_ar": [
+  "ثبّت وضع الطائرة بعجلة التحكم أولاً، ثم أزل الضغط عن يدك بلمسات قصيرة على المفتاح.",
+  "إن دارت عجلة الموازنة وأنت لا تلمس المفتاح فأمسك عجلة التحكم، واضغط زر الفصل وأبقه، ثم افتح قاطع الطيار الآلي.",
+  "قبل الإقلاع اضبط الموازنة بالنظر إلى المؤشر عند موضع الإقلاع، لا بعدد اللمسات."
+ ],
+ "pilot_notes_en": [
+  "Hold the airplane's attitude with the control wheel first, and then remove the pressure on your hand with short touches on the switch.",
+  "If the trim wheel turns while you are not touching the switch, hold the control wheel, press the disconnect button and keep it pressed, and then open the autopilot circuit breaker.",
+  "Before takeoff, set the trim by looking at the pointer at the takeoff position, not by counting touches."
+ ],
+ "related": [
+  "control_wheel",
+  "trim_wheel_indicator",
+  "elevator_trim_tab",
+  "trim_tab_pushrod",
+  "elevator"
+ ],
+ "lessons": [
+  "P013",
+  "P107",
+  "E049",
+  "P126",
+  "P034"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-14 (Figure 7-2)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 3, pp. S3-8 (Figure S3-1), S3-11, S3-17, S3-23, S3-24, S3-25"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, p. 3-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "التجهيز مرتبط بالطيار الآلي وقد لا يوجد في كل 172S.",
+   "reason": "قائمة الفحص في الدليل تذكره بعبارة «إن رُكّب»؛ يُطابق مع قائمة تجهيزات الطائرة نفسها."
+  },
+  {
+   "claim_ar": "شكل النصفين وخطوط المسك ولونهما على المجسم.",
+   "reason": "الشكل من رسم الملحق (Figure S3-1) ومن صورة اللوحة؛ لا مقاس ولا لون في المصدر."
+  },
+  {
+   "claim_ar": "لا يتحرك شيء بنصف واحد لحماية الطيار من مفتاح عالق.",
+   "reason": "السلوك من خطوات الفحص في الملحق؛ أما السبب فتفسير تعليمي لا نص منشور."
+  }
+ ]
+}

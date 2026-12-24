@@ -1,0 +1,106 @@
+{
+ "id": "pitot_heat_switch",
+ "no": 235,
+ "section": 1,
+ "group": "T",
+ "ata": "30",
+ "name_ar": "مفتاح تسخين بيتو",
+ "name_en": "Pitot heat switch",
+ "function_ar": "مفتاح يشغّل السخان الكهربائي داخل أنبوب بيتو ليمنع الجليد والرطوبة من سده.",
+ "function_en": "A switch that turns on the electric heater inside the pitot tube to keep ice and moisture from blocking it.",
+ "description_ar": "مفتاح تسخين بيتو (Pitot heat switch, ATA 30) مفتاح بعتلة عليه اسم PITOT HEAT، تشغيله إلى الأعلى. يصل الكهرباء إلى سخان داخل رأس بيتو تحت الجناح الأيسر، وله قاطع خاص به في لوحة القواطع. يشغّله الطيار قبل دخول رطوبة مرئية في جو بارد، كالسحاب والمطر قرب التجمد، لا بعد أن تختفي السرعة. فإن انسد الأنبوب بالجليد أعطى مؤشر السرعة قراءة خاطئة قد تبدو معقولة. والسخان يمنع الجليد عن الأنبوب وحده، ولا يجعل الطائرة صالحة للطيران في التجمد. وهو حمل كهربائي كبير نسبياً، فيُطفأ على الأرض وعند تخفيف الأحمال بعد عطل المولد. والأنبوب يسخن بسرعة إلى حد يحرق الجلد. رُسم المفتاح على المجسم مطفأً. مثال من الفحص الخارجي: شغّل طالب السخان ثم لمس الأنبوب بأصابعه وقبض عليه فاحترقت. الصحيح لمسة خفيفة وسريعة بعد مدة قصيرة، ثم إطفاء المفتاح.",
+ "description_en": "The pitot heat switch (ATA 30) is a lever switch marked PITOT HEAT; up is on. It sends power to a heater inside the pitot head under the left wing, and it has its own breaker in the breaker panel. The pilot turns it on before entering visible moisture in cold air, such as cloud and rain near freezing, not after the airspeed disappears. If the tube is blocked by ice, the airspeed indicator gives a wrong reading that may look reasonable. The heater keeps ice off the tube only; it does not make the airplane fit for flight in icing. It is a fairly large electrical load, so it is turned off on the ground and when loads are reduced after an alternator failure. The tube quickly becomes hot enough to burn skin. On the model the switch is drawn off. A walk-around example: a student turned the heater on, then took hold of the tube with his fingers and burned them. The right way is a light, quick touch after a short time, then the switch off.",
+ "location_ar": "في لوحة المفاتيح تحت شاشة الطيران الرئيسية، في الصف الثاني تحت مفاتيح الأضواء وإلى يمين مفتاح المضخة.",
+ "location_en": "On the switch panel under the primary flight display, in the second row under the light switches and to the right of the fuel pump switch.",
+ "mesh_nodes": [
+  "pitot_heat_switch"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل المفتاح مدة قصيرة وتحقق بحذر أن رأس بيتو يسخن، ثم أطفئه.",
+  "راقب مقياس التيار عند التشغيل: زيادة واضحة في الحمل، ولا زيادة تعني دائرة مقطوعة.",
+  "افحص المفتاح والقاطع والأطراف: هذه دائرة تيارها كبير، والطرف المرتخي فيها يسخن.",
+  "أبعد أغطية الأنبوب قبل أي اختبار؛ غطاء على أنبوب ساخن يذوب ويسده."
+ ],
+ "inspection_en": [
+  "Turn the switch on for a short time and check carefully that the pitot head warms up; then turn it off.",
+  "Watch the ammeter as you turn it on: a clear increase in load; no increase means an open circuit.",
+  "Check the switch, the breaker and the terminals: this circuit carries a high current, and a loose terminal in it heats up.",
+  "Remove the tube's cover before any test; a cover on a hot tube melts and blocks it."
+ ],
+ "pilot_notes_ar": [
+  "شغّله قبل دخول الرطوبة المرئية في البرد، لا بعد ظهور الخلل.",
+  "تسخين بيتو لا يعني إذناً بالطيران في التجمد؛ اخرج منه فوراً.",
+  "أطفئه بعد الهبوط حتى لا يسخن الأنبوب وتُستهلك البطارية."
+ ],
+ "pilot_notes_en": [
+  "Turn it on before entering visible moisture in the cold, not after a problem shows.",
+  "Pitot heat is not permission to fly in icing; leave the icing at once.",
+  "Turn it off after landing so the tube does not overheat and the battery is not used up."
+ ],
+ "related": [
+  "instrument_panel",
+  "pitot_static",
+  "pitot_mast",
+  "circuit_breaker_panel",
+  "light_switches",
+  "fuel_pump_switch"
+ ],
+ "lessons": [
+  "P024",
+  "P049",
+  "P097",
+  "E094",
+  "E035"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-10, 7-13 to 7-14 (Figure 7-2), 7-59; Section 4, pp. 4-6, 4-8; Section 3, p. 3-29 (icing)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-12 to 10-13"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, p. 8-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, para 11-53 (p. 11-16)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قيمة قاطع تسخين بيتو.",
+   "reason": "ملف الحقائق يأخذها من دليل العدادات التقليدية، ودليل NAV III يعطي قيمة أخرى؛ لم تُكتب في البطاقة، وتُقرأ من لوحة القواطع في الطائرة نفسها."
+  },
+  {
+   "claim_ar": "ذوبان غطاء الأنبوب إن شُغّل السخان وهو عليه.",
+   "reason": "تحذير معروف في الورش، ولم يُوجد له نص في المراجع التي قُرئت."
+  },
+  {
+   "claim_ar": "موضع المفتاح الثاني في صفه.",
+   "reason": "من صورة اللوحة، وجاره مفتاح المضخة محجوب فيها بالمقود."
+  }
+ ]
+}

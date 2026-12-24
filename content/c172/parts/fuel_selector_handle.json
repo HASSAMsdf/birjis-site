@@ -1,0 +1,124 @@
+{
+ "id": "fuel_selector_handle",
+ "no": 227,
+ "section": 1,
+ "group": "T",
+ "ata": "28",
+ "name_ar": "مقبض منتقي الوقود",
+ "name_en": "Fuel selector handle",
+ "function_ar": "مقبض عند قاعدة الكونسول الأوسط يُدار إلى LEFT أو RIGHT أو BOTH ليختار الخزان الذي يغذي المحرك.",
+ "function_en": "A handle at the base of the center pedestal that is turned to LEFT, RIGHT or BOTH to choose the tank that feeds the engine.",
+ "description_ar": "مقبض منتقي الوقود (Fuel selector handle, ATA 28) هو ما تلمسه يد الطيار من صمام الانتقاء: الصمام تحت، والمقبض فوق لوحة صغيرة عند قاعدة الكونسول. على اللوحة ثلاث علامات: BOTH في الوسط نحو الأمام، وLEFT إلى اليسار، وRIGHT إلى اليمين. وبجانب كل علامة شرطها: BOTH للإقلاع والهبوط ولكل أوضاع الطيران، وLEFT وRIGHT للطيران المستوي فقط. فاللوحة تجيب عن سؤالين معاً: أي خزان يغذي المحرك الآن، وهل يسمح هذا الموضع بما ستفعله بعد لحظة. والمقبض منخفض وبعيد عن خط النظر، فلا تحكم عليه من الذاكرة: انظر إليه، وأدره حتى تحس بوقفته في الموضع. على المجسم رُسم على BOTH. مثال: بعد الرحلة وضع طالب المقبض على RIGHT كما تطلب قائمة تأمين الطائرة. في اليوم التالي وصل زميله إلى بند المنتقي في القائمة، ولمس المقبض ونظر إليه، فأعاده إلى BOTH قبل التشغيل.",
+ "description_en": "The fuel selector handle (ATA 28) is the part of the selector valve that the pilot's hand touches: the valve is below, and the handle is above a small plate at the base of the pedestal. The plate has three marks: BOTH in the middle toward the front, LEFT on the left, and RIGHT on the right. Beside each mark is its condition: BOTH for takeoff, landing and all flight attitudes, and LEFT and RIGHT for level flight only. So the plate answers two questions together: which tank feeds the engine now, and whether this position allows what you are about to do. The handle is low and away from the line of sight, so do not judge it from memory: look at it, and turn it until you feel it stop in the position. On the model it is drawn at BOTH. An example: after a flight a student set the handle to RIGHT, as the checklist for securing the airplane asks. The next day a colleague came to the selector item in the checklist, touched the handle and looked at it, and set it back to BOTH before starting.",
+ "location_ar": "عند قاعدة الكونسول الأوسط بين المقعدين الأماميين، تحت مقبض قطع الوقود.",
+ "location_en": "At the base of the center pedestal between the two front seats, below the fuel shutoff control.",
+ "mesh_nodes": [
+  "fuel_selector_handle"
+ ],
+ "camera": {
+  "pos": [
+   0.32,
+   1.04,
+   0
+  ],
+  "target": [
+   0.54,
+   0.68,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.22,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك المقبض وهزه برفق: لا لعب بينه وبين ساق الصمام، فمقبض ينزلق على ساقه يشير إلى موضع والصمام في موضع آخر.",
+  "أدره إلى المواضع الثلاثة: يقف أمام العلامة تماماً بوقفة محسوسة، لا بينها وبين جارتها.",
+  "اقرأ اللوحة: كل موضع وشرطه واضحان. لا تُقبل لوحة لا تُقرأ ولا مقبض بلا وقفات.",
+  "لا تُجبر مقبضاً متيبساً: يُفحص الصمام حسب دليل الصيانة.",
+  "انظر حول اللوحة: بقعة أو رائحة وقود تعني تسرباً يُبحث عن مصدره تحتها."
+ ],
+ "inspection_en": [
+  "Hold the handle and shake it gently: no play between it and the valve stem, because a handle that slips on its stem points to one position while the valve is in another.",
+  "Turn it to the three positions: it stops exactly at the mark with a stop you can feel, not between one mark and the next.",
+  "Read the plate: each position and its condition are clear. A plate that cannot be read, or a handle without detents, is not acceptable.",
+  "Do not force a stiff handle: the valve is checked in accordance with the maintenance manual.",
+  "Look around the plate: a fuel stain or smell means a leak, and its source is looked for below."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع وقبل الهبوط انظر إليه والمسه: BOTH.",
+  "إن ثقل أحد الجناحين في طيران طويل فأدره إلى خزان الجناح الأثقل حتى يخف، ثم أعده إلى BOTH.",
+  "إن فقد المحرك قدرته فالمنتقي من أول ما يُفحص: هبوط اضطراري كثير كان سببه منتقٍ على خزان فارغ وفي الآخر وقود وافر.",
+  "عند التزود بالوقود وعند ترك الطائرة ضعه على LEFT أو RIGHT ليقل انتقال الوقود بين الخزانين."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff and before landing, look at it and touch it: BOTH.",
+  "If one wing gets heavy on a long flight, turn it to the tank in the heavier wing until it gets lighter, and then back to BOTH.",
+  "If the engine loses power, the selector is among the first things to check: many emergency landings were caused by a selector on an empty tank while the other had plenty of fuel.",
+  "When refueling and when leaving the airplane, set it to LEFT or RIGHT to reduce the fuel moving between the tanks."
+ ],
+ "related": [
+  "fuel_selector_valve",
+  "fuel_shutoff_valve",
+  "fuel_tank",
+  "center_pedestal",
+  "fuel_selector_drain"
+ ],
+ "lessons": [
+  "P020",
+  "E074",
+  "P072",
+  "P095"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-12, p. 7-14 (Figure 7-2), p. 7-42"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, pp. 2-16, 2-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8, 4-12, 4-16, 4-23"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, p. 9-29"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-26"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أي طرفي المقبض هو المؤشر، وقد رُسم الطرف الطويل نحو العلامة.",
+   "reason": "صورة اللوحة تُظهر مقبضاً بطرف طويل وآخر قصير، ولا نص يحدد المؤشر؛ لم يُذكر في النص."
+  },
+  {
+   "claim_ar": "لون المقبض الفاتح ولون اللوحة الداكن على المجسم.",
+   "reason": "الصورة رمادية؛ الدرجة من الصورة واللون نفسه غير مثبت."
+  },
+  {
+   "claim_ar": "مقبض ينزلق على ساقه يشير إلى موضع غير موضع الصمام.",
+   "reason": "ملاحظة ورشة عامة؛ لا تستند إلى نشرة محددة لهذا الطراز."
+  },
+  {
+   "claim_ar": "طريق خطي الوقود على المجسم من الجناحين إلى جانبي الصمام: داخل جدار القمرة أمام الباب ثم تحت الأرضية.",
+   "reason": "مخطط الوقود (الشكل 7-6 في دليل NAV III، ص 7-40) يُظهر الخطين يدخلان الصمام من جانبيه، ولا مصدر عام يبين طريقهما الحقيقي في الجدار؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

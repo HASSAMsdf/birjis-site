@@ -1,0 +1,101 @@
+{
+ "id": "dimmer_knobs",
+ "no": 236,
+ "section": 1,
+ "group": "T",
+ "ata": "33",
+ "name_ar": "مقابض شدة إضاءة اللوحة",
+ "name_en": "Panel lighting dimmers",
+ "function_ar": "أربعة مقابض دوارة تضبط شدة إضاءة المفاتيح والقواطع والكونسول والشاشات والأجهزة الاحتياطية.",
+ "function_en": "Four rotary knobs that set the brightness of the switch and breaker panels, the pedestal, the displays and the standby instruments.",
+ "description_ar": "مقابض شدة إضاءة اللوحة (Panel lighting dimmers, ATA 33) أربعة مقابض في إطار واحد عليه كلمة DIMMING. واحد للوحتي المفاتيح والقواطع SW/CB PANELS، وواحد لمصباحي الكونسول PEDESTAL، وواحد للأجهزة الاحتياطية والبوصلة STDBY IND، وواحد للشاشات ولوحة الصوت AVIONICS. تدور مع عقارب الساعة فيزيد الضوء، وعكسها فيقل حتى ينطفئ. ومقبض الشاشات يختلف: آخر دورانه عكس عقارب الساعة لا يطفئ الشاشات، بل يتركها تضبط نفسها بخلايا تقيس ضوء المقصورة، وهذا وضعها المعتاد نهاراً. وفي الليل يديره الطيار مع عقارب الساعة فيتولى الضبط بيده. والقاعدة ليلاً: أقل ضوء تقرأ به بوضوح، لأن العين تحتاج وقتاً لتعتاد الظلام، والضوء القوي ينعكس على الزجاج. مثال من رحلة ليلية: رأى الطالب شاشته ساطعة جداً فأدار مقبضها عكس عقارب الساعة حتى النهاية ليطفئها، فلم تنطفئ. هذا هو الوضع الآلي؛ والصحيح أن يديره قليلاً مع عقارب الساعة.",
+ "description_en": "The panel lighting dimmers (ATA 33) are four knobs in one frame marked DIMMING. One is for the switch and breaker panels, SW/CB PANELS; one for the two pedestal lights, PEDESTAL; one for the standby instruments and the compass, STDBY IND; and one for the displays and the audio panel, AVIONICS. Turning clockwise gives more light, and turning the other way gives less until it goes out. The displays' knob is different: the end of its counterclockwise travel does not turn the displays off but lets them adjust themselves with cells that measure the cabin light, and this is their usual setting by day. At night the pilot turns it clockwise and takes over the adjustment by hand. The rule at night is the least light you can read clearly, because the eye needs time to adapt to the dark and strong light reflects on the windshield. A night flight example: the student found his display too bright and turned its knob counterclockwise to the end to turn it off, but it did not go out. That is the automatic setting; the right way is to turn it slightly clockwise.",
+ "location_ar": "في لوحة المفاتيح أمام الطيار، تحت المفتاح الرئيسي ومفتاح الإلكترونيات وإلى يسار مفاتيح الأضواء. وعلى المجسم رُسمت إلى يمين المفتاحين.",
+ "location_en": "On the switch panel in front of the pilot, below the master and avionics switches and to the left of the light switches. On the model they are drawn to the right of those two switches.",
+ "mesh_nodes": [
+  "dimmer_knobs"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أدر كل مقبض على مداه في ظلام الهنجر: الضوء يتغير بنعومة، بلا وميض ولا قفزات.",
+  "تأكد أن كل مقبض يضبط مجموعته وحدها، وأن خط المؤشر عليه في موضعه.",
+  "اختبر الوضع الآلي للشاشات: غطِّ خلايا الضوء بيدك فيخفت السطوع.",
+  "افحص ثبات المقابض على سوقها، والأطراف خلف اللوحة."
+ ],
+ "inspection_en": [
+  "Turn each knob through its range in a dark hangar: the light changes smoothly, with no flicker or jumps.",
+  "Make sure each knob adjusts only its own group, and that its pointer line is in the right place.",
+  "Test the automatic setting of the displays: cover the light cells with your hand and the brightness goes down.",
+  "Check that the knobs are secure on their shafts, and check the terminals behind the panel."
+ ],
+ "pilot_notes_ar": [
+  "اضبط الإضاءة على الأرض قبل الرحلة الليلية، وأعد خفضها كلما اعتادت عينك الظلام.",
+  "نهاراً اترك مقبض الشاشات على الوضع الآلي.",
+  "إن اختفت كتابة المفاتيح ليلاً فابدأ بمقبضها قبل أن تشك في عطل."
+ ],
+ "pilot_notes_en": [
+  "Set the lighting on the ground before a night flight, and lower it again as your eyes adapt to the dark.",
+  "By day leave the displays' knob on the automatic setting.",
+  "If the switch markings disappear at night, start with their knob before suspecting a fault."
+ ],
+ "related": [
+  "instrument_panel",
+  "pfd_screen",
+  "mfd_screen",
+  "circuit_breaker_panel",
+  "standby_indicator",
+  "center_pedestal",
+  "map_light"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "E129"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-9 to 7-10, 7-13 to 7-14 (Figure 7-2), 7-55 to 7-56"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب المقابض الأربعة في الإطار، اثنين فوق اثنين.",
+   "reason": "من صورة اللوحة؛ والنص يعدد أسماءها ولا يذكر ترتيبها."
+  },
+  {
+   "claim_ar": "مكان المقابض على المجسم إلى يمين المفتاح الرئيسي.",
+   "reason": "نص الدليل وصورته يضعانها تحت المفتاح الرئيسي مباشرة؛ مربع المفتاح الرئيسي على المجسم أكبر من الحقيقي ولا يترك تحته مكاناً، فتُنقل حين يُعاد رسمه."
+  },
+  {
+   "claim_ar": "خفوت الشاشة عند تغطية خلايا الضوء باليد.",
+   "reason": "مستنتج من وصف الوضع الآلي في الدليل؛ مكان الخلايا وطريقة اختبارها من دليل الصيانة."
+  },
+  {
+   "claim_ar": "مقابض الإضاءة في لوحة NXi.",
+   "reason": "المرجع لوحة NAV III الأقدم؛ تُطابق مع الطائرة."
+  }
+ ]
+}

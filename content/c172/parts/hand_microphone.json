@@ -1,0 +1,101 @@
+{
+ "id": "hand_microphone",
+ "no": 239,
+ "section": 1,
+ "group": "T",
+ "ata": "23",
+ "name_ar": "المايكروفون اليدوي",
+ "name_en": "Hand-held microphone",
+ "function_ar": "ميكروفون بسلك وزر إرسال مدمج، يتكلم به الطيار على الراديو إذا تعطلت سماعة الرأس.",
+ "function_en": "A corded microphone with a built-in transmit switch, used to talk on the radio if the headset fails.",
+ "description_ar": "المايكروفون اليدوي (Hand-held microphone, ATA 23) من تجهيزات الطائرة الأساسية، يستقر في حامل على الكونسول الأوسط ويصل إليه الطيار والراكب الأمامي. سلكه ملتف، وقابسه في الكونسول، وزر الإرسال مدمج فيه. يضغط الطيار الزر فيُفتح الإرسال على راديو الاتصال المختار، ويتركه فيعود إلى الاستماع. وهو بديل حين تتعطل السماعة أو زر الإرسال على عجلة القيادة، ويُسمع الرد عندها من سماعة السقف إن اختيرت في لوحة الصوت. ولأن المقصورة صاخبة، يُمسك قريباً جداً من الشفتين ثم يُضغط الزر ثم يبدأ الكلام. وفي ظهره فتحة تساعد على إلغاء الضجيج، فلا تُغطى بالأصابع. مثال: توقف ميكروفون سماعة الطالب في الاقتراب. أمسك اليدوي، واختار سماعة السقف، وأبلغ البرج بجملة واحدة قصيرة، وأكمل الهبوط. لم يكن في عجلة، لأنه جربه على الأرض قبل الرحلة ويعرف مكانه.",
+ "description_en": "The hand-held microphone (ATA 23) is part of the airplane's standard equipment. It rests in a bracket on the center pedestal, where the pilot and the front passenger can both reach it. Its cord is coiled, its plug is in the pedestal, and its transmit switch is built into it. The pilot presses the switch to open transmission on the selected communication radio, and lets go to return to listening. It is the backup when the headset or the transmit switch on the control wheel fails, and the reply is then heard from the overhead speaker if that is selected on the audio panel. Because the cabin is noisy, it is held very close to the lips, the switch is pressed, and then speech begins. In its back is an opening that helps cancel noise, so it is not covered with the fingers. An example: the student's headset microphone stopped on the approach. He took the hand-held one, selected the overhead speaker, told the tower in one short sentence and completed the landing. He was not in a hurry, because he had tried it on the ground before the flight and knew where it was.",
+ "location_ar": "في حامله على الوجه المائل للكونسول الأوسط، إلى يمين عجلة الموازنة.",
+ "location_en": "In its bracket on the sloping face of the center pedestal, to the right of the trim wheel.",
+ "mesh_nodes": [
+  "hand_microphone"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "جرب الإرسال به على الأرض: صوت واضح عند زميل يستمع، ثم صمت فوري حين تترك الزر.",
+  "تأكد أن الزر يعود وحده؛ زر عالق يشغل التردد على الجميع.",
+  "افحص السلك عند القابس وعند المقبض: لا عازل متشقق ولا سلك مكشوف.",
+  "تأكد أن الحامل يمسكه جيداً، وأن السلك لا يلمس عجلة الموازنة ولا مقبض الوقود."
+ ],
+ "inspection_en": [
+  "Try transmitting with it on the ground: clear sound to a listening colleague, then immediate silence when you let go of the switch.",
+  "Make sure the switch springs back; a stuck switch blocks the frequency for everyone.",
+  "Check the cord at the plug and at the microphone: no cracked insulation and no bare wire.",
+  "Make sure the bracket holds it firmly, and that the cord does not touch the trim wheel or the fuel selector handle."
+ ],
+ "pilot_notes_ar": [
+  "قبل الرحلة اعرف مكانه وكيف تختار سماعة السقف.",
+  "قرّبه من شفتيك، اضغط، ثم تكلم، ثم اترك الزر لتسمع الرد.",
+  "أعده إلى حامله بعد كل استعمال حتى لا يتدلى سلكه حول الأذرع."
+ ],
+ "pilot_notes_en": [
+  "Before the flight know where it is and how to select the overhead speaker.",
+  "Hold it close to your lips, press, then speak, then let go to hear the reply.",
+  "Return it to its bracket after each use so its cord does not hang around the controls."
+ ],
+ "related": [
+  "center_pedestal",
+  "audio_panel",
+  "headset_jacks",
+  "cabin_speaker",
+  "ptt_switch",
+  "com_antenna"
+ ],
+ "lessons": [
+  "P032",
+  "P097",
+  "P065",
+  "P064"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-12, 7-13 to 7-14 (Figure 7-2), 7-67 to 7-68"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-2-2"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, para 12-9 (pp. 12-3 to 12-4)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المايكروفون وحامله ومكان القابس على جانب الكونسول.",
+   "reason": "الدليل يذكر الحامل والقابس في الكونسول وتبين الصورة مكانه تقريباً؛ الشكل على المجسم عام لا نموذج بعينه."
+  },
+  {
+   "claim_ar": "مكان زر الإرسال على وجه المايكروفون.",
+   "reason": "الدليل يقول إن الزر مدمج فيه ولا يحدد موضعه؛ صورة اللوحة تبين قطعة داكنة أعلى وجهه الأمامي، فرُسم الزر هناك. يُطابق مع الطائرة."
+  }
+ ]
+}

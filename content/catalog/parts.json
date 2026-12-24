@@ -2797,20 +2797,6 @@
    "parent": "cabin_heat_air_controls"
   },
   {
-   "no": 213,
-   "id": "rear_vent",
-   "group": "S",
-   "group_title_ar": "المقاعد والمقصورة",
-   "name_en": "Rear cabin air vent",
-   "name_ar": "فتحة هواء المقعد الخلفي",
-   "ata": "21",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "CABIN",
-   "parent": "cabin_heat_air_controls"
-  },
-  {
    "no": 214,
    "id": "cabin_placards",
    "group": "S",

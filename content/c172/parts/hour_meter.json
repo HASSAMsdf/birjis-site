@@ -1,0 +1,104 @@
+{
+ "id": "hour_meter",
+ "no": 241,
+ "section": 1,
+ "group": "T",
+ "ata": "31",
+ "name_ar": "عداد ساعات التشغيل",
+ "name_en": "Hour meter",
+ "function_ar": "عداد صغير يجمع ساعات دوران المحرك، وعليه تُبنى مواعيد الصيانة وسجل الطيران.",
+ "function_en": "A small meter that adds up the hours the engine runs, used for maintenance intervals and flight records.",
+ "description_ar": "عداد ساعات التشغيل (Hour meter, ATA 31)، ويسمى أيضاً Hobbs meter، نافذة صغيرة فيها أرقام تدور ولا ترجع إلى الوراء. في لوحة 172S ذات الشاشات هو عداد مستقل، ولو كانت صفحة المحرك على الشاشة تعرض ساعات المحرك أيضاً. لا يبدأ العد بالمفتاح الرئيسي، بل حين يرتفع ضغط الزيت بعد دوران المحرك، ويقف حين يهبط الضغط بعد الإيقاف. فهو يقيس وقت دوران المحرك لا وقت الطيران، والدرج والانتظار على الأرض محسوبان فيه. لذلك لا تتساوى قراءته مع عداد دورات ولا مع وقت الطيران في الدفتر، ويجب أن تعرف أي عداد يعتمده سجل الصيانة. يكتب الطيار القراءة قبل التشغيل وبعد الإيقاف، والفرق هو مدة الرحلة. رُسم على المجسم بأصفار. مثال من الورشة: ظهر أن الفحص الدوري قريب حسب عداد، وبعيد حسب عداد آخر. راجع الفني السجل فوجد أيهما بدأ منه الحساب، وأكمل عليه وحده.",
+ "description_en": "The hour meter (ATA 31), also called the Hobbs meter, is a small window with numbers that turn and never go back. On the 172S panel with displays it is a separate meter, even though the engine page on the display also shows engine hours. It does not start counting with the master switch, but when the oil pressure rises after the engine is running, and it stops when the pressure falls after shutdown. So it measures the time the engine runs, not flight time, and taxiing and waiting on the ground are included. For that reason its reading does not equal that of a tachometer or the flight time in the logbook, and you must know which meter the maintenance record uses. The pilot writes the reading before engine start and after shutdown, and the difference is the length of the trip. On the model it is drawn with zeros. A workshop example: the periodic inspection seemed near by one meter and far by another. The technician checked the record, found which one the count had started from, and continued with that one only.",
+ "location_ar": "في أعلى الجزء الأيمن من لوحة الأجهزة أمام الراكب، إلى يمين مفتاح جهاز الطوارئ.",
+ "location_en": "At the top of the right section of the instrument panel in front of the passenger, to the right of the ELT switch.",
+ "mesh_nodes": [
+  "hour_meter"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "قارن قراءته قبل دوران معلوم للمحرك وبعده: الفرق يساوي مدة الدوران.",
+  "تأكد أنه لا يعد والمفتاح الرئيسي مشغّل والمحرك واقف.",
+  "إن توقف العد والمحرك يدور فافحص القاطع الذي يغذيه ومفتاح ضغط الزيت والأسلاك.",
+  "عند استبداله سجّل قراءة القديم وبداية الجديد في سجل الطائرة."
+ ],
+ "inspection_en": [
+  "Compare its reading before and after a known engine run: the difference equals the running time.",
+  "Make sure it does not count with the master switch on and the engine stopped.",
+  "If it stops counting while the engine runs, check the breaker that feeds it, the oil pressure switch and the wiring.",
+  "When it is replaced, record the old meter's reading and the new meter's start in the aircraft's records."
+ ],
+ "pilot_notes_ar": [
+  "اكتب القراءة قبل التشغيل وبعد الإيقاف، قبل أن تنسى.",
+  "لا تخلط بين ساعاته وساعات الطيران في دفترك.",
+  "قبل الرحلة اسأل كم بقي للفحص الدوري، وعلى أي عداد يُحسب."
+ ],
+ "pilot_notes_en": [
+  "Write the reading before engine start and after shutdown, before you forget.",
+  "Do not mix its hours with the flight time in your logbook.",
+  "Before the flight ask how much time is left to the periodic inspection, and on which meter it is counted."
+ ],
+ "related": [
+  "instrument_panel",
+  "elt_remote_switch",
+  "engine_io360",
+  "mfd_screen",
+  "circuit_breaker_panel"
+ ],
+ "lessons": [
+  "E009",
+  "P075",
+  "E005",
+  "E010"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-12, 7-13 to 7-14 (Figure 7-2), 7-29, 7-46 (Figure 7-7); Section 6, p. 6-20 (equipment list, 31-02)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-12, 7-20"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ضغط الزيت الذي يبدأ عنده العد.",
+   "reason": "رقمه في دليل NAV III وليس في ملف الحقائق بهذا المعنى، فلم يُكتب."
+  },
+  {
+   "claim_ar": "وجود العداد المستقل في لوحة NXi.",
+   "reason": "مثبت في لوحة NAV III الأقدم؛ يُطابق مع الطائرة."
+  },
+  {
+   "claim_ar": "شكل الإطار وعدد خانات الأرقام على المجسم.",
+   "reason": "من صورة اللوحة ومن الشكل الشائع لهذه العدادات، لا من مقاس في الدليل."
+  },
+  {
+   "claim_ar": "مفتاح ضغط الزيت الذي يشغّل العداد.",
+   "reason": "يصفه دليل طائرة العدادات التقليدية؛ ودليل NAV III يذكر شرط ضغط الزيت وحده، فيُطابق مع مخطط الأسلاك."
+  }
+ ]
+}

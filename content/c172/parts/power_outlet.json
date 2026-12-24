@@ -1,0 +1,98 @@
+{
+ "id": "power_outlet",
+ "no": 240,
+ "section": 1,
+ "group": "T",
+ "ata": "24",
+ "name_ar": "مقبس كهرباء المقصورة",
+ "name_en": "Cabin power outlet",
+ "function_ar": "مأخذ كهرباء مستدير على الكونسول الأوسط يغذي الأجهزة المحمولة الصغيرة، كجهاز لوحي.",
+ "function_en": "A round power socket on the center pedestal that feeds small portable devices, such as a tablet.",
+ "description_ar": "مقبس كهرباء المقصورة (Cabin power outlet, ATA 24) مأخذ مستدير بغطاء صغير على الكونسول الأوسط. نظام الطائرة يعمل على {{fact:elec.system}}، والأجهزة المحمولة تحتاج جهداً أقل، لذلك يمر التيار أولاً بمحوّل خلف اللوحة عند جدار النار يخفض الجهد. ولهذا المحوّل حد للتيار مكتوب عند المأخذ، فلا يُوصل به جهاز قبل قراءة حاجته. وفي الطائرات اللاحقة مفتاح باسمه في لوحة المفاتيح يطفئه من الأصل. وشحن بطاريات الليثيوم خطر حقيقي، فقد تسخن وتشتعل، فلا يُترك جهاز يُشحن دون نظر. والسلك نفسه مصدر خطر، فقد يلتف على ذراع أو قدم. ويُستعمل المأخذ في الطيران المستقر، لا في الإقلاع والاقتراب والهبوط. رُسم على المجسم وغطاؤه مفتوح ليظهر داخله. مثال: سخن جهاز لوحي موصول وانتفخ ظهره في الصعود. فصله الطيار من المأخذ فوراً، ووضعه بعيداً عن المقاعد حيث يراه، وعاد إلى المطار.",
+ "description_en": "The cabin power outlet (ATA 24) is a round socket with a small cover on the center pedestal. The airplane's system works at {{fact:elec.system}}, and portable devices need a lower voltage, so the current first passes through a converter behind the panel at the firewall that reduces the voltage. This converter has a current limit written at the outlet, so no device is plugged in before its needs are read. Later airplanes have a switch with its name on the switch panel that turns it off at the source. Charging lithium batteries is a real hazard, because they may overheat and burn, so no device is left charging unwatched. The cable is a hazard too, because it may wrap around a control or a foot. The outlet is used in steady flight, not during takeoff, approach and landing. On the model it is drawn with its cover open so that the inside can be seen. An example: a connected tablet became hot and its back swelled in the climb. The pilot unplugged it from the outlet at once, put it away from the seats where he could see it, and returned to the airport.",
+ "location_ar": "على الوجه الأمامي للكونسول الأوسط المواجه للمقاعد، تحت عجلة الموازنة.",
+ "location_en": "On the front face of the center pedestal, facing the seats, below the trim wheel.",
+ "mesh_nodes": [
+  "power_outlet"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "قس الجهد في المأخذ بجهاز قياس، وتأكد من القطبية، والمفتاح مشغّل ثم مطفأ إن وُجد.",
+  "افحص داخله: لا غبار معدني ولا قطعة نقد ولا أثر احتراق على التلامس.",
+  "تأكد أن الغطاء يغلق وأن الاسم والحد المكتوب عنده مقروءان.",
+  "افحص تثبيت المحوّل وأسلاكه وتهويته خلف اللوحة عند جدار النار."
+ ],
+ "inspection_en": [
+  "Measure the voltage at the outlet with a meter and check the polarity, with the switch on and then off if there is one.",
+  "Check inside it: no metal dust, no coin, and no burn mark on the contact.",
+  "Make sure the cover closes and the name and limit written at it are legible.",
+  "Check the converter's mounting, wiring and ventilation behind the panel at the firewall."
+ ],
+ "pilot_notes_ar": [
+  "اقرأ حاجة الجهاز من التيار وقارنها بالحد المكتوب قبل أن توصله.",
+  "افصل كل شيء قبل الاقتراب، وحين لا تستعمله.",
+  "مع أي عطل كهربائي افصل الأجهزة عنه أولاً، فهي حمل غير ضروري."
+ ],
+ "pilot_notes_en": [
+  "Read how much current the device needs and compare it with the written limit before plugging it in.",
+  "Unplug everything before the approach, and whenever you are not using it.",
+  "In any electrical fault unplug the devices from it first, because they are a nonessential load."
+ ],
+ "related": [
+  "center_pedestal",
+  "power_distribution_jbox",
+  "circuit_breaker_panel",
+  "firewall",
+  "hand_microphone"
+ ],
+ "lessons": [
+  "E016",
+  "P097",
+  "E091",
+  "P096"
+ ],
+ "facts_used": [
+  "elec.system"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-12, 7-13 to 7-14 (Figure 7-2), 7-69 to 7-70; Section 4, pp. 4-18, 4-22; Section 3, pp. 3-15, 3-17"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع المأخذ على الوجه الأمامي للكونسول وشكل غطائه.",
+   "reason": "الدليل يقول إنه على الكونسول، والصورة تبينه في وسط عرضه وغطاؤه مغلق؛ شكل الغطاء على المجسم عام."
+  },
+  {
+   "claim_ar": "جهد المأخذ وحد تياره.",
+   "reason": "مكتوبان في دليل NAV III وليسا في ملف الحقائق، فلم يُكتبا؛ والطائرات الأحدث قد تحمل مأخذاً من نوع آخر."
+  },
+  {
+   "claim_ar": "مثال الجهاز اللوحي المنتفخ وطريقة التصرف.",
+   "reason": "مثال تعليمي مبني على تحذير الدليل من شحن بطاريات الليثيوم؛ الإجراء من قائمة الطوارئ."
+  }
+ ]
+}

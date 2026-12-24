@@ -1,0 +1,106 @@
+{
+ "id": "light_switches",
+ "no": 233,
+ "section": 1,
+ "group": "T",
+ "ata": "33",
+ "name_ar": "مفاتيح الأضواء الخارجية",
+ "name_en": "Exterior light switches",
+ "function_ar": "صف من خمسة مفاتيح أمام الطيار يشغّل الأضواء الخارجية: المنارة والهبوط والدرج والملاحة والوميض.",
+ "function_en": "A row of five switches in front of the pilot that turns on the exterior lights: beacon, landing, taxi, navigation and strobe.",
+ "description_ar": "مفاتيح الأضواء الخارجية (Exterior light switches, ATA 33) خمسة مفاتيح بعتلات في صف واحد، يجمعها خط عليه كلمة LIGHTS. ترتيبها من اليسار: المنارة BEACON، والهبوط LAND، والدرج TAXI، والملاحة NAV، والوميض STROBE. العتلة إلى الأعلى تشغيل، وإلى الأسفل إطفاء، فتكفي نظرة واحدة لمعرفة حال الصف. ولكل ضوء قاطع باسمه في لوحة القواطع تحتها. ولكل مفتاح وقته: المنارة قبل تشغيل المحرك لتنبه من حول الطائرة، وأضواء الملاحة ليلاً، والوميض عند دخول المدرج، والهبوط والدرج لإضاءة الطريق. ويُطفأ الوميض والمنارة داخل السحاب، لأن انعكاس ومضهما على القطرات قد يربك إحساس الطيار بالاتجاه. وقد يختلف الصف في الطائرات الأحدث، فاقرأ أسماء مفاتيح طائرتك. رُسمت على المجسم كلها مطفأة. مثال من الساحة: شغّل طالب الوميض وهو واقف ليلاً أمام طائرة أخرى فأبهر طيارها. أطفأه، وانتظر حتى صار عند المدرج.",
+ "description_en": "The exterior light switches (ATA 33) are five lever switches in one row, joined by a line with the word LIGHTS. From the left they are the beacon BEACON, landing LAND, taxi TAXI, navigation NAV and strobe STROBE. Lever up is on and lever down is off, so one look is enough to know the state of the row. Each light has a breaker with its name in the breaker panel below. Each switch has its time: the beacon before engine start, to warn people around the airplane; the navigation lights at night; the strobe when entering the runway; and the landing and taxi lights to light the way. The strobe and the beacon are turned off inside cloud, because their flashes reflected from the droplets may confuse the pilot's sense of orientation. The row may differ in newer airplanes, so read the names of the switches in your own airplane. On the model they are all drawn off. A ramp example: a student turned on the strobe while standing at night in front of another airplane and dazzled its pilot. He turned it off and waited until he was at the runway.",
+ "location_ar": "في لوحة المفاتيح تحت شاشة الطيران الرئيسية، الصف العلوي إلى يمين مقابض الإضاءة.",
+ "location_en": "On the switch panel under the primary flight display, the upper row to the right of the lighting dimmers.",
+ "mesh_nodes": [
+  "light_switches"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل كل مفتاح وحده وانظر إلى ضوئه من الخارج: الاسم يطابق الضوء.",
+  "افحص كل عتلة: نقرة واضحة في الوضعين، ولا حركة جانبية زائدة.",
+  "مفتاح أضواء بديل يجب أن يكون من النوع نفسه، لأن مصابيح الفتيل تسحب لحظة التشغيل تياراً أكبر بكثير من تيارها العادي.",
+  "إن لم يضئ ضوء فابدأ بالقاطع ثم المصباح ثم السلك والتأريض."
+ ],
+ "inspection_en": [
+  "Turn on each switch by itself and look at its light from outside: the name matches the light.",
+  "Check each lever: a clear click in both positions and no excess side movement.",
+  "A replacement light switch must be the same type, because filament lamps draw a current much higher than normal at the moment they are switched on.",
+  "If a light does not come on, start with the breaker, then the bulb, then the wire and the ground."
+ ],
+ "pilot_notes_ar": [
+  "المنارة قبل تشغيل المحرك، وتبقى حتى يتوقف.",
+  "لا توجّه الوميض وضوء الهبوط إلى أحد على الساحة ليلاً.",
+  "تفقد الأضواء كلها في الفحص الخارجي قبل رحلة ليلية."
+ ],
+ "pilot_notes_en": [
+  "The beacon before engine start, and it stays on until the engine stops.",
+  "Do not point the strobe and the landing light at anyone on the ramp at night.",
+  "Check all the lights on the walk-around before a night flight."
+ ],
+ "related": [
+  "instrument_panel",
+  "landing_taxi_lights",
+  "navigation_lights",
+  "strobe_lights",
+  "beacon_light",
+  "circuit_breaker_panel",
+  "pitot_heat_switch"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P068",
+  "E131"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-10, 7-13 to 7-14 (Figure 7-2), 7-54; Section 4, pp. 4-13, 4-18, 4-22"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-96 to 9-97"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, para 11-53 (p. 11-16)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب المفاتيح الخمسة من اليسار.",
+   "reason": "من ترتيب ذكرها في الدليل ومن صورة اللوحة. ونص الدليل يصف مكانها عند الزاوية السفلى اليسرى للشاشة، والصورة تبينها أقرب إلى اليمين فرُسمت مثلها؛ يُطابق مع الطائرة."
+  },
+  {
+   "claim_ar": "صف المفاتيح في الطائرات الأحدث.",
+   "reason": "يذكر مصدر تدريبي مفتاحاً بثلاثة مواضع يجمع ضوءي الهبوط والدرج في طائرات لاحقة؛ يُطابق مع POH."
+  }
+ ]
+}

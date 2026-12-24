@@ -1,0 +1,108 @@
+{
+ "id": "circuit_breaker_panel",
+ "no": 230,
+ "section": 1,
+ "group": "T",
+ "ata": "24",
+ "name_ar": "لوحة قواطع الدوائر",
+ "name_en": "Circuit breaker panel",
+ "function_ar": "لوحة على الحافة السفلى أمام الطيار تجمع قواطع دوائر الطائرة، مرتبة حسب الناقل الذي يغذيها.",
+ "function_en": "A panel along the lower edge in front of the pilot that groups the airplane's circuit breakers by the bus that feeds them.",
+ "description_ar": "لوحة قواطع الدوائر (Circuit breaker panel, ATA 24) شريط عريض على الحافة السفلى للوحة أمام الطيار، تحت لوحة المفاتيح وعمود عجلة القيادة. لكل دائرة في الطائرة قاطع عليها، وبجانبه اسم الجهاز الذي يحميه. والقواطع مجموعات، كل مجموعة لناقل: الناقل الكهربائي الأول والثاني، والتغذية المتبادلة، والناقل الأساسي، وناقلا الإلكترونيات. هذا الترتيب يفيد في تشخيص العطل: إن فصل قاطع واحد فالعطل في دائرته، وإن انطفأت مجموعة كاملة وقواطعها مدفوعة فابحث عن الناقل نفسه. وبعض الأجهزة المهمة لها قاطعان على ناقلين، فتبقى تعمل إن فُقد أحدهما. وللوحة ضوء داخلي يضبطه مقبض مشترك مع لوحة المفاتيح. وقواطعها من النوع الذي يُسحب باليد، لكن استعمالها مفاتيح يقصر عمرها. رُسمت على المجسم وكل القواطع مدفوعة. مثال: انطفأ ضوء الدرج ليلاً. وجد الطالب اسمه في مجموعة الناقل الثاني وقاطعه مدفوع، فعرف أن الأرجح هو المصباح أو سلكه.",
+ "description_en": "The circuit breaker panel (ATA 24) is a wide strip along the lower edge of the panel in front of the pilot, below the switch panel and the control wheel column. Each circuit of the airplane has a breaker on it, with the name of the equipment it protects beside it. The breakers are in groups, one group for each bus: the first and second electrical buses, the crossfeed, the essential bus, and the two avionics buses. This order helps with troubleshooting: if one breaker has opened, the fault is in its circuit; if a whole group is dead and its breakers are in, look for the bus itself. Some important equipment has two breakers on two buses, so it keeps working if one bus is lost. The panel is lit from inside, and a dimmer shared with the switch panel adjusts it. Its breakers are of the type that can be pulled by hand, but using them as switches shortens their life. On the model all the breakers are drawn pushed in. An example: the taxi light went out at night. The student found its name in the second bus group with the breaker pushed in, so the bulb or its wire was more likely.",
+ "location_ar": "على الحافة السفلى من لوحة الأجهزة أمام الطيار، تحت صفوف المفاتيح وعمود عجلة القيادة.",
+ "location_en": "Along the lower edge of the instrument panel in front of the pilot, below the switches and the control wheel column.",
+ "mesh_nodes": [
+  "circuit_breaker_panel"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن لكل قاطع اسماً مقروءاً، وعوّض الكتابة الناقصة أو الممسوحة.",
+  "انظر خلف اللوحة: أطراف مشدودة، وأسلاك بعيدة عن الحواف، ولا أثر سخونة أو تغير لون.",
+  "اسأل عن القواطع التي تفصل كثيراً وابحث عن السبب قبل استبدال القاطع.",
+  "شغّل القواطع دورياً بلا حمل، سحباً ودفعاً، فتنظف تلامساتها.",
+  "تأكد أن براغي اللوحة كلها في مكانها وأن إضاءتها تعمل."
+ ],
+ "inspection_en": [
+  "Make sure every breaker has a legible name, and replace missing or worn markings.",
+  "Look behind the panel: tight terminals, wires clear of edges, and no sign of heat or discoloration.",
+  "Ask about breakers that open often, and find the cause before replacing the breaker.",
+  "Cycle the breakers periodically with no load, pulling and pushing them, to clean their contacts.",
+  "Make sure all the panel's screws are in place and its lighting works."
+ ],
+ "pilot_notes_ar": [
+  "قبل التشغيل مرر يدك على الصفوف: كل القواطع مدفوعة إلى الداخل.",
+  "احفظ أماكن المجموعات لا كل الأسماء، وستصل إلى القاطع الصحيح أسرع.",
+  "لا تسحب قاطعاً في الطيران إلا إذا طلبت القائمة ذلك."
+ ],
+ "pilot_notes_en": [
+  "Before engine start run your hand over the rows: all breakers are pushed in.",
+  "Learn where the groups are rather than every name, and you will reach the right breaker faster.",
+  "Do not pull a breaker in flight unless the checklist calls for it."
+ ],
+ "related": [
+  "instrument_panel",
+  "circuit_breaker",
+  "master_avionics_switches",
+  "power_distribution_jbox",
+  "light_switches",
+  "dimmer_knobs"
+ ],
+ "lessons": [
+  "E092",
+  "P023",
+  "P097",
+  "E091",
+  "E131"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-10, 7-13 to 7-14 (Figure 7-2), 7-46 (Figure 7-7), 7-52, 7-54 to 7-55"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paras 11-51 to 11-52 (pp. 11-15 to 11-16), 11-104 (p. 11-49); Chapter 12, para 12-9 (pp. 12-3 to 12-4)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-31"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد القواطع في كل مجموعة وترتيبها على المجسم.",
+   "reason": "من صورة اللوحة ومخطط الكهرباء في دليل NAV III القديم؛ يختلف حسب التجهيز والرقم التسلسلي، وتُطابق مع لوحة الطائرة."
+  },
+  {
+   "claim_ar": "الأجهزة التي لها قاطعان على ناقلين.",
+   "reason": "من مخطط الكهرباء نفسه (شاشة الطيران وحاسوب الهواء والملاحة الأولى)؛ يُطابق مع مخطط طائرة NXi."
+  },
+  {
+   "claim_ar": "حجم اللوحة وعدد براغيها.",
+   "reason": "بالنسبة إلى ما حولها في الصورة، ولا مقاس لها في الدليل."
+  }
+ ]
+}

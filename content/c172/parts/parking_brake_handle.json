@@ -1,0 +1,101 @@
+{
+ "id": "parking_brake_handle",
+ "no": 226,
+ "section": 1,
+ "group": "T",
+ "ata": "32",
+ "name_ar": "مقبض مكبح الوقوف",
+ "name_en": "Parking brake handle",
+ "function_ar": "مقبض تحت الجانب الأيسر من لوحة الأجهزة، يُبقي مكابح العجلتين الرئيسيتين مضغوطة والطائرة واقفة.",
+ "function_en": "A handle under the left side of the instrument panel that keeps the main wheel brakes applied while the airplane is parked.",
+ "description_ar": "مقبض مكبح الوقوف (Parking brake handle, ATA 32) ذراع طويلة تحت الحافة السفلى للوحة الأجهزة من جهة الطيار. والمقبض لا يصنع قوة الفرملة، بل يحفظها. لذلك يبدأ الطيار بالدواستين: يضغط أعلاهما فتمسك المكابح، ثم يسحب المقبض نحوه ويديره إلى الأسفل ربع دورة، ثم يرفع قدميه. ولتحريره يعيد المقبض إلى وضعه الأول ويدفعه إلى الداخل. وإن سحبه دون ضغط الدواستين فلا شيء يُحفظ، وتبقى الطائرة حرة. وهناك حالتان لا يُضبط فيهما: مكابح ساخنة جداً بعد استعمال شديد، وبرد قد يجمد الرطوبة المتجمعة في المكابح فتعلق. وهو لا يكفي وحده لترك الطائرة، فتوضع معه حواجز العجلات، وتُربط الطائرة في الريح القوية. على المجسم رُسم المقبض محرراً، أي مدفوعاً ومستلقياً بالعرض. مثال من الساحة: سحب طالب المقبض وحده ثم انشغل بخريطته، فزحفت الطائرة ببطء نحو الحاجز. أوقفها المدرب بالدواستين، ثم أعاد الخطوات بترتيبها: الدواستان أولاً، ثم المقبض.",
+ "description_en": "The parking brake handle (ATA 32) is a long lever under the lower edge of the instrument panel on the pilot's side. The handle does not make the braking force; it keeps it. So the pilot starts with the pedals: he presses their tops and the brakes grip, then pulls the handle toward him and turns it down a quarter turn, and then takes his feet off. To release it, he returns the handle to its first position and pushes it in. If he pulls it without pressing the pedals, nothing is kept and the airplane is still free. There are two cases in which it is not set: very hot brakes after hard use, and cold weather that may freeze moisture collected in the brakes so that they stick. It is not enough by itself for leaving the airplane, so wheel chocks go with it, and the airplane is tied down in strong wind. On the model the handle is drawn released, that is, pushed in and lying across. A ramp example: a student pulled the handle alone and then got busy with his chart, and the airplane crept slowly toward the barrier. The instructor stopped it with the pedals, then repeated the steps in order: the pedals first, then the handle.",
+ "location_ar": "تحت الحافة السفلى للوحة الأجهزة من جهة الطيار، أسفل لوحة القواطع.",
+ "location_en": "Under the lower edge of the instrument panel on the pilot's side, below the circuit breaker panel.",
+ "mesh_nodes": [
+  "parking_brake_handle"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط الدواستين واضبط المكبح، ثم حاول تحريك الطائرة باليد: العجلتان الرئيسيتان لا تدوران.",
+  "حرر المقبض وتأكد أن العجلتين تدوران بحرية وأن المقبض عاد إلى الداخل كاملاً.",
+  "راقب الإمساك مدة بعد الضبط: إن ضعف فابحث عن تسرب أو هواء في نظام المكابح.",
+  "افحص الساق والحامل ووصلة المقبض تحت اللوحة: لا انحناء ولا ارتخاء ولا احتكاك بحزم الأسلاك."
+ ],
+ "inspection_en": [
+  "Press the pedals and set the brake, then try to move the airplane by hand: the main wheels do not turn.",
+  "Release the handle and make sure the wheels turn freely and the handle has gone fully in.",
+  "Watch the hold for a while after setting: if it weakens, look for a leak or air in the brake system.",
+  "Check the shaft, the bracket and the handle's linkage under the panel: no bending, no looseness and no rubbing on wire bundles."
+ ],
+ "pilot_notes_ar": [
+  "الترتيب دائماً: الدواستان، ثم سحب المقبض وإدارته، ثم رفع القدمين وعينك خارج الطائرة.",
+  "قبل الدرج تأكد أنه محرر تماماً؛ مكبح يجر يسخن العجلات ويطيل الإقلاع.",
+  "لا تعتمد عليه وحده حين تغادر الطائرة: ضع حواجز العجلات."
+ ],
+ "pilot_notes_en": [
+  "Always in this order: pedals, then pull and turn the handle, then feet off with your eyes outside.",
+  "Before taxiing make sure it is fully released; a dragging brake heats the wheels and lengthens the takeoff.",
+  "Do not rely on it alone when you leave the airplane: put the wheel chocks in place."
+ ],
+ "related": [
+  "instrument_panel",
+  "disc_brake",
+  "brake_master_cylinder",
+  "toe_brake",
+  "rudder_pedals",
+  "brake_line"
+ ],
+ "lessons": [
+  "E061",
+  "P026",
+  "E060",
+  "P075"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-13 to 7-14 (Figure 7-2), 7-43; Section 4, pp. 4-17, 4-23; Section 8, p. 8-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-9, 7-29"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c), (e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تحرير المكبح بإعادة المقبض إلى وضعه ودفعه إلى الداخل.",
+   "reason": "الدليل يذكر خطوات الضبط فقط؛ التحرير عكسها كما في درس مكبح الإيقاف، ويُطابق مع POH الطائرة."
+  },
+  {
+   "claim_ar": "كيف يحفظ المقبض الفرملة خلف اللوحة: صمام أم قفل على الأسطوانات.",
+   "reason": "لا يذكره الدليل؛ يؤخذ من دليل الصيانة، ولم يُذكر في النص."
+  },
+  {
+   "claim_ar": "شكل المقبض والحامل على المجسم ووضعه المستلقي وهو محرر.",
+   "reason": "من صورة اللوحة (البند الخاص به في الشكل) بلا مقاسات."
+  }
+ ]
+}
