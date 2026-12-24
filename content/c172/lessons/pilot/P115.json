@@ -68,8 +68,8 @@
     {
      "at": 0.29,
      "show": 0.45,
-     "text": "في الإقلاع لا يوازن الدفعَ شيء يكفي، فتتباعد النقاط: السرعة تزيد. هذا هو التسارع.",
-     "text_en": "On takeoff nothing balances the thrust, so the dots open out: the speed grows. This is acceleration."
+     "text": "في الإقلاع الدفع أكبر من القوى التي تعاكسه، فتتباعد النقاط: السرعة تزيد. هذا هو التسارع.",
+     "text_en": "On takeoff the thrust is greater than the forces against it, so the dots open out: the speed grows. This is acceleration."
     },
     {
      "at": 0.46,
@@ -96,7 +96,7 @@
    "tone": "warn",
    "title": "خلط شائع: الرفع والوزن ليسا فعلاً ورد فعل",
    "title_en": "A common mix-up: lift and weight are not action and reaction",
-   "text": "الرفع والوزن قوتان على جسم واحد هو الطائرة. تتساويان في الطيران الثابت لأن السرعة لا تتغير، أي بالقانونين الأول والثاني. أما رد الفعل على الرفع فهو دفع الجناح للهواء إلى الأسفل. لو كان الرفع رد فعل للوزن لتساويا دائماً، ولما استطعت أن تصعد أو تنعطف.",
+   "text": "الرفع والوزن قوتان على جسم واحد هو الطائرة. تتساويان في الطيران الثابت لأن السرعة لا تتغير، أي بالقانونين الأول والثاني. أما رد الفعل على الرفع فهو دفع الجناح للهواء إلى الأسفل. لو كان الرفع رد فعل للوزن لتساويا دائماً، ولما استطعت أن تبدأ صعوداً أو انعطافاً.",
    "text_en": "Lift and weight are two forces on one body, the aircraft. They are equal in steady flight because the velocity does not change, that is, by the first and second laws. The reaction to lift is the push of the wing on the air, downward. If lift were the reaction to weight the two would always be equal, and you could never start a climb or a turn."
   },
   {

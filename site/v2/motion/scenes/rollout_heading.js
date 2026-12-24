@@ -18,11 +18,11 @@ export default {
     T.keep([x - span * 0.5, y - span * 0.12, span * 0.62, span * 0.34]);
     // ---- the card: the half bank stands before the heading wanted and turns with the card
     g.fillStyle = C.bg; g.fillRect(...B); line(g, B[0] > 0 ? [[B[0], 8], [B[0], H - 8]] : [[8, B[1]], [W - 8, B[1]]], C.line, 1.5); const t0 = 90 - h - 90;
-    if (m >= 1) wedge(cx, cy, r, t0 - k[2] / 2, t0, C.accent, 0.38); compass(g, cx, cy, r, h, C, { bug: 90, plane: false }); if (m >= 1) wedge(cx, cy, r, t0 - k[2] / 2, t0, C.accent, 0.34); line(g, [[cx, cy], [cx, cy - r]], alpha(C.ink, 0.8), 2);
+    if (m >= 1) wedge(cx, cy, r, t0 - k[2] / 2, t0, C.accent, 0.38); compass(g, cx, cy, r, h, C, { bug: 90, plane: false }); if (m >= 1) wedge(cx, cy, r, t0 - k[2] / 2, t0, C.accent, 0.34); line(g, [[cx, cy - r * 0.9], [cx, cy - r * 1.06]], C.ink, 3);
     if (m > 0 && m < 1) wedge(lerp(x, cx, m), lerp(y, cy, m), lerp(R0, r, m), lerp(b / 2, t0 - 15, m), lerp(b, t0, m), C.accent, 0.55);
     const q = (d, f) => [cx + Math.cos((d - h - 90) * D2R) * r * f, cy + Math.sin((d - h - 90) * D2R) * r * f]; T.keep([cx - r * 0.99, cy - r * 0.72, 1.98 * r, 1.44 * r]); T.keep([cx - r * 0.72, cy - r * 0.99, 1.44 * r, 1.98 * r]);
     // ---- the names
-    if (!out && n !== 1) T(cut > 0.5 && m === 0 ? "نصفها" : "زاوية الميلان", x + R0 * Math.cos(b * 0.7 * D2R), y + R0 * Math.sin(b * D2R), { at: "bt", d: 7, c: cut > 0.5 && m === 0 ? C.accent : C.sys });
+    if (!out && n !== 1) T(cut > 0.5 && m === 0 ? "نصفها" : "زاوية الميلان", Math.min(x + R0 * Math.cos(b * 0.7 * D2R), A[0] + A[2] - T.fs * 3.4), y + R0 * Math.sin(b * D2R), { at: "bt", d: 7, c: cut > 0.5 && m === 0 ? C.accent : C.sys });
     const e = q(90, 1.03); if (n === 0 && !out && (m === 0 || m >= 1)) { const o = m ? q(82.5, 1.02) : e, X = B[0] + B[2] - T.fs * 4.6, Y = B[1] + 6 + T.fs; line(g, [[X, Y + 8], o], alpha(C.accent, 0.7), 1.3); T(m ? "نصف الميلان" : "الاتجاه المطلوب", X, Y, { at: "c", c: C.accent }); } if (!late && m >= 1 && out && p < k[3] + 0.06) T("ابدأ الخروج هنا", cx, cy - r, { at: "t", d: 9, c: C.accent });
     if (h > 90.6) fade(g, seg(p, 0.65, 0.68), () => T("تجاوز الاتجاه", cx, cy - r, { at: "t", d: 10, c: C.power })); else if (end) T("على الاتجاه", cx, cy - r, { at: "t", d: 10, c: C.hyd });
   },

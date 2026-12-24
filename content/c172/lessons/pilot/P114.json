@@ -129,10 +129,10 @@
   },
   {
    "type": "check",
-   "q_ar": "تطير في 172S بسرعة ثابتة على شريط السرعة، ثم تدخل منطقة فيها ريح أمامية ثابتة. ماذا يتغير: الرفع، أم السرعة الأرضية، أم كلاهما؟",
-   "q_en": "You are flying a 172S at a steady airspeed on the tape, and you come into an area with a steady headwind. What changes: the lift, the groundspeed, or both?",
-   "a_ar": "السرعة الأرضية وحدها تنقص. الجناح يلقى الريح النسبية نفسها، فيبقى الرفع كما هو. والفرق الذي تلاحظه هو أن الأرض تحتك تمر أبطأ، وأن الرحلة تطول.",
-   "a_en": "Only the groundspeed falls. The wing meets the same relative wind, so the lift stays as it was. The difference you notice is that the ground below passes more slowly and that the trip takes longer."
+   "q_ar": "تطير في 172S مستوياً بالسرعة نفسها على شريط السرعة، مرة في هواء ساكن ومرة في ريح أمامية ثابتة. ما الذي يختلف بين المرتين: الرفع، أم السرعة الأرضية، أم كلاهما؟",
+   "q_en": "You fly a 172S level at the same airspeed on the tape, once in still air and once in a steady headwind. What is different between the two: the lift, the groundspeed, or both?",
+   "a_ar": "السرعة الأرضية وحدها، فهي أقل مع الريح الأمامية. الجناح يلقى الريح النسبية نفسها في المرتين، فالرفع واحد. والفرق الذي تلاحظه هو أن الأرض تحتك تمر أبطأ، وأن الرحلة تطول.",
+   "a_en": "Only the groundspeed: it is lower in the headwind. The wing meets the same relative wind both times, so the lift is the same. The difference you notice is that the ground below passes more slowly and that the trip takes longer."
   },
   {
    "type": "text",
@@ -190,8 +190,8 @@
    "explain_en": "The motion of the aircraft makes it, so its direction is exactly against that motion."
   },
   {
-   "q_ar": "طائرة تطير بسرعة ثابتة في الهواء، وتحولت الريح من أمامية إلى خلفية ثابتة. ما الذي تغيّر؟",
-   "q_en": "An aircraft keeps a steady speed through the air and the wind changes from a steady headwind to a steady tailwind. What has changed?",
+   "q_ar": "طائرة تطير مستوية بالسرعة نفسها في الهواء، مرة في ريح أمامية ثابتة ومرة في ريح خلفية ثابتة. ما الذي يختلف بين المرتين؟",
+   "q_en": "An aircraft flies level at the same speed through the air, once in a steady headwind and once in a steady tailwind. What is different between the two?",
    "choices_ar": [
     "السرعة الأرضية",
     "الرفع",

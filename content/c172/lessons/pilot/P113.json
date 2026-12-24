@@ -137,10 +137,10 @@
   },
   {
    "type": "check",
-   "q_ar": "أنزلت القلّابات في 172S. أي كلمتين من كلمات هذا الدرس تغيّر معناهما على المقطع؟",
-   "q_en": "You have lowered the flaps of the 172S. Which two words of this lesson have changed on the section?",
-   "a_ar": "التقوس وخط الوتر. زاد التقوس لأن الجزء الخلفي انحنى إلى الأسفل، وتغيّر خط الوتر لأن الحافة الخلفية نزلت. أما زاوية التركيب فهي للجناح كما رُكّب، وأنت لم تغيّر تركيبه.",
-   "a_en": "Camber and chord line. The camber grew because the rear part bent down, and the chord line changed because the trailing edge moved down. The angle of incidence belongs to the wing as it was put on, and you have not moved that."
+   "q_ar": "أنزلت القلّابات في 172S. ماذا تغيّر على المقطع: خط الوتر، أم التقوس، أم زاوية التركيب؟",
+   "q_en": "You have lowered the flaps of the 172S. What has changed on the section: the chord line, the camber or the angle of incidence?",
+   "a_ar": "التقوس وخط الوتر معاً. زاد التقوس لأن الجزء الخلفي انحنى إلى الأسفل، وتغيّر خط الوتر لأن الحافة الخلفية نزلت. أما زاوية التركيب فهي للجناح كما رُكّب، وأنت لم تغيّر تركيبه.",
+   "a_en": "Both the camber and the chord line. The camber grew because the rear part bent down, and the chord line changed because the trailing edge moved down. The angle of incidence belongs to the wing as it was put on, and you have not moved that."
   },
   {
    "type": "text",

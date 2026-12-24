@@ -42,8 +42,8 @@
    "type": "text",
    "heading": "كم تبادر؟ نصف الميلان",
    "heading_en": "How much lead? Half the bank",
-   "text": "قاعدة AFH وIFH واحدة: بادر بنصف زاوية الميلان. مثال AFH: ميلان {{fact:afh.rollout_bank}}، فتبدأ الخروج قبل الاتجاه بمقدار {{fact:afh.rollout_lead}}.\n\nولماذا يزيد الميلان المبادرة؟ لأن الميلان الأكبر يعني انعطافاً أسرع، ويحتاج وقتاً ليزول. والقاعدة تقريبية: إن أعدت الجناحين ببطء احتجت إلى أكثر، وإن أعدتهما بسرعة احتجت إلى أقل. لذلك اجعل سرعة الدخول والخروج واحدة كل مرة، فتعرف مبادرتك أنت بالتجربة.",
-   "text_en": "The AFH and the IFH give the same rule: lead by half the angle of bank. The AFH example: with {{fact:afh.rollout_bank}} of bank you begin the rollout {{fact:afh.rollout_lead}} before the heading.\n\nWhy does more bank need more lead? Because more bank means a faster turn, and it needs time to go away. The rule is approximate: if you level the wings slowly you need more, if you level them quickly you need less. So roll in and out at the same rate every time, and you will find your own lead by practice."
+   "text": "القاعدة واحدة في كتابَي الطيران AFH وIFH: بادر بنصف زاوية الميلان. مثال AFH: ميلان {{fact:afh.rollout_bank}}، فتبدأ الخروج قبل الاتجاه بمقدار {{fact:afh.rollout_lead}}.\n\nولماذا يزيد الميلان المبادرة؟ لأن الميلان الأكبر يعني انعطافاً أسرع، ويحتاج وقتاً ليزول. والقاعدة تقريبية: إن أعدت الجناحين ببطء احتجت إلى أكثر، وإن أعدتهما بسرعة احتجت إلى أقل. لذلك اجعل سرعة الدخول والخروج واحدة كل مرة، فتعرف مبادرتك أنت بالتجربة.",
+   "text_en": "The two flying handbooks, the AFH and the IFH, give the same rule: lead by half the angle of bank. The AFH example: with {{fact:afh.rollout_bank}} of bank you begin the rollout {{fact:afh.rollout_lead}} before the heading.\n\nWhy does more bank need more lead? Because more bank means a faster turn, and it needs time to go away. The rule is approximate: if you level the wings slowly you need more, if you level them quickly you need less. So roll in and out at the same rate every time, and you will find your own lead by practice."
   },
   {
    "type": "motion",
@@ -78,7 +78,7 @@
     },
     {
      "at": 0.8,
-     "show": 1,
+     "show": 0.83,
      "text": "ميلان صغير يعني مبادرة صغيرة: انعطاف هادئ يسهل إيقافه على الاتجاه.",
      "text_en": "A small bank means a small lead: a calm turn that is easy to stop on the heading."
     }
@@ -109,7 +109,7 @@
    "type": "text",
    "heading": "اليد والقدم معاً، ثم تخفيف السحب",
    "heading_en": "Hand and foot together, then ease the pull",
-   "text": "الخروج انعطاف بالعكس: جنيحات ودواسة نحو الجناح المرتفع. الجنيحات وحدها تسبب الانعراج المعاكس (الدرس P119)، فينزلق الأنف مبتعداً عن الجهة التي تدير إليها المقود.\n\nفي الانعطاف كنت تسحب المقود قليلاً لأن الرفع مائل. وحين يستوي الجناحان لا تحتاج هذا السحب. إن أبقيته صعدت الطائرة. وإن كنت قد ضبطت الموازنة في انعطاف حاد فقد تحتاج ضغطاً أمامياً حتى تعيد ضبطها.",
+   "text": "الخروج انعطاف بالعكس: جنيحات ودواسة نحو الجناح المرتفع. الجنيحات وحدها تسبب الانعراج المعاكس (الدرس P119)، فينحرف الأنف مبتعداً عن الجهة التي تدير إليها المقود.\n\nفي الانعطاف كنت تسحب المقود قليلاً لأن الرفع مائل. وحين يستوي الجناحان لا تحتاج هذا السحب. إن أبقيته صعدت الطائرة. وإن كنت قد ضبطت الموازنة في انعطاف حاد فقد تحتاج ضغطاً أمامياً حتى تعيد ضبطها.",
    "text_en": "The rollout is a turn entry the other way round: aileron and rudder toward the high wing. Ailerons alone cause adverse yaw (lesson P119), and the nose swings away from the side you turn the yoke to.\n\nIn the turn you were pulling a little because the lift was tilted. With the wings level you no longer need that pull. If you keep it, the aircraft climbs. And if you trimmed in a steep turn you may need forward pressure until you trim again."
   },
   {

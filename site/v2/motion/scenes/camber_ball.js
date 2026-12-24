@@ -8,7 +8,7 @@ export default {
   labels: { "الحافة الأمامية": "Leading edge", "الحافة الخلفية": "Trailing edge", "خط الوتر": "Chord line", "خط التقوس الوسطي": "Mean camber line", "التقوس": "Camber", "السطح العلوي": "Upper surface", "السطح السفلي": "Lower surface", "القلّابة": "Flap", "من هنا المقطع": "The section is cut here" },
   facts: [],
   draw(g, W, H, p, C, env) {
-    const [A, B] = split(W, H, W / H > 1.35 ? 0.36 : 0.36), z = z1(W, H), T = tags(g, W, H, C, env), c = Math.min(B[2] * 0.84, B[3] * 1.5), x0 = B[0] + (B[2] - c) / 2, y0 = B[1] + B[3] * 0.5, fl = 26 * seg(p, 0.83, 0.9), hx = HG, hy = -yc(HG);
+    const [A, B] = W > H * 1.9 ? split(W, H, 0.36) : [[0, 0, W, H * 0.36], [0, H * 0.36, W, H * 0.64]], z = z1(W, H), T = tags(g, W, H, C, env), c = Math.min(B[2] * 0.84, B[3] * 1.75), x0 = B[0] + (B[2] - c) / 2, y0 = B[1] + B[3] * 0.5, fl = 26 * seg(p, 0.83, 0.9), hx = HG, hy = -yc(HG);
     const P = (s, y) => { let X = s, Y = -y; if (s > HG && fl) { const a = fl * D2R, u = X - hx, v = Y - hy; X = hx + u * Math.cos(a) - v * Math.sin(a); Y = hy + u * Math.sin(a) + v * Math.cos(a); } return [x0 + X * c, y0 + Y * c]; };
     const S = (a, b, f, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const s = a + (b - a) * (i / n) ** (a ? 1 : 1.8); return P(s, f(s)); }), up = (s) => yc(s) + yt(s), lo = (s) => yc(s) - yt(s), mean = (u) => S(0, u, yc);
     // ---- the aircraft, and the cut through its wing
