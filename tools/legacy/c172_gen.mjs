@@ -294,7 +294,13 @@ function views(geo, PCAT) {
   // a part's outline that is exactly an outline of a part inside it (the spinner on the propeller) is drawn by that part only, as long as
   // the outer part keeps an outline of its own
   const key = (o) => o.pts.split(" ").sort().join(" ");   // the same corners, whichever comes first
-  const own = (id, v) => { const inner = new Set((geo[id].kids || []).flatMap((k) => (O[k] ? O[k][v].map(key) : []))), keep = O[id][v].filter((o) => !inner.has(key(o))); return keep.length ? keep : O[id][v]; };
+  // (or lies inside it, 1 unit of play: the spinner that has its own small bulkhead is a little longer than the one the propeller holds;
+  // only for the numbered hundred, whose outlines are always drawn)
+  const big = new Set(PCAT.filter((c) => c.no <= 100).map((c) => c.id));
+  const within = (o, k) => { const H = k.h, s = Math.sign(H.reduce((t, q, i) => { const n = H[(i + 1) % H.length]; return t + q[0] * n[1] - q[1] * n[0]; }, 0)) || 1;
+    return o.h.every((p) => H.every((q, i) => { const n = H[(i + 1) % H.length], ex = n[0] - q[0], ey = n[1] - q[1]; return s * (ex * (p[1] - q[1]) - ey * (p[0] - q[0])) >= -(Math.hypot(ex, ey) || 1); })); };
+  const own = (id, v) => { const kids = (geo[id].kids || []).filter((k) => O[k]), inner = new Set(kids.flatMap((k) => O[k][v].map(key))), wide = big.has(id) ? kids.filter((k) => big.has(k)).flatMap((k) => O[k][v]) : [];
+    const keep = O[id][v].filter((o) => !inner.has(key(o)) && !wide.some((k) => within(o, k))); return keep.length ? keep : O[id][v]; };
   // the small parts (no over 100) are a list of their own, [id, outlines…]: the drawing shows one only when it is chosen, so that its regions stay big enough for a finger
   for (const c of PCAT) { if (c.no > 100) { [0, 1].forEach((v) => small[v].push([c.id, ...own(c.id, v).map((o) => o.pts)])); continue; }
     const layer = geo[c.id].internal ? "int" : "ext", po = own(c.id, 0), so = own(c.id, 1);

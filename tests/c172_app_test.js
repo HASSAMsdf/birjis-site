@@ -126,7 +126,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const id of ['c7_wing', 'c7_crankcase', 'c7_g1000_displays_gi275']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const c = await pg.evaluate(() => ({ open: !document.getElementById('card').hidden, t: document.getElementById('card').innerText, fig: !!document.querySelector('#cFig img'), xray: S.xray }));
       ok(c.open && c.fig && !AIRLINER.test(c.t), `${id}: card opens with a drawing and names no airliner`);
-      if (id === 'c7_wing') { await pg.waitForTimeout(1200); ok(await hangarBlocks(pg, 'c7_wing_skin') === 0, 'the focused wing: no hangar mesh between the camera and it'); }
+      if (id === 'c7_wing') { await pg.waitForTimeout(1200); await pg.waitForFunction('!GL.camState().goalOn', null, { timeout: 15000 }).catch(() => {}); ok(await hangarBlocks(pg, 'c7_wing_skin') === 0, 'the focused wing: no hangar mesh between the camera and it'); }
       ok(c.xray === (id === 'c7_crankcase'), `${id}: X-ray ${c.xray ? 'on' : 'off'} by itself (internal parts only)`); }
     ok(await pg.evaluate('!document.getElementById("c7ArNote")'), 'Arabic Cessna card: no «Arabic only» note');
     { const t = await pg.evaluate('(document.querySelector("#uiCardMeta .c7grp")||{}).textContent'); ok(t === 'المجموعة M · الأجهزة والإلكترونيات والسلامة', 'Arabic group badge keeps its space and order: ' + t); }
