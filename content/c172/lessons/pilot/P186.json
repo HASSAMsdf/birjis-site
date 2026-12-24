@@ -1,0 +1,349 @@
+{
+ "id": "P186",
+ "track": "pilot",
+ "section": 1,
+ "module": "P19",
+ "order": 186,
+ "title_ar": "الجفاف والحر والتعب",
+ "title_en": "Dehydration, heat and fatigue",
+ "acs": [
+  "I.H"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح لماذا يأتي الإرهاق قبل العطش، ولماذا لا يصلح العطش إنذاراً.",
+  "أن يعدد علامات الجفاف المبكرة والمتأخرة، وعلامات ضربة الحر.",
+  "أن يفرق بين الإرهاق الحاد والإرهاق المزمن، وما يعالج كلاً منهما.",
+  "أن يخطط للماء والظل والتهوية قبل رحلة في يوم حار بطائرة سيسنا 172S.",
+  "أن يقرر البقاء على الأرض حين يكون مرهقاً."
+ ],
+ "objectives_en": [
+  "Explain why fatigue comes before thirst, and why thirst is not a good alarm.",
+  "List the early and late signs of dehydration, and the signs of heatstroke.",
+  "Tell acute fatigue from chronic fatigue, and what cures each of them.",
+  "Plan water, shade and ventilation before a flight on a hot day in a Cessna 172S.",
+  "Decide to stay on the ground when fatigued."
+ ],
+ "summary_ar": "في يوم حار يفقد جسمك الماء دون أن تنتبه. أول ما يظهر هو الإرهاق، والعطش يأتي متأخراً ويسكت بسرعة. هنا تتعلم أن تشرب بالخطة لا بالعطش، وأن تفرق بين إرهاق يزول بالنوم وإرهاق يحتاج إلى طبيب.",
+ "summary_en": "On a hot day your body loses water without your noticing. The first thing to appear is fatigue, while thirst comes late and falls silent quickly. Here you learn to drink by plan, not by thirst, and to tell the fatigue that sleep removes from the fatigue that needs a doctor.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ظهيرة حارة. قضيت وقتاً طويلاً في الشمس تفحص الطائرة، ثم جلست في مقصورة ساخنة تنتظر الإذن. بعد الإقلاع نسيت نداءً لاسلكياً، وتأخرت في ضبط الموازنة، وتشعر بصداع خفيف. لم تعطش بعد، فتقول: أنا بخير.\n\nلست بخير تماماً. الجفاف والحر والإرهاق (Fatigue) تعمل معاً، وتضعف القائد ببطء فلا يلاحظ. الدرس P100 ذكرها في سطور. وهنا نفهم كيف تعمل، وكيف نسبقها.",
+   "text_en": "A hot noon. You spent a long time in the sun inspecting the airplane, then sat in a hot cabin waiting for clearance. After takeoff you missed a radio call, you were late in trimming, and you have a slight headache. You are not thirsty yet, so you say: I am fine.\n\nYou are not entirely fine. Dehydration, heat and fatigue work together, and they weaken the pilot slowly, without his noticing. Lesson P100 mentioned them in a few lines. Here we understand how they work, and how to stay ahead of them."
+  },
+  {
+   "type": "text",
+   "heading": "الجفاف: نقص لا تراه",
+   "heading_en": "Dehydration: a loss you do not see",
+   "text": "الجفاف (Dehydration) هو أن يفقد الجسم من الماء قدراً يضر بعمله. يزيده الحر والريح والرطوبة والوقوف الطويل في ساحة الطائرات، والطيران الطويل صيفاً أو على ارتفاع عالٍ. وتزيده القهوة والشاي والكحول، لأنها تدر البول.\n\nأول أثر تلاحظه هو الإرهاق. ومن العلامات أيضاً الصداع والنعاس والدوخة والتشنج. فإذا لم تعوض الماء جاء الضعف، والغثيان، ووخز في اليدين والقدمين، وتقلصات في البطن، وعطش شديد.",
+   "text_en": "Dehydration is when the body loses so much water that its work suffers. Heat, wind, humidity and long standing on the ramp increase it, and so does a long flight in summer or at high altitude. Coffee, tea and alcohol increase it too, because they make the body produce more urine.\n\nThe first effect you notice is fatigue. Other signs are headache, sleepiness, dizziness and cramps. If you do not replace the water, weakness, nausea, tingling in the hands and feet, abdominal cramps and extreme thirst follow."
+  },
+  {
+   "type": "text",
+   "heading": "العطش إنذار متأخر",
+   "heading_en": "Thirst is a late alarm",
+   "text": "يعطش معظم الناس بعد أن ينقص من الجسم نحو {{fact:aeromed.thirst_deficit}} من الماء، والكوارت الواحد {{fact:unit.quart_liters}}. أي أن الأداء قد يضعف قبل أن يعمل الإنذار.\n\nوللعطش عيب ثانٍ: يسكت بسرعة. قليل من الماء في الفم يكفي ليزول الإحساس، والنقص ما زال كما هو تقريباً. فتظن أنك شربت ما يكفي.\n\nلذلك لا تنتظر العطش. اشرب كميات قليلة وعلى فترات متقاربة، عطشت أم لم تعطش. ولا ينفعك أن تشرب كثيراً دفعة واحدة، لأن الجسم يمتص قدراً محدوداً في كل ساعة.",
+   "text_en": "Most people become thirsty after the body is short of about {{fact:aeromed.thirst_deficit}} of water, and one quart is {{fact:unit.quart_liters}}. So your performance may weaken before the alarm goes off.\n\nThirst has a second fault: it falls silent quickly. A little water in the mouth is enough to end the feeling, while the shortage is still almost the same. So you think you have drunk enough.\n\nTherefore do not wait for thirst. Drink small amounts at frequent intervals, whether you are thirsty or not. Drinking a lot at once does not help, because the body absorbs only a limited amount each hour."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "thirst_late",
+   "caption": "طياران في الحر نفسه. مستوى الماء في الجسم مرسوم أكبر من الحقيقة ليظهر الفرق.",
+   "caption_en": "Two pilots in the same heat. The level of body water is drawn larger than life to show the difference.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "يبدأ يوم حار، والاثنان بخير. الشمس والريح تأخذان الماء من كل منهما دون أن ينتبه.",
+     "text_en": "A hot day begins, and both are fine. The sun and the wind take water from each of them without his noticing."
+    },
+    {
+     "at": 0.12,
+     "show": 0.38,
+     "text": "الأول يشرب قليلاً كل فترة، فيبقى مستواه عالياً. والثاني لا يشعر بالعطش، لكن الإرهاق بدأ عنده.",
+     "text_en": "The first drinks a little at intervals, so his level stays high. The second does not feel thirsty, but his fatigue has begun."
+    },
+    {
+     "at": 0.42,
+     "show": 0.605,
+     "text": "أخيراً عطش الثاني. الإنذار صحيح لكنه متأخر، والنقص صار كبيراً.",
+     "text_en": "At last the second is thirsty. The alarm is right but late, and the shortage has become large."
+    },
+    {
+     "at": 0.62,
+     "show": 0.72,
+     "text": "رشفة واحدة أسكتت العطش، ومستوى الماء لم يرتفع إلا قليلاً. زال الإنذار وبقيت المشكلة.",
+     "text_en": "One sip silenced the thirst, and the water level rose only a little. The alarm is gone and the problem remains."
+    },
+    {
+     "at": 0.75,
+     "show": 1,
+     "text": "يبقى على الأرض في الظل، ويشرب على فترات، فيتعافى ببطء. والأول لم يحتج إلى شيء من هذا.",
+     "text_en": "He stays on the ground in the shade and drinks at intervals, and recovers slowly. The first pilot needed none of this."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "كم أشرب؟",
+   "title_en": "How much should I drink?",
+   "text": "يقترح كتاب FAA نحو {{fact:aeromed.daily_water}} في اليوم الكامل، ويقول إنها دليل عام فقط، لأن الناس يختلفون، والحر الشديد يزيد الحاجة. احمل قارورة تعرف حجمها، فتعرف كم شربت فعلاً. وقلل القهوة والشاي ومشروبات الطاقة، ولا تجعلها بديلاً عن الماء. ومن له مرض يحدد كمية الماء يسأل طبيبه.",
+   "text_en": "The FAA handbook suggests about {{fact:aeromed.daily_water}} over a full day, and says it is only a general guide, because people differ and severe heat increases the need. Carry a bottle whose size you know, so that you know how much you really drank. Cut down on coffee, tea and energy drinks, and do not let them take the place of water. Anyone with an illness that limits how much water he may drink should ask his doctor."
+  },
+  {
+   "type": "text",
+   "heading": "ضربة الحر",
+   "heading_en": "Heatstroke",
+   "text": "يبرد الجسم نفسه بالتعرق. فإذا قل الماء أو اشتد الحر عجز عن ضبط حرارته، وهذه ضربة الحر (Heatstroke). قد تبدأ بعلامات الجفاف نفسها، وقد لا ينتبه إليها أحد حتى يسقط صاحبها.\n\nلذلك إذا دار رأسك أو تشوش تفكيرك أو ضعفت في يوم حار، فتوقف عن العمل، واذهب إلى الظل، وبرد جسمك، وقل لمن معك. وهذه حالة طبية طارئة: اطلب المساعدة فوراً. وإن حدث ذلك في الجو فافتح التهوية، وسلم القيادة لطيار آخر إن وُجد، واهبط في أقرب مطار مناسب.",
+   "text_en": "The body cools itself by sweating. When water is short or the heat is severe, it can no longer control its temperature, and this is heatstroke. It may begin with the same signs as dehydration, and sometimes nobody notices it until the person collapses.\n\nSo if you feel dizzy, confused or weak on a hot day, stop working, go into the shade, cool your body and tell the person with you. This is a medical emergency: ask for help at once. If it happens in the air, open the ventilation, hand over control to another pilot if there is one, and land at the nearest suitable airport."
+  },
+  {
+   "type": "text",
+   "heading": "نوعان من الإرهاق",
+   "heading_en": "Two kinds of fatigue",
+   "text": "الإرهاق الذي يهم الطيار نوعان.\n\nالإرهاق الحاد (Acute fatigue): تعب عادي بعد يوم طويل أو نوم قليل أو جهد شديد أو توتر. يزول بالراحة وليلة نوم كاملة. ويظهر في القيادة بصورة خاصة: تعمل الشيء الصحيح في توقيت متأخر قليلاً، وتركز على ما في وسط نظرك وتهمل ما على الأطراف.\n\nالإرهاق المزمن (Chronic fatigue): تعب متراكم لم تأخذ وقتاً كافياً للتعافي منه. لا تكفيه ليلة نوم، ويضعف معه الحكم على الأمور فتقبل مخاطر لم تكن لتقبلها. راجع الطبيب. وراجعه أيضاً إن كنت تشخر بشدة وتنعس نهاراً رغم نومك، فقد يكون انقطاع التنفس أثناء النوم، وله علاج.",
+   "text_en": "The fatigue that concerns a pilot is of two kinds.\n\nAcute fatigue: ordinary tiredness after a long day, little sleep, hard effort or tension. Rest and a full night's sleep remove it. In flying it shows itself in a particular way: you do the right thing slightly late, and you concentrate on what is in the middle of your view and neglect what is at the edges.\n\nChronic fatigue: accumulated tiredness from which you have not had enough time to recover. One night's sleep is not enough, and your judgment weakens with it, so you accept risks you would not have accepted. See a doctor. See one also if you snore heavily and are sleepy by day although you slept: it may be sleep apnea, and it can be treated."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تدريب يغلب الإرهاق",
+   "title_en": "No training defeats fatigue",
+   "text": "اسأل نفسك عن الإرهاق في قائمة IMSAFE قبل كل رحلة، والدرس P188 يشرحها. إذا كنت مرهقاً فابق على الأرض. الخبرة والقهوة والإرادة لا تعيد لك ردة فعلك. النوم وحده يعيدها. وإن شعرت بالإرهاق في الجو فبسّط العمل: استعمل الطيار الآلي إن كان في طائرتك، واقرأ القائمة بصوت عالٍ، وقل للمراقبة الجوية إنك تحتاج إلى مساعدة، واهبط مبكراً.",
+   "text_en": "Ask yourself about fatigue in the IMSAFE checklist before every flight; Lesson P188 explains it. If you are fatigued, stay on the ground. Experience, coffee and willpower do not give you back your reactions. Only sleep does. If you feel fatigue in the air, make the work simpler: use the autopilot if your airplane has one, read the checklist aloud, tell air traffic control that you need help, and land early."
+  },
+  {
+   "type": "steps",
+   "title": "خطة يوم حار مع سيسنا 172S",
+   "title_en": "A hot-day plan with the Cessna 172S",
+   "items": [
+    "قبل الرحلة: نم جيداً، وابدأ الشرب قبل أن تخرج إلى الشمس. وخطط للطيران في الصباح الباكر إن أمكن.",
+    "في الفحص الخارجي: البس ملابس خفيفة فاتحة وقبعة، واستفد من الظل تحت الجناح العالي.",
+    "قبل التشغيل: افتح البابين ونافذتيهما، وأنزل حاجب الشمس. لا تجلس في مقصورة مغلقة تنتظر. ثم أغلق البابين وتأكد من قفلهما قبل أن تشغل المحرك.",
+    "أثناء التشغيل والطيران: ادفع مقبض CABIN HT إلى الداخل، واسحب CABIN AIR، ووجه نحوك فتحة الهواء النقي القابلة للتوجيه، قرب أعلى الزجاج الأمامي. وإن فتحت نافذة الباب في الجو فلا تتجاوز {{fact:speed.windows_open_max}}.",
+    "ضع القارورة في مكان تصل إليه دون أن تنحني، واشرب عند كل نقطة مراجعة على المسار.",
+    "تذكر أن الحر يضعف الطائرة أيضاً: الهواء الساخن أقل كثافة، فيزيد الارتفاع الكثافي (Density altitude)، ويطول الإقلاع ويضعف الصعود."
+   ],
+   "items_en": [
+    "Before the flight: sleep well, and begin drinking before you go out into the sun. Plan to fly in the early morning if you can.",
+    "During the walk-around: wear light, light-colored clothes and a hat, and use the shade under the high wing.",
+    "Before start: open both doors and the door windows, and lower the sun visor. Do not sit waiting in a closed cabin. Then close both doors and make sure they are latched before you start the engine.",
+    "With the engine running and in flight: push the CABIN HT knob in, pull CABIN AIR out, and turn toward you the fresh-air ventilator near the top of the windshield. If you open a door window in the air, do not exceed {{fact:speed.windows_open_max}}.",
+    "Keep the bottle where you can reach it without bending down, and drink at each checkpoint on the route.",
+    "Remember that heat weakens the airplane too: hot air is less dense, so the density altitude rises, the takeoff is longer and the climb is weaker."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: مقبضا هواء المقصورة وتدفئتها",
+   "label_en": "On the panel: the cabin air and cabin heat knobs",
+   "panel": "nxi",
+   "hotspots": [
+    "cabin_air",
+    "cabin_heat"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: فتحة الهواء ومدخلها وحاجب الشمس ونافذة الباب",
+   "label_en": "Show on the model: the overhead vent, its inlet, the sun visor and the door window",
+   "parts": [
+    "overhead_vent",
+    "cabin_air_inlet",
+    "sun_visor",
+    "door_window"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "طيار شعر بالعطش بعد ساعتين في الحر، فأخذ رشفة وزال عطشه. قال: مشكلتي انتهت. ما الخطأ؟",
+   "q_en": "A pilot felt thirsty after two hours in the heat, took a sip, and the thirst went away. He said: my problem is over. What is wrong?",
+   "a_ar": "العطش جاء متأخراً، والنقص كبير من قبل. والرشفة أسكتت الإنذار ولم تعوض الماء. يحتاج إلى الظل والراحة والشرب على فترات حتى يتعافى، قبل أن يفكر في الطيران.",
+   "a_en": "The thirst came late, when the shortage was already large. The sip silenced the alarm and did not replace the water. He needs shade, rest and drinking at intervals until he has recovered, before he thinks of flying."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تنتظر العطش. وأن تقلل الشرب خوفاً من الحاجة إلى الحمام: خطط للتوقف بدلاً من ذلك. وأن تعوض النوم بالقهوة. وأن تقول «رحلة قصيرة»، وأنت لم تنم. وأن تفسر الصداع بالحر وحده، وتنسى أول أكسيد الكربون في مقصورة مغلقة والتدفئة تعمل (الدرس P027).",
+   "text_en": "Waiting for thirst. Drinking less for fear of needing the toilet: plan a stop instead. Replacing sleep with coffee. Saying \"it is a short flight\" when you have not slept. Blaming a headache on the heat alone, and forgetting carbon monoxide in a closed cabin with the heater on (Lesson P027)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الإرهاق أول علامات الجفاف، والعطش يأتي بعده ويسكت بسرعة. اشرب بالخطة، وابحث عن الظل والهواء، وخذ الدوخة في الحر بجدية. والإرهاق الحاد علاجه النوم، والمزمن علاجه عند الطبيب. وإن كنت مرهقاً فالقرار الصحيح أن تبقى على الأرض.",
+   "text_en": "Fatigue is the first sign of dehydration, and thirst comes after it and falls silent quickly. Drink by plan, look for shade and air, and take dizziness in the heat seriously. Sleep cures acute fatigue, and chronic fatigue is a matter for the doctor. If you are fatigued, the right decision is to stay on the ground."
+  }
+ ],
+ "key_terms": [
+  "dehydration",
+  "heatstroke",
+  "fatigue",
+  "acute_fatigue",
+  "chronic_fatigue",
+  "fresh_air_vent",
+  "density_altitude",
+  "imsafe_checklist"
+ ],
+ "facts_used": [
+  "aeromed.thirst_deficit",
+  "unit.quart_liters",
+  "aeromed.daily_water",
+  "speed.windows_open_max"
+ ],
+ "parts": [
+  "overhead_vent",
+  "cabin_air_inlet",
+  "sun_visor",
+  "door_window"
+ ],
+ "cockpit": [
+  "cabin_air",
+  "cabin_heat"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما أول أثر يلاحظ للجفاف؟",
+   "q_en": "What is the first noticeable effect of dehydration?",
+   "choices_ar": [
+    "العطش الشديد",
+    "الإرهاق",
+    "فقدان السمع",
+    "التعرق"
+   ],
+   "choices_en": [
+    "Extreme thirst",
+    "Fatigue",
+    "Loss of hearing",
+    "Sweating"
+   ],
+   "answer": 1,
+   "explain_ar": "الإرهاق يسبق العطش. لذلك قد يضعف أداؤك وأنت تقول إنك لا تحتاج إلى الماء.",
+   "explain_en": "Fatigue comes before thirst. So your performance may weaken while you say you do not need water."
+  },
+  {
+   "q_ar": "لماذا لا يصلح العطش إنذاراً للطيار؟",
+   "q_en": "Why is thirst not a good alarm for a pilot?",
+   "choices_ar": [
+    "لأنه لا يحدث في الجو",
+    "لأنه يحدث فقط ليلاً",
+    "لأنه يأتي متأخراً ويسكت بقليل من الماء",
+    "لأنه يأتي مبكراً جداً"
+   ],
+   "choices_en": [
+    "Because it does not occur in the air",
+    "Because it occurs only at night",
+    "Because it comes late and a little water silences it",
+    "Because it comes much too early"
+   ],
+   "answer": 2,
+   "explain_ar": "اشرب على فترات متقاربة، عطشت أم لم تعطش.",
+   "explain_en": "Drink at frequent intervals, whether thirsty or not."
+  },
+  {
+   "q_ar": "طيار متعب منذ أسابيع، وينام كل ليلة ولا يرتاح. ما الأقرب؟",
+   "q_en": "A pilot has been tired for weeks. He sleeps every night and does not feel rested. What is most likely?",
+   "choices_ar": [
+    "إرهاق مزمن، ويراجع الطبيب قبل أن يطير",
+    "إرهاق حاد، وتكفيه قهوة",
+    "أمر طبيعي لا يؤثر في الطيران",
+    "عطش بسيط"
+   ],
+   "choices_en": [
+    "Chronic fatigue, and he should see a doctor before he flies",
+    "Acute fatigue, and a coffee is enough",
+    "Something normal that does not affect flying",
+    "Slight thirst"
+   ],
+   "answer": 0,
+   "explain_ar": "الإرهاق الحاد يزول بالنوم. ما لا يزول به يحتاج إلى طبيب.",
+   "explain_en": "Sleep removes acute fatigue. What sleep does not remove needs a doctor."
+  },
+  {
+   "q_ar": "أنت في الجو في يوم حار، وبدأ رأسك يدور وتشوش تفكيرك. ما أفضل تصرف؟",
+   "q_en": "You are in the air on a hot day, and you start to feel dizzy and confused. What is the best action?",
+   "choices_ar": [
+    "تكمل إلى الوجهة لأنها قريبة نسبياً",
+    "تنتظر حتى تعطش",
+    "تشغل التدفئة",
+    "تفتح التهوية وتخبر من معك والمراقبة وتهبط في أقرب مطار مناسب"
+   ],
+   "choices_en": [
+    "Continue to the destination because it is fairly close",
+    "Wait until you are thirsty",
+    "Turn on the heater",
+    "Open the ventilation, tell the person with you and ATC, and land at the nearest suitable airport"
+   ],
+   "answer": 3,
+   "explain_ar": "قد تكون بداية ضربة حر، وقد لا تلاحظ تطورها بنفسك. تكلم مبكراً واهبط.",
+   "explain_en": "It may be the beginning of heatstroke, and you may not notice it getting worse. Speak up early and land."
+  },
+  {
+   "q_ar": "كيف تبرد مقصورة 172S في الجو؟",
+   "q_en": "How do you cool the cabin of a 172S in the air?",
+   "choices_ar": [
+    "تسحب CABIN HT وتغلق الفتحات",
+    "تدفع CABIN HT وتسحب CABIN AIR وتفتح الفتحة العلوية",
+    "تفتح الباب قليلاً",
+    "تزيد القدرة"
+   ],
+   "choices_en": [
+    "Pull CABIN HT and close the vents",
+    "Push CABIN HT in, pull CABIN AIR out and open the overhead vent",
+    "Open the door a little",
+    "Add power"
+   ],
+   "answer": 1,
+   "explain_ar": "الأول يوقف الهواء الساخن، والثاني يدخل هواءً خارجياً، والفتحة العلوية توجهه نحوك.",
+   "explain_en": "The first stops the hot air, the second lets outside air in, and the overhead vent directs it toward you."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Fatigue, p. 17-13; Dehydration and Heatstroke, pp. 17-14 to 17-15"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-1e Fatigue, pp. 8-1-2 to 8-1-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cabin Heating, Ventilating and Defrosting System, pp. 7-57 to 7-59"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "يعطش معظم الناس بعد نقص نحو {{fact:aeromed.thirst_deficit}} من ماء الجسم.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "يقترح الكتاب شرب نحو {{fact:aeromed.daily_water}} من الماء في اليوم الكامل، دليلاً عاماً.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الدوخة أو تشوش التفكير في يوم حار حالة طبية طارئة: ظل، وتبريد الجسم، وطلب المساعدة فوراً.",
+   "reason": "PHAK 17-14 يعرّف ضربة الحر ويقول إنها قد لا تُعرف إلا عند السقوط، ولا يذكر خطوات الإسعاف. الجملة احتياط سلامة وتنتظر رأي مراجع طبي."
+  },
+  {
+   "claim_ar": "من له مرض يحدد كمية الماء يسأل طبيبه.",
+   "reason": "تنبيه سلامة أضيف إلى دليل الشرب العام، وليس من نص PHAK. ينتظر رأي مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

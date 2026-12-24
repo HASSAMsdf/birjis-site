@@ -1,0 +1,330 @@
+{
+  "id": "P188",
+  "track": "pilot",
+  "section": 1,
+  "module": "P19",
+  "order": 188,
+  "title_ar": "الكحول والدواء وقائمة IMSAFE",
+  "title_en": "Alcohol, medicine and IMSAFE",
+  "acs": [
+    "I.H"
+  ],
+  "level": "beginner",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح كيف يضعف الكحول الحكم ولو بكمية قليلة، ولماذا يزيد الارتفاع أثره في السيسنا 172S.",
+    "أن يطبق شرطي القاعدة الأمريكية معاً: المدة والتركيز، ويعرف أن الزمن وحده يخرج الكحول.",
+    "أن يسأل ثلاثة أسئلة عن كل دواء قبل الطيران.",
+    "أن يذكر الأسئلة الستة في قائمة IMSAFE ويستعملها قبل كل رحلة."
+  ],
+  "objectives_en": [
+    "Explain how even a small amount of alcohol weakens judgment, and why altitude increases its effect in the Cessna 172S.",
+    "Apply the two conditions of the U.S. rule together, time and concentration, and know that only time removes alcohol.",
+    "Ask three questions about every medicine before flying.",
+    "State the six questions of the IMSAFE checklist and use them before every flight."
+  ],
+  "summary_ar": "كيف يضعف الكحول الحكم ولو بكمية قليلة، ولماذا يزيد الارتفاع أثره، وشرطا القاعدة الأمريكية معاً، ولماذا يعمل الزمن وحده، والأسئلة الثلاثة قبل أي دواء، ثم أسئلة IMSAFE الستة التي تفحص بها نفسك قبل كل رحلة.",
+  "summary_en": "How even a small amount of alcohol weakens judgment and why altitude increases its effect, the two conditions of the U.S. rule together, why only time works, the three questions before any medicine, and the six IMSAFE questions with which you inspect yourself before every flight.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "تفحص الطائرة قبل كل رحلة، من المروحة إلى الذيل. لكن من يفحص الطيار؟ السيسنا 172S يطيرها طيار واحد، فلا يوجد بجانبه من يلاحظ أن حكمه ضعف اليوم. والكحول وبعض الأدوية تضعف الحكم نفسه، وهنا الخطر: العقل الذي يقول لك إنك بخير هو العقل المتأثر.\n\nذكر الدرس P100 القاعدة باختصار. وهنا نفهم سببها: لماذا لا تكفي ساعة إضافية من النوم، ولماذا قد تمنعك حبة زكام من الطيران، وكيف تسأل نفسك قبل الرحلة بقائمة قصيرة اسمها قائمة IMSAFE.",
+      "text_en": "You inspect the airplane before every flight, from the propeller to the tail. But who inspects the pilot? The Cessna 172S is flown by one pilot, so nobody beside him notices that his judgment is weak today. Alcohol and some medicines weaken judgment itself, and that is the danger: the mind that tells you that you are fine is the mind that is affected.\n\nLesson P100 gave the rule in short. Here we understand the reason for it: why an extra hour of sleep is not enough, why a cold tablet may keep you from flying, and how to question yourself before the flight with a short list called the IMSAFE checklist."
+    },
+    {
+      "type": "text",
+      "heading": "ماذا يفعل الكحول؟",
+      "heading_en": "What does alcohol do?",
+      "text": "حتى الكمية القليلة تضعف الحكم وتناسق الحركة والنظر والذاكرة والانتباه. ويصل الكحول إلى الدم بسرعة، ويتأثر به الدماغ فوراً.\n\nوالارتفاع يزيد الأمر سوءاً. الكحول يمنع الدماغ من استعمال الأكسجين جيداً، وهذا هو نقص الأكسجين النسيجي (Histotoxic hypoxia) الذي يشرحه الدرس P180. ومقصورة السيسنا 172S غير مضغوطة، فكلما صعدت قل الأكسجين المتاح لك. يجتمع النقصان: أكسجين أقل، ودماغ يستعمله أسوأ. لذلك يقول دليل الطيار إن أثر مشروبين مع الارتفاع قد يساوي أثر ثلاثة أو أربعة.",
+      "text_en": "Even a small amount weakens judgment, coordination, vision, memory and attention. Alcohol reaches the blood quickly, and the brain is affected at once.\n\nAltitude makes it worse. Alcohol keeps the brain from using oxygen well; this is histotoxic hypoxia, which lesson P180 explains. The cabin of the Cessna 172S is not pressurized, so the higher you climb, the less oxygen is available to you. The two shortages add up: less oxygen, and a brain that uses it worse. That is why the pilot's handbook says that two drinks combined with altitude may have the effect of three or four."
+    },
+    {
+      "type": "text",
+      "heading": "شرطان معاً، والزمن وحده يعمل",
+      "heading_en": "Two conditions together, and only time works",
+      "text": "تضع قاعدة الطيران الأمريكية شرطين، ويجب أن يتحققا معاً. الأول: أن تمر {{fact:reg.alcohol_hours}} على الأقل بعد آخر مشروب. والثاني: أن يكون تركيز الكحول في الدم (Blood alcohol concentration) أقل من {{fact:reg.alcohol_bac}}. إن مرت الساعات والتركيز ما زال عند هذا الحد أو فوقه فلا تطير. وإن نزل التركيز قبل أن تمر الساعات فلا تطير أيضاً. وفوق الشرطين منع عام: لا تطير وأنت تحت تأثير الكحول.\n\nوالجسم يتخلص من الكحول ببطء، ولا شيء يسرّعه. القهوة والاستحمام والنوم لا تغيّر سرعته. وبعد أن يختفي الكحول قد يبقى الخُمار (Hangover)، أي التعب والصداع في اليوم التالي، وهو يضعفك ساعات كثيرة. لذلك ينصح دليل معلومات الطيران AIM بمدة أطول بين الشرب والطيران: {{fact:aeromed.alcohol_wait_careful}} على الأقل، بحسب الكمية.\n\nهذه قواعد أمريكية. وقد تكون قاعدة بلدك أو مدرستك أشد، وهي التي تلتزم بها.",
+      "text_en": "The U.S. rule sets two conditions, and both must be met. First: at least {{fact:reg.alcohol_hours}} must pass after the last drink. Second: the blood alcohol concentration must be below {{fact:reg.alcohol_bac}}. If the hours have passed and the concentration is still at or above this limit, you do not fly. If the concentration falls before the hours have passed, you do not fly either. Above the two conditions stands a general ban: you do not fly while under the influence of alcohol.\n\nThe body gets rid of alcohol slowly, and nothing speeds it up. Coffee, a shower and sleep do not change its pace. After the alcohol is gone, a hangover may remain, that is, tiredness and headache the next day, and it weakens you for many hours. That is why the AIM recommends a longer time between drinking and flying: at least {{fact:aeromed.alcohol_wait_careful}}, depending on the amount.\n\nThese are U.S. rules. The rule of your country or your school may be stricter, and that is the one you follow."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "two_gates",
+      "caption": "بابان إلى الطائرة، والزمن وحده يفتحهما (رسم للفكرة، والوقت الحقيقي يختلف)",
+      "caption_en": "Two doors to the airplane, and only time opens them (a drawing of the idea; real times differ)",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.12,
+          "text": "تشرب مساءً، فيصعد تركيز الكحول في دمك بسرعة. وأمامك إلى الطائرة بابان مغلقان: الساعات والتركيز.",
+          "text_en": "You drink in the evening, and the alcohol level in your blood rises fast. On your way to the airplane two doors are closed: the hours and the level."
+        },
+        {
+          "at": 0.15,
+          "show": 0.4,
+          "text": "يهبط التركيز ببطء على خط مستقيم. تقع عليه القهوة والاستحمام والنوم، والخط لا ينحني.",
+          "text_en": "The level falls slowly on a straight line. Coffee, a shower and sleep land on it, and the line does not bend."
+        },
+        {
+          "at": 0.42,
+          "show": 0.55,
+          "text": "تمر {{fact:reg.alcohol_hours}} فيفتح الباب الأول. لكن التركيز ما زال فوق {{fact:reg.alcohol_bac}}، فيبقى الباب الثاني مغلقاً.",
+          "text_en": "{{fact:reg.alcohol_hours}} pass and the first door opens. But the level is still above {{fact:reg.alcohol_bac}}, so the second door stays closed."
+        },
+        {
+          "at": 0.57,
+          "show": 0.71,
+          "text": "تنتظر حتى ينزل التركيز تحت الحد، فيفتح الباب الثاني.",
+          "text_en": "You wait until the level falls below the limit, and the second door opens."
+        },
+        {
+          "at": 0.73,
+          "show": 0.88,
+          "text": "البابان مفتوحان، لكن الخُمار باقٍ: صداع وتعب وحكم ضعيف. تنتظر أكثر قبل أن تلمس الطائرة.",
+          "text_en": "Both doors are open, but the hangover is still there: headache, tiredness and weak judgment. You wait longer before you touch the airplane."
+        },
+        {
+          "at": 0.9,
+          "show": 0.985,
+          "text": "يزول الخُمار تماماً، وعندها فقط تمشي إلى الطائرة.",
+          "text_en": "The hangover is completely gone, and only then do you walk to the airplane."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "الدواء: ثلاثة أسئلة",
+      "heading_en": "Medicine: three questions",
+      "text": "السؤال الأول: لماذا آخذ هذا الدواء؟ قد يكون المرض نفسه سبباً كافياً للبقاء على الأرض. الزكام مثلاً يسد الأذن (الدرس P182)، والحبة تخفي شعورك به فقط.\n\nالسؤال الثاني: ماذا يفعل الدواء بي؟ دواء بلا وصفة طبية (Over-the-counter medicine) لا يعني دواءً بلا أثر جانبي (Side effect). مضادات الهيستامين (Antihistamines) ومزيلات الاحتقان في أدوية الزكام والحساسية قد تسبب النعاس. وكل دواء يهدّئ الجهاز العصبي يجعلك أسرع تأثراً بنقص الأكسجين. ودواء لا تشعر بأثره على الأرض قد تشعر به حتى على ارتفاع منخفض.\n\nالسؤال الثالث: مع ماذا آخذه؟ لا يجتمع دواء مع كحول أبداً. ولا تأخذ أكثر من دواء واحد في الوقت نفسه إلا إذا وصفها لك طبيب، لأن الآثار قد تزيد حين تجتمع.",
+      "text_en": "First question: why am I taking this medicine? The illness itself may be reason enough to stay on the ground. A cold, for example, blocks the ear (lesson P182), and the tablet only hides how you feel.\n\nSecond question: what does the medicine do to me? An over-the-counter medicine is not a medicine without a side effect. Antihistamines and decongestants in cold and allergy medicines may cause drowsiness. Every medicine that calms the nervous system makes hypoxia affect you sooner. And a medicine whose effect you do not notice on the ground may affect you even at a low altitude.\n\nThird question: what am I taking it with? A medicine and alcohol never go together. And do not take more than one medicine at the same time unless a doctor prescribed them, because the effects may grow when they are combined."
+    },
+    {
+      "type": "steps",
+      "title": "قبل أن تطير بعد دواء",
+      "title_en": "Before you fly after a medicine",
+      "items": [
+        "إن كنت مريضاً فلا تطِر. هذه أسلم قاعدة، والدواء لا يلغيها.",
+        "اقرأ النشرة. إن ذكرت نعاساً أو دوخة فالدواء لا يناسب من يطير.",
+        "لا تجرب دواءً جديداً في الجو. انتظر {{fact:aeromed.new_medicine_wait}} على الأقل بعد أول جرعة لتعرف أثره فيك.",
+        "إن أخذت دواءً يسبب النعاس فانتظر خمسة أضعاف المدة بين جرعتيه، على الأقل، بعد آخر جرعة.",
+        "أسلم تصرف ألا تطير وأنت تأخذ أي دواء، إلا إذا أجازته سلطة الطيران. والقاعدة الأمريكية تمنع الطيران مع دواء يؤثر في الجسم بما يخالف السلامة.",
+        "إن بقي أي شك فاسأل الطبيب الفاحص الجوي (Aviation medical examiner) قبل الرحلة، لا بعدها."
+      ],
+      "items_en": [
+        "If you are ill, do not fly. This is the safest rule, and a medicine does not cancel it.",
+        "Read the leaflet. If it mentions drowsiness or dizziness, the medicine does not suit someone who is flying.",
+        "Do not try a new medicine in the air. Wait at least {{fact:aeromed.new_medicine_wait}} after the first dose to learn how it affects you.",
+        "If you took a medicine that causes drowsiness, wait at least five times the interval between its doses after the last dose.",
+        "The safest course is not to fly while you take any medicine, unless the aviation authority has approved it. The U.S. rule forbids flying with a medicine that affects the body in a way contrary to safety.",
+        "If any doubt remains, ask the aviation medical examiner before the flight, not after it."
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "قائمة IMSAFE: ستة أسئلة قبل كل رحلة",
+      "title_en": "The IMSAFE checklist: six questions before every flight",
+      "items": [
+        "المرض (Illness): هل عندي أي عرض، ولو خفيفاً؟",
+        "الدواء (Medication): هل أخذت شيئاً، بوصفة أو بلا وصفة؟",
+        "الضغط النفسي (Stress): هل يشغلني العمل أو المال أو البيت؟",
+        "الكحول (Alcohol): متى كان آخر مشروب، وهل بقي منه أثر؟",
+        "الإرهاق (Fatigue): هل نمت جيداً، وهل ارتحت فعلاً؟ راجع الدرس P186.",
+        "الانفعال (Emotion): هل أنا غاضب أو حزين أو خائف من شيء حدث؟"
+      ],
+      "items_en": [
+        "Illness: do I have any symptom, even a mild one?",
+        "Medication: have I taken anything, with or without a prescription?",
+        "Stress: are work, money or home on my mind?",
+        "Alcohol: when was the last drink, and is there any effect left?",
+        "Fatigue: did I sleep well, and am I really rested? See lesson P186.",
+        "Emotion: am I angry, sad or upset by something that happened?"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "حرف E: الانفعال أم الأكل؟",
+      "title_en": "The letter E: emotion or eating?",
+      "text": "في دليل الطيار وفي AIM يعني الحرف الأخير الانفعال. وبعض المنشورات تجمع الانفعال مع الضغط النفسي وتجعل الحرف للأكل (Eating). اسأل نفسك السؤالين: هل أنا هادئ؟ وهل أكلت وشربت ماءً كافياً؟",
+      "text_en": "In the pilot's handbook and in the AIM the last letter means emotion. Some publications combine emotion with stress and use the letter for eating. Ask yourself both questions: am I calm? And have I eaten and drunk enough water?"
+    },
+    {
+      "type": "text",
+      "heading": "كيف تستعملها؟",
+      "heading_en": "How do you use it?",
+      "text": "القائمة لا تعطي درجة، ولا يعوض فيها جواب جيد عن جواب سيئ. جواب واحد يقلقك يكفي لتأجيل الرحلة. اسألها في البيت قبل أن تخرج إلى المطار، ثم مرة ثانية قبل أن تمسك مفتاح الطائرة. في البيت يكون الإلغاء أسهل، لأن أحداً لا ينتظرك بعد. وبها تفحص الحرف الأول من قائمة PAVE، أي الطيار، كما يشرح الدرس P190.",
+      "text_en": "The checklist gives no score, and a good answer in it does not make up for a bad one. One answer that worries you is enough to put off the flight. Ask it at home before you leave for the airport, then again before you pick up the airplane's key. At home it is easier to cancel, because nobody is waiting for you yet. With it you check the first letter of the PAVE checklist, the pilot, as lesson P190 explains."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تعد الساعات فقط وتنسى التركيز والخُمار.\n\nأن تظن أن القهوة أو النوم يخرجان الكحول أسرع.\n\nأن تأخذ حبة زكام لتستطيع أن تطير. الحبة تخفي العرض، والمرض وأثر الدواء يصعدان معك.\n\nأن تجيب عن القائمة بسرعة وأنت تمشي نحو الطائرة، كأن الجواب معروف من قبل.",
+      "text_en": "Counting only the hours and forgetting the concentration and the hangover.\n\nThinking that coffee or sleep removes alcohol faster.\n\nTaking a cold tablet to be able to fly. The tablet hides the symptom, and the illness and the effect of the medicine climb with you.\n\nAnswering the checklist quickly while walking to the airplane, as if the answer were already known."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "الكحول يضعف الحكم حتى بكمية قليلة، والارتفاع يزيد أثره. في القاعدة الأمريكية شرطان معاً: {{fact:reg.alcohol_hours}} على الأقل، وتركيز أقل من {{fact:reg.alcohol_bac}}. والخُمار سبب آخر للانتظار. ولا يخرج الكحول إلا بالزمن. اسأل عن كل دواء ثلاثة أسئلة: لماذا، وماذا يفعل بي، ومع ماذا. ومرّ على قائمة IMSAFE بصدق، وجواب واحد يقلقك يكفي للتأجيل.",
+      "text_en": "Alcohol weakens judgment even in a small amount, and altitude increases its effect. The U.S. rule has two conditions together: at least {{fact:reg.alcohol_hours}}, and a concentration below {{fact:reg.alcohol_bac}}. A hangover is one more reason to wait. Only time removes alcohol. Ask three questions about every medicine: why, what does it do to me, and with what. Go through the IMSAFE checklist honestly, and one answer that worries you is enough to put off the flight."
+    }
+  ],
+  "key_terms": [
+    "imsafe_checklist",
+    "blood_alcohol_concentration",
+    "hangover",
+    "histotoxic_hypoxia",
+    "over_the_counter_medicine",
+    "antihistamine",
+    "side_effect",
+    "fatigue",
+    "aviation_medical_examiner"
+  ],
+  "facts_used": [
+    "reg.alcohol_hours",
+    "reg.alcohol_bac",
+    "aeromed.alcohol_wait_careful",
+    "aeromed.new_medicine_wait"
+  ],
+  "parts": [],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "شرب طيار كثيراً ليلاً، ومرت المدة التي تطلبها القاعدة الأمريكية. ماذا بقي أن يعرف؟",
+      "q_en": "A pilot drank a lot in the evening, and the time that the U.S. rule asks for has passed. What does he still need to know?",
+      "choices_ar": [
+        "لا شيء، فالمدة هي الشرط الوحيد",
+        "هل شرب قهوة في الصباح",
+        "هل نزل تركيز الكحول في دمه تحت الحد، وهل بقي خُمار",
+        "هل الطقس صافٍ"
+      ],
+      "choices_en": [
+        "Nothing; the time is the only condition",
+        "Whether he drank coffee in the morning",
+        "Whether the alcohol concentration in his blood has fallen below the limit, and whether a hangover remains",
+        "Whether the weather is clear"
+      ],
+      "answer": 2,
+      "explain_ar": "المدة والتركيز شرطان معاً، ولا يطير وهو تحت تأثير الكحول. بعد كمية كبيرة قد يبقى التركيز عالياً بعد مرور المدة. والقهوة لا تخرج الكحول، والطقس الصافي لا يغير حال الطيار.",
+      "explain_en": "The time and the concentration are two conditions together, and he may not fly while under the influence. After a large amount, the concentration may still be high when the time has passed. Coffee does not remove alcohol, and clear weather does not change the pilot's state."
+    },
+    {
+      "q_ar": "ما الذي يسرّع خروج الكحول من الجسم؟",
+      "q_en": "What makes alcohol leave the body faster?",
+      "choices_ar": [
+        "لا شيء، الزمن وحده يعمل",
+        "قهوة قوية",
+        "حمام بارد",
+        "هواء خارجي في المقصورة"
+      ],
+      "choices_en": [
+        "Nothing; only time works",
+        "Strong coffee",
+        "A cold shower",
+        "Outside air in the cabin"
+      ],
+      "answer": 0,
+      "explain_ar": "يقول AIM إنه لا توجد طريقة لتسريع تخلص الجسم من الكحول ولا لتخفيف الخُمار. القهوة والحمام والهواء لا تغيّر شيئاً من ذلك، والكحول يبقى في الدم حتى يمر وقته.",
+      "explain_en": "The AIM says that there is no way to speed up the destruction of alcohol or to relieve a hangover. Coffee, a shower and fresh air change nothing in this, and the alcohol stays in the blood until its time has passed."
+    },
+    {
+      "q_ar": "عندك زكام، وأخذت حبة تُباع بلا وصفة فزال العرض. هل تطير؟",
+      "q_en": "You have a cold, and you took a tablet sold without a prescription, so the symptom went away. Do you fly?",
+      "choices_ar": [
+        "نعم، لأن الحبة لا تحتاج وصفة",
+        "لا، فالمرض ما زال موجوداً والحبة قد تسبب النعاس",
+        "نعم، إن طرت على ارتفاع منخفض",
+        "نعم، إن أخذت حبة ثانية قبل الإقلاع"
+      ],
+      "choices_en": [
+        "Yes, because the tablet needs no prescription",
+        "No; the illness is still there and the tablet may cause drowsiness",
+        "Yes, if you fly at a low altitude",
+        "Yes, if you take a second tablet before takeoff"
+      ],
+      "answer": 1,
+      "explain_ar": "الحبة تخفي العرض فقط. وأدوية الزكام فيها غالباً مضادات هيستامين أو مزيلات احتقان قد تسبب النعاس. والأثر قد يظهر حتى على ارتفاع منخفض، والحبة الثانية تزيده.",
+      "explain_en": "The tablet only hides the symptom. Cold medicines often contain antihistamines or decongestants that may cause drowsiness. The effect may appear even at a low altitude, and a second tablet increases it."
+    },
+    {
+      "q_ar": "لماذا يزيد الارتفاع أثر الكحول في السيسنا 172S؟",
+      "q_en": "Why does altitude increase the effect of alcohol in the Cessna 172S?",
+      "choices_ar": [
+        "لأن ضجيج المحرك يزيد مع الصعود",
+        "لأن المقصورة تصير أبرد",
+        "لأن المحرك يعطي قدرة أقل",
+        "لأن الأكسجين المتاح يقل، والكحول يمنع الدماغ من استعماله جيداً"
+      ],
+      "choices_en": [
+        "Because the engine gets louder as you climb",
+        "Because the cabin gets colder",
+        "Because the engine gives less power",
+        "Because less oxygen is available, and alcohol keeps the brain from using it well"
+      ],
+      "answer": 3,
+      "explain_ar": "مقصورة 172S غير مضغوطة، فيقل الأكسجين المتاح مع الصعود، والكحول يسبب نقص الأكسجين النسيجي. يجتمع النقصان. أما البرد والضجيج وقدرة المحرك فليست سبب هذا الأثر.",
+      "explain_en": "The cabin of the 172S is not pressurized, so less oxygen is available as you climb, and alcohol causes histotoxic hypoxia. The two shortages add up. Cold, noise and engine power are not the cause of this effect."
+    },
+    {
+      "q_ar": "في قائمة IMSAFE خمسة أجوبة مريحة وجواب واحد يقلقك: نمت قليلاً جداً. ماذا تفعل؟",
+      "q_en": "In the IMSAFE checklist five answers are fine and one worries you: you slept very little. What do you do?",
+      "choices_ar": [
+        "تطير، لأن الأغلبية جيدة",
+        "تطير رحلة أقصر دون أن تخبر أحداً",
+        "تؤجل الرحلة، لأن جواباً واحداً يكفي",
+        "تعيد القائمة حتى يتغير الجواب"
+      ],
+      "choices_en": [
+        "You fly, because the majority is good",
+        "You fly a shorter flight without telling anyone",
+        "You put off the flight, because one answer is enough",
+        "You repeat the checklist until the answer changes"
+      ],
+      "answer": 2,
+      "explain_ar": "القائمة ليست درجات تُجمع. الإرهاق وحده يضعف الانتباه والحكم، ولا يعوضه أنك غير مريض. والرحلة القصيرة فيها إقلاع وهبوط، وهما أصعب ما فيها.",
+      "explain_en": "The checklist is not a set of points to add up. Fatigue alone weakens attention and judgment, and the fact that you are not ill does not make up for it. A short flight still has a takeoff and a landing, which are its hardest parts."
+    }
+  ],
+  "sources": [
+    {
+      "id": "PHAK",
+      "loc": "Chapter 17, p. 17-15 (alcohol), p. 17-16 to 17-18 (drugs, IMSAFE and waiting times)"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 2, p. 2-8 (the IMSAFE checklist)"
+    },
+    {
+      "id": "AIM",
+      "loc": "8-1-1 b to i, p. 8-1-1 to 8-1-3 (illness, medication, alcohol, stress, emotion, personal checklist)"
+    },
+    {
+      "id": "RMH",
+      "loc": "Chapter 3, p. 3-5 to 3-6 (IMSAFE, emotion and eating)"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area I, Task H, p. 8 (human factors: alcohol, drugs, fitness for flight)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "مدة الانتظار الأحوط بين الشرب والطيران: {{fact:aeromed.alcohol_wait_careful}}.",
+      "reason": "توصية AIM 8-1-1 d2 وليست قاعدة ملزمة؛ حالة الرقم needs_review في facts.d حتى يراجعه مدقق."
+    },
+    {
+      "claim_ar": "الانتظار {{fact:aeromed.new_medicine_wait}} بعد أول جرعة من دواء جديد، وخمسة أضعاف المدة بين الجرعات بعد دواء يسبب النعاس.",
+      "reason": "من PHAK p. 17-18؛ راجع إرشادات الطبيب الفاحص الجوي الحالية في بلدك."
+    },
+    {
+      "claim_ar": "القاعدة الأمريكية للكحول في 14 CFR 91.17.",
+      "reason": "قرأناها في PHAK وAIM؛ تحقق من النص في eCFR ومن قاعدة السلطة المحلية."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}
