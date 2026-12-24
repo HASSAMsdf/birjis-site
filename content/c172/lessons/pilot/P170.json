@@ -1,0 +1,312 @@
+{
+ "id": "P170",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 170,
+ "title_ar": "الانحراف المغناطيسي وانحراف البوصلة",
+ "title_en": "Variation and deviation",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن يذكر سبب الاختلاف المغناطيسي ويجد قيمته على الخريطة.",
+  "أن يذكر سبب انحراف البوصلة ويفسر لماذا يتغير مع الاتجاه.",
+  "أن يقرأ بطاقة الانحراف، ويقدّر القيمة بين رقمين.",
+  "أن يعرف متى لا يصدّق البطاقة في سيسنا 172S."
+ ],
+ "objectives_en": [
+  "To give the cause of magnetic variation and find its value on the chart.",
+  "To give the cause of compass deviation and explain why it changes with the heading.",
+  "To read the deviation card and estimate a value between two entries.",
+  "To know when not to trust the card in the Cessna 172S."
+ ],
+ "summary_ar": "خطآن يقفان بين الخريطة والبوصلة. واحد تصنعه الأرض ويتبع مكانك، والثاني تصنعه الطائرة ويتبع اتجاهك. تعلّم من أين يأتي كل منهما، وأين تجد قيمته، ومن يحق له أن يقلله.",
+ "summary_en": "Two errors stand between the chart and the compass. One is made by the Earth and follows your place, the other is made by the aircraft and follows your heading. Learn where each comes from, where to find its value, and who may reduce it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الدرس P169 استعملت رقمين جاهزين: سبع درجات شرقاً، وزائد درجتين. من أين جاءا؟ الأول من الخريطة، والثاني من بطاقة صغيرة قرب البوصلة، اسمها بطاقة انحراف البوصلة (Compass deviation card).\n\nإذا خلطت بينهما بحثت عن الرقم في المكان الخطأ. وإذا ظننت أن الرقم ثابت حملت خطأ من رحلة إلى أخرى. لذلك تفهم أولاً ما الذي يغيّر كل واحد منهما.",
+   "text_en": "In lesson P169 you used two ready numbers: seven degrees east, and plus two degrees. Where did they come from? The first from the chart, the second from a small card near the compass, called the compass deviation card.\n\nIf you mix them up, you look for the number in the wrong place. If you think that the number is fixed, you carry an error from one flight to the next. So first understand what makes each of them change."
+  },
+  {
+   "type": "text",
+   "heading": "الاختلاف المغناطيسي: خطأ تصنعه الأرض",
+   "heading_en": "Magnetic variation: an error made by the Earth",
+   "text": "الأرض مغناطيس كبير، لكن قطبه لا يقع عند القطب الذي تلتقي فيه خطوط الطول. فالزاوية بين الشمالين تتغير من مكان إلى مكان. هذه الزاوية هي الاختلاف المغناطيسي (Magnetic variation)، ويسميه بعض الناس الانحراف المغناطيسي كما في عنوان الدرس. ويكون شرقياً أو غربياً بحسب جهة الشمال المغناطيسي من الحقيقي.\n\nعلى الخريطة ترى خطوطاً متقطعة تصل بين الأماكن المتساوية في الاختلاف، واسم كل منها خط تساوي الاختلاف المغناطيسي (Isogonic line). والخط الذي يصل الأماكن التي ينطبق فيها الشمالان اسمه خط انعدام الاختلاف المغناطيسي (Agonic line). خذ القيمة من الخط الأقرب إلى مسارك. وإذا كان المسار طويلاً فقد تحتاج إلى قيمة لكل جزء.",
+   "text_en": "The Earth is a large magnet, but its pole does not lie at the pole where the meridians meet. So the angle between the two norths changes from place to place. This angle is the magnetic variation; some people call it magnetic declination. It is east or west according to the side on which magnetic north lies from true north.\n\nOn the chart you see broken lines that join places of equal variation. Each is called an isogonic line. The line that joins places where the two norths agree is called the agonic line. Take the value from the line nearest to your course. If the course is long, you may need a value for each part."
+  },
+  {
+   "type": "text",
+   "heading": "انحراف البوصلة: خطأ تصنعه الطائرة",
+   "heading_en": "Compass deviation: an error made by the aircraft",
+   "text": "البوصلة لا تعرف أن مغناطيسها يجب أن يتبع الأرض وحدها. كل قطعة حديد ممغنطة وكل سلك يمر فيه تيار يشدها أيضاً. هذا هو انحراف البوصلة (Compass deviation)، ولكل طائرة انحرافها.\n\nوهو يتغير مع الاتجاه. تخيل قطعة ممغنطة في المقدمة. والطائرة نحو الشمال تقع القطعة على خط الإبرة نفسه، فلا تحرفها. وحين تتجه شرقاً تصير القطعة إلى جانب الإبرة، فتشدها نحوها. المكان لم يتغير، والخطأ تغيّر.",
+   "text_en": "The compass does not know that its magnet should follow only the Earth. Every magnetised piece of iron and every wire that carries a current pulls it as well. This is compass deviation, and every aircraft has its own.\n\nIt changes with the heading. Imagine a magnetised part in the nose. With the aircraft facing north, the part lies on the needle's own line and does not turn it. When you face east, the part is beside the needle and pulls it toward itself. The place has not changed, and the error has."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تُكتب البطاقة؟ تدوير البوصلة لمعايرتها",
+   "title_en": "How is the card written? Swinging the compass",
+   "items": [
+    "يوقف الفني الطائرة على وردة البوصلة (Compass rose): دائرة اتجاهات مرسومة على الأرض بعيداً عن الحديد. والمحرك والأجهزة المعتادة تعمل.",
+    "يوجهها نحو الشمال المغناطيسي ويسجل ما تقرؤه البوصلة.",
+    "يدير مغناطيسين صغيرين داخل البوصلة حتى يقل الخطأ إلى أدنى حد.",
+    "يدور بالطائرة اتجاهاً بعد اتجاه، كل {{fact:compass.card_step}}، ويسجل ما بقي من الخطأ على البطاقة."
+   ],
+   "items_en": [
+    "The technician places the aircraft on a compass rose: a circle of directions painted on the ground, away from iron. The engine and the usual equipment are running.",
+    "He points it at magnetic north and writes down what the compass reads.",
+    "He turns two small magnets inside the compass until the error is as small as possible.",
+    "He turns the aircraft heading by heading, every {{fact:compass.card_step}}, and writes what is left of the error on the card."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "place_and_heading",
+   "caption": "الاختلاف يتبع المكان، والانحراف يتبع الاتجاه",
+   "caption_en": "Variation follows the place, deviation follows the heading",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "تطير شرقاً فوق خريطة متخيلة. هنا الشمال المغناطيسي إلى يمين الحقيقي: اختلاف شرقي.",
+     "text_en": "You fly east over an invented chart. Here magnetic north lies to the right of true north: east variation."
+    },
+    {
+     "at": 0.14,
+     "show": 0.26,
+     "text": "فوق خط انعدام الاختلاف ينطبق السهمان. لا تجمع ولا تطرح.",
+     "text_en": "Over the agonic line the two arrows agree. You add nothing and subtract nothing."
+    },
+    {
+     "at": 0.28,
+     "show": 0.42,
+     "text": "بعده يصير الشمال المغناطيسي إلى اليسار: اختلاف غربي. اتجاهك لم يتغير، والمكان تغير.",
+     "text_en": "Beyond it magnetic north is on the left: west variation. Your heading has not changed, the place has."
+    },
+    {
+     "at": 0.47,
+     "show": 0.55,
+     "text": "الآن الطائرة واقفة في مكان واحد ومقدمتها إلى الشمال. حديد المقدمة على خط الإبرة، فلا يحرفها.",
+     "text_en": "Now the aircraft stands in one place with its nose to the north. The iron in the nose lies on the needle's line and does not deflect it."
+    },
+    {
+     "at": 0.59,
+     "show": 0.69,
+     "text": "إلى الشرق يشدها الحديد نحوه، فتقرأ 086 بدل 090. الزاوية مكبّرة في الرسم.",
+     "text_en": "Toward the east the iron pulls it to itself, so it reads 086 instead of 090. The angle is enlarged in the picture."
+    },
+    {
+     "at": 0.72,
+     "show": 0.98,
+     "text": "تكمل الدورة، ولكل اتجاه خطؤه: العلامة الزرقاء داخل الدائرة نقص، والصفراء خارجها زيادة. هكذا تُملأ البطاقة.",
+     "text_en": "You complete the turn, and every heading has its own error: a blue mark inside the circle is less, a yellow one outside it is more. This is how the card is filled."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تقرأ البطاقة؟",
+   "heading_en": "How do you read the card?",
+   "text": "في البطاقة سطران: الاتجاه المغناطيسي الذي تريده (For)، وما تجعله تحت الخط العمودي الثابت في البوصلة (Steer). في مثال PHAK: تريد 090 فاقرأ 086، وتريد 270 فاقرأ 274. لاحظ أن الخطأ ناقص في جهة وزائد في الجهة المقابلة.\n\nوماذا لو كان اتجاهك بين رقمين؟ تأخذ ما بينهما. عند 180 التصحيح صفر، وعند 210 زائد اثنان. فعند 195، في الوسط، زائد واحد: تقرأ 196.",
+   "text_en": "The card has two lines: the magnetic heading you want (For), and what you put under the fixed vertical line of the compass (Steer). In the PHAK example: for 090 steer 086, and for 270 steer 274. Notice that the error is minus on one side and plus on the opposite side.\n\nWhat if your heading lies between two entries? You take what lies between them. At 180 the correction is zero, at 210 it is plus two. So at 195, halfway, it is plus one: you read 196."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البوصلة المغناطيسية أعلى الزجاج",
+   "label_en": "Show on the aircraft: the magnetic compass at the top of the windshield",
+   "parts": [
+    "magnetic_compass",
+    "windshield"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "في سيسنا 172S: متى لا تصدّق البطاقة؟",
+   "title_en": "On the Cessna 172S: when should you not trust the card?",
+   "text": "يشترط دليل الطائرة بطاقة معايرة بفواصل {{fact:compass.card_step}} تبين دقة البوصلة. لكن البطاقة كُتبت والكهرباء في حالتها المعتادة. وينبه دليل الطراز القديم إلى أن إطفاء جهة المولد من المفتاح الرئيسي قد يحرف البوصلة حتى {{fact:compass.alt_off_deviation}}. يحدث ذلك وأنت في عطل كهربائي، أي حين تحتاج إليها. فلا تطارد الرقم: قارنه بالشمس وبالطرق على الأرض وبالخريطة.",
+   "text_en": "The aircraft's manual requires a calibration card with steps of {{fact:compass.card_step}} that shows how accurate the compass is. But the card was written with the electrical system in its usual state. The manual of the older model warns that switching off the alternator side of the master switch may deflect the compass by as much as {{fact:compass.alt_off_deviation}}. That happens during an electrical failure, just when you need it. So do not chase the number: compare it with the sun, with the roads on the ground and with the chart."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: البوصلة، والمفتاح الرئيسي بجهتيه",
+   "label_en": "Show in the cockpit: the compass, and the master switch with its two sides",
+   "panel": "classic",
+   "hotspots": [
+    "magnetic_compass",
+    "master_switch"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "طرت من مدينة إلى أخرى بعيدة شرقاً، على الاتجاه نفسه. أي الرقمين قد يتغير: الاختلاف أم الانحراف؟",
+   "q_en": "You flew from one city to another far to the east, on the same heading. Which number may change: the variation or the deviation?",
+   "a_ar": "الاختلاف، لأنه يتبع المكان. أما الانحراف فيتبع الاتجاه، والاتجاه لم يتغير.",
+   "a_en": "The variation, because it follows the place. The deviation follows the heading, and the heading has not changed."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تستعمل اختلاف مطار التدريب في رحلة بعيدة. وأن تأخذه من خريطة قديمة: هذه القيمة تتغير ببطء مع السنين. وأن تضع سماعة أو هاتفاً قرب البوصلة، فتضيف مغناطيساً لا تعرفه البطاقة. وأن تدير برغيي التعويض بنفسك: هذا عمل فني الصيانة، ومن بعده بطاقة جديدة. وأن تعد البطاقة نهائية بعد تركيب جهاز جديد في اللوحة.",
+   "text_en": "To use the variation of your training airport on a distant flight. To take it from an old chart: this value changes slowly over the years. To put a headset or a telephone near the compass and so add a magnet that the card does not know. To turn the compensating screws yourself: that is the maintenance technician's work, and a new card follows it. To treat the card as final after new equipment has been fitted in the panel."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الاختلاف من الأرض: يتبع المكان، وتجده على الخريطة، ولا يستطيع أحد أن يقلله. والانحراف من الطائرة: يتبع الاتجاه، وتجده على البطاقة، ويقلله الفني. طبّق الأول ثم الثاني كما في الدرس P169. وإذا تغيّرت كهرباء الطائرة أو أجهزتها فلا تثق بالبطاقة القديمة.",
+   "text_en": "Variation comes from the Earth: it follows the place, you find it on the chart, and nobody can reduce it. Deviation comes from the aircraft: it follows the heading, you find it on the card, and the technician reduces it. Apply the first and then the second, as in lesson P169. And if the aircraft's electrical state or equipment has changed, do not trust the old card."
+  }
+ ],
+ "key_terms": [
+  "magnetic_variation",
+  "compass_deviation",
+  "isogonic_line",
+  "magnetic_compass",
+  "magnetic_heading",
+  "compass_heading"
+ ],
+ "facts_used": [
+  "compass.card_step",
+  "compass.alt_off_deviation"
+ ],
+ "parts": [
+  "magnetic_compass",
+  "windshield"
+ ],
+ "cockpit": [
+  "magnetic_compass",
+  "master_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يغيّر الاختلاف المغناطيسي أثناء رحلتك؟",
+   "q_en": "What changes the magnetic variation during your flight?",
+   "choices_ar": [
+    "اتجاه المقدمة",
+    "سرعة الطائرة",
+    "عمل المولد",
+    "المكان الذي تطير فوقه"
+   ],
+   "choices_en": [
+    "The direction of the nose",
+    "The aircraft's speed",
+    "The work of the alternator",
+    "The place you fly over"
+   ],
+   "answer": 3,
+   "explain_ar": "الاختلاف زاوية بين شمالين عند نقطة على الأرض، فيتغير مع المكان.",
+   "explain_en": "Variation is an angle between two norths at a point on the Earth, so it changes with the place."
+  },
+  {
+   "q_ar": "في مثال البطاقة: عند 180 التصحيح صفر، وعند 210 زائد درجتين. ماذا تقرأ على البوصلة لتطير 195؟",
+   "q_en": "In the example card the correction is zero at 180 and plus two degrees at 210. What do you read on the compass to fly 195?",
+   "choices_ar": [
+    "195",
+    "196",
+    "194",
+    "197"
+   ],
+   "choices_en": [
+    "195",
+    "196",
+    "194",
+    "197"
+   ],
+   "answer": 1,
+   "explain_ar": "195 في منتصف المسافة بين الرقمين، فالتصحيح نصف الدرجتين: زائد واحد.",
+   "explain_en": "195 is halfway between the two entries, so the correction is half of two degrees: plus one."
+  },
+  {
+   "q_ar": "قطعة ممغنطة في المقدمة. في أي اتجاه لا تحرف البوصلة؟",
+   "q_en": "A magnetised part sits in the nose. On which heading does it not deflect the compass?",
+   "choices_ar": [
+    "نحو الشمال المغناطيسي",
+    "نحو الشرق",
+    "نحو الغرب",
+    "في كل الاتجاهات تحرفها بالمقدار نفسه"
+   ],
+   "choices_en": [
+    "Toward magnetic north",
+    "Toward the east",
+    "Toward the west",
+    "It deflects it equally on every heading"
+   ],
+   "answer": 0,
+   "explain_ar": "عندها تقع القطعة على خط الإبرة نفسه، فتشدها إلى الجهة التي تشير إليها أصلاً.",
+   "explain_en": "There the part lies on the needle's own line and pulls it toward the way it already points."
+  },
+  {
+   "q_ar": "من يعدّل مغناطيسي التعويض ويكتب البطاقة؟",
+   "q_en": "Who adjusts the compensating magnets and writes the card?",
+   "choices_ar": [
+    "الطيار قبل كل رحلة",
+    "المراقب الجوي",
+    "فني الصيانة المؤهل",
+    "لا أحد، فالبطاقة تأتي من المصنع ولا تتغير"
+   ],
+   "choices_en": [
+    "The pilot before every flight",
+    "The air traffic controller",
+    "The qualified maintenance technician",
+    "Nobody, the card comes from the factory and never changes"
+   ],
+   "answer": 2,
+   "explain_ar": "الطيار يستعمل البطاقة ويبلغ عن الخطأ، والفني يدوّر البوصلة ويصحح.",
+   "explain_en": "The pilot uses the card and reports an error; the technician swings the compass and corrects it."
+  },
+  {
+   "q_ar": "ما خط انعدام الاختلاف المغناطيسي (Agonic line)؟",
+   "q_en": "What is the agonic line?",
+   "choices_ar": [
+    "خط الطول الذي يمر بغرينتش",
+    "خط يصل الأماكن التي ينطبق فيها الشمال المغناطيسي على الحقيقي",
+    "خط الوسط على المدرج",
+    "خط على البوصلة تقرأ عنده الاتجاه"
+   ],
+   "choices_en": [
+    "The meridian through Greenwich",
+    "The line joining places where magnetic north agrees with true north",
+    "The centreline of the runway",
+    "The line on the compass at which you read the heading"
+   ],
+   "answer": 1,
+   "explain_ar": "فوق هذا الخط لا تجمع ولا تطرح شيئاً للاختلاف.",
+   "explain_en": "Over this line you add and subtract nothing for variation."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Variation, pp. 16-6 to 16-8; Deviation, Figures 16-11 and 16-12, p. 16-8; Chapter 8, Variation and Deviation, pp. 8-24 to 8-25, Figures 8-33 to 8-35"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Placards, item 6, p. 2-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Electrical Power Supply System Malfunctions, p. 3-11"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قيمة الانحراف مع إطفاء المولد من دليل 172S القديم ذي العدادات المستديرة.",
+   "reason": "تُطابَق مع POH طائرتك؛ لم نجد التنبيه نفسه في صفحات دليل NAV III التي قرأناها."
+  },
+  {
+   "claim_ar": "وضع سماعة أو هاتف قرب البوصلة يحرفها.",
+   "reason": "استنتاج من أن أي مغناطيس يحرف البوصلة، كما في PHAK ص 8-24 وبطاقة قطعة البوصلة في الموقع."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
