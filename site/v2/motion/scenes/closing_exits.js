@@ -1,0 +1,29 @@
+// P099: a chain of small decisions closes the ways out one after another. The circle is what the fuel still reaches; the dust comes from the destination. Late departure, worse weather, less fuel, «the airport is close»:
+// four ways out, then two, then one, then none. Then the same flight with a decision point chosen before takeoff: he diverts while the alternate is still inside the circle.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, top, line, disc, box, label, cloud, badge, arrow, tick, cross, land, fade } from "../draw.js";
+const DP = 0.44, UU = (p) => (p < 0.78 ? 0.15 * seg(p, 0.03, 0.15) + 0.13 * seg(p, 0.18, 0.34) + 0.32 * seg(p, 0.37, 0.55) + 0.24 * seg(p, 0.57, 0.73) : lerp(0.84, DP, seg(p, 0.78, 0.82))), REACH = (u) => 1.09 - u, DUST = (p) => (p < 0.78 ? seg(p, 0.18, 0.32) : 1);
+export default {
+  id: "closing_exits", kind: "flight", dur: 26,
+  labels: { "المنطلق": "Departure", "الوجهة": "Destination", "بديل": "Alternate", "غبار": "Dust", "مدى الوقود": "Fuel range", "نقطة القرار": "Decision point", "إقلاع متأخر": "Late departure", "طقس أسوأ": "Worse weather", "وقود أقل": "Less fuel", "سأكمل": "I'll press on", "المخارج الباقية": "Ways out left" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, z = z1(W, H), T = tags(g, W, H, C, env), hb = 58 * z, h = H - hb, u = UU(p), end = p > 0.8, dv = seg(p, 0.85, 0.97), en = env.lang === "en";
+    // the route from the lower left to the upper right (nearly level on a wide stage); an alternate on either side of it
+    const m = [34 * z, 34 * z], a = [m[0], wide ? h * 0.62 : h - m[1]], b = [W - m[0] - (wide ? 64 : 24) * z, wide ? h * 0.4 : m[1] + 22 * z], L = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [-d[1], d[0]], off = Math.min(0.29, (h * (wide ? 0.4 : 0.5) - 26 * z) / L), at = (v, o) => [a[0] + (d[0] * v + n[0] * o) * L, a[1] + (d[1] * v + n[1] * o) * L];
+    const F = [["المنطلق", 0, 0], ["بديل", 0.5, off], ["بديل", 0.72, -off * 0.86], ["الوجهة", 1, 0]], A1 = at(0.5, off), P0 = at(u, 0), P = [lerp(P0[0], A1[0], dv * 0.84), lerp(P0[1], A1[1], dv * 0.84)], r = REACH(u) * L - dv * off * L * 0.84, dust = DUST(p);
+    g.save(); g.beginPath(); g.rect(0, 0, W, h); g.clip(); land(g, 0, -4, W, h + 8, C); for (let i = 0; i < 7; i++) line(g, [[0, h * (0.12 + i * 0.16)], [W, h * (0.02 + i * 0.16)]], alpha(C.line, 0.6), 1);
+    disc(g, ...P, Math.max(0, r), alpha(C.hyd, 0.1), C.hyd, 2); line(g, [a, b], alpha(C.ink, 0.5), 1.6, { dash: [6, 6] }); line(g, [a, P0, P], C.ink, 2.2);
+    // the dust over the destination and the farther alternate
+    const DC = mix(C.bg, C.caution, 0.62); if (dust > 0.02) for (const [v, o, w] of [[1.02, 0, 0.42], [0.86, -off * 0.55, 0.44], [0.75, -off * 0.95, 0.4], [1.0, -off * 0.8, 0.5]]) { const q = at(v + 0.45 * (1 - dust), o - 0.12 * (1 - dust)); g.globalAlpha = 0.62; cloud(g, ...q, w * L, C, { c: DC }); } g.globalAlpha = 1;
+    // each airport: open while it lies inside the circle and out of the dust
+    let left = 0; F.forEach(([t, v, o], i) => { const q = at(v, o), ds = Math.hypot(q[0] - P[0], q[1] - P[1]), shut = (i > 1 && dust > 0.6) || ds > r + 1, c = shut ? C.muted : C.hyd; if (!shut) left++; if (!(end && i !== 1)) line(g, [P, q], shut ? alpha(C.muted, 0.35) : alpha(C.hyd, 0.9), shut ? 1.2 : 2.6, shut ? { dash: [3, 6] } : {}); disc(g, ...q, 11 * z, C.bg, c, 2.2); line(g, [[q[0] - 6 * z, q[1] + 3 * z], [q[0] + 6 * z, q[1] - 3 * z]], c, 3.6 * z, { cap: "butt" }); if (shut) cross(g, q[0] + 10 * z, q[1] - 9 * z, 6.5 * z, C, C.muted); T.keep([q[0] - 13 * z, q[1] - 13 * z, 30 * z, 26 * z]); });
+    if (end) { const q = at(DP, 0); disc(g, ...q, 7 * z, C.accent, C.bg, 2); line(g, [[q[0], q[1]], [q[0], q[1] - 26 * z]], C.accent, 2.4); T.keep([q[0] - 8 * z, q[1] - 28 * z, 16 * z, 36 * z]); }
+    const hd = Math.atan2(end && dv > 0 ? A1[0] - P0[0] : d[0], -(end && dv > 0 ? A1[1] - P0[1] : d[1])) * 180 / Math.PI; top(g, ...P, 34 * z, hd, C, { fill: C.ink }); g.restore(); T.keep([P[0] - 16 * z, P[1] - 16 * z, 32 * z, 32 * z]); T.keep([0, h, W, hb]);
+    F.forEach(([t, v, o], i) => { const q = at(v, o); T(t, ...q, { at: i === 0 ? "brt" : i === 1 ? "brl" : i === 2 ? "lt" : "bl", d: 13 * z, c: i === 1 && end ? C.hyd : C.ink }); });
+    if (p < 0.17) { const v = Math.atan2(d[1], d[0]) + 0.2; T("مدى الوقود", P[0] + Math.cos(v) * r, Math.min(P[1] + Math.sin(v) * r, h - 36 * z), { at: "bl", d: 8 * z, c: C.hyd }); } if (end && p > 0.83) T("نقطة القرار", ...at(DP, 0).map((v, i) => v - (i ? 26 * z : 0)), { at: "tl", d: 3, c: C.accent }); if (dust > 0.8 && p < 0.56) T("غبار", ...at(0.9, -off * 0.5), { at: "c", c: C.caution });
+    // the chain below: a link for each small decision; and how many ways out are left
+    line(g, [[0, h], [W, h]], C.line, 1.5); const K = ["إقلاع متأخر", "طقس أسوأ", "وقود أقل", "سأكمل"], ST = [0.01, 0.18, 0.37, 0.57], cw = Math.max(74 * z, 86), fw = (W - cw - 16 * z) / 4, now = p < 0.18 ? 0 : p < 0.37 ? 1 : p < 0.57 ? 2 : 3, y = h + hb * 0.36, X = (i) => (en ? 10 * z + fw * (i + 0.5) : W - 10 * z - fw * (i + 0.5)), cc = left ? (left === 1 && !end ? C.caution : C.hyd) : C.power;
+    K.forEach((t, i) => { const on = !end && p > ST[i], c = on ? (left ? C.accent : C.power) : C.line; if (i) line(g, [[X(i - 1) + (en ? 13 : -13) * z, y], [X(i) + (en ? -13 : 13) * z, y]], on ? c : C.line, 4 * z); g.beginPath(); g.ellipse(X(i), y, 14 * z, 8.5 * z, 0, 0, 7); g.strokeStyle = c; g.lineWidth = 4 * z; g.stroke(); if (on && (i === now || fw > 88)) label(g, env.t(t), cl(X(i), 46, W - 46), h + hb * 0.76, { s: 12, w: i === now ? 700 : 500, c: i === now ? C.ink : C.muted, mw: Math.max(fw - 4, 84) }); });
+    const cX = en ? W - cw * 0.5 - 4 : cw * 0.5 + 4; label(g, String(left), cX, h + hb * 0.34, { s: 22 * z, w: 700, mono: true, c: cc }); label(g, env.t("المخارج الباقية"), cX, h + hb * 0.78, { s: 12, w: 600, c: cc, mw: cw });
+  },
+};

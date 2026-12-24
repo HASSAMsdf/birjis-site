@@ -1,0 +1,34 @@
+// P072: why the 172S engine starts and then dies when the mixture is forgotten. The pump and the mixture lay a little fuel at the intake, the mixture is shut again, the starter burns that little; only the mixture
+// pushed forward lets the engine's own pump keep it running. The order is the manual's (nav3, section 4: prime, idle cutoff, pump off, START, mixture forward, oil pressure).
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, label, line, pipe, cylinder, rocker, plunger, dial, disc, box, axes, cog, D2R } from "../draw.js";
+// how far the mixture is pushed in, the pump, the key (0 OFF, 1 BOTH, 2 START), the engine's speed, the fuel that waits at the intake
+const MIX = (p) => seg(p, 0.16, 0.19) - seg(p, 0.31, 0.34) + seg(p, 0.64, 0.7), PUMP = (p) => seg(p, 0.13, 0.15) - seg(p, 0.35, 0.37), KEY = (p) => 2 * seg(p, 0.45, 0.47) - seg(p, 0.565, 0.59), RPM = (p) => 0.22 * seg(p, 0.465, 0.49) + 0.5 * seg(p, 0.53, 0.58) - 0.12 * seg(p, 0.7, 0.78);
+const WAIT = (p) => seg(p, 0.19, 0.32) * (1 - 0.75 * seg(p, 0.5, 0.62)) * (1 - seg(p, 0.66, 0.7)), turns = (p) => 3 * segLin(p, 0.47, 0.54) + 30 * segLin(p, 0.54, 1);
+export default {
+  id: "prime_then_feed", kind: "cockpit", dur: 26,
+  labels: { "المضخة الإضافية": "Auxiliary pump", "مضخة المحرك": "Engine pump", "الخليط": "Mixture", "قطع الخمول": "Idle cutoff", "غني": "Rich", "مفتاح الإشعال": "Ignition", "ضغط الزيت": "Oil pressure", "وقود ينتظر": "Fuel waiting", "الدورات": "RPM", "نسيت الخليط": "If forgotten" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, z = z1(W, H), T = tags(g, W, H, C, env), dh = wide ? H * 0.36 : H * 0.3, uh = H - dh, A = wide ? [0, 0, W * 0.6, uh] : [0, 0, W, uh * 0.73], B = wide ? [W * 0.6, 0, W * 0.4, uh] : [0, uh * 0.73, W, uh * 0.27], D = [0, uh, W, dh];
+    const mx = MIX(p), pu = PUMP(p), rpm = RPM(p), wt = WAIT(p), run = p > 0.53, own = rpm > 0.1 ? 1 : 0, feed = mx > 0.15 && (pu > 0.5 || own) ? 1 : 0, a = p < 0.47 ? 210 : 210 + turns(p) * 720, cy = ((a % 720) + 720) % 720;
+    // the cylinder at the end of the fuel's way: four strokes
+    const s = Math.min((A[3] - 14 * z) / 3.36, A[2] / 5), x = A[0] + A[2] * 0.8, y = A[1] + A[3] - s * 0.6, top = y - s * 1.98, rot = p > 0.47, inl = rot && cy < 190 ? Math.sin(cy / 190 * Math.PI) : 0, exh = rot && cy > 530 ? Math.sin((cy - 530) / 190 * Math.PI) : 0, fire = run && cy > 350 && cy < 470 ? 1 - (cy - 350) / 120 : 0;
+    // the intake pipe on the left of the cylinder and what lies in it
+    const ix = x - s * 0.25, py = top - s * 0.34, in0 = [[x - s * 1.45, py], [ix, py], [ix, top - 1]]; line(g, in0, mix(C.panel, C.struct, 0.75), s * 0.42, { cap: "butt" }); line(g, [[x - s * 1.46, py], ...in0.slice(1)], C.bg, s * 0.3, { cap: "butt" }); if (wt > 0.02) line(g, [[ix - s * 0.62 * wt, py + s * 0.05], [ix, py + s * 0.05], [ix, top - 3]], C.fuel, s * 0.2 * (0.4 + 0.6 * wt), { cap: "butt" });
+    cylinder(g, x, y, s, a, C, { fill: run ? mix(C.bg, cy < 350 ? C.fuel : C.accent, 0.4) : null, inl, exh, fire });
+    // the way of the fuel: the electric pump, the engine's own pump, the mixture gate, the nozzle at the intake
+    const k = p * 900, x0 = A[0] + 8 * z, gX = lerp(x0, x - s * 1.45, 0.86), P1 = lerp(x0, gX, 0.22), P2 = lerp(x0, gX, 0.7), by = A[1] + A[3] * 0.64, ny = py - s * 0.62, nx = x - s * 0.75, L1 = [[x0, by], [gX, by], [gX, by - 12 * z]], L2 = [[gX, by - 34 * z], [gX, ny], [nx, ny], [nx, py - s * 0.05]]; pipe(g, L1, C, C.fuel, 1, pu > 0.5 || own ? k : 0, { w: 7 * z }); pipe(g, L2, C, C.fuel, feed, k, { w: 6 * z });
+    const R = 17 * z; for (const [X, on, t, v] of [[P1, pu, "المضخة الإضافية", pu > 0.5 ? p * 60 : 0], [P2, own, "مضخة المحرك", turns(p) * 3]]) { disc(g, X, by, R, C.panel, on > 0.5 ? C.fuel : C.muted, 2.4); cog(g, X, by, R * 0.62, v, 6, C, on > 0.5 ? C.fuel : C.struct); T(t, X, by, { at: X === P1 ? "t" : "b", d: R + 4 * z, c: on > 0.5 ? C.fuel : C.muted, w: 600 }); }
+    // the gate the mixture knob opens
+    box(g, gX - 13 * z, by - 36 * z, 26 * z, 25 * z, 4, mix(C.panel, C.struct, 0.5), C.muted); line(g, [[gX - 9 * z + 9 * z * mx, by - 23 * z - 8 * z * mx], [gX + 9 * z - 9 * z * mx, by - 23 * z + 8 * z * mx]], mx > 0.3 ? C.fuel : C.accent, 4 * z);
+    T.keep([x - s * 0.6, top - s * 0.7, s * 1.2, s * 2.7]); T.keep([gX - 14 * z, ny - 4, 28 * z, by - ny + 4]); if (wt > 0.6) T("وقود ينتظر", x - s * 1.12, py + s * 0.2, { at: "b", d: 4 * z, c: C.fuel });
+    // the speed against time: with the mixture, and without it
+    line(g, wide ? [[B[0], 0], [B[0], uh]] : [[0, B[1]], [W, B[1]]], C.line, 1.5); const q = [B[0] + 16 * z, B[1] + 20 * z, B[2] - 30 * z, B[3] - 28 * z], ax = axes(g, q, C, {}), t0 = 0.44, U = (v) => (v < t0 ? 0.2 * v / t0 : 0.2 + 0.8 * (v - t0) / (1 - t0)), C1 = [], C2 = [], sc = 1.2; label(g, env.t("الدورات"), q[0] + 6, B[1] + 11 * z, { s: 12, c: C.muted, a: "left" }); for (let i = 0; i <= 90; i++) { const v = i / 90; if (v > p) break; C1.push([ax.X(U(v)), ax.Y(RPM(v) * sc)]); }
+    if (p > 0.65) for (let i = 0; i <= 20; i++) { const v = lerp(0.625, 0.8, i / 20); if (v > p + 0.05) break; C2.push([ax.X(U(v)), ax.Y(RPM(0.62) * sc * (1 - seg(v, 0.63, 0.79)))]); } if (C2.length > 1) line(g, C2, C.power, 2.4, { dash: [5, 5] }); if (C1.length > 1) { line(g, C1, C.accent, 3); disc(g, ...C1[C1.length - 1], 4.5 * z, C.accent); } if (p > 0.72) label(g, env.t("نسيت الخليط"), ax.X(0.83), ax.Y(0.26), { s: 12, w: 700, c: C.power });
+    // the panel: the controls that the hand moves, in their order
+    box(g, 6, D[1] + 3, W - 12, D[3] - 9, 10, mix(C.panel, C.struct, 0.2), C.line); const cxs = [0.135, 0.385, 0.635, 0.87].map((v) => W * v), my = D[1] + D[3] * 0.47, ly = D[1] + D[3] - 19 * z, mw = W * 0.24, r0 = Math.min(22 * z, D[3] * 0.24), now = p > 0.12 && p < 0.38 ? [0, 1] : p < 0.62 && p > 0.44 ? [2] : p > 0.62 && p < 0.785 ? [1] : p >= 0.785 ? [3] : [], nm = (i, t) => label(g, env.t(t), cxs[i], ly, { s: 12, w: 600, c: now.includes(i) ? C.accent : C.ink, mw }), up = (t, i, c) => label(g, t, cxs[i], my - r0 - 9 * z, { s: 12, w: 700, c, mw });
+    rocker(g, cxs[0], my, r0 * 2.1, pu, C, C.fuel); nm(0, "المضخة الإضافية"); plunger(g, cxs[1] + 18 * z, my + 2, r0 * 0.6, 1 - mx, C, "#B8403A"); nm(1, "الخليط"); up(env.t(mx > 0.5 ? "غني" : "قطع الخمول"), 1, mx > 0.5 ? C.fuel : C.muted);
+    const ky = KEY(p), ka = (-100 + 90 * Math.min(1, ky) + 45 * Math.max(0, ky - 1)) * D2R, kr = r0 * 0.95; disc(g, cxs[2], my + 2, kr, mix(C.panel, C.struct, 0.6), C.muted, 2); line(g, [[cxs[2] - Math.sin(ka) * kr * 0.7, my + 2 + Math.cos(ka) * kr * 0.7], [cxs[2] + Math.sin(ka) * kr * 0.8, my + 2 - Math.cos(ka) * kr * 0.8]], C.accent, 5 * z); up(ky < 0.5 ? "OFF" : ky > 1.5 ? "START" : "BOTH", 2, ky < 0.5 ? C.muted : C.accent); nm(2, "مفتاح الإشعال");
+    dial(g, cxs[3], my, r0 * 1.2, 0.62 * seg(p, 0.7, 0.92), C, { arcs: [[0.4, 0.85, C.hyd]], ticks: 5, c: C.ink }); nm(3, "ضغط الزيت");
+  },
+};

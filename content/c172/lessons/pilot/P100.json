@@ -65,6 +65,44 @@
    "text_en": "Hyperventilation is rapid or deep breathing caused by stress, which makes the blood lose carbon dioxide and causes dizziness, tingling in the extremities and a feeling of cold. Its symptoms resemble those of hypoxia. The treatment is slow breathing, and talking out loud helps. If you are at high altitude and are not sure of the cause, treat it as hypoxia.\n\nMiddle ear and sinus blockage usually appears during descent, when the pressure behind the eardrum does not equalize, and more so with a cold. It causes severe pain and can damage the eardrum. Swallowing and yawning help, as does blowing gently with the nose and mouth closed (the Valsalva maneuver). The best solution is not to fly with a cold, and to descend at a moderate rate if a passenger with you is in pain."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ear_descent",
+   "caption": "لماذا تؤلم الأذن في النزول غالباً؟",
+   "caption_en": "Why does the ear hurt mostly in the descent?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "على الأرض يتساوى ضغط الهواء على جانبي الطبلة، فتبقى مستوية.",
+     "text_en": "On the ground the air pressure is equal on both sides of the eardrum, so it stays flat."
+    },
+    {
+     "at": 0.12,
+     "show": 0.225,
+     "text": "في الصعود يقل الضغط الخارجي، فتنتفخ الطبلة إلى الخارج، ثم يخرج الهواء الزائد إلى الحلق فتتعادل.",
+     "text_en": "In the climb the outside pressure falls, so the eardrum bulges outward, then the extra air leaves to the throat and the pressures even out."
+    },
+    {
+     "at": 0.37,
+     "show": 0.57,
+     "text": "في النزول يزيد الضغط الخارجي، فيدفع الطبلة إلى الداخل، والضغط القليل خلفها يضيّق الأنبوب فيبقى منغلقاً.",
+     "text_en": "In the descent the outside pressure rises and pushes the eardrum inward, and the low pressure behind it narrows the tube, which stays shut."
+    },
+    {
+     "at": 0.59,
+     "show": 0.77,
+     "text": "مع الزكام ينتفخ جدار الأنبوب، فلا يدخل الهواء، ويزيد الدفع مع كل نزول: ألم شديد وقد تتضرر الطبلة.",
+     "text_en": "With a cold the wall of the tube swells, so no air gets in, and the push grows as you descend: severe pain, and the eardrum may be harmed."
+    },
+    {
+     "at": 0.79,
+     "text": "تبلع أو تنفخ بخفة والأنف والفم مغلقان، فيفتح الأنبوب وتعود الطبلة. ولا تطِر مزكوماً، فقد لا يفتح.",
+     "text_en": "You swallow, or blow gently with nose and mouth closed, so the tube opens and the eardrum returns. Do not fly with a cold: it may not open."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "خدع الأذن الداخلية والتوهان",
    "heading_en": "Vestibular illusions and spatial disorientation",

@@ -1,0 +1,32 @@
+// P100: why the ear hurts in the descent and not in the climb. The ear cut open (after figure 17-2 of the Pilot's Handbook): the canal, the eardrum, the middle ear and the tube to the throat. Dots are air: more dots, more
+// pressure. Climbing, the air inside finds its way out; descending, the low pressure inside pulls the drum in and pinches the tube shut; swallowing or a gentle blow opens it.
+import { cl, seg, segLin, lerp, alpha, mix, split, z1, tags, side, line, disc, arrow, poly, curve, path, land, sky } from "../draw.js";
+const ALT = (p) => seg(p, 0.12, 0.3) - 0.62 * segLin(p, 0.38, 0.74), OUTP = (p) => 1 - 0.55 * ALT(p), OPEN = (p) => seg(p, 0.17, 0.2) - seg(p, 0.3, 0.33) + seg(p, 0.8, 0.84);
+const INP = (p) => (p < 0.33 ? lerp(OUTP(p - 0.05), OUTP(p), 0.3) : p < 0.8 ? OUTP(0.33) : lerp(OUTP(0.33), OUTP(p), seg(p, 0.82, 0.95)));
+export default {
+  id: "ear_descent", kind: "diagram", dur: 24,
+  labels: { "طبلة الأذن": "Eardrum", "الأذن الوسطى": "Middle ear", "إلى الحلق": "To the throat", "الهواء في الخارج": "Outside air", "الأنبوب منغلق": "Tube shut", "الأنبوب يفتح": "Tube opens", "انتفاخ من الزكام": "Swollen by a cold" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, [A, B] = split(W, H, wide ? 0.66 : 0.7), z = z1(W, H), T = tags(g, W, H, C, env), s = Math.min(A[2] / 340, A[3] / 238), X = (x) => A[0] + (A[2] - 340 * s) / 2 + x * s, Y = (y) => A[1] + (A[3] - 238 * s) / 2 + y * s, Q = (l) => l.map(([x, y]) => [X(x), Y(y)]), out = OUTP(p), inn = INP(p), dp = cl((out - inn) / 0.34, -1, 1), op = OPEN(p), cold = seg(p, 0.6, 0.67) * (1 - 0.65 * seg(p, 0.82, 0.88)), hurt = seg(dp, 0.55, 0.95), flesh = mix(C.bg, "#C98A72", 0.42), wall = mix(C.panel, "#E8B9A2", 0.62);
+    // the flesh and the outer ear on the left
+    g.fillStyle = flesh; g.fillRect(X(58), A[1], A[0] + A[2] - X(58), A[3]); if (wide) g.fillRect(X(58), 0, A[0] + A[2] - X(58), H); poly(g, curve(Q([[62, 30], [36, 24], [16, 48], [14, 92], [24, 136], [42, 172], [62, 176], [70, 150], [66, 60]]), 8), wall, mix(C.bg, wall, 0.6), 2); line(g, curve(Q([[56, 48], [34, 50], [30, 92], [40, 130], [54, 142]]), 8), flesh, 5 * s);
+    // the hollow parts: the canal, the middle ear, the tube down to the throat
+    const hole = C.bg, sw = 7.5 * cold + 7 * (1 - op) * seg(dp, 0.1, 0.6), half = Math.max(0.6, 2 + 6.5 * op - (op < 0.3 ? 2 : 0) + (1 - seg(dp, 0, 0.3)) * 1.4 * (1 - op)); poly(g, curve(Q([[40, 84], [70, 80], [110, 86], [168, 80], [168, 126], [110, 124], [70, 116], [40, 112]]), 6), hole, wall, 3); poly(g, curve(Q([[168, 78], [184, 56], [212, 52], [230, 72], [228, 106], [212, 126], [186, 132], [168, 128]]), 8), hole, wall, 3);
+    const tube = path(curve(Q([[214, 118], [240, 146], [268, 172], [300, 196], [334, 214]]), 8)), tp = (a, b) => tube.part(a, b); line(g, tp(0, 1), wall, (22 + 9 * cold) * s); line(g, tp(0, 1), mix(wall, C.power, 0.35 * cold), (17 + 9 * cold) * s); line(g, tp(0, 1), hole, Math.max(1.4, half * 2 * s)); line(g, tp(0.86, 1), hole, 17 * s); line(g, tp(0, 0.1), hole, 15 * s);
+    // air: dots, as many as the pressure
+    const dots = (n, f, c) => { const k = Math.floor(n); for (let i = 0; i < k; i++) { const u = (i * 0.75488 + 0.13) % 1, v = (i * 0.56984 + 0.31) % 1, j = Math.sin(p * 60 + i * 2.3) * 1.6, q = f(u, v); disc(g, X(q[0] + j), Y(q[1] - j), 2.5 * s, c); } }; dots(52 * out, (u, v) => [44 + u * 114, 88 + v * 30], C.sys); dots(36 * inn, (u, v) => { const a = u * 6.283, r = Math.sqrt(v) * 0.92; return [200 + Math.cos(a) * r * 24, 90 + Math.sin(a) * r * 32]; }, C.accent);
+    // the eardrum bulges toward the lower pressure
+    const bg = 17 * dp, dr = curve(Q([[168, 78], [168 + bg * 0.78, 91], [168 + bg, 103], [168 + bg * 0.78, 115], [168, 128]]), 8); line(g, dr, mix(wall, C.power, hurt), 5 * s); if (Math.abs(dp) > 0.12) { const d = Math.sign(dp), x0 = 168 + bg - d * 40; arrow(g, X(x0), Y(103), X(168 + bg - d * 6), Y(103), hurt > 0.5 ? C.power : C.ink, 3.4 * s, 10 * s); }
+    // pain: short rays round the drum
+    if (hurt > 0.4) for (let i = 0; i < 5; i++) { const a = -2.2 + i * 0.32, k = 58 + 5 * Math.sin(p * 90 + i); line(g, [[X(172 + Math.cos(a) * 48), Y(104 + Math.sin(a) * 50)], [X(172 + Math.cos(a) * k), Y(104 + Math.sin(a) * (k + 2))]], alpha(C.power, hurt), 3 * s); }
+    // the way the air takes through the tube
+    if (op > 0.4) { const up = p > 0.5, n = 6; for (let i = 0; i < n; i++) { const v = (i / n + p * (up ? -9 : 9) + 40) % 1, q = tube.at(v); disc(g, q.x, q.y, 2.7 * s, up ? C.hyd : C.accent); } const a = tube.at(up ? 0.62 : 0.34), b = tube.at(up ? 0.3 : 0.66), o = 21 * s; arrow(g, a.x + o * 0.62, a.y - o * 0.78, b.x + o * 0.62, b.y - o * 0.78, up ? C.hyd : C.accent, 3.4 * s, 10 * s); }
+    T.keep([X(40), Y(76), 190 * s, 56 * s]); T.keep([X(172), Y(50), 60 * s, 80 * s]); const t5 = tube.at(0.5); T.keep([t5.x - 10 * s, t5.y - 10 * s, 20 * s, 20 * s]);
+    if (p < 0.36 || p > 0.93) T("طبلة الأذن", X(168), Y(130), { at: "bl", d: 14 * s, lead: true, c: C.ink }); if (p < 0.4) { T("الأذن الوسطى", X(202), Y(50), { at: "t", d: 6 * s, c: C.accent }); T("الهواء في الخارج", X(100), Y(80), { at: "t", d: 9 * s, c: C.sys }); } if (p < 0.2) T("إلى الحلق", X(322), Y(214), { at: "lt", d: 22 * s, c: C.muted });
+    if (dp > 0.35 && cold < 0.4 && p < 0.7) T("الأنبوب منغلق", t5.x, t5.y, { at: "bl", d: 20 * s, c: C.accent }); if (cold > 0.6 && p < 0.8) T("انتفاخ من الزكام", t5.x, t5.y, { at: "bl", d: 24 * s, c: C.power }); if (p > 0.84 && op > 0.5) T("الأنبوب يفتح", t5.x, t5.y, { at: "bl", d: 22 * s, c: C.hyd });
+    // the flight beside it: the height and where it is now
+    g.save(); g.beginPath(); g.rect(...B); g.clip(); sky(g, ...B, C); const gy = B[1] + B[3] * (wide ? 0.72 : 1) - 12 * z; land(g, B[0], gy, B[2], B[3], C); const px = (q) => B[0] + B[2] * (wide ? 0.2 + 0.6 * q : 0.12 + 0.76 * q), ph = B[3] * (wide ? 0.34 : 0.52), pyy = (q) => gy - 13 * z - ALT(q) * ph, L = []; for (let i = 0; i <= 50; i++) L.push([px(i / 50), pyy(i / 50)]); line(g, L, alpha(C.ink, 0.35), 1.6, { dash: [4, 5] }); const f = L.filter((q) => q[0] <= px(p)); f.push([px(p), pyy(p)]); line(g, f, C.accent, 2.6);
+    const sl = (pyy(cl(p - 0.01, 0, 1)) - pyy(cl(p + 0.01, 0, 1))) > 0.3 ? 1 : pyy(cl(p + 0.01, 0, 1)) - pyy(cl(p - 0.01, 0, 1)) > 0.3 ? -1 : 0; side(g, px(p), pyy(p) - 3 * z, 52 * z, sl * 9, C, { flip: true, prop: true, fill: C.ink, edge: C.bg }); g.restore(); line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 1.5);
+  },
+};
