@@ -1,0 +1,6 @@
+[
+ {"id": "normal_combustion", "en": "Normal combustion", "ar": "الاحتراق الطبيعي", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جبهات لهب منتظمة تبدأ من الشمعتين"},
+ {"id": "flame_front", "en": "Flame front", "ar": "جبهة اللهب", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الحد المتحرك بين ما احترق وما لم يحترق"},
+ {"id": "end_gas", "en": "End gas (last unburned part of the charge)", "ar": "آخر الشحنة", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما بقي أمام جبهات اللهب"},
+ {"id": "cylinder_hot_spot", "en": "Hot spot (in the combustion chamber)", "ar": "نقطة ساخنة في الأسطوانة", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ غير «النقطة الساخنة» في المطار"}
+]

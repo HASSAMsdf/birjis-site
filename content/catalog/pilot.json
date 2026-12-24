@@ -1398,5 +1398,225 @@
   "title_en": "Coriolis effect and wind direction",
   "title_ar": "أثر كوريوليس واتجاه الريح",
   "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P141",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 141,
+  "title_en": "Sea breeze and land breeze",
+  "title_ar": "نسيم البحر ونسيم البر",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P142",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 142,
+  "title_en": "Wind near the ground: obstructions",
+  "title_ar": "الريح قرب الأرض: العوائق",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P143",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 143,
+  "title_en": "Low-level wind shear",
+  "title_ar": "قص الريح على ارتفاع منخفض",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P144",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 144,
+  "title_en": "Dust, haze and sand",
+  "title_ar": "الغبار والرهج والرمل",
+  "sources_hint": "AWH"
+ },
+ {
+  "id": "P145",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 145,
+  "title_en": "Humidity, dew point and spread",
+  "title_ar": "الرطوبة ونقطة الندى والفرق بينهما",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P146",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 146,
+  "title_en": "Stable and unstable air",
+  "title_ar": "الهواء المستقر وغير المستقر",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P147",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 147,
+  "title_en": "Inversions",
+  "title_ar": "الانقلاب الحراري",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P148",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 148,
+  "title_en": "Cloud families",
+  "title_ar": "عائلات السحب",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P149",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 149,
+  "title_en": "The warm front",
+  "title_ar": "الجبهة الدافئة",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P150",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 150,
+  "title_en": "The cold front",
+  "title_ar": "الجبهة الباردة",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P151",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 151,
+  "title_en": "Frost on the wing",
+  "title_ar": "الصقيع على الجناح",
+  "sources_hint": "PHAK ch12"
+ },
+ {
+  "id": "P152",
+  "track": "pilot",
+  "module": "P16",
+  "module_title_ar": "الطقس خطوة بخطوة",
+  "order": 152,
+  "title_en": "Reading a wind sock and wind reports",
+  "title_ar": "قراءة كيس الريح وتقارير الريح",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P153",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 153,
+  "title_en": "Towered and non-towered airports",
+  "title_ar": "المطار بأبراج وبلا أبراج",
+  "sources_hint": "PHAK ch14"
+ },
+ {
+  "id": "P154",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 154,
+  "title_en": "Runway numbers and magnetic heading",
+  "title_ar": "أرقام المدارج والاتجاه المغناطيسي",
+  "sources_hint": "PHAK ch14"
+ },
+ {
+  "id": "P155",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 155,
+  "title_en": "Displaced threshold and closed runway",
+  "title_ar": "العتبة المزاحة والمدرج المغلق",
+  "sources_hint": "PHAK ch14"
+ },
+ {
+  "id": "P156",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 156,
+  "title_en": "Taxiway signs and hold-short lines",
+  "title_ar": "لوحات الممرات وخطوط الانتظار",
+  "sources_hint": "PHAK ch14"
+ },
+ {
+  "id": "P157",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 157,
+  "title_en": "Airport beacon and runway lights",
+  "title_ar": "منارة المطار وأضواء المدرج",
+  "sources_hint": "PHAK ch14"
+ },
+ {
+  "id": "P158",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 158,
+  "title_en": "Entering and leaving the pattern",
+  "title_ar": "دخول دائرة المرور والخروج منها",
+  "sources_hint": "AFH ch8"
+ },
+ {
+  "id": "P159",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 159,
+  "title_en": "Self-announce calls on CTAF",
+  "title_ar": "النداءات الذاتية على التردد المشترك",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P160",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 160,
+  "title_en": "Readback: what must be repeated",
+  "title_ar": "إعادة القراءة: ما يجب تكراره",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P161",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 161,
+  "title_en": "Phonetic alphabet and numbers",
+  "title_ar": "الأبجدية الصوتية والأرقام",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P162",
+  "track": "pilot",
+  "module": "P17",
+  "module_title_ar": "العمليات في المطار",
+  "order": 162,
+  "title_en": "ATIS, AWOS and ASOS",
+  "title_ar": "البث الآلي لمعلومات المطار والطقس",
+  "sources_hint": "AIM ch4"
  }
 ]

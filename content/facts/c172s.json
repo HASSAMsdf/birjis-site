@@ -4544,5 +4544,923 @@
   "loc": "Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12",
   "status": "verified",
   "note": "الارتفاع فوق سطح الأرض الذي تصح عنده القاعدة التقريبية لانحراف الريح."
+ },
+ {
+  "key": "ratio.volume_bdc",
+  "value": 140,
+  "unit": "cu in",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-29",
+  "status": "verified",
+  "note": "Handbook example: space in the cylinder with the piston at the bottom of the stroke. An example, not the 172S engine."
+ },
+ {
+  "key": "ratio.volume_tdc",
+  "value": 20,
+  "unit": "cu in",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-29",
+  "status": "verified",
+  "note": "Handbook example: space in the cylinder with the piston at the top of the stroke. An example, not the 172S engine."
+ },
+ {
+  "key": "ratio.example",
+  "value": "7:1",
+  "unit": "",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-29",
+  "status": "verified",
+  "note": "Handbook example: 140 to 20 written as a compression ratio. An example, not the 172S engine."
+ },
+ {
+  "key": "disp.ex_area",
+  "value": 23.7584,
+  "unit": "sq in",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-29",
+  "status": "verified",
+  "note": "Handbook example: area of a piston of 5.5 in diameter."
+ },
+ {
+  "key": "disp.ex_cylinder",
+  "value": 130.6712,
+  "unit": "cu in",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-29",
+  "status": "verified",
+  "note": "Handbook example: 23.7584 sq in x 5.5 in stroke, one piston."
+ },
+ {
+  "key": "disp.ex_total",
+  "value": 1829,
+  "unit": "cu in",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-29",
+  "status": "verified",
+  "note": "Handbook example: 130.6712 cu in x 14 cylinders = 1829.3968, rounded."
+ },
+ {
+  "key": "power.ex_stroke",
+  "value": 0.5,
+  "unit": "ft",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31",
+  "status": "verified",
+  "note": "Handbook example: length of the stroke (the substitution line prints in instead of ft)."
+ },
+ {
+  "key": "power.ex_area",
+  "value": 23.76,
+  "unit": "sq in",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31",
+  "status": "verified",
+  "note": "Handbook example: area of one piston."
+ },
+ {
+  "key": "power.ex_rpm",
+  "value": 3000,
+  "unit": "RPM",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31 and 1-32",
+  "status": "verified",
+  "note": "Handbook examples: engine speed used for the indicated and for the brake sum."
+ },
+ {
+  "key": "power.ex_ihp",
+  "value": 1069,
+  "unit": "hp",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31",
+  "status": "verified",
+  "note": "Handbook example: indicated horsepower of a 12 cylinder engine, printed 1,069.123."
+ },
+ {
+  "key": "power.ex_force",
+  "value": 200,
+  "unit": "lb",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31 and 1-32 (Figure 1-40)",
+  "status": "verified",
+  "note": "Handbook example: force on the scale of the Prony brake."
+ },
+ {
+  "key": "power.ex_arm",
+  "value": 3.18,
+  "unit": "ft",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31 and 1-32 (Figure 1-40)",
+  "status": "verified",
+  "note": "Handbook example: length of the arm of the Prony brake."
+ },
+ {
+  "key": "power.ex_moment",
+  "value": 636,
+  "unit": "lb-ft",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31",
+  "status": "verified",
+  "note": "Handbook example: 200 lb x 3.18 ft. A teaching sum, not a tightening value."
+ },
+ {
+  "key": "power.ex_bhp",
+  "value": 363,
+  "unit": "hp",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-32",
+  "status": "verified",
+  "note": "Handbook example: brake horsepower worked out from the scale."
+ },
+ {
+  "key": "power.friction_share",
+  "value": "10–15",
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-32 and 1-33",
+  "status": "verified",
+  "note": "Friction horsepower may be as high as 10 to 15 percent of the indicated horsepower."
+ },
+ {
+  "key": "power.mech_eff",
+  "value": 90,
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-35",
+  "status": "verified",
+  "note": "Mechanical efficiency of the average aircraft reciprocating engine approaches this value."
+ },
+ {
+  "key": "power.prop_eff",
+  "value": 85,
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-33",
+  "status": "verified",
+  "note": "Handbook example of a propeller efficiency."
+ },
+ {
+  "key": "timing.ex_intake_opens",
+  "value": 50,
+  "unit": "°",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-26 (Figure 1-37, example)",
+  "status": "verified",
+  "note": "Intake valve starts to open this far before top center. Example chart in the handbook, not the 172S engine's own timing."
+ },
+ {
+  "key": "timing.ex_intake_closes",
+  "value": 30,
+  "unit": "°",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-26 (Figure 1-37, example)",
+  "status": "verified",
+  "note": "Intake valve closed this far after bottom center. Example chart in the handbook, not the 172S engine's own timing. The text of the same page gives about 50 to 75 degrees for this event."
+ },
+ {
+  "key": "timing.ex_exhaust_opens",
+  "value": 30,
+  "unit": "°",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-26 (Figure 1-37, example)",
+  "status": "verified",
+  "note": "Exhaust valve starts to open this far before bottom center. Example chart in the handbook, not the 172S engine's own timing. The text on p. 1-27 gives 50 to 75 degrees on some engines."
+ },
+ {
+  "key": "timing.ex_exhaust_closes",
+  "value": 25,
+  "unit": "°",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-26 (Figure 1-37, example)",
+  "status": "verified",
+  "note": "Exhaust valve closed this far after top center. Example chart in the handbook, not the 172S engine's own timing."
+ },
+ {
+  "key": "timing.ex_overlap",
+  "value": 75,
+  "unit": "°",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-26 (Figure 1-37, example)",
+  "status": "verified",
+  "note": "Both valves open: 50 + 25. Example chart in the handbook, not the 172S engine's own timing."
+ },
+ {
+  "key": "timing.intake_close_range",
+  "value": "50–75",
+  "unit": "°",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-26",
+  "status": "verified",
+  "note": "Text of the page: the intake valve is timed to close about this far past bottom center, depending on the engine."
+ },
+ {
+  "key": "comb.flame_speed",
+  "value": 100,
+  "unit": "ft/s",
+  "source_id": "PP",
+  "loc": "Chapter 10, p. 10-29",
+  "status": "verified",
+  "note": "About this speed of flame travel in normal combustion."
+ },
+ {
+  "key": "mix.correct",
+  "value": "15:1",
+  "unit": "",
+  "source_id": "PP",
+  "loc": "Chapter 2, p. 2-4",
+  "status": "verified",
+  "note": "Chemically correct (stoichiometric) mixture, air to fuel by weight; the same page gives it as 0.067."
+ },
+ {
+  "key": "mix.max_power",
+  "value": "12:1",
+  "unit": "",
+  "source_id": "PP",
+  "loc": "Chapter 2, p. 2-4",
+  "status": "verified",
+  "note": "Approximately 12 parts of air to 1 part of gasoline by weight for maximum power. The same page calls 0.0725 to 0.080 the best power mixtures (about 13.8:1 to 12.5:1)."
+ },
+ {
+  "key": "mix.rich_limit",
+  "value": "8:1",
+  "unit": "",
+  "source_id": "PP",
+  "loc": "Chapter 2, p. 2-4",
+  "status": "verified",
+  "note": "Richest mixture of air and gasoline that will burn in an engine cylinder."
+ },
+ {
+  "key": "mix.lean_limit",
+  "value": "16:1",
+  "unit": "",
+  "source_id": "PP",
+  "loc": "Chapter 2, p. 2-4",
+  "status": "verified",
+  "note": "Leanest mixture of air and gasoline that will burn in an engine cylinder, as this page gives it."
+ },
+ {
+  "key": "lean.rec_rich",
+  "value": 50,
+  "unit": "°F",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Figure 4-4, p. 4-36",
+  "status": "verified",
+  "note": "Recommended lean mixture: this much rich of peak EGT."
+ },
+ {
+  "key": "lean.egt_spread",
+  "value": 100,
+  "unit": "°F",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, p. 4-34",
+  "status": "verified",
+  "note": "All cylinder EGTs should be within approximately this much of each other in normal operation; more means fuel injection maintenance."
+ },
+ {
+  "key": "lean.power_limit",
+  "value": 75,
+  "unit": "%",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, pp. 4-34 and 4-35",
+  "status": "verified",
+  "note": "Full rich mixture above this power; leaning with EGT at this power and less."
+ },
+ {
+  "key": "ve.alt",
+  "value": 8000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, p. 7-12",
+  "status": "verified",
+  "note": "Altitude of the handbook's example for a typical engine without a supercharger."
+ },
+ {
+  "key": "ve.power",
+  "value": 75,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, p. 7-12",
+  "status": "verified",
+  "note": "Share of the sea-level power that a typical engine without a supercharger may produce at the altitude of ve.alt, because the air is less dense."
+ },
+ {
+  "key": "oil.fly_every",
+  "value": 30,
+  "unit": "days",
+  "source_id": "NAV3-IM",
+  "loc": "Section 8, Flyable Storage, p. 8-13",
+  "status": "verified",
+  "note": "Minimum recommended operating frequency of the engine: one continuous flight hour with warm oil every 30 days or less."
+ },
+ {
+  "key": "oil.start_wear",
+  "value": 80,
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 6, p. 6-3",
+  "status": "verified",
+  "note": "Startup can contribute up to this share of normal engine wear, due to the lack of lubrication during the start-up cycle."
+ },
+ {
+  "key": "ex.boil_water",
+  "value": 75,
+  "unit": "gal",
+  "source_id": "PP",
+  "loc": "Chapter 6, p. 6-32",
+  "status": "verified",
+  "note": "Water that the heat value of one gallon of aviation gasoline can bring to the boil, as the handbook compares it."
+ },
+ {
+  "key": "heat.exhaust",
+  "value": "40–45",
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 1, Figure 1-42, p. 1-35",
+  "status": "verified",
+  "note": "Share of the heat of combustion carried out with the exhaust; a reciprocating engine in general, not a value of the 172S."
+ },
+ {
+  "key": "heat.power",
+  "value": "25–30",
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 1, Figure 1-42, p. 1-35",
+  "status": "verified",
+  "note": "Share of the heat of combustion converted into useful power; a reciprocating engine in general."
+ },
+ {
+  "key": "heat.fins",
+  "value": "15–20",
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 1, Figure 1-42, p. 1-35",
+  "status": "verified",
+  "note": "Share of the heat of combustion removed by the fins; a reciprocating engine in general."
+ },
+ {
+  "key": "heat.oil",
+  "value": "5–10",
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 1, Figure 1-42, p. 1-35",
+  "status": "verified",
+  "note": "Share of the heat of combustion removed by the oil; a reciprocating engine in general."
+ },
+ {
+  "key": "awh.gust_variation",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 10, Gust, p. 10-17",
+  "note": "أقل فرق بين القمة والهدوء في تعريف الهبّة كما هو مطبوع في هذه الصفحة",
+  "status": "verified"
+ },
+ {
+  "key": "afh.gust_ex_normal",
+  "value": 70,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Turbulent Air Approach and Landing, p. 9-20",
+  "note": "السرعة العادية في مثال الدليل، ليست سرعة 172S",
+  "status": "verified"
+ },
+ {
+  "key": "afh.gust_ex_gust",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Turbulent Air Approach and Landing, p. 9-20",
+  "note": "مقدار الهبّات في مثال الدليل",
+  "status": "verified"
+ },
+ {
+  "key": "afh.gust_ex_result",
+  "value": 77,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Turbulent Air Approach and Landing, p. 9-20",
+  "note": "السرعة بعد إضافة نصف مقدار الهبّات في مثال الدليل؛ النصف فيه كسر والدليل يقرّبه إلى الأسفل",
+  "status": "verified"
+ },
+ {
+  "key": "awh.llws_change",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 19, Non-Convective Low-Level Wind Shear, p. 19-8",
+  "note": "مقدار تغير الريح في التعريف المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "awh.llws_step",
+  "value": 100,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 19, Non-Convective Low-Level Wind Shear, p. 19-8",
+  "note": "الارتفاع الذي يُحسب عليه التغير في التعريف نفسه، والطبقة أسمك من ضعف هذا المقدار",
+  "status": "verified"
+ },
+ {
+  "key": "awh.llws_below",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 19, Non-Convective Low-Level Wind Shear, p. 19-8",
+  "note": "أقصى ارتفاع فوق السطح في التعريف نفسه",
+  "status": "verified"
+ },
+ {
+  "key": "awh.severe_shear",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 19, Wind Shear, p. 19-8",
+  "note": "تغير السرعة الجوية الذي تسميه بعض المراجع قصاً شديداً، كما هو مطبوع في هذه الصفحة",
+  "status": "verified"
+ },
+ {
+  "key": "awh.shear_time",
+  "value": "5–15",
+  "unit": "s",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Encounter During Takeoff After Lift-Off, p. 22-14",
+  "note": "الوقت المتاح للتعرف والتصرف كما هو مطبوع في هذه الصفحة",
+  "status": "verified"
+ },
+ {
+  "key": "aim.shear_ex_loss",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-22, p. 7-1-62",
+  "note": "مثال البلاغ في AIM",
+  "status": "verified"
+ },
+ {
+  "key": "aim.shear_ex_height",
+  "value": 400,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-22, p. 7-1-62",
+  "note": "الارتفاع في مثال البلاغ نفسه",
+  "status": "verified"
+ },
+ {
+  "key": "awh.dust_wind",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Dust Storm, p. 18-10",
+  "note": "أقل ريح سطح ترفع الغبار؛ والصفحة نفسها تذكر ريحاً أقوى للسطح المغطى بالحصى المتراص",
+  "status": "verified"
+ },
+ {
+  "key": "awh.dust_height",
+  "value": "3,000–6,000",
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Dust Storm, p. 18-10",
+  "note": "متوسط ارتفاع العاصفة الغبارية كما هو مطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "awh.dust_settle",
+  "value": 1000,
+  "unit": "ft/hr",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Dust Storm, p. 18-10",
+  "note": "معدل نزول الغبار بلا اضطراب",
+  "status": "verified"
+ },
+ {
+  "key": "awh.sand_height",
+  "value": 10,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Sandstorm, p. 18-10",
+  "note": "الطبقة التي يبقى فيها معظم الرمل؛ والمقابل المتري المطبوع بجانبها مقرّب",
+  "status": "verified"
+ },
+ {
+  "key": "awh.dust_vis_ex",
+  "value": 3,
+  "unit": "SM",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Dust Storm, p. 18-10",
+  "note": "رؤية السطح المبلغة في مثال الصفحة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_t30",
+  "value": 30,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "حرارة المثال الأولى",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_t20",
+  "value": 20,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "حرارة المثال الثانية، وهي نقطة الندى فيه",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_t10",
+  "value": 10,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "حرارة المثال الثالثة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_c30",
+  "value": 30,
+  "unit": "g",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "لكل متر مكعب من الهواء عند ضغط مستوى سطح البحر",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_c20",
+  "value": 17,
+  "unit": "g",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "لكل متر مكعب من الهواء عند ضغط مستوى سطح البحر",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_c10",
+  "value": 9,
+  "unit": "g",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "لكل متر مكعب من الهواء عند ضغط مستوى سطح البحر",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_rh",
+  "value": 56,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "17 مقسومة على 30؛ القسمة تعطي 56.7 والكتاب يطبع 56",
+  "status": "verified"
+ },
+ {
+  "key": "phak.vap_out",
+  "value": 8,
+  "unit": "g",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-20, p. 12-14",
+  "note": "17 ناقص 9 لكل متر مكعب",
+  "status": "verified"
+ },
+ {
+  "key": "awh.dry_rate",
+  "value": 3,
+  "unit": "°C per 1,000 ft",
+  "source_id": "AWH",
+  "loc": "Chapter 12, p. 12-2; PHAK Chapter 12, p. 12-13",
+  "note": "معدل تبريد الهواء الصاعد غير المشبع",
+  "status": "verified"
+ },
+ {
+  "key": "awh.dew_rate",
+  "value": 0.5,
+  "unit": "°C per 1,000 ft",
+  "source_id": "AWH",
+  "loc": "Chapter 12, p. 12-2",
+  "note": "معدل نزول نقطة الندى في الهواء الصاعد غير المشبع",
+  "status": "verified"
+ },
+ {
+  "key": "awh.lcl_t",
+  "value": 18,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 12, Figure 12-2, p. 12-3",
+  "note": "حرارة السطح في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "awh.lcl_td",
+  "value": 13,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 12, Figure 12-2, p. 12-3",
+  "note": "نقطة الندى على السطح في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "awh.lcl_spread",
+  "value": 5,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 12, Figure 12-2, p. 12-3",
+  "note": "طرح الرقمين المطبوعين في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "awh.lcl_h",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 12, p. 12-4",
+  "note": "مستوى التكاثف في المثال نفسه",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cloud_low",
+  "value": 6500,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, pp. 12-15 and 12-16, Figure 12-22; AWH Chapter 12, Table 12-3, p. 12-9",
+  "note": "حد تقريبي فوق سطح الأرض؛ والصفحة 12-17 من الكتاب نفسه تطبع بداية أخرى للمستوى المتوسط",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cloud_mid",
+  "value": 20000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, p. 12-16, Figure 12-22",
+  "note": "حد تقريبي فوق سطح الأرض؛ وAWH صفحة 12-9 تعطي حدوداً تختلف بين المناطق",
+  "status": "verified"
+ },
+ {
+  "key": "phak.warm_front_speed",
+  "value": "10–25",
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Warm Front, p. 12-18; AWH Chapter 11, p. 11-5",
+  "note": "سرعة نموذجية",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wf_c1",
+  "value": 6000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-25, p. 12-19",
+  "note": "السقف في المحطة الثانية من المثال، فوق سطح الأرض",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wf_v1",
+  "value": 6,
+  "unit": "SM",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-25, p. 12-19",
+  "note": "الرؤية في المحطة الثانية من المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wf_c2",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-25, p. 12-19",
+  "note": "السقف في المحطة الثالثة من المثال، فوق سطح الأرض",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wf_v2",
+  "value": 3,
+  "unit": "SM",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-25, p. 12-19",
+  "note": "الرؤية في المحطة الثالثة من المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wf_c3",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-25, p. 12-19",
+  "note": "السقف عند الجبهة في المثال، من رمز METAR المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wf_v3",
+  "value": 1,
+  "unit": "SM",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-25, p. 12-19",
+  "note": "الرؤية عند الجبهة في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cold_front_speed",
+  "value": "25–30",
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Cold Front, p. 12-20; AWH Chapter 11, p. 11-6",
+  "note": "سرعة نموذجية؛ والمقارنة في آخر الصفحة نفسها تطبع مدى أوسع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cold_front_max",
+  "value": 60,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Cold Front, p. 12-20; AWH Chapter 11, p. 11-6",
+  "note": "أعلى سرعة مسجلة لجبهات شديدة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.squall_ahead",
+  "value": 200,
+  "unit": "miles",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Comparison of Cold and Warm Fronts, p. 12-21",
+  "note": "أقصى مسافة مذكورة أمام جبهة باردة قوية في أشهر الصيف",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cf_t_ahead",
+  "value": 24,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-26, p. 12-21",
+  "note": "حرارة المحطة الثالثة، من رمز METAR المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cf_v_ahead",
+  "value": 3,
+  "unit": "SM",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-26, p. 12-21",
+  "note": "رؤية المحطة الثالثة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cf_t_behind",
+  "value": 8,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-26, p. 12-21",
+  "note": "حرارة المحطة التي خلف الجبهة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cf_v_behind",
+  "value": 10,
+  "unit": "SM",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-26, p. 12-21",
+  "note": "رؤية المحطة التي خلف الجبهة",
+  "status": "verified"
+ },
+ {
+  "key": "awh.frost_lift",
+  "value": 30,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Icing Hazards, p. 20-7",
+  "note": "نقص الرفع مع صقيع أو ثلج أو جليد لا يزيد سمكه وخشونته على قطعة ورق زجاج خشن، على الحافة الأمامية أو السطح العلوي",
+  "status": "verified"
+ },
+ {
+  "key": "awh.frost_drag",
+  "value": 40,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Icing Hazards, p. 20-7",
+  "note": "أعلى زيادة في المقاومة للحالة نفسها",
+  "status": "verified"
+ },
+ {
+  "key": "metar.ex_wind_group",
+  "value": "27020G35KT",
+  "unit": "",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Gust, p. 24-10",
+  "status": "verified",
+  "note": "مثال الدليل نفسه لمجموعة الريح في تقرير METAR"
+ },
+ {
+  "key": "metar.ex_wind_dir",
+  "value": 270,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Gust, p. 24-10",
+  "status": "verified",
+  "note": "اتجاه الريح في مثال الدليل (من الغرب)، منسوب إلى الشمال الحقيقي"
+ },
+ {
+  "key": "metar.ex_wind_speed",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Gust, p. 24-10",
+  "status": "verified",
+  "note": "سرعة الريح في مثال الدليل"
+ },
+ {
+  "key": "metar.ex_wind_gust",
+  "value": 35,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Gust, p. 24-10",
+  "status": "verified",
+  "note": "سرعة الهبّات في مثال الدليل"
+ },
+ {
+  "key": "metar.wind_average",
+  "value": 2,
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Group, p. 24-10",
+  "status": "verified",
+  "note": "المدة التي يُحسب عليها متوسط اتجاه الريح وسرعتها في التقرير"
+ },
+ {
+  "key": "tower.initial_call_distance",
+  "value": 15,
+  "unit": "mi",
+  "source_id": "AIM",
+  "loc": "4-3-2a, p. 4-3-1",
+  "status": "verified",
+  "note": "نحو؛ المسافة التي يُنصح بأن يتصل فيها الطيار القادم بالبرج أول مرة. المصدر يقول «miles» ولا يحدد نوع الميل"
+ },
+ {
+  "key": "chart.supplement_cycle",
+  "value": 56,
+  "unit": "days",
+  "source_id": "PHAK",
+  "loc": "Chapter 14, Chart Supplement U.S., p. 14-3",
+  "status": "verified",
+  "note": "دورة تجديد دليل المطارات الأمريكي"
+ },
+ {
+  "key": "pattern.cross_above",
+  "value": 500,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 8, Non-Towered Airports, p. 8-4",
+  "status": "verified",
+  "note": "أقل ارتفاع فوق ارتفاع الدائرة عند عبور منتصف المدرج للقادم من الجهة الأخرى"
+ },
+ {
+  "key": "pattern.cross_clear",
+  "value": 2,
+  "unit": "mi",
+  "source_id": "AFH",
+  "loc": "Chapter 8, Non-Towered Airports, p. 8-4",
+  "status": "verified",
+  "note": "نحو؛ البعد عن الدائرة قبل النزول إلى ارتفاعها. المصدر يقول «miles» ولا يحدد نوع الميل"
+ },
+ {
+  "key": "ctaf.call_distance",
+  "value": 10,
+  "unit": "mi",
+  "source_id": "AIM",
+  "loc": "4-1-9c1 and Table 4-1-1, p. 4-1-4",
+  "status": "verified",
+  "note": "المسافة التي يبدأ عندها القادم الاستماع والإعلان على التردد المشترك، ويستمر المغادر حتى يبلغها. المصدر يقول «miles» ولا يحدد نوع الميل"
+ },
+ {
+  "key": "awos.radio_range",
+  "value": 25,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "7-1-10b4, p. 7-1-35",
+  "status": "verified",
+  "note": "أقصى مسافة صُممت لاستقبال بث محطة AWOS على تردد مستقل"
+ },
+ {
+  "key": "awos.fog_clear_delay",
+  "value": 10,
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 24, 24.3.2, p. 24-4",
+  "status": "verified",
+  "note": "أقصى تأخر يذكره الدليل قبل أن تعرض المحطة تحسن الرؤية بعد انقشاع ضباب كثيف فجأة"
+ },
+ {
+  "key": "atis.omit_ceiling",
+  "value": 5000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "4-1-13b, p. 4-1-11",
+  "status": "verified",
+  "note": "قد يُحذف السقف والرؤية من التسجيل إن كان السقف أعلى من هذا الحد والرؤية فوق حدها"
+ },
+ {
+  "key": "atis.omit_visibility",
+  "value": 5,
+  "unit": "mi",
+  "source_id": "AIM",
+  "loc": "4-1-13b, p. 4-1-11",
+  "status": "verified",
+  "note": "حد الرؤية لحذفها من التسجيل؛ الدليل يكتب miles ولا يحدد نوع الميل"
  }
 ]

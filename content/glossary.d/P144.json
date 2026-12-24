@@ -1,0 +1,37 @@
+[
+ {
+  "id": "dust_storm",
+  "en": "Dust storm",
+  "ar": "العاصفة الغبارية",
+  "status": "needs_review",
+  "note": "ريح قوية وهواء مملوء بالغبار فوق مساحة واسعة (AWH 18-10)."
+ },
+ {
+  "id": "sandstorm",
+  "en": "Sandstorm",
+  "ar": "العاصفة الرملية",
+  "status": "needs_review",
+  "note": "رمل تحمله ريح قوية قرب سطح الأرض (AWH 18-10)."
+ },
+ {
+  "id": "slant_range_visibility",
+  "en": "Slant range visibility",
+  "ar": "الرؤية المائلة",
+  "status": "needs_review",
+  "note": "الرؤية من الجو نحو الأرض بخط مائل (AWH 18-10 و24-15)."
+ },
+ {
+  "id": "haboob",
+  "en": "Haboob",
+  "ar": "الهبوب",
+  "status": "needs_review",
+  "note": "عاصفة غبارية أو رملية يرفعها هواء بارد هابط من عاصفة رعدية (AWH 18-10)."
+ },
+ {
+  "id": "dust_devil",
+  "en": "Dust devil",
+  "ar": "الزوبعة الغبارية",
+  "status": "needs_review",
+  "note": "دوامة هواء عمودية صغيرة فوق أرض ساخنة، قد تحمل غباراً (AWH 16-13)."
+ }
+]

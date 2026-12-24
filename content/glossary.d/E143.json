@@ -1,0 +1,5 @@
+[
+ {"id": "compression_ratio", "en": "Compression ratio", "ar": "نسبة الانضغاط", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حجم الأسطوانة والمكبس في الأسفل على حجمها والمكبس في الأعلى"},
+ {"id": "clearance_volume", "en": "Clearance volume", "ar": "حجم الخلوص", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يبقى فوق المكبس وهو في النقطة الميتة العليا"},
+ {"id": "swept_volume", "en": "Swept volume (of one cylinder)", "ar": "الحجم الممسوح", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إزاحة مكبس واحد في شوط واحد"}
+]

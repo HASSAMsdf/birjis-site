@@ -1,0 +1,6 @@
+[
+ {"id": "multimeter", "en": "Multimeter (volt-ohm-ammeter)", "ar": "المالتيميتر", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جهاز واحد يقيس الجهد والتيار والمقاومة"},
+ {"id": "voltmeter", "en": "Voltmeter", "ar": "الفولتميتر", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يوصل على التوازي مع ما يُقاس جهده"},
+ {"id": "continuity_test", "en": "Continuity check", "ar": "فحص الاستمرارية", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ هل الطريق متصل من طرف إلى طرف؟"},
+ {"id": "current_shunt", "en": "Current shunt", "ar": "مجزّئ التيار", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مقاومة صغيرة معروفة على الكابل الغليظ يُقرأ الهبوط عليها"}
+]

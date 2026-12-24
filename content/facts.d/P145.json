@@ -1,0 +1,11 @@
+[
+ {
+  "key": "awh.close_rate",
+  "value": 2.5,
+  "unit": "°C per 1,000 ft",
+  "source_id": "AWH",
+  "loc": "Chapter 12, p. 12-2",
+  "note": "الفرق بين المعدلين المطبوعين؛ وPHAK صفحة 12-14 تعطي 4.4 °F وهو قريب جداً منه",
+  "status": "needs_review"
+ }
+]

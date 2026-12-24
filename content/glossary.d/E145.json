@@ -1,0 +1,6 @@
+[
+ {"id": "valve_timing", "en": "Valve timing", "ar": "توقيت الصمامات", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موضع عمود المرفق حين يبدأ كل صمام بالفتح وحين يغلق"},
+ {"id": "valve_lead", "en": "Valve lead (opening early)", "ar": "سبق الصمام", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فتح الصمام قبل النقطة الميتة"},
+ {"id": "valve_lag", "en": "Valve lag (closing late)", "ar": "تأخر الصمام", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إغلاق الصمام بعد النقطة الميتة"},
+ {"id": "scavenging", "en": "Scavenging (of the cylinder)", "ar": "كنس الأسطوانة", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إخراج الغازات المحترقة كلها قبل الشحنة الجديدة"}
+]

@@ -1,0 +1,11 @@
+[
+ {
+  "key": "power.ex_imep",
+  "value": 165,
+  "unit": "psi",
+  "source_id": "PP",
+  "loc": "Chapter 1, p. 1-31",
+  "status": "needs_review",
+  "note": "Handbook example of an indicated horsepower sum. The page prints 1.65, but its own answer (1,069 hp) only comes out with 165: a misprint of the decimal point."
+ }
+]

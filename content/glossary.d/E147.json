@@ -1,0 +1,44 @@
+[
+ {
+  "id": "mixture_ratio",
+  "en": "Mixture ratio (air to fuel, by weight)",
+  "ar": "نسبة الخليط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "stoichiometric_mixture",
+  "en": "Stoichiometric (chemically correct) mixture",
+  "ar": "الخليط الصحيح كيميائياً",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا يبقى فيه وقود ولا أكسجين"
+ },
+ {
+  "id": "rich_mixture",
+  "en": "Rich mixture",
+  "ar": "الخليط الغني",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "lean_mixture",
+  "en": "Lean mixture",
+  "ar": "الخليط الفقير",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "best_power_mixture",
+  "en": "Best power mixture",
+  "ar": "خليط أفضل قدرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "best_economy_mixture",
+  "en": "Best economy mixture",
+  "ar": "خليط أفضل اقتصاد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أقل وقود لكل حصان"
+ }
+]

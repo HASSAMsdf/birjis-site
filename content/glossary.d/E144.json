@@ -1,0 +1,8 @@
+[
+ {"id": "indicated_horsepower", "en": "Indicated horsepower (IHP)", "ar": "القدرة البيانية", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قدرة الغاز على المكابس قبل أي ضياع"},
+ {"id": "friction_horsepower", "en": "Friction horsepower (FHP)", "ar": "القدرة المفقودة", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يصرفه المحرك على نفسه"},
+ {"id": "brake_horsepower", "en": "Brake horsepower (BHP)", "ar": "القدرة الفرملية", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يصل إلى عمود المروحة"},
+ {"id": "mean_effective_pressure", "en": "Mean effective pressure", "ar": "متوسط الضغط الفعال", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ضغط ثابت متخيل يعطي الشغل نفسه في شوط القدرة"},
+ {"id": "mechanical_efficiency", "en": "Mechanical efficiency", "ar": "الكفاءة الميكانيكية", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ القدرة الفرملية على القدرة البيانية"},
+ {"id": "prony_brake", "en": "Prony brake", "ar": "فرملة بروني", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طوق احتكاك وذراع وميزان لقياس عزم المحرك"}
+]

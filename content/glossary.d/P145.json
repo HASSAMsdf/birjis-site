@@ -1,0 +1,23 @@
+[
+ {
+  "id": "water_vapor",
+  "en": "Water vapor",
+  "ar": "بخار الماء",
+  "status": "needs_review",
+  "note": "الماء في حالته الغازية (AWH 6-1)."
+ },
+ {
+  "id": "relative_humidity",
+  "en": "Relative humidity",
+  "ar": "الرطوبة النسبية",
+  "status": "needs_review",
+  "note": "نسبة البخار الموجود إلى ما يتسع له الهواء عند حرارته (AWH 6-4)."
+ },
+ {
+  "id": "condensation",
+  "en": "Condensation",
+  "ar": "التكاثف",
+  "status": "needs_review",
+  "note": "تحول البخار إلى سائل (AWH 6-3)."
+ }
+]

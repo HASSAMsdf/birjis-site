@@ -1,0 +1,51 @@
+[
+ {
+  "id": "stress",
+  "en": "Stress",
+  "ar": "الإجهاد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "strain",
+  "en": "Strain",
+  "ar": "الانفعال",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "tension_stress",
+  "en": "Tension",
+  "ar": "الشد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "compression_stress",
+  "en": "Compression",
+  "ar": "الضغط (إجهاد)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "torsion_stress",
+  "en": "Torsion",
+  "ar": "الالتواء (إجهاد)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "shear_stress",
+  "en": "Shear",
+  "ar": "القص",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "bending_stress",
+  "en": "Bending",
+  "ar": "الانحناء (إجهاد)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "thrust_bending",
+  "en": "Thrust bending force",
+  "ar": "انحناء الدفع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "torque_bending",
+  "en": "Torque bending force",
+  "ar": "انحناء العزم",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "aerodynamic_twisting_moment",
+  "en": "Aerodynamic twisting moment",
+  "ar": "عزم الالتواء الهوائي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "centrifugal_twisting_moment",
+  "en": "Centrifugal twisting moment",
+  "ar": "عزم الالتواء الطارد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

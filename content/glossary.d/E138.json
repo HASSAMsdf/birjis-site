@@ -1,0 +1,6 @@
+[
+ {"id": "relay", "en": "Relay (electromagnetic switch)", "ar": "المرحّل", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يغلق مجال ملفه نقاط دائرة أخرى"},
+ {"id": "normally_open_contacts", "en": "Normally open (NO) contacts", "ar": "النقاط المفتوحة في العادة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ «في العادة» تعني والملف بلا تيار"},
+ {"id": "normally_closed_contacts", "en": "Normally closed (NC) contacts", "ar": "النقاط المغلقة في العادة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ «في العادة» تعني والملف بلا تيار"},
+ {"id": "relay_chatter", "en": "Relay chatter", "ar": "اصطكاك المرحّل", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فتح النقاط وإغلاقها مرات متتالية بسرعة"}
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "air_parcel",
+  "en": "Air parcel",
+  "ar": "فقاعة الهواء",
+  "status": "needs_review",
+  "note": "كتلة صغيرة متخيلة من الهواء تُرفع لاختبار الاستقرار (AWH 13-2)."
+ },
+ {
+  "id": "lapse_rate",
+  "en": "Lapse rate",
+  "ar": "معدل نزول الحرارة",
+  "status": "needs_review",
+  "note": "سرعة نزول الحرارة مع الارتفاع (PHAK 12-13)."
+ },
+ {
+  "id": "conditional_instability",
+  "en": "Conditional instability",
+  "ar": "عدم الاستقرار المشروط",
+  "status": "needs_review",
+  "note": "هواء مستقر ما دام غير مشبع، وغير مستقر بعد أن يُرفع إلى مستوى معين (AWH 13-5)."
+ }
+]

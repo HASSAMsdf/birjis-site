@@ -1,0 +1,9 @@
+[
+ {
+  "id": "deicing_fluid",
+  "en": "Deicing fluid",
+  "ar": "سائل إزالة الجليد",
+  "status": "needs_review",
+  "note": "سائل يُرش أو يُمسح على الطائرة وهي على الأرض ليذيب الصقيع والجليد (Airframe Handbook 15-24)."
+ }
+]

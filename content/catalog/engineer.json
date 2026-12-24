@@ -1368,5 +1368,205 @@
   "title_en": "Alternating current: one cycle",
   "title_ar": "التيار المتناوب: دورة واحدة",
   "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E138",
+  "track": "engineer",
+  "module": "E15",
+  "module_title_ar": "أساسيات الكهرباء",
+  "order": 138,
+  "title_en": "Relays, contactors and solenoids",
+  "title_ar": "المرحلات والقواطع التلامسية والملفات اللولبية",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E139",
+  "track": "engineer",
+  "module": "E15",
+  "module_title_ar": "أساسيات الكهرباء",
+  "order": 139,
+  "title_en": "Using a multimeter safely",
+  "title_ar": "استخدام المالتيميتر بأمان",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E140",
+  "track": "engineer",
+  "module": "E15",
+  "module_title_ar": "أساسيات الكهرباء",
+  "order": 140,
+  "title_en": "Open, short and ground faults",
+  "title_ar": "القطع والقصر والتماس مع الهيكل",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E141",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 141,
+  "title_en": "The four-stroke cycle",
+  "title_ar": "دورة الأشواط الأربعة",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E142",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 142,
+  "title_en": "Firing order of a four-cylinder opposed engine",
+  "title_ar": "ترتيب الإشعال في محرك رباعي متقابل",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E143",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 143,
+  "title_en": "Displacement and compression ratio",
+  "title_ar": "سعة المحرك ونسبة الانضغاط",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E144",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 144,
+  "title_en": "Indicated, friction and brake horsepower",
+  "title_ar": "القدرة البيانية والمفقودة والفرملية",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E145",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 145,
+  "title_en": "Valve timing and overlap",
+  "title_ar": "توقيت الصمامات والتراكب",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E146",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 146,
+  "title_en": "Normal combustion, detonation and preignition",
+  "title_ar": "الاحتراق الطبيعي والتفجر والاشتعال المسبق",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E147",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 147,
+  "title_en": "Mixture: rich, lean and best power",
+  "title_ar": "الخليط: الغني والفقير وأفضل قدرة",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E148",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 148,
+  "title_en": "Volumetric efficiency and altitude",
+  "title_ar": "الكفاءة الحجمية والارتفاع",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E149",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 149,
+  "title_en": "What the oil does: five jobs",
+  "title_ar": "ماذا يفعل الزيت: خمس وظائف",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E150",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 150,
+  "title_en": "Oil viscosity and grades",
+  "title_ar": "لزوجة الزيت ودرجاته",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E151",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 151,
+  "title_en": "How an engine is cooled by air",
+  "title_ar": "كيف يبرد الهواء المحرك",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E152",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 152,
+  "title_en": "Propeller basics: pitch, angle and slip",
+  "title_ar": "أساسيات المروحة: الخطوة والزاوية والانزلاق",
+  "sources_hint": "PP ch7"
+ },
+ {
+  "id": "E153",
+  "track": "engineer",
+  "module": "E16",
+  "module_title_ar": "نظرية المحرك المكبسي",
+  "order": 153,
+  "title_en": "Forces on a turning propeller",
+  "title_ar": "القوى على المروحة الدوّارة",
+  "sources_hint": "PP ch7"
+ },
+ {
+  "id": "E154",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 154,
+  "title_en": "The five stresses in an airframe",
+  "title_ar": "الإجهادات الخمسة في الهيكل",
+  "sources_hint": "AF ch1"
+ },
+ {
+  "id": "E155",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 155,
+  "title_en": "Truss, monocoque and semi-monocoque compared",
+  "title_ar": "الجمالوني والأحادي وشبه الأحادي: مقارنة",
+  "sources_hint": "AF ch1"
+ },
+ {
+  "id": "E156",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 156,
+  "title_en": "Fairings, fillets and why joints are covered",
+  "title_ar": "الانسيابيات والتغطيات: لماذا تُغطى الوصلات",
+  "sources_hint": "AF ch1"
+ },
+ {
+  "id": "E157",
+  "track": "engineer",
+  "module": "E17",
+  "module_title_ar": "أساسيات الهيكل والأحمال",
+  "order": 157,
+  "title_en": "Access panels and inspection openings",
+  "title_ar": "ألواح الوصول وفتحات الفحص",
+  "sources_hint": "AF ch1"
  }
 ]

@@ -1,0 +1,5 @@
+[
+ {"id": "firing_order", "en": "Firing order", "ar": "ترتيب الإشعال", "ata": "74", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تسلسل شوط القدرة بين الأسطوانات، بأرقامها"},
+ {"id": "crank_throw", "en": "Crank throw", "ar": "ذراع المرفق (الثنية)", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خدّان ومرفق خارج محور العمود"},
+ {"id": "cylinder_numbering", "en": "Cylinder numbering", "ar": "ترقيم الأسطوانات", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يختلف من صانع إلى آخر"}
+]

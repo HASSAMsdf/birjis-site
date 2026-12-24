@@ -1,0 +1,4 @@
+[
+ {"id": "ground_fault", "en": "Short to ground (ground fault)", "ar": "التماس مع الهيكل", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موصل حي يلمس معدن الهيكل قبل الحمل"},
+ {"id": "intermittent_fault", "en": "Intermittent fault", "ar": "العطل المتقطع", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يظهر مع الاهتزاز أو الحركة ثم يختفي"}
+]

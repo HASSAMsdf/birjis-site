@@ -1,0 +1,58 @@
+[
+ {
+  "id": "cirrus_cloud",
+  "en": "Cirrus (cirriform) cloud",
+  "ar": "الغيوم السمحاقية",
+  "status": "needs_review",
+  "note": "غيوم عالية خيطية من بلورات جليد (PHAK 12-16 و12-17)."
+ },
+ {
+  "id": "stratocumulus",
+  "en": "Stratocumulus",
+  "ar": "الغيوم الطبقية الركامية",
+  "status": "needs_review",
+  "note": "غيوم منخفضة: طبقة من كتل متجاورة (PHAK 12-15)."
+ },
+ {
+  "id": "nimbostratus",
+  "en": "Nimbostratus",
+  "ar": "الغيوم الطبقية المزنية",
+  "status": "needs_review",
+  "note": "طبقة ينزل منها هطول (PHAK 12-15)."
+ },
+ {
+  "id": "altostratus",
+  "en": "Altostratus",
+  "ar": "الغيوم الطبقية المتوسطة",
+  "status": "needs_review",
+  "note": "طبقة من المستوى المتوسط (PHAK 12-16)."
+ },
+ {
+  "id": "altocumulus",
+  "en": "Altocumulus",
+  "ar": "الغيوم الركامية المتوسطة",
+  "status": "needs_review",
+  "note": "كتل صغيرة من المستوى المتوسط (PHAK 12-16)."
+ },
+ {
+  "id": "cirrostratus",
+  "en": "Cirrostratus",
+  "ar": "الغيوم السمحاقية الطبقية",
+  "status": "needs_review",
+  "note": "طبقة رقيقة عالية (PHAK 12-16)."
+ },
+ {
+  "id": "cirrocumulus",
+  "en": "Cirrocumulus",
+  "ar": "الغيوم السمحاقية الركامية",
+  "status": "needs_review",
+  "note": "تموجات صغيرة عالية (PHAK 12-16)."
+ },
+ {
+  "id": "towering_cumulus",
+  "en": "Towering cumulus",
+  "ar": "الغيوم الركامية البرجية",
+  "status": "needs_review",
+  "note": "ركامية نمت رأسياً، وقد تصبح ركامية مزنية (PHAK 12-16)."
+ }
+]
