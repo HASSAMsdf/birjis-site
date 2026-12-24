@@ -1,0 +1,117 @@
+{
+ "id": "magnetic_compass",
+ "no": 221,
+ "section": 1,
+ "group": "T",
+ "ata": "34",
+ "name_ar": "البوصلة المغناطيسية",
+ "name_en": "Magnetic compass",
+ "function_ar": "بوصلة سائلة تبين اتجاه الأنف المغناطيسي بلا كهرباء ولا فراغ، وتبقى آخر مرجع للاتجاه إن تعطل غيرها.",
+ "function_en": "A liquid-filled compass that shows the magnetic heading without electrical power or vacuum, and remains the last heading reference if the others fail.",
+ "description_ar": "البوصلة المغناطيسية (Magnetic compass, ATA 34) أبسط جهاز في المقصورة. داخل علبة مغلقة مملوءة بسائل شفاف عوامة تحتها مغناطيسان صغيران وحولها شريط مدرج، يرتكز كله على رأس دقيق فيدور بحرية ويبقى مشيراً إلى الشمال المغناطيسي، والطائرة هي التي تدور حوله. يقرأ الطيار الاتجاه عند الخط العمودي الثابت على الزجاج. والسائل يخفف تأرجح الشريط واحتكاكه، وفي العلبة غشاء مرن يعوض تمدد السائل بالحرارة. معدن الطائرة وتياراتها الكهربائية يزيحان القراءة قليلاً، وهذا هو الانحراف (Deviation): يقلله الفني ببرغيين تحت الزجاج، ويكتب ما بقي منه على بطاقة قرب البوصلة. وتخطئ البوصلة أثناء الانعطاف والتسارع، فلا تُقرأ إلا في طيران مستوٍ ثابت. وفي 172S ذات الشاشات هي مرجع الاتجاه إذا ظهرت علامة X حمراء على قرص الاتجاه. مثال: طالب وضع سماعته فوق اللوحة قرب البوصلة فانزاحت القراءة، لأن في السماعة مغناطيساً. أبعدها فعادت.",
+ "description_en": "The magnetic compass (ATA 34) is the simplest instrument in the cabin. Inside a sealed case full of clear liquid is a float with two small magnets under it and a graduated card around it. It rests on a fine point, so it turns freely and keeps pointing to magnetic north while the airplane turns around it. The pilot reads the heading at the fixed vertical line on the glass. The liquid damps the swinging of the card and reduces friction, and a flexible diaphragm in the case allows for the expansion of the liquid with temperature. The metal of the airplane and its electrical currents shift the reading a little; this is deviation. A technician reduces it with two screws below the glass and writes what remains on a card near the compass. The compass is in error during turns and acceleration, so it is read only in level, steady flight. On a 172S with displays, it is the heading reference if a red X appears on the heading card. An example: a student put a headset near the compass and the reading shifted, because a headset contains a magnet. Moving it away brought the reading back.",
+ "location_ar": "في منتصف المقصورة خلف الزجاج الأمامي، فوق حاجب الوهج.",
+ "location_en": "At the middle of the cabin behind the windshield, above the glareshield.",
+ "mesh_nodes": [
+  "magnetic_compass"
+ ],
+ "camera": {
+  "pos": [
+   0.55,
+   1.68,
+   0.14
+  ],
+  "target": [
+   0.94,
+   1.6,
+   0
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن العلبة مملوءة: لا فقاعات ولا تغير في لون السائل ولا أثر تسرب تحتها؛ نقص السائل لا يعالجه فني الهيكل بإعادة الملء.",
+  "حرك الطائرة أو قرّب قطعة حديد ثم أبعدها: يتحرك الشريط بحرية ويعود إلى القراءة نفسها.",
+  "تأكد أن بطاقة الانحراف موجودة ومقروءة ومؤرخة وموقعة.",
+  "أعد معايرة البوصلة على وردة البوصلات بعد تركيب جهاز كهربائي جديد في المقصورة أو بعد صاعقة أو عند الشك في دقتها.",
+  "استعمل مفكاً غير مغناطيسي لبرغيي المعايرة، وبراغي تثبيت لا يجذبها المغناطيس.",
+  "افحص ثبات الحامل وعمل مصباح الإضاءة، ولف سلكيه حول بعضهما لتقليل أثرهما."
+ ],
+ "inspection_en": [
+  "Make sure the case is full: no bubbles, no discoloration of the liquid and no trace of leakage below it; low fluid is not something an airframe mechanic corrects by refilling.",
+  "Move the airplane, or bring a piece of iron near and take it away: the card moves freely and returns to the same reading.",
+  "Make sure the deviation card is present, legible, dated and signed.",
+  "Swing the compass on a compass rose after a new electrical unit is installed in the cockpit, after a lightning strike, or when its accuracy is in doubt.",
+  "Use a nonmagnetic screwdriver for the compensating screws, and mounting screws that a magnet does not attract.",
+  "Check that the bracket is firm and the light works, with its two wires twisted together to reduce their effect."
+ ],
+ "pilot_notes_ar": [
+  "قبل الطيران: مملوءة بالسائل، وبطاقتها موجودة. وأثناء الدرجان: الشريط يدور بحرية والقراءة معقولة على اتجاه معروف مثل المدرج.",
+  "اقرأها والجناحان مستويان والسرعة ثابتة، وانتظر حتى يهدأ الشريط.",
+  "أبعد عنها الهاتف والسماعة والأدوات المعدنية."
+ ],
+ "pilot_notes_en": [
+  "Before flight: full of liquid, with its card in place. While taxiing: the card turns freely and the reading makes sense on a known heading such as the runway.",
+  "Read it with the wings level and the speed steady, and wait until the card settles.",
+  "Keep phones, headsets and metal tools away from it."
+ ],
+ "related": [
+  "windshield",
+  "glareshield",
+  "g1000_displays_gi275",
+  "pfd_screen",
+  "standby_indicator"
+ ],
+ "lessons": [
+  "P133",
+  "P112",
+  "P029",
+  "P036",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, pp. 8-23 to 8-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-41 to 10-43, 10-82 to 10-83"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, Section 3, paragraph 12-37"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, p. 5-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-20; Section 6, equipment list, ATA 34; Section 7, p. 7-56"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع البوصلة فوق حاجب الوهج وتعليقها بحامل من الزجاج الأمامي.",
+   "reason": "لا وصف مكتوب لموضعها في الدليل: ذراعها في قائمة المعدات قريب من ذراع الشاشتين، أي أنها فوق اللوحة لا عند أعلى الزجاج، بينما يذكر ملف القمرة أنها في أعلى منتصف الزجاج. طريقة التعليق من الذاكرة."
+  },
+  {
+   "claim_ar": "شكل العلبة وبرغياها وموضع بطاقة الانحراف تحتها.",
+   "reason": "من رسم كتاب هيكل الطائرة لبوصلة نموذجية، لا من صورة للبوصلة المركبة في 172S."
+  },
+  {
+   "claim_ar": "في سماعة الرأس مغناطيس يزيح قراءة البوصلة.",
+   "reason": "معرفة عامة بتركيب السماعات؛ المصادر تذكر أثر المعدن والتيار الكهربائي القريبين من البوصلة ولا تسمي السماعة."
+  }
+ ]
+}

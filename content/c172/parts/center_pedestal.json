@@ -1,0 +1,94 @@
+{
+ "id": "center_pedestal",
+ "no": 217,
+ "section": 1,
+ "group": "T",
+ "ata": "31",
+ "name_ar": "الكونسول الأوسط",
+ "name_en": "Center pedestal",
+ "function_ar": "صندوق ينزل من وسط لوحة الأجهزة إلى الأرضية، يحمل عجلة موازنة الرافع ومؤشرها، وعند قاعدته محدد خزان الوقود.",
+ "function_en": "A box that runs from the center of the instrument panel down to the floor, holding the elevator trim wheel and its indicator, with the fuel selector at its base.",
+ "description_ar": "الكونسول الأوسط (Center pedestal, ATA 31) في 172S يقع تحت الجزء الأوسط من لوحة الأجهزة، بين ساقي الطيار والراكب الأمامي، فيصل إليه الاثنان. تبرز من وجهه المائل عجلة موازنة الرافع، وإلى يسارها فتحة يتحرك فيها مؤشر يبين موضع الموازنة. وعليه أيضاً مأخذ كهرباء للأجهزة المحمولة، ومدخل صوت إضافي، وحامل الميكروفون اليدوي ومقبس وصله، وعند قاعدته مقبض محدد خزان الوقود، وفوقه مباشرة مقبض قطع الوقود. يضيئه ليلاً مصباحان صغيران مغطيان، ويُضبط ضوؤهما من مقبض مستقل في لوحة المفاتيح. والكونسول غطاء أيضاً، والعجلة تدور في فتحة فيه، فالشيء الصغير الذي يسقط من الفتحة لا يختفي فقط بل قد يعلق ويعيق العجلة. مثال من المقصورة: قلم سقط في فتحة العجلة أثناء الطيران فصارت العجلة تدور بثقل. لا يُجبر الطيار العجلة، بل يهبط ويُبلغ الصيانة لتفتح الغطاء وتخرج القلم.",
+ "description_en": "The center pedestal (ATA 31) of the 172S is below the center area of the instrument panel, between the legs of the pilot and the front passenger, so both can reach it. The elevator trim wheel stands out of its sloping face, and to its left is a slot in which a pointer moves to show the trim position. It also carries a power outlet for portable devices, an auxiliary audio input, and the bracket and connection of the hand-held microphone; at its base is the handle of the fuel selector, with the fuel shutoff knob just above it. At night it is lit by two small hooded lights, adjusted with their own dimmer on the switch panel. The pedestal is also a cover, and the wheel turns in a slot in it, so a small object that falls through the slot has not just disappeared; it may jam and block the wheel. A cabin example: a pen fell into the wheel slot in flight, and the wheel became heavy to turn. The pilot does not force the wheel, but lands and reports it, so that maintenance can open the cover and take the pen out.",
+ "location_ar": "في وسط المقصورة أسفل لوحة الأجهزة، نازلاً إلى الأرضية بين موضعي قدمي الطيار والراكب الأمامي.",
+ "location_en": "In the middle of the cabin below the instrument panel, running down to the floor between the pilot's and front passenger's foot space.",
+ "mesh_nodes": [
+  "center_pedestal"
+ ],
+ "camera": {
+  "pos": [
+   -0.45,
+   1.8,
+   0
+  ],
+  "target": [
+   0.7,
+   0.83,
+   0
+  ]
+ },
+ "explode": [
+  -0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أدر عجلة الموازنة على مداها كله: حركة ناعمة بلا احتكاك بحافة الفتحة، والمؤشر يتبعها في الاتجاه الصحيح.",
+  "افتح الغطاء في الفحص الدوري وأخرج الأوساخ والأشياء السائبة من حول آلية الموازنة.",
+  "حرك مقبض محدد الوقود على مواضعه: يستقر في كل موضع بوضوح، ولا يلمس قاعدة الكونسول، وعلاماته مقروءة.",
+  "افحص مأخذ الكهرباء ومدخل الصوت ومقبس الميكروفون: ثابتة في مكانها، بلا أثر حرارة أو سلك مكشوف.",
+  "تأكد أن الغطاء مثبت بكل براغيه وأن مصباحي الإضاءة يعملان."
+ ],
+ "inspection_en": [
+  "Turn the trim wheel through its full travel: smooth movement, no rubbing on the edge of the slot, and the pointer follows it in the correct direction.",
+  "At the periodic inspection, open the cover and remove dirt and loose objects from around the trim mechanism.",
+  "Move the fuel selector handle through its positions: it settles clearly in each one, does not touch the base of the pedestal, and its markings are legible.",
+  "Check the power outlet, the audio input and the microphone connection: fixed in place, with no sign of heat and no bare wire.",
+  "Make sure the cover is held by all its screws and that both lights work."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع تأكد من ثلاثة أشياء على الكونسول: الموازنة على موضع الإقلاع، ومحدد الوقود على BOTH، ومقبض قطع الوقود مدفوع إلى الداخل كاملاً.",
+  "افصل كابلات الشحن والصوت حين لا تحتاجها، ولا تدعها تتدلى حول الأذرع أو قدميك.",
+  "لا تضع شيئاً صغيراً فوق الكونسول؛ فتحة عجلة الموازنة قريبة."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff, check three things on the pedestal: the trim at the takeoff position, the fuel selector on BOTH, and the fuel shutoff knob pushed fully in.",
+  "Unplug charging and audio cables when you do not need them, and do not let them hang around the controls or your feet.",
+  "Do not put small objects on the pedestal; the trim wheel slot is close."
+ ],
+ "related": [
+  "instrument_panel",
+  "trim_wheel_indicator",
+  "fuel_selector_valve",
+  "throttle_control",
+  "mixture_control"
+ ],
+ "lessons": [
+  "E012",
+  "E049",
+  "P107",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-12 to 7-14 (Figure 7-2), 7-55, 7-67 to 7-70; Section 4, pp. 4-12, 4-16, 4-30"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الكونسول ومقاساته وميل وجهه على المجسم، ومكان عجلة الموازنة في منتصف عرضه.",
+   "reason": "الدليل يعدد ما على الكونسول ولا يعطي أبعاده. في صورة اللوحة العجلة أقرب إلى الجانب الأيسر، وعلى المجسم بقيت العجلة ومحدد الوقود في مكانهما السابق على الوسط ورُسم الكونسول حولهما. المأخذ والمدخل والحامل ومقبض القطع والمصباحان لم تُرسم."
+  },
+  {
+   "claim_ar": "طريقة فتح غطاء الكونسول والوصول إلى آلية الموازنة منه.",
+   "reason": "استنتاج من موضع العجلة؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

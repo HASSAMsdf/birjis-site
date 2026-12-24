@@ -424,6 +424,89 @@
 - `perf.sf_roll_light` = 705 ft [IM Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)] v — مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2200 lb، بالشروط نفسها
 - `weight.sf_table_light` = 2200 lb [IM Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)] v — أخف وزن له جدول إقلاع قصير في كتاب المعلومات
 - `im.fairings_gain` = 2 kt [IM Introduction, Performance – Specifications (Continued), NOTE, p. iii (PDF p.4)] v — زيادة تقريبية في السرعة مع الأغطية الانسيابية؛ وباقي أرقام الأداء لا تتغير معها
+- `ex.lead_nut_thread` = 5/8 in [PP Chapter 4, p. 4-8] v — Example: the 5/8-24 ignition lead nut (barrel thread diameter).
+- `ex.lead_nut_wrench` = 3/4 in [PP Chapter 4, p. 4-8] v — Example: wrench size on the 5/8-24 ignition lead nut.
+- `drill.point_angle` = 118 ° [GEN Chapter 11, p. 11-12] v — Twist drill, cutting angle for most drilling, both sides together
+- `drill.lip_clearance` = 12–15 ° [GEN Chapter 11, p. 11-13, Figure 11-19 (and p. 11-17, Figure 11-22)] v — Named 'heel angle' in Figure 11-19; the 'lip clearance (125-135)' label of that figure marks another angle
+- `drill.pilot_from` = 3/16 in [AF Chapter 4, p. 4-19] v — Pilot drilling is recommended for holes of this size and larger
+- `ream.allowance` = 0.003–0.007 in [GEN Chapter 11, p. 11-13] v — How much undersize a hole is drilled before reaming
+- `csk.angle` = 100 ° [GEN Chapter 11, p. 11-14 (also FAA-H-8083-31B p. 4-41)] v — Included angle of the standard countersink
+- `csk.pilot_gap` = 0.002 in [AF Chapter 4, p. 4-41] v — The pilot is about this much smaller than the hole
+- `ex.ohm_r` = 20 Ω [GEN Chapter 12, p. 12-17 (example)] v — مثال الكتاب على قانون أوم: المقاومة
+- `ex.ohm_v1` = 10 V [GEN Chapter 12, p. 12-17 (example)] v — مثال الكتاب على قانون أوم: الجهد الأول
+- `ex.ohm_i1` = 0.5 A [GEN Chapter 12, p. 12-17 (example)] v — مثال الكتاب على قانون أوم: التيار الأول، 10 ÷ 20
+- `ex.ohm_v2` = 60 V [GEN Chapter 12, p. 12-17 (example)] v — مثال الكتاب على قانون أوم: الجهد الثاني
+- `ex.ohm_i2` = 3 A [GEN Chapter 12, p. 12-17 (example)] v — مثال الكتاب على قانون أوم: التيار الثاني، 60 ÷ 20
+- `ex.series_v` = 12 V [GEN Chapter 12, p. 12-34 (example, Figure 12-82)] v — مثال الكتاب على دائرة التوالي: جهد المصدر
+- `ex.series_r1` = 10 Ω [GEN Chapter 12, p. 12-34 (example, Figure 12-82)] v — مثال الكتاب على دائرة التوالي: المقاومة الأولى
+- `ex.series_r2` = 30 Ω [GEN Chapter 12, p. 12-34 (example, Figure 12-82)] v — مثال الكتاب على دائرة التوالي: المقاومة الثانية
+- `ex.series_rt` = 40 Ω [GEN Chapter 12, p. 12-34 (example, Figure 12-82)] v — مثال الكتاب على دائرة التوالي: المجموع، 10 + 30
+- `ex.series_i` = 0.3 A [GEN Chapter 12, p. 12-34 (example, Figure 12-82)] v — مثال الكتاب على دائرة التوالي: التيار، 12 ÷ 40
+- `ex.kvl_a` = 14 V [GEN Chapter 12, p. 12-36 (example, Figure 12-86)] v — مثال الكتاب على قانون كيرشوف: الهبوط الأول
+- `ex.kvl_b` = 10 V [GEN Chapter 12, p. 12-36 (example, Figure 12-86)] v — مثال الكتاب على قانون كيرشوف: الهبوط الثاني
+- `ex.kvl_s` = 24 V [GEN Chapter 12, p. 12-36 (example, Figure 12-86)] v — مثال الكتاب على قانون كيرشوف: جهد المصدر، 14 + 10
+- `ex.lead_cell` = 2 V [GEN Chapter 12, p. 12-89] v — الجهد الاسمي التقريبي لخلية رصاص حمضية واحدة؛ اثنتا عشرة خلية تعطي بطارية 24
+- `ex.par_v` = 30 V [GEN Chapter 12, p. 12-85 (example, open branch in a parallel circuit)] v — مثال الكتاب على التوازي: جهد المصدر
+- `ex.par_r` = 30 Ω [GEN Chapter 12, p. 12-85 (example, open branch in a parallel circuit)] v — مثال الكتاب على التوازي: مقاومة كل فرع من الفروع الثلاثة
+- `ex.par_i` = 1 A [GEN Chapter 12, p. 12-85 (example, open branch in a parallel circuit)] v — مثال الكتاب على التوازي: تيار كل فرع، 30 ÷ 30
+- `ex.par_it` = 3 A [GEN Chapter 12, p. 12-85 (example, open branch in a parallel circuit)] v — مثال الكتاب على التوازي: مجموع التيارات الثلاثة
+- `ex.par_it2` = 2 A [GEN Chapter 12, p. 12-85 (example, open branch in a parallel circuit)] v — مثال الكتاب على التوازي: المجموع بعد قطع فرع
+- `ex.par_rt` = 10 Ω [GEN Chapter 12, p. 12-85 (example, open branch in a parallel circuit)] v — مثال الكتاب على التوازي: المقاومة الكلية، 30 ÷ 3
+- `ex.pow_e` = 300 J [GEN Chapter 12, p. 12-21 (example)] v — مثال الكتاب على القدرة: الطاقة
+- `ex.pow_t` = 10 s [GEN Chapter 12, p. 12-21 (example)] v — مثال الكتاب على القدرة: الزمن
+- `ex.pow_w1` = 30 W [GEN Chapter 12, p. 12-21 (example)] v — مثال الكتاب على القدرة: 300 ÷ 10
+- `ex.pow_v` = 24 V [GEN Chapter 12, p. 12-22 (example)] v — مثال الكتاب على القدرة: الجهد
+- `ex.pow_i` = 2 A [GEN Chapter 12, p. 12-22 (example)] v — مثال الكتاب على القدرة: التيار
+- `ex.pow_w2` = 48 W [GEN Chapter 12, p. 12-22 (example)] v — مثال الكتاب على القدرة: 2 × 24
+- `ex.pow_r1` = 100 Ω [GEN Chapter 12, p. 12-22 (example)] v — مثال الكتاب على مربع التيار: المقاومة
+- `ex.pow_w3` = 400 W [GEN Chapter 12, p. 12-22 (example)] v — مثال الكتاب على مربع التيار: 2 × 2 × 100
+- `ex.pow_r2` = 20 Ω [GEN Chapter 12, p. 12-22 (example)] v — مثال الكتاب على مربع الجهد: المقاومة
+- `ex.pow_w4` = 28.8 W [GEN Chapter 12, p. 12-22 (example)] v — مثال الكتاب على مربع الجهد: 24 × 24 ÷ 20
+- `ex.rc_tau1` = 63 % [GEN Chapter 12, p. 12-50] v — جهد المكثف بعد ثابت زمني واحد، نسبة من جهد المصدر
+- `ex.rc_tau5` = 99 % [GEN Chapter 12, p. 12-50] v — جهد المكثف بعد خمسة ثوابت زمنية تقريباً، نسبة من جهد المصدر
+- `ex.cap_a` = 330 μF [GEN Chapter 12, p. 12-54 (example, capacitors in parallel)] v — مثال الكتاب على التوازي: السعة الأولى
+- `ex.cap_b` = 220 μF [GEN Chapter 12, p. 12-54 (example, capacitors in parallel)] v — مثال الكتاب على التوازي: السعة الثانية
+- `ex.cap_sum` = 550 μF [GEN Chapter 12, p. 12-54 (example, capacitors in parallel)] v — مثال الكتاب على التوازي: المجموع، 330 + 220
+- `ex.diode_drop` = 0.7 V [AF Chapter 11, p. 11-9] v — الجهد التقريبي اللازم ليبدأ التيار الأمامي في ثنائي أشباه الموصلات، ويظهر أيضاً على منحنى الشكل 11-24
+- `ex.ac_rpm2` = 3600 RPM [GEN Chapter 12, p. 12-47] v — مثال الكتاب: مولد بقطبين (زوج واحد)
+- `ex.ac_rpm4` = 1800 RPM [GEN Chapter 12, p. 12-47] v — مثال الكتاب: مولد بأربعة أقطاب (زوجان)
+- `ex.ac_freq` = 60 Hz [GEN Chapter 12, p. 12-47] v — ناتج المثالين: عدد الأزواج ضرب اللفات في الثانية؛ يكتبه الكتاب 60 cps
+- `ex.ac_ratio` = 1.41  [GEN Chapter 12, p. 12-49] v — نسبة الذروة إلى القيمة الفعالة في الموجة الجيبية
+- `ex.ac_eff` = 110 V [GEN Chapter 12, p. 12-49] v — مثال الكتاب للجهد المنزلي، قيمة فعالة
+- `ex.ac_peak` = 155 V [GEN Chapter 12, p. 12-49] v — ذروة المثال نفسه مقرّبة: 110 × 1.41
+- `ex.scope_div` = 10 μs [GEN Chapter 12, p. 12-77] v — مثال راسم الإشارة: زمن الخانة الواحدة
+- `ex.scope_period` = 40 μs [GEN Chapter 12, p. 12-77] v — المثال نفسه: أربع خانات للدورة
+- `ex.scope_freq` = 25 kHz [GEN Chapter 12, p. 12-77] v — المثال نفسه: مقلوب الزمن الدوري
+- `afh.shallow_turn_bank` = 20 ° [AFH Chapter 3, p. 3-12] v — نحو؛ أكبر ميلان يصفه الكتاب بأنه خفيف، وفيه يحاول الاستقرار الجانبي أن يعيد الجناحين إلى الاستواء ببطء
+- `phak.climb_example_angle` = 10 ° [PHAK Chapter 5, p. 5-24] v — زاوية الصعود في مثال الكتاب لحساب جزء الوزن الذي على طول المسار
+- `phak.climb_example_weight` = 17 % [PHAK Chapter 5, p. 5-24] v — نسبة الوزن التي تضاف إلى المقاومة في مثال الصعود نفسه؛ وهي جيب الزاوية المذكورة
+- `afh.flap_drag_knee` = 15 ° [AFH Chapter 12, p. 12-2] v — نحو؛ إلى هذه الزاوية يعطي القلّاب رفعاً في الأكثر ومقاومة قليلة، وبعدها تكبر المقاومة كثيراً
+- `altset.before` = 29.98 inHg [PHAK Chapter 8, Altimeter Operation, p. 8-6] v — مثال الدليل نفسه: ضغط الضبط قبل هبوط ضغط الجو والطائرة واقفة
+- `altset.after` = 29.68 inHg [PHAK Chapter 8, Altimeter Operation, p. 8-6] v — مثال الدليل نفسه: ضغط الضبط بعد الهبوط
+- `altset.rise` = 300 ft [PHAK Chapter 8, Altimeter Operation, p. 8-6] v — نحو؛ زيادة القراءة في مثال الدليل والطائرة واقفة: الفرق بين الضغطين مضروباً في ألف قدم لكل بوصة
+- `altset.tolerance` = 75 ft [PHAK Chapter 8, Instrument Check, p. 8-7] v — أكبر فرق عن ارتفاع المطار الممسوح قبل إرسال الجهاز إلى ورشة مرخّصة؛ ومثله في دليل الطيران بالأجهزة ص 5-5
+- `altex.apt` = 1791 ft [PHAK Chapter 8, Setting the Altimeter, p. 8-5] v — مثال الدليل نفسه: ارتفاع أرض المطار عن سطح البحر
+- `altex.agl` = 800 ft [PHAK Chapter 8, Setting the Altimeter, p. 8-5] v — مثال الدليل نفسه: ارتفاع دائرة المطار فوق الأرض، تقريباً
+- `altex.ind` = 2600 ft [PHAK Chapter 8, Setting the Altimeter, p. 8-5] v — مثال الدليل نفسه: مجموع الرقمين 2591 مقرّباً
+- `altex.lean_above` = 3000 ft [NAV3-IM Section 4, Enroute Climb, p. 4-32] v — ارتفاع ضغطي: الخليط غني تماماً في الصعود حتى هذا الارتفاع، وفوقه يجوز إفقاره
+- `altex.field` = 5048 ft [PHAK Chapter 8, Types of Altitude, p. 8-7] v — مثال الدليل نفسه: ارتفاع المطار عن سطح البحر
+- `altex.temp_std` = 5 °C [PHAK Chapter 8, Types of Altitude, p. 8-7] v — مثال الدليل نفسه: الحرارة القياسية عند ذلك الارتفاع
+- `altex.temp_hot` = 30 °C [PHAK Chapter 8, Types of Altitude, p. 8-7] v — مثال الدليل نفسه: يوم حار
+- `altex.da_hot` = 7855 ft [PHAK Chapter 8, Types of Altitude, p. 8-7] v — مثال الدليل نفسه: الارتفاع الكثافي في اليوم الحار؛ أُعيد حسابه بمعادلة الجو القياسي فكان قريباً جداً
+- `altex.temp_cold` = -25 °C [PHAK Chapter 8, Types of Altitude, p. 8-7] v — مثال الدليل نفسه: يوم بارد جداً
+- `altex.da_cold` = 1232 ft [PHAK Chapter 8, Types of Altitude, p. 8-7] v — مثال الدليل نفسه: الارتفاع الكثافي في اليوم البارد؛ أُعيد حسابه بمعادلة الجو القياسي فكان قريباً جداً
+- `vsi.alt_error` = 100 ft [IFH Chapter 7, Vertical Speed Indicator (VSI), p. 7-5] v — مثال الدليل نفسه: مقدار الخروج عن الارتفاع المطلوب
+- `vsi.return_rate` = 200 ft/min [IFH Chapter 7, Vertical Speed Indicator (VSI), p. 7-5] v — مثال الدليل نفسه: معدل الرجوع، تقريباً ضعف الخطأ؛ والمثال نفسه في الصفحة 6-6
+- `vsi.digits_above` = 100 ft/min [NAV3-IM Section 7, Vertical Speed Indicator, p. 7-19] v — المعدل الذي يجب تجاوزه صعوداً أو نزولاً حتى تظهر الأرقام داخل المؤشر على الشاشة
+- `phak.earth_rate` = 15 ° [PHAK Chapter 8, Heading Indicator, p. 8-20] v — دوران الأرض في كل ساعة، وهو الخطأ الذي قد يظهر في مؤشر الاتجاه بعد ساعة؛ والرقم نفسه في IFH p. 5-20.
+- `phak.turn_rule_base` = 15 ° [PHAK Chapter 8, Southerly Turning Errors, p. 8-26] v — الجزء الثابت من القاعدة التقريبية لتصحيح خطأ الدوران في البوصلة (15 درجة ونصف خط العرض).
+- `phak.turn_rule_lat` = 30 ° [PHAK Chapter 8, Southerly Turning Errors, p. 8-26] v — خط العرض في مثال الدليل.
+- `phak.turn_rule_sum` = 30 ° [PHAK Chapter 8, Southerly Turning Errors, p. 8-26] v — ناتج المثال: 15 + 15 = 30. الصفحة المقابلة في IFH (5-13) تطبعه خطأ «15° + 15° + 30°».
+- `phak.trend_time` = 6 s [PHAK Chapter 8, Trend Vectors, p. 8-14] v — مدة التوقع التي يحسبها حاسوب بيانات الهواء. وتذكر IFH p. 6-26 أن بعض الطائرات تستعمل عشر ثوانٍ.
+- `ifh.trend_vs` = 1500 ft/min [IFH Chapter 6, Figure 6-37 (example), p. 6-26] v — معدل الصعود في مثال الدليل لسهم الارتفاع.
+- `ifh.trend_rise` = 150 ft [IFH Chapter 6, Figure 6-37 (example), p. 6-26] v — ناتج المثال: 1500 ÷ 60 × 6 = 150.
+- `phak.wind_right_of_surface` = 20–40 ° [PHAK Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12] v — القاعدة التقريبية: مقدار انحراف الريح على ارتفاع نحو 2000 قدم فوق سطح الأرض إلى يمين ريح السطح.
+- `phak.wind_right_height` = 2000 ft [PHAK Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12] v — الارتفاع فوق سطح الأرض الذي تصح عنده القاعدة التقريبية لانحراف الريح.
 - `o320.power` = 160 hp [W172 Variants: 172N and 172P (verify)] n — القدرة المقننة لمحرك O-320 في طرازي 172N و172P (O-320-H2AD في 172N وO-320-D2J في 172P حسب بحث سابق)؛ تحقق في TCDS 3A12 وPOH الطراز، ولا تنطبق على طائرات معدّلة بشهادة نوع إضافية
 - `reg.pax_currency_days` = 90 days [CFR61 61.57(a)] n — المدة السابقة التي تُعدّ فيها الإقلاعات والهبوطات لحداثة حمل الركاب؛ من الذاكرة: تحقق في eCFR
 - `reg.pax_currency_landings` = 3  [CFR61 61.57(a)(b)] n — عدد الإقلاعات والهبوطات المطلوبة لحداثة حمل الركاب نهاراً، والعدد نفسه ليلاً حتى التوقف الكامل؛ من الذاكرة: تحقق في eCFR
@@ -496,6 +579,8 @@
 - `PRIOR` | facts | بحث سابق مذكور في برومبت المالك (docs/BRIEF.md) بلا مرجع منشور
 - `CFR61` | us-gov | 14 CFR Part 61 — Certification: Pilots, Flight Instructors, and Ground Instructors
 - `CFR91` | us-gov | 14 CFR Part 91 — General Operating and Flight Rules
+- `SAFO10016` | us-gov | SAFO 10016 — Missing or Improper Seat Stops in Cessna Models (8/26/10)
+- `SAFO09002` | us-gov | SAFO 09002 — In-flight slippage of pilot and co-pilot seats (legacy single-engine models; AD 87-20-03 R2) (1/27/09)
 
 ## المصطلحات (id | عربي | English)
 
@@ -1104,6 +1189,103 @@
 - `wire_gauge` | مقياس السلك المدوّر | Round wire gauge
 - `small_hole_gauge` | مقياس الثقوب الصغيرة | Small-hole gauge
 - `telescoping_gauge` | المقياس التلسكوبي | Telescoping gauge
+- `open_end_wrench` | المفتاح المفتوح | Open-end wrench
+- `box_end_wrench` | المفتاح الحلقي | Box-end wrench
+- `combination_wrench` | المفتاح المركّب | Combination wrench
+- `socket_wrench` | اللقمة | Socket (wrench)
+- `ratchet_handle` | مقبض السقاطة | Ratchet handle
+- `adjustable_wrench` | المفتاح القابل للضبط | Adjustable wrench
+- `flare_nut_wrench` | مفتاح صواميل الأنابيب | Flare nut wrench
+- `common_screwdriver` | المفك العادي | Common (flat-blade) screwdriver
+- `phillips_recess` | شكل فيليبس | Phillips recess
+- `reed_prince_recess` | شكل ريد وبرنس | Reed & Prince recess
+- `offset_screwdriver` | المفك المنحني | Offset screwdriver
+- `quick_release_fastener` | المثبت السريع | Quick-release fastener (turn lock fastener)
+- `slip_clutch` | القابض الانزلاقي | Slip clutch
+- `needle_nose_pliers` | الزردية الإبرية | Needle-nose pliers
+- `duckbill_pliers` | زردية منقار البط | Duckbill pliers
+- `roundnose_pliers` | الزردية مدوّرة الفكين | Roundnose pliers
+- `diagonal_cutters` | القاطعة المائلة | Diagonal cutters (dikes)
+- `safety_wire_pliers` | زردية سلك الأمان | Safety-wire pliers (wire twister)
+- `ball_peen_hammer` | المطرقة كروية الظهر | Ball-peen hammer
+- `soft_faced_hammer` | المطرقة لينة الوجه | Soft-faced hammer
+- `mallet` | المدقة | Mallet
+- `prick_punch` | سنبك التخطيط | Prick punch
+- `center_punch` | سنبك المركز | Center punch
+- `drive_punch` | السنبك المخروطي | Drive punch (tapered or starting punch)
+- `pin_punch` | السنبك المستقيم | Pin punch (drift punch)
+- `soft_drift` | الطارد | Drift (non-metallic)
+- `twist_drill` | الريشة الحلزونية | Twist drill
+- `drill_flute` | الأخدود الحلزوني | Flute
+- `chip_swarf` | الرايش | Chips
+- `pilot_hole` | الثقب الدليلي | Pilot hole
+- `drill_stop` | وقّاف الريشة | Drill stop
+- `reamer` | موسّع الثقوب | Reamer
+- `reaming` | التوسيع | Reaming
+- `microstop_countersink` | المخوش ذو الوقّاف | Microstop countersink
+- `countersink_pilot` | دليل المخوش | Pilot (of a countersink)
+- `knife_edge` | الحافة كالسكين | Knife edge
+- `hand_file` | المبرد | File
+- `drawfiling` | البرادة بالعرض | Drawfiling
+- `file_card` | فرشاة المبرد | File card
+- `safe_edge` | الحافة الآمنة | Safe edge
+- `thread_tap` | ذكر القلاووظ | Tap
+- `thread_die` | كفة القلاووظ | Die (threading)
+- `taper_tap` | الذكر طويل الشطف | Taper tap
+- `bottoming_tap` | الذكر بلا شطف | Bottoming tap
+- `cleanout_tap` | ذكر التنظيف | Spark plug bushing cleanout tap
+- `thread_insert` | الوليجة السلكية | Wire thread insert
+- `threaded_bushing` | الجلبة | Bushing (threaded)
+- `tool_control` | ضبط العدد | Tool control
+- `shadow_board` | لوحة الظلال | Shadow board
+- `consumables` | المواد المستهلكة | Consumables
+- `electric_charge` | الشحنة الكهربائية | Electric charge
+- `free_electron` | الإلكترون الحر | Free electron
+- `conductor` | المادة الموصلة | Conductor (of electricity)
+- `insulator` | المادة العازلة | Insulator (of electricity)
+- `voltage` | الجهد | Voltage (electromotive force, potential difference)
+- `electric_current` | التيار الكهربائي | Electric current
+- `closed_circuit` | الدائرة المغلقة | Closed (complete) circuit
+- `conventional_current` | التيار الاصطلاحي | Conventional current (from positive to negative)
+- `direct_current` | التيار المستمر | Direct current (DC)
+- `electrical_resistance` | المقاومة الكهربائية | Electrical resistance
+- `ohms_law` | قانون أوم | Ohm's law
+- `american_wire_gauge` | مقاس السلك الأمريكي | American wire gauge (AWG)
+- `ohmmeter` | مقياس المقاومة | Ohmmeter
+- `series_circuit` | دائرة التوالي | Series circuit
+- `kirchhoff_voltage_law` | قانون كيرشوف للجهد | Kirchhoff's voltage law
+- `open_circuit` | الدائرة المفتوحة | Open circuit (a break in the path)
+- `parallel_circuit` | دائرة التوازي | Parallel circuit
+- `kirchhoff_current_law` | قانون كيرشوف للتيار | Kirchhoff's current law
+- `short_circuit` | دائرة القصر | Short circuit
+- `electric_power` | القدرة الكهربائية | Electric power
+- `magnetic_field` | المجال المغناطيسي | Magnetic field
+- `magnetic_pole` | القطب المغناطيسي | Magnetic pole
+- `electromagnet` | المغناطيس الكهربائي | Electromagnet
+- `solenoid` | الملف اللولبي | Solenoid
+- `residual_magnetism` | المغناطيسية المتبقية | Residual magnetism
+- `electromagnetic_induction` | الحث الكهرومغناطيسي | Electromagnetic induction
+- `induced_voltage` | الجهد المستحث | Induced voltage
+- `lenz_law` | قانون لنز | Lenz's law
+- `self_induction` | الحث الذاتي | Self-induction
+- `capacitor` | المكثف | Capacitor
+- `dielectric` | العازل الكهربائي | Dielectric
+- `capacitance` | السعة | Capacitance
+- `time_constant` | الثابت الزمني | Time constant
+- `diode` | الثنائي | Diode
+- `forward_bias` | الانحياز الأمامي | Forward bias
+- `reverse_bias` | الانحياز العكسي | Reverse bias
+- `zener_diode` | ثنائي زينر | Zener diode
+- `alternating_current` | التيار المتناوب | Alternating current (AC)
+- `sine_wave` | الموجة الجيبية | Sine wave
+- `ac_cycle` | الدورة | Cycle
+- `frequency` | التردد | Frequency
+- `period` | الزمن الدوري | Period
+- `peak_value` | قيمة الذروة | Peak value
+- `effective_value` | القيمة الفعّالة | Effective value (RMS)
+- `phase_difference` | فرق الطور | Phase difference
+- `three_phase` | ثلاثي الطور | Three-phase
+- `oscilloscope` | راسم الإشارة | Oscilloscope
 - `private_pilot_certificate` | شهادة الطيار الخاص | Private pilot certificate
 - `pilot_in_command` | قائد الطائرة | Pilot in command (PIC)
 - `category_class_rating` | تأهيل الفئة والصنف | Category and class rating
@@ -1641,6 +1823,37 @@
 - `taper` | التضيّق | Taper
 - `aspect_ratio` | نسبة الباع إلى الوتر | Aspect ratio
 - `washout` | التواء الجناح | Washout
+- `keel_effect` | أثر الجانب | Keel effect
+- `dutch_roll` | التمايل الهولندي | Dutch roll
+- `plain_flap` | القلّاب البسيط | Plain flap
+- `split_flap` | القلّاب المنشقّ | Split flap
+- `fowler_flap` | قلّاب فاولر | Fowler flap
+- `balance_tab` | اللسان المعادل | Balance tab
+- `anti_servo_tab` | اللسان المعاكس | Anti-servo tab
+- `servo_tab` | اللسان المؤازر | Servo tab
+- `ground_adjustable_tab` | اللسان المضبوط على الأرض | Ground-adjustable tab
+- `adjustable_stabilizer` | المثبت القابل للضبط | Adjustable stabilizer
+- `stabilator` | الذيل المتحرك كله | Stabilator
+- `standard_datum_plane` | مستوى الضغط القياسي | Standard datum plane (SDP)
+- `indicated_altitude` | الارتفاع المبين | Indicated altitude
+- `vsi_trend` | الميل | Trend (vertical speed)
+- `vsi_rate` | المعدل (معدل الصعود أو النزول) | Rate of climb or descent
+- `vsi_lag` | التأخر | Lag (of an instrument)
+- `calibrated_leak` | فتحة معايرة | Calibrated leak (restricted orifice)
+- `gyroscope` | جيروسكوب | Gyroscope
+- `turn_and_slip_indicator` | مؤشر الانعطاف والانزلاق | Turn-and-slip indicator
+- `inclinometer` | مؤشر الميلان | Inclinometer (the ball)
+- `gimbal` | حلقة التعليق | Gimbal
+- `magnetic_dip` | الميل المغناطيسي | Magnetic dip
+- `outside_air_temperature` | حرارة الهواء الخارجي | Outside air temperature (OAT)
+- `temperature_probe` | مجس الحرارة | Temperature probe
+- `temperature_inversion` | الانقلاب الحراري | Temperature inversion
+- `tachometer` | عداد الدورات | Tachometer
+- `airspeed_tape` | شريط السرعة | Airspeed tape
+- `thermal` | التيار الحراري الصاعد | Thermal
+- `land_breeze` | نسيم البر | Land breeze
+- `ridge` | امتداد المرتفع | Ridge
+- `trough` | الأخدود الجوي | Trough
 
 ## القطع (id | عربي) — من content/catalog/parts.json
 
@@ -1809,8 +2022,6 @@
 - `beacon_light` الضوء الأحمر الوامض
 - `tail_light` ضوء الذيل الأبيض
 - `tail_static_wicks` فتائل تفريغ الشحنة على الذيل
-- `tailcone_cap` غطاء مؤخرة الجسم
-- `stabilizer_fairing` الغطاء الانسيابي بين المثبت والجسم
 - `pilot_seat` مقعد الطيار
 - `front_passenger_seat` مقعد الراكب الأمامي
 - `rear_seat` المقعد الخلفي
@@ -1821,6 +2032,42 @@
 - `seat_rail_stop` مصد سكة المقعد
 - `belt_buckle` إبزيم حزام الأمان
 - `inertia_reel` بكرة حزام الكتف
+- `gps_antenna` هوائي GPS
+- `transponder_antenna` هوائي جهاز المستجيب
+- `marker_antenna` هوائي منارات العلامة
+- `elt_antenna` هوائي جهاز تحديد موقع الطوارئ
+- `oat_probe` مجس حرارة الهواء الخارجي
+- `static_port` الفتحة الساكنة
+- `tail_tiedown_ring` حلقة ربط الذيل
+- `data_plate` لوحة بيانات الطائرة
+- `registration_marks` علامات التسجيل
+- `cabin_step` درجة الصعود إلى المقصورة
+- `fuel_selector_drain` تصريف منتقي الوقود
+- `strainer_drain` تصريف مصفاة الوقود
+- `nose_strut_valve` صمام هواء دعامة الأنف
+- `torque_links` ذراعا منع الدوران
+- `tow_bar_pins` نقطتا تثبيت قضيب السحب
+- `nose_axle` محور العجلة الأمامية
+- `nose_wheel_fairing` الغطاء الانسيابي للعجلة الأمامية
+- `door_handle_interior` مقبض الباب الداخلي
+- `window_latch` مزلاج نافذة الباب
+- `sun_visor` حاجب الشمس
+- `headliner` بطانة السقف
+- `floor_panel` لوح أرضية المقصورة
+- `overhead_vent` فتحة الهواء العلوية
+- `dome_light` ضوء سقف المقصورة
+- `fire_extinguisher` مطفأة المقصورة
+- `baggage_net` شبكة الأمتعة
+- `instrument_panel` لوحة الأجهزة
+- `glareshield` حاجب الوهج
+- `center_pedestal` الكونسول الأوسط
+- `pfd_screen` شاشة الطيران الرئيسية
+- `mfd_screen` الشاشة متعددة الوظائف
+- `standby_indicator` مؤشر الوضعية الاحتياطي
+- `magnetic_compass` البوصلة المغناطيسية
+- `audio_panel` لوحة الصوت
+- `throttle_control` ذراع الخانق
+- `mixture_control` ذراع الخليط
 
 ## نقاط القمرة (الملحق D، استخدم المعرفات الإنجليزية الصغيرة فقط)
 

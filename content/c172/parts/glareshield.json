@@ -1,0 +1,100 @@
+{
+ "id": "glareshield",
+ "no": 216,
+ "section": 1,
+ "group": "T",
+ "ata": "31",
+ "name_ar": "حاجب الوهج",
+ "name_en": "Glareshield",
+ "function_ar": "رف داكن فوق لوحة الأجهزة يبرز نحو الطيار، فيقلل انعكاس ضوء الشاشات والأجهزة على الزجاج الأمامي.",
+ "function_en": "A dark shelf above the instrument panel that projects toward the pilot and limits the reflection of the displays and lighted instruments on the windshield.",
+ "description_ar": "حاجب الوهج (Glareshield, ATA 31) هو السطح الداكن المبطن الممتد فوق لوحة الأجهزة من أسفل الزجاج الأمامي حتى يتجاوز وجه اللوحة نحو الطيار. الشاشات والمفاتيح المضاءة ترسل ضوءها في كل اتجاه، ولو وصل هذا الضوء إلى الزجاج المائل لانعكس في عين الطيار صورة ثانية فوق المنظر الخارجي، وأسوأ ما يكون ذلك ليلاً. البروز فوق اللوحة يقطع طريق الضوء إلى الزجاج، ولونه الداكن غير اللامع يقلل ما يعكسه هو نفسه من ضوء الشمس. وفيه في 172S ذات الشاشات منفذ لهواء تبريد الإلكترونيات: مروحة أمام اللوحة تسحب الهواء الدافئ من خلفها وتدفعه إلى أعلى عند باطن الزجاج، ولهذا تطلب إجراءات الطوارئ عند ظهور تنبيه تبريد الشاشات أن يتحسس الطيار الهواء الخارج من ذلك المنفذ. مثال من المقصورة: خريطة ورقية فاتحة اللون متروكة فوق الحاجب تظهر كلها منعكسة على الزجاج، وتغطي جزءاً من السماء الذي يبحث فيه الطيار عن الطائرات الأخرى.",
+ "description_en": "The glareshield (ATA 31) is the dark padded surface that runs above the instrument panel from the foot of the windshield until it passes the face of the panel toward the pilot. The displays and the lighted switches send their light in every direction. If that light reached the sloping windshield, it would be reflected into the pilot's eyes as a second picture on top of the outside view, and this is worst at night. The part that projects over the panel blocks the path of the light to the windshield, and its dark, dull color reduces the sunlight that the shield itself reflects. On a 172S with displays, it also has an opening for the avionics cooling air: a fan forward of the panel draws warm air from behind it and sends it up at the inside of the windshield. That is why, when a display cooling annunciation appears, the emergency procedure has the pilot feel for air coming from that opening. A cabin example: a light-colored paper chart left on the shield appears reflected on the windshield and covers part of the sky where the pilot is looking for other aircraft.",
+ "location_ar": "فوق لوحة الأجهزة مباشرة، من أسفل الزجاج الأمامي إلى ما بعد وجه اللوحة نحو المقعدين، بعرض المقصورة.",
+ "location_en": "Directly above the instrument panel, from the foot of the windshield to just past the face of the panel toward the seats, across the width of the cabin.",
+ "mesh_nodes": [
+  "glareshield"
+ ],
+ "camera": {
+  "pos": [
+   1.81,
+   2.19,
+   -1.19
+  ],
+  "target": [
+   0.94,
+   1.48,
+   0
+  ]
+ },
+ "explode": [
+  -0.28,
+  0.14,
+  0
+ ],
+ "inspection_ar": [
+  "افحص تثبيت الحاجب على طول حافته: لا برغي ناقص ولا جزء مرتخٍ يهتز أو يسقط على الأجهزة.",
+  "افحص سطحه بحثاً عن التشقق والالتواء والتقشر من الشمس، وعن أي بقعة صارت لامعة تعكس الضوء.",
+  "تأكد أن منفذ هواء تبريد الإلكترونيات فيه مفتوح نظيف لا يغطيه شيء.",
+  "لا تترك فوقه أداة أو برغياً بعد العمل خلف اللوحة؛ الأدوات والمعدات السائبة من أول ما يُبحث عنه في فحص المقصورة."
+ ],
+ "inspection_en": [
+  "Check the attachment of the shield along its edge: no missing screw and no loose part that can vibrate or fall on the instruments.",
+  "Check its surface for cracks, warping and peeling from the sun, and for any spot that has become shiny and reflects light.",
+  "Make sure the opening for the avionics cooling air is open and clean, with nothing covering it.",
+  "Leave no tool or screw on it after working behind the panel; loose equipment is one of the first things to look for in a cabin inspection."
+ ],
+ "pilot_notes_ar": [
+  "لا تضع فوقه خرائط أو نظارات أو هاتفاً: تنعكس على الزجاج، وقد تغطي منفذ التبريد، وتتحرك مع الاضطراب.",
+  "إن رأيت انعكاساً على الزجاج ليلاً فخفّف إضاءة الشاشات والمقصورة أولاً.",
+  "عند تنبيه تبريد الشاشات اتبع قائمة الطوارئ في POH، ومنها تحسس الهواء الخارج من منفذ الحاجب."
+ ],
+ "pilot_notes_en": [
+  "Do not put charts, glasses or a phone on it: they reflect on the windshield, may cover the cooling opening, and move in turbulence.",
+  "If you see a reflection on the windshield at night, first turn down the display and cabin lighting.",
+  "When a display cooling annunciation appears, follow the emergency checklist in the POH, which includes feeling for air from the opening in the shield."
+ ],
+ "related": [
+  "instrument_panel",
+  "windshield",
+  "defroster_outlets",
+  "g1000_displays_gi275",
+  "magnetic_compass"
+ ],
+ "lessons": [
+  "E012",
+  "P068",
+  "P093",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-9, 7-66; Section 3, p. 3-20"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 8, Section 1, p. 8-1-11, item j.2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list, p. 6-20 (padded glareshield)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل منفذ هواء التبريد ومكانه على الحاجب.",
+   "reason": "الدليل يذكر الهواء الخارج من شبكة على الحاجب ولا يحدد مكانها؛ لذلك لم تُرسم على المجسم."
+  },
+  {
+   "claim_ar": "خامة بطانة الحاجب ولونه غير اللامع في 172S.",
+   "reason": "قائمة معدات 172S تسميه حاجباً مبطناً ولا تذكر الخامة ولا اللون؛ اللون الداكن غير اللامع من صورة اللوحة ومن وصف عام للوحات الأجهزة."
+  }
+ ]
+}

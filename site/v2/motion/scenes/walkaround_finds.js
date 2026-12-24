@@ -20,7 +20,7 @@ export default {
   labels: { "مرّت ساعة": "One hour later", "قفل أدوات التحكم": "Control lock", "رباط الذيل": "Tail tie-down", "غطاء الوقود مفتوح": "Fuel cap open", "عش": "Nest", "غطاء أنبوب بيتو": "Pitot cover" },
   facts: [],
   view(p, C) { const i = now(p), v = V[i], f = fix(p, i), w = i === 2 ? 0.4 * seg(loc(p, 2), 0.8, 0.86) * Math.sin(loc(p, 2) * 60) : 0, o = { cam: { fit: v[1], side: v[6], dir: dirOf(p, i), k: v[5], fov: 28, key: "s" + (i % 6) }, anim: { rudder: 0.5 + w, elevator: 0.5 - w } };
-    if (i === 1) { o.only = ["control_wheel", "control_lock", "g1000_displays_gi275", "ignition_switch", "master_avionics_switches"]; o.glow = { control_lock: C.accent }; o.move = { control_lock: [-0.24 * f, 0.05 * f, 0] }; }
+    if (i === 1) { o.only = ["instrument_panel", "glareshield", "control_wheel", "control_lock", "g1000_displays_gi275", "ignition_switch", "master_avionics_switches"]; o.glow = { control_lock: C.accent }; o.move = { control_lock: [-0.24 * f, 0.05 * f, 0] }; }
     return o; },
   over(g, W, H, p, C, env) {
     const A = rect(W, H), z = z1(W, H), T = tags(g, W, H, C, env), i = now(p), P = proj(A, V[i], dirOf(p, i)), f = fix(p, i), wide = A[2] < W, c = C.accent, open = f < 0.4, R = (q, r) => { disc(g, ...q, r, null, c, 2.6); T.keep([q[0] - r, q[1] - r, 2 * r, 2 * r]); }, U = (q, a, b) => Math.hypot(P(...a)[0] - P(...b)[0], P(...a)[1] - P(...b)[1]);

@@ -1,0 +1,105 @@
+{
+ "id": "instrument_panel",
+ "no": 215,
+ "section": 1,
+ "group": "T",
+ "ata": "31",
+ "name_ar": "لوحة الأجهزة",
+ "name_en": "Instrument panel",
+ "function_ar": "لوح معدني أمام المقعدين يحمل الشاشات والأجهزة الاحتياطية ومفاتيح الطائرة وأذرع المحرك في مكان واحد أمام نظر الطيار.",
+ "function_en": "A metal panel in front of the two seats that holds the displays, the standby instruments, the switches and the engine controls together in the pilot's view.",
+ "description_ar": "لوحة الأجهزة (Instrument panel, ATA 31) في 172S من المعدن كلها، ومركّبة على أقسام، فيفك الفني قسماً ويصل إلى ما خلفه دون فك اللوحة كاملة. تُقسم بالنظر إلى ثلاثة أجزاء. الجزء الأيسر أمام الطيار: في وسطه شاشة الطيران الرئيسية، وتحتها المفاتيح الكهربائية ثم قواطع الدائرة عند الحافة السفلى. الجزء الأوسط: لوحة الصوت، وإلى يمينها الشاشة متعددة الوظائف، وتحتهما الأجهزة الاحتياطية، ثم ذراعا الخانق والخليط، ومفتاح القلابات ومؤشرها في أسفل اليمين. الجزء الأيمن أمام الراكب: مفتاح جهاز تحديد موقع الطوارئ وعداد ساعات المحرك. فوق اللوحة حاجب الوهج، وتحت وسطها الكونسول الأوسط. في الطائرات عموماً تُصنع اللوحة من صفائح سبيكة ألومنيوم وتُطلى بلون داكن لا يلمع، وكثيراً ما تُحمل على عوازل اهتزاز، وعندها تصلها بالهيكل شرائط ربط كهربائي لأن المطاط يعزلها. مثال من الورشة: جهاز يهتز وحده يعني غالباً تثبيته هو، أما اهتزاز اللوحة كلها فيوجه البحث إلى حواملها.",
+ "description_en": "The instrument panel (ATA 31) of the 172S is all metal and is installed in sections, so a technician can remove one section and reach what is behind it without taking out the whole panel. It has three areas. The left area, in front of the pilot, has the primary flight display in its middle, the electrical switches below it, and the circuit breakers along the lower edge. The center area has the audio panel, with the multifunction display to its right, the standby instruments below them, then the throttle and mixture controls, and the flap switch and indicator at the lower right. The right area, in front of the passenger, has the emergency locator transmitter switch and the engine hour meter. Above the panel is the glareshield, and below its center is the center pedestal. On airplanes in general, the panel is made of aluminum alloy sheet, painted a dark color that does not shine, and is often carried on shock mounts; bonding straps then connect it to the structure, because the rubber insulates it. A shop example: one instrument shaking alone usually points to its own mounting; if the whole panel shakes, look at its supports.",
+ "location_ar": "في مقدمة المقصورة بعرضها، أمام المقعدين الأماميين وخلف جدار النار، تحت حاجب الوهج وفوق الكونسول الأوسط.",
+ "location_en": "Across the front of the cabin, ahead of the two front seats and behind the firewall, below the glareshield and above the center pedestal.",
+ "mesh_nodes": [
+  "instrument_panel"
+ ],
+ "camera": {
+  "pos": [
+   2.12,
+   2.18,
+   -1.85
+  ],
+  "target": [
+   0.76,
+   1.07,
+   0
+  ]
+ },
+ "explode": [
+  -0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص حالة الأجهزة وتثبيتها وعلاماتها، وعملها حيث أمكن؛ هذا نص بند الأجهزة في مجموعة المقصورة في الملحق D من Part 43.",
+  "تأكد أن براغي أقسام اللوحة كلها موجودة ومشدودة، وأن لا قسم مشقوق أو منحنٍ عند الثقوب.",
+  "إن كانت اللوحة على عوازل اهتزاز فافحصها بحثاً عن الارتخاء والتشقق وتلف المطاط، وتأكد أن اللوحة تتحرك بحرية ولا تضرب الهيكل.",
+  "افحص شرائط الربط الكهربائي بين اللوحة والهيكل: موجودة، نظيفة عند طرفيها، غير مقطوعة.",
+  "خلف اللوحة افحص الأسلاك والأنابيب: مثبتة، لا تحتك بحافة معدنية، ولا تعيق حركة عمود المقود أو الأذرع."
+ ],
+ "inspection_en": [
+  "Check the instruments for condition, mounting and markings, and for operation where practicable; this is the instruments item of the cabin group in Appendix D to Part 43.",
+  "Make sure all the screws of the panel sections are present and tight, and that no section is cracked or bent at the holes.",
+  "If the panel is on shock mounts, inspect them for looseness, cracks and deteriorated rubber, and make sure the panel moves freely and does not strike the structure.",
+  "Check the bonding straps between the panel and the structure: present, clean at both ends, and not broken.",
+  "Behind the panel, check the wiring and tubing: secured, not rubbing on a metal edge, and not in the way of the control wheel shaft or the engine controls."
+ ],
+ "pilot_notes_ar": [
+  "قبل أول طلعة اجلس في المقعد وتعلّم مكان كل مفتاح حتى تصل إليه يدك دون بحث.",
+  "رتّب نظرك على اللوحة: شاشة الطيران أولاً، ثم مؤشرات المحرك، ثم الأجهزة الاحتياطية للمقارنة.",
+  "أبلغ الصيانة عن أي قسم يهتز أو برغي ناقص أو جهاز مرتخٍ في مكانه."
+ ],
+ "pilot_notes_en": [
+  "Before your first flight, sit in the seat and learn where each switch is, so that your hand reaches it without searching.",
+  "Give your scan of the panel an order: the flight display first, then the engine indications, then the standby instruments for comparison.",
+  "Report to maintenance any section that vibrates, any missing screw, or any instrument that is loose in its place."
+ ],
+ "related": [
+  "fuselage",
+  "glareshield",
+  "g1000_displays_gi275",
+  "center_pedestal",
+  "audio_panel",
+  "throttle_control",
+  "mixture_control",
+  "control_wheel"
+ ],
+ "lessons": [
+  "E012",
+  "E096",
+  "P071",
+  "P030"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-9 to 7-14 and Figure 7-2"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-77 to 10-78"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, Part 43 Appendix D (c)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حمل لوحة أجهزة 172S نفسها على عوازل اهتزاز وشرائط ربط كهربائي.",
+   "reason": "كتاب هيكل الطائرة يصفها للطائرات عموماً، ودليل 172S لا يذكر طريقة تعليق اللوحة؛ النص يقول «في الطائرات عموماً» ويُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "موضع مجموعة الأجهزة الاحتياطية تحت لوحة الصوت.",
+   "reason": "هذا موضعها في دليل NAV III (2005/2006) ذي الأجهزة الاحتياطية الميكانيكية؛ موضع جهاز GI 275 في الطائرات الأحدث غير مذكور في مصدر عام لدينا."
+  }
+ ]
+}

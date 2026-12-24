@@ -1,0 +1,106 @@
+{
+ "id": "throttle_control",
+ "no": 223,
+ "section": 1,
+ "group": "T",
+ "ata": "76",
+ "name_ar": "ذراع الخانق",
+ "name_en": "Throttle control",
+ "function_ar": "ذراع يُدفع إلى الأمام ليفتح الخانق فتزيد قدرة المحرك، ويُسحب إلى الخلف ليغلقه فتنقص.",
+ "function_en": "A control pushed forward to open the throttle and increase engine power, and pulled back to close it and reduce power.",
+ "description_ar": "ذراع الخانق (Throttle control, ATA 76) مقبض مستدير على ساق يخرج من أسفل وسط اللوحة. يدفعه الطيار إلى الأمام فينفتح الخانق ويدخل المحرك هواء أكثر، ومعه وقود أكثر، فتزيد القدرة. ويسحبه إلى الخلف فتقل، وآخر حركته للخلف سرعة التباطؤ لا إيقاف المحرك. ومروحة 172S ثابتة الخطوة، فتظهر حركة الخانق مباشرة على عداد الدورات. وعند قاعدة الساق حلقة مخرشة هي قفل الاحتكاك: تُدار مع عقارب الساعة فتشد على الساق وتمنع الخانق من التراجع وحده بالاهتزاز، وتُدار عكسها فتخف. وتُشد بعد بلوغ القدرة الكاملة في الإقلاع، ويُعاد ضبطها كلما احتاج الطيار. على المجسم رُسم المقبض مسحوباً إلى الخلف كما تُترك الطائرة بعد إيقافها. مثال: لاحظ طالب أن الدورات تنقص ببطء في الصعود دون أن يلمس شيئاً. لم يكن العطل في المحرك، بل كان قفل الاحتكاك مرتخياً فعاد الخانق قليلاً.",
+ "description_en": "The throttle control (ATA 76) is a round knob on a shaft that comes out of the lower center of the panel. The pilot pushes it forward, the throttle opens, and more air enters the engine with more fuel, so power increases. Pulling it back reduces power, and the end of its rearward travel is idle speed, not engine shutdown. The 172S propeller has a fixed pitch, so a throttle movement shows directly on the tachometer. At the base of the shaft is a knurled ring, the friction lock: turning it clockwise tightens it on the shaft and keeps the throttle from creeping back with vibration, and turning it the other way loosens it. It is tightened after full power is reached on takeoff, and adjusted again whenever the pilot needs it. On the model, the knob is drawn pulled back, as the airplane is left after shutdown. An example: a student saw the engine speed slowly decrease in the climb without touching anything. The fault was not in the engine; the friction lock was loose, and the throttle had moved back a little.",
+ "location_ar": "في أسفل الجزء الأوسط من لوحة الأجهزة، فوق الكونسول الأوسط، إلى يسار ذراع الخليط.",
+ "location_en": "In the lower center area of the instrument panel, above the center pedestal, to the left of the mixture control.",
+ "mesh_nodes": [
+  "throttle_control"
+ ],
+ "camera": {
+  "pos": [
+   0.55,
+   1.23,
+   0.22
+  ],
+  "target": [
+   0.86,
+   1.09,
+   -0.01
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  -0.03
+ ],
+ "inspection_ar": [
+  "حرك الذراع على مداه كله والمحرك متوقف: حركة ناعمة بلا تعلق ولا لعب زائد.",
+  "تأكد مع زميل عند المحرك أن ذراع الخانق على وحدة الوقود يبلغ حدّيه حين يبلغ المقبض آخر حركته في الاتجاهين.",
+  "شد قفل الاحتكاك وجرب: يثبت المقبض في مكانه، ثم أرخه فيتحرر تماماً.",
+  "افحص تثبيت الذراع في اللوحة ومسار السلك عبر جدار النار: لا انحناء حاد ولا احتكاك ولا قرب من العادم.",
+  "افحص الطرف عند المحرك: الوصلة والبرغي ووسيلة تأمينه؛ بند أذرع المحرك في الملحق D من Part 43 يشمل العيوب والمدى والتأمين."
+ ],
+ "inspection_en": [
+  "With the engine stopped, move the control through its full travel: smooth, with no binding and no excess play.",
+  "With a colleague at the engine, make sure the throttle arm on the fuel unit reaches both of its stops when the knob reaches the end of its travel in each direction.",
+  "Tighten the friction lock and try it: the knob stays in place; then loosen it, and the knob is completely free.",
+  "Check the mounting of the control in the panel and the route of its cable through the firewall: no sharp bend, no rubbing, and not close to the exhaust.",
+  "Check the engine end: the fitting, the bolt and its safetying; the engine controls item in Appendix D to Part 43 covers defects, travel and safetying."
+ ],
+ "pilot_notes_ar": [
+  "حرّكه بنعومة لا بدفعة واحدة، وعلى الحصى خاصة ادفعه ببطء حتى تتحرك الطائرة قبل القدرة الكاملة.",
+  "أبقِ يدك عليه في الإقلاع والهبوط، وشد قفل الاحتكاك بعد القدرة الكاملة.",
+  "إن نقصت الدورات وحدها فانظر إلى موضع المقبض وقفله قبل أن تشك في المحرك."
+ ],
+ "pilot_notes_en": [
+  "Move it smoothly, not in one push; on loose gravel especially, advance it slowly so the airplane starts rolling before full power.",
+  "Keep your hand on it during takeoff and landing, and tighten the friction lock after full power.",
+  "If the engine speed drops by itself, look at the position of the knob and its lock before suspecting the engine."
+ ],
+ "related": [
+  "instrument_panel",
+  "mixture_control",
+  "center_pedestal",
+  "propeller",
+  "engine_io360"
+ ],
+ "lessons": [
+  "P019",
+  "E077",
+  "P072",
+  "P076"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-11, 7-28; Section 4, pp. 4-17, 4-23, 4-30"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-29"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c), (d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "اللون الأسود لمقبض الخانق.",
+   "reason": "الدليل يصف شكل القفل المخرش ولون مقبض الخليط الأحمر ولا يذكر لون مقبض الخانق؛ اللون من صورة اللوحة ومن العرف الشائع، ولم يُذكر في النص."
+  },
+  {
+   "claim_ar": "مسار سلك الخانق عبر جدار النار.",
+   "reason": "استنتاج من موضع الذراع والمحرك؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

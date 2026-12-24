@@ -1,0 +1,108 @@
+{
+ "id": "pfd_screen",
+ "no": 218,
+ "section": 1,
+ "group": "T",
+ "ata": "34",
+ "name_ar": "شاشة الطيران الرئيسية",
+ "name_en": "Primary flight display",
+ "function_ar": "الشاشة التي أمام الطيار، تجمع الموقف والسرعة والارتفاع والاتجاه ومعدل الصعود في صورة واحدة.",
+ "function_en": "The display in front of the pilot, which brings attitude, airspeed, altitude, heading and vertical speed together in one picture.",
+ "description_ar": "شاشة الطيران الرئيسية (Primary flight display, PFD, ATA 34) هي أول ما يقرؤه الطيار. خلفيتها كلها أفق صناعي: أزرق للسماء وبني للأرض، بعرض الشاشة، فيرى الطيار ميل الطائرة ورفع أنفها حتى بطرف عينه. على اليسار شريط السرعة، وعلى اليمين شريط الارتفاع وبجانبه معدل الصعود والنزول، وفي الأسفل قرص الاتجاه الذي يعرض أيضاً خط الملاحة. تعرض الشاشة ترددات الراديو والملاحة وتُضبط منها، ويظهر عليها كثير من تنبيهات الطائرة. وعلى إطارها أزرار ومقابض، وصف المفاتيح الوظيفية (Softkeys) في أسفله بلا عمل ثابت: عمل كل مفتاح هو الكلمة المكتوبة فوقه على الشاشة، وتتغير من صفحة إلى أخرى. وعند تشغيل المحرك يظهر شريط مؤشراته على يسارها. لا تقيس الشاشة شيئاً بنفسها، بل ترسم ما يصلها من وحدات الاستشعار. على ظهرها مشتت حرارة تنفخ عليه مروحة. مثال: غاب الأفق وحده وحلت محله علامة X حمراء وبقيت السرعة والارتفاع، فالخلل في مصدر الموقف لا في الشاشة.",
+ "description_en": "The primary flight display (PFD, ATA 34) is the first thing the pilot reads. Its whole background is an artificial horizon, blue for the sky and brown for the ground, as wide as the screen, so bank and pitch are seen even from the corner of the eye. On the left is the airspeed tape; on the right is the altitude tape with the vertical speed beside it; at the bottom is the heading card, which also shows the navigation course. The display shows the communication and navigation frequencies and is used to tune them, and many airplane annunciations appear on it. Its frame carries keys and knobs. The softkeys along the bottom have no fixed function: each does what the word above it on the screen says, and this changes from page to page. During engine start, the engine strip appears on its left side. The display measures nothing itself; it draws what the sensing units send to it. On its back is a heat sink with a fan blowing on it. An example: only the horizon is replaced by a red X while airspeed and altitude remain, so the fault is in the attitude source, not the display.",
+ "location_ar": "في لوحة الأجهزة أمام الطيار مباشرة خلف المقود، إلى يسار لوحة الصوت.",
+ "location_en": "In the instrument panel directly in front of the pilot, beyond the control wheel, to the left of the audio panel.",
+ "mesh_nodes": [
+  "pfd_screen"
+ ],
+ "camera": {
+  "pos": [
+   0.08,
+   1.56,
+   -0.24
+  ],
+  "target": [
+   0.9,
+   1.32,
+   -0.24
+  ]
+ },
+ "explode": [
+  -0.24,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "افحص تثبيت الشاشة في اللوحة: لا تتحرك باليد، ولا فراغ غير متساوٍ حول إطارها.",
+  "شغّلها وانظر إلى الصورة: لا خطوط ميتة ولا بقع داكنة ولا وميض، والإضاءة تستجيب للمقبض الخاص بها.",
+  "جرّب كل زر ومقبض على الإطار: يعود بعد الضغط ولا يلتصق ولا يدور فارغاً.",
+  "تأكد أن مروحة التبريد خلف الشاشة تعمل وأن مشتت الحرارة نظيف من الغبار.",
+  "نظف الزجاج بما يسمح به دليل النظام فقط: عليه طبقة مانعة للانعكاس يتلفها الأمونيا والمنظفات الخشنة والشمع ودهون الجلد."
+ ],
+ "inspection_en": [
+  "Check the mounting of the display in the panel: it does not move by hand, and there is no uneven gap around its frame.",
+  "Turn it on and look at the picture: no dead lines, no dark patches and no flicker, and the brightness responds to its dimmer.",
+  "Try every key and knob on the frame: it returns after a press, does not stick and does not turn freely without effect.",
+  "Make sure the cooling fan behind the display runs and that the heat sink is free of dust.",
+  "Clean the glass only with what the system manual allows: it has an anti-reflective coating that ammonia, abrasive cleaners, wax and skin oils can damage."
+ ],
+ "pilot_notes_ar": [
+  "اضبط مقياس الارتفاع عليها وعلى الجهاز الاحتياطي معاً، ثم قارن القراءتين.",
+  "لا تلمس الزجاج بإصبعك للإشارة؛ أشر من بعيد أو بقلم مغلق دون لمس.",
+  "إن انطفأت فانقل نظرك إلى الجهاز الاحتياطي أولاً وحافظ على الموقف، ثم اضغط زر العرض الاحتياطي في لوحة الصوت واتبع POH."
+ ],
+ "pilot_notes_en": [
+  "Set the altimeter setting on it and on the standby instrument, then compare the two readings.",
+  "Do not touch the glass with your finger to point; point from a distance, or with a closed pen without touching.",
+  "If it goes dark, first move your eyes to the standby instrument and hold the attitude, then press the display backup button on the audio panel and follow the POH."
+ ],
+ "related": [
+  "g1000_displays_gi275",
+  "mfd_screen",
+  "standby_indicator",
+  "audio_panel",
+  "pitot_static",
+  "instrument_panel"
+ ],
+ "lessons": [
+  "P030",
+  "P029",
+  "P104",
+  "E096",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, pp. 8-12 to 8-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-20; Section 7, pp. 7-9, 7-13 to 7-14 (Figure 7-2), 7-29, 7-56, 7-62, 7-66; Section 8, p. 8-26"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 11, p. 11-4"
+  },
+  {
+   "id": "CRG",
+   "loc": "Flight instruments (PFD)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c), (i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب المقابض والأزرار على الإطار كما رُسم.",
+   "reason": "من صورة اللوحة في دليل NAV III (نسخة أقدم) ومن ملف القمرة data/cockpit-controls.json؛ لم يُقارن الرسم بصورة للوحدة في نسخة NXi."
+  },
+  {
+   "claim_ar": "مروحة تنفخ على مشتت الحرارة خلف كل شاشة.",
+   "reason": "مذكورة في دليل NAV III؛ لم نجد مصدراً عاماً يؤكدها لنسخة NXi."
+  }
+ ]
+}

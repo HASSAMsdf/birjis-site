@@ -1,0 +1,107 @@
+{
+ "id": "mfd_screen",
+ "no": 219,
+ "section": 1,
+ "group": "T",
+ "ata": "34",
+ "name_ar": "الشاشة متعددة الوظائف",
+ "name_en": "Multifunction display",
+ "function_ar": "الشاشة التي في وسط اللوحة، تعرض الخريطة المتحركة وخطة الرحلة، وعلى يسارها شريط مؤشرات المحرك والوقود.",
+ "function_en": "The display in the center of the panel, which shows the moving map and the flight plan, with the engine and fuel indication strip on its left.",
+ "description_ar": "الشاشة متعددة الوظائف (Multifunction display, MFD, ATA 34) وحدة بقياس شاشة الطيران نفسه، لكن عملها مختلف: تخطيط ومراقبة لا قيادة. معظم مساحتها خريطة متحركة تتوسطها الطائرة، تُكبَّر وتُصغَّر، ويمكن أن تُضاف إليها الطائرات القريبة والطقس حسب التجهيز. وفيها صفحات خطة الرحلة والمطارات القريبة. وعلى حافتها اليسرى شريط ثابت لمؤشرات المحرك والوقود والكهرباء: السهم داخل النطاق الأخضر يعني عملاً طبيعياً. هذا الشريط هو المكان الرئيسي لمراقبة المحرك، إذ لا توجد عدادات محرك دائرية منفصلة على اللوحة. وفي النسخة المرسومة هنا يحمل إطارها الأيسر مفاتيح الطيار الآلي. وإن انطفأت شاشة الطيران عرضت هذه الشاشة أجهزة الطيران ومؤشرات المحرك معاً. الخطر على الطالب أن الخريطة جذابة فتسرق النظر من الخارج. مثال: طالب يكبّر الخريطة ليقرأ اسم قرية فيفقد ارتفاعه دون أن ينتبه. القاعدة نظرة قصيرة إليها ثم عودة إلى الخارج وإلى شاشة الطيران.",
+ "description_en": "The multifunction display (MFD, ATA 34) is a unit the same size as the flight display, but its job is different: planning and monitoring, not controlling the airplane. Most of its area is a moving map with the airplane in the middle, which can be zoomed in and out, and nearby aircraft and weather can be added to it, depending on the equipment. It also has the flight plan and nearest airport pages. Along its left edge is a fixed strip of engine, fuel and electrical indications: a pointer inside the green band means normal operation. This strip is the main place for monitoring the engine, because there are no separate round engine gauges on the panel. In the version drawn here, its left frame carries the autopilot keys. If the flight display goes dark, this display shows the flight instruments and the engine indications together. The danger for a student is that the map is attractive and pulls the eyes away from outside. An example: a student zooms the map to read the name of a village and loses altitude without noticing. The rule is a short look at it, then back outside and to the flight display.",
+ "location_ar": "في الجزء الأوسط من لوحة الأجهزة، إلى يمين لوحة الصوت، فيراها الطيار والراكب الأمامي معاً.",
+ "location_en": "In the center area of the instrument panel, to the right of the audio panel, where both the pilot and the front passenger can see it.",
+ "mesh_nodes": [
+  "mfd_screen"
+ ],
+ "camera": {
+  "pos": [
+   0.08,
+   1.57,
+   0.17
+  ],
+  "target": [
+   0.9,
+   1.32,
+   0.17
+  ]
+ },
+ "explode": [
+  -0.24,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "افحص تثبيتها في اللوحة وإطارها كما تفحص شاشة الطيران، ثم صورتها وأزرارها ومقابضها.",
+  "قارن مؤشرات المحرك عليها قبل التشغيل بما هو متوقع والمحرك متوقف؛ مؤشر غير معقول يعني حساساً أو سلكاً لا شاشة.",
+  "علامة X حمراء على مؤشر واحد في الشريط توجه البحث إلى حساس ذلك المؤشر ووصلته أولاً.",
+  "تأكد أن مروحة التبريد خلفها تعمل وأن مشتت الحرارة نظيف.",
+  "اختبر الوضع الاحتياطي بزره في لوحة الصوت: تظهر أجهزة الطيران ومؤشرات المحرك على الشاشتين."
+ ],
+ "inspection_en": [
+  "Check its mounting in the panel and its frame as you do for the flight display, then its picture, keys and knobs.",
+  "Before engine start, compare the engine indications on it with what is expected with the engine stopped; an impossible reading points to a sensor or a wire, not to the display.",
+  "A red X on one indication in the strip sends the search first to that indication's sensor and its connector.",
+  "Make sure the cooling fan behind it runs and that the heat sink is clean.",
+  "Test reversionary mode with its button on the audio panel: the flight instruments and the engine indications appear on both displays."
+ ],
+ "pilot_notes_ar": [
+  "اجعل شريط المحرك جزءاً من جولة نظرك المنتظمة، لا شيئاً تنظر إليه عند ظهور تنبيه فقط.",
+  "حضّر خطة الرحلة والخريطة على الأرض، وقلّل الضغط على الأزرار في الجو قرب المطار.",
+  "الخريطة تساعد البحث بالعين عن الطائرات ولا تعوضه؛ ليست كل طائرة تظهر عليها."
+ ],
+ "pilot_notes_en": [
+  "Make the engine strip part of your regular scan, not something you look at only when an annunciation appears.",
+  "Prepare the flight plan and the map on the ground, and press fewer keys in the air near the airport.",
+  "The map helps you look for other aircraft but does not replace looking outside; not every aircraft appears on it."
+ ],
+ "related": [
+  "g1000_displays_gi275",
+  "pfd_screen",
+  "audio_panel",
+  "instrument_panel",
+  "engine_io360"
+ ],
+ "lessons": [
+  "P031",
+  "P033",
+  "P035",
+  "E096",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-10, 7-13 to 7-14 (Figure 7-2), 7-29, 7-62 to 7-63, 7-66"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, pp. 8-12 to 8-13"
+  },
+  {
+   "id": "CRG",
+   "loc": "MFD"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 11, p. 11-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c), (i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفاتيح الطيار الآلي على إطار هذه الشاشة، وترتيبها في عمودين بين مقبض الاتجاه ومقبض الارتفاع.",
+   "reason": "هذا في الطائرات ذات الطيار الآلي المدمج حسب ملف القمرة، وترتيب العمودين اختيار للرسم؛ في دليل NAV III (2005/2006) مكانها على الإطار فارغ والطيار الآلي وحدة منفصلة تحت الأجهزة الاحتياطية."
+  },
+  {
+   "claim_ar": "اختبار الوضع الاحتياطي على الأرض بزره كخطوة فحص.",
+   "reason": "ممارسة عامة؛ خطواته الرسمية في دليل صيانة النظام."
+  }
+ ]
+}

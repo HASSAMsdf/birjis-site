@@ -10,8 +10,8 @@
  "function_en": "The main battery: it powers the starter, steadies the system voltage, and feeds the loads if the alternator stops, until it runs down.",
  "description_ar": "البطارية الرئيسية (Battery, ATA 24) في 172S بطارية رصاص حمضية جهدها {{fact:elec.battery}}، أقل من جهد النظام {{fact:elec.system}}، وهذا مقصود: المولد المتناوب يعمل بجهد أعلى فيشحنها ما دام يعمل. لها ثلاث مهام: تعطي التيار الكبير الذي يحتاجه بادئ التشغيل، وتعمل كخزان يثبّت جهد النظام ويمتص تذبذبه، وتغذي الأحمال وحدها إن توقف المولد، لوقت محدود يعتمد على شحنها وعلى الأحمال. يشرح PHAK في فصل أنظمة الطائرة أن البطارية تتصل بالنظام عبر المفتاح الرئيسي ومرحّل البطارية. وقد تكون البطارية من النوع المفتوح الذي يُخدم بفحص مستوى السائل، أو من النوع المغلق الذي لا يُفتح، وكل نوع له تعليمات صانعه. وفي أثناء الشحن تطلق بطارية الرصاص غاز الهيدروجين، ويتسرب منها الحمض، فتُركب في صندوق له تهوية وتصريف إلى خارج الطائرة. ويشرح AC 43.13-1B في فصل النظم الكهربائية تنظيف الأطراف ومعادلة الحمض حولها وفحص السعة. وفي طائرات G1000 بطارية احتياطية منفصلة تغذي الناقل الأساسي، وهي غير هذه البطارية. مثال من الساحة: بطء الدوران في صباح بارد مع أطراف عليها مسحوق أبيض، فينظف الفني الأطراف ويعادل الحمض في الصندوق ويختبر سعة البطارية قبل أن يقرر استبدالها.",
  "description_en": "The main battery (ATA 24) of the 172S is a lead-acid battery rated at {{fact:elec.battery}}, below the system voltage of {{fact:elec.system}}, and this is intentional: the alternator works at a higher voltage, so it charges the battery as long as it is running. The battery has three jobs: it supplies the heavy current the starter needs, it acts as a reservoir that steadies the system voltage and absorbs its fluctuations, and it feeds the loads by itself if the alternator stops, for a limited time that depends on its state of charge and on the loads. The PHAK, in its chapter on aircraft systems, explains that the battery connects to the system through the master switch and the battery contactor. The battery may be a vented type that is serviced by checking the electrolyte level, or a sealed type that is never opened, and each type has its manufacturer's instructions. While charging, a lead-acid battery gives off hydrogen gas, and acid can leak from it, so it is installed in a box that is vented and drained to the outside of the airplane. AC 43.13-1B, in its chapter on electrical systems, explains cleaning the terminals, neutralizing the acid around them and testing capacity. G1000 airplanes have a separate standby battery that feeds the essential bus; it is not this battery. A flight line example: slow cranking on a cold morning with white powder on the terminals; the technician cleans the terminals, neutralizes the acid in the box and tests the battery capacity before deciding whether to replace it.",
- "location_ar": "في حجرة المحرك داخل صندوقها على الجدار الناري، تحت غطاء المحرك، وكابلاتها إلى مرحّل البطارية ووحدة توزيع الطاقة.",
- "location_en": "In the engine compartment, in its box on the firewall, under the cowling; its cables run to the battery contactor and the power distribution module.",
+ "location_ar": "في حجرة المحرك داخل صندوقها على الجهة الأمامية اليسرى من الجدار الناري، تحت غطاء المحرك، وكابلاتها إلى مرحّل البطارية ووحدة توزيع الطاقة.",
+ "location_en": "In the engine compartment, in its box on the left forward side of the firewall, under the cowling; its cables run to the battery contactor and the power distribution module.",
  "mesh_nodes": [
   "battery"
  ],
@@ -95,15 +95,11 @@
   },
   {
    "id": "IM",
-   "loc": "Section 7"
+   "loc": "Section 7, p. 7-29"
   }
  ],
  "status": "draft",
  "needs_review": [
-  {
-   "claim_ar": "البطارية الرئيسية في 172S في صندوق على الجدار الناري داخل حجرة المحرك.",
-   "reason": "الموضع من الذاكرة؛ يُطابق مع IM Section 7 ودليل الصيانة للطراز والرقم التسلسلي."
-  },
   {
    "claim_ar": "البطارية رصاص حمضية، مفتوحة أو مغلقة حسب التجهيز، وتتصل بالنظام عبر المفتاح الرئيسي ومرحّل البطارية.",
    "reason": "وصف عام من PHAK Chapter 7 كما نتذكره؛ نوع البطارية المركبة في الطائرة يُطابق مع سجلها وكتالوج القطع."

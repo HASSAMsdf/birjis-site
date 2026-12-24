@@ -1,0 +1,102 @@
+{
+ "id": "mixture_control",
+ "no": 224,
+ "section": 1,
+ "group": "T",
+ "ata": "76",
+ "name_ar": "ذراع الخليط",
+ "name_en": "Mixture control",
+ "function_ar": "ذراع أحمر يضبط كمية الوقود بالنسبة إلى الهواء الداخل إلى المحرك، وبسحبه كاملاً ينقطع الوقود ويقف المحرك.",
+ "function_en": "A red control that sets the amount of fuel relative to the air entering the engine; pulling it fully out cuts off the fuel and stops the engine.",
+ "description_ar": "ذراع الخليط (Mixture control, ATA 76) مقبض أحمر بجانب الخانق، وحول حافته نتوءات بارزة، فيميزه الطيار باللمس حتى في الظلام ولا يخلطه بالخانق. إلى الأمام كاملاً خليط غني، وإلى الخلف كاملاً موضع القطع (Idle cutoff). وله طريقتان في الحركة: للضبط الدقيق يُدار المقبض، مع عقارب الساعة يتقدم فيغنى الخليط، وعكسها يتراجع فيفتقر. وللحركة الكبيرة يُضغط الزر في وسطه ثم يُدفع أو يُسحب. والحاجة إليه أن الهواء يخف مع الارتفاع، فيصير الوقود نفسه أكثر مما يلزم، فتخشن الدورات وتتسخ شمعات الاشتعال. إفقار الخليط يعيد التناسب، أما الإفقار الزائد فيرفع الحرارة وقد يسبب الاحتراق الانفجاري (Detonation). وبه يوقف الطيار المحرك في نهاية الرحلة، فلا يبقى في الأسطوانات وقود قابل للاشتعال. مثال: بعد نزول طويل من ارتفاع عالٍ نسي الطالب الخليط فقيراً، فتقطع المحرك حين طلب القدرة. القاعدة أن يُغنى الخليط مع النزول.",
+ "description_en": "The mixture control (ATA 76) is a red knob next to the throttle, with raised points around its edge, so the pilot can tell it from the throttle by touch, even in the dark. Fully forward is rich mixture, and fully back is idle cutoff. It moves in two ways. For fine adjustment, the knob is turned: clockwise it moves forward and the mixture becomes richer, and counterclockwise it moves back and the mixture becomes leaner. For a large movement, the button in its center is pressed, then the knob is pushed or pulled. Air becomes thinner with altitude, so the same fuel is more than is required, the engine runs rough and the spark plugs foul. Leaning restores the proportion, but leaning too much raises temperatures and may cause detonation. The pilot also uses it to stop the engine at the end of the flight, so that no fuel that could ignite is left in the cylinders. An example: after a long descent from high altitude, a student forgot the mixture lean, and the engine stumbled when power was needed. The rule is to enrich the mixture during the descent.",
+ "location_ar": "في أسفل الجزء الأوسط من لوحة الأجهزة، فوق الكونسول الأوسط، إلى يمين ذراع الخانق مباشرة.",
+ "location_en": "In the lower center area of the instrument panel, above the center pedestal, immediately to the right of the throttle control.",
+ "mesh_nodes": [
+  "mixture_control"
+ ],
+ "camera": {
+  "pos": [
+   0.55,
+   1.23,
+   0.28
+  ],
+  "target": [
+   0.86,
+   1.09,
+   0.04
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0.03
+ ],
+ "inspection_ar": [
+  "والمحرك متوقف، اضغط الزر وحرك الذراع من الغني إلى القطع: حركة حرة بلا تعلق، ثم اترك الزر فلا يتحرك بالدفع.",
+  "أدر المقبض في الاتجاهين: يتقدم ويتراجع بالتدريج، ولا يدور فارغاً.",
+  "تأكد مع زميل عند المحرك أن ذراع الخليط على وحدة الوقود يبلغ موضع الغني وموضع القطع تماماً.",
+  "راقب إيقاف المحرك بالخليط: ارتفاع قصير في الدورات ثم توقف نظيف؛ محرك لا يتوقف يعني قطعاً غير كامل أو ضبطاً خاطئاً.",
+  "افحص السلك والوصلة عند المحرك: اللعب والتآكل والتأمين ضد الارتخاء بالاهتزاز."
+ ],
+ "inspection_en": [
+  "With the engine stopped, press the button and move the control from rich to cutoff: free movement with no binding; then release the button, and it does not move when pushed.",
+  "Turn the knob both ways: it moves forward and back gradually and does not turn without effect.",
+  "With a colleague at the engine, make sure the mixture arm on the fuel unit fully reaches the rich and the cutoff positions.",
+  "Watch the engine being stopped with the mixture: a short rise in engine speed, then a clean stop; an engine that does not stop means incomplete cutoff or wrong adjustment.",
+  "Check the cable and the fitting at the engine: play, wear, and safetying against loosening from vibration."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى المقبض الذي تمسكه قبل سحبه؛ سحب الخليط بدل غيره يوقف المحرك في الجو.",
+  "أفقر الخليط بالتدوير البطيء وأنت تراقب المؤشرات، حسب طريقة POH وحدودها.",
+  "أعده إلى الغني قبل الهبوط ومع كل نزول طويل كما تطلب قائمة الفحص."
+ ],
+ "pilot_notes_en": [
+  "Look at the knob you are holding before you pull it; pulling the mixture instead of another control stops the engine in flight.",
+  "Lean by turning slowly while you watch the indications, using the method and limits in the POH.",
+  "Return it to rich before landing, and during every long descent, as the checklist requires."
+ ],
+ "related": [
+  "instrument_panel",
+  "throttle_control",
+  "center_pedestal",
+  "spark_plug",
+  "engine_io360"
+ ],
+ "lessons": [
+  "P019",
+  "E077",
+  "P072",
+  "P075"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-11, 7-28; Section 4, pp. 4-16, 4-22, 4-23, 4-35"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-9"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-8, 2-29 to 2-30; Chapter 10, p. 10-28"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c), (d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ارتفاع الدورات القصير عند إيقاف المحرك بالخليط علامة على ضبط صحيح.",
+   "reason": "كتاب مجموعة القدرة يعطيه لضبط خليط التباطؤ عموماً؛ القيمة لمحرك 172S في دليل صانع المحرك."
+  },
+  {
+   "claim_ar": "حدوث الاحتراق الانفجاري عند الإفقار الزائد في محرك 172S بالتحديد.",
+   "reason": "الأثر من كتاب المعرفة الجوية للمحركات عموماً؛ حدود الإفقار في POH."
+  }
+ ]
+}

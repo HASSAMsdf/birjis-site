@@ -1,0 +1,107 @@
+{
+ "id": "audio_panel",
+ "no": 222,
+ "section": 1,
+ "group": "T",
+ "ata": "23",
+ "name_ar": "لوحة الصوت",
+ "name_en": "Audio panel",
+ "function_ar": "وحدة عمودية بين الشاشتين يختار منها الطيار أي راديو يرسل عليه وأي أجهزة يسمعها، ومعها الاتصال الداخلي بين المقاعد.",
+ "function_en": "A vertical unit between the two displays where the pilot selects which radio to transmit on and which receivers to hear, with the seat intercom.",
+ "description_ar": "لوحة الصوت (Audio panel, ATA 23) لا ترسل ولا تستقبل بنفسها، بل هي مفترق طرق الصوت في الطائرة: يصل إليها صوت راديوات الاتصال والملاحة والميكروفونات، ومنها يخرج إلى السماعات. صفوفها العليا تختار الراديو الذي يرسل عليه الطيار، وبجانب كل اختيار إرسال اختيار استماع، فيمكنه أن يسمع اثنين ويرسل على واحد. وتحتها أزرار سماع أجهزة الملاحة، فيتأكد الطيار من رمز المحطة بأذنه، وأزرار الاتصال الداخلي (Intercom) بين المقاعد. وفي داخلها أيضاً مستقبل المنارات العلامية (Marker beacons). وعلى كل زر علامة ضوئية صغيرة تبين ما هو مختار. وفي أسفلها زر أحمر لا علاقة له بالصوت: يحول الشاشتين إلى العرض الاحتياطي حين تتعطل إحداهما. مثال شائع: يتكلم الطالب ولا يرد البرج، والراديو سليم والتردد صحيح، لكن زر الإرسال على الراديو الثاني. نظرة إلى اللوحة قبل كل نداء توفر هذا الخطأ.",
+ "description_en": "The audio panel (ATA 23) neither transmits nor receives by itself; it is the crossroads for sound in the airplane. The audio of the communication and navigation radios and of the microphones comes to it, and from it goes to the headsets. Its top rows select the radio on which the pilot transmits, and next to each transmit selection is a listen selection, so the pilot can hear two radios and transmit on one. Below them are the keys for listening to the navigation receivers, so the pilot can confirm a station's identifier by ear, and the keys of the intercom between the seats. The marker beacon receiver is also inside it. Each key has a small light mark that shows what is selected. At its foot is a red button that has nothing to do with sound: it switches the two displays to backup mode when one of them fails. A common example: the student speaks and the tower does not answer. The radio is good and the frequency is correct, but the transmit key is on the second radio. A look at the panel before each call prevents this mistake.",
+ "location_ar": "في لوحة الأجهزة بين شاشة الطيران الرئيسية والشاشة متعددة الوظائف، في النصف العلوي من الجزء الأوسط.",
+ "location_en": "In the instrument panel between the primary flight display and the multifunction display, in the upper half of the center area.",
+ "mesh_nodes": [
+  "audio_panel"
+ ],
+ "camera": {
+  "pos": [
+   0.41,
+   1.47,
+   0.06
+  ],
+  "target": [
+   0.9,
+   1.32,
+   -0.04
+  ]
+ },
+ "explode": [
+  -0.2,
+  0.05,
+  0
+ ],
+ "inspection_ar": [
+  "جرّب كل زر: ينضغط ويعود، وتضيء علامته وتنطفئ مع كل اختيار.",
+  "اختبر الاستماع والإرسال على كل راديو من مقعد الطيار ومن مقعد الراكب الأمامي، بالسماعات ثم بالميكروفون اليدوي.",
+  "إن كان في الصوت تشويش فافحص شرائط الربط الكهربائي وتدريع الأسلاك أيضاً، لا اللوحة وحدها.",
+  "تأكد أن الزر الأحمر يحول الشاشتين إلى الوضع الاحتياطي ويعيدهما.",
+  "افحص تثبيت الوحدة وموصلها خلف اللوحة؛ فحص الأجهزة الإلكترونية وأسلاكها وتدريعها من بنود الملحق D في Part 43."
+ ],
+ "inspection_en": [
+  "Try every key: it presses and returns, and its mark lights and goes out with each selection.",
+  "Test listening and transmitting on each radio from the pilot's seat and from the front passenger's seat, with the headsets and then with the hand-held microphone.",
+  "If there is noise in the audio, check the bonding straps and the shielding of the wiring as well, not only the panel.",
+  "Make sure the red button switches the two displays to reversionary mode and back.",
+  "Check the mounting of the unit and its connector behind the panel; electronic equipment and its wiring and shielding are among the items of Appendix D to Part 43."
+ ],
+ "pilot_notes_ar": [
+  "قبل كل نداء انظر: أي راديو مختار للإرسال؟ وأي تردد نشط عليه؟",
+  "إن سكت كل شيء فجأة فافحص مستوى الصوت واختيار الاستماع ووصلة السماعة قبل أن تحكم بعطل الراديو.",
+  "اعرف مكان الزر الأحمر باللمس؛ تحتاجه حين تنطفئ شاشة أمامك."
+ ],
+ "pilot_notes_en": [
+  "Before each call, look: which radio is selected to transmit, and which frequency is active on it?",
+  "If everything suddenly goes silent, check the volume, the listen selection and the headset plug before deciding that the radio has failed.",
+  "Learn the place of the red button by touch; you need it when a display in front of you goes dark."
+ ],
+ "related": [
+  "instrument_panel",
+  "g1000_displays_gi275",
+  "pfd_screen",
+  "mfd_screen",
+  "com_antenna"
+ ],
+ "lessons": [
+  "P032",
+  "P064",
+  "P065",
+  "E096",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-10, 7-13 to 7-14 (Figure 7-2), 7-63, 7-67 to 7-69"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, Figure 11-73 and p. 11-73 (bonding against radio noise)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 2, p. 2-2"
+  },
+  {
+   "id": "CRG",
+   "loc": "Audio panel"
+  },
+  {
+   "id": "NXI-PG",
+   "loc": "Audio Panel and CNS"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد الأزرار وترتيبها على اللوحة كما رُسمت.",
+   "reason": "من صورة اللوحة في دليل NAV III (2005/2006): عمودان من الأزرار ثم مقبض ثم الزر الأحمر. قد تختلف اللوحة في طائرات NXi، ولم نجد لها صورة في مصدر مفتوح لدينا."
+  }
+ ]
+}

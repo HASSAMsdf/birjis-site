@@ -610,7 +610,7 @@
 - [ ] **`E020`:** مكان خط الإسناد من نص الدرس نفسه، ويتأكد من TCDS وقسم الوزن بالدليل.
 - [ ] **`E007`:** رقعة الدعامة علامة إصلاح، مو تصميم إصلاح حقيقي.
 - [ ] **`P009` و`P028`:** الارتفاعات والميل رسم بلا مقياس وبلا أرقام.
-- [ ] **البطارية بالمجسّم:** الدليل القسم 7 يحطها يسار مقدمة الجدار الناري، والمجسّم حاطها يمين. تصلّحت بفرع `c172-expand` وتجي ويا دمجه.
+- [x] **البطارية بالمجسّم:** الدليل القسم 7 يحطها يسار مقدمة الجدار الناري، والمجسّم حاطها يمين. تصلّحت بـ`f9729cd`: هي يسار (z = -0.3) بفرعي `c172-expand` و`c172-plan`، وبطاقتها تذكر الجهة بصفحة IM 7-29.
 - [ ] **وحدات الأرقام بالعربي:** «100 hr» تطلع بوحدتها الإنجليزية بالرسوم والخطوات لأن ملف الأرقام ما بيه وحدة عربية لكل رقم.
 
 ## الحركات، الموجة الرابعة (برومت 8، أُضيف 2026-12-24)
@@ -667,7 +667,7 @@
 - **E124:** Three facts stay needs_review. Checking the head with a fingernail or straightedge is shop practice with no page.
 - **E125:** The 172S propeller maker's own blending limits were not read. Soft vise jaws and separate files for aluminum are shop practice.
 - **E126:** Whether the 172S cylinder head has a bushing or a wire insert, and whether the engine maker allows an insert repair, is not in the pages read. The handbooks disagree on the bushing metal; the lesson says steel or bronze. Handbook misprint: GEN p. 11-14 prints 1/8 in as 0.0125; the lesson does not use it.
-- **E128:** Not this lesson's file: in the 3D model the battery sits to the right of the centre line, but IM p. 7-29 and NAV3-IM p. 7-43 put it on the left forward side of the firewall.
+- **E128:** المجسم يحط البطارية يسار مثل الدليل (IM صفحة 7-29) من `f9729cd`؛ ملاحظة المراجع كانت على نسخة قديمة.
 - **P121:** Handbook slip, for information: PHAK p. 5-18 says the fuselage weight acts 'like a pendulum'. The lesson rightly rejects this, because the weight acts through the center of gravity.
 - **P123:** Handbook slip, for information: PHAK p. 5-23 words the relation between centrifugal force and radius wrongly. The lesson does not use it.
 - **P125:** The two FAA books disagree: AFH p. 12-4 puts the lift of the slotted flap below that of the split flap, while PHAK p. 6-8 and 6-9 put it above. The lesson follows PHAK. A human reviewer should confirm this choice.
@@ -679,4 +679,16 @@
 - **P136:** IFH p. 6-26 says that some airplanes project ten seconds; the NAV III manual gives no number for the 172S. The lesson uses the PHAK value of six seconds.
 - **P137:** The place and form of the lights in the 172S (left of the compass, standard since 2016) rest on the older verified entry in cockpit.json (CAP172S). No library page used here shows them.
 - **E127:** لوحة ظلال العدد مأخوذة من FAA AC 150/5210-24 صفحة 12، وهي غير مضافة بعد إلى `content/sources.json`. علامة كل أداة واسم من أخذها بلا صفحة.
-- **المجسم، البطارية:** المجسم يضعها يمين خط المنتصف، والدليلان (IM صفحة 7-29 وNAV III صفحة 7-43) يضعانها في الجهة الأمامية اليسرى من جدار النار. تُصحّح مع دفعة القطع التالية.
+
+## دفعة القطع الثانية من التوسعة (36 قطعة، 2026-12-24)
+
+- [ ] **أربع قطع متوقفة بلا مصدر:** `belly_access_panel` و`fuselage_drain_hole` و`battery_drain_tube` و`door_pocket`. السبب لكل وحدة بـ`content/catalog/expansion.json`. يفتحها رسم من دليل الصيانة أو صورة واضحة للطائرة. `door_pocket`: المصدر يثبت جيب لوح جانبي قدّام الباب، فممكن تتبدل القطعة لهذا.
+- [ ] **البوصلة المغناطيسية:** `cockpit.json` يحطها أعلى وسط الزجاج الأمامي، وذراعها بقائمة المعدات يحطها واطية فوق حاجب الوهج (المجسم يتبع القائمة). لازم صورة للقمرة تحسمها.
+- [ ] **لوحة الصوت:** الشكل 7-2 بدليل NAV III (صفحة 7-13) يبيّن عمودين من المفاتيح ثم مقبضاً ثم زر النسخ الاحتياطي الأحمر، وصفحة القمرة (`data/cockpit-controls.json`) ترتبها غير شكل. طائرات NXi ممكن تختلف.
+- [ ] **مفاتيح الطيار الآلي على إطار الشاشة اليمين:** من ملف القمرة عندنا؛ طائرة الشكل 7-2 مكانها فارغ والطيار الآلي وحدة منفصلة. ترتيبها عمودين اختيار رسم.
+- [ ] **العجلة الأمامية:** تثبيت الذراع العلوي لذراعي منع الدوران (على الأسطوانة أو على طوق التوجيه)، ونقطة مسك قضيب الجر (مسامير أو ثقوب)، ومكان صمام النابض ونوعه، ومحور العجلة: ماكو مصدر عام يرسمها.
+- [ ] **الصمامات تحت البدن:** `fuel_selector_drain` و`strainer_drain`: الدليل يذكرها ويعددها، ومكان خروجها بالضبط من البطن اختيار رسم.
+- [ ] **المقصورة:** بطانة السقف وتقسيم الأرضية وشكل حاجب الشمس ومقبض الباب الداخلي ومزلاج الشباك: وجودها ووظيفتها من الدليل، وشكلها اختيار رسم.
+- [ ] **علامات التسجيل:** مرسومة XX-XXX حتى ما تكون تسجيل أحد، وارتفاعها بالمجسم أقل من الحد بـAF صفحة 8-17 (البطاقة تگول ما ينأخذ قياس من المجسم). قاعدة العراق ما بمصادرنا.
+- [ ] **لوحة الهوية:** حكم 14 CFR 45.13 (ممنوع نزعها إلا بشروط) ما انفتح نصه من هنا.
+- [ ] **هوائي GPS وحساس الحرارة:** مكانهما بالطول من قائمة المعدات، ومكانهما بالعرض ماكو له مصدر. الطائرة الوحدة ممكن ما تحمل الاثنين سوا.

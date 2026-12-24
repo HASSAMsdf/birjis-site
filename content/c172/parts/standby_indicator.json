@@ -1,0 +1,115 @@
+{
+ "id": "standby_indicator",
+ "no": 220,
+ "section": 1,
+ "group": "T",
+ "ata": "34",
+ "name_ar": "مؤشر الوضعية الاحتياطي",
+ "name_en": "Standby attitude indicator",
+ "function_ar": "أفق صناعي مستقل عن الشاشتين يبين ميل الطائرة ورفع أنفها، فيبقى للطيار مرجع إن انطفأتا.",
+ "function_en": "An artificial horizon independent of the two displays that shows bank and pitch, so the pilot still has a reference if they go dark.",
+ "description_ar": "مؤشر الوضعية الاحتياطي (Standby attitude indicator, ATA 34) يجيب عن سؤال واحد حين تنطفئ الشاشتان داخل الغيم: هل الجناحان مستويان؟ على وجهه نصف أزرق للسماء ونصف بني للأرض بينهما خط الأفق، وأمامهما رمز طائرة صغير ثابت، وحول الحافة العليا علامات زاوية الميل. ومقبض صغير يحرك رمز الطائرة إلى أعلى أو أسفل ليطابق خط الأفق حسب ارتفاع عين الطيار. في طائرات 172S الأولى ذات الشاشات هو جهاز جيروسكوبي يدور دوّاره بفراغ تصنعه مضخة على المحرك، وعن جانبيه عداد سرعة ومقياس ارتفاع ميكانيكيان، وعليه راية تحذير تظهر إذا ضعف الفراغ. وفي الطائرات الأحدث حل محل الأجهزة الثلاثة جهاز إلكتروني واحد له بطاريته. الفكرة واحدة في الحالتين: مصدر طاقة لا يتوقف مع الشاشتين. مثال: مضخة الفراغ تعطلت في طيران هادئ وشاشة الطيران سليمة. لا يتغير شيء في القيادة، لكن الاحتياط صار غير موثوق، فلا يدخل الطيار الغيم معتمداً عليه.",
+ "description_en": "The standby attitude indicator (ATA 34) answers one question when both displays go dark inside cloud: are the wings level? Its face has a blue half for the sky and a brown half for the ground with the horizon line between them, a small fixed airplane symbol in front, and bank angle marks around the upper edge. A small knob moves the airplane symbol up or down to match the horizon line to the height of the pilot's eyes. On the first 172S airplanes with displays, it is a gyroscopic instrument whose rotor is spun by the vacuum from an engine-driven pump, with a mechanical airspeed indicator and altimeter on either side of it, and a warning flag that appears if the vacuum becomes weak. On newer airplanes, one electronic instrument with its own battery replaced all three. The idea is the same in both cases: a power source that does not stop together with the displays. An example: the vacuum pump fails in calm flight while the flight display is good. Nothing changes in controlling the airplane, but the backup is no longer reliable, so the pilot does not enter cloud counting on it.",
+ "location_ar": "في الجزء الأوسط من لوحة الأجهزة، تحت لوحة الصوت وفوق أذرع المحرك، في موضع يراه الطيار بحركة عين قصيرة.",
+ "location_en": "In the center area of the instrument panel, below the audio panel and above the engine controls, where the pilot sees it with a short eye movement.",
+ "mesh_nodes": [
+  "standby_indicator"
+ ],
+ "camera": {
+  "pos": [
+   0.5,
+   1.28,
+   0.06
+  ],
+  "target": [
+   0.9,
+   1.16,
+   0
+  ]
+ },
+ "explode": [
+  -0.2,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الزجاج والإطار بحثاً عن الشقوق؛ جهاز غلافه مشقوق لا يُعد صالحاً للطيران.",
+  "بعد تشغيل المحرك راقب استقامة الأفق: يصل إلى الوضع الأفقي ويثبت، بلا رجفان مستمر.",
+  "تأكد أن راية التحذير تختفي حين يصير الفراغ كافياً وتظهر حين يتوقف.",
+  "إن تأخر استواء الأفق أو مال ببطء فابحث أولاً عن ضعف الفراغ أو مرشح مسدود أو خرطوم مرتخٍ قبل استبدال الجهاز.",
+  "احمل الجهاز الجيروسكوبي بحذر ولا تسقطه، وسد فتحاته حتى يُركب."
+ ],
+ "inspection_en": [
+  "Check the glass and the case for cracks; an instrument with a cracked case is not airworthy.",
+  "After engine start, watch the horizon erect: it reaches the level position and stays there, without continuous vibration.",
+  "Make sure the warning flag goes away when the vacuum is sufficient and appears when it stops.",
+  "If the horizon is slow to level or slowly leans, first look for weak vacuum, a clogged filter or a loose hose before replacing the instrument.",
+  "Handle a gyroscopic instrument with care, do not drop it, and keep its ports plugged until it is installed."
+ ],
+ "pilot_notes_ar": [
+  "قارنه بشاشة الطيران قبل الإقلاع وكل حين في الجو؛ الاختلاف يُكتشف والجو صافٍ لا داخل الغيم.",
+  "اضبط رمز الطائرة على خط الأفق وأنت على الأرض، ولا تغيره في الطيران إلا وأنت مستوٍ مستقر.",
+  "تدرّب مع مدربك على الطيران به وحده والشاشتان مطفأتان في عرض التدريب."
+ ],
+ "pilot_notes_en": [
+  "Compare it with the flight display before takeoff and from time to time in the air; a difference should be found in clear weather, not inside cloud.",
+  "Set the airplane symbol on the horizon line while on the ground, and change it in flight only when level and steady.",
+  "Practice with your instructor flying by it alone, with both displays dimmed for training."
+ ],
+ "related": [
+  "g1000_displays_gi275",
+  "pfd_screen",
+  "pitot_static",
+  "magnetic_compass",
+  "instrument_panel"
+ ],
+ "lessons": [
+  "P029",
+  "E095",
+  "P132",
+  "P092",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-11, 7-13 to 7-14 (Figure 7-2), 7-60"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, pp. 8-18 to 8-19"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, pp. 5-19, 5-37 to 5-38"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-77, 10-83"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Standby instruments"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع المؤشر على اللوحة كما رُسم، وموضع الجهاز الإلكتروني الواحد في الطائرات الأحدث.",
+   "reason": "دليل NAV III يضعه تحت لوحة الصوت، وفي صورته يقع أقرب إلى اليمين تحت طرف الشاشة متعددة الوظائف، وعلى المجسم يشغل ذلك المكان مفتاح القلابات فقُرّب المؤشر إلى الوسط. صفحة القمرة تضع الجهاز الأحدث إلى يمين الشاشة متعددة الوظائف، ولا مصدر عام لدينا يحسم موضع GI 275."
+  },
+  {
+   "claim_ar": "عداد السرعة ومقياس الارتفاع الميكانيكيان عن جانبيه.",
+   "reason": "مذكوران في دليل NAV III ولم يُرسما هنا لأن القطعة هي مؤشر الوضعية وحده."
+  },
+  {
+   "claim_ar": "عمل مقبض ضبط رمز الطائرة وعلامات الميل على جهاز 172S نفسه.",
+   "reason": "المقبض في أسفل الوسط ظاهر في صورة اللوحة بدليل NAV III، أما عمله فمن كتابي المعرفة الجوية والطيران بالأجهزة لمؤشرات الوضعية عموماً؛ يُطابق مع الجهاز المركب."
+  }
+ ]
+}

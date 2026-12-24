@@ -2335,20 +2335,6 @@
    "parent": "pitot_static"
   },
   {
-   "no": 150,
-   "id": "belly_access_panel",
-   "group": "O",
-   "group_title_ar": "الجسم من الخارج",
-   "name_en": "Belly access panel",
-   "name_ar": "غطاء فحص بطن الطائرة",
-   "ata": "53",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "EXT",
-   "parent": "fuselage"
-  },
-  {
    "no": 151,
    "id": "tail_tiedown_ring",
    "group": "O",
@@ -2384,20 +2370,6 @@
    "name_en": "Registration marks",
    "name_ar": "علامات التسجيل",
    "ata": "11",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "EXT",
-   "parent": "fuselage"
-  },
-  {
-   "no": 154,
-   "id": "fuselage_drain_hole",
-   "group": "O",
-   "group_title_ar": "الجسم من الخارج",
-   "name_en": "Fuselage drain hole",
-   "name_ar": "ثقب تصريف الجسم",
-   "ata": "53",
    "note": "",
    "verify": false,
    "schematic": false,
@@ -2445,20 +2417,6 @@
    "schematic": false,
    "show": "EXT",
    "parent": "fuel_strainer"
-  },
-  {
-   "no": 158,
-   "id": "battery_drain_tube",
-   "group": "O",
-   "group_title_ar": "الجسم من الخارج",
-   "name_en": "Battery box drain",
-   "name_ar": "تصريف صندوق البطارية",
-   "ata": "24",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "EXT",
-   "parent": "battery"
   },
   {
    "no": 185,
@@ -2552,20 +2510,6 @@
    "name_en": "Door window latch",
    "name_ar": "مزلاج نافذة الباب",
    "ata": "56",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "CABIN",
-   "parent": "cabin_door"
-  },
-  {
-   "no": 202,
-   "id": "door_pocket",
-   "group": "S",
-   "group_title_ar": "المقاعد والمقصورة",
-   "name_en": "Door map pocket",
-   "name_ar": "جيب الباب",
-   "ata": "25",
    "note": "",
    "verify": false,
    "schematic": false,
