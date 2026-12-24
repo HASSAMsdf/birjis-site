@@ -1,0 +1,325 @@
+{
+ "id": "P151",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 151,
+ "title_ar": "الصقيع على الجناح",
+ "title_en": "Frost on the wing",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يصف الليلة التي يتكون فيها الصقيع، ولماذا يبدأ بالأسطح لا بالهواء.",
+  "أن يشرح لماذا تفسد خشونة الصقيع الرفع، مع أن وزنه لا يُذكر.",
+  "أن يفحص الجناح والذيل وأسطح التحكم والمروحة بالعين واليد.",
+  "أن يختار طريقة إزالة آمنة، ويمنع الماء من التجمد مرة أخرى.",
+  "أن يطبق قاعدة الجناح النظيف بلا استثناء."
+ ],
+ "objectives_en": [
+  "Describe the kind of night on which frost forms, and why it begins on surfaces and not in the air.",
+  "Explain why the roughness of frost spoils the lift, although its weight is negligible.",
+  "Check the wing, the tail, the control surfaces and the propeller by eye and by hand.",
+  "Choose a safe way to remove it, and keep the water from freezing again.",
+  "Apply the clean wing rule with no exception."
+ ],
+ "summary_ar": "طبقة بيضاء رقيقة تبدو كالغبار، ولا تزن شيئاً يُذكر. لكنها تكفي لتبقى طائرتك على المدرج، أو لتنهار بعد الإقلاع بقليل. هنا تعرف السبب: الصقيع لا يثقل الجناح، بل يخشّنه.",
+ "summary_en": "A thin white layer looks like dust and weighs almost nothing. Yet it is enough to keep your airplane on the runway, or to make it stall just after takeoff. Here you learn the reason: frost does not load the wing, it roughens it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "صباح شتوي مشمس، والهواء ساكن، والرؤية ممتازة. أفضل جو للطيران. تصل إلى الطائرة، فتجد ظهر الجناح أبيض. تلمسه: طبقة أرق من ورقة. موعدك بعد نصف ساعة، وتقول لنفسك إن الريح ستنفضها في أثناء الجري على المدرج.\n\nالصقيع ملتصق بالقشرة، ولا تعتمد على الريح لإزالته. وهذه الطبقة الرقيقة كافية لتغيّر جناحك إلى جناح آخر لا تعرف متى ينهار.",
+   "text_en": "It is a sunny winter morning, the air is still, and the visibility is excellent: the best weather for flying. You come to the airplane and find the top of the wing white. You touch it: a layer thinner than a sheet of paper. You are due to fly in half an hour, and you tell yourself that the wind will blow it off during the takeoff roll.\n\nFrost sticks to the skin, and you must not count on the wind to remove it. This thin layer is enough to turn your wing into another wing, and you do not know when that one stalls."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يتكون؟",
+   "heading_en": "How does it form?",
+   "text": "في ليل صافٍ وهادئ تفقد الأسطح حرارتها نحو السماء، فتصبح أبرد من الهواء حولها. والجناح سطح واسع مكشوف. إذا نزلت حرارة سطحه تحت نقطة الندى ترك الهواء عليه رطوبته. وإن كان السطح تحت درجة التجمد {{fact:temp.water_freeze_c}} صار بخار الماء بلورات مباشرة: هذا هو الصقيع (Frost).\n\nراجع الدرس P145 عن نقطة الندى. ولاحظ أنك لا تحتاج إلى غيمة ولا إلى ثلج: السماء الصافية نفسها هي السبب. وقد يظهر أيضاً على الجناح فوق خزاني الوقود بعد رحلة طويلة في هواء بارد، لأن الوقود والهيكل يبقيان باردين بعد الهبوط.",
+   "text_en": "On a clear, calm night surfaces lose their heat toward the sky, and they become colder than the air around them. The wing is a wide, exposed surface. When its temperature falls below the dew point, the air leaves its moisture on it. If the surface is below the freezing point, {{fact:temp.water_freeze_c}}, the water vapor turns directly into crystals: that is frost.\n\nSee lesson P145 on the dew point. Notice that you need neither a cloud nor snow: the clear sky itself is the cause. Frost may also appear on the wing above the two fuel tanks after a long flight in cold air, because the fuel and the structure stay cold after landing."
+  },
+  {
+   "type": "text",
+   "heading": "خشونة لا وزن",
+   "heading_en": "Roughness, not weight",
+   "text": "تذكّر الطبقة الحدّية (Boundary layer) من الدرس P116: الهواء الملاصق للقشرة بطيء، والذي فوقه أسرع. على قشرة ملساء هذه الطبقة رقيقة، فيتبع الهواء ظهر الجناح حتى آخره.\n\nبلورات الصقيع تعمل كورق زجاج. تبطئ الهواء القريب وتجعله مضطرباً، فتسمك الطبقة وتتعب. وحين ترفع المقدمة للإقلاع لا يستطيع الهواء المتعب أن يتبع ظهر الجناح، فينفصل عنه عند زاوية هجوم أصغر من الزاوية الحرجة المعتادة.\n\nوالأرقام صريحة: طبقة لا تزيد على ورق الزجاج الخشن سمكاً ولا خشونة قد تنقص الرفع {{fact:awh.frost_lift}} وتزيد المقاومة حتى {{fact:awh.frost_drag}}. أما الوزن الذي تضيفه فلا يُذكر أمام هذا.",
+   "text_en": "Remember the boundary layer from lesson P116: the air next to the skin is slow, and the air above it is faster. On a smooth skin this layer is thin, and the air follows the top of the wing to its end.\n\nFrost crystals work like sandpaper. They slow the nearby air and make it swirl, so the layer grows thick and tired. When you raise the nose for takeoff, the tired air cannot follow the top of the wing, and it separates from it at an angle of attack smaller than the usual critical angle.\n\nThe numbers are plain: a layer no thicker and no rougher than coarse sandpaper can reduce the lift by {{fact:awh.frost_lift}} and increase the drag by up to {{fact:awh.frost_drag}}. The weight that it adds is nothing next to this."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "frost_rough",
+   "caption": "الجناح نفسه في الليل، وفي الصباح، وعلى المدرج، وبعد التنظيف. البلورات مكبّرة، والأشرطة بلا مقياس.",
+   "caption_en": "The same wing at night, in the morning, on the runway and after cleaning. The crystals are enlarged, and the bars have no scale.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "ليل صافٍ وهادئ. تخرج حرارة الجناح إلى السماء، فيترسب بخار الماء عليه بلورات صقيع.",
+     "text_en": "A clear, calm night. The wing's heat leaves toward the sky, and water vapor settles on it as frost crystals."
+    },
+    {
+     "at": 0.19,
+     "show": 0.31,
+     "text": "الصباح: زاد وزن الطائرة زيادة لا تكاد تُرى. الوزن ليس المشكلة.",
+     "text_en": "Morning: the airplane's weight has grown by a sliver that you can hardly see. The weight is not the problem."
+    },
+    {
+     "at": 0.33,
+     "show": 0.5,
+     "text": "نكبّر السطح. فوق النظيف طبقة بطيئة رقيقة. وفوق الصقيع تبطئ الخشونة الهواء، فتسمك الطبقة وتدور.",
+     "text_en": "A close look at the skin. Over the clean one the slow layer is thin. Over the frost the roughness slows the air, and the layer grows thick and swirls."
+    },
+    {
+     "at": 0.55,
+     "show": 0.72,
+     "text": "على المدرج ترفع المقدمة: ينفصل الهواء عن ظهر الجناح، ويبقى الرفع أقل من الوزن.",
+     "text_en": "On the runway you raise the nose: the air separates from the top of the wing, and the lift stays less than the weight."
+    },
+    {
+     "at": 0.765,
+     "show": 0.84,
+     "text": "تعود وتزيل الصقيع كله، وتمرر يدك على السطح من أوله إلى آخره لتتأكد.",
+     "text_en": "You go back and remove all the frost, and you pass your hand over the skin from end to end to make sure."
+    },
+    {
+     "at": 0.885,
+     "show": 1,
+     "text": "السرعة نفسها والزاوية نفسها بجناح نظيف: الهواء يتبع السطح، والرفع يتجاوز الوزن.",
+     "text_en": "The same speed and the same angle with a clean wing: the air follows the surface, and the lift passes the weight."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ما الذي يخدعك على المدرج؟",
+   "title_en": "What deceives you on the runway?",
+   "text": "المحرك سليم، والسرعة تزيد، والعداد يقول إنك وصلت إلى سرعة الدوران. لكن سرعات دليلك قيست بجناح نظيف. بجناح خشن قد تترك الطائرة الأرض بمساعدة التأثير الأرضي ثم لا تصعد، وقد ينهار الجناح قبل أن تسمع المنبه.",
+   "text_en": "The engine is healthy, the speed is rising, and the indicator says that you have reached rotation speed. But the speeds in your handbook were measured with a clean wing. With a rough wing the airplane may leave the ground with the help of ground effect and then fail to climb, and the wing may stall before you hear the horn."
+  },
+  {
+   "type": "steps",
+   "title": "الفحص على 172S",
+   "title_en": "The check on the 172S",
+   "items": [
+    "اصعد باستعمال درجة التزود بالوقود ومقبضها، وانظر إلى ظهر الجناحين. من الأرض لا تراه.",
+    "المس بيدك العارية قرب الحافة الأمامية وفي الوسط: الصقيع الرقيق لا يُرى دائماً في ضوء ضعيف.",
+    "افحص المثبت الأفقي والزعنفة، ودفة الارتفاع ودفة الاتجاه، والجنيحين والقلابات، ثم شفرتي المروحة والمفتاح مطفأ، ولا تدر المروحة بيدك.",
+    "حرّك أدوات التحكم إلى آخرها: ماء متجمد في مفصلة قد يمسكها.",
+    "تأكد من فتحة منبه الانهيار، وأنبوب بيتو، وفتحة الضغط الساكن."
+   ],
+   "items_en": [
+    "Use the refueling step and handle to climb up, and look at the top of both wings. You cannot see it from the ground.",
+    "Touch it with your bare hand near the leading edge and in the middle: thin frost is not always visible in poor light.",
+    "Check the horizontal stabilizer, the fin, the elevator, the rudder, the ailerons and the flaps, and then the propeller blades with the switch off, and do not turn the propeller by hand.",
+    "Move the controls to their full travel: frozen water in a hinge can hold them.",
+    "Check the stall warning opening, the pitot tube and the static port."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: الأسطح التي يجب أن تكون نظيفة",
+   "label_en": "Show on the model: the surfaces that must be clean",
+   "parts": [
+    "wing",
+    "horizontal_stabilizer",
+    "vertical_stabilizer",
+    "elevator",
+    "aileron",
+    "propeller"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "كيف تزيله؟",
+   "heading_en": "How do you remove it?",
+   "text": "أسهل طريق مكان دافئ: حظيرة مدفأة حتى يذوب كله ويجف. إن خرجت الطائرة مبللة إلى هواء تحت التجمد فسيتجمد الماء ثانية، وقد يفعل ذلك داخل مفصلة لا تراها. جففها قبل أن تخرج.\n\nوالطريق الثاني سائل إزالة الجليد (Deicing fluid)، يُرش أو يُمسح باليد. استعمل فقط النوع الذي يوصي به صانع الطائرة، لأن غيره قد يضر الزجاج والطلاء. ولا توجهه إلى أنبوب بيتو ولا إلى فتحة الضغط الساكن.\n\nولا تصقل الصقيع حتى يصير أملس وتكتفي بذلك. دليل FAA للمعلومات الجوية (AIM) ينصح بتجنب الصقيع المصقول أيضاً، ودليل 172S يطلب إزالة حتى القليل منه عن الجناح والذيل وأسطح التحكم. والأفضل أن تمنعه: مظلة أو حظيرة أو أغطية للجناحين في الليلة التي تتوقعه فيها.",
+   "text_en": "The easiest way is a warm place: a heated hangar until all of it melts and dries. If the airplane goes out wet into air below freezing, the water will freeze again, and it may do so inside a hinge where you do not see it. Dry it before it goes out.\n\nThe second way is deicing fluid, sprayed on or wiped on by hand. Use only the type that the airplane's manufacturer recommends, because another may harm the windows and the paint. Do not aim it at the pitot tube or the static port.\n\nDo not polish the frost until it is smooth and stop there. The FAA's Aeronautical Information Manual (AIM) advises pilots to avoid polished frost as well, and the 172S handbook asks you to remove even a little of it from the wing, the tail and the control surfaces. It is better to prevent it: a shelter, a hangar or wing covers on the night when you expect it."
+  },
+  {
+   "type": "check",
+   "q_ar": "أشرقت الشمس وذاب الصقيع عن الجناح الأيمن، وبقي على الأيسر لأنه في الظل. هل تقلع؟",
+   "q_en": "The sun is up. The frost has melted from the right wing and stays on the left one, which is in the shade. Do you take off?",
+   "a_ar": "لا. الجناح الأيسر سيعطي رفعاً أقل وينهار أولاً، فتميل الطائرة إليه قرب الأرض. أزل الصقيع كله، وجفف الماء، ثم المس الجناحين قبل الركوب.",
+   "a_en": "No. The left wing will give less lift and stall first, and the airplane will roll toward it close to the ground. Remove all the frost, dry the water, and then touch both wings before you get in."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تحكم بالوزن: «هذه الطبقة لا تزن شيئاً». وأن تنظف الجناحين وتنسى الذيل. وأن تكشط بأداة حادة فتخدش القشرة. وأن تصب ماء ساخناً في هواء متجمد فيصير جليداً. وأن تثق بنظرة من بعيد.",
+   "text_en": "Judging by weight: \"this layer weighs nothing\". Cleaning the wings and forgetting the tail. Scraping with a sharp tool and scratching the skin. Pouring hot water in freezing air, so that it turns to ice. Trusting a look from far away."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ليل صافٍ وهادئ وسطح تحت التجمد يصنعان الصقيع. ضرره من خشونته: يبطئ الهواء على ظهر الجناح فينفصل مبكراً، فيقل الرفع وتزيد المقاومة. والقاعدة قصيرة: جناح نظيف كله، أو لا إقلاع. انظر، والمس، ثم أزل، ثم المس مرة ثانية.",
+   "text_en": "A clear, calm night and a surface below freezing make frost. Its harm comes from its roughness: it slows the air on top of the wing, which separates early, so the lift falls and the drag rises. The rule is short: a completely clean wing, or no takeoff. Look, touch, remove it, then touch again."
+  }
+ ],
+ "key_terms": [
+  "frost",
+  "dew_point",
+  "boundary_layer",
+  "critical_angle_of_attack",
+  "stall",
+  "stall_warning",
+  "deicing_fluid",
+  "structural_icing"
+ ],
+ "facts_used": [
+  "temp.water_freeze_c",
+  "awh.frost_lift",
+  "awh.frost_drag"
+ ],
+ "parts": [
+  "wing",
+  "wing_skin",
+  "horizontal_stabilizer",
+  "refuel_step",
+  "refuel_handle",
+  "vertical_stabilizer",
+  "elevator",
+  "aileron",
+  "propeller"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يضر الصقيع الرقيق بالإقلاع؟",
+   "q_en": "Why does thin frost harm the takeoff?",
+   "choices_ar": [
+    "لأنه يزيد وزن الطائرة كثيراً",
+    "لأنه يبرّد المحرك",
+    "لأن خشونته تفسد جريان الهواء فوق الجناح",
+    "لأنه يغلق فتحات التهوية"
+   ],
+   "choices_en": [
+    "Because it adds a lot of weight",
+    "Because it cools the engine",
+    "Because its roughness spoils the airflow over the wing",
+    "Because it closes the vents"
+   ],
+   "answer": 2,
+   "explain_ar": "الوزن لا يُذكر. الهواء ينفصل عن ظهر الجناح عند زاوية أصغر من المعتاد.",
+   "explain_en": "The weight is negligible. The air separates from the top of the wing at a smaller angle than usual."
+  },
+  {
+   "q_ar": "أي ليلة تتوقع بعدها صقيعاً على الجناح؟",
+   "q_en": "After which night do you expect frost on the wing?",
+   "choices_ar": [
+    "صافية وهادئة، وسطح الجناح ينزل تحت التجمد",
+    "غائمة ودافئة",
+    "عاصفة وفيها ريح قوية",
+    "صيفية ورطبة"
+   ],
+   "choices_en": [
+    "Clear and calm, with the wing surface falling below freezing",
+    "Cloudy and warm",
+    "Stormy with a strong wind",
+    "A humid summer night"
+   ],
+   "answer": 0,
+   "explain_ar": "السماء الصافية تسمح للسطح بأن يفقد حرارته، والهدوء يُبقي الهواء البارد ملاصقاً له.",
+   "explain_en": "The clear sky lets the surface lose its heat, and the calm keeps the cold air next to it."
+  },
+  {
+   "q_ar": "متى ينهار جناح عليه صقيع، مقارنة بجناح نظيف؟",
+   "q_en": "When does a frosted wing stall, compared with a clean one?",
+   "choices_ar": [
+    "عند زاوية أكبر",
+    "عند الزاوية نفسها دائماً",
+    "لا ينهار أبداً",
+    "عند زاوية أصغر وسرعة أعلى"
+   ],
+   "choices_en": [
+    "At a larger angle",
+    "Always at the same angle",
+    "It never stalls",
+    "At a smaller angle and a higher speed"
+   ],
+   "answer": 3,
+   "explain_ar": "لذلك لا تعود سرعات الدليل صالحة، وقد لا يسبق المنبه الانهيار.",
+   "explain_en": "So the speeds in the handbook no longer hold, and the horn may not sound before the stall."
+  },
+  {
+   "q_ar": "ذاب الصقيع في الحظيرة والقشرة مبللة، والهواء في الخارج تحت التجمد. ماذا تفعل؟",
+   "q_en": "The frost has melted in the hangar and the skin is wet, and the air outside is below freezing. What do you do?",
+   "choices_ar": [
+    "أخرجها فوراً كي يجففها الهواء",
+    "أجففها أولاً، وأفحص المفصلات، ثم أخرجها",
+    "أترك الماء فهو أملس",
+    "أرش عليها ماء بارداً"
+   ],
+   "choices_en": [
+    "Take it out at once so that the air dries it",
+    "Dry it first, check the hinges, and then take it out",
+    "Leave the water, because it is smooth",
+    "Spray cold water on it"
+   ],
+   "answer": 1,
+   "explain_ar": "الماء يتجمد ثانية، وقد يمسك أداة تحكم.",
+   "explain_en": "The water freezes again, and it may hold a control."
+  },
+  {
+   "q_ar": "مسحت الجناحين حتى صارا نظيفين. ما الذي بقي؟",
+   "q_en": "You have wiped both wings until they are clean. What is left?",
+   "choices_ar": [
+    "لا شيء، فالجناح وحده يهم",
+    "الإطارات فقط",
+    "الذيل وأسطح التحكم والمروحة وفتحات الهواء",
+    "مقصورة الركاب"
+   ],
+   "choices_en": [
+    "Nothing, because only the wing matters",
+    "Only the tires",
+    "The tail, the control surfaces, the propeller and the air openings",
+    "The passenger cabin"
+   ],
+   "answer": 2,
+   "explain_ar": "كل سطح يصنع قوة أو يتحرك أو يقيس يجب أن يكون نظيفاً.",
+   "explain_en": "Every surface that makes a force, moves or measures must be clean."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Dew and Frost, p. 12-15; Precipitation, p. 12-17"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Stalls, p. 5-26 (Figure 5-40); Chapter 4, boundary layer, p. 4-2"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 20, Icing Hazards, pp. 20-6 to 20-7; cold-soaked airframe, pp. 20-3 to 20-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 7, Section 6, paragraph 7-6-15, Operations in Ground Icing Conditions, pp. 7-6-18 to 7-6-19"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 15, Ground Deicing of Aircraft and Frost Removal, pp. 15-23 to 15-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Preflight Inspection, p. 4-6; Cold Weather Operation, p. 4-48 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طبقة لا تزيد على ورق الزجاج الخشن سمكاً ولا خشونة قد تنقص الرفع {{fact:awh.frost_lift}} وتزيد المقاومة حتى {{fact:awh.frost_drag}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

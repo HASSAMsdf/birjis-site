@@ -1,0 +1,335 @@
+{
+ "id": "P152",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 152,
+ "title_ar": "قراءة كيس الريح وتقارير الريح",
+ "title_en": "Reading a wind sock and wind reports",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرف من كيس الريح الجهة التي تأتي منها الريح.",
+  "أن يقدّر قوة الريح ووجود الهبّات من شكل الكيس وحركته.",
+  "أن يختار طرف المدرج المناسب للريح.",
+  "أن يفرّق بين ريح مغناطيسية تُسمع بالراديو وريح حقيقية تُكتب في METAR."
+ ],
+ "objectives_en": [
+  "To find from the wind sock where the wind comes from.",
+  "To judge the strength of the wind and the presence of gusts from the shape and movement of the sock.",
+  "To choose the runway end that suits the wind.",
+  "To tell a magnetic wind heard on the radio from a true wind written in a METAR."
+ ],
+ "summary_ar": "كيف تقرأ كيس الريح: الفتحة نحو الريح والذيل معها، وكم تقول استقامته وتأرجحه. ثم لماذا تُقارن ريح البرج برقم المدرج مباشرة، وريح METAR لا.",
+ "summary_en": "How to read a wind sock: the mouth faces the wind, the tail goes with it, and its straightness and swing tell you more. Then why the tower wind can be compared directly with the runway number, and the METAR wind cannot.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "قبل كل إقلاع وكل هبوط تسأل سؤالاً واحداً: من أين تأتي الريح؟ تقلع سيسنا 172 وتهبط في وجه الريح ما أمكن، لأن الريح الأمامية تعطي الجناح جزءاً من السرعة الجوية مجاناً، فتقل سرعة العجلات على الأرض وتقصر المسافة.\n\nوالجواب يأتيك من مصدرين: كيس تراه بعينك، وتقرير تسمعه أو تقرؤه. لكل منهما طريقة قراءة، والخلط بينهما يضعك على الطرف الخطأ من المدرج.",
+   "text_en": "Before every takeoff and every landing you ask one question: where does the wind come from? The Cessna 172 takes off and lands into the wind whenever possible, because a headwind gives the wing part of its airspeed for free. The wheels then run more slowly over the ground, and the distance gets shorter.\n\nThe answer comes from two sources: a sock that you see, and a report that you hear or read. Each has its own way of reading, and mixing them up puts you at the wrong end of the runway."
+  },
+  {
+   "type": "text",
+   "heading": "كيس الريح: الفتحة أولاً",
+   "heading_en": "The wind sock: look at the mouth first",
+   "text": "كيس الريح (Wind sock) أنبوب من القماش، له فتحة واسعة مثبتة على عمود يدور، وذيل ضيق حر. يدخل الهواء من الفتحة ويخرج من الذيل، فيدير الكيس حول العمود حتى تواجه الفتحة الريح.\n\nالقاعدة إذن: الفتحة الواسعة تشير إلى الجهة التي تأتي منها الريح، والذيل إلى الجهة التي تذهب إليها. وتقترب للهبوط وأنت تتجه نحو الفتحة، أي من جهة الذيل. قل في نفسك: «أدخل من الذيل وأخرج من الفتحة».",
+   "text_en": "A wind sock is a fabric tube. Its wide mouth is fixed to a mast that lets it turn, and its narrow tail is free. Air goes in at the mouth and out at the tail, and it swings the sock around the mast until the mouth faces the wind.\n\nSo the rule is: the wide mouth points to where the wind comes from, and the tail points to where it goes. You approach to land flying toward the mouth, that is, from the side of the tail. Tell yourself: \"in over the tail, out over the mouth\"."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wind_sock_runway",
+   "caption": "الفتحة نحو الريح، وأنت تهبط نحو الفتحة",
+   "caption_en": "The mouth faces the wind, and you land toward the mouth",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "هواء ساكن: الكيس يتدلى على العمود، ولا يقول لك شيئاً عن الجهة.",
+     "text_en": "Still air: the sock hangs on its mast and tells you nothing about the direction."
+    },
+    {
+     "at": 0.14,
+     "show": 0.27,
+     "text": "هبّت ريح خفيفة من الغرب. دار الكيس حتى واجهت فتحته الريح، وذهب الذيل معها إلى الشرق.",
+     "text_en": "A light wind starts from the west. The sock turned until its mouth faced the wind, and the tail went with it to the east."
+    },
+    {
+     "at": 0.33,
+     "show": 0.43,
+     "text": "اشتدت الريح فارتفع الكيس واستقام. الجهة نفسها، والقوة أكبر.",
+     "text_en": "The wind grew stronger, so the sock rose and straightened. Same direction, more strength."
+    },
+    {
+     "at": 0.48,
+     "show": 0.585,
+     "text": "هبّات: يرتفع الكيس ويهبط ويتأرجح. السرعة الجوية ستتغير معه في الاقتراب.",
+     "text_en": "Gusts: the sock rises, drops and swings. The airspeed will change with it on approach."
+    },
+    {
+     "at": 0.64,
+     "show": 0.78,
+     "text": "تقترب من جهة الذيل وتهبط نحو الفتحة، أي في وجه الريح.",
+     "text_en": "You come in from the side of the tail and land toward the mouth, that is, into the wind."
+    },
+    {
+     "at": 0.85,
+     "show": 0.97,
+     "text": "دارت الريح وصارت من الشرق، فانقلب الكيس. الآن تهبط من الطرف الآخر للمدرج.",
+     "text_en": "The wind swung round and now comes from the east, so the sock turned over. Now you land from the other end of the runway."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "القوة والهبّات",
+   "heading_en": "Strength and gusts",
+   "text": "يعطيك الكيس فكرة عن القوة أيضاً. في الريح الخفيفة يتدلى الذيل، وكلما اشتدت ارتفع الكيس واستقام. لكنه لا يعطيك رقماً: هو تقدير بالعين.\n\nراقبه عدة ثوانٍ ولا تكتفِ بنظرة. كيس ثابت يعني ريحاً ثابتة. كيس يرتفع ويهبط ويتأرجح يعني هبّات، أي أن السرعة الجوية ستقفز وتنقص أثناء الاقتراب. وتذكّر أنه يقيس الريح حيث يقف هو. أشجار أو حظائر قريبة منه قد تعطيك صورة مختلفة عن طرف المدرج الآخر.",
+   "text_en": "The sock also gives you an idea of the strength. In a light wind the tail hangs down, and as the wind grows the sock rises and straightens. But it does not give you a number: it is an estimate by eye.\n\nWatch it for several seconds, not just one glance. A steady sock means a steady wind. A sock that rises, falls and swings means gusts, so the airspeed will jump and drop during the approach. And remember that it measures the wind where it stands. Trees or hangars close to it may give you a different picture from the other end of the runway."
+  },
+  {
+   "type": "text",
+   "heading": "مؤشرات أخرى حول الكيس",
+   "heading_en": "Other indicators near the sock",
+   "text": "قد ترى الكيس وسط الدائرة المقسّمة (Segmented circle)، وهي دائرة من قطع على الأرض تسهّل رؤيته من الجو. وقد تجد معه أداتين:\n\nحرف T الهوائي (Wind tee): طرفه العريض، أي العارضة، يواجه الريح مثل فتحة الكيس. لكن يجوز أن يُثبَّت يدوياً على المدرج المستعمل، فإذا وجدت كيساً بجانبه فالريح تُقرأ من الكيس.\n\nوالهرم الرباعي (Tetrahedron): رأسه الضيق يشير إلى اتجاه الهبوط. ينبّه دليل FAA الطيارين ألا يستعملوه لمعرفة الريح، وأن يحذروا منه حين تكون الريح خفيفة أو ساكنة، فقد لا يطابق المدرج المستعمل.",
+   "text_en": "You may see the sock in the middle of a segmented circle, a ring of pieces on the ground that makes it easy to find from the air. Two other devices may stand with it:\n\nThe wind tee: its wide end, the cross bar, faces the wind like the mouth of the sock. But it may be set by hand to match the runway in use, so if there is a sock beside it, read the wind from the sock.\n\nThe tetrahedron: its narrow point shows the direction of landing. The FAA manual warns pilots not to use it to find the wind, and to be careful with it when the wind is light or calm, because it may not match the runway in use."
+  },
+  {
+   "type": "text",
+   "heading": "الريح في التقرير: مغناطيسي أم حقيقي؟",
+   "heading_en": "Wind in a report: magnetic or true?",
+   "text": "التقرير يسمّي الجهة التي تأتي منها الريح أيضاً، بثلاثة أرقام للاتجاه ثم السرعة بالعقدة. لكن هناك فرق يغفل عنه المبتدئ: الشمال الذي تُقاس منه.\n\nما تسمعه بالراديو من البرج أو من النشرة الآلية منسوب إلى الشمال المغناطيسي، مثل رقم المدرج ومثل بوصلتك. وما تقرؤه مكتوباً في تقرير الرصد الجوي للمطار (METAR) منسوب إلى الشمال الحقيقي. والفرق بينهما هو الاختلاف المغناطيسي (Magnetic variation) في مكانك، وتجده على الخريطة.\n\nمثال من دليل FAA للطقس: {{fact:metar.ex_wind_group}} تُقرأ: من {{fact:metar.ex_wind_dir}} حقيقي، أي من الغرب، بسرعة {{fact:metar.ex_wind_speed}}، وهبّات حتى {{fact:metar.ex_wind_gust}}. الاتجاه والسرعة متوسط {{fact:metar.wind_average}}، أما الكيس فيريك هذه اللحظة. لذلك قد يختلفان قليلاً وكلاهما صحيح.",
+   "text_en": "A report also names the direction the wind comes from: three digits for the direction, then the speed in knots. But there is a difference that a beginner misses: which north it is measured from.\n\nWhat you hear on the radio, from the tower or from the recorded broadcast, is relative to magnetic north, like the runway number and like your compass. What you read in a written airport weather report (METAR) is relative to true north. The difference between them is the magnetic variation at your location, and you find it on the chart.\n\nAn example from the FAA weather handbook: {{fact:metar.ex_wind_group}} reads: from {{fact:metar.ex_wind_dir}} true, that is, from the west, at {{fact:metar.ex_wind_speed}}, with gusts to {{fact:metar.ex_wind_gust}}. The direction and the speed are an average over {{fact:metar.wind_average}}, while the sock shows this very moment. So the two may differ a little, and both are right."
+  },
+  {
+   "type": "steps",
+   "title": "من الكيس إلى المدرج",
+   "title_en": "From the sock to the runway",
+   "items": [
+    "ابحث عن الكيس قبل أن تدخل دائرة المطار، وقبل أن تدرج من الموقف.",
+    "حدد جهة الفتحة، وقل بصوت مسموع: «الريح من الغرب».",
+    "اختر طرف المدرج الذي يجعلك تهبط نحو الفتحة.",
+    "راقب الارتفاع والتأرجح عدة ثوانٍ لتعرف القوة والهبّات.",
+    "قارن بالتقرير المسموع، وإن اختلفا كثيراً فانتظر وأعد النظر."
+   ],
+   "items_en": [
+    "Find the sock before you enter the traffic pattern, and before you taxi out.",
+    "Find the side of the mouth and say aloud: \"the wind is from the west\".",
+    "Choose the runway end that makes you land toward the mouth.",
+    "Watch the height and the swing for several seconds to judge strength and gusts.",
+    "Compare with the spoken report. If they differ a lot, wait and look again."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: دائرة الاتجاه في HSI والبوصلة",
+   "label_en": "Show in the cockpit: the compass rose on the HSI, and the compass",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "مؤشر الوضع الأفقي (HSI) في 172S يعرض اتجاهاً مغناطيسياً. فالاتجاه على شاشتك ورقم المدرج والريح التي يقولها البرج كلها من شمال واحد، ويمكنك أن تقارنها مباشرة. أما الريح المكتوبة في METAR فحوّلها أولاً. وإذا جاءت الريح من جانب المدرج، فالدرس P044 يعلّمك كم منها مستعرض. وأقصى رياح مستعرضة مُثبتة في دليل هذه الطائرة {{fact:wind.max_demo_xwind}}، والدرس نفسه يشرح لماذا هي قيمة اختبار وليست وعداً لك.",
+   "text_en": "The horizontal situation indicator (HSI) of the 172S shows a magnetic heading. So the heading on your screen, the runway number and the wind that the tower gives all use the same north, and you can compare them directly. Convert the wind written in a METAR first. If the wind comes from the side of the runway, lesson P044 teaches you how much of it is crosswind. The maximum demonstrated crosswind in the manual of this aircraft is {{fact:wind.max_demo_xwind}}, and the same lesson explains why it is a test value and not a promise to you."
+  },
+  {
+   "type": "check",
+   "q_ar": "فتحة الكيس نحو الشرق وذيله نحو الغرب. نحو أي جهة تهبط؟",
+   "q_en": "The mouth of the sock is to the east and its tail to the west. Which way do you land?",
+   "a_ar": "نحو الشرق. الريح تأتي من الشرق، فتقترب من جهة الغرب وتهبط وأنت تواجه الفتحة.",
+   "a_en": "Toward the east. The wind comes from the east, so you approach from the west and land facing the mouth."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "البرج أولاً",
+   "title_en": "The tower comes first",
+   "text": "في المطار الذي يعمل برجه، المدرج هو ما يخصصه المراقب، والكيس وسيلتك للتأكد. إذا رأيت أن الريح لا تناسبك فقل ذلك للمراقب واطلب مدرجاً آخر.",
+   "text_en": "At an airport with a working tower, the runway is the one the controller assigns, and the sock is your cross-check. If you see that the wind does not suit you, tell the controller and ask for another runway."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقرأ الذيل سهماً، فتظن أن الريح تأتي من جهته. وأن تقارن ريح METAR برقم المدرج بلا تحويل، في منطقة اختلافها المغناطيسي كبير. وأن تنظر إلى الكيس مرة واحدة في بداية الدائرة ثم تنساه. الريح تتغير، فانظر إليه مرة أخرى في الاقتراب النهائي.",
+   "text_en": "Reading the tail as an arrow and thinking that the wind comes from there. Comparing a METAR wind with a runway number without converting it, in a region with a large magnetic variation. And looking at the sock once at the start of the pattern and then forgetting it. The wind changes, so look again on final approach."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "فتحة الكيس تواجه الريح، وأنت تهبط نحوها. كلما استقام الكيس اشتدت الريح، وإذا تأرجح ففيها هبّات. المسموع بالراديو مغناطيسي فتقارنه بالمدرج مباشرة، والمكتوب في METAR حقيقي. ومدربك ودليل طائرتك وإجراءات بلدك هي المرجع.",
+   "text_en": "The mouth of the sock faces the wind, and you land toward it. The straighter the sock, the stronger the wind, and a swinging sock means gusts. What you hear on the radio is magnetic, so you compare it with the runway directly. What is written in a METAR is true. Your instructor, your aircraft manual and the procedures of your country are the reference."
+  }
+ ],
+ "key_terms": [
+  "wind_sock",
+  "segmented_circle",
+  "metar",
+  "magnetic_variation",
+  "crosswind_component",
+  "gust_factor",
+  "traffic_pattern",
+  "control_tower",
+  "hsi"
+ ],
+ "facts_used": [
+  "metar.ex_wind_group",
+  "metar.ex_wind_dir",
+  "metar.ex_wind_speed",
+  "metar.ex_wind_gust",
+  "metar.wind_average",
+  "wind.max_demo_xwind"
+ ],
+ "parts": [],
+ "cockpit": [
+  "hsi",
+  "magnetic_compass"
+ ],
+ "quiz": [
+  {
+   "q_ar": "إلى أين تشير الفتحة الواسعة لكيس الريح؟",
+   "q_en": "Where does the wide mouth of the wind sock point?",
+   "choices_ar": [
+    "إلى الجهة التي تذهب إليها الريح",
+    "إلى الشمال الحقيقي دائماً",
+    "إلى الجهة التي تأتي منها الريح",
+    "إلى أقرب طرف من المدرج"
+   ],
+   "choices_en": [
+    "To where the wind is going",
+    "Always to true north",
+    "To where the wind comes from",
+    "To the nearest runway end"
+   ],
+   "answer": 2,
+   "explain_ar": "يدخل الهواء من الفتحة ويخرج من الذيل، فتواجه الفتحة الريح.",
+   "explain_en": "Air enters at the mouth and leaves at the tail, so the mouth faces the wind."
+  },
+  {
+   "q_ar": "ترى الكيس يرتفع ثم يهبط ويتأرجح يميناً ويساراً. ماذا تتوقع في الاقتراب؟",
+   "q_en": "You see the sock rise, drop and swing left and right. What do you expect on approach?",
+   "choices_ar": [
+    "هبّات تجعل السرعة الجوية تتغير",
+    "هواء ساكن",
+    "ريحاً ثابتة قوية",
+    "عطلاً في الكيس"
+   ],
+   "choices_en": [
+    "Gusts that make the airspeed change",
+    "Still air",
+    "A strong steady wind",
+    "A broken sock"
+   ],
+   "answer": 0,
+   "explain_ar": "الحركة المتقطعة للكيس تعني أن سرعة الريح واتجاهها يتغيران بسرعة.",
+   "explain_en": "The restless sock means that the wind speed and direction change quickly."
+  },
+  {
+   "q_ar": "يقول البرج إن الريح من اتجاه ما. من أي شمال يُقاس هذا الاتجاه؟",
+   "q_en": "The tower gives you a wind direction. Which north is it measured from?",
+   "choices_ar": [
+    "الشمال الحقيقي",
+    "الشمال المغناطيسي",
+    "شمال الشبكة على الخريطة",
+    "مقدمة الطائرة"
+   ],
+   "choices_en": [
+    "True north",
+    "Magnetic north",
+    "Grid north on the chart",
+    "The nose of the aircraft"
+   ],
+   "answer": 1,
+   "explain_ar": "الاتجاهات التي تُقال بالراديو مغناطيسية، أما ريح METAR المكتوبة فمن الشمال الحقيقي.",
+   "explain_en": "Directions spoken on the radio are magnetic, while the wind written in a METAR is from true north."
+  },
+  {
+   "q_ar": "بجانب الكيس هرم رباعي، والريح شبه ساكنة. كيف تستعمله؟",
+   "q_en": "There is a tetrahedron beside the sock, and the wind is almost calm. How do you use it?",
+   "choices_ar": [
+    "مؤشراً لقوة الريح",
+    "بديلاً عن الكيس دائماً",
+    "أهبط عكس رأسه الضيق",
+    "مؤشراً لاتجاه الهبوط، وبحذر، ولا تأخذ منه الريح"
+   ],
+   "choices_en": [
+    "As an indicator of wind strength",
+    "Always in place of the sock",
+    "Land opposite to its narrow point",
+    "As an indicator of landing direction, with caution, and never for the wind"
+   ],
+   "answer": 3,
+   "explain_ar": "الهرم يبيّن اتجاه الهبوط فقط، وقد لا يطابق المدرج المستعمل حين تكون الريح ساكنة.",
+   "explain_en": "The tetrahedron shows only the landing direction, and it may not match the runway in use when the wind is calm."
+  },
+  {
+   "q_ar": "لماذا قد يختلف الكيس قليلاً عن الريح في تقرير METAR؟",
+   "q_en": "Why may the sock differ a little from the wind in a METAR?",
+   "choices_ar": [
+    "لأن التقرير متوسط مدة، والكيس يريك اللحظة",
+    "لأن الكيس يقيس بالأمتار",
+    "لأن التقرير يذكر الجهة التي تذهب إليها الريح",
+    "لأن الكيس لا يدور"
+   ],
+   "choices_en": [
+    "Because the report is an average over a time, and the sock shows the moment",
+    "Because the sock measures in metres",
+    "Because the report names where the wind goes",
+    "Because the sock does not turn"
+   ],
+   "answer": 0,
+   "explain_ar": "التقرير متوسط، والكيس لحظي. وكلاهما يذكر الجهة التي تأتي منها الريح.",
+   "explain_en": "The report is an average and the sock is instant. Both name the direction the wind comes from."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-3-4, Visual Indicators at Airports Without an Operating Control Tower, pp. 4-3-8 to 4-3-9; 4-2-10, Directions, p. 4-2-10; 7-1-10, note on wind direction, p. 7-1-39; 7-1-28, METAR wind, p. 7-1-82"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Wind Direction Indicators, p. 14-20; Figures 14-37 and 14-38, p. 14-21"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, Wind Group, p. 24-10; Table 3-5, p. 3-15; Product Latency, p. 3-2"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6, Normal Takeoff, p. 6-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, maximum demonstrated crosswind velocity, p. 4-5; facts only"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Attitude and Heading Reference System and magnetometer (magnetic heading on the HSI), p. 7-64; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال مجموعة الريح {{fact:metar.ex_wind_group}} وقراءته: {{fact:metar.ex_wind_dir}} و{{fact:metar.ex_wind_speed}} و{{fact:metar.ex_wind_gust}}.",
+   "reason": "الأرقام مقروءة من صفحتها المذكورة في content/facts.d، وتنتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "متوسط الريح في التقرير محسوب على {{fact:metar.wind_average}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

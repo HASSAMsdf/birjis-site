@@ -1,0 +1,284 @@
+{
+ "id": "P155",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 155,
+ "title_ar": "العتبة المزاحة والمدرج المغلق",
+ "title_en": "Displaced threshold and closed runway",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يتعرف على العتبة المزاحة من الأسهم البيضاء والشريط الأبيض.",
+  "أن يذكر ما يجوز وما لا يجوز على الجزء الواقع قبل العتبة.",
+  "أن يفرّق بين الأبيض والأصفر في علامات الإسفلت.",
+  "أن يتعرف على المدرج المغلق، ويعرف أين يجد الخبر قبل الرحلة."
+ ],
+ "objectives_en": [
+  "To recognise a displaced threshold by the white arrows and the white bar.",
+  "To say what is and is not allowed on the part before the threshold.",
+  "To tell white from yellow in the markings on the asphalt.",
+  "To recognise a closed runway, and to know where to find the news before the flight."
+ ],
+ "summary_ar": "أين تلمس العجلات الأرض؟ أسهم بيضاء ثم شريط أبيض يعنيان أن الهبوط يبدأ بعد الشريط. والأصفر قبل العتبة ليس مدرجاً. وعلامة X صفراء على الطرفين تعني أن المدرج مغلق.",
+ "summary_en": "Where do the wheels touch? White arrows and then a white bar mean that landing begins beyond the bar. Yellow before the threshold is not runway. And a yellow X at both ends means that the runway is closed.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ترى من الاقتراب النهائي إسفلتاً طويلاً ومغرياً. لكن ليس كل إسفلت مدرجاً، وليس كل المدرج صالحاً لملامسة العجلات. الطلاء على الأرض يقول لك أين يبدأ حقك في الهبوط، وأين يُمنع أن تلمس الأرض أصلاً.\n\nأمامك علامتان يسهل خلطهما: عتبة أُبعدت عن بداية الإسفلت، ومدرج أُغلق كله. الأولى تعني «اهبط بعد هذا الخط»، والثانية تعني «لا تهبط هنا».",
+   "text_en": "On final approach you see a long, inviting strip of asphalt. But not all asphalt is runway, and not all of the runway is fit for the wheels to touch. The paint on the ground tells you where your right to land begins, and where you must not touch down at all.\n\nTwo markings are easily mixed up: a threshold that was moved away from the start of the asphalt, and a runway that is completely closed. The first means \"land beyond this line\", the second means \"do not land here\"."
+  },
+  {
+   "type": "text",
+   "heading": "العتبة المزاحة: الهبوط يبدأ لاحقاً",
+   "heading_en": "Displaced threshold: landing begins later",
+   "text": "العتبة (Threshold) هي بداية الجزء المتاح للهبوط. في المدرج العادي تقع عند بداية الإسفلت. أما العتبة المزاحة (Displaced threshold) فنُقلت إلى الداخل، فيرتفع مسار اقترابك فوق ما يقع قبل المدرج من أشجار أو مبانٍ أو طريق.\n\nتعرفها من ثلاث علامات بيضاء متتالية: أسهم على خط الوسط تشير إلى الأمام، ثم صف من رؤوس الأسهم بعرض المدرج، ثم شريط أبيض عريض من حافة إلى حافة. بعد الشريط تبدأ خطوط العتبة والرقم كالمعتاد. فاجعل نقطة الملامسة بعد الشريط دائماً.",
+   "text_en": "The threshold is the beginning of the part available for landing. On an ordinary runway it lies at the start of the asphalt. A displaced threshold has been moved inward, so your approach path passes higher over what lies before the runway: trees, buildings or a road.\n\nYou recognise it by three white markings in a row: arrows on the centreline that point forward, then a row of arrowheads across the width of the runway, then a wide white bar from edge to edge. After the bar come the threshold stripes and the number as usual. So always touch down beyond the bar."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يجوز قبل الشريط؟",
+   "heading_en": "What is allowed before the bar?",
+   "text": "الجزء الذي عليه الأسهم البيضاء مدرج سليم، لكنه ممنوع لملامسة الهبوط القادم من جهته. ويجوز فيه ثلاثة أشياء:\n\nأن تدرج عليه. وأن تبدأ منه الإقلاع، فتكسب طوله كله. وأن تستعمله من الجهة المعاكسة: إذا هبطت من الطرف الآخر جاز أن تتابع الدحرجة عليه حتى تقف.\n\nفالإزاحة تقصّر مسافة الهبوط من هذه الجهة فقط. وفي دليل المطارات تجد المسافة المتاحة للهبوط مكتوبة لكل طرف، فلا تعتمد على الطول الكلي.",
+   "text_en": "The part with the white arrows is sound runway, but landing aircraft that come from its side may not touch down on it. Three things are allowed there:\n\nYou may taxi on it. You may start your takeoff from it, and so gain its full length. And you may use it from the opposite direction: if you landed from the other end, you may continue the roll over it until you stop.\n\nSo the displacement shortens the landing distance from this side only. The Chart Supplement gives the landing distance available for each runway end, so do not rely on the total length."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "threshold_moves",
+   "caption": "أين يبدأ حقك في الهبوط؟",
+   "caption_en": "Where does your right to land begin?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.115,
+     "text": "مدرج عادي: العتبة عند بداية الإسفلت، ومسارك ينتهي بعدها بقليل.",
+     "text_en": "An ordinary runway: the threshold is at the start of the asphalt, and your path ends just beyond it."
+    },
+    {
+     "at": 0.17,
+     "show": 0.345,
+     "text": "أشجار قبل المدرج. تنتقل العتبة إلى الداخل ويرتفع المسار فوقها، وتلمس الأرض بعد الشريط الأبيض.",
+     "text_en": "Trees before the runway. The threshold moves inward, the path rises above them, and you touch down beyond the white bar."
+    },
+    {
+     "at": 0.385,
+     "show": 0.44,
+     "text": "الإقلاع يبدأ من أول الإسفلت، فوق الأسهم البيضاء. هذا الجزء مدرج سليم.",
+     "text_en": "A takeoff starts from the first of the asphalt, over the white arrows. This part is sound runway."
+    },
+    {
+     "at": 0.53,
+     "show": 0.67,
+     "text": "ومن الجهة الأخرى يجوز أن تتابع الدحرجة على الجزء نفسه حتى تقف.",
+     "text_en": "And from the other side you may roll on over the same part until you stop."
+    },
+    {
+     "at": 0.72,
+     "show": 0.8,
+     "text": "لون آخر: زوايا صفراء. هذا الإسفلت ليس مدرجاً، لا لهبوط ولا لإقلاع ولا لدرج.",
+     "text_en": "Another colour: yellow chevrons. This asphalt is not runway, not for landing, takeoff or taxiing."
+    },
+    {
+     "at": 0.85,
+     "show": 0.965,
+     "text": "علامة X صفراء على الطرفين: المدرج كله مغلق، فتزيد القدرة وتصعد من جديد.",
+     "text_en": "A yellow X at both ends: the whole runway is closed, so you add power and climb away."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الأصفر ليس مدرجاً",
+   "heading_en": "Yellow is not runway",
+   "text": "هذه قاعدة تختصر كثيراً: علامات المدرج بيضاء، والأصفر قبل بدايته أو بعد نهايته يعني أن هذا الإسفلت ليس لهبوطك ولا لإقلاعك.\n\nزوايا صفراء كبيرة متتابعة (Chevrons) قبل بداية المدرج أو بعد نهايته: سطح لا يصلح للهبوط ولا للإقلاع ولا للدرج، حتى لو بدا سليماً. قد يكون للحماية من نفث المحركات فقط، وقد لا يتحمل وزن الطائرة.\n\nورؤوس أسهم صفراء قبل الشريط الأبيض: عتبة منقولة (Relocated threshold). أُغلق جزء من المدرج، لأعمال صيانة مثلاً، فصار المدرج يبدأ بعده. لا هبوط على هذا الجزء ولا إقلاع، وقد يُسمح بالدرج عليه، ويقصر المدرج من الجهتين. انتبه، فالفرق بينها وبين العتبة المزاحة هو اللون.",
+   "text_en": "This rule saves a lot of memorising: runway markings are white, and yellow before its beginning or after its end means that this asphalt is not for your landing or your takeoff.\n\nLarge yellow chevrons in a row before the start of the runway or after its end: a surface that is unusable for landing, takeoff and taxiing, even if it looks sound. It may be there only against jet blast, and may not carry the weight of an aircraft.\n\nYellow arrowheads before the white bar: a relocated threshold. A part of the runway has been closed, for maintenance for example, and the runway now begins beyond it. There is no landing and no takeoff on this part, though taxiing may be allowed, and the runway is shorter in both directions. Be careful, because the difference from a displaced threshold is the colour."
+  },
+  {
+   "type": "text",
+   "heading": "المدرج المغلق: علامة X صفراء",
+   "heading_en": "The closed runway: a yellow X",
+   "text": "علامة X صفراء كبيرة على طرفي المدرج تعني أنه مغلق. في الإغلاق المؤقت توضع عند الطرفين فقط، أو يوضع مكانها X مرتفع بمصابيح مضيئة يُرى من بعيد. وفي الإغلاق الدائم تُمحى خطوط العتبة والرقم، وتُفصل الأضواء، وتتكرر العلامة على طول المدرج.\n\nلكن لا تنتظر العلامة. قد يُغلق المدرج ساعات ولا يضع أحد شيئاً على الأرض. الخبر الأكيد في النوتام (NOTAM) وفي نشرة المطار الآلية (ATIS)، وتقرؤه قبل أن تقلع من مطار المغادرة.",
+   "text_en": "A large yellow X at both ends of a runway means that it is closed. In a temporary closure it is placed at the two ends only, or a raised X with bright lamps takes its place and can be seen from far away. In a permanent closure the threshold stripes and the number are removed, the lights are disconnected, and the X is repeated along the runway.\n\nBut do not wait for the marking. A runway may be closed for some hours with nothing placed on the ground. The reliable news is in the NOTAMs and in the airport's recorded broadcast (ATIS), and you read it before you leave your departure airport."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "في الجو القياسي عند مستوى سطح البحر، وبالوزن الأقصى وأسلوب المدرج القصير، تحتاج 172S نحو {{fact:perf.ldg_50ft}} للهبوط فوق عائق قياسي، ومنها {{fact:perf.ldg_ground_roll}} دحرجة على الأرض. ابدأ العد من الشريط الأبيض، وليس من بداية الإسفلت. وفي يوم حار أو على عشب تزيد المسافة، فارجع إلى جدول الدليل.",
+   "text_en": "In standard air at sea level, at maximum weight and with the short-field technique, the 172S needs about {{fact:perf.ldg_50ft}} to land over a standard obstacle, of which {{fact:perf.ldg_ground_roll}} is ground roll. Start counting from the white bar, not from the start of the asphalt. On a hot day or on grass the distance grows, so go back to the table in the manual."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: العجلات التي يجب أن تلمس الأرض بعد الشريط",
+   "label_en": "Show on the aircraft: the wheels that must touch down beyond the bar",
+   "parts": [
+    "main_wheel_tire",
+    "nose_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "في الاقتراب النهائي، اقرأ الأرض بهذا الترتيب",
+   "title_en": "On final approach, read the ground in this order",
+   "items": [
+    "هل على الطرف X صفراء؟ إن رأيتها فأعد المحاولة فوراً.",
+    "ما لون العلامات قبل العتبة؟ أبيض: مدرج. أصفر: ليس مدرجاً.",
+    "أين الشريط الأبيض العريض؟ اجعل نقطة الملامسة بعده.",
+    "هل يكفي ما بقي من المدرج بعد الشريط؟ إن شككت فأعد المحاولة."
+   ],
+   "items_en": [
+    "Is there a yellow X at the end? If you see one, go around at once.",
+    "What colour are the markings before the threshold? White: runway. Yellow: not runway.",
+    "Where is the wide white bar? Put your touchdown point beyond it.",
+    "Is the runway that remains after the bar long enough? If in doubt, go around."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على الأرض في طرف مدرج عتبته مزاحة، والأسهم البيضاء أمامك. هل تبدأ الإقلاع من هنا أم من الشريط؟",
+   "q_en": "You are on the ground at the end of a runway with a displaced threshold, and the white arrows are in front of you. Do you start the takeoff here or from the bar?",
+   "a_ar": "من هنا إن أردت. المنع لملامسة الهبوط فقط، والإقلاع يستفيد من الطول كله.",
+   "a_en": "From here if you wish. Only touching down is forbidden, and the takeoff can use the whole length."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تستهدف بداية الإسفلت في كل مدرج، فتنزل منخفضاً فوق العائق الذي أُزيحت العتبة بسببه. وأن تحسب مسافة الهبوط من الطول الكلي. وأن تظن أن X توضع دائماً، فتهمل النوتام. وأن ترى مدرجاً واسعاً خالياً مغرياً ولا تسأل لماذا هو خالٍ.",
+   "text_en": "Aiming at the start of the asphalt on every runway, and so coming in low over the very obstacle for which the threshold was moved. Counting the landing distance from the total length. Thinking that an X is always placed, and so ignoring the NOTAMs. And seeing a wide, empty, inviting runway and not asking why it is empty."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أسهم بيضاء ثم شريط أبيض: عتبة مزاحة، اهبط بعد الشريط، ولك أن تقلع من بداية الأسهم. أصفر قبل العتبة: لا هبوط ولا إقلاع. X صفراء على الطرفين: مغلق، ابتعد. واقرأ النوتام قبل الرحلة، فالأرض لا تخبرك دائماً. ومدربك ودليل طائرتك وإجراءات بلدك هي المرجع.",
+   "text_en": "White arrows and then a white bar: a displaced threshold. Land beyond the bar, and you may take off from the start of the arrows. Yellow before the threshold: no landing and no takeoff. A yellow X at both ends: closed, stay away. And read the NOTAMs before the flight, because the ground does not always tell you. Your instructor, your aircraft manual and the procedures of your country are the reference."
+  }
+ ],
+ "key_terms": [
+  "displaced_threshold",
+  "final_approach",
+  "chart_supplement",
+  "notam",
+  "atis",
+  "ground_roll",
+  "go_around"
+ ],
+ "facts_used": [
+  "perf.ldg_50ft",
+  "perf.ldg_ground_roll"
+ ],
+ "parts": [
+  "main_wheel_tire",
+  "nose_wheel_tire"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أسهم بيضاء على خط الوسط تنتهي بشريط أبيض عريض. أين تلمس العجلات الأرض عند الهبوط؟",
+   "q_en": "White arrows on the centreline end at a wide white bar. Where do the wheels touch when you land?",
+   "choices_ar": [
+    "عند بداية الإسفلت",
+    "بعد الشريط الأبيض",
+    "على الأسهم",
+    "في أي مكان"
+   ],
+   "choices_en": [
+    "At the start of the asphalt",
+    "Beyond the white bar",
+    "On the arrows",
+    "Anywhere"
+   ],
+   "answer": 1,
+   "explain_ar": "الشريط هو العتبة، ومنه يبدأ الجزء المتاح للهبوط.",
+   "explain_en": "The bar is the threshold, and the part available for landing begins there."
+  },
+  {
+   "q_ar": "أي استعمال للجزء الذي عليه الأسهم البيضاء ممنوع؟",
+   "q_en": "Which use of the part with the white arrows is forbidden?",
+   "choices_ar": [
+    "بدء الإقلاع منه",
+    "الدرج عليه",
+    "متابعة الدحرجة عليه بعد هبوط من الجهة الأخرى",
+    "ملامسة الأرض عليه عند الهبوط من جهته"
+   ],
+   "choices_en": [
+    "Starting a takeoff from it",
+    "Taxiing on it",
+    "Rolling out over it after landing from the other side",
+    "Touching down on it when landing from its side"
+   ],
+   "answer": 3,
+   "explain_ar": "الباقي جائز، لأنه مدرج سليم. الممنوع هو الملامسة قبل الشريط.",
+   "explain_en": "The rest is allowed, because it is sound runway. What is forbidden is touching down before the bar."
+  },
+  {
+   "q_ar": "زوايا صفراء كبيرة قبل بداية المدرج. ماذا تعني؟",
+   "q_en": "Large yellow chevrons before the start of the runway. What do they mean?",
+   "choices_ar": [
+    "سطح لا يُستعمل للهبوط ولا للإقلاع ولا للدرج",
+    "مكان مفضل للملامسة",
+    "ممر سريع للخروج",
+    "عتبة مزاحة"
+   ],
+   "choices_en": [
+    "A surface not usable for landing, takeoff or taxiing",
+    "A preferred touchdown spot",
+    "A fast exit taxiway",
+    "A displaced threshold"
+   ],
+   "answer": 0,
+   "explain_ar": "علامات المدرج بيضاء. الأصفر يقول إن هذا الإسفلت ليس منه.",
+   "explain_en": "Runway markings are white. Yellow says that this asphalt does not belong to it."
+  },
+  {
+   "q_ar": "تصل إلى مطار بلا برج، ولا ترى X على المدرج، لكن النوتام يقول إنه مغلق. ماذا تصدّق؟",
+   "q_en": "You arrive at an airport without a tower and see no X on the runway, but a NOTAM says it is closed. Which do you believe?",
+   "choices_ar": [
+    "عيني، فأهبط",
+    "أسأل يونيكوم إذناً بالهبوط عليه",
+    "النوتام، ولا أهبط عليه",
+    "أهبط بسرعة وأغادر"
+   ],
+   "choices_en": [
+    "My eyes, so I land",
+    "I ask UNICOM for permission to land on it",
+    "The NOTAM, and I do not land on it",
+    "I land quickly and leave"
+   ],
+   "answer": 2,
+   "explain_ar": "العلامة قد لا توضع في الإغلاق المؤقت. النوتام هو الخبر الأكيد.",
+   "explain_en": "The marking may not be placed for a temporary closure. The NOTAM is the reliable news."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "2-3-3h to 2-3-3j, Runway Threshold Markings, Demarcation Bar, Chevrons and Threshold Bar, pp. 2-3-4 to 2-3-5; Figures 2-3-3, 2-3-4, 2-3-6 and 2-3-7, pp. 2-3-6 to 2-3-11; 2-3-6d and 2-3-6e, Closed Runways, pp. 2-3-24 to 2-3-25; 4-3-6d, Declared Distances, pp. 4-3-11 to 4-3-13"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Relocated Runway Threshold and Displaced Threshold, p. 14-5; Figures 14-5 and 14-6, pp. 14-6 to 14-7; Temporarily Closed Runways and Taxiways, p. 14-15"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الجزء ذو الزوايا الصفراء قد يكون للحماية من نفث المحركات وقد لا يتحمل وزن الطائرة.",
+   "reason": "الدليل (AIM p. 2-3-5 والشكل 2-3-6) يذكر أنه غير صالح للاستعمال ويسميه blast pad أو stopway. عدم تحمّل الوزن استنتاج عام ينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

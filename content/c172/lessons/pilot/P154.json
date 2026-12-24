@@ -1,0 +1,310 @@
+{
+ "id": "P154",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 154,
+ "title_ar": "أرقام المدارج والاتجاه المغناطيسي",
+ "title_en": "Runway numbers and magnetic heading",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يستنتج رقم المدرج من قراءة البوصلة على خط الوسط، وبالعكس.",
+  "أن يحسب رقم الطرف الآخر بإضافة 18 أو طرحها.",
+  "أن يشرح لماذا تُقاس الأرقام من الشمال المغناطيسي.",
+  "أن يتأكد من المدرج الصحيح قبل الإقلاع بثلاث مقارنات."
+ ],
+ "objectives_en": [
+  "To work out the runway number from the compass reading on the centreline, and the other way round.",
+  "To find the number of the other end by adding or subtracting 18.",
+  "To explain why the numbers are measured from magnetic north.",
+  "To confirm the right runway before takeoff with three comparisons."
+ ],
+ "summary_ar": "رقم المدرج هو اتجاهه المغناطيسي بلا الصفر الأخير، ولكل طرف رقم يختلف عن الآخر بـ18. تعلّم كيف تقارنه بأعلى دائرة HSI قبل الإقلاع، حتى لا تقلع من مدرج خاطئ.",
+ "summary_en": "A runway number is its magnetic direction without the last zero, and the two ends differ by 18. Learn to compare it with the top of the HSI before takeoff, so that you never depart from the wrong runway.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في عام 2006 سُمح لطائرة ركاب أن تقلع من المدرج 22، فاصطفّت على المدرج 26 وأقلعت منه. كان أقصر بكثير، فخرجت من نهايته وتحطمت. رقم المدرج يُكتب على الأرض، واتجاه الأنف يظهر على الأجهزة: نظرة إلى الاثنين تكشف خطأ كهذا.\n\nرقم المدرج ليس اسماً اختير عشوائياً. هو اتجاه، وتستطيع أن تتأكد منه في ثانية واحدة قبل أن تدفع الخانق.",
+   "text_en": "In 2006 a passenger aircraft was cleared to take off from Runway 22, but lined up on Runway 26 and departed from it. That runway was much shorter, and the aircraft ran off its end and crashed. A runway number is painted on the ground, and the heading of the nose shows on the instruments: one look at both reveals a mistake like this.\n\nA runway number is not a name chosen at random. It is a direction, and you can check it in one second before you push the throttle."
+  },
+  {
+   "type": "text",
+   "heading": "من أين يأتي الرقم؟",
+   "heading_en": "Where does the number come from?",
+   "text": "تخيّل طائرة تقترب للهبوط على خط وسط المدرج. الاتجاه الذي تشير إليه مقدمتها، مقيساً من الشمال المغناطيسي باتجاه عقارب الساعة، هو اتجاه هذا المدرج. اقسمه على عشرة وقرّبه إلى أقرب عدد صحيح، فيخرج الرقم.\n\nمثال: تقرأ البوصلة 152 وأنت على خط الوسط. القسمة على عشرة تعطي 15.2، وأقرب عدد صحيح 15. هذا هو المدرج 15. وبالعكس: المدرج 9 اتجاهه قريب من 090، أي نحو الشرق، والمدرج 36 نحو الشمال.\n\nولاحظ أن بطاقة مؤشر الاتجاه تفعل الشيء نفسه: مكتوب عليها 3 و6 و12 و15، بلا الصفر الأخير، وتحل حروف الجهات الأربع محل 9 و18 و27 و36. لذلك تقارن الرقمين مباشرة، ولا تحسب شيئاً.",
+   "text_en": "Imagine an aircraft approaching to land along the runway centreline. The direction its nose points to, measured clockwise from magnetic north, is the direction of this runway. Divide it by ten and round to the nearest whole number, and out comes the runway number.\n\nExample: the compass reads 152 when you are on the centreline. Dividing by ten gives 15.2, and the nearest whole number is 15. This is Runway 15. The other way round: Runway 9 lies close to 090, that is, toward the east, and Runway 36 toward the north.\n\nNote that the card of the heading indicator does the same thing: it is marked 3, 6, 12, 15, without the last zero, and the letters of the four directions stand in place of 9, 18, 27 and 36. So you compare the two numbers directly and calculate nothing."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "runway_number_rose",
+   "caption": "الرقم على الأرض هو الرقم على دائرة الاتجاه",
+   "caption_en": "The number on the ground is the number on the compass rose",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "طائرة على خط وسط المدرج، وحولها دائرة الاتجاهات. الشمال المغناطيسي في الأعلى.",
+     "text_en": "An aircraft on the runway centreline, with the compass rose around it. Magnetic north is at the top."
+    },
+    {
+     "at": 0.14,
+     "show": 0.29,
+     "text": "مدّ خطاً من مقدمتها إلى الدائرة: يصل إلى 15. هذا هو الرقم الذي يُكتب على الطرف الذي تدخل منه.",
+     "text_en": "Draw a line from its nose to the rose: it meets 15. This is the number painted at the end you enter from."
+    },
+    {
+     "at": 0.34,
+     "show": 0.52,
+     "text": "طائرة تأتي من الجهة الأخرى على الإسفلت نفسه. خطها يصل إلى 33.",
+     "text_en": "An aircraft comes from the other side over the same asphalt. Its line meets 33."
+    },
+    {
+     "at": 0.56,
+     "show": 0.66,
+     "text": "بين الرقمين نصف دورة، أي 18 عشرة. فتجمع 18 أو تطرحها.",
+     "text_en": "Between the two numbers lies half a turn, that is, 18 tens. So you add 18 or subtract it."
+    },
+    {
+     "at": 0.7,
+     "show": 0.82,
+     "text": "هكذا تراها في HSI: اتجاهك دائماً في الأعلى. القراءة 15 والأرض 15، فأنت على المدرج الصحيح.",
+     "text_en": "This is how you see it on the HSI: your heading is always at the top. It reads 15 and the ground says 15, so you are on the right runway."
+    },
+    {
+     "at": 0.87,
+     "show": 0.97,
+     "text": "خُصص لك 15 ولكنك اصطففت على المدرج المتقاطع. رأس الدائرة عند E، أي 9: لا تقلع.",
+     "text_en": "You were assigned 15, but you lined up on the crossing runway. The top of the rose is at E, that is, 9: do not take off."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لكل مدرج رقمان بينهما 18",
+   "heading_en": "Every runway has two numbers, 18 apart",
+   "text": "الرقم يُحدَّد من جهة الاقتراب. قطعة الإسفلت الواحدة تُستعمل من الجهتين، فلها رقم على كل طرف. والجهة المعاكسة نصف دورة كاملة، أي 18 عشرة. فإذا كان الطرف الأول 15 كان الثاني 33.\n\nالقاعدة: إذا كان الرقم أصغر من 18 أو يساويه فأضف 18، وإذا كان أكبر فاطرح 18. ولهذا ترى على اللوحة الحمراء رقمين مثل 15-33. ترتيبهما ليس صدفة: الرقم الأيسر لبداية المدرج التي على يسارك، والأيمن للتي على يمينك.",
+   "text_en": "The number is set from the direction of approach. The same strip of asphalt is used from both sides, so it has a number at each end. The opposite direction is a full half-turn away, that is, 18 tens. So if the first end is 15, the second is 33.\n\nThe rule: if the number is 18 or smaller, add 18. If it is larger, subtract 18. This is why you see two numbers on the red sign, such as 15-33. Their order is no accident: the left number is for the runway beginning on your left, and the right one for that on your right."
+  },
+  {
+   "type": "text",
+   "heading": "مدارج متوازية: L وC وR",
+   "heading_en": "Parallel runways: L, C and R",
+   "text": "مدرجان متوازيان لهما الاتجاه نفسه، فالرقم نفسه. لذلك يضاف حرف: L لليسار (Left) وR لليمين (Right)، وC للوسط (Center) إن كانت ثلاثة. اليسار واليمين كما يراهما الطيار المقترب. فالمدرج الذي هو 32R من جهة هو نفسه 14L من الجهة الأخرى.\n\nوالحرف جزء من الاسم. إن قال لك المراقب 32R فلا تكرر 32 وحدها، لأن المدرج الآخر على بعد أمتار.",
+   "text_en": "Two parallel runways have the same direction, so the same number. A letter is therefore added: L for left, R for right, and C for the center when there are three. Left and right are as the approaching pilot sees them. The runway that is 32R from one side is 14L from the other.\n\nThe letter is part of the name. If the controller says 32R, do not repeat only 32, because the other runway is just metres away."
+  },
+  {
+   "type": "steps",
+   "title": "تأكد قبل أن تدفع الخانق",
+   "title_en": "Check before you push the throttle",
+   "items": [
+    "اضبط علامة الاتجاه (Heading bug) على اتجاه المدرج المخصص لك وأنت واقف قبل الخط.",
+    "اقرأ اللوحة الحمراء قبل أن تدخل: هل فيها رقم مدرجك؟",
+    "اصطفّ على خط الوسط، واقرأ الرقم المكتوب على الأرض.",
+    "انظر إلى أعلى دائرة HSI: هل القراءة هي الرقم نفسه والعلامة تحتها؟",
+    "إن لم تتطابق الثلاثة فلا تقلع. قف واسأل."
+   ],
+   "items_en": [
+    "Set the heading bug to the direction of your assigned runway while you are stopped before the line.",
+    "Read the red sign before you enter: does it show your runway number?",
+    "Line up on the centreline and read the number painted on the ground.",
+    "Look at the top of the HSI: is it the same number, with the bug under it?",
+    "If the three do not agree, do not take off. Stop and ask."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: اتجاهك في HSI، ومقبض علامة الاتجاه، والبوصلة",
+   "label_en": "Show in the cockpit: your heading on the HSI, the heading bug knob and the compass",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "hdg_knob",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "تعرض 172S اتجاهاً مغناطيسياً على HSI في شاشات G1000. وفي اللوحة التقليدية مؤشر اتجاه تضبطه أنت على البوصلة، فإن نسيت ضبطه أخطأت المقارنة كلها. وتخبرك البوصلة في أعلى الزجاج بالجواب نفسه بلا كهرباء، لكن اقرأها والطائرة واقفة أو تسير مستقيمة.",
+   "text_en": "The 172S shows a magnetic heading on the HSI of its G1000 screens. The classic panel has a heading indicator that you set yourself to the compass, and if you forget to set it, the whole comparison is wrong. The compass at the top of the windshield gives the same answer without electricity, but read it when the aircraft is stopped or moving straight."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "لماذا مغناطيسي؟",
+   "title_en": "Why magnetic?",
+   "text": "لأن البوصلة التي في يد كل طيار تشير إلى الشمال المغناطيسي. لو كُتبت الأرقام من الشمال الحقيقي لاحتجت إلى تصحيح كل مرة. ولأن الاختلاف المغناطيسي يتغير ببطء مع السنين، قد يحتاج مدرج قديم إلى رقم جديد مع أنه لم يتحرك.",
+   "text_en": "Because the compass that every pilot has points to magnetic north. If the numbers were taken from true north, you would need a correction every time. And because magnetic variation changes slowly over the years, an old runway may need a new number although it has not moved."
+  },
+  {
+   "type": "check",
+   "q_ar": "تهبط على المدرج 27. ما رقم الطرف الآخر، ونحو أي جهة تتجه أنت؟",
+   "q_en": "You land on Runway 27. What is the number of the other end, and which way are you heading?",
+   "a_ar": "الطرف الآخر 9، لأن 27 ناقص 18 يساوي 9. وأنت تتجه نحو الغرب، قريباً من 270 على البوصلة.",
+   "a_en": "The other end is 9, because 27 minus 18 is 9. You are heading west, close to 270 on the compass."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن الرقم يقول أين يقع المدرج في المطار: المدرج 9 يتجه نحو الشرق، وليس بالضرورة في شرق المطار. وأن تخلط بين الطرفين، فتدخل دائرة المدرج 33 والجميع على 15. وأن تتوقع تطابقاً تاماً: الرقم مقرَّب، ففرق بضع درجات بين البوصلة وبين الرقم طبيعي. أما فرق كبير فيعني مدرجاً آخر.",
+   "text_en": "Thinking that the number says where the runway lies on the airport: Runway 9 points toward the east, and is not necessarily in the east of the airport. Mixing up the two ends, so that you join the pattern for Runway 33 while everyone is on 15. And expecting a perfect match: the number is rounded, so a few degrees between the compass and the number is normal. A large difference means another runway."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "رقم المدرج هو اتجاهه المغناطيسي مقسوماً على عشرة ومقرّباً، من جهة الاقتراب. الطرف الآخر يزيد أو ينقص 18. والحروف L وC وR تميّز المتوازية. قبل الإقلاع يجب أن تتفق ثلاثة: ما خُصص لك، والرقم على الأرض، وأعلى دائرة HSI.",
+   "text_en": "A runway number is its magnetic direction divided by ten and rounded, seen from the approach. The other end is 18 more or 18 less. The letters L, C and R tell parallel runways apart. Before takeoff three things must agree: what you were assigned, the number on the ground, and the top of the HSI."
+  }
+ ],
+ "key_terms": [
+  "magnetic_heading",
+  "hsi",
+  "heading_bug",
+  "magnetic_compass",
+  "magnetic_variation",
+  "heading_indicator",
+  "mandatory_instruction_sign",
+  "runway_incursion"
+ ],
+ "facts_used": [],
+ "parts": [],
+ "cockpit": [
+  "hsi",
+  "hdg_knob",
+  "magnetic_compass"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تقف على خط الوسط والبوصلة تقرأ 238. ما رقم المدرج؟",
+   "q_en": "You stand on the centreline and the compass reads 238. What is the runway number?",
+   "choices_ar": [
+    "23",
+    "38",
+    "6",
+    "24"
+   ],
+   "choices_en": [
+    "23",
+    "38",
+    "6",
+    "24"
+   ],
+   "answer": 3,
+   "explain_ar": "238 على عشرة يساوي 23.8، وأقرب عدد صحيح 24. أما 6 فهو الطرف الآخر.",
+   "explain_en": "238 divided by ten is 23.8, and the nearest whole number is 24. The number 6 is the other end."
+  },
+  {
+   "q_ar": "طرف المدرج 7. ما رقم طرفه الآخر؟",
+   "q_en": "One end of the runway is 7. What is the number of the other end?",
+   "choices_ar": [
+    "17",
+    "25",
+    "70",
+    "34"
+   ],
+   "choices_en": [
+    "17",
+    "25",
+    "70",
+    "34"
+   ],
+   "answer": 1,
+   "explain_ar": "7 زائد 18 يساوي 25. الجهة المعاكسة نصف دورة.",
+   "explain_en": "7 plus 18 is 25. The opposite direction is half a turn away."
+  },
+  {
+   "q_ar": "من أي شمال يُقاس رقم المدرج، ولماذا؟",
+   "q_en": "Which north is a runway number measured from, and why?",
+   "choices_ar": [
+    "المغناطيسي، ليُقارن بالبوصلة مباشرة",
+    "الحقيقي، لأنه لا يتغير",
+    "أي شمال، فالفرق غير مهم",
+    "شمال الخريطة"
+   ],
+   "choices_en": [
+    "Magnetic, so that it compares directly with the compass",
+    "True, because it never changes",
+    "Either, because the difference does not matter",
+    "The north of the chart"
+   ],
+   "answer": 0,
+   "explain_ar": "الهدف أن يقارن الطيار الرقم ببوصلته بلا تحويل.",
+   "explain_en": "The aim is that the pilot compares the number with the compass without any conversion."
+  },
+  {
+   "q_ar": "سُمح لك بالإقلاع من المدرج 15، واصطففت، ورأس دائرة HSI عند E، أي 9. ماذا تفعل؟",
+   "q_en": "You are cleared for takeoff on Runway 15. You line up, and the top of the HSI is at E, that is, 9. What do you do?",
+   "choices_ar": [
+    "أقلع، فالفرق صغير",
+    "أضبط علامة الاتجاه على 9 وأقلع",
+    "أبقى مكاني ولا أقلع، وأخبر المراقب",
+    "أضيف 18 إلى الرقم"
+   ],
+   "choices_en": [
+    "Take off, the difference is small",
+    "Set the heading bug to 9 and take off",
+    "Stay where I am, do not take off, and tell the controller",
+    "Add 18 to the number"
+   ],
+   "answer": 2,
+   "explain_ar": "9 و15 اتجاهان مختلفان تماماً، فأنت على مدرج آخر. لا تقلع حتى تتفق الثلاثة.",
+   "explain_en": "9 and 15 are quite different directions, so you are on another runway. Do not take off until the three agree."
+  },
+  {
+   "q_ar": "المدرج 32R من جهة، ماذا يكون من الجهة الأخرى؟",
+   "q_en": "A runway is 32R from one side. What is it from the other side?",
+   "choices_ar": [
+    "14R",
+    "14L",
+    "32L",
+    "14C"
+   ],
+   "choices_en": [
+    "14R",
+    "14L",
+    "32L",
+    "14C"
+   ],
+   "answer": 1,
+   "explain_ar": "32 ناقص 18 يساوي 14، واليمين يصير يساراً حين تنظر من الجهة المقابلة.",
+   "explain_en": "32 minus 18 is 14, and right becomes left when you look from the opposite side."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Runway Markings and Signs, p. 14-5; Runway Designation Marking and Figure 14-12, p. 14-8; Runway Confusion, p. 14-32; Chapter 16, Variation, p. 16-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "2-3-3b, Runway Designators, pp. 2-3-2 to 2-3-3; 2-3-8, Runway Holding Position Sign, p. 2-3-26; 2-3-9, Runway Location Sign, p. 2-3-30"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, Before-Takeoff and Takeoff Checks, p. 2-22"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Attitude and Heading Reference System and magnetometer (magnetic heading), p. 7-64; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الاختلاف المغناطيسي يتغير ببطء، فقد يحتاج مدرج قديم إلى رقم جديد.",
+   "reason": "الدليل (PHAK p. 16-6) يذكر أن الاختلاف يتغير قليلاً مع الزمن، وإعادة الترقيم استنتاج منه. ينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

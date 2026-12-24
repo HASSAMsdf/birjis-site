@@ -1,0 +1,319 @@
+{
+ "id": "P153",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 153,
+ "title_ar": "المطار بأبراج وبلا أبراج",
+ "title_en": "Towered and non-towered airports",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرّق بين مطار برجه يعمل ومطار بلا برج من سؤال واحد: من يرتّب الحركة؟",
+  "أن يذكر الخطوات التي تحتاج إلى موافقة البرج.",
+  "أن يعرف ماذا يفعل حين يكون البرج مغلقاً.",
+  "أن يجد التردد وساعات العمل قبل الوصول."
+ ],
+ "objectives_en": [
+  "To tell a working tower from no tower with one question: who puts the traffic in order?",
+  "To name the steps that need the approval of the tower.",
+  "To know what to do when the tower is closed.",
+  "To find the frequency and the operating hours before arrival."
+ ],
+ "summary_ar": "من يرتّب حركة الطائرات؟ في مطار برجه يعمل تحتاج إلى موافقة قبل كل خطوة. وفي مطار بلا برج لا أحد يأذن: تستمع وتعلن وتنظر. وكيف يصير المطار نفسه هذا نهاراً وذاك ليلاً.",
+ "summary_en": "Who puts the traffic in order? Where the tower is working you need approval before each step. Where there is none, nobody gives permission: you listen, announce and look. And how one airport can be the first by day and the second by night.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تصل إلى مطار لم تزره من قبل. هل تنتظر إذناً بالهبوط، أم تقرر أنت؟ إن انتظرت إذناً من مطار بلا برج فلن يجيبك أحد، وإن هبطت بلا إذن في مطار يعمل برجه فقد تدخل على مدرج فيه طائرة أخرى.\n\nالسؤال الذي يفصل بين الحالتين هو: من يرتّب حركة الطائرات هنا؟",
+   "text_en": "You arrive at an airport you have never visited. Do you wait for permission to land, or do you decide yourself? If you wait for permission at an airport without a tower, nobody will answer. If you land without permission where the tower is working, you may land on a runway with another aircraft on it.\n\nThe question that separates the two cases is: who puts the traffic in order here?"
+  },
+  {
+   "type": "text",
+   "heading": "مطار ببرج يعمل: المراقب يرتّب",
+   "heading_en": "A working tower: the controller puts it in order",
+   "text": "برج المراقبة (Tower) غرفة عالية يرى منها المراقب المدارج والطائرات حولها. عمله أن تتحرك الطائرات بأمان وبترتيب. هنا الاتصال اللاسلكي في الاتجاهين إلزامي، وتحتاج إلى موافقة قبل كل خطوة من هذه: أن تدرج في منطقة الحركة (Movement area)، أي على المدارج والممرات، وأن تعبر أي مدرج، وأن تقلع، وأن تهبط.\n\nأنت تكرر التعليمات وتنفذها. فإن كانت لا تناسب طائرتك أو قدرتك، قل إنك لا تستطيع واطلب غيرها. وفي حالة الطوارئ لك أن تخالفها، ثم تخبر المراقب في أقرب وقت.",
+   "text_en": "The control tower is a high room from which the controller sees the runways and the aircraft around them. The job is to keep the aircraft moving safely and in order. Two-way radio contact is required here, and you need approval before each of these steps: taxiing on the movement area, that is, the runways and taxiways, crossing any runway, taking off, and landing.\n\nYou repeat the instructions and carry them out. If they do not suit your aircraft or your ability, say that you are unable and ask for something else. In an emergency you may depart from them, and then you tell the controller as soon as you can."
+  },
+  {
+   "type": "text",
+   "heading": "مطار بلا برج: الطيارون يرتّبون أنفسهم",
+   "heading_en": "No tower: the pilots order themselves",
+   "text": "كثير من مطارات الطيران الخفيف بلا برج. لا أحد يعطيك إذناً، ولا أحد يفصل بينك وبين غيرك. بدلاً من المراقب عندك ثلاث أدوات: دائرة مطار يعرف الجميع شكلها، وقواعد أولوية، وتردد واحد يعلن عليه كل طيار أين هو وماذا سيفعل. اسمه التردد المشترك لإعلان الحركة (CTAF).\n\nقد يجيبك على هذا التردد شخص من محطة يونيكوم (UNICOM) ويخبرك بالريح أو بالمدرج المفضل. هذه معلومة وليست إذناً: يونيكوم ليست جهة مراقبة، والقرار يبقى لك.",
+   "text_en": "Many light-aviation airports have no tower. Nobody gives you permission, and nobody separates you from the others. In place of the controller you have three tools: a traffic pattern whose shape everyone knows, right-of-way rules, and one frequency on which every pilot announces where he is and what he will do. It is called the common traffic advisory frequency (CTAF).\n\nA person at a UNICOM station may answer on this frequency and tell you the wind or the preferred runway. That is information, not permission: UNICOM is not air traffic control, and the decision stays with you."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "tower_on_off",
+   "caption": "المطار نفسه: البرج يرتّب، ثم الطيارون",
+   "caption_en": "The same airport: the tower puts it in order, then the pilots",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "البرج يعمل. كل طيار يكلم المراقب، ويقول أين هو وماذا يريد.",
+     "text_en": "The tower is working. Each pilot talks to the controller, and says where he is and what he wants."
+    },
+    {
+     "at": 0.19,
+     "show": 0.33,
+     "text": "المراقب يرتّب: أنت الأول، وأنت الثاني، والذي على الأرض ينتظر قبل الخط.",
+     "text_en": "The controller puts them in order: you are first, you are second, and the one on the ground waits before the line."
+    },
+    {
+     "at": 0.42,
+     "show": 0.5,
+     "text": "انتهى وقت عمل البرج وانطفأت غرفته. المدرج واللوحات كما هي، لكن لا أحد يأذن.",
+     "text_en": "The tower's hours are over and its room is dark. The runway and signs are the same, but nobody gives permission."
+    },
+    {
+     "at": 0.54,
+     "show": 0.66,
+     "text": "الآن يعلن كل طيار للجميع على التردد المشترك، وكلهم يسمعون.",
+     "text_en": "Now each pilot announces to everyone on the common frequency, and they all hear it."
+    },
+    {
+     "at": 0.7,
+     "show": 0.79,
+     "text": "الذي على الأرض يرى طائرة في الاقتراب النهائي، فيبقى قبل الخط من نفسه.",
+     "text_en": "The one on the ground sees an aircraft on final, so he stays before the line by himself."
+    },
+    {
+     "at": 0.85,
+     "show": 0.96,
+     "text": "وهذه طائرة بلا راديو، لم يسمعها أحد. لا تكتشفها إلا عين تنظر.",
+     "text_en": "And here is an aircraft without a radio, which nobody heard. Only eyes that are looking will find it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "البرج الذي يغلق ليلاً",
+   "heading_en": "The tower that closes at night",
+   "text": "بعض الأبراج تعمل جزءاً من اليوم فقط. حين يغلق البرج يصير المطار نفسه بلا برج، بالمدارج نفسها واللوحات نفسها. تطلق الإعلانات على التردد المشترك، وقد يكون تردد البرج نفسه، وتجده مكتوباً في دليل المطارات.\n\nلذلك تنظر إلى ساعات العمل، وليس إلى المبنى. برج تراه بعينك قد يكون مغلقاً، وصمت التردد لا يعني أن الجو خالٍ.",
+   "text_en": "Some towers work for only part of the day. When the tower closes, the same airport becomes one without a tower, with the same runways and the same signs. You make your calls on the common frequency. It may be the tower frequency itself, and you find it written in the Chart Supplement.\n\nSo you look at the operating hours, not at the building. A tower that you can see may be closed, and a silent frequency does not mean an empty sky."
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تصل: خمسة أسئلة",
+   "title_en": "Before you arrive: five questions",
+   "items": [
+    "هل في المطار برج؟ وما ساعات عمله اليوم؟ الجواب في الخريطة ودليل المطارات (Chart Supplement).",
+    "ما التردد: تردد البرج، أم التردد المشترك؟",
+    "ماذا تغيّر حديثاً؟ اقرأ إعلانات النوتام (NOTAM).",
+    "ما الارتفاع المعتمد لدائرة المطار، وإلى أي جهة تكون الانعطافات؟",
+    "متى أبدأ الاتصال؟ بالبرج: على بعد نحو {{fact:tower.initial_call_distance}}. وعلى التردد المشترك: استمع وأعلن قبل أن تقترب من الدائرة."
+   ],
+   "items_en": [
+    "Does the airport have a tower? What are its hours today? The answer is on the chart and in the Chart Supplement.",
+    "Which frequency: the tower, or the common frequency?",
+    "What has changed lately? Read the NOTAMs.",
+    "What is the published pattern altitude, and which way are the turns?",
+    "When do I start to call? To the tower: about {{fact:tower.initial_call_distance}} out. On the common frequency: listen and announce well before you reach the pattern."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: التردد التالي في الخانة الاحتياطية",
+   "label_en": "Show in the cockpit: the next frequency in the standby box",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "mic_switch",
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "في 172S بشاشات G1000 جهازا اتصال، ولكل منهما تردد نشط وتردد احتياطي. جهّز التردد المشترك في الخانة الاحتياطية حتى لو كان البرج يعمل. فإن أغلق وأنت في الطريق، يكفيك ضغط مفتاح التبديل. الدرس P032 يشرح الراديو خطوة خطوة.",
+   "text_en": "A 172S with G1000 screens has two COM radios, and each has an active and a standby frequency. Put the common frequency in the standby box even when the tower is working. If it closes while you are on the way, one press of the transfer key is enough. Lesson P032 explains the radios step by step."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "العين قبل الراديو",
+   "title_en": "Eyes before radio",
+   "text": "في المطار بلا برج لا يُلزَم الجميع بالراديو. قد تكون في الدائرة طائرة لا تملكه، أو طيار على تردد خاطئ. وحتى مع البرج، تبقى رؤية الطائرات الأخرى وتجنبها من مسؤوليتك. جناح 172S العالي يحجب ما فوقك، فارفعه قليلاً وانظر قبل كل انعطاف، وأشعل الأضواء حتى يراك غيرك.",
+   "text_en": "At an airport without a tower not everyone has to use a radio. There may be an aircraft in the pattern that has none, or a pilot on the wrong frequency. Even with a tower, seeing and avoiding other aircraft remains your responsibility. The high wing of the 172S hides what is above you, so raise it a little and look before every turn, and switch the lights on so that others can see you."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الجناح العالي الذي يحجب ما فوقك",
+   "label_en": "Show on the aircraft: the high wing that hides what is above you",
+   "parts": [
+    "wing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "المطار بلا برج، وسألت يونيكوم عن الريح فأجابك وذكر مدرجاً. هل صار عندك إذن بالهبوط؟",
+   "q_en": "There is no tower. You asked UNICOM for the wind, and it answered and named a runway. Do you now have permission to land?",
+   "a_ar": "لا. هذه معلومة تساعدك. أنت تختار المدرج، وتتأكد أنه خالٍ، وتعلن على التردد المشترك، وتقرر.",
+   "a_en": "No. This is information that helps you. You choose the runway, make sure it is clear, announce on the common frequency, and decide."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تعتمد على خريطة أو دليل قديم: تتغير الساعات والترددات، ودليل المطارات الأمريكي مثلاً يتجدد كل {{fact:chart.supplement_cycle}}. وأن تطلب «إذناً بالهبوط» على تردد مشترك لا أحد يملك أن يعطيه. وأن تظن أن صوت المراقب يعني أنه يرى كل شيء، فتترك النظر إلى الخارج.",
+   "text_en": "Relying on an old chart or guide: hours and frequencies change, and the U.S. Chart Supplement, for example, is renewed every {{fact:chart.supplement_cycle}}. Asking for \"landing clearance\" on a common frequency where nobody can give it. And thinking that the voice of a controller means that he sees everything, so that you stop looking outside."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "خارج الولايات المتحدة",
+   "title_en": "Outside the United States",
+   "text": "هذا الدرس يصف ممارسة FAA. في بلدان أخرى قد تجد خدمة معلومات طيران، أو قواعد مختلفة للمطار بلا برج، أو مطارات لا تُستعمل خارج ساعات البرج أصلاً. ارجع إلى دليل معلومات الطيران (AIP) في بلدك وإلى مدرستك.",
+   "text_en": "This lesson describes FAA practice. In other countries you may find a flight information service, different rules for an airport without a tower, or airports that may not be used at all outside tower hours. Check the aeronautical information publication (AIP) of your country and ask your school."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "برج يعمل: اتصال إلزامي، وموافقة قبل الدرج وعبور المدرج والإقلاع والهبوط. بلا برج: لا أحد يأذن، فتستمع وتعلن وتلتزم بشكل الدائرة وتنظر. والمطار الواحد قد يكون هذا نهاراً وذاك ليلاً. اسأل قبل أن تصل: من يرتّب الحركة هنا، وعلى أي تردد؟",
+   "text_en": "Working tower: radio contact is required, and you need approval before taxiing, crossing a runway, taking off and landing. No tower: nobody gives permission, so you listen, announce, keep to the shape of the pattern, and look. One airport may be the first by day and the second by night. Ask before you arrive: who puts the traffic in order here, and on which frequency?"
+  }
+ ],
+ "key_terms": [
+  "control_tower",
+  "ctaf",
+  "unicom",
+  "traffic_pattern",
+  "chart_supplement",
+  "notam",
+  "standby_frequency",
+  "atc_clearance"
+ ],
+ "facts_used": [
+  "tower.initial_call_distance",
+  "chart.supplement_cycle"
+ ],
+ "parts": [
+  "wing"
+ ],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "mic_switch",
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الفرق الأساسي بين المطارين؟",
+   "q_en": "What is the main difference between the two airports?",
+   "choices_ar": [
+    "طول المدرج",
+    "من يرتّب حركة الطائرات",
+    "لون اللوحات",
+    "وجود كيس الريح"
+   ],
+   "choices_en": [
+    "The length of the runway",
+    "Who puts the traffic in order",
+    "The colour of the signs",
+    "Whether there is a wind sock"
+   ],
+   "answer": 1,
+   "explain_ar": "في المطار الأول يرتّب المراقب، وفي الثاني يرتّب الطيارون أنفسهم بالقواعد والإعلان والنظر. اللوحات واحدة.",
+   "explain_en": "At the first the controller orders the traffic, at the second the pilots do it themselves with rules, calls and lookout. The signs are the same."
+  },
+  {
+   "q_ar": "برج المطار مغلق الآن، ومبناه أمامك. ماذا تفعل؟",
+   "q_en": "The airport tower is closed now, and its building is in front of you. What do you do?",
+   "choices_ar": [
+    "أنتظر حتى يفتح",
+    "أهبط بصمت",
+    "أطلب الإذن من يونيكوم",
+    "أتعامل معه كمطار بلا برج، وأعلن على التردد المشترك"
+   ],
+   "choices_en": [
+    "Wait until it opens",
+    "Land in silence",
+    "Ask UNICOM for permission",
+    "Treat it as an airport without a tower and announce on the common frequency"
+   ],
+   "answer": 3,
+   "explain_ar": "حين يغلق البرج يصير المطار بلا برج، والإعلان يكون على التردد المشترك المكتوب في المنشورات.",
+   "explain_en": "When the tower closes, the airport has no tower, and you announce on the common frequency given in the publications."
+  },
+  {
+   "q_ar": "أعطاك المراقب تعليمات لا تستطيع تنفيذها بأمان. ما الصحيح؟",
+   "q_en": "The controller gives you an instruction that you cannot carry out safely. What is right?",
+   "choices_ar": [
+    "أخبره أنني لا أستطيع وأطلب تعليمات غيرها",
+    "أنفذها مهما كان",
+    "أغلق الراديو",
+    "أفعل ما أراه مناسباً بلا إخبار أحد"
+   ],
+   "choices_en": [
+    "Tell him that I am unable and ask for another instruction",
+    "Carry it out no matter what",
+    "Switch the radio off",
+    "Do what I think best and tell nobody"
+   ],
+   "answer": 0,
+   "explain_ar": "الطيار مسؤول عن طائرته، والمراقب يغيّر الخطة حين يعرف. الصمت هو الخطر.",
+   "explain_en": "The pilot is responsible for the aircraft, and the controller changes the plan once he knows. Silence is the danger."
+  },
+  {
+   "q_ar": "في مطار بلا برج لم تسمع أحداً على التردد. ماذا تستنتج؟",
+   "q_en": "At an airport without a tower you hear nobody on the frequency. What do you conclude?",
+   "choices_ar": [
+    "أن الجو خالٍ تماماً",
+    "أن المطار مغلق",
+    "لا شيء مؤكداً: قد تكون هناك طائرة بلا راديو، فأعلن وأنظر",
+    "أن لي الأولوية على الجميع"
+   ],
+   "choices_en": [
+    "That the sky is completely empty",
+    "That the airport is closed",
+    "Nothing certain: there may be an aircraft without a radio, so I announce and look",
+    "That I have priority over everyone"
+   ],
+   "answer": 2,
+   "explain_ar": "الراديو ليس إلزامياً هناك على الجميع، وقد يكون أحدهم على تردد خاطئ. العين هي الوسيلة الأخيرة.",
+   "explain_en": "A radio is not required of everyone there, and somebody may be on the wrong frequency. Your eyes are the last safeguard."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Towered Airport and Nontowered Airport, p. 14-2; Figure 14-1 and Sources for Airport Data, p. 14-3"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-2, Airports with an Operating Control Tower, pp. 4-3-1 to 4-3-3; 4-1-9, Traffic Advisory Practices at Airports Without Operating Control Towers, pp. 4-1-3 to 4-1-8; 4-3-18, Taxiing, pp. 4-3-29 to 4-3-31; 4-4-15f, visual clearing in a high-wing airplane, p. 4-4-17"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 8, Airport Traffic Patterns and Operations, pp. 8-1 and 8-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, GDU 1040 displays (frequencies on the PFD), p. 7-62; GIA 63 units (COM radios), p. 7-63; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "يُنصح بأول اتصال بالبرج على بعد نحو {{fact:tower.initial_call_distance}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، والمصدر لا يحدد نوع الميل. ينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "دليل المطارات الأمريكي يتجدد كل {{fact:chart.supplement_cycle}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
