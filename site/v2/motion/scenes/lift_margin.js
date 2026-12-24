@@ -7,7 +7,7 @@ const inv = (c) => { let a = 0; while (a < AC && lift(a, AC) < c) a += 0.05; ret
 const st = (p) => { const f = p > 0.805, sl = seg(p, 0.16, 0.32), bk = f ? 0 : 45 * (seg(p, 0.41, 0.48) - seg(p, 0.76, 0.795)), n = 1 / Math.cos(bk * D2R), dn = seg(p, 0.6, 0.69), up = seg(p, 0.725, 0.77); let c = lerp(0.2, 0.68, sl); if (f) c = 0.68; else if (p > 0.6) c = lerp(lerp(0.68, 1, dn), 0.6, up); const a = p > 0.69 && p < 0.725 ? AC : inv(c); return { f, bk, a, c, v: Math.sqrt(n / c) * 0.4 - 0.12, ice: seg(p, 0.83, 0.9) }; };
 export default {
   id: "lift_margin", kind: "diagram", dur: 30,
-  labels: { "الرفع": "Lift", "زاوية الهجوم": "Angle of attack", "الهامش": "Margin", "الحرجة": "Critical", "السرعة": "Airspeed", "صقيع": "Frost", "انهيار": "Stall", "الأضواء": "Lights", "قمة أبكر": "Earlier peak" },
+  labels: { "الرفع": "Lift", "زاوية الهجوم": "Angle of attack", "الهامش": "Margin", "الحرجة": "Critical", "السرعة": "Airspeed", "صقيع": "Frost", "انهيار": "Stall", "الأضواء": "Lights" },
   facts: [],
   draw(g, W, H, p, C, env) {
     const z = z1(W, H), T = tags(g, W, H, C, env), s = st(p), wide = W / H > 1.35, y0 = H * (wide ? 0.62 : 0.58), x0 = 26 * z, x1 = W - (wide ? 150 : 92) * z, yt = 34 * z, X = (a) => x0 + a / 21 * (x1 - x0), Y = (c) => y0 - c / 1.05 * (y0 - yt), crit = lerp(AC, CF, s.ice), cy = (a) => lerp(lift(a, AC), lift(a, CF), s.ice);

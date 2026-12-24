@@ -60,21 +60,21 @@
    "type": "text",
    "heading": "ماذا يقول طول السهم؟",
    "heading_en": "What does the length of the arrow say?",
-   "text": "حاسوب بيانات الهواء (Air data computer) يقيس كم تتغير السرعة كل لحظة، ويرسم خطاً من النافذة إلى السرعة التي ستصلها بعد {{fact:phak.trend_time}} إن بقي التغير كما هو. فإذا كانت السرعة تنقص عقدة واحدة كل ثانية، يصل طرف السهم إلى سرعة أقل بست عقد.\n\nالقاعدة نفسها على شريط الارتفاع. مثال دليل FAA: صعود {{fact:ifh.trend_vs}}، فاقسمه على ستين لتعرف ما تصعده في الثانية، ثم اضرب في ست: يصل السهم إلى {{fact:ifh.trend_rise}} فوقك. وعند الاتجاه يفعل سهم الانعطاف الشيء نفسه.\n\nوإذا لم تر سهماً فالقيمة ثابتة، أو أن جزءاً من النظام تعطل فلا يستطيع حسابه.",
-   "text_en": "The air data computer measures how much the speed changes from moment to moment, and draws a line from the window to the speed that you will have after {{fact:phak.trend_time}} if the change goes on as it is. So if the speed is falling by one knot every second, the tip of the arrow reaches a speed six knots lower.\n\nThe same rule holds on the altitude tape. The FAA handbook's example is a climb of {{fact:ifh.trend_vs}}: divide it by sixty to find what you climb in a second, then multiply by six, and the arrow reaches {{fact:ifh.trend_rise}} above you. At the heading, the turn arrow does the same.\n\nIf you see no arrow, the value is steady, or some part of the system has failed and it cannot be worked out."
+   "text": "حاسوب بيانات الهواء (Air data computer) يقيس كم تتغير السرعة كل لحظة، ويرسم خطاً من النافذة إلى السرعة التي ستصلها بعد {{fact:phak.trend_time}} إن بقي التغير كما هو. فإذا كانت السرعة تنقص عقدة واحدة كل ثانية، يصل طرف السهم إلى سرعة أقل بست عقد.\n\nالقاعدة نفسها على شريط الارتفاع. مثال دليل FAA: صعود {{fact:ifh.trend_vs}}، فاقسمه على ستين لتعرف ما تصعده في الثانية، ثم اضرب في ست: يصل السهم إلى {{fact:ifh.trend_rise}} فوقك. وعلى قرص الاتجاه يفعل سهم الانعطاف الشيء نفسه.\n\nوإذا لم تر سهماً فالقيمة ثابتة، أو أن جزءاً من النظام تعطل فلا يستطيع حسابه.",
+   "text_en": "The air data computer measures how much the speed changes from moment to moment, and draws a line from the window to the speed that you will have after {{fact:phak.trend_time}} if the change goes on as it is. So if the speed is falling by one knot every second, the tip of the arrow reaches a speed six knots lower.\n\nThe same rule holds on the altitude tape. The FAA handbook's example is a climb of {{fact:ifh.trend_vs}}: divide it by sixty to find what you climb in a second, then multiply by six, and the arrow reaches {{fact:ifh.trend_rise}} above you. On the heading dial the turn arrow does the same.\n\nIf you see no arrow, the value is steady, or some part of the system has failed and it cannot be worked out."
   },
   {
    "type": "motion",
    "kind": "cockpit",
    "scene": "trend_lead",
-   "caption": "تهدئة السرعة مرتين: بالرقم، ثم بالسهم",
+   "caption": "خفض السرعة مرتين: بالرقم، ثم بالسهم",
    "caption_en": "Slowing down twice: by the number, then by the arrow",
    "steps": [
     {
      "at": 0,
      "show": 0.09,
-     "text": "السرعة ثابتة، فلا يوجد سهم. تريد أن تهدأ إلى السرعة التي عليها العلامة السماوية.",
-     "text_en": "The speed is steady, so there is no arrow. You want to slow down to the speed with the cyan mark."
+     "text": "السرعة ثابتة، فلا يوجد سهم. تريد أن تخفضها إلى السرعة المطلوبة عند العلامة السماوية.",
+     "text_en": "The speed is steady, so there is no arrow. You want to slow down to the target speed at the cyan mark."
     },
     {
      "at": 0.1,
@@ -107,13 +107,13 @@
    "title": "كيف تستعمله في كل مرحلة",
    "title_en": "How to use it in each phase",
    "items": [
-    "الإقلاع: سهم إلى الأعلى يعني أن السرعة تزيد. وإن قصر قبل سرعة الرفع فالتسارع يضعف، فاسأل لماذا.",
+    "الإقلاع: سهم إلى الأعلى يعني أن السرعة تزيد. وإن بقي قصيراً في بداية الدرج فالتسارع ضعيف، وهذا سبب كافٍ لإيقاف الإقلاع مبكراً.",
     "الاستواء بعد الصعود: حين يقترب الطرف من سرعة الطريق، ابدأ بتخفيف القدرة.",
     "الاقتراب: سهم إلى الأسفل والرقم ما زال في {{fact:speed.approach_flaps30}} إنذار مبكر. صحّح بالمقدمة والقدرة معاً، راجع الدرس P085.",
     "الطيران المستوي: سهم قصير لا يذهب يعني أن شيئاً لم يتوازن بعد. صحّح قليلاً ثم اضبط الموازنة."
    ],
    "items_en": [
-    "Takeoff: an arrow upward means that the speed is growing. If it gets short before the lift-off speed, the acceleration is fading, so ask why.",
+    "Takeoff: an arrow upward means that the speed is growing. If it stays short early in the roll, the acceleration is weak, and that is reason enough to stop the takeoff early.",
     "Leveling off after a climb: when the tip comes near the cruise speed, start to reduce the power.",
     "Approach: an arrow downward while the number is still within {{fact:speed.approach_flaps30}} is an early warning. Correct with pitch and power together, see lesson P085.",
     "Level flight: a short arrow that does not go away means that something is not in balance yet. Correct a little, and then trim."
@@ -208,7 +208,7 @@
    "explain_en": "The computer takes the present rate of change and extends it a few seconds ahead."
   },
   {
-   "q_ar": "تهدأ إلى سرعة الاقتراب. متى تضيف القدرة حتى لا تنزل تحتها؟",
+   "q_ar": "تخفض سرعتك إلى سرعة الاقتراب. متى تضيف القدرة حتى لا تنزل تحتها؟",
    "q_en": "You are slowing to the approach speed. When do you add power so as not to go below it?",
    "choices_ar": [
     "حين تصل النافذة إلى السرعة المطلوبة",
@@ -295,7 +295,7 @@
   },
   {
    "id": "NAV3-IM",
-   "loc": "Section 7, Flight Instruments, Airspeed Indicator, p. 7-17; Air Data Computer, p. 7-64"
+   "loc": "Section 4, Takeoff, Power Check, p. 4-30; Section 7, Flight Instruments, Airspeed Indicator, p. 7-17; Air Data Computer, p. 7-64"
   }
  ],
  "disclaimer": true,

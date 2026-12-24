@@ -42,8 +42,8 @@
    "type": "text",
    "heading": "لماذا لا تسخن الأرض بالتساوي؟",
    "heading_en": "Why does the ground not heat evenly?",
-   "text": "الرمل والصخر والأرض المحروثة والإسفلت تمتص حرارة الشمس بسرعة وتعطيها بسرعة. والماء والشجر أبطأ. يحتاج الماء إلى حرارة أكثر من خمسة أضعاف ما يحتاجه الرمل ليسخن بالمقدار نفسه، والشمس تدخل فيه إلى عمق، وحركته توزع الحرارة. لذلك تحرق رمال الشاطئ قدميك والماء بجانبها بارد.\n\nفي بلد مثل العراق ترى هذا كله في رحلة قصيرة: نهر، وبساتين، ثم أرض جرداء، ثم طريق معبد.",
-   "text_en": "Sand, rock, plowed ground and asphalt take in the heat of the sun quickly and give it off quickly. Water and trees are slower. Water needs more than five times as much heat as sand to warm up by the same amount, the sun reaches deep into it, and its motion spreads the heat. That is why the sand of a beach burns your feet while the water beside it is cool.\n\nIn a country like Iraq you see all of this on one short flight: a river, orchards, then bare land, then a paved road."
+   "text": "الرمل والصخر والأرض المحروثة والإسفلت تمتص حرارة الشمس بسرعة وتعطيها بسرعة. والماء والشجر أبطأ. خذ كتلتين متساويتين من الماء والرمل: ليسخنا بالمقدار نفسه يحتاج الماء إلى أكثر من خمسة أضعاف حرارة الرمل. والشمس تدخل فيه إلى عمق، وحركته توزع الحرارة. لذلك تحرق رمال الشاطئ قدميك والماء بجانبها بارد.\n\nفي بلد مثل العراق ترى هذا كله في رحلة قصيرة: نهر، وبساتين، ثم أرض جرداء، ثم طريق معبد.",
+   "text_en": "Sand, rock, plowed ground and asphalt take in the heat of the sun quickly and give it off quickly. Water and trees are slower. Take equal masses of water and sand: to warm up by the same amount, the water needs more than five times as much heat as the sand. The sun also reaches deep into it, and its motion spreads the heat. That is why the sand of a beach burns your feet while the water beside it is cool.\n\nIn a country like Iraq you see all of this on one short flight: a river, orchards, then bare land, then a paved road."
   },
   {
    "type": "text",
@@ -95,8 +95,8 @@
    "type": "text",
    "heading": "ماذا تفعل في 172S؟",
    "heading_en": "What do you do on the 172S?",
-   "text": "طائرتك خفيفة، فتشعر بكل تيار. في الطريق اصعد فوق الغيوم الركامية الصغيرة إن سمحت قواعد الطيران البصري: الهواء فوقها أهدأ غالباً. واختر الصباح الباكر أو قبيل الغروب لرحلات التدريب الأولى، فالحمل أقوى في عصر يوم صيفي ريحه خفيفة.\n\nوإن اهتزت الطائرة فأبقِ المقدمة على الأفق والجناحين مستويين، ودع الارتفاع يتغير قليلاً. لا تطارد مؤشر السرعة العمودية. وإن اشتد الاضطراب فأبطئ إلى سرعة المناورة المناسبة لوزنك أو أقل، كما يقول دليل الطائرة.",
-   "text_en": "Your airplane is light, so you feel every current. En route, climb above the small cumulus clouds if visual flight rules allow: the air above them is usually smoother. Choose the early morning or the time before sunset for the first training flights, because convection is stronger on a summer afternoon with light wind.\n\nIf the airplane shakes, keep the nose on the horizon and the wings level, and let the altitude change a little. Do not chase the vertical speed indicator. If the turbulence gets strong, slow down to the maneuvering speed for your weight or less, as the airplane's handbook says."
+   "text": "طائرتك خفيفة، فتشعر بكل تيار. في الطريق اصعد فوق الغيوم الركامية الصغيرة إن كانت متفرقة وسمحت قواعد الطيران البصري: الهواء فوقها أهدأ غالباً. واختر الصباح الباكر لرحلات التدريب الأولى، فالحمل أقوى ما يكون بعد ظهر يوم صيفي ريحه خفيفة.\n\nوإن اهتزت الطائرة فأبقِ المقدمة على الأفق والجناحين مستويين، ودع الارتفاع يتغير قليلاً. لا تطارد مؤشر السرعة العمودية. وإن اشتد الاضطراب فأبطئ: أقصى سرعة يوصي بها دليل 172S في الهواء المضطرب هي سرعة المناورة (Maneuvering speed) لوزنك. راجع الدرس P015.",
+   "text_en": "Your airplane is light, so you feel every current. En route, climb above the small cumulus clouds if they are scattered and visual flight rules allow: the air above them is usually smoother. Choose the early morning for the first training flights, because convection is strongest on a warm summer afternoon with light wind.\n\nIf the airplane shakes, keep the nose on the horizon and the wings level, and let the altitude change a little. Do not chase the vertical speed indicator. If the turbulence gets strong, slow down: the highest speed that the 172S handbook recommends in turbulent air is the maneuvering speed for your weight. See lesson P015."
   },
   {
    "type": "cockpit",
@@ -117,14 +117,22 @@
     "ما الذي تحت مسارك النهائي؟ ماء، أم شجر، أم أرض جرداء، أم موقف سيارات؟",
     "فوق الماء والشجر توقع أن تغوص: يدك جاهزة لقدرة أكثر.",
     "فوق الأرض الجرداء والإسفلت توقع أن ترتفع: قدرة أقل، ولا تدفع المقدمة بقوة.",
-    "إن لم تعد إلى خطك وسرعتك فأعد المحاولة. راجع الدرس P085."
+    "بعد أن تعبر السطح الذي دفعك أو أنزلك أعد القدرة إلى ما كانت عليه."
    ],
    "items_en": [
     "What lies under your final approach path? Water, trees, bare ground or a parking lot?",
     "Over water and trees expect to sink: your hand is ready for more power.",
     "Over bare ground and asphalt expect to be lifted: less power, and no strong push on the nose.",
-    "If you do not come back to your line and speed, go around. See lesson P085."
+    "Once you are past the surface that lifted you or let you sink, set the power back to what it was."
    ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الغوص قرب الأرض",
+   "title_en": "Sinking near the ground",
+   "text": "إن غصت تحت خطك والأرض قريبة فالعلاج قدرة أكثر، لا مقدمة أعلى وحدها. رفع المقدمة بلا قدرة يستهلك السرعة ويقربك من الانهيار وأنت منخفض. وإن لم تعد إلى خطك وسرعتك فأعد المحاولة. راجع الدرسين P084 وP085.",
+   "text_en": "If you sink below your line with the ground near, the cure is more power, not just a higher nose. Raising the nose without power eats up the speed and brings you closer to a stall while you are low. If you do not come back to your line and speed, go around. See lessons P084 and P085."
   },
   {
    "type": "callout",
@@ -145,8 +153,8 @@
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
-   "text": "أن تظن أن الشمس تسخن الهواء مباشرة من الأعلى. وأن تصحح الغوص برفع المقدمة وحدها فتخسر السرعة. وأن تنسى القدرة الزائدة بعد أن تعبر الماء. وأن تطير تحت غيمة ركامية وتتوقع هواءً هادئاً. وأن تخلط بين هذه التيارات المعتادة والعاصفة الرعدية: تلك تبتعد عنها ولا تصححها.",
-   "text_en": "Thinking that the sun heats the air directly from above. Correcting the sink with the nose alone and losing speed. Forgetting the extra power after you have crossed the water. Flying under a cumulus cloud and expecting smooth air. Confusing these ordinary currents with a thunderstorm: that you stay away from, you do not correct for it."
+   "text": "أن تظن أن الشمس تسخن الهواء مباشرة من الأعلى. وأن تنسى القدرة الزائدة بعد أن تعبر الماء. وأن تطير تحت غيمة ركامية وتتوقع هواءً هادئاً. وأن تخلط بين هذه التيارات المعتادة والعاصفة الرعدية: تلك تبتعد عنها ولا تصححها.",
+   "text_en": "Thinking that the sun heats the air directly from above. Forgetting the extra power after you have crossed the water. Flying under a cumulus cloud and expecting smooth air. Confusing these ordinary currents with a thunderstorm: that you stay away from, you do not correct for it."
   },
   {
    "type": "text",
@@ -165,7 +173,8 @@
   "land_breeze",
   "air_density",
   "temperature_inversion",
-  "turbulence"
+  "turbulence",
+  "maneuvering_speed"
  ],
  "facts_used": [],
  "parts": [],
@@ -267,8 +276,8 @@
     "Extend all the flaps"
    ],
    "answer": 1,
-   "explain_ar": "التيارات ضيقة وتنتهي سريعاً. والحركات القوية تضيف حملاً على الجناح.",
-   "explain_en": "The currents are narrow and soon over. Strong movements add load to the wing."
+   "explain_ar": "التيار الصاعد ضيق وتعبره سريعاً. والحركات القوية تضيف حملاً على الجناح.",
+   "explain_en": "A rising current is narrow and you cross it quickly. Strong movements add load to the wing."
   }
  ],
  "sources": [
@@ -282,11 +291,23 @@
   },
   {
    "id": "AWH",
-   "loc": "Chapter 19, Convective Turbulence, pp. 19-1 to 19-2"
+   "loc": "Chapter 7, Earth-Atmosphere Heat Imbalances, pp. 7-2 to 7-4 and 7-8 (Figure 7-3)"
   },
   {
    "id": "AWH",
-   "loc": "Chapter 10, Sea Breeze and Land Breeze, pp. 10-8 to 10-12"
+   "loc": "Chapter 19, Convective Turbulence and Thunderstorms, pp. 19-2 to 19-3"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Local Winds, Sea Breeze and Land Breeze, pp. 10-8 to 10-12"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Load Factors and Maneuvering Speed, p. 5-37"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Speeds for Normal Operation, p. 4-5 (facts only)"
   }
  ],
  "disclaimer": true,

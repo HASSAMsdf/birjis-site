@@ -1,0 +1,355 @@
+{
+ "id": "P139",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 139,
+ "title_ar": "أنظمة الضغط المرتفع والمنخفض",
+ "title_en": "High and low pressure systems",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يعرّف المرتفع والمنخفض والامتداد والأخدود على خريطة الضغط.",
+  "أن يشرح لماذا يصفو الجو في المرتفع ويغيم في المنخفض.",
+  "أن يحدد من أي جانب من المرتفع أو المنخفض تأتيه ريح خلفية.",
+  "أن يستعمل تغيّر الضغط في المطار علامة على الطقس القادم."
+ ],
+ "objectives_en": [
+  "Define a high, a low, a ridge and a trough on a pressure chart.",
+  "Explain why the sky clears in a high and clouds over in a low.",
+  "Tell on which side of a high or a low the wind is a tailwind.",
+  "Use the change of pressure at the airport as a sign of the weather to come."
+ ],
+ "summary_ar": "حرفان على خريطة الطقس، H وL، يخبرانك أين الريح معك، وأين ينتظرك الغيم، وهل يسوء الجو قبل عودتك. هنا تتعلم قراءتهما، وتعرف كيف يعمل مقياس الارتفاع في طائرتك منبّهاً لما سيأتي.",
+ "summary_en": "Two letters on the weather chart, H and L, tell you where the wind is with you, where clouds are waiting, and whether the weather gets worse before you return. Here you learn to read them, and how the altimeter of your airplane warns you of what is coming.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "على خريطة الطقس حرفان كبيران: H وL. من لا يعرفهما يرى خطوطاً متشابكة. ومن يعرفهما يجيب قبل الرحلة عن ثلاثة أسئلة: أين ستكون الريح معي وأين ستكون ضدي؟ أين أتوقع الغيم؟ وهل يتحسن الطقس أم يسوء قبل أن أعود؟\n\nشرح الدرس P045 ما الضغط، وشرح الدرس P046 لماذا تدور الريح حوله. هنا تجمعهما وتقرأ الخريطة.",
+   "text_en": "On the weather chart there are two large letters: H and L. Whoever does not know them sees tangled lines. Whoever knows them answers three questions before the flight: where will the wind be with me and where against me? Where do I expect clouds? And will the weather get better or worse before I return?\n\nLesson P045 explained what pressure is, and lesson P046 explained why the wind turns around it. Here you put the two together and read the chart."
+  },
+  {
+   "type": "text",
+   "heading": "مرتفع بالنسبة إلى ماذا؟",
+   "heading_en": "High compared with what?",
+   "text": "منطقة الضغط المرتفع (High-pressure system) ضغطها أعلى مما حولها، ويُكتب في وسطها H. ومنطقة الضغط المنخفض (Low-pressure system) ضغطها أقل مما حولها، ويُكتب في وسطها L. لا رقم ثابتاً يفصل بينهما، فالمقارنة بالجيران فقط. وحول كل منهما خطوط الضغط المتساوي (Isobars) حلقات مغلقة، مثل خطوط الارتفاع حول قمة أو حول حفرة.\n\nوقد يمتد الضغط المرتفع لساناً طويلاً، فيسمى امتداد المرتفع (Ridge). وقد يمتد المنخفض لساناً طويلاً، فيسمى الأخدود الجوي (Trough). وطقس كل منهما يشبه طقس أصله. وإذا قرأت كلمة Cyclone في نص إنجليزي عن الخرائط فقد تعني منخفضاً عادياً، لا إعصاراً.",
+   "text_en": "A high-pressure system has a higher pressure than its surroundings, and H is written in its middle. A low-pressure system has a lower pressure than its surroundings, and L is written in its middle. No fixed number divides them; only the comparison with the neighbors counts. Around each of them the isobars are closed rings, like the contour lines around a summit or around a hollow.\n\nHigh pressure may stretch out in a long tongue, called a ridge. Low pressure may stretch out in a long tongue, called a trough. The weather of each is like that of its parent. And if you read the word cyclone in an English text about charts, it may mean an ordinary low, not a hurricane."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يصفو أحدهما ويغيم الآخر؟",
+   "heading_en": "Why does one clear up and the other cloud over?",
+   "text": "قرب الأرض تخرج الريح من المرتفع وهي تدور مع عقارب الساعة. وما يخرج من الأسفل يعوضه هواء ينزل من الأعلى. الهواء النازل يصل إلى ضغط أكبر، فينضغط ويسخن، فتتبدد الغيوم فيه.\n\nوفي المنخفض العكس. تدخل إليه الريح من كل الجهات وهي تدور عكس عقارب الساعة، فيتجمع الهواء في الوسط ولا يبقى له طريق إلا الصعود. الهواء الصاعد يتمدد ويبرد، وإذا كانت فيه رطوبة كافية صار غيماً ومطراً. واتجاه الدوران هذا لنصف الكرة الشمالي، والعراق فيه.",
+   "text_en": "Near the ground the wind flows out of the high while it turns clockwise. What leaves at the bottom is replaced by air that sinks from above. The sinking air reaches a higher pressure, so it is compressed and warms up, and the clouds in it dissolve.\n\nIn the low it is the other way around. The wind flows in from all sides while it turns counterclockwise, so the air gathers in the middle and has no way left but up. The rising air expands and cools, and if it holds enough moisture it becomes cloud and rain. This direction of rotation is for the northern hemisphere, and Iraq is in it."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "pressure_systems",
+   "caption": "مرتفع ومنخفض على خريطة ترى فوقها الهواء، ثم يمران فوق مطارك. الشمال بعيداً عنك، والارتفاعات مكبّرة.",
+   "caption_en": "A high and a low on a map with the air above it, and then they pass over your airport. North is away from you, and heights are enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "في وسط H ضغط أعلى مما حوله، وفي وسط L ضغط أقل. وحول كل منهما حلقات من خطوط الضغط المتساوي.",
+     "text_en": "In the middle of H the pressure is higher than around it, and in the middle of L it is lower. Around each of them are rings of isobars."
+    },
+    {
+     "at": 0.17,
+     "show": 0.35,
+     "text": "في المرتفع ينزل الهواء، ثم يخرج قرب الأرض مع عقارب الساعة. ينضغط ويسخن وهو ينزل، فتتبدد الغيمة.",
+     "text_en": "In the high the air sinks, then flows out near the ground, clockwise. It is compressed and warms as it sinks, and the cloud dissolves."
+    },
+    {
+     "at": 0.37,
+     "show": 0.54,
+     "text": "وإلى المنخفض يدخل الهواء قرب الأرض من كل الجهات، عكس عقارب الساعة.",
+     "text_en": "Into the low the air flows near the ground from all sides, counterclockwise."
+    },
+    {
+     "at": 0.56,
+     "show": 0.735,
+     "text": "يتجمع في الوسط ولا طريق له إلا الأعلى. يصعد ويبرد، فيصير غيماً ومطراً.",
+     "text_en": "It gathers in the middle and has no way but up. It rises and cools, and becomes cloud and rain."
+    },
+    {
+     "at": 0.75,
+     "show": 1,
+     "text": "يتحرك المنخفض غالباً نحو الشرق. حين يقترب من مطارك يهبط الضغط فيه، ثم يصل الغيم والمطر.",
+     "text_en": "The low usually moves east. As it comes near your airport the pressure there falls, and then the clouds and rain arrive."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على أي جانب تكون الريح معك؟",
+   "heading_en": "On which side is the wind with you?",
+   "text": "الدوران يعطيك قاعدة للتخطيط. تطير من الغرب إلى الشرق؟ الريح معك على الجانب الشمالي من المرتفع، وعلى الجانب الجنوبي من المنخفض. وفي طريق العودة غرباً تكون معك على الجانب الآخر: جنوب المرتفع أو شمال المنخفض.\n\nوهذا مهم لطائرة تدريب. في مثال من دليل المعرفة الجوية طائرة سرعتها في الهواء {{fact:phak.wind_ex_air}} وريح سرعتها {{fact:phak.wind_ex_wind}}. مع الريح تصير السرعة الأرضية (Groundspeed) {{fact:phak.wind_ex_tail}}، وضدها {{fact:phak.wind_ex_head}}. وسيسنا 172S تطير قريباً من سرعة هذا المثال، فالريح نفسها تغيّر زمن رحلتك ووقودها.\n\nوانظر إلى المسافة بين الخطوط: المتقاربة تعني ريحاً قوية، والمتباعدة تعني ريحاً خفيفة.",
+   "text_en": "The rotation gives you a rule for planning. Are you flying from west to east? The wind is with you on the northern side of a high and on the southern side of a low. On the way back west it is with you on the other side: south of the high or north of the low.\n\nThis matters for a training airplane. In an example from the pilot's handbook an airplane has an airspeed of {{fact:phak.wind_ex_air}} and the wind blows at {{fact:phak.wind_ex_wind}}. With the wind the groundspeed becomes {{fact:phak.wind_ex_tail}}, and against it {{fact:phak.wind_ex_head}}. The Cessna 172S flies close to the speed of this example, so the same wind changes the time and the fuel of your flight.\n\nAnd look at the distance between the lines: close together means strong wind, far apart means light wind."
+  },
+  {
+   "type": "steps",
+   "title": "خمس نظرات إلى الخريطة قبل الرحلة",
+   "title_en": "Five looks at the chart before the flight",
+   "items": [
+    "ابحث عن H وL الأقرب إلى مسارك، وعن أي امتداد أو أخدود يقطعه.",
+    "انظر إلى تقارب الخطوط: هل ستكون الريح قوية؟",
+    "ارسم الدوران بإصبعك: مع عقارب الساعة حول H وعكسها حول L. أين الريح معك؟ ومن أين تأتي على مدرجك؟",
+    "قارن خريطتين متتاليتين: إلى أين يتحرك المنخفض، وأين يكون ساعة عودتك؟",
+    "ثم افتح تقارير المطارات وتوقعاتها. الخريطة تعطيك الصورة، والتقارير تعطيك الأرقام. راجع الدرس P050."
+   ],
+   "items_en": [
+    "Find the H and the L nearest to your route, and any ridge or trough that crosses it.",
+    "Look at how close the lines are: will the wind be strong?",
+    "Trace the rotation with your finger: clockwise around H and counterclockwise around L. Where is the wind with you? And where does it come from at your runway?",
+    "Compare two charts in a row: where is the low moving, and where will it be when you return?",
+    "Then open the airport reports and forecasts. The chart gives you the picture, and the reports give you the numbers. See lesson P050."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "طائرتك تحمل بارومتراً",
+   "heading_en": "Your airplane carries a barometer",
+   "text": "مقياس الارتفاع (Altimeter) يقيس الضغط الذي يدخل من فتحة على جنب المقدمة الأيسر. لذلك يخبرك بما يأتي، لا بارتفاعك فقط. أوقفت الطائرة مساءً، وفي الصباح أعطاك المطار ضغطاً أقل من الذي بقي في نافذة المقياس ذي العقارب. الضغط هبط في الليل. والهبوط السريع يعني عادةً أن طقساً سيئاً يقترب، والارتفاع يعني غالباً أن الجو يتحسن. وقد رأيت في الدرس P128 كيف يتحرك العقرب والطائرة واقفة.\n\nومنخفضات العروض الوسطى تسير غالباً من الغرب إلى الشرق، وتعيش من أيام قليلة إلى أكثر من أسبوع. فابحث عن المنخفض القادم في غرب الخريطة.",
+   "text_en": "The altimeter measures the pressure that enters through a port on the left side of the nose. So it tells you what is coming, not only your altitude. You parked the airplane in the evening, and in the morning the airport gives you a lower pressure than the one left in the window of the altimeter with pointers. The pressure fell during the night. A rapid fall usually means that bad weather is approaching, and a rise usually means that the weather is improving. In lesson P128 you saw how the pointer moves while the airplane stands still.\n\nThe lows of the middle latitudes usually travel from west to east, and live from a few days to more than a week. So look for the coming low in the west of the chart."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: فتحة الضغط الساكن على جنب المقدمة الأيسر",
+   "label_en": "Show on the airplane: the static port on the left side of the nose",
+   "parts": [
+    "pitot_static"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقياس الارتفاع ونافذة الضغط فيه",
+   "label_en": "Show in the cockpit: the altimeter and its pressure window",
+   "panel": "classic",
+   "hotspots": [
+    "altimeter"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "من المرتفع إلى المنخفض",
+   "title_en": "From high to low",
+   "text": "إذا طرت نحو منخفض ولم تحدّث ضغط الضبط، كنت أخفض مما تقرأ. خذ الضغط من أقرب محطة كلما تقدمت. ولا تدخل وسط المنخفض طلباً لريح خلفية: هناك الغيم والمطر، وقد تجد معهما جبهة.",
+   "text_en": "If you fly toward a low and do not update the altimeter setting, you are lower than you read. Take the setting from the nearest station as you go. And do not enter the middle of a low in search of a tailwind: the clouds and the rain are there, and you may find a front with them."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "المرتفع ليس وعداً",
+   "title_en": "A high is not a promise",
+   "text": "الهواء النازل في المرتفع قد يصنع فوقك انقلاباً حرارياً (Temperature inversion) يعمل مثل الغطاء، فيحبس الرطوبة والدخان قرب الأرض. فتجد سماءً صافية ومطاراً في الضباب، خاصة في الوديان شتاءً. مع حرف H افحص الرؤية أولاً.",
+   "text_en": "The sinking air of a high may form a temperature inversion above you that works like a lid and traps moisture and smoke near the ground. Then you find a clear sky and an airport in fog, especially in valleys in winter. With the letter H, check the visibility first."
+  },
+  {
+   "type": "text",
+   "heading": "الصيف والشتاء",
+   "heading_en": "Summer and winter",
+   "text": "درست في الدرس P138 أن اليابسة تسخن وتبرد أسرع من الماء. ويظهر هذا على خرائط القارات كلها: اليابسة الحارة صيفاً تميل إلى ضغط منخفض، والباردة شتاءً تميل إلى ضغط مرتفع. لذلك يغطي آسيا مرتفع قوي في الشتاء ومنخفض واضح في الصيف. ولا تتوقع مطراً من كل منخفض: الهواء الصاعد الجاف قد لا يصنع غيمة.",
+   "text_en": "In lesson P138 you learned that land heats up and cools down faster than water. This shows on the charts of whole continents: hot land in summer tends to low pressure, and cold land in winter tends to high pressure. That is why Asia is covered by a strong high in winter and a clear low in summer. And do not expect rain from every low: dry rising air may not make a cloud."
+  },
+  {
+   "type": "check",
+   "q_ar": "على الخريطة L غرب مطارك، والضغط عندك يهبط منذ الصباح. تذهب الآن وتعود بعد الظهر. أي النصفين يقلقك أكثر؟",
+   "q_en": "The chart shows an L west of your airport, and your pressure has been falling since the morning. You leave now and return in the afternoon. Which half worries you more?",
+   "a_ar": "العودة. المنخفض يتحرك غالباً نحو الشرق، أي نحوك، والضغط الهابط يؤيد ذلك. قد تذهب في جو جيد وتعود إلى غيم ومطر. اقرأ توقع مطارك لساعة العودة قبل أن تقلع.",
+   "a_en": "The return. The low usually moves east, that is toward you, and the falling pressure supports it. You may leave in good weather and come back to clouds and rain. Read the forecast of your airport for the hour of your return before you take off."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تبحث عن رقم ثابت يصير الضغط فوقه مرتفعاً. وأن تنظر إلى خريطة واحدة وتنسى أن كل ما فيها يتحرك. وأن تعكس الدوران: مع عقارب الساعة حول H، وعكسها حول L. وأن تظن الهواء يدور فقط، وتنسى أنه ينزل في واحد ويصعد في الآخر.",
+   "text_en": "Looking for a fixed number above which the pressure is high. Looking at one chart and forgetting that everything on it moves. Reversing the rotation: clockwise around H, counterclockwise around L. Thinking that the air only turns, and forgetting that it sinks in one and rises in the other."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المرتفع: هواء ينزل ويخرج مع عقارب الساعة، وجو جيد غالباً. المنخفض: هواء يدخل عكسها ويصعد، وغيم ومطر غالباً. الخطوط المتقاربة ريح قوية. والضغط الهابط في مطارك علامة مبكرة، فاقرأه كل صباح. أما لماذا تنحرف الريح إلى اليمين أصلاً فهو موضوع الدرس P140.",
+   "text_en": "The high: air that sinks and flows out clockwise, usually with good weather. The low: air that flows in the other way around and rises, usually with clouds and rain. Lines close together mean strong wind. And falling pressure at your airport is an early sign, so read it every morning. Why the wind is turned to the right in the first place is the subject of lesson P140."
+  }
+ ],
+ "key_terms": [
+  "high_pressure_system",
+  "low_pressure_system",
+  "isobar",
+  "ridge",
+  "trough",
+  "groundspeed",
+  "altimeter",
+  "altimeter_setting",
+  "temperature_inversion",
+  "weather_front"
+ ],
+ "facts_used": [
+  "phak.wind_ex_air",
+  "phak.wind_ex_wind",
+  "phak.wind_ex_tail",
+  "phak.wind_ex_head"
+ ],
+ "parts": [
+  "pitot_static"
+ ],
+ "cockpit": [
+  "altimeter"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في نصف الكرة الشمالي، ماذا يفعل الهواء قرب الأرض حول منطقة ضغط منخفض؟",
+   "q_en": "In the northern hemisphere, what does the air near the ground do around a low-pressure system?",
+   "choices_ar": [
+    "يخرج منها مع عقارب الساعة، ثم ينزل فوقها",
+    "يدخل إليها في خط مستقيم ويتوقف في وسطها",
+    "يدخل إليها عكس عقارب الساعة، ثم يصعد في وسطها",
+    "يدور حولها مع عقارب الساعة على مسافة ثابتة"
+   ],
+   "choices_en": [
+    "It flows out clockwise, and then sinks above it",
+    "It flows in along a straight line and stops in the middle",
+    "It flows in counterclockwise, and then rises in the middle",
+    "It circles it clockwise at a fixed distance"
+   ],
+   "answer": 2,
+   "explain_ar": "يدخل الهواء وهو يدور عكس عقارب الساعة، ويتجمع في الوسط فلا يبقى له إلا الصعود.",
+   "explain_en": "The air flows in while it turns counterclockwise, and it gathers in the middle, where the only way left is up."
+  },
+  {
+   "q_ar": "تطير من الغرب إلى الشرق، ومرتفع كبير يقع على طريقك. أين تكون الريح خلفية؟",
+   "q_en": "You fly from west to east, and a large high lies on your way. Where is the wind a tailwind?",
+   "choices_ar": [
+    "على جانبه الشمالي",
+    "على جانبه الجنوبي",
+    "في وسطه تماماً",
+    "على جانبيه الشمالي والجنوبي معاً"
+   ],
+   "choices_en": [
+    "On its northern side",
+    "On its southern side",
+    "Exactly in its middle",
+    "On its northern and southern sides alike"
+   ],
+   "answer": 0,
+   "explain_ar": "حول المرتفع تدور الريح مع عقارب الساعة، فتهب على جانبه الشمالي من الغرب إلى الشرق.",
+   "explain_en": "The wind turns clockwise around the high, so on its northern side it blows from west to east."
+  },
+  {
+   "q_ar": "لماذا تتبدد الغيوم عادةً في وسط المرتفع؟",
+   "q_en": "Why do clouds usually dissolve in the middle of a high?",
+   "choices_ar": [
+    "لأن الريح هناك قوية فتدفعها بعيداً",
+    "لأن الهواء هناك يصعد ويتمدد ويبرد",
+    "لأن الشمس أقرب إلى مناطق الضغط المرتفع",
+    "لأن الهواء ينزل فينضغط ويسخن"
+   ],
+   "choices_en": [
+    "Because the wind there is strong and pushes them away",
+    "Because the air there rises, expands and cools",
+    "Because the sun is closer to areas of high pressure",
+    "Because the air sinks, is compressed and warms up"
+   ],
+   "answer": 3,
+   "explain_ar": "الهواء النازل يصل إلى ضغط أكبر فيسخن، والهواء الأدفأ يحوّل قطرات الغيمة إلى بخار.",
+   "explain_en": "Sinking air reaches a higher pressure and warms up, and warmer air turns the droplets of the cloud into vapor."
+  },
+  {
+   "q_ar": "ضغط مطارك يهبط بسرعة منذ ساعات. ماذا تتوقع؟",
+   "q_en": "The pressure at your airport has been falling rapidly for hours. What do you expect?",
+   "choices_ar": [
+    "جواً يتحسن، لأن الهواء صار أخف",
+    "طقساً سيئاً يقترب",
+    "لا شيء، فالضغط يهم مقياس الارتفاع فقط",
+    "مرتفعاً قوياً يصل بعد قليل"
+   ],
+   "choices_en": [
+    "Improving weather, because the air has become lighter",
+    "Bad weather that is approaching",
+    "Nothing, because pressure only matters to the altimeter",
+    "A strong high that arrives soon"
+   ],
+   "answer": 1,
+   "explain_ar": "الضغط الهابط بسرعة يسبق عادةً منخفضاً قادماً بغيومه. فافحص التوقعات قبل أن تقرر.",
+   "explain_en": "Rapidly falling pressure usually comes ahead of a low with its clouds. So check the forecasts before you decide."
+  },
+  {
+   "q_ar": "صباح شتوي، ومرتفع قوي فوق منطقتك، والسماء في الأعلى صافية. ما أول شيء تفحصه؟",
+   "q_en": "A winter morning, a strong high over your area, and a clear sky above. What do you check first?",
+   "choices_ar": [
+    "العواصف الرعدية في وسط المرتفع",
+    "المطر المستمر تحت المرتفع",
+    "الرؤية قرب الأرض، فقد يكون الضباب محبوساً تحت انقلاب حراري",
+    "لا شيء، فالمرتفع يضمن طقساً جيداً"
+   ],
+   "choices_en": [
+    "Thunderstorms in the middle of the high",
+    "Continuous rain under the high",
+    "The visibility near the ground, because fog may be trapped under an inversion",
+    "Nothing, because a high guarantees good weather"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء النازل قد يصنع طبقة دافئة كالغطاء، فيبقى الضباب تحتها والسماء فوقها صافية.",
+   "explain_en": "The sinking air may form a warm layer like a lid, and the fog stays below it under a clear sky."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Wind Patterns, p. 12-7 (Figures 12-10 and 12-11)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Measurement of Atmosphere Pressure, p. 12-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12 (Figure 12-19)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Effect of Wind, p. 16-9"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Surface Wind, pp. 10-7 to 10-8 (Figure 10-11)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 12, Frictional Effects, pp. 12-6 to 12-7 (Figure 12-5)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 25, Surface Analysis Chart, pp. 25-7 to 25-8 (Table 25-2), and Upper Air Analysis, p. 25-20"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 11, The Wave Cyclone Model, p. 11-9"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 17, Circulation, pp. 17-2 to 17-5 (Figures 17-1 and 17-2)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 8, Altimeter Setting, p. 8-12 (Figure 8-13)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Pitot-Static System (static port), and Introduction, p. ii (cruise speed) (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

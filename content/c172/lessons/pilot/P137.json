@@ -132,8 +132,8 @@
   },
   {
    "type": "check",
-   "q_ar": "طائرتان متماثلتان، إحداهما خفيفة والأخرى بوزنها الأقصى، والقلابات نفسها، والأضواء نفسها على المؤشر. أيهما أسرع؟",
-   "q_en": "Two identical airplanes, one light and one at maximum weight, with the same flaps and the same lights on the indicator. Which one is faster?",
+   "q_ar": "طائرتان متماثلتان في طيران مستوٍ، إحداهما خفيفة والأخرى بوزنها الأقصى، والقلابات نفسها، والأضواء نفسها على المؤشر. أيهما أسرع؟",
+   "q_en": "Two identical airplanes in level flight, one light and one at maximum weight, with the same flaps and the same lights on the indicator. Which one is faster?",
    "a_ar": "الثقيلة. عند الزاوية نفسها تحتاج سرعة أكبر لتصنع رفعاً أكبر. والهامش قبل الانهيار واحد في الاثنتين.",
    "a_en": "The heavy one. At the same angle it needs a higher speed to make more lift. The margin before the stall is the same in both."
   },
@@ -172,7 +172,8 @@
  ],
  "cockpit": [
   "aoa_indicator",
-  "airspeed_tape"
+  "airspeed_tape",
+  "magnetic_compass"
  ],
  "quiz": [
   {

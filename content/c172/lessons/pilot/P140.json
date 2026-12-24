@@ -1,0 +1,337 @@
+{
+ "id": "P140",
+ "track": "pilot",
+ "section": 1,
+ "module": "P16",
+ "order": 140,
+ "title_ar": "أثر كوريوليس واتجاه الريح",
+ "title_en": "Coriolis effect and wind direction",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا تنحرف الريح إلى اليمين في نصف الكرة الشمالي.",
+  "أن يذكر متى يقوى أثر كوريوليس ومتى يكاد يختفي.",
+  "أن يقدّر من ريح السطح كيف تكون الريح بعد الصعود.",
+  "أن يحدد جهة المنخفض من اتجاه الريح."
+ ],
+ "objectives_en": [
+  "Explain why the wind is turned to the right in the northern hemisphere.",
+  "State when the Coriolis effect is strong and when it almost disappears.",
+  "Estimate from the surface wind what the wind will be after the climb.",
+  "Tell on which side the low is from the direction of the wind."
+ ],
+ "summary_ar": "تصعد من المدرج فتجد ريحاً من اتجاه آخر، أقوى من ريح الأرض. السبب أن الأرض تدور تحت الهواء. هنا تفهم أثر كوريوليس بقرص وقلم، وتتعلم أن تتوقع ريح الأعلى من ريح المطار.",
+ "summary_en": "You climb away from the runway and find a wind from another direction, stronger than the wind on the ground. The reason is that the Earth turns under the air. Here you understand the Coriolis effect with a disc and a pencil, and learn to expect the wind aloft from the wind at the airport.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أقلعت والريح في وجهك تماماً. بعد دقائق، وأنت أعلى، تنزلق الطائرة عن مسارها إلى اليسار. لم تتغير الريح عند المطار، بل أنت صعدت إلى ريح أخرى. من يتوقع ذلك يصحح مقدمته مبكراً. ومن لا يتوقعه يبحث عن معالم الأرض في المكان الخطأ.\n\nذكر الدرس P046 أن الأرض الدائرة تحرف الريح. هنا ترى كيف، وماذا تفعل بهذه المعرفة.",
+   "text_en": "You took off with the wind exactly on the nose. A few minutes later, higher up, the airplane slides off its track to the left. The wind at the airport has not changed; you have climbed into another wind. A pilot who expects this corrects the heading early. One who does not looks for landmarks in the wrong place.\n\nLesson P046 mentioned that the turning Earth bends the wind. Here you see how, and what to do with this knowledge."
+  },
+  {
+   "type": "text",
+   "heading": "قرص يدور وقلم مستقيم",
+   "heading_en": "A turning disc and a straight pencil",
+   "text": "ضع قلماً في مركز قرص، وحرّكه على مسطرة ثابتة نحو الحافة. إذا كان القرص ساكناً رسم القلم خطاً مستقيماً. أعد التجربة والقرص يدور: يدك تتحرك في خط مستقيم كما كانت، لكن الأثر على القرص منحنٍ.\n\nهذا هو أثر كوريوليس (Coriolis effect). لم يدفع القلمَ شيء، فالقرص هو الذي دار تحته. ونحن نعيش على القرص، فنرى كل ما يتحرك فوق الأرض ينحرف. ولنحسب هذا الانحراف نتخيل قوة ونسميها قوة كوريوليس (Coriolis force). هي قوة ظاهرية: نراها لأننا ندور مع الأرض.",
+   "text_en": "Put a pencil at the center of a disc and move it along a fixed ruler toward the edge. If the disc stands still, the pencil draws a straight line. Repeat the experiment while the disc turns: your hand moves in a straight line as before, but the trace on the disc is curved.\n\nThis is the Coriolis effect. Nothing pushed the pencil; the disc turned under it. We live on the disc, so we see everything that moves over the Earth bend. To calculate this bend we imagine a force and call it the Coriolis force. It is an apparent force: we see it because we turn with the Earth."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا إلى اليمين؟",
+   "heading_en": "Why to the right?",
+   "text": "انظر إلى الأرض من فوق القطب الشمالي تجدها تدور عكس عقارب الساعة. لذلك ينحرف الهواء في نصف الكرة الشمالي إلى يمين حركته، في أي اتجاه تحرك. والعراق في هذا النصف. ومن فوق القطب الجنوبي ترى الدوران بالعكس، فيكون الانحراف هناك إلى اليسار.",
+   "text_en": "Look at the Earth from above the North Pole and you find it turning counterclockwise. So in the northern hemisphere the air bends to the right of its motion, whatever direction it moves in. Iraq is in this hemisphere. From above the South Pole you see the rotation the other way around, so there the bend is to the left."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "turntable_wind",
+   "caption": "قرص يدور وقلم مستقيم، ثم صعود. كل دائرة تبيّن الريح عند ارتفاعها، والمتقطع ريح السطح. الزوايا والارتفاعات للتوضيح.",
+   "caption_en": "A turning disc and a straight pencil, then a climb. Each circle shows the wind at its height; the dashed line is the surface wind. Angles and heights are only illustrative.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "القرص ساكن. يسير القلم من المركز إلى الحافة بجانب مسطرة ثابتة، فيترك خطاً مستقيماً.",
+     "text_en": "The disc stands still. The pencil goes from the center to the edge beside a fixed ruler, and leaves a straight line."
+    },
+    {
+     "at": 0.155,
+     "show": 0.335,
+     "text": "الآن يدور القرص عكس عقارب الساعة، مثل الأرض من فوق القطب الشمالي. القلم يسير مستقيماً، وأثره ينحني.",
+     "text_en": "Now the disc turns counterclockwise, like the Earth from above the North Pole. The pencil goes straight, and its trace bends."
+    },
+    {
+     "at": 0.35,
+     "show": 0.525,
+     "text": "قف في مركز القرص ودُر معه. القلم الذي انطلق أمامك انتهى إلى يمينك.",
+     "text_en": "Stand at the center of the disc and turn with it. The pencil that started straight ahead of you has ended on your right."
+    },
+    {
+     "at": 0.54,
+     "show": 0.67,
+     "text": "والآن مدرج. قرب الأرض يبطئ الاحتكاك الريح. وهي هنا تهب من الغرب، في وجه الطائرة.",
+     "text_en": "And now a runway. Near the ground friction slows the wind. Here it blows from the west, on the nose of the airplane."
+    },
+    {
+     "at": 0.685,
+     "show": 0.84,
+     "text": "تصعد الطائرة، فيقل الاحتكاك: تقوى الريح، وينحرف سهمها إلى يمين سهم السطح.",
+     "text_en": "The airplane climbs and friction becomes less: the wind grows stronger, and its arrow turns to the right of the surface arrow."
+    },
+    {
+     "at": 0.855,
+     "show": 1,
+     "text": "تنزل نحو المدرج فيحدث العكس: تضعف الريح وترجع إلى اتجاه السطح.",
+     "text_en": "It descends toward the runway and the opposite happens: the wind weakens and turns back to the surface direction."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "متى يقوى ومتى يختفي؟",
+   "heading_en": "When is it strong and when does it vanish?",
+   "text": "أثر كوريوليس عمودي على الحركة دائماً. فهو يغيّر اتجاه الريح، ولا يصنعها ولا يسرّعها. الذي يحرّك الهواء هو فرق الضغط.\n\nويزيد مع سرعة الريح: ريح أسرع، قوة أكبر. ويزيد كلما ابتعدت عن خط الاستواء، فهو صفر عنده وأكبر ما يكون عند القطبين. ويحتاج إلى مسافة ووقت. لذلك لا يكاد يؤثر في ريح محلية قصيرة مثل نسيم البحر.",
+   "text_en": "The Coriolis effect is always at a right angle to the motion. So it changes the direction of the wind; it neither makes the wind nor speeds it up. What moves the air is the difference in pressure.\n\nIt grows with the speed of the wind: faster wind, larger force. It grows as you move away from the equator; it is zero there and largest at the poles. And it needs distance and time. So it hardly affects a short local wind such as a sea breeze."
+  },
+  {
+   "type": "text",
+   "heading": "من ريح السطح إلى ريح الأعلى",
+   "heading_en": "From the surface wind to the wind aloft",
+   "text": "قرب الأرض يبطئ الاحتكاك (Friction) الريح، فتضعف قوة كوريوليس معها، ويسحبها فرق الضغط أكثر نحو المنخفض. وفوق ذلك يقل الاحتكاك، فتسرع الريح وتنحرف إلى اليمين.\n\nوفي دليل المعرفة الجوية قاعدة تقريبية: على ارتفاع نحو {{fact:phak.wind_right_height}} فوق سطح الأرض تكون الريح أقوى، واتجاهها إلى يمين ريح السطح بمقدار {{fact:phak.wind_right_of_surface}}. والفرق أكبر فوق أرض وعرة، وأصغر فوق أرض مستوية أو ماء.\n\nمثال: ريح المطار من الغرب. توقع في الأعلى ريحاً أقوى، من جهة بين الغرب والشمال الغربي. فإذا كنت تطير غرباً صارت الريح من يمينك قليلاً، فوجّه المقدمة قليلاً إلى اليمين.",
+   "text_en": "Near the ground friction slows the wind, so the Coriolis force weakens with it, and the pressure difference pulls the wind more toward the low. Above that, friction becomes less, so the wind speeds up and turns to the right.\n\nThe pilot's handbook has a rule of thumb: at about {{fact:phak.wind_right_height}} above the ground the wind is stronger, and its direction is {{fact:phak.wind_right_of_surface}} to the right of the surface wind. The difference is larger over rough ground, and smaller over flat ground or water.\n\nExample: the wind at the airport is from the west. Expect a stronger wind aloft, from somewhere between west and northwest. If you are flying west, the wind now comes slightly from your right, so point the nose slightly to the right."
+  },
+  {
+   "type": "steps",
+   "title": "في رحلتك على سيسنا 172S",
+   "title_en": "On your flight in the Cessna 172S",
+   "items": [
+    "اقرأ أولاً تنبؤ الرياح في الأعلى (Winds aloft forecast). القاعدة التقريبية تنفعك حين لا تجد تنبؤاً، ولا تحل محله.",
+    "قبل الإقلاع اسأل نفسك: من أي جهة ستأتي الريح بعد الصعود؟ وإلى أي جهة ستدفعني؟",
+    "بعد الاستواء قارن اتجاه المقدمة بما تراه من مسارك على الأرض، ثم صحح. راجع الدرس P055.",
+    "في الاقتراب توقع أن تضعف الريح وترجع إلى اتجاه السطح. زاوية التصحيح التي نفعتك في الأعلى قد لا تناسب المدرج."
+   ],
+   "items_en": [
+    "First read the winds aloft forecast. The rule of thumb helps you when you find no forecast; it does not replace it.",
+    "Before takeoff ask yourself: from which side will the wind come after the climb? And to which side will it push me?",
+    "After leveling off compare the heading with your track over the ground, and then correct. See lesson P055.",
+    "On the approach expect the wind to weaken and turn back to the surface direction. The correction angle that served you higher up may not suit the runway."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الوضع الأفقي، ومنه تقرأ اتجاه المقدمة وتقارنه بالمسار",
+   "label_en": "Show in the cockpit: the horizontal situation indicator, where you read the heading and compare it with the track",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اعرف جهة المنخفض من ظهرك",
+   "heading_en": "Find the low with your back",
+   "text": "الريح تدور عكس عقارب الساعة حول المنخفض في نصفنا الشمالي. ومن هذا تخرج قاعدة سهلة: قف وظهرك إلى الريح، فيكون المنخفض إلى يسارك، وأمامك قليلاً. وفي الدرس P139 عرفت أن الغيم والمطر يكونان هناك غالباً. وإذا كانت بين التلال أو الأبنية ريح محلية فلا تعتمد على هذه القاعدة.",
+   "text_en": "In our northern half the wind turns counterclockwise around a low. An easy rule follows: stand with your back to the wind, and the low is to your left and slightly ahead of you. In lesson P139 you learned that clouds and rain are usually there. If there is a local wind between hills or buildings, do not rely on this rule."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "من أي شمال تُقاس الريح؟",
+   "title_en": "From which north is the wind measured?",
+   "text": "تُسمى الريح بالجهة التي تأتي منها. والريح التي تسمعها من البرج أو من التسجيل الصوتي للمطار تُعطى بالشمال المغناطيسي. والريح المكتوبة في METAR وفي تنبؤ الرياح في الأعلى تُعطى بالشمال الحقيقي. قبل أن تقارنهما اجعلهما من شمال واحد.",
+   "text_en": "A wind is named after the direction it comes from. The wind you hear from the tower or from the airport's voice recording is given from magnetic north. The wind written in a METAR and in the winds aloft forecast is given from true north. Before you compare them, bring them to the same north."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الريح تتغير وأنت تنزل",
+   "title_en": "The wind changes as you descend",
+   "text": "في الاقتراب النهائي لا تثبّت زاوية واحدة وتنسها. انظر إلى خط وسط المدرج وصحح باستمرار، لأن الريح الجانبية قد تكبر أو تصغر حتى اللمس. وإذا لم تستطع إبقاء الطائرة على الخط فارتفع وأعد المحاولة.",
+   "text_en": "On final approach do not set one angle and forget it. Watch the runway centerline and correct continuously, because the crosswind may grow or shrink until touchdown. If you cannot keep the airplane on the line, go around."
+  },
+  {
+   "type": "check",
+   "q_ar": "الهواء حول المنخفض يدور إلى اليسار، أي عكس عقارب الساعة. هل صارت قوة كوريوليس تدفعه إلى اليسار؟",
+   "q_en": "The air around a low turns to the left, that is counterclockwise. Does the Coriolis force now push it to the left?",
+   "a_ar": "لا، فهي تدفعه إلى اليمين دائماً في نصفنا الشمالي. الهواء ينجذب إلى المنخفض بفرق الضغط، وكوريوليس تزيحه إلى اليمين فلا يدخل مباشرة. فيلتف حول الوسط، والوسط على يساره.",
+   "a_en": "No, in our northern half it always pushes to the right. The pressure difference pulls the air toward the low, and Coriolis shifts it to the right so that it does not go straight in. So it circles around the middle, with the middle on its left."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن كوريوليس تصنع الريح، وهي تحرفها فقط. وأن تقول إن الهواء ينحرف يساراً حول المنخفض. وأن تخطط الرحلة كلها على ريح المطار. وأن تعكس الاتجاه: ريح من الغرب تدفعك نحو الشرق. وأن تنسى التصحيح نفسه عند النزول.",
+   "text_en": "Thinking that Coriolis makes the wind, when it only bends it. Saying that the air is bent to the left around a low. Planning the whole flight on the wind at the airport. Reversing the direction: a wind from the west pushes you east. Forgetting to undo the same correction on the way down."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الأرض تدور تحت الهواء، فنراه ينحرف إلى يمين حركته في نصف الكرة الشمالي. ينمو هذا الأثر مع السرعة ومع البعد عن خط الاستواء. قرب الأرض يضعفه الاحتكاك. لذلك إذا صعدت فتوقع ريحاً أقوى وإلى يمين ريح السطح، وإذا نزلت فتوقع العكس. وظهرك إلى الريح يعني أن المنخفض إلى يسارك.",
+   "text_en": "The Earth turns under the air, so in the northern hemisphere we see the air bend to the right of its motion. This effect grows with speed and with distance from the equator. Near the ground friction weakens it. So when you climb, expect a wind that is stronger and to the right of the surface wind, and when you descend, expect the opposite. And with your back to the wind, the low is on your left."
+  }
+ ],
+ "key_terms": [
+  "coriolis_force",
+  "pressure_gradient",
+  "friction",
+  "winds_aloft_forecast",
+  "high_pressure_system",
+  "low_pressure_system",
+  "wind_correction_angle",
+  "metar"
+ ],
+ "facts_used": [
+  "phak.wind_right_height",
+  "phak.wind_right_of_surface"
+ ],
+ "parts": [],
+ "cockpit": [
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في تجربة القرص والقلم، لماذا ينحني الأثر؟",
+   "q_en": "In the experiment with the disc and the pencil, why does the trace bend?",
+   "choices_ar": [
+    "لأن اليد تدفع القلم جانباً",
+    "لأن القرص يدور تحت قلم يسير مستقيماً",
+    "لأن المسطرة تدور مع القرص",
+    "لأن القلم يتباطأ عند الحافة"
+   ],
+   "choices_en": [
+    "Because the hand pushes the pencil sideways",
+    "Because the disc turns under a pencil that moves straight",
+    "Because the ruler turns with the disc",
+    "Because the pencil slows down at the edge"
+   ],
+   "answer": 1,
+   "explain_ar": "القلم لم يغيّر طريقه. السطح الذي يرسم عليه هو الذي دار، وهكذا تدور الأرض تحت الهواء.",
+   "explain_en": "The pencil did not change its way. The surface it draws on turned, and the Earth turns under the air in the same way."
+  },
+  {
+   "q_ar": "ريح المطار من الغرب. من أين تتوقع الريح بعد الصعود في نصف الكرة الشمالي؟",
+   "q_en": "The wind at the airport is from the west. Where do you expect the wind to come from after the climb, in the northern hemisphere?",
+   "choices_ar": [
+    "من بين الغرب والجنوب الغربي، وأضعف",
+    "من الشرق، وبالسرعة نفسها",
+    "من الغرب تماماً، لأن الريح لا تتغير مع الارتفاع",
+    "من بين الغرب والشمال الغربي، وأقوى"
+   ],
+   "choices_en": [
+    "From between west and southwest, and weaker",
+    "From the east, at the same speed",
+    "Exactly from the west, because the wind does not change with height",
+    "From between west and northwest, and stronger"
+   ],
+   "answer": 3,
+   "explain_ar": "في الأعلى يقل الاحتكاك، فتقوى الريح وتنحرف إلى اليمين. والانحراف إلى اليمين من الغرب يكون نحو الشمال الغربي.",
+   "explain_en": "Higher up there is less friction, so the wind grows stronger and turns to the right. To the right of west is northwest."
+  },
+  {
+   "q_ar": "أين يكون أثر كوريوليس صفراً؟",
+   "q_en": "Where is the Coriolis effect zero?",
+   "choices_ar": [
+    "عند خط الاستواء",
+    "عند القطب الشمالي",
+    "في وسط كل منخفض",
+    "فوق البحار"
+   ],
+   "choices_en": [
+    "At the equator",
+    "At the North Pole",
+    "In the middle of every low",
+    "Over the seas"
+   ],
+   "answer": 0,
+   "explain_ar": "الأثر صفر عند خط الاستواء، ويزيد نحو القطبين حتى يبلغ أكبر قيمة عندهما.",
+   "explain_en": "The effect is zero at the equator, and grows toward the poles, where it is largest."
+  },
+  {
+   "q_ar": "تقف في مطارك وظهرك إلى ريح منتظمة. أين يكون مركز المنخفض على الأرجح؟",
+   "q_en": "You stand at your airport with your back to a steady wind. Where is the center of the low most likely?",
+   "choices_ar": [
+    "خلفك",
+    "إلى يمينك",
+    "إلى يسارك وأمامك قليلاً",
+    "فوقك مباشرة"
+   ],
+   "choices_en": [
+    "Behind you",
+    "To your right",
+    "To your left and slightly ahead",
+    "Directly above you"
+   ],
+   "answer": 2,
+   "explain_ar": "الريح تدور عكس عقارب الساعة حول المنخفض وتميل نحوه، فيبقى على يسارها.",
+   "explain_en": "The wind turns counterclockwise around the low and leans toward it, so the low stays on its left."
+  },
+  {
+   "q_ar": "أنت في الاقتراب النهائي، وزاوية التصحيح التي ضبطتها في الأعلى لم تعد تحفظ خط الوسط. ما السبب الأقرب؟",
+   "q_en": "You are on final approach, and the correction angle you set higher up no longer holds the centerline. What is the most likely reason?",
+   "choices_ar": [
+    "مؤشر الاتجاه تعطل",
+    "الريح ضعفت ورجعت إلى اتجاه السطح مع نزولك",
+    "أثر كوريوليس على الطائرة صار إلى اليسار",
+    "المدرج يدور مع الأرض"
+   ],
+   "choices_en": [
+    "The heading indicator has failed",
+    "The wind has weakened and turned back to the surface direction as you came down",
+    "The Coriolis effect on the airplane now acts to the left",
+    "The runway turns with the Earth"
+   ],
+   "answer": 1,
+   "explain_ar": "قرب الأرض يبطئ الاحتكاك الريح فيتغير اتجاهها أيضاً. لذلك صحح باستمرار حتى اللمس.",
+   "explain_en": "Near the ground friction slows the wind, and its direction changes too. So keep correcting until touchdown."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Coriolis Force, pp. 10-3 to 10-5 (Figure 10-3)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Upper Air Wind and Surface Wind, pp. 10-6 to 10-8 (Figures 10-10 and 10-11)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 10, Local Winds, p. 10-8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Coriolis Force, pp. 12-3 to 12-4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Go-Arounds, p. 9-10; Crosswind Final Approach, pp. 9-15 to 9-16"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 4-2-10 (spoken wind direction), p. 4-2-10; Chapter 7, pp. 7-1-11, 7-1-39 and 7-1-82"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الريح في الأعلى إلى يمين ريح السطح بمقدار {{fact:phak.wind_right_of_surface}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "القاعدة لارتفاع نحو {{fact:phak.wind_right_height}} فوق سطح الأرض.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
