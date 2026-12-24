@@ -6335,5 +6335,131 @@
   "loc": "7-6-4b, p. 7-6-3",
   "note": "البعد الأفقي الأدنى عن كل برج هيكلي بسبب أسلاك التثبيت",
   "status": "verified"
+ },
+ {
+  "key": "ex.tol_size",
+  "value": "0.225",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. البُعد المكتوب على الرسم."
+ },
+ {
+  "key": "ex.tol_plus",
+  "value": "0.0025",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. أكبر زيادة مسموحة فوق البُعد المكتوب."
+ },
+ {
+  "key": "ex.tol_minus",
+  "value": "0.0005",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. أكبر نقص مسموح تحت البُعد المكتوب."
+ },
+ {
+  "key": "ex.tol_sum_even",
+  "value": "0.0050",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. التفاوت حين تكون الزيادة والنقص متساويين، 0.0025 + 0.0025."
+ },
+ {
+  "key": "ex.lim_size",
+  "value": "2",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. البُعد المكتوب في مثال الكتابة بالحدين."
+ },
+ {
+  "key": "ex.lim_tol",
+  "value": "0.01",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. الزيادة والنقص في مثال الكتابة بالحدين."
+ },
+ {
+  "key": "ex.lim_max",
+  "value": "2.01",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. الحد الأعلى كما يُكتب على الرسم."
+ },
+ {
+  "key": "ex.lim_min",
+  "value": "1.99",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. الحد الأدنى كما يُكتب على الرسم."
+ },
+ {
+  "key": "aeromed.canal_catchup",
+  "value": "15–20",
+  "unit": "s",
+  "source_id": "IFH",
+  "loc": "Chapter 3, Sensory Systems for Orientation (Ears), p. 3-4",
+  "note": "نحو؛ المدة التي قد يحتاجها سائل القناة الهلالية ليبلغ سرعة جدارها في انعطاف ثابت، كما يذكرها الدليل",
+  "status": "verified"
+ },
+ {
+  "key": "vision.stop_max",
+  "value": "2–3",
+  "unit": "s",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Scanning Techniques, p. 17-23",
+  "note": "نحو؛ أطول وقفة للعين في المسح الليلي، وبعدها تبهت الصورة على العصي",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.thirst_deficit",
+  "value": 1.5,
+  "unit": "qt",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Dehydration and Heatstroke, p. 17-14",
+  "note": "نحو؛ نقص الماء الذي يبدأ عنده العطش عند معظم الناس",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.daily_water",
+  "value": "2–4",
+  "unit": "qt",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Dehydration and Heatstroke, p. 17-14",
+  "note": "دليل عام لشرب الماء في اليوم الكامل؛ يختلف من شخص إلى آخر",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.alcohol_wait_careful",
+  "value": "12–24",
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "8-1-1 d2, p. 8-1-2",
+  "note": "توصية لمدة أطول بين آخر مشروب والطيران بحسب الكمية، وليست حداً قانونياً",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.new_medicine_wait",
+  "value": 48,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, p. 17-18",
+  "note": "أقل انتظار بعد أول جرعة من دواء جديد قبل الطيران، للتأكد من غياب الآثار الجانبية",
+  "status": "verified"
  }
 ]

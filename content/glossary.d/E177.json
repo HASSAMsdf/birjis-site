@@ -1,0 +1,26 @@
+[
+ {
+  "id": "allowance",
+  "en": "Allowance (fit)",
+  "ar": "السماح",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الفرق المقصود بين مقاسي قطعتين تجتمعان: موجب يترك خلوصاً، وسالب يحتاج كبساً"
+ },
+ {
+  "id": "force_fit",
+  "en": "Force fit (press fit)",
+  "ar": "التركيب بالكبس",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قطعة أكبر قليلاً من ثقبها تُدخل بالضغط وتبقى ثابتة"
+ },
+ {
+  "id": "serviceable_limit",
+  "en": "Serviceable limit (service limit)",
+  "ar": "حد الخدمة",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أبعد ما يصل إليه تآكل القطعة وهي ما زالت صالحة، حسب جدول الصانع"
+ }
+]

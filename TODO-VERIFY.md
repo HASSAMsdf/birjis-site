@@ -773,3 +773,27 @@
 - **`cabin_placards`:** مكان كل لوحة تنبيه تقريبي.
 - **`pitot_heat_switch`:** قيمة القاطع تختلف بين نسختي 172S: مفتاح وقاطع بقطعة وحدة (IM القسم 7) مقابل قاطع منفصل (NAV III ص 7-59)؛ الدروس والبطاقة تسمّي النسختين.
 - **رسم الأساس:** `control_lock` صندوق بسيط؛ مربع المفتاح الرئيسي أكبر من الحقيقي، ولهذا `dimmer_knobs` بجنبه.
+
+## آخر دفعة دروس من القائمة الأولى (E176–E181 وP180–P192، 2026-12-24)
+
+كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- **E176:** The names third-angle and first-angle, the first-angle placing and the U.S. habit are not on a library page. They rest on a web search summary only, because the one source page I tried was blocked by the network. This is listed in needs_review.
+- **E177:** The inch unit of the examples comes from the rule on GEN p. 4-20 (no mark means inches); it is not printed beside the numbers on p. 4-9.
+- **E178:** The list of lines on the tag and the 'separate shelves' rule are the lesson's own summary of workshop practice, not a printed list; both are in needs_review.
+- **E179:** No library page defines who is qualified to make the independent check, and the Iraqi rule was not available; the lesson says so and refers to the authority.
+- **E180:** Repeating the handover back in one's own words, and going back to the last provable step, are good practice and not sentences of the handbook; both are in needs_review.
+- **E181:** AC 21-29 itself and the Iraqi reporting procedure were not in the library. The list of signs on arrival is general practice and stays in needs_review.
+- **P180:** The handbooks disagree on useful consciousness at 20,000 ft: PHAK Figure 17-1 (p. 17-4) gives 30 minutes or more, AIM 8-1-4 gives 5 to 12 minutes. The lesson gives no time for it, so nothing is wrong now.
+- **P181:** The lesson advises against the paper bag as a first step, while PHAK 17-5 and AIM 8-1-3b list it as a remedy. This is a deduction from AIM 8-1-3c (hypoxia and hyperventilation look alike and can occur together). A human reviewer should confirm it.
+- **P182:** 'Stop the descent, then continue slowly' is deduced from the slow-descent advice in PHAK 17-5, not a quoted procedure (needs_review entry added). PHAK 17-5 says drops or sprays may reduce the risk of an ear block in minor congestion, but also that they usually do not protect the sinuses adequately; the lesson keeps the stricter advice.
+- **P183:** PHAK 17-7 gives the threshold of the canals as a 'rotational acceleration of 2 degrees per second', which is the unit of a rate, not an acceleration. The number is not used in the lesson.
+- **P184:** Haze is «الضباب الدخاني» here and in the glossary, but P144 uses «الرهج»; one word should be chosen. (The old advice in P077 to look at the far end of the runway in the flare is corrected with this batch, AFH pp. 9-6 and 9-7.)
+- **P185:** The handbooks disagree on where night vision starts to weaken: PHAK 17-24 says above 4,000 ft, AIM, AFH and IFH say 5,000 ft (the lessons use 5,000). PHAK gives off-centre viewing as 5 to 10 degrees on p. 17-22 and 10 degrees on p. 17-23.
+- **P186:** The first-aid steps for heatstroke (shade, cooling, emergency help) and 'ask your doctor if your water is limited' are safety wording that PHAK 17-14 does not give; needs_review entries added for a medical reviewer. The catalogue title uses 'التعب' while the lesson and the glossary use 'الإرهاق'.
+- **P187:** Arabic terms in glossary.d/P187 are still needs_review.
+- **P188:** 14 CFR 91.17 was read only through PHAK and AIM; check the text in eCFR. The last letter of IMSAFE is Emotion in PHAK and AIM but eating in RMH 3-5; the lesson explains both.
+- **P189:** Arabic names of the five attitudes wait for the unified glossary. RMH 3-3 words the anti-authority antidote slightly differently from PHAK 2-5; the lesson follows PHAK. AFH chapter 18 advises leaving an open door alone until landing, while NAV3-IM 7-26 describes closing it in flight; the lesson sends the student to the airplane's manual.
+- **P191:** The glossary has قائمة التحقق for checklist, while this and most older lessons write قائمة الفحص; one word should be chosen for the whole site.
+- **P192:** Check 14 CFR 91.107 in eCFR; its text is not in our library. The catalogue title says إيجاز الركاب and the glossary says إحاطة الركاب; the lesson gives both, the owner may choose one. In the door step the handle on the 3D model stays upright (CLOSE) while the small drawing beside it turns to LOCK and OPEN. That a seat may slide in takeoff if its pin sits between two holes is not stated in the opened manuals, only the duty to check the lock (NAV3-IM 7-22, AFH 2-4).
+- **كلمات تنتظر اختيار المالك:** «قائمة الفحص» بالدروس و«قائمة التحقق» بالقاموس؛ «إيجاز الركاب» بالعنوان و«إحاطة الركاب» بالقاموس؛ «النوبة» بعنوان E180 و«تسليم المناوبة» بالقاموس. الدروس تذكر الاثنين.

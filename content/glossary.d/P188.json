@@ -1,0 +1,7 @@
+[
+  {"id": "blood_alcohol_concentration", "en": "Blood alcohol concentration (BAC)", "ar": "تركيز الكحول في الدم", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id": "hangover", "en": "Hangover", "ar": "الخُمار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id": "over_the_counter_medicine", "en": "Over-the-counter (OTC) medicine", "ar": "دواء بلا وصفة طبية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id": "antihistamine", "en": "Antihistamine", "ar": "مضاد الهيستامين", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id": "side_effect", "en": "Side effect", "ar": "الأثر الجانبي", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

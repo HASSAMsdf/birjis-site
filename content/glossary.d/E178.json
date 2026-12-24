@@ -1,0 +1,50 @@
+[
+ {
+  "id": "part_tag",
+  "en": "Part tag",
+  "ar": "بطاقة القطعة",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ورقة تُربط بالقطعة المفكوكة وتحمل حالتها ومصدرها وسبب فكها"
+ },
+ {
+  "id": "serviceable_part",
+  "en": "Serviceable part",
+  "ar": "القطعة الصالحة",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فُحصت وهي ضمن حدود الدليل فيجوز تركيبها"
+ },
+ {
+  "id": "repairable_part",
+  "en": "Repairable part",
+  "ar": "القطعة القابلة للإصلاح",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فيها عيب يصف الدليل إصلاحه"
+ },
+ {
+  "id": "unserviceable_part",
+  "en": "Unserviceable part",
+  "ar": "القطعة غير الصالحة",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا يجوز تركيبها بحالتها اليوم"
+ },
+ {
+  "id": "rejected_part",
+  "en": "Rejected part",
+  "ar": "القطعة المرفوضة",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عيبها خارج الحدود ولا إصلاح له"
+ },
+ {
+  "id": "traceability",
+  "en": "Traceability",
+  "ar": "إمكانية التتبع",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أن يُعرف مصدر القطعة وتاريخها بوثائق حتى الصانع أو المصدر المعتمد"
+ }
+]

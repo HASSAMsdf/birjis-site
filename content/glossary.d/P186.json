@@ -1,0 +1,30 @@
+[
+ {
+  "id": "dehydration",
+  "en": "Dehydration",
+  "ar": "الجفاف",
+  "status": "needs_review",
+  "note": "نقص شديد في ماء الجسم، وأول آثاره الإرهاق (PHAK 17-14)."
+ },
+ {
+  "id": "heatstroke",
+  "en": "Heatstroke",
+  "ar": "ضربة الحر",
+  "status": "needs_review",
+  "note": "عجز الجسم عن ضبط حرارته (PHAK 17-14)."
+ },
+ {
+  "id": "acute_fatigue",
+  "en": "Acute fatigue",
+  "ar": "الإرهاق الحاد",
+  "status": "needs_review",
+  "note": "تعب قصير يزول بالراحة والنوم (PHAK 17-13)."
+ },
+ {
+  "id": "chronic_fatigue",
+  "en": "Chronic fatigue",
+  "ar": "الإرهاق المزمن",
+  "status": "needs_review",
+  "note": "تعب متراكم لا تكفيه ليلة نوم ويحتاج إلى طبيب (PHAK 17-13)."
+ }
+]

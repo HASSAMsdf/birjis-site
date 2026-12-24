@@ -1918,5 +1918,175 @@
   "title_en": "Passenger briefing",
   "title_ar": "إيجاز الركاب",
   "sources_hint": "AFH ch2"
+ },
+ {
+  "id": "P193",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 193,
+  "title_en": "The takeoff roll: keeping the centerline",
+  "title_ar": "الجري على المدرج: البقاء على خط الوسط",
+  "sources_hint": "AFH ch6"
+ },
+ {
+  "id": "P194",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 194,
+  "title_en": "Rotation and liftoff",
+  "title_ar": "رفع الأنف والانفصال عن الأرض",
+  "sources_hint": "AFH ch6"
+ },
+ {
+  "id": "P195",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 195,
+  "title_en": "The rejected takeoff",
+  "title_ar": "الإقلاع المرفوض",
+  "sources_hint": "AFH ch6"
+ },
+ {
+  "id": "P196",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 196,
+  "title_en": "Final approach: the aiming point",
+  "title_ar": "الاقتراب النهائي: نقطة التصويب",
+  "sources_hint": "AFH ch9"
+ },
+ {
+  "id": "P197",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 197,
+  "title_en": "The round out",
+  "title_ar": "تسوية الطائرة قبل اللمس",
+  "sources_hint": "AFH ch9"
+ },
+ {
+  "id": "P198",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 198,
+  "title_en": "Touchdown and the after-landing roll",
+  "title_ar": "اللمس والجري بعد الهبوط",
+  "sources_hint": "AFH ch9"
+ },
+ {
+  "id": "P199",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 199,
+  "title_en": "Ballooning and floating",
+  "title_ar": "الارتفاع المفاجئ والطفو فوق المدرج",
+  "sources_hint": "AFH ch9"
+ },
+ {
+  "id": "P200",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 200,
+  "title_en": "Bounced landing and porpoising",
+  "title_ar": "الارتداد والتأرجح عند الهبوط",
+  "sources_hint": "AFH ch9"
+ },
+ {
+  "id": "P201",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 201,
+  "title_en": "Wheelbarrowing, hard landing and drift",
+  "title_ar": "الاتكاء على عجلة الأنف والهبوط القاسي والانجراف",
+  "sources_hint": "AFH ch9"
+ },
+ {
+  "id": "P202",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 202,
+  "title_en": "The ground loop",
+  "title_ar": "الدوران المفاجئ على الأرض",
+  "sources_hint": "AFH ch9"
+ },
+ {
+  "id": "P203",
+  "track": "pilot",
+  "module": "P20",
+  "module_title_ar": "الإقلاع والهبوط بالتفصيل",
+  "order": 203,
+  "title_en": "Hydroplaning",
+  "title_ar": "الانزلاق على الماء",
+  "sources_hint": "AFH ch9, PHAK ch11"
+ },
+ {
+  "id": "P204",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 204,
+  "title_en": "Rectangular course",
+  "title_ar": "المسار المستطيل",
+  "sources_hint": "AFH ch7"
+ },
+ {
+  "id": "P205",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 205,
+  "title_en": "S-turns across a road",
+  "title_ar": "انعطافات على شكل حرف S فوق طريق",
+  "sources_hint": "AFH ch7"
+ },
+ {
+  "id": "P206",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 206,
+  "title_en": "Turns around a point",
+  "title_ar": "الدوران حول نقطة",
+  "sources_hint": "AFH ch7"
+ },
+ {
+  "id": "P207",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 207,
+  "title_en": "Energy: trading height for speed",
+  "title_ar": "الطاقة: مبادلة الارتفاع بالسرعة",
+  "sources_hint": "AFH ch4"
+ },
+ {
+  "id": "P208",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 208,
+  "title_en": "Recognizing an impending stall",
+  "title_ar": "التعرف على الانهيار الوشيك",
+  "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P209",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 209,
+  "title_en": "The accelerated stall",
+  "title_ar": "الانهيار المتسارع",
+  "sources_hint": "AFH ch5"
  }
 ]

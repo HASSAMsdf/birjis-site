@@ -1,0 +1,37 @@
+[
+ {
+  "id": "middle_ear",
+  "en": "Middle ear",
+  "ar": "الأذن الوسطى",
+  "status": "needs_review",
+  "note": "تجويف صغير خلف طبلة الأذن فيه هواء (PHAK 17-5)."
+ },
+ {
+  "id": "eustachian_tube",
+  "en": "Eustachian tube",
+  "ar": "قناة استاكيوس",
+  "status": "needs_review",
+  "note": "أنبوب من الأذن الوسطى إلى الحلق، يفتح مع البلع والمضغ والتثاؤب (PHAK 17-5)."
+ },
+ {
+  "id": "sinuses",
+  "en": "Sinuses",
+  "ar": "الجيوب الأنفية",
+  "status": "needs_review",
+  "note": "تجاويف هوائية في عظام الوجه تتصل بالأنف بفتحات ضيقة (PHAK 17-5)."
+ },
+ {
+  "id": "sinus_block",
+  "en": "Sinus block",
+  "ar": "انسداد الجيوب",
+  "status": "needs_review",
+  "note": "انسداد فتحة الجيب الأنفي حين يكبر فرق الضغط، غالباً في النزول (AIM 8-1-2c)."
+ },
+ {
+  "id": "valsalva_maneuver",
+  "en": "Valsalva maneuver",
+  "ar": "مناورة فالسالفا",
+  "status": "needs_review",
+  "note": "نفخ لطيف والفم والأنف مغلقان لفتح قناة استاكيوس (AIM 8-1-2b)."
+ }
+]
