@@ -2,7 +2,7 @@
 // Mounted backward, the same stop throws the mass away from its contact: silence. With the coaxial cable off, the unit works and nothing leaves the antenna.
 import { seg, lerp, alpha, mix, z1, tags, pipe, line, arrow, disc, box, spring, rocker, radio, cross, tick, fade } from "../draw.js";
 // what the camera frames (the tail, metres: forward, up, right) and the camera itself, so that a place of the aircraft can be put on the picture
-const CT = [-1.84, 1.4775, 0], SZ = [3.79, 1.795, 0.72], DIR = [0.12, 0.22, -1], KK = 1, FOV = 28, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
+const CT = [-2.0802, 1.3901, 0], SZ = [3.1126, 1.6198, 0.7245], DIR = [0.12, 0.22, -1], KK = 1, FOV = 28, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
 const proj = (b) => { const A = b[2] / b[3], h = Math.tan(FOV * Math.PI / 360), d = unit(DIR), r = Math.max(SZ[1] / 2 / h, Math.max(SZ[0], SZ[2]) / 2 / h / A, Math.hypot(...SZ) * 0.42 / h / Math.max(1, A)) * KK + Math.min(SZ[0], SZ[2]) / 2, rt = unit([d[2], 0, -d[0]]), up = [d[1] * rt[2] - d[2] * rt[1], d[2] * rt[0] - d[0] * rt[2], d[0] * rt[1] - d[1] * rt[0]]; return (q) => { const w = q.map((v, i) => v - CT[i]), m = r - dot(w, d); return [b[0] + (dot(w, rt) / (m * h * A) + 1) / 2 * b[2], b[1] + (1 - dot(w, up) / (m * h)) / 2 * b[3]]; }; };
 const rect = (W, H) => [0, 0, W, H * 0.45], hits = [[0.24, 0.41], [0.52, 0.62], [0.7, 0.81]], face = (p) => 1 - 2 * seg(p, 0.43, 0.48) + 2 * seg(p, 0.64, 0.68), off = (p) => p > 0.645 && p < 0.83, stop = (p) => hits.some(([a, b]) => p > a && p < b), shut = (p) => stop(p) && face(p) > 0;
 export default {

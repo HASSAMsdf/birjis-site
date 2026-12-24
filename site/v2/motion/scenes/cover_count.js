@@ -1,12 +1,12 @@
 // E024: what goes on an aircraft for storage must come off it, all of it. On the real aircraft (its cowling seen through) each cover, plug and lock goes on and is written on the list; weeks later each one comes off and is
 // ticked. The list ends one short: the cover still on the pitot tube is found by the count, not by luck. The covers are our own marks on the 3D aircraft.
 import { seg, lerp, alpha, mix, z1, tags, line, box, disc, poly, label, badge, cross, tick, fade } from "../draw.js";
-const CT = [-0.09, 1.53, 0], SZ = [7.97, 1.53, 1.82], FOV = 28, DIR = [0.7, 0.26, -1], KK = 1.06, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
+const CT = [-0.0914, 1.5352, 0], SZ = [7.965, 1.5305, 1.703], FOV = 28, DIR = [0.7, 0.26, -1], KK = 1.06, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
 const rect = (W, H) => (W / H > 1.35 ? [0, 0, W * 0.62, H] : [0, 0, W, H * 0.55]);
 // a place of the aircraft (metres: forward, up, right) on the picture
 const proj = (b) => { const A = b[2] / b[3], h = Math.tan(FOV * Math.PI / 360), d = unit(DIR), r = Math.max(SZ[1] / 2 / h, Math.max(SZ[0], SZ[2]) / 2 / h / A, Math.hypot(...SZ) * 0.42 / h / Math.max(1, A)) * KK + Math.min(SZ[0], SZ[2]) / 2, rt = unit([d[2], 0, -d[0]]), up = [d[1] * rt[2] - d[2] * rt[1], d[2] * rt[0] - d[0] * rt[2], d[0] * rt[1] - d[1] * rt[0]]; return (q) => { const w = q.map((v, i) => v - CT[i]), m = r - dot(w, d); return [b[0] + (dot(w, rt) / (m * h * A) + 1) / 2 * b[2], b[1] + (1 - dot(w, up) / (m * h)) / 2 * b[3]]; }; };
 // the pieces in the order of the list: name, place, when it goes on, when it comes off
-const IT = [["أغطية مداخل الهواء", [3.82, 1.37, -0.33], 0.02, 0.48], ["سدادات التجفيف", [3.38, 1.45, -0.42], 0.06, 0.525], ["غطاء أنبوب بيتو", [2.085, 1.83, -2.75], 0.1, 0.86], ["غطاء الفتحة الساكنة", [2.74, 1.02, -0.545], 0.14, 0.57], ["قفل دفة الاتجاه", [-3.02, 1.95, 0], 0.18, 0.615]];
+const IT = [["أغطية مداخل الهواء", [3.82, 1.37, -0.33], 0.02, 0.48], ["سدادات التجفيف", [3.38, 1.45, -0.42], 0.06, 0.525], ["غطاء أنبوب بيتو", [2.085, 1.798, -1.66], 0.1, 0.86], ["غطاء الفتحة الساكنة", [2.74, 1.02, -0.545], 0.14, 0.57], ["قفل دفة الاتجاه", [-3.02, 1.95, 0], 0.18, 0.615]];
 const on = (p, i) => seg(p, IT[i][2], IT[i][2] + 0.03) * (1 - seg(p, IT[i][3], IT[i][3] + 0.035)), ENG = ["crankcase", "cylinder_assembly", "rocker_box_cover", "intake_pipe"];
 export default {
   id: "cover_count", kind: "model", dur: 22, three: "aircraft", rect,
@@ -18,7 +18,7 @@ export default {
     // the pieces themselves; each carries its number on the list
     IT.forEach(([n, q, a, b], i) => { const v = on(p, i), off = p > b, [x, y] = P(q), dy = (1 - v) * (off ? 34 : -26) * z, c = i === 2 && find > 0.3 ? C.power : C.accent; if (v < 0.02) return; fade(g, v, () => { g.save(); g.translate(0, dy);
       if (i === 0) for (const e of [q, [3.82, 1.37, 0.3]]) { const [X, Y] = P(e); g.beginPath(); g.ellipse(X, Y, u * 0.1, u * 0.09, 0, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = 1.2; g.strokeStyle = C.bg; g.stroke(); }
-      if (i === 2) { const s = P([2.24, 1.83, -2.75]), t = P([1.9, 1.85, -2.75]); line(g, [s, t], c, Math.max(6, u * 0.11)); poly(g, [[x - 3 * z, y], [x + 3 * z, y], [x + 6 * z, y + 22 * z], [x + 1 * z, y + 18 * z], [x - 4 * z, y + 22 * z]], c); }
+      if (i === 2) { const s = P([2.24, 1.798, -1.66]), t = P([1.94, 1.798, -1.66]); line(g, [s, t], c, Math.max(6, u * 0.11)); poly(g, [[x - 3 * z, y], [x + 3 * z, y], [x + 6 * z, y + 22 * z], [x + 1 * z, y + 18 * z], [x - 4 * z, y + 22 * z]], c); }
       if (i === 3) disc(g, x, y, u * 0.09, c, C.bg, 1.2); if (i === 4) { line(g, [P([-2.72, 1.86, -0.05]), P([-3.42, 1.86, -0.05])], c, Math.max(5, u * 0.1)); }
       g.restore(); }); const o = [[-13, -15], [6, -26], [15, 4], [4, 21], [-14, -10]][i]; if (v > 0.6) badge(g, String(i + 1), x + o[0] * z, y + o[1] * z, 8.5 * z, C, c); });
     // weeks go by: insects look for a hole and find none

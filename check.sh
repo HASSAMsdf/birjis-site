@@ -61,6 +61,7 @@ step pool     1 'node tools/legacy/lessons_en.mjs --check'   # every text of a r
 step pool    25 'node tests/hidden_lessons_test.js'   # the library lessons about other aircraft are hidden by a mark: none deleted or moved, in no list, count, search, quiz, plan or answer, the saved progress kept
 step pool    75 'node tests/one_aircraft_test.js'   # the site shows the Cessna 172 alone and speaks to aviation students (src/js/000-visible.js): no airliner in any tab, page, search, counter, old link or old saved state
 step pool     8 'node --test tests/motion_scenes.test.mjs'   # the lessons' motions (tools/SPEC.md) without a browser: the same place on the slider always gives the same picture, labels in both languages
+step pool    25 'node tools/motion/boxes.cjs'   # the marks the motions draw over the 3D aircraft: where a part moves on the model, they move with it (and the guide's table of places)
 step pool   100 'node tests/ui_faults_test.js'   # the faults of the owner's UI tour (docs/UI-FAULTS.md) stay fixed: site pages, app, flight page
 step pool   120 'MOTION_PART=phone,desk node tests/motion_test.js'   # the same in a browser: six lessons, one of each kind, on a phone and a desktop: drag, play, steps, keys
 step pool    90 'MOTION_PART=calm,copy,labels,view node tests/motion_test.js'   # reduced motion, the lessons copy, every name of every flat scene, the 3D view after a motion
