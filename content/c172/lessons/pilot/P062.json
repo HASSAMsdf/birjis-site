@@ -304,10 +304,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "إنارة يشغّلها الطيار: {{fact:pcl.clicks_high}} و{{fact:pcl.clicks_medium}} و{{fact:pcl.clicks_low}} ضغطات خلال {{fact:pcl.click_window}}، وتبقى مضاءة {{fact:pcl.on_duration}} من آخر تشغيل.",
-   "reason": "الحقائق مقترحة في content/facts.d/P062.json بحالة needs_review، من الذاكرة لـAIM Chapter 2؛ تحقق من الجدول والفقرة. والتردد والنظام يختلفان حسب المطار (دليل المطارات)."
-  },
-  {
    "claim_ar": "علامة موقع الانتظار: أربعة خطوط صفراء، المتصلان من جهة الممر والمتقطعان من جهة المدرج، والطائرة لا تُعد خارج المدرج حتى تتجاوز الخطين المتقطعين كلها.",
    "reason": "من الذاكرة لـAIM Chapter 2, Section 3 وChapter 4, Section 3 (exiting the runway)؛ تحقق من الصياغة الحالية."
   },

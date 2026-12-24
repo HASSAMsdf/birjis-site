@@ -367,11 +367,7 @@
  "needs_review": [
   {
    "claim_ar": "معايير ACS للانهيار مع القدرة: تهيئة الإقلاع أو المغادرة أو تهيئة الطيران العادي (Cruise)، وقدرة لا تقل عن {{fact:acs.power_on_stall_min_power}}، والاستعادة فوق {{fact:acs.slow_stall_min_agl}}، والاتجاه {{fact:acs.heading_tol}} أو ميلان حتى {{fact:acs.stall_max_bank}} بتفاوت {{fact:acs.slow_stall_bank_tol}}، والاستعادة فوراً بعد اكتمال الانهيار.",
-   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d (P087، P089، P090، P091)، من الذاكرة لـFAA-S-ACS-6C Area VII, Task C؛ تحقق منها."
-  },
-  {
-   "claim_ar": "الإبطاء قرب سرعة الإقلاع، مثل سرعة رفع الأنف {{fact:speed.rotate_normal}}، ثم ضبط القدرة ورفع الأنف.",
-   "reason": "الحقيقة speed.rotate_normal بحالة needs_review (من الدرس P076)؛ طريقة الدخول ملخص من الذاكرة لـAFH الفصل 5، تحقق منها ومن POH."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: حقائق مقترحة بحالة needs_review في content/facts.d (P087، P089، P090، P091)، من الذاكرة لـFAA-S-ACS-6C Area VII, Task C؛ تحقق منها."
   },
   {
    "claim_ar": "ترتيب الاستعادة: فصل الطيار الآلي، ثم خفض زاوية الهجوم، ثم تسوية الجناحين، ثم القدرة، ثم العودة إلى المسار.",

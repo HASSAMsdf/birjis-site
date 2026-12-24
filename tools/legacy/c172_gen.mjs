@@ -61,7 +61,7 @@
 //            formula  a written formula of VERIFIED facts and math/unit constants (and of other formula entries; see flightCode)
 //            solve    computed so the simulator reproduces a published figure (verified, or needs_review read on its source: a calibration
 //                     target, PLAN 3.4.1 F?), the shared simulator's behaviour or the drawn model (to: what it reproduces)
-//            sourced  a needs_review fact read on its source page (content/facts.d/flight.json, or SOURCED_ELSEWHERE below), or a written
+//            sourced  a fact read on its source page for the simulator (the D1 record docs/factcheck/flight-facts.md, or SOURCED_ELSEWHERE below), or a written
 //                     formula that uses one (so a formula entry rests on verified facts only)
 //            shared   the value the simulator already uses for an airliner (in names it: shared:FPH_AC.b737.fin, …), or that airliner
 //                     table's entries at its detents of the c172's own flap angles, or the value a piece of shared code gives
@@ -370,12 +370,12 @@ const cockpitCheck = (code) => { const s = cockpitModeSentences().filter((x) => 
 // ---------- flight: the Cessna 172 entries of the simulator's aircraft-keyed tables, every number with its provenance (B1)
 // the aircraft-keyed tables of the flight code that get a c172 entry (tests/fly_phys_test.js checks this list against the code)
 export const FLIGHT_TABLES = ["FPH_AC", "FPH_FUEL", "FPH_M0", "FPH_CEIL", "FD_FAMILY", "FE_PAR"];
-// needs_review facts outside content/facts.d/flight.json whose value the D1 research read on the source page. Each is accepted only with a
+// facts outside the D1 record whose value the D1 research read on the source page. While needs_review, each is accepted only with a
 // row in the D1 record's "## Proposals that already exist" table (docs/factcheck/flight-facts.md: where it was read) and with its own
 // loc and note no longer marking it unread ("verify", «من الذاكرة»); a mention elsewhere in the report is not enough
 const SOURCED_ELSEWHERE = {
-  "pattern.altitude_typical": "AIM 4-3-3 Traffic Patterns (propeller-driven aircraft): content/facts.d/P063.json",
-  "glide.nm_per_1000ft": "IM Figure 3-1 Maximum Glide, p. 3-14 (a graph, read off it): content/facts.d/P095.json" };
+  "pattern.altitude_typical": "AIM 4-3-3 Traffic Patterns (propeller-driven aircraft)",
+  "glide.nm_per_1000ft": "IM Figure 3-1 Maximum Glide, p. 3-14 (a graph, read off it)" };
 // the number-free installer of the flight file: copies each FPH_PROV.c172 value, then FIXED, into its table when the table exists
 const installCode = (FIXED) => `(function(P,FIXED){
   var out={};
@@ -418,18 +418,17 @@ function appShared() {
     dens: (h) => J(`fphAtm(${JSON.stringify(h)}).dens`), rho: (h) => J(`fphAtm(${JSON.stringify(h)}).rho`), rho0: J("fphAtm(0).rho"), cl0ffs: +m[2] };
 }
 async function flightCode() {
-  const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), FLIGHT = new Set(rd("content/facts.d/flight.json").map((f) => f.key));
+  const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), FLIGHT = new Set();   // FLIGHT: the keys of the D1 record, below
   const SRC = new Set(rd("content/sources.json").map((s) => s.id)), REPORT = fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8");
   const A = appShared(), FT = A.FT, KT = A.KT, G0 = A.G, RHO0 = A.rho0, HP_W = 550 * FT * UNIT.LB * G0;   // 1 hp = 550 ft·lbf/s
   const P = {}, fx = (k) => { const f = FM[k]; if (!f) throw new Error(`flight: fact ${k} is missing (B1: the generator fails, the c172 stays behind the flyStart refusal)`); return f; };
   // the D1 record (docs/factcheck/flight-facts.md, its "## New keys" table) lists every flight fact read on its source page. Each must
-  // still be a fact, every key of content/facts.d/flight.json must be in it, and the airspeed calibration rows used are exactly the
+  // still be a fact (all are verified since 2026-12-24, in content/facts/c172s.json), and the airspeed calibration rows used are exactly the
   // listed ones: a deleted row would otherwise change the indication table, the solves and the throttles without a word
   const EXIST = /\n## Proposals that already exist[^\n]*\n([\s\S]*?)\n## /.exec(REPORT), D1 = /\n## New keys[^\n]*\n([\s\S]*?)\n## /.exec(REPORT), D1KEYS = D1 ? [...D1[1].matchAll(/^\| `([a-z0-9_.]+)` \|/gm)].map((m) => m[1]) : [];
   if (!D1KEYS.length) throw new Error("flight: docs/factcheck/flight-facts.md has no \"## New keys\" table of keys");
-  { const gone = D1KEYS.filter((k) => !FM[k]), unlisted = [...FLIGHT].filter((k) => !D1KEYS.includes(k)), asiF = FL.filter((f) => /^asi\.kcas_flaps/.test(f.key)).map((f) => f.key), asiR = D1KEYS.filter((k) => /^asi\.kcas_flaps/.test(k));
+  { const gone = D1KEYS.filter((k) => !FM[k]), asiF = FL.filter((f) => /^asi\.kcas_flaps/.test(f.key)).map((f) => f.key), asiR = D1KEYS.filter((k) => /^asi\.kcas_flaps/.test(k)); D1KEYS.forEach((k) => FLIGHT.add(k));
     if (gone.length) throw new Error(`flight: ${gone.join(", ")}: listed in docs/factcheck/flight-facts.md (read on the source page in D1) but no longer a fact`);
-    if (unlisted.length) throw new Error(`flight: ${unlisted.join(", ")}: in content/facts.d/flight.json but not in the D1 record (docs/factcheck/flight-facts.md, "## New keys")`);
     if (asiF.length !== asiR.length || asiF.some((k) => !asiR.includes(k))) throw new Error(`flight: the airspeed calibration rows (asi.kcas_flaps*) are not exactly the ${asiR.length} the D1 record lists`); }
   // a fact as an input: "verified" (a displayed value may use it), "review" (needs_review, read on its source: sourced input or solve
   // target; a fact verified since is fine too)
@@ -439,7 +438,7 @@ async function flightCode() {
       if (f.status !== "needs_review") throw new Error(`flight: ${k} is ${f.status}`);
       if (!SRC.has(f.source_id)) throw new Error(`flight: ${k}: source ${f.source_id} is not in content/sources.json`);
       if (!FLIGHT.has(k)) {
-        if (!SOURCED_ELSEWHERE[k]) throw new Error(`flight: ${k} is needs_review outside content/facts.d/flight.json and not in SOURCED_ELSEWHERE (B1 sourced: no source read for it is on record)`);
+        if (!SOURCED_ELSEWHERE[k]) throw new Error(`flight: ${k} is needs_review, not in the D1 record and not in SOURCED_ELSEWHERE (B1 sourced: no source read for it is on record)`);
         if (!EXIST || !new RegExp("^\\| `" + k.replace(/\./g, "\\.") + "` \\|[^|\n]*\\|[^|\n]*\\|\\s*[^|\\s][^|\n]*\\|", "m").test(EXIST[1])) throw new Error(`flight: ${k} has no row (with the page read) in the "Proposals that already exist" table of docs/factcheck/flight-facts.md (B1 sourced)`);
         if (/verify/i.test(f.loc || "") || /من الذاكرة/.test(f.note || "")) throw new Error(`flight: ${k}: its own loc or note still marks it unread ("verify" / «من الذاكرة»); correct the record to the page read (B1 sourced)`); } }
     return f.value; };
@@ -722,14 +721,14 @@ async function flightCode() {
     return P[key].in.flatMap((i) => (i.startsWith("prov:") ? [...(P[i.slice(5)].kind === "formula" ? [] : [`${i} (${P[i.slice(5)].kind})`]), ...leaves(i.slice(5), seen)] : [i])); };
   // B1's kinds, enforced on every entry:
   //  formula  inputs are verified facts, units, the simulator's unit and atmosphere constants (code:) and other formula entries only
-  //  sourced  rests, directly or through other entries, on a needs_review fact read on its source (flight.json or SOURCED_ELSEWHERE:
-  //           fact(k, "review") checked that when it was read); a formula of it is sourced too
+  //  sourced  rests, directly or through other entries, on a fact read on its source for the simulator (the D1 record or SOURCED_ELSEWHERE;
+  //           while it is needs_review, fact(k, "review") checks that); a formula of it is sourced too
   //  shared   v is the named airliner value itself (one shared: input, deep-equal); or it picks that airliner table's entries at its
   //           detents of the c172's own flap angles (shared:<table>, shared:<its flaps>, prov:FPH_AC.c172.flaps), none interpolated;
   //           or it is the value a piece of shared code gives (one code: input, read from 161-p8p.js here)
   //  solve    says what it reproduces (to); its targets may be verified facts or needs_review facts read on their source
   const reviewed = (key, seen = new Set()) => { if (seen.has(key)) return false; seen.add(key);
-    return P[key].in.some((i) => (i.startsWith("fact:") && FM[i.slice(5)].status === "needs_review") || (i.startsWith("prov:") && reviewed(i.slice(5), seen))); };
+    return P[key].in.some((i) => (i.startsWith("fact:") && (FLIGHT.has(i.slice(5)) || SOURCED_ELSEWHERE[i.slice(5)])) || (i.startsWith("prov:") && reviewed(i.slice(5), seen))); };
   const shv = (p) => p.split(".").reduce((o, n) => (o == null ? undefined : o[n]), { FPH_AC: A.AC, FE_PAR: A.FE, FPH_RWY: A.RWY });
   const sharedOk = (e) => { const sh = e.in.filter((i) => i.startsWith("shared:")).map((i) => i.slice(7)), co = e.in.filter((i) => i.startsWith("code:"));
     if (sh.length === 1 && e.in.length === 1) return JSON.stringify(shv(sh[0])) === JSON.stringify(e.v);
@@ -743,7 +742,7 @@ async function flightCode() {
     if (e.kind === "solve" && !e.to) throw new Error(`flight: ${key}: a solve entry says what it reproduces (to)`);
     if (e.kind === "formula") { const bad = e.in.filter((i) => !(i.startsWith("unit:") || i.startsWith("code:") || (i.startsWith("fact:") && FM[i.slice(5)].status === "verified") || (i.startsWith("prov:") && P[i.slice(5)].kind === "formula")));
       if (bad.length) throw new Error(`flight: ${key} is a formula but rests on ${bad.map((i) => (i.startsWith("prov:") ? `${i} (${P[i.slice(5)].kind})` : i.startsWith("fact:") ? `${i} (${FM[i.slice(5)].status})` : i)).join(", ")} (B1 formula: verified facts and math/unit constants only)`); }
-    if (e.kind === "sourced" && !reviewed(key)) throw new Error(`flight: ${key} is sourced but rests on no needs_review fact (B1 sourced)`);
+    if (e.kind === "sourced" && !reviewed(key)) throw new Error(`flight: ${key} is sourced but rests on no fact of the D1 record (B1 sourced)`);
     if (e.kind === "shared" && !sharedOk(e)) throw new Error(`flight: ${key} is shared but its value is not the named airliner value (B1 shared: name the value it copies)`);
     if (e.show) { const L = leaves(key), bad = L.filter((i) => !(i.startsWith("fact:") && FM[i.slice(5)].status === "verified") && !i.startsWith("unit:"));
       if (e.kind !== "formula" || bad.length) throw new Error(`flight: ${key} is shown but rests on ${e.kind !== "formula" ? e.kind : bad.join(", ")} (B1: shown numbers come from verified facts only)`);

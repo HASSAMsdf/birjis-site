@@ -314,10 +314,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "معايير ACS لمناورات المرجع الأرضي: يختار الفاحص مناورة على الأقل، والدخول على ارتفاع {{fact:acs.ground_ref_alt_agl}}، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}.",
-   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP088.json، من الذاكرة لـFAA-S-ACS-6C Area V, Task B؛ تحقق منها."
-  },
-  {
    "claim_ar": "يوصي AFH بالدخول في الانعطافات والريح خلفك، وباختيار بُعد يجعل أشد ميلان معتدلاً.",
    "reason": "من الذاكرة لـAFH الفصل 7؛ الحد الأعلى العددي للميلان لم يُذكر لأنه غير موجود في content/facts. تحقق من النص في FAA-H-8083-3C."
   },

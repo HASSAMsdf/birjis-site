@@ -147,11 +147,14 @@ if (H.manifest().includes(C7F)) {
   const air = (Q, t) => JSON.stringify(AIR.map((k) => Q[t][k]));
   ok(TABLES.every((t) => P[t] && [...AIR, "c172"].every((k) => P[t][k] !== undefined)), `every aircraft-keyed flight table has a c172 entry next to a380/b737/b747: ${TABLES.map((t) => `${t}:${Object.keys(P[t] || {}).join("/")}`).join(" ")}`);
   ok(TABLES.every((t) => air(P, t) === air(P0, t)), "the airliner entries of those tables are the same with and without the generated file (it only adds c172)");
+  const facts = new Map(); const addF = (list) => { for (const f of list) if (!facts.has(f.key)) facts.set(f.key, f); };
+  addF(JSON.parse(fs.readFileSync(path.join(H.ROOT, "content/facts/c172s.json"), "utf8")));
+  for (const f of fs.readdirSync(path.join(H.ROOT, "content/facts.d")).filter((x) => x.endsWith(".json")).sort()) addF(JSON.parse(fs.readFileSync(path.join(H.ROOT, "content/facts.d", f), "utf8")));
   const AC = P.FPH_AC.c172, B = P.FPH_AC.b737, nF = AC.flaps.length, OMIT = ["ceil", "Mmo"];   // ceil: FPH_CEIL.c172; Mmo unset: no Mach terms
   const miss = Object.keys(B).filter((k) => !OMIT.includes(k) && AC[k] === undefined), lens = ["CL0", "CLmax", "dCDf", "vfe"].filter((k) => AC[k].length !== nF);
   ok(!miss.length && !lens.length && AC.ey.length === AC.n && AC.Mmo === undefined && nF === 4, `FPH_AC.c172 has every field of the airliner entries but ${OMIT.join(", ")}; per-detent arrays have ${nF} entries, ey has n ${[...miss, ...lens].join(", ")}`);
-  ok(P.fphFuelCfg("c172") === P.FPH_FUEL.c172 && P.fphCeilFt({ A: AC, key: "c172" }) === P.FPH_CEIL.c172 && P.FPH_CEIL.c172 === P.fphCeilFt({ A: {}, key: "-" }),
-    `no 737 fallback: fphFuelCfg and fphCeilFt read the c172's own entries; the ceiling is the shared one an aircraft without its own gets (${P.FPH_CEIL.c172} ft, B1: none of its own until perf.service_ceiling is verified)`);
+  ok(P.fphFuelCfg("c172") === P.FPH_FUEL.c172 && P.fphCeilFt({ A: AC, key: "c172" }) === P.FPH_CEIL.c172 && P.FPH_CEIL.c172 === facts.get("perf.service_ceiling").value && P.FPH_CEIL.c172 < P.fphCeilFt({ A: {}, key: "-" }),
+    `no 737 fallback: fphFuelCfg and fphCeilFt read the c172's own entries; the ceiling is the c172's own service ceiling (${P.FPH_CEIL.c172} ft, perf.service_ceiling)`);
 
   // FPH_PROV: every number of the entries is a v of it, and every v is in its table
   const PR = P.FPH_PROV.c172, get = (p) => { const [t, ...rest] = p.split("."); return rest.reduce((o, k) => (o == null ? undefined : o[k]), P[t]); };
@@ -164,9 +167,6 @@ if (H.manifest().includes(C7F)) {
 
   // B1 display rule, checked again here from the facts files: a value the HUD / coach / spec rows may show is a formula of VERIFIED facts
   // (at any depth); the displayable paths are exactly the show:true ones
-  const facts = new Map(); const addF = (list) => { for (const f of list) if (!facts.has(f.key)) facts.set(f.key, f); };
-  addF(JSON.parse(fs.readFileSync(path.join(H.ROOT, "content/facts/c172s.json"), "utf8")));
-  for (const f of fs.readdirSync(path.join(H.ROOT, "content/facts.d")).filter((x) => x.endsWith(".json")).sort()) addF(JSON.parse(fs.readFileSync(path.join(H.ROOT, "content/facts.d", f), "utf8")));
   const basis = (k, seen = new Set()) => { if (seen.has(k)) return []; seen.add(k); const e = PR[k]; if (!e) return [`prov:${k} (missing)`];
     return [...(e.kind === "formula" ? [] : [`${k} (${e.kind})`]), ...e.in.flatMap((i) => i.startsWith("prov:") ? basis(i.slice(5), seen) : i.startsWith("unit:") ? [] : i.startsWith("fact:") && facts.get(i.slice(5)) && facts.get(i.slice(5)).status === "verified" ? [] : [i])]; };
   // (the mass in kg, a conversion, and the approach reference, a midpoint of a range, are internal: no fact states those numbers)
@@ -176,13 +176,14 @@ if (H.manifest().includes(C7F)) {
   const badShow = Object.keys(PR).filter((k) => PR[k].show).map((k) => [k, [...basis(k), ...numsOf(PR[k].v).filter((x) => !stated(k).has(x)).map((x) => `${x} is not a number its facts state`)]]).filter(([, b]) => b.length).map(([k, b]) => `${k} ← ${b.slice(0, 2).join(", ")}`);
   const unmarked = Object.keys(PR).filter((k) => DISPLAY.test(k) !== !!PR[k].show);
   ok(!badShow.length && !unmarked.length && Object.keys(PR).filter((k) => PR[k].show).length >= 39, `every value the HUD / coach / spec rows may display for the c172 (${Object.keys(PR).filter((k) => PR[k].show).length}) traces to verified facts only and holds only numbers those facts state as they are; no needs_review, shared, model, solved, converted or midpoint value is marked to show ${[...badShow, ...unmarked.map((k) => "mark " + k)].slice(0, 4).join(" | ")}`);
-  // B1's kinds: formula = verified facts, units, code constants and other formulas only; sourced = rests (at any depth) on a needs_review
-  // fact; solve says what it reproduces
-  const review = (k, seen = new Set()) => { if (seen.has(k)) return false; seen.add(k); return PR[k].in.some((i) => (i.startsWith("fact:") && facts.get(i.slice(5)).status === "needs_review") || (i.startsWith("prov:") && PR[i.slice(5)] && review(i.slice(5), seen))); };
+  // B1's kinds: formula = verified facts, units, code constants and other formulas only; sourced = rests (at any depth) on a fact
+  // read on its source page for the simulator (the tables of docs/factcheck/flight-facts.md, verified or not yet); solve says what it reproduces
+  const D1 = new Set([...fs.readFileSync(path.join(__dirname, "../docs/factcheck/flight-facts.md"), "utf8").matchAll(/^\| `([a-z0-9_.]+)` \|/gm)].map((m) => m[1]));
+  const review = (k, seen = new Set()) => { if (seen.has(k)) return false; seen.add(k); return PR[k].in.some((i) => (i.startsWith("fact:") && D1.has(i.slice(5))) || (i.startsWith("prov:") && PR[i.slice(5)] && review(i.slice(5), seen))); };
   const KINDS = ["formula", "solve", "sourced", "shared"], badKind = Object.keys(PR).filter((k) => !KINDS.includes(PR[k].kind) || !Array.isArray(PR[k].in) || !PR[k].f || (PR[k].kind === "solve" && !PR[k].to)
     || PR[k].in.some((i) => !/^(fact|prov|shared|code|model|unit):/.test(i) || (i.startsWith("fact:") && !facts.has(i.slice(5))) || (i.startsWith("prov:") && !PR[i.slice(5)])) || (PR[k].kind === "sourced" && !review(k))
     || (PR[k].kind === "formula" && PR[k].in.some((i) => !(i.startsWith("unit:") || i.startsWith("code:") || (i.startsWith("fact:") && facts.get(i.slice(5)).status === "verified") || (i.startsWith("prov:") && PR[i.slice(5)].kind === "formula")))));
-  ok(!badKind.length, `FPH_PROV.c172: each entry is formula / solve / sourced / shared with its inputs (existing facts, entries, airliner values, code, model, units) and formula text; a formula rests on verified facts, units and other formulas only; sourced rests on a needs_review fact at some depth; solve says what it reproduces ${badKind.slice(0, 4).join(", ")}`);
+  ok(!badKind.length, `FPH_PROV.c172: each entry is formula / solve / sourced / shared with its inputs (existing facts, entries, airliner values, code, model, units) and formula text; a formula rests on verified facts, units and other formulas only; sourced rests on a fact of the D1 record at some depth; solve says what it reproduces ${badKind.slice(0, 4).join(", ")}`);
   // shared values are the airliner values they name, read now: the value itself, or that table's entries at its detents of the c172's flap
   // angles (none interpolated), or (the ceiling) the value the shared code gives
   const shOk = (e) => { const sh = e.in.filter((i) => i.startsWith("shared:")).map((i) => i.slice(7));
@@ -190,7 +191,7 @@ if (H.manifest().includes(C7F)) {
     if (sh.length === 2 && e.in.length === 3 && e.in[2] === "prov:FPH_AC.c172.flaps") { const t = get(sh[0]), lab = get(sh[1]).map(Number); return AC.flaps.map(Number).every((a, i) => lab.indexOf(a) >= 0 && e.v[i] === t[lab.indexOf(a)]) && e.v.length === nF; }
     return e.in.length === 1 && e.in[0].startsWith("code:"); };
   const shBad = Object.keys(PR).filter((k) => PR[k].kind === "shared" && !shOk(PR[k]));
-  ok(!shBad.length && Object.keys(PR).some((k) => PR[k].in[0] === "shared:FE_PAR.b737") && P.FPH_CEIL.c172 === P.fphCeilFt({ A: {}, key: "-" }), `every shared c172 value is the airliner value it names (FPH_AC.b737.fin, …, FE_PAR.b737; dCDf = the 747's at its detents of the same flap angles; the ceiling the shared code gives) ${shBad.join(", ")}`);
+  ok(!shBad.length && Object.keys(PR).some((k) => PR[k].in[0] === "shared:FE_PAR.b737"), `every shared c172 value is the airliner value it names (FPH_AC.b737.fin, …, FE_PAR.b737; dCDf = the 747's at its detents of the same flap angles) ${shBad.join(", ")}`);
 
   // the solved stall: fphSpeeds gives the IM stall table's KCAS at the maximum weight per detent (flaps up, 10°, 30°)
   { const s = P.fphNew("c172", {}), want = ["0", "10", null, "30"].map((a) => (a === null ? null : facts.get(`speed.vs_kcas_flaps${a}`).value)), got = [0, 1, 2, 3].map((i) => P.fphSpeeds(s, i).vs1g);

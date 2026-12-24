@@ -357,15 +357,15 @@
   },
   {
    "claim_ar": "معيار اختبار التسرب لطائرة غير مضغوطة: خفض الضغط حتى يرتفع الارتفاع المبين {{fact:leaktest.static_altitude_rise}} فوق ارتفاع الطائرة، ومراقبة {{fact:leaktest.static_hold_time}} دون ضخ، ونقص لا يتجاوز {{fact:leaktest.static_max_loss}}.",
-   "reason": "From memory of 14 CFR Part 43 Appendix E(a)(2); Appendix E is not in sources.json and the paragraph numbers are not verified. Verify in eCFR and use the aircraft maintenance manual procedure."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: From memory of 14 CFR Part 43 Appendix E(a)(2); Appendix E is not in sources.json and the paragraph numbers are not verified. Verify in eCFR and use the aircraft maintenance manual procedure."
   },
   {
    "claim_ar": "الفقرة 91.411 تطلب الاختبار خلال {{fact:reg.altimeter_static_months}} للطيران بالأجهزة في المجال المراقب، وبعد أي فتح للنظام إلا صمام التصريف والمصدر البديل، وتسمح لفني الهيكل باختبار نظام الضغط الساكن وحده.",
-   "reason": "Paragraphs 91.411(a)(1)-(2) and (b)(3) from memory; verify wording and paragraph numbers in eCFR. Local rules (Iraqi Civil Aviation Authority) may differ."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: Paragraphs 91.411(a)(1)-(2) and (b)(3) from memory; verify wording and paragraph numbers in eCFR. Local rules (Iraqi Civil Aviation Authority) may differ."
   },
   {
    "claim_ar": "الفقرة 91.413 تطلب فحص المرسل المجيب خلال {{fact:reg.transponder_months}} وفق الملحق F، واختبار تطابق بيانات الارتفاع وفق الملحق E بعد أي عمل قد يُدخل خطأ فيها، ويُكتب على مقياس الارتفاع تاريخ اختباره وأقصى ارتفاع اختُبر إليه، ويُدخل في سجل الطائرة (الملحق E).",
-   "reason": "91.413(a)(b) and Part 43 Appendix E(c)(d) and Appendix F from memory; verify in eCFR. Appendices E and F are not in sources.json. reg.transponder_months is needs_review."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: 91.413(a)(b) and Part 43 Appendix E(c)(d) and Appendix F from memory; verify in eCFR. Appendices E and F are not in sources.json. reg.transponder_months is needs_review."
   },
   {
    "claim_ar": "الملحق E يطلب التأكد من عدم وجود تعديل أو تشوه في سطح الجسم يؤثر في علاقة ضغط النظام بالضغط الحقيقي.",

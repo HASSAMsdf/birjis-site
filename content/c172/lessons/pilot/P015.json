@@ -315,14 +315,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "في الانعطاف الأفقي المتناسق عند ميلان {{fact:phak.bank_60}} يبلغ معامل الحمل {{fact:phak.lf_bank_60}}.",
-   "reason": "الحقيقتان phak.bank_60 وphak.lf_bank_60 مقترحتان في content/facts.d/P015.json بحالة needs_review؛ تحقق من الرقمين في منحنى معامل الحمل في PHAK الفصل 5."
-  },
-  {
-   "claim_ar": "سرعة المناورة {{fact:speed.va_2200}} عند {{fact:weight.va_table_mid}} و{{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}.",
-   "reason": "الوزنان weight.va_table_mid وweight.va_table_low مقترحان في content/facts.d/P015.json من جدول IM القسم 2؛ تحقق منهما ومن مطابقة الجدول لـPOH طائرات NXi."
-  },
-  {
    "claim_ar": "حدود معامل الحمل في الفئتين وشروط فئة utility (الوزن والحجرة والمقعد الخلفي)، وسرعات {{fact:speed.va_2550}} و{{fact:speed.vno}} و{{fact:speed.vne}} والقوس الأصفر.",
    "reason": "من IM إصدار 2004؛ تحقق من مطابقتها لـPOH طائرات 172S الحالية، والشروط الكاملة لفئة utility (ومنها حدود مركز الثقل) من قسم الحدود."
   },

@@ -363,15 +363,7 @@
  "needs_review": [
   {
    "claim_ar": "معايير ACS للانعطاف الحاد: ميلان {{fact:acs.steep_turn_bank}} تقريباً بتفاوت {{fact:acs.steep_turn_bank_tol}}، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}، والخروج على اتجاه الدخول {{fact:acs.heading_tol}}، وسرعة الدخول سرعة المصنّع أو ما لا يتجاوز سرعة المناورة، ودورة في كل جهة.",
-   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json، من الذاكرة لـFAA-S-ACS-6C Area V, Task A؛ تحقق منها ومن أدنى ارتفاع للمناورة (لم يُذكر رقم)."
-  },
-  {
-   "claim_ar": "معامل الحمل نحو {{fact:phak.lf_bank_45}} عند الميلان {{fact:acs.steep_turn_bank}}.",
-   "reason": "قيمة محسوبة (1 ÷ جيب تمام الميلان) مقترحة بحالة needs_review؛ تحقق من الجدول في PHAK الفصل 5."
-  },
-  {
-   "claim_ar": "سرعة المناورة {{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}.",
-   "reason": "الحقيقة weight.va_table_low بحالة needs_review (من الدرس P015)؛ تحقق من جدول IM Section 2."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: حقائق مقترحة بحالة needs_review في content/facts.d/P087.json، من الذاكرة لـFAA-S-ACS-6C Area V, Task A؛ تحقق منها ومن أدنى ارتفاع للمناورة (لم يُذكر رقم)."
   },
   {
    "claim_ar": "تصحيح فقد الارتفاع في AFH: تقليل الميلان أولاً ثم رفع الأنف ثم إعادة الميلان، واختلاف صورة الأنف بين الجهتين بسبب موضع المقعد، والخروج قبل الاتجاه بنحو نصف زاوية الميلان.",

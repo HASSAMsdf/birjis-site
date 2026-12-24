@@ -275,10 +275,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "الفاصل {{fact:wake.low_approach_interval}} بعد اقتراب منخفض أو اقتراب ضائع أو لمس وإقلاع لطائرة كبيرة.",
-   "reason": "الحقيقة مقترحة في content/facts.d/P067.json بحالة needs_review؛ من الذاكرة لـAIM (vortex avoidance procedures). تحقق."
-  },
-  {
    "claim_ar": "الدوامات تبدأ عند رفع الأنف للإقلاع وتنتهي حين تلمس العجلة الأمامية الأرض، وتكون أقوى حين تكون الطائرة ثقيلة ونظيفة وبطيئة.",
    "reason": "من الذاكرة لـAIM Chapter 7 (vortex generation and strength) وPHAK Chapter 14؛ تحقق."
   },

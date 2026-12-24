@@ -342,10 +342,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "رفع الأنف في الإقلاع العادي عند {{fact:speed.rotate_normal}}، والصعود بعد الإقلاع بسرعة {{fact:speed.takeoff_climb}}.",
-   "reason": "الحقيقتان مقترحتان في content/facts.d/P076.json بحالة needs_review من الذاكرة لقائمة IM Section 4؛ تحقق منهما ومن POH طائرات NXi."
-  },
-  {
    "claim_ar": "القلابات للإقلاع العادي في 172S من صفر حتى {{fact:flaps.setting_10}}، ولا يُعتمد الإقلاع بأكثر من ذلك.",
    "reason": "من الذاكرة لملاحظة إعدادات القلابات في IM Section 4؛ تحقق من النص ومن POH طائرات NXi."
   },

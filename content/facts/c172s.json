@@ -1120,10 +1120,10 @@
   "key": "elt.freq_406",
   "value": 406,
   "unit": "MHz",
-  "source_id": "IM",
-  "loc": "",
-  "status": "needs_review",
-  "note": "نوع ELT في 172S الحالية غير مؤكد"
+  "source_id": "AIM",
+  "loc": "6-2-4, p. 6-2-2",
+  "status": "verified",
+  "note": "تردد أجهزة ELT الأحدث؛ نوع الجهاز المركّب على الطائرة يُعرف من وثائقها"
  },
  {
   "key": "dim.c172_span",
@@ -1232,5 +1232,1562 @@
   "loc": "",
   "status": "prior_research",
   "note": "في 747-400"
+ },
+ {
+  "key": "tow.nose_turn_limit",
+  "value": 30,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 8, Towing, p. 8-10",
+  "status": "verified",
+  "note": "أقصى زاوية للعجلة الأمامية عن المنتصف لكل جهة عند السحب بمركبة، وتجاوزها يضر جهاز الهبوط الأمامي"
+ },
+ {
+  "key": "compression.test_pressure",
+  "value": 80,
+  "unit": "psi",
+  "source_id": "PP",
+  "loc": "Chapter 10, Cylinder Compression Tests, p. 10-40",
+  "status": "verified",
+  "note": "ضغط الهواء المنظَّم الذي يُدخل إلى الأسطوانة في اختبار الانضغاط التفاضلي"
+ },
+ {
+  "key": "runup.rpm",
+  "value": 1800,
+  "unit": "RPM",
+  "source_id": "IM",
+  "loc": "Section 4, Magneto Check, p. 4-23; checklist p. 4-15",
+  "status": "verified",
+  "note": "دورات المحرك التي يُجرى عندها فحص المغناطيسين قبل الإقلاع حسب قائمة الطيار"
+ },
+ {
+  "key": "runup.mag_drop_max",
+  "value": 150,
+  "unit": "RPM",
+  "source_id": "IM",
+  "loc": "Section 4, Magneto Check, p. 4-23; checklist p. 4-15",
+  "status": "verified",
+  "note": "أقصى هبوط مسموح في الدورات عند التشغيل على مغناطيس واحد أثناء فحص ما قبل الإقلاع"
+ },
+ {
+  "key": "runup.mag_diff_max",
+  "value": 50,
+  "unit": "RPM",
+  "source_id": "IM",
+  "loc": "Section 4, Magneto Check, p. 4-23; checklist p. 4-15",
+  "status": "verified",
+  "note": "أقصى فرق مسموح بين هبوطي المغناطيسين أثناء فحص ما قبل الإقلاع"
+ },
+ {
+  "key": "reg.altimeter_static_months",
+  "value": 24,
+  "unit": "calendar months",
+  "source_id": "AF",
+  "loc": "Chapter 2, Altimeter & Static System Inspections (14 CFR 91.411), p. 2-61",
+  "status": "verified",
+  "note": "المدة التي يجب أن يقع فيها آخر اختبار وفحص لنظام الضغط الساكن ومقياس الارتفاع ونظام الإبلاغ التلقائي عن الارتفاع الضغطي للطيران بقواعد الطيران بالأجهزة في المجال المراقب"
+ },
+ {
+  "key": "leaktest.static_altitude_rise",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 10, Pitot-Static System Maintenance & Tests, p. 10-81",
+  "status": "verified",
+  "note": "مقدار ارتفاع قراءة مقياس الارتفاع فوق ارتفاع الطائرة لحظة الاختبار الذي يُخفض إليه ضغط نظام الضغط الساكن في اختبار التسرب لطائرة غير مضغوطة (أو فرق ضغط يقارب 1 inHg)"
+ },
+ {
+  "key": "leaktest.static_hold_time",
+  "value": 1,
+  "unit": "min",
+  "source_id": "AF",
+  "loc": "Chapter 10, Pitot-Static System Maintenance & Tests, p. 10-81",
+  "status": "verified",
+  "note": "مدة المراقبة دون ضخ إضافي في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة"
+ },
+ {
+  "key": "leaktest.static_max_loss",
+  "value": 100,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 10, Pitot-Static System Maintenance & Tests, p. 10-81",
+  "status": "verified",
+  "note": "أقصى نقص مسموح في الارتفاع المبين خلال مدة المراقبة في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة"
+ },
+ {
+  "key": "reg.elt_battery_use_hr",
+  "value": 1,
+  "unit": "hr",
+  "source_id": "AF",
+  "loc": "Chapter 2, ELT Operational & Maintenance Practices, p. 2-61",
+  "status": "verified",
+  "note": "مجموع زمن تشغيل جهاز ELT الذي إن تجاوزه وجب استبدال بطاريته (أو إعادة شحنها إن كانت قابلة للشحن)"
+ },
+ {
+  "key": "reg.elt_battery_life_pct",
+  "value": 50,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 9, Emergency Locator Transmitter, p. 9-9",
+  "status": "verified",
+  "note": "نسبة العمر المفيد للبطارية التي يحددها صانعها، فإن انقضت وجب استبدال بطارية ELT (أو نسبة عمر الشحنة للبطارية القابلة للشحن)"
+ },
+ {
+  "key": "reg.medical_age_threshold",
+  "value": 40,
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Obtaining a Medical Certificate, p. 17-2",
+  "status": "verified",
+  "note": "سن الطيار يوم الفحص الطبي التي تتغير عندها مدة سريان الشهادة الطبية لامتيازات الطيار الخاص"
+ },
+ {
+  "key": "reg.medical_under40_months",
+  "value": 60,
+  "unit": "calendar months",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Obtaining a Medical Certificate, p. 17-2",
+  "status": "verified",
+  "note": "مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن هو دون السن المحددة يوم الفحص"
+ },
+ {
+  "key": "reg.medical_40plus_months",
+  "value": 24,
+  "unit": "calendar months",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Obtaining a Medical Certificate, p. 17-2",
+  "status": "verified",
+  "note": "مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن بلغ السن المحددة يوم الفحص"
+ },
+ {
+  "key": "reg.flight_review_months",
+  "value": 24,
+  "unit": "calendar months",
+  "source_id": "AFH",
+  "loc": "Chapter 1, FAA WINGS Program (14 CFR 61.56(c)), p. 1-16",
+  "status": "verified",
+  "note": "المدة التي يجب أن تقع فيها آخر مراجعة دورية للطيران"
+ },
+ {
+  "key": "reg.night_currency_offset",
+  "value": 1,
+  "unit": "hr",
+  "source_id": "AFH",
+  "loc": "Chapter 11, introduction (14 CFR 61.57(b)(1)), p. 11-1",
+  "status": "verified",
+  "note": "الفترة الليلية لحداثة الركاب تبدأ بعد غروب الشمس بهذه المدة وتنتهي قبل شروقها بالمدة نفسها"
+ },
+ {
+  "key": "reg.alcohol_hours",
+  "value": 8,
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "8-1-1d2, p. 8-1-2",
+  "status": "verified",
+  "note": "أقل مدة بين آخر مشروب كحولي وأداء مهام الطاقم"
+ },
+ {
+  "key": "reg.alcohol_bac",
+  "value": 0.04,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, p. 17-15",
+  "status": "verified",
+  "note": "تركيز الكحول في الدم الذي يُمنع عنده أداء مهام الطاقم (يبلغه أو يزيد)"
+ },
+ {
+  "key": "reg.elt_inspection_months",
+  "value": 12,
+  "unit": "calendar months",
+  "source_id": "PHAK",
+  "loc": "Chapter 9, Emergency Locator Transmitter, p. 9-9",
+  "status": "verified",
+  "note": "المدة التي يجب أن يقع فيها آخر فحص لجهاز ELT"
+ },
+ {
+  "key": "reg.transponder_months",
+  "value": 24,
+  "unit": "calendar months",
+  "source_id": "AFH",
+  "loc": "Chapter 2, p. 2-3 (14 CFR 91.413)",
+  "status": "verified",
+  "note": "المدة التي يجب أن يقع فيها آخر اختبار وفحص للترانسبوندر"
+ },
+ {
+  "key": "airspace.class_a_floor",
+  "value": 18000,
+  "unit": "ft MSL",
+  "source_id": "AIM",
+  "loc": "3-2-2a, p. 3-2-2",
+  "status": "verified",
+  "note": "الحد الأدنى للفئة A في نموذج FAA"
+ },
+ {
+  "key": "airspace.class_a_ceiling",
+  "value": "FL600",
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "3-2-2a, p. 3-2-2",
+  "status": "verified",
+  "note": "الحد الأعلى للفئة A في نموذج FAA (مستوى طيران)"
+ },
+ {
+  "key": "airspace.class_b_ceiling_typical",
+  "value": 10000,
+  "unit": "ft MSL",
+  "source_id": "AIM",
+  "loc": "3-2-3a, p. 3-2-2",
+  "status": "verified",
+  "note": "الحد الأعلى المعتاد للفئة B، ويختلف من مطار لآخر"
+ },
+ {
+  "key": "airspace.class_c_ceiling_typical",
+  "value": 4000,
+  "unit": "ft above airport elevation",
+  "source_id": "AIM",
+  "loc": "3-2-4a, p. 3-2-5",
+  "status": "verified",
+  "note": "الحد الأعلى المعتاد للفئة C، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر"
+ },
+ {
+  "key": "airspace.class_d_ceiling_typical",
+  "value": 2500,
+  "unit": "ft above airport elevation",
+  "source_id": "AIM",
+  "loc": "3-2-5a, p. 3-2-8",
+  "status": "verified",
+  "note": "الحد الأعلى المعتاد للفئة D، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر"
+ },
+ {
+  "key": "airspace.class_e_floor_common",
+  "value": "700 / 1,200",
+  "unit": "ft AGL",
+  "source_id": "AIM",
+  "loc": "3-2-6e3(a) and (b), p. 3-2-11",
+  "status": "verified",
+  "note": "الحدان الأدنيان الشائعان للفئة E حين لا تبدأ من السطح"
+ },
+ {
+  "key": "airspace.mode_c_veil",
+  "value": 30,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "3-2-3b6, p. 3-2-3",
+  "status": "verified",
+  "note": "نصف قطر الدائرة حول المطار الرئيسي للفئة B التي يلزم فيها ترانسبوندر يرسل الارتفاع"
+ },
+ {
+  "key": "vfr.vis_basic",
+  "value": 3,
+  "unit": "SM",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, p. 3-1-2",
+  "status": "verified",
+  "note": "الرؤية الدنيا الأساسية للطيران بالرؤية (الفئات B وC وD وE تحت الارتفاع العالي، والفئة G ليلاً)"
+ },
+ {
+  "key": "vfr.cloud_below",
+  "value": 500,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, p. 3-1-2",
+  "status": "verified",
+  "note": "البعد الأدنى تحت السحب في الحد الأساسي"
+ },
+ {
+  "key": "vfr.cloud_above",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, p. 3-1-2",
+  "status": "verified",
+  "note": "البعد الأدنى فوق السحب في الحد الأساسي"
+ },
+ {
+  "key": "vfr.cloud_horizontal",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, p. 3-1-2",
+  "status": "verified",
+  "note": "البعد الأفقي الأدنى عن السحب في الحد الأساسي"
+ },
+ {
+  "key": "vfr.high_altitude",
+  "value": 10000,
+  "unit": "ft MSL",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, pp. 3-1-2 and 3-1-3",
+  "status": "verified",
+  "note": "الارتفاع الذي تبدأ عنده حدود الارتفاع العالي في الفئتين E وG"
+ },
+ {
+  "key": "vfr.vis_high",
+  "value": 5,
+  "unit": "SM",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, p. 3-1-3",
+  "status": "verified",
+  "note": "الرؤية الدنيا في الارتفاع العالي"
+ },
+ {
+  "key": "vfr.high_cloud_vertical",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, p. 3-1-3",
+  "status": "verified",
+  "note": "البعد الأدنى تحت السحب وفوقها في الارتفاع العالي"
+ },
+ {
+  "key": "vfr.high_cloud_horizontal",
+  "value": 1,
+  "unit": "SM",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, pp. 3-1-2 and 3-1-3",
+  "status": "verified",
+  "note": "البعد الأفقي الأدنى عن السحب في الارتفاع العالي"
+ },
+ {
+  "key": "vfr.class_g_low",
+  "value": 1200,
+  "unit": "ft AGL",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, p. 3-1-2",
+  "status": "verified",
+  "note": "الارتفاع فوق السطح الذي يفصل حدود الفئة G المنخفضة عما فوقها"
+ },
+ {
+  "key": "vfr.class_g_day_vis",
+  "value": 1,
+  "unit": "SM",
+  "source_id": "AIM",
+  "loc": "3-1-4, TBL 3-1-1, pp. 3-1-2 and 3-1-3",
+  "status": "verified",
+  "note": "الرؤية الدنيا نهاراً في الفئة G تحت الارتفاع العالي"
+ },
+ {
+  "key": "vfr.ceiling_surface_area",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-1-4b, p. 3-1-2",
+  "status": "verified",
+  "note": "السقف الذي إن كان أدنى منه فلا يجوز أي طيران بالرؤية تحت السقف داخل المنطقة السطحية للمجال المراقب، ومنه العبور (أما شرط الإقلاع والهبوط ودخول الدائرة فهو الرؤية الأرضية في 91.155(d))"
+ },
+ {
+  "key": "vfr.special_vfr_vis",
+  "value": 1,
+  "unit": "SM",
+  "source_id": "AIM",
+  "loc": "4-4-6a1, p. 4-4-4",
+  "status": "verified",
+  "note": "الرؤية الدنيا للطيران بالرؤية الخاص"
+ },
+ {
+  "key": "msa.sparse_distance",
+  "value": 500,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "4-5-1, Note, p. 4-5-3",
+  "status": "verified",
+  "note": "أقل مسافة عن أي شخص أو سفينة أو مركبة أو منشأة فوق المياه المفتوحة والمناطق قليلة السكان"
+ },
+ {
+  "key": "phak.bank_60",
+  "value": 60,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors in Steep Turns, Figure 5-53, p. 5-34",
+  "status": "verified",
+  "note": "ميلان مرجعي لانعطاف أفقي متناسق في منحنى معامل الحمل"
+ },
+ {
+  "key": "phak.lf_bank_60",
+  "value": 2,
+  "unit": "g",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors in Steep Turns, Figure 5-53, p. 5-34",
+  "status": "verified",
+  "note": "معامل الحمل في انعطاف أفقي متناسق عند الميلان phak.bank_60 (يساوي 1 مقسوماً على جيب تمام الميلان)"
+ },
+ {
+  "key": "weight.va_table_mid",
+  "value": 2200,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 2, Figure 2-1, p. 2-4",
+  "status": "verified",
+  "note": "الوزن المقابل لقيمة speed.va_2200 في جدول سرعة المناورة"
+ },
+ {
+  "key": "weight.va_table_low",
+  "value": 1900,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 2, Figure 2-1, p. 2-4",
+  "status": "verified",
+  "note": "الوزن المقابل لقيمة speed.va_1900 في جدول سرعة المناورة"
+ },
+ {
+  "key": "isa.sl_temp_c",
+  "value": 15,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 4, Atmospheric Pressure, p. 4-3",
+  "status": "verified",
+  "note": "حرارة الجو القياسي عند مستوى البحر"
+ },
+ {
+  "key": "isa.sl_press_hpa",
+  "value": 1013.2,
+  "unit": "hPa",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Figure 12-6, p. 12-5",
+  "status": "verified",
+  "note": "ضغط الجو القياسي عند مستوى البحر بالهكتوباسكال (يساوي الملليبار)"
+ },
+ {
+  "key": "isa.temp_lapse",
+  "value": 2,
+  "unit": "°C per 1,000 ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Structure of the Atmosphere, p. 11-2",
+  "status": "verified",
+  "note": "معدل انخفاض الحرارة مع الارتفاع في الجو القياسي (تقريبي، حتى التروبوبوز)"
+ },
+ {
+  "key": "isa.press_lapse",
+  "value": 1,
+  "unit": "inHg per 1,000 ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Structure of the Atmosphere, p. 11-2",
+  "status": "verified",
+  "note": "معدل انخفاض الضغط مع الارتفاع في الطبقات المنخفضة (تقريبي)"
+ },
+ {
+  "key": "wx.ts_avoid_distance",
+  "value": 20,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "7-1-27a14, p. 7-1-76",
+  "status": "verified",
+  "note": "أقل مسافة يوصى بالابتعاد بها عن عاصفة رعدية توصف بأنها شديدة أو ذات صدى راداري قوي"
+ },
+ {
+  "key": "chart.sectional_scale",
+  "value": "1:500,000",
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "9-1-5a1, p. 9-1-2",
+  "status": "verified",
+  "note": "مقياس الخريطة الجوية القطاعية في نموذج FAA"
+ },
+ {
+  "key": "chart.sectional_cycle_days",
+  "value": 56,
+  "unit": "days",
+  "source_id": "AIM",
+  "loc": "9-1-5a1, p. 9-1-2",
+  "status": "verified",
+  "note": "دورة استبدال طبعات الخرائط القطاعية في نموذج FAA"
+ },
+ {
+  "key": "nav.vor_freq_band",
+  "value": "108.00–117.95",
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "1-1-3a, p. 1-1-1",
+  "status": "verified",
+  "note": "نطاق الترددات الذي تعمل فيه محطات VOR"
+ },
+ {
+  "key": "gps.min_sats_3d",
+  "value": 4,
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Global Positioning System, p. 16-31",
+  "status": "verified",
+  "note": "أقل عدد من الأقمار الصناعية يحتاجه جهاز الاستقبال لتحديد الموقع في ثلاثة أبعاد مع الوقت"
+ },
+ {
+  "key": "nav.gps_cdi_terminal",
+  "value": 1.0,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "1-1-17, p. 1-1-34",
+  "status": "verified",
+  "note": "الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية قرب مطاري المغادرة والوصول"
+ },
+ {
+  "key": "vfr.cruise_alt_min_agl",
+  "value": 3000,
+  "unit": "ft AGL",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-18; see also AIM 3-1-5, TBL 3-1-2, p. 3-1-3",
+  "status": "verified",
+  "note": "الارتفاع فوق السطح الذي تبدأ فوقه قاعدة ارتفاعات الطيران المستوي بالرؤية (تحت 18,000 ft MSL)"
+ },
+ {
+  "key": "vfr.cruise_alt_offset",
+  "value": 500,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "3-1-5, TBL 3-1-2, p. 3-1-3",
+  "status": "verified",
+  "note": "المقدار الذي يضاف إلى الآلاف الفردية (المسار المغناطيسي في النصف الشرقي) أو الزوجية (النصف الغربي) في قاعدة ارتفاعات الطيران المستوي بالرؤية"
+ },
+ {
+  "key": "flightplan.sar_after_eta",
+  "value": 30,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "5-1-14, p. 5-1-29",
+  "status": "verified",
+  "note": "المدة بعد الوقت المقدر للوصول التي تبدأ بعدها إجراءات البحث إن لم تُغلق خطة الطيران بالرؤية"
+ },
+ {
+  "key": "com.emergency_vhf",
+  "value": 121.5,
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "6-3-1h, p. 6-3-1",
+  "status": "verified",
+  "note": "تردد الطوارئ الصوتي على VHF؛ تراقبه أغلب الأبراج المدنية والأبراج العسكرية ومرافق الرادار وبعض الطائرات"
+ },
+ {
+  "key": "xpdr.emergency_code",
+  "value": "7700",
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "6-2-2a, p. 6-2-1",
+  "status": "verified",
+  "note": "رمز المرسل المجيب للطوارئ؛ يُختار إن لم يكن الطيار على رمز مخصص من المراقبة الجوية"
+ },
+ {
+  "key": "xpdr.vfr_code",
+  "value": "1200",
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "4-1-20a5(a), p. 4-1-22",
+  "status": "verified",
+  "note": "رمز المرسل المجيب للطيران بالرؤية في الولايات المتحدة حين لا يخصص المراقب رمزاً آخر؛ دول أخرى قد تستعمل رمزاً مختلفاً"
+ },
+ {
+  "key": "pcl.clicks_high",
+  "value": 7,
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "2-1-8c, TBL 2-1-3, p. 2-1-14",
+  "status": "verified",
+  "note": "عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لتشغيل الإنارة التي يتحكم بها الطيار بأعلى شدة متاحة"
+ },
+ {
+  "key": "pcl.clicks_medium",
+  "value": 5,
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "2-1-8c, TBL 2-1-3, p. 2-1-14",
+  "status": "verified",
+  "note": "عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لشدة متوسطة أو أدنى"
+ },
+ {
+  "key": "pcl.clicks_low",
+  "value": 3,
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "2-1-8c, TBL 2-1-3, p. 2-1-14",
+  "status": "verified",
+  "note": "عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لأدنى شدة متاحة"
+ },
+ {
+  "key": "pcl.click_window",
+  "value": 5,
+  "unit": "s",
+  "source_id": "AIM",
+  "loc": "2-1-8c, TBL 2-1-3, p. 2-1-14",
+  "status": "verified",
+  "note": "المهلة التي يجب أن تقع خلالها ضغطات مفتاح الإرسال لتشغيل الإنارة التي يتحكم بها الطيار"
+ },
+ {
+  "key": "pcl.on_duration",
+  "value": 15,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "2-1-8b, p. 2-1-14",
+  "status": "verified",
+  "note": "المدة التي تبقى فيها الإنارة مضاءة بعد آخر تشغيل من الجو"
+ },
+ {
+  "key": "pattern.altitude_typical",
+  "value": 1000,
+  "unit": "ft AGL",
+  "source_id": "AIM",
+  "loc": "4-3-3a1, p. 4-3-4",
+  "status": "verified",
+  "note": "ارتفاع دخول دائرة المطار الموصى به للطائرات ذات المراوح ما لم يُنشر للمطار ارتفاع آخر في دليل المطارات؛ قرأه بحث D1 في AIM 4-3-3 (docs/factcheck/flight-facts.md)، وينتظر مراجعة بشرية"
+ },
+ {
+  "key": "pattern.entry_angle",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 8, p. 8-3",
+  "status": "verified",
+  "note": "زاوية الدخول المعتادة إلى الضلع الموازي عند منتصفه وعلى ارتفاع الدائرة"
+ },
+ {
+  "key": "pattern.exit_angle",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "4-3-3, FIG 4-3-2 key item 6, p. 4-3-5",
+  "status": "verified",
+  "note": "زاوية الانعطاف للخروج من الدائرة بعد تجاوز نهاية المدرج وبلوغ ارتفاع الدائرة، نحو جهة انعطاف الدائرة"
+ },
+ {
+  "key": "pattern.crosswind_turn_within",
+  "value": 300,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "4-3-3, FIG 4-3-2 key item 5, p. 4-3-5",
+  "status": "verified",
+  "note": "الفرق عن ارتفاع الدائرة الذي يبدأ عنده الانعطاف إلى الضلع المستعرض، بعد تجاوز نهاية المدرج، لمن يبقى في الدائرة"
+ },
+ {
+  "key": "xpdr.lost_comm_code",
+  "value": "7600",
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "6-4-2a, p. 6-4-3",
+  "status": "verified",
+  "note": "رمز المرسل المجيب عند فقد الاتصال اللاسلكي الثنائي"
+ },
+ {
+  "key": "wake.low_approach_interval",
+  "value": 2,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "7-4-6b8, p. 7-4-7",
+  "status": "verified",
+  "note": "أقل فاصل زمني يوصي به AIM الطيار قبل الإقلاع أو الهبوط بعد اقتراب منخفض أو اقتراب ضائع أو لمس وإقلاع لطائرة أكبر من طائرته"
+ },
+ {
+  "key": "scan.eye_movement_max",
+  "value": 10,
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "8-1-6c2, p. 8-1-9",
+  "status": "verified",
+  "note": "أقصى مقدار لكل حركة عين في المسح البصري المنظم، لتنتقل الرؤية من قطاع صغير إلى الذي يليه"
+ },
+ {
+  "key": "scan.dwell_min",
+  "value": 1,
+  "unit": "s",
+  "source_id": "AIM",
+  "loc": "8-1-6c2, p. 8-1-9",
+  "status": "verified",
+  "note": "أقل مدة يتوقف فيها النظر على كل قطاع في المسح البصري حتى تلتقط العين الأجسام الصغيرة"
+ },
+ {
+  "key": "speed.rotate_normal",
+  "value": 55,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 4, Normal Takeoff, p. 4-15",
+  "status": "verified",
+  "note": "سرعة رفع العجلة الأمامية في الإقلاع العادي (قلابات من صفر حتى 10°)؛ للتدريب فقط"
+ },
+ {
+  "key": "speed.takeoff_climb",
+  "value": "70–80",
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 4, Normal Takeoff, p. 4-15",
+  "status": "verified",
+  "note": "سرعة الصعود بعد الإقلاع العادي حتى ارتفاع آمن (غير سرعة الصعود في الطريق speed.climb_normal)؛ للتدريب فقط"
+ },
+ {
+  "key": "speed.flap_retract_short_to",
+  "value": 60,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 4, Short Field Takeoff, p. 4-16; also p. 4-25",
+  "status": "verified",
+  "note": "السرعة التي تُسحب بعدها القلابات ببطء في الإقلاع من مدرج قصير، بعد تجاوز العوائق؛ للتدريب فقط"
+ },
+ {
+  "key": "acs.steep_turn_bank",
+  "value": 45,
+  "unit": "°",
+  "source_id": "ACS",
+  "loc": "Area V, Task A, PA.V.A.S3, p. 36",
+  "status": "verified",
+  "note": "زاوية الميلان التقريبية المطلوبة في الانعطاف الحاد (دورة كاملة) في اختبار الطيار الخاص"
+ },
+ {
+  "key": "acs.steep_turn_bank_tol",
+  "value": "±5",
+  "unit": "°",
+  "source_id": "ACS",
+  "loc": "Area V, Task A, PA.V.A.S5, p. 36",
+  "status": "verified",
+  "note": "التفاوت المسموح حول زاوية الميلان acs.steep_turn_bank في اختبار الطيار الخاص"
+ },
+ {
+  "key": "acs.altitude_tol",
+  "value": "±100",
+  "unit": "ft",
+  "source_id": "ACS",
+  "loc": "Area V, Task A, PA.V.A.S5, p. 36; also PA.V.B.S7, p. 37 and PA.VII.A.S5, p. 42",
+  "status": "verified",
+  "note": "تفاوت الارتفاع المسموح في مهام الانعطاف الحاد ومناورات المرجع الأرضي والطيران البطيء في اختبار الطيار الخاص"
+ },
+ {
+  "key": "acs.airspeed_tol",
+  "value": "±10",
+  "unit": "kt",
+  "source_id": "ACS",
+  "loc": "Area V, Task A, PA.V.A.S5, p. 36; also Task B, PA.V.B.S7, p. 37",
+  "status": "verified",
+  "note": "تفاوت السرعة المسموح في الانعطاف الحاد ومناورات المرجع الأرضي في اختبار الطيار الخاص (للطيران البطيء تفاوت مختلف)"
+ },
+ {
+  "key": "acs.heading_tol",
+  "value": "±10",
+  "unit": "°",
+  "source_id": "ACS",
+  "loc": "Area VII, Task A, PA.VII.A.S5, p. 42; also PA.V.A.S5, p. 36; PA.VII.B.S6, p. 43; PA.VII.C.S6, p. 44",
+  "status": "verified",
+  "note": "تفاوت الاتجاه المسموح عند الخروج من الانعطاف الحاد على اتجاه الدخول، وفي الطيران البطيء والانهيار في الطيران المستقيم، في اختبار الطيار الخاص"
+ },
+ {
+  "key": "phak.lf_bank_45",
+  "value": 1.41,
+  "unit": "g",
+  "source_id": "AFH",
+  "loc": "Chapter 10, Steep Turns, p. 10-2",
+  "status": "verified",
+  "note": "معامل الحمل في انعطاف أفقي عند ميلان 45°، أي عند الميلان acs.steep_turn_bank"
+ },
+ {
+  "key": "acs.ground_ref_alt_agl",
+  "value": "600–1,000",
+  "unit": "ft AGL",
+  "source_id": "ACS",
+  "loc": "Area V, Task B, PA.V.B.S3a to S3c, p. 37",
+  "status": "verified",
+  "note": "مدى ارتفاع الدخول فوق الأرض في مناورات المرجع الأرضي (المسار المستطيل ومنعطفات S والدوران حول نقطة) في اختبار الطيار الخاص"
+ },
+ {
+  "key": "acs.slow_stall_min_agl",
+  "value": 1500,
+  "unit": "ft AGL",
+  "source_id": "ACS",
+  "loc": "Area VII, Task A, PA.VII.A.S2, p. 42; also PA.VII.B.S2, p. 43 and PA.VII.C.S2, p. 44",
+  "status": "verified",
+  "note": "أدنى ارتفاع فوق الأرض تكتمل عنده مهام الطيران البطيء والانهيار في اختبار الطيار الخاص لطائرة أحادية المحرك"
+ },
+ {
+  "key": "acs.slow_flight_speed_tol",
+  "value": "+10/−0",
+  "unit": "kt",
+  "source_id": "ACS",
+  "loc": "Area VII, Task A, PA.VII.A.S5, p. 42",
+  "status": "verified",
+  "note": "تفاوت السرعة المسموح في الطيران البطيء في اختبار الطيار الخاص: زيادة محدودة ولا نقص"
+ },
+ {
+  "key": "acs.slow_stall_bank_tol",
+  "value": "±10",
+  "unit": "°",
+  "source_id": "ACS",
+  "loc": "Area VII, Task B, PA.VII.B.S6, p. 43; also PA.VII.A.S5, p. 42 and PA.VII.C.S6, p. 44",
+  "status": "verified",
+  "note": "التفاوت المسموح حول الميلان الذي يحدده الفاحص في الطيران البطيء والانهيار أثناء الانعطاف في اختبار الطيار الخاص"
+ },
+ {
+  "key": "acs.stall_max_bank",
+  "value": 20,
+  "unit": "°",
+  "source_id": "ACS",
+  "loc": "Area VII, Task B, PA.VII.B.S6, p. 43; also Task C, PA.VII.C.S6, p. 44",
+  "status": "verified",
+  "note": "أقصى ميلان يحدده الفاحص للانهيار أثناء الانعطاف في اختبار الطيار الخاص، مع التفاوت acs.slow_stall_bank_tol"
+ },
+ {
+  "key": "acs.power_on_stall_min_power",
+  "value": 65,
+  "unit": "%",
+  "source_id": "ACS",
+  "loc": "Area VII, Task C, PA.VII.C.S4, p. 44",
+  "status": "verified",
+  "note": "أدنى قدرة (نسبة من القدرة) يضبطها المتدرب حسب ما يحدده الفاحص في الانهيار مع القدرة في اختبار الطيار الخاص"
+ },
+ {
+  "key": "vision.dark_adaptation_min",
+  "value": 30,
+  "unit": "min",
+  "source_id": "AFH",
+  "loc": "Chapter 11, Vision Under Dim and Bright Illumination, p. 11-3",
+  "status": "verified",
+  "note": "نحو؛ المدة التي تحتاجها العين لتتكيف كاملاً مع الظلام بعد الضوء الساطع، ويضيع التكيف في ثوانٍ عند التعرض لضوء ساطع"
+ },
+ {
+  "key": "vision.off_center_deg",
+  "value": "5–10",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Night Blind Spot, Figure 17-17, p. 17-22",
+  "status": "verified",
+  "note": "نحو؛ مقدار النظر جانباً عن مركز الجسم ليلاً حتى تقع صورته على العصيّ خارج النقطة العمياء الليلية في مركز الشبكية"
+ },
+ {
+  "key": "aeromed.night_vision_hypoxia_alt",
+  "value": 5000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "8-1-2a2, p. 8-1-4",
+  "status": "verified",
+  "note": "ارتفاع ضغط المقصورة الذي قد يبدأ عنده نقص الأكسجين في إضعاف الرؤية الليلية؛ ويشجع AIM على الأكسجين الإضافي فوقه ليلاً"
+ },
+ {
+  "key": "speed.emergency_landing_noflap",
+  "value": 70,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 3, Emergency Landing Without Engine Power, p. 3-5; also p. 3-3",
+  "status": "verified",
+  "note": "سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات مرفوعة:"
+ },
+ {
+  "key": "speed.emergency_landing_flaps",
+  "value": 65,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 3, Airspeeds for Emergency Operation, Landing Without Engine Power, p. 3-3; checklist p. 3-5",
+  "status": "verified",
+  "note": "سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات نازلة من الموضع الأول حتى الكامل"
+ },
+ {
+  "key": "glide.nm_per_1000ft",
+  "value": 1.5,
+  "unit": "NM per 1,000 ft AGL",
+  "source_id": "IM",
+  "loc": "Section 3, Figure 3-1, p. 3-14",
+  "status": "verified",
+  "note": "نحو؛ مسافة الانزلاق في هواء ساكن لكل ألف قدم فوق الأرض بسرعة speed.best_glide والمروحة تدور حرة والقلابات مرفوعة. قراءة لرسم الانزلاق الأقصى في IM (الشكل 3-1، بلا نسبة مطبوعة)، قرأه بحث D1 (docs/factcheck/flight-facts.md)؛ ينتظر مراجعة بشرية، والرياح تغيّره كثيراً"
+ },
+ {
+  "key": "speed.engine_fire_glide",
+  "value": 100,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 3, Engine Fire in Flight, p. 3-7",
+  "status": "verified",
+  "note": "سرعة الانزلاق في قائمة حريق المحرك في الطيران، ويجوز زيادتها ضمن حدود السرعة إن لم ينطفئ الحريق لإيجاد سرعة لا يشتعل عندها الخليط"
+ },
+ {
+  "key": "afh.emergency_descent_bank",
+  "value": "30–45",
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 18, Emergency Descents, p. 18-8",
+  "status": "verified",
+  "note": "نحو؛ مدى الميلان الذي يصفه AFH عند بدء النزول السريع ليبقى معامل الحمل موجباً ويرى الطيار ما حوله؛ اتبع POH إن كان فيه إجراء خاص"
+ },
+ {
+  "key": "aeromed.hypoxia_significant_alt",
+  "value": 12000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "8-1-2a2, p. 8-1-4",
+  "status": "verified",
+  "note": "ارتفاع ضغط المقصورة الذي لا تظهر تحته عادة آثار مهمة لنقص الأكسجين غير الرؤية الليلية عند الطيار السليم"
+ },
+ {
+  "key": "aeromed.o2_recommend_day_alt",
+  "value": 10000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "8-1-2a6, p. 8-1-5",
+  "status": "verified",
+  "note": "الارتفاع الذي يشجع AIM فوقه على استعمال الأكسجين الإضافي نهاراً لأفضل حماية (وليلاً فوق aeromed.night_vision_hypoxia_alt)"
+ },
+ {
+  "key": "reg.o2_lower_alt",
+  "value": 12500,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "8-1-2a, p. 8-1-5",
+  "status": "verified",
+  "note": "الارتفاع الضغطي للمقصورة الذي فوقه، حتى reg.o2_upper_alt، يجب على طاقم القيادة المطلوب استعمال الأكسجين في ما زاد على reg.o2_lower_minutes من الطيران"
+ },
+ {
+  "key": "reg.o2_lower_minutes",
+  "value": 30,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "8-1-2a, p. 8-1-5",
+  "status": "verified",
+  "note": "مدة الطيران بين reg.o2_lower_alt وreg.o2_upper_alt التي يجب بعدها على طاقم القيادة المطلوب استعمال الأكسجين"
+ },
+ {
+  "key": "reg.o2_upper_alt",
+  "value": 14000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "8-1-2a, p. 8-1-5",
+  "status": "verified",
+  "note": "الارتفاع الضغطي للمقصورة الذي فوقه يجب على طاقم القيادة المطلوب استعمال الأكسجين طوال الوقت"
+ },
+ {
+  "key": "reg.o2_pax_alt",
+  "value": 15000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, Oxygen Systems, p. 7-37; also AIM 8-1-2a, p. 8-1-5",
+  "status": "verified",
+  "note": "الارتفاع الضغطي للمقصورة الذي فوقه يجب تزويد كل راكب بالأكسجين (لا إلزامه باستعماله)"
+ },
+ {
+  "key": "perf.speed_max_sl",
+  "value": 126,
+  "unit": "kt",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "أعلى سرعة بالطيران الأفقي عند سطح البحر. الصفحة تكتب «عقدة» بلا نوع، ولا شيء بالدليل يحدد نوعها (جدول الكروز بالقسم 5 يبدأ من 2000 ft). عند سطح البحر بجو قياسي السرعة الحقيقية والمعايرة متقاربتان، فالنموذج يعاملها تقريباً كـKTAS ≈ KCAS، والتحويل إلى المؤشرة من جدول معايرة السرعة (asi.kcas_flaps0_*). الشروط: 2550 lb وجو قياسي، وسرعات هذه الصفحة لطائرة عليها أغطية العجلات (تزيدها نحو 2 kt)"
+ },
+ {
+  "key": "perf.cruise_ktas",
+  "value": 124,
+  "unit": "kt",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "سرعة الكروز الحقيقية عند قدرة 75% على ارتفاع 8500 ft، 2550 lb، جو قياسي، بأغطية العجلات. الدليل ينصح ألا تزيد قدرة الكروز على 75% (القسم 4، الكروز، صفحة 4-16)"
+ },
+ {
+  "key": "perf.range",
+  "value": 518,
+  "unit": "NM",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "المدى عند قدرة 75% على 8500 ft بالوقود الصالح 53 gal وخليط فقير موصى به، مع احتساب وقود التشغيل والدرج والإقلاع والصعود واحتياط 45 دقيقة. 2550 lb، جو قياسي، بلا ريح؛ أغطية العجلات تغيّر المدى قليلاً"
+ },
+ {
+  "key": "perf.endurance",
+  "value": 4.26,
+  "unit": "hr",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "مدة الطيران بنفس شروط perf.range: قدرة 75% على 8500 ft، 53 gal صالحة، احتياط 45 دقيقة"
+ },
+ {
+  "key": "perf.range_45pct",
+  "value": 638,
+  "unit": "NM",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "المدى عند قدرة 45% على 10,000 ft بنفس الشروط: 53 gal صالحة، خليط فقير موصى به، احتياط 45 دقيقة"
+ },
+ {
+  "key": "perf.endurance_45pct",
+  "value": 6.72,
+  "unit": "hr",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "مدة الطيران عند قدرة 45% على 10,000 ft بنفس شروط perf.range_45pct"
+ },
+ {
+  "key": "perf.roc_sl",
+  "value": 730,
+  "unit": "ft/min",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii; Section 5, Figure 5-7, p. 5-18",
+  "status": "verified",
+  "note": "معدل الصعود عند سطح البحر: 2550 lb، القلابات مرفوعة، خانق كامل، حرارة قياسية، سرعة صعود 74 KIAS (جدول الشكل 5-7). جدول أقصى معدل صعود (الشكل 5-6، صفحة 5-17) يعطي قيماً تتغير مع الحرارة"
+ },
+ {
+  "key": "perf.service_ceiling",
+  "value": 14000,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "السقف العملي عند 2550 lb وجو قياسي"
+ },
+ {
+  "key": "perf.to_ground_roll",
+  "value": 960,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "مسافة الدحرجة على الأرض عند الإقلاع: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الصفحة لا تذكر الطريقة ولا زاوية القلابات؛ الرقم يقع بين قيم جدول الإقلاع القصير (الشكل 5-5، قلابات 10°) عند سطح البحر بين 10 و20 °C"
+ },
+ {
+  "key": "perf.to_50ft",
+  "value": 1630,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "المسافة الكلية للإقلاع حتى تجاوز عائق ارتفاعه 50 ft، بنفس شروط perf.to_ground_roll"
+ },
+ {
+  "key": "perf.ldg_ground_roll",
+  "value": 575,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "مسافة الدحرجة بعد الهبوط: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الرقم يقع بين قيم جدول الهبوط القصير (الشكل 5-11: قلابات 30°، بلا قدرة، أقصى فرملة، 61 KIAS عند 50 ft) عند سطح البحر"
+ },
+ {
+  "key": "perf.ldg_50ft",
+  "value": 1335,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii",
+  "status": "verified",
+  "note": "المسافة الكلية للهبوط من فوق عائق ارتفاعه 50 ft، بنفس شروط perf.ldg_ground_roll"
+ },
+ {
+  "key": "weight.empty_standard",
+  "value": 1663,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii; Section 1, Standard Airplane Weights, p. 1-7",
+  "status": "verified",
+  "note": "الوزن الفارغ القياسي: طائرة قياسية مع الوقود غير الصالح والسوائل التشغيلية وزيت المحرك كاملاً (تعريف القسم 1)"
+ },
+ {
+  "key": "weight.useful_load",
+  "value": 895,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Introduction, Performance - Specifications, p. ii; Section 1, Standard Airplane Weights, p. 1-7",
+  "status": "verified",
+  "note": "أقصى حمولة نافعة بالفئة العادية (Normal). الحمولة النافعة = وزن الساحة ناقص الوزن الفارغ الأساسي. الفئة Utility رقمها أقل (545 lb بنفس الصفحة)"
+ },
+ {
+  "key": "dim.wingspan",
+  "value": "36'-1\"",
+  "unit": "ft-in",
+  "source_id": "IM",
+  "loc": "Section 1, Figure 1-1 sheet 1, p. 1-2",
+  "status": "verified",
+  "note": "باع الجناحين كما يكتبه الرسم: 36 قدماً وإنش واحد (= 433 in)، مقيس مع أضواء الوميض (strobe) على طرفي الجناحين. لا يلغي dim.c172_span (W172)"
+ },
+ {
+  "key": "dim.length",
+  "value": "27'-2\"",
+  "unit": "ft-in",
+  "source_id": "IM",
+  "loc": "Section 1, Figure 1-1 sheet 2, p. 1-3",
+  "status": "verified",
+  "note": "الطول الكلي من الرسم الجانبي: 27 قدماً و2 إنش (= 326 in)، بوضع الوقوف العادي على الأرض"
+ },
+ {
+  "key": "dim.height",
+  "value": "8'-11\"",
+  "unit": "ft-in",
+  "source_id": "IM",
+  "loc": "Section 1, Figure 1-1 sheet 2, p. 1-3",
+  "status": "verified",
+  "note": "أقصى ارتفاع من الرسم الجانبي: 8 أقدام و11 إنش (= 107 in). وضع الوقوف العادي: يظهر من ممتص الصدمات الأمامي نحو 2 in والجناحان مستويان (ملاحظة 6). يخص سطر «الارتفاع غير معروض» بقسم سيسنا 172 في TODO-VERIFY"
+ },
+ {
+  "key": "dim.htail_span",
+  "value": "11'-4\"",
+  "unit": "ft-in",
+  "source_id": "IM",
+  "loc": "Section 1, Figure 1-1 sheet 1, p. 1-2",
+  "status": "verified",
+  "note": "باع الذيل الأفقي من المنظر العلوي: 11 قدماً و4 إنش (= 136 in)"
+ },
+ {
+  "key": "dim.wing_area",
+  "value": 174,
+  "unit": "sq ft",
+  "source_id": "IM",
+  "loc": "Section 1, Figure 1-1 sheet 2, Note 4, p. 1-3",
+  "status": "verified",
+  "note": "مساحة الجناح (ملاحظة 4 بالرسم). للمقارنة: الوزن الأقصى 2550 lb ÷ تحميل الجناح 14.7 lb/sq ft يعطي نحو 173.5"
+ },
+ {
+  "key": "dim.wheelbase",
+  "value": 65,
+  "unit": "in",
+  "source_id": "IM",
+  "loc": "Section 1, Figure 1-1 sheet 2, Note 2, p. 1-3",
+  "status": "verified",
+  "note": "قاعدة العجلات: المسافة الطولية بين العجلة الأمامية والعجلتين الرئيسيتين (ملاحظة 2). المسافة العرضية بين العجلتين الرئيسيتين لا يذكرها الرسم"
+ },
+ {
+  "key": "dim.prop_ground_clearance",
+  "value": 11.25,
+  "unit": "in",
+  "source_id": "IM",
+  "loc": "Section 1, Figure 1-1 sheet 2, Note 3, p. 1-3",
+  "status": "verified",
+  "note": "خلوص المروحة عن الأرض بوضع الوقوف العادي؛ الرسم يكتبه 11 وربع إنش (ملاحظة 3)"
+ },
+ {
+  "key": "cg.range_fwd_mtow",
+  "value": 41,
+  "unit": "in aft of datum",
+  "source_id": "IM",
+  "loc": "Section 2, Center of Gravity Limits, Normal Category, p. 2-7",
+  "status": "verified",
+  "note": "الحد الأمامي لمركز الثقل عند 2550 lb بالفئة العادية، مقيس خلف نقطة الإسناد cg.datum. يتغير بخط مستقيم ابتداءً من cg.range_fwd_1950"
+ },
+ {
+  "key": "cg.range_fwd_1950",
+  "value": 35,
+  "unit": "in aft of datum",
+  "source_id": "IM",
+  "loc": "Section 2, Center of Gravity Limits, Normal Category, p. 2-7",
+  "status": "verified",
+  "note": "الحد الأمامي لمركز الثقل عند 1950 lb أو أقل بالفئة العادية، ومنه يتغير بخط مستقيم حتى cg.range_fwd_mtow عند 2550 lb"
+ },
+ {
+  "key": "cg.range_aft",
+  "value": 47.3,
+  "unit": "in aft of datum",
+  "source_id": "IM",
+  "loc": "Section 2, Center of Gravity Limits, Normal Category, p. 2-7",
+  "status": "verified",
+  "note": "الحد الخلفي لمركز الثقل بالفئة العادية لكل الأوزان. الفئة Utility حدها الخلفي أقرب (صفحة 2-8)"
+ },
+ {
+  "key": "cg.datum",
+  "value": "أسفل الوجه الأمامي للجدار الناري (firewall)",
+  "unit": "",
+  "source_id": "IM",
+  "loc": "Section 2, Center of Gravity Limits, Normal Category, p. 2-7",
+  "status": "verified",
+  "note": "نقطة الإسناد التي تُقاس منها مواضع مركز الثقل في القسم 2. القيمة مكتوبة بكلماتنا لأن المصدر وثيقة الصانع"
+ },
+ {
+  "key": "flaps.takeoff_normal",
+  "value": "0–10",
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 4, Wing Flap Settings, p. 4-25; checklist p. 4-15",
+  "status": "verified",
+  "note": "مدى القلابات للإقلاع العادي في IM 2004. تنبيه: نسخة NAV III (2006، صفحة 4-19) تذكر المدى نفسه وتفضّل 10°؛ المراجع يحدد أي نسخة يتبعها المحاكي"
+ },
+ {
+  "key": "flaps.takeoff_max",
+  "value": 10,
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 4, Wing Flap Settings, p. 4-25",
+  "status": "verified",
+  "note": "أكبر زاوية قلابات معتمدة للإقلاع؛ ما فوقها غير معتمد. نفس الفقرة: قلابات 10° تقلل مسافة الإقلاع بنحو 10 بالمئة"
+ },
+ {
+  "key": "engine.idle_rpm",
+  "value": 600,
+  "unit": "RPM",
+  "source_id": "IM",
+  "loc": "Section 4, Warm Up, p. 4-23",
+  "status": "verified",
+  "note": "دوران الخمول التقريبي كما يرد بجملة وصفية عن تسخين المحرك قبل الإقلاع، وليس حداً. للحركة على الأرض بعد إفقار الخليط ينصح الدليل بدوران أعلى (صفحة 4-21)"
+ },
+ {
+  "key": "speed.vs_kias_flaps0",
+  "value": 48,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12",
+  "status": "verified",
+  "note": "سرعة الانهيار المؤشرة، القلابات مرفوعة: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي"
+ },
+ {
+  "key": "speed.vs_kcas_flaps0",
+  "value": 53,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12",
+  "status": "verified",
+  "note": "سرعة الانهيار المعايرة، القلابات مرفوعة، بنفس شروط speed.vs_kias_flaps0. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه"
+ },
+ {
+  "key": "speed.vs_kias_flaps10",
+  "value": 43,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12",
+  "status": "verified",
+  "note": "سرعة الانهيار المؤشرة، قلابات 10°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. عند مركز الثقل الخلفي الجدول يعطي 42"
+ },
+ {
+  "key": "speed.vs_kcas_flaps10",
+  "value": 51,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12",
+  "status": "verified",
+  "note": "سرعة الانهيار المعايرة، قلابات 10°، بنفس شروط speed.vs_kias_flaps10. عند مركز الثقل الخلفي الجدول يعطي 50"
+ },
+ {
+  "key": "speed.vs_kias_flaps30",
+  "value": 40,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12",
+  "status": "verified",
+  "note": "سرعة الانهيار المؤشرة، قلابات 30°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي"
+ },
+ {
+  "key": "speed.vs_kcas_flaps30",
+  "value": 48,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12",
+  "status": "verified",
+  "note": "سرعة الانهيار المعايرة، قلابات 30°، بنفس شروط speed.vs_kias_flaps30. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه"
+ },
+ {
+  "key": "stall.recovery_alt_loss_max",
+  "value": 230,
+  "unit": "ft",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-3, note 1, p. 5-12",
+  "status": "verified",
+  "note": "أكثر ما قد تفقده الطائرة من ارتفاع أثناء الخروج من الانهيار (ملاحظة جدول الانهيار بلا قدرة عند 2550 lb)"
+ },
+ {
+  "key": "asi.kcas_flaps0_50",
+  "value": 56,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 50 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_60",
+  "value": 62,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 60 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_70",
+  "value": 70,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 70 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_80",
+  "value": 78,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 80 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_90",
+  "value": 87,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 90 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_100",
+  "value": 97,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 100 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_110",
+  "value": 107,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 110 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_120",
+  "value": 117,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 120 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_130",
+  "value": 127,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 130 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_140",
+  "value": 137,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 140 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_150",
+  "value": 147,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 150 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps0_160",
+  "value": 157,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 160 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_40",
+  "value": 51,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_50",
+  "value": 57,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_60",
+  "value": 63,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_70",
+  "value": 71,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_80",
+  "value": 80,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_90",
+  "value": 89,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 90 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_100",
+  "value": 99,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 100 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps10_110",
+  "value": 109,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 110 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف"
+ },
+ {
+  "key": "asi.kcas_flaps30_40",
+  "value": 50,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps30_50",
+  "value": 56,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps30_60",
+  "value": 63,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps30_70",
+  "value": 72,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps30_80",
+  "value": 81,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول"
+ },
+ {
+  "key": "asi.kcas_flaps30_85",
+  "value": 86,
+  "unit": "KCAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9",
+  "status": "verified",
+  "note": "السرعة المعايرة المقابلة لقراءة 85 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف"
+ },
+ {
+  "key": "perf.cruise_8000_2700_pct_bhp",
+  "value": 77,
+  "unit": "%",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20",
+  "status": "verified",
+  "note": "نسبة قدرة المحرك عند 8000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به. أعلى من 75% التي ينصح الدليل ألا تتجاوزها بالكروز؛ نسخة NAV III تقول إن ما فوق 75% للاستيفاء فقط"
+ },
+ {
+  "key": "perf.cruise_8000_2700_ktas",
+  "value": 124,
+  "unit": "KTAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20",
+  "status": "verified",
+  "note": "السرعة الحقيقية بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به"
+ },
+ {
+  "key": "perf.cruise_8000_2700_gph",
+  "value": 10.4,
+  "unit": "gal/hr",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20",
+  "status": "verified",
+  "note": "استهلاك الوقود بالساعة بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به"
+ },
+ {
+  "key": "perf.cruise_10000_2700_pct_bhp",
+  "value": 72,
+  "unit": "%",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20",
+  "status": "verified",
+  "note": "نسبة قدرة المحرك عند 10,000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به"
+ },
+ {
+  "key": "perf.cruise_10000_2700_ktas",
+  "value": 123,
+  "unit": "KTAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20",
+  "status": "verified",
+  "note": "السرعة الحقيقية بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به"
+ },
+ {
+  "key": "perf.cruise_10000_2700_gph",
+  "value": 9.8,
+  "unit": "gal/hr",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20",
+  "status": "verified",
+  "note": "استهلاك الوقود بالساعة بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به"
+ },
+ {
+  "key": "speed.short_liftoff_2550",
+  "value": 51,
+  "unit": "KIAS",
+  "source_id": "IM",
+  "loc": "Section 5, Figure 5-5 sheet 1, p. 5-14",
+  "status": "verified",
+  "note": "سرعة مغادرة الأرض بالإقلاع القصير: 2550 lb، قلابات 10°، خانق كامل قبل فك الفرامل، مدرج معبّد مستوٍ جاف، بلا ريح. السرعة عند 50 ft هي speed.short_takeoff_50ft، والأوزان الأقل لها سرعات أقل (الورقتان 2 و3)"
+ },
+ {
+  "key": "stall_warning.margin",
+  "value": "5–10",
+  "unit": "kt",
+  "source_id": "IM",
+  "loc": "Section 7, Stall Warning System, p. 7-46; Section 4, Stalls, p. 4-30",
+  "status": "verified",
+  "note": "بوق التحذير الهوائي يرن قبل سرعة الانهيار بهذا الفرق، بكل أوضاع الطيران والقلابات"
+ },
+ {
+  "key": "fuel.avgas_lb_per_gal",
+  "value": 6,
+  "unit": "lb/gal",
+  "source_id": "PHAK",
+  "loc": "Chapter 10, Weight Changes, p. 10-2; also p. 10-5, p. 10-7 and Chapter 11, p. 11-24",
+  "status": "verified",
+  "note": "وزن البنزين avgas لكل غالون مثل ما يذكره PHAK ويستعمله بأمثلة الوزن والتوازن؛ رقم عام للتخطيط، مو خاص بسيسنا"
+ },
+ {
+  "key": "phak.prop_efficiency_range",
+  "value": "50–87",
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Basic Propeller Principles, pp. 5-29 to 5-30",
+  "status": "verified",
+  "note": "كفاءة المروحة = القدرة الدافعة (THP) ÷ قدرة المحرك (BHP)، وتتغير حسب انزلاق المروحة؛ مدى عام من PHAK، مو رقم مروحة 172S. نفس الصفحة: كفاءة المروحة الثابتة الخطوة واطئة جداً والطائرة واقفة أو ببداية الدحرجة"
  }
 ]

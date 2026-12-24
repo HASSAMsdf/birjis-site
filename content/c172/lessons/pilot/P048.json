@@ -249,10 +249,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "الابتعاد عن العاصفة الشديدة مسافة لا تقل عن {{fact:wx.ts_avoid_distance}}.",
-   "reason": "حقيقة مقترحة في content/facts.d/P048.json بحالة needs_review؛ من الذاكرة لتوصيات AIM Chapter 7، تحقق من الفقرة ونصها."
-  },
-  {
    "claim_ar": "سرعة المناورة وحدود السرعة (القوس الأصفر وVNO) المذكورة في الدرس.",
    "reason": "كل السرعات من IM 2004؛ تطابقها مع POH طائرات NXi الحالية غير متحقق (needs_review_seed)."
   },

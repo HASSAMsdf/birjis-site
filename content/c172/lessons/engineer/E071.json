@@ -333,10 +333,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "فحص المغناطيسين عند {{fact:runup.rpm}}، بهبوط لا يزيد عن {{fact:runup.mag_drop_max}} وفرق لا يزيد عن {{fact:runup.mag_diff_max}}.",
-   "reason": "Proposed facts runup.rpm, runup.mag_drop_max and runup.mag_diff_max (facts.d/E071.json) are needs_review: from memory of IM Section 4 (pilot before-takeoff check); confirm in the IM/POH, and use the maintenance manual or engine manufacturer values for maintenance run-ups."
-  },
-  {
    "claim_ar": "في نموذج FAA يُطلب تشغيل المحرك قبل الإعادة للخدمة بعد الفحص السنوي أو فحص 100 ساعة، لفحص القدرة (الدورات الثابتة والخمول) والمغناطيسين وضغط الوقود والزيت وحرارة الأسطوانات والزيت.",
    "reason": "From memory of 14 CFR 43.15(c)(2); no Part 43 main-text source in sources.json. Verify in eCFR. Iraqi CAA rules may differ."
   },

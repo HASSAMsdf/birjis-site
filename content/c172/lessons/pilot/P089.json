@@ -360,7 +360,7 @@
  "needs_review": [
   {
    "claim_ar": "معايير ACS للطيران البطيء: الدخول على ارتفاع تكتمل عنده المناورة فوق {{fact:acs.slow_stall_min_agl}}، والارتفاع {{fact:acs.altitude_tol}}، والاتجاه {{fact:acs.heading_tol}}، والسرعة {{fact:acs.slow_flight_speed_tol}}، والميلان المحدد {{fact:acs.slow_stall_bank_tol}}، ودون إنذار انهيار.",
-   "reason": "حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP089.json، من الذاكرة لـFAA-S-ACS-6C Area VII, Task A؛ تحقق منها."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: حقائق مقترحة بحالة needs_review في content/facts.d/P087.json وP089.json، من الذاكرة لـFAA-S-ACS-6C Area VII, Task A؛ تحقق منها."
   },
   {
    "claim_ar": "في الطيران البطيء تُصحح الارتفاع أساساً بالقدرة، والسرعة أساساً بوضع الأنف.",

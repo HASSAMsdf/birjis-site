@@ -338,10 +338,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "الضغط المنظَّم المعتاد في اختبار الانضغاط التفاضلي {{fact:compression.test_pressure}}.",
-   "reason": "Proposed fact compression.test_pressure (facts.d/E067.json) is needs_review: written from memory of PP Chapter 10 and AC 43.13-1B Chapter 8; confirm the value and that the engine manufacturer's current instruction uses it."
-  },
-  {
    "claim_ar": "بناء الجهاز: منظّم ومقياسان بينهما فتحة محددة القطر، والفرق بين المقياسين مقياس للتسرب.",
    "reason": "General description from memory of PP Chapter 10 and AC 43.13-1B Chapter 8; confirm wording and the paragraph in AC 43.13-1B."
   },

@@ -228,18 +228,20 @@ if (FLF) {
     const same = (await G.generate("flight")) === code[FLF];
     // [what, file, change of its text, the reason the error must give]
     const json = (f, fn) => [f, () => { const a = J(f); fn(a); return JSON.stringify(a, null, 1); }];
+    const D1 = "docs/factcheck/flight-facts.md", noRow = (k) => fs.readFileSync(path.join(ROOT, D1), "utf8").replace(new RegExp("^\\| `" + k.replace(/\./g, "\\.") + "` \\|.*\\n", "m"), "");
+    const back = (k) => [...json("content/facts/c172s.json", (a) => { a.find((x) => x.key === k).status = "needs_review"; }), k];   // the third: the key whose row goes from the report as well
     const MUT = [
-      ["a calibration row deleted (asi.kcas_flaps10_40)", ...json("content/facts.d/flight.json", (a) => a.splice(a.findIndex((x) => x.key === "asi.kcas_flaps10_40"), 1)), /asi\.kcas_flaps10_40: listed in docs\/factcheck\/flight-facts\.md .*no longer a fact/],
-      ["a sourced input deleted (dim.wingspan)", ...json("content/facts.d/flight.json", (a) => a.splice(a.findIndex((x) => x.key === "dim.wingspan"), 1)), /dim\.wingspan: listed in .*no longer a fact/],
+      ["a calibration row deleted (asi.kcas_flaps10_40)", ...json("content/facts/c172s.json", (a) => a.splice(a.findIndex((x) => x.key === "asi.kcas_flaps10_40"), 1)), /asi\.kcas_flaps10_40: listed in docs\/factcheck\/flight-facts\.md .*no longer a fact/],
+      ["a sourced input deleted (dim.wingspan)", ...json("content/facts/c172s.json", (a) => a.splice(a.findIndex((x) => x.key === "dim.wingspan"), 1)), /dim\.wingspan: listed in .*no longer a fact/],
       ["a verified input deleted (speed.best_glide)", ...json("content/facts/c172s.json", (a) => a.splice(a.findIndex((x) => x.key === "speed.best_glide"), 1)), /fact speed\.best_glide is missing/],
       ["a verified input downgraded (speed.vne → needs_review)", ...json("content/facts/c172s.json", (a) => { a.find((x) => x.key === "speed.vne").status = "needs_review"; }), /speed\.vne is needs_review; this value needs a verified fact/],
-      ["an outside sourced key whose own note says it was typed from memory again (glide.nm_per_1000ft)", ...json("content/facts.d/P095.json", (a) => { const e = a.find((x) => x.key === "glide.nm_per_1000ft"); e.note += "؛ من الذاكرة"; }), /glide\.nm_per_1000ft: its own loc or note still marks it unread/],
-      ["an outside sourced key without its row in the D1 «already exist» table (pattern.altitude_typical)", "docs/factcheck/flight-facts.md", () => fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8").replace(/^\| `pattern\.altitude_typical` \|.*\n/m, ""), /pattern\.altitude_typical has no row \(with the page read\)/],
-      ["a flight fact without its D1 record (perf.roc_sl's row removed from the report)", "docs/factcheck/flight-facts.md", () => fs.readFileSync(path.join(ROOT, "docs/factcheck/flight-facts.md"), "utf8").replace(/^\| `perf\.roc_sl` \|.*\n/m, ""), /perf\.roc_sl: in content\/facts\.d\/flight\.json but not in the D1 record/],
+      ["an outside sourced key whose own note says it was typed from memory again (glide.nm_per_1000ft)", ...json("content/facts/c172s.json", (a) => { const e = a.find((x) => x.key === "glide.nm_per_1000ft"); e.status = "needs_review"; e.note += "؛ من الذاكرة"; }), /glide\.nm_per_1000ft: its own loc or note still marks it unread/],
+      ["an outside sourced key back to needs_review, without its row in the D1 «already exist» table (pattern.altitude_typical)", ...back("pattern.altitude_typical"), /pattern\.altitude_typical has no row \(with the page read\)/],
+      ["a flight fact back to needs_review, without its D1 record (perf.roc_sl's row removed from the report)", ...back("perf.roc_sl"), /perf\.roc_sl is needs_review, not in the D1 record/],
     ];
     const res = [];
-    for (const [what, f, change, why] of MUT) { const keep = fs.readFileSync(path.join(TMP, f), "utf8"); fs.writeFileSync(path.join(TMP, f), change());
-      let err = null; try { await G.generate("flight"); } catch (e) { err = e.message; } fs.writeFileSync(path.join(TMP, f), keep);
+    for (const M of MUT) { const [what, f, change] = M, why = M[M.length - 1], row = M.length > 4 && M[3], keep = fs.readFileSync(path.join(TMP, f), "utf8"), rep = fs.readFileSync(path.join(TMP, D1), "utf8"); fs.writeFileSync(path.join(TMP, f), change()); if (row) fs.writeFileSync(path.join(TMP, D1), noRow(row));
+      let err = null; try { await G.generate("flight"); } catch (e) { err = e.message; } fs.writeFileSync(path.join(TMP, f), keep); fs.writeFileSync(path.join(TMP, D1), rep);
       if (!err || !why.test(err)) res.push(`${what}: ${err ? "wrong reason: " + err.slice(0, 120) : "no error (silent change)"}`); }
     ok(same && !res.length, `${FLF}: the generator fails with its reason on each of ${MUT.length} broken inputs (${MUT.map((m) => m[0]).join("; ")}); the unchanged copy builds the committed file ${same ? "" : "(the copy built a different file)"} ${res.join(" | ")}`);
   } finally { fs.rmSync(TMP, { recursive: true, force: true }); }

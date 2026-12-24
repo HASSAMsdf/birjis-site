@@ -279,10 +279,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "كل حركة عين في المسح لا تتجاوز {{fact:scan.eye_movement_max}}، والتوقف عند كل قطاع {{fact:scan.dwell_min}} على الأقل.",
-   "reason": "الحقيقتان مقترحتان في content/facts.d/P068.json بحالة needs_review؛ من الذاكرة لـAIM Chapter 8, Section 1. تحقق."
-  },
-  {
    "claim_ar": "أغلب حوادث التصادم في الجو وقعت في طقس جيد ورؤية ممتازة وقرب المطارات.",
    "reason": "تعميم من الذاكرة لـPHAK Chapter 14 وAIM Chapter 8؛ تحقق من الصياغة في المصدر."
   },

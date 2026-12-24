@@ -323,7 +323,7 @@
  "needs_review": [
   {
    "claim_ar": "نوع ELT في 172S الحالية: IM 2004 يذكر {{fact:elt.freqs_im}}، والأجهزة الأحدث تبث على {{fact:elt.freq_406}} برسالة رقمية تحمل رمز التعريف، ومعها عادةً {{fact:com.emergency_vhf}} للتوجيه.",
-   "reason": "ELT type and the newer frequency in current 172S aircraft are in needs_review_seed (elt.freq_406 is needs_review); com.emergency_vhf is needs_review. Match with the unit data plate and its POH supplement."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: ELT type and the newer frequency in current 172S aircraft are in needs_review_seed (elt.freq_406 is needs_review); com.emergency_vhf is needs_review. Match with the unit data plate and its POH supplement."
   },
   {
    "claim_ar": "الجهاز في مخروط الذيل خلف حجرة الأمتعة، وهوائيه على ظهر المخروط، ومفتاحه البعيد في لوحة العدادات، وبطاريته غالباً ليثيوم غير قابلة للشحن.",
@@ -335,7 +335,7 @@
   },
   {
    "claim_ar": "91.207: الجهاز مطلوب مع استثناءات، والفحص خلال {{fact:reg.elt_inspection_months}} يشمل التركيب وتآكل البطارية وعمل المفاتيح وحساس الصدمة وإشارة الهوائي، واستبدال البطارية بعد {{fact:reg.elt_battery_use_hr}} تشغيل متراكم أو انقضاء {{fact:reg.elt_battery_life_pct}} من عمرها، وكتابة التاريخ على الجهاز من الخارج وفي السجل.",
-   "reason": "91.207(a)(c)(d)(f) from memory; all three regulation facts are needs_review. Verify wording and paragraph numbers in eCFR. Iraqi CAA rules may differ."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: 91.207(a)(c)(d)(f) from memory; all three regulation facts are needs_review. Verify wording and paragraph numbers in eCFR. Iraqi CAA rules may differ."
   },
   {
    "claim_ar": "AIM يحدد أوقات الاختبار ومدته، وكثير من الأجهزة الرقمية لها وضع اختبار ذاتي، ويُبلغ المراقبة إن انطلق الجهاز خطأً.",
