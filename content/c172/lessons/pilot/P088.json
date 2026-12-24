@@ -77,6 +77,44 @@
    "caption_en": "The wind changes the ground track and the groundspeed; a wind correction angle into the wind keeps you on the line you want."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "point_turn",
+   "caption": "الدوران حول نقطة والريح تهب",
+   "caption_en": "Turns around a point in a wind",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.27,
+     "text": "بميل ثابت طوال الدورة تدفعك الريح، فينزاح المسار عن الشجرة ولا يبقى دائرة حولها.",
+     "text_en": "With one constant bank through the whole turn the wind pushes you, and the track slides away from the tree instead of staying a circle around it."
+    },
+    {
+     "at": 0.3,
+     "show": 0.355,
+     "text": "الصحيح أن تدخل والريح خلفك: السرعة الأرضية في أعلاها، فتحتاج أكبر ميل.",
+     "text_en": "The right way is to enter with the wind behind you: the groundspeed is at its highest, so you need the steepest bank."
+    },
+    {
+     "at": 0.37,
+     "show": 0.5,
+     "text": "تقلل الميل تدريجياً مع نقصان السرعة الأرضية، والأنف مصحح نحو الريح.",
+     "text_en": "You shallow the bank gradually as the groundspeed decreases, with the nose corrected into the wind."
+    },
+    {
+     "at": 0.52,
+     "show": 0.665,
+     "text": "الريح أمامك: السرعة الأرضية في أدناها، فيكفيك أقل ميل.",
+     "text_en": "With the wind ahead of you the groundspeed is at its lowest, and the shallowest bank is enough."
+    },
+    {
+     "at": 0.74,
+     "text": "ثم تزيد الميل تدريجياً حتى تعود الريح خلفك، والبعد عن النقطة لم يتغير.",
+     "text_en": "Then you steepen the bank gradually until the wind is behind you again, and the distance from the point has not changed."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح العلوي والجنيح ودفة الاتجاه",
    "label_en": "Show on the airplane: the high wing, the aileron and the rudder",

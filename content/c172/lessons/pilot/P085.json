@@ -48,6 +48,51 @@
    "text_en": "High and fast: a large excess of energy. Reduce power, extend flaps if the airspeed is below their limit, and you can use a forward slip (lesson P083). If you are not stabilized at the gate, go around.\n\nLow and slow: a large shortage of energy, and the most dangerous state. Add power immediately, and raise the nose slightly only after the airspeed starts to improve. Never pull back on the yoke alone.\n\nHigh and slow: the total is close to correct, but it is distributed wrongly. Lower the nose to convert the excess altitude into airspeed, with a small reduction in power if needed.\n\nLow and fast: again the total is close, and the distribution is wrong. Raise the nose slightly to get back onto the glidepath and let the airspeed decrease, while adjusting the power.\n\nNote that an early correction is small and calm, while a late correction is large and rushed."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "energy_tanks",
+   "caption": "خزانان للطاقة: الارتفاع والسرعة",
+   "caption_en": "Two energy tanks: altitude and airspeed",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "الاقتراب المستقر: الارتفاع والسرعة عند العلامة، والخانق يعوض ما تأخذه المقاومة على مسار الانحدار.",
+     "text_en": "A stabilized approach: altitude and airspeed are at their marks, and the throttle makes up what drag takes on the glidepath."
+    },
+    {
+     "at": 0.14,
+     "show": 0.24,
+     "text": "عالٍ وسريع: الخزانان فوق العلامة. تقلل القدرة وتزيد المقاومة بالقلابات، فتخرج الطاقة الزائدة.",
+     "text_en": "High and fast: both tanks are above the mark. You reduce power and add drag with the flaps, so the extra energy drains out."
+    },
+    {
+     "at": 0.35,
+     "show": 0.455,
+     "text": "عالٍ وبطيء: المجموع صحيح والتوزيع خطأ. تخفض الأنف، فيتحول الارتفاع الزائد إلى سرعة.",
+     "text_en": "High and slow: the total is right but the distribution is wrong. You lower the nose, and the extra altitude turns into airspeed."
+    },
+    {
+     "at": 0.53,
+     "show": 0.635,
+     "text": "منخفض وسريع: ترفع الأنف قليلاً، فتعود السرعة الزائدة ارتفاعاً.",
+     "text_en": "Low and fast: you raise the nose slightly, and the extra airspeed turns back into altitude."
+    },
+    {
+     "at": 0.7,
+     "show": 0.815,
+     "text": "منخفض وبطيء، وهي الأخطر: سحب المقود وحده يأخذ من السرعة أكثر، ولا يضيف طاقة.",
+     "text_en": "Low and slow, the most dangerous state: pulling the yoke alone takes even more from the airspeed and adds no energy."
+    },
+    {
+     "at": 0.825,
+     "text": "القدرة وحدها تملأ الخزانين. وإن لم تستقر عند البوابة فأعد المحاولة.",
+     "text_en": "Only power fills both tanks. And if you are not stabilized at the gate, go around.",
+     "show": 0.9
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "منطقة الأمر المعكوس",
    "heading_en": "The region of reversed command",

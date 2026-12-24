@@ -69,6 +69,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "go_around_order",
+   "caption": "ترتيب إعادة المحاولة: القدرة ثم الوضع ثم القلابات",
+   "caption_en": "The go-around in order: power, attitude, then flaps",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "طائرة أخرى على المدرج: القدرة أولاً. تدفع الخانق إلى القدرة الكاملة بسلاسة، والقلابات ما زالت {{fact:flaps.setting_30}}.",
+     "text_en": "Another airplane is on the runway: power first. You advance the throttle smoothly to full power, with the flaps still at {{fact:flaps.setting_30}}."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "ثم الوضع: الأنف يميل إلى الارتفاع والانحراف يساراً، فتدفع المقود بثبات وتضغط الدواسة اليمنى، ويتوقف النزول.",
+     "text_en": "Then attitude: the nose tends to pitch up and yaw left, so you hold firm forward pressure and press the right pedal, and the descent stops."
+    },
+    {
+     "at": 0.4,
+     "show": 0.54,
+     "text": "ثم الشكل: القلابات إلى {{fact:flaps.setting_20}} فور إضافة القدرة، والصعود بسرعة {{fact:speed.balked_landing}}.",
+     "text_en": "Then configuration: flaps to {{fact:flaps.setting_20}} as soon as power is added, and climb at {{fact:speed.balked_landing}}."
+    },
+    {
+     "at": 0.57,
+     "show": 0.715,
+     "text": "الخطأ: سحب القلابات كلها دفعة واحدة ينقص الرفع فجأة، فتهبط الطائرة نحو الأرض وهي قريبة منها.",
+     "text_en": "The mistake: retracting all the flaps at once reduces lift abruptly, and the airplane sinks toward the ground while close to it."
+    },
+    {
+     "at": 0.75,
+     "text": "الصحيح على مراحل: {{fact:flaps.setting_10}} حتى تتجاوز العوائق، ثم سحب كامل بعد ارتفاع آمن وسرعة كافية، وبعدها اللاسلكي.",
+     "text_en": "The right way is in stages: {{fact:flaps.setting_10}} until you clear the obstacles, then fully up after a safe altitude and enough airspeed, and only then the radio."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "info",
    "title": "السرعات المرجعية",
@@ -159,7 +197,8 @@
   "speed.balked_landing",
   "flaps.setting_10",
   "speed.vy_sl",
-  "speed.vx_sl"
+  "speed.vx_sl",
+  "flaps.setting_30"
  ],
  "parts": [
   "wing_flaps",
