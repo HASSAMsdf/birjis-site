@@ -1,0 +1,355 @@
+{
+ "id": "P174",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 174,
+ "title_ar": "استهلاك الوقود والاحتياطي",
+ "title_en": "Fuel burn and reserve",
+ "acs": [
+  "I.D"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يحسب وقود أي مرحلة من زمنها وتدفق الوقود.",
+  "أن يجمع خطة وقود كاملة لطائرة 172S ويقارنها بالوقود القابل للاستعمال.",
+  "أن يشرح لماذا الاحتياطي زمن، وأن يميّزه عن الهامش.",
+  "أن يحدد وقتاً يجب أن يكون فيه على الأرض، ويراقبه أثناء الرحلة.",
+  "أن يقرر الهبوط المبكر عندما تدخل الوجهة في الاحتياطي."
+ ],
+ "objectives_en": [
+  "Calculate the fuel for any leg from its time and the fuel flow.",
+  "Add up a complete fuel plan for a 172S and compare it with the usable fuel.",
+  "Explain why the reserve is a time, and distinguish it from the margin.",
+  "Set a time by which he must be on the ground, and monitor it during the flight.",
+  "Decide on an early landing when the destination falls inside the reserve."
+ ],
+ "summary_ar": "خطة وقود كاملة لطائرة 172S خطوة بخطوة: التشغيل والصعود والطيران المستوي والاحتياطي، ولماذا الاحتياطي زمن لا كمية، وماذا يأكل التأخير أولاً، ومتى يصبح الهبوط في مطار أقرب هو القرار الصحيح.",
+ "summary_en": "A complete fuel plan for a 172S step by step: start, climb, cruise and reserve, why the reserve is a time and not a quantity, what a delay eats first, and when landing at a closer airport becomes the right decision.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "السيارة التي ينفد وقودها تقف بجانب الطريق. الطائرة لا تملك جانب طريق. ومع ذلك يبقى الوقود واحداً من أول أربعة أسباب للحوادث القاتلة في الطيران العام الأمريكي. ومن أسبابها تخطيط ناقص، ومحاولة مد الوقود إلى أبعد مما يكفي، وعدم الرغبة في التوقف للتزود به. يمنع ذلك حساب صغير قبل الرحلة، ونظرة إلى الساعة أثناءها.\n\nشرح الدرس P043 كيف تقرأ جداول الصعود والطيران المستوي. هنا تجمع الأرقام في خطة واحدة، وتفهم أن الاحتياطي زمن وليس كمية، وتعرف متى يصبح الهبوط واجباً.",
+   "text_en": "A car that runs out of fuel stops at the side of the road. An airplane has no side of the road. Yet fuel remains one of the top four causes of fatal accidents in U.S. general aviation. What contributes to them is poor planning, trying to stretch the fuel farther than it goes, and not wanting to stop for more. A small calculation before the flight and a look at the clock during it prevent that.\n\nLesson P043 explained how to read the climb and cruise tables. Here you put the numbers together into one plan, understand that a reserve is a time and not a quantity, and learn when landing becomes a must."
+  },
+  {
+   "type": "text",
+   "heading": "الوقود زمن مضروب في تدفق",
+   "heading_en": "Fuel is time multiplied by flow",
+   "text": "تدفق الوقود (Fuel flow) هو عدد الغالونات التي يحرقها المحرك في الساعة. اضربه في زمن المرحلة بالساعات تحصل على وقودها. رحلة طولها {{fact:phak.fuel_ex_hr}} بمحرك يحرق {{fact:phak.fuel_ex_gph}} تحتاج {{fact:phak.fuel_ex_gal}}.\n\nالزمن هنا هو الزمن الذي حسبته من السرعة الأرضية (الدرس P173). المحرك لا يعرف الريح: يحرق المقدار نفسه كل ساعة. لكن الريح الأمامية تجعل الساعات أكثر، فيزيد الوقود معها.",
+   "text_en": "Fuel flow is the number of gallons the engine burns in an hour. Multiply it by the time of the leg in hours and you have the fuel for that leg. A flight of {{fact:phak.fuel_ex_hr}} with an engine that burns {{fact:phak.fuel_ex_gph}} needs {{fact:phak.fuel_ex_gal}}.\n\nThe time here is the time you calculated from groundspeed (lesson P173). The engine knows nothing about the wind: it burns the same amount every hour. But a headwind makes the hours more, and the fuel grows with them."
+  },
+  {
+   "type": "steps",
+   "title": "خطة وقود كاملة لطائرة 172S",
+   "title_en": "A complete fuel plan for a 172S",
+   "items": [
+    "التشغيل والدرج والإقلاع: {{fact:nav3.sample_start_fuel}}.",
+    "الصعود من جدوله، بعد تصحيح الحرارة: {{fact:nav3.sample_climb_fuel}}.",
+    "الطيران المستوي: {{fact:nav3.sample_cruise_hr}} بتدفق {{fact:nav3.sample_gph}}، أي {{fact:nav3.sample_cruise_fuel}}.",
+    "الاحتياطي: {{fact:nav3.sample_reserve_min}} بالتدفق نفسه، أي {{fact:nav3.sample_reserve_fuel}}.",
+    "المجموع {{fact:nav3.sample_total_fuel}}. قارنه بالوقود القابل للاستعمال (Usable fuel) في الطائرة، {{fact:fuel.usable}} والخزانان ممتلئان: الخطة ممكنة، ويبقى فوقها هامش."
+   ],
+   "items_en": [
+    "Engine start, taxi and takeoff: {{fact:nav3.sample_start_fuel}}.",
+    "The climb from its table, after the temperature correction: {{fact:nav3.sample_climb_fuel}}.",
+    "Cruise: {{fact:nav3.sample_cruise_hr}} at a flow of {{fact:nav3.sample_gph}}, which is {{fact:nav3.sample_cruise_fuel}}.",
+    "The reserve: {{fact:nav3.sample_reserve_min}} at the same flow, which is {{fact:nav3.sample_reserve_fuel}}.",
+    "The total is {{fact:nav3.sample_total_fuel}}. Compare it with the usable fuel in the airplane, {{fact:fuel.usable}} with both tanks full: the plan is possible, and a margin remains above it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الهامش قبل الاحتياطي",
+   "heading_en": "The margin comes before the reserve",
+   "text": "رتب الوقود كأنه شريط تأكل منه من جهة واحدة: التشغيل، ثم الصعود، ثم الطيران المستوي، ثم الهامش، وفي آخر الشريط الاحتياطي. كل تأخير يأخذ من الهامش أولاً. وإذا وصلت الخطة إلى أول الاحتياطي قبل أن تصل أنت إلى المدرج، فالرحلة إلى تلك الوجهة انتهت: اهبط في مكان أقرب.",
+   "text_en": "Arrange the fuel as a strip that you eat from one end: start, then climb, then cruise, then the margin, and at the far end of the strip the reserve. Every delay takes from the margin first. And if the plan reaches the start of the reserve before you reach the runway, the flight to that destination is over: land somewhere closer."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "fuel_clock",
+   "caption": "الوقود نفسه مرتين: طبقات في الخزان، وزمن على وجه الساعة. النسب من مثال التخطيط لطائرة 172S.",
+   "caption_en": "The same fuel twice: layers in the tank, and time on a clock face. The shares come from the planning example for the 172S.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الوقود القابل للاستعمال، {{fact:fuel.usable}}، يصير زمناً: صعود، ثم طيران مستوٍ، ثم هامش، ثم احتياطي في آخر الشريط.",
+     "text_en": "The usable fuel, {{fact:fuel.usable}}, becomes time: climb, then cruise, then a margin, then the reserve at the very end."
+    },
+    {
+     "at": 0.2,
+     "show": 0.48,
+     "text": "كل ساعة على الوجه تُنزل المستوى في الخزان. تصل والهامش والاحتياطي كاملان.",
+     "text_en": "Every hour on the face lowers the level in the tank. You arrive with the margin and the reserve whole."
+    },
+    {
+     "at": 0.54,
+     "show": 0.67,
+     "text": "خليط غني، والتدفق زاد. الهامش قصر. الاحتياطي بقي الزمن نفسه، لكنه ارتفع في الخزان: غالونات أكثر.",
+     "text_en": "A rich mixture, and the flow has grown. The margin is shorter. The reserve is still the same time, but it has risen in the tank: more gallons."
+    },
+    {
+     "at": 0.77,
+     "show": 0.85,
+     "text": "ريح أمامية: الزمن إلى الوجهة أطول، فصارت بعد خط الاحتياطي. هذه الوجهة لم تعد متاحة اليوم.",
+     "text_en": "A headwind: the time to the destination is longer, and it now lies beyond the reserve line. This destination is no longer open to you today."
+    },
+    {
+     "at": 0.865,
+     "show": 0.985,
+     "text": "اختر مطاراً أقرب، واهبط قبل الخط. الاحتياطي ما زال في الخزان كما هو.",
+     "text_en": "Choose a closer airport and land before the line. The reserve is still in the tank, untouched."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الاحتياطي زمن",
+   "heading_en": "The reserve is a time",
+   "text": "القاعدة الأمريكية للطيران بالرؤية (الفقرة 91.151) تمنع بدء الرحلة في طائرة إلا إذا كان وقودها يكفي للوصول إلى أول نقطة هبوط مقصودة، مع حساب الريح والطقس المتوقعين، ثم الطيران بعدها بسرعة الطيران المستوي العادية {{fact:reg.vfr_reserve_day}} نهاراً أو {{fact:reg.vfr_reserve_night}} ليلاً على الأقل. القاعدة في بلدك هي التي تحكم رحلتك، وقد تطلب أكثر.\n\nلأن الاحتياطي زمن، فهو يكبر بالغالونات إذا كبر التدفق. ومخططات المدى في دليل 172S رُسمت أصلاً باحتياطي {{fact:nav3.sample_reserve_min}}. والحد القانوني شرط لبدء الرحلة، وليس وقوداً مخططاً لاستعماله. لذلك يضع كثير من الطيارين فوقه احتياطياً شخصياً.",
+   "text_en": "The U.S. rule for flight under VFR (Section 91.151) does not allow you to begin a flight in an airplane unless there is enough fuel to reach the first point of intended landing, taking the forecast wind and weather into account, and then to fly on at normal cruising speed for at least {{fact:reg.vfr_reserve_day}} by day or {{fact:reg.vfr_reserve_night}} at night. The rule of your own country governs your flight, and it may ask for more.\n\nBecause the reserve is a time, it grows in gallons when the flow grows. And the range charts in the 172S manual were drawn with a reserve of {{fact:nav3.sample_reserve_min}} from the start. The legal minimum is a condition for beginning the flight, not fuel you plan to use. That is why many pilots put a personal reserve on top of it."
+  },
+  {
+   "type": "text",
+   "heading": "التدفق ليس رقماً ثابتاً",
+   "heading_en": "The flow is not a fixed number",
+   "text": "في مثالنا اختار الطيار قدرة متوسطة. لو اختار {{fact:perf.cruise_8000_2700_ktas}} في الجدول نفسه، عند الحرارة القياسية، لصار التدفق {{fact:perf.cruise_8000_2700_gph}}: يصل أبكر قليلاً ويدفع وقوداً أكثر لكل ساعة. وأرقام الجدول كلها تفترض أن الخليط أُفقر كما يوصي الدليل. الخليط الغني، والمحرك المتعب، والحرارة العالية في الصعود، كلها ترفع الاستهلاك فوق الجدول. سجل ما تحرقه طائرتك فعلاً، واستعمل رقمها هي في الخطة التالية.",
+   "text_en": "In our example the pilot chose a medium power. Had he chosen {{fact:perf.cruise_8000_2700_ktas}} in the same table, at standard temperature, the flow would be {{fact:perf.cruise_8000_2700_gph}}: he arrives a little earlier and pays more fuel for every hour. And all the numbers in the table assume that the mixture is leaned as the manual recommends. A rich mixture, a tired engine and high temperature in the climb all raise the consumption above the table. Record what your airplane really burns, and use its own number in the next plan."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: خزاني الوقود في الجناحين، وغطاء التعبئة الذي تنظر منه إلى المستوى، وصمام اختيار الخزان",
+   "label_en": "Show on the airplane: the fuel tanks in the wings, the filler cap through which you look at the level, and the fuel selector valve",
+   "parts": [
+    "fuel_tank",
+    "fuel_filler_cap",
+    "fuel_selector_valve"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "راقب الساعة لا المؤشر وحده",
+   "heading_en": "Watch the clock, not only the gauge",
+   "text": "قبل الإقلاع انظر داخل الخزانين وقس، ولا تكتف بالمؤشر. ثم احسب وقتاً على الساعة: يجب أن أكون على الأرض قبل كذا. اكتبه على سجل الملاحة.\n\nفي الطريق، قارن عند كل نقطة مراجعة ثلاثة أشياء: الزمن الفعلي بالمقدر، والوقود المستهلك بالمخطط، والمؤشرين بعضهما ببعض. إذا اتفقت فأنت مطمئن. إذا اختلف واحد فصدّق الأسوأ حتى تعرف السبب. وقبل أول واحد من اثنين، انتهاء الوقت الذي حسبته أو انخفاض المؤشر، يجب أن تكون على الأرض.",
+   "text_en": "Before takeoff look into both tanks and measure; do not settle for the gauge. Then work out a time on the clock: I must be on the ground before this time. Write it on the navigation log.\n\nOn the way, compare three things at every checkpoint: the actual time with the estimate, the fuel used with the plan, and the two gauges with each other. If they agree, you can be at ease. If one differs, believe the worst until you know why. And before the first of two things happens, the end of the time you calculated or a low reading on the gauge, you must be on the ground."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط بيانات المحرك وفيه تدفق الوقود وكميته، ومقبض الخليط، وصمام اختيار الخزان",
+   "label_en": "Show in the cockpit: the engine strip with fuel flow and fuel quantity, the mixture control and the fuel selector",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "mixture",
+    "fuel_selector"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تطر على الاحتياطي لأن الوجهة قريبة",
+   "title_en": "Do not fly on the reserve because the destination is close",
+   "text": "كلما اقتربت من الوجهة زادت الرغبة في الإكمال. لكن المدرج قد يُغلق، والريح قد تجبرك على دورة ثانية. القرار السهل يُتخذ مبكراً، والهامش ما زال كاملاً. إذا بدأ الشك في الوقود، اطلب المساعدة من المراقب الجوي فوراً ولا تنتظر.",
+   "text_en": "The closer you get to the destination, the stronger the wish to continue. But the runway may close, and the wind may force you into a second approach. The easy decision is made early, while the margin is still whole. If you begin to doubt the fuel, ask air traffic control for help at once and do not wait."
+  },
+  {
+   "type": "check",
+   "q_ar": "خطتك تترك هامشاً صغيراً فوق الاحتياطي. في منتصف الطريق وجدت أنك متأخر، والريح الأمامية مستمرة. ماذا تحسب، وماذا تقرر؟",
+   "q_en": "Your plan leaves a small margin above the reserve. Halfway you find that you are late, and the headwind is holding. What do you calculate, and what do you decide?",
+   "a_ar": "أحسب السرعة الأرضية الفعلية، ثم الزمن الباقي والوقود الباقي عند الوصول. إذا دخل الوصول في الاحتياطي، أهبط في مطار أقرب للتزود الآن، لا عند الوجهة.",
+   "a_en": "I calculate the actual groundspeed, then the time left and the fuel that will be left on arrival. If the arrival falls inside the reserve, I land at a closer airport to refuel now, not at the destination."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "حساب الخطة على السعة الكلية بدل الوقود القابل للاستعمال. نسيان وقود التشغيل والدرج والصعود. التفكير في الاحتياطي بالغالونات من رحلة قديمة، مع أن التدفق تغير. اعتبار الحد القانوني هدفاً. الطيران بخليط غني والتخطيط بأرقام خليط مُفقر. تأجيل المقارنة إلى آخر الرحلة، حين لا يبقى مطار قريب للاختيار.",
+   "text_en": "Planning with the total capacity instead of the usable fuel. Forgetting the fuel for start, taxi and climb. Thinking of the reserve in gallons from an old flight, although the flow has changed. Treating the legal minimum as a target. Flying with a rich mixture while planning with leaned numbers. Putting off the comparison until the end of the flight, when there is no nearby airport left to choose."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "وقود كل مرحلة زمنها مضروب في تدفقها. اجمع التشغيل والصعود والطيران المستوي والاحتياطي، وقارن المجموع بالوقود القابل للاستعمال. الاحتياطي زمن، وهو آخر الشريط. التأخير يأكل الهامش أولاً، وقبل أن يصل إلى الاحتياطي تكون قد هبطت. اكتب وقت الهبوط الأخير على السجل، وقارن عند كل نقطة.",
+   "text_en": "The fuel for each leg is its time multiplied by its flow. Add start, climb, cruise and reserve, and compare the total with the usable fuel. The reserve is a time, and it is the end of the strip. A delay eats the margin first, and before it reaches the reserve you have landed. Write the latest landing time on the log, and compare at every checkpoint."
+  }
+ ],
+ "key_terms": [
+  "fuel_flow",
+  "usable_fuel",
+  "fuel_reserve",
+  "endurance",
+  "groundspeed",
+  "leaning",
+  "checkpoint",
+  "navigation_log",
+  "diversion"
+ ],
+ "facts_used": [
+  "phak.fuel_ex_hr",
+  "phak.fuel_ex_gph",
+  "phak.fuel_ex_gal",
+  "nav3.sample_start_fuel",
+  "nav3.sample_climb_fuel",
+  "nav3.sample_cruise_hr",
+  "nav3.sample_gph",
+  "nav3.sample_cruise_fuel",
+  "nav3.sample_reserve_min",
+  "nav3.sample_reserve_fuel",
+  "nav3.sample_total_fuel",
+  "fuel.usable",
+  "reg.vfr_reserve_day",
+  "reg.vfr_reserve_night",
+  "perf.cruise_8000_2700_ktas",
+  "perf.cruise_8000_2700_gph"
+ ],
+ "parts": [
+  "fuel_tank",
+  "fuel_filler_cap",
+  "fuel_selector_valve"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "mixture",
+  "fuel_selector"
+ ],
+ "quiz": [
+  {
+   "q_ar": "كيف تحسب وقود مرحلة الطيران المستوي؟",
+   "q_en": "How do you calculate the fuel for the cruise leg?",
+   "choices_ar": [
+    "المسافة مضروبة في سرعة الريح",
+    "زمن المرحلة بالساعات مضروباً في تدفق الوقود",
+    "سعة الخزانات مقسومة على المسافة",
+    "السرعة الجوية مضروبة في عدد الركاب"
+   ],
+   "choices_en": [
+    "Distance multiplied by wind speed",
+    "The time of the leg in hours multiplied by the fuel flow",
+    "Tank capacity divided by distance",
+    "Airspeed multiplied by the number of passengers"
+   ],
+   "answer": 1,
+   "explain_ar": "التدفق غالونات في الساعة، فتحتاج الزمن بالساعات. والزمن نفسه يأتي من المسافة والسرعة الأرضية.",
+   "explain_en": "The flow is gallons per hour, so you need the time in hours. That time itself comes from the distance and the groundspeed."
+  },
+  {
+   "q_ar": "زادت الريح الأمامية عن المتوقع، والقدرة لم تتغير. ماذا يحدث؟",
+   "q_en": "The headwind is stronger than forecast and the power has not changed. What happens?",
+   "choices_ar": [
+    "يزيد تدفق الوقود في الساعة",
+    "ينقص الوقود القابل للاستعمال في الخزان",
+    "تكبر سعة الخزانات",
+    "يبقى التدفق نفسه، ويزيد زمن الرحلة ووقودها"
+   ],
+   "choices_en": [
+    "The fuel flow per hour increases",
+    "The usable fuel in the tank shrinks",
+    "The tank capacity grows",
+    "The flow stays the same, and the time and fuel of the flight increase"
+   ],
+   "answer": 3,
+   "explain_ar": "المحرك يحرق المقدار نفسه كل ساعة عند القدرة نفسها. الريح تخفض السرعة الأرضية، فتكثر الساعات.",
+   "explain_en": "The engine burns the same amount every hour at the same power. The wind lowers the groundspeed, so there are more hours."
+  },
+  {
+   "q_ar": "ما الذي يأكله التأخير أولاً في خطة جيدة؟",
+   "q_en": "In a good plan, what does a delay eat first?",
+   "choices_ar": [
+    "الاحتياطي القانوني",
+    "الوقود غير القابل للاستعمال",
+    "الهامش الذي فوق الاحتياطي",
+    "وقود الصعود"
+   ],
+   "choices_en": [
+    "The legal reserve",
+    "The unusable fuel",
+    "The margin above the reserve",
+    "The climb fuel"
+   ],
+   "answer": 2,
+   "explain_ar": "الهامش موجود لهذا الغرض. إذا انتهى الهامش قبل المدرج فالقرار هبوط أقرب، لا استعمال الاحتياطي.",
+   "explain_en": "The margin exists for this purpose. If it ends before the runway, the decision is a closer landing, not using the reserve."
+  },
+  {
+   "q_ar": "لماذا يُكتب الاحتياطي بالزمن وليس بالغالونات؟",
+   "q_en": "Why is the reserve written as a time and not in gallons?",
+   "choices_ar": [
+    "لأن كميته تتبع تدفق الوقود في ذلك اليوم",
+    "لأن الغالون وحدة لا تُستعمل في الطيران",
+    "لأن الزمن لا يحتاج إلى أي حساب قبل الرحلة",
+    "لأن الخزانات في الجناحين لا مؤشر لها"
+   ],
+   "choices_en": [
+    "Because its amount follows the fuel flow on that day",
+    "Because the gallon is not a unit used in aviation",
+    "Because time needs no calculation before the flight",
+    "Because the tanks in the wings have no gauge"
+   ],
+   "answer": 0,
+   "explain_ar": "الزمن نفسه يعني غالونات أكثر إذا كانت القدرة أعلى أو الخليط أغنى. احسب الكمية من تدفق رحلتك أنت.",
+   "explain_en": "The same time means more gallons if the power is higher or the mixture richer. Calculate the amount from the flow of your own flight."
+  },
+  {
+   "q_ar": "مؤشر خزان يقرأ أقل مما تقوله خطتك، ولا تعرف السبب. ماذا تفعل؟",
+   "q_en": "One tank gauge reads lower than your plan says, and you do not know why. What do you do?",
+   "choices_ar": [
+    "تثق بالخطة لأنك حسبتها بعناية قبل الإقلاع",
+    "تنتظر حتى تتفق القراءتان ثم تقرر",
+    "تطفئ الشاشة وتعيد تشغيلها لتصحح القراءة",
+    "تصدق القراءة الأسوأ وتهبط في مطار قريب"
+   ],
+   "choices_en": [
+    "You trust the plan because you calculated it carefully before takeoff",
+    "You wait until the two readings agree and then decide",
+    "You switch the display off and on again to correct the reading",
+    "You believe the worse reading and land at a nearby airport"
+   ],
+   "answer": 3,
+   "explain_ar": "قد يكون تسرباً أو غطاء مفتوحاً أو خطأ في الخطة. الهبوط وأنت تملك وقوداً يترك لك كل الخيارات.",
+   "explain_en": "It may be a leak, an open cap or an error in the plan. Landing while you still have fuel leaves you every option."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Fuel Consumption, pp. 16-11 and 16-12; worked example, p. 16-15; Chapter 7, Fuel Gauges, p. 7-26; Chapter 2, Operating without adequate fuel reserves, p. 2-22"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.151(a)"
+  },
+  {
+   "id": "RMH",
+   "loc": "Chapter 3, Leading Accident Causes, pp. 3-3 and 3-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Introduction and Sample Problem, pp. 5-3 to 5-7 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال خطة الوقود: {{fact:nav3.sample_start_fuel}}، {{fact:nav3.sample_climb_fuel}}، {{fact:nav3.sample_cruise_hr}}، {{fact:nav3.sample_gph}}، {{fact:nav3.sample_cruise_fuel}}، {{fact:nav3.sample_reserve_min}}، {{fact:nav3.sample_reserve_fuel}}، {{fact:nav3.sample_total_fuel}}",
+   "reason": "أرقام مثال التخطيط في دليل معلومات 172S NAV III ص 5-6 و5-7، قُرئت وأعيد جمعها وضربها، وتنتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "مثال PHAK: {{fact:phak.fuel_ex_hr}} و{{fact:phak.fuel_ex_gph}} و{{fact:phak.fuel_ex_gal}}",
+   "reason": "من ص 16-15، قُرئ وأعيد حسابه، وينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "الحد القانوني: {{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً",
+   "reason": "قاعدة أمريكية (14 CFR 91.151)، ولا نص لها في مكتبة المصادر المحلية: يُطابق مع eCFR، ثم مع القاعدة المحلية."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

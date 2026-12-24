@@ -1,0 +1,328 @@
+{
+ "id": "P172",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 172,
+ "title_ar": "الانجراف بالريح وزاوية التصحيح",
+ "title_en": "Wind drift and crab angle",
+ "acs": [
+  "VI.A"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يميّز بين الاتجاه والمسار المطلوب والمسار الأرضي، ويعرّف زاوية الانجراف.",
+  "أن يشرح لماذا تنجرف الطائرة مع الهواء دون أن يشعر الطيار أو يتغير مؤشر السرعة الجوية.",
+  "أن يرسم مثلث الرياح بمقياس، ويستخرج منه الاتجاه وزاوية التصحيح والسرعة الأرضية.",
+  "أن يتوقع متى تكبر زاوية التصحيح ومتى تصغر.",
+  "أن يطير بزاوية التصحيح بجناحين مستويين والكرة في الوسط، ويتأكد منها بمعلمين على خط واحد."
+ ],
+ "objectives_en": [
+  "Distinguish heading, desired course and ground track, and define the drift angle.",
+  "Explain why the airplane drifts with the air without the pilot feeling it and without a change in the airspeed indicator.",
+  "Draw a wind triangle to scale and read from it the heading, the correction angle and the groundspeed.",
+  "Predict when the correction angle grows and when it shrinks.",
+  "Fly a correction angle with the wings level and the ball centered, and confirm it with two landmarks in line."
+ ],
+ "summary_ar": "لماذا تصل إلى جانب هدفك وأنت توجّه المقدمة إليه بالضبط: الهواء يتحرك وأنت معه. ترسم مثلث الرياح بالمسطرة، وتستخرج زاوية التصحيح والسرعة الأرضية، ثم تطير بها في 172S وتتأكد منها بالنظر.",
+ "summary_en": "Why you end up beside your target while pointing the nose straight at it: the air moves, and you move with it. You draw the wind triangle with a ruler, read off the correction angle and the groundspeed, then fly it in the 172S and confirm it by eye.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "وجّهت مقدمة الطائرة نحو بلدة أمامك بالضبط، وثبّتّ الاتجاه، وبعد دقائق صارت البلدة إلى يسارك. لم تخطئ في الطيران، ولم تتغير يدك على المقود. الذي تحرك هو الهواء نفسه، وأنت معه.\n\nكل رحلة تقريباً فيها ريح، فكل رحلة فيها انجراف. من يفهمه يوجّه المقدمة إلى مكان لا يقصده ليصل إلى المكان الذي يقصده. حل المسألة بالحاسبة E6B شرحه الدرس P055. هنا تفهم من أين تأتي الزاوية، وترسمها بيدك، ثم تطير بها.",
+   "text_en": "You pointed the nose exactly at a town ahead and held the heading, and a few minutes later the town is off to your left. You made no flying error, and your hand on the yoke did not change. What moved is the air itself, and you with it.\n\nAlmost every flight has wind, so almost every flight has drift. A pilot who understands it points the nose at a place he does not want, in order to reach the place he does want. Solving the problem with the E6B computer was covered in lesson P055. Here you understand where the angle comes from, draw it by hand, and then fly it."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة خطوط لا تخلط بينها",
+   "heading_en": "Three lines you must not confuse",
+   "text": "الاتجاه (Heading) هو الجهة التي تشير إليها مقدمة الطائرة. المسار المطلوب (Course) هو الخط الذي رسمته على الخريطة وتريد أن تمشي فوقه. المسار الأرضي (Ground track) هو الخط الذي ترسمه الطائرة فعلاً فوق الأرض.\n\nفي هواء ساكن ينطبق الاتجاه على المسار الأرضي. ومع الريح يفترقان، والزاوية بينهما هي زاوية الانجراف (Drift angle). انتبه: زاوية الانجراف بين الاتجاه والمسار الأرضي، وليست بين الاتجاه والمسار المطلوب.",
+   "text_en": "The heading is where the nose of the airplane points. The course is the line you drew on the chart and want to fly along. The ground track is the line the airplane actually traces over the ground.\n\nIn still air the heading and the ground track are the same. With wind they separate, and the angle between them is the drift angle. Take care: the drift angle lies between the heading and the ground track, not between the heading and the desired course."
+  },
+  {
+   "type": "text",
+   "heading": "الهواء سجادة تتحرك",
+   "heading_en": "The air is a moving carpet",
+   "text": "تخيل نملة تمشي بخط مستقيم على سجادة، وشخصاً يسحب السجادة إلى الجنب. النملة لا تشعر بشيء، وخطها على السجادة مستقيم، لكن خطها على أرض الغرفة مائل. الطائرة هي النملة، والسجادة كتلة الهواء كلها.\n\nلهذا لا «تدفع» الريح جانب الطائرة في الطيران المستقيم المستقر كما تدفع سيارة واقفة: الطائرة تتحرك مع الهواء بالكامل، ومؤشر السرعة الجوية لا يتغير، ولا تشعر بضغط من جنب. الذي يكشف الانجراف هو الأرض وحدها، أو جهاز يقيس الحركة فوق الأرض.",
+   "text_en": "Imagine an ant walking in a straight line on a carpet while someone pulls the carpet sideways. The ant feels nothing, and its line on the carpet is straight, but its line on the floor of the room is slanted. The airplane is the ant, and the carpet is the whole mass of air.\n\nThat is why in steady straight flight the wind does not \"push\" on the side of the airplane the way it pushes a parked car: the airplane moves completely with the air, the airspeed indicator does not change, and you feel no pressure from the side. Only the ground reveals the drift, or an instrument that measures motion over the ground."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "air_sheet",
+   "caption": "الشبكة الزرقاء هي الهواء نفسه وهو ينزاح فوق الأرض. الرسم بمقياس صحيح: سرعة الريح ثلث سرعة الطائرة في الهواء.",
+   "caption_en": "The blue net is the air itself, sliding over the land. The drawing is true to scale: the wind speed is one third of the airplane's speed through the air.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.04,
+     "text": "المقدمة على البلدة تماماً، والمسار المطلوب خط مستقيم إليها. الشبكة فوق الأرض هي الهواء.",
+     "text_en": "The nose is exactly on the town, and the desired course is a straight line to it. The net over the land is the air."
+    },
+    {
+     "at": 0.09,
+     "show": 0.26,
+     "text": "الهواء ينزاح وأنت معه. من مقعدك تنزلق البلدة إلى اليسار، مع أن المقدمة لم تتحرك.",
+     "text_en": "The air slides, and you with it. From your seat the town slides to the left, although the nose has not moved."
+    },
+    {
+     "at": 0.36,
+     "show": 0.43,
+     "text": "أُغلق مثلث الرياح: خطك في الهواء، والريح، ومسارك فوق الأرض. بين الاتجاه والمسار زاوية الانجراف.",
+     "text_en": "The wind triangle has closed: your line in the air, the wind, and your track over the ground. Between heading and track lies the drift angle."
+    },
+    {
+     "at": 0.52,
+     "show": 0.59,
+     "text": "عد إلى البداية، وأدر المقدمة نحو الجهة التي تأتي منها الريح. البلدة الآن إلى يمين المقدمة.",
+     "text_en": "Go back to the start and turn the nose toward the side the wind comes from. The town is now to the right of the nose."
+    },
+    {
+     "at": 0.61,
+     "show": 0.74,
+     "text": "الهواء ينزاح كما كان، لكن مسارك يبقى على الخط. والبلدة تكبر وهي ثابتة في مكانها على الزجاج.",
+     "text_en": "The air slides as before, but your track stays on the line. The town grows while it stays still in its place on the glass."
+    },
+    {
+     "at": 0.85,
+     "show": 0.95,
+     "text": "الرحلتان في الزمن نفسه: الأولى بجانب الخط، والثانية فوقه. زاوية التصحيح قريبة من زاوية الانجراف، لا نسخة منها.",
+     "text_en": "Both flights after the same time: the first beside the line, the second on it. The correction angle is close to the drift angle, not a copy of it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم تكبر الزاوية؟",
+   "heading_en": "How large does the angle get?",
+   "text": "مثال من كتاب التدريب: طائرة سرعتها في الهواء {{fact:afh.drift_ex_air}}، والريح من الجنب تماماً بسرعة {{fact:afh.drift_ex_wind}}. تحتاج أن تميل بالمقدمة نحو الريح {{fact:afh.drift_ex_angle}}. إذا هبطت الريح إلى النصف، أي {{fact:afh.drift_ex_wind_half}}، تكفي نصف الزاوية: {{fact:afh.drift_ex_angle_half}}.\n\nإذن ثلاثة أشياء تحدد الزاوية: سرعة الريح، والجهة التي تأتي منها، وسرعة طائرتك. الريح من الجنب تعطي أكبر زاوية، والريح من الأمام أو من الخلف تماماً لا تجرفك، بل تغير سرعتك الأرضية فقط. والطائرة الأبطأ تحتاج زاوية أكبر للريح نفسها. لذلك تلاحظ في 172S أن المقدمة تميل نحو الريح أثناء الصعود قرب {{fact:speed.vy_sl}} أكثر مما تميل في الطيران المستوي السريع في الريح نفسها.",
+   "text_en": "An example from the training handbook: an airplane flies at {{fact:afh.drift_ex_air}} through the air, with the wind exactly from the side at {{fact:afh.drift_ex_wind}}. It has to point its nose {{fact:afh.drift_ex_angle}} into the wind. If the wind drops to half, {{fact:afh.drift_ex_wind_half}}, half the angle is enough: {{fact:afh.drift_ex_angle_half}}.\n\nSo three things set the angle: the wind speed, the direction it comes from, and the speed of your airplane. Wind from the side gives the largest angle, and wind exactly from ahead or from behind does not make you drift; it only changes your groundspeed. And a slower airplane needs a larger angle for the same wind. That is why, in the 172S, the nose points further into the wind during a climb near {{fact:speed.vy_sl}} than it does in fast level cruise in the same wind."
+  },
+  {
+   "type": "steps",
+   "title": "ارسم مثلث الرياح بالمسطرة",
+   "title_en": "Draw the wind triangle with a ruler",
+   "items": [
+    "ضع نقطة لبداية الرحلة، وارسم منها خط المسار المطلوب. في مثالنا يتجه إلى {{fact:phak.tri_course}}، أي شرقاً.",
+    "من النقطة نفسها ارسم الريح إلى الجهة التي تذهب إليها. هي تأتي من {{fact:phak.tri_wind_from}}، أي من الشمال الشرقي، فيتجه خطها إلى الجنوب الغربي. طوله على مقياسك {{fact:phak.tri_wind}}.",
+    "من نهاية خط الريح افتح المسطرة على السرعة في الهواء، {{fact:phak.wind_ex_air}}، ودوّرها حتى تلمس نهايتها خط المسار المطلوب، ثم ارسم الخط.",
+    "قس اتجاه هذا الخط الأخير: هو الاتجاه الذي تطير به، {{fact:phak.tri_heading}}. الفرق بينه وبين المسار المطلوب {{fact:phak.tri_wca}} إلى اليسار، نحو الريح. كل الاتجاهات هنا من الشمال الحقيقي، فحوّله إلى قراءة البوصلة كما في الدرسين P169 وP170.",
+    "قس المسافة على خط المسار من البداية إلى نقطة اللمس: هي سرعتك الأرضية، {{fact:phak.tri_gs}}."
+   ],
+   "items_en": [
+    "Mark a point for the start of the flight, and draw the desired course line from it. In our example it runs toward {{fact:phak.tri_course}}, which is east.",
+    "From the same point draw the wind toward where it is going. It comes from {{fact:phak.tri_wind_from}}, the northeast, so its line runs to the southwest. On your scale its length is {{fact:phak.tri_wind}}.",
+    "From the end of the wind line set the ruler to the speed through the air, {{fact:phak.wind_ex_air}}, and turn it until its far end touches the desired course line, then draw that line.",
+    "Measure the direction of this last line: it is the heading you fly, {{fact:phak.tri_heading}}. The difference between it and the desired course is {{fact:phak.tri_wca}} to the left, toward the wind. All the directions here are from true north, so convert it to a compass reading as in lessons P169 and P170.",
+    "Measure the distance along the course line from the start to the point of contact: it is your groundspeed, {{fact:phak.tri_gs}}."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اقرأ ما يقوله الرسم",
+   "heading_en": "Read what the drawing tells you",
+   "text": "زاوية تصحيح الريح (Wind correction angle) هي الزاوية بين الاتجاه الذي تطير به والمسار المطلوب. ويسميها الطيارون أيضاً زاوية Crab، لأن الطائرة تمشي كالسلطعون: مقدمتها إلى جهة وحركتها إلى جهة أخرى.\n\nزاوية التصحيح ليست نسخة من زاوية الانجراف. هما قريبتان، لكنك حين تدير المقدمة تتغير علاقتها بالريح وتتغير سرعتك الأرضية، فتختلف الزاويتان قليلاً. لذلك صحّح، ثم راقب، ثم عدّل. ولاحظ الثمن: جزء من سرعتك يذهب لمقاومة الانجراف، والريح هنا تأتي من الأمام أيضاً، فالسرعة الأرضية أقل من السرعة في الهواء.",
+   "text_en": "The wind correction angle is the angle between the heading you fly and the desired course. Pilots also call it the crab angle, because the airplane moves like a crab: its nose points one way and it travels another.\n\nThe correction angle is not a copy of the drift angle. The two are close, but when you turn the nose, its angle to the wind and your groundspeed both change, so the two angles differ a little. So correct, then watch, then adjust. And notice the price: part of your speed goes into cancelling the drift, and here the wind also comes from ahead, so the groundspeed is lower than the speed through the air."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تطير بزاوية التصحيح؟",
+   "heading_en": "How do you fly a correction angle?",
+   "text": "ابدأ دوراناً منسقاً (Coordinated turn) صغيراً نحو الريح (راجع الدرس P109)، ثم أعد الجناحين إلى الاستواء والكرة في الوسط. بعد ذلك لا تمسك دفة ولا ميلاناً بسبب الريح: الطائرة تطير مستقيمة تماماً بالنسبة إلى الهواء. من يبقي قدمه على الدواسة ليوجه المقدمة يطير منزلقاً ويزيد المقاومة.\n\nثم تأكد بالنظر. اختر معلمين على خط واحد أمامك، قريباً وبعيداً. إذا بقي القريب تحت البعيد فأنت على الخط. إذا تحرك القريب إلى جهة فأنت تنجرف إلى الجهة الأخرى، فزد التصحيح أو أنقصه درجات قليلة وانتظر. وعلى الشاشة الأساسية قارن بين الاتجاه والمسار الأرضي في مؤشر الوضع الأفقي (HSI): الفرق بينهما هو انجرافك في هذه اللحظة.",
+   "text_en": "Make a small coordinated turn into the wind (see lesson P109), then roll the wings level with the ball centered. After that you hold neither rudder nor bank for the wind: the airplane flies perfectly straight relative to the air. A pilot who keeps a foot on the pedal to aim the nose is flying in a slip and adding drag.\n\nThen confirm it by eye. Choose two landmarks in line ahead of you, one near and one far. If the near one stays under the far one, you are on the line. If the near one moves to one side, you are drifting to the other, so increase or decrease the correction by a few degrees and wait. On the primary display, compare the heading with the ground track on the horizontal situation indicator (HSI): the difference is your drift at this moment."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر HSI حيث تقارن الاتجاه بالمسار الأرضي، ومقبض مؤشر الاتجاه الذي تضبط به اتجاهك الجديد",
+   "label_en": "Show in the cockpit: the HSI, where you compare the heading with the ground track, and the heading knob you use to set your new heading",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "hdg_knob"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "المقدمة ليست على الهدف، وهذا صحيح",
+   "title_en": "The nose is not on the target, and that is right",
+   "text": "الطالب الجديد يرى المدرج أو البلدة إلى جانب المقدمة فيعيد المقدمة إليها، فيبدأ الانجراف من جديد. مع الريح الجانبية، الهدف الذي تقترب منه يبقى ثابتاً في مكانه على الزجاج، حتى لو كان بعيداً عن المقدمة. الثبات هو العلامة، لا الموقع.",
+   "text_en": "A new student sees the runway or the town off to one side of the nose and turns the nose back onto it, and the drift starts again. In a crosswind, the target you are approaching stays still in one place on the windshield, even if that place is away from the nose. Staying still is the sign, not where it sits."
+  },
+  {
+   "type": "check",
+   "q_ar": "مسارك المطلوب إلى الشمال، والريح من الغرب. إلى أي جهة تنجرف إذا لم تصحح، وإلى أي جهة تدير المقدمة؟",
+   "q_en": "Your desired course is north, and the wind is from the west. Which way do you drift if you do not correct, and which way do you turn the nose?",
+   "a_ar": "الريح من الغرب تذهب إلى الشرق، فتنجرف إلى الشرق، أي إلى يمين المسار. أدير المقدمة إلى اليسار، نحو الغرب، أي نحو الجهة التي تأتي منها الريح.",
+   "a_en": "A wind from the west goes toward the east, so I drift east, to the right of the course. I turn the nose to the left, toward the west, the side the wind comes from."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "إعادة المقدمة إلى الهدف كلما ابتعد عنها، فيصير مسارك منحنياً مع الريح. تثبيت الاتجاه بالدواسة بدل الجناحين المستويين والكرة في الوسط. رسم الريح إلى الجهة التي تأتي منها. الظن أن زاوية التصحيح ثابتة طوال الرحلة، مع أن الريح تتغير مع الارتفاع والمكان، والزاوية تتغير مع سرعتك. تصحيح كبير ثم تصحيح معاكس كبير، بدل خطوة صغيرة وانتظار.",
+   "text_en": "Turning the nose back to the target every time it moves away, so that your track curves downwind. Holding the heading with a pedal instead of level wings and a centered ball. Drawing the wind toward the side it comes from. Assuming that the correction angle stays the same for the whole flight, although the wind changes with altitude and place, and the angle changes with your speed. Making one large correction and then a large opposite one, instead of a small step and a wait."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطائرة تتحرك مع الهواء، والهواء يتحرك فوق الأرض. الزاوية بين الاتجاه والمسار الأرضي هي زاوية الانجراف. أدر المقدمة نحو الجهة التي تأتي منها الريح حتى ينطبق المسار الأرضي على المسار المطلوب، وتلك هي زاوية التصحيح. تكبر الزاوية مع الريح الجانبية القوية ومع الطائرة البطيئة. طر بجناحين مستويين والكرة في الوسط، وراقب معلمين أمامك، وعدّل بخطوات صغيرة.",
+   "text_en": "The airplane moves with the air, and the air moves over the ground. The angle between the heading and the ground track is the drift angle. Turn the nose toward the side the wind comes from until the ground track lies on the desired course; that is the correction angle. The angle grows with a strong crosswind and with a slow airplane. Fly with the wings level and the ball centered, watch two landmarks ahead, and adjust in small steps."
+  }
+ ],
+ "key_terms": [
+  "drift_angle",
+  "wind_correction_angle",
+  "wind_triangle",
+  "ground_track",
+  "groundspeed",
+  "true_airspeed",
+  "crab_method",
+  "coordinated_turn"
+ ],
+ "facts_used": [
+  "afh.drift_ex_air",
+  "afh.drift_ex_wind",
+  "afh.drift_ex_angle",
+  "afh.drift_ex_wind_half",
+  "afh.drift_ex_angle_half",
+  "speed.vy_sl",
+  "phak.tri_course",
+  "phak.tri_wind_from",
+  "phak.tri_wind",
+  "phak.wind_ex_air",
+  "phak.tri_heading",
+  "phak.tri_wca",
+  "phak.tri_gs"
+ ],
+ "parts": [],
+ "cockpit": [
+  "hsi",
+  "hdg_knob"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما زاوية الانجراف؟",
+   "q_en": "What is the drift angle?",
+   "choices_ar": [
+    "الزاوية بين المسار الحقيقي والمسار المغناطيسي",
+    "الزاوية بين اتجاه المقدمة والمسار الأرضي",
+    "الزاوية بين الجناح والأفق",
+    "الزاوية بين الريح والمدرج"
+   ],
+   "choices_en": [
+    "The angle between true course and magnetic course",
+    "The angle between the heading and the ground track",
+    "The angle between the wing and the horizon",
+    "The angle between the wind and the runway"
+   ],
+   "answer": 1,
+   "explain_ar": "الانجراف هو الفرق بين ما تشير إليه المقدمة وما تمشي عليه الطائرة فوق الأرض. الفرق بين المسار الحقيقي والمغناطيسي هو الاختلاف المغناطيسي، لا الريح.",
+   "explain_en": "Drift is the difference between where the nose points and where the airplane moves over the ground. The difference between true and magnetic course is magnetic variation, not wind."
+  },
+  {
+   "q_ar": "تطير مستقيماً ومستقراً في ريح جانبية قوية وثابتة، دون تصحيح. ماذا يظهر على مؤشر السرعة الجوية؟",
+   "q_en": "You are flying straight and steady in a strong, constant crosswind without correcting. What does the airspeed indicator show?",
+   "choices_ar": [
+    "سرعة أقل بمقدار سرعة الريح",
+    "سرعة أكبر بمقدار سرعة الريح",
+    "السرعة نفسها كأن الهواء ساكن",
+    "سرعة تتأرجح باستمرار"
+   ],
+   "choices_en": [
+    "A speed lower by the wind speed",
+    "A speed higher by the wind speed",
+    "The same speed as in still air",
+    "A speed that swings all the time"
+   ],
+   "answer": 2,
+   "explain_ar": "الطائرة تتحرك مع كتلة الهواء كلها، والمؤشر يقيس حركتها بالنسبة إلى الهواء فقط. الذي يتغير هو مسارها وسرعتها فوق الأرض.",
+   "explain_en": "The airplane moves with the whole mass of air, and the indicator measures only its motion relative to the air. What changes is its track and speed over the ground."
+  },
+  {
+   "q_ar": "مسارك المطلوب إلى الجنوب، والريح من الشرق. إلى أين تدير المقدمة؟",
+   "q_en": "Your desired course is south, and the wind is from the east. Where do you turn the nose?",
+   "choices_ar": [
+    "إلى الشرق، أي إلى يسار المسار",
+    "إلى الغرب، أي إلى يمين المسار",
+    "لا تديرها، وتضغط الدواسة اليسرى",
+    "إلى الغرب ثم إلى الشرق بالتناوب"
+   ],
+   "choices_en": [
+    "To the east, which is left of the course",
+    "To the west, which is right of the course",
+    "You do not turn it, and you press the left pedal",
+    "To the west and then to the east in turn"
+   ],
+   "answer": 0,
+   "explain_ar": "حين تتجه جنوباً يكون الشرق إلى يسارك. تدير المقدمة نحو الجهة التي تأتي منها الريح، والدواسة وحدها تجعل الطائرة تنزلق.",
+   "explain_en": "When you head south, east is on your left. You turn the nose toward the side the wind comes from, and the pedal alone puts the airplane in a slip."
+  },
+  {
+   "q_ar": "الريح نفسها ومن الجهة نفسها. متى تكون زاوية التصحيح أكبر؟",
+   "q_en": "Same wind, same direction. When is the correction angle larger?",
+   "choices_ar": [
+    "عندما تطير الطائرة أسرع",
+    "عندما يزيد وزن الطائرة",
+    "عندما يكون المسار أطول",
+    "عندما تطير الطائرة أبطأ"
+   ],
+   "choices_en": [
+    "When the airplane flies faster",
+    "When the airplane is heavier",
+    "When the course is longer",
+    "When the airplane flies slower"
+   ],
+   "answer": 3,
+   "explain_ar": "الزاوية تتبع نسبة الريح الجانبية إلى سرعة الطائرة في الهواء. كلما صغرت السرعة كبرت النسبة. الوزن وطول المسار لا يدخلان في المثلث.",
+   "explain_en": "The angle follows the ratio of the crosswind to the airplane's speed through the air. The lower the speed, the larger the ratio. Weight and course length are not part of the triangle."
+  },
+  {
+   "q_ar": "ثبّتّ زاوية تصحيح إلى اليسار، ثم لاحظت أن المعلم القريب يتحرك إلى يسار المعلم البعيد. ماذا يعني هذا؟",
+   "q_en": "You set a correction angle to the left, then notice that the near landmark is moving to the left of the far one. What does this mean?",
+   "choices_ar": [
+    "أنت على الخط تماماً",
+    "أنت تنجرف إلى اليمين، فالتصحيح غير كافٍ",
+    "أنت تنجرف إلى اليسار، فالتصحيح زائد",
+    "توقفت الريح تماماً"
+   ],
+   "choices_en": [
+    "You are exactly on the line",
+    "You are drifting to the right, so the correction is not enough",
+    "You are drifting to the left, so the correction is too large",
+    "The wind has stopped completely"
+   ],
+   "answer": 1,
+   "explain_ar": "إذا تحركت أنت إلى اليمين يبدو المعلم القريب كأنه ينتقل إلى اليسار بالنسبة إلى البعيد. زد زاوية التصحيح درجات قليلة وانتظر.",
+   "explain_en": "If you move to the right, the near landmark appears to shift left against the far one. Increase the correction angle by a few degrees and wait."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Effect of Wind, pp. 16-8 to 16-10; Wind Correction Angle, Figure 16-17, pp. 16-9 and 16-11; Wind Triangle, Figures 16-20 to 16-23, pp. 16-13 to 16-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 7, Drift and Ground Track Control, pp. 7-2 and 7-3; Tracking Over and Parallel to a Straight Line, p. 7-5; Chapter 9, Crosswind Final Approach, p. 9-15"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال مثلث الرياح: المسار {{fact:phak.tri_course}}، والريح من {{fact:phak.tri_wind_from}} بسرعة {{fact:phak.tri_wind}}، فالاتجاه {{fact:phak.tri_heading}} والزاوية {{fact:phak.tri_wca}} والسرعة الأرضية {{fact:phak.tri_gs}}",
+   "reason": "أرقام مثال مطبوع في PHAK ص 16-14 إلى 16-16، قُرئت وأعيد حسابها، وتنتظر تدقيقاً مستقلاً. الشكل 16-19 في ص 16-14 يطبع أرقاماً لا تتفق فيما بينها، فلم يُستعمل."
+  },
+  {
+   "claim_ar": "مثال زاوية التصحيح: {{fact:afh.drift_ex_angle}} لريح جانبية {{fact:afh.drift_ex_wind}}، و{{fact:afh.drift_ex_angle_half}} لريح {{fact:afh.drift_ex_wind_half}}، وسرعة الطائرة {{fact:afh.drift_ex_air}}",
+   "reason": "أرقام مثال مطبوع في AFH ص 7-2، قُرئت وأعيد حسابها، وتنتظر تدقيقاً مستقلاً."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
