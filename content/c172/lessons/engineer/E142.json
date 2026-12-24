@@ -1,0 +1,317 @@
+{
+ "id": "E142",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 142,
+ "title_ar": "ترتيب الإشعال في محرك رباعي متقابل",
+ "title_en": "Firing order of a four-cylinder opposed engine",
+ "ata": [
+  "72",
+  "74"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف ترتيب الإشعال ويفرق بين رقم الأسطوانة ورقم قطب الموزّع.",
+  "أن يحدد الجارين والمتقابلين في محرك رباعي متقابل، ويعرف أن الترقيم يختلف بين الصانعين.",
+  "أن يشرح كيف يعطي عمود المرفق دفعة كل نصف دورة.",
+  "أن يذكر شوط كل أسطوانة حين تكون إحداها في شوط القدرة."
+ ],
+ "objectives_en": [
+  "Define the firing order and tell a cylinder number from a distributor electrode number.",
+  "Point out neighbors and facing cylinders in a four-cylinder opposed engine, and know that numbering differs between makers.",
+  "Explain how the crankshaft gives one push every half turn.",
+  "Name the stroke of each cylinder when one of them is on its power stroke."
+ ],
+ "summary_ar": "أربع أسطوانات لا تشتعل بترتيب أرقامها. من الجار ومن المقابل في محرك سيسنا 172S، ولماذا يصل المتقابلان إلى القمة معاً ولا يشتعلان معاً، وكيف توصل أسلاك الموزّع من دون أن تخلط بين الدور والمكان.",
+ "summary_en": "Four cylinders do not fire in the order of their numbers. Which one is the neighbor and which one faces it in a Cessna 172S engine, why facing pistons reach the top together but do not fire together, and how to connect distributor leads without mixing up turn and place.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "ركّب فني حزمة إشعال جديدة. على كتلة الموزّع أرقام 1 و2 و3 و4، وعلى الأسطوانات الأرقام نفسها، فوصل كل رقم بمثله. المحرك يسعل ولا يدور كما ينبغي. الأسلاك سليمة والشمعات جديدة. الخطأ أنه ظن أن الرقمين يعنيان الشيء نفسه.\n\nرقم الأسطوانة يقول أين هي. ورقم الموزّع يقول متى دورها. وبينهما ترتيب الإشعال (Firing order): التسلسل الذي تأتي به أشواط القدرة في الأسطوانات.",
+   "text_en": "A technician fitted a new ignition harness. The distributor block carries the numbers 1, 2, 3 and 4, and the cylinders carry the same numbers, so he joined each number to its twin. The engine coughs and will not run properly. The leads are good and the plugs are new. His mistake was to think that the two numbers mean the same thing.\n\nA cylinder's number says where it is. A distributor number says when its turn comes. Between them stands the firing order: the sequence in which the power strokes come in the cylinders."
+  },
+  {
+   "type": "text",
+   "heading": "أين رقم 1؟",
+   "heading_en": "Where is number 1?",
+   "text": "انظر دائماً من الخلف نحو المروحة، كما يجلس الطيار. جهة يمينك يمين المحرك، ومقدمته عند المروحة، ولو كان المحرك على طاولة.\n\nفي رسمنا رقم 1 في الأمام يميناً، وخلفه 3. ورقم 2 في الأمام يساراً، وخلفه 4. فالجاران على جانب واحد هما 1 و3، ثم 2 و4. والمتقابلان عبر عمود المرفق هما 1 و2، ثم 3 و4.\n\nلكن الترقيم ليس معياراً. بعض الصانعين يبدأ من الأمام وبعضهم من الخلف. الفردي يميناً والزوجي يساراً في الصورتين، والذي ينقلب هو الأمام والخلف. فلا تلمس أسطوانة برقمها قبل أن تفتح دليل هذا المحرك.",
+   "text_en": "Always look from the rear toward the propeller, as the pilot sits. Your right is the right side of the engine, and its front is at the propeller, even when the engine is on a bench.\n\nIn our picture number 1 is at the front right, with 3 behind it. Number 2 is at the front left, with 4 behind it. So the neighbors on one side are 1 and 3, then 2 and 4. The pairs that face each other across the crankshaft are 1 and 2, then 3 and 4.\n\nBut numbering is not a standard. Some makers start at the front and some at the rear. In both pictures the odd numbers are on the right and the even ones on the left; what turns around is front and rear. So do not touch a cylinder by its number before you open the manual of this engine."
+  },
+  {
+   "type": "text",
+   "heading": "العمود يفرض الترتيب",
+   "heading_en": "The shaft dictates the order",
+   "text": "في عمود المرفق أربع ثنيات (Crank throw)، واحدة لكل أسطوانة. الأولى والرابعة في جهة، والثانية والثالثة في الجهة المقابلة تماماً.\n\nتابع ما ينتج عن ذلك. حين تشير الثنية الأولى إلى اليمين يكون المكبس 1 في أقصى الخارج. والثانية تشير إلى اليسار، فالمكبس 2 في أقصى الخارج أيضاً. المتقابلان يبتعدان معاً ويقتربان معاً، فتلغي حركة أحدهما معظم اهتزاز الآخر. وفي اللحظة نفسها يكون 3 و4 في الداخل.\n\nإذن كل نصف دورة يصل زوج إلى القمة. لكن لا يشتعل الاثنان: واحد في نهاية الانضغاط، والآخر في نهاية العادم. وبعد دورة كاملة يتبادلان. هكذا تتوزع أربع دفعات بالتساوي على دورتين: دفعة كل نصف دورة.",
+   "text_en": "The crankshaft has four throws, one for each cylinder. The first and the fourth point one way, and the second and third exactly the opposite way.\n\nFollow what comes from that. When the first throw points right, piston 1 is at its outer end. The second points left, so piston 2 is at its outer end too. Pistons that face each other move out together and in together, so the movement of one cancels most of the shaking of the other. At the same instant 3 and 4 are at the inner end.\n\nSo every half turn a pair reaches the top. But the two do not both fire: one is at the end of compression and the other at the end of exhaust. One full turn later they change places. That is how four pushes are spread evenly over two turns: one push every half turn."
+  },
+  {
+   "type": "text",
+   "heading": "1-3-2-4 أو 1-4-2-3",
+   "heading_en": "1-3-2-4 or 1-4-2-3",
+   "text": "بعد 1 يأتي أحد مكبسي الزوج الآخر، ثم 2، ثم الباقي. فلا يبقى إلا احتمالان: 1-3-2-4 أو 1-4-2-3. وكتاب المحركات (PP) يذكر الاثنين لمحركات رباعية متقابلة من طرازات مختلفة. ولاحظ أن الدفعة في الترتيبين تنتقل من نصف العمود الأمامي إلى نصفه الخلفي ثم تعود، فلا يحمل طرف واحد ضربتين متتاليتين.\n\nرسمنا يتبع 1-3-2-4. وأي ترتيب لمحركك؟ لا تأخذه من رسم ولا من ذاكرة، بل من دليل المحرك نفسه.",
+   "text_en": "After 1 comes one of the pistons of the other pair, then 2, then the one that is left. So only two possibilities remain: 1-3-2-4 or 1-4-2-3. The powerplant handbook (PP) gives both, for different models of four-cylinder opposed engines. Notice that in both orders the push goes from the front half of the shaft to the rear half and back again, so no end takes two blows in a row.\n\nOur picture follows 1-3-2-4. And which order does your engine have? Do not take it from a drawing or from memory, but from the manual of that engine."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "firing_walk",
+   "caption": "المحرك من فوق: الدفعة تمشي بين الأسطوانات بترتيب 1-3-2-4",
+   "caption_en": "The engine from above: the push walks around the cylinders in the order 1-3-2-4",
+   "steps": [
+    {
+     "at": 0,
+     "text": "المروحة في الأمام. 1 و3 جاران على اليمين، و1 و2 متقابلان، ومكبساهما يبتعدان معاً.",
+     "text_en": "The propeller is at the front. 1 and 3 are neighbors on the right; 1 and 2 face each other, and their pistons move out together."
+    },
+    {
+     "at": 0.15,
+     "show": 0.24,
+     "text": "تشتعل 1 وتدفع. المقابلة 2 كانت في القمة معها، لكنها بدأت شوط السحب.",
+     "text_en": "1 fires and pushes. 2, facing it, was at the top at the same time, but it has started its intake stroke."
+    },
+    {
+     "at": 0.31,
+     "show": 0.4,
+     "text": "بعد نصف دورة تنتقل الدفعة إلى الجارة خلفها: 3. كانت تضغط بينما 1 تدفع.",
+     "text_en": "Half a turn later the push goes to the neighbor behind it: 3. It was compressing while 1 pushed."
+    },
+    {
+     "at": 0.47,
+     "show": 0.56,
+     "text": "الآن تعبر العمود إلى الأمام يساراً: 2. مرت دورة كاملة منذ اشتعلت 1.",
+     "text_en": "Now it crosses the shaft to the front left: 2. One full turn has passed since 1 fired."
+    },
+    {
+     "at": 0.63,
+     "show": 0.72,
+     "text": "ثم إلى جارتها 4. اشتعلت الأربع في دورتين، ويأتي دور 1 من جديد.",
+     "text_en": "Then to its neighbor 4. All four have fired in two turns, and it is 1's turn again."
+    },
+    {
+     "at": 0.79,
+     "text": "والمحرك يدور: دفعة كل نصف دورة، بلا فراغ بينها.",
+     "text_en": "With the engine running: a push every half turn, with no gap between them."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأسطوانات الأربع وعمود المرفق، والمغناطيسان، وحزمة الأسلاك التي تنفذ الترتيب",
+   "label_en": "Show on the airplane: the four cylinders and the crankshaft, the magnetos, and the harness that carries out the order",
+   "parts": [
+    "cylinder_assembly",
+    "crankshaft",
+    "magnetos",
+    "ignition_harness",
+    "spark_plug"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "من الموزّع إلى الأسطوانة",
+   "title_en": "From the distributor to the cylinder",
+   "items": [
+    "أرقام الموزّع هي ترتيب الشرارات في المغناطيس، لا أرقام الأسطوانات.",
+    "القطب 1 يذهب إلى الأسطوانة 1.",
+    "القطب 2 يذهب إلى الثانية في الترتيب. في 1-3-2-4 هذه هي الأسطوانة 3.",
+    "القطب 3 إلى الأسطوانة 2، والقطب 4 إلى الأسطوانة 4.",
+    "بعد التركيب افحص استمرارية كل سلك من قطبه إلى طرفه، كما في E139، وقارن بمخطط دليل المحرك. ولكل مغناطيس مخططه."
+   ],
+   "items_en": [
+    "The distributor numbers are the order of the sparks in the magneto, not the numbers of the cylinders.",
+    "Electrode 1 goes to cylinder 1.",
+    "Electrode 2 goes to the second in the order. In 1-3-2-4 that is cylinder 3.",
+    "Electrode 3 goes to cylinder 2, and electrode 4 to cylinder 4.",
+    "After installation check the continuity of each lead from its electrode to its end, as in E139, and compare it with the diagram in the engine manual. Each magneto has its own diagram."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "تتبع الترتيب بيدك؟",
+   "title_en": "Following the order by hand?",
+   "text": "لتجد شوط الانضغاط لكل أسطوانة تُدار المروحة باليد. قبل ذلك: المفتاح على OFF، والسلك الأرضي للمغناطيسين مفحوص، وشمعة منزوعة من كل أسطوانة حسب الإجراء، ولا أحد في مستوى المروحة. مغناطيس فقد أرضيه يشعل من أول حركة (E140).",
+   "text_en": "To find the compression stroke of each cylinder the propeller is turned by hand. Before that: switch at OFF, the ground leads of both magnetos checked, one plug out of each cylinder as the procedure says, and nobody in the plane of the propeller. A magneto that has lost its ground fires at the first movement (E140)."
+  },
+  {
+   "type": "check",
+   "q_ar": "الترتيب 1-3-2-4، والأسطوانة 1 في شوط القدرة الآن. ماذا تفعل الثلاث الأخرى؟",
+   "q_en": "The order is 1-3-2-4 and cylinder 1 is on its power stroke now. What are the other three doing?",
+   "a_ar": "3 هي التالية، فهي تضغط. وبعدها 2، فهي تسحب. و4 آخر من يشتعل، فهي تطرد العادم. في كل لحظة تجد الأشواط الأربعة كلها في المحرك، شوطاً في كل أسطوانة.",
+   "a_en": "3 is next, so it is compressing. After it comes 2, so it is taking in. 4 is the last to fire, so it is pushing out exhaust. At every moment you find all four strokes in the engine, one in each cylinder."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المتقابلان يشتعلان معاً لأنهما يصلان إلى القمة معاً.» بينهما دورة كاملة.\n\n«رقم 1 في الأمام دائماً.» في بعض المحركات هو في الخلف.\n\n«سلكان متبادلان يضعفان المحرك قليلاً.» الشرارة تصل إلى أسطوانة في شوط آخر، وقد يكون صمام السحب مفتوحاً فيرتد اللهب إلى أنبوب السحب.",
+   "text_en": "\"Two facing cylinders fire together because they reach the top together.\" There is a full turn between them.\n\n\"Number 1 is always at the front.\" In some engines it is at the rear.\n\n\"Two swapped leads only weaken the engine a little.\" The spark reaches a cylinder that is on another stroke, and the intake valve may be open, so the flame can go back into the intake pipe."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ترتيب الإشعال تسلسل أشواط القدرة بأرقام الأسطوانات. شكل عمود المرفق يجعل المتقابلين يتحركان معاً ويشتعلان وبينهما دورة، ويعطي دفعة كل نصف دورة. لم يبق للمحرك الرباعي المتقابل إلا 1-3-2-4 أو 1-4-2-3، والترقيم نفسه يختلف بين الصانعين. فارجع إلى دليل المحرك قبل أن تصل سلكاً، وتذكر أن رقم الموزّع دور لا مكان.",
+   "text_en": "The firing order is the sequence of power strokes by cylinder number. The shape of the crankshaft makes facing pistons move together and fire a full turn apart, and gives one push every half turn. That leaves a four-cylinder opposed engine only 1-3-2-4 or 1-4-2-3, and the numbering itself differs between makers. So go to the engine manual before you connect a lead, and remember that a distributor number is a turn, not a place."
+  }
+ ],
+ "key_terms": [
+  "firing_order",
+  "crank_throw",
+  "cylinder_numbering",
+  "crankshaft",
+  "four_stroke_cycle",
+  "power_stroke",
+  "distributor",
+  "ignition_harness",
+  "magneto",
+  "top_dead_center"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cylinder_assembly",
+  "crankshaft",
+  "connecting_rod",
+  "magnetos",
+  "ignition_harness",
+  "spark_plug",
+  "propeller"
+ ],
+ "cockpit": [
+  "ignition_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "الترتيب 1-3-2-4. إلى أي أسطوانة يذهب القطب 2 في الموزّع؟",
+   "q_en": "The order is 1-3-2-4. To which cylinder does distributor electrode 2 go?",
+   "choices_ar": [
+    "الأسطوانة 2",
+    "الأسطوانة 3",
+    "الأسطوانة 4",
+    "أي أسطوانة على اليسار"
+   ],
+   "choices_en": [
+    "Cylinder 2",
+    "Cylinder 3",
+    "Cylinder 4",
+    "Any cylinder on the left"
+   ],
+   "answer": 1,
+   "explain_ar": "القطب 2 للشرارة الثانية، والثانية في الترتيب هي الأسطوانة 3.",
+   "explain_en": "Electrode 2 is for the second spark, and the second in the order is cylinder 3."
+  },
+  {
+   "q_ar": "المكبسان 1 و2 متقابلان ووصلا إلى القمة معاً. 1 يشتعل الآن. ماذا يفعل 2؟",
+   "q_en": "Pistons 1 and 2 face each other and have reached the top together. 1 fires now. What is 2 doing?",
+   "choices_ar": [
+    "يشتعل أيضاً",
+    "في منتصف شوط السحب",
+    "ينهي شوط العادم ويبدأ السحب",
+    "واقف حتى تنتهي 1"
+   ],
+   "choices_en": [
+    "It fires too",
+    "It is in the middle of its intake stroke",
+    "It is ending exhaust and starting intake",
+    "It stands still until 1 has finished"
+   ],
+   "answer": 2,
+   "explain_ar": "بينهما دورة كاملة، أي نصف دورة العمل. فحين ينتهي انضغاط 1 ينتهي عادم 2.",
+   "explain_en": "They are one full turn apart, which is half a cycle. So when compression ends in 1, exhaust ends in 2."
+  },
+  {
+   "q_ar": "كم مرة تصل دفعة قدرة إلى عمود المرفق في محرك رباعي الأسطوانات؟",
+   "q_en": "How often does a power push reach the crankshaft of a four-cylinder engine?",
+   "choices_ar": [
+    "كل نصف دورة",
+    "كل دورة",
+    "كل دورتين",
+    "كل ربع دورة"
+   ],
+   "choices_en": [
+    "Every half turn",
+    "Every turn",
+    "Every two turns",
+    "Every quarter turn"
+   ],
+   "answer": 0,
+   "explain_ar": "أربع أسطوانات في دورتين: دفعتان في كل دورة.",
+   "explain_en": "Four cylinders in two turns: two pushes in every turn."
+  },
+  {
+   "q_ar": "طُلب منك نزع شمعة الأسطوانة 3 من محرك لم تعمل عليه من قبل. ما أول خطوة؟",
+   "q_en": "You are asked to take a plug out of cylinder 3 on an engine you have never worked on. What is the first step?",
+   "choices_ar": [
+    "تعد من الأمام",
+    "تعد من الخلف",
+    "تبدأ بالأسخن",
+    "تفتح مخطط الترقيم في دليل هذا المحرك"
+   ],
+   "choices_en": [
+    "Count from the front",
+    "Count from the rear",
+    "Start with the hottest one",
+    "Open the numbering diagram in the manual of this engine"
+   ],
+   "answer": 3,
+   "explain_ar": "بعض الصانعين يبدأ من الأمام وبعضهم من الخلف، فلا قاعدة تحفظها.",
+   "explain_en": "Some makers start at the front and some at the rear, so there is no rule to memorize."
+  },
+  {
+   "q_ar": "لماذا يتحرك المكبسان المتقابلان إلى الخارج معاً؟",
+   "q_en": "Why do two facing pistons move outward together?",
+   "choices_ar": [
+    "لأن الشرارة واحدة",
+    "لأن ثنيتيهما متعاكستان على العمود",
+    "لأن بينهما ذراع توصيل واحد",
+    "لأن عمود الكامات يدفعهما"
+   ],
+   "choices_en": [
+    "Because they share a spark",
+    "Because their throws point opposite ways on the shaft",
+    "Because one connecting rod joins them",
+    "Because the camshaft pushes them"
+   ],
+   "answer": 1,
+   "explain_ar": "ثنية تشير يميناً ومقابلتها تشير يساراً، فيبتعد كل مكبس في جهته، ويلغي أحدهما معظم اهتزاز الآخر.",
+   "explain_en": "One throw points right while the other points left, so each piston moves out on its own side, and one cancels most of the shaking of the other."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-15 and 1-16 (left and right, cylinder numbering, firing order, Figure 1-19)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-8 and 1-9 (four-throw crankshaft, Figure 1-7)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-6 (distributor numbers are the sparking order), p. 4-30 (finding compression with a thumb over the plug hole) and p. 4-33 (leads connected in firing order, continuity check)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-30 (firing at the wrong time and backfiring)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (horizontally opposed, four cylinder)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب الإشعال وترقيم الأسطوانات في محرك 172S",
+   "reason": "الكتاب يعطي ترتيبين للمحركات الرباعية المتقابلة ويقول إن الترقيم غير موحد. الرسم يتبع أحدهما، والترقيم من الأمام كما في E063 (وهو قيد التحقق هناك). يحتاج تأكيداً من دليل صانع المحرك"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

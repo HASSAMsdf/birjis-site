@@ -1,0 +1,310 @@
+{
+ "id": "E139",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 139,
+ "title_ar": "استخدام المالتيميتر بأمان",
+ "title_en": "Using a multimeter safely",
+ "ata": [
+  "24",
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يختار موضع الجهاز المناسب لكل سؤال: جهد أو تيار أو مقاومة.",
+  "أن يشرح لماذا يوصل مقياس الجهد على التوازي ومقياس التيار على التوالي.",
+  "أن يشرح لماذا لا تُقاس المقاومة إلا في دائرة ميتة وعلى قطعة معزولة.",
+  "أن يفصل مصدري الكهرباء في 172S ويتأكد بالقياس قبل أن يلمس الدائرة."
+ ],
+ "objectives_en": [
+  "Choose the right meter position for each question: voltage, current or resistance.",
+  "Explain why a voltmeter is connected in parallel and an ammeter in series.",
+  "Explain why resistance is measured only in a dead circuit and on an isolated part.",
+  "Remove both electrical sources of the 172S and confirm it by measurement before touching the circuit."
+ ],
+ "summary_ar": "جهاز واحد وثلاثة أسئلة: الجهد على جانبي القطعة، والتيار في وسط الطريق، والمقاومة في دائرة ميتة. لماذا يحترق الجهاز إن أخطأت الموضع، وكيف تقيس بأمان على سيسنا 172S التي فيها بطاريتان.",
+ "summary_en": "One meter and three questions: voltage across the part, current in the middle of the path, resistance in a dead circuit. Why the meter burns if you choose the wrong position, and how to measure safely on a Cessna 172S, which has two batteries.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "قست تيار مصباح في الورشة، ثم أردت أن تعرف جهد البطارية. وضعت الطرفين على القطبين: شرارة، ورائحة، وجهاز تالف. الطرفان في المكان الصحيح، والمقبض في المكان الخطأ.\n\nالمالتيميتر (Multimeter) جهاز واحد فيه ثلاثة أجهزة لا يشبه أحدها الآخر من الداخل. قبل أن تلمس الدائرة اسأل نفسك: ما سؤالي؟ جهد، أم تيار، أم مقاومة؟ فلكل سؤال موضع للمقبض، وطريقة وصل، وحالة للدائرة.",
+   "text_en": "You measured the current of a lamp in the shop, then you wanted to know the battery voltage. You put the leads on the two posts: a spark, a smell, and a ruined meter. The leads were in the right place, and the knob was in the wrong one.\n\nA multimeter is one unit that holds three meters, and inside they are nothing like each other. Before you touch the circuit, ask yourself: what is my question? Voltage, current or resistance? Each question has its own knob position, its own connection, and its own state of the circuit."
+  },
+  {
+   "type": "text",
+   "heading": "الجهد: على جانبي القطعة",
+   "heading_en": "Voltage: across the part",
+   "text": "الجهد فرق بين نقطتين، فلا تحتاج أن تقطع شيئاً. الدائرة تعمل، والجهاز على V للتيار المستمر (DC)، والطرفان على جانبي القطعة، أي على التوازي. الأحمر نحو الموجب والأسود نحو السالب.\n\nوالفولتميتر (Voltmeter) مقاومته الداخلية عالية جداً عن قصد. تخيله طريقاً ضيقاً بجانب الطريق الأصلي: لا يأخذ إلا تياراً لا يُذكر، فلا يغير ما جاء ليقيسه. والجهاز الرقمي أفضل في هذا من جهاز الإبرة القديم، لأن مقاومته أعلى.",
+   "text_en": "Voltage is a difference between two points, so you do not need to cut anything. The circuit is working, the meter is on V for direct current (DC), and the leads are on the two sides of the part, which means in parallel. Red goes toward the plus and black toward the minus.\n\nA voltmeter has a very high internal resistance on purpose. Picture a narrow lane beside the main road: it takes only a negligible current, so it does not change what it came to measure. A digital meter does this better than the old needle type, because its resistance is higher."
+  },
+  {
+   "type": "text",
+   "heading": "التيار: في وسط الطريق",
+   "heading_en": "Current: in the middle of the path",
+   "text": "التيار شيء يمر، ولا يعده الجهاز إلا إذا مر من خلاله. لذلك تفتح الدائرة وتُدخل الجهاز في الفتحة، على التوالي مع الحمل. الآن كل ما يمر في المصباح يمر في الجهاز أيضاً.\n\nوحتى لا يخنق الجهاز الدائرة يجب أن تكون مقاومته شبه معدومة، وهنا الخطر. ضع هذا الطريق المفتوح على قطبي مصدر فتكون قد صنعت قصراً بيدك: تيار هائل يمر في الجهاز، ولو كان المصدر بطارية صغيرة. القاعدة بلا استثناء: مقياس التيار (Ammeter) لا يوصل أبداً على جانبي مصدر، ولا على جانبي حمل يعمل.\n\nوتيار البطارية في 172S أكبر من أن يمر في شاشة. لذلك في وحدة توزيع الطاقة مقاومة صغيرة معروفة على الكابل الغليظ، اسمها مجزّئ التيار (Current shunt). الشاشة تقرأ هبوط الجهد عليها وتعرضه أمبيراً.",
+   "text_en": "Current is something that flows, and the meter can count it only if it flows through the meter. So you open the circuit and insert the meter in the gap, in series with the load. Now everything that flows in the lamp flows in the meter too.\n\nSo that the meter does not choke the circuit, its resistance must be almost nothing, and that is the danger. Put this open road across the two posts of a source and you have made a short circuit with your own hands: a huge current runs through the meter, even from a small battery. The rule has no exception: an ammeter is never connected across a source, nor across a working load.\n\nThe battery current in the 172S is too large to pass through a display. So the power distribution module has a small known resistance in the thick cable, named a current shunt. The display reads the voltage drop across it and shows it as amperes."
+  },
+  {
+   "type": "text",
+   "heading": "المقاومة: دائرة ميتة وقطعة وحدها",
+   "heading_en": "Resistance: a dead circuit and a part on its own",
+   "text": "تُقاس المقاومة في دائرة ميتة، أي مفصولة عن كل مصدر كهرباء. على موضع Ω ينقلب الدور: الجهاز نفسه هو المصدر. في داخله بطارية صغيرة تدفع تياراً ضعيفاً في القطعة، ومنه يعرف المقاومة. فلو كان في الدائرة مصدر آخر دفع تياره في الجهاز، فيتلف أو يعطيك رقماً لا معنى له.\n\nوالميتة وحدها لا تكفي. افصل طرفاً من القطعة أيضاً، لأن التيار الضعيف سيلف من خلال جيرانها. خذ المثال الذي تراه في الرسم: ثلاثة أحمال متساوية على التوازي، كل واحد {{fact:ex.par_r}}. قِس واحداً منها وهو في مكانه فتقرأ {{fact:ex.par_rt}}، أي الثلث. ولو كان مقطوعاً لقرأت نصف قيمته بدل ما لا نهاية، فتظنه سليماً. وأصابعك على الرأسين المعدنيين طريق جانبي أيضاً.\n\nوأكثر ما نستعمل هذا الموضع لسؤال أبسط: هل السلك متصل من أوله إلى آخره؟ هذا فحص الاستمرارية (Continuity check). قرب الصفر يعني متصلاً، وما لا نهاية يعني مقطوعاً.",
+   "text_en": "Resistance is measured in a dead circuit, one that is disconnected from every electrical source. On the Ω position the roles are reversed: the meter itself is the source. A small battery inside pushes a weak current through the part, and from it the meter knows the resistance. If the circuit had another source, it would push its own current into the meter, which would be damaged or give you a meaningless number.\n\nDead is not enough on its own. Also disconnect one end of the part, because the weak current will go around through its neighbors. Take the example you see in the picture: three equal loads in parallel, {{fact:ex.par_r}} each. Measure one of them in place and you read {{fact:ex.par_rt}}, a third of it. If it were open you would read half its value instead of infinity, and think it good. Your fingers on the two metal tips are a side path too.\n\nMost often we use this position for a simpler question: is the wire connected from one end to the other? This is a continuity check. Near zero means connected, and infinity means broken."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "meter_positions",
+   "caption": "جهاز واحد، ثلاثة أسئلة، وخطأ واحد يتلفه",
+   "caption_en": "One meter, three questions, and the one mistake that damages it",
+   "steps": [
+    {
+     "at": 0,
+     "text": "موضع V والدائرة تعمل: الطرفان على جانبي الحمل الثالث. يقرأ جهد المصدر، ولا يأخذ من التيار شيئاً يُذكر.",
+     "text_en": "V position, circuit working: the leads are on the two sides of the third load. It reads the source voltage and takes next to no current."
+    },
+    {
+     "at": 0.2,
+     "text": "موضع A: تفتح الفرع وتُدخل الجهاز في الفتحة. كل تيار هذا الحمل يمر الآن في الجهاز.",
+     "text_en": "A position: you open the branch and insert the meter in the gap. All the current of this load now flows through the meter."
+    },
+    {
+     "at": 0.42,
+     "text": "الخطأ: ما زال على A والطرفان على قطبي المصدر. طريق بلا مقاومة تقريباً، فيندفع تيار هائل ويتلف الجهاز.",
+     "text_en": "The mistake: still on A, with the leads on the two poles of the source. It is a path of almost no resistance, so a huge current rushes in and damages the meter."
+    },
+    {
+     "at": 0.62,
+     "text": "موضع Ω: المصدر مفصول، والجهاز يدفع تياره هو. لكن الحمل في مكانه، فيلف التيار من جيرانه وتخدعك القراءة.",
+     "text_en": "Ω position: the source is removed and the meter pushes its own current. But the load is still in place, so the current goes around through its neighbors and the reading fools you."
+    },
+    {
+     "at": 0.82,
+     "text": "تفصل طرفاً من الحمل فلا يبقى للتيار إلا طريقه. هذه مقاومة الحمل وحده.",
+     "text_en": "You free one end of the load, so the current has only that path left. This is the resistance of the load alone."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تلمس الدائرة",
+   "title_en": "Before you touch the circuit",
+   "items": [
+    "سمِّ السؤال بصوت مسموع: جهد أم تيار أم مقاومة. ثم حرّك المقبض.",
+    "للجهد: اختر المستمر (DC) لدوائر البطارية، والمتناوب (AC) لغيرها. الجهاز على النوع الخطأ يعطي قراءة لا تعني شيئاً.",
+    "لا تعرف المقدار؟ ابدأ من أكبر مدى وانزل.",
+    "ضع الأسود في المقبس السالب والأحمر في المقبس الذي يحدده دليل الجهاز لسؤالك.",
+    "للمقاومة: افصل المصادر، وتأكد على موضع V أن الجهد صفر، ثم انتقل إلى Ω. والمس الطرفين ببعضهما أولاً: يجب أن تقرأ صفراً تقريباً.",
+    "بعد أن تنتهي أعد الطرف الأحمر إلى مقبس الجهد والمقبض إلى أعلى مدى للجهد، حتى لا يبدأ القياس التالي بالخطأ الذي بدأنا به."
+   ],
+   "items_en": [
+    "Say the question out loud: voltage, current or resistance. Then move the knob.",
+    "For voltage: choose direct (DC) for battery circuits and alternating (AC) for the others. A meter on the wrong type gives a reading that means nothing.",
+    "You do not know the size? Start at the highest range and come down.",
+    "Put the black lead in the negative jack and the red one in the jack that the meter's manual gives for your question.",
+    "For resistance: remove the sources, confirm on V that the voltage is zero, then go to Ω. Touch the leads together first: you should read about zero.",
+    "When you finish, put the red lead back in the voltage jack and turn the knob back to the highest voltage range, so that the next measurement does not begin with the mistake that opened this lesson."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "مصدران في 172S، لا مصدر واحد",
+   "title_en": "Two sources in the 172S, not one",
+   "text": "إطفاء المفتاح الرئيسي لا يجعل كل شيء ميتاً. في طائرات G1000 بطارية احتياطية تغذي الناقل الأساسي إذا كان مفتاحها على ARM. والمربط الغليظ للبطارية الرئيسية يبقى حياً قبل مرحّلها، كما في E138. افصل المصدرين بطريقة دليل الصيانة، ثم صدّق الفولتميتر لا المفتاح. وانزع الخاتم والساعة، ولا تقطع دائرة فيها تيار قرب أبخرة وقود: كل فتح قد يصنع شرارة.",
+   "text_en": "Turning the master switch off does not make everything dead. G1000 airplanes have a standby battery that feeds the essential bus when its switch is at ARM. And the thick terminal of the main battery stays live before its contactor, as in E138. Disconnect both sources in the way the maintenance manual gives, then believe the voltmeter and not the switch. Take off your ring and watch, and do not break a circuit that carries current near fuel vapors: every opening may make a spark."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ضوءا الهبوط والدرج، دائرة سهلة للتدريب، والبطارية، ووحدة توزيع الطاقة حيث مجزّئ التيار",
+   "label_en": "Show on the airplane: the landing and taxi lights, an easy circuit to practice on, the battery, and the power distribution module with the current shunt",
+   "parts": [
+    "landing_taxi_lights",
+    "battery",
+    "power_distribution_jbox"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الجهد وتيار البطاريتين في شريط مؤشرات المحرك، والمفتاح الرئيسي، ومفتاح البطارية الاحتياطية",
+   "label_en": "Show in the cockpit: the voltage and both battery currents on the engine strip, the master switch, and the standby battery switch",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "master_switch",
+    "stby_batt_switch"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "تريد أن تعرف هل فتيل مصباح مقطوع. أي موضع تختار، وماذا تفعل بالدائرة قبله؟",
+   "q_en": "You want to know whether the filament of a lamp is broken. Which position do you choose, and what do you do to the circuit first?",
+   "a_ar": "موضع Ω. تفصل المصدر، وتنزع المصباح أو طرفاً منه، ثم تضع الطرفين على مربطيه. مقاومة محددة تعني فتيلاً سليماً، وما لا نهاية تعني فتيلاً مقطوعاً. وهناك طريق آخر على موضع V والدائرة تعمل، شرحناه في E130.",
+   "a_en": "The Ω position. You remove the source, take out the lamp or free one end of it, then put the leads on its two terminals. A definite resistance means a good filament, and infinity means a broken one. There is another way on the V position with the circuit working, which we explained in E130."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«أقيس تيار الناقل بوضع الجهاز بينه وبين الهيكل.» هذا قصر على الناقل كله. مكان مقياس التيار داخل فرع واحد، والفرع يحتاج أن يُفتح.\n\n«قرأت صفراً على موضع V، فالسلك سليم.» صفر الجهد قد يعني أن المصدر غير موصول أصلاً. الاستمرارية سؤال آخر وموضع آخر.\n\n«الرقم يتغير وأنا أقيس، فالقطعة تالفة.» قد تكون أصابعك على الرأسين، أو فرع آخر ما زال موصولاً.",
+   "text_en": "\"I measure the bus current by putting the meter between the bus and the airframe.\" That is a short across the whole bus. The place of an ammeter is inside one branch, and the branch has to be opened.\n\n\"I read zero on the V position, so the wire is good.\" Zero volts may mean that the source is not connected at all. Continuity is another question and another position.\n\n\"The number changes while I measure, so the part is bad.\" Your fingers may be on the tips, or another branch may still be connected."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الجهد على جانبي القطعة والدائرة تعمل. التيار في فتحة داخل الدائرة، ولا يوضع مقياسه على مصدر أبداً. والمقاومة على قطعة وحدها في دائرة ميتة، لأن الجهاز عندها هو المصدر. سمِّ سؤالك، ثم المقبض، ثم الطرفين. وبهذه المواضع الثلاثة ستصيد في E140 ثلاثة أعطال: القطع والقصر والتماس مع الهيكل.",
+   "text_en": "Voltage is measured across a part while the circuit works. Current is measured in a gap inside the circuit, and its meter never goes across a source. Resistance is measured on a part on its own in a dead circuit, because then the meter is the source. Name your question, then the knob, then the leads. With these three positions you will hunt three faults in E140: the open, the short and the ground."
+  }
+ ],
+ "key_terms": [
+  "multimeter",
+  "voltmeter",
+  "ammeter",
+  "ohmmeter",
+  "continuity_test",
+  "current_shunt",
+  "voltage_drop",
+  "series_circuit",
+  "parallel_circuit",
+  "standby_battery",
+  "short_circuit"
+ ],
+ "facts_used": [
+  "ex.par_r",
+  "ex.par_rt",
+  "ex.par_v",
+  "ex.par_i"
+ ],
+ "parts": [
+  "landing_taxi_lights",
+  "battery",
+  "power_distribution_jbox"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "master_switch",
+  "stby_batt_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يوصل مقياس التيار على التوالي؟",
+   "q_en": "Why is an ammeter connected in series?",
+   "choices_ar": [
+    "لأن مقاومته عالية جداً",
+    "حتى يمر فيه التيار نفسه الذي يمر في الحمل",
+    "حتى لا نحتاج إلى فتح الدائرة",
+    "لأنه يحمل بطارية في داخله"
+   ],
+   "choices_en": [
+    "Because its resistance is very high",
+    "So that the same current that flows in the load flows through it",
+    "So that the circuit need not be opened",
+    "Because it has a battery inside"
+   ],
+   "answer": 1,
+   "explain_ar": "التيار واحد في كل نقطة من السلسلة، فإذا صار الجهاز حلقة فيها قرأ التيار كله. ومقاومته صغيرة حتى لا يغيره.",
+   "explain_en": "Current is the same at every point of a series circuit, so a meter that is a link in it reads all of it. Its resistance is small so that it does not change the current."
+  },
+  {
+   "q_ar": "الجهاز على موضع التيار، ووضعت طرفيه على قطبي البطارية. ماذا يحدث؟",
+   "q_en": "The meter is on the current position and you put its leads on the battery posts. What happens?",
+   "choices_ar": [
+    "يقرأ جهد البطارية",
+    "يقرأ صفراً لأن الدائرة مفتوحة",
+    "يشحن بطاريته الداخلية",
+    "يصير طريقاً شبه بلا مقاومة، فيمر تيار هائل يتلفه"
+   ],
+   "choices_en": [
+    "It reads the battery voltage",
+    "It reads zero because the circuit is open",
+    "It charges its internal battery",
+    "It becomes a path of almost no resistance, and a huge current damages it"
+   ],
+   "answer": 3,
+   "explain_ar": "مقياس التيار مصنوع بمقاومة شبه معدومة. وصله على مصدر هو قصر.",
+   "explain_en": "An ammeter is made with almost no resistance. Connecting it across a source is a short circuit."
+  },
+  {
+   "q_ar": "لماذا تفصل طرفاً من القطعة قبل قياس مقاومتها؟",
+   "q_en": "Why do you disconnect one end of a part before you measure its resistance?",
+   "choices_ar": [
+    "حتى لا يلف تيار الجهاز من خلال فروع أخرى",
+    "حتى تبرد القطعة",
+    "حتى يصير الجهد عليها كاملاً",
+    "لأن موضع Ω يحتاج تياراً متناوباً"
+   ],
+   "choices_en": [
+    "So that the meter's current cannot go around through other branches",
+    "So that the part cools down",
+    "So that the full voltage stands on it",
+    "Because the Ω position needs alternating current"
+   ],
+   "answer": 0,
+   "explain_ar": "أي طريق موازٍ يدخل في القراءة، وقد يخفي قطعاً كاملاً في القطعة.",
+   "explain_en": "Any parallel path enters the reading, and can hide a complete break in the part."
+  },
+  {
+   "q_ar": "أي وصف صحيح لقياس الجهد على مصباح يعمل؟",
+   "q_en": "Which description of measuring the voltage on a working lamp is right?",
+   "choices_ar": [
+    "نفتح الدائرة وندخل الجهاز فيها",
+    "نطفئ الدائرة ونضع الطرفين على المصباح",
+    "الدائرة تعمل، والطرفان على جانبي المصباح، والأحمر نحو الموجب",
+    "نضع الطرفين معاً على جهة واحدة من المصباح"
+   ],
+   "choices_en": [
+    "We open the circuit and insert the meter in it",
+    "We switch the circuit off and put the leads on the lamp",
+    "The circuit works, the leads are on the two sides of the lamp, and red is toward the plus",
+    "We put both leads on the same side of the lamp"
+   ],
+   "answer": 2,
+   "explain_ar": "الجهد فرق بين جانبين، ويظهر الهبوط على المصباح حين يمر فيه تيار.",
+   "explain_en": "Voltage is a difference between two sides, and the drop across the lamp appears when current flows in it."
+  },
+  {
+   "q_ar": "أطفأت المفتاح الرئيسي في 172S بلوحة G1000 وتريد فحص استمرارية سلك على الناقل الأساسي. ما الذي قد يبقي الدائرة حية؟",
+   "q_en": "You turned off the master switch in a G1000 172S and want to check the continuity of a wire on the essential bus. What may keep the circuit live?",
+   "choices_ar": [
+    "أضواء الملاحة",
+    "البطارية الاحتياطية ومفتاحها على ARM",
+    "المغناطيس (الماغنيتو)",
+    "مجزّئ التيار"
+   ],
+   "choices_en": [
+    "The navigation lights",
+    "The standby battery with its switch at ARM",
+    "The magneto",
+    "The current shunt"
+   ],
+   "answer": 1,
+   "explain_ar": "البطارية الاحتياطية مصدر مستقل يغذي الناقل الأساسي. قِس الجهد أولاً، ولا تكتفِ بالمفتاح.",
+   "explain_en": "The standby battery is an independent source that feeds the essential bus. Measure the voltage first, and do not rely on the switch."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-67 to 12-71 (meters; ammeter precautions; voltmeter connections and loading; ohmmeter)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-78 to 12-82 (multimeter, voltage, current, resistance and continuity measurement, Figure 12-170) and p. 12-85 (ohmmeter across an open branch)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43 to 7-50 (Figure 7-7, sheet 1: current shunt and ammeter; standby battery and its switch; volt and ammeter displays)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

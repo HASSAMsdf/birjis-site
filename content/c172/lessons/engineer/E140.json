@@ -1,0 +1,321 @@
+{
+ "id": "E140",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 140,
+ "title_ar": "القطع والقصر والتماس مع الهيكل",
+ "title_en": "Open, short and ground faults",
+ "ata": [
+  "24",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يعرّف القطع والقصر والتماس مع الهيكل ويصف أثر كل واحد على التيار والقاطع.",
+  "أن يشرح لماذا قد يفصل التماس قاطعاً، أو يغلق مرحّلاً، أو يسكت مغناطيساً، بحسب مكان السلك.",
+  "أن يختار أداة البحث: الفولتميتر للقطع، ومقياس المقاومة والطاقة مفصولة للقصر والتماس.",
+  "أن يفرق بالقياس بين قصر في الحمل وتماس في السلك."
+ ],
+ "objectives_en": [
+  "Define an open, a short and a short to ground, and describe what each does to the current and the breaker.",
+  "Explain why a ground may open a breaker, close a contactor or silence a magneto, depending on where the wire is.",
+  "Choose the search tool: a voltmeter for an open, an ohmmeter with power removed for a short or a ground.",
+  "Tell by measurement a short in the load from a ground on the wire."
+ ],
+ "summary_ar": "ضوء لا يعمل قد يخفي سلكاً مقطوعاً أو سلكاً يلمس الجناح. ثلاثة أعطال، وأثر كل واحد على التيار والقاطع والجهد، ولماذا يعطي العطل نفسه نتائج مختلفة في ثلاث دوائر من سيسنا 172S، وكيف تصل إلى موضعه.",
+ "summary_en": "A light that does not work may hide a broken wire or a wire touching the wing. Three faults, what each does to the current, the breaker and the voltage, why the same fault gives different results in three circuits of the Cessna 172S, and how to reach its place.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "ضوء الهبوط لا يعمل. قد يكون السلك مقطوعاً، وقد يكون السلك يلمس الجناح. في الحالتين الضوء مطفأ، لكن الحالة الأولى مزعجة والثانية قد تشعل حريقاً.\n\nكل أعطال الأسلاك تقريباً واحد من ثلاثة: قطع، أو قصر، أو تماس مع الهيكل. تعلم أن تسأل قبل أن تفك أي شيء: هل نقص التيار أم زاد؟ الجواب يخبرك بنوع العطل، ومن نوعه تعرف أداة البحث.",
+   "text_en": "The landing light does not work. The wire may be broken, or the wire may be touching the wing. In both cases the light is out, but the first is a nuisance and the second can start a fire.\n\nAlmost every wiring fault is one of three: an open, a short, or a short to ground. Learn to ask before you take anything apart: did the current fall or rise? The answer tells you the kind of fault, and the kind tells you how to search."
+  },
+  {
+   "type": "text",
+   "heading": "القطع: الطريق انتهى",
+   "heading_en": "The open: the path ends",
+   "text": "القطع (Open circuit) طريق انقطع في موضع ما: سلك مكسور داخل عازله، أو دبوس خرج من الموصل، أو فتيل احترق، أو نقاط مفتاح لا تصل. مقاومته ما لا نهاية، فالتيار صفر في الفرع كله.\n\nالقاطع لا يفصل، لأن لا شيء يمر فيه. والجهد يصل إلى موضع القطع ويقف: قبله جهد الناقل كاملاً، وبعده صفر. لذلك تصيده بالفولتميتر والدائرة تعمل، كما في E130، أو بفحص الاستمرارية بعد فصل الطاقة، كما في E139.",
+   "text_en": "An open circuit is a path that is cut somewhere: a wire broken inside its insulation, a pin that backed out of a connector, a burned filament, or switch contacts that do not connect. Its resistance is infinite, so the current is zero in the whole branch.\n\nThe breaker does not open, because nothing flows through it. The voltage reaches the break and stops: before it, the full bus voltage; after it, zero. So you hunt it with a voltmeter while the circuit is on, as in E130, or with a continuity check after removing power, as in E139."
+  },
+  {
+   "type": "text",
+   "heading": "القصر والتماس: طريق أقصر من الحمل",
+   "heading_en": "The short and the ground: a path shorter than the load",
+   "text": "القصر (Short circuit) وصلة لم يرسمها أحد، يمر منها التيار ويتخطى الحمل. مقاومة قليلة تعني تياراً كبيراً، فيسخن السلك حتى يفصل القاطع أو يذوب المصهر.\n\nوالتماس مع الهيكل (Short to ground) أكثر أنواعه خطراً. تذكر أن طائرتك تعيد التيار عبر معدن الهيكل، فكل ضلع وكل حافة وكل برغي طرف ثانٍ للبطارية ينتظر سلكاً عارياً. يكفي أن يحتك السلك بثقب بلا حلقة حماية، أو يخترق الحزمةَ برغي زينة أطول من اللازم، أو ينضغط سلك تحت غطاء أغلقته أنت.\n\nوهناك قصر قد لا يفصل قاطعاً: سلكان حيان في حزمة واحدة انكشفا وتلامسا. تشغّل ضوء الدرج فيضيء ضوء الهبوط معه. التيار هنا ما زال يمر في حمل، فلا يقفز كما في التماس، لكن دائرة صارت تأمر أخرى.",
+   "text_en": "A short circuit is a connection that nobody drew: the current goes through it and skips the load. Little resistance means a large current, so the wire heats until the breaker opens or the fuse melts.\n\nA short to ground is the most dangerous kind. Remember that your airplane returns the current through the metal airframe, so every rib, every edge and every screw is the other end of the battery, waiting for a bare wire. It is enough for a wire to rub in a hole that has lost its grommet, for a trim screw that is too long to go into the bundle, or for a wire to be pinched under a panel that you closed.\n\nAnd there is a short that may open no breaker: two live wires in one bundle lose their insulation and touch. You switch the taxi light on, and the landing light comes on with it. The current still goes through a load, so it does not leap as it does in a ground, but one circuit is now commanding another."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "three_faults",
+   "caption": "ثلاثة أعطال في سلك واحد: ماذا يفعل التيار، وماذا يفعل القاطع؟",
+   "caption_en": "Three faults in one wire: what does the current do, and what does the breaker do?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "السليم: يخرج التيار من الناقل ويمر بقاطع LAND إلى المصباح، ويعود عبر معدن الجناح.",
+     "text_en": "Sound: the current leaves the bus, passes the LAND breaker to the lamp, and returns through the metal of the wing."
+    },
+    {
+     "at": 0.19,
+     "text": "القطع: انكسر السلك بين ضلعين. التيار صفر، والمصباح مطفأ، والقاطع في مكانه لا يشعر بشيء.",
+     "text_en": "The open: the wire is broken between two ribs. The current is zero, the lamp is out, and the breaker stays in and notices nothing."
+    },
+    {
+     "at": 0.37,
+     "text": "القصر: دبوسان تلامسا في موصل المصباح. التيار يتخطى الفتيل فيكبر، ويفصل القاطع.",
+     "text_en": "The short: two pins touch in the lamp's plug. The current skips the filament and grows, and the breaker opens."
+    },
+    {
+     "at": 0.56,
+     "text": "التماس: احتك السلك بالضلع حتى ظهر نحاسه. الأثر نفسه في القمرة، والموضع آخر.",
+     "text_en": "The ground: the wire rubbed on a rib until its copper showed. The effect in the cockpit is the same; the place is not."
+    },
+    {
+     "at": 0.76,
+     "text": "كيف تفرق؟ افصل الطاقة وانزع الموصل، وقِس من السلك إلى الهيكل. ما زال قرب الصفر: السلك نفسه يلمس المعدن.",
+     "text_en": "How do you tell them apart? Remove power, pull the plug, and measure from the wire to the airframe. Still near zero: the wire itself touches metal."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "من قاطع مفصول إلى دليل",
+   "title_en": "From an open breaker to a clue",
+   "text": "قاطع فصل يقول لك: مر هنا تيار كبير. لا يقول لك أين. وإعادته مرة بعد مرة ترسل التيار نفسه إلى الموضع العاري نفسه، وتسخن سلكاً لا تراه. والعطل المتقطع (Intermittent fault) أخبث: يظهر مع الاهتزاز ويختفي في الورشة. اكتب متى ظهر، وأي مفتاح كان يعمل، وماذا كان يتحرك.",
+   "text_en": "An open breaker tells you: a large current passed here. It does not tell you where. Resetting it again and again sends the same current to the same bare spot and heats a wire you cannot see. An intermittent fault is worse: it shows up with vibration and disappears in the shop. Write down when it appeared, which switch was on, and what was moving."
+  },
+  {
+   "type": "text",
+   "heading": "العطل نفسه، ونتيجة أخرى",
+   "heading_en": "The same fault, another result",
+   "text": "لا تحفظ «التماس يفصل القاطع» قاعدة. النتيجة تتبع مكان السلك في الدائرة، وفي 172S ثلاثة أمثلة:\n\nسلك ضوء الهبوط، وهو بين القاطع والحمل. لمس الهيكل: تيار كبير وقاطع مفصول. انقطع: ضوء مطفأ.\n\nسلك ملف مرحّل البطارية إلى المفتاح الرئيسي، وهو بعد الملف على جهة الأرضي (E138). لمس الهيكل: ينغلق المرحّل وحده. انقطع: لا كهرباء من البطارية.\n\nالسلك الأرضي للمغناطيس (P-lead)، وعمله أن يُسكت الشرارة. لمس الهيكل: مغناطيس لا يشعل أبداً. انقطع: مغناطيس يشعل والمفتاح على OFF. وهنا القطع هو العطل القاتل، لا التماس.",
+   "text_en": "Do not memorize \"a ground opens the breaker\" as a rule. The result follows the place of the wire in the circuit, and the 172S gives three examples:\n\nThe landing light wire, which is between the breaker and the load. It touches the airframe: a large current and an open breaker. It breaks: the light is out.\n\nThe wire from the battery contactor's coil to the master switch, which comes after the coil on the ground side (E138). It touches the airframe: the contactor closes by itself. It breaks: no electricity from the battery.\n\nThe magneto ground lead (P-lead), whose job is to silence the spark. It touches the airframe: a magneto that never fires. It breaks: a magneto that fires with the switch at OFF. Here the open is the deadly fault, not the ground."
+  },
+  {
+   "type": "steps",
+   "title": "من العَرَض إلى الموضع",
+   "title_en": "From the symptom to the place",
+   "items": [
+    "اسأل عن القاطع: داخل أم مفصول؟ داخل والحمل ميت يشير إلى قطع. مفصول يشير إلى قصر أو تماس أو حمل زائد.",
+    "قطع: والدائرة تعمل، انقل طرف الفولتميتر الأحمر على الطريق من القاطع نحو الحمل، والأسود على معدن الهيكل. العطل بين آخر نقطة فيها جهد وأول نقطة بلا جهد.",
+    "قصر أو تماس: لا تبحث والطاقة موصولة. افصلها، واعزل السلك من طرفيه، وانزع موصل الحمل.",
+    "قِس من السلك إلى معدن الهيكل على Ω. ما لا نهاية: كان القصر في الحمل أو موصله. قرب الصفر: السلك نفسه يلمس الهيكل.",
+    "اتبع الحزمة بعينك إلى الأضلاع والثقوب والمشابك وكل موضع فُتح حديثاً. وحرّكها برفق وعينك على القراءة لتصيد العطل المتقطع.",
+    "بعد الإصلاح: أعد القياس نفسه قبل إعادة الطاقة، ثم شغّل الدائرة وجيرانها في الحزمة."
+   ],
+   "items_en": [
+    "Ask about the breaker: in or out? In with a dead load points to an open. Out points to a short, a ground or an overload.",
+    "Open: with the circuit on, move the red voltmeter lead along the path from the breaker toward the load, with the black one on the airframe. The fault is between the last point with voltage and the first without it.",
+    "Short or ground: do not search with power on. Remove it, isolate both ends of the wire, and unplug the load.",
+    "Measure from the wire to the airframe on Ω. Infinity: the short was in the load or its plug. Near zero: the wire itself touches the airframe.",
+    "Follow the bundle by eye to the ribs, holes, clamps and every place opened recently. Move it gently while you watch the reading, to catch an intermittent fault.",
+    "After the repair: repeat the same measurement before restoring power, then operate the circuit and its neighbors in the bundle."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ضوءا الهبوط والدرج في الجناح الأيسر، والجناح الذي يمر فيه السلك، ووحدة توزيع الطاقة",
+   "label_en": "Show on the airplane: the landing and taxi lights in the left wing, the wing the wire runs through, and the power distribution module",
+   "parts": [
+    "landing_taxi_lights",
+    "wing",
+    "power_distribution_jbox"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: قواطع الناقلين الكهربائيين، ومفاتيح الأضواء، ومفتاح الإشعال",
+   "label_en": "Show in the cockpit: the breakers of the two electrical buses, the light switches, and the ignition switch",
+   "panel": "nxi",
+   "hotspots": [
+    "cb_bus1",
+    "cb_bus2",
+    "electrical_switches",
+    "ignition_switch"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "قاطع ضوء الهبوط يفصل كلما شغلت المفتاح. نزعت موصل المصباح وقست من سلك التغذية إلى الهيكل والطاقة مفصولة: ما لا نهاية. أين العطل؟",
+   "q_en": "The landing light breaker opens every time you turn on the switch. You unplug the lamp and measure from the feed wire to the airframe with power removed: infinity. Where is the fault?",
+   "a_ar": "في المصباح أو في موصله. السلك وحده معزول عن الهيكل، والقصر اختفى حين نزعت الموصل. لو بقيت القراءة قرب الصفر لكان السلك هو الذي يلمس المعدن على طول الجناح.",
+   "a_en": "In the lamp or its plug. The wire alone is insulated from the airframe, and the short disappeared when you pulled the plug. If the reading had stayed near zero, the wire itself would be touching metal somewhere along the wing."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«القاطع لم يفصل، فلا يوجد قصر.» سلكان حيان يتلامسان قد لا يفصلان شيئاً، وتماس على جهة الأرضي قد يشغّل بدل أن يفصل.\n\n«قرأت مقاومة قليلة إلى الهيكل، فهو تماس.» قد تكون قرأت الحمل نفسه، فطرفه الثاني مؤرض. اعزل قبل أن تحكم.\n\n«الأسلاك سليمة، لأن العطل اختفى حين فتحت الغطاء.» الغطاء نفسه ربما كان يضغط السلك.",
+   "text_en": "\"The breaker did not open, so there is no short.\" Two live wires that touch may open nothing, and a ground on the ground side may switch something on instead of off.\n\n\"I read a low resistance to the airframe, so it is a ground.\" You may have read the load itself, because its other end is grounded. Isolate before you judge.\n\n\"The wires are good, because the fault went away when I opened the panel.\" The panel itself may have been pinching the wire."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القطع يوقف التيار ولا يفصل قاطعاً، والجهد يقف عنده. القصر يتخطى الحمل، والتماس مع الهيكل أخطره لأن الهيكل كله طرف ثانٍ. لكن النتيجة تتبع مكان السلك: تماس يفصل قاطعاً هنا، ويغلق مرحّلاً هناك، ويسكت مغناطيساً في مكان ثالث. اسأل عن القاطع أولاً، وابحث عن القطع بالفولتميتر، وعن التماس بمقياس المقاومة والطاقة مفصولة.",
+   "text_en": "An open stops the current and opens no breaker, and the voltage stops at it. A short skips the load, and a short to ground is the most dangerous one, because the whole airframe is the other end. But the result follows the place of the wire: a ground opens a breaker here, closes a contactor there, and silences a magneto in a third place. Ask about the breaker first, hunt an open with a voltmeter, and hunt a ground with an ohmmeter and the power removed."
+  }
+ ],
+ "key_terms": [
+  "open_circuit",
+  "short_circuit",
+  "ground_fault",
+  "intermittent_fault",
+  "circuit_breaker",
+  "wire_bundle",
+  "wire_chafing",
+  "voltmeter",
+  "ohmmeter",
+  "continuity_test",
+  "p_lead",
+  "hot_magneto"
+ ],
+ "facts_used": [],
+ "parts": [
+  "landing_taxi_lights",
+  "wing",
+  "power_distribution_jbox",
+  "battery"
+ ],
+ "cockpit": [
+  "cb_bus1",
+  "cb_bus2",
+  "electrical_switches",
+  "ignition_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "الحمل لا يعمل، والقاطع في مكانه، ومقياس التيار في الفرع يقرأ صفراً والمفتاح على ON. ما نوع العطل؟",
+   "q_en": "The load does not work, the breaker is in, and an ammeter in the branch reads zero with the switch ON. What kind of fault is it?",
+   "choices_ar": [
+    "تماس مع الهيكل قبل الحمل",
+    "قصر على طرفي الحمل",
+    "قطع في الفرع",
+    "حمل زائد"
+   ],
+   "choices_en": [
+    "A ground before the load",
+    "A short across the load",
+    "An open in the branch",
+    "An overload"
+   ],
+   "answer": 2,
+   "explain_ar": "لا تيار يعني أن الطريق انتهى. القصر والتماس والحمل الزائد كلها تزيد التيار.",
+   "explain_en": "No current means the path has ended. A short, a ground and an overload all raise the current."
+  },
+  {
+   "q_ar": "لماذا يُعد التماس مع الهيكل أسهل حدوثاً في طائرة تعيد التيار عبر الهيكل؟",
+   "q_en": "Why is a short to ground so easy in an airplane that returns its current through the airframe?",
+   "choices_ar": [
+    "لأن كل معدن فيها هو الطرف الثاني للمصدر",
+    "لأن جهد الهيكل أعلى من جهد الناقل",
+    "لأن الأسلاك فيها بلا عازل",
+    "لأن الهيكل لا يوصل التيار"
+   ],
+   "choices_en": [
+    "Because all its metal is the other end of the source",
+    "Because the airframe is at a higher voltage than the bus",
+    "Because its wires have no insulation",
+    "Because the airframe does not conduct"
+   ],
+   "answer": 0,
+   "explain_ar": "سلك عارٍ يحتاج نقطة معدن واحدة ليكمل الدائرة من دون الحمل، والمعدن حوله في كل مكان.",
+   "explain_en": "A bare wire needs only one point of metal to complete the circuit without the load, and metal is all around it."
+  },
+  {
+   "q_ar": "السلك الأرضي للمغناطيس انقطع. ما النتيجة؟",
+   "q_en": "The magneto ground lead (P-lead) is broken. What is the result?",
+   "choices_ar": [
+    "يفصل قاطع الإشعال",
+    "لا يعطي المغناطيس شرارة",
+    "تضعف البطارية",
+    "يبقى المغناطيس قادراً على الإشعال والمفتاح على OFF"
+   ],
+   "choices_en": [
+    "The ignition breaker opens",
+    "The magneto gives no spark",
+    "The battery runs down",
+    "The magneto can still fire with the switch at OFF"
+   ],
+   "answer": 3,
+   "explain_ar": "عمل هذا السلك هو الإسكات. فإذا انقطع لم يعد المفتاح يصل إلى المغناطيس.",
+   "explain_en": "The job of this wire is to silence it. Once it is broken, the switch no longer reaches the magneto."
+  },
+  {
+   "q_ar": "تشغّل ضوء الدرج فيضيء ضوء الهبوط أيضاً، والقاطعان في مكانهما. ما الأرجح؟",
+   "q_en": "You switch on the taxi light and the landing light comes on too, with both breakers in. What is most likely?",
+   "choices_ar": [
+    "قطع في سلك ضوء الهبوط",
+    "سلكان حيان تلامسا في الحزمة",
+    "تماس سلك الدرج مع الهيكل",
+    "البطارية ضعيفة"
+   ],
+   "choices_en": [
+    "An open in the landing light wire",
+    "Two feed wires touch each other in the bundle",
+    "The taxi wire is shorted to the airframe",
+    "The battery is weak"
+   ],
+   "answer": 1,
+   "explain_ar": "القصر بين دائرتين يعطي جهد إحداهما للأخرى. التيار ما زال يمر في المصباحين، فلا يقفز كما في التماس مع الهيكل.",
+   "explain_en": "A short between two circuits gives the voltage of one to the other. The current still goes through the two lamps, so it does not leap as it does in a short to ground."
+  },
+  {
+   "q_ar": "تبحث عن تماس مع الهيكل في سلك. أي تجهيز صحيح؟",
+   "q_en": "You are looking for a ground on a wire. Which preparation is right?",
+   "choices_ar": [
+    "أعد القاطع وقِس الجهد على طول السلك",
+    "افصل الطاقة، واعزل السلك من طرفيه، ثم قِس المقاومة إلى الهيكل",
+    "أبقِ الحمل موصولاً ثم قِس المقاومة إلى الهيكل",
+    "ضع مقياس التيار بين السلك والهيكل"
+   ],
+   "choices_en": [
+    "Reset the breaker and measure voltage along the wire",
+    "Remove power, isolate both ends of the wire, then measure resistance to the airframe",
+    "Leave the load connected, then measure resistance to the airframe",
+    "Put an ammeter between the wire and the airframe"
+   ],
+   "answer": 1,
+   "explain_ar": "والحمل موصول تقرأ مقاومته هو إلى الهيكل، والطاقة الموصولة تتلف مقياس المقاومة.",
+   "explain_en": "With the load connected you read its own resistance to the airframe, and live power damages the ohmmeter."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-78 to 12-79 (short circuit, open circuit and continuity defined)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-82 to 12-86 (troubleshooting opens and shorts, causes of shorts, Figures 12-174 to 12-186)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-46 (opens, shorts and short to ground)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-9 (the OFF position grounds the primary circuit; in ON the switch has no effect on it, Figures 4-15 and 4-16)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-85 (power return through the airframe structure)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-44 to 7-46 (Figure 7-7: landing light breaker, master switch and battery contactor)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

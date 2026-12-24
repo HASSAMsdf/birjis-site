@@ -1,0 +1,326 @@
+{
+ "id": "E138",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 138,
+ "title_ar": "المرحلات والقواطع التلامسية والملفات اللولبية",
+ "title_en": "Relays, contactors and solenoids",
+ "ata": [
+  "24",
+  "80"
+ ],
+ "level": "beginner",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يميز بين المرحّل والملف اللولبي والقاطع التلامسي ويعرف لماذا تتبادل الكتب أسماءها.",
+  "أن يفرق بين دائرة الملف ودائرة النقاط، وبين المفتوح في العادة والمغلق في العادة.",
+  "أن يتتبع في 172S من يأمر مرحّل البطارية ثم مرحّل البادئ، ومن أي جهة يُعطى كل أمر.",
+  "أن يستدل من الطقة والصمت والاصطكاك على مكان العطل."
+ ],
+ "objectives_en": [
+  "Tell a relay, a solenoid and a contactor apart, and say why the books exchange their names.",
+  "Separate the coil circuit from the contact circuit, and normally open from normally closed.",
+  "Trace in the 172S what orders the battery contactor and then the starter contactor, and from which side each order is given.",
+  "Use a clunk, silence or chatter to place the fault."
+ ],
+ "summary_ar": "إصبعك يحرك تياراً صغيراً، فينغلق تيار كبير بعيداً عنك. المرحّل والقاطع التلامسي والملف اللولبي، ومن يأمر من في سلسلة البطارية والبادئ في سيسنا 172S، ولماذا يصطك المرحّل حين تضعف البطارية.",
+ "summary_en": "Your finger moves a small current and a large one closes far away from you. The relay, the contactor and the solenoid, who orders whom in the battery and starter chain of the Cessna 172S, and why a contactor chatters when the battery is weak.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "ترفع مفتاح BAT فتضيء الشاشة أمامك، وتدير مفتاح الإشعال فتدور المروحة. إصبعك في الحالتين لم يقترب من التيار الكبير. بينك وبينه قطعة صغيرة داخل علبة على الجدار الناري، تنفّذ أمرك من بعيد.\n\nوحين لا يدور البادئ يسأل المبتدئ: البطارية أم البادئ؟ وينسى القطع التي بينهما. من يعرف من يأمر من في هذه السلسلة يحدد مكان العطل من صوت واحد، أو من غيابه.",
+   "text_en": "You put the BAT switch up and the display in front of you lights; you turn the ignition key and the propeller turns. In both cases your finger never came near the large current. Between you and it is a small part, inside a box on the firewall, that carries out your order from a distance.\n\nWhen the starter does not turn, the beginner asks: the battery or the starter? He forgets the parts in between. Whoever knows who gives orders to whom in this chain can place the fault from one sound, or from its absence."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أسماء لفكرة واحدة",
+   "heading_en": "Three names for one idea",
+   "text": "المرحّل (Relay) مفتاح يحركه مغناطيس كهربائي بدل الإصبع: تيار صغير في ملفه يغلق نقاطاً تمرر تياراً كبيراً. قلبه الحديدي ثابت، والذي يتحرك ذراع خفيف يحمل النقاط.\n\nوالملف اللولبي (Solenoid) الذي رأيته في E133 قلبه هو الذي يتحرك. وقد يحرك آلة، أو يسحب قرصاً يغلق نقاطاً غليظة كما ترى في الرسم.\n\nوالقاطع التلامسي (Contactor) اسم للنوع القوي الذي يصل التيارات الكبيرة ويفصلها، مثل تيار البطارية.\n\nلا تتعب في التفريق على المخططات: كتب الصيانة نفسها تستعمل الأسماء الثلاثة للشيء نفسه. ونحن نقول في كل الدروس «مرحّل البطارية» و«مرحّل البادئ».",
+   "text_en": "A relay is a switch moved by an electromagnet instead of a finger: a small current in its coil closes contacts that pass a large current. Its iron core is fixed, and what moves is a light arm that carries the contacts.\n\nIn the solenoid that you saw in E133 it is the core that moves. It can move a mechanism, or pull a disc that closes heavy contacts, as you see in the picture.\n\nContactor is a name for the strong type that connects and disconnects large currents, such as the battery current.\n\nDo not struggle to tell them apart on diagrams: the maintenance books themselves use the three names for the same thing. In all our lessons we say \"battery contactor\" and \"starter contactor\"."
+  },
+  {
+   "type": "text",
+   "heading": "دائرتان لا تلتقيان",
+   "heading_en": "Two circuits that never meet",
+   "text": "في كل مرحّل دائرتان. دائرة الملف رفيعة وتحمل الأمر. ودائرة النقاط غليظة وتحمل العمل. لا سلك بينهما في الداخل: الذي يربطهما مجال مغناطيسي وحركة. لذلك تعرف مرابط المرحّل الكبير من النظر: مربطان رفيعان للملف، ومربطان غليظان للنقاط.\n\nويُسمى وضع النقاط من حالتها والملف بلا تيار. النقاط المفتوحة في العادة (Normally open, NO) تنغلق حين يأتي الأمر. والنقاط المغلقة في العادة (Normally closed, NC) تنفتح حين يأتي. وبعض المرحّلات فيها الاثنان حول ذراع مشترك (Common) ينتقل من واحد إلى الآخر، ويعيده نابض حين ينقطع تيار الملف.\n\nالمرحّلات الأربعة الكبيرة في مخطط 172S من النوع المفتوح في العادة. فإذا انقطع سلك الأمر بقيت الدائرة مفصولة.",
+   "text_en": "Every relay has two circuits. The coil circuit is thin and carries the order. The contact circuit is thick and carries the work. There is no wire between them inside: what links them is a magnetic field and a movement. So you can tell the terminals of a large relay by eye: two thin ones for the coil and two thick ones for the contacts.\n\nContacts are named after their state while the coil has no current. Normally open (NO) contacts close when the order comes. Normally closed (NC) contacts open when it comes. Some relays have both around a common arm that moves from one to the other, and a spring returns it when the coil current stops.\n\nThe four large relays in the 172S diagram are of the normally open type. So if the order wire breaks, the circuit stays disconnected."
+  },
+  {
+   "type": "text",
+   "heading": "في 172S: من يأمر من؟",
+   "heading_en": "In the 172S: who orders whom?",
+   "text": "في وحدة توزيع الطاقة (J-box) على الجدار الناري أربعة: مرحّل البطارية، ومرحّل البادئ، ومرحّل المولد، ومرحّل الطاقة الخارجية. نتتبع منها الأول والثاني، لأن مرحّل البادئ لا يعمل قبل مرحّل البطارية.\n\nملف مرحّل البطارية يأخذ الموجب من البطارية مباشرة، قبل النقاط، وإلا لما استيقظت طائرة نائمة. وطرفه الآخر ينتظر الأرضي. نصف BAT من المفتاح الرئيسي هو الذي يصله بمعدن الهيكل. فأنت هنا لا ترسل كهرباء، بل تفتح لها طريق العودة.\n\nوملف مرحّل البادئ بالعكس: طرف منه مؤرض دائماً، ومفتاح الإشعال يعطيه الموجب في موقع START. وهذا الموجب يأتي من قاطع اسمه WARN على ناقل التغذية المتبادلة في طائرات G1000. والمربط الغليظ لمرحّل البادئ يأتي بعد نقاط مرحّل البطارية.\n\nالنتيجة سلسلة: بلا BAT لا جهد على الناقلين الرئيسيين ولا على ناقل التغذية المتبادلة، فلا موجب عند المفتاح، ولا تيار غليظ عند مرحّل البادئ. وقاطع WARN مفصول يكفي وحده ليسكت البادئ والبطارية ممتلئة.",
+   "text_en": "There are four in the power distribution module (J-box) on the firewall: the battery contactor, the starter contactor, the alternator relay and the external power relay. We follow the first two, because the starter contactor cannot work before the battery contactor.\n\nThe coil of the battery contactor takes its plus straight from the battery, before the contacts; otherwise nothing could wake a sleeping airplane. Its other end waits for the ground. The BAT half of the master switch is what connects it to the metal of the airframe. So here you do not send electricity, you open its way back.\n\nThe coil of the starter contactor is the opposite: one end is always grounded, and the ignition switch gives it the plus in the START position. In G1000 airplanes this plus comes from a breaker named WARN on the crossfeed bus. And the thick terminal of the starter contactor comes after the contacts of the battery contactor.\n\nThe result is a chain: without BAT there is no voltage on the two primary buses or on the crossfeed bus, so no plus at the key and no thick current at the starter contactor. And an open WARN breaker is enough on its own to silence the starter while the battery is full."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "relay_chain",
+   "caption": "مرحّلان على التوالي في الأوامر: الثاني ينتظر الأول",
+   "caption_en": "Two contactors that wait for each other: the second needs the first",
+   "steps": [
+    {
+     "at": 0,
+     "text": "كل شيء مطفأ. البطارية تصل إلى النقاط المفتوحة وتقف. وملف المرحّل الأول فيه الموجب، ولا طريق له إلى الهيكل.",
+     "text_en": "Everything is off. The battery reaches the open contacts and stops. The first coil has its plus but no way to the airframe."
+    },
+    {
+     "at": 0.165,
+     "text": "ترفع BAT فيجد الملف طريقه إلى الهيكل، فيسحب القلب والقرص معه، وتنغلق النقاط. الآن يصل الجهد إلى قاطع WARN والمفتاح.",
+     "text_en": "You put BAT up and the coil finds its way to the airframe: it pulls in the core with its disc, and the contacts close. Now the voltage reaches the WARN breaker and the key."
+    },
+    {
+     "at": 0.39,
+     "text": "تدير المفتاح إلى START فيصل الموجب إلى الملف الثاني، ويمر التيار الكبير في المرحّلين إلى البادئ.",
+     "text_en": "You turn the key to START: the plus reaches the second coil, and the large current runs through both contactors to the starter."
+    },
+    {
+     "at": 0.6,
+     "text": "تترك المفتاح فيختفي المجال، ويفتح النابض نقاط المرحّل الثاني وحده.",
+     "text_en": "You let go of the key: the field disappears, and the spring opens the second contactor alone."
+    },
+    {
+     "at": 0.7,
+     "text": "بطارية ضعيفة: يسحب الملف الثاني، فينهار الجهد تحت حد إمساكه، فتنفتح النقاط بقوس، ثم يعود الجهد وتتكرر القصة.",
+     "text_en": "A weak battery: the second coil pulls in, the voltage collapses below its holding limit, the contacts open with an arc, then the voltage returns and it all repeats."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "سحب ثم إمساك",
+   "heading_en": "Pull in, then hold",
+   "text": "ملف المرحّل يحتاج جهداً كافياً ليسحب، ويحتاج جهداً أقل ليمسك. خذ بطارية ضعيفة: جهدها وهي بلا حمل يكفي ليسحب المرحّل. تنطبق النقاط، فيندفع تيار البادئ الكبير، وينهار الجهد تحت حد الإمساك، فيفلت النابض النقاط. ينقطع التيار فيعود الجهد، فيسحب الملف من جديد.\n\nهذا هو الاصطكاك (Relay chatter): طقطقة سريعة والمروحة واقفة. وفي كل فتحة يقفز قوس كهربائي بين النقاط فيحرقها. العيب في البطارية أو في وصلة، لكن الإصرار على المفتاح يصنع عيباً ثانياً في المرحّل.",
+   "text_en": "A relay coil needs enough voltage to pull in, and less voltage to hold. Take a weak battery: its voltage with no load is enough to pull the contactor in. The contacts close, the large starter current rushes through, the voltage collapses below the holding limit, and the spring lets the contacts go. The current stops, the voltage returns, and the coil pulls in again.\n\nThis is relay chatter: rapid clicking with the propeller standing still. At every opening an arc jumps between the contacts and burns them. The fault is in the battery or a connection, but insisting on the key makes a second fault in the contactor."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المفتاح مطفأ والمربط حي",
+   "title_en": "The switch is off and the terminal is live",
+   "text": "المربط الغليظ الذي يصل البطارية بمرحّلها يبقى على جهد البطارية والمفتاح الرئيسي مطفأ، لأن المفتاح يفتح ما بعده لا ما قبله. مفتاح ربط يلمس هذا المربط ومعدن الهيكل معاً يصنع قصراً على البطارية كلها. قبل أي عمل في العلبة افصل البطارية بالطريقة التي يحددها دليل الصيانة.",
+   "text_en": "The thick terminal that joins the battery to its contactor stays at battery voltage with the master switch off, because the switch opens what comes after it, not what comes before. A wrench that touches this terminal and the airframe together puts a short across the whole battery. Before any work in the box, disconnect the battery in the way the maintenance manual specifies."
+  },
+  {
+   "type": "steps",
+   "title": "مرحّل لا ينفّذ الأمر",
+   "title_en": "A relay that does not obey",
+   "items": [
+    "اسمع أولاً. طقة واحدة تعني أن دائرة الأمر سليمة. والصمت يعني: ابدأ من الملف.",
+    "صمت: قِس الجهد بين المربطين الرفيعين والأمر معطى. جهد موجود والمرحّل لا يتحرك: الملف مقطوع أو الجزء المتحرك عالق.",
+    "لا جهد على الملف: العطل قبله، في القاطع أو المفتاح أو سلك الموجب أو سلك الأرضي.",
+    "طقة بلا نتيجة: قِس بين المربطين الغليظين والأمر معطى. قراءة قرب الصفر: النقاط تصل. وجهد البطارية كله تقريباً: لا تصل.",
+    "والطاقة مفصولة وأسلاكه مرفوعة: ملف سليم له مقاومة محددة، وملف مقطوع يعطي ما لا نهاية. خذ القيم من دليل الصيانة."
+   ],
+   "items_en": [
+    "Listen first. One clunk means the order circuit is good. Silence means: start from the coil.",
+    "Silence: measure the voltage between the two thin terminals while the order is given. Voltage present and nothing moves: the coil is open or the moving part is stuck.",
+    "No voltage on the coil: the fault is before it, in the breaker, the switch, the plus wire or the ground wire.",
+    "A clunk and no result: measure between the two thick terminals while the order is given. A reading near zero: the contacts connect. Nearly the full battery voltage: they do not.",
+    "With power removed and its wires off: a good coil has a definite resistance, and an open coil reads infinity. Take the values from the maintenance manual."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: وحدة توزيع الطاقة حيث المرحّلات، وقربها البطارية، والبادئ في مقدمة المحرك، ومقبس الطاقة الخارجية",
+   "label_en": "Show on the airplane: the power distribution module that holds the contactors, the battery near it, the starter at the front of the engine, and the external power receptacle",
+   "parts": [
+    "power_distribution_jbox",
+    "battery",
+    "starter_motor",
+    "external_power_receptacle"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: المفتاح الرئيسي، ومفتاح الإشعال، وقواطع التغذية المتبادلة ومنها WARN",
+   "label_en": "Show in the cockpit: the master switch, the ignition switch, and the crossfeed breakers with WARN among them",
+   "panel": "nxi",
+   "hotspots": [
+    "master_switch",
+    "ignition_switch",
+    "cb_xfeed"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "السلك الرفيع بين ملف مرحّل البطارية والمفتاح الرئيسي انكشف نحاسه ولمس معدن الهيكل، والمفتاح مطفأ. ماذا يحدث؟",
+   "q_en": "The thin wire between the battery contactor's coil and the master switch has lost its insulation and touches the airframe, with the switch off. What happens?",
+   "a_ar": "ينغلق المرحّل وتبقى الطائرة موصولة ببطاريتها. عمل المفتاح هو وصل هذا السلك بالهيكل، والتماس فعل الشيء نفسه من دونه. لا قاطع يفصل، لأن التيار هو تيار الملف العادي. في E140 نعود إلى هذا النوع من الأعطال.",
+   "a_en": "The contactor closes and the airplane stays connected to its battery. The switch's job is to connect this wire to the airframe, and the contact did the same without it. No breaker opens, because the current is only the normal coil current. In E140 we come back to this kind of fault."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المفتاح الرئيسي يمرر تيار البطارية.» نصف BAT يمرر تيار الملف فقط، وعلى جهة الأرضي.\n\n«مفتوح في العادة يعني أنه مفتوح في الطيران.» يعني أنه مفتوح والملف بلا تيار. مرحّل البطارية مفتوح في العادة، وهو مغلق طوال الرحلة.\n\n«المرحّل يصطك، فهو تالف.» قِس جهد البطارية والمفتاح على START أولاً. المرحّل يشتكي من غيره في أغلب الأحيان.",
+   "text_en": "\"The master switch passes the battery current.\" Its BAT half passes only the coil current, and on the ground side.\n\n\"Normally open means open in flight.\" It means open while the coil has no current. The battery contactor is normally open, and it is closed for the whole flight.\n\n\"The contactor chatters, so it is bad.\" Measure the battery voltage with the key at START first. Most of the time the contactor is complaining about something else."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المرحّل دائرتان: أمر رفيع في الملف، وعمل غليظ في النقاط، ولا سلك بينهما. في 172S يصل BAT ملف مرحّل البطارية بالأرضي، ثم يعطي مفتاح الإشعال الموجب لملف مرحّل البادئ، فلا يتحرك الثاني قبل الأول. الطقة تفرق بين عطل في الأمر وعطل في العمل، والاصطكاك جهد ينهار. وقياس ذلك كله يحتاج جهازاً تعرف كيف تضعه: هذا هو الدرس E139.",
+   "text_en": "A relay is two circuits: a thin order in the coil and thick work in the contacts, with no wire between them. In the 172S, BAT connects the coil of the battery contactor to ground, then the ignition switch gives the plus to the coil of the starter contactor, so the second cannot move before the first. The clunk separates a fault in the order from a fault in the work, and chatter is a voltage that collapses. Measuring all this needs a meter that you know how to connect: that is lesson E139."
+  }
+ ],
+ "key_terms": [
+  "relay",
+  "contactor",
+  "solenoid",
+  "normally_open_contacts",
+  "normally_closed_contacts",
+  "relay_chatter",
+  "electromagnet",
+  "master_switch",
+  "starter",
+  "bus_bar",
+  "wiring_diagram"
+ ],
+ "facts_used": [],
+ "parts": [
+  "power_distribution_jbox",
+  "battery",
+  "starter_motor",
+  "external_power_receptacle",
+  "master_avionics_switches",
+  "ignition_switch"
+ ],
+ "cockpit": [
+  "master_switch",
+  "ignition_switch",
+  "cb_xfeed"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يفعله نصف BAT من المفتاح الرئيسي في مخطط 172S حين ترفعه؟",
+   "q_en": "What does the BAT half of the master switch do in the 172S diagram when you put it up?",
+   "choices_ar": [
+    "يمرر تيار البطارية كله إلى النواقل",
+    "يعطي الموجب لملف مرحّل البادئ",
+    "يصل طرف ملف مرحّل البطارية بمعدن الهيكل",
+    "يفتح نقاطاً مغلقة في العادة"
+   ],
+   "choices_en": [
+    "It passes the whole battery current to the buses",
+    "It gives the plus to the starter contactor's coil",
+    "It connects one end of the battery contactor's coil to the airframe",
+    "It opens normally closed contacts"
+   ],
+   "answer": 2,
+   "explain_ar": "موجب الملف موجود أصلاً من البطارية. الذي ينقصه طريق العودة، والمفتاح يعطيه إياه.",
+   "explain_en": "The coil already has its plus from the battery. What it lacks is the way back, and the switch provides it."
+  },
+  {
+   "q_ar": "مرحّل نقاطه مفتوحة في العادة، وانقطع سلك ملفه. ما حالة نقاطه؟",
+   "q_en": "A relay has normally open contacts, and the wire of its coil breaks. What state are its contacts in?",
+   "choices_ar": [
+    "مفتوحة، لأن النابض يعيدها",
+    "مغلقة، لأن المجال يبقى",
+    "تفتح وتغلق بسرعة",
+    "نصف مغلقة"
+   ],
+   "choices_en": [
+    "Open, because the spring returns them",
+    "Closed, because the field stays",
+    "They open and close rapidly",
+    "Half closed"
+   ],
+   "answer": 0,
+   "explain_ar": "بلا تيار لا مجال، فيعيد النابض النقاط إلى حالتها في العادة، وهي هنا مفتوحة.",
+   "explain_en": "Without current there is no field, so the spring returns the contacts to their normal state, which here is open."
+  },
+  {
+   "q_ar": "المفتاح على START، والمرحّل يطقطق بسرعة والمروحة واقفة. ما الأرجح؟",
+   "q_en": "The key is at START, the contactor clicks rapidly and the propeller stands still. What is most likely?",
+   "choices_ar": [
+    "نقاط المرحّل ملتحمة",
+    "جهد البطارية ينهار تحت الحمل فيفلت المرحّل ثم يسحب من جديد",
+    "قاطع WARN مفصول",
+    "ملف المرحّل مقطوع"
+   ],
+   "choices_en": [
+    "The contactor's contacts are welded together",
+    "The battery voltage collapses under load, so the contactor lets go and then pulls in again",
+    "The WARN breaker is open",
+    "The contactor's coil is open"
+   ],
+   "answer": 1,
+   "explain_ar": "القاطع المفصول والملف المقطوع يعطيان صمتاً تاماً، والنقاط الملتحمة تبقي البادئ يدور. الطقطقة تعني أن الملف يسحب ثم يفقد جهد الإمساك.",
+   "explain_en": "An open breaker and an open coil both give complete silence, and welded contacts keep the starter turning. Clicking means the coil pulls in and then loses its holding voltage."
+  },
+  {
+   "q_ar": "سمعت طقة واحدة واضحة ولم يدر البادئ. قست بين المربطين الغليظين والمفتاح على START فوجدت جهد البطارية كله تقريباً. ماذا تستنتج؟",
+   "q_en": "You heard one clear clunk and the starter did not turn. Between the two thick terminals, with the key at START, you measure nearly the full battery voltage. What do you conclude?",
+   "choices_ar": [
+    "البطارية فارغة",
+    "الملف مقطوع",
+    "مفتاح الإشعال لا يعطي الأمر",
+    "النقاط لا تصل بين المربطين"
+   ],
+   "choices_en": [
+    "The battery is empty",
+    "The coil is open",
+    "The ignition switch does not give the order",
+    "The contacts do not connect the two terminals"
+   ],
+   "answer": 3,
+   "explain_ar": "الطقة تثبت أن الأمر وصل وأن الجزء المتحرك تحرك. والجهد كله واقف على النقاط، كما يقف على كل قطع في سلسلة.",
+   "explain_en": "The clunk proves that the order arrived and the moving part moved. The whole voltage stands across the contacts, as it does across any break in a series circuit."
+  },
+  {
+   "q_ar": "لماذا يوضع مرحّل البادئ في حجرة المحرك قرب البطارية، ولا يمر تيار البادئ في مفتاح القمرة؟",
+   "q_en": "Why is the starter contactor in the engine compartment near the battery, instead of the starter current passing through the cockpit switch?",
+   "choices_ar": [
+    "ليبقى الكابل الغليظ قصيراً ولا يدخل القمرة إلا سلك الأمر الرفيع",
+    "لأن المرحّل يحتاج هواء بارداً",
+    "ليسمع الطيار الطقة",
+    "لأن الموجب لا يمر في القمرة أبداً"
+   ],
+   "choices_en": [
+    "So that the thick cable stays short and only the thin order wire enters the cockpit",
+    "Because the relay needs cold air",
+    "So that the pilot hears the clunk",
+    "Because the plus never passes through the cockpit"
+   ],
+   "answer": 0,
+   "explain_ar": "تيار البادئ يحتاج سلكاً غليظاً ثقيلاً. تقصيره يوفر وزناً، ويبقي التيار الكبير بعيداً عن مفاتيحك.",
+   "explain_en": "Starter current needs a thick, heavy wire. Keeping it short saves weight and keeps the large current away from your switches."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-33 and 12-35 (relays, Figure 12-80: common, NC and NO contacts, coil terminals)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-31 (normally open and normally closed) and p. 12-147 (relay chatter with a low battery)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-81 (checking a coil with an ohmmeter)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-46 to 9-49 (relay, solenoid and contactor as terms; battery, external power and starter circuits) and p. 9-98 (relays and solenoids)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-44 to 7-46 (power distribution module; Figure 7-7, sheets 1 and 2: coil and contact connections of the relays, WARN breaker)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-22, 7-32 and 7-33 (starter contactor and START position, power distribution module, master switch and battery contactor)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

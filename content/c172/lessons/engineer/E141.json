@@ -1,0 +1,304 @@
+{
+ "id": "E141",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 141,
+ "title_ar": "دورة الأشواط الأربعة",
+ "title_en": "The four-stroke cycle",
+ "ata": [
+  "72"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يرتب الأشواط الأربعة ويصف حركة المكبس وحالة الصمامين في كل منها.",
+  "أن يشرح لماذا تحتاج الدورة إلى دورتين للمرفق ودورة واحدة لعمود الكامات.",
+  "أن يفرق بين القمتين اللتين يبلغهما المكبس في كل دورة عمل.",
+  "أن يشرح من أين تأتي طاقة الأشواط الثلاثة التي لا تعطي شغلاً."
+ ],
+ "objectives_en": [
+  "Put the four strokes in order and describe the piston's movement and the valves in each.",
+  "Explain why a cycle takes two turns of the crankshaft and one of the camshaft.",
+  "Tell apart the two tops that the piston reaches in each working cycle.",
+  "Explain where the energy for the three strokes that give no work comes from."
+ ],
+ "summary_ar": "سحب، انضغاط، قدرة، عادم. ماذا يفعل المكبس والصمامان في كل شوط من محرك سيسنا 172S، ولماذا يصل المكبس إلى القمة مرتين والصمامان مغلقان عند واحدة منهما فقط، ومن يدفعه حين لا يدفعه الاحتراق.",
+ "summary_en": "Intake, compression, power, exhaust. What the piston and the valves do on each stroke of a Cessna 172S engine, why the piston reaches the top twice with the valves closed at only one of them, and what moves it when no burning does.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "نزعت الشمعة، ونظرت من ثقبها، فرأيت المكبس في أعلى الأسطوانة. هل الصمامان مغلقان الآن؟ لا تستطيع أن تعرف من المكبس وحده. فهو يصل إلى القمة مرتين في كل دورة عمل: مرة والخليط مضغوط والصمامان مغلقان، ومرة والعادم يخرج.\n\nاختبار الانضغاط (E067) وضبط توقيت المغناطيس (E083) يبدآن كلاهما من القمة الأولى. إن أخطأت القمة أخطأت كل ما بعدها. هذا الدرس يعطيك الخريطة: ماذا يحدث، وبأي ترتيب، ومن الذي يدفع المكبس في كل مرة.",
+   "text_en": "You took out the spark plug, looked through its hole, and saw the piston at the top of the cylinder. Are both valves closed now? You cannot tell from the piston alone. It reaches the top twice in every working cycle: once with the mixture compressed and both valves closed, and once with the exhaust going out.\n\nThe compression test (E067) and magneto timing (E083) both start from the first of these tops. Take the wrong top and everything after it is wrong. This lesson gives you the map: what happens, in what order, and what pushes the piston each time."
+  },
+  {
+   "type": "text",
+   "heading": "كلمات قبل البداية",
+   "heading_en": "Words before we start",
+   "text": "الشوط (Stroke) رحلة المكبس من طرف إلى طرف. طرفها القريب من رأس الأسطوانة اسمه النقطة الميتة العليا (Top dead center, TDC)، والبعيد عنه النقطة الميتة السفلى (Bottom dead center, BDC). «ميتة» لأن المكبس يقف عندها لحظة قبل أن يغير اتجاهه.\n\n«عليا» و«سفلى» كلمتان من كتب ترسم الأسطوانة واقفة. أسطوانات 172S نائمة على جانبي المحرك، فالعليا عندها هي الأبعد عن عمود المرفق، نحو طرف الأسطوانة الخارجي.\n\nوكل شوط نصف دورة لعمود المرفق. فالأشواط الأربعة دورتان كاملتان.",
+   "text_en": "A stroke is the piston's trip from one end to the other. The end near the cylinder head is called top dead center (TDC), and the far end is bottom dead center (BDC). \"Dead\" because the piston stands still there for an instant before it changes direction.\n\n\"Top\" and \"bottom\" come from books that draw the cylinder standing up. The cylinders of the 172S lie on the two sides of the engine, so their top is the end farthest from the crankshaft, toward the outer end of the cylinder.\n\nEach stroke is half a turn of the crankshaft. So the four strokes are two full turns."
+  },
+  {
+   "type": "text",
+   "heading": "الأشواط الأربعة",
+   "heading_en": "The four strokes",
+   "text": "السحب (Intake): صمام السحب مفتوح والمكبس يبتعد عن الرأس. الحجم يكبر فينزل الضغط في الداخل، ويدفع ضغط الجو الهواء إلى الأسطوانة. المكبس لا «يشفط» شيئاً، بل يترك مكاناً يملؤه الهواء. وفي 172S ينضم الوقود إلى الهواء من فوهة عند مدخل الأسطوانة (E077).\n\nالانضغاط (Compression): الصمامان مغلقان والمكبس يعود. الشحنة نفسها في حجم أصغر، فيرتفع ضغطها وحرارتها كما في E109. وقبل أن يبلغ المكبس القمة بقليل تطلق الشمعتان شرارتيهما، لأن الاحتراق يحتاج وقتاً.\n\nالقدرة (Power): الغاز الساخن يتمدد ويدفع المكبس نحو عمود المرفق. هذا هو الشوط الوحيد الذي تأخذ منه شغلاً.\n\nالعادم (Exhaust): صمام العادم مفتوح، والمكبس العائد يطرد الغاز المحترق ليفسح مكاناً للشحنة التالية.\n\nأربعة أشواط، وخمسة أحداث: سحب، انضغاط، إشعال، قدرة، عادم. الإشعال لحظة لا شوط.",
+   "text_en": "Intake: the intake valve is open and the piston moves away from the head. The volume grows, so the pressure inside falls, and atmospheric pressure pushes air into the cylinder. The piston does not \"suck\" anything; it leaves room and the air fills it. In the 172S the fuel joins the air from a nozzle at the cylinder's inlet (E077).\n\nCompression: both valves are closed and the piston comes back. The same charge is in a smaller volume, so its pressure and temperature rise, as in E109. Just before the piston reaches the top, the two plugs fire, because burning takes time.\n\nPower: the hot gas expands and pushes the piston toward the crankshaft. This is the only stroke from which you take work.\n\nExhaust: the exhaust valve is open, and the returning piston drives the burned gas out to make room for the next charge.\n\nFour strokes and five events: intake, compression, ignition, power, exhaust. Ignition is a moment, not a stroke."
+  },
+  {
+   "type": "text",
+   "heading": "من يحرك المكبس في الثلاثة الباقية؟",
+   "heading_en": "What moves the piston in the other three?",
+   "text": "شوط واحد يعطي، وثلاثة تأخذ. من أين تأتي طاقتها؟ من الدوران نفسه. عمود المرفق والمروحة ثقيلان ويدوران بسرعة، فيخزنان حركة تحمل المكبس عبر العادم والسحب والانضغاط. وفي محرك فيه {{fact:engine.cylinders}} أسطوانات تساعدها الأخريات أيضاً، فواحدة منها في شوط القدرة دائماً. ترتيبها موضوع E142.\n\nوهذا يفسر عمل البادئ: قبل أول احتراق لا يوجد دوران مخزون، فلا بد من قوة من الخارج تكمل الأشواط الأولى.\n\nوعمود الكامات يفتح كل صمام مرة واحدة في الدورة، أي مرة كل دورتين للمرفق. لذلك يدور بنصف سرعته، كما في E065. فإن قرأت على العداد {{fact:engine.power_rpm}} فكل أسطوانة تشتعل بنصف هذا العدد في الدقيقة.",
+   "text_en": "One stroke gives and three take. Where does their energy come from? From the rotation itself. The crankshaft and the propeller are heavy and turn fast, so they store motion that carries the piston through exhaust, intake and compression. In an engine with {{fact:engine.cylinders}} cylinders the others help too, because one of them is always on its power stroke. Their order is the subject of E142.\n\nThis explains the starter: before the first burning there is no stored rotation, so a force from outside has to complete the first strokes.\n\nThe camshaft opens each valve once per cycle, which means once every two turns of the crankshaft. So it turns at half its speed, as in E065. If you read {{fact:engine.power_rpm}} on the tachometer, each cylinder fires half that number of times a minute."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "two_turns",
+   "caption": "أربعة أشواط: دورتان للمرفق، ودورة واحدة للكامات",
+   "caption_en": "Four strokes: two turns of the crankshaft, one of the camshaft",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.125,
+     "text": "السحب: المكبس يبتعد وصمام السحب مفتوح، فيدفع الجو الهواء إلى المكان الجديد ومعه الوقود.",
+     "text_en": "Intake: the piston moves away with the intake valve open, and the atmosphere pushes air into the new room, with the fuel."
+    },
+    {
+     "at": 0.2,
+     "show": 0.33,
+     "text": "الانضغاط: الصمامان مغلقان، والمكبس يعود ويضغط الشحنة. انتهت الدورة الأولى للمرفق.",
+     "text_en": "Compression: both valves are closed, and the piston comes back and squeezes the charge. That ends the first turn of the crankshaft."
+    },
+    {
+     "at": 0.4,
+     "show": 0.5,
+     "text": "القدرة: الغاز الساخن يدفع المكبس. هذه المرة المكبس يدير العمود، لا العكس.",
+     "text_en": "Power: the hot gas pushes the piston. This time the piston turns the shaft, not the other way around."
+    },
+    {
+     "at": 0.6,
+     "show": 0.72,
+     "text": "العادم: صمام العادم مفتوح، والمكبس يطرد الغاز المحترق. القمة التالية ليست قمة الانضغاط.",
+     "text_en": "Exhaust: the exhaust valve is open and the piston drives the burned gas out. The next top is not the compression top."
+    },
+    {
+     "at": 0.8,
+     "text": "والآن بلا توقف: دورتان للمرفق، ودورة واحدة لعمود الكامات، ودفعة واحدة من الغاز.",
+     "text_en": "Now without stopping: two turns of the crankshaft, one turn of the camshaft, and one push from the gas."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: عمود المرفق وعمود الكامات وأذرع التوصيل، ثم الأسطوانة وصماماها وشمعتاها",
+   "label_en": "Show on the airplane: the crankshaft, the camshaft and the connecting rods, then the cylinder with its valves and spark plugs",
+   "parts": [
+    "crankshaft",
+    "camshaft",
+    "connecting_rod",
+    "cylinder_assembly",
+    "valves",
+    "spark_plug"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "الصورة المبسطة والصورة الحقيقية",
+   "title_en": "The simple picture and the real one",
+   "text": "رسمنا هنا يفتح الصمام في أول الشوط ويغلقه في آخره. المحرك الحقيقي يبدأ أبكر ويغلق متأخراً، ويبقي الصمامين مفتوحين معاً لحظة حول إحدى القمتين. لماذا؟ لأن للغاز وزناً وحركة. راجع الدرس E145 بعد أن تحفظ الترتيب.",
+   "text_en": "Our picture opens a valve at the start of its stroke and closes it at the end. A real engine starts earlier and closes later, and keeps both valves open together for a moment around one of the two tops. Why? Because the gas has weight and motion. See lesson E145 once you know the order by heart."
+  },
+  {
+   "type": "steps",
+   "title": "أي شوط هذا؟",
+   "title_en": "Which stroke is this?",
+   "items": [
+    "اسأل عن اتجاه المكبس: يقترب من الرأس أم يبتعد؟ يقترب: انضغاط أو عادم. يبتعد: سحب أو قدرة.",
+    "ثم اسأل عن الصمامين. كلاهما مغلق: انضغاط أو قدرة. أحدهما مفتوح: سحب أو عادم.",
+    "الجوابان معاً يعطيان شوطاً واحداً فقط.",
+    "في الهنجر يضع الفني إصبعه أو أداة على ثقب الشمعة ويدير المروحة ببطء، والمغناطيسان مؤرضان والإجراء من دليل المحرك: هواء يندفع إلى الخارج والمكبس يقترب يعني شوط الانضغاط، والقمة التي بعده هي المطلوبة."
+   ],
+   "items_en": [
+    "Ask which way the piston moves: toward the head or away? Toward: compression or exhaust. Away: intake or power.",
+    "Then ask about the valves. Both closed: compression or power. One open: intake or exhaust.",
+    "The two answers together leave only one stroke.",
+    "In the hangar the technician puts a finger or a tool over the plug hole and turns the propeller slowly, with both magnetos grounded and the procedure from the engine manual: air pushing out while the piston comes up means the compression stroke, and the top that follows is the one you want."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "محرك يدور والشمعتان في أسطوانة واحدة لا تشعلان. ماذا تفعل هذه الأسطوانة في كل دورة عمل؟",
+   "q_en": "The engine is running and both plugs of one cylinder are dead. What does this cylinder do in each cycle?",
+   "a_ar": "تسحب وتضغط وتتمدد وتطرد، لكن بلا احتراق. لا تعطي شغلاً، والأسطوانات الأخرى تحركها. تصير حملاً، فتنقص الدورات ويخشن المحرك، وتبقى هذه الأسطوانة أبرد من غيرها، وبهذا يجدها الفني.",
+   "a_en": "It takes in, compresses, expands and pushes out, but without burning. It gives no work, and the other cylinders have to move it. It becomes a load: RPM falls, the engine runs rough, and this cylinder stays cooler than the others, which is how the technician finds it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المكبس في القمة، إذن الصمامان مغلقان.» هناك قمتان. انظر إلى الصمامين.\n\n«شرارة في كل دورة.» لكل أسطوانة شرارة مفيدة واحدة كل دورتين.\n\n«المكبس يشفط الهواء.» ضغط الجو هو الذي يدفعه. ولهذا يقل ما يدخل كلما صعدت (E148).",
+   "text_en": "\"The piston is at the top, so both valves are closed.\" There are two tops. Look at the valves.\n\n\"One spark every turn.\" Each cylinder gets one useful spark every two turns.\n\n\"The piston sucks the air in.\" Atmospheric pressure pushes it. That is why less gets in as you climb (E148)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "سحب، انضغاط، قدرة، عادم: أربعة أشواط في دورتين للمرفق ودورة واحدة لعمود الكامات. الشرارة تأتي في آخر الانضغاط، وشوط واحد من الأربعة يعطي الشغل، والدوران المخزون يحمل الباقي. ولتعرف أين أنت اسأل سؤالين: إلى أين يتحرك المكبس؟ وأي صمام مفتوح؟",
+   "text_en": "Intake, compression, power, exhaust: four strokes in two turns of the crankshaft and one turn of the camshaft. The spark comes at the end of compression, one stroke in four gives the work, and stored rotation carries the rest. To know where you are, ask two questions: which way is the piston moving, and which valve is open?"
+  }
+ ],
+ "key_terms": [
+  "four_stroke_cycle",
+  "intake_stroke",
+  "compression_stroke",
+  "power_stroke",
+  "exhaust_stroke",
+  "top_dead_center",
+  "bottom_dead_center",
+  "piston_stroke",
+  "crankshaft",
+  "camshaft",
+  "piston",
+  "cylinder"
+ ],
+ "facts_used": [
+  "engine.cylinders",
+  "engine.power_rpm"
+ ],
+ "parts": [
+  "crankshaft",
+  "camshaft",
+  "connecting_rod",
+  "cylinder_assembly",
+  "valves",
+  "spark_plug",
+  "propeller"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "المكبس يقترب من الرأس والصمامان مغلقان. أي شوط؟",
+   "q_en": "The piston is moving toward the head and both valves are closed. Which stroke is it?",
+   "choices_ar": [
+    "السحب",
+    "العادم",
+    "القدرة",
+    "الانضغاط"
+   ],
+   "choices_en": [
+    "Intake",
+    "Exhaust",
+    "Power",
+    "Compression"
+   ],
+   "answer": 3,
+   "explain_ar": "الاقتراب يترك الانضغاط والعادم، والصمامان المغلقان يستبعدان العادم.",
+   "explain_en": "Moving toward the head leaves compression and exhaust, and closed valves rule out exhaust."
+  },
+  {
+   "q_ar": "كم دورة يدور عمود المرفق وعمود الكامات في دورة عمل كاملة؟",
+   "q_en": "How many turns do the crankshaft and the camshaft make in one full working cycle?",
+   "choices_ar": [
+    "المرفق مرتين والكامات مرة",
+    "المرفق مرة والكامات مرتين",
+    "كلاهما مرتين",
+    "المرفق أربع مرات والكامات مرتين"
+   ],
+   "choices_en": [
+    "Crankshaft two, camshaft one",
+    "Crankshaft one, camshaft two",
+    "Two each",
+    "Crankshaft four, camshaft two"
+   ],
+   "answer": 0,
+   "explain_ar": "كل شوط نصف دورة للمرفق، وكل صمام يفتح مرة واحدة في الدورة.",
+   "explain_en": "Each stroke is half a turn of the crankshaft, and each valve opens once in a cycle."
+  },
+  {
+   "q_ar": "لماذا يدخل الهواء الأسطوانة في شوط السحب؟",
+   "q_en": "Why does air enter the cylinder on the intake stroke?",
+   "choices_ar": [
+    "لأن المروحة تدفعه",
+    "لأن صمام العادم يسحبه",
+    "لأن ضغط الأسطوانة نزل فدفعه ضغط الجو",
+    "لأن الشرارة تجذبه"
+   ],
+   "choices_en": [
+    "Because the propeller pushes it",
+    "Because the exhaust valve pulls it",
+    "Because the pressure in the cylinder fell and atmospheric pressure pushed it in",
+    "Because the spark attracts it"
+   ],
+   "answer": 2,
+   "explain_ar": "الحجم يكبر والضغط ينزل، والهواء يجري من الضغط الأعلى إلى الأقل.",
+   "explain_en": "The volume grows and the pressure falls, and air flows from higher pressure to lower."
+  },
+  {
+   "q_ar": "متى تأتي الشرارة؟",
+   "q_en": "When does the spark come?",
+   "choices_ar": [
+    "في منتصف شوط السحب",
+    "قبل أن يبلغ المكبس القمة بقليل في شوط الانضغاط",
+    "عند النقطة الميتة السفلى",
+    "حين يفتح صمام العادم"
+   ],
+   "choices_en": [
+    "In the middle of the intake stroke",
+    "Shortly before the piston reaches the top on the compression stroke",
+    "At bottom dead center",
+    "When the exhaust valve opens"
+   ],
+   "answer": 1,
+   "explain_ar": "الاحتراق يحتاج وقتاً، فيُبدأ مبكراً ليبلغ الضغط ذروته بعد القمة بقليل.",
+   "explain_en": "Burning takes time, so it starts early and the pressure peaks just after the top."
+  },
+  {
+   "q_ar": "ما الذي يحمل المكبس عبر شوط الانضغاط في محرك يدور؟",
+   "q_en": "What carries the piston through the compression stroke of a running engine?",
+   "choices_ar": [
+    "الغاز المحترق في الأسطوانة نفسها",
+    "نابض الصمام",
+    "ضغط الزيت",
+    "الدوران المخزون في عمود المرفق والمروحة وعمل الأسطوانات الأخرى"
+   ],
+   "choices_en": [
+    "The burned gas in the same cylinder",
+    "The valve spring",
+    "Oil pressure",
+    "The rotation stored in the crankshaft and propeller, and the work of the other cylinders"
+   ],
+   "answer": 3,
+   "explain_ar": "في هذا الشوط تأخذ الأسطوانة شغلاً ولا تعطيه.",
+   "explain_en": "On this stroke the cylinder takes work and gives none."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-25 to 1-27 (operating principles, four-stroke cycle, Figures 1-35 and 1-36)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-3 to 7-4 (four-stroke cycle)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-29 (maximum pressure just after top dead center)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 and 7-23 (engine: four cylinders, horizontally opposed, fuel injection)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
