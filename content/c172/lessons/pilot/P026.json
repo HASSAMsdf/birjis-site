@@ -122,6 +122,38 @@
    "text_en": "Start moving with a little power and test the brakes after a short distance. The AFH suggests taxiing at the speed of a brisk walk, and controlling speed with the throttle, not the brakes: use the brakes in short applications when you need them, and do not keep your feet on them, because continuous pressure heats them up, weakens them and damages their linings. In a tight turn, use the pedal first, then gently apply the brake on the side of the turn, and do not lock the inside wheel, so the airplane does not pivot on it.\n\nAfter landing, keep the nose slightly raised, then lower it gently, and brake only as much as needed, with all wheels on the ground and the airplane straight."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "brake_heat",
+   "caption": "تدرّجان إلى نقطة الانتظار نفسها: أيهما يقف؟",
+   "caption_en": "Two taxi runs to the same holding position: which one stops?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "تبدأ الطائرتان بقدرة قليلة، وتختبر المكابح فوراً بضغطة خفيفة.",
+     "text_en": "Both airplanes start with a little power, and you test the brakes immediately with a light press."
+    },
+    {
+     "at": 0.14,
+     "show": 0.36,
+     "text": "فوق: قدرة زائدة وقدمان على المكابح، فيسخن القرص بلا توقف. تحت: قدرة قليلة وسرعة إنسان يمشي مسرعاً، والقرص بارد.",
+     "text_en": "Above: too much power and both feet on the brakes, so the disc heats without a break. Below: little power and the speed of a brisk walk, and the disc is cool."
+    },
+    {
+     "at": 0.38,
+     "show": 0.7,
+     "text": "عند نقطة الانتظار يضغط الطيار فوق بقوة، لكن المكبح الساخن ضعف فتتجاوزها الطائرة. وتحت ضغطة قصيرة ثم يبرد القرص.",
+     "text_en": "At the holding position the pilot above presses hard, but the hot brake has weakened and the airplane rolls past it. Below, one short press and then the disc cools."
+    },
+    {
+     "at": 0.74,
+     "text": "تحت: تُرجع الخانق أولاً ثم تضغط المكبح، فتقف الطائرة عند النقطة. السرعة بالخانق، والمكبح بضغطات قصيرة.",
+     "text_en": "Below: you bring the throttle back first, then press the brake, and the airplane stops at the position. Control the speed with the throttle, and the brakes in short applications."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "المكابح قبل المروحة",

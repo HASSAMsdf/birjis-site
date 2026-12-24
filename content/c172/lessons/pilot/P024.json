@@ -116,6 +116,44 @@
    "text_en": "The PHAK describes the main cases as follows:\n\nPitot opening blocked with the drain hole still open: the pressure leaks out through the drain hole, so the indicated airspeed drops to zero.\n\nPitot opening and drain hole both blocked: the pressure is trapped in the tube, so the airspeed indicator acts like an altimeter, reading higher as you climb and lower as you descend, regardless of the actual airspeed. This case is deceptive because the number looks reasonable.\n\nStatic port blocked: the altimeter freezes at the altitude at which the blockage occurred, the vertical speed indicator stays at zero, and the airspeed indicator is in error: above the altitude of the blockage it shows less than the actual airspeed, and below it more.\n\nOn an electronic display, a red X may not appear, because the computer calculates numbers that look acceptable from wrong pressures, and standby instruments connected to the same source can be wrong along with it. So the reference is attitude and power."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "pitot_trapped",
+   "caption": "لماذا ترتفع قراءة السرعة والطائرة ليست أسرع؟",
+   "caption_en": "Why does the airspeed reading rise when the airplane is not faster?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "يدخل ضغط الاصطدام إلى الأنبوب ويملأ كبسولة المؤشر، والضغط الساكن حولها. الفرق بينهما هو السرعة.",
+     "text_en": "Impact pressure enters the tube and fills the capsule of the indicator, with static pressure around it. The difference between them is the airspeed."
+    },
+    {
+     "at": 0.2,
+     "show": 0.34,
+     "text": "سد الجليد الفتحة الأمامية وبقيت فتحة التصريف مفتوحة: يتسرب الضغط منها، وتهبط القراءة إلى الصفر.",
+     "text_en": "Ice has blocked the front opening and the drain hole is still open: the pressure leaks out through it, and the reading drops to zero."
+    },
+    {
+     "at": 0.38,
+     "show": 0.62,
+     "text": "انسدت الفتحتان معاً وأنت تصعد: الضغط محبوس في الأنبوب والضغط الساكن يقل، فتزيد القراءة والسرعة الفعلية ثابتة.",
+     "text_en": "Both openings are blocked as you climb: the pressure is trapped in the tube while static pressure falls, so the reading increases although the actual airspeed is steady."
+    },
+    {
+     "at": 0.64,
+     "show": 0.79,
+     "text": "إن رفعت المقدمة لتقلل هذا الرقم نقصت السرعة الفعلية نحو الانهيار. صدّق الموقف والقدرة.",
+     "text_en": "If you raise the nose to reduce this number, the actual airspeed decreases toward a stall. Believe the attitude and power."
+    },
+    {
+     "at": 0.81,
+     "text": "تخفض المقدمة وتشغّل تسخين أنبوب بيتو: يذوب الجليد وتعود القراءة إلى الحقيقة. الأفضل أن تشغّله قبل دخول الرطوبة.",
+     "text_en": "You lower the nose and turn on pitot heat: the ice melts and the reading returns to the truth. It is better to turn it on before you enter moisture."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "مصدر الضغط الساكن البديل",
    "heading_en": "The alternate static source",

@@ -84,6 +84,44 @@
    "text_en": "Carbon monoxide binds to hemoglobin in the blood much more strongly than oxygen does, so it takes oxygen's place. The result is hypemic hypoxia, a type of hypoxia caused by the blood not carrying enough oxygen, no matter how rich in oxygen the air is. And because air pressure decreases with altitude, the effect of the gas grows stronger the higher you climb.\n\nThe symptoms start mild and vague: headache, drowsiness, dizziness, nausea, and blurred vision and muddled thinking. With more exposure, the pilot may lose muscle strength and then consciousness. The danger is that hypoxia impairs judgment itself, so the affected person sometimes feels that everything is fine. The body gets rid of the gas slowly, so its effects may last a long time after landing. A smoker already carries some of it in the blood before boarding the airplane."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "co_blood",
+   "caption": "من شق في الكاتم إلى الدم: كيف يأخذ أول أكسيد الكربون مكان الأكسجين",
+   "caption_en": "From a crack in the muffler to the blood: how carbon monoxide takes oxygen's place",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الكاتم سليم: الهواء يسخن حوله داخل غلاف التسخين ويدخل المقصورة نقياً، والعادم يخرج من أنبوبه. الهيموغلوبين يحمل الأكسجين.",
+     "text_en": "The muffler is intact: air is heated around it inside the heat shroud and enters the cabin clean, and the exhaust leaves through its tailpipe. The hemoglobin carries oxygen."
+    },
+    {
+     "at": 0.22,
+     "show": 0.37,
+     "text": "تشقق جدار الكاتم: يتسرب العادم إلى هواء التدفئة ويدخل معه أول أكسيد الكربون، بلا لون ولا رائحة.",
+     "text_en": "The muffler wall has cracked: exhaust leaks into the heating air, and carbon monoxide enters with it, with no color or odor."
+    },
+    {
+     "at": 0.4,
+     "show": 0.6,
+     "text": "يرتبط الغاز بالهيموغلوبين أقوى من الأكسجين فيأخذ مكانه. الدم لا يحمل ما يكفي: صداع ونعاس وتفكير مشوش.",
+     "text_en": "The gas binds to hemoglobin more strongly than oxygen and takes its place. The blood does not carry enough: headache, drowsiness and muddled thinking."
+    },
+    {
+     "at": 0.63,
+     "show": 0.78,
+     "text": "ادفع مقبض CABIN HT إلى الداخل فيُغلق الصمام، وافتح CABIN AIR وفتحات السقف: يتجدد هواء المقصورة.",
+     "text_en": "Push the CABIN HT knob in to close the valve, and open CABIN AIR and the ceiling vents: the cabin air is renewed."
+    },
+    {
+     "at": 0.8,
+     "text": "هواء المقصورة نقي، لكن الدم يتخلص من الغاز ببطء. اهبط في أقرب مطار مناسب واطلب فحصاً طبياً، وتفحص الصيانة الكاتم.",
+     "text_en": "The cabin air is clean, but the blood gets rid of the gas slowly. Land at the nearest suitable airport and get a medical examination, and have maintenance inspect the muffler."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "كيف تكتشفه؟",
    "heading_en": "How do you detect it?",
