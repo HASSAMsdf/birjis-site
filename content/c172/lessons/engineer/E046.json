@@ -88,6 +88,41 @@
    "text_en": "Static balance describes how a control surface tips when it is supported at the hinge line only. If its trailing edge tips down, it is underbalanced, that is, tail-heavy; if its leading edge tips down, it is overbalanced. A tail-heavy surface is more prone to flutter, which is why balance weights are placed ahead of the hinge, as in E042.\n\nAfter a control surface is painted or repaired, it is checked by the method the maintenance manual specifies: the surface is supported at its hinge line on a stand or knife edges, the moment needed to balance it is measured, and it is compared with the limits. If it is outside them, it is corrected by a method the manual allows, such as adjusting the weights or removing excess paint by paint stripping. We do not give limits or weights here; they are in the maintenance manual."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "tail_heavy",
+   "caption": "كيف يجعل الطلاء الجنيح معرضاً للرفرفة؟ (الحركة مكبّرة للتوضيح)",
+   "caption_en": "How can paint make the aileron prone to flutter? (The movement is exaggerated for clarity)",
+   "steps": [
+    {
+     "at": 0,
+     "text": "جنيح مسنود عند خط المفصلة فقط: ثقل الموازنة أمام المفصلة يعادل وزن ما خلفها، فيبقى مستوياً.",
+     "text_en": "An aileron supported at the hinge line only: the balance weight ahead of the hinge offsets the weight behind it, so it stays level."
+    },
+    {
+     "at": 0.17,
+     "text": "طبقات الطلاء تضيف وزناً أكثره خلف المفصلة، فتميل الحافة الخلفية إلى الأسفل. صار الجنيح ثقيل الحافة الخلفية.",
+     "text_en": "The layers of paint add weight, most of it behind the hinge, so the trailing edge tips down. The aileron is now tail-heavy."
+    },
+    {
+     "at": 0.36,
+     "show": 0.49,
+     "text": "في الطيران ترفع هبّة هواء الجناح، فتتأخر الحافة الخلفية الثقيلة عنه وتبقى أسفل منه.",
+     "text_en": "In flight a gust lifts the wing, and the heavy trailing edge lags behind it and stays lower."
+    },
+    {
+     "at": 0.55,
+     "text": "الجنيح النازل يزيد الرفع في اتجاه الحركة نفسها، ثم ينعكس كل شيء، فتكبر الحركة مرة بعد مرة: هذه هي الرفرفة.",
+     "text_en": "The lowered aileron adds lift in the same direction as the movement, then everything reverses, so the movement grows time after time: this is flutter."
+    },
+    {
+     "at": 0.765,
+     "text": "وحين يعود الجنيح متوازناً يتحرك مع الجناح وتخمد الحركة. لذلك تُفحص موازنته بعد الطلاء بطريقة الدليل وحدوده قبل الطيران.",
+     "text_en": "When the aileron is balanced again it moves with the wing and the movement dies out. That is why its balance is checked after painting, by the manual's method and limits, before flight."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: أسطح التحكم التي تُفحص موازنتها بعد الطلاء أو الإصلاح",
    "label_en": "Show on the aircraft: the control surfaces whose balance is checked after painting or repair",

@@ -50,6 +50,40 @@
    "text_en": "The firewall (ATA 53) is a metal barrier between the engine compartment and the cabin, and it has two functions. The first is to confine fire, heat and smoke to the engine compartment long enough for a landing. The second is structural: the engine mount (ATA 71) is attached to it, so the weight, thrust and vibration of the engine pass through it into the fuselage.\n\nThat is why it is made of fireproof material; stainless steel and titanium are two examples the AF handbook gives. In the FAA definitions, fireproof material withstands a severe, prolonged fire at least as well as steel, while fire-resistant material need only withstand fire as well as aluminum alloy. So a patch in the firewall is made of a material approved for this purpose, not of whatever sheet happens to be at hand.\n\nMany things pass through the firewall: the throttle and mixture cables, the fuel and oil lines, the wiring, and the cabin heat air duct. Every pass-through is sealed with approved fireproof grommets and materials; adhesive tape and ordinary silicone do not hold up."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "firewall_hole",
+   "caption": "ثقب واحد في الجدار الناري: بماذا يُسدّ؟",
+   "caption_en": "One hole in the firewall: what may close it?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الجدار الناري السليم يحبس النار والحرارة والدخان في حجرة المحرك مدة تكفي للهبوط.",
+     "text_en": "A sound firewall confines the fire, heat and smoke to the engine compartment long enough for a landing."
+    },
+    {
+     "at": 0.2,
+     "text": "ثقب جديد لسلك، مسدود بسيليكون عادي: لا يصمد في الحريق، فيعبر الدخان واللهب إلى ساقي الطيار.",
+     "text_en": "A new hole for a wire, closed with ordinary silicone: it does not hold up in a fire, so smoke and flame pass through to the pilot's legs."
+    },
+    {
+     "at": 0.4,
+     "text": "والنار نفسها أمام رقعة ألومنيوم: الألومنيوم مقاوم للحريق لا مانع له، فيذوب قبل الفولاذ ويفتح الثقب.",
+     "text_en": "The same fire against an aluminum patch: aluminum is fire resistant, not fireproof, so it melts before steel does and opens the hole."
+    },
+    {
+     "at": 0.6,
+     "text": "أما الختم المعتمد المانع للحريق فيصمد مع الجدار، وتبقى النار في حجرة المحرك.",
+     "text_en": "An approved fireproof seal holds together with the wall, and the fire stays in the engine compartment."
+    },
+    {
+     "at": 0.8,
+     "text": "لذلك افحص كل ثقب من الجهتين، وابحث عن ثقوب جديدة لم تُختم، خصوصاً بعد تركيب إلكترونيات أو أسلاك.",
+     "text_en": "So inspect every hole from both sides, and look for new holes that have not been sealed, especially after avionics or wiring were installed."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجدار الناري وقاعدة المحرك وحواجز التبريد وغلاف التسخين",
    "label_en": "Show on the airplane: the firewall, the engine mount, the cooling baffles and the heat shroud",
