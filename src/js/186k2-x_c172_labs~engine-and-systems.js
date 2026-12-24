@@ -1204,7 +1204,7 @@ LAB.oil_system=function(P){
 var HF={c1:a("التزود بالوقود بأمان","Fueling safely"),c2:a("العادم وغلاف التسخين","The exhaust and the heater shroud"),c3:a("التدفئة والتهوية وإزالة الضباب","Heating, ventilation and defrost"),
  c4:a("الجدار الناري ومثلث الحريق","The firewall and the fire triangle"),c5:a("أول أكسيد الكربون داخل المقصورة","Carbon monoxide in the cabin"),c6:a("الحرائق: المنطق خطوة خطوة","Fires: the logic step by step"),
  F:[a("المحرك والمفاتيح مطفأة، لا ركاب","Engine and switches off, no passengers"),a("المطفأة جاهزة، لا لهب","Extinguisher ready, no flame"),a("المركبة تستطيع الابتعاد فوراً","The truck can drive away at once"),
-    a("سلك الربط من المركبة إلى الطائرة","Bonding wire from the truck to the aircraft"),a("اربط الفوهة ثم افتح الغطاء","Bond the nozzle before the cap opens"),a("تأكد من نوع الوقود، لا تملأ حتى الفيض","Check the fuel grade, do not overfill"),
+    a("سلك يربط المركبة بالطائرة","Bonding wire from the truck to the aircraft"),a("اربط الفوهة ثم افتح الغطاء","Bond the nozzle before the cap opens"),a("تأكد من نوع الوقود، لا تملأ حتى الفيض","Check the fuel grade, do not overfill"),
     a("أغلق الغطاء ثم افصل الربط بالعكس","Close the cap, then unbond in reverse order")],
  nob:a("بلا سلك ربط","No bonding wire"),spark:a("شرارة ساكنة فوق أبخرة الوقود","Static spark over fuel vapour"),arc:a("قوس المروحة","Propeller arc"),ext:a("مطفأة","Extinguisher"),
  truck:a("مركبة الوقود","Fuel truck"),bond:a("سلك الربط","Bonding wire"),vap:a("أبخرة","Vapour"),rHz:a("الخطر","Hazard"),hzNone:a("مضبوط","Controlled"),rN:a("الخطوة","Step"),rIt:a("البند","Item"),
