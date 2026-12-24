@@ -1,0 +1,91 @@
+{
+ "id": "piston_pin",
+ "no": 258,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "مسمار المكبس",
+ "name_en": "Piston pin",
+ "function_ar": "أنبوب فولاذي مصلّد السطح يصل المكبس بذراع التوصيل وينقل إليها دفع الاحتراق.",
+ "function_en": "A case-hardened steel tube that joins the piston to the connecting rod and passes the push of combustion to it.",
+ "description_ar": "مسمار المكبس (Piston pin, ATA 72) أنبوب فولاذي قصير يمر في نتوءين داخل المكبس وفي الطرف الصغير للذراع بينهما، فيعبره دفع الاحتراق كله من المكبس إلى الذراع. وهو أجوف ليخف وزنه، لأنه يتوقف وينطلق مع المكبس في كل شوط. ويُصنع من سبيكة فولاذ ونيكل مطروقة، ثم يُصلَّد سطحها وتُجلَّخ فتقاوم الاهتراء. وفي محركات الطائرات الحديثة يكون طافياً بالكامل: لا يُثبَّت في المكبس ولا في الذراع، بل يدور بحرية في الاثنين، فلا يهترئ من جهة واحدة. ولأنه حر، يستطيع أن ينزلق جانباً حتى يلمس جدار الأسطوانة، ولهذا توضع في طرفيه سدادتان ألين منه. والسطح المصلّد له حكم خاص في الفحص: شقوقه تظهر في داخل الأنبوب أكثر مما تظهر في خارجه. مثال من الورشة: التصق المسمار بطبقة من الزيت المتصلب. يستعمل الفني أداة دفع أو سحب بدل المطرقة، ويسند الذراع، لأن الطرق على المسمار يصل إلى الذراع وقد يحنيها.",
+ "description_en": "The piston pin (ATA 72) is a short steel tube that passes through two bosses inside the piston and through the small end of the rod between them, so the whole push of combustion crosses it from the piston to the rod. It is hollow to save weight, because it stops and starts with the piston on every stroke. It is made from a forging of a nickel steel alloy, and its surface is then hardened and ground so that it resists wear. In modern aircraft engines it is full-floating: it is fixed neither in the piston nor in the rod but turns freely in both, so it does not wear on one side only. Because it is free, it can slide sideways until it touches the cylinder wall, and that is why two plugs softer than the pin are put in its ends. The hardened surface has its own rule in inspection: its cracks show up inside the tube more often than outside. A shop example: the pin was stuck by a layer of hardened oil. The technician uses a pushing or pulling tool instead of a hammer and supports the rod, because blows on the pin reach the rod and may bend it.",
+ "location_ar": "داخل كل مكبس تحت الحلقات، يعبره من جانب إلى جانب ويمر في الطرف الصغير لذراع التوصيل.",
+ "location_en": "Inside each piston below the rings, crossing it from side to side and passing through the small end of the connecting rod.",
+ "mesh_nodes": [
+  "piston_pin"
+ ],
+ "camera": {
+  "pos": [
+   2.08,
+   1.54,
+   0.5
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.19
+  ]
+ },
+ "explode": [
+  0.24,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص السطح الخارجي بحثاً عن الخدوش والشقوق والنقر والاهتراء، خصوصاً حيث تدور الذراع.",
+  "افحص السطح الداخلي أيضاً، فالنقر من التآكل هناك قد يقود إلى كسر المسمار.",
+  "ابحث عن الشقوق بالجسيمات المغناطيسية، وانظر إلى داخل الأنبوب كما تنظر إلى خارجه.",
+  "افحص استقامة المسمار بمقياس الساعة، وقس خلوصه في نتوءي المكبس، وقارن بجدول الصانع.",
+  "اسند الذراع عند إخراج المسمار، وزيّته قبل إدخاله؛ يدخل بدفع اليد لا بالطرق."
+ ],
+ "inspection_en": [
+  "Examine the outer surface for scores, cracks, pitting and wear, especially where the rod works.",
+  "Examine the inner surface too, because corrosion pitting there can lead to the pin breaking.",
+  "Look for cracks by magnetic particle inspection, and look inside the tube as well as outside.",
+  "Check the pin for bends with a dial indicator, measure its clearance in the piston bosses, and compare with the manufacturer's table.",
+  "Support the rod when removing the pin, and oil the pin before inserting it; it goes in with a push of the hand and not with blows."
+ ],
+ "pilot_notes_ar": [
+  "لا يُرى المسمار قبل الرحلة؛ ما يصلك منه صوت نقر جديد، فأبلغ عنه ولو اختفى بعد الإحماء.",
+  "الاحتراق الانفجاري يضرب المكبس ومسماره معاً: اضبط الخليط كما في دليل الطيران."
+ ],
+ "pilot_notes_en": [
+  "The pin cannot be seen before flight; what reaches you from it is a new tapping sound, so report it even if it goes away after warm-up.",
+  "Detonation hammers the piston and its pin together: set the mixture as the flight manual directs."
+ ],
+ "related": [
+  "piston_rings",
+  "piston_pin_plug",
+  "piston_pin_bushing",
+  "connecting_rod",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E066",
+  "E065",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-12 – 1-13, Figure 1-14"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4, 10-11, Figure 10-11; p. 10-42"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسمار المكبس في هذا المحرك طافٍ بالكامل ومن سبيكة فولاذ ونيكل.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-13 يصف مسامير محركات الطائرات الحديثة عموماً، والنوع في هذا المحرك يُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "النقر الجديد قد يأتي من مسمار المكبس.",
+   "reason": "خبرة ورشة عامة، ولم أجدها في كتب FAA التي قُرئت."
+  }
+ ]
+}

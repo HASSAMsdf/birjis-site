@@ -1,0 +1,110 @@
+{
+ "id": "crankshaft_oil_seal",
+ "no": 251,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "مانع تسرب زيت عمود المرفق",
+ "name_en": "Crankshaft oil seal",
+ "function_ar": "حلقة في مقدمة علبة المرفق حول العمود، تمنع خروج الزيت خلف المروحة.",
+ "function_en": "A ring in the nose of the crankcase around the shaft that keeps oil from coming out behind the propeller.",
+ "description_ar": "مانع تسرب زيت عمود المرفق (Crankshaft oil seal, ATA 72) حلقة تجلس في مقدمة علبة المرفق، حيث يخرج العمود إلى المروحة. الحلقة ثابتة في العلبة، وشفتها المرنة تلامس سطح العمود وهو يدور، فيبقى الزيت في الداخل والغبار في الخارج. وهي ليست مصنوعة لتحمل ضغطاً كبيراً، ولذلك ترتبط سلامتها بأنبوب تهوية علبة المرفق: إذا انسد الأنبوب، بالجليد مثلاً، ارتفع الضغط داخل العلبة وقد يدفع الحلقة من مكانها. وتسرب صغير هنا يبدو كبيراً، لأن هواء المروحة ينشر الزيت على غطاء المحرك وقد يصل به إلى الزجاج الأمامي. ومكان الزيت يساعد في التشخيص: زيت يبدأ خلف المروحة وينتشر إلى الخلف يوجه النظر إلى هذه الحلقة، وزيت يبدأ من خط التقاء نصفي العلبة له سبب آخر. مثال من الساحة: يرى الطالب في الفحص الخارجي خطوط زيت جديدة على غطاء المحرك خلف المروحة، فيؤجل الرحلة، ويجد الفني الحلقة بارزة قليلاً من مكانها وأنبوب التهوية مسدوداً.",
+ "description_en": "The crankshaft oil seal (ATA 72) is a ring that sits in the nose of the crankcase, where the shaft comes out to the propeller. The ring is fixed in the case, and its flexible lip touches the surface of the shaft as it turns, so oil stays inside and dust stays outside. It is not made to hold a high pressure, so its health is tied to the crankcase breather tube: if the tube is blocked, by ice for example, the pressure in the case rises and may push the ring out of its place. A small leak here looks large, because the propeller's air spreads the oil over the cowling and may carry it to the windshield. The place of the oil helps the diagnosis: oil that starts behind the propeller and spreads rearward turns attention to this ring, while oil that starts at the joint between the crankcase halves has another cause. A flight line example: on the preflight inspection a student sees fresh streaks of oil on the cowling behind the propeller and puts off the flight; the technician finds the ring standing slightly out of its place and the breather tube blocked.",
+ "location_ar": "في مقدمة علبة المرفق، حول العمود مباشرة خلف شفة المروحة والترس الحلقي للبادئ.",
+ "location_en": "In the nose of the crankcase, around the shaft just behind the propeller flange and the starter ring gear.",
+ "mesh_nodes": [
+  "crankshaft_oil_seal"
+ ],
+ "camera": {
+  "pos": [
+   2.48,
+   1.49,
+   0.23
+  ],
+  "target": [
+   2.15,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0.24,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "نظّف المنطقة وشغّل المحرك ثم افحص من جديد، لتعرف أين يبدأ الزيت قبل أن تحكم على المانع.",
+  "تأكد أن المانع جالس في مكانه على محيطه كله، غير بارز ولا مائل.",
+  "مع كل تسرب من هنا افحص أنبوب تهوية العلبة: إن بقي مسدوداً عاد التسرب بعد تبديل المانع.",
+  "حين تكون المروحة مخلوعة افحص سطح العمود تحت الشفة: خدش أو صدأ يتلف مانعاً جديداً.",
+  "استبدال المانع ونوعه وطريقة تثبيته من دليل الصانع وحده."
+ ],
+ "inspection_en": [
+  "Clean the area, run the engine and inspect again, to find where the oil starts before you judge the seal.",
+  "Make sure the seal sits in its place all the way around, neither standing out nor tilted.",
+  "With every leak from here inspect the crankcase breather tube: if it stays blocked, the leak comes back after the seal is changed.",
+  "While the propeller is off, examine the shaft surface under the lip: a scratch or rust ruins a new seal.",
+  "Replacing the seal, its type and the way it is secured come from the manufacturer's manual only."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر خلف المروحة وعلى مقدمة غطاء المحرك: خطوط زيت جديدة تُبلَّغ قبل الطيران.",
+  "إذا ظهر الزيت على الزجاج في الجو فراقب ضغط الزيت وحرارته، واتجه إلى أقرب مكان آمن للهبوط حسب دليل الطيران.",
+  "في البرد الشديد انظر إلى فتحة أنبوب التهوية: الجليد فيها يبدأ مشكلة تظهر عند هذا المانع."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection look behind the propeller and at the front of the cowling: fresh streaks of oil are reported before flight.",
+  "If oil appears on the windshield in flight, watch the oil pressure and temperature, and head for the nearest safe place to land as the flight manual directs.",
+  "In very cold weather look at the opening of the breather tube: ice in it starts a problem that shows up at this seal."
+ ],
+ "related": [
+  "crankshaft",
+  "crankcase",
+  "starter_ring_gear",
+  "propeller",
+  "main_bearing"
+ ],
+ "lessons": [
+  "E065",
+  "E086",
+  "E089",
+  "E072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-5"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 11, p. 11-10"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 – 7-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 9, Supplement 8 (Winterization Kit), p. S8-3"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في محرك هذه الطائرة مانع تسرب في مقدمة علبة المرفق حول العمود، له شفة مرنة تلامس العمود.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ بطاقة عمود المرفق في الموقع تذكره، وملخصات تقارير حوادث لطائرات 172 تذكر مانعاً في مقدمة العلبة خرج من مكانه، ولم تُفتح التقارير نفسها. النوع والمادة وطريقة التثبيت تُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "أنبوب التهوية المسدود، بالجليد مثلاً، يرفع الضغط في العلبة وقد يدفع المانع من مكانه.",
+   "reason": "PP ص 6-5 يقول إن العلبة تتنفس إلى الجو من أنبوب التهوية، والملحق 8 من IM (ص S8-3) يضيف لهذا الأنبوب في 172S عزلاً لتشغيل البرد، ولا يذكر أيهما المانع. أما دفع المانع فمن ملخصات بحث عن تقارير وخطاب توصية من NTSB لم تُفتح من هذا الجهاز؛ يُطابق مع نشرات الصانع."
+  },
+  {
+   "claim_ar": "الزيت المتسرب من هنا قد يصل إلى الزجاج الأمامي.",
+   "reason": "نتيجة معقولة لهواء المروحة ومذكورة في ملخصات تقارير لم تُفتح."
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "id": "crankshaft_gear",
+ "no": 250,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "ترس عمود المرفق",
+ "name_en": "Crankshaft gear",
+ "function_ar": "ترس على الطرف الخلفي لعمود المرفق، يدير عمود الكامات وتروس الملحقات خلف المحرك.",
+ "function_en": "A gear on the rear end of the crankshaft that drives the camshaft and the accessory gears behind the engine.",
+ "description_ar": "ترس عمود المرفق (Crankshaft gear, ATA 72) يجلس على الطرف الخلفي للعمود داخل علبة الملحقات، ومنه تبدأ سلسلة التروس كلها. تنتقل الحركة منه إلى ترس عمود الكامات، وإلى التروس التي تدير المغنيطات والمضخات ومحرك عداد الدورات. وترس الكامات فيه ضعف عدد أسنانه، فيدور عمود الكامات بنصف سرعة عمود المرفق، ويفتح كل صمام مرة كل دورتين للعمود. وموضع الأسنان لا يُترك للتقدير: لو رُكبت التروس على سن خاطئ لفُتحت الصمامات في غير وقتها، ولهذا يحدد دليل الصانع علامات تُطابَق عند التجميع. وخطورة هذا الترس أنه أول السلسلة: إذا انكسرت أسنانه أو ارتخى تثبيته توقف عمود الكامات والملحقات معاً، ولو بقي العمود يدور. والتوقف المفاجئ للمروحة يرسل صدمة عبر العمود إلى هذه الأسنان، ولذلك تُفتح علبة الملحقات وتُفحص التروس. مثال من الورشة: محرك توقف حين لامست المروحة الأرض، ثم دار بيد الفني بلا صوت غريب؛ ومع ذلك يفتح العلبة كما تطلب التعليمات، فيجد سناً متشققاً.",
+ "description_en": "The crankshaft gear (ATA 72) sits on the rear end of the shaft inside the accessory housing, and the whole gear train starts from it. Motion goes from it to the camshaft gear and to the gears that drive the magnetos, the pumps and the tachometer drive. The camshaft gear has twice as many teeth, so the camshaft turns at half the speed of the crankshaft, and each valve opens once every two turns of the shaft. The position of the teeth is not left to judgment: gears assembled one tooth out would open the valves at the wrong time, so the manufacturer's manual gives marks to be matched at assembly. What makes this gear critical is that it is the first in the train: if its teeth break or its attachment loosens, the camshaft and the accessories stop together, even if the shaft keeps turning. A sudden stop of the propeller sends a shock through the shaft into these teeth, and that is why the accessory housing is opened and the gears are inspected. A shop example: an engine stopped when the propeller touched the ground, then turned by the technician's hand with no odd sound; he still opens the housing as the instructions require, and finds a cracked tooth.",
+ "location_ar": "على الطرف الخلفي لعمود المرفق، داخل علبة الملحقات في مؤخرة المحرك.",
+ "location_en": "On the rear end of the crankshaft, inside the accessory housing at the back of the engine.",
+ "mesh_nodes": [
+  "crankshaft_gear"
+ ],
+ "camera": {
+  "pos": [
+   1.08,
+   1.52,
+   0.2
+  ],
+  "target": [
+   1.42,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  -0.22,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص المرشح ومصفاة الشفط بحثاً عن شظايا حديدية: قطعة من سن توقف المحرك حتى يُعرف مصدرها.",
+  "بعد التوقف المفاجئ أو ارتطام المروحة افحص سلسلة التروس كما تحدد تعليمات الصانع: شقوق أو أسنان مكسورة أو آثار انضغاط على وجوهها.",
+  "عند الفك افحص الأسنان بحثاً عن النقر والاهتراء الزائد؛ النقر العميق على السن يكفي لرفض الترس.",
+  "افحص تثبيت الترس على العمود وموضعه بطريقة دليل الصانع، ولا تعد استعمال وسيلة تأمين يطلب الدليل تغييرها.",
+  "عند التجميع طابق علامات التوقيت بين التروس، وتحقق منها مرة ثانية قبل إغلاق العلبة."
+ ],
+ "inspection_en": [
+  "Examine the filter and the suction screen for steel fragments: a piece of a tooth stops the engine until its source is known.",
+  "After a sudden stoppage or a propeller strike inspect the gear train as the manufacturer's instructions require: cracks, broken teeth or pressed marks on their faces.",
+  "At disassembly examine the teeth for pitting and excessive wear; deep pitting on a tooth is enough to reject the gear.",
+  "Inspect the gear's attachment to the shaft and its position by the method in the manufacturer's manual, and do not reuse a locking device that the manual asks you to change.",
+  "At assembly match the timing marks between the gears, and check them a second time before closing the housing."
+ ],
+ "pilot_notes_ar": [
+  "إذا لامست المروحة شيئاً وهي تدور، ولو عشباً طويلاً أو ماءً، فأوقف المحرك وأبلغ الصيانة قبل أي تشغيل.",
+  "توقف المحرك فجأة في الجو قد يأتي من هذه السلسلة، ولا يفيد التشخيص عندها: نفّذ إجراء توقف المحرك فوراً."
+ ],
+ "pilot_notes_en": [
+  "If the propeller touches anything while turning, even tall grass or water, stop the engine and tell maintenance before any further run.",
+  "A sudden engine stoppage in flight may come from this gear train, and diagnosis does not help then: carry out the engine failure procedure at once."
+ ],
+ "related": [
+  "crankshaft",
+  "camshaft",
+  "accessory_housing",
+  "magnetos",
+  "oil_pump",
+  "tach_drive",
+  "starter_ring_gear"
+ ],
+ "lessons": [
+  "E065",
+  "E063",
+  "E087",
+  "E089"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-7; p. 1-20, Figure 1-28"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-8, Figure 5-13"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, p. 8-1"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-3 – 10-4"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-2, 8-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 – 7-20"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترس عمود المرفق في محرك هذه الطائرة على الطرف الخلفي للعمود ويدير الكامات والملحقات.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ IM يضع الملحقات على العلبة الخلفية، وPP يصف ترساً على العمود يدير ترس الكامات. الموضع وطريقة التثبيت والتروس الوسيطة تُطابق مع الكتالوج، وعدد الأسنان في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "تُطابَق علامات توقيت بين التروس عند التجميع.",
+   "reason": "ممارسة عامة معروفة؛ مكان العلامات يحدده دليل عَمرة هذا المحرك وحده."
+  }
+ ]
+}

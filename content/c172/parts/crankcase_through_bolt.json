@@ -1,0 +1,102 @@
+{
+ "id": "crankcase_through_bolt",
+ "no": 253,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "برغي ربط نصفي علبة المرفق",
+ "name_en": "Crankcase through bolt",
+ "function_ar": "برغي طويل يعبر نصفي علبة المرفق قرب المحامل الرئيسية ويشدهما معاً.",
+ "function_en": "A long bolt that passes through both crankcase halves near the main bearings and clamps them together.",
+ "description_ar": "برغي ربط نصفي علبة المرفق (Crankcase through bolt, ATA 72) يمر من جانب المحرك إلى الجانب الآخر، ويضغط نصفي العلبة أحدهما على الآخر. ومواضعه قرب المحامل الرئيسية، لأن دفع المكابس يصل إلى العلبة من هناك ويحاول أن يبعد النصفين. والذي يعمل هنا هو الشد المسبق: ما دام البرغي مشدوداً كما يجب بقي السطحان مضغوطين كأنهما قطعة واحدة. فإذا ضعف الشد تحرك السطحان حركة لا تُرى، واحتك المعدن بالمعدن وتآكل، وهذا التآكل يُضعف الشد أكثر، وقد ينتهي بمحمل فقد ضغطته أو ببرغي انكسر من التعب. ولهذا لا يُرخى أي منها في أثناء عمل آخر، كخلع أسطوانة، إلا كما يحدد دليل الصانع، ثم يعود الشد بالترتيب والقيم التي فيه. مثال من الورشة: خُلعت أسطوانة، ويريد مساعد أن يدير المروحة ليصل إلى مكبس آخر. يوقفه الفني ويفتح الدليل أولاً، لأن دوران العمود والعلبة غير مشدودة قد يحرك قشور المحامل من مكانها.",
+ "description_en": "The crankcase through bolt (ATA 72) passes from one side of the engine to the other and presses the two crankcase halves against each other. It stands near the main bearings, because the push of the pistons reaches the case there and tries to move the halves apart. What does the work here is preload: as long as the bolt is tightened as it should be, the two faces stay pressed together as if they were one piece. If the preload weakens, the faces move by an amount that cannot be seen, metal rubs on metal and wears away, and this wear weakens the preload further; it may end in a bearing that has lost its clamping or in a bolt broken by fatigue. That is why none of them is loosened during other work, such as removing a cylinder, except as the manufacturer's manual directs, and then the tightening is restored in the order and to the values given there. A shop example: a cylinder is off, and a helper wants to turn the propeller to reach another piston. The technician stops him and opens the manual first, because turning the shaft while the case is not clamped may move the bearing shells out of place.",
+ "location_ar": "عبر علبة المرفق من جانب إلى جانب، فوق عمود المرفق وتحته قرب المحامل الرئيسية.",
+ "location_en": "Through the crankcase from side to side, above and below the crankshaft near the main bearings.",
+ "mesh_nodes": [
+  "crankcase_through_bolt"
+ ],
+ "camera": {
+  "pos": [
+   2.1,
+   1.79,
+   0.55
+  ],
+  "target": [
+   1.79,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.42
+ ],
+ "inspection_ar": [
+  "ابحث عن زيت أو مسحوق داكن عند أطراف البراغي وعلى خط التقاء النصفين، فقد يدلان على حركة بين السطحين.",
+  "افحص الأطراف والصواميل: صامولة تحركت أو طرف ناقص يوقف المحرك حتى يُعرف السبب.",
+  "راجع سجل المحرك: متى خُلعت أسطوانة آخر مرة، وهل سُجل الشد بعدها حسب دليل الصانع.",
+  "عند الفك ابحث عن الشقوق والأسنان التالفة وأثر الاحتكاك، ولا تعد استعمال ما يطلب الدليل استبداله.",
+  "عند العَمرة افحص سطحي الالتقاء حول ثقوب البراغي بحثاً عن بقع لامعة أو منقورة من الاحتكاك."
+ ],
+ "inspection_en": [
+  "Look for oil or dark powder at the ends of the bolts and along the joint of the halves; they may point to movement between the faces.",
+  "Inspect the ends and the nuts: a nut that has moved or an end that is missing stops the engine until the cause is known.",
+  "Review the engine log: when a cylinder was last removed, and whether the tightening afterwards was recorded according to the manufacturer's manual.",
+  "At disassembly look for cracks, damaged threads and marks of rubbing, and do not reuse what the manual asks you to replace.",
+  "At overhaul examine the joint faces around the bolt holes for spots polished or pitted by rubbing."
+ ],
+ "pilot_notes_ar": [
+  "زيت جديد على جانب المحرك أو تحته بعد عمل على الأسطوانات يستحق بلاغاً قبل الرحلة التالية.",
+  "اهتزاز جديد أو ضغط زيت يهبط بعد صيانة كبيرة: اهبط في أقرب مكان آمن واطلب الفحص."
+ ],
+ "pilot_notes_en": [
+  "Fresh oil on the side of the engine or under it after work on the cylinders deserves a report before the next flight.",
+  "A new vibration or a falling oil pressure after major maintenance: land at the nearest safe place and ask for an inspection."
+ ],
+ "related": [
+  "crankcase",
+  "main_bearing",
+  "cylinder_assembly",
+  "crankshaft"
+ ],
+ "lessons": [
+  "E065",
+  "E066",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-7 – 1-8, Figure 1-6"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-42 – 10-43"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-9, Fretting Corrosion"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في علبة هذا المحرك براغٍ تعبر النصفين قرب المحامل الرئيسية.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ بطاقة علبة المرفق في الموقع تذكرها، وملخصات تقارير حوادث لمحركات من هذه العائلة تصف براغي عابرة قرب المحامل واحتكاكاً بين النصفين بعد ضعف الشد، ولم تُفتح التقارير نفسها. العدد والمواضع تُطابق مع الكتالوج، والستة في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "تدوير العمود والعلبة غير مشدودة قد يحرك قشور المحامل.",
+   "reason": "تحذير معروف في خدمة هذه المحركات، ولم تُفتح وثيقة الصانع التي تذكره."
+  }
+ ]
+}
