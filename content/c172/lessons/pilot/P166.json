@@ -1,0 +1,315 @@
+{
+ "id": "P166",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 166,
+ "title_ar": "الاصطفاف على خط الوسط",
+ "title_en": "Lining up and the centerline",
+ "acs": [
+  "IV.A"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يفرق بين أمرين: أن تكون الطائرة فوق خط الوسط، وأن تشير مقدمتها على امتداده.",
+  "أن يفسر لماذا يرى الطيار من المقعد الأيسر وسط المقدمة إلى يمينه.",
+  "أن يصطف بالنظر إلى طرف المدرج البعيد، لا إلى وسط غطاء المحرك.",
+  "أن يقوّم العجلة الأمامية قبل أن يضيف القدرة، ويذكر السبب."
+ ],
+ "objectives_en": [
+  "To tell two things apart: the aircraft being over the centreline, and its nose pointing along it.",
+  "To explain why a pilot in the left seat sees the middle of the nose to the right.",
+  "To line up by looking at the far end of the runway, not at the middle of the cowling.",
+  "To straighten the nose wheel before adding power, and give the reason."
+ ],
+ "summary_ar": "الإقلاع المستقيم يبدأ قبل دفع الخانق. تعلّم أين تضع الطائرة على خط الوسط، وكيف تعرف من مقعدك الأيسر أن المقدمة مستقيمة، ولماذا تتدحرج قليلاً إلى الأمام قبل أن تقف.",
+ "summary_en": "A straight takeoff begins before you push the throttle. Learn where to put the aircraft on the centreline, how to know from the left seat that the nose is straight, and why you roll forward a little before you stop.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تدخل المدرج وتقف. يبدو كل شيء في مكانه، فتدفع الخانق. وبعد لحظات تجد حافة المدرج تقترب منك، وأنت لم تلمس شيئاً. ما الذي حدث؟ كانت المقدمة تشير قليلاً إلى اليسار من البداية. والخطأ الصغير يكبر مع كل متر، وتكبر معه السرعة.\n\nالاصطفاف الجيد يأخذ ثواني قليلة، ويوفر عليك تصحيحاً كبيراً بالدواستين وأنت مسرع.",
+   "text_en": "You enter the runway and stop. Everything looks in place, so you push the throttle. Moments later the edge of the runway is coming closer, and you have not touched anything. What happened? The nose was pointing a little to the left from the start. A small error grows with every metre, and the speed grows with it.\n\nA good line-up takes a few seconds and saves you a large correction with the pedals at speed."
+  },
+  {
+   "type": "text",
+   "heading": "أمران لا أمر واحد",
+   "heading_en": "Two things, not one",
+   "text": "الاصطفاف (Lining up) أن تحقق أمرين معاً. الأول المكان: خط الوسط (Centerline) تحت منتصف البدن، والعجلتان الرئيسيتان على جانبيه بالتساوي. والثاني الاتجاه: المقدمة موازية للخط، تشير إلى طرف المدرج البعيد.\n\nقد تحقق واحداً وتنسى الآخر. طائرة عجلتها الأمامية على الخط ومقدمتها مائلة ستتركه فور أن تتحرك. وطائرة مستقيمة لكنها إلى جانب الخط ستبقى موازية له، وتكون أقرب إلى إحدى حافتي المدرج.",
+   "text_en": "Lining up means getting two things together. The first is place: the centreline under the middle of the fuselage, with the two main wheels at equal distances on either side of it. The second is direction: the nose parallel to the line, pointing at the far end of the runway.\n\nYou may get one and forget the other. An aircraft with its nose wheel on the line but its nose at an angle will leave the line as soon as it moves. An aircraft that is straight but beside the line will stay parallel to it, and is nearer to one edge of the runway than to the other."
+  },
+  {
+   "type": "text",
+   "heading": "أنت لا تجلس في المنتصف",
+   "heading_en": "You do not sit in the middle",
+   "text": "في سيسنا 172S مقعد الطيار على يسار محور الطائرة. لذلك ترى وسط غطاء المحرك (Cowling) إلى يمينك، لا أمامك. ومخروط المروحة (Spinner) أمامه على المحور نفسه. وهذا اختلاف المنظر (Parallax): ترى القريب في جهة مختلفة لأن عينك ليست على المحور.\n\nهنا يقع الطالب في الفخ. يضع وسط الغطاء تحت طرف المدرج البعيد، ويظن أنه اصطف. لكنه أدار الطائرة كلها إلى اليسار ليفعل ذلك. الصحيح أن تنظر أمام عينيك مباشرة، موازياً للمحور: إذا كان طرف المدرج هناك فالمقدمة مستقيمة، ووسط الغطاء إلى يمينه قليلاً.",
+   "text_en": "In the Cessna 172S the pilot's seat is to the left of the aircraft's axis. So you see the middle of the cowling to your right, not in front of you. The spinner stands ahead of it on the same axis. This is parallax: you see a near thing in a different direction because your eye is not on the axis.\n\nHere the student falls into the trap. He puts the middle of the cowling under the far end of the runway and thinks that he has lined up. But he turned the whole aircraft to the left to do it. The right way is to look straight ahead of your own eyes, parallel to the axis: if the end of the runway is there, the nose is straight, and the middle of the cowling is a little to the right of it."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "line_up_eye",
+   "caption": "الاصطفاف كما تراه من المقعد الأيسر، وكما هو من فوق",
+   "caption_en": "Lining up as you see it from the left seat, and as it is from above",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "تدخل المدرج وتنعطف بالدواسة. الطائرة من فوق، والمنظر نفسه من المقعد الأيسر.",
+     "text_en": "You enter the runway and turn with the pedal. The aircraft from above, and the same moment from the left seat."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "وضعت وسط الغطاء تحت طرف المدرج. يبدو صحيحاً، لكن انظر من فوق: المقدمة تشير إلى اليسار.",
+     "text_en": "You have put the middle of the cowling under the end of the runway. It looks right, but see it from above: the nose points to the left."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "تتقدم ببطء وتدير المقدمة حتى يصير طرف المدرج أمام عينيك. وسط الغطاء الآن إلى اليمين، والطائرة مستقيمة.",
+     "text_en": "You move slowly forward and turn the nose until the end of the runway is straight ahead of your eyes. The middle of the cowling is now to the right, and the aircraft is straight."
+    },
+    {
+     "at": 0.61,
+     "show": 0.76,
+     "text": "العجلة الأمامية ما زالت مائلة. تتدحرج قليلاً على الخط فتستقيم.",
+     "text_en": "The nose wheel is still turned. You roll a little along the line, and it comes straight."
+    },
+    {
+     "at": 0.79,
+     "show": 0.98,
+     "text": "طرف المدرج تحت البرج البعيد: نقطتان على خط واحد. أبقهما كذلك وأنت تتسارع.",
+     "text_en": "The end of the runway stands under the distant tower: two points on one line. Keep them so while you accelerate."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "العجلة الأمامية آخر ما يستقيم",
+   "heading_en": "The nose wheel is the last thing to come straight",
+   "text": "تدخل المدرج بانعطاف، والدواسة تدير العجلة الأمامية (Nose wheel) عبر نابض التوجيه (Steering bungee): نحو {{fact:steer.bungee_deg}} في كل جهة، وتصل إلى {{fact:steer.diff_brake_deg}} إذا ساعدتها بفرملة عجلة واحدة. راجع الدرس E050.\n\nوقد تشير المقدمة إلى الأمام والعجلة ما زالت مائلة. إذا أضفت القدرة الآن بدأت الطائرة حركتها بانعطاف. لذلك ساوِ الدواستين، ودع الطائرة تتدحرج قليلاً إلى الأمام على الخط. الحركة نفسها تقوّم العجلة. ثم قف إن طُلب منك الانتظار.",
+   "text_en": "You enter the runway in a turn, and the pedal turns the nose wheel through the steering bungee: about {{fact:steer.bungee_deg}} each way, and up to {{fact:steer.diff_brake_deg}} if you help it by braking one wheel. See lesson E050.\n\nThe nose may point ahead while the wheel is still turned. If you add power now, the aircraft begins its run with a turn. So make the pedals even, and let the aircraft roll forward a little along the line. The movement itself straightens the wheel. Then stop, if you have been told to wait."
+  },
+  {
+   "type": "steps",
+   "title": "الاصطفاف خطوة خطوة",
+   "title_en": "Lining up step by step",
+   "items": [
+    "قبل خط الانتظار: القوائم منتهية، والتصريح لهذا المدرج، والاقتراب النهائي خالٍ.",
+    "ادخل ببطء، وابدأ الانعطاف بالدواسة بحيث ينتهي فوق خط الوسط.",
+    "ارفع نظرك إلى طرف المدرج البعيد، واجعله أمام عينيك مباشرة.",
+    "ساوِ الدواستين وتدحرج قليلاً حتى تستقيم العجلة الأمامية.",
+    "قارن: رقم المدرج، والاتجاه على مؤشر الوضع الأفقي (HSI)، والبوصلة المغناطيسية.",
+    "أنزل كعبيك إلى الأرضية، فتكون قدماك على دفة الاتجاه لا على الفرامل."
+   ],
+   "items_en": [
+    "Before the holding line: checklists finished, the clearance is for this runway, and the final approach is clear.",
+    "Enter slowly, and start the turn with the pedal so that it ends over the centreline.",
+    "Raise your eyes to the far end of the runway, and bring it straight ahead of them.",
+    "Make the pedals even and roll a little until the nose wheel is straight.",
+    "Compare: the runway number, the heading on the horizontal situation indicator (HSI), and the magnetic compass.",
+    "Put your heels on the floor, so that your feet are on the rudder and not on the brakes."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المقعد الأيسر، ومخروط المروحة على المحور، والعجلة الأمامية، والدواسات",
+   "label_en": "Show on the aircraft: the left seat, the spinner on the axis, the nose wheel and the pedals",
+   "parts": [
+    "pilot_seat",
+    "spinner",
+    "nose_wheel_tire",
+    "rudder_pedals"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "نقطتان على خط واحد",
+   "heading_en": "Two points on one line",
+   "text": "كيف تبقى مستقيماً بعد أن تتحرك؟ اختر نقطتين بعيدتين على امتداد المدرج: طرفه، وخلفه برجاً أو شجرة أو قمة. ما دامت إحداهما فوق الأخرى فأنت على الخط. وإذا انزاحت القريبة إلى اليسار فقد صرت أنت إلى اليمين.\n\nوالنظر البعيد يكشف الميل قبل أن يصير انحرافاً. أما من ينظر إلى المقدمة أو إلى الخطوط القريبة فيصحح متأخراً. وهاتان النقطتان تنفعانك أيضاً بعد الإقلاع، حين تختفي الخطوط تحتك.",
+   "text_en": "How do you stay straight once you move? Choose two distant points on the line of the runway: its end, and behind it a tower, a tree or a peak. As long as one stands over the other, you are on the line. If the nearer one moves to the left, you have moved to the right.\n\nLooking far shows an angle before it becomes a drift. A pilot who looks at the nose or at the near stripes corrects too late. The two points also help you after takeoff, when the stripes disappear beneath you."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الاتجاه وعلامته، والبوصلة المغناطيسية",
+   "label_en": "Show in the cockpit: the heading and its bug, and the magnetic compass",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "hdg_knob",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الرقم قبل القدرة",
+   "title_en": "The number before the power",
+   "text": "الاصطفاف الجميل على المدرج الخطأ خطأ كبير. قبل أن تدفع الخانق اقرأ رقم المدرج أمامك، وقارنه باتجاهك: المدرج 27 يعني اتجاهاً قريباً من 270. وإذا لم يتطابقا فلا تتحرك، وأبلغ البرج، أو أعلن ذلك على التردد المشترك في مطار بلا برج.",
+   "text_en": "A beautiful line-up on the wrong runway is a serious mistake. Before you push the throttle, read the runway number ahead of you and compare it with your heading: Runway 27 means a heading close to 270. If they do not agree, do not move, and tell the tower, or say so on the common frequency at an airport without a tower."
+  },
+  {
+   "type": "check",
+   "q_ar": "ترى من المقعد الأيسر وسط الغطاء تحت طرف المدرج البعيد تماماً. إلى أين تشير الطائرة؟",
+   "q_en": "From the left seat you see the middle of the cowling exactly under the far end of the runway. Where is the aircraft pointing?",
+   "a_ar": "إلى يسار المدرج. عينك على يسار المحور، فوسط الغطاء يظهر لك إلى اليمين. ولكي يقع تحت طرف المدرج يجب أن تكون المقدمة قد استدارت إلى اليسار.",
+   "a_en": "To the left of the runway. Your eye is to the left of the axis, so the middle of the cowling appears to your right. For it to fall under the end of the runway, the nose must have turned to the left."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تضع الخط تحت مقعدك لا تحت منتصف الطائرة. وأن تنهي الانعطاف متأخراً، فتعود إلى الخط بانعطاف معاكس. وأن تقف والعجلة الأمامية مائلة. وأن تترك وراءك جزءاً كبيراً من المدرج بلا سبب. وأن تنظر إلى الشاشة لتعرف إن كنت مستقيماً، والمدرج كله أمامك.",
+   "text_en": "To put the line under your seat and not under the middle of the aircraft. To finish the turn late, and come back to the line with a turn the other way. To stop with the nose wheel turned. To leave a large part of the runway behind you for no reason. To look at the display to find out whether you are straight, while the whole runway lies in front of you."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ضع خط الوسط تحت منتصف البدن، واجعل طرف المدرج البعيد أمام عينيك لا فوق وسط الغطاء. تدحرج قليلاً لتستقيم العجلة الأمامية. قارن الرقم بالاتجاه، وأنزل كعبيك، وانظر بعيداً. وما بعد ذلك تجده في الدرس P076.",
+   "text_en": "Put the centreline under the middle of the fuselage, and bring the far end of the runway in front of your eyes, not over the middle of the cowling. Roll a little to straighten the nose wheel. Compare the number with the heading, put your heels down, and look far ahead. What comes next is in lesson P076."
+  }
+ ],
+ "key_terms": [
+  "holding_position_marking",
+  "heading_indicator",
+  "heading_bug",
+  "magnetic_compass",
+  "taxiing"
+ ],
+ "facts_used": [
+  "steer.bungee_deg",
+  "steer.diff_brake_deg"
+ ],
+ "parts": [
+  "pilot_seat",
+  "spinner",
+  "nose_wheel_tire",
+  "rudder_pedals"
+ ],
+ "cockpit": [
+  "hsi",
+  "hdg_knob",
+  "magnetic_compass"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين يجب أن يكون خط الوسط عند الاصطفاف؟",
+   "q_en": "Where should the centreline be when you are lined up?",
+   "choices_ar": [
+    "تحت مقعد الطيار",
+    "تحت العجلة الرئيسية اليسرى",
+    "تحت منتصف البدن، بين العجلتين الرئيسيتين",
+    "إلى يمين الطائرة كلها"
+   ],
+   "choices_en": [
+    "Under the pilot's seat",
+    "Under the left main wheel",
+    "Under the middle of the fuselage, between the main wheels",
+    "To the right of the whole aircraft"
+   ],
+   "answer": 2,
+   "explain_ar": "بذلك تبقى المسافة إلى حافتي المدرج متساوية.",
+   "explain_en": "This keeps the distances to the two runway edges equal."
+  },
+  {
+   "q_ar": "لماذا تتدحرج قليلاً إلى الأمام بعد انتهاء الانعطاف؟",
+   "q_en": "Why do you roll forward a little after the turn ends?",
+   "choices_ar": [
+    "لتسخين الإطارات",
+    "لتستقيم العجلة الأمامية قبل إضافة القدرة",
+    "لاختبار الخانق",
+    "ليراك البرج"
+   ],
+   "choices_en": [
+    "To warm the tyres",
+    "To straighten the nose wheel before adding power",
+    "To test the throttle",
+    "So that the tower sees you"
+   ],
+   "answer": 1,
+   "explain_ar": "العجلة المائلة تبدأ الإقلاع بانعطاف، والحركة إلى الأمام تقوّمها.",
+   "explain_en": "A turned wheel begins the takeoff with a turn, and rolling forward straightens it."
+  },
+  {
+   "q_ar": "من المقعد الأيسر، والطائرة مصطفة تماماً، أين ترى وسط غطاء المحرك؟",
+   "q_en": "From the left seat, with the aircraft perfectly lined up, where do you see the middle of the cowling?",
+   "choices_ar": [
+    "إلى يمين طرف المدرج البعيد قليلاً",
+    "تحته تماماً",
+    "إلى يساره",
+    "لا علاقة لمكان الجلوس بذلك"
+   ],
+   "choices_en": [
+    "A little to the right of the runway's far end",
+    "Exactly under it",
+    "To the left of it",
+    "Where you sit has nothing to do with it"
+   ],
+   "answer": 0,
+   "explain_ar": "عينك على يسار المحور، ووسط الغطاء على المحور نفسه.",
+   "explain_en": "Your eye is to the left of the axis, and the middle of the cowling is on the axis itself."
+  },
+  {
+   "q_ar": "بدأت الإقلاع، ورأيت طرف المدرج ينزاح إلى يسار البرج البعيد خلفه. أين صرت؟",
+   "q_en": "You have begun the takeoff, and the runway's end moves to the left of the distant tower behind it. Where are you now?",
+   "choices_ar": [
+    "على الخط تماماً",
+    "إلى يسار الخط",
+    "لا يمكن أن تعرف",
+    "إلى يمين الخط"
+   ],
+   "choices_en": [
+    "Exactly on the line",
+    "Left of the line",
+    "You cannot know",
+    "Right of the line"
+   ],
+   "answer": 3,
+   "explain_ar": "الشيء القريب ينزاح أمام البعيد عكس حركتك: تحركت إلى اليمين فانزاح إلى اليسار.",
+   "explain_en": "The nearer thing moves against the farther one opposite to your own movement: you moved right, so it moved left."
+  },
+  {
+   "q_ar": "اصطففت، والرقم أمامك 27، والاتجاه على HSI يقرأ 90. ماذا تفعل؟",
+   "q_en": "You have lined up, the number ahead is 27, and the heading on the HSI reads 90. What do you do?",
+   "choices_ar": [
+    "أقلع، فالخط صحيح",
+    "لا أتحرك، وأبلغ البرج، وأبحث عن سبب الفرق",
+    "أغير علامة الاتجاه إلى 90",
+    "أعتمد على الشاشة وحدها"
+   ],
+   "choices_en": [
+    "I take off, the line is right",
+    "I do not move, I tell the tower and look for the reason",
+    "I set the heading bug to 90",
+    "I trust the display alone"
+   ],
+   "answer": 1,
+   "explain_ar": "الرقم والاتجاه يجب أن يتفقا. الاختلاف يعني مدرجاً خطأ أو مؤشراً خطأ، وكلاهما سبب للوقوف.",
+   "explain_en": "Number and heading must agree. A difference means a wrong runway or a wrong indication, and both are a reason to stay where you are."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, Taxiing, pp. 2-19 to 2-20; Before-Takeoff Check, p. 2-21; Takeoff Checks, p. 2-22; Chapter 3, p. 3-6 (reference lines on a marked centerline) and p. 3-15 (the pilot sits to one side of the longitudinal axis); Chapter 6, Prior to Takeoff, p. 6-1; Takeoff Roll, p. 6-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Ground Control, p. 7-20"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task A, PA.IV.A.S6, p. 19"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

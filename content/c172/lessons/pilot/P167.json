@@ -1,0 +1,313 @@
+{
+ "id": "P167",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 167,
+ "title_ar": "خطوط العرض والطول",
+ "title_en": "Latitude and longitude",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن يميز خطوط العرض من خطوط الطول، ويذكر خط الصفر لكل منهما.",
+  "أن يفسر معنى رقم العرض ورقم الطول بأنهما زاويتان.",
+  "أن يقرأ موقعاً مكتوباً ويضعه على الكرة الأرضية أو على الخريطة.",
+  "أن يكشف الخطأ في الحرف أو في ترتيب الرقمين."
+ ],
+ "objectives_en": [
+  "To tell the lines of latitude from the lines of longitude, and name the zero line of each.",
+  "To explain that a latitude number and a longitude number are both angles.",
+  "To read a written position and place it on the globe or on the chart.",
+  "To catch a mistake in the letter or in the order of the two numbers."
+ ],
+ "summary_ar": "كيف تقول أين أنت لشخص لم يزر المكان؟ برقمين وحرفين. تعلّم شبكة خطوط العرض والطول، وكيف تكتب بها أي موقع على الأرض، وأين تجدها في سيسنا 172S.",
+ "summary_en": "How do you say where you are to someone who has never been there? With two numbers and two letters. Learn the net of latitude and longitude, how to write any position on Earth with it, and where you meet it in the Cessna 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تقول «أنا فوق القرية، شرق النهر»، ولا يعرف أحد أي قرية تقصد. لكن رقمين وحرفين يحددان نقطة واحدة على الأرض كلها. بهذه الطريقة يحفظ نظام GPS كل مطار وكل نقطة في الطريق، وبها تُرسم الخريطة، وبها تحدد فرق البحث مكان طائرة تحتاج إلى مساعدة.\n\nفي الدرس P053 رأيت الشبكة على الخريطة. هنا تعرف من أين جاءت.",
+   "text_en": "You say “I am over the village, east of the river”, and nobody knows which village you mean. But two numbers and two letters name one single point on the whole Earth. This is how GPS stores every airport and every point of a route, how the chart is drawn, and how search teams find an aircraft that needs help.\n\nIn lesson P053 you saw the net on the chart. Here you learn where it comes from."
+  },
+  {
+   "type": "text",
+   "heading": "خطوط العرض: كم تبعد شمالاً أو جنوباً؟",
+   "heading_en": "Latitude: how far north or south?",
+   "text": "تخيل دائرة حول وسط الأرض، على بعد واحد من القطبين. هذا خط الاستواء (Equator)، وعنده الصفر. والدوائر الموازية له فوقه وتحته هي خطوط العرض (Latitude)، وتُسمى المتوازيات. تمتد شرقاً وغرباً، لكنها تقيس البعد شمالاً N أو جنوباً S.\n\nوالرقم زاوية من مركز الأرض: صفر عند خط الاستواء، و{{fact:geo.pole_lat}} عند القطب، أي ربع دائرة. وكلما اقتربت من القطب صغرت الدائرة، حتى تصير نقطة.",
+   "text_en": "Imagine a circle round the middle of the Earth, equally far from both poles. This is the equator, and it is zero. The circles parallel to it, above and below, are the lines of latitude, also called parallels. They run east and west, but they measure how far you are north, N, or south, S.\n\nThe number is an angle at the centre of the Earth: zero at the equator and {{fact:geo.pole_lat}} at the pole, a quarter of a circle. The closer you come to the pole, the smaller the circle, until it is a point."
+  },
+  {
+   "type": "text",
+   "heading": "خطوط الطول: كم تبعد شرقاً أو غرباً؟",
+   "heading_en": "Longitude: how far east or west?",
+   "text": "خطوط الطول (Longitude) أنصاف دوائر من القطب الشمالي إلى القطب الجنوبي، وتقطع خط الاستواء بزاوية قائمة. لا يوجد بينها خط أوسط طبيعي، فاتفق الناس على واحد: خط الطول الرئيسي (Prime meridian) الذي يمر بغرينتش في إنجلترا. منه تعد شرقاً E أو غرباً W حتى {{fact:geo.lon_max}}.\n\nخطوط الطول متباعدة عند خط الاستواء، وتلتقي كلها عند القطبين. لذلك لا تتوازى، وسترى أثر ذلك حين تقيس المسار في الدرس P171.",
+   "text_en": "Lines of longitude are half circles from the North Pole to the South Pole, and they cross the equator at a right angle. None of them is a natural middle, so people agreed on one: the prime meridian, which passes through Greenwich in England. From it you count east, E, or west, W, up to {{fact:geo.lon_max}}.\n\nThe meridians are far apart at the equator and all meet at the poles. So they are not parallel, and you will see what this does when you measure a course in lesson P171."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تقرأ موقعاً مكتوباً؟",
+   "title_en": "How do you read a written position?",
+   "items": [
+    "العرض يُكتب أولاً. الحرف N أو S يقول لك في أي نصف من الأرض أنت.",
+    "اصعد أو انزل من خط الاستواء بمقدار الرقم. أنت الآن على دائرة كاملة، لا على نقطة.",
+    "الطول يأتي ثانياً. الحرف E أو W يقول لك في أي جهة من خط الصفر تتحرك.",
+    "حيث يقطع خط الطول تلك الدائرة يقع المكان. نقطة واحدة فقط."
+   ],
+   "items_en": [
+    "Latitude is written first. The letter N or S tells you which half of the Earth you are in.",
+    "Go up or down from the equator by the number. You are now on a whole circle, not at a point.",
+    "Longitude comes second. The letter E or W tells you which way to move from the zero line.",
+    "Where the meridian crosses that circle is the place. One point only."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "globe_fix",
+   "caption": "دائرة ونصف دائرة تصنعان نقطة واحدة",
+   "caption_en": "A circle and a half circle make one point",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "خط الاستواء في الوسط بين القطبين. هنا الصفر لخطوط العرض.",
+     "text_en": "The equator lies midway between the poles. Here latitude is zero."
+    },
+    {
+     "at": 0.12,
+     "show": 0.27,
+     "text": "تصعد الدائرة شمالاً حتى الرقم 30. الرقم زاوية من مركز الأرض، والدائرة صارت أصغر.",
+     "text_en": "The circle climbs north to number 30. The number is an angle at the Earth's centre, and the circle has become smaller."
+    },
+    {
+     "at": 0.31,
+     "show": 0.42,
+     "text": "هذا خط الطول الرئيسي، من قطب إلى قطب. هنا الصفر لخطوط الطول.",
+     "text_en": "This is the prime meridian, from pole to pole. Here longitude is zero."
+    },
+    {
+     "at": 0.45,
+     "show": 0.6,
+     "text": "تتحرك شرقاً حتى الرقم 45. هذا نصف دائرة آخر، ويلتقي بالأول عند القطبين.",
+     "text_en": "You move east to number 45. This is another half circle, and it meets the first at the poles."
+    },
+    {
+     "at": 0.63,
+     "show": 0.77,
+     "text": "تقاطعهما نقطة واحدة. تكتبها: العرض أولاً مع N، ثم الطول مع E.",
+     "text_en": "They cross at one point. You write it: latitude first with N, then longitude with E."
+    },
+    {
+     "at": 0.81,
+     "show": 0.98,
+     "text": "حرف واحد خطأ، W بدل E: الرقمان نفساهما، والنقطة في الجهة الأخرى من خط الصفر.",
+     "text_en": "One wrong letter, W in place of E: the same two numbers, and the point is on the other side of the zero line."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مثال من كتاب FAA",
+   "heading_en": "An example from the FAA book",
+   "text": "يعطي PHAK مثالين تقريبيين. واشنطن: {{fact:geo.washington_lat}} شمالاً و{{fact:geo.washington_lon}} غرباً. وشيكاغو: {{fact:geo.chicago_lat}} شمالاً و{{fact:geo.chicago_lon}} غرباً. قارن بينهما دون خريطة: رقم العرض في شيكاغو أكبر، فهي أبعد شمالاً. ورقم الطول الغربي فيها أكبر، فهي أبعد غرباً.\n\nودرجة واحدة مساحة واسعة. لذلك تُقسم كل درجة إلى ستين دقيقة، والدقيقة إلى ثوانٍ. وهي أجزاء من زاوية، لا من ساعة.",
+   "text_en": "PHAK gives two approximate examples. Washington: {{fact:geo.washington_lat}} north and {{fact:geo.washington_lon}} west. Chicago: {{fact:geo.chicago_lat}} north and {{fact:geo.chicago_lon}} west. Compare them without a chart: Chicago's latitude is larger, so it lies farther north. Its west longitude is larger too, so it lies farther west.\n\nOne degree covers a wide area. So each degree is divided into sixty minutes, and the minute into seconds. They are parts of an angle, not of an hour."
+  },
+  {
+   "type": "check",
+   "q_ar": "نقطتان لهما رقم العرض نفسه، والحرف نفسه N. هل هما في المكان نفسه؟",
+   "q_en": "Two points have the same latitude number and the same letter N. Are they at the same place?",
+   "a_ar": "ليس بالضرورة. هما على الدائرة نفسها، وقد يكون بينهما نصف الأرض. رقم الطول هو الذي يحدد أين على الدائرة.",
+   "a_en": "Not necessarily. They are on the same circle, and half the Earth may lie between them. The longitude tells you where on the circle."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S بنظام G1000",
+   "title_en": "On the Cessna 172S with the G1000",
+   "text": "مستقبل GPS يحسب موقع الطائرة برقمي العرض والطول، ثم يرسمها على الخريطة المتحركة. ولهذه الشبكة أثر في حدود الطائرة نفسها: دليل طراز NAV III لا يسمح بالملاحة بنظام G1000 أبعد من خط العرض {{fact:g1000.lat_limit}} شمالاً أو جنوباً، لأن المجال المغناطيسي قرب القطبين لا يصلح لها. ويذكر الدليل منطقتين أخريين أقرب إلى خط الاستواء من ذلك، فراجعه.",
+   "text_en": "The GPS receiver works out the aircraft's position as a latitude and a longitude, then draws it on the moving map. This net even appears in the aircraft's own limits: the NAV III manual does not allow navigation with the G1000 beyond {{fact:g1000.lat_limit}} of latitude, north or south, because the magnetic field near the poles is not suitable for it. The manual names two more areas that lie closer to the equator than that, so read it there."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخريطة المتحركة التي ترسم موقعك",
+   "label_en": "Show in the cockpit: the moving map that draws your position",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd",
+    "joystick"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "حيلة لا تنساها",
+   "title_en": "A trick to remember",
+   "text": "الرقم الذي يزيد على {{fact:geo.pole_lat}} لا يمكن أن يكون خط عرض. إذا رأيته في الخانة الأولى فقد انقلب الترتيب.",
+   "text_en": "A number above {{fact:geo.pole_lat}} cannot be a latitude. If you see one in the first place, the order has been swapped."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول إن خطوط العرض تقيس الشرق والغرب لأنها تمتد إليهما. الخط يمتد شرقاً، لكنه يقيس الشمال. وأن تكتب W مكان E، فتنتقل النقطة إلى الجهة الأخرى من خط الصفر. وأن تكتب الطول قبل العرض. وأن تُدخل نقطة في GPS وتطير إليها دون أن تنظر إلى مكانها على الخريطة: نظرة واحدة تكشف نقطة في قارة أخرى.",
+   "text_en": "To say that lines of latitude measure east and west because they run that way. The line runs east, but it measures north. To write W in place of E, which moves the point to the other side of the zero line. To write longitude before latitude. To enter a point in the GPS and fly to it without looking where it lies on the map: one look uncovers a point on another continent."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "خط العرض يقول كم أنت شمال خط الاستواء أو جنوبه. وخط الطول يقول كم أنت شرق خط غرينتش أو غربه. الأول دائرة، والثاني نصف دائرة، وتقاطعهما نقطة واحدة. اكتب العرض أولاً، ولا تنس الحرف. وفي الدرس التالي P168 ترى كيف يصنع خط الطول الساعة أيضاً.",
+   "text_en": "Latitude says how far you are north or south of the equator. Longitude says how far you are east or west of the Greenwich line. The first is a circle, the second a half circle, and they cross at one point. Write latitude first, and never forget the letter. In the next lesson, P168, you see how longitude also makes the clock."
+  }
+ ],
+ "key_terms": [
+  "latitude",
+  "longitude",
+  "sectional_chart"
+ ],
+ "facts_used": [
+  "geo.pole_lat",
+  "geo.lon_max",
+  "geo.washington_lat",
+  "geo.washington_lon",
+  "geo.chicago_lat",
+  "geo.chicago_lon",
+  "g1000.lat_limit"
+ ],
+ "parts": [],
+ "cockpit": [
+  "mfd",
+  "joystick"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يقيس خط العرض؟",
+   "q_en": "What does latitude measure?",
+   "choices_ar": [
+    "البعد شرقاً أو غرباً عن غرينتش",
+    "الارتفاع عن سطح البحر",
+    "البعد شمالاً أو جنوباً عن خط الاستواء",
+    "اتجاه الشمال المغناطيسي"
+   ],
+   "choices_en": [
+    "Distance east or west of Greenwich",
+    "Height above sea level",
+    "Distance north or south of the equator",
+    "The direction of magnetic north"
+   ],
+   "answer": 2,
+   "explain_ar": "الخط يمتد شرقاً وغرباً، لكن رقمه يعد من خط الاستواء إلى القطب.",
+   "explain_en": "The line runs east and west, but its number counts from the equator to the pole."
+  },
+  {
+   "q_ar": "أين تلتقي خطوط الطول كلها؟",
+   "q_en": "Where do all the meridians meet?",
+   "choices_ar": [
+    "عند القطبين",
+    "عند خط الاستواء",
+    "عند غرينتش",
+    "لا تلتقي أبداً"
+   ],
+   "choices_en": [
+    "At the poles",
+    "At the equator",
+    "At Greenwich",
+    "They never meet"
+   ],
+   "answer": 0,
+   "explain_ar": "كل خط طول نصف دائرة من قطب إلى قطب.",
+   "explain_en": "Every meridian is a half circle from pole to pole."
+  },
+  {
+   "q_ar": "مدينتان في النصف الشمالي وغرب غرينتش. الثانية رقماها أكبر من رقمي الأولى. أين تقع من الأولى؟",
+   "q_en": "Two cities are in the northern half and west of Greenwich. Both numbers of the second are larger. Where does it lie from the first?",
+   "choices_ar": [
+    "جنوباً وشرقاً",
+    "شمالاً وشرقاً",
+    "جنوباً وغرباً",
+    "شمالاً وغرباً"
+   ],
+   "choices_en": [
+    "South and east",
+    "North and east",
+    "South and west",
+    "North and west"
+   ],
+   "answer": 3,
+   "explain_ar": "العرض الأكبر أبعد عن خط الاستواء، والطول الغربي الأكبر أبعد غرباً عن خط الصفر.",
+   "explain_en": "A larger latitude is farther from the equator, and a larger west longitude is farther west of the zero line."
+  },
+  {
+   "q_ar": "كتب زميلك الحرف W بدل E، والرقمان صحيحان. ماذا يحدث للنقطة؟",
+   "q_en": "Your colleague wrote W in place of E, and both numbers are right. What happens to the point?",
+   "choices_ar": [
+    "لا يتغير شيء",
+    "تنتقل إلى الجهة الأخرى من خط الطول الرئيسي، على خط العرض نفسه",
+    "تنتقل إلى نصف الكرة الجنوبي",
+    "تصعد إلى القطب"
+   ],
+   "choices_en": [
+    "Nothing changes",
+    "It moves to the other side of the prime meridian, at the same latitude",
+    "It moves to the southern half",
+    "It goes up to the pole"
+   ],
+   "answer": 1,
+   "explain_ar": "الحرف جزء من الموقع، والخطأ فيه أكبر من خطأ صغير في الرقم.",
+   "explain_en": "The letter is part of the position, and a mistake in it is larger than a small mistake in the number."
+  },
+  {
+   "q_ar": "قرأت موقعاً، ورقمه الأول 120. ماذا تستنتج؟",
+   "q_en": "You read a position whose first number is 120. What do you conclude?",
+   "choices_ar": [
+    "المكان في أقصى الشمال",
+    "المكان على خط الاستواء",
+    "الترتيب مقلوب، لأن خط العرض لا يصل إلى هذا الرقم",
+    "الموقع بالثواني"
+   ],
+   "choices_en": [
+    "The place is in the far north",
+    "The place is on the equator",
+    "The order is swapped, because latitude never reaches this number",
+    "The position is in seconds"
+   ],
+   "answer": 2,
+   "explain_ar": "من خط الاستواء إلى القطب ربع دائرة فقط. الرقم الأكبر لا يكون إلا لخط الطول.",
+   "explain_en": "From the equator to the pole is only a quarter circle. A larger number can only be a longitude."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Latitude and Longitude (Meridians and Parallels), p. 16-3, and Figure 16-4, p. 16-4; Glossary, Latitude, p. G-17"
+  },
+  {
+   "id": "AIM",
+   "loc": "5-1-6, latitude/longitude coordinates in the route, p. 5-1-25"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, GPS, p. 9-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, G1000 Limitations, p. 2-18"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تقسيم الدرجة إلى ستين دقيقة.",
+   "reason": "PHAK ص G-17 يذكر الدرجات والدقائق والثواني دون العدد؛ العدد تعريف رياضي معروف."
+  },
+  {
+   "claim_ar": "حد خط العرض لنظام G1000 من دليل NAV III القديم.",
+   "reason": "يُطابَق مع POH طائرتك؛ قد يختلف في النسخ الأحدث. والمنطقتان الإضافيتان في الصفحة نفسها يذكرهما الدرس بلا أرقام."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

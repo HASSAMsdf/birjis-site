@@ -1,0 +1,344 @@
+{
+ "id": "P163",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 163,
+ "title_ar": "رموز جهاز المستجيب",
+ "title_en": "Transponder codes",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفسر لماذا لا يظهر الرقمان 8 و9 في رمز المستجيب.",
+  "أن يربط كل رمز طوارئ بحالته، وأن يعرف ما يفعله بعد ضبطه.",
+  "أن يأخذ رمز الطيران بالرؤية من النشرة المحلية، لا من كتاب أمريكي.",
+  "أن يغيّر الأرقام بترتيب لا يمر برمز طوارئ."
+ ],
+ "objectives_en": [
+  "To explain why the digits 8 and 9 never appear in a transponder code.",
+  "To match each emergency code to its case, and to know what to do after setting it.",
+  "To take the VFR code from the local publication, not from an American book.",
+  "To change the digits in an order that does not pass through an emergency code."
+ ],
+ "summary_ar": "أربعة أرقام تعرّف طائرتك على شاشة المراقب، وثلاثة رموز منها تطلق إنذاراً. تعلّم معنى كل رمز، وكيف تنتقل من رمز إلى آخر من غير أن تمر بالطوارئ بالخطأ.",
+ "summary_en": "Four digits identify your aircraft on the controller's screen, and three of the codes set off an alarm. Learn what each code means, and how to go from one code to another without passing through an emergency by mistake.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يطلب منك المراقب رمزاً جديداً، فتغيّر الأرقام واحداً بعد واحد. النتيجة النهائية صحيحة، لكن الجهاز مرّ في الطريق برقم يعني «أنا في خطر»، فأضاء إنذار على مكاتب المراقبين كلهم.\n\nشرح الدرس P032 أين مفاتيح الجهاز وما أوضاعه. وهنا نقف عند الأرقام نفسها: ماذا يعني كل رمز، ومن أين تأخذه، وكيف تنتقل بين رمزين بأمان.",
+   "text_en": "The controller asks you for a new code, and you change the digits one after another. The final result is right, but on the way the set passed through a number that means “I am in danger”, and an alarm lit up on every controller's desk.\n\nLesson P032 explained where the keys of the set are and what its modes do. Here we stay with the digits themselves: what each code means, where you get it, and how to go safely from one code to another."
+  },
+  {
+   "type": "text",
+   "heading": "أربعة أرقام من 0 إلى 7",
+   "heading_en": "Four digits from 0 to 7",
+   "text": "جهاز المستجيب، ويسمى أيضاً جهاز المرسل المجيب (Transponder)، يرد على رادار المراقبة برمز من أربعة أرقام. هذا هو رمز المرسل المجيب (Squawk code). وفي كل خانة ثمانية احتمالات فقط، من 0 إلى 7. فلا يوجد 8 ولا 9.\n\nثمانية احتمالات في أربع خانات تعطي 8 × 8 × 8 × 8، أي 4096 رمزاً. لذلك يستطيع المراقب أن يعطي كل طائرة في منطقته رمزاً مختلفاً، فتظهر بياناتها بجانب نقطتها هي.\n\nوحين تسمع كلمة Squawk ومعها أربعة أرقام، فالمطلوب أن تضبط هذا الرمز. يقولها المراقب رقماً رقماً: الرمز 2102 يُنطق «two one zero two». فأعدها عليه بالطريقة نفسها قبل أن تضبطها.",
+   "text_en": "The transponder answers the controller's radar with a code of four digits. This is the squawk code. Each place has only eight possibilities, from 0 to 7. There is no 8 and no 9.\n\nEight possibilities in four places give 8 × 8 × 8 × 8, that is 4096 codes. So a controller can give each aircraft in the area a different code, and its data appears beside its own blip.\n\nWhen you hear the word squawk with four digits, you are asked to set that code. The controller says it digit by digit: code 2102 is spoken “two one zero two”. Read it back in the same way before you set it."
+  },
+  {
+   "type": "text",
+   "heading": "رمز الطيران بالرؤية",
+   "heading_en": "The VFR code",
+   "text": "إذا كنت تطير بقواعد الطيران بالرؤية (VFR) ولم يعطك المراقب رمزاً خاصاً، تضبط رمزاً عاماً مشتركاً. في الولايات المتحدة هو {{fact:xpdr.vfr_code}}، على أي ارتفاع كنت. وهو يقول للمراقب: هذه طائرة تطير بالرؤية، وليس لها رمز خاص من المراقبة.\n\nلكن هذا الرقم ليس عالمياً. تختار كل دولة رمزها، وقد يكون لبلدك رمز آخر. خذه من نشرة معلومات الطيران في البلد الذي تطير فيه، وفي العراق من سلطة الطيران المدني العراقية، أو اسأل مدربك. لا تنقله من كتاب أو من جهاز ضبطه غيرك.",
+   "text_en": "If you fly under visual flight rules (VFR) and the controller has given you no code of your own, you set a common general code. In the United States it is {{fact:xpdr.vfr_code}}, at any altitude. It tells the controller: this aircraft flies visually and has no code of its own from a controller.\n\nBut this number is not worldwide. Each country chooses its own code, and yours may have another one. Take it from the aeronautical information publication of the country you fly in, in Iraq from the Iraqi Civil Aviation Authority, or ask your instructor. Do not copy it from a book or from a set that somebody else programmed."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة رموز تطلق إنذاراً",
+   "heading_en": "Three codes set off an alarm",
+   "text": "{{fact:xpdr.emergency_code}}: الطوارئ. تضبطه إذا كنت في خطر أو في حالة عاجلة ولم تستطع أن تكلم أحداً فوراً. أما إذا كنت تتكلم مع مراقب وعلى رمز أعطاك إياه، فابقَ على رمزك وأخبره بالكلام، إلا إذا طلب غير ذلك.\n\n{{fact:xpdr.lost_comm_code}}: فقدت الاتصال اللاسلكي، ولا خطر آخر على الطائرة. راجع الدرس P065.\n\n{{fact:xpdr.unlawful_code}}: تدخل غير مشروع، أي أن أحداً يستولي على الطائرة. لا يطلبه المراقب منك أبداً ما لم تخبره أنت أولاً، وحين يراه يسألك أن تؤكده. فإذا ضبطته بالخطأ فقل ذلك فوراً وصحّح الرمز.\n\nهذه الرموز ومعانيها هنا من دليل AIM الأمريكي. تأكد منها قبل الطيران في نشرة معلومات الطيران لبلدك، فهي التي تحدد ما تفعله.\n\nوالرمز لا يغني عن الراديو. قد تكون خارج تغطية الرادار فلا يراه أحد، فاضبط الرمز وتابع النداء.",
+   "text_en": "{{fact:xpdr.emergency_code}}: emergency. You set it when you are in distress or in an urgent situation and cannot talk to anyone at once. If you are already talking to a controller on a code given to you, stay on your code and tell the controller by voice, unless you are told otherwise.\n\n{{fact:xpdr.lost_comm_code}}: you have lost radio communication, and there is no other danger to the aircraft. See lesson P065.\n\n{{fact:xpdr.unlawful_code}}: unlawful interference, that is, somebody is taking over the aircraft. The controller never asks you for it unless you have told them first, and on seeing it asks you to confirm it. If you set it by mistake, say so at once and correct the code.\n\nThese codes and their meanings are taken here from the American AIM. Before you fly, check them in your country's aeronautical information publication, which decides what you do.\n\nThe code does not replace the radio. You may be outside radar coverage, where nobody sees it, so set the code and keep calling."
+  },
+  {
+   "type": "text",
+   "heading": "الطريق بين رمزين",
+   "heading_en": "The road between two codes",
+   "text": "تخيّل الرموز على جدول: الرقم الأول يختار السطر، والثاني يختار العمود. رموز الإنذار كلها متجاورة في سطر واحد، هو السطر الذي يبدأ بالرقم 7. فالخطر ليس في الرمز الذي تريده، بل في الزاوية التي تمر بها إليه.\n\nيعطي دليل AIM هذا المثال: أنت على 2700 والمطلوب 7200. إذا غيّرت الرقم الأول أولاً صار الجهاز على رمز الطوارئ. وإذا غيّرت الثاني أولاً مررت برمز 2200، وهو رمز عادي.",
+   "text_en": "Imagine the codes in a table: the first digit chooses the row, and the second chooses the column. The alarm codes all stand side by side in one row, the row that begins with 7. So the danger is not in the code you want, but in the corner you pass on the way to it.\n\nThe AIM gives this example: you are on 2700 and 7200 is asked for. If you change the first digit first, the set shows the emergency code. If you change the second digit first, you pass through 2200, an ordinary code."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "السبعة آخر من يدخل وأول من يخرج",
+   "title_en": "Seven is the last in and the first out",
+   "text": "قاعدة سهلة تنتج من هذا المثال: إذا كان الرمز الجديد يبدأ بالرقم 7 فاضبط السبعة في النهاية. وإذا كان رمزك الحالي يبدأ بالرقم 7 فغيّر السبعة أولاً. هكذا لا تجتمع السبعة الأولى أبداً مع رقم ثانٍ متروك من الرمز الآخر.",
+   "text_en": "An easy rule follows from this example: if the new code begins with 7, set the seven at the end. If your present code begins with 7, change the seven first. That way a leading seven never meets a second digit left over from the other code."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "squawk_digits",
+   "caption": "من 2700 إلى 7200: طريقان، وأحدهما يمر بالإنذار",
+   "caption_en": "From 2700 to 7200: two roads, and one passes the alarm",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "الرقم الأول يختار السطر، والثاني يختار العمود. رمزك الآن 2700: السطر 2 والعمود 7.",
+     "text_en": "The first digit chooses the row, the second the column. Your code is now 2700: row 2, column 7."
+    },
+    {
+     "at": 0.11,
+     "show": 0.19,
+     "text": "الخانات الحمراء في السطر 7 رموز الإنذار. والمطلوب 7200 في السطر نفسه.",
+     "text_en": "The red cells in row 7 are the alarm codes. The code you want, 7200, is in the same row."
+    },
+    {
+     "at": 0.22,
+     "show": 0.4,
+     "text": "تغيّر الرقم الأول أولاً فتنزل في العمود 7 وتصل إلى {{fact:xpdr.emergency_code}}: إنذار عند المراقب.",
+     "text_en": "You change the first digit first, so you go down column 7 and reach {{fact:xpdr.emergency_code}}: an alarm at the controller's desk."
+    },
+    {
+     "at": 0.43,
+     "show": 0.53,
+     "text": "ثم تغيّر الثاني فتصل إلى 7200. الرمز صحيح، لكن الإنذار سبقك.",
+     "text_en": "Then you change the second and reach 7200. The code is right, but the alarm went out before it."
+    },
+    {
+     "at": 0.57,
+     "show": 0.68,
+     "text": "نعيد من البداية: الرقم الثاني أولاً. تمر برمز 2200، وهو رمز عادي.",
+     "text_en": "We start again: the second digit first. You pass through 2200, an ordinary code."
+    },
+    {
+     "at": 0.7,
+     "show": 0.81,
+     "text": "والآن الأول: من 2 إلى 7. وصلت إلى 7200 وشاشة المراقب هادئة.",
+     "text_en": "Now the first: from 2 to 7. You are on 7200 and the controller's screen is quiet."
+    },
+    {
+     "at": 0.84,
+     "show": 0.97,
+     "text": "وفي العودة إلى 2700 تخرج السبعة أولاً، فتسلك الطريق الآمن نفسه.",
+     "text_en": "On the way back to 2700 the seven goes out first, so you take the same safe road."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "رمز جديد من المراقب",
+   "title_en": "A new code from the controller",
+   "items": [
+    "اكتب الأرقام الأربعة وأعد قراءتها على المراقب.",
+    "قارن الرقم الأول في الرمزين: هل يبدأ أحدهما بالرقم 7؟",
+    "غيّر الأرقام بالترتيب الآمن، ولا تتوقف في منتصفها.",
+    "اقرأ الرمز كاملاً على الشاشة، وتأكد أن وضع الارتفاع يعمل.",
+    "لا تضغط زر التعريف (IDENT) إلا إذا طلبه المراقب."
+   ],
+   "items_en": [
+    "Write down the four digits and read them back to the controller.",
+    "Compare the first digit of the two codes: does either begin with 7?",
+    "Change the digits in the safe order, and do not stop halfway.",
+    "Read the whole code on the display, and check that altitude reporting is on.",
+    "Do not press the IDENT key unless the controller asks for it."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: المفاتيح أسفل الشاشة، ومنها مفتاح XPDR",
+   "label_en": "Show in the cockpit: the keys under the display, with the XPDR key among them",
+   "panel": "nxi",
+   "hotspots": [
+    "pfd_softkeys",
+    "pfd"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائي المستجيب تحت المقصورة",
+   "label_en": "Show on the aircraft: the transponder antenna under the cabin",
+   "parts": [
+    "transponder_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "في لوحة G1000 تضبط الرمز من مفاتيح شاشة الطيران الرئيسية، والجهاز نفسه في مخروط الذيل. أما اللوحة التقليدية ففيها جهاز بأزرار من 0 إلى 7، أو جهاز بمقبض لكل رقم. وفي هذين الجهازين لا يبدأ الإرسال بالرمز الجديد إلا بعد ثوانٍ قليلة، فإن أكملت التغيير بسرعة لم يخرج الرمز العابر. لا تعتمد على ذلك: قد تقاطعك مهمة أخرى في منتصف التغيير. وفيهما زر VFR يعيد رمزاً محفوظاً، يستطيع غيرك أن يبدّله.",
+   "text_en": "On the G1000 panel you set the code with the keys of the primary flight display, and the unit itself is in the tailcone. The traditional panel has either a set with buttons from 0 to 7 or a set with a knob for each digit. In these two sets the new code is sent only after a few seconds, so if you finish the change quickly the passing code never goes out. Do not rely on it: another task may interrupt you halfway. Both have a VFR button that brings back a stored code, which somebody else can replace."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على 7300، والمطلوب 1500. أي رقم تغيّره أولاً؟",
+   "q_en": "You are on 7300, and 1500 is asked for. Which digit do you change first?",
+   "a_ar": "الأول. السبعة تخرج أولاً فتمر برمز 1300. لو غيّرت الثاني أولاً لوصلت إلى رمز التدخل غير المشروع، ولسألك المراقب عنه.",
+   "a_en": "The first one. The seven goes out first, and you pass through 1300. Had you changed the second digit first, you would have reached the code for unlawful interference, and the controller would have asked you about it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تضبط رمز الطوارئ ثم تسكت وتنتظر، والمراقب ينتظر صوتك. وأن تغيّر الرمز بعد طلب المراقب وتنسى أن تعيد قراءته، فتضبط رقماً سمعته خطأً. وأن تستعمل رمز الطيران بالرؤية الأمريكي في بلد آخر. وأن تترك رمز الرحلة السابقة على الجهاز: افحصه قبل كل إقلاع.",
+   "text_en": "To set the emergency code and then stay silent and wait, while the controller waits for your voice. To change the code when asked and forget to read it back, so that you set a number you misheard. To use the American VFR code in another country. To leave the code of the last flight on the set: check it before every takeoff."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الرمز أربعة أرقام من 0 إلى 7. رمز الطيران بالرؤية يحدده البلد الذي تطير فيه. وفي دليل AIM ثلاثة رموز تطلق إنذاراً، وكلها تبدأ بالرقم 7: طوارئ، وفقد اتصال، وتدخل غير مشروع. وعند التغيير تكون السبعة آخر من يدخل وأول من يخرج. والمرجع دائماً مدربك ودليل جهازك ونشرة بلدك.",
+   "text_en": "A code is four digits from 0 to 7. The VFR code is set by the country you fly in. In the AIM three codes set off an alarm, and all begin with 7: emergency, lost communication and unlawful interference. When you change codes, the seven is the last in and the first out. Your instructor, the guide of your set and your country's publication are always the reference."
+  }
+ ],
+ "key_terms": [
+  "transponder",
+  "squawk_code",
+  "ident",
+  "vfr",
+  "lost_communications",
+  "readback",
+  "altitude_reporting"
+ ],
+ "facts_used": [
+  "xpdr.vfr_code",
+  "xpdr.emergency_code",
+  "xpdr.lost_comm_code",
+  "xpdr.unlawful_code"
+ ],
+ "parts": [
+  "transponder_antenna"
+ ],
+ "cockpit": [
+  "pfd_softkeys",
+  "pfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي رمز من هذه لا يمكن أن يوجد؟",
+   "q_en": "Which of these codes cannot exist?",
+   "choices_ar": [
+    "0463",
+    "4182",
+    "7001",
+    "2657"
+   ],
+   "choices_en": [
+    "0463",
+    "4182",
+    "7001",
+    "2657"
+   ],
+   "answer": 1,
+   "explain_ar": "فيه الرقم 8، وكل خانة من 0 إلى 7 فقط.",
+   "explain_en": "It has an 8, and each place runs only from 0 to 7."
+  },
+  {
+   "q_ar": "تنتقل من 1600 إلى 7100. ما الترتيب الآمن؟",
+   "q_en": "You go from 1600 to 7100. What is the safe order?",
+   "choices_ar": [
+    "الرقم الأول ثم الثاني",
+    "أي ترتيب، فالنتيجة واحدة",
+    "أطفئ الرئيسي ثم غيّر",
+    "الرقم الثاني ثم الأول"
+   ],
+   "choices_en": [
+    "The first digit, then the second",
+    "Any order, the result is the same",
+    "Turn the master off, then change",
+    "The second digit, then the first"
+   ],
+   "answer": 3,
+   "explain_ar": "الأول قبل الثاني يعطي رمز فقد الاتصال في الطريق. أما العكس فيمر برمز 1100.",
+   "explain_en": "The first before the second gives the lost-communication code on the way. The other order passes through 1100."
+  },
+  {
+   "q_ar": "تعطل الراديو في الطيران، والطائرة سليمة. ما الرمز؟",
+   "q_en": "The radio fails in flight and the aircraft is fine. Which code?",
+   "choices_ar": [
+    "{{fact:xpdr.lost_comm_code}}",
+    "{{fact:xpdr.emergency_code}}",
+    "{{fact:xpdr.vfr_code}}",
+    "{{fact:xpdr.unlawful_code}}"
+   ],
+   "choices_en": [
+    "{{fact:xpdr.lost_comm_code}}",
+    "{{fact:xpdr.emergency_code}}",
+    "{{fact:xpdr.vfr_code}}",
+    "{{fact:xpdr.unlawful_code}}"
+   ],
+   "answer": 0,
+   "explain_ar": "هذا رمز فقد الاتصال. رمز الطوارئ للخطر، لا لعطل الراديو وحده.",
+   "explain_en": "This is the lost-communication code. The emergency code is for danger, not for a failed radio alone."
+  },
+  {
+   "q_ar": "تطير بالرؤية في بلد لا تعرفه. من أين تأخذ رمز الطيران بالرؤية؟",
+   "q_en": "You fly visually in a country you do not know. Where do you get the VFR code?",
+   "choices_ar": [
+    "من زر VFR في الجهاز",
+    "من كتاب أمريكي",
+    "من نشرة معلومات الطيران في ذلك البلد",
+    "أختار أي رمز سهل"
+   ],
+   "choices_en": [
+    "From the VFR button of the set",
+    "From an American book",
+    "From that country's aeronautical information publication",
+    "I choose any easy code"
+   ],
+   "answer": 2,
+   "explain_ar": "الرمز تحدده الدولة، والزر يعيد ما حفظه شخص قبلك.",
+   "explain_en": "The country sets the code, and the button brings back what somebody stored before you."
+  },
+  {
+   "q_ar": "ضبطت رمز الطوارئ لأنك لم تستطع أن تكلم أحداً. ماذا بعد؟",
+   "q_en": "You set the emergency code because you could not talk to anyone. What next?",
+   "choices_ar": [
+    "أنتظر حتى يناديني المراقب",
+    "أواصل النداء على الراديو",
+    "أعود إلى الرمز السابق بعد دقيقة",
+    "أطفئ الراديو لأوفر الكهرباء"
+   ],
+   "choices_en": [
+    "I wait until the controller calls me",
+    "I keep calling on the radio",
+    "I go back to the old code after a minute",
+    "I turn the radio off to save power"
+   ],
+   "answer": 1,
+   "explain_ar": "قد تكون خارج تغطية الرادار، فالرمز وحده لا يكفي.",
+   "explain_en": "You may be outside radar coverage, so the code alone is not enough."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-1-20, Transponder and ADS-B Out Operation, pp. 4-1-22 to 4-1-26 (code changes: 4-1-20e, p. 4-1-24); 6-2-2, Transponder Emergency Operation, p. 6-2-1; 6-3-2a2, p. 6-3-2; 6-3-4, p. 6-3-9; 6-4-2, p. 6-4-3"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Transponder and Figure 14-43, p. 14-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 9, Supplement 2, pp. S2-4 to S2-9; Supplement 16, p. S16-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, GTX 33 transponder, p. 7-64"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "رمز التدخل غير المشروع كما في AIM.",
+   "reason": "قيمة جديدة في content/facts.d/P163.json قُرئت في AIM 6-3-4، الصفحة 6-3-9، وتنتظر التدقيق."
+  },
+  {
+   "claim_ar": "رمز الطيران بالرؤية في العراق.",
+   "reason": "لا يذكره الدرس رقماً، ويحيل إلى نشرة سلطة الطيران المدني العراقية."
+  },
+  {
+   "claim_ar": "تأخر بدء الإرسال بالرمز الجديد في جهازي اللوحة التقليدية.",
+   "reason": "من ملحقي دليل 172S، والدرس يذكره بلا رقم."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

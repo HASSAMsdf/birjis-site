@@ -1,0 +1,317 @@
+{
+ "id": "P164",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 164,
+ "title_ar": "الدرج في الريح: وضع أدوات التحكم",
+ "title_en": "Taxiing in wind: control positions",
+ "acs": [
+  "II.D"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يحدد من أي ربع حول الطائرة تأتي الريح.",
+  "أن يفسر لماذا ينعكس وضع الجنيح حين تصير الريح من الخلف.",
+  "أن يذكر وضع الجنيح ودفة الارتفاع في كل ربع من الأرباع الأربعة.",
+  "أن يعرف أي ربع يحتاج إلى أكثر حذر في 172S ولماذا."
+ ],
+ "objectives_en": [
+  "To decide from which quarter around the aircraft the wind comes.",
+  "To explain why the aileron position reverses when the wind comes from behind.",
+  "To state the aileron and elevator position for each of the four quarters.",
+  "To know which quarters need the most care in the 172S, and why."
+ ],
+ "summary_ar": "على الأرض تهب الريح على جنيحك من الأمام أو من الخلف، فينقلب أثره. تعلّم السبب، وجدول الأرباع الأربعة كما في دليل سيسنا 172S، حتى تضع عجلة التحكم في مكانها الصحيح من غير حفظ.",
+ "summary_en": "On the ground the wind meets your aileron from ahead or from behind, and its effect turns over. Learn the reason, and the table of the four quarters as in the 172S handbook, so that you put the control wheel in the right place without rote learning.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "الطائرة الواقفة على الأرض لها جناحان، والريح لا تعرف أنها لا تطير. هبّة تدخل تحت الجناح أو تحت الذيل تكفي لتخفف الحمل عن عجلة، وقد تقلب طائرة خفيفة.\n\nذكر الدرس P073 أوضاع عجلة التحكم أثناء الدرج. وهنا نجيب عن سؤال أهم: لماذا ترفع الجنيح في ريح، وتخفضه في أخرى؟ من يفهم السبب لا يخطئ حين تتغير الريح في منعطف.",
+   "text_en": "An aircraft standing on the ground has wings, and the wind does not know that it is not flying. A gust that gets under the wing or under the tail is enough to take the load off a wheel, and it can turn a light aircraft over.\n\nLesson P073 named the positions of the control wheel during taxi. Here we answer a more important question: why do you raise the aileron in one wind and lower it in another? Whoever understands the reason makes no mistake when the wind changes in a turn."
+  },
+  {
+   "type": "text",
+   "heading": "أولاً: من أين تأتي الريح؟",
+   "heading_en": "First: where does the wind come from?",
+   "text": "المهم هو جهة الريح بالنسبة إلى مقدمة طائرتك، لا اسمها على الخريطة. قسّم الدائرة حول الطائرة أربعة أرباع: أمام يسار، وأمام يمين، وخلف يسار، وخلف يمين. الريح من ربع أمامي تسمى الريح الأمامية الجانبية (Quartering headwind)، ومن ربع خلفي تسمى الريح الخلفية الجانبية (Quartering tailwind).\n\nلتعرف الربع انظر إلى كيس الريح (Windsock)، أو قارن اتجاه الريح المعلن باتجاهك على مؤشر الوضع الأفقي (HSI). مثال: مقدمتك على 030 والريح من 330. الرقم 330 يقع على يسار أعلى الدائرة، وعلى بعد أقل من ربع دورة. فالريح من الأمام ومن اليسار.",
+   "text_en": "What matters is the side of the wind relative to your aircraft's nose, not its name on the chart. Divide the circle around the aircraft into four quarters: front left, front right, rear left and rear right. Wind from a front quarter is called a quartering headwind, and from a rear quarter a quartering tailwind.\n\nTo find the quarter, look at the windsock, or compare the reported wind direction with your heading on the horizontal situation indicator (HSI). Example: your nose is on 030 and the wind is from 330. The number 330 lies to the left of the top of the circle, less than a quarter turn away. So the wind comes from ahead and from the left."
+  },
+  {
+   "type": "text",
+   "heading": "الريح من الأمام: ارفع جنيح جهتها",
+   "heading_en": "Wind from ahead: raise the aileron on its side",
+   "text": "الريح الأمامية تجري على الجناح كما في الطيران، فتريد أن ترفع الجناح الذي تصل إليه أولاً. ارفع جنيحه (Aileron): يصطدم الهواء بالسطح المرفوع وينحرف إلى الأعلى، فيندفع الجناح إلى الأسفل. وينزل الجنيح الآخر في الوقت نفسه فيزيد رفع جناحه قليلاً، وهذا يساعد أيضاً.\n\nأي أنك تدير العجلة نحو الريح. ودفة الارتفاع (Elevator) تبقى في الوسط.",
+   "text_en": "A wind from ahead flows over the wing as in flight, so it tries to lift the wing it reaches first. Raise the aileron of that wing: the air strikes the raised surface and turns upward, and the wing is pushed down. The other aileron goes down at the same time and adds a little lift to its wing, which helps too.\n\nIn other words, you turn the wheel toward the wind. The elevator stays in the middle."
+  },
+  {
+   "type": "text",
+   "heading": "الريح من الخلف: كل شيء ينعكس",
+   "heading_en": "Wind from behind: everything turns over",
+   "text": "الآن تصل الريح إلى الحافة الخلفية للجناح أولاً. لو تركت الجنيح مرفوعاً لدخل الهواء تحته ورفع الجناح: الوضع الذي كان يحميك صار يؤذيك. اخفض جنيح جهة الريح، فيصطدم الهواء بوجهه العلوي ويضغطه إلى الأسفل.\n\nوالذيل مثل الجناح. إذا بقيت دفة الارتفاع في الوسط أو مرفوعة دخلت الريح تحتها ورفعت الذيل، وقد تنقلب الطائرة على مقدمتها. اخفضها فتضغط الريح الذيل إلى الأسفل. أي أنك تدير العجلة بعيداً عن الريح وتدفعها إلى الأمام.",
+   "text_en": "Now the wind reaches the trailing edge of the wing first. If you left the aileron raised, the air would get under it and lift the wing: the position that protected you now harms you. Lower the aileron on the wind's side, so that the air strikes its upper face and presses it down.\n\nThe tail is like the wing. If the elevator stays in the middle or up, the wind gets under it and lifts the tail, and the aircraft may go over on its nose. Lower it, and the wind presses the tail down. In other words, you turn the wheel away from the wind and push it forward."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "wind_quarters",
+   "caption": "الريح تدور حول الطائرة: متى يضغط الجنيح ومتى يرفع؟",
+   "caption_en": "The wind goes round the aircraft: when does the aileron press, and when does it lift?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.045,
+     "text": "الطائرة واقفة والأدوات في الوسط. الريح من الأمام ومن اليسار تريد أن ترفع الجناح الأيسر.",
+     "text_en": "The aircraft stands still with the controls neutral. The wind from ahead and from the left tries to lift the left wing."
+    },
+    {
+     "at": 0.06,
+     "show": 0.18,
+     "text": "ترفع الجنيح الأيسر. يصطدم به الهواء وينحرف إلى الأعلى، فيندفع الجناح إلى الأسفل.",
+     "text_en": "You raise the left aileron. The air strikes it and turns upward, and the wing is pushed down."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "صارت الريح من الأمام ومن اليمين. ترفع الجنيح الأيمن، ودفة الارتفاع ما زالت في الوسط.",
+     "text_en": "The wind now comes from ahead and from the right. You raise the right aileron, with the elevator still neutral."
+    },
+    {
+     "at": 0.39,
+     "show": 0.54,
+     "text": "الريح الآن من الخلف ومن اليمين، والجنيح ما زال مرفوعاً: يدخل الهواء تحته ويرفع الجناح.",
+     "text_en": "The wind is now from behind and from the right, and the aileron is still up: the air gets under it and lifts the wing."
+    },
+    {
+     "at": 0.57,
+     "show": 0.71,
+     "text": "تخفض الجنيح الأيمن وتخفض دفة الارتفاع. تضغط الريح على وجهيهما العلويين، فيثبت الجناح والذيل.",
+     "text_en": "You lower the right aileron and lower the elevator. The wind presses on their upper faces, and wing and tail stay down."
+    },
+    {
+     "at": 0.73,
+     "show": 0.87,
+     "text": "من الخلف ومن اليسار: الجنيح الأيسر هو المنخفض، ودفة الارتفاع تبقى منخفضة.",
+     "text_en": "From behind and from the left: the left aileron is the one that is down, and the elevator stays down."
+    },
+    {
+     "at": 0.9,
+     "show": 0.98,
+     "text": "القاعدة كلها: من الأمام جنيح جهة الريح مرفوع، ومن الخلف منخفض ومعه دفة الارتفاع.",
+     "text_en": "The whole rule: from ahead the aileron on the wind's side is up; from behind it is down, and the elevator with it."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "جدول الأرباع الأربعة في 172S",
+   "title_en": "The table of the four quarters in the 172S",
+   "items": [
+    "من الأمام ومن اليسار: الجنيح الأيسر مرفوع، ودفة الارتفاع في الوسط.",
+    "من الأمام ومن اليمين: الجنيح الأيمن مرفوع، ودفة الارتفاع في الوسط.",
+    "من الخلف ومن اليسار: الجنيح الأيسر منخفض، ودفة الارتفاع منخفضة.",
+    "من الخلف ومن اليمين: الجنيح الأيمن منخفض، ودفة الارتفاع منخفضة."
+   ],
+   "items_en": [
+    "Front left: left aileron up, elevator neutral.",
+    "Front right: right aileron up, elevator neutral.",
+    "Rear left: left aileron down, elevator down.",
+    "Rear right: right aileron down, elevator down."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الجنيحان ودفة الارتفاع وعجلة التحكم",
+   "label_en": "Show on the aircraft: the ailerons, the elevator and the control wheel",
+   "parts": [
+    "aileron",
+    "elevator",
+    "control_wheel"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "على سيسنا 172S: احذر الريح الخلفية الجانبية القوية",
+   "title_en": "On the Cessna 172S: beware of a strong quartering tailwind",
+   "text": "ينبه دليل 172S إلى هذا الوضع خاصة: لا تفتح الخانق فجأة، ولا تضغط الفرامل بقوة. فالفرملة تنقل الوزن إلى العجلة الأمامية، والريح ترفع الذيل من الخلف، والاثنان يدفعان المقدمة إلى الأسفل. وجّه الطائرة بالعجلة الأمامية ودفة الاتجاه. وللطائرة ذات عجلة الذيل قواعد أخرى لدفة الارتفاع، فلا تنقل هذا الجدول إليها.",
+   "text_en": "The 172S handbook warns about this case in particular: do not open the throttle suddenly and do not brake hard. Braking moves weight onto the nose wheel while the wind lifts the tail from behind, and both push the nose down. Steer the aircraft with the nose wheel and the rudder. A tailwheel aircraft has other rules for the elevator, so do not carry this table over to it."
+  },
+  {
+   "type": "text",
+   "heading": "في المنعطف",
+   "heading_en": "In the turn",
+   "text": "الريح ثابتة وأنت تدور، فتنتقل من ربع إلى ربع. قبل كل منعطف اسأل نفسك: أين ستكون الريح بعده؟ وحرّك العجلة مع دوران الطائرة، لا بعد أن ينتهي. وأصعب المنعطفات حين تخرج من ريح خلفية إلى ريح أمامية: عندها يكثر الانحراف المفاجئ، لأن الطائرة تميل إلى أن تدير مقدمتها نحو الريح. فأبطئ قبل المنعطف.\n\nولا تتوقع أن توجّهك هذه السطوح. في السرعة البطيئة وبلا ريح لا أثر لها تقريباً. التوجيه بالدواسات، والعجلة للحماية من الريح.",
+   "text_en": "The wind stays and you turn, so it moves from one quarter to another. Before every turn ask yourself: where will the wind be after it? Move the wheel while the aircraft turns, not after it has finished. The hardest turn is from a tailwind into a headwind: sudden swerves are most likely there, because the aircraft tends to turn its nose into the wind. So slow down before the turn.\n\nDo not expect these surfaces to steer you. At low speed and without wind they have almost no effect. The pedals steer, and the wheel protects against the wind."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: عجلة التحكم، واتجاهك على HSI",
+   "label_en": "Show in the cockpit: the control wheel, and your heading on the HSI",
+   "panel": "nxi",
+   "hotspots": [
+    "control_wheel",
+    "hsi"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مقدمتك على 180 والريح من 040. أين الريح، وما وضع الأدوات؟",
+   "q_en": "Your nose is on 180 and the wind is from 040. Where is the wind, and what are the control positions?",
+   "a_ar": "040 على بعد أكثر من ربع دورة من 180، وعلى اليسار، فالريح من الخلف ومن اليسار. الجنيح الأيسر منخفض، أي العجلة إلى اليمين، ودفة الارتفاع منخفضة، أي العجلة إلى الأمام.",
+   "a_en": "040 is more than a quarter turn from 180, on the left, so the wind comes from behind and from the left. Left aileron down, that is the wheel to the right, and elevator down, that is the wheel forward."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تحفظ «أدر نحو الريح» وتنسى النصف الثاني من القاعدة. وأن تضبط العجلة مرة في بداية الدرج ثم تتركها في كل المنعطفات. وأن تخلط بين العجلة والجنيح: حين تديرها إلى اليسار يرتفع الأيسر وينزل الأيمن. وأن تسحب العجلة إلى الخلف في ريح خلفية، فترفع دفة الارتفاع وتفتح للريح طريقاً تحت الذيل.",
+   "text_en": "To learn “turn toward the wind” and forget the second half of the rule. To set the wheel once at the start of taxi and leave it through all the turns. To confuse the wheel with the aileron: when you turn it left, the left one goes up and the right one goes down. To pull the wheel back in a tailwind, which raises the elevator and opens the wind a way under the tail."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ريح من الأمام: أدر العجلة نحوها، ودفة الارتفاع في الوسط. ريح من الخلف: أدر العجلة بعيداً عنها وادفعها إلى الأمام. والسبب واحد في الحالتين: ضع السطح بحيث تضغطه الريح إلى الأسفل ولا تدخل تحته. وإذا نسيت الجدول فاسأل سؤالاً واحداً: أي وجه من السطح تضربه الريح؟ يجب أن يكون الوجه العلوي. والمرجع دليل طائرتك ومدربك.",
+   "text_en": "Wind from ahead: turn the wheel toward it, with the elevator in the middle. Wind from behind: turn the wheel away from it and push it forward. The reason is the same in both: place the surface so that the wind presses it down and does not get under it. If you forget the table, ask one question: which face of the surface does the wind strike? It must be the upper one. Your aircraft's handbook and your instructor are the reference."
+  }
+ ],
+ "key_terms": [
+  "taxiing",
+  "quartering_headwind",
+  "quartering_tailwind",
+  "aileron",
+  "elevator",
+  "weathervaning"
+ ],
+ "facts_used": [],
+ "parts": [
+  "aileron",
+  "elevator",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تدرج والريح من الأمام ومن اليمين. أي وضع صحيح؟",
+   "q_en": "You taxi with the wind from ahead and from the right. Which position is right?",
+   "choices_ar": [
+    "الجنيح الأيسر مرفوع ودفة الارتفاع منخفضة",
+    "الجنيح الأيمن منخفض ودفة الارتفاع منخفضة",
+    "الجنيح الأيمن مرفوع ودفة الارتفاع في الوسط",
+    "الجنيحان ودفة الارتفاع في الوسط"
+   ],
+   "choices_en": [
+    "Left aileron up and elevator down",
+    "Right aileron down and elevator down",
+    "Right aileron up and elevator neutral",
+    "Ailerons and elevator neutral"
+   ],
+   "answer": 2,
+   "explain_ar": "العجلة نحو الريح، أي إلى اليمين، فيرتفع الأيمن.",
+   "explain_en": "The wheel goes toward the wind, to the right, so the right one goes up."
+  },
+  {
+   "q_ar": "لماذا يؤذيك الجنيح المرفوع حين تأتي الريح من الخلف؟",
+   "q_en": "Why does a raised aileron harm you when the wind comes from behind?",
+   "choices_ar": [
+    "لأن الهواء يدخل تحته ويرفع الجناح",
+    "لأنه يزيد سرعة الدرج",
+    "لأنه يسخّن الفرامل",
+    "لأنه يدير العجلة الأمامية"
+   ],
+   "choices_en": [
+    "Because the air gets under it and lifts the wing",
+    "Because it increases the taxi speed",
+    "Because it heats the brakes",
+    "Because it turns the nose wheel"
+   ],
+   "answer": 0,
+   "explain_ar": "الريح تصل إلى الحافة الخلفية أولاً، فتجد الوجه السفلي للجنيح المرفوع.",
+   "explain_en": "The wind reaches the trailing edge first, and meets the lower face of the raised aileron."
+  },
+  {
+   "q_ar": "الريح من الخلف ومن اليسار. كيف تمسك العجلة؟",
+   "q_en": "The wind is from behind and from the left. How do you hold the wheel?",
+   "choices_ar": [
+    "إلى اليسار وإلى الخلف",
+    "إلى اليسار وفي الوسط",
+    "إلى اليمين وإلى الخلف",
+    "إلى اليمين وإلى الأمام"
+   ],
+   "choices_en": [
+    "Left and back",
+    "Left and neutral",
+    "Right and back",
+    "Right and forward"
+   ],
+   "answer": 3,
+   "explain_ar": "الجنيح الأيسر ينزل حين تدير العجلة إلى اليمين، ودفة الارتفاع تنزل حين تدفعها.",
+   "explain_en": "The left aileron goes down when you turn the wheel right, and the elevator goes down when you push it."
+  },
+  {
+   "q_ar": "في ريح خلفية جانبية قوية بطائرة 172S، ما الذي تتجنبه؟",
+   "q_en": "In a strong quartering tailwind in a 172S, what do you avoid?",
+   "choices_ar": [
+    "استعمال الدواسات",
+    "فتح الخانق فجأة والفرملة القوية",
+    "دفع العجلة إلى الأمام",
+    "الدرج ببطء"
+   ],
+   "choices_en": [
+    "Using the pedals",
+    "Opening the throttle suddenly and braking hard",
+    "Pushing the wheel forward",
+    "Taxiing slowly"
+   ],
+   "answer": 1,
+   "explain_ar": "الاثنان يساعدان الريح على قلب الطائرة على مقدمتها أو تغيير اتجاهها.",
+   "explain_en": "Both help the wind to tip the aircraft onto its nose or swing it round."
+  },
+  {
+   "q_ar": "مقدمتك على 270 والريح من 300. من أي ربع تأتي؟",
+   "q_en": "Your nose is on 270 and the wind is from 300. Which quarter is it?",
+   "choices_ar": [
+    "أمام يمين",
+    "أمام يسار",
+    "خلف يمين",
+    "خلف يسار"
+   ],
+   "choices_en": [
+    "Front right",
+    "Front left",
+    "Rear right",
+    "Rear left"
+   ],
+   "answer": 0,
+   "explain_ar": "300 بعد 270 مع عقارب الساعة وبأقل من ربع دورة: أمام ويمين.",
+   "explain_en": "300 comes after 270 clockwise, by less than a quarter turn: ahead and right."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, Taxiing, pp. 2-19 to 2-20, Figure 2-15, Control positions of the nosewheel airplane"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Taxiing, pp. 4-27 to 4-28, Figure 4-2, Taxiing Diagram"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Taxiing, pp. 4-21 to 4-22, Figure 4-2, Taxiing Diagram"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
