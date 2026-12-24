@@ -1,0 +1,102 @@
+{
+ "id": "landing_taxi_lights",
+ "no": 114,
+ "section": 1,
+ "group": "N",
+ "ata": "33",
+ "name_ar": "أضواء الهبوط والدرج",
+ "name_en": "Landing and taxi lights",
+ "function_ar": "ضوءان في الحافة الأمامية للجناح الأيسر: واحد يكشف المدرج عند الهبوط وواحد يكشف الأرض أثناء الدرج.",
+ "function_en": "Two lights in the leading edge of the left wing: one shows the runway for landing and one shows the ground while taxiing.",
+ "description_ar": "أضواء الهبوط والدرج (Landing and taxi lights, ATA 33) ضوءان متجاوران خلف غطاء شفاف. ضوء الهبوط قوي وشعاعه مركّز وبعيد، ليرى الطيار المدرج وهو يقترب منه. وضوء الدرج أضعف، ومهمته أن يكشف الأرض أمام الطائرة، ليرى الطيار الحواف والعلامات. لكل واحد مفتاحه، لأن استعمالهما مختلف. ولهما فائدة ثانية نهاراً: الضوء المتجه إلى الأمام يجعل الطائرة مرئية للآخرين. ودليل المعلومات يوصي باستعمال ضوء الدرج وحده لزيادة الظهور في دائرة المطار، حتى يطول عمر ضوء الهبوط. وبعض أنواع المصابيح يسخن كثيراً ويحتاج هواءً يبرده، فلا يُترك مضاءً طويلاً والطائرة واقفة. مثال من الساحة: وجد الطالب قبل رحلة ليلية أن ضوء الهبوط لا يعمل. لم يقل إن ضوء الدرج يكفي، بل راجع متطلبات الرحلة مع مدربه وأبلغ الصيانة.",
+ "description_en": "The landing and taxi lights (ATA 33) are two lights side by side behind a clear cover. The landing light is strong, with a concentrated, far-reaching beam, so that the pilot sees the runway while approaching it. The taxi light is weaker, and its job is to light the ground ahead of the airplane, so that the pilot sees the edges and markings. Each has its own switch, because they are used differently. They have a second use in daytime: a light pointing forward makes the airplane visible to others. The Information Manual recommends using only the taxi light to be more visible in the traffic pattern, so that the landing light lasts longer. Some types of lamp get very hot and need air to cool them, so they are not left on for long while the airplane is standing still. A ramp example: before a night flight a student found that the landing light did not work. He did not say that the taxi light was enough; he reviewed the requirements for the flight with his instructor and reported it to maintenance.",
+ "location_ar": "في الحافة الأمامية للجناح الأيسر، إلى الخارج من الدعامة، خلف غطاء شفاف واحد.",
+ "location_en": "In the leading edge of the left wing, outboard of the strut, behind one clear cover.",
+ "mesh_nodes": [
+  "landing_taxi_lights"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل كل ضوء بمفتاحه وتأكد أنه هو الذي يضيء لا جاره.",
+  "ابحث عن مصباح أسود أو مكسور، وعاكس باهت أو صدئ، ورطوبة في الداخل.",
+  "تأكد أن المصباح ثابت في حامله، وأن الأسلاك والأرضي مثبتة بلا احتكاك.",
+  "افحص توجيه الشعاعين كما يحدد دليل الصيانة بعد استبدال مصباح أو إصلاح الحافة الأمامية.",
+  "استبدل المصباح بالنوع المحدد للطائرة فقط، وبعد أن يبرد."
+ ],
+ "inspection_en": [
+  "Turn on each light with its own switch and make sure that it is the one that lights, not its neighbor.",
+  "Look for a blackened or broken lamp, a dull or rusty reflector, and moisture inside.",
+  "Make sure that the lamp is secure in its mount and that the wires and the ground connection are fixed with no chafing.",
+  "Check the aim of both beams as the maintenance manual specifies after a lamp is replaced or the leading edge is repaired.",
+  "Replace a lamp only with the type specified for the airplane, and after it has cooled."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى المصباحين وإلى نظافة الغطاء أمامهما، ثم جرّبهما قبل الرحلة الليلية.",
+  "أطفئ ضوء الهبوط حين يواجهك طيار آخر على الأرض؛ أنت تبهره.",
+  "لا تنظر إلى الضوء من قرب وهو يعمل، ولا تلمس المصباح بعد إطفائه مباشرة."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around, look at both lamps and at how clean the cover in front of them is, then test them before a night flight.",
+  "Turn off the landing light when another pilot faces you on the ground; you are dazzling him.",
+  "Do not look at the light from close up while it is on, and do not touch the lamp just after it is turned off."
+ ],
+ "related": [
+  "wing_skin",
+  "light_lens",
+  "wing"
+ ],
+ "lessons": [
+  "E093",
+  "E092",
+  "P093",
+  "P023",
+  "P073",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 4, pp. 4-11 and 4-30"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-101 to 9-102"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, pp. 11-6 and 11-8"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الضوءين على طول الحافة الأمامية، وأيهما ضوء الهبوط وأيهما ضوء الدرج.",
+   "reason": "النص يقول الحافة الأمامية للجناح الأيسر فقط، والمجسّم يضع النافذة إلى الخارج من الدعامة مباشرة بقياس تقريبي من رسم المناظر الثلاثة (Figure 1-1). ترتيب الضوءين غير مذكور ولذلك لم يُكتب."
+  },
+  {
+   "claim_ar": "نوع المصباح ومفتاحه يختلفان حسب سنة الصنع.",
+   "reason": "الدليلان القديمان يذكران مفتاحين منفصلين؛ الدرس E093 يذكر مفتاحاً ثلاثياً في طائرات أحدث بحالة مراجعة. يُطابق مع POH الطائرة."
+  }
+ ]
+}

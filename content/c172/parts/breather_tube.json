@@ -1,0 +1,102 @@
+{
+ "id": "breather_tube",
+ "no": 130,
+ "section": 1,
+ "group": "O",
+ "ata": "72",
+ "name_ar": "مخرج أنبوب تنفس علبة المرفق",
+ "name_en": "Crankcase breather outlet",
+ "function_ar": "طرف الأنبوب الذي يُخرج غازات علبة المرفق وبخار زيتها إلى خارج الطائرة، فلا يتجمع الضغط داخل المحرك.",
+ "function_en": "The end of the tube that carries the crankcase gases and oil vapor out of the airplane, so that pressure does not build up inside the engine.",
+ "description_ar": "داخل علبة المرفق ضغط لا يُراد: جزء صغير من غازات الاحتراق يهرب حول حلقات المكابس (Blow-by)، ومعه بخار زيت ورطوبة. لو حُبس لارتفع الضغط وتسرب الزيت إلى الخارج، لذلك يطلب كتاب محرك الطائرة أن تُفتح علبة المرفق على الجو. وفي 172S يتصل بعلبة المرفق أنبوب تنفس (Crankcase breather, ATA 72) ينزل داخل غطاء المحرك وينتهي طرفه تحته، فيبقى الضغط في الداخل قريباً من ضغط الجو. ويذكر دليل المعلومات عازلاً لهذا الأنبوب ضمن عدّة الشتاء؛ والسبب المرجّح أن الرطوبة الخارجة منه قد تتجمد في البرد الشديد. ولهذا الطرف قيمة كبيرة في التشخيص: يشرح كتاب محرك الطائرة أن الهواء الذي يُسمع عنده في اختبار الانضغاط تسرّب حول حلقات المكبس، وأن النفخ منه علامة على تآكل الحلقات أو جدار الأسطوانة. مثال من الهنجر: في اختبار الانضغاط تقرأ أسطوانة أقل من أخواتها، فيقرّب الفني أذنه من طرف الأنبوب ويسمع هواءً مستمراً. فيعرف أن البحث في الحلقات والبرميل، لا في الصمامات.",
+ "description_en": "There is unwanted pressure inside the crankcase: a small part of the combustion gases escapes past the piston rings (blow-by), together with oil vapor and moisture. If it were trapped, the pressure would rise and oil would leak out, so the Powerplant Handbook requires the crankcase to be open to the atmosphere. On the 172S a breather tube (ATA 72) is connected to the crankcase; it runs down inside the engine cowling and ends below it, keeping the pressure inside close to that of the atmosphere. The Information Manual names insulation for this tube as part of the winterization kit; the likely reason is that the moisture leaving it can freeze in very cold weather. This end is very useful for diagnosis: the Powerplant Handbook explains that air heard at it during a compression test is leakage past the piston rings, and that blow-by from it is a sign of worn rings or cylinder wall. A hangar example: in a compression test one cylinder reads lower than the others, so the technician puts his ear near the end of the tube and hears a steady flow of air. He then knows to search in the rings and the barrel, not in the valves.",
+ "location_ar": "تحت مؤخرة المحرك: ينزل الأنبوب داخل الغطاء أمام الجدار الناري، ويظهر طرفه من أسفله. المجسّم يعرض الطرف وحده، ومكانه وجهته فيه تقريبيان.",
+ "location_en": "Below the rear of the engine: the tube runs down inside the cowling ahead of the firewall, and its end shows from underneath. The model shows only this end, and its place and side there are approximate.",
+ "mesh_nodes": [
+  "breather_tube"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الطرف مفتوح: لا طين ولا عش حشرات ولا جليد، وأن الأنبوب غير مثني ولا مضغوط في طريقه.",
+  "افحص الأنبوب ومشابكه بحثاً عن الاحتكاك والشقوق وارتخاء التثبيت.",
+  "انظر إلى كمية الزيت حول الطرف: زيادة واضحة عن المعتاد توجّه البحث إلى مستوى الزيت، ثم إلى حلقات المكابس.",
+  "في اختبار الانضغاط استمع عند هذا الطرف: الهواء المسموع فيه تسرب حول الحلقات.",
+  "إن كان عازل الشتاء مركّباً فافحص ثباته، وتأكد أنه لا يغطي الفتحة."
+ ],
+ "inspection_en": [
+  "Make sure the end is open: no mud, insect nest or ice, and that the tube is not kinked or crushed along its way.",
+  "Inspect the tube and its clamps for chafing, cracks and loose mounting.",
+  "Look at the amount of oil around the end: a clear increase over the usual points the search to the oil level, then to the piston rings.",
+  "During a compression test listen at this end: air heard there is leakage past the rings.",
+  "If the winter insulation is fitted, check that it is secure and does not cover the opening."
+ ],
+ "pilot_notes_ar": [
+  "بعد الرحلة انظر إلى طرف الأنبوب وما حوله: زيت كثير خرج منه يُبلَّغ إلى الصيانة.",
+  "سجّل كمية الزيت التي تضيفها كل مرة؛ بطن يتسخ بسرعة مع مستوى ينقص خبر مهم، لا اتساخ يُمسح.",
+  "في البرد الشديد انظر إلى الطرف قبل التشغيل وتأكد أن لا جليد يسده."
+ ],
+ "pilot_notes_en": [
+  "After the flight look at the end of the tube and around it: if a lot of oil has come out of it, report it to maintenance.",
+  "Write down how much oil you add each time; a belly that gets dirty quickly while the level drops is important news, not dirt to be wiped off.",
+  "In very cold weather look at the end before starting and make sure no ice is blocking it."
+ ],
+ "related": [
+  "cowling_baffling",
+  "crankcase",
+  "piston_rings",
+  "oil_filler_dipstick",
+  "cooling_air_outlet"
+ ],
+ "lessons": [
+  "E067",
+  "E086",
+  "E066",
+  "P021"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, Chapter 10 and Chapter 11"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List; Section 9, Supplement 8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Equipment List"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المكان الذي يخرج منه طرف الأنبوب تحت الغطاء في 172S، وأي جهة، وشكل قصّة طرفه.",
+   "reason": "دليل المعلومات يثبت وجود الأنبوب (عازل خط التنفس في قائمة المعدات وملحق عدّة الشتاء) ولا يقول أين يخرج؛ يُطابق مع دليل الصيانة وصور الطائرة. الرسم تقديري."
+  },
+  {
+   "claim_ar": "العازل الشتوي وُضع لأن الرطوبة الخارجة من الأنبوب قد تتجمد في البرد الشديد فتسده.",
+   "reason": "معرفة عامة عن المحركات المكبسية؛ دليل المعلومات يذكر العازل ولا يشرح سببه؛ يُطابق مع نشرات صانع المحرك."
+  }
+ ]
+}

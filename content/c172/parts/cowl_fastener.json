@@ -1,0 +1,106 @@
+{
+ "id": "cowl_fastener",
+ "no": 126,
+ "section": 1,
+ "group": "O",
+ "ata": "71",
+ "name_ar": "مثبت الغطاء السريع",
+ "name_en": "Cowling quick-release fastener",
+ "function_ar": "مثبت يُقفل ويُفتح بجزء من دورة، فيمسك لوح غطاء المحرك بإحكام ويُفك بسرعة كلما احتاج الفني إلى الوصول.",
+ "function_en": "A fastener that locks and opens with part of a turn, so it holds the cowling panel firmly and comes undone quickly whenever the technician needs access.",
+ "description_ar": "المثبت السريع (Quick-release fastener, ATA 71) يحل مشكلة الألواح التي تُفتح كثيراً: البرغي العادي بطيء، وصامولته تضيع. يشرح كتاب صيانة الطائرات العام في فصل المواد والمثبتات أن مثبت ربع الدورة ثلاث قطع: مسمار برأس يُدار بالمفك ويبقى في اللوح القابل للفك، وحلقة تمسكه في ثقبه، ومقبس مبرشم في هيكل الطائرة. تدفع الرأس وتديره ربع دورة باتجاه عقارب الساعة فيُقفل، ولا ينفتح إلا إذا أدرته بالعكس. ولأن المسمار يبقى في اللوح، لا تسقط قطعة صغيرة فوق المحرك أو على ساحة الوقوف. ويقول كتاب هيكل الطائرة إن أغطية محركات الطائرات الخفيفة تُثبَّت بمسامير أو بمثبتات سريعة أو بالاثنين معاً، فلا تفترض أن كل رأس تراه على المقدمة مثبت سريع: اقرأ شكل الرأس قبل أن تديره. مثال من الساحة: يرى طيار رأساً بارزاً قليلاً عن جيرانه في حافة الغطاء. يضغطه فيعود، ثم يبرز من جديد. هذا مثبت غير مقفول، والاهتزاز سيرخي الذي بعده. فيستدعي الصيانة لتقفله وتفحص مقبسه قبل الطيران.",
+ "description_en": "The quick-release fastener (ATA 71) solves the problem of panels that are opened often: an ordinary bolt is slow, and its nut gets lost. The General maintenance handbook, in its chapter on materials and hardware, explains that a quarter-turn fastener has three pieces: a stud with a head turned by a screwdriver, which stays in the removable panel; a grommet that holds it in its hole; and a receptacle riveted to the airplane's structure. You push the head and turn it a quarter of a turn clockwise and it locks; it opens only if you turn it the other way. Because the stud stays in the panel, no small piece falls onto the engine or the ramp. The Airframe Handbook says that light-airplane engine cowlings are attached with screws, with quick-release fasteners or with both, so do not assume that every head you see on the nose is a quick-release fastener: read the shape of the head before you turn it. A ramp example: a pilot sees one head standing slightly proud of its neighbors at the edge of the cowling. He presses it and it goes back, then it rises again. This fastener is not locked, and vibration will loosen the next one. So he calls maintenance to lock it and check its receptacle before flight.",
+ "location_ar": "على حواف لوحي غطاء المحرك: على طول الخط الفاصل بين النصفين في الجانبين، وحول الحافة الخلفية قرب الجدار الناري. عددها وتباعدها في المجسّم للتوضيح.",
+ "location_en": "On the edges of the two cowling panels: along the split line between the halves on both sides, and around the rear edge near the firewall. Their number and spacing in the model are for illustration.",
+ "mesh_nodes": [
+  "cowl_fastener"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن كل مثبت موجود ومقفول ورأسه مستوٍ مع اللوح، ومرّر نظرك على الصف كله من فوق ومن الجانبين ومن تحت.",
+  "افحص رأس المسمار: شق تآكلت حوافه لا يمسك المفك، فيُستبدل قبل أن يعلق في مكانه.",
+  "افحص المقبس ومسامير برشامه والحلقة في اللوح: الارتخاء فيها يُبقي اللوح مرتخياً مهما أقفلت المثبت.",
+  "ابحث عن شقوق تبدأ من ثقب المثبت، وعن طلاء متقشر أو أثر داكن حوله.",
+  "استبدل المثبت بالنوع والطول اللذين يحددهما كتالوج قطع الطائرة: الطول الخاطئ لا يُقفل أو لا يشد اللوح."
+ ],
+ "inspection_en": [
+  "Make sure every fastener is present and locked with its head level with the panel, and run your eyes along the whole row from above, from the sides and from below.",
+  "Inspect the head of the stud: a slot with worn edges does not hold the screwdriver, so replace it before it gets stuck in place.",
+  "Inspect the receptacle, its rivets and the grommet in the panel: looseness there keeps the panel loose however well you lock the fastener.",
+  "Look for cracks starting from the fastener hole, and for flaking paint or a dark trace around it.",
+  "Replace a fastener with the type and length given in the airplane's parts catalog: the wrong length does not lock or does not pull the panel tight."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى صف المثبتات كله: المكان الفارغ أو الرأس البارز يظهر حين تقارنه بجيرانه.",
+  "مثبت ناقص أو مرتخٍ أو تالف في غطاء المحرك يُبلَّغ إلى فني مؤهل قبل الطيران، ولا يُترك للرحلة القادمة.",
+  "إن رأيت الغطاء مفتوحاً للصيانة فاسأل من أغلقه ومتى، ثم افحص الصف بنفسك قبل التشغيل."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection look at the whole row of fasteners: an empty place or a head standing proud shows when you compare it with its neighbors.",
+  "A missing, loose or damaged fastener in the engine cowling is reported to a qualified technician before flight and is not left for the next one.",
+  "If you saw the cowling open for maintenance, ask who closed it and when, then check the row yourself before starting."
+ ],
+ "related": [
+  "cowling_baffling",
+  "cowl_upper",
+  "cowl_lower",
+  "oil_access_door",
+  "firewall"
+ ],
+ "lessons": [
+  "E029",
+  "E013",
+  "E070",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع مثبتات غطاء المحرك في 172S (ربع دورة أو براغٍ)، وعددها، وتباعدها، وأي حافة تحمل أي نوع.",
+   "reason": "دليل المعلومات يذكر في قائمة المعدات خيار «مثبتات مصقولة» بلا وصف، والكتب العامة تقول إن الأغطية تُثبَّت بالنوعين؛ يُطابق مع كتالوج قطع الهيكل. الصف المرسوم تقديري للشكل."
+  },
+  {
+   "claim_ar": "الطول الخاطئ للمثبت لا يُقفل أو لا يشد اللوح.",
+   "reason": "استنتاج من شرح FAA-H-8083-30B (Chapter 7) لاختيار الطول حسب سماكة القطع المجموعة؛ يُطابق مع كتالوج القطع."
+  }
+ ]
+}

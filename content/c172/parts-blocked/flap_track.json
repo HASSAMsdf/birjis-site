@@ -1,0 +1,103 @@
+{
+ "id": "flap_track",
+ "no": 109,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "سكة القلاب",
+ "name_en": "Flap track",
+ "function_ar": "لوحة مشقوقة مثبتة على مؤخرة الجناح تسير فيها بكرات القلاب، فترسم له طريق النزول.",
+ "function_en": "A slotted plate fixed to the rear of the wing in which the flap rollers run, setting the path the flap follows as it comes down.",
+ "description_ar": "سكة القلاب (Flap track, ATA 57) تثبت على مؤخرة الجناح وتبقى معه حين ينزل القلاب. رُسمت هنا لوحة فيها شقان منحنيان تسير فيهما بكرات مثبتة على القلاب، وعددها وشكلها الدقيق في دليل الصيانة. لماذا لا تكفي مفصلة بسيطة؟ لأن القلاب أحادي الشق لا يدور فقط، بل يغيّر مكانه أيضاً فتُفتح بينه وبين الجناح فجوة محسوبة. الهواء المار في الفجوة يبقي الجريان ملتصقاً بظهر القلاب. شكل الشق هو الذي يحدد هذا الطريق. والسكة تحمل قوة القلاب كلها وهو نازل، والبكرة تضغط على حافة الشق في المكان نفسه كل رحلة، فيبدأ التآكل هناك. وإذا علقت بكرة في جهة ونزلت الجهة الأخرى مالت الطائرة. مثال من الورشة: وجد الفني حافة الشق غير ملساء تحت إصبعه. لم يبردها ليخفيها، بل قاس التآكل وقارنه بحد دليل الصيانة.",
+ "description_en": "The flap track (ATA 57) is fixed to the rear of the wing and stays with it when the flap comes down. It is drawn here as a plate with two curved slots in which rollers mounted on the flap run; the exact number and shape are in the maintenance manual. Why is a simple hinge not enough? Because a single-slot flap does not only turn; it also changes its place, so that a planned gap opens between it and the wing. The air passing through the gap keeps the flow attached to the back of the flap. The shape of the slot sets this path. The track carries the whole force of the flap when it is down, and the roller presses on the edge of the slot at the same place on every flight, so wear begins there. If a roller jams on one side and the other side goes down, the airplane rolls. A shop example: a technician found the edge of the slot rough under his finger. He did not file it to hide it; he measured the wear and compared it with the limit in the maintenance manual.",
+ "location_ar": "على مؤخرة كل جناح أمام القلاب، ويظهر طرفها تحت القلاب.",
+ "location_en": "On the rear of each wing ahead of the flap; its end shows below the flap.",
+ "mesh_nodes": [
+  "flap_track"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "مع القلابات منزلة افحص حواف الشقوق: لا تآكل زائد، ولا أخاديد، ولا حافة مرفوعة.",
+  "ابحث عن شقوق في السكة، وخصوصاً عند زوايا الشقوق وحول مسامير التثبيت.",
+  "تأكد أن السكة ثابتة على الجناح غير ملتوية.",
+  "نظّف الشقوق من التراب والحصى، ولا تشحمها إلا إذا طلب دليل الصيانة ذلك.",
+  "شغّل القلابات على كامل المدى وراقب الجهتين: نزول ناعم ومتساوٍ بلا توقف."
+ ],
+ "inspection_en": [
+  "With the flaps down, inspect the edges of the slots: no excessive wear, no grooves, no raised edge.",
+  "Look for cracks in the track, especially at the corners of the slots and around the fasteners.",
+  "Make sure that the track is secure on the wing and is not bent.",
+  "Clean dirt and gravel out of the slots, and do not grease them unless the maintenance manual calls for it.",
+  "Run the flaps through the full travel and watch both sides: smooth, equal movement with no hesitation."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر تحت القلاب المنزل إلى السكك: نظيفة، مستقيمة، بلا قطع ناقصة.",
+  "احترم حد السرعة لكل موقع قلابات، فالسكك والبكرات هي التي تحمل القوة الزائدة.",
+  "إذا نزل قلاب ولم يتبعه الآخر مالت الطائرة بوضوح نحو الجهة الأقل نزولاً؛ قاوم الميل بالجنيح المعاكس، واتبع إجراء دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around, look under the lowered flap at the tracks: clean, straight, with no missing pieces.",
+  "Respect the speed limit for each flap setting, because the tracks and rollers carry the extra force.",
+  "If one flap goes down and the other does not follow, the airplane rolls clearly toward the side that is less lowered; counter the roll with opposite aileron, and follow the procedure in your airplane's manual."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_roller",
+  "flap_pushrod",
+  "rear_spar"
+ ],
+ "lessons": [
+  "E051",
+  "E039",
+  "E033",
+  "P025",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5; Figure 7-3, p. 7-13"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-27; Chapter 2, p. 2-39"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 12, pp. 12-3 to 12-4; Chapter 18, p. 18-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8 and 4-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قلاب 172S يسير ببكرات في سكك مثبتة على الجناح.",
+   "reason": "دليل المعلومات يسمي القلاب أحادي الشق ولا يذكر السكك. نتائج بحث عن إشعار صلاحية نيوزلندي (CAN 27-020، 2021) لسلسلة 172 تذكر دعامات القلاب وبكراته وسكته، وملخص بحث عن تنبيهات صيانة أمريكية (AC 43-16A، 2005) يذكر تبديل سكك القلاب وبكراته على طراز أقدم من 172. لم نفتح الوثيقتين لأن موقعيهما خارج شبكة الجلسة، ولا تسمّي النتائج 172S بالذات؛ تُقرآن ويُطابق الشكل مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "عدد السكك لكل قلاب، وفي كل سكة شقان منحنيان، ومواضعها.",
+   "reason": "الشكل والعدد على المجسّم من اختيار الرسم ويتبعان حركة القلاب المرسومة؛ يُطابق مع كتالوج قطع الهيكل."
+  }
+ ]
+}

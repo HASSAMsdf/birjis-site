@@ -1,0 +1,112 @@
+{
+ "id": "cowl_lower",
+ "no": 125,
+ "section": 1,
+ "group": "O",
+ "ata": "71",
+ "name_ar": "الغطاء السفلي للمحرك",
+ "name_en": "Lower cowling",
+ "function_ar": "النصف السفلي من غطاء المحرك: يغلق المقدمة من تحت المحرك، ويقود هواء التبريد الساخن إلى فتحة الخروج في مؤخرته.",
+ "function_en": "The lower half of the engine cowling: it closes the nose below the engine and leads the hot cooling air to the outlet at its rear.",
+ "description_ar": "الغطاء السفلي (Lower cowling, ATA 71) يكمل الغلاف من تحت المحرك، ويلتقي بالغطاء العلوي على خط فاصل في كل جانب. داخله منطقة ضغط أقل: الهواء الذي عبر بين زعانف الأسطوانات يصل إليها ساخناً، ثم يخرج من فتحة في أسفل الحافة الخلفية. ومن هذه المنطقة أيضاً يأخذ المحرك هواءه إذا انسد مرشح السحب: يشرح دليل المعلومات أن باب الهواء البديل ينفتح عندها فيسحب المحرك هواءً غير مرشَّح من داخل الغطاء السفلي. وتمر عبر هذا النصف أو قربه أشياء كثيرة: أنبوب العادم، ودعامة الأنف، ومصرف مصفاة الوقود. ولأنه أخفض ما تحت المحرك، يصل إليه أغلب التسرب أولاً، فباطنه سجل يقرأه الفني. مثال من الهنجر: بعد فك الغطاء يجد الفني بقعة ملوّنة جافة في باطنه. الزيت داكن ولزج، أما هذه فأثر صبغة وقود. لا يمسحها، بل يتتبعها إلى أعلى حتى يصل إلى وصلة خط وقود مرتخية، قبل أن يصير التسرب خطر حريق.",
+ "description_en": "The lower cowling (ATA 71) completes the shell below the engine and meets the upper cowling along a split line on each side. Inside it is a zone of lower pressure: the air that has passed between the cylinder fins arrives there hot, then leaves through an opening at the bottom of the rear edge. From this zone the engine also takes its air if the induction filter is blocked: the Information Manual explains that the alternate air door then opens and the engine draws unfiltered air from inside the lower cowling. Many things pass through this half or close to it: the exhaust pipe, the nose strut and the fuel strainer drain. Because it is the lowest thing under the engine, most leaks reach it first, so its inside is a record that the technician reads. A hangar example: after removing the cowling, the technician finds a dry colored stain on its inside. Oil is dark and sticky, but this is a trace of fuel dye. He does not wipe it off; he follows it upward until he reaches a loose fuel line fitting, before the leak becomes a fire hazard.",
+ "location_ar": "أسفل مقدمة الطائرة تحت المحرك، من خلف الوجه الأمامي للغطاء إلى الجدار الناري، وتحت الخط الفاصل مع الغطاء العلوي في الجانبين.",
+ "location_en": "The bottom of the nose below the engine, from behind the front face of the cowling to the firewall, and below the split line with the upper cowling on both sides.",
+ "mesh_nodes": [
+  "cowl_lower"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ابدأ بباطنه قبل أن يُغسل: آثار الزيت أو صبغة الوقود تدلك على مكان التسرب فوقها.",
+  "ابحث عن الشقوق حول ثقوب المثبتات وعلى الحواف وحول الفتحات التي تمر منها الأجزاء الأخرى.",
+  "افحص الجلد قرب العادم: تغير لونه أو احتراق طلائه يعني حرارة أكثر من المعتاد، فابحث عن تسرب في العادم أو احتكاك.",
+  "قبل إغلاقه انظر في قعره بمصباح: لا خرقة ولا أداة ولا عش، وفتحة خروج الهواء مفتوحة.",
+  "أسند الغطاء بيد زميل أو بحامل قبل فك آخر مثبت، حتى لا يسقط على دعامة الأنف أو العادم."
+ ],
+ "inspection_en": [
+  "Start with its inside before it is washed: traces of oil or fuel dye show you where the leak above them is.",
+  "Look for cracks around the fastener holes, along the edges and around the openings that other parts pass through.",
+  "Inspect the skin near the exhaust: a change of color or burnt paint means more heat than usual, so look for an exhaust leak or chafing.",
+  "Before closing it, look into its bottom with a flashlight: no rag, no tool, no nest, and the air outlet is open.",
+  "Support the cowling with a colleague's hands or a stand before removing the last fastener, so that it does not drop onto the nose strut or the exhaust."
+ ],
+ "pilot_notes_ar": [
+  "انحنِ وانظر من تحت: أثر زيت جديد أو رائحة وقود، على الغطاء أو على الأرض تحته، سبب للسؤال قبل التشغيل.",
+  "افحص المثبتات في الأسفل أيضاً؛ من ينظر وهو واقف لا يراها.",
+  "بعد الرحلة انظر مرة ثانية حول الغطاء: خطوط الزيت أو الوقود التي ظهرت في الجو لم تكن موجودة في الفحص الأول."
+ ],
+ "pilot_notes_en": [
+  "Bend down and look from below: a new oil trace or a smell of fuel, on the cowling or on the ground under it, is a reason to ask before starting.",
+  "Check the fasteners at the bottom too; someone who looks while standing does not see them.",
+  "After the flight look around the cowling once more: oil or fuel streaks that appeared in the air were not there on the first inspection."
+ ],
+ "related": [
+  "cowling_baffling",
+  "cowl_upper",
+  "cowl_fastener",
+  "cooling_air_outlet",
+  "tailpipe",
+  "alternate_air_door"
+ ],
+ "lessons": [
+  "E070",
+  "E013",
+  "E079",
+  "P069",
+  "P096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ارتفاع الخط الفاصل بين نصفي الغطاء، وهل الجزء الأمامي حول المروحة (nose cap) من الغطاء السفلي أم من العلوي أم قطعة مستقلة.",
+   "reason": "رسم الأبعاد في دليل المعلومات (Figure 1-1) يُظهر الخط الفاصل ومفصل مقدمة الغطاء، ولا يقول لأي نصف تتبع المقدمة؛ يُطابق مع كتالوج قطع الهيكل. الخط الفاصل في المجسّم أخفض مما في الرسم."
+  },
+  {
+   "claim_ar": "أنبوب العادم ودعامة الأنف ومصرف مصفاة الوقود تمر عبر الغطاء السفلي أو عند حافته.",
+   "reason": "أماكنها في المجسّم من رسوم الدليل العامة؛ شكل فتحاتها في الغطاء يُطابق مع دليل الصيانة."
+  }
+ ]
+}

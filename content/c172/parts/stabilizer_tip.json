@@ -1,0 +1,101 @@
+{
+ "id": "stabilizer_tip",
+ "no": 161,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "طرف المثبت الأفقي",
+ "name_en": "Horizontal stabilizer tip",
+ "function_ar": "قطعة ثابتة تغلق الطرف الخارجي للمثبت الأفقي أمام قرن موازنة دفة الارتفاع.",
+ "function_en": "A fixed piece that closes the outer end of the horizontal stabilizer ahead of the elevator balance horn.",
+ "description_ar": "طرف المثبت الأفقي (Horizontal stabilizer tip, ATA 55) قطعة ثابتة في نهاية كل جانب من المثبت الأفقي (Horizontal stabilizer, ATA 55)، واحدة على اليمين وأخرى على اليسار. تظهر في رسم الطائرة من فوق في دليل المعلومات بزاوية أمامية مدورة، ويفصلها خط عن بقية المثبت. وهي لا تمتد إلى الحافة الخلفية: خلفها مباشرة يتحرك قرن موازنة دفة الارتفاع (Elevator balance horn). فنهاية الذيل الأفقي قطعتان: هذه القطعة ثابتة في الأمام، والقرن متحرك خلفها، وبينهما فراغ يجب أن يبقى مفتوحاً على امتداد الحركة. والطرف أبعد نقطة في الذيل عن محور الطائرة وعلى ارتفاع يصل إليه الناس، فيتعرض لضربات أبواب الهنجر والطائرات المجاورة، ولمن يظنه مقبضاً. ودليل المعلومات ينبّه إلى فحص أسطح الذيل بحثاً عن الانبعاج والخدوش بعد الوقوف في هنجر مزدحم. مثال من خط الطيران: يجد الفني خدشاً قصيراً في الطرف الأيسر، فلا يكتفي به، بل يرفع دفة الارتفاع ويخفضها ليرى هل اقترب الطرف من القرن بسبب الضربة.",
+ "description_en": "The horizontal stabilizer tip (ATA 55) is a fixed piece at the end of each side of the horizontal stabilizer (ATA 55), one on the right and one on the left. In the top view in the Information Manual it appears with a rounded front corner, and a line separates it from the rest of the stabilizer. It does not reach back to the trailing edge: right behind it moves the elevator balance horn. So the end of the horizontal tail is two pieces: this one is fixed at the front, the horn moves behind it, and between them is a gap that must stay open through the whole travel. The tip is the point of the tail farthest from the airplane's centerline and at a height people can reach, so it is exposed to hits from hangar doors and neighboring airplanes, and to anyone who takes it for a handle. The Information Manual calls for checking the tail surfaces for dents and scratches after the airplane has been kept in a crowded hangar. A flight line example: the technician finds a short scratch on the left tip and does not stop there, but raises and lowers the elevator to see whether the hit has pushed the tip closer to the horn.",
+ "location_ar": "في النهاية الخارجية للمثبت الأفقي على كل جانب، أمام طرف دفة الارتفاع.",
+ "location_en": "At the outer end of the horizontal stabilizer on each side, ahead of the tip of the elevator.",
+ "mesh_nodes": [
+  "stabilizer_tip"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الطرفين بحثاً عن الشقوق والانبعاج والخدوش، وقارن الأيمن بالأيسر: يجب أن يتشابه شكلهما.",
+  "تأكد أن المثبّتات كلها موجودة وأن الطرف لا يتحرك باليد.",
+  "ارفع دفة الارتفاع واخفضها ببطء وراقب الفراغ بين الطرف والقرن: لا احتكاك ولا جسم عالق.",
+  "بعد العمل من مدرج حصى افحص الحافة الأمامية للمثبت وطرفه بحثاً عن أثر الحجارة."
+ ],
+ "inspection_en": [
+  "Inspect both tips for cracks, dents and scratches, and compare the right with the left: their shapes must match.",
+  "Make sure all fasteners are present and the tip does not move by hand.",
+  "Raise and lower the elevator slowly and watch the gap between the tip and the horn: no rubbing and no object caught in it.",
+  "After operating from a gravel field, inspect the leading edge of the stabilizer and its tip for stone damage."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي مرّ حول الطرفين وانظر إليهما من الأمام ومن الأعلى؛ الضربة الصغيرة هنا سهلة النسيان.",
+  "لا تدفع الطائرة ولا ترفع أنفها بالضغط على الطرف؛ دليل المعلومات يمنع الضغط على المثبت الأفقي ودفة الارتفاع عند تحريك الطائرة.",
+  "في الشتاء تأكد أن الثلج لم يتجمد في الفراغ بين الطرف والقرن، ثم حرّك العجلة مدى كاملاً."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, walk around both tips and look at them from the front and from above; a small hit here is easy to miss.",
+  "Do not push the airplane or raise its nose by pressing on the tip; the Information Manual forbids pressing on the horizontal stabilizer and elevator when moving the airplane.",
+  "In winter, make sure snow has not frozen in the gap between the tip and the horn, then move the control wheel through its full range."
+ ],
+ "related": [
+  "horizontal_stabilizer",
+  "elevator_horn_balance",
+  "elevator",
+  "elevator_hinge",
+  "fin_tip"
+ ],
+ "lessons": [
+  "E042",
+  "E045",
+  "E015",
+  "E023",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-63"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-24, 4-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-12; Section 7, p. 7-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طرف المثبت الأفقي في 172S قطعة مستقلة ثابتة، يفصلها خط عن بقية المثبت، وخلفها قرن موازنة دفة الارتفاع.",
+   "reason": "من الرسم العلوي في NAV3-IM (Figure 1-1)؛ نص Section 7 لا يذكر الطرف باسمه، فيُطابق مع دليل الصيانة أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "مادة الطرف وطريقة تثبيته.",
+   "reason": "لم تُوجد في مصدر عام؛ لذلك لا تذكر البطاقة مادة ولا نوع المثبّتات."
+  }
+ ]
+}

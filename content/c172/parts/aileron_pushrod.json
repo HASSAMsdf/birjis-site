@@ -1,0 +1,100 @@
+{
+ "id": "aileron_pushrod",
+ "no": 108,
+ "section": 1,
+ "group": "N",
+ "ata": "27",
+ "name_ar": "قضيب دفع الجنيح",
+ "name_en": "Aileron push-pull rod",
+ "function_ar": "قضيب قصير ينقل حركة الذراع الزاوي داخل الجناح إلى الجنيح، فيدفعه ويسحبه ليحركه.",
+ "function_en": "A short rod that carries the movement of the bellcrank inside the wing to the aileron: it pushes and pulls to move it.",
+ "description_ar": "قضيب دفع الجنيح (Aileron push-pull rod, ATA 27) آخر حلقة بين عجلة القيادة والجنيح. الكابل يصل داخل الجناح إلى الذراع الزاوي ويديره، والذراع يحرك القضيب، والقضيب يحرك الجنيح. الكابل يسحب فقط، أما القضيب فيدفع ويسحب، ولهذا يكفي واحد. في طرفيه وصلتان ملولبتان فيهما محمل صغير (Rod end)، ومع كل واحدة صامولة تأمين (Checknut) تمنعها من الدوران وتغيير طول القضيب. وطول القضيب مهم: لو تغيّر لتغيّر وضع الجنيح المحايد. لذلك لا يُعدَّل إلا عند ضبط الأسطح. ويجب أن يبقى القضيب مستقيماً تماماً، لأن الدفع يزيد أي انحناء فيه. مثال من الورشة: لاحظ الفني خدشاً لامعاً قرب المحمل وصامولة تأمين تدور باليد. القضيب ما زال يعمل، لكنه كان في طريقه إلى أن يفك نفسه.",
+ "description_en": "The aileron push-pull rod (ATA 27) is the last link between the control wheel and the aileron. Inside the wing the cable reaches the bellcrank and turns it, the bellcrank moves the rod, and the rod moves the aileron. A cable can only pull, but a rod pushes and pulls, so one is enough. At its two ends are threaded rod ends with a small bearing, and with each one a checknut that stops it from turning and changing the length of the rod. The length matters: if it changed, the neutral position of the aileron would change. So it is adjusted only when the surfaces are being rigged. The rod must stay perfectly straight, because the push makes any bend in it worse. A shop example: a technician noticed a shiny scratch near the bearing and a checknut that turned by hand. The rod still worked, but it was on its way to undoing itself.",
+ "location_ar": "في كل جناح قرب منتصف الجنيح، من الذراع الزاوي داخل الجناح إلى قوس صغير أسفل مقدمة الجنيح.",
+ "location_en": "In each wing near the middle of the aileron, from the bellcrank inside the wing to a small bracket under the front of the aileron.",
+ "mesh_nodes": [
+  "aileron_pushrod"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن القضيب مستقيم بلا انحناء ولا انبعاج ولا خدوش عميقة.",
+  "افحص المحمل في كل طرف: يدور بحرية بلا ارتخاء ولا خشونة ولا صدأ.",
+  "تأكد أن صامولة التأمين مشدودة، وأن ثقب الفحص يبيّن أن اللولب داخل بما يكفي.",
+  "ابحث عن شقوق تبدأ عند المحمل أو عند صامولة التأمين، وعن ثقوب متسعة في الوصلة.",
+  "تأكد أن البراغي مؤمّنة كما يحدد الدليل، وأن القضيب لا يلامس ما حوله على كامل الحركة."
+ ],
+ "inspection_en": [
+  "Make sure that the rod is straight, with no bend, dent or deep scratch.",
+  "Inspect the bearing at each end: it turns freely with no looseness, roughness or rust.",
+  "Make sure that the checknut is tight and that the inspection hole shows that enough thread is engaged.",
+  "Look for cracks that start at the bearing or at the checknut, and for enlarged holes in the connection.",
+  "Make sure that the bolts are safetied as the manual specifies, and that the rod touches nothing around it through the full movement."
+ ],
+ "pilot_notes_ar": [
+  "حين تفحص الجنيح انظر من الأسفل إلى مكان اتصال القضيب به: برغي في مكانه، وبلا قطع مرتخية.",
+  "في فحص أدوات التحكم أدر العجلة يساراً ويميناً وانظر إلى الجنيحين: الاتجاه الصحيح أهم من حرية الحركة وحدها.",
+  "لا ترفع الجنيح أو تدفعه بقوة لتجربته؛ أنت تضغط على القضيب ومحاوره."
+ ],
+ "pilot_notes_en": [
+  "When you check the aileron, look from below at the place where the rod joins it: a bolt in place and no loose pieces.",
+  "In the flight controls check, turn the wheel left and right and look at both ailerons: the correct direction matters more than free movement alone.",
+  "Do not force the aileron up or down to test it; you are loading the rod and its pivots."
+ ],
+ "related": [
+  "aileron",
+  "bellcrank",
+  "aileron_hinge",
+  "control_cable",
+  "wing_inspection_plate"
+ ],
+ "lessons": [
+  "E048",
+  "E047",
+  "E053",
+  "E030",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Figure 7-1, p. 7-7"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-44 to 2-45 and 2-52"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-10; Chapter 9, p. 9-9 and Figure 9-5"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, p. 8-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قضيب جنيح 172S يخرج من مؤخرة الجناح إلى قوس أسفل مقدمة الجنيح، وفي طرفيه محملان ملولبان وصامولتا تأمين.",
+   "reason": "مخطط نظام الجنيحات في دليل المعلومات يُظهر الذراع الزاوي وقضيباً قصيراً قرب منتصف الجنيح، ولا يبيّن شكل الطرفين ولا مكان القوس ولا أي اتجاه من حركة القضيب يُنزل الجنيح. الشكل من وصف AF العام، وثقب الفحص من وصف PP العام لأطراف القضبان؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

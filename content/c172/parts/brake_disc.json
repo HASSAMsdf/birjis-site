@@ -1,0 +1,123 @@
+{
+ "id": "brake_disc",
+ "no": 178,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "قرص المكبح",
+ "name_en": "Brake disc",
+ "function_ar": "قرص يدور مع العجلة الرئيسية؛ تضغط عليه البطانتان من وجهيه فتتباطأ العجلة ويتحول جهدها إلى حرارة.",
+ "function_en": "A disc that turns with the main wheel; the linings press on both its faces, so the wheel slows and its energy turns into heat.",
+ "description_ar": "قرص المكبح (Brake disc, ATA 32) هو الجزء الدوار من المكبح. في 172S مكبح هيدروليكي بقرص واحد على كل عجلة رئيسية، من الجهة الداخلية للعجلة، ولا مكبح على العجلة الأمامية. القرص مربوط بالعجلة فيدور معها، والكالبر ثابت لا يدور ويمسك بحافة القرص. حين يضغط الطيار أعلى الدواسة تضغط البطانتان على وجهي القرص، فيقاوم الاحتكاك الدوران، وتتحول طاقة حركة الطائرة إلى حرارة يخزن القرص معظمها ثم يسلمها للهواء. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر نوعين: قرص ينزلق قليلاً على العجلة وكالبره ثابت، وقرص مثبت بإحكام وكالبره هو الذي ينزلق، والثاني شائع في الطائرات الخفيفة. والحرارة أول أعداء القرص: إن سخن كثيراً تغيّر لونه، أو صار سطحه زجاجياً لامعاً (Glazing)، أو التوى، فيصدر المكبح صريراً ويهتز. مثال من الورشة: قرص على عجلة واحدة لونه مائل إلى الأزرق، فيُبحث أولاً عن مكبح يجرّ في تلك الجهة.",
+ "description_en": "The brake disc (ATA 32) is the turning part of the brake. On the 172S there is a hydraulic brake with a single disc on each main wheel, on the inboard side of the wheel, and no brake on the nose wheel. The disc is attached to the wheel and turns with it, and the caliper does not turn and holds the edge of the disc. When the pilot presses the top of the pedal, the linings press on the two faces of the disc, friction resists the turning, and the energy of the airplane's motion becomes heat; the disc stores most of it and then gives it to the air. The airframe handbook mentions two types in its thirteenth chapter: a disc that slides a little on the wheel with a fixed caliper, and a disc fixed firmly with a caliper that slides; the second is common on light airplanes. Heat is the disc's first enemy: if it gets very hot its color changes, or its surface becomes shiny like glass (glazing), or it warps, so the brake squeals and vibrates. A shop example: the disc on one wheel has a bluish color, so the first thing to look for is a dragging brake on that side.",
+ "location_ar": "على الجهة الداخلية لكل عجلة رئيسية، بين العجلة وساق الهبوط، وجزء من حافته داخل الكالبر.",
+ "location_en": "On the inboard side of each main wheel, between the wheel and the landing gear leg, with part of its edge inside the caliper.",
+ "mesh_nodes": [
+  "brake_disc"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص وجهي القرص: أخاديد، أو تآكل غير متساوٍ، أو نقر صدأ، أو سطح لامع كالزجاج.",
+  "ابحث عن تغير اللون؛ فهو أثر حرارة زائدة، وتوصي النشرة العامة للصيانة باستبدال القرص المتغير اللون.",
+  "أدر العجلة وراقب القرص: تمايله يعني قرصاً ملتوياً أو مثبتاً بشكل خاطئ.",
+  "تأكد من سلامة تثبيت القرص بالنصف الداخلي للعجلة: لا حركة ولا شقوق حول البراغي.",
+  "قِس سماكة القرص وقارنها بالحد المكتوب في دليل الصيانة قبل أن تركّب بطانات جديدة."
+ ],
+ "inspection_en": [
+  "Inspect both faces of the disc: grooves, uneven wear, rust pits, or a surface shiny like glass.",
+  "Look for a change of color; it is a sign of too much heat, and the general maintenance circular recommends replacing a discolored disc.",
+  "Turn the wheel and watch the disc: a wobble means the disc is warped or wrongly attached.",
+  "Make sure the disc is soundly attached to the inboard wheel half: no movement and no cracks around the bolts.",
+  "Measure the thickness of the disc and compare it with the limit written in the maintenance manual before you fit new linings."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى القرص من الجهة الداخلية للعجلة: صدأ سطحي خفيف بعد المطر يزول بأول فرملة، أما الأخدود العميق أو اللون الأزرق فيُبلَّغ عنه.",
+  "لا تلمس القرص بعد الدرج أو الهبوط، فقد يكون ساخناً جداً.",
+  "لا تدرج والمكابح مضغوطة باستمرار لتتحكم بالسرعة؛ خفف القدرة أولاً، فالحرارة تتراكم في القرص."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the disc from the inboard side of the wheel: light surface rust after rain goes away with the first braking, but a deep groove or a blue color must be reported.",
+  "Do not touch the disc after taxiing or landing, because it may be very hot.",
+  "Do not taxi with the brakes pressed all the time to control the speed; reduce power first, because the heat builds up in the disc."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_lining",
+  "brake_caliper",
+  "wheel_half",
+  "main_wheel_tire"
+ ],
+ "lessons": [
+  "E060",
+  "E014",
+  "E061",
+  "P073",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22, 7-43"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-42 – 13-45"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-70, 13-72 – 13-73"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القرص في 172S مثبت بإحكام بالعجلة والكالبر هو الذي ينزلق.",
+   "reason": "كتاب هيكل الطائرة (Chapter 13) يصف هذا النوع شائعاً في الطائرات الخفيفة؛ دليل المعلومات يقول قرصاً واحداً دون نوعه. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "الصدأ السطحي الخفيف بعد المطر يزول بأول فرملة.",
+   "reason": "ممارسة عامة معروفة؛ لا نص عام بهذا اللفظ."
+  },
+  {
+   "claim_ar": "القرص يخزن معظم حرارة الفرملة ثم يسلمها للهواء.",
+   "reason": "قاعدة فيزيائية عامة للمكابح القرصية؛ النص العام يذكر تحول طاقة الحركة إلى حرارة فقط."
+  },
+  {
+   "claim_ar": "شكل القرص بتجويف في وسطه وعدد براغيه كما في المجسم.",
+   "reason": "مأخوذ من رسم المكبح الشائع في كتاب هيكل الطائرة (Chapter 13, Figure 13-82)؛ الأبعاد وعدد البراغي اختيار في الرسم، ولا مصدر عام يحددها لهذا الطراز."
+  }
+ ]
+}

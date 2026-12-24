@@ -259,8 +259,7 @@ export function buildC172({ detail = true } = {}) {
     line(rows.map((m) => [iD0, m])); line(rows.map((m) => [iD1, m])); line(cols.map((i) => [i, JB[1]])); line(cols.map((i) => [i, JB[5]])); line(cols.map((i) => [i, JB[4]])); }
   part("fuselage", [[gSkin, M.paint], [gBelly, M.stripe2, "belly_stripe"], [gSR, M.stripe, "side_stripe_r"], [gSL, M.stripe, "side_stripe_l"], [gFw, M.metal, "firewall_face"], [gWin, M.glass, "cabin_windows"], [gIn, M.liner, "cabin_liner"],
     [solid(seamBox([], d("baggage_door.box"), -1, 0.012), 60), M.dark, "fuselage_seams"],
-    [merge([ball(0.05, 0.016, 0.05, -0.05, sectionAt(2.67).bot - 0.004, 0.12), sweep([[mx(4.5), TOP(4.5) - 0.01, 0.1], [mx(4.62), TOP(4.5) + 0.16, 0.1], [mx(4.85), TOP(4.5) + 0.42, 0.1]], [0.005, 0.005], [0, 0, 1], 6)]), M.dark, "antennas_body"],   // a belly antenna and the emergency transmitter's whip
-    [ball(0.03, 0.022, 0.022, mx(TAILX) - 0.02, (TOP(TAILX) + BOT(TAILX)) / 2, 0), M.light_white, "tail_light"]],
+    [merge([ball(0.05, 0.016, 0.05, -0.05, sectionAt(2.67).bot - 0.004, 0.12), sweep([[mx(4.5), TOP(4.5) - 0.01, 0.1], [mx(4.62), TOP(4.5) + 0.16, 0.1], [mx(4.85), TOP(4.5) + 0.42, 0.1]], [0.005, 0.005], [0, 0, 1], 6)]), M.dark, "antennas_body"]],   // a belly antenna and the emergency transmitter's whip
     { system: "structure", explode: [0, 0, 0] });
 
   // the wing: one piece from the centreline to each tip, the cabin roof under its middle
@@ -346,7 +345,8 @@ export function buildC172({ detail = true } = {}) {
   const rud = part("rudder", [], { system: "tail", explode: [-0.7, 0.3, 0] }); rud.userData.hinge = "y";
   const toRud = hinge(tail, rud, [mx(RH0[0]), RH0[1], 0], [mx(RH1[0]), RH1[1], 0], "y"), SH = [1.92, 2.08];   // the amber band across the rudder
   const rudG = (hs, capA, capB) => toRud(foil(hs.map((h) => vSt(h, (le, c) => ({ c0: (hingeX(h) - le) / c }))), { nose: true, capA, capB }));
-  rud.add(named(merge([rudG([RBOT, 0.86, RT0[1], 1.35, 1.7, SH[0]], true, false), rudG([SH[1], RT1[1], 2.25, FTOP], false, true)]), M.paint, "rudder_mesh"), named(rudG(SH, false, false), M.stripe, "rudder_stripe"));
+  rud.add(named(merge([rudG([RBOT, 0.86, RT0[1], 1.35, 1.7, SH[0]], true, false), rudG([SH[1], RT1[1], 2.25, FTOP], false, true)]), M.paint, "rudder_mesh"), named(rudG(SH, false, false), M.stripe, "rudder_stripe"),
+    named(toRud(ball(0.026, 0.024, 0.013, mx(rudTE(RT1[1] - 0.05)) - 0.01, RT1[1] - 0.05, 0)), M.light_white, "tail_light"));   // the tail navigation light: at the top of the rudder, looking back
 
   // ===== D. flight controls: each surface behind a visible gap, turning about its own hinge line
   for (const [id, z0, z1, c0f] of [["aileron", AL[0] + 0.018, AL[1] - 0.006, ac0], ["wing_flaps", FL[0] + 0.016, FL[1] - 0.018, fc0]]) {
@@ -376,9 +376,9 @@ export function buildC172({ detail = true } = {}) {
   const wheel = (R, w) => lathe([[0, -0.3], [0.5, -0.3], [0.55, -0.38], [0.8, -0.5], [0.95, -0.4], [1, -0.18], [1, 0.18], [0.95, 0.4], [0.8, 0.5], [0.55, 0.38], [0.5, 0.3], [0, 0.3]].map(([r, h]) => [r * R, h * w]), 24, "z");
   part("main_gear_strut", [[merge([1, -1].map((s) => sweep([[mx(LT[0]), LT[2], LT[1] * s], [MX + 0.01, 0.5, (MZ - 0.55) * s], [MX, 0.33, (MZ - 0.2) * s], [MX, RM + 0.03, (MZ - 0.09) * s]], (k) => [lerp(0.075, 0.045, k), lerp(0.024, 0.02, k)], [1, 0, 0], 10))), M.paint]], { system: "gear", explode: [0, -0.35, 0], parent: gearG });
   part("main_wheel_tire", [[merge([1, -1].map((s) => wheel(RM, WM).translate(MX, RM, MZ * s))), M.rubber]], { system: "gear", explode: [0, -0.45, 0], parent: gearG });
-  const NT = d("gear.nose_strut_top"), nTop = [mx(NT[0]), NT[1] + 0.05, 0], nAx = [NX, RN, 0], nMid = [lerp(nTop[0], nAx[0], 0.55), lerp(nTop[1], nAx[1], 0.55), 0], shown = d("gear.nose_strut_showing"), nDir = V(nAx[0] - nTop[0], nAx[1] - nTop[1], 0).normalize(), nLow = [nMid[0] + nDir.x * shown, nMid[1] + nDir.y * shown, 0];
+  const NT = d("gear.nose_strut_top"), nTop = [mx(NT[0]), NT[1] + 0.05, 0], nAx = [NX, RN, 0], nMid = [lerp(nTop[0], nAx[0], 0.4), lerp(nTop[1], nAx[1], 0.4), 0], shown = d("gear.nose_strut_showing"), nDir = V(nAx[0] - nTop[0], nAx[1] - nTop[1], 0).normalize(), nLow = [nMid[0] + nDir.x * shown, nMid[1] + nDir.y * shown, 0];
   part("nose_gear_strut", [[merge([sweep([nTop, nMid], [0.034, 0.034], [0, 0, 1], 12), sweep([nMid, nLow], [0.021, 0.021], [0, 0, 1], 10), sweep([[nMid[0] - 0.02, nMid[1] + 0.02, 0], [nMid[0] - 0.09, nMid[1] - 0.04, 0], [nLow[0] - 0.02, nLow[1] - 0.03, 0]], [0.012, 0.02], [0, 0, 1], 6)]), M.metal]], { system: "gear", explode: [0.2, -0.35, 0], parent: gearG });
-  part("nose_gear_fork", [[merge([sweep([nLow, [nLow[0] + nDir.x * 0.05, nLow[1] + nDir.y * 0.05, 0]], [0.03, 0.05], [0, 0, 1], 10), ...[-1, 1].map((s) => sweep([[nLow[0] + nDir.x * 0.04, nLow[1] + nDir.y * 0.04, 0.03 * s], [lerp(nLow[0], NX, 0.5), lerp(nLow[1], RN, 0.45), (WN / 2 + 0.018) * s], [NX, RN, (WN / 2 + 0.018) * s]], [0.022, 0.009], [1, 0, 0], 8))]), M.metal]], { system: "gear", explode: [0.2, -0.45, 0], parent: gearG });
+  part("nose_gear_fork", [[merge([sweep([nLow, [nLow[0] + nDir.x * 0.05, nLow[1] + nDir.y * 0.05, 0]], [0.03, 0.05], [0, 0, 1], 10), ...[-1, 1].map((s) => sweep([[nLow[0] + nDir.x * 0.04, nLow[1] + nDir.y * 0.04, 0.03 * s], [lerp(nLow[0], NX, 0.65), lerp(nLow[1], RN, 0.61), (WN / 2 + 0.018) * s], [NX, RN, (WN / 2 + 0.018) * s]], [0.022, 0.009], [1, 0, 0], 8))]), M.metal]], { system: "gear", explode: [0.2, -0.45, 0], parent: gearG });
   part("nose_wheel_tire", [[wheel(RN, WN).translate(NX, RN, 0), M.rubber]], { system: "gear", explode: [0.2, -0.55, 0], parent: gearG });
   part("steering_bungee", [[merge([-0.12, 0.12].map((z) => tube([[nTop[0] - 0.04, nTop[1] + 0.02, z], [pedX + 0.05, 0.72, z * 1.6]], 0.012, 6))), sys("gear")]], { system: "gear", internal: true, explode: [0.3, -0.2, 0], parent: gearG });
   part("shimmy_damper", [[at(cyl(0.016, 0.016, 0.18, 10), nMid[0] + 0.03, nMid[1] + 0.03, 0.07, 0, 0, Math.PI / 2.4), sys("gear")]], { system: "gear", explode: [0.4, -0.3, 0.1], parent: gearG });
@@ -386,7 +386,7 @@ export function buildC172({ detail = true } = {}) {
   const pant = (x, z, L, H, W, b) => body(steps(0, 1, 13).map((t) => { const u = t ** 1.5, um = 0.36, k = u <= um ? Math.max(0.07, Math.sin((HP * u) / um) ** 0.7) : Math.max(0.05, Math.cos((HP * (u - um)) / (1 - um)) ** 0.85), c = 0.46 + 0.16 * (u - um);
     return sec(x + (0.4 - u) * L, (W / 2) * k, b + H * (c + (1 - 0.46) * k), b + H * (c - 0.46 * k), 2.6, 0.5); }), 16).translate(0, 0, z);
   part("wheel_fairing", [[merge([...[1, -1].map((s) => pant(MX, MZ * s, d("fairing.main_length"), d("fairing.main_height"), d("fairing.main_width"), d("fairing.main_bottom_h"))), pant(NX, 0, d("fairing.nose_length"), d("fairing.nose_height"), d("fairing.nose_width"), d("fairing.nose_bottom_h"))]), M.paint]], { system: "gear", explode: [0, -0.25, 0], parent: gearG });
-  part("disc_brake", [[merge([1, -1].map((s) => merge([at(cyl(0.085, 0.085, 0.012, 16), MX, RM, (MZ - WM / 2 - 0.012) * s, HP, 0, 0), at(box(0.05, 0.07, 0.04), MX + 0.06, RM + 0.03, (MZ - WM / 2 - 0.015) * s)]))), M.tip]], { system: "gear", internal: true, explode: [0, -0.5, 0], parent: gearG });
+  part("disc_brake", [[merge([1, -1].map((s) => merge([...(detail ? [] : [at(cyl(0.085, 0.085, 0.012, 16), MX, RM, (MZ - WM / 2 - 0.012) * s, HP, 0, 0)]), at(box(0.05, 0.07, 0.04), MX + 0.06, RM + 0.03, (MZ - WM / 2 - 0.015) * s)]))), M.tip]], { system: "gear", internal: true, explode: [0, -0.5, 0], parent: gearG });
   part("brake_master_cylinder", [[merge([-0.36, -0.18].map((z) => at(cyl(0.014, 0.014, 0.12, 8), pedX - 0.02, 0.88, z, 0, 0, 0.5))), sys("gear")]], { system: "gear", internal: true, explode: [0.2, -0.1, 0], parent: gearG });
 
   // ===== F. engine (inside the cowl; scaled up in the engine lab)
@@ -408,7 +408,7 @@ export function buildC172({ detail = true } = {}) {
   // ===== G. oil
   part("oil_pump", [[at(box(0.05, 0.06, 0.06), -0.425, -0.08, 0), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_sump_screen", [[at(box(0.4, 0.1, 0.2), 0.02, -0.21, 0), sys("oil")]], { system: "oil", internal: true, parent: eng });
-  part("oil_filler_dipstick", [[at(cyl(0.012, 0.012, 0.2, 8), -0.28, 0.07, -0.1, 0.4, 0, 0.3), sys("oil")]], { system: "oil", internal: true, parent: eng });
+  part("oil_filler_dipstick", [[at(cyl(0.012, 0.012, 0.2, 8), -0.28, 0.07, 0.1, -0.4, 0, 0.3), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_filter", [[at(cyl(0.035, 0.035, 0.07, 12), -0.42, 0.07, -0.06, 0, 0, HP), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_cooler", [[at(box(0.03, 0.14, 0.2), -0.43, 0.06, 0.28), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_cooler_bypass_valve", [[at(cyl(0.015, 0.015, 0.05, 8), -0.4, 0.1, 0.2), sys("oil")]], { system: "oil", internal: true, parent: eng });
@@ -417,7 +417,7 @@ export function buildC172({ detail = true } = {}) {
   const tankG = (s) => foil(steps(0.78, 2.45, 2).map((z) => wingSt(z, s, { c0: 0.27, c1: 0.62, t: AF.t * 0.8 })), { n: 5 });
   part("fuel_tank", [[merge([tankG(1), tankG(-1)]), sys("fuel")]], { system: "fuel", internal: true, explode: [0, 0.5, 0] });
   part("fuel_filler_cap", [[merge([1, -1].map((s) => at(cyl(0.04, 0.04, 0.016, 14), ...wingPt(1.9 * s, 0.3, 1, 0.004)))), M.metal]], { system: "fuel", explode: [0, 0.6, 0] });
-  const ventP = wingPt(-1.6, 0.36, -1);
+  const ventP = wingPt(-2.29, 0.46, -1);   // behind the top of the strut (IM section 7: near the wing strut; its place across is measured on Figure 1-1)
   part("fuel_vent_line", [[tube([[ventP[0], ventP[1] + 0.03, ventP[2]], [ventP[0] + 0.02, ventP[1] - 0.06, ventP[2]], [ventP[0] + 0.1, ventP[1] - 0.12, ventP[2]]], 0.008, 8), sys("fuel")]], { system: "fuel", explode: [0, 0.4, -0.2] });
   const strainer = [fwS.x + 0.07, 0.8, -0.2];
   part("fuel_sampler_drain", [[merge([...[1, -1].map((s) => at(cyl(0.012, 0.012, 0.03, 8), ...wingPt(0.9 * s, 0.45, -1, 0.012))), at(cyl(0.012, 0.012, 0.03, 8), strainer[0], sectionAt(FW - 0.07).bot - 0.012, -0.12)]), M.metal]], { system: "fuel", explode: [0, -0.3, 0] });
@@ -475,7 +475,7 @@ export function buildC172({ detail = true } = {}) {
   part("spinner", [[lathe([[0, sBase], [SR, sBase], [SR, sBase + 0.02], ...steps(0, 1, 9).slice(1).map((u) => [SR * (1 - u ** 1.5) ** 0.75, sBase + 0.02 + (SL - 0.02) * u])], 24, "x"), M.paint]], { system: "prop", explode: [0.7, 0, 0], parent: prop });
 
   // ===== L. electrical
-  part("battery", [[at(box(0.18, 0.16, 0.12), fwS.x + 0.11, EY - 0.04, 0.3), sys("electrical")]], { system: "electrical", internal: true, explode: [0.3, 0.4, 0.2] });
+  part("battery", [[at(box(0.18, 0.16, 0.12), fwS.x + 0.11, EY - 0.04, -0.3), sys("electrical")]], { system: "electrical", internal: true, explode: [0.3, 0.4, 0.2] });
   part("alternator_belt", [[merge([at(cyl(0.05, 0.05, 0.08, 14), 0.37, -0.06, -0.14, 0, 0, HP), at(new THREE.TorusGeometry(0.09, 0.008, 6, 20), 0.42, 0.02, -0.08, 0, HP, 0)]), sys("electrical")]], { system: "electrical", internal: true, parent: eng });
   part("alternator_control_unit", [[at(box(0.04, 0.08, 0.1), fwS.x + 0.04, EY - 0.1, -0.3), sys("electrical")]], { system: "electrical", internal: true });
   part("power_distribution_jbox", [[at(box(0.06, 0.16, 0.16), fwS.x + 0.05, EY - 0.26, 0.3), sys("electrical")]], { system: "electrical", internal: true });

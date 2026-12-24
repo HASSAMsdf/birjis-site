@@ -998,5 +998,185 @@
   "title_en": "Weight and balance after equipment changes",
   "title_ar": "الوزن والاتزان بعد تغيير المعدات",
   "sources_hint": "GEN 6; IM"
+ },
+ {
+  "id": "E101",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 101,
+  "title_en": "Mass, weight and density",
+  "title_ar": "الكتلة والوزن والكثافة",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E102",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 102,
+  "title_en": "Force, work, power and torque",
+  "title_ar": "القوة والشغل والقدرة والعزم",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E103",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 103,
+  "title_en": "Levers and mechanical advantage",
+  "title_ar": "الروافع والفائدة الميكانيكية",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E104",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 104,
+  "title_en": "Pulleys, gears and inclined planes",
+  "title_ar": "البكرات والتروس والسطوح المائلة",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E105",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 105,
+  "title_en": "Friction: static, sliding and rolling",
+  "title_ar": "الاحتكاك: الساكن والانزلاقي والتدحرجي",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E106",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 106,
+  "title_en": "Heat transfer: conduction, convection and radiation",
+  "title_ar": "انتقال الحرارة: التوصيل والحمل والإشعاع",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E107",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 107,
+  "title_en": "Temperature scales and thermal expansion",
+  "title_ar": "مقاييس الحرارة والتمدد الحراري",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E108",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 108,
+  "title_en": "Pressure: absolute, gauge and differential",
+  "title_ar": "الضغط: المطلق والمقاس والتفاضلي",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E109",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 109,
+  "title_en": "Gas laws in the hangar",
+  "title_ar": "قوانين الغازات في الورشة",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E110",
+  "track": "engineer",
+  "module": "E12",
+  "module_title_ar": "أساسيات الفيزياء للصيانة",
+  "order": 110,
+  "title_en": "Vibration, resonance and centrifugal force",
+  "title_ar": "الاهتزاز والرنين والقوة الطاردة",
+  "sources_hint": "GEN ch5"
+ },
+ {
+  "id": "E111",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 111,
+  "title_en": "Fractions, decimals and inches on a drawing",
+  "title_ar": "الكسور والأعداد العشرية والإنشات على الرسم",
+  "sources_hint": "GEN ch3"
+ },
+ {
+  "id": "E112",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 112,
+  "title_en": "Ratio, percent and proportion in the shop",
+  "title_ar": "النسبة والتناسب في الورشة",
+  "sources_hint": "GEN ch3"
+ },
+ {
+  "id": "E113",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 113,
+  "title_en": "Areas and volumes of aircraft shapes",
+  "title_ar": "مساحات وأحجام أشكال الطائرة",
+  "sources_hint": "GEN ch3"
+ },
+ {
+  "id": "E114",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 114,
+  "title_en": "Unit conversion: US and metric",
+  "title_ar": "تحويل الوحدات بين النظامين الأمريكي والمتري",
+  "sources_hint": "GEN ch3"
+ },
+ {
+  "id": "E115",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 115,
+  "title_en": "Reading a steel rule and a vernier caliper",
+  "title_ar": "قراءة المسطرة الفولاذية والقدمة ذات الورنية",
+  "sources_hint": "GEN ch11"
+ },
+ {
+  "id": "E116",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 116,
+  "title_en": "Reading an outside micrometer",
+  "title_ar": "قراءة الميكرومتر الخارجي",
+  "sources_hint": "GEN ch11"
+ },
+ {
+  "id": "E117",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 117,
+  "title_en": "Dial indicator: run-out and end play",
+  "title_ar": "مؤشر القرص: الانحراف الدوراني والخلوص المحوري",
+  "sources_hint": "GEN ch11"
+ },
+ {
+  "id": "E118",
+  "track": "engineer",
+  "module": "E13",
+  "module_title_ar": "الرياضيات والقياس",
+  "order": 118,
+  "title_en": "Feeler gauges and small-hole gauges",
+  "title_ar": "شرائح قياس الخلوص ومقاييس الثقوب الصغيرة",
+  "sources_hint": "GEN ch11"
  }
 ]

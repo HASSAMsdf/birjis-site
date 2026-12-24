@@ -1,0 +1,112 @@
+{
+ "id": "wheel_half",
+ "no": 181,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "نصف الجنط",
+ "name_en": "Wheel half",
+ "function_ar": "أحد نصفي العجلة المنقسمة: يُجمع مع النصف الآخر ببراغي ربط فيحبسان الإطار بينهما.",
+ "function_en": "One of the two halves of the split wheel: tie bolts join it to the other half and the tire is held between them.",
+ "description_ar": "نصف الجنط (Wheel half, ATA 32) جزء من العجلة المنقسمة (Split wheel). ويذكر كتاب هيكل الطائرة في فصله الثالث عشر أن عجلات الطائرات الخفيفة الحديثة تُصنع عادةً من نصفين، داخلي وخارجي، تجمعهما براغي ربط (Tie bolts) والإطار محصور بينهما، فيُركّب الإطار دون أن يُشدّ فوق حافة العجلة. في وسط كل نصف صرّة (Boss) تجلس فيها الحلقة الخارجية للمحمل، وعلى محيطه حافة تسند كعب الإطار (Bead). والنصفان في هذا الترتيب غير متطابقين: الداخلي يحمل قرص المكبح ويديره معه، والخارجي قد يكون فيه ثقب يخرج منه صمام الأنبوب الداخلي. ويرسم المجسم النصف الخارجي وحده. والخطر في هذه العجلة هو الهواء المضغوط: الإطار المنفوخ يدفع النصفين بعيداً أحدهما عن الآخر، والبراغي هي التي تمسكهما، فلا تُفك قبل تفريغ الهواء كله. ومعدن النصفين لين نسبياً، فكل خدش عميق قد يصير بداية شق. مثال من الورشة: برغي ربط واحد مفقود يكفي لإخراج العجلة من الخدمة وفحص النصفين، لأن البراغي الباقية حملت أكثر من نصيبها.",
+ "description_en": "The wheel half (ATA 32) is part of the split wheel. The airframe handbook notes in its thirteenth chapter that the wheels of modern light airplanes are usually made of two halves, inboard and outboard, joined by tie bolts with the tire held between them, so the tire is fitted without being stretched over the edge of the wheel. In the middle of each half is a boss where the outer ring of the bearing sits, and around its edge is a flange that supports the bead of the tire. In this arrangement the two halves are not identical: the inboard one carries the brake disc and turns it, and the outboard one may have a hole through which the valve of the inner tube comes out. The model draws only the outboard half. The danger in this wheel is the compressed air: the inflated tire pushes the two halves apart, and the bolts are what holds them, so they are not removed before all the air is released. The metal of the halves is relatively soft, so any deep scratch can become the start of a crack. A shop example: one missing tie bolt is enough to take the wheel out of service and inspect both halves, because the remaining bolts carried more than their share.",
+ "location_ar": "داخل كل إطار رئيسي وحول المحور؛ النصف الخارجي من جهة طرف الجناح والداخلي من جهة المكبح، وكلاهما خلف غطاء العجلة.",
+ "location_en": "Inside each main tire and around the axle; the outboard half on the wing tip side and the inboard half on the brake side, both behind the wheel fairing.",
+ "mesh_nodes": [
+  "wheel_half"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "نظّف كل نصف بالمذيب الذي يوصي به الصانع وبفرشاة ناعمة، ثم ابحث عن الشقوق والتآكل والانبعاج، خصوصاً حيث يجلس كعب الإطار.",
+  "افحص ثقوب براغي الربط بحثاً عن الاستطالة والشقوق، وتأكد أن البراغي والصواميل كلها موجودة ومحكمة.",
+  "تأكد أن الحلقة الخارجية للمحمل ثابتة في صرّتها، بلا أثر دوران.",
+  "في النصف الداخلي افحص موضع تثبيت قرص المكبح: لا حركة ولا شق ولا تآكل.",
+  "فرّغ الهواء كله قبل فك العجلة، وابتعد عن مسار خروج الهواء، واقترب من الإطار من الأمام أو الخلف لا من الجانب.",
+  "لا تستعمل مفكاً لخلع الإطار ولا أداة طرق لبراغي الربط، فمعدن العجلة يتضرر بسهولة."
+ ],
+ "inspection_en": [
+  "Clean each half with the solvent the manufacturer recommends and a soft brush, then look for cracks, corrosion and dents, especially where the tire bead sits.",
+  "Inspect the tie bolt holes for elongation and cracks, and make sure all the bolts and nuts are present and secure.",
+  "Make sure the outer ring of the bearing is firm in its boss, with no sign of turning.",
+  "On the inboard half, inspect the place where the brake disc is attached: no movement, no crack and no corrosion.",
+  "Release all the air before removing the wheel, stay out of the path of the escaping air, and approach the tire from the front or the back, not from the side.",
+  "Do not use a screwdriver to take the tire off or an impact tool on the tie bolts, because the metal of the wheel is easily damaged."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي استعمل مصباحاً وانظر من فتحة غطاء العجلة: شق، أو حافة مكسورة، أو برغي ناقص يوقف الرحلة.",
+  "بعد هبوط عنيف أو سقوط العجلة في حفرة اطلب فحص العجلة، فبعض الشقوق لا تُرى بالعين.",
+  "لا تلمس براغي العجلة بنفسك والإطار منفوخ؛ هذا عمل الصيانة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, use a flashlight and look through the opening of the wheel fairing: a crack, a broken flange or a missing bolt stops the flight.",
+  "After a hard landing or the wheel dropping into a hole, ask for a wheel inspection, because some cracks cannot be seen by eye.",
+  "Do not touch the wheel bolts yourself with the tire inflated; this is maintenance work."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "wheel_bearing",
+  "tire_valve",
+  "main_axle",
+  "brake_disc"
+ ],
+ "lessons": [
+  "E058",
+  "E059",
+  "E014",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-33 – 13-38"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-40 – 13-41"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7, 9-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عجلة 172S الرئيسية من نصفين، والقرص مثبت بالنصف الداخلي، والصمام يخرج من ثقب في الخارجي.",
+   "reason": "وصف عام لعجلات الطائرات الخفيفة في كتاب هيكل الطائرة (Chapter 13)؛ قائمة المعدات في دليل المعلومات تذكر العجلة والإطار والأنبوب الداخلي دون شكل العجلة. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد براغي الربط وشكل النصف الخارجي كما في المجسم.",
+   "reason": "اختيار في الرسم؛ لا مصدر عام يحددهما لهذا الطراز."
+  }
+ ]
+}

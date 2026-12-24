@@ -1,0 +1,101 @@
+{
+ "id": "pitot_mast",
+ "no": 113,
+ "section": 1,
+ "group": "N",
+ "ata": "34",
+ "name_ar": "حامل أنبوب بيتو",
+ "name_en": "Pitot mast",
+ "function_ar": "ذراع انسيابية تحمل أنبوب بيتو أسفل الجناح الأيسر، بعيداً عن الهواء المضطرب قرب القشرة.",
+ "function_en": "A streamlined arm that holds the pitot tube below the left wing, away from the disturbed air close to the skin.",
+ "description_ar": "حامل أنبوب بيتو (Pitot mast, ATA 34) ينزل من السطح السفلي للجناح الأيسر ويحمل الأنبوب متجهاً إلى الأمام. الهواء الملاصق لقشرة الجناح بطيء ومضطرب، ولو قاس الأنبوب هناك لأعطى ضغطاً خاطئاً وسرعة خاطئة. الحامل يبعده إلى هواء أنظف ويبقيه على اتجاه الطيران. ومقطعه انسيابي حتى لا يزيد المقاومة. ويمر عبر الحامل عادةً خط الضغط الذاهب إلى أجهزة السرعة، وسلك السخان الذي يمنع الجليد من سد الأنبوب. فالحامل المائل ليس عيباً شكلياً: هو يدير فتحة الأنبوب عن الهواء القادم، فتقل قراءة السرعة. ولأنه بارز تحت الجناح حيث يمشي الناس، فقد يصدمه رأس أو سلم أو عربة. مثال من الساحة: دُفعت الطائرة إلى الحظيرة فلامس الأنبوب سلماً. بدا سليماً، لكن الفني طلب فحص الاستقامة والتسرب قبل الرحلة التالية.",
+ "description_en": "The pitot mast (ATA 34) comes down from the lower surface of the left wing and holds the tube pointing forward. The air close to the wing skin is slow and disturbed, and if the tube measured there it would give a wrong pressure and a wrong airspeed. The mast moves it out into cleaner air and keeps it lined up with the direction of flight. Its section is streamlined so that it adds little drag. Through the mast there usually pass the pressure line that goes to the airspeed instruments and the wire of the heater that stops ice from blocking the tube. So a crooked mast is not a cosmetic fault: it turns the opening of the tube away from the oncoming air, and the airspeed reads low. Because it sticks out under the wing where people walk, a head, a ladder or a cart may hit it. A ramp example: an airplane was pushed into the hangar and the tube touched a ladder. It looked fine, but the technician asked for an alignment and leak check before the next flight.",
+ "location_ar": "على السطح السفلي للجناح الأيسر فقط، ويتجه الأنبوب المثبت عليه إلى الأمام.",
+ "location_en": "On the lower surface of the left wing only; the tube mounted on it points forward.",
+ "mesh_nodes": [
+  "pitot_mast"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الحامل ثابت على الجناح بلا ارتخاء، وأن مساميره كاملة.",
+  "انظر إليه من الأمام ومن الجنب: الأنبوب مستقيم على اتجاه الطيران، بلا ميل ولا انثناء.",
+  "ابحث عن شقوق أو تشوه في قشرة الجناح حول القاعدة، فهي تكشف صدمة سابقة.",
+  "تأكد أن فتحة الأنبوب وثقب التصريف مفتوحان، بلا نفخ في النظام.",
+  "بعد فك الحامل أو خطه يُجرى اختبار تسرب لنظام بيتو كما يحدد دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Make sure that the mast is secure on the wing with no looseness, and that its screws are all present.",
+  "Look at it from the front and from the side: the tube is straight along the direction of flight, with no tilt or bend.",
+  "Look for cracks or distortion in the wing skin around the base, because they reveal an earlier impact.",
+  "Make sure that the tube opening and the drain hole are clear, without blowing into the system.",
+  "After the mast or its line is disconnected, a leak test of the pitot system is done as the maintenance manual specifies."
+ ],
+ "pilot_notes_ar": [
+  "انزع غطاء بيتو قبل الرحلة، ولا تسحبه بقوة إلى الجنب فتلوي الحامل.",
+  "حين تجرب السخان المس الأنبوب بحذر ولوقت قصير؛ قد يحرق اليد.",
+  "انتبه لرأسك وللسلالم حوله: أي صدمة تُبلَّغ للصيانة ولو بدا سليماً."
+ ],
+ "pilot_notes_en": [
+  "Remove the pitot cover before the flight, and do not pull it hard sideways, or you will bend the mast.",
+  "When you check the heater, touch the tube carefully and briefly; it may burn your hand.",
+  "Mind your head and any ladders near it: any knock is reported to maintenance, even if it looks fine."
+ ],
+ "related": [
+  "pitot_static",
+  "wing_skin",
+  "stall_warning_inlet",
+  "landing_taxi_lights"
+ ],
+ "lessons": [
+  "E094",
+  "P024",
+  "P028",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-59; Section 4, pp. 4-7 to 4-8; Figure 1-1, pp. 1-3 to 1-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-12 to 10-13"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حامل أنبوب بيتو في 172S ذراع انسيابية بقاعدة مثبتة بمسامير، ويمر فيها خط الضغط وسلك السخان.",
+   "reason": "دليل المعلومات يقول إن رأس بيتو المسخن مثبت على السطح السفلي للجناح الأيسر ولا يصف الحامل. الشكل والقاعدة من اختيار الرسم؛ يُطابق مع دليل الصيانة أو صور الطائرة."
+  },
+  {
+   "claim_ar": "موضع الحامل على طول الجناح.",
+   "reason": "المجسّم يضعه إلى الداخل من الدعامة، بقياس تقريبي من رسم المناظر الثلاثة (Figure 1-1). لم يُذكر مكانه الدقيق في البطاقة؛ يُحسم من دليل الصيانة."
+  },
+  {
+   "claim_ar": "ميل الأنبوب عن اتجاه الهواء يقلل قراءة السرعة.",
+   "reason": "مبدأ عام؛ مقدار الخطأ على 172S غير مذكور ولا يُذكر هنا."
+  }
+ ]
+}

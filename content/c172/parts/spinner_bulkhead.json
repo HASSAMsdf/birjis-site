@@ -1,0 +1,106 @@
+{
+ "id": "spinner_bulkhead",
+ "no": 131,
+ "section": 1,
+ "group": "O",
+ "ata": "61",
+ "name_ar": "قاعدة مخروط المروحة",
+ "name_en": "Spinner bulkhead",
+ "function_ar": "قرص خلف مخروط المروحة وعلى محورها، تُربط به حافة المخروط فيدور معه متمركزاً.",
+ "function_en": "A disc behind the spinner, on the propeller's axis; the edge of the spinner is fastened to it, so the spinner turns with it and stays centered.",
+ "description_ar": "قاعدة المخروط (Spinner bulkhead, ATA 61) هي ما يحمل المخروط فعلاً. القبة رقيقة ولا تمسك نفسها، فتُربط حافتها بقرص يدور مع المروحة. وفي قائمة المعدات بدليل المعلومات يتكون مخروط 172S من ثلاث قطع: القبة، وحاجز خلفي وراء المروحة، وحاجز أمامي قدامها يسند القبة من الداخل. والمجسّم يعرض الحاجز الخلفي لأنه الذي يُرى من الخارج. هذه القطع تدور بسرعة المحرك نفسها، فأي انحراف صغير فيها يصير اهتزازاً. يذكر كتاب محرك الطائرة أن تمايل المخروط والمحرك يعمل سببه غالباً إسناد أمامي غير مضبوط أو مخروط متشقق أو مشوَّه، وأن أوزان الموازنة قد تُركّب على هذه القاعدة. وينبّه كتاب قيادة الطائرة (FAA-H-8083-3C) إلى أن الشقوق لا تظهر عند المثبتات وحدها، بل على القرص الخلفي أيضاً، وهو الوجه الذي لا يراه من يقف أمام الطائرة. مثال من الساحة: اعتاد طيار أن ينظر إلى المخروط من الأمام ويمضي. هذه المرة نظر خلفه، فرأى شقاً قصيراً في القرص بين مثبتين، والمخروط من الأمام يبدو سليماً تماماً.",
+ "description_en": "The spinner bulkhead (ATA 61) is what really carries the spinner. The dome is thin and cannot hold itself, so its edge is fastened to a disc that turns with the propeller. In the equipment list of the Information Manual the 172S spinner has three pieces: the dome, an aft bulkhead behind the propeller, and a forward bulkhead ahead of it that supports the dome from inside. The model shows the aft bulkhead, because that is the one seen from outside. These pieces turn at the engine's own speed, so any small deviation in them becomes vibration. The Powerplant Handbook mentions that a spinner that wobbles with the engine running usually has a front support that is not properly shimmed or a cracked or deformed spinner, and that balance weights may be mounted on this bulkhead. The Airplane Flying Handbook (FAA-H-8083-3C) warns that cracks appear not only at the fasteners but also on the rear plate, the face that someone standing in front of the airplane does not see. A ramp example: a pilot was used to looking at the spinner from the front and moving on. This time he looked behind it and saw a short crack in the disc between two fasteners, while the spinner looked perfectly sound from the front.",
+ "location_ar": "خلف مخروط المروحة مباشرة وحول محور المروحة، بين جذري الشفرتين والوجه الأمامي لغطاء المحرك.",
+ "location_en": "Directly behind the spinner and around the propeller's axis, between the blade roots and the front face of the engine cowling.",
+ "mesh_nodes": [
+  "spinner_bulkhead"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الوجه الخلفي للقرص وحافته بحثاً عن الشقوق، وابدأ بما حول ثقوب المثبتات.",
+  "انزع القبة حسب دليل الصيانة وافحص الحاجزين وحوامل التثبيت؛ جدول فحص المروحة في AC 43.13-1B يذكر المخروط وقاعدته معاً.",
+  "تأكد أن كل مثبتات القبة تمسك في القاعدة، ولا ثقب متسعاً أو مستطيلاً حول أحدها.",
+  "إن وُجدت أوزان موازنة على القاعدة فتأكد من ثباتها، ولا تنقلها أو ترفعها إلا ضمن عمل موازنة مسجَّل.",
+  "تمايل المخروط والمحرك يعمل يوجّه البحث إلى القاعدة والإسناد الأمامي قبل الحكم على المروحة."
+ ],
+ "inspection_en": [
+  "Inspect the rear face of the disc and its rim for cracks, starting around the fastener holes.",
+  "Remove the dome as the maintenance manual says and inspect both bulkheads and the mounting brackets; the propeller inspection table in AC 43.13-1B names the spinner and its back plate together.",
+  "Make sure all the dome's fasteners hold in the bulkhead, and that no hole around one of them is enlarged or elongated.",
+  "If there are balance weights on the bulkhead, make sure they are secure, and do not move or remove them except as part of recorded balancing work.",
+  "A spinner that wobbles with the engine running points the search to the bulkhead and the front support before the propeller is blamed."
+ ],
+ "pilot_notes_ar": [
+  "انظر خلف المخروط لا إلى وجهه فقط، بعد أن تتأكد أن مفتاح التشغيل مطفأ، وابقَ خارج قوس المروحة.",
+  "في جو متجمد تأكد أن لا ثلج ولا جليد دخل المخروط من حول الشفرتين: كمية صغيرة تكفي لاهتزاز مؤذٍ.",
+  "شق أو انبعاج أو مثبت ناقص في المخروط أو قاعدته يجعله غير صالح للطيران حتى تعالجه الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Look behind the spinner and not only at its face, after making sure the ignition switch is off, and stay out of the propeller arc.",
+  "In freezing weather make sure no snow or ice has got into the spinner around the blades: a small amount is enough for damaging vibration.",
+  "A crack, a dent or a missing fastener in the spinner or its bulkhead makes it unairworthy until maintenance has dealt with it."
+ ],
+ "related": [
+  "spinner",
+  "propeller",
+  "propeller_tip",
+  "crankshaft",
+  "cooling_air_inlet"
+ ],
+ "lessons": [
+  "E090",
+  "E089",
+  "E016",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, Table 8-2"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "P43D",
+   "loc": "(h)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Equipment List"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مادة الحاجز الخلفي وشكله ومقطعه، وعدد المثبتات التي تربط القبة به، وطريقة تثبيته على محور المروحة.",
+   "reason": "قائمة المعدات في دليل المعلومات تثبت وجود الحاجزين ومكانهما أمام المروحة وخلفها فقط؛ الشكل المرسوم تقديري، ويُطابق مع كتالوج القطع ودليل الصيانة."
+  }
+ ]
+}

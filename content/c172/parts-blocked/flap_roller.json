@@ -1,0 +1,101 @@
+{
+ "id": "flap_roller",
+ "no": 110,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "بكرة القلاب",
+ "name_en": "Flap roller",
+ "function_ar": "بكرة صغيرة مثبتة على القلاب تسير في شق السكة، فيتحرك القلاب بنعومة ويبقى على طريقه.",
+ "function_en": "A small roller mounted on the flap that runs in the slot of the track, so the flap moves smoothly and stays on its path.",
+ "description_ar": "بكرة القلاب (Flap roller, ATA 57) جزء صغير يحمل عملاً كبيراً. في نظام السكك تحمل القلاب بكرات تدور داخل الشقوق، ورُسمت هنا بكرتان لكل سكة. والقلاب وهو نازل يدفعه الهواء بقوة، وهذه القوة تمر من القوس إلى مسمار البكرة ثم إلى حافة الشق. البكرة السليمة تتدحرج فلا تأكل الحافة. أما البكرة التي يوقفها الصدأ أو التراب فتنزلق بدل أن تدور، فتحفر في الشق وتأخذ لها جانباً مسطحاً. والأسوأ أن تنكسر أو تعلق في جهة واحدة: عندها قد يبقى قلاب نازلاً ويصعد الآخر، فتميل الطائرة. لذلك يُسأل عند الفحص سؤال بسيط: هل تدور؟ مثال من الورشة: كان القلاب يصدر صريراً عند الرفع. وجد الفني بكرة لا تدور وعلى حافتها سطح مستوٍ، وفحص الشق المقابل لها قبل أن يستبدلها.",
+ "description_en": "The flap roller (ATA 57) is a small part that does a big job. In a track system the flap is carried by rollers that turn inside the slots; two rollers are drawn here for each track. When the flap is down the air pushes hard on it, and this force passes from the bracket to the roller pin and then to the edge of the slot. A good roller rolls, so it does not eat the edge. A roller that is stopped by rust or dirt slides instead of turning, so it digs into the slot and wears itself a flat side. Worse still, it may break or jam on one side: then one flap may stay down while the other goes up, and the airplane rolls. So the inspection asks a simple question: does it turn? A shop example: a flap squeaked as it was retracted. The technician found a roller that did not turn, with a flat area on its edge, and he inspected the slot that it ran in before he replaced it.",
+ "location_ar": "على قوس تثبيت أسفل القلاب، داخل شقوق السكة.",
+ "location_en": "On a mounting bracket under the flap, inside the slots of the track.",
+ "mesh_nodes": [
+  "flap_roller"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "مع القلابات منزلة جرّب كل بكرة بإصبعك: تدور بحرية بلا خشونة ولا توقف.",
+  "ابحث عن جانب مسطح أو تشقق أو صدأ على البكرة، وعن ارتخاء على مسمارها.",
+  "افحص حافة الشق المقابلة لكل بكرة، فالتلف يظهر في الاثنين معاً.",
+  "تأكد أن مسمار البكرة مؤمّن، وأن قوس التثبيت على القلاب ثابت بلا شقوق.",
+  "نظّف البكرة ومكانها، واتبع دليل الصيانة في التزييت ونوعه."
+ ],
+ "inspection_en": [
+  "With the flaps down, try each roller with your finger: it turns freely with no roughness or stopping.",
+  "Look for a flat side, cracking or rust on the roller, and for looseness on its pin.",
+  "Inspect the edge of the slot opposite each roller, because damage shows in both together.",
+  "Make sure that the roller pin is safetied, and that the bracket on the flap is secure with no cracks.",
+  "Clean the roller and the area around it, and follow the maintenance manual for lubrication and its type."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي حرّك القلاب المنزل باليد برفق: فرق واضح بين الجهتين في الارتخاء يُسأل عنه.",
+  "أنصت إلى القلابات وهي تتحرك: صرير أو نقرة أو توقف معلومة مفيدة للصيانة.",
+  "بعد العمل من ساحة ترابية أو حصوية انظر إلى البكرات قبل الرحلة التالية."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around, move the lowered flap gently by hand: a clear difference in play between the two sides is a question for maintenance.",
+  "Listen to the flaps as they move: a squeak, a click or a hesitation is useful information for maintenance.",
+  "After operating from a dirt or gravel surface, look at the rollers before the next flight."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_track",
+  "flap_pushrod"
+ ],
+ "lessons": [
+  "E051",
+  "E033",
+  "P025",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5; Figure 7-3, p. 7-13"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-27; Chapter 2, p. 2-39"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8 and 4-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قلاب 172S محمول على بكرات تدور في شقوق سكك على الجناح.",
+   "reason": "دليل المعلومات لا يذكر البكرات. نتائج بحث عن إشعار صلاحية نيوزلندي (CAN 27-020، 2021) لسلسلة 172 تذكر فحص دعامات القلاب ومحامل بكراته بعد بكرة مكسورة أبقت قلاباً نازلاً، وملخص بحث عن تنبيهات صيانة أمريكية (AC 43-16A، 2005) يذكر تبديل سكك القلاب وبكراته على طراز أقدم من 172. لم نفتح الوثيقتين لأن موقعيهما خارج شبكة الجلسة، ولا تسمّي النتائج 172S بالذات؛ تُقرآن ويُطابق الشكل مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "عدد البكرات لكل سكة وشكلها وشكل قوس التثبيت كما رُسمت.",
+   "reason": "من اختيار الرسم؛ يُطابق مع كتالوج قطع الهيكل."
+  }
+ ]
+}

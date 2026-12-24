@@ -1,0 +1,108 @@
+{
+ "id": "trim_tab_hinge",
+ "no": 164,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "مفصلة لسان الموازنة",
+ "name_en": "Trim tab hinge",
+ "function_ar": "مفصلة على طول الحافة الأمامية للسان الموازنة، تعلّقه بدفة الارتفاع وتتركه يدور وحده.",
+ "function_en": "A hinge along the front edge of the trim tab that hangs it on the elevator and lets it turn on its own.",
+ "description_ar": "مفصلة لسان الموازنة (Trim tab hinge, ATA 55) تربط لسان الموازنة (Elevator trim tab, ATA 27) بدفة الارتفاع (Elevator, ATA 55/27) عند الفتحة المقطوعة في الحافة الخلفية لنصفها الأيمن. فاللسان سطح متحرك يحمله سطح متحرك: يصعد وينزل مع الدفة كلها، ويدور فوق ذلك حول مفصلته الخاصة حين تأمره عجلة الموازنة. ويبيّن كتاب هيكل الطائرة أن كل لسان معلّق بالسطح الذي يخدمه لكن تحركه أداة مستقلة. رُسمت المفصلة في مجسّمنا من النوع المستمر (Piano hinge): عقد متبادلة على طول الحافة يمر فيها مسمار طويل واحد. وهذا النوع يناسب السطح الصغير لأنه يوزع الحمل على الطول كله، لكنه مكان معروف للتآكل: المسمار من الفولاذ والعقد من الألومنيوم، والغبار والملح والرطوبة تبقى بينها. والارتخاء هنا أخطر مما يبدو، لأن اهتزاز اللسان يبري المفصلة أكثر فيزيد الارتخاء وقد تبدأ الرفرفة (Flutter). مثال من الورشة: يجد الفني مسحوقاً أبيض عند طرف المسمار، فينظف المفصلة ويفحصها ثم يشحّمها ويحرّك اللسان عدة دورات حتى يصل المزلّق إلى داخلها.",
+ "description_en": "The trim tab hinge (ATA 55) joins the elevator trim tab (ATA 27) to the elevator (ATA 55/27) at the cutout in the trailing edge of its right half. So the tab is a moving surface carried by a moving surface: it rises and falls with the whole elevator, and on top of that it turns about its own hinge when the trim wheel commands it. The Airframe Handbook shows that each tab is hinged to the surface it serves but is moved by an independent control. In our model the hinge is drawn as the continuous type (piano hinge): interlocking knuckles along the edge with one long pin through them. This type suits a small surface because it spreads the load over the whole length, but it is a known place for corrosion: the pin is steel and the knuckles are aluminum, and dust, salt and moisture stay between them. Looseness here is more dangerous than it looks, because vibration of the tab wears the hinge further, which increases the looseness and may start flutter. A shop example: the technician finds white powder at the end of the pin, so he cleans and inspects the hinge, then lubricates it and moves the tab through several cycles until the lubricant reaches the inside.",
+ "location_ar": "على خط التقاء لسان الموازنة بدفة الارتفاع، في النصف الأيمن من الدفة.",
+ "location_en": "On the line where the trim tab meets the elevator, on the right half of the elevator.",
+ "mesh_nodes": [
+  "trim_tab_hinge"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص المفصلة على طولها: لا عقدة مكسورة، ولا مسمار خارج من طرفه، ولا مثبّت ناقص.",
+  "ثبّت دفة الارتفاع ثم حرّك حافة اللسان الخلفية برفق إلى الأعلى والأسفل، وقارن الحركة الحرة بحدود دليل الصيانة.",
+  "ابحث عن مسحوق أبيض أو صدأ عند المسمار والعقد، فاختلاف المعدنين يسرّع التآكل.",
+  "نظّف المفصلة وشحّمها بما يحدده الدليل، وحرّك اللسان عدة دورات ليدخل المزلّق، ثم امسح الزائد."
+ ],
+ "inspection_en": [
+  "Inspect the hinge along its length: no broken knuckle, no pin working out at its end and no missing fastener.",
+  "Hold the elevator still, then move the tab's trailing edge gently up and down, and compare the free play with the maintenance manual limits.",
+  "Look for white powder or rust at the pin and the knuckles, because the two different metals speed up corrosion.",
+  "Clean the hinge and lubricate it with what the manual specifies, move the tab through several cycles so the lubricant gets in, then wipe off the excess."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي المس حافة اللسان الخلفية برفق: يجب ألا يتحرك إلا حركة صغيرة جداً، وأبلغ عن أي خشخشة.",
+  "انظر على طول خط المفصلة: اللسان مستقيم وزاويته واحدة من طرف إلى طرف؛ إذا اختلف طرفاه فهو ملتوٍ أو مفصلته متضررة.",
+  "اهتزاز سريع في عجلة التحكم قد يأتي من لسان مرتخٍ؛ خفّف السرعة بهدوء واهبط ثم أبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, touch the tab's trailing edge gently: it must not move more than a very small amount, and report any rattle.",
+  "Look along the hinge line: the tab is straight and has the same angle from end to end; if its two ends differ, it is twisted or its hinge is damaged.",
+  "A rapid vibration in the control wheel may come from a loose tab; reduce speed smoothly, land, and then report it to maintenance."
+ ],
+ "related": [
+  "elevator_trim_tab",
+  "elevator",
+  "trim_tab_pushrod",
+  "elevator_hinge",
+  "trim_wheel_indicator"
+ ],
+ "lessons": [
+  "E049",
+  "E042",
+  "E033",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-11; Figures 2-12, 2-13"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-13; Figures 8-21, 8-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, para. 4-36"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-15"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصلة لسان الموازنة في 172S من النوع المستمر (Piano hinge) بمسمار فولاذي وعقد ألومنيوم، وتقع عند السطح العلوي.",
+   "reason": "النوع والجهة لم يُوجدا في مصدر عام لهذه الطائرة؛ رُسما للتعليم على الشكل الشائع الذي يشرحه كتاب المعارف العامة (Chapter 8)، ويُطابقان مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "طول اللسان وموضعه على النصف الأيمن.",
+   "reason": "الجهة اليمنى من دليل المعلومات (Section 7)؛ لسان المجسم أقصر وأقرب إلى الجذر مما يظهر في الرسم العلوي (Figure 1-1)."
+  },
+  {
+   "claim_ar": "نصيحة تخفيف السرعة والهبوط عند اهتزاز عجلة التحكم.",
+   "reason": "نصيحة عامة من فهم خطر الرفرفة؛ يُرجع إلى POH والمدرّب."
+  }
+ ]
+}

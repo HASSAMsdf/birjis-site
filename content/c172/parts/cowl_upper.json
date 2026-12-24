@@ -1,0 +1,110 @@
+{
+ "id": "cowl_upper",
+ "no": 124,
+ "section": 1,
+ "group": "O",
+ "ata": "71",
+ "name_ar": "الغطاء العلوي للمحرك",
+ "name_en": "Upper cowling",
+ "function_ar": "النصف العلوي من غطاء المحرك: يُكمل خط المقدمة فوق المحرك، ويحصر هواء التبريد فوق الأسطوانات، ويُرفع للوصول إلى المحرك.",
+ "function_en": "The upper half of the engine cowling: it completes the line of the nose above the engine, holds the cooling air above the cylinders, and lifts off to give access to the engine.",
+ "description_ar": "الغطاء العلوي (Upper cowling, ATA 71) هو النصف الذي يراه الطالب فوق المحرك وهو واقف أمام الطائرة. يلتقي بالغطاء السفلي على خط فاصل في كل جانب من المقدمة، وتقف حافته الخلفية عند الجدار الناري. يشرح كتاب محرك الطائرة في فصل التزييت والتبريد أن لغطاء المحرك عملين: يجعل المحرك الضخم انسيابياً، ويكون غلافاً يجبر الهواء على المرور بين الأسطوانات. العمل الأول تراه من الخارج: سطح أملس يمر عليه الهواء بلا اضطراب. والعمل الثاني يحدث تحته: هواء الفتحتين الأماميتين يتجمع فوق المحرك بضغط أعلى، ومانع هواء مطاطي بين الحواجز وباطن هذا الغطاء يسد الطريق حولها. لذلك فباطنه مهم مثل ظاهره. وفي جهته اليمنى باب صغير يوصل إلى غطاء تعبئة الزيت. مثال من الهنجر: يرفع فني الغطاء وحده في يوم عاصف، فتميل حافته وتخدش الطلاء وقاعدة الزجاج الأمامي. فالأفضل أن يرفعه شخصان، وأن يوضع على سطح طري، وأن تُجمع مثبتاته في علبة واحدة حتى لا يبقى ثقب فارغ عند الإغلاق.",
+ "description_en": "The upper cowling (ATA 71) is the half a student sees above the engine when standing in front of the airplane. It meets the lower cowling along a split line on each side of the nose, and its rear edge stops at the firewall. The Powerplant Handbook, in its chapter on lubrication and cooling, explains that an engine cowling has two jobs: it streamlines the bulky engine, and it is an envelope that forces the air to pass between the cylinders. The first job you can see from outside: a smooth surface over which the air flows undisturbed. The second happens underneath: the air from the two front inlets collects above the engine at a higher pressure, and a rubber air seal between the baffles and the inside of this cowling closes the way around them. So its inside matters as much as its outside. On its right side is a small door that leads to the oil filler cap. A hangar example: a technician lifts the cowling alone on a windy day; its edge tips and scratches the paint and the base of the windshield. So it is better for two people to lift it, to lay it on a soft surface and to collect its fasteners in one box, so that no hole is left empty when it is closed.",
+ "location_ar": "أعلى مقدمة الطائرة فوق المحرك، من خلف فتحتي هواء التبريد إلى الجدار الناري، وفوق الخط الفاصل مع الغطاء السفلي في الجانبين.",
+ "location_en": "The top of the nose above the engine, from behind the cooling air inlets to the firewall, and above the split line with the lower cowling on both sides.",
+ "mesh_nodes": [
+  "cowl_upper"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الجلد من الخارج بحثاً عن الخدوش والانبعاج والتمزق: هذه العيوب تُضعف اللوح وتزيد المقاومة وقد يبدأ منها التآكل.",
+  "بعد رفعه اقلبه وافحص باطنه: الأضلاع المقوّية بلا شقوق، ومانع الهواء المطاطي وموضع تماسه بلا تمزق ولا حز ولا تآكل بالاحتكاك.",
+  "افحص الحواف وثقوب المثبتات بحثاً عن الشقوق؛ الفقرة (d) من الملحق D في Part 43 تطلب فحص غطاء المحرك بحثاً عن الشقوق والعيوب.",
+  "اقرأ الآثار في باطنه: زيت أو صبغة وقود أو طلاء داكن من الحرارة يدلك على المكان الذي تبحث فيه على المحرك تحته.",
+  "عند إعادته تأكد أن مانع الهواء استقر في جهته الصحيحة على طول الحافة قبل أن تُقفل أي مثبت."
+ ],
+ "inspection_en": [
+  "Inspect the skin from outside for scratches, dents and tears: these defects weaken the panel, increase drag and can start corrosion.",
+  "After lifting it off, turn it over and inspect the inside: no cracks in the stiffening ribs, and no tears, grooves or chafing at the rubber air seal and where it makes contact.",
+  "Inspect the edges and the fastener holes for cracks; paragraph (d) of Appendix D to Part 43 calls for inspecting the engine cowling for cracks and defects.",
+  "Read the traces on its inside: oil, fuel dye or paint darkened by heat shows you where to look on the engine below it.",
+  "When putting it back, make sure the air seal has settled the right way along the whole edge before locking any fastener."
+ ],
+ "pilot_notes_ar": [
+  "انظر إليه من فوق ومن الجانبين: لا مثبت ناقصاً أو مرتخياً، ولا حافة مرفوعة عن الغطاء السفلي.",
+  "طلاء متقشر حول مسمار أو مثبت قد يدل على ارتخائه؛ أبلغ فني الصيانة ولا تكتفِ بالضغط عليه بيدك.",
+  "لا تتكئ على الغطاء ولا تضع عليه عبوة الزيت أو الأدوات: هو لوح رقيق ينبعج بسهولة."
+ ],
+ "pilot_notes_en": [
+  "Look at it from above and from both sides: no missing or loose fastener, and no edge standing proud of the lower cowling.",
+  "Paint flaking around a rivet or fastener may be a sign that it is loose; tell a maintenance technician and do not settle for pressing it with your hand.",
+  "Do not lean on the cowling or put the oil bottle or tools on it: it is a thin panel that dents easily."
+ ],
+ "related": [
+  "cowling_baffling",
+  "cowl_lower",
+  "cowl_fastener",
+  "oil_access_door",
+  "intercylinder_baffle"
+ ],
+ "lessons": [
+  "E070",
+  "E013",
+  "E072",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ارتفاع الخط الفاصل بين نصفي الغطاء، وهل الجزء الأمامي حول المروحة (nose cap) من الغطاء العلوي أم من السفلي أم قطعة مستقلة.",
+   "reason": "رسم الأبعاد في دليل المعلومات (Figure 1-1) يُظهر الخط الفاصل ومفصل مقدمة الغطاء، ولا يقول لأي نصف تتبع المقدمة؛ يُطابق مع كتالوج قطع الهيكل. الخط الفاصل في المجسّم أخفض مما في الرسم."
+  },
+  {
+   "claim_ar": "للغطاء العلوي أضلاع تقوية في باطنه، وبينه وبين الحواجز مانع هواء مطاطي؛ وهل المانع مثبت على الغطاء أم على حافة الحاجز.",
+   "reason": "من الشرح العام في FAA-H-8083-32B (Chapter 6)، وفيه المانع مربوط بضلع في لوح الغطاء؛ تفاصيل 172S تُطابق مع دليل الصيانة."
+  }
+ ]
+}

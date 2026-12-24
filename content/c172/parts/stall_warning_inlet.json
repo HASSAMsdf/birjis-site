@@ -1,0 +1,101 @@
+{
+ "id": "stall_warning_inlet",
+ "no": 112,
+ "section": 1,
+ "group": "N",
+ "ata": "27",
+ "name_ar": "فتحة تحذير الانهيار",
+ "name_en": "Stall warning inlet",
+ "function_ar": "فتحة صغيرة في الحافة الأمامية للجناح الأيسر تشغّل بوق تحذير الانهيار بالهواء، بلا كهرباء.",
+ "function_en": "A small opening in the leading edge of the left wing that works the stall warning horn with air, without electricity.",
+ "description_ar": "فتحة تحذير الانهيار (Stall warning inlet, ATA 27) تراقب الهواء عند مقدمة الجناح. يصلها أنبوب ببوق هوائي قرب الزاوية العليا اليسرى للزجاج الأمامي. في الطيران العادي ينقسم الهواء عند نقطة على الحافة الأمامية، فيمر بعضه فوق الجناح وبعضه تحته. وحين تكبر زاوية الهجوم تنزل هذه النقطة إلى الأسفل، ويتقدم الضغط المنخفض من ظهر الجناح حتى يصل إلى الفتحة. عندها يُسحب الهواء من المقصورة عبر البوق فيصدر صوته قبل الانهيار. إذن الفتحة لا تقيس السرعة، بل تستجيب لزاوية الهجوم. ولهذا موضعها وشكل الحافة حولها مهمان: انبعاج صغير أو طلاء سميك قد يغيّر لحظة التحذير. مثال من الساحة: وضع الطالب منديلاً نظيفاً على الفتحة وسحب الهواء برفق فلم يسمع البوق. وجدت الصيانة عشاً صغيراً لحشرة داخل الأنبوب.",
+ "description_en": "The stall warning inlet (ATA 27) watches the air at the front of the wing. A tube connects it to an air-operated horn near the upper left corner of the windshield. In normal flight the air divides at a point on the leading edge, and some passes over the wing and some under it. As the angle of attack grows, this point moves down, and the low pressure on the back of the wing moves forward until it reaches the opening. Air is then drawn from the cabin through the horn, and it sounds before the stall. So the inlet does not measure speed; it responds to the angle of attack. This is why its position and the shape of the edge around it matter: a small dent or thick paint may change the moment of the warning. A ramp example: a student put a clean handkerchief over the opening, drew air through it gently and heard no horn. Maintenance found a small insect nest inside the tube.",
+ "location_ar": "في الحافة الأمامية للجناح الأيسر فقط، قرب مكان التقاء الدعامة بالجناح.",
+ "location_en": "In the leading edge of the left wing only, near the place where the strut meets the wing.",
+ "mesh_nodes": [
+  "stall_warning_inlet"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الفتحة خالية من الحشرات والتراب والشمع والطلاء.",
+  "افحص الحافة الأمامية حولها: لا انبعاج ولا تشوه ولا إصلاح يغيّر شكلها.",
+  "تأكد أن اللوحة ومساميرها ثابتة ومستوية مع القشرة.",
+  "جرّب النظام بمنديل نظيف على الفتحة وسحب خفيف للهواء: يجب أن يُسمع البوق في المقصورة.",
+  "لا تنفخ في الفتحة ولا توجه إليها هواءً مضغوطاً، فقد يتلف البوق."
+ ],
+ "inspection_en": [
+  "Make sure that the opening is free of insects, dirt, wax and paint.",
+  "Inspect the leading edge around it: no dent, distortion or repair that changes its shape.",
+  "Make sure that the plate and its screws are secure and flush with the skin.",
+  "Test the system with a clean handkerchief over the opening and gentle suction: the horn should be heard in the cabin.",
+  "Do not blow into the opening or point compressed air at it, because the horn may be damaged."
+ ],
+ "pilot_notes_ar": [
+  "فحص هذه الفتحة بند في قائمة الفحص قبل الطيران على الحافة الأمامية للجناح الأيسر.",
+  "البوق يعمل بالهواء، فانقطاع الكهرباء لا يسكته، والجليد على الحافة قد يسكته.",
+  "حين تسمع البوق خفف زاوية الهجوم أولاً؛ لا تنتظر الاهتزاز."
+ ],
+ "pilot_notes_en": [
+  "Checking this opening is an item in the preflight checklist for the left wing leading edge.",
+  "The horn works by air, so an electrical failure does not silence it, but ice on the leading edge may.",
+  "When you hear the horn, reduce the angle of attack first; do not wait for the buffet."
+ ],
+ "related": [
+  "wing_skin",
+  "wing",
+  "pitot_static"
+ ],
+ "lessons": [
+  "E098",
+  "P025",
+  "P011",
+  "P069",
+  "P090"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-62; Section 4, p. 4-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-46"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-33 and Figure 10-61"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الفتحة على طول الحافة الأمامية قريب من أعلى الدعامة وإلى الداخل منه قليلاً، وأدنى قليلاً من مقدمة الجناح.",
+   "reason": "قيس تقريباً من رسم المناظر الثلاثة في دليل المعلومات (Figure 1-1)، وليس من نص. النص يقول الحافة الأمامية للجناح الأيسر فقط؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "على الفتحة لوحة صغيرة مثبتة بمسامير.",
+   "reason": "الشكل من اختيار الرسم؛ يُطابق مع صور الطائرة أو كتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "النفخ في الفتحة أو الهواء المضغوط قد يتلف البوق، والجليد على الحافة قد يسكته، والانبعاج أو الطلاء السميك قد يغيّر لحظة التحذير.",
+   "reason": "الأول من الدرس E098 والباقي استنتاج من طريقة العمل؛ يُطابق مع دليل الصيانة ودليل الطيار."
+  }
+ ]
+}

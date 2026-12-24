@@ -1,0 +1,115 @@
+{
+ "id": "rudder_hinge",
+ "no": 166,
+ "section": 1,
+ "group": "Q",
+ "ata": "55",
+ "name_ar": "مفصلة دفة الاتجاه",
+ "name_en": "Rudder hinge",
+ "function_ar": "مفصلة تعلّق دفة الاتجاه بالحافة الخلفية للمثبت العمودي وتحدد خط دورانها المائل.",
+ "function_en": "A hinge that hangs the rudder on the trailing edge of the vertical stabilizer and sets its sloping line of rotation.",
+ "description_ar": "مفصلة دفة الاتجاه (Rudder hinge, ATA 55) تحمل دفة الاتجاه (Rudder, ATA 55/27) على المثبت العمودي (Vertical stabilizer, ATA 55). يذكر دليل المعلومات أن قطع تثبيت المفاصل مركّبة على العارضة الأمامية للدفة، وتظهر في الرسم الجانبي للطائرة على امتداد خط يميل إلى الخلف كلما ارتفع. هذا الميل يعني أن الدفة لا تدور حول محور عمودي تماماً، فلا تستغرب أن ترى طرفها العلوي يرسم قوساً مائلاً. وتختلف هذه المفاصل عن مفاصل دفة الارتفاع في شيء واحد مهم: الدفة هنا معلّقة قائمة، فتحمل المفاصل وزنها أيضاً مع الحمل الهوائي. وأشد ما يؤذيها يحدث والطائرة واقفة: الريح من الخلف أو نفث مروحة طائرة مجاورة يضرب الدفة يميناً ويساراً، فتصل الضربة إلى المفاصل ونقاط التوقف. لذلك يطلب دليل المعلومات فحص المفاصل وقطع تثبيتها بعد الوقوف في الخارج في الريح أو بجوار طائرات تتحرك. مثال من خط الطيران: صباح ليلة عاصفة يجد الفني الدفة تتحرك بحرية لكن مع نقرة خفيفة، فيفحص المفاصل واحدة واحدة حتى يعرف مصدرها قبل السماح بالطيران.",
+ "description_en": "The rudder hinge (ATA 55) carries the rudder (ATA 55/27) on the vertical stabilizer (ATA 55). The Information Manual states that the hinge brackets are attached to the rudder's front spar, and in the side view of the airplane they appear along a line that slopes aft as it rises. This slope means the rudder does not turn about an exactly vertical axis, so do not be surprised to see its upper end follow a tilted arc. These hinges differ from the elevator hinges in one important way: here the surface hangs upright, so the hinges carry its weight as well as the air load. What harms them most happens while the airplane is parked: wind from behind or the propeller blast of a neighboring airplane slams the rudder right and left, and the blow reaches the hinges and the stops. That is why the Information Manual asks for the hinges and brackets to be inspected after parking outside in wind or next to taxiing airplanes. A flight line example: on the morning after a stormy night, the technician finds that the rudder moves freely but with a faint click, so he inspects the hinges one by one until he knows where it comes from before allowing flight.",
+ "location_ar": "بين الحافة الخلفية للمثبت العمودي والحافة الأمامية لدفة الاتجاه، موزعة من الأسفل إلى الأعلى.",
+ "location_en": "Between the trailing edge of the vertical stabilizer and the leading edge of the rudder, spread from bottom to top.",
+ "mesh_nodes": [
+  "rudder_hinge"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك الدفة ببطء من نقطة توقف إلى الأخرى: لا صرير ولا نقرة ولا احتكاك بالمثبت.",
+  "أمسك أسفل الدفة وحاول رفعها قليلاً ثم تحريكها إلى الجانبين، وقارن أي ارتخاء بحدود دليل الصيانة.",
+  "افحص قطع التثبيت على العارضة الأمامية للدفة وعلى المثبت: لا شقوق ولا انثناء، والمسامير موجودة ومؤمَّنة.",
+  "نظّف المفاصل وابحث عن التآكل، واستعمل مادة الوقاية التي يحددها الدليل، فهي مكشوفة للمطر.",
+  "بعد ريح قوية افحص المفاصل ونقاط التوقف معاً، لأن الضربة تمر بها كلها."
+ ],
+ "inspection_en": [
+  "Move the rudder slowly from one stop to the other: no squeak, no click and no rubbing on the stabilizer.",
+  "Hold the bottom of the rudder and try to lift it slightly and then move it sideways, and compare any looseness with the maintenance manual limits.",
+  "Inspect the brackets on the rudder's front spar and on the stabilizer: no cracks and no bending, and the bolts present and safetied.",
+  "Clean the hinges and look for corrosion, and use the protective product the manual specifies, because they are exposed to rain.",
+  "After strong wind, inspect the hinges and the stops together, because the blow passes through all of them."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انزع قفل الدفة الخارجي إن وُجد، ثم حرّكها برفق وانظر إلى كل مفصلة من الأسفل إلى الأعلى.",
+  "لا تحرّك الدفة بقوة وعجلة الأنف على الأرض ثابتة؛ الدواستان موصولتان بالاثنتين، فاكتفِ بحركة صغيرة.",
+  "إذا كان ذيل الطائرة الواقفة إلى جهة الريح أو قرب طائرات تشغّل محركاتها فركّب القفل الخارجي فوق المثبت العمودي ودفة الاتجاه؛ قفل القمرة لا يمسك هذه الدفة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, remove the external rudder gust lock if fitted, then move the rudder gently and look at each hinge from bottom to top.",
+  "Do not force the rudder while the nosewheel stands still on the ground; the pedals are connected to both, so a small movement is enough.",
+  "If the parked airplane has its tail toward the wind or stands near airplanes running their engines, install the external lock over the vertical stabilizer and rudder; the cabin control lock does not hold the rudder."
+ ],
+ "related": [
+  "rudder",
+  "vertical_stabilizer",
+  "rudder_horn_balance",
+  "elevator_hinge",
+  "control_lock",
+  "steering_bungee"
+ ],
+ "lessons": [
+  "E050",
+  "E042",
+  "E015",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-6, 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8, 4-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد مفاصل دفة الاتجاه ومواضعها في 172S: رُسم في المجسم ثلاث، سفلى ووسطى وعليا.",
+   "reason": "من ثلاث علامات على خط المفصلة في الرسم الجانبي في NAV3-IM (Figure 1-1)؛ النص يذكر قطع التثبيت دون عددها، فيُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل المفصلة: لسان بين ذراعين ومسمار ومحمل.",
+   "reason": "شكل عام رُسم للتعليم؛ تفاصيل قطع 172S لم تُوجد في مصدر عام."
+  },
+  {
+   "claim_ar": "تحمل المفاصل وزن الدفة مع الحمل الهوائي.",
+   "reason": "استنتاج ميكانيكي من وضع الدفة القائم؛ أي مفصلة تحمل الوزن لم يُوجد في مصدر عام."
+  }
+ ]
+}

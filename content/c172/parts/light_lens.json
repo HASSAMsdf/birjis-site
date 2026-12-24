@@ -1,0 +1,99 @@
+{
+ "id": "light_lens",
+ "no": 115,
+ "section": 1,
+ "group": "N",
+ "ata": "33",
+ "name_ar": "عدسة ضوء الهبوط",
+ "name_en": "Landing light lens",
+ "function_ar": "غطاء شفاف في الحافة الأمامية للجناح الأيسر يحمي ضوءي الهبوط والدرج ويبقي شكل الجناح ناعماً.",
+ "function_en": "A clear cover in the leading edge of the left wing that protects the landing and taxi lights and keeps the shape of the wing smooth.",
+ "description_ar": "عدسة ضوء الهبوط (Landing light lens, ATA 33) غطاء شفاف منحنٍ يسد نافذة الأضواء في الحافة الأمامية. له عملان. الأول أن يحمي المصباحين من المطر والتراب والحصى. والثاني أن يكمل انحناء الحافة الأمامية، فيمر الهواء عليها كأن النافذة غير موجودة. وتُصنع أغطية أضواء الهبوط عادة من الأكريليك، وهو لدائن شفافة خفيفة لكنها أسهل خدشاً من الزجاج. الخرقة الجافة تخدشه، والمذيبات تليّنه فتظهر فيه شعيرات دقيقة تنشر الضوء. والغطاء المصفر أو المخدوش يضعف الشعاع ليلاً حتى والمصباح سليم. لهذا تطلب قائمة الفحص النظر إلى حالة الأضواء ونظافة الغطاء معاً. مثال من الورشة: اشتكى طيار من ضوء هبوط ضعيف. جُرّب المصباح فكان سليماً، والسبب غطاء باهت نُظف سنوات بخرقة جافة.",
+ "description_en": "The landing light lens (ATA 33) is a curved clear cover that closes the light window in the leading edge. It has two jobs. The first is to protect both lamps from rain, dirt and gravel. The second is to complete the curve of the leading edge, so that the air passes over it as if the window were not there. Landing light covers are usually made of acrylic, a clear plastic that is light but scratches more easily than glass. A dry rag scratches it, and solvents soften it, so that fine hairline cracks appear in it and scatter the light. A yellowed or scratched cover weakens the beam at night even when the lamp is good. This is why the checklist calls for looking at the condition of the lights and the cleanliness of the cover together. A shop example: a pilot complained of a weak landing light. The lamp was tested and was good; the cause was a dull cover that had been cleaned for years with a dry rag.",
+ "location_ar": "على الحافة الأمامية للجناح الأيسر، أمام ضوءي الهبوط والدرج.",
+ "location_en": "On the leading edge of the left wing, in front of the landing and taxi lights.",
+ "mesh_nodes": [
+  "light_lens"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن شقوق، وخصوصاً حول ثقوب المسامير، وعن شعيرات دقيقة أو اصفرار.",
+  "تأكد أن الغطاء مستوٍ مع الحافة الأمامية وأن مساميره كاملة وغير مشدودة أكثر مما يجب.",
+  "ابحث عن ماء أو ضباب أو حشرات خلف الغطاء، فهي تدل على منفذ غير محكم.",
+  "اغسله بماء كثير وصابون لطيف وقطعة ناعمة، بلا بنزين ولا كحول ولا منظف زجاج ولا فرك جاف."
+ ],
+ "inspection_en": [
+  "Look for cracks, especially around the screw holes, and for fine hairline cracks or yellowing.",
+  "Make sure that the cover is flush with the leading edge and that its screws are all present and not overtightened.",
+  "Look for water, fogging or insects behind the cover, because they show that it is not sealed.",
+  "Wash it with plenty of water, mild soap and a soft cloth, with no gasoline, no alcohol, no glass cleaner and no dry rubbing."
+ ],
+ "pilot_notes_ar": [
+  "نظافة هذا الغطاء بند في قائمة الفحص قبل الطيران على الحافة الأمامية للجناح الأيسر.",
+  "قبل الرحلة الليلية أزل الحشرات عنه برفق؛ طبقة رقيقة تكفي لإضعاف الشعاع.",
+  "شق في الغطاء أو قطعة ناقصة منه تُبلَّغ للصيانة، فالهواء قد يوسعه في الطيران."
+ ],
+ "pilot_notes_en": [
+  "The cleanliness of this cover is an item in the preflight checklist for the left wing leading edge.",
+  "Before a night flight, remove insects from it gently; a thin layer is enough to weaken the beam.",
+  "Report a crack or a missing piece to maintenance, because the air may make it larger in flight."
+ ],
+ "related": [
+  "wing_skin",
+  "landing_taxi_lights",
+  "windshield"
+ ],
+ "lessons": [
+  "E093",
+  "E045",
+  "E043",
+  "P093",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 8, pp. 8-21 to 8-22"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 7, pp. 7-54, 7-56 and 7-57"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9, p. 9-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "غطاء ضوء الهبوط في 172S من الأكريليك وتثبته مسامير حول حافته.",
+   "reason": "دليل المعلومات يطلب فحص نظافة الغطاء ولا يذكر مادته ولا تثبيته. كتاب AF يذكر أغطية أضواء الهبوط مثالاً على قطع الأكريليك المشكّلة؛ يُطابق مع كتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "الغطاء يكمل انحناء الحافة الأمامية ويغطي الضوءين معاً.",
+   "reason": "من رسم المناظر الثلاثة (Figure 1-1) ومن كلمة cover المفردة في قائمة الفحص؛ على المجسّم يبرز الغطاء قليلاً عن القشرة لأن قشرة الجناح المرسومة بلا نافذة."
+  }
+ ]
+}

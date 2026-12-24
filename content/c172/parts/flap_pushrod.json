@@ -1,0 +1,106 @@
+{
+ "id": "flap_pushrod",
+ "no": 111,
+ "section": 1,
+ "group": "N",
+ "ata": "27",
+ "name_ar": "قضيب دفع القلاب",
+ "name_en": "Flap push-pull rod",
+ "function_ar": "قضيب يصل الذراع الزاوي داخل الجناح بالقلاب، فيحركه نزولاً وصعوداً ويمسكه في مكانه.",
+ "function_en": "A rod that connects the bellcrank inside the wing to the flap; it moves the flap down and up and holds it in place.",
+ "description_ar": "قضيب دفع القلاب (Flap push-pull rod, ATA 27) ينقل حركة نظام القلابات إلى القلاب نفسه. محرك كهربائي في الجناح الأيمن يدير الذراع الزاوي فيه، وتنقل الكابلات الحركة إلى الذراع في الجناح الأيسر. وفي كل جناح يحرك الذراع القضيب، والقضيب يحرك القلاب على سككه. وله عمل آخر لا يُنتبه له: حين يقف القلاب في موقعه يبقى القضيب محملاً، فهو الذي يمنع الهواء من دفع القلاب إلى الأعلى. لذلك يزيد حمله كلما زادت السرعة والقلابات نازلة، وهذا من أسباب حد السرعة المكتوب لكل موقع. وفي كل جناح قضيبه، فإذا انفصل أحدهما بقي قلاب بلا ماسك والآخر يعمل، فتميل الطائرة. طرفاه وصلتان بمحمل وصامولة تأمين، وطوله مما يُراجع عند ضبط القلابين. مثال من الورشة: كان أحد القلابين أخفض قليلاً من الآخر وهما مرفوعان. لم يعدّل الفني الطول مباشرة، بل بحث أولاً عن وصلة مرتخية.",
+ "description_en": "The flap push-pull rod (ATA 27) carries the movement of the flap system to the flap itself. An electric motor in the right wing turns the bellcrank there, and cables carry the movement to the bellcrank in the left wing. In each wing the bellcrank moves the rod, and the rod moves the flap along its tracks. It has another job that is easy to miss: when the flap stops at its setting the rod stays loaded, because it is what keeps the air from pushing the flap up. So its load grows as speed rises with the flaps down, and this is one reason why each setting has a speed limit. Each wing has its own rod, so if one comes loose, one flap has nothing to hold it while the other still works, and the airplane rolls. Its two ends are rod ends with a bearing and a checknut, and its length is one of the things checked when the flaps are rigged. A shop example: one flap was slightly lower than the other with both retracted. The technician did not adjust the length at once; he looked first for a loose connection.",
+ "location_ar": "في كل جناح قرب منتصف القلاب، من الذراع الزاوي داخل الجناح إلى قوس أسفل مقدمة القلاب.",
+ "location_en": "In each wing near the middle of the flap, from the bellcrank inside the wing to a bracket under the front of the flap.",
+ "mesh_nodes": [
+  "flap_pushrod"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن القضيب مستقيم بلا انحناء ولا خدوش عميقة.",
+  "افحص المحمل في كل طرف بحثاً عن ارتخاء أو خشونة، والمسمار أو البرغي وتأمينه.",
+  "تأكد أن صامولتي التأمين مشدودتان وأن اللولب داخل بما يكفي.",
+  "افحص القوس على القلاب: لا شقوق حول المسامير ولا ثقوب متسعة.",
+  "شغّل القلابات وراقب القضيب على كامل المدى: لا يلامس حافة الجناح ولا القلاب."
+ ],
+ "inspection_en": [
+  "Make sure that the rod is straight, with no bend or deep scratches.",
+  "Inspect the bearing at each end for looseness or roughness, and the pin or bolt and its safetying.",
+  "Make sure that both checknuts are tight and that enough thread is engaged.",
+  "Inspect the bracket on the flap: no cracks around the fasteners and no enlarged holes.",
+  "Run the flaps and watch the rod through the full travel: it touches neither the edge of the wing nor the flap."
+ ],
+ "pilot_notes_ar": [
+  "مع القلابات منزلة انظر من الأسفل إلى مكان اتصال القضيب بالقلاب في الجهتين: برغي في مكانه وتأمين ظاهر.",
+  "لا تنزل القلابات فوق حد السرعة المكتوب لموقعها، وإن حدث ذلك فأبلغ الصيانة لأن القضبان تحملت قوة زائدة.",
+  "قف بعيداً عن القلاب حين يشغّله أحد من المقصورة؛ القضيب يحركه بقوة ولا يحس بيدك."
+ ],
+ "pilot_notes_en": [
+  "With the flaps down, look from below at the place where the rod joins the flap on both sides: a bolt in place and its safety device visible.",
+  "Do not extend the flaps above the speed limit for their setting, and if it happens, report it to maintenance, because the rods have carried extra force.",
+  "Stand clear of the flap when someone operates it from the cabin; the rod moves it with force and does not feel your hand."
+ ],
+ "related": [
+  "wing_flaps",
+  "bellcrank",
+  "control_cable"
+ ],
+ "lessons": [
+  "E051",
+  "E047",
+  "E053",
+  "P025",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5; Figure 7-3, p. 7-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-21; Section 4, pp. 4-8 and 4-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-44 to 2-45 and 2-52"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, p. 9-9 and Figure 9-5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل قضيب القلاب في 172S وطرفيه ومكان قوسه تحت مقدمة القلاب كما رُسم.",
+   "reason": "مخطط نظام القلابات في دليل المعلومات (Figure 7-3) يُظهر المحرك في الجناح الأيمن، وكابلات إلى الجناح الأيسر، وفي كل جهة قطعة دوّارة وقضيباً قرب منتصف القلاب. المخطط لا يسمّي القطعة الدوّارة (سمّيناها الذراع الزاوي كما في الدرس E051) ولا يبيّن الطرفين. الشكل من وصف AF العام؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "طول القضيب يُراجع عند ضبط القلابين.",
+   "reason": "من وصف AF العام لقضبان الدفع القابلة للضبط؛ طريقة الضبط في 172S في دليل الصيانة."
+  }
+ ]
+}

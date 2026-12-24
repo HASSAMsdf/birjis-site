@@ -363,10 +363,10 @@
 | `prop.pitch_root_deg` | 48 | ° | تقدير |
 | `prop.pitch_tip_deg` | 14 | ° | تقدير |
 | `antenna.com_height` | 0.3 | m | تقدير |
-| `pitot.station_y` | 2.75 | m | تقدير |
+| `pitot.station_y` | 1.66 | m | قياس من رسم الدليل (تقريبي) |
 | `pitot.drop` | 0.1 | m | تقدير |
 | `pitot.length` | 0.22 | m | تقدير |
-| `light.landing_y` | [2.95, 3.12] | m | تقدير |
+| `light.landing_y` | [2.69, 2.85] | m | قياس من رسم الدليل (تقريبي) |
 | `fairing.main_bottom_h` | 0.14 | m | قياس من رسم الدليل (تقريبي) |
 | `fairing.nose_bottom_h` | 0.12 | m | قياس من رسم الدليل (تقريبي) |
 | `windshield.base_half_y` | 0.34 | m | قياس من رسم الدليل (تقريبي) |

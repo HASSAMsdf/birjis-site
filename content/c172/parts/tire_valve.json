@@ -1,0 +1,116 @@
+{
+ "id": "tire_valve",
+ "no": 183,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "صمام الإطار",
+ "name_en": "Tire valve stem",
+ "function_ar": "صمام يخرج من العجلة: منه يُنفخ الإطار ويُقاس ضغطه، وقلبه الداخلي يمنع خروج الهواء.",
+ "function_en": "A valve that comes out of the wheel: the tire is inflated and its pressure measured through it, and its core keeps the air in.",
+ "description_ar": "صمام الإطار (Tire valve stem, ATA 32) هو المدخل الوحيد للهواء في الإطار. في قائمة معدات 172S لكل عجلة إطار وأنبوب داخلي (Inner tube)، فالهواء محبوس في الأنبوب، والصمام جزء منه يخرج من ثقب في العجلة. وداخل الصمام قلب صغير بنابض (Valve core): يفتح حين يضغطه المنفاخ أو المقياس، ويغلق وحده حين يُرفع، وفوقه غطاء يبعد التراب والماء. وضغط الإطار الرئيسي حسب دليل المعلومات {{fact:tire.main_pressure}}، ويُقاس والإطار بارد، لأن الدرج والفرملة يسخنان الهواء فيرتفع الضغط ويخدع القارئ. والصمام دليل أيضاً: يجب أن يقف مستقيماً في ثقبه. إن مال فقد انزلق الإطار على العجلة وسحب الأنبوب معه، وهذا يحدث حين يكون الضغط ناقصاً وتُستعمل المكابح بقوة، وقد ينقطع الصمام من أصله فيفرغ الإطار مرة واحدة. مثال من الساحة: إطار ينقص ضغطه كل بضعة أيام، فيُبلّل طرف الصمام فتظهر فقاعات، والعلة في القلب لا في الإطار.",
+ "description_en": "The tire valve stem (ATA 32) is the only way in for air to the tire. The 172S equipment list has a tire and an inner tube for each wheel, so the air is held in the tube, and the valve is part of it and comes out through a hole in the wheel. Inside the valve is a small core with a spring (valve core): it opens when the inflator or the gauge presses it and closes by itself when it is lifted, and above it a cap keeps out dirt and water. The main tire pressure given in the information manual is {{fact:tire.main_pressure}}, and it is measured with the tire cold, because taxiing and braking heat the air, so the pressure rises and misleads the reader. The valve is also a clue: it must stand straight in its hole. If it leans, the tire has slipped on the wheel and pulled the tube with it; this happens when the pressure is low and the brakes are used hard, and the valve may be cut at its base so that the tire goes flat at once. A ramp example: a tire loses pressure every few days, so the end of the valve is wetted and bubbles appear; the fault is in the core, not in the tire.",
+ "location_ar": "على كل عجلة رئيسية، يخرج عادةً من ثقب في نصفها الخارجي بين المحور والإطار، ويُوصل إليه من فتحة غطاء العجلة.",
+ "location_en": "On each main wheel, usually coming out of a hole in its outboard half between the axle and the tire, and reached through the opening of the wheel fairing.",
+ "mesh_nodes": [
+  "tire_valve"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى الصمام في ثقبه: مستقيم، غير متشقق، وعليه غطاؤه.",
+  "اثنِ ساق الصمام قليلاً والأنبوب منزوع، وابحث عن شقوق عند أصله وحيث يمر في ثقب العجلة.",
+  "بلّل طرف الصمام بالماء: فقاعات تعني قلباً رخواً أو تالفاً.",
+  "افحص علامة الانزلاق المرسومة على الإطار والعجلة: إن لم يتطابق جزآها فقد دار الإطار، ويُفحص الأنبوب وصمامه قبل الرحلة التالية.",
+  "عند تفريغ الإطار قف جانب مسار الهواء، فقلب الصمام قد يندفع بقوة."
+ ],
+ "inspection_en": [
+  "Look at the valve in its hole: straight, not cracked, and with its cap on.",
+  "With the tube removed, bend the valve stem slightly and look for cracks at its base and where it passes through the hole in the wheel.",
+  "Wet the end of the valve with water: bubbles mean a loose or damaged core.",
+  "Check the slippage mark painted on the tire and the wheel: if its two parts do not line up, the tire has turned, and the tube and its valve are inspected before the next flight.",
+  "When releasing the air from the tire, stand to the side of the path of the air, because the valve core can shoot out with force."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي تأكد أن الصمام مستقيم وعليه غطاؤه؛ حرّك الطائرة قليلاً إن كان مخفياً داخل غطاء العجلة.",
+  "قِس الضغط والإطار بارد وبمقياس، لا بالنظر؛ الإطار الناقص قد يبدو سليماً.",
+  "صمام مائل سبب لإيقاف الرحلة: الإطار تحرك على العجلة وقد ينقطع الصمام عند الهبوط."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, make sure the valve is straight and has its cap on; move the airplane slightly if it is hidden inside the wheel fairing.",
+  "Measure the pressure with the tire cold and with a gauge, not by looking; an underinflated tire can look normal.",
+  "A leaning valve is a reason to stop the flight: the tire has moved on the wheel, and the valve may be cut on landing."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "wheel_half",
+  "wheel_fairing",
+  "main_axle"
+ ],
+ "lessons": [
+  "E059",
+  "E026",
+  "E058",
+  "P069",
+  "P026"
+ ],
+ "facts_used": [
+  "tire.main_pressure"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-36 – 13-37"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-78 – 13-79, 13-87"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-18, 9-19"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الصمام يخرج من النصف الخارجي للعجلة في 172S.",
+   "reason": "كتاب هيكل الطائرة (Chapter 13) يذكره وضعاً ممكناً مع الأنبوب الداخلي، ودليل المعلومات يذكر الأنبوب دون جهة الصمام. يُطابق على الطائرة."
+  },
+  {
+   "claim_ar": "ضغط الإطار الرئيسي المعروض هو رقم دليل النسخة ذات الشاشات.",
+   "reason": "دليل 2004 يذكر رقماً آخر لنفس المقاس؛ يُؤخذ الرقم من دليل الطائرة المعنية."
+  },
+  {
+   "claim_ar": "صمام مائل يعني إطاراً دار على العجلة وقد ينقطع صمامه.",
+   "reason": "ممارسة عامة؛ AC 43.13-1B يذكر انزلاق الإطار وعلامته، ولا يصف ميل الصمام بهذا النص."
+  }
+ ]
+}

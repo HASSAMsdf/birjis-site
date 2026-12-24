@@ -1,0 +1,100 @@
+{
+ "id": "wing_inspection_plate",
+ "no": 105,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "غطاء فتحة فحص الجناح",
+ "name_en": "Wing inspection plate",
+ "function_ar": "غطاء صغير في السطح السفلي للجناح يُفك ليُرى ما بداخله من كابلات ووصلات وهيكل.",
+ "function_en": "A small cover in the lower wing surface that is removed to see the cables, connections and structure inside.",
+ "description_ar": "غطاء فتحة فحص الجناح (Wing inspection plate, ATA 57) يسد فتحة صغيرة في القشرة السفلية. الجناح صندوق مغلق، وفي داخله كابلات الجنيحات وبكراتها، والذراع الزاوي، والأضلاع والعوارض. لا يمكن فكه كل مرة للنظر فيه، فتُترك في القشرة فتحات عند الأماكن المهمة وتُغطى بأغطية تثبتها مسامير. في الفحص الدوري يفك الفني الأغطية، وينظر بمصباح ومرآة، ثم يعيدها. وقبل الإغلاق خطوة لا تُنسى: التأكد أن الداخل خالٍ من العدة والخرق، فقطعة منسية قد تعلق بكابل التحكم. ودليل المعلومات ينبّه الطيار أيضاً إلى التأكد من ثبات أغطية الفحص بعد الفحص الدوري. مثال من الورشة: عدّ الفني المسامير قبل الفك وبعد التركيب، فوجد واحداً ناقصاً. بحث عنه حتى وجده داخل الجناح، قبل أن يغلق الغطاء الأخير.",
+ "description_en": "The wing inspection plate (ATA 57) closes a small opening in the lower skin. The wing is a closed box, and inside it are the aileron cables and their pulleys, the bellcrank, the ribs and the spars. It cannot be taken apart every time someone needs to look inside, so openings are left in the skin at the important places and closed with plates held by screws. In a periodic inspection the technician removes the plates, looks inside with a light and a mirror, and refits them. One step before closing must not be forgotten: making sure that the inside is free of tools and rags, because a forgotten object may jam a control cable. The Information Manual also tells the pilot to make sure that the inspection plates are secure after a periodic inspection. A shop example: a technician counted the screws before removal and after refitting, and one was missing. He searched until he found it inside the wing, before he closed the last plate.",
+ "location_ar": "في السطح السفلي لكل جناح، موزعة على طوله تحت أماكن الكابلات والوصلات.",
+ "location_en": "In the lower surface of each wing, spread along it below the places of the cables and connections.",
+ "mesh_nodes": [
+  "wing_inspection_plate"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن كل غطاء في مكانه مستوٍ مع القشرة، وأن مساميره كاملة ومشدودة.",
+  "انظر حول الفتحة: لا شقوق في القشرة، ولا ثقوب مسامير متسعة، ولا تآكل تحت الحافة.",
+  "عبر الفتحة افحص ما خلفها: الكابل وبكرته، والوصلات وتأمينها، والتآكل داخل الجناح.",
+  "قبل الإغلاق أخرج العدة والخرق والمسامير الساقطة، وعدّها.",
+  "أعد كل غطاء إلى فتحته بمساميره نفسها، ولا تستعمل مسماراً أطول من الأصلي."
+ ],
+ "inspection_en": [
+  "Make sure that every plate is in place and flush with the skin, and that its screws are all present and tight.",
+  "Look around the opening: no cracks in the skin, no enlarged screw holes, and no corrosion under the edge.",
+  "Through the opening, inspect what is behind it: the cable and its pulley, the connections and their safetying, and corrosion inside the wing.",
+  "Before closing, take out tools, rags and dropped screws, and count them.",
+  "Refit each plate to its own opening with its own screws, and do not use a screw longer than the original."
+ ],
+ "pilot_notes_ar": [
+  "بعد عودة الطائرة من الفحص الدوري مرّ بعينك على كل الأغطية تحت الجناحين: هنا يُنسى المسمار.",
+  "غطاء ناقص أو مرتخٍ يُصلح قبل الطيران، فالهواء والماء يدخلان من الفتحة.",
+  "لا تفتح غطاءً بنفسك لتنظر؛ اطلب من الصيانة."
+ ],
+ "pilot_notes_en": [
+  "After the airplane returns from a periodic inspection, run your eyes over all the plates under the wings: this is where a screw is forgotten.",
+  "A missing or loose plate is fixed before the flight, because air and water enter through the opening.",
+  "Do not open a plate yourself to look; ask maintenance."
+ ],
+ "related": [
+  "wing_skin",
+  "bellcrank",
+  "control_cable",
+  "wing_rib",
+  "aileron_pushrod"
+ ],
+ "lessons": [
+  "E011",
+  "E015",
+  "E052",
+  "E009",
+  "E068",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-62 to 2-63; Chapter 4, p. 4-108"
+  },
+  {
+   "id": "IM",
+   "loc": "Figure 7-1, p. 7-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أغطية الفحص تحت كل جناح في 172S ومواضعها.",
+   "reason": "لم نجد مصدراً عاماً يعدّها. العدد والمواضع على المجسّم من اختيار الرسم، وتوافق الأماكن المرسومة سابقاً على قشرة الجناح؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "أغطية الفحص في الجناح مستديرة وتثبتها مسامير لولبية.",
+   "reason": "فهم عام لا نص عن 172S؛ يُطابق مع كتالوج قطع الهيكل أو صور الطائرة."
+  }
+ ]
+}

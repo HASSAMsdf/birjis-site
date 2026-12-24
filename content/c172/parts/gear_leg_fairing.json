@@ -1,0 +1,116 @@
+{
+ "id": "gear_leg_fairing",
+ "no": 175,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "الغطاء الانسيابي لساق العجلة الرئيسية",
+ "name_en": "Main gear leg fairing",
+ "function_ar": "غطاء بمقطع انسيابي يلف الجزء الأعلى من ساق العجلة الرئيسية، فيقلل السحب الطفيلي.",
+ "function_en": "A cover with a streamlined section that wraps the upper part of the main gear leg and reduces parasite drag.",
+ "description_ar": "الغطاء الانسيابي لساق العجلة الرئيسية (Main gear leg fairing, ATA 32) غلاف يحيط بالجزء الأعلى من الساق النابضية، ويتسع عند جسم الطائرة ليغطي الموضع الذي تخرج منه الساق. ساقا العجلتين الرئيسيتين في 172S أنبوبان من فولاذ نابضي، والأنبوب المستدير يترك خلفه هواءً مضطرباً يزيد السحب الطفيلي (Parasite drag). أما المقطع الانسيابي، المستدير من الأمام والمستدق من الخلف، فيترك الهواء يلتقي خلف الساق بهدوء. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن جهاز الهبوط الثابت يبقى معرّضاً للهواء طوال الرحلة، وأن الشكل الانسيابي والأغطية حول أجزائه يخفضان كثيراً من هذا السحب بلا وزن آلية الرفع وتعقيدها. والساق تنثني عند كل هبوط والغطاء مركّب حولها، فتظهر المشكلات عند حوافه ونقاط تثبيته: شق صغير، أو احتكاك يأكل الطلاء. والغطاء يحجب ما تحته أيضاً، فلا يرى الفاحص سطح الساق خلفه إلا بعد نزعه. مثال من الورشة: طلاء مصقول حول حافة الغطاء العليا يدل على أنه يتحرك ويحتك بالجسم.",
+ "description_en": "The main gear leg fairing (ATA 32) is a cover around the upper part of the spring leg; it widens at the fuselage to cover the place where the leg comes out. The two main gear legs on the 172S are tubes of spring steel, and a round tube leaves disturbed air behind it that increases parasite drag. A streamlined section, rounded at the front and tapered at the back, lets the air meet smoothly behind the leg. The airframe handbook explains in its thirteenth chapter that fixed landing gear stays exposed to the air for the whole flight, and that a streamlined shape and fairings around its parts remove much of this drag without the weight and complexity of a retraction mechanism. The leg bends at every landing with the fairing mounted around it, so problems appear at its edges and attach points: a small crack, or rubbing that eats the paint. The fairing also hides what is under it, so the inspector cannot see the surface of the leg behind it until it is removed. A shop example: polished paint around the upper edge of the fairing shows that it is moving and rubbing on the fuselage.",
+ "location_ar": "على كل ساق رئيسية، من موضع خروجها من أسفل جسم الطائرة تحت المقصورة نزولاً على جزئها الأعلى، فوق غطاء العجلة.",
+ "location_en": "On each main gear leg, from where it comes out of the lower fuselage under the cabin down along its upper part, above the wheel fairing.",
+ "mesh_nodes": [
+  "gear_leg_fairing"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن شقوق عند حواف الغطاء وحول نقاط تثبيته، فالساق تنثني عند كل هبوط.",
+  "تأكد أن الغطاء ثابت في مكانه، وأن وسائل تثبيته كلها موجودة وغير رخوة.",
+  "ابحث عن أثر احتكاك بين الغطاء والساق أو جسم الطائرة: طلاء متآكل، أو مسحوق داكن، أو حافة مصقولة.",
+  "حين يُنزع الغطاء للصيانة افحص الساق تحته: الطلاء، ونقر التآكل، والخدوش العميقة، لأنها لا تُرى والغطاء مركّب.",
+  "نظّف الطين والرطوبة المحبوسة بين الغطاء والساق، فالرطوبة الباقية تبدأ التآكل."
+ ],
+ "inspection_en": [
+  "Look for cracks at the edges of the fairing and around its attach points, because the leg bends at every landing.",
+  "Make sure the fairing is secure in its place, and that all its means of attachment are present and not loose.",
+  "Look for signs of rubbing between the fairing and the leg or the fuselage: worn paint, dark powder, or a polished edge.",
+  "When the fairing is removed for maintenance, inspect the leg under it: the paint, corrosion pits and deep scratches, because they cannot be seen with the fairing in place.",
+  "Clean out mud and moisture trapped between the fairing and the leg, because moisture left there starts corrosion."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الغطاء من الأمام ومن الخلف: يجب أن يكون مستقيماً مع الساق، غير مشقوق ولا رخو.",
+  "غطاء رخو أو مشقوق يُبلَّغ للصيانة قبل الطيران، فقد ينفصل جزء منه في الهواء.",
+  "لا تضع قدمك على الغطاء عند الصعود لفحص الوقود؛ استعمل الدرجات المخصصة لذلك."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the fairing from the front and from behind: it must be in line with the leg, not cracked and not loose.",
+  "A loose or cracked fairing must be reported to maintenance before flight, because part of it may separate in the air.",
+  "Do not put your foot on the fairing when climbing up to check the fuel; use the steps provided for that."
+ ],
+ "related": [
+  "main_gear_strut",
+  "wheel_fairing",
+  "brake_line",
+  "main_wheel_tire",
+  "fuselage"
+ ],
+ "lessons": [
+  "E055",
+  "E014",
+  "E045",
+  "E033",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-5 – 13-6"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على ساق 172S الرئيسية غطاء انسيابي يلف جزءها الأعلى ويتسع عند جسم الطائرة.",
+   "reason": "يظهر في رسم المنظر الجانبي وصورة الغلاف بدليل المعلومات، ولا نص عام يصف امتداده أو يذكره بالاسم؛ وقائمة المعدات (Section 6) تذكر أغطية العجلات والمكابح فقط. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "مادة الغطاء وطريقة تثبيته غير مذكورتين في البطاقة.",
+   "reason": "لم يوجد مصدر عام يحددهما لهذا الطراز؛ تُؤخذان من دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "الشقوق والاحتكاك تظهر عند حواف الغطاء ونقاط تثبيته لأن الساق تنثني.",
+   "reason": "استنتاج هندسي عام من عمل الساق النابضية (AF Chapter 13)، لا نص خاص بهذا الغطاء."
+  }
+ ]
+}

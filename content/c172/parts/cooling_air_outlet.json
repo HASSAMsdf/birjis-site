@@ -1,0 +1,96 @@
+{
+ "id": "cooling_air_outlet",
+ "no": 129,
+ "section": 1,
+ "group": "O",
+ "ata": "71",
+ "name_ar": "مخرج هواء التبريد",
+ "name_en": "Cooling air outlet",
+ "function_ar": "فتحة في أسفل الحافة الخلفية لغطاء المحرك، يخرج منها هواء التبريد بعد أن يأخذ حرارة الأسطوانات.",
+ "function_en": "An opening at the bottom of the rear edge of the engine cowling, through which the cooling air leaves after taking the heat of the cylinders.",
+ "description_ar": "مخرج هواء التبريد (Cooling air outlet, ATA 71) نهاية الطريق الذي يبدأ بفتحتي الدخول: ينزل الهواء بين الأسطوانات، ثم يخرج من فتحة واحدة في أسفل مؤخرة الغطاء أمام الجدار الناري. وعمله أكبر من ثقب للخروج. يشرح كتاب محرك الطائرة أن المخرج في هذا المكان يصنع منطقة ضغط منخفض، فيصير الضغط تحت المحرك أقل مما فوقه، وهذا الفرق هو الذي يدفع الهواء عبر الزعانف. ثم يتسارع الهواء عند المخرج ويلتحق بالتيار حول الجسم. وفي طائرات أخرى توضع عند المخرج بوابات يفتحها الطيار ويغلقها ليغيّر التبريد، أما في 172S فلا بوابات، وحسب دليل المعلومات لا يحتاج الطيار إلى أي تحكم بها. ما يملكه هو السرعة والقدرة والخليط. وقرب المخرج تنتهي أنابيب أخرى مثل العادم ومصارف السوائل، فيسهل أن تختلط آثارها. مثال من الساحة: يرى طيار خطاً أسود خلف المخرج فيظنه سخام عادم، ثم يلمسه فيجده زيتاً. زيت يخرج من هنا جاء من داخل الغطاء، فيفتحه الفني ويبحث فوق.",
+ "description_en": "The cooling air outlet (ATA 71) is the end of the path that begins at the two inlets: the air goes down between the cylinders, then leaves through one opening at the bottom rear of the cowling, ahead of the firewall. It does more than a hole to get out by. The Powerplant Handbook explains that an outlet in this place makes a zone of low pressure, so the pressure below the engine becomes less than above it, and this difference is what pushes the air through the fins. The air then speeds up at the outlet and joins the stream around the fuselage. On other airplanes there are flaps at the outlet that the pilot opens and closes to change the cooling, but the 172S has none, and according to the Information Manual the pilot needs no control of that kind. What the pilot does have is airspeed, power and mixture. Other pipes end near the outlet, such as the exhaust and the fluid drains, so their traces are easily confused. A ramp example: a pilot sees a black streak behind the outlet and takes it for exhaust soot, then touches it and finds it is oil. Oil that comes out here came from inside the cowling, so the technician opens it and searches above.",
+ "location_ar": "في أسفل غطاء المحرك عند حافته الخلفية، أمام الجدار الناري مباشرة، وخلف دعامة الأنف.",
+ "location_en": "At the bottom of the engine cowling at its rear edge, just ahead of the firewall and behind the nose strut.",
+ "mesh_nodes": [
+  "cooling_air_outlet"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الفتحة خالية: خرقة أو قطعة عزل سائبة تسدها ترفع حرارة الأسطوانات كلها، لا واحدة منها.",
+  "افحص حافة الفتحة بحثاً عن الشقوق والانبعاج، لأن تغيّر شكلها يغيّر خروج الهواء.",
+  "اتبع كل أثر سائل عندها إلى مصدره داخل الغطاء، وميّز بين الزيت والوقود وسخام العادم.",
+  "افحص سطح البدن خلفها بحثاً عن طلاء تغير لونه أو انتفخ من الحرارة."
+ ],
+ "inspection_en": [
+  "Make sure the opening is clear: a rag or a loose piece of insulation blocking it raises the temperature of all the cylinders, not of one.",
+  "Inspect the edge of the opening for cracks and dents, because a change in its shape changes how the air leaves.",
+  "Follow every fluid trace at the opening to its source inside the cowling, and tell oil, fuel and exhaust soot apart.",
+  "Inspect the surface of the fuselage behind it for paint that has changed color or blistered from heat."
+ ],
+ "pilot_notes_ar": [
+  "انحنِ في الفحص الخارجي وانظر إلى الفتحة من تحت: يجب أن تكون مفتوحة ولا يتدلى منها شيء.",
+  "لا ذراع في القمرة لهذا المخرج. إن ارتفعت الحرارة في الصعود فزد السرعة وقلل زاوية الصعود حسب دليل طائرتك.",
+  "خط زيت جديد خلف المخرج يُبلَّغ قبل الرحلة التالية، حتى لو كان مستوى الزيت مقبولاً."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection bend down and look at the opening from below: it must be open, with nothing hanging out of it.",
+  "There is no lever in the cockpit for this outlet. If the temperature rises in the climb, increase the airspeed and lower the climb angle as your airplane's handbook says.",
+  "A new oil streak behind the outlet is reported before the next flight, even if the oil level is acceptable."
+ ],
+ "related": [
+  "cowling_baffling",
+  "cooling_air_inlet",
+  "cowl_lower",
+  "tailpipe",
+  "breather_tube",
+  "firewall"
+ ],
+ "lessons": [
+  "E070",
+  "E013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عرض الفتحة وشكل حافتها، وما يمر منها غير الهواء.",
+   "reason": "دليل المعلومات (Section 7) يثبت وجودها في أسفل الحافة الخلفية للغطاء بلا مقاس؛ الشكل المرسوم تقديري، ويُطابق مع صور الطائرة ودليل الصيانة."
+  }
+ ]
+}

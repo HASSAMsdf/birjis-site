@@ -1,0 +1,101 @@
+{
+ "id": "aileron_balance_weight",
+ "no": 107,
+ "section": 1,
+ "group": "N",
+ "ata": "57",
+ "name_ar": "ثقل موازنة الجنيح",
+ "name_en": "Aileron balance weight",
+ "function_ar": "ثقل في مقدمة الجنيح أمام خط المفصلة يوازن وزنه الخلفي، فلا يرفرف في السرعة.",
+ "function_en": "A weight in the front of the aileron, ahead of the hinge line, that balances the weight behind it so the aileron does not flutter at speed.",
+ "description_ar": "ثقل موازنة الجنيح (Aileron balance weight, ATA 57) كتلة معدنية في مقدمة الجنيح، أمام الخط الذي يدور حوله. معظم وزن الجنيح يقع خلف هذا الخط، فيميل ذيله إلى الأسفل. في الهواء السريع قد يجعله ذلك يهتز وحده اهتزازاً يكبر بسرعة، وهو الرفرفة (Flutter). الثقل الأمامي يعيد التوازن حول المفصلة، فيبقى السطح هادئاً. ودليل المعلومات يذكر أن العارضة الأمامية للجنيح تحمل أثقال موازنة، وأن القلابات لا أثقال فيها. ولهذا يتأثر الجنيح بأشياء تبدو بسيطة: طبقة طلاء إضافية، أو رقعة إصلاح، أو ماء محبوس في داخله. كلها تضيف وزناً خلف المفصلة. مثال من الورشة: أُعيد طلاء الجنيح فبدا جميلاً، لكن الفني لم يركّبه قبل فحص موازنته حسب دليل الصيانة، لأن اللون الجديد له وزن.",
+ "description_en": "The aileron balance weight (ATA 57) is a metal mass in the front of the aileron, ahead of the line about which it turns. Most of the weight of the aileron lies behind this line, so its tail hangs down. In fast air this may make it shake by itself, with a vibration that grows quickly: flutter. The weight in front restores the balance about the hinge, so the surface stays quiet. The Information Manual says that the forward spar of the aileron carries balance weights, and that the flaps have none. This is why the aileron is affected by things that look minor: an extra coat of paint, a repair patch, or water trapped inside it. All of them add weight behind the hinge. A shop example: an aileron was repainted and looked beautiful, but the technician did not install it before checking its balance as the maintenance manual describes, because the new color has weight.",
+ "location_ar": "في مقدمة كل جنيح، على عارضته الأمامية أمام خط المفصلة.",
+ "location_en": "In the front of each aileron, on its forward spar ahead of the hinge line.",
+ "mesh_nodes": [
+  "aileron_balance_weight"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الأثقال ثابتة في مكانها وأن مساميرها غير مرتخية ولا ناقصة.",
+  "ابحث عن شقوق أو تآكل في مقدمة الجنيح حول أماكن التثبيت.",
+  "بعد طلاء الجنيح أو إصلاحه افحص موازنته بالطريقة التي يحددها دليل الصيانة قبل تركيبه.",
+  "إن كانت في الجنيح فتحات تصريف فتأكد أنها مفتوحة، فلا يُحبس فيه ماء.",
+  "لا تضف ثقلاً ولا ترفعه إلا حسب تعليمات الصانع."
+ ],
+ "inspection_en": [
+  "Make sure that the weights are secure in place and that their fasteners are not loose or missing.",
+  "Look for cracks or corrosion in the front of the aileron around the mounting places.",
+  "After the aileron is painted or repaired, check its balance by the method the maintenance manual specifies before installing it.",
+  "If the aileron has drain holes, make sure that they are open so that no water is trapped in it.",
+  "Do not add or remove a weight except as the manufacturer instructs."
+ ],
+ "pilot_notes_ar": [
+  "أي اهتزاز تحسه في عجلة القيادة أثناء الطيران خذه بجد: خفف السرعة بنعومة واهبط وأبلغ الصيانة.",
+  "إذا رأيت الجنيح مطلياً حديثاً فاسأل: هل سُجّل فحص الموازنة بعد الطلاء؟",
+  "الثلج أو الطين على الجنيح وزن في غير مكانه؛ أزله قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Take any vibration that you feel in the control wheel in flight seriously: reduce speed smoothly, land, and report it to maintenance.",
+  "If you see that the aileron has been painted recently, ask whether the balance check after painting was recorded.",
+  "Snow or mud on the aileron is weight in the wrong place; remove it before the flight."
+ ],
+ "related": [
+  "aileron",
+  "aileron_hinge",
+  "aileron_pushrod",
+  "wing_flaps"
+ ],
+ "lessons": [
+  "E046",
+  "E048",
+  "E053",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-36 to 2-37; Chapter 4, p. 4-88"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, par. 4-36, p. 4-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل أثقال موازنة الجنيح في 172S وعددها وتثبيتها على أسفل مقدمته كما رُسمت.",
+   "reason": "دليل المعلومات يذكر أن العارضة الأمامية للجنيح تحمل أثقال موازنة ولا يصف شكلها ولا عددها ولا هل تُرى من الخارج. ملخص بحث عن أمر صلاحية أمريكي من 1983 يذكر عدة أثقال على جنيح طرازات أقدم من 172، ولم نفتحه؛ يُطابق مع دليل الصيانة أو كتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "في جنيح 172S فتحات تصريف للماء.",
+   "reason": "من كلام AC 43.13 العام عن الماء المحبوس في أسطح التحكم؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "خفض السرعة بنعومة عند الشعور باهتزاز في عجلة القيادة.",
+   "reason": "نصيحة تدريب عامة؛ الإجراء المعتمد في POH الطائرة."
+  }
+ ]
+}

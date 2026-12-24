@@ -33,7 +33,7 @@
 - `tire.nose_size` = 5.00-5  [IM Section 8] v — 6-ply
 - `tire.nose_pressure` = 45.0 psi [IM Section 8] v
 - `tire.main_size` = 6.00-6  [IM Section 8] v — 6-ply
-- `tire.main_pressure` = 38.0 psi [IM Section 8] v
+- `tire.main_pressure` = 42.0 psi [NAV3-IM Section 8, p. 8-23] v — دليل النسخة ذات الشاشات (NAV III، 2006). دليل 2004 يكتب 38 psi لنفس المقاس
 - `strut.nose_pressure` = 45.0 psi [IM Section 8] v — دون حمل
 - `fluid.hydraulic` = MIL-H-5606  [IM Section 8] v — الفرامل ودعامة الأنف
 - `filter.induction_max` = 500 hr [IM Section 8] v — يُستبدل حسب الحالة دون تجاوز هذه المدة
@@ -139,6 +139,41 @@
 - `ck.b747_400_crt_size` = 8×8 in [PRIOR] p
 - `ck.b747_300_items` = 971  [PRIOR] p — الأضواء والعدادات والمفاتيح في 747-300
 - `ck.b747_400_items` = 365  [PRIOR] p — في 747-400
+- `unit.inch_mm` = 25.4 mm [GEN Figure 3-23, p. 3-22] v — إنش واحد
+- `unit.inch_cm` = 2.54 cm [GEN Figure 3-23, p. 3-22] v — إنش واحد
+- `unit.foot_inches` = 12 in [GEN Figure 3-23, p. 3-22] v — قدم واحد
+- `unit.foot_cm` = 30.48 cm [GEN Figure 3-23, p. 3-22] v — قدم واحد
+- `unit.meter_feet` = 3.28 ft [GEN Chapter 5, p. 5-4] v — متر واحد
+- `unit.mm_inch` = 0.0394 in [GEN Figure 3-23, p. 3-22] v — مليمتر واحد
+- `unit.sqft_sqin` = 144 sq in [GEN Figure 3-23, p. 3-22] v — قدم مربع واحد
+- `unit.sqin_sqcm` = 6.45 sq cm [GEN Figure 3-23, p. 3-22] v — إنش مربع واحد
+- `unit.cuft_cuin` = 1728 cu in [GEN Figure 3-23, p. 3-22] v — قدم مكعب واحد
+- `unit.gallon_quarts` = 4 qt [GEN Figure 3-23, p. 3-22] v — غالون أمريكي واحد
+- `unit.gallon_liters` = 3.785 L [GEN Figure 3-23, p. 3-22] v — غالون أمريكي واحد
+- `unit.gallon_cuin` = 231 cu in [GEN Figure 3-23, p. 3-22] v — غالون أمريكي واحد
+- `unit.quart_liters` = 0.9463 L [GEN Figure 3-23, p. 3-22] v — كوارت واحد
+- `unit.liter_gallons` = 0.264 gal [GEN Figure 3-23, p. 3-22] v — لتر واحد
+- `unit.pound_kg` = 0.4536 kg [GEN Figure 3-23, p. 3-22] v — رطل واحد
+- `unit.pound_ounces` = 16 oz [GEN Figure 3-23, p. 3-22] v — رطل واحد
+- `unit.kg_pounds` = 2.2 lb [GEN Figure 3-23, p. 3-22] v — كيلوغرام واحد
+- `unit.pound_newtons` = 4.448 N [GEN Chapter 5, p. 5-4] v — قوة رطل واحد
+- `unit.hp_ftlb_s` = 550 ft-lb/s [GEN Chapter 5, p. 5-6] v — حصان واحد
+- `unit.hp_ftlb_min` = 33000 ft-lb/min [GEN Chapter 5, p. 5-6] v — حصان واحد
+- `unit.hp_watts` = 746 W [GEN Chapter 5, p. 5-6; Chapter 12, p. 12-21] v — حصان واحد
+- `unit.btu_ftlb` = 778 ft-lb [GEN Chapter 5, p. 5-19] v — وحدة حرارية بريطانية واحدة
+- `unit.psi_inhg` = 2.04 inHg [GEN Chapter 5, p. 5-22] v — psi واحد
+- `unit.psi_mbar` = 68.9 mbar [GEN Chapter 5, p. 5-22] v — psi واحد
+- `atm.sl_psi` = 14.7 psi [GEN Chapter 5, p. 5-22] v — ضغط الجو القياسي عند سطح البحر
+- `atm.sl_mmhg` = 760 mmHg [GEN Chapter 5, p. 5-22] v — ضغط الجو القياسي عند سطح البحر
+- `isa.sl_press_inhg` = 29.92 inHg [GEN Chapter 5, p. 5-22] v — ضغط الجو القياسي عند سطح البحر
+- `temp.water_freeze_c` = 0 °C [GEN Chapter 5, p. 5-21] v — تجمد الماء النقي
+- `temp.water_boil_c` = 100 °C [GEN Chapter 5, p. 5-21] v — غليان الماء النقي في الظروف القياسية
+- `temp.water_freeze_f` = 32 °F [GEN Chapter 5, p. 5-21] v — تجمد الماء النقي
+- `temp.water_boil_f` = 212 °F [GEN Chapter 5, p. 5-21] v — غليان الماء النقي في الظروف القياسية
+- `temp.abs_zero_c` = -273 °C [GEN Chapter 5, p. 5-21, Figure 5-31] v — الصفر المطلق (مقرّب)
+- `temp.abs_zero_f` = -460 °F [GEN Figure 5-31, p. 5-22] v — الصفر المطلق (مقرّب)
+- `water.density` = 62.4 lb/cu ft [GEN Chapter 5, p. 5-2] v — كثافة الماء
+- `avgas.heat` = 18900 BTU/lb [GEN Chapter 5, p. 5-19] v — الطاقة الحرارية في رطل من وقود الطيران
 - `tow.nose_turn_limit` = 30 ° [IM Section 8] n — أقصى زاوية للعجلة الأمامية عن المنتصف لكل جهة عند السحب بمركبة، وتجاوزها يضر جهاز الهبوط الأمامي؛ من الذاكرة: تحقق في IM Section 8 (Ground Handling)
 - `compression.test_pressure` = 80 psi [PP Chapter 10 (cylinder compression tests, differential pressure tester) (verify)] n — ضغط الهواء المنظَّم الذي يُدخل إلى الأسطوانة في اختبار الانضغاط التفاضلي؛ من الذاكرة: تحقق في PP الفصل 10 وAC 43.13-1B الفصل 8 وتعليمات صانع المحرك
 - `runup.rpm` = 1800 RPM [IM Section 4 (Before takeoff) (verify)] n — دورات المحرك التي يُجرى عندها فحص المغناطيسين قبل الإقلاع حسب قائمة الطيار؛ من الذاكرة: تحقق في IM Section 4 وفي POH الطائرة، وقيم الصيانة من دليل الصيانة
@@ -1513,6 +1548,51 @@
 - `pitot_static` أنبوب بيتو المسخّن وفتحة الضغط الساكن
 - `g1000_displays_gi275` شاشات G1000 NXi والجهاز الاحتياطي GI 275
 - `elt` جهاز إرسال تحديد الموقع في الطوارئ
+- `wing_root_fairing` غطاء جذر الجناح الانسيابي
+- `strut_fairing_upper` الغطاء الانسيابي العلوي للدعامة
+- `strut_fairing_lower` الغطاء الانسيابي السفلي للدعامة
+- `wing_tiedown_ring` حلقة ربط الجناح
+- `wing_inspection_plate` غطاء فتحة فحص الجناح
+- `aileron_hinge` مفصلة الجنيح
+- `aileron_balance_weight` ثقل موازنة الجنيح
+- `aileron_pushrod` قضيب دفع الجنيح
+- `flap_track` سكة القلاب
+- `flap_roller` بكرة القلاب
+- `flap_pushrod` قضيب دفع القلاب
+- `stall_warning_inlet` فتحة تحذير الانهيار
+- `pitot_mast` حامل أنبوب بيتو
+- `landing_taxi_lights` أضواء الهبوط والدرج
+- `light_lens` عدسة ضوء الهبوط
+- `cowl_upper` الغطاء العلوي للمحرك
+- `cowl_lower` الغطاء السفلي للمحرك
+- `cowl_fastener` مثبت الغطاء السريع
+- `oil_access_door` باب الوصول إلى الزيت
+- `cooling_air_inlet` فتحتا دخول هواء التبريد
+- `cooling_air_outlet` مخرج هواء التبريد
+- `breather_tube` مخرج أنبوب تنفس علبة المرفق
+- `spinner_bulkhead` قاعدة مخروط المروحة
+- `propeller_tip` طرف شفرة المروحة
+- `windshield_retainer` شريط تثبيت الزجاج الأمامي
+- `dorsal_fin` الزعنفة الظهرية
+- `fin_tip` غطاء طرف الزعنفة
+- `stabilizer_tip` طرف المثبت الأفقي
+- `elevator_horn_balance` قرن موازنة دفة الارتفاع
+- `elevator_hinge` مفصلة دفة الارتفاع
+- `trim_tab_hinge` مفصلة لسان الموازنة
+- `trim_tab_pushrod` قضيب دفع لسان الموازنة
+- `rudder_hinge` مفصلة دفة الاتجاه
+- `rudder_horn_balance` قرن موازنة دفة الاتجاه
+- `rudder_fixed_tab` لسان دفة الاتجاه المضبوط على الأرض
+- `gear_leg_fairing` الغطاء الانسيابي لساق العجلة الرئيسية
+- `main_axle` محور العجلة الرئيسية
+- `brake_caliper` كالبر المكبح
+- `brake_disc` قرص المكبح
+- `brake_lining` بطانة المكبح
+- `brake_line` أنبوب المكبح
+- `wheel_half` نصف الجنط
+- `wheel_bearing` محمل العجلة
+- `tire_valve` صمام الإطار
+- `nose_strut_piston` مكبس دعامة الأنف
 
 ## نقاط القمرة (الملحق D، استخدم المعرفات الإنجليزية الصغيرة فقط)
 
