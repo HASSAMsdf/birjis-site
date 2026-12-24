@@ -1,0 +1,25 @@
+// E019: reading a chapter number by moving closer to the aircraft: the systems stand on it as chapters; the first pair (72) is the whole engine, the second pair (20, then 30) one part of it, two zeros the chapter
+// in general, and the third pair, which the maker mostly assigns, points at one unit. The numbers are those of the lesson.
+import { seg, lerp, alpha, z1, tags, line, disc, box, label } from "../draw.js";
+const eye = (c, s, { dir: d, k, fov }, b) => { const h = Math.tan(fov * Math.PI / 360), A = b[2] / b[3], m = Math.hypot(...d), n = d.map((v) => v / m), q = Math.hypot(n[0], n[2]), r = Math.max(s[1] / 2 / h, Math.max(s[0], s[2]) / 2 / h / A, Math.hypot(...s) * 0.42 / h / Math.max(1, A)) * k + Math.min(s[0], s[2]) / 2;
+  return (f, u, t) => { const w = [f - c[0], u - c[1], t - c[2]], z = (r - w[0] * n[0] - w[1] * n[1] - w[2] * n[2]) * h; return [b[0] + b[2] * (0.5 + (w[0] * n[2] - w[2] * n[0]) / q / z / A / 2), b[1] + b[3] * (0.5 - (w[1] * q - (w[0] * n[0] + w[2] * n[2]) * n[1] / q) / z / 2)]; }; };
+const parts = (W, H) => (W / H > 1.35 ? [[0, 0, W * 0.56, H], [W * 0.56, 0, W * 0.44, H]] : [[0, 0, W, H * 0.64], [0, H * 0.64, W, H * 0.36]]);
+const cam = (p) => { const u = seg(p, 0.2, 0.3), v = seg(p, 0.4, 0.48), w = seg(p, 0.86, 0.93); return { fit: ["crankcase", "cylinder_assembly"], dir: [1, 0.3 + 0.12 * v, 0.55], k: Math.exp(lerp(lerp(lerp(Math.log(7.4), Math.log(2.9), u), Math.log(1.75), v), Math.log(1.45), w)), fov: 28 }; };
+const ENG = ["crankcase", "cylinder_assembly", "rocker_box_cover", "intake_pipe", "oil_sump_screen", "accessory_housing", "crankshaft"];
+export default {
+  id: "ata_zoom", kind: "model", dur: 26, three: "aircraft",
+  labels: { "الفصل": "Chapter", "القسم": "Section", "الموضوع": "Subject", "المحرك": "Engine", "علبة المرفق": "Crankcase", "مجموعة الأسطوانة": "Cylinder assembly", "الفصل عموماً": "Chapter in general", "يخصصه المصنّع": "By the maker" },
+  facts: [],
+  rect: (W, H) => parts(W, H)[0],
+  view(p, C) { const c = cam(p); if (p < 0.2) return { cam: c }; const g = {}, set = (id) => { g[id] = C.accent; }; if (p < 0.41 || p > 0.69 && p < 0.84) ENG.forEach(set); else { set(p < 0.56 ? "crankcase" : "cylinder_assembly"); g.oil_sump_screen = "#5B6068"; } return { ghost: "rest", solid: ENG, glow: g, cam: c }; },
+  over(g, W, H, p, C, env) {
+    const [A, B] = parts(W, H), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0;
+    if (p < 0.2) for (const [id, n, sd, at] of [["wing_rib", "57", "L", "tb"], ["vertical_stabilizer", "55", "", "tl"], ["windshield", "56", "", "tl"], ["nose_wheel_tire", "32", "", "rb"], ["spinner", "61", "", "br"], ["crankcase", "72", "", "tr"]]) { const q = env.at(id, sd || undefined), hot = n === "72", a = seg(p, 0.02, 0.1); if (q && a > 0.3) { disc(g, q[0], q[1], 4 * z, hot ? C.accent : C.ink, C.bg, 1); T(n, q[0], q[1], { raw: true, at, d: (hot ? 17 : 10) * z, c: hot ? C.accent : C.ink, w: 700, lead: hot }); if (hot && p > 0.12) disc(g, q[0], q[1], (13 + 3 * Math.sin(p * 200)) * z, null, C.accent, 2.6); } }
+    // the full number: three pairs, read from left to right
+    line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 1.5); g.fillStyle = C.panel; g.fillRect(...B); const bw = Math.min(B[2] / 3.6, B[3] * 0.62, 112), bh = bw * 0.82, gap = bw * 0.2, x0 = B[0] + (B[2] - 3 * bw - 2 * gap) / 2, y0 = B[1] + (B[3] - bh) / 2 + (wide ? 0 : -2);
+    const pair = (i, t, name, sub, k, hot) => { const x = x0 + i * (bw + gap), c = hot ? C.accent : t ? C.ink : C.muted; box(g, x, y0, bw, bh, 7, C.bg, hot ? C.accent : C.line, hot ? 3 : 1.6); if (i) line(g, [[x - gap * 0.78, y0 + bh / 2], [x - gap * 0.22, y0 + bh / 2]], C.muted, 3); if (t) { g.save(); g.beginPath(); g.rect(x, y0, bw, bh); g.clip(); label(g, t, x + bw / 2, y0 + bh * (0.5 + 0.4 * (1 - k)), { s: bh * 0.56, w: 700, c, a: "center", mw: bw }); g.restore(); } label(g, env.t(name), x + bw / 2, y0 - 13 * z, { s: 13 * z, w: 600, c: hot ? C.accent : C.muted, a: "center", mw: bw + gap }); if (sub) label(g, env.t(sub), x + bw / 2, y0 + bh + 14 * z, { s: 12, w: 600, c, a: "center" }); };
+    const s2 = p < 0.42 ? "" : p < 0.56 ? "20" : p < 0.695 ? "30" : p < 0.84 ? "00" : "30", at2 = p < 0.56 ? 0.42 : p < 0.695 ? 0.56 : p < 0.84 ? 0.695 : 0.84;
+    pair(0, p > 0.21 ? "72" : "", "الفصل", p > 0.24 ? "المحرك" : "", seg(p, 0.21, 0.25), p > 0.2 && p < 0.41); pair(1, s2, "القسم", s2 && p > at2 + 0.03 && p < 0.84 ? (s2 === "20" ? "علبة المرفق" : s2 === "30" ? "مجموعة الأسطوانة" : "الفصل عموماً") : "", seg(p, at2, at2 + 0.035), p > 0.41 && p < 0.84); pair(2, p > 0.87 ? "• •" : "", "الموضوع", p > 0.9 ? "يخصصه المصنّع" : "", seg(p, 0.87, 0.905), p > 0.86);
+    if (p > 0.22) { const P = eye([3.376, 1.37, 0], [0.62, 0.3, 0.78], cam(p), A), q = p < 0.41 || p > 0.69 && p < 0.84 ? [P(3.38, 1.55, 0), "المحرك"] : p < 0.56 ? [P(3.45, 1.52, 0), "علبة المرفق"] : p < 0.695 ? [P(3.5, 1.45, 0.3), "مجموعة الأسطوانة"] : null; if (q) T(q[1], ...q[0], { at: "tr", d: 26 * z, c: C.accent, lead: true }); else { const o = P(3.53, 1.37, 0.27), r = 30 * z * seg(p, 0.87, 0.91); disc(g, o[0], o[1], r, alpha(C.accent, 0.12), C.ink, 3); } }
+  },
+};
