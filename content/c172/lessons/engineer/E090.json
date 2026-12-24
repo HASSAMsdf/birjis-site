@@ -89,6 +89,50 @@
    "text_en": "Static propeller balancing is done in a propeller shop on a balancing stand, with the propeller alone, off the airplane: if one side drops, it is heavier. It is usually done after an overhaul or a major repair, and it is not done in the field.\n\nDynamic balancing, on the other hand, is done on the airplane with the engine running, so it measures the whole rotating assembly: the propeller, the spinner and its bulkhead, the bolts and the rotating parts of the engine. A vibration sensor is mounted on the engine near the propeller, and an optical sensor watches a reflective mark on one of the blades to know its position; the vibration analyzer then calculates the amount and direction of the imbalance and suggests a weight and a location. The weights are attached to the rear spinner bulkhead using the locations, hardware and method approved by the propeller or airplane manufacturer, and the engine is run again to confirm. The acceptable vibration limit comes from the manufacturer's and the analyzer's instructions, and the result is recorded with the amount and locations of the weights."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "blade_track",
+   "caption": "المسار أولاً، ثم الوزن",
+   "caption_en": "Track first, then weight",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الطائرة مثبتة بالأسافين والمحرك مؤمَّن. الطرف الأول في أدنى نقطة، فتعلّم موضع مروره عند المؤشر الثابت.",
+     "text_en": "The airplane is chocked and the engine made safe. The first tip is at its lowest point, so you mark where it passes the fixed pointer."
+    },
+    {
+     "at": 0.12,
+     "show": 0.29,
+     "text": "تدير المروحة باليد بحذر نصف دورة. الطرف الثاني يمر في موضع آخر، فالتتبع خارج.",
+     "text_en": "You turn the propeller carefully by hand, half a turn. The second tip passes at a different place, so the track is out."
+    },
+    {
+     "at": 0.31,
+     "show": 0.48,
+     "text": "تبحث عن السبب البسيط أولاً: جسم غريب بين سطحي التلامس يميل المروحة كلها. الميل هنا مبالغ فيه للتوضيح.",
+     "text_en": "You look for the simple cause first: a foreign object between the contact surfaces tilts the whole propeller. The tilt is exaggerated here to make it clear."
+    },
+    {
+     "at": 0.5,
+     "show": 0.65,
+     "text": "تنظف السطحين وتُجلس المروحة تماماً على الشفة، فيسير الطرفان في المسار نفسه.",
+     "text_en": "You clean both surfaces and seat the propeller fully on the flange, and both tips follow the same path."
+    },
+    {
+     "at": 0.66,
+     "show": 0.85,
+     "text": "بقي اهتزاز والمحرك يعمل؟ الجهة الأثقل تشده مرة كل دورة. حساس يقيس الاهتزاز، وحساس بصري يرى العلامة العاكسة، فيُعرف المقدار والاتجاه.",
+     "text_en": "Vibration remains with the engine running? The heavier side pulls on it once per revolution. One sensor measures the vibration and an optical sensor sees the reflective mark, so the amount and direction are known."
+    },
+    {
+     "at": 0.87,
+     "text": "ثقل على حاجز المخروط الخلفي، في الموضع الذي يقترحه جهاز التحليل، يوازن الجهتين. تعيد التشغيل فتجد الاهتزاز قد هدأ.",
+     "text_en": "A weight on the rear spinner bulkhead, at the location the analyzer suggests, balances the two sides. You run the engine again and find the vibration has died down."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المخروط جزء من الكتلة الدوارة",
    "heading_en": "The spinner is part of the rotating mass",
