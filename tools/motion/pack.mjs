@@ -6,12 +6,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 /** the scenes that scenes/index.js lists (tools/motion/index.mjs), in its order: a scene file that is not listed yet stays out */
 export const sceneIds = () => [...fs.readFileSync(path.join(DIR, "index.js"), "utf8").matchAll(/^import (\w+) from "\.\/\1\.js";$/gm)].map((m) => m[1]);
 const IMP = /^import\s*\{([^}]*)\}\s*from\s*"\.\.\/(draw|kit)\.js";?[ \t]*$/gm, DEF = /^export default /gm;
-/** one scene as a script; a scene file has only `import { … } from "../draw.js"` or "../kit.js" and one `export default {…}` (docs/MOTIONS-HOWTO.md) */
+/** one scene as a script (what the file writes after its scene is kept: the scene is returned at the very end); a scene file has only `import { … } from "../draw.js"` or "../kit.js" and one `export default {…}` (docs/MOTIONS-HOWTO.md) */
 export async function sceneCode(id, global) {
   const src = fs.readFileSync(path.join(DIR, `${id}.js`), "utf8"), n = (src.match(DEF) || []).length;
-  const body = src.replace(IMP, (_, names, mod) => `const {${names.replace(/\s+as\s+/g, ":")}} = mo$.${mod};`).replace(DEF, "return ");
+  const body = src.replace(IMP, (_, names, mod) => `const {${names.replace(/\s+as\s+/g, ":")}} = mo$.${mod};`).replace(DEF, "const mo$s = ");
   if (n !== 1 || /^(import|export)\b/m.test(body)) throw new Error(`motion scene ${id}: it needs one «export default» at the start of a line, and imports only from ../draw.js or ../kit.js`);
-  return (await esbuild.transform(`${global}.add(((mo$) => {\n${body}\n})(${global}));`, { minify: true, target: "es2018", charset: "utf8", loader: "js", sourcefile: `${id}.js` })).code.trim();
+  return (await esbuild.transform(`${global}.add(((mo$) => {\n${body}\nreturn mo$s;\n})(${global}));`, { minify: true, target: "es2018", charset: "utf8", loader: "js", sourcefile: `${id}.js` })).code.trim();
 }
 /** {id: text} of all scenes (or of `ids`) */
 export const scenePacks = async (global, ids = sceneIds()) => Object.fromEntries(await Promise.all(ids.map(async (i) => [i, await sceneCode(i, global)])));

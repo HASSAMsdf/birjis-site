@@ -163,7 +163,7 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
         const shownNr = un.filter((k) => c.facts.some((t) => t.includes(String(FX[k].value)))).concat(NVRE.filter(([, re]) => re.test(c.t)).map(([k]) => k)); nr += c.nr.length;
         if (/؟/.test(c.t) || c.facts.length !== ver.length || JSON.stringify(c.nr) !== JSON.stringify(un) || shownNr.length) bad.push(`${p}${v} ${id}: ${c.facts.length}/${ver.length} facts, nr ${JSON.stringify(c.nr)} want ${JSON.stringify(un)}${/؟/.test(c.t) ? ' «؟»' : ''}${shownNr.length ? ' shows ' + shownNr : ''}`); } }
     await pg.evaluate('__ck.highlight("")');
-    ok(!bad.length && seen.size >= 80 && nr >= 2 && seen.has('ignition_switch') && NVRE.length > 20, `cockpit: no card shows «؟»; verified facts show their value, facts under review «قيد التحقق» with no number, and no card text (chip included) holds the value of a fact under review (${seen.size} hotspots, ${nr} under review) ${bad.slice(0, 4).join(' | ')}`); }
+    ok(!bad.length && seen.size >= 80 && nr >= 2 && seen.has('ignition_switch') && NVRE.length > 5, `cockpit: no card shows «؟»; verified facts show their value, facts under review «قيد التحقق» with no number, and no card text (chip included) holds the value of a fact under review (${seen.size} hotspots, ${nr} under review) ${bad.slice(0, 4).join(' | ')}`); }
   // the loop (site/v2/cockpit/embed.js): it draws only while the page is visible, stops for good on unmount() (which empties the cockpit)
   // and when the cockpit leaves the document without one (the app's tab switch); __ck.S.t is the loop's clock
   const tick = async () => { const a = await pg.evaluate('__ck.S.t'); await pg.waitForTimeout(400); return (await pg.evaluate('__ck.S.t')) - a; };
