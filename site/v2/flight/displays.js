@@ -198,7 +198,6 @@ function paintPfdStatic(ctx, L) {
   ctx.fillStyle = C.tape; ctx.fillRect(asi.x, asi.y, asi.w, asi.h); ctx.fillRect(alt.x, alt.y, alt.w, alt.h);
   box(ctx, asi.x, asi.y + asi.h + 2, asi.w, 26, C.black, C.dim, 1.5); text(ctx, "TAS", asi.x + 5, asi.y + asi.h + 15, 13, C.white);
   paintVsiStatic(ctx, L.vsi, cy);
-  paintRollScale(ctx, cx, cy, L.roll);
 }
 function paintRose(ctx, r) {
   const c = r + 2;
@@ -415,6 +414,8 @@ function drawAttitude(ctx, clip, cx, cy, pitch, roll, ppd, ladder, lw, labelPx, 
   }
   restore(ctx);
 }
+// the PFD's scale turns with the horizon, its pointer and slip mark stay with the airplane symbol (NAV III manual 2005, p. 7-16): roll 0 below
+function drawRollScale(ctx, cx, cy, R, roll) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(-roll * D2R); paintRollScale(ctx, 0, 0, R); restore(ctx); }
 function drawRollPointer(ctx, cx, cy, R, roll, slip, s) {
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(-roll * D2R);
   poly(ctx, [0, -R + 1, -10 * s, -R + 16 * s, 10 * s, -R + 16 * s], C.white, "#000", 1);
@@ -584,7 +585,7 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     if (rev) { ctx.save(); ctx.translate(0, TOP_H); drawEisPage(ctx, V, unit, now); restore(ctx); }
     if (V.ahrsOk) {
       drawUaChevrons(ctx, L, V, A);
-      drawRollPointer(ctx, L.cx, L.cy, L.roll, V.roll, V.slip, 1);
+      drawRollScale(ctx, L.cx, L.cy, L.roll, V.roll); drawRollPointer(ctx, L.cx, L.cy, L.roll, 0, V.slip, 1);
       drawFdAv(ctx, L, V, A);
       drawAcSymbol(ctx, L.cx, L.cy, 1);
     } else {   // IM 3-20: red X over the attitude indicator (between the tapes, down to the HSI)
