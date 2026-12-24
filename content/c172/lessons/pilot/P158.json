@@ -1,0 +1,305 @@
+{
+ "id": "P158",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 158,
+ "title_ar": "دخول دائرة المرور والخروج منها",
+ "title_en": "Entering and leaving the pattern",
+ "acs": [
+  "III.B"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يخطط الدخول إلى دائرة المطار من جهتها ومن الجهة المقابلة.",
+  "أن يشرح فائدتَي الدخول بخط مائل.",
+  "أن يحسب اتجاه البوصلة على خط الدخول من رقم المدرج.",
+  "أن يصف طريقَي الخروج من الدائرة."
+ ],
+ "objectives_en": [
+  "To plan the entry to a traffic pattern from its own side and from the opposite side.",
+  "To explain the two advantages of a slanted entry.",
+  "To work out the compass heading on the entry line from the runway number.",
+  "To describe the two ways out of the pattern."
+ ],
+ "summary_ar": "كيف تلتحق بدائرة فيها طائرات لا تعرف أنك قادم؟ تدخل مستوياً على خط مائل نحو منتصف المدرج، وإن جئت من الجهة الأخرى فتعبر عالياً ثم تعود إلى الخط نفسه. ثم كيف تخرج.",
+ "summary_en": "How do you join a pattern whose aircraft do not know that you are coming? You enter level on a slanted line toward the middle of the runway, and from the other side you cross high and return to the same line. And then how to leave.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تعرف أضلاع دائرة المطار (Traffic pattern)، وتُسمى دائرة المرور أيضاً، من الدرس P063. لكن أصعب لحظة ليست داخل الدائرة، بل لحظة الالتحاق بها. أنت قادم من بعيد، وفي الداخل طائرات لا تعرف أنك موجود، ولا أحد في الجو يستطيع أن يقف وينتظر.\n\nوالحل يشبه الدخول إلى طريق سريع: تأتي من ممر مائل، بالسرعة نفسها، وتنظر قبل أن تندمج. الميل والارتفاع الثابت هما ممر الاندماج في الجو.",
+   "text_en": "You know the legs of the traffic pattern from lesson P063. But the hardest moment is not inside the pattern. It is the moment of joining it. You come from far away, inside are aircraft that do not know that you exist, and nobody in the air can stop and wait.\n\nThe solution is like entering a fast road: you come in on a slanted lane, at the same speed, and you look before you merge. The slant and the level altitude are the merging lane of the air."
+  },
+  {
+   "type": "text",
+   "heading": "الدخول من جهة الدائرة",
+   "heading_en": "Joining from the pattern side",
+   "text": "إذا كنت قادماً من الجهة التي فيها الضلع الموازي (Downwind leg) فالأمر بسيط. اجعل مسارك مائلاً بزاوية {{fact:pattern.entry_angle}} على هذا الضلع، ومتجهاً إلى النقطة التي تقابل منتصف المدرج، وكن على ارتفاع الدائرة قبل أن تصل. وهو في العادة {{fact:pattern.altitude_typical}}، ما لم ينشر دليل المطارات (Chart Supplement) غيره.\n\nلا تنزل وأنت تدخل. النازل قد يهبط فوق طائرة لا يراها، ومن يطير مستوياً يراه غيره بسهولة أكبر.",
+   "text_en": "If you come from the side on which the downwind leg lies, it is simple. Make your track slant at {{fact:pattern.entry_angle}} to this leg, pointing at the place abeam the middle of the runway, and be at pattern altitude before you arrive. That is usually {{fact:pattern.altitude_typical}}, unless the Chart Supplement publishes another.\n\nDo not descend while you join. A descending aircraft may come down on top of one it cannot see, and an aircraft in level flight is easier for others to see."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا مائل؟",
+   "heading_en": "Why at a slant?",
+   "text": "لسببين. الأول أنك ترى الدائرة كلها أمامك وأنت تقترب: من في الضلع الموازي، ومن في الضلع المستعرض (Crosswind leg)، ومن على المدرج.\n\nوالثاني أن لك مخرجاً. إن وجدت طائرة في المكان الذي تريده فأنت لم تلتزم بعد: تنعطف مبتعداً عن الدائرة، وتدور في مكان آمن، ثم ترجع على الخط المائل نفسه. لو دخلت بزاوية قائمة لما بقي لك وقت لهذا القرار.",
+   "text_en": "For two reasons. The first is that you see the whole pattern ahead of you as you approach: who is on the downwind leg, who is on the crosswind leg and who is on the runway.\n\nThe second is that you have a way out. If you find an aircraft in the place that you want, you are not committed yet: you turn away from the pattern, circle in a safe place, and come back on the same slanted line. If you had joined at a right angle, there would be no time left for this decision."
+  },
+  {
+   "type": "text",
+   "heading": "القادم من الجهة الأخرى",
+   "heading_en": "Arriving from the other side",
+   "text": "وإن كانت الدائرة على الجانب البعيد من المدرج؟ لا تقطعها على ارتفاعها. الطريقة المفضلة: أعلن نيتك على التردد المشترك (CTAF)، واعبر فوق منتصف المدرج أعلى من الدائرة بما لا يقل عن {{fact:pattern.cross_above}}. وإن كان المطار يستقبل طائرات كبيرة أو نفاثة فاعبر أعلى من ذلك، لأن دائرتها أعلى.\n\nتابع مستقيماً حتى تبتعد عن الدائرة نحو {{fact:pattern.cross_clear}}، وانظر جيداً، ثم انزل إلى ارتفاع الدائرة. وبعد أن تستوي انعطف يميناً حتى تصير على الخط المائل، وادخل مثل الجميع. الانعطاف إلى اليمين هنا لأن الدائرة يسارية.\n\nوهناك طريق أقصر: تعبر منتصف المدرج على ارتفاع الدائرة ثم تنعطف إلى الضلع الموازي. لا تستعمله إذا كانت الدائرة مزدحمة، وأعطِ الأولوية لمن هو على الضلع الموازي ولمن يدخل بالميل.",
+   "text_en": "And if the pattern lies on the far side of the runway? Do not cut through it at its own altitude. The preferred way: announce your intention on the common frequency (CTAF), and cross over the middle of the runway at least {{fact:pattern.cross_above}} higher than the pattern. If the airport receives large or jet aircraft, cross higher still, because their pattern is higher.\n\nKeep going straight until you are about {{fact:pattern.cross_clear}} clear of the pattern, look carefully, and then descend to pattern altitude. When you are level, turn right until you are on the slanted line, and join like everyone else. The turn is to the right here because the pattern is a left-hand one.\n\nThere is a shorter way: cross the middle of the runway at pattern altitude and then turn onto the downwind leg. Do not use it if the pattern is busy, and give way to aircraft on the downwind leg and to those joining at the slant."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "join_the_pattern",
+   "caption": "خط مائل واحد يجمع كل القادمين",
+   "caption_en": "One slanted line gathers all arrivals",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "دائرة يسارية للمدرج 36 وفيها طائرة. قبل أن تصل اعرف جهة الدائرة وارتفاعها.",
+     "text_en": "A left-hand pattern for Runway 36, with an aircraft in it. Before you arrive, know its side and its altitude."
+    },
+    {
+     "at": 0.13,
+     "show": 0.27,
+     "text": "تأتي من جهتها مستوياً على ارتفاعها، بميل نحو منتصف المدرج، والدائرة كلها أمامك.",
+     "text_en": "You come from its side, level at its altitude, at a slant toward the middle of the runway, with the whole pattern ahead."
+    },
+    {
+     "at": 0.3,
+     "show": 0.47,
+     "text": "المكان مشغول؟ تنعطف مبتعداً، وتدور، وترجع على الخط نفسه حين يخلو.",
+     "text_en": "Is the place taken? You turn away, circle, and come back on the same line when it is free."
+    },
+    {
+     "at": 0.51,
+     "show": 0.575,
+     "text": "من الجهة الأخرى تعبر فوق منتصف المدرج، أعلى من الدائرة بوضوح.",
+     "text_en": "From the other side you cross over the middle of the runway, clearly higher than the pattern."
+    },
+    {
+     "at": 0.66,
+     "show": 0.81,
+     "text": "تبتعد، ثم تنزل إلى ارتفاع الدائرة، ثم تنعطف يميناً إلى الخط المائل نفسه.",
+     "text_en": "You move well clear, then descend to pattern altitude, then turn right onto the same slanted line."
+    },
+    {
+     "at": 0.85,
+     "show": 0.975,
+     "text": "الخروج بعد بلوغ ارتفاع الدائرة: مستقيماً، أو بميل نحو جهة الدائرة.",
+     "text_en": "Leaving, once at pattern altitude: straight out, or at a slant toward the pattern side."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما اتجاهك على البوصلة؟",
+   "heading_en": "What is your heading on the compass?",
+   "text": "احسبه قبل أن تصل، ولا تحسبه عند الدخول. مثال: المدرج 36 ودائرته يسارية. الضلع الموازي عكس اتجاه الهبوط، أي 180. ومن الخط المائل ستنعطف يميناً لتصير عليه، فاتجاهك قبل الانعطاف أقل منه: 135، ما لم تصححه لريح جانبية. فإذا رأيت على مؤشر الوضع الأفقي (HSI) قراءة 135 والمدرج أمامك إلى اليسار قليلاً فأنت على الخط الصحيح.",
+   "text_en": "Work it out before you arrive, not while you are joining. Example: Runway 36 with a left-hand pattern. The downwind leg runs opposite to the landing direction, that is, 180. From the slanted line you will turn right to get onto it, so your heading before the turn is smaller: 135, unless you correct it for a wind from the side. If you read 135 on the horizontal situation indicator (HSI) and the runway is ahead and a little to the left, you are on the right line."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الاتجاه والارتفاع، والتردد الذي تعلن عليه",
+   "label_en": "Show in the cockpit: heading, altitude and the frequency you announce on",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "altitude_tape",
+    "com_knob"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "جناح 172S فوق رأسك. فإذا كانت طائرة أعلى منك، أو في الجهة التي تنعطف إليها، فقد يخفيها الجناح عنك. أمِل الطائرة قليلاً يميناً ويساراً قبل أن تلتحق حتى تكشف ما يخفيه الجناح، وأضئ أضواءك الخارجية كي يراك غيرك.",
+   "text_en": "The wing of the 172S is above your head. If another aircraft is higher than you, or on the side that you turn toward, the wing may hide it from you. Bank a little to the right and to the left before you join, to uncover what the wing hides, and switch on your exterior lights so that others see you."
+  },
+  {
+   "type": "text",
+   "heading": "الخروج",
+   "heading_en": "Leaving",
+   "text": "بعد الإقلاع واصل مستقيماً حتى تتجاوز نهاية المدرج وتبلغ ارتفاع الدائرة. ثم لك طريقان فقط: تتابع مستقيماً، أو تنعطف بزاوية {{fact:pattern.exit_angle}} نحو جهة الدائرة، أي إلى اليسار في الدائرة اليسارية. لا تنعطف إلى الجهة المعاكسة للدائرة، فقد يأتي منها من يعبر فوق المدرج. وأعلن خروجك والجهة التي تقصدها.",
+   "text_en": "After takeoff keep straight on until you are past the end of the runway and at pattern altitude. Then you have only two ways: continue straight out, or turn {{fact:pattern.exit_angle}} toward the side of the pattern, that is, to the left in a left-hand pattern. Do not turn away from the pattern side, because others may be arriving there to cross over the runway. And announce that you are leaving, and in which direction."
+  },
+  {
+   "type": "check",
+   "q_ar": "المدرج 27 ودائرته يسارية. ما اتجاه الضلع الموازي، وما اتجاهك على الخط المائل؟",
+   "q_en": "Runway 27 has a left-hand pattern. What is the heading of the downwind leg, and what is yours on the slanted line?",
+   "a_ar": "الضلع الموازي 090، والخط المائل 045. ومن هناك تنعطف يميناً إلى 090.",
+   "a_en": "The downwind leg is 090 and the slanted line 045. From there you turn right to 090."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تنزل وأنت تدخل. وأن تصل إلى الضلع الموازي عند نهايته، فتفاجئ من ينعطف إلى الضلع الأساسي. وأن تعبر فوق المدرج ثم تنزل مباشرة فوق الدائرة. وأن تصرّ على الدخول لأنك أعلنت: الإعلان ليس حجزاً للمكان. وفي مطار ببرج يعمل ينطبق ما يقوله المراقب، وقد يطلب منك دخولاً آخر.",
+   "text_en": "Descending while you join. Reaching the downwind leg at its end, and surprising someone who is turning onto the base leg. Crossing over the runway and then descending straight down onto the pattern. Insisting on joining because you announced it: a call does not reserve a place. And at an airport with a working tower, what the controller says applies, and it may be a different entry."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الدخول: مستوٍ، على ارتفاع الدائرة، بميل نحو منتصف المدرج. من الجهة الأخرى: اعبر عالياً، ابتعد، انزل، ثم ادخل بالميل نفسه. إن لم تجد مكاناً فابتعد وارجع. الخروج: مستقيماً، أو بميل نحو جهة الدائرة بعد بلوغ ارتفاعها. هذه طريقة FAA، وتختلف في دول أخرى، فاتبع ما ينشره مطارك ومدربك.",
+   "text_en": "Joining: level, at pattern altitude, at a slant toward the middle of the runway. From the other side: cross high, move well clear, descend, and then join at the same slant. If there is no room, turn away and come back. Leaving: straight out, or at a slant toward the pattern side once at its altitude. This is the FAA way, and other countries differ, so follow what your airport publishes and what your instructor says."
+  }
+ ],
+ "key_terms": [
+  "traffic_pattern",
+  "downwind_leg",
+  "crosswind_leg",
+  "base_leg",
+  "departure_leg",
+  "chart_supplement",
+  "ctaf",
+  "hsi"
+ ],
+ "facts_used": [
+  "pattern.entry_angle",
+  "pattern.altitude_typical",
+  "pattern.cross_above",
+  "pattern.cross_clear",
+  "pattern.exit_angle"
+ ],
+ "parts": [],
+ "cockpit": [
+  "hsi",
+  "altitude_tape",
+  "com_knob"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين يلتقي خط الدخول المائل بالضلع الموازي؟",
+   "q_en": "Where does the slanted entry line meet the downwind leg?",
+   "choices_ar": [
+    "مقابل منتصف المدرج",
+    "عند بداية الضلع الأساسي",
+    "فوق العتبة",
+    "في أي مكان"
+   ],
+   "choices_en": [
+    "Abeam the middle of the runway",
+    "At the start of the base leg",
+    "Over the threshold",
+    "Anywhere"
+   ],
+   "answer": 0,
+   "explain_ar": "هناك ترى الدائرة كلها، وتراك الطائرات التي فيها، ويبقى لك وقت لقائمة ما قبل الهبوط.",
+   "explain_en": "There you see the whole pattern, the aircraft in it see you, and there is time left for the before-landing checklist."
+  },
+  {
+   "q_ar": "أنت على الخط المائل، وطائرة في المكان الذي تريده. ماذا تفعل؟",
+   "q_en": "You are on the slanted line and there is an aircraft in the place you want. What do you do?",
+   "choices_ar": [
+    "أنزل تحتها",
+    "أدخل أمامها بسرعة",
+    "أنعطف مبتعداً عن الدائرة وأرجع على الخط نفسه",
+    "أتوقف عن الإعلان"
+   ],
+   "choices_en": [
+    "I go below it",
+    "I join quickly in front of it",
+    "I turn away from the pattern and come back on the same line",
+    "I stop announcing"
+   ],
+   "answer": 2,
+   "explain_ar": "هذه فائدة الميل: لك مخرج آمن قبل أن تلتزم.",
+   "explain_en": "This is the advantage of the slant: you have a safe way out before you are committed."
+  },
+  {
+   "q_ar": "تأتي من الجهة المقابلة للدائرة وتختار الطريقة المفضلة. متى تنزل إلى ارتفاع الدائرة؟",
+   "q_en": "You arrive from the side opposite the pattern and choose the preferred way. When do you descend to pattern altitude?",
+   "choices_ar": [
+    "فوق المدرج مباشرة",
+    "فوق الضلع الموازي",
+    "قبل أن أعبر المدرج",
+    "بعد أن أبتعد عن الدائرة"
+   ],
+   "choices_en": [
+    "Right above the runway",
+    "Above the downwind leg",
+    "Before I cross the runway",
+    "After I am well clear of the pattern"
+   ],
+   "answer": 3,
+   "explain_ar": "النزول فوق الدائرة قد يضعك على طائرة تحتك لا تراها.",
+   "explain_en": "A descent above the pattern may put you onto an aircraft below that you do not see."
+  },
+  {
+   "q_ar": "أقلعت من مدرج دائرته يسارية وتريد المغادرة. أي مسار مناسب؟",
+   "q_en": "You took off from a runway with a left-hand pattern and want to leave. Which track is suitable?",
+   "choices_ar": [
+    "إلى اليمين بعد الإقلاع فوراً",
+    "مستقيماً، أو بميل إلى اليسار بعد بلوغ ارتفاع الدائرة",
+    "عودة فوق المدرج",
+    "إلى اليسار قبل نهاية المدرج"
+   ],
+   "choices_en": [
+    "To the right immediately after takeoff",
+    "Straight out, or at a slant to the left after reaching pattern altitude",
+    "Back over the runway",
+    "To the left before the end of the runway"
+   ],
+   "answer": 1,
+   "explain_ar": "الخروج مستقيم أو بميل نحو جهة الدائرة، بعد تجاوز نهاية المدرج وبلوغ ارتفاعها.",
+   "explain_en": "You leave straight out or at a slant toward the pattern side, past the end of the runway and at pattern altitude."
+  },
+  {
+   "q_ar": "المدرج 36، والدائرة يسارية. ما القراءة على HSI وأنت على الخط المائل؟",
+   "q_en": "Runway 36 with a left-hand pattern. What does the HSI read when you are on the slanted line?",
+   "choices_ar": [
+    "225",
+    "360",
+    "135",
+    "045"
+   ],
+   "choices_en": [
+    "225",
+    "360",
+    "135",
+    "045"
+   ],
+   "answer": 2,
+   "explain_ar": "الضلع الموازي 180، والخط المائل قبله بنصف زاوية قائمة: 135.",
+   "explain_en": "The downwind leg is 180, and the slanted line is half a right angle less: 135."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 8, Standard Airport Traffic Patterns, pp. 8-1 to 8-4; Non-Towered Airports and Figure 8-3, pp. 8-4 to 8-5; Safety Considerations, pp. 8-5 to 8-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-3, Traffic Patterns, pp. 4-3-4 to 4-3-7, with Figure 4-3-2 and its key; 4-4-15b, 4-4-15d and 4-4-15f, visual clearing, p. 4-4-17"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Nontowered Airport, pp. 14-2 to 14-3; Figures 14-2 and 14-3, p. 14-4"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "العبور أعلى من الدائرة بما لا يقل عن {{fact:pattern.cross_above}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الابتعاد عن الدائرة نحو {{fact:pattern.cross_clear}} قبل النزول.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,287 @@
+{
+ "id": "P160",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 160,
+ "title_ar": "إعادة القراءة: ما يجب تكراره",
+ "title_en": "Readback: what must be repeated",
+ "acs": [
+  "III.A"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يذكر التعليمات التي تجب إعادة قراءتها على الأرض وفي الجو في ممارسة FAA.",
+  "أن يستخرج من جملة طويلة ما يُعاد وما يُكتب وما يُسمع فقط.",
+  "أن يعيد قراءة تعليمات درج كاملة بالترتيب الصحيح.",
+  "أن يتصرف حين لا يفهم التعليمات أو لا يستطيع تنفيذها."
+ ],
+ "objectives_en": [
+  "To list the instructions that must be read back on the ground and in the air in FAA practice.",
+  "To pick out of a long sentence what is read back, what is written down and what is only heard.",
+  "To read back a complete taxi instruction in the right order.",
+  "To act properly when he does not understand an instruction or cannot carry it out."
+ ],
+ "summary_ar": "لا تكرر كل شيء ولا تكتفِ بـRoger. تعلّم أي قطع من كلام المراقب تعود إليه حرفياً: كل ما فيه مدرج أو ارتفاع أو اتجاه، ومعه نداؤك كاملاً.",
+ "summary_en": "Do not repeat everything, and do not settle for \"Roger\". Learn which pieces of the controller's words go back to him exactly: everything with a runway, an altitude or a heading, together with your full call sign.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "المراقب يقول لك جملة طويلة فيها رقمان لمدرجين. تجيب: Roger. هو يعرف الآن أنك سمعت صوتاً، ولا يعرف ماذا فهمت. فإذا سمعت رقماً مكان رقم فلن يكتشف أحد ذلك حتى تدخل المدرج الخطأ.\n\nإعادة القراءة (Readback) تجعل خطأك مسموعاً وأنت ما زلت واقفاً. تحدث الدرس P064 عن الفكرة، وهنا السؤال العملي: ما الذي تكرره، وما الذي تتركه؟ فمن يكرر كل شيء يزحم التردد ويخطئ أكثر.",
+   "text_en": "The controller gives you a long sentence with two runway numbers in it. You answer: Roger. He now knows that you heard a voice, but not what you understood. If you heard one number in place of another, nobody will find out until you are on the wrong runway.\n\nA readback makes your mistake audible while you are still stopped. Lesson P064 spoke about the idea. Here is the practical question: what do you repeat, and what do you leave out? Someone who repeats everything crowds the frequency and makes more mistakes."
+  },
+  {
+   "type": "text",
+   "heading": "القاعدة: كرر ما يصير خطراً إن سُمع خطأً",
+   "heading_en": "The rule: repeat what is dangerous if it is heard wrongly",
+   "text": "على الأرض، في ممارسة FAA، ثلاثة أشياء تُعاد دائماً: المدرج المخصص لك، وكل تصريح بدخول مدرج أو عبوره، وكل أمر بالانتظار قبل مدرج أو بالاصطفاف والانتظار عليه.\n\nوفي الجو: الارتفاعات، والاتجاهات التي يعطيك إياها المراقب، والمدرج. لاحظ أن المشترك بينها كلها أرقام ومدارج: هي التي تضع طائرتين في مكان واحد إن سُمعت خطأ.\n\nوأمر الانتظار قبل مدرج هو الأشد: على المراقب نفسه أن يحصل منك على إعادته، وإن لم تفعل فسيطلبها منك.",
+   "text_en": "On the ground, in FAA practice, three things are always read back: the runway assigned to you, every clearance to enter or cross a runway, and every instruction to hold short of a runway or to line up and wait on it.\n\nIn the air: altitudes, headings that the controller gives you, and the runway. Notice what they all have in common, numbers and runways: these are what put two aircraft in the same place when they are heard wrongly.\n\nThe instruction to hold short of a runway is the strictest of all: the controller himself must obtain its readback from you, and if you do not give it, he will ask you for it."
+  },
+  {
+   "type": "text",
+   "heading": "مثال كامل على الأرض",
+   "heading_en": "A complete example on the ground",
+   "text": "المطار Sahl والنداء متخيَّلان. يقول المراقب:\n\nCessna Zero One Two Alfa, Sahl ground, runway three three, taxi via Charlie and Delta, hold short of runway two seven.\n\nوتجيب:\n\nCessna Zero One Two Alfa, runway three three, hold short of runway two seven.\n\nأعدت المدرج المخصص وأمر الانتظار، بالكلمات نفسها وبالترتيب نفسه. ومعهما نداؤك كاملاً، ليعرف المراقب أن الطائرة الصحيحة هي التي أجابت. أما الطريق، أي الممران، فتكتبه وتتبعه، ولك أن تعيده إن أردت أن تتأكد.",
+   "text_en": "The airport Sahl and the call sign are imaginary. The controller says:\n\nCessna Zero One Two Alfa, Sahl ground, runway three three, taxi via Charlie and Delta, hold short of runway two seven.\n\nAnd you answer:\n\nCessna Zero One Two Alfa, runway three three, hold short of runway two seven.\n\nYou repeated the assigned runway and the instruction to hold, in the same words and in the same order. With them went your full call sign, so that the controller knows that the right aircraft answered. The route, that is, the two taxiways, you write down and follow. You may repeat it too if you want to be sure."
+  },
+  {
+   "type": "steps",
+   "title": "ماذا يعود، وماذا لا يعود",
+   "title_en": "What goes back, and what does not",
+   "items": [
+    "يعود حرفياً: رقم المدرج ومعه left أو right أو center، وأوامر hold short وline up and wait، والعبور والإقلاع والهبوط.",
+    "يعود بترتيبه: الارتفاع ثم الاتجاه، أو العكس، كما سمعته.",
+    "يعود عملياً: التردد الجديد قبل أن تنتقل إليه، فالخطأ فيه يتركك وحدك.",
+    "لا يعود: الريح ومعلومات الحركة. يكفي أن تقول إنك استلمتها، أو إنك ترى الطائرة."
+   ],
+   "items_en": [
+    "Goes back word for word: the runway number with left, right or center, the instructions hold short and line up and wait, and crossing, takeoff and landing.",
+    "Goes back in its order: altitude and then heading, or the reverse, as you heard it.",
+    "Good practice: the new frequency before you change to it, because a mistake there leaves you alone.",
+    "Does not go back: the wind and traffic information. It is enough to say that you received it, or that you see the aircraft."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "what_goes_back",
+   "caption": "أي قطعة تعود إلى المراقب؟",
+   "caption_en": "Which pieces go back to the controller?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "جملة واحدة فيها ثلاث قطع: مدرجك، والطريق إليه، ومدرج تنتظر قبله.",
+     "text_en": "One sentence with three pieces: your runway, the way to it, and a runway to hold short of."
+    },
+    {
+     "at": 0.17,
+     "show": 0.29,
+     "text": "القطعتان اللتان فيهما مدرج تضيئان: عندهما قد تلتقي طائرتان. والطريق تكتبه وتتبعه.",
+     "text_en": "The two pieces with a runway light up: there two aircraft may meet. The route you write down and follow."
+    },
+    {
+     "at": 0.32,
+     "show": 0.45,
+     "text": "تعيدهما بكلماتهما وبالترتيب نفسه، بعد ندائك كاملاً.",
+     "text_en": "You send both back in their own words and in the same order, after your full call sign."
+    },
+    {
+     "at": 0.49,
+     "show": 0.6,
+     "text": "ولو سمعت رقماً آخر لظهر الخطأ الآن، والطائرة ما زالت واقفة.",
+     "text_en": "And if you had heard another number, the mistake would show now, while the aircraft is still stopped."
+    },
+    {
+     "at": 0.64,
+     "show": 0.74,
+     "text": "يصحح المراقب، وتعيد الجملة صحيحة، فيتطابق ما قاله وما فهمته.",
+     "text_en": "The controller corrects it, you repeat the right sentence, and what he said and what you understood match."
+    },
+    {
+     "at": 0.79,
+     "show": 0.97,
+     "text": "تدرج وتقف قبل المدرج 27، وطائرة أخرى عليه. ولا تعبره إلا بتصريح جديد يذكره.",
+     "text_en": "You taxi and stop before Runway 27, with another aircraft on it. You cross it only with a new clearance that names it."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: أماكن تكتب فيها الرقم فور سماعه",
+   "label_en": "Show in the cockpit: places where you store a number the moment you hear it",
+   "panel": "nxi",
+   "hotspots": [
+    "hdg_knob",
+    "alt_knob",
+    "com_knob"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "شاشات G1000 تساعد ذاكرتك. سمعت اتجاهاً؟ أدر مقبض HDG لتضع العلامة عليه. سمعت ارتفاعاً؟ ضعه بمقبض ALT. سمعت تردداً؟ أدخله في الخانة الاحتياطية. ثم اقرأ من الشاشة وأنت تعيد. ولا تنسَ أن العلامة تذكير فقط: أنت المسؤول عن أن تصل الطائرة إليها.",
+   "text_en": "The G1000 screens help your memory. You heard a heading? Turn the HDG knob to put the bug on it. You heard an altitude? Set it with the ALT knob. You heard a frequency? Enter it in the standby field. Then read from the screen while you repeat. And do not forget that the mark is only a reminder: you are responsible for getting the aircraft to it."
+  },
+  {
+   "type": "text",
+   "heading": "إن لم تفهم أو لم تستطع",
+   "heading_en": "If you did not understand, or cannot do it",
+   "text": "لا تعد قراءة ما لم تسمعه جيداً، ولا تخمّن رقماً. قل Say again وابقَ واقفاً إن كنت على ممر. وإن كان الأمر لا يناسبك، كأن يُطلب منك مدرج لا تكفيك مسافته أو اتجاه يأخذك إلى السحاب، فقل Unable مع السبب بكلمات قليلة. قبول التصريح أو رفضه مسؤوليتك أنت.\n\nواسمع حتى النهاية بعد أن تعيد. إذا أخطأت فسيقول المراقب Negative ثم الصواب، وعندها أعد الجملة الصحيحة كاملة. وسكوته ليس ضماناً: قد يفوته الخطأ هو أيضاً.",
+   "text_en": "Do not read back what you did not hear well, and do not guess a number. Say \"Say again\", and hold your position if you are on a taxiway. If the instruction does not suit you, for example a runway that is too short for you or a heading that takes you into cloud, say \"Unable\" with the reason in a few words. Accepting or refusing a clearance is your responsibility.\n\nAnd listen to the end after your readback. If you were wrong, the controller will say \"Negative\" and then the right words, and you then repeat the whole correct sentence. His silence is no guarantee: he may miss the mistake too."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "نداءان متشابهان",
+   "title_en": "Two similar call signs",
+   "text": "طائرة على التردد نفسه نداؤها قريب من ندائك قد تجعلك تنفذ أمراً ليس لك. لا تختصر نداءك في الاتصال الأول، ولا في أي وقت توجد فيه طائرة بنداء مشابه. وفي غير ذلك لا تختصره إلا بعد أن يختصره المراقب أولاً. وإن شككت لمن الأمر فاسأل: Verify clearance for، ثم نداؤك كاملاً.",
+   "text_en": "An aircraft on the same frequency with a call sign close to yours may lead you to carry out an instruction that is not for you. Do not shorten your call sign on first contact, nor at any time when there is an aircraft with a similar one. Otherwise, shorten it only after the controller has shortened it first. And if you doubt who the instruction was for, ask: Verify clearance for, followed by your full call sign."
+  },
+  {
+   "type": "check",
+   "q_ar": "قال المراقب: turn left heading two one zero, descend and maintain two thousand five hundred. ماذا تعيد؟",
+   "q_en": "The controller said: turn left heading two one zero, descend and maintain two thousand five hundred. What do you read back?",
+   "a_ar": "الاثنين وبالترتيب: Left heading two one zero, descend and maintain two thousand five hundred، ثم نداؤك. الاتجاه والارتفاع كلاهما من الأرقام التي تُعاد.",
+   "a_en": "Both, and in order: left heading two one zero, descend and maintain two thousand five hundred, and then your call sign. The heading and the altitude are both numbers that go back."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تجيب Roger عن أمر انتظار. وأن تعيد «سأنتظر» بلا رقم المدرج، فلا يعرف المراقب قبل أي مدرج. وأن تنسى left أو right والمدرجان متوازيان. وأن تعيد الجملة صحيحة ثم تنفذ غيرها، لأنك كررت الصوت ولم تفهم المعنى: ارسم الطريق على مخطط المطار أولاً.",
+   "text_en": "Answering \"Roger\" to a hold short instruction. Reading back \"holding short\" without the runway number, so that the controller does not know which runway. Forgetting left or right when the runways are parallel. And reading the sentence back correctly and then doing something else, because you repeated the sound and did not understand the meaning: trace the route on the airport diagram first."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "كل ما فيه مدرج أو ارتفاع أو اتجاه يعود بكلماته وترتيبه، ومعه نداؤك كاملاً. الطريق يُكتب، والريح تُسمع. ثم انتظر حتى تسمع أن لا تصحيح. هذه قائمة FAA، وقد تكون قائمة بلدك أطول، فاسأل مدربك وراجع دليل معلومات الطيران المحلي.",
+   "text_en": "Everything with a runway, an altitude or a heading goes back in its own words and order, with your full call sign. The route is written down, and the wind is listened to. Then wait until you hear that there is no correction. This is the FAA list, and that of your country may be longer, so ask your instructor and check your local aeronautical information publication."
+  }
+ ],
+ "key_terms": [
+  "readback",
+  "atc_clearance",
+  "hold_short_instruction",
+  "line_up_and_wait",
+  "ground_control",
+  "heading_bug",
+  "airport_diagram",
+  "runway_incursion"
+ ],
+ "facts_used": [],
+ "parts": [],
+ "cockpit": [
+  "hdg_knob",
+  "alt_knob",
+  "com_knob"
+ ],
+ "quiz": [
+  {
+   "q_ar": "سمعت: runway one five left, taxi via Alfa, hold short of runway two two. أي إعادة أفضل؟",
+   "q_en": "You hear: runway one five left, taxi via Alfa, hold short of runway two two. Which readback is best?",
+   "choices_ar": [
+    "Roger",
+    "Taxi via Alfa, ثم النداء",
+    "النداء، ثم runway one five left, hold short of runway two two",
+    "Holding short, ثم النداء"
+   ],
+   "choices_en": [
+    "Roger",
+    "Taxi via Alfa, and then the call sign",
+    "The call sign, then runway one five left, hold short of runway two two",
+    "Holding short, and then the call sign"
+   ],
+   "answer": 2,
+   "explain_ar": "فيها المدرج المخصص مع left، وأمر الانتظار مع رقم المدرج، والنداء.",
+   "explain_en": "It has the assigned runway with left, the hold short instruction with its runway number, and the call sign."
+  },
+  {
+   "q_ar": "أي عبارة لا تحتاج إلى إعادة قراءة حرفية؟",
+   "q_en": "Which one does not need a word-for-word readback?",
+   "choices_ar": [
+    "Wind two zero zero at eight",
+    "Cross runway three one",
+    "Line up and wait",
+    "Climb and maintain three thousand"
+   ],
+   "choices_en": [
+    "Wind two zero zero at eight",
+    "Cross runway three one",
+    "Line up and wait",
+    "Climb and maintain three thousand"
+   ],
+   "answer": 0,
+   "explain_ar": "الريح معلومة. الثلاث الباقية فيها مدرج أو ارتفاع.",
+   "explain_en": "The wind is information. The other three contain a runway or an altitude."
+  },
+  {
+   "q_ar": "لماذا تذكر نداءك كاملاً مع كل إعادة؟",
+   "q_en": "Why do you give your full call sign with every readback?",
+   "choices_ar": [
+    "من باب التهذيب",
+    "ليتأكد المراقب أن الطائرة المقصودة هي التي أجابت",
+    "ليطول النداء",
+    "لأن الراديو يحتاجه ليعمل"
+   ],
+   "choices_en": [
+    "To be polite",
+    "So that the controller is sure that the intended aircraft answered",
+    "To make the call longer",
+    "Because the radio needs it to work"
+   ],
+   "answer": 1,
+   "explain_ar": "إذا أجابت طائرة أخرى بنداء مشابه ظهر الخطأ فوراً.",
+   "explain_en": "If another aircraft with a similar call sign answered, the mistake shows at once."
+  },
+  {
+   "q_ar": "أنت واقف على ممر، ولم تسمع الرقم الثاني في الأمر جيداً. ماذا تفعل؟",
+   "q_en": "You are stopped on a taxiway, and you did not hear the second number of the instruction well. What do you do?",
+   "choices_ar": [
+    "أعيد الرقم الذي أظنه",
+    "أقول Roger وأتابع ببطء",
+    "أصمت وأنتظر",
+    "أقول Say again وأبقى مكاني"
+   ],
+   "choices_en": [
+    "I read back the number I think it was",
+    "I say Roger and continue slowly",
+    "I stay silent and wait",
+    "I say \"Say again\" and stay where I am"
+   ],
+   "answer": 3,
+   "explain_ar": "التخمين يحوّل إعادة القراءة إلى خطر، لأن المراقب قد لا يلاحظه.",
+   "explain_en": "A guess turns the readback into a danger, because the controller may not notice it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-3-18a, Taxiing, items 5 to 10, p. 4-3-30; 4-3-18d1, taxi instruction example, p. 4-3-31; 4-4-7b and 4-4-7c, Clearance Readback, pp. 4-4-5 to 4-4-6; 4-2-3, Contact Procedures, p. 4-2-3; 4-2-4a, Call Signs, p. 4-2-4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Runway Incursion Avoidance, p. 14-32"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Before Takeoff (altitude select, COM frequencies), pp. 4-16 to 4-17; heading bug set on the PFD, p. 4-42; Section 7, displays, p. 7-62; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "التردد الجديد يُعاد قبل الانتقال إليه، والريح ومعلومات الحركة لا تُعاد حرفياً.",
+   "reason": "ممارسة شائعة مبنية على AIM 4-2-3 و4-4-7: الدليل يعدد ما يُعاد، ولا يكتب قائمة صريحة بما لا يُعاد. ينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

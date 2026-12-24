@@ -1,0 +1,275 @@
+{
+ "id": "P156",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 156,
+ "title_ar": "لوحات الممرات وخطوط الانتظار",
+ "title_en": "Taxiway signs and hold-short lines",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يعرف من لون اللوحة هل هي موقع أو اتجاه أو أمر بالتوقف.",
+  "أن يقرأ صف اللوحات عند تقاطع ويربط كل لوحة بممرها.",
+  "أن يفسر الخطوط الصفراء الأربعة من الجهتين.",
+  "أن يحدد متى تكون الطائرة خارج المدرج فعلاً."
+ ],
+ "objectives_en": [
+  "To tell from the colour of a sign whether it is a location, a direction or an order to stop.",
+  "To read the row of signs at an intersection and match each sign to its taxiway.",
+  "To explain the four yellow lines from both sides.",
+  "To decide when the aircraft is really clear of the runway."
+ ],
+ "summary_ar": "ثلاثة ألوان على الممرات: أسود يقول أين أنت، وأصفر يقول إلى أين، وأحمر يأمرك بالتوقف. تعلّم كيف تقرأ صف اللوحات عند التقاطع، وأين تقف قبل المدرج.",
+ "summary_en": "Three colours on the taxiways: black says where you are, yellow says where to, and red orders you to stop. Learn to read the row of signs at an intersection, and where to stop before a runway.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أول مرة تدرج فيها بمطار كبير تشعر أنك في مدينة بلا أسماء شوارع. لكن الأسماء موجودة: لوحات صغيرة منخفضة بجانب الممر، وخطوط على الأرض. ثلاثة ألوان فقط تجيب عن ثلاثة أسئلة: أين أنا؟ إلى أين أذهب؟ وأين يجب أن أقف؟\n\nوالسؤال الثالث هو الأخطر، لأن طائرة تتجاوز خط الانتظار خطأً قد تقف أمام طائرة تهبط. راجع الدرس P066 عن التوغل على المدرج.",
+   "text_en": "The first time you taxi at a large airport you feel like a visitor in a city without street names. But the names are there: small, low signs beside the taxiway, and lines on the ground. Just three colours answer three questions: where am I, where do I go, and where must I stop?\n\nThe third question is the most dangerous one, because an aircraft that crosses the holding line by mistake may stand in front of another that is landing. See lesson P066 on runway incursions."
+  },
+  {
+   "type": "text",
+   "heading": "أسود: أين أنا؟",
+   "heading_en": "Black: where am I?",
+   "text": "لوحة الموقع (Location sign) سوداء، وكتابتها صفراء، ولها إطار أصفر. لا سهم فيها، لأنها لا ترسلك إلى مكان. حرف A يعني أنك الآن على الممر A. وإن كان عليها رقم فأنت على ذلك المدرج.\n\nجملة يحفظها الطلاب: «الأسود: أنت هنا».",
+   "text_en": "A location sign is black, with yellow writing and a yellow border. It has no arrow, because it does not send you anywhere. The letter A means that you are now on taxiway A. If it carries a number, you are on that runway.\n\nA sentence that students remember: \"black: you are here\"."
+  },
+  {
+   "type": "text",
+   "heading": "أصفر: إلى أين؟",
+   "heading_en": "Yellow: where to?",
+   "text": "لوحة الاتجاه (Direction sign) صفراء وكتابتها سوداء. فيها اسم الممر الذي يتقاطع أمامك، وسهم يبين جهة الانعطاف إليه.\n\nوحين تجتمع لوحات عدة في صف واحد فلها ترتيب ذكي: تبدأ من أول ممر على يسارك، ثم تدور مع عقارب الساعة. ما يقع يسار اللوحة السوداء منعطفات إلى اليسار، وما يقع يمينها أمامك أو إلى اليمين. فالصف كله صورة للتقاطع مفرودة على خط. وإذا كان التقاطع بممر واحد فقط يقطع طريقك، كُتب اسمه مرة واحدة بسهمين، واللوحة السوداء على يساره.\n\nوقد ترى لوحة صفراء عليها كلمة مثل FUEL أو TERM مع سهم. هذه لوحة وجهة (Destination sign): ترشدك إلى مكان، لا إلى ممر.",
+   "text_en": "A direction sign is yellow with black writing. It carries the name of the taxiway that crosses ahead of you, and an arrow that shows which way to turn onto it.\n\nWhen several signs stand in one row, their order is clever: it starts with the first taxiway on your left and goes round clockwise. What stands left of the black sign is a turn to the left. What stands right of it is straight ahead or to the right. So the whole row is a picture of the intersection, spread out on a line. When just one taxiway crosses yours, its name is written once with two arrows, and the black sign stands to its left.\n\nYou may also see a yellow sign with a word such as FUEL or TERM and an arrow. This is a destination sign: it guides you to a place, not to a taxiway."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "sign_row_junction",
+   "caption": "الصف الأصفر صورة للتقاطع",
+   "caption_en": "The yellow row is a picture of the intersection",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "أنت على الممر A. اللوحة السوداء في الصف تقول أين أنت الآن.",
+     "text_en": "You are on taxiway A. The black sign in the row says where you are now."
+    },
+    {
+     "at": 0.13,
+     "show": 0.27,
+     "text": "اقرأ من اليسار: E ثم F. الممر الأول إلى يسارك تماماً، والثاني إلى الأمام واليسار.",
+     "text_en": "Read from the left: E, then F. The first taxiway is directly to your left, the second ahead and to the left."
+    },
+    {
+     "at": 0.3,
+     "show": 0.43,
+     "text": "ثم مع عقارب الساعة يمين الأسود: T إلى الأمام واليمين، وE إلى اليمين.",
+     "text_en": "Then on clockwise, right of the black: T ahead and to the right, and E to the right."
+    },
+    {
+     "at": 0.46,
+     "show": 0.6,
+     "text": "طُلب منك T، فتنعطف مع سهمه. واللوحة السوداء التالية يجب أن تقول T.",
+     "text_en": "You were told to take T, so you turn with its arrow. The next black sign must say T."
+    },
+    {
+     "at": 0.65,
+     "show": 0.79,
+     "text": "أمامك أحمر وأربعة خطوط، والمتصلان من جهتك: تقف قبلهما بكل الطائرة.",
+     "text_en": "Ahead are red and four lines, with the solid ones on your side: you stop before them with the whole aircraft."
+    },
+    {
+     "at": 0.83,
+     "show": 0.97,
+     "text": "أما الخارج من المدرج فيلقى المتقطع أولاً: يعبر الخطوط كلها حتى يخرج الذيل.",
+     "text_en": "An aircraft leaving the runway meets the dashed lines first: it crosses them all until the tail is out."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أحمر: قف وفكّر",
+   "heading_en": "Red: stop and think",
+   "text": "لوحة التعليمات الإلزامية (Mandatory instruction sign) حمراء وكتابتها بيضاء. عليها رقما المدرج الذي أمامك، مثل 15-33: بداية المدرج 15 على يسارك وبداية 33 على يمينك.\n\nوبجانبها على الأرض أربعة خطوط صفراء بعرض الممر: اثنان متصلان واثنان متقطعان. المتصلان دائماً من الجهة التي يجب أن تقف عندها. فإذا رأيت المتصل أولاً فقف قبله، ولا يتجاوزه أي جزء من طائرتك. وإذا رأيت المتقطع أولاً فأنت على المدرج وتغادره: اعبر الخطوط كلها ولا تقف فوقها.",
+   "text_en": "A mandatory instruction sign is red with white writing. It shows the two numbers of the runway ahead of you, such as 15-33: the beginning of Runway 15 is on your left, and that of Runway 33 on your right.\n\nBeside it, on the ground, four yellow lines cross the taxiway: two solid and two dashed. The solid ones are always on the side where you must hold. If you meet the solid lines first, stop before them, with no part of your aircraft beyond them. If you meet the dashed lines first, you are on the runway and leaving it: cross all of the lines and do not stop on top of them."
+  },
+  {
+   "type": "text",
+   "heading": "متى أعبر؟",
+   "heading_en": "When may I cross?",
+   "text": "في مطار ببرج يعمل: لا تعبر إلا بتصريح يذكر هذا المدرج. وفي مطار بلا برج يعمل: لا يأذن لك أحد، فأنت تنظر إلى المدرج وإلى مساري الاقتراب من الجهتين، وتعلن نيتك، ثم تعبر.\n\nوعند الخروج بعد الهبوط لا تُعد خارج المدرج حتى تعبر الطائرة كلها، من المقدمة إلى الذيل، خط الانتظار.",
+   "text_en": "At an airport with a working tower: you cross only with a clearance that names this runway. At an airport without a working tower nobody gives you permission: you look along the runway and along the approach from both sides, announce your intention, and then cross.\n\nWhen you exit after landing, you are not clear of the runway until the whole aircraft, from nose to tail, has crossed the holding line."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المقدمة والمروحة أمامك، والذيل بعيد خلفك",
+   "label_en": "Show on the aircraft: nose and propeller ahead of you, the tail far behind",
+   "parts": [
+    "propeller",
+    "nose_wheel_tire",
+    "rudder"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "أنت تجلس خلف المروحة والعجلة الأمامية، فالخط يختفي تحت غطاء المحرك وأنت لا تزال تتحرك. أوقف الطائرة والخط ما زال ظاهراً أمامك. وعند الخروج من المدرج تذكّر أن الذيل بعيد خلفك: تابع حتى يعبر هو أيضاً.",
+   "text_en": "You sit behind the propeller and the nose wheel, so the line disappears under the cowling while you are still moving. Stop the aircraft while the line is still visible ahead of you. When you leave the runway, remember that the tail is far behind you: keep going until it is across too."
+  },
+  {
+   "type": "steps",
+   "title": "عادة جيدة عند كل تقاطع",
+   "title_en": "A good habit at every intersection",
+   "items": [
+    "قل بصوت مسموع اسم الممر الذي أنت عليه من اللوحة السوداء.",
+    "ابحث في الصف الأصفر عن حرف الممر المطلوب واتبع سهمه.",
+    "بعد الانعطاف انظر إلى اللوحة السوداء التالية: هل تغيّر الحرف كما توقعت؟",
+    "عند اللوحة الحمراء أوقف الطائرة وأوقف الكلام الجانبي أيضاً."
+   ],
+   "items_en": [
+    "Say aloud the name of the taxiway you are on, from the black sign.",
+    "Find the letter of the taxiway you need in the yellow row, and follow its arrow.",
+    "After the turn look at the next black sign: did the letter change as you expected?",
+    "At the red sign stop the aircraft, and stop all other conversation too."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "لوحة بهذا الترتيب: سهم يسار ثم B، ثم لوحة سوداء A، ثم C وسهم يمين. كيف تصل إلى C؟",
+   "q_en": "A row in this order: a left arrow and B, then a black A, then C and a right arrow. How do you reach C?",
+   "a_ar": "أنت على الممر A. الممر C يقع يمين اللوحة السوداء وسهمه إلى اليمين، فتنعطف يميناً.",
+   "a_en": "You are on taxiway A. C stands right of the black sign and its arrow points right, so you turn right."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقرأ اللوحة السوداء كأنها اتجاه فتنعطف عندها. وأن تتبع خط الوسط الأصفر وعينك عليه فقط، فتعبر الخطوط الأربعة من غير أن تنتبه. وأن تقف بعد الهبوط والذيل ما زال فوق المدرج. وإذا ضعت، فقف خارج المدرج واسأل المراقب: السؤال أسهل من الاعتذار.",
+   "text_en": "Reading the black sign as a direction and turning there. Following the yellow centreline with your eyes on nothing else, and so crossing the four lines without noticing. Stopping after landing while the tail is still over the runway. And if you are lost, stop clear of any runway and ask the controller: a question is easier than an apology."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أسود: أنا هنا. أصفر: إلى هناك أذهب. أحمر: أتوقف. وعند المدرج أربعة خطوط: المتصلان من جهتك يعنيان قف، والمتقطعان من جهتك يعنيان اعبر وأخلِ المدرج. هذه علامات النظام الأمريكي، وقد تختلف تفاصيلها في بلدك، فارجع إلى مدربك ومخطط مطارك.",
+   "text_en": "Black: I am here. Yellow: I go there. Red: I stop. And at the runway there are four lines: the solid ones on your side mean stop, the dashed ones on your side mean cross and clear the runway. These are the markings of the United States system. Details may differ in your country, so go back to your instructor and the diagram of your airport."
+  }
+ ],
+ "key_terms": [
+  "location_sign",
+  "direction_sign",
+  "destination_sign",
+  "mandatory_instruction_sign",
+  "holding_position_marking",
+  "runway_incursion",
+  "atc_clearance",
+  "airport_diagram"
+ ],
+ "facts_used": [],
+ "parts": [
+  "propeller",
+  "nose_wheel_tire",
+  "rudder"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لوحة سوداء عليها حرف D أصفر داخل إطار أصفر. ماذا تقول لك؟",
+   "q_en": "A black sign with a yellow D inside a yellow border. What does it tell you?",
+   "choices_ar": [
+    "الممر D على يسارك",
+    "قف قبل D",
+    "أنت على الممر D",
+    "الممر D مغلق"
+   ],
+   "choices_en": [
+    "Taxiway D is on your left",
+    "Stop before D",
+    "You are on taxiway D",
+    "Taxiway D is closed"
+   ],
+   "answer": 2,
+   "explain_ar": "الأسود لوحة موقع. ليس فيها سهم ولا أمر.",
+   "explain_en": "Black is a location sign. It has neither an arrow nor an order."
+  },
+  {
+   "q_ar": "تدرج نحو المدرج، وأول ما تراه على الأرض خطّان أصفران متصلان. ماذا تفعل بلا تصريح؟",
+   "q_en": "You taxi toward a runway and the first thing you see on the ground is two solid yellow lines. What do you do without a clearance?",
+   "choices_ar": [
+    "أقف قبلهما، ولا يتجاوزهما أي جزء من الطائرة",
+    "أقف فوقهما",
+    "أعبر بسرعة",
+    "أقف بعد الخطوط المتقطعة"
+   ],
+   "choices_en": [
+    "I stop before them, with no part of the aircraft beyond them",
+    "I stop on top of them",
+    "I cross quickly",
+    "I stop beyond the dashed lines"
+   ],
+   "answer": 0,
+   "explain_ar": "المتصلان دائماً من جهة الانتظار.",
+   "explain_en": "The solid lines are always on the holding side."
+  },
+  {
+   "q_ar": "ما ترتيب اللوحات في الصف الأصفر عند تقاطع؟",
+   "q_en": "In what order do the signs stand in the yellow row at an intersection?",
+   "choices_ar": [
+    "حسب الأبجدية",
+    "حسب طول الممر",
+    "الأكثر استعمالاً أولاً",
+    "مع عقارب الساعة، بدءاً من أول ممر على اليسار"
+   ],
+   "choices_en": [
+    "By the alphabet",
+    "By the length of the taxiway",
+    "The most used one first",
+    "Clockwise, starting with the first taxiway on the left"
+   ],
+   "answer": 3,
+   "explain_ar": "لذلك يشبه الصف التقاطع نفسه مفروداً على خط.",
+   "explain_en": "That is why the row looks like the intersection itself, spread out on a line."
+  },
+  {
+   "q_ar": "هبطت وخرجت إلى ممر، وتوقفت والذيل ما زال فوق الخطوط الأربعة. هل أنت خارج المدرج؟",
+   "q_en": "You landed and turned off onto a taxiway, and you stopped with the tail still over the four lines. Are you clear of the runway?",
+   "choices_ar": [
+    "نعم، لأن المقدمة خرجت",
+    "لا، حتى تعبر الطائرة كلها",
+    "نعم، إذا كان البرج مغلقاً",
+    "نعم، بعد إطفاء المحرك"
+   ],
+   "choices_en": [
+    "Yes, because the nose is out",
+    "No, not until the whole aircraft is across",
+    "Yes, if the tower is closed",
+    "Yes, after the engine is shut down"
+   ],
+   "answer": 1,
+   "explain_ar": "يجب أن تعبر كل أجزاء الطائرة خط الانتظار.",
+   "explain_en": "All parts of the aircraft must have crossed the holding line."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "2-3-5a, Runway Holding Position Markings, p. 2-3-15; 2-3-8, Mandatory Instruction Signs, p. 2-3-26; 2-3-9, Location Signs, pp. 2-3-30 to 2-3-31; 2-3-10, Direction Signs, pp. 2-3-31 to 2-3-32; 2-3-11, Destination Signs, pp. 2-3-33 to 2-3-34; Figures 2-3-24, 2-3-31 and 2-3-35"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Airport Signs and Holding Position Markings, pp. 14-8 to 14-13"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

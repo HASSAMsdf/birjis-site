@@ -1,0 +1,291 @@
+{
+ "id": "P159",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 159,
+ "title_ar": "النداءات الذاتية على التردد المشترك",
+ "title_en": "Self-announce calls on CTAF",
+ "acs": [
+  "III.A"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يركّب نداءً ذاتياً كاملاً من قطعه الخمس بالترتيب.",
+  "أن يذكر النقاط التي يعلن عندها قادماً ومغادراً.",
+  "أن يشرح لماذا يُكرر اسم المطار ويُذكر رقم المدرج.",
+  "أن يفرّق بين الإعلان وبين حق الأولوية."
+ ],
+ "objectives_en": [
+  "To build a complete self-announce call from its five pieces in order.",
+  "To name the points at which to announce when arriving and departing.",
+  "To explain why the airport name is repeated and the runway number is given.",
+  "To tell an announcement from a right of way."
+ ],
+ "summary_ar": "خمس قطع قصيرة تجعل كل من يسمعك ينظر إلى المكان الصحيح: المطار، من أنت، أين أنت، المدرج وماذا ستفعل، ثم المطار مرة ثانية. ومعها عبارة لا تُقال أبداً.",
+ "summary_en": "Five short pieces make everyone who hears you look at the right place: the airport, who you are, where you are, the runway and what you will do, and the airport again. And with them, one phrase that is never used.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في المطار بلا برج لا يوجد من يرسم الصورة للجميع. كل طيار يرسمها في ذهنه مما يسمعه. فإذا قلت «أنا قريب وسأهبط» فلن يعرف أحد أين ينظر. وإذا قلت الجملة الصحيحة، يلتفت كل من يسمعك إلى المكان نفسه.\n\nالإعلان الذاتي (Self-announce) ليس طلب إذن، ولا ينتظر رداً. هو أن تعطي الآخرين مكانك وخطوتك التالية، حتى يبتعدوا عنهما.",
+   "text_en": "At an airport without a tower there is nobody who draws the picture for everyone. Each pilot draws it in his mind from what he hears. If you say \"I am near and I am going to land\", nobody knows where to look. If you say the right sentence, everyone who hears you turns to the same place.\n\nA self-announce call is not a request for permission, and it does not wait for an answer. It gives the others your place and your next step, so that they can stay clear of both."
+  },
+  {
+   "type": "text",
+   "heading": "جملة واحدة من خمس قطع",
+   "heading_en": "One sentence made of five pieces",
+   "text": "النداء يُقال بالإنجليزية وبترتيب ثابت: اسم المطار ومعه كلمة traffic، ثم من أنت، ثم أين أنت، ثم المدرج وماذا ستفعل، ثم اسم المطار مرة ثانية.\n\nمثال لمطار متخيَّل اسمه Sahl وطائرة نداؤها (Call sign) متخيَّل:\n\nSahl traffic, Cessna Zero One Two Alfa, entering downwind runway one seven, full stop, Sahl.\n\nمعناه: يا من تطيرون حول Sahl، أنا سيسنا بهذا النداء، أدخل الضلع الموازي للمدرج 17، وسأهبط وأتوقف. ولو كنت ستلامس المدرج وتقلع من جديد لقلت touch-and-go بدلاً من full stop.",
+   "text_en": "The call is made in English and in a fixed order: the airport name with the word traffic, then who you are, then where you are, then the runway and what you will do, then the airport name again.\n\nAn example for an imaginary airport called Sahl and an imaginary call sign:\n\nSahl traffic, Cessna Zero One Two Alfa, entering downwind runway one seven, full stop, Sahl.\n\nIt means: you who are flying around Sahl, I am a Cessna with this call sign, I am joining the downwind leg for Runway 17, and I will land and stop. If you were going to touch the runway and take off again, you would say touch-and-go instead of full stop."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يُقال اسم المطار مرتين؟",
+   "heading_en": "Why is the airport name said twice?",
+   "text": "لأن مطارات متجاورة تتقاسم أحياناً التردد نفسه، فتسمع طائرات حول مدرج لا علاقة لك به. الاسم في البداية يقول للسامع: هذا يخصك. والاسم في النهاية لمن التقط نصف الجملة فقط، أو كان مشغولاً عند بدايتها.\n\nوقل رقم المدرج، ولا تقل «المدرج المستعمل». فمن وصل الآن لا يعرف أي مدرج تستعملون، ومن الرقم وجهة الدائرة يعرف أين يجد الضلع الموازي (Downwind leg).",
+   "text_en": "Because neighbouring airports sometimes share the same frequency, so you hear aircraft around a runway that has nothing to do with you. The name at the beginning tells the listener: this concerns you. The name at the end is for whoever caught only half of the sentence, or was busy when it began.\n\nAnd say the number of the runway, never \"the active runway\". Someone who has just arrived does not know which one you are using, and from the number and the pattern side he knows where to find the downwind leg."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "call_draws_map",
+   "caption": "خمس قطع ترسم مكانك في ذهن من يسمعك",
+   "caption_en": "Five pieces draw your place in the listener's mind",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "ثلاثة مطارات على التردد نفسه. تقول الاسم أولاً، فيعرف السامع أن الكلام يخص Sahl.",
+     "text_en": "Three airports on the same frequency. You say the name first, so the listener knows that the call is about Sahl."
+    },
+    {
+     "at": 0.15,
+     "show": 0.28,
+     "text": "تقول من أنت. يعرف الآن أي طائرة، لكنها قد تكون في أي مكان حول المطار.",
+     "text_en": "You say who you are. Now he knows which aircraft, but it could be anywhere around the airport."
+    },
+    {
+     "at": 0.31,
+     "show": 0.43,
+     "text": "تقول أين أنت. بقي احتمالان، لأن الدائرة يسارية، فلكل اتجاه من المدرج ضلع موازٍ على جهة.",
+     "text_en": "You say where you are. Two possibilities remain: the pattern is left-hand, so each direction of the runway has its downwind leg on its own side."
+    },
+    {
+     "at": 0.46,
+     "show": 0.58,
+     "text": "رقم المدرج يحذف واحداً منهما. الآن ينظر الجميع إلى مكان واحد.",
+     "text_en": "The number of the runway removes one of them. Now everyone looks at one place."
+    },
+    {
+     "at": 0.61,
+     "show": 0.75,
+     "text": "وتقول ماذا ستفعل: هبوط وتوقف. يعرفون خطوتك التالية، ثم تكرر اسم المطار.",
+     "text_en": "And you say what you will do: land and stop. They know your next step, and then you repeat the airport name."
+    },
+    {
+     "at": 0.81,
+     "show": 0.96,
+     "text": "أما هذه العبارة فلا تقول شيئاً: لا مطار ولا طائرة ولا مكان. لا تستعملها أبداً.",
+     "text_en": "But this phrase says nothing: no airport, no aircraft, no place. Never use it."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "متى تعلن؟ (ممارسة FAA)",
+   "title_en": "When do you announce? (FAA practice)",
+   "items": [
+    "قادماً: على بعد {{fact:ctaf.call_distance}}، بمكانك وارتفاعك ونيتك. واستمع من الآن حتى تهبط.",
+    "عند دخول الضلع الموازي، ثم الأساسي، ثم النهائي.",
+    "بعد الخروج من المدرج: clear of runway one seven، ثم اسم المطار.",
+    "مغادراً: قبل أن تدرج، بمكانك والمدرج الذي تقصده.",
+    "قبل أن تدخل المدرج للإقلاع، مع جهة خروجك. واستمع حتى تبتعد {{fact:ctaf.call_distance}}."
+   ],
+   "items_en": [
+    "Arriving: {{fact:ctaf.call_distance}} out, with your position, altitude and intention. And keep listening from now until you land.",
+    "Entering the downwind leg, then base, then final.",
+    "After leaving the runway: clear of runway one seven, and then the airport name.",
+    "Departing: before you taxi, with your position and the runway you are going to.",
+    "Before you enter the runway for takeoff, with the direction in which you will leave. And listen until you are {{fact:ctaf.call_distance}} away."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "عبارة لا تُقال أبداً",
+   "title_en": "A phrase that is never used",
+   "text": "«Traffic in the area, please advise» معناها: يا من في المنطقة، أخبروني عن أنفسكم. تطلب من الجميع أن يتكلموا معاً على تردد واحد، ولا تعطي أحداً أي معلومة عنك. يقول دليل FAA صراحة إنها لا تُستعمل في أي ظرف. استمع أولاً، ثم أعلن مكانك أنت.",
+   "text_en": "\"Traffic in the area, please advise\" asks everybody to talk at the same time on one frequency, and gives nobody any information about you. The FAA manual says plainly that it should not be used under any condition. Listen first, and then announce your own position."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض التردد، ولوحة الصوت، وزر الإرسال",
+   "label_en": "Show in the cockpit: the frequency knob, the audio panel and the transmit button",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "audio_panel",
+    "mic_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "قبل النداء الأول تأكد من ثلاثة: التردد الصحيح في الخانة النشطة، ولوحة الصوت (Audio panel) تختار الجهاز نفسه للإرسال، ومستوى الصوت مسموع. الخطأ الشائع أن تتكلم جيداً على تردد لا يسمعك عليه أحد. أما مفتاح الإرسال (PTT) فعلى مقبض عجلة القيادة: اضغط، ثم تكلم، ثم ارفع إصبعك.",
+   "text_en": "Before the first call check three things: the right frequency in the active field, the audio panel selecting the same radio for transmitting, and a volume that you can hear. The common mistake is to speak well on a frequency where nobody hears you. The transmit button (PTT) is on the grip of the control wheel: press, then speak, then lift your finger."
+  },
+  {
+   "type": "check",
+   "q_ar": "سمعت: Sahl traffic, Cessna Zero One Two Alfa, clear of runway one seven, Sahl. ماذا تفهم؟",
+   "q_en": "You hear: Sahl traffic, Cessna Zero One Two Alfa, clear of runway one seven, Sahl. What do you understand?",
+   "a_ar": "هذه الطائرة هبطت وخرجت من المدرج 17 في Sahl. لكنه لا يعني أن المدرج فارغ من غيرها، فانظر بعينك.",
+   "a_en": "That aircraft has landed and left Runway 17 at Sahl. It does not mean that the runway is free of others, so look with your own eyes."
+  },
+  {
+   "type": "text",
+   "heading": "الإعلان لا يعطيك حقاً",
+   "heading_en": "A call gives you no right",
+   "text": "أعلنت أنك في الاقتراب النهائي، فهل صار المدرج لك؟ لا. النداء خبر، والأولوية تحددها القواعد (راجع الدرس P009). وقد تكون في الجو طائرة بلا راديو، أو طيار على تردد آخر. ومن يأتي مباشرة إلى النهائي من بعيد بلا دخول الدائرة لا يسبق من هم فيها.\n\nفالإعلان يقول للناس أين ينظرون، والعين هي التي تتأكد.",
+   "text_en": "You announced that you are on final, so is the runway now yours? No. The call is news, and priority is set by the rules (see P009). There may be an aircraft in the air without a radio, or a pilot on another frequency. And one who comes straight in to final from far away, without joining the pattern, does not go ahead of those who are in it.\n\nSo the call tells people where to look, and it is the eye that makes sure."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "قصة طويلة تحجب التردد عن غيرك. ونداء بلا اسم مطار، فلا يعرف أحد أين أنت. وأن تعلن «الضلع الأساسي» وأنت لم تنعطف بعد. وأن تضغط الزر فوق صوت غيرك: يتشوش الصوت على الجميع، وقد لا يُفهم أيٌّ منكما. وأن تصمت لأنك تخجل من لهجتك: جملة بسيطة ناقصة أنفع من الصمت.",
+   "text_en": "A long story that blocks the frequency for others. A call without an airport name, so that nobody knows where you are. Announcing \"base\" before you have turned. Pressing the button over someone else's voice: the sound is garbled for everyone, and perhaps neither of you is understood. And staying silent because you are shy about your accent: a simple, incomplete sentence is more useful than silence."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المطار، من أنت، أين أنت، المدرج وماذا ستفعل، المطار. قلها عند كل نقطة معروفة، قصيرة وواضحة، واستمع أكثر مما تتكلم. هذه ممارسة FAA، وفي دول أخرى تختلف الكلمات والمسافات، فخذها من مدربك ومن دليل معلومات الطيران في بلدك.",
+   "text_en": "The airport, who you are, where you are, the runway and what you will do, the airport. Say it at every known point, short and clear, and listen more than you speak. This is FAA practice. In other countries the words and distances differ, so take them from your instructor and from the aeronautical information publication of your country."
+  }
+ ],
+ "key_terms": [
+  "ctaf",
+  "unicom",
+  "downwind_leg",
+  "base_leg",
+  "final_approach",
+  "active_frequency",
+  "push_to_talk",
+  "traffic_pattern"
+ ],
+ "facts_used": [
+  "ctaf.call_distance"
+ ],
+ "parts": [],
+ "cockpit": [
+  "com_knob",
+  "audio_panel",
+  "mic_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الترتيب الصحيح لنداء ذاتي؟",
+   "q_en": "What is the right order of a self-announce call?",
+   "choices_ar": [
+    "من أنت، المطار، ماذا تريد",
+    "المطار، من أنت، أين أنت، المدرج والنية، المطار",
+    "أين أنت، المدرج، من أنت",
+    "المدرج، المطار، شكراً"
+   ],
+   "choices_en": [
+    "Who you are, the airport, what you want",
+    "The airport, who you are, where you are, the runway and intention, the airport",
+    "Where you are, the runway, who you are",
+    "The runway, the airport, thank you"
+   ],
+   "answer": 1,
+   "explain_ar": "اسم المطار في البداية والنهاية، وبينهما من وأين وماذا.",
+   "explain_en": "The airport name at the beginning and the end, and between them who, where and what."
+  },
+  {
+   "q_ar": "لماذا تذكر رقم المدرج ولا تقول «المدرج المستعمل»؟",
+   "q_en": "Why do you give the runway number and not say \"the active runway\"?",
+   "choices_ar": [
+    "لأن الرقم أقصر",
+    "لأن البرج يطلبه",
+    "لأن المدرج يتغير كل ساعة",
+    "لأن السامع يعرف منه أين يبحث عنك"
+   ],
+   "choices_en": [
+    "Because the number is shorter",
+    "Because the tower asks for it",
+    "Because the runway changes every hour",
+    "Because it tells the listener where to look for you"
+   ],
+   "answer": 3,
+   "explain_ar": "من وصل الآن لا يعرف أي مدرج تستعملون. الرقم يحدد مكان الدائرة كلها.",
+   "explain_en": "Someone who has just arrived does not know which runway you are using. The number fixes the place of the whole pattern."
+  },
+  {
+   "q_ar": "أي جملة لا تُستعمل أبداً على التردد المشترك؟",
+   "q_en": "Which sentence is never used on the common frequency?",
+   "choices_ar": [
+    "Traffic in the area, please advise",
+    "Sahl traffic, clear of runway one seven, Sahl",
+    "Sahl traffic, entering base runway one seven, Sahl",
+    "Sahl traffic, taxiing to runway one seven, Sahl"
+   ],
+   "choices_en": [
+    "Traffic in the area, please advise",
+    "Sahl traffic, clear of runway one seven, Sahl",
+    "Sahl traffic, entering base runway one seven, Sahl",
+    "Sahl traffic, taxiing to runway one seven, Sahl"
+   ],
+   "answer": 0,
+   "explain_ar": "لا تعطي معلومة، وتدعو الجميع للكلام معاً.",
+   "explain_en": "It gives no information, and invites everyone to speak at once."
+  },
+  {
+   "q_ar": "أعلنت أنك تدخل الاقتراب النهائي، ثم رأيت طائرة على المدرج لم تتكلم. ماذا تفعل؟",
+   "q_en": "You announced that you are on final, and then you see an aircraft on the runway that said nothing. What do you do?",
+   "choices_ar": [
+    "أهبط، فقد أعلنت",
+    "أطلب منها أن تخرج وأتابع",
+    "أعيد المحاولة، وأعلن ذلك",
+    "أهبط بجانبها"
+   ],
+   "choices_en": [
+    "I land, because I announced",
+    "I ask it to leave and continue",
+    "I go around, and announce it",
+    "I land beside it"
+   ],
+   "answer": 2,
+   "explain_ar": "النداء خبر، وليس حقاً في المدرج. قد لا يكون لديها راديو.",
+   "explain_en": "A call is news, not a right to the runway. The other aircraft may have no radio."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-1-9, Traffic Advisory Practices at Airports Without Operating Control Towers, pp. 4-1-3 to 4-1-8, with Table 4-1-1, p. 4-1-4, and the recommended broadcasts of 4-1-9g8, p. 4-1-7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 8, Safety Considerations, pp. 8-5 to 8-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, GMA 1347 audio panel, p. 7-63; microphone and push-to-talk switches, pp. 7-67 to 7-68; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القادم يبدأ الإعلان على بعد {{fact:ctaf.call_distance}}، والمغادر يستمع حتى يبلغها.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

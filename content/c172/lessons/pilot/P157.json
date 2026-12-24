@@ -1,0 +1,285 @@
+{
+ "id": "P157",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 157,
+ "title_ar": "منارة المطار وأضواء المدرج",
+ "title_en": "Airport beacon and runway lights",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يميز منارة المطار المدني عن غيرها من أضواء الليل.",
+  "أن يقرأ ألوان أضواء المدرج من الاقتراب حتى التوقف.",
+  "أن يشرح لماذا يرى طياران اللون نفسه مختلفاً عند طرف المدرج.",
+  "أن يفرّق ليلاً بين المدرج والممر."
+ ],
+ "objectives_en": [
+  "To tell the beacon of a civil airport from other lights at night.",
+  "To read the colours of the runway lights from the approach to the stop.",
+  "To explain why two pilots see different colours at the same runway end.",
+  "To tell a runway from a taxiway at night."
+ ],
+ "summary_ar": "كيف تجد المطار ليلاً وتقرأ مدرجه من ألوان مصابيحه؟ منارة بيضاء وخضراء، وصفّان أبيضان، وبداية خضراء، ونهاية حمراء، وممرات زرقاء. والمصباح عند الطرف له وجهان.",
+ "summary_en": "How do you find an airport at night and read its runway from the colours of its lamps? A white and green beacon, two white rows, a green beginning, a red end and blue taxiways. And the lamp at the end has two faces.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "نهاراً تبحث عن المدرج بشكله. ليلاً يختفي الإسفلت كله، ولا يبقى إلا نقاط ضوء وسط آلاف النقاط الأخرى من المدينة. فكيف تجد المطار؟ وكيف تعرف أين يبدأ المدرج وأين ينتهي، وأنت لا ترى السطح نفسه؟\n\nالجواب في الألوان. عدّد الدرس P062 هذه الأضواء، وهنا تقرؤها بالترتيب الذي تقابله في رحلة حقيقية: من بعيد، ثم في الاقتراب، ثم على الأرض.",
+   "text_en": "By day you look for a runway by its shape. At night all of the asphalt disappears, and only points of light remain among the thousands of other points of the city. So how do you find the airport? And how do you know where the runway begins and ends when you cannot see its surface?\n\nThe answer is in the colours. Lesson P062 listed these lights. Here you read them in the order in which you meet them on a real flight: from far away, then on the approach, then on the ground."
+  },
+  {
+   "type": "text",
+   "heading": "من بعيد: المنارة",
+   "heading_en": "From far away: the beacon",
+   "text": "منارة المطار (Airport beacon) مصباح قوي يدور فوق برج، فتراه يومض على فترات منتظمة. المطار المدني البري المضاء يومض أبيض ثم أخضر بالتناوب. وإذا رأيت ومضتين بيضاوين سريعتين ثم خضراء فهذا مطار عسكري، ولست ذاهباً إليه. والأبيض مع الأصفر لمطار مائي.\n\nومطار داخل مدينة أصعب من مطار في الريف، لأن أضواءه تذوب بين أضواء الشوارع. لذلك احفظ من الخريطة موقعه من المدينة، ثم طِر نحو المنارة حتى يظهر شكل المدرج.",
+   "text_en": "An airport beacon is a strong lamp that turns on top of a tower, so you see it flash at regular intervals. A lighted civil land airport flashes white and green in turn. If you see two quick white flashes and then a green one, that is a military airport, and not where you are going. White with yellow is for a water airport.\n\nAn airport inside a city is harder to find than one in the country, because its lights melt into the street lights. So learn from the chart where it lies in relation to the city, and then fly toward the beacon until the shape of the runway appears."
+  },
+  {
+   "type": "text",
+   "heading": "في الاقتراب: صفّان ثم خطّان",
+   "heading_en": "On the approach: two rows, then two lines",
+   "text": "أول ما يتشكل أمامك صفّان متوازيان من الأضواء البيضاء: حافتا المدرج (Runway edge lights). اجعل طائرتك في منتصف المسافة بينهما، فأنت على خط الوسط.\n\nثم يظهر خط أخضر بالعرض قريب منك: هنا يبدأ المدرج. وخط أحمر بالعرض بعيد: هناك ينتهي. وعلى المدارج المجهزة للاقتراب الآلي (Instrument runways) يتحول الجزء الأخير من الصفّين من الأبيض إلى الأصفر، ليقول لك وأنت تتدحرج: بقي القليل، فخفف سرعتك.",
+   "text_en": "The first thing to take shape ahead of you is two parallel rows of white lights: the runway edge lights. Put your aircraft midway between them, and you are on the centreline.\n\nThen a green line appears across, near you: here the runway begins. And a red line across, far away: there it ends. On instrument runways the last part of the two rows changes from white to yellow, to tell you while you roll: little is left, so slow down."
+  },
+  {
+   "type": "text",
+   "heading": "مصباح واحد بوجهين",
+   "heading_en": "One lamp with two faces",
+   "text": "هل يوضع صف أخضر وصف أحمر عند كل طرف؟ لا، بل هو الصف نفسه. كل مصباح عند طرف المدرج يرسل ضوءاً أخضر إلى الخارج، نحو القادم للهبوط، وضوءاً أحمر إلى الداخل، نحو من يتدحرج على المدرج.\n\nوبذلك يصح المعنى دائماً مهما كانت جهتك: الأخضر أمامك يعني «ابدأ من هنا»، والأحمر أمامك يعني «لا مدرج بعد هنا». وعندما يتغير اتجاه الريح وتهبط الطائرات من الطرف الآخر لا يحتاج أحد إلى تبديل شيء.",
+   "text_en": "Is there a green row and a red row at each end? No, it is the same row. Each lamp at the runway end sends green light outward, toward an aircraft coming in to land, and red light inward, toward one rolling on the runway.\n\nSo the meaning is always right, whichever side you are on: green ahead of you means \"begin here\", and red ahead of you means \"no runway beyond this\". When the wind changes and aircraft land from the other end, nobody needs to change anything."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "night_lamp_faces",
+   "caption": "من وميض المنارة إلى الممر الأزرق",
+   "caption_en": "From the flash of the beacon to the blue taxiway",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.115,
+     "text": "أضواء المدينة كثيرة، لكن واحداً منها يومض أبيض ثم أخضر: هنا المطار.",
+     "text_en": "The city has many lights, but one of them flashes white and then green: the airport is here."
+    },
+    {
+     "at": 0.16,
+     "show": 0.27,
+     "text": "تطير نحو المنارة حتى يظهر صفّان أبيضان متوازيان. المدرج بينهما.",
+     "text_en": "You fly toward the beacon until two parallel white rows appear. The runway lies between them."
+    },
+    {
+     "at": 0.31,
+     "show": 0.43,
+     "text": "الخط الأخضر القريب بداية المدرج، والخط الأحمر البعيد نهايته.",
+     "text_en": "The green line near you is the beginning of the runway, and the red line far away is its end."
+    },
+    {
+     "at": 0.48,
+     "show": 0.6,
+     "text": "تتدحرج بعد الهبوط. الجانبان صارا أصفرين، لأنه مدرج مجهز للاقتراب الآلي: النهاية قريبة.",
+     "text_en": "You roll out after landing. The sides have turned yellow, because this is an instrument runway: the end is near."
+    },
+    {
+     "at": 0.66,
+     "show": 0.79,
+     "text": "والآن من فوق: المصباح نفسه أحمر لمن يتدحرج نحوه، وأخضر لمن يأتي في وقت آخر من الجهة المقابلة.",
+     "text_en": "Now from above: the same lamp is red for the one rolling toward it, and green for one that arrives at another time from the opposite side."
+    },
+    {
+     "at": 0.84,
+     "show": 0.97,
+     "text": "تخرج بين مصابيح زرقاء: هذا ممر، والخط الأخضر وسطه إن وُجد.",
+     "text_en": "You turn off between blue lamps: this is a taxiway, and the green line is its centre, where there is one."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على الأرض: الأزرق",
+   "heading_en": "On the ground: blue",
+   "text": "حين ترى مصابيح زرقاء على الجانبين فأنت على ممر، ولست على مدرج. وبعض المطارات تضيف خطاً أخضر في وسط الممر تتبعه العجلة الأمامية. وقد تجد أضواء صفراء تومض عند جانبي الممر، وتُسمى أضواء حراسة المدرج (Runway guard lights): أنت تقترب من مدرج، فاستعد للوقوف قبل الخطوط الأربعة التي في الدرس P156. وصف أحمر مضاء بعرض الممر حاجز توقف (Stop bar)، ولا يُعبر أبداً ما دام مضاءً.",
+   "text_en": "When you see blue lamps on both sides you are on a taxiway, not on a runway. Some airports add a green line along the middle of the taxiway, which the nose wheel follows. You may find yellow lamps flashing at the sides of the taxiway, called runway guard lights: you are coming to a runway, so get ready to stop before the four lines of lesson P156. A lit red row across the taxiway is a stop bar, and it is never crossed while it is lit."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفاتيح الأضواء، وزر الإرسال الذي يشغّل أضواء بعض المطارات",
+   "label_en": "Show in the cockpit: the light switches, and the transmit button that turns on the lights of some airports",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches",
+    "mic_switch"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ضوءا الهبوط والدرج، والضوء الأحمر الوامض أعلى الذيل",
+   "label_en": "Show on the aircraft: the landing and taxi lights, and the flashing red beacon on top of the tail",
+   "parts": [
+    "landing_taxi_lights",
+    "beacon_light"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "كلمة واحدة ومصباحان",
+   "title_en": "One word, two lamps",
+   "text": "مفتاح BEACON في 172S يشغّل الضوء الأحمر الوامض أعلى الذيل، ولا علاقة له بمنارة المطار. الأول يقول «احذروا طائرتي»، والثاني يقول «المطار هنا». أما ضوء الهبوط في الجناح الأيسر فلا يكشف لك المدرج إلا وأنت قريب منه، فلا تنتظره كي تعرف مكانك.",
+   "text_en": "The BEACON switch of the 172S lights the flashing red lamp on top of the tail, and it has nothing to do with the airport beacon. The first says \"look out for my aircraft\", the second says \"the airport is here\". The landing light in the left wing shows you the runway only when you are close to it, so do not wait for it to know where you are."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "أضواء قد لا تكون مضاءة",
+   "title_en": "Lights that may not be on",
+   "text": "في مطارات بلا برج تبقى الأضواء مطفأة حتى يشغّلها الطيار بزر الإرسال على تردد منشور، ثم تنطفئ وحدها بعد {{fact:pcl.on_duration}}. طريقة الضغط في الدرس P062. أعد تشغيلها قبل الاقتراب النهائي حتى لو رأيتها مضاءة، فلا تعرف كم بقي لها. وقبل الرحلة تأكد من النوتام (NOTAM) أن الأضواء تعمل.",
+   "text_en": "At airports without a tower the lights stay off until a pilot turns them on with the transmit button on a published frequency, and then they go out by themselves after {{fact:pcl.on_duration}}. How to press is in lesson P062. Turn them on again before final approach even if you see them lit, because you do not know how much time they have left. And before the flight, check in the NOTAMs that the lights are working."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت تتدحرج بعد الهبوط، فتحوّلت الأضواء على الجانبين من الأبيض إلى الأصفر، وأمامك خط أحمر. ماذا يقول لك ذلك؟",
+   "q_en": "You are rolling out after landing. The lights on both sides have changed from white to yellow, and a red line is ahead. What does this tell you?",
+   "a_ar": "أنت في الجزء الأخير من المدرج، والأحمر نهايته. خفف السرعة واخرج عند ممر مناسب.",
+   "a_en": "You are in the last part of the runway, and the red line is its end. Slow down and leave at a suitable taxiway."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن ترى شارعاً مستقيماً بمصابيحه فتظنه مدرجاً: الشارع ليس له خط أخضر ولا أحمر. وأن تتبع أضواء المدينة وتنسى أن تبحث عن وميض المنارة. وأن تصطفّ للإقلاع بين صفّين أزرقين: هذا ممر. وأن تنزل منخفضاً لأن الظلام خدعك، وعن هذا الوهم يتحدث الدرس P093.",
+   "text_en": "Seeing a straight street with its lamps and taking it for a runway: a street has neither a green line nor a red one. Following the city lights and forgetting to look for the flash of the beacon. Lining up for takeoff between two blue rows: that is a taxiway. And coming in low because the darkness deceived you, an illusion that lesson P093 deals with."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أبيض وأخضر يومضان: المطار. صفّان أبيضان: حافتا المدرج. أخضر بالعرض: بدايته. أصفر على الجانبين: اقتربت النهاية. أحمر بالعرض: انتهى. أزرق: ممر. هذه ألوان النظام الأمريكي، وقد تختلف تفاصيلها في بلدك، فراجع دليل المطارات المحلي مع مدربك قبل أول رحلة ليلية.",
+   "text_en": "Flashing white and green: the airport. Two white rows: the edges of the runway. Green across: its beginning. Yellow on both sides: the end is near. Red across: it is over. Blue: taxiway. These are the colours of the United States system. Details may differ in your country, so go through the local airport directory with your instructor before your first night flight."
+  }
+ ],
+ "key_terms": [
+  "airport_beacon",
+  "pilot_controlled_lighting",
+  "final_approach",
+  "notam",
+  "push_to_talk",
+  "holding_position_marking"
+ ],
+ "facts_used": [
+  "pcl.on_duration"
+ ],
+ "parts": [
+  "landing_taxi_lights",
+  "beacon_light"
+ ],
+ "cockpit": [
+  "electrical_switches",
+  "mic_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ليلاً ترى مصباحاً يومض أبيض ثم أخضر بالتناوب. ما هذا؟",
+   "q_en": "At night you see a lamp that flashes white and green in turn. What is it?",
+   "choices_ar": [
+    "مدرج مغلق",
+    "برج اتصالات",
+    "مطار مائي",
+    "مطار مدني بري مضاء"
+   ],
+   "choices_en": [
+    "A closed runway",
+    "A radio mast",
+    "A water airport",
+    "A lighted civil land airport"
+   ],
+   "answer": 3,
+   "explain_ar": "الأبيض والأصفر للمطار المائي، وومضتان بيضاوان سريعتان للعسكري.",
+   "explain_en": "White and yellow is for a water airport, and two quick white flashes for a military one."
+  },
+  {
+   "q_ar": "ما لون المصابيح التي ترسم حافتي الممر؟",
+   "q_en": "What colour are the lamps that outline the edges of a taxiway?",
+   "choices_ar": [
+    "أبيض",
+    "أزرق",
+    "أحمر",
+    "أصفر"
+   ],
+   "choices_en": [
+    "White",
+    "Blue",
+    "Red",
+    "Yellow"
+   ],
+   "answer": 1,
+   "explain_ar": "الأبيض لحافتي المدرج. لا تقلع أبداً بين صفّين أزرقين.",
+   "explain_en": "White is for the runway edges. Never take off between two blue rows."
+  },
+  {
+   "q_ar": "لماذا يرى القادم للهبوط صفاً أخضر، ويرى المتدحرج نحو الطرف نفسه صفاً أحمر؟",
+   "q_en": "Why does an arriving aircraft see a green row, while one rolling toward the same end sees a red row?",
+   "choices_ar": [
+    "لأن المراقب يبدّل اللون",
+    "لأن الضباب يغيّر اللون",
+    "لأن المصباح نفسه أخضر إلى الخارج وأحمر إلى الداخل",
+    "لأنهما مدرجان مختلفان"
+   ],
+   "choices_en": [
+    "Because the controller changes the colour",
+    "Because fog changes the colour",
+    "Because the same lamp is green outward and red inward",
+    "Because they are two different runways"
+   ],
+   "answer": 2,
+   "explain_ar": "لكل مصباح وجهان، فيصح المعنى من كل جهة.",
+   "explain_en": "Each lamp has two faces, so the meaning is right from either side."
+  },
+  {
+   "q_ar": "ترى أضواء المدرج مضاءة في مطار بلا برج وأنت تدخل الاقتراب النهائي. ماذا تفعل؟",
+   "q_en": "You see the runway lights on at an airport without a tower as you enter final approach. What do you do?",
+   "choices_ar": [
+    "أعيد تشغيلها بزر الإرسال، فقد تنطفئ بعد قليل",
+    "لا شيء، فستبقى مضاءة طوال الليل",
+    "أطفئ ضوء الهبوط",
+    "أطلب من البرج أن يزيدها"
+   ],
+   "choices_en": [
+    "I turn them on again with the transmit button, because they may soon go out",
+    "Nothing, they stay on all night",
+    "I switch off the landing light",
+    "I ask the tower to turn them up"
+   ],
+   "answer": 0,
+   "explain_ar": "المؤقت يبدأ من آخر تشغيل، ولا تعرف متى كان.",
+   "explain_en": "The timer runs from the last activation, and you do not know when that was."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "2-1-4, Runway Edge Light Systems, p. 2-1-6; 2-1-8, Pilot Control of Airport Lighting, pp. 2-1-11 to 2-1-14; 2-1-9, Airport/Heliport Beacons, p. 2-1-15; 2-1-10, Taxiway Lights, pp. 2-1-15 to 2-1-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Airport and Navigation Lighting Aids, pp. 11-6 to 11-7; Approaches and Landings, p. 11-10"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Airport Beacon, p. 14-16; Runway Lighting and Airport Lighting Control, pp. 14-17 to 14-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exterior Lighting, p. 7-54; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
