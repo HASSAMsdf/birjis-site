@@ -69,6 +69,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "chart_to_runway",
+   "caption": "من خانة في الجدول إلى مسافة على المدرج",
+   "caption_en": "From one cell of the chart to a distance on the runway",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.185,
+     "text": "تدخل الجدول بالحرارة والارتفاع الضغطي. وقعت قيمتك بين صفين؟ خذ الأسوأ: الارتفاع الأعلى.",
+     "text_en": "You enter the chart with the temperature and the pressure altitude. Your value falls between two rows? Take the worse one: the higher altitude."
+    },
+    {
+     "at": 0.2,
+     "show": 0.425,
+     "text": "في الخانة رقمان: الدرج على الأرض، والمسافة الكلية حتى تجاوز العائق المرجعي. كلاهما لمدرج معبّد مستوٍ جاف بلا ريح.",
+     "text_en": "The cell holds two numbers: the ground roll, and the total distance to clear the reference obstacle. Both are for a paved, level, dry runway with no wind."
+    },
+    {
+     "at": 0.45,
+     "show": 0.6,
+     "text": "مدرجك عشبي، والعشب يبطئ التسارع: تطبّق تصحيح الملاحظة كما هو مكتوب، فتطول المسافتان.",
+     "text_en": "Your runway is grass, and grass slows the acceleration: you apply the correction in the note exactly as written, and both distances get longer."
+    },
+    {
+     "at": 0.62,
+     "show": 0.76,
+     "text": "تضيف هامش أمان، ثم تقارن بطول المدرج المتاح وبالعوائق بعد نهايته.",
+     "text_en": "You add a safety margin, then compare with the available runway length and the obstacles beyond its end."
+    },
+    {
+     "at": 0.77,
+     "text": "وتحدد نقطة إلغاء: إن لم تبلغ السرعة المتوقعة عندها فأغلق الخانق وتوقف ما دام في المدرج متسع.",
+     "text_en": "And you pick an abort point: if you have not reached the expected speed there, close the throttle and stop while there is still runway left."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "crosswind_components",
    "caption": "تُحلَّل الريح إلى مكوّن أمامي يقصّر مسافة الإقلاع، ومكوّن مستعرض يتطلب تصحيحاً بأدوات التحكم.",

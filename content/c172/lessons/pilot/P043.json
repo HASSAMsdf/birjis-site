@@ -72,6 +72,44 @@
    "text_en": "Endurance is the longest time you can stay in the air on the available fuel, and it is achieved at low power. Range is the longest distance you can cover, and it is achieved at a speed slightly higher than the maximum endurance speed.\n\nWind does not change endurance, because the engine burns fuel at the same rate whatever the wind. But it does change range, because distance is covered at the groundspeed. With a strong headwind the flight time can get much longer, eating up the reserve you thought was enough."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "headwind_fuel",
+   "caption": "الريح لا تغيّر كم ساعة تطير، بل كم تقطع",
+   "caption_en": "Wind does not change how long you can fly, but how far you get",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "خطة وقود واحدة لرحلتين: التشغيل والصعود، ثم الطيران المستوي، ثم الاحتياطي الذي لا يُمس.",
+     "text_en": "One fuel plan for two flights: start and climb, then the cruise, then the reserve that is not to be touched."
+    },
+    {
+     "at": 0.18,
+     "show": 0.42,
+     "text": "تطيران معاً. المحركان يحرقان بالمعدل نفسه فينزل الوقود فيهما سوياً، لكن الريح الأمامية تنقص السرعة الأرضية فتتأخر الثانية عن نقاط المراجعة.",
+     "text_en": "They fly together. Both engines burn at the same rate, so the fuel in both goes down equally, but the headwind lowers the groundspeed and the second one falls behind at the checkpoints."
+    },
+    {
+     "at": 0.44,
+     "show": 0.585,
+     "text": "وصلت الأولى واحتياطيها كامل. في اللحظة نفسها عند الثانية الوقود نفسه، وما زالت بعيدة: التحمّل واحد والمدى أقصر.",
+     "text_en": "The first has arrived with its reserve whole. At the same moment the second has the same fuel and is still far away: the endurance is the same, the range is shorter."
+    },
+    {
+     "at": 0.6,
+     "show": 0.765,
+     "text": "إن واصلت إلى الوجهة أكل الزمن الزائد احتياطيها.",
+     "text_en": "If it goes on to the destination, the extra time eats up its reserve."
+    },
+    {
+     "at": 0.79,
+     "text": "القرار الصحيح عند نقطة المراجعة المتأخرة: تعيد الحساب، وتحوّل مبكراً إلى مطار قريب، فتهبط والاحتياطي كامل.",
+     "text_en": "The right decision at the late checkpoint: you recalculate and divert early to a nearby airport, and you land with the reserve whole."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "wind_triangle",
    "caption": "مثلث الريح: السرعة الحقيقية والريح تعطيان السرعة الأرضية التي تحدد زمن كل جزء من الرحلة ووقوده.",

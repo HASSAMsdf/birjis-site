@@ -52,6 +52,44 @@
    "text_en": "In the Information Manual for the 172S, the maximum demonstrated crosswind velocity is {{fact:wind.max_demo_xwind}}. It means that test pilots took off and landed in this crosswind during certification without requiring exceptional piloting skill.\n\nThis value is not an operating limit in the legal sense. But it does not mean the airplane can easily handle more than that, nor that you yourself can land in it. It is a value tested by professional pilots under known conditions. Your personal limit must be lower than it until you have trained up to it with an instructor."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "crosswind_sine",
+   "caption": "كيف يكبر المكوّن المستعرض حين تبتعد الريح عن المقدمة؟",
+   "caption_en": "How does the crosswind component grow as the wind moves away from the nose?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "الريح على طول المدرج: كلها مكوّن أمامي، والمكوّن المستعرض صفر.",
+     "text_en": "The wind is along the runway: all of it is headwind, and the crosswind component is zero."
+    },
+    {
+     "at": 0.15,
+     "show": 0.37,
+     "text": "تبتعد الريح عن المقدمة، فيقفز المكوّن المستعرض: عند ثلث الطريق إلى العمودية صار نصف سرعة الريح.",
+     "text_en": "The wind moves away from the nose and the crosswind component jumps: a third of the way to perpendicular, it is already half the wind speed."
+    },
+    {
+     "at": 0.39,
+     "show": 0.57,
+     "text": "ثم يتباطأ نموه، وعند العمودية تصير الريح كلها مستعرضة. هكذا يتبع جيب الزاوية.",
+     "text_en": "Then it grows more slowly, and at perpendicular the whole wind is crosswind. This is how it follows the sine of the angle."
+    },
+    {
+     "at": 0.59,
+     "show": 0.74,
+     "text": "هبّة ترفع المكوّن فوق حدك الشخصي، مع أنه ما زال تحت القيمة المُثبتة {{fact:wind.max_demo_xwind}}. تلك قيمة اختبار، وليست وعداً لك.",
+     "text_en": "A gust lifts the component above your own limit, although it is still below the demonstrated value of {{fact:wind.max_demo_xwind}}. That is a test value, not a promise to you."
+    },
+    {
+     "at": 0.77,
+     "text": "تختار مدرجاً آخر يواجه الريح: الريح نفسها، لكن معظمها صار أمامياً ونزل المكوّن المستعرض تحت حدك.",
+     "text_en": "You choose another runway that faces the wind: the same wind, but now most of it is headwind, and the crosswind component is below your limit."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "على الأرض: الدرج والإقلاع",
    "heading_en": "On the ground: taxi and takeoff",
