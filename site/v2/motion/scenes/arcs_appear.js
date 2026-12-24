@@ -17,8 +17,8 @@ export default {
     const cp = 1 - S(0.3, 0.33); fade(g, cp, () => { const h = R * (0.05 + 0.2 * (v / 58) ** 2), l = R * 0.36, e = [...Array(33)].map((_, i) => { const a = i / 16 * Math.PI; return [x + Math.cos(a) * l * (1 - 0.06 * (i % 2)), y + Math.sin(a) * h]; });
       line(g, [[x - R * 1.02, y + R * 0.3], [x - R * 0.7, y + R * 0.3], [x - l, y]], C.sys, 5 * z); poly(g, e, alpha(C.sys, 0.35), C.sys, 2.4); for (let i = 0; i < 9; i++) { const u = (i / 9 + p * 9 * (v > 1 ? 1 : 0)) % 1, X = lerp(x - R, x - l, u); disc(g, X, u < 0.45 ? y + R * 0.3 : lerp(y + R * 0.3, y, (u - 0.45) / 0.55), 1.8 * z, C.ink); }
       for (let i = 0; i < 16; i++) { const a = i * 2.4 + p * 2, k = 0.42 + 0.1 * (i % 3); disc(g, x + Math.cos(a) * R * k, y + Math.sin(a) * R * k * 0.95, 1.8 * z, C.muted); }
-      if (p < 0.29) { T("كبسولة", x, y + h, { at: "b", d: 4, c: C.sys }); T("ضغط بيتو", x - R * 0.82, y + R * 0.3, { at: "b", d: 6, c: C.sys }); T("الضغط الساكن", x - R * 0.4, y - R * 0.4, { at: "t", d: 0, c: C.muted }); } });
-    if (p > 0.33 && R > 80) label(g, env.t("عقدة"), x, y + R * 0.36, { s: Math.max(11, R * 0.1), c: C.muted });
+      if (p < 0.29) { T("كبسولة", x, y + Math.max(h, R * 0.17), { at: "b", d: 4, c: C.sys }); T("ضغط بيتو", x - R * 0.82, y + R * 0.3, { at: "b", d: 6, c: C.sys }); T("الضغط الساكن", x - R * 0.46, y - R * 0.41, { at: "t", d: 0, c: C.muted }); } });
+    if (p > 0.33 && R > 80) label(g, env.t("عقدة"), x, y - R * 0.36, { s: Math.max(11, R * 0.1), c: C.muted });
     fade(g, S(0.87, 0.9), () => { const a = q(m, 1.03), b = q(m, 0.66); line(g, [a, b], C.ctrl, 4 * z, { dash: [5, 3] }); disc(g, ...b, 4.4 * z, C.ctrl); });
     line(g, [q(v, -0.16), q(v, 0.8)], C.bg, 7 * z); line(g, [q(v, -0.16), q(v, 0.8)], C.ink, 4 * z); disc(g, x, y, R * 0.075, C.ink);
     // the aircraft in the state the colour stands for

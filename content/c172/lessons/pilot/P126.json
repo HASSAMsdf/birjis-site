@@ -35,8 +35,8 @@
    "type": "text",
    "heading": "مبدأ واحد: دفعة صغيرة بذراع طويلة",
    "heading_en": "One principle: a small push on a long arm",
-   "text": "اللسان سطح صغير عند الطرف الخلفي لسطح تحكم. هو صغير، لكنه بعيد عن مفصلة السطح، فتكفي دفعة هواء صغيرة عليه لتدير السطح كله (راجع العزم في الدرس P110).\n\nالقاعدة: اللسان النازل يدفعه الهواء إلى أعلى، فيرفع معه مؤخرة السطح. واللسان المرتفع يدفع المؤخرة إلى أسفل. لذلك يتحرك لسان الموازنة (Trim tab) عكس السطح الذي يمسكه.",
-   "text_en": "A tab is a small surface at the trailing edge of a control surface. It is small, but it is far from the hinge of that surface, so a small push of the air on it is enough to turn the whole surface (see the moment in lesson P110).\n\nThe rule: the air pushes a lowered tab up, and the trailing edge of the surface goes up with it. A raised tab pushes the trailing edge down. That is why a trim tab moves opposite to the surface that it holds."
+   "text": "اللسان سطح صغير عند الطرف الخلفي لسطح تحكم. هو صغير، لكنه بعيد عن مفصلة السطح، فتكفي دفعة هواء صغيرة عليه لتدير السطح كله (راجع العزم في الدرس P106).\n\nالقاعدة: اللسان النازل يدفعه الهواء إلى أعلى، فيرفع معه مؤخرة السطح. واللسان المرتفع يدفع المؤخرة إلى أسفل. لذلك يتحرك لسان الموازنة (Trim tab) عكس السطح الذي يمسكه.",
+   "text_en": "A tab is a small surface at the trailing edge of a control surface. It is small, but it is far from the hinge of that surface, so a small push of the air on it is enough to turn the whole surface (see the moment in lesson P106).\n\nThe rule: the air pushes a lowered tab up, and the trailing edge of the surface goes up with it. A raised tab pushes the trailing edge down. That is why a trim tab moves opposite to the surface that it holds."
   },
   {
    "type": "steps",
@@ -99,8 +99,8 @@
     {
      "at": 0.88,
      "show": 1,
-     "text": "وفي 172S؟ لسان الموازنة في الأعلى، تضبطه من المقعد. ولدفة الاتجاه لسان يُثنى على الأرض.",
-     "text_en": "And in the 172S? The trim tab at the top, which you set from the seat. The rudder has a tab that is bent on the ground."
+     "text": "وفي 172S؟ لسان الموازنة في أعلى الصورة، تضبطه من المقعد. ولدفة الاتجاه لسان يُثنى على الأرض.",
+     "text_en": "And in the 172S? The trim tab at the top of the picture, which you set from the seat. The rudder has a tab that is bent on the ground."
     }
    ]
   },
@@ -108,8 +108,8 @@
    "type": "text",
    "heading": "ما الموجود في 172S؟",
    "heading_en": "What does the 172S have?",
-   "text": "اثنان فقط، بحسب كتيب المعلومات. الأول لسان موازنة على دفة الارتفاع، تحركه عجلة مركّبة عمودياً في الوسط. لفّها إلى الأمام ينزل الأنف، ولفّها إلى الخلف يرفعه. والثاني لسان في أسفل الحافة الخلفية لدفة الاتجاه، يُضبط على الأرض فقط.\n\nاستعمال العجلة في الدرس P107، وفحص اتجاه اللسان في الدرس E049. وما ينقص هنا معلومة أيضاً: لا موازنة للجنيحات من المقعد، ولا لدفة الاتجاه. فإذا احتاجت الطائرة دواسة في الصعود، فقدمك هي أداة الموازنة.",
-   "text_en": "Only two, according to the information manual. The first is a trim tab on the elevator, moved by a wheel mounted vertically in the middle. Rolling it forward lowers the nose, rolling it aft raises it. The second is a tab at the bottom of the trailing edge of the rudder, and it is set only on the ground.\n\nThe use of the wheel is in lesson P107, and the check of the tab's direction is in lesson E049. What is missing is information too: there is no trim for the ailerons from the seat, and none for the rudder. If the aircraft needs a pedal in the climb, your foot is the trim device."
+   "text": "اثنان فقط، بحسب كتيب المعلومات. الأول لسان موازنة على دفة الارتفاع، تحركه عجلة مركّبة عمودياً في الوسط. لفّها إلى الأمام ينزل الأنف، ولفّها إلى الخلف يرفعه. وإذا كان في الطائرة طيار آلي ذو محورين، فعلى المقود مفتاحان كهربائيان يحركان اللسان نفسه. والثاني لسان في أسفل الحافة الخلفية لدفة الاتجاه، يُضبط على الأرض فقط.\n\nاستعمال العجلة في الدرس P107، وفحص اتجاه اللسان في الدرس E049. وما ينقص هنا معلومة أيضاً: لا موازنة للجنيحات من المقعد، ولا لدفة الاتجاه. فإذا احتاجت الطائرة دواسة في الصعود، فقدمك هي أداة الموازنة.",
+   "text_en": "Only two, according to the information manual. The first is a trim tab on the elevator, moved by a wheel mounted vertically in the middle. Rolling it forward lowers the nose, rolling it aft raises it. If the aircraft has a two-axis autopilot, two electric switches on the control wheel move the same tab. The second is a tab at the bottom of the trailing edge of the rudder, and it is set only on the ground.\n\nThe use of the wheel is in lesson P107, and the check of the tab's direction is in lesson E049. What is missing is information too: there is no trim for the ailerons from the seat, and none for the rudder. If the aircraft needs a pedal in the climb, your foot is the trim device."
   },
   {
    "type": "show3d",
@@ -271,7 +271,7 @@
   },
   {
    "id": "IM",
-   "loc": "Section 7, Airframe, Flight Controls and Trim System, p. 7-6 (facts only)"
+   "loc": "Section 7, Airframe, Flight Controls and Trim System, p. 7-6; Section 9, Supplement 15, Manual Electric Trim switches, p. S15-10 (facts only)"
   }
  ],
  "disclaimer": true,

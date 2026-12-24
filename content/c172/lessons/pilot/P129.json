@@ -8,7 +8,7 @@
  "title_en": "Types of altitude",
  "acs": [],
  "level": "beginner",
- "duration_min": 9,
+ "duration_min": 11,
  "objectives_ar": [
   "أن تسأل عن كل ارتفاع: من أين يُقاس؟",
   "أن تفرّق بين الأنواع الخمسة وتقول لأي عمل يصلح كل واحد",
@@ -36,17 +36,17 @@
    "title": "خمسة ارتفاعات، وخمس بدايات",
    "title_en": "Five altitudes, five starting points",
    "items": [
-    "الارتفاع الحقيقي (True altitude): من سطح البحر المتوسط (MSL). الجبال والأبراج والمطارات مكتوبة على الخريطة بهذا النوع.",
-    "الارتفاع المطلق (Absolute altitude): من الأرض التي تحتك الآن (AGL). يتغير كلما تغيرت التضاريس، ومقياس الضغط لا يراه.",
+    "الارتفاع الحقيقي (True altitude): من متوسط سطح البحر (Mean sea level, MSL). الجبال والأبراج والمطارات مكتوبة على الخريطة بهذا النوع.",
+    "الارتفاع المطلق (Absolute altitude): من الأرض التي تحتك الآن (Above ground level, AGL). يتغير كلما تغيرت التضاريس، ومقياس الضغط لا يراه.",
     "الارتفاع المبين (Indicated altitude): ما تقرؤه وقد ضبطت ضغط المكان. تطير به، ويفصل بينك وبين الطائرات الأخرى.",
-    "الارتفاع الضغطي (Pressure altitude): ما تقرؤه وقد ضبطت {{fact:isa.sl_press_inhg}}. بدايته ليست البحر، بل المستوى الذي يكون الضغط عنده قياسياً.",
+    "الارتفاع الضغطي (Pressure altitude): ما تقرؤه وقد ضبطت {{fact:isa.sl_press_inhg}}. بدايته ليست البحر، بل المستوى الذي يوجد عنده هذا الضغط، واسمه مستوى الضغط القياسي (Standard datum plane).",
     "الارتفاع الكثافي (Density altitude): الارتفاع الضغطي مصحّحاً بالحرارة. لا يعرضه أي عقرب، وتحسبه أنت."
    ],
    "items_en": [
     "True altitude: from mean sea level (MSL). Mountains, towers and airports are written on the chart in this type.",
-    "Absolute altitude: from the ground that is below you now (AGL). It changes whenever the terrain changes, and a pressure altimeter does not see it.",
+    "Absolute altitude: from the ground that is below you now (above ground level, AGL). It changes whenever the terrain changes, and a pressure altimeter does not see it.",
     "Indicated altitude: what you read with the local pressure set. You fly by it, and it keeps you apart from other aircraft.",
-    "Pressure altitude: what you read with {{fact:isa.sl_press_inhg}} set. It does not start from the sea but from the level where the pressure is standard.",
+    "Pressure altitude: what you read with {{fact:isa.sl_press_inhg}} set. It does not start from the sea but from the level where this pressure is found, called the standard datum plane.",
     "Density altitude: the pressure altitude corrected for the temperature. No hand shows it; you work it out."
    ]
   },
@@ -66,14 +66,14 @@
     {
      "at": 0.14,
      "show": 0.28,
-     "text": "الحقيقي: من سطح البحر. به كُتبت أرقام الجبال والمطارات.",
-     "text_en": "True: from sea level. The numbers of mountains and airports are written in it."
+     "text": "الحقيقي: من سطح البحر. اقترب الساحل، وأرقام الجبال والمطارات عليه مكتوبة بهذا النوع.",
+     "text_en": "True: from sea level. The coast is coming, and the numbers of its mountains and airports are written in this type."
     },
     {
      "at": 0.3,
      "show": 0.43,
-     "text": "المطلق: من الأرض تحتك. تمر التلال فتقصر المسطرة، والطائرة لم تنزل.",
-     "text_en": "Absolute: from the ground below you. The hills pass and the ruler gets shorter, though the aircraft has not descended."
+     "text": "المطلق: من الأرض تحتك. يمر التل فتقصر المسطرة، والطائرة لم تنزل.",
+     "text_en": "Absolute: from the ground below you. A hill passes and the ruler gets shorter, though the aircraft has not descended."
     },
     {
      "at": 0.48,
@@ -99,15 +99,34 @@
    "type": "text",
    "heading": "المبين والحقيقي: قريبان، لا متساويان",
    "heading_en": "Indicated and true: close, not equal",
-   "text": "إذا كان الضبط صحيحاً وكان الهواء قريباً من الجو القياسي، فالمبين يساوي الحقيقي تقريباً. أما الهواء البارد فيضغط طبقات الجو إلى بعضها، فتصير أخفض مما تقرأ. والهواء الحار يباعد بينها، فتصير أعلى قليلاً. الضبط يصحّح الضغط، ولا يصحّح الحرارة.\n\nوالمطلق يحتاج إلى عمل منك: اطرح ارتفاع الأرض على الخريطة من ارتفاعك. افعل ذلك قبل أن تصل إلى التلال، لا فوقها.",
-   "text_en": "If the setting is right and the air is close to the standard atmosphere, the indicated altitude is about equal to the true one. But cold air presses the layers of the atmosphere together, so you are lower than you read. Hot air spreads them apart, so you are a little higher. The setting corrects the pressure, not the temperature.\n\nThe absolute altitude needs some work from you: subtract the height of the ground on the chart from your altitude. Do it before you reach the hills, not over them."
+   "text": "إذا كان الضبط صحيحاً وكان الهواء قريباً من الجو القياسي، فالمبين يساوي الحقيقي تقريباً. أما الهواء البارد فيضغط طبقات الجو إلى بعضها، فتصير أخفض مما تقرأ. والهواء الحار يباعد بينها، فتصير أعلى قليلاً. الضبط يصحّح الضغط، ولا يصحّح الحرارة.\n\nفلماذا نطير بالمبين إذن؟ لأن الطائرات من حولك تضبط الضغط نفسه وتطير في الهواء نفسه، فتخطئ معك الخطأ نفسه، ويبقى البعد بينكم كما هو تقريباً.\n\nوالمطلق يحتاج إلى عمل منك. مثال دليل الطيران: أرض المطار على {{fact:altex.apt}}، وتريد دائرة مطار فوقها بنحو {{fact:altex.agl}}. تجمع الاثنين وتقرّب، فتطير على قراءة {{fact:altex.ind}}. وفي الطريق افعل العكس: اطرح ارتفاع الأرض على الخريطة من ارتفاعك، قبل أن تصل إلى التلال، لا فوقها.",
+   "text_en": "If the setting is right and the air is close to the standard atmosphere, the indicated altitude is about equal to the true one. But cold air presses the layers of the atmosphere together, so you are lower than you read. Hot air spreads them apart, so you are a little higher. The setting corrects the pressure, not the temperature.\n\nThen why do we fly by the indicated altitude? Because the aircraft around you set the same pressure and fly in the same air, so they make the same error as you, and the distance between you stays about the same.\n\nThe absolute altitude needs some work from you. An example from the handbook: the airport stands at {{fact:altex.apt}}, and you want a traffic pattern about {{fact:altex.agl}} above it. You add the two and round, so you fly at a reading of {{fact:altex.ind}}. On the way do the opposite: subtract the height of the ground on the chart from your altitude, before you reach the hills, not over them."
   },
   {
    "type": "text",
    "heading": "الضغطي والكثافي: لأداء الطائرة",
    "heading_en": "Pressure and density: for the performance",
-   "text": "جداول الأداء في كتيب 172S تدخلها بالارتفاع الضغطي والحرارة. لتحصل عليه على الأرض: دوّن الضبط الحالي، ثم اضبط {{fact:isa.sl_press_inhg}}، واقرأ، ثم أعد الضبط الأول فوراً.\n\nوخذ مثال دليل الطيران: مطار ارتفاعه {{fact:altex.field}}. الحرارة القياسية هناك {{fact:altex.temp_std}}، فيكون الضغطي والكثافي متساويين. فإذا بلغت الحرارة {{fact:altex.temp_hot}} صار الكثافي {{fact:altex.da_hot}}. وإذا نزلت إلى {{fact:altex.temp_cold}} صار {{fact:altex.da_cold}} فقط. المدرج لم يتحرك، لكن الهواء فوقه تغيّر. وأثر ذلك في الإقلاع في الدرس P040.",
-   "text_en": "You enter the performance tables in the 172S handbook with the pressure altitude and the temperature. To get it on the ground: write down the present setting, then set {{fact:isa.sl_press_inhg}}, read, and set the first pressure again at once.\n\nTake the example of the handbook: an airport at {{fact:altex.field}}. The standard temperature there is {{fact:altex.temp_std}}, so the pressure and the density altitude are equal. If the temperature reaches {{fact:altex.temp_hot}}, the density altitude becomes {{fact:altex.da_hot}}. If it falls to {{fact:altex.temp_cold}}, it is only {{fact:altex.da_cold}}. The runway has not moved, but the air over it has changed. What this does to the takeoff is in lesson P040."
+   "text": "جداول الأداء في كتيب 172S تدخلها بالارتفاع الضغطي والحرارة. وبه أيضاً يحدد الكتيب أين تبدأ إفقار الخليط في الصعود: فوق {{fact:altex.lean_above}}. لتحصل عليه على الأرض: دوّن الضبط الحالي، ثم اضبط {{fact:isa.sl_press_inhg}}، واقرأ، ثم أعد الضبط الأول فوراً.\n\nوخذ مثال دليل الطيران: مطار ارتفاعه {{fact:altex.field}}. الحرارة القياسية هناك {{fact:altex.temp_std}}، فيكون الضغطي والكثافي متساويين. فإذا بلغت الحرارة {{fact:altex.temp_hot}} صار الكثافي {{fact:altex.da_hot}}. وإذا نزلت إلى {{fact:altex.temp_cold}} صار {{fact:altex.da_cold}} فقط. المدرج لم يتحرك، لكن الهواء فوقه تغيّر. وأثر ذلك في الإقلاع في الدرس P040.",
+   "text_en": "You enter the performance tables in the 172S handbook with the pressure altitude and the temperature. The handbook also uses it to say where you may begin to lean the mixture in the climb: above {{fact:altex.lean_above}}. To get it on the ground: write down the present setting, then set {{fact:isa.sl_press_inhg}}, read, and set the first pressure again at once.\n\nTake the example of the handbook: an airport at {{fact:altex.field}}. The standard temperature there is {{fact:altex.temp_std}}, so the pressure and the density altitude are equal. If the temperature reaches {{fact:altex.temp_hot}}, the density altitude becomes {{fact:altex.da_hot}}. If it falls to {{fact:altex.temp_cold}}, it is only {{fact:altex.da_cold}}. The runway has not moved, but the air over it has changed. What this does to the takeoff is in lesson P040."
+  },
+  {
+   "type": "steps",
+   "title": "جرّبها كلها والطائرة واقفة في الموقف",
+   "title_en": "Try them all with the aircraft parked",
+   "items": [
+    "المطلق: صفر، فالعجلات على الأرض.",
+    "الحقيقي: ارتفاع المطار المكتوب على الخريطة.",
+    "المبين: الرقم نفسه تقريباً إذا ضبطت ضغط المطار. هذا هو فحص المقياس في الدرس P128.",
+    "الضغطي: أعلى من ارتفاع المطار إذا كان ضغط اليوم أقل من القياسي، وأخفض منه إذا كان أكبر.",
+    "الكثافي: أعلى من الضغطي في يوم حار، وأخفض منه في يوم بارد. لم تتحرك الطائرة، وعندك خمسة أجوبة صحيحة."
+   ],
+   "items_en": [
+    "Absolute: zero, because the wheels are on the ground.",
+    "True: the field elevation written on the chart.",
+    "Indicated: about the same number if you have set the field pressure. This is the altimeter check of lesson P128.",
+    "Pressure: higher than the field elevation if today's pressure is below standard, and lower than it if the pressure is above standard.",
+    "Density: higher than the pressure altitude on a hot day, and lower on a cold day. The aircraft has not moved, and you have five right answers."
+   ]
   },
   {
    "type": "cockpit",
@@ -131,8 +150,8 @@
   },
   {
    "type": "show3d",
-   "label": "كل هذه الأنواع تبدأ من ضغط واحد يدخل من هنا",
-   "label_en": "All these types begin with one pressure that comes in here",
+   "label": "المبين والضغطي والكثافي: كلها تبدأ من ضغط يدخل من هنا",
+   "label_en": "Indicated, pressure and density: all three begin with a pressure that comes in here",
    "parts": [
     "pitot_static"
    ],
@@ -162,6 +181,7 @@
   }
  ],
  "key_terms": [
+  "standard_datum_plane",
   "true_altitude",
   "absolute_altitude",
   "indicated_altitude",
@@ -172,6 +192,10 @@
  ],
  "facts_used": [
   "isa.sl_press_inhg",
+  "altex.apt",
+  "altex.agl",
+  "altex.ind",
+  "altex.lean_above",
   "altex.field",
   "altex.temp_std",
   "altex.temp_hot",
@@ -214,13 +238,13 @@
    "choices_ar": [
     "أضبط الضغط القياسي في النافذة وأقرأ المقياس",
     "أطرح ارتفاع الأرض من القراءة",
-    "أنظر إلى الشاشة المتعددة الوظائف",
+    "أضبط ضغط المطار وأقرأ المقياس",
     "أضيف الحرارة إلى القراءة"
    ],
    "choices_en": [
     "I set the standard pressure in the window and read the altimeter",
     "I subtract the height of the ground from the reading",
-    "I look at the multi-function display",
+    "I set the field pressure and read the altimeter",
     "I add the temperature to the reading"
    ],
    "answer": 0,
@@ -288,7 +312,7 @@
  "sources": [
   {
    "id": "PHAK",
-   "loc": "Chapter 8, Types of Altitude, p. 8-6 and 8-7; Effect of Nonstandard Pressure and Temperature, p. 8-4 and 8-5"
+   "loc": "Chapter 8, Types of Altitude, p. 8-6 and 8-7; Effect of Nonstandard Pressure and Temperature and Setting the Altimeter, p. 8-4 and 8-5"
   },
   {
    "id": "PHAK",
@@ -301,11 +325,23 @@
   {
    "id": "IM",
    "loc": "Section 7, Airspeed Indicator (pressure altitude window), p. 7-42 (facts only)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Meteorological Terminology, p. 1-10; Section 4, Enroute Climb (mixture and pressure altitude), p. 4-32; Section 5, Takeoff, p. 5-4 (facts only)"
   }
  ],
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
+  {
+   "claim_ar": "مثال دائرة المطار: أرض المطار والارتفاع فوقها والقراءة",
+   "reason": "الحقائق altex.apt وaltex.agl وaltex.ind مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  },
+  {
+   "claim_ar": "الارتفاع الضغطي الذي يجوز فوقه إفقار الخليط في الصعود",
+   "reason": "الحقيقة altex.lean_above مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"
+  },
   {
    "claim_ar": "مثال المطار المرتفع وارتفاعه الكثافي في الحر والبرد",
    "reason": "الحقائق altex.field وaltex.temp_std وaltex.temp_hot وaltex.da_hot وaltex.temp_cold وaltex.da_cold مقترحة من الصفحة المطبوعة المذكورة، وتنتظر مراجعة بشرية"

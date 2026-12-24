@@ -166,8 +166,8 @@
    "tone": "safety",
    "title": "انتبه إلى الوحدة",
    "title_en": "Mind the unit",
-   "text": "في بلد يُعطى الضغط ببوصات الزئبق، وفي بلد آخر بالهكتوباسكال. إذا سمعت رقماً لا يشبه ما في نافذتك فلا تخمّن، واسأل عن الوحدة. ضبط خاطئ يضعك أخفض بكثير مما تقرأ، ولا يظهر أي تحذير على الجهاز.",
-   "text_en": "In one country the pressure is given in inches of mercury, in another in hectopascals. If you hear a number that does not look like what is in your window, do not guess: ask for the unit. A wrong setting puts you much lower than you read, and the instrument shows no warning at all."
+   "text": "في بلد يُعطى الضغط ببوصات الزئبق، وفي بلد آخر بالهكتوباسكال. إذا سمعت رقماً لا يشبه ما في نافذتك فلا تخمّن، واسأل عن الوحدة. ضبط خاطئ قد يضعك أخفض بكثير مما تقرأ، ولا يظهر أي تحذير على الجهاز.",
+   "text_en": "In one country the pressure is given in inches of mercury, in another in hectopascals. If you hear a number that does not look like what is in your window, do not guess: ask for the unit. A wrong setting can put you much lower than you read, and the instrument shows no warning at all."
   },
   {
    "type": "check",

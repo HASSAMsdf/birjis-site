@@ -1,0 +1,351 @@
+{
+ "id": "P130",
+ "track": "pilot",
+ "section": 1,
+ "module": "P15",
+ "order": 130,
+ "title_ar": "السرعة الرأسية: الميل قبل المعدل",
+ "title_en": "Vertical speed: trend before rate",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن تشرح لماذا تتحرك الإبرة فوراً ثم تتأخر في إعطاء الرقم",
+  "أن تفرّق بين خبرين من جهاز واحد: الميل والمعدل",
+  "أن تغيّر معدل الصعود أو النزول بخطوات هادئة دون مطاردة الإبرة",
+  "أن تختار معدل الرجوع إلى ارتفاعك من مقدار الخطأ"
+ ],
+ "objectives_en": [
+  "Explain why the needle moves at once and then is late with the number",
+  "Tell apart the two messages of one instrument: the trend and the rate",
+  "Change the rate of climb or descent in calm steps, without chasing the needle",
+  "Choose the rate of return to your altitude from the size of the error"
+ ],
+ "summary_ar": "مؤشر السرعة العمودية يعطيك خبرين: إلى أين تتحرك الطائرة، ويقوله فوراً، وبأي معدل، ويقوله بعد ثوانٍ. السبب فتحة ضيقة داخل الجهاز. غيّر وضع الأنف أولاً، وصدّق الجهة، ثم انتظر الرقم، ولا تطارد الإبرة.",
+ "summary_en": "The vertical speed indicator gives you two messages: which way the aircraft is moving, which it says at once, and at what rate, which it says some seconds later. The reason is a narrow opening inside the instrument. Change the pitch attitude first, trust the direction, then wait for the number, and do not chase the needle.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ترفع الأنف قليلاً لتصعد، وتنظر إلى المؤشر: الرقم صغير. ترفع أكثر. بعد ثوانٍ يمر الرقم فوق ما أردت، فتخفض الأنف، فينزل تحته. صارت الطائرة ترسم موجة، ومن يجلس بجانبك يشعر بها.\n\nالجهاز لم يتعطل، وأنت لم تكن بطيئاً. قرأت الرقم قبل أن يصير صحيحاً. مؤشر السرعة العمودية (Vertical speed indicator, VSI) يقول لك شيئين في وقتين مختلفين. في هذا الدرس تعرف أيهما تصدّق الآن. والسرعة العمودية هي نفسها السرعة الرأسية.",
+   "text_en": "You raise the nose a little to climb and look at the indicator: the number is small. You raise it more. Some seconds later the number goes past what you wanted, so you lower the nose, and it drops below. The aircraft is now drawing a wave, and the person beside you can feel it.\n\nThe instrument has not failed, and you were not slow. You read the number before it was right. The vertical speed indicator (VSI) tells you two things at two different times. In this lesson you learn which one to trust now."
+  },
+  {
+   "type": "text",
+   "heading": "غرفتان ومدخل واحد",
+   "heading_en": "Two rooms, one way in",
+   "text": "الجهاز يعمل بالضغط الساكن (Static pressure) وحده. يدخل هذا الضغط إلى مكانين. الأول كبسولة رقيقة (Diaphragm) يصل إليها أنبوب واسع، فضغطها يتبع ضغط الخارج فوراً. والثاني العلبة (Case) حول الكبسولة، ولا يمر الهواء بينها وبين الأنبوب إلا من فتحة معايرة (Calibrated leak) ضيقة، فضغطها يتأخر.\n\nفي الطيران المستوي يتساوى الضغطان، والإبرة على الصفر. وحين تصعد يقل الضغط في الخارج، فيقل في الكبسولة فوراً، ويبقى في العلبة أعلى قليلاً. هذا الفرق يعصر الكبسولة، وحركتها ترفع الإبرة. وفي النزول يحدث العكس: تنتفخ الكبسولة وتهبط الإبرة.\n\nقارنه بمقياس الارتفاع في الدرس P128. هناك الكبسولات مغلقة، فيقيس الجهاز الضغط. وهنا الكبسولة مفتوحة على الخارج، فيقيس الجهاز سرعة تغيّر الضغط.",
+   "text_en": "The instrument works from static pressure alone. This pressure goes into two places. The first is a thin capsule (diaphragm) fed by a wide pipe, so its pressure follows the outside pressure at once. The second is the case around the capsule. Air passes between it and the pipe only through a narrow calibrated leak, so its pressure is late.\n\nIn level flight the two pressures are equal, and the needle is on zero. When you climb, the pressure outside falls, so it falls in the capsule at once and stays a little higher in the case. This difference squeezes the capsule, and its movement raises the needle. In a descent the opposite happens: the capsule swells and the needle goes down.\n\nCompare it with the altimeter in lesson P128. There the capsules are sealed, so the instrument measures the pressure. Here the capsule is open to the outside, so the instrument measures how fast the pressure changes."
+  },
+  {
+   "type": "text",
+   "heading": "خبران في وقتين",
+   "heading_en": "Two messages at two times",
+   "text": "الخبر الأول هو الميل (Trend): الجهة التي تتحرك إليها الإبرة. يظهر فوراً، لأن الفرق بين الغرفتين يبدأ مع بداية الحركة. وكلمة الميل هنا تعني اتجاه التغيّر، لا ميلان الجناحين.\n\nالخبر الثاني هو المعدل (Rate): كم قدماً تصعد أو تنزل في الدقيقة. لا يصح هذا الرقم إلا حين يثبت الفرق بين الغرفتين، أي حين يخرج الهواء من العلبة بالسرعة التي يقل بها الضغط في الخارج. ويأخذ ذلك نحو {{fact:phak.vsi_lag}} وأنت ثابت على وضع الأنف نفسه. واسم هذه المدة التأخر (Lag). والحركة الكبيرة المفاجئة تطيلها، وقد تُظهر الإبرة معها قراءة معكوسة.",
+   "text_en": "The first message is the trend: the direction in which the needle moves. It appears at once, because the difference between the two rooms begins as soon as the motion begins. The word means the direction of the change, not a bank of the wings.\n\nThe second message is the rate: how many feet you climb or descend in a minute. This number is right only when the difference between the two rooms has settled, that is, when the air leaves the case as fast as the pressure falls outside. That takes about {{fact:phak.vsi_lag}} while you hold the same pitch attitude. This time is called the lag. A large, abrupt movement makes it longer, and the needle may even show a reverse indication."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "vsi_two_rooms",
+   "caption": "العلبة تتأخر، فتتأخر الإبرة",
+   "caption_en": "The case is late, so the needle is late",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "طيران مستوٍ. الضغط في الكبسولة يساوي الضغط في العلبة، والإبرة على الصفر.",
+     "text_en": "Level flight. The pressure in the capsule equals the pressure in the case, and the needle is on zero."
+    },
+    {
+     "at": 0.115,
+     "show": 0.168,
+     "text": "رفعت الأنف. قلّ الضغط في الكبسولة فوراً وبقي في العلبة، فانعصرت الكبسولة وتركت الإبرة الصفر. هذا هو الميل. المثلث الأصفر يبين معدل الطائرة الآن، والإبرة لم تصل إليه.",
+     "text_en": "You raised the nose. The pressure fell in the capsule at once and stayed in the case, so the capsule was squeezed and the needle left zero. This is the trend. The amber triangle shows the aircraft's rate now, and the needle has not reached it."
+    },
+    {
+     "at": 0.2,
+     "show": 0.365,
+     "text": "الهواء يخرج من العلبة عبر الفتحة الضيقة حتى يثبت الفرق. وقفت الإبرة عند المثلث: الآن اقرأ المعدل.",
+     "text_en": "The air leaves the case through the narrow leak until the difference settles. The needle stands at the triangle: now read the rate."
+    },
+    {
+     "at": 0.39,
+     "show": 0.428,
+     "text": "استوت الطائرة، والإبرة ما زالت تشير إلى صعود، لأن في العلبة هواءً زائداً. لا تدفع المقود.",
+     "text_en": "The aircraft is level, and the needle still shows a climb, because there is extra air in the case. Do not push the control wheel."
+    },
+    {
+     "at": 0.46,
+     "show": 0.6,
+     "text": "خرج الهواء الزائد وتساوى الضغطان، فرجعت الإبرة وحدها إلى الصفر.",
+     "text_en": "The extra air is out and the two pressures are equal, so the needle has gone back to zero by itself."
+    },
+    {
+     "at": 0.625,
+     "show": 0.985,
+     "text": "ومن يحرّك المقود مع كل حركة للإبرة يصحّح دائماً بعد فوات الأوان، فيرسم موجة بدل الخط المستقيم.",
+     "text_en": "Whoever moves the control wheel with every movement of the needle always corrects too late, and draws a wave instead of the straight line."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "غيّر المعدل دون مطاردة",
+   "title_en": "Change the rate without chasing",
+   "items": [
+    "غيّر وضع الأنف (Pitch attitude) قليلاً، وثبّته على الأفق.",
+    "ألقِ نظرة واحدة على الإبرة: هل تحركت إلى الجهة التي أردتها؟ هذا هو الميل.",
+    "ارجع بعينك إلى الخارج وإلى السرعة الجوية، ودع الإبرة تكمل طريقها.",
+    "حين تقف الإبرة اقرأ الرقم. هذا هو المعدل.",
+    "ليس الرقم الذي تريده؟ غيّر الوضع قليلاً مرة أخرى، ثم انتظر مرة أخرى. وحين يناسبك، وازِن الطائرة."
+   ],
+   "items_en": [
+    "Change the pitch attitude a little, and hold it against the horizon.",
+    "Take one look at the needle: has it moved in the direction you wanted? That is the trend.",
+    "Bring your eyes back outside and to the airspeed, and let the needle finish its way.",
+    "When the needle stands still, read the number. That is the rate.",
+    "Not the number you want? Change the attitude a little again, then wait again. When it suits you, trim the aircraft."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم أصحّح؟ ضعف الخطأ",
+   "heading_en": "How much correction? Twice the error",
+   "text": "في الطيران المستوي يخدمك الميل أكثر من الرقم. الإبرة أشد حساسية من مقياس الارتفاع، فتترك الصفر قبل أن تفقد من ارتفاعك شيئاً يُذكر. ضغط خفيف جداً على المقود يعيدها، ثم ترخيه وهي تقترب من الصفر.\n\nوإذا خرجت عن ارتفاعك، فارجع إليه بمعدل رقمه ضعف رقم الخطأ. مثال دليل الطيران بالأجهزة: الخطأ {{fact:vsi.alt_error}}، فيكون معدل الرجوع نحو {{fact:vsi.return_rate}}. الخطأ الصغير يحتاج إلى رجوع هادئ. ومن يسرع أكثر يعبر ارتفاعه إلى الجهة الأخرى.",
+   "text_en": "In level flight the trend serves you more than the number. The needle is more sensitive than the altimeter, so it leaves zero before you have lost any altitude worth speaking of. A very light pressure on the control wheel brings it back, and you relax the pressure as it comes near zero.\n\nIf you are off your altitude, go back at a rate whose number is twice the number of the error. The example of the instrument flying handbook: the error is {{fact:vsi.alt_error}}, so the rate of return is about {{fact:vsi.return_rate}}. A small error needs a calm return. Whoever hurries more goes through the altitude to the other side."
+  },
+  {
+   "type": "text",
+   "heading": "وعلى الشاشة الرقمية؟",
+   "heading_en": "And on the digital display?",
+   "text": "في 172S ذات الشاشات يحسب حاسوب بيانات الهواء (Air data computer, ADC) المعدل من الضغط الساكن، بلا كبسولة ولا فتحة ضيقة. لذلك لا يوجد التأخر الذي يصنعه الجهاز القديم. وبحسب كتيب 172S NAV III يتحرك مؤشر صغير على مقياس ثابت بجانب شريط الارتفاع، ولا يظهر الرقم داخله إلا إذا زاد المعدل على {{fact:vsi.digits_above}}. فحركة المؤشر تريك الميل قبل أن تقرأ أي رقم.\n\nلكن الطائرة نفسها تحتاج إلى وقت. بعد أن ترفع الأنف تتغير السرعة الجوية، ويتغير معها معدل الصعود حتى تتوازن القوى. فتبقى الخطوات كما هي: الوضع، ثم الميل، ثم الانتظار، ثم المعدل.",
+   "text_en": "In a 172S with displays the air data computer (ADC) works out the rate from the static pressure, with no capsule and no narrow leak. So the lag that the old instrument makes is not there. According to the 172S NAV III handbook, a small pointer moves on a fixed scale beside the altitude tape, and digits appear in it only when the rate is more than {{fact:vsi.digits_above}}. So the movement of the pointer shows you the trend before you read any number.\n\nBut the aircraft itself needs time. After you raise the nose the airspeed changes, and the rate of climb changes with it until the forces are in balance. So the steps stay the same: attitude, then trend, then wait, then rate."
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة التقليدية: المؤشر، وما تقارنه به",
+   "label_en": "In the classic cockpit: the indicator, and what you compare it with",
+   "panel": "classic",
+   "hotspots": [
+    "vsi",
+    "altimeter",
+    "ai"
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "وعلى الشاشة: بجانب شريط الارتفاع",
+   "label_en": "And on the display: beside the altitude tape",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "attitude"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "فتحة الضغط الساكن التي تغذيه، على جنب المقدمة الأيسر",
+   "label_en": "The static port that feeds it, on the left side of the nose",
+   "parts": [
+    "pitot_static"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قرب الأرض لا تتبع الإبرة",
+   "title_en": "Near the ground, do not follow the needle",
+   "text": "قرب المدرج يرفع التأثير الأرضي (Ground effect) الضغط الساكن قليلاً، فقد تشير الإبرة إلى نزول وأنت تقلع. لا ترفع الأنف أكثر بسببها. ثبّت وضع الصعود وراقب السرعة. ثم تأكد من الصعود بثلاثة معاً: الوضع، والإبرة فوق الصفر، ومقياس الارتفاع الذي يزيد.",
+   "text_en": "Close to the runway, ground effect raises the static pressure a little, so the needle may show a descent while you are taking off. Do not raise the nose more because of it. Hold the climb attitude and watch the airspeed. Then confirm the climb with three together: the attitude, the needle above zero, and an altimeter that is increasing."
+  },
+  {
+   "type": "text",
+   "heading": "قبل الإقلاع، وفي الهواء المضطرب",
+   "heading_en": "Before takeoff, and in rough air",
+   "text": "على الأرض يجب أن تقف الإبرة على الصفر. فإذا وقفت فوقه أو تحته قليلاً فاعتبر مكانها صفرك في هذه الرحلة، وأخبر المدرب ليُضبط الجهاز. وإذا بقيت على الصفر وأنت تصعد فعلاً، فقد تكون فتحة الضغط الساكن مسدودة: راجع الدرس P024.\n\nوفي الهواء المضطرب تتذبذب الإبرة حول القيمة الصحيحة. خذ وسط حركتها، وارجع إلى الأفق ومقياس الارتفاع، وصحّح تصحيحاً صغيراً.",
+   "text_en": "On the ground the needle should stand on zero. If it stands a little above or below, take that place as your zero for this flight, and tell the instructor so that the instrument gets adjusted. If it stays on zero while you are really climbing, the static port may be blocked: see lesson P024.\n\nIn rough air the needle swings around the right value. Take the middle of its movement, go back to the horizon and the altimeter, and make small corrections."
+  },
+  {
+   "type": "check",
+   "q_ar": "استويت بعد صعود. الأفق يقول إنك مستوٍ، ومقياس الارتفاع ثابت، والإبرة ما زالت تشير إلى صعود. ماذا تفعل؟",
+   "q_en": "You have leveled off after a climb. The horizon says that you are level, the altimeter stands still, and the needle still shows a climb. What do you do?",
+   "a_ar": "تثبّت الوضع وتنتظر. العلبة ما زالت تُخرج ما بقي فيها من هواء زائد، وبعد ثوانٍ ترجع الإبرة وحدها إلى الصفر. لو دفعت المقود الآن لبدأت نزولاً لم ترده.",
+   "a_en": "You hold the attitude and wait. The case is still letting out the extra air left in it, and after some seconds the needle goes back to zero by itself. If you pushed the control wheel now, you would begin a descent that you did not want."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول: قراءة الرقم والإبرة ما زالت تتحرك. والثاني: تصحيح كبير لخطأ صغير. والثالث: النظر إلى الإبرة وترك الأفق. والرابع، وهو أخطرها: طلب معدل لا تقدر عليه الطائرة. من يرفع الأنف مرة بعد مرة ليكبر الرقم يفقد السرعة ويقترب من الانهيار، وملحق الطيار الآلي في كتيب 172S يحذّر من ذلك أيضاً. إذا كان المعدل عالياً والسرعة منخفضة، فاخفض الأنف قليلاً.\n\nالخلاصة: الإبرة تقول إلى أين فوراً، وتقول كم بعد ثوانٍ. الوضع أولاً، ثم الميل، ثم الانتظار، ثم المعدل.",
+   "text_en": "First mistake: reading the number while the needle is still moving. Second: a large correction for a small error. Third: looking at the needle and leaving the horizon. Fourth, and the most dangerous: asking for a rate that the aircraft cannot give. Whoever raises the nose again and again to make the number bigger loses airspeed and comes near the stall, and the autopilot supplement of the 172S handbook warns of this too. If the rate is high and the airspeed is low, lower the nose a little.\n\nIn short: the needle says which way at once, and how fast some seconds later. Attitude first, then trend, then wait, then rate."
+  }
+ ],
+ "key_terms": [
+  "vsi",
+  "vsi_trend",
+  "vsi_rate",
+  "vsi_lag",
+  "calibrated_leak",
+  "static_pressure",
+  "static_port",
+  "adc",
+  "pitch_attitude",
+  "ground_effect"
+ ],
+ "facts_used": [
+  "phak.vsi_lag",
+  "vsi.alt_error",
+  "vsi.return_rate",
+  "vsi.digits_above"
+ ],
+ "parts": [
+  "pitot_static"
+ ],
+ "cockpit": [
+  "vsi",
+  "altimeter",
+  "ai",
+  "altitude_tape",
+  "attitude"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تترك إبرة المؤشر الصفر فوراً حين تبدأ الصعود؟",
+   "q_en": "Why does the needle leave zero at once when you begin to climb?",
+   "choices_ar": [
+    "لأن الكبسولة مغلقة ومفرّغة من الهواء",
+    "لأن الضغط يقل في الكبسولة فوراً، ويتأخر في العلبة",
+    "لأن السرعة الجوية تزيد",
+    "لأن الفتحة المعايرة تتسع مع الارتفاع"
+   ],
+   "choices_en": [
+    "Because the capsule is sealed and emptied of air",
+    "Because the pressure falls in the capsule at once and is late in the case",
+    "Because the airspeed grows",
+    "Because the calibrated leak gets wider with altitude"
+   ],
+   "answer": 1,
+   "explain_ar": "الفرق بين الغرفتين هو الذي يعصر الكبسولة ويحرك الإبرة. والكبسولات المغلقة في مقياس الارتفاع.",
+   "explain_en": "The difference between the two rooms squeezes the capsule and moves the needle. Sealed capsules are in the altimeter."
+  },
+  {
+   "q_ar": "رفعت الأنف قبل لحظة، والإبرة تتحرك إلى أعلى ولم تقف بعد. ماذا تعرف منها الآن؟",
+   "q_en": "You raised the nose a moment ago, and the needle is moving up and has not stopped yet. What does it tell you now?",
+   "choices_ar": [
+    "أن الطائرة بدأت تصعد، ولا أعرف بعدُ كم",
+    "معدل الصعود النهائي",
+    "أن الجهاز معطل",
+    "أن الطائرة ما زالت مستوية"
+   ],
+   "choices_en": [
+    "That the aircraft has begun to climb, but not yet how fast",
+    "The final rate of climb",
+    "That the instrument has failed",
+    "That the aircraft is still level"
+   ],
+   "answer": 0,
+   "explain_ar": "الجهة صحيحة فوراً، والرقم يصح حين تقف الإبرة.",
+   "explain_en": "The direction is right at once, and the number is right when the needle stops."
+  },
+  {
+   "q_ar": "خرجت قليلاً عن ارتفاعك. بأي معدل ترجع إليه حسب القاعدة؟",
+   "q_en": "You are a little off your altitude. At what rate do you go back, by the rule?",
+   "choices_ar": [
+    "معدل رقمه نصف رقم الخطأ",
+    "معدل رقمه عشرة أضعاف رقم الخطأ",
+    "أكبر معدل تقدر عليه الطائرة",
+    "معدل رقمه ضعف رقم الخطأ"
+   ],
+   "choices_en": [
+    "A rate whose number is half the number of the error",
+    "A rate whose number is ten times the number of the error",
+    "The largest rate that the aircraft can give",
+    "A rate whose number is twice the number of the error"
+   ],
+   "answer": 3,
+   "explain_ar": "ضعف الخطأ يكفي للرجوع دون أن تعبر الارتفاع.",
+   "explain_en": "Twice the error is enough to go back without going through the altitude."
+  },
+  {
+   "q_ar": "لحظة ترك المدرج أشارت الإبرة إلى نزول قليل، ووضع الأنف والسرعة صحيحان. ما الأصح؟",
+   "q_en": "As you leave the runway the needle shows a slight descent, and the pitch attitude and airspeed are right. What is best?",
+   "choices_ar": [
+    "أرفع الأنف حتى تصعد الإبرة",
+    "أخفض الأنف لأن الطائرة تنهار",
+    "أثبّت الوضع، فالتأثير الأرضي رفع الضغط الساكن قليلاً",
+    "أسحب المصدر البديل فوراً"
+   ],
+   "choices_en": [
+    "I raise the nose until the needle goes up",
+    "I lower the nose because the aircraft is stalling",
+    "I hold the attitude, because ground effect has raised the static pressure a little",
+    "I pull the alternate source at once"
+   ],
+   "answer": 2,
+   "explain_ar": "القراءة خاطئة قرب الأرض لفترة قصيرة. الوضع والسرعة هما المرجع حتى تبتعد.",
+   "explain_en": "The reading is wrong for a short time near the ground. The attitude and the airspeed are the reference until you are away from it."
+  },
+  {
+   "q_ar": "بماذا يختلف مؤشر السرعة العمودية على شاشة 172S عن الجهاز ذي الإبرة؟",
+   "q_en": "How does the vertical speed indicator on the display of a 172S differ from the instrument with a needle?",
+   "choices_ar": [
+    "يأخذ ضغطه من أنبوب بيتو وحده",
+    "يحسبه حاسوب، فلا يوجد التأخر الذي تصنعه الفتحة الضيقة",
+    "لا يحتاج إلى الضغط الساكن",
+    "يعرض الارتفاع فوق الأرض"
+   ],
+   "choices_en": [
+    "It takes its pressure from the pitot tube alone",
+    "A computer works it out, so the lag made by the narrow leak is not there",
+    "It does not need static pressure",
+    "It shows the height above the ground"
+   ],
+   "answer": 1,
+   "explain_ar": "المصدر واحد، وهو الضغط الساكن، وطريقة الحساب مختلفة.",
+   "explain_en": "The source is the same, the static pressure; the way of working it out is different."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, Vertical Speed Indicator (VSI), p. 8-7 and 8-8; Blocked Static System, p. 8-11"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, Vertical Speed Indicator (VSI), p. 5-8; Chapter 6, Vertical Speed Indicator (VSI), p. 6-5 and 6-6"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 7, Vertical Speed Indicator (VSI), p. 7-4 to 7-6; airspeed low and vertical speed high, p. 7-16; VSI Tape, p. 7-36"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6, Ground Effect on Takeoff, p. 6-10; Chapter 11, Takeoff and Climb, p. 11-9"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Vertical Speed Indicator, p. 7-42 (facts only)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Vertical Speed Indicator, p. 7-19; Air Data Computer, p. 7-64; Supplement 3, Climb or Descent, p. S3-30 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الرجوع إلى الارتفاع: مقدار الخطأ ومعدل الرجوع",
+   "reason": "الحقيقتان vsi.alt_error وvsi.return_rate مقترحتان من الصفحة المطبوعة المذكورة، وتنتظران مراجعة بشرية"
+  },
+  {
+   "claim_ar": "المعدل الذي تظهر فوقه الأرقام داخل المؤشر على الشاشة",
+   "reason": "الحقيقة vsi.digits_above مقترحة من الصفحة المطبوعة المذكورة لكتيب 172S NAV III، وتنتظر مراجعة بشرية، ومقارنة بنسخة NXi"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
