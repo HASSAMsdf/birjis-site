@@ -53,6 +53,38 @@
    "text_en": "When the nose rises and the angle of attack increases, the air does not meet the two propeller blades in the same way. The descending blade on the right side meets the air at a greater angle of attack than the ascending blade on the left side, so it produces more thrust. The center of thrust shifts to the right of the propeller axis, and the nose yaws to the left. This is asymmetric propeller loading, or P-factor.\n\nIt shows clearly in the climb and in slow flight at high power, and it almost disappears in fast level flight, because the angle of attack is small."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "left_turning",
+   "caption": "من الإقلاع إلى الصعود: لماذا يذهب الأنف يساراً؟",
+   "caption_en": "From takeoff to climb: why does the nose go left?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.21,
+     "text": "تدور المروحة باتجاه عقارب الساعة كما تراها من مقعدك، فتميل الطائرة عكسها: يُضغط الإطار الأيسر على المدرج أكثر ويشد الأنف يساراً.",
+     "text_en": "The propeller turns clockwise as you see it from your seat, so the airplane tends to roll the other way: the left tire is pressed harder on the runway and pulls the nose left."
+    },
+    {
+     "at": 0.24,
+     "show": 0.44,
+     "text": "يلتف تيار المروحة حول الجسم ويضرب المثبت العمودي من جهته اليسرى: يذهب الذيل يميناً والأنف يساراً.",
+     "text_en": "The propeller's stream wraps around the fuselage and strikes the left side of the vertical stabilizer: the tail goes right and the nose goes left."
+    },
+    {
+     "at": 0.47,
+     "show": 0.72,
+     "text": "في الصعود يرتفع الأنف: الشفرة النازلة على اليمين تصنع دفعاً أكبر، فينعرج الأنف يساراً وينحرف مؤشر الانزلاق يميناً.",
+     "text_en": "In the climb the nose is up: the descending blade on the right produces more thrust, so the nose yaws left and the slip/skid indicator moves right."
+    },
+    {
+     "at": 0.75,
+     "text": "تضغط الدواسة اليمنى بالقدر الذي يعيد المؤشر إلى الوسط، فيعود الأنف إلى اتجاهه.",
+     "text_en": "You press the right pedal just enough to center the indicator, and the nose returns to its heading."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المبادرة الجيروسكوبية",
    "heading_en": "Gyroscopic precession",

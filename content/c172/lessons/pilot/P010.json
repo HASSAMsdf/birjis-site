@@ -78,6 +78,44 @@
    "text_en": "In the 172S, thrust is produced by a propeller with {{fact:prop.blades}} blades and a diameter of {{fact:prop.diameter}}, turned by an engine rated at {{fact:engine.power}}; the airplane's power loading is {{fact:loading.power}}. When thrust exceeds drag, the airplane accelerates or climbs; when thrust is less than drag, it slows down or descends.\n\nIn a steady climb, part of the weight acts rearward and adds to drag, so the airplane needs more thrust, not more lift. An airplane climbs on excess power, not on excess lift."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "force_balance",
+   "caption": "أربعة أسهم تُغلق الشكل: هذا هو التوازن (الزوايا مكبّرة للتوضيح)",
+   "caption_en": "Four arrows that close the figure: that is balance (the angles are exaggerated for clarity)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "في الطيران المستوي الثابت يساوي الرفع الوزن ويساوي الدفع المقاومة، فتُغلق الأسهم الأربعة الشكل.",
+     "text_en": "In steady level flight lift equals weight and thrust equals drag, so the four arrows close the figure."
+    },
+    {
+     "at": 0.24,
+     "show": 0.42,
+     "text": "تدفع الخانق: يزيد الدفع على المقاومة، فينفتح الشكل، والفرق هو ما يسرّع الطائرة.",
+     "text_en": "You push the throttle: thrust exceeds drag, the figure opens, and the difference is what accelerates the airplane."
+    },
+    {
+     "at": 0.45,
+     "show": 0.65,
+     "text": "ترفع الأنف للصعود: يعمل جزء من الوزن إلى الخلف مع المقاومة، فيستهلك فائض الدفع ويُغلق الشكل من جديد.",
+     "text_en": "You raise the nose to climb: part of the weight acts rearward with drag, uses up the excess thrust and closes the figure again."
+    },
+    {
+     "at": 0.67,
+     "show": 0.79,
+     "text": "ضع الرفع بجانب الوزن: الرفع في الصعود الثابت أقل قليلاً. الطائرة تصعد بفائض القدرة لا بفائض الرفع.",
+     "text_en": "Put lift beside weight: in a steady climb lift is slightly less. The airplane climbs on excess power, not on excess lift."
+    },
+    {
+     "at": 0.82,
+     "text": "تسحب الخانق: يقل الدفع عن المقاومة فتهبط الطائرة، ويعمل جزء من الوزن إلى الأمام فيُغلق الشكل بسرعة ثابتة.",
+     "text_en": "You pull the throttle back: thrust drops below drag and the airplane descends, and part of the weight acts forward, closing the figure at a constant airspeed."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المقاومة",
    "heading_en": "Drag",

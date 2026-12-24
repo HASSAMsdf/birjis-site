@@ -87,6 +87,38 @@
    "text_en": "A forward center of gravity increases stability and makes the control forces heavier. The tail needs a greater downward force, and the wing carries an equal extra load on top of the weight, so the stall speed rises and the airspeed in level flight drops slightly. In the flare the nose may be hard to raise, and beyond the forward limit the elevator (ATA 27) may not be able to raise it at all.\n\nAn aft center of gravity reduces stability and lightens the control forces, so overcontrolling becomes easy. The stall speed drops slightly, but stall recovery becomes harder. Beyond the aft limit the airplane may become unstable, and recovery from a stall or a spin may be impossible."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "cg_gust",
+   "caption": "هبّة واحدة وثلاثة أحمال: كيف يعود الأنف؟",
+   "caption_en": "One gust, three loadings: how does the nose come back?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "مركز الثقل أمام مركز الرفع، فيميل الأنف إلى الهبوط، ويوازنه الذيل بقوة إلى الأسفل.",
+     "text_en": "The center of gravity is ahead of the center of lift, so the nose tends to drop, and the tail balances it with a downward force."
+    },
+    {
+     "at": 0.12,
+     "show": 0.3,
+     "text": "ترفع هبّة ريح الأنف، فيعود وحده بتأرجحات تصغر حتى تتلاشى: استقرار إيجابي.",
+     "text_en": "A gust raises the nose, and it comes back by itself in oscillations that shrink until they die out: positive stability."
+    },
+    {
+     "at": 0.34,
+     "show": 0.64,
+     "text": "تضع أمتعة في الخلف: يتراجع مركز الثقل وتقل قوة الذيل، والهبّة نفسها تصححها الطائرة بعودة أضعف وأبطأ.",
+     "text_en": "You put bags in the back: the center of gravity moves aft and the tail force decreases, and after the same gust the nose returns more weakly and more slowly."
+    },
+    {
+     "at": 0.68,
+     "text": "حمل زائد في الخلف يخرج مركز الثقل من حده الخلفي: قد يبتعد الأنف بعد الهبّة بدل أن يعود.",
+     "text_en": "Too much load in the back takes the center of gravity past its aft limit: after the gust the nose may move further away instead of coming back."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "داخل الحدود في كل لحظة",
