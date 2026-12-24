@@ -327,8 +327,10 @@ let LAST_ERRS = [];
     // ---- a pause freezes the controls' own clocks too (review F2): the auto-rudder does not wind up on the frozen slip, and a held
     // throttle key does not move the throttle; banked first, so that the ball is off centre
     await ev(pg, () => window.__sim.input({ yoke: [0, 0.4] }));
-    await pg.waitForTimeout(1500);
-    await pg.click('[data-pause]'); await pg.waitForTimeout(200);
+    // the ball swings through the centre while the bank grows: pause when it is off centre (up to 10 s), in the page itself, so that a slow machine does not miss the moment
+    await pg.waitForTimeout(1000);
+    await pg.waitForFunction(() => { if (Math.abs(window.__sim.state().slip) < 0.02) return false; document.querySelector('[data-pause]').click(); return true; }, null, { polling: 50, timeout: 10000 }).catch(() => pg.click('[data-pause]'));
+    await pg.waitForTimeout(200);
     const pz = () => ev(pg, () => ({ auto: window.__flight.flight.controls.state().auto, ped: window.__flight.sys.sw['ctl.pedals'][0], slip: window.__sim.state().slip, thr: window.__flight.sys.sw['eng.throttle'], t: window.__sim.state().t, paused: window.__flight.state().fly.paused }));
     const z0 = await pz();
     await pg.keyboard.down('PageDown'); await pg.waitForTimeout(1200); await pg.keyboard.up('PageDown');
