@@ -1,0 +1,104 @@
+{
+ "id": "brake_torque_plate",
+ "no": 398,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "صفيحة عزم المكبح",
+ "name_en": "Brake torque plate",
+ "function_ar": "صفيحة مربوطة بالمحور لا تدور: تحمل الكالبر وتنقل قوة الفرملة إلى ساق الهبوط.",
+ "function_en": "A plate bolted to the axle that does not turn: it carries the caliper and passes the braking force to the landing gear leg.",
+ "description_ar": "صفيحة عزم المكبح (Brake torque plate, ATA 32) هي نقطة الارتكاز التي يحتاجها كل مكبح. حين تمسك البطانتان القرص يحاول القرص أن يأخذ الكالبر معه في الدوران، وهذه الصفيحة هي التي تقول لا. وفي النوع الشائع على الطائرات الخفيفة تُربط بقاعدة المحور عند أسفل ساق الهبوط، وفي حافتها أذنان فيهما جلبتان (Bushings)، ينزلق فيهما مسمارا تثبيت الكالبر. فالصفيحة تقوم بعملين معاً: تمنع الكالبر من الدوران، وتتركه ينزلق إلى الداخل والخارج حتى يتوسط القرص. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر فائدة هذا الترتيب في الصيانة: تُبدل البطانات والعجلة في مكانها، لأن الصفيحة تبقى مربوطة بالساق وتخرج بقية المكبح عنها. وحملها يأتي ويذهب مع كل فرملة، فالجلبتان وبراغي الربط أول ما ينظر إليه الفني. مثال من الورشة: طقطقة عند كل ضغطة على الدواسة والبطانات سليمة؛ الفني يمسك الكالبر ويهزه، فيجد أن جلبة في الصفيحة اتسعت وصار المسمار يضرب فيها.",
+ "description_en": "The brake torque plate (ATA 32) is the fixed point that every brake needs. When the linings grip the disc, the disc tries to take the caliper around with it, and this plate is what says no. In the type common on light airplanes it is bolted to the base of the axle at the bottom of the landing gear leg, and at its edge it has two lugs with bushings, in which the two anchor bolts of the caliper slide. So the plate does two jobs at once: it stops the caliper from turning, and it lets it slide in and out until it is centered on the disc. The airframe handbook mentions in its thirteenth chapter the benefit of this arrangement in maintenance: the linings are replaced with the wheel in its place, because the plate stays bolted to the leg and the rest of the brake comes away from it. Its load comes and goes with every braking, so the bushings and the attaching bolts are the first things the mechanic looks at. A workshop example: a clicking sound at every press on the pedal while the linings are sound; the mechanic holds the caliper and shakes it, and finds that a bushing in the plate has widened and the bolt knocks in it.",
+ "location_ar": "عند أسفل ساق الهبوط الرئيسية، بين قاعدة المحور والعجلة، خلف القرص من جهة البدن.",
+ "location_en": "At the bottom of the main landing gear leg, between the base of the axle and the wheel, behind the disc on the fuselage side.",
+ "mesh_nodes": [
+  "brake_torque_plate"
+ ],
+ "camera": {
+  "pos": [
+   0.2,
+   0.26,
+   0.84
+  ],
+  "target": [
+   -0.04,
+   0.23,
+   1.18
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.37
+ ],
+ "inspection_ar": [
+  "هز الكالبر بيدك: حركة انزلاق على المسمارين مقبولة، أما حركة دوران أو طقطقة فتعني جلبة اتسعت أو برغياً مرتخياً.",
+  "افحص الأذنين حول الجلبتين والمنطقة حول ثقوب الربط بحثاً عن الشقوق والاستطالة والتآكل.",
+  "نظّف الجلبتين من غبار البطانات والصدأ، ولا تشحمهما إلا بما يحدده دليل المكبح، فالشحم الزائد يصل إلى البطانات.",
+  "تأكد أن براغي الصفيحة هي النوع المحدد، وأنها مشدودة بمفتاح عزم معاير ومؤمّنة.",
+  "بعد تبديل البطانات تأكد أن المسمارين يدخلان الجلبتين باستقامة، وأن الكالبر ينزلق باليد."
+ ],
+ "inspection_en": [
+  "Shake the caliper with your hand: a sliding movement on the two bolts is acceptable, but a turning movement or a click means a widened bushing or a loose bolt.",
+  "Inspect the lugs around the bushings and the area around the attaching holes for cracks, elongation and corrosion.",
+  "Clean the bushings of lining dust and rust, and lubricate them only with what the brake's manual specifies, because too much grease reaches the linings.",
+  "Make sure the bolts of the plate are the specified type, tightened with a calibrated torque wrench and secured.",
+  "After replacing the linings, make sure the two anchor bolts enter the bushings straight, and that the caliper slides by hand."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر من الجهة الداخلية للعجلة: الكالبر جالس في مكانه، غير مائل ولا متدلٍّ.",
+  "طقطقة أو رجة عند بداية الفرملة تختلف عن صرير البطانات؛ اذكر متى تسمعها حين تبلّغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look from the inner side of the wheel: the caliper sits in its place, neither tilted nor hanging.",
+  "A click or a jolt at the start of braking is different from the squeal of the linings; say when you hear it when you report to maintenance."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_caliper",
+  "main_axle",
+  "brake_lining"
+ ],
+ "lessons": [
+  "E060",
+  "E055",
+  "E031",
+  "E014",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22, 7-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List (32 – Landing Gear)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44 – 13-45, 13-70 – 13-73, Figures 13-83, 13-124"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 f"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكبح 172S من النوع الذي ينزلق كالبره على مسمارين في صفيحة مربوطة بقاعدة المحور.",
+   "reason": "قائمة المعدات في دليل المعلومات تسمّي صانع مجموعة المكبح، وهو صانع المكبح الذي يصفه كتاب هيكل الطائرة (Chapter 13) بهذا الترتيب؛ دليل قوي، لكن لا نص عام يربط الرسم بمكبح هذا الطراز نفسه. يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل الصفيحة، وزاويتا الأذنين، وربطها ببراغي قاعدة المحور الأربعة كما في المجسم.",
+   "reason": "اختيار في الرسم على مثال الشكلين 13-83 و13-124؛ لا رسم عام لهذا الطراز."
+  },
+  {
+   "claim_ar": "فحص الجلبتين والأذنين واتساعهما وتنظيفهما وتشحيمهما.",
+   "reason": "استنتاج من عمل القطعة وممارسة عامة؛ يُطابق مع دليل المكبح."
+  }
+ ]
+}

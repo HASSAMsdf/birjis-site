@@ -1,0 +1,99 @@
+{
+ "id": "bearing_cup",
+ "no": 393,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "الحلقة الخارجية لمحمل العجلة",
+ "name_en": "Wheel bearing cup",
+ "function_ar": "حلقة فولاذ مصقولة ثابتة في صرّة العجلة، تجري على وجهها الداخلي المائل بكرات المحمل.",
+ "function_en": "A polished steel ring fixed in the boss of the wheel; the rollers of the bearing run on its sloping inner face.",
+ "description_ar": "الحلقة الخارجية لمحمل العجلة (Wheel bearing cup, ATA 32) هي نصف المحمل الذي يبقى في العجلة حين تُنزل عن المحور؛ البكرات تخرج بيد الفني، والحلقة تبقى في صرّتها. وجهها الداخلي مائل كقمع قصير، فينتقل إليه من البكرات ثقل الطائرة ودفعها الجانبي معاً. ولأن الحلقة تدور مع العجلة، يمر كل جزء منها تحت الحمل في كل دورة، فتبقى قصة المحمل مكتوبة على وجهها. ويعلّم كتاب هيكل الطائرة في فصله الثالث عشر قراءة هذه العلامات: نقر منتظم من صدمة أو من حمل زائد والعجلة واقفة، وخطوط رمادية سوداء بتباعد البكرات من ماء دخل الشحم وهي أول التآكل، وبقع محمرة من تآكل تقدّم، وخدوش صغيرة من حبيبات وصلت مع الشحم، وقد يكون مانع الشحم سببها. ولا تُخرج الحلقة لمجرد الفحص، فإخراجها عمل حراري له خطواته في دليل العجلة. مثال من الورشة: فني يمسح الحلقة فيرى خطوطاً داكنة متساوية التباعد، فيرفض الطقم كله ويفحص مانع الشحم الذي أدخل الماء.",
+ "description_en": "The wheel bearing cup (ATA 32) is the half of the bearing that stays in the wheel when it is taken off the axle; the rollers come out in the mechanic's hand, and the ring stays in its boss. Its inner face slopes like a short funnel, so both the weight of the airplane and its side push pass to it from the rollers. Because the ring turns with the wheel, every part of it passes under the load on every turn, and so the story of the bearing stays written on its face. The airframe handbook teaches in its thirteenth chapter how to read these marks: regular dents from a shock or from overload while the wheel stands still, grey-black lines at the spacing of the rollers from water that got into the grease, which are the beginning of corrosion, reddish patches from corrosion that has advanced, and small scratches from particles that arrived with the grease, for which the grease seal may be to blame. The ring is not taken out only to be inspected, because taking it out is work with heat that has its steps in the wheel's manual. A workshop example: a mechanic wipes the ring and sees dark lines at equal spacing, so he rejects the whole set and inspects the grease seal that let the water in.",
+ "location_ar": "في صرّة نصف العجلة الرئيسية حول المحور، تحيط بالبكرات المخروطية. ولكل نصف من العجلة حلقته؛ ويرسم المجسم حلقة المحمل الأبعد عن البدن.",
+ "location_en": "In the boss of the main wheel half around the axle, surrounding the tapered rollers. Each half of the wheel has its own cup; the model draws the one of the bearing farther from the fuselage.",
+ "mesh_nodes": [
+  "bearing_cup"
+ ],
+ "camera": {
+  "pos": [
+   0.15,
+   0.29,
+   1.71
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.35
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.042
+ ],
+ "inspection_ar": [
+  "اغسل الحلقة وهي في مكانها بالمذيب الموصى به وفرشاة ناعمة، وجففها، ثم افحص وجهها الداخلي بضوء جيد.",
+  "اقرأ العلامات: نقر منتظم، وخطوط داكنة بتباعد البكرات، وصدأ محمر، وخدوش حبيبات؛ أي منها يُقارن بحدود دليل العجلة.",
+  "تأكد أنها جالسة إلى آخر مقعدها ولا تدور فيه، فالحلقة التي تدور تعني أن المقعد نفسه يجب أن يُفحص.",
+  "بدّل الحلقة والبكرات كطقم واحد متطابق، ولا تضع بكرات جديدة على حلقة قديمة.",
+  "أخرج الحلقة وركّبها بطريقة دليل العجلة: تسخين مضبوط للعجلة، وأداة غير معدنية، لا مطرقة على حافة الفولاذ."
+ ],
+ "inspection_en": [
+  "Wash the ring in its place with the recommended solvent and a soft brush, dry it, then inspect its inner face in good light.",
+  "Read the marks: regular dents, dark lines at the spacing of the rollers, reddish rust, and scratches from particles; each of them is compared with the limits in the wheel's manual.",
+  "Make sure it sits fully home in its seat and does not turn in it, because a ring that turns means that the seat itself must be inspected.",
+  "Replace the ring and the rollers as one matched set, and do not put new rollers on an old ring.",
+  "Take the ring out and fit it by the method in the wheel's manual: controlled heating of the wheel and a non-metallic tool, not a hammer on the edge of the steel."
+ ],
+ "pilot_notes_ar": [
+  "هذه الحلقة لا تُرى في الفحص الخارجي؛ خشونة أو صوت طحن من العجلة عند الدرج هو ما يصل إليك من عيوبها.",
+  "عند غسل الطائرة أبعد الماء المضغوط عن وسط العجلة، فالماء الذي يدخل الشحم يرسم خطوطه على هذه الحلقة."
+ ],
+ "pilot_notes_en": [
+  "This ring is not seen on the preflight inspection; roughness or a grinding sound from the wheel while taxiing is what reaches you of its faults.",
+  "When washing the airplane, keep pressurized water away from the middle of the wheel, because water that gets into the grease draws its lines on this ring."
+ ],
+ "related": [
+  "wheel_bearing",
+  "wheel_half",
+  "grease_seal",
+  "main_axle"
+ ],
+ "lessons": [
+  "E058",
+  "E033",
+  "E014",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List (32 – Landing Gear)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-34 – 13-40"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 e"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "محمل العجلة الرئيسية في 172S من نوع البكرات المخروطية بحلقة خارجية مضغوطة في الصرّة.",
+   "reason": "وصف عام للعجلة ذات النصفين في كتاب هيكل الطائرة (Chapter 13)؛ لا نص عام يحدد محامل هذا الطراز. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "عرض الحلقة وميلها كما في المجسم.",
+   "reason": "اختيار في الرسم؛ لا مصدر عام يحددهما."
+  },
+  {
+   "claim_ar": "إبعاد الماء المضغوط عن وسط العجلة عند الغسل.",
+   "reason": "استنتاج من وصف آثار الماء في المحمل (AF Chapter 13)؛ يُطابق مع تعليمات الغسل في دليل الصيانة."
+  }
+ ]
+}

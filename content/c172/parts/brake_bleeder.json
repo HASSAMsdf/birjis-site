@@ -1,0 +1,108 @@
+{
+ "id": "brake_bleeder",
+ "no": 399,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "صمام تنفيس المكبح",
+ "name_en": "Brake bleeder valve",
+ "function_ar": "برغي صغير مجوف في الكالبر: يُفتح لإخراج الهواء من سائل المكبح، ثم يُغلق ويُغطى.",
+ "function_en": "A small hollow screw in the caliper: it is opened to let the air out of the brake fluid, then closed and capped.",
+ "description_ar": "صمام تنفيس المكبح (Brake bleeder valve, ATA 32) باب صغير لدائرة السائل عند العجلة. وسبب وجوده أن السائل لا ينضغط والهواء ينضغط: فقاعة في الخط تأخذ مشوار الدواسة لنفسها، فيحس الطيار دواسة إسفنجية ويضعف المكبح. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر أن الهواء إذا سخن وتمدد قد يدفع البطانة نحو القرص ويجعل المكبح يجرّ. ويصف الكتاب طريقتين للتنفيس: من أعلى إلى أسفل، تُضغط الدواسة فيخرج السائل والفقاعات من الكالبر؛ ومن أسفل إلى أعلى، يُدفع سائل نظيف بضغط من صمام الكالبر حتى يصل إلى الخزان، والفقاعات تصعد معه. وفي الحالتين يوضع خرطوم شفاف حيث يخرج السائل حتى تُرى الفقاعات: عند صمام الكالبر في الأولى، وعند الخزان في الثانية. ومستوى الخزان يُراقب، فلا يفرغ في الأولى فيدخل هواء جديد، ولا يزيد على حده في الثانية. والسائل {{fact:fluid.hydraulic}} نظيف وجديد، وما خرج من المكبح لا يُعاد إليه. مثال من الورشة: دواسة بقيت لينة بعد التنفيس، والسبب خزان فرغ في منتصف العمل فسحب الهواء من جديد.",
+ "description_en": "The brake bleeder valve (ATA 32) is a small door to the fluid circuit at the wheel. The reason for it is that fluid cannot be squeezed and air can: a bubble in the line takes the pedal's travel for itself, so the pilot feels a spongy pedal and the brake is weak. The airframe handbook mentions in its thirteenth chapter that air, when it gets hot and expands, may push the lining toward the disc and make the brake drag. The handbook describes two ways of bleeding: from top to bottom, the pedal is pressed and the fluid and the bubbles come out at the caliper; and from bottom to top, clean fluid is pushed under pressure through the caliper's valve until it reaches the reservoir, and the bubbles rise with it. In both cases a clear hose is placed where the fluid comes out so that the bubbles are seen: at the caliper's valve in the first, and at the reservoir in the second. The level of the reservoir is watched, so that in the first it does not run empty and let in new air, and in the second it does not go over its limit. The fluid is {{fact:fluid.hydraulic}}, clean and new, and what has come out of the brake is not put back into it. A workshop example: a pedal stayed soft after bleeding, and the cause was a reservoir that ran empty in the middle of the work and drew in air again.",
+ "location_ar": "في الكالبر عند كل عجلة رئيسية، من الجهة الداخلية؛ ويرسمه المجسم عند الطرف السفلي لممر السائل، وعليه غطاء مطاطي صغير.",
+ "location_en": "In the caliper at each main wheel, on the inner side; the model draws it at the lower end of the fluid passage, with a small rubber cap on it.",
+ "mesh_nodes": [
+  "brake_bleeder"
+ ],
+ "camera": {
+  "pos": [
+   0.41,
+   0.08,
+   0.99
+  ],
+  "target": [
+   0.04,
+   0.19,
+   1.15
+  ]
+ },
+ "explode": [
+  0.32,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "نفّس المكبح حين تصير الدواسة إسفنجية، وبعد كل فتح لدائرة السائل، ولو كان الفتح قصيراً.",
+  "نظّف الصمام وما حوله قبل فتحه، وأوصل الخراطيم كما يقول الدليل لطريقته، والشفاف منها حيث يخرج السائل، وتابع حتى يمر بلا فقاعات.",
+  "راقب الخزان طوال العمل حتى لا يفرغ ولا يفيض، واستعمل السائل المحدد وحده من وعاء مغلق نظيف، ولا تُعد السائل الخارج.",
+  "إن كان التنفيس بالدواسة فأغلق الصمام وهي ما زالت مضغوطة، وبالشد المحدد في الدليل فقط، فالشد الزائد قد يتلفه ويزيد التسرب.",
+  "أعد الغطاء حتى لا يدخل الوسخ، ثم اضغط الدواسة وابحث عن رطوبة حول الصمام، وصحح مستوى الخزان وجرّب المكبح."
+ ],
+ "inspection_en": [
+  "Bleed the brake when the pedal becomes spongy, and after every opening of the fluid circuit, even a short one.",
+  "Clean the valve and the area around it before you open it, connect the hoses as the manual says for its method, with the clear one where the fluid comes out, and go on until it passes without bubbles.",
+  "Watch the reservoir throughout the work so that it neither runs empty nor overflows, use only the specified fluid from a clean closed container, and do not put back the fluid that came out.",
+  "If you bleed with the pedal, close the valve while the pedal is still pressed, and only as tight as the manual specifies, because overtightening may damage it and make the leak worse.",
+  "Put the cap back so that dirt does not get in, then press the pedal and look for dampness around the valve, correct the reservoir level and try the brake."
+ ],
+ "pilot_notes_ar": [
+  "إن صارت الدواسة إسفنجية أثناء الدرج فضغطها مرات متتالية يبني الضغط، حسب دليل المعلومات؛ هذا حل للتوقف الآن لا للإقلاع.",
+  "في الفحص الخارجي انظر إلى الكالبر من الجهة الداخلية: لا سائل عند الصمام، والغطاء في مكانه.",
+  "اسأل عن آخر عمل على المكابح قبل أول رحلة بعد الصيانة، وجرّبها ببطء قبل أن تحتاجها."
+ ],
+ "pilot_notes_en": [
+  "If the pedal becomes spongy while taxiing, pressing it several times in a row builds the pressure, according to the information manual; this is a way to stop now, not to take off.",
+  "On the preflight inspection, look at the caliper from the inner side: no fluid at the valve, and the cap in its place.",
+  "Ask about the last work on the brakes before the first flight after maintenance, and try them slowly before you need them."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_caliper",
+  "brake_line",
+  "brake_master_cylinder"
+ ],
+ "lessons": [
+  "E060",
+  "E026",
+  "E032",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44, 13-67 – 13-70, 13-73"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 g"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان صمام التنفيس في الكالبر وشكله: برغي مسدس بحلمة وغطاء مطاطي عند الطرف السفلي لممر السائل.",
+   "reason": "كتاب هيكل الطائرة (Chapter 13) يذكر فتحة التنفيس في الكالبر ولا يحدد مكانها على هذا الطراز. اختيار في الرسم يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "أي من طريقتي التنفيس هي المكتوبة لمكبح 172S.",
+   "reason": "الكتاب يصف الطريقتين عموماً؛ الطريقة المطلوبة في دليل الصيانة."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "brake_piston_seal",
+ "no": 397,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "حلقة إحكام مكبس المكبح",
+ "name_en": "Brake piston O-ring",
+ "function_ar": "حلقة مطاطية في أخدود مكبس المكبح: تمنع السائل المضغوط من المرور حول المكبس، وتتركه يتحرك.",
+ "function_en": "A rubber ring in the groove of the brake piston: it stops the pressurized fluid from passing around the piston, and lets it move.",
+ "description_ar": "حلقة إحكام مكبس المكبح (Brake piston O-ring, ATA 32) حلقة من المطاط مستديرة المقطع، قطعة صغيرة يعتمد عليها المكبح كله. تجلس في أخدود حول المكبس، وتنضغط قليلاً بينه وبين جدار أسطوانته، فإذا دفع الطيار الدواسة ضغطها السائل على الجدار أكثر فأحكمت الإغلاق. وفي كثير من المكابح توضع معها حلقة سند في الجهة البعيدة عن الضغط حتى لا تُعصر في الخلوص. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر كيف تشيخ: الحرارة والضغط يطبعانها على شكل الأخدود ويقسّيان مطاطها، فتفقد مرونتها ثم تسرّب. ولهذا تُبدل حلقات المكبح كلها عند تفكيكه، وبعد كل سخونة شديدة. وهي مصنوعة لسائل بعينه، وسائل هذا المكبح {{fact:fluid.hydraulic}}؛ فسائل من عائلة أخرى يتلف المطاط ولو بدا التركيب نظيفاً. وعيبها لا يُحكم عليه بالعين وحدها، فالجرح الصغير لا يُرى. مثال من الورشة: مكبح يسرّب بعد ساعة من تركيب حلقة جديدة، ويتبين أنها التفّت حول نفسها لأنها رُكبت جافة.",
+ "description_en": "The brake piston O-ring (ATA 32) is a rubber ring with a round section, a small piece on which the whole brake depends. It sits in a groove around the piston and is squeezed a little between it and the wall of its cylinder, and when the pilot pushes the pedal the fluid presses it harder against the wall and it closes tightly. In many brakes a back-up ring is placed with it on the side away from the pressure, so that it is not squeezed into the gap. The airframe handbook explains in its thirteenth chapter how it ages: heat and pressure mold it to the shape of the groove and harden its rubber, so it loses its elasticity and then leaks. That is why all the rings of the brake are replaced when it is taken apart, and after every severe overheating. It is made for one certain fluid, and the fluid of this brake is {{fact:fluid.hydraulic}}; a fluid of another family spoils the rubber even if the work looks clean. Its faults are not judged by eye alone, because a small cut is not seen. A workshop example: a brake leaks an hour after a new ring was fitted, and it turns out that the ring had twisted because it was fitted dry.",
+ "location_ar": "في أخدود حول مكبس المكبح داخل الكالبر، بين المكبس وجدار أسطوانته.",
+ "location_en": "In a groove around the brake piston inside the caliper, between the piston and the wall of its cylinder.",
+ "mesh_nodes": [
+  "brake_piston_seal"
+ ],
+ "camera": {
+  "pos": [
+   0.36,
+   0.37,
+   0.94
+  ],
+  "target": [
+   0.03,
+   0.25,
+   1.17
+  ]
+ },
+ "explode": [
+  0.32,
+  0.1,
+  0.125
+ ],
+ "inspection_ar": [
+  "سائل حول المكبس أو على البطانة علامة حلقة انتهت؛ البطانة التي شربت السائل تُعالج أيضاً، لا الحلقة وحدها.",
+  "عند كل تفكيك ركّب حلقات جديدة، ولا تُعد المستعملة ولو بدت سليمة، لأنها انتفخت وأخذت شكل مكانها.",
+  "خذ الحلقة من غلاف مغلق يحمل نوعها وتاريخها، وتأكد أنها ضمن مدة الخزن ومناسبة لسائل المكبح، ولا تعتمد على لونها.",
+  "افحص الأخدود وجدار الأسطوانة قبل التركيب: خدش أو حافة حادة يقطع الحلقة الجديدة.",
+  "زيّت الحلقة، وأدخلها بلا أداة حادة، وتأكد أنها مستوية في الأخدود كله ولم تلتف.",
+  "بعد أي تبديل أخرج الهواء من السائل واضغط الدواسة بقوة، ثم ابحث عن التسرب قبل إعادة الطائرة إلى الخدمة."
+ ],
+ "inspection_en": [
+  "Fluid around the piston or on the lining is a sign of a ring that is finished; a lining that has soaked up the fluid is dealt with too, not only the ring.",
+  "At every disassembly fit new rings, and do not refit used ones even if they look sound, because they have swollen and taken the shape of their place.",
+  "Take the ring from a sealed package that shows its type and its date, make sure it is within its shelf life and suits the brake fluid, and do not rely on its color.",
+  "Inspect the groove and the wall of the cylinder before fitting: a scratch or a sharp edge cuts the new ring.",
+  "Lubricate the ring, put it in without a sharp tool, and make sure it lies flat in the whole groove and has not twisted.",
+  "After any replacement, remove the air from the fluid and press the pedal hard, then look for a leak before you return the airplane to service."
+ ],
+ "pilot_notes_ar": [
+  "بقعة سائل على الأرض من الجهة الداخلية للعجلة، أو خيط نازل على الإطار، يوقف الرحلة: السائل نفسه الذي نقص هو الذي يوقف الطائرة.",
+  "دواسة تنزل ببطء وأنت ضاغط عليها بقوة ثابتة تعني أن السائل يهرب من مكان ما؛ لا تقلع بها.",
+  "فرملة شديدة واحدة قد تقسّي هذه الحلقات؛ اكتبها في السجل حتى يفحصها الفني."
+ ],
+ "pilot_notes_en": [
+  "A spot of fluid on the ground on the inner side of the wheel, or a line running down the tire, stops the flight: the same fluid that is missing is what stops the airplane.",
+  "A pedal that sinks slowly while you press it with a steady force means that the fluid is escaping somewhere; do not take off with it.",
+  "One very heavy braking may harden these rings; write it in the record so that the mechanic inspects them."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_piston",
+  "brake_caliper",
+  "brake_lining"
+ ],
+ "lessons": [
+  "E060",
+  "E032",
+  "E026",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-69 – 13-72, Figure 13-122"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 g, 9-30 e – h"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حلقة واحدة في أخدود على المكبس نفسه بلا حلقة سند كما في المجسم.",
+   "reason": "اختيار في الرسم؛ كتاب هيكل الطائرة (Chapter 13) يصف حلقة الإحكام وحلقة السند في المكابح عموماً، ولا مصدر عام يحدد ترتيب هذا الطراز. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "دواسة تنزل ببطء تحت ضغط ثابت علامة تسرب.",
+   "reason": "ممارسة عامة معروفة؛ دليل المعلومات يذكر الدواسة اللينة والمشوار الزائد فقط."
+  }
+ ]
+}

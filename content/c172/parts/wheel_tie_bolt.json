@@ -1,0 +1,104 @@
+{
+ "id": "wheel_tie_bolt",
+ "no": 392,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "برغي ربط نصفي العجلة",
+ "name_en": "Wheel tie bolt",
+ "function_ar": "براغٍ طويلة تمر في نصفي العجلة وتجعلهما قطعة واحدة، وتقاوم ضغط الهواء الذي يدفعهما متباعدين.",
+ "function_en": "Long bolts that pass through both wheel halves and make them one piece, and resist the air pressure that pushes them apart.",
+ "description_ar": "برغي ربط نصفي العجلة (Wheel tie bolt, ATA 32) برغي طويل يدخل من وجه أحد النصفين ويخرج من الآخر، وعلى طرفه صمولة. وهو لا يحمل ثقل الطائرة مباشرة، بل يشد النصفين حتى لا يتحرك أحدهما على الآخر. وحمله لا يهدأ: ضغط الهواء في الإطار يدفع النصفين متباعدين حتى والطائرة واقفة، وكل دورة للعجلة تضيف حملاً صغيراً وتزيله. ولهذا يذكر كتاب هيكل الطائرة في فصله الثالث عشر أن براغي الربط تعمل تحت إجهاد شديد، وأنها تستطيل مع الخدمة، وأن الشقوق تُطلب في مكانين: عند الأسنان، وتحت الرأس. ومن هنا أهمية الشد المتساوي: مفتاح عزم معاير، والتسلسل المكتوب في دليل العجلة، لا مفتاح الصدم. وترتيب الفك ثابت أيضاً: يخرج هواء الإطار كله أولاً، ثم تُنزل العجلة عن المحور، ثم تُفك البراغي. مثال من الورشة: بعد تبديل إطار شدّ فني البراغي واحداً بعد الآخر حول الدائرة بدل التسلسل المكتوب، فبقي فراغ رقيق بين النصفين، فأُفرغ الإطار وأُعيد العمل من أوله.",
+ "description_en": "The wheel tie bolt (ATA 32) is a long bolt that goes in at the face of one half and comes out of the other, with a nut on its end. It does not carry the weight of the airplane directly; it clamps the two halves so that one does not move on the other. Its load never rests: the air pressure in the tire pushes the halves apart even while the airplane is parked, and every turn of the wheel adds a small load and takes it away. That is why the airframe handbook says in its thirteenth chapter that tie bolts work under great stress, that they stretch in service, and that cracks are looked for in two places: at the threads and under the head. Hence the importance of even tightening: a calibrated torque wrench and the sequence written in the wheel's manual, not an impact wrench. The order of removal is fixed too: all the air of the tire comes out first, then the wheel is taken off the axle, then the bolts are undone. A workshop example: after changing a tire, a mechanic tightened the bolts one after another around the circle instead of in the written sequence, so a thin gap stayed between the halves, and the tire was deflated and the work was done again from the beginning.",
+ "location_ar": "حول وسط كل عجلة رئيسية، موزعة على دائرة بين المحور وحافة الجنط، وتعبر النصفين من جهة إلى جهة.",
+ "location_en": "Around the middle of each main wheel, spread on a circle between the axle and the rim, passing through both halves from side to side.",
+ "mesh_nodes": [
+  "wheel_tie_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0.35,
+   0.38,
+   1.59
+  ],
+  "target": [
+   -0.05,
+   0.24,
+   1.28
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.15
+ ],
+ "inspection_ar": [
+  "تأكد أن كل البراغي والصواميل موجودة ومحكمة، وأن لا حركة ولا فراغ بين النصفين؛ برغي ناقص يكفي لإنزال العجلة وفحصها كاملة.",
+  "بعد التفكيك نظّف البراغي وافحص الأسنان والمنطقة تحت الرأس بحثاً عن الاستطالة والشقوق والتآكل.",
+  "نفّذ الفحص بالجسيمات المغناطيسية حين يطلبه دليل العجلة، فالشق الصغير تحت الرأس قد لا تراه العين.",
+  "افحص ثقوب البراغي في النصفين: الثقب الذي صار بيضوياً يعني أن البرغي كان يتحرك.",
+  "اشدد بمفتاح عزم معاير وبالتسلسل المكتوب، ولا تستعمل مفتاح الصدم لا للشد ولا للفك.",
+  "فرّغ هواء الإطار كله قبل إرخاء أي صمولة، لأن البراغي وحدها تمسك النصفين ضد الضغط."
+ ],
+ "inspection_en": [
+  "Make sure all the bolts and nuts are present and secure, and that there is no movement and no gap between the halves; one missing bolt is enough to remove the wheel and inspect it completely.",
+  "After disassembly, clean the bolts and inspect the threads and the area under the head for stretch, cracks and corrosion.",
+  "Do the magnetic particle inspection when the wheel's manual asks for it, because the eye may not see a small crack under the head.",
+  "Inspect the bolt holes in both halves: a hole that has become oval means that the bolt was moving.",
+  "Tighten with a calibrated torque wrench and in the written sequence, and do not use an impact wrench either to tighten or to undo.",
+  "Release all the air of the tire before you loosen any nut, because only the bolts hold the halves against the pressure."
+ ],
+ "pilot_notes_ar": [
+  "غطاء العجلة يخفي أكثر هذه البراغي؛ ما تراه منها بالمصباح يجب أن يكون كاملاً، وما لا تراه يفحصه الفني في الصيانة الدورية.",
+  "لا ترخِ أي برغي في العجلة لإخراج الهواء من الإطار: الهواء يخرج من صمامه فقط.",
+  "بعد هبوط قاسٍ اطلب فحص العجلة والبراغي، ولا تكتفِ بأن الإطار ما زال منفوخاً."
+ ],
+ "pilot_notes_en": [
+  "The wheel fairing hides most of these bolts; those you can see with a flashlight must all be there, and those you cannot see are inspected by the mechanic at scheduled maintenance.",
+  "Do not loosen any bolt in the wheel to let the air out of the tire: the air comes out only through its valve.",
+  "After a hard landing, ask for the wheel and the bolts to be inspected, and do not be content that the tire still holds air."
+ ],
+ "related": [
+  "wheel_half",
+  "main_wheel_tire",
+  "brake_disc",
+  "main_axle"
+ ],
+ "lessons": [
+  "E058",
+  "E031",
+  "E028",
+  "E034",
+  "E059"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List (32 – Landing Gear)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-34 – 13-41, 13-88"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 e"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "العجلة الرئيسية في 172S من نصفين يربطهما برغي طويل بصمولة وحلقتين.",
+   "reason": "قائمة المعدات تذكر مجموعة العجلة فقط، وكتاب هيكل الطائرة (Chapter 13) يصف العجلة ذات النصفين على الطائرات الخفيفة. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد البراغي ومواضعها، وجهة الرأس وجهة الصمولة كما في المجسم.",
+   "reason": "اختيار في الرسم؛ لا مصدر عام يحددها لهذا الطراز."
+  }
+ ]
+}

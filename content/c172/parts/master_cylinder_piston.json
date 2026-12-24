@@ -1,0 +1,106 @@
+{
+ "id": "master_cylinder_piston",
+ "no": 400,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "مكبس الأسطوانة الرئيسية",
+ "name_en": "Master cylinder piston",
+ "function_ar": "مكبس صغير يدفعه أعلى الدواسة فيضغط السائل نحو مكبح العجلة، ثم يعيده نابض حين تُرفع القدم.",
+ "function_en": "A small piston that the top of the pedal pushes, so it presses the fluid toward the wheel brake; a spring brings it back when the foot is lifted.",
+ "description_ar": "مكبس الأسطوانة الرئيسية (Master cylinder piston, ATA 32) هو أول جزء يلمس السائل بعد قدم الطيار. وفي هذه الطائرة أسطوانتان على دواستي الطيار، لكل عجلة رئيسية أسطوانة، ففي كل منهما مكبس وعمود ونابض. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر دورة العمل: العمود يدفع المكبس إلى داخل الأسطوانة، فتحكم حلقة مطاطية الإغلاق وتُسد فتحة التعويض بين الأسطوانة والخزان، ومن هذه اللحظة فقط يبدأ الضغط. وكلما زاد دفع القدم زاد الضغط، فلا يوجد مصدر قوة آخر. وحين ترتفع القدم يدفع النابض المكبس إلى أول مشواره، ويعود السائل من العجلة، وتنفتح فتحة التعويض. وهذه العودة الكاملة مهمة كالدفع نفسه، لأن السائل يحتاجها ليتمدد حين يسخن. مثال من الورشة: مكبح يسخن في جهة واحدة والكالبر سليم؛ يُفحص عند الدواسة فيتبين أن المكبس لا يرجع آخر مشواره لأن عموده يحتك، فبقي الخط مضغوطاً بعد رفع القدم.",
+ "description_en": "The master cylinder piston (ATA 32) is the first part to touch the fluid after the pilot's foot. This airplane has two cylinders on the pilot's pedals, one for each main wheel, so in each of them there is a piston, a rod and a spring. The airframe handbook explains the working cycle in its thirteenth chapter: the rod pushes the piston into the cylinder, a rubber ring closes tightly and the compensating port between the cylinder and the reservoir is shut, and only from this moment does the pressure begin. The more the foot pushes, the more the pressure rises, because there is no other source of force. When the foot is lifted, the spring pushes the piston to the start of its stroke, the fluid comes back from the wheel, and the compensating port opens. This full return matters as much as the push itself, because the fluid needs it to expand when it gets hot. A workshop example: a brake gets hot on one side while the caliper is sound; the search moves to the pedal, and it turns out that the piston does not return all the way because its rod rubs, so the line stayed under pressure after the foot was lifted.",
+ "location_ar": "داخل كل من أسطوانتي المكابح عند دواستي الطيار، تحت لوحة العدادات؛ يخرج عموده من أعلى الأسطوانة نحو الدواسة.",
+ "location_en": "Inside each of the two brake cylinders at the pilot's pedals, under the instrument panel; its rod comes out of the top of the cylinder toward the pedal.",
+ "mesh_nodes": [
+  "master_cylinder_piston"
+ ],
+ "camera": {
+  "pos": [
+   1.28,
+   0.96,
+   -0.79
+  ],
+  "target": [
+   1.1,
+   0.88,
+   -0.27
+  ]
+ },
+ "explode": [
+  -0.072,
+  0.132,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط الدواسة وارفع قدمك ببطء: يجب أن يرجع العمود إلى آخر مشواره وحده وبلا توقف في الطريق.",
+  "ابحث عن سائل حول العمود حيث يخرج من الأسطوانة وتحته على الأرضية: التسرب هناك من مانع العمود.",
+  "دواسة تنزل ببطء بلا أي تسرب خارجي قد تعني أن السائل يمر من حول المكبس داخل الأسطوانة نفسها.",
+  "عند التفكيك افحص المكبس وجدار الأسطوانة: خدوش وتآكل، وافحص النابض والعمود، وركّب حلقات جديدة تناسب السائل المحدد.",
+  "بعد التجميع أخرج الهواء من الدائرة، وتأكد أن العجلة تدور حرة فور رفع القدم."
+ ],
+ "inspection_en": [
+  "Press the pedal and lift your foot slowly: the rod must return to the end of its travel by itself, without stopping on the way.",
+  "Look for fluid around the rod where it comes out of the cylinder and on the floor under it: a leak there is from the rod's seal.",
+  "A pedal that sinks slowly with no leak outside may mean that the fluid is passing around the piston inside the cylinder itself.",
+  "When it is apart, inspect the piston and the wall of the cylinder for scratches and corrosion, inspect the spring and the rod, and fit new rings that suit the specified fluid.",
+  "After assembly, remove the air from the circuit, and make sure the wheel turns freely as soon as the foot is lifted."
+ ],
+ "pilot_notes_ar": [
+  "ارفع قدمك تماماً عن أعلى الدواسة حين لا تفرمل: لمسة خفيفة تكفي ليترك المكبس مكانه ويبقى ضغط صغير يسخن المكبح.",
+  "لا يوجد مضاعف لقوة القدم في هذه الطائرة؛ إن ضعف المكبح أثناء الدرج فارفع قدمك ثم اضغط ثانية بقوة كما يقول دليل المعلومات.",
+  "قبل الرحلة اضغط كل دواسة وحدها: مقاومة متساوية ورجوع كامل في الجهتين."
+ ],
+ "pilot_notes_en": [
+  "Take your foot completely off the top of the pedal when you are not braking: a light touch is enough for the piston to leave its place, and a small pressure stays that heats the brake.",
+  "There is nothing that multiplies the force of the foot in this airplane; if the brake gets weak while taxiing, lift your foot and then press again hard, as the information manual says.",
+  "Before the flight, press each pedal alone: equal resistance and a full return on both sides."
+ ],
+ "related": [
+  "brake_master_cylinder",
+  "rudder_pedals",
+  "brake_piston",
+  "disc_brake"
+ ],
+ "lessons": [
+  "E060",
+  "E061",
+  "E026",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-51 – 13-54, 13-69 – 13-71"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 g, 9-30 e – h"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المكبس والعمود والنابض، وخروج العمود من أعلى الأسطوانة كما في المجسم.",
+   "reason": "دليل المعلومات يذكر أسطوانة على كل من دواستي الطيار ولا يصف داخلها. اختيار في الرسم على وصف كتاب هيكل الطائرة (Chapter 13)؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "دواسة تنزل ببطء بلا تسرب خارجي تعني مرور السائل حول المكبس.",
+   "reason": "ممارسة عامة معروفة في الأسطوانات الهيدروليكية؛ لا نص عام يقوله لهذا الطراز."
+  },
+  {
+   "claim_ar": "لا مضاعف لقوة القدم في مكابح 172S.",
+   "reason": "دليل المعلومات لا يذكر أي مضاعف ويصف خطاً هيدروليكياً من الأسطوانة إلى المكبح؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}
