@@ -24,7 +24,7 @@
   "Name what increases capacitance and how capacitors add up in parallel.",
   "Handle a strobe unit safely after its switch has been turned off."
  ],
- "summary_ar": "كيف تخرج ومضة قوية من سلك رفيع، ولماذا تبقى وحدة الوميض خطرة بعد إطفائها: لوحان وعازل يمتلئان على مهل ويفرغان دفعة واحدة، في طرف الجناح وفي المغناطيس.",
+ "summary_ar": "كيف تخرج ومضة قوية من سلك رفيع، ولماذا تبقى وحدة الوميض خطرة بعد إطفائها: لوحان وعازل يمتلئان على مهل ويفرغان دفعة واحدة، في طرف الجناح وفي مغناطيس الإشعال.",
  "summary_en": "How a powerful flash comes out of a thin wire, and why a strobe unit stays dangerous after it is switched off: two plates and an insulator that fill slowly and empty all at once, at the wing tip and in the magneto.",
  "body": [
   {
@@ -93,7 +93,7 @@
    "type": "text",
    "heading": "في 172S",
    "heading_en": "On the 172S",
-   "text": "في وحدة الوميض ذات أنبوب الغاز يرفع مزود الطاقة الجهد ويملأ مكثفاً بتيار صغير، ثم يفرغه مرة واحدة في الأنبوب فيومض الغاز. الطاقة نفسها، لكنها صُرفت في زمن أقصر بكثير، فصارت القدرة هائلة. تذكّر من E132 أن القدرة طاقة على زمن.\n\nوفي مغناطيس الإشعال مكثف عبر نقاط القاطع يستقبل اندفاع التيار لحظة تنفتح، فلا تحترق بالشرر (E083). وفي مخطط الكهرباء بدليل الطائرة مكثف عند مخرج المولد: يمتلئ حين يعلو الجهد ويفرغ حين يهبط، فيصير الجهد أهدأ. وفي طائرات أخرى يقيس مكثف كمية الوقود، أما 172S فتستعمل مقاومة متغيرة (E082).",
+   "text": "في وحدة الوميض ذات أنبوب الغاز يرفع مزود الطاقة الجهد ويملأ مكثفاً بتيار صغير، ثم يفرغه مرة واحدة في الأنبوب فيومض الغاز. الطاقة نفسها، لكنها صُرفت في زمن أقصر بكثير، فصارت القدرة هائلة. تذكّر من E132 أن القدرة طاقة على زمن.\n\nوفي مغناطيس الإشعال (الماغنيتو) مكثف عبر نقاط القاطع يستقبل اندفاع التيار لحظة تنفتح، فلا تحترق بالشرر (E083). وفي مخطط الكهرباء بدليل الطائرة مكثف عند مخرج المولد: يمتلئ حين يعلو الجهد ويفرغ حين يهبط، فيصير الجهد أهدأ. وفي طائرات أخرى يقيس مكثف كمية الوقود، أما 172S فتستعمل مقاومة متغيرة (E082).",
    "text_en": "In a strobe unit with a gas tube, the power supply raises the voltage and fills a capacitor with a small current, then empties it all at once into the tube, and the gas flashes. It is the same energy, but spent in a much shorter time, so the power is enormous. Remember from E132 that power is energy over time.\n\nIn a magneto a capacitor across the breaker points takes up the rush of current at the moment they open, so that they are not burned by sparking (E083). In the electrical diagram of the airplane's handbook there is a capacitor at the alternator output: it fills when the voltage rises and empties when it falls, so the voltage becomes steadier. In other airplanes a capacitor measures the fuel quantity, but the 172S uses a variable resistance (E082)."
   },
   {

@@ -8,7 +8,7 @@ export default {
   facts: [],
   draw(g, W, H, p, C, env) {
     const z = z1(W, H), T = tags(g, W, H, C, env), cu = "#B8652A";
-    const needle = (x, y, r, dx, dy) => { const a = Math.atan2(dy, dx), c = Math.cos(a) * r * 0.78, s = Math.sin(a) * r * 0.78, k = 0.26; disc(g, x, y, r, C.panel, C.muted, 1.5); for (const [d, q] of [[1, C.power], [-1, C.ink]]) { g.beginPath(); g.moveTo(x + d * c, y + d * s); g.lineTo(x - s * k, y + c * k); g.lineTo(x + s * k, y - c * k); g.closePath(); g.fillStyle = q; g.fill(); } disc(g, x, y, r * 0.09, C.bg); };
+    const needle = (x, y, r, dx, dy) => { const a = Math.atan2(dy, dx), c = Math.cos(a) * r * 0.78, s = Math.sin(a) * r * 0.78, k = 0.26; disc(g, x, y, r, C.panel, C.muted, 1.5); for (const [d, q] of [[1, C.ctrl], [-1, C.ink]]) { g.beginPath(); g.moveTo(x + d * c, y + d * s); g.lineTo(x - s * k, y + c * k); g.lineTo(x + s * k, y - c * k); g.closePath(); g.fillStyle = q; g.fill(); } disc(g, x, y, r * 0.09, C.bg); };
     if (p < 0.445) {
       const I = amp(p), A = Math.abs(I), x = W / 2, y = H / 2, R = Math.min(H * 0.385, W * 0.36), dir = I < 0 ? -1 : 1;
       for (let i = 1; i <= 4; i++) { const r = R * (0.3 + i * 0.175); if (A > 0.03) { g.beginPath(); g.arc(x, y, r, 0, PI2); g.strokeStyle = alpha(C.sys, A * (0.85 - i * 0.14)); g.lineWidth = (3.4 - i * 0.5) * z; g.stroke(); if (i % 2) for (const b of [0.2, 0.2 + PI2 / 3, 0.2 + 2 * PI2 / 3]) { const e = b + i, tx = Math.sin(e) * dir, ty = -Math.cos(e) * dir, X = x + Math.cos(e) * r, Y = y + Math.sin(e) * r; arrow(g, X - tx * 5 * z, Y - ty * 5 * z, X + tx * 7 * z, Y + ty * 7 * z, alpha(C.sys, A), 3 * z, 10 * z); } } }
@@ -34,7 +34,7 @@ export default {
     const back = [[x - a, y1 + 1], [sx, y1 + 1], [sx, y1 + 22 * z]]; line(g, back, cu, 2.6 * z); for (let i = 0; i < 3; i++) line(g, [[sx - (13 - i * 4.5) * z, y1 + (22 + i * 5) * z], [sx + (13 - i * 4.5) * z, y1 + (22 + i * 5) * z]], C.ink, 2.2);
     if (I > 0.5) for (const q of [path(run), path(back)]) { const m = Math.max(2, Math.round(q.len / (20 * z))); for (let i = 0; i < m; i++) { const e = q.at((i / m + k / q.len) % 1); disc(g, e.x, e.y, 2.6 * z, C.accent); } }
     // poles, compass
-    if (I > 0.3) { label(g, "N", x - a * 0.72, y0 - 11 * z, { s: 17 * z, w: 700, mono: true, c: C.power }); label(g, "S", x - a * 0.98, y1 + 16 * z, { s: 17 * z, w: 700, mono: true, c: C.ink }); }
+    if (I > 0.3) { label(g, "N", x - a * 0.72, y0 - 11 * z, { s: 17 * z, w: 700, mono: true, c: C.ctrl, bg: C.bg }); label(g, "S", x - a * 0.98, y1 + 16 * z, { s: 17 * z, w: 700, mono: true, c: C.ink }); }
     const cx = Math.min(x + a + 100 * z, W - 26 * z), cy = (y0 + y1) / 2; needle(cx, cy, 20 * z, 0.12, I * 1.3 - 0.4);
     T.keep([x - a, y0, 2 * a, y1 - y0]); T.keep([cx - 21 * z, cy - 21 * z, 42 * z, 42 * z]); T.keep([x - tx, yt - 12 * z, 2 * tx, yd - yt + 24 * z]);
     if (p < 0.64) { T("تيار صغير", lerp(sx, x - a, 0.36), y0 + 4 * z, { at: "b", d: 6, c: C.accent }); }

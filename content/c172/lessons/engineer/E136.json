@@ -10,12 +10,12 @@
   "24"
  ],
  "level": "intermediate",
- "duration_min": 11,
+ "duration_min": 12,
  "objectives_ar": [
   "أن يحدد المصعد والمهبط والاتجاه المسموح في رمز الثنائي.",
   "أن يشرح ما يحدث للحاجز في الانحياز الأمامي والعكسي.",
   "أن يذكر أربعة أماكن يعمل فيها ثنائي في 172S وعمله في كل منها.",
-  "أن يحكم على ثنائي من قراءتي أوميتر."
+  "أن يحكم على ثنائي من قراءتين لمقياس المقاومة."
  ],
  "objectives_en": [
   "Identify the anode, the cathode and the permitted direction in the symbol of a diode.",
@@ -30,29 +30,29 @@
    "type": "text",
    "heading": "لماذا يهم؟",
    "heading_en": "Why does it matter?",
-   "text": "في طائرة 172S بلوحة G1000 يفقد أحد الناقلين الرئيسيين كهرباءه، وتبقى الشاشة الأساسية والراديو الأول يعملان. لم يحوّل أحد مفتاحاً، ولم يتحرك أي مرحّل. ولم يسحب الناقل الميت شيئاً من الناقل السليم، مع أن الاثنين موصولان بالنقطة نفسها.\n\nالذي قرر ذلك قطعة بحجم الأصبع، بلا أجزاء متحركة، تعرف شيئاً واحداً: التيار يمر من هنا، ولا يرجع. من دونها كان عطل ناقل سيجر معه كل شيء.",
-   "text_en": "In a 172S with the G1000 panel, one of the two main buses loses its power, and the primary display and the first radio keep working. Nobody moved a switch, and no contactor moved. The dead bus did not drain anything from the good one either, although both are connected to the same point.\n\nWhat decided this is a finger-sized part with nothing moving in it, which knows only one thing: current passes this way and does not come back. Without it, the failure of one bus would have dragged everything down with it."
+   "text": "في طائرة 172S بلوحة G1000 يحدث قصر في أحد الناقلين الرئيسيين، فينفتح قاطع تغذيته ويموت الناقل. ومع ذلك تبقى الشاشة الأساسية والراديو الأول يعملان. لم يحوّل أحد مفتاحاً، ولم يتحرك أي مرحّل. ولم يجرّ القصر الناقل السليم معه، مع أن الاثنين موصولان بالنقطة نفسها.\n\nالذي قرر ذلك قطعة صغيرة بلا أجزاء متحركة، تعرف شيئاً واحداً: التيار يمر من هنا، ولا يرجع. من دونها كان قصر في ناقل واحد قد يطفئ كل شيء.",
+   "text_en": "In a 172S with the G1000 panel, a short circuit happens on one of the two main buses, so its feeder breaker opens and the bus dies. Even so, the primary display and the first radio keep working. Nobody moved a switch, and no contactor moved. The short did not drag the good bus down with it either, although both are connected to the same point.\n\nWhat decided this is a small part with nothing moving in it, which knows only one thing: current passes this way and does not come back. Without it, a short on one bus could have put out everything."
   },
   {
    "type": "text",
    "heading": "باب يفتح إلى جهة واحدة",
    "heading_en": "A door that opens one way",
-   "text": "الثنائي (Diode) له طرفان: المصعد (Anode) والمهبط (Cathode). إذا كان جهد المصعد أعلى مرّ التيار من المصعد إلى المهبط، ومقاومته قليلة. وإذا كان جهد المهبط أعلى لم يمر شيء.\n\nوفي المخطط رمزه مثلث يلامس خطاً. رأس المثلث يشير إلى اتجاه التيار الاصطلاحي المسموح، والخط هو المهبط. وعلى القطع الصغيرة يدل شريط مرسوم على طرف المهبط. هنا تظهر فائدة التيار الاصطلاحي الذي اخترناه في E128: السهم في الرمز يتبعه.",
-   "text_en": "A diode has two ends: the anode and the cathode. If the anode is at the higher voltage, current flows from the anode to the cathode with little resistance. If the cathode is at the higher voltage, nothing flows.\n\nIn a diagram its symbol is a triangle touching a line. The tip of the triangle points in the direction in which conventional current may flow, and the line is the cathode. On small parts a painted band marks the cathode end. Here the conventional current that we chose in E128 pays off: the arrow in the symbol follows it."
+   "text": "الثنائي (Diode) له طرفان: المصعد (Anode) والمهبط (Cathode). إذا كان جهد المصعد أعلى مرّ التيار من المصعد إلى المهبط، ومقاومته قليلة. وإذا كان جهد المهبط أعلى لم يمر إلا تسرب لا يُذكر.\n\nوفي المخطط رمزه مثلث يلامس خطاً. رأس المثلث يشير إلى اتجاه التيار الاصطلاحي المسموح، والخط هو المهبط. وعلى القطعة نفسها يدل شريط أو نقطة على طرف المهبط. هنا تظهر فائدة التيار الاصطلاحي الذي اخترناه في E128: السهم في الرمز يتبعه.",
+   "text_en": "A diode has two ends: the anode and the cathode. If the anode is at the higher voltage, current flows from the anode to the cathode with little resistance. If the cathode is at the higher voltage, nothing passes but a negligible leak.\n\nIn a diagram its symbol is a triangle touching a line. The tip of the triangle points in the direction in which conventional current may flow, and the line is the cathode. On the part itself a band or a dot marks the cathode end. Here the conventional current that we chose in E128 pays off: the arrow in the symbol follows it."
   },
   {
    "type": "text",
    "heading": "ماذا يحدث في الداخل؟",
    "heading_en": "What happens inside?",
-   "text": "الثنائي قطعة سيليكون واحدة نصفاها مختلفان. نصف نوعه N فيه إلكترونات زائدة، ونصف نوعه P فيه أماكن ناقصة تسمى ثقوباً، تتصرف كشحنات موجبة. وعند التقاء النصفين منطقة رقيقة خالية من النوعين، هي الحاجز.\n\nصِل الموجب بـP والسالب بـN: تندفع الشحنات من الجهتين نحو الحاجز فيضيق وينهار، ويمر التيار. هذا هو الانحياز الأمامي (Forward bias). اعكس القطبين: تنسحب الشحنات بعيداً، ويتسع الحاجز، ويقف التيار. هذا هو الانحياز العكسي (Reverse bias).\n\nوالمرور ليس مجانياً. يبقى على الثنائي هبوط صغير أقل من فولت واحد، يتحول إلى حرارة. ولهذا تُركّب ثنائيات التيار الكبير على معدن يبردها.",
-   "text_en": "A diode is a single piece of silicon with two different halves. The N-type half has spare electrons, and the P-type half has empty places called holes, which behave like positive charges. Where the halves meet there is a thin zone empty of both: this is the barrier.\n\nConnect plus to P and minus to N: charges from both sides are pushed toward the barrier, it narrows and gives way, and current flows. This is forward bias. Turn the poles round: the charges are pulled away, the barrier widens and the current stops. This is reverse bias.\n\nPassing through is not free. A small drop of less than one volt stays across the diode and turns into heat. That is why diodes for large currents are mounted on metal that cools them."
+   "text": "ثنائي السيليكون قطعة واحدة نصفاها مختلفان. نصف نوعه N فيه إلكترونات زائدة، ونصف نوعه P فيه أماكن ناقصة تسمى ثقوباً، تتصرف كشحنات موجبة. وعند التقاء النصفين منطقة رقيقة خالية من النوعين، هي الحاجز.\n\nصِل الموجب بـP والسالب بـN: تندفع الشحنات من الجهتين نحو الحاجز فيضيق، ويمر التيار. هذا هو الانحياز الأمامي (Forward bias). اعكس القطبين: تنسحب الشحنات بعيداً، ويتسع الحاجز، ويقف التيار. هذا هو الانحياز العكسي (Reverse bias).\n\nوالمرور ليس مجانياً. يبقى على ثنائي السيليكون هبوط صغير، نحو {{fact:ex.diode_drop}}، يتحول إلى حرارة. ولهذا تُركّب ثنائيات التيار الكبير على معدن يبردها.",
+   "text_en": "A silicon diode is a single piece with two different halves. The N-type half has spare electrons, and the P-type half has empty places called holes, which behave like positive charges. Where the halves meet there is a thin zone empty of both: this is the barrier.\n\nConnect plus to P and minus to N: charges from both sides are pushed toward the barrier, it narrows, and current flows. This is forward bias. Turn the poles round: the charges are pulled away, the barrier widens and the current stops. This is reverse bias.\n\nPassing through is not free. A small drop, about {{fact:ex.diode_drop}}, stays across a silicon diode and turns into heat. That is why diodes for large currents are mounted on metal that cools them."
   },
   {
    "type": "text",
    "heading": "أربعة أبواب في 172S",
    "heading_en": "Four doors on the 172S",
-   "text": "الأول عند الناقل الأساسي: يصله ثنائي من كل ناقل رئيسي. الناقل الأعلى جهداً يغذيه، والناقل الميت لا يسحب منه، لأن ثنائيه يصير في انحياز عكسي.\n\nالثاني في دائرة الطاقة الخارجية: إن جاءت العربة بقطبين معكوسين منع الثنائي تيار ملف المرحّل، فلا يغلق المرحّل ولا يصل الجهد المعكوس إلى الطائرة.\n\nالثالث عبر ملفات المرحّلات: وهو في العمل العادي لا يمرر شيئاً. وحين تفتح المفتاح وينهار المجال، كما في E134، يعطي تيار الملف طريقاً يدور فيه حتى يهدأ، فلا يقفز جهد عالٍ إلى الأسلاك.\n\nالرابع داخل المولد المتناوب: مجموعة ثنائيات تجعل تياره في اتجاه واحد، وتمنع البطارية من أن تفرغ فيه والمحرك متوقف. وسترى في E137 التيار الذي يدخلها.",
-   "text_en": "The first is at the essential bus: a diode reaches it from each main bus. The bus with the higher voltage feeds it, and a dead bus cannot draw from it, because its diode goes into reverse bias.\n\nThe second is in the external power circuit: if the ground cart arrives with its poles reversed, the diode blocks the current of the contactor coil, so the contactor does not close and the reversed voltage never reaches the airplane.\n\nThe third is across the coils of the contactors: in normal work it passes nothing. When you open the switch and the field collapses, as in E134, it gives the coil's current a path to circle in until it dies down, so no high voltage jumps into the wiring.\n\nThe fourth is inside the alternator: a set of diodes makes its current flow in one direction, and keeps the battery from running down into it when the engine is stopped. In E137 you will see the current that goes into them."
+   "text": "الأول عند الناقل الأساسي: يصله ثنائي من كل ناقل رئيسي. الناقل الأعلى جهداً يغذيه، والناقل الميت لا يسحب منه، لأن ثنائيه يصير في انحياز عكسي. وناقل التغذية المتبادلة موصول بالطريقة نفسها.\n\nالثاني في دائرة الطاقة الخارجية: إن جاءت العربة بقطبين معكوسين منع الثنائي تيار ملف المرحّل، فلا يغلق المرحّل ولا يصل الجهد المعكوس إلى الطائرة.\n\nالثالث عبر ملف مرحّل البطارية وعبر ملف مرحّل البادئ: وهو في العمل العادي لا يمرر شيئاً. وحين تفتح المفتاح وينهار المجال، كما في E134، يعطي تيار الملف طريقاً يدور فيه حتى يهدأ، فلا يقفز جهد عالٍ إلى الأسلاك.\n\nالرابع داخل المولد المتناوب: مجموعة ثنائيات تجعل تياره في اتجاه واحد، وتمنع تيار الناقل من الرجوع إليه. وسترى في E137 التيار الذي يدخلها.",
+   "text_en": "The first is at the essential bus: a diode reaches it from each main bus. The bus with the higher voltage feeds it, and a dead bus cannot draw from it, because its diode goes into reverse bias. The crossfeed bus is connected in the same way.\n\nThe second is in the external power circuit: if the ground cart arrives with its poles reversed, the diode blocks the current of the contactor coil, so the contactor does not close and the reversed voltage never reaches the airplane.\n\nThe third is across the coil of the battery contactor and across that of the starter contactor: in normal work it passes nothing. When you open the switch and the field collapses, as in E134, it gives the coil's current a path to circle in until it dies down, so no high voltage jumps into the wiring.\n\nThe fourth is inside the alternator: a set of diodes makes its current flow in one direction, and keeps the current of the bus from flowing back into it. In E137 you will see the current that goes into them."
   },
   {
    "type": "motion",
@@ -68,18 +68,18 @@
     },
     {
      "at": 0.26,
-     "text": "يموت الناقل الأول: يتسع حاجز ثنائيه وينغلق الباب، والناقل الثاني يحمل الأحمال وحده.",
-     "text_en": "The first bus dies: the barrier in its diode widens and the door shuts, and the second bus carries the loads alone."
+     "text": "قصر في الناقل الأول يفتح قاطع تغذيته فيموت. يتسع حاجز ثنائيه وينغلق الباب، والناقل الثاني يحمل الأحمال وحده.",
+     "text_en": "A short on the first bus opens its feeder breaker and the bus dies. The barrier in its diode widens and the door shuts, and the second bus carries the loads alone."
     },
     {
      "at": 0.52,
-     "text": "تخيل سلكاً مكان الثنائي: يصعد التيار إلى الناقل الميت وأحماله، فيهبط الجهد وتخفت الشاشة.",
-     "text_en": "Imagine a wire in place of the diode: current climbs into the dead bus and its loads, the voltage sags and the screen goes dim."
+     "text": "تخيل سلكاً مكان الثنائي: يصعد التيار من الناقل الأساسي إلى القصر، فينهار الجهد وتنطفئ الشاشة والراديو.",
+     "text_en": "Imagine a wire in place of the diode: current climbs from the essential bus into the short, the voltage collapses, and the display and the radio go dark."
     },
     {
      "at": 0.78,
-     "text": "أعد الثنائي: ينقطع التيار الراجع في الحال، وتعود الشاشة والراديو كما كانا.",
-     "text_en": "Put the diode back: the backflow stops at once, and the screen and the radio are as they were."
+     "text": "أعد الثنائي: ينقطع التيار الراجع في الحال مع أن القصر باقٍ، وتعود الشاشة والراديو كما كانا.",
+     "text_en": "Put the diode back: the backflow stops at once although the short is still there, and the display and the radio are as they were."
     }
    ]
   },
@@ -88,8 +88,8 @@
    "tone": "info",
    "title": "أقارب الثنائي",
    "title_en": "Relatives of the diode",
-   "text": "الثنائي الباعث للضوء (LED) يحوّل طاقة الشحنات عند الحاجز إلى ضوء بدل الحرارة، ولهذا هو أيضاً لا يضيء إن عكسته. وثنائي زينر (Zener diode) مصنوع ليمرر التيار العكسي عند جهد محدد ثابت، فتستعمله وحدة تحكم المولد مرجعاً تقيس عليه الجهد.",
-   "text_en": "A light-emitting diode (LED) turns the energy of the charges at the barrier into light instead of heat, and that is why it, too, does not light if you reverse it. A Zener diode is made to let reverse current through at one fixed voltage, so an alternator control unit uses it as the reference against which it measures the voltage."
+   "text": "الثنائي الباعث للضوء (LED) يحوّل طاقة الشحنات عند الحاجز إلى ضوء بدل الحرارة، ولهذا هو أيضاً لا يضيء إن عكسته. ومنه مصباح اختبار البطارية الاحتياطية الأخضر في طائرات G1000.\n\nوثنائي زينر (Zener diode) مصنوع ليمرر التيار العكسي عند جهد محدد ثابت، فتستعمله وحدات تحكم المولد الإلكترونية مرجعاً تقيس عليه الجهد. وفي مخطط 172S يقف واحد منه مع الثنائي عند ملفي المرحّلين.",
+   "text_en": "A light-emitting diode (LED) turns the energy of the charges at the barrier into light instead of heat, and that is why it, too, does not light if you reverse it. The green test lamp of the standby battery in G1000 airplanes is one.\n\nA Zener diode is made to let reverse current through at one fixed voltage, so solid-state alternator control units use it as the reference against which they measure the voltage. In the 172S schematic one stands together with the diode at the coils of the two contactors."
   },
   {
    "type": "steps",
@@ -97,7 +97,7 @@
    "title_en": "Check a diode out of its circuit",
    "items": [
     "افصل الطاقة وافصل طرفاً واحداً منه على الأقل، حتى لا تقيس ما حوله.",
-    "قِس بالأوميتر في اتجاه، ثم بدّل الطرفين وقِس ثانية.",
+    "قِس بمقياس المقاومة في اتجاه، ثم بدّل الطرفين وقِس ثانية.",
     "السليم يمرر في اتجاه واحد فقط: قراءة منخفضة في واحد، وما لا نهاية تقريباً في الآخر.",
     "منخفضة في الاتجاهين: مقصور، باب لا ينغلق. ما لا نهاية في الاتجاهين: مقطوع، باب لا ينفتح."
    ],
@@ -138,6 +138,14 @@
    "a_en": "Nothing today, because the second bus feeds the essential bus on its own. The fault shows on the day the second bus loses power, and then there is no spare path left. That is why spare paths are checked one by one: it is not enough that everything works."
   },
   {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ما يقتل ثنائيات المولد",
+   "title_en": "What kills the diodes of the alternator",
+   "text": "بطارية رُكّبت بقطبين معكوسين تضع ثنائيات المولد في انحياز أمامي، فيمر فيها تيار هائل يتلفها في الحال. طابق القطبين قبل أن تصل أي كابل. ولا تفصل البطارية والمولد يعمل: هي التي تمتص قفزات الجهد، ومن دونها قد تتلف قفزة واحدة ثنائياً.",
+   "text_en": "A battery fitted with its poles reversed puts the alternator's diodes in forward bias, and a huge current destroys them at once. Match the poles before you connect any cable. And never disconnect the battery while the alternator is working: it is what absorbs the voltage surges, and without it a single surge can destroy a diode."
+  },
+  {
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
@@ -164,7 +172,9 @@
   "self_induction",
   "conventional_current"
  ],
- "facts_used": [],
+ "facts_used": [
+  "ex.diode_drop"
+ ],
  "parts": [
   "power_distribution_jbox",
   "external_power_receptacle",
@@ -181,13 +191,13 @@
    "q_en": "When does current flow through a diode?",
    "choices_ar": [
     "حين يكون جهد المهبط أعلى",
-    "في الاتجاهين إن كان الجهد عالياً بما يكفي للعمل العادي",
+    "في الاتجاهين معاً في العمل العادي",
     "حين يكون جهد المصعد أعلى من جهد المهبط",
     "حين يسخن فقط"
    ],
    "choices_en": [
     "When the cathode is at the higher voltage",
-    "In both directions in normal work",
+    "In both directions at once in normal work",
     "When the anode is at a higher voltage than the cathode",
     "Only when it is hot"
    ],
@@ -200,19 +210,19 @@
    "q_en": "The first bus of a G1000 airplane has died. Why does the dead bus not draw power from the essential bus?",
    "choices_ar": [
     "لأن ثنائيه صار في انحياز عكسي",
-    "لأن قاطعاً ينفتح وحده",
+    "لأن قاطع تغذيته انفتح",
     "لأن الطيار فصله",
     "لأن الأسلاك بينهما طويلة"
    ],
    "choices_en": [
     "Because its diode has gone into reverse bias",
-    "Because a breaker opens by itself",
+    "Because its feeder breaker opened",
     "Because the pilot disconnected it",
     "Because the wires between them are long"
    ],
    "answer": 0,
-   "explain_ar": "جهد الناقل الأساسي أعلى من جهد الناقل الميت، فالباب مغلق في ذلك الاتجاه.",
-   "explain_en": "The essential bus is at a higher voltage than the dead bus, so the door is shut in that direction."
+   "explain_ar": "جهد الناقل الأساسي أعلى من جهد الناقل الميت، فالباب مغلق في ذلك الاتجاه. أما قاطع التغذية فيقع بين المصدر والناقل الأول، لا بينه وبين الناقل الأساسي.",
+   "explain_en": "The essential bus is at a higher voltage than the dead bus, so the door is shut in that direction. The feeder breaker stands between the source and the first bus, not between that bus and the essential bus."
   },
   {
    "q_ar": "في رمز الثنائي، إلى أين يشير رأس المثلث؟",
@@ -234,7 +244,7 @@
    "explain_en": "The arrow follows conventional current from anode to cathode. The electrons move the other way."
   },
   {
-   "q_ar": "الأوميتر يعطي قراءة منخفضة في الاتجاهين على ثنائي مفصول. ما حاله؟",
+   "q_ar": "مقياس المقاومة يعطي قراءة منخفضة في الاتجاهين على ثنائي مفصول. ما حاله؟",
    "q_en": "An ohmmeter gives a low reading in both directions on a disconnected diode. What is its condition?",
    "choices_ar": [
     "سليم",
@@ -282,12 +292,28 @@
    "loc": "Chapter 12, p. 12-103 (rectifier, Zener and light-emitting diodes)"
   },
   {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-105 to 12-106 (marking of the cathode, symbol, shapes)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-71 (ohmmeter: infinity for an open circuit, zero for a short) and p. 12-100 (a rectifier limits the direction of current)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-33, p. 11-11 (alternator diodes: reversed battery, voltage surges)"
+  },
+  {
    "id": "AF",
    "loc": "Chapter 9, p. 9-38 to 9-39 (alternator diodes, Zener diode in the control unit), p. 9-48 to 9-49 (reverse current, reverse polarity diode) and p. 9-59 (diode between buses)"
   },
   {
+   "id": "AF",
+   "loc": "Chapter 11, p. 11-8 to 11-10 (forward and reverse bias, voltage drop, leakage, symbol with conventional flow)"
+  },
+  {
    "id": "NAV3-IM",
-   "loc": "Section 7, p. 7-43 to 7-46 (electrical schematic: diodes to the essential bus)"
+   "loc": "Section 7, p. 7-43 to 7-47 (electrical schematic: feeder breakers, diodes to the essential and crossfeed buses, diodes at the relay coils and external power, test LED)"
   },
   {
    "id": "IM",
@@ -296,7 +322,12 @@
  ],
  "disclaimer": true,
  "status": "draft",
- "needs_review": [],
+ "needs_review": [
+  {
+   "claim_ar": "مقدار هبوط الجهد على ثنائي السيليكون في الانحياز الأمامي.",
+   "reason": "FAA-H-8083-31B p. 11-9 (text) and p. 11-10 (Figure 11-24), read on the pages. The key is new and waits for the fact review."
+  }
+ ],
  "reviewed_by": null,
  "updated": "2026-12-24"
 }

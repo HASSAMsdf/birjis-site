@@ -68,17 +68,17 @@
      "text_en": "The north pole goes into the coil: the needle moves, and the near face becomes north and pushes the magnet back."
     },
     {
-     "at": 0.22,
+     "at": 0.167,
      "text": "يقف المغناطيس داخل الملف: المجال قوي لكنه لا يتغير، فتعود الإبرة إلى الصفر.",
      "text_en": "The magnet stops inside the coil: the field is strong but does not change, so the needle returns to zero."
     },
     {
-     "at": 0.42,
+     "at": 0.41,
      "text": "تسحبه إلى الخارج: ينعكس التيار في اللفات، ويصير الوجه القريب جنوبياً فيشد المغناطيس إليه.",
      "text_en": "You pull it out: the current in the turns reverses, and the near face becomes south and holds the magnet back."
     },
     {
-     "at": 0.61,
+     "at": 0.505,
      "text": "تحرّكه ذهاباً وإياباً أسرع: يكبر الجهد ويضيء المصباح، والتيار ينعكس مع كل حركة.",
      "text_en": "You move it to and fro faster: the voltage grows and the lamp lights up, and the current reverses with every stroke."
     }
@@ -88,7 +88,7 @@
    "type": "text",
    "heading": "حين يقاوم الملف نفسه",
    "heading_en": "When a coil resists itself",
-   "text": "ملف المرحّل الذي عرفته في E133 يصنع مجاله الخاص. حين تطفئه ينهار هذا المجال بسرعة، فيستحث في الملف نفسه جهداً يحاول أن يبقي التيار ماراً. هذا هو الحث الذاتي (Self-induction). وكلما كان القطع أسرع كان الجهد أعلى، وقد يفوق جهد البطارية بكثير، فتقفز شرارة بين نقاط المفتاح.\n\nهذا الأثر مطلوب في مغناطيس الإشعال، فهو أصل الشرارة (E083). وهو غير مرغوب قرب الأجهزة الحساسة، ولهذا يطلب دليل الطائرة إطفاء مفتاح الإلكترونيات قبل تشغيل المفتاح الرئيسي أو إطفائه وقبل بدء المحرك. وسترى في E136 قطعة صغيرة تخمد هذا الجهد عند ملفات المرحّلات.",
+   "text": "ملف المرحّل الذي عرفته في E133 يصنع مجاله الخاص. حين تطفئه ينهار هذا المجال بسرعة، فيستحث في الملف نفسه جهداً يحاول أن يبقي التيار ماراً. هذا هو الحث الذاتي (Self-induction). وكلما كان القطع أسرع كان الجهد أعلى، وقد يفوق جهد البطارية بكثير، فتقفز شرارة بين نقاط المفتاح.\n\nهذا الأثر مطلوب في مغناطيس الإشعال (الماغنيتو)، فهو أصل الشرارة (E083). وهو غير مرغوب قرب الأجهزة الحساسة، ولهذا يطلب دليل الطائرة إطفاء مفتاح الإلكترونيات قبل تشغيل المفتاح الرئيسي أو إطفائه وقبل بدء المحرك. وسترى في E136 قطعة صغيرة تخمد هذا الجهد عند ملفات المرحّلات.",
    "text_en": "The contactor coil that you met in E133 makes its own field. When you switch it off this field collapses quickly, and induces in the coil itself a voltage that tries to keep the current flowing. This is self-induction. The faster the break, the higher the voltage, and it can be far above the battery voltage, so a spark jumps between the contacts of the switch.\n\nThis effect is wanted in a magneto, where it is the origin of the spark (E083). It is unwanted near sensitive equipment, which is why the airplane's handbook asks for the avionics switch to be off before the master switch is turned on or off and before engine start. In E136 you will see a small part that quiets this voltage at the contactor coils."
   },
   {

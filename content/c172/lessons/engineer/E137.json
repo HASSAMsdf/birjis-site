@@ -1,0 +1,370 @@
+{
+ "id": "E137",
+ "track": "engineer",
+ "section": 1,
+ "module": "E15",
+ "order": 137,
+ "title_ar": "التيار المتناوب: دورة واحدة",
+ "title_en": "Alternating current: one cycle",
+ "ata": [
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يصف جهد ملف في كل ربع من دورة واحدة، ويربطه بمكان القطبين.",
+  "أن يحسب التردد من سرعة الدوران وعدد أزواج الأقطاب، والزمن الدوري من التردد.",
+  "أن يميّز بين قيمة الذروة والقيمة الفعّالة والمتوسط.",
+  "أن يشرح كيف تصير ثلاث موجات متناوبة داخل المولد جهداً شبه ثابت على الناقل."
+ ],
+ "objectives_en": [
+  "Describe the voltage of a coil in each quarter of one cycle, and relate it to where the poles are.",
+  "Work out frequency from speed and pairs of poles, and period from frequency.",
+  "Tell the peak value, the effective value and the average apart.",
+  "Explain how three alternating waves inside the alternator become a nearly steady voltage on the bus."
+ ],
+ "summary_ar": "دورة واحدة من التيار المتناوب ربعاً ربعاً: من مغناطيس يدور أمام ملف إلى التردد وقيمة الذروة والقيمة الفعّالة، ثم كيف يصير داخل مولد سيسنا 172S تياراً مستمراً.",
+ "summary_en": "One cycle of alternating current, quarter by quarter: from a magnet turning in front of a coil to frequency, peak and effective value, and then how it becomes direct current inside the alternator of the Cessna 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "ناقل 172S يحمل {{fact:elec.system}}: تيار مستمر يمشي في اتجاه واحد. ومع ذلك فالمولد الذي يصنعه لا يصنع في داخله إلا تياراً يغيّر اتجاهه مرات كثيرة في الثانية. فأين انقلب هذا إلى ذاك؟ ولماذا لا يصنع المولد تياراً مستمراً من البداية؟\n\nمن يعرف شكل دورة واحدة يجيب عن السؤالين، ويفهم كلمات يسمعها كل يوم: التردد، والطور، والقيمة الفعّالة. ويتجنب خطأً يؤذي: أن يصدّق مقياساً قرأ صفراً على سلك فيه كهرباء.",
+   "text_en": "The bus of a 172S carries {{fact:elec.system}}: direct current that runs one way only. Yet the alternator that makes it produces inside itself nothing but a current that changes direction many times a second. Where does the one turn into the other? And why does the alternator not make direct current from the start?\n\nOnce you know the shape of a single cycle you can answer both questions, and you understand words you hear every day: frequency, phase, effective value. You also avoid a mistake that hurts people: believing a meter that read zero on a live wire."
+  },
+  {
+   "type": "text",
+   "heading": "دورة واحدة، ربعاً ربعاً",
+   "heading_en": "One cycle, quarter by quarter",
+   "text": "في E134 حرّكت مغناطيساً ذهاباً وإياباً داخل ملف، فانعكس التيار كل مرة. اجعل المغناطيس الآن يدور في مكانه، والملف ثابتاً حوله، له جانب في الأعلى وجانب في الأسفل. ابدأ والقطب N إلى اليمين، بعيداً عن الجانبين.\n\nفي الربع الأول يقترب N من الجانب الأعلى، فيكبر الجهد من الصفر حتى أقصاه حين يمر تحته. وفي الربع الثاني يبتعد فيعود الجهد إلى الصفر. وفي الربع الثالث يصل S إلى الجانب الأعلى، فيظهر الجهد نفسه معكوساً ويبلغ أقصاه في الاتجاه الآخر. وفي الربع الرابع يعود إلى الصفر، والمغناطيس إلى مكانه الأول.\n\nهذا هو التيار المتناوب (Alternating current): تيار ينعكس اتجاهه بانتظام، ويتغير مقداره في كل لحظة. وخط جهده مع الزمن يسمى الموجة الجيبية (Sine wave). والقصة كاملة من الصفر إلى الصفر، نصف موجب ونصف سالب، هي الدورة (Cycle).",
+   "text_en": "In E134 you moved a magnet to and fro inside a coil, and the current reversed every time. Now let the magnet turn on the spot, with the coil fixed around it: one side of the coil at the top, the other at the bottom. Start with the N pole on the right, far from both sides.\n\nIn the first quarter N comes toward the top side, and the voltage grows from zero to its greatest value as the pole passes under it. In the second quarter N moves away and the voltage falls back to zero. In the third quarter S reaches the top side, so the same voltage appears reversed and reaches its greatest value the other way. In the fourth quarter it returns to zero, and the magnet to where it began.\n\nThis is alternating current (AC): a current that reverses its direction regularly and changes its size at every moment. The line of its voltage against time is called a sine wave. The whole story from zero to zero, a positive half and a negative half, is one cycle."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "one_cycle",
+   "caption": "لفة واحدة ترسم دورة واحدة، وثلاثة ملفات مع الثنائيات ترسم جهداً شبه ثابت. الحركة أبطأ من الواقع بكثير",
+   "caption_en": "One turn draws one cycle; three coils with diodes draw a nearly steady voltage. The motion is far slower than reality",
+   "steps": [
+    {
+     "at": 0,
+     "text": "يصعد N نحو جانب الملف الأعلى: يكبر الجهد من الصفر إلى ذروته. النقطة تعني تياراً خارجاً نحوك، والعلامة × تياراً داخلاً.",
+     "text_en": "N climbs toward the top side of the coil: the voltage grows from zero to its peak. A dot means current coming out toward you, a cross means current going in."
+    },
+    {
+     "at": 0.14,
+     "text": "يبتعد N فيعود الجهد إلى الصفر. ثم يصل S إلى الأعلى فينعكس كل شيء: التيار في المصباح، والموجة تحت الخط.",
+     "text_en": "N moves away and the voltage returns to zero. Then S reaches the top and everything reverses: the current in the lamp, and the wave goes below the line."
+    },
+    {
+     "at": 0.29,
+     "text": "يعود المغناطيس إلى مكانه الأول. لفة واحدة صنعت دورة واحدة: نصفاً موجباً ونصفاً سالباً.",
+     "text_en": "The magnet is back where it started. One turn has made one cycle: a positive half and a negative half."
+    },
+    {
+     "at": 0.42,
+     "text": "ضاعف السرعة: دورتان في الزمن نفسه، فتضاعف التردد. وتضاعف الارتفاع أيضاً، لأن المجال يتغير أسرع.",
+     "text_en": "Double the speed: two cycles in the same time, so the frequency has doubled. The height has doubled too, because the field changes faster."
+    },
+    {
+     "at": 0.7,
+     "text": "ضع أربعة ثنائيات بين الملف والمصباح: ما زال تيار الملف يتناوب، لكن تيار المصباح صار في اتجاه واحد.",
+     "text_en": "Put four diodes between the coil and the lamp: the current in the coil still alternates, but the current in the lamp now runs one way."
+    },
+    {
+     "at": 0.86,
+     "text": "أضف ملفين بفرق ثلث دورة، وثنائيين: تتراكب القمم فلا يصل الجهد إلى الصفر. هكذا تعمل مولدات الطائرات الخفيفة مثل 172S.",
+     "text_en": "Add two more coils, a third of a turn apart, and two more diodes: the crests overlap and the voltage never reaches zero. This is how the alternators of light airplanes like the 172S work."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "التردد: كم دورة في الثانية؟",
+   "heading_en": "Frequency: how many cycles a second?",
+   "text": "التردد (Frequency) عدد الدورات في الثانية، ووحدته هرتز (Hz). والزمن الدوري (Period) هو زمن دورة واحدة، وهو مقلوب التردد: كلما زاد التردد قصر الزمن.\n\nتردد المولد يتبع شيئين: سرعة الدوران، وعدد أزواج الأقطاب على الجزء الدوار، لأن كل زوج N وS يصنع دورة كاملة حين يمر أمام الملف. فالتردد يساوي عدد الأزواج ضرب عدد اللفات في الثانية. مثال الكتاب: زوج واحد يدور {{fact:ex.ac_rpm2}}، أي ستين لفة في الثانية، يعطي {{fact:ex.ac_freq}}. وزوجان يدوران {{fact:ex.ac_rpm4}}، أي ثلاثين لفة في الثانية، يعطيان {{fact:ex.ac_freq}} أيضاً.\n\nومولد 172S يديره المحرك، فتردده يصعد ويهبط مع دفعة الخانق. هذا لا يضر، لأن التيار سيُقوَّم قبل أن يخرج منه.",
+   "text_en": "Frequency is the number of cycles in one second, and its unit is the hertz (Hz). The period is the time of one cycle, and it is the inverse of the frequency: the higher the frequency, the shorter the period.\n\nThe frequency of a generator follows two things: how fast it turns, and how many pairs of poles the turning part has, because each pair of N and S makes one full cycle as it passes the coil. So frequency equals the number of pairs times the revolutions per second. The handbook's example: one pair turning at {{fact:ex.ac_rpm2}}, which is sixty revolutions a second, gives {{fact:ex.ac_freq}}. Two pairs turning at {{fact:ex.ac_rpm4}}, which is thirty revolutions a second, also give {{fact:ex.ac_freq}}.\n\nThe alternator of a 172S is driven by the engine, so its frequency rises and falls with the throttle. That does no harm, because the current is rectified before it leaves."
+  },
+  {
+   "type": "text",
+   "heading": "كم يساوي جهد لا يثبت؟",
+   "heading_en": "How big is a voltage that never stands still?",
+   "text": "للجهد المتناوب ثلاث قيم. القيمة اللحظية هي قيمته الآن. وقيمة الذروة (Peak value) أكبر ما يبلغه في الدورة. والقيمة الفعّالة (Effective value, RMS) هي الجهد المستمر الذي يعطي الحرارة نفسها في المقاومة نفسها.\n\nلماذا الحرارة؟ لأنها لا تهتم بالاتجاه: السلك يسخن والتيار ذاهب، ويسخن وهو راجع (E132). وفي الموجة الجيبية تساوي الذروة القيمة الفعّالة ضرب {{fact:ex.ac_ratio}}. فالجهد المنزلي الذي يسمّيه الكتاب {{fact:ex.ac_eff}} يبلغ في ذروته نحو {{fact:ex.ac_peak}}. وحين يُذكر جهد متناوب بلا وصف فالمقصود القيمة الفعّالة، أما العازل والمكثف فيجب أن يتحملا الذروة.",
+   "text_en": "An alternating voltage has three values. The instantaneous value is what it is right now. The peak value is the greatest it reaches in a cycle. The effective value, or RMS, is the steady voltage that gives the same heat in the same resistance.\n\nWhy heat? Because heat does not care about direction: the wire warms while the current goes, and it warms while the current comes back (E132). For a sine wave the peak equals the effective value times {{fact:ex.ac_ratio}}. So the household voltage that the handbook calls {{fact:ex.ac_eff}} reaches about {{fact:ex.ac_peak}} at its peak. When an alternating voltage is given without a label, the effective value is meant, but insulation and capacitors must stand up to the peak."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة ملفات بدل واحد",
+   "heading_en": "Three coils instead of one",
+   "text": "ملف واحد يترك الحمل بلا جهد مرتين في كل دورة. لذلك توضع في مولد الطائرة الخفيفة ثلاثة ملفات متباعدة بثلث دورة، فتبلغ ذرواتها واحدة بعد أخرى. الفرق في التوقيت بين موجتين لهما التردد نفسه يسمى فرق الطور (Phase difference)، والمولد يسمى ثلاثي الطور (Three-phase).\n\nثم تأتي ثنائيات E136: ستة منها ترتّب الطريق، فيخرج التيار دائماً من الطرف الأعلى جهداً ويعود إلى الأدنى. كأن النصف السالب انقلب إلى أعلى. وقمم الملفات الثلاثة تتراكب، فلا يهبط الجهد إلى الصفر أبداً، ويبقى فيه تموّج صغير فقط.\n\nوالآن جواب السؤال الأول: ثنائيات المقوّم (Rectifier) داخل المولد هي الحد بين العالمين. قبلها تيار متناوب، وبعدها تيار مستمر.",
+   "text_en": "A single coil leaves the load without voltage twice in every cycle. So the alternator of a light airplane has three coils spaced a third of a turn apart, and they reach their peaks one after another. The difference in timing between two waves of the same frequency is called the phase difference, and the alternator is called three-phase.\n\nThen come the diodes of E136: six of them arrange the path so that current always leaves from the end at the highest voltage and returns to the end at the lowest. It is as if the negative half had been turned up. The crests of the three coils overlap, so the voltage never falls to zero, and only a small ripple is left in it.\n\nNow the first question is answered: the diodes of the rectifier inside the alternator are the border between the two worlds. Before them the current alternates; after them it is direct."
+  },
+  {
+   "type": "text",
+   "heading": "أين تجده في 172S؟",
+   "heading_en": "Where do you find it on the 172S?",
+   "text": "أوضح مثالين عليه تعرفهما من قبل. الأول داخل المولد: ملف المجال يدور، والملفات الثلاثة ثابتة حوله. وهذا جواب السؤال الثاني: كل ملف يدور أمامه مغناطيس يصنع تياراً متناوباً بطبيعته، ومع الثنائيات تترك الملفات التي تحمل التيار الكبير ثابتة، ولا يمر عبر الفرش إلا تيار المجال الصغير. فالمولد المتناوب أخف وأكفأ من مولد التيار المستمر القديم.\n\nوالثاني داخل مغناطيس الإشعال (Magneto)، أي الماغنيتو: مغناطيس دائم يدور فينعكس المجال في القلب، ويتناوب تيار الملف الأساسي (E083).\n\nوفكرة التردد نفسها تجدها في الراديو. حين تضبط تردد الطوارئ {{fact:com.emergency_vhf}} فأنت تختار موجة تتم ملايين الدورات في الثانية.",
+   "text_en": "You already know its two clearest examples. The first is inside the alternator: the field winding turns, and the three coils stand still around it. Here is the answer to the second question: any coil with a magnet turning in front of it makes alternating current by nature, and with diodes the windings that carry the large current can stand still, so that only the small field current passes through brushes. That makes an alternator lighter and more efficient than the older direct-current generator.\n\nThe second is inside the magneto: a permanent magnet turns, the field in the core reverses, and the current in the primary winding alternates (E083).\n\nYou meet the same idea of frequency in the radio. When you tune the emergency frequency, {{fact:com.emergency_vhf}}, you are choosing a wave that completes millions of cycles every second."
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ التردد من شاشة راسم الإشارة",
+   "title_en": "Read a frequency from an oscilloscope",
+   "items": [
+    "راسم الإشارة (Oscilloscope) يرسم الجهد إلى أعلى والزمن إلى اليمين، كالموجة في الحركة. اقرأ أولاً زمن المربع الواحد، وليكن {{fact:ex.scope_div}}.",
+    "عُدّ المربعات من ذروة إلى الذروة التالية، ولتكن أربعة.",
+    "اضرب لتحصل على الزمن الدوري: {{fact:ex.scope_period}}.",
+    "اقلبه لتحصل على التردد: {{fact:ex.scope_freq}}.",
+    "وللذروة: عُدّ المربعات من خط الصفر إلى القمة، لا من القاع إلى القمة."
+   ],
+   "items_en": [
+    "An oscilloscope draws voltage upward and time to the right, like the wave in the motion. First read the time of one square: let it be {{fact:ex.scope_div}}.",
+    "Count the squares from one peak to the next: let there be four.",
+    "Multiply to get the period: {{fact:ex.scope_period}}.",
+    "Invert it to get the frequency: {{fact:ex.scope_freq}}.",
+    "For the peak value, count the squares from the zero line to the crest, not from trough to crest."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "صفر على المقياس لا يعني أن السلك آمن",
+   "title_en": "Zero on the meter does not mean the wire is safe",
+   "text": "مقياس مضبوط على التيار المستمر يعرض متوسط الدورة، والنصف الموجب يلغي السالب، فيقرأ صفراً على سلك متناوب خطر. اختر على المقياس نوع التيار الصحيح قبل القياس. مقياس التيار المتناوب فيه مقوّم يجعل النصفين في اتجاه واحد، فلا يلغي أحدهما الآخر.",
+   "text_en": "A meter set to direct current shows the average of the cycle, and the positive half cancels the negative one, so it reads zero on a dangerous alternating wire. Choose the right kind of current on the meter before you measure. A meter for alternating current has a rectifier in it that turns both halves the same way, so they do not cancel."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المولد وسيره، ومغناطيسا الإشعال، ومقبس الطاقة الخارجية",
+   "label_en": "Show on the airplane: the alternator and its belt, the two magnetos and the external power receptacle",
+   "parts": [
+    "alternator_belt",
+    "magnetos",
+    "external_power_receptacle"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: جهد الناقلين على شريط المحرك، وهو جهد مستمر بعد الثنائيات",
+   "label_en": "Show in the cockpit: the bus voltages on the engine strip, which are direct voltage after the diodes",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مولد يعمل وقوة مجاله لا تتغير، ثم نزلت سرعته إلى النصف. ماذا يحدث للموجة؟ وماذا تفعل وحدة التحكم في 172S؟",
+   "q_en": "A generator is running with a field whose strength does not change, and its speed drops to half. What happens to the wave? And what does the control unit of the 172S do about it?",
+   "a_ar": "ينزل التردد إلى النصف، فتأخذ الدورة ضعف الزمن. وينزل الجهد إلى النصف أيضاً، لأن المجال يتغير أمام الملف بنصف السرعة. وحدة التحكم تزيد تيار المجال فتعيد ارتفاع الموجة ما استطاعت، أما التردد فلا تلمسه، فهو يتبع السرعة وحدها ما دام عدد الأقطاب ثابتاً.",
+   "a_en": "The frequency drops to half, so a cycle takes twice as long. The voltage drops to half as well, because the field passes the coil at half the speed. The control unit raises the field current and restores the height of the wave as far as it can, but it does not touch the frequency: with a fixed number of poles, that follows the speed alone."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«متوسط التيار المتناوب صفر، فهو لا يعمل شيئاً.» المتوسط صفر، والحرارة ليست صفراً: السلك يسخن في الاتجاهين.\n\n«الإلكترونات تخرج من المولد وتصل إلى المصباح.» في التيار المتناوب تهتز في مكانها ذهاباً وإياباً، والذي يصل هو الطاقة.\n\n«الجهد الفعّال هو أعلى جهد.» الذروة أعلى منه، وعليها يُختار العازل.\n\n«المولد متناوب، فالناقل في 172S متناوب.» الاسم يصف ما يحدث داخله. ما يخرج منه مستمر، ومثله يجب أن تكون الطاقة الخارجية: وصل مصدر متناوب بالمقبس خطأ جسيم.",
+   "text_en": "\"The average of alternating current is zero, so it does nothing.\" The average is zero, but the heat is not: the wire warms in both directions.\n\n\"The electrons leave the alternator and arrive at the lamp.\" In alternating current they swing to and fro on the spot; what arrives is the energy.\n\n\"The effective voltage is the highest voltage.\" The peak is higher, and insulation is chosen for it.\n\n\"The alternator alternates, so the bus of a 172S is AC.\" The name describes what happens inside it. What leaves it is direct current, and external power must be the same: connecting an alternating source to the receptacle is a serious error."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "مغناطيس يدور أمام ملف ثابت يصنع جهداً يكبر ثم يصغر ثم ينعكس: لفة واحدة بزوج أقطاب واحد هي دورة واحدة. السرعة وعدد الأقطاب يحددان التردد، والقيمة الفعّالة تقيس ما يعطيه من حرارة. ثلاثة ملفات وستة ثنائيات تحوّل هذا التموّج إلى الجهد شبه الثابت الذي تقرؤه على شريط المحرك. وهكذا أغلقت الدائرة التي بدأت بشحنة واحدة في E128. ارجع الآن إلى E091 واقرأ نظام طائرتك كاملاً.",
+   "text_en": "A magnet turning in front of a fixed coil makes a voltage that grows, shrinks and reverses: one turn with one pair of poles is one cycle. Speed and the number of poles set the frequency, and the effective value measures the heat it can give. Three coils and six diodes turn this swinging into the nearly steady voltage you read on the engine strip. That closes the circle that began with a single charge in E128. Now go back to E091 and read the whole system of your airplane."
+  }
+ ],
+ "key_terms": [
+  "alternating_current",
+  "sine_wave",
+  "ac_cycle",
+  "frequency",
+  "period",
+  "peak_value",
+  "effective_value",
+  "phase_difference",
+  "three_phase",
+  "alternator",
+  "field_winding",
+  "rectifier",
+  "diode",
+  "direct_current",
+  "magneto"
+ ],
+ "facts_used": [
+  "elec.system",
+  "ex.ac_rpm2",
+  "ex.ac_freq",
+  "ex.ac_rpm4",
+  "ex.ac_ratio",
+  "ex.ac_eff",
+  "ex.ac_peak",
+  "com.emergency_vhf",
+  "ex.scope_div",
+  "ex.scope_period",
+  "ex.scope_freq"
+ ],
+ "parts": [
+  "alternator_belt",
+  "magnetos",
+  "external_power_receptacle"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "مغناطيس بقطبين يدور لفة كاملة أمام ملف ثابت. كم مرة يمر الجهد بأقصى قيمة في كل اتجاه؟",
+   "q_en": "A two-pole magnet makes one full turn in front of a fixed coil. How often does the voltage reach its greatest value in each direction?",
+   "choices_ar": [
+    "مرة واحدة في كل اتجاه",
+    "مرتين في كل اتجاه",
+    "مرة في اتجاه واحد فقط",
+    "لا يبلغها ما دام الملف ثابتاً"
+   ],
+   "choices_en": [
+    "Once in each direction",
+    "Twice in each direction",
+    "Once, in one direction only",
+    "Never, as long as the coil stands still"
+   ],
+   "answer": 0,
+   "explain_ar": "لفة بزوج أقطاب واحد تعطي دورة واحدة: ذروة موجبة وذروة سالبة. ولا يهم أيهما يتحرك، المغناطيس أم الملف.",
+   "explain_en": "One turn with one pair of poles gives one cycle: one positive peak and one negative peak. It does not matter which of the two moves, the magnet or the coil."
+  },
+  {
+   "q_ar": "مولد بزوجي أقطاب يدور {{fact:ex.ac_rpm4}}. ما تردده؟",
+   "q_en": "A generator with two pairs of poles turns at {{fact:ex.ac_rpm4}}. What is its frequency?",
+   "choices_ar": [
+    "ثلاثون هرتز",
+    "مئة وعشرون هرتز",
+    "خمسة عشر هرتز",
+    "ستون هرتز"
+   ],
+   "choices_en": [
+    "Thirty hertz",
+    "A hundred and twenty hertz",
+    "Fifteen hertz",
+    "Sixty hertz"
+   ],
+   "answer": 3,
+   "explain_ar": "ثلاثون لفة في الثانية ضرب زوجين تساوي ستين دورة في الثانية.",
+   "explain_en": "Thirty revolutions a second times two pairs is sixty cycles a second."
+  },
+  {
+   "q_ar": "مقياس مضبوط على التيار المستمر يقرأ صفراً على سلك. ماذا تستنتج؟",
+   "q_en": "A meter set to direct current reads zero on a wire. What do you conclude?",
+   "choices_ar": [
+    "السلك آمن للمس",
+    "السلك مقطوع",
+    "قد يحمل السلك تياراً متناوباً متوسطه صفر",
+    "بطارية المقياس فارغة حتماً"
+   ],
+   "choices_en": [
+    "The wire is safe to touch",
+    "The wire is broken",
+    "The wire may carry alternating current, whose average is zero",
+    "The meter's battery must be flat"
+   ],
+   "answer": 2,
+   "explain_ar": "مقياس التيار المستمر يعرض المتوسط، والنصفان يلغي أحدهما الآخر.",
+   "explain_en": "A direct-current meter shows the average, and the two halves cancel each other."
+  },
+  {
+   "q_ar": "ما الذي تعنيه القيمة الفعّالة لجهد متناوب؟",
+   "q_en": "What does the effective value of an alternating voltage mean?",
+   "choices_ar": [
+    "أعلى جهد يبلغه في الدورة",
+    "الجهد المستمر الذي يعطي الحرارة نفسها في المقاومة نفسها",
+    "متوسط الجهد في دورة كاملة",
+    "الجهد في منتصف كل ربع"
+   ],
+   "choices_en": [
+    "The highest voltage it reaches in a cycle",
+    "The steady voltage that gives the same heat in the same resistance",
+    "The average voltage over a full cycle",
+    "The voltage in the middle of each quarter"
+   ],
+   "answer": 1,
+   "explain_ar": "المتوسط في دورة كاملة صفر، والذروة أعلى من القيمة الفعّالة.",
+   "explain_en": "The average over a full cycle is zero, and the peak is higher than the effective value."
+  },
+  {
+   "q_ar": "لماذا يخرج من مولد 172S جهد شبه ثابت مع أن كل ملف فيه يمر بالصفر؟",
+   "q_en": "Why does a nearly steady voltage leave the alternator of a 172S although each of its coils passes through zero?",
+   "choices_ar": [
+    "لأن المحرك يدور بسرعة ثابتة دائماً",
+    "لأن السير يمتص التموّج",
+    "لأن ملف المجال لا يدور",
+    "لأن قمم ثلاثة ملفات متباعدة تتراكب بعد أن تقوّمها الثنائيات"
+   ],
+   "choices_en": [
+    "Because the engine always turns at a constant speed",
+    "Because the belt absorbs the ripple",
+    "Because the field winding does not turn",
+    "Because the crests of three spaced coils overlap after the diodes rectify them"
+   ],
+   "answer": 3,
+   "explain_ar": "حين ينخفض جهد ملف يكون آخر قريباً من ذروته، والثنائيات تأخذ الأعلى دائماً.",
+   "explain_en": "When the voltage of one coil falls, another is close to its peak, and the diodes always take the highest."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-43 to 12-46 (AC and DC compared, generator principle, sine wave, cycle and alternation)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-46 to 12-48 (frequency, pairs of poles, period, phase)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-48 to 12-49 (instantaneous, peak and effective values)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-73 to 12-74 (a DC meter reads the average, zero, in an AC circuit) and p. 12-76 to 12-77 (oscilloscope, time per division)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-102 (full-wave bridge rectifier) and p. 12-51 (working voltage of a capacitor against the peak)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 to 9-39 (DC alternator, lighter and more efficient than a DC generator: rotating field, three-phase armature, six diodes, ripple, field current through the brushes)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-1 to 4-3 (the magneto as an alternating current generator, flux reversals)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-36 (28-volt direct current system, external power)"
+  },
+  {
+   "id": "AIM",
+   "loc": "6-3-1h, p. 6-3-1 (emergency frequency)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أمثلة التردد والقيمة الفعّالة والذروة وراسم الإشارة أرقام الكتاب التعليمية، لا أرقام الطائرة.",
+   "reason": "FAA-H-8083-30B p. 12-47, 12-49 and 12-77, read on the pages. The keys are new and wait for the fact review."
+  },
+  {
+   "claim_ar": "أن مولد 172S ثلاثي الطور بستة ثنائيات.",
+   "reason": "FAA-H-8083-31B p. 9-37 to 9-39 describes the DC alternators of light airplanes this way; the open documents of the 172S do not show the inside of its own alternator. Check against the component manual."
+  },
+  {
+   "claim_ar": "عدد أقطاب مولد 172S غير مذكور في المصادر المفتوحة، ولذلك لا يذكره الدرس.",
+   "reason": "No open source gives the number of poles of this alternator, so the lesson only says that its frequency follows engine speed."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
