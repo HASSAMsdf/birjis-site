@@ -35,8 +35,8 @@
    "type": "text",
    "heading": "ماذا تفعل الموازنة وماذا لا تفعل؟",
    "heading_en": "What trim does and what it does not do",
-   "text": "الموازنة (Trim) تمسك الضغط بدلاً منك. كيف يفعل ذلك لسان الموازنة (Trim tab) في الذيل تجده في الدرس E049. من المقعد يكفي أن تعرف هذا: عجلة الموازنة لا تختار الوضع، بل تثبّت الوضع الذي اختارته يدك.\n\nفي 172S توازن من القمرة الانحدار فقط، بعجلة عمودية في المنصة الوسطى وبجانبها مؤشر. أما دفة الاتجاه فلها لسان ثابت يضبطه المهندس على الأرض، فضغط الدواسة في الصعود يبقى عمل قدمك.",
-   "text_en": "Trim holds the pressure in your place. How the trim tab on the tail does this is in lesson E049. In the seat it is enough to know this: the trim wheel does not choose the attitude; it holds the attitude that your hand has chosen.\n\nIn the 172S you can trim only pitch from the cockpit, with a wheel mounted vertically on the center pedestal and an indicator beside it. The rudder has a fixed tab that a mechanic adjusts on the ground, so the pedal pressure in a climb stays a job for your foot."
+   "text": "الموازنة (Trim) تمسك الضغط بدلاً منك. كيف يفعل ذلك لسان الموازنة (Trim tab) في الذيل تجده في الدرس E049. من المقعد يكفي أن تعرف هذا: عجلة الموازنة لا تختار الوضع، بل تثبّت الوضع الذي اختارته يدك.\n\nفي 172S توازن من القمرة الانحدار فقط، بعجلة عمودية في المنصة الوسطى وبجانبها مؤشر. أما دفة الاتجاه فلها لسان ثابت يضبطه فني الصيانة على الأرض، فضغط الدواسة في الصعود يبقى عمل قدمك.",
+   "text_en": "Trim holds the pressure in your place. How the trim tab on the tail does this is in lesson E049. In the seat it is enough to know this: the trim wheel does not choose the attitude; it holds the attitude that your hand has chosen.\n\nIn the 172S you can trim only pitch from the cockpit, with a wheel mounted vertically on the center pedestal and an indicator beside it. The rudder has a fixed tab that a maintenance technician adjusts on the ground, so the pedal pressure in a climb stays a job for your foot."
   },
   {
    "type": "steps",
@@ -61,8 +61,8 @@
    "type": "text",
    "heading": "أي جهة تدير العجلة؟",
    "heading_en": "Which way do you turn the wheel?",
-   "text": "اسأل يدك. إن كنت تسحب فأدر عجلة الموازنة إلى الخلف: هذا يرفع الأنف. وإن كنت تدفع فأدرها إلى الأمام: هذا يخفضه. القاعدة سهلة: حرّكها في جهة ضغطك.\n\nبعد الاستواء من صعود تزيد السرعة، ويريد الأنف أن يرتفع، فتدفع أكثر فأكثر، ثم توازن إلى الأمام. وحين تبطئ يريد الأنف أن ينخفض، فتسحب، ثم توازن إلى الخلف. حركات صغيرة بأصابعك، ثم توقف واشعر.",
-   "text_en": "Ask your hand. If you are pulling, turn the trim wheel aft: that brings the nose up. If you are pushing, turn it forward: that brings the nose down. The rule is easy: move it in the direction of your pressure.\n\nAfter you level off from a climb the airspeed grows and the nose wants to rise, so you push more and more, and then you trim forward. When you slow down the nose wants to drop, so you pull, and then you trim aft. Make small movements with your fingers, then stop and feel."
+   "text": "اسأل يدك. إن كنت تسحب فأدر عجلة الموازنة إلى الخلف: هذا يرفع الأنف. وإن كنت تدفع فأدرها إلى الأمام: هذا يخفضه. القاعدة سهلة: حرّكها في جهة ضغطك.\n\nبعد الاستواء من صعود تُبقي قدرة الصعود حتى تصل إلى السرعة التي تريدها، ثم تضبط الخانق. في هذا الوقت تزيد السرعة ويريد الأنف أن يرتفع، فتدفع أكثر فأكثر، ثم توازن إلى الأمام. وحين تبطئ يريد الأنف أن ينخفض، فتسحب، ثم توازن إلى الخلف. حركات صغيرة بأصابعك، ثم توقف واشعر.",
+   "text_en": "Ask your hand. If you are pulling, turn the trim wheel aft: that brings the nose up. If you are pushing, turn it forward: that brings the nose down. The rule is easy: move it in the direction of your pressure.\n\nAfter you level off from a climb you keep the climb power until you reach the airspeed that you want, and then you set the throttle. During this time the airspeed grows and the nose wants to rise, so you push more and more, and then you trim forward. When you slow down the nose wants to drop, so you pull, and then you trim aft. Make small movements with your fingers, then stop and feel."
   },
   {
    "type": "cockpit",
@@ -143,7 +143,7 @@
    "type": "text",
    "heading": "موازنة لسرعة، لا لارتفاع",
    "heading_en": "Trimmed for an airspeed, not for an altitude",
-   "text": "الموازنة تصلح لحالة واحدة: قدرة معينة وسرعة معينة وقلّابات معينة. إذا غيّرت واحدة منها عاد الضغط، فتوازن من جديد. وإذا زدت القدرة وحدها وتركت العجلة، لا تزيد السرعة كثيراً: يرتفع الأنف وتصعد الطائرة، لأنها تحاول أن تبقى قرب السرعة التي وُزنت لها (الدرس P012).\n\nورفع اليد هنا اختبار لا طريقة طيران. الطائرة المتوازنة قد تميل وحدها ببطء، ثم تدخل حلزوناً نازلاً إن لم ينتبه أحد. أبقِ يدك قريبة وعينك في الخارج.\n\nوفي الطائرات المزودة بالموازنة الكهربائية (Electric trim) يعمل مفتاح على العجلة عمل العجلة الصغيرة نفسه: ضغطات قصيرة، ثم اختبار.",
+   "text": "الموازنة تصلح لحالة واحدة: قدرة معينة وسرعة معينة وقلّابات معينة. إذا غيّرت واحدة منها عاد الضغط، فتوازن من جديد. وإذا زدت القدرة وحدها وتركت العجلة، لا تزيد السرعة كثيراً: يرتفع الأنف وتصعد الطائرة، لأنها تحاول أن تبقى قرب السرعة التي وازنتها عليها (الدرس P012).\n\nورفع اليد هنا اختبار لا طريقة طيران. الطائرة المتوازنة قد تميل وحدها ببطء، ثم تدخل حلزوناً نازلاً إن لم ينتبه أحد. أبقِ يدك قريبة وعينك في الخارج.\n\nوفي الطائرات المزودة بالموازنة الكهربائية (Electric trim) يعمل مفتاح على العجلة عمل العجلة الصغيرة نفسه: ضغطات قصيرة، ثم اختبار.",
    "text_en": "A trim setting is good for one condition: a certain power, a certain airspeed and a certain flap position. Change one of them and the pressure is back, so you trim again. If you only add power and leave the wheel alone, the airspeed does not grow much: the nose rises and the airplane climbs, because it tries to stay near the airspeed for which it was trimmed (lesson P012).\n\nTaking the hand off is a test here, not a way to fly. A trimmed airplane may slowly bank by itself and then enter a descending spiral if nobody notices. Keep your hand near and your eyes outside.\n\nIn airplanes with electric trim, a switch on the control wheel does the same job as the small wheel: short presses, and then a test."
   },
   {
@@ -151,8 +151,8 @@
    "tone": "safety",
    "title": "موازنة الهبوط وقدرة كاملة",
    "title_en": "Landing trim and full power",
-   "text": "في الاقتراب تكون الطائرة موازنة لسرعة بطيئة، أي نحو رفع الأنف. إذا قررت الذهاب من جديد وأعطيت القدرة كاملة ارتفع الأنف بقوة، وقد تصل إلى الانهيار قرب الأرض. ادفع العجلة أولاً لتمسك الوضع الصحيح، ثم وازن. وإن تحركت الموازنة الكهربائية وحدها فثبّت العجلة بيدك واضغط زر الفصل، ثم اتبع إجراء POH.",
-   "text_en": "On approach the airplane is trimmed for a slow airspeed, which means nose up. If you decide to go around and give full power, the nose rises strongly, and you may reach a stall close to the ground. Push the wheel first to hold the right attitude, and then trim. If the electric trim runs by itself, hold the wheel with your hand and press the disconnect button, and then follow the POH procedure."
+   "text": "في الاقتراب تكون الطائرة موازنة لسرعة بطيئة، أي نحو رفع الأنف. إذا قررت إعادة المحاولة (Go-around) وأعطيت القدرة كاملة ارتفع الأنف بقوة، وقد تصل إلى الانهيار الهوائي (Stall) قرب الأرض. ادفع العجلة أولاً لتمسك الوضع الصحيح، ثم وازن. وإن تحركت الموازنة الكهربائية وحدها فثبّت العجلة بيدك واضغط زر الفصل وأبقه مضغوطاً، ثم اتبع إجراء POH.",
+   "text_en": "On approach the airplane is trimmed for a slow airspeed, which means nose up. If you decide to go around and give full power, the nose rises strongly, and you may reach a stall close to the ground. Push the wheel first to hold the right attitude, and then trim. If the electric trim runs by itself, hold the wheel with your hand, press the disconnect button and keep it pressed, and then follow the POH procedure."
   },
   {
    "type": "check",
@@ -273,11 +273,11 @@
     "It banks strongly to the right"
    ],
    "answer": 1,
-   "explain_ar": "هي موزونة لسرعة لا لارتفاع. القدرة الزائدة تتحول إلى صعود حتى تغيّر الوضع والموازنة.",
+   "explain_ar": "هي موازنة لسرعة لا لارتفاع. القدرة الزائدة تتحول إلى صعود حتى تغيّر الوضع والموازنة.",
    "explain_en": "It is trimmed for an airspeed and not for an altitude. The extra power becomes a climb until you change the attitude and the trim."
   },
   {
-   "q_ar": "في اقتراب بطيء أعطيت قدرة كاملة للذهاب من جديد. ما أول ما تنتظره من يدك؟",
+   "q_ar": "في اقتراب بطيء أعطيت قدرة كاملة لإعادة المحاولة. ما أول ما تنتظره من يدك؟",
    "q_en": "On a slow approach you gave full power to go around. What do you expect of your hand first?",
    "choices_ar": [
     "أن تترك العجلة لأن الطائرة موازنة",
@@ -299,7 +299,7 @@
  "sources": [
   {
    "id": "AFH",
-   "loc": "Chapter 3, p. 3-10 (trim control: establish the attitude, hold it, then trim the pressure out; flying with the trim is a common fault); chapter 3, climbs (level-off: airspeed grows to cruise, then re-trim); Chapter 5, pp. 5-20 and 5-21 (elevator trim stall in a go-around)"
+   "loc": "Chapter 3, p. 3-10 (trim control: establish the attitude, hold it, then trim the pressure out; flying with the trim is a common fault); p. 3-20 (level-off from a climb: climb power until the airspeed reaches cruise, then set the power and re-trim); Chapter 5, pp. 5-20 and 5-21 (elevator trim stall in a go-around)"
   },
   {
    "id": "PHAK",
@@ -308,6 +308,10 @@
   {
    "id": "IM",
    "loc": "Section 7, p. 7-6 (trim system: forward rotation nose down, aft rotation nose up; ground-adjustable rudder tab)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 3 (autopilot), pp. S3-17 and S3-18 (electric trim malfunction: hold the control wheel, press and hold the disconnect switch, then the procedure)"
   }
  ],
  "disclaimer": true,

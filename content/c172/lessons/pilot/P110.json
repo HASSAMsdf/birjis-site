@@ -1,0 +1,341 @@
+{
+ "id": "P110",
+ "track": "pilot",
+ "section": 1,
+ "module": "P13",
+ "order": 110,
+ "title_ar": "الانزلاق للداخل وللخارج",
+ "title_en": "Slip and skid",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرق بين الانزلاق للداخل والانزلاق للخارج من جهة الكرة ومن إحساسه في المقعد.",
+  "أن يشرح موضع الأنف بالنسبة إلى المسار في كل منهما.",
+  "أن يصحح كلاً منهما بالدواسة أو بالميلان.",
+  "أن يذكر لماذا يكون الانزلاق للخارج خطراً قرب الأرض.",
+  "أن يذكر أثر الطيران غير المتناسق في وقود 172S وقراءة عداده."
+ ],
+ "objectives_en": [
+  "Tell a slip from a skid by the side of the ball and by what he feels in the seat.",
+  "Explain where the nose is relative to the path in each of them.",
+  "Correct each of them with the pedal or with the bank.",
+  "State why a skid is dangerous close to the ground.",
+  "State what uncoordinated flight does to the fuel of the 172S and to the reading of its gauges."
+ ],
+ "summary_ar": "كرة خارج الوسط في الانعطاف لها معنيان متعاكسان. كيف تعرف الانزلاق للداخل من الانزلاق للخارج في ثانية، وكيف تصحح كلاً منهما، ولماذا أحدهما خطر قرب الأرض.",
+ "summary_en": "A ball that is off center in a turn has two opposite meanings. How to tell a slip from a skid in a second, how to correct each of them, and why one of them is dangerous close to the ground.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الدرس P109 تعلمت أن تعيد الكرة إلى الوسط. هنا تتعلم ماذا تقول حين تخرج. الكرة نفسها قد تعني خطأً يكلفك بعض الارتفاع، أو خطأً يكون قرب الأرض بداية دوران لولبي. ومن يعرف الاسم يعرف العلاج، ويعرف متى يترك الاقتراب كله ويعيد المحاولة.",
+   "text_en": "In lesson P109 you learned to bring the ball back to the center. Here you learn what it says when it leaves. The same ball can mean an error that costs you some altitude, or an error that, close to the ground, is the beginning of a spin. Whoever knows the name knows the cure, and knows when to leave the whole approach and go around."
+  },
+  {
+   "type": "text",
+   "heading": "سؤال واحد وجوابان خاطئان",
+   "heading_en": "One question and two wrong answers",
+   "text": "كل ميلان يناسبه معدل انعطاف (Rate of turn) واحد عند سرعتك، أي سرعة تغير الاتجاه. الكرة تسأل: هل تنعطف بهذا المعدل؟ والخطأ نوعان.\n\nالانزلاق للداخل (Slip): تنعطف الطائرة أبطأ مما يناسب ميلانها. يبقى الأنف خارج المسار، فتأتي الريح النسبية (Relative wind) من جهة الانعطاف وتضرب جانب البدن الداخلي. الكرة تنزل إلى الداخل، وتشعر أنك تنزلق في المقعد إلى الداخل.\n\nالانزلاق للخارج (Skid): تنعطف الطائرة أسرع مما يناسب ميلانها. يدخل الأنف إلى داخل المسار، فتضرب الريح النسبية جانب البدن الخارجي. الكرة تهرب إلى الخارج، وجسمك يُدفع إلى الخارج، كما في سيارة تنعطف بسرعة.",
+   "text_en": "For each bank there is one rate of turn that suits it at your airspeed, that is, how fast the heading changes. The ball asks: are you turning at this rate? There are two kinds of error.\n\nSlip: the airplane turns more slowly than suits its bank. The nose stays outside the path, so the relative wind comes from the side of the turn and strikes the inner side of the fuselage. The ball rolls to the inside, and you feel that you are sliding in the seat to the inside.\n\nSkid: the airplane turns faster than suits its bank. The nose goes inside the path, so the relative wind strikes the outer side of the fuselage. The ball runs to the outside, and your body is pushed to the outside, as in a car that takes a corner fast."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "slip_or_skid",
+   "caption": "ميلان واحد وثلاثة ضغوط على الدواسة: ماذا يفعل الأنف والكرة وجسمك؟",
+   "caption_en": "One bank and three pedal pressures: what do the nose, the ball and your body do?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "انعطاف إلى اليمين وأنت تصعد، وقدمك اليمنى تضغط بالقدر المناسب: الأنف على المسار، والكرة وجسمك في الوسط.",
+     "text_en": "A climbing turn to the right, with the right amount of right pedal: the nose is on the path, and the ball and your body are in the middle."
+    },
+    {
+     "at": 0.15,
+     "show": 0.32,
+     "text": "خففت القدم: يبقى الأنف خارج المسار، ويتسع الانعطاف. الريح تضرب الجانب الداخلي، والكرة وجسمك إلى الداخل.",
+     "text_en": "You have eased the foot: the nose stays outside the path and the turn widens. The air strikes the inner side, and ball and body go to the inside."
+    },
+    {
+     "at": 0.34,
+     "show": 0.46,
+     "text": "زد الضغط على الدواسة اليمنى، جهة الكرة: يعود الأنف إلى المسار، وتعود الكرة إلى الوسط.",
+     "text_en": "Press the right pedal more, on the side of the ball: the nose comes back to the path, and the ball comes back to the center."
+    },
+    {
+     "at": 0.48,
+     "show": 0.64,
+     "text": "زاد الضغط على اللازم: دخل الأنف إلى داخل المسار وضاق الانعطاف. الريح تضرب الجانب الخارجي، والكرة وجسمك إلى الخارج.",
+     "text_en": "Now the pressure is too much: the nose goes inside the path and the turn tightens. The air strikes the outer side, and ball and body go to the outside."
+    },
+    {
+     "at": 0.66,
+     "show": 0.77,
+     "text": "خفف الدواسة اليمنى: يعود الأنف إلى المسار، ويعود الانعطاف إلى القدر الذي يناسب الميلان.",
+     "text_en": "Ease the right pedal: the nose comes back to the path, and the turn comes back to the rate that suits the bank."
+    },
+    {
+     "at": 0.785,
+     "show": 1,
+     "text": "قارن في انعطاف إلى اليمين: الكرة في جهة الانعطاف انزلاق للداخل، والكرة في الجهة الأخرى انزلاق للخارج.",
+     "text_en": "Compare, in a turn to the right: the ball on the side of the turn is a slip; the ball on the other side is a skid."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من الكرة إلى العلاج",
+   "title_en": "From the ball to the cure",
+   "items": [
+    "اعرف جهة الانعطاف من الأفق المائل أمامك.",
+    "انظر إلى الكرة، أو إلى القطعة البيضاء تحت مؤشر الميلان. في جهة الانعطاف: انزلاق للداخل. في الجهة الأخرى: انزلاق للخارج.",
+    "للانزلاق للداخل علاجان: زد ضغط الدواسة التي في جهة الانعطاف، أو قلل الميلان.",
+    "للانزلاق للخارج علاجان: خفف الدواسة التي في جهة الانعطاف، أو زد الميلان.",
+    "إن كان الميلان هو الذي تريده فصحح بالقدم، ثم عد بعينيك إلى الأفق."
+   ],
+   "items_en": [
+    "Know the side of the turn from the tilted horizon in front of you.",
+    "Look at the ball, or at the white piece under the roll pointer. On the side of the turn: a slip. On the other side: a skid.",
+    "A slip has two cures: more pressure on the pedal on the side of the turn, or less bank.",
+    "A skid has two cures: ease the pedal on the side of the turn, or more bank.",
+    "If the bank is the one you want, correct with the foot, and then look back at the horizon."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الكرة تحت الطائرة الصغيرة في منسق الانعطاف",
+   "label_en": "Show in the cockpit: the ball under the small airplane of the turn coordinator",
+   "panel": "classic",
+   "hotspots": [
+    "turn_coordinator"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الدواستان ودفة الاتجاه والجنيحان",
+   "label_en": "Show on the airplane: the pedals, the rudder and the ailerons",
+   "parts": [
+    "rudder_pedals",
+    "rudder",
+    "aileron"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "من أين يأتي الخطأ في الدرس الأول؟",
+   "heading_en": "Where does the error come from in the first lesson?",
+   "text": "ثلاث عادات تصنع معظمه.\n\nالأولى أن تدخل الانعطاف بالعجلة وحدها. الانعراج المعاكس (Adverse yaw) يحرف الأنف إلى خارج الانعطاف، فتبدأ بانزلاق للداخل (الدرس P119).\n\nالثانية أن تُبقي القدم تضغط بعد أن ثبت الميلان وعادت العجلة إلى الوسط. وقريب منها أن تخاف الميلان، فتدير الأنف بالدواسة والجناحان شبه مستويين. كلاهما انزلاق للخارج.\n\nالثالثة أن تنسى القدم اليمنى في الصعود، والأنف يميل فيه إلى اليسار (الدرس P014). فكّر في النتيجة: في انعطاف إلى اليمين يبقى الأنف خارج المسار، وهذا انزلاق للداخل. وفي انعطاف إلى اليسار يدخل الأنف إلى داخل المسار، وهذا انزلاق للخارج. الكرة في الحالتين إلى اليمين، والعلاج واحد: القدم اليمنى.",
+   "text_en": "Three habits make most of it.\n\nThe first is entering the turn with the wheel alone. Adverse yaw swings the nose to the outside of the turn, so you begin with a slip (lesson P119).\n\nThe second is keeping the foot pressed after the bank is set and the wheel is back in the middle. Close to it is being afraid of the bank, so that you swing the nose around with the pedal while the wings are almost level. Both are skids.\n\nThe third is forgetting the right foot in a climb, where the nose tends to the left (lesson P014). Think about the result: in a turn to the right the nose stays outside the path, and this is a slip. In a turn to the left the nose goes inside the path, and this is a skid. In both cases the ball is to the right, and the cure is the same: the right foot."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تُصلح الانعطاف الأخير بالدواسة",
+   "title_en": "Do not repair the last turn with the pedal",
+   "text": "تجاوزتَ خط المدرج في الانعطاف الأخير، فتغريك الدواسة بأن تدير الأنف إليه. هذا انزلاق للخارج، قريباً من الأرض وبسرعة منخفضة. وإن انهارت الطائرة فيه فقد تدخل بسرعة في دوران لولبي (الدرس P017). لا تفعل ذلك: ميلان معتدل، وكرة في الوسط، وإن لم يكفِ فأعد المحاولة (الدرس P084).",
+   "text_en": "You have overshot the runway line in the last turn, and the pedal tempts you to swing the nose back to it. This is a skid, close to the ground and at a low airspeed. If the airplane stalls in it, it may quickly enter a spin (lesson P017). Do not do it: a moderate bank, a centered ball, and if that is not enough, go around (lesson P084)."
+  },
+  {
+   "type": "text",
+   "heading": "انزلاق للداخل تريده، وثمنه",
+   "heading_en": "A slip that you want, and its price",
+   "text": "الانزلاق للداخل يزيد المقاومة كثيراً، فتنزل الطائرة أسرع. لذلك يصير أداة حين تقصده: انزلاق أمامي لتفقد الارتفاع (الدرس P083)، وانزلاق جانبي في الريح المستعرضة (الدرس P078). والانهيار من انزلاق للداخل أقل ميلاً إلى الدوران اللولبي، لكن هذا لا يجعله آمناً. أما الانزلاق للخارج فلا نقصده.\n\nوفي 172S ثمن آخر، في الوقود. حين تنزلق الطائرة يتحرك الوقود إلى جانب الخزان، فلا تثق بعدادَي الوقود في تلك اللحظة. وإن كان الوقود قليلاً فقد ينكشف مخرج الخزان. لذلك يطلب دليلا 172S أن يكون منتقي الوقود (Fuel selector) على BOTH في المناورات التي فيها انزلاق طويل، ويحددان مدة قصوى قصيرة للانزلاق إن فرغ أحد الخزانين.",
+   "text_en": "A slip increases the drag a lot, so the airplane comes down faster. This is why it becomes a tool when you mean it: a forward slip to lose altitude (lesson P083), and a sideslip in a crosswind (lesson P078). A stall from a slip tends less to a spin, but this does not make it safe. A skid is never something we aim for.\n\nIn the 172S there is another price, in the fuel. When the airplane slips or skids, the fuel moves to one side of the tank, so do not trust the two fuel gauges at that moment. If the fuel is low, the outlet of the tank can be uncovered. This is why both 172S handbooks want the fuel selector on BOTH in maneuvers with a long slip or skid, and set a short maximum time for a slip or a skid when one tank is empty."
+  },
+  {
+   "type": "check",
+   "q_ar": "انعطاف إلى اليسار، والكرة إلى اليسار، والميلان هو الذي تريده. ما اسم الخطأ، وما العلاج؟",
+   "q_en": "A turn to the left, the ball is to the left, and the bank is the one you want. What is the error called, and what is the cure?",
+   "a_ar": "الكرة في جهة الانعطاف، فهو انزلاق للداخل: الأنف خارج المسار. أزيد ضغط الدواسة اليسرى بهدوء حتى تعود الكرة إلى الوسط، ثم أثبت الضغط.",
+   "a_en": "The ball is on the side of the turn, so it is a slip: the nose is outside the path. I increase the pressure on the left pedal calmly until the ball is back in the center, and then I hold the pressure."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تسمّي الخطأ من جهة الكرة وحدها، بلا أن تنظر إلى جهة الانعطاف. وأن تنعطف بالدواسة خوفاً من الميلان. وأن تتدرب على الانعطاف في جهة واحدة، فلا ترى أن قدمك تخطئ في الأخرى. وأن تميل بجسمك عكس ميلان الطائرة، فيضيع إحساسك بالمقعد. وأن تعدّل بالقدم واليد معاً تعديلين كبيرين، فلا تعرف أيهما نفع.",
+   "text_en": "Naming the error from the side of the ball alone, without looking at the side of the turn. Turning with the pedal because you are afraid of the bank. Practicing turns to one side only, so that you do not see that your foot goes wrong on the other. Leaning your body against the bank, so that you lose the feel of the seat. Making two large corrections at once, with foot and hand, so that you do not know which of them helped."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الكرة في جهة الانعطاف: انزلاق للداخل، والأنف خارج المسار، فزد الدواسة أو قلل الميلان. الكرة في الجهة الأخرى: انزلاق للخارج، والأنف داخل المسار، فخفف الدواسة أو زد الميلان. والانزلاق للخارج قرب الأرض لا يُصلَح به خط، بل تعيد المحاولة. ومدربك ودليل طائرتك هما المرجع.",
+   "text_en": "The ball on the side of the turn: a slip, with the nose outside the path, so use more pedal or less bank. The ball on the other side: a skid, with the nose inside the path, so ease the pedal or use more bank. Close to the ground, never use a skid to get back to a line; go around. Your instructor and your airplane's handbook are the reference."
+  }
+ ],
+ "key_terms": [
+  "slip",
+  "skid",
+  "rate_of_turn",
+  "slip_skid_indicator",
+  "coordinated_turn",
+  "relative_wind",
+  "adverse_yaw",
+  "forward_slip",
+  "sideslip",
+  "bank",
+  "spin",
+  "go_around"
+ ],
+ "facts_used": [],
+ "parts": [
+  "rudder_pedals",
+  "rudder",
+  "aileron"
+ ],
+ "cockpit": [
+  "turn_coordinator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في انعطاف إلى اليمين والكرة إلى اليسار، ما هذا الخطأ؟",
+   "q_en": "In a turn to the right with the ball to the left, what is this error?",
+   "choices_ar": [
+    "انزلاق للداخل",
+    "انزلاق للخارج",
+    "دوران منسق",
+    "انزلاق أمامي"
+   ],
+   "choices_en": [
+    "A slip",
+    "A skid",
+    "A coordinated turn",
+    "A forward slip"
+   ],
+   "answer": 1,
+   "explain_ar": "الكرة في الجهة المعاكسة للانعطاف، أي إلى الخارج: الطائرة تنعطف أسرع مما يناسب ميلانها.",
+   "explain_en": "The ball is on the side opposite to the turn, that is, to the outside: the airplane is turning faster than suits its bank."
+  },
+  {
+   "q_ar": "أين يشير الأنف في الانزلاق للداخل؟",
+   "q_en": "Where does the nose point in a slip?",
+   "choices_ar": [
+    "إلى خارج المسار، بعيداً عن جهة الانعطاف",
+    "إلى داخل المسار",
+    "على المسار تماماً",
+    "إلى الأعلى دائماً"
+   ],
+   "choices_en": [
+    "Outside the path, away from the turn",
+    "Inside the path",
+    "Exactly along the path",
+    "Always upward"
+   ],
+   "answer": 0,
+   "explain_ar": "الانعطاف أبطأ مما يناسب الميلان، والأنف متأخر عنه، فتأتي الريح النسبية من جهة الانعطاف.",
+   "explain_en": "The turn is slower than suits the bank and the nose lags behind it, so the relative wind comes from the side of the turn."
+  },
+  {
+   "q_ar": "انعطاف إلى اليسار، والكرة إلى اليمين. أي تصحيح مناسب؟",
+   "q_en": "A turn to the left, with the ball to the right. Which correction is suitable?",
+   "choices_ar": [
+    "زيادة ضغط الدواسة اليسرى",
+    "تقليل الميلان مع بقاء القدم",
+    "سحب العجلة",
+    "تخفيف الدواسة اليسرى، أو زيادة الميلان إن كان قليلاً"
+   ],
+   "choices_en": [
+    "More pressure on the left pedal",
+    "Less bank with the foot unchanged",
+    "Pulling the wheel",
+    "Easing the left pedal, or more bank if there is too little"
+   ],
+   "answer": 3,
+   "explain_ar": "هذا انزلاق للخارج: معدل الانعطاف أكبر مما يناسب الميلان. قلل المعدل بالقدم، أو زد الميلان.",
+   "explain_en": "This is a skid: the rate of turn is too great for the bank. Reduce the rate with the foot, or increase the bank."
+  },
+  {
+   "q_ar": "تجاوزت خط المدرج في الانعطاف الأخير. ما التصرف الآمن؟",
+   "q_en": "You have overshot the runway line in the last turn. What is the safe action?",
+   "choices_ar": [
+    "أدير الأنف إلى المدرج بالدواسة",
+    "أزيد الميلان كثيراً وأسحب",
+    "ميلان معتدل متناسق، وإن لم يكفِ أعيد المحاولة",
+    "أنزل القلابات كلها"
+   ],
+   "choices_en": [
+    "I swing the nose to the runway with the pedal",
+    "I add a lot of bank and pull",
+    "A moderate, coordinated bank, and if that is not enough, I go around",
+    "I lower full flaps"
+   ],
+   "answer": 2,
+   "explain_ar": "إدارة الأنف بالدواسة انزلاق للخارج قرب الأرض، والانهيار منه قد يتحول بسرعة إلى دوران لولبي.",
+   "explain_en": "Swinging the nose with the pedal is a skid close to the ground, and a stall from it can quickly become a spin."
+  },
+  {
+   "q_ar": "لماذا يُطلب BOTH في 172S أثناء انزلاق طويل؟",
+   "q_en": "Why is BOTH called for in the 172S during a long slip?",
+   "choices_ar": [
+    "لأن الوقود يبتعد إلى جانب الخزان وقد ينكشف مخرجه",
+    "لأن المضخة الكهربائية لا تعمل بغيره",
+    "لأن الكرة تعود بذلك إلى الوسط",
+    "لأن العدادين يصيران أدق"
+   ],
+   "choices_en": [
+    "Because the fuel moves to one side of the tank and its outlet can be uncovered",
+    "Because the electric pump does not work on any other setting",
+    "Because this brings the ball back to the center",
+    "Because the two gauges become more accurate"
+   ],
+   "answer": 0,
+   "explain_ar": "على BOTH يغذي الخزانان المحرك معاً. والعدادان لا يُعتمد عليهما في الانزلاق مهما كان وضع المنتقي.",
+   "explain_en": "On BOTH the two tanks feed the engine together. The gauges are not reliable in a slip or a skid, whatever the selector position."
+  },
+  {
+   "q_ar": "تصعد وقدمك اليمنى منسية، ثم تنعطف إلى اليسار. ماذا تتوقع؟",
+   "q_en": "You are climbing with your right foot forgotten, and then you turn left. What do you expect?",
+   "choices_ar": [
+    "انزلاقاً للداخل، والكرة إلى اليسار",
+    "انزلاقاً للخارج، والكرة إلى اليمين",
+    "دوراناً منسقاً",
+    "كرة تتأرجح بلا سبب"
+   ],
+   "choices_en": [
+    "A slip, with the ball to the left",
+    "A skid, with the ball to the right",
+    "A coordinated turn",
+    "A ball that swings without a cause"
+   ],
+   "answer": 1,
+   "explain_ar": "في الصعود يميل الأنف إلى اليسار، أي إلى داخل هذا الانعطاف. فتخرج الكرة إلى اليمين، والعلاج القدم اليمنى.",
+   "explain_en": "In a climb the nose tends to the left, that is, to the inside of this turn. The ball goes to the right, and the cure is the right foot."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Turns, slip and skid as the pilot feels them, pp. 3-12 to 3-13 (Figure 3-13); common errors in level turns, p. 3-17; propeller effects in a climb, p. 3-19; common errors in climbing turns, p. 3-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5, Coordinated Flight, p. 5-8; Cross-Control Stall, p. 5-20; Chapter 9, Intentional Slips, pp. 9-12 to 9-13"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Forces in Turns, slipping and skidding turn, pp. 5-23 to 5-24 (Figure 5-35); Chapter 8, Coordination, p. 8-18 (Figure 8-22)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 4, Coordination of Rudder and Aileron Controls, pp. 4-11 to 4-12 (Figure 4-16); Chapter 5, p. 5-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Additional Fuel Limitations, p. 2-11; Section 7, Fuel Indicating, p. 7-25, and Fuel Selector Valve, pp. 7-26 to 7-28"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Fuel Limitations, p. 2-16; Section 7, Attitude Indicator, p. 7-16; Fuel Indicating, p. 7-38; Fuel Selector Valve, p. 7-42"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

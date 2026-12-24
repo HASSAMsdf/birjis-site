@@ -21,14 +21,14 @@
   "Raise the wing and call out what has been looked at before every turn.",
   "Know when to clear in climbs, descents and level flight, and when to cancel the maneuver."
  ],
- "summary_ar": "كيف تنظف السماء حولك قبل أي مناورة في 172S: ترفع الجناح وتنظر، ثم تدور ربع دورة وتعود بربع دورة، وتقول بصوت مسموع ما رأيت. وماذا تفعل إن وجدت طائرة.",
- "summary_en": "How to clear the sky around you before any maneuver in the 172S: raise the wing and look, then make a quarter turn and a quarter turn back, and say aloud what you have seen. And what to do if you find another airplane.",
+ "summary_ar": "كيف تتأكد أن السماء حولك خالية قبل أي مناورة في 172S: ترفع الجناح وتنظر، ثم تدور ربع دورة وتعود بربع دورة، وتقول بصوت مسموع ما رأيت. وماذا تفعل إن وجدت طائرة.",
+ "summary_en": "How to make sure that the sky around you is empty before any maneuver in the 172S: raise the wing and look, then make a quarter turn and a quarter turn back, and say aloud what you have seen. And what to do if you find another airplane.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "أنت على وشك أن تتدرب على الطيران البطيء. ستبطئ وتغير ارتفاعك قليلاً، وعينك ستنشغل بالسرعة. الجو صافٍ وما أمامك خالٍ. لكن طائرة أسرع منك تقترب من خلف ذيلك على ارتفاعك، ولم ترها لأنك لم تنظر إلى هناك.\n\nالمناورة تأخذك إلى مكان لم تكن ذاهباً إليه، فلا بد أن تعرف قبلها أنه خالٍ. هذا عمل دورة الاستطلاع (Clearing turn). كيف تتحرك عينك في المسح شرحه الدرس P068؛ هنا نتعلم كيف تحرك الطائرة لتكشف ما لا تصل إليه عينك.",
+   "text": "أنت على وشك أن تتدرب على الطيران البطيء. ستبطئ وتغير ارتفاعك قليلاً، وعينك ستنشغل بالسرعة. الجو صافٍ وما أمامك خالٍ. لكن طائرة أسرع منك تقترب من خلف ذيلك على ارتفاعك، ولم ترها لأنك لم تنظر إلى هناك.\n\nالمناورة تأخذك إلى مكان لم تكن ذاهباً إليه، فلا بد أن تعرف قبلها أنه خالٍ. هذا عمل دورة الاستطلاع (Clearing turn)، وتسمى أيضاً منعطف الاستطلاع. كيف تتحرك عينك في المسح شرحه الدرس P068؛ هنا نتعلم كيف تحرك الطائرة لتكشف ما لا تصل إليه عينك.",
    "text_en": "You are about to practice slow flight. You will slow down and your altitude will change a little, and your eyes will be busy with the airspeed. The weather is clear and there is nothing ahead. But a faster airplane is coming up behind your tail at your altitude, and you have not seen it because you have not looked there.\n\nA maneuver takes you to a place where you were not going, so you must know beforehand that it is empty. This is the job of the clearing turn. How the eyes move in a scan is explained in lesson P068; here we learn how to move the airplane so that it uncovers what your eyes cannot reach."
   },
   {
@@ -71,8 +71,8 @@
   {
    "type": "callout",
    "tone": "info",
-   "title": "عادة وليست رقماً مقدساً",
-   "title_en": "A habit, not a sacred number",
+   "title": "عادة، وليست رقماً ثابتاً",
+   "title_en": "A habit, not a fixed number",
    "text": "كتيب الطيران AFH يذكر أن بعض برامج التدريب تشترط ربعَي دورة متعاكسين قبل كل مناورة، وأن غيرها يستعمل طريقة أخرى. المهم هو النتيجة: أن تعرف أن المكان الذي ستذهب إليه خالٍ. اتبع طريقة مدربك.",
    "text_en": "The Airplane Flying Handbook says that some training programs require two opposite quarter turns before every maneuver, and that others use another method. What counts is the result: that you know the place where you are going to be empty. Follow your instructor's method."
   },
@@ -97,15 +97,15 @@
     },
     {
      "at": 0.23,
-     "show": 0.45,
+     "show": 0.42,
      "text": "ربع دورة إلى اليسار: صار ما كان خلفك على جانبك، وظهرت فيه طائرة.",
      "text_en": "A quarter turn to the left: what was behind you is now beside you, and an airplane has appeared in it."
     },
     {
      "at": 0.465,
      "show": 0.605,
-     "text": "لا تبدأ المناورة. راقب الطائرة حتى تمر وتبتعد.",
-     "text_en": "Do not start the maneuver. Watch the airplane until it has passed and moved away."
+     "text": "لا تبدأ المناورة. انتظر حتى تمر الطائرة من خلفك وتبتعد.",
+     "text_en": "Do not start the maneuver. Wait until the airplane has passed behind you and moved away."
     },
     {
      "at": 0.615,
@@ -125,8 +125,8 @@
    "type": "text",
    "heading": "في غير المناورات أيضاً",
    "heading_en": "Not only before maneuvers",
-   "text": "في الصعود والنزول الطويلين يوصي AIM بميلانات لطيفة يميناً ويساراً، بقدر يبقي المسح مستمراً. في الصعود تكشف ما أخفاه الأنف المرتفع، وفي النزول تكشف ما تحتك. وفي الطيران المستوي الطويل اكسر الخط المستقيم كل فترة لتنظر. وقبل أن تدخل المدرج امسح طريق الاقتراب.\n\nلا تدخل دائرة المطار وأنت تنزل: قد تكون فوق طائرة لا تراك ولا تراها. وقرب محطات الملاحة وحيث تلتقي الطرق ضاعف انتباهك.\n\nويطلب AIM من المتدرب أن يقول ما ينظر إليه بصوت مسموع: خالٍ يساراً، يميناً، فوق، تحت. الصوت يمنعك من تمثيل النظر دون أن تنظر.",
-   "text_en": "In long climbs and descents the AIM recommends gentle banks to the left and right, often enough to keep the scan going. In a climb they uncover what the raised nose hides; in a descent they uncover what is below you. In long level flight, break the straight line from time to time and look. Before you enter the runway, scan the approach path.\n\nDo not enter the traffic pattern while descending: you may be above an airplane that does not see you and that you do not see. Near navigation stations and where routes meet, be twice as attentive.\n\nThe AIM also asks students to say aloud what they are looking at: clear left, right, above, below. The voice keeps you from pretending to look."
+   "text": "في الصعود والنزول الطويلين يوصي AIM بميلانات لطيفة يميناً ويساراً، بقدر يبقي المسح مستمراً. في الصعود تكشف ما أخفاه الأنف المرتفع، وفي النزول تكشف ما تحتك. وفي الطيران المستوي الطويل اكسر الخط المستقيم كل فترة لتنظر. ويسبق الاستطلاع كل انعطاف، مهما كان صغيراً، وكل تدريب على الطيران البطيء أو الانهيار الهوائي (Stall). وقبل أن تدخل المدرج امسح طريق الاقتراب.\n\nلا تدخل دائرة المطار وأنت تنزل: قد تكون فوق طائرة لا تراك ولا تراها. وقرب محطات الملاحة وحيث تلتقي الطرق ضاعف انتباهك.\n\nويطلب AIM من المتدرب أن يقول ما ينظر إليه بصوت مسموع: خالٍ يساراً، يميناً، فوق، تحت. فالكلام يذكّرك بأن تنظر فعلاً.",
+   "text_en": "In long climbs and descents the AIM recommends gentle banks to the left and right, often enough to keep the scan going. In a climb they uncover what the raised nose hides; in a descent they uncover what is below you. In long level flight, break the straight line from time to time and look. Clearing also comes before every turn, however small, and before every practice of slow flight or of a stall. Before you enter the runway, scan the approach path.\n\nDo not enter the traffic pattern while descending: you may be above an airplane that does not see you and that you do not see. Near navigation stations and where routes meet, be twice as attentive.\n\nThe AIM also asks students to say aloud what they are looking at: clear left, right, above, below. Speaking aloud reminds you to really look."
   },
   {
    "type": "cockpit",
