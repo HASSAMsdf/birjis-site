@@ -37,8 +37,8 @@
    "type": "text",
    "heading": "ما معنى الوضع؟",
    "heading_en": "What does attitude mean?",
-   "text": "وضع الطائرة (Attitude) زاوية بين محور فيها وبين الأفق الطبيعي (Natural horizon)، أي الخط الذي تلتقي عنده السماء بالأرض. لها جزءان. وضع الأنف (Pitch attitude): كم يرتفع خط الأنف والذيل فوق الأفق أو ينخفض تحته. ووضع الميلان (Bank attitude): كم يميل الخط الواصل بين طرفي الجناحين عن الأفق.\n\nالوضع ليس اتجاه الحركة. قد يكون الأنف مرتفعاً والطائرة تنزل، كما رأيت في الدرس P011. لكن إذا ثبّتّ الوضع وثبّتّ القدرة حصلت على أداء معروف، ولهذا يسمى الأسلوب الطيران بالوضع (Attitude flying).",
-   "text_en": "An airplane's attitude is the angle between an axis in it and the natural horizon, the line where the sky meets the ground. It has two parts. The pitch attitude: how far the line from nose to tail points above or below the horizon. The bank attitude: how far the line between the two wingtips is tilted from the horizon.\n\nAttitude is not the direction of motion. The nose may be high while the airplane descends, as you saw in lesson P011. But when you hold the attitude and hold the power you get a known performance, and that is why the method is called attitude flying."
+   "text": "وضع الطائرة (Attitude) زاوية بين محور فيها وبين الأفق الطبيعي (Natural horizon)، أي الخط الذي تلتقي عنده السماء بالأرض. لها جزءان. وضع الأنف (Pitch attitude): كم يرتفع خط الأنف والذيل فوق الأفق أو ينخفض تحته. ووضع الميلان (Bank attitude): كم يميل الخط الواصل بين طرفي الجناحين عن الأفق.\n\nالوضع ليس اتجاه الحركة. قد يكون الأنف مرتفعاً والطائرة تنزل. الدرس P011 يفرق بين وضع الأنف والمسار الذي تسير فيه الطائرة. لكن إذا ثبّتّ الوضع وثبّتّ القدرة حصلت على أداء معروف، ولهذا يسمى الأسلوب الطيران بالوضع (Attitude flying).",
+   "text_en": "An airplane's attitude is the angle between an axis in it and the natural horizon, the line where the sky meets the ground. It has two parts. The pitch attitude: how far the line from nose to tail points above or below the horizon. The bank attitude: how far the line between the two wingtips is tilted from the horizon.\n\nAttitude is not the direction of motion. The nose may be high while the airplane descends. Lesson P011 separates the nose's attitude from the path that the airplane follows. But when you hold the attitude and hold the power you get a known performance, and that is why the method is called attitude flying."
   },
   {
    "type": "text",
@@ -139,8 +139,8 @@
    "tone": "safety",
    "title": "حين لا ترى أفقاً",
    "title_en": "When you see no horizon",
-   "text": "غيوم أو ضباب خفيف فوق الماء أو ليل بلا أضواء قد تخفي الأفق، وقد يظهر خط غيم مائل كأنه أفق، وهو الأفق الكاذب (False horizon). هذا الأسلوب لا يعمل دون أفق حقيقي. إن بدأ الأفق يختفي فعد إلى حيث كنت تراه مبكراً وأخبر مدربك. ودخول السحاب دون تدريب وإذن للطيران بالأجهزة حالة طارئة (الدرس P093 وPOH).",
-   "text_en": "Clouds, light haze over water or a night without lights may hide the horizon, and a sloping cloud line may look like one: a false horizon. This method does not work without a true horizon. If the horizon starts to disappear, go back early to where you could see it and tell your instructor. Entering cloud without instrument training and a clearance is an emergency (lesson P093 and the POH)."
+   "text": "غيوم أو ضباب خفيف فوق الماء أو ليل بلا أضواء قد تخفي الأفق، وقد يظهر خط غيم مائل كأنه أفق، وهو الأفق الكاذب (False horizon). هذا الأسلوب لا يعمل دون أفق حقيقي. إن بدأ الأفق يختفي فعد إلى حيث كنت تراه مبكراً وأخبر مدربك. ودخول السحاب دون تدريب وإذن للطيران بالأجهزة حالة طارئة: الدرس P092 يشرح كيف تخرج منه، والدرس P093 يشرح الأفق الكاذب في الليل.",
+   "text_en": "Clouds, light haze over water or a night without lights may hide the horizon, and a sloping cloud line may look like one: a false horizon. This method does not work without a true horizon. If the horizon starts to disappear, go back early to where you could see it and tell your instructor. Entering cloud without instrument training and a clearance is an emergency: lesson P092 explains how to get out of it, and lesson P093 explains false horizons at night."
   },
   {
    "type": "check",

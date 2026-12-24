@@ -30,8 +30,8 @@
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "في الدرس الأول يمسك كثير من الطلاب عجلة التحكم بكلتا اليدين كأنها مقود سيارة، ويشدون عليها، وينسون أقدامهم. ثم يطلب المدرب تخفيف القدرة، فتترك اليد العجلة وتبحث عن الخانق (Throttle)، والأنف يرتفع وحده.\n\nالطائرة لا تُقاد بيد واحدة ولا بيدين على شيء واحد. لكل يد عمل، ولكل قدم عمل، وهي تعمل معاً. حين تعرف مكان كل طرف قبل أن يدور المحرك يبقى انتباهك للأفق وللطائرات حولك.",
-   "text_en": "In the first lesson many students hold the control wheel with both hands like the steering wheel of a car, grip it hard, and forget their feet. Then the instructor asks for less power, the hand leaves the wheel and searches for the throttle, and the nose rises by itself.\n\nAn airplane is not flown with one hand, nor with two hands on one thing. Each hand has a job, each foot has a job, and they work together. When you know the place of each one before the engine turns, your attention stays free for the horizon and for the aircraft around you."
+   "text": "في الدرس الأول يمسك كثير من الطلاب عجلة التحكم بكلتا اليدين كأنها مقود سيارة، ويشدون عليها، وينسون أقدامهم. ثم يطلب المدرب تخفيف القدرة، فتترك اليد العجلة وتبحث عن الخانق (Throttle)، والعين تنزل معها، فتميل الطائرة دون أن ينتبه أحد.\n\nالطائرة لا تُقاد بيد واحدة ولا بيدين على شيء واحد. لكل يد عمل، ولكل قدم عمل، وهي تعمل معاً. حين تعرف مكان كل طرف قبل أن يدور المحرك يبقى انتباهك للأفق وللطائرات حولك.",
+   "text_en": "In the first lesson many students hold the control wheel with both hands like the steering wheel of a car, grip it hard, and forget their feet. Then the instructor asks for less power, the hand leaves the wheel and searches for the throttle, the eyes go down with it, and the airplane banks without anyone noticing.\n\nAn airplane is not flown with one hand, nor with two hands on one thing. Each hand has a job, each foot has a job, and they work together. When you know the place of each one before the engine turns, your attention stays free for the horizon and for the aircraft around you."
   },
   {
    "type": "text",
@@ -166,8 +166,8 @@
   },
   {
    "type": "check",
-   "q_ar": "أنت في الاقتراب، ويدك اليمنى حرّكت ذراع القلابات درجة. أين تذهب بعد ذلك مباشرة؟",
-   "q_en": "You are on the approach, and your right hand has moved the flap lever one step. Where does it go right after that?",
+   "q_ar": "أنت في الاقتراب، ويدك اليمنى نقلت ذراع القلابات إلى الموضع التالي. أين تذهب بعد ذلك مباشرة؟",
+   "q_en": "You are on the approach, and your right hand has moved the flap lever to the next position. Where does it go right after that?",
    "a_ar": "تعود إلى الخانق. القلابات تغيّر توازن الطائرة وسرعتها، فقد أحتاج القدرة حالاً، واليد اليسرى تمسك الوضع بالعجلة في هذه الأثناء.",
    "a_en": "Back to the throttle. The flaps change the airplane's balance and airspeed, so I may need power at once, while the left hand holds the attitude with the wheel."
   },
@@ -314,7 +314,7 @@
  "sources": [
   {
    "id": "AFH",
-   "loc": "Chapter 3, pp. 3-2 and 3-3 (the pilot as the reference; control pressures, grip and feet); Chapter 9, p. 9-9 (one hand on the throttle); Chapter 2, taxiing (steering with the rudder pedals and brakes)"
+   "loc": "Chapter 3, pp. 3-2 and 3-3 (the pilot as the reference; control pressures, grip and feet); Chapter 9, p. 9-9 (one hand on the throttle); Chapter 2, pp. 2-19 and 2-20 (steering with the rudder pedals and brakes while taxiing); Chapter 6, p. 6-3 (feet on the rudder part of the pedals, not on the brakes, for the takeoff)"
   },
   {
    "id": "PHAK",

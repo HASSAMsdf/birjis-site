@@ -1,6 +1,6 @@
 // P101: the pilot's own hands and feet, seen from the seat (forward is up in the picture), and beside them the aircraft's answer: the left hand turns and pulls the wheel, the feet move the pedals,
 // the right hand pushes the throttle, goes to the trim wheel and the flap lever, and comes back to the throttle.
-import { cl, seg, lerp, alpha, mix, split, fit, z1, tags, line, box, disc, poly, arrow, curve, at, fade, side, rear, top, sky, wind, bar, D2R } from "../draw.js";
+import { cl, seg, lerp, alpha, mix, split, fit, z1, tags, line, box, disc, poly, arrow, curve, at, fade, side, rear, top, topAt, sky, wind, bar, D2R } from "../draw.js";
 const k = (p, a, b, c, d) => seg(p, a, b) - seg(p, c, d);
 const L = { "اليد اليسرى": "Left hand", "اليد اليمنى": "Right hand", "الكعبان على الأرضية": "Heels on the floor", "الجناح الأيمن ينخفض": "Right wing goes down", "الأنف يرتفع": "Nose goes up", "الأنف إلى اليمين": "Nose goes right", "القدرة": "Power", "الخانق": "Throttle", "عجلة الموازنة": "Trim wheel", "ذراع القلابات": "Flap lever", "انعطاف متناسق": "Coordinated turn" }, [LH, RH, HEELS, WING, NOSE, YAW, POWER, THR, TRIM, FLAP, COORD] = Object.keys(L);
 export default {
@@ -35,7 +35,7 @@ export default {
     g.save(); g.beginPath(); g.rect(...B); g.clip(); sky(g, ...B, C, { top: 0.1, low: 0.24 }); const cx = B[0] + B[2] / 2, cy = B[1] + B[3] * 0.45, len = Math.min(B[2] * (wide ? 0.8 : 0.62), B[3] * 1.5), v1 = k(p, 0.13, 0.145, 0.288, 0.3) + seg(p, 0.905, 0.92), v3 = k(p, 0.45, 0.465, 0.61, 0.62), mid = (a) => line(g, a, alpha(C.ink, 0.35), 1.4, { dash: [5, 6] });
     fade(g, 1 - v1 - v3, () => { wind(g, B, 0, (40 * p + 60 * Math.max(0, p - 0.63) * thr) * 60 * z, alpha(C.ink, 0.28), { n: 18, len: 14 + 57 * (thr - 0.35) }); side(g, cx - len * 0.12, cy, len, 11 * pull, C, { prop: true, turn: { elevator: -20 * pull, wing_flaps: 12 * fl }, hi: { ...(pull > 0.05 && { elevator: O }), ...(fh && { wing_flaps: O }) } }); });
     fade(g, v1, () => { mid([[B[0], cy], [B[0] + B[2], cy]]); rear(g, cx, cy, Math.min(B[2] * 0.84, B[3] * 1.9), 20 * turn, C, { ail: turn, rud: ped, hi: { ail: O, rud: O } }); });
-    fade(g, v3, () => { mid([[cx, B[1]], [cx, B[1] + B[3]]]); top(g, cx, B[1] + B[3] * (wide ? 0.4 : 0.32), Math.min(B[2] * 0.7, B[3] * 0.78), 22 * ped, C, { hi: { rudder: O } }); });
+    fade(g, v3, () => { mid([[cx, B[1]], [cx, B[1] + B[3]]]); const y = B[1] + B[3] * (wide ? 0.4 : 0.32), S = Math.min(B[2] * 0.7, B[3] * 0.78), [u, v] = topAt("rudder", cx, y, S, 22 * ped), d = (90 - 4 * ped) * D2R; top(g, cx, y, S, 22 * ped, C, { hi: { rudder: O } }); line(g, [[u, v], [u + Math.cos(d) * S * 0.09, v + Math.sin(d) * S * 0.09]], O, 4 * z); });
     g.restore(); line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 2);
     // the names
     const by = B[1] + B[3] - 14 * z, say = (on, t) => on && T(t, cx, by, { at: "c", c: O }), nm = (on, t, x, y, a) => on && T(t, ...P(x, y), { at: a, d: 7, c: O });

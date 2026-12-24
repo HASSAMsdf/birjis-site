@@ -42,8 +42,8 @@
    "type": "text",
    "heading": "الانحدار (Pitch)",
    "heading_en": "Pitch",
-   "text": "الأنف يرتفع أو ينخفض. تصنعه دفة الارتفاع (Elevator) في الذيل: تسحب العجلة فترتفع حافتها الخلفية، فتنخفض المؤخرة ويرتفع الأنف. من مقعدك ترى الأفق ينزل خلف غطاء المحرك حين يرتفع الأنف، ويصعد في الزجاج حين ينخفض، ويبقى مستوياً في الحالتين.",
-   "text_en": "The nose goes up or down. The elevator on the tail makes it: you pull the wheel, its trailing edge rises, the tail goes down and the nose comes up. From your seat you see the horizon sink behind the cowling when the nose rises, and climb in the windshield when the nose drops; in both cases it stays level."
+   "text": "الأنف يرتفع أو ينخفض. والانحدار هنا اسم للحركتين معاً، إلى الأعلى وإلى الأسفل، لا للنزول وحده. تصنعه دفة الارتفاع (Elevator) في الذيل: تسحب العجلة فترتفع حافتها الخلفية، فتنخفض المؤخرة ويرتفع الأنف. من مقعدك ترى الأفق ينزل خلف غطاء المحرك حين يرتفع الأنف، ويصعد في الزجاج حين ينخفض، ويبقى مستوياً في الحالتين.",
+   "text_en": "The nose goes up or down. Pitch is the name of both motions, up and down. The elevator on the tail makes it: you pull the wheel, its trailing edge rises, the tail goes down and the nose comes up. From your seat you see the horizon sink behind the cowling when the nose rises, and climb in the windshield when the nose drops; in both cases it stays level."
   },
   {
    "type": "text",
@@ -287,7 +287,7 @@
  "sources": [
   {
    "id": "PHAK",
-   "loc": "Chapter 5, pp. 5-12 and 5-13 (axes and the names roll, pitch and yaw); p. 5-20 (yaw makes the outer wing faster); Chapter 6, pp. 6-3 to 6-8 (ailerons, elevator, rudder)"
+   "loc": "Chapter 5, pp. 5-12 and 5-13 (axes and the names roll, pitch and yaw); p. 5-20 (yaw makes the outer wing faster); Chapter 6, pp. 6-3, 6-5 and 6-8 (ailerons, elevator, rudder)"
   },
   {
    "id": "AFH",
