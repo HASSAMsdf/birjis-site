@@ -1,0 +1,101 @@
+{
+ "id": "headrest",
+ "no": 193,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "مسند الرأس",
+ "name_en": "Headrest",
+ "function_ar": "وسادة فوق ظهر المقعد خلف الرأس، ترتفع وتنخفض لتناسب طول الجالس.",
+ "function_en": "A cushion above the seat back, behind the head, that moves up and down to suit the height of the occupant.",
+ "description_ar": "مسند الرأس (Headrest, ATA 25) وسادة صغيرة فوق ظهر المقعد. في 172S مساند للمقعدين الأماميين وللمقعد الخلفي. يُضبط باليد وحدها: تضغط عليه إلى الأعلى أو إلى الأسفل بقوة تكفي لتحريكه، حتى يصل إلى المستوى الذي تريده. ويُفهم من ذلك أن ما يمسكه في مكانه مقاومة للحركة لا مسمار قفل؛ فإذا ضعفت هذه المقاومة نزل المسند وحده. والمستوى المناسب هو خلف الرأس لا خلف الرقبة، حتى يجد الرأس سنداً إذا اندفع الجسم إلى الخلف. ولأن المساند الأمامية بين الراكب الخلفي والزجاج الأمامي، فارتفاعها يؤثر في ما يراه من يجلس في الخلف. مثال من الورشة: مسند ينزل بعد كل رحلة. يفحص الفني القائمين ومكان دخولهما في ظهر المقعد، ولا يلف عليهما شريطاً؛ فالشريط يخفي الاهتراء ولا يصلحه.",
+ "description_en": "The headrest (ATA 25) is a small cushion above the seat back. The 172S has headrests on the two front seats and on the rear seat. It is adjusted by hand alone: you press on it up or down, hard enough to move it, until it reaches the level you want. From this we understand that what holds it in place is resistance to movement, not a lock pin; if that resistance weakens, the headrest sinks by itself. The right level is behind the head, not behind the neck, so that the head finds support if the body is thrown back. And because the front headrests are between the rear passenger and the windshield, their height affects what a person in the back can see. A shop example: a headrest sinks after every flight. The technician inspects the two posts and the place where they enter the seat back, and does not wrap tape around them; the tape hides the wear and does not repair it.",
+ "location_ar": "فوق ظهر كل مقعد أمامي، وفوق ظهر المقعد الخلفي خلف كل راكب.",
+ "location_en": "Above the back of each front seat, and above the back of the rear seat behind each passenger.",
+ "mesh_nodes": [
+  "headrest"
+ ],
+ "camera": {
+  "pos": [
+   0.62,
+   2.48,
+   -1.69
+  ],
+  "target": [
+   -0.62,
+   1.47,
+   0
+  ]
+ },
+ "explode": [
+  -0.05,
+  0.24,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك كل مسند إلى الأعلى والأسفل: يتحرك تحت ضغط اليد، ويبقى حيث تركته.",
+  "افحص القائمين ومكان دخولهما في ظهر المقعد: لا انثناء ولا صدأ ولا حركة جانبية كبيرة.",
+  "افحص الوسادة وغطاءها: لا تمزق، ولا حافة معدنية ظاهرة تحت القماش.",
+  "ارفع المسند برفق إلى آخر مداه: يبقى ثابتاً في ظهر المقعد، ولا يميل ولا يتأرجح."
+ ],
+ "inspection_en": [
+  "Move each headrest up and down: it moves under hand pressure and stays where you left it.",
+  "Inspect the two posts and the place where they enter the seat back: no bend, no rust, no large sideways movement.",
+  "Inspect the cushion and its cover: no tear, and no metal edge showing under the fabric.",
+  "Raise the headrest gently to the end of its travel: it stays firm in the seat back and neither tilts nor rocks."
+ ],
+ "pilot_notes_ar": [
+  "اضبط المسند بعد أن تضبط ارتفاع المقعد وظهره، لا قبلهما.",
+  "ارفعه حتى يكون خلف رأسك، ثم اضغط عليه برأسك: لا ينزل ولا يهتز.",
+  "ذكّر ركابك أن يضبطوا مساندهم، ومنهم من يجلس في الخلف."
+ ],
+ "pilot_notes_en": [
+  "Adjust the headrest after you have adjusted the seat height and back, not before.",
+  "Raise it until it is behind your head, then press on it with your head: it neither sinks nor shakes.",
+  "Remind your passengers to adjust their headrests, including those in the back."
+ ],
+ "related": [
+  "seats_rails",
+  "pilot_seat",
+  "front_passenger_seat",
+  "rear_seat",
+  "seat_height_crank"
+ ],
+ "lessons": [
+  "P102"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-15"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-23"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, pp. 10-2 and 10-13"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المسند محمول على قائمين يدخلان في ظهر المقعد، وتمسكه مقاومة الحركة فيهما.",
+   "reason": "الدليل يقول إنه يتحرك بالضغط ولا يصف القائمين؛ شكلهما وعددهما اختيار في الرسم ويُطابقان مع الطائرة."
+  },
+  {
+   "claim_ar": "للمقعد الخلفي مسندان.",
+   "reason": "الدليل يذكر مساند للمقعد الخلفي ولا يذكر عددها."
+  },
+  {
+   "claim_ar": "المستوى المناسب خلف الرأس لا خلف الرقبة.",
+   "reason": "قاعدة عامة لمساند الرأس، وليست نصاً من دليل الطائرة."
+  }
+ ]
+}

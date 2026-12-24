@@ -1,0 +1,115 @@
+{
+ "id": "front_passenger_seat",
+ "no": 191,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "مقعد الراكب الأمامي",
+ "name_en": "Front passenger seat",
+ "function_ar": "المقعد الأمامي الأيمن: يجلس فيه الراكب، أو المدرب في التدريب، وله طرق الضبط نفسها التي لمقعد الطيار.",
+ "function_en": "The right front seat: for a passenger, or for the instructor in training, with the same adjustments as the pilot seat.",
+ "description_ar": "مقعد الراكب الأمامي (Front passenger seat, ATA 25) هو المقعد الأيمن بجانب الطيار، وفي التدريب يجلس فيه المدرب عادة. طرق ضبطه هي نفسها: ينزلق إلى الأمام والخلف على سكته، ويرتفع وينخفض، ويميل ظهره. وله مسند رأس وحزام للحوض والكتف. الفرق في ما هو أمامه: عجلة تحكم ودواسات تتحرك مع أدوات الطيار. لذلك يهم كيف يجلس صاحبه. من يقترب كثيراً قد يدفع دواسة بقدمه، والحقيبة على ركبتيه قد تمنع العجلة من الرجوع إلى آخرها. الحل كلام قصير من الطيار قبل التشغيل: كيف يُضبط المقعد، وكيف يُربط الحزام ويُفك، وما الذي لا يُلمس. مثال من الورشة: أُخرج المقعد للوصول إلى الأرضية ثم أُعيد. لا يكفي أن يدخل في سكته، بل يجربه الفني في أكثر من موضع، ويتأكد أن الحزام لم يُحبس تحته.",
+ "description_en": "The front passenger seat (ATA 25) is the right seat beside the pilot, and in training the instructor usually sits in it. It adjusts in the same ways: it slides forward and back on its rail, goes up and down, and its back reclines. It has a headrest and a belt for the lap and the shoulder. The difference is what is in front of it: a control wheel and pedals that move together with the pilot's. So it matters how its occupant sits. Someone too close may push a pedal with a foot, and a bag on the knees may keep the wheel from coming all the way back. The answer is a short talk from the pilot before engine start: how the seat is adjusted, how the belt is fastened and released, and what must not be touched. A shop example: the seat was taken out to reach the floor and then put back. It is not enough that it goes onto its rail; the technician tries it in more than one position and makes sure the belt was not trapped under it.",
+ "location_ar": "في مقدمة المقصورة على اليمين، بجانب مقعد الطيار وبمحاذاة الباب الأيمن، فوق سكته.",
+ "location_en": "At the front of the cabin on the right, next to the pilot seat and level with the right door, on its rail.",
+ "mesh_nodes": [
+  "front_passenger_seat"
+ ],
+ "camera": {
+  "pos": [
+   1.17,
+   1.95,
+   -1.22
+  ],
+  "target": [
+   0.08,
+   1.06,
+   0.26
+  ]
+ },
+ "explode": [
+  0,
+  0.06,
+  0.75
+ ],
+ "inspection_ar": [
+  "حرّك المقعد على مداه كله وجرّب قفله في أكثر من موضع، كما تفعل بمقعد الطيار.",
+  "افحص ثقوب سكته ومسمار قفله؛ المقعد الذي يُستعمل قليلاً قد يتآكل ولا ينتبه له أحد.",
+  "جرّب ضبط الارتفاع والظهر، وافحص الهيكل والوسائد: لا شق ولا انثناء ولا تمزق.",
+  "مع المقعد في أقرب موضع إلى اللوحة تأكد أن عجلة التحكم اليمنى تتحرك إلى آخر مداها.",
+  "بعد إعادة تركيب المقعد تأكد أن الحزام حر وغير محبوس تحت الهيكل أو في السكة."
+ ],
+ "inspection_en": [
+  "Move the seat over its whole travel and try its lock in more than one position, as you do with the pilot seat.",
+  "Inspect its rail holes and lock pin; a seat that is seldom used can corrode without anyone noticing.",
+  "Try the height and back adjustments, and inspect the frame and cushions: no crack, no bend, no tear.",
+  "With the seat in its closest position to the panel, make sure the right control wheel moves to the end of its travel.",
+  "After refitting the seat, make sure the belt is free and not trapped under the frame or in the rail."
+ ],
+ "pilot_notes_ar": [
+  "قبل التشغيل اضبط مقعد راكبك معه، وتأكد أنت أن المقعد مقفل.",
+  "اطلب منه أن يبعد قدميه عن الدواسات ويديه عن العجلة، وألا يضع حقيبة أمامه.",
+  "قبل الإقلاع والهبوط: ظهر مقعده في أقصى وضع قائم، وحزامه مربوط.",
+  "إذا طرت وحدك فثبّت حزام المقعد الفارغ حتى لا يتحرك ويعلق بأدوات التحكم. وإن كان من النوع القابل للنفخ فلا تدخله في إبزيمه، واتبع ملحقه في دليل الطائرة."
+ ],
+ "pilot_notes_en": [
+  "Before engine start, adjust your passenger's seat together, and check for yourself that the seat is locked.",
+  "Ask your passenger to keep feet away from the pedals and hands off the wheel, and not to put a bag in front.",
+  "Before takeoff and landing: the seat back in its most upright position and the belt fastened.",
+  "If you fly alone, secure the belt of the empty seat so it cannot move and catch on the controls. If it is the inflatable type, do not buckle it, and follow its supplement in the airplane's manual."
+ ],
+ "related": [
+  "seats_rails",
+  "pilot_seat",
+  "rear_seat",
+  "seat_position_handle",
+  "seat_height_crank",
+  "seat_recline_lever",
+  "seat_rail_stop",
+  "headrest",
+  "control_wheel"
+ ],
+ "lessons": [
+  "P018",
+  "P071",
+  "E012"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14; Section 4, pp. 4-15, 4-16 and 4-30; Section 6, p. 6-20; inflatable restraint supplement, Sections 2 and 4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22; Section 4, pp. 4-16, 4-22 and 4-39; Section 6, p. 6-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 and Figure 2-5"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, pp. 10-2 and 10-13"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أمام المقعد الأيمن عجلة تحكم ودواسات.",
+   "reason": "الدليلان يذكران أدوات تحكم للمقعد الأيمن ضمن قائمة تجهيز الطائرة؛ تُراجع قائمة تجهيز الطائرة بعينها."
+  },
+  {
+   "claim_ar": "اقتراب المقعد أو حقيبة قد يعيق عجلة التحكم أو الدواسات.",
+   "reason": "استنتاج من موضع المقعد، وليس نصاً من الدليل."
+  },
+  {
+   "claim_ar": "شكل المقعد ومقاساته في المجسّم.",
+   "reason": "الشكل مبسّط؛ الدليل يصف الضبط ولا يعطي مقاسات."
+  }
+ ]
+}

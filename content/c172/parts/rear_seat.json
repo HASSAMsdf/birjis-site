@@ -1,0 +1,107 @@
+{
+ "id": "rear_seat",
+ "no": 192,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "المقعد الخلفي",
+ "name_en": "Rear bench seat",
+ "function_ar": "مقعد واحد عريض خلف المقعدين الأماميين لراكبين: قاعدته ثابتة، وظهره يميل ويقفل في ثلاثة أوضاع.",
+ "function_en": "One wide seat for two passengers behind the front seats: its bottom is fixed, and its back reclines and locks in three positions.",
+ "description_ar": "المقعد الخلفي (Rear bench seat, ATA 25) مقعد واحد عريض يجلس عليه راكبان، بخلاف المقعدين الأماميين المنفصلين. قاعدته قطعة واحدة ثابتة، فلا ينزلق ولا يرتفع. الذي يتغيّر هو الظهر وحده: له ثلاثة أوضاع، وأداته ذراع تحت وسط إطار المقعد. ترفع الذراع، وتضع الظهر في الوضع الذي تريده، وتتركها، ثم تتأكد أن الظهر قفل. وللجالسين مسندان للرأس وحزامان بحزام كتف. للمقعد أثر في حساب الوزن والتوازن: من يجلس فيه يقع خلف مركز ثقل الطائرة، فيتحرك المركز إلى الخلف. وخلفه حجرة الأمتعة. وحين تطير الطائرة في فئة المنفعة (Utility category) يجب أن يبقى المقعد والحجرة فارغين. مثال من الورشة: يقول راكب إن الظهر رجع به في مطب هوائي. يرفع الفني الذراع ويتركها في كل وضع من الأوضاع الثلاثة، ويدفع الظهر بيده، ليعرف أي وضع لا يقفل.",
+ "description_en": "The rear bench seat (ATA 25) is one wide seat for two passengers, unlike the two separate front seats. Its bottom is a single fixed piece, so it neither slides nor rises. Only the back changes: it has three positions, and its control is a lever under the middle of the seat frame. You raise the lever, put the back where you want it, let the lever go, and then make sure the back has locked. Its occupants have two headrests and two belts with a shoulder harness. The seat matters in the weight and balance calculation: whoever sits in it is behind the airplane's center of gravity, so the center moves aft. Behind it is the baggage compartment. When the airplane is flown in the utility category, both the seat and the compartment must be empty. A shop example: a passenger says the back gave way in turbulence. The technician raises the lever and releases it in each of the three positions, and pushes the back by hand, to find which position does not lock.",
+ "location_ar": "في مؤخرة المقصورة بعرضها كله تقريباً، خلف المقعدين الأماميين وأمام حجرة الأمتعة.",
+ "location_en": "At the rear of the cabin across almost its whole width, behind the two front seats and ahead of the baggage compartment.",
+ "mesh_nodes": [
+  "rear_seat"
+ ],
+ "camera": {
+  "pos": [
+   0.62,
+   2.18,
+   -1.9
+  ],
+  "target": [
+   -0.77,
+   1.04,
+   0
+  ]
+ },
+ "explode": [
+  0.45,
+  0.08,
+  0
+ ],
+ "inspection_ar": [
+  "جرّب الظهر في أوضاعه الثلاثة: يقفل في كل وضع بعد ترك الذراع، ولا يتحرك حين تدفعه.",
+  "افحص تثبيت القاعدة بالأرضية: لا حركة ولا مسمار مرتخ.",
+  "افحص الهيكل والوسائد والقماش: لا شق ولا انثناء ولا تمزق.",
+  "انظر تحت المقعد وخلفه: لا شيء ساقط، ولا حزام محبوس بين القاعدة والظهر.",
+  "افحص حزامي المقعد وإبزيميهما كما تفحص الأمامية، حتى لو كان استعمالهما قليلاً."
+ ],
+ "inspection_en": [
+  "Try the back in its three positions: it locks in each one after the lever is released, and does not move when you push it.",
+  "Inspect how the bottom is attached to the floor: no movement and no loose bolt.",
+  "Inspect the frame, cushions and fabric: no crack, no bend, no tear.",
+  "Look under the seat and behind it: nothing dropped, and no belt trapped between the bottom and the back.",
+  "Inspect the seat's two belts and their buckles as you do the front ones, even if they are seldom used."
+ ],
+ "pilot_notes_ar": [
+  "احسب الوزن والتوازن قبل أن يجلس أحد في الخلف، وضع الراكب الأثقل في الأمام إن أمكن.",
+  "قبل الإقلاع والهبوط تأكد أن ظهر المقعد في أقصى وضع قائم، وأنه مقفل، وأن الراكبين مربوطان.",
+  "في فئة المنفعة لا يجلس أحد في المقعد الخلفي، وتبقى حجرة الأمتعة فارغة.",
+  "إذا كان المقعد فارغاً فثبّت حزاميه حتى لا يتحركا في الهواء. وإن كانا من النوع القابل للنفخ فلا تدخلهما في الإبزيم."
+ ],
+ "pilot_notes_en": [
+  "Calculate the weight and balance before anyone sits in the back, and seat the heavier passenger in front if you can.",
+  "Before takeoff and landing, make sure the seat back is in its most upright position and locked, and that both passengers are belted.",
+  "In the utility category, nobody sits in the rear seat, and the baggage compartment stays empty.",
+  "If the seat is empty, secure its two belts so they do not move about in the air. If they are the inflatable type, do not buckle them."
+ ],
+ "related": [
+  "seats_rails",
+  "seat_recline_lever",
+  "headrest",
+  "inertia_reel",
+  "pilot_seat",
+  "front_passenger_seat",
+  "baggage_compartment"
+ ],
+ "lessons": [
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-14 and 7-15; Section 2, pp. 2-7 and 2-9; Section 4, pp. 4-15, 4-16 and 4-30; Section 6, p. 6-12; inflatable restraint supplement, Sections 2 and 4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-22 and 7-23; Section 4, pp. 4-16, 4-22 and 4-39; Section 6, pp. 6-10 and 6-19"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 10, p. 10-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل القاعدة وطريقة وقوفها على الأرضية في المجسّم.",
+   "reason": "الدليل يقول إن القاعدة ثابتة وقطعة واحدة ولا يصف تثبيتها؛ القاعدتان الصغيرتان تحتها اختيار في الرسم."
+  },
+  {
+   "claim_ar": "للمقعد الخلفي مسندان للرأس.",
+   "reason": "الدليل يذكر مساند للمقعد الخلفي ولا يذكر عددها؛ رُسم واحد لكل راكب."
+  },
+  {
+   "claim_ar": "قاعدة المقعد الخلفي قطعة واحدة.",
+   "reason": "القسم 7 في الدليلين يقول إن القاعدة قطعة واحدة؛ وقائمة التجهيز في دليل NAV III (صفحة 6-19) تسمي المقعد كله من قطعتين، ويُفهم أنهما القاعدة والظهر. يُطابق مع الطائرة."
+  }
+ ]
+}

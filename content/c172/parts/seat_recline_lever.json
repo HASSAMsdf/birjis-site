@@ -1,0 +1,98 @@
+{
+ "id": "seat_recline_lever",
+ "no": 195,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "أداة إمالة ظهر المقعد",
+ "name_en": "Seat back recline control",
+ "function_ar": "أداة تحرر ظهر المقعد لتغيير زاويته وتقفله حين تتركها: زر في المقعد الأمامي، وذراع في المقعد الخلفي.",
+ "function_en": "A control that frees the seat back to change its angle and locks it when released: a button on a front seat, a lever on the rear seat.",
+ "description_ar": "أداة إمالة ظهر المقعد (Seat back recline control, ATA 25) ليست شكلاً واحداً في 172S. في كل مقعد أمامي زر تحرير في وسط المقدمة تحت الوسادة مباشرة: تسحبه إلى الأعلى، وتضع الظهر بالزاوية التي تريدها، وتتركه. الزاوية هنا حرة، فيقف الظهر حيث تركته. أما المقعد الخلفي فأداته ذراع تحت وسط إطاره، ولظهره ثلاثة أوضاع فقط، وبعد ترك الذراع تتأكد أن الظهر قفل. وانتبه إلى شيء في المقعد الأمامي: إن سحبت الزر والمقعد فارغ، انطوى الظهر إلى الأمام وحده. هذا مفيد لمن يدخل إلى الخلف، ومفاجئ لمن يضع يده أو رأسه في الطريق. مثال من الورشة: ظهر مقعد أمامي يميل ببطء والطيار جالس. الزر يرجع سليماً، فيبحث الفني في آلية القفل نفسها لا في الزر، ولا تُعاد الطائرة إلى الخدمة حتى يثبت الظهر.",
+ "description_en": "The seat back recline control (ATA 25) does not have a single form on the 172S. Each front seat has a release button at the middle of the front, just under the cushion: you pull it up, put the back at the angle you want, and let go. The angle here is free, so the back stops where you left it. The rear seat uses a lever under the middle of its frame, its back has only three positions, and after releasing the lever you make sure the back has locked. Watch one thing on a front seat: if you pull the button with the seat empty, the back folds forward by itself. This helps someone getting into the back, and surprises anyone with a hand or head in the way. A shop example: the back of a front seat slowly reclines with the pilot sitting in it. The button returns properly, so the technician looks into the locking mechanism itself, not the button, and the airplane does not return to service until the back holds.",
+ "location_ar": "في المقعد الأمامي: زر في وسط المقدمة تحت الوسادة. في المقعد الخلفي: ذراع تحت وسط الإطار من الأمام.",
+ "location_en": "On a front seat: a button at the middle of the front, under the cushion. On the rear seat: a lever under the middle of the frame, at the front.",
+ "mesh_nodes": [
+  "seat_recline_lever"
+ ],
+ "camera": {
+  "pos": [
+   0.7,
+   0.86,
+   0.05
+  ],
+  "target": [
+   0.35,
+   0.76,
+   0.26
+  ]
+ },
+ "explode": [
+  0.16,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب زر المقعد الأمامي واتركه: يتحرك بحرية ويرجع، ويثبت الظهر عند أي زاوية.",
+  "ادفع الظهر بقوة إلى الخلف بعد القفل: لا ينزلق ولا يتحرك قليلاً قليلاً.",
+  "ارفع ذراع المقعد الخلفي وجرّب الأوضاع الثلاثة: يقفل الظهر في كل واحد منها.",
+  "مع المقعد الأمامي فارغاً اسحب الزر: ينطوي الظهر إلى الأمام دون احتكاك أو توقف.",
+  "افحص الزر والذراع وتثبيتهما: لا كسر ولا ارتخاء."
+ ],
+ "inspection_en": [
+  "Pull the front seat button and release it: it moves freely and returns, and the back holds at any angle.",
+  "Push the back firmly rearward after it locks: it neither slips nor creeps.",
+  "Raise the rear seat lever and try the three positions: the back locks in each of them.",
+  "With the front seat empty, pull the button: the back folds forward without rubbing or stopping.",
+  "Inspect the button, the lever and their attachment: nothing broken and nothing loose."
+ ],
+ "pilot_notes_ar": [
+  "اضبط الظهر وأنت جالس وظهرك عليه، ثم اترك الزر وادفع لتتأكد أنه ثبت.",
+  "قبل الإقلاع والهبوط يكون ظهر كل مقعد في أقصى وضع قائم.",
+  "في الهبوط الاضطراري أيضاً: ظهور المقاعد قائمة والأحزمة مشدودة قبل الوصول إلى الأرض.",
+  "لا تضع يدك أو رأسك أمام الظهر حين تسحب الزر والمقعد فارغ."
+ ],
+ "pilot_notes_en": [
+  "Adjust the back while sitting with your back against it, then release the button and push to make sure it holds.",
+  "Before takeoff and landing, every seat back is in its most upright position.",
+  "In an emergency landing too: seat backs upright and belts tight before reaching the ground.",
+  "Do not put your hand or head in front of the back when you pull the button on an empty seat."
+ ],
+ "related": [
+  "seats_rails",
+  "pilot_seat",
+  "front_passenger_seat",
+  "rear_seat",
+  "seat_position_handle",
+  "seat_height_crank"
+ ],
+ "lessons": [
+  "P102"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-14 and 7-15; Figure 7-4, p. 7-16; Section 3, pp. 3-5 and 3-6; Section 4, pp. 4-15 and 4-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-22 and 7-23; Figure 7-4, p. 7-25; Section 3, pp. 3-7 and 3-8; Section 4, pp. 4-16 and 4-22"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الزر وأضلاعه.",
+   "reason": "من الرسم الصغير في Figure 7-4؛ لا مقاسات ولا لون في المصدر."
+  },
+  {
+   "claim_ar": "شكل ذراع المقعد الخلفي وارتفاعه في المجسّم.",
+   "reason": "الدليل يذكر الذراع ومكانه تحت وسط الإطار ولا يرسمه."
+  },
+  {
+   "claim_ar": "نوع آلية القفل داخل ظهر المقعد.",
+   "reason": "الدليل يصف الاستعمال فقط؛ الآلية تُطابق مع دليل الصيانة."
+  }
+ ]
+}

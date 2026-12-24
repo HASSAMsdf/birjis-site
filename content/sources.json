@@ -458,5 +458,21 @@
   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91",
   "license": "us-gov-public-domain",
   "notes": "cite the paragraph (e.g. 91.155(c)); verify in eCFR"
+ },
+ {
+  "id": "SAFO10016",
+  "title": "SAFO 10016 — Missing or Improper Seat Stops in Cessna Models (8/26/10)",
+  "publisher": "FAA (U.S. Government)",
+  "url": "https://www.faa.gov/sites/faa.gov/files/airports/airport_safety/aircraft_rescue_fire_fighting/SAFO10016.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "one page; opened and read in full"
+ },
+ {
+  "id": "SAFO09002",
+  "title": "SAFO 09002 — In-flight slippage of pilot and co-pilot seats (legacy single-engine models; AD 87-20-03 R2) (1/27/09)",
+  "publisher": "FAA (U.S. Government)",
+  "url": "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO09002.pdf",
+  "license": "us-gov-public-domain",
+  "notes": "one page; opened and read in full; names the pre-1986 models"
  }
 ]
