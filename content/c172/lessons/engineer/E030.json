@@ -84,6 +84,51 @@
    "text_en": "A cotter pin passes through a hole in the bolt or clevis pin and through the slots of the castle nut, preventing the nut from turning. It is chosen with a diameter that nearly fills the hole, because a pin that is too thin moves and gets sheared.\n\nIts head is seated firmly in the slot, then its two prongs are bent. The method preferred in the references: one prong bent over the end of the bolt, and the other down against the face of the nut. There is an alternative method in which both prongs are bent around the sides of the nut when something obstructs the first method. Any excess length is cut off so that it does not stick out or chafe against its surroundings, and the prongs are bent gently so that they do not break.\n\nIf the slot does not line up with the hole after tightening to the minimum torque, continue tightening within the torque range to the next slot. Never back off the nut to align it. If the slot does not line up within the range, the remedy comes from the manual, such as a washer of a different thickness. A cotter pin is not reused."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "castle_nut_pin",
+   "caption": "الشق لم يحاذ الثقب: إلى الأمام، لا إلى الخلف",
+   "caption_en": "The slot is not on the hole: forward, never back",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "تشد الصامولة التاجية إلى الحد الأدنى للعزم، فتجد أن الشق لم يصل بعد إلى ثقب البرغي.",
+     "text_en": "You tighten the castle nut to the minimum torque, and find that the slot has not yet reached the hole in the bolt."
+    },
+    {
+     "at": 0.23,
+     "show": 0.31,
+     "text": "لا تفك الصامولة لتحاذي شقاً سابقاً: ينزل العزم تحت الحد الأدنى.",
+     "text_en": "You do not back the nut off to line up an earlier slot: the torque falls below the minimum."
+    },
+    {
+     "at": 0.39,
+     "show": 0.54,
+     "text": "تتابع الشد ضمن مدى العزم حتى يحاذي أقرب شق الثقب تماماً.",
+     "text_en": "You go on tightening inside the torque range until the nearest slot lines up exactly with the hole."
+    },
+    {
+     "at": 0.56,
+     "show": 0.66,
+     "text": "تمرر مسماراً فاصلاً جديداً يملأ الثقب تقريباً، وتشد رأسه في الشق جيداً.",
+     "text_en": "You pass a new cotter pin that nearly fills the hole, and pull its head well into the slot."
+    },
+    {
+     "at": 0.69,
+     "show": 0.82,
+     "text": "ومن الجهة الأخرى تثني طرفاً فوق نهاية البرغي، والآخر إلى أسفل على وجه الصامولة.",
+     "text_en": "On the other side you bend one leg over the end of the bolt, and the other down the face of the nut."
+    },
+    {
+     "at": 0.84,
+     "show": 0.985,
+     "text": "تحاول الصامولة أن تدور نحو الفك، فيوقفها المسمار في الشق.",
+     "text_en": "The nut tries to turn loose, and the pin in the slot stops it."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: وصلات الشد في كابلات التحكم والأذرع الزاوية والبكرات، ومرشح الزيت، وهي مواضع للقفل الميكانيكي",
    "label_en": "Show on the aircraft: the control cable turnbuckles, the bellcranks and pulleys, and the oil filter, all places that use mechanical locking",
