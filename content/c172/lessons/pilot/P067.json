@@ -84,6 +84,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "wake_two_views",
+   "caption": "دوامتا طائرة كبيرة، من الخلف ومن الجانب",
+   "caption_en": "A large airplane's two vortices, from behind and from the side",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الضغط تحت الجناح أعلى منه فوقه، فيلتف الهواء عند الطرفين من الأسفل إلى الأعلى وتتكون دوامتان متعاكستان.",
+     "text_en": "The pressure below the wing is higher than above it, so the air curls around the tips from below to above, and two opposite vortices form."
+    },
+    {
+     "at": 0.2,
+     "show": 0.38,
+     "text": "تمضي الطائرة وتبقى الدوامتان خلفها، وتنزلان تدريجياً تحت مسارها.",
+     "text_en": "The airplane goes on, the two vortices stay behind it, and they sink gradually below its path."
+    },
+    {
+     "at": 0.4,
+     "show": 0.58,
+     "text": "قرب الأرض تبتعدان إلى الجانبين. لكن ريحاً جانبية خفيفة تبقي التي من جهة الريح فوق المدرج وتدفع الأخرى بعيداً.",
+     "text_en": "Near the ground they move out to the sides. But a light crosswind holds the upwind one over the runway and pushes the other away."
+    },
+    {
+     "at": 0.6,
+     "show": 0.76,
+     "text": "تدخل تحت مسارها فتقلبك الدوامة بقوة قد تفوق الجنيحين، والمقود كله عكس الميلان.",
+     "text_en": "You come in below its path, and the vortex rolls you with a force that may exceed the ailerons, even with the wheel fully against the bank."
+    },
+    {
+     "at": 0.78,
+     "text": "الحل أن تتجنبها: تبقى على مسار اقترابها أو فوقه، وتلمس الأرض بعد نقطة ملامستها.",
+     "text_en": "The answer is to avoid it: you stay at or above its approach path, and touch down beyond its touchdown point."
+    }
+   ]
+  },
+  {
    "type": "check",
    "q_ar": "طائرة ركاب كبيرة أقلعت للتو من المدرج الذي ستهبط عليه، ورأيت أين رفعت أنفها. أين تخطط للملامسة؟",
    "q_en": "A large airliner has just taken off from the runway you are going to land on, and you saw where it rotated. Where do you plan to touch down?",

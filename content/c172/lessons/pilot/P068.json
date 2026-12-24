@@ -39,6 +39,44 @@
    "text_en": "The eye sees detail clearly only in a very narrow field around the center of vision. Peripheral vision is poor at detail, but it is sensitive to movement. The problem is that an airplane on a collision course with you does not move across your windshield; it stays a small, fixed dot, then suddenly grows in the last moments.\n\nWhile the eye is moving, it does not pick up small objects; it needs to stop. And when you look at an empty sky with no features, the eye tends to focus at a short distance, so you do not see a distant airplane even if it is right in front of you. This is empty-field myopia. Add to this a dirty windshield, sun glare, light haze, fatigue and hypoxia."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "fixed_spot",
+   "caption": "لماذا لا تتحرك طائرة التصادم في زجاجك؟",
+   "caption_en": "Why does the aircraft you will hit not move on your windshield?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.06,
+     "text": "ترى طائرتين صغيرتين في الزجاج، واحدة أمامك وواحدة على يمينك. أيهما الخطرة؟",
+     "text_en": "You see two small airplanes through the windshield, one ahead of you and one on your right. Which one is dangerous?"
+    },
+    {
+     "at": 0.08,
+     "show": 0.29,
+     "text": "الأولى تتحرك في الزجاج: خط نظرك إليها يغيّر زاويته في كل لحظة، فطريقها لا يلتقي طريقك.",
+     "text_en": "The first one moves across the glass: your line of sight to it changes its angle every moment, so its path does not meet yours."
+    },
+    {
+     "at": 0.31,
+     "show": 0.485,
+     "text": "الثانية باقية في مكانها: خطوط نظرك إليها متوازية، وتقصر فقط. هذا مسار تصادم.",
+     "text_en": "The second one stays in its place: your lines of sight to it are parallel and only get shorter. This is a collision course."
+    },
+    {
+     "at": 0.5,
+     "show": 0.645,
+     "text": "إن انتظرت أن تتحرك فلن تتحرك: تبقى صغيرة طويلاً، ثم تكبر فجأة في اللحظات الأخيرة.",
+     "text_en": "If you wait for it to move, it will not: it stays small for a long time, then suddenly grows in the last moments."
+    },
+    {
+     "at": 0.67,
+     "text": "لذلك تتصرف مبكراً: هي على يمينك ولها الأولوية، فتنعطف بوضوح خلفها، فتغادر مكانها في الزجاج.",
+     "text_en": "So you act early: it is on your right and has the right of way, so you turn clearly behind it, and it leaves its place on the glass."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المسح البصري المنظم",
    "heading_en": "Systematic scanning",

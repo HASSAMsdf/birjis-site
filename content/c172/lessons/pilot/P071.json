@@ -89,6 +89,44 @@
    "text_en": "The positive exchange of flight controls prevents the most dangerous confusion when flying with an instructor: each of you thinking the other one is flying. The pilot handing over says: “You have the flight controls.” The pilot taking over replies: “I have the flight controls.” Then the first one repeats: “You have the flight controls,” and looks to make sure the other has actually taken them. Neither of you lets go of the controls before all three statements are complete."
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "who_flies",
+   "caption": "التسليم بثلاث عبارات: من يطير الآن؟",
+   "caption_en": "A handover in three sentences: who is flying now?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "المدرب يطير، ويداه على المقود، ويداك بعيدتان عنه.",
+     "text_en": "The instructor is flying with hands on the control wheel, and your hands are off yours."
+    },
+    {
+     "at": 0.13,
+     "show": 0.23,
+     "text": "يقول المدرب العبارة الأولى، ويبقى ممسكاً بالمقود.",
+     "text_en": "The instructor says the first sentence and keeps holding the wheel."
+    },
+    {
+     "at": 0.24,
+     "show": 0.41,
+     "text": "ترد بالعبارة الثانية وتمسك المقود. الآن يداك ويداه على أدوات التحكم معاً.",
+     "text_en": "You reply with the second sentence and take the wheel. Now your hands and the instructor's are both on the controls."
+    },
+    {
+     "at": 0.44,
+     "show": 0.63,
+     "text": "يكرر المدرب العبارة الأولى، وينظر ليتأكد أنك استلمت، وعندها فقط يترك المقود.",
+     "text_en": "The instructor repeats the first sentence, looks to make sure you have taken over, and only then lets go."
+    },
+    {
+     "at": 0.69,
+     "text": "والآن بلا رد: يترك المدرب المقود بعد عبارته، وكل منكما يظن أن الآخر يطير، فتميل الطائرة ولا يمسكها أحد.",
+     "text_en": "Now with no answer: the instructor lets go after speaking, each of you thinks the other one is flying, and the airplane banks with nobody holding it."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "أنت وحدك: إدارة الموارد",
    "heading_en": "On your own: resource management",

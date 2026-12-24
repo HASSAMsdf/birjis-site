@@ -58,6 +58,44 @@
    "text_en": "Use only the fuel grade approved for your engine in the POH or by an approved modification. The most common is 100LL aviation gasoline, which is blue. Jet fuel, on the other hand, is clear or yellowish and smells like kerosene, and it is not suitable for the 172S engine.\n\nMisfueling is a hidden danger: the fuel lines hold enough of the correct fuel to start the engine and take off, then the wrong fuel arrives and the engine stops at the worst possible moment. So watch the fueling yourself, tell the fueler which grade you want, read the label near the filler opening and on the truck, then confirm the color and smell of the sample after fueling."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "wrong_fuel",
+   "caption": "لماذا لا يظهر الوقود الخاطئ إلا بعد الإقلاع؟",
+   "caption_en": "Why does the wrong fuel show itself only after takeoff?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "مُلئ الخزان بوقود خاطئ، وفي الخطوط حتى المحرك ما زال الوقود الصحيح الأزرق.",
+     "text_en": "The tank has been filled with the wrong fuel, and the lines up to the engine still hold the right, blue fuel."
+    },
+    {
+     "at": 0.19,
+     "show": 0.39,
+     "text": "تشغّل المحرك وتدرج، فيعمل سلساً: هو يحرق ما بقي في الخطوط، والوقود الخاطئ يتقدم خلفه.",
+     "text_en": "You start the engine and taxi, and it runs smoothly: it is burning what was left in the lines, and the wrong fuel moves up behind it."
+    },
+    {
+     "at": 0.42,
+     "show": 0.64,
+     "text": "تقلع والمحرك ما زال على آخر الوقود الصحيح.",
+     "text_en": "You take off with the engine still on the last of the right fuel."
+    },
+    {
+     "at": 0.66,
+     "show": 0.76,
+     "text": "يصل الوقود الخاطئ إلى المحرك فيتوقف في أسوأ وقت: قرب الأرض وبعد الإقلاع بقليل.",
+     "text_en": "The wrong fuel reaches the engine and it stops at the worst time: close to the ground, just after takeoff."
+    },
+    {
+     "at": 0.79,
+     "text": "على الأرض كانت العينة تكشفه: لون الكأس ليس لون الدرجة المعتمدة، ورائحته كالكيروسين، فلا تطير.",
+     "text_en": "On the ground the sample would have shown it: the color in the cup is not that of the approved grade and it smells like kerosene, so you do not fly."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "fuel_system_172s",
    "caption": "نظام وقود 172S: خزانا الجناحين وخط التهوية ومنتقي الوقود والخزان الاحتياطي والمصفاة حتى المحرك. نقاط التصريف في أخفض المواضع.",
