@@ -1,5 +1,5 @@
 // E110: a propeller with a small extra weight on one blade shakes a common base. An antenna, a pipe and a bracket stand on it: as the RPM climbs each one goes wild at its own speed and then calms. Last, the outward pull at half and at full RPM: four times.
-import { seg, lerp, alpha, mix, z1, tags, fade, disc, box, line, arrow, axes, path, PI2 } from "../draw.js";
+import { seg, lerp, alpha, mix, z1, tags, fade, disc, box, line, arrow, axes, poly, PI2 } from "../draw.js";
 const K = [[0, 0.1], [0.2, 0.24], [0.27, 0.36], [0.46, 0.36], [0.54, 0.6], [0.72, 0.6], [0.78, 0.45], [0.84, 0.45], [0.94, 0.9], [1, 0.9]];
 const rpm = (p) => { let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++; return lerp(K[i][1], K[i + 1][1], seg(p, K[i][0], K[i + 1][0])); };
 const amp = (r) => r * r / Math.sqrt((1 - r * r) ** 2 + (0.18 * r) ** 2) / 5.6;
@@ -13,9 +13,9 @@ export default {
     // the base, on two soft feet
     for (const x of [0.12, 0.9]) line(g, [...Array(7).keys()].map((i) => [A[2] * x + (i % 2 ? 6 : -6) * z, lerp(A[3] * 0.985, ay + 8 * z + sh * 0.6, i / 6)]), C.muted, 2.4); line(g, [[A[2] * 0.03, A[3] * 0.99], [A[2] * 0.97, A[3] * 0.99]], C.muted, 2.4); box(g, A[2] * 0.05, ay + sh * 0.6, A[2] * 0.9, 9 * z, 2, mix(C.panel, C.struct, 0.6), C.ink, 1.4);
     // the propeller seen from the front
-    const R = Math.min(A[3] * 0.36, A[2] * 0.17), cx = A[2] * 0.22, cy = ay - R * 1.18 + sh, a = ph; line(g, [[cx - R * 0.3, ay + sh * 0.6], [cx, cy], [cx + R * 0.3, ay + sh * 0.6]], C.struct, 6 * z); disc(g, cx, cy, R, alpha(C.ink, 0.05 + 0.05 * n), C.line, 1.5);
-    const c = Math.cos(a), s = Math.sin(a); for (const k of [1, -1]) path(g, [[cx - s * 3 * z, cy + c * 3 * z], [cx + k * c * R * 0.5 - s * 6 * z, cy + k * s * R * 0.5 + c * 6 * z], [cx + k * c * R, cy + k * s * R], [cx + k * c * R * 0.5 + s * 5 * z, cy + k * s * R * 0.5 - c * 5 * z]], C.ink, 1.4, { close: true, fill: mix(C.panel, C.struct, 0.8) });
-    disc(g, cx, cy, R * 0.15, C.struct, C.ink, 1.4); disc(g, cx + c * R * 0.82, cy + s * R * 0.82, 5.5 * z, C.accent, C.bg, 1.2); const F = R * 1.25 * (n / 0.9) ** 2; arrow(g, cx, cy, cx + c * F, cy + s * F, C.accent, 4.5 * z, 12 * z); if (p < 0.2) T("ثقل زائد", cx, cy - R, { at: "t", d: 4, c: C.accent });
+    const R = Math.min(A[3] * 0.31, A[2] * 0.17), cx = A[2] * 0.22, cy = ay - R * 1.18 + sh, a = ph; line(g, [[cx - R * 0.3, ay + sh * 0.6], [cx, cy], [cx + R * 0.3, ay + sh * 0.6]], C.struct, 6 * z); disc(g, cx, cy, R, alpha(C.ink, 0.05 + 0.05 * n), C.line, 1.5);
+    const c = Math.cos(a), s = Math.sin(a); for (const k of [1, -1]) poly(g, [[cx - s * 4 * z, cy + c * 4 * z], [cx + k * c * R * 0.45 - s * 7 * z, cy + k * s * R * 0.45 + c * 7 * z], [cx + k * c * R - s * 3 * z, cy + k * s * R + c * 3 * z], [cx + k * c * R + s * 2 * z, cy + k * s * R - c * 2 * z], [cx + k * c * R * 0.45 + s * 4 * z, cy + k * s * R * 0.45 - c * 4 * z], [cx + s * 4 * z, cy - c * 4 * z]], mix(C.panel, C.struct, 0.8), C.ink, 1.4);
+    disc(g, cx, cy, R * 0.15, C.struct, C.ink, 1.4); disc(g, cx + c * R * 0.82, cy + s * R * 0.82, 5.5 * z, C.accent, C.bg, 1.2); const F = R * 1.25 * (n / 0.9) ** 2; arrow(g, cx, cy, cx + c * F, cy + s * F, C.accent, 4.5 * z, 12 * z); if (p < 0.2) T("ثقل زائد", Math.max(cx, 52 * z), cy - R, { at: "t", d: 4, c: C.accent, mw: A[2] * 0.36 });
     // three parts of different length: each has its own natural frequency
     const P = [[0.5, 0.74, 0.36, "هوائي", 3.5], [0.69, 0.5, 0.6, "أنبوب", 6], [0.86, 0.3, 0.98, "حامل", 9]], now = p < 0.24 ? -1 : p < 0.48 ? 0 : p < 0.74 ? 1 : -1;
     P.forEach(([x, l, f, name, w], i) => {

@@ -32,7 +32,7 @@ export default {
       box(g, bx - 9 * z, by - h * 1.2, 9 * z, h * 2.4, 1, C.line, C.muted, 1.5); line(g, row(hh / 2), al, hh, { cap: "butt" }); line(g, row(-hh / 2), st, hh, { cap: "butt" });
       const R = S + n, arc = [...Array(21).keys()].map((i) => { const q = i / 20 * 0.95 + 1e-5, kk = q / S; return [bx + Math.sin(q) / kk + Math.cos(q) * n * 1.06, by + (1 - Math.cos(q)) / kk + Math.sin(q) * n * 1.06]; }); line(g, arc, C.muted, 3); for (let i = 0; i <= 20; i += 5) disc(g, arc[i][0], arc[i][1], 3.5 * z, i / 20 < t + 0.05 ? C.accent : C.muted);
       line(g, [e, [e[0] + Math.cos(a) * n, e[1] + Math.sin(a) * n]], C.accent, 4 * z);
-      T("ألمنيوم", ...P(S * 0.36, hh), { at: "t", d: 7, c: al }); T("فولاذ", ...P(S * 0.32, -hh), { at: "b", d: 9, c: st }); T("مؤشر", e[0] + Math.cos(a) * n * 0.4, e[1] + Math.sin(a) * n * 0.4, { at: a > 0.4 ? "bl" : "b", d: 16 * z, c: C.accent });
+      T("ألمنيوم", ...P(S * 0.42, hh * 1.2), { at: "tr", d: 12 * z, c: al }); T("فولاذ", ...P(S * 0.32, -hh), { at: "b", d: 9, c: st }); T("مؤشر", e[0] + Math.cos(a) * n * 0.55 - Math.sin(a) * 26 * z, Math.min(H - 18, e[1] + Math.sin(a) * n * 0.55 + Math.cos(a) * 26 * z), { at: "c", c: C.accent });
     });
     // the airframe and the cable inside it
     fade(g, seg(p, 0.74, 0.78), () => {

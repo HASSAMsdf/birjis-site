@@ -20,8 +20,8 @@ export default {
         for (let i = 0; i < 26; i++) if ((i - Math.floor(p * 260) % 4 + 4) % 4 < 2) line(g, [pts[i], pts[i + 1]], alpha(hot((i / 26 - 0.3) * 1.6), v), 3.4 * z); arrow(g, pts[24][0], pts[24][1], pts[26][0], pts[26][1], alpha(C.accent, v), 3.4 * z, 9 * z); }
     });
     T.keep([cx - R, cy - R, 2 * R, 2 * R]);
-    if (p < 0.27) { T("غاز ساخن", cx, cy, { at: "c", c: C.ink, mw: r0 * 1.9 }); T("زعنفة", cx + R * 0.7, cy - R * 0.5, { at: "r", d: R * 0.55, lead: true, mw: A[2] * 0.2 }); if (u > 0.3) T("توصيل", cx + R, cy + R * 0.3, { at: "r", d: 10, c: C.accent }); }
-    else if (p < 0.55) { T("هواء بارد", cx + R * 0.9, cy - R * 1.05, { at: "r", d: 10, c: C.sys, mw: A[2] * 0.22 }); T("هواء دافئ", cx + R * 0.8, cy + R * 1.1, { at: "r", d: 10, c: C.accent, mw: A[2] * 0.22 }); T("حمل", cx + R, cy, { at: "r", d: 12, c: C.accent }); }
+    if (p < 0.27) { T("غاز ساخن", cx, cy, { at: "c", c: C.ink, mw: r0 * 1.9 }); T("الجدار", cx - (r0 + r1) / 2, cy, { at: "l", d: R * 0.72, lead: true, mw: A[2] * 0.2 }); T("زعنفة", cx + R * 0.7, cy - R * 0.5, { at: "r", d: R * 0.55, lead: true, mw: A[2] * 0.2 }); if (u > 0.3) T("توصيل", cx + R, cy + R * 0.3, { at: "r", d: 10, c: C.accent }); }
+    else if (p < 0.55) { T("هواء بارد", cx + R * 0.9, cy - R * 1.05, { at: "r", d: 10, c: C.sys, mw: A[2] * 0.22 }); T("هواء دافئ", cx + R * 0.95, cy + R * 1.06, { at: "r", d: 12, c: C.accent, mw: A[2] * 0.22 }); T("حمل", cx + R, cy, { at: "r", d: 12, c: C.accent }); }
     // the exhaust pipe, the wire, and the plate that comes between them
     const e = seg(p, 0.55, 0.62), sc = seg(p, 0.79, 0.88), tall = B[0] > 0, px = B[0] + B[2] * (tall ? 0.27 : 0.27), py = B[1] + B[3] * (tall ? 0.5 : 0.46), pr = Math.min(B[2] * 0.13, B[3] * 0.24), wx = B[0] + B[2] * (tall ? 0.84 : 0.8), sx = lerp(px, wx, 0.55), L = B[3] * (tall ? 0.24 : 0.36), warm = seg(p, 0.62, 0.77) * (1 - seg(p, 0.86, 0.99));
     fade(g, 0.4 + 0.6 * e, () => {

@@ -32,15 +32,15 @@
    "type": "text",
    "heading": "هزة لا تظهر إلا هنا",
    "heading_en": "A shake that appears only here",
-   "text": "يقول الطيار: «شيء في اللوحة يطن، لكن عند دورات واحدة فقط. أزيدها أو أنقصها قليلاً فيسكت». يشغّل الفني المحرك على دورات مختلفة ولا يسمع شيئاً، ثم يمر بتلك النقطة فيطن حامل صغير بقوة. لم يرتخِ البرغي في لحظة ثم يُشد وحده. ما حدث له اسم: رنين.",
-   "text_en": "The pilot says: \"Something in the panel buzzes, but only at one RPM. I add or take off a little, and it is quiet.\" The technician runs the engine at different RPM and hears nothing, then passes that point, and a small bracket buzzes loudly. A screw did not come loose for a moment and then tighten itself. What happened has a name: resonance."
+   "text": "يقول الطيار: «شيء في اللوحة يطن، لكن عند دورات واحدة فقط. أزيدها أو أنقصها قليلاً فيسكت». يشغّل الفني المحرك على دورات مختلفة ولا يسمع شيئاً، ثم يمر بتلك النقطة فيطن حامل صغير بقوة. البرغي لا يرتخي لحظة ثم يشتد وحده. ما حدث له اسم: رنين.",
+   "text_en": "The pilot says: \"Something in the panel buzzes, but only at one RPM. I add or take off a little, and it is quiet.\" The technician runs the engine at different RPM and hears nothing, then passes that point, and a small bracket buzzes loudly. A screw does not come loose for a moment and then tighten itself. What happened has a name: resonance."
   },
   {
    "type": "text",
    "heading": "تردد وسعة",
    "heading_en": "Frequency and amplitude",
-   "text": "الاهتزاز (Vibration) حركة ذهاب وإياب تتكرر. نصفه برقمين. التردد (Frequency) كم مرة يتكرر في الثانية، والسعة (Amplitude) كم يبتعد عن مكانه في كل مرة.\n\nمن أين يأتي في السيسنا؟ محركها يبلغ {{fact:engine.power_rpm}}، أي 45 دورة كل ثانية. وفي كل دورة تشتعل أسطوانتان من الأربع، فتأتي 90 نبضة في الثانية. كل قطعة مثبتة على الطائرة تحس بهذه النبضات: الأنابيب، والحوامل، والهوائيات، والصفائح.",
-   "text_en": "Vibration is a back and forth motion that repeats. We describe it with two numbers. Frequency is how many times it repeats in a second, and amplitude is how far it moves from its place each time.\n\nWhere does it come from on the Cessna? Its engine reaches {{fact:engine.power_rpm}}, which is 45 turns every second. In each turn two of the four cylinders fire, so 90 pulses come every second. Every part fixed to the aircraft feels these pulses: pipes, brackets, antennas and skins."
+   "text": "الاهتزاز (Vibration) حركة ذهاب وإياب تتكرر. نصفه برقمين. التردد (Frequency) كم مرة يتكرر في الثانية، والسعة (Amplitude) كم يبتعد عن مكانه في كل مرة.\n\nمن أين يأتي في السيسنا؟ محركها يبلغ {{fact:engine.power_rpm}}، والدورات هنا في الدقيقة. اقسم على ستين: يدور خمساً وأربعين مرة في الثانية. وفي كل دورة تشتعل أسطوانتان من الأربع، فتأتي تسعون نبضة في الثانية. كل قطعة مثبتة على الطائرة تحس بهذه النبضات: الأنابيب، والحوامل، والهوائيات، والصفائح.",
+   "text_en": "Vibration is a back and forth motion that repeats. We describe it with two numbers. Frequency is how many times it repeats in a second, and amplitude is how far it moves from its place each time.\n\nWhere does it come from on the Cessna? Its engine reaches {{fact:engine.power_rpm}}, and these are turns per minute. Divide by sixty: it turns forty-five times a second. In each turn two of the four cylinders fire, so ninety pulses come every second. Every part fixed to the aircraft feels these pulses: pipes, brackets, antennas and skins."
   },
   {
    "type": "text",
@@ -48,6 +48,13 @@
    "heading_en": "Resonance: a push at the right time",
    "text": "ادفع أرجوحة دفعات صغيرة. إن جاءت كل دفعة مع عودتها ارتفعت كثيراً، وإن جاءت في غير وقتها لم يحدث شيء يُذكر. لكل قطعة تردد طبيعي (Natural frequency) تهتز به إن نقرتها وتركتها. القطعة القصيرة الصلبة ترددها أعلى، والطويلة المرنة أو الثقيلة ترددها أقل.\n\nحين يساوي تردد النبضات هذا التردد تصل كل دفعة في وقتها، فتكبر السعة أضعافاً: هذا هو الرنين (Resonance). وفوقه تهدأ القطعة من جديد، لأن الدفعات صارت أسرع من أن تتبعها.\n\nومن هنا تحذير من تعليمات الإصلاح: رقعة أقوى أو أصلب من الأصل ليست أفضل. هي تغيّر التردد الطبيعي للهيكل في ذلك المكان، وقد تنقله إلى دورات يعمل عليها المحرك كل يوم.",
    "text_en": "Push a swing with small pushes. If each push comes as the swing returns, it goes very high; if it comes at the wrong time, almost nothing happens. Every part has a natural frequency at which it shakes if you tap it and let it go. A short, stiff part has a higher one, and a long, flexible or heavy part has a lower one.\n\nWhen the frequency of the pulses equals this one, every push arrives at the right time, and the amplitude grows many times over: this is resonance. Above it the part calms down again, because the pushes are now too fast for it to follow.\n\nThis gives a warning from the repair instructions: a patch that is stronger or stiffer than the original is not better. It changes the natural frequency of the structure at that place, and may move it to an RPM at which the engine runs every day."
+  },
+  {
+   "type": "text",
+   "heading": "القوة الطاردة",
+   "heading_en": "Centrifugal force",
+   "text": "اربط حجراً بخيط وأدره. الخيط يشد الحجر إلى المركز ليبقيه على الدائرة: هذه القوة الجاذبة المركزية (Centripetal force). والحجر يشد الخيط إلى الخارج بالمقدار نفسه: هذه القوة الطاردة (Centrifugal force). هي أكبر قوة تقع على المروحة (Propeller)، وتحاول أن تقلع الشفرتين من وسطها.\n\nمقدارها يكبر مع الكتلة، ويكبر مع مربع السرعة. ضاعف الدورات تصير أربعة أمثال. مثال الكتاب: وزن {{fact:ex.spin_weight}} على دائرة نصف قطرها {{fact:ex.spin_radius}} بسرعة {{fact:ex.spin_speed}} يشد إلى الخارج بقوة {{fact:ex.spin_force}}.\n\nالشفرتان المتساويتان تتعادلان. فإن نقص من إحداهما شيء، أو علق طين في مخروط المروحة، بقي فرق صغير يدور مع العمود ويهز المحرك مرة في كل دورة، ويكبر بسرعة مع الدورات. لهذا تُوازن المروحة، كما في الدرس E090.",
+   "text_en": "Tie a stone to a string and swing it round. The string pulls the stone toward the center to keep it on the circle: this is centripetal force. The stone pulls the string outward by the same amount: this is centrifugal force. It is the largest force on the propeller, and it tries to tear the two blades out of the hub.\n\nIt grows with the mass, and it grows with the square of the speed. Double the RPM and it becomes four times as large. The handbook's example: a weight of {{fact:ex.spin_weight}} on a circle with a radius of {{fact:ex.spin_radius}} at a speed of {{fact:ex.spin_speed}} pulls outward with a force of {{fact:ex.spin_force}}.\n\nTwo equal blades cancel each other. If something is missing from one of them, or mud sticks inside the spinner, a small difference is left that turns with the shaft and shakes the engine once in every turn, and it grows fast with the RPM. This is why the propeller is balanced, as in lesson E090."
   },
   {
    "type": "motion",
@@ -83,13 +90,6 @@
    ]
   },
   {
-   "type": "text",
-   "heading": "القوة الطاردة",
-   "heading_en": "Centrifugal force",
-   "text": "اربط حجراً بخيط وأدره. الخيط يشد الحجر إلى المركز ليبقيه على الدائرة: هذه القوة الجاذبة المركزية (Centripetal force). والحجر يشد الخيط إلى الخارج بالمقدار نفسه: هذه القوة الطاردة (Centrifugal force). هي أكبر قوة تقع على المروحة (Propeller)، وتحاول أن تقلع الشفرتين من وسطها.\n\nمقدارها يكبر مع الكتلة، ويكبر مع مربع السرعة. ضاعف الدورات تصير أربعة أمثال. مثال الكتاب: وزن {{fact:ex.spin_weight}} على دائرة نصف قطرها {{fact:ex.spin_radius}} بسرعة {{fact:ex.spin_speed}} يشد إلى الخارج بقوة {{fact:ex.spin_force}}.\n\nالشفرتان المتساويتان تتعادلان. فإن نقص من إحداهما شيء، أو علق طين في مخروط المروحة، بقي فرق صغير يدور مع العمود ويهز المحرك مرة في كل دورة، ويكبر بسرعة مع الدورات. لهذا تُوازن المروحة، كما في الدرس E090.",
-   "text_en": "Tie a stone to a string and swing it round. The string pulls the stone toward the center to keep it on the circle: this is centripetal force. The stone pulls the string outward by the same amount: this is centrifugal force. It is the largest force on the propeller, and it tries to tear the two blades out of the hub.\n\nIt grows with the mass, and it grows with the square of the speed. Double the RPM and it becomes four times as large. The handbook's example: a weight of {{fact:ex.spin_weight}} on a circle with a radius of {{fact:ex.spin_radius}} at a speed of {{fact:ex.spin_speed}} pulls outward with a force of {{fact:ex.spin_force}}.\n\nTwo equal blades cancel each other. If something is missing from one of them, or mud sticks inside the spinner, a small difference is left that turns with the shaft and shakes the engine once in every turn, and it grows fast with the RPM. This is why the propeller is balanced, as in lesson E090."
-  },
-  {
    "type": "show3d",
    "label": "المروحة ومخروطها، والقاعدة التي تحمل المحرك وتخفف هزّته",
    "label_en": "The propeller and its spinner, and the mount that carries the engine and softens its shaking",
@@ -120,11 +120,20 @@
    ]
   },
   {
+   "type": "cockpit",
+   "label": "مقياس الدورات: منه تأخذ المدى الذي تظهر فيه الهزة",
+   "label_en": "The tachometer: from it you take the RPM range in which the shaking appears",
+   "panel": "classic",
+   "hotspots": [
+    "tach"
+   ]
+  },
+  {
    "type": "callout",
    "tone": "warn",
    "title": "مدى دورات ممنوع",
    "title_en": "A forbidden RPM range",
-   "text": "في بعض الطائرات المكبسية لوحة تمنع البقاء في مدى معيّن من الدورات، لأن المروحة ترنّ فيه وقد تنكسر. اعبره بسرعة ولا تستقر عليه. واقرأ دائماً كتيب طائرتك أنت، فالمنع يتبع تركيبة المحرك والمروحة.",
+   "text": "في بعض الطائرات المكبسية لوحة إرشادية (Placard) تمنع البقاء في مدى معيّن من الدورات، لأن المروحة ترنّ فيه وقد تنكسر. اعبره بسرعة ولا تستقر عليه. واقرأ دائماً كتيب طائرتك أنت، فالمنع يتبع تركيبة المحرك والمروحة.",
    "text_en": "Some piston aircraft carry a placard that forbids staying in a certain RPM range, because the propeller resonates there and may break. Pass through it quickly and do not settle on it. Always read the handbook of your own aircraft, because the limit follows the combination of engine and propeller."
   },
   {
@@ -145,8 +154,8 @@
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
-   "text": "أولاً: أن تظن أن الهزة تكبر دائماً مع الدورات. الرنين له قمة ثم هدوء.\n\nثانياً: أن تعالج الطنين بشد البرغي أكثر من حده.\n\nثالثاً: أن تظن أن ضعف الدورات يعني ضعف القوة الطاردة. هي أربعة أمثال.\n\nرابعاً: أن تعد الاهتزاز إزعاجاً فقط. هو بداية كسر.",
-   "text_en": "First: thinking that shaking always grows with RPM. Resonance has a peak and then calm.\n\nSecond: curing a buzz by tightening the screw beyond its limit.\n\nThird: thinking that twice the RPM means twice the centrifugal force. It is four times.\n\nFourth: calling vibration only a nuisance. It is the start of a break."
+   "text": "أولاً: أن تظن أن الهزة تكبر دائماً مع الدورات. الرنين له قمة ثم هدوء.\n\nثانياً: أن تعالج الطنين بشد البرغي أكثر من حده.\n\nثالثاً: أن تظن أن ضعف الدورات يعني ضعف القوة الطاردة. هي أربعة أمثال.\n\nرابعاً: أن تعد الاهتزاز إزعاجاً فقط. إن طال أتعب المعدن وبدأ منه شق.",
+   "text_en": "First: thinking that shaking always grows with RPM. Resonance has a peak and then calm.\n\nSecond: curing a buzz by tightening the screw beyond its limit.\n\nThird: thinking that twice the RPM means twice the centrifugal force. It is four times.\n\nFourth: calling vibration only a nuisance. If it goes on, it tires the metal and a crack starts."
   },
   {
    "type": "text",
@@ -178,7 +187,9 @@
   "engine_mount",
   "shimmy_damper"
  ],
- "cockpit": [],
+ "cockpit": [
+  "tach"
+ ],
  "quiz": [
   {
    "q_ar": "قطعة تهتز بعنف عند دورات واحدة وتهدأ فوقها وتحتها. ما التفسير؟",

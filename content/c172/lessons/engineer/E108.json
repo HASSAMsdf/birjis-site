@@ -25,7 +25,7 @@
   "Explain why the gauge on a flat tire reads zero although there is air in it.",
   "Sort the instruments of the Cessna: absolute, gauge or differential."
  ],
- "summary_ar": "كل رقم ضغط يجيب عن سؤال: أكثر من ماذا؟ من الفراغ التام فهو مطلق، ومن الهواء حولك فهو مقاس، ومن نقطة أخرى فهو تفاضلي. إطار السيسنا ومقياس ارتفاعها وعداد سرعتها أمثلة على الثلاثة.",
+ "summary_ar": "كل رقم ضغط يجيب عن سؤال: أكثر من ماذا؟ من الفراغ التام فهو مطلق، ومن الهواء حولك فهو مقاس، ومن نقطة أخرى فهو تفاضلي. إطار السيسنا ومقياس ارتفاعها ومؤشر سرعتها أمثلة على الثلاثة.",
  "summary_en": "Every pressure number answers a question: more than what? More than a perfect vacuum, and it is absolute; more than the air around you, and it is gauge; more than another point, and it is differential. The Cessna's tire, altimeter and airspeed indicator are examples of the three.",
  "body": [
   {
@@ -96,7 +96,7 @@
    "type": "text",
    "heading": "التفاضلي: الفرق بين نقطتين",
    "heading_en": "Differential: the gap between two points",
-   "text": "الضغط التفاضلي (Differential pressure) فرق بين ضغطين في مكانين، ولا يهم كم كل واحد منهما. عداد السرعة (Airspeed indicator) مثال: يدخله الضغط الكلي من أنبوب البيتو والضغط الساكن من الفتحة الجانبية، ولا يعرض إلا الفرق بينهما. الطائرة واقفة: الضغطان متساويان والعداد صفر. راجع الدرس E094.\n\nومقياس الفاكيوم (Suction gauge) يقيس كم نقص ضغط النظام عن الجو: من {{fact:vac.normal}} في التشغيل الطبيعي. الفراغ هنا ليس شيئاً يسحب، بل ضغط أقل، والهواء الخارجي هو الذي يندفع نحوه، ويدير في طريقه الجيروسكوبات.",
+   "text": "الضغط التفاضلي (Differential pressure) فرق بين ضغطين في مكانين، ولا يهم كم كل واحد منهما. مؤشر السرعة الجوية (Airspeed indicator) مثال: يدخله الضغط الكلي من أنبوب البيتو والضغط الساكن من الفتحة الجانبية، ولا يعرض إلا الفرق بينهما. الطائرة واقفة: الضغطان متساويان والمؤشر صفر. راجع الدرس E094.\n\nومقياس الفاكيوم (Suction gauge) يقيس كم نقص ضغط النظام عن الجو، وقراءته الطبيعية {{fact:vac.normal}}. الفراغ هنا ليس شيئاً يسحب، بل ضغط أقل، والهواء الخارجي هو الذي يندفع نحوه، ويدير في طريقه الجيروسكوبات.",
    "text_en": "Differential pressure is the difference between two pressures in two places, and it does not matter how large each of them is. The airspeed indicator is an example: it takes in the total pressure from the pitot tube and the static pressure from the port on the side, and shows only the difference. With the aircraft standing still, the two are equal and the indicator reads zero. See lesson E094.\n\nThe suction gauge measures how far the pressure of the system has dropped below the atmosphere: {{fact:vac.normal}} in normal operation. The vacuum here is not something that pulls, but a lower pressure, and it is the outside air that rushes toward it and spins the gyros on its way."
   },
   {
@@ -107,7 +107,7 @@
     "مقياس الارتفاع (Altimeter): مطلق. فيه علبة مفرغة مغلقة، والهواء الساكن يضغط عليها.",
     "ضغط الزيت: مقاس. والمحرك متوقف يقرأ صفراً.",
     "ضغط الإطار والدعامة الأمامية: مقاس.",
-    "عداد السرعة: تفاضلي، بين الكلي والساكن.",
+    "مؤشر السرعة: تفاضلي، بين الكلي والساكن.",
     "مقياس الفاكيوم: تفاضلي، بين النظام والجو."
    ],
    "items_en": [
@@ -134,7 +134,7 @@
    "tone": "safety",
    "title": "لا تتجاوز المقياس بحدسك",
    "title_en": "Do not outguess the gauge",
-   "text": "إذا قرأ مقياس صفراً والقطعة ما زالت مشدودة، فلا تفترض أنها فرغت. تأكد أولاً أن المقياس سليم وأن الصمام مفتوح. دعامة أو إطار فيهما ضغط يقذفان الأجزاء إن فُتحا.",
+   "text": "إذا قرأ مقياس صفراً والقطعة ما زالت مشدودة، فلا تفترض أنها فرغت. تأكد أولاً أن المقياس سليم وأن الصمام مفتوح. الدعامة أو الإطار الذي بقي فيه ضغط يقذف أجزاءه إن فتحته.",
    "text_en": "If a gauge reads zero and the part is still tight, do not assume that it is empty. First make sure that the gauge is sound and the valve is open. A strut or a tire with pressure in it throws its parts out when it is opened."
   },
   {
@@ -212,7 +212,7 @@
    "q_en": "Which instrument of the Cessna measures absolute pressure?",
    "choices_ar": [
     "مقياس ضغط الزيت",
-    "عداد السرعة",
+    "مؤشر السرعة",
     "مقياس الارتفاع",
     "مقياس ضغط الإطار"
    ],
@@ -227,11 +227,11 @@
    "explain_en": "Its evacuated capsule compares the static air with a vacuum."
   },
   {
-   "q_ar": "طائرة واقفة بلا ريح. لماذا يقرأ عداد السرعة صفراً؟",
+   "q_ar": "طائرة واقفة بلا ريح. لماذا يقرأ مؤشر السرعة صفراً؟",
    "q_en": "An aircraft is parked with no wind. Why does the airspeed indicator read zero?",
    "choices_ar": [
     "لأن الهواء بلا ضغط",
-    "لأن العداد مطفأ كهربائياً",
+    "لأن المؤشر مطفأ كهربائياً",
     "لأن ضغط الجو لا يدخل الأنبوب",
     "لأن الضغط الكلي يساوي الساكن فلا فرق"
    ],

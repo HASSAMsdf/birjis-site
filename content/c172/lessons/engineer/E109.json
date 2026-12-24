@@ -31,7 +31,7 @@
    "type": "text",
    "heading": "مقياس سليم وقراءتان",
    "heading_en": "One good gauge, two readings",
-   "text": "قاس فني إطار السيسنا صباحاً فكان على القيمة المعتمدة. ثم قاسه بعد الظهر والطائرة تحت الشمس فوجده أعلى. لم ينفخه أحد. هل يخرج الهواء الزائد؟ إن فعل وجده ناقصاً في فجر الغد. الهواء يتبع قوانين لا ترى الساعة، بل الحجم والحرارة.",
+   "text": "قاس فني إطار السيسنا صباحاً فكان على القيمة المعتمدة. ثم قاسه بعد الظهر والطائرة تحت الشمس فوجده أعلى. لم ينفخه أحد. هل يُفرغ الفني الهواء الزائد؟ إن فعل وجد الإطار ناقصاً في فجر الغد. الهواء يتبع قوانين لا ترى الساعة، بل الحجم والحرارة.",
    "text_en": "A technician measured the Cessna's tire in the morning, and it was at the approved value. He measured it again in the afternoon with the aircraft in the sun and found it higher. Nobody had inflated it. Should he let the extra air out? If he does, he will find it low at dawn tomorrow. Air follows laws that do not look at the clock but at volume and temperature."
   },
   {
@@ -62,27 +62,8 @@
    "type": "text",
    "heading": "قانون شارل: الحرارة",
    "heading_en": "Charles's law: temperature",
-   "text": "إذا بقي الضغط ثابتاً كبر الحجم مع الحرارة، وإذا بقي الحجم ثابتاً ارتفع الضغط معها. هذا قانون شارل (Charles's law)، وفي الحالتين النسبة إلى الحرارة المطلقة، أي المعدودة من الصفر المطلق {{fact:temp.abs_zero_c}}.\n\nالإطار حجمه ثابت تقريباً. سخّنه من عشرين إلى خمسين درجة مئوية: بالكلفن من 293 إلى 323، أي زيادة نحو العُشر، فيزيد ضغطه المطلق نحو العُشر أيضاً. من يحسب بالمئوي يظن أن الضغط زاد ضعفين ونصفاً.\n\nوهذا مثال الكتاب لقنينة أكسجين في الشمس: من {{fact:ex.bottle_t1}} إلى {{fact:ex.bottle_t2}} يرتفع ضغطها المقاس من {{fact:ex.bottle_p1}} إلى {{fact:ex.bottle_p2}}.",
-   "text_en": "If the pressure stays constant, the volume grows with the temperature, and if the volume stays constant, the pressure rises with it. This is Charles's law, and in both cases the proportion is to the absolute temperature, counted from absolute zero, {{fact:temp.abs_zero_c}}.\n\nThe volume of a tire is almost constant. Heat it from twenty to fifty degrees Celsius: in Kelvin from 293 to 323, a rise of about one tenth, so its absolute pressure also rises by about one tenth. Whoever calculates in Celsius thinks that the pressure has become two and a half times as large.\n\nThis is the handbook's example of an oxygen bottle in the sun: from {{fact:ex.bottle_t1}} to {{fact:ex.bottle_t2}} its gauge pressure rises from {{fact:ex.bottle_p1}} to {{fact:ex.bottle_p2}}."
-  },
-  {
-   "type": "steps",
-   "title": "الطريقة الآمنة للحساب",
-   "title_en": "The safe way to calculate",
-   "items": [
-    "أضف ضغط الجو إلى قراءة المقياس لتحصل على المطلق.",
-    "حوّل الحرارة إلى مطلقة: المئوي + 273، أو الفهرنهايت + 460.",
-    "اضرب الضغط المطلق في نسبة الحرارة، واقسمه على نسبة الحجم.",
-    "اطرح ضغط الجو لتعود إلى ما يقرؤه المقياس.",
-    "اسأل نفسك: ضاق المكان أو سخن الغاز؟ إذن يجب أن يزيد الجواب."
-   ],
-   "items_en": [
-    "Add atmospheric pressure to the reading of the gauge to get the absolute pressure.",
-    "Convert the temperature to absolute: Celsius + 273, or Fahrenheit + 460.",
-    "Multiply the absolute pressure by the ratio of the temperatures, and divide it by the ratio of the volumes.",
-    "Take away atmospheric pressure to return to what the gauge reads.",
-    "Ask yourself: did the space shrink or the gas get hotter? Then the answer must be larger."
-   ]
+   "text": "إذا بقي الضغط ثابتاً كبر الحجم مع الحرارة، وإذا بقي الحجم ثابتاً ارتفع الضغط معها. هذا قانون شارل (Charles's law)، وفي الحالتين النسبة إلى الحرارة المطلقة، أي المعدودة من الصفر المطلق {{fact:temp.abs_zero_c}}.\n\nالإطار حجمه ثابت تقريباً. سخّنه من عشرين إلى خمسين درجة مئوية: بالكلفن من 293 إلى 323، أي زيادة نحو العُشر، فيزيد ضغطه المطلق نحو العُشر أيضاً. من يحسب بالمئوي يقسم خمسين على عشرين، فيظن أن الضغط صار مرتين ونصفاً مما كان.\n\nوهذا مثال الكتاب لقنينة أكسجين في الشمس: من {{fact:ex.bottle_t1}} إلى {{fact:ex.bottle_t2}} يرتفع ضغطها المقاس من {{fact:ex.bottle_p1}} إلى {{fact:ex.bottle_p2}}.",
+   "text_en": "If the pressure stays constant, the volume grows with the temperature, and if the volume stays constant, the pressure rises with it. This is Charles's law, and in both cases the proportion is to the absolute temperature, counted from absolute zero, {{fact:temp.abs_zero_c}}.\n\nThe volume of a tire is almost constant. Heat it from twenty to fifty degrees Celsius: in Kelvin from 293 to 323, a rise of about one tenth, so its absolute pressure also rises by about one tenth. Whoever calculates in Celsius divides fifty by twenty and thinks that the pressure has become two and a half times as large.\n\nThis is the handbook's example of an oxygen bottle in the sun: from {{fact:ex.bottle_t1}} to {{fact:ex.bottle_t2}} its gauge pressure rises from {{fact:ex.bottle_p1}} to {{fact:ex.bottle_p2}}."
   },
   {
    "type": "motion",
@@ -118,10 +99,29 @@
    ]
   },
   {
+   "type": "steps",
+   "title": "الطريقة الآمنة للحساب",
+   "title_en": "The safe way to calculate",
+   "items": [
+    "أضف ضغط الجو إلى قراءة المقياس لتحصل على المطلق.",
+    "حوّل الحرارة إلى مطلقة: المئوي + 273، أو الفهرنهايت + 460.",
+    "اضرب الضغط المطلق في نسبة الحرارة (الجديدة ÷ القديمة)، واقسمه على نسبة الحجم (الجديد ÷ القديم).",
+    "اطرح ضغط الجو لتعود إلى ما يقرؤه المقياس.",
+    "اسأل نفسك: ضاق المكان أو سخن الغاز؟ إذن يجب أن يزيد الجواب."
+   ],
+   "items_en": [
+    "Add atmospheric pressure to the reading of the gauge to get the absolute pressure.",
+    "Convert the temperature to absolute: Celsius + 273, or Fahrenheit + 460.",
+    "Multiply the absolute pressure by the temperature ratio (new ÷ old), and divide it by the volume ratio (new ÷ old).",
+    "Take away atmospheric pressure to return to what the gauge reads.",
+    "Ask yourself: did the space shrink or the gas get hotter? Then the answer must be larger."
+   ]
+  },
+  {
    "type": "text",
    "heading": "الاثنان معاً في الورشة",
    "heading_en": "Both together in the workshop",
-   "text": "في الواقع يتغير الحجم والحرارة معاً، والقانون العام للغازات يجمع القانونين. اضغط الغاز بسرعة فتسخنه أيضاً، ولهذا تسخن مضخة اليد وأنت تنفخ. وهذا ما يحدث في أسطوانة المحرك في شوط الانضغاط: يضيق المكان ويسخن الخليط، فيرتفع الضغط من البابين معاً. وبالعكس، الغاز الذي يخرج من قنينة مضغوطة يتمدد ويبرد.",
+   "text": "في الواقع يتغير الحجم والحرارة معاً، والقانون العام للغازات يجمع القانونين. اضغط الغاز بسرعة فتسخنه أيضاً، ولهذا تسخن مضخة اليد وأنت تنفخ. وهذا ما يحدث في أسطوانة المحرك في شوط الانضغاط: يضيق المكان ويسخن الخليط، فيرتفع الضغط للسببين معاً. وبالعكس، الغاز الذي يخرج من قنينة مضغوطة يتمدد ويبرد.",
    "text_en": "In reality volume and temperature change together, and the general gas law joins the two laws. Compress a gas quickly and you heat it too, which is why a hand pump gets warm while you use it. The same happens in the engine cylinder during the compression stroke: the space shrinks and the mixture heats up, so the pressure rises for both reasons. The other way round, gas that leaves a pressurized bottle expands and cools."
   },
   {
@@ -136,7 +136,7 @@
    "type": "check",
    "q_ar": "الإطار قرأ أعلى بعد الظهر. ماذا يفعل الفني؟",
    "q_en": "The tire read higher in the afternoon. What does the technician do?",
-   "a_ar": "لا يخرج هواءً. القيمة المعتمدة لإطار بارد، فيقيس من جديد حين يبرد. راجع الدرس E059.",
+   "a_ar": "لا يُفرغ منه هواءً. القيمة المعتمدة لإطار بارد، فيقيس من جديد حين يبرد. راجع الدرس E059.",
    "a_en": "He lets no air out. The approved value is for a cold tire, so he measures again when it has cooled. See lesson E059."
   },
   {

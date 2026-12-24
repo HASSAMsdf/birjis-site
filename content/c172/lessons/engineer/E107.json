@@ -51,14 +51,14 @@
     "اطرح بداية المقياس أولاً: 245 − 32 = 213.",
     "اضرب في 5 واقسم على 9: 213 × 5 ÷ 9 = 118.3.",
     "قارن بالكتيّب: {{fact:oil.temp_max_c}}. الجواب صحيح.",
-    "اختبر معادلتك دائماً بغليان الماء: إن لم تعطك 212 من 100 فقد قلبت ترتيب العمليات."
+    "اختبر معادلتك دائماً بغليان الماء: 212 يجب أن تعطي 100، وبالاتجاه الآخر 100 يجب أن تعطي 212. إن خرج غير ذلك فراجع ترتيب العمليات."
    ],
    "items_en": [
     "Start with the Fahrenheit limit: 245.",
     "Take away the start of the scale first: 245 − 32 = 213.",
     "Multiply by 5 and divide by 9: 213 × 5 ÷ 9 = 118.3.",
     "Compare with the handbook: {{fact:oil.temp_max_c}}. The answer is right.",
-    "Always test your formula with boiling water: if it does not give you 212 from 100, you have reversed the order of the steps."
+    "Always test your formula with boiling water: 212 must give 100, and the other way 100 must give 212. If you get anything else, check the order of the steps."
    ]
   },
   {
@@ -90,8 +90,8 @@
    "type": "text",
    "heading": "المعدن يطول",
    "heading_en": "Metal grows",
-   "text": "سخّن قضيباً فتبتعد جزيئاته قليلاً ويطول: هذا التمدد الحراري (Thermal expansion). مقداره يساوي معامل المادة × الطول × الارتفاع في الحرارة. مثال الكتاب: قضيب فولاذ طوله {{fact:ex.rod_length}} يسخن بمقدار {{fact:ex.rod_rise}} فيطول نحو {{fact:ex.rod_growth}} فقط. قليل، لكن إن منعته من التمدد ضغط بقوة هائلة.\n\nوالمواد لا تتساوى: الألمنيوم يتمدد أكثر من ضعف الفولاذ. ومن هذا الفرق تأتي ثلاث قصص في السيسنا.",
-   "text_en": "Heat a rod, and its molecules move a little apart and it grows longer: this is thermal expansion. The amount equals the coefficient of the material × the length × the rise in temperature. The handbook's example: a steel rod {{fact:ex.rod_length}} long that warms by {{fact:ex.rod_rise}} grows by only about {{fact:ex.rod_growth}}. That is little, but if you stop it from growing, it pushes with an enormous force.\n\nMaterials are not equal: aluminum expands more than twice as much as steel. Three stories on the Cessna come from this difference."
+   "text": "سخّن قضيباً فتبتعد جزيئاته قليلاً ويطول: هذا التمدد الحراري (Thermal expansion). مقداره يساوي معامل المادة × الطول × الارتفاع في الحرارة. مثال الكتاب: قضيب فولاذ طوله {{fact:ex.rod_length}} يسخن بمقدار {{fact:ex.rod_rise}} فيطول نحو {{fact:ex.rod_growth}} فقط. قليل، لكن إن منعته من التمدد ضغط بقوة هائلة.\n\nوالمواد لا تتساوى: الألمنيوم يتمدد أكثر من ضعف الفولاذ. ومن هذا الفرق تأتي ثلاث قصص تراها في السيسنا وفي غيرها من الطائرات الخفيفة.",
+   "text_en": "Heat a rod, and its molecules move a little apart and it grows longer: this is thermal expansion. The amount equals the coefficient of the material × the length × the rise in temperature. The handbook's example: a steel rod {{fact:ex.rod_length}} long that warms by {{fact:ex.rod_rise}} grows by only about {{fact:ex.rod_growth}}. That is little, but if you stop it from growing, it pushes with an enormous force.\n\nMaterials are not equal: aluminum expands more than twice as much as steel. From this difference come three stories that you meet on the Cessna and on other light aircraft."
   },
   {
    "type": "text",
@@ -132,6 +132,16 @@
      "text_en": "In the cold the aluminum airframe shrinks more than the steel cable inside it, so the cable goes slack."
     }
    ]
+  },
+  {
+   "type": "show3d",
+   "label": "كابل التحكم الفولاذي داخل بدن من الألمنيوم",
+   "label_en": "The steel control cable inside an aluminum fuselage",
+   "parts": [
+    "control_cable",
+    "fuselage"
+   ],
+   "mode": "xray"
   },
   {
    "type": "check",
@@ -278,8 +288,8 @@
     "By reading the oil temperature"
    ],
    "answer": 1,
-   "explain_ar": "100 يجب أن تعطي 212. إن أعطت غيرها فقد قلبت الترتيب.",
-   "explain_en": "100 must give 212. If it gives anything else, you have reversed the order."
+   "explain_ar": "100 يجب أن تعطي 212. إن خرج غيرها فراجع ترتيب العمليات.",
+   "explain_en": "100 must give 212. If you get anything else, check the order of the steps."
   }
  ],
  "sources": [
