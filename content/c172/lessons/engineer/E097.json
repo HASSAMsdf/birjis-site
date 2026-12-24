@@ -91,6 +91,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "elt_direction",
+   "caption": "لماذا يهم اتجاه السهم على الجهاز؟",
+   "caption_en": "Why does the arrow on the unit matter?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الجهاز في مخروط الذيل، والسهم عليه يشير إلى مقدمة الطائرة، ومفتاحه على ARM، وكابله المحوري يصل إلى الهوائي الخارجي.",
+     "text_en": "The unit is in the tailcone, its arrow points to the airplane's nose, its switch is at ARM, and its coaxial cable runs to the external antenna."
+    },
+    {
+     "at": 0.2,
+     "show": 0.38,
+     "text": "تباطؤ عنيف: الطائرة تتوقف، والكتلة داخل حساس الصدمة تواصل نحو المقدمة فتغلق الدائرة. يبث الجهاز وتخرج الإشارة من الهوائي.",
+     "text_en": "Violent deceleration: the airplane stops, and the mass inside the crash sensor keeps going toward the nose and closes the circuit. The unit transmits and the signal leaves the antenna."
+    },
+    {
+     "at": 0.42,
+     "show": 0.6,
+     "text": "رُكّب الجهاز باتجاه معاكس: التباطؤ نفسه يبعد الكتلة عن التلامس، فيبقى الجهاز صامتاً.",
+     "text_en": "The unit is installed facing backward: the same deceleration moves the mass away from the contact, and the unit stays silent."
+    },
+    {
+     "at": 0.63,
+     "show": 0.79,
+     "text": "الاتجاه صحيح لكن الكابل مفكوك: الجهاز يولّد الإشارة، ولا يخرج من الهوائي إلا القليل منها.",
+     "text_en": "The direction is right but the cable is disconnected: the unit generates the signal, and very little of it leaves the antenna."
+    },
+    {
+     "at": 0.82,
+     "text": "قبل إغلاق لوح الوصول: السهم إلى المقدمة، والموصل محكم، والمفتاح عاد إلى ARM. ثم سجّل الفحص.",
+     "text_en": "Before you close the access panel: the arrow points to the nose, the connector is secure, and the switch is back at ARM. Then record the inspection."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "لا تطلق استغاثة حقيقية",

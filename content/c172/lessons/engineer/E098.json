@@ -41,6 +41,38 @@
    "text_en": "As it is commonly described, the stall warning in the 172 is pneumatic, not electric: a small stall warning inlet (ATA 27) in the leading edge of the left wing is connected by a tube to a reed horn near the pilot. In normal flight, the stagnation point, where the air comes to rest on the leading edge, lies near the front of the wing, and the pressure at the inlet is not enough to move the reed.\n\nAs the angle of attack increases, the stagnation point moves below the leading edge, and the air flows quickly around the edge over the inlet, so the inlet ends up in a low-pressure area; cabin air is drawn out through the horn, the reed vibrates and the horn sounds. The sound starts before the stall by a margin that the airplane's manual gives, and it continues until the angle of attack decreases.\n\nBecause it responds to angle of attack, it sounds at any airspeed at which the wing reaches that angle, as in a steep turn. And because it needs no electricity, it keeps working if all power is lost."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "stall_horn",
+   "caption": "من يصفر، والفتحة بلا كهرباء؟",
+   "caption_en": "What makes the sound, with no electricity?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "زاوية الهجوم صغيرة: نقطة الركود، حيث يتوقف الهواء، قرب مقدمة الجناح وعند الفتحة. الضغط هناك لا يحرّك القصبة، فلا صوت.",
+     "text_en": "The angle of attack is small: the stagnation point, where the air comes to rest, is near the front of the wing, by the inlet. The pressure there does not move the reed, so there is no sound."
+    },
+    {
+     "at": 0.22,
+     "show": 0.48,
+     "text": "تكبر الزاوية فتنزل نقطة الركود تحت الحافة، ويلتف الهواء بسرعة فوق الفتحة. الضغط المنخفض يسحب هواء المقصورة عبر الصفّارة، فتصفر قبل الانهيار وتستمر حتى تقل الزاوية.",
+     "text_en": "The angle grows, so the stagnation point moves below the edge and the air flows quickly round it over the inlet. The low pressure draws cabin air through the horn, and it sounds before the stall and goes on until the angle decreases."
+    },
+    {
+     "at": 0.53,
+     "show": 0.72,
+     "text": "على الأرض تصنع السحب نفسه: منديل نظيف على الفتحة وسحب بلطف، وزميلك في المقصورة يؤكد الصفير. لا تنفخ فيها.",
+     "text_en": "On the ground you make the same suction: a clean tissue over the inlet and a gentle draw, and your colleague in the cabin confirms the sound. Do not blow into it."
+    },
+    {
+     "at": 0.75,
+     "text": "فتحة أخفض من موضعها: عند الزاوية الكبيرة نفسها ما زالت قرب نقطة الركود، فلا يصفر المنبه بعد ويتأخر التحذير.",
+     "text_en": "An inlet lower than its correct position: at the same large angle it is still near the stagnation point, so the horn is not sounding yet and the warning comes late."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "airfoil_aoa",
    "caption": "مع زيادة زاوية الهجوم تنتقل نقطة الركود تحت الحافة الأمامية، فتصير الفتحة في منطقة ضغط منخفض ويُسحب الهواء عبر الصفّارة.",
