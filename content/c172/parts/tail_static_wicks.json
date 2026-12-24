@@ -1,0 +1,118 @@
+{
+ "id": "tail_static_wicks",
+ "no": 172,
+ "section": 1,
+ "group": "Q",
+ "ata": "23",
+ "name_ar": "فتائل تفريغ الشحنة على الذيل",
+ "name_en": "Tail static wicks",
+ "function_ar": "قضبان رفيعة خلف حافة الذيل تفرّغ شحنة الكهرباء الساكنة في الهواء، فيقل التشويش على الراديو.",
+ "function_en": "Slender rods behind the tail's trailing edge that release the static charge into the air, so there is less noise on the radios.",
+ "description_ar": "فتائل تفريغ الشحنة (Static wicks, ATA 23)، وتسمى أيضاً مفرّغات الشحنة (Static dischargers)، قضبان رفيعة تمتد في الهواء خلف الحافة الخلفية. حين تطير الطائرة في مطر أو ثلج أو غبار تترك الجسيمات على قشرتها شحنة كهربائية تكبر مع الوقت. إن لم تجد الشحنة طريقاً سهلاً خرجت من أطراف الطائرة ومن الهوائيات نفسها، فيسمع الطيار أزيزاً في السماعة وتضعف أجهزة الاتصال والملاحة. تعطيها الفتيلة طريقاً هادئاً من رأس دقيق، بعيداً عن الهوائيات. ولا تنفع إلا إذا كانت قاعدتها متصلة كهربائياً بالقشرة. وتعدّ قائمة التجهيزات عشراً منها للطائرة كلها، بلا ذكر موضع كل واحدة. ويذكر دليل المعلومات أنها موزعة على نقاط من الهيكل، وأنها تقلل التشويش ولا تلغيه في الأحوال الشديدة، وأن فاعليتها تضعف مع العمر. مثال من الورشة: يشكو طيار من تشويش يظهر في المطر ويختفي خارجه. قبل فك أي راديو يعدّ الفني الفتائل ويفحص قواعدها، فيجد واحدة مكسورة وأخرى مرتخية؛ هذا سبب محتمل رخيص يُعالج أولاً.",
+ "description_en": "Static wicks (ATA 23), also called static dischargers, are slender rods that reach into the air behind the trailing edge. When the airplane flies in rain, snow or dust, the particles leave an electrical charge on its skin that grows with time. If the charge finds no easy way out, it leaves from the airplane's extremities and from the antennas themselves; the pilot hears a buzz in the headset, and the communication and navigation radios grow weak. The wick gives the charge a quiet way out from a fine tip, away from the antennas. It is of use only if its base is electrically bonded to the skin. The equipment list counts ten of them for the whole airplane, without saying where each one goes. The Information Manual says that the wicks are spread over points of the airframe, that they reduce the noise but do not remove it in severe conditions, and that they lose their effect with age. A shop example: a pilot complains of noise that appears in rain and disappears outside it. Before removing any radio, the technician counts the wicks and inspects their bases, and finds one broken and another loose; this is a possible and cheap cause, to be dealt with first.",
+ "location_ar": "على المجسّم: خلف الحافة الخلفية لدفة الارتفاع، يميناً ويساراً، قرب الطرف الخارجي. تأكد من العدد والمواضع في دليل طائرتك.",
+ "location_en": "On the model: behind the trailing edge of the elevator, right and left, near the outer end. Check their number and places in your airplane's manual.",
+ "mesh_nodes": [
+  "tail_static_wicks"
+ ],
+ "camera": {
+  "pos": [
+   -5.32,
+   1.09,
+   1.74
+  ],
+  "target": [
+   -5.09,
+   0.88,
+   1.44
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "قارن عدد الفتائل ومواضعها بدليل الصيانة: لا ناقصة ولا مكسورة.",
+  "افحص تثبيت كل قاعدة على الحافة: محكمة، بلا تآكل، ومتصلة كهربائياً بقشرة الطائرة.",
+  "افحص القضيب ورأسه: لا اهتراء ولا تآكل زائد في الرأس. وإن كانت الفتيلة مغلفة بالفينيل فتأكد أن الضفيرة الداخلية بارزة من الغلاف.",
+  "ابحث عن حفر صغيرة في القاعدة المعدنية: قد تكون أثر صاعقة، فلا تكتفِ بتبديل الفتيلة.",
+  "اطلب فحص الفتائل من فني مؤهل في كل تفتيش سنوي على الأقل، وقِس مقاومتها حسب تعليمات صانعها."
+ ],
+ "inspection_en": [
+  "Compare the number and places of the wicks with the maintenance manual: none missing and none broken.",
+  "Inspect how each base is attached to the edge: tight, free of corrosion, and electrically bonded to the airplane skin.",
+  "Inspect the rod and its tip: no wear and no excessive erosion of the tip. If the wick has a vinyl cover, make sure the inner braid extends beyond the cover.",
+  "Look for small pits in the metal base: they may be the mark of a lightning strike, so do not stop at replacing the wick.",
+  "Have the wicks checked by a qualified technician at every annual inspection at least, and measure their resistance by their maker's instructions."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الفتائل واحدة واحدة: موجودة وثابتة وغير مكسورة. لا تمسك الدفة منها ولا تحرّكها بها.",
+  "قبل رحلة بالأجهزة اطلب تبديل أي فتيلة ناقصة أو مكسورة؛ فحاجتك إلى الراديو أكبر داخل السحب.",
+  "إذا بدأ أزيز في السماعة داخل هطول شديد: اخرج منه إن استطعت، وإلا فخفف السرعة وتوقع انقطاعاً مؤقتاً في الراديو.",
+  "احذر على وجهك وعينيك وأنت تمر خلف الذيل: القضبان رفيعة ويصعب أن تراها من طرفها."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the wicks one by one: present, secure and not broken. Do not hold the elevator by them or move it with them.",
+  "Before an instrument flight, have any missing or broken wick replaced; you need the radios most when you are in cloud.",
+  "If a buzz starts in the headset in heavy precipitation: leave it if you can; otherwise reduce speed and expect a temporary loss of radio.",
+  "Mind your face and eyes when you pass behind the tail: the rods are thin and hard to see end-on."
+ ],
+ "related": [
+  "elevator",
+  "elevator_horn_balance",
+  "elevator_trim_tab",
+  "nav_antenna"
+ ],
+ "lessons": [
+  "E096",
+  "E016",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-48; Section 6, p. 6-18 (equipment list, item 23-01)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-70; Section 6, p. 6-18"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-73 to 11-74"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 11, pp. 11-3 to 11-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-6-12"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, par. 12-9, p. 12-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "توجد فتائل على دفة الارتفاع في 172S، قرب الطرف الخارجي من كل نصف.",
+   "reason": "نص IM وNAV3-IM يقول نقاط مختلفة من هيكل الطائرة ولا يحددها. ذراع المجموعة في قائمة التجهيزات أبعد كثيراً خلف الجنيحات، فلا بد أن بعضها على الذيل؛ وAIM (7-6-12) يذكر الحافة الخارجية للذيل الأفقي مكاناً معتاداً. يُؤكَّد من دليل الصيانة."
+  },
+  {
+   "claim_ar": "عدد الفتائل على كل نصف والمسافة بينها كما في المجسّم.",
+   "reason": "قائمة التجهيزات (Section 6) تعدّ عشراً للطائرة كلها بذراع يقع بين الجناح والذيل. إن كان الباقي على الجنيحين فالحساب التقريبي بمقاسات المجسّم يعطي نحو أربع على الذيل، وهو ما رُسم؛ أما توزيعها والمسافة بينها فاختيار للرسم."
+  },
+  {
+   "claim_ar": "لا فتيلة مرسومة على دفة الاتجاه.",
+   "reason": "لم يُوجد مصدر عام يثبت وجودها هناك على 172S أو ينفيه. يذكر AIM (7-6-12) وAF (Chapter 11) المثبت العمودي بين الأماكن المعتادة عموماً، فقد يكون بعض العشر هناك؛ يُراجع دليل الصيانة."
+  },
+  {
+   "claim_ar": "نوع الفتيلة (صلبة أو مرنة) وطريقة تثبيت قاعدتها.",
+   "reason": "المجسّم يرسم قضيباً بقاعدة مبرشمة من الأنواع العامة في AF (Chapter 11)؛ النوع على هذه الطائرة غير مذكور في مصدر عام."
+  }
+ ]
+}

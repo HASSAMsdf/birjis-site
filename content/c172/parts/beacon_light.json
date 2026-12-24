@@ -1,0 +1,115 @@
+{
+ "id": "beacon_light",
+ "no": 170,
+ "section": 1,
+ "group": "Q",
+ "ata": "33",
+ "name_ar": "الضوء الأحمر الوامض",
+ "name_en": "Flashing beacon",
+ "function_ar": "ضوء وامض في أعلى الذيل يلفت نظر الطائرات الأخرى، وينبه من على الأرض إلى أن المحرك يعمل أو سيُشغَّل.",
+ "function_en": "A flashing light at the top of the tail that draws the attention of other aircraft and warns people on the ground that the engine is running or about to start.",
+ "description_ar": "الضوء الوامض (Flashing beacon, ATA 33)، ويسمى المنارة، مركّب فوق المثبت العمودي (Vertical stabilizer, ATA 55). هو من أضواء منع التصادم (Anticollision lights): غايته أن يُرى، لا أن ينير الطريق. ولا يدل على اتجاه الطائرة؛ هذه وظيفة أضواء الموقع (Position lights). وموضعه في أعلى الذيل يجعله يُرى من جهات كثيرة ولا يبهر من في المقصورة. وله مفتاح مستقل وقاطع خاص به، فيعمل وحده دون أضواء الوميض (Strobe lights) في طرفي الجناحين. وله وظيفة ثانية على الأرض: تضع قائمة التشغيل إضاءته قبل إدارة المحرك، فيعرف من يقف قرب الطائرة أن المروحة ستدور. لكن وميضه إشارة لا ضمان: قد يدور محرك ومنارته معطلة. مثال من خط الطيران: كل الأضواء تعمل إلا المنارة. يبدأ الفني بقاطعها ومفتاحها، ثم يقيس وصول الكهرباء إلى الوصلة وسلامة التأريض، وبعدها فقط يحكم على وحدة الضوء نفسها.",
+ "description_en": "The flashing beacon (ATA 33) is mounted on top of the vertical stabilizer (ATA 55). It is one of the anticollision lights: its purpose is to be seen, not to light the way. It does not show which way the airplane is heading; that is the job of the position lights. Its place at the top of the tail lets it be seen from many directions without dazzling the people in the cabin. It has its own switch and its own breaker, so it works alone, without the strobe lights on the two wingtips. It has a second job on the ground: the start checklist has it turned on before the engine is started, so anyone standing near the airplane knows that the propeller is about to turn. But its flash is a signal, not a guarantee: an engine may be running with its beacon out of order. A flight line example: all the lights work except the beacon. The technician starts with its breaker and switch, then measures whether power reaches the connector and whether the ground is sound, and only after that judges the light unit itself.",
+ "location_ar": "فوق غطاء الطرف العلوي للمثبت العمودي، وهو من أعلى نقاط الطائرة.",
+ "location_en": "On top of the cap at the upper end of the vertical stabilizer, one of the highest points of the airplane.",
+ "mesh_nodes": [
+  "beacon_light"
+ ],
+ "camera": {
+  "pos": [
+   -4.51,
+   2.88,
+   -0.9
+  ],
+  "target": [
+   -5.17,
+   2.34,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.42,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل المنارة وراقبها من الخارج: وميض منتظم وواضح، لا ضوء ثابت ولا خافت.",
+  "افحص العدسة من منصة ثابتة: لا شقوق ولا بهتان في اللون ولا رطوبة في الداخل.",
+  "افحص تثبيت القاعدة على الغطاء: لا حركة باليد، ولا شقوق حول المثبّتات.",
+  "إذا لم تعمل فتتبّع الدائرة بالترتيب: القاطع، المفتاح، الأسلاك والوصلات، التأريض، ثم وحدة الضوء.",
+  "افصل الطاقة قبل فتح الوحدة، ولا تنظر إلى الوميض من قرب."
+ ],
+ "inspection_en": [
+  "Turn the beacon on and watch it from outside: a regular, clear flash, neither steady nor dim.",
+  "Inspect the lens from a stable work stand: no cracks, no faded color and no moisture inside.",
+  "Inspect how the base is attached to the cap: no movement by hand and no cracks around the fasteners.",
+  "If it does not work, trace the circuit in order: breaker, switch, wires and connections, ground, then the light unit.",
+  "Remove power before opening the unit, and do not look at the flash from close up."
+ ],
+ "pilot_notes_ar": [
+  "أضئ المنارة قبل إدارة المحرك كما في قائمة التشغيل، ثم تأكد بعينيك أن منطقة المروحة خالية؛ الضوء لا يغني عن النظر.",
+  "أطفئها إذا دخلت سحباً أو غيماً متصلاً: انعكاس الوميض من قطرات الماء، خصوصاً في الليل، قد يسبب الدوار وفقدان الاتجاه.",
+  "في غير ذلك أبقِ أضواء منع التصادم مضاءة نهاراً وليلاً؛ إطفاؤها لسبب يتعلق بالسلامة قرار قائد الطائرة.",
+  "حين تمشي في الساحة لا تعتمد على المنارة وحدها: قد يدور محرك ومنارته مطفأة، فابقَ بعيداً عن كل مروحة."
+ ],
+ "pilot_notes_en": [
+  "Turn the beacon on before starting the engine, as in the start checklist, then see for yourself that the propeller area is clear; the light does not replace looking.",
+  "Turn it off if you enter cloud or overcast: the flash reflected from water droplets, especially at night, can cause vertigo and loss of orientation.",
+  "Otherwise keep the anticollision lights on by day and by night; turning them off for a safety reason is the decision of the pilot in command.",
+  "When you walk on the ramp, do not rely on the beacon alone: an engine may be running with its beacon off, so stay away from every propeller."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "fin_tip",
+  "tail_light",
+  "nav_antenna",
+  "wingtip"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 4, pp. 4-12 to 4-13; Section 6 (equipment list, item 33-04)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 4, pp. 4-13 to 4-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-101 to 9-103"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-24"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, pp. 11-6 and 11-8"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ضوء المنارة في 172S أحمر.",
+   "reason": "الاسم في الكتالوج ولون المجسّم أحمر، ونص IM وNAV3-IM يقول «وامض» ولا يذكر اللون. يذكر AF (Chapter 9) غطاءً أحمر للنوع الشائع، ويقول AIM (4-3-24) إن ضوء منع التصادم أحمر أو أبيض. يُؤكَّد من الطائرة أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "نوع مصدر الضوء داخل المنارة وعدد ومضاتها في الدقيقة.",
+   "reason": "لم يُذكر في مصدر عام لهذه الطائرة؛ لذلك لا تذكره البطاقة."
+  },
+  {
+   "claim_ar": "شكل العدسة وحلقاتها وطريقة تثبيت القاعدة كما في المجسّم.",
+   "reason": "المخطط العام من Figure 1-1 (أسطوانة برأس مستدير)؛ أما الحلقات والقاعدة فمن اختيار الرسم، وتُطابق مع كتالوج القطع."
+  }
+ ]
+}
