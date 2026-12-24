@@ -1,0 +1,318 @@
+{
+ "id": "E167",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 167,
+ "title_ar": "تنظيف الزجاج الأمامي بلا خدوش",
+ "title_en": "Cleaning the windshield without scratches",
+ "ata": [
+  "56"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح من أين يأتي الخدش، وما دور حبة الغبار والكهرباء الساكنة فيه.",
+  "أن يرتّب خطوات التنظيف ويذكر سبب كل خطوة.",
+  "أن يميّز المواد التي تهاجم البلاستيك الشفاف، وكيف تصل إليه من عمل آخر على الطائرة.",
+  "أن يعرف ما يفعله الشمع والتلميع، ومتى يتوقف ويسأل."
+ ],
+ "objectives_en": [
+  "Explain where a scratch comes from, and the part that a grain of dust and static electricity play in it.",
+  "Put the cleaning steps in order and give the reason for each one.",
+  "Tell apart the substances that attack transparent plastic, and how they reach it from other work on the airplane.",
+  "Know what wax and polishing do, and when to stop and ask."
+ ],
+ "summary_ar": "من أين يأتي خدش الزجاج الأمامي، ولماذا يسبق الماء كل لمسة، وكيف تنظف بلاستيك 172S وتنشفه وتشمعه خطوة خطوة، وما الذي لا يقترب منه أبداً.",
+ "summary_en": "Where a windshield scratch comes from, why water goes before every touch, how to clean, dry and wax the 172S's plastic step by step, and what must never come near it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "خدوش لا تراها إلا في وجه الشمس",
+   "heading_en": "Scratches you see only against the sun",
+   "text": "في الحظيرة يبدو الزجاج الأمامي (Windshield, ATA 56) صافياً. ثم يقترب الطيار من المدرج والشمس منخفضة أمامه، فيلمع كل خدش صغير دفعة واحدة ويختفي المدرج خلف اللمعان. يحذّر كتاب الطيران من هذا: الزجاج المتسخ أو المخدوش قد يُنزل الرؤية إلى ما يقرب من الصفر عند زوايا معينة من الشمس.\n\nوأغلب هذه الخدوش لم تأتِ من حادث، بل من يد أرادت التنظيف. الدرس E043 عرّفك بمادة الزجاج وعيوبه. هنا نتابع حبة غبار واحدة لنعرف كيف يُصنع الخدش، وكيف نمنعه.",
+   "text_en": "In the hangar the windshield looks clear. Then the pilot approaches the runway with a low sun ahead, and every small scratch lights up at once and the runway disappears behind the glare. The flying handbook warns of this: a dirty or scratched window can bring visibility down to almost nothing at certain angles from the sun.\n\nMost of these scratches did not come from an accident, but from a hand that meant to clean. Lesson E043 introduced the material of the windshield and its defects. Here we follow a single grain of dust, to see how a scratch is made and how to prevent it."
+  },
+  {
+   "type": "text",
+   "heading": "الحبة هي التي تخدش",
+   "heading_en": "It is the grain that scratches",
+   "text": "الزجاج الأمامي في 172S بلاستيك شفاف (Transparent plastic, ATA 56). سطحه ألين من سطح الزجاج الحقيقي، وعليه بعد الطيران غبار وحشرات، وملح إن كنت قرب البحر. القماش الناعم وحده لا يؤذيه كثيراً، لكن حبة صلبة عالقة بين القماش والسطح تعمل كرأس مسمار: كلما سحبت القماش سحبتها معه، فتركت خلفها أخدوداً.\n\nوالمسح الجاف يفعل شيئاً ثانياً. فرك البلاستيك بقماش جاف يولّد على سطحه كهرباء ساكنة (Static electricity)، والشحنة تجذب الغبار من الهواء. فيعود السطح مغبراً بعد دقائق، وتمسحه ثانية، وتخدشه ثانية.",
+   "text_en": "The windshield of the 172S is a transparent plastic. Its surface is softer than that of real glass, and after flying it carries dust and insects, and salt if you are near the sea. A soft cloth alone does it little harm, but a hard grain caught between the cloth and the surface works like the point of a nail: whenever you pull the cloth you pull the grain with it, and it leaves a groove behind.\n\nDry wiping does a second thing. Rubbing plastic with a dry cloth builds up static electricity on its surface, and the charge attracts dust from the air. So the surface is dusty again within minutes, you wipe it again, and scratch it again."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "grit_under_cloth",
+   "caption": "قطعة مكبّرة من سطح الزجاج الأمامي وما يراه الطيار من خلالها. راقب الحبيبات تحت قماش جاف، ثم مع الماء.",
+   "caption_en": "An enlarged piece of the windshield surface, and what the pilot sees through it. Watch the grains under a dry cloth, then with water.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.07,
+     "text": "غبار ورمل على سطح بلاستيكي لين. النظرة من خلاله ما زالت مقبولة.",
+     "text_en": "Dust and sand on a soft plastic surface. The view through it is still acceptable."
+    },
+    {
+     "at": 0.12,
+     "show": 0.29,
+     "text": "قماش جاف يسحب الحبيبات معه. كل حبة تحفر خلفها أخدوداً على طول السحبة.",
+     "text_en": "A dry cloth drags the grains along. Each grain cuts a groove behind it, all along the stroke."
+    },
+    {
+     "at": 0.32,
+     "show": 0.43,
+     "text": "والفرك الجاف شحن السطح. الشحنة تجذب غباراً جديداً، والخدوش تلمع في وجه الشمس.",
+     "text_en": "And the dry rubbing charged the surface. The charge attracts new dust, and the scratches light up against the sun."
+    },
+    {
+     "at": 0.46,
+     "show": 0.575,
+     "text": "نبدأ من جديد بسطح مغبر آخر، والماء أولاً: يرفع الحبيبات ويحملها قبل أي لمسة.",
+     "text_en": "We start again with another dusty surface, and water first: it lifts the grains and carries them off before any touch."
+    },
+    {
+     "at": 0.64,
+     "show": 0.71,
+     "text": "الآن يد مبللة بالصابون. لا شيء صلباً بينها وبين السطح، فلا خدش جديداً.",
+     "text_en": "Now a hand wet with soap. Nothing hard lies between it and the surface, so there is no new scratch."
+    },
+    {
+     "at": 0.77,
+     "show": 0.835,
+     "text": "شامواه رطب يُضغط ويُرفع ولا يُسحب. يأخذ الماء ويترك السطح بلا شحنة.",
+     "text_en": "A damp chamois is pressed and lifted, not dragged. It takes up the water and leaves the surface without a charge."
+    },
+    {
+     "at": 0.88,
+     "show": 0.965,
+     "text": "طبقة شمع رقيقة تملأ خدشاً قديماً دقيقاً، فيقل لمعانه. الشمع يخفيه ولا يزيله.",
+     "text_en": "A thin coat of wax fills an old fine scratch, so it shines less. The wax hides it, it does not remove it."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ترتيب التنظيف، ولكل خطوة سبب (بكلماتنا)",
+   "title_en": "The order of cleaning, with a reason for each step (in our own words)",
+   "items": [
+    "اعمل في الظل ما أمكن، حتى لا يجف الصابون على السطح ويترك أثراً.",
+    "اسكب ماءً نظيفاً كثيراً قبل أن تلمس شيئاً: الماء يذيب الملح ويحمل الحبيبات بعيداً.",
+    "اغسل بصابون معتدل وماء، باليد أو بقماش ناعم نظيف لا حبيبات فيه، وبلطف.",
+    "للزيت والشحم استعمل القماش المبلل بالماء والصابون، ولا تزد الضغط. كرر بدل أن تفرك.",
+    "اشطف بماء نظيف حتى يذهب الصابون وما حمله.",
+    "نشّف بشامواه (Chamois) نظيف رطب. إن رأيت غباراً عاد إلى السطح فاضغط الشامواه عليه وارفعه، ولا تسحبه: هكذا يذهب الغبار والشحنة معاً."
+   ],
+   "items_en": [
+    "Work in the shade where possible, so that the soap does not dry on the surface and leave streaks.",
+    "Pour plenty of clean water before you touch anything: the water dissolves the salt and carries the grains away.",
+    "Wash with mild soap and water, by hand or with a clean soft cloth that holds no grit, and gently.",
+    "For oil and grease use the cloth wet with soap and water, and do not press harder. Repeat instead of scrubbing.",
+    "Rinse with clean water until the soap and what it carried are gone.",
+    "Dry with a clean damp chamois. If you see dust back on the surface, press the chamois on it and lift it, do not drag it: that removes the dust and the charge together."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يقول دليل 172S؟",
+   "heading_en": "What does the 172S manual say?",
+   "text": "دليل المعلومات لطائرة 172S يبدأ بمنظف مخصص لزجاج الطائرات: كمية قليلة، بقماش ناعم وضغط معتدل، ثم يُترك ليجف ويُمسح بقماش قطني ناعم. وإن لم يوجد المنظف، فقماش ناعم مبلل بمذيب واحد يسمّيه الدليل، هو مذيب ستودارد (Stoddard solvent)، للزيت والشحم فقط. وبعده غسل بمنظف خفيف وماء كثير، وشطف، وتنشيف بالشامواه.\n\nأما كتابا FAA للصيانة فيكتفيان للشحم بالماء والصابون. لا تناقض في العمل: ابدأ بالألطف، وهو الماء والصابون، ثم بما يسمّيه دليل طائرتك بالاسم. ولا تستبدل المذيب المسمّى بآخر «يشبهه»: البنزين مذيب للشحم أيضاً، وهو من المواد الممنوعة على هذا السطح.",
+   "text_en": "The 172S information manual starts with a cleaner made for aircraft windshields: a small amount, with a soft cloth and moderate pressure, then left to dry and wiped off with a soft cotton cloth. If there is no such cleaner, a soft cloth moistened with one solvent that the manual names, Stoddard solvent, for oil and grease only. After it comes a wash with a mild detergent and plenty of water, a rinse, and drying with a chamois.\n\nThe FAA's two maintenance handbooks are content with soap and water for grease. In practice there is no conflict: start with the gentlest, soap and water, then use what your airplane's manual names. And do not replace the named solvent with another that is \"like it\": gasoline also dissolves grease, and it is one of the substances forbidden on this surface."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "مواد لا تقترب من البلاستيك",
+   "title_en": "Substances that stay away from the plastic",
+   "text": "البنزين والبنزول والأسيتون والكحول ومرققات الطلاء وبخاخ تنظيف الزجاج المنزلي وسائل المطفأة وسائل إزالة الجليد: كلها تُليّن البلاستيك وتسبب التشقق الشعري (Crazing, ATA 56).\n\nوكثير منها يصل إلى الزجاج من عمل آخر: كحول يُستعمل لإذابة الجليد عن الطلاء، أو مزيل طلاء على الغطاء القريب. غطِّ الزجاج واحمه قبل أن يبدأ ذلك العمل، ولا ترشّ سائلاً باتجاهه.",
+   "text_en": "Gasoline, benzene, acetone, alcohol, lacquer thinners, household window spray, extinguisher fluid and deicing fluid: all of them soften the plastic and cause crazing.\n\nMany of them reach the windshield from another job: alcohol used to melt ice off the paint, or paint remover on the cowling nearby. Cover and protect the windshield before that job starts, and do not spray a fluid towards it."
+  },
+  {
+   "type": "text",
+   "heading": "الشمع يملأ، والتلميع يسخّن",
+   "heading_en": "Wax fills, polishing heats",
+   "text": "بعد أن ينظف السطح تماماً توضع طبقة شمع (Wax) رقيقة متساوية، وتُلمّع باليد بقماش ناعم. الشمع لا يُزيل الخدش، بل يملأ الخدوش الدقيقة فيقل لمعانها، ويساعد على منع خدوش جديدة. وبعض ملمّعات زجاج الطائرات يقلل أيضاً تجمّع الشحنة.\n\nلكن لا تلمّع فوق وسخ، فالحبة لا تفرّق بين المسح والتلميع. ولا تُطل الفرك في مكان واحد: هذا البلاستيك يلين بالحرارة، والاحتكاك وحده يكفي لتليينه، فتبقى بقعة تشوّه الصورة خلفها. لا يعود المدرج مستقيماً حين تنظر من خلالها.",
+   "text_en": "When the surface is completely clean, a thin even coat of wax is applied and polished by hand with a soft cloth. Wax does not remove a scratch. It fills the fine scratches so that they shine less, and it helps to prevent new ones. Some aircraft window polishes also reduce the build-up of charge.\n\nBut do not polish over dirt: a grain does not know wiping from polishing. And do not rub for long in one place: this plastic softens with heat, and friction alone is enough to soften it, leaving a patch that distorts the picture behind it. The runway is no longer straight when you look through it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: كل سطح شفاف يُنظف بالطريقة نفسها",
+   "label_en": "Show on the airplane: every transparent surface cleaned the same way",
+   "parts": [
+    "windshield",
+    "door_window",
+    "rear_side_window",
+    "rear_window"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "متى تتوقف؟",
+   "heading_en": "When do you stop?",
+   "text": "إن بقي خدش يحجب رؤية الطيار فالتنظيف لن يصلحه، وهو غير مقبول. وقد يُقبل ضرر مشابه عند حافة الزجاج بعيداً عن مجال النظر. اكتب ما رأيت ومكانه، واترك القرار للفني ودليل الصيانة.\n\nوللوقوف لا تضع غطاءً من القماش الخشن إلا إذا توقعت مطراً متجمداً أو حبات جليد، فالغطاء نفسه قد يخدش السطح حين تحركه الريح.\n\nولا تنقل هذه الطريقة إلى شاشتَي القمرة. عليهما طبقة رقيقة تمنع الانعكاس، وتتأثر بزيت الجلد والشمع والنشادر والمنظفات الخشنة، ولهما طريقة خاصة في دليلهما.",
+   "text_en": "If a scratch remains that blocks the pilot's view, cleaning will not cure it, and it is not acceptable. Similar damage at the edge of the windshield, away from the field of view, may be acceptable. Write down what you saw and where, and leave the decision to the technician and the maintenance manual.\n\nFor parking, do not put on a canvas cover unless you expect freezing rain or sleet, because the cover itself may scratch the surface when the wind moves it.\n\nAnd do not carry this method over to the two cockpit displays. They have a thin anti-reflective coating that is sensitive to skin oil, wax, ammonia and abrasive cleaners, and they have their own method in their guide."
+  },
+  {
+   "type": "check",
+   "q_ar": "مسحتَ غباراً خفيفاً عن الزجاج الأمامي بقماش قطني جديد ناعم وجاف. القماش نظيف، فلماذا ظهرت خدوش؟",
+   "q_en": "You wiped light dust off the windshield with a new, soft, dry cotton cloth. The cloth was clean, so why did scratches appear?",
+   "a_ar": "لأن القماش لم يخدش، بل سحب حبيبات الغبار الصلبة على سطح لين. كان الماء سيحملها قبل أن تلمس السطح. والفرك الجاف ترك أيضاً شحنة تجذب غباراً جديداً.",
+   "a_en": "Because the cloth did not scratch: it dragged the hard grains of dust over a soft surface. Water would have carried them away before you touched it. And the dry rubbing also left a charge that attracts new dust."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: مسح سريع بكمّ القميص قبل الإقلاع. وإعادة قماش سقط على الأرض إلى الزجاج. ورش منظف الزجاج المنزلي لأنه «للزجاج». وزيادة الضغط على بقعة عنيدة. وتلميع سطح لم يُغسل.\n\nوالخلاصة: الحبة تخدش لا القماش، فأخرجها بالماء قبل أن تلمس. ثم صابون معتدل، وشطف، وشامواه رطب، وشمع رقيق على سطح نظيف. وكل مذيب لم يسمّه دليل الطائرة يبقى بعيداً.",
+   "text_en": "Mistakes that keep coming back: a quick wipe with the shirt sleeve before takeoff. Putting a cloth that fell on the ground back on the windshield. Spraying household glass cleaner because it is \"for glass\". Pressing harder on a stubborn spot. Polishing a surface that has not been washed.\n\nIn short: the grain scratches, not the cloth, so take it out with water before you touch. Then mild soap, a rinse, a damp chamois, and a thin wax on a clean surface. And every solvent that the airplane's manual does not name stays away."
+  }
+ ],
+ "key_terms": [
+  "windshield",
+  "transparent_plastic",
+  "acrylic",
+  "crazing",
+  "static_electricity",
+  "chamois",
+  "windshield_wax",
+  "stoddard_solvent"
+ ],
+ "facts_used": [],
+ "parts": [
+  "windshield",
+  "door_window",
+  "rear_side_window",
+  "rear_window"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يصنع الخدش عند مسح الزجاج الأمامي وهو جاف؟",
+   "q_en": "What makes the scratch when the windshield is wiped dry?",
+   "choices_ar": [
+    "خيوط القماش الناعم",
+    "حبة صلبة يسحبها القماش على السطح",
+    "حرارة اليد",
+    "ضوء الشمس"
+   ],
+   "choices_en": [
+    "The threads of the soft cloth",
+    "A hard grain that the cloth drags over the surface",
+    "The heat of the hand",
+    "Sunlight"
+   ],
+   "answer": 1,
+   "explain_ar": "السطح ألين من الزجاج الحقيقي، والحبة العالقة تحت القماش تحفر فيه أخدوداً على طول السحبة.",
+   "explain_en": "The surface is softer than real glass, and a grain caught under the cloth cuts a groove in it along the whole stroke."
+  },
+  {
+   "q_ar": "ما أول خطوة قبل لمس سطح مغبر؟",
+   "q_en": "What is the first step before touching a dusty surface?",
+   "choices_ar": [
+    "شمع رقيق",
+    "قماش جاف ناعم",
+    "بخاخ تنظيف الزجاج",
+    "ماء نظيف كثير"
+   ],
+   "choices_en": [
+    "A thin coat of wax",
+    "A soft dry cloth",
+    "Household window spray",
+    "Plenty of clean water"
+   ],
+   "answer": 3,
+   "explain_ar": "الماء يذيب الملح ويحمل الحبيبات قبل أن تصير بين يدك والسطح.",
+   "explain_en": "Water dissolves the salt and carries the grains away before they come between your hand and the surface."
+  },
+  {
+   "q_ar": "عاد الغبار إلى السطح بعد دقائق من تنشيفه. ماذا تفعل؟",
+   "q_en": "Dust is back on the surface minutes after drying. What do you do?",
+   "choices_ar": [
+    "أضغط عليه شامواه نظيفاً رطباً ثم أرفعه",
+    "أفركه بقماش جاف أسرع",
+    "أمسحه بالكحول",
+    "أرش عليه منظف الزجاج المنزلي"
+   ],
+   "choices_en": [
+    "Press a clean damp chamois on it and lift it",
+    "Rub it faster with a dry cloth",
+    "Wipe it with alcohol",
+    "Spray household glass cleaner on it"
+   ],
+   "answer": 0,
+   "explain_ar": "الغبار جذبته شحنة ساكنة. الشامواه الرطب يأخذ الغبار والشحنة معاً بلا سحب على السطح.",
+   "explain_en": "A static charge attracted the dust. The damp chamois takes the dust and the charge together without dragging over the surface."
+  },
+  {
+   "q_ar": "ماذا يفعل الشمع بخدش دقيق؟",
+   "q_en": "What does wax do to a fine scratch?",
+   "choices_ar": [
+    "يليّن البلاستيك حتى يلتئم",
+    "يزيل طبقة من السطح",
+    "يملؤه فيقل لمعانه",
+    "يوقف شقاً يمتد"
+   ],
+   "choices_en": [
+    "It softens the plastic until it heals",
+    "It removes a layer of the surface",
+    "It fills it, so that it shines less",
+    "It stops a crack that is growing"
+   ],
+   "answer": 2,
+   "explain_ar": "الشمع طبقة تملأ الخدوش الدقيقة ولا تزيلها. والشق ليس خدشاً، وله قرار آخر عند الفني.",
+   "explain_en": "Wax is a coat that fills fine scratches and does not remove them. A crack is not a scratch, and it is a different decision for the technician."
+  },
+  {
+   "q_ar": "لماذا لا يُطال التلميع في مكان واحد؟",
+   "q_en": "Why is polishing not kept up in one place?",
+   "choices_ar": [
+    "لأن الشمع ينفد",
+    "لأن الاحتكاك يسخّن البلاستيك فيلين ويشوّه الرؤية",
+    "لأن اللمعان الزائد يعكس الضوء",
+    "لأن القماش يتلف"
+   ],
+   "choices_en": [
+    "Because the wax runs out",
+    "Because friction heats the plastic, which softens and distorts the view",
+    "Because too much shine reflects light",
+    "Because the cloth wears out"
+   ],
+   "answer": 1,
+   "explain_ar": "هذا البلاستيك يلين بالحرارة، والاحتكاك الطويل في بقعة واحدة يكفي ليترك تشوهاً بصرياً.",
+   "explain_en": "This plastic softens with heat, and long friction on one spot is enough to leave a visual distortion."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-24 (plastic surfaces: flushing, washing by hand, chamois, electrostatic charge, forbidden substances, plastic polish; washing in the shade) and p. 8-14 (protecting acrylics from paint remover)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 7, p. 7-56 and 7-57 (cleaning, wax, polishing and heat) and p. 7-53 (scratches that obstruct the pilots' vision); Chapter 15, p. 15-25 (deicing fluid not directed onto windows)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4 (a dirty, scratched or crazed window and the sun)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, Cleaning and Care, p. 8-23 and 8-24 (windshield and windows, caution, canvas cover), p. 8-25 (isopropyl alcohol) and p. 8-26 (displays)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "منظف زجاج الطائرات أولاً، ومذيب ستودارد للزيت والشحم إن لم يوجد، حسب دليل 172S.",
+   "reason": "The two FAA maintenance handbooks give only soap and water for grease and do not name this solvent; the airplane's own manual allows it. A reviewer should confirm the wording against the maintenance manual of the serial number."
+  },
+  {
+   "claim_ar": "القماش الساقط على الأرض لا يعود إلى الزجاج.",
+   "reason": "Our own consequence of the handbook's words \"clean, soft, grit-free cloth\" (AF p. 7-56)."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

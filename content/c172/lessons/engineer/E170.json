@@ -1,0 +1,324 @@
+{
+ "id": "E170",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 170,
+ "title_ar": "إشارات توجيه الطائرة",
+ "title_en": "Marshalling signals",
+ "ata": [
+  "09"
+ ],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن يقف في المكان الذي يراه فيه الطيار ولا تصل إليه المروحة.",
+  "أن يؤدي الإشارات السبع الأكثر استعمالاً بوضوح.",
+  "أن يميز يمينه من يمين الطيار، فلا يعكس إشارة الانعطاف.",
+  "أن يعرف ماذا يفعل حين يشك في إشارة أو يفقد رؤية عيني الطيار."
+ ],
+ "objectives_en": [
+  "Stand where the pilot sees him and the propeller cannot reach him.",
+  "Give the seven most used signals clearly.",
+  "Tell his own right from the pilot's right, so that he does not reverse the turn signal.",
+  "Know what to do when a signal is in doubt or when he loses sight of the pilot's eyes."
+ ],
+ "summary_ar": "كيف توجّه طائرة 172S بيديك إلى موقفها: أين تقف، والإشارات الأساسية كما ترسمها كتب FAA، ولماذا ينعكس اليمين واليسار بينك وبين الطيار، ومتى تقول قف.",
+ "summary_en": "How to guide a 172S to its parking spot with your hands: where to stand, the basic signals as the FAA books draw them, why left and right are swapped between you and the pilot, and when to say stop.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "يداك هما ما يسمعه الطيار",
+   "heading_en": "Your hands are what the pilot hears",
+   "text": "طائرة 172S تقترب من الموقف. محركها يعمل، والطيار لا يسمعك. وهو لا يرى ما قرب العجلات ولا ما خلفه، وتقديره لبعد طرف الجناح عن السياج صعب. أنت ترى كل ذلك.\n\nالتوجيه بالإشارات (Marshalling) لغة بينكما: عدد قليل من حركات الذراعين، لكل واحدة معنى واحد. ومن يعطيها هو الموجّه (Signalman). هو يساعد الطيار، لكن الطيار يبقى المسؤول عن الطائرة حتى يتوقف المحرك.",
+   "text_en": "A 172S is coming up to its parking spot. Its engine is running, and the pilot cannot hear you. He does not see what is near the wheels or behind him, and it is hard for him to judge how far the wing tip is from the fence. You see all of that.\n\nMarshalling is a language between the two of you: a small number of arm movements, each with one meaning. The person who gives them is the signalman. He helps the pilot, but the pilot stays responsible for the airplane until the engine has stopped."
+  },
+  {
+   "type": "text",
+   "heading": "أين تقف؟",
+   "heading_en": "Where do you stand?",
+   "text": "قف أمام الطائرة قليلاً وعلى امتداد طرف جناحها الأيسر، ووجهك نحوها. في 172S يجلس الطيار في المقعد الأيسر، فيراك من جهته بلا عائق، ولا تكون أنت في طريق المروحة.\n\nوالاختبار بسيط: إن رأيت عينَي الطيار فهو يرى إشاراتك. وإن اختفتا فتحرّك حتى تراهما، أو أوقفه.\n\nابدأ بإشارة الاستعداد: ذراعان ممدودتان إلى الأعلى فوق الرأس، والكفّان متقابلتان. معناها: أنا من سيوجّهك.",
+   "text_en": "Stand slightly ahead of the airplane and in line with its left wing tip, facing it. In the 172S the pilot sits in the left seat, so he sees you on his own side with nothing in between, and you are not in the path of the propeller.\n\nThe test is simple: if you see the pilot's eyes, he sees your signals. If they disappear, move until you see them, or stop him.\n\nBegin with the ready signal: both arms stretched up above the head, the palms facing each other. It means: I am the one who will guide you."
+  },
+  {
+   "type": "text",
+   "heading": "يمين من؟",
+   "heading_en": "Whose right?",
+   "text": "أنت والطيار متقابلان، فيمينك في جهة يساره. هنا يقع أخطر خطأ في هذا العمل: موجّه يفكر في «اليسار» فيمد ذراعه اليسرى، فتنعطف الطائرة إلى الجهة المعاكسة.\n\nالقاعدة التي تمنع الخطأ لا تحتاج إلى تفكير في اليمين واليسار: مُدّ ذراعك نحو الجهة التي تريد أن تذهب إليها الطائرة، وبالذراع الأخرى نادِها. لتنعطف إلى يسار الطيار تمتد ذراعك اليمنى إلى الخارج والأسفل، وتشير اليسرى المرفوعة نحو الرأس مرة بعد مرة. ولتنعطف إلى يمينه يحدث العكس تماماً.",
+   "text_en": "You and the pilot face each other, so your right is on his left side. Here lies the most dangerous mistake in this job: a signalman thinks \"left\", stretches out his left arm, and the airplane turns the opposite way.\n\nThe rule that prevents the mistake needs no thinking about left and right: stretch your arm towards the side where you want the airplane to go, and call it with the other arm. For a turn to the pilot's left, your right arm is stretched outward and down, and the raised left arm beckons towards the head again and again. For a turn to his right it is exactly the reverse."
+  },
+  {
+   "type": "steps",
+   "title": "الإشارات الأساسية (بكلماتنا)",
+   "title_en": "The basic signals (in our own words)",
+   "items": [
+    "تقدّم: الساعدان مرفوعان على جانبي الرأس، والكفّان تتحركان نحو الرأس مراراً.",
+    "انعطف إلى يسار الطيار: ذراعك اليمنى ممدودة إلى الخارج والأسفل، واليسرى المرفوعة تنادي.",
+    "انعطف إلى يمين الطيار: ذراعك اليسرى ممدودة إلى الخارج والأسفل، واليمنى المرفوعة تنادي.",
+    "أبطئ: الذراعان ممدودتان على الجانبين إلى الأسفل، وترتفعان وتنخفضان والكفّان نحو الأرض.",
+    "قف: الذراعان متقاطعتان فوق الرأس.",
+    "أطفئ المحرك: كف مبسوطة أمام الحنجرة تتحرك إلى الجانب، والمرفق بارتفاع الكتف، والذراع الأخرى نازلة.",
+    "كل شيء سليم: الذراع اليمنى مرفوعة، واليسرى نازلة."
+   ],
+   "items_en": [
+    "Come ahead: both forearms raised beside the head, the hands moving towards the head repeatedly.",
+    "Turn to the pilot's left: your right arm stretched outward and down, the raised left arm beckoning.",
+    "Turn to the pilot's right: your left arm stretched outward and down, the raised right arm beckoning.",
+    "Slow down: both arms out at the sides and low, moving up and down with the palms towards the ground.",
+    "Stop: the arms crossed above the head.",
+    "Cut the engine: a flat hand in front of the throat moving sideways, the elbow at shoulder height, the other arm down.",
+    "All clear: the right arm raised, the left one down."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "mirror_hands",
+   "caption": "إلى اليسار ما يراه الطيار: الموجّه يواجهه. وإلى اليمين الطائرة من فوق وهي تتبع يديه. راقب الجهة.",
+   "caption_en": "On the left what the pilot sees: the signalman facing him. On the right the airplane from above, following his hands. Watch the side.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "الموجّه أمام طرف الجناح الأيسر. ذراعان فوق الرأس وكفّان متقابلتان: أنا من سيوجّهك.",
+     "text_en": "The signalman ahead of the left wing tip. Arms above the head, palms facing each other: I will guide you."
+    },
+    {
+     "at": 0.13,
+     "show": 0.23,
+     "text": "تقدّم: الساعدان قرب الرأس والكفّان تناديان. الطائرة تسير إلى الأمام.",
+     "text_en": "Come ahead: the forearms beside the head and the hands beckoning. The airplane rolls forward."
+    },
+    {
+     "at": 0.28,
+     "show": 0.37,
+     "text": "ذراع الموجّه اليمنى تشير، واليسرى تنادي. الطائرة تنعطف إلى يسار الطيار، نحو الذراع الممدودة.",
+     "text_en": "The signalman's right arm points and his left one beckons. The airplane turns to the pilot's left, towards the stretched arm."
+    },
+    {
+     "at": 0.44,
+     "show": 0.53,
+     "text": "الآن بالعكس: ذراعه اليسرى تشير واليمنى تنادي. الطائرة تنعطف إلى يمين الطيار.",
+     "text_en": "Now the reverse: his left arm points and his right one beckons. The airplane turns to the pilot's right."
+    },
+    {
+     "at": 0.6,
+     "show": 0.69,
+     "text": "أبطئ: ذراعان على الجانبين ترتفعان وتنخفضان. الطائرة ما زالت تسير، لكن أبطأ.",
+     "text_en": "Slow down: arms at the sides, moving up and down. The airplane is still rolling, but slower."
+    },
+    {
+     "at": 0.74,
+     "show": 0.83,
+     "text": "قف: الذراعان متقاطعتان فوق الرأس. الطائرة واقفة والمروحة ما زالت تدور.",
+     "text_en": "Stop: the arms crossed above the head. The airplane stands still and the propeller is still turning."
+    },
+    {
+     "at": 0.87,
+     "show": 0.96,
+     "text": "أطفئ المحرك: كف أمام الحنجرة تتحرك إلى الجانب. ولا أحد يقترب حتى تتوقف المروحة.",
+     "text_en": "Cut the engine: a hand in front of the throat moves sideways. No one comes near until the propeller has stopped."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في الكتب فرق يجب أن تعرفه",
+   "heading_en": "A difference between the books that you must know",
+   "text": "دليل AIM يرسم الذراعين المتقاطعتين فوق الرأس ويسميهما «قف». أما كتابا FAA للصيانة ولتعليم الطيران فيسميان هذا الشكل «توقف طارئ»، ويرسمان «قف» العادية بذراعين مرفوعتين وساعدين عموديين وكفّين مفتوحتين. وتتفق هذه الكتب كلها على أن الليل له شكل واحد: عصوان مضيئتان متقاطعتان.\n\nالشكل المتقاطع مفهوم في كل هذه الكتب على أنه توقف، فهو الأوضح حين تشك. والأهم من اختيار المجموعة أن يتفق عليها كل من يعمل في المكان، وقد تختلف من مكان إلى آخر.",
+   "text_en": "The AIM draws the arms crossed above the head and calls it \"Stop\". The FAA handbooks for maintenance and for flight instruction call this shape \"Emergency stop\", and draw the ordinary \"Stop\" with raised arms, vertical forearms and open palms. All these books agree that at night there is one shape: two lighted wands, crossed.\n\nThe crossed shape is understood as a stop in all these books, so it is the clearest when you are in doubt. More important than which set is chosen is that everyone who works at the place agrees on it, and it can differ from one place to another."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "حين تشك: قف وابدأ من جديد",
+   "title_en": "When in doubt: stop and begin again",
+   "text": "إن لم يتبع الطيار إشارتك، أو اختلطت عليك الجهة، أو دخل شخص بينكما، فأعطِ «قف» ثم ابدأ السلسلة من أولها.\n\nبالغ في الحركة، وأبعد يديك إحداهما عن الأخرى. انظر خلفك مراراً وأنت تمشي إلى الوراء: مروحة أخرى أو حاجز عجلة أو حبل ربط. ولا يقترب أحد بحواجز العجلات حتى تتوقف المروحة تماماً (الدرس E171).",
+   "text_en": "If the pilot does not follow your signal, or you are confused about the side, or someone walks between you, give \"stop\" and then begin the series again.\n\nExaggerate the movement, and keep your hands well apart. Look behind you often while you walk backward: another propeller, a wheel chock or a tie-down rope. And no one comes near with the wheel chocks until the propeller has stopped completely (lesson E171)."
+  },
+  {
+   "type": "cockpit",
+   "label": "أين تصل إشارتك «أطفئ المحرك»؟ الطيار يسحب ذراع الخليط إلى آخره",
+   "label_en": "Where your signal \"cut the engine\" arrives: the pilot pulls the mixture control all the way out",
+   "panel": "nxi",
+   "hotspots": [
+    "mixture",
+    "throttle",
+    "parking_brake"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ما لا يراه الطيار من مقعده",
+   "label_en": "Show on the airplane: what the pilot does not see from his seat",
+   "parts": [
+    "propeller",
+    "nose_wheel_tire",
+    "main_wheel_tire",
+    "elevator"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "تريد أن تنعطف 172S نحو الموقف الذي على يسار الطيار. أي ذراع تمدها إلى الخارج؟",
+   "q_en": "You want a 172S to turn towards the parking spot on the pilot's left. Which arm do you stretch outward?",
+   "a_ar": "ذراعك اليمنى، لأنك تواجهه فيمينك في جهة يساره. واليسرى المرفوعة تنادي. وللتأكد: الذراع الممدودة تشير إلى الموقف نفسه.",
+   "a_en": "Your right arm, because you face him and your right is on his left side. The raised left arm beckons. To check yourself: the stretched arm points at the parking spot itself."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: الوقوف أمام الأنف مباشرة. وحركة صغيرة قرب الصدر لا تُرى. وعكس اليمين واليسار. والمشي إلى الخلف بلا نظر. ومتابعة التوجيه بعد أن اختفت عينا الطيار.\n\nوالخلاصة: قف أمام طرف الجناح الأيسر حيث ترى عينيه. ارفع ذراعيك لتقول «أنا الموجّه». مُدّ ذراعك إلى حيث تريد الطائرة ونادِ بالأخرى. وحين تشك فالذراعان متقاطعتان فوق الرأس. ومساعدتك لا تنقل المسؤولية عن الطيار.",
+   "text_en": "Mistakes that keep coming back: standing right in front of the nose. A small movement near the chest that cannot be seen. Reversing right and left. Walking backward without looking. Going on with the guidance after the pilot's eyes have disappeared.\n\nIn short: stand ahead of the left wing tip where you see his eyes. Raise your arms to say \"I am the signalman\". Stretch your arm to where you want the airplane, and call with the other. When in doubt, arms crossed above the head. And your help does not take the responsibility away from the pilot."
+  }
+ ],
+ "key_terms": [
+  "marshalling",
+  "signalman",
+  "wheel_chock",
+  "mixture"
+ ],
+ "facts_used": [],
+ "parts": [
+  "propeller",
+  "nose_wheel_tire",
+  "main_wheel_tire",
+  "elevator"
+ ],
+ "cockpit": [
+  "mixture",
+  "throttle",
+  "parking_brake"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين يقف الموجّه لطائرة 172S؟",
+   "q_en": "Where does the signalman of a 172S stand?",
+   "choices_ar": [
+    "أمام الأنف مباشرة وقريباً منه",
+    "خلف الجناح الأيمن",
+    "أمام الطائرة قليلاً على امتداد طرف الجناح الأيسر، حيث يرى عيني الطيار",
+    "تحت الجناح الأيسر"
+   ],
+   "choices_en": [
+    "Right in front of the nose and close to it",
+    "Behind the right wing",
+    "Slightly ahead of the airplane in line with the left wing tip, where he sees the pilot's eyes",
+    "Under the left wing"
+   ],
+   "answer": 2,
+   "explain_ar": "هناك يراه الطيار من مقعده الأيسر، وهو بعيد عن مسار المروحة.",
+   "explain_en": "There the pilot sees him from the left seat, and he is away from the path of the propeller."
+  },
+  {
+   "q_ar": "تنظر من مقعد الطيار فترى الموجّه وذراعه التي في جهة يسارك ممدودة إلى الأسفل، والأخرى تنادي. ماذا تفعل؟",
+   "q_en": "You look from the pilot's seat and see the signalman with the arm on your left side stretched down, and the other one beckoning. What do you do?",
+   "choices_ar": [
+    "أنعطف إلى يساري",
+    "أنعطف إلى يميني",
+    "أتوقف فوراً",
+    "أطفئ المحرك"
+   ],
+   "choices_en": [
+    "I turn to my left",
+    "I turn to my right",
+    "I stop at once",
+    "I cut the engine"
+   ],
+   "answer": 0,
+   "explain_ar": "الذراع الممدودة تشير إلى جهة الانعطاف. وهي ذراع الموجّه اليمنى، لأنه يواجهك.",
+   "explain_en": "The stretched arm points to the side of the turn. It is the signalman's right arm, because he faces you."
+  },
+  {
+   "q_ar": "ما معنى الذراعين الممدودتين إلى الجانبين والأسفل وهما ترتفعان وتنخفضان؟",
+   "q_en": "What do arms stretched out at the sides and low, moving up and down, mean?",
+   "choices_ar": [
+    "تقدّم",
+    "ضع حواجز العجلات",
+    "كل شيء سليم",
+    "أبطئ"
+   ],
+   "choices_en": [
+    "Come ahead",
+    "Insert the chocks",
+    "All clear",
+    "Slow down"
+   ],
+   "answer": 3,
+   "explain_ar": "كأنك تضغط السرعة إلى الأسفل بكفّيك. وتقدّم تكون بالساعدين قرب الرأس.",
+   "explain_en": "It is as if your palms press the speed down. Come ahead is given with the forearms beside the head."
+  },
+  {
+   "q_ar": "توجّه طائرة ليلاً بعصوين مضيئتين. كيف تقول «قف»؟",
+   "q_en": "You guide an airplane at night with two lighted wands. How do you say \"stop\"?",
+   "choices_ar": [
+    "أطفئ العصوين",
+    "أقاطع العصوين فوق رأسي وأمامه",
+    "ألوّح بعصا واحدة إلى الجانب",
+    "أخفض العصوين إلى جانبيّ"
+   ],
+   "choices_en": [
+    "I switch the wands off",
+    "I cross the wands above and in front of my head",
+    "I wave one wand to the side",
+    "I lower the wands to my sides"
+   ],
+   "answer": 1,
+   "explain_ar": "الإشارات في الليل كالنهار، إلا أن التوقف له شكل واحد: العصوان المتقاطعتان.",
+   "explain_en": "The signals at night are those of the day, except that the stop has one shape only: the crossed wands."
+  },
+  {
+   "q_ar": "الطيار ينعطف عكس ما أشرت. ما أول ما تفعل؟",
+   "q_en": "The pilot turns the opposite way to your signal. What do you do first?",
+   "choices_ar": [
+    "أعيد الإشارة نفسها أسرع",
+    "أمشي نحوه لأكلمه",
+    "أعطي «قف» ثم أبدأ من جديد",
+    "أبدّل الذراعين وأتركه يكمل"
+   ],
+   "choices_en": [
+    "I repeat the same signal faster",
+    "I walk towards him to talk to him",
+    "I give \"stop\", then begin again",
+    "I swap my arms and let him go on"
+   ],
+   "answer": 2,
+   "explain_ar": "عند أي شك توقف الطائرة أولاً. ثم تأكد من الجهة وابدأ السلسلة من أولها.",
+   "explain_en": "At any doubt the airplane stops first. Then make sure of the side and begin the series again."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "Paragraph 4-3-26, Figures 4-3-11 to 4-3-24, p. 4-3-38 to 4-3-44 (signalman's position; all clear, straight ahead, left turn, right turn, slow down, cut engines, night operation, stop)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-20 (position, clear signals, stop and begin again, night stop), p. 1-21, Figure 1-23, and p. 1-22, Figure 1-24 (standard signals), p. 1-24, Figure 1-26 (wands)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-15, Figure 2-13 (same set of signals), p. 2-17 (chocks and the propeller)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-23 (securing the airplane: the mixture control stops the engine)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الشكل المتقاطع فوق الرأس مفهوم على أنه توقف في كل هذه الكتب.",
+   "reason": "AIM Figure 4-3-24 names it Stop; GEN Figure 1-24 and AFH Figure 2-13 name it Emergency stop and draw another shape for the ordinary Stop. The reviewer should confirm which set the lesson should prefer."
+  },
+  {
+   "claim_ar": "المجموعة قد تختلف من مكان إلى آخر.",
+   "reason": "GEN p. 1-20 names other sets of signals (ICAO, armed forces). Those documents were not opened here."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

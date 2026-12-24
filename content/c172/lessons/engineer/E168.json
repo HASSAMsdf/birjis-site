@@ -1,0 +1,323 @@
+{
+ "id": "E168",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 168,
+ "title_ar": "أصناف الحرائق ومطافئها",
+ "title_en": "Fire extinguisher classes",
+ "ata": [
+  "26"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يحدد صنف الحريق من الشيء الذي يحترق.",
+  "أن يشرح كيف يطفئ كل عامل النار: التبريد، أو حجب الأكسجين، أو قطع الاحتراق.",
+  "أن يتوقع ما يفعله العامل الخطأ في كل صنف.",
+  "أن يقرأ علامات المطفأة، ومنها علامة مطفأة مقصورة 172S.",
+  "أن يستعمل المطفأة بالترتيب الصحيح ويعرف متى يبتعد."
+ ],
+ "objectives_en": [
+  "Tell the class of a fire from the thing that is burning.",
+  "Explain how each agent puts a fire out: by cooling, by keeping the oxygen away, or by breaking up the burning.",
+  "Predict what the wrong agent does to each class.",
+  "Read the marks on an extinguisher, including those of the 172S cabin extinguisher.",
+  "Use the extinguisher in the right order and know when to move away."
+ ],
+ "summary_ar": "أصناف الحرائق الأربعة وما يطفئ كلاً منها، ولماذا ينشر الماء حريق الوقود، وكيف تقرأ علامة المطفأة وتستعملها على الساحة وفي مقصورة 172S.",
+ "summary_en": "The four classes of fire and what puts each one out, why water spreads a fuel fire, and how to read the mark on an extinguisher and use it on the ramp and in the 172S cabin.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "المطفأة القريبة ليست دائماً المطفأة الصحيحة",
+   "heading_en": "The nearest extinguisher is not always the right one",
+   "text": "وعاء تحت محرك سيسنا 172 فيه وقود صُرّف قبل دقائق. شرارة، ثم لهب. على الجدار القريب مطفأتان، وأنت تملك ثواني لتختار. إن أخذت مطفأة الماء فستجعل الحريق أكبر بيدك.\n\nالدرس E027 ذكر أصناف الحرائق باختصار، والدرس E099 علّمك فحص مطفأة المقصورة وتثبيتها. هنا نسأل السؤال الذي بينهما: ماذا يحترق، وأي مطفأة (Fire extinguisher, ATA 26) تصلح له، وماذا يحدث إن أخطأت؟",
+   "text_en": "A pan under the engine of a Cessna 172 holds fuel drained a few minutes ago. A spark, then a flame. Two extinguishers hang on the wall nearby, and you have seconds to choose. If you take the water one, you will make the fire bigger with your own hand.\n\nLesson E027 mentioned the classes of fire in brief, and lesson E099 taught you how to inspect and secure the cabin extinguisher. Here we ask the question between the two: what is burning, which extinguisher suits it, and what happens if you get it wrong?"
+  },
+  {
+   "type": "text",
+   "heading": "الصنف هو ما يحترق",
+   "heading_en": "The class is what is burning",
+   "text": "النار تحتاج ثلاثة أشياء: وقوداً وحرارة وأكسجيناً. أزل واحداً منها فتنطفئ. لكن الطريق إلى إزالته يتغيّر مع المادة، ولذلك قُسمت الحرائق أصنافاً. هذا تقسيم كتابَي FAA:\n\nالصنف A: مواد عادية تحترق، كالخشب والورق والقماش والمطاط.\n\nالصنف B: سوائل قابلة للاشتعال، كالبنزين والزيت والشحم والمذيبات والدهان.\n\nالصنف C: أجهزة وأسلاك كهربائية ما زالت الكهرباء فيها.\n\nالصنف D: معادن تحترق، كالمغنيسيوم. تراه في الورشة، وفي عجلات بعض الطائرات ومكابحها، ومع لحام خاطئ.\n\nالحروف تختلف بين معايير البلدان، فاقرأ الرسم والكلمة على المطفأة نفسها، لا الحرف وحده.",
+   "text_en": "A fire needs three things: fuel, heat and oxygen. Take one of them away and it goes out. But the way to take it away changes with the material, and that is why fires are divided into classes. This is the division in the two FAA handbooks:\n\nClass A: ordinary materials that burn, such as wood, paper, cloth and rubber.\n\nClass B: flammable liquids, such as gasoline, oil, grease, solvents and paint.\n\nClass C: electrical equipment and wires that still have electricity in them.\n\nClass D: metals that burn, such as magnesium. You meet it in the shop, in the wheels and brakes of some aircraft, and with improper welding.\n\nThe letters differ between the standards of different countries, so read the picture and the word on the extinguisher itself, not the letter alone."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يكبر حريق الوقود بالماء؟",
+   "heading_en": "Why does a fuel fire grow with water?",
+   "text": "الماء أفضل ما يُستعمل للصنف A: يبرّد المادة ويبللها فلا تعود تشتعل. لكن الوقود والزيت أخف من الماء. اسكب ماءً في وعاء وقود مشتعل فينزل الماء إلى القاع، ويرتفع الوقود فوقه وهو يحترق، ثم يفيض من الحافة ويجري على الأرض نحو العجلة.\n\nحريق السوائل يُطفأ من فوق: عامل إطفاء (Extinguishing agent, ATA 26) يغطي السطح فيبعد الأكسجين عنه، أو يوقف تفاعل الاحتراق نفسه.",
+   "text_en": "Water is the best thing for class A: it cools the material and soaks it, so it does not catch fire again. But fuel and oil are lighter than water. Pour water into a pan of burning fuel, and the water sinks to the bottom, the fuel rises on top of it while it burns, then flows over the rim and runs along the ground towards the wheel.\n\nA liquid fire is put out from above: an extinguishing agent covers the surface and keeps the oxygen away from it, or stops the chemical reaction of burning itself."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "pan_fire",
+   "caption": "حريق وقود في وعاء عند أنف 172S: مرة بالماء، ومرة بعامل يصلح للصنف B. الوعاء مقطوع ومكبّر.",
+   "caption_en": "A fuel fire in a pan at the nose of a 172S: once with water, once with an agent for class B. The pan is cut open and enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "وقود يحترق في وعاء. ما يحترق سائل، فالصنف B: ابحث عن المربع.",
+     "text_en": "Fuel is burning in a pan. What burns is a liquid, so it is class B: look for the square."
+    },
+    {
+     "at": 0.14,
+     "show": 0.28,
+     "text": "ماء على الوقود. الماء أثقل فينزل إلى القاع، والوقود المشتعل يرتفع فوقه.",
+     "text_en": "Water on the fuel. Water is heavier, so it sinks to the bottom, and the burning fuel rises on top of it."
+    },
+    {
+     "at": 0.32,
+     "show": 0.44,
+     "text": "فاض الوقود المشتعل وجرى على الأرض حتى العجلة الأمامية. صار حريق الوعاء حريق طائرة.",
+     "text_en": "The burning fuel flowed over and ran along the ground to the nosewheel. A pan fire has become an airplane fire."
+    },
+    {
+     "at": 0.48,
+     "show": 0.6,
+     "text": "نعيد المشهد بمطفأة علامتها B. الفوهة إلى قاعدة اللهب عند الحافة القريبة، لا إلى أعلاه.",
+     "text_en": "We replay the scene with an extinguisher marked B. The nozzle points at the base of the flame at the near edge, not at its top."
+    },
+    {
+     "at": 0.64,
+     "show": 0.78,
+     "text": "تتقدم الفوهة من جانب إلى جانب. العامل يغطي السطح، والوقود باقٍ لكن بلا أكسجين.",
+     "text_en": "The nozzle advances from side to side. The agent covers the surface: the fuel is still there, but without oxygen."
+    },
+    {
+     "at": 0.84,
+     "show": 0.96,
+     "text": "ومطفأة مقصورة 172S كما يصفها دليلها: B وC، للسوائل والكهرباء. لا تصلح للمعادن.",
+     "text_en": "And the 172S cabin extinguisher as its manual describes it: B and C, for liquids and electricity. It is not for metals."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كل عامل وما لا يصلح له",
+   "heading_en": "Each agent, and what it does not suit",
+   "text": "الماء: للصنف A فقط. في C قد يصعقك، لأن الكهرباء ما زالت في الأسلاك، وقد تبقى شحنة في المكثفات بعد فصلها.\n\nثاني أكسيد الكربون (Carbon dioxide): للصنفين B وC. يحل محل الهواء فوق اللهب. لا يترك أثراً، لكن أجزاء المطفأة تبرد حتى تؤذي الجلد، وفي مكان مغلق يحرمك أنت أيضاً من الأكسجين. لذلك لا يُنصح به داخل المقصورة.\n\nالبودرة الكيميائية الجافة (Dry chemical): للصنفين B وC، وأنواع منها للصنف A أيضاً. تطفئ جيداً، لكن غبارها يفسد الأجهزة الإلكترونية ويصعب تنظيفه، وقد يحجب الرؤية في المقصورة. لذلك لا تناسبها هي أيضاً.\n\nالهالون (Halon) وبدائله: للصنفين B وC أساساً. لا يترك أثراً ولا يوصل الكهرباء. إنتاجه مقيّد لأنه يضر الأوزون.\n\nالمسحوق الجاف الخاص بالمعادن (Dry powder): للصنف D. وهنا أشد الأخطاء خطراً: الماء أو ثاني أكسيد الكربون على معدن مشتعل يبرّده فجأة فيتناثر بعنف، والهالون قد يتفاعل معه.",
+   "text_en": "Water: class A only. On class C it can give you an electric shock, because there is still electricity in the wires, and a charge may stay in the capacitors after they are switched off.\n\nCarbon dioxide: classes B and C. It takes the place of the air above the flame. It leaves nothing behind, but parts of the extinguisher become cold enough to injure the skin, and in a closed space it deprives you of oxygen too. That is why it is not recommended inside the cabin.\n\nDry chemical: classes B and C, and some types for class A as well. It puts fires out well, but its dust harms electronic equipment, is hard to clean up and may block the view in the cabin. So it does not suit the cabin either.\n\nHalon and its replacements: mainly classes B and C. It leaves nothing behind and does not conduct electricity. Its production is restricted because it harms the ozone layer.\n\nDry powder made for metals: class D. The most dangerous mistakes are here: water or carbon dioxide on a burning metal cools it so suddenly that it flies apart violently, and halon may react with it."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "علامة مطفأة 172S",
+   "title_en": "The mark on the 172S extinguisher",
+   "text": "دليل المعلومات لطائرة 172S يذكر أن مطفأة المقصورة من نوع Halon 1211، وأن تصنيفها 5-B:C. الحرفان يقولان إنها للسوائل المشتعلة وللكهرباء، وهما ما يُتوقع قرب الطيار. لا ترى فيها A، فهي أضعف على القماش والورق، لكنها تبقى أداتك في المقصورة: دليل الطائرة يطلب استعمالها لأي حريق فيها. ولا ترى D، والمعادن المشتعلة ليست لها أبداً.\n\nاقرأ لوحة المطفأة في طائرتك أنت، فقد تكون استُبدلت بنوع آخر. وبعد أن تنطفئ النار هوِّ المقصورة، كما في الدرس P096.",
+   "text_en": "The 172S information manual says that the cabin extinguisher is of the Halon 1211 type and that its rating is 5-B:C. The two letters say that it is for burning liquids and for electricity, which is what you would expect near the pilot. You see no A in it, so it is weaker on cloth and paper, but it is still your tool in the cabin: the airplane's manual asks for it in any cabin fire. And you see no D: burning metals are never its job.\n\nRead the label of the extinguisher in your own airplane, because it may have been replaced by another type. And after the fire is out, ventilate the cabin, as in lesson P096."
+  },
+  {
+   "type": "steps",
+   "title": "استعمال المطفأة، بالترتيب (بكلماتنا)",
+   "title_en": "Using the extinguisher, in order (in our own words)",
+   "items": [
+    "نادِ ليعرف غيرك بالحريق، واقطع ما يغذيه إن استطعت بأمان: الوقود أو الكهرباء.",
+    "اقرأ العلامة: هل فيها صنف هذا الحريق؟ إن لم يكن فلا تستعملها.",
+    "اسحب المسمار، وقف على البعد الذي تذكره لوحة المطفأة.",
+    "وجّه الفوهة إلى قاعدة اللهب عند الحافة القريبة منك، لا إلى أعلاه.",
+    "اضغط الذراع وحرّك الفوهة من جانب إلى جانب، وتقدّم مع تراجع النار.",
+    "راقب المكان بعد الانطفاء، فالسطح الساخن قد يشتعل ثانية. وسلّم المطفأة لتُعاد تعبئتها ولو استُعملت قليلاً."
+   ],
+   "items_en": [
+    "Call out so that others know about the fire, and cut off what feeds it if you can do so safely: the fuel or the electricity.",
+    "Read the mark: does it show the class of this fire? If not, do not use it.",
+    "Pull the pin, and stand at the distance that the extinguisher's label gives.",
+    "Aim the nozzle at the base of the flame at the edge nearest you, not at its top.",
+    "Squeeze the lever and sweep the nozzle from side to side, and move forward as the fire draws back.",
+    "Watch the place after the fire is out, because a hot surface may catch fire again. And hand in the extinguisher to be refilled, even if it was used only a little."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: مطفأة المقصورة، والمواضع التي يُتوقع فيها حريق سائل أو كهرباء",
+   "label_en": "Show on the airplane: the cabin extinguisher, and the places where a liquid or electrical fire can be expected",
+   "parts": [
+    "fire_extinguisher",
+    "engine_io360",
+    "fuel_strainer",
+    "battery",
+    "disc_brake"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "على الساحة وفي الحظيرة",
+   "heading_en": "On the ramp and in the hangar",
+   "text": "عند تشغيل المحرك يقف شخص ومعه مطفأة ثاني أكسيد الكربون بعيداً عن المروحة، حيث يراه الطيار. مهمته أن يراقب ويُعلم الطيار. وإن اشتعل نظام السحب يستمر الطيار في التدوير كما في الدرس P096. فإن لم يشتغل المحرك وبقيت النار، يتوقف الطيار عن المحاولة، ثم يطفئها هذا الشخص.\n\nوفي الحظيرة يُعلّق فوق كل مطفأة رسم صنفها. المثلث للصنف A، والمربع للصنف B، والدائرة للصنف C، والنجمة للصنف D. تأكد أن المطفأة المعلقة هي فعلاً النوع المرسوم فوقها، فقد يعيد أحدهم مطفأة أخرى إلى المكان نفسه.",
+   "text_en": "When an engine is started, a person stands by with a carbon dioxide extinguisher, clear of the propeller and where the pilot sees him. His job is to watch and to inform the pilot. If the induction system catches fire, the pilot continues cranking, as in lesson P096. If the engine does not start and the fire goes on, the pilot stops trying, and then this person puts it out.\n\nIn the hangar, a picture of its class hangs above each extinguisher. The triangle is for class A, the square for class B, the circle for class C and the star for class D. Make sure that the extinguisher hanging there really is the type drawn above it, because someone may have put another one back in the same place."
+  },
+  {
+   "type": "check",
+   "q_ar": "دخان يخرج من جهاز في ورشة الإلكترونيات، والجهاز ما زال موصولاً بالكهرباء. ما الصنف؟ وماذا يتغيّر إن فصلت الكهرباء؟",
+   "q_en": "Smoke comes from a unit in the avionics shop, and it is still connected to the electricity. What class is it? And what changes if you cut the power?",
+   "a_ar": "صنف C ما دامت الكهرباء فيه، فلا ماء. بعد فصلها يزول ما يغذي الحرارة، ويبقى ما يحترق من بلاستيك وعازل، لكن الحذر يبقى لأن المكثفات قد تحتفظ بشحنة. ومطفأة علامتها C تبقى الخيار الأسلم.",
+   "a_en": "Class C as long as there is electricity in it, so no water. Once it is cut, what feeds the heat is gone and what remains burning is plastic and insulation, but take care, because the capacitors may hold a charge. An extinguisher marked C remains the safer choice."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: أخذ أقرب مطفأة قبل قراءة علامتها. وتوجيه الفوهة إلى رأس اللهب. والماء على وقود أو كهرباء. واستعمال ثاني أكسيد الكربون في مكان مغلق بلا تهوية. وإعادة مطفأة استُعملت «قليلاً» إلى مكانها.\n\nوالخلاصة: اسأل أولاً ماذا يحترق. الماء للمواد العادية، والتغطية للسوائل، وعامل لا يوصل الكهرباء للأجهزة، ومسحوق خاص للمعادن. ثم اقرأ العلامة، وصوّب إلى القاعدة، وامسح من جانب إلى جانب. وإن كبر الحريق عن مطفأتك فابتعد واترك الأمر لفريق الإطفاء.",
+   "text_en": "Mistakes that keep coming back: taking the nearest extinguisher before reading its mark. Aiming the nozzle at the top of the flame. Water on fuel or on electricity. Using carbon dioxide in a closed space without ventilation. Putting an extinguisher that was used \"a little\" back in its place.\n\nIn short: ask first what is burning. Water for ordinary materials, covering for liquids, an agent that does not conduct electricity for equipment, a special powder for metals. Then read the mark, aim at the base, and sweep from side to side. And if the fire grows beyond your extinguisher, move away and leave it to the fire crew."
+  }
+ ],
+ "key_terms": [
+  "fire_extinguisher",
+  "extinguishing_agent",
+  "fire_class",
+  "carbon_dioxide_ext",
+  "dry_chemical",
+  "halon",
+  "dry_powder"
+ ],
+ "facts_used": [],
+ "parts": [
+  "fire_extinguisher",
+  "engine_io360",
+  "fuel_strainer",
+  "battery",
+  "disc_brake"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "وعاء زيت يحترق في الحظيرة. ما صنف الحريق؟",
+   "q_en": "A pan of oil is burning in the hangar. What class is the fire?",
+   "choices_ar": [
+    "الصنف A",
+    "الصنف B",
+    "الصنف C",
+    "الصنف D"
+   ],
+   "choices_en": [
+    "Class A",
+    "Class B",
+    "Class C",
+    "Class D"
+   ],
+   "answer": 1,
+   "explain_ar": "الزيت والوقود والشحم والمذيبات سوائل قابلة للاشتعال، وهي الصنف B.",
+   "explain_en": "Oil, fuel, grease and solvents are flammable liquids, and those are class B."
+  },
+  {
+   "q_ar": "ماذا يفعل الماء بوقود يحترق في وعاء؟",
+   "q_en": "What does water do to fuel burning in a pan?",
+   "choices_ar": [
+    "يختلط به فيخففه",
+    "يبرّده فينطفئ فوراً",
+    "ينزل تحته فيرفعه حتى يفيض وهو يحترق",
+    "يتبخر قبل أن يصل إليه"
+   ],
+   "choices_en": [
+    "It mixes with it and dilutes it",
+    "It cools it and it goes out at once",
+    "It sinks beneath it and lifts it until it flows over while burning",
+    "It evaporates before it reaches it"
+   ],
+   "answer": 2,
+   "explain_ar": "الوقود أخف من الماء فيطفو فوقه، ومع ارتفاع المستوى يفيض الوقود المشتعل وينتشر.",
+   "explain_en": "Fuel is lighter than water and floats on it, and as the level rises the burning fuel flows over and spreads."
+  },
+  {
+   "q_ar": "لماذا لا يُستعمل الماء على جهاز كهربائي موصول؟",
+   "q_en": "Why is water not used on electrical equipment that is connected?",
+   "choices_ar": [
+    "لأنه قد يصعق من يمسك المطفأة",
+    "لأن الماء يحترق مع النحاس",
+    "لأن الجهاز لا يحتوي أكسجيناً",
+    "لأنه يزيد تيار البطارية"
+   ],
+   "choices_en": [
+    "Because it can give an electric shock to the person holding the extinguisher",
+    "Because water burns with copper",
+    "Because the equipment holds no oxygen",
+    "Because it raises the battery current"
+   ],
+   "answer": 0,
+   "explain_ar": "الماء طريق للكهرباء إلى يدك. افصل الكهرباء أولاً، واستعمل عاملاً لا يوصلها.",
+   "explain_en": "Water is a path for electricity to your hand. Cut the power first, and use an agent that does not conduct it."
+  },
+  {
+   "q_ar": "على مطفأة العلامة B:C. أين لا تصلح؟",
+   "q_en": "An extinguisher is marked B:C. Where is it not suitable?",
+   "choices_ar": [
+    "بنزين منسكب يحترق",
+    "سلك موصول يحترق خلف اللوحة",
+    "شحم يحترق على محور عجلة",
+    "خراطة مغنيسيوم تحترق في الورشة"
+   ],
+   "choices_en": [
+    "Spilled gasoline on fire",
+    "A live wire burning behind the panel",
+    "Burning grease on a wheel axle",
+    "Magnesium chips burning in the shop"
+   ],
+   "answer": 3,
+   "explain_ar": "المعادن صنف D وتحتاج مسحوقاً خاصاً. وعوامل B وC قد تجعل المعدن المشتعل يتناثر أو يتفاعل بعنف.",
+   "explain_en": "Metals are class D and need a special powder. The agents for B and C may make burning metal fly apart or react violently."
+  },
+  {
+   "q_ar": "إلى أين توجّه الفوهة أولاً؟",
+   "q_en": "Where do you aim the nozzle first?",
+   "choices_ar": [
+    "إلى رأس اللهب لأنه الأسخن",
+    "إلى قاعدة اللهب عند الحافة القريبة",
+    "إلى الدخان",
+    "إلى الحافة البعيدة"
+   ],
+   "choices_en": [
+    "At the top of the flame because it is the hottest",
+    "At the base of the flame at the near edge",
+    "At the smoke",
+    "At the far edge"
+   ],
+   "answer": 1,
+   "explain_ar": "القاعدة هي مكان المادة المحترقة. ابدأ من الحافة القريبة وامسح من جانب إلى جانب وأنت تتقدم.",
+   "explain_en": "The base is where the burning material is. Start at the near edge and sweep from side to side as you move forward."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-5 (three requirements for fire, classes A to D, water and carbon dioxide), p. 1-6 (halons, dry powder), p. 1-7 (Figure 1-5, inspection), p. 1-8 (markings, how to use), p. 1-9 (Figures 1-7 and 1-8), p. 1-11 and 1-14 (fire guard at engine start)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 17, p. 17-1 (classes A to D) and p. 17-9 and 17-10 (agents, which class each suits, agents unsuitable in a cabin)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cabin Fire Extinguisher, p. 7-71 and 7-72 (type, rating, use, ventilation); Section 3, Cabin Fire, p. 3-11 (the extinguisher is used in any cabin fire)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Cabin Fire Extinguisher, p. 7-49"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الهالون لا يُستعمل على حريق المعادن.",
+   "reason": "The two handbooks disagree. GEN p. 1-6 says halogenated extinguishers can be used on class A and D fires but are less effective; AF p. 17-9 says not to use halons on a class D fire because they may react vigorously with the burning metal, and GEN's own Figures 1-5 and 1-7 show them for B and C only. The safer statement is used here."
+  },
+  {
+   "claim_ar": "ثاني أكسيد الكربون للصنفين B وC.",
+   "reason": "GEN p. 1-5 names classes A, B and C for it in the text, but its Figures 1-5 and 1-7 and AF p. 17-10 give B and C only. The figures and the AF text are followed."
+  },
+  {
+   "claim_ar": "مناداة الآخرين والابتعاد إذا كبر الحريق عن المطفأة.",
+   "reason": "Common fire safety practice; no page of the library opened that prescribes it in these words. To be confirmed by the reviewer."
+  },
+  {
+   "claim_ar": "الحروف تختلف بين معايير البلدان.",
+   "reason": "No page of the library opened says it; the same sentence stands in lesson E027. The letters used here are those of the FAA handbooks (GEN p. 1-5, AF p. 17-1). To be confirmed by the reviewer."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
