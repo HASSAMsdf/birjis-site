@@ -1,0 +1,97 @@
+{
+ "id": "strainer_screen",
+ "no": 301,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "شبكة مصفاة الوقود",
+ "name_en": "Fuel strainer screen",
+ "function_ar": "شبكة دقيقة داخل كأس المصفاة، يصعد الوقود عبرها فتبقى الشوائب خارجها.",
+ "function_en": "A fine screen inside the strainer bowl; fuel goes up through it and the dirt stays outside.",
+ "description_ar": "شبكة مصفاة الوقود (Fuel strainer screen, ATA 28) آخر حاجز كبير قبل مضخة المحرك وأجزاء الحقن الدقيقة. وهي أسطوانة من شبكة معدنية تقف تحت مخرج الرأس، والوقود يأتيها من حولها ويصعد من داخلها. ولهذا الاتجاه فائدة: ما لا يمر من الفتحات يسقط في الكأس بفعل وزنه بدل أن يتجمع على الشبكة. وهي أدق من مصفاة مخرج الخزان، فتلك تحجز القطع الكبيرة وهذه تحجز ما تبعها. والماء لا تحجزه الشبكة حجزاً أكيداً، وإنما يستقر في القاع لأنه أثقل. وإذا امتلأت الشبكة بالأوساخ قل مرور الوقود، وأول ما يظهر ذلك حين يطلب المحرك وقوداً كثيراً، أي عند القدرة العالية. وما يوجد عليها دليل يُحفظ: قشرة معدن تدل على جزء يتآكل قبلها، وقطعة مطاط تدل على خرطوم أو مانع. مثال من الهنجر: في فحص دوري يجد الفني على الشبكة خيوطاً سوداء، فيفحص الخراطيم والموانع التي قبلها ولا يكتفي بغسلها.",
+ "description_en": "The fuel strainer screen (ATA 28) is the last large barrier before the engine's pump and the fine parts of the injection. It is a cylinder of metal mesh that stands under the head's outlet; the fuel comes to it from all round and goes up from its inside. This direction has a benefit: what cannot pass through the openings falls into the bowl by its own weight instead of collecting on the screen. It is finer than the tank outlet screen: that one holds back the large pieces and this one holds back what followed them. The screen does not surely hold back water, which settles at the bottom because it is heavier. If the screen fills with dirt, less fuel passes, and this first shows when the engine asks for a lot of fuel, that is, at high power. What is found on it is evidence to keep: a flake of metal points to a part wearing upstream, and a piece of rubber points to a hose or a seal. A hangar example: at a periodic inspection the technician finds black threads on the screen, and inspects the hoses and seals upstream of it instead of only washing it.",
+ "location_ar": "داخل كأس مصفاة الوقود على الجدار الناري، معلقة تحت مخرج الرأس.",
+ "location_en": "Inside the fuel strainer bowl on the firewall, hanging under the outlet of the head.",
+ "mesh_nodes": [
+  "strainer_screen"
+ ],
+ "camera": {
+  "pos": [
+   1.63,
+   0.91,
+   -0.5
+  ],
+  "target": [
+   1.36,
+   0.8,
+   -0.2
+  ]
+ },
+ "explode": [
+  0,
+  -0.1,
+  0
+ ],
+ "inspection_ar": [
+  "أخرج الشبكة ونظفها في الموعد الذي يحدده دليل الصيانة، وافحص ما عليها قبل الغسل.",
+  "افحصها أمام ضوء بحثاً عن ثقب أو تمزق أو فتحات مسدودة.",
+  "تأكد من جلوسها المستوي تحت الرأس؛ شبكة مائلة تترك طريقاً حولها.",
+  "سجل ما وجدت، فتكرار النوع نفسه من الأوساخ يعني أن مصدره لم يُعالج."
+ ],
+ "inspection_en": [
+  "Take the screen out and clean it at the time the maintenance manual sets, and inspect what is on it before washing.",
+  "Inspect it against a light for a hole, a tear or blocked openings.",
+  "Make sure it sits flat under the head; a tilted screen leaves a way round it.",
+  "Record what you find: the same kind of dirt again means that its source has not been dealt with."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى الشبكة من الخارج؛ دليلك عليها عينة المصفاة ومؤشر تدفق الوقود.",
+  "هبوط تدفق الوقود عند القدرة العالية يُبلَّغ للصيانة، فقد تكون المصفاة من أسبابه."
+ ],
+ "pilot_notes_en": [
+  "You do not see the screen from outside; your evidence about it is the strainer sample and the fuel flow indicator.",
+  "A drop in fuel flow at high power is reported to maintenance; the strainer may be one of its causes."
+ ],
+ "related": [
+  "fuel_strainer",
+  "strainer_bowl",
+  "tank_outlet_screen",
+  "strainer_drain"
+ ],
+ "lessons": [
+  "E074",
+  "E075",
+  "E026",
+  "P020"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-33, Figure 14-59"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-36, p. 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الشبكة أسطوانة تقف تحت مخرج الرأس.",
+   "reason": "المخطط يرسم شبكة داخل الكأس؛ شكلها الأسطواني وطرفاها من الشكل العام في AF ص 14-33 لا من صورة لمصفاة هذه الطائرة."
+  },
+  {
+   "claim_ar": "شبكة المصفاة أدق من شبكة مخرج الخزان.",
+   "reason": "ترتيب عام في الطائرات الخفيفة؛ لا رقم لفتحة أي منهما في مصدر عام لهذه الطائرة."
+  }
+ ]
+}

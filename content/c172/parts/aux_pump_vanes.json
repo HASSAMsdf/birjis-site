@@ -1,0 +1,101 @@
+{
+ "id": "aux_pump_vanes",
+ "no": 303,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "دوّار المضخة المساعدة وريشها",
+ "name_en": "Auxiliary pump rotor and vanes",
+ "function_ar": "دوّار فيه ريش تنزلق في شقوقها، يدفع الوقود من مدخل المضخة المساعدة إلى مخرجها.",
+ "function_en": "A rotor with vanes that slide in its slots and push fuel from the auxiliary pump's inlet to its outlet.",
+ "description_ar": "دوّار المضخة المساعدة وريشها (Auxiliary pump rotor and vanes, ATA 28) هما ما ينقل الوقود فعلاً؛ المحرك يديرهما فقط. الدوار أسطوانة صغيرة فيها شقوق، وفي كل شق ريشة حرة تنزلق إلى الخارج حتى تلمس جدار الغلاف. وسر العمل أن الدوار ليس في وسط الغلاف: فالفراغ بين ريشتين يكبر عند المدخل فيسحب الوقود، ثم يصغر عند المخرج فيدفعه. انظر إلى الرسم: الريش لا تبرز بالطول نفسه، والسبب هو هذا البعد عن الوسط. وكل دورة تنقل الحجم نفسه تقريباً، فإذا ضاق المخرج ارتفع الضغط، ولذلك يكون في مثل هذه المضخات صمام تنفيس يعيد الزائد إلى المدخل. والريش قطع تتآكل بالاحتكاك، والأوساخ تسرع ذلك، وهذا سبب آخر للعناية بمصافي الخزان. مثال من الهنجر: المضخة تدور ويُسمع صوتها، والتدفق أقل من المطلوب، والمصافي نظيفة؛ فيشك الفني في ريش متآكلة أو صمام تنفيس لا يغلق، ويستبدل المضخة حسب الدليل.",
+ "description_en": "The auxiliary pump rotor and vanes (ATA 28) are what really moves the fuel; the motor only turns them. The rotor is a small cylinder with slots, and in each slot a free vane slides outward until it touches the wall of the housing. The secret is that the rotor is not in the middle of the housing: the space between two vanes grows at the inlet and draws fuel in, then shrinks at the outlet and pushes it out. Look at the drawing: the vanes do not stand out by the same length, and this distance from the middle is the reason. Each turn moves nearly the same volume, so if the outlet narrows the pressure rises, and such pumps therefore have a relief valve that returns the excess to the inlet. The vanes are parts that wear by rubbing, and dirt speeds this up, which is one more reason to look after the tank screens. A hangar example: the pump turns and is heard, the flow is less than required and the screens are clean; the technician suspects worn vanes or a relief valve that does not close, and replaces the pump according to the manual.",
+ "location_ar": "داخل رأس المضخة المساعدة، على العمود الذي يديره المحرك الكهربائي.",
+ "location_en": "Inside the head of the auxiliary pump, on the shaft turned by the electric motor.",
+ "mesh_nodes": [
+  "aux_pump_vanes"
+ ],
+ "camera": {
+  "pos": [
+   1.44,
+   0.69,
+   0.31
+  ],
+  "target": [
+   1.09,
+   0.56,
+   0.12
+  ]
+ },
+ "explode": [
+  0.18,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص أداء المضخة بالضغط أو التدفق الذي يحدده دليل الصيانة؛ الريش لا تُرى والمضخة مركبة.",
+  "افحص وصلات رأس المضخة وحشيته بحثاً عن تسرب.",
+  "إن وجدت برادة في المصفاة بعد المضخة فاشتبه في تآكل داخلي فيها.",
+  "فتح رأس المضخة عمل ورشة مرخصة بتعليمات صانعها."
+ ],
+ "inspection_en": [
+  "Test the pump's performance by the pressure or flow the maintenance manual sets; the vanes are not seen with the pump installed.",
+  "Inspect the fittings and gasket of the pump head for leaks.",
+  "If you find metal filings in the strainer after the pump, suspect wear inside it.",
+  "Opening the pump head is work for a certificated shop, by its maker's instructions."
+ ],
+ "pilot_notes_ar": [
+  "صوت المضخة وحده لا يثبت أنها تضخ: انظر إلى مؤشر تدفق الوقود أيضاً.",
+  "تغير صوت المضخة عن المعتاد يُبلَّغ للصيانة ولو كان المحرك سليماً، فهي احتياطك."
+ ],
+ "pilot_notes_en": [
+  "The pump's sound alone does not prove that it is pumping: look at the fuel flow indicator too.",
+  "A change from the pump's usual sound is reported to maintenance even if the engine is fine, because this pump is your backup."
+ ],
+ "related": [
+  "aux_fuel_pump",
+  "aux_pump_motor",
+  "strainer_screen",
+  "engine_fuel_pump"
+ ],
+ "lessons": [
+  "E076",
+  "E074",
+  "P020",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-31 – 14-32, Figures 14-53 – 14-54"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-39 – 7-41"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-35, p. 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المضخة المساعدة في هذه الطائرة من نوع الريش.",
+   "reason": "دليل الطائرة يقول مضخة كهربائية فقط. كتاب FAA يعد مضخة الريش أكثر الأنواع شيوعاً أصلية ومساعدة، ونتائج بحث عامة تصف المضخة البديلة المدرجة لهذه الطائرة بأنها ذات ريش، ولم نفتح وثيقتها. يُطابق مع دليل صانع المضخة."
+  },
+  {
+   "claim_ar": "عدد الريش في الرسم.",
+   "reason": "من الشكل العام في AF ص 14-31؛ لا مصدر عام لعددها في هذه المضخة."
+  },
+  {
+   "claim_ar": "في هذه المضخة صمام تنفيس.",
+   "reason": "وصف عام لمضخات الريش في AF ص 14-31 و14-32."
+  }
+ ]
+}

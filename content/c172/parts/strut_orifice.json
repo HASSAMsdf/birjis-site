@@ -1,0 +1,110 @@
+{
+ "id": "strut_orifice",
+ "no": 388,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "صفيحة الفتحة داخل الدعامة",
+ "name_en": "Strut orifice plate",
+ "function_ar": "صفيحة فيها فتحة ضيقة داخل دعامة الأنف: يمر السائل منها بصعوبة، فتُستهلك الصدمة بدل أن ترتد الطائرة.",
+ "function_en": "A plate with a narrow hole inside the nose strut: the fluid passes through it with difficulty, so the shock is used up instead of bouncing the airplane.",
+ "description_ar": "صفيحة الفتحة داخل الدعامة (Strut orifice plate, ATA 32) هي أضيق نقطة في طريق السائل داخل دعامة الأنف. ولا مثيل لها في الساقين الرئيسيتين، لأنهما حسب دليل المعلومات نابضان من الفولاذ، أما دعامة الأنف فتعمل بالهواء والسائل. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر الفكرة: في الدعامة حجرة سفلى فيها سائل وحجرة عليا فيها هواء مضغوط، وبينهما فتحة صغيرة. وسائل دعامة هذه الطائرة حسب دليل المعلومات {{fact:fluid.hydraulic}}. حين تصعد العجلة يُجبر السائل على عبور الفتحة إلى أعلى، ومقاومتها تحوّل طاقة الصدمة إلى حرارة تخرج من جدار الدعامة. وعند الرجوع يعود السائل في أكثر الدعامات من ممر ضيق أيضاً، فلا تمتد الدعامة بعنف. فالهواء نابض يخزن الطاقة ثم يردها، والفتحة هي التي تستهلكها. ويذكر الكتاب أن أكثر الدعامات فيها إبرة تغيّر مساحة الفتحة أثناء الحركة، وبعضها فيه أنبوب يقوم بهذا العمل، ولم نجد مصدراً عاماً يقول أيهما في هذه الطائرة. مثال من الورشة: دعامة نُفخت بالهواء ولم يُفحص سائلها، فبدت مرتفعة وهي واقفة، ثم ضربت آخر مشوارها عند أول هبوط لأن الفتحة لم تجد سائلاً يكفي.",
+ "description_en": "The strut orifice plate (ATA 32) is the narrowest point on the fluid's way inside the nose strut. The two main legs have nothing like it, because according to the information manual they are steel springs, while the nose strut works with air and fluid. The airframe handbook explains the idea in its thirteenth chapter: the strut has a lower chamber that holds fluid and an upper chamber that holds compressed air, and between them is a small hole. The fluid of this airplane's strut according to the information manual is {{fact:fluid.hydraulic}}. When the wheel moves up, the fluid is forced through the hole to the upper side, and its resistance turns the energy of the shock into heat that leaves through the wall of the strut. On the way back, in most struts, the fluid also returns through a narrow passage, so the strut does not extend violently. The air is a spring that stores the energy and gives it back, and the hole is what uses it up. The handbook says that most struts have a pin that changes the area of the hole during the stroke, and some have a tube that does this work; we found no public source that says which one this airplane has. A workshop example: a strut was inflated with air but its fluid was not checked, so it looked high while parked, and then it hit the end of its stroke on the first landing because the hole did not find enough fluid.",
+ "location_ar": "في داخل أسطوانة دعامة الأنف خلف المروحة، فوق رأس المكبس المتحرك؛ لا تُرى إلا عند تفكيك الدعامة.",
+ "location_en": "Inside the cylinder of the nose strut behind the propeller, above the head of the moving piston; it is seen only when the strut is taken apart.",
+ "mesh_nodes": [
+  "strut_orifice"
+ ],
+ "camera": {
+  "pos": [
+   1.72,
+   0.43,
+   -0.31
+  ],
+  "target": [
+   1.48,
+   0.6,
+   0
+  ]
+ },
+ "explode": [
+  -0.025,
+  0.097,
+  0
+ ],
+ "inspection_ar": [
+  "راقب الدعامة وهي تنضغط ثم تعود: المطلوب حركة ناعمة مكبوحة، والارتطام بآخر المشوار يعني غالباً أن الهواء أو السائل ناقص.",
+  "افحص مستوى السائل بطريقة دليل الصيانة قبل أن تزيد الهواء، فالفتحة بلا سائل لا تمتص شيئاً.",
+  "عند التفكيك تأكد أن الفتحة مفتوحة ونظيفة، وأن الصفيحة بلا شق ولا حركة في مكانها.",
+  "املأ الدعامة بالسائل المحدد وحده ومن وعاء نظيف، ثم حرّكها كما يقول الدليل حتى يخرج الهواء المحبوس في السائل.",
+  "افتح صمام الهواء وفرّغ الضغط كله قبل فك أي جزء، فالدعامة المضغوطة تقذف أجزاءها وتؤذي من حولها."
+ ],
+ "inspection_en": [
+  "Watch the strut while it is pressed down and comes back: a smooth, damped movement is wanted, and hitting the end of the stroke usually means that air or fluid is low.",
+  "Check the fluid level by the method in the maintenance manual before you add air, because a hole without fluid absorbs nothing.",
+  "When the strut is apart, make sure the hole is open and clean, and that the plate has no crack and does not move in its place.",
+  "Fill the strut only with the specified fluid and from a clean container, then work it as the manual says until the air trapped in the fluid comes out.",
+  "Open the air valve and release all the pressure before you undo any part, because a strut under pressure throws its parts out and injures those nearby."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى هذه الصفيحة في الفحص الخارجي، لكنك ترى نتيجة عملها: دعامة تنزل وتصعد بهدوء عند الدرج.",
+  "إذا ضرب الأنف آخر مشواره عند الدرج أو الهبوط فاكتب ذلك في سجل الأعطال، ولا تكتفِ بطلب نفخ الدعامة.",
+  "خفف السرعة قبل الأرض غير المستوية: كلما كانت الحركة أبطأ وجد السائل وقتاً ليعبر الفتحة."
+ ],
+ "pilot_notes_en": [
+  "You do not see this plate on the preflight inspection, but you see the result of its work: a strut that moves down and up calmly while taxiing.",
+  "If the nose hits the end of its stroke while taxiing or landing, write it in the defect record, and do not only ask for the strut to be inflated.",
+  "Slow down before uneven ground: the slower the movement, the more time the fluid has to pass through the hole."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_strut_piston",
+  "strut_seal"
+ ],
+ "lessons": [
+  "E056",
+  "E014",
+  "E026",
+  "P026"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-7 – 13-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7 a"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في دعامة أنف 172S فتحة بين حجرتي السائل والهواء، ولا يُعرف من المصادر العامة إن كانت معها إبرة تنظيم أو أنبوب تنظيم.",
+   "reason": "دليل المعلومات يذكر أن الدعامة تعمل بالهواء والسائل فقط، وكتاب هيكل الطائرة (Chapter 13) يصف الفتحة لهذا النوع ويقول إن الإبرة في أكثر الدعامات لا في كلها. يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل الصفيحة وحاملها الأنبوبي المعلق من أعلى الأسطوانة، وحجم الفتحة ومكانها كما في المجسم.",
+   "reason": "اختيار في الرسم على مثال الشكل 13-16 في كتاب هيكل الطائرة؛ لا رسم عام لداخل دعامة هذا الطراز."
+  },
+  {
+   "claim_ar": "فحص الصفيحة عند التفكيك: الفتحة المفتوحة، والشق، والثبات.",
+   "reason": "استنتاج من عمل القطعة؛ لا نص عام يعدد نقاط فحصها. يُطابق مع دليل الصيانة."
+  }
+ ]
+}

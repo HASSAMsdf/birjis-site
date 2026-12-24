@@ -1,0 +1,102 @@
+{
+ "id": "selector_rotor",
+ "no": 299,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "دوّار صمام اختيار الوقود",
+ "name_en": "Fuel selector rotor",
+ "function_ar": "القطعة الدوارة داخل المنتقي؛ يدور ممرها مع المقبض فيفتح خزاناً أو الخزانين معاً.",
+ "function_en": "The turning piece inside the selector; its passage turns with the handle and opens one tank or both.",
+ "description_ar": "دوّار صمام اختيار الوقود (Fuel selector rotor, ATA 28) هو الجزء الذي يختار فعلاً؛ المقبض يديره من فوق فقط. في هذه الطائرة ثلاثة أوضاع: الأيسر والأيمن وكلاهما. ومن الأنواع الشائعة لهذا الصمام نوع مخروطي: مخروط من نحاس أو لدائن يدور في جسم مطابق له، وفيه ممر محفور. فإذا وقف الممر أمام فتحة خزان سار وقوده، وإذا وقف أمامها جدار المخروط انقطع. والمخروط يجلس في جسمه بلا فراغ، فسطحه الأملس هو الذي يمنع التسرب بين الفتحات. لذلك تضره حبة رمل صغيرة: تخدش السطح فيتسرب الوقود من خزان مغلق، أو تثقل حركة المقبض. ووقوف المقبض بين وضعين خطر حقيقي، لأن الممر يقابل جزءاً من الفتحة فقط فيقل الوقود. مثال من الهنجر: المقبض يدور بسهولة لكن بلا نقرة واضحة عند كل وضع؛ يفحص الفني نقاط التوقف والوصلة بين المقبض والساق قبل أن يحكم على الدوار.",
+ "description_en": "The fuel selector rotor (ATA 28) is the part that really selects; the handle only turns it from above. This airplane has three positions: left, right and both. One of the common types of this valve is the cone type: a cone of brass or plastic turns in a body that matches it, and a passage is cut through it. If the passage stands at a tank's port, its fuel flows; if the wall of the cone stands there, it is cut off. The cone sits in its body with no gap, so its smooth surface is what stops leaks between the ports. A small grain of sand therefore harms it: it scratches the surface, so fuel leaks from a closed tank, or it makes the handle heavy to move. A handle left between two positions is a real danger, because the passage faces only part of the port and less fuel flows. A hangar example: the handle turns easily but without a clear click at each position; the technician inspects the detents and the joint between the handle and the stem before judging the rotor.",
+ "location_ar": "داخل جسم صمام اختيار الوقود تحت أرضية المقصورة، عند قاعدة المنصة الوسطى بين المقعدين الأماميين، وساقه تصعد إلى المقبض.",
+ "location_en": "Inside the body of the fuel selector valve under the cabin floor, at the base of the pedestal between the two front seats, with its stem going up to the handle.",
+ "mesh_nodes": [
+  "selector_rotor"
+ ],
+ "camera": {
+  "pos": [
+   0.32,
+   0.84,
+   0.3
+  ],
+  "target": [
+   0.55,
+   0.66,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "أدر المقبض على كل الأوضاع: الحركة ناعمة، والنقرة واضحة، والمؤشر يطابق الكتابة.",
+  "ابحث تحت الصمام وحول ساقه عن بقعة وقود؛ التسرب تحت الأرضية خطر حريق.",
+  "افحص الوصلة بين المقبض والساق بحثاً عن خلوص زائد.",
+  "فتح الصمام وتغيير موانعه يتمان حسب دليل الصيانة فقط."
+ ],
+ "inspection_en": [
+  "Turn the handle through all its positions: the movement is smooth, the click is clear, and the pointer matches the marking.",
+  "Look under the valve and around its stem for a fuel stain; a leak under the floor is a fire hazard.",
+  "Inspect the joint between the handle and the stem for too much play.",
+  "Opening the valve and changing its seals are done only according to the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "ضع المقبض على وضع كامل حتى تحس بالنقرة، ولا تتركه بين وضعين.",
+  "ضعه على كلا الخزانين في الإقلاع والصعود والهبوط، كما يطلب دليل الطائرة.",
+  "مقبض ثقيل أو رخو يُبلَّغ للصيانة قبل الطيران، ولا يُدار بالقوة."
+ ],
+ "pilot_notes_en": [
+  "Set the handle fully to a position until you feel the click, and do not leave it between two.",
+  "Set it to both tanks for takeoff, climb and landing, as the airplane's manual requires.",
+  "A stiff or loose handle is reported to maintenance before flight, and is not turned by force."
+ ],
+ "related": [
+  "fuel_selector_valve",
+  "fuel_selector_handle",
+  "fuel_selector_drain",
+  "fuel_reservoir_tank"
+ ],
+ "lessons": [
+  "E074",
+  "P020",
+  "P070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel Distribution, p. 7-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-37 and 7-42"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-25 – 14-26, Figure 14-41"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-34, p. 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "داخل المنتقي في هذه الطائرة دوّار مخروطي.",
+   "reason": "دليل الطائرة يثبت صماماً بثلاثة أوضاع يديره مقبض، ولا يذكر ما في داخله؛ وكتاب FAA يعد أنواعاً أخرى شائعة، منها صمامات بأقراص ترفعها كامة (Poppet valves، AF ص 14-25 و14-26). الشكل المخروطي هنا مثال تعليمي. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "مواضع الفتحات: جانبان وخلف، والدوار مرسوم على وضع «كلاهما».",
+   "reason": "تتبع شكل الصمام المرسوم في المجسم، وليس لها مصدر عام."
+  }
+ ]
+}
