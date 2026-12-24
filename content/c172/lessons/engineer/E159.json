@@ -1,0 +1,326 @@
+{
+ "id": "E159",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 159,
+ "title_ar": "مواد منع التسرب على الهيكل",
+ "title_en": "Sealants on the airframe",
+ "ata": [
+  "51",
+  "28"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تذكر ما الذي يُبقيه المانع في مكانه في السيسنا.",
+  "أن تصف المواضع الثلاثة للمانع في وصلة واحدة.",
+  "أن تشرح الفرق بين مانع من مكوّن واحد ومن مكوّنين، ولماذا تهم النسبة.",
+  "أن ترتب خطوات إعادة ختم وصلة.",
+  "أن تبحث عن مدخل الماء لا عن مخرجه."
+ ],
+ "objectives_en": [
+  "Name what sealant keeps in its place on the Cessna.",
+  "Describe the three places of sealant in one joint.",
+  "Explain the difference between one-part and two-part sealant, and why the ratio matters.",
+  "Put the steps of sealing a joint again in order.",
+  "Look for the place where water gets in, not where it comes out."
+ ],
+ "summary_ar": "القشرة ألواح متراكبة، والماء يزحف في كل شق بينها. مانع التسرب مادة لينة تسد ما لا يغلقه المعدن: ماء في الخارج، ووقود في الداخل، ودخان خلف الجدار الناري.",
+ "summary_en": "The skin is overlapping sheets, and water creeps into every gap between them. Sealant is a soft material that closes what metal cannot: water outside, fuel inside, and fumes behind the firewall.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "بقعة رطبة ولا ثقب",
+   "heading_en": "A wet patch and no hole",
+   "text": "تفتح باب السيسنا بعد ليلة ماطرة، فتجد السجادة رطبة. تبحث عن ثقب في القشرة فلا تجد. الماء لا يحتاج إلى ثقب. يكفيه شق أرفع من ورقة بين لوحين متراكبين، فيزحف فيه وحده.\n\nوالقشرة كلها ألواح متراكبة وبرشامات. فما الذي يقف بين الماء والداخل؟ مادة لينة رقيقة اسمها مانع التسرب (Sealant).",
+   "text_en": "You open the door of the Cessna after a rainy night and find the carpet wet. You look for a hole in the skin and find none. Water does not need a hole. A gap thinner than a sheet of paper between two overlapping sheets is enough, and it creeps in by itself.\n\nThe whole skin is overlapping sheets and rivets. So what stands between the water and the inside? A thin, soft material called sealant."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء تبقى في مكانها",
+   "heading_en": "Three things kept in their place",
+   "text": "في السيسنا يعمل المانع في ثلاثة أماكن.\n\nعلى وصلات القشرة يُبقي الماء في الخارج، فيمنع التآكل. وفي الجناح يُبقي الوقود في الداخل: خزان 172S مدمج (Integral fuel tank)، وما يمنعه من التنقيط هو المانع على كل وصلة وكل مسمار فيه. وعند الجدار الناري تُختم الثقوب التي تعبرها الأسلاك والأنابيب، حتى لا تدخل غازات المحرك إلى المقصورة.\n\nوفي الطائرات المضغوطة عمل رابع: أن يُبقي الهواء في المقصورة. السيسنا لا تحتاج إليه.",
+   "text_en": "On the Cessna sealant works in three places.\n\nOn the skin joints it keeps water out, and so prevents corrosion. In the wing it keeps fuel in: the tank of the 172S is an integral fuel tank, and what stops it from dripping is the sealant on every joint and every fastener in it. At the firewall, the holes through which wires and lines pass are sealed, so that fumes from the engine do not enter the cabin.\n\nPressurized aircraft have a fourth job for it: to keep the air in the cabin. The Cessna does not need that."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة خطوط دفاع في وصلة واحدة",
+   "heading_en": "Three lines of defence in one joint",
+   "text": "خذ لوحين متراكبين يجمعهما صف برشامات. من أين يدخل الماء؟ من الحافة، ومن حول كل برشامة. لذلك يوضع المانع في ثلاثة مواضع.\n\nالأول طبقة رقيقة على السطح المتلامس (Faying surface) قبل جمع اللوحين. والثاني حول كل برشامة: تُغمس في المانع وتُركَّب وهو طري، ويسمى هذا التركيب المبلل (Wet installation). والثالث خيط على الحافة (Fillet seal) بعد التثبيت، يملأ الزاوية بين اللوحين.",
+   "text_en": "Take two overlapping sheets joined by a row of rivets. Where does the water get in? At the edge, and around every rivet. So sealant goes in three places.\n\nThe first is a thin layer on the faying surface before the sheets are put together. The second is around each rivet: it is dipped in sealant and installed while the sealant is soft, which is called wet installation. The third is a fillet seal along the edge after fastening, a bead that fills the corner between the two sheets."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "lap_joint_seal",
+   "caption": "مقطع في وصلة واحدة مرتين: كيف يدخل المطر حين لا مانع، وثلاثة مواضع تمنعه. الفراغ بين اللوحين مكبّر.",
+   "caption_en": "A section through one joint, twice: how rain gets in without sealant, and three places that stop it. The gap between the sheets is enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.23,
+     "text": "بلا مانع يزحف المطر من الحافة ومن حول البرشامة، ويبقى بين اللوحين فيبدأ التآكل.",
+     "text_en": "Without sealant the rain creeps in at the edge and around the rivet, and stays between the sheets, so corrosion starts."
+    },
+    {
+     "at": 0.28,
+     "show": 0.47,
+     "text": "في وصلة جديدة تُفرد طبقة مانع رقيقة، ثم يُجمع اللوحان فيخرج الزائد من الحافتين.",
+     "text_en": "In a new joint a thin layer of sealant is spread, then the sheets close and the excess comes out at both edges."
+    },
+    {
+     "at": 0.5,
+     "show": 0.62,
+     "text": "تُغمس البرشامة في المانع وتُركَّب وهو طري، فيمتلئ الفراغ حولها وتحت رأسها.",
+     "text_en": "The rivet is dipped in sealant and installed while it is soft, so the space around it and under its head is filled."
+    },
+    {
+     "at": 0.65,
+     "show": 0.78,
+     "text": "يُمد خيط من المانع على الحافة، فيملأ الزاوية التي كان الماء يدخل منها.",
+     "text_en": "A bead of sealant is run along the edge, and fills the corner where the water used to get in."
+    },
+    {
+     "at": 0.8,
+     "show": 0.95,
+     "text": "يعود المطر نفسه فيجري على السطح، ويبقى الداخل جافاً.",
+     "text_en": "The same rain comes back and runs off the surface, and the inside stays dry."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "أين تعتمد السيسنا على المانع",
+   "label_en": "Where the Cessna relies on sealant",
+   "parts": [
+    "wing_skin",
+    "fuel_tank",
+    "firewall"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "من أنبوب واحد أو من علبتين",
+   "heading_en": "From one tube or from two cans",
+   "text": "المانع ذو المكوّن الواحد جاهز كما هو في عبوته. أما ذو المكوّنين فمادة أساس ومسرّع (Accelerator)، ولا يبدأ التصلّب (Curing) إلا حين تخلطهما.\n\nالخلط هنا هو العمل كله. النسبة بالوزن، ويكتبها الصانع على العبوة أو يقدمها موزونة. قلّب كل علبة وحدها أولاً، ثم اخلط بهدوء حتى لا تحبس فقاعات هواء. وافرد قليلاً منه على سطح نظيف مستوٍ: إن رأيت حبيبات أو خطوطاً فالخلط لم يكتمل.\n\nومن لحظة الخلط يبدأ العد. لكل مانع زمن عمل (Application life)، وبعده لا يلتصق كما يجب.",
+   "text_en": "A one-part sealant is ready as it is in its container. A two-part sealant is a base compound and an accelerator, and curing begins only when you mix them.\n\nHere the mixing is the whole job. The ratio is by weight, and the maker writes it on the container or supplies the parts already weighed. Stir each can alone first, then mix gently so that you do not trap air. Smear a little on a clean flat surface: if you see flecks or lumps, the mixing is not finished.\n\nFrom the moment of mixing the count begins. Every sealant has an application life, and after it the sealant does not stick as it should."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "البرد يوقف الساعة",
+   "title_en": "Cold stops the clock",
+   "text": "تصلّب المانع يبطؤ كثيراً تحت {{fact:sealant.cure_slow_temp}}. والتسخين يسرّعه، لكن الحرارة لا تتجاوز {{fact:sealant.cure_max_temp}} في أي وقت. لا تحكم بالساعة: المانع جاهز للطلاء حين لا يعود دبقاً: تضغط عليه قطعة سيلوفان فلا تلتصق به.",
+   "text_en": "The curing of sealant becomes very slow below {{fact:sealant.cure_slow_temp}}. Heating speeds it up, but the temperature must not go above {{fact:sealant.cure_max_temp}} at any time. Do not judge by the clock: the sealant is ready for paint when it is no longer tacky: you press a piece of cellophane onto it and it does not stick."
+  },
+  {
+   "type": "steps",
+   "title": "إعادة ختم وصلة",
+   "title_en": "Sealing a joint again",
+   "items": [
+    "اعرف المادة من دليل الصيانة. مانع الخزان غير مانع القشرة، ومانع الجدار الناري غير الاثنين.",
+    "أزل القديم بمكشطة غير معدنية. المعدن يخدش الألمنيوم فيبدأ التآكل من الخدش.",
+    "انظر إلى المعدن تحته. إن كان فيه تآكل فعالجه أولاً، راجع الدرس E033.",
+    "نظّف بالمذيب المسموح وجفف. المانع لا يمسك بالزيت ولا بالغبار.",
+    "ضع شريطاً لاصقاً على جانبي الوصلة، واملأ ما بينهما، وسوِّه، ثم انزع الشريط.",
+    "انتظر التصلّب، ثم أعد الطلاء، وسجّل العمل."
+   ],
+   "items_en": [
+    "Find the material in the maintenance manual. Tank sealant is not skin sealant, and firewall sealant is neither.",
+    "Remove the old sealant with a nonmetallic scraper. Metal scratches the aluminium, and corrosion starts from the scratch.",
+    "Look at the metal under it. If there is corrosion, treat it first; see lesson E033.",
+    "Clean with the permitted solvent and dry. Sealant does not hold on oil or dust.",
+    "Put masking tape on both sides of the joint, fill between them, smooth it, and take off the tape.",
+    "Wait for the cure, then restore the paint, and record the work."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تسد طريق الخروج",
+   "title_en": "Do not close the way out",
+   "text": "المانع يمنع الماء من الدخول، وفتحة التصريف تُخرج ما دخل. إن غطيت الفتحة بالمانع صنعت حوضاً مغلقاً. راجع الدرس E160.",
+   "text_en": "Sealant keeps water from getting in, and a drain hole lets out what did get in. If you cover the hole with sealant you have made a closed basin. See lesson E160."
+  },
+  {
+   "type": "check",
+   "q_ar": "وجدت الماء يقطر تحت البرشامة الخامسة. وضعت مانعاً عليها من الداخل فعاد الماء عند السابعة. لماذا؟",
+   "q_en": "You find water dripping below the fifth rivet. You put sealant on it from inside, and the water comes back at the seventh. Why?",
+   "a_ar": "لأنك سددت مكان الخروج لا مكان الدخول. الماء يزحف بين اللوحين ويظهر حيث يستطيع. ابحث في الخارج، أعلى من البقعة، عن حافة رُفع خيطها أو برشامة مرتخية.",
+   "a_en": "Because you closed the place where it comes out, not the place where it gets in. Water creeps between the sheets and shows wherever it can. Look outside, higher than the patch, for an edge whose bead has lifted or for a loose rivet."
+  },
+  {
+   "type": "text",
+   "heading": "ما يفعله صاحب الطائرة",
+   "heading_en": "What the owner does",
+   "text": "الشمع ليس مانع تسرب، لكنه خط دفاع فوقه. يذكر دليل السيسنا أن الشمع يسد خدوش الطلاء الصغيرة، ويطلب عناية خاصة حول رؤوس البرشامات وعند تراكب ألواح القشرة، لأنها أكثر المواضع عرضة للتآكل. وقرب البحر يُغسل الطلاء ويُشمَّع أكثر.\n\nوتذكّر عدوين للمانع: مزيل الطلاء يليّنه ويفسده، ومادة منع التجمد التي تُسكب مركّزة في الوقود تؤذي مانع الخزان.",
+   "text_en": "Wax is not sealant, but it is a line of defence above it. The manual of the Cessna says that wax seals small scratches in the paint, and asks for special care around rivet heads and where the skins overlap, because these places are the most prone to corrosion. Near the sea the paint is washed and waxed more often.\n\nRemember two enemies of sealant: paint stripper softens and destroys it, and anti-icing additive poured into the fuel in concentrated form harms the sealant of the tank."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«سيليكون من السوق يكفي.» بعض الموانع يهاجم المعدن نفسه. المادة يختارها الدليل.\n\n«طبقة أسمك أفضل.» الزائد يُعصر ويُمسح. ما يختم هو الالتصاق لا السماكة.\n\n«أضيف مسرّعاً أكثر ليجف بسرعة.» أي تغيير في النسبة يفسد المادة.\n\n«ختمت فوق القديم المتشقق.» الجديد سيرتفع مع القديم.",
+   "text_en": "\"Silicone from the market is enough.\" Some sealants attack the metal itself. The manual chooses the material.\n\n\"A thicker layer is better.\" The excess is squeezed out and wiped off. What seals is the bond, not the thickness.\n\n\"I add more accelerator so that it dries fast.\" Any change in the ratio spoils the material.\n\n\"I sealed over the old cracked bead.\" The new one will lift with the old one."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المانع يملأ ما لا يستطيع المعدن أن يغلقه. طبقة بين اللوحين، وبرشامة مبللة، وخيط على الحافة. سطح نظيف، ونسبة صحيحة، وصبر حتى التصلّب. وابحث عن التسرب من حيث يدخل، لا من حيث يظهر.",
+   "text_en": "Sealant fills what metal cannot close. A layer between the sheets, a wet rivet, and a bead on the edge. A clean surface, the right ratio, and patience until it cures. And look for a leak where it gets in, not where it shows."
+  }
+ ],
+ "key_terms": [
+  "sealant",
+  "faying_surface",
+  "fillet_seal",
+  "wet_installation",
+  "sealant_cure",
+  "application_life",
+  "integral_fuel_tank",
+  "corrosion"
+ ],
+ "facts_used": [
+  "sealant.cure_slow_temp",
+  "sealant.cure_max_temp"
+ ],
+ "parts": [
+  "wing_skin",
+  "fuel_tank",
+  "firewall",
+  "fuselage"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي موضع من الثلاثة يُختم قبل جمع اللوحين؟",
+   "q_en": "Which of the three places is sealed before the sheets are put together?",
+   "choices_ar": [
+    "خيط الحافة",
+    "السطح المتلامس",
+    "رأس البرشامة من الخارج",
+    "لا شيء، كله بعد التثبيت"
+   ],
+   "choices_en": [
+    "The bead on the edge",
+    "The faying surface",
+    "The rivet head from outside",
+    "None, everything is done after fastening"
+   ],
+   "answer": 1,
+   "explain_ar": "بعد الجمع لا تستطيع الوصول إلى ما بين اللوحين.",
+   "explain_en": "Once they are together you cannot reach between the sheets."
+  },
+  {
+   "q_ar": "ماذا يحدث إن زدت المسرّع عن النسبة المكتوبة؟",
+   "q_en": "What happens if you add more accelerator than the written ratio?",
+   "choices_ar": [
+    "يصير المانع أقوى",
+    "لا شيء",
+    "يصير لونه أفتح فقط",
+    "تنخفض جودة المانع"
+   ],
+   "choices_en": [
+    "The sealant becomes stronger",
+    "Nothing",
+    "Only its colour becomes lighter",
+    "The quality of the sealant drops"
+   ],
+   "answer": 3,
+   "explain_ar": "كل تغيير في النسبة ينقص جودة المادة.",
+   "explain_en": "Any change in the ratio lowers the quality of the material."
+  },
+  {
+   "q_ar": "بماذا تزيل المانع القديم؟",
+   "q_en": "What do you remove old sealant with?",
+   "choices_ar": [
+    "بمكشطة غير معدنية",
+    "بمفك حاد",
+    "بفرشاة فولاذ",
+    "بالماء الساخن"
+   ],
+   "choices_en": [
+    "With a nonmetallic scraper",
+    "With a sharp screwdriver",
+    "With a steel brush",
+    "With hot water"
+   ],
+   "answer": 0,
+   "explain_ar": "خدش الألمنيوم بداية تآكل جديد.",
+   "explain_en": "A scratch in aluminium is the start of new corrosion."
+  },
+  {
+   "q_ar": "في 172S، ما الذي يمنع الوقود من التسرب من خزان الجناح؟",
+   "q_en": "On the 172S, what keeps fuel from leaking out of the wing tank?",
+   "choices_ar": [
+    "كيس مطاطي داخل الجناح",
+    "خزان ملحوم يُنزع",
+    "مانع على وصلات البنية ومساميرها",
+    "ضغط الهواء"
+   ],
+   "choices_en": [
+    "A rubber bag inside the wing",
+    "A welded tank that comes out",
+    "Sealant on the joints and fasteners of the structure",
+    "Air pressure"
+   ],
+   "answer": 2,
+   "explain_ar": "الخزان مدمج: البنية نفسها هي الوعاء.",
+   "explain_en": "The tank is integral: the structure itself is the container."
+  },
+  {
+   "q_ar": "متى يصير المانع جاهزاً للطلاء؟",
+   "q_en": "When is the sealant ready for paint?",
+   "choices_ar": [
+    "بعد دقائق من وضعه",
+    "حين لا يعود دبقاً",
+    "حين يبرد الهنجر",
+    "قبل أن يتصلّب"
+   ],
+   "choices_en": [
+    "A few minutes after it is applied",
+    "When it is no longer tacky",
+    "When the hangar cools",
+    "Before it cures"
+   ],
+   "answer": 1,
+   "explain_ar": "قطعة سيلوفان تُضغط عليه لا تلتصق به.",
+   "explain_en": "A piece of cellophane pressed onto it does not stick."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-35 to 7-38, Figure 7-18; Chapter 8, pp. 8-11 and 8-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-50 and 6-134 to 6-135, pp. 6-13 and 6-25 to 6-26"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-101 and Figure 4-189, p. 4-106; Chapter 7, p. 7-45; Chapter 14, pp. 14-21 and 14-47 to 14-48"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-24 (seals at firewall openings keep exhaust gases out of the cabin)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-5 and 7-36 (integral tanks); Section 8, pp. 8-20 and 8-24"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حرارة تصلّب المانع {{fact:sealant.cure_slow_temp}} و{{fact:sealant.cure_max_temp}} أمثلة عامة من كتاب FAA.",
+   "reason": "مفاتيح جديدة في facts.d/E159.json. القيم الفعلية يحددها صانع المانع."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

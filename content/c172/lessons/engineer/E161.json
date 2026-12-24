@@ -1,0 +1,328 @@
+{
+ "id": "E161",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 161,
+ "title_ar": "الصاعقة والشحنة الساكنة وأشرطة الربط الكهربائي",
+ "title_en": "Lightning, static and bonding straps",
+ "ata": [
+  "23",
+  "51"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تشرح كيف يشحن المطر الطائرة وكيف يصل ذلك إلى السماعة.",
+  "أن تصف عمل فتيلة التفريغ وحدودها.",
+  "أن تعرّف الربط الكهربائي وتذكر طرقه الثلاث.",
+  "أن تشرح لماذا تحترق مفصلة غير مربوطة عند الصاعقة.",
+  "أن تعرف ما يُفحص بعد ضربة صاعقة."
+ ],
+ "objectives_en": [
+  "Explain how rain charges the aircraft and how this reaches the headset.",
+  "Describe the work of a static wick and its limits.",
+  "Define bonding and name its three ways.",
+  "Explain why a hinge without bonding burns in a lightning strike.",
+  "Know what is inspected after a lightning strike."
+ ],
+ "summary_ar": "المطر يشحن الطائرة، والصاعقة قد تعبرها. في الحالتين تحتاج الشحنة إلى طريق معدني متصل. تعرّف على الفتائل وأشرطة الربط، ولماذا يصفر الراديو في المطر، وماذا تفحص بعد ضربة.",
+ "summary_en": "Rain charges the aircraft, and lightning may cross it. In both cases the charge needs an unbroken metal path. Meet the wicks and the bonding jumpers, why the radio squeals in rain, and what to inspect after a strike.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "صفير داخل المطر",
+   "heading_en": "A squeal in the rain",
+   "text": "تدخل السيسنا مطراً، فيبدأ صفير في السماعة. يضعف صوت المراقب، ثم يختفي. الراديو سليم، والهوائي سليم. الذي يصدر الضجيج هو الطائرة نفسها: شحنة كهربائية تجمعت على جلدها وتقفز منه إلى الهواء.\n\nهذه شحنة ساكنة صغيرة. والصاعقة شحنة هائلة. والاثنتان تحتاجان إلى الشيء نفسه: طريق معدني متصل إلى الخارج.",
+   "text_en": "The Cessna enters rain, and a squeal starts in the headset. The voice of the controller weakens, then disappears. The radio is sound, and the antenna is sound. What makes the noise is the aircraft itself: electric charge has gathered on its skin and jumps from it into the air.\n\nThis is a small static charge. Lightning is an enormous one. Both need the same thing: an unbroken metal path to the outside."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يشحنك المطر؟",
+   "heading_en": "How does rain charge you?",
+   "text": "تصطدم الطائرة بقطرات متعادلة. في كل اصطدام يبقى السالب على القشرة ويذهب الموجب مع القطرة. الثلج والغبار يفعلان الشيء نفسه. تتراكم شحنة سالبة (Electric charge)، راجع الدرس E128، وتهرب نحو الأطراف: طرفي الجناح والذيل والهوائيات.\n\nحين تكبر تخرج إلى الهواء بنبضات قصيرة، وهذا هو التفريغ الهالي (Corona). كل نبضة تُسمع في الراديو. ويسمى هذا كله شحنة الهطول (Precipitation static). وقد يقطع الاتصال، وقد يخطئ معه مؤشر البوصلة المغناطيسية.",
+   "text_en": "The aircraft strikes neutral drops. At each strike the negative part stays on the skin and the positive part goes away with the drop. Snow and dust do the same. A negative electric charge builds up, see lesson E128, and moves to the extremities: the wing tips, the tail and the antennas.\n\nWhen it grows large it leaves into the air in short pulses, and this is corona. Every pulse is heard in the radio. All of this is called precipitation static. It may cut off communication, and the magnetic compass may read wrong with it."
+  },
+  {
+   "type": "text",
+   "heading": "باب هادئ للخروج",
+   "heading_en": "A quiet way out",
+   "text": "الحل ليس منع الشحنة، بل إخراجها قبل أن تكبر. فتيلة تفريغ الشحنة (Static wick) قضيب رفيع عند الحافة الخلفية، رأسه دقيق، فتغادر منه الشحنة قليلاً قليلاً وبعيداً عن الهوائيات.\n\nدليل 172S يقول إن الفتائل مركبة في نقاط مختلفة من الهيكل. ويقول أيضاً إنها تضعف مع العمر، فيفحصها فني مؤهل مرة على الأقل في كل فحص سنوي. وفي مطر شديد قد ينقطع الراديو حتى معها: تجنب المنطقة، وإلا فخفف السرعة وتوقع انقطاعاً مؤقتاً.",
+   "text_en": "The answer is not to prevent the charge but to let it out before it grows. A static wick is a thin rod at the trailing edge with a fine point, so the charge leaves from it little by little, far from the antennas.\n\nThe manual of the 172S says that wicks are installed at various points of the airframe. It also says that they weaken with age, so a qualified technician checks them at least at every annual inspection. In heavy precipitation the radio may be lost even with them: avoid the area, or else slow down and expect a temporary loss."
+  },
+  {
+   "type": "text",
+   "heading": "الفتيلة لا تكفي وحدها",
+   "heading_en": "The wick is not enough alone",
+   "text": "تجمعت الشحنة على الجنيح، والجنيح معلّق بمفصلات. في المفصلة زيت وطلاء وفراغ صغير، فالتلامس يأتي ويذهب مع كل اهتزاز. هنا تقفز الشحنة وتصدر الضجيج.\n\nالربط الكهربائي (Bonding) يعني أن تتصل كل قطعة معدنية في الخارج بباقي الهيكل: ببرشاماتها، أو بمفصلة موصلة، أو بشريط ربط (Bonding jumper)، وهو ضفيرة معدنية قصيرة تعبر من الجزء الثابت إلى المتحرك.\n\nدليل معلومات 172S لا يذكر أشرطة الربط ولا أماكنها. فإن وجدت شريطاً، أو مكان شريط ناقص، فالجواب في دليل الصيانة.",
+   "text_en": "The charge has gathered on the aileron, and the aileron hangs on hinges. In a hinge there is oil, paint and a small gap, so the contact comes and goes with every vibration. Here the charge jumps and makes the noise.\n\nBonding means that every metal part on the outside is connected to the rest of the airframe: by its rivets, by a conductive hinge, or by a bonding jumper, a short metal braid that goes from the fixed part to the moving one.\n\nThe information manual of the 172S does not mention bonding jumpers or their places. So if you find one, or the place of a missing one, the answer is in the maintenance manual."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "charge_way_out",
+   "caption": "الطائرة من فوق، وبجانبها مفصلة مكبّرة وما تسمعه في السماعة. أماكن الفتائل وشريط الربط للتوضيح.",
+   "caption_en": "The aircraft from above, and with it an enlarged hinge and what you hear in the headset. The places of the wicks and the jumper are for illustration.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "كل قطرة مطر تترك شحنة سالبة على القشرة، فتكبر الشحنة كلما بقيت في المطر.",
+     "text_en": "Every raindrop leaves negative charge on the skin, so the charge grows as long as you stay in the rain."
+    },
+    {
+     "at": 0.19,
+     "show": 0.34,
+     "text": "تعبر الشحنة المفصلة في شريط الربط، وتصل إلى الفتائل وتخرج بهدوء. الصوت في السماعة نظيف.",
+     "text_en": "The charge crosses the hinge in the bonding jumper, reaches the wicks and leaves quietly. The sound in the headset is clean."
+    },
+    {
+     "at": 0.4,
+     "show": 0.55,
+     "text": "انقطع الشريط. تبقى شحنة على السطح وتقفز عند المفصلة نبضة بعد نبضة، فتسمع ضجيجاً.",
+     "text_en": "The jumper has broken. Charge stays on the surface and jumps at the hinge pulse after pulse, and you hear noise."
+    },
+    {
+     "at": 0.62,
+     "show": 0.74,
+     "text": "الصاعقة تدخل من طرف وتخرج من آخر. بلا شريط يمر التيار كله في المفصلة فيحرقها.",
+     "text_en": "Lightning enters at one extremity and leaves at another. Without a jumper all the current goes through the hinge and burns it."
+    },
+    {
+     "at": 0.81,
+     "show": 0.92,
+     "text": "مع شريط سليم يعبر التيار في الشريط حول المفصلة، فلا تحترق.",
+     "text_en": "With a sound jumper the current goes through it, around the hinge, and the hinge does not burn."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "أطراف السيسنا التي تغادر منها الشحنة",
+   "label_en": "The extremities of the Cessna where charge leaves",
+   "parts": [
+    "wing_static_wicks",
+    "tail_static_wicks",
+    "aileron_hinge",
+    "com_antenna",
+    "nav_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "والصاعقة؟",
+   "heading_en": "And lightning?",
+   "text": "تدخل الصاعقة من طرف وتخرج من طرف آخر، وبينهما تسير في القشرة. الألمنيوم موصل جيد، فإن كان الطريق متصلاً فقد لا تترك إلا نقاط حرق صغيرة. الخطر حيث ينقطع الطريق: مفصلة بلا ربط قد تحترق فيضيع التحكم بالسطح. والأجزاء غير المعدنية، كالنوافذ والأغطية الانسيابية من الألياف، تتضرر أكثر.\n\nالحوادث الخطيرة بسببها نادرة جداً. لكنها قد تضرب طائرة تطير في هواء صافٍ قرب العاصفة. فالحماية الأولى هي المسافة، راجع الدرس P048.",
+   "text_en": "Lightning enters at one extremity and leaves at another, and between them it runs in the skin. Aluminium is a good conductor, so if the path is unbroken it may leave nothing but small burn marks. The danger is where the path is broken: a hinge without bonding may burn, and control of the surface may be lost. Nonmetallic parts, such as the windows and fiberglass fairings, suffer more.\n\nSerious accidents because of it are extremely rare. But it can strike an aircraft flying in clear air near the storm. So the first protection is distance; see lesson P048."
+  },
+  {
+   "type": "steps",
+   "title": "بعد ضربة صاعقة",
+   "title_en": "After a lightning strike",
+   "items": [
+    "اهبط وأوقف الطائرة عن الطيران حتى تُفحص، ولو بدا كل شيء سليماً.",
+    "ابحث عن نقطتي الدخول والخروج: حرق صغير أو نقرة عند طرف الجناح أو الذيل أو المروحة.",
+    "افحص بينهما كل ما عبره التيار: المفصلات، وأشرطة الربط، وفتائل التفريغ، والهوائيات، والأجزاء غير المعدنية.",
+    "تحقق من البوصلة. قد يترك البرق القريب خطأ دائماً فيها.",
+    "استمع إلى تردد الطوارئ: قد يعمل جهاز تحديد موقع الطوارئ (ELT) وحده بعد الصاعقة.",
+    "سجّل الضربة في سجل الطائرة، ويكمل الفحص فني بدليل الصيانة."
+   ],
+   "items_en": [
+    "Land, and keep the aircraft on the ground until it is inspected, even if everything looks sound.",
+    "Look for the entry and exit points: a small burn or pit at the wing tip, the tail or the propeller.",
+    "Between them check everything the current crossed: hinges, bonding jumpers, static wicks, antennas and nonmetallic parts.",
+    "Check the compass. Nearby lightning may leave a permanent error in it.",
+    "Listen on the emergency frequency: the emergency locator transmitter (ELT) may activate by itself after lightning.",
+    "Record the strike in the aircraft records; a technician completes the inspection with the maintenance manual."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "شريط ربط سليم",
+   "title_en": "A good bonding jumper",
+   "text": "قصير، ولا يعيق السطح في نهايتي حركته. طرفه على معدن نظيف بلا طلاء، وحوله طلاء جديد يمنع التآكل. ولا يُلحم بالقصدير. والتآكل تحت الطرف من أكثر ما يفسده، لذلك يُقاس توصيله ولا يُحكم عليه بالنظر.",
+   "text_en": "It is short, and does not hold back the surface at either end of its travel. Its end sits on clean metal without paint, with new paint around it to prevent corrosion. It is not soldered. Corrosion under the end is one of the most frequent things that spoil it, so its connection is measured and not judged by eye."
+  },
+  {
+   "type": "check",
+   "q_ar": "راديو يعمل جيداً في الصحو ويصفر في المطر. بدّلوا الراديو فبقي الصفير. ماذا تفحص الآن؟",
+   "q_en": "A radio works well in clear weather and squeals in rain. They changed the radio and the squeal stayed. What do you check now?",
+   "a_ar": "طريق خروج الشحنة. فتيلة ناقصة أو مرتخية أو قديمة، ثم وصلات الربط على الأسطح المتحركة. العطل الذي يأتي مع المطر ويذهب معه يشير إلى جلد الطائرة لا إلى الجهاز.",
+   "a_en": "The way out for the charge. A missing, loose or old wick, then the bonding on the moving surfaces. A fault that comes and goes with the rain points to the skin of the aircraft and not to the unit."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الفتيلة مانعة صواعق.» عملها شحنة المطر. وبعد الصاعقة تُفحص لأن التيار قد يخرج منها.\n\n«طليت طرف الشريط ليبدو أنظف.» الطلاء تحت الطرف يعزله.\n\n«قطعت الشريط لأنه يحتك.» الاحتكاك خطأ في الطول أو المكان. أصلحه.\n\n«الهيكل كله معدن فهو متصل.» المفصلة والطلاء والتآكل تقطع الطريق.",
+   "text_en": "\"A wick is a lightning rod.\" Its work is the charge from rain. After lightning it is checked, because the current may leave through it.\n\n\"I painted the end of the jumper so that it looks cleaner.\" Paint under the end insulates it.\n\n\"I cut the jumper because it rubs.\" Rubbing is a fault in its length or place. Correct that.\n\n\"The whole airframe is metal, so it is connected.\" Hinges, paint and corrosion break the path."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الشحنة تريد الخروج دائماً. الفتيلة تخرجها بهدوء، والربط يوصلها إلى الفتيلة. والصاعقة تسلك القشرة، وتحرق حيث ينقطع الطريق. افحص الفتائل والأشرطة، وبعد أي ضربة لا تطر قبل الفحص. أما الشحنة عند التزود بالوقود فقصتها في الدرس E163.",
+   "text_en": "Charge always wants to get out. The wick lets it out quietly, and bonding brings it to the wick. Lightning takes the skin, and burns where the path is broken. Check the wicks and the jumpers, and after any strike do not fly before the inspection. The story of charge at fueling is in lesson E163."
+  }
+ ],
+ "key_terms": [
+  "bonding",
+  "static_electricity",
+  "electric_charge",
+  "static_wick",
+  "precipitation_static",
+  "corona",
+  "bonding_jumper",
+  "conductor",
+  "thunderstorm"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_static_wicks",
+  "tail_static_wicks",
+  "aileron_hinge",
+  "com_antenna",
+  "nav_antenna",
+  "aileron"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "من أين تأتي الشحنة على القشرة في المطر؟",
+   "q_en": "Where does the charge on the skin come from in rain?",
+   "choices_ar": [
+    "من المولد",
+    "من الهوائيات",
+    "من البطارية",
+    "من اصطدام القطرات بالقشرة"
+   ],
+   "choices_en": [
+    "From the alternator",
+    "From the antennas",
+    "From the battery",
+    "From the drops striking the skin"
+   ],
+   "answer": 3,
+   "explain_ar": "السالب يبقى على القشرة والموجب يذهب مع القطرة.",
+   "explain_en": "The negative stays on the skin and the positive goes with the drop."
+  },
+  {
+   "q_ar": "ما عمل فتيلة التفريغ؟",
+   "q_en": "What does a static wick do?",
+   "choices_ar": [
+    "تمنع الصاعقة من ضرب الطائرة",
+    "تُخرج الشحنة بهدوء بعيداً عن الهوائيات",
+    "تشحن البطارية",
+    "تقوي إشارة الراديو"
+   ],
+   "choices_en": [
+    "It stops lightning from striking the aircraft",
+    "It lets charge out quietly, far from the antennas",
+    "It charges the battery",
+    "It strengthens the radio signal"
+   ],
+   "answer": 1,
+   "explain_ar": "رأسها الدقيق يخرج الشحنة قبل أن تكبر.",
+   "explain_en": "Its fine point lets the charge out before it grows."
+  },
+  {
+   "q_ar": "لماذا يعبر شريط الربط من فوق المفصلة؟",
+   "q_en": "Why does a bonding jumper cross the hinge?",
+   "choices_ar": [
+    "ليعطي التيار طريقاً لا يمر في المفصلة",
+    "ليمنع السطح من الحركة",
+    "ليحمل وزن السطح",
+    "ليزيّت المفصلة"
+   ],
+   "choices_en": [
+    "To give the current a path that does not go through the hinge",
+    "To stop the surface from moving",
+    "To carry the weight of the surface",
+    "To lubricate the hinge"
+   ],
+   "answer": 0,
+   "explain_ar": "التلامس داخل المفصلة متقطع، والتيار فيه يحرق.",
+   "explain_en": "The contact inside a hinge comes and goes, and current there burns."
+  },
+  {
+   "q_ar": "ضربت صاعقة الطائرة، والمحرك والأجهزة تعمل. ماذا بعد الهبوط؟",
+   "q_en": "Lightning has struck the aircraft, and the engine and the instruments work. What comes after landing?",
+   "choices_ar": [
+    "رحلة قصيرة للتجربة",
+    "لا شيء",
+    "فحص قبل أي طيران، وتسجيل الضربة",
+    "غسل الطائرة فقط"
+   ],
+   "choices_en": [
+    "A short test flight",
+    "Nothing",
+    "An inspection before any flight, and a record of the strike",
+    "Only a wash"
+   ],
+   "answer": 2,
+   "explain_ar": "ضررها قد يكون في مفصلة أو شريط لا تراه من الخارج.",
+   "explain_en": "The damage may be in a hinge or a jumper that you do not see from outside."
+  },
+  {
+   "q_ar": "ما أفضل حماية من الصاعقة؟",
+   "q_en": "What is the best protection from lightning?",
+   "choices_ar": [
+    "فتائل أكثر",
+    "مسافة كافية من العاصفة",
+    "إطفاء الراديو",
+    "الطيران في الهواء الصافي بجانبها"
+   ],
+   "choices_en": [
+    "More wicks",
+    "Enough distance from the storm",
+    "Turning off the radio",
+    "Flying in the clear air beside it"
+   ],
+   "answer": 1,
+   "explain_ar": "قد تضرب في هواء صافٍ قرب العاصفة.",
+   "explain_en": "It can strike in clear air near the storm."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-85 to 9-86, Figure 9-145; Chapter 11, pp. 11-73 to 11-74, Figure 11-160"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-186, 11-193 and 11-195, pp. 11-73 and 11-80 to 11-81"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, Lightning Strike, p. 10-16"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraphs 7-6-12 and 7-1-26 e"
+  },
+  {
+   "id": "AWH",
+   "loc": "Paragraph 22.7.2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 3, pp. 3-11 to 3-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-70; Section 6, equipment list, ATA 23; Supplement 1, p. S1-10"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أماكن فتائل التفريغ في الرسم المتحرك للتوضيح.",
+   "reason": "دليل 172S يقول إنها في نقاط مختلفة ولا يعطي توزيعها. وأشرطة الربط على المفصلات غير مذكورة في دليل المعلومات، وتُطابَق مع دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

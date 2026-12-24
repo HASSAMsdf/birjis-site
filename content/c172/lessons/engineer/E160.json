@@ -1,0 +1,319 @@
+{
+ "id": "E160",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 160,
+ "title_ar": "ثقوب التصريف والماء المحبوس",
+ "title_en": "Drain holes and trapped water",
+ "ata": [
+  "51",
+  "53"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح لماذا تُترك فتحات في أسفل الهيكل.",
+  "أن تعرف كيف يصل الماء إلى أخفض نقطة، وما الذي يوقفه.",
+  "أن تذكر ثلاثة أضرار للماء المحبوس.",
+  "أن تفرّق بين فتحة التصريف وصمام تصريف الوقود.",
+  "أن تفحص فتحة تصريف وتفتحها دون أن تضرها."
+ ],
+ "objectives_en": [
+  "Explain why holes are left at the bottom of the structure.",
+  "Know how water reaches the lowest point, and what stops it.",
+  "Name three kinds of harm from trapped water.",
+  "Tell a drain hole from a fuel drain valve.",
+  "Check a drain hole and open it without harming it."
+ ],
+ "summary_ar": "الماء يدخل الهيكل مهما فعلت: من باب، ومن مفصلة، ومن هواء رطب. المهم أن يخرج. تعرّف على فتحات التصريف، ولماذا توضع في أخفض نقطة، وماذا يحدث حين تنسد.",
+ "summary_en": "Water gets into the structure whatever you do: at a door, at a hinge, from damp air. What matters is that it gets out. Meet the drain holes, why they are at the lowest point, and what happens when they are blocked.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "دعه يخرج",
+   "heading_en": "Let it out",
+   "text": "تغسل السيسنا، فتسمع الماء يجري في بطنها. من أين دخل؟ من حافة باب، ومن شق مفصلة، ومن فتحة تهوية. وفي ليلة باردة قد يصل الماء بلا غسل ولا مطر: يتكاثف من الهواء على المعدن البارد.\n\nلا يستطيع أحد أن يمنع كل قطرة. لذلك يفترض المصمم أن الماء سيدخل، ويترك له طريقاً إلى الخارج: فتحة التصريف (Drain hole).",
+   "text_en": "You wash the Cessna and hear water running in its belly. Where did it get in? At the edge of a door, at the gap of a hinge, at a vent. On a cold night water may arrive with no washing and no rain: it condenses from the air on the cold metal.\n\nNobody can stop every drop. So the designer assumes that water will get in, and leaves it a way out: the drain hole."
+  },
+  {
+   "type": "text",
+   "heading": "ابحث عن أخفض نقطة",
+   "heading_en": "Look for the lowest point",
+   "text": "الفتحة نفسها بسيطة: ثقب صغير في القشرة. المهم مكانها. الماء ينزل حتى يصل إلى أخفض نقطة في كل حيّز مغلق، فهناك توضع الفتحة.\n\nوالحيّز ليس حوضاً أملس. في داخله أطر ومقويات وأضلاع تلتقي بالقشرة السفلى، وكل زاوية بينها تصلح سداً صغيراً. لذلك تُترك تحت هذه القطع ممرات يعبر منها الماء إلى الفتحة. إن سُدّ الممر بقي الماء خلفه، ولو كانت الفتحة مفتوحة.\n\nوأخفض نقطة ليست ثابتة. أوقف الطائرة على أرض مائلة فتنتقل إلى مكان آخر.",
+   "text_en": "The hole itself is simple: a small hole in the skin. What matters is its place. Water goes down until it reaches the lowest point of every closed space, and that is where the hole is put.\n\nThe space is not a smooth basin. Inside it are frames, stiffeners and ribs that meet the lower skin, and every corner between them can act as a small dam. So passages are left under these parts, through which the water reaches the hole. If a passage is blocked the water stays behind it, even if the hole is open.\n\nAnd the lowest point is not fixed. Park the aircraft on a slope and it moves somewhere else."
+  },
+  {
+   "type": "text",
+   "heading": "الزيت يخفي الماء",
+   "heading_en": "Oil hides water",
+   "text": "بطن الطائرة يجمع كل ما ينزل: ماء، وزيت، وغبار، وقطعة سلك، ومسمار. والزيت أخف من الماء فيطفو فوقه. تنظر من فوق فترى زيتاً، وتقول: لا بأس، الزيت يحمي المعدن. لكن تحته طبقة ماء تعمل في صمت، لا يصلها الهواء ولا تجف.",
+   "text_en": "The belly of the aircraft collects everything that comes down: water, oil, dust, a piece of wire, a screw. Oil is lighter than water, so it floats on it. You look from above, see oil, and say: no harm, oil protects metal. But under it is a layer of water that works in silence, never reached by the air and never dry."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "belly_drains",
+   "caption": "حيّز في بطن الطائرة من الداخل، والطائرة نفسها فوقه أو بجانبه. الرسم يشرح الفكرة، وليس خريطة لفتحات السيسنا.",
+   "caption_en": "A space in the belly seen from inside, with the aircraft itself above it or beside it. The drawing explains the idea; it is not a map of the holes of the Cessna.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "يدخل الماء من الجنب، وينزل على القشرة، ويمر تحت الأطر إلى أخفض نقطة، ومنها إلى الخارج.",
+     "text_en": "Water gets in at the side, runs down the skin, and passes under the frames to the lowest point, and from there outside."
+    },
+    {
+     "at": 0.22,
+     "show": 0.37,
+     "text": "تقف الطائرة على أرض مائلة فتنتقل أخفض نقطة، ويخرج الماء من فتحة أخرى.",
+     "text_en": "The aircraft stands on a slope, so the lowest point moves, and the water leaves through another hole."
+    },
+    {
+     "at": 0.45,
+     "show": 0.64,
+     "text": "تسد الأوساخ الفتحة الوسطى فيتجمع الماء، ويطفو الزيت فوقه فلا ترى من أعلى إلا زيتاً.",
+     "text_en": "Dirt blocks the middle hole and water collects; oil floats on it, and from above you see nothing but oil."
+    },
+    {
+     "at": 0.66,
+     "show": 0.78,
+     "text": "تحت الزيت يبقى الماء أياماً على المعدن، فيبدأ التآكل حيث لا تنظر.",
+     "text_en": "Under the oil the water stays on the metal for days, and corrosion starts where you do not look."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "تُنظَّف الفتحة فيخرج الماء والزيت، ثم يُعالَج التآكل قبل أن يكبر.",
+     "text_en": "The hole is cleaned and the water and oil leave; then the corrosion is treated before it grows."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "أماكن في السيسنا يهمها التصريف",
+   "label_en": "Places on the Cessna where draining matters",
+   "parts": [
+    "fuselage",
+    "floor_panel",
+    "stringer",
+    "wing_skin",
+    "elevator",
+    "rudder",
+    "pitot_mast"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أضرار",
+   "heading_en": "Three kinds of harm",
+   "text": "الأول التآكل، ويبدأ حيث لا تنظر.\n\nوالثاني على أسطح التحكم. ماء أو جليد داخل الجنيح أو الدفة يغيّر موازنته، وقد حدثت رفرفة (Flutter) لهذا السبب. لذلك تُفحص فتحات تصريف هذه الأسطح وتهويتها دائماً، راجع الدرس E042.\n\nوالثالث في الأجهزة والأسلاك. لأنبوب بيتو فتحة تصريف، وما يحدث حين تنسد مع فتحته الأمامية تراه في الدرس P024. وفي الأسلاك تُجعل أخفض نقطة في الحزمة بعيدة عن الموصل، فيقطر الماء منها ولا يدخله.",
+   "text_en": "The first is corrosion, and it starts where you do not look.\n\nThe second is on the control surfaces. Water or ice inside an aileron, an elevator or a rudder changes its balance, and flutter has happened for this reason. So the drain holes and the vents of these surfaces are always checked; see lesson E042.\n\nThe third is in instruments and wiring. The pitot tube has a drain hole, and lesson P024 shows what happens when it is blocked together with the opening in front. In wiring, the lowest point of the bundle is kept away from the connector, so that water drips from there and does not enter it."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "فتحة تصريف أم صمام تصريف؟",
+   "title_en": "Drain hole or drain valve?",
+   "text": "فتحة التصريف ثقب مفتوح دائماً، يُخرج الماء من الهيكل. وصمام التصريف السريع (Quick-drain valve) مغلق دائماً، تفتحه أنت لتأخذ عينة وقود، راجع الدرس E075. إن رأيت ثقباً مفتوحاً تحت الطائرة فلا تسده ظناً أنه تسرب.",
+   "text_en": "A drain hole is always open and lets water out of the structure. A quick-drain valve is always closed, and you open it to take a fuel sample; see lesson E075. If you see an open hole under the aircraft, do not plug it thinking that it is a leak."
+  },
+  {
+   "type": "steps",
+   "title": "افحص الفتحات",
+   "title_en": "Check the holes",
+   "items": [
+    "خذ أماكنها من دليل صيانة الطائرة. لا تعتمد على الذاكرة ولا على طائرة مشابهة.",
+    "نظّف البطن أولاً، ثم انظر إلى كل فتحة: طين، طلاء، مانع تسرب، أو عش حشرة.",
+    "انظر إلى حافتها. التآكل يبدأ هناك لأن الماء يمر بها دائماً.",
+    "افتح المسدودة بأداة لينة لا توسّعها ولا تخدشها.",
+    "انظر من الداخل: امسح الزيت وانظر إلى ما تحته، وأخرج الأوساخ بدل أن تدفعها إلى الممرات.",
+    "سجّل ما وجدت. الفتحة التي تنسد كل مرة تقول إن شيئاً فوقها يتفتت."
+   ],
+   "items_en": [
+    "Take their places from the maintenance manual of the aircraft. Do not rely on memory or on a similar aircraft.",
+    "Clean the belly first, then look at each hole: mud, paint, sealant, or an insect nest.",
+    "Look at its edge. Corrosion starts there because water always passes over it.",
+    "Open a blocked hole with a soft tool that neither enlarges nor scratches it.",
+    "Look from inside: wipe off the oil and see what is under it, and take the dirt out instead of pushing it into the passages.",
+    "Record what you found. A hole that blocks again and again says that something above it is breaking up."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "غسلت الطائرة، فقطر الماء من فتحات البطن كلها إلا واحدة. ما أحسن خبر وما أسوأ خبر؟",
+   "q_en": "You washed the aircraft, and water drips from all the holes in the belly except one. What is the best news, and the worst?",
+   "a_ar": "أحسنه أن الماء لم يصل إلى ذلك الحيّز. وأسوأه أنه وصل ولا يستطيع الخروج. من الخارج يبدو الاثنان سواء: فتحة جافة. لذلك لا تكفي النظرة. مرّر أداة لينة في الفتحة، وانظر من الداخل.",
+   "a_en": "The best is that no water reached that space. The worst is that it did and cannot get out. From outside the two look the same: a dry hole. So a glance is not enough. Pass a soft tool through the hole, and look from inside."
+  },
+  {
+   "type": "text",
+   "heading": "بعد كل إصلاح وطلاء",
+   "heading_en": "After every repair and paint job",
+   "text": "رقعة جديدة على القشرة قد تغطي فتحة، أو تقطع ممراً في الداخل. لذلك يُعاد في الجزء الجديد ما كان في القديم: فتحة بالقياس نفسه في المكان نفسه. وإن اعترضت التقوية طريق الماء فقد يلزم فتحة إضافية، لكن بالبيانات المعتمدة لا بالمثقاب والرأي.\n\nوبعد الطلاء انظر إلى كل فتحة. طبقة طلاء واحدة تكفي لسدها.",
+   "text_en": "A new patch on the skin may cover a hole, or cut a passage inside. So the new part gets what the old one had: a hole of the same size in the same place. If the reinforcement stands in the way of the water, an additional hole may be needed, but from approved data and not by drill and opinion.\n\nAfter painting, look at every hole. One coat of paint is enough to close it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الفتحة تُدخل الماء فأغلقها.» ما يدخل منها قليل، وما يخرج منها كثير.\n\n«رأيت زيتاً فاطمأننت.» الزيت غطاء. ماذا تحته؟\n\n«فتحت الثقب بمسمار أكبر.» وسّعته وخدشت طلاءه، فبدأ التآكل من حافته.\n\n«البطن نظيف من الخارج.» الماء في الداخل.",
+   "text_en": "\"The hole lets water in, so I close it.\" What gets in through it is little; what gets out through it is much.\n\n\"I saw oil and felt safe.\" Oil is a cover. What is under it?\n\n\"I opened the hole with a bigger nail.\" You enlarged it and scratched its paint, and corrosion started at its edge.\n\n\"The belly is clean outside.\" The water is inside."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الماء سيدخل، فاترك له طريقاً. الفتحة في أخفض نقطة، والممرات تحت الأطر توصله إليها. إن انسدت بقي الماء تحت الزيت وعمل وحده. نظّفها، وانظر إلى حافتها، وتأكد منها بعد كل غسل وطلاء وإصلاح.",
+   "text_en": "Water will get in, so leave it a way out. The hole is at the lowest point, and the passages under the frames lead the water to it. If it is blocked, the water stays under the oil and works undisturbed. Clean it, look at its edge, and check it after every wash, paint job and repair."
+  }
+ ],
+ "key_terms": [
+  "drain_hole",
+  "corrosion",
+  "flutter",
+  "quick_drain_valve",
+  "sealant"
+ ],
+ "facts_used": [],
+ "parts": [
+  "fuselage",
+  "floor_panel",
+  "stringer",
+  "wing_skin",
+  "elevator",
+  "rudder",
+  "pitot_mast"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أين توضع فتحة التصريف في حيّز مغلق؟",
+   "q_en": "Where is the drain hole put in a closed space?",
+   "choices_ar": [
+    "في أعلى نقطة",
+    "قرب الباب",
+    "في أخفض نقطة يصل إليها الماء",
+    "في أي مكان فارغ"
+   ],
+   "choices_en": [
+    "At the highest point",
+    "Near the door",
+    "At the lowest point that water reaches",
+    "At any free place"
+   ],
+   "answer": 2,
+   "explain_ar": "الماء ينزل بوزنه، فتوضع الفتحة حيث ينتهي.",
+   "explain_en": "Water goes down by its own weight, so the hole is put where it ends."
+  },
+  {
+   "q_ar": "رأيت طبقة زيت في بطن الطائرة. ماذا تفعل؟",
+   "q_en": "You see a layer of oil in the belly of the aircraft. What do you do?",
+   "choices_ar": [
+    "تمسحها وتنظر إلى ما تحتها",
+    "تتركها لأنها تحمي",
+    "تضيف زيتاً نظيفاً",
+    "تغلق الفتحة حتى لا ينقط الزيت"
+   ],
+   "choices_en": [
+    "You wipe it off and look at what is under it",
+    "You leave it because it protects",
+    "You add clean oil",
+    "You close the hole so that the oil does not drip"
+   ],
+   "answer": 0,
+   "explain_ar": "الزيت يطفو على الماء ويخفيه.",
+   "explain_en": "Oil floats on water and hides it."
+  },
+  {
+   "q_ar": "لماذا يهم الماء داخل الجنيح أكثر من وزنه القليل؟",
+   "q_en": "Why does water inside an aileron matter more than its small weight?",
+   "choices_ar": [
+    "لأنه يبرد المقصورة",
+    "لأنه يغيّر لون الطلاء",
+    "لأنه يبطئ المحرك",
+    "لأنه يغيّر موازنة السطح وقد يسمح بالرفرفة"
+   ],
+   "choices_en": [
+    "Because it cools the cabin",
+    "Because it changes the colour of the paint",
+    "Because it slows the engine",
+    "Because it changes the balance of the surface and may allow flutter"
+   ],
+   "answer": 3,
+   "explain_ar": "الموازنة محسوبة بدقة حول خط المفصلة.",
+   "explain_en": "The balance is set closely about the hinge line."
+  },
+  {
+   "q_ar": "وُضعت رقعة على القشرة فغطت فتحة تصريف. ما الصحيح؟",
+   "q_en": "A patch on the skin has covered a drain hole. What is right?",
+   "choices_ar": [
+    "تكفي الفتحات الأخرى",
+    "يُفتح في الرقعة ثقب مماثل في المكان نفسه",
+    "يُفتح ثقب أكبر في أي مكان",
+    "يُملأ الحيّز بمانع التسرب"
+   ],
+   "choices_en": [
+    "The other holes are enough",
+    "A matching hole is made in the patch at the same place",
+    "A larger hole is made anywhere",
+    "The space is filled with sealant"
+   ],
+   "answer": 1,
+   "explain_ar": "الجزء الجديد يؤدي كل ما كان يؤديه القديم.",
+   "explain_en": "The new part does everything that the old one did."
+  },
+  {
+   "q_ar": "وجدت ثقباً مفتوحاً في بطن الطائرة، ودليل الصيانة يسميه فتحة تصريف. ماذا تفعل به؟",
+   "q_en": "You find an open hole in the belly of the aircraft, and the maintenance manual calls it a drain hole. What do you do with it?",
+   "choices_ar": [
+    "أسده ببرشامة",
+    "آخذ منه عينة الوقود",
+    "أتركه مفتوحاً وأتأكد أنه غير مسدود",
+    "أغطيه بالطلاء"
+   ],
+   "choices_en": [
+    "Close it with a rivet",
+    "Take the fuel sample from it",
+    "Leave it open and make sure that it is not blocked",
+    "Cover it with paint"
+   ],
+   "answer": 2,
+   "explain_ar": "الماء يحتاج هذا الطريق. وإن لم تعرف ثقباً فابحث عنه في دليل الصيانة قبل أن تسده.",
+   "explain_en": "Water needs this way out. If you do not know what a hole is, look it up in the maintenance manual before you close it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, pp. 8-11 to 8-12 (preventive maintenance, bilge areas, water entrapment areas)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-50, 6-67 and 6-70, pp. 6-13 to 6-16; Chapter 4, par. 4-36, p. 4-9; Chapter 1, par. 1-37, p. 1-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-92; Chapter 9, pp. 9-82 and 9-95"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, p. 8-10 (pitot drain hole)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24 (nests in openings after storage outside)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في السيسنا 172S فتحات تصريف في أسفل الهيكل وأسطح التحكم.",
+   "reason": "العدد والأماكن بلا مصدر عام مفتوح، لذلك لا يذكر الدرس عدداً ولا خريطة. يُطابَق مع دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
