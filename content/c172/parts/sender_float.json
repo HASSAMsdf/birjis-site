@@ -1,0 +1,92 @@
+{
+ "id": "sender_float",
+ "no": 294,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "عوامة المرسِل وذراعها",
+ "name_en": "Sender float and arm",
+ "function_ar": "عوامة على ذراع رفيعة تصعد وتنزل مع سطح الوقود، فتحرك المرسل.",
+ "function_en": "A float on a thin arm that rises and falls with the fuel surface and moves the sender.",
+ "description_ar": "عوامة المرسل وذراعها (Sender float and arm, ATA 28) هي الجزء الذي يلمس الوقود من مرسل الكمية. العوامة أخف من الوقود فتبقى على سطحه، والذراع سلك رفيع يصلها بمحور على جسم المرسل. ينزل الوقود فتنزل العوامة وتدور الذراع حول المحور، فيتحول الارتفاع إلى حركة صغيرة يقرؤها المرسل. ولحركة العوامة حدود. ففي هذه الطائرة تصل العوامة إلى أعلى مداها قبل أن يمتلئ الخزان، وبعد ذلك يبقى المؤشر واقفاً مهما زاد الوقود. لذلك لا يستطيع المؤشر وحده أن يقول إن الخزان ممتلئ؛ يقولها النظر من فتحة التعبئة. وفي الأسفل يبقى في الخزان وقود لا يُستعمل حين يقرأ المؤشر صفراً. وأعطالها قليلة لكنها واضحة: ذراع انثنت فصارت القراءة أعلى أو أقل من الحقيقة، أو عوامة علقت فوقف المؤشر، أو عوامة دخلها الوقود فثقلت وغاصت فقرأ المؤشر أقل من الموجود. مثال من الساحة: طار الطيار ساعة ومؤشر الخزان الأيمن لم يتحرك من مكانه بعد أن نزل الوقود عن مداه الأعلى، فيبلغ عنه لأن العوامة قد تكون عالقة.",
+ "description_en": "The sender float and arm (ATA 28) are the part of the quantity sender that touches the fuel. The float is lighter than fuel, so it stays on the surface, and the arm is a thin wire that joins it to a pivot on the sender's body. As the fuel goes down, the float goes down and the arm turns about the pivot, so the height becomes a small movement that the sender reads. The float's movement has limits. On this airplane the float reaches the top of its travel before the tank is full, and after that the indicator stands still however much fuel is added. The indicator alone therefore cannot say that the tank is full; looking through the filler opening can. At the lower end, some fuel that cannot be used is left in the tank when the indicator reads zero. Its faults are few but clear: an arm that has bent, so that the reading is higher or lower than the truth; a float that has stuck, so that the indicator stops; or a float that has taken in fuel, become heavy and sunk, so that the indicator reads less than there is. A ramp example: the pilot has flown for an hour and the right tank's indicator has not moved although the fuel has gone below the top of its travel, so it is reported, because the float may be stuck.",
+ "location_ar": "داخل كل خزان جناح، معلقة بجسم مرسل الكمية وتطفو على سطح الوقود.",
+ "location_en": "Inside each wing tank, hanging from the body of the quantity sender and floating on the fuel surface.",
+ "mesh_nodes": [
+  "sender_float"
+ ],
+ "camera": {
+  "pos": [
+   0.16,
+   2.1,
+   1.65
+  ],
+  "target": [
+   0.03,
+   1.99,
+   1.26
+  ]
+ },
+ "explode": [
+  -0.12,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "حرك الذراع باليد والمرسل خارج الخزان: الحركة ناعمة من أولها إلى آخرها بلا احتكاك.",
+  "افحص الذراع بحثاً عن انثناء، والعوامة بحثاً عن شق أو وقود في داخلها.",
+  "تأكد أن العوامة لا تلمس جدار الخزان أو أضلاعه في أي موضع من مداها.",
+  "لا تُثنى الذراع لتصحيح القراءة إلا إذا كان دليل الصيانة يحدد ذلك وطريقته."
+ ],
+ "inspection_en": [
+  "Move the arm by hand with the sender out of the tank: the movement is smooth from end to end, without rubbing.",
+  "Inspect the arm for bending, and the float for a crack or fuel inside it.",
+  "Make sure the float does not touch the tank's wall or ribs anywhere in its travel.",
+  "The arm is not bent to correct the reading unless the maintenance manual sets this and how to do it."
+ ],
+ "pilot_notes_ar": [
+  "مؤشر على أعلى مداه لا يعني خزاناً ممتلئاً؛ انظر من فتحة التعبئة.",
+  "مؤشر لا يتحرك مع مرور الوقت ينبغي أن يثير شكك: احسب الوقود من زمن الطيران والاستهلاك، وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "An indicator at the top of its travel does not mean a full tank; look through the filler opening.",
+  "An indicator that does not move as time passes should make you doubt it: work out the fuel from flight time and consumption, and report it to maintenance."
+ ],
+ "related": [
+  "fuel_quantity_sender",
+  "fuel_tank",
+  "fuel_filler_cap"
+ ],
+ "lessons": [
+  "E082",
+  "E074",
+  "P020",
+  "P070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Indicating System, p. 7-38 – 7-39"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-37, Figures 14-67 – 14-69"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل العوامة وطول ذراعها والجهة التي تمتد إليها.",
+   "reason": "لا مصدر عام يبينها لهذه الطائرة؛ الرسم من شكل المرسل العام في AF ص 14-37، والعوامة مرسومة والخزان نحو نصفه."
+  },
+  {
+   "claim_ar": "العوامة قد يدخلها الوقود فتغوص، والذراع قد تنثني.",
+   "reason": "أعطال عامة لهذا النوع من المرسلات، لا من دليل هذه الطائرة؛ تُطابق مع دليل الصيانة."
+  }
+ ]
+}

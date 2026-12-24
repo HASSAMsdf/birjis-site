@@ -1,0 +1,110 @@
+{
+ "id": "vent_check_valve",
+ "no": 297,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "صمام عدم الرجوع لخط التهوية",
+ "name_en": "Vent check valve",
+ "function_ar": "صمام في خط تهوية الخزان الأيسر يدخل الهواء بسهولة ويمنع الوقود من الخروج منه.",
+ "function_en": "A valve in the left tank's vent line that lets air in easily and keeps fuel from going out through it.",
+ "description_ar": "صمام عدم الرجوع لخط التهوية (Vent check valve, ATA 28) صمام باتجاه واحد في الخط الذي يهوي الخزانين إلى الجو. يذكر دليل معلومات الطائرة أن الخزان الأيسر يتنفس من خط فيه هذا الصمام، ويخرج من أسفل الجناح الأيسر قرب الدعامة. والفكرة بسيطة: قلابة خفيفة على مفصل. ينقص الوقود فيهبط الضغط في الخزان، فيفتحها الهواء الداخل. ويتأرجح الوقود نحوها في المنعطف أو على أرض مائلة فيغلقها. فلو بقي الصمام مغلقاً نقص الهواء الداخل وقل نزول الوقود، وتبقى الأغطية المهوّاة طريقاً ثانياً. ولو بقي مفتوحاً خرج الوقود من فتحة التهوية والخزان ممتلئ. مثال من الساحة: قطرات زرقاء تنزل من أنبوب التهوية بعد الملء والطائرة على أرض مستوية، وتتكرر كل مرة؛ فالشك هنا في صمام لا يغلق، لا في غطاء التعبئة.",
+ "description_en": "The vent check valve (ATA 28) is a one-way valve in the line that vents the two tanks to the outside. The airplane's information manual says that the left tank breathes through a line with this valve in it, which comes out of the bottom of the left wing near the strut. The idea is simple: a light flap on a hinge. As fuel is used, the pressure in the tank drops and the incoming air opens it. When fuel sloshes toward it in a turn or on sloping ground, the fuel closes it. If the valve stayed closed, less air would come in and less fuel would flow down, and the vented caps would remain as a second way. If it stayed open, fuel would come out of the vent opening when the tank is full. A ramp example: blue drops fall from the vent tube after filling although the airplane is on level ground, and it happens every time; here the suspicion is a valve that does not close, not the filler cap.",
+ "location_ar": "في الجناح الأيسر، على خط التهوية من جهة الخزان.",
+ "location_en": "In the left wing, on the vent line at its tank side.",
+ "mesh_nodes": [
+  "vent_check_valve"
+ ],
+ "camera": {
+  "pos": [
+   0.05,
+   2.09,
+   -1.91
+  ],
+  "target": [
+   -0.13,
+   1.97,
+   -2.27
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.16
+ ],
+ "inspection_ar": [
+  "تأكد أن الصمام يفتح في اتجاه ويغلق في الآخر، بالطريقة التي يحددها دليل الصيانة.",
+  "ابحث عن أوساخ أو أعشاش حشرات في الخط، فهي قد تسد الصمام أو تمنعه من الإغلاق.",
+  "بعد التركيب تأكد من اتجاه الصمام: المركب بالعكس يمنع دخول الهواء من هذا الخط.",
+  "ابحث عن أثر وقود جاف على أسفل الجناح خلف فتحة التهوية."
+ ],
+ "inspection_en": [
+  "Make sure the valve opens one way and closes the other, in the way the maintenance manual sets.",
+  "Look for dirt or insect nests in the line; they may block the valve or keep it from closing.",
+  "After installation, make sure the valve faces the right way: fitted backwards, it keeps air from coming in through this line.",
+  "Look for a dry trace of fuel on the bottom of the wing behind the vent opening."
+ ],
+ "pilot_notes_ar": [
+  "افحص فتحة التهوية تحت الجناح الأيسر قبل كل رحلة: سالكة بلا طين أو حشرات.",
+  "لا تنفخ في أنبوب التهوية ولا تدخل فيه سلكاً؛ إن شككت بانسداد فأبلغ الصيانة.",
+  "هبوط تدفق الوقود من الخزانين معاً قد يكون من التهوية؛ اتبع قائمة الطوارئ في دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Inspect the vent opening under the left wing before every flight: clear, with no mud or insects.",
+  "Do not blow into the vent tube or push a wire into it; if you suspect a blockage, report it to maintenance.",
+  "A drop in the fuel flow from both tanks may come from the vent; follow the emergency checklist in your airplane's manual."
+ ],
+ "related": [
+  "fuel_vent_line",
+  "tank_crossover_vent",
+  "fuel_tank",
+  "fuel_filler_cap"
+ ],
+ "lessons": [
+  "E074",
+  "P020",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel Venting, p. 7-26"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Venting, p. 7-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Preflight Inspection"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-9 – 14-11, Figure 14-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-33, p. 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الصمام قلابة خفيفة على مفصل يغلقها الوقود.",
+   "reason": "الدليل يثبت وجود الصمام في الخط، والمخطط يرسم داخل الخزان ذراعاً عند فتحة الخط؛ شكله من الداخل فهم عام. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "موضع الصمام على الطرف العلوي للخط المرسوم.",
+   "reason": "المخطط يرسمه عند طرف الخزان الأيسر الخارجي؛ والمجسم لا يرسم القطعة بين الخزان والخط النازل قرب الدعامة، فوُضع على طرف الخط من جهة الخزان."
+  },
+  {
+   "claim_ar": "لون القطرات أزرق.",
+   "reason": "لون درجة الوقود الأكثر استعمالاً مع هذا المحرك؛ اللون الصحيح ما يذكره دليل الطائرة لدرجة وقودها."
+  }
+ ]
+}

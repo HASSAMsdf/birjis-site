@@ -1,0 +1,112 @@
+{
+ "id": "fuel_quantity_sender",
+ "no": 293,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "مرسِل كمية الوقود",
+ "name_en": "Fuel quantity sender",
+ "function_ar": "وحدة في كل خزان جناح تحول ارتفاع الوقود إلى إشارة كهربائية يعرضها مؤشر الكمية.",
+ "function_en": "A unit in each wing tank that turns the fuel level into an electrical signal for the quantity indicator.",
+ "description_ar": "مرسِل كمية الوقود (Fuel quantity sender, ATA 28) قطعة ثابتة في كل خزان جناح، لها جزء يتحرك مع الوقود هو العوامة وذراعها. وفي هذه الطائرة مرسلان من نوع العوامة، واحد لكل خزان. والمرسل الشائع من هذا النوع فيه مقاومة متغيرة: ترتفع العوامة أو تنزل فيتحرك طرف الذراع على المقاومة، فيتغير التيار الذاهب إلى نظام العرض، فيُقرأ كميةً. ولذلك يقيس المرسل ارتفاع السطح في نقطة واحدة، لا كمية الوقود كلها. فإن مالت الطائرة أو انزلقت تحرك السطح وتغيرت القراءة والكمية كما هي. ويرسم مخطط الوقود في دليل معلومات الطائرة المرسل على ظهر الخزان. وتراقب دائرة العرض المرسل نفسه: فإن انقطع سلكه أو حصل فيه قصر ظهرت على مؤشر ذلك الخزان علامة خطأ حمراء بدل القراءة. مثال من الهنجر: علامة خطأ على مؤشر الخزان الأيسر وحده؛ يبدأ الفني بالوصلة الكهربائية للمرسل قبل أن يفكر بفك المرسل نفسه، فيجد طرف السلك مرتخياً.",
+ "description_en": "The fuel quantity sender (ATA 28) is a fixed unit in each wing tank, with one part that moves with the fuel: the float and its arm. This airplane has two senders of the float type, one for each tank. The common sender of this type has a variable resistor in it: the float rises or falls, the end of the arm moves over the resistor, the current that goes to the display system changes, and it is read as a quantity. The sender therefore measures the height of the surface at one point, not the whole quantity of fuel. If the airplane banks or slips, the surface moves and the reading changes while the quantity stays as it is. The fuel schematic in the airplane's information manual draws the sender on the top of the tank. The display circuit also watches the sender itself: if its wire is open or shorted, a red X appears on that tank's indicator in place of the reading. A hangar example: there is an X on the left tank's indicator alone; the technician starts at the sender's electrical connection before thinking of removing the sender itself, and finds the wire end loose.",
+ "location_ar": "في كل خزان جناح، أبعد عن البدن من غطاء التعبئة. يرسمه مخطط الدليل على ظهر الخزان وجسمه داخله.",
+ "location_en": "In each wing tank, farther from the fuselage than the filler cap. The manual's schematic draws it on the top of the tank with its body inside.",
+ "mesh_nodes": [
+  "fuel_quantity_sender"
+ ],
+ "camera": {
+  "pos": [
+   0.32,
+   2.16,
+   1.58
+  ],
+  "target": [
+   0.09,
+   2.04,
+   1.25
+  ]
+ },
+ "explode": [
+  0,
+  0.24,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الوصلة الكهربائية والسلك وربط التأريض بحثاً عن ارتخاء أو تآكل.",
+  "ابحث حول قاعدة المرسل عن بقعة وقود، فحشيتها قد تسرب.",
+  "قارن قراءة المؤشر بالكمية الموجودة فعلاً، بالطريقة التي يحددها دليل الصيانة.",
+  "قبل أي عمل قرب الخزان: الطائرة مؤرضة، ولا مصدر شرر، ومطفأة الحريق قريبة."
+ ],
+ "inspection_en": [
+  "Inspect the electrical connection, the wire and the ground bond for looseness or corrosion.",
+  "Look around the sender's base for a fuel stain, because its gasket may leak.",
+  "Compare the indicator's reading with the quantity really in the tank, in the way the maintenance manual sets.",
+  "Before any work near the tank: the airplane is grounded, there is no source of sparks, and a fire extinguisher is close."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى الوقود في كل خزان بعينك قبل كل رحلة، وقارنه بالمؤشر.",
+  "لا تعتمد على المؤشر في الانعطاف غير المتوازن أو الانزلاق أو الأوضاع غير المعتادة.",
+  "علامة خطأ حمراء على مؤشر خزان تعني عطلاً في إشارته، لا أن الخزان فارغ."
+ ],
+ "pilot_notes_en": [
+  "Look at the fuel in each tank yourself before every flight, and compare it with the indicator.",
+  "Do not rely on the indicator in skids, slips or unusual attitudes.",
+  "A red X on a tank's indicator means a fault in its signal, not that the tank is empty."
+ ],
+ "related": [
+  "fuel_tank",
+  "sender_float",
+  "fuel_filler_cap",
+  "tank_outlet_screen"
+ ],
+ "lessons": [
+  "E082",
+  "E074",
+  "E092",
+  "P020",
+  "P070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Indicating System, p. 7-38 – 7-39"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-9"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-37, Figure 14-69"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-37 – 8-38, p. 8-22"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المرسل في هذه الطائرة يعمل بمقاومة متغيرة.",
+   "reason": "دليل الطائرة يقول «من نوع العوامة» فقط؛ عمل المقاومة وصف عام من AF ص 14-37. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "المرسل مثبت على ظهر الخزان وله قاعدة مستديرة بمسامير.",
+   "reason": "المخطط الذي يرسمه فوق الخزان رسم توضيحي لا رسم موضع، وجدول الأوزان يعطي بعده عن الجدار الناري فقط. نتائج بحث عامة لم تُفتح وثيقتها تصف فكه من فتحات وصول في الجناح، فقد يكون على جانب الخزان. بعده عن البدن وشكل قاعدته وعدد مساميرها اختيار في الرسم. يُطابق مع دليل الصيانة قبل الاعتماد."
+  },
+  {
+   "claim_ar": "علامة الخطأ الحمراء على المؤشر.",
+   "reason": "تخص لوحة العدادات الزجاجية؛ في الطائرات ذات العدادات التقليدية يختلف العرض (دليل المعلومات ص 7-25)."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "compression_ring",
+ "no": 260,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "حلقة الضغط",
+ "name_en": "Compression ring",
+ "function_ar": "حلقة معدنية مشقوقة قرب رأس المكبس، تضغط على جدار الأسطوانة فلا تعبر غازات الاحتراق.",
+ "function_en": "A split metal ring near the piston head that presses on the cylinder wall so combustion gases do not get past.",
+ "description_ar": "حلقة الضغط (Compression ring, ATA 72) حلقة نابضة توضع في أخدود قرب رأس المكبس. تحاول دائماً أن تنفتح، فتضغط على جدار الأسطوانة من كل الجهات وتسد الفراغ بينه وبين المكبس. وعليها أن تُحكم في مكانين: على الجدار، وعلى جانب الأخدود. فالأخدود الواسع يفسد حلقة جديدة سليمة. وهي مشقوقة ليمكن فتحها فوق المكبس، ومن الشق يتسرب قليل من الغاز؛ لذلك توزَّع شقوق الحلقات حول المكبس حتى لا تصطف ويجد الغاز طريقاً مستقيماً. وأكثر الحلقات من حديد الزهر، وفي بعض المحركات تكون العليا من فولاذ مطلي بالكروم لأنها الأقرب إلى الحرارة. وهنا قاعدة لا تُنسى: لا توضع حلقة كروم مع جدار مطلي بالكروم. مثال من الورشة: انضغاط أسطوانة ضعيف. يضع الفني قليلاً من زيت المحرك فوق المكبس ويعيد القياس، فيرتفع الانضغاط، لأن الزيت سد مؤقتاً ما لم تسده الحلقات. ولو بقي ضعيفاً لاتجه الشك إلى الصمامات.",
+ "description_en": "The compression ring (ATA 72) is a springy ring placed in a groove near the piston head. It always tries to open, so it presses on the cylinder wall on all sides and closes the gap between the wall and the piston. It has to seal in two places: on the wall and on the side of the groove. So a worn, wide groove spoils a sound new ring. It is split so that it can be opened over the piston, and a little gas leaks through the gap; that is why the gaps of the rings are spaced around the piston, so that they do not line up and give the gas a straight path. Most rings are cast iron, and in some engines the top one is chrome-plated steel, because it is the closest to the heat. Here is a rule not to forget: a chrome ring is not used with a chrome-plated wall. A shop example: a cylinder has low compression. The technician puts a little engine oil above the piston and measures again, and the compression rises, because the oil has sealed for a while what the rings did not. Had it stayed low, suspicion would turn to the valves.",
+ "location_ar": "في الأخاديد العليا من كل مكبس، مباشرة تحت رأسه.",
+ "location_en": "In the upper grooves of each piston, just below its head.",
+ "mesh_nodes": [
+  "compression_ring"
+ ],
+ "camera": {
+  "pos": [
+   2.04,
+   1.57,
+   0.55
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.22
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.34
+ ],
+ "inspection_ar": [
+  "قس خلوص الحلقة الجانبي في أخدودها بمقياس الشرائح، لتعرف مقدار اهتراء الأخدود.",
+  "قبل التركيب طابق نوع الحلقة مع سطح الأسطوانة، ولا تجمع كروماً على كروم.",
+  "وزّع الشقوق حول المكبس وزيّت الحلقات، وتأكد أن كل حلقة في أخدودها وباتجاهها الصحيح.",
+  "استعمل ضاغط الحلقات عند إدخال الأسطوانة ولا تهزها: حلقة تفلت قد تنكسر أو تكسر حافة الأخدود.",
+  "إن وجدت حلقة مكسورة فاجمع قطعها كلها، وتأكد أن شيئاً منها لم يسقط في علبة المرفق."
+ ],
+ "inspection_en": [
+  "Measure the ring's side clearance in its groove with a feeler gauge, to find how much the groove has worn.",
+  "Before installation match the type of ring to the cylinder surface, and never put chrome on chrome.",
+  "Space the gaps around the piston and oil the rings, and make sure that each ring is in its own groove and faces the right way.",
+  "Use a ring compressor when the cylinder goes on and do not rock it: a ring that escapes may break or break the edge of the groove.",
+  "If you find a broken ring, collect all its pieces and make sure that none of it has fallen into the crankcase."
+ ],
+ "pilot_notes_ar": [
+  "مع محرك جديد أو أسطوانة جديدة اتبع تعليمات التشغيل الأولي في دليل الطيران، فبها تستقر الحلقات على الجدار.",
+  "قدرة أضعف من المعتاد مع زيادة في استهلاك الزيت تُبلَّغ: قد تكون حلقة عالقة أو مكسورة."
+ ],
+ "pilot_notes_en": [
+  "With a new engine or a new cylinder follow the break-in instructions in the flight manual, because they seat the rings on the wall.",
+  "Power weaker than usual together with rising oil consumption is reported: it may be a stuck or broken ring."
+ ],
+ "related": [
+  "piston_rings",
+  "oil_control_ring",
+  "cylinder_assembly",
+  "valves",
+  "piston_pin"
+ ],
+ "lessons": [
+  "E066",
+  "E067",
+  "E068",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-12 – 1-13, Figures 1-14 – 1-15"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-11, 10-37, 10-40 – 10-42"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل مكبس من هذا المحرك حلقتا ضغط فوق حلقة التحكم بالزيت.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-13 يقول إن أكثر محركات الطائرات تستعمل حلقتي ضغط مع حلقة زيت أو أكثر، والمجسّم يرسم هذا الترتيب. العدد والمادة في هذا المحرك يُطابقان مع الكتالوج."
+  },
+  {
+   "claim_ar": "القدرة الضعيفة قد يكون سببها حلقة عالقة أو مكسورة.",
+   "reason": "جدول الأعطال في PP ص 10-37 يربط الحلقات باستهلاك الزيت؛ ربطها بالقدرة نتيجة ضعف الانضغاط وهو معروف عموماً."
+  }
+ ]
+}

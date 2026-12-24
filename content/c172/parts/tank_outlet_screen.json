@@ -1,0 +1,99 @@
+{
+ "id": "tank_outlet_screen",
+ "no": 292,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "مصفاة مخرج خزان الوقود",
+ "name_en": "Fuel tank outlet screen",
+ "function_ar": "شبكة على شكل إصبع تغطي مخرج خزان الجناح، فتمنع الأوساخ الكبيرة من دخول خط الوقود.",
+ "function_en": "A finger-shaped screen over the wing tank outlet that keeps larger debris out of the fuel line.",
+ "description_ar": "مصفاة مخرج خزان الوقود (Fuel tank outlet screen, ATA 28) أول مصفاة يمر بها الوقود في طريقه إلى المحرك. يرسمها مخطط نظام الوقود في دليل معلومات الطائرة داخل كل خزان جناح عند مخرجه. والشكل الشائع في الطائرات الخفيفة إصبع من شبكة معدنية على وصلة مسننة تُربط في فتحة المخرج. والإصبع أوسع سطحاً من الفتحة نفسها، فلو علقت به بعض الأوساخ بقي للوقود طريق. ويكون المخرج أعلى قليلاً من قاع الخزان، فيبقى الماء والرواسب تحته حتى تُصرف من صمامات العينة. فالمصفاة لا تغني عن التصريف: الماء يمر من فتحاتها، وعملها حجز ما هو أكبر من الفتحات. وبعدها مصفاة ثانية أدق عند الجدار الناري. مثال من الهنجر: وقود الجناح الأيمن لا ينزل كما ينزل الأيسر مع أن التهوية سليمة، فيفرغ الفني الخزان ويخرج المصفاة، فيجد عليها قطعاً من مانع تسرب قديم انفصل عن درزات الخزان.",
+ "description_en": "The fuel tank outlet screen (ATA 28) is the first screen the fuel passes on its way to the engine. The fuel system schematic in the airplane's information manual draws it inside each wing tank at the outlet. The common form on light aircraft is a finger of metal mesh on a threaded fitting that is screwed into the outlet opening. The finger has more surface than the opening itself, so if some debris sticks to it, the fuel still has a way through. The outlet sits a little above the bottom of the tank, so water and sediment stay below it until they are drained at the sampling valves. The screen therefore does not replace draining: water passes through its openings, and its job is to hold back what is larger than them. After it there is a second, finer strainer at the firewall. A hangar example: fuel from the right wing does not flow down as it does from the left although the vent is clear, so the technician drains the tank, takes the screen out and finds on it pieces of old sealant that came off the tank seams.",
+ "location_ar": "داخل كل خزان جناح، عند مخرجه المنخفض في الطرف القريب من المقصورة.",
+ "location_en": "Inside each wing tank, at its low outlet at the end near the cabin.",
+ "mesh_nodes": [
+  "tank_outlet_screen"
+ ],
+ "camera": {
+  "pos": [
+   0.24,
+   2.06,
+   1.04
+  ],
+  "target": [
+   0.12,
+   1.9,
+   0.67
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.14
+ ],
+ "inspection_ar": [
+  "تُخرج المصفاة وتُنظف في الموعد الذي يحدده دليل الصيانة، بعد تفريغ الخزان.",
+  "انظر إلى ما علق بها قبل غسله: صدأ أو مانع تسرب أو ألياف، فنوعه يدل على مصدره.",
+  "افحص الشبكة بحثاً عن تمزق أو انبعاج، وعن انفصالها عن قاعدتها.",
+  "بعد التركيب افحص الوصلة حول المخرج بحثاً عن تسرب الوقود."
+ ],
+ "inspection_en": [
+  "The screen is taken out and cleaned at the time the maintenance manual sets, after the tank is drained.",
+  "Look at what is stuck to it before washing it: rust, sealant or fibers, because its kind points to its source.",
+  "Inspect the mesh for tears or dents, and for separation from its base.",
+  "After installation, inspect the fitting around the outlet for fuel leaks."
+ ],
+ "pilot_notes_ar": [
+  "المصفاة لا تحجز الماء: خذ عينة من كل نقاط التصريف قبل الرحلة.",
+  "أوساخ ظاهرة في عينة الجناح تعني أن في الخزان أكثر منها؛ أبلغ الصيانة ولا تطِر حتى يُعرف مصدرها."
+ ],
+ "pilot_notes_en": [
+  "The screen does not hold back water: take a sample from every drain point before the flight.",
+  "Visible debris in a wing sample means there is more of it in the tank; report it to maintenance and do not fly until its source is known."
+ ],
+ "related": [
+  "fuel_tank",
+  "wing_fuel_line",
+  "fuel_sampler_drain",
+  "strainer_screen",
+  "fuel_strainer"
+ ],
+ "lessons": [
+  "E074",
+  "E075",
+  "E159",
+  "P020",
+  "P070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-33, Figure 14-58"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-36, p. 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مصفاة المخرج في هذه الطائرة على شكل إصبع مربوط بوصلة مسننة.",
+   "reason": "المخطط يرسم شبكة عند مخرج كل خزان ولا يبين شكلها؛ شكل الإصبع هو الشائع في الطائرات الخفيفة حسب AF ص 14-33. يُطابق مع كتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "موضع المخرج في الطرف الداخلي المنخفض من الخزان، ومقدار بعده عن حافتيه.",
+   "reason": "المخطط يرسم المخرج في الطرف القريب من البدن بلا أبعاد؛ مكانه الدقيق اختيار في الرسم."
+  }
+ ]
+}

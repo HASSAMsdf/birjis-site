@@ -1,0 +1,102 @@
+{
+ "id": "wing_fuel_line",
+ "no": 296,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "خط الوقود من الجناح",
+ "name_en": "Wing fuel line",
+ "function_ar": "الأنبوب القصير الذي يبدأ عند مخرج خزان الجناح وينقل وقوده نحو الخط النازل إلى المنتقي.",
+ "function_en": "The short tube that starts at the wing tank outlet and takes its fuel toward the line down to the selector.",
+ "description_ar": "خط الوقود من الجناح (Wing fuel line, ATA 28) أول قطعة أنبوب بعد مصفاة المخرج، وله نظير في الجناح الآخر. الجناحان فوق المقصورة، فينزل الوقود منهما بالجاذبية وحدها إلى المنتقي بلا مضخة. ولذلك فضغط هذا الخط قليل، وأي عائق فيه يظهر أثره سريعاً: انبعاج أو انسداد أو جيب هواء. والأنبوب المعدني لا يُركب مشدوداً مستقيماً بين نقطتين ثابتتين، بل فيه انحناءة تمتص الاهتزاز وتغير الحرارة. وعند جذر الجناح تلتقي قطعة من الجناح بقطعة من البدن، ووصلة مرنة قصيرة بمشبكين حل معروف لمثل هذا اللقاء. وتسرب هذا الخط لا يظهر دائماً تحت الجناح: قد يجري الوقود على الهيكل فيُشم في المقصورة قبل أن تُرى بقعة. مثال من الهنجر: رائحة وقود قرب باب الطيار ولا بقعة على الأرض؛ يرفع الفني غطاء جذر الجناح فيجد أثراً ملوناً تحت الوصلة، فيعرف مكان التسرب من لون الأثر الجاف.",
+ "description_en": "The wing fuel line (ATA 28) is the first piece of tube after the outlet screen, and there is a matching one in the other wing. The wings are above the cabin, so the fuel flows down from them to the selector by gravity alone, without a pump. The pressure in this line is therefore low, and any obstacle in it soon shows: a dent, a blockage or an air pocket. A metal tube is not fitted straight and tight between two fixed points; it has a bend that takes up vibration and changes of temperature. At the wing root a piece from the wing meets a piece from the fuselage, and a short flexible joint with two clamps is a known way to make such a meeting. A leak from this line does not always show under the wing: the fuel may run along the structure and be smelled in the cabin before a stain is seen. A hangar example: there is a smell of fuel near the pilot's door and no stain on the ground; the technician lifts the wing root cover and finds a colored trace under the joint, so the dry trace's color shows where the leak is.",
+ "location_ar": "في جذر كل جناح، من مخرج الخزان إلى الأمام حتى أعلى الخط النازل بجانب الباب.",
+ "location_en": "In each wing root, from the tank outlet forward to the top of the line that goes down beside the door.",
+ "mesh_nodes": [
+  "wing_fuel_line"
+ ],
+ "camera": {
+  "pos": [
+   0.69,
+   2.22,
+   1.26
+  ],
+  "target": [
+   0.28,
+   1.87,
+   0.58
+  ]
+ },
+ "explode": [
+  0,
+  -0.16,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الأنبوب بحثاً عن انبعاج أو خدش أو تآكل، وعن احتكاكه بالهيكل أو بالكابلات.",
+  "افحص الوصلات والمشابك بحثاً عن أثر وقود جاف بلونه.",
+  "الخرطوم المتيبس أو المتشقق يُستبدل؛ لا يُعالج بشد المشبك.",
+  "بعد فك أي طرف سُد الفتحة، وبعد التركيب افحص التسرب والوقود فيه."
+ ],
+ "inspection_en": [
+  "Inspect the tube for dents, scratches or corrosion, and for rubbing on the structure or cables.",
+  "Inspect the fittings and clamps for a dry trace of fuel in its color.",
+  "A hard or cracked hose is replaced; it is not cured by tightening the clamp.",
+  "After opening any end, cap it; after installation, inspect for leaks with fuel in it."
+ ],
+ "pilot_notes_ar": [
+  "رائحة وقود في المقصورة تُبلَّغ للصيانة قبل الطيران ولو لم ترَ بقعة.",
+  "في الفحص الخارجي انظر تحت جذر كل جناح: لون الوقود الجاف علامة تسرب."
+ ],
+ "pilot_notes_en": [
+  "A smell of fuel in the cabin is reported to maintenance before flight, even if you see no stain.",
+  "On the walk-around, look under each wing root: the color of dried fuel is a sign of a leak."
+ ],
+ "related": [
+  "fuel_tank",
+  "tank_outlet_screen",
+  "fuel_selector_valve",
+  "tank_crossover_vent"
+ ],
+ "lessons": [
+  "E074",
+  "E032",
+  "E075",
+  "P020",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel Distribution, p. 7-24"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Distribution, p. 7-37"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-31 and 8-38, p. 8-19 – 8-22"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الخط يخرج من طرف الخزان الداخلي ويمر تحت العارضة الأمامية إلى أعلى عمود الباب.",
+   "reason": "الدليل يثبت خطاً من كل خزان إلى المنتقي ولا يبين مساره؛ المسار اختيار في الرسم يلتقي بخط الوقود المرسوم في المجسم."
+  },
+  {
+   "claim_ar": "عند جذر الجناح وصلة خرطوم قصيرة بمشبكين.",
+   "reason": "حل عام معروف؛ لا مصدر عام يثبته لهذه الطائرة. يُطابق مع دليل الصيانة أو كتالوج قطع الهيكل."
+  }
+ ]
+}
