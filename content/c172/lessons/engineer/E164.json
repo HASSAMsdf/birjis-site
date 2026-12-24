@@ -1,0 +1,338 @@
+{
+ "id": "E164",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 164,
+ "title_ar": "فحص زيت المحرك وإضافته",
+ "title_en": "Checking and adding engine oil",
+ "ata": [
+  "12",
+  "79"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تقرأ مستوى الزيت قراءة صحيحة بمسحة وقراءة ثانية.",
+  "أن تشرح كيف يغير ميل الأرض القراءة.",
+  "أن تقرر هل تضيف زيتاً قبل رحلتك.",
+  "أن تضيف النوع الصحيح كوارتاً بعد كوارت وتحكم الغطاء.",
+  "أن تتابع الاستهلاك من السجل."
+ ],
+ "objectives_en": [
+  "Read the oil level correctly with a wipe and a second reading.",
+  "Explain how sloping ground changes the reading.",
+  "Decide whether to add oil before your flight.",
+  "Add the right type quart by quart and secure the cap.",
+  "Follow the consumption from the records."
+ ],
+ "summary_ar": "المقياس لا يكذب، لكنه يُقرأ خطأ. لماذا تمسح وتقيس مرتين، وكيف يغير ميل الأرض القراءة، وكم يحتاج محرك السيسنا 172S، وكيف تضيف الزيت بلا خطأ.",
+ "summary_en": "The dipstick does not lie, but it is read wrongly. Why you wipe and measure twice, how sloping ground changes the reading, how much the engine of the Cessna 172S needs, and how to add oil without a mistake.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "بقعة على العصا",
+   "heading_en": "A stain on the stick",
+   "text": "يسحب الطالب مقياس الزيت من محرك السيسنا، فيرى زيتاً إلى أعلى علامة. «ممتلئ»، يقول، ويعيده. يطير رحلة طويلة ويهبط، والمستوى تحت الحد الأدنى.\n\nلم يكذب المقياس. الطالب قرأ لطخات، لا مستوى. وفي هذا الدرس نتعلم كيف نجعل العصا تقول الحقيقة، وكيف نضيف زيتاً من غير أن نفسد شيئاً.",
+   "text_en": "A student pulls the oil dipstick out of the engine of the Cessna and sees oil up to the highest mark. \"Full,\" he says, and puts it back. He makes a long flight and lands, and the level is below the minimum.\n\nThe dipstick did not lie. The student read smears, not a level. In this lesson we learn how to make the stick tell the truth, and how to add oil without spoiling anything."
+  },
+  {
+   "type": "text",
+   "heading": "أين هو، وماذا يقيس؟",
+   "heading_en": "Where is it, and what does it measure?",
+   "text": "افتح باب الوصول الصغير في أعلى غطاء المحرك من اليمين. تحته، في مؤخرة المحرك، غطاء التعبئة، ومعه في القطعة نفسها مقياس مستوى الزيت (Oil dipstick).\n\nالزيت في هذا المحرك مخزون في حوض أسفله (الدرس E086). طرف العصا يصل إلى زيت الحوض، فتبتل بقدر عمقه. ولذلك تقرأ العصا الحوض وحده.\n\nيُقاس الزيت هنا بالكوارت (Quart, qt)، وهو ربع غالون أمريكي، أي أقل بقليل من لتر. السعة الكلية {{fact:oil.total}}: في الحوض منها {{fact:oil.sump}}، والباقي في مرشح الزيت حيث لا تصل العصا.",
+   "text_en": "Open the small access door on the top right side of the engine cowling. Under it, at the rear of the engine, is the filler cap, and in the same piece with it is the oil dipstick.\n\nThe oil of this engine is stored in a sump at the bottom of it (lesson E086). The tip of the stick reaches the oil in the sump, and the stick gets wet as deep as the oil is. So the stick reads the sump alone.\n\nOil is measured here in quarts (qt). A quart is a quarter of a US gallon, a little less than a litre. The total capacity is {{fact:oil.total}}: {{fact:oil.sump}} of it in the sump, and the rest in the oil filter, where the stick does not reach."
+  },
+  {
+   "type": "show3d",
+   "label": "المقياس وباب الوصول والحوض",
+   "label_en": "The dipstick, the access door and the sump",
+   "parts": [
+    "oil_filler_dipstick",
+    "oil_access_door",
+    "oil_sump_screen"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء تفسد القراءة",
+   "heading_en": "Three things that spoil the reading",
+   "text": "الأول هو اللطخات. العصا تنزل في أنبوب على جدرانه زيت، فتخرج ملطخة إلى أي ارتفاع. امسحها، وأدخلها حتى آخرها، واسحبها ثانية. الآن ترى حافة واضحة.\n\nالثاني هو الميل. الزيت يبقى أفقياً دائماً، أما المحرك فيميل مع الأرض. والعصا في المؤخرة: إن ارتفعت المقدمة سار الزيت نحوها فبدا أكثر، وإن انخفضت بدا أقل. الكمية نفسها، والقراءة أخرى.\n\nالثالث هو الوقت. بعد الإيقاف مباشرة يكون جزء من الزيت ما زال في أعلى المحرك. والمحرك البارد يعطي قراءة أعلى من الذي توقف قبل قليل. حركة الدرس E026 تريك ذلك.",
+   "text_en": "The first is smears. The stick goes down a tube with oil on its walls, so it comes out stained to any height. Wipe it, push it in to the end, and pull it again. Now you see a clear edge.\n\nThe second is slope. The oil always stays horizontal, but the engine tilts with the ground. The stick is at the rear: if the nose is raised, the oil runs towards it and seems more; if the nose is lowered, it seems less. The same quantity, another reading.\n\nThe third is time. Right after shutdown part of the oil is still in the upper engine. And a cold engine gives a higher reading than one that stopped a short while ago. The motion of lesson E026 shows you this."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "dipstick_level",
+   "caption": "مقدمة السيسنا مقطوعة، وتحتها العصا نفسها في اليد. الحوض مكبّر، والميل مبالغ فيه، وعلامات العصا للتوضيح.",
+   "caption_en": "The nose of the Cessna cut open, and below it the same stick in the hand. The sump is enlarged, the slope is exaggerated, and the marks on the stick are for illustration.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "السحبة الأولى: لطخات من جدار الأنبوب تصل إلى أعلى العصا. لا تقرأ منها شيئاً.",
+     "text_en": "The first pull: smears from the wall of the tube reach the top of the stick. Read nothing from them."
+    },
+    {
+     "at": 0.2,
+     "show": 0.45,
+     "text": "امسح، وأدخل العصا حتى آخرها، واسحب ثانية: حافة واضحة.",
+     "text_en": "Wipe, push the stick in to the end, and pull again: a clear edge."
+    },
+    {
+     "at": 0.5,
+     "show": 0.68,
+     "text": "كمية الزيت نفسها، لكن المقدمة مرفوعة. سار الزيت إلى المؤخرة فصعدت القراءة كذباً.",
+     "text_en": "The same quantity of oil, but the nose is raised. The oil has run to the rear, and the reading has risen falsely."
+    },
+    {
+     "at": 0.71,
+     "show": 0.86,
+     "text": "عادت الأرض مستوية. يضاف كوارت واحد فقط.",
+     "text_en": "The ground is level again. One quart only is added."
+    },
+    {
+     "at": 0.87,
+     "show": 1,
+     "text": "امسح وقس من جديد: صعدت الحافة علامة واحدة. ثم أحكم الغطاء.",
+     "text_en": "Wipe and measure again: the edge has risen one mark. Then secure the cap."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "القراءة الصحيحة",
+   "title_en": "The right reading",
+   "items": [
+    "الطائرة على أرض مستوية، والمحرك متوقف منذ مدة، ومفتاح الإشعال على OFF.",
+    "نظف حول الغطاء قبل فتحه، حتى لا يسقط تراب في المحرك.",
+    "اسحب العصا وامسحها بقطعة قماش نظيفة بلا خيوط. ولا تضعها على سطح متسخ.",
+    "أدخلها حتى يجلس الغطاء، ثم اسحبها واقرأ الحافة.",
+    "انظر إلى الزيت نفسه: يغمق مع الساعات وهذا طبيعي. لكن زيتاً صار أسود بعد ساعات قليلة من تغييره يستحق سؤالاً."
+   ],
+   "items_en": [
+    "The aircraft is on level ground, the engine has been stopped for a while, and the ignition switch is OFF.",
+    "Clean around the cap before you open it, so that no dirt falls into the engine.",
+    "Pull out the stick and wipe it with a clean cloth without lint. Do not lay it on a dirty surface.",
+    "Push it in until the cap is seated, then pull it out and read the edge.",
+    "Look at the oil itself: it darkens with the hours and this is normal. But oil that has gone black a few hours after a change deserves a question."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم يكفي؟",
+   "heading_en": "How much is enough?",
+   "text": "دليل 172S يقول: لا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}} في الحوض، ويُملأ إلى {{fact:oil.sump}} للرحلة الطويلة. والرقم الثاني مكتوب على غطاء التعبئة نفسه.\n\nبين الرقمين تقرر أنت: كم ساعة ستطير؟ وكم يستهلك محركك عادة؟ كل محرك مكبسي يستهلك قليلاً من الزيت. فإن كنت فوق الحد بقليل ورحلتك طويلة، فأضف. الحد الأدنى خط لا تصل إليه في آخر الرحلة، وليس مستوى تبدأ به.",
+   "text_en": "The manual of the 172S says: do not operate the engine with less than {{fact:oil.min_operate}} in the sump, and fill to {{fact:oil.sump}} for a long flight. The second number is also written on the filler cap itself.\n\nBetween the two numbers you decide: how many hours will you fly? How much does your engine normally use? Every piston engine uses a little oil. So if you are just above the limit and your flight is long, add. The minimum is a line that you do not reach at the end of the flight, and not a level to start with."
+  },
+  {
+   "type": "steps",
+   "title": "الإضافة",
+   "title_en": "Adding",
+   "items": [
+    "اعرف ما في المحرك الآن من سجل الطائرة، أو اسأل الصيانة. النوع ودرجة اللزوجة شرحهما الدرس E150.",
+    "خذ النوع نفسه مما يعتمده الدليل. لا تضف زيتاً مشتتاً عديم الرماد فوق زيت معدني صافٍ: من يغير النوع يصرّف القديم أولاً.",
+    "أضف كوارتاً واحداً فقط ({{fact:unit.quart_liters}})، بقمع نظيف.",
+    "انتظر حتى ينزل، ثم امسح وقس من جديد. لا تتجاوز علامة الامتلاء.",
+    "أحكم الغطاء بيدك وتأكد أنه مقفل، وامسح ما انسكب، ثم أغلق باب الوصول.",
+    "سجّل الكمية والساعة."
+   ],
+   "items_en": [
+    "Find out what is in the engine now from the aircraft records, or ask maintenance. Lesson E150 explains type and viscosity grade.",
+    "Take the same type from those the manual approves. Do not add ashless dispersant oil on top of straight mineral oil: whoever changes the type drains the old oil first.",
+    "Add one quart only ({{fact:unit.quart_liters}}), through a clean funnel.",
+    "Wait until it has gone down, then wipe and measure again. Do not pass the full mark.",
+    "Secure the cap by hand and make sure that it is locked, wipe up what was spilled, then close the access door.",
+    "Record the quantity and the hours."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "زيت على اليد وحرارة تحت الباب",
+   "title_en": "Oil on the hand and heat under the door",
+   "text": "بعد الطيران يكون ما تحت الباب حاراً. والزيت المنسكب على الجلد أو الملابس يُزال فوراً، لأنه يضر الجلد ويغذي النار. وقطعة القماش تعود معك: خرقة منسية تحت غطاء المحرك خطر حريق.",
+   "text_en": "After flying, what is under the door is hot. Oil spilled on skin or clothes is removed at once, because it harms the skin and feeds a fire. And the cloth comes back with you: a rag forgotten under the cowling is a fire hazard."
+  },
+  {
+   "type": "cockpit",
+   "label": "ضغط الزيت وحرارته بعد التشغيل",
+   "label_en": "Oil pressure and temperature after starting",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "كان محركك يحتاج كوارتاً واحداً كل بضع رحلات، وصار يحتاجه في كل رحلة. المستوى الآن جيد. هل تكتفي بالإضافة؟",
+   "q_en": "Your engine used to need one quart every few flights, and now it needs one every flight. The level is good now. Is it enough to add?",
+   "a_ar": "لا. تغير الاستهلاك فجأة علامة، ولو كان المستوى سليماً. أبلغ الصيانة: قد يكون تسرباً، أو زيتاً يحترق في أسطوانة. ولهذا تُكتب كل إضافة مع ساعتها.",
+   "a_en": "No. A sudden change in consumption is a sign, even if the level is right. Tell maintenance: it may be a leak, or oil burning in a cylinder. This is why every addition is written down with its hours."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«قرأت من أول سحبة.» أول سحبة للمسح.\n\n«زيادة الزيت أمان.» الزيت يرغو وهو يدور، فيحتاج فراغاً فوقه. والزائد قد يخرج من فتحة تهوية علبة المرفق (Crankcase breather).\n\n«العصا من محرك مشابه.» لكل تركيب عصاه، وعلامات غيرها قد تخطئ.\n\n«أغلقت الباب فانتهى العمل.» الباب لا يقفل غطاء الزيت. اليد تفعل.",
+   "text_en": "\"I read it from the first pull.\" The first pull is for wiping.\n\n\"More oil is safer.\" Oil foams as it goes round, so it needs space above it. What is too much may leave by the crankcase breather.\n\n\"The stick is from a similar engine.\" Every installation has its own stick, and the marks of another may be wrong.\n\n\"I closed the door, so the work is done.\" The door does not lock the oil cap. The hand does."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أرض مستوية، ومحرك متوقف، ومسحة، ثم قراءة ثانية. لا أقل من {{fact:oil.min_operate}}، وإلى {{fact:oil.sump}} للرحلة الطويلة. أضف النوع نفسه كوارتاً بعد كوارت، وأحكم الغطاء، وسجّل. ودليل طائرتك الحالي يقرر.",
+   "text_en": "Level ground, a stopped engine, a wipe, then a second reading. Not less than {{fact:oil.min_operate}}, and up to {{fact:oil.sump}} for a long flight. Add the same type quart by quart, secure the cap, and record. The current manual of your aircraft decides."
+  }
+ ],
+ "key_terms": [
+  "dipstick",
+  "wet_sump",
+  "ashless_dispersant_oil",
+  "oil_grade"
+ ],
+ "facts_used": [
+  "oil.total",
+  "oil.sump",
+  "oil.min_operate",
+  "unit.quart_liters"
+ ],
+ "parts": [
+  "oil_filler_dipstick",
+  "oil_access_door",
+  "oil_sump_screen"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تمسح العصا وتدخلها مرة ثانية؟",
+   "q_en": "Why do you wipe the stick and put it in again?",
+   "choices_ar": [
+    "لتبرد",
+    "لأن أول سحبة تخرج ملطخة من جدار الأنبوب",
+    "لتشحيم الأنبوب",
+    "ليخرج الهواء من الحوض"
+   ],
+   "choices_en": [
+    "To cool it",
+    "Because the first pull comes out smeared from the wall of the tube",
+    "To lubricate the tube",
+    "To let air out of the sump"
+   ],
+   "answer": 1,
+   "explain_ar": "اللطخات قد تصل إلى أي علامة. الحافة الواضحة تأتي بعد المسح.",
+   "explain_en": "Smears may reach any mark. The clear edge comes after wiping."
+  },
+  {
+   "q_ar": "الطائرة واقفة ومقدمتها مرفوعة على منحدر، والعصا في مؤخرة المحرك. ماذا تقرأ؟",
+   "q_en": "The aircraft stands on a slope with its nose raised, and the stick is at the rear of the engine. What do you read?",
+   "choices_ar": [
+    "أكثر من الحقيقي",
+    "أقل من الحقيقي",
+    "القراءة الصحيحة",
+    "لا شيء"
+   ],
+   "choices_en": [
+    "More than the truth",
+    "Less than the truth",
+    "The right reading",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain_ar": "الزيت يسير إلى المؤخرة حيث العصا.",
+   "explain_en": "The oil runs to the rear, where the stick is."
+  },
+  {
+   "q_ar": "ما أقل كمية يُشغَّل بها محرك 172S حسب دليله؟",
+   "q_en": "What is the least quantity with which the engine of the 172S is operated, by its manual?",
+   "choices_ar": [
+    "{{fact:oil.sump}}",
+    "{{fact:oil.total}}",
+    "أي كمية ما دام الضغط جيداً",
+    "{{fact:oil.min_operate}}"
+   ],
+   "choices_en": [
+    "{{fact:oil.sump}}",
+    "{{fact:oil.total}}",
+    "Any quantity as long as the pressure is good",
+    "{{fact:oil.min_operate}}"
+   ],
+   "answer": 3,
+   "explain_ar": "والرحلة الطويلة تحتاج {{fact:oil.sump}}.",
+   "explain_en": "A long flight needs {{fact:oil.sump}}."
+  },
+  {
+   "q_ar": "في المحرك زيت معدني صافٍ، ولديك زيت مشتت عديم الرماد فقط. ماذا تفعل؟",
+   "q_en": "The engine holds straight mineral oil, and you have only ashless dispersant oil. What do you do?",
+   "choices_ar": [
+    "أضيفه، فكله زيت",
+    "أضيف نصف الكمية",
+    "لا أضيفه، وأطلب النوع نفسه أو أسأل الصيانة",
+    "أضيف زيت سيارات"
+   ],
+   "choices_en": [
+    "Add it, it is all oil",
+    "Add half the quantity",
+    "Do not add it; ask for the same type or ask maintenance",
+    "Add car oil"
+   ],
+   "answer": 2,
+   "explain_ar": "من يغير النوع يصرّف القديم أولاً.",
+   "explain_en": "Whoever changes the type drains the old oil first."
+  },
+  {
+   "q_ar": "ما آخر ما تفعله قبل إغلاق باب الوصول؟",
+   "q_en": "What is the last thing you do before closing the access door?",
+   "choices_ar": [
+    "أشغل المحرك",
+    "أتأكد أن غطاء الزيت محكم ومقفل",
+    "أضيف كوارتاً احتياطياً",
+    "أترك قطعة القماش هناك"
+   ],
+   "choices_en": [
+    "Start the engine",
+    "Make sure that the oil cap is secure and locked",
+    "Add a spare quart",
+    "Leave the cloth there"
+   ],
+   "answer": 1,
+   "explain_ar": "الباب يغطي الغطاء ولا يقفله.",
+   "explain_en": "The door covers the cap and does not lock it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, Servicing Aircraft, pp. 1-20 to 1-21"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-14, 6-17 and 6-31, Figure 6-23; Chapter 11, p. 11-20 (too much oil leaves by the breather)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, p. 2-22 (oil filler cap placard); Section 4, p. 4-10; Section 7, p. 7-34; Section 8, pp. 8-15 to 8-16"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-21"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المستوى المناسب للرحلات القصيرة بين الحد الأدنى والامتلاء.",
+   "reason": "دليل المعلومات يذكر الحد الأدنى والامتلاء للرحلة الطويلة فقط، وتوصية المشغل أو صانع المحرك تكمل ذلك."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,316 @@
+{
+ "id": "E165",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 165,
+ "title_ar": "فحص ضغط الإطارات",
+ "title_en": "Checking tire pressure",
+ "ata": [
+  "12",
+  "32"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تختار الوقت الصحيح لقياس ضغط الإطار، وتشرح لماذا.",
+  "أن تجد الرقم الصحيح في دليل طائرتك.",
+  "أن تقيس وتزيد وتنقص بمقياس ومنظم.",
+  "أن تقف في المكان الآمن.",
+  "أن تكتشف التسرب من تاريخ القراءات."
+ ],
+ "objectives_en": [
+  "Choose the right time to measure the tire pressure, and explain why.",
+  "Find the right number in the manual of your aircraft.",
+  "Measure, add and release with a gauge and a regulator.",
+  "Stand in the safe place.",
+  "Discover a leak from the history of the readings."
+ ],
+ "summary_ar": "إطاران قرآ أعلى من الرقم بعد الهبوط، فأخرج الطالب هواءً من أحدهما، وفي الصباح وجده ناقصاً. متى تقيس، ومن أين تأخذ الرقم، وكيف تزيد بأمان على السيسنا 172S.",
+ "summary_en": "Two tires read above the number after landing. The student let air out of one, and in the morning found it low. When to measure, where to take the number from, and how to add safely on the Cessna 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "من أفرغ الإطار؟",
+   "heading_en": "Who emptied the tire?",
+   "text": "يهبط الطالب ويوقف السيسنا ويقيس الإطارين الرئيسيين فوراً. القراءة أعلى من رقم الدليل، فيخرج هواءً من الأيسر حتى تقف الإبرة على الرقم. ثم يناديه المدرب، فيترك الأيمن كما هو.\n\nفي الصباح: الأيمن صحيح، والأيسر ناقص. لا ثقب ولا صمام تالف. الطالب نفسه هو من أفرغه. قياس الضغط أمر سهل، لكن له وقت ورقم وطريقة.",
+   "text_en": "The student lands, stops the Cessna and measures the two main tires at once. The reading is above the number in the manual, so he lets air out of the left one until the needle stands on the number. Then the instructor calls him, and he leaves the right one as it is.\n\nIn the morning: the right one is correct, and the left one is low. There is no hole and no bad valve. It is the student himself who emptied it. Measuring the pressure is easy, but it has a time, a number and a way."
+  },
+  {
+   "type": "text",
+   "heading": "الوقت: حين يبرد",
+   "heading_en": "The time: when it is cool",
+   "text": "رقم الدليل لإطار بحرارة الجو. والهبوط يسخن الإطار: ينثني مع كل دورة، وتصله حرارة المكابح من العجلة. والهواء الساخن في حجم ثابت يدفع أقوى (الدرس E109). فاقرأ قبل الرحلة. وبعد هبوط عادي انتظر {{fact:tire.cool_wait}} على الأقل.\n\nوللحساب السريع قاعدة: كل {{fact:tire.temp_step}} تغير الضغط نحو {{fact:tire.temp_step_pct}}. فإن طرت من مطار حار إلى مطار أبرد بفرق {{fact:tire.temp_drop}}، فهذه عشر خطوات، وينقص الضغط نحو {{fact:tire.temp_drop_pct}}. تصل بإطار ناقص، ولم يفقد شيئاً من هوائه. ولا تزد قبل الإقلاع من رأسك: دليل الصيانة يقول كم يُسمح.\n\nوالشمس تفعل الشيء نفسه. إطار في الشمس وجاره في الظل لا يقرآن الرقم نفسه، مع أن فيهما الهواء نفسه.",
+   "text_en": "The number in the manual is for a tire at the temperature of the air around it. Landing heats the tire: it flexes with every turn, and the heat of the brakes reaches it through the wheel. And hot air in a constant volume pushes harder (lesson E109). So read before the flight. After a normal landing wait at least {{fact:tire.cool_wait}}.\n\nThere is a rule for a quick estimate: every {{fact:tire.temp_step}} changes the pressure by about {{fact:tire.temp_step_pct}}. So if you fly from a hot airfield to one that is cooler by {{fact:tire.temp_drop}}, these are ten steps, and the pressure falls by about {{fact:tire.temp_drop_pct}}. You arrive with a low tire, and it has lost none of its air. And do not add before takeoff on your own idea: the maintenance manual says how much is allowed.\n\nThe sun does the same. A tire in the sun and its neighbour in the shade do not read the same number, although they hold the same air."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "tire_bled_hot",
+   "caption": "العجلتان الرئيسيتان من الخلف، ولكل إطار مقياسه. حركة الإبرة وانبطاح الإطار أكبر من الحقيقة ليظهرا.",
+   "caption_en": "The two main wheels from behind, and each tire has its own gauge. The movement of the needle and the squat of the tire are drawn larger than they are.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "قبل الرحلة: الإطاران باردان، والإبرتان على رقم الدليل.",
+     "text_en": "Before the flight: both tires are cool, and both needles are on the number of the manual."
+    },
+    {
+     "at": 0.13,
+     "show": 0.31,
+     "text": "هبوط وفرملة: يسخن الإطاران فترتفع القراءتان معاً. لم يدخل هواء.",
+     "text_en": "Landing and braking: both tires heat up and both readings rise together. No air has come in."
+    },
+    {
+     "at": 0.34,
+     "show": 0.48,
+     "text": "يُخرج هواء من الأيسر حتى تعود إبرته إلى الرقم. والأيمن يُترك.",
+     "text_en": "Air is let out of the left one until its needle is back on the number. The right one is left alone."
+    },
+    {
+     "at": 0.55,
+     "show": 0.74,
+     "text": "في الليل يبرد الاثنان بالقدر نفسه، فتنزل الإبرتان معاً.",
+     "text_en": "In the night both cool by the same amount, and both needles go down together."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "في الصباح: الذي تُرك عاد إلى رقمه وحده، والذي أُفرغ صار ناقصاً وانبطح.",
+     "text_en": "In the morning: the one that was left came back to its number by itself, and the one that was bled is low and squats."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الرقم: من دليل هذه الطائرة",
+   "heading_en": "The number: from the manual of this aircraft",
+   "text": "دليل السيسنا 172S بالشاشات يعطي {{fact:tire.main_pressure}} للإطار الرئيسي و{{fact:tire.nose_pressure}} للأمامي. ونسخة أقدم من دليل 172S تطبع للإطار الرئيسي رقماً أقل. الطراز واحد والرقم مختلف. لذلك لا تحفظ الرقم، بل افتح دليل الطائرة التي أمامك.\n\nولا تأخذه من جدار الإطار: ما يُطبع هناك ليس ضغط طائرتك. ولا من عينك: الإطار الناقص قد يبدو سليماً.\n\nواقرأ والطائرة واقفة على عجلاتها، فالوزن يضيّق مكان الهواء. الإطار على الرافعة أو في الورشة يقرأ أقل قليلاً.",
+   "text_en": "The manual of the Cessna 172S with screens gives {{fact:tire.main_pressure}} for the main tire and {{fact:tire.nose_pressure}} for the nose tire. An older edition of the 172S manual prints a lower number for the main tire. The model is the same and the number is different. So do not memorise the number; open the manual of the aircraft in front of you.\n\nAnd do not take it from the side of the tire: what is printed there is not the pressure for your aircraft. Nor from your eye: a low tire may look healthy.\n\nRead with the aircraft standing on its wheels, because the weight narrows the space of the air. A tire on a jack or in the workshop reads a little lower."
+  },
+  {
+   "type": "show3d",
+   "label": "الإطارات والصمام",
+   "label_en": "The tires and the valve",
+   "parts": [
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "tire_valve"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "الطريقة",
+   "title_en": "The way",
+   "items": [
+    "ثبّت العجلات بالأسافين، وتأكد أن الإطار بارد.",
+    "خذ مقياساً معايَراً. القرصي والرقمي أكثر ثباتاً.",
+    "ارفع غطاء الصمام وضعه حيث لا يضيع، ونظف الصمام.",
+    "اضغط المقياس مستقيماً حتى يسكت الصفير، واقرأ. ثم أعد القراءة مرة: قراءتان متفقتان خير من واحدة.",
+    "قارن بالدليل، وزد أو أنقص قليلاً قليلاً، وقس بعد كل مرة.",
+    "أعد الغطاء، وسجّل الرقم الذي وجدته والرقم الذي تركته."
+   ],
+   "items_en": [
+    "Chock the wheels, and make sure that the tire is cool.",
+    "Take a calibrated gauge. The dial type and the digital type are more consistent.",
+    "Remove the valve cap and put it where it is not lost, and clean the valve.",
+    "Press the gauge on straight until the hissing stops, and read. Then read once more: two readings that agree are better than one.",
+    "Compare with the manual, add or release a little at a time, and measure each time.",
+    "Put the cap back, and record the number that you found and the number that you left."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "بماذا تنفخ؟",
+   "heading_en": "What do you inflate it with?",
+   "text": "النيتروجين الجاف هو المفضل: لا يكاد يُدخل ماءً، والماء يسبب التآكل في داخل العجلة. والأكسجين ممنوع في الإطارات.\n\nوقنينة الغاز المضغوط فيها ضغط أكبر بكثير من حاجة إطار صغير. لا توصلها مباشرة. بينهما منظم ضغط (Pressure regulator) مضبوط، ثم افتح ببطء. والزيادة تضر أيضاً: يقل التصاق الإطار بالمدرج، ويصير أسهل جرحاً وانفجاراً.",
+   "text_en": "Dry nitrogen is preferred: it brings in almost no water, and water corrodes the wheel from inside. And oxygen is forbidden in tires.\n\nA bottle of compressed gas holds a much higher pressure than a small tire needs. Do not connect it directly. Between them goes a pressure regulator that has been set, and then you open slowly. Too much also does harm: the tire grips the runway less, and is cut and bursts more easily."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قف أمام العجلة أو خلفها",
+   "title_en": "Stand in front of the wheel or behind it",
+   "text": "الإطار المنفوخ طاقة محبوسة، وإن انكسرت العجلة خرجت أجزاؤها إلى الجانبين. اقترب من الأمام أو من الخلف، والبس نظارة واقية. ولا تفك قلب الصمام وفي الإطار ضغط: يخرج كالرصاصة.",
+   "text_en": "An inflated tire is trapped energy, and if the wheel breaks its pieces leave to the two sides. Approach from the front or from the rear, and wear eye protection. And do not unscrew the valve core while there is pressure in the tire: it comes out like a bullet."
+  },
+  {
+   "type": "text",
+   "heading": "القراءة قصة، لا رقم",
+   "heading_en": "The reading is a story, not a number",
+   "text": "افحص كل يوم، أو قبل كل رحلة إن كانت الطائرة تطير أحياناً. واكتب الأرقام. الإطار يفقد قليلاً من هوائه بمرور الأيام، وهذا طبيعي. لكن إطاراً يفقد أكثر من جاره يقول لك شيئاً: قلب صمام رخو، أو أنبوب مثقوب. من ينفخ ولا يكتب لا يسمعه.",
+   "text_en": "Check every day, or before every flight if the aircraft flies only now and then. And write the numbers down. A tire loses a little of its air as days pass, and this is normal. But a tire that loses more than its neighbour is telling you something: a loose valve core, or a punctured tube. Whoever inflates and does not write does not hear it."
+  },
+  {
+   "type": "check",
+   "q_ar": "هبطت قبل نصف ساعة، والإطار الأيمن يقرأ رقم الدليل تماماً، والأيسر أعلى منه قليلاً. أيهما يقلقك؟",
+   "q_en": "You landed half an hour ago. The right tire reads exactly the number in the manual, and the left one a little more. Which one worries you?",
+   "a_ar": "الأيمن. الإطار الحار يجب أن يقرأ أعلى من الرقم، فإن كان عليه وهو حار فسيصير تحته حين يبرد. انتظر، وقس الاثنين باردين، ثم أضف إلى الناقص وابحث عن السبب.",
+   "a_en": "The right one. A hot tire should read above the number; if it is on the number while hot, it will be below it when it cools. Wait, measure both cold, then add to the low one and look for the cause."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«القراءة أعلى، فأخرجت الزيادة.» أخرجت هواءً يحتاجه الإطار غداً.\n\n«ضربته بقدمي فبدا صلباً.» القدم ليست مقياساً.\n\n«نفخت من الصمام الأمامي.» أي صمام؟ للإطار الأمامي صمام، ولدعامته صمام آخر، والدعامة تُنفخ بلا حمل عليها (الدرس E056).",
+   "text_en": "\"The reading was higher, so I let out the excess.\" You let out air that the tire needs tomorrow.\n\n\"I kicked it and it seemed hard.\" A foot is not a gauge.\n\n\"I used the valve at the front.\" Which valve? The nose tire has one and its strut has another, and the strut is inflated with no load on it (lesson E056)."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "إطار بارد يحمل وزن الطائرة، ومقياس معايَر، ورقم من دليل هذه الطائرة. زد بمنظم وببطء، وقف أمام العجلة أو خلفها، وأعد الغطاء، واكتب. ولا تُخرج هواءً من إطار حار.",
+   "text_en": "A cool tire that carries the weight of the aircraft, a calibrated gauge, and a number from the manual of this aircraft. Add through a regulator and slowly, stand in front of the wheel or behind it, put the cap back, and write. And do not let air out of a hot tire."
+  }
+ ],
+ "key_terms": [
+  "gauge_pressure",
+  "tire_bead"
+ ],
+ "facts_used": [
+  "tire.cool_wait",
+  "tire.temp_step",
+  "tire.temp_step_pct",
+  "tire.temp_drop",
+  "tire.temp_drop_pct",
+  "tire.main_pressure",
+  "tire.nose_pressure"
+ ],
+ "parts": [
+  "main_wheel_tire",
+  "nose_wheel_tire",
+  "tire_valve"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "متى تأخذ القراءة التي تقارنها بالدليل؟",
+   "q_en": "When do you take the reading that you compare with the manual?",
+   "choices_ar": [
+    "فور الهبوط",
+    "أثناء الدرج",
+    "والإطار بحرارة الجو، قبل الرحلة أو بعد انتظار كافٍ",
+    "في أي وقت"
+   ],
+   "choices_en": [
+    "Right after landing",
+    "While taxiing",
+    "With the tire at the temperature of the air, before the flight or after enough waiting",
+    "At any time"
+   ],
+   "answer": 2,
+   "explain_ar": "رقم الدليل لإطار بارد.",
+   "explain_en": "The number in the manual is for a cool tire."
+  },
+  {
+   "q_ar": "إطار حار يقرأ أعلى من الرقم قليلاً. ماذا تفعل؟",
+   "q_en": "A hot tire reads a little above the number. What do you do?",
+   "choices_ar": [
+    "أتركه يبرد وأقيس من جديد",
+    "أخرج هواءً حتى الرقم",
+    "أرش عليه ماءً بارداً",
+    "أستبدله"
+   ],
+   "choices_en": [
+    "Let it cool and measure again",
+    "Let out air down to the number",
+    "Spray cold water on it",
+    "Replace it"
+   ],
+   "answer": 0,
+   "explain_ar": "حين يبرد يعود إلى رقمه وحده.",
+   "explain_en": "When it cools it comes back to its number by itself."
+  },
+  {
+   "q_ar": "من أين تأخذ ضغط إطار السيسنا التي أمامك؟",
+   "q_en": "Where do you take the tire pressure of the Cessna in front of you from?",
+   "choices_ar": [
+    "من جدار الإطار",
+    "من طائرة مشابهة",
+    "من الذاكرة",
+    "من دليلها الحالي"
+   ],
+   "choices_en": [
+    "From the side of the tire",
+    "From a similar aircraft",
+    "From memory",
+    "From its current manual"
+   ],
+   "answer": 3,
+   "explain_ar": "نسختان من دليل 172S تطبعان رقمين مختلفين للإطار الرئيسي.",
+   "explain_en": "Two editions of the 172S manual print two different numbers for the main tire."
+  },
+  {
+   "q_ar": "أين تقف وأنت تنفخ الإطار؟",
+   "q_en": "Where do you stand while you inflate the tire?",
+   "choices_ar": [
+    "إلى جانب العجلة",
+    "أمام العجلة أو خلفها",
+    "فوق الإطار",
+    "لا فرق"
+   ],
+   "choices_en": [
+    "At the side of the wheel",
+    "In front of the wheel or behind it",
+    "Above the tire",
+    "It makes no difference"
+   ],
+   "answer": 1,
+   "explain_ar": "إن انكسرت العجلة ذهبت أجزاؤها إلى الجانبين.",
+   "explain_en": "If the wheel breaks, its pieces go to the two sides."
+  },
+  {
+   "q_ar": "تطير إلى مطار أبرد بكثير. ماذا يحدث لضغط الإطار هناك؟",
+   "q_en": "You fly to a much colder airfield. What happens to the tire pressure there?",
+   "choices_ar": [
+    "ينقص ولو لم يتسرب شيء",
+    "يزيد",
+    "لا يتغير",
+    "ينقص في الإطار الأمامي فقط"
+   ],
+   "choices_en": [
+    "It falls even if nothing has leaked",
+    "It rises",
+    "It does not change",
+    "It falls in the nose tire only"
+   ],
+   "answer": 0,
+   "explain_ar": "الهواء البارد في الحجم نفسه يدفع أقل.",
+   "explain_en": "Cold air in the same volume pushes less."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, pp. 13-78 to 13-79 and p. 13-89"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, par. 9-15 to 9-17, p. 9-11"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, pp. 1-2 and 1-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-10 and 4-24; Section 8, p. 8-23"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مدة الانتظار ونسبة تغير الضغط مع الحرارة المذكورتان في الدرس.",
+   "reason": "قاعدتان عامتان من كتاب هيكل الطائرة، وصانع الإطار قد يحدد غيرهما."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

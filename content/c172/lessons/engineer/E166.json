@@ -1,0 +1,362 @@
+{
+ "id": "E166",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 166,
+ "title_ar": "غسل الطائرة",
+ "title_en": "Washing the airplane",
+ "ata": [
+  "12",
+  "51"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تشرح لماذا يُعدّ غسل الطائرة جزءاً من الصيانة والفحص.",
+  "أن تذكر الفتحات التي تُغطى في السيسنا قبل الغسل، ولماذا تُعَدّ أغطيتها.",
+  "أن تميّز ما يُغسل بالماء المندفع مما يُنظف بالقماش والفرشاة.",
+  "أن تختار المنظف المناسب للطلاء وللمروحة، وتعرف ما يُمنع عنهما.",
+  "أن ترتب ما يأتي بعد الغسل: التجفيف، وعدّ الأغطية، والتشحيم، والشمع."
+ ],
+ "objectives_en": [
+  "Explain why washing the aircraft is part of maintenance and inspection.",
+  "Name the openings that are covered on the Cessna before a wash, and why their covers are counted.",
+  "Tell what is washed with a jet of water from what is cleaned with a cloth or a brush.",
+  "Choose the right cleaner for the paint and for the propeller, and know what is kept away from them.",
+  "Put in order what follows the wash: drying, counting the covers, greasing, and wax."
+ ],
+ "summary_ar": "غسل السيسنا عمل صيانة لا عمل زينة: ما الذي يُغطى قبل الماء، وما الذي لا يُرش أبداً، وما الذي يُشحَّم من جديد بعد أن يجف كل شيء.",
+ "summary_en": "Washing the Cessna is maintenance, not decoration: what is covered before the water, what is never sprayed, and what is greased again once everything is dry.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "طائرة لامعة لا تصلح للطيران",
+   "heading_en": "A shining aircraft that is not fit to fly",
+   "text": "غُسلت السيسنا أمس فلمعت. اليوم أقلع بها الطيار، ومؤشر الارتفاع واقف على رقم المطار والطائرة تصعد. على يسار المقدمة، فوق فتحة الضغط الساكن (Static port)، شريط لاصق شفاف. وضعه أحدهم قبل الغسل، ولم ينزعه أحد.\n\nالغسل عمل سهل، فينسى الناس أنه عمل صيانة. الماء والصابون ينظفان، لكنهما يدخلان حيث لا يجوز، ويأخذان الشحم معهما.",
+   "text_en": "The Cessna was washed yesterday and it shone. Today a pilot took off in it, and the altimeter stands at the elevation of the airport while the aircraft climbs. On the left of the nose, over the static port, there is a clear adhesive tape. Someone put it there before the wash, and nobody took it off.\n\nWashing is easy work, so people forget that it is maintenance work. Water and soap clean, but they also get in where they must not, and they take the grease with them."
+  },
+  {
+   "type": "text",
+   "heading": "الغسل نصف فحص",
+   "heading_en": "Washing is half an inspection",
+   "text": "لماذا نغسلها أصلاً؟ لأن الوسخ يخفي. طين وشحم على وصلة في جهاز الهبوط قد يغطيان شقاً. والغبار مع الشحم معجون كاشط يأكل المفصلات. وطبقة الوسخ على القشرة تزيد الوزن وتنقص السرعة. والملح يهاجم المعدن المكشوف، فيُغسل فوراً. وقرب البحر يتكرر الغسل أكثر.\n\nلكن انظر قبل الماء. أثر الزيت يدلك على مصدر التسرب، والماء يمحوه، راجع الدرس E013.",
+   "text_en": "Why wash it at all? Because dirt hides. Mud and grease on a landing gear fitting may cover a crack. Dust with grease is a grinding paste that eats the hinges. A film of dirt on the skin adds weight and takes away speed. Salt attacks bare metal, so it is washed off at once. Near the sea the wash is repeated more often.\n\nBut look before the water. An oil trace leads you to the source of a leak, and water wipes it away; see lesson E013."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أسئلة لكل مكان",
+   "heading_en": "Three questions for every place",
+   "text": "قف أمام كل مكان قبل أن تفتح الماء، واسأل:\n\nهل فيه فتحة؟ إذن يُغطى. في السيسنا: أنبوب بيتو (Pitot tube) تحت الجناح الأيسر، وفتحة الضغط الساكن، وفتحة تحذير الانهيار في حافة الجناح الأيسر، ومداخل هواء المحرك والمقصورة، وفتحة تهوية الوقود.\n\nهل يؤذيه الماء المندفع؟ إذن يُنظف بقماش أو فرشاة ناعمة، لا بالخرطوم: العجلات ومحاملها، والمفصلات، والأجزاء الكهربائية.\n\nهل عليه شحم أو زيت؟ إذن يعود إليه بعد الغسل. فالماء والمنظف يزيلان الشحم، أو يخففانه، أو يلوثانه.",
+   "text_en": "Stop in front of every place before you turn on the water, and ask:\n\nHas it an opening? Then it is covered. On the Cessna: the pitot tube under the left wing, the static port, the stall warning inlet in the leading edge of the left wing, the air inlets of the engine and the cabin, and the fuel vent.\n\nDoes a jet of water harm it? Then it is cleaned with a cloth or a soft brush, not with the hose: the wheels and their bearings, the hinges, the electrical parts.\n\nIs there grease or oil on it? Then that goes back after the wash. Water and cleaner remove grease, or thin it, or contaminate it."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "أين الماء القوي إذن؟",
+   "title_en": "So where does strong water belong?",
+   "text": "كتاب الصيانة العام يذكر الشطف بماء قوي الضغط. مكانه القشرة الواسعة بعد تغطية فتحاتها. والصفحة نفسها تطلب أغطية على كل فتحة، وتشحيماً حيث وصل الماء.",
+   "text_en": "The general maintenance handbook mentions a rinse with high-pressure water. Its place is the broad skin, after the openings are covered. The same page asks for covers on every opening, and for grease where the water has been."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "wash_jet",
+   "caption": "الماء نفسه عند القشرة والفتحة والعجلة والوصلة. المقاطع رسوم للفكرة، وليست خريطة لنقاط التشحيم في السيسنا.",
+   "caption_en": "The same water at the skin, the opening, the wheel and the joint. The sections are drawings of the idea, not a map of the grease points of the Cessna.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.145,
+     "text": "الماء المندفع يزيل الوسخ عن القشرة. لكن الفتحة مكشوفة، فيدخل أنبوبها ويبقى في أخفض نقطة منه.",
+     "text_en": "The jet takes the dirt off the skin. But the opening is bare, so water enters its tube and stays at the lowest point."
+    },
+    {
+     "at": 0.18,
+     "show": 0.33,
+     "text": "من البداية: تُغطى الفتحات أولاً بغطاء تراه من بعيد. يمر الماء فوقه، ويبقى الأنبوب جافاً.",
+     "text_en": "Once more from the start: first the openings get a cover that you can see from far away. The water passes over it, and the tube stays dry."
+    },
+    {
+     "at": 0.38,
+     "show": 0.53,
+     "text": "الماء نفسه عند العجلة: يعبر مانع المحمل، ويطرد الشحم، ويأخذ مكانه.",
+     "text_en": "The same water at the wheel: it passes the bearing seal, drives the grease out, and takes its place."
+    },
+    {
+     "at": 0.57,
+     "show": 0.68,
+     "text": "لذلك تُنظف العجلة بقماش وصابون. يذهب الوسخ، ويبقى الشحم حيث يعمل.",
+     "text_en": "So the wheel is cleaned with a cloth and soap. The dirt goes, and the grease stays where it works."
+    },
+    {
+     "at": 0.72,
+     "show": 0.86,
+     "text": "وحيث وصل الماء إلى وصلة متحركة يدخل شحم جديد، فيدفع القديم وماءه إلى الخارج، ثم تمسح الزائد.",
+     "text_en": "And where water has reached a moving joint, new grease goes in and pushes the old grease and its water out; then you wipe off the excess."
+    },
+    {
+     "at": 0.9,
+     "show": 1,
+     "text": "في النهاية تُنزع الأغطية كلها وتُعَدّ، وتنظر في كل فتحة: مفتوحة ونظيفة.",
+     "text_en": "At the end all the covers come off and are counted, and you look into every opening: open and clean."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "الفتحات التي تُغطى، والأماكن التي لا يُوجَّه إليها الماء المندفع",
+   "label_en": "The openings to cover, and the places where no jet is aimed",
+   "parts": [
+    "pitot_mast",
+    "static_port",
+    "stall_warning_inlet",
+    "cooling_air_inlet",
+    "cabin_air_inlet",
+    "fuel_vent_line",
+    "main_wheel_tire",
+    "aileron_hinge",
+    "propeller"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "ترتيب الغسل",
+   "title_en": "The order of the wash",
+   "items": [
+    "اختر الظل والمعدن البارد. المنظف على سطح حار يجف ويترك خطوطاً.",
+    "أغلق الأبواب والنوافذ، وتأكد أن أغطية الوقود محكمة.",
+    "غطِّ الفتحات بأغطية ملونة تُرى من بعيد، واكتب عددها.",
+    "اغسل بماء وصابون معتدل وإسفنجة ناعمة، جزءاً بعد جزء، ولا تدع المنظف يجف. والنوافذ من البلاستيك ولها طريقتها، راجع الدرس E167.",
+    "لبقعة الزيت العنيدة قماش مبلل بمذيب ستودارد (Stoddard solvent) الذي يسميه دليل الطائرة. ولا تدعه يلمس الكتابة على الطلاء ولا الإطارات.",
+    "تمهل خلف أنبوب العادم. رواسبه أكّالة، وتختبئ حول رؤوس البرشام وفي حواف الألواح.",
+    "اشطف حتى يذهب المنظف كله، ثم جفف. ما يُحبس منه بين لوحين قد يبدأ التآكل (Corrosion).",
+    "انزع الأغطية وعُدّها، وانظر في كل فتحة."
+   ],
+   "items_en": [
+    "Choose shade and cool metal. Cleaner on a hot surface dries and leaves streaks.",
+    "Close the doors and windows, and make sure that the fuel caps are tight.",
+    "Cover the openings with coloured covers that are seen from far away, and write down how many there are.",
+    "Wash with water, mild soap and a soft sponge, one area after another, and do not let the cleaner dry. The windows are plastic and have their own way; see lesson E167.",
+    "For a stubborn oil stain use a cloth moistened with Stoddard solvent, which the aircraft's manual names. Do not let it touch the graphics on the paint or the tires.",
+    "Take your time behind the tailpipe. Its deposits are corrosive, and they hide around the rivet heads and in the edges of the sheets.",
+    "Rinse until all the cleaner is gone, then dry. What is trapped between two sheets may start corrosion.",
+    "Take off the covers, count them, and look into every opening."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المنظف الأقوى ليس الأفضل",
+   "heading_en": "The stronger cleaner is not the better one",
+   "text": "المنظف القلوي (Alkaline cleaner) يزيل الشحم جيداً، لكن كثيراً من المحاليل القلوية يهاجم الألمنيوم. وصودا الغسيل من أشدها عليه. لذلك يمنع دليل السيسنا كل منظف قلوي عن شفرات المروحة.\n\nوسخ الشفرة يُزال بصابون لا يسبب التآكل أو بالمذيب المسمى، ثم تُجفف وتُمسح بطبقة رقيقة من زيت محرك نظيف. ولا تلمسها بصوف الفولاذ: الخدش الصغير قد يصير شقاً.\n\nأما المحرك فيغسله الفني وبيده دليل الصيانة: من الأعلى إلى الأسفل، بمذيب معتمد لا ببنزين الطيران، مع حماية ما يؤذيه المذيب.",
+   "text_en": "An alkaline cleaner removes grease well, but many alkaline solutions attack aluminium. Washing soda is among the hardest on it. So the Cessna's manual keeps every alkaline cleaner away from the propeller blades.\n\nDirt on the blade is removed with a soap that does not cause corrosion or with the named solvent; then the blade is dried and wiped with a thin film of clean engine oil. Do not touch it with steel wool: a small scratch may become a crack.\n\nThe engine is washed by a mechanic with the maintenance manual in hand: from the top down, with an approved solvent and not with aviation gasoline, and with protection for whatever the solvent harms."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الشفرة قد تدور",
+   "title_en": "The blade may turn",
+   "text": "قبل أن تمسح المروحة ضع مفتاح الإشعال على OFF وأخرجه. ثم عاملها كأن الإشعال يعمل، فعطل واحد في المفتاح يكفي ليبقى المحرك قادراً على الدوران. لا تدرها بيدك بلا حاجة، وابقَ خارج مستوى دورانها ما استطعت.",
+   "text_en": "Before you wipe the propeller, turn the ignition switch to OFF and take out the key. Then treat it as if the ignition were on: one fault in the switch is enough to leave the engine able to fire. Do not turn it by hand without need, and stay out of its plane of rotation as far as you can."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح الإشعال قبل مسح المروحة، وصمام مصدر الضغط الساكن البديل إذا نُسي غطاء",
+   "label_en": "Show in the cockpit: the ignition switch before you wipe the propeller, and the alternate static source valve if a cover was forgotten",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch",
+    "alt_static_valve"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما يُشحَّم بعد الغسل، وما لا يُشحَّم",
+   "heading_en": "What is greased after the wash, and what is not",
+   "text": "الترتيب ثابت: نظّف، جفف، ثم زيّت. الشحم فوق الغبار يصنع المعجون الكاشط من جديد. لذلك تُمسح نقطة التشحيم (Grease fitting) قبل أن يدخلها شحم جديد، ثم يُمسح الزائد. والمفصلات تُزيَّت وتُحرَّك مرات، راجع الدرس E158. وبعد غسل المحرك تُزيَّت أذرع التحكم والوصلات المتحركة. المواد والأماكن من دليل الصيانة.\n\nولا تزيّت كل شيء. الزيت يلين مطاط الإطار، وقد يشتعل على العادم الحار، ويلوث بطانة المكبح فتضعف، راجع الدرس E060. وكابل التحكم لا يُمسح بمذيب، لأنه يُخرج المزيّت من بين أسلاكه.\n\nأما الطلاء فيحميه شمع الطلاء (Paint wax). الصابون يزيله غالباً، فأعده، واعتنِ برؤوس البرشام وحواف الألواح. ثم انظر في فتحة الضغط الساكن مرة أخيرة، فالتلميع قد يسدها.",
+   "text_en": "The order is fixed: clean, dry, then lubricate. Grease on top of dust makes the grinding paste again. So a grease fitting is wiped before new grease goes in, and then the excess is wiped off. Hinges are lubricated and moved several times; see lesson E158. After an engine wash the control arms and the moving joints are lubricated. The materials and the places come from the maintenance manual.\n\nDo not oil everything. Oil softens the rubber of the tire, may catch fire on a hot exhaust, and contaminates the brake lining, which then grips less; see lesson E060. A control cable is not wiped with solvent, because that draws the lubricant out from between its wires.\n\nThe paint is protected by paint wax. Soap generally takes it off, so put it back, and take care of the rivet heads and the edges of the sheets. Then look into the static port one last time, because polishing may block it."
+  },
+  {
+   "type": "check",
+   "q_ar": "غسلت الطائرة عصراً. في الصباح وجدت ماء في عينة وقود من خزان واحد. هل يكفي أن تصرّفه؟",
+   "q_en": "You washed the aircraft in the afternoon. In the morning you find water in the fuel sample from one tank. Is it enough to drain it?",
+   "a_ar": "صرّفه حتى تصفو العينة، ثم ابحث عن السبب. خزان واحد بعد غسل يجعل غطاءه أول ما تشك فيه: مانع تالف يُدخل ماء الغسل، ويُدخل المطر أيضاً. أبلغ الصيانة قبل الرحلة.",
+   "a_en": "Drain it until the sample is clear, then look for the cause. One tank, after a wash, makes its cap the first thing to suspect: a damaged seal lets in the water of the wash, and the rain too. Tell maintenance before the flight."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "«الشريط الشفاف يكفي.» يكفي لينساه الجميع. «الخرطوم أسرع للعجلات.» أسرع في إخراج الشحم. «غسلت، إذن انتهيت.» بقي التجفيف والعدّ والتشحيم والشمع.\n\nوالخلاصة: غطِّ كل فتحة وعُدّ أغطيتها، وأبعد الماء المندفع عن كل ما يدور، وأعد الشحم والشمع إلى حيث أخذهما الغسل. ثم انظر إلى ما كشفه الماء، فلهذا غسلت.",
+   "text_en": "\"Clear tape is enough.\" Enough for everyone to forget it. \"The hose is quicker for the wheels.\" Quicker at taking out the grease. \"I washed, so I am done.\" Drying, counting, greasing and waxing are still to come.\n\nIn short: cover every opening and count the covers, keep the jet away from everything that turns, and put grease and wax back where the wash took them. Then look at what the water has uncovered, because that is why you washed."
+  }
+ ],
+ "key_terms": [
+  "static_port",
+  "pitot_tube",
+  "corrosion",
+  "stoddard_solvent",
+  "alkaline_cleaner",
+  "grease_fitting",
+  "paint_wax",
+  "wheel_bearing"
+ ],
+ "facts_used": [],
+ "parts": [
+  "pitot_mast",
+  "static_port",
+  "stall_warning_inlet",
+  "cooling_air_inlet",
+  "cabin_air_inlet",
+  "fuel_vent_line",
+  "main_wheel_tire",
+  "aileron_hinge",
+  "propeller"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "alt_static_valve"
+ ],
+ "quiz": [
+  {
+   "q_ar": "نُسي غطاء فتحة الضغط الساكن بعد الغسل. ماذا يرى الطيار وهو يصعد؟",
+   "q_en": "The cover of the static port was forgotten after a wash. What does the pilot see while climbing?",
+   "choices_ar": [
+    "مؤشر الوقود على الصفر",
+    "مؤشر الارتفاع واقفاً على ارتفاع المطار",
+    "ضغط الزيت منخفضاً",
+    "البوصلة تدور"
+   ],
+   "choices_en": [
+    "The fuel gauge at zero",
+    "The altimeter standing at the elevation of the airport",
+    "Low oil pressure",
+    "The compass turning"
+   ],
+   "answer": 1,
+   "explain_ar": "الضغط محبوس في الأنبوب، فلا يعرف المؤشر أن الطائرة صعدت. والمخرج في القمرة هو مصدر الضغط الساكن البديل، راجع الدرس E094.",
+   "explain_en": "The pressure is trapped in the tube, so the altimeter does not know that the aircraft has climbed. The way out in the cockpit is the alternate static source; see lesson E094."
+  },
+  {
+   "q_ar": "كيف تنظف عجلة عليها طين؟",
+   "q_en": "How do you clean a wheel with mud on it?",
+   "choices_ar": [
+    "بخرطوم قوي موجّه إلى وسطها",
+    "ببنزين الطيران وفرشاة",
+    "بالبخار",
+    "بقماش أو فرشاة ناعمة وصابون معتدل"
+   ],
+   "choices_en": [
+    "With a strong hose aimed at its centre",
+    "With aviation gasoline and a brush",
+    "With steam",
+    "With a cloth or a soft brush and mild soap"
+   ],
+   "answer": 3,
+   "explain_ar": "الماء المندفع قد يعبر مانع المحمل ويطرد الشحم من المحمل.",
+   "explain_en": "A jet may pass the seal and drive the grease out of the bearing."
+  },
+  {
+   "q_ar": "أي مادة لا تُوضع على شفرة المروحة؟",
+   "q_en": "Which material is not put on the propeller blade?",
+   "choices_ar": [
+    "المنظف القلوي",
+    "صابون لا يسبب التآكل ثم شطف",
+    "المذيب الذي يسميه دليل الطائرة",
+    "طبقة رقيقة من زيت محرك نظيف"
+   ],
+   "choices_en": [
+    "Alkaline cleaner",
+    "A soap that does not cause corrosion, then a rinse",
+    "The solvent named in the aircraft's manual",
+    "A thin film of clean engine oil"
+   ],
+   "answer": 0,
+   "explain_ar": "شفرات السيسنا من الألمنيوم، والقلويات تهاجمه.",
+   "explain_en": "The Cessna's blades are aluminium, and alkalies attack it."
+  },
+  {
+   "q_ar": "انتهى الغسل وجف كل شيء. أين لا يُوضع الزيت؟",
+   "q_en": "The wash is over and everything is dry. Where does no oil go?",
+   "choices_ar": [
+    "على مفصلة الجنيح",
+    "على ذراع تحكم في المحرك",
+    "على الإطار",
+    "على شفرة المروحة"
+   ],
+   "choices_en": [
+    "On the aileron hinge",
+    "On a control arm of the engine",
+    "On the tire",
+    "On the propeller blade"
+   ],
+   "answer": 2,
+   "explain_ar": "الزيت يلين المطاط. الأماكن الثلاثة الأخرى تُمسح بالزيت أو تُزيَّت.",
+   "explain_en": "Oil softens rubber. The other three places are wiped with oil or lubricated."
+  },
+  {
+   "q_ar": "لماذا تُمسح نقطة التشحيم قبل أن يدخلها الشحم الجديد؟",
+   "q_en": "Why is a grease fitting wiped before new grease goes in?",
+   "choices_ar": [
+    "ليلمع المعدن",
+    "لأن الشحم لا يلتصق بالطلاء",
+    "ليبرد المفصل",
+    "حتى لا يدخل الغبار مع الشحم فيصير معجوناً كاشطاً"
+   ],
+   "choices_en": [
+    "So that the metal shines",
+    "Because grease does not stick to paint",
+    "To cool the joint",
+    "So that no dust goes in with the grease and turns it into a grinding paste"
+   ],
+   "answer": 3,
+   "explain_ar": "الغبار مع الشحم يأكل الوصلة التي جاء الشحم ليحميها.",
+   "explain_en": "Dust together with grease wears the joint that the grease should protect."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, pp. 8-23 to 8-24 (aircraft cleaning, exterior cleaning), 8-26 to 8-27 (powerplant and propeller cleaning), 8-10 to 8-11 (alkalies, exhaust trail areas) and 8-25 (flammable solvents)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-51, p. 6-14, and par. 6-114, p. 6-21; Chapter 7, par. 7-149, p. 7-37"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, pp. 13-25, 13-38 and 13-83 (grease fittings, wheel bearings, oil on tires)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, p. 7-27 (cleaning propeller blades)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, pp. 8-10 to 8-11 (blocked static system)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-9 (water through worn cap seals) and p. 2-16 (treat the ignition as on)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, pp. 8-24 to 8-25; Section 4, p. 4-24; Section 7, p. 7-59"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الماء المندفع قد يعبر مانع محمل العجلة ويطرد الشحم منه.",
+   "reason": "كتاب الصيانة العام (GEN) صفحة 8-24 يقول إن الغسل قد يزيل الشحم أو يلوثه أو يخففه، ولا يسمي محمل العجلة. يُطابَق مع دليل صانع العجلة."
+  },
+  {
+   "claim_ar": "قائمة الفتحات التي تُغطى في 172S قبل الغسل.",
+   "reason": "القاعدة العامة في GEN صفحة 8-24 هي تغطية كل فتحة. ودليل المعلومات لا يعطي قائمة، فتُؤخذ من دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
