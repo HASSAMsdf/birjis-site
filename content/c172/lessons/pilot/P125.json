@@ -28,8 +28,8 @@
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "الجناح الذي يناسب الطيران السريع لا يناسب الهبوط. السريع يحب مقطعاً رقيقاً قليل المقاومة، والهبوط يحتاج إلى رفع كبير بسرعة صغيرة. بدل أن تحمل جناحين، تغيّر الطائرة شكل جناحها: تنزل القلّابات (Flaps).\n\nلكن القلّاب ليس شكلاً واحداً. في الساحة نفسها قد ترى قلّاباً يدور كباب، وآخر ينزلق إلى الخلف. إذا فهمت الفرق فهمت لماذا تتصرف كل طائرة بطريقتها، ولماذا اختير لـ172S هذا النوع بالذات.",
-   "text_en": "A wing that suits fast flight does not suit a landing. Fast flight likes a slim section with little drag, and a landing needs a lot of lift at a low airspeed. Instead of carrying two wings, the aircraft changes the shape of the one it has: it lowers the flaps.\n\nBut there is more than one kind of flap. On the same ramp you may see one that turns like a door and another that slides back. If you understand the difference, you understand why each aircraft behaves in its own way, and why this type was chosen for the 172S."
+   "text": "الجناح الذي يناسب الطيران السريع لا يناسب الهبوط. السريع يحب مقطعاً رقيقاً قليل المقاومة، والهبوط يحتاج إلى رفع كبير بسرعة صغيرة. بدل أن تحمل جناحين، تغيّر الطائرة شكل جناحها: تنزل القلّابات (Flaps).\n\nلكن القلّاب ليس شكلاً واحداً. في الساحة نفسها قد ترى قلّاباً يدور كباب، وآخر ينزلق إلى الخلف. إذا فهمت الفرق فهمت لماذا تتصرف كل طائرة بطريقتها، وماذا يعطيك النوع الذي على 172S.",
+   "text_en": "A wing that suits fast flight does not suit a landing. Fast flight likes a slim section with little drag, and a landing needs a lot of lift at a low airspeed. Instead of carrying two wings, the aircraft changes the shape of the one it has: it lowers the flaps.\n\nBut there is more than one kind of flap. On the same ramp you may see one that turns like a door and another that slides back. If you understand the difference, you understand why each aircraft behaves in its own way, and what the type on the 172S gives you."
   },
   {
    "type": "text",
@@ -104,8 +104,8 @@
    "type": "text",
    "heading": "أين 172S بين هؤلاء؟",
    "heading_en": "Where does the 172S stand?",
-   "text": "قلّابات 172S من النوع ذي الشق الواحد، بحسب كتيب المعلومات. اذهب إلى الطائرة والقلّابات منزلة وانظر من الجنب: ترى الفجوة بين الجناح ومقدمة القلّاب. وستراه أيضاً يتحرك على بكرات داخل سكك، فيرجع قليلاً وهو ينزل. هذا الرجوع القليل يفتح الشق، ولا يزيد المساحة كما يفعل فاولر.\n\nالأوضاع هي {{fact:flaps.settings}}. الأول يعطي رفعاً أكثر مما يعطي مقاومة، ولهذا يُسمح به للإقلاع. والأخير يعطي مقاومة كبيرة تفيدك في اقتراب أشد ميلاً دون أن تزيد السرعة. حدود السرعة لكل وضع في الدرس P025، والمحرك والسكك والبكرات في الدرس E051.",
-   "text_en": "The flaps of the 172S are of the single-slot type, according to the information manual. Go to the aircraft with the flaps down and look from the side: you see the gap between the wing and the nose of the flap. You will also see that it moves on rollers inside tracks, so it goes back a little as it goes down. This small movement opens the slot; it does not add area the way a Fowler flap does.\n\nThe settings are {{fact:flaps.settings}}. The first gives more lift than drag, which is why it is allowed for takeoff. The last gives a lot of drag, which helps you to approach more steeply without gaining airspeed. The airspeed limit of each setting is in lesson P025, and the motor, tracks and rollers are in lesson E051."
+   "text": "قلّابات 172S من النوع ذي الشق الواحد، بحسب كتيب المعلومات. اذهب إلى الطائرة والقلّابات منزلة وانظر من الجنب: ترى الفجوة بين الجناح ومقدمة القلّاب. وستراه أيضاً يتحرك على بكرات داخل سكك، فيرجع قليلاً وهو ينزل. هذا الرجوع القليل يفتح الشق، ولا يزيد المساحة كما يفعل فاولر.\n\nالأوضاع هي {{fact:flaps.settings}}. الأول يزيد الرفع كثيراً والمقاومة قليلاً، ولهذا يُسمح به للإقلاع. والأخير يعطي مقاومة كبيرة تفيدك في اقتراب أشد ميلاً دون أن تزيد السرعة. حدود السرعة لكل وضع في الدرس P025، والمحرك والسكك والبكرات في الدرس E051.",
+   "text_en": "The flaps of the 172S are of the single-slot type, according to the information manual. Go to the aircraft with the flaps down and look from the side: you see the gap between the wing and the nose of the flap. You will also see that it moves on rollers inside tracks, so it goes back a little as it goes down. This small movement opens the slot; it does not add area the way a Fowler flap does.\n\nThe settings are {{fact:flaps.settings}}. The first adds a lot of lift and little drag, which is why it is allowed for takeoff. The last gives a lot of drag, which helps you to approach more steeply without gaining airspeed. The airspeed limit of each setting is in lesson P025, and the motor, tracks and rollers are in lesson E051."
   },
   {
    "type": "show3d",
@@ -133,8 +133,8 @@
    "tone": "tip",
    "title": "الأنف يتحرك مع القلّابات",
    "title_en": "The nose moves with the flaps",
-   "text": "إنزال القلّابات يغيّر مكان الرفع على الجناح ويغيّر الهواء الذي يصل إلى الذيل. لذلك يرتفع الأنف في طائرة وينخفض في أخرى، حسب نوع القلّاب ومكان الجناح والذيل. في 172S يميل الأنف عادة إلى الارتفاع. أنزلها وضعاً بعد وضع، وامسك الأنف بيدك، ثم وازن (الدرس P107).",
-   "text_en": "Lowering the flaps changes where the lift acts on the wing and changes the air that reaches the tail. So the nose goes up in one aircraft and down in another, depending on the type of flap and the place of the wing and tail. In the 172S the nose usually tends to rise. Lower them one setting at a time, hold the nose with your hand, then trim (lesson P107)."
+   "text": "إنزال القلّابات يغيّر مكان الرفع على الجناح ويغيّر الهواء الذي يصل إلى الذيل. لذلك يرتفع الأنف في طائرة وينخفض في أخرى، حسب نوع القلّاب ومكان الجناح والذيل. ويذكر دليل الطيران أن الأنف يرتفع في أكثر الطائرات ذات الجناح العالي حين تنزل القلّابات كثيراً، و172S جناحها عالٍ، فتوقّع ذلك. أنزلها وضعاً بعد وضع، وامسك الأنف بيدك، ثم وازن (الدرس P107).",
+   "text_en": "Lowering the flaps changes where the lift acts on the wing and changes the air that reaches the tail. So the nose goes up in one aircraft and down in another, depending on the type of flap and the place of the wing and tail. The flying handbook says that in most high-wing aircraft the nose rises when the flaps go far down, and the 172S has a high wing, so expect it. Lower them one setting at a time, hold the nose with your hand, then trim (lesson P107)."
   },
   {
    "type": "check",

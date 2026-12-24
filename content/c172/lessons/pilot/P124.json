@@ -86,8 +86,8 @@
     {
      "at": 0.78,
      "show": 1,
-     "text": "العلاج: خانق أكبر وأنف أخفض قليلاً. تزيد السرعة، تعبر أسفل الوادي، ويعود الفائض فتصعد.",
-     "text_en": "The cure: more throttle and a slightly lower nose. The airspeed grows, it reaches the bottom of the valley, the extra power is back and it climbs."
+     "text": "العلاج: خانق أكبر وأنف أخفض قليلاً. تزيد السرعة فتصل إلى أسفل الوادي، ويعود الفائض فتصعد.",
+     "text_en": "The cure: more throttle and a slightly lower nose. The airspeed grows until it reaches the bottom of the valley, the extra power is back and the aircraft climbs."
     }
    ]
   },
@@ -108,7 +108,7 @@
    "type": "text",
    "heading": "أين تلتقي بها في 172S؟",
    "heading_en": "Where do you meet it in the 172S?",
-   "text": "على الاقتراب القصير والقلّابات كلها منزلة. القلّابات تزيد المقاومة فترفع المنحنى كله، فتحتاج إلى خانق أكبر عند كل سرعة. لذلك يطير هذا الاقتراب بقدرة لا بخانق مغلق، وبسرعة دقيقة: {{fact:speed.short_approach}}.\n\nوبعد الإقلاع من مدرج ترابي ناعم. ترتفع الطائرة قرب الأرض بسرعة صغيرة لأن التأثير الأرضي (Ground effect) ينقص مقاومتها. إذا رفعت الأنف لتصعد قبل أن تزيد السرعة خرجت من هذا التأثير على الجدار الأيسر، وقد لا يكفي الخانق المفتوح كله. لذلك يبقى الطيار قريباً من الأرض حتى تكبر السرعة، ثم يصعد (الدرس P079).",
+   "text": "على الاقتراب القصير والقلّابات كلها منزلة. القلّابات تزيد المقاومة فترفع المنحنى كله، فتحتاج إلى خانق أكبر عند كل سرعة. لذلك يطير هذا الاقتراب بقدرة لا بخانق مغلق، وبسرعة دقيقة: {{fact:speed.short_approach}}.\n\nوبعد الإقلاع من أرض لينة. ترتفع الطائرة قرب الأرض بسرعة صغيرة لأن التأثير الأرضي (Ground effect) ينقص مقاومتها. إذا رفعت الأنف لتصعد قبل أن تزيد السرعة خرجت من هذا التأثير على الجدار الأيسر، وقد لا يكفي الخانق المفتوح كله. لذلك يبقى الطيار قريباً من الأرض حتى تكبر السرعة، ثم يصعد (الدرس P079).",
    "text_en": "On a short-field approach with the flaps fully down. Flaps add drag and lift the whole curve, so you need more throttle at every airspeed. That is why this approach is flown with power and not with a closed throttle, and at an exact airspeed: {{fact:speed.short_approach}}.\n\nAnd after takeoff from a soft field. The aircraft lifts off at a low airspeed close to the ground because ground effect reduces its drag. If you raise the nose to climb before the airspeed has grown, you leave this effect on the left wall, and even a wide-open throttle may not be enough. So the pilot stays close to the ground until the airspeed has grown, and then climbs (lesson P079)."
   },
   {

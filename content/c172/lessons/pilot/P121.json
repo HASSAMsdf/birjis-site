@@ -141,8 +141,8 @@
    "tone": "safety",
    "title": "الاستقرار مساعد، لا طيار",
    "title_en": "Stability is a helper, not a pilot",
-   "text": "لا تترك الطائرة لاستقرارها وعيناك في الخريطة. قد يبدأ ميلان صغير لا تشعر به، ثم يكبر ومعه السرعة. انظر إلى الجناحين والأفق كل بضع ثوانٍ. وإن دخلت في نزول حلزوني فسوِّ الجناحين أولاً، ثم ارفع الأنف بلطف: السحب وأنت مائل يشد الحلزون ويزيد الحمل على الهيكل.",
-   "text_en": "Do not leave the aircraft to its stability while your eyes are on the map. A small bank that you do not feel can begin, then grow, and the airspeed with it. Look at the wings and the horizon every few seconds. If you are in a spiral dive, level the wings first and then raise the nose gently: pulling while banked tightens the spiral and adds load on the structure."
+   "text": "لا تترك الطائرة لاستقرارها وعيناك في الخريطة. قد يبدأ ميلان صغير لا تشعر به، ثم يكبر ومعه السرعة. انظر إلى الجناحين والأفق كل بضع ثوانٍ. وإن دخلت في نزول حلزوني فأغلق الخانق أولاً، وسوِّ الجناحين، ثم ارفع الأنف بلطف. السحب وأنت مائل يشد الحلزون ويزيد الحمل على الهيكل.",
+   "text_en": "Do not leave the aircraft to its stability while your eyes are on the map. A small bank that you do not feel can begin, then grow, and the airspeed with it. Look at the wings and the horizon every few seconds. If you are in a spiral dive, close the throttle first, level the wings, and then raise the nose gently. Pulling while banked tightens the spiral and adds load on the structure."
   },
   {
    "type": "check",
@@ -260,23 +260,23 @@
    "explain_en": "Dihedral answers the sideslip, not the bank itself."
   },
   {
-   "q_ar": "تركت المقود زمناً، ثم وجدت الطائرة في ميلان كبير وأنفها منخفض وسرعتها تزيد. ماذا تفعل أولاً؟",
-   "q_en": "You left the control wheel for a while and now find the aircraft steeply banked, nose low, with the airspeed rising. What do you do first?",
+   "q_ar": "تركت المقود زمناً، ثم وجدت الطائرة في ميلان كبير وأنفها منخفض وسرعتها تزيد. ما الترتيب الصحيح؟",
+   "q_en": "You left the control wheel for a while and now find the aircraft steeply banked, nose low, with the airspeed rising. What is the right order?",
    "choices_ar": [
-    "تسوّي الجناحين",
-    "تسحب المقود بقوة",
-    "تنتظر حتى تعود وحدها",
-    "تنزل القلّابات"
+    "تغلق الخانق، ثم تسوّي الجناحين، ثم ترفع الأنف بلطف",
+    "تسحب المقود بقوة، ثم تسوّي الجناحين",
+    "تترك المقود وتنتظر حتى تعود وحدها",
+    "تنزل القلّابات لتبطئ، ثم تسحب المقود"
    ],
    "choices_en": [
-    "Level the wings",
-    "Pull hard on the wheel",
-    "Wait until it comes back by itself",
-    "Lower the flaps"
+    "Close the throttle, level the wings, then raise the nose gently",
+    "Pull hard on the wheel, then level the wings",
+    "Leave the wheel alone and wait until it comes back by itself",
+    "Lower the flaps to slow down, then pull the wheel"
    ],
    "answer": 0,
-   "explain_ar": "في النزول الحلزوني يشد السحبُ وأنت مائل الدورانَ ويزيد الحمل؛ لذلك تُسوّى الأجنحة أولاً ثم يُرفع الأنف بلطف.",
-   "explain_en": "In a spiral dive, pulling while banked tightens the turn and adds load; so the wings are leveled first and then the nose is raised gently."
+   "explain_ar": "إغلاق الخانق يوقف زيادة السرعة. والسحب وأنت مائل يشد الدوران ويزيد الحمل، لذلك تسوّي الجناحين قبل أن ترفع الأنف.",
+   "explain_en": "Closing the throttle stops the engine from adding speed. Pulling while banked tightens the turn and adds load, so you level the wings before you raise the nose."
   }
  ],
  "sources": [
@@ -294,7 +294,7 @@
   },
   {
    "id": "IM",
-   "loc": "Section 1, Figure 1-1, Three View, front view, p. 1-2"
+   "loc": "Section 1, Figure 1-1, Three View, front view, p. 1-2; Section 3, Recovery From Spiral Dive in the Clouds, p. 3-18"
   }
  ],
  "disclaimer": true,

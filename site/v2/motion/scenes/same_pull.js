@@ -10,12 +10,12 @@ export default {
     const [A, B] = split(W, H, 0.42), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0;
     const two = seg(p, 0.19, 0.25), pf = seg(p, 0.37, 0.45), ps = seg(p, 0.57, 0.65), fix = seg(p, 0.79, 0.93), vf = lerp(1.265, 1.07, pf), vs = lerp(lerp(0.757, 0.665, ps), 1.0, fix), av = lerp(1.1, 1.4, seg(p, 0.78, 0.84));
     // above: the two aircraft, one lane each, on one height at the start
-    sky(g, ...A, C); g.save(); g.beginPath(); g.rect(...A); g.clip(); hills(g, A[0], A[1] + A[3], A[2], A[3] * 0.2, C, { k: p * 2 }); g.restore(); const y0 = A[1] + A[3] * (wide ? 0.48 : 0.5), up = A[3] * 0.24, hf = up * seg(p, 0.42, 0.54), hs = -up * seg(p, 0.62, 0.75) + up * 0.9 * seg(p, 0.85, 1), len = Math.min(A[2] * 0.36, 150 * z);
+    sky(g, ...A, C); g.save(); g.beginPath(); g.rect(...A); g.clip(); hills(g, A[0], A[1] + A[3], A[2], A[3] * 0.2, C, { k: p * 2 }); g.restore(); const y0 = A[1] + A[3] * (wide ? 0.48 : 0.5), up = A[3] * 0.21, hf = up * seg(p, 0.42, 0.54), hs = -up * seg(p, 0.62, 0.75) + up * 0.9 * seg(p, 0.85, 1), len = Math.min(A[2] * 0.36, 150 * z);
     line(g, [[A[0] + 6, y0], [A[0] + A[2] - 6, y0]], alpha(C.ink, 0.5), 1.3, { dash: [5, 5] });
     const craft = (k, x, h, a, nm, on) => fade(g, on, () => { side(g, x, y0 - h, len, a, C, { prop: true }); T(nm, x + len * 0.12, A[1] + 6, { at: "b", d: 0, c: k }); }), xs = A[0] + A[2] * 0.24, xf = A[0] + A[2] * 0.69;
     const e0 = seg(p, 0.01, 0.11), first = seg(p, 0, 0.01) * (1 - seg(p, 0.165, 0.19)); fade(g, first, () => side(g, lerp(xs, xf, e0), y0, len, lerp(18, 0, e0), C, { prop: true }));
     craft(C.accent, xs, hs, 9 + 7 * ps * (1 - fix) - 5 * fix, "البطيئة", two); craft(C.hyd, xf, hf, 1 + 5 * pf, "السريعة", two * (1 - seg(p, 0.77, 0.82) * 0.65));
-    const go = (x, h, c, t, on) => { if (on > 0) fade(g, on, () => { arrow(g, x + len * 0.76, y0, x + len * 0.76, y0 - h, c, 4 * z, 11 * z); }); if (on > 0.6) T(t, x + len * 0.76, y0 - h, { at: h > 0 ? "t" : "b", d: 5, c }); };
+    const go = (x, h, c, t, on) => { if (on > 0) fade(g, on, () => { arrow(g, x + len * 0.76, y0, x + len * 0.76, y0 - h, c, 4 * z, 11 * z); }); if (on > 0.6) T(t, x + len * 0.76, y0, { at: h > 0 ? "b" : "t", d: 5, c }); };
     go(xf - len * 0.02, up * 0.95, C.hyd, "تصعد", seg(p, 0.43, 0.47) * (1 - seg(p, 0.55, 0.57))); go(xs, -up * 0.95, C.power, "تهبط", seg(p, 0.64, 0.68) * (1 - seg(p, 0.77, 0.79)));
     // below: the power that level flight needs, and the power that the throttle gives
     const b = [B[0] + 34 * z, B[1] + 14 * z, B[2] - 48 * z, B[3] - (wide ? 74 : 40) * z], X = (v) => b[0] + (v - 0.55) / 0.95 * b[2], Y = (w) => b[1] + b[3] - (w - 0.88) / 0.62 * b[3], cv = (a, e) => { const q = []; for (let i = 0; i <= 40; i++) { const v = lerp(a, e, i / 40); q.push([X(v), Y(need(v))]); } return q; };
