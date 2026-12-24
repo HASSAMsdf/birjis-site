@@ -1,0 +1,127 @@
+{
+ "id": "strainer_drain",
+ "no": 157,
+ "section": 1,
+ "group": "O",
+ "ata": "28",
+ "name_ar": "تصريف مصفاة الوقود",
+ "name_en": "Fuel strainer drain",
+ "function_ar": "صمام تصريف سريع في أسفل البدن يُخرج الماء والرواسب من قاع مصفاة الوقود.",
+ "function_en": "A quick-drain valve on the bottom of the fuselage that lets water and sediment out of the bottom of the fuel strainer.",
+ "description_ar": "تصريف مصفاة الوقود (Fuel strainer drain, ATA 28) هو أول بند في فحص مقدمة الطائرة قبل الطيران. المصفاة آخر محطة للوقود قبل مضخة المحرك، ويشرح PHAK في فصله السابع أن الماء والرواسب أثقل من الوقود فتستقر في قاعها. وصمام التصريف يفتح هذا القاع إلى الخارج: يقول دليل معلومات الطائرة إنه في أسفل البدن، ويطلب ملء كأس على الأقل قبل كل رحلة وبعد كل تزود، والبحث فيها عن الماء والرواسب ودرجة الوقود. والكأس الواحدة قد لا تكفي، فالخط بين الخزان والمصفاة ممتلئ بوقود أقدم، وماء الخزان لا يظهر حتى يخرج هذا الوقود كله. وفي البرد قد يتجمد الماء في القاع فلا يخرج شيء، ثم يذوب بعد ذلك؛ فصمام لا يصرّف في البرد تحذير لا دليل على وقود نظيف. مثال من الساحة: الكأس الأولى فيها فقاعة ماء، فيكرر الطيار التصريف حتى تصفو، ثم يهز الجناحين ويعود إلى نقاط الجناحين قبل أن يقرر.",
+ "description_en": "The fuel strainer drain (ATA 28) is the first item in the preflight inspection of the airplane's nose. The strainer is the fuel's last stop before the engine pump, and the PHAK explains in its seventh chapter that water and sediment are heavier than fuel and settle at its bottom. The drain valve opens this bottom to the outside: the airplane's information manual says that it is on the bottom of the fuselage, and asks for at least a cupful before every flight and after every refueling, checked for water, sediment and fuel grade. One cup may not be enough, because the line between the tank and the strainer is full of older fuel, and water in the tank does not appear until all of that fuel has come out. In the cold, the water may freeze at the bottom so that nothing comes out, and then melt later; a valve that does not drain in the cold is a warning, not a sign of clean fuel. A ramp example: the first cup has a bubble of water in it, so the pilot keeps draining until it is clear, then rocks the wings and returns to the wing points before deciding.",
+ "location_ar": "في أسفل البدن خلف دعامة الأنف، تحت مصفاة الوقود المثبتة في أسفل حجرة المحرك. ويُرسم هنا أنبوب قصير بينهما.",
+ "location_en": "On the bottom of the fuselage behind the nose strut, under the fuel strainer at the bottom of the engine compartment. A short tube is drawn here between them.",
+ "mesh_nodes": [
+  "strainer_drain"
+ ],
+ "camera": {
+  "pos": [
+   1.65,
+   0.52,
+   -0.56
+  ],
+  "target": [
+   1.36,
+   0.67,
+   -0.15
+  ]
+ },
+ "explode": [
+  0,
+  -0.26,
+  0
+ ],
+ "inspection_ar": [
+  "بعد كل تصريف انتظر لحظة: الصمام أغلق تماماً ولا يقطر.",
+  "ابحث على أسفل غطاء المحرك والبدن عن بقعة وقود تمتد إلى الخلف، فهي أثر تسرب في الطيران أو بعده.",
+  "افحص ما يصل المصفاة بالصمام: ثابت، غير مثني، ولا يحتك بما حوله.",
+  "ما يخرج من الصمام خبر عن المصفاة: رواسب متكررة تعني فتح المصفاة وتنظيفها والبحث عن المصدر.",
+  "اجمع الوقود في وعاء، ولا تدعه يسيل على الأرض قرب محرك ساخن أو لهب."
+ ],
+ "inspection_en": [
+  "After every draining, wait a moment: the valve has closed fully and does not drip.",
+  "Look on the bottom of the cowling and the fuselage for a fuel stain that runs toward the rear, which is the trace of a leak in flight or after it.",
+  "Inspect what connects the strainer to the valve: secure, not kinked, and not rubbing on what is around it.",
+  "What comes out of the valve is news about the strainer: repeated sediment means opening the strainer, cleaning it and looking for the source.",
+  "Collect the fuel in a container, and do not let it run onto the ground near a hot engine or a flame."
+ ],
+ "pilot_notes_ar": [
+  "صرّف كأساً على الأقل من هذا الصمام قبل كل رحلة وبعد كل تزود، وانظر إليها أمام ضوء.",
+  "ماء في هذه الكأس يعني أن في الخزانات ماءً على الأرجح، فعُد إلى نقاط الجناحين ثم إلى المنتقي والخزان الاحتياطي.",
+  "إن بقي التلوث بعد تكرار العينات فلا تطِر، واترك تفريغ النظام لفنيي الصيانة.",
+  "قبل أن تترك المكان انظر مرة ثانية إلى الصمام: قطرة مستمرة على الأرض وقود تخسره في الجو."
+ ],
+ "pilot_notes_en": [
+  "Drain at least a cupful from this valve before every flight and after every refueling, and look at it against the light.",
+  "Water in this cup means that there is probably water in the tanks, so go back to the wing points and then to the selector and the reservoir tank.",
+  "If contamination remains after repeated samples, do not fly, and leave draining the system to maintenance technicians.",
+  "Before you leave the spot, look at the valve again: a steady drip on the ground is fuel you lose in the air."
+ ],
+ "related": [
+  "fuel_strainer",
+  "fuel_sampler_drain",
+  "fuel_selector_drain",
+  "fuel_reservoir_tank",
+  "cowl_lower",
+  "fuel_tank"
+ ],
+ "lessons": [
+  "P070",
+  "E075",
+  "P069",
+  "E026",
+  "E074",
+  "P020"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-42"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-28"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-20"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-27 – 7-28"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-33"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان الصمام على أسفل البدن بالضبط، والأنبوب بينه وبين المصفاة.",
+   "reason": "الدليل يقول (located on bottom of fuselage) فقط؛ الجهة والبعد عن دعامة الأنف والأنبوب من المجسم، ويُطابق على الطائرة."
+  },
+  {
+   "claim_ar": "شكل الصمام: جسم سداسي وقرص على القشرة وساق يُضغط.",
+   "reason": "وصف عام لصمامات التصريف السريع؛ لا رسم عام لهذا الصمام بعينه."
+  },
+  {
+   "claim_ar": "صمام لا يصرّف في البرد علامة على ماء متجمد.",
+   "reason": "من PHAK (Chapter 7) عن الخزانات والمرشحات عموماً، لا عن هذه الطائرة نصاً."
+  }
+ ]
+}

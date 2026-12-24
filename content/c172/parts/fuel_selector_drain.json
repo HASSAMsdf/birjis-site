@@ -1,0 +1,119 @@
+{
+ "id": "fuel_selector_drain",
+ "no": 156,
+ "section": 1,
+ "group": "O",
+ "ata": "28",
+ "name_ar": "تصريف منتقي الوقود",
+ "name_en": "Fuel selector drain",
+ "function_ar": "صمام تصريف سريع عند منتقي الوقود يُخرج ما تجمع فيه من ماء ورواسب.",
+ "function_en": "A quick-drain valve at the fuel selector that lets out the water and sediment collected there.",
+ "description_ar": "تصريف منتقي الوقود (Fuel selector drain, ATA 28) صمام تصريف سريع يخص المنتقي وحده. ينزل الوقود من خزاني الجناحين بالجاذبية إلى المنتقي ثم إلى الخزان الاحتياطي، والماء أثقل من الوقود فيستقر في المواضع المنخفضة من هذا الطريق. ومخطط نظام الوقود في دليل معلومات الطائرة يرسم على المنتقي صمام تصريف، ويعد الدليل المنتقي من نقاط أخذ العينة مع خزاني الجناحين والخزان الاحتياطي والمصفاة. وصمام التصريف السريع يفتحه ضغط كأس العينة على ساقه، ويغلقه نابض حين تُرفع الكأس. وأهم ما تكون هذه النقطة حين تخرج عينة ملوثة: يطلب الدليل عندها التصريف من النقاط كلها، ومنها المنتقي والخزان الاحتياطي، ثم هز الجناحين برفق وإنزال الذيل إلى الأرض ليتحرك ما بقي نحو نقاط التصريف، ثم إعادة العينات. فإن بقي التلوث بعد ذلك فلا طيران. مثال من الساحة: عينات الجناحين نظيفة وعينة المصفاة فيها ماء، فيصرّف الطيار من المنتقي أيضاً ويجد قطرات بقيت في الطريق بينهما.",
+ "description_en": "The fuel selector drain (ATA 28) is a quick-drain valve that belongs to the selector alone. Fuel flows by gravity from the two wing tanks to the selector and then to the reservoir tank, and water is heavier than fuel, so it settles at the low places on this path. The fuel system schematic in the airplane's information manual draws a drain valve on the selector, and the manual counts the selector among the sampling points, with the two wing tanks, the reservoir tank and the strainer. A quick-drain valve is opened by the sampler cup pressing on its stem, and a spring closes it when the cup is taken away. This point matters most when a sample is contaminated: the manual then asks for draining all the points, including the selector and the reservoir tank, gently rocking the wings and lowering the tail to the ground so that what is left moves toward the drain points, and sampling again. If contamination remains after that, there is no flight. A ramp example: the wing samples are clean and the strainer sample has water in it, so the pilot drains the selector too and finds drops left between them.",
+ "location_ar": "عند منتقي الوقود تحت أرضية المقصورة بين المقعدين الأماميين. ويُرسم هنا بأنبوب قصير ينزل إلى صمام في أسفل البدن؛ والدليل يثبت وجوده ولا يحدد موضع فتحته، فاعرفه على طائرتك.",
+ "location_en": "At the fuel selector under the cabin floor between the two front seats. It is drawn here with a short tube that goes down to a valve in the bottom of the fuselage; the manual proves that it exists but does not say where it opens, so learn it on your airplane.",
+ "mesh_nodes": [
+  "fuel_selector_drain"
+ ],
+ "camera": {
+  "pos": [
+   0.8,
+   0.42,
+   0.35
+  ],
+  "target": [
+   0.55,
+   0.54,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.24,
+  0
+ ],
+ "inspection_ar": [
+  "بعد التصريف تأكد أن الصمام أغلق تماماً ولا يقطر.",
+  "ابحث حول الصمام عن بقعة وقود أو أثر جاف بلونه، فهذا تسرب بطيء.",
+  "صمام يقطر قد تكون تحت مانعه حبة رواسب: يُنظف أو يُستبدل حسب دليل الصيانة، ولا يُترك.",
+  "إن تكرر الماء من هذه النقطة فابحث عن مصدره: أغطية التعبئة، ومكان تخزين الطائرة، ومصدر الوقود.",
+  "اجمع العينة في وعاء آمن بعيداً عن اللهب، وتخلص منها بلا ضرر للناس أو البيئة."
+ ],
+ "inspection_en": [
+  "After draining, make sure the valve has closed fully and does not drip.",
+  "Look around the valve for a fuel stain or a dry trace of its color, which is a slow leak.",
+  "A valve that drips may have a grain of sediment under its seal: it is cleaned or replaced according to the maintenance manual, and not left as it is.",
+  "If water keeps coming from this point, look for its source: the filler caps, where the airplane is stored, and the fuel source.",
+  "Collect the sample in a safe container away from flames, and dispose of it without harm to people or the environment."
+ ],
+ "pilot_notes_ar": [
+  "خذ عينة من كل نقاط التصريف التي تذكرها قائمة الفحص في دليل طائرتك، قبل كل رحلة وبعد كل تزود.",
+  "إن رأيت ماءً في أي عينة فصرّف من المنتقي والخزان الاحتياطي أيضاً، ولا تكتفِ بالنقطة التي ظهر فيها.",
+  "افحص كل كأس أمام ضوء: ماء في القاع، أو رواسب، أو لون لا يوافق درجة الوقود."
+ ],
+ "pilot_notes_en": [
+  "Take a sample from every drain point that the checklist in your airplane's manual lists, before every flight and after every refueling.",
+  "If you see water in any sample, drain the selector and the reservoir tank too, and do not stop at the point where it appeared.",
+  "Hold every cup up to the light: water at the bottom, sediment, or a color that does not match the fuel grade."
+ ],
+ "related": [
+  "fuel_selector_valve",
+  "fuel_reservoir_tank",
+  "strainer_drain",
+  "fuel_sampler_drain",
+  "fuel_tank"
+ ],
+ "lessons": [
+  "E075",
+  "E074",
+  "E026",
+  "P070",
+  "P020"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-42"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-28"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-20"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-27 – 7-28"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع فتحة صمام المنتقي في أسفل البدن تحت المنتقي مباشرة.",
+   "reason": "الدليل يثبت وجود صمام تصريف سريع على المنتقي (Figure 7-6 والقسم الثامن) ولا يذكر أين يُوصل إليه. الموضع والأنبوب القصير اختيار في الرسم."
+  },
+  {
+   "claim_ar": "هذا الصمام من نوع يفتحه ضغط كأس العينة على ساقه ويغلقه نابض.",
+   "reason": "الدليل يسميه quick drain valve فقط؛ طريقة الفتح وصف عام لهذا النوع من الصمامات."
+  },
+  {
+   "claim_ar": "عدد نقاط التصريف وترتيبها.",
+   "reason": "لم يُذكر عدد في البطاقة؛ يختلف بحسب الرقم التسلسلي ويُؤخذ من دليل الطائرة نفسها."
+  }
+ ]
+}

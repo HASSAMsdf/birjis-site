@@ -1,0 +1,117 @@
+{
+ "id": "cabin_step",
+ "no": 155,
+ "section": 1,
+ "group": "O",
+ "ata": "53",
+ "name_ar": "درجة الصعود إلى المقصورة",
+ "name_en": "Cabin entry step",
+ "function_ar": "درجة على ساق العجلة الرئيسية يضع عليها الصاعد قدمه ليصل إلى باب المقصورة.",
+ "function_en": "A step on the main gear leg where a person puts a foot to reach the cabin door.",
+ "description_ar": "درجة الصعود إلى المقصورة (Cabin entry step, ATA 53) سطح صغير يحمله حامل مثبت على ساق العجلة الرئيسية. أرضية المقصورة أعلى من الأرض، والساق مائلة وملساء، فالدرجة تعطي القدم موضعاً مستوياً، وتنقل وزن الصاعد إلى الساق نفسها لا إلى غطائها الانسيابي. ولحامل الدرجة عمل ثانٍ يذكره دليل معلومات الطائرة: فيه وسادة رفع (Jack pad) تُسند إليها الرافعة لرفع عجلة رئيسية واحدة. والساق نابض مرن، فكلما ارتفعت العجلة انزلقت نحو الداخل ومالت الرافعة، فيطلب الدليل إنزال الرافعة ثم الرفع مرة ثانية، ويمنع رفع العجلتين الرئيسيتين معاً من وسادتيهما. وكل ما يُثبَّت حول ساق نابضية يستحق الانتباه، فقد تبقى الرطوبة تحته، وقد يأكل الاحتكاك الطلاء في مكان لا يُرى من الخارج. مثال من الورشة: فني يريد تغيير إطار رئيسي، فينظر إلى حامل الدرجة قبل أن يضع الرافعة تحته: ثابت، بلا شق، ووسائل تثبيته كاملة، ثم يسند العجلات الباقية ويرفع جانباً واحداً.",
+ "description_en": "The cabin entry step (ATA 53) is a small surface carried by a bracket fixed to the main gear leg. The cabin floor is higher than the ground, and the leg is sloping and smooth, so the step gives the foot a level place and passes the person's weight to the leg itself and not to its fairing. The step's bracket has a second job that the airplane's information manual mentions: it contains a jack pad, on which a jack is placed to raise one main wheel. The leg is a flexible spring, so as the wheel rises it slides inward and the jack tilts; the manual therefore asks for the jack to be lowered and the lift repeated, and forbids raising both main wheels together from their pads. Anything fixed around a spring leg deserves attention, because moisture may stay under it, and rubbing may eat the paint in a place that cannot be seen from outside. A shop example: a technician changing a main tire looks at the step's bracket before placing the jack under it: secure, no crack, all its means of attachment there, and then chocks the other wheels and raises one side only.",
+ "location_ar": "على ساق العجلة الرئيسية خارج جسم الطائرة. تُرسم هنا عند الطرف الأسفل للغطاء الانسيابي للساق، فوق غطاء العجلة، كما تظهر في صورة الطائرة على صفحة العنوان في دليل المعلومات.",
+ "location_en": "On the main gear leg, outside the fuselage. It is drawn here at the lower end of the leg's fairing, above the wheel fairing, as it appears in the photograph of the airplane on the title page of the information manual.",
+ "mesh_nodes": [
+  "cabin_step"
+ ],
+ "camera": {
+  "pos": [
+   0.17,
+   0.62,
+   1.31
+  ],
+  "target": [
+   -0.05,
+   0.41,
+   0.94
+  ]
+ },
+ "explode": [
+  0.06,
+  0.26,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الدرجة وحاملها لا يتحركان باليد، وأن وسائل التثبيت كلها موجودة.",
+  "ابحث عن شقوق عند ثنيات الحامل وحول ثقوبه.",
+  "انظر تحت الحامل وحول حافته إلى سطح الساق: طلاء متآكل، أو صدأ، أو خدش، فالساق من فولاذ نابضي.",
+  "افحص سطح الدرجة: غير منثنٍ، ونظيف من الزيت والطين.",
+  "عند الرفع من وسادة الحامل ارفع جانباً واحداً فقط، وأسند العجلات الباقية، وراقب ميل الرافعة، واتبع دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Make sure that the step and its bracket do not move by hand, and that all the means of attachment are present.",
+  "Look for cracks at the bends of the bracket and around its holes.",
+  "Look under the bracket and around its edge at the surface of the leg: worn paint, rust or a scratch, because the leg is spring steel.",
+  "Inspect the surface of the step: not bent, and clean of oil and mud.",
+  "When jacking from the pad in the bracket, raise one side only, chock the other wheels, watch for the jack tilting, and follow the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "دلّ الراكب على الدرجة قبل أن يصعد: القدم عليها، لا على غطاء العجلة ولا على غطاء الساق.",
+  "في الفحص الخارجي انظر هل الدرجة ثابتة ونظيفة من الثلج والطين والزيت.",
+  "هذه للصعود إلى المقصورة؛ أما فحص الوقود فوق الجناح فله درجات ومقبض آخر.",
+  "ليكن الصعود والنزول والمحرك متوقف، وابتعد بالركاب عن المروحة."
+ ],
+ "pilot_notes_en": [
+  "Show the passenger the step before climbing in: the foot goes on it, not on the wheel fairing or the leg fairing.",
+  "On the preflight inspection, look to see whether the step is secure and clean of snow, mud and oil.",
+  "This one is for getting into the cabin; checking the fuel on top of the wing has other steps and a handle.",
+  "Get in and out with the engine stopped, and keep passengers away from the propeller."
+ ],
+ "related": [
+  "main_gear_strut",
+  "gear_leg_fairing",
+  "cabin_door",
+  "brake_line",
+  "wheel_fairing",
+  "refuel_step"
+ ],
+ "lessons": [
+  "E021",
+  "E055",
+  "E014",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Introduction, title page photograph, p. v/vi"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-22 (refueling steps and handle)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الدرجة عند الطرف الأسفل لغطاء الساق.",
+   "reason": "قراءة لصورة صفحة العنوان في دليل المعلومات؛ النص يقول فقط إن حامل الدرجة على ساق العجلة الرئيسية. يُطابق على الطائرة."
+  },
+  {
+   "claim_ar": "شكل الدرجة: سطح مستوٍ محزز على ضلعين، وحامل يلف الساق، ووسادة رفع تحته.",
+   "reason": "لا مصدر عام يرسم الحامل؛ الشكل والمقاسات وموضع الوسادة تحت الحامل اختيار في الرسم."
+  },
+  {
+   "claim_ar": "الرطوبة والاحتكاك تحت الحامل يضران الساق النابضية.",
+   "reason": "استنتاج عام من فحص سيقان الفولاذ (AC 43.13-1B, Chapter 9)، ولا نص منشور هنا عن هذا الحامل بالذات."
+  }
+ ]
+}

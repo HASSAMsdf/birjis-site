@@ -1,0 +1,118 @@
+{
+ "id": "nose_strut_valve",
+ "no": 185,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "صمام هواء دعامة الأنف",
+ "name_en": "Nose strut air valve",
+ "function_ar": "المنفذ الذي تُملأ منه دعامة الأنف بالزيت وتُنفخ بالهواء، ثم يحبس الهواء المضغوط داخلها.",
+ "function_en": "The port through which the nose strut is filled with oil and inflated with air, and which then holds the compressed air inside.",
+ "description_ar": "صمام هواء دعامة الأنف (Nose strut air valve, ATA 32) هو المنفذ الذي تُخدم منه دعامة الهواء والزيت. يطلب دليل معلومات الطائرة أن تبقى الدعامة ممتلئة بسائل {{fact:fluid.hydraulic}} حسب لوحة التعليمات، وأن تُنفخ بالهواء إلى {{fact:strut.nose_pressure}} حين لا يكون عليها حمل. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن هذا الصمام يقع عادة في قمة الأسطوانة العليا أو قربها، وأن السائل والهواء يدخلان من موضعه. وفي نوع شائع منه جسم سداسي مشدود في الأسطوانة، وصامولة دوّارة تفتح الممر وتغلقه، وغطاء يحميه. حين تُرخى الصامولة يجد الهواء طريقه إلى الخارج، وحين تُشد ينطبق ساق الصمام على مقعده فيُحبس الهواء. والهواء خلف الصمام مضغوط، فمن يفتحه بلا ترتيب يعرّض نفسه لقطعة تندفع بقوة. مثال من الورشة: دعامة تهبط قليلاً كل ليلة ومكبسها جاف، فيضع الفني ماءً وصابوناً على الصمام فيرى فقاعات، ويعرف أن الهواء يتسرب من الصمام لا من حشوة المكبس.",
+ "description_en": "The nose strut air valve (ATA 32) is the port for servicing the air and oil strut. The airplane's information manual asks for the strut to be kept filled with {{fact:fluid.hydraulic}} fluid according to the instruction placard, and to be inflated with air to {{fact:strut.nose_pressure}} when there is no load on it. The airframe handbook explains in its thirteenth chapter that this valve is usually at the top of the upper cylinder or near it, and that the fluid and the air go in at its place. A common type has a hexagonal body tightened into the cylinder, a swivel nut that opens and closes the passage, and a cap that protects it. When the nut is loosened the air finds its way out, and when it is tightened the valve stem closes on its seat and the air is held. The air behind the valve is compressed, so opening it in the wrong order risks a piece shooting out. A shop example: a strut sinks a little every night and its piston is dry, so the technician puts soapy water on the valve, sees bubbles, and knows that the air leaks from the valve, not from the piston seal.",
+ "location_ar": "يُرسم هنا في قمة الأسطوانة العليا لدعامة الأنف، داخل أسفل غطاء المحرك. وهذا هو الموضع المعتاد في دعامات الهواء والزيت، ولم يُراجَع بعد على دليل صيانة هذه الطائرة، فتأكد منه هناك.",
+ "location_en": "Drawn here at the top of the nose strut's upper cylinder, inside the lower part of the engine cowling. This is the usual place on air and oil struts; it has not yet been checked against the maintenance manual of this airplane, so confirm it there.",
+ "mesh_nodes": [
+  "nose_strut_valve"
+ ],
+ "camera": {
+  "pos": [
+   1.73,
+   0.8,
+   -0.31
+  ],
+  "target": [
+   1.48,
+   0.66,
+   0
+  ]
+ },
+ "explode": [
+  -0.05,
+  0.19,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى غطاء الصمام: موجود ومركّب، فهو يحفظ الصمام من الغبار والرطوبة.",
+  "ابحث حول قاعدة الصمام عن زيت أو غبار ملتصق بالزيت، فهذا أثر تسرب من مانعه.",
+  "إن نقص امتداد الدعامة والمكبس جاف فافحص الصمام قبل أن تتهم حشوة المكبس.",
+  "لا تُرخِ جسم الصمام وفي الدعامة هواء: يُفرغ الضغط كله أولاً من الصمام نفسه، ويقف الفني بعيداً عن خط خروجه.",
+  "املأ الدعامة وانفخها كما تقول لوحة التعليمات ودليل الصيانة، ببطء، ولا تزد على الضغط المحدد."
+ ],
+ "inspection_en": [
+  "Look at the valve cap: present and installed, because it keeps dust and moisture out of the valve.",
+  "Look around the base of the valve for oil or for dust stuck to oil, which is the sign of a leak from its seal.",
+  "If the strut extends less than it should and the piston is dry, check the valve before you blame the piston seal.",
+  "Do not loosen the valve body with air in the strut: all the pressure is released first through the valve itself, and the technician stands clear of the line it could shoot along.",
+  "Fill and inflate the strut as the instruction placard and the maintenance manual say, slowly, and do not go above the specified pressure."
+ ],
+ "pilot_notes_ar": [
+  "لا تحتاج إلى لمس الصمام في الفحص الخارجي: انظر إلى الدعامة نفسها، هل امتدادها معتاد، وهل على المكبس أو تحته زيت.",
+  "دعامة هابطة تعني خدمة قبل الطيران. اسأل أين ذهب الهواء أو الزيت، ولا تكتفِ بنفخة سريعة.",
+  "ضغط الدعامة يُقاس بلا حمل عليها، فلا تقارنه بقراءة تُؤخذ والطائرة واقفة على عجلاتها."
+ ],
+ "pilot_notes_en": [
+  "You do not need to touch the valve on the preflight inspection: look at the strut itself, whether it extends as usual and whether there is oil on the piston or under it.",
+  "A low strut means servicing before flight. Ask where the air or the oil went, and do not settle for a quick top-up of air.",
+  "The strut's pressure is measured with no load on it, so do not compare it with a reading taken while the airplane stands on its wheels."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_strut_piston",
+  "shimmy_damper",
+  "nose_gear_fork",
+  "tire_valve"
+ ],
+ "lessons": [
+  "E056",
+  "E026",
+  "E014",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [
+  "fluid.hydraulic",
+  "strut.nose_pressure"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9 – 13-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-12 – 13-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع الصمام على دعامة 172S: قمة الأسطوانة العليا داخل غطاء المحرك.",
+   "reason": "الدليل يثبت أن الدعامة تُملأ وتُنفخ ولا يقول أين الصمام؛ الموضع من الوصف العام في كتاب هيكل الطائرة (at or near the top of the cylinder). يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل الصمام: جسم سداسي وصامولة دوّارة وغطاء.",
+   "reason": "نوع شائع في كتاب هيكل الطائرة (Figure 13-24)، ولم يوجد مصدر عام يحدد نوع صمام هذه الطائرة. المقاسات في المجسم اختيار في الرسم."
+  },
+  {
+   "claim_ar": "اختبار الماء والصابون على الصمام.",
+   "reason": "ممارسة ورشة شائعة لم تُربط بنص منشور عن هذه الدعامة؛ الطريقة المعتمدة من دليل الصيانة."
+  }
+ ]
+}

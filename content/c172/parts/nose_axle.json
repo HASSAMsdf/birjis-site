@@ -1,0 +1,122 @@
+{
+ "id": "nose_axle",
+ "no": 188,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "محور العجلة الأمامية",
+ "name_en": "Nose wheel axle",
+ "function_ar": "المحور الذي تدور حوله العجلة الأمامية بين ساقي الشوكة، ومنه يصل حملها إلى الدعامة.",
+ "function_en": "The axle that the nose wheel turns on between the legs of the fork; its load reaches the strut through it.",
+ "description_ar": "محور العجلة الأمامية (Nose wheel axle, ATA 32) يمر بوسط العجلة ويستند إلى ساقي الشوكة. والعجلة هي التي تدور حوله على محاملها، فيأخذ المحور الوزن وهو ساكن. وطريق الحمل واضح: من الأرض إلى الإطار، وهو في هذه الطائرة بمقاس {{fact:tire.nose_size}}، ثم إلى المحامل، ثم إلى المحور، ثم إلى الشوكة والمكبس. ويرسم كتاب هيكل الطائرة في فصله الثالث عشر دعامة الأنف بهذا الترتيب نفسه: مكبس تحته شوكة، وفي أسفلها محور. وحين يوجّه الطيار العجلة على الأرض يأتي الحمل من الجانب أيضاً، فيضغط على المحامل من طرف واحد. ويشدد الكتاب على صامولة المحور: إن كانت رخوة تحركت العجلة أكثر مما يجب فتتضرر المحامل، وإن شُدت أكثر من اللازم سخن المحمل وتلف. لذلك لا تُشد بالتقدير، بل كما يحدد دليل الصيانة. مثال من الورشة: يرفع الفني الأنف ويحرك العجلة من جانب إلى جانب فيحس بخلوص، ثم يدوّرها فيسمع خشونة، فيفك المجموعة ويجد أثر الأسطوانات محفوراً في كأس المحمل.",
+ "description_en": "The nose wheel axle (ATA 32) passes through the middle of the wheel and rests on the two legs of the fork. The wheel turns around it on its bearings, so the axle takes the weight while standing still. The path of the load is clear: from the ground to the tire, here size {{fact:tire.nose_size}}, then to the bearings, then to the axle, then to the fork and the piston. The airframe handbook draws the nose strut in this order in its thirteenth chapter: a piston, a fork under it, and an axle at the bottom. When the pilot steers on the ground, the load also comes from the side and presses on one end of the bearings. The book stresses the axle nut: if it is loose, the wheel moves too much and the bearings are damaged; if it is too tight, the bearing heats up and fails. So it is tightened as the maintenance manual specifies, not by feel. A shop example: the technician raises the nose and moves the wheel from side to side and feels play, then spins it and hears roughness, takes the assembly apart and finds roller marks in the bearing cup.",
+ "location_ar": "في وسط العجلة الأمامية، بين ساقي الشوكة، ويحجبه الغطاء الانسيابي للعجلة حين يكون مركباً.",
+ "location_en": "In the middle of the nose wheel, between the two legs of the fork, hidden by the wheel's fairing when that is installed.",
+ "mesh_nodes": [
+  "nose_axle"
+ ],
+ "camera": {
+  "pos": [
+   1.82,
+   0.3,
+   0.39
+  ],
+  "target": [
+   1.6,
+   0.18,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.36
+ ],
+ "inspection_ar": [
+  "والعجلة مرفوعة عن الأرض حسب دليل الصيانة، دوّرها باليد: تدور بنعومة بلا خشونة ولا صوت.",
+  "حرّك العجلة من جانب إلى جانب: خلوص زائد يعني محملاً متضرراً أو صامولة غير مضبوطة.",
+  "حين تُنزع العجلة افحص المحور: اعوجاج، وخدوش في مواضع المحامل، ونقر تآكل، ولون يدل على سخونة.",
+  "تأكد أن وسيلة قفل الصامولة موجودة وسليمة، وأن الشد كما يحدد دليل الصيانة لا بالتقدير.",
+  "افحص موضع المحور في ساقي الشوكة من الجهتين: ثقب اتسع أو شق يبدأ من حافته."
+ ],
+ "inspection_en": [
+  "With the wheel raised off the ground as the maintenance manual describes, spin it by hand: it turns smoothly, with no roughness and no noise.",
+  "Move the wheel from side to side: excess play means a damaged bearing or a nut that is not set correctly.",
+  "When the wheel is removed, inspect the axle: bending, scratches where the bearings sit, corrosion pits, and a color that points to heat.",
+  "Make sure that what locks the nut is present and sound, and that it is tightened as the maintenance manual specifies and not by feel.",
+  "Inspect the place of the axle in the two legs of the fork from both sides: a hole that has widened or a crack starting at its edge."
+ ],
+ "pilot_notes_ar": [
+  "المحور مخفي داخل الغطاء، لكن أثره يُرى: انظر من الأمام هل العجلة قائمة في وسط الغطاء أم مائلة.",
+  "صوت خشن أو اهتزاز من الأنف عند الدرج يُبلَّغ للصيانة قبل الرحلة التالية.",
+  "أنزل الأنف برفق بعد الهبوط، فالمحور والشوكة يأخذان صدمة العجلة الأمامية قبل الدعامة."
+ ],
+ "pilot_notes_en": [
+  "The axle is hidden inside the fairing, but its effect can be seen: look from the front to see whether the wheel stands upright in the middle of the fairing or leans.",
+  "A rough noise or a vibration from the nose while taxiing must be reported to maintenance before the next flight.",
+  "Lower the nose gently after landing, because the axle and the fork take the nose wheel's shock before the strut does."
+ ],
+ "related": [
+  "nose_wheel_tire",
+  "nose_gear_fork",
+  "nose_wheel_fairing",
+  "wheel_bearing",
+  "main_axle",
+  "nose_gear_strut"
+ ],
+ "lessons": [
+  "E058",
+  "E062",
+  "E059",
+  "E014",
+  "P026"
+ ],
+ "facts_used": [
+  "tire.nose_size"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9 – 13-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-36 – 13-37"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تركيب المحور في المجسم: قضيب يخترق الساقين، وجلبتان، وصامولة على كل طرف.",
+   "reason": "لم يوجد مصدر عام يرسم محور العجلة الأمامية لهذا الطراز؛ الترتيب العام من كتاب هيكل الطائرة (Figure 13-20)، والتفاصيل اختيار في الرسم. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "العجلة الأمامية تدور على محامل أسطوانية مخروطية كالعجلة الرئيسية.",
+   "reason": "المثال يذكر أسطوانات وكأساً قياساً على العجلات عموماً في كتاب هيكل الطائرة (Chapter 13)؛ نوع محامل عجلة الأنف غير مذكور في دليل المعلومات."
+  }
+ ]
+}

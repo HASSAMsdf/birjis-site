@@ -1,0 +1,130 @@
+{
+ "id": "nose_wheel_fairing",
+ "no": 189,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "الغطاء الانسيابي للعجلة الأمامية",
+ "name_en": "Nose wheel fairing",
+ "function_ar": "قشرة انسيابية تغلف العجلة الأمامية وشوكتها فتقلل السحب، ويبقى أسفل الإطار ظاهراً تحتها.",
+ "function_en": "A streamlined shell that encloses the nose wheel and its fork and reduces drag, with the bottom of the tire showing below it.",
+ "description_ar": "الغطاء الانسيابي للعجلة الأمامية (Nose wheel fairing, ATA 32) قشرة مجوفة تحيط بالعجلة والشوكة. يقول دليل معلومات الطائرة إن أغطية العجلات تجهيز قياسي للعجلات الرئيسية والأمامية، وتعطي قائمة المعدات غطاء العجلة الأمامية سطراً خاصاً به. وجهاز الهبوط في هذه الطائرة ثابت، فالعجلة المكشوفة وشوكتها تتركان هواءً مضطرباً طوال الرحلة. أما القشرة فتفتح الهواء عند أنفها المستدير وتعيده عند ذيلها، فيقل السحب الطفيلي (Parasite drag)، ويذكر الدليل أن السرعة تزيد قليلاً بوجود الأغطية. وفي رسم المنظر الجانبي يبدو للغطاء أنف مستدير وقاع شبه مستوٍ وذيل قصير، والإطار يظهر من تحته. وللغطاء ثمن: يحجب معظم الإطار عن عين الفاحص، ويجمع في داخله الطين والثلج. لذلك يطلب الدليل فحص الأغطية ونظافتها بعد العمل من حقول طينية أو مغطاة بالثلج. مثال من الساحة: بعد درج في الطين تصعب الطائرة على الدفع، فيجد الطيار طيناً جافاً محشوراً بين الإطار وحافة الغطاء، وينظفه قبل أن يطير.",
+ "description_en": "The nose wheel fairing (ATA 32) is a hollow shell around the wheel and the fork. The airplane's information manual says that wheel fairings are standard equipment for the main and nose wheels, and the equipment list gives the nose wheel fairing a line of its own. The landing gear on this airplane is fixed, so a bare wheel and its fork leave disturbed air behind them all flight. The shell parts the air at its rounded nose and brings it back at its tail, so parasite drag is lower, and the manual notes that speed is slightly higher with the fairings on. In the side view the fairing has a rounded nose, a nearly flat bottom and a short tail, and the tire shows below it. The fairing has a price: it hides most of the tire from the inspector, and it collects mud and snow inside. So the manual asks for the fairings to be checked and clean after operating from muddy or snowy fields. A ramp example: after taxiing in mud the airplane is hard to push, so the pilot finds dried mud packed between the tire and the edge of the fairing, and cleans it out before flying.",
+ "location_ar": "حول العجلة الأمامية وشوكتها، أسفل دعامة الأنف خلف المروحة. تخرج الدعامة من أعلاه، ويخرج الإطار من أسفله.",
+ "location_en": "Around the nose wheel and its fork, at the bottom of the nose strut behind the propeller. The strut comes out of its top, and the tire comes out of its bottom.",
+ "mesh_nodes": [
+  "nose_wheel_fairing"
+ ],
+ "camera": {
+  "pos": [
+   2.37,
+   0.97,
+   -1.16
+  ],
+  "target": [
+   1.52,
+   0.27,
+   0
+  ]
+ },
+ "explode": [
+  0.62,
+  -0.02,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن شقوق حول الفتحتين العليا والسفلى وعند نقاط التثبيت، فهناك يتجمع الاهتزاز.",
+  "تأكد أن الغطاء ثابت، ووسائل تثبيته كلها موجودة، وثقوبها لم تتسع.",
+  "انظر إلى المسافة بين الإطار وحافة الفتحة: لا تلامس ولا أثر احتكاك، والمقدار من دليل الصيانة.",
+  "نظّف الداخل من الطين والحصى والرطوبة، ثم افحص من الفتحة الإطار والشوكة.",
+  "إن نُزع الغطاء فافحص ما كان يخفيه، وسجّل نزعه، فله وزن وذراع في قائمة المعدات."
+ ],
+ "inspection_en": [
+  "Look for cracks around the top and bottom openings and at the attach points, because vibration concentrates there.",
+  "Make sure the fairing is secure, all its means of attachment are present, and their holes have not widened.",
+  "Look at the gap between the tire and the edge of the opening: no contact and no sign of rubbing, and the amount comes from the maintenance manual.",
+  "Clean mud, gravel and moisture out of the inside, then inspect the tire and the fork through the opening.",
+  "If the fairing is removed, inspect what it was hiding, and record the removal, because it has a weight and an arm in the equipment list."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى الغطاء من الأمام ومن الجانبين: مستقيم مع العجلة، غير مشقوق، ولا يتحرك باليد.",
+  "الغطاء يخفي معظم الإطار، فحرّك الطائرة قليلاً لترى بقية محيطه.",
+  "بعد الطين أو الثلج انظر داخل الفتحة السفلى، فما يبقى فيها قد يتجمد ويمنع العجلة من الدوران.",
+  "لا تضع قدمك على الغطاء ولا تدفع الطائرة منه."
+ ],
+ "pilot_notes_en": [
+  "Look at the fairing from the front and from both sides: in line with the wheel, not cracked, and not moving by hand.",
+  "The fairing hides most of the tire, so move the airplane slightly to see the rest of its circumference.",
+  "After mud or snow, look inside the bottom opening, because what stays there may freeze and stop the wheel from turning.",
+  "Do not put your foot on the fairing and do not push the airplane by it."
+ ],
+ "related": [
+  "nose_gear_fork",
+  "nose_wheel_tire",
+  "wheel_fairing",
+  "nose_axle",
+  "tow_bar_pins",
+  "gear_leg_fairing"
+ ],
+ "lessons": [
+  "E045",
+  "E014",
+  "E059",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Performance – Specifications table, p. iii"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-5 – 13-6"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مادة الغطاء وطريقة تثبيته غير مذكورتين في البطاقة.",
+   "reason": "لم يوجد مصدر عام يحددهما لهذا الطراز؛ تُؤخذان من دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل الفتحة العليا حول الدعامة والفتحة السفلى حول الإطار، وعرض الغطاء.",
+   "reason": "الصورة الجانبية من Figure 1-1، أما الفتحتان والعرض فاختيار في الرسم."
+  },
+  {
+   "claim_ar": "الطين أو الثلج المتجمد في الغطاء قد يمنع العجلة من الدوران.",
+   "reason": "الدليل يطلب فحص الانسداد والنظافة فقط؛ النتيجة استنتاج عام."
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "torque_links",
+ "no": 186,
+ "section": 1,
+ "group": "R",
+ "ata": "32",
+ "name_ar": "ذراعا منع الدوران",
+ "name_en": "Nose gear torque links",
+ "function_ar": "ذراعان مفصليتان خلف دعامة الأنف تتركان المكبس يصعد وينزل، وتمنعانه من الدوران وحده داخل الأسطوانة.",
+ "function_en": "Two hinged arms behind the nose strut that let the piston move up and down and stop it from turning on its own inside the cylinder.",
+ "description_ar": "ذراعا منع الدوران (Torque links, ATA 32)، ويسميهما الفنيون المقص (Scissors)، ذراعان تلتقيان عند مفصل خلف دعامة الأنف. مكبس الدعامة أنبوب مستدير ينزلق داخل أسطوانة مستديرة، ولا شيء في هذا الشكل يمنعه من الدوران. لذلك يشرح كتاب هيكل الطائرة في فصله الثالث عشر أن طرف الذراع العليا يُربط بالأسطوانة، وطرف الذراع السفلى بالمكبس، وبينهما مسمار مفصلي. فإذا انضغطت الدعامة انطوت الذراعان، وإذا امتدت انفتحتا، وفي الحالتين تبقى العجلة مصطفة. وللذراعين عمل ثانٍ: بعد الإقلاع تمتد الدعامة بلا حمل، فتمسكان المكبس حتى لا يخرج من الأسطوانة. ويظهر في المنظر الجانبي وفي صورة الطائرة بدليل المعلومات أن الذراعين في هذه الطائرة خلف الدعامة، ورأس المفصل نحو الذيل. ومسامير المفاصل تأخذ كل اهتزاز يأتي من العجلة، فتتآكل مع الوقت ويظهر فيها خلوص. مثال من الساحة: طيار يشكو رجفة في الأنف عند الدرج، فيحرك الفني العجلة يميناً ويساراً باليد ويرى المفصل يتحرك قبل المكبس، فيعرف أن خلوص المسامير جزء من المشكلة.",
+ "description_en": "The torque links (ATA 32), which technicians call the scissors, are two arms that meet at a hinge behind the nose strut. The strut's piston is a round tube sliding in a round cylinder, and nothing in this shape stops it from turning. So, as the airframe handbook explains in its thirteenth chapter, the upper arm is attached to the cylinder and the lower arm to the piston, with a hinge pin between them. When the strut is compressed the arms fold, when it extends they open, and either way the wheel stays aligned. They have a second job: after takeoff the strut extends with no load, and they keep the piston in the cylinder. The side view and the photograph in the information manual show that on this airplane the arms are behind the strut, with the hinge pointing toward the tail. The hinge pins take every vibration from the wheel, so they wear with time and play appears. A ramp example: a pilot reports a shake in the nose while taxiing; the technician moves the wheel by hand right and left, sees the hinge move before the piston, and knows that play in the pins is part of the problem.",
+ "location_ar": "خلف دعامة الأنف مباشرة، بين أسفل الأسطوانة العليا والطوق الذي فوق الغطاء الانسيابي للعجلة، ورأس المفصل نحو الخلف.",
+ "location_en": "Directly behind the nose strut, between the bottom of the upper cylinder and the collar above the wheel's fairing, with the hinge toward the rear.",
+ "mesh_nodes": [
+  "torque_links"
+ ],
+ "camera": {
+  "pos": [
+   1.28,
+   0.54,
+   -0.37
+  ],
+  "target": [
+   1.47,
+   0.45,
+   0
+  ]
+ },
+ "explode": [
+  -0.24,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك الذراعين وحرّكهما باليد: الخلوص عند المفاصل يكون في أقل قدر، والمقدار المقبول من دليل الصيانة.",
+  "افحص المسامير والصواميل ووسائل قفلها، فهي تتآكل وترتخي بالأحمال المتكررة.",
+  "ابحث عن شقوق حول ثقوب المفاصل وعلى حواف الذراعين، وعن تآكل تحت الطلاء المتقشر.",
+  "عند شكوى الاهتزاز افحص الذراعين ومخمد الاهتزاز والإطار معاً، ولا تكتفِ بواحد منها.",
+  "لا تفك الذراعين وفي الدعامة هواء مضغوط، فقد تكونان وحدهما ما يمسك المكبس داخل الأسطوانة."
+ ],
+ "inspection_en": [
+  "Hold the two arms and move them by hand: the play at the hinges must be minimal, and the acceptable amount comes from the maintenance manual.",
+  "Inspect the pins, the nuts and what locks them, because they wear and loosen under repeated loads.",
+  "Look for cracks around the hinge holes and on the edges of the arms, and for corrosion under flaking paint.",
+  "When there is a complaint of vibration, inspect the arms, the shimmy damper and the tire together, not just one of them.",
+  "Do not take the arms apart with compressed air in the strut, because they may be the only thing that holds the piston inside the cylinder."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر خلف دعامة الأنف: الذراعان في مكانهما، غير معوجتين، ومسمار المفصل موجود.",
+  "رجفة قوية في عجلة الأنف عند الدرج أو بعد الهبوط تُكتب وتُبلَّغ للصيانة قبل الرحلة التالية.",
+  "لا تدفع الطائرة ولا تلف أنفها من هاتين الذراعين؛ قضيب السحب صُنع لذلك."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look behind the nose strut: the two arms are in place, not bent, and the hinge pin is there.",
+  "A strong shake in the nose wheel while taxiing or after landing must be written down and reported to maintenance before the next flight.",
+  "Do not push the airplane or turn its nose by these arms; the tow bar was made for that."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_strut_piston",
+  "nose_gear_fork",
+  "shimmy_damper",
+  "tow_bar_pins",
+  "steering_bungee"
+ ],
+ "lessons": [
+  "E057",
+  "E056",
+  "E062",
+  "E014",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Introduction, title page photograph, p. v/vi"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9 – 13-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4 – 9-5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طرف الذراع العليا مربوط بالأسطوانة الثابتة نفسها، لا بطوق توجيه يدور حولها.",
+   "reason": "وصف كتاب هيكل الطائرة عام، والعجلة الأمامية في 172S موجَّهة؛ رسم الدليل لا يبين هل تنقل الذراعان حركة التوجيه أيضاً. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل الذراعين وعرضهما ومواضع مساميرهما في المجسم، وربط الذراع السفلى بالطوق الذي فوق الغطاء الانسيابي.",
+   "reason": "الاتجاه (خلف الدعامة) من Figure 1-1 وصورة صفحة العنوان، أما الشكل والسماكة وموضع المسمار الأسفل فاختيار في الرسم. والدعامة في المجسم أقصر امتداداً مما في رسم الدليل، فتبدو الذراعان أكثر انطواءً."
+  },
+  {
+   "claim_ar": "خلوص المسامير جزء من سبب الاهتزاز في المثال.",
+   "reason": "تشخيص عام: AC 43.13-1B و AFH يطلبان فحص هذا الخلوص، ولا نص خاص بهذه الطائرة."
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "id": "tow_bar_pins",
+ "no": 187,
+ "section": 1,
+ "group": "R",
+ "ata": "09",
+ "name_ar": "نقطتا تثبيت قضيب السحب",
+ "name_en": "Tow bar attach points",
+ "function_ar": "النقطتان اللتان يمسك بهما قضيب السحب عند عجلة الأنف، فتُسحب الطائرة على الأرض وتُوجَّه.",
+ "function_en": "The two points at the nose wheel where the tow bar takes hold, so the airplane can be pulled and steered on the ground.",
+ "description_ar": "نقطتا تثبيت قضيب السحب (Tow bar attach points, ATA 09) هما ما يمسك به القضيب عند عجلة الأنف. يقول دليل معلومات الطائرة إن تحريكها باليد أسهل ما يكون بقضيب يُركّب على مجموعة عجلة الأنف، ويُخزن القضيب في جانب منطقة الأمتعة، وتعده قائمة المعدات من التجهيز القياسي. حين تسحب القضيب تدخل القوة في الشوكة والدعامة، لا في الغطاء الانسيابي ولا في المروحة، وحين تديره تدور العجلة معه فتلف الطائرة. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر القاعدة العامة: إن كانت للدعامة نقاط سحب مخصصة فالقضيب يُثبت بها وحدها. ولدوران العجلة حد: عند السحب بمركبة لا تتجاوز {{fact:tow.nose_turn_limit}} إلى أي جانب من الوسط، وإلا تضررت مجموعة عجلة الأنف. والقضيب ذراع طويلة تضاعف قوة اليد أو المركبة، فلفة حادة واحدة قد تكفي للضرر. مثال من الساحة: طائرة سُحبت بجرار إلى حظيرة ضيقة ولُف أنفها بحدة، وفي الصباح يجد الطيار أن العجلة لا تصطف مع الدواسات، فيلغي الرحلة ويطلب فحص آلية التوجيه.",
+ "description_en": "The tow bar attach points (ATA 09) are what the bar holds at the nose wheel. The information manual says that moving the airplane by hand is easiest with a bar attached to the nose wheel assembly; it is stowed at the side of the baggage area, and the equipment list counts it as standard. When you pull the bar, the force goes into the fork and the strut, not into the fairing or the propeller, and when you swing it the wheel and the airplane turn. The airframe handbook gives the general rule in its thirteenth chapter: a strut with points made for towing is towed only by them. The wheel's turn has a limit: when towing with a vehicle, do not exceed {{fact:tow.nose_turn_limit}} to either side of center, or the nose wheel assembly will be damaged. The bar is a long arm that multiplies the force of a hand or a vehicle, so one sharp turn may do damage. A ramp example: a tractor towed an airplane into a tight hangar with a sharp turn; in the morning the pilot finds the wheel out of line with the pedals, cancels the flight and asks for a steering inspection.",
+ "location_ar": "عند عجلة الأنف. تُرسمان هنا على جانبي الطوق الذي فوق الغطاء الانسيابي مباشرة، كما يوحي رسم المنظر الجانبي بدليل المعلومات، ويُطابق الموضع على الطائرة نفسها.",
+ "location_en": "At the nose wheel. They are drawn here on the two sides of the collar directly above the fairing, as the side view in the information manual suggests; confirm the place on the airplane itself.",
+ "mesh_nodes": [
+  "tow_bar_pins"
+ ],
+ "camera": {
+  "pos": [
+   1.77,
+   0.55,
+   -0.33
+  ],
+  "target": [
+   1.54,
+   0.41,
+   0
+  ]
+ },
+ "explode": [
+  0.3,
+  0.05,
+  0
+ ],
+ "inspection_ar": [
+  "افحص موضع تثبيت القضيب من الجانبين: تآكل، أو اعوجاج، أو شق يبدأ من الحافة.",
+  "بعد سحب تجاوز حد الدوران افحص آلية توجيه عجلة الأنف كلها والشوكة، فالضرر قد لا يُرى من بعيد.",
+  "افحص القضيب قبل استعماله: طرفاه سليمان ويمسكان بلا خلوص زائد.",
+  "انظر إلى الغطاء الانسيابي حول الموضع: خدش أو كسر هناك قد يدل على قضيب انزلق."
+ ],
+ "inspection_en": [
+  "Inspect the place where the bar attaches from both sides: wear, bending, or a crack starting at the edge.",
+  "After towing beyond the turning limit, inspect the whole nose wheel steering mechanism and the fork, because the damage may not be visible from a distance.",
+  "Inspect the bar before using it: its ends are sound and hold without excess play.",
+  "Look at the fairing around the place: a scratch or a break there may point to a bar that slipped."
+ ],
+ "pilot_notes_ar": [
+  "انزع أي قفل مركّب على الدفة قبل السحب، فدوران العجلة موصول بالدواسات.",
+  "إن لم يوجد قضيب، أو احتجت إلى الدفع، فادفع من دعامتي الجناح، ولا تدفع من سطوح الذيل.",
+  "انزع القضيب وضعه في مكانه قبل أن تصعد إلى المقصورة؛ قضيب منسي أمام المروحة خطر على من حولها.",
+  "إن شككت أن غيرك سحب الطائرة بلفة حادة فاطلب فحص التوجيه قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Remove any lock installed on the rudder before towing, because the turning of the wheel is connected to the pedals.",
+  "If there is no bar, or you need to push, push on the wing struts, and do not push on the tail surfaces.",
+  "Take the bar off and put it in its place before you climb into the cabin; a bar forgotten in front of the propeller is a danger to those around it.",
+  "If you suspect that someone else towed the airplane with a sharp turn, ask for the steering to be inspected before flight."
+ ],
+ "related": [
+  "nose_gear_fork",
+  "nose_gear_strut",
+  "torque_links",
+  "nose_wheel_fairing",
+  "steering_bungee",
+  "wing_strut"
+ ],
+ "lessons": [
+  "E023",
+  "E057",
+  "E062",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [
+  "tow.nose_turn_limit"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-10 – 13-11"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-17 – 1-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل نقطتي التثبيت: مسمار قصير برأس على كل جانب.",
+   "reason": "نص الدليل يقول إن القضيب يُركّب على دعامة عجلة الأنف ولا يصف الشكل؛ قد يكونان ثقبين. الشكل اختيار في الرسم، ويُطابق مع صورة للطائرة أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "موضعهما على الطوق الذي فوق الغطاء الانسيابي.",
+   "reason": "تفسير للعلامة المربعة الصغيرة على أسفل الدعامة في Figure 1-1؛ الرسم لا يسميها."
+  },
+  {
+   "claim_ar": "خطر القضيب المنسي أمام المروحة.",
+   "reason": "قاعدة سلامة معروفة لم تُربط بنص من المصادر المذكورة."
+  }
+ ]
+}
