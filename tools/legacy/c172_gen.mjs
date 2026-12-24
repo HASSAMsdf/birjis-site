@@ -309,7 +309,10 @@ function views(geo, PCAT) {
   for (const c of PCAT) { if (c.no > 100 && !LONE.includes(c.id)) { [0, 1].forEach((v) => small[v].push([c.id, ...own(c.id, v).map((o) => o.pts)])); continue; }
     const layer = geo[c.id].internal ? "int" : "ext", po = own(c.id, 0), so = own(c.id, 1);
     plan.push([[c.id, layer, ...po.map((o) => o.pts)], po.reduce((s, o) => s + o.area, 0)]); side.push([[c.id, layer, ...so.map((o) => o.pts)], so.reduce((s, o) => s + o.area, 0)]); }
-  const order = (a) => a.sort((x, y) => y[1] - x[1] || (x[0][0] < y[0][0] ? -1 : 1)).map((x) => x[0]);
+  // largest first; the nose strut always stands behind its shimmy damper, which is about as big as it: the later one wins a tap between two
+  // small outlines, and the damper has free ground on its outer side while the strut has the fork's pad on the other
+  const order = (a) => { const R = a.sort((x, y) => y[1] - x[1] || (x[0][0] < y[0][0] ? -1 : 1)).map((x) => x[0]), i = R.findIndex((r) => r[0] === "nose_gear_strut"), j = R.findIndex((r) => r[0] === "shimmy_damper");
+    if (i >= 0 && j > i) R.splice(j, 0, R.splice(i, 1)[0]); return R; };
   return { plan: { w: 400, h: 400, r: order(plan), s: small[0] }, side: { w: 400, h: 176, gy, r: order(side), s: small[1] } };
 }
 async function dataCode() {
