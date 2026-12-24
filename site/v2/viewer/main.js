@@ -206,7 +206,7 @@ function boot() {
         if (through === "pane" && !(g.userData.seen || g === P.g1000_displays_gi275)) return first;
         return hit; }
       return first; }
-    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = new THREE.Box3().setFromObject(g, true); labObj.position.copy(point || b.getCenter(new THREE.Vector3()).setY(b.max.y)); labObj.visible = true; req(); }
+    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = ownBox(g); labObj.position.copy(point || b.getCenter(new THREE.Vector3()).setY(b.max.y)); labObj.visible = true; req(); }
     function select(id, { focus = true } = {}) {
       selected = id ? P[id] : null; menu("pick", id || ""); if (outline) outline.selectedObjects = selected ? [selected] : [];
       if (!selected) { card.hidden = true; labObj.visible = false; show(); relight(); return; }
@@ -240,7 +240,10 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // on a phone the part card (at the foot) and the tour box (at the top) cover much of the stage: a part is framed in the part left between them
     function open() { const s = stage.getBoundingClientRect(); if (!s.height || s.width >= 720) return null; const y = (v) => Math.min(1, Math.max(0, (v - s.top) / s.height));
       const a = tourBox.hidden ? 0 : y(tourBox.getBoundingClientRect().bottom), b = y((card.hidden ? host.querySelector(".vbar") : card).getBoundingClientRect().top); return b - a > 0.15 ? [a, b] : null; }
-    function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()); let r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
+    // the box of a part itself: the small parts that hang on it (an air vent on the heating, a drain under the belly) are parts of their own and do not make it bigger. The flight's ride height is measured on the fuselage's box
+    function ownBox(g, b = new THREE.Box3()) { const v = new THREE.Vector3(); g.updateWorldMatrix(true, true);
+      (function walk(o) { if (o !== g && o.userData.detail !== undefined) return; if (o.isMesh && !o.userData.fx) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) b.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld)); } o.children.forEach(walk); })(g); return b; }
+    function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => ownBox(g, b)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()); let r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
       let dir = camera.position.clone().sub(controls.target).normalize(), d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); const o = open(), one = groups.length === 1 && groups[0].userData.detail && !mode.lab ? groups[0] : null;
       // a small part: the camera goes close to one piece of it, from the side it comes off to (model.js closeUp)
       if (one) { one.updateWorldMatrix(true, false); c.copy(one.userData.at).applyMatrix4(one.matrixWorld); const q = closeUp(one); dir = new THREE.Vector3(...q.pos).sub(new THREE.Vector3(...q.target)); d = dir.length(); dir.normalize(); r = d * Math.sin((camera.fov * Math.PI) / 360) / k; if (dir.y < 0.1) controls.maxPolarAngle = Math.PI * 0.95; }
@@ -475,7 +478,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
     hook = { level, three: THREE.REVISION, detail, shade, stats: () => { small(); renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
-        const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
+        const b = ownBox(g); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
         return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode, ...(g.userData.detail ? { camera: ((q) => ({ pos: r(new THREE.Vector3(...q.pos)), target: r(new THREE.Vector3(...q.target)) }))(closeUp(g)) } : {}) }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: (e) => { setEnv(e); relight(true); }, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
   }
 }

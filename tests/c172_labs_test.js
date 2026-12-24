@@ -101,7 +101,7 @@ const writes = new Set(); let LABS = {}, MAP = {};
 // (b) run with every fact unverified and again with every fact changed: a fact's value with its unit that is drawn only in the first
 //     run comes from a literal fallback
 { const ctx0 = vm.createContext({}); ctx0.window = ctx0; vm.runInContext(fs.readFileSync(ROOT + '/src/js/186h-x_c172_data.gen.js', 'utf8'), ctx0);
-  const GENERAL = /^(ex|unit|temp|conv|mic|sg|water)\./;   // a worked example of a handbook, a unit or water itself is not the aircraft's number (400 lb of effort on the book's ramp and 400 px of a drawing are strangers)
+  const GENERAL = /^(ex|unit|temp|conv|mic|sg|water|heat|phak|awh|aim|awos|metar|altex|airspace)\.|\.ex_/;   // a worked example of a handbook (ex., .ex_), a unit, water itself, the weather or the airspace is not the aircraft's number (400 lb of effort on the book's ramp and 400 px of a drawing are strangers)
   const FACTS = ctx0.C7D.facts, FV = new Set(), vals = (f) => (typeof f.value === 'number' ? [f.value] : String(f.value).match(/\d+(?:\.\d+)?/g) || []).map(Number);
   for (const [k, f] of Object.entries(FACTS)) if (f.status === 'verified' && !GENERAL.test(k)) vals(f).forEach((v) => FV.add(v));
   const ACC = /^(K\.(num|rng|fact|ft|unit)|fv|bagR)$/, bad = [];

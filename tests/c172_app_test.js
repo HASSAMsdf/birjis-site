@@ -79,7 +79,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
       ok(lk.decal === 'c7_cabin_door|c7dark c7_cowling_baffling|c7dark c7_door_window|glass c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
-      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_light c7_courtesy_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_navigation_lights c7_strobe_lights c7_tail_light', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights and strobes): ' + lk.glow); }
+      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_light c7_courtesy_light c7_dome_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_mfd_screen c7_navigation_lights c7_pfd_screen c7_strobe_lights c7_tail_light', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights, strobes, courtesy and dome lights): ' + lk.glow); }
     // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
     // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
     { const q0 = await pg.evaluate('GL.quality()');
@@ -434,9 +434,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     // (no hull across the cabin), the nose and main fairings apart; a selected part lights up in all its outlines
     const xr = await pg.evaluate(() => { const P = (id) => [...document.querySelectorAll(`#flat .hs:not(.hit)[data-id="${id}"]`)], A = (e) => { const p = [...e.points]; return Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q.x * r.y - r.x * q.y; }, 0)) / 2; };
       const cabin = new DOMPoint(200, 155); select('c7_fuel_tank'); applyFlat();
-      return { cable: P('c7_control_cable').map((e) => Math.round(A(e))), tanks: P('c7_fuel_tank').length, across: P('c7_fuel_tank').some((e) => e.isPointInFill(cabin)), fair: P('c7_wheel_fairing').length,
+      return { cable: P('c7_control_cable').map((e) => Math.round(A(e))), tanks: P('c7_fuel_tank').length, across: P('c7_fuel_tank').some((e) => e.isPointInFill(cabin)), fair: P('c7_wheel_fairing').length, nose: P('c7_nose_wheel_fairing').length,
         sel: P('c7_fuel_tank').every((e) => e.classList.contains('sel')) }; });
-    ok(xr.cable.length >= 4 && Math.max(...xr.cable) < 600 && xr.tanks >= 2 && !xr.across && xr.fair === 3 && xr.sel, '2D X-ray: one outline per piece, no hull across the cabin, the selected part lit in every piece ' + JSON.stringify(xr));
+    ok(xr.cable.length >= 4 && Math.max(...xr.cable) < 600 && xr.tanks >= 2 && !xr.across && xr.fair === 2 && xr.nose === 1 && xr.sel, '2D X-ray: one outline per piece, no hull across the cabin, the selected part lit in every piece ' + JSON.stringify(xr));
     // small outlines take the tap a few px around them (a transparent stroke under the small outlines, over the rest): every region
     // under 10 px on a side that shows on top somewhere (along its long side) also owns a point 5 px beside it; a real click
     // there opens it (the trim tab, the case in the review); one keyboard stop per part; the hit copies are never focusable
