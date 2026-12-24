@@ -68,6 +68,44 @@
    "text_en": "The rate of descent is high, so begin the level-off a clear margin above the target altitude, and raise the nose smoothly, without an abrupt pull-up from a high airspeed. Declare an emergency and head for the nearest airport or suitable landing site.\n\nIn training, the instructor ends the maneuver once it has stabilized, at a safe altitude. And practice is kept short, because a long descent at idle power overcools the cylinders of a piston engine."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "emergency_descent",
+   "caption": "النزول السريع: ميلان، وسرعة لها حد، وتسوية مبكرة",
+   "caption_en": "The fast descent: a bank, a speed with a limit, and an early level-off",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.115,
+     "text": "تنظر تحتك وحولك أولاً: هل المكان خالٍ؟ ثم تخفّض القدرة إلى الخمول.",
+     "text_en": "You look below and around you first: is the space clear? Then you reduce the power to idle."
+    },
+    {
+     "at": 0.14,
+     "show": 0.3,
+     "text": "تدخل في انعطاف مائل وتنزل حلزونياً. الميلان يبقي معامل الحمل موجباً، ويزيد معدل النزول، ويريك ما تحتك.",
+     "text_en": "You roll into a banked turn and come down in a spiral. The bank keeps the load factor positive, increases the rate of descent, and shows you what is below."
+    },
+    {
+     "at": 0.33,
+     "show": 0.5,
+     "text": "في هواء هادئ والهيكل سليم تترك السرعة تزيد، بهامش قبل {{fact:speed.vne}}. هذا الحد لا تتجاوزه أبداً.",
+     "text_en": "In smooth air with a sound airframe you let the speed increase, with a margin before {{fact:speed.vne}}. You never exceed that limit."
+    },
+    {
+     "at": 0.53,
+     "show": 0.68,
+     "text": "دخلت هواءً مضطرباً: تخفض السرعة إلى ما دون سرعة المناورة، وهي {{fact:speed.va_2550}} عند الوزن الأقصى وأقل منها مع وزن أقل.",
+     "text_en": "You enter turbulent air: you bring the speed below the maneuvering speed, which is {{fact:speed.va_2550}} at maximum weight and lower at a lower weight."
+    },
+    {
+     "at": 0.76,
+     "text": "تبدأ التسوية قبل الارتفاع المطلوب بهامش: الجناحان مستويان، ثم ترفع المقدمة بسلاسة. السحب العنيف بعد سرعة عالية يرفع الحمل كثيراً.",
+     "text_en": "You start to level off with a margin before the target altitude: wings level, then you raise the nose smoothly. An abrupt pull after a high speed raises the load a lot."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "load_factor",
    "caption": "الميلان المعتدل في النزول السريع يبقي معامل الحمل موجباً، والتسوية العنيفة بعد سرعة عالية تزيده كثيراً.",

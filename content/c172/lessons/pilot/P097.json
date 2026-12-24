@@ -71,6 +71,44 @@
    "text_en": "When the main battery runs down or the main electrical power is disconnected, the standby battery takes over the essential bus, and with it the primary flight display, for at least {{fact:elec.stby_batt_min}} according to the CAP, provided its switch is in ARM. That is why turning off the master switch does not turn off this display. In airplanes delivered after {{fact:cockpit.gi275_after}}, the electronic standby instrument has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}.\n\nWhat keeps working: the engine on its two magnetos in airplanes equipped with them, the magnetic compass, and the stall warning, because it is pneumatic. What needs main electrical power stops: the flaps, the pitot heat, the lights, and the equipment on the other buses."
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "battery_countdown",
+   "caption": "العد التنازلي بعد تعطل المولد: ما يبقى وما يتوقف",
+   "caption_en": "The countdown after the alternator fails: what stays and what stops",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "المحرك يدير المولد. المولد يغذي كل شيء ويشحن البطارية الرئيسية، والبطارية الاحتياطية تنتظر على ARM.",
+     "text_en": "The engine turns the alternator. The alternator feeds everything and charges the main battery, and the standby battery waits in ARM."
+    },
+    {
+     "at": 0.19,
+     "show": 0.33,
+     "text": "تعطل المولد والمحرك ما زال يدور. الآن تُفرَّغ البطارية الرئيسية، ويظهر تنبيه الجهد المنخفض تحت {{fact:elec.low_volts}}.",
+     "text_en": "The alternator has failed and the engine still turns. Now the main battery is being drained, and the low-voltage alert appears below {{fact:elec.low_volts}}."
+    },
+    {
+     "at": 0.36,
+     "show": 0.52,
+     "text": "تخفف الأحمال كما تقول القائمة، فيبطؤ التفريغ: قارن مستوى البطارية بالخط المتقطع، وهو مستواها لو لم تخفف.",
+     "text_en": "You shed loads as the checklist says, and the drain slows: compare the battery level with the dashed line, which is its level if you had not."
+    },
+    {
+     "at": 0.54,
+     "show": 0.76,
+     "text": "فرغت البطارية الرئيسية: شاشة الملاحة والقلابات توقفت. البطارية الاحتياطية تحمل الناقل الأساسي وشاشة الطيران {{fact:elec.stby_batt_min}} على الأقل.",
+     "text_en": "The main battery is empty: the map display and the flaps have stopped. The standby battery carries the essential bus and the flight display for at least {{fact:elec.stby_batt_min}}."
+    },
+    {
+     "at": 0.88,
+     "text": "وإن فرغت هي أيضاً، يبقى ما لا يحتاج هذه الكهرباء: المحرك على المغناطيسين، والبوصلة، ومنبه الانهيار الهوائي.",
+     "text_en": "And if it runs out too, what needs none of this electricity stays: the engine on its magnetos, the compass, and the pneumatic stall warning."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "electrical_bus_172s",
    "caption": "المولد والبطارية الرئيسية يغذيان النواقل، والبطارية الاحتياطية تتولى الناقل الأساسي وحده عند فقد الطاقة الرئيسية.",
