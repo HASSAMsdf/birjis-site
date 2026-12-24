@@ -1,0 +1,44 @@
+[
+ {
+  "id": "wing_planform",
+  "en": "Planform",
+  "ar": "شكل الجناح من الأعلى",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شكل الجناح كما يُرى من فوقه مباشرة"
+ },
+ {
+  "id": "wing_root",
+  "en": "Wing root",
+  "ar": "جذر الجناح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موضع التقاء الجناح بالبدن"
+ },
+ {
+  "id": "wingspan",
+  "en": "Wingspan",
+  "ar": "الباع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسافة من طرف الجناح إلى طرفه الآخر"
+ },
+ {
+  "id": "taper",
+  "en": "Taper",
+  "ar": "التضيّق",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نقص طول الوتر من الجذر إلى الطرف"
+ },
+ {
+  "id": "aspect_ratio",
+  "en": "Aspect ratio",
+  "ar": "نسبة الباع إلى الوتر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الباع مقسوماً على الوتر المتوسط"
+ },
+ {
+  "id": "washout",
+  "en": "Washout",
+  "ar": "التواء الجناح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ زاوية تركيب أصغر عند الطرف منها عند الجذر"
+ }
+]

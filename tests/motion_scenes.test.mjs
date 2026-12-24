@@ -16,7 +16,7 @@ const built = {};
 function picture(s, p, W, H, lang) {
   const k = pad();
   if (!s.three) s.draw(k.g, W, H, p, C, env(s, lang));
-  else if (s.three === "aircraft") { k.ops.push(JSON.stringify(s.view(p, C))); if (s.over) s.over(k.g, W, H, p, C, env(s, lang, () => [W * 0.4, H * 0.3])); }
+  else if (s.three === "aircraft") { if (s.rect) s.rect(W, H); /* the app asks for the 3D part of the stage first (186r) */ k.ops.push(JSON.stringify(s.view(p, C))); if (s.over) s.over(k.g, W, H, p, C, env(s, lang, () => [W * 0.4, H * 0.3])); }
   else { const o = built[s.id] || (built[s.id] = s.build(THREE)), v = s.pose(o, p); o.root.updateMatrixWorld(true); for (const n of [...v.pos, ...v.target, v.fov]) assert.ok(Number.isFinite(n)); o.root.traverse((m) => k.ops.push(m.visible + m.matrixWorld.elements.map((x) => x.toFixed(6)).join()));
     if (s.over) s.over(k.g, W, H, p, C, env(s, lang, (id) => { assert.ok(o.at[id], `${s.id}: no mark ${id}`); return [W * 0.4, H * 0.3]; })); }
   return k;

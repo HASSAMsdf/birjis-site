@@ -1,6 +1,0 @@
-[
- {"key": "mic.numeral", "value": "0.100", "unit": "in", "source_id": "GEN", "loc": "Chapter 11, p. 11-22", "status": "needs_review", "note": "قيمة الرقم الواحد على جلبة الميكرومتر الخارجي: عُشر الإنش."},
- {"key": "mic.turn", "value": "0.025", "unit": "in", "source_id": "GEN", "loc": "Chapter 11, p. 11-22, 11-23", "status": "needs_review", "note": "تقدّم عمود القياس في لفة كاملة للكشتبان، من لولب فيه أربعون سناً في الإنش."},
- {"key": "mic.thimble_div", "value": "0.001", "unit": "in", "source_id": "GEN", "loc": "Chapter 11, p. 11-22", "status": "needs_review", "note": "قيمة القسم الواحد على حافة الكشتبان المقسومة إلى 25 جزءاً."},
- {"key": "mic.vernier_div", "value": "0.0001", "unit": "in", "source_id": "GEN", "loc": "Chapter 11, p. 11-23", "status": "needs_review", "note": "قيمة قسم الورنية على ميكرومتر ذي ورنية."}
-]

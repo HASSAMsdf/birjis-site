@@ -1,4 +1,0 @@
-[
- {"key": "conv.imperial_gallon", "value": "4.546", "unit": "L", "source_id": "IM", "loc": "Section 1, p. 1-21, Figure 1-6 (sheet 1)", "status": "needs_review", "note": "الغالون الإمبراطوري باللتر: عنوان الجدول والجدول نفسه. عنوان الصفحة 1-22 يطبع رقماً آخر يخالف الجدول، وهو خطأ مطبعي."},
- {"key": "conv.half_inch_mm", "value": 12.7, "unit": "mm", "source_id": "GEN", "loc": "Chapter 3, p. 3-9, Figure 3-6", "status": "needs_review", "note": "نصف الإنش بالمليمتر في جدول الكسور والأعداد العشرية والمليمترات."}
-]
