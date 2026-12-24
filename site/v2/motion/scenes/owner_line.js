@@ -1,0 +1,29 @@
+// E004: neighbours on the two sides of a line. In each pair one part is on the preventive maintenance list and comes off in the pilot-owner's hand; the part beside it stays for the mechanic. Then the entry and the signature.
+import { seg, lerp, alpha, mix, split, z1, tags, label, line, curve, box, at, cell, doc, tick, fade } from "../draw.js";
+const P = [[0, "main_wheel_tire", [0.42, 0, 0], "الإطار", "disc_brake", "خرطوم الفرامل"], [0.2, "spark_plug", [0, 0.24, 0], "شمعة الإشعال", "magnetos", "المغناطيس"], [0.4, "battery", [0, 0.44, 0], "البطارية", "propeller", "فك المروحة"], [0.6, "safety_belts", [0, 0.36, 0], "أحزمة الأمان", "control_cable", "كابلات التحكم"]], two = (W, H) => split(W, H, W > H * 1.35 ? 0.62 : 0.56);
+// a view of its own for each pair (the wheel square from the left side: there the near and the far wheel stand on one another), then the whole aircraft
+const CAM = [{ key: "wheel", fit: ["main_gear_strut", "disc_brake"], dir: [0, 0, -1], k: 0.72, fov: 5 }, { key: "engine", fit: ["cylinder_assembly", "oil_sump_screen", "magnetos", "ignition_harness"], dir: [0.35, 0.5, -1], k: 1.12, fov: 28 }, { key: "nose", fit: ["cowling_baffling", "spinner", "windshield"], dir: [0.35, 0.12, -1], k: 1.25, fov: 28 }, { key: "cabin", fit: ["seats_rails", "windshield"], dir: [0.35, 0.3, -1], k: 0.95, fov: 28 }, { key: "all", fit: ["propeller", "main_wheel_tire", "windshield"], dir: [0.3, 0.2, -1], k: 1.04, fov: 28 }];
+const SOLID = [["main_gear_strut", "disc_brake"], ["crankcase", "cylinder_assembly", "rocker_box_cover", "accessory_housing", "oil_sump_screen"], [], ["seats_rails"], []], at5 = (p) => Math.min(4, Math.floor(p * 5 + 1e-9));
+export default {
+  id: "owner_line", kind: "model", dur: 28, three: "aircraft",
+  labels: { "الإطار": "Tire", "خرطوم الفرامل": "Brake hose", "شمعة الإشعال": "Spark plug", "المغناطيس": "Magneto", "البطارية": "Battery", "فك المروحة": "Propeller removal", "أحزمة الأمان": "Safety belts", "كابلات التحكم": "Control cables", "المالك الطيار": "Pilot-owner", "فني الصيانة": "Mechanic" },
+  facts: [],
+  rect: (W, H) => two(W, H)[0],
+  view: (p, C) => { const glow = {}, move = {}; P.forEach(([a, o, m, , f], i) => { const n = P[i + 1] ? P[i + 1][0] : 0.8, on = p >= a && p < n; if (on || p > 0.86) { if (p > a + 0.02) glow[o] = C.hyd; if (p > a + 0.09) glow[f] = C.ctrl; } const u = on ? seg(p, a + 0.02, a + 0.08) - seg(p, n - 0.025, n) : 0; move[o] = m.map((v) => v * u); }); return { ghost: "rest", solid: SOLID[at5(p)], glow, move, cam: CAM[at5(p)] }; },
+  over(g, W, H, p, C, env) {
+    const [A, B] = two(W, H), z = z1(W, H), T = tags(g, W, H, C, env), fs = T.fs, wide = B[0] > 0, rtl = env.lang !== "en", n = P.reduce((a, q, i) => (p >= q[0] ? i : a), 0), t = p - P[n][0], sg = seg(p, 0.84, 0.95), last = p >= 0.8;
+    // the pair on the aircraft
+    const o = env.at(P[n][1]), f = env.at(P[n][4]);
+    if (n === 0 && t > 0.09) { const s = env.at("main_gear_strut"), u = f[1] - s[1]; line(g, curve([[f[0] - u * 0.25, f[1]], [f[0] - u * 0.5, f[1] - u * 0.7], [s[0] - u * 0.1, s[1] - u * 0.2], [s[0] - u * 0.2, s[1] - u * 0.95]], 8), C.ctrl, 5 * z); }
+    // a plug drawn large (the engine's own are small), and the battery with its poles
+    const q = n === 1 ? [A[0] + A[2] * 0.16, A[1] + A[3] * 0.34] : o; if (n === 1 && t > 0.03) fade(g, seg(t, 0.03, 0.07), () => at(...q, 0.2, () => { box(g, -7 * z, -36 * z, 14 * z, 30 * z, 4, C.ink); box(g, -12 * z, -7 * z, 24 * z, 12 * z, 2, C.hyd); box(g, -7 * z, 5 * z, 14 * z, 18 * z, 1, C.struct); for (const i of [9, 13, 17, 21]) line(g, [[-7 * z, i * z], [7 * z, i * z]], C.bg, 1.2); line(g, [[0, 23 * z], [0, 27 * z]], C.ink, 3); line(g, [[7 * z, 22 * z], [7 * z, 32 * z], [-2 * z, 32 * z]], C.struct, 3); }, g));
+    if (n === 2) cell(g, o[0] - 21 * z, o[1] - 14 * z, 42 * z, 28 * z, 1, C);
+    if (!last) { if (t > 0.04) T(P[n][3], q[0], q[1], { at: ["tl", "b", "r", "tr"][n], d: [56, 38, 28, 40][n] * z, c: C.hyd }); if (t > 0.1) T(P[n][5], n === 3 ? A[0] + 66 * z : f[0], n === 3 ? A[1] + A[3] - 16 * z : f[1], { at: ["r", "br", "b", "c"][n], d: [34, 26, 54, 0][n] * z, lead: n === 1, c: C.ctrl }); }
+    fade(g, 1 - Math.min(...[0.2, 0.4, 0.6, 0.8].map((q) => Math.abs(p - q))) / 0.012, () => { g.fillStyle = C.bg; g.fillRect(...A); });
+    // two columns, one on each side of the line: what is the owner's, what is the mechanic's
+    const m = 6, w = (B[2] - 3 * m) / 2, y = B[1] + (wide ? 16 * z : 2), h = B[3] - (wide ? 32 * z : 8), hd = 24 * z, rh = (h - hd) / 4; [["المالك الطيار", C.hyd, 3], ["فني الصيانة", C.ctrl, 5]].forEach(([nm, c, k], j) => { const X = B[0] + m + ((rtl ? 1 - j : j) * (w + m)); box(g, X, y, w, h, 7, mix(C.panel, c, 0.1), c, 1.6); label(g, env.t(nm), X + w / 2, y + hd * 0.56, { s: fs, w: 700, c, mw: w - 8 });
+      if (j === 0 && last) return; P.forEach((q, i) => { const u = seg(p, q[0] + (j ? 0.11 : 0.07), q[0] + (j ? 0.16 : 0.12)); if (u <= 0) return; fade(g, u, () => { const Y = y + hd + i * rh + 2 - (1 - u) * 14 * z; box(g, X + 5, Y, w - 10, rh - 6, 5, mix(C.panel, c, i === n && !last ? 0.45 : 0.2), i === n && !last ? c : null, 1.6); label(g, env.t(q[k]), X + w / 2, Y + (rh - 6) / 2, { s: fs, w: 600, c: C.ink, mw: w - 18 }); }); }); });
+    // the entry that the owner makes and signs himself
+    if (last) { const X = B[0] + m + (rtl ? w + m : 0), dw = Math.min(w - 16, (h - hd) * 0.95), dx = X + (w - dw) / 2, dy = y + hd + 2, dh = Math.min(h - hd - 10, dw * 1.45); doc(g, dx, dy, dw, dh, C, { lines: 5, w: seg(p, 0.8, 0.88) * 0.8, tab: C.hyd, c: C.hyd }); const S = []; for (let i = 0; i <= 24 * sg; i++) { const k = i / 24; S.push([dx + dw * (0.3 + 0.6 * k), dy + dh * 0.84 - Math.sin(k * 20) * dh * 0.07 * (1 - k * 0.5)]); } if (S.length > 1) line(g, S, C.hyd, 2.4 * z); if (sg > 0.98) tick(g, dx + dw * 0.16, dy + dh * 0.84, 9 * z, C); }
+  },
+};

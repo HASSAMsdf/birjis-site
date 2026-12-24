@@ -78,6 +78,44 @@
    "text_en": "The owner keeps two kinds of records. The first is the entries for maintenance, alterations and inspections; these are kept until the work is repeated or superseded by later work, or until the period set by section 91.417 has passed since the work was done.\n\nThe second is permanent records that transfer with the aircraft when it is sold: the total time in service of the airframe, each engine and each propeller; the current status of life-limited parts; the time since the last overhaul of each item that is overhauled on a time schedule; the current inspection status; the status of the applicable airworthiness directives; and copies of the Form 337s for current major alterations.\n\nThe directive record states the directive's number, its revision date and the method of compliance, and the time of the next action if it is recurring."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "record_binder",
+   "caption": "قيد يحل محله قيد، وسجل يبقى مع الطائرة",
+   "caption_en": "An entry that is replaced, and a record that stays with the airplane",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.22,
+     "text": "استبدلت مرشح الزيت: تكتب وصف العمل ومرجعه وتاريخه، ثم توقّع مع نوع شهادتك ورقمها.",
+     "text_en": "You replaced the oil filter: you write what was done, the reference and the date, then sign with your certificate type and number."
+    },
+    {
+     "at": 0.24,
+     "show": 0.39,
+     "text": "القيد يدخل سجل المحرك، لا سجل الهيكل.",
+     "text_en": "The entry goes into the engine log, not the airframe log."
+    },
+    {
+     "at": 0.41,
+     "show": 0.59,
+     "text": "عند الاستبدال التالي يدخل قيد جديد، ويجوز التخلي عن القديم لأن العمل تكرر.",
+     "text_en": "At the next replacement a new entry goes in, and the old one may be discarded because the work has been repeated."
+    },
+    {
+     "at": 0.61,
+     "show": 0.785,
+     "text": "السجلات الدائمة لا يُتخلى عنها: الوقت الكلي في الخدمة، وحالة التوجيهات، والقطع محددة العمر، ونسخ نموذج 337.",
+     "text_en": "The permanent records are never discarded: total time in service, directive status, life-limited parts, and the Form 337 copies."
+    },
+    {
+     "at": 0.8,
+     "text": "عند البيع تنتقل السجلات الدائمة مع الطائرة إلى المشتري.",
+     "text_en": "When the airplane is sold, the permanent records go with it to the buyer."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "maintenance_docs",
    "caption": "من الوثيقة إلى القيد: العمل يُنجز بوثيقة محددة، ثم يُدوَّن في سجل الهيكل أو المحرك أو المروحة، وتتجمع القيود في سجلات دائمة تنتقل مع الطائرة.",

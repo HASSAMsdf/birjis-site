@@ -76,6 +76,44 @@
    "text_en": "Common tasks on a 172S that fall outside the list: removing a magneto or setting its timing, adjusting control cables or their tension, replacing hydraulic hose connections such as brake hoses, replacing wheels where a weight and balance computation is required, any task that requires removing the propeller or disconnecting the flight controls, and any repair to primary structure. All of these are for a mechanic."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "owner_line",
+   "caption": "قطعتان متجاورتان: واحدة لك وواحدة للفني",
+   "caption_en": "Two neighboring parts: one is yours, one is the mechanic's",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "إطار العجلة تنزعه وتركّبه وتصلحه بنفسك. أما خرطوم الفرامل بجانبه ففيه وصلات هيدروليكية، وهو للفني.",
+     "text_en": "You may remove, install and repair the tire yourself. The brake hose beside it has hydraulic connections, so it is for the mechanic."
+    },
+    {
+     "at": 0.2,
+     "show": 0.37,
+     "text": "شمعة الإشعال تنظفها أو تستبدلها وتضبط فجوتها. أما المغناطيس الذي يغذيها فنزعه وتوقيته للفني.",
+     "text_en": "You may clean or replace a spark plug and set its gap. Removing or timing the magneto that feeds it is for the mechanic."
+    },
+    {
+     "at": 0.4,
+     "show": 0.57,
+     "text": "البطارية تخدمها وتستبدلها. أما كل عمل يتطلب فك المروحة فللفني.",
+     "text_en": "You may service and replace the battery. Any task that requires removing the propeller is for the mechanic."
+    },
+    {
+     "at": 0.6,
+     "show": 0.77,
+     "text": "أحزمة الأمان تستبدلها. أما كابلات التحكم فضبطها وشدها للفني.",
+     "text_en": "You may replace the safety belts. Adjusting the control cables or their tension is for the mechanic."
+    },
+    {
+     "at": 0.8,
+     "text": "بعد عملك تدوّن القيد بالوصف والتاريخ، وتوقّعه برقم شهادتك ونوعها، وبدونه لا تعود الطائرة إلى الخدمة.",
+     "text_en": "After your work you make the entry with the description and the date, and sign it with your certificate number and type. Without it the airplane does not return to service."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المعيار نفسه، والقيد نفسه",
    "heading_en": "The same standard, the same entry",
