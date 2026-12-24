@@ -1,0 +1,107 @@
+{
+ "id": "oat_probe",
+ "no": 148,
+ "section": 1,
+ "group": "O",
+ "ata": "34",
+ "name_ar": "مجس حرارة الهواء الخارجي",
+ "name_en": "Outside air temperature probe",
+ "function_ar": "مجس صغير على سقف المقصورة يقيس حرارة الهواء خارج الطائرة ويرسلها إلى حاسوب بيانات الهواء.",
+ "function_en": "A small probe on the cabin roof that measures the temperature of the air outside and sends it to the air data computer.",
+ "description_ar": "مجس حرارة الهواء الخارجي (Outside air temperature probe, ATA 34) إصبع معدني صغير يقف في تيار الهواء على سقف المقصورة. في طراز اللوحة الرقمية يتصل بحاسوب بيانات الهواء، وتظهر القراءة عند الحافة السفلى للشاشة الرئيسية. والرقم الصغير له عمل كبير: الحاسوب يحتاج إليه ليحسب السرعة الحقيقية، والطيار يحتاج إليه ليعرف أداء الإقلاع والصعود، ولينتبه إلى الجليد حين يقترب الهواء الرطب من التجمد. وفي الطائرة ذات العدادات الدائرية تظهر الحرارة مع الساعة في عداد واحد. والمجس لا يعرف الهواء إلا بحرارته هو: إن سخّنته الشمس على الأرض قرأ أعلى من الهواء. مثال من الساحة: قرأ طالب في الظهيرة حرارة أعلى بكثير من تقرير المطار، والطائرة واقفة منذ الصباح في الشمس. حسب أداء الإقلاع بحرارة التقرير، ثم رأى القراءة تنزل بعد الإقلاع حين مر الهواء على المجس.",
+ "description_en": "The outside air temperature probe (ATA 34) is a small metal finger that stands in the airflow on the cabin roof. In the digital-panel version it is connected to the air data computer, and the reading appears along the lower edge of the main display. The small number does a big job: the computer needs it to work out the true airspeed, and the pilot needs it to know the takeoff and climb performance, and to watch for ice when moist air is near freezing. In the airplane with round gauges the temperature is shown together with the clock in one instrument. The probe knows the air only by its own temperature: if the sun heats it on the ground, it reads higher than the air. A ramp example: at noon a student read a temperature much higher than the airport report, and the airplane had been standing in the sun since morning. He worked out the takeoff performance with the reported temperature, then saw the reading fall after takeoff when the air flowed over the probe.",
+ "location_ar": "على سقف المقصورة فوق مقدمتها، في طراز اللوحة الرقمية.",
+ "location_en": "On the cabin roof above its front part, in the digital-panel version.",
+ "mesh_nodes": [
+  "oat_probe"
+ ],
+ "camera": {
+  "pos": [
+   0.49,
+   2.27,
+   0.49
+  ],
+  "target": [
+   0.3,
+   2.07,
+   0.17
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص المجس: غير منثنٍ ولا مكسور، والصامولة والقاعدة ثابتتان.",
+  "تأكد أنه نظيف، بلا طلاء ولا شمع ولا شريط لاصق بقي عليه بعد الغسل أو الصبغ.",
+  "افحص المانع حول القاعدة والجلد تحته: تسرب الماء هنا ينزل في سقف المقصورة.",
+  "قارن القراءة بمقياس حرارة موثوق والطائرة في الظل، وافحص الأسلاك والوصلة إن اختلفا."
+ ],
+ "inspection_en": [
+  "Inspect the probe: not bent or broken, with the nut and the base firm.",
+  "Make sure that it is clean, with no paint, wax or adhesive tape left on it after washing or painting.",
+  "Inspect the sealant around the base and the skin under it: water that leaks here runs into the cabin roof.",
+  "Compare the reading with a reliable thermometer while the airplane is in the shade, and inspect the wires and the connector if they differ."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع قارن القراءة بحرارة تقرير المطار، ولا تحسب الأداء بقراءة مجس سخّنته الشمس.",
+  "راقب القراءة في الصعود: كلما اقتربت من التجمد مع رطوبة مرئية زاد خطر الجليد.",
+  "إن غابت القراءة فتوقع أن تغيب معها السرعة الحقيقية المحسوبة، واستعمل الجداول."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff compare the reading with the temperature in the airport report, and do not work out performance with the reading of a probe heated by the sun.",
+  "Watch the reading in the climb: the closer it gets to freezing with visible moisture, the greater the danger of ice.",
+  "If the reading is lost, expect the calculated true airspeed to be lost with it, and use the tables."
+ ],
+ "related": [
+  "fuselage",
+  "wing_skin",
+  "g1000_displays_gi275",
+  "pitot_static"
+ ],
+ "lessons": [
+  "P134",
+  "P040",
+  "P049",
+  "E096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-62 and avionics (air data computer); Section 6 (equipment list)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-46"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, pp. 8-9 and 8-28; Chapter 11"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-35"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بُعد المجس عن خط الوسط، وشكل رأسه وقاعدته وارتفاعه.",
+   "reason": "الدليل يقول إنه على سقف المقصورة، والمكان الطولي من ذراع قائمة المعدات. لا نص ولا رسم يبيّن الموضع الجانبي أو الشكل؛ يُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "الشمس تسخّن المجس والسقف على الأرض فتعلو القراءة.",
+   "reason": "مبدأ عام في قياس الحرارة؛ لا نص عنه في دليل الطائرة."
+  },
+  {
+   "claim_ar": "غياب قراءة الحرارة يلغي السرعة الحقيقية المحسوبة.",
+   "reason": "استنتاج من أن الحاسوب يحسبها من الضغوط والحرارة؛ يُطابق مع دليل اللوحة الرقمية."
+  },
+  {
+   "claim_ar": "مكان المجس في الطائرة ذات العدادات الدائرية.",
+   "reason": "دليل 2004 يذكر العداد ولا يذكر مكان مجسه."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "data_plate",
+ "no": 152,
+ "section": 1,
+ "group": "O",
+ "ata": "11",
+ "name_ar": "لوحة بيانات الطائرة",
+ "name_en": "Aircraft data plate",
+ "function_ar": "لوحة معدنية ثابتة على الطائرة فيها هويتها: الصانع والطراز والرقم التسلسلي ورقم شهادة الطراز.",
+ "function_en": "A metal plate fixed to the airplane with its identity: builder, model, serial number and type certificate number.",
+ "description_ar": "لوحة بيانات الطائرة (Aircraft data plate, ATA 11) هي بطاقة هوية الطائرة. تطلب اللوائح أن تكون المعلومات على لوحة لا تتلفها النار: اسم الصانع، والطراز، والرقم التسلسلي، ورقم شهادة الطراز ورقم شهادة الإنتاج إن وُجدا. والرقم التسلسلي أهم ما فيها للفني، لأن توجيهات الصلاحية والنشرات وقوائم القطع تُكتب لمجموعات من الأرقام التسلسلية. وهي غير علامات التسجيل: العلامات تتبع سجل الدولة، والرقم التسلسلي يتبع الطائرة نفسها. وفي فحص المطابقة تُقارن اللوحة بشهادة التسجيل وشهادة الصلاحية. وتوجد لوحة أخرى أسفل القائم الأمامي للباب الأيسر، لكنها تحمل رمز الطلاء والفرش لا هوية الطائرة. مثال من الورشة: بحث فني عن التوجيهات المنطبقة بالرقم المكتوب في السجل، فلم يظهر توجيه يعرفه. ذهب إلى اللوحة فوجد رقمين مقلوبين في السجل. ابدأ دائماً من اللوحة.",
+ "description_en": "The aircraft data plate (ATA 11) is the airplane's identity card. The regulations require the information to be on a plate that fire does not destroy: the builder's name, the model, the serial number, and the type certificate and production certificate numbers if there are any. The serial number is the most important item on it for the mechanic, because airworthiness directives, bulletins and parts lists are written for groups of serial numbers. It is not the same as the registration marks: the marks follow the register of a state, and the serial number follows the airplane itself. In a conformity check the plate is compared with the registration certificate and the airworthiness certificate. There is another plate low on the left forward doorpost, but it carries the code of the paint and trim, not the airplane's identity. A workshop example: a mechanic searched for the directives that apply using the number written in the records, and one that he knew did not appear. He went to the plate and found two digits swapped in the records. Always start from the plate.",
+ "location_ar": "على الجانب الأيسر من مؤخرة مخروط الذيل، أمام المثبت الأفقي.",
+ "location_en": "On the left side of the rear of the tailcone, ahead of the horizontal stabilizer.",
+ "mesh_nodes": [
+  "data_plate"
+ ],
+ "camera": {
+  "pos": [
+   -3.44,
+   1,
+   -0.63
+  ],
+  "target": [
+   -3.5,
+   0.91,
+   -0.23
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.15
+ ],
+ "inspection_ar": [
+  "تأكد أن اللوحة موجودة وثابتة بكل مثبتاتها، وأن كتابتها مقروءة.",
+  "قارن الطراز والرقم التسلسلي بالسجلات وبشهادتي التسجيل والصلاحية.",
+  "احمِها عند إزالة الطلاء والصبغ: لا تُصبغ ولا تُصنفر.",
+  "ابحث عن التآكل تحت حافتها وحول مثبتاتها.",
+  "لا تنزعها ولا تبدلها إلا بموافقة الجهة المختصة وبسجل."
+ ],
+ "inspection_en": [
+  "Make sure that the plate is there, held by all its fasteners, and that its writing can be read.",
+  "Compare the model and the serial number with the records and with the registration and airworthiness certificates.",
+  "Protect it when paint is stripped or applied: it is not painted or sanded.",
+  "Look for corrosion under its edge and around its fasteners.",
+  "Do not remove or replace it without the approval of the authority concerned and a record."
+ ],
+ "pilot_notes_ar": [
+  "حين تستأجر طائرة أو تشتريها قارن اللوحة بالأوراق: الطراز والرقم التسلسلي يجب أن يتطابقا.",
+  "اذكر الرقم التسلسلي كلما سألت عن الطائرة: كتاب المعلومات والقطع يختلفان من مجموعة أرقام إلى أخرى."
+ ],
+ "pilot_notes_en": [
+  "When you rent or buy an airplane compare the plate with the papers: the model and the serial number must match.",
+  "Give the serial number whenever you ask about the airplane: the information manual and the parts differ from one group of numbers to another."
+ ],
+ "related": [
+  "fuselage",
+  "registration_marks",
+  "tailcone_bulkhead"
+ ],
+ "lessons": [
+  "E001",
+  "E005",
+  "E006",
+  "P003"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-4"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-58"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ارتفاع اللوحة ومكانها الدقيق وقياسها ومثبتاتها.",
+   "reason": "الدليل يقول «يسار مؤخرة مخروط الذيل» فقط، ورسم Figure 1-1 لا يبيّنها. الموضع والقياس على المجسّم من اختيار الرسم."
+  },
+  {
+   "claim_ar": "لوحة هوية ثانية على القائم الأمامي الأيسر.",
+   "reason": "IM p. 8-4 يذكرها للطائرات ذات الأرقام التسلسلية الأقدم فقط، إضافة إلى لوحة الطلاء والفرش."
+  },
+  {
+   "claim_ar": "لا تُنزع اللوحة ولا تُبدّل إلا بموافقة الجهة المختصة.",
+   "reason": "المقصود 14 CFR 45.13 من الذاكرة؛ يُطابق مع نص eCFR ومع قواعد سلطة الطيران المدني في بلد التسجيل."
+  },
+  {
+   "claim_ar": "العلامات تتبع سجل الدولة والرقم التسلسلي يبقى مع الطائرة.",
+   "reason": "فهم عام؛ لا نص مباشر في المصادر المحلية."
+  }
+ ]
+}

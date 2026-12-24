@@ -8,7 +8,7 @@ const D = Object.fromEntries(TV.values.map((v) => [v.id, v.value]));
 const d = (id) => { if (!(id in D)) throw new Error("c172 fuselage parts: no training value " + id); return D[id]; };   // the viewer gets only the rows named here (viewerValues in tools/legacy/c172_gen.mjs)
 
 export function fuselage(K) {
-  const { THREE, V, M, detail, pair, adopt, both, find, sectionAt, solid, solids, outward, ringSoup, merge, sweep, lathe, cyl, box, at, lerp, clamp, steps, mx, HUB, FW, WS1, EX, HP, ZR, DOOR, SILL, RSW, RWX, skinP, skinN, onBody, wingPt } = K;
+  const { THREE, V, M, detail, pair, adopt, both, find, sectionAt, solid, solids, outward, ringSoup, merge, sweep, lathe, foil, cyl, box, at, lerp, clamp, steps, mx, HUB, FW, WS1, EX, HP, ZR, DOOR, SILL, RSW, RWX, WS0, TAILX, skinP, skinN, onBody, onWing, wingPt } = K;
   const STEP = 1.5 * d("cowl.fastener_pitch");   // a little wider than the row painted on the skin (detail.js), so that each fastener is a piece of its own to look at
   const boxOf = (n) => new THREE.Box3().setFromObject(find(n)), CF = mx(0) - boxOf("cowling_baffling_mesh").max.x, FX = CF + 0.066;   // the cowl's front face; the joint behind its nose cap
 
@@ -168,4 +168,64 @@ export function fuselage(K) {
   { const X = DOOR[1] - 0.1, h = d("antenna.com_height"), com = (s) => { const z = s * (ZR - 0.085); let u = 0.5; for (let i = 0; i < 6; i++) u += (wingPt(z, u, 1)[0] - mx(X)) / (wingPt(z, 0)[0] - wingPt(z, 1)[0]); const b = wingPt(z, u, 1), foot = (y, k) => steps(0, 1, 16).slice(1).map((q) => { const g = q * 2 * Math.PI, c = Math.cos(g); return [b[0] + (c > 0 ? 0.042 : 0.07) * c * k, b[1] + y, z + 0.033 * Math.sin(g) * k]; });
       return merge([solid(outward(ringSoup([foot(-0.014, 1), foot(0.003, 1), foot(0.013, 0.84), foot(0.02, 0.5)])), 50), sweep([[b[0] + 0.012, b[1] + 0.012, z], [b[0] - 0.012, b[1] + 0.036, z], [b[0] - 0.95 * h, b[1] + h, z]], (k) => [lerp(0.0062, 0.0026, k), lerp(0.0062, 0.0026, k)], [0, 0, 1], 8)]); };
     find("antennas_top").geometry = both(com); adopt("com_antenna", "wing_skin", ["antennas_top"], { system: "electrical", explode: [-0.05, 0.25, 0], always: true, look: [-0.35, 0.45, 1] }); }
+
+  // ===================== what stands on the skin of the cabin and the tailcone: the antennas, the probe, the static port, the ring, the plate and the marks. Their places come from the arms in the
+  // equipment lists of the two information manuals (section 6, counted from the firewall) and from their figure 1-1, and are written from the stations the model already has.
+  // onSkin: a shape drawn with +y out of the skin and +x forward, at data X and section angle a (HP the crown, -HP the keel); onRoof: the same on the cabin's top, z to the right
+  const onSkin = (g, X, a, lift = 0) => { const p = pt(X, a), y = nor(X, a), x = V(1, 0, 0).addScaledVector(y, -y.x).normalize(), z = new THREE.Vector3().crossVectors(x, y); return g.clone().applyMatrix4(new THREE.Matrix4().makeBasis(x, y, z).setPosition(...off(p, y, lift))); };
+  const onRoof = (g, X, z) => { let u = 0.3; for (let i = 0; i < 6; i++) u += (wingPt(z, u, 1)[0] - mx(X)) / (wingPt(z, 0)[0] - wingPt(z, 1)[0]); return onWing(g, z, u, 1); };
+  const screw = lathe([[0.0044, 0], [0.0036, 0.0016], [0, 0.0023]], 8, "y"), screws = (P, y) => P.map(([x, z]) => at(screw, x, y, z));
+  // rings of an egg-shaped outline: l0 long in front, l1 behind, w half wide; [height, size] of each ring
+  const egg = (l0, l1, w, rows, n = 20) => solid(outward(ringSoup(rows.map(([y, k]) => steps(0, 1, n).slice(1).map((q) => { const g = q * 2 * Math.PI, c = Math.cos(g); return [(c > 0 ? l0 : l1) * c * k, y, w * Math.sin(g) * k]; })))), 40);
+
+  // ===== the satellite navigation antenna of the aircraft with round instruments: a low rounded cover over the front of the cabin (equipment list). The model's own mesh with a finer shape, and its base with four screws
+  { const me = find("gps_antenna"), b = new THREE.Box3().setFromObject(me), X = mx((b.min.x + b.max.x) / 2); me.name = "gps_antenna_cover"; me.material = M.paint;   // the mesh had the name that is the part's now
+    me.geometry = onRoof(egg(0.046, 0.066, 0.036, [[0.001, 1], [0.009, 1], [0.0145, 0.93], [0.0185, 0.78], [0.0205, 0.52], [0.0212, 0.2]], 24), X, 0.001);
+    const base = new THREE.Mesh(onRoof(merge([egg(0.055, 0.076, 0.045, [[-0.008, 1], [0.0022, 1], [0.0034, 0.98]], 24), ...screws([[0.04, 0.0265], [0.04, -0.0265], [-0.049, 0.0285], [-0.049, -0.0285]], 0.003)]), X, 0.001), M.plate); base.name = "gps_antenna_base";
+    adopt("gps_antenna", "wing_skin", ["gps_antenna_cover"], { system: "instruments", explode: [0, 0.2, 0], always: true, look: [0.75, 0.8, 1] }).add(base); }
+
+  // ===== the transponder's antenna: a small blade under the cabin, a little behind the main wheels (equipment list; figure 1-1 from the side: its front edge slopes to the rear, its rear edge stands upright)
+  { const X = BD[0] - 0.145, h = 0.08, st = (k, c, y) => ({ p: [-0.0465 + c, y, 0], c, u: [-1, 0, 0], v: [0, 0, 1], t: k }), me = find("antennas_body"); me.material = M.paint;
+    me.geometry = onSkin(merge([foil([st(0.15, 0.094, 0.002), st(0.17, 0.072, h * 0.45), st(0.2, 0.048, h * 0.93), st(0.13, 0.04, h)], { n: 8 }), egg(0.064, 0.064, 0.027, [[-0.006, 1], [0.003, 1], [0.0045, 0.94]]), ...screws([[0.052, 0], [-0.0545, 0]], 0.0042)]), X, -HP);
+    adopt("transponder_antenna", "fuselage", ["antennas_body"], { system: "instruments", explode: [0, -0.2, 0], always: true, look: [0.55, -0.45, 1] }); }
+
+  // ===== the marker beacon antenna: a long low closed body under the tailcone (equipment list), shaped like a boat (airframe handbook, chapter 11)
+  { const X = RWX[1] + 0.42, l = 0.125, H = 0.036, W = 0.0155, prof = [[1, 0.1, 0.25], [0.93, 0.36, 0.6], [0.8, 0.72, 0.88], [0.62, 0.95, 1], [0.35, 1, 1], [-0.45, 1, 1], [-0.72, 0.86, 0.92], [-0.9, 0.55, 0.65], [-1, 0.2, 0.25]];
+    const hull = solid(outward(ringSoup(prof.map(([x, h, w]) => [[-1, -0.1], [-1, 0.45], [-0.82, 0.8], [-0.4, 1], [0.4, 1], [0.82, 0.8], [1, 0.45], [1, -0.1]].map(([z, y]) => [x * l, y > 0 ? 0.002 + y * h * H : -0.004, z * w * W])))), 45);
+    detail("marker_antenna", "fuselage", [[onSkin(merge([hull, slab(rr(2 * l + 0.03, 0.05, 0.022, 4), -0.006, 0.0025, 1, 0, 0, 0.001)]), X, -HP), M.paint], [onSkin(merge(screws([[0.105, 0.0185], [0.105, -0.0185], [-0.105, 0.0185], [-0.105, -0.0185], [0, 0.0202], [0, -0.0202]], 0.0025)), X, -HP), M.metal]], { system: "instruments", explode: [0, -0.2, 0], look: [0.55, -0.55, 1] }); }
+
+  // ===== the emergency transmitter's antenna: a whip on the tailcone's top, right of the middle (supplement of the transmitter; figure 1-1 from above and from the side): a round foot, a short upright socket, then a rod that leans to the rear
+  { const X = RWX[1] + 0.24, z = 0.18; let a0 = 0.5, a1 = HP; for (let i = 0; i < 24; i++) { const a = (a0 + a1) / 2; if (pt(X, a)[2] > z) a0 = a; else a1 = a; }
+    const p = pt(X, a0), foot = lathe([[0.041, -0.008], [0.041, 0.0022], [0.039, 0.0036], [0.0225, 0.0042], [0.0205, 0.012], [0.0135, 0.019], [0.0095, 0.036], [0, 0.036]], 20, "y"), rod = [[0, 0.012], [0, 0.036], [-0.006, 0.05], [-0.03, 0.082], [-0.152, 0.242], [-0.1545, 0.2453]].map(([x, y]) => [p[0] + x, p[1] + y, p[2]]);
+    find("elt_whip").geometry = merge([onSkin(merge([foot, ...screws([[0.031, 0], [-0.031, 0], [0, 0.031], [0, -0.031]], 0.0036)]), X, a0), sweep(rod, (k) => Array(2).fill([0.0072, 0.0068, 0.0046, 0.0034, 0.0026, 0.0012][Math.round(k * 5)]), [0, 0, 1], 8)]);
+    adopt("elt_antenna", "fuselage", ["elt_whip"], { system: "instruments", explode: [0, 0.2, 0], always: true, look: [-0.35, 0.45, 1] }); }   // it hangs on the body: the transmitter itself is drawn only in the X-ray
+
+  // ===== the outside air temperature probe: a small sensor on the cabin's top (NAV III manual, section 7; equipment list): a round flange with a nut and a slender metal finger in the air stream. It comes off with the roof it stands on
+  detail("oat_probe", "wing_skin", [[onRoof(merge([lathe([[0.0165, -0.008], [0.0165, 0.0016], [0.0152, 0.0028], [0, 0.0028]], 20, "y"), at(cyl(0.0082, 0.0082, 0.005, 6), 0, 0.0053, 0), lathe([[0.0062, 0.0075], [0.0052, 0.0095], [0.0038, 0.0105], [0.0038, 0.0405], [0.0032, 0.0432], [0.0018, 0.0448], [0, 0.0452]], 12, "y")]), DOOR[0] + 0.19, 0.17), M.metal]], { system: "instruments", explode: [0, 0.2, 0], look: [0.6, 0.6, 1] });
+
+  // ===== the static port: a small flat disc with one hole, on the left side just behind the firewall (section 7; figure 1-1). The model drew a plain disc in the pitot tube's mesh, lower and farther forward: it is slid under this one.
+  // It lies level with the skin, as a static port must (a raised or sunken one disturbs the air it measures): only the disc and its hole show. LOW: the drawn skin is flat between its stations, so here it lies that much inside the rounded surface
+  { const X = WS0[0] + 0.02, H = SILL - 0.19, LOW = -0.0042, P = find("pitot_static_mesh").geometry, A = P.attributes.position, N = P.attributes.normal, own = []; for (let i = 0; i < A.count; i++) if (A.getZ(i) > -1) own.push(i);
+    const old = own.reduce((c, i) => c.add(V(A.getX(i), A.getY(i), A.getZ(i))), V(0, 0, 0)).multiplyScalar(1 / own.length), n0 = V(...skinN(FW + 0.14, 1.02, bL)), n1 = V(...skinN(X, H, bL)), q = new THREE.Quaternion().setFromUnitVectors(n0, n1), to = V(...off(skinP(X, H, bL), n1, LOW - 0.0032)), v = V(0, 0, 0);
+    for (const i of own) { v.fromBufferAttribute(A, i).sub(old).applyQuaternion(q).add(to); A.setXYZ(i, v.x, v.y, v.z); v.fromBufferAttribute(N, i).applyQuaternion(q); N.setXYZ(i, v.x, v.y, v.z); } P.computeBoundingBox(); P.computeBoundingSphere();
+    detail("static_port", "pitot_static", [[onBody(lathe([[0.0032, -0.002], [0.0032, 0.0012], [0.004, 0.0018], [0.0205, 0.0018], [0.0225, 0.0006], [0.0225, -0.004]], 28, "y"), X, H, bL, LOW), M.metal], [onBody(at(cyl(0.0034, 0.0034, 0.001, 12), 0, 0.00113, 0), X, H, bL, LOW), M.dark]], { system: "instruments", explode: [0, 0, -0.15], look: [0.35, 0.25, -1] }); }
+
+  // ===== the ring under the rear end of the tailcone, to which the tail is tied (section 8; figure 1-1 from the side: a ring that stands along the aircraft just below the skin)
+  { const X = TAILX - 0.62, eye = new THREE.TorusGeometry(0.0195, 0.0046, 8, 22);
+    detail("tail_tiedown_ring", "fuselage", [[onSkin(merge([at(eye, 0, 0.0285, 0), lathe([[0.0062, -0.012], [0.0062, 0.0085], [0.0052, 0.0105], [0, 0.0105]], 12, "y"), slab(rr(0.058, 0.036, 0.008), -0.006, 0.003, 1, 0, 0, 0.001), ...screws([[0.021, 0.0105], [0.021, -0.0105], [-0.021, 0.0105], [-0.021, -0.0105]], 0.003)]), X, -HP), M.metal]], { system: "structure", explode: [0, -0.15, 0], look: [0.45, -0.35, 1] }); }
+
+  // ===== the identification plate: on the left side at the rear of the tailcone (section 8). Lines and boxes only: nothing on it can be read
+  { const W = 0.112, h = 0.068, put = (g) => onBody(g, 6.12, 0.915, bL), bar = (x, u, a, b) => at(box(a, 0.0012, b), x, 0.0021, -bL * u), ln = (x0, x1, u, w) => bar((x0 + x1) / 2, u, x1 - x0, w), fr = (x0, x1, u0, u1, w) => [ln(x0, x1, u0, w), ln(x0, x1, u1, w), ...[x0, x1].map((x) => bar(x, (u0 + u1) / 2, w, u1 - u0 + w))];
+    detail("data_plate", "fuselage", [[put(merge([slab(rr(W, h, 0.006), -0.004, 0.002, bL, 0, 0, 0.0006), ...screws([1, -1].flatMap((i) => [1, -1].map((j) => [i * (W / 2 - 0.007), j * (h / 2 - 0.007)])), 0.002)])), M.metal],
+      [put(merge([ln(-0.036, 0.036, 0.024, 0.0055), ...[0.0095, -0.0065, -0.0225].flatMap((u) => [ln(0.012, 0.044, u, 0.0026), ...fr(-0.045, 0.004, u - 0.0052, u + 0.0052, 0.0013)])])), M.dark]], { system: "structure", explode: [0, 0, -0.15], look: [0.15, 0.2, -1] }); }
+
+  // ===== the registration marks: on both sides of the body, level, between the wing and the tailplane (airframe handbook, chapter 8: characters of equal height, two thirds as wide as they are high, of
+  // solid lines one sixth of the height wide). Every character is an X, with a dash after the second: it looks like a registration from afar, and it is nobody's
+  { const h = 0.225, w = (h * 2) / 3, gap = h / 6, d0 = w * 0.55, X0 = RWX[1] + 0.07, H0 = 0.84, chars = [0, 1, 2, 3, 4].map((k) => k * (w + gap) + (k > 1 ? d0 + gap : 0)), len = chars[4] + w;
+    const t = (h / 6) * Math.hypot(1, (w - h / 6) / h), m = (1 - t / (w - t)) / 2, rows = [...steps(0, m, 3), 0.5, ...steps(1 - m, 1, 3)];   // t: a stroke measured level; between m and 1 - m of the height the two strokes are one piece
+    const marks = (s) => { const T = [], X = (x) => X0 + (s < 0 ? x : len - x), on = (x, u) => off(skinP(X(x), H0 + u, s), V(...skinN(X(x), H0 + u, s)), 0.0028), piece = ([a0, a1], [b0, b1], u0, u1) => quad(T, on(a0, u0), on(a1, u0), on(b1, u1), on(b0, u1));
+      const ends = (x, v) => { const k = Math.min(v, 1 - v) * (w - t); return [x + k, x + w - k]; };   // the outer edges of an X at a share v of its height
+      for (const x of chars) for (let i = 1; i < rows.length; i++) { const u = rows[i - 1], v = rows[i], [a0, a1] = ends(x, u), [b0, b1] = ends(x, v); if (u > m - 1e-6 && v < 1 - m + 1e-6) piece([a0, a1], [b0, b1], u * h, v * h); else { piece([a0, a0 + t], [b0, b0 + t], u * h, v * h); piece([a1 - t, a1], [b1 - t, b1], u * h, v * h); } }
+      const x = 2 * (w + gap); for (const k of [0, 0.5]) piece([x + k * d0, x + (k + 0.5) * d0], [x + k * d0, x + (k + 0.5) * d0], h * 5 / 12, h * 7 / 12); return [[solid(T, 60), M.stripe2]]; };
+    pair("registration_marks", ["fuselage", "fuselage"], marks, { system: "structure", explode: [0, 0, 0.25], look: [-0.25, 0.2, 1] }); }
 }

@@ -1,0 +1,98 @@
+{
+ "id": "marker_antenna",
+ "no": 146,
+ "section": 1,
+ "group": "O",
+ "ata": "34",
+ "name_ar": "هوائي منارات العلامة",
+ "name_en": "Marker beacon antenna",
+ "function_ar": "هوائي منخفض تحت مخروط الذيل يلتقط إشارة منارة العلامة حين تمر الطائرة فوقها في الاقتراب.",
+ "function_en": "A low antenna under the tailcone that picks up the signal of a marker beacon as the airplane passes over it on approach.",
+ "description_ar": "هوائي منارات العلامة (Marker beacon antenna, ATA 34) جسم طويل منخفض يشبه قارباً صغيراً مقلوباً تحت مخروط الذيل. منارة العلامة مرسل صغير على الأرض في خط الاقتراب إلى المدرج، يرسل حزمة ضيقة إلى الأعلى مباشرة. لا تلتقطها الطائرة إلا وهي فوقها، ولهذا وُضع الهوائي في الأسفل. تمر الإشارة إلى مستقبل داخل لوحة الصوت، فيسمع الطيار نغمة ويرى ضوءاً: أزرق للمنارة الخارجية، وكهرمانياً للوسطى، وأبيض للداخلية حيث توجد. وبهذا يعرف موضعه على مسار الاقتراب. والهوائي يستقبل فقط ولا يرسل. مثال من الورشة: قال طيار إنه مر فوق المنارة ولم يسمع شيئاً. قبل أن يفك الفني لوحة الصوت أدخل إليها إشارة من جهاز اختبار نظام الهبوط، فسمع النغمة ورأى الضوء. فالمستقبل سليم، والعطل قبله: وجد وصلة الكابل عند الهوائي مرتخية.",
+ "description_en": "The marker beacon antenna (ATA 34) is a long low body like a small boat turned upside down under the tailcone. A marker beacon is a small transmitter on the ground, on the approach line to the runway, that sends a narrow beam straight up. The airplane picks it up only while it is above it, and that is why the antenna is at the bottom. The signal goes to a receiver inside the audio panel, so the pilot hears a tone and sees a light: blue for the outer beacon, amber for the middle one, and white for the inner one where there is one. In this way he knows his place on the approach path. The antenna only receives; it does not send. A workshop example: a pilot said that he passed over the beacon and heard nothing. Before removing the audio panel, the mechanic fed it a signal from a landing system test set, and he heard the tone and saw the light. So the receiver was good and the fault was ahead of it: he found the cable connector at the antenna loose.",
+ "location_ar": "تحت القسم الأمامي من مخروط الذيل، أسفل مؤخرة مكان الأمتعة.",
+ "location_en": "Under the front part of the tailcone, below the rear of the baggage area.",
+ "mesh_nodes": [
+  "marker_antenna"
+ ],
+ "camera": {
+  "pos": [
+   -1.66,
+   0.25,
+   0.53
+  ],
+  "target": [
+   -1.95,
+   0.54,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الغلاف: لا شق ولا كسر، والمسامير كلها موجودة ومشدودة.",
+  "افحص المانع عند القاعدة، وابحث عن التآكل في الجلد حولها.",
+  "من داخل مخروط الذيل افحص الكابل وتثبيته ووصلته، وابتعاده عن كابلات التحكم.",
+  "جرّب النظام بجهاز اختبار يولّد إشارة المنارة: النغمة والأضواء كلها."
+ ],
+ "inspection_en": [
+  "Inspect the housing: no crack or break, and all screws present and tight.",
+  "Inspect the sealant at the base, and look for corrosion in the skin around it.",
+  "From inside the tailcone inspect the cable, its support and its connector, and its distance from the control cables.",
+  "Try the system with a test set that generates the beacon's signal: the tone and all the lights."
+ ],
+ "pilot_notes_ar": [
+  "إن لم تسمع نغمة حيث ترسم الخريطة منارة، فتأكد أن صوتها مختار في لوحة الصوت.",
+  "الإشارة قصيرة لأن الحزمة ضيقة: توقعها قبل أن تصل إلى المنارة ولا تنشغل عنها.",
+  "في الفحص الخارجي تأكد أن الهوائي ثابت تحت مخروط الذيل وحالته سليمة."
+ ],
+ "pilot_notes_en": [
+  "If you hear no tone where the chart shows a beacon, make sure that its sound is selected on the audio panel.",
+  "The signal is short because the beam is narrow: expect it before you reach the beacon, and do not be busy with something else.",
+  "In the walk-around make sure that the antenna is firmly attached under the tailcone and in good condition."
+ ],
+ "related": [
+  "fuselage",
+  "transponder_antenna",
+  "nav_antenna"
+ ],
+ "lessons": [
+  "E016",
+  "E096",
+  "P032",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67; Section 6 (equipment list)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6 (equipment list)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-48 to 11-51"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-3 to 12-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الهوائي على خط وسط الطائرة، وطوله وارتفاعه وعدد مساميره.",
+   "reason": "المكان الطولي من ذراع قائمة المعدات في الدليلين، والشكل من صور عامة في AF Figure 11-117. رسم Figure 1-1 لا يبيّنه؛ يُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "كابل الهوائي قريب من كابلات التحكم داخل مخروط الذيل.",
+   "reason": "استنتاج من المكان؛ الدليلان لا يصفان مسار الكابل."
+  }
+ ]
+}

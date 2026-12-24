@@ -1,0 +1,100 @@
+{
+ "id": "static_port",
+ "no": 149,
+ "section": 1,
+ "group": "O",
+ "ata": "34",
+ "name_ar": "الفتحة الساكنة",
+ "name_en": "Static port",
+ "function_ar": "ثقب صغير في قرص مستوٍ على يسار مقدمة الجسم، تأخذ منه العدادات ضغط الهواء الساكن.",
+ "function_en": "A small hole in a flat disc on the left side of the forward fuselage, from which the instruments take the static air pressure.",
+ "description_ar": "الفتحة الساكنة (Static port, ATA 34) قرص صغير مستوٍ مع الجلد وفي وسطه ثقب. يمر الهواء بمحاذاته فلا يدخل بقوة الاندفاع، فيأخذ الثقب ضغط الهواء المحيط وحده، ومنه يُعرف الارتفاع ومعدل الصعود، ومع ضغط أنبوب بيتو تُعرف السرعة. ولأن القياس دقيق فللسطح حول الثقب أهمية الثقب نفسه: نتوء أو انخفاض يغيّر الجريان ويغيّر القراءة. وإذا انسدت الفتحة تجمد مقياس الارتفاع عند مكان الانسداد، وثبت مؤشر الصعود على الصفر، وأخطأت السرعة: أقل من الحقيقة فوق ذلك الارتفاع، وأكثر منها تحته. مثال من الورشة: غطى عامل الفتحة بشريط شفاف قبل الغسل ونسيه، فلم يره أحد في الفحص الخارجي. أقلع الطيار وبقي مقياس الارتفاع على ارتفاع المطار. لهذا يُستعمل شريط بلون صارخ يُكتب في ورقة العمل، ويُنظر إلى الثقب بعد كل غسل أو تلميع.",
+ "description_en": "The static port (ATA 34) is a small disc level with the skin, with a hole in its middle. The air passes along it and does not enter with the force of its motion, so the hole takes only the pressure of the surrounding air. From it come the altitude and the rate of climb, and together with the pressure from the pitot tube comes the airspeed. Because the measurement is fine, the surface around the hole matters as much as the hole: a bump or a hollow changes the flow and changes the reading. If the port is blocked, the altimeter freezes at the place of the blockage, the vertical speed indicator stays at zero, and the airspeed is wrong: lower than the truth above that altitude, and higher below it. A workshop example: a worker covered the port with clear tape before washing and forgot it, and nobody saw it in the walk-around. The pilot took off and the altimeter stayed at the airport's altitude. That is why tape of a loud color is used and written on the work sheet, and the hole is looked at after every wash or polish.",
+ "location_ar": "في أسفل الجانب الأيسر من مقدمة الجسم، خلف غطاء المحرك وأمام باب الطيار.",
+ "location_en": "Low on the left side of the forward fuselage, behind the engine cowling and ahead of the pilot's door.",
+ "mesh_nodes": [
+  "static_port"
+ ],
+ "camera": {
+  "pos": [
+   1.2,
+   1.21,
+   -0.92
+  ],
+  "target": [
+   1.07,
+   1.11,
+   -0.53
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.15
+ ],
+ "inspection_ar": [
+  "انظر إلى الثقب بضوء: مفتوح تماماً، بلا ماء ولا شمع ولا طلاء ولا حشرات.",
+  "مرّر نظرك على السطح حوله: القرص مستوٍ مع الجلد، بلا نتوء ولا انخفاض ولا خدوش عميقة.",
+  "بعد الغسل أو التلميع أو الصبغ تأكد أن كل شريط أُزيل عن الفتحة.",
+  "لا تنفخ في الثقب ولا توجه إليه هواءً مضغوطاً: العدادات في الطرف الآخر تتلف.",
+  "بعد فتح أي وصلة في الخط الساكن أجرِ فحص التسرب المطلوب بجهاز مناسب."
+ ],
+ "inspection_en": [
+  "Look at the hole with a light: fully open, with no water, wax, paint or insects.",
+  "Look over the surface around it: the disc level with the skin, with no bump, hollow or deep scratches.",
+  "After washing, polishing or painting make sure that all tape has been removed from the port.",
+  "Do not blow into the hole or point compressed air at it: the instruments at the other end would be damaged.",
+  "After opening any connection in the static line do the required leak check with suitable equipment."
+ ],
+ "pilot_notes_ar": [
+  "هي بند في الفحص الخارجي عند مقدمة الطائرة: انظر إلى الثقب نفسه لا إلى القرص فقط.",
+  "إن ثبت مقياس الارتفاع ومؤشر الصعود وأنت تصعد فاشتبه بانسداد الفتحة، وافتح المصدر الساكن البديل حسب دليل طائرتك.",
+  "بعد غسل الطائرة أو مطر شديد أعطِ هذه الفتحة نظرة ثانية."
+ ],
+ "pilot_notes_en": [
+  "It is an item in the walk-around at the nose of the airplane: look at the hole itself and not only at the disc.",
+  "If the altimeter and the vertical speed indicator stay still while you climb, suspect a blocked port and open the alternate static source as your airplane's manual says.",
+  "After the airplane is washed or after heavy rain give this port a second look."
+ ],
+ "related": [
+  "pitot_static",
+  "fuselage",
+  "cabin_door"
+ ],
+ "lessons": [
+  "E094",
+  "P024",
+  "P028",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-41; Section 1, Figure 1-1"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-59; Section 4, pp. 4-10 and 4-24; Section 1, Figure 1-1"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, pp. 8-2, 8-10 and 8-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-19 and 12-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قطر القرص وعدد الثقوب فيه.",
+   "reason": "رسم Figure 1-1 يبيّن دائرة صغيرة في وسطها نقطة؛ لا نص يصف القرص. المجسّم يرسم ثقباً واحداً؛ يُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "فتحة ساكنة خارجية واحدة في الطائرة.",
+   "reason": "IM p. 7-41 يذكر فتحة واحدة، ودليل اللوحة الرقمية يكتبها بصيغة الجمع في p. 7-59 وكلها على الجانب الأيسر؛ وقد تكون للطيار الآلي فتحة أخرى في الذيل إن رُكّب."
+  }
+ ]
+}

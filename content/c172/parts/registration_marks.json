@@ -1,0 +1,91 @@
+{
+ "id": "registration_marks",
+ "no": 153,
+ "section": 1,
+ "group": "O",
+ "ata": "11",
+ "name_ar": "علامات التسجيل",
+ "name_en": "Registration marks",
+ "function_ar": "أحرف وأرقام كبيرة على جانبي الجسم تبيّن دولة تسجيل الطائرة ورقمها في سجلها.",
+ "function_en": "Large letters and numbers on both sides of the body that show the airplane's state of registry and its number in the register.",
+ "description_ar": "علامات التسجيل (Registration marks, ATA 11) هي اسم الطائرة أمام الناس: يقرؤها المراقب وعامل الساحة من بعيد. في الطائرات الثابتة الجناح توضع إما على سطحي الذيل العمودي وإما على جانبي الجسم، أفقية، بين الحافة الخلفية للجناح والحافة الأمامية للمثبت الأفقي. وتطلب القاعدة الأمريكية أن تكون بخطوط مصمتة متساوية الارتفاع، بلا زخرفة، وبلون يخالف الخلفية، وثابتة بالصبغ أو بملصق دائم، وأن يتطابق الجانبان. وعلى المجسّم كل الأحرف X، فهي مكان للعلامات وليست تسجيلاً حقيقياً. ولكل دولة قاعدتها، فارجع إلى سلطة الطيران المدني في بلد التسجيل. مثال من الورشة: طلب مالك بعد إعادة الصبغ أحرفاً نحيفة مزخرفة بلون قريب من لون الجسم. رفض الفني، وأخذ القياسات من القاعدة، ورسم الجانبين بالشريط، ثم قاسهما قبل الصبغ.",
+ "description_en": "The registration marks (ATA 11) are the airplane's name in front of people: the controller and the ramp worker read them from a distance. On fixed-wing airplanes they are placed either on the two surfaces of the vertical tail or on both sides of the body, level, between the wing's trailing edge and the leading edge of the horizontal stabilizer. The United States rule requires them to be of solid lines and equal height, without ornament, in a color that contrasts with the background, permanent by paint or a lasting decal, and the same on both sides. On the model every letter is an X, so they only show the place of the marks and are not a real registration. Each state has its own rule, so refer to the civil aviation authority of the state of registry. A workshop example: after repainting, an owner asked for thin ornamental letters in a color close to that of the body. The mechanic refused, took the dimensions from the rule, laid out both sides with tape, and measured them before painting.",
+ "location_ar": "على جانبي الجسم، على مخروط الذيل بين الجناح والمثبت الأفقي. وقد تكون على الذيل العمودي.",
+ "location_en": "On both sides of the body, on the tailcone between the wing and the horizontal stabilizer. They may be on the vertical tail instead.",
+ "mesh_nodes": [
+  "registration_marks"
+ ],
+ "camera": {
+  "pos": [
+   -2.69,
+   1.42,
+   2.69
+  ],
+  "target": [
+   -2.11,
+   0.95,
+   0.37
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.25
+ ],
+ "inspection_ar": [
+  "تأكد أن العلامات مقروءة كاملة على الجانبين: لا تقشر ولا بهتان ولا بقعة تغطيها.",
+  "قارنها بشهادة التسجيل حرفاً حرفاً، وخصوصاً بعد الصبغ أو إصلاح الجلد.",
+  "بعد إعادة الصبغ قس الارتفاع والعرض والتباعد حسب القاعدة السارية، وقارن الجانبين.",
+  "إن كانت ملصقات فافحص حوافها: الحافة المرفوعة يدخل تحتها الهواء والماء."
+ ],
+ "inspection_en": [
+  "Make sure that the marks can be read completely on both sides: no peeling, no fading and no stain that covers them.",
+  "Compare them with the registration certificate letter by letter, especially after painting or a skin repair.",
+  "After repainting measure the height, width and spacing against the rule in force, and compare the two sides.",
+  "If they are decals inspect their edges: air and water get under an edge that has lifted."
+ ],
+ "pilot_notes_ar": [
+  "قبل الصعود تأكد أن هذه هي الطائرة المكتوبة في أوراقك: قارن العلامات بشهادة التسجيل.",
+  "العلامات هي نداؤك في الراديو: احفظها قبل أول اتصال."
+ ],
+ "pilot_notes_en": [
+  "Before you get in make sure that this is the airplane written in your papers: compare the marks with the registration certificate.",
+  "The marks are your call sign on the radio: know them before the first call."
+ ],
+ "related": [
+  "fuselage",
+  "data_plate",
+  "vertical_stabilizer"
+ ],
+ "lessons": [
+  "E046",
+  "P003",
+  "P064"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 8, pp. 8-16 to 8-17"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-8"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان العلامات على هذه الطائرة وحجمها ولونها.",
+   "reason": "تختلف من طائرة إلى أخرى. الدليلان لا يرسمانها؛ المكان من القاعدة العامة في AF، والحجم على المجسّم من اختيار الرسم، وهو أصغر من الارتفاع الأدنى الذي تذكره AF p. 8-17، فلا يُقاس منه شيء."
+  },
+  {
+   "claim_ar": "قاعدة العلامات في العراق وفي أي بلد غير الولايات المتحدة.",
+   "reason": "المصدران المحليان يلخصان القاعدة الأمريكية فقط؛ يُطابق مع لوائح سلطة الطيران المدني."
+  },
+  {
+   "claim_ar": "العلامات هي نداء الطائرة في الراديو.",
+   "reason": "الحالة العامة للطيران الخاص من الدرس P064؛ شركات التشغيل قد تستعمل نداءً آخر."
+  }
+ ]
+}

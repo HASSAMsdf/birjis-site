@@ -1,0 +1,105 @@
+{
+ "id": "transponder_antenna",
+ "no": 145,
+ "section": 1,
+ "group": "O",
+ "ata": "34",
+ "name_ar": "هوائي جهاز المستجيب",
+ "name_en": "Transponder antenna",
+ "function_ar": "نصل صغير تحت المقصورة يلتقط سؤال رادار المراقبة الجوية ويرسل إليه جواب الجهاز المستجيب.",
+ "function_en": "A small blade under the cabin that picks up the question of the air traffic control radar and sends back the transponder's answer.",
+ "description_ar": "هوائي جهاز المستجيب (Transponder antenna, ATA 34) نصل قصير يقف تحت المقصورة، ويصله بالجهاز كابل محوري. يعمل بالاتجاهين: يرسل الرادار الأرضي سؤالاً، فيلتقطه الهوائي، ثم يخرج منه الجواب: الرمز الذي ضبطه الطيار، ومعه ارتفاع الضغط إن كان الإبلاغ عن الارتفاع مشغلاً. ومكانه في الأسفل مناسب لأن السائل على الأرض. وإذا دخل جسم الطائرة بين الهوائي والرادار، كما قد يحدث في الدوران، انقطع الاتصال لحظات. وفي الطائرة المجهزة بجهاز قياس المسافة (DME) هوائي آخر تحت مخروط الذيل، فلا تخلط بينهما. مثال من الورشة: أبلغ المراقب أن جواب الطائرة متقطع. وجد الفني المانع حول القاعدة مفتوحاً والوصلة رطبة. جففها وأصلح المانع، ثم لم يكتفِ بأن الجهاز اشتغل: أي عمل على هذا النظام يتبعه فحص بجهاز الاختبار الأرضي وتسجيل في السجلات.",
+ "description_en": "The transponder antenna (ATA 34) is a short blade that stands under the cabin, and a coaxial cable connects it to the unit. It works both ways: the radar on the ground sends a question, the antenna picks it up, and then the answer leaves through it: the code set by the pilot, with the pressure altitude if altitude reporting is on. Its place at the bottom suits it because the one who asks is on the ground. If the airplane's body comes between the antenna and the radar, as may happen in a turn, the contact is lost for moments. An airplane equipped with distance measuring equipment (DME) has another antenna under the tailcone, so do not confuse the two. A workshop example: the controller reported that the airplane's answer came and went. The mechanic found the sealant around the base open and the connector damp. He dried it and repaired the sealant, but he was not satisfied that the unit worked: any work on this system is followed by a check with ground test equipment and an entry in the records.",
+ "location_ar": "تحت المقصورة، خلف العجلات الرئيسية بقليل.",
+ "location_en": "Under the cabin, a little behind the main wheels.",
+ "mesh_nodes": [
+  "transponder_antenna"
+ ],
+ "camera": {
+  "pos": [
+   -0.16,
+   0.99,
+   -0.9
+  ],
+  "target": [
+   -0.82,
+   0.45,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص النصل: لا شق ولا كسر ولا انثناء من حجر أو من ملامسة شيء على الأرض.",
+  "افحص المانع حول القاعدة والمسامير، وابحث عن التآكل في الجلد حولها.",
+  "نظّف ما تراكم حول القاعدة من زيت وطين، ثم افحص ما تحته.",
+  "من الداخل افحص الكابل المحوري وتثبيته ووصلته.",
+  "بعد أي عمل على النظام أجرِ الفحص الذي تطلبه اللوائح بجهاز اختبار مناسب وسجّله."
+ ],
+ "inspection_en": [
+  "Inspect the blade: no crack, break or bend from a stone or from touching something on the ground.",
+  "Inspect the sealant around the base and the screws, and look for corrosion in the skin around them.",
+  "Clean off the oil and mud that collected around the base, then inspect what is under it.",
+  "From the inside inspect the coaxial cable, its support and its connector.",
+  "After any work on the system do the check that the regulations require with suitable test equipment, and record it."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انحنِ وانظر إلى أسفل المقصورة: النصل ثابت ومستقيم وغير مغطى بالطين.",
+  "إن قال المراقب إنه لا يستقبل جوابك فراجع الرمز ووضع الجهاز أولاً، ثم أخبره بما تراه.",
+  "انتبه عند المرور فوق حاجز أو عشب عالٍ على الأرض: هذا الهوائي من أخفض ما في الجسم."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around bend down and look under the cabin: the blade is firm, straight and not covered with mud.",
+  "If the controller says that he does not receive your answer, first check the code and the mode of the unit, then tell him what you see.",
+  "Take care when passing over a curb or high grass on the ground: this antenna is among the lowest things on the body."
+ ],
+ "related": [
+  "fuselage",
+  "marker_antenna",
+  "com_antenna"
+ ],
+ "lessons": [
+  "E016",
+  "E096",
+  "P032",
+  "P061",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67; Section 6 (equipment list); Section 1, Figure 1-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6 (equipment list)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-53 to 11-55"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, Section 5, paragraph 4-5-6 (Traffic Information Service), p. 4-5-13"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-3, 12-4 and 12-8"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الهوائي على خط وسط الطائرة، وسماكة النصل وشكل قاعدته ومساميرها.",
+   "reason": "المكان الطولي من ذراع قائمة المعدات، والشكل الجانبي من رسم Figure 1-1. لا مصدر يبيّن الموضع الجانبي أو القاعدة؛ يُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "الزيت والطين يتجمعان حول القاعدة، وقد يضرب النصل حجر أو حاجز.",
+   "reason": "استنتاج من المكان أسفل الجسم وخلف العجلات، لا نص في الدليل."
+  }
+ ]
+}

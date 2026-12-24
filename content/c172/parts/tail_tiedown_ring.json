@@ -1,0 +1,97 @@
+{
+ "id": "tail_tiedown_ring",
+ "no": 151,
+ "section": 1,
+ "group": "O",
+ "ata": "10",
+ "name_ar": "حلقة ربط الذيل",
+ "name_en": "Tail tie-down ring",
+ "function_ar": "حلقة معدنية تحت مؤخرة مخروط الذيل يُربط بها حبل الذيل والطائرة واقفة، ويرتكز عليها الذيل عند رفع الأنف.",
+ "function_en": "A metal ring under the rear of the tailcone: the tail rope is tied to it when parked, and the tail rests on it when the nose is raised.",
+ "description_ar": "حلقة ربط الذيل (Tail tie-down ring, ATA 10) لها عملان. الأول الربط: مع حلقتي الجناحين تمنع الريح من أن ترفع الذيل أو تدير الطائرة. والثاني في الورشة: حين يحتاج الفني أن يرفع عجلة الأنف عن الأرض، يضغط على مخروط الذيل عند حاجز داخلي أمام المثبت الأفقي، فينزل الذيل ويرتكز على هذه الحلقة. ثم يُثبَّت الذيل بمرساة أرضية عند نقطة الربط، ويوضع حامل تحت المقدمة. والضغط لا يكون على المثبت ولا على دفة الارتفاع، ولا على جلد بين حاجزين لأنه ينبعج. وهي أخفض نقطة في مؤخرة الجسم، فأثر احتكاك في أسفلها قد يعني أن الذيل لامس المدرج. مثال من الساحة: فك طالب حبلي الجناحين ونسي حبل الذيل، فزاد القدرة ولم تتحرك الطائرة. أوقف المحرك ونزل، وعرف لماذا يضم الفحص الخارجي عند الذيل فك رباطه.",
+ "description_en": "The tail tie-down ring (ATA 10) has two jobs. The first is tying: with the two wing rings it keeps the wind from lifting the tail or turning the airplane. The second is in the workshop: when the mechanic needs the nose wheel off the ground, he presses down on the tailcone at an inner bulkhead ahead of the horizontal stabilizer, and the tail goes down and rests on this ring. Then the tail is held with a ground anchor at the tie-down point, and a stand is placed under the front. The pressure is not put on the stabilizer or the elevator, nor on skin between two bulkheads, because it buckles. It is the lowest point at the rear of the body, so a rub mark on its underside may mean that the tail touched the runway. A ramp example: a student untied both wing ropes and forgot the tail rope, added power, and the airplane did not move. He stopped the engine, got out, and learned why the walk-around at the tail includes undoing its rope.",
+ "location_ar": "تحت الطرف الخلفي لمخروط الذيل، أمام أسفل الدفة.",
+ "location_en": "Under the rear end of the tailcone, ahead of the bottom of the rudder.",
+ "mesh_nodes": [
+  "tail_tiedown_ring"
+ ],
+ "camera": {
+  "pos": [
+   -4.3,
+   0.5,
+   0.36
+  ],
+  "target": [
+   -4.46,
+   0.63,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.15,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الحلقة ثابتة وغير ملتوية، وأن مكان تثبيتها بلا شقوق ولا ارتخاء.",
+  "ابحث عن أثر احتكاك في أسفلها: إن وجدته فافحص مؤخرة مخروط الذيل والحاجز الأخير بحثاً عن انبعاج أو مسامير برشام مرتخية.",
+  "ابحث عن تآكل المعدن حيث يحتك الحبل أو خطاف السلسلة، وعن الصدأ حول القاعدة.",
+  "بعد عاصفة والطائرة مربوطة افحصها مع حلقتي الجناحين."
+ ],
+ "inspection_en": [
+  "Make sure that the ring is firm and not bent, and that its mounting has no cracks or looseness.",
+  "Look for a rub mark on its underside: if you find one, inspect the rear of the tailcone and the last bulkhead for buckling or loose rivets.",
+  "Look for wear of the metal where the rope or the chain hook rubs, and for rust around the base.",
+  "After a storm with the airplane tied down, inspect it together with the two wing rings."
+ ],
+ "pilot_notes_ar": [
+  "فك رباط الذيل بند في الفحص الخارجي: تأكد منه بعينك قبل أن تصعد إلى الطائرة.",
+  "إن زدت القدرة ولم تتحرك الطائرة فلا تزدها أكثر: أوقف المحرك وابحث عن حبل أو مسند عجلة.",
+  "بعد هبوط بأنف عالٍ جداً انظر إلى أسفل الحلقة، وبلّغ إن رأيت أثراً."
+ ],
+ "pilot_notes_en": [
+  "Undoing the tail tie-down is an item in the walk-around: make sure of it with your own eyes before you get into the airplane.",
+  "If you add power and the airplane does not move, do not add more: stop the engine and look for a rope or a wheel chock.",
+  "After a landing with a very high nose look at the underside of the ring, and report it if you see a mark."
+ ],
+ "related": [
+  "fuselage",
+  "wing_tiedown_ring",
+  "tailcone_bulkhead",
+  "horizontal_stabilizer",
+  "control_lock"
+ ],
+ "lessons": [
+  "E024",
+  "E023",
+  "E021",
+  "P069",
+  "P075"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-8; Section 8, pp. 8-11 to 8-12; Section 1, Figure 1-1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, pp. 8-11 to 8-12"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, pp. 1-8 to 1-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل قاعدة الحلقة ومساميرها وطريقة تثبيتها.",
+   "reason": "رسم Figure 1-1 يبيّن حلقة صغيرة تحت مؤخرة مخروط الذيل فقط؛ القاعدة على المجسّم من اختيار الرسم."
+  },
+  {
+   "claim_ar": "أثر الاحتكاك في أسفل الحلقة قد يعني أن الذيل لامس الأرض، وما يُفحص بعده.",
+   "reason": "استنتاج من أن الحلقة أخفض نقطة في المؤخرة حسب الرسم؛ الفحص المطلوب يُؤخذ من دليل الصيانة."
+  }
+ ]
+}

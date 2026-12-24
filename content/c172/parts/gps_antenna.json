@@ -1,0 +1,105 @@
+{
+ "id": "gps_antenna",
+ "no": 144,
+ "section": 1,
+ "group": "O",
+ "ata": "34",
+ "name_ar": "هوائي GPS",
+ "name_en": "GPS antenna",
+ "function_ar": "هوائي منخفض على سقف مقصورة الطائرة ذات العدادات الدائرية، يستقبل إشارات أقمار الملاحة ولا يرسل شيئاً.",
+ "function_en": "A low antenna on the cabin roof of the airplane with round gauges; it receives the signals of the navigation satellites and sends nothing.",
+ "description_ar": "هوائي GPS (GPS antenna, ATA 34) يستمع فقط. تصل إليه إشارات ضعيفة من أقمار الملاحة، فيقيس جهاز الاستقبال زمن وصول كل إشارة ويحسب الموقع من عدة أقمار معاً. لذلك يحتاج أن يرى السماء مكشوفة، وسقف المقصورة يعطيه ذلك. وقد يحجب جسم الطائرة نفسه بعض الأقمار عنه لحظات في الميلان. ولا تجد هذا الهوائي في كل طائرة من هذا الطراز: قائمة معدات دليل 2004 تذكره منفصلاً مع جهاز GPS الاختياري، أما في طراز اللوحة الرقمية فيستقبل هوائيا الاتصال على السقف إشارات GPS أيضاً، فلا هوائي منفصلاً لها. مثال من الورشة: بدّل فني الهوائي ثم جرّب الجهاز داخل الحظيرة، فلم يجد موقعاً. ظن أن القطعة الجديدة تالفة، ثم أخرج الطائرة إلى الساحة فظهر الموقع. سقف الحظيرة هو الذي حجب الأقمار، ولهذا يُجرى الفحص الأرضي لنظام GPS خارجها.",
+ "description_en": "The GPS antenna (ATA 34) only listens. Weak signals reach it from the navigation satellites; the receiver measures how long each signal took to arrive and works out the position from several satellites together. So it needs an open view of the sky, and the cabin roof gives it that. The airplane's own body may hide some satellites from it for moments while banking. You will not find this antenna on every airplane of this type: the equipment list of the 2004 manual has it as a separate item with the optional GPS unit, while in the digital-panel version the two communication antennas on the roof receive GPS as well, so there is no separate antenna for it. A workshop example: a mechanic replaced the antenna and then tried the unit inside the hangar, and it found no position. He thought the new part was faulty, then moved the airplane out to the ramp and the position appeared. The hangar roof had hidden the satellites, which is why the ground check of a GPS system is done outside.",
+ "location_ar": "على سقف المقصورة فوق مقدمتها، خلف الزجاج الأمامي بقليل، في الطائرة التي رُكّب فيها هوائي منفصل.",
+ "location_en": "On the cabin roof above its front part, a little behind the windshield, on an airplane fitted with a separate antenna.",
+ "mesh_nodes": [
+  "gps_antenna"
+ ],
+ "camera": {
+  "pos": [
+   0.87,
+   2.61,
+   -0.9
+  ],
+  "target": [
+   0.21,
+   2.07,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الغطاء: لا شق ولا كسر، والمسامير كلها موجودة ومشدودة، والجلد حول القاعدة سليم.",
+  "افحص المانع حول القاعدة: النقص أو التشقق يدخل الماء إلى الوصلة وإلى سقف المقصورة.",
+  "ابحث عن التآكل عند القاعدة، وتأكد من الربط الكهربائي بينها وبين جلد الطائرة.",
+  "من الداخل افحص الكابل المحوري وتثبيته ووصلته.",
+  "أجرِ الفحص الأرضي للنظام والطائرة خارج الحظيرة."
+ ],
+ "inspection_en": [
+  "Inspect the cover: no crack or break, all screws present and tight, and the skin around the base sound.",
+  "Inspect the sealant around the base: if it is missing or cracked, water gets into the connector and the cabin roof.",
+  "Look for corrosion at the base, and make sure of the electrical bonding between it and the airplane's skin.",
+  "From the inside inspect the coaxial cable, its support and its connector.",
+  "Do the ground check of the system with the airplane outside the hangar."
+ ],
+ "pilot_notes_ar": [
+  "اعرف طائرتك: هل فيها هوائي GPS منفصل أم يستقبل هوائيا الاتصال الإشارة؟",
+  "في الفحص الخارجي تأكد أن الهوائيات ثابتة وحالتها العامة سليمة.",
+  "إن ضاع الموقع لحظات في دوران شديد فعد إلى الطيران المستوي وانتظر، واعتمد على وسيلة ملاحة أخرى حتى يعود."
+ ],
+ "pilot_notes_en": [
+  "Know your airplane: does it have a separate GPS antenna, or do the communication antennas receive the signal?",
+  "In the walk-around make sure that the antennas are firmly attached and in good general condition.",
+  "If the position is lost for moments in a steep turn, return to level flight and wait, and rely on another means of navigation until it comes back."
+ ],
+ "related": [
+  "fuselage",
+  "wing_skin",
+  "com_antenna",
+  "nav_antenna"
+ ],
+ "lessons": [
+  "E016",
+  "E096",
+  "P057",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6 (equipment list, GPS installation)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67; Section 4, p. 4-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-68 to 11-69 and 11-73 to 11-74"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, p. 9-31"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-3, 12-4 and 12-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بُعد الهوائي عن خط الوسط وشكل الغطاء وعدد مساميره.",
+   "reason": "المكان الطولي من ذراع قائمة المعدات (IM Section 6). لا نص ولا رسم في الدليلين يبيّن الموضع الجانبي أو الشكل؛ الرسم على المجسّم شكل عام لهذا النوع من الهوائيات."
+  },
+  {
+   "claim_ar": "وجود هوائي منفصل في طائرة بعينها.",
+   "reason": "القطعة من تجهيز اختياري في دليل 2004؛ يُطابق مع قائمة معدات الطائرة نفسها."
+  }
+ ]
+}

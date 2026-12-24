@@ -1,0 +1,100 @@
+{
+ "id": "elt_antenna",
+ "no": 147,
+ "section": 1,
+ "group": "O",
+ "ata": "25",
+ "name_ar": "هوائي جهاز تحديد موقع الطوارئ",
+ "name_en": "ELT antenna",
+ "function_ar": "قضيب على ظهر مخروط الذيل يبث نداء الاستغاثة الذي يولده جهاز تحديد موقع الطوارئ بعد الحادث.",
+ "function_en": "A rod on top of the tailcone that radiates the distress call made by the emergency locator transmitter after an accident.",
+ "description_ar": "هوائي جهاز تحديد موقع الطوارئ (ELT antenna, ATA 25) قضيب رفيع مائل إلى الخلف على ظهر مخروط الذيل، خلف الشباك الخلفي. الجهاز نفسه في الداخل خلف حاجز الأمتعة، على الجانب الأيمن من المخروط، وبينهما كابل قصير. وتوضع هذه الأجهزة أقصى ما يمكن في مؤخرة الجسم أمام الذيل. ولا قيمة لجهاز يعمل وهوائيه مقطوع: قد يشتغل بعد الاصطدام ولا يسمعه أحد. ويُطلب أن يبعد هذا الهوائي عن الهوائيات الأخرى قدر الإمكان، لأن القريب منها يضعف الإشارة أو يتداخل معها. مثال من الورشة: في الفحص الدوري شغّل الفني الجهاز بالطريقة والوقت المسموحين وقرّب مستقبلاً من الهوائي فلم يسمع النغمة. الجهاز كان سليماً. فك الوصلة فوجد الدبوس الأوسط للكابل قد تراجع إلى داخلها، فبدت موصولة وهي مقطوعة.",
+ "description_en": "The ELT antenna (ATA 25) is a thin rod leaning to the rear on top of the tailcone, behind the rear window. The unit itself is inside, behind the baggage partition, on the right side of the tailcone, with a short cable between them. These units are placed as far back in the body as is practical, ahead of the tail. A unit that works with a broken antenna is worth nothing: it may start after the impact and nobody hears it. This antenna should be as far as possible from the other antennas, because one that is close weakens the signal or interferes with it. A workshop example: in the periodic inspection the mechanic operated the unit by the method and at the time allowed, held a receiver near the antenna and did not hear the tone. The unit was good. He opened the connector and found that the center pin of the cable had moved back into it, so it looked connected while it was open.",
+ "location_ar": "على ظهر مخروط الذيل خلف الشباك الخلفي بقليل، إلى يمين خط الوسط.",
+ "location_en": "On top of the tailcone a little behind the rear window, to the right of the centerline.",
+ "mesh_nodes": [
+  "elt_antenna"
+ ],
+ "camera": {
+  "pos": [
+   -1.17,
+   1.92,
+   -0.72
+  ],
+  "target": [
+   -1.83,
+   1.38,
+   0.18
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص القضيب: لا انثناء ولا كسر، والقاعدة ثابتة والجلد حولها بلا شقوق.",
+  "افحص المانع حول القاعدة، وابحث عن التآكل الذي يضعف ربطها الكهربائي بجلد الطائرة.",
+  "افصل وصلات الكابل وافحص دبابيسها، وخصوصاً الدبوس الأوسط الذي قد يتراجع، ثم أعد وصلها.",
+  "تأكد أن الكابل فيه ارتخاء قليل عند طرفيه وأنه مثبت بهيكل الطائرة.",
+  "في الفحص الدوري تأكد أن الإشارة تخرج من الهوائي، بالطريقة والوقت المسموحين فقط."
+ ],
+ "inspection_en": [
+  "Inspect the rod: no bend or break, the base firm and the skin around it without cracks.",
+  "Inspect the sealant around the base, and look for corrosion that weakens its electrical bonding to the airplane's skin.",
+  "Disconnect the cable's connectors and inspect their pins, especially the center pin, which may move back, then reconnect them.",
+  "Make sure that the cable has a little slack at both ends and is secured to the airplane's structure.",
+  "In the periodic inspection make sure that the signal leaves the antenna, only by the method and at the time allowed."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي تأكد أن القضيب موجود ومستقيم وثابت: هو جزء من جهاز السلامة لا زينة.",
+  "لا تمسك به ولا تعلّق عليه غطاء الطائرة أو حبلاً.",
+  "بعد هبوط اضطراري انظر إلى الهوائي: إن كان سليماً فلا تلمسه، وتأكد أن لا شيء يحجبه."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around make sure that the rod is there, straight and firm: it is part of the safety equipment, not a decoration.",
+  "Do not hold it, and do not hang the airplane's cover or a rope on it.",
+  "After a forced landing look at the antenna: if it is sound, do not touch it, and make sure that nothing obstructs it."
+ ],
+ "related": [
+  "elt",
+  "fuselage",
+  "com_antenna"
+ ],
+ "lessons": [
+  "E097",
+  "E016",
+  "P069",
+  "P098"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 9, Supplement 4, pp. S4-3 to S4-7; Section 6 (equipment list); Section 1, Figure 1-1 (top view: right of the centerline)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 1, pp. S1-4 to S1-9; Section 6 (equipment list); Section 1, Figure 1-1"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-64 to 11-67"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-4, 12-8 and 12-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بُعد الهوائي عن خط الوسط.",
+   "reason": "الجهة اليمنى من المنظر العلوي في Figure 1-1 بدليل 2004 (p. 1-2)، وأضواء الهبوط وتاب التوازن فيه بجهتيهما الصحيحتين. رسم دليل اللوحة الرقمية (p. 1-3) يضع الأضواء في الجهة الغلط فلا يُعتمد للجهة. البعد نفسه مقروء بالعين من الرسم."
+  },
+  {
+   "claim_ar": "طول القضيب وميله وشكل قاعدته.",
+   "reason": "مقروء بالعين من رسم Figure 1-1، ويختلف حسب نوع الجهاز المركّب."
+  }
+ ]
+}
