@@ -90,6 +90,44 @@
    "text_en": "The Direct-To key is marked with the letter D and an arrow. Press it and a window opens with a suggested identifier, usually the active waypoint or the point you selected on the map. Type the identifier you want or accept the suggestion, then press ENT, then ENT a second time to activate. The system draws a magenta line from your present position to the waypoint and drives the course deviation indicator (CDI) to guide you to it.\n\nIf the waypoint is part of your plan, highlight it on the flight plan page and press the key; you fly directly to it, and the waypoints after it stay as they are. For a quick diversion, open the list of nearby airports with the Nearest softkey, choose an airport, then go direct to it."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "direct_to",
+   "caption": "التوجه المباشر: أقصر خط، لكنه لا يرى ما يقطعه",
+   "caption_en": "Direct-To: the shortest line, but it does not see what it crosses",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "خطة الرحلة قائمة مرتبة من النقاط. الجزء النشط أرجواني، وعليه تطير الآن.",
+     "text_en": "The flight plan is an ordered list of points. The active leg is magenta, and you are flying along it now."
+    },
+    {
+     "at": 0.17,
+     "show": 0.34,
+     "text": "يطلب المراقب التوجه المباشر إلى النقطة 3: تظلّلها، وتضغط المفتاح ثم ENT مرتين، فيُرسم خط إليها من موقعك الحالي.",
+     "text_en": "The controller asks you to go direct to point 3: you highlight it, press the key, then ENT twice, and a line is drawn to it from where you are."
+    },
+    {
+     "at": 0.36,
+     "show": 0.6,
+     "text": "النقطة 2 تُترك، وما بعد النقطة 3 يبقى كما هو: حين تصل إليها يصير الجزء التالي نشطاً.",
+     "text_en": "Point 2 is skipped, and what comes after point 3 stays as it was: when you reach it, the next leg becomes active."
+    },
+    {
+     "at": 0.64,
+     "show": 0.77,
+     "text": "تفكر بالتوجه المباشر إلى النقطة 5. الخط إليها أقصر، لكنه يقطع منطقة مقيّدة، والتوجه المباشر لا يعرف ذلك.",
+     "text_en": "You think of going direct to point 5. The line to it is shorter, but it cuts through a restricted area, and Direct-To knows nothing about that."
+    },
+    {
+     "at": 0.8,
+     "text": "راجعت الخريطة قبل أن تتبعه، فبقيت على خطتك: إلى النقطة 4 ثم إلى 5 حول المنطقة.",
+     "text_en": "You checked the map before following it, so you stay on your plan: to point 4 and then to 5, around the area."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح التوجه المباشر والمفاتيح الوظيفية ومؤشر الوضع الأفقي",
    "label_en": "Show in the cockpit: the Direct-To key, the softkeys and the horizontal situation indicator",

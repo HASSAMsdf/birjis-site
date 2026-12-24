@@ -90,6 +90,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "radio_path",
+   "caption": "أين يذهب صوتك؟ من الميكروفون إلى البرج",
+   "caption_en": "Where does your voice go? From the microphone to the tower",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "جهّزت تردد البرج، لكنه بقي في الخانة الاحتياطية. يخرج صوتك على التردد النشط إلى محطة أخرى، فلا يسمعك البرج.",
+     "text_en": "You prepared the tower frequency, but it is still in the standby field. Your voice goes out on the active frequency to another station, so the tower does not hear you."
+    },
+    {
+     "at": 0.185,
+     "show": 0.37,
+     "text": "تضغط مفتاح التبديل: يتبادل الترددان مكانيهما، ويصير تردد البرج نشطاً فتسمعه.",
+     "text_en": "You press the transfer key: the two frequencies change places, and the tower frequency becomes active, so you hear it."
+    },
+    {
+     "at": 0.385,
+     "show": 0.55,
+     "text": "خطأ ثانٍ: مفتاح الميكروفون مختار على الجهاز الثاني. تسمع البرج، لكن صوتك يخرج على تردد آخر.",
+     "text_en": "A second mistake: the microphone key is selected on the second radio. You hear the tower, but your voice goes out on another frequency."
+    },
+    {
+     "at": 0.575,
+     "show": 0.72,
+     "text": "تختار الميكروفون على الجهاز الذي عليه تردد البرج، ثم تضغط مفتاح الإرسال وتتكلم: الآن يسمعك.",
+     "text_en": "You select the microphone on the radio that has the tower frequency, press the push-to-talk switch and speak: now it hears you."
+    },
+    {
+     "at": 0.745,
+     "text": "تستطيع أن تسمع جهازين معاً، البرج ونشرة المطار الآلية، لكن صوتك يخرج على جهاز واحد فقط.",
+     "text_en": "You can hear two radios at the same time, the tower and the airport's automated broadcast, but your voice goes out on one radio only."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "جهاز المرسل المجيب",
    "heading_en": "The transponder",
