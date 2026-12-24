@@ -61,6 +61,44 @@
    "text_en": "The mixture control is red and is a vernier-type control: it has a lock button that you press for large, quick movements, while fine adjustment during leaning is done by turning the knob without pressing the button. Pushing it fully forward gives the richest mixture, and pulling it fully aft cuts off fuel to the nozzles, which is the normal way to shut down the engine.\n\nThe higher you climb, the lower the air density, so if the fuel flow stays the same, the mixture becomes richer than needed: power drops, fuel consumption rises, and the spark plugs may foul. Leaning restores the correct fuel-air ratio. The same thing happens on the ground at a high-elevation airport or on a hot day, that is, whenever density altitude is high; that is why the POH may call for leaning before takeoff in that situation.\n\nExcessive leaning, on the other hand, raises cylinder temperatures and can cause roughness or detonation, especially at high power."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "mixture_climb",
+   "caption": "الهواء يقل والوقود لا يتغير: لماذا تُفقر الخليط كلما صعدت؟",
+   "caption_en": "Less air, the same fuel: why do you lean the mixture as you climb?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "قرب الأرض الهواء كثيف، فلكل قدر من الوقود في الأسطوانة نصيبه من الهواء.",
+     "text_en": "Near the ground the air is dense, so every portion of fuel in the cylinder has its share of air."
+    },
+    {
+     "at": 0.12,
+     "show": 0.45,
+     "text": "تصعد ولا تلمس الخليط: يقل الهواء ويبقى الوقود كما هو، فيصير الخليط أغنى من اللازم وتنقص القدرة.",
+     "text_en": "You climb without touching the mixture: there is less air and the same fuel, so the mixture becomes richer than needed and power drops."
+    },
+    {
+     "at": 0.47,
+     "show": 0.62,
+     "text": "تُفقر الخليط بتدوير مقبضه ببطء: يذهب الوقود الزائد، وترجع النسبة الصحيحة ومعها جزء من القدرة.",
+     "text_en": "You lean by turning the mixture knob slowly: the excess fuel goes, and the correct ratio comes back, with part of the power."
+    },
+    {
+     "at": 0.64,
+     "show": 0.82,
+     "text": "تنزل وتنسى الخليط: يزيد الهواء ويبقى الوقود قليلاً، فيصير الخليط أفقر من اللازم.",
+     "text_en": "You descend and forget the mixture: there is more air and still little fuel, so the mixture becomes leaner than needed."
+    },
+    {
+     "at": 0.84,
+     "text": "لذلك تُغني الخليط أثناء النزول وقبل زيادة القدرة، كما يحدد POH.",
+     "text_en": "That is why you enrich the mixture during the descent and before increasing power, as the POH specifies."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "منطق الإفقار في الطيران المستوي (القيم والطريقة المعتمدة في POH طائرتك)",
    "title_en": "Leaning logic in level flight (the values and method are those approved in your airplane's POH)",

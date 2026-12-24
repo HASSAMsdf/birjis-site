@@ -1,0 +1,37 @@
+// P021: the two oil readings are read together. Left: the engine from the front, cut open: the pump draws oil from the sump, pushes it through the cooler (around it while cold), then the filter
+// (the order in the manual, section 7) to the bearings, and it falls back. Cold oil: high pressure. Both in the green. Low pressure alone: the relief valve sends oil back to the sump, or the gauge is wrong. Oil lost through a cracked line: pressure down and temperature up together.
+import { cl, seg, lerp, alpha, mix, split, fit, z1, tags, dial, pipe, line, poly, disc, box, spring, label, PI2 } from "../draw.js";
+export default {
+  id: "oil_two_gauges", kind: "diagram", dur: 20,
+  labels: { "ضغط الزيت": "Oil pressure", "حرارة الزيت": "Oil temperature", "الحوض": "Sump", "المضخة": "Pump", "المرشح": "Filter", "المبرّد": "Cooler", "صمام تنظيم الضغط": "Pressure relief valve", "تسرب": "Leak", "المحامل": "Bearings", "زيت بارد": "Cold oil" },
+  facts: ["oil.press_min", "oil.press_normal", "oil.press_max"],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, [A, B] = split(W, H, wide ? 0.6 : 0.57), z = z1(W, H), T = tags(g, W, H, C, env), F = fit(A, 246, 172, 4), s = F.s, P = (x, y) => F.P(x, y + 7), k = p * 520 * s, wall = mix(C.panel, C.struct, 0.55), num = (q) => (env.fact(q).match(/\d+/g) || [0]).map(Number);
+    const cold = 1 - seg(p, 0.14, 0.32), rv = seg(p, 0.45, 0.52) - seg(p, 0.66, 0.7), leak = seg(p, 0.71, 0.75), lost = seg(p, 0.74, 0.98), oil = mix(C.accent, C.struct, 0.35 + 0.25 * cold), lv = lerp(114, 154, lost), run = 1 - 0.75 * seg(p, 0.86, 1), L = (q, c, w) => line(g, q.map((v) => P(...v)), c, w * s), E = (x, y) => P(x + 40, y), K = (q, c, w) => L(q.map((v) => [v[0] + 40, v[1]]), c, w);
+    // the sump and the case around the crankshaft
+    const sump = [[84, 100], [152, 100], [146, 160], [90, 160]].map((q) => E(...q)); poly(g, sump, C.panel); g.save(); g.beginPath(); sump.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.clip(); const y0 = E(0, lv)[1]; g.fillStyle = alpha(oil, 0.6); g.fillRect(E(80, 0)[0], y0, 80 * s, E(0, 162)[1] - y0); line(g, [E(80, lv), E(156, lv)], oil, 2 * s); g.restore(); poly(g, sump, null, wall, 4 * s);
+    for (const m of [-1, 1]) { const x = m < 0 ? 47 : 146; box(g, ...E(x, 50), 43 * s, 32 * s, 2, mix(C.panel, C.struct, 0.35), C.muted, 1.3); for (let i = 0; i < 5; i++) box(g, ...E(x + 4 + i * 8, 45), 3 * s, 42 * s, 1, wall); const u = p * 95 * m, px = 118 + m * (52 + 9 * Math.cos(u)); K([[118, 66], [px, 66]], mix(C.panel, C.ink, 0.5), 5); box(g, ...E(px - 5, 53), 10 * s, 26 * s, 2, mix(C.panel, C.ink, 0.5), C.ink, 1); }
+    disc(g, ...E(118, 66), 30 * s, C.panel, wall, 4 * s); K([[92, 86], [90, 101]], wall, 4); K([[144, 86], [146, 101]], wall, 4); disc(g, ...E(118, 66), 11 * s, mix(C.panel, C.struct, 0.8), C.ink, 1.5); const a = p * 95; disc(g, ...E(118 + Math.cos(a) * 15, 66 + Math.sin(a) * 15), 6 * s, mix(C.panel, C.struct, 0.8), C.ink, 1.3);
+    // the oil's way: screen, pump, the cooler (cold oil goes around it), filter, bearings
+    const W1 = [[144, 154], [16, 154], [16, 132]], ways = [[W1, run], [[[16, 124], [16, 104]], run], [[[16, 104], [44, 104], [44, 46], [16, 46]], run * cold], [[[16, 104], [16, 46]], run * (1 - cold)], [[[16, 46], [16, 22], [158, 22], [158, 54]], run]]; for (const [q] of ways) L(q, C.line, 6);
+    for (const [q, u] of ways) if (u > 0.02) { g.save(); g.globalAlpha = u; pipe(g, q.map((v) => P(...v)), C, oil, 1, k, { w: 6 * s, gap: 15 * s, bare: true }); g.restore(); }
+    box(g, ...E(99, 149), 12 * s, 9 * s, 1, null, C.ink, 1.6); for (let i = 0; i < 3; i++) K([[102 + i * 3, 150], [102 + i * 3, 157]], C.ink, 0.9);
+    disc(g, ...P(16, 128), 11 * s, C.panel, C.ink, 1.8); for (const i of [0, 1, 2, 3]) { const u = p * 60 + i * PI2 / 4; L([[16, 128], [16 + Math.cos(u) * 8, 128 + Math.sin(u) * 8]], C.sys, 2.4); }
+    box(g, ...P(3, 56), 26 * s, 36 * s, 2, mix(C.panel, C.sys, 0.18), C.sys, 1.5); for (let i = 0; i < 5; i++) L([[6, 61 + i * 6.5], [26, 61 + i * 6.5]], alpha(C.sys, 0.8), 1.4); if (cold < 0.98) { g.save(); g.globalAlpha = (1 - cold) * run; L([[16, 57], [16, 91]], alpha(oil, 0.75), 5); g.restore(); }
+    box(g, ...P(56, 9), 30 * s, 26 * s, 4, mix(C.panel, C.struct, 0.4), C.muted, 1.5); for (let i = 0; i < 5; i++) L([[61 + i * 5, 13], [61 + i * 5, 31]], alpha(C.ink, 0.6), 1.2);
+    // it falls back by gravity
+    for (let i = 0; i < 9; i++) { const u = (i * 0.381 + p * 8) % 1, x = 98 + (i * 17) % 41; if (i / 9 < run + 0.1) disc(g, ...E(x, lerp(92, lv - 2, u * u)), 1.9 * s, oil); }
+    // the relief valve after the filter: a way back to the sump that is shut, or open too soon
+    const rq = [[158, 22], [238, 22], [238, 118], [184, 118]]; L(rq, C.line, 4); if (rv > 0.02) { g.save(); g.globalAlpha = rv; pipe(g, rq.map((v) => P(...v)), C, C.accent, 1, k, { w: 4.5 * s, gap: 13 * s, bare: true }); g.restore(); } const vx = 192 + 7 * rv; box(g, ...P(180, 14), 36 * s, 16 * s, 2, C.panel, rv > 0.4 ? C.accent : C.muted, 1.5); disc(g, ...P(vx - 5, 22), 5 * s, rv > 0.4 ? C.accent : C.struct); spring(g, ...P(vx, 22), ...P(215, 22), 5, 4.5 * s, C.ink, 1.4);
+    // the cracked line from the cooler
+    if (leak > 0.02) { const c = P(36, 22); poly(g, [[32, 16], [37, 23], [34, 23], [39, 29]].map((q) => P(...q)), null, C.power, 2.6 * s); for (let i = 0; i < 10; i++) { const u = (i / 10 + p * 9) % 1; disc(g, c[0] + (i % 3 - 1) * 7 * s * u, c[1] + (6 + 60 * u * u) * s, 2.2 * s * leak * (1 - 0.5 * u), oil); } }
+    // the two gauges; the pressure one is marked from the manual's limits
+    line(g, wide ? [[B[0], 12], [B[0], H - 12]] : [[12, B[1]], [W - 12, B[1]]], C.line, 1); const MX = 120, [n0, n1] = num("oil.press_normal"), lo = num("oil.press_min")[0], hi = num("oil.press_max")[0], r = wide ? Math.min(B[2] * 0.36, B[3] * 0.19) : Math.min(B[2] * 0.2, B[3] * 0.36), c1 = wide ? [B[0] + B[2] / 2, B[3] * 0.24] : [B[2] * 0.26, B[1] + B[3] * 0.43], c2 = wide ? [c1[0], B[3] * 0.72] : [B[2] * 0.74, c1[1]];
+    const pr = lerp((n0 + n1) / 2, hi - 6, cold) - 34 * rv - 58 * lost, tp = 0.58 - 0.5 * cold + 0.37 * lost, bad = pr < n0, G = (q, v, arcs, w) => dial(g, ...q, r, v, C, { arcs, c: w }); G(c1, cl(pr / MX, 0, 1), [[0, lo / MX, C.power], [n0 / MX, n1 / MX, C.hyd], [hi / MX, 1, C.power]], C.ink); G(c2, cl(tp, 0, 1), [[0.3, 0.86, C.hyd], [0.86, 1, C.power]], C.ink);
+    for (const q of [c1, c2]) T.keep([q[0] - r, q[1] - r, 2 * r, 2 * r]); T("ضغط الزيت", c1[0], c1[1] + r, { at: "b", d: 3, c: bad ? (lost > 0.4 ? C.power : C.accent) : C.ink }); T("حرارة الزيت", c2[0], c2[1] + r, { at: "b", d: 3, c: tp > 0.86 ? C.power : C.ink });
+    if (rv > 0.6) label(g, env.lang === "en" ? "?" : "؟", c1[0], c1[1] + r * 0.5, { s: 17 * z, w: 700, c: C.accent });
+    T.keep([...P(56, 9), 30 * s, 26 * s]); T.keep([...P(3, 56), 44 * s, 36 * s]); T.keep([...P(4, 116), 24 * s, 24 * s]); T.keep([...P(180, 14), 36 * s, 16 * s]);
+    const hot = p > 0.17 && p < 0.44; if (hot) { T("المضخة", ...P(28, 134), { at: "r", d: 4, c: C.sys }); line(g, [E(121, 69), P(196, 98)], C.ink, 1.3); T("المحامل", ...P(210, 101), { at: "c" }); T("المرشح", ...P(71, 35), { at: "b", d: 2 }); } if (hot || p < 0.14) T("المبرّد", ...P(47, 78), { at: "r", d: 5, c: C.sys }); T("الحوض", ...E(150, 142), { at: "r", d: 6, c: C.muted });
+    if (p < 0.14) T("زيت بارد", ...E(118, 124), { at: "c", bg: "", c: C.ink }); if (rv > 0.5) T("صمام تنظيم الضغط", ...P(198, 14), { at: "t", d: 2, c: C.accent }); if (leak > 0.5) T("تسرب", ...P(38, 22), { at: "t", d: 6, c: C.power });
+  },
+};

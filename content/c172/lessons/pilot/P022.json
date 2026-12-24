@@ -134,6 +134,44 @@
    "text_en": "A small, similar drop and a smooth engine: a normal result.\n\nNo drop at all in one of the positions: a danger sign, not a sign of a healthy engine. On R, the left magneto must be turned off, and on L, the right one; so no drop in one position means that the other magneto may not be turning off because its ground lead is broken, or that the timing is faulty. If there is no drop on either R or L, the switch is not turning off either magneto (two broken ground leads or a faulty switch), or the timing is advanced. In all of these cases, do not take off, and report it to maintenance.\n\nA large drop or roughness: this may be a spark plug fouled with lead or carbon, or a fault in the magneto or its wiring. The POH may allow an attempt to clear the plugs with higher RPM and a leaned mixture and then a recheck; if the result is still outside the limits, do not take off.\n\nA large difference between the two sides indicates a problem on one side, even if each drop on its own is within its limit."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "mag_ground",
+   "caption": "المفتاح لا يشغّل المغناطيس، بل يطفئه بوصله بالأرض",
+   "caption_en": "The switch does not turn a magneto on; it turns it off by connecting it to ground",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "المفتاح على BOTH: لا يتصل أي مغناطيس بالأرض، فيعطي الاثنان الشرارة معاً.",
+     "text_en": "The switch is on BOTH: neither magneto is connected to ground, so both make sparks together."
+    },
+    {
+     "at": 0.19,
+     "show": 0.33,
+     "text": "على R يصل المفتاح المغناطيس الأيسر بالأرض فتتوقف شرارته، ويعمل الأيمن وحده: تهبط الدورات قليلاً.",
+     "text_en": "On R the switch connects the left magneto to ground, so its spark stops and the right one works alone: the RPM drops a little."
+    },
+    {
+     "at": 0.36,
+     "show": 0.53,
+     "text": "تعود إلى BOTH ثم تختار L: يتصل الأيمن بالأرض هذه المرة، والهبوط الصغير المتقارب نتيجة طبيعية.",
+     "text_en": "You return to BOTH, then select L: this time the right one is connected to ground, and a small, similar drop is a normal result."
+    },
+    {
+     "at": 0.56,
+     "show": 0.76,
+     "text": "انقطع السلك الأرضي للأيسر: على R لا يصل إلى الأرض فلا ينطفئ، ولا تهبط الدورات. هذه علامة خطر، فلا تقلع.",
+     "text_en": "The left magneto's ground lead is broken: on R it does not reach ground, so it does not shut off and the RPM does not drop. This is a danger sign: do not take off."
+    },
+    {
+     "at": 0.77,
+     "text": "أوقفت المحرك بسحب الخليط ثم أدرت المفتاح إلى OFF، لكن الأيسر ما زال حياً: إن حُرّكت المروحة باليد فقد يشتغل المحرك.",
+     "text_en": "You stopped the engine with the mixture and then turned the switch to OFF, but the left magneto is still live: if the propeller is moved by hand, the engine may start."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "خشونة المحرك في الطيران",
    "heading_en": "Engine roughness in flight",

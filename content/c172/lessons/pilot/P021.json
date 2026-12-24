@@ -125,6 +125,38 @@
    "text_en": "The PHAK lists causes of high oil temperature, including: low oil quantity, a blocked cooler or damaged cooling baffles, a long climb at low airspeed, an excessively lean mixture, and a faulty gauge. The usual remedy: a higher airspeed for better cooling, less power, and a richer mixture as the POH specifies.\n\nThe logic that recurs in small-airplane manuals: low pressure with normal temperature may mean a fault in the gauge or in the pressure relief valve; do not ignore it, but head to the nearest suitable airport and monitor. Low pressure together with high temperature, however, is a sign of a real loss of oil, and the engine may stop soon: reduce power, choose a place to land while you still have power, and follow the emergency checklist in the POH."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "oil_two_gauges",
+   "caption": "اقرأ العدادين معاً: أين يذهب الزيت؟",
+   "caption_en": "Read the two gauges together: where does the oil go?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "بعد التشغيل في يوم بارد: الزيت ثقيل ويلتف أغلبه حول المبرّد، فالضغط فوق الأخضر والحرارة منخفضة. هذا معتاد حتى يسخن.",
+     "text_en": "After engine start on a cold day the oil is thick and most of it goes around the cooler, so the pressure is above the green and the temperature is low. This is usual until it warms up."
+    },
+    {
+     "at": 0.14,
+     "show": 0.41,
+     "text": "سخن الزيت: تسحبه المضخة من الحوض وتدفعه عبر المبرّد ثم المرشح إلى المحامل، ثم ينزل بالجاذبية. القراءتان في الأخضر.",
+     "text_en": "The oil is warm: the pump draws it from the sump and pushes it through the cooler, then the filter, to the bearings, and it falls back by gravity. Both readings are in the green."
+    },
+    {
+     "at": 0.44,
+     "show": 0.63,
+     "text": "هبط الضغط وحده والحرارة طبيعية: قد يكون صمام تنظيم الضغط يعيد الزيت إلى الحوض، أو المؤشر معطلاً. اقصد أقرب مطار مناسب وراقب.",
+     "text_en": "Only the pressure has dropped and the temperature is normal: the pressure relief valve may be sending oil back to the sump, or the gauge may be faulty. Head to the nearest suitable airport and monitor."
+    },
+    {
+     "at": 0.7,
+     "text": "الزيت يتسرب والحوض يفرغ: يهبط الضغط وترتفع الحرارة معاً. خفّض القدرة واختر مكاناً للهبوط ما دام المحرك يعطيك قدرة.",
+     "text_en": "The oil is leaking and the sump is emptying: the pressure drops and the temperature rises together. Reduce power and choose a place to land while the engine still gives you power."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "مؤشران معاً لا مؤشر واحد",

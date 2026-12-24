@@ -97,6 +97,44 @@
    "text_en": "On the G1000 NXi-style engine indication strip, you find the voltage of the two buses, M for the main bus and E for the essential bus, and the current of the two batteries, M for the main battery and S for the standby battery. After engine start, you expect the main battery current to be positive, meaning it is charging, and then to approach zero once the battery is full. A negative current in flight means the battery is discharging because the alternator is not covering the loads.\n\nBefore turning on the master switch, the checklist calls for checking the essential bus voltage and the standby battery current, to confirm that the standby battery is actually carrying the essential bus.\n\nOn the analog panel, the ammeter shows charging and discharging, and the red VOLTS annunciator comes on when the voltage drops below {{fact:elec.low_volts}}, according to the IM. On the NXi panel, a LOW VOLTS annunciation appears on the display."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "charge_sign",
+   "caption": "إشارة التيار تقول لك: البطارية تُشحن أم تُفرَّغ؟",
+   "caption_en": "The sign of the current tells you: is the battery charging or discharging?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "عند التشغيل يخرج التيار من البطارية إلى بادئ التشغيل، ومفتاح الإلكترونيات ما زال مطفأً.",
+     "text_en": "During engine start, current flows out of the battery to the starter, and the avionics switch is still off."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "المحرك يدير المولد: جهده أعلى من جهد البطارية، فيغذي الأجهزة ويدفع التيار إلى البطارية. القراءة موجبة: شحن.",
+     "text_en": "The engine drives the alternator: its voltage is higher than the battery's, so it supplies the equipment and pushes current into the battery. The reading is positive: charging."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "امتلأت البطارية، فلا تأخذ إلا القليل، ويقترب المؤشر من الصفر. هذا طبيعي.",
+     "text_en": "The battery is full and takes only a little, so the needle comes close to zero. This is normal."
+    },
+    {
+     "at": 0.6,
+     "show": 0.78,
+     "text": "توقف المولد: انعكس التيار، والبطارية وحدها تغذي كل شيء. القراءة سالبة، ثم يظهر تنبيه الجهد المنخفض.",
+     "text_en": "The alternator has stopped: the current has reversed, and the battery alone supplies everything. The reading is negative, then the low-voltage annunciation appears."
+    },
+    {
+     "at": 0.81,
+     "text": "تطفئ ما لا تحتاجه من أضواء وتسخين: يقل التيار الخارج فتدوم البطارية أكثر، وتهبط في أقرب مطار مناسب.",
+     "text_en": "You turn off the lights and heating you do not need: less current flows out, so the battery lasts longer, and you land at the nearest suitable airport."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مقياس التيار ولوحة التنبيهات",
    "label_en": "On the analog panel: the ammeter and the annunciator panel",
