@@ -63,6 +63,46 @@
    "text_en": "The following are general corrosion principles from chapter 8 of the Aviation Maintenance Technician Handbook—General (GEN) and chapter 6 of AC 43.13. They apply to any thin, closed surface, and all of them come together in this one:\n\nWater: it enters through the gaps at the hinges and edges with rain and washing, and condenses inside as the temperature changes. If the drain holes are blocked with dust or paint, the water stays at the bottom.\n\nFaying surfaces: where the skin meets the ribs and the spar, moisture stays trapped in the narrow gap.\n\nDissimilar metals: the balance weights and hinge bolts are not aluminum, so if the insulation between them and the skin is damaged, galvanic corrosion (ATA 51) begins.\n\nFiliform corrosion under the paint shows as fine threads advancing from the edges of rivets and joints.\n\nThe torque tube and its adapters at the root of the elevator are a separate location: this is what the CASA bulletin singled out in the older models, and it is hidden from direct view, so it needs a special inspection."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "elevator_water",
+   "caption": "طريق الماء داخل دفة الارتفاع",
+   "caption_en": "The water's way inside the elevator",
+   "steps": [
+    {
+     "at": 0,
+     "text": "مع المطر والغسيل يدخل الماء من فجوة المفصلة، ويتجمع في أسفل دفة الارتفاع من الداخل.",
+     "text_en": "With rain and washing, water enters through the gap at the hinge and collects inside, at the bottom of the elevator."
+    },
+    {
+     "at": 0.19,
+     "text": "إن كانت فتحة التصريف مفتوحة خرج الماء منها وجف الداخل.",
+     "text_en": "If the drain hole is open, the water leaves through it and the inside dries.",
+     "show": 0.285
+    },
+    {
+     "at": 0.36,
+     "text": "وإن سدّها الطلاء أو الغبار بقي الماء في الأسفل بعد كل مطر.",
+     "text_en": "If paint or dust blocks it, the water stays at the bottom after every rain."
+    },
+    {
+     "at": 0.54,
+     "text": "فيبدأ التآكل حيث تلتقي القشرة بالعارضة والأضلاع، وعند برغي المفصلة إن تلف العازل حوله، لأن معدنه مختلف.",
+     "text_en": "Corrosion then begins where the skin meets the spar and the ribs, and at the hinge bolt if its insulation is damaged, because it is a different metal."
+    },
+    {
+     "at": 0.7,
+     "text": "قد لا يظهر شيء من الخارج، لذلك تنظر إلى الداخل بمنظار داخلي عبر الفتحات التي يسمح بها الدليل.",
+     "text_en": "Nothing may show from outside, so you look inside with a borescope through the openings the manual allows."
+    },
+    {
+     "at": 0.855,
+     "text": "وعند الجذر موضع مخفي آخر: أنبوب الالتواء ومحوّلاته، تفحصها بضوء قوي ومرآة فحص.",
+     "text_en": "At the root there is another hidden place: the torque tube and its adapters, which you inspect with a strong light and an inspection mirror."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "فحص دفة الارتفاع ومجموعة الذيل",
    "title_en": "Inspecting the elevator and the empennage",

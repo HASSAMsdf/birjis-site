@@ -81,6 +81,40 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "patch_load",
+   "caption": "كيف يعبر الحمل فوق الثقب؟",
+   "caption_en": "How does the load get across the hole?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "في القشرة السليمة يمر الحمل بخطوط منتظمة من طرف إلى طرف.",
+     "text_en": "In a sound skin the load runs in even lines from one end to the other."
+    },
+    {
+     "at": 0.13,
+     "text": "ثقب وشق: الحمل يلتف حولهما ويزدحم عند طرفي الشق، ومن هناك يمتد الشق.",
+     "text_en": "A hole and a crack: the load goes around them and crowds at the ends of the crack, and from there the crack grows."
+    },
+    {
+     "at": 0.32,
+     "text": "تقص الجزء التالف إلى شكل منتظم بزوايا مدوّرة، فيخف تركيز الإجهاد، لكن الحمل ما زال يلتف حول الفتحة.",
+     "text_en": "You cut out the damaged area to a regular shape with rounded corners. The stress concentration eases, but the load still goes around the opening."
+    },
+    {
+     "at": 0.49,
+     "text": "تضع الرقعة، ثم البرشام بصفوف حسب البيانات، فيعبر الحمل: من القشرة إلى البرشام، ثم الرقعة، ثم يعود إلى القشرة.",
+     "text_en": "You fit the patch, then the rivets in rows according to the data, and the load crosses: from the skin to the rivets, to the patch, then back to the skin."
+    },
+    {
+     "at": 0.81,
+     "text": "رقعة أصلب بكثير وبرشام كثير متقارب ليسا أفضل: يتركز الإجهاد عند حواف الرقعة، وقد يبدأ هناك شق جديد.",
+     "text_en": "A much stiffer patch with many closely spaced rivets is not better: the stress concentrates at the patch's edges, and a new crack may start there."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "تشكيل القطع",
    "heading_en": "Forming the parts",
