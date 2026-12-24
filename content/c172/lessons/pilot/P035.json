@@ -89,6 +89,44 @@
    "text_en": "The best-known products are composite weather radar imagery (NEXRAD), airport reports, temporary flight restrictions and winds aloft. Each product has a time stamp showing its age. The radar image is collected, processed and broadcast before it reaches you, so it is always several minutes behind reality, and the storm moves and grows during that time.\n\nThe colors show precipitation intensity, not turbulence intensity. And the absence of color can mean an absence of data, not an absence of weather, for example when you are outside coverage."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "old_picture",
+   "caption": "السماء كما هي، والسماء كما تعرضها الشاشة",
+   "caption_en": "The sky as it is, and the sky as the display shows it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "يمسح الرادار الأرضي خلايا العاصفة، ثم تُجمع الصورة وتُعالج وتُبث قبل أن تصل إلى شاشتك.",
+     "text_en": "The ground radar scans the storm cells, then the image is collected, processed and broadcast before it reaches your display."
+    },
+    {
+     "at": 0.17,
+     "show": 0.43,
+     "text": "العاصفة تتحرك وتنمو، والصورة على الشاشة باقية كما كانت لحظة المسح، وعمرها يزيد.",
+     "text_en": "The storm moves and grows, while the image on the display stays as it was at the moment of the scan, and its age increases."
+    },
+    {
+     "at": 0.45,
+     "show": 0.6,
+     "text": "على الشاشة ممر خالٍ بين خليتين. في الواقع أُغلق الممر، فلا تدخله اعتماداً على الصورة.",
+     "text_en": "On the display there is a clear gap between two cells. Outside, the gap has closed, so never enter it on the strength of the image."
+    },
+    {
+     "at": 0.625,
+     "show": 0.79,
+     "text": "تستعمل الصورة لقرار مبكر: تحوّل مسارك وتبتعد عن منطقة العاصفة كلها بمسافة كبيرة.",
+     "text_en": "You use the image for an early decision: you divert and stay well away from the whole storm area."
+    },
+    {
+     "at": 0.805,
+     "text": "والحركة الجوية مثلها: الطائرة التي تبث تظهر، والتي بلا جهاز بث تقترب ولا تظهر. ابحث عنها بعينك.",
+     "text_en": "Traffic is the same: the airplane that transmits is shown, and the one with no transmitting equipment comes closer and is not. Look for it with your own eyes."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "استراتيجي لا تكتيكي",

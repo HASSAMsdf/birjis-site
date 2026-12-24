@@ -1,0 +1,35 @@
+// P036: the same red alert twice. First the eyes stay on the keys: nobody flies, the wings drop, the speed goes. Then in the lesson's order: fly, read and acknowledge, confirm with a second gauge, the checklist, decide.
+// Nose up in a climb and slowly banking: the speed tape runs up from below (less speed). The ring is where the eyes are; between the steps it goes back to the attitude.
+import { seg, lerp, alpha, mix, split, z1, tags, horizon, rear, screen, dial, doc, line, disc, box, label, badge, annun, tick, cross, runTop, top } from "../draw.js";
+const R2 = [0.36, 0.48, 0.62, 0.76, 0.88], CAP = ["طِر أولاً", "اقرأ واعترف", "أكّد بمؤشر ثانٍ", "نفّذ القائمة", "قرّر"], bump = (p, a, b, c, d) => seg(p, a, b) - seg(p, c, d);
+export default {
+  id: "alert_order", kind: "cockpit", dur: 26,
+  labels: { "عيناك": "Your eyes", "الطائرة تميل": "Banking", "السرعة تنقص": "Speed falling", "طِر أولاً": "Fly first", "اقرأ واعترف": "Read, acknowledge", "أكّد بمؤشر ثانٍ": "Confirm", "نفّذ القائمة": "Checklist", "قرّر": "Decide", "الجهد": "Volts", "التيار": "Amps", "القدرة": "Power", "أقرب مطار مناسب": "Nearest suitable airport", "لا أحد يطير": "Nobody is flying" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, [A, B] = split(W, H, wide ? 0.58 : 0.6), z = z1(W, H), T = tags(g, W, H, C, env), one = p < 0.33, n = one ? -1 : R2.filter((q) => p >= q).length - 1, wh = "#F4F6F8", blink = 0.5 + 0.5 * Math.sin(p * 420);
+    const bad = bump(p, 0.08, 0.29, 0.315, 0.345), b = 34 * bad - 18 * bump(p, 0.905, 0.925, 0.95, 0.97), alert = (p > 0.045 && p < 0.325) || p > 0.36, ack = p > 0.555, low = one && bad > 0.2;
+    // the display: horizon, two tapes, the alert beside the altitude tape, the softkeys under it
+    const m = 12 * z, sx = A[0] + m, sy = A[1] + m * 0.9, sw = A[2] - 2 * m, kh = 24 * z, hh = A[3] - 2 * m - kh, tw = sw * 0.13, kw = sw / 6, KX = (i) => sx + kw * (i + 0.5), ky = sy + hh + kh / 2; screen(g, sx, sy, sw, hh + kh, C); horizon(g, sx, sy, sw, hh, 5 * bad, b, C, { r: 2 });
+    for (const [x, k, c] of [[sx + sw * 0.03, 1.6 * bad, low ? C.caution : wh], [sx + sw * 0.84, -0.4 * bad, wh]]) { const y = sy + hh * 0.12, h = hh * 0.76; box(g, x, y, tw, h, 2, alpha("#000000", 0.6), alpha(wh, 0.6), 1); for (let i = 0; i < 7; i++) { const u = (((i + 0.5) / 7 - k) % 1 + 1) % 1; line(g, [[x + tw * 0.3, y + h * u], [x + tw * 0.7, y + h * u]], wh, 1.4); } box(g, x + 2, y + h / 2 - 9 * z, tw - 4, 18 * z, 2, "#000000", c, 1.8); }
+    T.keep([sx, sy + hh * 0.12, sw * 0.17, hh * 0.76]); for (let i = 0; i < 6; i++) { const f = i > 4 && alert && !ack; box(g, KX(i) - kw * 0.44, sy + hh + 3, kw * 0.88, kh - 6, 3, f ? mix("#15191D", C.power, 0.25 + 0.6 * blink) : "#15191D", "#7B858F", 1.1); line(g, [[KX(i) - kw * 0.2, ky], [KX(i) + kw * 0.2, ky]], wh, 1.6); }
+    const ax = sx + sw * 0.66, ay = sy + hh * 0.2; if (alert) { annun(g, "LOW VOLTS", ax, ay, "warn", ack ? 1 : 0.65 + 0.35 * blink, C, { s: 13.5 * z }); T.keep([ax - 46 * z, ay - 12 * z, 92 * z, 24 * z]); }
+    // what happens: the aircraft from behind, and the matter of the step beside it
+    const fh = B[3] - 42 * z, L = wide ? [B[0] + 6, B[1] + 6, B[2] - 12, fh * 0.46] : [B[0] + 6, B[1] + 6, B[2] * 0.46, fh], Q = wide ? [L[0], B[1] + fh * 0.5, L[2], fh * 0.5] : [B[0] + B[2] * 0.52, L[1], L[2], fh], cx = Q[0] + Q[2] / 2, cy = Q[1] + Q[3] / 2, S = Math.min(Q[2], Q[3] * 1.5);
+    const inside = (r, c, f) => { box(g, ...r, 5, c, C.muted, 1.3); g.save(); g.beginPath(); g.rect(r[0] + 1, r[1] + 1, r[2] - 2, r[3] - 2); g.clip(); f(); g.restore(); };
+    inside(L, mix(C.bg, C.ctrl, 0.3), () => { g.fillStyle = mix(C.bg, C.hyd, 0.25); g.fillRect(L[0], L[1] + L[3] * 0.72, L[2], L[3]); rear(g, L[0] + L[2] / 2, L[1] + L[3] * 0.44, Math.min(L[2] * 0.8, L[3] * 2), b, C, {}); });
+    inside(Q, n === 4 ? mix(C.bg, C.hyd, 0.13) : "#0B0C0E", () => {
+      const r = Math.min(Q[2] * 0.21, Q[3] * 0.3), h = Q[3] - 12, w = Math.min(h * 0.82, Q[2] * 0.6), a = [cx + Q[2] * 0.3, cy + Q[3] * 0.3], t = [cx - Q[2] * 0.3, cy - Q[3] * 0.14];
+      if (one && p > 0.18) { cross(g, cx, cy - S * 0.1, S * 0.12, C); T("لا أحد يطير", cx, cy + S * 0.14, { at: "c", c: C.power, bg: null, w: 700, mw: Q[2] - 10 }); }
+      if ((n > -1 && n < 3) || (one && p <= 0.18)) for (const [nm, s, v, arcs] of n < 2 ? [["القدرة", 0, 0.62, [[0.45, 0.8, C.hyd]]]] : [["الجهد", -1, 0.24, [[0, 0.4, C.power], [0.4, 1, C.hyd]]], ["التيار", 1, 0.26, []]]) { const X = cx + s * Q[2] * 0.25, y = cy - r * 0.25; dial(g, X, y, r, v, C, { arcs, ticks: 6, c: C.accent }); if (s > 0) for (const k of [-1, 1]) label(g, k < 0 ? "−" : "+", X + k * r * 0.62, y + r * 0.5, { s: 15 * z, w: 700, c: C.ink }); T(nm, X, y + r * 1.02, { at: "b", d: 2, bg: null, mw: Q[2] * 0.46 }); }
+      if (n === 3) { doc(g, cx - w / 2, Q[1] + 6, w, h, C, { title: "POH", lines: 4, w: 1, tab: C.accent }); const y1 = Q[1] + 20 + h * 0.13, y2 = Q[1] + h - 2; for (let i = 0; i < 4; i++) if (seg(p, 0.79, 0.86) * 4 > i + 0.5) tick(g, cx + w / 2 + 11 * z, y1 + (y2 - y1) * (i + 0.5) / 4, 5.5 * z, C); }
+      if (n === 4) { const f = seg(p, 0.905, 1) * 0.45; runTop(g, ...t, S * 0.3, S * 0.07, -62, C, { bars: false }); line(g, [a, t], C.hyd, 2, { dash: [6, 5] }); top(g, lerp(a[0], t[0], f), lerp(a[1], t[1], f), S * 0.24, seg(p, 0.905, 0.955) * Math.atan2(t[0] - a[0], a[1] - t[1]) * 57.3, C, { fill: C.accent, edge: "#000000" }); T("أقرب مطار مناسب", cx, Q[1] + 11 * z, { at: "c", c: C.hyd, mw: Q[2] - 12 }); }
+    });
+    if (low) { T("الطائرة تميل", L[0] + L[2] / 2, L[1] + L[3] - 11 * z, { at: "c", c: C.power, mw: L[2] - 8 }); T("السرعة تنقص", sx + sw * 0.17, sy + hh * 0.72, { at: "r", d: 6, c: C.caution }); }
+    // the five steps, in order
+    const yb = H - 17 * z, D = (i) => B[0] + B[2] * 0.07 + i * Math.min(B[2] * 0.085, 30 * z), x4 = D(4) + 16 * z; if (n > -1) { for (let i = 0; i < 5; i++) badge(g, String(i + 1), D(i), yb, 9 * z, C, i === n ? C.accent : i < n ? C.hyd : C.struct); T(CAP[n], wide ? x4 : W * 0.72, yb, { at: wide ? "r" : "c", d: 6, c: C.accent, bg: null, w: 700, s: T.fs * 1.08, mw: wide ? W - x4 - 14 : W * 0.5 }); }
+    // the eyes: on the keys and nowhere else; or attitude, alert, key, attitude, gauges, attitude, list, attitude, decision
+    const at = [sx + sw * 0.5, sy + hh * 0.5], al = [ax, ay], K = [5, 2, 4, 1, 3].map((i, j) => [0.13 + j * 0.03, [KX(i), ky]]), r0 = [cx + (n === 2 ? Q[2] * 0.25 * lerp(-1, 1, seg(p, 0.67, 0.685)) : 0), cy - (n === 2 ? Q[3] * 0.07 : 0)], N = [[0, at], [0.05, at], [0.075, al], [0.1, al], ...K, [0.31, K[4][1]], [0.345, at], [0.485, at], [0.505, al], [0.535, al], [0.55, K[0][1]], [0.565, K[0][1]], [0.585, at], [0.625, at], [0.645, r0], [0.715, r0], [0.735, at], [0.765, at], [0.79, r0], [0.835, r0], [0.85, at], [0.885, at], [0.91, r0], [0.94, r0], [0.965, at], [1.1, at]];
+    const i = N.findIndex((q) => p < q[0]), s = seg(p, N[i - 1][0], N[i][0]), e = [0, 1].map((j) => lerp(N[i - 1][1][j], N[i][1][j], s)), er = 25 * z; disc(g, ...e, er, alpha(C.accent, 0.1), C.accent, 2.8 * z); if (p < 0.05 || (one && p > 0.12) || n === 0) T("عيناك", ...e, { at: "tb", d: er + 3, c: C.accent });
+  },
+};

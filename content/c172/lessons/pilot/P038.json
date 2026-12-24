@@ -101,6 +101,44 @@
    "text_en": "Move a passenger from the rear seat to the front: the total weight does not change, but the passenger's arm gets shorter, so the moment decreases and the center of gravity moves forward. Add baggage in Area 2: the weight and the moment both increase, and because its arm is aft of the center of gravity, the center of gravity moves aft.\n\nThe PHAK gives a simple relationship for shifting a load: the weight shifted divided by the total weight equals the distance the center of gravity moves divided by the distance the load was moved. In flight the fuel decreases, so the weight and moment change; that is why you also calculate the landing condition, especially when the center of gravity is close to a limit."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "balance_beam",
+   "caption": "أين تتوازن الطائرة بأحمالها؟",
+   "caption_en": "Where does the loaded airplane balance?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "المسافات كلها تُقاس من نقطة الإسناد عند الجدار الناري. ذراع الراكب الخلفي أطول، فعزم الوزن نفسه أكبر.",
+     "text_en": "All distances are measured from the datum at the firewall. The rear passenger's arm is longer, so the same weight has a larger moment."
+    },
+    {
+     "at": 0.17,
+     "show": 0.34,
+     "text": "ضع العارضة على نقطة واحدة: تميل حتى تجد النقطة التي تستوي عندها. هذه مركز الثقل: مجموع العزوم مقسوماً على مجموع الأوزان.",
+     "text_en": "Rest the beam on one point: it tips until you find the point where it stays level. That is the center of gravity: the sum of the moments divided by the sum of the weights."
+    },
+    {
+     "at": 0.375,
+     "show": 0.55,
+     "text": "انتقل الراكب إلى المقعد الأمامي: مجموع الأوزان نفسه، وذراعه أقصر فقلّ العزم، فتحرك مركز الثقل إلى الأمام.",
+     "text_en": "The passenger moves to the front seat: the total weight is the same, but the arm is shorter, so the moment decreases and the center of gravity moves forward."
+    },
+    {
+     "at": 0.57,
+     "show": 0.74,
+     "text": "حقيبة في المنطقة 2: ثقلها أقل من ثقل الراكب، لكن ذراعها طويل، فخرج مركز الثقل من المدى إلى الخلف.",
+     "text_en": "A bag in Area 2: it weighs less than the passenger, but its arm is long, so the center of gravity goes aft, out of the range."
+    },
+    {
+     "at": 0.77,
+     "text": "تنقل الحقيبة إلى الأمام وتحسب من جديد، فيعود إلى المدى. ثم احسب حالة الهبوط أيضاً، بعد أن ينقص الوقود.",
+     "text_en": "You move the bag forward and calculate again, and it comes back into the range. Then calculate the landing condition too, after the fuel has decreased."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "خارج الغلاف يعني لا رحلة",

@@ -59,6 +59,45 @@
    "text_en": "A smaller down force means less load on the wing, so the stall speed drops slightly and cruise speed increases slightly. But the price is higher: longitudinal stability decreases and the control forces become lighter, which makes over-correcting easy. Stall behavior becomes sharper and stall recovery harder, and so does spin recovery.\n\nIf the center of gravity exceeds its aft limit, the elevator may not be enough to lower the nose and recover from a stall. This is behavior the airplane was not tested for during certification, and it cannot be predicted."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "tail_load",
+   "caption": "الجناح يحمل الوزن وقوة الذيل معاً",
+   "caption_en": "The wing carries the weight and the tail-down force together",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "مركز الثقل أمام مركز الرفع، فتميل المقدمة إلى الانخفاض. يوازنها الذيل بقوة إلى الأسفل، ويحملها الجناح فوق الوزن.",
+     "text_en": "The center of gravity is ahead of the center of lift, so the nose tends to drop. The tail balances it with a downward force, and the wing carries that on top of the weight."
+    },
+    {
+     "at": 0.19,
+     "show": 0.37,
+     "text": "انتقل الحمل إلى الأمام: تكبر قوة الذيل الهابطة، فيزيد ما يحمله الجناح والوزن لم يتغير.",
+     "text_en": "The load moves forward: the tail-down force grows, so the wing carries more although the weight has not changed."
+    },
+    {
+     "at": 0.4,
+     "show": 0.55,
+     "text": "عند السرعة نفسها يحتاج الجناح زاوية هجوم أكبر، أقرب إلى الزاوية الحرجة. لذلك ترتفع سرعة الانهيار.",
+     "text_en": "At the same airspeed the wing needs a larger angle of attack, closer to the critical angle. That is why the stall speed rises."
+    },
+    {
+     "at": 0.575,
+     "show": 0.75,
+     "text": "في التسوية تسحب عجلة القيادة كلها، والمقدمة لا ترتفع بما يكفي، فتلمس عجلة الأنف المدرج أولاً.",
+     "text_en": "In the flare you pull the control wheel all the way back, but the nose does not come up enough, and the nosewheel touches the runway first."
+    },
+    {
+     "at": 0.77,
+     "show": 0.885,
+     "text": "حمل خلفي: قوة الذيل صغيرة والتحكم خفيف. سحبة صغيرة في الإقلاع ترفع المقدمة أكثر من المطلوب، فحرّك العجلة برفق.",
+     "text_en": "An aft load: the tail force is small and the controls are light. A small pull on takeoff raises the nose more than needed, so move the wheel gently."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: المثبت الأفقي ودفة الارتفاع ولسان الموازنة وحجرة الأمتعة",
    "label_en": "Show on the airplane: the horizontal stabilizer, the elevator, the trim tab and the baggage compartment",

@@ -127,6 +127,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "alert_order",
+   "caption": "التنبيه نفسه مرتين: عيناك على المفاتيح، ثم بالترتيب الصحيح",
+   "caption_en": "The same alert twice: eyes on the keys, then in the right order",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.29,
+     "text": "يظهر تحذير الجهد المنخفض، فتبقى عيناك على المفاتيح: لا أحد يطير بالطائرة، فتميل وتنقص سرعتها.",
+     "text_en": "The low-voltage warning appears and your eyes stay on the keys: nobody is flying the airplane, so it banks and loses airspeed."
+    },
+    {
+     "at": 0.35,
+     "show": 0.47,
+     "text": "من جديد، بالترتيب: طِر أولاً. عيناك على الموقف، والجناحان مستويان، والقدرة معروفة.",
+     "text_en": "Again, in order: fly first. Eyes on the attitude, wings level, a known power setting."
+    },
+    {
+     "at": 0.48,
+     "show": 0.53,
+     "text": "ثم اقرأ التنبيه واعترف به بالمفتاح الذي يومض، وعد بنظرك إلى الموقف.",
+     "text_en": "Then read the alert, acknowledge it with the flashing key, and look back at the attitude."
+    },
+    {
+     "at": 0.62,
+     "show": 0.7,
+     "text": "أكّد بمؤشر ثانٍ: الجهد منخفض والتيار سالب، فالبطارية تُفرَّغ فعلاً.",
+     "text_en": "Confirm with a second indication: the voltage is low and the current is negative, so the battery really is discharging."
+    },
+    {
+     "at": 0.76,
+     "show": 0.865,
+     "text": "نفّذ قائمة POH بنداً بنداً، وبين البنود نظرة إلى الموقف.",
+     "text_en": "Carry out the POH checklist item by item, with a look at the attitude between items."
+    },
+    {
+     "at": 0.88,
+     "text": "ثم قرّر: تتجه إلى أقرب مطار مناسب، والطائرة تحت سيطرتك طوال الوقت.",
+     "text_en": "Then decide: you head for the nearest suitable airport, with the airplane under control the whole time."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "لا تطارد الشاشة",

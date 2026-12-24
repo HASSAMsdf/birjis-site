@@ -1,0 +1,26 @@
+// P037: everything fits in the cabin and still the aircraft is too heavy. On the real aircraft the people sit down, the bags go in, the tanks fill; under it the same loads lie end to end on one bar with the limit as a line.
+// Less fuel alone is not enough here, one passenger stays; the utility category has a lower line, no bags and nobody behind. An example load, drawn to one scale: nothing but the two limits is written.
+import { seg, alpha, z1, tags, line, disc, box, cross, tick } from "../draw.js";
+const parts = (W, H) => (W / H > 1.35 ? [[0, 0, W, H * 0.6], [0, H * 0.6, W, H * 0.4]] : [[0, 0, W, H * 0.57], [0, H * 0.57, W, H * 0.43]]), E = 0.652, M = 0.0667, UT = 0.8627;
+const S = (p) => { const u = seg(p, 0.83, 0.88), who = [0, 1, 2, 3].map((i) => seg(p, 0.17 + i * 0.025, 0.2 + i * 0.025)); who[3] *= 1 - seg(p, 0.65, 0.7); who[2] *= 1 - u; return { who, bags: 0.031 * seg(p, 0.27, 0.3) * (1 - u), fuel: 0.1247 * seg(p, 0.31, 0.38) - 0.0423 * seg(p, 0.55, 0.61) - 0.0118 * seg(p, 0.88, 0.91) }; };
+export default {
+  id: "weight_stack", kind: "model", dur: 24, three: "aircraft",
+  labels: { "الوزن الفارغ الأساسي": "Basic empty weight", "الأشخاص": "People", "الأمتعة": "Baggage", "الوقود": "Fuel", "الوزن الأقصى للإقلاع": "Maximum takeoff weight", "حد فئة المنفعة": "Utility category limit", "فوق الحد": "Over the limit", "ضمن الحد": "Within the limit", "بلا أمتعة": "No baggage", "مقعد خلفي خالٍ": "Rear seat empty" },
+  facts: ["weight.max_takeoff_landing", "weight.utility_takeoff"],
+  rect: (W, H) => parts(W, H)[0],
+  view: (p, C) => { const s = S(p); return { ghost: "rest", solid: ["seats_rails", "baggage_compartment", "fuel_tank"], glow: { ...(s.fuel > 0.01 ? { fuel_tank: C.fuel } : {}), ...(s.bags > 0.004 ? { baggage_compartment: C.sys } : {}) }, cam: { fit: ["spinner", "rudder", "main_wheel_tire"], dir: [0.08, 0.16, -1], k: 0.92, fov: 20 } }; },
+  over(g, W, H, p, C, env) {
+    const [A, B] = parts(W, H), z = z1(W, H), T = tags(g, W, H, C, env), s = S(p), q = env.at("seats_rails"), b = env.at("baggage_compartment"), k = Math.abs(b[0] - q[0]) / 0.94, ut = p > 0.8, lim = ut ? UT : 1;
+    const sit = (x, y, a) => { if (a < 0.02) return; g.save(); g.globalAlpha = Math.min(1, a * 1.5); y -= (1 - a) * 0.9 * k; const c = C.accent; line(g, [[x, y], [x + 0.03 * k, y - 0.5 * k]], c, 0.24 * k); line(g, [[x, y], [x - 0.4 * k, y - 0.04 * k], [x - 0.46 * k, y + 0.34 * k]], c, 0.14 * k); disc(g, x + 0.01 * k, y - 0.76 * k, 0.13 * k, c); g.restore(); };
+    const y0 = q[1] + 0.12 * k; [[1.62, 0], [0.72, 0], [0.86, -0.02], [1.76, -0.02]].forEach(([f, d], i) => sit(q[0] + (1.33 - f) * k, y0 + d * k, s.who[[0, 3, 2, 1][i]])); { const w = 0.95 * k, h = 0.26 * k, tx = q[0] - 0.38 * k - w / 2, ty = q[1] - 0.93 * k - h / 2, l = s.fuel / 0.1247; box(g, tx, ty, w, h, 3, "#0B0C0E", C.fuel, 1.6); if (l > 0.02) { g.fillStyle = C.fuel; g.fillRect(tx + 1.5, ty + h - 1.5 - (h - 3) * l, w - 3, (h - 3) * l); } }   // the tank in the wing, with its level
+    if (s.bags > 0.004) for (const [d, h] of [[-0.16, 0.34], [0.16, 0.26]]) box(g, b[0] + (d - 0.14) * k, b[1] + (0.24 - h) * k - (1 - s.bags / 0.031) * k, 0.28 * k, h * k, 2, C.sys, C.bg, 1.2);
+    // the bar: every load at one scale, and the limit
+    g.fillStyle = C.bg; g.fillRect(...B); line(g, [[0, B[1]], [W, B[1]]], C.line, 1.4); const m = 14 * z, bw = W - 2 * m, X = (v) => m + bw * v / 1.13, by = B[1] + B[3] * 0.33, bh = B[3] * 0.27, n = s.who.reduce((a, c) => a + c, 0), tot = E + n * M + s.bags + s.fuel, over = tot > lim;
+    box(g, m, by, bw, bh, 4, C.panel, C.line, 1.2); let v = 0; const put = (w, c, name, lead) => { if (w > 0.003) { box(g, X(v), by, X(v + w) - X(v), bh, 2, alpha(c, 0.75), C.bg, 1.2); if (name) T(name, (X(v) + X(v + w)) / 2, by + bh, { at: "b", d: lead || 5, lead: !!lead, c, bg: null }); } v += w; };
+    put(E, C.struct, "الوزن الفارغ الأساسي"); const v0 = v; s.who.forEach((a) => put(M * a, C.accent)); if (n > 0.9) T("الأشخاص", (X(v0) + X(v)) / 2, by + bh, { at: "b", d: 5, c: C.accent, bg: null }); const vb = v; put(s.bags, C.sys); const vf = v; put(s.fuel, C.fuel); if (s.fuel > 0.05 && (!ut || s.bags < 0.004)) T("الوقود", (X(vf) + X(v)) / 2, by + bh, { at: "b", d: ut ? 24 * z : 5, lead: ut, c: C.fuel, bg: null }); if (s.bags > 0.02) T("الأمتعة", (X(vb) + X(vf)) / 2, by + bh, { at: "b", d: 24 * z, lead: true, c: C.sys, bg: null });
+    if (over) { box(g, X(lim), by - 3, X(tot) - X(lim), bh + 6, 2, alpha(C.power, 0.55), C.power, 2.4); } const L = X(lim), c = over ? C.power : C.ink; line(g, [[L, by - 12 * z], [L, by + bh + 5]], c, 3); if (ut) line(g, [[X(1), by], [X(1), by + bh]], C.muted, 1.6, { dash: [4, 4] });
+    T(env.t(ut ? "حد فئة المنفعة" : "الوزن الأقصى للإقلاع") + "  " + env.fact(ut ? "weight.utility_takeoff" : "weight.max_takeoff_landing"), Math.min(L + 8 * z, W - 8), by - 19 * z, { raw: true, at: "l", d: 0, c, bg: null, w: 700 });
+    if (p > 0.4) { const vy = B[1] + B[3] - 15 * z, vx = m + 9 * z; (over ? cross : tick)(g, vx, vy, 8 * z, C); T(over ? "فوق الحد" : "ضمن الحد", vx, vy, { at: "r", d: 13 * z, c: over ? C.power : C.hyd, bg: null, w: 700 }); }
+    if (p > 0.89) { T("مقعد خلفي خالٍ", q[0] + 0.52 * k, q[1] + 0.5 * k, { at: "b", d: 0.5 * k, lead: true }); T("بلا أمتعة", b[0], b[1], { at: "tr", d: 0.95 * k, lead: true, c: C.sys }); }
+  },
+};
