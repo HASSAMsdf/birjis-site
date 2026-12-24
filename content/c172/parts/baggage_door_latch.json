@@ -1,0 +1,102 @@
+{
+ "id": "baggage_door_latch",
+ "no": 142,
+ "section": 1,
+ "group": "O",
+ "ata": "52",
+ "name_ar": "مزلاج باب الأمتعة وقفله",
+ "name_en": "Baggage door latch and lock",
+ "function_ar": "يمسك باب الأمتعة مغلقاً على إطاره، ويُقفل بالمفتاح حتى لا ينفتح الباب في الطيران.",
+ "function_en": "Holds the baggage door closed on its frame, and locks with the key so that the door does not open in flight.",
+ "description_ar": "مزلاج باب الأمتعة (Baggage door latch, ATA 52) قطعة صغيرة قرب الحافة الخلفية للباب. يرسمها المجسّم مقبضاً مسطحاً يدور وفي وسطه مكان المفتاح، وقد يختلف شكلها في طائرتك. لها عملان مختلفان لا يغني أحدهما عن الآخر: المزلاج يمسك الباب على إطاره، والقفل يمنع المزلاج من الدوران. الباب الذي أُغلق ولم يُقفل يبدو مثل المقفول تماماً، ولهذا تطلب قائمة الفحص الأمرين معاً: افحص واقفل بالمفتاح. وللمزلاج دور في الحمولة أيضاً: لوحات دليل المعلومات تجعله الحد بين منطقتي الأمتعة، ما أمامه وما خلفه، فتعرف من نظرة إلى الباب أين تقع الحقيبة. مثال من الساحة: أدار طالب المقبض فأحس بمقاومة، فظن أنه أُقفل ومضى. دفع المدرب الباب فانفتح: لسان المزلاج كان يضغط على حافة الإطار من الخارج ولم يدخل وراءها. اليد التي تدير لا تكفي، فالدفع بعد الإقفال هو الفحص الحقيقي.",
+ "description_en": "The baggage door latch (ATA 52) is a small part near the rear edge of the door. The model draws it as a flat handle that turns, with the key's place in its middle; it may look different on your airplane. It has two different jobs, and neither replaces the other: the latch holds the door on its frame, and the lock keeps the latch from turning. A door that is latched but not locked looks exactly like a locked one, and that is why the checklist asks for both: check it and lock it with the key. The latch also has a role in loading: the placards in the Information Manual make it the border between the two baggage areas, forward of it and aft of it, so one look at the door tells you where a bag lies. A ramp example: a student turned the handle, felt resistance, thought it was locked and walked on. The instructor pushed the door and it opened: the tongue of the latch was pressing on the edge of the frame from outside and had not gone in behind it. The hand that turns is not enough; the push after locking is the real check.",
+ "location_ar": "على باب الأمتعة في الجانب الأيسر من الجسم، قرب الحافة الخلفية للباب وتحت منتصف ارتفاعه.",
+ "location_en": "On the baggage door on the left side of the fuselage, near the rear edge of the door and below the middle of its height.",
+ "mesh_nodes": [
+  "baggage_door_latch"
+ ],
+ "camera": {
+  "pos": [
+   -1.25,
+   0.95,
+   -0.88
+  ],
+  "target": [
+   -1.32,
+   0.81,
+   -0.49
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.18
+ ],
+ "inspection_ar": [
+  "أدر المزلاج والباب مفتوح: لسانه يخرج ويعود كاملاً بلا تعثر ولا رخاوة في المقبض.",
+  "افحص لسان المزلاج والموضع الذي يمسكه من الإطار بحثاً عن التآكل والانثناء.",
+  "افحص مثبتات المزلاج على لوح الباب والجلد حولها بحثاً عن الارتخاء والشقوق.",
+  "جرّب القفل بالمفتاح: يدخل المفتاح ويدور بسهولة، والمزلاج لا يدور وهو مقفول."
+ ],
+ "inspection_en": [
+  "Turn the latch with the door open: its tongue goes out and back fully, with no catching and no slack in the handle.",
+  "Inspect the tongue of the latch, and the place on the frame that it holds, for wear and bending.",
+  "Inspect the latch's fasteners on the door panel, and the skin around them, for looseness and cracks.",
+  "Try the lock with the key: the key goes in and turns easily, and the latch does not turn while it is locked."
+ ],
+ "pilot_notes_ar": [
+  "أدر المزلاج، اقفل بالمفتاح، ثم ادفع الباب: ثلاث حركات بالترتيب نفسه كل مرة.",
+  "لا تترك المفتاح في القفل، وتأكد أنه معك قبل أن تصعد.",
+  "تذكّر أن المزلاج هو الحد بين منطقتي الأمتعة، ولكل منطقة حد وزن على اللوحة الإرشادية."
+ ],
+ "pilot_notes_en": [
+  "Turn the latch, lock it with the key, then push on the door: three movements in the same order every time.",
+  "Do not leave the key in the lock, and make sure you have it with you before you climb in.",
+  "Remember that the latch is the border between the two baggage areas, and each area has its own weight limit on the placard."
+ ],
+ "related": [
+  "baggage_door",
+  "baggage_compartment",
+  "door_handle_exterior"
+ ],
+ "lessons": [
+  "P018",
+  "P069",
+  "P037",
+  "E043"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 2 (placards)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (baggage compartment)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6 (figure 6-4)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1 (figure 1-1) and Section 4 (preflight inspection)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المزلاج: مقبض مسطح بجناحين على قاعدة مدورة ومكان المفتاح في وسطه، وطريقة عمله من الداخل: لسان يدخل وراء الإطار، وقفل يمنع المزلاج من الدوران.",
+   "reason": "رسم دليل المعلومات (figure 1-1) يبيّن جسماً مدوراً صغيراً بطرفين جانبيين فقط، والدليل يثبت القفل بالمفتاح؛ مكان المفتاح والآلية الداخلية يُطابقان مع صور الطائرة وكتالوج قطع الهيكل."
+  },
+  {
+   "claim_ar": "هل يفتح مفتاح التشغيل نفسه قفل باب الأمتعة.",
+   "reason": "دليل المعلومات يقول «بالمفتاح» ولا يحدد أي مفتاح، فلم يُكتب في النص."
+  }
+ ]
+}

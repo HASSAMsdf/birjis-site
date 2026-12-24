@@ -8,7 +8,7 @@ const D = Object.fromEntries(TV.values.map((v) => [v.id, v.value]));
 const d = (id) => { if (!(id in D)) throw new Error("c172 fuselage parts: no training value " + id); return D[id]; };   // the viewer gets only the rows named here (viewerValues in tools/legacy/c172_gen.mjs)
 
 export function fuselage(K) {
-  const { THREE, V, M, detail, pair, adopt, both, find, sectionAt, solid, outward, ringSoup, merge, sweep, lathe, at, lerp, clamp, steps, mx, HUB, FW, WS1, EX } = K;
+  const { THREE, V, M, detail, pair, adopt, both, find, sectionAt, solid, solids, outward, ringSoup, merge, sweep, lathe, cyl, box, at, lerp, clamp, steps, mx, HUB, FW, WS1, EX, HP, ZR, DOOR, SILL, RSW, RWX, skinP, skinN, onBody, wingPt } = K;
   const STEP = 1.5 * d("cowl.fastener_pitch");   // a little wider than the row painted on the skin (detail.js), so that each fastener is a piece of its own to look at
   const boxOf = (n) => new THREE.Box3().setFromObject(find(n)), CF = mx(0) - boxOf("cowling_baffling_mesh").max.x, FX = CF + 0.066;   // the cowl's front face; the joint behind its nose cap
 
@@ -102,4 +102,70 @@ export function fuselage(K) {
       return { mid: [lerp(A[0], B[0], 0.45), lerp(A[1], B[1], 0.45), lerp(A[2], B[2], 0.45)], n: nA, r: [off(A, nA, -0.004), off(A, nA, 0.0035), off(B, nP, 0.0085), off(C, nC, 0.0035), off(C, nC, -0.004), off(B, nP, -0.004)] }; });
     const rivet = lathe([[0.005, 0], [0.0035, 0.0022], [0, 0.003]], 8, "y"), heads = rings.filter((_, i) => i % 3 === 2 && i < N - 1).map(({ mid, n }) => rivet.clone().applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), n)).setPosition(...off(mid, n, 0.0055))));
     detail("windshield_retainer", "windshield", [[solid(outward(ringSoup(rings.map((q) => q.r))), 25), M.plate], [merge(heads), M.metal]], { system: "cabin", explode: [0.2, 0.15, 0], look: [0.9, 0.7, 0.8] }); }
+
+  // ===================== the doors and the windows. The three window meshes are the model's own (always drawn, as before): both sides of a pair are one mesh, so they come out together to the right, as the two doors do
+  adopt("door_window", "cabin_door", ["door_windows"], { system: "cabin", explode: [0, 0, 0.3], always: true, look: [-0.62, 0.12, 1] });   // from behind the strut
+  adopt("rear_side_window", "fuselage", ["cabin_windows"], { system: "cabin", explode: [0, 0, 0.35], always: true, look: [-0.35, 0.15, 1] });
+  adopt("rear_window", "fuselage", ["rear_window_glass"], { system: "cabin", explode: [-0.25, 0.3, 0], always: true, look: [-1, 0.75, 0.55] });
+  // the strip down the middle of the rear window (information manual, figure 1-1, from above): it is joined to the body's own skin, so it costs no drawing of its own and stays behind when the glass comes out
+  { const w = 0.03, skin = find("fuselage_mesh"), rings = steps(RSW[1] - 0.095, RWX[1] - 0.035, 6).map((X) => { const S = sectionAt(X), y = (z) => S.wy + (S.top - S.wy) * (1 - (z / S.hw) ** S.et) ** (1 / S.et);
+      return [[-w, -0.012], [-w, 0.003], [0, 0.005], [w, 0.003], [w, -0.012]].map(([z, k]) => [S.x, y(Math.abs(z)) + k, z]); });
+    skin.geometry = merge([skin.geometry, solid(outward(ringSoup(rings)), 40)]); }
+
+  // ---- small shapes on the side of the body: x forward and u up from a point of the skin (data X, height H, side s), drawn flat and laid on the skin there
+  const DOORS = ["cabin_door", "cabin_door"], rr = (w, h, r, n = 3) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([a, b], q) => steps(0, 1, n).map((k) => { const g = (q + k) * HP; return [a * (w / 2 - r) + r * Math.cos(g), b * (h / 2 - r) + r * Math.sin(g)]; }));
+  const slab = (pts, t0, t1, s, x = 0, u = 0, cut = 0) => solid(outward(ringSoup([[t0, 0], [t1 - cut, 0], ...(cut ? [[t1, cut]] : [])].map(([t, c]) => pts.map(([p, q]) => { const l = Math.hypot(p, q) || 1, k = (l - c) / l; return [x + p * k, t, -s * (u + q * k)]; })))), 35);
+  const stud = at(new THREE.ConeGeometry(0.0044, 0.0022, 8, 1, true), 0, 0.001, 0), studs = (pts, t, s) => pts.map(([x, u]) => at(stud, x, t, -s * u)), upright = (r, h, x, t, u, s, n = 10) => at(cyl(r, r, h, n), x, t, -s * u, HP, 0, 0);
+
+  // ===== the door's hinges: an upper and a lower one on its front edge, one leaf screwed to the body, one to the door, the knuckles between them on one pin
+  const hingeD = (s) => { const W = 0.074, w = W / 3, y = 0.006, each = (f) => merge([SILL - 0.075, lerp(DOOR[2], DOOR[3], 0.17)].map((H) => onBody(merge(f()), DOOR[0], H, s)));
+    return [[each(() => [1, -1].map((k) => slab(rr(0.046, W, 0.008, 2), -0.003, 0.0028, s, k * 0.029))), M.plate], [each(() => [...studs([-1, 1].flatMap((k) => [-1, 1].flatMap((q) => [[k * 0.022, q * 0.025], [k * 0.041, q * 0.025]])), 0.0028, s),
+      ...[-1, 0, 1].flatMap((k) => [upright(0.0068, w - 0.0025, 0, y, k * w, s, 8), at(box(0.012, 0.0042, w - 0.0035), (k ? 1 : -1) * 0.007, 0.0033, -s * k * w)]), upright(0.0033, W + 0.012, 0, y, 0, s, 6), upright(0.0055, 0.004, 0, y, W / 2 + 0.006, s, 8)]), M.metal]]; };
+  pair("door_hinge", DOORS, hingeD, { system: "cabin", explode: [0.1, 0, 0.2], look: [0.75, 0.25, 1] });
+
+  // ===== the outside handle: just below the window's sill, near the door's rear edge (information manual, figures 1-1 and 6-4). A lever that lies flush in its recess, held at its
+  // rear end; in front of it the pocket for the fingers that take its front edge
+  const handleD = (s) => { const X = DOOR[1] - 0.2, H = SILL - 0.068, sect = (x, h, y0, y1) => rr(1, 1, 0.3, 2).map(([a, b]) => [x, lerp(y0, y1, b + 0.5), -s * a * h]);
+    const lever = solid(outward(ringSoup([sect(-0.076, 0.026, 0.001, 0.006), sect(-0.07, 0.033, 0.001, 0.009), sect(0.02, 0.036, 0.001, 0.0095), sect(0.054, 0.039, 0.003, 0.0115), sect(0.064, 0.04, 0.0065, 0.0125), sect(0.067, 0.036, 0.008, 0.0115)])), 40);
+    const frame = (w, h, r, b, x) => { const O = rr(w, h, r), I = rr(w - 2 * b, h - 2 * b, Math.max(0.003, r - b)), ring = (P, t) => P.map(([p, q]) => [x + p, t, -s * q]); return solid(outward(ringSoup([ring(O, -0.003), ring(O, 0.003), ring(I, 0.003), ring(I, -0.003), ring(O, -0.003)], false, false)), 35); };
+    const put = (g) => onBody(g, X, H, s); return [[put(merge([lever, frame(0.186, 0.056, 0.01, 0.005, 0.006), upright(0.0045, 0.044, -0.071, 0.0045, 0, s, 10)])), M.metal], [put(slab(rr(0.178, 0.048, 0.007), -0.002, 0.0012, s, 0.006)), M.dark]]; };
+  pair("door_handle_exterior", DOORS, handleD, { system: "cabin", explode: [0, 0, 0.2], look: [0.25, 0.3, 1] });
+
+  // ===== the stop that ends the door's opening: on the inside, between the front door post and the door's front edge: a bracket with a clevis pin on the post, an arm with its end bent back, a guide on the door and a spring on the arm
+  const stopD = (s) => { const H = lerp(DOOR[2], SILL, 0.5), X = DOOR[0], z = (dx, t) => [mx(X + dx), H, s * (Math.abs(skinP(X + dx, H, s)[2]) - t)], bar = (a, b, h, t) => { const p = z(a[0], a[1]), q = z(b[0], b[1]), l = Math.hypot(p[0] - q[0], p[2] - q[2]); return at(box(l, h, t), (p[0] + q[0]) / 2, H, (p[2] + q[2]) / 2, 0, Math.atan2(-(q[2] - p[2]), q[0] - p[0]), 0); };
+    const P = [[-0.05, 0.05], [0.045, 0.047], [0.2, 0.047], [0.212, 0.056], [0.2, 0.066], [0.182, 0.064]], arm = P.slice(1).map((q, i) => bar(P[i], q, 0.02, 0.0035)), pin = z(-0.05, 0.05), lug = (k) => at(box(0.028, 0.003, 0.037), pin[0], H + k * 0.014, pin[2] + s * 0.0095);
+    const post = at(box(0.034, 0.05, 0.004), pin[0], H, s * (Math.abs(pin[2]) + 0.0285)), g0 = z(0.075, 0.03), g1 = z(0.075, 0.047), guide = [at(box(0.026, 0.058, 0.004), g0[0], H, g0[2] + s * 0.0085), ...[1, -1].map((k) => at(box(0.026, 0.004, 0.036), g1[0], H + k * 0.0145, g1[2] + s * 0.006)), at(box(0.026, 0.033, 0.004), g1[0], H, g1[2] - s * 0.012)];
+    const coil = Array.from({ length: 43 }, (_, i) => { const a = (i / 7) * 2 * Math.PI, c = z(0.1 + (i / 42) * 0.085, 0.047); return [c[0], H + 0.0155 * Math.cos(a), c[2] + 0.0085 * Math.sin(a)]; });
+    return [[merge([...arm, lug(1), lug(-1), post, ...guide, at(cyl(0.004, 0.004, 0.042, 10), pin[0], H, pin[2]), at(cyl(0.0068, 0.0068, 0.004, 10), pin[0], H + 0.021, pin[2])]), M.metal], [sweep(coil, [0.0016, 0.0016], [0, 0, 1], 4), M.dark]]; };
+  pair("door_stop", DOORS, stopD, { system: "cabin", internal: true, explode: [0, 0.1, -0.25], look: [-0.35, 0.33, -1] });
+
+  // ===== the door's seal: a rubber strip all round the door's edge: a bulb in the gap between the door and its frame (a line from outside) and a flat lip behind the door's edge, seen when it comes out
+  const sealD = (s) => { const R = 0.03, [x0, x1, h0, h1] = DOOR, c = (x, h, q) => steps(0, 1, 3).map((k) => { const g = (q + k) * HP; return [x + R * Math.cos(g), h + R * Math.sin(g)]; });
+    const way = [...c(x1 - R, h1 - R, 0), ...c(x0 + R, h1 - R, 1), ...steps(h1 - R, h0 + R, 9).slice(1, -1).map((h) => [x0, h]), ...c(x0 + R, h0 + R, 2), ...c(x1 - R, h0 + R, 3), ...steps(h0 + R, h1 - R, 9).slice(1, -1).map((h) => [x1, h])], n = way.length;
+    const rings = way.map(([X, H], i) => { const a = skinP(...way[(i + n - 1) % n], s), b = skinP(...way[(i + 1) % n], s), p = skinP(X, H, s), m = V(...skinN(X, H, s)), t = sub(b, a).normalize(), w = new THREE.Vector3().crossVectors(t, m).normalize();
+      return [[-0.026, -0.016], [-0.026, -0.0125], [-0.0085, -0.011], [-0.0075, 0.0015], [0, 0.0052], [0.0075, 0.0015], [0.0085, -0.011], [0.004, -0.016]].map(([q, k]) => [0, 1, 2].map((j) => p[j] - s * w.getComponent(j) * q + m.getComponent(j) * k)); });
+    return solid(outward(ringSoup([...rings, rings[0]], false, false)), 50); };
+  pair("door_seal", DOORS, (s) => [[sealD(s), M.rubber]], { system: "cabin", explode: [0, 0, 0.28], look: [-0.62, 0.12, 1] });
+
+  // ===== the baggage door on the left side: a panel that lies on the skin and carries the paint's two lines across it, two short hinges on its front edge. It hangs on the body (the compartment inside is drawn only in the X-ray)
+  const BD = d("baggage_door.box"), bL = -1; { const [x0, x1, h0, h1] = BD, G = 0.004, R = 0.035, a0 = x0 + G, a1 = x1 - G, b0 = h0 + G, b1 = h1 - G, P = find("side_stripe").geometry.attributes.position, S = new Map();
+    for (let i = 0; i < P.count; i++) if (P.getZ(i) < 0) { const X = Math.round((mx(0) - P.getX(i)) * 1e4) / 1e4, e = S.get(X) || S.set(X, [9, -9]).get(X); e[0] = Math.min(e[0], P.getY(i)); e[1] = Math.max(e[1], P.getY(i)); }
+    const SK = [...S.keys()].sort((p, q) => p - q), line = (X, k) => { const i = Math.max(1, SK.findIndex((x) => x >= X)); return lerp(S.get(SK[i - 1])[k], S.get(SK[i])[k], (X - SK[i - 1]) / (SK[i] - SK[i - 1])); };
+    const arc = [0, 0.12, 0.4, 1].map((k) => k * R), Xs = [...arc.map((k) => a0 + k), ...steps(a0 + R, a1 - R, 4).slice(1, -1), ...arc.map((k) => a1 - k).reverse()], bite = (X) => { const e = R - Math.min(X - a0, a1 - X); return e > 0 ? R - Math.sqrt(Math.max(0, R * R - e * e)) : 0; };
+    const col = Xs.map((X) => { const lo = b0 + bite(X), hi = b1 - bite(X), m0 = line(X, 0), m1 = line(X, 1); return [lo, lerp(lo, m0, 0.5), m0, lerp(m0, m1, 0.5), m1, ...steps(m1, hi, 6).slice(1)]; }), J = col[0].length - 1, zone = (j) => (j < 2 ? 0 : j < 4 ? 1 : 2);
+    const on = (i, j, t) => off(skinP(Xs[i], col[i][j], bL), V(...skinN(Xs[i], col[i][j], bL)), t), T = [[], [], []], t1 = 0.006, t0 = -0.012;
+    for (let i = 0; i < Xs.length - 1; i++) for (let j = 0; j < J; j++) { const C = [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]], o = C.map(([p, q]) => on(p, q, t1)), u = C.map(([p, q]) => on(p, q, t0)), O = T[zone(j)]; quad(O, o[0], o[3], o[2], o[1]); quad(T[2], u[0], u[1], u[2], u[3]);   // the inner face (u) carries no paint lines
+      for (const [k, edge] of [[0, i === 0], [1, j === J - 1], [2, i === Xs.length - 2], [3, j === 0]]) if (edge) { const m = (k + 1) % 4; quad(O, o[k], o[m], u[m], u[k]); } }
+    const zones = solids(T, 35), M3 = [M.stripe2, M.stripe, M.plate], knuckle = [0.2, 0.82].flatMap((k) => [-1, 0, 1].map((q) => upright(0.0062, 0.021, 0, 0.0055, q * 0.023, bL, 10)).concat(upright(0.003, 0.078, 0, 0.0055, 0, bL, 6)).map((g) => onBody(g, x0 - 0.001, lerp(h0, h1, k), bL)));
+    detail("baggage_door", "fuselage", [...zones.map((g, i) => [g, M3[i]]), [merge(knuckle), M.metal]], { system: "cabin", explode: [0, 0, -0.32], look: [-0.25, 0.2, -1] }); }
+
+  // ===== its latch: near the rear edge, a little below the middle (the same two figures): a turning handle with two wings on a round base, the key's slot in its middle. It is on the door and goes with it
+  { const put = (g) => onBody(g, BD[1] - 0.088, lerp(BD[3], BD[2], 0.64), bL, 0.0055), wing = (k) => slab(rr(0.036, 0.0165, 0.005), 0.003, 0.0085, bL, k * 0.029, 0, 0.0015);
+    detail("baggage_door_latch", "baggage_door", [[put(merge([lathe([[0.0245, -0.001], [0.0245, 0.0025], [0.0225, 0.004], [0, 0.004]], 24, "y"), wing(1), wing(-1), lathe([[0.0155, 0.002], [0.0155, 0.0105], [0.0135, 0.0125], [0, 0.0125]], 20, "y")])), M.metal], [put(merge([slab(rr(0.0022, 0.0125, 0.001, 1), 0.0126, 0.0131, bL), slab(rr(0.005, 0.005, 0.0024, 2), 0.0126, 0.0131, bL)])), M.dark]], { system: "cabin", explode: [0, 0, -0.18], look: [0.2, 0.35, -1] }); }
+
+  // ===== the two communication antennas on the cabin's top: the model's own mesh, put where the 172S has them: level with the rear edge of the doors (the arm in the equipment list, section 6) and out near the
+  // edges of the roof, one on each side (figure 1-1): a small rounded base, longer to the rear, and a thin whip that leans to the rear
+  { const X = DOOR[1] - 0.1, h = d("antenna.com_height"), com = (s) => { const z = s * (ZR - 0.085); let u = 0.5; for (let i = 0; i < 6; i++) u += (wingPt(z, u, 1)[0] - mx(X)) / (wingPt(z, 0)[0] - wingPt(z, 1)[0]); const b = wingPt(z, u, 1), foot = (y, k) => steps(0, 1, 16).slice(1).map((q) => { const g = q * 2 * Math.PI, c = Math.cos(g); return [b[0] + (c > 0 ? 0.042 : 0.07) * c * k, b[1] + y, z + 0.033 * Math.sin(g) * k]; });
+      return merge([solid(outward(ringSoup([foot(-0.014, 1), foot(0.003, 1), foot(0.013, 0.84), foot(0.02, 0.5)])), 50), sweep([[b[0] + 0.012, b[1] + 0.012, z], [b[0] - 0.012, b[1] + 0.036, z], [b[0] - 0.95 * h, b[1] + h, z]], (k) => [lerp(0.0062, 0.0026, k), lerp(0.0062, 0.0026, k)], [0, 0, 1], 8)]); };
+    find("antennas_top").geometry = both(com); adopt("com_antenna", "wing_skin", ["antennas_top"], { system: "electrical", explode: [-0.05, 0.25, 0], always: true, look: [-0.35, 0.45, 1] }); }
 }
