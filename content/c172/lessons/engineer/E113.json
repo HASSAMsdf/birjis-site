@@ -110,8 +110,8 @@
    "type": "text",
    "heading": "من المساحة إلى الحجم: إزاحة المكابس",
    "heading_en": "From area to volume: piston displacement",
-   "text": "ارفع أي مساحة مسافة معينة فتمسح حجماً. حجم الصندوق: الطول في العرض في الارتفاع. وحجم الأسطوانة: مساحة دائرتها في ارتفاعها.\n\nالمكبس يفعل هذا في كل شوط. مساحته تأتي من القطر الداخلي للأسطوانة (Bore)، والمسافة هي الشوط (Stroke). إزاحة المكابس (Piston displacement) هي مساحة المكبس في الشوط في عدد الأسطوانات. مثال الكتاب: قطر {{fact:ex.bore}} وشوط {{fact:ex.stroke}} يعطيان {{fact:ex.disp_cylinder}} لكل أسطوانة. أما محرك 172S فإزاحته الكلية {{fact:engine.displacement}} في أربع أسطوانات، ومنها جاء العدد في اسم طرازه، كما في الدرس E063.",
-   "text_en": "Raise any area through a distance and it sweeps out a volume. The volume of a box: length times width times height. The volume of a cylinder: the area of its circle times its height.\n\nA piston does this on every stroke. Its area comes from the inside diameter of the cylinder, the bore, and the distance is the stroke. Piston displacement is the piston area times the stroke times the number of cylinders. The handbook's example: a bore of {{fact:ex.bore}} and a stroke of {{fact:ex.stroke}} give {{fact:ex.disp_cylinder}} for each cylinder. The 172S engine has a total displacement of {{fact:engine.displacement}} in four cylinders, and that is where the number in its model name comes from, as in lesson E063."
+   "text": "ارفع أي مساحة مسافة معينة فتمسح حجماً. حجم الصندوق: الطول في العرض في الارتفاع. وحجم الأسطوانة: مساحة دائرتها في ارتفاعها.\n\nالمكبس يفعل هذا في كل شوط. مساحته تأتي من القطر الداخلي للأسطوانة (Bore)، والمسافة هي الشوط (Stroke). إزاحة المكابس (Piston displacement) هي مساحة المكبس في الشوط في عدد الأسطوانات. مثال الكتاب: قطر {{fact:ex.bore}} وشوط {{fact:ex.stroke}} يعطيان {{fact:ex.disp_cylinder}} لكل أسطوانة. أما محرك 172S فإزاحته الكلية {{fact:engine.displacement}} في أربع أسطوانات. ومن هذه الإزاحة جاء العدد 360 في اسم طرازه، كما في الدرس E063.",
+   "text_en": "Raise any area through a distance and it sweeps out a volume. The volume of a box: length times width times height. The volume of a cylinder: the area of its circle times its height.\n\nA piston does this on every stroke. Its area comes from the inside diameter of the cylinder, the bore, and the distance is the stroke. Piston displacement is the piston area times the stroke times the number of cylinders. The handbook's example: a bore of {{fact:ex.bore}} and a stroke of {{fact:ex.stroke}} give {{fact:ex.disp_cylinder}} for each cylinder. The 172S engine has a total displacement of {{fact:engine.displacement}} in four cylinders. That displacement is where the number 360 in its model name comes from, as in lesson E063."
   },
   {
    "type": "text",
@@ -125,7 +125,7 @@
    "tone": "tip",
    "title": "الوحدة تراقب حسابك",
    "title_en": "The unit watches over your calculation",
-   "text": "اكتب الوحدة مع كل عدد. إنش في إنش يعطي إنشاً مربعاً، وإنش مربع في إنش يعطي إنشاً مكعباً. إذا خرج جواب المساحة بإنش واحد أو بإنش مكعب، فقد أخطأت في خطوة.",
+   "text": "اكتب الوحدة مع كل عدد. إنش في إنش يعطي إنشاً مربعاً، وإنش مربع في إنش يعطي إنشاً مكعباً. إذا خرج جواب المساحة بالإنش وحده بلا تربيع، أو بالإنش المكعب، فقد أخطأت في خطوة.",
    "text_en": "Write the unit with every number. Inch times inch gives square inch, and square inch times inch gives cubic inch. If the answer for an area comes out in plain inches or in cubic inches, one of your steps is wrong."
   },
   {
@@ -181,7 +181,7 @@
    "q_ar": "تضاعف قطر أنبوب. ماذا يحدث لمساحة مقطعه الدائري؟",
    "q_en": "The diameter of a pipe doubles. What happens to the area of its circular section?",
    "choices_ar": [
-    "تتضاعف مرتين",
+    "تصير مثليها",
     "تصير ثمانية أمثالها",
     "لا تتغير",
     "تصير أربعة أمثالها"
@@ -286,10 +286,6 @@
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {
-   "claim_ar": "مساحة جناح سيسنا 172S وباعه.",
-   "reason": "dim.wing_area and dim.wingspan (facts.d/flight.json) are needs_review: read on the three-view drawing of the Information Manual. Check done: maximum weight divided by this area gives the manual's own wing loading."
-  },
   {
    "claim_ar": "أبعاد لوح الأرضية ومساحته في مثال المستطيل.",
    "reason": "ex.panel_length, ex.panel_width, ex.panel_area (facts.d/E113.json): the worked example of FAA-H-8083-30B p. 3-18; arithmetic checked."

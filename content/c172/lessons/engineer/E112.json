@@ -30,7 +30,7 @@
    "type": "text",
    "heading": "لماذا نقارن بالقسمة؟",
    "heading_en": "Why compare by dividing?",
-   "text": "يحمل خزانا سيسنا 172S {{fact:fuel.total}} من الوقود، والقابل للاستعمال منها {{fact:fuel.usable}}. يبقى إذن {{fact:fuel.unusable}} لا تصل إلى المحرك بصورة مضمونة. هل هذا الفرق كبير أم صغير؟ الرقم وحده لا يجيب. تجيب المقارنة بالكل، والمقارنة بالقسمة اسمها النسبة (Ratio).\n\nبهذه الفكرة نفسها تعرف سرعة ترس من سرعة ترس آخر، ووقود رحلة طويلة من وقود رحلة قصيرة، وكم بقي من بطانة مكبح بالقياس إلى سماكتها وهي جديدة.",
+   "text": "يحمل خزانا سيسنا 172S {{fact:fuel.total}} من الوقود، والقابل للاستعمال منها {{fact:fuel.usable}}. يبقى إذن {{fact:fuel.unusable}} لا تصل إلى المحرك بصورة مضمونة. هل هذا الفرق كبير أم صغير؟ الرقم وحده لا يجيب. تجيب المقارنة بالكل، والمقارنة بالقسمة اسمها النسبة (Ratio).\n\nبهذه الفكرة نفسها تعرف سرعة ترس من سرعة ترس آخر، ووقود رحلة طويلة من وقود رحلة قصيرة، وكم بقي من بطانة المكبح بالقياس إلى سماكتها وهي جديدة.",
    "text_en": "The two tanks of a Cessna 172S hold {{fact:fuel.total}} of fuel, of which {{fact:fuel.usable}} is usable. That leaves {{fact:fuel.unusable}} that is not sure to reach the engine. Is that difference large or small? The number alone does not answer. A comparison with the whole does, and a comparison by division is called a ratio.\n\nWith the same idea you find the speed of one gear from the speed of another, the fuel for a long trip from the fuel for a short one, and how much of a brake lining is left compared with its thickness when new."
   },
   {
@@ -44,8 +44,8 @@
    "type": "text",
    "heading": "ترسان: الأسنان تتعاكس مع السرعة",
    "heading_en": "Two gears: teeth and speed are inverse",
-   "text": "نسبة التروس (Gear ratio) هي نسبة عدد أسنان ترسين متعشقين. وعند نقطة التماس تمر الأسنان من الترسين بالعدد نفسه، سناً مقابل سن. فالترس الذي أسنانه أقل يكمل دورته أسرع. لذلك تكون نسبة السرعات مقلوب نسبة الأسنان.\n\nالمثال داخل محرك طائرتك. في المحركات ذات الأسطوانات المتقابلة، ومنها محرك 172S، يدير ترس على عمود المرفق ترساً على عمود الكامات (Camshaft). ترس الكامات ضعف ترس المرفق، فعمود الكامات يدور دائماً بنصف سرعة عمود المرفق. وهذا ما يحتاجه المحرك رباعي الأشواط: يُفتح كل صمام مرة واحدة كل دورتين من عمود المرفق. وما تكسبه التروس من عزم موضوع الدرس E104.",
-   "text_en": "The gear ratio is the ratio of the numbers of teeth of two meshed gears. At the point of contact the teeth of both gears pass in equal numbers, tooth for tooth. So the gear with fewer teeth finishes its turn sooner. That is why the speed ratio is the inverse of the teeth ratio.\n\nThe example is inside your aircraft's engine. In opposed-cylinder engines, and the 172S engine is one, a gear on the crankshaft drives a gear on the camshaft. The cam gear is twice the size of the crankshaft gear, so the camshaft always turns at half the speed of the crankshaft. That is what a four-stroke engine needs: each valve opens once for every two turns of the crankshaft. What gears gain in torque is the subject of lesson E104."
+   "text": "نسبة التروس (Gear ratio) هي نسبة عدد أسنان ترسين متعشقين. وعند نقطة التماس تمر الأسنان من الترسين بالعدد نفسه، سناً مقابل سن. فالترس الذي أسنانه أقل يكمل دورته أسرع. لذلك تكون نسبة السرعات مقلوب نسبة الأسنان.\n\nالمثال داخل محرك طائرتك. في المحرك ذي الأسطوانات المتقابلة، مثل محرك 172S، ينقل عمود المرفق دورانه بالتروس إلى عمود الكامات (Camshaft). وفي رسم كتاب محرك الطائرة ترس الكامات ضعف ترس المرفق، فيدور عمود الكامات بنصف سرعة عمود المرفق. وقد يضع الصانع ترساً وسيطاً بينهما، فتبقى النسبة نفسها. وهذا ما يحتاجه المحرك رباعي الأشواط: يُفتح كل صمام مرة واحدة كل دورتين من عمود المرفق. وما تكسبه التروس من عزم موضوع الدرس E104.",
+   "text_en": "The gear ratio is the ratio of the numbers of teeth of two meshed gears. At the point of contact the teeth of both gears pass in equal numbers, tooth for tooth. So the gear with fewer teeth finishes its turn sooner. That is why the speed ratio is the inverse of the teeth ratio.\n\nThe example is inside your aircraft's engine. In an opposed-cylinder engine, such as the engine of the 172S, the crankshaft passes its turning to the camshaft through gears. In the drawing of the Powerplant handbook the cam gear is twice the size of the crankshaft gear, so the camshaft turns at half the speed of the crankshaft. A maker may put an intermediate gear between the two; the ratio stays the same. That is what a four-stroke engine needs: each valve opens once for every two turns of the crankshaft. What gears gain in torque is the subject of lesson E104."
   },
   {
    "type": "motion",
@@ -100,7 +100,7 @@
    "type": "text",
    "heading": "التناسب: نسبتان متساويتان",
    "heading_en": "A proportion: two equal ratios",
-   "text": "إذا تساوت نسبتان سُمّي ذلك تناسباً (Proportion). خذ خزاناً واحداً من 172S: القابل للاستعمال منه {{fact:fuel.usable_per_tank}} من أصل {{fact:fuel.per_tank}}. وفي الخزانين معاً {{fact:fuel.usable}} من أصل {{fact:fuel.total}}. النسبة نفسها، لأن الكميتين تضاعفتا معاً.\n\nوفي كل تناسب يتساوى حاصلا الضرب المتقاطع. فإذا عرفت ثلاثة أعداد عرفت الرابع: اضرب العددين المعلومين المتقابلين على القطر، ثم اقسم على الثالث. مثال كتاب الفني العام: طائرة قطعت {{fact:ex.trip_short}} واستهلكت {{fact:ex.trip_short_fuel}}. كم تحتاج لتقطع {{fact:ex.trip_long}}؟ المسافة أكبر مرتين ونصفاً، فالوقود أكبر مرتين ونصفاً: {{fact:ex.trip_long_fuel}}.",
+   "text": "إذا تساوت نسبتان سُمّي ذلك تناسباً (Proportion). خذ خزاناً واحداً من 172S: القابل للاستعمال منه {{fact:fuel.usable_per_tank}} من أصل {{fact:fuel.per_tank}}. وفي الخزانين معاً {{fact:fuel.usable}} من أصل {{fact:fuel.total}}. النسبة نفسها، لأن الكميتين تضاعفتا معاً.\n\nوفي كل تناسب يتساوى حاصلا الضرب المتقاطع. فإذا عرفت ثلاثة أعداد عرفت الرابع: اضرب العددين المعلومين المتقابلين على القطر، ثم اقسم على الثالث. مثال كتاب الفني العام: طائرة قطعت {{fact:ex.trip_short}} واستهلكت {{fact:ex.trip_short_fuel}}. كم تحتاج لتقطع {{fact:ex.trip_long}}؟ المسافة الطويلة تساوي القصيرة مضروبة في اثنين ونصف، فاضرب الوقود في اثنين ونصف أيضاً: {{fact:ex.trip_long_fuel}}.",
    "text_en": "When two ratios are equal, that is called a proportion. Take one tank of the 172S: {{fact:fuel.usable_per_tank}} of it is usable out of {{fact:fuel.per_tank}}. In both tanks together it is {{fact:fuel.usable}} out of {{fact:fuel.total}}. The ratio is the same, because both quantities doubled together.\n\nIn every proportion the two cross products are equal. So if you know three of the numbers, you know the fourth: multiply the two known numbers that face each other along the diagonal, then divide by the third. The General handbook's example: an airplane flew {{fact:ex.trip_short}} and used {{fact:ex.trip_short_fuel}}. How much does it need for {{fact:ex.trip_long}}? The distance is two and a half times as long, so the fuel is two and a half times as much: {{fact:ex.trip_long_fuel}}."
   },
   {
@@ -297,6 +297,10 @@
   {
    "claim_ar": "مسافتا الرحلتين والوقود المستهلك في مثال التناسب.",
    "reason": "ex.trip_short, ex.trip_short_fuel, ex.trip_long, ex.trip_long_fuel (facts.d/E112.json): the worked example of FAA-H-8083-30B p. 3-8 and 3-10; arithmetic checked (750 × 24 ÷ 300 = 60)."
+  },
+  {
+   "claim_ar": "طريقة وصل التروس بين عمود المرفق وعمود الكامات في محرك 172S: مباشرة أم بترس وسيط.",
+   "reason": "FAA-H-8083-32B p. 1-20 and Figure 1-28 show a direct mesh on opposed engines in general and always half speed. Whether this engine model has an intermediate (idler) gear was not confirmed at the maker's parts catalogue; the lesson claims only the half speed."
   }
  ],
  "reviewed_by": null,

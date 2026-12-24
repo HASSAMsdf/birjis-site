@@ -108,7 +108,7 @@
    "tone": "tip",
    "title": "قدّر قبل أن تحسب",
    "title_en": "Estimate before you calculate",
-   "text": "الكسر 5/16 أكبر من ربع وأصغر من نصف، فلا بد أن يقع العشري بين 0.25 و0.5. إذا أعطتك الحاسبة رقماً خارج هذا المدى فقد ضغطت العددين بالترتيب المعكوس.",
+   "text": "الكسر 5/16 أكبر من ربع وأصغر من نصف، فلا بد أن يقع العشري بين 0.25 و0.5. إذا أعطتك الحاسبة رقماً خارج هذا المدى فالأغلب أنك أدخلت العددين بالترتيب المعكوس.",
    "text_en": "The fraction 5/16 is more than a quarter and less than a half, so its decimal must lie between 0.25 and 0.5. If the calculator gives you a number outside that range, you entered the two numbers in the wrong order."
   },
   {
@@ -284,10 +284,6 @@
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {
-   "claim_ar": "خلوص المروحة عن الأرض في رسم أبعاد سيسنا 172S.",
-   "reason": "dim.prop_ground_clearance (facts.d/flight.json) is needs_review: read on the three-view drawing of the Information Manual, where it is printed as a fraction."
-  },
   {
    "claim_ar": "أبعاد مثال البرغي وناتج الطرح.",
    "reason": "ex.bolt_shank, ex.bolt_thread, ex.bolt_grip (facts.d/E111.json): the worked example of FAA-H-8083-30B p. 3-4; arithmetic checked."

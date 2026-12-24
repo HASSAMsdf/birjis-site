@@ -31,8 +31,8 @@
    "type": "text",
    "heading": "الطائرة أمريكية والمضخة باللتر",
    "heading_en": "The aircraft is American and the pump is in liters",
-   "text": "كل وثائق سيسنا 172S بالنظام الأمريكي: الوقود بالغالون، والوزن بالرطل، والأبعاد بالإنش. لكن مضخة الوقود في مطارك قد تعدّ باللتر، والميزان بالكيلوغرام، والمسطرة بالمليمتر. فلا بد من التحويل، وخطأ واحد فيه يعني خزانين لا يكفيان الرحلة أو طائرة أثقل مما حسبت.\n\nالخبر الجيد أن التحويل ليس حفظاً. هو ضرب في كسر واحد، والوحدات نفسها تخبرك هل وضعته في الاتجاه الصحيح.",
-   "text_en": "All the documents of the Cessna 172S use the US system: fuel in gallons, weight in pounds, dimensions in inches. But the fuel pump at your airport may count in liters, the scale in kilograms and the rule in millimeters. So you must convert, and one mistake means tanks that are not enough for the trip, or an aircraft heavier than you worked out.\n\nThe good news is that converting is not memorizing. It is multiplying by one fraction, and the units themselves tell you whether you put it the right way round."
+   "text": "دليل سيسنا 172S يكتب بالنظام الأمريكي: الوقود بالغالون، والوزن بالرطل، والأبعاد بالقدم والإنش. لكن مضخة الوقود في مطارك قد تعدّ باللتر، والميزان بالكيلوغرام، والمسطرة بالمليمتر. فلا بد من التحويل، وخطأ واحد فيه قد يعني وقوداً لا يكفي الرحلة أو طائرة أثقل مما حسبت.\n\nالخبر الجيد أن التحويل ليس حفظاً. هو ضرب في كسر واحد، والوحدات نفسها تخبرك هل وضعته في الاتجاه الصحيح.",
+   "text_en": "The Cessna 172S manual is written in the US system: fuel in gallons, weight in pounds, dimensions in feet and inches. But the fuel pump at your airport may count in liters, the scale in kilograms and the rule in millimeters. So you must convert, and one mistake can mean fuel that is not enough for the trip, or an aircraft heavier than you worked out.\n\nThe good news is that converting is not memorizing. It is multiplying by one fraction, and the units themselves tell you whether you put it the right way round."
   },
   {
    "type": "text",
@@ -45,8 +45,8 @@
    "type": "text",
    "heading": "طبّق: الوقود والزيت والأمتعة",
    "heading_en": "Apply it: fuel, oil and baggage",
-   "text": "سعة خزانَي 172S معاً {{fact:fuel.total}}. اضربها في عدد لترات الغالون تجد نحو مئتين واثني عشر لتراً. العدد كبر لأن اللتر أصغر من الغالون. تذكّر هذه القاعدة: الوحدة الأصغر تأخذ العدد الأكبر.\n\nوعكس الاتجاه قسمة، أو ضرب في المعامل المعكوس: اللتر {{fact:unit.liter_gallons}}. والزيت يُقاس بالكوارت، وهو ربع الغالون، ويساوي {{fact:unit.quart_liters}}.\n\nأما الوزن فالرطل {{fact:unit.pound_kg}}، والكيلوغرام {{fact:unit.kg_pounds}}. حد منطقة الأمتعة الأولى {{fact:bag.area1_max}}، أي نحو أربعة وخمسين كيلوغراماً. وفي الأطوال: الإنش {{fact:unit.inch_mm}} بالضبط، والقدم {{fact:unit.foot_cm}}، والمتر {{fact:unit.meter_feet}} تقريباً.",
-   "text_en": "The two tanks of the 172S hold {{fact:fuel.total}} together. Multiply by the liters in a gallon and you find about two hundred and twelve liters. The number grew because a liter is smaller than a gallon. Remember this rule: the smaller unit takes the larger number.\n\nThe reverse direction is a division, or a multiplication by the inverse factor: a liter is {{fact:unit.liter_gallons}}. Oil is measured in quarts, a quarter of a gallon, which equals {{fact:unit.quart_liters}}.\n\nFor weight, a pound is {{fact:unit.pound_kg}} and a kilogram is {{fact:unit.kg_pounds}}. The limit of baggage area one is {{fact:bag.area1_max}}, about fifty-four kilograms. For length: an inch is exactly {{fact:unit.inch_mm}}, a foot is {{fact:unit.foot_cm}}, and a meter is about {{fact:unit.meter_feet}}."
+   "text": "سعة خزانَي 172S معاً {{fact:fuel.total}}. اضربها في عدد لترات الغالون تجد نحو مئتين واثني عشر لتراً. العدد كبر لأن اللتر أصغر من الغالون. تذكّر هذه القاعدة: الوحدة الأصغر تأخذ العدد الأكبر.\n\nوعكس الاتجاه قسمة، أو ضرب في المعامل المعكوس: اللتر {{fact:unit.liter_gallons}}. والزيت يُقاس بالكوارت، وهو ربع الغالون، ويساوي {{fact:unit.quart_liters}}.\n\nأما الوزن فالرطل {{fact:unit.pound_kg}}، والكيلوغرام {{fact:unit.kg_pounds}}. حد منطقة الأمتعة الأولى {{fact:bag.area1_max}}، أي نحو أربعة وخمسين كيلوغراماً. وفي الأطوال: الإنش {{fact:unit.inch_mm}} بالضبط، والقدم {{fact:unit.foot_cm}}، والمتر {{fact:unit.meter_feet}}. والمعاملات هنا مقرّبة، ما عدا الإنش والقدم، وهذا يكفي للتقدير. أما الحساب النهائي فخذ له المعامل كاملاً من جدول التحويل في الدليل.",
+   "text_en": "The two tanks of the 172S hold {{fact:fuel.total}} together. Multiply by the liters in a gallon and you find about two hundred and twelve liters. The number grew because a liter is smaller than a gallon. Remember this rule: the smaller unit takes the larger number.\n\nThe reverse direction is a division, or a multiplication by the inverse factor: a liter is {{fact:unit.liter_gallons}}. Oil is measured in quarts, a quarter of a gallon, which equals {{fact:unit.quart_liters}}.\n\nFor weight, a pound is {{fact:unit.pound_kg}} and a kilogram is {{fact:unit.kg_pounds}}. The limit of baggage area one is {{fact:bag.area1_max}}, about fifty-four kilograms. For length: an inch is exactly {{fact:unit.inch_mm}}, a foot is {{fact:unit.foot_cm}}, and a meter is {{fact:unit.meter_feet}}. The factors here are rounded, except the inch and the foot, and that is enough for an estimate. For the final calculation take the full factor from the conversion table in the manual."
   },
   {
    "type": "motion",
@@ -91,8 +91,8 @@
    "type": "text",
    "heading": "تحويل على مراحل",
    "heading_en": "A conversion in stages",
-   "text": "أحياناً يلزم أكثر من معامل واحد. كم كيلوغراماً يزن وقود الخزانين الممتلئين؟ ابدأ من {{fact:fuel.total}}. وزن غالون وقود الطائرات {{fact:fuel.avgas_lb_per_gal}}، فالوزن ثلاثمئة وستة وثلاثون رطلاً. ثم اضرب في وزن الرطل بالكيلوغرام تجد نحو مئة واثنين وخمسين كيلوغراماً.\n\nانتبه: الخطوة الأولى ليست تحويل وحدة، بل استعمال كثافة الوقود، وهي تتغير مع نوعه وحرارته (راجع الدرس E101). اكتب السلسلة كلها في سطر واحد، واشطب الوحدات واحدة بعد أخرى.",
-   "text_en": "Sometimes one factor is not enough. How many kilograms does the fuel of two full tanks weigh? Start from {{fact:fuel.total}}. A gallon of aviation gasoline weighs {{fact:fuel.avgas_lb_per_gal}}, so the weight is three hundred and thirty-six pounds. Then multiply by the kilograms in a pound and you find about a hundred and fifty-two kilograms.\n\nTake care: the first step is not a unit conversion but a use of the fuel's density, which changes with its type and temperature (see lesson E101). Write the whole chain on one line and strike out the units one after another."
+   "text": "أحياناً يلزم أكثر من معامل واحد. كم كيلوغراماً يزن وقود الخزانين الممتلئين؟ ابدأ من {{fact:fuel.total}}. وزن غالون وقود الطائرات {{fact:fuel.avgas_lb_per_gal}}، فالوزن ثلاثمئة وستة وثلاثون رطلاً. ثم اضرب في وزن الرطل بالكيلوغرام تجد نحو مئة وخمسين كيلوغراماً.\n\nانتبه: الخطوة الأولى ليست تحويل وحدة، بل استعمال كثافة الوقود، وهي تتغير مع نوعه وحرارته (راجع الدرس E101). اكتب السلسلة كلها في سطر واحد، واشطب الوحدات واحدة بعد أخرى.",
+   "text_en": "Sometimes one factor is not enough. How many kilograms does the fuel of two full tanks weigh? Start from {{fact:fuel.total}}. A gallon of aviation gasoline weighs {{fact:fuel.avgas_lb_per_gal}}, so the weight is three hundred and thirty-six pounds. Then multiply by the kilograms in a pound and you find about a hundred and fifty kilograms.\n\nTake care: the first step is not a unit conversion but a use of the fuel's density, which changes with its type and temperature (see lesson E101). Write the whole chain on one line and strike out the units one after another."
   },
   {
    "type": "show3d",
@@ -129,15 +129,15 @@
    "tone": "safety",
    "title": "غالونان لا غالون واحد",
    "title_en": "Two gallons, not one",
-   "text": "الغالون الإمبراطوري (Imperial gallon) {{fact:conv.imperial_gallon}}، أي أكبر من الأمريكي بالخُمس تقريباً. أرقام 172S كلها بالغالون الأمريكي. إذا ظننت أن الغالونات المكتوبة على الفاتورة أمريكية وهي إمبراطورية، أو العكس، أخطأت في كمية الوقود. اسأل عن الوحدة، ثم تأكد بمسطرة القياس في الخزان.",
-   "text_en": "The Imperial gallon is {{fact:conv.imperial_gallon}}, about a fifth larger than the US gallon. All the 172S figures are in US gallons. If you take the gallons on the receipt to be US gallons when they are Imperial, or the other way round, your fuel quantity is wrong. Ask which unit it is, then confirm with the dipstick in the tank."
+   "text": "الغالون الإمبراطوري (Imperial gallon) {{fact:conv.imperial_gallon}}، أي أكبر من الأمريكي بالخُمس تقريباً. أرقام 172S كلها بالغالون الأمريكي. إذا ظننت أن الغالونات المكتوبة على الفاتورة أمريكية وهي إمبراطورية، أو العكس، أخطأت في كمية الوقود. اسأل عن الوحدة، ثم تأكد من الخزان نفسه بعينك وبمسطرة قياس الوقود، كما في الدرس P070.",
+   "text_en": "The Imperial gallon is {{fact:conv.imperial_gallon}}, about a fifth larger than the US gallon. All the 172S figures are in US gallons. If you take the gallons on the receipt to be US gallons when they are Imperial, or the other way round, your fuel quantity is wrong. Ask which unit it is, then confirm in the tank itself, by eye and with the fuel dipstick, as in lesson P070."
   },
   {
    "type": "text",
    "heading": "الحرارة: الضرب وحده لا يكفي",
    "heading_en": "Temperature: multiplying is not enough",
-   "text": "صفر اللتر هو صفر الغالون: لا شيء. لكن صفر المئوية ليس صفر الفهرنهايت، لأن المقياسين يبدآن من مكانين مختلفين. لذلك تطرح أو تجمع فرق البداية، ثم تضرب. الطريقة كاملة في الدرس E107.\n\nومثلها الضغط: يُحوَّل بمعامل واحد، لكن انتبه هل هو ضغط مطلق أم مقاس، كما في الدرس E108.",
-   "text_en": "Zero liters is zero gallons: nothing. But zero Celsius is not zero Fahrenheit, because the two scales start from different places. So you subtract or add the difference in starting point as well as multiply. The full method is in lesson E107.\n\nPressure is converted with a single factor, but watch whether it is absolute or gauge pressure, as in lesson E108."
+   "text": "صفر اللتر هو صفر الغالون: لا شيء. لكن صفر المئوية ليس صفر الفهرنهايت، لأن المقياسين يبدآن من مكانين مختلفين. لذلك لا يكفي الضرب وحده: لا بد أيضاً من جمع فرق البداية أو طرحه، ولكل اتجاه ترتيبه. الطريقة كاملة في الدرس E107.\n\nأما الضغط فيُحوَّل بمعامل واحد، لكن انتبه هل هو ضغط مطلق أم مقاس، كما في الدرس E108.",
+   "text_en": "Zero liters is zero gallons: nothing. But zero Celsius is not zero Fahrenheit, because the two scales start from different places. So multiplying alone is not enough: you must also add or subtract the difference in starting point, and each direction has its own order. The full method is in lesson E107.\n\nPressure, on the other hand, is converted with a single factor, but watch whether it is absolute or gauge pressure, as in lesson E108."
   },
   {
    "type": "text",
@@ -161,8 +161,7 @@
   "imperial_gallon",
   "quart",
   "metric_system",
-  "rounding_off",
-  "dipstick"
+  "rounding_off"
  ],
  "facts_used": [
   "unit.gallon_liters",
@@ -304,10 +303,6 @@
  "disclaimer": true,
  "status": "draft",
  "needs_review": [
-  {
-   "claim_ar": "وزن غالون وقود الطائرات المستعمل في مثال التحويل على مراحل.",
-   "reason": "fuel.avgas_lb_per_gal (facts.d/flight.json) is needs_review: the planning value of FAA-H-8083-25C Chapter 10."
-  },
   {
    "claim_ar": "سعة الغالون الإمبراطوري باللتر.",
    "reason": "conv.imperial_gallon (facts.d/E114.json) is needs_review: read on p. 1-21 of the 172S Information Manual (heading and table). The heading of p. 1-22 of the same manual prints a different figure, which the table and the scale contradict: a misprint."
