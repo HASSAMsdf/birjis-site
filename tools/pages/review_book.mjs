@@ -27,6 +27,7 @@ import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { flightData } from "./flight_data.mjs";
 import { sceneFacts } from "../../site/v2/motion/page.js";
+import { CORE as MO_CORE, scenePacks, scenesByModule } from "../motion/pack.mjs";
 import { loadFacts, factOut, loadGlossary, loadLessons, loadParts, loadCockpitModes, cockpitModesPayload } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
@@ -149,8 +150,11 @@ a[aria-disabled="true"]{opacity:.7;cursor:default}
 [data-v="report"] a,[data-v="report"] code{overflow-wrap:anywhere;word-break:break-word}
 .rv-app{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-block:8px 18px}
 .rv-app p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted);font-size:14px}`;
-// the lessons' motions (site/v2/motion, tools/SPEC.md): the 2D scenes run in this copy, a 3D one points to the app
-const MO_JS = `var BJMO_FACTS=${JSON.stringify(Object.fromEntries(sceneFacts().filter((k) => FACTS[k]).map((k) => [k, factOut(FACTS[k])]))).replace(/</g, "\\u003c")};` + (await esbuild.build({ entryPoints: [path.join(ROOT, "site/v2/motion/page.js")], bundle: true, write: false, format: "iife", globalName: "BJMO", minify: true, charset: "utf8", target: ["es2018", "chrome80", "safari14"], logLevel: "warning" })).outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+// the lessons' motions (site/v2/motion, tools/SPEC.md): the 2D scenes run in this copy, a 3D one points to the app. The player is one script and
+// each scene a line of the next one (MO_SC): the Claude copy takes that one out and keeps a module's scenes beside its words (splitLessons)
+const die = (m) => { throw new Error(m); };
+const MO_JS = `var BJMO_FACTS=${JSON.stringify(Object.fromEntries(sceneFacts().filter((k) => FACTS[k]).map((k) => [k, factOut(FACTS[k])]))).replace(/</g, "\\u003c")};` + (await esbuild.build({ stdin: { contents: MO_CORE + 'import { mountWith } from "./site/v2/motion/mount_page.js"; export const mountMotions = (root, o) => mountWith(SCENES, root, o);', resolveDir: ROOT, loader: "js" }, bundle: true, write: false, format: "iife", globalName: "BJMO", minify: true, charset: "utf8", target: ["es2018", "chrome80", "safari14"], logLevel: "warning" })).outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+const MO_SC = Object.fromEntries(Object.entries(await scenePacks("BJMO")).map(([i, t]) => [i, t.replace(/<\/script/gi, "<\\/script")])), MO_ALL = `<script>/* the scenes */\n${Object.values(MO_SC).join("\n")}\n</script>`;
 const html = `<title>بيرجس: نسخة المراجعة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex">
@@ -184,6 +188,7 @@ ${arts.join("\n")}
 </main>
 </div>
 <script>${MO_JS}</script>
+${MO_ALL}
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -454,9 +459,11 @@ function splitLessons(page) { const files = {}, home = {}, put = {}, name = {};
   for (const t of ["engineer", "pilot"]) for (const c of CAT[t]) home[c.id] = `les-${c.module.toLowerCase()}`; for (const c of PCAT) home[pid(c.id)] = `card-${c.group.toLowerCase()}`;
   const RE = /<article class="lesson" data-v="([\w-]+)" hidden>\n([\s\S]*?)\n<\/article>/g; let left = 0;
   for (const [, id, html] of page.matchAll(RE)) { if (!home[id]) { left++; continue; } (put[home[id]] ||= {})[id] = html; }
-  for (const [k, v] of Object.entries(put)) { const js = `(function(a){${Object.entries(v).map(([i, h]) => `a[${JSON.stringify(i)}]=${JSON.stringify(h)};`).join("\n")}})(window.BJ_ART=window.BJ_ART||{});\n`; name[k] = `${k}.${crypto.createHash("sha256").update(js).digest("hex").slice(0, 10)}.js`; files[name[k]] = js; }
+  const mo = Object.fromEntries(Object.entries(scenesByModule(RV_LESSONS)).map(([m, ids]) => [`les-${m.toLowerCase()}`, ids.map((i) => MO_SC[i] || die(`claude copy: a lesson of ${m} shows the unknown scene ${i}`)).join("\n") + "\n"]));
+  for (const [k, v] of Object.entries(put)) { const js = (mo[k] || "") + `(function(a){${Object.entries(v).map(([i, h]) => `a[${JSON.stringify(i)}]=${JSON.stringify(h)};`).join("\n")}})(window.BJ_ART=window.BJ_ART||{});\n`; name[k] = `${k}.${crypto.createHash("sha256").update(js).digest("hex").slice(0, 10)}.js`; files[name[k]] = js; }
   const n1 = Object.keys(home).length, n2 = Object.values(put).reduce((a, v) => a + Object.keys(v).length, 0); if (left || n1 !== n2) throw new Error(`claude copy: ${n2} of ${n1} lessons and cards found in the lessons page, ${left} unknown`);
-  const light = page.replace(RE, (_, id, html) => { const top = html.match(/^<p class="crumbs">[\s\S]*?<\/h1>(?:<p class="en">[\s\S]*?<\/p>)?/); if (!top) throw new Error(`claude copy: ${id} has no heading`);
+  if (page.split(MO_ALL).length !== 2) throw new Error("claude copy: the scenes are not in the lessons page once");
+  const light = page.replace(MO_ALL + "\n", () => "").replace(RE, (_, id, html) => { const top = html.match(/^<p class="crumbs">[\s\S]*?<\/h1>(?:<p class="en">[\s\S]*?<\/p>)?/); if (!top) throw new Error(`claude copy: ${id} has no heading`);
     return `<article class="lesson" data-v="${id}" data-from="${name[home[id]]}" hidden>\n${top[0]}\n<p class="muted rv-wait" role="status">يفتح…</p>\n</article>`; });
   return { page: light, files }; }
 { const { page, files } = splitLessons(FULL_LESSONS); fs.writeFileSync(path.join(CL, "lessons.html"), page); for (const [f, js] of Object.entries(files)) fs.writeFileSync(path.join(CL, f), js); }
@@ -519,9 +526,11 @@ const splitPage = (html) => {
   const S = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].filter((m) => m[1].length > 5e5); if (S.length !== 3) throw new Error(`claude copy: ${S.length} heavy scripts in index.html, expected three.js, the app and the lessons`);
   const [three, app, texts] = S.map((m) => m[1]); if (!/Three\.js Authors/.test(three.slice(0, 300)) || !app.includes(";window.birjisUp=1;") || !texts.includes("window.BIRJIS_C172_REVIEW=")) throw new Error("claude copy: the heavy scripts of index.html are not in their order");
   const long = [/^const ILDATA=\{.*$/m, /^var C7MO_SRC=.*$/m].map((q) => { const m = app.match(new RegExp(q.source, "gm")); if (!m || m.length !== 1) throw new Error(`claude copy: ${q} is there ${m ? m.length : 0} times`); return m[0]; });
+  // the scenes of the lessons' motions go beside the words of their module (BJ_MO, 186r); the player stays with the page's data
+  const sc = app.match(/^var C7MO_SC=(\{\n[\s\S]*?\n\});$/m); if (!sc) throw new Error("claude copy: the app has no motion scenes (C7MO_SC)"); const SC = JSON.parse(sc[1]), byMod = scenesByModule(RV_LESSONS);
   const full = rvJs(OPEN.lessons), at1 = {}; if (texts.split(full).length !== 2) throw new Error("claude copy: the lessons' texts are not in the page once");
-  for (const [m, p] of Object.entries(openPacks())) { const js = `(window.BJ_TXT=window.BJ_TXT||{}).${m}=${rvJs(p)};\n`, f = `txt-${m.toLowerCase()}.${crypto.createHash("sha256").update(js).digest("hex").slice(0, 10)}.js`; files[f] = js; at1[m] = f; }
-  const tags = [out("three", three), out("data", long.join("\n")) + "\n" + out("app", long.reduce((t, l) => t.replace(l, () => ""), app)), out("lessons", texts.replace(full, () => `{at:${JSON.stringify(at1)}}`))];
+  for (const [m, p] of Object.entries(openPacks())) { const js = `(window.BJ_TXT=window.BJ_TXT||{}).${m}=${rvJs(p)};\nObject.assign(window.BJ_MO=window.BJ_MO||{},${JSON.stringify(Object.fromEntries((byMod[m] || []).map((i) => [i, SC[i] || die(`claude copy: a lesson of ${m} shows the unknown scene ${i}`)])))});\n`, f = `txt-${m.toLowerCase()}.${crypto.createHash("sha256").update(js).digest("hex").slice(0, 10)}.js`; files[f] = js; at1[m] = f; }
+  const tags = [out("three", three), out("data", long.join("\n")) + "\n" + out("app", long.reduce((t, l) => t.replace(l, () => ""), app).replace(sc[0], () => "var C7MO_SC={};")), out("lessons", texts.replace(full, () => `{at:${JSON.stringify(at1)}}`))];
   let page = "", at = 0; S.forEach((m, i) => { page += html.slice(at, m.index) + tags[i]; at = m.index + m[0].length; }); page += html.slice(at);
   return { page, files };
 };

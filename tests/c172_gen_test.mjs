@@ -70,10 +70,13 @@ const lastScript = (h) => { const s = h.lastIndexOf("<script>") + 8, e = h.index
   if (fs.existsSync(SITE)) { const sm = lastScript(fs.readFileSync(SITE, "utf8")), serr = sm ? es2018(sm) : "no script"; ok(!serr, `dist/site/index.html: its final <script> parses at ES2018 too ${serr}`); }
   ok(html.length > 0 && Buffer.byteLength(html) < 12e6, `dist/aircraft-atlas.html is ${(Buffer.byteLength(html) / 1e6).toFixed(2)} MB (< 12 MB)`); }
 
-// ---- 3: the motions wait in the page as a text (C7MO_SRC); the script inside is held to the same rules
-{ const f = TARGETS.motion.file, ctx = vm.createContext({ console }); vm.runInContext(code[f], ctx); const src = vm.runInContext("typeof C7MO_SRC==='string'?C7MO_SRC:''", ctx), perr = src ? es2018(src) : "no text";
-  const bad = [...FORBID.filter(([re]) => re.test(src)).map(([, w]) => w), ...LEAK.tripHits(src), ...PAID_FIELDS.filter((p) => src.includes(p))]; ok(!perr && !bad.length, `${f}: the script inside its text parses at ES2018 and holds no forbidden string ${perr} ${bad.join(" | ")}`);
-  vm.runInContext(src, ctx); ok(vm.runInContext("typeof C7MO==='object'&&typeof C7MO.mountAll==='function'&&Object.keys(C7MO.SCENES).length>5", ctx), `${f}: that script gives C7MO with its scenes`); }
+// ---- 3: the motions wait in the page as texts: the player (C7MO_SRC) and one a scene (C7MO_SC); the scripts inside are held to the same rules
+{ const f = TARGETS.motion.file, ctx = vm.createContext({ console }); vm.runInContext(code[f], ctx); const src = vm.runInContext("typeof C7MO_SRC==='string'?C7MO_SRC:''", ctx), SC = JSON.parse(vm.runInContext("JSON.stringify(C7MO_SC)", ctx)), ids = Object.keys(SC);
+  const wrong = [["the player", src], ...Object.entries(SC)].map(([n, t]) => { const perr = t ? es2018(t) : "no text", bad = [...FORBID.filter(([re]) => re.test(t)).map(([, w]) => w), ...LEAK.tripHits(t), ...PAID_FIELDS.filter((p) => t.includes(p))]; return perr || bad.length ? `${n}: ${perr} ${bad.join(" | ")}` : ""; }).filter(Boolean);
+  ok(!wrong.length, `${f}: the ${ids.length + 1} scripts inside its texts parse at ES2018 and hold no forbidden string ${wrong.slice(0, 4).join("; ")}`);
+  vm.runInContext(src, ctx); ok(vm.runInContext("typeof C7MO==='object'&&typeof C7MO.mountAll==='function'&&Object.keys(C7MO.SCENES).length===0", ctx), `${f}: the player starts without any scene`);
+  for (const i of ids) vm.runInContext(SC[i], ctx); const got = JSON.parse(vm.runInContext("JSON.stringify(Object.entries(C7MO.SCENES).filter(([i,s])=>s.id===i&&typeof (s.draw||s.over||s.view||s.pose)==='function').map(([i])=>i))", ctx));
+  ok(ids.length > 5 && got.length === ids.length, `${f}: each text adds its own scene (${got.length} of ${ids.length})`); }
 
 // ---- 5: no three.js at all
 const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" + m);
@@ -219,7 +222,7 @@ if (FLF) {
 
   // B1: a missing or wrong input makes the generator FAIL (no silent fallback). A copy of exactly the files --target flight reads, in a
   // temporary directory, changed one way at a time; each change must throw with its reason, and the unchanged copy builds the same file
-  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "c7gen-")), READS = ["tools/legacy/c172_gen.mjs", "tools/pages/paid.mjs", "netlify/lib/paid_summary.mjs", "site/v2/render.mjs",
+  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "c7gen-")), READS = ["tools/legacy/c172_gen.mjs", "tools/pages/paid.mjs", "tools/motion/pack.mjs", "site/v2/motion", "netlify/lib/paid_summary.mjs", "site/v2/render.mjs",
     "content/facts", "content/facts.d", "content/sources.json", "content/c172/model-nodes.json", "data/c172s-training-values.json", "docs/factcheck/flight-facts.md", "src/manifest.txt", "src/js/161-p8p.js", "src/js/123-x_fly_deck~fe.js"];
   try {
     for (const f of READS) fs.cpSync(path.join(ROOT, f), path.join(TMP, f), { recursive: true });

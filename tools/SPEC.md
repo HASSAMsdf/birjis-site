@@ -44,7 +44,8 @@ export default {
 
 ## 3. The player (`site/v2/motion/player.js`)
 
-- `mount(figure, {scenes, colours, fact, lang, gl})` turns the static figure of `render.mjs` into the player and returns `{destroy, seek, play, pause, state}`. The app and the site's pages use this one file; `tools/legacy/c172_gen.mjs` bundles it for the app (`src/js/186q-x_c172_motion.gen.js`, global `C7MO`; mounted by `186r`), and `site/v2/motion/page.js` mounts it on pages without the 3D view.
+- `mount(figure, {scenes, colours, fact, lang, gl})` turns the static figure of `render.mjs` into the player and returns `{destroy, seek, play, pause, state}`. The app and the site's pages use this one file; `tools/legacy/c172_gen.mjs` puts it in the app as texts (`src/js/186q-x_c172_motion.gen.js`: `C7MO_SRC` the player and the drawing kit, `C7MO_SC` one text a scene, made by `tools/motion/pack.mjs`); `186r` starts the player at the first motion and a scene when its lesson opens. In the open Claude copy a scene comes with its module's words (`txt-<module>`, `les-<module>`), so the first screen does not grow with the lessons. `site/v2/motion/mount_page.js` mounts the motions on pages without the 3D view.
+- A scene file has imports only from `../draw.js` and `../kit.js`, one name list in braces on one line each, and one `export default {` at the start of a line: the packer takes it as text and stops the build otherwise.
 - Controls: play / pause, restart, slider (native `input[type=range]`, 0..1000, works by touch, mouse and keyboard; `aria-valuetext` says the current step). Pressing a step stands at that step's result (`show`).
 - It draws only when something changed: no animation frame is asked for while paused, off screen, or on a hidden tab. One motion plays at a time.
 - It plays by itself once, the first time it is well inside the window, and stops at the end. Touching the slider pauses it.
