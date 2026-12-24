@@ -72,6 +72,44 @@
    "text_en": "A high-wing airplane is affected by wind on the ground: the wind can lift the upwind wing or get under the tail, and the airplane tends to turn its nose into the wind; this is weathervaning. That is why the AFH describes control wheel positions according to the wind direction.\n\nIn a quartering headwind, you want the upwind aileron up so the wind cannot lift that wing: turn the wheel toward the wind, with the elevator near neutral. In a quartering tailwind, you want the upwind aileron down and the elevator down so the wind cannot get under the wing and the tail: turn the wheel away from the wind and push it forward. In strong wind, slow down further, because excess speed with a crosswind makes directional control harder."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "taxi_wind_turns",
+   "caption": "الريح ثابتة وأنت تنعطف: كيف تتغير عجلة التحكم؟",
+   "caption_en": "The wind is steady and you turn: how does the control wheel change?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "تدرج والريح تأتيك من الأمام ومن اليسار، وهي تحاول أن ترفع الجناح الأيسر.",
+     "text_en": "You taxi with the wind coming from ahead and from the left, and it tends to lift the left wing."
+    },
+    {
+     "at": 0.12,
+     "show": 0.25,
+     "text": "تدير العجلة نحو الريح، إلى اليسار، فيرتفع الجنيح الأيسر ولا يرتفع الجناح. ودفة الارتفاع قرب الوسط.",
+     "text_en": "You turn the wheel toward the wind, to the left, so the left aileron goes up and the wing does not lift. The elevator stays near the middle."
+    },
+    {
+     "at": 0.27,
+     "show": 0.48,
+     "text": "تنعطف يساراً، والريح لم تتغير، لكنها صارت من الأمام ومن اليمين. تدير العجلة إلى اليمين.",
+     "text_en": "You turn left. The wind has not changed, but it now comes from ahead and from the right. You turn the wheel to the right."
+    },
+    {
+     "at": 0.5,
+     "show": 0.72,
+     "text": "تنعطف يساراً مرة ثانية فتصير الريح من الخلف ومن اليمين. تدير العجلة بعيداً عنها، إلى اليسار، وتدفعها إلى الأمام.",
+     "text_en": "You turn left again and the wind comes from behind and from the right. You turn the wheel away from it, to the left, and push it forward."
+    },
+    {
+     "at": 0.74,
+     "text": "وبعد المنعطف الثالث الريح من الخلف ومن اليسار: العجلة إلى اليمين وإلى الأمام، فلا تدخل الريح تحت الجناح والذيل.",
+     "text_en": "After the third turn the wind is from behind and from the left: wheel to the right and forward, so the wind does not get under the wing and the tail."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "أوضاع عجلة التحكم (راجعها مع مدربك)",
    "title_en": "Control wheel positions (review them with your instructor)",

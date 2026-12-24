@@ -76,6 +76,51 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "rivet_removal",
+   "caption": "إخراج برشامة متحركة دون إيذاء ثقبها",
+   "caption_en": "Taking out a working rivet without hurting its hole",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "حلقة سوداء حول الرأس المصنوع: البرشامة تتحرك في ثقبها، فلا بد من استبدالها.",
+     "text_en": "A black ring around the manufactured head: the rivet is moving in its hole, so it has to be replaced."
+    },
+    {
+     "at": 0.16,
+     "show": 0.385,
+     "text": "تعلّم مركز الرأس المصنوع، ثم تثقب الرأس فقط بمثقب أصغر قليلاً من الساق.",
+     "text_en": "You mark the centre of the manufactured head, then drill through the head only, with a drill a little smaller than the shank."
+    },
+    {
+     "at": 0.46,
+     "show": 0.55,
+     "text": "تضع مسمار الدق في الثقب الذي صنعته، فينفصل الرأس عن الساق.",
+     "text_en": "You put the pin punch in the hole you made, and the head comes away from the shank."
+    },
+    {
+     "at": 0.57,
+     "show": 0.7,
+     "text": "تسند الصفيحة من الخلف، ثم تدفع الساق إلى الجهة الأخرى، فلا تنثني القشرة.",
+     "text_en": "You back the sheet from behind, then drive the shank out to the other side, so the skin does not bend."
+    },
+    {
+     "at": 0.77,
+     "show": 0.845,
+     "text": "يخرج الساق ويبقى الثقب بقطره، جاهزاً لبرشامة من السبيكة والقطر نفسيهما.",
+     "text_en": "The shank comes out and the hole keeps its diameter, ready for a rivet of the same alloy and diameter."
+    },
+    {
+     "at": 0.855,
+     "show": 1,
+     "text": "أما مثقب أعرض من الساق فيوسّع الثقب في الصفيحتين، وحل ذلك يحدده المرجع.",
+     "text_en": "A drill wider than the shank opens the hole in both sheets, and the reference decides how to put that right."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: قشرة الجناح وأضلاعه والمقويات الطولية المربوطة بالبرشام، وغطاء العجلة وطرف الجناح المثبتين بمسامير",
    "label_en": "Show on the aircraft: the wing skin, ribs and stringers joined with rivets, and the wheel fairing and wingtip fastened with screws",

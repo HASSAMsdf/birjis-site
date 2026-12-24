@@ -63,6 +63,44 @@
    "text_en": "Heat treatment changes the properties of a metal without changing its shape. In aluminum: solution treatment followed by aging raises strength, and annealing makes it soft for forming. In steel: hardening by rapid quenching followed by tempering, which reduces brittleness, and normalizing, which removes welding stresses.\n\nThe heat-treat condition cannot be seen with the eye. It is known from the marking printed on the original material, and verified by a hardness test using methods such as Rockwell and Brinell, or by measuring conductivity with eddy current in aluminum, as in E034. That is why a heat-treated aluminum part is not heated to straighten it, and a heat-treated steel joint is not welded, except with an approved procedure; heat changes the material without it showing."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "two_sheets",
+   "caption": "لوحان متشابهان: ماذا يحدث تحت الحمل نفسه؟",
+   "caption_en": "Two similar sheets: what happens under the same load?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "لوحان بالسماكة واللون نفسيهما، والسطح تحت العدسة واحد. العلامة المطبوعة وحدها تقول إن أحدهما معالج حرارياً والآخر ملدّن.",
+     "text_en": "Two sheets of the same thickness and color, and the surface under the lens is the same. Only the printed mark says that one is heat-treated and the other annealed."
+    },
+    {
+     "at": 0.16,
+     "show": 0.36,
+     "text": "تضع عليهما الحمل نفسه ثم ترفعه: اللوح المعالج يعود مستوياً، والملدّن يبقى منحنياً.",
+     "text_en": "You put the same load on both and take it off: the heat-treated sheet springs back flat, and the annealed one stays bent."
+    },
+    {
+     "at": 0.38,
+     "show": 0.56,
+     "text": "السبب في الداخل: جسيمات دقيقة موزعة تقفل طبقات المعدن فلا تنزلق. في اللوح الملدّن الطريق مفتوح، فتنزلق الطبقات.",
+     "text_en": "The cause is inside: fine particles spread through the metal lock its layers so that they do not slip. In the annealed sheet the way is open, and the layers slip."
+    },
+    {
+     "at": 0.6,
+     "show": 0.74,
+     "text": "يُسخَّن اللوح المعالج بلا إجراء معتمد: تتجمع الجسيمات وينفتح الطريق بين الطبقات، لكن الشكل واللون والعلامة كما هي.",
+     "text_en": "The heat-treated sheet is heated without an approved procedure: the particles gather and the way between the layers opens, but the shape, the color and the mark are as they were."
+    },
+    {
+     "at": 0.79,
+     "text": "الحمل نفسه مرة أخرى، وهذه المرة يبقى منحنياً. الحرارة غيّرت المعدن دون أن يظهر ذلك، فلا تسخّن قطعة معالجة إلا بإجراء معتمد.",
+     "text_en": "The same load again, and this time it stays bent. The heat changed the metal without it showing, so do not heat a heat-treated part except with an approved procedure."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المواد المركبة والبلاستيك والمطاط",
    "heading_en": "Composites, plastics and rubber",

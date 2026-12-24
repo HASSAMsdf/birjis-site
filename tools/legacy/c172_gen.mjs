@@ -78,6 +78,7 @@
 // tests/c172_gen_test.mjs, for strings that would break the page or leak: </script, <script, <!--, a line starting -->, import(,
 // the review copy's markers and a paid field used as an object key.
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
+import { CORE as MO_CORE, scenePacks } from "../motion/pack.mjs";
 import * as esbuild from "esbuild";
 import { factText } from "../../site/v2/render.mjs";
 import { loadFacts, freeLessonIds, factOut } from "../pages/paid.mjs";
@@ -144,9 +145,11 @@ const airFromData = { name: "c7-air", setup(b) { b.onLoad({ filter: /site[\\/]v2
 const airCode = async () => { const V = views(JSON.parse(await modelPoints()), rd("content/catalog/parts.json").parts);
   return header("air", "the v2 model", "the aircraft's outlines from the side (nose to the left, ground line gy) and from above (nose up) for the lessons' motions (site/v2/motion/draw.js)") + "export const VIEWS=" + JSON.stringify(V) + ";\n"; };
 // the lessons' motion player and its scenes (tools/SPEC.md): C7MO = {mount, mountAll, sweep, SCENES}. A 3D scene gets the app's own THREE (r128) as an argument
-// It is kept in the page as one text (C7MO_SRC) and turned into a script by 186r at the first lesson that has a motion: 200 scenes are not parsed at the start of the app
-const motionCode = async () => header("motion", "site/v2/motion (player.js, kit.js, scenes/)", "the lessons' motion player and its scenes (C7MO), as a text that 186r starts when a lesson needs it")
-  + "var C7MO_SRC=" + JSON.stringify(await iife("C7MO", 'export { mount, mountAll, sweep } from "./site/v2/motion/player.js"; export { SCENES } from "./site/v2/motion/scenes/index.js";', [viewerValues(), airFromData])).replace(/[\u2028\u2029]/g, (c) => "\\u" + c.charCodeAt(0).toString(16)) + ";\n";
+// They are kept in the page as texts: the player and the drawing kit (C7MO_SRC) and one text a scene (C7MO_SC, a line each). 186r starts the first at the first
+// lesson that has a motion, and a scene when its lesson opens: hundreds of scenes are never parsed at once (tools/motion/pack.mjs)
+const lit = (t) => JSON.stringify(t).replace(/[\u2028\u2029]/g, (c) => "\\u" + c.charCodeAt(0).toString(16));
+const motionCode = async () => header("motion", "site/v2/motion (player.js, kit.js, scenes/)", "the lessons' motion player (C7MO) and its scenes, as texts that 186r starts when a lesson needs them")
+  + "var C7MO_SRC=" + lit(await iife("C7MO", MO_CORE, [viewerValues(), airFromData])) + ";\nvar C7MO_SC={\n" + Object.entries(await scenePacks("C7MO")).map(([i, t]) => `"${i}":${lit(t)}`).join(",\n") + "\n};\n";
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
   + await iife("C7M", 'export { buildC172, chooseSmall, SYS, CYL } from "./site/v2/viewer/model.js";', [r128, viewerValues()]);
 

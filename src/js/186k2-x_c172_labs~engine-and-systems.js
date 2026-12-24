@@ -1204,7 +1204,7 @@ LAB.oil_system=function(P){
 var HF={c1:a("التزود بالوقود بأمان","Fueling safely"),c2:a("العادم وغلاف التسخين","The exhaust and the heater shroud"),c3:a("التدفئة والتهوية وإزالة الضباب","Heating, ventilation and defrost"),
  c4:a("الجدار الناري ومثلث الحريق","The firewall and the fire triangle"),c5:a("أول أكسيد الكربون داخل المقصورة","Carbon monoxide in the cabin"),c6:a("الحرائق: المنطق خطوة خطوة","Fires: the logic step by step"),
  F:[a("المحرك والمفاتيح مطفأة، لا ركاب","Engine and switches off, no passengers"),a("المطفأة جاهزة، لا لهب","Extinguisher ready, no flame"),a("المركبة تستطيع الابتعاد فوراً","The truck can drive away at once"),
-    a("سلك الربط من المركبة إلى الطائرة","Bonding wire from the truck to the aircraft"),a("اربط الفوهة ثم افتح الغطاء","Bond the nozzle before the cap opens"),a("تأكد من نوع الوقود، لا تملأ حتى الفيض","Check the fuel grade, do not overfill"),
+    a("سلك يربط المركبة بالطائرة","Bonding wire from the truck to the aircraft"),a("اربط الفوهة ثم افتح الغطاء","Bond the nozzle before the cap opens"),a("تأكد من نوع الوقود، لا تملأ حتى الفيض","Check the fuel grade, do not overfill"),
     a("أغلق الغطاء ثم افصل الربط بالعكس","Close the cap, then unbond in reverse order")],
  nob:a("بلا سلك ربط","No bonding wire"),spark:a("شرارة ساكنة فوق أبخرة الوقود","Static spark over fuel vapour"),arc:a("قوس المروحة","Propeller arc"),ext:a("مطفأة","Extinguisher"),
  truck:a("مركبة الوقود","Fuel truck"),bond:a("سلك الربط","Bonding wire"),vap:a("أبخرة","Vapour"),rHz:a("الخطر","Hazard"),hzNone:a("مضبوط","Controlled"),rN:a("الخطوة","Step"),rIt:a("البند","Item"),
@@ -1465,11 +1465,11 @@ var PV={c1:a("قاعدة المحرك وعوازل الاهتزاز","The engine
 
 LAB.prop_vib=function(P){
   P=P||{}; var topic=["mount","inspect","balance"].indexOf(P.topic)>=0?P.topic:"mount";
-  /* without the verified rated RPM: a plain 3,000 RPM range marked «مثال» (never the aircraft's own number) */
-  var rF=K.num("engine.power_rpm"), rMax=rF!=null?rF:3000, rEx=rF!=null?"":" · "+G.ex, blades=K.num("prop.blades"), dia=K.num("prop.diameter"), dUnit=K.unit("prop.diameter");
+  /* without the verified rated RPM: a plain 2,900 RPM range marked «مثال» (never the aircraft's own number) */
+  var rF=K.num("engine.power_rpm"), rMax=rF!=null?rF:2900, rEx=rF!=null?"":" · "+G.ex, blades=K.num("prop.blades"), dia=K.num("prop.diameter"), dUnit=K.unit("prop.diameter");
   var Dm=dia!=null?(dUnit==="in"?dia*0.0254:dUnit==="m"?dia:null):null, nb=blades||2;
   var ctl=[], tog=[], pre=[];
-  if(topic==="mount"){ ctl=[{k:"rpm",ar:PV.rpm,min:600,max:rMax,step:100,v:rF!=null?Math.round(rMax*0.9/100)*100:2500,f:function(v){ return nf(v)+" RPM"+rEx; }}];
+  if(topic==="mount"){ ctl=[{k:"rpm",ar:PV.rpm,min:600,max:rMax,step:100,v:rF!=null?Math.round(rMax*0.9/100)*100:2600,f:function(v){ return nf(v)+" RPM"+rEx; }}];
     tog=[{k:"iso",ar:PV.iso,v:true},{k:"sag",ar:PV.sag,v:false},{k:"strap",ar:PV.strap,v:false}]; }
   else if(topic==="inspect"){ ctl=[{k:"rpm",ar:PV.rpm,min:0,max:rMax,step:100,v:0,f:function(v){ return v<=0?PV.stopped:nf(v)+" RPM"+rEx; }},{k:"def",ar:PV.def,min:0,max:4,step:1,v:1,f:function(v){ return PV.D[v|0]; }}];
     tog=[{k:"strike",ar:PV.strike,v:false}]; }
@@ -2670,7 +2670,7 @@ LAB.instruments=function(P){
     gy2(aix,INS.ai,false); gy2(hix,INS.hi,true);
     /* suction gauge with the verified band and low mark */
     var sx=x0+half*0.78, sy=py, sr=Math.min(hA*0.17,half*0.11);
-    K.dial(g,sx,sy,sr,C,{min:0,max:VN?Math.ceil(VN[1]+1.5):7,v:st.sv,a0:150,a1:390,arcs:VN?[[VN[0],VN[1],C.hyd]]:[],red:VL,major:0,minor:0,face:"#15181C",nc:"#EDEDED"});
+    K.dial(g,sx,sy,sr,C,{min:0,max:VN?Math.ceil(VN[1]+1.5):7.5,v:st.sv,a0:150,a1:390,arcs:VN?[[VN[0],VN[1],C.hyd]]:[],red:VL,major:0,minor:0,face:"#15181C",nc:"#EDEDED"});
     K.tx(g,INS.suct,sx+sr+6,sy,{s:M.sm,c:m.low?C.power:C.muted,a:"left",mw:half*0.25}); if(m.low) K.ping(g,sx,sy,sr*1.2,t,C.power);
     /* AHRS side */
     var bx=x0+half+wd*0.06, bw=x1-bx, cxA=bx+bw/2, cyA=y0+hA*0.42, rA=Math.min(hA*0.24,bw*0.32);

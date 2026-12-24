@@ -1,0 +1,35 @@
+// P048: an approach that meets a microburst, from the side and from above on the same way. The air comes down under the storm and spreads over the ground on every side: first a headwind (the airspeed jumps
+// and the airplane goes above its path), then the downdraft and a tailwind (both are lost). Then again from the first sign: full power, up and away from the storm; and back only when it has gone.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, split, side, top, ground, sky, sun, hills, land, run, runTop, line, arrow, cloud, bar, disc, fade, D2R, PI2 } from "../draw.js";
+const XC = 0.42, XR = 0.14, hp = (x) => (x - XR) * 0.72, bump = (x, a, w) => Math.exp(-(((x - a) / w) ** 2));
+const HB = (x) => hp(x) + 0.12 * bump(x, 0.62, 0.1) - 0.105 * seg(0.5 - x, 0, 0.2), VB = (x) => 0.55 + 0.3 * bump(x, 0.63, 0.09) - 0.37 * seg(0.5 - x, 0, 0.2);
+export default {
+  id: "microburst_path", kind: "flight", dur: 24,
+  labels: { "تيار هابط": "Downdraft", "ريح أمامية": "Headwind", "ريح خلفية": "Tailwind", "السرعة": "Airspeed", "المطلوبة": "Target", "المسار": "Path", "قدرة كاملة": "Full power", "من فوق": "From above", "ابتعد": "Turn away" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), [A, B] = split(W, H, 0.62), gy = A[1] + A[3] * 0.9, X = (x) => A[0] + x * A[2], hh = A[3] * 0.86, len = Math.min(A[2] * 0.2, A[3] * 0.34), gr = ground(len), Y = (h) => gy - gr - h * hh, U = (x) => B[0] + x * B[2], my = B[1] + B[3] * (W / H > 1.35 ? 0.56 : 0.62), st = seg(p, 0, 0.07) * (1 - seg(p, 0.84, 0.9)), again = p > 0.625, back = p > 0.86;
+    // where the airplane is: x along the approach (1 far out, 0 the runway), h its height, dy how far it has turned off the line, hd its heading
+    let x, h, dy = 0, hd = 270, v = 0.55, pit = -2; const rr = 0.075, RY = rr * B[2];
+    if (!again) { x = 0.85 - 0.21 * segLin(p, 0.15, 0.34) - 0.36 * segLin(p, 0.38, 0.58); h = HB(x); v = VB(x); pit = 6 * bump(x, 0.7, 0.06) - 3 - 2 * bump(x, 0.4, 0.08); }
+    else if (!back) { const s = 0.46 * segLin(p, 0.65, 0.82), s1 = 0.06, arc = Math.PI * rr; x = 0.78 - Math.min(s, s1); h = hp(0.78) + 0.3 * seg(s, 0.02, 0.46); v = 0.64 - 0.06 * seg(s, 0, 0.2); pit = 8 * seg(s, 0, 0.05); if (s > s1) { const a = cl((s - s1) / arc, 0, 1) * Math.PI; x -= Math.sin(a) * rr; dy = (1 - Math.cos(a)) * RY; hd = 270 + a / D2R; x += Math.max(0, s - s1 - arc) * 0.7; } }
+    else { x = 0.93 - 0.6 * segLin(p, 0.88, 0.99); h = hp(x); }
+    // from the side
+    g.save(); g.beginPath(); g.rect(...A); g.clip(); sky(g, ...A, C, { top: 0.04, low: 0.22 }); hills(g, X(0.24), gy, A[2] * 0.78, hh * 0.13, C); land(g, A[0], gy, A[2], H, C); fade(g, seg(p, 0.86, 0.92), () => { sun(g, X(0.5), gy - hh * 0.84, 11 * z, C); for (const [a, b] of [[0.34, 0.6], [0.84, 0.92]]) cloud(g, X(a), gy - hh * b, A[2] * 0.15, C, { c: alpha(C.ink, 0.3) }); }); run(g, X(0), gy, A[2] * 0.2, C); line(g, [[X(XR), gy - 2], [X(1), Y(hp(1)) + gr]], C.hyd, 2, { dash: [7, 6] });
+    fade(g, st, () => { const c = X(XC), h0 = hh * 0.74; g.fillStyle = alpha(C.sys, 0.12); g.fillRect(c - A[2] * 0.075, gy - h0, A[2] * 0.15, h0); for (let i = 0; i < 54; i++) { const s = (p * 9 + i * 0.618) % 1, d = (i % 2 ? 1 : -1) * (0.012 + (i % 9) * 0.0065), q = [0, 0.035, 0.07].map((e) => { const k = (s + e) * 2.7; return [c + d * Math.exp(k) * A[2], gy - 4 - h0 * Math.exp(-k * 1.15)]; }); line(g, q, alpha(C.sys, 0.9 * Math.min(1, s * 8, (1.06 - s) * 5)), 2.2 * z); } arrow(g, c, gy - h0 * 0.82, c, gy - h0 * 0.36, C.sys, 6 * z, 16 * z); arrow(g, c + A[2] * 0.2, gy - 10 * z, c + A[2] * 0.38, gy - 10 * z, C.sys, 6 * z, 15 * z); arrow(g, c - A[2] * 0.2, gy - 10 * z, c - A[2] * 0.38, gy - 10 * z, C.sys, 6 * z, 15 * z); for (const [a, b, w] of [[-0.12, 0.8, 0.4], [0.13, 0.81, 0.42], [0, 0.9, 0.5]]) cloud(g, X(XC + a), gy - hh * b, A[2] * w, C, { c: mix(C.bg, C.struct, 0.42 + b * 0.2) }); });
+    const tr = []; if (!back) { for (let i = 0; i <= 60; i++) { const q = lerp(0.98, again ? 0.28 : x, i / 60); tr.push([X(q), Y(HB(q))]); } line(g, tr, again ? alpha(C.power, 0.45) : C.accent, again ? 2 : 3 * z, again ? { dash: [4, 5] } : {}); }
+    const co = -Math.sin(hd * D2R), P = [X(x), Y(h)]; g.save(); g.translate(...P); g.scale(Math.max(0.16, Math.abs(co)), 1); side(g, 0, 0, len, pit, C, { prop: true, flip: co < 0 }); g.restore(); g.restore(); T.keep([P[0] - len * 0.4, P[1] - len * 0.22, len * 0.9, len * 0.42]);
+    // the airspeed, with the speed wanted
+    const bh = A[3] * 0.42, bx = A[0] + 12 * z, by = A[1] + 30 * z, bad = v < 0.4 || v > 0.7; bar(g, bx, by, 15 * z, bh, v, C, { up: true, c: v < 0.4 ? C.power : bad ? C.caution : C.accent }); const ty = by + bh * 0.45; line(g, [[bx - 5 * z, ty], [bx + 21 * z, ty]], C.ink, 2.4); T.keep([bx - 5, by, 26 * z, bh]);
+    // from above: the same storm and the same airplane
+    g.save(); g.beginPath(); g.rect(...B); g.clip(); land(g, B[0], B[1] - 4, B[2], B[3] + 8, C); line(g, [[U(XR), my], [U(1), my]], C.hyd, 2, { dash: [7, 6] }); runTop(g, U(0.04), my, B[2] * 0.2, 15 * z, 90, C);
+    const tl = Math.min(B[2] * 0.17, B[3] * 0.36); fade(g, st, () => { const c = [U(XC), my], R = Math.min(B[2] * 0.36, B[3] * 0.62); disc(g, ...c, R * 0.42, alpha(C.struct, 0.35), alpha(C.ink, 0.5), 1.4); for (let i = 0; i < 28; i++) { const a = (i % 14) / 14 * PI2 + (i > 13 ? 0.22 : 0), s = (p * 7 + (i > 13 ? 0.5 : 0)) % 1, r0 = R * (0.16 + 0.84 * s), r1 = r0 + 12 * z; arrow(g, c[0] + Math.cos(a) * r0, c[1] + Math.sin(a) * r0, c[0] + Math.cos(a) * r1, c[1] + Math.sin(a) * r1, alpha(C.sys, Math.sin(Math.PI * s)), 2.4 * z, 7 * z); } });
+    if (again && !back) { const q = [[U(0.98), my], [U(0.72), my]], s = 0.46 * segLin(p, 0.65, 0.82) - 0.06; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI; if (a < s / rr) q.push([U(0.72 - Math.sin(a) * rr), my - (1 - Math.cos(a)) * RY]); } q.push([U(x), my - dy]); line(g, q, C.accent, 3 * z); } else line(g, [[U(0.98), my], [U(x), my]], C.accent, 3 * z);
+    top(g, U(x), my - dy, tl, hd, C); g.restore(); line(g, B[0] ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 2);
+    // the names
+    T("السرعة", bx + 8 * z, by, { at: "tr", d: 3, w: 700, c: v < 0.4 ? C.power : C.ink }); T("المطلوبة", bx + 21 * z, ty, { at: "r", d: 3, mw: A[2] * 0.2 }); T("من فوق", B[0] + 6, B[1] + 13 * z, { at: "r", d: 0, w: 700 }); if (p < 0.15 || back) T("المسار", X(0.62), Y(hp(0.62)) + gr, { at: back ? "tb" : "rb", d: 8, c: C.hyd });
+    if (st > 0.9 && !again) { if (p < 0.15 || p > 0.36) T("تيار هابط", X(XC - 0.085), gy - hh * 0.5, { at: "l", d: 5, c: C.sys }); if (p > 0.15 && p < 0.38) T("ريح أمامية", X(XC + 0.29), gy - 10 * z, { at: "t", d: 9, c: C.sys }); if (p > 0.42) T("ريح خلفية", X(XC - 0.29), gy - 10 * z, { at: "t", d: 9, c: C.sys }); }
+    if (again && p > 0.68 && p < 0.84) { T("قدرة كاملة", P[0], P[1] + len * 0.2, { at: "bl", d: 5, c: C.accent }); T("ابتعد", U(0.8), my, { at: "b", d: 9, c: C.accent }); }
+    const dip = seg(p, 0.605, 0.625) - seg(p, 0.63, 0.65) + seg(p, 0.835, 0.858) - seg(p, 0.865, 0.885); if (dip > 0.01) { g.fillStyle = alpha(C.bg, 0.9 * dip); g.fillRect(0, 0, W, H); }
+  },
+};

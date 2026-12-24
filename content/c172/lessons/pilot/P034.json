@@ -77,6 +77,44 @@
    "text_en": "At the top of the primary flight display is the AFCS mode annunciation bar: active modes in green, armed modes waiting for a condition in white, along with the autopilot status. The rule after every key press: say what you expect, read the bar, then watch the airplane.\n\nExample: you have set a target altitude above your current altitude and pressed VS. If you see VS in green and ALTS in white, the airplane is climbing at the selected rate and will capture the selected altitude when it reaches it. But if you forgot to set the target, it may keep climbing."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "altitude_capture",
+   "caption": "ماذا يقول شريط الأنماط، وماذا تفعل الطائرة؟",
+   "caption_en": "What the mode bar says, and what the airplane does",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "تشغّل الطيار الآلي بلا اختيار نمط: يثبّت وضع المقدمة لا الارتفاع. تنقص القدرة قليلاً فتنزل الطائرة ببطء.",
+     "text_en": "You engage the autopilot without choosing a mode: it holds the nose attitude, not the altitude. The power is reduced a little, and the airplane slowly sinks."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "تضبط الارتفاع المختار أعلى منك وتضغط VS: يظهر VS بالأخضر وALTS بالأبيض، فالطائرة تصعد وتنتظر بلوغه.",
+     "text_en": "You set the selected altitude above you and press VS: VS shows in green and ALTS in white, so the airplane climbs and waits to reach it."
+    },
+    {
+     "at": 0.38,
+     "show": 0.53,
+     "text": "يثبّت النظام معدل الصعود فقط ولا يحرّك الخانق، فترتفع المقدمة وتنقص السرعة.",
+     "text_en": "The system holds only the rate of climb and does not move the throttle, so the nose comes up and the airspeed falls."
+    },
+    {
+     "at": 0.545,
+     "show": 0.69,
+     "text": "القدرة بيدك: تدفع الخانق فتعود السرعة، والصعود مستمر.",
+     "text_en": "Power is in your hands: you push the throttle, the airspeed comes back, and the climb goes on."
+    },
+    {
+     "at": 0.71,
+     "text": "قرب الارتفاع المختار يصير ALTS أخضر ثم يظهر ALT، وتستوي الطائرة وحدها. وأنت تعيد ضبط الخانق.",
+     "text_en": "Near the selected altitude ALTS turns green, then ALT appears, and the airplane levels off by itself. You reset the throttle."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الفصل والتجاوز والتريم",
    "heading_en": "Disconnect, override and trim",

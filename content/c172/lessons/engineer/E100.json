@@ -97,6 +97,40 @@
    "text_en": "Before you calculate, predict the direction, because that catches sign errors. Removing weight ahead of the center of gravity moves it aft, and removing weight behind it moves it forward. Adding weight ahead of it moves it forward, and adding weight behind it moves it aft. Adding weight exactly at the center of gravity increases the weight without moving the center. The farther the item is from the center of gravity, the greater its effect, because the moment grows with the arm.\n\nIn the upgrade example: removing the pumps from the accessory housing at the rear of the engine and the old instruments from the panel, and relocating a unit to the tail, all push the center of gravity aft; the standby instrument and the new avionics in the panel push it forward. So the net direction depends on the difference between what was removed and what was installed up front. Predict the direction of each item on its own, and confirm that the sign of its moment in the table matches your prediction; if it does not, look for an error in the sign or in adding up the moments."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "cg_upgrade",
+   "caption": "توقّع اتجاه مركز الثقل قبل الحساب (الحركة مكبّرة، والأوزان للتوضيح)",
+   "caption_en": "Predict which way the center of gravity moves before you calculate (the movement is exaggerated and the weights are illustrative)",
+   "steps": [
+    {
+     "at": 0,
+     "text": "هذا مركز ثقل الطائرة الفارغة، والمحرك ولوحة الأجهزة أمامه. كل تغيير في المعدات قد يحركه، فتوقّع الاتجاه أولاً.",
+     "text_en": "This is the empty airplane's center of gravity, with the engine and the instrument panel ahead of it. Any equipment change may move it, so predict the direction first."
+    },
+    {
+     "at": 0.17,
+     "text": "أزلت المضخات من علبة الملحقات وراء المحرك، والأجهزة القديمة من اللوحة: نقص الوزن أمام المركز، فانتقل إلى الخلف.",
+     "text_en": "You removed the pumps from the accessory housing at the rear of the engine and the old instruments from the panel: there is less weight ahead of the center, so it moved aft."
+    },
+    {
+     "at": 0.38,
+     "text": "ركّبت إلكترونيات جديدة في اللوحة: زاد الوزن أمام المركز، فعاد نحو الأمام.",
+     "text_en": "You installed new avionics in the panel: there is more weight ahead of the center, so it moved back forward."
+    },
+    {
+     "at": 0.57,
+     "text": "نقلت وحدة من خلف اللوحة إلى مخروط الذيل: الوزن الفارغ لم يتغير، لكن المركز انتقل إلى الخلف كثيراً لأن الذيل بعيد عنه.",
+     "text_en": "You relocated a unit from behind the panel to the tailcone: the empty weight did not change, but the center moved well aft, because the tail is far from it."
+    },
+    {
+     "at": 0.79,
+     "text": "الاتجاه الصافي هو مجموع هذه الحركات. احسبه بالعزوم وقارنه بتوقعك، ثم اكتب السجل الجديد وعلّم القديم بأنه حُلّ محله.",
+     "text_en": "The net direction is the sum of these movements. Calculate it with moments and compare it with your prediction, then write the new record and mark the old one as superseded."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "مركز ثقل خلفي يغيّر طيران الطائرة",

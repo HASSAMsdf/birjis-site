@@ -2,6 +2,7 @@
 // canvas, every word drawn in English has a pair, and each lesson block points to a scene of its own kind with steps inside 0..1.
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
 import { SCENES } from "../site/v2/motion/scenes/index.js";
+import { scenePacks } from "../tools/motion/pack.mjs"; import * as draw from "../site/v2/motion/draw.js"; import * as kit from "../site/v2/motion/kit.js";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), THREE = createRequire(import.meta.url)("three"), AR = /[\u0600-\u06ff]/;
 const C = { bg: "#09090B", panel: "#111114", ink: "#FAFAFA", muted: "#A1A1AA", line: "#27272A", accent: "#FFB23E", power: "#F0705F", caution: "#E0A642", fuel: "#5FA4EA", hyd: "#52C28A", ctrl: "#5FA4EA", sys: "#3CC4C6", struct: "#8A8F98" };
 const FACTS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, "content/facts/c172s.json"), "utf8")).map((f) => [f.key, `${f.value} ${f.unit || ""}`]));
@@ -25,4 +26,9 @@ for (const s of Object.values(SCENES)) {
   test(`${s.id}: the same p gives the same picture, whatever came before`, () => { for (const [W, H] of SIZES) { const first = PS.map((p) => picture(s, p, W, H, "ar").ops.join("\n")); for (let i = PS.length - 1; i >= 0; i--) assert.equal(picture(s, PS[i], W, H, "ar").ops.join("\n"), first[i], `p ${PS[i]} at ${W}x${H}`); assert.ok(new Set(first).size > 6, "the picture moves"); } });
   test(`${s.id}: labels in both languages`, () => { const seen = new Set(); for (const p of PS) { for (const t of picture(s, p, 724, 452, "en").text) assert.ok(!AR.test(t), `Arabic in the English picture: ${t}`); for (const t of picture(s, p, 724, 452, "ar").text) seen.add(t); } assert.ok([...seen].some((t) => AR.test(t)), "Arabic labels are drawn"); for (const [a, e] of Object.entries(s.labels)) assert.ok(AR.test(a) && !AR.test(e), a); });
 }
+// the pages do not run the scene files but their packed texts (tools/motion/pack.mjs): a helper written after the scene's end was lost there once, and two lessons had no picture
+const PACKED = {}, packs = await scenePacks("G"); for (const t of Object.values(packs)) new Function("G", t)({ draw, kit, add: (s) => { PACKED[s.id] = s; } });
+test("the packed scenes draw what their files draw", () => { const bad = []; for (const s of Object.values(SCENES)) { const q = PACKED[s.id]; if (!q) { bad.push(`${s.id}: not packed`); continue; }
+  try { for (const p of PS) { const a = picture(s, p, 724, 452, "ar").ops.join("\n"); delete built[s.id]; const b = picture(q, p, 724, 452, "ar").ops.join("\n"); delete built[s.id]; if (a !== b) { bad.push(`${s.id}: another picture at ${p}`); break; } } } catch (e) { bad.push(`${s.id}: ${e.message}`); } }
+  assert.deepEqual(bad, []); });
 test("lesson blocks: a scene of the same kind, steps in order", () => { let n = 0; for (const t of ["engineer", "pilot"]) for (const f of fs.readdirSync(path.join(ROOT, "content/c172/lessons", t))) for (const b of JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/lessons", t, f), "utf8")).body.filter((x) => x.type === "motion")) { n++; const s = SCENES[b.scene]; assert.ok(s, `${f}: ${b.scene}`); assert.equal(s.kind, b.kind, f); assert.equal(b.steps[0].at, 0, f); b.steps.reduce((a, x) => { assert.ok(x.at > a && x.at < 1, `${f}: ${x.at}`); return x.at; }, -1); } assert.equal(n, Object.keys(SCENES).length, "every scene is used once"); });

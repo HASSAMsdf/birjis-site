@@ -60,6 +60,45 @@
    "text_en": "The oil is checked with the dipstick attached to the filler cap, after the engine has been stopped long enough for the oil to drain back into the sump. The sump capacity according to the Information Manual is {{fact:oil.sump}}, the total capacity including the filter is {{fact:oil.total}}, and the engine is not operated with less than {{fact:oil.min_operate}}. The manual recommends a level below full for short flights, because excess oil is blown out of the breather, and full for long flights.\n\nThe oil type and viscosity come from the aircraft manual and the engine manufacturer's publications: mineral oil during the break-in period of a new or overhauled engine, then ashless dispersant oil, with the viscosity chosen by the outside air temperature. Do not mix different types without checking the reference. After adding oil, secure the cap and wipe up any spills, since oil spilled on the exhaust is a fire hazard."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "dipstick_wait",
+   "caption": "انتظر الزيت حتى يعود، ثم اقرأ",
+   "caption_en": "Let the oil come back, then read",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "والمحرك يعمل يدور الزيت فيه كله، فينخفض مستواه في الحوض مع أن كميته لم تنقص.",
+     "text_en": "With the engine running, the oil goes round all of it, so the level in the sump drops though none has been lost."
+    },
+    {
+     "at": 0.19,
+     "show": 0.36,
+     "text": "تقيس بعد التوقف مباشرة: الزيت ما زال يعود من الأعلى، فيبدو المستوى تحت الحد الأدنى الذي لا يُشغَّل المحرك دونه.",
+     "text_en": "You measure right after stopping: the oil is still coming back from above, so the level looks below the minimum for running the engine."
+    },
+    {
+     "at": 0.41,
+     "show": 0.56,
+     "text": "تنتظر وقتاً يكفي، فيعود الزيت إلى الحوض ويرتفع المستوى وحده.",
+     "text_en": "You wait long enough, and the oil returns to the sump and the level rises by itself."
+    },
+    {
+     "at": 0.64,
+     "show": 0.78,
+     "text": "تقيس الآن: القراءة الصحيحة فوق الحد الأدنى {{fact:oil.min_operate}}، وتحت الامتلاء {{fact:oil.sump}}.",
+     "text_en": "Now you measure: the true reading is above the minimum of {{fact:oil.min_operate}} and below the full mark of {{fact:oil.sump}}."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "ولو أضفت زيتاً بحسب القراءة الأولى لزاد عن الامتلاء، ثم يخرج الزائد من فتحة التنفس حين يعمل المحرك.",
+     "text_en": "Had you added oil by the first reading, it would be over full, and the excess would be blown out of the breather once the engine runs."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الإطارات والدعامة الأمامية",
    "heading_en": "Tires and the nose strut",

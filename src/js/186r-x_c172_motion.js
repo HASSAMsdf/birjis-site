@@ -54,10 +54,16 @@ const MO_GL={
     return true;
   }
 };
-/* the scenes are a text in the page (C7MO_SRC, 186q) until the first lesson with a motion is opened */
-function moStart(){ if(typeof C7MO==="undefined"&&typeof C7MO_SRC==="string"){ const e=document.createElement("script"); e.textContent=C7MO_SRC; document.head.appendChild(e); e.remove(); } return typeof C7MO!=="undefined"; }
+/* the player (C7MO_SRC) and each scene (C7MO_SC) are texts in the page (186q) until a lesson that shows them is opened; in the open Claude copy
+   a scene comes with its module's words (BJ_MO, tools/pages/review_book.mjs) */
+function moStart(figs){
+  const run=t=>{ const e=document.createElement("script"); e.textContent=t; document.head.appendChild(e); e.remove(); };
+  if(typeof C7MO==="undefined"){ if(typeof C7MO_SRC!=="string") return false; run(C7MO_SRC); if(typeof C7MO==="undefined") return false; }
+  figs.forEach(f=>{ const id=f.getAttribute("data-motion"), t=C7MO.SCENES[id]?"":(window.BJ_MO||{})[id]||(typeof C7MO_SC!=="undefined"&&C7MO_SC[id])||""; if(t) run(t); });
+  return true;
+}
 function moMount(){
-  if(!LRN.el) return; if(typeof C7MO!=="undefined") C7MO.sweep(); if(!LRN.el.querySelector("figure[data-motion]")||!moStart()) return;
+  if(!LRN.el) return; if(typeof C7MO!=="undefined") C7MO.sweep(); const figs=LRN.el.querySelectorAll("figure[data-motion]"); if(!figs.length||!moStart(figs)) return;
   const F=(typeof C7D!=="undefined"&&C7D.facts)||{}, en=c7En();
   C7MO.mountAll(LRN.el,{scenes:C7MO.SCENES,lang:en?"en":"ar",gl:MO_GL,colours:()=>{ const c=lrnColors(); c.caution=(getComputedStyle(document.documentElement).getPropertyValue("--warn")||"").trim()||c.accent; return c; },
     fact:k=>{ const f=F[k]; return f&&f.status==="verified"?C7R.factText(f,en):""; }});

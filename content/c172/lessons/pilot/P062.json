@@ -76,6 +76,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "read_the_ground",
+   "caption": "لغة المطار على طريق واحد: من مدرج إلى مدرج",
+   "caption_en": "The airport's language on one route: from runway to runway",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "علامات المدرج بيضاء. تخرج منه على خط أصفر: الأصفر للممرات.",
+     "text_en": "Runway markings are white. You leave the runway on a yellow line: yellow is for taxiways."
+    },
+    {
+     "at": 0.19,
+     "show": 0.36,
+     "text": "تصل من جهة المدرج، فيأتيك الخطان المتقطعان أولاً: تعبرهما، ولا تتوقف حتى تتجاوزهما الطائرة كلها.",
+     "text_en": "You arrive from the runway side, so the two dashed lines come first: you cross them, and do not stop until the entire airplane has passed them."
+    },
+    {
+     "at": 0.38,
+     "show": 0.56,
+     "text": "اللوحة السوداء بحرف أصفر تقول أين أنت: الممر B. والصفراء بحرف أسود وسهم: الممر A إلى اليمين.",
+     "text_en": "The black sign with a yellow letter says where you are: taxiway B. The yellow one with a black letter and an arrow: taxiway A is to the right."
+    },
+    {
+     "at": 0.58,
+     "show": 0.77,
+     "text": "تصل الآن من جهة الممر، فيأتيك الخطان المتصلان أولاً ومعهما اللوحة الحمراء: تتوقف قبلهما حتى يأتي تصريح صريح.",
+     "text_en": "Now you arrive from the taxiway side, so the two solid lines come first, with the red sign: you stop before them until an explicit clearance comes."
+    },
+    {
+     "at": 0.79,
+     "text": "وليلاً تقول الأضواء الشيء نفسه: حافة المدرج بيضاء، وحافة الممر زرقاء، والأصفر الوامض ينبهك إلى موقع الانتظار.",
+     "text_en": "At night the lights say the same thing: the runway edge is white, the taxiway edge is blue, and flashing yellow warns you of the holding position."
+    }
+   ]
+  },
+  {
    "type": "check",
    "q_ar": "تدرج على ممر وأمامك لوحة سوداء عليها حرف B أصفر، وبجانبها لوحة صفراء عليها حرف A وسهم إلى اليمين. أين أنت، وإلى أين يذهب الممر A؟",
    "q_en": "You are taxiing on a taxiway. Ahead of you is a black sign with a yellow letter B, and next to it a yellow sign with the letter A and an arrow pointing right. Where are you, and where does taxiway A go?",

@@ -101,6 +101,44 @@
    "text_en": "In the 172S, the tanks can be filled to a reduced level, giving {{fact:fuel.reduced_usable_per_tank}} of usable fuel in each tank, and the fuel totalizer is then set to {{fact:fuel.totalizer_preset_reduced}}. This lets you carry an additional passenger or more baggage, but it shortens the range, so plan a fuel stop and an adequate reserve."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "weight_stack",
+   "caption": "كل شيء دخل الطائرة، فهل الوزن مسموح؟",
+   "caption_en": "Everything fits in the airplane, but is the weight allowed?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "يبدأ الحساب من الوزن الفارغ الأساسي المكتوب في سجل طائرتك نفسها. ما يبقى حتى الخط هو كل ما تستطيع حمله.",
+     "text_en": "The calculation starts from the basic empty weight in your own airplane's record. What is left up to the line is all you can carry."
+    },
+    {
+     "at": 0.16,
+     "show": 0.48,
+     "text": "في هذا المثال أربعة بالغين وأمتعة وخزانان ممتلئان. الكل اتسع في الطائرة، لكن المجموع تجاوز الوزن الأقصى للإقلاع.",
+     "text_en": "In this example there are four adults, baggage and two full tanks. Everything fits in the airplane, but the total has passed the maximum takeoff weight."
+    },
+    {
+     "at": 0.53,
+     "show": 0.63,
+     "text": "تنقص الوقود فيقصر الشريط والمدى معاً، ولا يزال المجموع فوق الحد: أعد الجمع بعد كل تغيير.",
+     "text_en": "You reduce the fuel, so both the bar and the range get shorter, and the total is still over the limit: add it up again after every change."
+    },
+    {
+     "at": 0.64,
+     "show": 0.78,
+     "text": "يبقى راكب على الأرض، فيصير المجموع ضمن الحد. القرار قبل الرحلة، لا على المدرج.",
+     "text_en": "One passenger stays on the ground, and the total is within the limit. The decision is made before the flight, not on the runway."
+    },
+    {
+     "at": 0.81,
+     "text": "فئة المنفعة حدها أقل، ومعها شروط: منطقة الأمتعة فارغة، والمقعد الخلفي خالٍ، ومركز الثقل ضمن مداها.",
+     "text_en": "The utility category has a lower limit, and conditions with it: an empty baggage area, an unoccupied rear seat, and a center of gravity within its range."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "فحص الوزن قبل كل رحلة",
    "title_en": "Weight check before every flight",

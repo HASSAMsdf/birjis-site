@@ -104,6 +104,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "light_gun_arrival",
+   "caption": "وصول بلا راديو: ماذا يقول ضوء البرج",
+   "caption_en": "Arriving without a radio: what the tower's light says",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "الراديو صامت والمرسل المجيب على {{fact:xpdr.lost_comm_code}}. تدخل دائرة المطار، وتبقي البرج في مرمى بصرك.",
+     "text_en": "The radio is silent and the transponder is on {{fact:xpdr.lost_comm_code}}. You enter the traffic pattern and keep the tower in sight."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "أحمر ثابت: أفسح لغيرك واستمر في الدوران. أمامك طائرة أخرى تهبط.",
+     "text_en": "Steady red: give way to other aircraft and continue circling. Another airplane is landing ahead of you."
+    },
+    {
+     "at": 0.4,
+     "show": 0.5,
+     "text": "أخضر وامض: عد للهبوط، وليس تصريحاً به بعد. تهز الجناحين نهاراً لتقول إنك رأيت.",
+     "text_en": "Flashing green: return for landing; it is not a clearance to land yet. By day you rock the wings to say you have seen it."
+    },
+    {
+     "at": 0.59,
+     "show": 0.665,
+     "text": "أخضر ثابت: مسموح لك بالهبوط. قبله لا تلمس المدرج.",
+     "text_en": "Steady green: you are cleared to land. Before it, you do not touch down."
+    },
+    {
+     "at": 0.78,
+     "text": "على الأرض يتغير المعنى: الأخضر الوامض نفسه صار تصريحاً بالدرج.",
+     "text_en": "On the ground the meaning changes: the same flashing green is now a clearance to taxi."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "كيف تقول للبرج إنك رأيت؟",
    "heading_en": "How do you tell the tower you have seen the signal?",

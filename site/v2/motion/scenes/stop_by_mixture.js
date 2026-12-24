@@ -1,0 +1,33 @@
+// P075: the engine is stopped with the mixture, not with the switch. Two engines side by side: on the left the spark goes and the fuel keeps coming, so unburned fuel stays in the cylinder; on the right the fuel goes and
+// the spark burns what is left. Later a hand moves the propeller and one magneto's ground lead is broken: the left one can fire. Then the order of the shutdown (nav3, section 4). The crank turns clockwise: seen from behind the engine, as from the seat.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, label, line, pipe, cylinder, disc, box, badge, hand, fade, arrow, D2R } from "../draw.js";
+// crank turns: running, running down (both stop at the same place, 40 degrees past the bottom), then the hand's pull
+const stopA = 360 * 9 + 220, ang = (p) => 360 * 6 * segLin(p, 0, 0.2) + (stopA - 2160) * (1 - (1 - segLin(p, 0.2, 0.44)) ** 1.8), PULL = (p) => 118 * seg(p, 0.62, 0.7);
+export default {
+  id: "stop_by_mixture", kind: "diagram", dur: 24,
+  labels: { "بالمفتاح": "With the switch", "بالخليط": "With the mixture", "الوقود": "Fuel", "الشرارة": "Spark", "وقود غير محترق": "Unburned fuel", "لا وقود": "No fuel", "تتحرك بقوة": "It kicks", "السلك الأرضي مقطوع": "Ground lead broken", "الخليط": "Mixture", "تتوقف المروحة": "Propeller stops", "مفتاح الإشعال": "Ignition switch", "المفتاح الرئيسي": "Master switch" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), fin = seg(p, 0.82, 0.86), bot = 66 * z, h = H - bot * fin, s = Math.min((h - 62 * z) / 3.42, W / 4.5), kick = seg(p, 0.7, 0.735);
+    line(g, [[W / 2, 8], [W / 2, h - 6]], C.line, 1.5);
+    for (const R of [0, 1]) { g.globalAlpha = R ? 1 : 1 - 0.62 * fin; const x = W * (R ? 0.77 : 0.27), y = h - s * 1.02, top = y - s * 1.98, cut = seg(p, 0.2, 0.24), spark = R ? 1 : 1 - cut, fuel = R ? 1 - cut : 1, spin = p < 0.44, a = ang(p) + (p > 0.6 ? PULL(p) + (R ? 0 : 150 * kick) : 0), cy = (a + 360) % 720, still = !spin;
+      // the propeller on the end of the crankshaft, seen from the front of the engine
+      const pa = a * D2R, PR = s * 0.96; if (spin) disc(g, x, y, PR, alpha(C.ink, 0.07), alpha(C.ink, 0.2), 1); line(g, [[x - Math.cos(pa) * PR, y - Math.sin(pa) * PR], [x + Math.cos(pa) * PR, y + Math.sin(pa) * PR]], mix(C.panel, !R && kick > 0.05 ? C.power : C.ink, 0.6), s * 0.13);
+      const on = cl(R ? 1 - segLin(p, 0.24, 0.32) : 1, 0, 1), hot = spin && spark > 0.5 && on > 0.05 && cy > 350 && cy < 450 ? 1 - (cy - 350) / 100 : !R && p > 0.7 ? seg(p, 0.695, 0.715) * (1 - 0.45 * seg(p, 0.72, 0.76)) * (1 - seg(p, 0.8, 0.84)) : 0, burnt = (spin && spark > 0.5 && on > 0.05 && cy > 355) || (!R && p > 0.71), mixIn = burnt ? 0 : R ? on : 1;
+      // the fuel's way in and what is left in the cylinder
+      const ix = x - s * 0.23, fy = top - s * 0.24; pipe(g, [[x - s * 1.18, fy], [ix, fy], [ix, top]], C, C.fuel, fuel > 0.5 ? 1 : 0, spin ? p * 800 : 40, { w: 6 * z, gap: 15 }); const gx = x - s * 0.84; if (R) { box(g, gx - 5 * z, fy - 10 * z, 10 * z, 20 * z, 2, C.panel, cut > 0.5 ? C.accent : C.muted, 1.8); if (cut > 0.5) line(g, [[gx, fy - 8 * z], [gx, fy + 8 * z]], C.accent, 4 * z); }
+      const c = cylinder(g, x, y, s, a, C, { fill: mixIn > 0.05 ? mix(C.bg, C.fuel, 0.25 + 0.4 * mixIn) : mix(C.bg, C.muted, burnt ? 0.4 : 0.12), fire: hot, inl: spin && cy < 180 ? Math.sin(cy / 180 * Math.PI) : 0, exh: spin && cy > 540 ? Math.sin((cy - 540) / 180 * Math.PI) : 0 });
+      if (mixIn > 0.05 && !hot) for (let i = 0; i < 12; i++) { const u = Math.abs(Math.sin(i * 12.99 + 1) * 437.5) % 1, v = Math.abs(Math.sin(i * 78.23 + 2) * 437.5) % 1; disc(g, x + lerp(-0.36, 0.36, u) * s, lerp(c.topY + s * 0.14, c.py - s * 0.32, v), 2.3 * z, mix(C.fuel, C.ink, 0.35)); }
+      // the plug: a spark while it is alive
+      const sx = x, sy = top - s * 0.16; line(g, [[sx, sy], [sx, top + 2]], C.ink, 3 * z); line(g, [[sx, sy], [sx, sy - s * 0.2], [x + s * 0.62, sy - s * 0.2]], spark > 0.5 && !(R && p > 0.5) ? C.accent : C.struct, 2); box(g, x + s * 0.52, sy - s * 0.29, s * 0.2, s * 0.18, 3, mix(C.panel, C.struct, 0.6), spark > 0.5 && !(R && p > 0.5) ? C.accent : C.muted, 1.6); const gl = R ? p > 0.5 : cut > 0.5, brk = p > 0.58, lx = x + s * 0.8; if (gl) { line(g, [[x + s * 0.72, sy - s * 0.2], [lx, sy - s * 0.2], [lx, top + s * (brk ? 0.02 : 0.42)]], C.struct, 2); if (brk) line(g, [[lx + 6 * z, top + s * 0.18], [lx, top + s * 0.42]], C.power, 2.6); for (const i of [0, 1, 2]) line(g, [[lx - (7 - 2.4 * i) * z, top + s * 0.42 + i * 4 * z], [lx + (7 - 2.4 * i) * z, top + s * 0.42 + i * 4 * z]], C.struct, 2); }
+      if ((spark > 0.5 && spin && cy > 330 && cy < 400) || (p > 0.69 && p < 0.8)) { for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3; line(g, [[x + Math.cos(t) * 3 * z, top + 6 * z + Math.sin(t) * 3 * z], [x + Math.cos(t) * 9 * z, top + 6 * z + Math.sin(t) * 9 * z]], C.accent, 2); } }
+      T.keep([x - s * 0.62, top - s * 0.4, s * 1.24, s * 1.9]); const good = p > 0.72; label(g, env.t(R ? "بالخليط" : "بالمفتاح"), x, 16 * z, { s: T.fs + 2, w: 700, c: good ? (R ? C.hyd : C.power) : C.ink });
+      const row = (t, X, c) => label(g, env.t(t), X, top - s * 0.62, { s: T.fs, w: 700, c }); if (p < 0.2) { row("الوقود", x - s * 0.72, C.fuel); row("الشرارة", x + s * 0.34, C.accent); } if (!R && p > 0.6 && p < 0.705) row("السلك الأرضي مقطوع", x, C.power);
+      if (p > 0.3 && p < (R ? 0.82 : 0.6)) row(R ? "لا وقود" : "وقود غير محترق", x, R ? C.hyd : C.accent);
+      // the hand that moves the propeller, and what happens
+      if (p > 0.56 && p < 0.82) { const ha = (ang(p) + PULL(Math.min(p, 0.7))) * D2R, q = [x + Math.cos(ha) * PR * 0.95, y + Math.sin(ha) * PR * 0.95]; hand(g, ...q, 22 * z, C); if (!R && kick > 0.1) { const A = []; for (let i = 0; i <= 14; i++) { const v = ha + (0.35 + 1.5 * kick * i / 14); A.push([x + Math.cos(v) * PR * 1.12, y + Math.sin(v) * PR * 0.98]); } line(g, A.slice(0, -1), C.power, 3); arrow(g, ...A[12], ...A[14], C.power, 3, 11); row("تتحرك بقوة", x, C.power); } } }
+    g.globalAlpha = 1;
+    // the order that follows from it
+    if (fin > 0.02) fade(g, fin, () => { g.fillStyle = C.bg; g.fillRect(0, h, W, H - h); const N = ["الخليط", "تتوقف المروحة", "مفتاح الإشعال", "المفتاح الرئيسي"], en = env.lang === "en", w = (W - 16 * z) / 4; N.forEach((t, i) => { const X = en ? 8 * z + w * (i + 0.5) : W - 8 * z - w * (i + 0.5), on = p > 0.86 + i * 0.035; box(g, X - w / 2 + 4, h + 4, w - 8, bot - 12 * z, 7, on ? alpha(C.accent, 0.14) : C.panel, on ? C.accent : C.line, 1.6); badge(g, String(i + 1), X, h + 19 * z, 9.5 * z, C, on ? C.accent : C.muted); label(g, env.t(t), X, h + 42 * z, { s: 12, w: 600, c: on ? C.ink : C.muted, mw: w - 16 }); }); });
+  },
+};

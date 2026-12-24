@@ -141,7 +141,11 @@ function c7GaPfd(g,h,info,s,ils,ts){
   g.strokeStyle="#fff"; g.lineWidth=0.5; g.beginPath(); for(let a=-30;a<=30;a+=2.5){ if(!a) continue; const y=-a*ppd, m=a%10===0?8:a%5===0?4:2; g.moveTo(-m,y); g.lineTo(m,y); } g.stroke();
   for(let a=-30;a<=30;a+=10){ if(!a) continue; const y=-a*ppd, t=String(Math.abs(a)); fdTx(g,t,-11.5,y,3.4,"#fff"); fdTx(g,t,11.5,y,3.4,"#fff"); }
   g.restore();
-  fdRoll(g,cx,cy,h*0.3,info.bank,"#fff",true);
+  /* the bank scale and its zero mark turn with the horizon, the pointer stays with the aircraft symbol (NAV III manual 2005, p. 7-16; the other way round from fdRoll) */
+  { const r=h*0.3; g.save(); g.translate(cx,cy); g.save(); g.rotate(-info.bank*FDD); g.strokeStyle="#fff"; g.lineWidth=0.5; g.beginPath(); g.arc(0,0,r,-Math.PI/2-1.05,-Math.PI/2+1.05); g.stroke();
+    g.beginPath(); for(let i=0;i<11;i++){ if(i===5) continue; const a=FD_RT[i]*FDD, l=(i===0||i===10||i===3||i===7)?3.2:1.8, sn=Math.sin(a), cn=Math.cos(a); g.moveTo(sn*r,-cn*r); g.lineTo(sn*(r+l),-cn*(r+l)); } g.stroke();
+    g.fillStyle="#fff"; g.beginPath(); g.moveTo(0,-r-0.4); g.lineTo(-2.2,-r-3.6); g.lineTo(2.2,-r-3.6); g.closePath(); g.fill(); g.restore();
+    g.fillStyle="#fff"; g.beginPath(); g.moveTo(0,-r+0.4); g.lineTo(-1.8,-r+3.4); g.lineTo(1.8,-r+3.4); g.closePath(); g.fill(); g.restore(); }
   /* command bars (autopilot on) and the single-cue aircraft symbol */
   if(ap.on){ const q=fdFdCue(info,s,ils); g.save(); g.translate(cx,cy-q.p*ppd); g.rotate(q.r*2*FDD); g.fillStyle=C.mag; g.beginPath(); g.moveTo(0,-0.6); g.lineTo(-15,5); g.lineTo(-13.4,6.2); g.lineTo(0,1.4); g.lineTo(13.4,6.2); g.lineTo(15,5); g.closePath(); g.fill(); g.restore(); }
   g.fillStyle=C.yel; g.strokeStyle="#000"; g.lineWidth=0.5; g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx-14,cy+5.6); g.lineTo(cx-8.5,cy+5.6); g.lineTo(cx,cy+2.4); g.lineTo(cx+8.5,cy+5.6); g.lineTo(cx+14,cy+5.6); g.closePath(); g.fill(); g.stroke();

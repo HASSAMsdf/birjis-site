@@ -66,6 +66,45 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bond_first",
+   "caption": "الربط أولاً، ثم الغطاء، والعودة بالعكس",
+   "caption_en": "Bond first, then the cap, and back in reverse",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.145,
+     "text": "لا ربط بين الطائرة والمركبة، وجهداهما مختلفان: تقترب الفوهة من الفتحة فتقفز شرارة وسط أبخرة الوقود.",
+     "text_en": "The aircraft and the truck are not bonded and their potentials differ: the nozzle nears the opening and a spark jumps in the fuel vapour."
+    },
+    {
+     "at": 0.19,
+     "show": 0.39,
+     "text": "الصحيح أن تصل أولاً سلك الربط من المركبة إلى الطائرة والغطاء مغلق، فيتساوى الجهدان.",
+     "text_en": "The right way is to connect the bonding wire from the truck to the aircraft first, with the cap closed, so the two potentials become equal."
+    },
+    {
+     "at": 0.41,
+     "show": 0.57,
+     "text": "ثم تصل ربط الفوهة بالطائرة، وبعده فقط تفتح غطاء الخزان.",
+     "text_en": "Then you connect the nozzle bond to the aircraft, and only after it do you open the tank cap."
+    },
+    {
+     "at": 0.59,
+     "show": 0.72,
+     "text": "يتدفق الوقود وتتجمع عليه شحنة، فتبقى الفوهة ملامسة للفتحة، ويجد كل فرق في الجهد طريقه في السلك لا في الهواء.",
+     "text_en": "The fuel flows and gathers a charge, so the nozzle stays in contact with the opening, and any difference in potential finds its way through the wire, not the air."
+    },
+    {
+     "at": 0.77,
+     "show": 0.915,
+     "text": "بعد الانتهاء تعكس الترتيب: تغلق الغطاء، ثم تفصل ربط الفوهة، ثم ربط المركبة.",
+     "text_en": "When it is done you reverse the order: close the cap, then disconnect the nozzle bond, then the truck bond."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: فتحة تعبئة الوقود، والخزان في الجناح، وخط تهوية الوقود الذي قد يخرج منه الوقود إن امتلأ الخزان وسخن",
    "label_en": "Show on the aircraft: the fuel filler opening, the tank in the wing, and the fuel vent line, from which fuel may come out if the tank is full and warms up",

@@ -105,6 +105,51 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "jack_lock",
+   "caption": "لماذا لا تثق برافعة بلا قفل",
+   "caption_en": "Why you never trust a jack without a lock",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "تضع كل رافعة تماماً تحت نقطة الرفع، ووسادة الرفع بينهما تمسك رأس الرافعة فلا ينزلق.",
+     "text_en": "You place each jack exactly under its jack point, with the jack pad between them holding the jack head so it does not slip."
+    },
+    {
+     "at": 0.15,
+     "show": 0.345,
+     "text": "ترفع الجهتين ببطء وبالتساوي: السائل يدفع ساق الرافعة، والطائرة تبقى أفقية، والذيل مسنود.",
+     "text_en": "You raise both sides slowly and evenly: the fluid pushes the ram up, the aircraft stays level, and the tail is supported."
+    },
+    {
+     "at": 0.365,
+     "show": 0.54,
+     "text": "صامولة القفل متروكة عالية، والسائل يتسرب ببطء: تهبط هذه الجهة، وتميل الطائرة عن وسادتها.",
+     "text_en": "The lock nut was left high, and the fluid leaks slowly: this side sinks, and the aircraft tilts off its pad."
+    },
+    {
+     "at": 0.57,
+     "show": 0.71,
+     "text": "الصحيح: تُحكم صامولة القفل إلى الأسفل كلما ارتفعت الرافعة، حتى تستقر على جسمها.",
+     "text_en": "The right way: you screw the lock nut down as the jack rises, until it rests on the jack's body."
+    },
+    {
+     "at": 0.72,
+     "show": 0.84,
+     "text": "يتسرب السائل نفسه، ولا يهبط شيء: الصامولة وجدار الرافعة يحملان الوزن بدل السائل.",
+     "text_en": "The same fluid leaks, and nothing sinks: the nut and the jack's wall carry the weight instead of the fluid."
+    },
+    {
+     "at": 0.86,
+     "show": 0.96,
+     "text": "عند الإنزال تُخلي ما تحت الطائرة، وتحرّر الأقفال، ثم تُنزل الجهتين معاً حتى تستقر العجلات.",
+     "text_en": "To lower it, you clear the area under the aircraft, release the locks, then lower both sides together until the wheels settle."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الرفع العلوي",
    "heading_en": "Hoisting",

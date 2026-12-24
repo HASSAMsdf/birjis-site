@@ -69,6 +69,44 @@
    "text_en": "Inspect each attach fitting after removing its fairings, and look for:\n\nGalvanic corrosion (ATA 51) around steel bolts in aluminum fittings; it shows as blistering in the paint or a white powder.\n\nFretting corrosion: when two surfaces in contact make small, repeated movements, a dark powder appears, running from the edge of the fitting.\n\nElongated holes, radial cracks running out from the edge of a hole, bent or corroded bolts, and a missing cotter pin (ATA 20).\n\nIf you suspect a crack, use nondestructive inspection by the method the manual specifies, such as eddy current in E034. A bolt is replaced with the hardware specified in the parts catalog and torqued to the value the manual specifies; we give no values here."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "strut_fretting",
+   "caption": "من أين يأتي المسحوق الداكن عند وصلة الدعامة؟",
+   "caption_en": "Where does the dark powder at the strut fitting come from?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "على الأرض يتدلى وزن الجناح ووقوده، فتنضغط الدعامة وتدفع وصلتها البرغي من جهة واحدة من الثقب.",
+     "text_en": "On the ground the weight of the wing and its fuel hangs down, so the strut is compressed and its fitting pushes the bolt with one side of the hole."
+    },
+    {
+     "at": 0.2,
+     "show": 0.37,
+     "text": "في الطيران يرفع الرفع الجناح، فتُشد الدعامة، وينتقل التلامس إلى الجهة المقابلة من الثقب.",
+     "text_en": "In flight lift raises the wing, so the strut is in tension, and the contact moves to the opposite side of the hole."
+    },
+    {
+     "at": 0.4,
+     "show": 0.58,
+     "text": "يتكرر هذا طيراناً بعد طيران. الحركة صغيرة جداً، والرسم يكبّرها، لكنها تحكّ السطحين حتى يسيل مسحوق داكن من حافة الوصلة.",
+     "text_en": "This repeats flight after flight. The movement is very small, and the drawing enlarges it, but it rubs the two surfaces until a dark powder runs from the edge of the fitting."
+    },
+    {
+     "at": 0.6,
+     "show": 0.76,
+     "text": "من الخارج تخفي الصامولة الثقب، ولا ترى إلا المسحوق. لا تمسحه كأنه اتساخ، فهو علامة التآكل الاحتكاكي.",
+     "text_en": "From the outside the nut hides the hole, and you see only the powder. Do not wipe it off as if it were dirt; it is the sign of fretting corrosion."
+    },
+    {
+     "at": 0.78,
+     "text": "تسند الجناح بالحوامل أولاً، ثم تفك الوصلة حسب الدليل. عندها قد تجد ثقباً استطال وشقاً شعاعياً يبدأ من حافته.",
+     "text_en": "You support the wing with the stands first, then take the joint apart according to the manual. Then you may find a hole that has elongated and a radial crack starting from its edge."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "العارضة العابرة في سقف المقصورة",
    "heading_en": "The carry-through spar in the cabin roof",

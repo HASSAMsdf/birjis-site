@@ -69,6 +69,44 @@
    "text_en": "Choose a spot where your propeller blast will not hit anyone, away from obstacles, with the nose into the wind if the spot allows. If someone is marshaling you with signals, follow them, but the final decision is yours: if you are unsure of the wing clearance, stop.\n\nEngine shutdown in the 172S is done with the mixture, not the switch: the engine stops when the mixture is pulled to idle cutoff and its fuel is cut off, so no unburned fuel remains in the cylinders to make moving the propeller more dangerous. Before that, set the parking brake, bring the throttle back to idle, and turn off the electrical equipment and the avionics. The AIM recommends listening on the emergency frequency {{fact:com.emergency_vhf}} before turning off the avionics, to make sure the ELT has not been activated by mistake after a hard landing. After the engine stops: ignition switch OFF and the key removed, then the master switch, then the standby battery, and record the flight times from the hour meter."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "stop_by_mixture",
+   "caption": "لماذا توقف المحرك بالخليط لا بالمفتاح؟",
+   "caption_en": "Why do you stop the engine with the mixture and not with the switch?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.136,
+     "text": "محركان يعملان: وقود يدخل الأسطوانة، وشرارة تحرقه في كل دورة.",
+     "text_en": "Two engines are running: fuel enters the cylinder, and a spark burns it in every cycle."
+    },
+    {
+     "at": 0.19,
+     "show": 0.36,
+     "text": "الأول تقطع شرارته بالمفتاح، والوقود ما زال يدخل. والثاني تقطع وقوده بالخليط، والشرارة تحرق ما بقي.",
+     "text_en": "You cut the first one's spark with the switch while fuel keeps coming in. You cut the second one's fuel with the mixture, and the spark burns what is left."
+    },
+    {
+     "at": 0.4,
+     "show": 0.55,
+     "text": "توقف الاثنان: في أسطوانة الأول وقود غير محترق، وأسطوانة الثاني خالية منه.",
+     "text_en": "Both have stopped: the first one's cylinder holds unburned fuel, and the second one's has none."
+    },
+    {
+     "at": 0.57,
+     "show": 0.78,
+     "text": "تحرّك يدٌ المروحة والسلك الأرضي مقطوع، فتقفز شرارة: الأول يشتعل وتدور مروحته بقوة، والثاني لا يجد ما يحرقه.",
+     "text_en": "A hand moves the propeller while the ground lead is broken, and a spark jumps: the first one fires and its propeller kicks, and the second finds nothing to burn."
+    },
+    {
+     "at": 0.82,
+     "text": "لذلك الترتيب: الخليط، ثم تتوقف المروحة، ثم مفتاح الإشعال، ثم المفتاح الرئيسي. ومع ذلك لا تلمس المروحة.",
+     "text_en": "Hence the order: mixture, the propeller stops, then the ignition switch, then the master switch. Even so, you do not touch the propeller."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: فرامل الوقوف والخانق والخليط ومفتاح الإشعال والمفتاح الرئيسي والبطارية الاحتياطية وعداد الساعات",
    "label_en": "Show in the cockpit: the parking brake, the throttle, the mixture, the ignition switch, the master switch, the standby battery and the hour meter",

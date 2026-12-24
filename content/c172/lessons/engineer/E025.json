@@ -48,6 +48,45 @@
    "text_en": "The airspeed indicator (ATA 34) is the clearest example. According to the Information Manual: the white arc, the full-flap operating range, is {{fact:speed.arc_white}}, while with flaps at {{fact:flaps.setting_10}} the limit is {{fact:speed.vfe_10}}, a speed above the white arc; the green arc, the normal operating range, is {{fact:speed.arc_green}}; the yellow arc, the caution range to be entered only in smooth air, is {{fact:speed.arc_yellow}}; and the red line, the never-exceed speed, is {{fact:speed.redline}}.\n\nThe engine has its own markings: the tachometer red line is {{fact:engine.tach_redline}}, and on modern displays the indication flashes red above {{fact:engine.tach_flash_above}}. Oil pressure has a green range of {{fact:oil.press_normal}} and red-line limits at {{fact:oil.press_min}} and {{fact:oil.press_max}}, and oil temperature has a maximum limit of {{fact:oil.temp_max_f}}.\n\nIn a G1000 NXi-style cockpit these markings appear as colored bands drawn by the software, so they cannot slip or fade. On analog instruments, they may be painted on the dial face or on the glass. If they are on the glass, there must be a slippage mark: a short white line running from the glass onto the instrument case, so if the glass rotates, the line breaks and you know the arcs are no longer in place."
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "slipped_glass",
+   "caption": "خط أبيض صغير يكشف أقواساً كاذبة",
+   "caption_en": "A small white line gives false arcs away",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "أقواس هذا العداد التناظري مرسومة على الزجاج، وعلامة الانزلاق خط واحد من الزجاج إلى علبة العداد.",
+     "text_en": "The arcs of this analog indicator are painted on the glass, and the slippage mark is one line from the glass to the case."
+    },
+    {
+     "at": 0.18,
+     "show": 0.37,
+     "text": "يدور الزجاج في علبته فتدور معه الأقواس كلها، ويبقى التدريج والمؤشر مكانهما، وينقطع الخط الأبيض.",
+     "text_en": "The glass turns in its case and all the arcs turn with it, while the scale and the needle stay, and the white line breaks."
+    },
+    {
+     "at": 0.39,
+     "show": 0.57,
+     "text": "يتجاوز المؤشر {{fact:speed.redline}}، والقوس تحته ما زال أصفر: العلامة تخدع من يقرأ اللون وحده.",
+     "text_en": "The needle goes past {{fact:speed.redline}}, and the arc under it is still yellow: the marking fools anyone who reads the colour alone."
+    },
+    {
+     "at": 0.59,
+     "show": 0.76,
+     "text": "في قمرة G1000 NXi-style يرسم البرنامج الأشرطة عند أرقامها، فتظهر السرعة نفسها في الأحمر ولا شيء ينزلق.",
+     "text_en": "In a G1000 NXi-style cockpit the software draws the bands at their numbers, so the same speed shows in the red and nothing slips."
+    },
+    {
+     "at": 0.79,
+     "show": 1,
+     "text": "خط مقطوع يعني عيباً يُسجَّل ويُعالَج قبل العودة إلى الخدمة، حتى يعود الخط واحداً والأقواس إلى مكانها.",
+     "text_en": "A broken line is a defect to record and fix before the return to service, until the line is one again and the arcs are back in place."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة الملون وشريط مؤشرات المحرك في شاشة NXi",
    "label_en": "Show in the cockpit: the colored airspeed tape and the engine indication strip on the NXi display",

@@ -43,6 +43,44 @@
    "text_en": "Choose the run-up area, or a place near the end of the runway where you do not block others. Point the nose into the wind if possible; this is better for engine cooling and for keeping the airplane steady. Make sure your propeller blast does not hit an aircraft or people behind you, and that the ground under the propeller is firm and free of gravel, because high power pulls stones into the blades.\n\nSet the parking brake and hold the brakes as well. Your eyes will be inside the cockpit a lot, but the airplane can creep forward at high power, so look up outside between one item and the next."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "runup_spot",
+   "caption": "أين تقف لتشغيل المحرك أرضياً، وأين تنظر؟",
+   "caption_en": "Where do you stop for the run-up, and where do you look?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "في هذا الوضع تقف خلفك طائرة، وتيار مروحتك يصيبها حتى بقدرة قليلة.",
+     "text_en": "In this position an airplane stands behind you, and your propeller blast hits it even at low power."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "توجّه المقدمة نحو الريح: يبرد المحرك أفضل، والتيار خلفك لا يصيب أحداً، والأرض تحت المروحة خالية من الحصى.",
+     "text_en": "You point the nose into the wind: the engine cools better, the blast behind you hits no one, and the ground under the propeller is free of gravel."
+    },
+    {
+     "at": 0.42,
+     "show": 0.55,
+     "text": "ترفع الدورات إلى {{fact:runup.rpm}}، فيقوى التيار، وتنزل عيناك إلى المؤشرات في الداخل.",
+     "text_en": "You raise the engine to {{fact:runup.rpm}}, the blast grows stronger, and your eyes go down to the gauges inside."
+    },
+    {
+     "at": 0.56,
+     "show": 0.74,
+     "text": "قد تغلب القدرة العالية الفرامل، فتزحف الطائرة نحو التي أمامها، وأنت لا ترى لأن عينيك في الداخل.",
+     "text_en": "The high power may overcome the brakes, and the airplane creeps toward the one ahead, and you do not see it because your eyes are inside."
+    },
+    {
+     "at": 0.76,
+     "text": "لذلك ترفع نظرك إلى الخارج بين بند وآخر: ترى الزحف مبكراً، فتضغط الفرامل وتخفض القدرة.",
+     "text_en": "So you look outside between one item and the next: you see the creep early, press the brakes and reduce the power."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "قبل التشغيل الأرضي (بكلماتنا؛ القائمة في POH)",
    "title_en": "Before the run-up (in our words; the checklist is in the POH)",

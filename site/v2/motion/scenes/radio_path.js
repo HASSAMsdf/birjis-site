@@ -1,0 +1,36 @@
+// P032: where the voice goes. The microphone key picks the radio, the radio sends on its active frequency only, and whoever stands on that frequency hears. The tower waits in the standby field: the call goes to somebody else.
+// Transferred, but the microphone is on the other radio: again somebody else. Both right: the tower hears. Many radios may be listened to at once, one only carries the voice. Names stand in the fields instead of numbers.
+import { cl, seg, lerp, alpha, mix, z1, tags, pipe, line, disc, box, poly, label, tower, house, radio, hand, tick, cross, fade } from "../draw.js";
+const mic = (p) => (p > 0.415 && p < 0.605 ? 1 : 0), swap = (p) => seg(p, 0.2, 0.27);
+export default {
+  id: "radio_path", kind: "cockpit", dur: 24,
+  labels: { "البرج": "Tower", "محطة أخرى": "Other station", "النشرة الآلية": "Broadcast", "النشط": "Active", "الاحتياطي": "Standby", "ميكروفون": "MIC", "استماع": "Listen", "لا يسمعك": "Hears nothing", "يسمعك": "Hears you", "مفتاح التبديل": "Transfer key", "مفتاح الإرسال": "Push-to-talk", "صوتك": "Your voice" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), fs = T.fs, m = mic(p), sw = swap(p), k = p * 1000 * z, col = [C.sys, C.muted, C.ctrl], N = ["البرج", "محطة أخرى", "النشرة الآلية"];
+    // the stations on the ground: 0 the tower, 1 another station, 2 the automatic broadcast
+    const gy = H * 0.2, bh = H * 0.066, g2 = gy + bh, sx = [W * 0.15, W * 0.5, W * 0.85], sh = H * 0.175; g.fillStyle = mix(C.bg, C.hyd, 0.16); g.fillRect(0, gy, W, bh); line(g, [[0, gy], [W, gy]], mix(C.bg, C.hyd, 0.5), 2);
+    // what sounds now: the call (from the pilot up) and what is heard (from the station down)
+    const act = sw < 0.5 ? 1 : 0, tx = (p > 0.05 && p < 0.18) || (p > 0.47 && p < 0.565) || (p > 0.62 && p < 0.735), to = m ? 2 : act, rx0 = sw > 0.99 && !tx && p > 0.29, rx2 = p > 0.79, hears = tx && to === 0;
+    // two radios side by side: the active field on the left, the standby field on the right, the transfer key between; under each its two keys on the audio panel
+    const cw = Math.min(W * 0.455, 330 * z), X = [W * 0.25 - cw / 2, W * 0.75 - cw / 2], ry = H * 0.35, rh = H * 0.17, fw = cw * 0.4, fh = H * 0.082, fy = ry + rh * 0.4, ax = X.map((x) => x + cw * 0.04 + fw / 2), bx = X.map((x) => x + cw * 0.96 - fw / 2), ky = H * 0.605, kw = cw * 0.4, kh = H * 0.1, px = W * 0.5, py = H * 0.9;
+    const r = H * 0.052, uy = ry - H * 0.036, way = (i, s) => [[px, py - r * 1.4], [px, ky + kh + H * 0.055], [ax[i], ky + kh + H * 0.055], [ax[i], ky + kh], [ax[i], ky], [ax[i], ry + rh], [ax[i], ry], [ax[i], uy], [sx[s], uy], [sx[s], g2 + 1]], ear = (i, s) => [[sx[s], g2 + 1], [sx[s], uy], [ax[i], uy], [ax[i], ry + rh], [ax[i], ry + rh + H * 0.03], [bx[i], ry + rh + H * 0.03], [bx[i], ky + kh + H * 0.055], [px, ky + kh + H * 0.055], [px, py - r * 1.4]];
+    const o = { w: 4.5 * z, gap: 17 * z, r: 3 * z, bare: true }; if (rx0) pipe(g, ear(0, 0), C, col[0], 1, k * 0.8, o); if (rx2) pipe(g, ear(1, 2), C, col[2], 1, k * 0.8, o); if (tx) pipe(g, way(m, to), C, C.accent, seg(p, m ? 0.47 : p < 0.3 ? 0.05 : 0.62, m ? 0.5 : p < 0.3 ? 0.09 : 0.65), k, o);
+    const lit = [tx && to === 0 ? C.accent : rx0 ? col[0] : C.muted, tx && to === 1 ? C.accent : C.muted, tx && to === 2 ? C.accent : rx2 ? col[2] : C.muted];
+    tower(g, sx[0], gy, sh, C); house(g, sx[1], gy, sh * 0.6, C); line(g, [[sx[1], gy - sh * 0.6], [sx[1], gy - sh * 0.95]], C.muted, 2); poly(g, [[sx[2] - sh * 0.16, gy], [sx[2] + sh * 0.16, gy], [sx[2], gy - sh]], null, C.muted, 1.8); line(g, [[sx[2] - sh * 0.1, gy - sh * 0.36], [sx[2] + sh * 0.1, gy - sh * 0.36]], C.muted, 1.6);
+    if (rx0 && !hears) radio(g, sx[0] + sh * 0.2, gy - sh * 0.95, 15 * z, k / 90, col[0]); radio(g, sx[2] + 4, gy - sh, 13 * z, k / 90, rx2 ? col[2] : C.muted);
+    sx.forEach((x, i) => { T.keep([x - sh * 0.24, gy - sh, sh * 0.48, sh]); T(N[i], x, gy + bh / 2, { at: "c", c: lit[i] === C.muted ? C.ink : lit[i], bg: null, mw: W * 0.27 }); });
+    if (tx) { const q = [sx[0] + sh * 0.24 + 13 * z, gy - sh * 0.72]; (hears ? tick : cross)(g, ...q, 7 * z, C); T(hears ? "يسمعك" : "لا يسمعك", q[0] + 7 * z, q[1], { at: "r", d: 5, c: hears ? C.hyd : C.power, bg: null }); }
+    [0, 1].forEach((i) => { const x = X[i], on = m === i; box(g, x, ry, cw, rh, 7, "#000000", on && tx ? C.accent : C.muted, on && tx ? 2.2 : 1.4); label(g, "COM" + (i + 1), x + cw / 2, ry + rh * 0.17, { s: fs * 0.95, w: 700, mono: true, c: on ? C.hyd : "#F4F6F8", bg: null });
+      T("النشط", ax[i], ry + rh * 0.17, { at: "c", c: C.hyd, bg: null, s: fs * 0.92, mw: fw }); T("الاحتياطي", bx[i], ry + rh * 0.17, { at: "c", c: C.muted, bg: null, s: fs * 0.92, mw: fw });
+      box(g, ax[i] - fw / 2, fy, fw, fh, 4, "#15191D", C.hyd, 1.8); box(g, bx[i] - fw / 2, fy, fw, fh, 4, "#15191D", "#7B858F", 1.2);
+      const u = i ? 0 : sw, f = (s, a, lift) => { const X0 = lerp(ax[i], bx[i], a); label(g, env.t(N[s]), X0, fy + fh / 2 - lift, { s: fs, w: 700, c: col[s] === C.muted ? "#F4F6F8" : col[s], mw: fw - 8 }); }, a0 = Math.sin(u * Math.PI) * fh * 0.62; if (i) f(2, 0, 0); else { f(1, u, a0 * 0.45); f(0, 1 - u, -a0 * 0.45); }
+      const tx0 = x + cw / 2, ty = fy + fh / 2; if (!(u > 0.02 && u < 0.98)) for (const s of [-1, 1]) { line(g, [[tx0 - cw * 0.055, ty + s * 5 * z], [tx0 + cw * 0.055, ty + s * 5 * z]], "#F4F6F8", 2 * z); line(g, [[tx0 + s * cw * 0.02, ty + s * 5 * z - 4 * z], [tx0 + s * cw * 0.055, ty + s * 5 * z], [tx0 + s * cw * 0.02, ty + s * 5 * z + 4 * z]], "#F4F6F8", 2 * z); } if (!i && p > 0.185 && p < 0.29) hand(g, tx0, ty, 34 * z, C);
+      const ear1 = i ? m === 1 || p > 0.775 : true,   // the MIC key turns the listening on too (CRG: Transmit/Receive)
+        key = (x0, t, h, c) => { box(g, x0 - kw / 2, ky, kw, kh, 5, h ? mix(C.panel, c, 0.35) : C.panel, h ? c : C.muted, h ? 2 : 1.3); label(g, "COM" + (i + 1), x0, ky + kh * 0.3, { s: Math.max(11, fs * 0.88), w: 700, mono: true, c: C.ink }); label(g, env.t(t), x0, ky + kh * 0.7, { s: Math.max(11, fs * 0.88), w: 600, c: h ? C.ink : C.muted, mw: kw - 6 }); }; key(ax[i], "ميكروفون", on, C.accent); key(bx[i], "استماع", ear1, C.sys); });
+    if (p > 0.385 && p < 0.44) hand(g, ax[1], ky + kh / 2, 34 * z, C); if (p > 0.575 && p < 0.625) hand(g, ax[0], ky + kh / 2, 34 * z, C); if (p > 0.75 && p < 0.8) hand(g, bx[1], ky + kh / 2, 34 * z, C);
+    // the pilot: a head with the headset, and the switch on the grip
+    disc(g, px, py, r, mix(C.panel, C.ink, 0.72)); g.beginPath(); g.arc(px, py, r * 1.12, Math.PI * 1.02, Math.PI * 1.98); g.strokeStyle = C.struct; g.lineWidth = r * 0.24; g.stroke(); for (const s of [-1, 1]) box(g, px + s * r * 1.08 - r * 0.22, py - r * 0.36, r * 0.44, r * 0.78, 3, rx0 || rx2 ? C.sys : C.struct, C.ink, 1.2); line(g, [[px - r * 1.05, py + r * 0.4], [px - r * 0.6, py + r * 0.95], [px - r * 0.1, py + r * 0.8]], tx ? C.accent : C.struct, r * 0.16);
+    const bxx = px + r * 3.5; box(g, bxx - r * 0.42, py - r * 0.8, r * 0.84, r * 2, r * 0.4, mix(C.panel, C.struct, 0.6), C.muted); disc(g, bxx, py - r * 0.36, r * 0.27, tx ? C.accent : C.panel, tx ? C.accent : C.ink, 1.6); T("مفتاح الإرسال", bxx + r * 0.42, py, { at: "r", d: 6, c: tx ? C.accent : C.muted, bg: null, mw: W - bxx - r * 0.42 - 22 }); if (tx) T("صوتك", px - r * 1.4, py + r * 0.4, { at: "l", d: 6, c: C.accent, bg: null });
+  },
+};

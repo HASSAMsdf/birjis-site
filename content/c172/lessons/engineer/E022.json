@@ -54,6 +54,44 @@
    "text_en": "The arms of the weighing points, that is, the wheel positions, are measured horizontally from the datum with the aircraft in a specified reference attitude. If the nose is raised or lowered, the horizontal distances between the wheels change, and part of the weight shifts from one wheel to another, so the calculated center of gravity comes out different from the real one.\n\nThat is why the Type Certificate Data Sheet (TCDS) specifies the leveling means: a place on the aircraft where the spirit level is placed, such as particular screws or a specific surface on the fuselage. We do not give the leveling means for the 172 here; take it from the latest revision of the data sheet and from the approved Maintenance Manual.\n\nLeveling the aircraft is done longitudinally, from nose to tail, and laterally, from wing to wing. On light aircraft it is usually adjusted by changing the nose strut extension or the tire pressures, or with shims under the wheels on the scales, as the manual allows."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "level_scales",
+   "caption": "الميل يغيّر القراءة، فيخطئ الحساب",
+   "caption_en": "A tilt changes the readings, and the calculation goes wrong",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "الطائرة على الموازين، لكن فقاعة ميزان الماء مالت: الأنف أعلى من الوضع المرجعي.",
+     "text_en": "The aircraft is on the scales, but the bubble in the spirit level has moved: the nose is higher than the reference attitude."
+    },
+    {
+     "at": 0.15,
+     "show": 0.36,
+     "text": "انتقل جزء من الوزن إلى العجلتين الرئيسيتين. فإن حسبت بهذه القراءات خرج مركز الثقل خلف موضعه الحقيقي.",
+     "text_en": "Part of the weight has shifted to the main wheels. If you calculate with these readings, the center of gravity comes out behind its true place."
+    },
+    {
+     "at": 0.38,
+     "show": 0.63,
+     "text": "تُعدّل امتداد الدعامة الأمامية حتى تتوسط الفقاعة، فتتغير القراءتان ويلتقي المحسوب بالحقيقي.",
+     "text_en": "You adjust the nose strut extension until the bubble is centered; both readings change, and the calculated point meets the true one."
+    },
+    {
+     "at": 0.65,
+     "show": 0.82,
+     "text": "حاجز عجلة بقي على ميزان واحد: يضيف وزناً ليس من الطائرة، ويسحب مركز الثقل المحسوب نحوه.",
+     "text_en": "A wheel chock was left on one scale: it adds weight that is not the aircraft's, and pulls the calculated center of gravity toward it."
+    },
+    {
+     "at": 0.84,
+     "text": "تطرح التارة، أي وزن الحاجز، من قراءة ميزانه، فيعود الحساب صحيحاً وتسجّله في التقرير.",
+     "text_en": "You subtract the tare, the chock's weight, from the reading of its scale; the calculation is right again and you record it in the report."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "خطوات الوزن: المبادئ",
    "title_en": "Weighing steps: the principles",

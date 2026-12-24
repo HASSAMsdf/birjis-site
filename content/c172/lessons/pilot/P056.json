@@ -102,6 +102,56 @@
    "text_en": "On the separate conventional indicator, if you fly roughly opposite to the selected course, the needle moves the opposite way from what you expect, so your corrections take you farther away. This is reverse sensing. The remedy is to select a course close to the direction you are flying, so the needle works as you expect.\n\nAbove the station there is a cone-shaped area where the signal cannot be read well, called the cone of confusion; in it the needle swings and the indicator flips. The receiver itself can also be in error; that is why FAA regulations require a periodic check of its accuracy before flight under instrument flight rules, using methods that include a VOR test facility (VOT) or a designated checkpoint marked on the airport. For VFR flight this check is not required, but it is a good habit."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "vor_passage",
+   "caption": "إلى المحطة ثم منها: ماذا تقول الإبرة وأين أنت؟",
+   "caption_en": "To the station and from it: what does the needle say, and where are you?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "تدير محدد المسار OBS فيدور خط المسار حول المحطة، حتى يمر بك: تتوسط الإبرة والمؤشر TO.",
+     "text_en": "You turn the course selector, OBS, and the course line turns about the station until it passes through you: the needle centers and the indicator shows TO."
+    },
+    {
+     "at": 0.15,
+     "show": 0.285,
+     "text": "انجرفت إلى يسار المسار فانحرفت الإبرة يميناً: المسار في جهة الإبرة. والجزء المظلل يضيق نحو المحطة لأن الإبرة تقيس زاوية لا مسافة.",
+     "text_en": "You have drifted left of the course and the needle has moved right: the course is on the needle's side. The shaded sector narrows toward the station because the needle measures an angle, not a distance."
+    },
+    {
+     "at": 0.29,
+     "show": 0.435,
+     "text": "تنعطف نحو الإبرة بزاوية صغيرة حتى تعود إلى الوسط، ثم تترك زاوية تصحيح تبقيها فيه.",
+     "text_en": "You turn toward the needle by a small angle until it returns to the center, then leave a correction angle that keeps it there."
+    },
+    {
+     "at": 0.45,
+     "show": 0.545,
+     "text": "فوق المحطة مخروط الالتباس: تتأرجح الإبرة ويتقلب المؤشر. ثبّت اتجاهك ولا تطارد الإبرة.",
+     "text_en": "Over the station is the cone of confusion: the needle swings and the indicator flips. Hold your heading and do not chase the needle."
+    },
+    {
+     "at": 0.57,
+     "show": 0.665,
+     "text": "بعد العبور يصبح المؤشر FROM: أنت على الشعاع الذي يساوي المسار المختار، وتبتعد عن المحطة.",
+     "text_en": "After the passage the indicator becomes FROM: you are on the radial that equals the selected course, flying away from the station."
+    },
+    {
+     "at": 0.68,
+     "show": 0.832,
+     "text": "عدت إلى الخلف والمسار المختار لم يتغير: المسار عن يمينك، والإبرة إلى اليسار. إن تبعتها ابتعدت أكثر. هذا هو الإحساس المعكوس.",
+     "text_en": "You have turned back and the selected course has not changed: the course is on your right, and the needle is to the left. If you follow it you go farther away. This is reverse sensing."
+    },
+    {
+     "at": 0.835,
+     "text": "العلاج أن تختار مساراً قريباً من اتجاه طيرانك: تنتقل الإبرة إلى اليمين، فتنعطف نحوها وتعود إلى المسار.",
+     "text_en": "The cure is to select a course near the direction you are flying: the needle moves to the right, and you turn toward it and return to the course."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الزعنفة التي يُركَّب عليها عادة هوائي الملاحة، والشاشتان اللتان تعرضان الإبرة",
    "label_en": "Show on the airplane: the vertical fin, where the navigation antenna is usually mounted, and the two displays that show the needle",

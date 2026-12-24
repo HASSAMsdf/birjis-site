@@ -43,6 +43,44 @@
    "text_en": "The Aviation Maintenance Technician Handbook—Airframe explains three methods in its first chapter.\n\nTruss structure (ATA 51): a framework of tubes or rods fixed together in triangles that carries all the loads, with a covering of fabric or sheet over it that carries almost nothing.\n\nMonocoque structure: the skin alone carries the loads, helped by bulkheads that keep the shape, like an eggshell. Any dent in it weakens the whole structure, so it needs a thick, heavy skin.\n\nSemi-monocoque structure: it combines the two ideas. The skin carries part of the loads and is supported by an internal structure of bulkheads, formers and stringers. This is the method of most modern metal aircraft, including the fuselage and wing of the 172."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "dent_three_ways",
+   "caption": "انبعاج واحد في ثلاثة هياكل",
+   "caption_en": "One dent in three structures",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "ثلاثة مخاريط ذيل يدفعها حمل الذيل نفسه إلى الأسفل. الخطوط المتحركة تريك طريق الحمل من الذيل إلى الجسم: في الأنابيب، أو في القشرة كلها، أو في الاثنين معاً.",
+     "text_en": "Three tailcones pushed down by the same tail load. The moving lines show you the load's way from the tail to the fuselage: in the tubes, in the whole skin, or in both together."
+    },
+    {
+     "at": 0.19,
+     "show": 0.43,
+     "text": "العربة نفسها تصيب الثلاثة. في الجملونية انبعج الغطاء وحده، والحمل ما زال يمر في الأنابيب السليمة.",
+     "text_en": "The same cart hits all three. On the truss only the covering is dented, and the load still passes through the sound tubes."
+    },
+    {
+     "at": 0.46,
+     "show": 0.59,
+     "text": "في أحادية القشرة لا طريق غير القشرة. الانبعاج في الجهة السفلى المضغوطة يقطع الطريق، فتنطوي القشرة ويهبط الذيل.",
+     "text_en": "In the monocoque there is no way but the skin. The dent on the compressed lower side cuts the way, so the skin folds and the tail drops."
+    },
+    {
+     "at": 0.61,
+     "show": 0.77,
+     "text": "في شبه أحادية القشرة يلتف الحمل حول الانبعاج عبر المقويات والحواجز، فيبقى الذيل. لكن ما حول الانبعاج صار يحمل أكثر.",
+     "text_en": "In the semi-monocoque the load goes round the dent through the stringers and bulkheads, so the tail holds. But what is around the dent now carries more."
+    },
+    {
+     "at": 0.79,
+     "text": "هذه بنية 172: القشرة تحمل، فلا تقل «غطاء فقط». حدد مكان الانبعاج، فالقريب من حاجز أو صف براشيم أخطر، ثم قيّمه ببيانات الشركة الصانعة.",
+     "text_en": "This is how the 172 is built: the skin carries load, so do not say “just a cover”. Locate the dent, because one near a bulkhead or a rivet row is more serious, then assess it with the manufacturer's data."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "semi_monocoque",
    "caption": "البنية شبه الأحادية القشرة: حواجز وإطارات تحفظ المقطع، ومقويات طولية تمتد بينها، وقشرة مبرشمة فوقها تتقاسم معها الأحمال.",

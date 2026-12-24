@@ -59,6 +59,44 @@
    "text_en": "A high-elevation airport measures lower pressure than an airport on the seashore, even when the weather is the same. Station pressure is therefore converted mathematically to what it would be at sea level, which makes comparison between stations possible. The conversion comes in two similar forms that are not the same number: sea level pressure, from which the isobars on weather charts are drawn, and the altimeter setting (called QNH by ICAO), computed on the assumption of the standard atmosphere so that the instrument reads the airport elevation while on the ground.\n\nOn weather charts, points of equal pressure are connected by lines called isobars. In a high-pressure system the air descends and warms, so the weather is usually fair, with visibility that haze or dust may limit. In a low-pressure system the air rises and cools, so clouds, rain and bad weather are common. Closely spaced isobars mean a large pressure difference over a short distance, that is, strong winds."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "station_column",
+   "caption": "احمل البارومتر من الشاطئ إلى مطار مرتفع",
+   "caption_en": "Carry the barometer from the shore up to a high airport",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الضغط الجوي هو وزن عمود الهواء فوقك. عند مستوى البحر في الجو القياسي يقرأ البارومتر {{fact:isa.sl_press_hpa}}.",
+     "text_en": "Atmospheric pressure is the weight of the column of air above you. At sea level in the standard atmosphere the barometer reads {{fact:isa.sl_press_hpa}}."
+    },
+    {
+     "at": 0.2,
+     "show": 0.41,
+     "text": "كلما صعدت بالبارومتر قصر العمود فوقه وخفّ وزنه، فتنزل القراءة: نحو {{fact:isa.press_lapse}} في الطبقات المنخفضة.",
+     "text_en": "As you carry the barometer up, the column above it gets shorter and lighter, so the reading falls: about {{fact:isa.press_lapse}} in the lower layers."
+    },
+    {
+     "at": 0.43,
+     "show": 0.6,
+     "text": "الطقس واحد فوق المحطتين، لكن ضغط المحطة مختلف. لو رسمت هذا الفرق على الخريطة لظننته منخفضاً.",
+     "text_en": "The weather is the same over both stations, yet their station pressure differs. If you drew this difference on the chart, you would take it for a low."
+    },
+    {
+     "at": 0.62,
+     "show": 0.8,
+     "text": "لذلك يضاف بالحساب عمود الهواء من المطار إلى مستوى البحر، فتتساوى القراءتان وتصبح المقارنة ممكنة.",
+     "text_en": "So the column of air from the airport down to sea level is added by calculation: the two readings become equal, and they can be compared."
+    },
+    {
+     "at": 0.82,
+     "text": "الآن إذا نقص أحد الرقمين فالسبب هو الطقس: منخفض فيه غيوم ومطر، ترسم حوله خطوط الضغط المتساوي.",
+     "text_en": "Now, if one of the two numbers is lower, the reason is the weather: a low with clouds and rain, and the isobars are drawn around it."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: فتحة الضغط الساكن التي يقيس منها مقياس الارتفاع ضغط الهواء",
    "label_en": "Show on the airplane: the static port from which the altimeter senses air pressure",

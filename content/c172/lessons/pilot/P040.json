@@ -52,6 +52,44 @@
    "text_en": "Three factors reduce air density. Altitude: the pressure is lower the higher you go. Temperature: hot air expands, so there is less mass in the same volume. Humidity: water vapor is lighter than the dry air it replaces, so humid air is slightly less dense.\n\nRemember it this way: high, hot and humid means poorer performance. And a low-elevation airport in extreme heat can behave like a much higher one."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "density_climb",
+   "caption": "المطار ثابت في مكانه، لكن الطائرة «تشعر» أنه صعد",
+   "caption_en": "The airport stays where it is, but the airplane “feels” that it has climbed",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "يخف الهواء القياسي كلما ارتفعت. حول طائرتك هواء بكثافة الجو القياسي عند ارتفاعها الضغطي نفسه: لا فرق.",
+     "text_en": "Standard air gets thinner the higher you go. Around your airplane the air has the density of the standard atmosphere at its own pressure altitude: no difference."
+    },
+    {
+     "at": 0.2,
+     "show": 0.45,
+     "text": "تشتد الحرارة فيتمدد الهواء وتقل كتلته في الحجم نفسه. الهواء القياسي بهذه الكثافة موجود أعلى بكثير: هذا هو الارتفاع الكثافي.",
+     "text_en": "It gets hot, so the air expands and there is less mass in the same volume. Standard air of this density is found much higher up: that is the density altitude."
+    },
+    {
+     "at": 0.47,
+     "show": 0.6,
+     "text": "والرطوبة تزيده قليلاً: بخار الماء أخف من الهواء الجاف الذي يحل محله.",
+     "text_en": "Humidity raises it a little more: water vapor is lighter than the dry air it replaces."
+    },
+    {
+     "at": 0.63,
+     "show": 0.855,
+     "text": "إقلاعان بالحمل نفسه: في ظهيرة حارة تنقص القدرة والدفع وترتفع السرعة الحقيقية المطلوبة، فيطول الدرج وتقل زاوية الصعود.",
+     "text_en": "Two takeoffs with the same load: on a hot afternoon power and thrust are lower and the true airspeed needed is higher, so the ground roll is longer and the climb angle smaller."
+    },
+    {
+     "at": 0.87,
+     "text": "في الصباح الباكر يبرد الهواء فينزل الارتفاع الكثافي من جديد. إذا ضاق الهامش فأجّل الرحلة إليه أو أنقص الوزن.",
+     "text_en": "In the early morning the air cools and the density altitude comes back down. If the margin is tight, postpone the flight until then or reduce the weight."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "ماذا يحدث للطائرة؟",
    "heading_en": "What happens to the airplane?",

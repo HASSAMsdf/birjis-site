@@ -91,6 +91,44 @@
    "text_en": "On long or wet grass, or on a paved runway with water on it, the friction between the tire and the surface decreases, so braking weakens. With enough water, hydroplaning can occur: the wheel rides on a layer of water and the brakes and steering are almost lost.\n\nIn the 172S, the brakes have their greatest effect once the wheels are firmly on the ground: retract the flaps after touchdown if the procedure allows, pull the control wheel back to transfer weight to the main wheels, then brake with increasing force without locking the wheels. A locked wheel on a wet surface skids and does not stop any sooner."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "hydroplane",
+   "caption": "المكبح نفسه على مدرج جاف ثم على مدرج عليه ماء",
+   "caption_en": "The same brake on a dry runway, then on one covered with water",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "على مدرج جاف يمسك الإطار بالسطح، فتبطئ الفرملة الطائرة وتتوقف عند مسافة الدرج التي يعطيها الجدول.",
+     "text_en": "On a dry runway the tire holds the surface, so braking slows the airplane and it stops at the landing roll given by the chart."
+    },
+    {
+     "at": 0.25,
+     "show": 0.335,
+     "text": "المدرج الآن عليه ماء كافٍ، والسرعة عالية: يتجمع الماء أمام الإطار ويدخل تحته.",
+     "text_en": "Now there is enough water on the runway and the speed is high: the water piles up in front of the tire and gets under it."
+    },
+    {
+     "at": 0.36,
+     "show": 0.54,
+     "text": "انزلاق مائي: تركب العجلة طبقة الماء ولا تلمس المدرج. المكبح مضغوط، لكن الفرملة والتوجيه يضيعان تقريباً.",
+     "text_en": "Hydroplaning: the wheel rides on the layer of water and does not touch the runway. The brake is pressed, but braking and steering are almost lost."
+    },
+    {
+     "at": 0.6,
+     "show": 0.74,
+     "text": "حين تنخفض السرعة يعود الإطار إلى المدرج، وعندها فقط تبدأ الفرملة بالعمل.",
+     "text_en": "When the speed has dropped, the tire comes back onto the runway, and only then does the braking begin to work."
+    },
+    {
+     "at": 0.8,
+     "text": "تتوقف بعد المسافة التي في الجدول. الجدول لا يعطي تصحيحاً للمدرج المبتل، فأضف هامشك أنت قبل الهبوط.",
+     "text_en": "You stop beyond the distance in the chart. The chart gives no correction for a wet runway, so add your own margin before the landing."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: ذراع القلابات وشريط السرعة والخانق والموازنة",
    "label_en": "Show in the cockpit: the flap lever, the airspeed tape, the throttle and the trim",

@@ -89,6 +89,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "prime_then_feed",
+   "caption": "لماذا يشتغل المحرك ثم يتوقف إن نسيت الخليط؟",
+   "caption_en": "Why does the engine start and then stop if you forget the mixture?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "المحرك ساكن، فمضخته لا تعمل، والخليط على قطع الخمول: لا وقود عند مدخل الأسطوانة.",
+     "text_en": "The engine is still, so its own pump does not work, and the mixture is at idle cutoff: there is no fuel at the cylinder's intake."
+    },
+    {
+     "at": 0.12,
+     "show": 0.29,
+     "text": "تحضّر المحرك البارد: تشغّل المضخة الإضافية وتقدّم الخليط لحظات، فيصل قليل من الوقود إلى المدخل.",
+     "text_en": "You prime the cold engine: you switch on the auxiliary pump and push the mixture forward for a few moments, and a little fuel reaches the intake."
+    },
+    {
+     "at": 0.31,
+     "show": 0.42,
+     "text": "تعيد الخليط إلى قطع الخمول وتطفئ المضخة. يبقى هذا الوقود القليل ينتظر الشرارة.",
+     "text_en": "You return the mixture to idle cutoff and switch the pump off. That little fuel stays and waits for the spark."
+    },
+    {
+     "at": 0.44,
+     "show": 0.615,
+     "text": "تدير المفتاح إلى START فيشتغل المحرك على الوقود المنتظر، وتترك المفتاح فيعود إلى BOTH.",
+     "text_en": "You turn the key to START, the engine starts on the waiting fuel, and you release the key, which goes back to BOTH."
+    },
+    {
+     "at": 0.63,
+     "show": 0.775,
+     "text": "تقدّم الخليط بسلاسة إلى الغني، فتغذيه مضخة المحرك ويستمر. وإن نسيته نفد الوقود القليل وتوقف بعد لحظات.",
+     "text_en": "You push the mixture smoothly to rich, so the engine pump feeds it and it keeps running. If you forget it, the little fuel runs out and it stops after moments."
+    },
+    {
+     "at": 0.79,
+     "text": "تراقب ضغط الزيت فوراً: يجب أن يرتفع إلى القوس الأخضر، وإلا أوقفت المحرك.",
+     "text_en": "You watch the oil pressure at once: it must rise into the green arc, or else you stop the engine."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: المضختين ووحدة التحكم بالوقود والهواء وصمام التوزيع والفوهات وبادئ التشغيل",
    "label_en": "Show on the airplane: the two fuel pumps, the fuel/air control unit, the distribution valve, the nozzles and the starter",

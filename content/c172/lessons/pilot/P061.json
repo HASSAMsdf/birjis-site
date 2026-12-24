@@ -81,6 +81,44 @@
    "text_en": "For example, the controller says: traffic at such-and-such o'clock, so many miles, heading in such-and-such direction, at such-and-such altitude. The clock position is measured from your ground track (P055), which the controller sees on the radar, not from your airplane's nose. So if you are correcting for a crosswind with the nose angled into the wind, the traffic will appear shifted to the side opposite the way the nose is angled, so widen your search there.\n\nSearch with an organized scan (P068), then respond: if you see it, say you have it in sight; if you do not see it, say you are looking; and if it passes without your seeing it, say so clearly. And do not assume the aircraft you saw is the one the controller means; it may be a different one."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "clock_from_track",
+   "caption": "موقع الساعة من المسار، والبحث من المقدمة",
+   "caption_en": "The clock position from the track, the search from the nose",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "يرى المراقب على الرادار مسارك الأرضي، ومنه يعدّ مواقع الساعة: الساعة الثانية عشرة أمام مسارك.",
+     "text_en": "On the radar the controller sees your ground track and counts the clock positions from it: twelve o'clock is ahead of your track."
+    },
+    {
+     "at": 0.18,
+     "show": 0.33,
+     "text": "حين تتطابق المقدمة مع المسار تجد حركة الساعة الثانية عشرة أمام المقدمة تماماً.",
+     "text_en": "When the nose lines up with the track, you find the twelve o'clock traffic straight ahead of the nose."
+    },
+    {
+     "at": 0.35,
+     "show": 0.53,
+     "text": "تهب الريح من اليمين فتميل المقدمة نحوها. مسارك لم يتغير، لكن ما أمام المقدمة صار فارغاً.",
+     "text_en": "The wind blows from the right, so the nose is angled into it. Your track has not changed, but the space ahead of the nose is now empty."
+    },
+    {
+     "at": 0.55,
+     "show": 0.71,
+     "text": "الحركة في مكانها، وتظهر لك إلى يسار المقدمة: توسّع البحث إلى الجانب المعاكس لميل المقدمة.",
+     "text_en": "The traffic is where it was, and it appears to the left of the nose: widen your search to the side opposite the way the nose is angled."
+    },
+    {
+     "at": 0.74,
+     "text": "والريح من اليسار تعكس الأمر: حركة في موقع الساعة الثانية تظهر لك أبعد إلى اليمين.",
+     "text_en": "Wind from the left reverses it: traffic at two o'clock appears farther to the right."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "أنت قائد الطائرة، لا الرادار",

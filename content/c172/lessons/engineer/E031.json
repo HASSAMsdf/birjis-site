@@ -41,6 +41,50 @@
    "text_en": "Torque is a force multiplied by an arm: the force you apply to the handle multiplied by the distance from the center of the nut to the point where the force is applied. That is why its unit combines a force and a length, such as the inch-pound or the newton-meter. Read the unit in the manual before you set the wrench; mixing up two units is one of the most common causes of wrong tightening.\n\nNot all the torque turns into tension in the bolt. Most of it is lost to friction: between the threads, and under the face of the nut. So if the condition of the threads changes, the actual tension changes a great deal even though the wrench reading is the same. The general values in AC 43.13 are written for clean, dry threads, so lubricated threads give more tension at the same torque, unless the reference calls for lubrication and gives its value for that condition. When the manufacturer gives a value for a joint, that value is the reference, not the general table."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bolt_preload",
+   "caption": "أين يذهب العزم الذي تضعه على المفتاح؟",
+   "caption_en": "Where does the torque you put on the wrench go?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "الشد قليل: بين الصامولة والقطع فراغ، فتتحرك القطعتان مع الاهتزاز وترتخي الوصلة.",
+     "text_en": "Too little tightening: there is a gap between the nut and the parts, so the two parts move with the vibration and the joint works loose."
+    },
+    {
+     "at": 0.16,
+     "show": 0.35,
+     "text": "تشد الصامولة إلى العزم المطلوب، فيتمدد البرغي كنابض ويضغط القطعتين معاً: هذا هو الشد المسبق.",
+     "text_en": "You tighten the nut to the required torque; the bolt stretches like a spring and clamps the two parts together: this is the preload."
+    },
+    {
+     "at": 0.37,
+     "show": 0.52,
+     "text": "أغلب العزم يضيع في الاحتكاك: تحت وجه الصامولة وبين الأسنان. الجزء الصغير الباقي فقط يمد البرغي.",
+     "text_en": "Most of the torque is lost to friction: under the face of the nut and between the threads. Only the small part that is left stretches the bolt."
+    },
+    {
+     "at": 0.54,
+     "show": 0.74,
+     "text": "الأسنان نفسها مزيّتة، وقراءة المفتاح هي نفسها: الاحتكاك أقل، فيتمدد البرغي أكثر مما قصدته قيمة كُتبت لأسنان جافة.",
+     "text_en": "The same threads, now oiled, and the same reading on the wrench: there is less friction, so the bolt stretches more than a value written for dry threads intended."
+    },
+    {
+     "at": 0.76,
+     "show": 0.885,
+     "text": "تتجاوز القيمة المطلوبة: يعبر البرغي حد مرونته، فيستطيل ويترقّق في وسطه.",
+     "text_en": "You go past the required value: the bolt passes its elastic limit, so it stretches out and thins at its middle."
+    },
+    {
+     "at": 0.895,
+     "text": "تفك الصامولة، فيبقى البرغي أطول مما كان ولا يعود إلى طوله: لم يعد نابضاً تثق به.",
+     "text_en": "You undo the nut, and the bolt stays longer than it was and does not return to its length: it is no longer a spring you can trust."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "أنواع مفاتيح العزم",
    "heading_en": "Types of torque wrench",

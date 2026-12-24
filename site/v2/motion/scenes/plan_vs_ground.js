@@ -1,0 +1,33 @@
+// P054: the chart from above and, under it on the same scale, the line of time. The pale airplane is the calculation (it is always straight above the clock), the solid one is the airplane. The headwind is stronger than forecast: the real one
+// comes late to the first checkpoint, the time is written, the next times are moved. Then the wind turns to the front left and pushes it to the right of the course: back to the course, and a new heading with the nose to the left.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, top, runTop, house, line, arrow, disc, tick, wind, curve, label, fade } from "../draw.js";
+const D = 0.17, A = 0.345, B = 0.58, E = 0.69, K = 0.66, F = 0.9, M = 0.455, R = 0.55, LATE = (x) => D + (x - D) / K, off = (x) => (x < A ? 0 : x < M ? (x - A) / (M - A) : x < R ? (R - x) / (R - M) : 0);
+export default {
+  id: "plan_vs_ground", kind: "flight", dur: 28,
+  labels: { "المقدر": "Plan", "الفعلي": "Actual", "نقطة مغادرة": "Departure point", "تقاطع": "Crossing", "منعطف نهر": "River bend", "الوجهة": "Destination", "حسابك": "Your calculation", "الريح": "Wind", "يمين المسار": "Right of course", "معلم خطي": "Line feature" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), mh = H * 0.68, cy = mh * 0.5, X = (u) => u * W, L = Math.min(34 * z, W * 0.095), dv = L * 1.05, blue = mix(C.bg, C.ctrl, 0.7), Y = (x) => cy + off(x) * dv;
+    // time (as a place along the course at the planned speed), the airplane, its heading
+    const t = D + (A - D) * segLin(p, 0.16, 0.29) + (LATE(A) - A) * segLin(p, 0.33, 0.4) + (LATE(M) - LATE(A)) * segLin(p, 0.6, 0.67) + (LATE(B) - LATE(M)) * segLin(p, 0.71, 0.83) + (LATE(E) - LATE(B)) * segLin(p, 0.87, 0.97), go = seg(p, 0, 0.12), fly = p > 0.15, px = fly ? D + (t - D) * K : lerp(0.06, D, go), py = fly ? Y(px) : lerp(mh * 0.84, cy, go), hdg = fly ? 90 - 50 * seg(px, M, M + 0.012) + 36 * seg(px, R - 0.012, R + 0.006) : 90 - 52 * (1 - seg(p, 0.07, 0.12));
+    // the land
+    g.save(); g.beginPath(); g.rect(0, 0, W, mh); g.clip(); g.fillStyle = mix(C.bg, C.hyd, 0.2); g.fillRect(0, 0, W, mh); for (const [x, y, w, h] of [[0.2, 0.04, 0.12, 0.22], [0.42, 0.7, 0.1, 0.24], [0.62, 0.1, 0.2, 0.2], [0.75, 0.68, 0.12, 0.26]]) { g.fillStyle = alpha(C.hyd, 0.12); g.fillRect(X(x), mh * y, W * w, mh * h); }
+    const lake = curve([[-1, 0], [-0.4, -0.9], [0.3, -0.3], [1, -0.7], [0.8, 0.5], [0, 0.8], [-1, 0]].map(([u, v]) => [X(D) + u * 17 * z, cy + v * 15 * z]), 6); g.beginPath(); lake.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.fillStyle = blue; g.fill();
+    const road = (q) => { line(g, q, C.muted, 6 * z); line(g, q, mix(C.bg, C.hyd, 0.2), 2.4 * z); }, rail = [[X(A) + mh * 0.15, 0], [X(A) - mh * 0.15, mh]]; road([[X(A) - 26 * z, 0], [X(A), cy], [X(A) + 14 * z, mh]]); line(g, rail, C.ink, 2); for (let i = 0; i < 22; i++) { const y = i * mh / 21, x = X(A) - (y - cy) * 0.3; line(g, [[x - 4.5 * z, y - 1.4 * z], [x + 4.5 * z, y + 1.4 * z]], C.ink, 1.6); } road([[X(F), 0], [X(F) + 5 * z, mh * 0.5], [X(F), mh]]);
+    line(g, curve([[0.72, -0.1], [0.68, 0.18], [0.63, 0.3], [0.58, 0.5], [0.57, 0.28], [0.54, 0.1], [0.56, -0.1]].map(([u, v]) => [X(u), v * mh]), 8), blue, 7 * z); for (const [x, y] of [[0.2, 0.84], [0.235, 0.9], [0.66, 0.8]]) house(g, X(x), mh * y, 11 * z, C);
+    runTop(g, X(0.06), mh * 0.84, 44 * z, 11 * z, 38, C); runTop(g, X(E), cy, 46 * z, 12 * z, 70, C);
+    // the course, the wind that is there, the track flown
+    line(g, [[X(D), cy], [X(E), cy]], C.ink, 1.8, { dash: [7, 6] }); const wa = lerp(Math.PI, 0.72 * Math.PI, seg(p, 0.6, 0.64)), wo = seg(p, 0.32, 0.36) * (1 - seg(p, 0.86, 0.9)); fade(g, wo, () => { wind(g, [X(0.2), 4, W * 0.6, mh - 8], wa, p * 2600 * z, alpha(C.sys, 0.55), { n: 14, len: 20 * z }); const q = [X(0.8), mh * 0.2]; arrow(g, q[0] - Math.cos(wa) * 22 * z, q[1] - Math.sin(wa) * 22 * z, q[0] + Math.cos(wa) * 22 * z, q[1] + Math.sin(wa) * 22 * z, C.sys, 4, 11); });
+    if (fly) { const q = [[X(D), cy]]; for (const x of [A, M, R, 1]) if (x < px) q.push([X(x), Y(x)]); q.push([X(px), py]); line(g, q, C.accent, 3); }
+    const see = seg(p, 0.18, 0.22) * (1 - seg(p, 0.4, 0.43)); fade(g, see, () => disc(g, X(A), cy, 17 * z, null, C.accent, 2.4));
+    const gh = seg(p, 0.16, 0.2) * (1 - seg(p, 0.55, 0.58)) + seg(p, 0.61, 0.64) * (1 - seg(p, 0.76, 0.8)), gx = p < 0.6 ? lerp(t, px, seg(p, 0.48, 0.55)) : px; fade(g, gh * 0.8, () => top(g, X(gx), cy, L, 90, C, { fill: mix(C.panel, C.ink, 0.72), edge: C.ink })); top(g, X(px), py, L, hdg, C, { hi: { wing: C.accent, fuselage: C.accent } }); T.keep([X(px) - L * 0.5, py - L * 0.45, L, L * 0.9]); g.restore();
+    // the log: estimated above, actual below, the clock
+    g.fillStyle = C.panel; g.fillRect(0, mh, W, H - mh); line(g, [[0, mh], [W, mh]], C.muted, 1.5); const y1 = lerp(mh, H, 0.42), y2 = lerp(mh, H, 0.8), sh = seg(p, 0.48, 0.56), on = seg(p, 0.12, 0.14); for (const y of [y1, y2]) line(g, [[X(D), y], [X(0.97), y]], C.line, 3);
+    label(g, env.t("المقدر"), X(0.075), y1, { s: T.fs, w: 700, c: C.ink, mw: W * 0.14 }); label(g, env.t("الفعلي"), X(0.075), y2, { s: T.fs, w: 700, c: C.accent, mw: W * 0.14 });
+    [[D, 0.13], [A, 0.4], [B, 0.83], [E, 0.97]].forEach(([x, w], i) => { const n = i > 1 ? lerp(x, LATE(x), sh) : x, lit = i > 1 && sh; line(g, [[X(x), cy + 10 * z], [X(n), y1]], alpha(C.ink, 0.28), 1.3, { dash: [3, 4] }); if (lit) { disc(g, X(x), y1, 3.5 * z, C.muted); if (n - x > 0.03) arrow(g, X(x), y1 + (i * 24 - 60) * z, X(n), y1 + (i * 24 - 60) * z, C.accent, 2, 7); } disc(g, X(n), y1, 7 * z, C.panel, lit ? C.accent : C.ink, 2.4); if (p >= w) tick(g, X(i ? LATE(x) : D), y2, 7.5 * z, C, C.accent); });
+    fade(g, on, () => { const x = X(t), y = mh + 1; line(g, [[x, y], [x, y2 + 9 * z]], C.sys, 2); disc(g, x, y, 10 * z, C.bg, C.sys, 2.4); const a = (t - D) * 14 - Math.PI / 2; line(g, [[x, y], [x + Math.cos(a) * 7 * z, y + Math.sin(a) * 7 * z]], C.sys, 2); });
+    // names
+    const bot = { at: "b", d: 24 * z }; if (on > 0.5 && p < 0.16) T("نقطة مغادرة", X(D), cy, { at: "b", d: 26 * z, c: C.accent }); if (p > 0.2 && p < 0.47) T("تقاطع", X(A), cy, { ...bot, c: C.accent }); if (p > 0.24 && p < 0.47) T("حسابك", X(gx), cy, { at: "t", d: L * 0.52 }); if (wo > 0.9) T("الريح", X(0.8), mh * 0.2 - 22 * z, { at: "t", d: 0, c: C.sys });
+    if (p > 0.665 && p < 0.715) T("يمين المسار", X(px), py + L * 0.45, { at: "b", d: 3, c: C.accent }); if (p > 0.8 && p < 0.86) T("منعطف نهر", X(0.6), cy, { at: "b", d: L * 0.75 }); if (p > 0.87) { T("الوجهة", X(E), cy, { at: "t", d: L * 0.78 }); T("معلم خطي", X(F), mh * 0.82, { at: "c", c: C.accent }); }
+  },
+};

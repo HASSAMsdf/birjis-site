@@ -71,6 +71,56 @@
    "text_en": "Walk around the airplane in the same order every time; a fixed order prevents forgetting. In each area, look with an eye that is searching for a fault, not one that just wants to be done: damage, leaks, loose parts, and things that do not belong on the airplane. And do not forget frost and ice: the surfaces must be completely clear of them before takeoff."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "walkaround_finds",
+   "caption": "الطائرة طارت قبل ساعة، فماذا تغيّر؟",
+   "caption_en": "The airplane flew an hour ago, so what has changed?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "قبل ساعة طارت هذه الطائرة بلا مشكلة، ومن بعيد تبدو كما كانت.",
+     "text_en": "An hour ago this airplane flew without a problem, and from a distance it looks just as it did."
+    },
+    {
+     "at": 0.115,
+     "show": 0.21,
+     "text": "تبدأ بالمقصورة: أحدهم ركّب قفل أدوات التحكم. تنزعه، ثم تخرج وتبدأ الدورة.",
+     "text_en": "You start in the cabin: someone has put the control lock in. You remove it, then go out and begin the walk."
+    },
+    {
+     "at": 0.265,
+     "show": 0.36,
+     "text": "عند الذيل ما زالت الطائرة مربوطة بالأرض. تفك الرباط، ثم تتأكد أن الدفتين تتحركان بحرية.",
+     "text_en": "At the tail the airplane is still tied to the ground. You untie it, then make sure the rudder and elevator move freely."
+    },
+    {
+     "at": 0.42,
+     "show": 0.51,
+     "text": "على الجناح الأيمن بقي غطاء الوقود مفتوحاً بعد التزود. ترى الكمية بعينك وتغلقه بإحكام.",
+     "text_en": "On the right wing the fuel cap was left open after refueling. You see the quantity with your own eyes and close it tightly."
+    },
+    {
+     "at": 0.575,
+     "show": 0.665,
+     "text": "في المقدمة بنى طائر عشاً في مدخل هواء التبريد. تراه حين تقف أمامه، فتزيله كله.",
+     "text_en": "At the nose a bird has built a nest in the cooling air inlet. You see it when you stand in front of it, and you remove all of it."
+    },
+    {
+     "at": 0.73,
+     "show": 0.82,
+     "text": "تحت الجناح الأيسر غطاء أنبوب بيتو ما زال مركّباً. تنزعه وتتأكد أن الأنبوب غير مسدود.",
+     "text_en": "Under the left wing the pitot cover is still on. You take it off and make sure the tube is not blocked."
+    },
+    {
+     "at": 0.89,
+     "text": "أغلقت الدورة: كل خلل ظهر من مكانه، لا من بعيد. لذلك تمشي بالترتيب نفسه في كل مرة.",
+     "text_en": "You have closed the loop: each fault showed itself from its own place, not from a distance. That is why you walk in the same order every time."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "ما تبحث عنه في كل منطقة",
    "title_en": "What to look for in each area",

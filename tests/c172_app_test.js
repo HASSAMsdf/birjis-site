@@ -193,7 +193,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     { const c = await pg.evaluate(() => { UIP.sys = 'ctrl'; const ids = uiIndex().list.filter(r => r.id.startsWith('c7_') && uiPass(r)).map(r => r.id); UIP.sys = ''; return { ids, wrong: C7_IDS.filter(id => /(^|\/|\s)27($|\/)/.test(PARTS[id].ata) !== (PARTS[id].sys === 'ctrl')) }; });
       ok(['c7_elevator', 'c7_rudder', 'c7_elevator_trim_tab', 'c7_control_lock', 'c7_aileron'].every(id => c.ids.includes(id)) && c.wrong.length === 0, 'the flight-controls filter lists every ATA 27 Cessna part (elevator, rudder, trim tab too): ' + JSON.stringify(c.wrong)); }
     // the detailed card never writes out a fact that is not verified (AMENDMENTS B1): «قيد التحقق» in its place, verified ones as they are
-    { const h = await pg.evaluate(() => { const F = { 'engine.power': C7D.facts['engine.power'], 'elt.freq_406': C7D.facts['elt.freq_406'], 'com.emergency_vhf': C7D.facts['com.emergency_vhf'] };
+    { const h = await pg.evaluate(() => { const held = (k) => ({ ...C7D.facts[k], status: 'needs_review' }), F = { 'engine.power': C7D.facts['engine.power'], 'elt.freq_406': held('elt.freq_406'), 'com.emergency_vhf': held('com.emergency_vhf') };   // held here by the test, whatever their state is today
         const d = document.createElement('div'); d.innerHTML = c7CardHTML({ status: 'published', description_ar: 'القدرة {{fact:engine.power}} والتردد {{fact:elt.freq_406}}', inspection_ar: ['استمع على {{fact:com.emergency_vhf}}'] }, F, 'fetch');
         return { st: [F['engine.power'].status, F['elt.freq_406'].status, F['com.emergency_vhf'].status], t: d.textContent }; });
       ok(h.st.join() === 'verified,needs_review,needs_review' && h.t.includes('180 BHP') && !/406|121\.5/.test(h.t) && (h.t.match(/قيد التحقق/g) || []).length === 2, 'the fetched card writes verified facts only, «قيد التحقق» for the others ' + JSON.stringify(h.t)); }
@@ -735,10 +735,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         return { n: bs.length, flex: bs.filter((b) => /flex/.test(getComputedStyle(b).display)).length, wb: wb.length, glued: wb.filter((b) => [...b.querySelectorAll('bdi')].some((x) => / $/.test((x.previousSibling || {}).data || '') && !b.innerText.includes(' ' + x.textContent))).map((b) => b.innerText) }; });
       ok(qc.n > 0 && !qc.flex && qc.wb > 0 && !qc.glued.length, `${W}px E002: the quiz choices keep their spaces around Latin words (${qc.wb} with a <bdi>, ${qc.flex} flex) ${qc.glued.join(' | ')}`);
       // a quiz question that cites a fact still under review in its stem or a choice is left out (every choice would read «قيد التحقق»)
+      // (the test itself holds the fact of one question, whatever the facts' state is today, and gives it back)
+      const HK = FIX.lessons.P008.quiz.map((q) => (JSON.stringify([q.q_ar, q.choices_ar]).match(/\{\{fact:([a-z0-9_.]+)/) || [])[1]).find(Boolean), hold = (k, st) => pg.evaluate(([k, st]) => { const w = C7D.facts[k].status; for (const R of [C7D.facts, C7L_IN.facts]) if (R && R[k]) R[k].status = st; c7lFill(LESSONS.c7p[7], c7lInline('P008')); return w; }, [k, st]), was = await hold(HK, 'needs_review');
       await pg.evaluate('lrnOpen("c7p",7,false)'); await pg.waitForTimeout(300);
       const hq = await pg.evaluate((L) => { const F = C7D.facts, held = (t) => [...String(t).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].some((m) => !F[m[1]] || F[m[1]].status !== 'verified');
         return { all: L.quiz.length, keep: L.quiz.filter((q) => ![q.q_ar, ...q.choices_ar].some(held)).length, shown: document.querySelectorAll('#lArt .lquiz .lq').length, nr: [...document.querySelectorAll('#lArt .lquiz .lq')].filter((e) => /قيد التحقق/.test(e.textContent)).length }; }, FIX.lessons.P008);
-      ok(hq.all === 5 && hq.keep >= 1 && hq.keep < hq.all && hq.shown === hq.keep && !hq.nr, `${W}px P008: the quiz leaves out the questions built on facts under review (${hq.shown} of ${hq.all} shown, ${hq.nr} with «قيد التحقق»)`);
+      ok(hq.all === 5 && hq.keep >= 1 && hq.keep < hq.all && hq.shown === hq.keep && !hq.nr, `${W}px P008: the quiz leaves out the questions built on facts under review (${hq.shown} of ${hq.all} shown, ${hq.nr} with «قيد التحقق»)`); await hold(HK, was);
       // the module picker opens the first lesson of the chosen module (back in the engineer's book, which P008 above left)
       await pg.evaluate('lrnOpen("c7e",1,false)'); await pg.waitForTimeout(300);
       const m3 = await pg.evaluate(() => { const s = document.querySelector('#c7Pick select'), o = s.options[2]; s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return +o.value; }); await pg.waitForTimeout(400);
@@ -792,11 +794,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
           const e = await ln(); await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600); const a = await ln(); await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(600); const e2 = await ln();
           ok(e[0] === en.want && !e[1] && a[0] === en.want && a[1] && !e2[1], 'the lesson header: its English sub-line is hidden in English (it repeated the title), shown in Arabic ' + JSON.stringify([e, a, e2])); }
         // the review copy's «Being checked» list in English: the reviewers' claims stay Arabic, a fact under review in them reads «قيد التحقق»
-        // (E071's run-up claim read «فحص المغناطيسين عند being checked»)
-        { await pg.evaluate((d) => { C7L_IN.lessons.E071 = d; c7lFill(LESSONS.c7e[70], c7lInline('E071')); }, require('./lib/c7fixture.cjs')(['E071']).lessons.E071);
+        // (a run-up claim read «فحص المغناطيسين عند being checked»)
+        { await pg.evaluate((d) => { C7L_IN.lessons.E071 = d; c7lFill(LESSONS.c7e[70], c7lInline('E071')); }, (() => { const d = require('./lib/c7fixture.cjs')(['E071']).lessons.E071, n = d.needs_review[0], t = 'فحص المغناطيسين عند {{fact:runup.mag_drop_max}}'; d.needs_review.push(typeof n === 'string' ? t : { ...n, claim_ar: t }); return d; })());   // its claims hold no fact any more: one is added here
+          const RK = 'runup.mag_drop_max', hold71 = (st) => pg.evaluate(([k, st]) => { const w = C7D.facts[k].status; for (const R of [C7D.facts, C7L_IN.facts]) if (R && R[k]) R[k].status = st; c7lFill(LESSONS.c7e[70], c7lInline('E071')); return w; }, [RK, st]), w71 = await hold71('needs_review');   // held here by the test
           await pg.evaluate('lrnOpen("c7e",70,false)'); await pg.waitForTimeout(400);
           const rv = await pg.evaluate(() => ({ h: ((document.querySelector('#lArt .c7l .review h2') || {}).textContent || '').trim(), li: [...document.querySelectorAll('#lArt .c7l .review li')].map((x) => x.textContent) }));
-          ok(/^Being checked/.test(rv.h) && rv.li.length && !rv.li.some((t) => /being checked/i.test(t)) && rv.li.some((t) => /قيد التحقق/.test(t)), 'English review copy, E071: the «Being checked» list keeps its Arabic claims whole, «قيد التحقق» inside them ' + JSON.stringify([rv.h, rv.li.slice(0, 1)]));
+          ok(/^Being checked/.test(rv.h) && rv.li.length && !rv.li.some((t) => /being checked/i.test(t)) && rv.li.some((t) => /قيد التحقق/.test(t)), 'English review copy, E071: the «Being checked» list keeps its Arabic claims whole, «قيد التحقق» inside them ' + JSON.stringify([rv.h, rv.li.slice(0, 1)])); await hold71(w71);
           await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300); }
         // every title in English, with an airliner on screen too (the airliner dictionary knows parts of some titles: «الحواجز والغطاء»)
         for (const bk of ['c7e', 'c7p']) { await pg.evaluate((bk) => lrnOpen(bk, 0, false), bk); await pg.waitForTimeout(300);

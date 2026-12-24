@@ -48,6 +48,45 @@
    "text_en": "In the cabin, the bulkheads and formers carry concentrated loads: the firewall at the front, the door posts near the wing attachments, and the floor structure above the main landing gear.\n\nIn the tailcone, a series of bulkheads, getting smaller in section toward the rear, is tied together by the stringers and the skin. The aft bulkheads are the strongest, because they carry the attach points of the horizontal stabilizer and the vertical stabilizer, and through them the tail loads enter the fuselage.\n\nInside the tailcone, the elevator, rudder and trim tab cables run over pulleys and fairleads. That is why damage to an aft bulkhead may also affect these cables."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "tail_strike",
+   "caption": "خدش صغير من الخارج: أين ذهبت الصدمة؟",
+   "caption_en": "A small scrape outside: where did the blow go?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "يرتفع الأنف كثيراً في التسوية قبل الهبوط، فيلمس أسفل مخروط الذيل المدرج.",
+     "text_en": "The nose rises too much in the landing flare, and the underside of the tailcone touches the runway."
+    },
+    {
+     "at": 0.2,
+     "text": "من الخارج لا ترى إلا خدشاً صغيراً تحت مخروط الذيل، والباقي يبدو سليماً.",
+     "text_en": "From outside you see only a small scrape under the tailcone, and the rest looks sound."
+    },
+    {
+     "at": 0.375,
+     "text": "تحت القشرة قد تنتقل الصدمة إلى الحواجز الخلفية، وهي مربوطة بالمقويات الطولية والقشرة.",
+     "text_en": "Under the skin the blow may travel to the aft bulkheads, which are tied together by the stringers and the skin."
+    },
+    {
+     "at": 0.55,
+     "text": "وعلى هذه الحواجز نقاط تثبيت المثبت الأفقي والمثبت العمودي، ومنها تدخل أحمال الذيل إلى الجسم.",
+     "text_en": "These bulkheads carry the attach points of the horizontal and the vertical stabilizer, and through them the tail loads enter the fuselage."
+    },
+    {
+     "at": 0.72,
+     "text": "وتمر داخل المخروط كابلات دفتي الارتفاع والاتجاه على بكراتها، فقد يمسها الضرر أيضاً.",
+     "text_en": "The elevator and rudder cables run over their pulleys inside the tailcone, so the damage may affect them too."
+    },
+    {
+     "at": 0.87,
+     "text": "قبل الطيران التالي تفحص الثلاثة حسب الدليل: الحواجز الخلفية، ونقاط تثبيت المثبتين، والكابلات.",
+     "text_en": "Before the next flight you inspect all three according to the manual: the aft bulkheads, the attach points of the two stabilizers and the cables."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: جسم الطائرة ومخروط الذيل بحواجزه ومقوياته، وحجرة الأمتعة، ونقاط اتصال المثبتين",
    "label_en": "Show on the aircraft: the fuselage and the tailcone with its bulkheads and stringers, the baggage compartment, and the attach points of the two stabilizers",

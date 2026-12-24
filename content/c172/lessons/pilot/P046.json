@@ -39,6 +39,44 @@
    "text_en": "Air moves from high pressure to low pressure, and the force that pushes it is the pressure gradient force. The closer together the isobars on the chart, the greater the difference and the stronger the wind.\n\nBut the earth rotates, which produces the Coriolis force, deflecting moving air to the right in the Northern Hemisphere. Aloft, the two effects roughly balance, so the wind blows parallel to the isobars. That is why, in our Northern Hemisphere, the wind circulates clockwise around a high-pressure system and the opposite way around a low.\n\nNear the earth's surface, friction slows the wind, which weakens the Coriolis effect, and the wind crosses the isobars at an angle toward the low. That is why the wind on the ground often differs from the wind a little higher up, in both speed and direction."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "wind_balance",
+   "caption": "لماذا لا تذهب الريح مباشرة إلى المنخفض؟",
+   "caption_en": "Why does the wind not go straight to the low?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "خريطة من فوق في نصف الكرة الشمالي. قوة فرق الضغط تدفع الهواء من المرتفع نحو المنخفض، فيبدأ بالتحرك.",
+     "text_en": "A map seen from above, in the Northern Hemisphere. The pressure gradient force pushes the air from the high toward the low, and it starts to move."
+    },
+    {
+     "at": 0.15,
+     "show": 0.33,
+     "text": "كلما أسرع ظهرت قوة كوريوليس، وهي على يمين اتجاه حركته دائماً، فتحرفه إلى اليمين.",
+     "text_en": "As it gathers speed the Coriolis force appears, always to the right of its motion, and turns it to the right."
+    },
+    {
+     "at": 0.35,
+     "show": 0.525,
+     "text": "في الأعلى تتقابل القوتان وتتوازنان تقريباً، فتهب الريح موازية لخطوط الضغط بدل أن تعبرها.",
+     "text_en": "Aloft the two forces face each other and roughly balance, so the wind blows parallel to the isobars instead of crossing them."
+    },
+    {
+     "at": 0.54,
+     "show": 0.76,
+     "text": "لذلك تدور الريح حول المرتفع باتجاه عقارب الساعة، وحول المنخفض عكسها.",
+     "text_en": "That is why the wind goes round the high clockwise, and round the low the other way."
+    },
+    {
+     "at": 0.78,
+     "text": "انزل نحو السطح: الاحتكاك يبطئ الريح فيضعف كوريوليس، فتميل عبر خطوط الضغط نحو المنخفض. تغيّر الاتجاه والسرعة معاً.",
+     "text_en": "Come down toward the surface: friction slows the wind, so Coriolis weakens and the wind slants across the isobars toward the low. Both direction and speed have changed."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "رياح محلية",
    "heading_en": "Local winds",

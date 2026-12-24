@@ -92,6 +92,41 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "ply_repair",
+   "caption": "أثر صغير على غطاء العجلة: ماذا تحته، وكيف يُصلَح؟ (عدد الطبقات للتوضيح)",
+   "caption_en": "A small mark on the wheel fairing: what is under it, and how is it repaired? (The number of plies is illustrative)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "ضربة صغيرة على غطاء من الألياف الزجاجية لم تترك على السطح إلا أثراً صغيراً.",
+     "text_en": "A small blow on a fiberglass fairing left only a small mark on the surface."
+    },
+    {
+     "at": 0.17,
+     "text": "تخيّل الطبقات مفصولة: الضرر في الداخل أوسع من أثره على السطح، والطبقات متكسرة ومنفصلة. لذلك تحدد امتداده بفحص النقر، فالصوت فوقه مكتوم.",
+     "text_en": "Picture the plies apart: the damage inside is wider than its mark on the surface, and the plies are broken and separated. That is why you determine its extent with a tap test: the sound over it is dull."
+    },
+    {
+     "at": 0.37,
+     "text": "أزل المادة التالفة كلها، ثم صنفر الحواف بانحدار تدريجي، فتصير الفتحة أوسع كلما اقتربت من السطح.",
+     "text_en": "Remove all the damaged material, then sand the edges to a gradual taper, so the opening gets wider toward the surface."
+    },
+    {
+     "at": 0.55,
+     "text": "ضع طبقات جديدة مشرّبة بالراتنج، بعدد الطبقات الأصلية واتجاه أليافها وبمقاسات متدرجة. هنا توضع الأصغر أولاً.",
+     "text_en": "Lay up new plies wetted with resin, matching the number of original plies and their fiber direction, in stepped sizes. Here the smallest goes in first."
+    },
+    {
+     "at": 0.79,
+     "text": "اترك الإصلاح يتصلب، ثم صنفره حتى يستوي مع الشكل الأصلي، واطلِه.",
+     "text_en": "Let the repair cure, then sand it until it is level with the original contour, and paint it."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "البلاستيك الحراري",
    "heading_en": "Thermoplastics",

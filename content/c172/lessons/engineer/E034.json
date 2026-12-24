@@ -70,6 +70,44 @@
    "text_en": "Magnetic particle inspection is for magnetic materials only, such as most types of steel, and does not work on aluminum. The part is magnetized, and if a crack cuts across the lines of the field, the field leaks at it and attracts fine iron particles, dry or suspended in a liquid, which reveal the crack. A crack parallel to the field does not show, so the part is magnetized in two directions.\n\nIt detects surface and near-surface cracks. Afterward the part must be demagnetized, because residual magnetism attracts filings and may affect the compass if the part is near it."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "magnetic_particles",
+   "caption": "لماذا تُمغنط القطعة في اتجاهين؟",
+   "caption_en": "Why is the part magnetized in two directions?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "قطعة فولاذية تبدو سليمة، وفيها شقان لا تراهما العين: واحد بعرضها، وواحد على طولها.",
+     "text_en": "A steel part that looks sound, with two cracks the eye does not see: one across it and one along it."
+    },
+    {
+     "at": 0.17,
+     "show": 0.37,
+     "text": "الملف يمغنطها على طولها. الشق العرضي يقطع خطوط المجال، فيتسرب المجال عنده ويجذب الجسيمات الحديدية. الشق الموازي للخطوط لا يظهر.",
+     "text_en": "The coil magnetizes it along its length. The crosswise crack cuts the field lines, so the field leaks there and attracts the iron particles. The crack parallel to the lines does not show."
+    },
+    {
+     "at": 0.42,
+     "show": 0.64,
+     "text": "ثم يمر التيار في القطعة نفسها، فتدور خطوط المجال حولها. الآن يقطعها الشق الطولي فيظهر، ويختفي العرضي.",
+     "text_en": "Then the current goes through the part itself, and the field lines run around it. Now the lengthwise crack cuts them and shows, and the crosswise one disappears."
+    },
+    {
+     "at": 0.66,
+     "show": 0.81,
+     "text": "بعد الفحص تبقى في القطعة مغنطة: تجذب البرادة، وتحرف بوصلة قريبة منها عن الشمال.",
+     "text_en": "After the inspection some magnetism stays in the part: it attracts filings, and pulls a compass near it away from north."
+    },
+    {
+     "at": 0.83,
+     "text": "لذلك تزيل المغنطة بمجال ينعكس اتجاهه مرة بعد مرة ويضعف، حتى تعود البوصلة إلى الشمال.",
+     "text_en": "So you demagnetize it with a field that reverses again and again as it weakens, until the compass returns to north."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: البوصلة المغناطيسية التي قد تتأثر بقطعة بقيت ممغنطة",
    "label_en": "Show in the cockpit: the magnetic compass, which a part left magnetized can affect",

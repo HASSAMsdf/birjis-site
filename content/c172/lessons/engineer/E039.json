@@ -76,6 +76,44 @@
    "text_en": "The wing skin is aluminum-alloy sheet riveted to the spars, the ribs and the stringers. The skin together with the two spars forms a closed structure called the torque box, which resists twisting of the wing. The stringer keeps the thin skin from wrinkling under compression.\n\nThat is why hail dents on the leading edge are not all cosmetic: the leading edge is part of the airfoil shape that produces lift, and a dent over a rib or a spar may hide damage beneath it. The damage is measured and compared with the limits in the structural repair manual; we do not give the limits here."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "torque_box",
+   "caption": "كيف تغلق القشرة صندوق الالتواء؟",
+   "caption_en": "How does the skin close the torque box?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تبدأ بالعارضتين. الرفع يثني هذا الجزء من الجناح إلى الأعلى: الشفة العليا تنضغط، والسفلى تُشد، والجسد بينهما يحمل القص.",
+     "text_en": "You start with the two spars. Lift bends this part of the wing upward: the upper cap is compressed, the lower is stretched, and the web between them carries the shear."
+    },
+    {
+     "at": 0.21,
+     "show": 0.38,
+     "text": "تأتي الأضلاع فتعطي المقطع شكله، وتنقل حمل الهواء من القشرة إلى العارضتين.",
+     "text_en": "The ribs come next: they give the section its shape, and pass the air load from the skin to the two spars."
+    },
+    {
+     "at": 0.41,
+     "show": 0.55,
+     "text": "تلوي الطرف بيدك قبل تركيب القشرة: الهيكل يلتوي بسهولة، فالعارضتان والأضلاع وحدها لا تقاوم الالتواء جيداً.",
+     "text_en": "You twist the end by hand before the skin is on: the frame twists easily, because spars and ribs alone do not resist twisting well."
+    },
+    {
+     "at": 0.59,
+     "show": 0.765,
+     "text": "تنزل القشرة وتثبتها البراشيم، فتغلق مع العارضتين صندوقاً. اليد نفسها الآن لا تكاد تحرك الطرف.",
+     "text_en": "The skin comes down and the rivets fix it, and with the two spars it closes a box. The same hand now hardly moves the end."
+    },
+    {
+     "at": 0.8,
+     "text": "انبعاجان متشابهان على الحافة الأمامية: تحت الأول لا شيء، وتحت الثاني ضلع أمامي منحنٍ. افحص ما تحته قبل أن تحكم.",
+     "text_en": "Two similar dents on the leading edge: under the first there is nothing, and under the second there is a bent nose rib. Inspect what is underneath before you judge."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الوقود داخل الجناح",
    "heading_en": "Fuel inside the wing",

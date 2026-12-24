@@ -56,6 +56,44 @@
    "text_en": "A thick solid line is a visible edge, short dashes are an edge hidden behind another surface, and an alternating long-and-short line is a centerline. There are also dimension lines and their extension lines, leader lines that point to a note, the cutting-plane line that defines the plane of a section, and the diagonal hatching in a section.\n\nEvery dimension comes with a tolerance, the range within which the part is accepted. If no tolerance is written at the dimension, the general tolerance in the title block applies. Never measure on the paper to deduce a dimension that is not written; paper stretches and copying changes the scale. The locations of parts on the aircraft are given by station (ATA 06), butt line and water line, as in E020."
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "drawing_views",
+   "caption": "كيف تصير القطعة خطوطاً على ورقة؟",
+   "caption_en": "How does a part become lines on a sheet?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "تنظر إلى القطعة من الأمام تماماً: ما تراه يصير المسقط الأمامي، وكل حافة مرئية خط متصل سميك.",
+     "text_en": "You look at the part straight from the front: what you see becomes the front view, and every visible edge is a thick solid line."
+    },
+    {
+     "at": 0.21,
+     "show": 0.375,
+     "text": "ثم تنظر من فوق: المسقط العلوي يُرسم فوق الأمامي وعلى امتداده، وفيه يظهر الثقب دائرة.",
+     "text_en": "Then you look from above: the top view is drawn over the front view and in line with it, and the hole appears in it as a circle."
+    },
+    {
+     "at": 0.39,
+     "show": 0.56,
+     "text": "من الأمام لا ترى الثقب، لأنه داخل المعدن. حافته المخفية شرطات قصيرة، ومحوره خط مركز: طويل قصير متناوب.",
+     "text_en": "From the front you do not see the hole, because it is inside the metal. Its hidden edge is short dashes, and its axis is a centerline: long and short in turn."
+    },
+    {
+     "at": 0.58,
+     "show": 0.8,
+     "text": "خط القطع يحدد مستوى يزيل النصف الأمامي. في المقطع ترى عمق الثقب، والتظليل المائل يغطي المعدن الذي قطعه المستوى.",
+     "text_en": "The cutting-plane line sets a plane that takes the front half away. In the section you see how deep the hole is, and the diagonal hatching covers the metal the plane cut."
+    },
+    {
+     "at": 0.82,
+     "text": "نسخة الورقة قد تتمدد: المسطرة تعطيك طولاً ليس طول القطعة. اقرأ البعد المكتوب، ولا تقِس على الورقة.",
+     "text_en": "A copy of the sheet may stretch: the ruler gives you a length that is not the part's. Read the written dimension, and do not measure on the paper."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المخططات",
    "heading_en": "Diagrams",

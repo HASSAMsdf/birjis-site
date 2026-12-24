@@ -1,0 +1,39 @@
+// E030: the castle nut and its cotter pin. The nut is tightened to the least torque; the slot is not on the hole; the way to the hole is forward, inside the torque band, to the next slot, never back. Then the pin goes
+// through, one leg over the end of the bolt and one down the nut, and the nut can turn no more. Our own drawing of the idea; the band has no numbers: they come from the manual of each joint.
+import { seg, lerp, alpha, mix, cl, z1, tags, arrow, line, box, disc, cross, tick, label } from "../draw.js";
+const S = Math.PI / 3, turn = (p) => lerp(-3.4, -0.62, seg(p, 0.02, 0.15)) - 0.42 * (seg(p, 0.24, 0.3) - seg(p, 0.34, 0.37)) + 0.62 * seg(p, 0.42, 0.52) + 0.07 * (p > 0.84 && p < 0.97 ? Math.sin((p - 0.84) / 0.13 * Math.PI * 6) : 0);
+export default {
+  id: "castle_nut_pin", kind: "model", dur: 24, three: "prop",
+  labels: { "الشق": "Slot", "ثقب البرغي": "Hole in the bolt", "المسمار الفاصل": "Cotter pin", "مدى العزم": "Torque range", "الحد الأدنى": "Minimum", "الحد الأقصى": "Maximum", "الشد": "Tighten", "الفك": "Loosen", "لا تفك": "Never back off", "فوق نهاية البرغي": "Over the bolt end", "على وجه الصامولة": "Down the nut", "من فوق": "From above" },
+  facts: [],
+  build(THREE) {
+    const root = new THREE.Group(), at = {}, P = {}, mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.2 }), M = { nut: mat(0x8a6420), bolt: mat(0x6f7a86), hole: mat(0), pin: mat(0xff8a00), plate: mat(0x2b3038), washer: mat(0x8d959e) };
+    const cyl = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 32), m), mark = (k, o, x, y, z) => { const e = new THREE.Object3D(); e.position.set(x, y, z); o.add(e); at[k] = e; };
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.4, 3.4), M.plate); plate.position.y = -0.4; const ws = cyl(1.25, 0.12, M.washer); ws.position.y = -0.09; root.add(plate, ws);
+    const bolt = new THREE.Group(), sh = cyl(0.5, 2.3, M.bolt); sh.position.y = 0.75; bolt.add(sh); for (let i = 0; i < 9; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.495, 0.03, 6, 36), M.washer); t.rotation.x = Math.PI / 2 + 0.05; t.position.y = 1.15 + i * 0.08; bolt.add(t); } const hl = cyl(0.14, 1.08, M.hole); hl.rotation.x = Math.PI / 2; hl.position.y = 1.2; bolt.add(hl); root.add(bolt); mark("hole", bolt, 0, 1.2, 0.52); mark("end", bolt, 0, 1.9, 0);
+    // the nut: a six-sided body, and on it six teeth with a slot between each two (a slot on the middle of each flat)
+    const nut = P.nut = new THREE.Group(), ring = (r0, a, b, h, n) => { const s = new THREE.Shape(), R = (t) => r0 / Math.cos(((t % S) + S) % S - S / 2); for (let i = 0; i <= n; i++) { const t = lerp(a, b, i / n); s[i ? "lineTo" : "moveTo"](Math.cos(t) * R(t), Math.sin(t) * R(t)); } for (let i = n; i >= 0; i--) { const t = lerp(a, b, i / n); s.lineTo(Math.cos(t) * 0.52, Math.sin(t) * 0.52); } const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; };
+    for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(ring(0.95, i * S, (i + 1) * S, 0.92, 2), M.nut); nut.add(b); const t = new THREE.Mesh(ring(0.88, i * S + 0.2 - S / 2, (i + 1) * S - 0.2 - S / 2, 0.55, 6), M.nut); t.position.y = 0.92; nut.add(t); } root.add(nut); mark("slot", nut, 0, 1.3, 0.9);
+    // the pin: a ring head at the front, two legs through the hole; behind, one leg goes up over the bolt's end and one down the nut
+    const pin = P.pin = new THREE.Group(), tube = (q) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q.map((v) => new THREE.Vector3(...v))), 26, 0.055, 8), eye = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.055, 10, 24), M.pin); eye.rotation.y = Math.PI / 2; eye.position.z = 1.12; pin.add(eye); P.legs = [1, -1].map((m) => { const o = new THREE.Mesh(new THREE.BufferGeometry(), M.pin); pin.add(o); return o; });
+    P.bend = (u) => P.legs.forEach((o, i) => { const m = i ? -1 : 1, L = m > 0 ? 1.2 : 0.95; let y = 0.055 * m, z = m > 0 ? -0.54 : -0.92, d; const q = [[0, y, 0.98], [0, y, 0.2], [0, y, z]]; for (let k = 1; k <= 8; k++) { d = u * (m > 0 ? [1.2, 1.57, 1.57, 1.57, 2.4][k - 1] || 3.05 : Math.min(1.7, k * 0.57)); y += m * Math.sin(d) * L / 8; z -= Math.cos(d) * L / 8; q.push([0, y, z]); } o.geometry.dispose(); o.geometry = tube(q); }); P.bend(0); P.b = 0; pin.position.y = 1.2; root.add(pin); mark("eye", pin, 0, 0, 1.25); mark("up", pin, 0, 0.7, -0.5); mark("down", pin, 0, -0.6, -1.0);
+    return { root, at, P };
+  },
+  pose(o, p) {
+    const P = o.P, a = turn(p), i = seg(p, 0.57, 0.65), b = seg(p, 0.7, 0.8), back = seg(p, 0.665, 0.71); P.nut.rotation.y = -a; P.nut.position.y = -Math.min(0, a + 0.62) * 0.09; P.pin.visible = i > 0.01; P.pin.position.z = lerp(3.2, 0, i); if (Math.abs(P.b - b) > 1e-4) { P.bend(b); P.b = b; }
+    const an = 0.14 + 2.4 * back, up = seg(p, 0.84, 0.88), k = 6.6 - 2 * up; return { pos: [Math.sin(an) * k, 3.4 + 2.2 * up, Math.cos(an) * k], target: [0, 0.62 + 0.18 * seg(p, 0.55, 0.58), 0], fov: 32 };
+  },
+  over(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), bad = p > 0.23 && p < 0.38, q = (k) => env.at(k);
+    // how tight it is: the band the manual gives, no numbers
+    const w = Math.min(W * 0.86, 460 * z), x0 = (W - w) / 2, y = H - 40 * z, h = 15 * z, X = (u) => x0 + w * u, t = turn(p), v = t < -0.62 ? lerp(0.04, 0.5, cl((t + 3.4) / 2.78, 0, 1) ** 3) : 0.5 + (Math.min(t, 0) + 0.62) * 0.4; if (p < 0.56) { box(g, x0, y, w, h, 5, C.panel, C.muted, 1.5); box(g, X(0.5), y, w * 0.34, h, 0, alpha(C.hyd, 0.55), C.hyd, 1.5); box(g, x0, y, w * v, h, 5, alpha(bad ? C.power : C.accent, 0.75)); line(g, [[X(v), y - 5 * z], [X(v), y + h + 5 * z]], C.ink, 3); [["الحد الأدنى", 0.5], ["الحد الأقصى", 0.84], ["مدى العزم", 0.67, -13]].forEach(([n, v, d]) => label(g, env.t(n), X(v), y + (d || 27) * z, { s: 12 * z, c: d ? C.hyd : C.ink, bg: alpha(C.bg, 0.8) })); }
+    // the same from above, all the way through: the slots of the nut against the hole across the bolt
+    const R = 44 * z, px = R + 12, py = R + 12, bar = (a, b, c, k) => line(g, [[px, py + a * R], [px, py + b * R]], c, k * R); for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(px, py, R * 0.78, i * S + t - S / 2 + 0.2, i * S + t + S / 2 - 0.2); g.strokeStyle = mix(C.panel, C.accent, 0.6); g.lineWidth = R * 0.42; g.stroke(); } disc(g, px, py, R * 0.52, mix(C.panel, C.ink, 0.6)); bar(-0.52, 0.52, C.bg, 0.24); if (p > 0.57) bar(lerp(1, -1, seg(p, 0.57, 0.65)), 1, C.accent, 0.15); label(g, env.t("من فوق"), px, py + R + 13 * z, { s: 12 * z, c: C.muted });
+    const e = q("end"), hp = q("hole"), sl = q("slot"); if (!e) return;
+    // which way it turns, over the bolt's end
+    const spin = (d, c, name) => { const r = 40 * z, cy = e[1] - 14 * z, P = (a) => [e[0] + Math.cos(a) * r * 1.5, cy + Math.sin(a) * r * 0.55], l = []; for (let i = 0; i <= 14; i++) l.push(P(4.7 + 1.2 * d * (i / 7 - 1))); line(g, l, c, 3.4 * z); arrow(g, ...l[12], ...l[14], c, 3.4 * z, 11 * z); T(name, e[0], cy - r * 0.6, { at: "t", d: 6, c }); };
+    const by = [e[0] + 78 * z, e[1] - 28 * z, 11 * z, C]; if (p < 0.17 || (p > 0.41 && p < 0.55)) spin(1, C.hyd, "الشد"); if (bad) { spin(-1, C.power, "لا تفك"); cross(g, ...by); } if (p > 0.84) spin(-1, C.power, "الفك");
+    if (p < 0.23 && p > 0.13) { g.setLineDash([4, 3]); disc(g, ...hp, 9 * z, null, C.accent, 2.4); g.setLineDash([]); T("ثقب البرغي", hp[0], hp[1], { at: "l", d: 62 * z, lead: true, c: C.accent }); T("الشق", sl[0], sl[1], { at: "r", d: 40 * z, lead: true, c: C.ink }); } if (p > 0.6 && p < 0.69) T("المسمار الفاصل", ...q("eye"), { at: "bl", d: 22 * z, c: C.accent }); if (p > 0.79 && p < 0.85) { T("فوق نهاية البرغي", ...q("up"), { at: "tr", d: 34 * z, c: C.accent }); T("على وجه الصامولة", ...q("down"), { at: "br", d: 26 * z, c: C.accent }); }
+    if (p > 0.95 || (p > 0.5 && p < 0.56)) tick(g, ...by);
+  },
+};

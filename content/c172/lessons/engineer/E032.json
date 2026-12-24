@@ -55,6 +55,44 @@
    "text_en": "A flexible hose is used where there is movement or vibration, as between the engine, which sits on flexible mounts, and the airframe. Its size is identified by its inside diameter, and its material depends on the fluid and the temperature: synthetic rubber of various kinds, or PTFE with a braided metal cover. Forward of the firewall (ATA 53), fire-resistant hoses or hoses covered with a fire-resistant sleeve are used, as the manual specifies.\n\nMany hoses have a line printed along their length, the lay line. If it appears as a spiral after installation, the hose is twisted, and the twist weakens it under pressure and may loosen its fitting. When installing: leave enough slack, because the hose shortens slightly under pressure; do not bend it tighter than the minimum allowed bend radius; support it with cushioned clamps so that it does not chafe; and keep it away from the exhaust.\n\nA hose usually carries a marking with its date of manufacture. Rubber hoses age even on the shelf, and some manuals set a service life for engine compartment hoses."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "hose_rules",
+   "caption": "لماذا يُركّب الخرطوم هكذا؟",
+   "caption_en": "Why is a hose installed this way?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "المحرك يهتز على وسائده المرنة، والجدار الناري ثابت. أنبوب صلب بينهما ينثني عند وصلته مع كل هزة.",
+     "text_en": "The engine shakes on its flexible mounts while the firewall stands still. A rigid tube between them bends at its fitting with every shake."
+    },
+    {
+     "at": 0.2,
+     "show": 0.38,
+     "text": "الخرطوم المرن ينحني مع المحرك، فلا تصل الحركة إلى الوصلة.",
+     "text_en": "A flexible hose bends with the engine, so the movement does not reach the fitting."
+    },
+    {
+     "at": 0.4,
+     "show": 0.57,
+     "text": "لكن خرطوماً رُكّب مشدوداً يقصر قليلاً حين يأتي الضغط، فيسحب وصلتيه حتى تتسربا.",
+     "text_en": "But a hose installed tight shortens slightly when the pressure comes, and pulls on both its fittings until they leak."
+    },
+    {
+     "at": 0.6,
+     "show": 0.77,
+     "text": "خط الالتواء حلزوني: الخرطوم ملتوٍ. الالتواء يضعفه تحت الضغط، وقد يدير الصامولة فتنفك الوصلة.",
+     "text_en": "The lay line is a spiral: the hose is twisted. The twist weakens it under pressure and may turn the nut, so the fitting comes loose."
+    },
+    {
+     "at": 0.8,
+     "text": "التركيب الصحيح: خط مستقيم، وارتخاء كافٍ، وانحناء واسع، ومربط مبطّن يمنع الاحتكاك ويبعد الخرطوم عن العادم.",
+     "text_en": "The correct installation: a straight line, enough slack, a wide bend, and a cushioned clamp that prevents chafing and keeps the hose away from the exhaust."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: مسار الوقود من الخزان إلى فوهات الحقن، ومبرّد الزيت، وخطوط المكابح",
    "label_en": "Show on the aircraft: the fuel path from the tank to the injector nozzles, the oil cooler and the brake lines",

@@ -121,6 +121,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "cover_count",
+   "caption": "ما رُكّب يُعدّ، وما أُزيل يُطابَق",
+   "caption_en": "Count what goes on, match what comes off",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.225,
+     "text": "قبل التخزين تغطي الفتحات وتركّب سدادات التجفيف وقفل الدفة، وتدوّن كل قطعة في القائمة برقمها.",
+     "text_en": "Before storage you cover the openings and fit the desiccant plugs and the rudder lock, and you write each piece on the list with its number."
+    },
+    {
+     "at": 0.24,
+     "show": 0.37,
+     "text": "تمر الأسابيع والحشرات تبحث عن فتحة تبني فيها عشاً، فتجدها مغطاة.",
+     "text_en": "Weeks go by, and insects look for an opening to nest in, but find it covered."
+    },
+    {
+     "at": 0.46,
+     "show": 0.67,
+     "text": "عند الإعادة إلى الخدمة تزيل القطع واحدة بعد أخرى، وتعلّم كل واحدة منها في القائمة.",
+     "text_en": "At the return to service you take the pieces off one after another, and tick each one on the list."
+    },
+    {
+     "at": 0.69,
+     "show": 0.8,
+     "text": "في القائمة سطر بلا علامة: غطاء ما زال على أنبوب بيتو. العدّ كشفه، لا المصادفة.",
+     "text_en": "One line on the list has no tick: a cover is still on the pitot tube. The count found it, not luck."
+    },
+    {
+     "at": 0.84,
+     "text": "تزيله فتكتمل المطابقة، ثم تنتقل إلى فحص الأعشاش وعينات الوقود وباقي الخطوات.",
+     "text_en": "You take it off and the list is complete; then you go on to the check for nests, the fuel samples and the other steps."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: فرامل الوقوف ومفتاح الإشعال اللذين تراجعهما قبل تحريك طائرة مخزنة أو تشغيلها",
    "label_en": "Show in the cockpit: the parking brake and the ignition switch, which you check before moving or starting a stored aircraft",

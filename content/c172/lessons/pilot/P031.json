@@ -87,6 +87,50 @@
    "text_en": "The engine softkey opens additional pages. The lean page shows the exhaust gas temperature of each of the four cylinders along with their cylinder head temperatures, and it helps you find peak exhaust gas temperature when leaning, then set the mixture according to the POH method. The system page shows voltage and current in more precise figures, together with the fuel totalizer.\n\nThe fuel totalizer does not measure what is in the tanks; it calculates what the engine has consumed from fuel flow and subtracts it from the quantity you entered. If you filled both tanks, set it to {{fact:fuel.totalizer_preset_full}}; if you filled to the reduced fill indicator, set it to {{fact:fuel.totalizer_preset_reduced}}; otherwise, enter the actual quantity. A wrong number at the start stays wrong for the whole flight."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "fuel_totalizer",
+   "caption": "مجمّع الوقود يعدّ ما مر، ولا يرى ما في الخزان",
+   "caption_en": "The totalizer counts what went past; it does not see the tank",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "المؤشران يقيسان الخزانين. ومجمّع الوقود يطرح ما يمر في حساس التدفق من الرقم الذي أدخلته أنت.",
+     "text_en": "The gauges measure the two tanks. The totalizer subtracts what passes the flow sensor from the number you entered."
+    },
+    {
+     "at": 0.19,
+     "show": 0.34,
+     "text": "تملأ الخزانين وتنسى ضبط المجمّع: يرتفع المؤشران، ويبقى هو على ما تبقى من الرحلة السابقة.",
+     "text_en": "You fill the tanks and forget to set the totalizer: the gauges rise, and it stays at what was left from the previous flight."
+    },
+    {
+     "at": 0.36,
+     "show": 0.53,
+     "text": "تطير: ينقص الاثنان معاً، فيبقى الفرق نفسه طوال الرحلة.",
+     "text_en": "You fly: both go down together, so the same difference stays for the whole flight."
+    },
+    {
+     "at": 0.56,
+     "show": 0.7,
+     "text": "الصحيح: بعد ملء الخزانين تضبطه على {{fact:fuel.totalizer_preset_full}}.",
+     "text_en": "The right way: after filling both tanks, you set it to {{fact:fuel.totalizer_preset_full}}."
+    },
+    {
+     "at": 0.72,
+     "show": 0.83,
+     "text": "الآن ينزل المؤشران والمجمّع معاً، ويقولان الشيء نفسه.",
+     "text_en": "Now the gauges and the totalizer go down together and say the same thing."
+    },
+    {
+     "at": 0.84,
+     "text": "وإذا عبّأت حتى علامة التعبئة المخفضة فقط، تضبطه على {{fact:fuel.totalizer_preset_reduced}}.",
+     "text_en": "And if you fill only to the reduced fill indicator, you set it to {{fact:fuel.totalizer_preset_reduced}}."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والخزانات ومصادر الكهرباء التي يراقبها الشريط",
    "label_en": "Show on the airplane: the engine, the tanks and the electrical sources that the strip monitors",

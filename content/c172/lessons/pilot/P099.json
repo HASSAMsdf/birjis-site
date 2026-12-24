@@ -83,6 +83,44 @@
    "text_en": "Plan continuation bias: the closer you get to the destination, the harder it becomes to divert, even when the weather or the fuel does not allow you to continue. Flying under low clouds to keep the ground in sight. Continuing VFR into deteriorating conditions. Pressure from passengers or a schedule. Expectation: seeing what you expect rather than what is actually there. And relying entirely on automation without monitoring it.\n\nThe remedy is a decision made in advance: written personal minimums, a point on the route at which you decide to divert or continue, and a ready alternative. It is easy to say \"no\" on the ground; it is harder to say it in the air."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "closing_exits",
+   "caption": "كيف تغلق القرارات الصغيرة مخارجك واحداً بعد آخر؟",
+   "caption_en": "How do small decisions close your ways out one by one?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "تقلع متأخراً. مدى الوقود ما زال يضم أربعة مخارج: المنطلق والوجهة ومطارين بديلين.",
+     "text_en": "You take off late. Your fuel range still holds four ways out: the departure airport, the destination and two alternates."
+    },
+    {
+     "at": 0.18,
+     "show": 0.355,
+     "text": "الطقس أسوأ مما قيل: يغطي الغبار الوجهة والبديل الذي بجانبها، ويبقى مخرجان، وأنت تكمل.",
+     "text_en": "The weather is worse than forecast: dust covers the destination and the alternate beside it, two ways out are left, and you go on."
+    },
+    {
+     "at": 0.37,
+     "show": 0.56,
+     "text": "ينقص الوقود فتضيق الدائرة، ويخرج منها المنطلق. بقي مخرج واحد.",
+     "text_en": "The fuel goes down, the circle shrinks, and the departure airport falls outside it. One way out is left."
+    },
+    {
+     "at": 0.57,
+     "show": 0.765,
+     "text": "تقول: سأكمل، المطار قريب. فتترك البديل الأخير خلفك، ولا يبقى أي مخرج.",
+     "text_en": "You say: I'll press on, the airport is close. So you leave the last alternate behind, and no way out remains."
+    },
+    {
+     "at": 0.78,
+     "text": "الرحلة نفسها بنقطة قرار حددتها قبل الإقلاع: تصلها فتحوّل إلى البديل وهو ما زال داخل المدى.",
+     "text_en": "The same flight with a decision point you set before takeoff: you reach it and divert to the alternate while it is still in range."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "إدارة موارد الطيار المنفرد",
    "heading_en": "Single-pilot resource management",

@@ -549,7 +549,7 @@ LAB.aoa_stall=function(P){
       if(i<n-1){ var ax2=x-2, ay2=cyb; if(st.cbo&&i>=1) ln(g,[[ax2,ay2],[ax2-8,ay2]],K.alpha(C.muted,0.4),2,[2,2]); else K.flow(g,[[ax2,ay2],[ax2-8,ay2]],st.t,i<2?C.sys:C.gear,2,{v:run||i===0?20:0}); } }
     if(!M.ph) K.tx(g,AO.cables,M.pad+4,y1+h1-M.sm*0.4,{c:C.muted,s:M.sm,a:"left",mw:W*0.4});
   }
-  function preqF(v,fl){ var vs=fl?(wr?wr[0]:36):(gr?gr[0]:52), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
+  function preqF(v,fl){ var vs=fl?(wr?wr[0]:37):(gr?gr[0]:52), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
   function drawSlow(g,W,H,st,C,M){
     var vs=st.fl?(wr?wr[0]:0):(gr?gr[0]:0), vm=vs*1.3, sp=st.sd, back=st.spd<vm, hn=st.spd<vs*1.09;
     var y0=head(g,W,C,M,AO.capSl,back?AO.back:AO.fSl1,{line:back?C.fuel:C.accent,tag:G.rel});
@@ -1893,7 +1893,7 @@ LAB.takeoff=function(P){
   }
 
   /* ================= takeoff profiles ================= */
-  function sv(c){ return c>=0?c*90:c===-1?(VY!=null?VY:66):c===-2?(CN?(CN[0]+CN[1])/2:80):(V50!=null?V50:58); }
+  function sv(c){ return c>=0?c*90:c===-1?(VY!=null?VY:66):c===-2?(CN?(CN[0]+CN[1])/2:79):(V50!=null?V50:58); }
   function kfAt(p){ var A=KF[md2], k=Math.min(5,Math.floor(p)), f=Math.min(1,p-k), a=A[k], c=A[k+1];
     return [lerp(a[0],c[0],f),lerp(a[1],c[1],f),lerp(a[2],c[2],f),lerp(sv(a[3]),sv(c[3]),f)]; }
   function drawProf(g,W,H,st,C,M){ var ph=st.p|0, A=PH[md2], cap=md2==="normal"?TK.capN:md2==="soft"?TK.capS:TK.capH, y0=head(g,W,C,M,cap,(ph+1)+". "+A[ph][0]+" · "+A[ph][1],{line:C.accent});
@@ -2132,7 +2132,7 @@ var AB={capG:a("إعادة المحاولة والهبوط المرفوض","Go-a
  v:a("السرعة المشار إليها","Indicated airspeed"),cond:a("الحالة","Condition"),fl:a("القلابات","Flaps"),kit:a("معدات النجاة","Survival gear"),c0:a("هواء هادئ والهيكل سليم","Smooth air, airframe sound"),c1:a("هواء مضطرب","Turbulent air"),c2:a("شك في سلامة الهيكل","Doubt about the airframe"),
  lim:a("الحد","Limit"),over:a("تجاوزت الحد","Over the limit"),inLim:a("ضمن الحد","Within the limit"),margin:a("وبهامش منه","With a margin from it"),lighter:a("وأقل مع وزن أقل","And lower at lighter weight"),slower:a("أبطأ لتخفيف الحمل","Slower to ease the load"),
  dIdle:a("القدرة إلى الخمول","Power to idle"),dBank:a("انعطاف بميلان معتدل","A turn with moderate bank"),dLook:a("انظر تحتك وحولك أولاً","Look below and around first"),dLevel:a("ابدأ التسوية قبل الارتفاع المطلوب","Start the level-off before the target height"),
- posG:a("الميلان يبقي معامل الحمل موجباً","The bank keeps the load factor positive"),rate:a("معدل النزول · نسبي","Descent rate · relative"),up0:a("مرفوعة","Up"),elt:a("ELT في مؤخرة الطائرة","ELT in the rear fuselage"),ext:a("المطفأة في متناول الطيار","Extinguisher within the pilot's reach"),
+ posG:a("بالميلان يبقى معامل الحمل موجباً","The bank keeps the load factor positive"),rate:a("معدل النزول · نسبي","Descent rate · relative"),up0:a("مرفوعة","Up"),elt:a("ELT في مؤخرة الطائرة","ELT in the rear fuselage"),ext:a("المطفأة في متناول الطيار","Extinguisher within the pilot's reach"),
  bag:a("عدة النجاة · مثال","Survival kit · example"),k1:a("الصحراء: ماء وظل وغطاء رأس","Desert: water, shade, head cover"),k2:a("فوق الماء: سترة لكل راكب","Over water: a life vest for each person"),k3:a("للجميع: إسعافات، مصباح، مرآة، صفارة","For all: first aid, torch, mirror, whistle"),
  stay:a("ابقَ قرب الطائرة غالباً","Usually stay near the aircraft"),manual:a("إن لم يبدأ وحده فشغّله باليد","Switch it on by hand if it did not start by itself"),yourAc:a("الموضع حسب طائرتك","Position depends on your aircraft"),tgt:a("الارتفاع المطلوب","Target height"),mayS:a("ممكن نظرياً","Possible in theory"),needS:a("اللازم للرجوع","Needed to return"),turnS:a("خسارة الانعطاف","Turn loss"),rangeS:a("مدى الانزلاق","Glide range")};
 
@@ -2156,10 +2156,10 @@ LAB.abnormal_flight=function(P){
   else { ctl.push({k:"v",ar:AB.v,min:60,max:175,step:1,v:100,f:function(v){ return nf(v)+" KIAS"; }},{k:"cd",ar:AB.cond,min:0,max:2,step:1,v:0,f:function(v){ return CONDS[v|0]; }},
       {k:"fl",ar:AB.fl,min:0,max:2,step:1,v:0,f:function(v){ return v===0?AB.up0:v===1?(F10?nf(F10)+"°":"1"):(F30?nf(F30)+"°":"2"); }}); tog.push({k:"kt",ar:AB.kit,v:false}); eq=[AB.posG,AB.dLevel]; }
 
-  function flapDeg(stage){ return stage>=3?(F30!=null?F30:36):stage>=2?(F20!=null?F20:25):stage>=1?(F10!=null?F10:13):0; }
+  function flapDeg(stage){ return stage>=3?(F30!=null?F30:37):stage>=2?(F20!=null?F20:25):stage>=1?(F10!=null?F10:13):0; }
   function flapC(s){ return s<=1?s*flapDeg(1):s<=2?lerp(flapDeg(1),flapDeg(2),s-1):lerp(flapDeg(2),flapDeg(3),Math.min(1,s-2)); }
   function flapTxt(stage){ var d=stage>=3?F30:stage>=2?F20:stage>=1?F10:0; return stage===0?AB.up0:d?nf(d)+"°":G.poh; }
-  function gsv(c){ return c===-2?(VBL!=null?VBL:63):c===-3?(VY!=null?VY:66):VT; }
+  function gsv(c){ return c===-2?(VBL!=null?VBL:64):c===-3?(VY!=null?VY:66):VT; }
   function gkAt(p){ var k=Math.min(4,Math.floor(p)), f=Math.min(1,p-k), a1=GK[k], c1=GK[k+1]; return [lerp(a1[0],c1[0],f),lerp(a1[1],c1[1],f),lerp(a1[2],c1[2],f),lerp(a1[3],c1[3],f),lerp(gsv(a1[4]),gsv(c1[4]),f)]; }
   /* an airfoil with its flap at d degrees; x,y leading edge, c chord */
   function airfoil(g,x,y,c,d,C){ g.save(); g.translate(x,y); g.fillStyle=K.mix(C.panel,C.struct,0.45); g.strokeStyle=K.mix(C.panel,C.ink,0.6); g.lineWidth=1.2;
@@ -2220,7 +2220,7 @@ LAB.abnormal_flight=function(P){
     /* side panel: attitude, airspeed and the height comparison */
     if(pw){ var sx=b.x, aR=Math.min(pw*0.2,b.h*0.15), aX=sx+aR+6, aY=b.y+aR+6, late=st.dl, ff=fl?Math.min(1,(cyc-3)/(late?3.2:0.8)):0;
       var pit=!fl?8:late?lerp(8,10,ff):lerp(8,-3,ff); adi(g,aX,aY,aR,pit,0,C);
-      var vy=VY!=null?VY:66, Vc=!fl?vy:late?lerp(vy,GRN?GRN[0]:52,ff):lerp(vy,E70!=null?E70:63,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
+      var vy=VY!=null?VY:66, Vc=!fl?vy:late?lerp(vy,GRN?GRN[0]:52,ff):lerp(vy,E70!=null?E70:64,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
       tape(g,tX+14,aY-aR,tW,tH,C,M,{lo:30,hi:95,v:Vc,marks:mk,arcs:GRN?[[GRN[0],Math.min(GRN[1],95),K.alpha(C.hyd,0.8),5]]:[],vc:late&&fl?C.power:C.accent});
       var msg=!fl?AB.climb:late?AB.stall:AB.lower; K.plate(g,msg,sx+pw/2,aY+aR+M.sm+8,C,{s:M.sm,c:late&&fl?C.power:C.ink,line:late&&fl?C.power:C.line,box:[sx,sx+pw],mw:pw-6});
       /* bars */ var by=aY+aR+M.sm*2+26, bw=pw-12, hmax=Math.max(st.h,e.need)*1.1;

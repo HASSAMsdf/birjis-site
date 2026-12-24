@@ -102,6 +102,50 @@
    "text_en": "The liquid compass at the top of the windshield works without electricity or vacuum, and it is your last-resort heading reference. But it has errors. Magnetic variation, the difference between true north and magnetic north, comes from the chart. Compass deviation is caused by the magnetism of the airplane and its equipment, and its corrections are written on the compass correction card beneath it.\n\nIn the Northern Hemisphere, which includes Iraq, the compass has a turning error: it lags when you turn toward north and leads when you turn toward south, so stop the turn before it reads north and after it passes south. On east and west headings, acceleration shows a false turn toward north, and deceleration a false turn toward south. So read it only in straight, steady flight."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "compass_errors",
+   "caption": "البوصلة والشاشة في دائرة واحدة: متى تصدّق البوصلة؟",
+   "caption_en": "The compass and the display around one circle: when can you believe the compass?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "تطير غرباً في خط مستقيم وبسرعة ثابتة: البوصلة والشاشة متفقتان، فاقرأها الآن.",
+     "text_en": "You fly west in a straight line at a steady speed: the compass and the display agree, so read it now."
+    },
+    {
+     "at": 0.13,
+     "show": 0.345,
+     "text": "تنعطف يميناً نحو الشمال: المقدمة وصلت الشمال والبوصلة متأخرة عنها. لذلك توقف الانعطاف قبل أن تقرأ الشمال.",
+     "text_en": "You turn right toward north: the nose has reached north and the compass is lagging behind it. That is why you stop the turn before it reads north."
+    },
+    {
+     "at": 0.37,
+     "show": 0.565,
+     "text": "تكمل الانعطاف نحو الجنوب: البوصلة تسبق المقدمة. لذلك توقف الانعطاف بعد أن تتجاوز الجنوب.",
+     "text_en": "You keep turning toward south: the compass leads the nose. That is why you stop the turn after it has passed south."
+    },
+    {
+     "at": 0.68,
+     "show": 0.79,
+     "text": "غرباً من جديد وتزيد السرعة: المقدمة ثابتة، والبوصلة تبيّن انعطافاً كاذباً نحو الشمال.",
+     "text_en": "West again, and you speed up: the nose is steady, but the compass shows a false turn toward north."
+    },
+    {
+     "at": 0.845,
+     "show": 0.92,
+     "text": "تبطئ: يظهر الانعطاف الكاذب نحو الجنوب.",
+     "text_en": "You slow down: the false turn now shows toward south."
+    },
+    {
+     "at": 0.94,
+     "text": "تستقر السرعة فتعود القراءتان متفقتين: اقرأ البوصلة في طيران مستقيم ثابت فقط.",
+     "text_en": "The speed settles and the two readings agree again: read the compass only in straight, steady flight."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الأجهزة الاحتياطية",
    "heading_en": "The standby instruments",

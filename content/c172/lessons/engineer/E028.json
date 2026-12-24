@@ -55,6 +55,39 @@
    "text_en": "Nuts come in two broad types. The first is a plain nut that needs a separate locking device. It includes the castle nut, whose slots take a cotter pin passed through a hole in the bolt; it is common where the bolt may rotate in service, such as lever pivots and control surface connections.\n\nThe second is the self-locking nut: it has a nonmetallic insert that grips the threads, or a deformed metal section that resists turning. It has limits: the nonmetallic-insert type is not used in hot locations near the exhaust, and self-locking nuts in general are not used where the bolt or nut rotates during operation.\n\nBefore reusing a self-locking nut, check its resistance: if you can run it onto the threads with your fingers past the locking portion, it has lost its locking ability, so replace it."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bolt_head_up",
+   "caption": "ضاعت الصامولة: من يبقى في مكانه؟",
+   "caption_en": "The nut is gone: which bolt stays?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "وصلتان متشابهتان يهزهما المحرك، والصامولة في كل منهما فقدت مقاومتها فبدأت تدور نحو الفك.",
+     "text_en": "Two joints alike shake with the engine, and the nut in each has lost its resistance, so it starts to turn loose."
+    },
+    {
+     "at": 0.215,
+     "show": 0.4,
+     "text": "تخرج الصامولتان تماماً: البرغي الذي رأسه إلى الأعلى يبقيه وزنه في الثقب، والذي رأسه إلى الأسفل يسقط وتنفصل القطعتان.",
+     "text_en": "Both nuts come right off: the bolt with its head up is kept in the hole by its own weight, and the one with its head down drops out and the two pieces part."
+    },
+    {
+     "at": 0.445,
+     "show": 0.66,
+     "text": "ومثله في مجرى الهواء: الهواء يدفع الرأس الأمامي نحو ثقبه، ويدفع البرغي الآخر خارجه.",
+     "text_en": "It is the same in the airflow: the air pushes the forward head into its hole, and pushes the other bolt out."
+    },
+    {
+     "at": 0.7,
+     "show": 0.96,
+     "text": "هذا يكسب وقتاً فقط. الأصل صامولة تقاوم: إن لففتها بأصابعك إلى ما بعد جزء القفل فاستبدلها.",
+     "text_en": "This only buys time. What counts is a nut that resists: if you can run it on with your fingers past the locking part, replace it."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الحلقات",
    "heading_en": "Washers",

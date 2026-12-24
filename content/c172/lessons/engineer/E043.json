@@ -96,6 +96,40 @@
    "text_en": "Transparent plastic expands and contracts more than the metal frame, so it is installed with a clearance that allows movement, its holes are slightly larger than the screws, and the screws are not tightened so hard that they squeeze it. It is drilled with drill bits suited to plastic, the protective paper stays on it until the last step, and the sealant or tape the manual specifies is used.\n\nIn the FAA model, replacing the side windows may count as preventive maintenance if it does not affect the structure or the systems, but the windshield is not on the preventive maintenance list."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "pane_clearance",
+   "caption": "لماذا تكون ثقوب الزجاج الأمامي أوسع من مساميره؟ (التمدد مكبّر للتوضيح)",
+   "caption_en": "Why are the windshield's holes wider than its screws? (The expansion is exaggerated for clarity)",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الزجاج الأمامي بلاستيك داخل إطار معدني. هنا اللوح نفسه مركّباً مرتين: مشدوداً بلا خلوص، وبخلوص وثقوب أوسع.",
+     "text_en": "The windshield is plastic in a metal frame. Here is the same panel installed twice: tight with no clearance, and with clearance and wider holes."
+    },
+    {
+     "at": 0.2,
+     "text": "تسخنه الشمس فيتمدد أكثر من المعدن. اللوح الذي له خلوص ينزلق داخل الإطار، ولا يضغط على مساميره.",
+     "text_en": "The sun heats it, and it expands more than the metal. The panel with clearance slides inside the frame and does not press on its screws."
+    },
+    {
+     "at": 0.4,
+     "text": "واللوح المشدود لا يجد مكاناً يتمدد فيه، فيتقوس ويضغط على حافة كل ثقب.",
+     "text_en": "The tight panel has no room to expand, so it bows and presses on the edge of each hole."
+    },
+    {
+     "at": 0.57,
+     "text": "ثم يبرد فينكمش، والمسمار المشدود يمنعه من الحركة، فيبدأ الشق من الثقب.",
+     "text_en": "Then it cools and contracts, but the tight screw will not let it move, so a crack starts at the hole."
+    },
+    {
+     "at": 0.77,
+     "text": "أما اللوح الذي له خلوص فيعود بلا إجهاد. لذلك تكون الثقوب أوسع قليلاً من المسامير، ولا تشدها بقوة.",
+     "text_en": "The panel with clearance moves back without stress. That is why the holes are slightly larger than the screws, and you do not tighten them hard."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الأبواب",
    "heading_en": "The doors",
