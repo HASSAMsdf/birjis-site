@@ -73,6 +73,38 @@
    "text_en": "Because the airplane needs less lift and thrust near the ground, it may lift off the runway before the recommended speed if you pull the control wheel back too early. As long as it stays close to the ground it flies, but when it climbs out of ground effect, induced drag increases, and it needs a higher angle of attack for the same lift, and more thrust. The PHAK also notes that the airplane tends to pitch nose-up slightly as it leaves ground effect.\n\nIf the airspeed is not enough, or the performance is limited because of heat and high density altitude or a heavy weight, the airplane may settle back onto the runway or approach a stall. The solution is to lift off at the speed recommended in the POH, not before it."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "ground_effect",
+   "caption": "إقلاعان على المدرج نفسه: مبكر، ثم بالسرعة الموصى بها",
+   "caption_en": "Two takeoffs on the same runway: too early, then at the recommended speed",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.22,
+     "text": "تسحب المقود قبل السرعة الموصى بها: ترتفع الطائرة، لأن الأرض تضعف التيار الهابط فتقل المقاومة المستحثة.",
+     "text_en": "You pull the control wheel back before the recommended speed: the airplane lifts off, because the ground weakens the downwash and induced drag is small."
+    },
+    {
+     "at": 0.24,
+     "show": 0.43,
+     "text": "تصعد وتخرج من التأثير الأرضي: يقوى التيار الهابط، ويميل الرفع إلى الخلف، فتكبر المقاومة المستحثة وتنقص السرعة.",
+     "text_en": "You climb out of ground effect: the downwash gets stronger and the lift tilts rearward, so induced drag grows and the airspeed drops."
+    },
+    {
+     "at": 0.45,
+     "show": 0.62,
+     "text": "الدفع لا يكفي لهذه المقاومة، فتهبط الطائرة إلى المدرج ثانية.",
+     "text_en": "The thrust is not enough for this drag, so the airplane settles back onto the runway."
+    },
+    {
+     "at": 0.67,
+     "text": "في المرة الثانية تنتظر السرعة الموصى بها: تعبر الطائرة التأثير الأرضي وتواصل الصعود.",
+     "text_en": "The second time you wait for the recommended speed: the airplane passes through ground effect and keeps climbing."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الاستفادة منه: الإقلاع من أرض لينة",
    "heading_en": "Using it: the soft-field takeoff",

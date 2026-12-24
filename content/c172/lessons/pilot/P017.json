@@ -57,6 +57,38 @@
    "text_en": "The skidding turn near the ground: too much rudder in the direction of the turn, opposite aileron to stop the bank from increasing, and back pressure on the control wheel. A stall in this condition is a cross-controlled stall, in which the inside wing stalls first and the airplane rolls quickly toward the inside of the turn. As for a slip toward the inside of the turn near the stall, with rudder opposite to the bank, the AFH notes that it tends to roll the airplane toward the high wing, and less violently; but it is not safe either.\n\nOther situations: a climbing turn after takeoff with not enough right rudder; a go-around at full power with the nose rising and the yaw left uncorrected (lesson P014); and distraction, from looking at another airplane or an object on the ground, or from the radio. An aft center of gravity increases the risk, because it makes recovery harder (lesson P012)."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "skid_to_final",
+   "caption": "الانعطاف المتأخر إلى الاقتراب النهائي: طريق إلى الدوران وطريق إلى الأمان",
+   "caption_en": "The late turn to final: one way leads to a spin, the other to safety",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.22,
+     "text": "الريح تدفعك في الضلع الأساسي، فيتأخر الانعطاف وتتجاوز خط المدرج.",
+     "text_en": "The wind pushes you on base leg, so the turn is late and you overshoot the runway centerline."
+    },
+    {
+     "at": 0.24,
+     "show": 0.47,
+     "text": "تضغط دواسة الداخل ليدور الأنف أسرع، وتمسك الميلان بجنيح معاكس، وتسحب المقود: ينزلق مؤشر الانزلاق إلى خارج الانعطاف.",
+     "text_en": "You press the inside pedal to bring the nose around faster, hold the bank with opposite aileron and pull back: the slip/skid indicator slides to the outside of the turn."
+    },
+    {
+     "at": 0.5,
+     "show": 0.62,
+     "text": "ينهار الجناح الداخلي أولاً، فتنقلب الطائرة نحو داخل الانعطاف بسرعة، ولا يبقى ارتفاع للاستعادة.",
+     "text_en": "The inside wing stalls first, so the airplane rolls quickly toward the inside of the turn, and there is no height left to recover."
+    },
+    {
+     "at": 0.71,
+     "text": "اللحظة نفسها بالطريقة الصحيحة: لا تشد الانعطاف بالدواسة ولا تسحب المقود. المؤشر في الوسط، والجناحان مستويان، وتعيد المحاولة.",
+     "text_en": "The same moment flown correctly: you do not tighten the turn with the pedal and do not pull back. The indicator is centered, the wings are level, and you go around."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "turn_coordinator",
    "caption": "منسّق الانعطاف: الطائرة الرمزية تدل على جهة الدوران، أما الكرة فقد لا تدل عليها في الدوران اللولبي.",
