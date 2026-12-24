@@ -28,8 +28,8 @@
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "في الطيران المستوي السريع يصرف محرك 172S معظم جهده على شيء واحد: دفع الهواء من الطريق. وكل عجلة مكشوفة أو هوائي أو بقعة طين على الجناح تأخذ من هذا الجهد نصيباً، فتبطئ الطائرة أو تحرق وقوداً أكثر.\n\nفي الدرس P010 عرفت أن المقاومة نوعان. هنا ندخل النوع الأول، ونبحث عنه على الطائرة نفسها.",
-   "text_en": "In fast level flight the engine of the 172S spends most of its effort on one thing: pushing the air out of the way. Every bare wheel, every antenna, every patch of mud on the wing takes a share, so the aircraft goes slower or burns more fuel.\n\nIn lesson P010 you learned that there are two kinds of drag. Here we go into the first kind and look for it on the aircraft itself."
+   "text": "في الطيران المستوي السريع يصرف محرك 172S معظم جهده على شيء واحد: التغلب على مقاومة الهواء. وكل عجلة مكشوفة أو هوائي أو بقعة طين على الجناح تأخذ من هذا الجهد نصيباً، فتبطئ الطائرة أو تحرق وقوداً أكثر.\n\nفي الدرس P010 عرفت أن المقاومة نوعان. هنا ندخل النوع الأول، ونبحث عنه على الطائرة نفسها.",
+   "text_en": "In fast level flight the engine of the 172S spends most of its effort on one thing: overcoming the drag of the air. Every bare wheel, every antenna, every patch of mud on the wing takes a share, so the aircraft goes slower or burns more fuel.\n\nIn lesson P010 you learned that there are two kinds of drag. Here we go into the first kind and look for it on the aircraft itself."
   },
   {
    "type": "text",
@@ -42,8 +42,8 @@
    "type": "text",
    "heading": "مقاومة الشكل",
    "heading_en": "Form drag",
-   "text": "مقاومة الشكل (Form drag) تأتي من هيئة الجزء. ينفصل الهواء ليمر حوله، ثم يلتقي خلفه. فإن التقى بهدوء كانت المقاومة صغيرة، وإن ترك خلفه منطقة دوامات كبرت. ضع لوحاً مسطحاً في وجه الهواء تجد أسوأ شكل، وضع قطرة ماء تجد من أحسنها.\n\nفي 172S لا تُطوى العجلات. لذلك يُلبس كل منها غطاء انسيابي طويل الذيل، حتى يلتقي الهواء خلفها بهدوء. وغطاء المحرك والهوائيات لها مقاومة شكل أيضاً.",
-   "text_en": "Form drag comes from the shape of a part. The air separates to pass around it, then meets again behind it. If it meets smoothly the drag is small; if it leaves a region of swirls behind, the drag is large. A flat plate facing the air is the worst shape, a drop of water one of the best.\n\nThe wheels of the 172S do not fold away. So each one wears a fairing with a long tail, to let the air meet smoothly behind it. The engine cowling and the antennas have form drag too."
+   "text": "مقاومة الشكل (Form drag) تأتي من هيئة الجزء. ينفصل الهواء ليمر حوله، ثم يلتقي خلفه. فإن التقى بهدوء كانت المقاومة صغيرة، وإن ترك خلفه منطقة دوامات كبرت. ضع لوحاً مسطحاً في وجه الهواء تجد أسوأ شكل، وضع شكل الدمعة، رأس مدوّر وذيل طويل، تجد من أحسنها.\n\nفي 172S لا تُطوى العجلات. لذلك يُلبس كل منها غطاء انسيابي طويل الذيل، حتى يلتقي الهواء خلفها بهدوء. وغطاء المحرك والهوائيات لها مقاومة شكل أيضاً.",
+   "text_en": "Form drag comes from the shape of a part. The air separates to pass around it, then meets again behind it. If it meets smoothly the drag is small; if it leaves a region of swirls behind, the drag is large. A flat plate facing the air is the worst shape, a teardrop, with a round nose and a long tail, one of the best.\n\nThe wheels of the 172S do not fold away. So each one wears a fairing with a long tail, to let the air meet smoothly behind it. The engine cowling and the antennas have form drag too."
   },
   {
    "type": "text",
@@ -145,8 +145,8 @@
   {
    "type": "callout",
    "tone": "info",
-   "title": "الغطاء المفقود ليس زينة",
-   "title_en": "A missing fairing is not decoration",
+   "title": "الغطاء الانسيابي ليس زينة",
+   "title_en": "A fairing is not decoration",
    "text": "إذا وجدت غطاءً انسيابياً ناقصاً أو مشقوقاً فأخبر فني الصيانة قبل الطيران، ولا تفكّه أنت لتطير بدونه. قد تكون له علاقة بأرقام الأداء، وقد ينفصل في الجو ويضرب جزءاً آخر.",
    "text_en": "If you find a fairing missing or cracked, tell a mechanic before the flight, and do not take it off yourself to fly without it. It may matter for the performance figures, and it could come off in the air and strike another part."
   },

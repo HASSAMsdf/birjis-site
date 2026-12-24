@@ -2,19 +2,20 @@
 // Again with the right pedal at the same time: the nose follows the turn, the ball stays. Bank set: wheel and pedal back. Out of the turn: wheel and pedal to the left together.
 import { cl, seg, lerp, alpha, mix, split, tags, z1, top, topAt, sky, arrow, line, poly, disc, box, at, fade, D2R } from "../draw.js";
 const S = (p) => p < 0.41 ? { ail: seg(p, 0.05, 0.1), rud: 0, bank: 16 * seg(p, 0.1, 0.36), hdg: -17 * seg(p, 0.19, 0.34), ball: 0.85 * seg(p, 0.19, 0.33) }
-  : { ail: seg(p, 0.45, 0.48) - seg(p, 0.62, 0.66) - seg(p, 0.82, 0.86), rud: seg(p, 0.45, 0.48) - seg(p, 0.62, 0.66) - seg(p, 0.82, 0.86), bank: 24 * seg(p, 0.46, 0.6) - 17 * seg(p, 0.85, 0.99), hdg: 18 * seg(p, 0.47, 0.62) + 22 * seg(p, 0.6, 0.85) + 8 * seg(p, 0.84, 1), ball: 0 };
+  : { ail: seg(p, 0.45, 0.48) - seg(p, 0.62, 0.66) - seg(p, 0.82, 0.86), rud: seg(p, 0.45, 0.48) - seg(p, 0.62, 0.66) - seg(p, 0.82, 0.86), bank: 24 * seg(p, 0.46, 0.6) - 17 * seg(p, 0.85, 0.99), hdg: 18 * seg(p, 0.47, 0.62) + 16 * seg(p, 0.6, 0.85) + 6 * seg(p, 0.84, 1), ball: 0 };
 export default {
   id: "yaw_wrong_way", kind: "flight", dur: 24,
   labels: { "مقاومة أكبر": "More drag", "مقاومة أقل": "Less drag", "الأنف إلى اليسار": "Nose goes left", "الأنف مع الانعطاف": "Nose follows the turn", "الدواسة اليمنى": "Right pedal", "الدواسة اليسرى": "Left pedal", "العجلة": "Wheel", "الكرة": "Ball", "تنزل نحو الجناح المنخفض": "Slips to the low side", "الجبل أمامك": "Mountain ahead" },
   facts: [],
   draw(g, W, H, p, C, env) {
-    const [A, B] = split(W, H, 0.5), z = z1(W, H), T = tags(g, W, H, C, env), s = S(p), wide = B[0] > 0;
+    const [A, B] = split(W, H, W / H > 1.35 ? 0.56 : 0.5), z = z1(W, H), T = tags(g, W, H, C, env), s = S(p), wide = B[0] > 0;
+    T.keep(B);
     // from above
-    const x = A[0] + A[2] / 2, y = A[1] + A[3] * 0.56, len = Math.min(A[3] * 0.72, A[2] * 0.56), u = (d, r, h = 0) => [x + Math.sin((s.hdg * h + d) * D2R) * r, y - Math.cos((s.hdg * h + d) * D2R) * r], R = len * 0.62;
+    const x = A[0] + A[2] / 2, y = A[1] + A[3] * 0.52, len = Math.min(A[3] * 0.68, A[2] * (W / H > 1.35 ? 0.44 : 0.5)), u = (d, r, h = 0) => [x + Math.sin((s.hdg * h + d) * D2R) * r, y - Math.cos((s.hdg * h + d) * D2R) * r], R = len * 0.62;
     line(g, [[x, y + len * 0.72], [x, y - R - 10 * z]], C.muted, 1.4, { dash: [4, 5] }); if (Math.abs(s.hdg) > 1.5) { const q = [], n = u(0, R, 1); for (let i = 0; i <= 12; i++) q.push(u(s.hdg * i / 12, R)); line(g, q, p < 0.41 ? C.power : C.hyd, 3); const e = q[11]; arrow(g, e[0], e[1], n[0], n[1], p < 0.41 ? C.power : C.hyd, 3, 9); line(g, [u(0, len * 0.4, 1), n], C.ink, 1.4, { dash: [4, 4] }); }
     const lit = Math.abs(s.ail) > 0.05; top(g, x, y, len, s.hdg, C, { hi: { ...(lit ? { aileron: C.accent } : {}), ...(Math.abs(s.rud) > 0.05 ? { rudder: C.hyd } : {}) } });
     const a0 = topAt("aileron", x, y, len, s.hdg, 0), a1 = topAt("aileron", x, y, len, s.hdg, 1), c = Math.cos(s.hdg * D2R), n = Math.sin(s.hdg * D2R), side = (q) => ((q[0] - x) * c + (q[1] - y) * n < 0 ? -1 : 1), on = Math.max(0, Math.min(1, Math.abs(s.ail)));
-    for (const q of [a0, a1]) { const k = side(q), D = len * (0.15 - 0.09 * s.ail * k), b = [q[0] - n * 5, q[1] + c * 5], e = [b[0] - n * D, b[1] + c * D], more = s.ail * k < 0; arrow(g, b[0], b[1], e[0], e[1], more && lit ? C.power : C.muted, more && lit ? 3.6 : 2.4, 8); if (on > 0.7) T(more ? "مقاومة أكبر" : "مقاومة أقل", e[0], e[1], { at: "b", d: 4, c: more ? C.power : C.muted }); }
+    for (const q of [a0, a1]) { const k = side(q), D = len * (0.15 - 0.09 * s.ail * k), b = [q[0] - n * 5, q[1] + c * 5], e = [b[0] - n * D, b[1] + c * D], more = s.ail * k < 0; arrow(g, b[0], b[1], e[0], e[1], more && lit ? C.accent : C.muted, more && lit ? 3.6 : 2.4, 8); if (on > 0.7) T(more ? "مقاومة أكبر" : "مقاومة أقل", x + k * (c * len * 0.66 - 6), y + k * n * len * 0.66 + 15 * z, { at: k < 0 ? "lb" : "rb", d: 7, c: more ? C.accent : C.muted }); }
     if (p > 0.27 && p < 0.41) T("الأنف إلى اليسار", ...u(-9, R), { at: "lt", d: 8, c: C.power }); if (p > 0.53 && p < 0.8) T("الأنف مع الانعطاف", ...u(s.hdg * 0.6, R), { at: "rt", d: 9, c: C.hyd });
     line(g, wide ? [[B[0], 10], [B[0], H - 10]] : [[10, B[1]], [W - 10, B[1]]], C.line, 1.2);
     // through the windshield: the nose stays in the middle, the land moves

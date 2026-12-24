@@ -85,7 +85,7 @@
     {
      "at": 0.62,
      "show": 0.8,
-     "text": "ثبت الميلان: تعود العجلة وتُخفف الدواسة معها، وتتساوى المقاومتان، والانعطاف يستمر.",
+     "text": "ثبت الميلان: تعود العجلة وتُخفف الدواسة معها، وتكاد المقاومتان تتساويان، والانعطاف يستمر.",
      "text_en": "The bank is set: the wheel comes back and the pedal eases with it, the two drags are about equal, and the turn goes on."
     },
     {
@@ -131,11 +131,18 @@
    "text_en": "At low airspeed. There the air presses weakly on the surfaces, so you need more aileron; the angle of attack is large, so the difference in drag grows. The rudder itself is weaker, so it needs more pressure from your foot. That is why you notice it on the approach and in slow flight more than in fast flight. The more or the faster you turn the wheel, the larger the effect, so a calm movement is half the cure.\n\nDesigners reduce it by letting one aileron rise more than the other goes down, or with an aileron whose edge sticks out into the air when it rises. See lesson E048. But it does not disappear, and your foot does the rest."
   },
   {
+   "type": "text",
+   "heading": "لا تخلطه بميول المروحة",
+   "heading_en": "Do not mix it up with the propeller",
+   "text": "الأنف يهرب إلى اليسار لسبب آخر أيضاً: المروحة. عرفت ذلك في الدرس P014. فكيف تعرف أيهما أمامك؟\n\nميل المروحة له جهة واحدة، اليسار. يأتي مع القدرة العالية والسرعة البطيئة، ويبقى حتى والعجلة في الوسط. أما الانعراج المعاكس فجهته عكس العجلة: يميناً حين تديرها يساراً، ويساراً حين تديرها يميناً. ويختفي حين يعود الجنيحان إلى الوسط.\n\nوقد يجتمع الاثنان. حين تدخل انعطافاً إلى اليمين وأنت تصعد يسحبان الأنف كلاهما إلى اليسار، فتحتاج إلى دواسة يمنى أكثر. وحين تدخل انعطافاً إلى اليسار يلغي أحدهما جزءاً من الآخر. لا تحفظ مقداراً: اضغط حتى تبقى الكرة في الوسط.",
+   "text_en": "The nose also runs to the left for another reason: the propeller. You met that in lesson P014. So how do you know which one you are looking at?\n\nThe pull of the propeller has one direction, left. It comes with high power and low airspeed, and it stays even with the wheel in the middle. Adverse yaw goes against the wheel: right when you turn it left, and left when you turn it right. It is gone when the ailerons are back in the middle.\n\nThe two can come together. When you enter a right turn in a climb, both pull the nose to the left, so you need more right pedal. When you enter a left turn, one cancels part of the other. Do not learn an amount by heart: press until the ball stays in the middle."
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "قرب الأرض وببطء: لا تنسَ الكرة",
    "title_en": "Slow and near the ground: mind the ball",
-   "text": "في الانعطاف الأخير قبل المدرج تطير ببطء وعلى ارتفاع قليل. انعطاف غير متناسق مع سرعة ناقصة قد ينتهي بانهيار ينقلب إلى دوران لا يكفي الارتفاع للخروج منه. كرة في الوسط، وميلان معتدل، وسرعة محفوظة. وإن فاتك خط المدرج فأعد المحاولة.",
+   "text": "في الانعطاف الأخير قبل المدرج تطير ببطء وعلى ارتفاع قليل. انعطاف غير متناسق مع سرعة ناقصة قد ينتهي بانهيار يتحول إلى الدوران اللولبي (Spin)، ولا يكفي الارتفاع للخروج منه. كرة في الوسط، وميلان معتدل، وسرعة محفوظة. وإن فاتك خط المدرج فأعد المحاولة.",
    "text_en": "In the last turn before the runway you fly slowly and with little altitude. An uncoordinated turn with a low airspeed can end in a stall that turns into a spin, with not enough altitude to recover. Ball in the middle, moderate bank, airspeed held. If you overshoot the runway line, go around."
   },
   {
@@ -281,7 +288,7 @@
   },
   {
    "id": "AFH",
-   "loc": "Chapter 3, Turns: rudder and adverse yaw, p. 3-11 to 3-13; timing of the rudder, p. 3-15 to 3-17"
+   "loc": "Chapter 3, Turns: rudder and adverse yaw, p. 3-11 to 3-13; timing of the rudder, p. 3-15 to 3-17; yaw from the propeller in a climb, p. 3-19"
   },
   {
    "id": "IM",

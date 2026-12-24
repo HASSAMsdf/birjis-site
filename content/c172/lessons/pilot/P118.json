@@ -28,29 +28,29 @@
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
    "heading_en": "Why does this lesson matter?",
-   "text": "توقف المحرك وأنت على ارتفاع. تنظر إلى حقل بعيد وتسأل: هل أبطئ لأبقى في الجو أطول، أم أسرع لأصل قبل أن أنزل؟ الجواب الخاطئ في الحالتين يقصّر المسافة. والجواب الصحيح مرسوم في منحنى واحد.\n\nفي الدرسين P116 وP117 عرفت نوعي المقاومة. هنا نجمعهما.",
-   "text_en": "The engine has stopped and you still have altitude. You look at a distant field and ask: do I slow down to stay up longer, or speed up to get there before I come down? Either wrong answer shortens the distance. The right one is drawn in a single curve.\n\nIn lessons P116 and P117 you met the two kinds of drag. Here we add them up."
+   "text": "توقف المحرك وأنت على ارتفاع. تنظر إلى حقل بعيد وتسأل: هل أبطئ لأبقى في الجو أطول، أم أسرع لأصل قبل أن أنزل؟ كلا الاختيارين قد يقصّر المسافة. والجواب الصحيح مرسوم في منحنى واحد.\n\nفي الدرسين P116 وP117 عرفت نوعي المقاومة. هنا نجمعهما.",
+   "text_en": "The engine has stopped and you still have altitude. You look at a distant field and ask: do I slow down to stay up longer, or speed up to get there before I come down? Either choice may shorten the distance. The right answer is drawn in a single curve.\n\nIn lessons P116 and P117 you met the two kinds of drag. Here we add them up."
   },
   {
    "type": "text",
    "heading": "منحنيان متعاكسان",
    "heading_en": "Two opposite curves",
-   "text": "ارسم محوراً أفقياً للسرعة ومحوراً عمودياً للمقاومة. المقاومة الطفيلية (Parasite drag) تبدأ صغيرة وتصعد: ضعف السرعة يعني أربعة أضعافها. والمقاومة المستحثة (Induced drag) تبدأ كبيرة وتنزل: ضعف السرعة يعني ربعها.\n\nهذا كله في الطيران المستوي، حيث يساوي الرفع الوزن في كل سرعة. فإذا أبطأت رفعت الأنف لتحفظ الارتفاع، وإذا أسرعت خفضته.\n\nخذ 172S مثالاً: في الطيران السريع تنفق القدرة على العجلات الثابتة والدعامتين وسطح الطائرة. وفي الاقتراب البطيء تنفقها على دوامتي طرفي الجناح.",
-   "text_en": "Draw a horizontal axis for airspeed and a vertical one for drag. Parasite drag starts small and climbs: twice the airspeed means four times as much. Induced drag starts large and comes down: twice the airspeed means one quarter.\n\nAll this is for level flight, where the lift equals the weight at every airspeed. When you slow down you raise the nose to hold the altitude, and when you speed up you lower it.\n\nTake the 172S: in fast flight the power is spent on the fixed wheels, the two struts and the skin of the aircraft. In a slow approach it is spent on the two vortices at the wingtips."
+   "text": "ارسم محوراً أفقياً للسرعة ومحوراً عمودياً للمقاومة. المقاومة الطفيلية (Parasite drag) تبدأ صغيرة وتصعد: ضعف السرعة يعني أربعة أضعافها. والمقاومة المستحثة (Induced drag) تبدأ كبيرة وتنزل: ضعف السرعة يعني ربعها.\n\nهذا كله في الطيران المستوي، حيث يساوي الرفع الوزن في كل سرعة. فإذا أبطأت رفعت الأنف لتحفظ الارتفاع، وإذا أسرعت خفضته.\n\nخذ 172S مثالاً: في الطيران السريع تأتي أكثر المقاومة من العجلات الثابتة والدعامتين وسطح الطائرة. وقرب سرعة الانهيار تأتي أكثرها من الرفع نفسه، من دوامتي طرفي الجناح.",
+   "text_en": "Draw a horizontal axis for airspeed and a vertical one for drag. Parasite drag starts small and climbs: twice the airspeed means four times as much. Induced drag starts large and comes down: twice the airspeed means one quarter.\n\nAll this is for level flight, where the lift equals the weight at every airspeed. When you slow down you raise the nose to hold the altitude, and when you speed up you lower it.\n\nTake the 172S: in fast flight most of the drag comes from the fixed wheels, the two struts and the skin of the aircraft. Near the stalling speed most of it comes from lift itself, from the two vortices at the wingtips."
   },
   {
    "type": "text",
    "heading": "المجموع وادٍ",
    "heading_en": "The sum is a valley",
    "text": "المقاومة الكلية (Total drag) في أي سرعة هي مجموع الاثنتين: ضع عموداً فوق عمود. على اليسار يحكم العمود المستحث، وعلى اليمين يحكم الطفيلي. وبينهما مكان يكون المجموع فيه أصغر ما يمكن، وعنده يتساوى النوعان.\n\nجرّبه بأرقام بسيطة. ليكن كل نوع عند القاع جزءاً واحداً، فالمجموع جزءان. الآن ضاعف السرعة: الطفيلية أربعة أجزاء والمستحثة ربع جزء، والمجموع أكثر من أربعة. انزل إلى نصف السرعة، لو استطعت الطيران بها، تجد الأربعة والربع نفسيهما، لكنهما تبادلا المكان.",
-   "text_en": "The total drag at any airspeed is the two added together: put one column on top of the other. On the left the induced column rules, on the right the parasite column. Between them is a place where the sum is as small as it can be, and there the two kinds are equal.\n\nTry it with simple numbers. Let each kind be one part at the lowest place, so the sum is two parts. Now double the airspeed: the parasite drag is four parts and the induced a quarter of a part, more than four together. Go down to half the airspeed, if you could fly that slowly, and you find the same four and the same quarter, but they have changed places."
+   "text_en": "The total drag at any airspeed is the two added together: put one column on top of the other. On the left the induced column rules, on the right the parasite column. Between them is a place where the sum is as small as it can be, and there the two kinds are equal.\n\nTry it with simple numbers. Let each kind be one part at the bottom of the valley, so the sum is two parts. Now double the airspeed: the parasite drag is four parts and the induced a quarter of a part, more than four together. Go down to half the airspeed, if you could fly that slowly, and you find the same four and the same quarter, but they have changed places."
   },
   {
    "type": "text",
    "heading": "ماذا يوجد في القاع؟",
-   "heading_en": "What lies at the lowest place?",
+   "heading_en": "What lies at the bottom?",
    "text": "في الطيران المستوي الرفع ثابت. فإذا كانت المقاومة أصغر ما يمكن، كانت نسبة الرفع إلى المقاومة (Lift-to-drag ratio) أكبر ما يمكن. وهذه بالضبط سرعة أفضل انزلاق (Best glide speed): أبعد مسافة لكل ارتفاع تخسره في هواء ساكن. وأي سرعة أخرى، أبطأ أو أسرع، تقصّر المسافة.\n\nفي 172S يعطي كتاب المعلومات {{fact:speed.best_glide}} عند الوزن الأقصى. والقاع يتحرك: طائرة أثقل تحتاج رفعاً أكبر فمقاومتها المستحثة أكبر، فينتقل القاع إلى سرعة أعلى. وإنزال القلّابات يزيد المقاومة ويرفع الوادي كله. لذلك يُطلب الانزلاق الطويل بقلّابات مرفوعة.",
-   "text_en": "In level flight the lift is fixed. So when the drag is as small as it can be, the lift-to-drag ratio is as large as it can be. That is exactly the best glide speed: the longest distance for each bit of altitude lost in still air. Any other airspeed, slower or faster, shortens the distance.\n\nFor the 172S the information manual gives {{fact:speed.best_glide}} at maximum weight. The lowest place moves: a heavier aircraft needs more lift, its induced drag is larger, and the lowest place shifts to a higher airspeed. Lowering the flaps adds drag and lifts the whole valley. That is why a long glide is flown with the flaps up."
+   "text_en": "In level flight the lift is fixed. So when the drag is as small as it can be, the lift-to-drag ratio is as large as it can be. That is exactly the best glide speed: the longest distance for each bit of altitude lost in still air. Any other airspeed, slower or faster, shortens the distance.\n\nFor the 172S the information manual gives {{fact:speed.best_glide}} at maximum weight. The bottom of the valley moves: a heavier aircraft needs more lift, its induced drag is larger, and the bottom shifts to a higher airspeed. Lowering the flaps adds drag and lifts the whole valley. That is why a long glide is flown with the flaps up."
   },
   {
    "type": "motion",
@@ -101,7 +101,7 @@
   {
    "type": "cockpit",
    "label": "ابحث في شريط السرعة عن مكان القاع",
-   "label_en": "Find the lowest place on the airspeed tape",
+   "label_en": "Find the bottom of the valley on the airspeed tape",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -229,7 +229,7 @@
    ],
    "answer": 2,
    "explain_ar": "الوزن يزيد المقاومة المستحثة، فينتقل القاع إلى سرعة أعلى. أما نسبة الانزلاق نفسها فلا تتغير.",
-   "explain_en": "Weight adds induced drag, so the lowest place moves to a higher airspeed. The glide ratio itself does not change."
+   "explain_en": "Weight adds induced drag, so the bottom of the valley moves to a higher airspeed. The glide ratio itself does not change."
   },
   {
    "q_ar": "لماذا لا تطابق سرعة أقل قدرة سرعة أقل مقاومة؟",

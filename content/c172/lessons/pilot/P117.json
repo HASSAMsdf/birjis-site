@@ -35,7 +35,7 @@
    "type": "text",
    "heading": "الهواء يهرب من الطرف",
    "heading_en": "The air escapes at the tip",
-   "text": "حين يصنع الجناح رفعاً يكون الضغط تحته أعلى من الضغط فوقه. والهواء يتحرك من الضغط الأعلى إلى الأقل. في وسط الجناح يقف الجناح نفسه حاجزاً بينهما. أما عند الطرف فلا حاجز: ينزلق الهواء من تحت الجناح إلى الخارج، ثم يصعد حول الطرف، ثم يدخل فوق الجناح.\n\nومع تقدم الطائرة يتحول هذا الالتفاف إلى حبلين من الهواء الدوّار خلفها: دوامات أطراف الجناح (Wingtip vortices). إذا نظرت من خلف الطائرة، تدور دوامة الطرف الأيمن عكس عقارب الساعة، ودوامة الطرف الأيسر معها. لا ترى الهواء نفسه، لكنك قد ترى الدوامة خلف طائرة ترش الحقول، حين يلتف الرذاذ عند طرفي جناحها.",
+   "text": "حين يصنع الجناح رفعاً يكون الضغط تحته أعلى من الضغط فوقه. والهواء يتحرك من الضغط الأعلى إلى الأقل. في وسط الجناح يقف الجناح نفسه حاجزاً بينهما. أما عند الطرف فلا حاجز: ينزلق الهواء من تحت الجناح إلى الخارج، ثم يصعد حول الطرف، ثم يدخل فوق الجناح.\n\nومع تقدم الطائرة يتحول هذا الالتفاف إلى حبلين من الهواء الدوّار خلفها: دوامات أطراف الجناح (Wingtip vortices). إذا نظرت من خلف الطائرة، تدور دوامة الطرف الأيمن عكس عقارب الساعة، وتدور دوامة الطرف الأيسر مع عقارب الساعة. لا ترى الهواء نفسه، لكنك قد ترى الدوامة خلف طائرة ترش الحقول، حين يلتف الرذاذ عند طرفي جناحها.",
    "text_en": "When the wing makes lift, the pressure below it is higher than the pressure above it. Air moves from higher to lower pressure. Over the middle of the wing, the wing itself stands between the two. At the tip nothing does: the air slides outward from under the wing, climbs round the tip, and comes in over the top.\n\nAs the aircraft moves on, this curl becomes two ropes of turning air behind it: the wingtip vortices. Seen from behind the aircraft, the vortex at the right tip turns counterclockwise and the one at the left tip clockwise. You cannot see the air itself, but you may see the vortex behind an aircraft that sprays fields, when the spray curls at its wingtips."
   },
   {
@@ -78,7 +78,7 @@
     {
      "at": 0.19,
      "show": 0.33,
-     "text": "فتنشأ دوامتان: اليمنى تدور عكس عقارب الساعة، واليسرى معها، إذا نظرت من الخلف.",
+     "text": "فتنشأ دوامتان: إذا نظرت من الخلف، اليمنى تدور عكس عقارب الساعة، واليسرى مع عقارب الساعة.",
      "text_en": "Two vortices form: seen from behind, the right one turns counterclockwise and the left one clockwise."
     },
     {
@@ -277,7 +277,7 @@
   },
   {
    "id": "IM",
-   "loc": "Section 4, Normal Procedures, landing with flaps, p. 4-4"
+   "loc": "Section 4, airspeeds for normal operation, approach with flaps, p. 4-5; normal landing, p. 4-17"
   }
  ],
  "disclaimer": true,

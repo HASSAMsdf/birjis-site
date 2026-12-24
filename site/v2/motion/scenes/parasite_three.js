@@ -9,7 +9,7 @@ export default {
   rect: (W, H) => split(W, H, 0.5)[0],
   view: (p, C) => { const n = N(p); return [{ ghost: fix(p) < 0.5 ? ["wheel_fairing"] : [], glow: fix(p) < 0.5 ? { main_wheel_tire: C.accent } : { wheel_fairing: C.accent }, cam: { fit: ["main_wheel_tire"], side: "R", dir: [0.55, 0.2, 1], k: 1.6 } },
     { glow: { wing_strut: C.accent }, cam: { key: 1, fit: ["wing_strut"], side: "R", dir: [0.9, -0.2, 0.8], k: 1 } }, { glow: { wing_skin: C.accent }, cam: { key: 2, fit: ["wing_skin"], dir: [0.8, 0.8, 0.5], k: 0.9 } },
-    { anim: { propeller: p * 60 }, glow: { wheel_fairing: C.accent, wing_strut: C.accent, wing_skin: C.accent }, cam: { key: 3, fit: ["wing_skin", "rudder"], dir: [0.9, 0.3, 0.7], k: 0.8 } }][n]; },
+    { anim: { propeller: p * 60 }, glow: { wheel_fairing: C.accent, wing_strut: C.accent, wing_skin: C.accent }, cam: { key: 3, fit: ["wing_skin", "rudder"], dir: [0.9, 0.3, 0.7], k: 1 } }][n]; },
   over(g, W, H, p, C, env) {
     const B = split(W, H, 0.5)[1], z = z1(W, H), T = tags(g, W, H, C, env), n = N(p), m = n < 3 ? fix(p) : 0, bx = [B[0] + 14, B[1] + B[3] - 25 * z, B[2] - 28, 11 * z], D = [B[0], B[1], B[2], B[3] - 34 * z], cy = D[1] + D[3] * 0.56, k = p * 9;
     g.fillStyle = C.bg; g.fillRect(...B); line(g, B[0] > 0 ? [[B[0], 8], [B[0], H - 8]] : [[8, B[1]], [W - 8, B[1]]], C.line, 1.2); g.save(); g.beginPath(); g.rect(...B); g.clip(); let nx = D[0] + D[2] * 0.5, ny = D[1] + 14 * z, now = "";
@@ -28,10 +28,10 @@ export default {
       const e = []; for (let i = 0; i <= 30; i++) e.push([lerp(x0, x1, i / 30), y - dl * Math.sqrt(0.12 + 0.88 * i / 30)]); poly(g, [...e, [x1, y], [x0, y]], alpha(C.accent, 0.2)); line(g, e, C.accent, 1.8, { dash: [5, 4] });
       for (let j = 0; j < 6; j++) { const h = D[3] * (0.05 + 0.105 * j), v = Math.min(1, (h / dl) ** 0.6), M = (x1 - x0) / 5; for (let i = 0; i < 6; i++) { const X = x0 + (i * M + j * 17 + k * v * 260) % (M * 6) - M * 0.5, l = 6 + 24 * v; line(g, [[cl(X, x0, x1), y - h], [cl(X + l * z, x0, x1), y - h]], alpha(C.sys, 0.9), 2); } } now = m < 0.5 ? "سطح متّسخ" : "سطح نظيف";
     } else {   // twice the speed, four times the drag
-      const v = seg(p, 0.89, 0.94), c = Math.min(D[2] * 0.13, D[3] * 0.24), y = D[1] + D[3] * 0.62; for (let i = 0; i < 2; i++) fade(g, i ? v : 1, () => box(g, D[0] + D[2] * 0.72 + (i - 1) * (c + 3), y - c / 2, c, c, 3, alpha(C.sys, 0.6), C.sys)); for (let i = 0; i < 4; i++) fade(g, i ? v : 1, () => box(g, D[0] + D[2] * 0.26 + ((i % 2) - 1) * (c + 3), y + (i > 1 ? -1 : 0) * (c + 3), c, c, 3, alpha(C.power, 0.5), C.power));
-      T("السرعة", D[0] + D[2] * 0.72, y + c, { at: "b", d: 6, c: C.sys }); T("المقاومة الطفيلية", D[0] + D[2] * 0.26, y + c, { at: "b", d: 6, c: C.power }); g.restore(); return;
+      const v = seg(p, 0.89, 0.94), c = Math.min(D[2] * 0.13, D[3] * 0.24), y = D[1] + D[3] * 0.62; for (let i = 0; i < 2; i++) fade(g, i ? v : 1, () => box(g, D[0] + D[2] * 0.72 + (i - 1) * (c + 3), y - c / 2, c, c, 3, alpha(C.sys, 0.6), C.sys)); for (let i = 0; i < 4; i++) fade(g, i ? v : 1, () => box(g, D[0] + D[2] * 0.26 + ((i % 2) - 1) * (c + 3), y + (i > 1 ? -1 : 0) * (c + 3), c, c, 3, alpha(C.accent, 0.5), C.accent));
+      T("السرعة", D[0] + D[2] * 0.72, y + c, { at: "b", d: 6, c: C.sys }); T("المقاومة الطفيلية", D[0] + D[2] * 0.26, y + c, { at: "b", d: 6, c: C.accent }); g.restore(); return;
     }
     g.restore(); T(["مقاومة الشكل", "مقاومة التداخل", "احتكاك السطح"][n], nx, ny, { at: "c", c: C.ink, w: 700 }); T(now, n === 1 ? D[0] + D[2] * 0.3 : nx, n === 1 ? D[1] + D[3] * 0.86 : n === 2 ? ny + 17 * z : D[1] + D[3] * 0.98, { at: n === 0 ? "t" : "c", d: 0, c: C.accent });
-    bar(g, bx[0] + 62 * z, bx[1], bx[2] - 62 * z, bx[3], [lerp(0.9, 0.35, m), lerp(0.65, 0.3, m), lerp(0.6, 0.38, m)][n], C, { c: C.power }); T("المقاومة", bx[0] + 62 * z, bx[1] + bx[3] / 2, { at: "l", d: 6, c: C.power });
+    bar(g, bx[0] + 62 * z, bx[1], bx[2] - 62 * z, bx[3], [lerp(0.9, 0.35, m), lerp(0.65, 0.3, m), lerp(0.6, 0.38, m)][n], C, { c: C.accent }); T("المقاومة", bx[0] + 62 * z, bx[1] + bx[3] / 2, { at: "l", d: 6, c: C.accent });
   },
 };

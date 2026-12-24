@@ -1,0 +1,299 @@
+{
+ "id": "P120",
+ "track": "pilot",
+ "section": 1,
+ "module": "P14",
+ "order": 120,
+ "title_ar": "شكل الجناح والتواؤه",
+ "title_en": "Wing planform and washout",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن تصف شكل الجناح من الأعلى بكلماته: الباع والجذر والطرف والتضيّق ونسبة الباع إلى الوتر",
+  "أن تقارن بين الجناح المستطيل والبيضوي والمتضيّق: أين يبدأ الانهيار في كل منها",
+  "أن تشرح التواء الجناح ولماذا يجعل الجذر ينهار قبل الطرف",
+  "أن تصف شكل جناح 172S ومكان القلّابات والجنيحات عليه",
+  "أن تبرر لماذا تخفض زاوية الهجوم أولاً حتى لو كان للجنيح أثر"
+ ],
+ "objectives_en": [
+  "Describe the shape of a wing from above in its own words: span, root, tip, taper and aspect ratio",
+  "Compare the rectangular, the elliptical and the tapered wing: where the stall begins in each",
+  "Explain washout and why it makes the root stall before the tip",
+  "Describe the shape of the 172S wing and where the flaps and the ailerons sit on it",
+  "Justify why you reduce the angle of attack first, even when the aileron still has some effect"
+ ],
+ "summary_ar": "شكل الجناح من الأعلى يقرر أين يبدأ الانهيار: عند الجذر أم عند الطرف. وإذا لم يكفِ الشكل، يلوي المصمم الجناح قليلاً ليصل الجذر إلى حدّه أولاً ويبقى للجنيحات أثر. نقرأ ذلك على جناح 172S.",
+ "summary_en": "The shape of a wing from above decides where the stall begins: at the root or at the tip. If the shape is not enough, the designer twists the wing a little, so that the root reaches its limit first and the ailerons keep some effect. We read this on the wing of the 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في أول تدريب على الانهيار سيرفع مدربك الأنف ببطء، فيهتز الجناح وينزل الأنف. وفي أغلب طائرات التدريب يبقى لعجلة التحكم بعض الأثر في تلك اللحظة. ليس هذا حظاً. المصمم اختار المكان الذي يبدأ منه الانهيار (Stall).\n\nمرّ بك في الدرس P011 أن الانهيار يبدأ غالباً قرب جذر الجناح. هنا تعرف كيف يتحقق ذلك بأداتين: شكل الجناح من الأعلى، والتواؤه.",
+   "text_en": "In your first stall training the instructor will raise the nose slowly, until the wing shakes and the nose drops. In most training airplanes the control wheel still has some effect at that moment. This is not luck. The designer chose the place where the stall begins.\n\nLesson P011 told you that the stall usually begins near the wing root. Here you learn how that is done, with two tools: the shape of the wing from above, and its twist."
+  },
+  {
+   "type": "text",
+   "heading": "كلمات الشكل",
+   "heading_en": "The words of the shape",
+   "text": "قف فوق الطائرة بخيالك وانظر إلى الأسفل. ما تراه هو شكل الجناح من الأعلى (Planform). الجذر (Wing root) حيث يلتقي الجناح بالبدن، والطرف (Wingtip) آخره من الخارج. والمسافة من طرف إلى طرف هي الباع (Wingspan). وإذا كان الوتر عند الطرف أقصر منه عند الجذر فالجناح متضيّق (Taper).\n\nونسبة الباع إلى الوتر (Aspect ratio) تقول هل الجناح طويل ضيق أم قصير عريض. باع 172S {{fact:dim.wingspan}} ومساحة جناحها {{fact:dim.wing_area}}. احسب الوتر المتوسط كما في الدرس E113، تجد الباع نحو سبعة أضعاف ونصف منه.\n\nالنسبة الأكبر تعني مقاومة أقل، وأوضح ما يكون ذلك في زوايا الهجوم الكبيرة كالصعود. لكن الجناح الأطول أثقل، فيضيع جزء من المكسب. لذلك يختار المصمم حلاً وسطاً.",
+   "text_en": "Imagine that you stand above the aircraft and look down. What you see is the planform, the shape of the wing from above. The wing root is where the wing meets the fuselage, and the wingtip is its outer end. The distance from tip to tip is the wingspan. When the chord at the tip is shorter than the chord at the root, the wing has taper.\n\nThe aspect ratio tells you whether the wing is long and narrow or short and wide. The span of the 172S is {{fact:dim.wingspan}} and its wing area is {{fact:dim.wing_area}}. Work out the mean chord as in lesson E113, and you find that the span is about seven and a half times as long.\n\nA larger ratio means less drag, most clearly at large angles of attack such as in a climb. But a longer wing is heavier, so part of the gain is lost. That is why the designer chooses a compromise."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشكال، وثلاث بدايات",
+   "heading_en": "Three shapes, three beginnings",
+   "text": "الجناح المستطيل: يميل إلى الانهيار عند الجذر أولاً. يعطيك إنذاراً كافياً، ويبقى الجنيح (Aileron) فعالاً. لهذا يفضَّل في الطائرات البطيئة قليلة الكلفة.\n\nالجناح البيضوي: مقاومته المستحثة هي الأقل بين الأجنحة التي لها نسبة الباع إلى الوتر نفسها. لكنه لا ينذرك إلا قليلاً قبل الانهيار الكامل، وقد يضعف أثر الجنيحات، وصنعه أصعب.\n\nالجناح المتضيّق: أخف وأصلب، ومقاومته أقل من المستطيل في الغالب. لكن إذا كان التضيّق شديداً بدأ الانهيار في الجزء الخارجي، حيث يعمل الجنيح.\n\nفالشكل الأوفر في المقاومة ليس الأسلم في الانهيار.",
+   "text_en": "The rectangular wing tends to stall at the root first. It gives you enough warning, and the aileron stays effective. That is why it is favored for slow aircraft of low cost.\n\nThe elliptical wing has the least induced drag of all wings with the same aspect ratio. But it warns you only a little before the complete stall, the ailerons may lose their effect, and it is harder to build.\n\nThe tapered wing is lighter and stiffer, and it usually has less drag than the rectangular one. But if the taper is strong, the stall begins on the outer part, where the aileron works.\n\nSo the shape that saves the most drag is not the safest one in a stall."
+  },
+  {
+   "type": "text",
+   "heading": "جناح 172S من الأعلى",
+   "heading_en": "The 172S wing from above",
+   "text": "افتح الرسم ثلاثي المناظر في الفصل الأول من كتاب المعلومات. الجزء الداخلي من الجناح مستطيل، ثم يبدأ عند منتصفه تقريباً تضيّق معتدل حتى الطرف. فيه من بساطة المستطيل ومن خفة المتضيّق معاً.\n\nولاحظ أمراً آخر: القلّابات (Flaps) على الحافة الخلفية للجزء الداخلي، والجنيحات على الجزء الخارجي. فإذا بدأ الانهيار من الداخل، وصل الهواء المضطرب إلى مكان القلّابات أولاً، وبقي الجنيح في هواء ملتصق.",
+   "text_en": "Open the three-view drawing in the first section of the information manual. The inner part of the wing is a rectangle, and from about the middle a moderate taper runs out to the tip. It has something of the simplicity of the rectangle and something of the lightness of the tapered wing.\n\nNotice one more thing: the flaps are on the trailing edge of the inner part, and the ailerons on the outer part. So if the stall begins on the inside, the disturbed air reaches the place of the flaps first, and the aileron stays in attached air."
+  },
+  {
+   "type": "show3d",
+   "label": "القلّابات في الداخل والجنيحات في الخارج",
+   "label_en": "The flaps inside and the ailerons outside",
+   "parts": [
+    "wing",
+    "wing_flaps",
+    "aileron"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "الالتواء: الأداة الثانية",
+   "heading_en": "Washout: the second tool",
+   "text": "في الدرس P113 عرفت زاوية التركيب (Angle of incidence): الزاوية الثابتة بين خط الوتر والمحور الطولي للطائرة. ليس ضرورياً أن تكون واحدة على طول الجناح. في أجنحة كثيرة يلوي المصمم الجناح بحيث تكون هذه الزاوية أصغر عند الطرف منها عند الجذر. اسم ذلك التواء الجناح (Washout).\n\nوالنتيجة بسيطة. الطائرة واحدة وترفع أنفها كلها معاً، فتكبر زاوية الهجوم (Angle of attack) على الجناح كله. لكن الطرف يبقى دائماً خلف الجذر بمقدار الالتواء. فيصل الجذر أولاً إلى زاوية الهجوم الحرجة (Critical angle of attack) وينهار، والطرف ما زال تحتها.\n\nوفي بعض الطائرات وسيلة أخرى: شريط صغير على الحافة الأمامية قرب الجذر يعجّل الانهيار هناك.",
+   "text_en": "In lesson P113 you met the angle of incidence: the fixed angle between the chord line and the longitudinal axis of the aircraft. It does not have to be the same all along the wing. In many wings the designer twists the wing so that this angle is smaller at the tip than at the root. This is called washout.\n\nThe result is simple. The aircraft is one body and raises its nose as a whole, so the angle of attack grows over the whole wing. But the tip always stays behind the root by the amount of the twist. The root reaches the critical angle of attack first and stalls, while the tip is still below it.\n\nSome aircraft use another means: a small strip on the leading edge near the root, which brings the stall on early there."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "stall_spread",
+   "caption": "أين يبدأ الانهيار؟ الشكل يقرر، والالتواء يصحّح",
+   "caption_en": "Where does the stall begin? The shape decides, and washout corrects it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "جناح مستطيل من الأعلى. تكبر زاوية الهجوم، فيبدأ الانهيار عند الجذر ويزحف إلى الخارج. الهواء عند الجنيح ما زال ملتصقاً.",
+     "text_en": "A rectangular wing from above. The angle of attack grows, the stall begins at the root and creeps outward. The air at the aileron is still attached."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "جناح بيضوي بالمساحة نفسها. ينهار الجذر والطرف معاً تقريباً: إنذار قليل، والجنيح يضعف باكراً.",
+     "text_en": "An elliptical wing of the same area. Root and tip stall almost together: little warning, and the aileron weakens early."
+    },
+    {
+     "at": 0.4,
+     "show": 0.56,
+     "text": "جناح يضيق كثيراً. هنا يبدأ الانهيار في الجزء الخارجي، عند الجنيح نفسه.",
+     "text_en": "A strongly tapered wing. Here the stall begins on the outer part, at the aileron itself."
+    },
+    {
+     "at": 0.6,
+     "show": 0.74,
+     "text": "العلاج هو الالتواء: مقطع الطرف يُخفض أنفه، فتصير زاويته أصغر من زاوية الجذر.",
+     "text_en": "The cure is washout: the nose of the tip section is lowered, so its angle becomes smaller than the angle at the root."
+    },
+    {
+     "at": 0.77,
+     "show": 0.97,
+     "text": "تكبر الزاوية من جديد. الجذر يبلغ الحرجة أولاً وينهار، والطرف ما زال تحتها، والجنيح يعمل.",
+     "text_en": "The angle grows again. The root reaches the critical angle first and stalls, the tip is still below it, and the aileron works."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "للجنيح أثر، لكن لا تبدأ به",
+   "title_en": "The aileron has some effect, but do not start with it",
+   "text": "إذا هبط الجناح الأيسر في الانهيار وأدرت العجلة يميناً، نزل الجنيح الأيسر وكبرت زاوية الهجوم عند ذلك الطرف. قد يتجاوز الحرجة فيهبط الجناح أكثر. خفّض زاوية الهجوم أولاً، ثم سوِّ الجناحين. راجع الدرس P090.",
+   "text_en": "If the left wing drops in the stall and you turn the wheel right, the left aileron goes down and the angle of attack at that tip grows. It may pass the critical angle, and the wing drops further. Reduce the angle of attack first, then level the wings. See lesson P090."
+  },
+  {
+   "type": "text",
+   "heading": "وهل جناح طائرتك ملتوٍ؟",
+   "heading_en": "Is your own wing twisted?",
+   "text": "كتاب المعلومات لطائرة 172S يرسم شكل الجناح، ولا يذكر التواءه. لذلك لا نعطيك هنا رقماً: زوايا الجناح مكانها دليل الصيانة. وما يذكره الكتاب أن الانهيار في هذه الطائرة معتاد السلوك، وأن المنبه يصفر قبله بمقدار {{fact:stall_warning.margin}}.\n\nوبعد هبوط قاسٍ أو أحمال غير عادية يقيس فني الصيانة زاوية التركيب في موضعين على الأقل من الجناح، ليتأكد أنه لم يلتوِ عن تصميمه. أما أنت ففي الفحص الخارجي: قارن الجناحين، وابحث عن تجعد جديد في القشرة، وأخبر الصيانة قبل الطيران.",
+   "text_en": "The information manual of the 172S draws the shape of the wing and says nothing about its twist. So we give you no number here: the angles of the wing belong to the maintenance manual. What the information manual does say is that this aircraft stalls in a conventional way, and that the horn sounds {{fact:stall_warning.margin}} before the stall.\n\nAfter a hard landing or abnormal loads, a technician measures the angle of incidence in at least two places on the wing, to be sure that it has not twisted away from its design. Your part is the preflight inspection: compare the two wings, look for a new wrinkle in the skin, and tell maintenance before you fly."
+  },
+  {
+   "type": "check",
+   "q_ar": "جناح يضيق كثيراً نحو طرفه، والمصمم يريد أن يبقى للجنيح أثر في بداية الانهيار. ماذا يفعل بزاوية التركيب عند الطرف، ولماذا؟",
+   "q_en": "A wing tapers strongly toward its tip, and the designer wants the aileron to keep some effect as the stall begins. What does he do to the angle of incidence at the tip, and why?",
+   "a_ar": "يجعلها أصغر منها عند الجذر. فتكون زاوية الهجوم عند الطرف أصغر في كل لحظة، ويبلغ الجذر الحرجة أولاً.",
+   "a_en": "He makes it smaller than at the root. Then the angle of attack at the tip is smaller at every moment, and the root reaches the critical angle first."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخلط بين الالتواء والزاوية الزوجية (Dihedral) في الدرس P012: تلك ارتفاع الطرفين عن الجذر، وهذا فرق في زاوية التركيب. وظن أن الالتواء يمنع الانهيار: هو يؤخره عند الطرف فقط، وإذا واصلت السحب وصل إليه. وظن أن أقل الأجنحة مقاومة هو أفضلها لكل طائرة.\n\nالخلاصة: شكل الجناح من الأعلى يقرر أين يبدأ الانهيار. المستطيل يبدأ من الجذر، والبيضوي ينهار كله معاً تقريباً، وشديد التضيّق يبدأ من الخارج. والالتواء يجعل زاوية الطرف أصغر، فينهار الجذر أولاً ويبقى للجنيح أثر. ومع ذلك: زاوية الهجوم أولاً.",
+   "text_en": "Mixing up washout with the dihedral of lesson P012: dihedral is the tips standing higher than the root, washout is a difference in the angle of incidence. Thinking that washout prevents a stall: it only delays it at the tip, and if you keep pulling it gets there. Thinking that the wing with the least drag is the best for every aircraft.\n\nIn short: the shape of the wing from above decides where the stall begins. The rectangular wing starts at the root, the elliptical one stalls almost all at once, and the strongly tapered one starts on the outer part. Washout makes the angle at the tip smaller, so the root stalls first and the aileron keeps some effect. Even so: the angle of attack comes first."
+  }
+ ],
+ "key_terms": [
+  "wing_planform",
+  "wing_root",
+  "wingtip",
+  "wingspan",
+  "taper",
+  "aspect_ratio",
+  "washout",
+  "angle_of_incidence",
+  "critical_angle_of_attack",
+  "stall",
+  "aileron",
+  "induced_drag"
+ ],
+ "facts_used": [
+  "dim.wingspan",
+  "dim.wing_area",
+  "stall_warning.margin"
+ ],
+ "parts": [
+  "wing",
+  "wingtip",
+  "aileron",
+  "wing_flaps"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "جناحان لهما المساحة نفسها: الأول طويل ضيق والثاني قصير عريض. يطيران بالسرعة نفسها وبالرفع نفسه. أيهما مقاومته المستحثة أقل؟",
+   "q_en": "Two wings have the same area: one is long and narrow, the other short and wide. They fly at the same airspeed with the same lift. Which has less induced drag?",
+   "choices_ar": [
+    "القصير العريض",
+    "هما سواء لأن المساحة واحدة",
+    "الطويل الضيق",
+    "لا مقاومة مستحثة في أي منهما"
+   ],
+   "choices_en": [
+    "The short, wide one",
+    "They are equal, because the area is the same",
+    "The long, narrow one",
+    "Neither has any induced drag"
+   ],
+   "answer": 2,
+   "explain_ar": "نسبة الباع إلى الوتر أكبر فيه، والنسبة الأكبر تعني مقاومة أقل، خصوصاً في زوايا الهجوم الكبيرة.",
+   "explain_en": "Its aspect ratio is larger, and a larger ratio means less drag, especially at large angles of attack."
+  },
+  {
+   "q_ar": "أين يميل الجناح المستطيل إلى الانهيار أولاً؟",
+   "q_en": "Where does a rectangular wing tend to stall first?",
+   "choices_ar": [
+    "عند الجذر",
+    "عند الطرف",
+    "على طول الحافة الأمامية كلها معاً",
+    "عند الجنيح فقط"
+   ],
+   "choices_en": [
+    "At the root",
+    "At the tip",
+    "All along the leading edge at once",
+    "Only at the aileron"
+   ],
+   "answer": 0,
+   "explain_ar": "لذلك يعطي إنذاراً كافياً ويبقى الجنيح فعالاً.",
+   "explain_en": "That is why it gives enough warning and the aileron stays effective."
+  },
+  {
+   "q_ar": "ما التواء الجناح (Washout)؟",
+   "q_en": "What is washout?",
+   "choices_ar": [
+    "ارتفاع طرفي الجناح عن الجذر",
+    "وتر أقصر عند الطرف منه عند الجذر",
+    "تجعد يظهر في القشرة بعد هبوط قاسٍ",
+    "زاوية تركيب أصغر عند الطرف منها عند الجذر"
+   ],
+   "choices_en": [
+    "The wingtips standing higher than the root",
+    "A chord that is shorter at the tip than at the root",
+    "A wrinkle that shows in the skin after a hard landing",
+    "An angle of incidence that is smaller at the tip than at the root"
+   ],
+   "answer": 3,
+   "explain_ar": "الأول هو الزاوية الزوجية، والثاني هو التضيّق، والثالث ضرر.",
+   "explain_en": "The first is dihedral, the second is taper, and the third is damage."
+  },
+  {
+   "q_ar": "لماذا يريد المصمم أن يبدأ الانهيار من الجذر؟",
+   "q_en": "Why does the designer want the stall to begin at the root?",
+   "choices_ar": [
+    "حتى لا ينهار الجناح أبداً",
+    "حتى يبقى للجنيحين أثر في بداية الانهيار",
+    "لأن الجذر لا يصنع رفعاً",
+    "حتى تزيد السرعة القصوى"
+   ],
+   "choices_en": [
+    "So that the wing never stalls",
+    "So that the ailerons keep some effect as the stall begins",
+    "Because the root makes no lift",
+    "So that the top speed goes up"
+   ],
+   "answer": 1,
+   "explain_ar": "الجنيحان في الجزء الخارجي. ما دام الهواء هناك ملتصقاً فلهما أثر.",
+   "explain_en": "The ailerons are on the outer part. As long as the air there is attached, they have some effect."
+  },
+  {
+   "q_ar": "في انهيار هبط الجناح الأيسر، والهواء ما زال ملتصقاً عند الطرف. ما أول ما تفعله؟",
+   "q_en": "In a stall the left wing drops, while the air is still attached at the tip. What do you do first?",
+   "choices_ar": [
+    "تدير العجلة يميناً بقوة",
+    "تسحب المقود أكثر لترفع الأنف",
+    "تخفض زاوية الهجوم",
+    "تنزل القلّابات كاملة"
+   ],
+   "choices_en": [
+    "Turn the wheel hard to the right",
+    "Pull further back to raise the nose",
+    "Reduce the angle of attack",
+    "Extend full flaps"
+   ],
+   "answer": 2,
+   "explain_ar": "إدارة العجلة يميناً تنزل الجنيح الأيسر، فتكبر زاوية الهجوم عند ذلك الطرف وقد ينهار هو أيضاً.",
+   "explain_en": "Turning the wheel right lowers the left aileron, which raises the angle of attack at that tip, and it may stall as well."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Effect of Wing Planform with Figure 5-33, p. 5-20 to 5-22; Stalls, root first and the twisted wing, p. 5-25; Chapter 6, Ailerons, p. 6-3; Glossary, p. G-4 and G-23"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, planforms, aspect ratio, angle of incidence and washout, p. 5-39"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5, Stall Characteristics, washout and the use of aileron in the stall, p. 5-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, aspect ratio, p. 2-5; Checking Incidence, p. 2-48; Glossary, wash out, p. G-39"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Figure 1-1, wing seen from above, p. 1-2 and 1-3; Section 4, Stalls, p. 4-30; Section 7, wings, flaps and ailerons, p. 7-5"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كتاب المعلومات لطائرة 172S لا يذكر التواء الجناح، فالدرس لا يقول هل جناحها ملتوٍ ولا بكم",
+   "reason": "A search of the scanned text of the two 172S information manuals (IM 2004, NAV3-IM) finds no washout, twist or angle of incidence of the wing; check the maintenance manual before a figure is written"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
