@@ -80,6 +80,48 @@
    "text_en": "Close to the ground the wing's induced drag is reduced, so the airplane can fly at an airspeed that would not be enough at a greater height. This is what lets you leave the soft ground early. But it is also a trap: if you climb immediately after liftoff you leave ground effect, the drag increases and the airspeed decreases, so the airplane settles back to the ground or approaches a stall at a low altitude. That is why you accelerate first while close to the ground, and then climb.\n\nThe IM also states that if there is no obstacle ahead, the airplane is leveled off after liftoff to accelerate to a higher climb speed."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "soft_takeoff",
+   "caption": "الوزن ينتقل من العجلات إلى الجناحين",
+   "caption_en": "The weight moves from the wheels to the wings",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تدخل المدرج دون توقف والمقود مسحوب: العجلات تغوص قليلاً، والحمل على العجلة الأمامية يخف.",
+     "text_en": "You enter the runway without stopping, with the yoke held back: the wheels sink in a little, and the load on the nosewheel gets lighter."
+    },
+    {
+     "at": 0.17,
+     "text": "تدفع الخانق إلى أقصاه وأنت تتحرك، فترتفع العجلة الأمامية أولاً، ويبدأ الجناحان بحمل الوزن.",
+     "text_en": "You advance the throttle to full while still rolling: the nosewheel comes up first, and the wings start to carry the weight."
+    },
+    {
+     "at": 0.36,
+     "show": 0.505,
+     "text": "كلما زادت السرعة خف الحمل عن العجلات، حتى تغادر الطائرة الأرض بأقل سرعة ممكنة.",
+     "text_en": "As the airspeed grows the load on the wheels gets lighter, until the airplane leaves the ground at the lowest possible airspeed."
+    },
+    {
+     "at": 0.52,
+     "show": 0.65,
+     "text": "لو صعدت فوراً لخرجت من التأثير الأرضي: تزيد المقاومة وتقل السرعة، فتعود الطائرة إلى الأرض.",
+     "text_en": "If you climbed right away you would leave ground effect: the drag increases and the airspeed decreases, so the airplane settles back to the ground."
+    },
+    {
+     "at": 0.7,
+     "show": 0.85,
+     "text": "الصحيح أن تخفض الأنف قليلاً وتبقى قريباً من الأرض حتى تتسارع إلى سرعة الصعود.",
+     "text_en": "The right way is to lower the nose slightly and stay close to the ground until you accelerate to climb speed."
+    },
+    {
+     "at": 0.87,
+     "text": "عندها تصعد: بسرعة أفضل معدل صعود {{fact:speed.vy_sl}} إن لم يكن أمامك عائق.",
+     "text_en": "Then you climb: at the best rate-of-climb speed, {{fact:speed.vy_sl}}, if there is no obstacle ahead."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: العجلة الأمامية ودعامتها والإطارات وأغطية العجلات والقلابات ودفة الارتفاع",
    "label_en": "Show on the airplane: the nosewheel and its strut, the tires, the wheel fairings, the flaps and the elevator",

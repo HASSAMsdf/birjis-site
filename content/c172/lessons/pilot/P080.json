@@ -65,6 +65,44 @@
    "text_en": "Keep the yoke back so the nosewheel stays off the ground as long as possible, then lower it gently when the elevator loses effectiveness, and keep holding the yoke back afterward to relieve the load on it.\n\nDo not brake unless necessary: on soft ground the brakes shift the load onto the nosewheel and dig the wheels in. The ground itself slows you down. You may need a little power to keep moving: an airplane stopped on soft ground may not move again (lesson P079). Keep moving until you reach firm ground before you stop.\n\nThe AFH states that retracting the flaps during the landing roll on a soft field is usually not recommended, because all of your attention is needed to control the airplane."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "soft_landing",
+   "caption": "احفظ العجلة الأمامية من الأرض اللينة",
+   "caption_en": "Protect the nosewheel from the soft ground",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "في التسوية ترفع الأنف تدريجياً قريباً من الأرض مع قليل من القدرة، فتنقص السرعة قبل الملامسة.",
+     "text_en": "In the flare you raise the nose gradually close to the ground with a little power, so the airspeed bleeds off before touchdown."
+    },
+    {
+     "at": 0.22,
+     "show": 0.38,
+     "text": "تلمس العجلتان الرئيسيتان أولاً بهدوء، والمقود المسحوب يبقي العجلة الأمامية مرفوعة.",
+     "text_en": "The two main wheels touch first, smoothly, and the yoke held back keeps the nosewheel off the ground."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "حين تضعف دفة الارتفاع تنزل العجلة الأمامية برفق، ويبقى المقود مسحوباً ليخف الحمل عنها.",
+     "text_en": "When the elevator loses effectiveness you lower the nosewheel gently, and keep holding the yoke back to relieve the load on it."
+    },
+    {
+     "at": 0.6,
+     "show": 0.73,
+     "text": "الفرملة القوية تنقل الحمل إلى الأمام: تغرز العجلة الأمامية في الأرض، وقد تتضرر دعامتها وتتوقف الطائرة.",
+     "text_en": "Hard braking shifts the load forward: the nosewheel digs into the ground, its strut may be damaged and the airplane may stop."
+    },
+    {
+     "at": 0.78,
+     "text": "بلا فرامل، وبقليل من القدرة عند الحاجة، تبقى متحركاً حتى تصل إلى أرض صلبة.",
+     "text_en": "Without brakes, and with a little power when needed, you keep moving until you reach firm ground."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "الخطوات بإيجاز (بكلماتنا)",
    "title_en": "The steps in brief (in our own words)",

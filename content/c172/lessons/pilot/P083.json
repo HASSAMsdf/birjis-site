@@ -71,6 +71,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "forward_slip",
+   "caption": "الانزلاق الأمامي: من الخلف ومن فوق ومن الجنب",
+   "caption_en": "The forward slip: from behind, from above and from the side",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "أنت أعلى من المسار الصحيح والخانق على الوضع الخامل، والسرعة صحيحة. الريح هنا من اليسار.",
+     "text_en": "You are above the correct path with the throttle at idle, and the airspeed is correct. The wind here is from the left."
+    },
+    {
+     "at": 0.14,
+     "show": 0.29,
+     "text": "تخفض الجناح المواجه للريح بالجنيحات، وتضغط في الوقت نفسه دواسة الدفة المعاكسة.",
+     "text_en": "You lower the upwind wing with the ailerons, and at the same time you press the opposite rudder pedal."
+    },
+    {
+     "at": 0.32,
+     "show": 0.48,
+     "text": "ينحرف الأنف إلى جهة الدواسة ويبقى المسار فوق امتداد المدرج، فيضرب الهواء جانب البدن وتزيد المقاومة.",
+     "text_en": "The nose yaws to the pedal side while the path stays over the extended runway, so the air strikes the side of the fuselage and drag increases."
+    },
+    {
+     "at": 0.52,
+     "show": 0.68,
+     "text": "ميل أكبر ودفة أكثر يعنيان نزولاً أشد انحداراً، والسرعة ثابتة تقريباً.",
+     "text_en": "More bank and more rudder mean a steeper descent, with the airspeed roughly constant."
+    },
+    {
+     "at": 0.74,
+     "text": "قرب المسار الصحيح وقبل التسوية بوقت كافٍ، تسوّي الجناحين وتحرر الدفة معاً وبسلاسة.",
+     "text_en": "Close to the correct path, and well before the flare, you level the wings and release the rudder together and smoothly."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "info",
    "title": "لا تثق بمؤشر السرعة كثيراً في الانزلاق",
