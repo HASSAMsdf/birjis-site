@@ -1,0 +1,16 @@
+[
+ {
+  "id": "equator",
+  "en": "Equator",
+  "ar": "خط الاستواء",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 16-3"
+ },
+ {
+  "id": "prime_meridian",
+  "en": "Prime meridian",
+  "ar": "خط الطول الرئيسي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خط غرينتش، PHAK ص 16-3"
+ }
+]

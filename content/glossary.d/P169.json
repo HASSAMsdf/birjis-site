@@ -1,0 +1,16 @@
+[
+ {
+  "id": "true_north",
+  "en": "True north",
+  "ar": "الشمال الحقيقي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 16-5"
+ },
+ {
+  "id": "magnetic_north",
+  "en": "Magnetic north",
+  "ar": "الشمال المغناطيسي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 16-6"
+ }
+]

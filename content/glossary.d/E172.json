@@ -1,0 +1,23 @@
+[
+ {
+  "id": "safety_data_sheet",
+  "en": "Safety data sheet (SDS)",
+  "ar": "نشرة السلامة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كانت تسمى MSDS؛ مكونات المادة وأخطارها والحماية وما يُفعل عند التلامس."
+ },
+ {
+  "id": "risk_diamond",
+  "en": "Risk diamond",
+  "ar": "معيّن الخطر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أحمر اشتعال، أزرق صحة، أصفر تفاعل، أبيض خطر خاص؛ من 0 إلى 4."
+ },
+ {
+  "id": "flash_point",
+  "en": "Flash point",
+  "ar": "نقطة الوميض",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أدنى حرارة يعطي عندها السائل بخاراً يومض إذا مرّ به لهب."
+ }
+]

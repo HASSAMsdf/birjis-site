@@ -66,8 +66,8 @@
    "type": "text",
    "heading": "تسخين البيتو",
    "heading_en": "Pitot heat",
-   "text": "الجليد يسد فتحة أنبوب بيتو بسرعة، لذلك فيه سخان يُشغَّل بمفتاح تسخين أنبوب بيتو (Pitot heat)، ودائرته محمية بقاطع {{fact:cb.pitot_heat}}. شغّله قبل دخول رطوبة مرئية، مثل المطر أو السحب، حين تكون الحرارة قرب التجمد أو تحته، ولا تنتظر حتى يتوقف مؤشر السرعة. والتسخين يحمي الأنبوب فقط، ولا يجعل 172S معتمدة للطيران في ظروف التجمد المعروفة: إن صادفت جليداً فاخرج منه فوراً حسب POH.\n\nوالسخان حمل كهربائي يظهر أثره على تيار البطارية، فإن تعطل المولد فقد تحتاج إلى الموازنة بينه وبين الأحمال الأخرى.",
-   "text_en": "Ice blocks the pitot tube opening quickly, so the tube has a heater that is turned on with the pitot heat switch, and its circuit is protected by a {{fact:cb.pitot_heat}} breaker. Turn it on before entering visible moisture, such as rain or clouds, when the temperature is near or below freezing, and do not wait until the airspeed indicator stops working. The heat protects only the tube and does not make the 172S approved for flight in known icing conditions: if you encounter icing, leave the icing conditions immediately as the POH specifies.\n\nThe heater is an electrical load that shows up in the battery current, so if the alternator fails, you may need to balance it against the other loads."
+   "text": "الجليد يسد فتحة أنبوب بيتو بسرعة، لذلك فيه سخان يُشغَّل بمفتاح تسخين أنبوب بيتو (Pitot heat)، ودائرته محمية بقاطع: {{fact:cb.pitot_heat_nav3}} في 172S بلوحة الشاشات، و{{fact:cb.pitot_heat}} في النسخة الأقدم بالعدادات الدائرية. شغّله قبل دخول رطوبة مرئية، مثل المطر أو السحب، حين تكون الحرارة قرب التجمد أو تحته، ولا تنتظر حتى يتوقف مؤشر السرعة. والتسخين يحمي الأنبوب فقط، ولا يجعل 172S معتمدة للطيران في ظروف التجمد المعروفة: إن صادفت جليداً فاخرج منه فوراً حسب POH.\n\nوالسخان حمل كهربائي يظهر أثره على تيار البطارية، فإن تعطل المولد فقد تحتاج إلى الموازنة بينه وبين الأحمال الأخرى.",
+   "text_en": "Ice blocks the pitot tube opening quickly, so the tube has a heater that is turned on with the pitot heat switch, and its circuit is protected by a breaker: {{fact:cb.pitot_heat_nav3}} on the 172S with displays, {{fact:cb.pitot_heat}} on the older version with round gauges. Turn it on before entering visible moisture, such as rain or clouds, when the temperature is near or below freezing, and do not wait until the airspeed indicator stops working. The heat protects only the tube and does not make the 172S approved for flight in known icing conditions: if you encounter icing, leave the icing conditions immediately as the POH specifies.\n\nThe heater is an electrical load that shows up in the battery current, so if the alternator fails, you may need to balance it against the other loads."
   },
   {
    "type": "cockpit",
@@ -203,7 +203,8 @@
   "adc"
  ],
  "facts_used": [
-  "cb.pitot_heat"
+  "cb.pitot_heat",
+  "cb.pitot_heat_nav3"
  ],
  "parts": [
   "pitot_static",
@@ -347,7 +348,7 @@
    "reason": "استنتاج عام؛ لم يُتحقق من توصيل الأجهزة الاحتياطية وGI 275 في POH طائرة NXi."
   },
   {
-   "claim_ar": "قاطع تسخين البيتو {{fact:cb.pitot_heat}}، وفحص التسخين قبل الطيران بتشغيله لفترة قصيرة والإحساس بحرارة الأنبوب.",
+   "claim_ar": "قاطع تسخين البيتو {{fact:cb.pitot_heat_nav3}} (لوحة الشاشات) و{{fact:cb.pitot_heat}} (العدادات الدائرية)، وفحص التسخين قبل الطيران بتشغيله لفترة قصيرة والإحساس بحرارة الأنبوب.",
    "reason": "القيمة من IM إصدار 2004؛ تحقق منها ومن خطوة الفحص في قائمة POH الحالية."
   },
   {

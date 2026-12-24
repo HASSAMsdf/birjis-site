@@ -1,0 +1,23 @@
+[
+ {
+  "id": "piano_hinge",
+  "en": "Piano hinge",
+  "ar": "مفصلة البيانو",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "hinge_lug",
+  "en": "Lug (hinge lug, knuckle)",
+  "ar": "الأذن",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "clevis_pin",
+  "en": "Clevis pin (flathead pin)",
+  "ar": "مسمار الشوكة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

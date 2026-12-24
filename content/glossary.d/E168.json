@@ -1,0 +1,37 @@
+[
+ {
+  "id": "fire_class",
+  "en": "Fire class",
+  "ar": "صنف الحريق",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تقسيم الحرائق حسب المادة المحترقة."
+ },
+ {
+  "id": "carbon_dioxide_ext",
+  "en": "Carbon dioxide (CO2) extinguisher",
+  "ar": "مطفأة ثاني أكسيد الكربون",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ غاز يحل محل الهواء فوق اللهب."
+ },
+ {
+  "id": "dry_chemical",
+  "en": "Dry chemical",
+  "ar": "البودرة الكيميائية الجافة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تختلف عن المسحوق الجاف الخاص بالمعادن."
+ },
+ {
+  "id": "halon",
+  "en": "Halon",
+  "ar": "الهالون",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عامل إطفاء هالوجيني مقيّد الإنتاج."
+ },
+ {
+  "id": "dry_powder",
+  "en": "Dry powder (metal fires)",
+  "ar": "المسحوق الجاف للمعادن",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ للصنف D فقط."
+ }
+]

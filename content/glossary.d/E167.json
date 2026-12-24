@@ -1,0 +1,23 @@
+[
+ {
+  "id": "chamois",
+  "en": "Chamois",
+  "ar": "الشامواه",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جلد ناعم مصنوع للتنشيف، يُستعمل رطباً."
+ },
+ {
+  "id": "windshield_wax",
+  "en": "Wax (for plastic windows)",
+  "ar": "الشمع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طبقة رقيقة على البلاستيك الشفاف بعد غسله."
+ },
+ {
+  "id": "stoddard_solvent",
+  "en": "Stoddard solvent",
+  "ar": "مذيب ستودارد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مذيب بترولي يسمّيه دليل الطائرة لإزالة الزيت والشحم."
+ }
+]

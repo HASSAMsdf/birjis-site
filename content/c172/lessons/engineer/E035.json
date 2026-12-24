@@ -110,8 +110,8 @@
    "type": "text",
    "heading": "تتبع دائرة في 172S",
    "heading_en": "Tracing a circuit in the 172S",
-   "text": "النظام الكهربائي في 172S بجهد {{fact:elec.system}}. خذ دائرة تسخين أنبوب بيتو مثالاً مبسطاً: من الناقل الكهربائي (Bus bar, ATA 24) إلى قاطع الدائرة الخاص بها وقيمته {{fact:cb.pitot_heat}}، ثم إلى المفتاح في القمرة، ثم إلى عنصر التسخين داخل الأنبوب، ثم إلى الأرضي. على المخطط الحقيقي ستجد بين هذه النقاط موصلات ورموز أسلاك؛ دوّنها قبل أن تبدأ، فهي مواضع القياس.",
-   "text_en": "The electrical system of the 172S operates at {{fact:elec.system}}. Take the pitot heat circuit as a simplified example: from the bus bar to its circuit breaker, rated {{fact:cb.pitot_heat}}, then to the switch in the cockpit, then to the heating element inside the tube, then to ground. On the real diagram you will find connectors and wire codes between these points; note them before you start, because they are the measurement points."
+   "text": "النظام الكهربائي في 172S بجهد {{fact:elec.system}}. خذ دائرة تسخين أنبوب بيتو مثالاً مبسطاً: من الناقل الكهربائي (Bus bar, ATA 24) إلى قاطع الدائرة الخاص بها (قيمته {{fact:cb.pitot_heat_nav3}} في 172S بلوحة الشاشات، و{{fact:cb.pitot_heat}} في النسخة الأقدم بالعدادات الدائرية)، ثم إلى المفتاح في القمرة، ثم إلى عنصر التسخين داخل الأنبوب، ثم إلى الأرضي. على المخطط الحقيقي ستجد بين هذه النقاط موصلات ورموز أسلاك؛ دوّنها قبل أن تبدأ، فهي مواضع القياس.",
+   "text_en": "The electrical system of the 172S operates at {{fact:elec.system}}. Take the pitot heat circuit as a simplified example: from the bus bar to its circuit breaker (rated {{fact:cb.pitot_heat_nav3}} on the 172S with displays, {{fact:cb.pitot_heat}} on the older version with round gauges), then to the switch in the cockpit, then to the heating element inside the tube, then to ground. On the real diagram you will find connectors and wire codes between these points; note them before you start, because they are the measurement points."
   },
   {
    "type": "cockpit",
@@ -201,7 +201,8 @@
  ],
  "facts_used": [
   "elec.system",
-  "cb.pitot_heat"
+  "cb.pitot_heat",
+  "cb.pitot_heat_nav3"
  ],
  "parts": [
   "battery",

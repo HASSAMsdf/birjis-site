@@ -1,0 +1,30 @@
+[
+ {
+  "id": "static_wick",
+  "en": "Static wick (static discharger)",
+  "ar": "فتيلة تفريغ الشحنة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "precipitation_static",
+  "en": "Precipitation static (P-static)",
+  "ar": "شحنة الهطول",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "corona",
+  "en": "Corona (corona discharge)",
+  "ar": "التفريغ الهالي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "bonding_jumper",
+  "en": "Bonding jumper (bonding strap)",
+  "ar": "شريط الربط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]
