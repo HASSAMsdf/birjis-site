@@ -1,0 +1,37 @@
+// E014: why one main tire wears on its inner edge. The gear seen from behind (the aircraft's right on the right): a hard landing leaves the right spring strut spread, the wheel leans in at the top and its inner
+// edge carries the load. A new tire alone wears the same way; the strut, its attachment and the alignment are the cause. Beside it the right wheel drawn large. The bend is exaggerated to be seen.
+import { seg, lerp, alpha, mix, split, z1, tags, fit, sky, line, arrow, disc, box, poly, tick, fade, D2R } from "../draw.js";
+const hit = (p) => 0.35 * (seg(p, 0.05, 0.08) - seg(p, 0.08, 0.13)) + seg(p, 0.23, 0.265) - seg(p, 0.27, 0.34), bend = (p) => seg(p, 0.235, 0.265) * (1 - seg(p, 0.86, 0.93)), drop = (p) => 1 - seg(p, 0, 0.055) + (seg(p, 0.185, 0.2) - seg(p, 0.2, 0.24)) * 0.8, wear = (p) => (p < 0.61 ? seg(p, 0.4, 0.57) : p < 0.8 ? seg(p, 0.67, 0.77) : p < 0.95 ? 1 : 0);
+export default {
+  id: "bent_leg", kind: "diagram", dur: 24,
+  labels: { "من الخلف": "Seen from behind", "هبوط قاسٍ": "Hard landing", "بقيت منثنية": "Stays bent", "الحافة الداخلية": "Inner edge", "الحافة الخارجية": "Outer edge", "إطار جديد": "New tire", "الإطار القديم": "Old tire", "نقطة التثبيت": "Attachment point", "المحاذاة": "Alignment", "العجلة اليمنى": "Right wheel" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const [A, B] = split(W, H, 0.5), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0, met = mix(C.panel, C.struct, 0.8), rub = mix(C.bg, C.struct, 0.38), F = fit(wide ? [A[0], A[1] + A[3] * 0.13, A[2], A[3]] : A, wide ? 184 : 196, 104, 0), s = F.s, bn = bend(p), h = hit(p), gy = 97, w = wear(p), fresh = p > 0.61 && p < 0.8 || p >= 0.95;
+    // a leg: from the fuselage out and down to the axle; a load spreads it and leans its wheel (lean in degrees, + the top inward)
+    const leg = (k) => { const f = h * 10 + (k > 0 ? bn * 9 : 0); return { k, x: k * (72 + f * 0.5), y: 74 - f * 0.75, lean: f * 1.35, c: [k * (36 + f), 50 - f * 0.3] }; }, L = leg(-1), R = leg(1), tl = (L.y - R.y) / 150;
+    sky(g, A[0], A[1], A[2], A[3], C); g.fillStyle = mix(C.panel, C.struct, 0.5); g.fillRect(A[0], F.Y(gy), A[2], A[1] + A[3] - F.Y(gy)); line(g, [[A[0], F.Y(gy)], [A[0] + A[2], F.Y(gy)]], C.muted, 1.4);
+    const y0 = gy - 15 - (L.y + R.y) / 2 - drop(p) * 20, Q = (x, y) => [F.X((wide ? 92 : 98) + x * Math.cos(tl) - y * Math.sin(tl)), F.Y(y0 + x * Math.sin(tl) + y * Math.cos(tl))]; g.save(); g.beginPath(); g.rect(...A); g.clip(); g.translate(F.X((wide ? 92 : 98)), F.Y(y0)); g.scale(s, s); g.rotate(tl);
+    line(g, [[-23, -26], [-150, -44]], met, 8); line(g, [[23, -26], [150, -44]], met, 8); line(g, [[-27, 8], [-80, -34]], C.struct, 2.4); line(g, [[27, 8], [80, -34]], C.struct, 2.4);
+    for (const q of [L, R]) { const bad = q.k > 0 && bn > 0.2 && h < 0.5; for (const [c, lw] of [[C.bg, 7], [bad ? (p > 0.8 ? C.accent : C.power) : met, 4.6]]) { g.beginPath(); g.moveTo(q.k * 17, 37); g.quadraticCurveTo(...q.c, q.x, q.y); g.strokeStyle = c; g.lineWidth = lw; g.lineCap = "round"; g.stroke(); }
+      g.save(); g.translate(q.x + q.k * 5, q.y); g.rotate(-q.k * q.lean * D2R - (q.k < 0 ? tl : 0)); box(g, -5, -15, 10, 30, 4, rub, C.muted, 0.8); for (const x of [-2, 2]) line(g, [[x, -13], [x, 13]], C.bg, 0.8); g.restore(); }
+    poly(g, [[-27, -32], [27, -32], [30, 12], [21, 41], [-21, 41], [-30, 12]], mix(C.panel, C.struct, 0.42), C.muted, 1); poly(g, [[-22, -27], [22, -27], [24, -5], [-24, -5]], mix(C.bg, C.ctrl, 0.25)); g.restore();
+    T("من الخلف", A[0] + 54, A[1] + 3, { at: "b", d: 2, c: C.muted, w: 500 });
+    if (p > 0.19 && p < 0.29) { arrow(g, F.X((wide ? 92 : 98)), F.Y(36), F.X((wide ? 92 : 98)), F.Y(66), C.power, 4 * z, 13 * z); T("هبوط قاسٍ", F.X((wide ? 92 : 98)), F.Y(50), { at: "r", d: 30 * z, c: C.power }); } const rk = Q(70, 50), at = Q(17, 37);
+    if (p > 0.3 && p < 0.6) T("بقيت منثنية", ...rk, { at: "t", d: 8 * z, c: C.power }); if (p > 0.81) { disc(g, ...at, 11 * z, null, p > 0.94 ? C.hyd : C.accent, 2.6); T("نقطة التثبيت", ...at, { at: "bl", d: 13 * z, c: p > 0.94 ? C.hyd : C.accent, mw: 90 * z }); }
+    // the right wheel drawn large, leaning the same way, its tread gone where the load is
+    g.fillStyle = C.bg; g.fillRect(...B); line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 1.5);
+    const G = fit(wide ? [B[0], B[1] + B[3] * 0.05, B[2], B[3]] : B, wide ? 126 : 150, 100, 0), u = G.s, ln = R.lean * 1.15 * D2R, tw = 17, th = 37, gx = wide ? 66 : 82, by = 82, c = w * 5; g.fillStyle = mix(C.panel, C.struct, 0.5); g.fillRect(B[0], G.Y(by), B[2], 5 * u);
+    const cy = by - ((th - c * 0.42 * Math.min(1, ln * 8)) * Math.cos(ln) + (tw - 4 - c * 0.4) * Math.sin(ln)) - drop(p) * 9 * (p < 0.18 ? 1 : 0), O = [G.X(gx), G.Y(cy)]; g.save(); g.beginPath(); g.rect(...B); g.clip(); g.translate(...O); g.rotate(-ln); g.scale(u, u);
+    line(g, [[-tw - 36, -26 + bn * 9], [-4, 0]], bn > 0.2 ? (p > 0.8 ? C.accent : C.power) : met, 7); const tire = (w, c, edge) => { g.beginPath(); g.moveTo(-tw, -th + 8 + c); g.quadraticCurveTo(-tw + 1 + c * 0.4, -th + c * 0.55, -tw + 9 + c, -th + c * 0.1); g.lineTo(tw - 7, -th); g.quadraticCurveTo(tw, -th, tw, -th + 8); g.lineTo(tw, th - 8); g.quadraticCurveTo(tw, th, tw - 7, th); g.lineTo(-tw + 9 + c, th - c * 0.1); g.quadraticCurveTo(-tw + 1 + c * 0.4, th - c * 0.55, -tw, th - 8 - c); g.closePath(); g.fillStyle = rub; g.fill(); g.strokeStyle = edge; g.lineWidth = 1; g.stroke();
+    for (let i = 0; i < 5; i++) { const x = -tw + 5.5 + i * 5.75, a = i === 0 ? 1 - w : i === 1 ? 1 - 0.6 * w : 1; line(g, [[x, -th + 4], [x, th - 4]], alpha(C.bg, a), 1.7); } if (w > 0.02) { g.fillStyle = alpha(C.power, 0.5 * w); g.fillRect(-tw + 1, -th + 9 + c, 8 * w, 2 * th - 18 - 2 * c); } }; tire(w, c, fresh ? C.ink : C.muted); g.restore();
+    // the old tire stands aside, worn on the same edge
+    const old = seg(p, 0.61, 0.65), ox = G.X(wide ? 107 : 131); if (p < 0.8) fade(g, old * 0.8, () => { g.save(); g.translate(ox + (1 - old) * 30, G.Y(by - th * 0.62)); g.scale(u * 0.62, u * 0.62); tire(1, 5, C.muted); g.restore(); });
+    if (p > 0.06) { for (let i = 0; i < 5; i++) { const x = gx - 13 + i * 6.5 + bn * 3, v = lerp(1, [2.1, 0.75, 0.2, 0, 0][i], bn) * (drop(p) > 0.3 ? 0 : 1); if (v > 0.06) arrow(g, G.X(x), G.Y(by + 5 + 10.5 * Math.min(1.25, v)), G.X(x), G.Y(by + 0.6), C.accent, (1.6 + v) * z, 8 * z); } }
+    // plumb line: how far the wheel leans
+    if (p > 0.3) line(g, [[G.X(gx), G.Y(by)], [G.X(gx), G.Y(4)]], p > 0.94 ? C.hyd : C.ink, 1.6, { dash: [5, 5] });
+    if (p > 0.38 && p < 0.61 || p > 0.67 && p < 0.8) T("الحافة الداخلية", G.X(gx - tw), G.Y(by - 12), { at: "l", d: 13 * z, c: C.power, mw: (G.X(gx - tw) - B[0]) - 26 * z }); else if (p < 0.19) { T("الحافة الداخلية", G.X(gx - tw), G.Y(by - 12), { at: "l", d: 10 * z, c: C.muted, mw: (G.X(gx - tw) - B[0]) - 22 * z }); T("الحافة الخارجية", G.X(gx + tw), G.Y(by - 12), { at: "r", d: 10 * z, c: C.muted, mw: B[0] + B[2] - G.X(gx + tw) - 22 * z }); }
+    if (old > 0.5 && p < 0.8) { T("إطار جديد", G.X(gx + tw - 3), G.Y(wide ? 14 : 24), { at: "r", d: 10 * z, c: C.ink }); T("الإطار القديم", ox, G.Y(by + 5), { at: "b", d: 1, c: C.muted }); } if (p > 0.81) { T("المحاذاة", G.X(gx + tw), G.Y(30), { at: "r", d: 10 * z, c: p > 0.94 ? C.hyd : C.accent }); if (p > 0.94) tick(g, G.X(gx + tw + 16), G.Y(46), 11 * z, C); }
+    T("العجلة اليمنى", wide ? B[0] + B[2] / 2 : B[0] + B[2] - 50, B[1] + 2, { at: "b", d: 2, c: C.muted, w: 500 });
+  },
+};

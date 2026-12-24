@@ -88,6 +88,44 @@
    "text_en": "An Advisory Circular is an FAA guidance document that explains an acceptable means of compliance; it is not a regulation in itself. The best known in the shop is AC 43.13-1B, whose purpose, as its preface states, is to give acceptable methods, techniques and practices for the inspection and repair of nonpressurized areas of civil aircraft when there are no manufacturer repair or maintenance instructions.\n\nSo it does not take precedence over the manufacturer's manual; it fills the gaps. It may serve as the basis for a major repair under certain conditions: it must be appropriate to the product, directly applicable to the repair, and not contrary to the manufacturer's data."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "doc_stack",
+   "caption": "انظر إلى عملك من الأعلى: أول ورقة تتكلم عنه هي الحاكمة",
+   "caption_en": "Look down at your job: the first sheet that speaks about it governs",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "تستبدل خرطوم وقود. كل وثيقة ورقة فوق عملك، والورقة التي لا تتكلم عنه فيها نافذة مفتوحة.",
+     "text_en": "You are replacing a fuel hose. Each document is a sheet above your job, and a sheet that says nothing about it has an open window."
+    },
+    {
+     "at": 0.18,
+     "show": 0.34,
+     "text": "لا توجيه ولا بيانات معتمدة تخص الخرطوم، فيصل نظرك إلى دليل المصنّع الحالي: هو الوثيقة الحاكمة.",
+     "text_en": "No directive and no approved data covers the hose, so your eye reaches the manufacturer's current manual: it is the governing document."
+    },
+    {
+     "at": 0.37,
+     "show": 0.5,
+     "text": "تصل نشرة خدمة سمّاها المصنّع «إلزامية». تبقى بجانب الدليل: تقرؤها وتوصي بها المالك، لكنها ليست لائحة.",
+     "text_en": "A service bulletin arrives that the manufacturer calls “mandatory.” It stays beside the manual: you read it and recommend it to the owner, but it is not a regulation."
+    },
+    {
+     "at": 0.54,
+     "show": 0.71,
+     "text": "يتبنّاها توجيه صلاحية، فترتفع إلى القمة وتغلق النافذة: صارت ملزمة وتتقدم على ما تحتها.",
+     "text_en": "An airworthiness directive adopts it, so it rises to the top and closes the window: it is now mandatory and comes before what is below."
+    },
+    {
+     "at": 0.74,
+     "text": "عمل آخر ليس له تعليمات من المصنّع: ينزل نظرك إلى AC 43.13-1B، فهو يسد الفراغ ولا يتقدم على الدليل.",
+     "text_en": "Another job has no instructions from the manufacturer: your eye goes down to AC 43.13-1B, which fills the gap and never comes before the manual."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "warn",
    "title": "المراجعة الحالية فقط",

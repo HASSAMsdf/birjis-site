@@ -48,6 +48,50 @@
    "text_en": "The general rule is that a private pilot may not act as pilot in command of an aircraft for compensation or hire, nor of an aircraft carrying passengers or property for compensation or hire. In FAA interpretations, compensation is broader than money: it can include any benefit of value, even free flight hours that you log in your logbook.\n\nThe rule has narrow exceptions. The most important is expense sharing: you may share the operating expenses of the flight with your passengers, namely fuel, oil, airport fees and aircraft rental, provided you do not pay less than your equal share. So on a flight with you and two passengers, you may not pay less than one third of the expenses, though you may pay more. FAA interpretations add a practical condition: the flight must have a common purpose, meaning you are going there anyway, not flying because the passenger wants to get there.\n\nYou may also fly in connection with your business or employment if the flight is incidental to that business and does not carry passengers or property for compensation or hire. There are other limited exceptions with conditions, such as certain search flights and charitable flights, so do not rely on them before reading the current text of the regulation."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "cost_share",
+   "caption": "تقاسم النفقات: أين خط حصتك؟",
+   "caption_en": "Sharing the expenses: where is the line of your share?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "نفقات تشغيل الرحلة التي يجوز تقاسمها أربع: الوقود والزيت ورسوم المطار وإيجار الطائرة.",
+     "text_en": "Four operating expenses of the flight may be shared: fuel, oil, airport fees and aircraft rental."
+    },
+    {
+     "at": 0.2,
+     "show": 0.34,
+     "text": "أنت وصديقك على متنها: كل واحد يحمل حصة متساوية من كل النفقات، وهذا خط حصتك.",
+     "text_en": "You and your friend are aboard: each one carries an equal share of all the expenses, and this is the line of your share."
+    },
+    {
+     "at": 0.36,
+     "show": 0.5,
+     "text": "يركب راكب ثانٍ، فينزل خط الحصة المتساوية إلى ثلث النفقات.",
+     "text_en": "A second passenger comes aboard, and the line of the equal share comes down to one third of the expenses."
+    },
+    {
+     "at": 0.52,
+     "show": 0.64,
+     "text": "يجوز أن تدفع أكثر من حصتك، فيقل ما يدفعه الراكبان.",
+     "text_en": "You may pay more than your share, and the two passengers pay less."
+    },
+    {
+     "at": 0.66,
+     "show": 0.82,
+     "text": "يعرض صديقك أن يدفع كل شيء: صرت تحت الخط، وهذا تعويض لا تسمح به شهادتك.",
+     "text_en": "Your friend offers to pay for everything: you are now under the line, and this is compensation, which your certificate does not allow."
+    },
+    {
+     "at": 0.84,
+     "text": "الحل: تعود إلى حصتك كاملة على الأقل، وتكون الرحلة رحلتك أنت أيضاً.",
+     "text_en": "The solution: you go back to at least your full share, and the trip is your own trip too."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "warn",
    "title": "عودة إلى عرض الصديق",

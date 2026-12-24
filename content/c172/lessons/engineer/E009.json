@@ -55,6 +55,44 @@
    "text_en": "A training aircraft's inspection came due at a certain hour meter reading, and there was no mechanic at the airport, so it flew to an airport with a shop and arrived past the due point, having used part of the allowance. The next due point is calculated from the original due point plus {{fact:reg.hundred_hour}}, not from the hour meter reading on the day of the inspection. If the inspection is done before it is due, the next due point is calculated from when it was done, so the remaining hours are not carried forward. The allowance is for reaching the place of inspection, not for finishing the day's training."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "two_rulers",
+   "caption": "مسطرتان للعد: ساعات الطيران والتقويم",
+   "caption_en": "Two rulers: flight hours and the calendar",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "طائرة المدرسة تعدّ الساعات: يحل فحصها بعد {{fact:reg.hundred_hour}} من الوقت في الخدمة.",
+     "text_en": "The school's airplane counts hours: its inspection is due after {{fact:reg.hundred_hour}} of time in service."
+    },
+    {
+     "at": 0.19,
+     "show": 0.39,
+     "text": "لا ورشة في مطارك، فتتجاوز الموعد بما لا يزيد على {{fact:reg.hundred_hour_overfly}}، للوصول إلى مكان الفحص فقط.",
+     "text_en": "There is no shop at your airport, so you go past the due point by no more than {{fact:reg.hundred_hour_overfly}}, only to reach the place of inspection."
+    },
+    {
+     "at": 0.41,
+     "show": 0.59,
+     "text": "تحسب الموعد التالي من الموعد الأصلي لا من يوم الفحص، فما تجاوزته يُخصم من الفترة التالية.",
+     "text_en": "You count the next due point from the original one, not from the day of the inspection, so what you flew past it is deducted from the next interval."
+    },
+    {
+     "at": 0.61,
+     "show": 0.79,
+     "text": "إن فحصتها قبل الموعد بدأ العد من وقت الفحص، والساعات الباقية لا تُرحَّل.",
+     "text_en": "If you inspect it early, the count starts from the inspection, and the remaining hours are not carried over."
+    },
+    {
+     "at": 0.8,
+     "text": "الفحص السنوي يعدّه التقويم: فحص في منتصف آذار يبقى سارياً حتى آخر آذار من السنة التالية.",
+     "text_en": "The annual inspection is counted by the calendar: one done in mid-March stays valid until the end of March of the following year."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: عداد ساعات التشغيل لمتابعة الفترات، وشريط مؤشرات المحرك الذي تُقرأ عليه نتائج تشغيل المحرك بعد الفحص",
    "label_en": "Show in the cockpit: the hour meter for tracking intervals, and the engine indication strip where the results of the engine run are read after the inspection",

@@ -105,6 +105,44 @@
    "text_en": "Inspect both main struts along their length, especially at their attachment points on the fuselage and at the axle: cracks, corrosion under the paint, and rust at the edges. Australia's aviation authority has published bulletins on corrosion and cracking of main landing gear assemblies on Cessna aircraft, and on nosewheel forks. Signs of a hard landing include wrinkled skin near the attachment points, and uneven tire wear that points to misalignment. Alignment values come from the Maintenance Manual.\n\nOn the nose strut, inspect the polished section of the inner cylinder for scratches, corrosion, and leaks at the seals. It is serviced with {{fact:fluid.hydraulic}} fluid and with air; according to the Information Manual its pressure is {{fact:strut.nose_pressure}} with no load on the nosewheel, and the fluid level is checked by the method the Maintenance Manual specifies. Then inspect the fork, the steering linkages and the shimmy damper for leaks, looseness and excessive free play."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bent_leg",
+   "caption": "إطار يهترئ من حافة واحدة: أين السبب؟",
+   "caption_en": "A tire that wears on one edge: where is the cause?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "الدعامتان سليمتان: تنثنيان عند الهبوط ثم تعودان، والعجلة منتصبة فيتوزع الحمل على عرض الإطار.",
+     "text_en": "Both struts are sound: they flex on landing and return, and the wheel stands upright, so the load is spread across the width of the tire."
+    },
+    {
+     "at": 0.185,
+     "show": 0.37,
+     "text": "هبوط قاسٍ: تعود الدعامة اليسرى إلى شكلها، وتبقى اليمنى منثنية فتميل عجلتها إلى الداخل من أعلى.",
+     "text_en": "A hard landing: the left strut returns to its shape, but the right one stays bent, so its wheel leans inward at the top."
+    },
+    {
+     "at": 0.385,
+     "show": 0.59,
+     "text": "الحافة الداخلية تحمل الوزن وحدها تقريباً، فتهترئ مع كل هبوط قبل الحافة الخارجية.",
+     "text_en": "The inner edge carries almost all the weight, so with every landing it wears before the outer edge."
+    },
+    {
+     "at": 0.61,
+     "show": 0.785,
+     "text": "تركّب إطاراً جديداً فقط؟ يهترئ من الحافة نفسها، لأن السبب ما زال في مكانه.",
+     "text_en": "You only fit a new tire? It wears on the same edge, because the cause is still there."
+    },
+    {
+     "at": 0.8,
+     "text": "تفحص الدعامة ونقطة تثبيتها وتقيس المحاذاة بقيم دليل الصيانة، وتعالج السبب ثم الإطار.",
+     "text_en": "You inspect the strut and its attachment point and measure the alignment against the Maintenance Manual values, and you deal with the cause, then the tire."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "العجلات والإطارات والمكابح",
    "heading_en": "Wheels, tires and brakes",

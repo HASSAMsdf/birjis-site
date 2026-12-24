@@ -62,6 +62,44 @@
    "text_en": "A station is a position along the fuselage expressed as the distance in inches from the datum, which is why the station and the arm usually coincide in the longitudinal direction. That way an engineer can say \"the bulkhead at station such-and-such\" and everyone knows where it is.\n\nTo locate a point in space, two more axes are added: the butt line measures the distance right or left of the aircraft centerline, and the water line measures the height above a horizontal reference plane. On the wing, wing stations are usually measured from the centerline outward toward the tip.\n\nAn example from the 172S: according to Section 6 of the Information Manual, the first baggage area extends between stations {{fact:bag.area1_stations}}, and the second between stations {{fact:bag.area2_stations}}. These are the area's limits, measured aft of the datum, not its arm. Section 6 of the Information Manual gives each area a single arm to be used in the calculation, so do not multiply the baggage weight by either limit; otherwise the moment and the center of gravity will come out wrong."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "station_address",
+   "caption": "من «خلف الباب» إلى عنوان دقيق لشق صغير",
+   "caption_en": "From \"behind the door\" to an exact address for a small crack",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "يقول التقرير: شق خلف الباب. كم خلفه؟ وفي أي جهة وارتفاع؟ كل هذه المنطقة محتملة.",
+     "text_en": "The report says: a crack behind the door. How far behind it? On which side and at what height? All of this area is possible."
+    },
+    {
+     "at": 0.2,
+     "show": 0.41,
+     "text": "المحطة: تقيس طولياً من نقطة الإسناد، وهي حسب ما نعرفه عند الجدار الناري، إلى الخلف حتى الشق.",
+     "text_en": "The station: you measure lengthwise from the datum, which as far as we know is at the firewall, aft to the crack."
+    },
+    {
+     "at": 0.43,
+     "show": 0.6,
+     "text": "الخط الجانبي: تقيس من خط منتصف الطائرة نحو اليسار حتى الشق.",
+     "text_en": "The butt line: you measure from the center line of the aircraft out to the left as far as the crack."
+    },
+    {
+     "at": 0.62,
+     "show": 0.8,
+     "text": "خط المنسوب: تقيس الارتفاع من مستوى مرجعي أفقي إلى الأعلى حتى الشق.",
+     "text_en": "The water line: you measure the height from a horizontal reference level up to the crack."
+    },
+    {
+     "at": 0.82,
+     "text": "تلتقي القياسات الثلاثة في نقطة واحدة: اكتبها مع مرجع الدليل وصورة عليها مقياس، فيجدها من بعدك.",
+     "text_en": "The three measurements meet at one point: write them with the manual reference and a photo that shows a scale, and the next person finds it."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجدار الناري ومنطقتا الأمتعة والمقاعد على طول جسم الطائرة",
    "label_en": "Show on the aircraft: the firewall, the two baggage areas and the seats along the fuselage",

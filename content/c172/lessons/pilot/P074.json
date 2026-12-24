@@ -308,10 +308,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "دورات فحص المغانيط {{fact:runup.rpm}}، وأقصى هبوط لكل مغناطيس {{fact:runup.mag_drop_max}}، وأقصى فرق بين الهبوطين {{fact:runup.mag_diff_max}}.",
-   "reason": "الحقائق مقترحة في content/facts.d/E071.json بحالة needs_review من الذاكرة؛ تحقق في IM Section 4 وPOH الطائرة."
-  },
-  {
    "claim_ar": "القلابات للإقلاع في 172S من صفر حتى {{fact:flaps.setting_10}} حسب POH ونوع الإقلاع.",
    "reason": "من الذاكرة لـIM Section 4 (الإقلاع العادي والقصير)؛ تحقق من مطابقته لـPOH طائرات NXi."
   },

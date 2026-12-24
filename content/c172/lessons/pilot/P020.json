@@ -82,6 +82,44 @@
    "text_en": "The POH usually calls for takeoff and landing with the selector on BOTH, and for using a single tank in level flight only, for example to balance the two tanks if their quantities differ. With little fuel in the selected tank, the pilot avoids prolonged sideslips, because the fuel may move away from the tank outlet. When the airplane is parked on sloping ground, the POH may call for selecting a single tank to reduce fuel crossfeeding from one tank to the other.\n\nThe fuel shutoff valve is a red knob on the pedestal: pushed in means open, and pulled out means shut off. It is pulled in emergencies such as an engine fire, as the POH specifies.\n\nThe electric auxiliary fuel pump is used to start a cold engine according to the POH checklist, and if the engine-driven pump fails. The quantity in each tank and the fuel flow appear on the engine indication strip."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "fuel_starved",
+   "caption": "في الخزان وقود ولا يصل إلى المحرك: كيف؟",
+   "caption_en": "There is fuel in the tank, but it does not reach the engine: how?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "المنتقي على BOTH: ينزل الوقود من الخزانين بالجاذبية، ويدخل الهواء مكانه من التهوية.",
+     "text_en": "The selector is on BOTH: fuel flows down from both tanks by gravity, and air enters through the vents to take its place."
+    },
+    {
+     "at": 0.21,
+     "show": 0.39,
+     "text": "انسدت التهوية كلها: لا يدخل هواء، فيقل التدفق وقد يتوقف والخزانان فيهما وقود.",
+     "text_en": "All the vents are blocked: no air enters, so the flow decreases and may stop with fuel still in both tanks."
+    },
+    {
+     "at": 0.42,
+     "show": 0.6,
+     "text": "التهوية سليمة، والمنتقي على الخزان الأيمن وحده، وقد صار وقوده قليلاً. ما دام الجناحان مستويين يبقى المخرج مغطى.",
+     "text_en": "The vents are clear, and the selector is on the right tank alone, which is now low. As long as the wings are level, the outlet stays covered."
+    },
+    {
+     "at": 0.62,
+     "show": 0.8,
+     "text": "انزلاق جانبي طويل والجناح الأيمن منخفض: يبتعد الوقود عن المخرج فينقطع عن المحرك، مع أن في الخزان الأيسر وقوداً كثيراً.",
+     "text_en": "A long sideslip with the right wing low: the fuel moves away from the outlet and the engine is starved, although there is plenty of fuel in the left tank."
+    },
+    {
+     "at": 0.82,
+     "text": "تسوّي الجناحين وتعيد المنتقي إلى BOTH: يصل الوقود من الخزانين ويعود التدفق.",
+     "text_en": "You level the wings and return the selector to BOTH: fuel comes from both tanks and the flow returns."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: منتقي الوقود وصمام القطع والخليط وشريط مؤشرات المحرك",
    "label_en": "Show in the cockpit: the fuel selector, the fuel shutoff valve, the mixture and the engine indication strip",

@@ -55,6 +55,44 @@
    "text_en": "When the program begins, the aircraft is given a complete inspection, and inspections then follow one another according to the schedule. A routine inspection is a visual examination and check of the aircraft, its appliances, components and systems, without disassembly as far as practicable. A detailed inspection is a thorough examination with whatever disassembly is necessary, and an overhaul of a component counts as a detailed inspection of that component. If the aircraft is away from its base, a qualified mechanic, a repair station or the manufacturer may perform the inspection using the program's procedures and forms."
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "phase_visits",
+   "caption": "فحص واحد كبير، أو زيارات قصيرة بينها طيران",
+   "caption_en": "One big inspection, or short visits with flying in between",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "الفحص الكامل يفتح مجموعات الطائرة كلها في زيارة واحدة طويلة. به يبدأ البرنامج التدريجي أيضاً.",
+     "text_en": "A complete inspection opens all the airplane's groups in one long visit. A progressive program starts with one too."
+    },
+    {
+     "at": 0.22,
+     "show": 0.31,
+     "text": "بعده تتوزع المجموعات على زيارات قصيرة. في هذه الزيارة يُفتح المحرك وحده.",
+     "text_en": "After it, the groups are spread over short visits. At this visit only the engine is opened."
+    },
+    {
+     "at": 0.37,
+     "show": 0.45,
+     "text": "تطير الطائرة بين زيارة وأخرى، ثم يأتي دور مجموعة ثانية: الجناحان.",
+     "text_en": "The airplane flies between visits, then it is another group's turn: the wings."
+    },
+    {
+     "at": 0.5,
+     "show": 0.79,
+     "text": "تكتمل الدورة حين تُفحص كل المجموعات خلال {{fact:reg.progressive_cycle_months}}.",
+     "text_en": "The cycle is complete when every group has been inspected within {{fact:reg.progressive_cycle_months}}."
+    },
+    {
+     "at": 0.8,
+     "text": "وإن توقف البرنامج في منتصفه، يُحسب الفحص السنوي من آخر فحص كامل، لا من آخر زيارة.",
+     "text_en": "If the program stops halfway, the annual inspection is counted from the last complete inspection, not from the last visit."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "inspection_groups",
    "caption": "البرنامج التدريجي يوزّع مجموعات الفحص نفسها على زيارات أقصر، وتكتمل الدورة بفحص كل المجموعات.",

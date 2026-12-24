@@ -69,6 +69,44 @@
    "text_en": "Paragraph (i) requires inspecting: radio and electronic equipment for improper installation and insecure mounting; wiring and conduits for improper routing, insecure mounting and obvious defects; electrical bonding and shielding for improper installation and poor condition; and antennas for poor condition, insecure mounting and improper operation.\n\nIn a 172S with a G1000 NXi-style panel, most of the avionics are units in mounting racks behind the panel and elsewhere in the fuselage, connected by wire bundles and connectors. Inspect how each unit is secured in its rack, the connectors, and the routing of the wires and their clamps: chafing, and closeness to fuel lines or hot parts.\n\nElectrical bonding consists of straps that connect metal parts to the structure to equalize their potential and reduce interference, and shielding is a metal sheath that protects antenna cables and some wires. On each antenna, inspect for cracking, corrosion at the base, security of mounting, and the condition of the coaxial cable and its connector, then check that the equipment works."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "antenna_inside",
+   "caption": "هوائي سليم من الخارج، والجهاز لا يسمع جيداً",
+   "caption_en": "An antenna that looks sound outside, and a radio that hears little",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "يلتقط الهوائي على السقف الإشارة، وينقلها الكابل المحوري من مقبس القاعدة إلى الجهاز في الداخل.",
+     "text_en": "The antenna on the roof picks up the signal, and the coaxial cable carries it from the connector at the base to the unit inside."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "يتلف مانع التسرب من جهة، فتدخل الرطوبة تحت القاعدة ويبدأ تآكل بينها وبين القشرة.",
+     "text_en": "The sealant fails on one side, so moisture gets under the base and corrosion starts between it and the skin."
+    },
+    {
+     "at": 0.42,
+     "show": 0.6,
+     "text": "من الخارج يبدو الهوائي سليماً، لكن التآكل والمقبس المرتخي يضعفان الإشارة التي تصل إلى الجهاز.",
+     "text_en": "From outside the antenna looks sound, but the corrosion and the loose connector weaken the signal that reaches the unit."
+    },
+    {
+     "at": 0.62,
+     "show": 0.74,
+     "text": "لا تكتفِ بالنظر من الخارج: افحص القاعدة وإحكام التثبيت، ثم المقبس والكابل من الداخل.",
+     "text_en": "Do not stop at the outside: inspect the base and the security of the mounting, then the connector and the cable from inside."
+    },
+    {
+     "at": 0.8,
+     "text": "بعد معالجة التآكل ومنع التسرب وإحكام المقبس حسب الدليل، جرّب عمل الجهاز قبل أن تنهي الفحص.",
+     "text_en": "After the corrosion is treated, the base sealed and the connector secured according to the manual, check that the unit works before you finish the inspection."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "جهاز ELT",
    "heading_en": "The ELT",

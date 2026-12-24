@@ -126,7 +126,7 @@
 - `phak.vsi_lag` = 6–9 s [PHAK8 Chapter 8] v
 - `phak.hi_realign` = 15 min [PHAK8 Chapter 8] v — نحو، مقابل البوصلة
 - `elt.freqs_im` = 121.5 / 243.0 MHz [IM Section 7] v — حسب IM 2004؛ 406 MHz في الطائرات الحالية needs_review
-- `elt.freq_406` = 406 MHz [IM] n — نوع ELT في 172S الحالية غير مؤكد
+- `elt.freq_406` = 406 MHz [AIM 6-2-4, p. 6-2-2] v — تردد أجهزة ELT الأحدث؛ نوع الجهاز المركّب على الطائرة يُعرف من وثائقها
 - `dim.c172_span` = 11 m [W172] n — نحو؛ أبعاد الطائرات لضبط المقياس
 - `dim.b737_800_span` = 35.8 m [PRIOR] n — نحو
 - `dim.a380_span` = 79.8 m [PRIOR] n — نحو
@@ -139,6 +139,179 @@
 - `ck.b747_400_crt_size` = 8×8 in [PRIOR] p
 - `ck.b747_300_items` = 971  [PRIOR] p — الأضواء والعدادات والمفاتيح في 747-300
 - `ck.b747_400_items` = 365  [PRIOR] p — في 747-400
+- `tow.nose_turn_limit` = 30 ° [IM Section 8, Towing, p. 8-10] v — أقصى زاوية للعجلة الأمامية عن المنتصف لكل جهة عند السحب بمركبة، وتجاوزها يضر جهاز الهبوط الأمامي
+- `compression.test_pressure` = 80 psi [PP Chapter 10, Cylinder Compression Tests, p. 10-40] v — ضغط الهواء المنظَّم الذي يُدخل إلى الأسطوانة في اختبار الانضغاط التفاضلي
+- `runup.rpm` = 1800 RPM [IM Section 4, Magneto Check, p. 4-23; checklist p. 4-15] v — دورات المحرك التي يُجرى عندها فحص المغناطيسين قبل الإقلاع حسب قائمة الطيار
+- `runup.mag_drop_max` = 150 RPM [IM Section 4, Magneto Check, p. 4-23; checklist p. 4-15] v — أقصى هبوط مسموح في الدورات عند التشغيل على مغناطيس واحد أثناء فحص ما قبل الإقلاع
+- `runup.mag_diff_max` = 50 RPM [IM Section 4, Magneto Check, p. 4-23; checklist p. 4-15] v — أقصى فرق مسموح بين هبوطي المغناطيسين أثناء فحص ما قبل الإقلاع
+- `reg.altimeter_static_months` = 24 calendar months [AF Chapter 2, Altimeter & Static System Inspections (14 CFR 91.411), p. 2-61] v — المدة التي يجب أن يقع فيها آخر اختبار وفحص لنظام الضغط الساكن ومقياس الارتفاع ونظام الإبلاغ التلقائي عن الارتفاع الضغطي للطيران بقواعد الطيران بالأجهزة في المجال المراقب
+- `leaktest.static_altitude_rise` = 1000 ft [AF Chapter 10, Pitot-Static System Maintenance & Tests, p. 10-81] v — مقدار ارتفاع قراءة مقياس الارتفاع فوق ارتفاع الطائرة لحظة الاختبار الذي يُخفض إليه ضغط نظام الضغط الساكن في اختبار التسرب لطائرة غير مضغوطة (أو فرق ضغط يقارب 1 inHg)
+- `leaktest.static_hold_time` = 1 min [AF Chapter 10, Pitot-Static System Maintenance & Tests, p. 10-81] v — مدة المراقبة دون ضخ إضافي في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة
+- `leaktest.static_max_loss` = 100 ft [AF Chapter 10, Pitot-Static System Maintenance & Tests, p. 10-81] v — أقصى نقص مسموح في الارتفاع المبين خلال مدة المراقبة في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة
+- `reg.elt_battery_use_hr` = 1 hr [AF Chapter 2, ELT Operational & Maintenance Practices, p. 2-61] v — مجموع زمن تشغيل جهاز ELT الذي إن تجاوزه وجب استبدال بطاريته (أو إعادة شحنها إن كانت قابلة للشحن)
+- `reg.elt_battery_life_pct` = 50 % [PHAK Chapter 9, Emergency Locator Transmitter, p. 9-9] v — نسبة العمر المفيد للبطارية التي يحددها صانعها، فإن انقضت وجب استبدال بطارية ELT (أو نسبة عمر الشحنة للبطارية القابلة للشحن)
+- `reg.medical_age_threshold` = 40  [PHAK Chapter 17, Obtaining a Medical Certificate, p. 17-2] v — سن الطيار يوم الفحص الطبي التي تتغير عندها مدة سريان الشهادة الطبية لامتيازات الطيار الخاص
+- `reg.medical_under40_months` = 60 calendar months [PHAK Chapter 17, Obtaining a Medical Certificate, p. 17-2] v — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن هو دون السن المحددة يوم الفحص
+- `reg.medical_40plus_months` = 24 calendar months [PHAK Chapter 17, Obtaining a Medical Certificate, p. 17-2] v — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن بلغ السن المحددة يوم الفحص
+- `reg.flight_review_months` = 24 calendar months [AFH Chapter 1, FAA WINGS Program (14 CFR 61.56(c)), p. 1-16] v — المدة التي يجب أن تقع فيها آخر مراجعة دورية للطيران
+- `reg.night_currency_offset` = 1 hr [AFH Chapter 11, introduction (14 CFR 61.57(b)(1)), p. 11-1] v — الفترة الليلية لحداثة الركاب تبدأ بعد غروب الشمس بهذه المدة وتنتهي قبل شروقها بالمدة نفسها
+- `reg.alcohol_hours` = 8 hr [AIM 8-1-1d2, p. 8-1-2] v — أقل مدة بين آخر مشروب كحولي وأداء مهام الطاقم
+- `reg.alcohol_bac` = 0.04 % [PHAK Chapter 17, p. 17-15] v — تركيز الكحول في الدم الذي يُمنع عنده أداء مهام الطاقم (يبلغه أو يزيد)
+- `reg.elt_inspection_months` = 12 calendar months [PHAK Chapter 9, Emergency Locator Transmitter, p. 9-9] v — المدة التي يجب أن يقع فيها آخر فحص لجهاز ELT
+- `reg.transponder_months` = 24 calendar months [AFH Chapter 2, p. 2-3 (14 CFR 91.413)] v — المدة التي يجب أن يقع فيها آخر اختبار وفحص للترانسبوندر
+- `airspace.class_a_floor` = 18000 ft MSL [AIM 3-2-2a, p. 3-2-2] v — الحد الأدنى للفئة A في نموذج FAA
+- `airspace.class_a_ceiling` = FL600  [AIM 3-2-2a, p. 3-2-2] v — الحد الأعلى للفئة A في نموذج FAA (مستوى طيران)
+- `airspace.class_b_ceiling_typical` = 10000 ft MSL [AIM 3-2-3a, p. 3-2-2] v — الحد الأعلى المعتاد للفئة B، ويختلف من مطار لآخر
+- `airspace.class_c_ceiling_typical` = 4000 ft above airport elevation [AIM 3-2-4a, p. 3-2-5] v — الحد الأعلى المعتاد للفئة C، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر
+- `airspace.class_d_ceiling_typical` = 2500 ft above airport elevation [AIM 3-2-5a, p. 3-2-8] v — الحد الأعلى المعتاد للفئة D، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر
+- `airspace.class_e_floor_common` = 700 / 1,200 ft AGL [AIM 3-2-6e3(a) and (b), p. 3-2-11] v — الحدان الأدنيان الشائعان للفئة E حين لا تبدأ من السطح
+- `airspace.mode_c_veil` = 30 NM [AIM 3-2-3b6, p. 3-2-3] v — نصف قطر الدائرة حول المطار الرئيسي للفئة B التي يلزم فيها ترانسبوندر يرسل الارتفاع
+- `vfr.vis_basic` = 3 SM [AIM 3-1-4, TBL 3-1-1, p. 3-1-2] v — الرؤية الدنيا الأساسية للطيران بالرؤية (الفئات B وC وD وE تحت الارتفاع العالي، والفئة G ليلاً)
+- `vfr.cloud_below` = 500 ft [AIM 3-1-4, TBL 3-1-1, p. 3-1-2] v — البعد الأدنى تحت السحب في الحد الأساسي
+- `vfr.cloud_above` = 1000 ft [AIM 3-1-4, TBL 3-1-1, p. 3-1-2] v — البعد الأدنى فوق السحب في الحد الأساسي
+- `vfr.cloud_horizontal` = 2000 ft [AIM 3-1-4, TBL 3-1-1, p. 3-1-2] v — البعد الأفقي الأدنى عن السحب في الحد الأساسي
+- `vfr.high_altitude` = 10000 ft MSL [AIM 3-1-4, TBL 3-1-1, pp. 3-1-2 and 3-1-3] v — الارتفاع الذي تبدأ عنده حدود الارتفاع العالي في الفئتين E وG
+- `vfr.vis_high` = 5 SM [AIM 3-1-4, TBL 3-1-1, p. 3-1-3] v — الرؤية الدنيا في الارتفاع العالي
+- `vfr.high_cloud_vertical` = 1000 ft [AIM 3-1-4, TBL 3-1-1, p. 3-1-3] v — البعد الأدنى تحت السحب وفوقها في الارتفاع العالي
+- `vfr.high_cloud_horizontal` = 1 SM [AIM 3-1-4, TBL 3-1-1, pp. 3-1-2 and 3-1-3] v — البعد الأفقي الأدنى عن السحب في الارتفاع العالي
+- `vfr.class_g_low` = 1200 ft AGL [AIM 3-1-4, TBL 3-1-1, p. 3-1-2] v — الارتفاع فوق السطح الذي يفصل حدود الفئة G المنخفضة عما فوقها
+- `vfr.class_g_day_vis` = 1 SM [AIM 3-1-4, TBL 3-1-1, pp. 3-1-2 and 3-1-3] v — الرؤية الدنيا نهاراً في الفئة G تحت الارتفاع العالي
+- `vfr.ceiling_surface_area` = 1000 ft [AIM 3-1-4b, p. 3-1-2] v — السقف الذي إن كان أدنى منه فلا يجوز أي طيران بالرؤية تحت السقف داخل المنطقة السطحية للمجال المراقب، ومنه العبور (أما شرط الإقلاع والهبوط ودخول الدائرة فهو الرؤية الأرضية في 91.155(d))
+- `vfr.special_vfr_vis` = 1 SM [AIM 4-4-6a1, p. 4-4-4] v — الرؤية الدنيا للطيران بالرؤية الخاص
+- `msa.sparse_distance` = 500 ft [AIM 4-5-1, Note, p. 4-5-3] v — أقل مسافة عن أي شخص أو سفينة أو مركبة أو منشأة فوق المياه المفتوحة والمناطق قليلة السكان
+- `phak.bank_60` = 60 ° [PHAK Chapter 5, Load Factors in Steep Turns, Figure 5-53, p. 5-34] v — ميلان مرجعي لانعطاف أفقي متناسق في منحنى معامل الحمل
+- `phak.lf_bank_60` = 2 g [PHAK Chapter 5, Load Factors in Steep Turns, Figure 5-53, p. 5-34] v — معامل الحمل في انعطاف أفقي متناسق عند الميلان phak.bank_60 (يساوي 1 مقسوماً على جيب تمام الميلان)
+- `weight.va_table_mid` = 2200 lb [IM Section 2, Figure 2-1, p. 2-4] v — الوزن المقابل لقيمة speed.va_2200 في جدول سرعة المناورة
+- `weight.va_table_low` = 1900 lb [IM Section 2, Figure 2-1, p. 2-4] v — الوزن المقابل لقيمة speed.va_1900 في جدول سرعة المناورة
+- `isa.sl_temp_c` = 15 °C [PHAK Chapter 4, Atmospheric Pressure, p. 4-3] v — حرارة الجو القياسي عند مستوى البحر
+- `isa.sl_press_hpa` = 1013.2 hPa [PHAK Chapter 12, Figure 12-6, p. 12-5] v — ضغط الجو القياسي عند مستوى البحر بالهكتوباسكال (يساوي الملليبار)
+- `isa.temp_lapse` = 2 °C per 1,000 ft [PHAK Chapter 11, Structure of the Atmosphere, p. 11-2] v — معدل انخفاض الحرارة مع الارتفاع في الجو القياسي (تقريبي، حتى التروبوبوز)
+- `isa.press_lapse` = 1 inHg per 1,000 ft [PHAK Chapter 11, Structure of the Atmosphere, p. 11-2] v — معدل انخفاض الضغط مع الارتفاع في الطبقات المنخفضة (تقريبي)
+- `wx.ts_avoid_distance` = 20 NM [AIM 7-1-27a14, p. 7-1-76] v — أقل مسافة يوصى بالابتعاد بها عن عاصفة رعدية توصف بأنها شديدة أو ذات صدى راداري قوي
+- `chart.sectional_scale` = 1:500,000  [AIM 9-1-5a1, p. 9-1-2] v — مقياس الخريطة الجوية القطاعية في نموذج FAA
+- `chart.sectional_cycle_days` = 56 days [AIM 9-1-5a1, p. 9-1-2] v — دورة استبدال طبعات الخرائط القطاعية في نموذج FAA
+- `nav.vor_freq_band` = 108.00–117.95 MHz [AIM 1-1-3a, p. 1-1-1] v — نطاق الترددات الذي تعمل فيه محطات VOR
+- `gps.min_sats_3d` = 4  [PHAK Chapter 16, Global Positioning System, p. 16-31] v — أقل عدد من الأقمار الصناعية يحتاجه جهاز الاستقبال لتحديد الموقع في ثلاثة أبعاد مع الوقت
+- `nav.gps_cdi_terminal` = 1.0 NM [AIM 1-1-17, p. 1-1-34] v — الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية قرب مطاري المغادرة والوصول
+- `vfr.cruise_alt_min_agl` = 3000 ft AGL [PHAK Chapter 16, p. 16-18; see also AIM 3-1-5, TBL 3-1-2, p. 3-1-3] v — الارتفاع فوق السطح الذي تبدأ فوقه قاعدة ارتفاعات الطيران المستوي بالرؤية (تحت 18,000 ft MSL)
+- `vfr.cruise_alt_offset` = 500 ft [AIM 3-1-5, TBL 3-1-2, p. 3-1-3] v — المقدار الذي يضاف إلى الآلاف الفردية (المسار المغناطيسي في النصف الشرقي) أو الزوجية (النصف الغربي) في قاعدة ارتفاعات الطيران المستوي بالرؤية
+- `flightplan.sar_after_eta` = 30 min [AIM 5-1-14, p. 5-1-29] v — المدة بعد الوقت المقدر للوصول التي تبدأ بعدها إجراءات البحث إن لم تُغلق خطة الطيران بالرؤية
+- `com.emergency_vhf` = 121.5 MHz [AIM 6-3-1h, p. 6-3-1] v — تردد الطوارئ الصوتي على VHF؛ تراقبه أغلب الأبراج المدنية والأبراج العسكرية ومرافق الرادار وبعض الطائرات
+- `xpdr.emergency_code` = 7700  [AIM 6-2-2a, p. 6-2-1] v — رمز المرسل المجيب للطوارئ؛ يُختار إن لم يكن الطيار على رمز مخصص من المراقبة الجوية
+- `xpdr.vfr_code` = 1200  [AIM 4-1-20a5(a), p. 4-1-22] v — رمز المرسل المجيب للطيران بالرؤية في الولايات المتحدة حين لا يخصص المراقب رمزاً آخر؛ دول أخرى قد تستعمل رمزاً مختلفاً
+- `pcl.clicks_high` = 7  [AIM 2-1-8c, TBL 2-1-3, p. 2-1-14] v — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لتشغيل الإنارة التي يتحكم بها الطيار بأعلى شدة متاحة
+- `pcl.clicks_medium` = 5  [AIM 2-1-8c, TBL 2-1-3, p. 2-1-14] v — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لشدة متوسطة أو أدنى
+- `pcl.clicks_low` = 3  [AIM 2-1-8c, TBL 2-1-3, p. 2-1-14] v — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لأدنى شدة متاحة
+- `pcl.click_window` = 5 s [AIM 2-1-8c, TBL 2-1-3, p. 2-1-14] v — المهلة التي يجب أن تقع خلالها ضغطات مفتاح الإرسال لتشغيل الإنارة التي يتحكم بها الطيار
+- `pcl.on_duration` = 15 min [AIM 2-1-8b, p. 2-1-14] v — المدة التي تبقى فيها الإنارة مضاءة بعد آخر تشغيل من الجو
+- `pattern.altitude_typical` = 1000 ft AGL [AIM 4-3-3a1, p. 4-3-4] v — ارتفاع دخول دائرة المطار الموصى به للطائرات ذات المراوح ما لم يُنشر للمطار ارتفاع آخر في دليل المطارات؛ قرأه بحث D1 في AIM 4-3-3 (docs/factcheck/flight-facts.md)، وينتظر مراجعة بشرية
+- `pattern.entry_angle` = 45 ° [AFH Chapter 8, p. 8-3] v — زاوية الدخول المعتادة إلى الضلع الموازي عند منتصفه وعلى ارتفاع الدائرة
+- `pattern.exit_angle` = 45 ° [AIM 4-3-3, FIG 4-3-2 key item 6, p. 4-3-5] v — زاوية الانعطاف للخروج من الدائرة بعد تجاوز نهاية المدرج وبلوغ ارتفاع الدائرة، نحو جهة انعطاف الدائرة
+- `pattern.crosswind_turn_within` = 300 ft [AIM 4-3-3, FIG 4-3-2 key item 5, p. 4-3-5] v — الفرق عن ارتفاع الدائرة الذي يبدأ عنده الانعطاف إلى الضلع المستعرض، بعد تجاوز نهاية المدرج، لمن يبقى في الدائرة
+- `xpdr.lost_comm_code` = 7600  [AIM 6-4-2a, p. 6-4-3] v — رمز المرسل المجيب عند فقد الاتصال اللاسلكي الثنائي
+- `wake.low_approach_interval` = 2 min [AIM 7-4-6b8, p. 7-4-7] v — أقل فاصل زمني يوصي به AIM الطيار قبل الإقلاع أو الهبوط بعد اقتراب منخفض أو اقتراب ضائع أو لمس وإقلاع لطائرة أكبر من طائرته
+- `scan.eye_movement_max` = 10 ° [AIM 8-1-6c2, p. 8-1-9] v — أقصى مقدار لكل حركة عين في المسح البصري المنظم، لتنتقل الرؤية من قطاع صغير إلى الذي يليه
+- `scan.dwell_min` = 1 s [AIM 8-1-6c2, p. 8-1-9] v — أقل مدة يتوقف فيها النظر على كل قطاع في المسح البصري حتى تلتقط العين الأجسام الصغيرة
+- `speed.rotate_normal` = 55 KIAS [IM Section 4, Normal Takeoff, p. 4-15] v — سرعة رفع العجلة الأمامية في الإقلاع العادي (قلابات من صفر حتى 10°)؛ للتدريب فقط
+- `speed.takeoff_climb` = 70–80 KIAS [IM Section 4, Normal Takeoff, p. 4-15] v — سرعة الصعود بعد الإقلاع العادي حتى ارتفاع آمن (غير سرعة الصعود في الطريق speed.climb_normal)؛ للتدريب فقط
+- `speed.flap_retract_short_to` = 60 KIAS [IM Section 4, Short Field Takeoff, p. 4-16; also p. 4-25] v — السرعة التي تُسحب بعدها القلابات ببطء في الإقلاع من مدرج قصير، بعد تجاوز العوائق؛ للتدريب فقط
+- `acs.steep_turn_bank` = 45 ° [ACS Area V, Task A, PA.V.A.S3, p. 36] v — زاوية الميلان التقريبية المطلوبة في الانعطاف الحاد (دورة كاملة) في اختبار الطيار الخاص
+- `acs.steep_turn_bank_tol` = ±5 ° [ACS Area V, Task A, PA.V.A.S5, p. 36] v — التفاوت المسموح حول زاوية الميلان acs.steep_turn_bank في اختبار الطيار الخاص
+- `acs.altitude_tol` = ±100 ft [ACS Area V, Task A, PA.V.A.S5, p. 36; also PA.V.B.S7, p. 37 and PA.VII.A.S5, p. 42] v — تفاوت الارتفاع المسموح في مهام الانعطاف الحاد ومناورات المرجع الأرضي والطيران البطيء في اختبار الطيار الخاص
+- `acs.airspeed_tol` = ±10 kt [ACS Area V, Task A, PA.V.A.S5, p. 36; also Task B, PA.V.B.S7, p. 37] v — تفاوت السرعة المسموح في الانعطاف الحاد ومناورات المرجع الأرضي في اختبار الطيار الخاص (للطيران البطيء تفاوت مختلف)
+- `acs.heading_tol` = ±10 ° [ACS Area VII, Task A, PA.VII.A.S5, p. 42; also PA.V.A.S5, p. 36; PA.VII.B.S6, p. 43; PA.VII.C.S6, p. 44] v — تفاوت الاتجاه المسموح عند الخروج من الانعطاف الحاد على اتجاه الدخول، وفي الطيران البطيء والانهيار في الطيران المستقيم، في اختبار الطيار الخاص
+- `phak.lf_bank_45` = 1.41 g [AFH Chapter 10, Steep Turns, p. 10-2] v — معامل الحمل في انعطاف أفقي عند ميلان 45°، أي عند الميلان acs.steep_turn_bank
+- `acs.ground_ref_alt_agl` = 600–1,000 ft AGL [ACS Area V, Task B, PA.V.B.S3a to S3c, p. 37] v — مدى ارتفاع الدخول فوق الأرض في مناورات المرجع الأرضي (المسار المستطيل ومنعطفات S والدوران حول نقطة) في اختبار الطيار الخاص
+- `acs.slow_stall_min_agl` = 1500 ft AGL [ACS Area VII, Task A, PA.VII.A.S2, p. 42; also PA.VII.B.S2, p. 43 and PA.VII.C.S2, p. 44] v — أدنى ارتفاع فوق الأرض تكتمل عنده مهام الطيران البطيء والانهيار في اختبار الطيار الخاص لطائرة أحادية المحرك
+- `acs.slow_flight_speed_tol` = +10/−0 kt [ACS Area VII, Task A, PA.VII.A.S5, p. 42] v — تفاوت السرعة المسموح في الطيران البطيء في اختبار الطيار الخاص: زيادة محدودة ولا نقص
+- `acs.slow_stall_bank_tol` = ±10 ° [ACS Area VII, Task B, PA.VII.B.S6, p. 43; also PA.VII.A.S5, p. 42 and PA.VII.C.S6, p. 44] v — التفاوت المسموح حول الميلان الذي يحدده الفاحص في الطيران البطيء والانهيار أثناء الانعطاف في اختبار الطيار الخاص
+- `acs.stall_max_bank` = 20 ° [ACS Area VII, Task B, PA.VII.B.S6, p. 43; also Task C, PA.VII.C.S6, p. 44] v — أقصى ميلان يحدده الفاحص للانهيار أثناء الانعطاف في اختبار الطيار الخاص، مع التفاوت acs.slow_stall_bank_tol
+- `acs.power_on_stall_min_power` = 65 % [ACS Area VII, Task C, PA.VII.C.S4, p. 44] v — أدنى قدرة (نسبة من القدرة) يضبطها المتدرب حسب ما يحدده الفاحص في الانهيار مع القدرة في اختبار الطيار الخاص
+- `vision.dark_adaptation_min` = 30 min [AFH Chapter 11, Vision Under Dim and Bright Illumination, p. 11-3] v — نحو؛ المدة التي تحتاجها العين لتتكيف كاملاً مع الظلام بعد الضوء الساطع، ويضيع التكيف في ثوانٍ عند التعرض لضوء ساطع
+- `vision.off_center_deg` = 5–10 ° [PHAK Chapter 17, Night Blind Spot, Figure 17-17, p. 17-22] v — نحو؛ مقدار النظر جانباً عن مركز الجسم ليلاً حتى تقع صورته على العصيّ خارج النقطة العمياء الليلية في مركز الشبكية
+- `aeromed.night_vision_hypoxia_alt` = 5000 ft [AIM 8-1-2a2, p. 8-1-4] v — ارتفاع ضغط المقصورة الذي قد يبدأ عنده نقص الأكسجين في إضعاف الرؤية الليلية؛ ويشجع AIM على الأكسجين الإضافي فوقه ليلاً
+- `speed.emergency_landing_noflap` = 70 KIAS [IM Section 3, Emergency Landing Without Engine Power, p. 3-5; also p. 3-3] v — سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات مرفوعة:
+- `speed.emergency_landing_flaps` = 65 KIAS [IM Section 3, Airspeeds for Emergency Operation, Landing Without Engine Power, p. 3-3; checklist p. 3-5] v — سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات نازلة من الموضع الأول حتى الكامل
+- `glide.nm_per_1000ft` = 1.5 NM per 1,000 ft AGL [IM Section 3, Figure 3-1, p. 3-14] v — نحو؛ مسافة الانزلاق في هواء ساكن لكل ألف قدم فوق الأرض بسرعة speed.best_glide والمروحة تدور حرة والقلابات مرفوعة. قراءة لرسم الانزلاق الأقصى في IM (الشكل 3-1، بلا نسبة مطبوعة)، قرأه بحث D1 (docs/factcheck/flight-facts.md)؛ ينتظر مراجعة بشرية، والرياح تغيّره كثيراً
+- `speed.engine_fire_glide` = 100 KIAS [IM Section 3, Engine Fire in Flight, p. 3-7] v — سرعة الانزلاق في قائمة حريق المحرك في الطيران، ويجوز زيادتها ضمن حدود السرعة إن لم ينطفئ الحريق لإيجاد سرعة لا يشتعل عندها الخليط
+- `afh.emergency_descent_bank` = 30–45 ° [AFH Chapter 18, Emergency Descents, p. 18-8] v — نحو؛ مدى الميلان الذي يصفه AFH عند بدء النزول السريع ليبقى معامل الحمل موجباً ويرى الطيار ما حوله؛ اتبع POH إن كان فيه إجراء خاص
+- `aeromed.hypoxia_significant_alt` = 12000 ft [AIM 8-1-2a2, p. 8-1-4] v — ارتفاع ضغط المقصورة الذي لا تظهر تحته عادة آثار مهمة لنقص الأكسجين غير الرؤية الليلية عند الطيار السليم
+- `aeromed.o2_recommend_day_alt` = 10000 ft [AIM 8-1-2a6, p. 8-1-5] v — الارتفاع الذي يشجع AIM فوقه على استعمال الأكسجين الإضافي نهاراً لأفضل حماية (وليلاً فوق aeromed.night_vision_hypoxia_alt)
+- `reg.o2_lower_alt` = 12500 ft [AIM 8-1-2a, p. 8-1-5] v — الارتفاع الضغطي للمقصورة الذي فوقه، حتى reg.o2_upper_alt، يجب على طاقم القيادة المطلوب استعمال الأكسجين في ما زاد على reg.o2_lower_minutes من الطيران
+- `reg.o2_lower_minutes` = 30 min [AIM 8-1-2a, p. 8-1-5] v — مدة الطيران بين reg.o2_lower_alt وreg.o2_upper_alt التي يجب بعدها على طاقم القيادة المطلوب استعمال الأكسجين
+- `reg.o2_upper_alt` = 14000 ft [AIM 8-1-2a, p. 8-1-5] v — الارتفاع الضغطي للمقصورة الذي فوقه يجب على طاقم القيادة المطلوب استعمال الأكسجين طوال الوقت
+- `reg.o2_pax_alt` = 15000 ft [PHAK Chapter 7, Oxygen Systems, p. 7-37; also AIM 8-1-2a, p. 8-1-5] v — الارتفاع الضغطي للمقصورة الذي فوقه يجب تزويد كل راكب بالأكسجين (لا إلزامه باستعماله)
+- `perf.speed_max_sl` = 126 kt [IM Introduction, Performance - Specifications, p. ii] v — أعلى سرعة بالطيران الأفقي عند سطح البحر. الصفحة تكتب «عقدة» بلا نوع، ولا شيء بالدليل يحدد نوعها (جدول الكروز بالقسم 5 يبدأ من 2000 ft). عند سطح البحر بجو قياسي السرعة الحقيقية والمعايرة متقاربتان، فالنموذج يعاملها تقريباً كـKTAS ≈ KCAS، والتحويل إلى المؤشرة من جدول معايرة السرعة (asi.kcas_flaps0_*). الشروط: 2550 lb وجو قياسي، وسرعات هذه الصفحة لطائرة عليها أغطية العجلات (تزيدها نحو 2 kt)
+- `perf.cruise_ktas` = 124 kt [IM Introduction, Performance - Specifications, p. ii] v — سرعة الكروز الحقيقية عند قدرة 75% على ارتفاع 8500 ft، 2550 lb، جو قياسي، بأغطية العجلات. الدليل ينصح ألا تزيد قدرة الكروز على 75% (القسم 4، الكروز، صفحة 4-16)
+- `perf.range` = 518 NM [IM Introduction, Performance - Specifications, p. ii] v — المدى عند قدرة 75% على 8500 ft بالوقود الصالح 53 gal وخليط فقير موصى به، مع احتساب وقود التشغيل والدرج والإقلاع والصعود واحتياط 45 دقيقة. 2550 lb، جو قياسي، بلا ريح؛ أغطية العجلات تغيّر المدى قليلاً
+- `perf.endurance` = 4.26 hr [IM Introduction, Performance - Specifications, p. ii] v — مدة الطيران بنفس شروط perf.range: قدرة 75% على 8500 ft، 53 gal صالحة، احتياط 45 دقيقة
+- `perf.range_45pct` = 638 NM [IM Introduction, Performance - Specifications, p. ii] v — المدى عند قدرة 45% على 10,000 ft بنفس الشروط: 53 gal صالحة، خليط فقير موصى به، احتياط 45 دقيقة
+- `perf.endurance_45pct` = 6.72 hr [IM Introduction, Performance - Specifications, p. ii] v — مدة الطيران عند قدرة 45% على 10,000 ft بنفس شروط perf.range_45pct
+- `perf.roc_sl` = 730 ft/min [IM Introduction, Performance - Specifications, p. ii; Section 5, Figure 5-7, p. 5-18] v — معدل الصعود عند سطح البحر: 2550 lb، القلابات مرفوعة، خانق كامل، حرارة قياسية، سرعة صعود 74 KIAS (جدول الشكل 5-7). جدول أقصى معدل صعود (الشكل 5-6، صفحة 5-17) يعطي قيماً تتغير مع الحرارة
+- `perf.service_ceiling` = 14000 ft [IM Introduction, Performance - Specifications, p. ii] v — السقف العملي عند 2550 lb وجو قياسي
+- `perf.to_ground_roll` = 960 ft [IM Introduction, Performance - Specifications, p. ii] v — مسافة الدحرجة على الأرض عند الإقلاع: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الصفحة لا تذكر الطريقة ولا زاوية القلابات؛ الرقم يقع بين قيم جدول الإقلاع القصير (الشكل 5-5، قلابات 10°) عند سطح البحر بين 10 و20 °C
+- `perf.to_50ft` = 1630 ft [IM Introduction, Performance - Specifications, p. ii] v — المسافة الكلية للإقلاع حتى تجاوز عائق ارتفاعه 50 ft، بنفس شروط perf.to_ground_roll
+- `perf.ldg_ground_roll` = 575 ft [IM Introduction, Performance - Specifications, p. ii] v — مسافة الدحرجة بعد الهبوط: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الرقم يقع بين قيم جدول الهبوط القصير (الشكل 5-11: قلابات 30°، بلا قدرة، أقصى فرملة، 61 KIAS عند 50 ft) عند سطح البحر
+- `perf.ldg_50ft` = 1335 ft [IM Introduction, Performance - Specifications, p. ii] v — المسافة الكلية للهبوط من فوق عائق ارتفاعه 50 ft، بنفس شروط perf.ldg_ground_roll
+- `weight.empty_standard` = 1663 lb [IM Introduction, Performance - Specifications, p. ii; Section 1, Standard Airplane Weights, p. 1-7] v — الوزن الفارغ القياسي: طائرة قياسية مع الوقود غير الصالح والسوائل التشغيلية وزيت المحرك كاملاً (تعريف القسم 1)
+- `weight.useful_load` = 895 lb [IM Introduction, Performance - Specifications, p. ii; Section 1, Standard Airplane Weights, p. 1-7] v — أقصى حمولة نافعة بالفئة العادية (Normal). الحمولة النافعة = وزن الساحة ناقص الوزن الفارغ الأساسي. الفئة Utility رقمها أقل (545 lb بنفس الصفحة)
+- `dim.wingspan` = 36'-1" ft-in [IM Section 1, Figure 1-1 sheet 1, p. 1-2] v — باع الجناحين كما يكتبه الرسم: 36 قدماً وإنش واحد (= 433 in)، مقيس مع أضواء الوميض (strobe) على طرفي الجناحين. لا يلغي dim.c172_span (W172)
+- `dim.length` = 27'-2" ft-in [IM Section 1, Figure 1-1 sheet 2, p. 1-3] v — الطول الكلي من الرسم الجانبي: 27 قدماً و2 إنش (= 326 in)، بوضع الوقوف العادي على الأرض
+- `dim.height` = 8'-11" ft-in [IM Section 1, Figure 1-1 sheet 2, p. 1-3] v — أقصى ارتفاع من الرسم الجانبي: 8 أقدام و11 إنش (= 107 in). وضع الوقوف العادي: يظهر من ممتص الصدمات الأمامي نحو 2 in والجناحان مستويان (ملاحظة 6). يخص سطر «الارتفاع غير معروض» بقسم سيسنا 172 في TODO-VERIFY
+- `dim.htail_span` = 11'-4" ft-in [IM Section 1, Figure 1-1 sheet 1, p. 1-2] v — باع الذيل الأفقي من المنظر العلوي: 11 قدماً و4 إنش (= 136 in)
+- `dim.wing_area` = 174 sq ft [IM Section 1, Figure 1-1 sheet 2, Note 4, p. 1-3] v — مساحة الجناح (ملاحظة 4 بالرسم). للمقارنة: الوزن الأقصى 2550 lb ÷ تحميل الجناح 14.7 lb/sq ft يعطي نحو 173.5
+- `dim.wheelbase` = 65 in [IM Section 1, Figure 1-1 sheet 2, Note 2, p. 1-3] v — قاعدة العجلات: المسافة الطولية بين العجلة الأمامية والعجلتين الرئيسيتين (ملاحظة 2). المسافة العرضية بين العجلتين الرئيسيتين لا يذكرها الرسم
+- `dim.prop_ground_clearance` = 11.25 in [IM Section 1, Figure 1-1 sheet 2, Note 3, p. 1-3] v — خلوص المروحة عن الأرض بوضع الوقوف العادي؛ الرسم يكتبه 11 وربع إنش (ملاحظة 3)
+- `cg.range_fwd_mtow` = 41 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, p. 2-7] v — الحد الأمامي لمركز الثقل عند 2550 lb بالفئة العادية، مقيس خلف نقطة الإسناد cg.datum. يتغير بخط مستقيم ابتداءً من cg.range_fwd_1950
+- `cg.range_fwd_1950` = 35 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, p. 2-7] v — الحد الأمامي لمركز الثقل عند 1950 lb أو أقل بالفئة العادية، ومنه يتغير بخط مستقيم حتى cg.range_fwd_mtow عند 2550 lb
+- `cg.range_aft` = 47.3 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, p. 2-7] v — الحد الخلفي لمركز الثقل بالفئة العادية لكل الأوزان. الفئة Utility حدها الخلفي أقرب (صفحة 2-8)
+- `cg.datum` = أسفل الوجه الأمامي للجدار الناري (firewall)  [IM Section 2, Center of Gravity Limits, Normal Category, p. 2-7] v — نقطة الإسناد التي تُقاس منها مواضع مركز الثقل في القسم 2. القيمة مكتوبة بكلماتنا لأن المصدر وثيقة الصانع
+- `flaps.takeoff_normal` = 0–10 ° [IM Section 4, Wing Flap Settings, p. 4-25; checklist p. 4-15] v — مدى القلابات للإقلاع العادي في IM 2004. تنبيه: نسخة NAV III (2006، صفحة 4-19) تذكر المدى نفسه وتفضّل 10°؛ المراجع يحدد أي نسخة يتبعها المحاكي
+- `flaps.takeoff_max` = 10 ° [IM Section 4, Wing Flap Settings, p. 4-25] v — أكبر زاوية قلابات معتمدة للإقلاع؛ ما فوقها غير معتمد. نفس الفقرة: قلابات 10° تقلل مسافة الإقلاع بنحو 10 بالمئة
+- `engine.idle_rpm` = 600 RPM [IM Section 4, Warm Up, p. 4-23] v — دوران الخمول التقريبي كما يرد بجملة وصفية عن تسخين المحرك قبل الإقلاع، وليس حداً. للحركة على الأرض بعد إفقار الخليط ينصح الدليل بدوران أعلى (صفحة 4-21)
+- `speed.vs_kias_flaps0` = 48 KIAS [IM Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12] v — سرعة الانهيار المؤشرة، القلابات مرفوعة: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي
+- `speed.vs_kcas_flaps0` = 53 KCAS [IM Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12] v — سرعة الانهيار المعايرة، القلابات مرفوعة، بنفس شروط speed.vs_kias_flaps0. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه
+- `speed.vs_kias_flaps10` = 43 KIAS [IM Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12] v — سرعة الانهيار المؤشرة، قلابات 10°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. عند مركز الثقل الخلفي الجدول يعطي 42
+- `speed.vs_kcas_flaps10` = 51 KCAS [IM Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12] v — سرعة الانهيار المعايرة، قلابات 10°، بنفس شروط speed.vs_kias_flaps10. عند مركز الثقل الخلفي الجدول يعطي 50
+- `speed.vs_kias_flaps30` = 40 KIAS [IM Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12] v — سرعة الانهيار المؤشرة، قلابات 30°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي
+- `speed.vs_kcas_flaps30` = 48 KCAS [IM Section 5, Figure 5-3, most forward CG, 0° bank, p. 5-12] v — سرعة الانهيار المعايرة، قلابات 30°، بنفس شروط speed.vs_kias_flaps30. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه
+- `stall.recovery_alt_loss_max` = 230 ft [IM Section 5, Figure 5-3, note 1, p. 5-12] v — أكثر ما قد تفقده الطائرة من ارتفاع أثناء الخروج من الانهيار (ملاحظة جدول الانهيار بلا قدرة عند 2550 lb)
+- `asi.kcas_flaps0_50` = 56 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 50 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_60` = 62 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 60 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_70` = 70 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 70 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_80` = 78 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 80 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_90` = 87 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 90 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_100` = 97 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 100 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_110` = 107 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 110 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_120` = 117 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 120 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_130` = 127 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 130 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_140` = 137 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 140 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_150` = 147 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 150 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps0_160` = 157 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps up, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 160 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_40` = 51 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_50` = 57 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_60` = 63 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_70` = 71 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_80` = 80 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_90` = 89 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 90 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_100` = 99 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 100 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps10_110` = 109 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 10°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 110 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف
+- `asi.kcas_flaps30_40` = 50 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_50` = 56 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_60` = 63 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_70` = 72 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_80` = 81 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
+- `asi.kcas_flaps30_85` = 86 KCAS [IM Section 5, Figure 5-1 sheet 1, flaps 30°, p. 5-9] v — السرعة المعايرة المقابلة لقراءة 85 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف
+- `perf.cruise_8000_2700_pct_bhp` = 77 % [IM Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20] v — نسبة قدرة المحرك عند 8000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به. أعلى من 75% التي ينصح الدليل ألا تتجاوزها بالكروز؛ نسخة NAV III تقول إن ما فوق 75% للاستيفاء فقط
+- `perf.cruise_8000_2700_ktas` = 124 KTAS [IM Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20] v — السرعة الحقيقية بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_8000_2700_gph` = 10.4 gal/hr [IM Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20] v — استهلاك الوقود بالساعة بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_10000_2700_pct_bhp` = 72 % [IM Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20] v — نسبة قدرة المحرك عند 10,000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_10000_2700_ktas` = 123 KTAS [IM Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20] v — السرعة الحقيقية بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `perf.cruise_10000_2700_gph` = 9.8 gal/hr [IM Section 5, Figure 5-8 sheet 2, standard temperature, p. 5-20] v — استهلاك الوقود بالساعة بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
+- `speed.short_liftoff_2550` = 51 KIAS [IM Section 5, Figure 5-5 sheet 1, p. 5-14] v — سرعة مغادرة الأرض بالإقلاع القصير: 2550 lb، قلابات 10°، خانق كامل قبل فك الفرامل، مدرج معبّد مستوٍ جاف، بلا ريح. السرعة عند 50 ft هي speed.short_takeoff_50ft، والأوزان الأقل لها سرعات أقل (الورقتان 2 و3)
+- `stall_warning.margin` = 5–10 kt [IM Section 7, Stall Warning System, p. 7-46; Section 4, Stalls, p. 4-30] v — بوق التحذير الهوائي يرن قبل سرعة الانهيار بهذا الفرق، بكل أوضاع الطيران والقلابات
+- `fuel.avgas_lb_per_gal` = 6 lb/gal [PHAK Chapter 10, Weight Changes, p. 10-2; also p. 10-5, p. 10-7 and Chapter 11, p. 11-24] v — وزن البنزين avgas لكل غالون مثل ما يذكره PHAK ويستعمله بأمثلة الوزن والتوازن؛ رقم عام للتخطيط، مو خاص بسيسنا
+- `phak.prop_efficiency_range` = 50–87 % [PHAK Chapter 5, Basic Propeller Principles, pp. 5-29 to 5-30] v — كفاءة المروحة = القدرة الدافعة (THP) ÷ قدرة المحرك (BHP)، وتتغير حسب انزلاق المروحة؛ مدى عام من PHAK، مو رقم مروحة 172S. نفس الصفحة: كفاءة المروحة الثابتة الخطوة واطئة جداً والطائرة واقفة أو ببداية الدحرجة
 - `unit.inch_mm` = 25.4 mm [GEN Figure 3-23, p. 3-22] v — إنش واحد
 - `unit.inch_cm` = 2.54 cm [GEN Figure 3-23, p. 3-22] v — إنش واحد
 - `unit.foot_inches` = 12 in [GEN Figure 3-23, p. 3-22] v — قدم واحد
@@ -174,191 +347,95 @@
 - `temp.abs_zero_f` = -460 °F [GEN Figure 5-31, p. 5-22] v — الصفر المطلق (مقرّب)
 - `water.density` = 62.4 lb/cu ft [GEN Chapter 5, p. 5-2] v — كثافة الماء
 - `avgas.heat` = 18900 BTU/lb [GEN Chapter 5, p. 5-19] v — الطاقة الحرارية في رطل من وقود الطيران
-- `tow.nose_turn_limit` = 30 ° [IM Section 8] n — أقصى زاوية للعجلة الأمامية عن المنتصف لكل جهة عند السحب بمركبة، وتجاوزها يضر جهاز الهبوط الأمامي؛ من الذاكرة: تحقق في IM Section 8 (Ground Handling)
-- `compression.test_pressure` = 80 psi [PP Chapter 10 (cylinder compression tests, differential pressure tester) (verify)] n — ضغط الهواء المنظَّم الذي يُدخل إلى الأسطوانة في اختبار الانضغاط التفاضلي؛ من الذاكرة: تحقق في PP الفصل 10 وAC 43.13-1B الفصل 8 وتعليمات صانع المحرك
-- `runup.rpm` = 1800 RPM [IM Section 4 (Before takeoff) (verify)] n — دورات المحرك التي يُجرى عندها فحص المغناطيسين قبل الإقلاع حسب قائمة الطيار؛ من الذاكرة: تحقق في IM Section 4 وفي POH الطائرة، وقيم الصيانة من دليل الصيانة
-- `runup.mag_drop_max` = 150 RPM [IM Section 4 (Before takeoff) (verify)] n — أقصى هبوط مسموح في الدورات عند التشغيل على مغناطيس واحد أثناء فحص ما قبل الإقلاع؛ من الذاكرة: تحقق في IM Section 4
-- `runup.mag_diff_max` = 50 RPM [IM Section 4 (Before takeoff) (verify)] n — أقصى فرق مسموح بين هبوطي المغناطيسين أثناء فحص ما قبل الإقلاع؛ من الذاكرة: تحقق في IM Section 4
 - `o320.power` = 160 hp [W172 Variants: 172N and 172P (verify)] n — القدرة المقننة لمحرك O-320 في طرازي 172N و172P (O-320-H2AD في 172N وO-320-D2J في 172P حسب بحث سابق)؛ تحقق في TCDS 3A12 وPOH الطراز، ولا تنطبق على طائرات معدّلة بشهادة نوع إضافية
-- `reg.altimeter_static_months` = 24 calendar months [CFR91 91.411(a) (verify in eCFR)] n — المدة التي يجب أن يقع فيها آخر اختبار وفحص لنظام الضغط الساكن ومقياس الارتفاع ونظام الإبلاغ التلقائي عن الارتفاع الضغطي للطيران بقواعد الطيران بالأجهزة في المجال المراقب؛ من الذاكرة: تحقق في eCFR
-- `leaktest.static_altitude_rise` = 1000 ft [AF Chapter 10 (pitot-static system tests) (verify); 14 CFR Part 43 Appendix E(a)(2)] n — مقدار ارتفاع قراءة مقياس الارتفاع فوق ارتفاع الطائرة لحظة الاختبار الذي يُخفض إليه ضغط نظام الضغط الساكن في اختبار التسرب لطائرة غير مضغوطة (أو فرق ضغط يقارب 1 inHg)؛ من الذاكرة لنص الملحق E من Part 43، ولا مصدر له في sources.json: تحقق في eCFR
-- `leaktest.static_hold_time` = 1 min [AF Chapter 10 (pitot-static system tests) (verify); 14 CFR Part 43 Appendix E(a)(2)] n — مدة المراقبة دون ضخ إضافي في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة؛ من الذاكرة لنص الملحق E من Part 43: تحقق في eCFR
-- `leaktest.static_max_loss` = 100 ft [AF Chapter 10 (pitot-static system tests) (verify); 14 CFR Part 43 Appendix E(a)(2)] n — أقصى نقص مسموح في الارتفاع المبين خلال مدة المراقبة في اختبار تسرب نظام الضغط الساكن لطائرة غير مضغوطة؛ من الذاكرة لنص الملحق E من Part 43: تحقق في eCFR
-- `reg.elt_battery_use_hr` = 1 hr [CFR91 91.207(c)(1) (verify in eCFR)] n — مجموع زمن تشغيل جهاز ELT الذي إن تجاوزه وجب استبدال بطاريته (أو إعادة شحنها إن كانت قابلة للشحن)؛ من الذاكرة: تحقق في eCFR
-- `reg.elt_battery_life_pct` = 50 % [CFR91 91.207(c)(2) (verify in eCFR)] n — نسبة العمر المفيد للبطارية التي يحددها صانعها، فإن انقضت وجب استبدال بطارية ELT (أو نسبة عمر الشحنة للبطارية القابلة للشحن)؛ من الذاكرة: تحقق في eCFR
-- `reg.medical_age_threshold` = 40  [CFR61 61.23(d)] n — سن الطيار يوم الفحص الطبي التي تتغير عندها مدة سريان الشهادة الطبية لامتيازات الطيار الخاص؛ من الذاكرة: تحقق في eCFR
-- `reg.medical_under40_months` = 60 calendar months [CFR61 61.23(d)] n — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن هو دون السن المحددة يوم الفحص؛ من الذاكرة: تحقق في eCFR
-- `reg.medical_40plus_months` = 24 calendar months [CFR61 61.23(d)] n — مدة سريان الشهادة الطبية لامتيازات الطيار الخاص لمن بلغ السن المحددة يوم الفحص؛ من الذاكرة: تحقق في eCFR
-- `reg.flight_review_months` = 24 calendar months [CFR61 61.56(c)] n — المدة التي يجب أن تقع فيها آخر مراجعة دورية للطيران؛ من الذاكرة: تحقق في eCFR
+- `sg.aluminum` = 2.7  [GEN Chapter 5, Figure 5-1, p. 5-3] n — الكثافة النسبية للألمنيوم كما في جدول الشكل 5-1
+- `sg.lead` = 11.4  [GEN Chapter 5, Figure 5-1, p. 5-3] n — الكثافة النسبية للرصاص كما في جدول الشكل 5-1
+- `sg.gasoline` = 0.72  [GEN Chapter 5, Figure 5-1, p. 5-3] n — الكثافة النسبية للبنزين كما في جدول الشكل 5-1
+- `water.lb_per_gal` = 8.35 lb/gal [GEN Glossary, p. G-10 (Standard weights)] n — وزن غالون الماء في قائمة الأوزان القياسية بالمعجم
+- `ex.cart_pull` = 90 lb [GEN Chapter 5, p. 5-5 and p. 5-6 (Figure 5-5)] n — مثال الكتاب: قوة سحب عربة محمّلة، أي مقاومة تدحرجها
+- `ex.cart_distance` = 200 ft [GEN Chapter 5, p. 5-4 and p. 5-6 (Figure 5-5)] n — مثال الكتاب: مسافة سحب العربة
+- `ex.cart_work` = 18000 ft-lb [GEN Chapter 5, p. 5-6] n — مثال الكتاب: ناتج ضرب القوة في المسافة
+- `ex.lever_load` = 500 lb [GEN Chapter 5, p. 5-8] n — مثال الكتاب: المقاومة في رافعة من الصنف الأول
+- `ex.lever_load_arm` = 12 in [GEN Chapter 5, p. 5-8] n — مثال الكتاب: بعد المقاومة عن المرتكز
+- `ex.lever_effort_arm` = 60 in [GEN Chapter 5, p. 5-8] n — مثال الكتاب: بعد القوة عن المرتكز
+- `ex.lever_effort` = 100 lb [GEN Chapter 5, p. 5-8] n — مثال الكتاب: القوة الناتجة من تساوي العزمين
+- `ex.lever_effort_travel` = 10 in [GEN Chapter 5, p. 5-8] n — مثال الكتاب: مسافة نزول القوة
+- `ex.lever_load_travel` = 2 in [GEN Chapter 5, p. 5-8] n — مثال الكتاب: مسافة ارتفاع المقاومة
+- `ex.tackle_load` = 200 lb [GEN Chapter 5, p. 5-10] n — مثال الكتاب: وزن على أربعة حبال
+- `ex.tackle_effort` = 50 lb [GEN Chapter 5, p. 5-10] n — مثال الكتاب: القوة اللازمة، ربع الوزن
+- `ex.ramp_load` = 1600 lb [GEN Chapter 5, p. 5-11 and p. 5-12] n — مثال الكتاب: وزن الطائرة على المنحدر
+- `ex.ramp_length` = 24 in [GEN Chapter 5, p. 5-11] n — مثال الكتاب: طول المنحدر
+- `ex.ramp_height` = 6 in [GEN Chapter 5, p. 5-11] n — مثال الكتاب: ارتفاع المنحدر
+- `ex.ramp_effort` = 400 lb [GEN Chapter 5, p. 5-12] n — مثال الكتاب: القوة الناتجة بإهمال الاحتكاك
+- `ex.block_weight` = 40 lb [GEN Chapter 5, p. 5-5] n — مثال الكتاب: وزن كتلة حديد ملساء
+- `ex.block_mu` = 0.3  [GEN Chapter 5, p. 5-5] n — مثال الكتاب: معامل الاحتكاك بين الكتلة والسطح
+- `ex.block_friction` = 12 lb [GEN Chapter 5, p. 5-5] n — مثال الكتاب: ناتج ضرب المعامل في الوزن
+- `friction.rolling_tire` = 0.02  [GEN Chapter 5, p. 5-6] n — معامل الاحتكاك التدحرجي لإطار مطاط على خرسانة أو أسفلت، تقريبي
+- `ex.rod_length` = 9 ft [GEN Chapter 5, p. 5-22] n — مثال الكتاب: طول قضيب الفولاذ
+- `ex.rod_rise` = 34 °C [GEN Chapter 5, p. 5-22] n — مثال الكتاب: ارتفاع الحرارة من 21 إلى 55
+- `ex.rod_growth` = 0.04 in [GEN Chapter 5, p. 5-22] n — مثال الكتاب: أربعة أجزاء من مئة من الإنش
+- `ex.press_load` = 100 lb [GEN Chapter 5, p. 5-22] n — مثال الكتاب: وزن على كتلة
+- `ex.press_area` = 10 in² [GEN Chapter 5, p. 5-22] n — مثال الكتاب: مساحة سطح الكتلة
+- `ex.press_result` = 10 psi [GEN Chapter 5, p. 5-22] n — مثال الكتاب: القوة مقسومة على المساحة
+- `ex.bottle_p1` = 750 psi [GEN Chapter 5, p. 5-25] n — مثال الكتاب: ضغط مقاس قبل التسخين
+- `ex.bottle_t1` = 70 °F [GEN Chapter 5, p. 5-25] n — مثال الكتاب: الحرارة الأولى
+- `ex.bottle_p2` = 851 psi [GEN Chapter 5, p. 5-25] n — مثال الكتاب: ضغط مقاس بعد التسخين
+- `ex.bottle_t2` = 140 °F [GEN Chapter 5, p. 5-25] n — مثال الكتاب: الحرارة الثانية
+- `ex.spin_weight` = 10 lb [GEN Chapter 5, p. 5-17] n — مثال الكتاب: وزن يدور على دائرة
+- `ex.spin_radius` = 3 ft [GEN Chapter 5, p. 5-17] n — مثال الكتاب: نصف قطر الدائرة
+- `ex.spin_speed` = 500 ft/s [GEN Chapter 5, p. 5-17] n — مثال الكتاب: السرعة على الدائرة
+- `ex.spin_force` = 25880 lb [GEN Chapter 5, p. 5-18] n — مثال الكتاب: القوة الناتجة
+- `ex.bolt_shank` = 3 1/8 in [GEN Chapter 3, p. 3-4] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول ساق البرغي.
+- `ex.bolt_thread` = 1 5/16 in [GEN Chapter 3, p. 3-4] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول الجزء المسنَّن.
+- `ex.bolt_grip` = 1 13/16 in [GEN Chapter 3, p. 3-4] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول القبضة الناتج.
+- `ex.hex_head` = 0.3123 in [GEN Chapter 3, p. 3-7] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض رأس البرغي السداسي.
+- `ex.hex_socket` = 5/16 in [GEN Chapter 3, p. 3-7] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مقاس المفتاح الصندوقي المناسب.
+- `ex.actuator_shaft` = 2.1938 in [GEN Chapter 3, p. 3-6] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. قطر عمود قبل التقريب.
+- `ex.actuator_shaft_round` = 2.2 in [GEN Chapter 3, p. 3-6] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر نفسه بعد التقريب إلى أقرب عُشر.
+- `ex.trip_short` = 300 SM [GEN Chapter 3, p. 3-8] n — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المعروفة (الكتاب يقول miles).
+- `ex.trip_short_fuel` = 24 gal [GEN Chapter 3, p. 3-8] n — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. وقود الرحلة المعروفة.
+- `ex.trip_long` = 750 SM [GEN Chapter 3, p. 3-8] n — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. مسافة الرحلة المطلوبة (الكتاب يقول miles).
+- `ex.trip_long_fuel` = 60 gal [GEN Chapter 3, p. 3-10] n — رقم مثال حسابي في كتاب الفني العام، وليس من أداء سيسنا 172S. الوقود المطلوب، وهو جواب المثال.
+- `ex.panel_length` = 24 in [GEN Chapter 3, p. 3-18] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. طول لوح الأرضية.
+- `ex.panel_width` = 12 in [GEN Chapter 3, p. 3-18] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. عرض لوح الأرضية.
+- `ex.panel_area` = 288 sq in [GEN Chapter 3, p. 3-18] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. مساحة اللوح الناتجة.
+- `ex.bore` = 5.5 in [GEN Chapter 3, p. 3-22] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. القطر الداخلي للأسطوانة.
+- `ex.stroke` = 5.4 in [GEN Chapter 3, p. 3-22] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. شوط المكبس.
+- `ex.disp_cylinder` = 128.29 cu in [GEN Chapter 3, p. 3-22] n — رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. إزاحة أسطوانة واحدة.
+- `conv.imperial_gallon` = 4.546 L [IM Section 1, p. 1-21, Figure 1-6 (sheet 1)] n — الغالون الإمبراطوري باللتر: عنوان الجدول والجدول نفسه. عنوان الصفحة 1-22 يطبع رقماً آخر يخالف الجدول، وهو خطأ مطبعي.
+- `conv.half_inch_mm` = 12.7 mm [GEN Chapter 3, p. 3-9, Figure 3-6] n — نصف الإنش بالمليمتر في جدول الكسور والأعداد العشرية والمليمترات.
+- `mic.numeral` = 0.100 in [GEN Chapter 11, p. 11-22] n — قيمة الرقم الواحد على جلبة الميكرومتر الخارجي: عُشر الإنش.
+- `mic.turn` = 0.025 in [GEN Chapter 11, p. 11-22, 11-23] n — تقدّم عمود القياس في لفة كاملة للكشتبان، من لولب فيه أربعون سناً في الإنش.
+- `mic.thimble_div` = 0.001 in [GEN Chapter 11, p. 11-22] n — قيمة القسم الواحد على حافة الكشتبان المقسومة إلى 25 جزءاً.
+- `mic.vernier_div` = 0.0001 in [GEN Chapter 11, p. 11-23] n — قيمة قسم الورنية على ميكرومتر ذي ورنية.
 - `reg.pax_currency_days` = 90 days [CFR61 61.57(a)] n — المدة السابقة التي تُعدّ فيها الإقلاعات والهبوطات لحداثة حمل الركاب؛ من الذاكرة: تحقق في eCFR
 - `reg.pax_currency_landings` = 3  [CFR61 61.57(a)(b)] n — عدد الإقلاعات والهبوطات المطلوبة لحداثة حمل الركاب نهاراً، والعدد نفسه ليلاً حتى التوقف الكامل؛ من الذاكرة: تحقق في eCFR
-- `reg.night_currency_offset` = 1 hr [CFR61 61.57(b)] n — الفترة الليلية لحداثة الركاب تبدأ بعد غروب الشمس بهذه المدة وتنتهي قبل شروقها بالمدة نفسها؛ من الذاكرة: تحقق في eCFR
-- `reg.alcohol_hours` = 8 hr [AIM 8-1-1; 14 CFR 91.17(a)] n — أقل مدة بين آخر مشروب كحولي وأداء مهام الطاقم؛ من الذاكرة: تحقق في AIM وeCFR
-- `reg.alcohol_bac` = 0.04 % [AIM 8-1-1; 14 CFR 91.17(a)] n — تركيز الكحول في الدم الذي يُمنع عنده أداء مهام الطاقم (يبلغه أو يزيد)؛ من الذاكرة: تحقق في AIM وeCFR
-- `reg.elt_inspection_months` = 12 calendar months [PHAK Chapter 9 (verify); 14 CFR 91.207(d)] n — المدة التي يجب أن يقع فيها آخر فحص لجهاز ELT؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9
-- `reg.transponder_months` = 24 calendar months [PHAK Chapter 9 (verify); 14 CFR 91.413] n — المدة التي يجب أن يقع فيها آخر اختبار وفحص للترانسبوندر؛ من الذاكرة: تحقق في eCFR، ولم يُتحقق من ورود القيمة في PHAK الفصل 9
-- `airspace.class_a_floor` = 18000 ft MSL [AIM 3-2-2] n — الحد الأدنى للفئة A في نموذج FAA؛ من الذاكرة: تحقق في AIM و14 CFR 71
-- `airspace.class_a_ceiling` = FL600  [AIM 3-2-2] n — الحد الأعلى للفئة A في نموذج FAA (مستوى طيران)؛ من الذاكرة: تحقق في AIM
-- `airspace.class_b_ceiling_typical` = 10000 ft MSL [AIM 3-2-3] n — الحد الأعلى المعتاد للفئة B، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
-- `airspace.class_c_ceiling_typical` = 4000 ft above airport elevation [AIM 3-2-4] n — الحد الأعلى المعتاد للفئة C، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
-- `airspace.class_d_ceiling_typical` = 2500 ft above airport elevation [AIM 3-2-5] n — الحد الأعلى المعتاد للفئة D، مقيساً فوق ارتفاع المطار (لا فوق الأرض تحت الطائرة) ومرسوماً على الخريطة بقيمة MSL، ويختلف من مطار لآخر؛ من الذاكرة: تحقق في AIM
-- `airspace.class_e_floor_common` = 700 / 1,200 ft AGL [AIM 3-2-6] n — الحدان الأدنيان الشائعان للفئة E حين لا تبدأ من السطح؛ من الذاكرة: تحقق في AIM
-- `airspace.mode_c_veil` = 30 NM [AIM 3-2-3; 14 CFR 91.215] n — نصف قطر الدائرة حول المطار الرئيسي للفئة B التي يلزم فيها ترانسبوندر يرسل الارتفاع؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.vis_basic` = 3 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا الأساسية للطيران بالرؤية (الفئات B وC وD وE تحت الارتفاع العالي، والفئة G ليلاً)؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.cloud_below` = 500 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى تحت السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.cloud_above` = 1000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى فوق السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.cloud_horizontal` = 2000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأفقي الأدنى عن السحب في الحد الأساسي؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.high_altitude` = 10000 ft MSL [AIM 3-1-4; 14 CFR 91.155] n — الارتفاع الذي تبدأ عنده حدود الارتفاع العالي في الفئتين E وG؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.vis_high` = 5 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.high_cloud_vertical` = 1000 ft [AIM 3-1-4; 14 CFR 91.155] n — البعد الأدنى تحت السحب وفوقها في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.high_cloud_horizontal` = 1 SM [AIM 3-1-4; 14 CFR 91.155] n — البعد الأفقي الأدنى عن السحب في الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.class_g_low` = 1200 ft AGL [AIM 3-1-4; 14 CFR 91.155] n — الارتفاع فوق السطح الذي يفصل حدود الفئة G المنخفضة عما فوقها؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.class_g_day_vis` = 1 SM [AIM 3-1-4; 14 CFR 91.155] n — الرؤية الدنيا نهاراً في الفئة G تحت الارتفاع العالي؛ من الذاكرة: تحقق في AIM وeCFR
-- `vfr.ceiling_surface_area` = 1000 ft [CFR91 91.155(c)] n — السقف الذي إن كان أدنى منه فلا يجوز أي طيران بالرؤية تحت السقف داخل المنطقة السطحية للمجال المراقب، ومنه العبور (أما شرط الإقلاع والهبوط ودخول الدائرة فهو الرؤية الأرضية في 91.155(d))؛ من الذاكرة: تحقق في eCFR
-- `vfr.special_vfr_vis` = 1 SM [AIM 4-4-6; 14 CFR 91.157] n — الرؤية الدنيا للطيران بالرؤية الخاص؛ من الذاكرة: تحقق في AIM وeCFR
 - `msa.congested_height` = 1000 ft [CFR91 91.119(b)] n — الارتفاع الأدنى فوق أعلى عائق فوق المناطق المأهولة المكتظة؛ من الذاكرة: تحقق في eCFR
 - `msa.congested_radius` = 2000 ft [CFR91 91.119(b)] n — نصف قطر الدائرة الأفقية حول الطائرة التي يُقاس فيها أعلى عائق فوق المناطق المكتظة؛ من الذاكرة: تحقق في eCFR
 - `msa.other_height` = 500 ft [CFR91 91.119(c)] n — الارتفاع الأدنى فوق السطح خارج المناطق المكتظة؛ من الذاكرة: تحقق في eCFR
-- `msa.sparse_distance` = 500 ft [CFR91 91.119(c)] n — أقل مسافة عن أي شخص أو سفينة أو مركبة أو منشأة فوق المياه المفتوحة والمناطق قليلة السكان؛ من الذاكرة: تحقق في eCFR
-- `phak.bank_60` = 60 ° [PHAK Chapter 5] n — ميلان مرجعي لانعطاف أفقي متناسق في منحنى معامل الحمل
-- `phak.lf_bank_60` = 2 g [PHAK Chapter 5] n — معامل الحمل في انعطاف أفقي متناسق عند الميلان phak.bank_60 (يساوي 1 مقسوماً على جيب تمام الميلان)
-- `weight.va_table_mid` = 2200 lb [IM Section 2] n — الوزن المقابل لقيمة speed.va_2200 في جدول سرعة المناورة
-- `weight.va_table_low` = 1900 lb [IM Section 2] n — الوزن المقابل لقيمة speed.va_1900 في جدول سرعة المناورة
 - `reg.vfr_reserve_day` = 30 min [CFR91 91.151(a)(1)] n — احتياطي الوقود الأدنى للطيران بالرؤية نهاراً في طائرة ذات جناح ثابت، بسرعة الطيران المستوي العادية بعد الوصول إلى أول نقطة هبوط مقصودة؛ من الذاكرة: تحقق في eCFR
 - `reg.vfr_reserve_night` = 45 min [CFR91 91.151(a)(2)] n — احتياطي الوقود الأدنى للطيران بالرؤية ليلاً في طائرة ذات جناح ثابت، بسرعة الطيران المستوي العادية؛ من الذاكرة: تحقق في eCFR
-- `isa.sl_temp_c` = 15 °C [PHAK Chapter 4 / Chapter 12 (verify)] n — حرارة الجو القياسي عند مستوى البحر؛ من الذاكرة: تحقق في PHAK
 - `isa.sl_press_inhg` = 29.92 inHg [PHAK Chapter 4 / Chapter 12 (verify)] n — ضغط الجو القياسي عند مستوى البحر بوحدة الإنش زئبق؛ من الذاكرة: تحقق في PHAK
-- `isa.sl_press_hpa` = 1013.2 hPa [PHAK Chapter 4 / Chapter 12 (verify)] n — ضغط الجو القياسي عند مستوى البحر بالهكتوباسكال (يساوي الملليبار)؛ من الذاكرة: تحقق في PHAK
-- `isa.temp_lapse` = 2 °C per 1,000 ft [PHAK Chapter 4 / Chapter 12 (verify)] n — معدل انخفاض الحرارة مع الارتفاع في الجو القياسي (تقريبي، حتى التروبوبوز)؛ من الذاكرة: تحقق في PHAK
-- `isa.press_lapse` = 1 inHg per 1,000 ft [PHAK Chapter 4 / Chapter 12 (verify)] n — معدل انخفاض الضغط مع الارتفاع في الطبقات المنخفضة (تقريبي)؛ من الذاكرة: تحقق في PHAK
-- `wx.ts_avoid_distance` = 20 NM [AIM Chapter 7, Section 1 (thunderstorm flying; verify paragraph)] n — أقل مسافة يوصى بالابتعاد بها عن عاصفة رعدية توصف بأنها شديدة أو ذات صدى راداري قوي؛ من الذاكرة: تحقق في AIM وAWH
-- `chart.sectional_scale` = 1:500,000  [CUG Sectional aeronautical charts (verify)] n — مقياس الخريطة الجوية القطاعية في نموذج FAA؛ من الذاكرة: تحقق في Chart User's Guide
-- `chart.sectional_cycle_days` = 56 days [CUG Chart update schedule (verify)] n — دورة استبدال طبعات الخرائط القطاعية في نموذج FAA؛ من الذاكرة: تحقق في Chart User's Guide أو جدول نشر خرائط FAA
-- `nav.vor_freq_band` = 108.00–117.95 MHz [AIM Chapter 1, Section 1, 1-1-3 (verify)] n — نطاق الترددات الذي تعمل فيه محطات VOR؛ من الذاكرة: تحقق في AIM
 - `nav.vor_cdi_full_scale` = 10 ° [PHAK Chapter 16, VOR navigation (verify)] n — نحو؛ الانحراف عن المسار المختار الذي يقابل انحراف إبرة VOR إلى حافة المؤشر؛ بعض المراجع تذكر مدى قريباً من هذه القيمة. من الذاكرة: تحقق في PHAK وIFH
-- `gps.min_sats_3d` = 4  [PHAK Chapter 16, GPS (verify)] n — أقل عدد من الأقمار الصناعية يحتاجه جهاز الاستقبال لتحديد الموقع في ثلاثة أبعاد مع الوقت؛ من الذاكرة: تحقق في PHAK وAIM
 - `nav.gps_cdi_enroute` = 2.0 NM [IFH Chapter 9, GPS CDI scaling (verify); CRG / NXi Pilot's Guide (CDI scaling, flight phase)] n — الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية في مرحلة الطيران بين المطارات، لأجهزة الاستقبال التي تدعم WAAS مثل G1000 NXi؛ الأجهزة الأقدم دون WAAS تستعمل مقياساً أوسع بين المطارات؛ من الذاكرة: تحقق في IFH وAIM وCRG
-- `nav.gps_cdi_terminal` = 1.0 NM [IFH Chapter 9, GPS CDI scaling (verify)] n — الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية قرب مطاري المغادرة والوصول؛ من الذاكرة: تحقق في IFH وAIM وCRG
-- `vfr.cruise_alt_min_agl` = 3000 ft AGL [CFR91 91.159] n — الارتفاع فوق السطح الذي تبدأ فوقه قاعدة ارتفاعات الطيران المستوي بالرؤية (تحت 18,000 ft MSL)؛ من الذاكرة: تحقق في eCFR
-- `vfr.cruise_alt_offset` = 500 ft [CFR91 91.159(a)(1)–(2)] n — المقدار الذي يضاف إلى الآلاف الفردية (المسار المغناطيسي في النصف الشرقي) أو الزوجية (النصف الغربي) في قاعدة ارتفاعات الطيران المستوي بالرؤية؛ من الذاكرة: تحقق في eCFR
-- `flightplan.sar_after_eta` = 30 min [AIM Chapter 5, Section 1 and Chapter 6, Section 2 (VFR flight plans; search and rescue) (verify)] n — المدة بعد الوقت المقدر للوصول التي تبدأ بعدها إجراءات البحث إن لم تُغلق خطة الطيران بالرؤية؛ من الذاكرة: تحقق في AIM
-- `com.emergency_vhf` = 121.5 MHz [AIM Chapter 6, Section 3 (distress and urgency communications) (verify)] n — تردد الطوارئ الصوتي في نطاق VHF الذي تراقبه محطات المراقبة الجوية ومحطات خدمات الطيران؛ من الذاكرة: تحقق في AIM
-- `xpdr.emergency_code` = 7700  [AIM Chapter 4, Section 1 (transponder operation) and Chapter 6, Section 2 (emergency operation) (verify)] n — رمز المرسل المجيب للطوارئ؛ يُختار إن لم يكن الطيار على رمز مخصص من المراقبة الجوية. من الذاكرة: تحقق في AIM
-- `xpdr.vfr_code` = 1200  [AIM Chapter 4, Section 1 (transponder operation: VFR code) (verify)] n — رمز المرسل المجيب للطيران بالرؤية في الولايات المتحدة حين لا يخصص المراقب رمزاً آخر؛ دول أخرى قد تستعمل رمزاً مختلفاً. من الذاكرة: تحقق في AIM
-- `pcl.clicks_high` = 7  [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لتشغيل الإنارة التي يتحكم بها الطيار بأعلى شدة متاحة؛ من الذاكرة: تحقق في AIM ودليل المطار
-- `pcl.clicks_medium` = 5  [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لشدة متوسطة أو أدنى؛ من الذاكرة: تحقق في AIM
-- `pcl.clicks_low` = 3  [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — عدد مرات الضغط على مفتاح الإرسال خلال المهلة pcl.click_window لأدنى شدة متاحة؛ من الذاكرة: تحقق في AIM
-- `pcl.click_window` = 5 s [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — المهلة التي يجب أن تقع خلالها ضغطات مفتاح الإرسال لتشغيل الإنارة التي يتحكم بها الطيار؛ من الذاكرة: تحقق في AIM
-- `pcl.on_duration` = 15 min [AIM Chapter 2, Section 1 (Pilot Control of Airport Lighting) (verify paragraph)] n — المدة التي تبقى فيها الإنارة مضاءة بعد آخر تشغيل من الجو؛ من الذاكرة: تحقق في AIM
-- `pattern.altitude_typical` = 1000 ft AGL [AIM Chapter 4, Section 3, paragraph 4-3-3 Traffic Patterns (propeller-driven aircraft); AIM edition with the changes effective July 9, 2026] n — ارتفاع دخول دائرة المطار الموصى به للطائرات ذات المراوح ما لم يُنشر للمطار ارتفاع آخر في دليل المطارات؛ قرأه بحث D1 في AIM 4-3-3 (docs/factcheck/flight-facts.md)، وينتظر مراجعة بشرية
-- `pattern.entry_angle` = 45 ° [AIM Chapter 4, Section 3 (Traffic Patterns, figure of the standard pattern) (verify)] n — زاوية الدخول المعتادة إلى الضلع الموازي عند منتصفه وعلى ارتفاع الدائرة؛ من الذاكرة: تحقق في AIM وAFH الفصل 8
-- `pattern.exit_angle` = 45 ° [AIM Chapter 4, Section 3 (Traffic Patterns, figure of the standard pattern) (verify)] n — زاوية الانعطاف للخروج من الدائرة بعد تجاوز نهاية المدرج وبلوغ ارتفاع الدائرة، نحو جهة انعطاف الدائرة؛ من الذاكرة: تحقق في AIM
-- `pattern.crosswind_turn_within` = 300 ft [AIM Chapter 4, Section 3 (Traffic Patterns, figure of the standard pattern) (verify)] n — الفرق عن ارتفاع الدائرة الذي يبدأ عنده الانعطاف إلى الضلع المستعرض، بعد تجاوز نهاية المدرج، لمن يبقى في الدائرة؛ من الذاكرة: تحقق في AIM
 - `pattern.downwind_offset` = 0.5–1 SM [AFH Chapter 8 (Airport traffic patterns: downwind leg) (verify)] n — نحو؛ بُعد الضلع الموازي عن المدرج كما يصفه AFH (يذكر الميل دون تحديد نوعه)؛ من الذاكرة: تحقق في AFH
-- `xpdr.lost_comm_code` = 7600  [AIM Chapter 6, Section 4 (Two-way Radio Communications Failure: transponder operation) (verify)] n — رمز المرسل المجيب عند فقد الاتصال اللاسلكي الثنائي؛ من الذاكرة: تحقق في AIM وفي تعليمات السلطة المحلية
-- `wake.low_approach_interval` = 2 min [AIM Chapter 7, Section 4 (Wake Turbulence: vortex avoidance procedures) (verify section and paragraph)] n — أقل فاصل زمني يوصي به AIM قبل الإقلاع أو الهبوط بعد اقتراب منخفض أو اقتراب ضائع أو لمس وإقلاع لطائرة كبيرة على المدرج نفسه؛ من الذاكرة: تحقق في AIM
-- `scan.eye_movement_max` = 10 ° [AIM Chapter 8, Section 1 (Vision in Flight: scanning technique) (verify paragraph)] n — أقصى مقدار لكل حركة عين في المسح البصري المنظم، لتنتقل الرؤية من قطاع صغير إلى الذي يليه؛ من الذاكرة: تحقق في AIM وPHAK الفصل 14
-- `scan.dwell_min` = 1 s [AIM Chapter 8, Section 1 (Vision in Flight: scanning technique) (verify paragraph)] n — أقل مدة يتوقف فيها النظر على كل قطاع في المسح البصري حتى تلتقط العين الأجسام الصغيرة؛ من الذاكرة: تحقق في AIM وPHAK الفصل 14
-- `speed.rotate_normal` = 55 KIAS [IM Section 4 (Normal takeoff checklist) (verify)] n — سرعة رفع العجلة الأمامية في الإقلاع العادي (قلابات من صفر حتى 10°)؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط
-- `speed.takeoff_climb` = 70–80 KIAS [IM Section 4 (Normal takeoff checklist) (verify)] n — سرعة الصعود بعد الإقلاع العادي حتى ارتفاع آمن (غير سرعة الصعود في الطريق speed.climb_normal)؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط
-- `speed.flap_retract_short_to` = 60 KIAS [IM Section 4 (Short field takeoff checklist) (verify)] n — السرعة التي تُسحب بعدها القلابات ببطء في الإقلاع من مدرج قصير، بعد تجاوز العوائق؛ من الذاكرة: تحقق في IM Section 4 وفي POH طائرات NXi؛ للتدريب فقط
-- `acs.steep_turn_bank` = 45 ° [ACS Area V, Task A (Steep Turns), skills (verify)] n — زاوية الميلان التقريبية المطلوبة في الانعطاف الحاد (دورة كاملة) في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.steep_turn_bank_tol` = ±5 ° [ACS Area V, Task A (Steep Turns), skills (verify)] n — التفاوت المسموح حول زاوية الميلان acs.steep_turn_bank في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.altitude_tol` = ±100 ft [ACS Area V, Tasks A–B; Area VII, Task A (verify)] n — تفاوت الارتفاع المسموح في مهام الانعطاف الحاد ومناورات المرجع الأرضي والطيران البطيء في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.airspeed_tol` = ±10 kt [ACS Area V, Tasks A–B (verify)] n — تفاوت السرعة المسموح في الانعطاف الحاد ومناورات المرجع الأرضي في اختبار الطيار الخاص (للطيران البطيء تفاوت مختلف)؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.heading_tol` = ±10 ° [ACS Area V, Task A; Area VII, Tasks A–C (verify)] n — تفاوت الاتجاه المسموح عند الخروج من الانعطاف الحاد على اتجاه الدخول، وفي الطيران البطيء والانهيار في الطيران المستقيم، في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `phak.lf_bank_45` = 1.41 g [PHAK Chapter 5 (load factor chart) (verify)] n — نحو؛ معامل الحمل في انعطاف أفقي متناسق عند ميلان 45° (1 مقسوماً على جيب تمام الميلان)، أي عند الميلان acs.steep_turn_bank؛ محسوب، تحقق من الجدول في PHAK
-- `acs.ground_ref_alt_agl` = 600–1,000 ft AGL [ACS Area V, Task B (Ground Reference Maneuvers), skills: plan the maneuver (verify); see also AFH Chapter 7] n — مدى ارتفاع الدخول فوق الأرض في مناورات المرجع الأرضي (المسار المستطيل ومنعطفات S والدوران حول نقطة) في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C وAFH الفصل 7، مع الالتزام بالارتفاعات الدنيا الآمنة
-- `acs.slow_stall_min_agl` = 1500 ft AGL [ACS Area VII, Tasks A–C (Slow Flight, Power-Off Stalls, Power-On Stalls), skills: entry altitude (verify)] n — أدنى ارتفاع فوق الأرض يجب أن تكتمل عنده مهام الطيران البطيء والانهيار في اختبار الطيار الخاص لطائرة برية أحادية المحرك (أو توصية المصنّع إن كانت أعلى)؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.slow_flight_speed_tol` = +10/−0 kt [ACS Area VII, Task A (Maneuvering During Slow Flight), skills (verify)] n — تفاوت السرعة المسموح في الطيران البطيء في اختبار الطيار الخاص: زيادة محدودة ولا نقص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.slow_stall_bank_tol` = ±10 ° [ACS Area VII, Tasks A–C, skills (verify)] n — التفاوت المسموح حول الميلان الذي يحدده الفاحص في الطيران البطيء والانهيار أثناء الانعطاف في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.stall_max_bank` = 20 ° [ACS Area VII, Tasks B–C (Power-Off Stalls, Power-On Stalls), skills (verify)] n — أقصى ميلان يحدده الفاحص للانهيار أثناء الانعطاف في اختبار الطيار الخاص، مع التفاوت acs.slow_stall_bank_tol؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `acs.power_on_stall_min_power` = 65 % [ACS Area VII, Task C (Power-On Stalls), skills: set power (verify)] n — أدنى قدرة (نسبة من القدرة) يضبطها المتدرب حسب ما يحدده الفاحص في الانهيار مع القدرة في اختبار الطيار الخاص؛ من الذاكرة: تحقق في FAA-S-ACS-6C
-- `vision.dark_adaptation_min` = 30 min [PHAK Chapter 17 (Vision in Flight: night vision, dark adaptation) (verify); see also AFH Chapter 11] n — نحو؛ المدة التي تحتاجها العين لتتكيف كاملاً مع الظلام بعد الضوء الساطع، ويضيع التكيف في ثوانٍ عند التعرض لضوء ساطع؛ من الذاكرة: تحقق في PHAK الفصل 17 وAFH الفصل 11
-- `vision.off_center_deg` = 5–10 ° [AFH Chapter 11 (Night Operations: night vision, off-center viewing) (verify); see also PHAK Chapter 17] n — نحو؛ مقدار النظر جانباً عن مركز الجسم ليلاً حتى تقع صورته على العصيّ خارج النقطة العمياء الليلية في مركز الشبكية؛ من الذاكرة: تحقق في AFH وPHAK
-- `aeromed.night_vision_hypoxia_alt` = 5000 ft [AIM Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)] n — ارتفاع ضغط المقصورة الذي قد يبدأ عنده نقص الأكسجين في إضعاف الرؤية الليلية؛ ويشجع AIM على الأكسجين الإضافي فوقه ليلاً؛ من الذاكرة: تحقق في AIM
-- `speed.emergency_landing_noflap` = 70 KIAS [IM Section 3 (Emergency landing without engine power) (verify)] n — سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات مرفوعة؛ من الذاكرة لقائمة IM (القيمة نفسها لسرعة عطل المحرك بعد الإقلاع لكنها حالة أخرى): تحقق في IM Section 3 وفي POH طائرات NXi
-- `speed.emergency_landing_flaps` = 65 KIAS [IM Section 3 (Emergency landing without engine power) (verify)] n — سرعة الاقتراب في الهبوط الاضطراري بلا قدرة والقلابات نازلة من الموضع الأول حتى الكامل؛ من الذاكرة: تحقق في IM Section 3 وفي POH طائرات NXi
-- `glide.nm_per_1000ft` = 1.5 NM per 1,000 ft AGL [IM Section 3, Figure 3-1 Maximum Glide, page 3-14 (PDF p.67): a graph with no printed ratio; its line reaches 12,000 ft at about 18 NM (68 KIAS, propeller windmilling, flaps up, zero wind)] n — نحو؛ مسافة الانزلاق في هواء ساكن لكل ألف قدم فوق الأرض بسرعة speed.best_glide والمروحة تدور حرة والقلابات مرفوعة. قراءة لرسم الانزلاق الأقصى في IM (الشكل 3-1، بلا نسبة مطبوعة)، قرأه بحث D1 (docs/factcheck/flight-facts.md)؛ ينتظر مراجعة بشرية، والرياح تغيّره كثيراً
-- `speed.engine_fire_glide` = 100 KIAS [IM Section 3 (Engine fire in flight) (verify)] n — سرعة الانزلاق في قائمة حريق المحرك في الطيران، ويجوز زيادتها ضمن حدود السرعة إن لم ينطفئ الحريق لإيجاد سرعة لا يشتعل عندها الخليط؛ من الذاكرة: تحقق في IM Section 3 وفي POH طائرات NXi
-- `afh.emergency_descent_bank` = 30–45 ° [AFH Chapter 18 (Emergency Procedures: emergency descents) (verify); see also ACS Area IX, Task A] n — نحو؛ مدى الميلان الذي يصفه AFH في النزول السريع ليبقى معامل الحمل موجباً ويزيد معدل النزول؛ من الذاكرة: تحقق في AFH وACS، واتبع POH إن كان فيه إجراء خاص
-- `aeromed.hypoxia_significant_alt` = 12000 ft [AIM Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)] n — ارتفاع ضغط المقصورة الذي لا تظهر تحته عادة آثار مهمة لنقص الأكسجين غير الرؤية الليلية عند الطيار السليم؛ من الذاكرة: تحقق في AIM
-- `aeromed.o2_recommend_day_alt` = 10000 ft [AIM Chapter 8, Section 1, 8-1-2 (Effects of Altitude: hypoxia) (verify paragraph)] n — الارتفاع الذي يشجع AIM فوقه على استعمال الأكسجين الإضافي نهاراً لأفضل حماية (وليلاً فوق aeromed.night_vision_hypoxia_alt)؛ من الذاكرة: تحقق في AIM
-- `reg.o2_lower_alt` = 12500 ft MSL [CFR91 91.211(a)(1) (verify paragraph numbers in eCFR)] n — الارتفاع الضغطي للمقصورة الذي فوقه، حتى reg.o2_upper_alt، يجب على طاقم القيادة المطلوب استعمال الأكسجين في ما زاد على reg.o2_lower_minutes من الطيران؛ من الذاكرة: تحقق في eCFR
-- `reg.o2_lower_minutes` = 30 min [CFR91 91.211(a)(1) (verify paragraph numbers in eCFR)] n — مدة الطيران بين reg.o2_lower_alt وreg.o2_upper_alt التي يجب بعدها على طاقم القيادة المطلوب استعمال الأكسجين؛ من الذاكرة: تحقق في eCFR
-- `reg.o2_upper_alt` = 14000 ft MSL [CFR91 91.211(a)(1)–(2) (verify paragraph numbers in eCFR)] n — الارتفاع الضغطي للمقصورة الذي فوقه يجب على طاقم القيادة المطلوب استعمال الأكسجين طوال الوقت؛ من الذاكرة: تحقق في eCFR
-- `reg.o2_pax_alt` = 15000 ft MSL [CFR91 91.211(a)(3) (verify paragraph numbers in eCFR)] n — الارتفاع الضغطي للمقصورة الذي فوقه يجب تزويد كل راكب بالأكسجين (لا إلزامه باستعماله)؛ من الذاكرة: تحقق في eCFR
-- `perf.speed_max_sl` = 126 kt [IM Introduction, Performance – Specifications, page ii (PDF p.3); note on page iii/iv (PDF p.4)] n — أعلى سرعة بالطيران الأفقي عند سطح البحر. الصفحة تكتب «عقدة» بلا نوع، ولا شيء بالدليل يحدد نوعها (جدول الكروز بالقسم 5 يبدأ من 2000 ft). عند سطح البحر بجو قياسي السرعة الحقيقية والمعايرة متقاربتان، فالنموذج يعاملها تقريباً كـKTAS ≈ KCAS، والتحويل إلى المؤشرة من جدول معايرة السرعة (asi.kcas_flaps0_*). الشروط: 2550 lb وجو قياسي، وسرعات هذه الصفحة لطائرة عليها أغطية العجلات (تزيدها نحو 2 kt)
-- `perf.cruise_ktas` = 124 kt [IM Introduction, Performance – Specifications, page ii (PDF p.3) gives the value; Section 5, Figure 5-8 sheet 2, page 5-20 (PDF p.133) supports the KTAS reading only: it has no 8500 ft or 75% row, and the nearby standard-temperature rows (8000 ft / 2700 RPM: 77%, 124 KTAS; 10,000 ft / 2700 RPM: 72%, 123 KTAS) bracket it] n — سرعة الكروز الحقيقية عند قدرة 75% على ارتفاع 8500 ft، 2550 lb، جو قياسي، بأغطية العجلات. الدليل ينصح ألا تزيد قدرة الكروز على 75% (القسم 4، الكروز، صفحة 4-16)
-- `perf.range` = 518 NM [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المدى عند قدرة 75% على 8500 ft بالوقود الصالح 53 gal وخليط فقير موصى به، مع احتساب وقود التشغيل والدرج والإقلاع والصعود واحتياط 45 دقيقة. 2550 lb، جو قياسي، بلا ريح؛ أغطية العجلات تغيّر المدى قليلاً
-- `perf.endurance` = 4.26 hr [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مدة الطيران بنفس شروط perf.range: قدرة 75% على 8500 ft، 53 gal صالحة، احتياط 45 دقيقة
-- `perf.range_45pct` = 638 NM [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المدى عند قدرة 45% على 10,000 ft بنفس الشروط: 53 gal صالحة، خليط فقير موصى به، احتياط 45 دقيقة
-- `perf.endurance_45pct` = 6.72 hr [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مدة الطيران عند قدرة 45% على 10,000 ft بنفس شروط perf.range_45pct
-- `perf.roc_sl` = 730 ft/min [IM Introduction, Performance – Specifications, page ii (PDF p.3); Section 5, Figure 5-7 Time, Fuel and Distance to Climb, S.L. row, page 5-18 (PDF p.131)] n — معدل الصعود عند سطح البحر: 2550 lb، القلابات مرفوعة، خانق كامل، حرارة قياسية، سرعة صعود 74 KIAS (جدول الشكل 5-7). جدول أقصى معدل صعود (الشكل 5-6، صفحة 5-17) يعطي قيماً تتغير مع الحرارة
-- `perf.service_ceiling` = 14000 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — السقف العملي عند 2550 lb وجو قياسي
-- `perf.to_ground_roll` = 960 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مسافة الدحرجة على الأرض عند الإقلاع: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الصفحة لا تذكر الطريقة ولا زاوية القلابات؛ الرقم يقع بين قيم جدول الإقلاع القصير (الشكل 5-5، قلابات 10°) عند سطح البحر بين 10 و20 °C
-- `perf.to_50ft` = 1630 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المسافة الكلية للإقلاع حتى تجاوز عائق ارتفاعه 50 ft، بنفس شروط perf.to_ground_roll
-- `perf.ldg_ground_roll` = 575 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — مسافة الدحرجة بعد الهبوط: 2550 lb، جو قياسي، مدرج مستوٍ صلب جاف، بلا ريح. الرقم يقع بين قيم جدول الهبوط القصير (الشكل 5-11: قلابات 30°، بلا قدرة، أقصى فرملة، 61 KIAS عند 50 ft) عند سطح البحر
-- `perf.ldg_50ft` = 1335 ft [IM Introduction, Performance – Specifications, page ii (PDF p.3)] n — المسافة الكلية للهبوط من فوق عائق ارتفاعه 50 ft، بنفس شروط perf.ldg_ground_roll
-- `weight.empty_standard` = 1663 lb [IM Section 1, Standard Airplane Weights, page 1-7 (PDF p.16); also page ii; definition page 1-11 (PDF p.20)] n — الوزن الفارغ القياسي: طائرة قياسية مع الوقود غير الصالح والسوائل التشغيلية وزيت المحرك كاملاً (تعريف القسم 1)
-- `weight.useful_load` = 895 lb [IM Section 1, Standard Airplane Weights, page 1-7 (PDF p.16); also page ii; definition page 1-11 (PDF p.20)] n — أقصى حمولة نافعة بالفئة العادية (Normal). الحمولة النافعة = وزن الساحة ناقص الوزن الفارغ الأساسي. الفئة Utility رقمها أقل (545 lb بنفس الصفحة)
-- `dim.wingspan` = 36'-1" ft-in [IM Section 1, Figure 1-1 Three View, sheet 1 (front view), page 1-2 (PDF p.11); Note 1 on sheet 2, page 1-3 (PDF p.12)] n — باع الجناحين كما يكتبه الرسم: 36 قدماً وإنش واحد (= 433 in)، مقيس مع أضواء الوميض (strobe) على طرفي الجناحين. لا يلغي dim.c172_span (W172)
-- `dim.length` = 27'-2" ft-in [IM Section 1, Figure 1-1 Three View, sheet 2 (side view), page 1-3 (PDF p.12)] n — الطول الكلي من الرسم الجانبي: 27 قدماً و2 إنش (= 326 in)، بوضع الوقوف العادي على الأرض
-- `dim.height` = 8'-11" ft-in [IM Section 1, Figure 1-1 Three View, sheet 2 (side view) and Note 6, page 1-3 (PDF p.12)] n — أقصى ارتفاع من الرسم الجانبي: 8 أقدام و11 إنش (= 107 in). وضع الوقوف العادي: يظهر من ممتص الصدمات الأمامي نحو 2 in والجناحان مستويان (ملاحظة 6). يخص سطر «الارتفاع غير معروض» بقسم سيسنا 172 في TODO-VERIFY
-- `dim.htail_span` = 11'-4" ft-in [IM Section 1, Figure 1-1 Three View, sheet 1 (top view), page 1-2 (PDF p.11)] n — باع الذيل الأفقي من المنظر العلوي: 11 قدماً و4 إنش (= 136 in)
-- `dim.wing_area` = 174 sq ft [IM Section 1, Figure 1-1 Three View, sheet 2, Note 4, page 1-3 (PDF p.12)] n — مساحة الجناح (ملاحظة 4 بالرسم). للمقارنة: الوزن الأقصى 2550 lb ÷ تحميل الجناح 14.7 lb/sq ft يعطي نحو 173.5
-- `dim.wheelbase` = 65 in [IM Section 1, Figure 1-1 Three View, sheet 2, Note 2, page 1-3 (PDF p.12)] n — قاعدة العجلات: المسافة الطولية بين العجلة الأمامية والعجلتين الرئيسيتين (ملاحظة 2). المسافة العرضية بين العجلتين الرئيسيتين لا يذكرها الرسم
-- `dim.prop_ground_clearance` = 11.25 in [IM Section 1, Figure 1-1 Three View, sheet 2, Note 3, page 1-3 (PDF p.12)] n — خلوص المروحة عن الأرض بوضع الوقوف العادي؛ الرسم يكتبه 11 وربع إنش (ملاحظة 3)
-- `cg.range_fwd_mtow` = 41 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, page 2-7 (PDF p.44)] n — الحد الأمامي لمركز الثقل عند 2550 lb بالفئة العادية، مقيس خلف نقطة الإسناد cg.datum. يتغير بخط مستقيم ابتداءً من cg.range_fwd_1950
-- `cg.range_fwd_1950` = 35 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, page 2-7 (PDF p.44)] n — الحد الأمامي لمركز الثقل عند 1950 lb أو أقل بالفئة العادية، ومنه يتغير بخط مستقيم حتى cg.range_fwd_mtow عند 2550 lb
-- `cg.range_aft` = 47.3 in aft of datum [IM Section 2, Center of Gravity Limits, Normal Category, page 2-7 (PDF p.44)] n — الحد الخلفي لمركز الثقل بالفئة العادية لكل الأوزان. الفئة Utility حدها الخلفي أقرب (صفحة 2-8)
-- `cg.datum` = أسفل الوجه الأمامي للجدار الناري (firewall)  [IM Section 2, Center of Gravity Limits, pages 2-7 and 2-8 (PDF pp.44–45)] n — نقطة الإسناد التي تُقاس منها مواضع مركز الثقل في القسم 2. القيمة مكتوبة بكلماتنا لأن المصدر وثيقة الصانع
-- `flaps.takeoff_normal` = 0–10 ° [IM Section 4, Normal Takeoff checklist, page 4-15 (PDF p.92); Wing Flap Settings, page 4-25 (PDF p.102)] n — مدى القلابات للإقلاع العادي في IM 2004. تنبيه: نسخة NAV III (2006، صفحة 4-19) تذكر المدى نفسه وتفضّل 10°؛ المراجع يحدد أي نسخة يتبعها المحاكي
-- `flaps.takeoff_max` = 10 ° [IM Section 4, Wing Flap Settings, page 4-25 (PDF p.102)] n — أكبر زاوية قلابات معتمدة للإقلاع؛ ما فوقها غير معتمد. نفس الفقرة: قلابات 10° تقلل مسافة الإقلاع بنحو 10 بالمئة
-- `engine.idle_rpm` = 600 RPM [IM Section 4, Before Takeoff – Warm Up, page 4-23 (PDF p.100)] n — دوران الخمول التقريبي كما يرد بجملة وصفية عن تسخين المحرك قبل الإقلاع، وليس حداً. للحركة على الأرض بعد إفقار الخليط ينصح الدليل بدوران أعلى (صفحة 4-21)
-- `speed.vs_kias_flaps0` = 48 KIAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المؤشرة، القلابات مرفوعة: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي
-- `speed.vs_kcas_flaps0` = 53 KCAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المعايرة، القلابات مرفوعة، بنفس شروط speed.vs_kias_flaps0. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه
-- `speed.vs_kias_flaps10` = 43 KIAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المؤشرة، قلابات 10°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. عند مركز الثقل الخلفي الجدول يعطي 42
-- `speed.vs_kcas_flaps10` = 51 KCAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المعايرة، قلابات 10°، بنفس شروط speed.vs_kias_flaps10. عند مركز الثقل الخلفي الجدول يعطي 50
-- `speed.vs_kias_flaps30` = 40 KIAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المؤشرة، قلابات 30°: 2550 lb، بلا قدرة، مركز الثقل بأقصى الأمام، بلا ميلان. الجدول ينبّه أن قيم KIAS تقريبية. نفس الرقم عند مركز الثقل الخلفي
-- `speed.vs_kcas_flaps30` = 48 KCAS [IM Section 5, Figure 5-3 Stall Speeds at 2550 Pounds, most forward CG, 0° bank, page 5-12 (PDF p.125)] n — سرعة الانهيار المعايرة، قلابات 30°، بنفس شروط speed.vs_kias_flaps30. نفس الرقم عند مركز الثقل الخلفي؛ صفحة ii تذكر الرقم نفسه
-- `stall.recovery_alt_loss_max` = 230 ft [IM Section 5, Figure 5-3 Stall Speeds, note 1, page 5-12 (PDF p.125)] n — أكثر ما قد تفقده الطائرة من ارتفاع أثناء الخروج من الانهيار (ملاحظة جدول الانهيار بلا قدرة عند 2550 lb)
-- `asi.kcas_flaps0_50` = 56 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 50 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_60` = 62 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 60 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_70` = 70 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 70 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_80` = 78 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 80 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_90` = 87 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 90 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_100` = 97 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 100 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_110` = 107 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 110 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_120` = 117 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 120 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_130` = 127 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 130 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_140` = 137 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 140 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_150` = 147 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 150 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps0_160` = 157 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps up row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 160 KIAS، القلابات مرفوعة، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_40` = 51 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_50` = 57 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_60` = 63 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_70` = 71 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_80` = 80 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_90` = 89 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 90 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_100` = 99 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 100 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps10_110` = 109 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 10° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 110 KIAS، قلابات 10°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف
-- `asi.kcas_flaps30_40` = 50 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 40 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps30_50` = 56 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 50 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps30_60` = 63 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 60 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps30_70` = 72 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 70 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps30_80` = 81 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 80 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول
-- `asi.kcas_flaps30_85` = 86 KCAS [IM Section 5, Figure 5-1 Airspeed Calibration (sheet 1), normal static source, flaps 30° row, page 5-9 (PDF p.122)] n — السرعة المعايرة المقابلة لقراءة 85 KIAS، قلابات 30°، مصدر الضغط الساكن العادي، بقدرة الطيران الأفقي أو أقصى قدرة بالنزول؛ آخر خانة بالصف
-- `perf.cruise_8000_2700_pct_bhp` = 77 % [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 8000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — نسبة قدرة المحرك عند 8000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به. أعلى من 75% التي ينصح الدليل ألا تتجاوزها بالكروز؛ نسخة NAV III تقول إن ما فوق 75% للاستيفاء فقط
-- `perf.cruise_8000_2700_ktas` = 124 KTAS [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 8000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — السرعة الحقيقية بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
-- `perf.cruise_8000_2700_gph` = 10.4 gal/hr [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 8000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — استهلاك الوقود بالساعة بنفس الصف: 8000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
-- `perf.cruise_10000_2700_pct_bhp` = 72 % [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 10,000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — نسبة قدرة المحرك عند 10,000 ft و2700 RPM وحرارة قياسية، 2550 lb، خليط فقير موصى به
-- `perf.cruise_10000_2700_ktas` = 123 KTAS [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 10,000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — السرعة الحقيقية بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
-- `perf.cruise_10000_2700_gph` = 9.8 gal/hr [IM Section 5, Figure 5-8 Cruise Performance (sheet 2), 10,000 ft / 2700 RPM row, standard temperature columns, page 5-20 (PDF p.133)] n — استهلاك الوقود بالساعة بنفس الصف: 10,000 ft، 2700 RPM، حرارة قياسية، 2550 lb، خليط فقير موصى به
-- `speed.short_liftoff_2550` = 51 KIAS [IM Section 5, Figure 5-5 Short Field Takeoff Distance at 2550 Pounds (sheet 1), page 5-14 (PDF p.127)] n — سرعة مغادرة الأرض بالإقلاع القصير: 2550 lb، قلابات 10°، خانق كامل قبل فك الفرامل، مدرج معبّد مستوٍ جاف، بلا ريح. السرعة عند 50 ft هي speed.short_takeoff_50ft، والأوزان الأقل لها سرعات أقل (الورقتان 2 و3)
-- `stall_warning.margin` = 5–10 kt [IM Section 7, Stall Warning System, page 7-46 (PDF p.213); Section 4, Stalls, page 4-30 (PDF p.107)] n — بوق التحذير الهوائي يرن قبل سرعة الانهيار بهذا الفرق، بكل أوضاع الطيران والقلابات
-- `fuel.avgas_lb_per_gal` = 6 lb/gal [PHAK Chapter 10 Weight and Balance, Weight Changes, p. 10-2; Computational Method and Figure 10-6, p. 10-7; Chapter 11, p. 11-24] n — وزن البنزين avgas لكل غالون مثل ما يذكره PHAK ويستعمله بأمثلة الوزن والتوازن؛ رقم عام للتخطيط، مو خاص بسيسنا
-- `phak.prop_efficiency_range` = 50–87 % [PHAK Chapter 5 Aerodynamics of Flight, Basic Propeller Principles, pp. 5-29–5-30] n — كفاءة المروحة = القدرة الدافعة (THP) ÷ قدرة المحرك (BHP)، وتتغير حسب انزلاق المروحة؛ مدى عام من PHAK، مو رقم مروحة 172S. نفس الصفحة: كفاءة المروحة الثابتة الخطوة واطئة جداً والطائرة واقفة أو ببداية الدحرجة
+- `afh.leveloff_climb_rate` = 500 ft/min [AFH Chapter 3, p. 3-20] n — مثال الكتاب لمعدل صعود عند شرح الاستواء؛ والمعدل نفسه مثال IFH للنزول، p. 7-17
+- `afh.leveloff_climb_lead` = 50 ft [AFH Chapter 3, p. 3-20] n — عُشر معدل الصعود في مثال الكتاب
+- `afh.leveloff_descent_rate` = 1000 ft/min [AFH Chapter 3, p. 3-21] n — مثال الكتاب لمعدل نزول بقدرة جزئية عند شرح الاستواء
+- `afh.leveloff_descent_lead` = 100 ft [AFH Chapter 3, p. 3-21] n — عُشر معدل النزول في مثال الكتاب
+- `ifh.leveloff_faster_lead` = 100–150 ft [IFH Chapter 7, p. 7-17] n — مبادرة الاستواء من نزول بمعدل 500 ft/min حين تكون سرعة الاستواء أعلى من سرعة النزول
+- `afh.rollout_bank` = 30 ° [AFH Chapter 3, p. 3-16] n — مثال الكتاب لزاوية الميلان عند شرح المبادرة بنصف الميلان
+- `afh.rollout_lead` = 15 ° [AFH Chapter 3, p. 3-16] n — نصف زاوية الميلان في مثال الكتاب
+- `ifh.rollout_small_bank` = 10 ° [IFH Chapter 7, p. 7-20] n — مثال الكتاب لميلان صغير في تغيير صغير للاتجاه
+- `ifh.rollout_small_lead` = 5 ° [IFH Chapter 7, p. 7-20] n — نصف زاوية الميلان في مثال الكتاب
+- `phak.wind_ex_air` = 120 kt [PHAK Chapter 16, p. 16-9] n — سرعة الطائرة في الهواء في مثال الكتاب عن أثر الريح
+- `phak.wind_ex_wind` = 20 kt [PHAK Chapter 16, p. 16-9] n — سرعة الريح في المثال نفسه
+- `phak.wind_ex_head` = 100 kt [PHAK Chapter 16, p. 16-9] n — السرعة الأرضية مع الريح الأمامية: السرعة في الهواء ناقص الريح
+- `phak.wind_ex_tail` = 140 kt [PHAK Chapter 16, p. 16-9] n — السرعة الأرضية مع الريح الخلفية: السرعة في الهواء زائد الريح
+- `perf.sf_roll_heavy` = 995 ft [IM Section 5, Figure 5-5 (Sheet 1 of 3), p. 5-14 (PDF p.127)] n — مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2550 lb، مدرج معبّد مستوٍ جاف بلا ريح، قلابات 10 درجات، تقنية المدرج القصير
+- `perf.sf_roll_light` = 705 ft [IM Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)] n — مسافة التدحرج عند مستوى البحر وحرارة 20 °C بوزن 2200 lb، بالشروط نفسها
+- `weight.sf_table_light` = 2200 lb [IM Section 5, Figure 5-5 (Sheet 3 of 3), p. 5-16 (PDF p.129)] n — أخف وزن له جدول إقلاع قصير في كتاب المعلومات
+- `im.fairings_gain` = 2 kt [IM Introduction, Performance – Specifications (Continued), NOTE, p. iii (PDF p.4)] n — زيادة تقريبية في السرعة مع الأغطية الانسيابية؛ وباقي أرقام الأداء لا تتغير معها
 - `eis.skyhawk_standard_year` = 2025  [TXTEIS] n — سنة صار فيها الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة (إعلان الصانع، تموز 2025 حسب البحث)؛ eis.standard_year (2026) لبقية الطائرات المكبسية. تحقق من الإعلان
 
 ## المصادر (id | ترخيص | عنوان). us-gov = يجوز الترجمة والتكييف؛ facts = حقائق فقط بكلماتك
@@ -949,6 +1026,85 @@
 - `weight_balance_record` | سجل الوزن والاتزان | Weight and balance record (current empty weight and CG report)
 - `adverse_loading_check` | فحص التحميل الأسوأ | Adverse-loading check (forward and aft CG extremes)
 - `ballast` | الصابورة | Ballast (permanent or temporary)
+- `mass` | الكتلة | Mass
+- `density` | الكثافة | Density
+- `specific_gravity` | الكثافة النسبية | Specific gravity
+- `hydrometer` | المكثاف | Hydrometer
+- `force` | القوة | Force
+- `work` | الشغل | Work (force times distance)
+- `power` | القدرة | Power (work divided by time)
+- `horsepower` | الحصان | Horsepower
+- `lever` | الرافعة | Lever (simple machine)
+- `fulcrum` | المرتكز | Fulcrum
+- `mechanical_advantage` | الفائدة الميكانيكية | Mechanical advantage
+- `block_and_tackle` | مجموعة البكرات | Block and tackle
+- `gear` | الترس | Gear (toothed wheel)
+- `inclined_plane` | السطح المائل | Inclined plane
+- `friction` | الاحتكاك | Friction
+- `static_friction` | الاحتكاك الساكن | Static (starting) friction
+- `sliding_friction` | الاحتكاك الانزلاقي | Sliding friction
+- `rolling_friction` | الاحتكاك التدحرجي | Rolling friction
+- `coefficient_of_friction` | معامل الاحتكاك | Coefficient of friction
+- `conduction` | التوصيل الحراري | Conduction
+- `convection` | الحمل الحراري | Convection
+- `thermal_radiation` | الإشعاع الحراري | Radiation (of heat)
+- `celsius` | المقياس المئوي | Celsius scale
+- `fahrenheit` | مقياس فهرنهايت | Fahrenheit scale
+- `absolute_zero` | الصفر المطلق | Absolute zero
+- `thermal_expansion` | التمدد الحراري | Thermal expansion
+- `bimetallic_thermometer` | المقياس ثنائي المعدن | Bimetallic thermometer
+- `absolute_pressure` | الضغط المطلق | Absolute pressure
+- `gauge_pressure` | الضغط المقاس | Gauge pressure
+- `differential_pressure` | الضغط التفاضلي | Differential pressure
+- `boyles_law` | قانون بويل | Boyle's law
+- `charles_law` | قانون شارل | Charles's law
+- `general_gas_law` | القانون العام للغازات | General gas law
+- `vibration` | الاهتزاز | Vibration
+- `natural_frequency` | التردد الطبيعي | Natural frequency
+- `resonance` | الرنين | Resonance (mechanical)
+- `centrifugal_force` | القوة الطاردة | Centrifugal force
+- `centripetal_force` | القوة الجاذبة المركزية | Centripetal force
+- `fraction` | الكسر | Fraction (numerator over denominator)
+- `decimal_equivalent` | المكافئ العشري للكسر | Decimal equivalent of a fraction
+- `common_denominator` | المقام المشترك | Common denominator
+- `rounding_off` | التقريب | Rounding off
+- `ratio` | النسبة | Ratio
+- `proportion` | التناسب | Proportion
+- `percentage` | النسبة المئوية | Percentage
+- `gear_ratio` | نسبة التروس | Gear ratio
+- `wing_loading` | حِمل الجناح | Wing loading
+- `area_measure` | المساحة | Area (of a surface)
+- `volume_measure` | الحجم | Volume
+- `trapezoid` | شبه المنحرف | Trapezoid
+- `mean_chord` | الوتر المتوسط | Mean chord (average chord)
+- `cylinder_bore` | القطر الداخلي للأسطوانة | Cylinder bore (inside diameter)
+- `piston_stroke` | شوط المكبس | Piston stroke
+- `piston_displacement` | إزاحة المكابس | Piston displacement
+- `conversion_factor` | معامل التحويل | Conversion factor
+- `unit_cancellation` | اختصار الوحدات | Unit cancellation
+- `us_gallon` | الغالون الأمريكي | US gallon
+- `imperial_gallon` | الغالون الإمبراطوري | Imperial gallon
+- `quart` | الكوارت | Quart
+- `metric_system` | النظام المتري | Metric system
+- `steel_rule` | المسطرة الفولاذية | Steel rule
+- `parallax_error` | خطأ زاوية النظر | Parallax error
+- `vernier_caliper` | القدمة ذات الورنية | Vernier caliper
+- `vernier` | الورنية | Vernier scale
+- `depth_gauge` | مقياس العمق | Depth gauge
+- `anvil` | سندان الميكرومتر | Anvil
+- `spindle` | عمود القياس | Spindle
+- `barrel` | الجلبة المدرّجة | Barrel
+- `thimble` | الكشتبان | Thimble
+- `ratchet_stop` | سقاطة الميكرومتر | Ratchet stop
+- `total_indicator_reading` | قراءة المؤشر الكلية | Total indicator reading
+- `end_play` | الخلوص المحوري | End play
+- `v_block` | كتلة V | V-block
+- `clearance` | الخلوص | Clearance
+- `feeler_gauge` | شرائح قياس الخلوص | Feeler gauge (thickness gauge)
+- `go_no_go` | فحص تدخل ولا تدخل | Go / no-go check
+- `wire_gauge` | مقياس السلك المدوّر | Round wire gauge
+- `small_hole_gauge` | مقياس الثقوب الصغيرة | Small-hole gauge
+- `telescoping_gauge` | المقياس التلسكوبي | Telescoping gauge
 - `private_pilot_certificate` | شهادة الطيار الخاص | Private pilot certificate
 - `pilot_in_command` | قائد الطائرة | Pilot in command (PIC)
 - `category_class_rating` | تأهيل الفئة والصنف | Category and class rating
@@ -1445,6 +1601,37 @@
 - `vestibular_illusion` | خدعة الأذن الداخلية | Vestibular illusion
 - `the_leans` | خدعة الميلان | The leans
 - `graveyard_spiral` | الحلزون القاتل | Graveyard spiral
+- `control_pressure` | الضغط على أدوات التحكم | Control pressure
+- `friction_lock` | قفل احتكاك الخانق | Throttle friction lock
+- `seat_lock_pin` | مسمار قفل المقعد | Seat lock pin
+- `inertia_reel` | بكرة القصور الذاتي | Inertia reel
+- `dual_controls` | أدوات التحكم المزدوجة | Dual controls
+- `wingtip` | طرف الجناح | Wingtip
+- `pitch_attitude` | وضع الأنف | Pitch attitude
+- `bank_attitude` | وضع الميلان | Bank attitude
+- `natural_horizon` | الأفق الطبيعي | Natural horizon
+- `chasing_instruments` | مطاردة المؤشرات | Chasing the instruments
+- `pitch` | الانحدار | Pitch
+- `roll` | الدحرجة | Roll
+- `yaw` | الانعراج | Yaw
+- `bank` | الميلان | Bank
+- `longitudinal_axis` | المحور الطولي | Longitudinal axis
+- `lateral_axis` | المحور العرضي | Lateral axis
+- `vertical_axis` | المحور العمودي | Vertical axis
+- `trim_wheel` | عجلة الموازنة | Trim wheel
+- `level_off` | الاستواء | Level-off
+- `rollout` | الخروج من الدوران | Rollout
+- `trailing_edge` | الحافة الخلفية | Trailing edge
+- `camber` | التقوس | Camber
+- `mean_camber_line` | خط التقوس الوسطي | Mean camber line
+- `angle_of_incidence` | زاوية التركيب | Angle of incidence
+- `inertia` | القصور الذاتي | Inertia
+- `acceleration` | التسارع | Acceleration
+- `form_drag` | مقاومة الشكل | Form drag
+- `interference_drag` | مقاومة التداخل | Interference drag
+- `skin_friction_drag` | احتكاك السطح | Skin friction drag
+- `boundary_layer` | الطبقة الحدّية | Boundary layer
+- `total_drag` | المقاومة الكلية | Total drag
 
 ## القطع (id | عربي) — من content/catalog/parts.json
 

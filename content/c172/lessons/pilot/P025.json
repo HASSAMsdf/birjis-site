@@ -54,6 +54,38 @@
    "caption_en": "As the angle of attack increases, the airflow gradually separates from the wing surface until the stall, and the warning sounds a small margin before that."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "horn_speeds",
+   "caption": "المنبه يتبع الزاوية لا السرعة: ثلاث مرات يصفر فيها",
+   "caption_en": "The horn follows the angle, not the airspeed: three times that it sounds",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.25,
+     "text": "القلابات مرفوعة والسرعة تتناقص: تزيد زاوية الهجوم لتبقى على ارتفاعك، فيصفر المنبه قبل الانهيار بهامش صغير.",
+     "text_en": "The flaps are up and the airspeed decays: you increase the angle of attack to hold your altitude, and the horn sounds a small margin before the stall."
+    },
+    {
+     "at": 0.28,
+     "show": 0.5,
+     "text": "تبسط القلابات كاملة: الجناح يعطي رفعاً أكبر عند السرعة نفسها، فلا يصفر المنبه إلا عند سرعة أقل.",
+     "text_en": "You extend full flaps: the wing gives more lift at the same airspeed, so the horn sounds only at a lower airspeed."
+    },
+    {
+     "at": 0.52,
+     "show": 0.77,
+     "text": "القلابات مرفوعة وأنت في انعطاف حاد: الجناح يحمل أكثر، فيصل إلى زاوية كبيرة ويصفر المنبه عند سرعة أعلى.",
+     "text_en": "The flaps are up and you are in a steep turn: the wing carries more, so it reaches a large angle and the horn sounds at a higher airspeed."
+    },
+    {
+     "at": 0.8,
+     "text": "في كل مرة العلاج واحد: تخفض زاوية الهجوم فيسكت المنبه، ثم تسوّي الجناحين.",
+     "text_en": "Each time the cure is the same: you reduce the angle of attack and the horn stops, then you level the wings."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "القلابات: ماذا تفعل؟",
    "heading_en": "Flaps: what do they do?",

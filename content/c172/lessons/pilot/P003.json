@@ -47,6 +47,50 @@
    "caption_en": "The airworthiness chain: the type certificate approves the design, the airworthiness certificate belongs to the individual airplane, and maintenance and inspection preserve conformity and a safe condition."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "record_vs_today",
+   "caption": "توقيع يوم الفحص، وطائرة اليوم",
+   "caption_en": "The signature of inspection day, and today's airplane",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "يفحص الفني الطائرة ويوقّع، فالسجل يثبت حالتها في هذا اليوم وحده.",
+     "text_en": "The technician inspects the airplane and signs, so the record attests to its condition on this day only."
+    },
+    {
+     "at": 0.17,
+     "show": 0.35,
+     "text": "أمس اصطدم طائر بالجناح فانبعجت حافته الأمامية، ولم يتغير في السجل سطر.",
+     "text_en": "Yesterday a bird struck the wing and dented its leading edge, and not one line of the record changed."
+    },
+    {
+     "at": 0.37,
+     "show": 0.54,
+     "text": "وفي رحلة هذا الصباح تآكل إطار، وهذا أيضاً لا يظهر في السجل.",
+     "text_en": "On this morning's flight a tire wore down, and that does not appear in the record either."
+    },
+    {
+     "at": 0.555,
+     "show": 0.68,
+     "text": "الشهادة سارية، لكن حالة الطائرة لم تعد آمنة، فهي غير صالحة للطيران الآن.",
+     "text_en": "The certificate is valid, but the airplane's condition is no longer safe, so it is not airworthy now."
+    },
+    {
+     "at": 0.69,
+     "show": 0.845,
+     "text": "فحصك قبل الطيران هو ما يكشف العيبين، وأنت من يقرر: لا تطر بها.",
+     "text_en": "Your preflight inspection is what reveals both defects, and you are the one who decides: do not fly it."
+    },
+    {
+     "at": 0.86,
+     "text": "يُصلح العيبان ويُسجَّل العمل، فتتفق حالتها مع السجل وتعود صالحة.",
+     "text_en": "Both defects are repaired and the work is recorded, so its condition agrees with the record and it is airworthy again."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الوثائق على متن الطائرة",
    "heading_en": "Documents on board",
@@ -314,7 +358,7 @@
   },
   {
    "claim_ar": "فحص ELT خلال {{fact:reg.elt_inspection_months}} حين تشترط اللائحة الجهاز (ولاشتراطه استثناءات، منها التدريب المحلي ضمن نطاق محدد)، واختبار الترانسبوندر خلال {{fact:reg.transponder_months}} شرط لاستعماله.",
-   "reason": "تحقق في eCFR: 14 CFR 91.207(d)(f) و91.413 من الذاكرة؛ الحقيقتان مقترحتان في content/facts.d/P003.json بحالة needs_review."
+   "reason": "الأرقام تأكدت من صفحاتها بالمصدر (2026-12-24)، والباقي من الصياغة ينتظر: تحقق في eCFR: 14 CFR 91.207(d)(f) و91.413 من الذاكرة؛ الحقيقتان مقترحتان في content/facts.d/P003.json بحالة needs_review."
   },
   {
    "claim_ar": "تصريح الطيران الخاص لنقل طائرة غير صالحة إلى مكان الإصلاح، وجواز أن يجري الطيار المالك أو المشغّل صيانة وقائية محددة ويسجلها.",

@@ -42,6 +42,50 @@
    "text_en": "The full number is three pairs of digits: the chapter, then the section, then the subject. The chapter identifies the system, the section identifies a part of it, and the subject identifies a specific unit or task and is usually assigned by the manufacturer.\n\nAn example from this site's parts catalog: the crankcase is labeled 72-20, meaning chapter 72 (the engine) and section 20 of it. The cylinder assembly is labeled 72-30. When the section is two zeros, the number refers to the chapter as a whole.\n\nIn the manuals of large transport aircraft, the pages of each subject are also divided into page blocks: description and operation, then fault isolation, then maintenance practices, then servicing, then removal and installation, then adjustment and test, then inspection, and others. Light aircraft do not always follow this division."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "ata_zoom",
+   "caption": "كل زوج من الرقم يقرّبك خطوة من القطعة",
+   "caption_en": "Each pair of the number takes you one step closer to the part",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "تبدأ من النظام لا من اسم القطعة: لكل نظام في الطائرة فصل، والمحرك فصله 72.",
+     "text_en": "You start from the system, not from the name of the part: each system of the aircraft has a chapter, and the engine is chapter 72."
+    },
+    {
+     "at": 0.2,
+     "show": 0.39,
+     "text": "الزوج الأول هو الفصل: 72 يعني المحرك كله، أياً كانت القطعة التي تبحث عنها فيه.",
+     "text_en": "The first pair is the chapter: 72 means the whole engine, whichever part of it you are looking for."
+    },
+    {
+     "at": 0.41,
+     "show": 0.545,
+     "text": "الزوج الثاني هو القسم: في كتالوج هذا الموقع 72-20 هي علبة المرفق.",
+     "text_en": "The second pair is the section: in this site's catalog 72-20 is the crankcase."
+    },
+    {
+     "at": 0.555,
+     "show": 0.68,
+     "text": "يتغير القسم ويبقى الفصل: 72-30 هي مجموعة الأسطوانة في المحرك نفسه.",
+     "text_en": "The section changes and the chapter stays: 72-30 is the cylinder assembly of the same engine."
+    },
+    {
+     "at": 0.69,
+     "show": 0.83,
+     "text": "حين يكون القسم صفرين، 72-00، فالمقصود الفصل عموماً: المحرك لا جزء بعينه منه.",
+     "text_en": "When the section is two zeros, 72-00, the chapter in general is meant: the engine, not one part of it."
+    },
+    {
+     "at": 0.84,
+     "text": "الزوج الثالث هو الموضوع: وحدة أو مهمة بعينها، يخصصه المصنّع غالباً، فخذه من فهرس دليلك.",
+     "text_en": "The third pair is the subject: one particular unit or task, mostly assigned by the manufacturer, so take it from the index of your manual."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المجموعات الكبرى",
    "heading_en": "The major groups",

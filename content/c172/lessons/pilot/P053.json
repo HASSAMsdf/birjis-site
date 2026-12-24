@@ -283,14 +283,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "مقياس الخريطة القطاعية {{fact:chart.sectional_scale}}، واستبدال طبعاتها كل {{fact:chart.sectional_cycle_days}} تقريباً.",
-   "reason": "الحقيقتان مقترحتان في content/facts.d/P053.json بحالة needs_review ومن الذاكرة؛ تحقق في Chart User's Guide وجدول نشر خرائط FAA."
-  },
-  {
-   "claim_ar": "الحدان الأدنيان الشائعان للفئة E {{fact:airspace.class_e_floor_common}}، والظل الأرجواني للأدنى منهما والأزرق للأعلى.",
-   "reason": "الحقيقة مقترحة في content/facts.d/P006.json بحالة needs_review؛ ودلالة الظلين من الذاكرة لـCUG. تحقق."
-  },
-  {
    "claim_ar": "رقم أقصى ارتفاع: الرقم الكبير بالآلاف والصغير بالمئات فوق متوسط مستوى سطح البحر، ويمثل أعلى تضاريس أو عائق معروف في المربع مع هامش.",
    "reason": "من الذاكرة لـCUG؛ قيمة الهامش لم تُكتب عمداً. تحقق من التعريف الحالي."
   },

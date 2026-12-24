@@ -65,6 +65,45 @@
    "text_en": "A NOTAM (Notice to Air Missions) publishes information that was not known when the charts and publications were printed: a closed runway, an out-of-service navigation aid, a crane near the airport, inoperative lighting, the activation of special use airspace, or a temporary restriction. It is written with standard English abbreviations, such as RWY CLSD for a closed runway.\n\nThe FAA model has several types, the most important being airport and facility NOTAMs and FDC NOTAMs for regulatory amendments and temporary restrictions. The regulation requires the pilot in command (PIC) to become familiar before the flight with all available information concerning it, and NOTAMs are an essential part of that. Get them from an official source, such as a flight service station or the agency's website, not from an app whose last update you cannot confirm."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "route_notam",
+   "caption": "خريطة الأمس ونوتام الصباح",
+   "caption_en": "Yesterday's chart and this morning's NOTAM",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "في المساء ترسم مسارك بعيداً عن المجالات المرسومة، وتقرأ أوقات نشاطها في هامش الخريطة.",
+     "text_en": "In the evening you draw your route away from the charted areas, and read their times of use in the chart margin."
+    },
+    {
+     "at": 0.18,
+     "show": 0.34,
+     "text": "قبل الإقلاع مباشرة تراجع النوتام: قيد مؤقت صار على مسارك، والخريطة لا تعرفه.",
+     "text_en": "Right before takeoff you check the NOTAMs: a temporary restriction now lies on your route, and the chart does not know it."
+    },
+    {
+     "at": 0.35,
+     "show": 0.48,
+     "text": "من يطير على مسار الأمس دون أن يقرأه يخترق القيد، وقد تعترضه طائرة عسكرية.",
+     "text_en": "A pilot who flies yesterday's route without reading it violates the restriction, and may be intercepted by a military aircraft."
+    },
+    {
+     "at": 0.5,
+     "show": 0.65,
+     "text": "تلتف من جهة المنطقة المقيّدة؟ رحلتك تقع في أوقات نشاطها، فلا تدخلها إلا بإذن الجهة المسيطرة.",
+     "text_en": "Go around by the restricted area? Your flight falls within its times of use, so you do not enter it without permission from the controlling agency."
+    },
+    {
+     "at": 0.66,
+     "show": 0.83,
+     "text": "الجهة الأخرى منطقة عمليات عسكرية: يجوز لك دخولها بحذر شديد، بعد أن تسأل عن نشاطها.",
+     "text_en": "The other side is a military operations area: you may enter it with great caution, after asking about its activity."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "روتين ما قبل الرحلة",
    "title_en": "Preflight routine",

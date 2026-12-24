@@ -318,10 +318,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "سرعة المناورة {{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}.",
-   "reason": "الحقيقة weight.va_table_low بحالة needs_review (الوزن المقابل في جدول سرعة المناورة في IM Section 2)."
-  },
-  {
    "claim_ar": "الأوزان ومعاملات الحمل وحدود الأمتعة والسرعات في الدرس.",
    "reason": "من IM 2004 للتدريب؛ مطابقتها لـPOH طائرات NXi الحالية لم يُتحقق منها (needs_review_seed)."
   },

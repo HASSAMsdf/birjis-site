@@ -92,6 +92,43 @@
    "text_en": "Start by taking out everything that does not belong to the aircraft: bags, old headsets and pens. Then look under the seats and around the pedal mounts, because that is where small objects collect.\n\nThe 172 seats slide on seat rails (ATA 25) and are held by a locking pin that engages holes in the rail. Inspect the holes: wear makes them oval, which weakens the lock. Make sure the stops are present at the ends of the rails, and that the seat locks firmly in every position. A pilot's seat sliding aft on takeoff is a known hazard in this class of aircraft, and aviation authorities, among them Australia's, have published reminders to check seat rail locking.\n\nOn the safety belt and the shoulder harness, inspect the webbing: wear at the edges, tears, fading from the sun, and chemical stains. Check that the buckle opens and closes easily, and inspect the points where the belts attach to the structure."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "seat_lock",
+   "caption": "لماذا يهم ثقب واحد في سكة المقعد؟",
+   "caption_en": "Why does one hole in the seat rail matter?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "ينزل مسمار القفل في ثقب مستدير من ثقوب السكة، فيثبت المقعد في موضعه.",
+     "text_en": "The locking pin drops into a round hole in the rail, and the seat is held in its position."
+    },
+    {
+     "at": 0.17,
+     "show": 0.325,
+     "text": "مع الاهتراء يصير الثقب بيضاوياً، فيتحرك المسمار داخله ويضعف القفل.",
+     "text_en": "With wear the hole becomes oval, so the pin moves inside it and the lock is weakened."
+    },
+    {
+     "at": 0.35,
+     "show": 0.535,
+     "text": "عند الإقلاع تتسارع الطائرة إلى الأمام، فيندفع المقعد إلى الخلف على مسماره، وقد يخرج المسمار من الثقب.",
+     "text_en": "On takeoff the airplane accelerates forward, so the seat pushes aft against its pin, and the pin may come out of the hole."
+    },
+    {
+     "at": 0.555,
+     "show": 0.76,
+     "text": "ينزلق المقعد إلى الخلف والطيار معه، فتسحب يداه عجلة التحكم ويرتفع الأنف في أسوأ لحظة.",
+     "text_en": "The seat slides aft with the pilot, so his hands pull the control wheel back and the nose rises at the worst moment."
+    },
+    {
+     "at": 0.785,
+     "text": "في الفحص تنظر إلى شكل كل ثقب وإلى المصدّين في نهايتي السكة. الثقب البيضاوي عيب يُصلح قبل إعادة الطائرة للخدمة.",
+     "text_en": "In the inspection you look at the shape of every hole and at the stops at both ends of the rail. An oval hole is a defect to be repaired before the aircraft returns to service."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الزجاج والأجهزة",
    "heading_en": "Windshield and instruments",

@@ -355,10 +355,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "سحب القلابات ببطء بعد {{fact:speed.flap_retract_short_to}} في الإقلاع القصير.",
-   "reason": "الحقيقة مقترحة في content/facts.d/P081.json بحالة needs_review من الذاكرة لقائمة IM Section 4؛ تحقق منها ومن POH طائرات NXi."
-  },
-  {
    "claim_ar": "سرعة تجاوز العائق {{fact:speed.short_takeoff_50ft}} قيمة الوزن الأقصى {{fact:weight.max_takeoff_landing}}، وجداول الأوزان الأخف تذكر سرعات أدنى.",
    "reason": "حسب ملاحظة الحقيقة وتقرير batch-14؛ السرعات لكل وزن غير مضافة كحقائق، فتحقق منها في IM Section 5."
   },

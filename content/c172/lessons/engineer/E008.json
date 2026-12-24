@@ -81,6 +81,50 @@
    "text_en": "The Inspection Authorization (IA) is an additional privilege granted to a mechanic who has held both ratings for a minimum period, actively uses them, has a fixed base of operation with suitable equipment and technical data, and has passed a test. It allows its holder to perform the annual inspection, to approve the return to service after a major repair or alteration done in accordance with approved data, and to perform or supervise a progressive inspection. The authorization is renewed periodically, subject to activity requirements set by the regulations."
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "two_ratings",
+   "caption": "أي جزء من الطائرة تغطيه شهادتك؟",
+   "caption_en": "Which part of the airplane does your certificate cover?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "تأهيل الهيكل يغطي الهيكل وقطعه وملحقاته: يوقّع حامله إصلاحاً بسيطاً في قشرة الجناح.",
+     "text_en": "The airframe rating covers the airframe, its parts and its appliances: its holder signs for a minor wing skin repair."
+    },
+    {
+     "at": 0.22,
+     "show": 0.41,
+     "text": "تأهيل المحرك يغطي المحرك والمروحة: يوقّع حامله تبديل أسطوانة، ولا يوقّع إصلاح القشرة.",
+     "text_en": "The powerplant rating covers the engine and the propeller: its holder signs for a cylinder replacement, not for the skin repair."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "فحص 100 ساعة يشمل الطائرة كلها، فيجريه فني يحمل التأهيلين معاً.",
+     "text_en": "The 100-hour inspection covers the whole airplane, so it is done by a mechanic who holds both ratings."
+    },
+    {
+     "at": 0.6,
+     "show": 0.69,
+     "text": "ما داخل العداد مستثنى: تنزع العداد وتركّبه، أما إصلاحه من الداخل فلمحطة إصلاح مؤهلة.",
+     "text_en": "The inside of an instrument is excluded: you may remove and install the instrument, but its internal repair belongs at a qualified repair station."
+    },
+    {
+     "at": 0.7,
+     "show": 0.81,
+     "text": "وتقويم شفرة المروحة المعدنية مستثنى أيضاً، فهو من الإصلاح الكبير للمروحة.",
+     "text_en": "Straightening a metal propeller blade is excluded too, because it is a major propeller repair."
+    },
+    {
+     "at": 0.82,
+     "text": "الفحص السنوي لا يكفيه التأهيلان: يلزم فوقهما تفويض الفحص.",
+     "text_en": "Both ratings are not enough for the annual inspection: it also takes the Inspection Authorization."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: عدادات وأجهزة قياس يجوز للفني فكها وتركيبها وفق التعليمات، أما إصلاحها الداخلي فلمحطة إصلاح مؤهلة",
    "label_en": "Show in the cockpit: instruments that a mechanic may remove and install according to the instructions; their internal repair is for a qualified repair station",

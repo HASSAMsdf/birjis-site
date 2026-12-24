@@ -97,6 +97,43 @@
    "text_en": "Appendix D requires the engine to be cleaned before it is inspected, but cleaning erases the evidence. So look for leak traces after opening the cowling and before washing, and note or photograph the location of each trace. A fresh wet trace is different from an old layer of oil-soaked dust.\n\nThen inspect the engine mount, which is a structure of welded steel tubes: cracks usually start at the welds and near the attachment points. And inspect the rubber cushions between the engine and the mount for cracking, hardening and swelling from oil. These lessons do not give you torque values; they are in the approved Maintenance Manual."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "oil_source",
+   "caption": "بقعة زيت واحدة، ومصدران مختلفان تماماً",
+   "caption_en": "One spot of oil, two very different sources",
+   "steps": [
+    {
+     "at": 0,
+     "text": "بقعة زيت صغيرة على الجهة السفلى من غطاء المحرك. من الخارج لا تعرف من أين جاءت.",
+     "text_en": "A small oil spot on the lower side of the cowling. From the outside you cannot tell where it came from."
+    },
+    {
+     "at": 0.17,
+     "show": 0.34,
+     "text": "تفتح الغطاء قبل الغسل وتتبع الأثر الرطب الحديث إلى أعلى. الغبار القديم المشبع بالزيت أثر مختلف.",
+     "text_en": "You open the cowling before washing and follow the fresh wet trace upward. An old layer of oil-soaked dust is a different trace."
+    },
+    {
+     "at": 0.36,
+     "show": 0.55,
+     "text": "إن أوصلك إلى حشوة غطاء أذرع متأرجحة فالزيت يقطر ببطء: تستبدل الحشوة، وهذه صيانة عادية.",
+     "text_en": "If it leads you to a rocker cover gasket, the oil only drips slowly: you replace the gasket, and that is routine maintenance."
+    },
+    {
+     "at": 0.565,
+     "show": 0.78,
+     "text": "وإن أوصلك إلى شق في خط زيت فالمضخة تدفع الزيت منه إلى الخارج، وقد يفرغ المحرك من زيته في الجو.",
+     "text_en": "If it leads you to a crack in an oil line, the pump pushes the oil out through it, and the engine could lose all its oil in flight."
+    },
+    {
+     "at": 0.79,
+     "text": "بعد الإصلاح تشغّل المحرك، ثم تفتح الغطاء مرة أخرى وتبحث عن أي تسرب جديد.",
+     "text_en": "After the repair you run the engine, then open the cowling again and look for any new leak."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "داخل المحرك دون فتحه",
    "heading_en": "Inside the engine without opening it",

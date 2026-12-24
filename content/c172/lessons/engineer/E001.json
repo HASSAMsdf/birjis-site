@@ -78,6 +78,44 @@
    "text_en": "The aircraft may carry a different engine, propeller or avionics installed under a Supplemental Type Certificate (STC), which is an approval of a change to the type design of a specific model. In that case the reference becomes the data sheet together with the STC and its documents, including the flight manual supplement, if there is one.\n\nIn the FAA model, a major alteration is usually documented on Form 337, which is the subject of lesson E007. And remember that airworthiness directives apply by model and serial number, so knowing the exact model is the first step to knowing which of them apply."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "type_sheet",
+   "caption": "الطائرة أمام صحيفة بياناتها",
+   "caption_en": "The airplane held against its data sheet",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "تبدأ من لوحة التعريف المثبتة على هيكل الطائرة: الطراز والرقم التسلسلي.",
+     "text_en": "You start at the identification plate fixed to the airframe: the model and the serial number."
+    },
+    {
+     "at": 0.17,
+     "show": 0.36,
+     "text": "الصحيفة واحدة للعائلة كلها، فتفتح قسم طرازك وحده وتتأكد أن رقمك التسلسلي بين الأرقام المؤهلة.",
+     "text_en": "One sheet covers the whole family, so you open your own model's section and confirm that your serial number is among the eligible ones."
+    },
+    {
+     "at": 0.38,
+     "show": 0.55,
+     "text": "المحرك المركّب {{fact:engine.model}} هو المكتوب في القسم: مطابق.",
+     "text_en": "The installed engine, {{fact:engine.model}}, is the one written in the section: it conforms."
+    },
+    {
+     "at": 0.57,
+     "show": 0.74,
+     "text": "المروحة من طراز آخر غير المكتوب. لا تحكم بعد: تبحث في السجلات عن موافقة، وبدونها لا تطابق الطائرة تصميم نوعها ولو عمل محركها بسلاسة.",
+     "text_en": "The propeller is a different model from the one written. Do not judge yet: you search the records for an approval. Without one the airplane does not conform to its type design, even if its engine runs smoothly."
+    },
+    {
+     "at": 0.76,
+     "text": "تجد في السجلات شهادة نوع إضافية تشمل هذه المروحة على طرازك: مرجعك الآن الصحيفة والشهادة معاً، والمروحة مطابقة.",
+     "text_en": "In the records you find a Supplemental Type Certificate that covers this propeller on your model: your reference is now the sheet and the certificate together, and the propeller conforms."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",

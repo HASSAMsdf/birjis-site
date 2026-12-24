@@ -282,10 +282,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "يحتاج جهاز الاستقبال إلى {{fact:gps.min_sats_3d}} أقمار على الأقل لتحديد الموقع في ثلاثة أبعاد مع الوقت.",
-   "reason": "الحقيقة مقترحة في content/facts.d/P057.json بحالة needs_review ومن الذاكرة؛ تحقق في PHAK Chapter 16 وAIM."
-  },
-  {
    "claim_ar": "الانحراف الكامل للإبرة الأرجوانية نحو {{fact:nav.gps_cdi_enroute}} بين المطارات ونحو {{fact:nav.gps_cdi_terminal}} قرب المطارات، وأصغر في الاقتراب، مع كتابة اسم المرحلة قرب المؤشر.",
    "reason": "الحقيقتان مقترحتان في content/facts.d/P057.json بحالة needs_review؛ تحقق في IFH Chapter 9 وAIM وCRG لأسماء المراحل في النظام المركّب."
   },

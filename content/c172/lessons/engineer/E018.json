@@ -42,6 +42,44 @@
    "text_en": "The Supplemental Inspection Document (SID, ATA 05) is a set of structural inspection items aimed at the areas exposed to fatigue and corrosion as the aircraft ages. Each item has: the area, the inspection method (detailed visual, liquid penetrant, eddy current, and others), the initial inspection time, and the repeat interval after it.\n\nThe times differ with usage: normal, or severe, such as intensive training with many landings or operation in a salty, humid environment. They may be measured in flight hours or in calendar age, whichever comes first.\n\nAs far as we know, Cessna incorporated these items into the inspection chapter of the model's Maintenance Manual (ATA 05), together with the corrosion program. The times and items are in the paid manual, so we do not reproduce them here."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "hidden_corrosion",
+   "caption": "تآكل لا يُرى من الخارج، وموعد يكشفه قبل فوات الأوان",
+   "caption_en": "Corrosion you cannot see from outside, and the visit that finds it in time",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تمر بالطائرة من الخارج في فحص عادي فلا ترى شيئاً، والسجل يقول إنها سليمة.",
+     "text_en": "You go over the aircraft from outside in a normal inspection and see nothing, and the record says it is sound."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "تحت القشرة قد يبدأ التآكل في العارضة العابرة في سقف المقصورة وعند وصلات الدعامة، حيث لا تصل القائمة العادية.",
+     "text_en": "Under the skin, corrosion may start in the carry-through spar in the cabin roof and at the strut fittings, where the normal checklist does not reach."
+    },
+    {
+     "at": 0.42,
+     "show": 0.585,
+     "text": "يكبر الضرر مع الزمن، وفي الاستعمال العادي يصل موعد البند الإضافي قبل أن يبلغ حد الإصلاح.",
+     "text_en": "The damage grows with time, and in normal use the supplemental item comes due before it reaches the repair limit."
+    },
+    {
+     "at": 0.6,
+     "show": 0.78,
+     "text": "التدريب المكثف والهواء المالح الرطب يسرّعان الضرر، فيأتي الموعد العادي نفسه بعد فوات الأوان.",
+     "text_en": "Intensive training and salty, humid air speed up the damage, so the same normal date comes too late."
+    },
+    {
+     "at": 0.795,
+     "text": "لذلك تُقصَّر الفترة: تكشف الضرر صغيراً، فتزيله وتعالجه وتعيد الحماية وتسجّل مكانه ودرجته.",
+     "text_en": "So the interval is shortened: you find the damage while it is small, remove it, treat it, restore the protection and record its place and degree."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "برنامج منع التآكل والسيطرة عليه",
    "heading_en": "The Corrosion Prevention and Control Program",

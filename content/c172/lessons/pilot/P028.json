@@ -90,6 +90,38 @@
    "text_en": "If you fly from an area of high pressure into an area of low pressure without updating BARO, the altimeter reads higher than the truth, so you are lower than you think. Air colder than standard does the same thing: true altitude is lower than indicated altitude. Pilots sum this up with the rule \"from high to low, look out below,\" which applies to both pressure and temperature.\n\nSo set BARO to the airport pressure before takeoff, make sure the altimeter reads close to the published field elevation, and update it from nearby stations during the flight. FAA regulations govern this in section 91.121 of Part 91, and the regulations of the local authority, such as the Iraqi Civil Aviation Authority, may differ in the details."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "high_to_low",
+   "caption": "المقياس ثابت والطائرة تنزل: من العالي إلى المنخفض، انتبه للأسفل",
+   "caption_en": "The altimeter holds steady while the airplane descends: from high to low, look out below",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "ضبطت BARO على ضغط المطار: الارتفاع المبين يساوي الحقيقي، والطائرة تتبع مستوى ضغط واحداً.",
+     "text_en": "You set BARO to the airport pressure: indicated altitude equals true altitude, and the airplane follows one pressure level."
+    },
+    {
+     "at": 0.22,
+     "show": 0.49,
+     "text": "تدخل منطقة ضغط منخفض دون تحديث BARO: ينزل مستوى الضغط وتنزل معه، والمقياس ثابت. أنت أقرب إلى التلال مما تقرأ.",
+     "text_en": "You enter an area of low pressure without updating BARO: the pressure level descends and you descend with it, while the altimeter holds steady. You are closer to the hills than you read."
+    },
+    {
+     "at": 0.52,
+     "show": 0.74,
+     "text": "تحدّث BARO من محطة قريبة: تنزل القراءة إلى الارتفاع الحقيقي، فترى الخطأ وتصعد إلى ارتفاعك.",
+     "text_en": "You update BARO from a nearby station: the reading drops to the true altitude, so you see the error and climb back to your altitude."
+    },
+    {
+     "at": 0.78,
+     "text": "الهواء الأبرد من القياسي يفعل الشيء نفسه: تتقارب مستويات الضغط، فيصير الارتفاع الحقيقي أقل من المبين.",
+     "text_en": "Air colder than standard does the same thing: the pressure levels move closer together, so true altitude becomes lower than indicated altitude."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "مؤشر السرعة العمودية",
    "heading_en": "The vertical speed indicator",

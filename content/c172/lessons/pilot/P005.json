@@ -94,6 +94,50 @@
    "text_en": "A manual supplement is not optional reading. If equipment that has a supplement is installed in your airplane, the supplement's limitations and procedures are added to the basic sections or replace parts of them. So open Section 9 first when you fly an airplane that is new to you, to learn what it has that is not in the basic manual."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "book_update",
+   "caption": "الدليل يتغير مع طائرتك",
+   "caption_en": "The handbook changes with your airplane",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "دليل طائرتك تسعة أقسام بترتيب قياسي، وهذا القسم 2 للحدود والقسم 4 للإجراءات العادية.",
+     "text_en": "Your airplane's handbook has nine sections in a standard order; here are Section 2 for limitations and Section 4 for normal procedures."
+    },
+    {
+     "at": 0.16,
+     "show": 0.35,
+     "text": "يُركَّب في الطائرة جهاز له ملحق، فيدخل الملحق في القسم 9.",
+     "text_en": "A device that has a supplement is fitted in the airplane, and the supplement goes into Section 9."
+    },
+    {
+     "at": 0.37,
+     "show": 0.51,
+     "text": "حد في الملحق يحل محل حد في القسم 2، فالقديم لم يعد يسري على طائرتك.",
+     "text_en": "A limitation in the supplement replaces a limitation in Section 2, so the old one no longer applies to your airplane."
+    },
+    {
+     "at": 0.53,
+     "show": 0.645,
+     "text": "وإجراء من الملحق يضاف إلى القسم 4. لذلك تفتح القسم 9 أولاً في طائرة جديدة عليك.",
+     "text_en": "And a procedure from the supplement is added to Section 4. That is why you open Section 9 first in an airplane that is new to you."
+    },
+    {
+     "at": 0.66,
+     "show": 0.855,
+     "text": "يصدر المصنّع مراجعة: يُخرج المالك الصفحة القديمة ويضع الجديدة، وتُدوَّن في قائمة المراجعات.",
+     "text_en": "The manufacturer issues a revision: the owner takes the old page out and puts the new one in, and it is written in the log of revisions."
+    },
+    {
+     "at": 0.87,
+     "text": "دليل المعلومات لا يصله شيء من هذا، فهو للدراسة لا للتشغيل.",
+     "text_en": "None of this reaches the Information Manual, so it is for study, not for operation."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "كيف تستعمله؟",
    "heading_en": "How do you use it?",

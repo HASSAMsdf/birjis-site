@@ -78,6 +78,44 @@
    "text_en": "It is not enough for the signer to be authorized. Before return to service, section 43.5 requires three things: the maintenance or inspection entry has been made in the aircraft records; the major repair and alteration form that the authority requires (Form 337) has been completed if the work is major; and the operating limitations or flight data in the approved flight manual have been revised if the work changed them.\n\nPart 91 holds the other side of the rule: no one may operate an aircraft after maintenance before it has been approved for return to service and the entry has been made. And if the work may have appreciably changed the flight characteristics, the aircraft may not carry passengers until a pilot holding at least a private pilot certificate has flown it, checked the work in flight, and logged the flight in the records."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "who_signs",
+   "caption": "من يعمل؟ ومن يوقّع؟ تابع القلم",
+   "caption_en": "Who does the work, and who signs? Follow the pen",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "متدرب يستبدل إطار العجلة الرئيسية، والفني يراقب عمله بنفسه وحاضر للاستشارة.",
+     "text_en": "A trainee replaces the main wheel tire, while the mechanic personally observes the work and is on hand for consultation."
+    },
+    {
+     "at": 0.16,
+     "show": 0.375,
+     "text": "القلم لا يذهب إلى المتدرب: الفني يدوّن القيد ويوقّع الإعادة إلى الخدمة، والباب مغلق قبل ذلك.",
+     "text_en": "The pen does not go to the trainee: the mechanic makes the entry and signs the approval for return to service. Until then the door stays shut."
+    },
+    {
+     "at": 0.4,
+     "show": 0.53,
+     "text": "تقوية دعامة جناح متضررة إصلاح كبير: يجوز للفني أن يؤديه ضمن تأهيله وببيانات معتمدة.",
+     "text_en": "Reinforcing a damaged wing strut is a major repair: the mechanic may perform it within the rating and with approved data."
+    },
+    {
+     "at": 0.57,
+     "show": 0.715,
+     "text": "لكن القلم يتجاوز الفني إلى حامل تفويض الفحص، فهو يفحص العمل ويوقّع الإعادة إلى الخدمة على نموذج 337.",
+     "text_en": "But the pen passes the mechanic and goes to the Inspection Authorization holder, who inspects the work and signs the approval for return to service on Form 337."
+    },
+    {
+     "at": 0.74,
+     "text": "في الصيانة الوقائية يعمل المالك الطيار بنفسه ويوقّع عمله هو، ما دام يحمل شهادة طيار خاص على الأقل.",
+     "text_en": "For preventive maintenance the pilot-owner does the work and signs for it personally, if holding at least a private pilot certificate."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "وأين تقع الفقرة 91.409؟",
    "heading_en": "And where does section 91.409 fit in?",

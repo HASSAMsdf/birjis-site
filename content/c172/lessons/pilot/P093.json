@@ -341,14 +341,6 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "تكيف العين مع الظلام يحتاج نحو {{fact:vision.dark_adaptation_min}}، والنظر جانباً بنحو {{fact:vision.off_center_deg}}.",
-   "reason": "حقيقتان مقترحتان بحالة needs_review في content/facts.d/P093.json، من الذاكرة لـPHAK الفصل 17 وAFH الفصل 11."
-  },
-  {
-   "claim_ar": "نقص الأكسجين يضعف الرؤية الليلية من ارتفاع مقصورة يبدأ قرب {{fact:aeromed.night_vision_hypoxia_alt}}.",
-   "reason": "حقيقة مقترحة needs_review من الذاكرة لـAIM 8-1-2؛ تحقق من الفقرة والصياغة."
-  },
-  {
    "claim_ar": "حداثة الركاب ليلاً ({{fact:reg.pax_currency_landings}} هبوطات حتى التوقف الكامل بعد الغروب بمدة {{fact:reg.night_currency_offset}}) واحتياطي الوقود ليلاً {{fact:reg.vfr_reserve_night}}.",
    "reason": "حقائق needs_review من الذاكرة لـ14 CFR 61.57(b) و91.151(a)(2)؛ تحقق في eCFR. وأنظمة سلطة الطيران المدني العراقية قد تختلف."
   },
