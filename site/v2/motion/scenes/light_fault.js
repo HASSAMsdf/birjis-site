@@ -2,7 +2,7 @@
 // (breaker, switch, feed wire). A weak ground: the light is dim and flickers as the wing shakes.
 import { seg, lerp, alpha, mix, split, z1, tags, pipe, line, disc, box, rocker, nut, badge, tick } from "../draw.js";
 // the box that the camera frames (the wing's skin, the rudder and the spinner, metres: forward, up, right), and the camera itself, so that a place of the aircraft can be put on the picture
-const CT = [0.07, 1.555, 0], SZ = [8.28, 1.58, 10.56], DIR = [-0.42, 1, 0], KK = 1.06, FOV = 26, sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
+const CT = [0.0661, 1.5352, 0], SZ = [8.28, 1.5305, 10.56], DIR = [-0.42, 1, 0], KK = 1.06, FOV = 26, sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
 const proj = (b) => { const A = b[2] / b[3], h = Math.tan(FOV * Math.PI / 360), d = unit(DIR), r = Math.max(SZ[1] / 2 / h, Math.max(SZ[0], SZ[2]) / 2 / h / A, Math.hypot(...SZ) * 0.42 / h / Math.max(1, A)) * KK + Math.min(SZ[0], SZ[2]) / 2, rt = unit([d[2], 0, -d[0]]), up = [d[1] * rt[2] - d[2] * rt[1], d[2] * rt[0] - d[0] * rt[2], d[0] * rt[1] - d[1] * rt[0]]; return (q) => { const w = sub(q, CT), m = r - dot(w, d); return [b[0] + (dot(w, rt) / (m * h * A) + 1) / 2 * b[2], b[1] + (1 - dot(w, up) / (m * h)) / 2 * b[3]]; }; };
 const three = (W, H) => split(W, H, W / H > 1.35 ? 0.64 : 0.62), HUB = [2.4, 1.2, -0.2];
 const one = (p) => p > 0.22 && p < 0.42, all = (p) => p > 0.43 && p < 0.62, weak = (p) => seg(p, 0.64, 0.67) * (1 - seg(p, 0.86, 0.9));

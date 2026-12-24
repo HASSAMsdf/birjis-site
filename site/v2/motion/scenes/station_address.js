@@ -11,7 +11,7 @@ export default {
   rect: (W, H) => parts(W, H)[0],
   view: (p) => (p < 0.2 ? { cam: cam(p) } : { ghost: "rest", solid: ["firewall"], cam: cam(p) }),
   over(g, W, H, p, C, env) {
-    const [A, B] = parts(W, H), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0, P = eye([-0.334, 1.21, 0], [6.42, 1.48, 1.11], cam(p), A), c = P(...CR), all = p > 0.82, st = seg(p, 0.27, 0.38), bl = seg(p, 0.45, 0.55), wl = seg(p, 0.63, 0.74), f = lerp(DAT, CR[0], st), dim = (a, on) => alpha(a, on ? 1 : 0.55);
+    const [A, B] = parts(W, H), z = z1(W, H), T = tags(g, W, H, C, env), wide = B[0] > 0, P = eye([-0.309, 1.21, 0], [6.37, 1.48, 1.11], cam(p), A), c = P(...CR), all = p > 0.82, st = seg(p, 0.27, 0.38), bl = seg(p, 0.45, 0.55), wl = seg(p, 0.63, 0.74), f = lerp(DAT, CR[0], st), dim = (a, on) => alpha(a, on ? 1 : 0.55);
     g.save(); g.beginPath(); g.rect(...A); g.clip(); const quad = (q, k, a, w) => poly(g, q.map((e) => P(...e)), alpha(k, a), alpha(k, Math.min(1, a * 4)), w || 1.6), cross = (x, k, a) => quad([[x, 0.35, -0.95], [x, 2.5, -0.95], [x, 2.5, 0.95], [x, 0.35, 0.95]], k, a);
     if (p > 0.63) quad([[DAT, REF, -0.95], [-3.4, REF, -0.95], [-3.4, REF, 0.95], [DAT, REF, 0.95]], C.sys, 0.16 * seg(p, 0.6, 0.65)); if (p > 0.43) quad([[DAT, REF, 0], [DAT, 2.4, 0], [-3.4, 2.4, 0], [-3.4, REF, 0]], C.hyd, 0.13 * seg(p, 0.42, 0.46));
     if (p > 0.2) cross(DAT, C.ctrl, 0.26); if (st > 0) { cross(f, C.accent, 0.2); arrow(g, ...P(DAT, 0.35, -0.95), ...P(f, 0.35, -0.95), dim(C.accent, p < 0.43 || all), 3.4 * z, 10 * z); }

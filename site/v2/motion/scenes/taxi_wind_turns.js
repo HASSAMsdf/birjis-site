@@ -1,7 +1,7 @@
 // P073: the wind stays, you turn, so the wheel changes at every turn. A square taxi route in a steady wind from the upper left of the map; the real aircraft seen from behind and above, with the wind as it meets it.
 // The four positions are those of the Airplane Flying Handbook (figure 2-15): wind ahead: the aileron on its side up, elevator neutral; wind behind: the aileron on its side down and the elevator down.
 import { cl, seg, lerp, alpha, mix, z1, tags, top, line, disc, box, arrow, wind, at, D2R } from "../draw.js";
-const FOV = 28, CT = [-0.6225, 1.6, 0], SZ = [5.655, 1.52, 10.56], DIR = [-1, 0.6, 0], KK = 1.02, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
+const FOV = 28, CT = [-0.6195, 1.5, 0], SZ = [5.6512, 1.3167, 10.56], DIR = [-1, 0.6, 0], KK = 1.02, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
 const rect = (W, H) => (W / H > 1.35 ? [0, 0, W * 0.64, H] : [0, 0, W, H * 0.58]);
 const proj = (b) => { const A = b[2] / b[3], h = Math.tan(FOV * Math.PI / 360), d = unit(DIR), r = Math.max(SZ[1] / 2 / h, Math.max(SZ[0], SZ[2]) / 2 / h / A, Math.hypot(...SZ) * 0.42 / h / Math.max(1, A)) * KK + Math.min(SZ[0], SZ[2]) / 2, rt = unit([d[2], 0, -d[0]]), up = [d[1] * rt[2] - d[2] * rt[1], d[2] * rt[0] - d[0] * rt[2], d[0] * rt[1] - d[1] * rt[0]]; return (q) => { const w = q.map((v, i) => v - CT[i]), m = r - dot(w, d); return [b[0] + (dot(w, rt) / (m * h * A) + 1) / 2 * b[2], b[1] + (1 - dot(w, up) / (m * h)) / 2 * b[3]]; }; };
 // four legs, three left turns: the heading, the wheel (+ right) and the push (0 middle, 1 forward) that each leg asks for

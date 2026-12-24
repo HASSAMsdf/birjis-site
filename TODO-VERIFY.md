@@ -692,3 +692,38 @@
 - [ ] **علامات التسجيل:** مرسومة XX-XXX حتى ما تكون تسجيل أحد، وارتفاعها بالمجسم أقل من الحد بـAF صفحة 8-17 (البطاقة تگول ما ينأخذ قياس من المجسم). قاعدة العراق ما بمصادرنا.
 - [ ] **لوحة الهوية:** حكم 14 CFR 45.13 (ممنوع نزعها إلا بشروط) ما انفتح نصه من هنا.
 - [ ] **هوائي GPS وحساس الحرارة:** مكانهما بالطول من قائمة المعدات، ومكانهما بالعرض ماكو له مصدر. الطائرة الوحدة ممكن ما تحمل الاثنين سوا.
+
+## دروس التوسعة E138–E157 وP141–P162: ما تركه المراجع المستقل مفتوحاً (2026-12-24)
+
+ملاحظات المراجع بالإنجليزي كما كتبها. لا رقم غير مؤكد منها معروض في درس.
+
+- **E142:** The firing order and cylinder numbering of the 172S engine itself are not given in our sources. The lesson says the picture is an example and sends the student to the engine manual.
+- **E144:** power.ex_imep is 165 psi in our data but PP 1-31 prints 1.65. The page's own answer (1,069 hp) only comes out with 165, and the lesson says so openly. I did not list this key as confirmed because the printed figure differs; a human should accept the correction.
+- **E145:** The angles are the handbook's teaching chart, and its own text gives other ranges (intake closes 50 to 75 degrees after bottom, PP 1-26; exhaust opens 50 to 75 before bottom on some engines, PP 1-27). The lesson warns that they are not the 172S engine's timing.
+- **E146:** The catalogue title uses the Arabic word «التفجر» while the glossary and pilot lessons use «الاحتراق الانفجاري». The lesson explains that they are the same thing; someone should decide on one word. PP 10-30 says light to medium detonation is not noticed, while PHAK 7-19 lists roughness and power loss in less severe cases; the lesson says it may not be felt.
+- **E147:** PP p. 2-4 gives about 12:1 for maximum power, but its own best-power band on the same page (0.0725 to 0.080) is about 13.8:1 to 12.5:1. The lesson keeps 'about' 12:1 and lists it in needs_review. PP p. 2-3 'power range... much leaner' also contradicts its Figure 2-1; the lesson does not use it.
+- **E149:** PP p. 6-1 credits the oil with up to 50 percent of the cooling, while its Figure 1-42 on p. 1-35 gives 5 to 10 percent. The lessons use the figure.
+- **E150:** The validator warns about bare numbers (80, 100, 50, 20...). They are oil grades, not values.
+- **E151:** The heat shares are for a general piston engine, not the 172S. The lesson says so.
+- **E152:** PHAK p. 5-29 calls the second number of a propeller size 'effective pitch' but defines it without slip, which is geometric pitch by PHAK p. 5-30 and PP p. 7-2. The lesson uses geometric.
+- **E153:** PP p. 7-4 says stresses rise 'in proportion to the rpm'. Centrifugal force follows the square, and the lesson uses the square.
+- **E154:** The damage-reading callout and strut compression on the ground come from lesson E038, the part card and statics, not from a sentence on a cited page. The seven new glossary terms are needs_review.
+- **E155:** That the engine mount is a welded steel-tube truss comes from its part card, which is needs_review.
+- **E156:** The manual names only wheel and brake fairings. The strut, wing-root and gear-leg fairings rest on part cards that are needs_review.
+- **E157:** The number and places of the wing plates are the 3D model's choice, not sourced. Lesson E011 speaks of belly panels, which this lesson does not claim; check against the maintenance manual. AF p. 1-39 'laminar airflow which causes lift' is imprecise and is not repeated.
+- **P142:** AFH p. 9-20 retards the throttle to idle only after the main wheels contact; NAV3 p. 4-46 wants idle as they touch. The lesson follows the 172S handbook. An instructor should confirm the wording.
+- **P144:** AWH prints the visibility example as '3 mi'; the fact stores it as SM. The catalogue title uses الرهج for haze while the glossary (P047) says الضباب الدخاني; the lesson names both, but one word should be chosen for the whole site.
+- **P145:** awh.close_rate (2.5) is not printed as a rate: Figure 12-1 on AWH p. 12-2 prints spreads that fall by 2.5 °C for each 1,000 ft.
+- **P148:** PHAK contradicts itself: the middle level starts at 6,500 ft on p. 12-16 and at 5,000 ft in the list on p. 12-17. 6,500 ft is used, and AWH Table 12-3 (p. 12-9) agrees. AWH Table 12-2 (p. 12-8) puts nimbo-form clouds at 7,000 to 15,000 ft while PHAK p. 12-15 lists nimbostratus as low; PHAK is followed.
+- **P150:** PHAK p. 12-20 gives 25 to 30 mph in the text and 20 to 35 mph in the comparison; 25 to 30 is used and AWH p. 11-6 agrees. PHAK p. 12-21 says the weather is not in advance of the front; AWH p. 11-6 says along or just ahead, and AWH is followed. The 200 miles of the squall line are not specified as SM or NM.
+- **P151:** Advice on sharp tools, hot water and wing covers, and the remark about lifting off in ground effect, is general practice and not on a cited page. AWH p. 6-3 lists frost under condensation; the lesson correctly describes deposition.
+- **P152:** PHAK p. 14-20 and AIM 4-3-9 describe the tetrahedron differently; the AIM form is used.
+- **P153:** AIM p. 4-3-1 does not say which mile is meant for the first call to the tower. The airport is invented.
+- **P154:** That an old runway may need a new number as variation drifts is an inference from PHAK p. 16-6, not a printed statement; listed in needs_review.
+- **P155:** AIM calls the chevron area unusable but does not print that it may not carry the weight; listed in needs_review.
+- **P157:** AFH p. 11-7 and AIM 2-1-6 differ on the yellow edge lights; the AIM form is used. The lesson has an empty acs list.
+- **P158:** AFH p. 8-4 does not say which mile the 2 miles are.
+- **P159:** AIM p. 4-1-4 does not say which mile the 10 miles are. Airport and call sign are invented.
+- **P160:** AIM prints no explicit list of what is not read back; that part is inference and is listed in needs_review.
+- **P161:** The acoustic reason for niner and the remark that Arabic has no P or V are general knowledge without a page; both are in needs_review.
+- **P162:** AIM lists more AWOS levels than AWH; the lesson does not count them. AIM p. 7-1-35 range is in nautical miles; AIM p. 4-1-11 does not name the mile of the visibility limit.

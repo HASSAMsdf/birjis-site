@@ -101,8 +101,9 @@ const writes = new Set(); let LABS = {}, MAP = {};
 // (b) run with every fact unverified and again with every fact changed: a fact's value with its unit that is drawn only in the first
 //     run comes from a literal fallback
 { const ctx0 = vm.createContext({}); ctx0.window = ctx0; vm.runInContext(fs.readFileSync(ROOT + '/src/js/186h-x_c172_data.gen.js', 'utf8'), ctx0);
+  const GENERAL = /^(ex|unit|temp|conv|mic|sg|water)\./;   // a worked example of a handbook, a unit or water itself is not the aircraft's number (400 lb of effort on the book's ramp and 400 px of a drawing are strangers)
   const FACTS = ctx0.C7D.facts, FV = new Set(), vals = (f) => (typeof f.value === 'number' ? [f.value] : String(f.value).match(/\d+(?:\.\d+)?/g) || []).map(Number);
-  for (const f of Object.values(FACTS)) if (f.status === 'verified') vals(f).forEach((v) => FV.add(v));
+  for (const [k, f] of Object.entries(FACTS)) if (f.status === 'verified' && !GENERAL.test(k)) vals(f).forEach((v) => FV.add(v));
   const ACC = /^(K\.(num|rng|fact|ft|unit)|fv|bagR)$/, bad = [];
   const nm = (n) => n.type === 'Identifier' ? n.name : n.type === 'MemberExpression' && !n.computed ? nm(n.object) + '.' + n.property.name : '';
   const kids = (x, fn) => { for (const k in x) { if (k === 'loc') continue; const v = x[k]; if (Array.isArray(v)) v.forEach(fn); else if (v && typeof v.type === 'string') fn(v); } };
@@ -141,7 +142,7 @@ const writes = new Set(); let LABS = {}, MAP = {};
       } catch (e) { seen.add('ERROR ' + String(e).slice(0, 80)); }
       out[id] = seen; } return out; };
   const U = run('unver'), Pt = run('perturb'), toks = [];
-  for (const k of Object.keys(FACTS)) { const f = FACTS[k]; if (f.status !== 'verified' || !f.unit || f.unit === '%') continue;   /* a percentage is the labs' relative scale */ const u = f.unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const k of Object.keys(FACTS)) { const f = FACTS[k]; if (f.status !== 'verified' || !f.unit || f.unit === '%' || GENERAL.test(k)) continue;   /* a percentage is the labs' relative scale */ const u = f.unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     vals(f).forEach((v) => { if (v) toks.push({ k, re: new RegExp('(^|[^\\d.,])(' + v.toLocaleString('en-US', { maximumFractionDigits: 2 }).replace(/[.,]/g, '\\$&') + '|' + String(v).replace('.', '\\.') + ')\\s*' + u + '(?![A-Za-z])') }); }); }
   const leak = [], err = [];
   for (const id of Object.keys(U)) { const pt = [...Pt[id]]; for (const x of U[id]) { if (x.startsWith('ERROR')) { err.push(id + ' ' + x); continue; }

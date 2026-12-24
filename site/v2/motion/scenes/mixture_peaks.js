@@ -3,7 +3,7 @@ import { cl, seg, lerp, alpha, mix, split, z1, tags, axes, plot, line, box, disc
 const R0 = 0.05, R1 = 0.102, pw = (r) => (r < 0.0725 ? 1 - 0.62 * ((0.0725 - r) / 0.0225) ** 1.7 : r > 0.08 ? 1 - 0.3 * ((r - 0.08) / 0.022) ** 1.5 : 1), hot = (r) => 1 - 0.5 * Math.abs((r - 0.067) / 0.035) ** 1.5;
 export default {
   id: "mixture_peaks", kind: "diagram", dur: 20,
-  labels: { "القدرة": "Power", "حرارة العادم": "Exhaust temperature", "غني": "Rich", "فقير": "Lean", "وقود زائد": "Fuel left over", "هواء زائد": "Air left over", "لا زيادة": "Nothing left over", "غير معتمد": "Not approved", "الخليط": "Mixture", "ضبط الدليل": "Manual's setting", "ينقص الوقود": "Less fuel" },
+  labels: { "القدرة": "Power", "حرارة العادم": "Exhaust temperature", "غني": "Rich", "فقير": "Lean", "وقود زائد": "Fuel left over", "هواء زائد": "Air left over", "لا زيادة": "Nothing left over", "ممنوع بالدليل": "Not approved", "الخليط": "Mixture", "ضبط الدليل": "Manual's setting", "ينقص الوقود": "Less fuel" },
   facts: [],
   draw(g, W, H, p, C, env) {
     const [A, B] = split(W, H, 0.55), z = z1(W, H), T = tags(g, W, H, C, env), S = [[0, 0.1], [0.2, 0.32, 0.0768], [0.42, 0.54, 0.067], [0.62, 0.72, 0.058], [0.82, 0.93, 0.0715]];
@@ -14,7 +14,7 @@ export default {
     plot(g, X, f(1), 1, C.sys, { dot: false, w: 3 }); plot(g, X, f(0), 1, C.accent, { dot: false, w: 3 });
     const v = u(r), px = X.X(v), Y = [X.Y(f(0)(v)), X.Y(f(1)(v))]; line(g, [[px, X.Y(0)], [px, X.Y(1) - 4]], alpha(C.ink, 0.6), 1.5); disc(g, px, Y[0], 6 * z, C.accent, C.bg, 2); disc(g, px, Y[1], 6 * z, C.sys, C.bg, 2);
     T.keep([px - 9 * z, Math.min(...Y) - 8 * z, 18 * z, Math.abs(Y[0] - Y[1]) + 16 * z]); T("القدرة", X.X(0.86), X.Y(f(0)(0.86)), { at: "t", d: 7, c: C.accent }); T("حرارة العادم", X.X(0.84), X.Y(f(1)(0.84)), { at: "b", d: 9, c: C.sys });
-    T("غني", X.X(1), X.Y(0), { at: "b", d: 5, c: C.muted }); T("فقير", X.X(0), X.Y(0), { at: "b", d: 5, c: C.muted }); if (zone > 0.5 && p < 0.84) T("غير معتمد", X.X(u(0.0585)), X.Y(0.16), { at: "c", c: C.power });
+    T("غني", X.X(1), X.Y(0), { at: "b", d: 5, c: C.muted }); T("فقير", X.X(0), X.Y(0), { at: "b", d: 5, c: C.muted }); if (zone > 0.5 && p < 0.84) T("ممنوع بالدليل", X.X(u(0.0585)), X.Y(0.16), { at: "c", c: C.power });
     if (p > 0.92) T("ضبط الدليل", px, X.Y(1) - 4, { at: "t", d: 4, c: C.ink });
     // the cylinder: fifteen circles of air, always the same; the fuel dots change with the ratio
     const n = 15 * r / 0.067, bw = Math.min(B[2] * 0.66, 300 * z), bh = Math.min(B[3] - 48 * z, bw * 0.52), bx = B[0] + B[2] * 0.06, by = B[1] + (B[3] - bh) / 2 - 6 * z, d = Math.min(bw / 9.2, bh / 3.7), warm = cl((hot(r) - 0.5) / 0.5, 0, 1);

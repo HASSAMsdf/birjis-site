@@ -2,7 +2,7 @@
 // airworthy now. The pilot's walk around it finds both. Repaired and written down, the record and the airplane agree again.
 import { seg, lerp, alpha, mix, split, z1, tags, line, poly, disc, box, person, lens, tick, cross, fade } from "../draw.js";
 // the box the camera frames (wing skin, main wheels, spinner, rudder; metres: forward, up, right) and the camera itself, so that a place of the aircraft can be put on the picture
-const CT = [0.0675, 1.175, 0], SZ = [8.285, 2.35, 10.56], DIR = [0.75, 0.36, -1], KK = 0.83, FOV = 26, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
+const CT = [0.0661, 1.1502, 0], SZ = [8.28, 2.3005, 10.56], DIR = [0.75, 0.36, -1], KK = 0.83, FOV = 26, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
 const proj = (b) => { const A = b[2] / b[3], h = Math.tan(FOV * Math.PI / 360), d = unit(DIR), r = Math.max(SZ[1] / 2 / h, Math.max(SZ[0], SZ[2]) / 2 / h / A, Math.hypot(...SZ) * 0.42 / h / Math.max(1, A)) * KK + Math.min(SZ[0], SZ[2]) / 2, rt = unit([d[2], 0, -d[0]]), up = [d[1] * rt[2] - d[2] * rt[1], d[2] * rt[0] - d[0] * rt[2], d[0] * rt[1] - d[1] * rt[0]]; return (q) => { const w = q.map((v, i) => v - CT[i]), m = r - dot(w, d); return [b[0] + (dot(w, rt) / (m * h * A) + 1) / 2 * b[2], b[1] + (1 - dot(w, up) / (m * h)) / 2 * b[3]]; }; };
 const three = (W, H) => split(W, H, W / H > 1.35 ? 0.62 : 0.61), fixed = (p) => seg(p, 0.87, 0.94);
 export default {

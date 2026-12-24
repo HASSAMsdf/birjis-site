@@ -2,7 +2,7 @@
 // the first source already says yes, and the airplane waits until it is repaired.
 import { seg, lerp, alpha, mix, split, z1, tags, line, poly, disc, box, rocker, plunger, spring, lens, cloud, sun, tick, cross, fade, label } from "../draw.js";
 // the box the camera frames (wing skin, main wheels, spinner, rudder; metres: forward, up, right) and the camera itself, so that a place of the aircraft can be put on the picture
-const CT = [0.0675, 1.175, 0], SZ = [8.285, 2.35, 10.56], DIR = [1, 0.2, -0.5], KK = 0.92, FOV = 26, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
+const CT = [0.0661, 1.1502, 0], SZ = [8.28, 2.3005, 10.56], DIR = [1, 0.2, -0.5], KK = 0.92, FOV = 26, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (a) => { const n = Math.hypot(...a); return a.map((v) => v / n); };
 const proj = (b) => { const A = b[2] / b[3], h = Math.tan(FOV * Math.PI / 360), d = unit(DIR), r = Math.max(SZ[1] / 2 / h, Math.max(SZ[0], SZ[2]) / 2 / h / A, Math.hypot(...SZ) * 0.42 / h / Math.max(1, A)) * KK + Math.min(SZ[0], SZ[2]) / 2, rt = unit([d[2], 0, -d[0]]), up = [d[1] * rt[2] - d[2] * rt[1], d[2] * rt[0] - d[0] * rt[2], d[0] * rt[1] - d[1] * rt[0]]; return (q) => { const w = q.map((v, i) => v - CT[i]), m = r - dot(w, d); return [b[0] + (dot(w, rt) / (m * h * A) + 1) / 2 * b[2], b[1] + (1 - dot(w, up) / (m * h)) / 2 * b[3]]; }; };
 const three = (W, H) => split(W, H, W / H > 1.35 ? 0.6 : 0.54), SRC = ["قواعد التشغيل", "KOEL", "توجيهات الصلاحية", "شهادة النوع"];
 export default {
@@ -12,7 +12,7 @@ export default {
   rect: (W, H) => three(W, H)[0],
   view: (p) => ({ anim: { propeller: 14 * seg(p, 0.63, 0.77) }, cam: { fit: ["wing_skin", "main_wheel_tire", "spinner", "rudder"], dir: DIR, k: KK, fov: FOV } }),
   over(g, W, H, p, C, env) {
-    const [A, B] = three(W, H), z = z1(W, H), T = tags(g, W, H, C, env), P = proj(A), wide = B[0] > 0, nt = seg(p, 0.755, 0.79), night = p > 0.772, fix = seg(p, 0.92, 0.95), off = seg(p, 0.47, 0.52), pl = seg(p, 0.54, 0.6), tube = P([2.085, 1.83, -2.75]), L = P([1.87, 2.08, -5.4]), R = P([1.87, 2.08, 5.4]);
+    const [A, B] = three(W, H), z = z1(W, H), T = tags(g, W, H, C, env), P = proj(A), wide = B[0] > 0, nt = seg(p, 0.755, 0.79), night = p > 0.772, fix = seg(p, 0.92, 0.95), off = seg(p, 0.47, 0.52), pl = seg(p, 0.54, 0.6), tube = P([2.085, 1.798, -1.66]), L = P([1.87, 2.08, -5.4]), R = P([1.87, 2.08, 5.4]);
     if (nt) { g.fillStyle = alpha(C.bg, 0.66 * nt); g.fillRect(...A); for (let i = 0; i < 16; i++) disc(g, A[2] * ((i * 0.377) % 1), A[3] * ((i * 0.173) % 0.3), 1.2, alpha(C.ink, 0.7 * nt)); }
     const q = [24 * z, 24 * z]; if (nt < 1) fade(g, 1 - nt, () => sun(g, ...q, 9 * z, C)); if (nt) fade(g, nt, () => { disc(g, ...q, 11 * z, C.ink); disc(g, q[0] + 5 * z, q[1] - 3 * z, 9.5 * z, C.bg); });
     // the lights on the wingtips: the airplane's left red, its right green

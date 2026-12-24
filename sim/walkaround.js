@@ -76,7 +76,7 @@ export const POINTS = [
   P("left_fuel", "wing_l", "وقود الخزان الأيسر وغطاؤه", "Left tank fuel and cap", { node: "fuel_filler_cap", box: L, pick: "center" }),
   P("left_sump", "wing_l", "صنبور تصريف الخزان الأيسر", "Left tank sump drain", { node: "fuel_sampler_drain", box: [[-99, -99, -99], [99, 99, -0.5]], pick: "center" }, [], "sampler"),
   P("left_tire", "wing_l", "إطار العجلة الرئيسية اليسرى", "Left main tire", { node: "main_wheel_tire", box: L, pick: "out" }),
-  P("pitot", "wing_l", "أنبوب البيتوت", "Pitot tube", { node: "pitot_static", box: [[-99, -99, -99], [99, 99, -2]], pick: "front" }, ["pitot_cover", "pitot_blocked"]),
+  P("pitot", "wing_l", "أنبوب البيتوت", "Pitot tube", { node: "pitot_static", box: [[-99, -99, -99], [99, 99, -1.3]], pick: "front" }, ["pitot_cover", "pitot_blocked"]),
   P("fuel_vent", "wing_l", "فتحة تهوية الخزان", "Fuel tank vent", { node: "fuel_vent_line", pick: "bottom" }),
   P("stall_warn", "wing_l", "فتحة منبّه الانهيار", "Stall warning opening", { node: "stall_warning_inlet", pick: "front" }),
   P("left_tiedown", "wing_l", "رباط الجناح الأيسر", "Left wing tie-down", { node: "wing_strut", box: [[-99, 1.8, -99], [99, 99, -0.5]], pick: "top" }, ["tiedown_l"]),
