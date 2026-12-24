@@ -125,7 +125,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
         // the hub's «افتح في التطبيق» comes back to the app with the Cessna picked; ?ac= and ?tab= together open that section of it
         await Promise.all([pg.waitForURL((u) => u.pathname === '/' && u.search === '?ac=c172', { timeout: 15000 }), pg.click('.hero .toolbar a[href="/?ac=c172"]')]);
         await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
-        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===100'), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
+        ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&Object.keys(PARTS).filter(partVisible).length===' + CNT.PARTS), `${T}: /c172/ «افتح في التطبيق» → /?ac=c172 opens the app on the Cessna's parts`);
         await pg.goto(URL + '?ac=c172&tab=spec', { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&S.ac==="c172"', null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
         ok(await pg.evaluate('S.ac==="c172"&&S.tab==="spec"'), `${T}: /?ac=c172&tab=spec opens the Cessna's specifications`);
         // the cockpit deep link (186e → 186k c7Cockpit): the Cessna's Cockpit tab on the classic panel, both hotspots lit, the first one's

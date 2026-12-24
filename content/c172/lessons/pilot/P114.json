@@ -101,7 +101,7 @@
   {
    "type": "show3d",
    "label": "أنبوب بيتو تحت الجناح الأيسر",
-   "label_en": "The pitot tube under the left wing",
+   "label_en": "Where the pitot tube sits: under the left wing",
    "parts": [
     "pitot_mast",
     "wing"

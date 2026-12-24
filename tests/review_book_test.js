@@ -114,7 +114,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
   { const S = await open(1280, 800, F('index.html')), pg = S.pg, T = 'index.html';
     try {
       const btn = await pg.evaluate('[...document.querySelectorAll("[data-v=index] a.btn")].find((a)=>a.getAttribute("href")==="c172.html")?.textContent||""');
-      ok(btn === 'افتح المجسّم ثلاثي الأبعاد (100 قطعة)', `${T}: the start view has «${btn}» → c172.html`);
+      ok(btn === `افتح المجسّم ثلاثي الأبعاد (${CNT.PARTS} قطعة)`, `${T}: the start view has «${btn}» → c172.html`);
       const L = await pg.evaluate('({site:document.querySelectorAll("a[href^=\\"/c172/?parts\\"]").length, lessons:[...document.querySelectorAll("article[data-v^=E] a.show3d, article[data-v^=P] a.show3d")].map((a)=>a.getAttribute("href")), parts:document.querySelectorAll("article[data-v^=part-] a.show3d[href^=\\"c172.html#parts=\\"]").length})');
       ok(!L.site && L.lessons.length > 50 && L.lessons.every((h) => /^c172\.html#parts=[a-z0-9_,]+(&mode=[a-z]+)?$/.test(h)), `${T}: ${L.lessons.length} lesson links «اعرض على الطائرة» go to c172.html#parts=… (none to the site)`);
       ok(L.parts === PCAT.length, `${T}: every part card has «اعرضها على الطائرة» → c172.html#parts=<id> (${L.parts})`);
@@ -142,7 +142,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       ok(one && await pg.evaluate('S.ac==="c172"&&S.tab==="parts"'), `${T}: after an account change there is one section card, the Cessna's, and its redrawn button still opens the viewer`);
       // one aircraft: no selector to pick it from (000-visible.js)
       await pg.waitForFunction('S.ac==="c172"&&(!GLOK||(GL.dbg()&&GL.dbg().key==="c172"))', null, { timeout: 30000 }); await pg.waitForTimeout(600);
-      ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===100&&!document.querySelector(".c7")&&document.querySelector(".top .seg").hidden'), `${T}: the app is on the Cessna, with its 100 parts and no aircraft selector`);
+      ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===' + CNT.PARTS + '&&!document.querySelector(".c7")&&document.querySelector(".top .seg").hidden'), `${T}: the app is on the Cessna, with its parts and no aircraft selector`);
       // the Cessna's text is in this copy: every Cessna item reads "inline", nothing is locked, nothing is asked of a server
       ok(await pg.evaluate('acC7Full()&&!!C7_INLINE.lessons&&!!C7_INLINE.parts&&!!C7_INLINE.ckmodes&&["E001","E002","P100"].every((x)=>c7State("lesson",x)==="inline")&&c7State("part","propeller")==="inline"&&!acLocked("lesson","c7e",1)&&!acLocked("part","c7_propeller")&&!acLocked("cockpit","check")'), `${T}: the review payload fills C7_INLINE; every Cessna lesson, card and cockpit mode is "inline" and open`);
       // every Cessna lesson is readable here: the lesson of the day and the daily plan may offer them, the journey lists both books
