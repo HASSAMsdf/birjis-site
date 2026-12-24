@@ -1,0 +1,22 @@
+// E006: one search by the aircraft's model lights only the airframe. The engine, the propeller and each installed appliance are searched for themselves; the emergency transmitter in the tail has a directive the
+// first search never showed. Its time runs on two measures, and the one that ends first is the due point.
+import { cl, seg, lerp, alpha, mix, split, z1, tags, label, line, box, bar, doc, tick, cross, lens, disc, fade } from "../draw.js";
+const ENG = ["crankcase", "cylinder_assembly", "rocker_box_cover", "oil_sump_screen", "accessory_housing", "intake_pipe", "magnetos"], AIR = ["fuselage", "wing", "wing_skin", "wingtip", "aileron", "wing_flaps", "wing_strut", "horizontal_stabilizer", "elevator", "vertical_stabilizer", "rudder", "cabin_door", "windshield", "main_gear_strut", "main_wheel_tire", "wheel_fairing", "nose_gear_strut", "nose_gear_fork", "nose_wheel_tire"];
+const AT = [0.02, 0.18, 0.32, 0.46], NM = ["الهيكل", "المحرك", "المروحة", "الأجهزة"], two = (W, H) => (W > H * 2.2 ? split(W, H, 0.56) : [[0, 0, W, H * 0.54], [0, H * 0.54, W, H * 0.46]]), all = (l, v) => Object.fromEntries(l.map((i) => [i, v]));
+export default {
+  id: "directive_search", kind: "model", dur: 28, three: "aircraft",
+  labels: { "الهيكل": "Airframe", "المحرك": "Engine", "المروحة": "Propeller", "الأجهزة": "Appliances", "جهاز إرسال الطوارئ": "ELT", "الوقت في الخدمة": "Time in service", "الفحص السنوي التالي": "Next annual", "غير صالحة للطيران": "Not airworthy" },
+  facts: [],
+  rect: (W, H) => two(W, H)[0],
+  view: (p, C) => { const n = p < 0.17 ? 0 : p < 0.31 ? 1 : p < 0.45 ? 2 : 3, late = p > 0.76 && p < 0.86; return { ghost: "rest", solid: n === 0 || p > 0.92 ? AIR : [], glow: n === 1 ? all(ENG, C.accent) : n === 2 ? { propeller: C.accent } : n === 3 && p < 0.92 ? { elt: late ? C.power : C.accent } : {}, cam: { fit: ["propeller", "rudder", "wing_strut"], dir: [0.42, 0.16, -1], k: 0.92, fov: 28 } }; },
+  over(g, W, H, p, C, env) {
+    const [A, B] = two(W, H), z = z1(W, H), T = tags(g, W, H, C, env), fs = T.fs, wide = B[0] > 0, rtl = env.lang !== "en", b = [B[0] + 6, B[1] + (wide ? 12 * z : 4), B[2] - 12, B[3] - (wide ? 24 * z : 10)], cw = b[2] / 4, dh = Math.min(b[3] * lerp(0.74, 0.44, seg(p, 0.6, 0.63)), cw * (wide ? 1.6 : 1.3)), dw = Math.min(cw * 0.8, dh * 0.8), y0 = b[1] + (wide && p < 0.63 ? b[3] * 0.18 * (1 - seg(p, 0.6, 0.63)) : 0), due = p > 0.6 ? seg(p, 0.62, 0.74) : 0, done = p > 0.88, CX = (i) => b[0] + cw * ((rtl ? 3 - i : i) + 0.5);
+    // the four searches and what each brings back
+    NM.forEach((n, i) => { const u = seg(p, AT[i] + 0.03, AT[i] + 0.08), r = p > AT[i] + 0.1, now = p >= AT[i] && (i > 2 || p < AT[i + 1]), x = CX(i), y = y0 + 2, bad = i === 3 && !done, c = now ? C.accent : C.muted; box(g, x - dw / 2, y, dw, dh, 4, null, alpha(c, 0.6), 1.2); if (u > 0) fade(g, u, () => doc(g, x - dw / 2, y + (1 - u) * 16 * z, dw, dh, C, { lines: 4, c, tab: i === 3 ? (p > 0.76 && bad ? C.power : C.accent) : C.struct, ink: i === 1 ? C.muted : C.ink }));
+      if (r) { const m = [x + dw * 0.32, y + dh * 0.84]; if (i === 1) { disc(g, ...m, 9 * z, C.muted); line(g, [[m[0] - 4 * z, m[1]], [m[0] + 4 * z, m[1]]], C.bg, 2.4); } else if (bad) cross(g, ...m, 9 * z, C, p > 0.76 ? C.power : C.caution); else tick(g, ...m, 9 * z, C); } label(g, env.t(n), x, y + dh + 12 * z, { s: fs, w: now ? 700 : 600, c: now ? C.accent : C.ink, mw: cw - 6 }); });
+    // the due point: two measures, whichever ends first
+    const y2 = b[1] + b[3] * 0.65; fade(g, seg(p, 0.61, 0.64), () => { [["الوقت في الخدمة", 1.02], ["الفحص السنوي التالي", 0.62]].forEach(([n, k], i) => { const y = y2 + i * b[3] * 0.2, v = done && !i ? 0.08 * seg(p, 0.9, 1) : Math.min(1, due * k), hit = v >= 1, tx = b[2] * 0.44, bx = rtl ? b[0] : b[0] + tx; label(g, env.t(n), rtl ? b[0] + b[2] : b[0], y + 8 * z, { s: fs, w: 600, c: hit ? C.power : C.ink, a: rtl ? "right" : "left", mw: tx - 6 }); bar(g, bx, y, b[2] - tx, 16 * z, v, C, { c: hit ? C.power : done ? C.hyd : C.accent }); line(g, [[bx + b[2] - tx, y - 4 * z], [bx + b[2] - tx, y + 20 * z]], C.ink, 2.4); }); });
+    // on the aircraft
+    const e = env.at("elt"), q = env.at("fuselage"); if (p > 0.48 && p < 0.92) T("جهاز إرسال الطوارئ", e[0], e[1], { at: "tT", d: 26 * z, lead: true, c: p > 0.76 && !done ? C.power : C.accent }); if (p > 0.76 && p < 0.88) { label(g, env.t("غير صالحة للطيران"), A[0] + A[2] / 2, A[1] + A[3] - 14 * z, { s: fs + 2, w: 700, c: C.power, bg: alpha(C.bg, 0.8) }); }
+  },
+};

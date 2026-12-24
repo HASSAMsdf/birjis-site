@@ -67,6 +67,50 @@
    "text_en": "Every directive has more or less fixed sections: the effective date; applicability (models and serial numbers, and sometimes part numbers); a description of the unsafe condition; compliance times; the required actions; alternative methods of compliance; and related information. Read the applicability section carefully, because a single serial number outside the range changes the verdict.\n\nCompliance times are often written with two criteria, such as a period of time in service after the effective date or the next annual inspection, whichever comes first. The directive still applies even if the aircraft or the part has been altered; if the alteration prevents the action from being done as written, request an Alternative Method of Compliance (AMOC). And if the service bulletin on which the directive is based differs from the directive's text, follow the directive."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "directive_search",
+   "caption": "بحث واحد لا يكفي: لكل منتج توجيهاته",
+   "caption_en": "One search is not enough: each product has its own directives",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "تبحث بطراز الطائرة ورقمها التسلسلي: تجد توجيهات الهيكل وحده، وسجلها كامل.",
+     "text_en": "You search by the airplane's model and serial number: you find directives for the airframe only, and their record is complete."
+    },
+    {
+     "at": 0.18,
+     "show": 0.3,
+     "text": "تبحث عن المحرك بطرازه ورقمه: توجيه يخص دفعة أخرى، فلا ينطبق، وتكتب السبب.",
+     "text_en": "You search for the engine by its model and number: a directive covers another production batch, so it does not apply, and you write down why."
+    },
+    {
+     "at": 0.32,
+     "show": 0.44,
+     "text": "ثم المروحة بطرازها ورقمها، فلها توجيهاتها أيضاً.",
+     "text_en": "Then the propeller by its model and number, because it has directives of its own."
+    },
+    {
+     "at": 0.46,
+     "show": 0.59,
+     "text": "ثم كل جهاز مركّب: لجهاز إرسال الطوارئ في الذيل توجيه لم يُظهره بحثك الأول، ولا أثر لتنفيذه.",
+     "text_en": "Then every installed appliance: the emergency locator transmitter in the tail has a directive that your first search did not show, with no record of compliance."
+    },
+    {
+     "at": 0.6,
+     "show": 0.86,
+     "text": "للموعد معياران، والعبرة بالذي يحل أولاً. فات الموعد، فالطائرة غير صالحة للطيران مهما بدت سليمة.",
+     "text_en": "The compliance time has two criteria, and the one that comes first counts. It has passed, so the airplane is not airworthy, however sound it looks."
+    },
+    {
+     "at": 0.88,
+     "text": "تنفّذ التوجيه وتدوّن طريقة الامتثال، ثم تحسب الموعد التالي إن كان التوجيه متكرراً.",
+     "text_en": "You comply with the directive and record the method of compliance, then work out the next due time if it is recurring."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "طرق الامتثال",
    "heading_en": "Methods of compliance",

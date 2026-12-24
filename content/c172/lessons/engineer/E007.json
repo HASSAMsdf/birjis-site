@@ -55,6 +55,44 @@
    "text_en": "FAA Form 337 is the record of a major repair or alteration, and advisory circular AC 43.9-1G explains how to complete it. It contains the identity of the aircraft and the owner; a block for the authority's approval when the approval is a field approval; the type of unit repaired or altered (airframe, engine, propeller or appliance); a conformity statement signed by the person who did the work; the approval for return to service block, signed by an Inspection Authorization holder or an authorized repair station; and a detailed description of the work that cites the approved data and its revisions and the change in weight and balance.\n\nUnder Appendix B to Part 43, the original is given to the owner to keep with the records, and a copy is sent to the FAA Aircraft Registration Branch within a short deadline, set by the appendix, after the return to service, not to the local FAA office. An entry referring to the form is also made in the aircraft's records."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "form_337",
+   "caption": "دعامة متضررة: من البيانات المعتمدة إلى نسختي النموذج",
+   "caption_en": "A damaged strut: from approved data to the two copies of the form",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "تقوية دعامة الجناح المتضررة تمس متانة الهيكل، فهي إصلاح كبير، ولا تبدأ به بعد.",
+     "text_en": "Reinforcing the damaged wing strut affects structural strength, so it is a major repair, and you do not start yet."
+    },
+    {
+     "at": 0.21,
+     "show": 0.36,
+     "text": "البيانات المعتمدة تأتي أولاً. حين تصبح بيدك يجوز أن يبدأ العمل.",
+     "text_en": "The approved data comes first. Once you have it, the work may begin."
+    },
+    {
+     "at": 0.38,
+     "show": 0.515,
+     "text": "يُنفَّذ الإصلاح وفق هذه البيانات.",
+     "text_en": "The repair is carried out according to that data."
+    },
+    {
+     "at": 0.55,
+     "show": 0.77,
+     "text": "على نموذج 337 توقيعان: منفّذ العمل يوقّع بيان المطابقة، ثم يفحصه حامل تفويض الفحص ويوقّع الإعادة إلى الخدمة.",
+     "text_en": "Form 337 takes two signatures: the person who did the work signs the conformity statement, then the Inspection Authorization holder inspects it and signs the approval for return to service."
+    },
+    {
+     "at": 0.79,
+     "text": "تذهب نسخة موقّعة إلى المالك ليحفظها مع السجلات، ونسخة ثانية إلى قسم تسجيل الطائرات، لا إلى المكتب المحلي.",
+     "text_en": "A signed copy goes to the owner to keep with the records, and a second copy goes to the Aircraft Registration Branch, not to the local office."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "airworthiness_chain",
    "caption": "التعديل الكبير المعتمد يُبقي الطائرة مطابقة لتصميم نوعها بعد تعديله، ونموذج 337 يوثّق هذه الحلقة في سلسلة الصلاحية.",
