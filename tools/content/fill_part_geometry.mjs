@@ -9,5 +9,6 @@ let n = 0;
 for (const id of ids) { const f = path.join(dir, id + ".json"); if (!fs.existsSync(f) || !G[id]) { console.log("skip", id); continue; }
   const P = JSON.parse(fs.readFileSync(f)), { center: c, size: s, explode } = G[id], d = Math.max(1.2, Math.hypot(...s) * 1.8);
   P.camera = { pos: [Math.round((c[0] + d * 0.55) * 100) / 100, Math.round((c[1] + d * 0.45) * 100) / 100, Math.round((c[2] - d * 0.75) * 100) / 100], target: c };
+  if (G[id].camera) P.camera = G[id].camera;   // a small part (site/v2/viewer/parts/): close to one piece of it (model.js closeUp)
   P.explode = explode; P.mesh_nodes = [id]; fs.writeFileSync(f, JSON.stringify(P, null, 1) + "\n"); n++; }
 console.log(`filled ${n} part file(s)`);

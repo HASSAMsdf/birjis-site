@@ -56,7 +56,7 @@ export function createExterior(opts = {}) {
   if (!P || typeof P.v !== "function") throw new Error("exterior: createExterior({ P }) needs sim/params.js");
   const quality = opts.quality === "low" ? "low" : "high";
   const t0 = performance.now();
-  const B = buildC172();
+  const B = buildC172({ detail: false });   // without the small teaching parts
   const src = B.root;
   src.updateMatrixWorld(true);
   const noseX = B.groups.prop.position.x + P.v("prop.plane_x");

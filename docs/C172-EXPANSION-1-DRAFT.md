@@ -214,7 +214,7 @@ N. الجناح من الخارج
 101 | wing_root_fairing | Wing root fairing | غطاء جذر الجناح الانسيابي | 57 | EXT | wing_skin
 102 | strut_fairing_upper | Upper strut fairing | الغطاء الانسيابي العلوي للدعامة | 57 | EXT | wing_strut
 103 | strut_fairing_lower | Lower strut fairing | الغطاء الانسيابي السفلي للدعامة | 57 | EXT | wing_strut
-104 | wing_tiedown_ring | Wing tie-down ring | حلقة ربط الجناح | 10 | EXT | wing_strut
+104 | wing_tiedown_ring | Wing tie-down ring | حلقة ربط الجناح | 10 | EXT | wing_skin
 105 | wing_inspection_plate | Wing inspection plate | غطاء فتحة فحص الجناح | 57 | EXT | wing_skin
 106 | aileron_hinge | Aileron hinge | مفصلة الجنيح | 57 | EXT | aileron
 107 | aileron_balance_weight | Aileron balance weight | ثقل موازنة الجنيح | 57 | EXT | aileron

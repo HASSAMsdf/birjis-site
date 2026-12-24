@@ -7,7 +7,7 @@
 //   node tools/legacy/c172_gen.mjs --check          rebuilds in memory and fails if a committed file differs (check.sh)
 // Targets:
 //   model  src/js/186g-x_c172_model.gen.js  from site/v2/viewer/model.js (the /c172/ viewer's own model, unchanged): C7M =
-//          {buildC172, SYS, CYL} as an IIFE on the app's global three r128. "three" resolves to that global ({} when three.js
+//          {buildC172, chooseSmall, SYS, CYL} as an IIFE on the app's global three r128. "three" resolves to that global ({} when three.js
 //          did not load: the file then only defines C7M, so the no-3D path still boots), and three's BufferGeometryUtils to a merge of
 //          the non-indexed position + normal geometries that model.js merge() hands over (r128's global build has none).
 //          data/c172s-training-values.json comes in as model.js's own rows only (viewerValues below), so a flight row leaves it as is.
@@ -148,7 +148,7 @@ const airCode = async () => { const V = views(JSON.parse(await modelPoints()), r
 const motionCode = async () => header("motion", "site/v2/motion (player.js, kit.js, scenes/)", "the lessons' motion player and its scenes (C7MO), as a text that 186r starts when a lesson needs it")
   + "var C7MO_SRC=" + JSON.stringify(await iife("C7MO", 'export { mount, mountAll, sweep } from "./site/v2/motion/player.js"; export { SCENES } from "./site/v2/motion/scenes/index.js";', [viewerValues(), airFromData])).replace(/[\u2028\u2029]/g, (c) => "\\u" + c.charCodeAt(0).toString(16)) + ";\n";
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
-  + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128, viewerValues()]);
+  + await iife("C7M", 'export { buildC172, chooseSmall, SYS, CYL } from "./site/v2/viewer/model.js";', [r128, viewerValues()]);
 
 // ---------- data: C7D (public) + C7R (render.mjs)
 // the spec tab: [fact key, label_ar, label_en]; every key must be a VERIFIED fact (else the generator fails), labels hold no number

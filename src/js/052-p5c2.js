@@ -467,7 +467,9 @@ const GL = !HAS3D ? null : (()=>{
 
   function symR(list){ let r=false; B.root.traverse(m=>{ const u=m.userData; if(u&&u.id&&!u.child&&!u.mirror&&m.geometry&&m.visible&&list.indexOf(u.id)>=0) r=true; }); return r; }
   function focus(ids,xr,tight,ang,both){
-    if(!B) return; const list=[].concat(ids); const box=new THREE.Box3(); let n=0;
+    if(!B) return; const list=[].concat(ids), sm=list.length===1&&B.c7Near&&B.c7Near[list[0]];
+    if(sm&&!xr){ goal.t.copy(sm[0]); goal.r=Math.max(0.75,sm[1]*2.6); goal.on=true; touched=true; if(ang) vgoal={theta:ang[0],phi:ang[1]}; return; }   /* (c7) a small part of the Cessna: the camera goes close to one piece of it */
+    const box=new THREE.Box3(); let n=0;
     B.root.updateMatrixWorld(true);
     const hasR=both?false:symR(list);   /* (v32) both=true frames the mirrored copies too (all four engines from the front) */   /* a mirrored part (engines, wings, tail halves) is framed at its right-hand copy, not at the fuselage between the two */
     const intSel=list.some(id=>PARTS[id]&&PARTS[id].int);   /* an X-ray part is framed before the sync that makes its layer visible */
@@ -502,7 +504,7 @@ const GL = !HAS3D ? null : (()=>{
     if(mk&&mk.visible&&!lent){ const t=performance.now()/1000, w=(Math.sin(t*3.4)+1)/2, k=Math.max(0.12,sph.r*0.018), u=mk.userData;
       u.core.scale.setScalar(k); u.halo.scale.setScalar(k*(1.9+1.7*w)); u.halo.material.opacity=0.42-0.3*w; ch=true; }
     if(flowOn&&flowObj){ if(flowObj.userData.step) flowObj.userData.step(1/60); else flowStep(1/60); ch=true; }
-    if(ch){ place(); if(airport&&airport.update&&envMode==="hangar") airport.update(cam.position); if(shDirty){ ren.shadowMap.needsUpdate=true; shDirty=false; } ren.render(scene,cam); dirty=false; renderedLast=true; if(H.frame) H.frame(); } else renderedLast=false;
+    if(ch){ place(); if(airport&&airport.update&&envMode==="hangar") airport.update(cam.position); if(B&&B.c7Small) B.c7Small(cam,cvs.clientHeight||cvs.height,getState()); if(shDirty){ ren.shadowMap.needsUpdate=true; shDirty=false; } ren.render(scene,cam); dirty=false; renderedLast=true; if(H.frame) H.frame(); } else renderedLast=false;
   }
   function setPR(v){ prCur=v; ren.setPixelRatio(v); resize(); }
   function frame(){

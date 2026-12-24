@@ -89,9 +89,13 @@ const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" 
     const v = new THREE.Vector3(), r2 = (x) => [x.x, x.y, x.z].map((k) => Math.round(k * 100) / 100), geo = {};
     for (const [id, g] of Object.entries(M.parts)) { const b = new THREE.Box3(); g.traverse((m) => { if (!m.isMesh) return; const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) b.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld)); });
       geo[id] = { center: r2(b.getCenter(new THREE.Vector3())), size: r2(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }
-    return JSON.stringify({ rev: THREE.REVISION, parts: Object.keys(M.parts).length, meshes, tris, geo, sys: Object.keys(C7M.SYS).length, cyl: C7M.CYL.length }); })()`, ctx);
+    const base = (() => { const Q = C7M.buildC172({ detail: false }); let m = 0, t = 0; Q.root.traverse((o) => { if (o.isMesh) { m++; const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return [Object.keys(Q.parts).length, m, t]; })();
+    const heavy = Object.entries(M.parts).filter(([, g]) => g.userData.detail !== undefined).filter(([, g]) => { let t = 0; for (const o of g.children) if (o.isMesh) t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; return t > 1500 || t < 1 || !(g.userData.explode || []).some((x) => Math.abs(x) > 0.02) || !(g.userData.focus && g.userData.focus.every(Number.isFinite)); }).map(([id]) => id);
+    return JSON.stringify({ base, heavy, rev: THREE.REVISION, parts: Object.keys(M.parts).length, meshes, tris, geo, sys: Object.keys(C7M.SYS).length, cyl: C7M.CYL.length }); })()`, ctx);
   const R = JSON.parse(r);
-  ok(R.rev === "128" && R.parts === CNT.PARTS && R.meshes === 137 && R.tris === 39223 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 137 / 39,223), SYS ${R.sys}, CYL ${R.cyl}`);
+  ok(R.rev === "128" && R.parts === CNT.PARTS && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts (the catalog has ${CNT.PARTS}), ${R.meshes} meshes, ${R.tris} triangles, SYS ${R.sys}, CYL ${R.cyl}`);
+  ok(R.base.join() === "100,137,39223", `without the small parts (site/v2/viewer/parts/; the flight page's outside view) it is the aircraft it always was: ${R.base.join(" / ")} (100 parts / 137 meshes / 39,223 triangles)`);
+  ok(R.heavy.length === 0, `no small part is heavier than 1,500 triangles, and each has a take-apart move and a close-up: ${R.heavy.join(", ") || "none"}`);
   const J = JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/model-nodes.json"), "utf8")).geometry, diff = [];
   for (const id of new Set([...Object.keys(J), ...Object.keys(R.geo)])) { const a = R.geo[id], b = J[id];
     if (!a || !b) { diff.push(id + (a ? " not in model-nodes.json" : " not built")); continue; }

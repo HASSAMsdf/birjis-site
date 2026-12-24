@@ -1,6 +1,7 @@
 // Procedural Cessna 172S for Birjis (original geometry written in code: no third-party model, no logos, no registration marks).
-// Every one of the 100 teaching parts of content/catalog/parts.json is an Object3D named with its part_id
-// (userData: {part_id, system, explode:[x,y,z], schematic}). Internal parts (spars, ribs, cables, engine internals, fuel lines…)
+// Every teaching part of content/catalog/parts.json is an Object3D named with its part_id
+// (userData: {part_id, system, explode:[x,y,z], schematic, detail}). The first 100 are built here; the later ones, small things mounted on them
+// (hinges, lights, handles, switches), in site/v2/viewer/parts/ (docs/PARTS-3D-HOWTO.md): `detail` parts, drawn only when they are big enough on the screen. Internal parts (spars, ribs, cables, engine internals, fuel lines…)
 // are schematic and hidden until X-ray / systems / cutaway / the engine lab. Units: metres, +X forward, +Y up, +Z right.
 // Every dimension of the aircraft is read from data/c172s-training-values.json (training values: most are estimates or measured
 // off a drawing, see `verified` there); only the look (how square a section is, where the paint lines run, how fine the mesh is)
@@ -9,9 +10,10 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import TV from "../../../data/c172s-training-values.json";
+import { DETAILS } from "./parts/index.js";
 
 export const SYS = { structure: "#8A9BA7", cabin: "#C9B48A", tail: "#8A9BA7", controls: "#5FA4EA", gear: "#A98AE0", engine: "#9AA3AD", oil: "#D9822B", fuel: "#E0A642", induction: "#3CC4C6", ignition: "#F0705F", prop: "#B8BEC6", electrical: "#6FA8FF", instruments: "#52C28A" };
-const GROUP_SYS = { A: "structure", B: "cabin", C: "tail", D: "controls", E: "gear", F: "engine", G: "oil", H: "fuel", I: "induction", J: "ignition", K: "prop", L: "electrical", M: "instruments" };
+const GROUP_SYS = { A: "structure", B: "cabin", C: "tail", D: "controls", E: "gear", F: "engine", G: "oil", H: "fuel", I: "induction", J: "ignition", K: "prop", L: "electrical", M: "instruments", N: "structure", O: "structure", Q: "tail", R: "gear", S: "cabin", T: "instruments" };
 
 export function materials() {
   const lamp = (name, color, emissive, k) => new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: k, roughness: 0.25, metalness: 0, name });
@@ -21,6 +23,7 @@ export function materials() {
     stripe2: new THREE.MeshStandardMaterial({ color: 0x1b2433, roughness: 0.4, metalness: 0.05, name: "stripe2" }),
     glass: new THREE.MeshStandardMaterial({ color: 0x223040, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.38, depthWrite: false, name: "glass" }),
     metal: new THREE.MeshStandardMaterial({ color: 0xc3c8ce, roughness: 0.3, metalness: 1, name: "metal" }),                 // bare aluminium and steel
+    plate: new THREE.MeshStandardMaterial({ color: 0xe2e5e9, roughness: 0.45, metalness: 0.1, name: "plate" }),               // small covers and fairings in the body colour (they are not on the painted skin's detail sheet)
     dark: new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.55, metalness: 0.3, name: "dark" }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.93, metalness: 0, name: "rubber" }),              // tyres
     interior: new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.8, metalness: 0.05, name: "interior" }),
@@ -210,14 +213,25 @@ function hinge(parent, piv, a, b, axis) { const w = new THREE.Group(); w.name = 
   const inv = w.matrix.clone().invert(); return (g) => g.applyMatrix4(inv); }
 
 export const CYL = [[-0.2, 1], [-0.07, -1], [0.07, 1], [0.2, -1]];   // engine cylinders [x, side]: horizontally opposed, staggered
+/** which of the small parts are drawn in this picture (both viewers ask before each one). rows: {n: its meshes, z: the size of one piece in metres, at: its place in the world, near: it
+    or what carries it is chosen}; k = pixels of one metre seen from one metre away. A part is drawn when it is chosen, or at least 9 pixels across; of the parts far from the camera only
+    the biggest, up to 8 meshes, and of the close ones in the picture up to 40, so the drawing stays as light with hundreds of parts as it was with none */
+export function chooseSmall(rows, cam, k, v) {
+  const L = []; for (const r of rows) { r.on = r.near; if (r.near) continue; const d = Math.max(0.1, cam.position.distanceTo(r.at)); if ((r.z * k) / d < 9) continue; const far = d > 5; if (!far) { v.copy(r.at).project(cam); if (Math.abs(v.x) > 1.15 || Math.abs(v.y) > 1.15 || v.z > 1) continue; } L.push([r, far, far ? r.z : r.z / d]); }
+  const left = [40, 8]; for (const [r, far] of L.sort((a, b) => b[2] - a[2])) { const q = far ? 1 : 0; if (left[q] >= r.n) { left[q] -= r.n; r.on = true; } } }
+/** where to stand to look at one of the small parts (site/v2/viewer/parts/): {pos, target} in model axes, off = how far the part has moved out. The side: the part's own
+    `look`, else the side it comes off to */
+export function closeUp(g, off = [0, 0, 0]) { const [x, y, z, s] = g.userData.focus, e = g.userData.explode, l = Math.hypot(...e) || 1, k = g.userData.look || [e[0] / l + 0.45, e[1] / l + 0.2, e[2] / l + (z < -0.02 ? -0.5 : 0.5)], n = Math.hypot(...k), r = Math.max(0.42, s * 2.3), t = [x + off[0], y + off[1], z + off[2]];
+  return { pos: t.map((v, i) => v + (k[i] / n) * r), target: t, r }; }
 /** where the inside view stands and looks (model axes), from the data file's panel and seats */
 export const CABIN = { eye: [0.12, 1.5, -0.27], look: [mx(d("panel.x")), 1.36, -0.2] };
 
-export function buildC172() {
+/** the aircraft; detail false: without the small parts of site/v2/viewer/parts/ (the flight pages draw it from outside) */
+export function buildC172({ detail = true } = {}) {
   const M = materials(), root = new THREE.Group(); root.name = "c172";
   const parts = new Map();
   const part = (id, meshes, o = {}) => {
-    const g = new THREE.Group(); g.name = id; g.userData = { part_id: id, system: o.system, explode: o.explode || [0, 0, 0], schematic: !!o.schematic, internal: !!o.internal, seen: !!o.seen };   // seen: an inside part that shows through the windows
+    const g = new THREE.Group(); g.name = id; g.userData = { part_id: id, system: o.system, explode: o.explode || [0, 0, 0], schematic: !!o.schematic, internal: !!o.internal, seen: !!o.seen, ...(o.look ? { look: o.look } : {}) };   // seen: an inside part that shows through the windows
     for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(geo, mat); me.name = name || id + "_mesh"; me.castShadow = !o.internal; g.add(me); }
     if (o.pos) g.position.set(...o.pos); (o.parent || root).add(g); parts.set(id, g); return g; };
   const sys = (id) => M["sys_" + id], named = (geo, mat, name) => Object.assign(new THREE.Mesh(geo, mat), { name });
@@ -478,7 +492,42 @@ export function buildC172() {
   // stall-warning inlet (the brief's alternate parts list) stays a mesh of the wing skin, not a numbered part
   wing.add(named(at(box(0.012, 0.02, 0.06), ...wingPt(-1.6, 0.004, -1, 0.002)), M.dark, "stall_warning_inlet"));
 
+  // the small parts, each on the part that carries it (site/v2/viewer/parts/)
+  const twins = [];
+  if (detail) addDetails({ part, parts, root, M, sys, twins, wing, tail, gearG, eng, prop, FL, AL, fc0, ac0, TIPZ, ST, SB, FLOOR, panelX, PB, PT, PW, PY, HTY, HTS, HLE, HTE, HTIP, EH, HORN, EIN, TT, TC, htSt, FB, FT, FTOP, RH0, RH1, RT0, RT1, RBOT, finLE, hingeX, rudTE, vSt, beaconX, pedX, fwS, EX, EY, RM, WM, RN, WN, NX, MX, MZ, LT, nTop, nAx, nMid, nLow, nDir, SFX, SFY, SW, CT, LEAN, backH, headH });
+
   // tag systems, record every part
   const cat = {}; for (const [id, g] of parts) { cat[id] = g; g.traverse((o) => { if (o.isMesh) o.userData.part = id; }); }
-  return { root, parts: cat, materials: M, groups: { wing, tail, gear: gearG, engine: eng, prop }, sys: GROUP_SYS };
+  for (const [g, t] of twins) t.traverse((o) => { if (o.isMesh) o.userData.part = g.userData.part_id; });
+  return { root, parts: cat, twins, materials: M, groups: { wing, tail, gear: gearG, engine: eng, prop }, sys: GROUP_SYS };
+}
+
+// ---- the small parts (site/v2/viewer/parts/*.js). Their geometry is written in the aircraft's own axes and metres, wherever they are mounted
+function addDetails(A) {
+  const { part, parts, root, twins } = A, find = (n) => root.getObjectByName(n), G = (p) => (typeof p === "string" ? parts.get(p) || find(p) : p);
+  root.updateMatrixWorld(true);
+  const toFrame = (o) => { const inv = o.matrixWorld.clone().invert(); return (g) => g.applyMatrix4(inv); };
+  const put = (g, meshes, to) => { for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(to(geo), mat); me.name = name || g.name + "_mesh"; me.castShadow = !g.userData.internal; g.add(me); } g.updateMatrixWorld(true); return g; };
+  // a new part mounted on `on` (a part id, or the name of a group such as the pivot "aileron_r"). always: big enough to be drawn in every view
+  const detail = (id, on, meshes, o = {}) => { const host = G(on); if (!host) throw new Error(`parts: ${id} is mounted on ${on}, which is not there`);
+    const g = part(id, [], { ...o, parent: host }); g.userData.detail = !o.always; g.updateMatrixWorld(true); return put(g, meshes, toFrame(g)); };
+  // the same part on both sides of a moving surface: `ons` = [right, left] pivots, mk(side) its meshes on that side (1 right, -1 left). One part, two nodes: the left one follows the right one
+  const pair = (id, ons, mk, o = {}) => { const g = detail(id, ons[0], mk(1), o), t = new THREE.Group(); t.name = id + "_l"; t.userData = { ...g.userData, twin: true }; G(ons[1]).add(t); t.updateMatrixWorld(true); put(t, mk(-1), toFrame(t)); twins.push([g, t]); return g; };
+  // a shape the model already has (a mesh of the part `from`) becomes a part of its own, in the same place
+  const adopt = (id, from, names, o = {}) => { const host = G(from), g = part(id, [], { ...o, parent: host }); g.userData.detail = !o.always;
+    for (const n of names) { const me = host.getObjectByName(n); if (!me) throw new Error(`parts: ${id}: no mesh ${n} in ${from}`); g.add(me); } g.updateMatrixWorld(true); return g; };
+  // a shape drawn with +Y out of the skin and +X forward, set on the body's side (X, H from the data file's frame, side 1 right, -1 left) or on the wing (z signed, chord fraction u, s 1 upper, -1 lower)
+  const frame = (n, x) => { const y = V(...n).normalize(), z = new THREE.Vector3().crossVectors(V(...x), y).normalize(), x1 = new THREE.Vector3().crossVectors(y, z); return new THREE.Matrix4().makeBasis(x1, y, z); };
+  const onBody = (g, X, H, side, lift = 0) => { const p = skinP(X, H, side), n = skinN(X, H, side); return g.clone().applyMatrix4(frame(n, [1, 0, 0]).setPosition(p[0] + n[0] * lift, p[1] + n[1] * lift, p[2] + n[2] * lift)); };
+  const onWing = (g, z, u, s, lift = 0) => { const a = wingPt(z, Math.max(0.001, u - 0.02), s), b = wingPt(z, u + 0.02, s), t = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], p = wingPt(z, u, s), n = new THREE.Vector3().crossVectors(V(0, 0, 1), V(...t)).normalize(); if (n.y * s < 0) n.negate();
+    return g.clone().applyMatrix4(frame([n.x, n.y, n.z], t).setPosition(p[0] + n.x * lift, p[1] + n.y * lift, p[2] + n.z * lift)); };
+  const both = (f) => merge([f(1), f(-1)]), under = (o, g) => { for (let q = o; q; q = q.parent) if (q.userData.part_id) return q === g; return false; };   // o is a shape of g itself, not of a part mounted on g
+  const K = { ...A, THREE, V, HP, rad, lerp, clamp, steps, tab, solid, solids, sec, body, sweep, lathe, foil, ribbon, ringSoup, outward, box, pad, cyl, ball, tube, at, merge, seamBox, wingAt, wingSt, wingPt, skinP, skinN, sectionAt, halfAt, mx, HUB, FW, TAILX, ZR, ZT, ZE, AF, DOOR, SILL, RSW, RWX, WS0, WS1, TOP, BOT, nacaT, nacaC, find, detail, pair, adopt, onBody, onWing, both };
+  for (const f of DETAILS) f(K);
+  // where to look at a part and how big one piece of it is: [x, y, z, diagonal] of one of its pieces (a part may be several alike along the wing), on the right side when it has one
+  root.updateMatrixWorld(true);
+  for (const g of parts.values()) { if (g.userData.detail === undefined) continue; let T = []; const v = V(0, 0, 0);
+    g.traverse((o) => { if (!o.isMesh || !under(o, g)) return; const P = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : P.count; for (let i = 0; i < n; i += 3) { const b = new THREE.Box3(); for (let k = 0; k < 3; k++) b.expandByPoint(v.fromBufferAttribute(P, ix ? ix.getX(i + k) : i + k).applyMatrix4(o.matrixWorld)); T.push(b); } });
+    for (const [ax, gap] of [["z", 0.1], ["x", 0.15], ["y", 0.15]]) { T.sort((a, b) => a.min[ax] - b.min[ax]); const C = []; let end = -Infinity; for (const b of T) { if (b.min[ax] > end + gap) C.push([]); C[C.length - 1].push(b); end = Math.max(end, b.max[ax]); } const R = ax === "z" && C.length > 1 ? C.filter((c) => c[0].max.z > 0) : C; T = R[(R.length / 2) | 0] || T; }
+    const b = new THREE.Box3(); T.forEach((q) => b.union(q)); const c = b.getCenter(V(0, 0, 0)); g.userData.focus = [c.x, c.y, c.z, b.getSize(V(0, 0, 0)).length()]; }
 }
