@@ -49,21 +49,25 @@
    "steps": [
     {
      "at": 0,
+     "show": 0.16,
      "text": "الذهاب بضغط: كل سن مائل إلى الأمام يرفع نحاتة، وتستقر في الفراغ أمامه.",
      "text_en": "Forward with pressure: every tooth leans forward, lifts a filing, and the filing settles in the gap ahead of it."
     },
     {
      "at": 0.25,
+     "show": 0.37,
      "text": "الإياب بلا ضغط: ظهر السن لا يقطع. من يضغط هنا يثلم الأسنان فقط.",
      "text_en": "Back without pressure: the back of a tooth does not cut. Pressing here only dulls the teeth."
     },
     {
      "at": 0.42,
+     "show": 0.56,
      "text": "نحاتة انحشرت وبقيت. تبرز أعلى من الأسنان، فتحفر خدشاً عميقاً في كل شوط.",
      "text_en": "A filing has jammed and stayed. It stands out beyond the teeth, so it digs a deep scratch at every stroke."
     },
     {
      "at": 0.6,
+     "show": 0.69,
      "text": "وجه المبرد من تحت: الفرشاة تمر على امتداد الفراغات لا عبرها، فتخرج النحاتة منها.",
      "text_en": "The face of the file from below: the card runs along the gaps, not across them, and brings the filings out."
     },
@@ -113,8 +117,8 @@
    "type": "text",
    "heading": "المبرد على مروحة 172S",
    "heading_en": "The file on the 172S propeller",
-   "text": "مروحة 172S من سبيكة ألومنيوم، والحصى يترك حزوزاً على حافتها الأمامية (الدرس E089). الحزّ حاد القاع، فيجمع الإجهاد. والتنعيم (Blending) بمبرد ناعم ثم صنفرة يحوله إلى انخفاض ضحل واسع كالصحن، يصل إلى أعمق نقطة في الضرر ويزيل المعدن المرفوع حوله. تبدأ بعيداً عن الحافة قليلاً وتحافظ على شكلها، ولا تطرق المعدن لتغطي الحزّ به. وكل ذلك ضمن حدود صانع المروحة، ومن شخص مخول. أما الشق فلا يُبرد أبداً.",
-   "text_en": "The propeller of the 172S is aluminum alloy, and stones leave nicks in its leading edge (lesson E089). A nick has a sharp bottom, so it gathers stress. Blending with a fine file and then abrasive paper turns it into a shallow, wide, saucer-shaped depression that reaches the deepest point of the damage and removes the metal raised around it. You start a little away from the edge and keep its shape, and you do not hammer metal over the nick to cover it. All of this stays within the propeller maker's limits and is done by an authorized person. A crack is never filed."
+   "text": "مروحة 172S من سبيكة ألومنيوم، والحصى يترك حزوزاً على حافتها الأمامية (الدرس E089). الحزّ حاد القاع، فيجمع الإجهاد. والتنعيم (Blending) بمبرد ناعم ثم صنفرة يزيل المعدن حتى أعمق نقطة في الضرر، ومعه المعدن المرفوع حوله. على الحافة يصير الحزّ انحناءة ضحلة واسعة ويبقى شكل الحافة كما كان، وعلى وجه الشفرة يصير انخفاضاً ضحلاً كالصحن. ولا تطرق المعدن لتغطي الحزّ به. وخطوات العمل كاملة في الدرس E090. وكل ذلك ضمن حدود صانع المروحة، وعلى يد شخص مخول. أما الشق فلا يُبرد أبداً.",
+   "text_en": "The propeller of the 172S is aluminum alloy, and stones leave nicks in its leading edge (lesson E089). A nick has a sharp bottom, so it gathers stress. Blending with a fine file and then abrasive paper removes metal down to the deepest point of the damage, together with the metal raised around it. On the edge the nick becomes a shallow, wide curve and the edge keeps its shape; on the face of the blade it becomes a shallow depression like a saucer. You do not hammer metal over the nick to cover it. The full steps are in lesson E090. All of this stays within the propeller maker's limits and is done by an authorized person. A crack is never filed."
   },
   {
    "type": "show3d",
@@ -131,7 +135,7 @@
    "tone": "warn",
    "title": "مبرد لكل معدن",
    "title_en": "One file for each metal",
-   "text": "مبرد عمل على الفولاذ يحمل بين أسنانه ذرات منه. إن برّدت به الألومنيوم زرعتها في سطحه، والمعدنان المختلفان مع الرطوبة يبدآن تآكلاً. خصص مبارد للألومنيوم وعلّمها، واحفظ المبارد في حامل يفصل بينها، جافة.",
+   "text": "مبرد عمل على الفولاذ يحمل بين أسنانه ذرات منه. إن بردت به الألومنيوم زرعتها في سطحه، والمعدنان المختلفان مع الرطوبة يبدآن تآكلاً. خصص مبارد للألومنيوم وعلّمها، واحفظ المبارد جافة في حامل يفصل بينها.",
    "text_en": "A file that has worked on steel carries particles of it between its teeth. If you file aluminum with it, you plant them in the surface, and two different metals with moisture begin to corrode. Keep files for aluminum only and mark them, and store files dry in a rack that keeps them apart."
   },
   {
@@ -145,8 +149,8 @@
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
    "heading_en": "Common mistakes and summary",
-   "text": "أخطاء شائعة: مبرد بلا مقبض. ضغط في الاتجاهين. إدارة أداة النتوء بالمحرك. مبرد واحد للفولاذ والألومنيوم. وترك الحافة حادة لأنها «لا تُرى».\n\nالخلاصة: السن يقطع إلى الأمام فقط، والفراغ النظيف يحمل النحاتة، والشكل يتبع الموضع. أنهِ كل قطع بحافة ملساء بلا نتوء، وحوّل الحزّ إلى انخفاض ضحل ضمن الحدود المسموحة.",
-   "text_en": "Common mistakes: a file with no handle. Pressure in both directions. Turning the deburring tool with a motor. One file for steel and aluminum. And leaving an edge sharp because it \"cannot be seen\".\n\nSummary: a tooth cuts forward only, a clean gap carries the filings, and the shape follows the place. Finish every cut with a smooth edge that has no burr, and turn a nick into a shallow depression within the permitted limits."
+   "text": "أخطاء شائعة: مبرد بلا مقبض. ضغط في الاتجاهين. إدارة أداة النتوء بالمحرك. مبرد واحد للفولاذ والألومنيوم. وترك الحافة حادة لأنها «لا تُرى».\n\nالخلاصة: السن يقطع إلى الأمام فقط، والفراغ النظيف يحمل النحاتة، والشكل يتبع الموضع. أنهِ كل قطع بحافة ملساء بلا نتوء، وحوّل الحزّ إلى انحناءة ضحلة ضمن الحدود المسموحة.",
+   "text_en": "Common mistakes: a file with no handle. Pressure in both directions. Turning the deburring tool with a motor. One file for steel and aluminum. And leaving an edge sharp because it \"cannot be seen\".\n\nSummary: a tooth cuts forward only, a clean gap carries the filings, and the shape follows the place. Finish every cut with a smooth edge that has no burr, and turn a nick into a shallow curve within the permitted limits."
   }
  ],
  "key_terms": [
@@ -224,8 +228,8 @@
    "explain_en": "By hand only the lip goes. A motor cuts a cone and weakens the edge."
   },
   {
-   "q_ar": "لماذا يُحوَّل الحزّ في حافة المروحة إلى انخفاض ضحل واسع؟",
-   "q_en": "Why is a nick in a propeller edge turned into a shallow, wide depression?",
+   "q_ar": "لماذا يُحوَّل الحزّ في حافة المروحة إلى انحناءة ضحلة واسعة؟",
+   "q_en": "Why is a nick in a propeller edge turned into a shallow, wide curve?",
    "choices_ar": [
     "ليصير أجمل",
     "ليتوزع الإجهاد بدل أن يتجمع عند قاع حاد",
@@ -273,7 +277,7 @@
   },
   {
    "id": "AC43.13",
-   "loc": "Chapter 8, paragraph 8-73, p. 8-29 to 8-30 (nicks in aluminum propellers, Figures 8-24 and 8-25)"
+   "loc": "Chapter 8, paragraphs 8-71 and 8-73, p. 8-29 to 8-30 (nicks in aluminum propellers, Figures 8-24 and 8-25)"
   }
  ],
  "disclaimer": true,

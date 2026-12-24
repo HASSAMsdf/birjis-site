@@ -1,0 +1,333 @@
+{
+ "id": "E127",
+ "track": "engineer",
+ "section": 1,
+ "module": "E14",
+ "order": 127,
+ "title_ar": "ضبط العدد: لا أداة تبقى في الطائرة",
+ "title_en": "Tool control: no tool left in the airplane",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يشرح ما تفعله أداة منسية في مخروط الذيل وتحت غطاء المحرك.",
+  "أن يستعمل لوحة الظلال والعدّ قبل العمل وبعده.",
+  "أن يضبط الخرق والقصاصات والأداة المكسورة كما يضبط الأدوات.",
+  "أن يتصرف حين تنقص أداة، ويعرف متى لا تعود الطائرة إلى الخدمة."
+ ],
+ "objectives_en": [
+  "Explain what a forgotten tool does in the tailcone and under the cowling.",
+  "Use a shadow board and a count before and after the work.",
+  "Control rags, cuttings and a broken tool as he controls tools.",
+  "Act when a tool is missing, and know when the airplane does not return to service."
+ ],
+ "summary_ar": "كيف تعرف قبل الإغلاق أن كل أداة خرجت من الطائرة: لوحة الظلال، والعدّ في وقته، والبحث عن الأداة الناقصة في 172S.",
+ "summary_en": "How to know before closing that every tool has come out of the airplane: the shadow board, the count at the right time, and the search for a missing tool in the 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "المفك الذي لم يعد",
+   "heading_en": "The screwdriver that did not come back",
+   "text": "انتهى العمل في مخروط الذيل (Tailcone)، والألواح أمامك جاهزة للإغلاق. هل كل أداة دخلت الطائرة خرجت منها؟ إن كان جوابك «أظن ذلك» فأنت لا تعرف.\n\nالأدوات المنسية من أكثر أخطاء الصيانة تكراراً في قائمة دليل الصيانة العام. وعلاجها ليس ذاكرة أقوى، بل نظام يجيب بدلاً منك.",
+   "text_en": "The work in the tailcone is done, and the panels are in front of you, ready to be closed. Has every tool that went into the airplane come out? If your answer is \"I think so\", you do not know.\n\nForgotten tools are among the most common maintenance errors in the list of the general maintenance handbook. The cure is not a stronger memory but a system that answers for you."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تفعل أداة منسية؟",
+   "heading_en": "What does a forgotten tool do?",
+   "text": "أي جسم سائب قد يضر الطائرة أو الناس: خرقة، أو قصاصة سلك أمان، أو مفك. هذه هي الأجسام الغريبة الضارة (FOD) التي عرفتها في الدرس E027. والأداة أخطرها داخل الطائرة، لأنها صلبة ولا يراها أحد بعد الإغلاق.\n\nفي 172S تمر كابلات دفتي الارتفاع والاتجاه في مخروط الذيل، وتغيّر البكرات (Pulleys) اتجاهها. الاهتزاز والمناورة يحركان المفك الراقد هناك. فإن دخل بين الكابل والبكرة وقفت الدفة قبل نهاية حركتها. وتحت غطاء المحرك قد تصل الأداة المعدنية بين طرفين كهربائيين، أو تسقط على سير المولد الدائر.",
+   "text_en": "Any loose object can harm the airplane or people: a rag, a cutting of safety wire, or a screwdriver. This is the foreign object debris (FOD) you met in lesson E027. Inside the airplane a tool is the worst of it, because it is hard and nobody sees it after closing.\n\nIn the 172S the elevator and rudder cables run through the tailcone, and pulleys change their direction. Vibration and maneuvers move a screwdriver that lies there. If it gets between the cable and the pulley, the surface stops before the end of its travel. Under the cowling, a metal tool may connect two electrical terminals or fall on the turning alternator belt."
+  },
+  {
+   "type": "text",
+   "heading": "ضبط العدد: السؤال له جواب",
+   "heading_en": "Tool control: the question has an answer",
+   "text": "ضبط العدد (Tool control) نظام بسيط: لكل أداة مكان واحد، وعدّ قبل العمل، وعدّ بعده. وأوضح أشكاله لوحة الظلال (Shadow board): رُسم خلف كل أداة شكلها، فالظل الفارغ يريك أي أداة تنقص بالضبط، لا أن العدد ناقص فحسب. وفي الصندوق تقوم بالعمل نفسه بطانة إسفنج قُصّت على شكل كل أداة.\n\nوتحمل كل أداة علامة الورشة أو رقم صاحبها، فيُعرف لمن هي حين يجدها غيره. وإذا أخذ أداة أكثر من شخص، فاسم من أخذها يوضع في مكانها.",
+   "text_en": "Tool control is a simple system: one place for every tool, a count before the work, and a count after it. Its clearest form is the shadow board: behind each tool its outline is painted, so the empty shadow shows you exactly which tool is missing, and not only that the count is short. In a toolbox, a foam liner cut to the shape of each tool does the same job.\n\nEvery tool carries the shop's mark or its owner's number, so it is known whose it is when someone else finds it. And if more than one person takes tools, the name of whoever took one goes in its place."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "shadow_board",
+   "caption": "لوحة ظلال بجوار مخروط ذيل الطائرة. تتبّع أداة واحدة لم تعد إلى ظلها. الأدوات مرسومة أكبر من حجمها.",
+   "caption_en": "A shadow board beside the tailcone of the airplane. Follow the one tool that did not come back to its shadow. The tools are drawn larger than life.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "قبل العمل: كل أداة على ظلها، والعدد كامل، وجدار المقصورة الخلفي مغلق.",
+     "text_en": "Before the work: every tool on its shadow, the count complete, and the aft cabin partition closed."
+    },
+    {
+     "at": 0.15,
+     "show": 0.33,
+     "text": "فُتح الجدار ودخلت أربع أدوات مخروط الذيل. كل أداة تركت ظلها فارغاً.",
+     "text_en": "The partition is open and four tools went into the tailcone. Each one left its shadow empty."
+    },
+    {
+     "at": 0.36,
+     "show": 0.52,
+     "text": "انتهى العمل وعادت ثلاث أدوات فقط. ظل المفك فارغ، فلا يُغلق الجدار.",
+     "text_en": "The work is done and only three tools came back. The screwdriver's shadow is empty, so the partition is not closed."
+    },
+    {
+     "at": 0.55,
+     "show": 0.7,
+     "text": "خذ المصباح وارجع إلى آخر مكان عملت فيه. المفك راقد بجوار كابل دفة الارتفاع.",
+     "text_en": "Take the lamp and go back to the last place where you worked. The screwdriver lies beside the elevator cable."
+    },
+    {
+     "at": 0.72,
+     "show": 0.84,
+     "text": "لو أُغلق الجدار لسحب الكابل المفك إلى البكرة، فتقف دفة الارتفاع قبل نهاية حركتها.",
+     "text_en": "Had the partition been closed, the cable would have drawn the screwdriver to the pulley, and the elevator would stop before the end of its travel."
+    },
+    {
+     "at": 0.87,
+     "show": 0.975,
+     "text": "عاد المفك والمصباح واكتمل العدد. عندها يُغلق الجدار، ثم تُجرَّب دفة الارتفاع من نهاية إلى نهاية.",
+     "text_en": "The screwdriver and the lamp are back and the count is complete. Only then is the partition closed, and the elevator is tried from one end to the other."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل العمل وأثناءه وبعده",
+   "title_en": "Before, during and after the work",
+   "items": [
+    "قبل العمل: خذ ما تحتاجه المهمة فقط، وعدّه، واكتب العدد على ورقة العمل.",
+    "أثناءه: ضع الأدوات في صينية أو حقيبة، لا على الجناح ولا فوق المحرك. وأفرغ جيب صدرك من القلم والهاتف قبل أن تنحني فوق فتحة.",
+    "إن قاطعك أحد فأمّن الأدوات قبل أن تترك المكان. وحين تعود راجع الخطوات من أولها (الدرس E037).",
+    "بعد العمل وقبل الإغلاق: عدّ الأدوات، ثم انظر داخل كل فتحة بالمصباح.",
+    "بعد الإغلاق: حرّك أدوات التحكم من نهاية إلى نهاية، وتأكد أنها حرة وباتجاهها الصحيح."
+   ],
+   "items_en": [
+    "Before the work: take only what the job needs, count it, and write the number on the work sheet.",
+    "During it: keep the tools in a tray or a bag, not on the wing and not on top of the engine. And empty your breast pocket of pen and phone before you lean over an opening.",
+    "If someone interrupts you, secure the tools before you leave the area. When you come back, go through the steps again from the start (lesson E037).",
+    "After the work and before closing: count the tools, then look inside every opening with a lamp.",
+    "After closing: move the controls from one end to the other, and make sure that they are free and go in the correct direction."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ليست الأدوات وحدها",
+   "heading_en": "Not only the tools",
+   "text": "المواد المستهلكة (Consumables) تُعدّ أيضاً: الخرق، وقصاصات السلك، والدبابيس المشقوقة القديمة، والبراغي المستبدلة. ضع قربك علبة لها، فالقطعة التي تدخل العلبة لا تدخل الطائرة. وعدّ الخرق كما تعدّ المفاتيح، فخرقة عند فتحة هواء تسدها.\n\nوإن انكسرت أداة فلا يكفي أن يعود مقبضها: اجمع قطعها كلها حتى يكتمل شكلها.",
+   "text_en": "Consumables are counted too: rags, wire cuttings, old cotter pins and replaced screws. Keep a container for them beside you, because a piece that goes into the container does not go into the airplane. Count rags as you count wrenches, for a rag at an air opening blocks it.\n\nAnd if a tool breaks, it is not enough that its handle comes back: gather all its pieces until its shape is complete."
+  },
+  {
+   "type": "text",
+   "heading": "أين تختبئ الأداة في 172S؟",
+   "heading_en": "Where does a tool hide in the 172S?",
+   "text": "مخروط الذيل أولها: ما يسقط فيه يستقر في قاعه تحت الكابلات، بعيداً عن الضوء. وفي الجناح تختبئ خلف غطاء فتحة الفحص، قرب الذراع الزاوي للجنيح (الدرس E047).\n\nوتحت غطاء المحرك مكانان: أعلى الأسطوانات، حيث تخفي حواجز التبريد ما وراءها، وصندوق الهواء الذي يغذي المحرك (الدرس E079). وفي المقصورة انظر حول دواستي الدفة وتحت المقعدين، فالأداة السائبة هناك تنزلق وقد تعيق أدوات التحكم.",
+   "text_en": "The tailcone comes first: what falls there settles at the bottom under the cables, away from the light. In the wing a tool hides behind an inspection plate, near the bellcrank of the aileron (lesson E047).\n\nUnder the cowling there are two places: the top of the cylinders, where the cooling baffles hide what is behind them, and the air box that feeds the engine (lesson E079). In the cabin look around the rudder pedals and under the seats, because a loose tool there slides and may foul the controls."
+  },
+  {
+   "type": "show3d",
+   "label": "أماكن تختبئ فيها الأدوات: مخروط الذيل وكابلاته، وحواجز التبريد، وصندوق الهواء",
+   "label_en": "Places where tools hide: the tailcone and its cables, the cooling baffles, and the air box",
+   "parts": [
+    "tailcone_bulkhead",
+    "control_cable",
+    "pulley",
+    "cowling_baffling",
+    "air_box"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "أداة ناقصة: لا تغلق",
+   "title_en": "A tool is missing: do not close",
+   "text": "توقف، وأخبر المسؤول. ارجع إلى آخر مكان استعملتها فيه، وابحث بالمصباح والمرآة، ثم بالمنظار الداخلي (Borescope) في ما لا تصل إليه عينك. وإن لم تجدها فلا تُعِد الطائرة إلى الخدمة، واكتب الأداة الناقصة على ورقة العمل حتى لا يغلق غيرك. الأداة التي «تظهر لاحقاً» قد تظهر في الجو.",
+   "text_en": "Stop, and tell the person in charge. Go back to the last place where you used it, and search with a lamp and a mirror, then with a borescope where your eye does not reach. If you do not find it, do not return the airplane to service, and write the missing tool on the work sheet so that nobody else closes up. A tool that \"will turn up later\" may turn up in the air."
+  },
+  {
+   "type": "check",
+   "q_ar": "عدت من مكالمة، والعدد أمامك ناقص واحداً، وزميلك يقول إنه رأى المفتاح في صندوقه. ماذا تفعل؟",
+   "q_en": "You come back from a phone call, the count in front of you is one short, and your colleague says that he saw the wrench in his box. What do you do?",
+   "a_ar": "تذهب وتراه بعينك وتقرأ علامته. إن كان هو نفسه اكتمل العدد. وإن كان مفتاحاً يشبهه فأداتك ما زالت في الطائرة، ويبدأ البحث.",
+   "a_en": "You go, see it with your own eyes and read its mark. If it is the same one, the count is complete. If it is only a similar wrench, yours is still in the airplane, and the search begins."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء شائعة: عدّ بعد العمل بلا عدّ قبله، فلا تجد ما تقارن به. أداة مستعارة لا يعرفها أحد. إغلاق اللوح ثم العدّ. وترك المصباح نفسه في الداخل، وهو آخر أداة تُستعمل.\n\nوالطيار خط أخير لا أول: في فحص ما قبل الطيران ينظر في مداخل هواء التبريد ومن باب الزيت بحثاً عن خرق وأدوات، لكنه لا يرى داخل مخروط الذيل.\n\nالخلاصة: مكان لكل أداة، وعدّ قبل العمل وبعده، ولا إغلاق بظل فارغ.",
+   "text_en": "Common mistakes: counting after the work without having counted before it, so there is nothing to compare with. A borrowed tool that nobody knows about. Closing the panel and then counting. And leaving the lamp itself inside, as it is the last tool used.\n\nThe pilot is a last line, not a first one: on the preflight check he looks into the cooling air inlets and through the oil door for rags and tools, but he does not see inside the tailcone.\n\nSummary: a place for every tool, a count before the work and after it, and no closing with an empty shadow."
+  }
+ ],
+ "key_terms": [
+  "tool_control",
+  "shadow_board",
+  "consumables",
+  "fod",
+  "borescope",
+  "tailcone",
+  "control_cable",
+  "pulley"
+ ],
+ "facts_used": [],
+ "parts": [
+  "tailcone_bulkhead",
+  "control_cable",
+  "pulley",
+  "elevator",
+  "cowling_baffling",
+  "air_box"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تقوله لوحة الظلال ولا يقوله العدّ وحده؟",
+   "q_en": "What does a shadow board tell you that a count alone does not?",
+   "choices_ar": [
+    "أي أداة تنقص",
+    "ثمن الأداة",
+    "أين سقطت الأداة",
+    "من صنع الأداة"
+   ],
+   "choices_en": [
+    "Which tool is missing",
+    "The price of the tool",
+    "Where the tool fell",
+    "Who made the tool"
+   ],
+   "answer": 0,
+   "explain_ar": "العدّ يقول إن واحدة تنقص، والظل الفارغ يريك شكلها فتعرف ما تبحث عنه.",
+   "explain_en": "The count says that one is missing; the empty shadow shows you its shape, so you know what to look for."
+  },
+  {
+   "q_ar": "متى تعدّ أدواتك؟",
+   "q_en": "When do you count your tools?",
+   "choices_ar": [
+    "بعد الإغلاق فقط",
+    "مرة في الأسبوع",
+    "قبل العمل، ثم بعده وقبل الإغلاق",
+    "حين يطلب منك المسؤول"
+   ],
+   "choices_en": [
+    "Only after closing",
+    "Once a week",
+    "Before the work, then after it and before closing",
+    "When the person in charge asks you"
+   ],
+   "answer": 2,
+   "explain_ar": "العدّ الأول يعطيك رقماً تقارن به، والثاني يأتي وأنت ما زلت تستطيع النظر في الداخل.",
+   "explain_en": "The first count gives you a number to compare with; the second comes while you can still look inside."
+  },
+  {
+   "q_ar": "بقي مفك بجوار كابل دفة الارتفاع. ما الخطر الأكبر؟",
+   "q_en": "A screwdriver was left beside the elevator cable. What is the greatest danger?",
+   "choices_ar": [
+    "يزيد وزن الطائرة",
+    "يعلق بين الكابل والبكرة فتقف الدفة",
+    "يصدأ مع الوقت",
+    "يخدش الطلاء"
+   ],
+   "choices_en": [
+    "It adds weight to the airplane",
+    "It lodges between cable and pulley and the elevator stops",
+    "It rusts with time",
+    "It scratches the paint"
+   ],
+   "answer": 1,
+   "explain_ar": "الاهتزاز يحركه، والكابل المتحرك يسحبه إلى البكرة، فلا تكمل دفة الارتفاع حركتها.",
+   "explain_en": "Vibration moves it and the moving cable draws it to the pulley, so the elevator does not complete its travel."
+  },
+  {
+   "q_ar": "بحثت في كل مكان ولم تجد الأداة. ماذا بعد؟",
+   "q_en": "You have searched everywhere and have not found the tool. What next?",
+   "choices_ar": [
+    "تغلق وتكتب ملاحظة",
+    "تشتري أداة بديلة وتكمل العدد",
+    "تطلب من الطيار أن ينتبه",
+    "لا تعود الطائرة إلى الخدمة حتى تُحسم"
+   ],
+   "choices_en": [
+    "Close up and write a note",
+    "Buy another tool and complete the count",
+    "Ask the pilot to be careful",
+    "The airplane does not return to service until it is settled"
+   ],
+   "answer": 3,
+   "explain_ar": "أداة بديلة تكمل العدد على الورق فقط. الناقصة ما زالت قد تكون في الطائرة.",
+   "explain_en": "Another tool completes the count only on paper. The missing one may still be in the airplane."
+  },
+  {
+   "q_ar": "انكسر طرف مفك أثناء العمل. متى يكتمل العدّ؟",
+   "q_en": "The tip of a screwdriver broke off during the work. When is the count complete?",
+   "choices_ar": [
+    "حين يعود المقبض",
+    "حين تعود كل قطعه",
+    "حين تستبدل المفك",
+    "حين ينتهي العمل"
+   ],
+   "choices_en": [
+    "When the handle is back",
+    "When all its pieces are back",
+    "When you replace the screwdriver",
+    "When the work is finished"
+   ],
+   "answer": 1,
+   "explain_ar": "القطعة الصغيرة جسم غريب مثل الأداة كلها، وتُبحث بالطريقة نفسها.",
+   "explain_en": "The small piece is a foreign object just like the whole tool, and it is searched for in the same way."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-4 (foreign object damage, a tool control program, receptacles for used hardware and shop towels)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-19 to 14-21 (distraction, Figure 14-21; missing or broken tools) and p. 14-28 (forgotten tools and parts among the most common maintenance errors)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-18 (a borescope to locate and retrieve foreign objects)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-63 (loose equipment that could foul the controls; look for tools and shop rags prior to close up)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-12 (shop rags and tools inside the cowling on the preflight check)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6 to 7-8 (flight controls through cables, Figure 7-1) and p. 7-19 (belt driven alternator)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 9, Supplement 4, p. S4-3 (the aft cabin partition, opened to reach the tailcone)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-10 (engine cooling air inlets clear of obstructions)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لوحة الظلال وبطانة الصندوق المقصوصة والقوائم وسائل لضبط العدد.",
+   "reason": "Read in FAA AC 150/5210-24, p. 12 (Aircraft Maintenance), which is not yet in content/sources.json; the handbook (p. 1-4) asks for a tool control program without describing its form."
+  },
+  {
+   "claim_ar": "علامة على كل أداة واسم من أخذها في مكانها، وكتابة الأداة الناقصة على ورقة العمل.",
+   "reason": "Common shop practice; no page opened that prescribes it. To be confirmed by the reviewer."
+  },
+  {
+   "claim_ar": "الأداة المنسية بين الكابل والبكرة توقف الدفة.",
+   "reason": "AF p. 2-63 says that loose equipment could foul the controls; the way it happens at a pulley is our explanation, as in lesson E047."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

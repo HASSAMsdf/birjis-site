@@ -30,15 +30,15 @@
    "type": "text",
    "heading": "ثقب البرغي ليس ثقب البرشامة",
    "heading_en": "A bolt hole is not a rivet hole",
-   "text": "في الدرس E123 صنعت ثقباً نظيفاً للبرشامة. والبرشامة متسامحة: جسمها ينتفخ عند البرشمة ويملأ الثقب. أما البرغي فلا ينتفخ. إن كان ثقبه أوسع منه بقليل، لم يحمل البرغي نصيبه من الحمل حتى تنزلق القطعتان ويلامس جداره.\n\nخذ برغي وصلة دعامة جناح 172S: قوة الجناح كلها تعبر من هنا. لهذا تُنهى ثقوب الوصلات الدقيقة بأداة غير الريشة. ولرؤوس البرشام التي يجب ألا تبرز في الهواء أداة ثالثة. هذا الدرس عن الاثنتين.",
-   "text_en": "In lesson E123 you made a clean hole for a rivet. A rivet is forgiving: its body swells when it is driven and fills the hole. A bolt does not swell. If its hole is a little wider than the bolt, the bolt does not carry its share of the load until the two parts slip and touch it.\n\nTake the bolt in the wing strut joint of a 172S: the load of the wing passes through here. That is why the holes of precise joints are finished with a tool other than the drill. And for rivet heads that must not stand up in the airflow there is a third tool. This lesson is about both."
+   "text": "في الدرس E123 صنعت ثقباً نظيفاً للبرشامة. والبرشامة متسامحة: جسمها ينتفخ عند البرشمة ويملأ الثقب. أما البرغي فلا ينتفخ. إن كان ثقبه أوسع منه بقليل، لم يحمل البرغي نصيبه من الحمل حتى تنزلق القطعتان ويلامس جداره.\n\nخذ برغي وصلة دعامة جناح 172S: جزء كبير من حمل الجناح يعبر من هنا. لهذا تُنهى ثقوب الوصلات الدقيقة بأداة غير الريشة. ولرؤوس البرشام التي يجب ألا تبرز في الهواء أداة ثالثة. هذا الدرس عن الاثنتين.",
+   "text_en": "In lesson E123 you made a clean hole for a rivet. A rivet is forgiving: its body swells when it is driven and fills the hole. A bolt does not swell. If its hole is a little wider than the bolt, the bolt does not carry its share of the load until the two parts slip and touch it.\n\nTake the bolt in the wing strut joint of a 172S: a large part of the wing load passes through here. That is why the holes of precise joints are finished with a tool other than the drill. And for rivet heads that must not stand up in the airflow there is a third tool. This lesson is about both."
   },
   {
    "type": "text",
    "heading": "موسّع الثقوب",
    "heading_en": "The reamer",
-   "text": "موسّع الثقوب (Reamer) قضيب عليه شفرات طولية، لا يثقب بل يكشط طبقة رقيقة من جدار ثقب موجود، فيخرج أملس وبقياس مضبوط. التوسيع (Reaming) إذن عمل يتبع الثقب ولا يحل محله.\n\nاثقب أولاً بريشة أصغر من القياس النهائي بمقدار {{fact:ream.allowance}}. إن تركت أكثر من ذلك حُمّلت الشفرات فوق طاقتها، وهي مقساة إلى حد الهشاشة وتتكسر حوافها.\n\nالقطع كله في طرفه المشطوف. أما الأخاديد الطويلة فممر للرايش والمزلّق، لا تطرد الرايش كما تفعل أخاديد الريشة. والموسّع حلزوني الشفرات أقل اهتزازاً من المستقيم. وللثقب الأعمى، أي الذي لا ينفذ، موسّع بلا شطف يصل إلى القاع.",
-   "text_en": "A reamer is a rod with blades along it. It does not drill; it scrapes a thin layer from the wall of a hole that is already there, so the hole comes out smooth and exactly to size. Reaming, then, follows drilling and does not replace it.\n\nFirst drill with a bit smaller than the final size by {{fact:ream.allowance}}. If you leave more, the blades are overloaded, and they are hardened to the point of being brittle, so their edges chip.\n\nAll the cutting is done at the beveled end. The long grooves are a way out for chips and a way in for lubricant; they do not throw the chips out as the flutes of a drill do. A reamer with spiral blades chatters less than a straight one. And for a blind hole, one that does not go through, there is a reamer without a bevel that reaches the bottom."
+   "text": "موسّع الثقوب (Reamer) قضيب عليه شفرات طولية، لا يثقب بل يكشط طبقة رقيقة من جدار ثقب موجود، فيخرج أملس وبقياس مضبوط. التوسيع (Reaming) إذن عمل يتبع الثقب ولا يحل محله.\n\nاثقب أولاً بريشة أصغر من القياس النهائي بمقدار {{fact:ream.allowance}}. إن تركت أكثر من ذلك حُمّلت الشفرات فوق طاقتها، وهي مقساة إلى حد الهشاشة وتتكسر حوافها.\n\nالقطع كله في طرفه المشطوف. أما الأخاديد الطويلة فممر للرايش والمزلّق، لا تطرد الرايش كما تفعل أخاديد الريشة. والموسّع حلزوني الشفرات أقل اهتزازاً من المستقيم. وللثقب الأعمى، أي الذي لا ينفذ، موسّع طرفه بلا استدقاق فيكمل حتى القاع.",
+   "text_en": "A reamer is a rod with blades along it. It does not drill; it scrapes a thin layer from the wall of a hole that is already there, so the hole comes out smooth and exactly to size. Reaming, then, follows drilling and does not replace it.\n\nFirst drill with a bit smaller than the final size by {{fact:ream.allowance}}. If you leave more, the blades are overloaded, and they are hardened to the point of being brittle, so their edges chip.\n\nAll the cutting is done at the beveled end. The long grooves are a way out for chips and a way in for lubricant; they do not throw the chips out as the flutes of a drill do. A reamer with spiral blades chatters less than a straight one. And for a blind hole, one that does not go through, there is a reamer whose end has no taper, so it can finish right down to the bottom."
   },
   {
    "type": "callout",
@@ -86,16 +86,19 @@
     },
     {
      "at": 0.16,
+     "show": 0.25,
      "text": "الموسّع يدور في اتجاه القطع: كل شفرة تكشط طبقة رقيقة، والرايش يستقر أمامها.",
      "text_en": "The reamer turns in the cutting direction: every blade scrapes a thin layer, and the chips settle in front of it."
     },
     {
      "at": 0.4,
+     "show": 0.53,
      "text": "اعكسه فينحشر الرايش بين ظهر الشفرة والجدار، ويخدش ما نعّمته. أخرجه وهو يدور في اتجاه القطع.",
      "text_en": "Reverse it and the chips wedge between the back of the blade and the wall and scratch your smooth surface. Take it out still turning in the cutting direction."
     },
     {
      "at": 0.56,
+     "show": 0.755,
      "text": "والآن المخوش: دليله في الثقب، ووقّافه على السطح. ثلاثة أعماق في صفيحة واحدة.",
      "text_en": "Now the countersink: its pilot in the hole and its stop on the surface. Three depths in one sheet."
     },
