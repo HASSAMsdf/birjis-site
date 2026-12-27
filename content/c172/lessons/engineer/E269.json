@@ -1,0 +1,361 @@
+{
+ "id": "E269",
+ "track": "engineer",
+ "section": 1,
+ "module": "E30",
+ "order": 269,
+ "title_ar": "الدزينة القذرة: اثنا عشر سبباً لأخطاء الصيانة",
+ "title_en": "The dirty dozen: twelve causes of maintenance errors",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يسمّي العوامل الاثني عشر بترتيب الكتاب",
+  "أن يميّز علامة كل عامل وهو يعمل، قبل أن يقع الخطأ",
+  "أن يربط أربعة عوامل بأربعة آثار مختلفة خلف غطاء فتحة فحص في 172S",
+  "أن يعلل لماذا يكبر الخطر حين تجتمع عدة عوامل",
+  "أن يصوغ اعتراضاً حازماً من أربع جمل"
+ ],
+ "objectives_en": [
+  "Name the twelve factors in the book's order",
+  "Recognize the sign of each factor while working, before the error happens",
+  "Connect four factors with four different traces behind an inspection plate of a 172S",
+  "Give the reason why the danger grows when several factors combine",
+  "Put an assertive objection into four sentences"
+ ],
+ "summary_ar": "غطاء فحص تحت الجناح أُغلق ومسماره لم يُشد، والفني متقن. تتعلم أن ترى علامة كل عامل من العوامل الاثني عشر وأنت تعمل، وماذا يترك كل واحد منها خلف غطاء صغير في 172S، ولماذا يخيف اجتماعها أكثر من أي واحد وحده.",
+ "summary_en": "An inspection plate under the wing was closed with a screw left loose, and the mechanic is a careful one. You learn to see the sign of each of the twelve factors while you work, what each may leave behind a small plate on a 172S, and why several together are worse than any one alone.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "الغطاء مغلق، والعمل ناقص",
+   "heading_en": "The plate is closed, the work is not finished",
+   "text": "عادت سيسنا 172S من فحصها الدوري. يمر الطيار تحت الجناح الأيسر، فيرى غطاء فتحة فحص مائلاً قليلاً: أحد مساميره لم يُشد. الفني مدرَّب ومتقن، والمفك كان في يده، والعمل سهل. فكيف حدث هذا؟\n\nفي الدرس E037 تعرفت إلى العوامل الاثني عشر (Dirty Dozen)، ومع كل عامل علاج بسطر واحد. وهنا خطوة تسبق العلاج: كيف تعرف أن العامل حاضر الآن، وأنت تعمل، قبل أن يترك أثره في الطائرة؟",
+   "text_en": "A Cessna 172S comes back from its periodic inspection. The pilot walks under the left wing and sees an inspection plate that hangs a little to one side: one of its screws was not tightened. The mechanic is trained and careful, the screwdriver was in his hand, and the job is easy. So how did this happen?\n\nIn lesson E037 you met the Dirty Dozen, with one line of treatment for each factor. Here is a step that comes before the treatment: how do you know that a factor is present now, while you work, before it leaves its trace on the airplane?"
+  },
+  {
+   "type": "text",
+   "heading": "اثنا عشر اسماً، لا اثنا عشر متهماً",
+   "heading_en": "Twelve names, not twelve culprits",
+   "text": "في أواخر ثمانينيات القرن الماضي وأوائل تسعينياته كثرت حوادث طيران لها صلة بالصيانة. فحددت وزارة النقل الكندية (Transport Canada) اثني عشر عاملاً تُضعف أداء الإنسان وقد تقوده إلى الخطأ، ثم أخذت بها صناعة الطيران. وسُميت القائمة «الدزينة القذرة»، والدزينة اثنا عشر.\n\nوليس في القائمة «فني سيئ». كل ما فيها ظروف يمر بها الفني الجيد أيضاً. ولهذا تفيد: هي أسماء لأشياء تستطيع أن تلاحظها وأن تقولها بصوت مسموع.",
+   "text_en": "In the late eighties and early nineties of the last century there were many aviation accidents connected with maintenance. Transport Canada then identified twelve factors that weaken human performance and may lead a person into error, and the aviation industry adopted them. The list came to be called the “dirty dozen”; a dozen is twelve.\n\nThere is no “bad mechanic” in the list. Everything in it is a condition that a good mechanic goes through as well. That is why it is useful: these are names for things that you can notice and say out loud."
+  },
+  {
+   "type": "steps",
+   "title": "كيف يبدو كل عامل وأنت تعمل؟ (بترتيب الكتاب)",
+   "title_en": "What does each factor look like while you work? (in the book's order)",
+   "items": [
+    "ضعف التواصل (Lack of communication): تسأل «إلى أين وصل العمل؟» فلا تجد الجواب في الورق.",
+    "التراخي (Complacency): «فحصته كثيراً ولم أجد فيه شيئاً».",
+    "نقص المعرفة (Lack of knowledge): تقيس على طائرة أخرى بدل أن تفتح دليل هذه الطائرة.",
+    "التشتت (Distraction): لا تذكر آخر خطوة أنهيتها.",
+    "ضعف العمل الجماعي (Lack of teamwork): كل واحد يظن أن الآخر سيفعلها.",
+    "الإرهاق (Fatigue): تقرأ السطر مرتين ولا يبقى منه شيء.",
+    "نقص الموارد (Lack of resources): «الأصلي غير موجود، وهذا يشبهه».",
+    "الضغط (Pressure): تنظر إلى الساعة أكثر مما تنظر إلى القطعة.",
+    "ضعف الحزم (Lack of assertiveness): ترى ما يقلقك وتسكت.",
+    "الإجهاد النفسي (Stress): يدك هنا، وفكرك في مشكلة أخرى.",
+    "ضعف الوعي (Lack of awareness): تتقن خطوتك، ولا تسأل عن أثرها فيما حولها.",
+    "الأعراف (Norms): «هكذا نعملها هنا دائماً»."
+   ],
+   "items_en": [
+    "Lack of communication: you ask “how far did the job get?” and the papers do not answer.",
+    "Complacency: “I have checked it many times and never found anything.”",
+    "Lack of knowledge: you go by another aircraft instead of opening the manual of this one.",
+    "Distraction: you do not remember the last step that you finished.",
+    "Lack of teamwork: each one thinks that the other will do it.",
+    "Fatigue: you read the line twice and nothing of it stays.",
+    "Lack of resources: “the right one is not here, and this one looks like it.”",
+    "Pressure: you look at the clock more than at the part.",
+    "Lack of assertiveness: you see something that worries you, and you keep silent.",
+    "Stress: your hand is here and your mind is on another problem.",
+    "Lack of awareness: you do your step well and do not ask what it does to the things around it.",
+    "Norms: “this is how we always do it here.”"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "فتحة واحدة وأربعة آثار",
+   "heading_en": "One opening and four traces",
+   "text": "خذ عملاً صغيراً: غطاء من أغطية فتحات الفحص في الجناح (Wing inspection plate). خلفه كابل الجنيح، وهو كابل تحكم (Control cable) من أسلاك مجدولة، والبكرة (Pulley) التي ينثني عليها. تفك المسامير، وتفحص بمصباح ومرآة، ثم تغلق. وفي الحركة ترى أربعة عوامل تترك أربعة آثار مختلفة في الفتحة نفسها.\n\nالتراخي لا يفتح الغطاء أصلاً، لأن الفتحة كانت سليمة كل مرة. لكن الكابل يتعب حيث ينثني على البكرة، وهناك قد تنقطع خيوطه. والتشتت يقطع العمل في منتصفه، فيعود الفني وهو يظن أنه أنجز أكثر مما أنجز. والإرهاق يضعف الذاكرة القصيرة، فتبقى مرآة الفحص (Inspection mirror) في الداخل. ونقص الموارد يضع مسماراً أطول مكان الأصلي الضائع، فيبلغ طرفه ما خلف الغطاء.",
+   "text_en": "Take a small job: one of the wing inspection plates. Behind it are the aileron cable, a control cable of twisted wires, and the pulley on which it bends. You take out the screws, you look with a light and a mirror, and then you close. In the motion you see four factors leave four different traces in the same opening.\n\nComplacency does not open the plate at all, because the opening was good every time. But a cable tires where it bends over a pulley, and there its wires may break. Distraction cuts the work in the middle, and the mechanic comes back thinking that he has done more than he has. Fatigue weakens the short-term memory, so the inspection mirror stays inside. Lack of resources puts a longer screw in the place of the lost one, and its tip reaches what is behind the plate."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "four_traces",
+   "caption": "مقطع في أسفل جناح 172 عند غطاء فتحة فحص، وفوقه العوامل الاثنا عشر بترتيب الكتاب. المسافات خلف الغطاء للتوضيح.",
+   "caption_en": "A cut through the bottom of the 172's wing at an inspection plate, and above it the twelve factors in the book's order. The distances behind the plate are drawn for clarity.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.07,
+     "text": "هكذا يكون العمل: تفتح الغطاء، وتنظر إلى الكابل وبكرته، ثم تغلق وتشد كل المسامير.",
+     "text_en": "This is the job: you open the plate, look at the cable and its pulley, then close it and tighten all the screws."
+    },
+    {
+     "at": 0.15,
+     "show": 0.26,
+     "text": "2، التراخي: كان سليماً كل مرة، فيُوقَّع البند والغطاء مغلق. وخلفه خيوط مقطوعة لم يرها أحد.",
+     "text_en": "2, complacency: it was good every time, so the item is signed with the plate closed. Behind it are broken wires that nobody saw."
+    },
+    {
+     "at": 0.292,
+     "show": 0.412,
+     "text": "4، التشتت: رنّ الهاتف قبل شد المسمار الأخير. يعود الفني وهو يظن أنه أنهى، فيبقى الطرف مرتخياً.",
+     "text_en": "4, distraction: the phone rings before the last screw is tight. The mechanic comes back thinking he has finished, and the edge stays loose."
+    },
+    {
+     "at": 0.434,
+     "show": 0.548,
+     "text": "6، الإرهاق: أُغلق الغطاء وشُدت مساميره، ومرآة الفحص ما زالت في الداخل تحت الكابل.",
+     "text_en": "6, fatigue: the plate is closed and its screws are tight, and the inspection mirror is still inside, under the cable."
+    },
+    {
+     "at": 0.565,
+     "show": 0.685,
+     "text": "7، نقص الموارد: ضاع المسمار الأصلي فرُكّب أطول منه. شُدّ جيداً، وطرفه يضغط على الكابل.",
+     "text_en": "7, lack of resources: the original screw was lost and a longer one was fitted. It is well tightened, and its tip presses on the cable."
+    },
+    {
+     "at": 0.7,
+     "show": 0.8,
+     "text": "وفي يوم سيئ تجتمع الأربعة خلف غطاء واحد. ومن الخارج لا ترى إلا طرفاً مرتخياً.",
+     "text_en": "On a bad day all four come together behind one plate. From outside you see only a loose edge."
+    },
+    {
+     "at": 0.83,
+     "show": 0.985,
+     "text": "سمّ كل عامل وعالج أثره: كابل سليم، ومرآة خرجت من الجناح، ومسمار صحيح مشدود، ثم وقّع.",
+     "text_en": "Name each factor and put its trace right: a sound cable, the mirror out of the wing, the right screw made tight. Then sign."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: غطاء فتحة الفحص وما خلفه",
+   "label_en": "Show on the airplane: the inspection plate and what is behind it",
+   "parts": [
+    "wing_inspection_plate",
+    "aileron_cable",
+    "pulley",
+    "bellcrank"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "عوامل لا ترى أثرها في المعدن",
+   "heading_en": "Factors that leave no trace in the metal",
+   "text": "من العوامل ما يظهر في الكلام لا في القطعة. مالك الطائرة يقف عند الباب ويريد أن يطير قبل الغروب: هذا الضغط. وقد يصنعه الفني لنفسه ولا أحد يستعجله. ويقول زميل أقدم: «ضع أي مسمار، هكذا نعملها»: هذه الأعراف (Norms)، قواعد غير مكتوبة. والقادم الجديد يراها أوضح ممن تعوّد عليها.\n\nفإن كنت أنت القادم الجديد، فهذا وقت الحزم (Assertiveness). والحزم ليس هجوماً، بل أربع جمل: المشكلة، ونتيجتها، وحل تقترحه، وسؤال عن رأي الآخر. مثلاً: «هذا المسمار أطول من الأصلي. قد يلمس الكابل. لنترك الغطاء مفتوحاً وعليه بطاقة حتى يصل الصحيح. ما رأيك؟»\n\nأما الوعي فيغيب حتى عن المتقن. يمد فني سلكاً جديداً داخل الجناح ويثبته جيداً، ولا يسأل: هل يلمسه كابل الجنيح حين تدور عجلة التحكم؟ عمله سليم وحده، ومتعارض مع ما كان هناك قبله.",
+   "text_en": "Some factors show in the talk and not in the part. The owner of the airplane stands at the door and wants to fly before sunset: that is pressure. The mechanic may also make it for himself while nobody hurries him. An older colleague says: “put in any screw, this is how we do it”: those are norms, rules that nobody wrote. A newcomer sees them more clearly than those who are used to them.\n\nIf you are the newcomer, this is the time for assertiveness. It is not an attack. It is four sentences: the problem, its consequence, a solution that you propose, and a question about the other person's opinion. For example: “This screw is longer than the original. It may touch the cable. Let us leave the plate open with a tag on it until the right one comes. What do you think?”\n\nAwareness can be missing even in someone who works well. A mechanic runs a new wire inside the wing and fastens it well, and does not ask: does the aileron cable touch it when the control wheel turns? His work is good by itself, and it conflicts with what was there before it."
+  },
+  {
+   "type": "text",
+   "heading": "المشكلة في الجمع",
+   "heading_en": "The trouble is in the sum",
+   "text": "عامل واحد يحضر في كثير من أيام العمل، وغالباً لا يحدث شيء. لكن كتاب الصيانة العام يقول إن ثلاثة عوامل أو أربعة حين تجتمع تصنع، في أكثر الحالات، مشكلة تساهم في حادث. وقد يجرّ بعضها بعضاً: الضغط يطيل يوم العمل، فيأتي الإرهاق، والمتعب قد يتشتت بسهولة.\n\nلذلك لا تنتظر حتى تجتمع. إن عددت عاملين حاضرين فعالج واحداً منهما قبل أن تكمل.",
+   "text_en": "One factor is present on many working days, and mostly nothing happens. But the general maintenance handbook says that when three or four factors combine, in most cases they create a problem that contributes to an accident. And one may bring on another: pressure makes the working day longer, then fatigue comes, and a tired person may be easily distracted.\n\nSo do not wait until they come together. If you count two factors present, treat one of them before you go on."
+  },
+  {
+   "type": "steps",
+   "title": "ثلاث لحظات تسأل فيها: أي عامل حاضر؟",
+   "title_en": "Three moments to ask: which factor is present?",
+   "items": [
+    "قبل أن تبدأ: هل بطاقة المهمة (Task card) والقطعة الصحيحة والضوء والوقت عندي؟ وهل نمت جيداً؟",
+    "بعد كل مقاطعة: ارجع ثلاث خطوات في البطاقة وأكمل من هناك. وإن لم تعرف أين وصلت فراجع الخطوات كلها. وإن تركت العمل فاترك عليه علامة ظاهرة تقول إنه ناقص.",
+    "قبل التوقيع: اقرأ البند مرة أخرى، وتأكد أنه أُنجز فعلاً."
+   ],
+   "items_en": [
+    "Before you start: do I have the task card, the right part, the light and the time? And did I sleep well?",
+    "After every interruption: go back three steps on the card and go on from there. If you do not know where you left off, go back through all the steps. If you leave the job, leave a clear mark on it that says it is not finished.",
+    "Before you sign: read the item again, and make sure that it was really done."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا توقّع على ما لم تفتحه",
+   "title_en": "Do not sign for what you did not open",
+   "text": "إن اكتشفت أن بنداً لم يُفحص، فالتوقيع عليه مخالفة لا اختصار. افتحه، أو اتركه بلا توقيع وأبلغ. ويطلب دليل معلومات الطائرة أن يُنظر بعد الفحص الدوري إلى ثبات كل أغطية الفحص. هذا الدرس للاستخدام التعليمي فقط: المسامير وطريقة الإغلاق يحددها دليل الصيانة (Maintenance Manual).",
+   "text_en": "If you find that an item was not inspected, signing for it is a violation and not a shortcut. Open it, or leave it unsigned and report it. The airplane's information manual asks for a look at the security of all inspection plates after a periodic inspection. This lesson is for education only: the screws and the way of closing are set by the maintenance manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "يقول زميلك «لست متعباً»، وقد أعاد قراءة السطر نفسه ثلاث مرات. ماذا تصدّق؟",
+   "q_en": "Your colleague says “I am not tired”, and he has read the same line three times. What do you believe?",
+   "a_ar": "صدّق ما تراه. المتعب قد لا يشعر بإرهاقه، وغيره يلاحظه أسهل منه. أجّلا العمل المعقد، وافحص معه ما أنجزه.",
+   "a_en": "Believe what you see. A tired person may not feel the fatigue, and another person notices it more easily. Put off the complex work, and check with him what he has done."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تحفظ الأسماء وتنسى العلامات. الاسم وحده لا يوقف يدك.\n\nالثاني: أن تُخرج القائمة بعد الخطأ لتلوم شخصاً. فائدتها قبله.\n\nالثالث: أن تخلط التراخي بالإرهاق. المتراخي مرتاح وواثق أكثر مما يجب، والمتعب يصعب عليه الانتباه وإن أراد.\n\nالرابع: أن تظن أن الخبرة تحميك منها كلها. التراخي وضعف الوعي يكبران مع التكرار.",
+   "text_en": "First: to learn the names and forget the signs. The name alone does not stop your hand.\n\nSecond: to bring out the list after an error in order to blame someone. Its use is before the error.\n\nThird: to mix up complacency and fatigue. The complacent person is at ease and too sure; the tired person finds it hard to pay attention even if he wants to.\n\nFourth: to think that experience protects you from all of them. Complacency and lack of awareness grow with repetition."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "العوامل الاثنا عشر ظروف تمر بكل فني. ولكل منها علامة تراها في الورق أو الكلام أو اليد، قبل أن ترى أثره في الطائرة. واحد وحده يمر غالباً، واجتماع ثلاثة أو أربعة يصنع المشكلة في أكثر الحالات. سمّ العامل، وعالجه، ثم أكمل. وتجد في الدرس E270 كيف تبحث عن مكان الخطأ حول الفني.",
+   "text_en": "The twelve factors are conditions that every mechanic goes through. Each has a sign that you see in the papers, in the talk or in the hand, before you see its trace on the airplane. One alone mostly passes; three or four together make the problem in most cases. Name the factor, treat it, then go on. In lesson E270 you find how to look for the place of the error around the mechanic."
+  }
+ ],
+ "key_terms": [
+  "dirty_dozen",
+  "human_factors",
+  "complacency",
+  "fatigue",
+  "norms",
+  "assertiveness",
+  "task_card",
+  "control_cable",
+  "pulley",
+  "inspection_mirror",
+  "maintenance_manual"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_inspection_plate",
+  "aileron_cable",
+  "pulley",
+  "bellcrank"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "فحص فني فتحة واحدة في كل فحص دوري ولم يجد فيها عيباً قط. اليوم وقّع بندها دون أن يفتحها. أي عامل هذا قبل غيره؟",
+   "q_en": "A mechanic has checked one opening at every periodic inspection and never found a defect. Today he signed its item without opening it. Which factor is this before any other?",
+   "choices_ar": [
+    "نقص الموارد",
+    "التراخي",
+    "نقص المعرفة",
+    "ضعف العمل الجماعي"
+   ],
+   "choices_en": [
+    "Lack of resources",
+    "Complacency",
+    "Lack of knowledge",
+    "Lack of teamwork"
+   ],
+   "answer": 1,
+   "explain_ar": "التكرار بلا عيب يعطي ثقة زائفة، فيُترك البند. الفني يعرف العمل ولديه ما يلزمه، فليست المشكلة معرفة ولا موارد.",
+   "explain_en": "Repetition without a defect gives false confidence, and the item is left out. The mechanic knows the job and has what he needs, so it is neither knowledge nor resources."
+  },
+  {
+   "q_ar": "رنّ هاتفك وأنت تركّب مسامير غطاء. ما أفضل ما تفعله حين تعود؟",
+   "q_en": "Your phone rings while you are putting in the screws of a plate. What is best when you come back?",
+   "choices_ar": [
+    "تكمل من الخطوة التي تتذكرها",
+    "تطلب من زميلك أن يوقّع عنك",
+    "تشد آخر مسمار ثم توقّع البند",
+    "ترجع ثلاث خطوات في البطاقة وتكمل من هناك"
+   ],
+   "choices_en": [
+    "Go on from the step that you remember",
+    "Ask your colleague to sign for you",
+    "Tighten the last screw and sign the item",
+    "Go back three steps on the card and go on from there"
+   ],
+   "answer": 3,
+   "explain_ar": "بعد المقاطعة نظن أننا أنجزنا أكثر مما أنجزنا. والرجوع ثلاث خطوات في البطاقة لا يعتمد على ذاكرتك وحدها.",
+   "explain_en": "After an interruption we think that we have done more than we have. Going back three steps on the card does not depend on your memory alone."
+  },
+  {
+   "q_ar": "ضاع مسمار أصلي، وفي العلبة مسمار أطول يدخل في السن نفسه. ماذا تفعل؟",
+   "q_en": "An original screw is lost, and in the box there is a longer one that fits the same thread. What do you do?",
+   "choices_ar": [
+    "توقف الإغلاق، وتترك علامة ظاهرة، وتطلب المسمار الصحيح",
+    "تركّب الأطول لأنه يمسك أقوى",
+    "تركّب الأطول وتكتب ملاحظة للفحص القادم",
+    "تترك الثقب فارغاً لأن بقية المسامير تكفي"
+   ],
+   "choices_en": [
+    "Stop closing, leave a clear mark, and ask for the right screw",
+    "Fit the longer one because it holds better",
+    "Fit the longer one and write a note for the next inspection",
+    "Leave the hole empty because the other screws are enough"
+   ],
+   "answer": 0,
+   "explain_ar": "هذا نقص موارد. لا تُركّب قطعة غير مطابقة لإنهاء العمل، فالمسمار الأطول يبلغ ما خلف الغطاء.",
+   "explain_en": "This is a lack of resources. A part that is not compatible is not fitted just to finish the job; the longer screw reaches what is behind the plate."
+  },
+  {
+   "q_ar": "أي جملة فيها حزم بلا هجوم؟",
+   "q_en": "Which sentence is assertive without being an attack?",
+   "choices_ar": [
+    "«أنت مستعجل دائماً ولا تهتم»",
+    "«افعل ما تشاء، لست مسؤولاً»",
+    "«هذا الغطاء مرتخٍ وقد يسقط. أقترح أن نفتحه ونعيده. ما رأيك؟»",
+    "«كلنا نخطئ أحياناً»"
+   ],
+   "choices_en": [
+    "“You are always in a hurry and you do not care.”",
+    "“Do what you like, I am not responsible.”",
+    "“This plate is loose and may fall off. I suggest that we open it and refit it. What do you think?”",
+    "“We all make mistakes sometimes.”"
+   ],
+   "answer": 2,
+   "explain_ar": "فيها المشكلة ونتيجتها وحل مقترح وسؤال عن الرأي. الأولى هجوم على الشخص، والثانية والرابعة لا تطلبان شيئاً.",
+   "explain_en": "It has the problem, its consequence, a proposed solution and a question. The first attacks the person; the second and the fourth ask for nothing."
+  },
+  {
+   "q_ar": "لماذا يفيد أن تعالج عاملاً واحداً وإن بقيت عوامل أخرى؟",
+   "q_en": "Why does it help to treat one factor even if others remain?",
+   "choices_ar": [
+    "لأن العوامل الأخرى تختفي معه دائماً",
+    "لأن المشكلة تأتي غالباً من اجتماع عدة عوامل",
+    "لأن عاملاً واحداً لا يسبب خطأً أبداً",
+    "لأن القائمة تطلب عاملاً واحداً في اليوم"
+   ],
+   "choices_en": [
+    "Because the other factors always disappear with it",
+    "Because the problem mostly comes from several factors together",
+    "Because one factor never causes an error",
+    "Because the list asks for one factor a day"
+   ],
+   "answer": 1,
+   "explain_ar": "الخطر يكبر حين تجتمع ثلاثة أو أربعة. إزالة واحد تفك الاجتماع، لكنها لا تلغي البقية، والعامل الواحد قد يكفي أحياناً.",
+   "explain_en": "The danger grows when three or four combine. Taking one away breaks the combination, but it does not remove the rest, and sometimes one is enough."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-2 (the twelve factors in order, three or four combined), p. 14-13 and 14-14 (origin of the list, communication, complacency, knowledge, signing), p. 14-15 and 14-16 (distraction, go back three steps, mark incomplete work, teamwork, fatigue), p. 14-19 fig. 14-21 (further ahead than we are, go back through all the steps), p. 14-22 and 14-23 (pressure, self-induced pressure, assertiveness in four steps, fig. 14-25 parts that are not compatible), p. 14-24 to 14-29 (stress, awareness, norms, common maintenance errors)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-41 (control cables: critical fatigue areas at pulleys, broken strands)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24 (security of all inspection plates after periodic inspections)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, p. 4-18 (the same check on the earlier 172S)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "علامة كل عامل في القائمة، والمواقف القصيرة مع المالك والزميل والسلك الجديد.",
+   "reason": "The signs are this lesson's own short wording of the descriptions in GEN p. 14-13 to 14-29, and the situations are teaching examples made up for this airplane, not records of real events."
+  },
+  {
+   "claim_ar": "الآثار الأربعة خلف غطاء الفحص: خيوط مقطوعة، ومسمار غير مشدود، ومرآة منسية، ومسمار أطول يبلغ الكابل.",
+   "reason": "Teaching examples of errors that GEN p. 14-28 lists in general (panels not secured, forgotten tools, wrong parts). The distances behind the plate in the picture are drawn for clarity; the real clearance and the screws are in the 172S maintenance manual and parts catalog."
+  },
+  {
+   "claim_ar": "غطاء فتحة فحص الجناح في 172S تثبته مسامير، وخلف بعض الأغطية كابل الجنيح وبكراته.",
+   "reason": "From the project's part card wing_inspection_plate and the control system drawing (IM fig. 7-1, p. 7-7); which plate opens on which pulley is to be checked in the maintenance manual."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

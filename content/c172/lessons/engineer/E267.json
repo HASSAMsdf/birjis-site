@@ -1,0 +1,394 @@
+{
+ "id": "E267",
+ "track": "engineer",
+ "section": 1,
+ "module": "E30",
+ "order": 267,
+ "title_ar": "تصريح الطيران الخاص",
+ "title_en": "The special flight permit",
+ "ata": [
+  "05"
+ ],
+ "level": "beginner",
+ "duration_min": 15,
+ "objectives_ar": [
+  "تعرّف تصريح الطيران الخاص بشرطيه: متطلب غير مستوفى، وقدرة على رحلة آمنة.",
+  "تذكر أغراضه والحالات التي تحتاج فيها طائرة 172S إليه.",
+  "ترتب خطوات الحصول عليه، وتقول من يطلبه ومن يفحص ومن يصدره.",
+  "تشرح لماذا لا تعود الطائرة إلى الخدمة إلا بعد الإصلاح والتوقيع."
+ ],
+ "objectives_en": [
+  "Define the special flight permit by its two conditions: a requirement not met, and the ability to make a safe flight.",
+  "Name its purposes and the cases in which a 172S needs it.",
+  "Put the steps for getting it in order, and say who applies, who inspects and who issues it.",
+  "Explain why the airplane returns to service only after the repair and the signature."
+ ],
+ "summary_ar": "طائرة لا تستوفي متطلبات الصلاحية الآن، لكنها تستطيع أن تطير بأمان إلى الورشة. تصريح الطيران الخاص يسمح لها برحلة محددة بشروط. لماذا يُعطى، ومن يصدره، وما المكتوب فيه، وماذا يحدث بعد الهبوط، مع مثال محرك قلابات 172S.",
+ "summary_en": "An airplane that does not meet the airworthiness requirements now, but can fly safely to the workshop. The special flight permit allows it one specific flight under conditions. Why it is given, who issues it, what is written in it and what happens after landing, with the flap motor of a 172S as the example.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "طائرة ينقصها شيء واحد",
+   "heading_en": "An airplane that lacks one thing",
+   "text": "هبطت طائرة 172S في مطار صغير. وقبل رحلة العودة وضع الطيار ذراع القلابات على موضع الإنزال، فلم تتحرك القلابات من موضعها المرفوع. محركها الكهربائي معطل، ولا ورشة في هذا المطار.\n\nالطائرة تستطيع أن تطير وتهبط بلا قلابات. لكن هذا المحرك من المعدات المطلوبة، فهي غير صالحة للطيران. هل تُفكّ وتُنقل على شاحنة؟ لهذه الحالة وأمثالها يوجد تصريح الطيران الخاص (Special flight permit)، ويسمى أيضاً تصريح النقل. ذكرته دروس سابقة بجملة واحدة، منها الدرس E009، وهنا تعرف ما هو، ومن يعطيه، وما حدوده.",
+   "text_en": "A 172S landed at a small airfield. Before the flight home the pilot set the flap lever to a down position, and the flaps did not move from their retracted position. Their electric motor has failed, and there is no workshop at this airfield.\n\nThe airplane can fly and land without flaps. But this motor is required equipment, so the airplane is not airworthy. Must it be taken apart and moved on a truck? For this case and others like it there is the special flight permit, also called a ferry permit. Earlier lessons gave it one sentence, among them lesson E009; here you learn what it is, who gives it and where its limits are."
+  },
+  {
+   "type": "text",
+   "heading": "ما هو التصريح؟",
+   "heading_en": "What is the permit?",
+   "text": "هو نوع من شهادة الصلاحية الخاصة (Special airworthiness certificate). تصدره السلطة لطائرة لا تستوفي الآن متطلبات الصلاحية، لكنها آمنة لرحلة محددة.\n\nفي هذا التعريف شرطان معاً. الأول نقص: شيء مطلوب غير مستوفى. والثاني قدرة: الطائرة تستطيع أن تقوم بهذه الرحلة بأمان. فإن غاب الشرط الثاني فلا تصريح، وتُصلح الطائرة حيث تقف أو تُنقل برّاً.\n\nوالتصريح لا يصلح شيئاً، ولا يجعل الطائرة صالحة. العيب باقٍ، والسلطة تعرفه، وتسمح برحلة رغم وجوده وبشروط.",
+   "text_en": "It is a kind of special airworthiness certificate. The authority issues it for an airplane that does not meet the airworthiness requirements now, but is safe for a specific flight.\n\nThere are two conditions in this definition, both together. The first is something missing: a requirement is not met. The second is an ability: the airplane can make this flight safely. If the second condition is absent there is no permit, and the airplane is repaired where it stands or moved by road.\n\nThe permit repairs nothing, and it does not make the airplane airworthy. The defect is still there, the authority knows about it, and it allows a flight in spite of it, under conditions."
+  },
+  {
+   "type": "steps",
+   "title": "أربع حالات تحتاج إليه",
+   "title_en": "Four cases that need it",
+   "items": [
+    "فحص فات موعده: انتهت مدة الفحص السنوي، والورشة في مطار آخر (راجع الدرس E009).",
+    "ضرر: مثل طرف جناح صدمه شيء في الساحة، ورأى الفاحص أن الرحلة القصيرة تبقى آمنة.",
+    "قطعة محددة العمر (Life-limited part) بلغت حدها ولم تُستبدل بعد (راجع الدرس E017).",
+    "سبب آخر، مثل جهاز مطلوب تعطل ولا يجوز تأجيل إصلاحه (راجع الدرس P004)."
+   ],
+   "items_en": [
+    "An overdue inspection: the annual inspection has run out, and the workshop is at another airport (see lesson E009).",
+    "Damage: a wing tip struck by something on the ramp, for example, where the inspector judged that a short flight is still safe.",
+    "A life-limited part that has reached its limit and has not been replaced yet (see lesson E017).",
+    "Another reason, such as required equipment that has failed and whose repair may not be deferred (see lesson P004)."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تكفي لوحة «معطل»؟",
+   "heading_en": "Why is an “INOPERATIVE” placard not enough?",
+   "text": "في الدرس P004 تعلمت أن بعض الأجهزة يُعطَّل وتوضع عليه لوحة، ثم تطير الطائرة. لكن دليل 172S الحديث يضع محرك القلابات ومؤشر موضعها في قائمة المعدات حسب نوع التشغيل، وهما مطلوبان لكل أنواع التشغيل: بالرؤية وبالآلات، نهاراً وليلاً. لذلك لا يجوز تأجيل إصلاح أي منهما بلوحة.\n\nومع ذلك فهبوط الطائرة الخفيفة بلا قلابات ليس صعباً ولا خطراً في ذاته. لكنه يحتاج إلى مدرج أطول، وقد تزيد مسافة الهبوط بما يصل إلى نصفها. إذن الشرطان موجودان: نقص، وقدرة على رحلة آمنة إلى مدرج طويل. وطول المدرج مثال جيد لشرط تضعه السلطة.",
+   "text_en": "In lesson P004 you learned that some equipment is deactivated and placarded, and then the airplane flies. But the modern 172S handbook puts the flap motor and the flap position indicator in its Kinds of Operations Equipment List, and both are required for every kind of operation: visual and instrument, day and night. So the repair of neither one may be deferred with a placard.\n\nEven so, a landing without flaps in a light airplane is not hard or dangerous in itself. But it needs a longer runway, and the landing distance may grow by as much as half. So both conditions are there: something missing, and the ability to fly safely to a long runway. The length of the runway is a good example of a condition the authority may set."
+  },
+  {
+   "type": "show3d",
+   "label": "محرك القلابات والقلابات وذراعها: جهاز واحد أوقف الطائرة",
+   "label_en": "The flap motor, the flaps and their lever: one unit that grounded the airplane",
+   "parts": [
+    "flap_motor",
+    "wing_flaps",
+    "flap_switch_indicator"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "ذراع القلابات ومؤشرها: الذراع يطلب، والمؤشر يقول أين وصلت القلابات",
+   "label_en": "The flap lever and its indicator: the lever asks, the indicator says where the flaps are",
+   "panel": "nxi",
+   "hotspots": [
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لأي غرض يُعطى؟",
+   "heading_en": "For what purpose is it given?",
+   "text": "أشهر الأغراض نقل الطائرة إلى مكان تُصلَح فيه أو تُجرى صيانتها، أو إلى مكان تُخزَّن فيه. ويُعطى أيضاً لتسليم الطائرة أو تصديرها، ولإخراجها من منطقة يهددها خطر قريب، ولطيران الاختبار للطائرات الجديدة عند الصانع، ولعرضها على المشترين بعد ذلك.\n\nوله وجه لا يتوقعه الطالب: طائرة سليمة تماماً تعبر بحراً أو أرضاً خالية، وتحتاج إلى وقود أكثر من المعتاد فيزيد وزنها عن الحد. قد يُسمح لها بالتصريح أيضاً، حين لا يوجد في الطريق مكان للهبوط أو للوقود.",
+   "text_en": "The best known purpose is to fly the airplane to a place where it is repaired or maintained, or to a place where it is stored. It is also given to deliver or export an airplane, to take it out of an area threatened by a danger that is close, for the manufacturer's test flights of new airplanes, and for showing those to buyers afterwards.\n\nIt has a side that a student does not expect: a perfectly sound airplane that crosses a sea or empty land and needs more fuel than usual, so its weight goes over the limit. It too may be allowed to fly under a permit, when there is no place on the way to land or to get fuel."
+  },
+  {
+   "type": "steps",
+   "title": "الطريق إلى التصريح",
+   "title_en": "The way to the permit",
+   "items": [
+    "يطلب المالك أو المشغّل المساعدة والنماذج من مكتب السلطة المحلي (Flight Standards District Office, FSDO) أو من ممثل تفوّضه السلطة.",
+    "يكتب الغرض، ومن أين وإلى أين، وما الذي لا تستوفيه الطائرة.",
+    "قد يفحص مفتش السلطة الطائرة بنفسه، أو يطلب أن يفحصها فني صيانة (A&P) أو محطة إصلاح معتمدة.",
+    "يُدوَّن هذا الفحص في سجلات الطائرة.",
+    "تصدر السلطة التصريح ومعه حدود التشغيل، ويوضع في الطائرة حيث يراه الركاب أو الطاقم."
+   ],
+   "items_en": [
+    "The owner or operator asks for help and forms at the authority's local office (Flight Standards District Office, FSDO) or from a representative named by the authority.",
+    "He writes the purpose, from where and to where, and what the airplane does not meet.",
+    "The authority's inspector may inspect the airplane himself, or require it to be inspected by a certificated mechanic (A&P) or a repair station.",
+    "This inspection is recorded in the aircraft records.",
+    "The authority issues the permit with its operating limitations, and it is displayed in the airplane where passengers or crew can read it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ورقة ترسم خطاً واحداً",
+   "heading_en": "A paper that draws one line",
+   "text": "في نموذج التصريح خانات قليلة: الغرض، والرحلة من أين وإلى أين، وبيانات الطائرة، وتاريخ الإصدار، وتاريخ الانتهاء. وفيه سطر يقول إن حدود التشغيل المؤرخة جزء من هذه الشهادة. فمن خالف حداً واحداً خرج من التصريح كله.\n\nفي الحركة الآتية انظر إلى الخريطة والورقة معاً: كل خانة تُملأ على الورقة تصير شيئاً على الأرض. وفي الرسم صارت الحدود المرفقة سطراً واحداً: من يركب.",
+   "text_en": "The permit form has only a few boxes: the purpose, the flight from where and to where, the airplane's details, the date of issue and the expiry date. It also has a line that says that the dated operating limitations are part of this certificate. So whoever breaks one limitation has left the whole permit.\n\nIn the motion that follows, look at the map and the paper together: every box that is filled in on the paper becomes something on the ground. In the drawing the attached limitations are cut down to one line: who may be aboard."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "ferry_permit",
+   "caption": "تصريح يرسم خطاً واحداً على الخريطة",
+   "caption_en": "A permit that draws one line on the map",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "القلابات لا تنزل، ولا ورشة هنا. متطلب غير مستوفى، فالشهادة العادية لا تسمح بالطيران.",
+     "text_en": "The flaps do not come down and there is no workshop here. A requirement is not met, so the ordinary certificate does not allow flight."
+    },
+    {
+     "at": 0.13,
+     "show": 0.26,
+     "text": "يفحصها المفتش أو الفني بسؤال واحد: هل هي آمنة لهذه الرحلة؟ ويُدوَّن الفحص في سجلاتها.",
+     "text_en": "The inspector or a mechanic looks it over with one question: is it safe for this flight? The inspection is recorded in its records."
+    },
+    {
+     "at": 0.32,
+     "show": 0.51,
+     "text": "تصدر السلطة التصريح. الغرض إصلاح، ومن هنا، وإلى الورشة: كل خانة تصير شيئاً على الخريطة، وبينهما خط واحد.",
+     "text_en": "The authority issues the permit. The purpose is repair, from here, to the workshop: every box becomes something on the map, with one line between them."
+    },
+    {
+     "at": 0.52,
+     "show": 0.7,
+     "text": "تقول الحدود: لا يركب إلا من تحتاج إليه الرحلة. ينزل الباقون، وتطير الطائرة على خطها. مطار ثالث؟ هذا خارج التصريح.",
+     "text_en": "The limitations say: only those the flight needs. The others get off, and the airplane flies along its line. A third airfield? That is outside the permit."
+    },
+    {
+     "at": 0.8,
+     "show": 0.885,
+     "text": "وصلت الورشة فانتهى عمل التصريح. الطائرة ما زالت غير صالحة: لم يُصلَح شيء بعد.",
+     "text_en": "It has reached the workshop, so the permit's work is over. The airplane is still not airworthy: nothing has been repaired yet."
+    },
+    {
+     "at": 0.9,
+     "show": 1,
+     "text": "أُصلح المحرك ووُقّعت الإعادة إلى الخدمة. عادت الشهادة العادية، وانفتحت كل الطرق.",
+     "text_en": "The motor is repaired and return to service is signed. The ordinary certificate is back, and every way is open."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "من يركب، وأين يطير؟",
+   "heading_en": "Who is aboard, and where does it fly?",
+   "text": "الحدود تُكتب لكل حالة بحالتها. من أمثلتها: لا ركاب ولا بضاعة بأجر، ولا يصعد إلا من تحتاج إليه الرحلة، وطيران بالرؤية نهاراً، ومدرج بطول كافٍ، وطريق يبتعد عن المناطق المأهولة. اقرأ الحدود المرفقة بتصريحك أنت، لا بتصريح طائرة أخرى.\n\nوالتصريح لا يفتح أجواء بلد آخر. فالطائرة التي تطير به لا تستوفي المعيار الدولي للصلاحية كاملاً، ولذلك تحتاج إلى إذن خاص من كل بلد تعبره.\n\nويبقى القرار الأخير للطيار: إن رأى قبل الإقلاع أن العيب كبر، فلا يطير ولو كان التصريح في يده.",
+   "text_en": "The limitations are written for each case by itself. Examples are: no passengers or cargo for pay, nobody aboard unless the flight needs him, visual flight by day, a runway of sufficient length, and a route that stays away from populated areas. Read the limitations attached to your own permit, not those of another airplane.\n\nThe permit does not open the airspace of another country. An airplane that flies under it does not fully meet the international airworthiness standard, so it needs special permission from every country it crosses.\n\nAnd the last decision stays with the pilot: if he sees before takeoff that the defect has grown, he does not fly, even with the permit in his hand."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا رحلة قبل الورقة",
+   "title_en": "No flight before the paper",
+   "text": "«المسافة عشر دقائق فقط» ليس سبباً. الطيران بطائرة غير صالحة قبل صدور التصريح، أو خارج حدوده، مخالفة وخطر. والتصريح لا يُعطى لتأجيل الإصلاح، بل للوصول إليه.",
+   "text_en": "“It is only ten minutes away” is not a reason. Flying an airplane that is not airworthy before the permit is issued, or outside its limitations, is a violation and a danger. The permit is not given to put off the repair, but to reach it."
+  },
+  {
+   "type": "text",
+   "heading": "سؤال الفني هنا مختلف",
+   "heading_en": "The mechanic's question is different here",
+   "text": "حين يفحص الفني الطائرة لهذه الرحلة لا يسأل: هل هي صالحة؟ الجواب معروف. يسأل: هل هي آمنة للرحلة المقصودة؟ فيبحث عن العيب نفسه، وعما قد يفعله في الطيران: هل يكبر بالاهتزاز؟ هل يمس الهيكل أو أداة تحكم أو المحرك؟\n\nويكتب في السجل ما فحصه وما وجده بهذه الحدود. لا يكتب أن الطائرة أُعيدت إلى الخدمة، لأنها لم تُصلَح بعد.",
+   "text_en": "When a mechanic inspects the airplane for this flight he does not ask: is it airworthy? That answer is known. He asks: is it safe for the intended flight? So he looks for the defect itself, and for what it may do in flight: does it grow with vibration? Does it touch the structure, a flight control or the engine?\n\nHe writes in the record what he inspected and what he found, within those bounds. He does not write that the airplane was approved for return to service, because it has not been repaired yet."
+  },
+  {
+   "type": "text",
+   "heading": "التوجيهات باب أضيق",
+   "heading_en": "Directives are a narrower door",
+   "text": "الدرس E006 يذكر أن التصريح قد يُعطى للطيران إلى مكان تنفيذ توجيه صلاحية، ما لم يمنعه التوجيه نفسه. لكن إن كان السبب فحصاً سنوياً فات موعده، فكتيب معارف الطيار يقول إن التوجيهات المستحقة تُنفَّذ قبل الرحلة. لذلك اقرأ نص التوجيه أولاً، واذكره في طلبك، واسأل المكتب الذي يصدر التصريح.",
+   "text_en": "Lesson E006 says that a permit may be given to fly to the place where a directive is carried out, unless the directive itself forbids it. But if the reason is an overdue annual inspection, the Pilot's Handbook of Aeronautical Knowledge says that the directives that are due are complied with before the flight. So read the text of the directive first, name it in your application, and ask the office that issues the permit."
+  },
+  {
+   "type": "text",
+   "heading": "بعد الهبوط",
+   "heading_en": "After landing",
+   "text": "وصلت الطائرة إلى الورشة، فانتهى غرض التصريح. وهي على الأرض كما كانت: غير صالحة. لا تعود إلى طيرانها المعتاد إلا بعد أن يُصلح العيب أو يُجرى الفحص، ويوقّع الشخص المخوّل الإعادة إلى الخدمة (Return to service) في السجل. عندئذ تعود شهادة الصلاحية العادية إلى مفعولها، لأنها سارية ما دامت الصيانة تُجرى حسب اللوائح.",
+   "text_en": "The airplane has reached the workshop, so the purpose of the permit has ended. On the ground it is what it was: not airworthy. It returns to its usual flying only after the defect is repaired or the inspection is done, and the authorized person signs the approval for return to service in the record. Then the ordinary airworthiness certificate is in effect again, because it is valid as long as maintenance is performed according to the regulations."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "خارج الولايات المتحدة",
+   "title_en": "Outside the United States",
+   "text": "هذا نموذج FAA بأسمائه ومكاتبه. لسلطة الطيران المدني العراقية تصريحها ونموذجها وشروطها، فارجع إليها قبل أي نقل.",
+   "text_en": "This is the FAA model, with its names and offices. The Iraqi Civil Aviation Authority has its own permit, form and conditions, so go to it before moving any airplane."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرة 172S انتهت مدة فحصها السنوي أمس، وحالتها ممتازة، والورشة في مطار قريب. هل تطير إليها اليوم؟",
+   "q_en": "The annual inspection of a 172S ran out yesterday, its condition is excellent, and the workshop is at a nearby airport. May it fly there today?",
+   "a_ar": "لا، حتى يصدر تصريح الطيران الخاص. حالتها الممتازة تحقق شرط الرحلة الآمنة، لكن الشرط الآخر قائم: متطلب غير مستوفى. فيطلب المالك التصريح، وتُنفَّذ التوجيهات التي حل موعدها، ثم تطير الطائرة بحدوده إلى الورشة فقط.",
+   "a_en": "No, not until a special flight permit is issued. Its excellent condition meets the condition of a safe flight, but the other one stands: a requirement is not met. So the owner applies for the permit, the directives that are due are complied with, and then the airplane flies within its limitations, to the workshop only."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن التصريح يجعل الطائرة صالحة.\n\nثانياً: التوقف في مطار ثالث، أو أخذ راكب «لأن المقعد فارغ».\n\nثالثاً: طلب التصريح لطائرة لا يعرف أحد حال عيبها. يُفحص العيب أولاً.\n\nرابعاً: نسيان تدوين الفحص الذي سبق الرحلة في سجلات الطائرة.",
+   "text_en": "First: thinking that the permit makes the airplane airworthy.\n\nSecond: stopping at a third airfield, or taking a passenger “because the seat is empty”.\n\nThird: asking for a permit for an airplane whose defect nobody has assessed. The defect is inspected first.\n\nFourth: forgetting to record the inspection made before the flight in the aircraft records."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "تصريح الطيران الخاص شهادة صلاحية خاصة لطائرة لا تستوفي المتطلبات وتستطيع رحلة آمنة. تصدره السلطة لا الفني ولا المالك، بعد فحص يُدوَّن. وفيه غرض، وطريق، وتاريخ، وحدود هي جزء منه. يوصل الطائرة إلى الإصلاح ثم ينتهي عمله، وتعود الطائرة إلى الخدمة بالإصلاح والتوقيع.",
+   "text_en": "A special flight permit is a special airworthiness certificate for an airplane that does not meet the requirements and is capable of a safe flight. The authority issues it, not the mechanic and not the owner, after an inspection that is recorded. It holds a purpose, a route, a date, and limitations that are part of it. It takes the airplane to the repair and then its work is over; the airplane returns to service through the repair and the signature."
+  }
+ ],
+ "key_terms": [
+  "special_flight_permit",
+  "special_airworthiness_certificate",
+  "fsdo",
+  "airworthiness",
+  "koel",
+  "life_limited_part",
+  "operating_limitations",
+  "annual_inspection",
+  "repair_station",
+  "return_to_service",
+  "maintenance_record"
+ ],
+ "facts_used": [],
+ "parts": [
+  "flap_motor",
+  "wing_flaps",
+  "flap_switch_indicator"
+ ],
+ "cockpit": [
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي طائرة يُعطى لها تصريح الطيران الخاص؟",
+   "q_en": "For which airplane is a special flight permit given?",
+   "choices_ar": [
+    "طائرة صالحة تماماً تريد رحلة عادية",
+    "طائرة لا تستوفي المتطلبات الآن، لكنها قادرة على رحلة آمنة",
+    "طائرة لا تستطيع الطيران بأمان، وصاحبها مستعجل",
+    "أي طائرة تأخر مالكها عن دفع أجرة الورشة"
+   ],
+   "choices_en": [
+    "A fully airworthy airplane that wants an ordinary flight",
+    "An airplane that does not meet the requirements now, but is capable of a safe flight",
+    "An airplane that cannot fly safely, whose owner is in a hurry",
+    "Any airplane whose owner is late in paying the workshop"
+   ],
+   "answer": 1,
+   "explain_ar": "الشرطان معاً: متطلب غير مستوفى، وقدرة على الطيران الآمن لهذه الرحلة. بلا الثاني لا يصدر تصريح.",
+   "explain_en": "Both conditions together: a requirement that is not met, and the ability to make this flight safely. Without the second no permit is issued."
+  },
+  {
+   "q_ar": "من يصدر التصريح؟",
+   "q_en": "Who issues the permit?",
+   "choices_ar": [
+    "فني الصيانة الذي فحص العيب",
+    "مالك الطائرة بتوقيعه",
+    "قائد الطائرة قبل الإقلاع",
+    "سلطة الطيران أو من تفوّضه"
+   ],
+   "choices_en": [
+    "The mechanic who inspected the defect",
+    "The owner of the airplane, by his signature",
+    "The pilot in command before takeoff",
+    "The aviation authority or the person it designates"
+   ],
+   "answer": 3,
+   "explain_ar": "الفني قد يفحص ويدوّن، والمالك يطلب، والطيار يقرر أن يطير أو لا يطير. أما الإصدار فللسلطة.",
+   "explain_en": "The mechanic may inspect and record, the owner applies, and the pilot decides whether to fly. But issuing belongs to the authority."
+  },
+  {
+   "q_ar": "في التصريح: من المطار الأول إلى مطار الورشة. والطقس جميل، ويريد الطيار أن يمر بمطار ثالث ليأخذ صديقاً. ما الصحيح؟",
+   "q_en": "The permit says: from the first airfield to the workshop's airfield. The weather is fine, and the pilot wants to call at a third airfield to pick up a friend. What is right?",
+   "choices_ar": [
+    "لا يجوز: التصريح للرحلة المكتوبة فيه وبحدودها",
+    "يجوز إن كان المدرج الثالث أطول",
+    "يجوز إن كان الصديق طياراً",
+    "يجوز لأن التصريح لم تنتهِ مدته"
+   ],
+   "choices_en": [
+    "It is not allowed: the permit is for the flight written in it, within its limitations",
+    "It is allowed if the third runway is longer",
+    "It is allowed if the friend is a pilot",
+    "It is allowed because the permit has not expired"
+   ],
+   "answer": 0,
+   "explain_ar": "التصريح يسمح بالرحلة المكتوبة وللغرض المكتوب. مطار آخر أو راكب لا تحتاج إليه الرحلة خروج من التصريح.",
+   "explain_en": "The permit authorizes the flight written in it, for the purpose written in it. Another airfield, or a passenger the flight does not need, is outside the permit."
+  },
+  {
+   "q_ar": "ماذا يكتب الفني الذي فحص الطائرة قبل رحلة التصريح؟",
+   "q_en": "What does the mechanic who inspected the airplane before the permit flight write?",
+   "choices_ar": [
+    "أنها أُعيدت إلى الخدمة بلا قيد",
+    "لا شيء، فالتصريح يكفي",
+    "ما فحصه وما وجده بشأن سلامة الرحلة المقصودة، في سجلات الطائرة",
+    "أن الفحص السنوي أُنجز"
+   ],
+   "choices_en": [
+    "That it was approved for return to service without restriction",
+    "Nothing, because the permit is enough",
+    "What he inspected and found about its safety for the intended flight, in the aircraft records",
+    "That the annual inspection was completed"
+   ],
+   "answer": 2,
+   "explain_ar": "الفحص يُدوَّن في سجلات الطائرة، وسؤاله: هل هي آمنة للرحلة المقصودة؟ أما الإعادة إلى الخدمة فبعد الإصلاح.",
+   "explain_en": "The inspection is recorded in the aircraft records, and its question is: is it safe for the intended flight? Return to service comes after the repair."
+  },
+  {
+   "q_ar": "هبطت الطائرة في مطار الورشة. ما حالها؟",
+   "q_en": "The airplane has landed at the workshop's airfield. What is its status?",
+   "choices_ar": [
+    "صالحة، لأن الرحلة مرت بسلام",
+    "غير صالحة حتى يُنجز العمل وتُوقَّع الإعادة إلى الخدمة",
+    "صالحة حتى تاريخ انتهاء التصريح",
+    "صالحة للرحلات القصيرة فقط"
+   ],
+   "choices_en": [
+    "Airworthy, because the flight went well",
+    "Not airworthy until the work is done and return to service is signed",
+    "Airworthy until the expiry date of the permit",
+    "Airworthy for short flights only"
+   ],
+   "answer": 1,
+   "explain_ar": "التصريح لم يصلح شيئاً. الذي يعيد الطائرة إلى طيرانها المعتاد هو إنجاز العمل وتوقيعه في السجل.",
+   "explain_en": "The permit repaired nothing. What brings the airplane back to its usual flying is the work done and signed in the record."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 9, p. 9-8 (overdue annual inspection; directives that are due complied with before the flight), p. 9-10 (an item that may not be deferred, special terms and conditions attached to the permit), p. 9-12 (definition, inspection by an inspector, a mechanic or a repair station, record, purposes, overweight flight, where to apply), p. 9-13 (Figure 9-10, the form)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-16 and 10-17 (reasons and purposes, forms from the nearest FSDO); Chapter 2, p. 2-21 (91.409 exception), p. 2-37 (issued by FAA personnel or designees, on board and displayed), p. 2-40 (Figure 2-20: how long the standard certificate is effective), p. 2-41 (Figure 2-21: conditions and limitations are part of the certificate, foreign countries)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-64 (flying to another location for the repair of items found at an inspection)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Kinds of Operations Equipment List, p. 2-13 (flap position indicator and flap motor required for all four kinds of operation)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Total Flap Failure, p. 18-10 (not particularly difficult or dangerous, more runway, up to 50 percent more landing distance)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "يكتب المالك في الطلب الغرض والطريق وما الذي لا تستوفيه الطائرة.",
+   "reason": "The form (GEN p. 2-41, PHAK p. 9-13) shows purpose, from and to; the full list of what an application states is 14 CFR 21.199: verify in eCFR."
+  },
+  {
+   "claim_ar": "أمثلة الحدود: لا ركاب ولا بضاعة بأجر، ومن تحتاج إليه الرحلة فقط، ورؤية نهاراً، ومدرج بطول كافٍ، وابتعاد عن المناطق المأهولة.",
+   "reason": "PHAK p. 9-10 says only that restrictive special terms and conditions are attached. The block on persons on the form (GEN p. 2-41) is for production flight tests. The usual limitations are in FAA Order 8130.2: verify."
+  },
+  {
+   "claim_ar": "قد يُعطى التصريح للطيران إلى مكان تنفيذ توجيه ما لم يمنعه التوجيه.",
+   "reason": "14 CFR 39.23 (lesson E006). PHAK p. 9-8 asks for due directives to be complied with before a permit flight for an overdue annual: verify both in the current texts."
+  },
+  {
+   "claim_ar": "لسلطة الطيران المدني العراقية تصريحها ونموذجها وشروطها.",
+   "reason": "General statement; ICAA rules are not in the project sources."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

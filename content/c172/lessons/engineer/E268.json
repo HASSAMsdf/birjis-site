@@ -1,0 +1,382 @@
+{
+ "id": "E268",
+ "track": "engineer",
+ "section": 1,
+ "module": "E30",
+ "order": 268,
+ "title_ar": "رحلة الفحص بعد الصيانة",
+ "title_en": "The check flight after maintenance",
+ "ata": [
+  "05"
+ ],
+ "level": "beginner",
+ "duration_min": 14,
+ "objectives_ar": [
+  "تقرر متى يحتاج عمل الصيانة إلى رحلة فحص، ومتى تكفي الأرض.",
+  "تقول من يطير الرحلة، ولماذا لا يركب أحد غير الطاقم حتى تُدوَّن.",
+  "ترتب الخطوات: العمل، وفحص الأرض، والقيد، والرحلة، وقيدها، ثم الركاب.",
+  "تشرح بمثال لسان دفة 172S ما يُظهره الجو ولا تُظهره الأرض."
+ ],
+ "objectives_en": [
+  "Decide when maintenance work needs a check flight and when the ground is enough.",
+  "Say who flies it, and why nobody but the crew is aboard until it has been logged.",
+  "Put the steps in order: the work, the ground check, the entry, the flight, its entry, and then the passengers.",
+  "Explain, with the rudder tab of the 172S, what the air shows and the ground does not."
+ ],
+ "summary_ar": "بعض أعمال الصيانة لا يكتمل الحكم عليها على الأرض. متى تطلب اللائحة رحلة فحص، ومن يطيرها، ولماذا ينتظر الركاب، وماذا يُكتب في السجل، بمثال لسان دفة الاتجاه في 172S الذي لا يُعرف مقدار ثنيه إلا في الجو.",
+ "summary_en": "Some maintenance work cannot be fully judged on the ground. When the regulation calls for a check flight, who flies it, why the passengers wait and what is written in the record, with the 172S rudder tab as the example: its right bend is known only in the air.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "كل شيء صحيح على الأرض",
+   "heading_en": "Everything is right on the ground",
+   "text": "أنهى الفني عملاً على دفة الاتجاه في طائرة 172S. الدفة تتحرك في الاتجاه الصحيح، وتصل إلى حدودها، ونظر شخص ثانٍ وأكد ذلك (راجع الدرس E179). ثم طارت الطائرة، ورفع الطيار قدميه عن الدواستين في التطواف، فانحرف الأنف إلى اليسار وحده، وذهبت الكرة إلى اليمين.\n\nلم يخطئ أحد في الفحص. لكن الأرض لا تُظهر كل شيء: لا هواء يمر على السطح، ولا سرعة. لذلك تطلب بعض الأعمال رحلة فحص بعد الصيانة (Operational flight check) قبل أن يركب أي راكب. ذكرتها دروس سابقة بجملة، منها E003 وE007، وهنا تعرف متى تُطلب، ومن يطيرها، وماذا يُكتب عنها.",
+   "text_en": "A mechanic has finished work on the rudder of a 172S. The rudder moves the right way and reaches its stops, and a second person looked and confirmed it (see lesson E179). Then the airplane flew, the pilot took his feet off the pedals in cruise, and the nose drifted left by itself while the ball went right.\n\nNobody made a mistake in the check. But the ground does not show everything: no air flows over the surface, and there is no speed. So some work calls for a check flight after maintenance (operational flight check) before any passenger gets in. Earlier lessons gave it one sentence, among them E003 and E007; here you learn when it is called for, who flies it and what is written about it."
+  },
+  {
+   "type": "text",
+   "heading": "أي عمل يطلب رحلة فحص؟",
+   "heading_en": "Which work calls for a check flight?",
+   "text": "السؤال الذي تضعه اللائحة 91.407 هو: هل يُحتمل أن يكون العمل قد غيّر خصائص الطيران (Flight characteristics) تغييراً ملموساً، أو أثّر كثيراً في تشغيل الطائرة في الجو؟ وخصائص الطيران هي كيف تطير الطائرة وكيف تستجيب ليدك.\n\nإن كان الجواب نعم، فرحلة فحص. وللقاعدة استثناء واضح: إذا أثبتت الاختبارات والفحوص على الأرض إثباتاً قاطعاً أن شيئاً من ذلك لم يحدث، فلا حاجة إلى الرحلة. تغيير الزيت أو الإطار مثلاً يُثبت أمره كله على الأرض.\n\nوقد تأتي الرحلة من باب آخر: دليل الصانع أو تعليمات القطعة تطلبها صراحة. عندئذ لا مكان للتقدير.",
+   "text_en": "The question that regulation 91.407 asks is this: may the work have appreciably changed the flight characteristics, or substantially affected the airplane's operation in flight? Flight characteristics are how the airplane flies and how it answers your hand.\n\nIf the answer is yes, there is a check flight. The rule has a clear exception: if ground tests and inspection show conclusively that neither of these has happened, no flight is needed. An oil change or a tire change, for example, is proved entirely on the ground.\n\nThe flight may also come through another door: the manufacturer's manual or the instructions for the part call for it directly. Then there is no room for judgment."
+  },
+  {
+   "type": "steps",
+   "title": "أمثلة على طائرة 172S",
+   "title_en": "Examples on a 172S",
+   "items": [
+    "ضبط سطح تحكم أو تغيير كابله (راجع الدرس E053): قد تنحرف الطائرة وحدها في الجو.",
+    "إصلاح سطح تحكم أو تغيير ثقل موازنته: كتيبات FAA تطلب طيران اختبار للتأكد من عدم الرفرفة (Flutter).",
+    "تعديل كبير يغيّر شكل الطائرة أو أداءها (راجع الدرس E007).",
+    "محرك جديد أو محرك عاد من التخزين: فحص كامل على الأرض أولاً، ثم رحلة حسب تعليمات صانع الطائرة.",
+    "اهتزاز لا يُعرف مصدره: قد تُركّب مروحة سليمة مؤقتاً ثم تُجرَّب الطائرة في الجو."
+   ],
+   "items_en": [
+    "Rigging a control surface or changing its cable (see lesson E053): the airplane may drift off by itself in flight.",
+    "Repairing a control surface or changing its balance weight: FAA handbooks call for flight testing to make sure there is no flutter.",
+    "A major alteration that changes the airplane's shape or performance (see lesson E007).",
+    "A new engine or an engine back from storage: a complete ground check first, then a flight according to the airframe manufacturer's instructions.",
+    "A vibration whose source is not known: a sound propeller may be fitted for a time and the airplane tried in flight."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الأرض أولاً دائماً",
+   "heading_en": "The ground always comes first",
+   "text": "رحلة الفحص ليست بديلاً عن الفحص الوظيفي (Functional check). قبلها يُنجز العمل، ويُفحص كل شيء يمكن فحصه على الأرض، ويُدوَّن القيد، وتُوقَّع الإعادة إلى الخدمة (Return to service). عندئذ فقط يقلع الطيار.\n\nفي الدرس E179 حادث طائرة رُكّب فيها كابل موازنة خطأ، ولم يكفِ فحصها على الأرض، فظهر الخطأ بعد الإقلاع وفُقدت السيطرة. مثل هذا الخطأ يجب أن ينكشف والعجلات على الأرض. القاعدة: ما تستطيع الأرض أن تُظهره لا تتركه للجو.",
+   "text_en": "The check flight does not replace the functional check. Before it the work is completed, everything that can be checked on the ground is checked, the entry is made, and the approval for return to service is signed. Only then does the pilot take off.\n\nLesson E179 tells of an airplane in which a trim cable was fitted wrongly and the check on the ground was not sufficient; the fault showed itself after takeoff and control was lost. A fault like that must come to light while the wheels are on the ground. The rule: what the ground can show is not left to the air."
+  },
+  {
+   "type": "text",
+   "heading": "من يطيرها؟",
+   "heading_en": "Who flies it?",
+   "text": "طيار مؤهل، لا الفني لأنه فني. يشترط نموذج FAA شهادة طيار خاص على الأقل، مع الأهلية المناسبة لهذه الطائرة. يطير بها، ويجري فحصاً تشغيلياً للعمل الذي أُنجز، ثم يدوّن الرحلة في سجلات الطائرة.\n\nوقبل أن يحدث ذلك كله لا يُحمل في الطائرة أحد غير أفراد الطاقم. الراكب صديق المالك، والمالك إن لم يكن من الطاقم، والمتدرب الذي يريد أن يتفرج: كلهم ينتظرون على الأرض.",
+   "text_en": "An appropriately rated pilot, not the mechanic because he is a mechanic. The FAA model requires at least a private pilot certificate, with the ratings that fit this airplane. He flies it, makes an operational check of the work that was done, and then logs the flight in the aircraft records.\n\nUntil all of this has happened, nobody but crewmembers is carried in the airplane. The passenger who is the owner's friend, the owner if he is not crew, the trainee who wants to watch: all of them wait on the ground."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المقاعد الأخرى فارغة",
+   "title_en": "The other seats stay empty",
+   "text": "رحلة الفحص هي الرحلة التي قد يظهر فيها الخطأ. لذلك تبدأ بلا ركاب، وفي طقس جيد، وقريباً من المطار، وعلى ارتفاع يترك لك وقتاً. وعند أول شك تعود وتهبط، ولا تُكمل «لترى».",
+   "text_en": "The check flight is the flight in which the fault may show itself. So it begins without passengers, in good weather, near the airfield, and at a height that leaves you time. At the first doubt you return and land; you do not go on “to see”."
+  },
+  {
+   "type": "steps",
+   "title": "خطة الرحلة",
+   "title_en": "A plan for the flight",
+   "items": [
+    "اسأل الفني: ما الذي تغيّر؟ وماذا تتوقع أن يظهر لو كان فيه خطأ؟",
+    "افحص الطائرة قبل الطيران، وابدأ بمكان العمل: لا أداة منسية، ولا لوح مفتوح.",
+    "تأكد أن كل أداة تحكم حرة وتتحرك في الاتجاه الصحيح.",
+    "في الجو جرّب شيئاً واحداً في كل مرة، واكتب ما تراه: السرعة، والقدرة، وموضع الكرة.",
+    "بعد الهبوط يُفحص مكان العمل مرة أخرى: تسريب، أو ارتخاء، أو أثر احتكاك."
+   ],
+   "items_en": [
+    "Ask the mechanic: what has changed? And what do you expect to show if something is wrong with it?",
+    "Inspect the airplane before flight, and begin where the work was done: no forgotten tool, no open panel.",
+    "Make sure that every control is free and moves the right way.",
+    "In flight try one thing at a time and write down what you see: the speed, the power and the place of the ball.",
+    "After landing the place of the work is inspected again: a leak, a looseness or a rubbing mark."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المثال: صفيحة صغيرة أسفل الدفة",
+   "heading_en": "The example: a small plate at the foot of the rudder",
+   "text": "عند أسفل الحافة الخلفية لدفة الاتجاه في 172S لسان مضبوط على الأرض (Ground-adjustable tab). لا يحركه الطيار، بل يثنيه الفني قليلاً. ومقدار الثنية الصحيح لا يُقاس على الأرض: يُعرف بالتجربة في الجو، ثنية صغيرة ثم رحلة، حتى تطير الطائرة في التطواف بلا انزلاق.\n\nفي مثالنا انحرف الأنف إلى اليسار. يثني الفني اللسان قليلاً إلى اليسار، فيدفعه الهواء إلى اليمين ومعه الحافة الخلفية للدفة، فيعود الأنف إلى اليمين. ويبقى الحكم للرحلة التالية: القدمان مرفوعتان، والكرة في الوسط (راجع الدرس P109).",
+   "text_en": "At the foot of the rudder's trailing edge the 172S has a ground-adjustable tab. The pilot does not move it; the mechanic bends it a little. The right amount of bend cannot be measured on the ground: it is found by trial in the air, a small bend and then a flight, until the airplane cruises without skidding.\n\nIn our example the nose drifted left. The mechanic bends the tab slightly to the left, the air pushes it to the right and the rudder's trailing edge with it, and the nose comes back to the right. The verdict belongs to the next flight: feet off, and the ball in the center (see lesson P109)."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "feet_off_ball",
+   "caption": "ما لا تُظهره الأرض: القدمان مرفوعتان والكرة تحكم (الزوايا مكبّرة)",
+   "caption_en": "What the ground does not show: feet off, and the ball decides (angles enlarged)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.145,
+     "text": "على الأرض تتحرك الدفة يميناً ويساراً كما يجب، فيُكتب قيد العمل. الركاب ينتظرون.",
+     "text_en": "On the ground the rudder moves right and left as it should, and the work is entered in the record. The passengers wait."
+    },
+    {
+     "at": 0.17,
+     "show": 0.4,
+     "text": "في التطواف يرفع الطيار قدميه. القمة البعيدة تنزلق إلى اليمين: الأنف ينحرف يساراً وحده، والكرة تذهب يميناً.",
+     "text_en": "In cruise the pilot lifts his feet. The far peak slides to the right: the nose drifts left by itself, and the ball goes right."
+    },
+    {
+     "at": 0.44,
+     "show": 0.585,
+     "text": "السبب دفة تميل قليلاً إلى اليسار. يثني الفني اللسان الصغير في آخرها قليلاً إلى اليسار، ويدوّن عمله.",
+     "text_en": "The cause is a rudder that trails slightly to the left. The mechanic bends the small tab at its end slightly to the left and records his work."
+    },
+    {
+     "at": 0.61,
+     "show": 0.76,
+     "text": "رحلة ثانية. يدفع الهواء اللسان إلى اليمين ومعه الدفة، فتبقى القمة أمام الأنف والكرة في الوسط.",
+     "text_en": "A second flight. The air pushes the tab to the right and the rudder with it, so the peak stays ahead of the nose and the ball in the center."
+    },
+    {
+     "at": 0.82,
+     "show": 0.9,
+     "text": "نجح الفحص، لكن الركاب ما زالوا ينتظرون: يدوّن الطيار الرحلة في سجلات الطائرة أولاً.",
+     "text_en": "The check has passed, but the passengers still wait: first the pilot logs the flight in the aircraft records."
+    },
+    {
+     "at": 0.905,
+     "show": 1,
+     "text": "الآن يركبون. العمل، ثم الرحلة، ثم قيدها، ثم الركاب.",
+     "text_en": "Now they get in. The work, then the flight, then its entry, then the passengers."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "لسان دفة الاتجاه المضبوط على الأرض، والدفة التي يحملها",
+   "label_en": "The rudder's ground-adjustable tab, and the rudder that carries it",
+   "parts": [
+    "rudder_fixed_tab",
+    "rudder"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "الكرة في أسفل منسق الانعطاف: هي التي حكمت على العمل في الجو",
+   "label_en": "The ball at the bottom of the turn coordinator: this is what judged the work in the air",
+   "panel": "classic",
+   "hotspots": [
+    "turn_coordinator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "توقيعان لا توقيع واحد",
+   "heading_en": "Two signatures, not one",
+   "text": "في السجل قيدان مختلفان. الأول للفني: وصف العمل، وتاريخه، وتوقيعه ورقم شهادته (راجع الدرس E005). وهو يوافق على العمل الذي أنجزه.\n\nوالثاني للطيار: يدوّن الرحلة في سجلات الطائرة، لا في دفتره الشخصي وحده. ويكفي قيد واضح: التاريخ، وما الذي فُحص في الجو، والنتيجة، والاسم والتوقيع. وإن ظهر عيب كُتب العيب، وعادت الطائرة إلى الفني، ولا تحمل ركاباً حتى يُصلح وتُعاد الرحلة إن لزمت.",
+   "text_en": "There are two different entries in the record. The first is the mechanic's: a description of the work, its date, his signature and his certificate number (see lesson E005). It approves the work he did.\n\nThe second is the pilot's: he logs the flight in the aircraft records, not only in his personal logbook. A clear entry is enough: the date, what was checked in flight, the result, the name and the signature. If a defect showed itself, the defect is written, the airplane goes back to the mechanic, and it carries no passengers until it is corrected and the flight repeated if it is called for."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "خارج الولايات المتحدة",
+   "title_en": "Outside the United States",
+   "text": "هذا نموذج FAA. قد تطلب سلطة الطيران المدني العراقية طياراً مسمّى أو نموذجاً خاصاً لرحلة الفحص، فارجع إلى أنظمتها.",
+   "text_en": "This is the FAA model. The Iraqi Civil Aviation Authority may require a named pilot or its own form for a check flight, so consult its regulations."
+  },
+  {
+   "type": "check",
+   "q_ar": "غُيّر كابل دفة الاتجاه، وفُحص على الأرض ووُقّع القيد. المالك طيار خاص مؤهل للطائرة ويريد أن يأخذ ابنه معه في أول رحلة. ما قولك؟",
+   "q_en": "The rudder cable was replaced, checked on the ground, and the entry signed. The owner is a private pilot rated for the airplane and wants to take his son along on the first flight. What do you say?",
+   "a_ar": "يطير وحده أولاً. العمل قد يكون غيّر خصائص الطيران، فيتحقق منه في الجو ويدوّن الرحلة في سجلات الطائرة. وبعد ذلك يستطيع ابنه أن يركب.",
+   "a_en": "He flies alone first. The work may have changed the flight characteristics, so he checks it in flight and logs the flight in the aircraft records. After that his son may come along."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الإقلاع قبل كتابة قيد الصيانة، «لأنها رحلة فحص فقط».\n\nثانياً: أخذ راكب ليكتب الملاحظات.\n\nثالثاً: تجربة كل شيء دفعة واحدة، فلا يُعرف أي عمل سبب ما ظهر.\n\nرابعاً: ثني اللسان كثيراً لإخفاء خطأ في ضبط الدفة نفسها.\n\nخامساً: نسيان قيد الرحلة. رحلة غير مدوّنة كأنها لم تحدث.",
+   "text_en": "First: taking off before the maintenance entry is written, “because it is only a check flight”.\n\nSecond: taking a passenger along to write the notes.\n\nThird: trying everything at once, so that nobody knows which work caused what appeared.\n\nFourth: bending the tab a lot to hide a fault in the rigging of the rudder itself.\n\nFifth: forgetting the entry for the flight. A flight that is not recorded is as if it had not happened."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "إن كان يُحتمل أن العمل غيّر خصائص الطيران، فلا ركاب قبل رحلة فحص. يطيرها طيار مؤهل، بعد أن تنتهي فحوص الأرض ويوقّع الفني، ويدوّنها في سجلات الطائرة. وإن أثبتت الأرض إثباتاً قاطعاً أن شيئاً لم يتغير فلا حاجة إليها. الأرض تقول إن السطح يتحرك صحيحاً، والجو يقول إن الطائرة تطير مستقيمة.",
+   "text_en": "If the work may have changed the flight characteristics, there are no passengers before a check flight. An appropriately rated pilot flies it, after the ground checks are finished and the mechanic has signed, and he logs it in the aircraft records. If the ground shows conclusively that nothing has changed, it is not needed. The ground says that the surface moves correctly; the air says that the airplane flies straight."
+  }
+ ],
+ "key_terms": [
+  "operational_flight_check",
+  "flight_characteristics",
+  "functional_check",
+  "return_to_service",
+  "maintenance_record",
+  "flutter",
+  "ground_adjustable_tab",
+  "rigging"
+ ],
+ "facts_used": [],
+ "parts": [
+  "rudder_fixed_tab",
+  "rudder"
+ ],
+ "cockpit": [
+  "turn_coordinator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي عمل من هذه يطلب في الغالب رحلة فحص؟",
+   "q_en": "Which of these jobs mostly calls for a check flight?",
+   "choices_ar": [
+    "تغيير زيت المحرك",
+    "إصلاح دفة غيّر ثقل موازنتها",
+    "تنظيف الزجاج الأمامي",
+    "نفخ إطار العجلة الأمامية"
+   ],
+   "choices_en": [
+    "Changing the engine oil",
+    "A repair to a rudder that changed its balance weight",
+    "Cleaning the windshield",
+    "Inflating the nose wheel tire"
+   ],
+   "answer": 1,
+   "explain_ar": "تغيير موازنة سطح تحكم قد يسبب الرفرفة، ولا يظهر ذلك إلا والهواء يمر على السطح. الأعمال الأخرى يثبت أمرها على الأرض.",
+   "explain_en": "Changing the balance of a control surface may cause flutter, and that shows only with air flowing over the surface. The other jobs are proved on the ground."
+  },
+  {
+   "q_ar": "من يطير رحلة الفحص بعد الصيانة في نموذج FAA؟",
+   "q_en": "Who flies the check flight after maintenance in the FAA model?",
+   "choices_ar": [
+    "الفني الذي أنجز العمل، ولو لم يكن طياراً",
+    "مفتش السلطة وحده",
+    "أي شخص يجلس بجانب المالك",
+    "طيار يحمل شهادة طيار خاص على الأقل، وأهلية مناسبة للطائرة"
+   ],
+   "choices_en": [
+    "The mechanic who did the work, even if he is not a pilot",
+    "Only the authority's inspector",
+    "Anyone who sits next to the owner",
+    "A pilot with at least a private pilot certificate and the ratings that fit the airplane"
+   ],
+   "answer": 3,
+   "explain_ar": "المطلوب طيار مؤهل يفحص العمل في الجو ويدوّن الرحلة.",
+   "explain_en": "What is needed is an appropriately rated pilot who checks the work in flight and logs the flight."
+  },
+  {
+   "q_ar": "متى لا تلزم الرحلة بعد عمل قد يمس خصائص الطيران؟",
+   "q_en": "When is the flight not needed after work that might touch the flight characteristics?",
+   "choices_ar": [
+    "حين تثبت اختبارات الأرض وفحوصها إثباتاً قاطعاً أنها لم تتأثر",
+    "حين يكون المالك مستعجلاً",
+    "حين يكون الفني صاحب خبرة طويلة",
+    "حين تكون الرحلة التالية قصيرة"
+   ],
+   "choices_en": [
+    "When ground tests and inspection show conclusively that they were not affected",
+    "When the owner is in a hurry",
+    "When the mechanic has long experience",
+    "When the next flight is a short one"
+   ],
+   "answer": 0,
+   "explain_ar": "الاستثناء واحد: إثبات قاطع على الأرض. الخبرة والعجلة ليستا إثباتاً.",
+   "explain_en": "There is one exception: conclusive proof on the ground. Experience and hurry are not proof."
+  },
+  {
+   "q_ar": "رفع الطيار قدميه في التطواف والجناحان مستويان، فانحرف الأنف إلى اليسار والكرة إلى اليمين. كيف يُثنى لسان الدفة قبل الرحلة التالية؟",
+   "q_en": "In cruise, wings level, the pilot took his feet off; the nose drifted left and the ball went right. How is the rudder tab bent before the next flight?",
+   "choices_ar": [
+    "كثيراً إلى اليمين",
+    "لا يُثنى، فالكرة تعود وحدها",
+    "قليلاً إلى اليسار",
+    "قليلاً إلى الأعلى"
+   ],
+   "choices_en": [
+    "A lot to the right",
+    "It is not bent; the ball comes back by itself",
+    "Slightly to the left",
+    "Slightly upward"
+   ],
+   "answer": 2,
+   "explain_ar": "اللسان المثني إلى اليسار يدفعه الهواء إلى اليمين ومعه الحافة الخلفية للدفة، فيذهب الأنف إلى اليمين. والثنية صغيرة، ثم تحكم الرحلة.",
+   "explain_en": "The air pushes a tab bent to the left toward the right, and the rudder's trailing edge with it, so the nose goes right. The bend is small, and then the flight judges it."
+  },
+  {
+   "q_ar": "هبط الطيار وكل شيء صحيح. متى يركب الركاب؟",
+   "q_en": "The pilot has landed and all is well. When may passengers get in?",
+   "choices_ar": [
+    "فوراً، قبل أي كتابة",
+    "بعد أن يدوّن الطيار الرحلة في سجلات الطائرة",
+    "بعد الفحص السنوي التالي",
+    "حين يوافق الراكب على الخطر"
+   ],
+   "choices_en": [
+    "At once, before anything is written",
+    "After the pilot has logged the flight in the aircraft records",
+    "After the next annual inspection",
+    "When the passenger accepts the risk"
+   ],
+   "answer": 1,
+   "explain_ar": "الشروط ثلاثة: طيران، وفحص العمل في الجو، وقيد في سجلات الطائرة. بعدها تحمل الطائرة ركاباً.",
+   "explain_en": "There are three conditions: a flight, a check of the work in flight, and an entry in the aircraft records. After them the airplane may carry passengers."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-21 (91.407: approval for return to service and entry first; work that could have appreciably changed the flight characteristics; an appropriately rated pilot; entry of the flight; no flight test if ground testing and inspection are conclusive), p. 2-16 (43.9: the maintenance entry approves the work performed); Chapter 14, p. 14-32 (2003 accident: trim cable, inadequate functional check, reversed trim)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.407(b) and (c) (nobody but crewmembers carried, private pilot certificate and appropriate ratings, operational check, flight logged in the aircraft records; verify in eCFR)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-88 (balance of control surfaces after repair, flight testing against flutter); Chapter 2, p. 2-52 (control movement checked from the flight deck, a second set of eyes)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, Section 3, par. 4-36, p. 4-9 (balance changes, flight testing to ensure flutter is not a problem)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, p. 7-22 (vibration: test fly with a propeller known to be airworthy); Chapter 8, p. 8-12 and 8-13 (ground check before flight test, inspection after ground run and after the test flight), p. 8-21 (engine back from storage: operational test, test flight by the airframe manufacturer's instructions)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-11 and 6-12 with Figure 6-22 (ground adjustable tab on the rudder: bent on the ground, amount found by trial and error, small adjustments until no skid in cruise)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6 (ground adjustable trim tab at the base of the rudder trailing edge)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قبل رحلة الفحص لا يُحمل في الطائرة أحد غير أفراد الطاقم، ويطيرها من يحمل شهادة طيار خاص على الأقل.",
+   "reason": "GEN p. 2-21 paraphrases 91.407 and says only an appropriately rated pilot; the passenger rule and the private pilot certificate are 14 CFR 91.407(b): verify in eCFR."
+  },
+  {
+   "claim_ar": "أو أثّر كثيراً في تشغيل الطائرة في الجو.",
+   "reason": "Second half of the criterion of 91.407(b); not in GEN p. 2-21. Verify in eCFR."
+  },
+  {
+   "claim_ar": "بنود قيد الرحلة: التاريخ وما فُحص والنتيجة والاسم والتوقيع.",
+   "reason": "The regulation asks only that the flight be logged in the aircraft records; the items are good practice."
+  },
+  {
+   "claim_ar": "خطة الرحلة: طقس جيد، وقرب المطار، وارتفاع يترك وقتاً، وشيء واحد في كل مرة.",
+   "reason": "Good practice, not a rule quoted from a page. A flight instructor should review it."
+  },
+  {
+   "claim_ar": "قد تطلب سلطة الطيران المدني العراقية طياراً مسمّى أو نموذجاً خاصاً.",
+   "reason": "General statement; ICAA rules are not in the project sources."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

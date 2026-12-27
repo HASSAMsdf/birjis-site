@@ -1,0 +1,338 @@
+{
+ "id": "P273",
+ "track": "pilot",
+ "section": 1,
+ "module": "P28",
+ "order": 273,
+ "title_ar": "صفحة المطار في ملحق الخرائط",
+ "title_en": "The airport entry in the Chart Supplement",
+ "acs": [
+  "I.D",
+  "III.B"
+ ],
+ "level": "beginner",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يذكر ترتيب أسطر المدخل، ويعرف أين يبحث عن كل معلومة.",
+  "أن يقرأ سطر المدرج: الطول والعرض والسطح والأضواء.",
+  "أن يفرّق بين السطر المشترك للمدرج والسطر الخاص بكل طرف.",
+  "أن يقرأ رقمي ارتفاع دائرة المطار، ويختار الرقم الذي يطير به.",
+  "أن يربط المدخل بطائرته: الوقود والوزن ومسافة الهبوط."
+ ],
+ "objectives_en": [
+  "Name the order of the lines of an entry, and know where to look for each piece of information.",
+  "Read a runway line: length, width, surface and lights.",
+  "Tell the common line of a runway from the line of each end.",
+  "Read the two figures of the traffic pattern altitude, and choose the one to fly.",
+  "Tie the entry to the airplane: fuel, weight and landing distance."
+ ],
+ "summary_ar": "مدخل المطار في دليل المطارات كثيف ومختصر، لكن ترتيبه ثابت. تقرأ هنا نموذج الدليل سطراً سطراً: الاسم، ثم الارتفاع والخدمات ودائرة المطار، ثم كل مدرج، ثم الملاحظات والترددات.",
+ "summary_en": "The airport entry in the Chart Supplement is dense and abbreviated, but its order never changes. Here you read the sample of the book line by line: the name, then the elevation, the services and the traffic pattern, then each runway, then the remarks and the frequencies.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "خططت لرحلة إلى مطار جديد كما تعلمت في الدرس P058. الخريطة تعطيك سطرين عن المطار، وأنت تحتاج إلى أكثر: هل يكفي المدرج؟ هل فيه وقود يناسب طائرتك؟ على أي ارتفاع تدخل الدائرة، وإلى أي جهة تنعطف؟\n\nالجواب في كتاب اسمه Chart Supplement. يسميه معجمنا دليل المطارات، ويسميه عنوان هذا الدرس ملحق الخرائط، وهما شيء واحد. لكل مطار فيه مدخل (Entry) من أسطر مختصرة، تبدو كالشيفرة لأول مرة. ثم تكتشف أن الترتيب نفسه يتكرر في كل مطار. وهذا الكتاب أمريكي نأخذه مثالاً. وبلدك ينشر بيانات مطاراته في نشرة معلومات الطيران (AIP)، بشكل قد يختلف.",
+   "text_en": "You have planned a flight to a new airport as lesson P058 taught you. The chart gives you two lines about the airport, and you need more: is the runway long enough? Does it have fuel that suits your airplane? At what altitude do you enter the pattern, and which way do you turn?\n\nThe answer is in a book called the Chart Supplement. Our glossary calls it the airport directory and the title of this lesson calls it the supplement to the charts: they are the same thing. Each airport has an entry in it, made of abbreviated lines that look like a code the first time. Then you find that the same order repeats for every airport. This book is American and serves as the example. Your own country publishes its airport data in its aeronautical information publication (AIP), in a form that may differ."
+  },
+  {
+   "type": "steps",
+   "title": "الأسطر بترتيبها",
+   "title_en": "The lines in their order",
+   "items": [
+    "الاسم: المدينة، ثم اسم المطار ورمزه، ثم المسافة بينه وبين المدينة وجهته منها، وفرق التوقيت، والإحداثيات.",
+    "الارتفاع والخدمات: ارتفاع المطار، والمنارة، والصيانة، والوقود، وارتفاع دائرة المطار.",
+    "المدرجات: سطر لكل مدرج، وتحته سطر لكل طرف فيه ما يُذكر.",
+    "الملاحظات (AIRPORT REMARKS): ساعات العمل، والحيوانات والطيور، والممرات المغلقة.",
+    "مصادر الطقس (WEATHER DATA SOURCES).",
+    "الترددات (COMMUNICATIONS): نشرة المعلومات والبرج والمراقبة الأرضية.",
+    "المجال الجوي (AIRSPACE)، ثم أجهزة الملاحة (RADIO AIDS TO NAVIGATION)."
+   ],
+   "items_en": [
+    "The name: the city, then the airport name and its identifier, then its distance and direction from the city, the time difference and the coordinates.",
+    "The elevation and the services: the airport elevation, the beacon, repairs, fuel and the traffic pattern altitude.",
+    "The runways: one line for each runway, and under it a line for each end that has something to report.",
+    "AIRPORT REMARKS: the hours, animals and birds, and closed taxiways.",
+    "WEATHER DATA SOURCES.",
+    "COMMUNICATIONS: the information broadcast, the tower and ground control.",
+    "AIRSPACE, then RADIO AIDS TO NAVIGATION."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "السطر الثاني: ارتفاعان لدائرة واحدة",
+   "heading_en": "The second line: two altitudes for one pattern",
+   "text": "في أول كل مجلد نموذج (Legend Sample) يشرح الرموز على مطار غير حقيقي. ومن سطره الثاني نأخذ هذا:\n\n⁦200 B S4 FUEL 100 … TPA—1000(800)⁩\n\nالرقم الأول ارتفاع المطار بالقدم عن سطح البحر، ويقاس عند أعلى نقطة من مدارجه. وB منارة المطار (Airport beacon). وS4 رمز الصيانة المتوفرة، وهي هنا إصلاحات كبرى للهيكل وللمحرك. ثم أنواع الوقود. وTPA هو ارتفاع دائرة المطار (Traffic pattern altitude)، وله رقمان. الأول ارتفاعها عن سطح البحر، وهو الذي تقرؤه على مقياس الارتفاع المضبوط على ضغط المطار. والثاني، بين القوسين، ارتفاعها فوق المطار.\n\nواختبر نفسك دائماً: ارتفاع المطار زائد رقم القوسين يساوي الرقم الأول. وإن لم يُنشر رقم فالارتفاع الموصى به للطائرات المروحية {{fact:pattern.altitude_typical}}. لاحظ أن رقم القوسين في النموذج أقل منه: لذلك تقرأ ولا تفترض.",
+   "text_en": "At the front of each volume a Legend Sample explains the codes on an airport that is not real. From its second line we take this:\n\n200 B S4 FUEL 100 … TPA—1000(800)\n\nThe first number is the airport elevation in feet above sea level, measured at the highest point of its runways. B is the airport beacon. S4 is the code of the repairs available, here major repairs to the airframe and to the engine. Then come the kinds of fuel. TPA is the traffic pattern altitude, and it has two figures. The first is its height above sea level, the one you read on an altimeter set to the airport pressure. The second, in parentheses, is its height above the airport.\n\nAlways test yourself: the airport elevation plus the figure in parentheses equals the first figure. If no figure is published, the recommended altitude for propeller airplanes is {{fact:pattern.altitude_typical}}. Notice that the figure in parentheses in the sample is lower: that is why you read and do not assume."
+  },
+  {
+   "type": "text",
+   "heading": "سطر المدرج",
+   "heading_en": "The runway line",
+   "text": "سطر أول مدرج في النموذج:\n\n⁦RWY 18–36: H12004X200 (ASPH–CONC–GRVD) S–90 … HIRL⁩\n\nRWY 18–36 مدرج واحد برقمي طرفيه. وحرف H يعني سطحاً صلباً. إن غاب فالسطح عشب أو تراب أو ما يشبههما. ثم الطول، ثم X، ثم العرض، وكلاهما بالقدم. وبين القوسين مادة السطح: ASPH أسفلت، وCONC خرسانة، وGRVD محزز ليصرف الماء. وS تحمّل السطح لطائرة على كل ساق رئيسية من ساقيها عجلة واحدة، بآلاف الأرطال. وHIRL أضواء حافة قوية، وMIRL متوسطة، وLIRL خافتة. والمدرج الأطول يُكتب أولاً.",
+   "text_en": "The line of the first runway in the sample:\n\nRWY 18–36: H12004X200 (ASPH–CONC–GRVD) S–90 … HIRL\n\nRWY 18–36 is one runway with the numbers of its two ends. The letter H means a hard surface. If it is missing, the surface is grass, dirt or something similar. Then the length, then X, then the width, both in feet. In parentheses is the surface material: ASPH asphalt, CONC concrete, GRVD grooved to drain water. S is the strength of the surface for an airplane with one wheel on each main leg, in thousands of pounds. HIRL is high intensity edge lights, MIRL medium and LIRL low. The longest runway is written first."
+  },
+  {
+   "type": "text",
+   "heading": "السطر الخاص بكل طرف",
+   "heading_en": "The line of each end",
+   "text": "تحت السطر المشترك يأتي سطر الطرف، لأن الطرفين قد يختلفان. في سطر RWY 18 من النموذج تجد:\n\nThld dsplcd: عتبة مزاحة (Displaced threshold)، ومعها مقدار إزاحتها. تهبط بعدها لا قبلها، كما شرح الدرس P155.\n\nTrees: أشجار في طريق الاقتراب إلى هذا الطرف.\n\nRgt tfc: انعطافات الدائرة إلى اليمين لمن يستعمل هذا الطرف. وغيابها يعني اليسار، وهو الأصل كما في الدرس P063.\n\nup أو down: ميل المدرج، صعوداً أو نزولاً. وفي المدرج الأقصر يُكتب الميل في السطر المشترك مع الجهة التي يصعد إليها، مثل up NW. وقد لا يُكتب ميل أصلاً، فلا تفترض أن المدرج مستوٍ. راجع الدرس P218.",
+   "text_en": "Under the common line comes the line of the end, because the two ends can differ. In the line of RWY 18 of the sample you find:\n\nThld dsplcd: a displaced threshold, with the amount of its displacement. You land beyond it, not before it, as lesson P155 explained.\n\nTrees: trees on the approach to this end.\n\nRgt tfc: the turns of the pattern are to the right for anyone who uses this end. If it is missing, they are to the left, which is the rule, as in lesson P063.\n\nup or down: the runway slope, rising or falling. For a shorter runway the slope is written in the common line with the direction in which it rises, for example up NW. Sometimes no slope is written at all, so do not assume that the runway is level. See lesson P218."
+  },
+  {
+   "type": "text",
+   "heading": "اسأل أسئلة طائرتك",
+   "heading_en": "Ask your airplane's questions",
+   "text": "لا تعطِ كل كلمة الاهتمام نفسه. اقرأ المدخل بأسئلة 172S:\n\nالوقود: دليل 172S يقبل نوعين من وقود الطيران المكبسي (Avgas): 100LL الأزرق و100 الأخضر. فابحث عن واحد منهما، واتصل قبل السفر لتتأكد من وجوده.\n\nالطول: من فوق عائق تحتاج 172S بأقصى وزن، على مستوى البحر وفي جو قياسي، إلى {{fact:perf.ldg_50ft}}. قارن رقمك أنت ليوم الرحلة بما بقي من المدرج بعد العتبة المزاحة، لا بطوله كله. وإن وجدت في المدخل LDA فهي المسافة المتاحة للهبوط على ذلك الطرف. وإن غاب حرف H فتذكر أن المسافة تطول على العشب، ودليل الطائرة يذكر مقدار الزيادة.\n\nالتحمّل: على كل ساق رئيسية من ساقي 172S عجلة واحدة، فرقمها هو S. وأقصى وزن لها {{fact:weight.max_takeoff_landing}}، وهو أقل بكثير من رقم النموذج.\n\nالدائرة: تجلس على اليسار. ففي الدائرة اليمنى يكون المدرج في الجهة البعيدة عنك، ويخفيه الجناح العالي حين ينخفض في الانعطاف.",
+   "text_en": "Do not give every word the same attention. Read the entry with the questions of a 172S:\n\nFuel: the 172S manual accepts two grades of avgas: 100LL, which is blue, and 100, which is green. So look for one of them, and call before the trip to make sure that it is available.\n\nLength: over an obstacle, a 172S at maximum weight, at sea level and in a standard atmosphere, needs {{fact:perf.ldg_50ft}}. Compare your own figure for the day of the flight with what is left of the runway beyond the displaced threshold, not with its whole length. If the entry gives an LDA, that is the landing distance available for that end. If the letter H is missing, remember that the distance grows on grass, and the airplane's manual states by how much.\n\nStrength: a 172S has one wheel on each main leg, so its figure is S. Its maximum weight is {{fact:weight.max_takeoff_landing}}, far less than the figure of the sample.\n\nPattern: you sit on the left. So in a right-hand pattern the runway is on the side away from you, and the high wing hides it when it goes down in the turn."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "entry_builds_field",
+   "caption": "كل رمز في المدخل يبني قطعة من المطار",
+   "caption_en": "Every code in the entry builds a piece of the airport",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "النموذج يبدأ بالاسم. ثم الرقم 200: ارتفاع المطار عن سطح البحر. وحرف B منارته.",
+     "text_en": "The sample begins with the name. Then the number 200: the airport elevation above sea level. The letter B is its beacon."
+    },
+    {
+     "at": 0.17,
+     "show": 0.31,
+     "text": "رقما TPA لمستوى واحد: 1000 من سطح البحر، و800 من المطار. الفرق بينهما هو ارتفاع المطار نفسه.",
+     "text_en": "The two TPA figures are for one level: 1000 from sea level and 800 from the airport. The difference is the airport elevation itself."
+    },
+    {
+     "at": 0.35,
+     "show": 0.52,
+     "text": "سطر المدرج: H سطح صلب، ثم الطول، ثم العرض، ثم مادة السطح. وHIRL تضيء الحافتين.",
+     "text_en": "The runway line: H for a hard surface, then the length, then the width, then the material. HIRL lights both edges."
+    },
+    {
+     "at": 0.56,
+     "show": 0.69,
+     "text": "الآن الطرف RWY 18 وحده: العتبة مزاحة، فتهبط بعدها. وقبلها أشجار في طريق اقترابك.",
+     "text_en": "Now the end RWY 18 alone: its threshold is displaced, so you land beyond it. Before it there are trees on your approach."
+    },
+    {
+     "at": 0.73,
+     "show": 0.9,
+     "text": "وRgt tfc تنقل الدائرة إلى يمين من يهبط على 18. تطيرها على مستوى TPA، والمدرج إلى يمينك.",
+     "text_en": "And Rgt tfc moves the pattern to the right of whoever lands on 18. You fly it at the TPA level, with the runway on your right."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: العجلات الرئيسية وخزان الوقود",
+   "label_en": "Show on the airplane: the main wheels and the fuel tank",
+   "parts": [
+    "main_wheel_tire",
+    "fuel_tank"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض الارتفاع ومقبض التردد",
+   "label_en": "Show in the cockpit: the altitude knob and the COM knob",
+   "panel": "nxi",
+   "hotspots": [
+    "alt_knob",
+    "com_knob"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "المدخل القديم قد يكون خطأ",
+   "title_en": "An old entry may be wrong",
+   "text": "يتجدد دليل المطارات كل {{fact:chart.supplement_cycle}}. انظر إلى تاريخيه أولاً: من يوم كذا إلى يوم كذا. وما تغيّر بعد طباعته تجده في النوتام (NOTAM). راجع الدرس P253.",
+   "text_en": "The Chart Supplement is renewed every {{fact:chart.supplement_cycle}}. Look at its two dates first: from this day to that day. What has changed since it was printed is in the NOTAMs. See lesson P253."
+  },
+  {
+   "type": "check",
+   "q_ar": "في مدخل ما: ارتفاع المطار 200، ثم ⁦TPA—1000(800)⁩. على أي رقم يستقر مقياس الارتفاع وأنت في الدائرة؟",
+   "q_en": "In an entry the airport elevation is 200, then TPA—1000(800). On which figure does the altimeter rest while you are in the pattern?",
+   "a_ar": "على 1000، لأن المقياس المضبوط على ضغط المطار يقيس من سطح البحر. أما 800 فهو ارتفاعي فوق المطار نفسه.",
+   "a_en": "On 1000, because an altimeter set to the airport pressure measures from sea level. The 800 is my height above the airport itself."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تطير على رقم القوسين، فتكون الدائرة أخفض مما يجب بمقدار ارتفاع المطار. وأن تقرأ سطر الطرف المقابل، فتنعطف إلى الجهة الخطأ. وأن تعدّ طول المدرج كله صالحاً للهبوط وفيه عتبة مزاحة. وأن تترك الملاحظات لأن خطها صغير، وفيها الغزلان والممر المغلق.",
+   "text_en": "Flying at the figure in parentheses, so that your pattern is too low by the elevation of the airport. Reading the line of the opposite end, and turning the wrong way. Counting the whole length of the runway as available for landing when it has a displaced threshold. Skipping the remarks because the print is small, and that is where the deer and the closed taxiway are."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الترتيب ثابت: الاسم، ثم الارتفاع والخدمات والدائرة، ثم المدرجات، ثم الملاحظات والطقس والترددات. رقم TPA الأول عن سطح البحر، والذي بين القوسين فوق المطار. وسطر المدرج يصفه كله، وسطر الطرف يصف ذلك الطرف وحده. اقرأ من كتاب ساري التاريخ، وبأسئلة طائرتك.",
+   "text_en": "The order is fixed: the name, then the elevation, the services and the pattern, then the runways, then the remarks, the weather and the frequencies. The first TPA figure is above sea level, and the one in parentheses is above the airport. The runway line describes the whole runway, and the line of an end describes that end only. Read from a book that is in date, and with your own airplane's questions."
+  }
+ ],
+ "key_terms": [
+  "chart_supplement",
+  "traffic_pattern",
+  "displaced_threshold",
+  "airport_beacon",
+  "runway_gradient",
+  "notam",
+  "msl",
+  "agl",
+  "avgas",
+  "landing_distance"
+ ],
+ "facts_used": [
+  "chart.supplement_cycle",
+  "pattern.altitude_typical",
+  "perf.ldg_50ft",
+  "weight.max_takeoff_landing"
+ ],
+ "parts": [
+  "main_wheel_tire",
+  "fuel_tank"
+ ],
+ "cockpit": [
+  "alt_knob",
+  "com_knob"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ارتفاع المطار 200، ودائرته ⁦TPA—1000(800)⁩. ماذا يعني الرقم الذي بين القوسين؟",
+   "q_en": "The airport elevation is 200 and its pattern is TPA—1000(800). What does the figure in parentheses mean?",
+   "choices_ar": [
+    "ارتفاع الدائرة عن سطح البحر",
+    "ارتفاع الدائرة للطائرات النفاثة",
+    "ارتفاع الدائرة فوق المطار",
+    "أقل ارتفاع للطيران ليلاً"
+   ],
+   "choices_en": [
+    "The pattern altitude above sea level",
+    "The pattern altitude for jets",
+    "The height of the pattern above the airport",
+    "The lowest altitude for flying at night"
+   ],
+   "answer": 2,
+   "explain_ar": "ارتفاع المطار زائد رقم القوسين يساوي الرقم الأول، وهو الذي تقرؤه على المقياس.",
+   "explain_en": "The airport elevation plus the figure in parentheses equals the first figure, the one you read on the altimeter."
+  },
+  {
+   "q_ar": "في سطر المدرج لا ترى الحرف H قبل الطول. ماذا تستنتج؟",
+   "q_en": "In a runway line you do not see the letter H before the length. What do you conclude?",
+   "choices_ar": [
+    "السطح غير صلب، كالعشب أو التراب",
+    "المدرج مغلق",
+    "المدرج بلا أضواء",
+    "الطول مكتوب بالمتر"
+   ],
+   "choices_en": [
+    "The surface is not hard: grass or dirt, for example",
+    "The runway is closed",
+    "The runway has no lights",
+    "The length is written in metres"
+   ],
+   "answer": 0,
+   "explain_ar": "H تعني سطحاً صلباً. ومادة السطح تأتي بين القوسين بعد الطول والعرض.",
+   "explain_en": "H means a hard surface. The material comes in parentheses after the length and the width."
+  },
+  {
+   "q_ar": "كُتب Rgt tfc في سطر RWY 18 وحده. ستهبط على المدرج 36. إلى أي جهة تنعطف في الدائرة؟",
+   "q_en": "Rgt tfc is written in the line of RWY 18 only. You will land on runway 36. Which way do you turn in the pattern?",
+   "choices_ar": [
+    "إلى اليمين، لأن المدرج واحد",
+    "إلى أي جهة تختارها",
+    "لا دائرة لهذا الطرف",
+    "إلى اليسار"
+   ],
+   "choices_en": [
+    "To the right, because it is one runway",
+    "Whichever way you choose",
+    "There is no pattern for this end",
+    "To the left"
+   ],
+   "answer": 3,
+   "explain_ar": "السطر يخص طرفه وحده. وما لم يُكتب شيء للطرف فالانعطافات إلى اليسار.",
+   "explain_en": "The line belongs to its own end only. Unless something is written for an end, the turns are to the left."
+  },
+  {
+   "q_ar": "طول المدرج كافٍ لطائرتك، وفي سطر الطرف الذي ستهبط عليه Thld dsplcd. بماذا تقارن مسافة الهبوط؟",
+   "q_en": "The runway is long enough for your airplane, and the line of the end you will land on has Thld dsplcd. With what do you compare your landing distance?",
+   "choices_ar": [
+    "بطول المدرج كله",
+    "بما بقي من المدرج بعد العتبة المزاحة",
+    "بعرض المدرج",
+    "بالجزء الذي قبل العتبة"
+   ],
+   "choices_en": [
+    "With the whole length of the runway",
+    "With what is left of the runway beyond the displaced threshold",
+    "With the width of the runway",
+    "With the part before the threshold"
+   ],
+   "answer": 1,
+   "explain_ar": "الجزء الذي قبل العتبة المزاحة ليس للهبوط، والطول المكتوب يشمله.",
+   "explain_en": "The part before a displaced threshold is not for landing, and the written length includes it."
+  },
+  {
+   "q_ar": "أين تبحث في المدخل عن ساعات العمل وعن الحيوانات قرب المدرج؟",
+   "q_en": "Where in the entry do you look for the hours and for animals near the runway?",
+   "choices_ar": [
+    "في سطر الاسم",
+    "في سطر المدرج",
+    "في AIRPORT REMARKS",
+    "في RADIO AIDS TO NAVIGATION"
+   ],
+   "choices_en": [
+    "In the name line",
+    "In the runway line",
+    "In AIRPORT REMARKS",
+    "In RADIO AIDS TO NAVIGATION"
+   ],
+   "answer": 2,
+   "explain_ar": "الملاحظات تجمع ما لا مكان له في الأسطر الأخرى، فاقرأها كلها.",
+   "explain_en": "The remarks gather what has no place in the other lines, so read them all."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Chart Supplement U.S., pp. 14-3 to 14-4 and Figure 14-4, p. 14-4; Chapter 11, Runway Surface and Gradient, p. 11-13 and Figure 11-17, p. 11-14"
+  },
+  {
+   "id": "AIM",
+   "loc": "9-1-4, p. 9-1-1; 9-1-5d, Chart Supplement, p. 9-1-10; 4-3-3, Traffic Patterns, p. 4-3-4"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation I, Task D, p. 5; Area of Operation III, Task B, pp. 16 to 17"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Approved Fuel Grades, p. 2-16 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أسطر النموذج ومعاني رموزه: TPA برقميه، وH، والطول والعرض، وS، وGRVD، وHIRL وMIRL وLIRL، وThld dsplcd، وRgt tfc، وS4، وLDA، وكتابة الميل.",
+   "reason": "قُرئت في مفتاح الرموز كما تطبعه FAA في ملحق اختبارات المعرفة FAA-CT-8080-2H، الملحق 1، ص 1-2 إلى 1-9. هذه الوثيقة ليست بعد في sources.json، ويلزم لها معرّف. والشكل 11-17 في PHAK يؤكد شكل سطر المدرج وحده."
+  },
+  {
+   "claim_ar": "ترتيب أسطر المدخل.",
+   "reason": "مأخوذ من النموذج نفسه، ص 1-2، ويطابق الشكل 14-4 في PHAK. وقد اختُصرت منه أسطر الخدمات العسكرية."
+  },
+  {
+   "claim_ar": "«ملحق الخرائط» و«دليل المطارات» اسمان لكتاب واحد.",
+   "reason": "العنوان من الكتالوج والمصطلح من المعجم، ويلزم توحيدهما."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

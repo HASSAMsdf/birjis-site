@@ -1,0 +1,16 @@
+[
+ {
+  "id": "land_and_hold_short",
+  "en": "Land and hold short operations (LAHSO)",
+  "ar": "الهبوط والوقوف قبل التقاطع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إجراء مراقبة جوية: تهبط وتقف قبل مدرج أو ممر متقاطع أو نقطة محددة على مدرجك. AIM 4-3-11, p. 4-3-21"
+ },
+ {
+  "id": "available_landing_distance",
+  "en": "Available landing distance (ALD)",
+  "ar": "مسافة الهبوط المتاحة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طول المدرج المتاح للهبوط قبل نقطة الوقوف، منشور لكل مدرج يُستعمل فيه الإجراء. AIM 4-3-11b, p. 4-3-21"
+ }
+]

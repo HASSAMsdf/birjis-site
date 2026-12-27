@@ -1,0 +1,345 @@
+{
+ "id": "E277",
+ "track": "engineer",
+ "section": 1,
+ "module": "E31",
+ "order": 277,
+ "title_ar": "الهوائيات: الطول والاتجاه والسطح الأرضي",
+ "title_en": "Antennas: length, direction and ground plane",
+ "ata": [
+  "23",
+  "34"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يرتبط طول الهوائي بالطول الموجي",
+  "أن يبيّن كيف يقوم جلد الطائرة مقام النصف الناقص من الهوائي",
+  "أن يربط بين اتجاه الهوائي واتجاه مجال الموجة، أي الاستقطاب",
+  "أن يفسّر شكل كل هوائي على 172S ومكانه",
+  "أن يحدد أي عيب يفسد الطول، وأيها يفسد الاتجاه، وأيها يفسد السطح الأرضي"
+ ],
+ "objectives_en": [
+  "Explain why the length of an antenna goes with the wavelength",
+  "Show how the airplane's skin takes the place of the missing half of the antenna",
+  "Relate the direction of an antenna to the direction of the wave's field, which is polarization",
+  "Explain the shape and the place of each antenna on the 172S",
+  "Say which defect spoils the length, which spoils the direction and which spoils the ground plane"
+ ],
+ "summary_ar": "قضيبان على السقف، وحرف V على الذيل، ونصل صغير تحت المقصورة. تعرف لماذا اختلفت أشكالها: الطول يتبع الموجة، والاتجاه يتبع مجالها، وجلد الطائرة نصف الهوائي الذي لا يراه أحد. ومن هذه الثلاثة تفهم أعطالها.",
+ "summary_en": "Two rods on the roof, a letter V on the fin, a small blade under the cabin. You learn why their shapes differ: the length follows the wave, the direction follows its field, and the airplane's skin is the half of the antenna that nobody sees. From these three you understand their faults.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "صوت ضعيف في جهاز اتصال واحد. القضيب على السقف مستقيم، والجهاز سليم. نظر الفني إلى حيث لا ينظر أحد: الجلد تحت قاعدة الهوائي. كان عليه تآكل.\n\nكيف يُضعف تآكلُ الجلد صوتاً يخرج من القضيب؟ لأن القضيب نصف الهوائي فقط. في الدرس E276 تبعنا الموجة في طريقها. وهنا نرى القطعة التي تصنعها وتلتقطها، ويحكمها ثلاثة أشياء: طولها، واتجاهها، والسطح الذي تقف عليه.",
+   "text_en": "A weak voice in one com radio. The rod on the roof is straight, and the unit is healthy. The mechanic looked where nobody looks: at the skin under the antenna base. There was corrosion on it.\n\nHow can corrosion on the skin weaken a voice that leaves from the rod? Because the rod is only half of the antenna. In lesson E276 we followed the wave along its road. Here we look at the piece that makes it and picks it up. Three things rule it: its length, its direction, and the surface that it stands on."
+  },
+  {
+   "type": "text",
+   "heading": "الطول: نصف موجة",
+   "heading_en": "Length: half a wave",
+   "text": "يجري التيار في الهوائي ذهاباً ثم إياباً، مرة في كل دورة. فإذا كان طول القضيب نصف الطول الموجي وصل التيار إلى الطرف في اللحظة التي ينعكس فيها. يصير القضيب والتيار متوافقين، وهذا هو الرنين (Resonance)، وعنده تخرج أقوى موجة.\n\nعند أخفض ترددات الاتصال يبلغ طول قضيب نصف الموجة نحو {{fact:antenna.half_wave_com_low}}. وكلما زاد التردد قصر الهوائي. لذلك هوائي المرسل المجيب نصل صغير، فتردده أعلى بكثير من تردد الاتصال.\n\nلكن جهاز الاتصال فيه ترددات كثيرة، وهوائيه واحد. يُختار الطول لتردد في وسط النطاق، ثم يُضبط الهوائي كهربائياً لبقية الترددات.",
+   "text_en": "The current runs along the antenna and then back, once in every cycle. If the rod is half a wavelength long, the current reaches the end at the moment when it reverses. The rod and the current are in step. This is resonance, and it gives the strongest wave.\n\nAt the lowest communication frequencies, a half-wave rod is about {{fact:antenna.half_wave_com_low}} long. The higher the frequency, the shorter the antenna. That is why the transponder antenna is a small blade: its frequency is much higher than that of the com radio.\n\nBut a com radio has many frequencies and only one antenna. The length is chosen for a frequency in the middle of the band, and the antenna is then tuned electrically for the others."
+  },
+  {
+   "type": "text",
+   "heading": "السطح الأرضي: النصف الذي لا يُرى",
+   "heading_en": "Ground plane: the half that is not seen",
+   "text": "القضيب بطول نصف موجة طويل على سقف طائرة. فيُستعمل نصفه، أي هوائي ربع الموجة (Quarter-wave antenna)، ويُركّب على سطح معدني واسع. يجري التيار في المعدن حول القاعدة، فيعمل الجلد عمل النصف الناقص. هذا المعدن هو السطح الأرضي (Ground plane)، ولا علاقة لاسمه بالأرض التي تحتك.\n\nأغلب هوائيات الاتصال في الطائرات من هذا النوع. وفي طائرة جلدها من القماش تُمد تحته رقائق أو أسلاك معدنية، وإلا نقص الهوائي نصفَه.\n\nوالشرط واحد: أن يصل التيار إلى الجلد. فالقاعدة يجب أن تلامس معدناً نظيفاً. وهذا هو الربط الكهربائي (Bonding) الذي عرفته في الدرس E161.",
+   "text_en": "A rod half a wave long is long for the roof of an airplane. So half of it is used, a quarter-wave antenna, and it is mounted on a wide metal surface. Current flows in the metal around the base, so the skin does the work of the missing half. This metal is the ground plane, and its name has nothing to do with the ground below you.\n\nMost com antennas on airplanes are of this kind. In an airplane with a fabric skin, metal foil or wires are laid under it, or the antenna would lack its half.\n\nThere is one condition: the current has to reach the skin. So the base must touch clean metal. This is the bonding that you met in lesson E161."
+  },
+  {
+   "type": "text",
+   "heading": "الاتجاه: من أين، وكيف يقف",
+   "heading_en": "Direction: from where, and how it stands",
+   "text": "الهوائي لا يبث في كل الجهات بالتساوي. أقوى موجة تخرج عمودية على طوله، ولا يخرج شيء من طرفه. فالقضيب القائم يبث حوله في كل اتجاه، كأن حوله حلقة كبيرة.\n\nوللموجة اتجاه آخر: مجالها الكهربائي يوازي القضيب الذي أرسلها. هذا هو الاستقطاب (Polarization). القضيب القائم يرسل موجة مجالها رأسي، والقضيب الأفقي يرسل موجة مجالها أفقي. وأقوى استقبال يكون حين يوازي الهوائي مجال الموجة. فإن تعامدا لم يكد يلتقط شيئاً.\n\nولهذا يُركّب كثير من الهوائيات مائلاً قليلاً: يلتقط إشارة ضعيفة بدل ألا يلتقط شيئاً.",
+   "text_en": "An antenna does not radiate equally in all directions. The strongest wave leaves at a right angle to its length, and nothing leaves from its end. So an upright rod radiates all round itself, as if it had a big ring around it.\n\nThe wave has another direction: its electric field is parallel to the rod that sent it. This is polarization. An upright rod sends a wave with a vertical field, and a level rod sends a wave with a horizontal field. Reception is strongest when the antenna is parallel to the field of the wave. If they are at right angles, it picks up almost nothing.\n\nThat is why many antennas are mounted at a slight slant: they pick up a weak signal instead of none."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "rod_and_skin",
+   "caption": "قضيب وموجته، ثم موجتان من محطة بعيدة. الأطوال مرسومة بنسبة الموجة، لا بمقاس هوائيات الطائرة.",
+   "caption_en": "A rod and its wave, then two waves from a distant station. The lengths are drawn in proportion to the wave, not to the size of the airplane's antennas.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "قضيب بطول نصف موجة. يجري التيار فيه صعوداً ثم نزولاً مرة في كل دورة، فتخرج أقوى موجة.",
+     "text_en": "A rod half a wave long. The current in it runs up and then down once in every cycle, and the strongest wave leaves it."
+    },
+    {
+     "at": 0.17,
+     "show": 0.29,
+     "text": "نقطع النصف الأسفل ونضع مكانه جلد الطائرة. يعمل المعدن عمل النصف الناقص، ويكفي قضيب بطول ربع موجة.",
+     "text_en": "We cut the lower half off and put the airplane's skin in its place. The metal does the work of the missing half, and a rod a quarter of a wave long is enough."
+    },
+    {
+     "at": 0.335,
+     "show": 0.45,
+     "text": "يبث القضيب القائم حوله في كل الجهات، كحلقة كبيرة. ومن طرفه لا يخرج شيء.",
+     "text_en": "The upright rod radiates all round itself, like a big ring. Nothing leaves from its end."
+    },
+    {
+     "at": 0.5,
+     "show": 0.58,
+     "text": "تآكل تحت القاعدة يفصلها عن الجلد. القضيب سليم، لكن النصف الآخر ضاع، فضعفت الموجة.",
+     "text_en": "Corrosion under the base cuts it off from the skin. The rod is healthy, but the other half is lost, and the wave is weak."
+    },
+    {
+     "at": 0.64,
+     "show": 0.74,
+     "text": "قاعدة سليمة الآن، وموجة قادمة من محطة بعيدة. مجالها رأسي، فيلتقطها القضيب القائم وحده.",
+     "text_en": "A healthy base now, and a wave that comes from a distant station. Its field is vertical, so only the upright rod picks it up."
+    },
+    {
+     "at": 0.79,
+     "show": 0.93,
+     "text": "دار المجال حتى صار أفقياً، كموجة VOR. صمت القائم، والتقطه القضيبان الأفقيان على الذيل.",
+     "text_en": "The field turns until it is horizontal, like the VOR wave. The upright rod goes silent, and the two level rods on the fin pick it up."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ هوائيات 172S",
+   "title_en": "Read the antennas of the 172S",
+   "items": [
+    "على السقف قضيبا الاتصال، قائمان ومائلان إلى الخلف. محطات الاتصال ترسل موجة رأسية الاستقطاب، ومعدن السقف تحتهما هو السطح الأرضي.",
+    "على المثبت العمودي قضيبا الملاحة، أفقيان كحرف V، لأن موجة VOR أفقية الاستقطاب. كل قضيب ربع موجة، وهما معاً هوائي ثنائي القطب (Dipole) بطول نصف موجة، يُؤخذ خرجه من وسطه. فلا يحتاج إلى الجلد نصفاً ثانياً.",
+    "تحت المقصورة نصل المرسل المجيب، قصير لأن موجته قصيرة، وفي الأسفل لأن الرادار الذي يسأله على الأرض.",
+    "على ظهر مخروط الذيل قضيب ELT، بعيداً عن الهوائيات الأخرى قدر الإمكان، لأن القريب منها يؤثر فيه.",
+    "أما GPS فإشارته من فوق، فهوائيه على السقف يرى السماء. وفي طراز اللوحة الرقمية يستقبلها هوائيا الاتصال أيضاً."
+   ],
+   "items_en": [
+    "On the roof, the two com rods, upright and leaning back. Com stations send a vertically polarized wave, and the metal of the roof under the rods is the ground plane.",
+    "On the vertical stabilizer, the two nav rods, level like a letter V, because the VOR wave is horizontally polarized. Each rod is a quarter wave, and together they are a dipole, half a wave long, with its output taken from the middle. So it does not need the skin as a second half.",
+    "Under the cabin, the transponder blade, short because its wave is short, and at the bottom because the radar that questions it is on the ground.",
+    "On top of the tailcone, the ELT rod, as far as possible from the other antennas, because a near one affects it.",
+    "The GPS signal comes from above, so its antenna is on the roof with a view of the sky. In the glass-panel model the two com antennas receive it as well."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: القائم والأفقي والنصل",
+   "label_en": "Show on the airplane: the upright, the level and the blade",
+   "parts": [
+    "com_antenna",
+    "nav_antenna",
+    "transponder_antenna",
+    "elt_antenna",
+    "vertical_stabilizer"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "ثلاثة عيوب، وما الذي يفسده كل واحد",
+   "title_en": "Three defects, and what each one spoils",
+   "items": [
+    "قضيب مكسور أو ناقص: ضاع الطول. فقد الهوائي رنينه، فضعف الإرسال والاستقبال معاً.",
+    "قضيب منثنٍ: ضاع الاتجاه. لم يعد يوازي مجال الموجة، وتغيرت الجهة التي يبث إليها بقوة.",
+    "قاعدة مرتخية أو تحتها تآكل: ضاع السطح الأرضي. القضيب سليم تماماً، والنصف الآخر مفصول."
+   ],
+   "items_en": [
+    "A broken or shortened rod: the length is lost. The antenna has lost its resonance, so both transmission and reception are weak.",
+    "A bent rod: the direction is lost. It is no longer parallel to the field of the wave, and the direction in which it radiates strongly has changed.",
+    "A loose base, or corrosion under it: the ground plane is lost. The rod is perfectly healthy, and the other half is cut off."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "محكمة لا تعني موصولة",
+   "title_en": "Sealed does not mean connected",
+   "text": "مانع التسرب حول القاعدة يمنع الماء، ولا يوصل الكهرباء. فقد تبدو القاعدة نظيفة محكمة، وتحتها طلاء أو تآكل يعزلها. لذلك يُقاس الربط بين القاعدة والجلد بالقياس، لا بالنظر، والحد المسموح تعطيه تعليمات صانع الجهاز ودليل الصيانة. وحالة الطلاء والربط مما يُفحص في كل هوائي، فاقرأ تلك التعليمات قبل أن تطلي هوائياً أو سطح تلامسه.",
+   "text_en": "The sealant around the base keeps water out, but it does not carry electricity. The base may look clean and sealed while paint or corrosion under it insulates it. So the bond between the base and the skin is measured, not judged by eye, and the limit comes from the equipment maker's instructions and the maintenance manual. The state of the paint and of the bond is checked on every antenna, so read those instructions before you paint an antenna or its contact surface."
+  },
+  {
+   "type": "check",
+   "q_ar": "انكسر أحد قضيبي هوائي الملاحة عند قاعدته. هل يعمل القضيب الآخر وحده كما كان، ويخدم جهازاً واحداً؟",
+   "q_en": "One of the two nav antenna rods has broken off at its base. Does the other rod work alone as before, and serve one receiver?",
+   "a_ar": "لا. القضيبان نصفا هوائي واحد يخدم المستقبلين معاً. ضاع نصف الطول، فتضعف الإشارة في الجهازين. ولا يقوم الجلد مقام النصف المكسور، لأن هذا الهوائي لم يُصنع ليعمل مع سطح أرضي.",
+   "a_en": "No. The two rods are the halves of one antenna that serves both receivers. Half of the length is gone, so the signal is weak in both. And the skin does not take the place of the broken half, because this antenna was not made to work with a ground plane."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الهوائي الأطول أفضل دائماً.» الأفضل ما يوافق الموجة. وإطالة قضيب أو تقصيره يفسد رنينه.\n\n«الهوائي هو القضيب.» الجلد تحت هوائي ربع الموجة نصفه الثاني.\n\n«القضيب يبث من رأسه.» من طرفه لا يخرج شيء. أقوى موجة تخرج من جنبه.\n\n«ثقب جديد وهوائي جديد، والأمر بسيط.» مكان الهوائي جزء من عمله، والثقب يُضعف الجلد، فيحتاج إلى لوح تقوية تحته وإلى تعليمات وتسجيل.",
+   "text_en": "“A longer antenna is always better.” The best one is the one that fits the wave. To lengthen or shorten a rod spoils its resonance.\n\n“The antenna is the rod.” The skin under a quarter-wave antenna is its second half.\n\n“The rod radiates from its tip.” Nothing leaves from its end. The strongest wave leaves from its side.\n\n“A new hole and a new antenna, it is simple.” The place of an antenna is part of its work, and the hole weakens the skin, so it needs a reinforcing plate under it, instructions and a record."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطول يتبع الموجة، والاتجاه يتبع مجالها، والجلد نصف الهوائي القائم. قضبان الاتصال قائمة، وقضيبا الملاحة أفقيان، ونصل المرسل المجيب قصير، ولكل شكل سبب. وحين تضعف الإشارة اسأل: أي الثلاثة ضاع؟ وبعد الهوائي يأتي الكابل، وهو موضوع الدرس E278.",
+   "text_en": "The length follows the wave, the direction follows its field, and the skin is half of the upright antenna. The com rods are upright, the nav rods are level, the transponder blade is short, and each shape has a reason. When a signal is weak, ask: which of the three is lost? After the antenna comes the cable, the subject of lesson E278."
+  }
+ ],
+ "key_terms": [
+  "antenna",
+  "wavelength",
+  "resonance",
+  "quarter_wave_antenna",
+  "ground_plane",
+  "polarization",
+  "dipole",
+  "bonding",
+  "radio_wave",
+  "sealant"
+ ],
+ "facts_used": [
+  "antenna.half_wave_com_low"
+ ],
+ "parts": [
+  "com_antenna",
+  "nav_antenna",
+  "transponder_antenna",
+  "elt_antenna",
+  "vertical_stabilizer"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يكفي قضيب بطول ربع موجة فوق السقف المعدني؟",
+   "q_en": "Why is a rod a quarter of a wave long enough on a metal roof?",
+   "choices_ar": [
+    "لأن الجهاز يضاعف قوته",
+    "لأن الجلد المعدني يعمل عمل النصف الناقص",
+    "لأن موجات VHF ضعيفة",
+    "لأن السقف أعلى مكان في الطائرة"
+   ],
+   "choices_en": [
+    "Because the unit doubles its power",
+    "Because the metal skin does the work of the missing half",
+    "Because VHF waves are weak",
+    "Because the roof is the highest place on the airplane"
+   ],
+   "answer": 1,
+   "explain_ar": "يجري التيار في الجلد حول القاعدة، فيكتمل الهوائي نصف موجة. هذا هو السطح الأرضي.",
+   "explain_en": "Current flows in the skin around the base, and this completes the antenna to half a wave. This is the ground plane."
+  },
+  {
+   "q_ar": "لماذا قضيبا هوائي الملاحة أفقيان؟",
+   "q_en": "Why are the two rods of the nav antenna level?",
+   "choices_ar": [
+    "ليقل ارتفاع الطائرة",
+    "ليبتعد طرفاهما عن الدفة",
+    "لأن المحطة على الأرض",
+    "لأن موجة VOR أفقية الاستقطاب"
+   ],
+   "choices_en": [
+    "To make the airplane lower",
+    "To keep their ends away from the rudder",
+    "Because the station is on the ground",
+    "Because the VOR wave is horizontally polarized"
+   ],
+   "answer": 3,
+   "explain_ar": "أقوى استقبال حين يوازي الهوائي المجال الكهربائي للموجة. ومجال موجة VOR أفقي.",
+   "explain_en": "Reception is strongest when the antenna is parallel to the electric field of the wave. The field of the VOR wave is horizontal."
+  },
+  {
+   "q_ar": "قضيب هوائي الاتصال سليم ومستقيم، والجلد تحت قاعدته متآكل. ما الذي ضاع؟",
+   "q_en": "The rod of a com antenna is healthy and straight, and the skin under its base is corroded. What is lost?",
+   "choices_ar": [
+    "السطح الأرضي",
+    "طول القضيب",
+    "الاستقطاب",
+    "لا شيء، فالتآكل شكل فقط"
+   ],
+   "choices_en": [
+    "The ground plane",
+    "The length of the rod",
+    "The polarization",
+    "Nothing, the corrosion is only a matter of looks"
+   ],
+   "answer": 0,
+   "explain_ar": "التآكل يقطع طريق التيار بين القاعدة والجلد، فينفصل النصف الثاني من الهوائي.",
+   "explain_en": "The corrosion cuts the road of the current between the base and the skin, so the second half of the antenna is cut off."
+  },
+  {
+   "q_ar": "في أي جهة يخرج أضعف ما في هوائي قائم؟",
+   "q_en": "In which direction is the wave of an upright antenna weakest?",
+   "choices_ar": [
+    "إلى الأمام",
+    "إلى الجانب",
+    "في اتجاه طرفه، إلى الأعلى",
+    "إلى الخلف"
+   ],
+   "choices_en": [
+    "Forward",
+    "To the side",
+    "Off its end, straight up",
+    "Backward"
+   ],
+   "answer": 2,
+   "explain_ar": "الموجة أقوى ما تكون عمودية على طول القضيب، ولا يخرج شيء من طرفه.",
+   "explain_en": "The wave is strongest at a right angle to the length of the rod, and nothing leaves from its end."
+  },
+  {
+   "q_ar": "لماذا هوائي المرسل المجيب أقصر بكثير من هوائي الاتصال؟",
+   "q_en": "Why is the transponder antenna much shorter than the com antenna?",
+   "choices_ar": [
+    "لأنه لا يرسل بل يستقبل فقط",
+    "لأن تردده أعلى، فموجته أقصر",
+    "لأنه تحت المقصورة لا فوقها",
+    "لأن كابله أقصر"
+   ],
+   "choices_en": [
+    "Because it does not transmit, it only receives",
+    "Because its frequency is higher, so its wave is shorter",
+    "Because it is under the cabin and not on top",
+    "Because its cable is shorter"
+   ],
+   "answer": 1,
+   "explain_ar": "طول الهوائي يتبع الطول الموجي. وهو يستقبل السؤال ويرسل الجواب معاً.",
+   "explain_en": "The length of an antenna follows the wavelength. And it does both: it receives the question and sends the reply."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-36 and 11-37, Figure 11-87 (length)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, p. 11-38, Figure 11-88 (length formula, polarization, field pattern)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-39 and 11-40, Figures 11-89 to 11-92 (canted antennas, dipole, quarter-wave antenna, ground plane)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-73 to 11-75, Figure 11-162 (antenna installation, reinforcing doubler)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, par. 12-9 b, pp. 12-3 and 12-4 (inspection of antennas); par. 12-21, p. 12-8 (place of the ELT antenna)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67 (places of the antennas)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طول نصف الموجة عند أخفض ترددات الاتصال.",
+   "reason": "Fact antenna.half_wave_com_low was read in AF p. 11-38. The formula on the same page gives a value that differs in the last digit only (the page cuts it, it does not round it)."
+  },
+  {
+   "claim_ar": "لا يحتاج هوائي الملاحة على المثبت العمودي إلى الجلد نصفاً ثانياً.",
+   "reason": "Follows from AF p. 11-39 (the V antenna is a dipole of two quarter-wave arms, fed in the center). The library has no drawing of the antenna of this aircraft."
+  },
+  {
+   "claim_ar": "قضبان الاتصال على السقف تعمل مع معدن السقف سطحاً أرضياً.",
+   "reason": "AF p. 11-39 says that most aircraft VHF com antennas are of this kind; the information manual gives only the place of the antennas of the 172S, not their electrical type."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

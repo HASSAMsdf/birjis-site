@@ -1,0 +1,6 @@
+[
+ {"id": "fitting_sleeve", "en": "Fitting sleeve", "ar": "جلبة الوصلة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حلقة تنزلق على الأنبوب داخل الصامولة وتضغط البوق أو تعض الأنبوب"},
+ {"id": "tube_flare", "en": "Tube flare", "ar": "بوق الأنبوب", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طرف الأنبوب المفتوح على شكل مخروط"},
+ {"id": "double_flare", "en": "Double flare", "ar": "البوق المزدوج", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ بوق طُويت حافته على نفسها"},
+ {"id": "sleeve_presetting", "en": "Sleeve presetting", "ar": "التثبيت المسبق للجلبة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ صنع العضة الأولى في الوصلة غير المبوّقة قبل التركيب"}
+]

@@ -1,0 +1,6 @@
+[
+ {"id": "quarter_wave_antenna", "en": "Quarter-wave antenna (Marconi antenna)", "ar": "هوائي ربع الموجة", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قضيب يكمله سطح معدني تحته"},
+ {"id": "ground_plane", "en": "Ground plane", "ar": "السطح الأرضي", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ السطح المعدني الذي يعمل عمل النصف الثاني من الهوائي؛ لا علاقة له بالأرض"},
+ {"id": "polarization", "en": "Polarization", "ar": "الاستقطاب", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ اتجاه المجال الكهربائي للموجة"},
+ {"id": "dipole", "en": "Dipole antenna", "ar": "الهوائي ثنائي القطب", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قضيبان بطول نصف موجة معاً، يؤخذ الخرج من وسطهما"}
+]

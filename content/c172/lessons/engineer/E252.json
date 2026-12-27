@@ -1,0 +1,334 @@
+{
+ "id": "E252",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 252,
+ "title_ar": "قراءة العلامات على رأس البرغي",
+ "title_en": "Reading the marks on a bolt head",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يقرأ الرمز في وسط الرأس قبل الحروف التي حوله، ويعرف ما يخص كل منهما.",
+  "أن يميّز الصليب والنجمة والشرطة والشرطتين والمثلث والرأس الفارغ، ويذكر المادة أو الصنف لكل منها.",
+  "أن يعدد ما لا تقوله العلامة: القطر والطول والحالة ومكان البرغي.",
+  "أن يقرر متى يرفض برغياً من رأسه، ومتى يكمل المطابقة مع كتالوج القطع."
+ ],
+ "objectives_en": [
+  "Read the symbol in the middle of the head before the letters around it, and know what each of them tells.",
+  "Tell apart the cross, the star, one dash, two dashes, the triangle and the blank head, and name the material or class of each.",
+  "List what the mark does not tell: the diameter, the length, the condition and the place of the bolt.",
+  "Decide when a bolt is refused by its head, and when to go on matching it with the parts catalog."
+ ],
+ "summary_ar": "برغيان بالقطر والطول واللون نفسه، وأحدهما أضعف. الفرق رمز صغير على الرأس: صليب أو نجمة، شرطة، شرطتان، مثلث، أو لا شيء. كيف تُظهر الرمز بالضوء، وماذا يعني كل شكل، ولماذا ترفض العلامة برغياً ولا توافق وحدها على برغي.",
+ "summary_en": "Two bolts of the same diameter, length and colour, and one of them is weaker. The difference is a small symbol on the head: a cross or a star, one dash, two dashes, a triangle, or nothing. How light brings the symbol out, what each shape means, and why the mark can refuse a bolt but can never approve one alone.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "علبتان انقلبتا على الطاولة",
+   "heading_en": "Two boxes tipped over on the bench",
+   "text": "فككت وصلتين في السيسنا، ووضعت براغي كل وصلة في علبة. ثم انقلبت العلبتان. أمامك الآن براغٍ بقطر واحد وطول واحد ولون واحد. أيها من هذه الوصلة، وأيها من تلك؟\n\nلا تجيبك النظرة السريعة، ولا يجيبك القياس. يجيبك رأس البرغي (Bolt, ATA 20): على وجهه السداسي رمز صغير يقول من أي معدن هو. الدرس E028 ذكر هذه الرموز في سطر واحد. هنا ترى شكل كل رمز، وتعرف ماذا يقول، وما الذي لا يقوله أبداً.",
+   "text_en": "You took two joints of the Cessna apart and put the bolts of each joint in a box. Then both boxes tipped over. In front of you now are bolts of one diameter, one length and one colour. Which are from this joint, and which from that one?\n\nA quick look does not answer you, and neither does a ruler. The head of the bolt answers: on its six-sided face is a small symbol that says what metal it is made of. Lesson E028 named these symbols in one line. Here you see the shape of each, and learn what it says and what it never says."
+  },
+  {
+   "type": "text",
+   "heading": "الرمز أولاً، ثم الحروف",
+   "heading_en": "The symbol first, then the letters",
+   "text": "علامة رأس البرغي (Bolt head marking, ATA 20) خطوط قصيرة تبرز قليلاً عن الوجه أو تنخفض فيه. وهي تخبرك في الغالب بثلاثة أشياء: مادة البرغي، وهل هو قياسي أم خاص، ومن صنعه أحياناً.\n\nالمادة في الرمز: صليب أو شرطة أو غيرهما. أما الحروف والأرقام حوله فقد تكون للمواصفة أو للصانع. خذ برغيين من صانعين مختلفين: حروفهما مختلفة، وفي وسط كل رأس النجمة نفسها. كلاهما من الفولاذ القياسي. فلا تجعل الحروف تشغلك عن الرمز.\n\nولأن الخط بارز ولونه لون الرأس، لا تراه جيداً حين يأتي الضوء من الأمام. أمِل المصباح حتى يأتي الضوء من الجنب: عندها يرمي كل خط ظلاً، ويظهر الرمز.",
+   "text_en": "The bolt head marking is a few short lines that stand a little above the face or are sunk into it. It usually tells you three things: the material of the bolt, whether it is standard or special, and sometimes who made it.\n\nThe material is in the symbol: a cross, a dash or another shape. The letters and digits around it may belong to the standard or to the maker. Take two bolts from two makers: their letters differ, and in the middle of each head is the same star. Both are standard steel. So do not let the letters draw you away from the symbol.\n\nBecause the line is raised and has the colour of the head, you do not see it well when the light comes from the front. Tilt the lamp until the light comes from the side: now every line throws a shadow, and the symbol appears."
+  },
+  {
+   "type": "text",
+   "heading": "شكلاً بعد شكل",
+   "heading_en": "Shape by shape",
+   "text": "صليب أو نجمة من ستة أذرع: فولاذ قياسي. وإن رأيت دائرة حول النجمة، فالبرغي أُعيد شغله بعد صنعه: اسأل قبل أن تقبله.\n\nشرطة واحدة: فولاذ مقاوم للتآكل (Corrosion-resistant steel).\n\nشرطتان: سبيكة ألومنيوم (Aluminum alloy). انظر إلى مكانهما: واحدة عند كل طرف من طرفي الرأس المتقابلين، لا متجاورتان في الوسط. من ينظف نصف الرأس فقط يقرأ شرطة واحدة.\n\nمثلث: برغي ضيق التفاوت (Close-tolerance bolt). صُنع بدقة أعلى، ويملأ ثقبه حتى إنه لا يتحرك فيه إلا بضربة من مطرقة صغيرة. والرمز الصغير الذي قد تراه داخل المثلث هو رمز المادة.\n\nكلمة SPEC أو الحرف S أو رقم قطعة كامل: برغي خاص صُنع لموضع بعينه.\n\nلا شيء: مادة ضعيفة المتانة. الوجه الفارغ ليس علامة ناقصة، بل هو جواب أيضاً.",
+   "text_en": "A cross or a star with six arms: standard steel. If you see a circle around the star, the bolt was worked on again after it was made: ask before you accept it.\n\nOne dash: corrosion-resistant steel.\n\nTwo dashes: aluminum alloy. Look where they are: one at each of two opposite ends of the head, not side by side in the middle. Whoever cleans only half the head reads one dash.\n\nA triangle: a close-tolerance bolt. It is made more accurately, and it fills its hole so well that it moves in it only when it is struck with a small hammer. The small symbol that you may see inside the triangle is the symbol of the material.\n\nThe word SPEC, the letter S or a full part number: a special bolt, made for one particular place.\n\nNothing: a material of low strength. A blank face is not a missing mark; it is an answer too."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bolt_face_light",
+   "caption": "ستة براغٍ بمقاس واحد تحت المصباح. الأشكال من كتاب الفني العام، والوصلة مثال وليست رسماً لوصلة في السيسنا.",
+   "caption_en": "Six bolts of one size under the lamp. The shapes are from the general mechanic's handbook; the joint is an example, not a drawing of a joint on the Cessna.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تمسح الشحم عن الرأس، والضوء يأتي من الأمام. الخط بلون الوجه، فلا تكاد ترى شيئاً.",
+     "text_en": "You wipe the grease off the head, with the light coming from the front. The line has the colour of the face, so you see almost nothing."
+    },
+    {
+     "at": 0.19,
+     "show": 0.28,
+     "text": "تنقل المصباح إلى الجنب، فيرمي كل خط ظله وتظهر نجمة بستة أذرع: فولاذ قياسي.",
+     "text_en": "You move the lamp to the side, every line throws its shadow, and a star with six arms appears: standard steel."
+    },
+    {
+     "at": 0.32,
+     "show": 0.41,
+     "text": "الرأس التالي عليه صليب. الشكل اختلف والمادة لم تختلف: فولاذ قياسي أيضاً.",
+     "text_en": "The next head carries a cross. The shape is different but the material is not: standard steel again."
+    },
+    {
+     "at": 0.44,
+     "show": 0.53,
+     "text": "شرطة واحدة فقط على الوجه كله: فولاذ مقاوم للتآكل.",
+     "text_en": "Only one dash on the whole face: corrosion-resistant steel."
+    },
+    {
+     "at": 0.565,
+     "show": 0.66,
+     "text": "شرطتان، كل واحدة عند طرف، والوسط فارغ: سبيكة ألومنيوم. لو نظفت نصف الرأس لرأيت واحدة.",
+     "text_en": "Two dashes, one at each end, and an empty middle: aluminum alloy. If you had cleaned half the head you would have seen only one."
+    },
+    {
+     "at": 0.69,
+     "show": 0.785,
+     "text": "مثلث: برغي ضيق التفاوت، صُنع بدقة أعلى. والرمز الصغير في داخله هو رمز مادته.",
+     "text_en": "A triangle: a close-tolerance bolt, made more accurately. The small symbol inside it is the symbol of its material."
+    },
+    {
+     "at": 0.81,
+     "show": 0.876,
+     "text": "يدور الضوء حول الرأس الأخير ولا يظهر ظل. لا رمز عليه: مادة ضعيفة المتانة.",
+     "text_en": "The light goes all round the last head and no shadow appears. It has no symbol: a material of low strength."
+    },
+    {
+     "at": 0.91,
+     "text": "الفارغ مرفوض. والنجمة وحدها لا تكفي: يمر البرغي بورقة الكتالوج أولاً، ثم يدخل ثقبه.",
+     "text_en": "The blank one is refused. And the star alone is not enough: the bolt passes the catalog's sheet first, and then goes into its hole."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "الشكل نفسه على البرشامة له معنى آخر",
+   "title_en": "The same shape on a rivet means something else",
+   "text": "في الدرس E237 رأيت صليباً وشرطتين على رؤوس البراشيم، وكانت كلها سبائك ألومنيوم. وعلى البرغي الصليب فولاذ. لكل عائلة جدولها، فلا تنقل جدول البراشيم إلى البراغي.",
+   "text_en": "In lesson E237 you saw a cross and two dashes on the heads of rivets, and all of those were aluminum alloys. On a bolt the cross is steel. Each family has its own table, so do not carry the table of the rivets over to the bolts."
+  },
+  {
+   "type": "text",
+   "heading": "ما لا تقوله العلامة",
+   "heading_en": "What the mark does not say",
+   "text": "العلامة لا تعطيك القطر ولا الطول ولا مقدار الجزء الأملس من الساق. ولا تقول إن البرغي سليم: برغي انحنت ساقه أو تلف سنّه يحمل الرمز نفسه. ولا تقول إنه لهذه الوصلة.\n\nفاحفظ هذه الجملة: العلامة ترفض، ولا توافق. إذا خالفت ما يطلبه الكتالوج انتهى السؤال، والبرغي مرفوض. وإذا وافقته، بقي أن تطابق رقم القطعة، وأن تفحص الحالة، وأن تعرف من أين جاء. وورقة المصدر موضوع الدرس E181.\n\nوانتبه إلى لون غريب على الرأس. في بعض البراغي التي يجب فحصها بالجسيمات المغناطيسية يكون الطلاء الملوّن علامة على ذلك، راجع الدرس E217. فلا تكشطه لأنه «ليس جميلاً».",
+   "text_en": "The mark does not give you the diameter, the length, or how much of the shank is smooth. It does not say that the bolt is sound: a bolt with a bent shank or a damaged thread carries the same symbol. And it does not say that the bolt belongs in this joint.\n\nSo keep this sentence: the mark refuses, it does not approve. If it disagrees with what the catalog asks for, the question is over and the bolt is refused. If it agrees, you still have to match the part number, check the condition, and know where the bolt came from. The paper of its source is the subject of lesson E181.\n\nAnd mind a strange colour on the head. On some bolts that must be inspected with magnetic particles, coloured lacquer is the sign of that, see lesson E217. So do not scrape it off because it \"does not look nice\"."
+  },
+  {
+   "type": "text",
+   "heading": "برغي الدعامة ورأس فارغ",
+   "heading_en": "The strut bolt and a blank head",
+   "text": "تحت جناح السيسنا يمسك برغي واحد الطرف العلوي للدعامة، ويحمل القص (Shear): القطعتان حوله تحاولان أن تقطعاه من الجنب. تخيّل أن أحدهم وضع مكانه برغياً من محل للعدة المنزلية، بالقطر والطول نفسيهما، ورأسه فارغ. سيدخل، وستُشد الصامولة، وسيبدو العمل مرتباً. لا شيء يخبرك أنه أضعف إلا وجهه.\n\nوالشرطتان مكان النجمة خبر سيئ أيضاً. فبراغي الألومنيوم الصغيرة لا تُستعمل في البنية الأساسية، ولا يُستعمل برغي الألومنيوم حيث يتكرر الفك والتركيب.\n\nأي رمز على أي برغي في طائرتك؟ لا تحفظه من درس. كتالوج القطع المصوّر (IPC) يعطي رقم البرغي لكل وصلة، والعلامة تؤكد أن ما في يدك من مادته.",
+   "text_en": "Under the wing of the Cessna one bolt holds the upper end of the strut, and it carries shear: the two pieces around it try to cut it from the side. Imagine that someone put in its place a bolt from a household hardware shop, of the same diameter and length, with a blank head. It will go in, the nut will tighten, and the work will look tidy. Nothing tells you that it is weaker except its face.\n\nTwo dashes in the place of a star are bad news too. Small aluminum bolts are not used in primary structure, and an aluminum bolt is not used where it is taken out and refitted again and again.\n\nWhich symbol is on which bolt of your aircraft? Do not learn it from a lesson. The illustrated parts catalog (IPC) gives the number of the bolt for each joint, and the mark confirms that what you hold is of its material."
+  },
+  {
+   "type": "show3d",
+   "label": "براغٍ تحمل الجناح والدعامة والمحرك",
+   "label_en": "Bolts that carry the wing, the strut and the engine",
+   "parts": [
+    "strut_upper_bolt",
+    "wing_attach_bolt",
+    "engine_mount_bolt"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ الرأس قبل أن تركّب",
+   "title_en": "Read the head before you fit the bolt",
+   "items": [
+    "نظّف الرأس كله من الشحم والطلاء المتقشر، لا وسطه فقط.",
+    "أمِل المصباح حتى يأتي الضوء من الجنب، واستعمل عدسة إن كان الرأس صغيراً. راجع الدرس E174.",
+    "اقرأ الرمز، ثم الحروف، وارسمهما على بطاقة القطعة كما تراهما.",
+    "طابق رقم القطعة في الكتالوج مع غلاف البرغي الجديد، ثم انظر هل يناسب الرمز مادته.",
+    "رأس فارغ أو رمز مختلف أو رأس لا يُقرأ: ضعه جانباً ببطاقة واسأل. لا تركّبه."
+   ],
+   "items_en": [
+    "Clean grease and flaking paint off the whole head, not only its middle.",
+    "Tilt the lamp until the light comes from the side, and use a magnifier if the head is small. See lesson E174.",
+    "Read the symbol, then the letters, and draw them on the part's tag as you see them.",
+    "Match the part number in the catalog with the package of the new bolt, then see whether the symbol suits its material.",
+    "A blank head, a different symbol or a head that cannot be read: put it aside with a tag and ask. Do not fit it."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "رأس فارغ لا يدخل وصلة محمَّلة",
+   "title_en": "A blank head does not go into a loaded joint",
+   "text": "لا تضعه في جناح ولا دعامة ولا حامل محرك ولا أداة تحكم، ولا حتى «إلى أن يصل البديل». الوصلة لا تعرف أنه مؤقت. هذا الدرس تعليمي: البرغي الصحيح من كتالوج قطع طائرتك ودليل صيانتها.",
+   "text_en": "Do not put it in a wing, a strut, an engine mount or a flight control, not even \"until the right one arrives\". The joint does not know that it is temporary. This lesson is for learning: the right bolt comes from the parts catalog and the maintenance manual of your aircraft."
+  },
+  {
+   "type": "check",
+   "q_ar": "خرج من الوصلة برغي على رأسه نجمة. وفي يدك بديل بالقطر والطول نفسيهما، وعلى رأسه شرطتان عند طرفين متقابلين. هل تركبه؟",
+   "q_en": "A bolt with a star on its head came out of the joint. In your hand is a replacement of the same diameter and length, with two dashes at opposite ends of its head. Do you fit it?",
+   "a_ar": "لا. النجمة فولاذ قياسي، والشرطتان سبيكة ألومنيوم. المقاس نفسه لا يعني المادة نفسها. ولو كان على البديل نجمة أيضاً، لبقي عليك أن تطابق رقمه في الكتالوج.",
+   "a_en": "No. The star is standard steel, and the two dashes are aluminum alloy. The same size does not mean the same material. And if the replacement had a star too, you would still have to match its number in the catalog."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المقاس نفسه، إذن هو نفسه.» المقاس لا يقول شيئاً عن المادة.\n\n«شرطة أو شرطتان، ما الفرق؟» الأولى فولاذ، والثانيتان ألومنيوم. أدر الرأس ونظّف طرفيه قبل أن تعدّ.\n\n«الحروف مختلفة، فالمادة مختلفة.» الحروف قد تكون اسم الصانع. اقرأ الرمز.\n\n«هذا الذي خرج من الوصلة، فهو الصحيح.» ربما أخطأ من ركّبه قبلك. القديم دليل، والكتالوج هو الحكم.",
+   "text_en": "\"The same size, so it is the same bolt.\" The size says nothing about the material.\n\n\"One dash or two, what is the difference?\" One is steel, two are aluminum. Turn the head and clean both ends before you count.\n\n\"The letters differ, so the material differs.\" The letters may be the maker's name. Read the symbol.\n\n\"This one came out of the joint, so it is the right one.\" Perhaps whoever fitted it before you made a mistake. The old bolt is a clue; the catalog is the judge."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "صليب أو نجمة: فولاذ قياسي. شرطة: فولاذ مقاوم للتآكل. شرطتان عند طرفين متقابلين: ألومنيوم. مثلث: ضيق التفاوت. وجه فارغ: مادة ضعيفة. نظّف الرأس كله، وأضئه من الجنب، واقرأ الرمز قبل الحروف. وتذكّر أن العلامة ترفض ولا توافق، والموافقة تأتي من الكتالوج.",
+   "text_en": "A cross or a star: standard steel. One dash: corrosion-resistant steel. Two dashes at opposite ends: aluminum. A triangle: close tolerance. A blank face: a weak material. Clean the whole head, light it from the side, and read the symbol before the letters. And remember that the mark refuses and does not approve; approval comes from the catalog."
+  }
+ ],
+ "key_terms": [
+  "bolt",
+  "bolt_head_marking",
+  "standard_hardware",
+  "corrosion_resistant_steel",
+  "aluminum_alloy",
+  "close_tolerance_bolt",
+  "ipc",
+  "shear_stress"
+ ],
+ "facts_used": [],
+ "parts": [
+  "strut_upper_bolt",
+  "wing_attach_bolt",
+  "engine_mount_bolt"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "على رأس برغي نجمة من ستة أذرع، وحولها حروف لا تعرفها. ما أول ما تستنتجه؟",
+   "q_en": "On the head of a bolt is a star with six arms, and around it are letters you do not know. What do you conclude first?",
+   "choices_ar": [
+    "البرغي من سبيكة ألومنيوم",
+    "البرغي مزوّر لأن الحروف غريبة",
+    "البرغي من الفولاذ القياسي",
+    "البرغي أقصر من المعتاد"
+   ],
+   "choices_en": [
+    "The bolt is aluminum alloy",
+    "The bolt is a fake because the letters are strange",
+    "The bolt is standard steel",
+    "The bolt is shorter than usual"
+   ],
+   "answer": 2,
+   "explain_ar": "النجمة رمز الفولاذ القياسي. والحروف حولها قد تكون للمواصفة أو للصانع.",
+   "explain_en": "The star is the symbol of standard steel. The letters around it may belong to the standard or to the maker."
+  },
+  {
+   "q_ar": "كيف تبدو علامة برغي سبيكة الألومنيوم؟",
+   "q_en": "What does the mark of an aluminum-alloy bolt look like?",
+   "choices_ar": [
+    "شرطتان عند طرفين متقابلين من الرأس",
+    "شرطة واحدة",
+    "مثلث",
+    "وجه فارغ"
+   ],
+   "choices_en": [
+    "Two dashes at opposite ends of the head",
+    "One dash",
+    "A triangle",
+    "A blank face"
+   ],
+   "answer": 0,
+   "explain_ar": "شرطتان متقابلتان للألومنيوم. أما الشرطة الواحدة فللفولاذ المقاوم للتآكل.",
+   "explain_en": "Two opposite dashes are aluminum. One dash is corrosion-resistant steel."
+  },
+  {
+   "q_ar": "وجدت في الدرج برغياً بالمقاس المطلوب لوصلة في الجناح، ورأسه نظيف وفارغ. ماذا يعني ذلك؟",
+   "q_en": "In the drawer you find a bolt of the size needed for a joint in the wing, and its head is clean and blank. What does that mean?",
+   "choices_ar": [
+    "برغي ضيق التفاوت",
+    "برغي خاص صُنع لهذه الوصلة",
+    "برغي قياسي نسي الصانع علامته",
+    "مادة ضعيفة المتانة، فلا يُركّب"
+   ],
+   "choices_en": [
+    "A close-tolerance bolt",
+    "A special bolt made for this joint",
+    "A standard bolt whose mark the maker forgot",
+    "A material of low strength, so it is not fitted"
+   ],
+   "answer": 3,
+   "explain_ar": "الوجه بلا رمز يعني مادة ضعيفة المتانة. ضعه جانباً ببطاقة.",
+   "explain_en": "A face without a symbol means a material of low strength. Put it aside with a tag."
+  },
+  {
+   "q_ar": "الرمز على البرغي الجديد هو نفسه على القديم. ماذا بقي؟",
+   "q_en": "The symbol on the new bolt is the same as on the old one. What is left to do?",
+   "choices_ar": [
+    "لا شيء، الرمز يكفي",
+    "مطابقة رقم القطعة في الكتالوج وفحص الحالة والمصدر",
+    "كشط الطلاء عن الرأس",
+    "طرقه في الثقب للتأكد"
+   ],
+   "choices_en": [
+    "Nothing, the symbol is enough",
+    "Match the part number in the catalog, and check the condition and the source",
+    "Scrape the lacquer off the head",
+    "Hammer it into the hole to make sure"
+   ],
+   "answer": 1,
+   "explain_ar": "الرمز يقول المادة فقط. الطول والقطر والحالة والمكان الصحيح لا يقولها.",
+   "explain_en": "The symbol tells only the material. It does not tell the length, the diameter, the condition or the right place."
+  },
+  {
+   "q_ar": "لماذا تضيء الرأس من الجنب؟",
+   "q_en": "Why do you light the head from the side?",
+   "choices_ar": [
+    "حتى لا يسخن البرغي",
+    "لأن الحروف تتوهج",
+    "لأن الخط البارز يرمي ظلاً فيظهر الرمز",
+    "لقياس طول الشرطة"
+   ],
+   "choices_en": [
+    "So that the bolt does not get hot",
+    "Because the letters glow",
+    "Because a raised line throws a shadow, so the symbol appears",
+    "To measure the length of the dash"
+   ],
+   "answer": 2,
+   "explain_ar": "الخط ولون الرأس واحد، والظل هو ما يفصل بينهما.",
+   "explain_en": "The line and the head have the same colour, and the shadow is what separates them."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-37 to 7-39 (bolts and their identification); Figure 7-19, p. 7-40; p. 7-48 (bolt and hole sizes, installation)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-34 to 7-36, p. 7-5; Figure 7-1, p. 7-6; par. 7-41, p. 7-7"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-31 to 4-33 (rivet head marks, for the comparison)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قصة العلبتين المقلوبتين، ومثال برغي محل العدة المنزلية في وصلة الدعامة.",
+   "reason": "مثالان تعليميان، وليسا حادثتين موثقتين."
+  },
+  {
+   "claim_ar": "برغي واحد يمسك الطرف العلوي للدعامة في 172S ويحمل القص.",
+   "reason": "من مجسّمنا وبطاقة القطعة strut_upper_bolt. دليل المعلومات لا يصف براغي الوصلة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "الصليب والنجمة للفولاذ القياسي، والشرطة الواحدة للفولاذ المقاوم للتآكل، والشرطتان لسبيكة الألومنيوم.",
+   "reason": "نص FAA-H-8083-30B في p. 7-39 مبعثر ويقول «شرطة بارزة أو نجمة» للفولاذ القياسي، والرسم في الصفحة التالية (Figure 7-19, p. 7-40) واضح. اعتُمد الرسم، ويوافقه ترتيب المواد في AC 43.13-1B par. 7-36."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,349 @@
+{
+ "id": "P272",
+ "track": "pilot",
+ "section": 1,
+ "module": "P28",
+ "order": 272,
+ "title_ar": "تعليمات الدرج والدرج خطوة بخطوة",
+ "title_en": "Taxi instructions and progressive taxi",
+ "acs": [
+  "II.D"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يطلب تعليمات الدرج قبل الإقلاع وبعد الهبوط، ومعها موقعه على أرض المطار.",
+  "أن يقسم تعليمة الدرج إلى وجهة وطريق وحدّ، ويعرف ما لا تسمح به.",
+  "أن يستعد بالورقة ومخطط المطار قبل أن يحرر الفرامل.",
+  "أن يطلب التوجيه التدريجي، ويتوقف عند نهاية كل خطوة منه.",
+  "أن يتوقف ويسأل إذا شك في طريقه."
+ ],
+ "objectives_en": [
+  "Ask for taxi instructions before takeoff and after landing, stating the position on the airport.",
+  "Split a taxi instruction into destination, route and limit, and know what it does not permit.",
+  "Prepare with paper and the airport diagram before releasing the brakes.",
+  "Ask for progressive taxi, and stop at the end of each step of it.",
+  "Stop and ask when in doubt about the route."
+ ],
+ "summary_ar": "كيف تطلب الدرج وماذا تقول، وكيف تقرأ التعليمة: إلى أين، ومن أي طريق، وأين تقف. ثم التوجيه التدريجي: يعطيك المراقب الطريق قطعة قطعة في المطار الذي لا تعرفه، وعند الشك تقف وتسأل.",
+ "summary_en": "How to ask for taxi and what to say, and how to read the instruction: where to, by which way, and where to stop. Then progressive taxi: the controller gives you the route piece by piece at an airport you do not know, and when in doubt you stop and ask.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "علّمك الدرس P073 كيف تحرك الطائرة على الأرض: الدواسات والمكابح والريح. وعلّمك الدرس P066 كيف تتجنب التوغل على المدرج (Runway incursion). لكن المطار الكبير يطرح سؤالاً آخر: إلى أين؟ ممرات كثيرة تتشابه، ومدرجات تقطع طريقك، ومراقب يتكلم بسرعة.\n\nكثير من الأخطاء هنا لا يأتي من ضعف القيادة، بل من طيار لم يفهم الطريق وخجل أن يسأل. هذا الدرس يعطيك صيغة الطلب، وطريقة قراءة الجواب، وعبارة تنقذك في المطار الذي لا تعرفه. والقواعد والعبارات هنا أمريكية من دليل AIM، نأخذها مثالاً، وبلدك ينشر قواعده في نشرة معلومات الطيران (AIP).",
+   "text_en": "Lesson P073 taught you how to move the airplane on the ground: pedals, brakes and wind. Lesson P066 taught you how to avoid a runway incursion. But a big airport asks another question: where to? Many taxiways look alike, runways cut across your way, and the controller speaks fast.\n\nMany mistakes here do not come from poor handling. They come from a pilot who did not understand the route and was too shy to ask. This lesson gives you the form of the request, the way to read the answer, and a phrase that saves you at an airport you do not know. The rules and phrases here are American, from the AIM, and serve as the example; your own country publishes its rules in its aeronautical information publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "اطلب قبل أن تتحرك",
+   "heading_en": "Ask before you move",
+   "text": "في المطار ذي البرج لا تدخل الممرات والمدرجات التي يديرها البرج قبل أن يأذن لك. فنادِ المراقبة الأرضية (Ground control) أولاً، وقل دائماً أين أنت، فقد لا يراك المراقب من مكانه.\n\nقبل الإقلاع تقول أربعة أشياء: نداءك، وموقعك، ونوع رحلتك (بالرؤية VFR مثلاً)، وأول مطار ستهبط فيه. وبعد الهبوط ثلاثة: نداءك، وأين خرجت من المدرج، وماذا تطلب.",
+   "text_en": "At an airport with a tower you do not enter the taxiways and runways that the tower controls before it approves. So call ground control first, and always say where you are, because the controller may not see you from where he sits.\n\nBefore takeoff you say four things: your call sign, your position, the type of flight (VFR, for example) and the first airport where you will land. After landing, three: your call sign, where you left the runway, and what you ask for."
+  },
+  {
+   "type": "text",
+   "heading": "اقرأ التعليمة ثلاثة أجزاء",
+   "heading_en": "Read the instruction in three parts",
+   "text": "الوجهة تأتي أولاً: مدرج الإقلاع، أو المكان الذي ستصل إليه. ثم الطريق: أسماء الممرات بترتيبها. ثم الحد: أين تنتظر، وأي مدرج يُسمح لك بعبوره.\n\nوانتبه لما لا تقوله التعليمة. ذكر مدرج الإقلاع لا يسمح لك بدخوله ولا بعبوره. وكل مدرج في طريقك يحتاج إلى إذن صريح باسمه. ولن تسمع كلمة cleared مع الدرج أبداً، فالمراقب يحتفظ بها لغيره حتى لا تختلط عليك. أما ما تعيده على المراقب، وأهمه تعليمات الانتظار قبل المدرج (Hold short instruction)، فقد شرحه الدرس P160.",
+   "text_en": "The destination comes first: the takeoff runway, or the place you will reach. Then the route: the names of the taxiways in their order. Then the limit: where you hold, and which runway you may cross.\n\nWatch for what the instruction does not say. Naming the takeoff runway does not allow you to enter it or to cross it. Each runway on your way needs an explicit clearance by its name. And you will never hear the word cleared with taxi: the controller keeps it for other things, so that you do not mix them up. What you read back, above all a hold short instruction, was explained in lesson P160."
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تحرر الفرامل",
+   "title_en": "Before you release the brakes",
+   "items": [
+    "افتح مخطط المطار (Airport diagram) واجعل القلم في يدك قبل أن تنادي.",
+    "اكتب التعليمة كما تسمعها.",
+    "أعد على المراقب ما يجب أن يعاد، ومعه نداء طائرتك.",
+    "تتبّع الطريق على المخطط بإصبعك: أين أول منعطف، وأين تقف؟",
+    "قارن ما كتبته بما كنت تتوقعه. إن اختلفا فالصحيح ما قاله المراقب.",
+    "إن بقي في الطريق شيء لا تفهمه فاسأل الآن، والطائرة واقفة."
+   ],
+   "items_en": [
+    "Open the airport diagram and have the pen in your hand before you call.",
+    "Write the instruction down as you hear it.",
+    "Read back what must be read back, with your call sign.",
+    "Follow the route on the diagram with your finger: where is the first turn, and where do you stop?",
+    "Compare what you wrote with what you expected. If they differ, what the controller said is right.",
+    "If anything in the route is still unclear, ask now, while the airplane stands still."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الأذن تسمع ما تتوقعه",
+   "title_en": "The ear hears what it expects",
+   "text": "إن أخذت الطريق نفسه كل يوم صرت تسمعه قبل أن يقال. ثم يأتي يوم تتغير فيه كلمة واحدة، فتدرج على طريق الأمس. اكتب التعليمة كل مرة كأنها الأولى.",
+   "text_en": "If you take the same route every day, you begin to hear it before it is said. Then a day comes when one word changes, and you taxi along yesterday's route. Write the instruction down each time as if it were the first."
+  },
+  {
+   "type": "text",
+   "heading": "التوجيه التدريجي",
+   "heading_en": "Progressive taxi",
+   "text": "إن كنت لا تعرف المطار، أو اختلط عليك الطريق لأي سبب، فاطلب تعليمات التوجيه التدريجي على الأرض (Progressive taxi instructions). يعطيك المراقب الطريق خطوة خطوة بدلاً من أن يعطيك إياه جملة واحدة. وقد يبدأ هو به من نفسه، كأن تكون ممرات مغلقة أو أعمال بناء.\n\nلنفترض أنك هبطت في Wadi، وهو مطار متخيَّل، وخرجت من المدرج عند الممر Bravo. تقول:\n\n«Wadi Ground, Cessna Zero One Two Alfa, clear of runway two seven at Bravo, unfamiliar, request progressive taxi to parking.»\n\nفيجيبك: «Cessna Zero One Two Alfa, turn right on Charlie, hold short of runway three six.»\n\nالقاعدة بسيطة: ما قيل لك هو كل ما عندك. تنفذ الخطوة، وتقف عند نهايتها، ولا تخمّن الخطوة التالية ولو بدت واضحة. وأمر الانتظار قبل المدرج تعيده هنا كما تعيده في كل تعليمة.",
+   "text_en": "If you do not know the airport, or the route has become confused for any reason, ask for progressive taxi instructions. The controller gives you the route step by step instead of all at once. He may also start it himself, for example when taxiways are closed or there is construction.\n\nSuppose you have landed at Wadi, an imaginary airport, and left the runway at taxiway Bravo. You say:\n\n“Wadi Ground, Cessna Zero One Two Alfa, clear of runway two seven at Bravo, unfamiliar, request progressive taxi to parking.”\n\nHe answers: “Cessna Zero One Two Alfa, turn right on Charlie, hold short of runway three six.”\n\nThe rule is simple: what you were told is all you have. You carry out the step, stop at its end, and do not guess the next one, even if it looks obvious. You read back an instruction to hold short of a runway here just as you do in every instruction."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "piece_by_piece",
+   "caption": "الطريق يضيء قطعة قطعة، ولا تتجاوز آخر الضوء",
+   "caption_en": "The route lights up piece by piece, and you never pass the end of the light",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "خرجت من المدرج 27 في مطار لا تعرفه. أمامك ممرات ولوحات، فتقف وتطلب التوجيه التدريجي.",
+     "text_en": "You have left runway 27 at an airport you do not know. Ahead are taxiways and signs, so you stop and ask for progressive taxi."
+    },
+    {
+     "at": 0.15,
+     "show": 0.23,
+     "text": "تأتيك الخطوة الأولى: يميناً على Charlie، ثم انتظر قبل المدرج 36. يضيء هذا الطريق وحده، وينتهي ضوؤه عند خط الانتظار.",
+     "text_en": "The first step comes: right on Charlie, then hold short of runway 36. Only that way lights up, and its light ends at the hold line."
+    },
+    {
+     "at": 0.36,
+     "show": 0.5,
+     "text": "تصل إلى نهاية الخطوة، فتقف قبل الخطين المتصلين ولو بدا الطريق بعدهما واضحاً. وهذه طائرة تهبط أمامك.",
+     "text_en": "You reach the end of the step and stop before the two solid lines, even if the way beyond them looks obvious. And here is an aircraft landing in front of you."
+    },
+    {
+     "at": 0.57,
+     "show": 0.605,
+     "text": "الآن إذن صريح بعبور المدرج 36. تعيده، وتنظر إلى الجهتين، وتعبر ولا تتوقف عليه.",
+     "text_en": "Now an explicit clearance to cross runway 36. You read it back, look both ways, and cross without stopping on it."
+    },
+    {
+     "at": 0.74,
+     "show": 0.98,
+     "text": "الخطوة الأخيرة: يساراً على Delta. تقودك إلى الموقف، من غير أن تخمّن منعطفاً واحداً.",
+     "text_en": "The last step: left on Delta. It brings you to the parking, and you have not guessed a single turn."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "شككت؟ قف واسأل",
+   "title_en": "In doubt? Stop and ask",
+   "text": "إن لم تعد متأكداً من مكانك أو من طريقك فقف على الممر، وقل ذلك فوراً. لا تعبر خط انتظار على تخمين. وإن وجدت نفسك على مدرج بلا إذن فهذا توغل على المدرج: أخبر المراقب في الحال ونفّذ ما يقوله. وانتبه أكثر وأنت تدرج نحو الشمس، وفي الليل، وفي الرؤية الضعيفة، فقد لا يراك المراقب أيضاً.",
+   "text_en": "If you are no longer sure of your position or your route, stop on the taxiway and say so at once. Never cross a hold line on a guess. If you find yourself on a runway without a clearance, that is a runway incursion: tell the controller immediately and do what he says. Take more care when you taxi toward the sun, at night and in poor visibility, when the controller may not see you either."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يخص سيسنا 172S؟",
+   "heading_en": "What is special to the Cessna 172S?",
+   "text": "تدفعك المروحة إلى الأمام فقط، فلا رجوع إلى الخلف بالمحرك. من دخل ممراً ضيقاً خاطئاً قد لا يجد مكاناً يستدير فيه، فيطفئ المحرك وتُسحب الطائرة من عجلتها الأمامية بقضيب السحب (Tow bar). لذلك تكلفك وقفة قصيرة قبل المنعطف أقل كثيراً من تصحيحه بعده.\n\nوأنت في الغالب طيار واحد: لا أحد بجانبك يكتب أو يقرأ المخطط. فإن احتجت إلى الكتابة أو إلى ضبط الراديو فقف أولاً. وإن طال الوقوف فثبّت فرامل الوقوف (Parking brake): اضغط أعلى الدواستين، ثم اسحب المقبض الذي تحت يسار اللوحة وأدره.",
+   "text_en": "The propeller pushes you forward only, so you cannot back up with the engine. A pilot who enters a wrong, narrow taxiway may find no room to turn around, and then the engine is shut down and the airplane is pulled by its nosewheel with the tow bar. That is why a short stop before a turn costs you much less than correcting it afterward.\n\nMost of the time you are also the only pilot: nobody beside you writes or reads the diagram. If you need to write or to set the radio, stop first. If the stop is a long one, set the parking brake: press the tops of both pedals, then pull the handle under the left side of the panel and turn it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: العجلة الأمامية ودواسات الدفة والمكابح وضوء الدرج",
+   "label_en": "Show on the airplane: the nosewheel, the rudder pedals, the brakes and the taxi light",
+   "parts": [
+    "nose_wheel_tire",
+    "rudder_pedals",
+    "disc_brake",
+    "landing_taxi_lights"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخانق وفرامل الوقوف ومقبض التردد ومفتاح الإرسال",
+   "label_en": "Show in the cockpit: the throttle, the parking brake, the COM knob and the push-to-talk switch",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "parking_brake",
+    "com_knob",
+    "mic_switch"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "قال لك المراقب أن تدرج إلى مدرج الإقلاع، وذكر الممرات، ولم يذكر عبور أي مدرج. وفي طريقك مدرج آخر. ماذا تفعل عنده؟",
+   "q_en": "The controller told you to taxi to the takeoff runway and named the taxiways, but he did not mention crossing any runway. There is another runway on your way. What do you do there?",
+   "a_ar": "أقف قبل خط الانتظار وأسأل. العبور يحتاج إلى إذن صريح لذلك المدرج باسمه، وذكر الممرات بعده لا يكفي.",
+   "a_en": "I stop before the hold line and ask. A crossing needs an explicit clearance for that runway by name, and naming the taxiways beyond it is not enough."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تنادي ولا تقول أين أنت. وأن تقول «فهمت» وأنت لم تفهم. وأن تكتب والطائرة تتحرك. وأن تكمل طريقاً تخمّنه لأن المراقب مشغول. وأن تخجل من طلب التوجيه التدريجي: هو طلب عادي، والمراقب يفضّله على طائرة ضائعة.",
+   "text_en": "Calling without saying where you are. Saying that you understood when you did not. Writing while the airplane moves. Going on along a guessed route because the controller is busy. Being shy about asking for progressive taxi: it is an ordinary request, and a controller prefers it to a lost airplane."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "قل من أنت وأين أنت وماذا تريد. واقرأ التعليمة ثلاثة أجزاء: الوجهة، والطريق، والحد. اكتبها وتتبّعها على المخطط قبل أن تتحرك. وفي مطار لا تعرفه اطلب الطريق خطوة خطوة، وقف عند نهاية كل خطوة. وعند الشك قف واسأل.",
+   "text_en": "Say who you are, where you are and what you want. Read the instruction in three parts: destination, route and limit. Write it down and follow it on the diagram before you move. At an airport you do not know, ask for the route step by step, and stop at the end of each step. In doubt, stop and ask."
+  }
+ ],
+ "key_terms": [
+  "progressive_taxi",
+  "taxiing",
+  "ground_control",
+  "airport_diagram",
+  "hold_short_instruction",
+  "holding_position_marking",
+  "readback",
+  "runway_incursion",
+  "control_tower"
+ ],
+ "facts_used": [],
+ "parts": [
+  "nose_wheel_tire",
+  "rudder_pedals",
+  "disc_brake",
+  "landing_taxi_lights"
+ ],
+ "cockpit": [
+  "throttle",
+  "parking_brake",
+  "com_knob",
+  "mic_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تنادي المراقبة الأرضية لتطلب الدرج قبل الإقلاع. ما الذي لا يجوز أن تنساه؟",
+   "q_en": "You call ground control to ask for taxi before takeoff. What must you not forget?",
+   "choices_ar": [
+    "كمية الوقود في الخزانات",
+    "موقعك على أرض المطار",
+    "سرعة الريح",
+    "اسم مدربك"
+   ],
+   "choices_en": [
+    "The quantity of fuel in the tanks",
+    "Your position on the airport",
+    "The wind speed",
+    "Your instructor's name"
+   ],
+   "answer": 1,
+   "explain_ar": "يحتاج المراقب إلى معرفة نقطة البداية ليعطيك الطريق، وقد لا يراك من مكانه.",
+   "explain_en": "The controller needs the starting point to give you a route, and he may not see you from where he sits."
+  },
+  {
+   "q_ar": "سمعت: runway two seven, taxi via Alfa. ماذا تسمح لك هذه التعليمة أن تفعل؟",
+   "q_en": "You heard: runway two seven, taxi via Alfa. What does this instruction allow you to do?",
+   "choices_ar": [
+    "أن تدخل المدرج 27 وتصطف عليه",
+    "أن تقلع من المدرج 27",
+    "أن تعبر المدرج 27 إن كان خالياً",
+    "أن تدرج على الممر Alfa وتقف قبل المدرج 27"
+   ],
+   "choices_en": [
+    "Enter runway 27 and line up on it",
+    "Take off from runway 27",
+    "Cross runway 27 if it is empty",
+    "Taxi along taxiway Alfa and stop before runway 27"
+   ],
+   "answer": 3,
+   "explain_ar": "ذكر مدرج الإقلاع يخبرك بالوجهة فقط، ولا يسمح بدخوله ولا بعبوره.",
+   "explain_en": "Naming the takeoff runway tells you the destination only. It does not allow you to enter it or to cross it."
+  },
+  {
+   "q_ar": "متى تطلب التوجيه التدريجي؟",
+   "q_en": "When do you ask for progressive taxi?",
+   "choices_ar": [
+    "حين لا تعرف المطار أو يختلط عليك الطريق لأي سبب",
+    "في الرؤية الضعيفة فقط",
+    "بعد أن تدخل ممراً خاطئاً فقط",
+    "لا يُطلب، بل يفرضه المراقب وحده"
+   ],
+   "choices_en": [
+    "When you do not know the airport or the route is confusing for any reason",
+    "Only in poor visibility",
+    "Only after you have entered a wrong taxiway",
+    "It is not asked for; only the controller imposes it"
+   ],
+   "answer": 0,
+   "explain_ar": "يكفي أن تجهل المطار أو أن تشك. وقد يبدأ به المراقب أيضاً إن وجد حاجة.",
+   "explain_en": "Not knowing the airport, or a doubt, is enough. The controller may also start it if he sees a need."
+  },
+  {
+   "q_ar": "في توجيه تدريجي وصلت إلى نهاية الخطوة، والمراقب يكلم غيرك، والطريق أمامك يبدو واضحاً. ماذا تفعل؟",
+   "q_en": "During progressive taxi you reach the end of a step while the controller is talking to someone else, and the way ahead looks obvious. What do you do?",
+   "choices_ar": [
+    "أكمل على مهل حتى يتكلم",
+    "أستدير وأرجع إلى البداية",
+    "أقف وأنتظر الخطوة التالية",
+    "أغيّر التردد إلى البرج"
+   ],
+   "choices_en": [
+    "Go on slowly until he speaks",
+    "Turn around and go back to the start",
+    "Stop and wait for the next step",
+    "Change frequency to the tower"
+   ],
+   "answer": 2,
+   "explain_ar": "ما قيل لك هو كل ما عندك. الخطوة التالية قد تكون غير ما تتوقع.",
+   "explain_en": "What you were told is all you have. The next step may not be the one you expect."
+  },
+  {
+   "q_ar": "تدرج بطائرة 172S وشككت في المنعطف التالي. لماذا تقف قبله لا بعده؟",
+   "q_en": "You are taxiing a 172S and doubt the next turn. Why do you stop before it, not after it?",
+   "choices_ar": [
+    "لأن مكابحها لا تعمل في المنعطف",
+    "لأنها لا ترجع إلى الخلف بمحركها",
+    "لأن الراديو لا يعمل وهي تنعطف",
+    "لأن عجلتها الأمامية لا تنعطف"
+   ],
+   "choices_en": [
+    "Because its brakes do not work in a turn",
+    "Because it cannot back up with its engine",
+    "Because the radio does not work while it turns",
+    "Because its nosewheel does not steer"
+   ],
+   "answer": 1,
+   "explain_ar": "المروحة تدفع إلى الأمام فقط. وإن لم يتسع الممر للاستدارة احتجت إلى إطفاء المحرك وإلى قضيب السحب.",
+   "explain_en": "The propeller pushes forward only. If the taxiway is too narrow to turn around, you need to shut the engine down and use the tow bar."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-3-18, Taxiing, pp. 4-3-29 to 4-3-32 (approval, position, runway crossings, readback, progressive taxi: 4-3-18b3, p. 4-3-31); 4-3-19b, p. 4-3-32, and 4-3-20g4, p. 4-3-33 (tell the controller at once when disoriented)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Runway Incursion Avoidance and ATC Instructions, pp. 14-31 to 14-33"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, Taxiing, pp. 2-18 to 2-19"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation II, Task D, Taxiing, p. 13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Brake System, p. 7-43; Section 8, Towing, p. 8-10 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "العبارات الإنجليزية في مثال Wadi.",
+   "reason": "المطار والحوار متخيَّلان. دليل AIM يذكر طلب التوجيه التدريجي ولا يعطي له نصاً، فالصياغة منا على نمط أمثلته في 4-3-18d."
+  },
+  {
+   "claim_ar": "قواعد الدرج وعبارات المراقب في بلد الطالب.",
+   "reason": "الدرس يعرض النموذج الأمريكي مثالاً، ويحيل إلى نشرة معلومات الطيران في كل بلد."
+  },
+  {
+   "claim_ar": "إن وجدت نفسك على مدرج بلا إذن فأخبر المراقب في الحال.",
+   "reason": "دليل AIM يطلب إخبار المراقب فوراً عند الضياع أثناء الدرج (4-3-19b و4-3-20g4)، ولا يفصل حالة من صار على مدرج؛ يلزم رأي مدرب طيران."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

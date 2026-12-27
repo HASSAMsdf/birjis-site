@@ -1,0 +1,372 @@
+{
+ "id": "P266",
+ "track": "pilot",
+ "section": 1,
+ "module": "P27",
+ "order": 266,
+ "title_ar": "توقف المحرك ليلاً",
+ "title_en": "Engine failure at night",
+ "acs": [
+  "IX.B",
+  "XI.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يذكر ترتيب التصرف عند توقف المحرك ليلاً، ويقول ما الذي يختلف عن النهار.",
+  "أن يشرح لماذا يُختار جزء مظلم، وما الشرط الذي يجعل هذا الاختيار صحيحاً.",
+  "أن يذكر ثلاثة أشياء لا يصدّقها من عينه في الظلام، وما الذي يصدّقه بدلاً منها.",
+  "أن يقول متى يجرّب ضوء الهبوط ومتى يشعله، ولماذا.",
+  "أن يربط إطفاء المفتاح الرئيسي في 172S بضوء الهبوط والقلابات."
+ ],
+ "objectives_en": [
+  "Give the order of actions when the engine stops at night, and say what differs from the day.",
+  "Explain why a dark part is chosen, and which condition makes this choice right.",
+  "Name three things that he does not believe from his eye in the dark, and what he believes instead.",
+  "Say when he tries the landing light and when he turns it on, and why.",
+  "Connect turning off the master switch in the 172S with the landing light and the flaps."
+ ],
+ "summary_ar": "حين يسكت المحرك ليلاً تنزلق الطائرة كما في النهار، لكن الأرض تختفي. هنا تتعلم الترتيب، ولماذا يُطلب المطار أولاً، ومتى يكون المكان المظلم اختياراً جيداً، وما الذي لا تصدقه من أضواء الأرض، وكيف تحفظ الكهرباء لضوء الهبوط.",
+ "summary_en": "When the engine goes quiet at night the airplane glides as it does by day, but the ground disappears. Here you learn the order, why the airport is sought first, when a dark place is a good choice, what not to believe in the lights of the ground, and how to keep the electricity for the landing light.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يسكت المحرك في النهار فتنظر إلى الأسفل، وترى حقولاً وطرقاً وأشجاراً، وتختار. ويسكت ليلاً فتنظر إلى الأسفل، فلا ترى إلا نقاط ضوء وبقعاً سوداء. الطائرة تنزلق كما في النهار تماماً. الذي نقص هو ما تعرفه عن الأرض.\n\nشرح الدرس P095 الهبوط الاضطراري، والدرس P254 اختيار الحقل. ولن نعيدهما. نسأل هنا سؤالاً واحداً: ماذا يغيّر الظلام؟ مرجعنا كتب FAA الأمريكية ودليل طراز 172S، والحكم دائماً لقائمة طائرتك.",
+   "text_en": "The engine goes quiet by day, you look down and see fields, roads and trees, and you choose. It goes quiet at night, you look down, and you see only points of light and black patches. The airplane glides exactly as it does by day. What is missing is what you know about the ground.\n\nLesson P095 explained the forced landing and lesson P254 the choice of a field. We will not repeat them. Here we ask one question: what does the dark change? Our references are the American FAA books and the manual of the 172S model, and the checklist of your own airplane always decides."
+  },
+  {
+   "type": "steps",
+   "title": "الترتيب في الليل",
+   "title_en": "The order at night",
+   "items": [
+    "سيطر على الطائرة وخذ سرعة أفضل انزلاق (Best glide speed) {{fact:speed.best_glide}}. وانعطف نحو مطار، أو بعيداً عن المناطق المأهولة.",
+    "ابحث عن السبب وحاول التشغيل بقائمة طائرتك: مقبض قطع الوقود، ومنتقي الوقود، ومضخة الوقود، والخليط، والمغنيطات.",
+    "أبلغ. إن كنت تكلم المراقب فابقَ على تردده حتى يطلب غيره. وإن لم تكن تكلم أحداً فتردد الطوارئ (Emergency frequency) {{fact:com.emergency_vhf}}، والرمز {{fact:xpdr.emergency_code}}.",
+    "إن لم تبلغ مطاراً، فاتجه إلى جزء مظلم من أرض تعرفها، والأفضل أن يكون قرب طريق.",
+    "تذكّر من أين تأتي الريح، حتى لا تهبط وهي خلفك.",
+    "نفّذ قائمة طائرتك للهبوط بلا محرك (الدرس P095)، وجرّب ضوء الهبوط (Landing light) وأنت عالٍ، ثم أشعله في وقت يكفي لترى ما أمامك.",
+    "المس الأرض في وضع الهبوط المعتاد بأبطأ سرعة تحت السيطرة. ثم أطفئ ما بقي من المفاتيح واخرجوا بسرعة."
+   ],
+   "items_en": [
+    "Control the airplane and take the best glide speed, {{fact:speed.best_glide}}. Turn toward an airport, or away from populated areas.",
+    "Look for the cause and try to restart with your airplane's checklist: fuel shutoff knob, fuel selector, fuel pump, mixture and magnetos.",
+    "Report. If you are talking to a controller, stay on his frequency until he asks for another one. If you are talking to nobody, use the emergency frequency {{fact:com.emergency_vhf}} and the code {{fact:xpdr.emergency_code}}.",
+    "If you cannot reach an airport, head for a dark part of ground that you know, preferably near a road.",
+    "Remember where the wind comes from, so that you do not land with it behind you.",
+    "Do your airplane's checklist for a landing without the engine (lesson P095), try the landing light while you are high, then turn it on in enough time to see what is ahead.",
+    "Touch in the normal landing attitude at the slowest speed under control. Then turn off the switches that are still on and get out quickly."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المطار أولاً، فهو وحده مضاء لك",
+   "heading_en": "The airport first: only it is lit for you",
+   "text": "في النهار قد يكون الحقل القريب أفضل من مطار بعيد. وفي الليل يرتفع ثمن الحقل، لأنك لا ترى أسلاكه ولا خنادقه. لذلك اسأل أولاً: هل في مدى انزلاقي مطار؟ صفحة المطارات الأقرب (NRST) على الشاشة تجيب بسرعة. ومنارة المطار تدلك عليه من بعيد قبل أن تظهر أضواء مدرجه.\n\nوإذا كان المدرج مظلماً فقد تكون أضواؤه من النوع الذي يشعله الطيار بمفتاح الإرسال (راجع الدرس P264). لكن مطاراً خارج مدى انزلاقك لا ينفعك مهما كان مضاءً، ولا تسحب المقود لتبلغه.",
+   "text_en": "By day a nearby field may be better than a far airport. At night the price of a field goes up, because you see neither its wires nor its ditches. So ask first: is there an airport within my glide range? The nearest airports page (NRST) on the display answers quickly. And the airport beacon guides you to it from far away, before its runway lights appear.\n\nIf the runway is dark, its lights may be of the kind that the pilot turns on with the push-to-talk switch (see lesson P264). But an airport outside your glide range does not help you however well it is lit, and you must not pull on the control wheel to reach it."
+  },
+  {
+   "type": "text",
+   "heading": "سواد تعرفه",
+   "heading_en": "A dark place that you know",
+   "text": "ينصح كتاب FAA بالتوجه إلى جزء غير مضاء، بشرط أن تكون حالة الأرض معروفة ومناسبة. الشرط أهم من النصيحة. المكان المضاء فيه غالباً بيوت وأسلاك وناس. والمكان المظلم قد يكون حقلاً، وقد يكون بحيرة أو تلاً أو غابة. العين لا تفرّق بينها.\n\nفكيف تعرف؟ بما درسته قبل الرحلة. ادرس في النهار الأرض التي ستمر فوقها ليلاً، على الخريطة، وإن أمكن من الجو. وعلّم الحقول الواسعة والمياه والتلال. وحين تختار بين مكانين متشابهين فخذ القريب من طريق عام، فمنه يصل العون. قريب من الطريق، لا عليه.",
+   "text_en": "The FAA book advises heading for an unlighted part, on the condition that the state of the ground is known and suitable. The condition matters more than the advice. A lighted place usually has houses, wires and people. A dark place may be a field, and it may be a lake, a hill or a forest. The eye does not tell them apart.\n\nHow do you know, then? From what you studied before the flight. By day, study the ground that you will pass over at night, on the chart and if possible from the air. Mark the wide fields, the water and the hills. And when you choose between two similar places, take the one near a public road, for help comes from there. Near the road, not on it."
+  },
+  {
+   "type": "text",
+   "heading": "ما لا تصدقه",
+   "heading_en": "What not to believe",
+   "text": "• «الصف المضيء مدرج». أضواء طريق مستقيم أو قطار تشبه المدرج وأضواء الاقتراب. صدّق المكان المعروف للمطار ومنارته.\n• «السواد أرض خالية». فوق الماء قد تنعكس النجوم أيضاً، فتبدو كأضواء بيوت متفرقة.\n• «خط الأضواء هو الأفق». هذا هو الأفق الكاذب (False horizon). خذ وضع الطائرة من مؤشر الموقف (Attitude indicator)، والسرعة من شريطها.\n• «أشعر أنني عالٍ». فوق أرض بلا أضواء تخدعك العين (راجع الدرس P093). اقرأ مقياس الارتفاع، واطرح منه ارتفاع الأرض تحتك.",
+   "text_en": "• «The lighted row is a runway». The lights of a straight road or of a train look like a runway and approach lights. Believe the known place of the airport and its beacon.\n• «Darkness is empty ground». Over water the stars may be reflected too, and look like the lights of scattered houses.\n• «The line of lights is the horizon». This is the false horizon. Take the attitude of the airplane from the attitude indicator, and the speed from its tape.\n• «I feel that I am high». Over ground without lights the eye deceives you (see lesson P093). Read the altimeter, and subtract the elevation of the ground under you."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "dark_you_know",
+   "caption": "ما تراه العين نقاط وسواد. وما تقوله الخريطة أرض تعرفها أو لا تعرفها.",
+   "caption_en": "What the eye sees is points and darkness. What the chart says is ground that you know or do not know.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "سكت المحرك. تأخذ {{fact:speed.best_glide}} وتوازن الطائرة. تحتك نقاط ضوء وسواد، وهذا كل ما تقوله العين.",
+     "text_en": "The engine has gone quiet. You take {{fact:speed.best_glide}} and trim. Under you are points of light and darkness, and that is all the eye tells you."
+    },
+    {
+     "at": 0.13,
+     "show": 0.225,
+     "text": "الأضواء الكثيرة تجذبك. لكن تحتها بيوت وأسلاك وناس، فتنعطف مبتعداً عنها.",
+     "text_en": "The many lights attract you. But under them are houses, wires and people, so you turn away from them."
+    },
+    {
+     "at": 0.27,
+     "show": 0.365,
+     "text": "صف مستقيم من الأضواء يشبه مدرجاً. الخريطة تقول: طريق عليه أعمدة وأسلاك.",
+     "text_en": "A straight row of lights looks like a runway. The chart says: a road with poles and wires."
+    },
+    {
+     "at": 0.41,
+     "show": 0.505,
+     "text": "سواد فيه نقاط قليلة. ليس حقلاً خالياً، بل بحيرة تنعكس فيها النجوم.",
+     "text_en": "A dark place with a few points. It is not an empty field but a lake in which the stars are reflected."
+    },
+    {
+     "at": 0.55,
+     "show": 0.645,
+     "text": "هذا السواد تعرفه: حقول رأيتها نهاراً، وقربها طريق يصل منه العون. وستهبط فيها مواجهاً للريح.",
+     "text_en": "This dark place you know: fields that you saw by day, with a road nearby from which help can come. You will land there into the wind."
+    },
+    {
+     "at": 0.69,
+     "show": 0.74,
+     "text": "تجرّب ضوء الهبوط وأنت عالٍ: يعمل، لكن شعاعه لا يبلغ الأرض بعد.",
+     "text_en": "You try the landing light while you are high: it works, but its beam does not reach the ground yet."
+    },
+    {
+     "at": 0.79,
+     "show": 0.88,
+     "text": "تشعله مبكراً قبل الأرض. تظهر الأرض وما عليها، والقلابات نازلة، فتلمس في وضع الهبوط المعتاد بأبطأ سرعة.",
+     "text_en": "You turn it on early, before the ground. The ground appears with what stands on it, the flaps are down, and you touch in the normal landing attitude at the slowest speed."
+    },
+    {
+     "at": 0.945,
+     "text": "توقفت الطائرة. تطفئ ما بقي من المفاتيح، وآخرها هنا المفتاح الرئيسي، وتخرجون بسرعة.",
+     "text_en": "The airplane has stopped. You turn off the switches that are still on, here the master switch last, and you all get out quickly."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ضوء الهبوط: يُجرَّب عالياً ويُستعمل منخفضاً",
+   "heading_en": "The landing light: tried high, used low",
+   "text": "من ارتفاع كبير لا يبلغ شعاع الضوء الأرض. فلا تنتظر منه أن يختار لك الحقل. جرّبه وأنت عالٍ لتعرف أنه يعمل، ثم أشعله قبل الأرض بوقت كافٍ. وفي الضباب أو الدخان قد يرتد إلى عينيك.\n\nوإذا لم يعمل ولم ترَ شيئاً، فلا تبحث عن الأرض بدفع الأنف، ولا تسحبه كثيراً فتنهار. ثبّت وضع الهبوط المستوي والسرعة البطيئة حتى تلمس.",
+   "text_en": "From a great height the beam of the light does not reach the ground. So do not expect it to choose the field for you. Try it while you are high to know that it works, then turn it on in good time before the ground. In fog or smoke it may be thrown back into your eyes.\n\nIf it does not work and you see nothing, do not search for the ground by pushing the nose down, and do not pull it so far up that you stall. Hold the level landing attitude and the slow speed until you touch."
+  },
+  {
+   "type": "text",
+   "heading": "على السيسنا 172S: الكهرباء هي ضوؤك",
+   "heading_en": "On the Cessna 172S: electricity is your light",
+   "text": "المولد يديره المحرك بحزام. فإذا وقفت المروحة بقيت البطارية الرئيسية وحدها، ومنها يعمل ضوء الهبوط، ومحرك القلابات الكهربائي. والبطارية الاحتياطية لا تعوّضها، فهي تغذي الناقل الأساسي فقط.\n\nلذلك تجعل قائمة الطراز إطفاء المفتاح الرئيسي (Master switch) مشروطاً: حين يُضمن الهبوط، لا قبله. إطفاؤه مبكراً في النهار يحرمك القلابات. وفي الليل يحرمك الضوء أيضاً، في اللحظة التي تحتاجه فيها. وكتاب FAA يضع إطفاء المفاتيح كلها بعد الهبوط. ناقش مع مدربك متى يُطفأ ليلاً في طائرتك.\n\nوسرعة الاقتراب والقلابات نازلة {{fact:speed.emergency_landing_flaps}}، كما في النهار.",
+   "text_en": "The engine drives the alternator with a belt. If the propeller stops, only the main battery is left, and from it work the landing light and the electric flap motor. The standby battery does not replace it, for it feeds only the essential bus.\n\nThat is why the checklist of the model makes turning off the master switch conditional: when the landing is assured, not before. Turning it off too early by day takes the flaps from you. At night it takes the light too, at the moment when you need it. The FAA book puts turning off all the switches after the landing. Discuss with your instructor when it is turned off at night in your airplane.\n\nThe approach speed with the flaps down is {{fact:speed.emergency_landing_flaps}}, as by day."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: ضوءا الهبوط والدرج في الجناح الأيسر، والقلابات، والبطارية الرئيسية",
+   "label_en": "On the model: the landing and taxi lights in the left wing, the flaps and the main battery",
+   "parts": [
+    "landing_taxi_lights",
+    "wing_flaps",
+    "battery"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: شريط السرعة، ومفاتيح الأضواء، والمفتاح الرئيسي، وذراع القلابات، وشاشة MFD لصفحة المطارات الأقرب",
+   "label_en": "In the cockpit: the airspeed tape, the light switches, the master switch, the flap lever, and the MFD for the nearest airports page",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "electrical_switches",
+    "master_switch",
+    "flap_lever_indicator",
+    "mfd"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "يبدأ الحل قبل الإقلاع",
+   "title_en": "The answer begins before takeoff",
+   "text": "خطط طريقك الليلي قريباً من المطارات، وطِر أعلى مما تطير نهاراً: الارتفاع يزيد ما تستطيع بلوغه. وتجنّب عبور ماء واسع بمحرك واحد ليلاً. وخذ مصباحاً يدوياً يعمل. وتدرّب على فقد المحرك مع مدرب فقط.",
+   "text_en": "Plan your night route close to airports, and fly higher than you do by day: height increases what you can reach. Avoid crossing wide water with one engine at night. Take a flashlight that works. And practise the loss of the engine only with an instructor."
+  },
+  {
+   "type": "check",
+   "q_ar": "سكت المحرك ليلاً. عن يسارك مدينة مضيئة، وعن يمينك سواد لا تعرف ما هو، وأمامك سواد تعرف أنه حقول واسعة قرب طريق. ولا مطار في مدى انزلاقك. إلى أين، ولماذا؟",
+   "q_en": "The engine goes quiet at night. On your left is a lighted city, on your right a darkness that you do not know, and ahead a darkness that you know to be wide fields near a road. No airport is within your glide range. Where to, and why?",
+   "a_ar": "إلى الأمام. المدينة فيها ناس وأسلاك ومبانٍ. والسواد المجهول قد يكون ماء أو تلاً. أما الحقول فتعرف أرضها، وعندها طريق يصل منه العون.",
+   "a_en": "Ahead. The city has people, wires and buildings. The unknown darkness may be water or a hill. But the fields are ground that you know, and there is a road from which help can come."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• الطيران نحو الضوء لأنه مريح للعين.\n• اختيار أي سواد من غير معرفة ما تحته.\n• ترك مؤشر الموقف وشريط السرعة، والبحث الطويل في الظلام خارج الزجاج.\n• تغيير التردد وأنت تكلم مراقباً يعرف مكانك.\n• إطفاء المفتاح الرئيسي مبكراً، فتضيع القلابات والضوء معاً.",
+   "text_en": "• Flying toward the light because it comforts the eye.\n• Choosing any dark place without knowing what is under it.\n• Leaving the attitude indicator and the airspeed tape for a long search in the dark outside.\n• Changing the frequency while you are talking to a controller who knows where you are.\n• Turning off the master switch too early, so that the flaps and the light are lost together."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الظلام لا يغيّر انزلاق الطائرة، بل يخفي الأرض. خذ السرعة، واطلب مطاراً، فإن لم تبلغه فسواد تعرفه قرب طريق وفي وجه الريح. لا تصدّق صفوف الأضواء ولا السواد المجهول ولا شعورك بالارتفاع. جرّب ضوء الهبوط عالياً، وأشعله منخفضاً، واحفظ له الكهرباء حتى يُضمن الهبوط.",
+   "text_en": "The dark does not change the glide of the airplane; it hides the ground. Take the speed, look for an airport, and if you cannot reach one, a dark place that you know, near a road and into the wind. Do not believe rows of lights, unknown darkness or your feeling of height. Try the landing light high, turn it on low, and keep the electricity for it until the landing is assured."
+  }
+ ],
+ "key_terms": [
+  "best_glide_speed",
+  "forced_landing",
+  "glide_range",
+  "nearest_airport",
+  "airport_beacon",
+  "emergency_frequency",
+  "squawk_code",
+  "landing_light",
+  "false_horizon",
+  "black_hole_approach",
+  "master_switch",
+  "standby_battery"
+ ],
+ "facts_used": [
+  "speed.best_glide",
+  "com.emergency_vhf",
+  "xpdr.emergency_code",
+  "speed.emergency_landing_flaps"
+ ],
+ "parts": [
+  "landing_taxi_lights",
+  "wing_flaps",
+  "battery"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "electrical_switches",
+  "master_switch",
+  "flap_lever_indicator",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "توقف المحرك ليلاً ولا مطار في مدى انزلاقك. أي مكان تفضّل؟",
+   "q_en": "The engine has stopped at night and no airport is within your glide range. Which place do you prefer?",
+   "choices_ar": [
+    "حي مضاء، لأنك ترى أرضه",
+    "أي بقعة سوداء، فالسواد يعني أنها خالية",
+    "جزء مظلم من أرض تعرف أنها حقول، قرب طريق",
+    "صف أضواء مستقيم يشبه مدرجاً"
+   ],
+   "choices_en": [
+    "A lighted district, because you see its ground",
+    "Any black patch, since darkness means that it is empty",
+    "A dark part of ground that you know to be fields, near a road",
+    "A straight row of lights that looks like a runway"
+   ],
+   "answer": 2,
+   "explain_ar": "الشرط أن تكون الأرض معروفة ومناسبة. الضوء يعني غالباً مباني وأسلاكاً، والسواد المجهول قد يكون ماء أو تلاً.",
+   "explain_en": "The condition is that the ground is known and suitable. Light usually means buildings and wires, and unknown darkness may be water or a hill."
+  },
+  {
+   "q_ar": "لماذا تجرّب ضوء الهبوط وأنت ما زلت عالياً؟",
+   "q_en": "Why do you try the landing light while you are still high?",
+   "choices_ar": [
+    "لتعرف أنه يعمل، قبل أن تعتمد عليه قرب الأرض",
+    "ليضيء لك الحقل من فوق فتختاره",
+    "ليعود المحرك إلى العمل",
+    "لتوفير البطارية"
+   ],
+   "choices_en": [
+    "To know that it works before you rely on it near the ground",
+    "So that it lights the field from above and you choose it",
+    "So that the engine starts again",
+    "To save the battery"
+   ],
+   "answer": 0,
+   "explain_ar": "من ارتفاع كبير لا يبلغ الشعاع الأرض. التجربة تخبرك فقط بما ستملكه لاحقاً.",
+   "explain_en": "From a great height the beam does not reach the ground. The trial only tells you what you will have later."
+  },
+  {
+   "q_ar": "متى يُطفأ المفتاح الرئيسي في قائمة 172S للهبوط الاضطراري بلا محرك؟",
+   "q_en": "When is the master switch turned off in the 172S checklist for a forced landing without the engine?",
+   "choices_ar": [
+    "فور توقف المحرك",
+    "عند اختيار الحقل",
+    "لا يُطفأ أبداً",
+    "حين يُضمن الهبوط"
+   ],
+   "choices_en": [
+    "As soon as the engine stops",
+    "When the field is chosen",
+    "It is never turned off",
+    "When the landing is assured"
+   ],
+   "answer": 3,
+   "explain_ar": "هو يوصل البطارية التي يعمل منها ضوء الهبوط والقلابات. إطفاؤه مبكراً يحرمك منهما.",
+   "explain_en": "It connects the battery from which the landing light and the flaps work. Turning it off early takes both from you."
+  },
+  {
+   "q_ar": "كنت تكلم المراقب حين سكت المحرك. على أي تردد تعلن حالتك؟",
+   "q_en": "You were talking to the controller when the engine went quiet. On which frequency do you report your emergency?",
+   "choices_ar": [
+    "تنتقل فوراً إلى تردد آخر",
+    "على التردد نفسه، ولا تغيّره حتى يُطلب منك",
+    "لا تعلن شيئاً حتى تهبط",
+    "على تردد المطار الذي أقلعت منه"
+   ],
+   "choices_en": [
+    "You change at once to another frequency",
+    "On the same frequency, and you do not change it until you are told to",
+    "You report nothing until you have landed",
+    "On the frequency of the airport you took off from"
+   ],
+   "answer": 1,
+   "explain_ar": "هو يسمعك الآن ويعرف مكانك. تردد الطوارئ لمن لا يكلم أحداً.",
+   "explain_en": "He hears you now and knows where you are. The emergency frequency is for the one who is talking to nobody."
+  },
+  {
+   "q_ar": "ضوء الهبوط لا يعمل، ولا ترى الأرض. ماذا تفعل في آخر النزول؟",
+   "q_en": "The landing light does not work and you cannot see the ground. What do you do at the end of the descent?",
+   "choices_ar": [
+    "تدفع الأنف لتصل إلى الأرض أسرع",
+    "تسحب المقود إلى آخره لتبطئ",
+    "تثبّت وضع الهبوط المستوي والسرعة البطيئة حتى تلمس",
+    "تزيد السرعة احتياطاً"
+   ],
+   "choices_en": [
+    "You push the nose down to reach the ground sooner",
+    "You pull the control wheel all the way to slow down",
+    "You hold the level landing attitude and the slow speed until you touch",
+    "You add speed to be safe"
+   ],
+   "answer": 2,
+   "explain_ar": "لا تعرف متى تصل الأرض، فتجعل الطائرة مستعدة للمسها في كل لحظة.",
+   "explain_en": "You do not know when the ground will come, so you keep the airplane ready to touch it at any moment."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Night Emergencies, p. 11-13; Night Illusions, pp. 11-4 to 11-5; Orientation and Navigation, p. 11-9; Approaches and Landings, p. 11-10; Pilot Equipment, p. 11-5"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation XI, Task A, Night Operations; Area of Operation IX, Task B, Emergency Approach and Landing"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Engine Failure During Flight, pp. 3-6 to 3-7; Emergency Landing Without Engine Power, p. 3-7; Forced Landings, p. 3-24; Electrical Power Supply System Malfunctions, p. 3-35; Section 7, Electrical System, pp. 7-43 to 7-44; Exterior Lighting, p. 7-54 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Airspeeds for Emergency Operation, p. 3-3; Emergency Landing Without Engine Power, p. 3-5 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "متى يُطفأ المفتاح الرئيسي ليلاً: حين يُضمن الهبوط (قائمة 172S ص 3-7) أم بعد الهبوط مع بقية المفاتيح (AFH ص 11-13).",
+   "reason": "المصدران لا يتطابقان في اللحظة. الدرس يذكر الاثنين ويحيل إلى المدرب. ينتظر مراجعة مدرب."
+  },
+  {
+   "claim_ar": "لا تسحب الأنف كثيراً فتنهار، ولا تدفعه بحثاً عن الأرض، حين لا يعمل ضوء الهبوط.",
+   "reason": "يقول AFH ص 11-13 أن تُحفظ الطائرة في وضع هبوط مستوٍ حتى الملامسة. السبب المكتوب هنا شرح من عندنا متسق معه. ينتظر مراجعة مدرب."
+  },
+  {
+   "claim_ar": "الطيران ليلاً أعلى مما في النهار وقرب المطارات.",
+   "reason": "نصيحة تخطيط سبق ذكرها في الدرس P093. السبب (زيادة ما يُبلغ بالانزلاق) من مخطط الانزلاق، لا من نص في صفحة الطوارئ الليلية."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

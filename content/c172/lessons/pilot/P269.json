@@ -1,0 +1,342 @@
+{
+ "id": "P269",
+ "track": "pilot",
+ "section": 1,
+ "module": "P28",
+ "order": 269,
+ "title_ar": "ادخل المدرج وانتظر",
+ "title_en": "Line up and wait",
+ "acs": [
+  "II.D",
+  "III.A"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يفرّق بين ما تأذن به Line up and wait وما تأذن به Cleared for takeoff.",
+  "أن يرتب أفعاله من خط الانتظار حتى الوقوف على المدرج، ومنها الأضواء.",
+  "أن يشرح لماذا يعتمد على أذنه وهو مصطف، وماذا يسمع.",
+  "أن يعرف متى ينادي البرج إن طال الصمت، وماذا يقول."
+ ],
+ "objectives_en": [
+  "Tell apart what Line up and wait permits and what Cleared for takeoff permits.",
+  "Put his actions in order from the hold line to standing on the runway, including the lights.",
+  "Explain why he relies on his ear when he is lined up, and what he listens for.",
+  "Know when to call the tower if the silence is long, and what to say."
+ ],
+ "summary_ar": "Line up and wait تأذن لك بالدخول والوقوف، لا بالإقلاع. ماذا تفعل من خط الانتظار حتى التصريح، ولماذا يكون الخطر خلف ذيل 172S، وماذا تقول إن طال الصمت.",
+ "summary_en": "Line up and wait permits you to enter and stop, not to take off. What you do from the hold line until the clearance, why the danger is behind the tail of the 172S, and what to say if the silence is long.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "يقول البرج: Line up and wait. تدخل وتصطف، وأمامك مدرج طويل خالٍ، ويدك على الخانق. كل شيء حولك يقول: أقلع. إلا البرج، فهو لم يقلها.\n\nراجعت FAA حوادث من هذا النوع، فوجدت أن عدداً كبيراً من الطيارين أعادوا قراءة العبارة صحيحة، ثم أقلعوا بلا تصريح. الدرس P066 عرّفك بالعبارة. وهنا نعيش هذه الدقيقة من أولها إلى آخرها: ماذا تفعل، وإلى ماذا تنظر، ومتى تتكلم.",
+   "text_en": "The tower says: Line up and wait. You enter and line up. A long empty runway is in front of you and your hand is on the throttle. Everything around you says: take off. Except the tower, which has not said it.\n\nThe FAA reviewed events of this kind and found that a large number of pilots read the phrase back correctly and then took off without a clearance. Lesson P066 introduced the phrase. Here we live through that minute from beginning to end: what you do, where you look, and when you speak."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "العبارات والترتيب هنا من كتب FAA، أي ممارسة الولايات المتحدة، ونستعملها مثالاً. راجع دليل معلومات الطيران (AIP) في بلدك.",
+   "text_en": "The phrases and the procedure here come from the FAA books, that is, the practice of the United States, and we use them as an example. Check your country's Aeronautical Information Publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "نصف إذن",
+   "heading_en": "Half a permission",
+   "text": "ادخل المدرج وانتظر (Line up and wait, LUAW) إذن بشيء واحد: أن تدخل المدرج الذي سمّاه لك، وتصطف على خطه باتجاه الإقلاع، وتقف. النصف الآخر عبارة مستقلة: Cleared for takeoff. وبين العبارتين أنت واقف.\n\nلماذا يقولها البرج إذن؟ لأن إقلاعك قريب، وشيء واحد لم ينته بعد: طائرة هبطت ولم تخرج، أو طائرة على مدرج يقطع مدرجك، أو دوامة تركتها طائرة كبيرة. فإذا انتظرت على المدرج بدل الخط، أقلعت حالما ينتهي السبب.\n\nوقد تجد في كتاب أمريكي قديم عبارة position and hold. هي التعليمة نفسها باسمها السابق.",
+   "text_en": "Line up and wait (LUAW) is permission for one thing: to enter the runway that he named, line up on its centerline in the takeoff direction, and stop. The other half is a separate phrase: Cleared for takeoff. Between the two phrases you are standing still.\n\nThen why does the tower say it? Because your takeoff is near and one thing has not finished yet: an airplane has landed and not left the runway, or one is on a runway that crosses yours, or a large aircraft has left its wake. If you wait on the runway instead of at the line, you take off as soon as the reason has ended.\n\nIn an old American book you may find the phrase position and hold. It is the same instruction under its earlier name."
+  },
+  {
+   "type": "steps",
+   "title": "من الخط إلى الوقوف على المدرج",
+   "title_en": "From the line to standing on the runway",
+   "items": [
+    "أنهِ قائمة ما قبل الإقلاع وأنت ما زلت قبل خط الانتظار.",
+    "أعد القراءة: رقم المدرج، والعبارة نفسها، ونداء طائرتك.",
+    "انظر إلى الاقتراب النهائي، ثم إلى طول المدرج كله، ثم إلى المدرج المتقاطع. افعل ذلك ولو جاءك الإذن.",
+    "أشعل الأضواء الخارجية كلها إلا ضوء الهبوط.",
+    "اصطف وقف، والخانق على الخمول وقدماك على الفرامل. قارن الاتجاه على الـHSI برقم المدرج."
+   ],
+   "items_en": [
+    "Finish the before-takeoff checklist while you are still behind the hold line.",
+    "Read back: the runway number, the phrase itself, and your call sign.",
+    "Look at the final approach, then along the whole runway, then at the intersecting runway. Do this even though you have the permission.",
+    "Turn on all the exterior lights except the landing light.",
+    "Line up and stop, with the throttle at idle and your feet on the brakes. Compare the heading on the HSI with the runway number."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الخطر خلف ذيلك",
+   "heading_en": "The danger is behind your tail",
+   "text": "وأنت مصطف في 172S يقع الاقتراب النهائي وراء ذيلك. لا تراه وأنت تنظر أمامك، والزجاج الخلفي بعيد عن عينيك. فاجعل أذنك تنوب عن عينك: اسمع ما يقوله البرج لغيرك، لا لك وحدك.\n\nمن هبط الآن؟ من على الاقتراب النهائي؟ هل على التردد نداء يشبه نداءك؟ وفي هذا الإجراء يخبرك البرج بأقرب طائرة قادمة إلى مدرجك نفسه، فاحفظ مكانها.\n\nأما عيناك فعلى السبب أمامك. حين تراه انتهى، توقّع التصريح قريباً، ولا تتحرك قبله. وكن أشد انتباهاً ليلاً، وفي الرؤية الضعيفة، وحين تتقاطع المدارج.",
+   "text_en": "When you are lined up in a 172S, the final approach is behind your tail. You do not see it while you look ahead, and the rear window is far from your eyes. So let your ear work for your eye: listen to what the tower says to others, not only to you.\n\nWho has just landed? Who is on final approach? Is there a call sign on the frequency that sounds like yours? In this procedure the tower tells you about the closest airplane that is arriving at your own runway, so remember where it is.\n\nYour eyes are on the reason ahead of you. When you see that it has ended, expect the clearance soon, and do not move before it. Be more alert at night, in poor visibility, and when runways intersect."
+  },
+  {
+   "type": "text",
+   "heading": "وإن لم تسمع شيئاً؟",
+   "heading_en": "And if you hear nothing?",
+   "text": "الصمت ليس تصريحاً. وهو ليس أماناً أيضاً: ربما انشغل المراقب عنك، وطائرة أخرى تقترب من المدرج الذي تقف عليه.\n\nابدأ العدّ من لحظة العبارة. يقول PHAK: إن لم يأتك التصريح خلال {{fact:phak.luaw_call_after}} فاتصل بالبرج فوراً. ويذكر AIM أن الحوادث التي حللتها FAA لطائرات تنتظر على المدرج وقعت بعد {{fact:aim.luaw_event_after}} أو أكثر من العبارة. فالسؤال المبكر يأتي قبل الخطر.\n\nوالنداء قصير: من أنت، وأنك واقف في مكانك، وأي مدرج.\n\nCessna Zero One Two Alfa, holding in position, runway zero niner.\n\nيذكّر المراقب بك، ويسمعه أيضاً كل من هو على تردد البرج، ومنهم من يقترب للهبوط. هذا كله حين لا يذكر لك البرج تأخيراً. فإن قال من البداية إنك ستنتظر، فأنت تعرف لماذا سكت، لكن ابقَ مستمعاً.",
+   "text_en": "Silence is not a clearance. It is not safety either: the controller may have been busy with something else while another airplane approaches the runway that you are standing on.\n\nStart counting from the moment of the phrase. PHAK says: if the clearance does not come within {{fact:phak.luaw_call_after}}, contact the tower immediately. The AIM notes that the events that the FAA analyzed, with aircraft waiting on the runway, happened {{fact:aim.luaw_event_after}} or more after the phrase. So an early question comes before the danger.\n\nThe call is short: who you are, that you are holding in position, and which runway.\n\nCessna Zero One Two Alfa, holding in position, runway zero niner.\n\nIt reminds the controller of you, and everyone on the tower frequency hears it too, including anyone who is approaching to land. All this is for when the tower has not mentioned a delay. If it told you from the start that you would wait, you know why it is silent, but keep listening."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "minute_on_runway",
+   "caption": "الدقيقة بين العبارتين، من فوق وفي الليل (الزمن والمسافات مضغوطة)",
+   "caption_en": "The minute between the two phrases, from above and at night (time and distances are squeezed)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "أعدت القراءة ثم دخلت. كل الأضواء مشتعلة إلا LAND، فهو ينتظر التصريح معك.",
+     "text_en": "You read back, then entered. All the lights are on except LAND, which waits for the clearance with you."
+    },
+    {
+     "at": 0.17,
+     "show": 0.32,
+     "text": "اصطففت ووقفت، وبدأ العدّ. السبب أمامك: طائرة على المدرج المتقاطع تمر عبر مدرجك.",
+     "text_en": "You lined up and stopped, and the count began. The reason is ahead of you: an aircraft on the crossing runway passes over yours."
+    },
+    {
+     "at": 0.44,
+     "show": 0.58,
+     "text": "عبرت، ولا أحد يتكلم. المدرج أمامك خالٍ. والخطر خلف ذيلك، ولا تراه وأنت تنظر أمامك.",
+     "text_en": "It has crossed, and nobody speaks. The runway ahead is empty. The danger is behind your tail, and you do not see it while you look ahead."
+    },
+    {
+     "at": 0.61,
+     "show": 0.76,
+     "text": "طال الصمت فناديت. تذكّرك البرج، وطلب من الطائرة القادمة إعادة المحاولة.",
+     "text_en": "The silence was long, so you called. The tower remembered you and sent the arriving aircraft around."
+    },
+    {
+     "at": 0.88,
+     "text": "الآن جاءت العبارة الأخرى. أعدت قراءتها، وأشعلت LAND، وأضفت القدرة، وبدأ الإقلاع.",
+     "text_en": "Now the other phrase has come. You read it back, turned on LAND, added power, and the takeoff began."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حين يأتي التصريح",
+   "heading_en": "When the clearance comes",
+   "text": "اسمع ثلاثة أشياء: نداءك أنت، ورقم مدرجك، وعبارة Cleared for takeoff. إن نقص واحد أو شككت فيه فاسأل. المراقب يفضّل سؤالاً على إقلاع بتصريح غيرك.\n\nثم أعد القراءة، وأشعل ضوء الهبوط، وأضف القدرة. لاحظ مكان ضوء الهبوط في الترتيب: بقي مطفأً ما دمت تنتظر، وأشعلته حين صُرّح لك.\n\nواقلب الصورة: أنت القادم للهبوط، وسمعت Continue, traffic holding in position. لا تهبط على مدرج عليه طائرة، ولو جاءك تصريح الهبوط. اسأل عنها، وكن جاهزاً لإعادة المحاولة (Go-around) كما في الدرس P084.",
+   "text_en": "Listen for three things: your own call sign, the number of your runway, and the phrase Cleared for takeoff. If one is missing or in doubt, ask. The controller prefers a question to a takeoff on another airplane's clearance.\n\nThen read back, turn on the landing light, and add power. Notice the place of the landing light in the order: it stayed off as long as you were waiting, and you turned it on when you were cleared.\n\nNow turn the picture around: you are the one arriving, and you hear Continue, traffic holding in position. Do not land on a runway with an airplane on it, even if you have a landing clearance. Ask about it, and be ready for a go-around, as in lesson P084."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: صف مفاتيح الأضواء، ودائرة الـHSI التي تقارنها برقم المدرج، وزر الإرسال، والمؤقت الذي يفتحه المفتاح TMR/REF أسفل شاشة الطيران الرئيسية",
+   "label_en": "Show in the cockpit: the row of light switches, the HSI that you compare with the runway number, the transmit button, and the timer, which opens with the TMR/REF softkey at the bottom of the primary flight display",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches",
+    "hsi",
+    "mic_switch",
+    "pfd_softkeys"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأضواء التي تجعلك مرئياً وأنت تنتظر، وضوء الهبوط الذي يبقى مطفأً حتى التصريح، والزجاج الخلفي",
+   "label_en": "Show on the airplane: the lights that make you visible while you wait, the landing light that stays off until the clearance, and the rear window",
+   "parts": [
+    "strobe_lights",
+    "navigation_lights",
+    "beacon_light",
+    "landing_taxi_lights",
+    "rear_window"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إن لم تكن جاهزاً فلا تدخل",
+   "title_en": "If you are not ready, do not enter",
+   "text": "العبارة معناها أن إقلاعك قريب. إن بقي في قائمتك سطر، أو احتجت إلى لحظة، فقل Unable مع السبب (الدرس P268) وابقَ قبل الخط. المدرج أسوأ مكان لإكمال قائمة.",
+   "text_en": "The phrase means that your takeoff is near. If a line of your checklist is left, or you need a moment, say Unable with the reason (lesson P268) and stay behind the line. The runway is the worst place to finish a checklist."
+  },
+  {
+   "type": "check",
+   "q_ar": "اصطففت، وكانت طائرة على المدرج المتقاطع تمر أمامك. الآن عبرت، والمدرج خالٍ، والبرج ساكت. ماذا تفعل؟",
+   "q_en": "You are lined up, and an airplane on the intersecting runway was passing ahead of you. Now it has gone, the runway is empty, and the tower is silent. What do you do?",
+   "a_ar": "أبقى واقفاً وأتوقع التصريح. إن لم يأتِ قريباً ناديت: holding in position، مع نداء طائرتي ورقم المدرج. انتهاء السبب ليس تصريحاً.",
+   "a_en": "I stay where I am and expect the clearance. If it does not come soon, I call: holding in position, with my call sign and the runway number. The end of the reason is not a clearance."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تعيد القراءة صحيحة ثم تضيف القدرة من العادة.\n• أن تقلع لأن السبب انتهى، لا لأن البرج صرّح لك.\n• أن تنتظر طويلاً وتسكت كي لا تزعج البرج.\n• أن تنفذ تصريحاً لنداء يشبه نداءك.\n• أن تشعل ضوء الهبوط عند الدخول، فلا يبقى علامة على التصريح.",
+   "text_en": "• Reading back correctly and then adding power out of habit.\n• Taking off because the reason has ended, not because the tower cleared you.\n• Waiting for a long time in silence so as not to disturb the tower.\n• Acting on a clearance for a call sign that sounds like yours.\n• Turning on the landing light when you enter, so that it no longer marks the clearance."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "Line up and wait إذن بالدخول والوقوف، لا بالإقلاع. انظر قبل أن تدخل، وأشعل الأضواء كلها إلا ضوء الهبوط، واسمع ما يقال لغيرك لأن الخطر خلفك. وإن طال الصمت فتكلم. ولا تتحرك إلا بثلاثة أشياء معاً: نداؤك، ومدرجك، وCleared for takeoff.",
+   "text_en": "Line up and wait is permission to enter and stop, not to take off. Look before you enter, turn on all the lights except the landing light, and listen to what is said to others, because the danger is behind you. If the silence is long, speak. And move only with three things together: your call sign, your runway, and Cleared for takeoff."
+  }
+ ],
+ "key_terms": [
+  "line_up_and_wait",
+  "hold_short_instruction",
+  "final_approach",
+  "control_tower",
+  "readback",
+  "anticollision_lights",
+  "landing_light",
+  "go_around",
+  "runway_incursion"
+ ],
+ "facts_used": [
+  "phak.luaw_call_after",
+  "aim.luaw_event_after"
+ ],
+ "parts": [
+  "strobe_lights",
+  "navigation_lights",
+  "beacon_light",
+  "landing_taxi_lights",
+  "rear_window"
+ ],
+ "cockpit": [
+  "electrical_switches",
+  "hsi",
+  "mic_switch",
+  "pfd_softkeys"
+ ],
+ "quiz": [
+  {
+   "q_ar": "سمعت: Runway zero niner, line up and wait. ماذا يحق لك؟",
+   "q_en": "You hear: Runway zero niner, line up and wait. What may you do?",
+   "choices_ar": [
+    "أن تدخل وتقلع إن كان المدرج خالياً",
+    "أن تدخل المدرج وتصطف عليه وتقف",
+    "أن تبقى قبل الخط حتى يناديك ثانية",
+    "أن تعبر المدرج إلى الجهة الأخرى"
+   ],
+   "choices_en": [
+    "Enter and take off if the runway is clear",
+    "Enter the runway, line up on it and stop",
+    "Stay behind the line until he calls you again",
+    "Cross the runway to the other side"
+   ],
+   "answer": 1,
+   "explain_ar": "إذن بالدخول والاصطفاف فقط. الإقلاع يحتاج إلى عبارة أخرى.",
+   "explain_en": "Permission to enter and line up only. The takeoff needs another phrase."
+  },
+  {
+   "q_ar": "أي ضوء يبقى مطفأً وأنت تنتظر على المدرج؟",
+   "q_en": "Which light stays off while you wait on the runway?",
+   "choices_ar": [
+    "الوميض على طرفي الجناح",
+    "المنارة",
+    "أضواء الملاحة",
+    "ضوء الهبوط"
+   ],
+   "choices_en": [
+    "The strobes on the wing tips",
+    "The beacon",
+    "The navigation lights",
+    "The landing light"
+   ],
+   "answer": 3,
+   "explain_ar": "يُشعل حين يأتي تصريح الإقلاع. والباقي مشتعل كي تُرى.",
+   "explain_en": "It is turned on when the takeoff clearance comes. The others are on so that you are seen."
+  },
+  {
+   "q_ar": "مرّ وقت طويل على وقوفك على المدرج، ولم تسمع تصريحاً ولا سبباً للتأخير. ماذا تفعل؟",
+   "q_en": "You have been standing on the runway for a long time, and you have heard neither a clearance nor a reason for the delay. What do you do?",
+   "choices_ar": [
+    "أنادي البرج: holding in position، مع نداء طائرتي ورقم المدرج",
+    "أقلع لأن المدرج خالٍ",
+    "أبقى ساكتاً حتى يتذكرني",
+    "أستدير على المدرج وأخرج من حيث دخلت"
+   ],
+   "choices_en": [
+    "Call the tower: holding in position, with my call sign and the runway number",
+    "Take off because the runway is empty",
+    "Stay silent until he remembers me",
+    "Turn around on the runway and leave the way I came in"
+   ],
+   "answer": 0,
+   "explain_ar": "النداء يذكّر المراقب بك، وتسمعه الطائرة القادمة إن كانت على التردد نفسه.",
+   "explain_en": "The call reminds the controller of you, and an arriving airplane hears it if it is on the same frequency."
+  },
+  {
+   "q_ar": "لماذا تستمع إلى ما يقوله البرج للطائرات الأخرى وأنت مصطف؟",
+   "q_en": "Why do you listen to what the tower says to other airplanes while you are lined up?",
+   "choices_ar": [
+    "كي تتعلم العبارات",
+    "كي ترد بدلاً منها",
+    "لأن الاقتراب النهائي خلفك ولا تراه وأنت تنظر أمامك",
+    "لأن البرج لا يكلمك مباشرة"
+   ],
+   "choices_en": [
+    "To learn the phrases",
+    "To answer for them",
+    "Because the final approach is behind you and you do not see it while you look ahead",
+    "Because the tower does not speak to you directly"
+   ],
+   "answer": 2,
+   "explain_ar": "أذنك هنا تنوب عن عينك: منها تعرف من يقترب خلفك.",
+   "explain_en": "Your ear works for your eye here: from it you know who is approaching behind you."
+  },
+  {
+   "q_ar": "أنت القادم للهبوط ومعك تصريح هبوط، وترى طائرة واقفة على المدرج. ماذا تفعل؟",
+   "q_en": "You are arriving with a landing clearance, and you see an airplane standing on the runway. What do you do?",
+   "choices_ar": [
+    "أهبط بعدها لأن المدرج طويل",
+    "أهبط لأن معي تصريحاً",
+    "أسأل البرج عنها، ولا أهبط ما دامت عليه، وأعيد المحاولة إن لزم",
+    "أومض ضوء الهبوط كي تتحرك"
+   ],
+   "choices_en": [
+    "Land beyond it because the runway is long",
+    "Land because I have a clearance",
+    "Ask the tower about it, do not land while it is there, and go around if needed",
+    "Flash the landing light so that it moves"
+   ],
+   "answer": 2,
+   "explain_ar": "لا هبوط على مدرج مشغول، ولو جاء التصريح.",
+   "explain_en": "No landing on an occupied runway, even with a clearance."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "5-2-5, Line Up and Wait (LUAW), pp. 5-2-2 to 5-2-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-24g, Use of Aircraft Lights, p. 4-3-37; 4-3-18a, Taxiing, p. 4-3-30"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, ATC Instructions - Line Up and Wait (LUAW), pp. 14-34 to 14-35"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Before Takeoff, p. 4-18; Section 7, Exterior Lighting, p. 7-54; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المدة التي يتصل بعدها الطيار بالبرج وهو ينتظر على المدرج: {{fact:phak.luaw_call_after}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الحوادث التي حللتها FAA وقعت بعد {{fact:aim.luaw_event_after}} أو أكثر من العبارة",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

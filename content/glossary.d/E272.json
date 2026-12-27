@@ -1,0 +1,16 @@
+[
+ {
+  "id": "circuit_junction",
+  "en": "Junction (node)",
+  "ar": "نقطة الالتقاء",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المكان الذي يجتمع فيه طريقان أو أكثر في الدائرة (GEN p. 12-41)"
+ },
+ {
+  "id": "circuit_loop",
+  "en": "Circuit loop (closed path)",
+  "ar": "الحلقة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طريق مغلق في الدائرة تبدأ من نقطة وتعود إليها (GEN p. 12-36)"
+ }
+]

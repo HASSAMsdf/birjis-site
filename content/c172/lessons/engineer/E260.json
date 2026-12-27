@@ -1,0 +1,329 @@
+{
+ "id": "E260",
+ "track": "engineer",
+ "section": 1,
+ "module": "E29",
+ "order": 260,
+ "title_ar": "معدنان مختلفان: التآكل الغلفاني",
+ "title_en": "Dissimilar metals: galvanic corrosion",
+ "ata": [
+  "51"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يحدد أي المعدنين يُؤكل من مكانهما في السلسلة الغلفانية",
+  "أن يشرح مسار الإلكترونات والماء في خلية التآكل",
+  "أن يعلل أثر المساحة في سرعة التآكل",
+  "أن يختار طريقة تفصل برغياً فولاذياً عن لوح ألومنيوم"
+ ],
+ "objectives_en": [
+  "Tell which of two metals is eaten from their places in the galvanic series",
+  "Explain the path of the electrons and the water in a corrosion cell",
+  "Give the reason why the areas change the speed of the corrosion",
+  "Choose a way to separate a steel screw from an aluminum sheet"
+ ],
+ "summary_ar": "برغي فولاذ يخرج سليماً ولوح ألومنيوم حوله يصير مسحوقاً. تعرف من السلسلة الغلفانية أي المعدنين يُؤكل، ولماذا تموت القطعة الصغيرة أسرع، وكيف يقطع الطلاء الأساسي ومانع التسرب والكادميوم الطريق على خلية التآكل.",
+ "summary_en": "A steel screw comes out sound while the aluminum round it turns to powder. The galvanic series tells you which of the two metals is eaten; you see why the smaller piece goes faster, and how primer, sealant and cadmium cut the path of the corrosion cell.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "البرغي لامع، واللوح حوله مسحوق",
+   "heading_en": "The screw shines, the sheet round it is powder",
+   "text": "يفك فني برغياً فولاذياً من لوح ألومنيوم. يخرج البرغي سليماً، لكن الثقب اتسع وحوله مسحوق أبيض. الفولاذ لم يخسر شيئاً، والألومنيوم هو الذي دفع الثمن.\n\nعرّفك الدرس E033 على أشكال التآكل (Corrosion, ATA 51)، ومنها التآكل الغلفاني (Galvanic corrosion)، أي تآكل معدنين مختلفين متلامسين. هنا تتعلم أن تجيب عن ثلاثة أسئلة: أي المعدنين يُؤكل؟ وبأي سرعة؟ وكيف تمنعه؟\n\nوطائرتك مثال حاضر. يصف دليل المعلومات سيسنا 172S بأنها طائرة معدنية، قشرة جناحها ألومنيوم، وساقا عجلتيها الرئيسيتين أنبوبان من فولاذ نابضي.",
+   "text_en": "A technician takes a steel screw out of an aluminum sheet. The screw comes out sound, but the hole has grown and white powder lies round it. The steel has lost nothing. The aluminum has paid the price.\n\nLesson E033 showed you the forms of corrosion (ATA 51), among them galvanic corrosion, the corrosion of two different metals in contact. Here you learn to answer three questions. Which of the two metals is eaten? How fast? And how do you prevent it?\n\nYour aircraft is an example at hand. The information manual describes the Cessna 172S as a metal airplane with an aluminum wing skin and with two tubes of spring steel as its main gear legs."
+  },
+  {
+   "type": "text",
+   "heading": "بطارية صغيرة تحت قطرة ماء",
+   "heading_en": "A small battery under a drop of water",
+   "text": "يلزم هذا التآكل، غير المعدنين نفسيهما، شيئان معاً: تلامس كهربائي بين المعدنين، وسائل فوقهما يوصل الكهرباء. هذا السائل هو الكهرل (Electrolyte). الماء المالح كهرل جيد، ولهذا يشتد التآكل قرب البحر.\n\nعندها يعمل المكان مثل بطارية وُصل طرفاها. المعدن الأنشط يصير المصعد (Anode): تعبر إلكتروناته التلامس إلى المعدن الآخر، وتخرج ذراته إلى الماء، فيفقد مادته. والمعدن الآخر يصير المهبط (Cathode): يستقبل الإلكترونات ولا يُؤكل. وما خرج من الألومنيوم يصير مسحوقاً أبيض أو رمادياً، حجمه أكبر من المعدن الذي ذهب، فيرفع الطلاء فوقه.",
+   "text_en": "Besides the two metals themselves, this corrosion needs two things together: electrical contact between them, and a liquid over both that conducts electricity. That liquid is the electrolyte. Salt water is a good one, which is why corrosion is harder near the sea.\n\nThe place then works like a battery with its two ends joined. The more active metal becomes the anode: its electrons cross the contact to the other metal and its atoms leave into the water, so it loses its own material. The other metal becomes the cathode: it takes the electrons and is not eaten. What has left the aluminum turns into a white or grey powder. It takes up more room than the metal that has gone, so it lifts the paint above it."
+  },
+  {
+   "type": "text",
+   "heading": "من الذي يُؤكل؟",
+   "heading_en": "Which one is eaten?",
+   "text": "تُرتَّب المعادن في السلسلة الغلفانية (Galvanic series) من الأنشط إلى الأنبل. في أولها المغنيسيوم، ثم الزنك، ثم الألومنيوم والكادميوم متجاورين، ثم الفولاذ والحديد. وبعدها الرصاص والقصدير، ثم النحاس، ثم التيتانيوم، ثم الغرافيت والذهب.\n\nإذا تلامس معدنان، فالأقرب إلى أول القائمة هو الذي يُؤكل. وكلما ابتعد أحدهما عن الآخر اشتد الهجوم. لذلك يخسر الألومنيوم أمام الفولاذ، ويخسر أمام النحاس أكثر.\n\nومن هنا تفهم طلاء الكادميوم (Cadmium plating) على براغي الفولاذ. الكادميوم جار الألومنيوم في القائمة، فلا يعدّهما كتاب الصيانة العام زوجاً خطراً. وهو أنشط من الفولاذ، فإن انخدش أُكل قبله. أما إذا ذهب الطلاء كله، فقد عاد الفولاذ العاري يلامس الألومنيوم.",
+   "text_en": "The metals are set in order in the galvanic series, from the most active to the most noble. Magnesium comes first, then zinc, then aluminum and cadmium side by side, then steel and iron. After them come lead and tin, then copper, then titanium, then graphite and gold.\n\nWhen two metals touch, the one nearer the start of the list is the one that is eaten. The farther apart they stand, the harder the attack. So aluminum loses against steel, and loses more against copper.\n\nThis is how to understand the cadmium plating on steel screws. Cadmium is the neighbor of aluminum in the list, so the general maintenance handbook does not mark the two as a dangerous pair. It is also more active than steel, so where it is scratched it is eaten first. But once all the plating has gone, bare steel touches the aluminum again."
+  },
+  {
+   "type": "text",
+   "heading": "المساحة تقرر السرعة",
+   "heading_en": "The areas decide the speed",
+   "text": "لا يحدد المعدنان وحدهما سرعة التآكل. انظر أيضاً إلى مساحة كل منهما. إن كان المعدن الذي يُؤكل أصغر مساحة من الآخر، فالتآكل سريع وشديد. وإن كان أكبر، فهو بطيء وسطحي.\n\nوالسبب أن سطح المهبط المبلل كله يأخذ إلكترونات. فإن كان واسعاً، ودفعتها كلها قطعة صغيرة، ذهبت القطعة بسرعة. لهذا تكون برشامة ألومنيوم في لوح فولاذ أسوأ من برغي فولاذ في لوح ألومنيوم، والمعدنان هما نفسهما.",
+   "text_en": "The two metals alone do not set the speed of corrosion. Look at the area of each one too. If the metal that is eaten has a smaller area than the other, the corrosion is rapid and severe. If it has a larger area, the corrosion is slow and stays near the surface.\n\nThe reason is that the whole wet surface of the cathode takes electrons. If it is wide, and one small part has to pay for all of them, that part goes quickly. So an aluminum rivet in a steel sheet is worse than a steel screw in an aluminum sheet, though the two metals are the same."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "metal_pays",
+   "caption": "برغي فولاذي في قشرة ألومنيوم، مقطوعاً تحت الماء، ثم قاعدة المساحة، ثم الفصل بين المعدنين. الأبعاد والسرعة ليست حقيقية.",
+   "caption_en": "A steel screw in an aluminum skin, cut open under water, then the rule of the areas, then the two metals separated. Sizes and speed are not real.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "مقطع في قشرة ألومنيوم يمسكها برغي فولاذي. المعدنان متلامسان، وفوقهما ماء مالح.",
+     "text_en": "A cut through an aluminum skin held by a steel screw. The two metals touch, and salt water lies over both."
+    },
+    {
+     "at": 0.125,
+     "show": 0.24,
+     "text": "الألومنيوم هو الأنشط. إلكتروناته تعبر التلامس إلى البرغي، وذراته تخرج إلى الماء.",
+     "text_en": "The aluminum is the more active one. Its electrons cross the contact to the screw, and its atoms leave into the water."
+    },
+    {
+     "at": 0.31,
+     "show": 0.4,
+     "text": "بعد مدة: حفرة ومسحوق أبيض في الألومنيوم حول الرأس. والبرغي سليم.",
+     "text_en": "After a time: a pit and white powder in the aluminum round the head. The screw is untouched."
+    },
+    {
+     "at": 0.435,
+     "show": 0.585,
+     "text": "هنا العكس: برشامة ألومنيوم صغيرة في لوح فولاذ كبير. اللوح كله يأخذ منها، فتذهب بسرعة.",
+     "text_en": "Here it is the other way round: a small aluminum rivet in a large steel sheet. The whole sheet takes from it, so it goes quickly."
+    },
+    {
+     "at": 0.605,
+     "show": 0.715,
+     "text": "وفي الزمن نفسه برغي فولاذي صغير في لوح ألومنيوم كبير: الضرر بطيء وسطحي.",
+     "text_en": "In the same time, a small steel screw in a large aluminum sheet: the damage is slow and near the surface."
+    },
+    {
+     "at": 0.74,
+     "show": 0.97,
+     "text": "طلاء أساسي ومانع تسرب يفصلان المعدنين، وطلاء نهائي فوقهما. الماء موجود، والطريق مقطوع.",
+     "text_en": "Primer and sealant separate the two metals, with a topcoat over both. The water is there, but the path is cut."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أين يلتقيان في طائرتك؟",
+   "heading_en": "Where do they meet on your aircraft?",
+   "text": "في المفصلة أولاً. كثيراً ما يكون مسمارها من فولاذ وأذناها من ألومنيوم، وبينهما شق ضيق يمسك التراب والملح والماء. رأيت نتيجته في الدرس E158: مفصلة تتجمد.\n\nوعند كل برغي فولاذي في القشرة. الضرر يبدأ في جدار الثقب تحت الرأس، حيث لا تراه إلا إذا فككت البرغي.\n\nوعند شريط الربط (Bonding jumper) الذي يصل قطعتين كهربائياً. هنا التلامس مطلوب، فلا تستطيع أن تعزل المعدنين. لذلك يوصي كتاب هيكل الطائرة بأن يُختار الشريط بحيث يكون هو القطعة التي تُؤكل، لا الهيكل، لأن تبديله سهل. ثم تُطلى المنطقة حولها بسرعة بعد التركيب.",
+   "text_en": "First, in a hinge. Its pin is often steel and its lugs aluminum, with a narrow gap between them that holds dirt, salt and water. You saw the result in lesson E158: a hinge that seizes.\n\nNext, at every steel screw in the skin. The damage starts in the wall of the hole under the head, where you see it only if you take the screw out.\n\nAnd at a bonding jumper, which joins two parts electrically. Here the contact is wanted, so you cannot insulate the two metals. The airframe handbook therefore advises choosing the jumper so that it is the part that is eaten and not the structure, because it is easy to replace. The area round it is then painted soon after it is fitted."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: مسمار مفصلة الجنيح داخل عُقدها، وساق العجلة الفولاذية، وشريط تأريض المحرك، وقشرة الجناح",
+   "label_en": "Show on the aircraft: the aileron hinge pin inside its lugs, the steel gear leg, the engine ground strap and the wing skin",
+   "parts": [
+    "aileron_hinge_pin",
+    "aileron_hinge",
+    "main_gear_strut",
+    "ground_strap",
+    "wing_skin"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "حين تفك برغياً وتجد مسحوقاً أبيض",
+   "title_en": "When you take out a screw and find white powder",
+   "items": [
+    "انظر إلى المعدنين معاً: كم خسر جدار الثقب؟ وهل ما زال طلاء البرغي والحلقة سليماً؟",
+    "بدّل كل برغي أو حلقة تآكل طلاؤه. لا تعده إلى مكانه لأن السن ما زال جيداً.",
+    "أزل التآكل من الألومنيوم وقِس ما بقي حسب دليل الصيانة. ترتيب هذا العمل في الدرس E262.",
+    "أعد الفصل بين المعدنين بما يطلبه الدليل: طلاء أساسي على السطحين، أو شريط ألومنيوم، أو حلقة، أو مانع تسرب.",
+    "حيث يطلب الدليل التركيب المبلل (Wet installation)، ركّب البرغي ومانع التسرب أو الطلاء الأساسي عليه ما زال رطباً.",
+    "أعد الطلاء فوق الاثنين، وسجّل الموضع، حتى يُفحص في المرة القادمة."
+   ],
+   "items_en": [
+    "Look at both metals together. How much has the wall of the hole lost? Is the plating of the screw and the washer still sound?",
+    "Replace any screw or washer whose plating has corroded. Do not put it back because its thread is still good.",
+    "Remove the corrosion from the aluminum and measure what is left, as the maintenance manual says. The order of this work is in lesson E262.",
+    "Put the separation between the metals back with what the manual asks for: primer on both surfaces, aluminum tape, a washer or a sealant.",
+    "Where the manual asks for wet installation, fit the screw while the sealant or primer on it is still wet.",
+    "Restore the paint over both, and record the place so that it is inspected next time."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "خط واحد بقلم الرصاص",
+   "title_en": "One line of a pencil",
+   "text": "الغرافيت في أواخر القائمة، فهو مهبط أمام كل معادن الهيكل. خط قلم رصاص على ألومنيوم عارٍ يترك خلية تآكل لا ينقصها إلا الماء. ومثله صوف الفولاذ وفرشاة الفولاذ: تنغرز منهما قطع دقيقة في الألومنيوم وتبقى. علّم المعدن بالأداة التي يسمح بها الدليل فقط.",
+   "text_en": "Graphite stands near the end of the list, so it is a cathode to every metal of the structure. A pencil line on bare aluminum leaves a corrosion cell that lacks only water. Steel wool and steel brushes do the same: tiny pieces of them drive into the aluminum and stay there. Mark metal only with the tool that the manual allows."
+  },
+  {
+   "type": "check",
+   "q_ar": "في لوح ألومنيوم برغي فولاذي. طليت اللوح كله وتركت البرغي عارياً. ثم انخدش الطلاء خدشاً صغيراً ملاصقاً للبرغي. ما المشكلة؟",
+   "q_en": "An aluminum sheet has a steel screw in it. You painted the whole sheet and left the screw bare. Then the paint took a small scratch right beside the screw. What is the problem?",
+   "a_ar": "صار الألومنيوم المكشوف نقطة صغيرة أمام فولاذ أوسع منها. قاعدة المساحة تقول إن التآكل في هذه النقطة سريع وشديد. لذلك تغطي الطبقة المعدنين معاً، ويُصلح الخدش فوراً.",
+   "a_en": "The bare aluminum is now a small spot against a wider piece of steel. The rule of the areas says that corrosion at that spot is rapid and severe. So the coating covers both metals, and a scratch is repaired at once."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تظن أن المعدن الأقوى يأكل الأضعف. القوة لا دخل لها. الذي يقرر هو الترتيب في السلسلة.\n\nثانياً: إعادة برغي ذهب طلاؤه.\n\nثالثاً: تبديل حلقة أو برغي بآخر من معدن مختلف لأنه «يناسب المقاس».\n\nرابعاً: مسح المسحوق الأبيض دون أن تفك البرغي وتنظر إلى الثقب.",
+   "text_en": "First: thinking that the stronger metal eats the weaker one. Strength has nothing to do with it. The place in the series decides.\n\nSecond: putting back a screw whose plating has gone.\n\nThird: replacing a washer or a screw with one of another metal because \"it fits\".\n\nFourth: wiping the white powder away without taking the screw out to look at the hole."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "حين يتلامس معدنان مختلفان ويغطيهما الماء، يُؤكل الأقرب إلى أول السلسلة الغلفانية. يشتد الهجوم كلما ابتعد المعدنان في القائمة، وكلما صغرت مساحة المعدن الذي يُؤكل. وتوقفه بأن تقطع شرطاً واحداً: افصل المعدنين، أو أبعد الماء. مواد الفصل وحدود الضرر من دليل الصيانة.",
+   "text_en": "When two different metals touch and water covers both, the one nearer the start of the galvanic series is eaten. The attack is harder the farther apart the metals are in the list, and the smaller the area of the metal that is eaten. You stop it by cutting one condition: separate the metals, or keep the water away. The separating materials and the limits of damage come from the maintenance manual."
+  }
+ ],
+ "key_terms": [
+  "galvanic_corrosion",
+  "corrosion",
+  "electrolyte",
+  "anode",
+  "cathode",
+  "galvanic_series",
+  "cadmium_plating",
+  "primer",
+  "sealant",
+  "wet_installation",
+  "bonding_jumper",
+  "piano_hinge"
+ ],
+ "facts_used": [],
+ "parts": [
+  "aileron_hinge_pin",
+  "aileron_hinge",
+  "main_gear_strut",
+  "ground_strap",
+  "wing_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "تلامس ألومنيوم وفولاذ تحت ماء مالح. أيهما يُؤكل؟",
+   "q_en": "Aluminum and steel touch under salt water. Which one is eaten?",
+   "choices_ar": [
+    "الفولاذ، لأنه يصدأ",
+    "الاثنان بالتساوي",
+    "الألومنيوم، لأنه الأنشط في السلسلة الغلفانية",
+    "لا أحد منهما ما دام التلامس محكماً"
+   ],
+   "choices_en": [
+    "The steel, because it rusts",
+    "Both equally",
+    "The aluminum, because it is the more active one in the galvanic series",
+    "Neither, as long as the contact is tight"
+   ],
+   "answer": 2,
+   "explain_ar": "الألومنيوم أقرب إلى أول السلسلة، فهو المصعد. والتلامس المحكم يساعد التآكل، لأنه طريق الإلكترونات.",
+   "explain_en": "Aluminum is nearer the start of the series, so it is the anode. A tight contact helps the corrosion, because it is the path of the electrons."
+  },
+  {
+   "q_ar": "أي وضع يُؤكل فيه الألومنيوم أسرع؟",
+   "q_en": "In which case is the aluminum eaten fastest?",
+   "choices_ar": [
+    "برشامة ألومنيوم صغيرة في لوح فولاذ كبير",
+    "برغي فولاذ صغير في لوح ألومنيوم كبير",
+    "لوح ألومنيوم على لوح ألومنيوم من النوع نفسه",
+    "السرعة واحدة في كل الأوضاع"
+   ],
+   "choices_en": [
+    "A small aluminum rivet in a large steel sheet",
+    "A small steel screw in a large aluminum sheet",
+    "An aluminum sheet on an aluminum sheet of the same kind",
+    "The speed is the same in all cases"
+   ],
+   "answer": 0,
+   "explain_ar": "المصعد الصغير يدفع إلكترونات المهبط الكبير كله، فيذهب بسرعة.",
+   "explain_en": "A small anode pays the electrons for the whole of a large cathode, so it goes quickly."
+  },
+  {
+   "q_ar": "لماذا يُطلى برغي الفولاذ بالكادميوم؟",
+   "q_en": "Why is a steel screw plated with cadmium?",
+   "choices_ar": [
+    "ليصير أقوى",
+    "ليصير لونه مثل لون القشرة",
+    "لأن الكادميوم لا يتآكل أبداً",
+    "لأنه جار الألومنيوم في السلسلة، ويُؤكل قبل الفولاذ إن انخدش"
+   ],
+   "choices_en": [
+    "To make it stronger",
+    "To give it the color of the skin",
+    "Because cadmium never corrodes",
+    "Because it is the neighbor of aluminum in the series, and is eaten before the steel if it is scratched"
+   ],
+   "answer": 3,
+   "explain_ar": "الكادميوم يتآكل، وهذا عمله: يُضحّى به قبل الفولاذ، ولا يؤذي الألومنيوم الملامس له كما يؤذيه الفولاذ العاري.",
+   "explain_en": "Cadmium does corrode, and that is its job: it is given up before the steel, and it does not harm the aluminum it touches as bare steel does."
+  },
+  {
+   "q_ar": "أي عمل يوقف التآكل الغلفاني بين برغي فولاذ ولوح ألومنيوم؟",
+   "q_en": "Which action stops galvanic corrosion between a steel screw and an aluminum sheet?",
+   "choices_ar": [
+    "شد البرغي أكثر",
+    "طلاء أساسي ومانع تسرب يفصلان المعدنين ويبعدان الماء",
+    "تعليم المكان بقلم رصاص ومراقبته",
+    "تنظيف الثقب بصوف الفولاذ"
+   ],
+   "choices_en": [
+    "Tightening the screw more",
+    "Primer and sealant that separate the metals and keep the water out",
+    "Marking the place with a pencil and watching it",
+    "Cleaning the hole with steel wool"
+   ],
+   "answer": 1,
+   "explain_ar": "الفصل يقطع طريق الإلكترونات ويبعد الكهرل. والقلم وصوف الفولاذ يضيفان مهبطاً جديداً.",
+   "explain_en": "The separation cuts the path of the electrons and keeps the electrolyte away. The pencil and the steel wool add a new cathode."
+  },
+  {
+   "q_ar": "شريط ربط كهربائي يجب أن يلامس الهيكل. كيف يُختار حين لا يمكن تجنب معدنين مختلفين؟",
+   "q_en": "A bonding jumper has to touch the structure. How is it chosen when two different metals cannot be avoided?",
+   "choices_ar": [
+    "يُختار بحيث يكون الشريط هو الذي يُؤكل لا الهيكل",
+    "يُعزل عن الهيكل بطلاء تحته",
+    "يُختار بحيث يُؤكل الهيكل لأنه أسمك",
+    "يُترك مبللاً ليوصل أفضل"
+   ],
+   "choices_en": [
+    "It is chosen so that the jumper is eaten and not the structure",
+    "It is insulated from the structure with paint under it",
+    "It is chosen so that the structure is eaten, because it is thicker",
+    "It is left wet so that it conducts better"
+   ],
+   "answer": 0,
+   "explain_ar": "الشريط يُبدّل بسهولة والهيكل لا. والطلاء تحت الشريط يقطع التيار الذي رُكّب من أجله.",
+   "explain_en": "A jumper is easy to replace and the structure is not. Paint under the jumper would cut the very current it was fitted for."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-3 and 8-4 (the four conditions, nobility of metals, larger difference, harder attack), p. 8-6 (dissimilar metal corrosion, steel wool, Figure 8-6 galvanic series), p. 8-10 (rate and size of the parts), p. 8-13 (steel pin in an aluminum hinge), p. 8-20 and 8-21 (separating dissimilar metals, Figure 8-30)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-11 (zinc and cadmium plating corrode before the steel), p. 6-18 (graphite is cathodic to the structural metals), p. 6-19 and 6-26 (damaged plating of screws, wet installation of fasteners)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-86 (choice of a bonding jumper between dissimilar metals, finish after the connection)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5 (all metal airplane, aluminum skin of the wing) and p. 7-14 (tubular spring steel main gear struts)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسمار مفصلة الجنيح في 172S فولاذ وعُقدها ألومنيوم، كما في مثال كتاب الصيانة العام.",
+   "reason": "GEN p. 8-13 describes the pair for piano hinges in general; the material of the pin on the 172S is in the maintenance manual or the parts catalogue, which were not opened."
+  },
+  {
+   "claim_ar": "الخدش الصغير بجانب برغي عارٍ أخطر من لوح غير مطلي كله.",
+   "reason": "Deduced from the area rule of GEN p. 8-10; the handbook does not give this example itself."
+  },
+  {
+   "claim_ar": "مصطلحات المصعد والمهبط والسلسلة الغلفانية وطلاء الكادميوم بالعربية.",
+   "reason": "Proposed terms, to be matched with the unified dictionary."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

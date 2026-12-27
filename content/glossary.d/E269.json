@@ -1,0 +1,16 @@
+[
+ {
+  "id": "norms",
+  "en": "Norms (unwritten rules of a group)",
+  "ar": "الأعراف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المعنى كما في GEN الفصل 14، ص 14-26."
+ },
+ {
+  "id": "assertiveness",
+  "en": "Assertiveness",
+  "ar": "الحزم",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المعنى كما في GEN الفصل 14، ص 14-22؛ وليس العدوانية."
+ }
+]

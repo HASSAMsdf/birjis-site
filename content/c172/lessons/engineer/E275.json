@@ -1,0 +1,361 @@
+{
+  "id": "E275",
+  "track": "engineer",
+  "section": 1,
+  "module": "E31",
+  "order": 275,
+  "title_ar": "ناقل البيانات: كيف تتكلم الوحدات",
+  "title_en": "Data buses: how the boxes talk",
+  "ata": [
+    "31",
+    "34"
+  ],
+  "level": "intermediate",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يفسر كيف يحمل زوج أسلاك واحد قيماً كثيرة.",
+    "أن يبين عمل اسم الرسالة عند المستقبل.",
+    "أن يسمي المتكلمين والمستمعين الذين يثبتهم دليل 172S ذات الشاشات.",
+    "أن يفرق بين عطل حساس وعطل متكلم وعطل طريق إلى شاشة.",
+    "أن يذكر ما لا يفعله بزوج مجدول."
+  ],
+  "objectives_en": [
+    "Explain how one pair of wires carries many values.",
+    "Show what the name of a message does at the receiver.",
+    "Name the talkers and listeners that the manual of the 172S with displays proves.",
+    "Tell a sensor fault from a talker fault and from a fault in the road to one display.",
+    "Say what must not be done to a twisted pair."
+  ],
+  "summary_ar": "كيف تتشارك وحدات الطائرة سلكين بدل حزمة كاملة، وكيف يعرف المستمع رسالته من اسمها، ومن يتكلم ومن يسمع في سيسنا 172S، وماذا يعني أن يسكت متكلم واحد.",
+  "summary_en": "How the units of an airplane share two wires instead of a whole bundle, how a listener knows its message by its name, who talks and who listens in the Cessna 172S, and what it means when one talker goes silent.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why it matters",
+      "text": "فتح متدرب ستارة الأمتعة ونظر إلى رف الإلكترونيات. هنا الوحدات التي تعطي موقف الطائرة واتجاهها، ومعها أجهزة الملاحة والاتصال، والشاشتان في الطرف الآخر من المقصورة. توقع سلكاً لكل رقم يظهر على الشاشة، فوجد أسلاكاً أقل من ذلك بكثير.\n\nوالسؤال العملي يأتي بعدها: إذا كان سلكان يحملان عشرات القيم، فماذا يعني أن ينفصل موصل واحد؟ من يعرف كيف تتكلم الوحدات يعرف أين يبحث، ومن لا يعرف يبدّل الشاشة.",
+      "text_en": "A trainee opened the baggage curtain and looked at the avionics rack. Here are the units that give the airplane's attitude and heading, with the navigation and communication radios, and the two displays are at the other end of the cabin. He expected one wire for every number on the display, and he found far fewer.\n\nThe practical question comes next: if two wires carry dozens of values, what does it mean when one connector comes loose? Whoever knows how the units talk knows where to look; whoever does not, replaces the display."
+    },
+    {
+      "type": "text",
+      "heading": "سلك لكل قيمة، أم سلكان للجميع؟",
+      "heading_en": "One wire for each value, or two for all?",
+      "text": "في الطائرة ذات العدادات الدائرية لكل عداد كهربائي حساسه وسلكه. إذا أضفت قيمة أضفت سلكاً، ومعه وزن وموصل ومكان جديد للعطل.\n\nناقل البيانات (Avionics data bus) يفعل شيئاً آخر: أسلاك قليلة تتشارك فيها قيم كثيرة. وهذا ممكن لأن كل قيمة صارت عدداً ثنائياً كما في الدرس E274، والعدد يُرسل خانة بعد خانة. ترسل الوحدة قيمة، ثم التي بعدها، ثم تعيد من الأول، وبسرعة تجعل الأعداد كلها على الشاشة تتغير كأنها تصل معاً.\n\nولا تخلطه بناقل الكهرباء (Bus bar). ذاك قضيب معدني يوزع التيار على القواطع، وهذا طريق للمعلومات فقط.",
+      "text_en": "In an airplane with round gauges every electric gauge has its sensor and its wire. Add a value and you add a wire, and with it weight, a connector and a new place for a fault.\n\nAn avionics data bus does something else: a few wires that many values share. This is possible because each value has become a binary number, as in lesson E274, and the number is sent bit after bit. The unit sends one value, then the next, then starts again from the first, so fast that all the numbers on the display change as if they arrived together.\n\nDo not confuse it with the bus bar. That one is a metal bar that shares out current to the breakers; this one is a road for information only."
+    },
+    {
+      "type": "text",
+      "heading": "كيف يعرف المستقبل ماذا وصله؟",
+      "heading_en": "How does the receiver know what arrived?",
+      "text": "إذا وصلت خانات متتابعة على الطريق نفسه، فكيف تعرف الشاشة أن هذا العدد ميلان وليس دوران المحرك؟ لأن كل رسالة تحمل اسمها (Label) مع قيمتها. يقرأ المستقبل الاسم أولاً: إن كان ينتظره أخذ القيمة، وإلا تركها.\n\nمن هنا ثلاث قواعد. الأولى أن الوحدات تتكلم بلغة واحدة: نفس ترتيب الخانات ونفس السرعة ونفس الأسماء. والثانية أن الاستماع لا يستهلك الرسالة، فيستطيع أكثر من مستمع أن يأخذ القيمة نفسها. والثالثة أن المتكلم لا يعرف هل فهمه أحد، إلا إذا كان للمستمع طريق يرد عليه.",
+      "text_en": "If bits arrive one after another on the same road, how does the display know that this number is roll and not engine speed? Because each message carries its name, its label, together with its value. The receiver reads the name first: if it is waiting for it, it takes the value; if not, it leaves it.\n\nThree rules follow. First, the units speak one language: the same order of bits, the same speed and the same names. Second, listening does not use the message up, so more than one listener can take the same value. Third, the talker does not know whether anyone understood, unless the listener has a road to answer on."
+    },
+    {
+      "type": "text",
+      "heading": "من يتكلم ومن يسمع في 172S؟",
+      "heading_en": "Who talks and who listens in the 172S?",
+      "text": "عرفت هذه الوحدات في الدرس E096. والآن من يكلم من، كما يثبته دليل طائرات الشاشات ولا نزيد عليه. وحدتا الإلكترونيات المتكاملتان (Integrated avionics units) في الذيل هما محطة الوصل بين بقية الوحدات والشاشتين.\n\nيتكلم: وحدة مرجع الموقف والاتجاه (AHRS)، فتعطي الموقف والاتجاه للشاشتين وللوحدتين المتكاملتين. ووحدة واجهة المحرك والهيكل، فتجمع حساسات المحرك والوقود وترسل قيمها إلى الوحدتين المتكاملتين. والمقياس المغناطيسي (Magnetometer) في الجناح الأيسر يكلم AHRS. وحاسوب بيانات الهواء (Air data computer) يحسب السرعة والارتفاع، وتراهما على شاشة الطيران الرئيسية (PFD).\n\nيسمع أولاً: الشاشتان. لكنهما تتكلمان أيضاً، فأنت تضبط جهاز المستجيب (Transponder) من شاشة الطيران الرئيسية وهو في الذيل.\n\nوالدليل يسمي ناقلاً واحداً باسمه: ناقل بيانات عالي السرعة بين مستقبل الطقس، إن وُجد، والشاشة متعددة الوظائف (MFD). أما نوع الناقل بين البقية فلا يذكره.",
+      "text_en": "You met these units in lesson E096. Now, who talks to whom, as the manual of the airplanes with displays states it, with nothing added. The two integrated avionics units in the tailcone are the hub between the other units and the two displays.\n\nThe talkers: the AHRS gives attitude and heading to the displays and to the integrated units. The engine/airframe unit gathers the engine and fuel sensors and sends their values to the integrated units. The magnetometer in the left wing talks to the AHRS. The air data computer works out airspeed and altitude, and you see them on the PFD.\n\nThe first listeners are the two displays. But they talk too: you set the transponder from the PFD although it is in the tail.\n\nThe manual names only one bus: a high-speed data bus between the weather receiver, if fitted, and the MFD. It does not say what kind of bus joins the others."
+    },
+    {
+      "type": "motion",
+      "kind": "model",
+      "scene": "one_pair_names",
+      "caption": "أسلاك كثيرة تصير زوجاً واحداً، والرسائل تتناوب عليه بأسمائها",
+      "caption_en": "Many wires become one pair, and the messages take turns on it by name",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.1,
+          "text": "لو كان لكل قيمة سلكها لامتدت من الذيل إلى اللوحة أسلاك كثيرة، وكل واحد لا يقول إلا شيئاً واحداً.",
+          "text_en": "If every value had its own wire, many wires would run from the tail to the panel, and each one would say only one thing."
+        },
+        {
+          "at": 0.17,
+          "show": 0.395,
+          "text": "زوج واحد بدلاً منها: وحدة AHRS ترسل الميلان، وكل رسالة تبدأ باسمها. الأفق يتحرك مع اسمه وحده.",
+          "text_en": "One pair instead: the AHRS sends the roll, and every message begins with its name. The horizon moves only with its own name."
+        },
+        {
+          "at": 0.46,
+          "show": 0.64,
+          "text": "وحدة المحرك تتكلم من الأمام: تصل قيمها إلى الوحدة المتكاملة في الذيل، ثم تعود إلى الشاشتين.",
+          "text_en": "The engine unit talks from the front: its values reach the integrated unit in the tail, then come back to the displays."
+        },
+        {
+          "at": 0.66,
+          "show": 0.84,
+          "text": "انفصل موصل AHRS: يسكت المتكلم، فيضيع كل ما يقوله معاً. والدوران ما زال يصل.",
+          "text_en": "The AHRS connector comes off: the talker goes silent, so everything that it says is lost together. The RPM still arrives."
+        },
+        {
+          "at": 0.86,
+          "show": 0.918,
+          "text": "يعود الموصل فتعود رسائله، ويلتقط الأفق أول رسالة باسمه.",
+          "text_en": "The connector goes back on, its messages return, and the horizon picks up the first one with its name."
+        }
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الوحدات التي تتكلم في الذيل وخلف اللوحة، والحزمة بينها وبين الشاشتين",
+      "label_en": "Show on the airplane: the units that talk in the tail and behind the panel, and the harness between them and the displays",
+      "parts": [
+        "integrated_avionics_unit",
+        "ahrs_unit",
+        "engine_airframe_unit",
+        "air_data_computer",
+        "transponder_unit",
+        "magnetometer",
+        "wire_harness"
+      ],
+      "mode": "system"
+    },
+    {
+      "type": "text",
+      "heading": "لماذا سلكان مجدولان؟",
+      "heading_en": "Why two wires, twisted?",
+      "text": "الشكل الشائع لسلك إشارة كهذا هو الزوج المجدول (Twisted pair): سلكان معزولان ملفوفان حول بعضهما، وحولهما غالباً تدريع (Shielding). ذهاب الإشارة وعودتها متجاوران، فكل لفة تأخذ من التشويش الخارجي عكس ما أخذته التي قبلها، ويبقى القليل.\n\nلذلك لا تعامله كسلك مصباح. لا تفك الجدل أكثر مما يطلبه الموصل، ولا تضف له وصلة وسط الطريق إلا ببيانات معتمدة، ولا تقطع تدريعه. راجع دروس الأسلاك والموصلات من E228 إلى E232.",
+      "text_en": "The common form of such a signal wire is the twisted pair: two insulated wires wound round each other, usually with shielding around them. The signal's way out and way back lie side by side, so every twist picks up the opposite of what the one before it picked up from outside noise, and little is left.\n\nSo do not treat it like the wire of a lamp. Do not untwist more than the connector needs, do not put a splice in the middle of its run without approved data, and do not cut its shield. See the lessons on wires and connectors, E228 to E232."
+    },
+    {
+      "type": "steps",
+      "title": "كيف تفكر في عطل على الناقل؟",
+      "title_en": "How to think about a fault on the bus",
+      "items": [
+        "اكتب كل ما فُقد، لا أول شيء لاحظته.",
+        "هل المفقود كله من متكلم واحد؟ ابدأ بقاطعه وتغذيته وموصله.",
+        "هل المفقود قيمة واحدة والبقية من الوحدة نفسها سليمة؟ الناقل يعمل، فاذهب إلى الحساس وسلكه.",
+        "هل فقدت شاشة واحدة ما تعرضه الأخرى؟ المتكلم سليم، فاسأل عن هذه الشاشة والطريق إليها.",
+        "اقرأ رسائل النظام، ثم اتبع شجرة الأعطال في دليل الصيانة قبل أن تبدّل أي وحدة."
+      ],
+      "items_en": [
+        "Write down all that is lost, not the first thing that you noticed.",
+        "Does all of it come from one talker? Begin with its breaker, its supply and its connector.",
+        "Is one value lost while the rest from the same unit are good? The bus works, so go to the sensor and its wire.",
+        "Has one display lost what the other one shows? The talker is good, so ask about this display and the road to it.",
+        "Read the system messages, then follow the fault tree of the maintenance manual before you replace any unit."
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: قواطع الوحدات على ناقلي الإلكترونيات، والشاشتين اللتين تسمعان",
+      "label_en": "Show in the cockpit: the breakers of the units on the two avionics buses, and the two displays that listen",
+      "panel": "nxi",
+      "hotspots": [
+        "cb_avn_bus1",
+        "cb_avn_bus2",
+        "pfd",
+        "mfd"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "المالتيميتر لا يفهم الكلام",
+      "title_en": "A multimeter does not understand speech",
+      "text": "قياس الجهد على زوج بيانات لا يقول لك هل الرسالة صحيحة. لذلك جهاز خاص يسمى محلل ناقل البيانات (Data bus analyzer)، ويجب أن يعرف لغة هذا الناقل. ولا تغرز مجساً في موصل وحدة إلكترونية.",
+      "text_en": "Measuring voltage on a data pair does not tell you whether the message is right. There is a special tool for that, a data bus analyzer, and it must know the language of that bus. And never push a probe into the connector of an electronic unit."
+    },
+    {
+      "type": "check",
+      "q_ar": "اختفى الموقف والاتجاه معاً عن شاشة الطيران الرئيسية، والسرعة والارتفاع ومؤشرات المحرك سليمة. هل العطل في الناقل كله؟",
+      "q_en": "Attitude and heading vanish together from the PFD, while airspeed, altitude and the engine indications are good. Is the whole bus at fault?",
+      "a_ar": "لا. فالشاشة تسمع بقية الوحدات جيداً. المفقود كله من متكلم واحد هو AHRS، فابدأ بقاطعه وتغذيته وموصله.",
+      "a_en": "No. The display hears the other units well. All that is lost comes from one talker, the AHRS, so begin with its breaker, its supply and its connector."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "«الناقل وحدة إلكترونية يمكن تبديلها.» الناقل أسلاك وقواعد كلام. الذي يُبدَّل هو الوحدات أو الأسلاك.\n\n«وحدة من النوع نفسه تعمل فوراً.» اللغة واحدة، لكن الوحدة تحتاج البرمجيات والإعدادات الصحيحة لهذه الطائرة. راجع الدرس E096.\n\n«سلكان فقط، فالخطر أقل.» الأسلاك أقل، لكن قطعاً واحداً قد يسكت قيماً كثيرة. ويخفف ذلك في 172S أن فيها وحدتين متكاملتين وشاشتين.",
+      "text_en": "\"The bus is an electronic unit that can be replaced.\" The bus is wires and rules of speech. What gets replaced are the units or the wires.\n\n\"A unit of the same type works at once.\" The language is the same, but the unit needs the right software and configuration for this airplane. See lesson E096.\n\n\"Only two wires, so there is less risk.\" There are fewer wires, but one break can silence many values. In the 172S it helps that there are two integrated units and two displays."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "ناقل البيانات أسلاك قليلة تتناوب عليها قيم كثيرة، وكل رسالة تبدأ باسمها فيأخذها من يحتاجها. في 172S تتكلم وحدات الذيل وما خلف اللوحة، وتجمع الوحدتان المتكاملتان كلامها، وتسمعه الشاشتان. وعند العطل اسأل أولاً: من المتكلم الذي سكت؟",
+      "text_en": "A data bus is a few wires on which many values take turns, and every message begins with its name so that whoever needs it takes it. In the 172S the units in the tail and behind the panel talk, the two integrated units gather what they say, and the two displays listen. When there is a fault, ask first: which talker went silent?"
+    }
+  ],
+  "key_terms": [
+    "avionics_data_bus",
+    "message_label",
+    "twisted_pair",
+    "bus_analyzer",
+    "bus_bar",
+    "shielding",
+    "integrated_avionics_unit",
+    "ahrs",
+    "engine_airframe_unit",
+    "magnetometer",
+    "adc",
+    "transponder",
+    "pfd",
+    "mfd",
+    "lru",
+    "binary_digit"
+  ],
+  "facts_used": [],
+  "parts": [
+    "integrated_avionics_unit",
+    "ahrs_unit",
+    "engine_airframe_unit",
+    "air_data_computer",
+    "transponder_unit",
+    "magnetometer",
+    "wire_harness"
+  ],
+  "cockpit": [
+    "cb_avn_bus1",
+    "cb_avn_bus2",
+    "pfd",
+    "mfd"
+  ],
+  "quiz": [
+    {
+      "q_ar": "ما الذي يجعل زوج أسلاك واحداً يحمل قيماً كثيرة؟",
+      "q_en": "What lets one pair of wires carry many values?",
+      "choices_ar": [
+        "جهد أعلى من بقية الأسلاك",
+        "سلك أغلظ",
+        "القيم أعداد تُرسل واحدة بعد الأخرى",
+        "تيار يجري في الاتجاهين معاً"
+      ],
+      "choices_en": [
+        "A higher voltage than the other wires",
+        "A thicker wire",
+        "The values are numbers sent one after another",
+        "Current that flows both ways at once"
+      ],
+      "answer": 2,
+      "explain_ar": "كل قيمة صارت خانات، والرسائل تتناوب على الطريق بسرعة، فلا تحتاج كل واحدة سلكاً.",
+      "explain_en": "Every value has become bits, and the messages take turns on the road quickly, so they do not need a wire each."
+    },
+    {
+      "q_ar": "وصلت إلى جهاز رسالة لا ينتظر اسمها. ماذا يفعل؟",
+      "q_en": "A message arrives at a unit that is not waiting for its name. What does it do?",
+      "choices_ar": [
+        "يتركها وينتظر التالية",
+        "يعيدها إلى المرسل",
+        "يعرضها بلون أصفر",
+        "يوقف الناقل"
+      ],
+      "choices_en": [
+        "It leaves it and waits for the next one",
+        "It sends it back to the sender",
+        "It shows it in amber",
+        "It stops the bus"
+      ],
+      "answer": 0,
+      "explain_ar": "الاسم يُقرأ أولاً. ما لا يخص المستمع يمر دون أثر، وقد يأخذه مستمع آخر.",
+      "explain_en": "The name is read first. What does not concern a listener passes without effect, and another listener may take it."
+    },
+    {
+      "q_ar": "في طائرات الشاشات من 172S، إلى أين ترسل وحدة واجهة المحرك والهيكل قيمها أولاً؟",
+      "q_en": "In the 172S airplanes with displays, where does the engine/airframe unit send its values first?",
+      "choices_ar": [
+        "إلى حساسات المحرك",
+        "إلى المقياس المغناطيسي",
+        "إلى البطارية الاحتياطية",
+        "إلى وحدتي الإلكترونيات المتكاملتين"
+      ],
+      "choices_en": [
+        "To the engine sensors",
+        "To the magnetometer",
+        "To the standby battery",
+        "To the two integrated avionics units"
+      ],
+      "answer": 3,
+      "explain_ar": "الوحدتان المتكاملتان محطة الوصل بين الوحدات والشاشتين.",
+      "explain_en": "The two integrated units are the hub between the units and the displays."
+    },
+    {
+      "q_ar": "حرارة الزيت وحدها غابت، وبقية مؤشرات المحرك سليمة. ماذا تقول عن الناقل؟",
+      "q_en": "Oil temperature alone is missing, and the other engine indications are good. What do you say about the bus?",
+      "choices_ar": [
+        "مقطوع عند وحدة المحرك",
+        "يعمل، فالبقية تصل من الوحدة نفسها",
+        "يحتاج زوجاً جديداً",
+        "لا يمكن أن تعرف شيئاً"
+      ],
+      "choices_en": [
+        "It is broken at the engine unit",
+        "It works, because the rest arrive from the same unit",
+        "It needs a new pair",
+        "You cannot know anything"
+      ],
+      "answer": 1,
+      "explain_ar": "لو سكت المتكلم أو انقطع طريقه لضاعت قيمه كلها. فابحث عند الحساس وسلكه.",
+      "explain_en": "If the talker had gone silent or its road were cut, all its values would be lost. So look at the sensor and its wire."
+    },
+    {
+      "q_ar": "لماذا لا تفك جدل زوج البيانات أكثر مما يلزم؟",
+      "q_en": "Why do you not untwist a data pair more than necessary?",
+      "choices_ar": [
+        "لأن السلك يصير أطول",
+        "لأن الجدل هو الذي يحمل التيار",
+        "لأن الجدل يضعف التشويش الذي يلتقطه السلكان",
+        "لأن اللون يتغير"
+      ],
+      "choices_en": [
+        "Because the wire becomes longer",
+        "Because the twist carries the current",
+        "Because the twist weakens the noise that the two wires pick up",
+        "Because the color changes"
+      ],
+      "answer": 2,
+      "explain_ar": "كل لفة تعاكس التي قبلها فيما تلتقطه. الجزء المفكوك يلتقط بلا ما يعاكسه.",
+      "explain_en": "Each twist picks up the opposite of the one before. The untwisted part picks up noise with nothing to cancel it."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AF",
+      "loc": "Chapter 10, p. 10-1 to 10-2 (digital data buses: few wires share many messages) and p. 10-25 (data packages on the bus to the displays); Glossary, p. G-11 (data bus)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 11, p. 11-27 (networking lets the computers of an aircraft interact)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 9, p. 9-66 (twisted pair, shielded cable), p. 9-78 (splicing) and p. 9-85 (twisting reduces interference)"
+    },
+    {
+      "id": "AC43.13",
+      "loc": "Chapter 12, paragraph 12-27, p. 12-11 (data bus, bus language, bus analyzer)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 12, p. 12-23 (shielded twisted pair in drawings)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-62 to 7-65 (displays, integrated units, AHRS, magnetometer, air data computer, engine monitor, transponder, weather data link)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "كل رسالة تحمل اسمها مع قيمتها، ويقرأ المستقبل الاسم أولاً.",
+      "reason": "The library names data bus standards but no page describes the format of a message. AC 43.13-1B par. 12-27 sends the reader to ARINC 429, whose words begin with a label. The FAA report DOT/FAA/CT-91/19 (Avionic Data Bus) is a public source to add: it was found by a search but could not be opened here, so it is not cited."
+    },
+    {
+      "claim_ar": "لا يعرف المتكلم هل فهمه أحد إلا إذا كان للمستمع طريق يرد عليه.",
+      "reason": "General knowledge of one-way buses such as ARINC 429, not stated on a page of the library; the same FAA report DOT/FAA/CT-91/19 is the place to check it."
+    },
+    {
+      "claim_ar": "كل لفة تأخذ من التشويش عكس ما أخذته التي قبلها.",
+      "reason": "AF p. 9-85 says that twisting a wire with its return reduces interference; the reason given here is plain physics, not the page's own words."
+    },
+    {
+      "claim_ar": "نوع الناقل بين وحدات 172S غير مذكور في الدليل.",
+      "reason": "NAV3-IM names only the high-speed data bus of the weather receiver (p. 7-65). The system maintenance manual is not in the library."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

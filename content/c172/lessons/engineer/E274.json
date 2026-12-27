@@ -1,0 +1,356 @@
+{
+  "id": "E274",
+  "track": "engineer",
+  "section": 1,
+  "module": "E31",
+  "order": 274,
+  "title_ar": "الأعداد الثنائية في طائرة رقمية",
+  "title_en": "Binary numbers in a digital airplane",
+  "ata": [
+    "31"
+  ],
+  "level": "beginner",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح لماذا يكتب الجهاز الرقمي كل عدد بصفر وواحد.",
+    "أن يحول عدداً ثنائياً من ثماني خانات إلى عدد عشري.",
+    "أن يحول عدداً عشرياً إلى ثنائي بالطرح من أكبر قيمة.",
+    "أن يبين لماذا لا يفسد التشويش الصغير إشارة رقمية.",
+    "أن يربط رقم الدوران ورمز المستجيب في 172S بعدد الخانات."
+  ],
+  "objectives_en": [
+    "Explain why a digital unit writes every number with zeros and ones.",
+    "Convert a binary number of eight bits to a decimal number.",
+    "Convert a decimal number to binary by subtracting from the largest value down.",
+    "Show why small noise does not spoil a digital signal.",
+    "Relate the engine speed number and the transponder code of the 172S to the number of bits."
+  ],
+  "summary_ar": "كيف يكتب جهاز رقمي كل عدد بمفاتيح تمرر أو لا تمرر، وكيف تحول 10110011 إلى 179 ثم تعود، ولماذا يصل العدد سليماً عبر سلك طويل في سيسنا 172S.",
+  "summary_en": "How a digital unit writes every number with switches that conduct or do not, how to turn 10110011 into 179 and back, and why the number arrives undamaged through a long wire in the Cessna 172S.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why it matters",
+      "text": "انظر إلى رقم دوران المحرك على الشاشة: يقفز {{fact:ex.rpm_step}} في كل مرة، ولا يعرض ما بينهما. والمؤشر في عداد دائري ينزلق بلا قفزات. واضبط رمز جهاز المستجيب (Transponder) فلن تجد فيه 8 ولا 9.\n\nللسؤالين جواب واحد. داخل الشاشة ووراءها لا توجد إبر ولا أرقام مكتوبة، بل مفاتيح صغيرة: يمرر أو لا يمرر. وكل عدد في هذه الأجهزة مصنوع منها. إذا عرفت كيف، فهمت لماذا يثق الفني بإشارة عبرت الطائرة كلها، ولماذا تفقدها الشاشة كاملة أو تعرضها كاملة.",
+      "text_en": "Look at the engine speed number on the display: it jumps {{fact:ex.rpm_step}} at a time and shows nothing between. The pointer of a round gauge slides with no jumps. And set a transponder code: you find no 8 and no 9 in it.\n\nBoth questions have one answer. Inside the display and behind it there are no needles and no written figures, only small switches: each conducts or does not. Every number in these units is made of them. Once you know how, you understand why a technician trusts a signal that has crossed the whole airplane, and why the display either loses it whole or shows it whole."
+    },
+    {
+      "type": "text",
+      "heading": "من مفتاح إلى رقم",
+      "heading_en": "From a switch to a digit",
+      "text": "في الدرس E273 صار الترانزستور مفتاحاً: يمرر أو لا يمرر، ولا شيء بينهما. سمِّ الحالة الأولى 1 والثانية 0. هذا كل ما يعرفه الجهاز.\n\nالنظام الذي يكتب الأعداد بهذين الرقمين وحدهما هو النظام الثنائي (Binary number system)، وكل موضع فيه خانة ثنائية (Bit). خانة واحدة تقول شيئين فقط: الضوء مضاء أو مطفأ. فكيف نكتب بها 179؟ نضع خانات كثيرة جنباً إلى جنب، ونعطي كل واحدة قيمة.",
+      "text_en": "In lesson E273 the transistor became a switch: it conducts or it does not, and nothing between. Call the first state 1 and the second 0. This is all that the unit knows.\n\nThe system that writes numbers with these two digits alone is the binary number system, and every position in it is a bit. One bit can say two things only: the light is on or off. Then how do we write 179 with it? We put many bits side by side and give each one a value."
+    },
+    {
+      "type": "text",
+      "heading": "لكل خانة قيمة، وكل قيمة ضعف التي على يمينها",
+      "heading_en": "Every bit has a value, twice the one to its right",
+      "text": "أنت تفعل هذا كل يوم. في العدد 179 الواحد يساوي مئة لأنه في خانة المئات، والسبعة سبعون، والتسعة تسعة. قيمة الخانة (Place value) تكبر عشر مرات كلما خطوت إلى اليسار.\n\nفي النظام الثنائي تكبر مرتين فقط. من اليمين: 1، ثم 2، 4، 8، 16، 32، 64، 128. هذه ثماني خانات. ولتقرأ العدد اجمع قيم الخانات التي فيها 1 واترك التي فيها 0.\n\nخذ 10110011: فيه 1 تحت 128 و32 و16 و2 و1. والمجموع 128 + 32 + 16 + 2 + 1 = 179.",
+      "text_en": "You do this every day. In the number 179 the one is worth a hundred because it stands in the hundreds place, the seven is seventy and the nine is nine. The place value grows ten times with every step to the left.\n\nIn the binary system it only doubles. From the right: 1, then 2, 4, 8, 16, 32, 64, 128. These are eight bits. To read the number, add the values of the bits that hold a 1 and leave out those that hold a 0.\n\nTake 10110011: it has a 1 under 128, 32, 16, 2 and 1. The sum is 128 + 32 + 16 + 2 + 1 = 179."
+    },
+    {
+      "type": "steps",
+      "title": "والعودة: من 179 إلى المفاتيح",
+      "title_en": "And back: from 179 to the switches",
+      "items": [
+        "ابدأ بأكبر قيمة، 128. هل تدخل في 179؟ نعم. اكتب 1، ويبقى 51.",
+        "64 أكبر من 51. اكتب 0 ولا تطرح شيئاً.",
+        "32 تدخل في 51. اكتب 1، ويبقى 19.",
+        "16 تدخل في 19. اكتب 1، ويبقى 3.",
+        "8 ثم 4 أكبر من 3. اكتب 0 ثم 0.",
+        "2 تدخل. اكتب 1، ويبقى 1.",
+        "1 تدخل. اكتب 1، ويبقى 0. اقرأ ما كتبت: 10110011."
+      ],
+      "items_en": [
+        "Start with the largest value, 128. Does it fit in 179? Yes. Write 1; 51 is left.",
+        "64 is larger than 51. Write 0 and subtract nothing.",
+        "32 fits in 51. Write 1; 19 is left.",
+        "16 fits in 19. Write 1; 3 is left.",
+        "8 and then 4 are larger than 3. Write 0 and then 0.",
+        "2 fits. Write 1; 1 is left.",
+        "1 fits. Write 1; 0 is left. Read what you wrote: 10110011."
+      ]
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "eight_switches",
+      "caption": "ثمانية مفاتيح تكتب 179، ثم يعود العدد إليها، ثم يعبر سلكاً مشوشاً",
+      "caption_en": "Eight switches write 179, the number goes back to them, then it crosses a noisy wire",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.03,
+          "text": "ثمانية مفاتيح مطفأة، فكلها 0. فوق كل مفتاح قيمته، وهي ضعف قيمة الذي على يمينه.",
+          "text_en": "Eight switches are off, so all of them are 0. Above each one is its value, twice the value of the one to its right."
+        },
+        {
+          "at": 0.07,
+          "show": 0.16,
+          "text": "تشغّل مفتاح 128 ثم 32: كل مفتاح يضع قطعته في الشريط، وطولها بقدر قيمته.",
+          "text_en": "You turn on the 128 switch and then the 32: each switch lays its piece in the bar, as long as its value."
+        },
+        {
+          "at": 0.17,
+          "show": 0.35,
+          "text": "تضيف 16 و2 و1 فيصير المجموع 179. المفاتيح الثلاثة المطفأة لم تضف شيئاً.",
+          "text_en": "You add 16, 2 and 1 and the total becomes 179. The three switches that are off added nothing."
+        },
+        {
+          "at": 0.38,
+          "show": 0.485,
+          "text": "الآن بالعكس: الطول 179 فارغ وتملؤه من الأكبر. 128 تدخل، و64 تخرج عن الحد، فمفتاحها 0.",
+          "text_en": "Now the other way: the length 179 is empty and you fill it from the largest. 128 fits; 64 sticks out, so its switch is 0."
+        },
+        {
+          "at": 0.51,
+          "show": 0.8,
+          "text": "تكمل حتى يصير الباقي صفراً، فتعود المفاتيح نفسها: 10110011.",
+          "text_en": "You go on until nothing is left, and the same switches come back: 10110011."
+        },
+        {
+          "at": 0.83,
+          "show": 0.98,
+          "text": "العدد يعبر سلكاً مشوشاً: فوق الخط المتقطع 1 وتحته 0، فيصل 179 كما خرج.",
+          "text_en": "The number crosses a noisy wire: above the dashed line is 1, below it is 0, so 179 arrives as it left."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "tip",
+      "title": "افحص نفسك في ثانية",
+      "title_en": "Check yourself in a second",
+      "text": "الخانة اليمنى وحدها قيمتها فردية. إذا كان العدد فردياً فآخر رقم 1، وإذا كان زوجياً فهو 0. العدد 179 فردي، وينتهي بـ1.",
+      "text_en": "Only the rightmost bit has an odd value. If the number is odd, the last digit is 1; if it is even, it is 0. The number 179 is odd, and it ends in 1."
+    },
+    {
+      "type": "text",
+      "heading": "كم خانة تكفي؟",
+      "heading_en": "How many bits are enough?",
+      "text": "ثماني خانات كلها 1 تساوي 255، ومع الصفر تعطي 256 حالة. وكل خانة تضيفها تضاعف عدد الحالات، لأن كل حالة قديمة تأتي الآن مع 0 ومرة أخرى مع 1. فبخانة واحدة زائدة يصير طول كل درجة نصف ما كان، والمدى نفسه.\n\nلكن العدد يبقى درجات. ما يقع بين درجتين لا يُكتب، بل يقرَّب إلى إحداهما. وكذلك تفعل الشاشة عندما تختار خطوة للعرض، فلا تظن أن الرقم الثابت يعني محركاً لا يتغير.\n\nوثلاث خانات فقط تعد من 0 إلى 7، فأكبر ما فيها 4 + 2 + 1. من هنا رمز المستجيب: كل رقم فيه ثلاث خانات ثنائية، فلا مكان لـ8. وأربعة أرقام تعني اثنتي عشرة خانة. ابدأ من 1 وضاعفه اثنتي عشرة مرة تصل إلى 4096، وهو عدد الرموز في الدرس P163.",
+      "text_en": "Eight bits that are all 1 make 255, and with zero they give 256 states. Every bit that you add doubles the number of states, because every old state now comes once with a 0 and once with a 1. So one more bit makes every step half as long over the same range.\n\nBut the number is still made of steps. What lies between two steps cannot be written; it is rounded to one of them. The display does the same when it chooses a step to show, so do not think that a steady figure means an engine that does not change.\n\nAnd three bits alone count from 0 to 7, because the most they hold is 4 + 2 + 1. This is where the transponder code comes from: each of its digits is three bits, so there is no room for an 8. And four digits mean twelve bits. Start from 1 and double it twelve times and you reach 4096, the number of codes in lesson P163."
+    },
+    {
+      "type": "text",
+      "heading": "لماذا لا يفسدها السلك الطويل؟",
+      "heading_en": "Why does the long wire not spoil it?",
+      "text": "الإشارة التماثلية (Analog signal) جهد متصل يتغير مع الشيء الذي يمثله. والتشويش (Noise) كل تغيير لم نقصده. إذا دخل السلك غيّر الجهد، فتتغير القراءة ولا أحد يعرف.\n\nالإشارة الرقمية (Digital signal) سلسلة من جهد ولا جهد. إذا وصل الجهد أقل قليلاً مما خرج فهو ما زال قريباً من 1، فيقرؤه المستقبل 1. التغيير الصغير يُهمل، والعدد يصل كما كان. أما التشويش الكبير الذي يجعل 0 يبدو 1 فيفسد العدد نفسه، ولهذا تُدرَّع الأسلاك وتُربط أرضياتها جيداً.",
+      "text_en": "An analog signal is a continuous voltage that changes with the thing it represents. Noise is any change that we did not intend. If it enters the wire it changes the voltage, so the reading changes and nobody knows.\n\nA digital signal is a series of voltage and no voltage. If the voltage arrives a little lower than it left, it is still close to 1, and the receiver reads it as 1. The small change is ignored, and the number arrives as it was. But noise large enough to make a 0 look like a 1 spoils the number itself, and that is why wires are shielded and their grounds are bonded well."
+    },
+    {
+      "type": "text",
+      "heading": "في 172S",
+      "heading_en": "In the 172S",
+      "text": "في طائرات الشاشات يرسل حساس دوران المحرك وحساس تدفق الوقود إشارة رقمية إلى وحدة واجهة المحرك والهيكل (Engine/airframe unit)، وهي تعالجها وترسل القيمة إلى الشاشة. وجهاز المستجيب يحول الارتفاع إلى شيفرة رقمية ويرسلها إلى رادار المراقبة.\n\nوعملك مع هذه الإشارة مختلف: لا تقيس بالمالتيميتر (Multimeter) «كم» بل تسأل «هل تصل؟». فالمالتيميتر لا يرى خانات تتغير بسرعة. إذا غابت القيمة وضعت الشاشة علامة X حمراء مكانها، وتتبُّعها في الدرس E096. وكيف تتشارك الوحدات هذه الأعداد على أسلاك قليلة؟ هذا الدرس E275.",
+      "text_en": "In the airplanes with displays the engine speed sensor and the fuel flow sensor send a digital signal to the engine/airframe unit, which processes it and sends the value on to the display. And the transponder turns the altitude into a digital code and sends it to the controllers' radar.\n\nYour work with such a signal is different: you do not measure \"how much\" with a multimeter, you ask \"does it arrive?\". A multimeter cannot see bits that change quickly. If the value is missing, the display puts a red X in its place, and lesson E096 shows how to trace it. And how do the units share these numbers on a few wires? That is lesson E275."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: شريط المحرك وفيه الأعداد التي وصلت خانات، ومفاتيح المستجيب التي لا 8 فيها ولا 9",
+      "label_en": "Show in the cockpit: the engine strip with the numbers that arrived as bits, and the transponder keys with no 8 and no 9",
+      "panel": "nxi",
+      "hotspots": [
+        "eis_strip",
+        "pfd_softkeys"
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: وحدة واجهة المحرك والهيكل التي تستقبل الإشارات، وحساس تدفق الوقود، والمستجيب",
+      "label_en": "Show on the airplane: the engine/airframe unit that takes in the signals, the fuel flow sensor and the transponder",
+      "parts": [
+        "engine_airframe_unit",
+        "fuel_flow_sensor",
+        "transponder_unit"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "check",
+      "q_ar": "اكتب العدد 35 في ثماني خانات ثنائية.",
+      "q_en": "Write the number 35 in eight bits.",
+      "a_ar": "00100011. القيم 128 و64 لا تدخل، و32 تدخل ويبقى 3، ثم 16 و8 و4 لا تدخل، ثم 2 و1. والعدد فردي، فالآخر 1.",
+      "a_en": "00100011. The values 128 and 64 do not fit, 32 fits and leaves 3, then 16, 8 and 4 do not fit, then 2 and 1. The number is odd, so the last digit is 1."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "«10 في النظام الثنائي عشرة.» بل اثنان: 1 في خانة 2 و0 في خانة 1.\n\n«أترك الأصفار التي في الوسط.» الصفر يحفظ مكان الخانة. احذف صفراً من الوسط فيصير عدداً آخر.\n\n«الرقمي أدق دائماً.» الدقة من الحساس وعدد الخانات. الرقمي يحفظ ما قيس فلا يفسده الطريق، ولا يصلح قياساً خاطئاً من أوله.\n\n«الرقم على الشاشة ثابت، فالحساس سليم.» قارنه بما تتوقعه من المحرك وبقية المؤشرات.",
+      "text_en": "\"10 in binary is ten.\" It is two: a 1 in the 2 place and a 0 in the 1 place.\n\n\"I leave out the zeros in the middle.\" A zero keeps the place of its bit. Take a zero out of the middle and it is another number.\n\n\"Digital is always more precise.\" Precision comes from the sensor and the number of bits. Digital keeps what was measured from being spoiled on the way; it does not repair a measurement that was wrong at the start.\n\n\"The number on the display is steady, so the sensor is good.\" Compare it with what you expect of the engine and with the other indications."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "الجهاز الرقمي يعرف مفتاحاً يمرر أو لا يمرر، 1 أو 0. نضع المفاتيح في خانات قيمة كل منها ضعف التي على يمينها. نجمع القيم التي فيها 1 فنقرأ العدد، ونطرح من الأكبر إلى الأصغر فنكتبه. وبهذا يعبر العدد الطائرة سليماً، لأن المستقبل يسأل عن جهد أو لا جهد فقط.",
+      "text_en": "A digital unit knows a switch that conducts or does not, 1 or 0. We put the switches in places, each worth twice the one to its right. We add the values that hold a 1 to read the number, and we subtract from the largest down to write it. In this way the number crosses the airplane undamaged, because the receiver asks only whether there is voltage or none."
+    }
+  ],
+  "key_terms": [
+    "binary_system",
+    "binary_digit",
+    "place_value",
+    "digital_signal",
+    "analog_signal",
+    "signal_noise",
+    "transistor",
+    "engine_airframe_unit",
+    "transponder",
+    "squawk_code",
+    "shielding",
+    "multimeter",
+    "red_x"
+  ],
+  "facts_used": [
+    "ex.rpm_step"
+  ],
+  "parts": [
+    "engine_airframe_unit",
+    "fuel_flow_sensor",
+    "transponder_unit"
+  ],
+  "cockpit": [
+    "eis_strip",
+    "pfd_softkeys"
+  ],
+  "quiz": [
+    {
+      "q_ar": "ما قيمة العدد الثنائي 00101011؟",
+      "q_en": "What is the value of the binary number 00101011?",
+      "choices_ar": [
+        "1011",
+        "43",
+        "53",
+        "27"
+      ],
+      "choices_en": [
+        "1011",
+        "43",
+        "53",
+        "27"
+      ],
+      "answer": 1,
+      "explain_ar": "الواحدات تحت 32 و8 و2 و1. والمجموع 32 + 8 + 2 + 1 = 43.",
+      "explain_en": "The ones stand under 32, 8, 2 and 1. The sum is 32 + 8 + 2 + 1 = 43."
+    },
+    {
+      "q_ar": "تحول العدد 96 إلى ثماني خانات. ما النتيجة؟",
+      "q_en": "You convert the number 96 to eight bits. What is the result?",
+      "choices_ar": [
+        "10010000",
+        "00000110",
+        "00110000",
+        "01100000"
+      ],
+      "choices_en": [
+        "10010000",
+        "00000110",
+        "00110000",
+        "01100000"
+      ],
+      "answer": 3,
+      "explain_ar": "128 لا تدخل. 64 تدخل ويبقى 32، ثم 32 تدخل ويبقى 0. فالباقي أصفار.",
+      "explain_en": "128 does not fit. 64 fits and leaves 32, then 32 fits and leaves 0. So the rest are zeros."
+    },
+    {
+      "q_ar": "أضفت خانة واحدة إلى عدد ثنائي. ماذا حدث لعدد الحالات التي يستطيع كتابتها؟",
+      "q_en": "You add one bit to a binary number. What happens to the number of states that it can write?",
+      "choices_ar": [
+        "تضاعف",
+        "زاد واحداً",
+        "زاد عشرة",
+        "لم يتغير"
+      ],
+      "choices_en": [
+        "It doubles",
+        "It grows by one",
+        "It grows by ten",
+        "It does not change"
+      ],
+      "answer": 0,
+      "explain_ar": "كل حالة قديمة تأتي مرة مع 0 في الخانة الجديدة ومرة مع 1.",
+      "explain_en": "Every old state comes once with a 0 in the new bit and once with a 1."
+    },
+    {
+      "q_ar": "وصلت إشارة رقمية وجهدها أقل قليلاً مما أُرسل. ماذا يقرأ المستقبل؟",
+      "q_en": "A digital signal arrives with its voltage a little lower than it was sent. What does the receiver read?",
+      "choices_ar": [
+        "عدداً أصغر بقليل",
+        "نصف العدد",
+        "العدد نفسه، لأن الجهد ما زال قريباً من 1",
+        "علامة X حمراء دائماً"
+      ],
+      "choices_en": [
+        "A slightly smaller number",
+        "Half of the number",
+        "The same number, because the voltage is still close to 1",
+        "Always a red X"
+      ],
+      "answer": 2,
+      "explain_ar": "المستقبل يسأل هل هناك جهد أم لا، ولا يقيس مقداره بدقة. لهذا يُهمل التشويش الصغير.",
+      "explain_en": "The receiver asks whether there is voltage or not and does not measure its exact amount. That is why small noise is ignored."
+    },
+    {
+      "q_ar": "لماذا لا يظهر الرقم 8 في رمز المستجيب؟",
+      "q_en": "Why does the digit 8 never appear in a transponder code?",
+      "choices_ar": [
+        "لأنه محجوز للجيش",
+        "لأن كل رقم ثلاث خانات ثنائية، وأكبر ما تكتبه 7",
+        "لأن الشاشة لا ترسمه",
+        "لأن المراقب لا يسمعه بوضوح"
+      ],
+      "choices_en": [
+        "Because it is reserved for the military",
+        "Because each digit is three bits, and the most that they write is 7",
+        "Because the display cannot draw it",
+        "Because the controller does not hear it clearly"
+      ],
+      "answer": 1,
+      "explain_ar": "4 + 2 + 1 = 7. الرقم 8 يحتاج خانة رابعة.",
+      "explain_en": "4 + 2 + 1 = 7. The digit 8 needs a fourth bit."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 3, p. 3-27 to 3-28 (binary number system, place values, both conversions; Figures 3-34 to 3-36)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 11, p. 11-3 (analog and digital, noise; Figure 11-4) and p. 11-25 (logic 1 and 0, transistors off or fully on)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 11, p. 11-53 (transponder codes are octal digital codes)"
+    },
+    {
+      "id": "AIM",
+      "loc": "Chapter 4, paragraph 4-1-20, p. 4-1-23 (4096 codes; altitude converted to coded digital information)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-30 to 7-31 (engine speed shown in steps; digital signals of the speed and fuel flow sensors) and p. 7-64 (engine monitor, transponder)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "رقم الدوران على الشاشة يتغير بخطوات: ex.rpm_step.",
+      "reason": "New fact from NAV3-IM p. 7-30 (2005/2006 manual). A later software version may show other steps."
+    },
+    {
+      "claim_ar": "كل رقم في رمز المستجيب ثلاث خانات ثنائية.",
+      "reason": "AF p. 11-53 calls the codes digital octal codes; that one octal digit is three bits is arithmetic, not a sentence of the page: 4 + 2 + 1 = 7, and twelve bits give the 4,096 codes that the same page and AIM 4-1-20 state."
+    },
+    {
+      "claim_ar": "المالتيميتر لا يرى خانات تتغير بسرعة.",
+      "reason": "General knowledge of the instrument; no library page says it in these words."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

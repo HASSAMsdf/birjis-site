@@ -2618,5 +2618,115 @@
   "title_en": "Birds near the airport",
   "title_ar": "الطيور قرب المطار",
   "sources_hint": "AIM ch7"
+ },
+ {
+  "id": "P263",
+  "track": "pilot",
+  "module": "P27",
+  "module_title_ar": "الأضواء والليل",
+  "order": 263,
+  "title_en": "PAPI and VASI colours on the glidepath",
+  "title_ar": "ألوان مؤشرات مسار النزول",
+  "sources_hint": "AIM 2-1-2 | مثال السيسنا: P077"
+ },
+ {
+  "id": "P264",
+  "track": "pilot",
+  "module": "P27",
+  "module_title_ar": "الأضواء والليل",
+  "order": 264,
+  "title_en": "Pilot-controlled runway lights",
+  "title_ar": "أضواء المدرج التي يشغلها الطيار",
+  "sources_hint": "AIM 2-1-8 | مثال السيسنا: P093"
+ },
+ {
+  "id": "P265",
+  "track": "pilot",
+  "module": "P27",
+  "module_title_ar": "الأضواء والليل",
+  "order": 265,
+  "title_en": "Airplane lights at night: which way is it going?",
+  "title_ar": "أضواء الطائرة ليلاً: إلى أين تتجه؟",
+  "sources_hint": "AFH ch11 | مثال السيسنا: P093"
+ },
+ {
+  "id": "P266",
+  "track": "pilot",
+  "module": "P27",
+  "module_title_ar": "الأضواء والليل",
+  "order": 266,
+  "title_en": "Engine failure at night",
+  "title_ar": "توقف المحرك ليلاً",
+  "sources_hint": "AFH ch11 | مثال السيسنا: P095"
+ },
+ {
+  "id": "P267",
+  "track": "pilot",
+  "module": "P28",
+  "module_title_ar": "الكلام مع المراقب",
+  "order": 267,
+  "title_en": "Clock positions: where is the traffic?",
+  "title_ar": "مواقع الساعة: أين الطائرة الأخرى؟",
+  "sources_hint": "AIM 4-1-15 | مثال السيسنا: P061"
+ },
+ {
+  "id": "P268",
+  "track": "pilot",
+  "module": "P28",
+  "module_title_ar": "الكلام مع المراقب",
+  "order": 268,
+  "title_en": "A clearance, and the word «unable»",
+  "title_ar": "التصريح، وكلمة «لا أستطيع»",
+  "sources_hint": "AIM 4-4-1 | مثال السيسنا: P064"
+ },
+ {
+  "id": "P269",
+  "track": "pilot",
+  "module": "P28",
+  "module_title_ar": "الكلام مع المراقب",
+  "order": 269,
+  "title_en": "Line up and wait",
+  "title_ar": "ادخل المدرج وانتظر",
+  "sources_hint": "AIM 5-2-5 | مثال السيسنا: P066"
+ },
+ {
+  "id": "P270",
+  "track": "pilot",
+  "module": "P28",
+  "module_title_ar": "الكلام مع المراقب",
+  "order": 270,
+  "title_en": "Land and hold short",
+  "title_ar": "اهبط وقف قبل التقاطع",
+  "sources_hint": "AIM 4-3-11 | مثال السيسنا: P066"
+ },
+ {
+  "id": "P271",
+  "track": "pilot",
+  "module": "P28",
+  "module_title_ar": "الكلام مع المراقب",
+  "order": 271,
+  "title_en": "Mayday and pan-pan",
+  "title_ar": "نداء الاستغاثة ونداء الاستعجال",
+  "sources_hint": "AIM 6-3-1 | مثال السيسنا: P094"
+ },
+ {
+  "id": "P272",
+  "track": "pilot",
+  "module": "P28",
+  "module_title_ar": "الكلام مع المراقب",
+  "order": 272,
+  "title_en": "Taxi instructions and progressive taxi",
+  "title_ar": "تعليمات الدرج والدرج خطوة بخطوة",
+  "sources_hint": "AIM 4-3-18 | مثال السيسنا: P073"
+ },
+ {
+  "id": "P273",
+  "track": "pilot",
+  "module": "P28",
+  "module_title_ar": "الكلام مع المراقب",
+  "order": 273,
+  "title_en": "The airport entry in the Chart Supplement",
+  "title_ar": "صفحة المطار في ملحق الخرائط",
+  "sources_hint": "AIM 9-1-4 | مثال السيسنا: P058"
  }
 ]

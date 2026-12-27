@@ -1,0 +1,395 @@
+{
+ "id": "E276",
+ "track": "engineer",
+ "section": 1,
+ "module": "E31",
+ "order": 276,
+ "title_ar": "موجات الراديو ونطاقات التردد",
+ "title_en": "Radio waves and frequency bands",
+ "ata": [
+  "23",
+  "34"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح كيف يصير التيار المتناوب في الهوائي موجة راديو",
+  "أن يربط بين التردد والطول الموجي: إذا كبر أحدهما صغر الآخر",
+  "أن يميّز الموجة الأرضية والسماوية والفضائية من الطريق الذي تسلكه كل واحدة",
+  "أن يحدد النطاق الذي يعمل فيه كل جهاز راديو في 172S",
+  "أن يفرّق بين عطل في الجهاز ومحطة لا يصل إليها خط النظر"
+ ],
+ "objectives_en": [
+  "Explain how alternating current in an antenna becomes a radio wave",
+  "Relate frequency to wavelength: when one grows, the other shrinks",
+  "Tell the ground wave, the sky wave and the space wave apart by the road each one takes",
+  "State the band in which each radio of the 172S works",
+  "Tell a fault in the unit from a station that the line of sight does not reach"
+ ],
+ "summary_ar": "راديو صامت على ارتفاع منخفض، ثم يعمل بعد الصعود. تعرف ما هي موجة الراديو، ولماذا تنحني الطويلة مع الأرض وتسير القصيرة في خط مستقيم، وفي أي نطاق يعمل كل جهاز في سيسنا 172S، ومتى يكون الصمت عطلاً ومتى لا يكون.",
+ "summary_en": "A radio that is silent down low, and works again after a climb. You learn what a radio wave is, why the long one follows the earth and the short one goes straight, in which band each unit of the Cessna 172S works, and when silence is a fault and when it is not.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "على ارتفاع منخفض نادى طالب البرج مرتين فلم يسمع جواباً. صعد ونادى من جديد، فجاءه الجواب واضحاً. وبعد الهبوط كتب في السجل: جهاز الاتصال يعمل أحياناً. هل تفك الجهاز؟\n\nفي الدرس E096 تعرفت على الوحدات التي خلف الشاشتين. وهنا نتبع ما يخرج من هوائياتها: الموجة. من يعرف نطاق كل جهاز يعرف ماذا ينتظر منه، فلا يفك جهازاً سليماً.",
+   "text_en": "Down low, a student called the tower twice and heard no answer. He climbed and called again, and the answer came in clearly. After landing he wrote in the log: the com radio works sometimes. Do you take the unit out?\n\nIn lesson E096 you met the units behind the two displays. Here we follow what leaves their antennas: the wave. If you know the band of each unit, you know what to expect from it, and you do not remove a healthy one."
+  },
+  {
+   "type": "text",
+   "heading": "من السلك إلى الهواء",
+   "heading_en": "From the wire to the air",
+   "text": "يدفع جهاز الإرسال في الهوائي (Antenna) تياراً متناوباً سريعاً جداً، يذهب ويعود (راجع الدرس E137). فينشأ حول الهوائي مجال كهربائي ومجال مغناطيسي، وينعكسان مع التيار. وانعكاسه سريع إلى حد أن المجال القديم لا يجد وقتاً ليختفي، فيدفعه الجديد بعيداً. هذه هي موجة الراديو (Radio wave)، وسرعتها نحو {{fact:ifh.signal_speed}}.\n\nوعند هوائي الاستقبال يحدث العكس: تولّد الموجة في معدنه جهداً ضعيفاً، فيكبّره الجهاز.\n\nوالموجة وحدها لا تقول شيئاً، ولذلك تسمى الموجة الحاملة (Carrier wave). يغيّر صوتك سعتها، أي ارتفاعها، فتنقله معها. هذا هو تضمين السعة (Amplitude modulation, AM)، وبه يعمل جهاز الاتصال في الطائرة.",
+   "text_en": "The transmitter drives a very fast alternating current into the antenna, there and back (see lesson E137). An electric field and a magnetic field build up around the antenna, and they reverse with the current. The reversal is so fast that the old field has no time to disappear, so the new one pushes it away. This is the radio wave, and its speed is about {{fact:ifh.signal_speed}}.\n\nAt the receiving antenna the opposite happens: the wave produces a weak voltage in its metal, and the unit amplifies it.\n\nThe wave by itself says nothing, so it is called the carrier wave. Your voice changes its amplitude, that is its height, and the wave takes the voice along. This is amplitude modulation (AM), and the com radio of an airplane works with it."
+  },
+  {
+   "type": "text",
+   "heading": "التردد والطول الموجي",
+   "heading_en": "Frequency and wavelength",
+   "text": "التردد (Frequency) هو عدد الدورات في الثانية. والطول الموجي (Wavelength) هو المسافة التي تقطعها الموجة في زمن دورة واحدة.\n\nالسرعة واحدة لكل موجات الراديو. فإذا تضاعف التردد قصر زمن الدورة إلى النصف، وصار الطول الموجي نصف ما كان. التردد المنخفض موجته طويلة، والتردد العالي موجته قصيرة. وهذا الطول هو الذي يحدد طول الهوائي، كما سترى في الدرس E277.",
+   "text_en": "Frequency is the number of cycles in one second. Wavelength is the distance that the wave covers in the time of one cycle.\n\nThe speed is the same for all radio waves. So if the frequency doubles, the time of a cycle becomes half, and the wavelength becomes half of what it was. A low frequency has a long wave, and a high frequency has a short one. This length decides the length of the antenna, as you will see in lesson E277."
+  },
+  {
+   "type": "text",
+   "heading": "نطاقات، وثلاث طرق",
+   "heading_en": "Bands, and three roads",
+   "text": "قُسمت الترددات إلى نطاقات. كل نطاق ترددي (Frequency band) يبدأ حيث ينتهي الذي قبله، وتبلغ نهايته عشرة أضعاف بدايته. تهمك هنا: المنخفض والمتوسط (LF وMF)، والعالي (HF)، والعالي جداً (VHF) من {{fact:radio.vhf_range}}، وفوق العالي (UHF) من {{fact:radio.uhf_range}}. وليست هذه أسماء فقط، فلكل منها طريق.\n\nالموجة الأرضية (Ground wave): موجة LF وMF الطويلة تتبع انحناء الأرض، فتصل إلى ما وراء الأفق.\n\nالموجة السماوية (Sky wave): موجة HF تصعد فيردّها الغلاف المتأين (Ionosphere)، وهو طبقة عالية مشحونة كهربائياً، فتنزل بعيداً جداً. لذلك تُستعمل للكلام فوق المحيطات. لكن هذه الطبقة تتغير بين الليل والنهار، فلا يثبت مكان النزول. ولهذا لا يُعتمد عليها في الملاحة.\n\nالموجة الفضائية (Space wave): موجات VHF وUHF تسير في خط يكاد يكون مستقيماً، ولا يردّها الغلاف المتأين. فلا تصل إلا إذا كان بين الهوائيين خط النظر (Line of sight). ويقطعه انحناء الأرض، والجبل، والبناء. ولهذا تسمع محطات أبعد كلما ارتفعت (راجع الدرس P237).",
+   "text_en": "Frequencies are divided into bands. Each frequency band begins where the one before it ends, and its end is ten times its beginning. These matter here: low and medium (LF and MF), high (HF), very high (VHF) from {{fact:radio.vhf_range}}, and ultra high (UHF) from {{fact:radio.uhf_range}}. These are not only names, for each has its own road.\n\nThe ground wave: the long LF and MF wave follows the curve of the earth, so it reaches places beyond the horizon.\n\nThe sky wave: the HF wave climbs, and the ionosphere, a high layer that is electrically charged, sends it back, so it comes down very far away. That is why it is used for talking across oceans. But this layer changes between night and day, so the place where the wave comes down does not stay the same. That is why it is not relied on for navigation.\n\nThe space wave: VHF and UHF waves travel in a line that is almost straight, and the ionosphere does not send them back. So they arrive only when there is a line of sight between the two antennas. The curve of the earth, a mountain and a building all cut it. That is why you hear stations farther away as you climb (see lesson P237)."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wave_roads",
+   "caption": "محطة واحدة وطائرة واحدة وثلاث طرق للموجة. انحناء الأرض والارتفاعات والأطوال مبالغ فيها للتوضيح.",
+   "caption_en": "One station, one airplane and three roads for the wave. The curve of the earth, the heights and the lengths are exaggerated to make the idea clear.",
+   "steps": [
+    {
+     "at": 0,
+     "text": "طائرة منخفضة وراء الأفق. بينها وبين البرج ينحني سطح الأرض. في الصناديق أربعة نطاقات: كلما زاد التردد قصرت الموجة.",
+     "text_en": "A low airplane beyond the horizon. Between it and the tower the earth curves. The boxes show four bands: the higher the frequency, the shorter the wave."
+    },
+    {
+     "at": 0.16,
+     "text": "الموجة الطويلة في LF وMF تتبع انحناء الأرض، فتصل إلى الطائرة المنخفضة. هذه هي الموجة الأرضية.",
+     "text_en": "The long wave in LF and MF follows the curve of the earth, so it reaches the low airplane. This is the ground wave."
+    },
+    {
+     "at": 0.34,
+     "show": 0.52,
+     "text": "موجة HF تصعد فيردّها الغلاف المتأين. وحين تتغير هذه الطبقة يتغير مكان نزول الموجة، فتهبط قبل الطائرة.",
+     "text_en": "The HF wave climbs, and the ionosphere sends it back. When this layer changes, the place where the wave comes down changes too, and it lands short of the airplane."
+    },
+    {
+     "at": 0.54,
+     "show": 0.7,
+     "text": "موجة VHF تسير في خط النظر. تلامس الأفق ثم تبتعد عن الأرض، والطائرة تحتها في الظل: لا تسمع شيئاً.",
+     "text_en": "The VHF wave goes by line of sight. It touches the horizon and then leaves the earth behind, and the airplane is below it in the shadow: it hears nothing."
+    },
+    {
+     "at": 0.71,
+     "show": 0.85,
+     "text": "تصعد الطائرة فتخرج من الظل. الجهاز نفسه والمحطة نفسها، والآن تصل الموجة.",
+     "text_en": "The airplane climbs out of the shadow. The same unit and the same station, and now the wave arrives."
+    },
+    {
+     "at": 0.86,
+     "text": "موجة GPS من نطاق UHF قصيرة أيضاً، لكنها تأتي من فوق: لا شيء يقطع طريقها إلى السقف.",
+     "text_en": "The GPS wave, in the UHF band, is short too, but it comes from above: nothing cuts its road to the roof."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "أين يقع كل جهاز في 172S؟ من أطول موجة إلى أقصرها",
+   "title_en": "Where does each unit of the 172S sit? From the longest wave to the shortest",
+   "items": [
+    "نطاقا LF وMF: جهاز ADF، ويستقبل منارات NDB في {{fact:aim.ndb_band}}. هو تجهيز اختياري (راجع الدرس P242).",
+    "نطاق HF: لا ترد أجهزته في قائمة معدات دليل المعلومات الذي رجعنا إليه. مكانها طائرات تعبر المحيطات.",
+    "نطاق VHF: منارة العلامة (Marker beacon) على {{fact:radio.marker_freq}}، ثم محطات VOR في {{fact:nav.vor_freq_band}}، ثم الاتصال في {{fact:radio.com_band}}، ومنه تردد الطوارئ {{fact:com.emergency_vhf}}.",
+    "نطاق UHF: مسار النزول (Glideslope) في {{fact:radio.gs_band}}، وجواب المرسل المجيب (Transponder) على {{fact:aim.adsb_1090}}، ونظام GPS على {{fact:radio.gps_l1}}، وجهاز DME إن كان مركّباً.",
+    "وأخيراً جهاز ELT، ونطاقه يختلف باختلاف نوعه. في دليل طراز العدادات الدائرية يرسل على {{fact:elt.freqs_im}}، وكلا الترددين في VHF. والأجهزة الأحدث ترسل أيضاً على {{fact:elt.freq_406}}، وهو في UHF."
+   ],
+   "items_en": [
+    "LF and MF: the ADF, which receives NDB stations in {{fact:aim.ndb_band}}. It is optional equipment (see lesson P242).",
+    "HF: no unit of this band appears in the equipment list of the information manual that we used. Its place is in airplanes that cross oceans.",
+    "VHF: the marker beacon on {{fact:radio.marker_freq}}, then VOR stations in {{fact:nav.vor_freq_band}}, then communication in {{fact:radio.com_band}}, which includes the emergency frequency {{fact:com.emergency_vhf}}.",
+    "UHF: the glideslope in {{fact:radio.gs_band}}, the transponder's reply on {{fact:aim.adsb_1090}}, GPS on {{fact:radio.gps_l1}}, and the DME if it is installed.",
+    "Last, the ELT, whose band depends on its kind. In the manual of the round-gauge model it transmits on {{fact:elt.freqs_im}}, and both frequencies are in VHF. Newer units also transmit on {{fact:elt.freq_406}}, which is in UHF."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائيات الراديو على السقف والذيل وتحت المقصورة",
+   "label_en": "Show on the airplane: the radio antennas on the roof, on the tail and under the cabin",
+   "parts": [
+    "com_antenna",
+    "gps_antenna",
+    "nav_antenna",
+    "transponder_antenna",
+    "marker_antenna",
+    "elt_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي تلاحظه؟",
+   "heading_en": "What do you notice?",
+   "text": "كل ما في 172S تقريباً في VHF وUHF، أي أنه يعمل بخط النظر. لهذا قد يصمت الاتصال وVOR معاً حين تنزل وراء جبل.\n\nوهوائي الملاحة على المثبت العمودي يلتقط نطاقين معاً: VOR من VHF، ومسار النزول من UHF. فالنطاق يصف الموجة، لا علبة الجهاز.\n\nأما GPS فموجته من أقصر الموجات في الطائرة، ومحطته أبعدها. ومع ذلك تصل، لأن الطريق من القمر الصناعي إلى سقف المقصورة مفتوح. فالمهم هو الطريق.",
+   "text_en": "Almost everything in a 172S is in VHF and UHF, which means that it works by line of sight. That is why the com radio and the VOR may go silent together when you descend behind a mountain.\n\nThe navigation antenna on the vertical stabilizer picks up two bands at once: VOR from VHF, and the glideslope from UHF. So a band describes the wave, not the box.\n\nAs for GPS, its wave is among the shortest in the airplane, and its station is the farthest. It arrives all the same, because the road from the satellite to the cabin roof is open. What matters is the road."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض الاتصال ومقبض الملاحة، وكلاهما في نطاق VHF",
+   "label_en": "Show in the cockpit: the COM knob and the NAV knob, both in the VHF band",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "nav_knob",
+    "audio_panel"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تفك الجهاز",
+   "title_en": "Before you remove the unit",
+   "items": [
+    "اسأل الطيار: كم كان ارتفاعك؟ وكم بعدت المحطة؟ وهل كان بينكما جبل أو بناء؟",
+    "جرّب الجهاز نفسه مع محطة قريبة مكشوفة. إن سمعها جيداً فالأرجح أن المحطة الأولى كانت خارج خط النظر.",
+    "جرّب المحطة نفسها بجهاز الاتصال الثاني، ولكل جهاز هوائيه. إن صمت الاثنان فابحث عما هو مشترك: المكان أو المحطة.",
+    "إن بقي جهاز واحد ضعيفاً مع محطة قريبة، فافحص هوائيه وكابله أولاً (E277 وE278)."
+   ],
+   "items_en": [
+    "Ask the pilot: how high were you? How far was the station? Was there a mountain or a building between you?",
+    "Try the same unit with a station that is near and in the open. If it hears it well, the first station was probably outside the line of sight.",
+    "Try the same station with the second com radio; each radio has its own antenna. If both are silent, look for what they share: the place or the station.",
+    "If one unit stays weak even with a near station, check its antenna and cable first (E277 and E278)."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا أحد يسمعك في الوادي",
+   "title_en": "Nobody hears you in the valley",
+   "text": "مدى تردد الطوارئ نفسه محدود بخط النظر. فإن ناديت من ارتفاع منخفض ولم يجبك أحد، فقد لا تكون موجتك وصلت. لهذا ينصح دليل AIM من يحتاج إلى المساعدة أن يصعد إن أمكن، فيتحسن الاتصال.",
+   "text_en": "Even the emergency frequency has a range that is limited by line of sight. If you call from low down and nobody answers, your wave may not have arrived. That is why the AIM advises a pilot who needs help to climb if possible, so that communication improves."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرة على الأرض لا تسمع محطة VOR بعيدة، ثم تسمعها بعد الصعود. وجهاز ADF في الطائرة نفسها سمع منارة بعيدة وهو على الأرض. هل في جهاز VOR عطل؟",
+   "q_en": "An airplane on the ground does not hear a distant VOR station, and hears it after climbing. The ADF in the same airplane heard a distant beacon while it was on the ground. Is there a fault in the VOR receiver?",
+   "a_ar": "لا. موجة VOR من نطاق VHF وتسير في خط مستقيم تقريباً، والمحطة كانت تحت الأفق. وموجة المنارة طويلة تتبع انحناء الأرض، فوصلت. كل جهاز فعل ما يسمح به نطاقه.",
+   "a_en": "No. The VOR wave is in the VHF band and goes almost straight, and the station was below the horizon. The beacon's wave is long and follows the curve of the earth, so it arrived. Each unit did what its band allows."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«التردد الأعلى يصل أبعد.» لا. الموجة الأرضية مثلاً تصل أبعد كلما انخفض ترددها. التردد يحدد الطريق، والطريق يحدد من يسمع.\n\n«VHF تعني الاتصال.» محطات VOR ومنارة العلامة في النطاق نفسه.\n\n«لم يسمع على الأرض، إذن هو معطل.» اسأل أولاً عن خط النظر، ثم عن الجهاز.\n\n«موجة HF تنحني مع الأرض.» لا، بل تصعد ثم يردّها الغلاف المتأين. التي تنحني هي الطويلة.",
+   "text_en": "“A higher frequency reaches farther.” No. The ground wave, for example, reaches farther as its frequency gets lower. Frequency decides the road, and the road decides who hears.\n\n“VHF means communication.” VOR stations and the marker beacon are in the same band.\n\n“It heard nothing on the ground, so it is broken.” Ask about the line of sight first, then about the unit.\n\n“The HF wave bends with the earth.” No, it climbs, and then the ionosphere sends it back. The one that bends is the long wave."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "تيار سريع في هوائي يصنع موجة. كلما زاد التردد قصرت الموجة. الطويلة تتبع الأرض، وHF ترتد من الأعلى، وVHF وUHF تسيران في خط النظر. وأجهزة 172S كلها تقريباً من النوع الأخير، فأول سؤال عن راديو صامت: هل ترى الهوائياتُ بعضها؟",
+   "text_en": "A fast current in an antenna makes a wave. The higher the frequency, the shorter the wave. The long one follows the earth, HF comes back from above, and VHF and UHF go by line of sight. Almost all the units of the 172S are of this last kind, so the first question about a silent radio is: can the antennas see each other?"
+  }
+ ],
+ "key_terms": [
+  "radio_wave",
+  "wavelength",
+  "frequency",
+  "frequency_band",
+  "carrier_wave",
+  "amplitude_modulation",
+  "ground_wave",
+  "sky_wave",
+  "space_wave",
+  "ionosphere",
+  "line_of_sight",
+  "antenna"
+ ],
+ "facts_used": [
+  "aim.adsb_1090",
+  "aim.ndb_band",
+  "com.emergency_vhf",
+  "elt.freq_406",
+  "elt.freqs_im",
+  "ifh.signal_speed",
+  "nav.vor_freq_band",
+  "radio.com_band",
+  "radio.gps_l1",
+  "radio.gs_band",
+  "radio.marker_freq",
+  "radio.uhf_range",
+  "radio.vhf_range"
+ ],
+ "parts": [
+  "com_antenna",
+  "gps_antenna",
+  "nav_antenna",
+  "transponder_antenna",
+  "marker_antenna",
+  "elt_antenna"
+ ],
+ "cockpit": [
+  "com_knob",
+  "nav_knob",
+  "audio_panel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "إذا تضاعف تردد الموجة، ماذا يحدث لطولها الموجي؟",
+   "q_en": "If the frequency of a wave doubles, what happens to its wavelength?",
+   "choices_ar": [
+    "يتضاعف",
+    "لا يتغير",
+    "يصير النصف",
+    "يصير الربع"
+   ],
+   "choices_en": [
+    "It doubles",
+    "It does not change",
+    "It becomes half",
+    "It becomes a quarter"
+   ],
+   "answer": 2,
+   "explain_ar": "السرعة ثابتة. ضعف الدورات في الثانية يعني نصف الزمن لكل دورة، فتقطع الموجة في الدورة نصف المسافة.",
+   "explain_en": "The speed is fixed. Twice the cycles in a second means half the time for each cycle, so the wave covers half the distance in one cycle."
+  },
+  {
+   "q_ar": "طائرة منخفضة وراء الأفق. أي إشارة تصلها على الأرجح؟",
+   "q_en": "An airplane is low, beyond the horizon. Which signal most likely reaches it?",
+   "choices_ar": [
+    "إشارة منارة NDB",
+    "إشارة محطة VOR",
+    "صوت البرج على تردد VHF",
+    "إشارة جهاز DME"
+   ],
+   "choices_en": [
+    "The signal of an NDB",
+    "The signal of a VOR station",
+    "The tower's voice on a VHF frequency",
+    "The signal of a DME"
+   ],
+   "answer": 0,
+   "explain_ar": "موجة NDB طويلة فتتبع انحناء الأرض. والثلاث الأخرى من VHF وUHF، وتحتاج إلى خط النظر.",
+   "explain_en": "The NDB wave is long, so it follows the curve of the earth. The other three are VHF and UHF, and they need a line of sight."
+  },
+  {
+   "q_ar": "لماذا لا يُعتمد على الموجة السماوية في الملاحة؟",
+   "q_en": "Why is the sky wave not relied on for navigation?",
+   "choices_ar": [
+    "لأنها لا تصل إلى أبعد من الأفق",
+    "لأنها أبطأ من غيرها",
+    "لأن الجبال تردها",
+    "لأن الطبقة التي تردها تتغير، فيتغير طريقها"
+   ],
+   "choices_en": [
+    "Because it does not get past the horizon",
+    "Because it is slower than the others",
+    "Because mountains send it back",
+    "Because the layer that sends it back changes, so its road changes"
+   ],
+   "answer": 3,
+   "explain_ar": "الغلاف المتأين يتغير بين الليل والنهار، فلا يبقى طريق الموجة ثابتاً. وهي تصل بعيداً جداً، وكل موجات الراديو بسرعة واحدة.",
+   "explain_en": "The ionosphere changes between night and day, so the road of the wave does not stay the same. It does reach very far, and all radio waves have the same speed."
+  },
+  {
+   "q_ar": "أي هذه الأجهزة في 172S يعمل في نطاق UHF؟",
+   "q_en": "Which of these units in a 172S works in the UHF band?",
+   "choices_ar": [
+    "مستقبل منارة العلامة",
+    "جهاز المرسل المجيب",
+    "جهاز الاتصال الأول",
+    "مستقبل VOR"
+   ],
+   "choices_en": [
+    "The marker beacon receiver",
+    "The transponder",
+    "The first com radio",
+    "The VOR receiver"
+   ],
+   "answer": 1,
+   "explain_ar": "جواب المرسل المجيب في UHF. أما منارة العلامة ومحطات VOR والاتصال ففي VHF.",
+   "explain_en": "The transponder's reply is in UHF. The marker beacon, VOR stations and communication are in VHF."
+  },
+  {
+   "q_ar": "كتب الطيار: جهاز الاتصال لا يسمع محطة بعيدة على ارتفاع منخفض. ما أول خطوة؟",
+   "q_en": "The pilot wrote: the com radio does not hear a distant station at low altitude. What is the first step?",
+   "choices_ar": [
+    "استبدال جهاز الاتصال",
+    "استبدال الهوائي",
+    "تجربة الجهاز مع محطة قريبة مكشوفة",
+    "استبدال لوحة الصوت"
+   ],
+   "choices_en": [
+    "Replace the com radio",
+    "Replace the antenna",
+    "Try the radio with a near station in the open",
+    "Replace the audio panel"
+   ],
+   "answer": 2,
+   "explain_ar": "إن سمع الجهاز محطة قريبة جيداً، فالأرجح أن البعيدة كانت خارج خط النظر. هذه التجربة لا تفك شيئاً، وتفصل بين المكان والعطل.",
+   "explain_en": "If the radio hears a near station well, the distant one was probably outside the line of sight. This trial takes nothing apart, and it separates the place from the fault."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-29 to 11-33, Figures 11-75 and 11-78"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, p. 11-54 (transponder reply)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, pp. 9-2 and 9-3, Figure 9-1"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 2, p. 2-2 (communication frequencies); Chapter 9, p. 9-26 (speed of the signal)"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-2 and 1-1-3 a, p. 1-1-1; 1-1-9 d 1, p. 1-1-16; 1-1-18 a 3, p. 1-1-42"
+  },
+  {
+   "id": "AIM",
+   "loc": "6-3-1 h, p. 6-3-1; 6-3-2, p. 6-3-2 (climb for improved communications); 6-2-4, p. 6-2-2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, pp. 16-22 and 16-23, Figure 16-28"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67 (antennas); Section 6, equipment list, pp. 6-19 to 6-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-49 (ELT frequencies)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حدود نطاقي VHF وUHF، وتردد منارة العلامة.",
+   "reason": "Facts radio.vhf_range, radio.uhf_range and radio.marker_freq were read in AF Figure 11-75, p. 11-31 (the band limits also stand in the text of that page); they wait for a second check."
+  },
+  {
+   "claim_ar": "نطاق ترددات الاتصال المدني، ونطاق مسار النزول، وتردد GPS.",
+   "reason": "Facts radio.com_band (IFH p. 2-2), radio.gs_band (AIM 1-1-9 d 1) and radio.gps_l1 (AIM 1-1-18 a 3) were read on those pages; they wait for a second check. AF Figure 11-75 prints rounded values for the same three."
+  },
+  {
+   "claim_ar": "لا ترد أجهزة من نطاق HF في قائمة معدات 172S.",
+   "reason": "Read in the equipment list of the NAV III Information Manual (2005/2006) only. An aircraft may carry equipment that was added later: its own equipment list decides."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

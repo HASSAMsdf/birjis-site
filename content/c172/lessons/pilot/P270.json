@@ -1,0 +1,337 @@
+{
+ "id": "P270",
+ "track": "pilot",
+ "section": 1,
+ "module": "P28",
+ "order": 270,
+ "title_ar": "اهبط وقف قبل التقاطع",
+ "title_en": "Land and hold short",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح ما يطلبه تصريح الهبوط والوقوف قبل التقاطع، وأين ينتهي مدرجه.",
+  "أن يقارن مسافة الهبوط المتاحة بما تحتاجه 172S، ومنها الجزء الذي في الهواء.",
+  "أن يعيد القراءة كاملة، وفيها Hold short of.",
+  "أن يذكر متى يرفض، ولماذا لا يشارك الطالب.",
+  "أن يصف ما يفعله إن احتاج إلى إعادة المحاولة بعد القبول."
+ ],
+ "objectives_en": [
+  "Explain what a land and hold short clearance asks for, and where his runway ends.",
+  "Compare the available landing distance with what the 172S needs, including the part in the air.",
+  "Read back in full, including Hold short of.",
+  "Say when to refuse, and why a student does not take part.",
+  "Describe what he does if he needs a go-around after accepting."
+ ],
+ "summary_ar": "تهبط وتقف قبل مدرج متقاطع كي تعبره طائرة أخرى. ما مسافة الهبوط المتاحة، وكيف تقارنها بما تحتاجه 172S اليوم، ومتى تقول Unable، وماذا تعيد قراءته، ولماذا لا يشارك الطالب.",
+ "summary_en": "You land and stop before a crossing runway so that another aircraft can use it. What the available landing distance is, how to compare it with what the 172S needs today, when to say Unable, what to read back, and why a student does not take part.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "أنت على الاقتراب النهائي، ويقول لك البرج: مصرّح لك بالهبوط، وقف قبل المدرج المتقاطع. في تلك اللحظة قصر مدرجك، وصار الجزء الذي بعد التقاطع لطائرة أخرى.\n\nمعك ثوانٍ للجواب. إن قبلت ولم تقف طائرتك قبل الخط، دخلت طريق تلك الطائرة. لذلك يُتخذ هذا القرار على الأرض، قبل أن تسمع السؤال. الدرس P066 علّمك الوقوف عند الخط وأنت تدرج. وهنا يأتي الخط وأنت تهبط.",
+   "text_en": "You are on final approach, and the tower tells you: cleared to land, and hold short of the crossing runway. At that moment your runway became shorter, and the part beyond the intersection belongs to another aircraft.\n\nYou have seconds to answer. If you accept and your airplane does not stop before the line, you have entered the path of that aircraft. That is why this decision is made on the ground, before you hear the question. Lesson P066 taught you to stop at the line while you taxi. Here the line comes while you are landing."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "هذا الإجراء وشروطه هنا من كتب FAA، أي ممارسة الولايات المتحدة، ونستعمله مثالاً. راجع دليل معلومات الطيران (AIP) في بلدك قبل أن تتوقعه أو تقبله.",
+   "text_en": "This procedure and its conditions come here from the FAA books, that is, the practice of the United States, and we use it as an example. Check your country's Aeronautical Information Publication (AIP) before you expect it or accept it."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يطلبه منك البرج؟",
+   "heading_en": "What does the tower ask of you?",
+   "text": "اسمه الهبوط والوقوف قبل التقاطع (Land and hold short operations, LAHSO). تهبط، ثم تقف قبل مدرج متقاطع، أو ممر متقاطع، أو نقطة محددة على مدرجك. فائدته للمطار: طائرتان تعملان في الوقت نفسه على مدرجين يتقاطعان.\n\nوالمسافة التي لك كي تهبط فيها وتقف قبل النقطة اسمها مسافة الهبوط المتاحة (Available landing distance, ALD). تجدها منشورة في دليل المطارات (Chart supplement)، وإن سألت المراقب أعطاك إياها.\n\nوعلى المدرج عند النقطة علامة صفراء: خطان متصلان من جهتك، ثم خطان متقطعان. وبجانبها لوحة حمراء بكتابة بيضاء. وقد تجد في الأرض صف أضواء بيضاء نابضة، تعمل ما دام هذا الإجراء مستعملاً. لكن بعض المطارات لا يملك كل هذه العلامات، فاعرف مكان النقطة من مخطط المطار.",
+   "text_en": "Its name is land and hold short operations (LAHSO). You land, and then you stop before a crossing runway, a crossing taxiway, or a designated point on your own runway. The airport gains from it: two aircraft work at the same time on two runways that cross.\n\nThe distance that you have in which to land and stop before the point is called the available landing distance (ALD). You find it published in the Chart Supplement, and if you ask the controller, he gives it to you.\n\nOn the runway, at the point, there is a yellow marking: two solid lines on your side, then two dashed lines. Beside it is a red sign with white writing. You may also find a row of pulsing white lights in the pavement, which are on as long as this procedure is in use. But some airports do not have all of these, so know where the point is from the airport diagram."
+  },
+  {
+   "type": "text",
+   "heading": "مسافتان، وقرار واحد",
+   "heading_en": "Two distances, one decision",
+   "text": "المتاح ثابت ومنشور. أما ما تحتاجه طائرتك فيتغير كل يوم.\n\nفي مواصفات 172S، بالوزن الأقصى وعند سطح البحر وبلا ريح وعلى مدرج معبّد مستوٍ جاف، تحتاج الطائرة إلى {{fact:perf.ldg_50ft}} من فوق عائق حتى الوقوف. منها {{fact:perf.ldg_ground_roll}} فقط على العجلات، والباقي في الهواء. ومن هنا الفخ: ينظر الطالب إلى قوة الفرامل، وينسى المدرج الذي يمر من تحته قبل أن يلمس.\n\nوهذا رقم هبوط قصير بأقصى فرملة، لا هبوطك في يوم عادي. ريح خفيفة من خلفك، أو سرعة زائدة، أو لمس متأخر، وتطول المسافة. كيف تحسبها؟ راجع الدرس P223، ثم أضف هامشاً تتفق عليه مع مدربك. وقارن المجموع بالمتاح قبل أن تطير.",
+   "text_en": "The available distance is fixed and published. What your airplane needs changes every day.\n\nIn the 172S specifications, at maximum weight, at sea level, with no wind, on a level, paved, dry runway, the airplane needs {{fact:perf.ldg_50ft}} from over an obstacle to a stop. Only {{fact:perf.ldg_ground_roll}} of that is on the wheels, and the rest is in the air. Here is the trap: a student looks at the strength of the brakes and forgets the runway that passes under him before he touches down.\n\nAnd this is the number for a short-field landing with maximum braking, not for your landing on an ordinary day. A light wind from behind, some extra speed or a late touchdown, and the distance grows. How do you calculate it? Go back to lesson P223, then add a margin that you agree on with your instructor. Compare the total with the available distance before you fly."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "two_tapes_to_line",
+   "caption": "مسافتان من عتبة المدرج: المتاح حتى الخط، وما تحتاجه طائرتك اليوم (الرسم بلا مقياس)",
+   "caption_en": "Two distances from the threshold: what is available to the line, and what your airplane needs today (not to scale)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "مدرجك ينتهي عند الخط الأصفر. ما بعده لطائرة أخرى على المدرج المتقاطع.",
+     "text_en": "Your runway ends at the yellow line. What is beyond it belongs to another aircraft on the crossing runway."
+    },
+    {
+     "at": 0.14,
+     "show": 0.26,
+     "text": "ضع المسافتين معاً. ما تحتاجه يبدأ في الهواء، وبقي هامش قبل الخط: تقبل وتعيد القراءة.",
+     "text_en": "Put the two distances together. What you need begins in the air, and a margin is left before the line: you accept and read back."
+    },
+    {
+     "at": 0.3,
+     "show": 0.52,
+     "text": "لمست مبكراً، ووقفت قبل الخط، والطائرة الأخرى تقلع أمامك.",
+     "text_en": "You touched down early and stopped before the line, and the other aircraft takes off ahead of you."
+    },
+    {
+     "at": 0.6,
+     "show": 0.79,
+     "text": "يوم آخر، والريح من خلفك. المتاح لم يتغير، وما تحتاجه تجاوز الخط. تقول Unable مبكراً.",
+     "text_en": "Another day, and the wind is behind you. The available distance has not changed, and what you need goes past the line. You say Unable early."
+    },
+    {
+     "at": 0.84,
+     "text": "المدرج كله لك الآن: تتابع الدرج بعد الخط، والطائرة الأخرى تنتظر. جواب واحد مبكر حلّ المسألة.",
+     "text_en": "The whole runway is yours now: you roll on past the line, and the other aircraft waits. One early answer solved the problem."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "القبول والرفض بيدك أنت",
+   "heading_en": "Accepting and refusing are in your hands",
+   "text": "قائد الطائرة هو صاحب القرار النهائي. لا يلزمك أن تقبل، ولا يلزمك أن تعتذر. قل Unable، واطلب طول المدرج كاملاً أو مدرجاً آخر (راجع الدرس P268). وقلها مبكراً، والأفضل قبل أن يصدر التصريح، كي يرتب المراقب الطائرة الأخرى.\n\nوأنت طالب؟ يقول AIM إن الطالب ومن لا يعرف هذا الإجراء ينبغي ألا يشاركا فيه. ويقول PHAK إنه غير مسموح للطالب في طيرانه المنفرد. فجوابك جاهز: Unable, student pilot.\n\nوشروط الجو تساعدك: لا يُعطى إلا بسقف {{fact:vfr.ceiling_surface_area}} ورؤية {{fact:vfr.vis_basic}} على الأقل. ويضيف PHAK أنه لا يُستعمل على مدرج مبتل، ولا يُسمح به ليلاً في العادة.",
+   "text_en": "The pilot in command has the final decision. You do not have to accept, and you do not have to apologize. Say Unable, and ask for the full length of the runway or for another runway (go back to lesson P268). Say it early, best of all before the clearance is issued, so that the controller can arrange the other aircraft.\n\nAnd if you are a student? The AIM says that student pilots, and pilots who do not know this procedure, should not take part in it. PHAK says that it is not authorized for a student on a solo flight. So your answer is ready: Unable, student pilot.\n\nThe weather conditions help you too: it is given only with a ceiling of {{fact:vfr.ceiling_surface_area}} and a visibility of {{fact:vfr.vis_basic}} at least. PHAK adds that it is not used on a wet runway, and is generally not authorized at night."
+  },
+  {
+   "type": "steps",
+   "title": "إن قبلت",
+   "title_en": "If you accept",
+   "items": [
+    "أعد القراءة كاملة، وفيها كلمتا Hold short of ثم اسم المدرج أو الممر: Cleared to land runway zero niner, hold short of runway three six.",
+    "المس في أول المدرج، وبسرعتك الصحيحة.",
+    "اخرج من أول ممر مناسب قبل النقطة، إلا إذا طلب البرج غير ذلك.",
+    "إن لم تجد ممراً فقف قبل الخط. لا يتجاوزه أي جزء من الطائرة، ولا حتى المروحة.",
+    "ابقَ واقفاً حتى يأذن لك البرج بالعبور."
+   ],
+   "items_en": [
+    "Read back in full, with the words Hold short of and then the name of the runway or taxiway: Cleared to land runway zero niner, hold short of runway three six.",
+    "Touch down at the beginning of the runway, at your correct speed.",
+    "Leave at the first convenient taxiway before the point, unless the tower asks for something else.",
+    "If there is no taxiway, stop before the line. No part of the airplane goes past it, not even the propeller.",
+    "Stay there until the tower permits you to cross."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "وإن فسد الهبوط بعد القبول؟",
+   "heading_en": "And if the landing goes wrong after you accept?",
+   "text": "القبول لا يمنعك من إعادة المحاولة (Go-around). إن كنت عالياً أو سريعاً، فلا تضغط الطائرة على المدرج كي تفي بوعدك.\n\nلكن هناك فرقاً عن كل إعادة محاولة أخرى: أمامك طائرة تعبر أو تقلع على المدرج المتقاطع. فانظر إليها، وحافظ على البعد عنها، وأخبر المراقب حالاً. وكلما قررت أبكر، كانت المسافة بينكما أكبر.\n\nوانتبه إلى الحالة المعاكسة: إن سمعت Cleared to land وحدها، فالمدرج كله لك، ولا تعني لك علامات الوقوف عليه شيئاً في هبوطك.",
+   "text_en": "Accepting does not stop you from making a go-around. If you are high or fast, do not force the airplane onto the runway in order to keep your promise.\n\nBut there is one difference from every other go-around: ahead of you an aircraft is crossing or taking off on the crossing runway. So look at it, keep your distance from it, and tell the controller at once. The earlier you decide, the greater the distance between you.\n\nNotice the opposite case too: if you hear Cleared to land alone, the whole runway is yours, and the hold short markings on it mean nothing for your landing."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ما يقرر مسافة الهبوط. القلّابات للجزء الذي في الهواء، والإطارات والفرامل للجزء الذي على الأرض",
+   "label_en": "Show on the airplane: what decides the landing distance. The flaps for the part in the air, the tires and brakes for the part on the ground",
+   "parts": [
+    "wing_flaps",
+    "main_wheel_tire",
+    "disc_brake",
+    "toe_brake"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: زر الإرسال للجواب المبكر، ومؤشر القلّابات، وشريط السرعة الذي يخبرك هل ما زال حسابك صحيحاً",
+   "label_en": "Show in the cockpit: the transmit button for the early answer, the flap indicator, and the airspeed tape that tells you whether your calculation still holds",
+   "panel": "nxi",
+   "hotspots": [
+    "mic_switch",
+    "flap_lever_indicator",
+    "airspeed_tape"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الشك يعني لا",
+   "title_en": "Doubt means no",
+   "text": "إن لم تكن تعرف المسافة المتاحة، أو لم تحسب ما تحتاجه اليوم، أو لا ترى نقطة الوقوف، فالجواب Unable. ليس هذا وقت الحساب.",
+   "text_en": "If you do not know the available distance, or you have not calculated what you need today, or you cannot see the hold short point, the answer is Unable. This is not the time to calculate."
+  },
+  {
+   "type": "check",
+   "q_ar": "قبلت أن تقف قبل المدرج المتقاطع، وعلى الاقتراب القصير صارت الريح من خلفك وزادت سرعتك فوق الأرض. ماذا تفعل؟",
+   "q_en": "You accepted to hold short of the crossing runway, and on short final the wind is now behind you and your groundspeed has grown. What do you do?",
+   "a_ar": "حسابي لم يعد صحيحاً. أعيد المحاولة مبكراً، وأبقى بعيداً عن الطائرة العابرة، وأخبر البرج حالاً. ولا أهبط وأنا آمل أن تكفي الفرامل.",
+   "a_en": "My calculation no longer holds. I go around early, stay away from the crossing aircraft, and tell the tower at once. I do not land in the hope that the brakes will be enough."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تقبل من الحرج، ثم تحسب.\n• أن تقارن المسافة المتاحة بالدرج على الأرض وحده.\n• أن تعيد قراءة الهبوط وتنسى Hold short of.\n• أن تعبر الخط لأن المدرج أمامك يبدو خالياً.\n• أن ترفض متأخراً، والطائرة الأخرى بدأت تتحرك.",
+   "text_en": "• Accepting out of embarrassment, and then calculating.\n• Comparing the available distance with the ground roll alone.\n• Reading back the landing and forgetting Hold short of.\n• Crossing the line because the runway ahead looks empty.\n• Refusing late, when the other aircraft has begun to move."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اعرف المسافة المتاحة واحسب ما تحتاجه قبل أن تطير. إن كان المتاح أكبر بهامش مريح، ولك تدريب على هذا الإجراء، فاقبل وأعد القراءة مع Hold short of وقف قبل الخط. وإلا فقل Unable مبكراً. والطالب لا يشارك فيه. وإعادة المحاولة تبقى حقك، مع عين على الطائرة العابرة.",
+   "text_en": "Know the available distance and calculate what you need before you fly. If the available distance is greater by a comfortable margin, and you have training in this procedure, accept, read back with Hold short of, and stop before the line. If not, say Unable early. A student does not take part in it. A go-around remains your right, with an eye on the crossing aircraft."
+  }
+ ],
+ "key_terms": [
+  "land_and_hold_short",
+  "available_landing_distance",
+  "landing_distance",
+  "landing_roll",
+  "hold_short_instruction",
+  "holding_position_marking",
+  "chart_supplement",
+  "pilot_in_command",
+  "readback",
+  "go_around"
+ ],
+ "facts_used": [
+  "perf.ldg_50ft",
+  "perf.ldg_ground_roll",
+  "vfr.ceiling_surface_area",
+  "vfr.vis_basic"
+ ],
+ "parts": [
+  "wing_flaps",
+  "main_wheel_tire",
+  "disc_brake",
+  "toe_brake"
+ ],
+ "cockpit": [
+  "mic_switch",
+  "flap_lever_indicator",
+  "airspeed_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تقارنه قبل أن تقبل؟",
+   "q_en": "What do you compare before you accept?",
+   "choices_ar": [
+    "الدرج على الأرض بطول المدرج كله",
+    "مسافة الهبوط المتاحة بالمسافة الكلية التي تحتاجها اليوم مع هامشك",
+    "سرعة طائرتك بسرعة الطائرة الأخرى",
+    "وزن طائرتك بعرض المدرج"
+   ],
+   "choices_en": [
+    "The ground roll with the whole length of the runway",
+    "The available landing distance with the total distance that you need today plus your margin",
+    "The speed of your airplane with the speed of the other aircraft",
+    "The weight of your airplane with the width of the runway"
+   ],
+   "answer": 1,
+   "explain_ar": "المتاح ينتهي عند نقطة الوقوف، وما تحتاجه يبدأ في الهواء قبل اللمس.",
+   "explain_en": "The available distance ends at the hold short point, and what you need begins in the air, before touchdown."
+  },
+  {
+   "q_ar": "ماذا يجب أن تسمع في إعادة قراءتك؟",
+   "q_en": "What must be heard in your readback?",
+   "choices_ar": [
+    "Roger, will try",
+    "Cleared to land فقط",
+    "Cleared to land مع رقم مدرجك، ثم Hold short of واسم المدرج أو الممر",
+    "نداء الطائرة العابرة"
+   ],
+   "choices_en": [
+    "Roger, will try",
+    "Cleared to land only",
+    "Cleared to land with your runway number, then Hold short of and the name of the runway or taxiway",
+    "The call sign of the crossing aircraft"
+   ],
+   "answer": 2,
+   "explain_ar": "المراقب يحتاج إلى القراءة كاملة، وHold short of أهم ما فيها.",
+   "explain_en": "The controller needs the full readback, and Hold short of is its most important part."
+  },
+  {
+   "q_ar": "أنت طالب في طيران منفرد، وعُرض عليك هذا التصريح. ماذا تقول؟",
+   "q_en": "You are a student on a solo flight, and you are offered this clearance. What do you say?",
+   "choices_ar": [
+    "Unable, student pilot، وأطلب المدرج كاملاً",
+    "أقبل إن كان المدرج طويلاً",
+    "أقبل ثم أعيد المحاولة",
+    "أسكت وأهبط"
+   ],
+   "choices_en": [
+    "Unable, student pilot, and I ask for the full length",
+    "I accept if the runway is long",
+    "I accept and then go around",
+    "I stay silent and land"
+   ],
+   "answer": 0,
+   "explain_ar": "في قواعد هذا المثال لا يُسمح به للطالب المنفرد، والرفض المبكر يساعد المراقب.",
+   "explain_en": "In the rules of this example it is not authorized for a solo student, and an early refusal helps the controller."
+  },
+  {
+   "q_ar": "هبطت ووقفت قبل الخط، والمدرج المتقاطع يبدو خالياً. ماذا بعد؟",
+   "q_en": "You have landed and stopped before the line, and the crossing runway looks empty. What next?",
+   "choices_ar": [
+    "أعبر بسرعة",
+    "أستدير وأعود على المدرج",
+    "أعبر إن مرّت دقيقة",
+    "أبقى واقفاً حتى يأذن لي البرج"
+   ],
+   "choices_en": [
+    "I cross quickly",
+    "I turn around and go back along the runway",
+    "I cross if a minute has passed",
+    "I stay there until the tower permits me"
+   ],
+   "answer": 3,
+   "explain_ar": "الخط لا يُعبر إلا بتصريح. وخلوّ المدرج ليس تصريحاً.",
+   "explain_en": "The line is crossed only with a clearance. An empty runway is not a clearance."
+  },
+  {
+   "q_ar": "سمعت Cleared to land runway zero niner، ولا شيء عن الوقوف. وعلى المدرج علامة وقوف صفراء. ماذا تعني لك في هبوطك؟",
+   "q_en": "You hear Cleared to land runway zero niner, and nothing about holding short. There is a yellow hold marking on the runway. What does it mean for your landing?",
+   "choices_ar": [
+    "يجب أن أقف عندها دائماً",
+    "المدرج كله لي، فلا أقف عندها",
+    "ألمس بعدها",
+    "أعيد المحاولة"
+   ],
+   "choices_en": [
+    "I must always stop at it",
+    "The whole runway is mine, so I do not stop at it",
+    "I touch down beyond it",
+    "I go around"
+   ],
+   "answer": 1,
+   "explain_ar": "تصريح الهبوط وحده يعطيك طول المدرج كاملاً.",
+   "explain_en": "A landing clearance alone gives you the full length of the runway."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-3-11, Pilot Responsibilities When Conducting Land and Hold Short Operations (LAHSO), pp. 4-3-21 to 4-3-24"
+  },
+  {
+   "id": "AIM",
+   "loc": "2-3-5a2, Holding Position Markings on Runways, p. 2-3-15; 2-1-5e, Land and Hold Short Lights, p. 2-1-7"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Land and Hold Short Operations (LAHSO), pp. 14-10 to 14-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii; facts only"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Figure 5-11, Short Field Landing Distance, p. 5-23; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

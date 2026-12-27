@@ -1,0 +1,339 @@
+{
+ "id": "E257",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 257,
+ "title_ar": "تركيب خرطوم مرن بلا التواء ولا احتكاك",
+ "title_en": "Installing a flexible hose without twist or chafing",
+ "ata": [
+  "20",
+  "79"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يطابق خرطوماً بديلاً من المطبوع على غلافه قبل أن يركبه.",
+  "أن يشرح كيف يولد الالتواء عند شد الصامولة، وكيف يمنعه مفتاح ثانٍ.",
+  "أن يحدد أين يبدأ الانحناء، ولماذا يُترك ارتخاء في الطول.",
+  "أن يختار موضع المشبك المبطن ويفحص الخلوص كما يكون والمحرك يهتز."
+ ],
+ "objectives_en": [
+  "Match a replacement hose from what is printed on its cover before fitting it.",
+  "Explain how twist is born as the nut is tightened, and how a second wrench prevents it.",
+  "Say where the bend begins, and why slack is left in the length.",
+  "Choose the place of the cushion clamp and check the clearance as it is when the engine shakes."
+ ],
+ "summary_ar": "ركّب خرطوم زيت من أوله إلى آخره: تعرف متى يولد الالتواء، وأين يبدأ الانحناء، ولماذا لا يكفي خلوص تراه والمحرك ساكن. الخط المطبوع على الغلاف هو شاهدك.",
+ "summary_en": "Fit an oil hose from start to finish: learn when the twist is born, where the bend begins, and why a clearance seen with the engine still is not enough. The line printed on the cover is your witness.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "خرطوم زيت جديد رُكّب قبل أيام، وتحته اليوم قطرة. الخرطوم سليم، لكن صامولته ارتخت. وعلى ظهره خط مطبوع كان يجب أن يكون مستقيماً، فإذا هو يلتف حوله كالحبل. الخطأ وقع في الدقيقة الأخيرة من التركيب، حين شُدّت الصامولة بمفتاح واحد.\n\nالدرس E032 أعطاك قواعد الخرطوم المرن (Flexible hose). هنا تركّب خرطوماً واحداً من أوله إلى آخره، وترى متى يولد كل خطأ. ومثالنا خرطوم الزيت الساخن في 172S، بين علبة الملحقات في مؤخرة المحرك ومبرّد الزيت على الحاجز الخلفي الأيمن.",
+   "text_en": "A new oil hose was fitted a few days ago, and today there is a drop under it. The hose is sound, but its nut has backed off. Along its back runs a printed line that should be straight, and it winds around the hose like a rope. The mistake was made in the last minute of the job, when the nut was tightened with one wrench.\n\nLesson E032 gave you the rules of the flexible hose. Here you fit one hose from start to finish and see when each mistake is born. Our example is the hot oil hose of the 172S, between the accessory housing at the back of the engine and the oil cooler on the right rear baffle."
+  },
+  {
+   "type": "text",
+   "heading": "قبل المفتاح: هل هذا هو الخرطوم؟",
+   "heading_en": "Before the wrench: is this the hose?",
+   "text": "اقرأ المطبوع على الغلاف. فيه نوع الخرطوم ومقاسه وصانعه، والربع والسنة اللذان صُنع فيهما. البديل يكون بالنوع والمقاس والطول أنفسها التي يحددها دليل الصيانة.\n\nوالرقم بعد الشرطة يقول أي مقاس أنبوب يناسبه الخرطوم. هو ليس قطره الداخلي ولا الخارجي، فلا تقسه بالمسطرة لتختار بديلاً.\n\nوبعض الخراطيم يأتي مثنياً من المصنع. لا تقوّمه، ولو بدا أن الطول لا يكفي. وأبقِ الغطاء على الطرفين حتى لحظة الربط، فذرة وسخ تدخل الآن تصل إلى ما بعد الخرطوم.",
+   "text_en": "Read what is printed on the cover. It gives the type of the hose, its size and its maker, and the quarter and the year in which it was made. The replacement has the same type, size and length, as the maintenance manual sets them.\n\nThe number after the dash tells which size of tube the hose suits. It is neither its inside nor its outside diameter, so do not measure it with a ruler to choose a replacement.\n\nSome hoses come bent from the factory. Do not straighten one, even if it seems too short. And leave the caps on both ends until the moment you connect it, because a speck of dirt that gets in now travels on past the hose."
+  },
+  {
+   "type": "text",
+   "heading": "الطول: ارتخاء محسوب",
+   "heading_en": "Length: slack on purpose",
+   "text": "حين يأتي الضغط يتغير طول الخرطوم، ويغلب أن يقصر ويزداد قطره. لذلك يُترك فيه ارتخاء (Slack). كتاب الفني العام يعطيه نسبة من الطول: {{fact:hose.slack}}. أي أن الخرطوم أطول قليلاً من طريقه، فتظهر فيه انحناءة خفيفة.\n\nومن دون هذا الارتخاء يسحب الخرطوم وصلتيه في كل تشغيل. وارتخاء أكبر بكثير ليس أماناً زائداً، فالخرطوم المتدلي يبحث عن شيء يحتك به.",
+   "text_en": "When the pressure comes, the length of the hose changes; mostly it gets shorter and fatter. So some slack is left in it. The general handbook gives it as a share of the length: {{fact:hose.slack}}. The hose is a little longer than its road, and a gentle bend shows in it.\n\nWithout this slack the hose pulls on its two fittings every time the system runs. Far more slack is not extra safety, because a hose that hangs looks for something to rub on."
+  },
+  {
+   "type": "text",
+   "heading": "الالتواء: يولد مع آخر شدة",
+   "heading_en": "Twist: born with the last pull",
+   "text": "الصامولة تدور، ويجب أن يبقى طرف الخرطوم ساكناً. لكن الاحتكاك بينهما قد يجر الطرف معها، والطرف البعيد مربوط. فيلتوي الجسم كله. تراه في خط الالتواء (Lay line): يبدأ مستقيماً ثم يلتف.\n\nالخرطوم الملتوي يحاول أن يستقيم حين يأتي الضغط. فيدفع الصامولة إلى الفك، وقد ينفجر هو نفسه. العلاج مفتاحان: واحد يدير الصامولة، وآخر يمسك طرف الخرطوم فلا يدور. وإن رأيت الخط ملتفاً فلا تتركه: أرخِ الصامولة وأعد الخرطوم إلى وضعه الطبيعي ثم شدها.",
+   "text_en": "The nut turns, and the end of the hose must stay still. But the friction between them may drag the end along, while the far end is held. So the whole body twists. You see it in the lay line: it starts straight and then winds around.\n\nWhen the pressure comes, a twisted hose tries to straighten itself. It pushes the nut toward loosening, and may burst itself. The cure is two wrenches: one turns the nut, and the other holds the end of the hose so that it does not turn. If you see the line winding, do not leave it: slacken the nut, let the hose return to its natural position, then tighten."
+  },
+  {
+   "type": "text",
+   "heading": "الانحناء والاحتكاك",
+   "heading_en": "Bending and chafing",
+   "text": "الوصلة المعدنية لا تنحني، فالانحناء كله على الخرطوم. وأضعف مكان فيه هو حافة الوصلة. اترك بعد كل وصلة جزءاً مستقيماً لا يقل عن مثلي قطر الخرطوم، ثم ابدأ انحناءة واسعة. الانحناءة الحادة تنزل بالضغط الذي يتحمله الخرطوم كثيراً. وإن ضاق المكان فالحل وصلة بزاوية، لا خرطوم مثني بحدة. وأصغر نصف قطر للثني (Minimum bend radius) من جدول صانع الخرطوم.\n\nثم انظر إلى ما حوله. المحرك يهتز على وسائده المطاطية، ويهتز معه المبرّد والخرطوم. أما الجدار الناري وقاعدة المحرك فلا يتبعان حركته. والخرطوم نفسه ينتفخ بالضغط. فالمسافة التي تراها والمحرك ساكن ليست المسافة في الطيران. يُسند الخرطوم كل {{fact:hose.support_max}} على الأكثر، وأقرب من ذلك أفضل. والمشبك المبطن (Cushion clamp) يمسكه حيث يوجد اهتزاز. لا تضعه حيث يمنع الخرطوم من الحركة التي وُضع لأجلها، ولا تختره أصغر من قطره فيخنق الجريان.",
+   "text_en": "The metal fitting does not bend, so all the bending is on the hose. Its weakest place is the edge of the fitting. Leave a straight piece after each fitting, at least twice the diameter of the hose, and then begin a wide bend. A sharp bend takes the pressure that the hose can stand far down. If the space is tight, the answer is an elbow fitting, not a kinked hose. The minimum bend radius comes from the table of the hose maker.\n\nThen look at what is around it. The engine shakes on its rubber mounts, and the cooler and the hose shake with it. The firewall and the engine mount frame do not follow its movement. The hose itself swells with pressure too. So the clearance you see with the engine still is not the clearance in flight. The hose is supported every {{fact:hose.support_max}} at the most, and closer is better. A cushion clamp holds it where there is vibration. Do not put it where it stops the hose from the movement it is there for, and do not choose one smaller than the hose, or it chokes the flow."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "hose_fit_up",
+   "caption": "خرطوم زيت يُركّب خطوة خطوة. الالتواء والاهتزاز مرسومان أكبر من الحقيقة لتراهما.",
+   "caption_en": "An oil hose fitted step by step. The twist and the shaking are drawn larger than life so that you can see them.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "خرطوم الزيت بين علبة الملحقات والمبرّد، والصامولتان مربوطتان باليد. الخط المطبوع مستقيم من طرف إلى طرف.",
+     "text_en": "The oil hose between the accessory housing and the cooler, with both nuts run on by hand. The printed line is straight from end to end."
+    },
+    {
+     "at": 0.16,
+     "show": 0.31,
+     "text": "مفتاح واحد يدير الصامولة، فتجر طرف الخرطوم معها. الطرف البعيد مربوط، فيلتف الخط المطبوع حوله.",
+     "text_en": "One wrench turns the nut, and it drags the end of the hose along. The far end is held, so the printed line winds around it."
+    },
+    {
+     "at": 0.35,
+     "show": 0.49,
+     "text": "يُرخى الالتواء، ثم يمسك مفتاح ثانٍ طرف الخرطوم. تدور الصامولة وحدها ويبقى الخط مستقيماً.",
+     "text_en": "The twist is let out, then a second wrench holds the end of the hose. The nut turns alone and the line stays straight."
+    },
+    {
+     "at": 0.52,
+     "show": 0.6,
+     "text": "خرطوم أقصر من طريقه ينثني عند حافتي الوصلتين مباشرة. الانحناءة الحادة تكسر جداره وتضعفه.",
+     "text_en": "A hose shorter than its road bends right at the edges of the two fittings. The sharp bend creases its wall and weakens it."
+    },
+    {
+     "at": 0.62,
+     "show": 0.7,
+     "text": "الطول الصحيح يترك بعد كل وصلة جزءاً مستقيماً، ثم تأتي انحناءة واحدة واسعة.",
+     "text_en": "The right length leaves a straight piece after each fitting, and then comes one wide bend."
+    },
+    {
+     "at": 0.74,
+     "show": 0.84,
+     "text": "المحرك يهتز ومعه المبرّد والخرطوم، فيلمس الخرطوم حافة ثابتة لم يكن يلمسها وهو ساكن. الاحتكاك يأكل الغلاف.",
+     "text_en": "The engine shakes, and the cooler and the hose shake with it, so the hose touches a fixed edge that it did not touch when still. The chafing eats the cover."
+    },
+    {
+     "at": 0.87,
+     "show": 0.96,
+     "text": "مشبك مبطن يسنده بعيداً عن الحافة، ويبقى على جانبيه جزء حر ينحني مع حركة المحرك.",
+     "text_en": "A cushion clamp supports it away from the edge, and a free length stays on each side of it to bend with the movement of the engine."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: خرطوما مبرّد الزيت وما حولهما في مؤخرة المحرك",
+   "label_en": "Show on the airplane: the two oil cooler hoses and what is around them at the back of the engine",
+   "parts": [
+    "oil_cooler_hose",
+    "oil_cooler",
+    "engine_mount",
+    "firewall"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "ركّب بهذا الترتيب",
+   "title_en": "Fit it in this order",
+   "items": [
+    "طابق النوع والمقاس والطول مع الدليل، وانظر داخل الخرطوم: نظيف وبلا سدادة منسية.",
+    "مرّره في طريقه بلا ضغط، واربط الصامولتين باليد فقط.",
+    "عدّل دورانه حتى يصير الخط المطبوع مستقيماً من طرف إلى طرف.",
+    "اشدد كل طرف بمفتاحين وبالعزم الذي يحدده الدليل، وعينك على الخط.",
+    "ركّب المشابك المبطنة في مواضعها، ثم حرّك الخرطوم بيدك وابحث عن كل ما يلمسه.",
+    "شغّل النظام وافحص الوصلتين، ثم انظر إلى الخط مرة أخرى بعد التشغيل."
+   ],
+   "items_en": [
+    "Match the type, size and length with the manual, and look through the hose: clean, with no forgotten plug.",
+    "Lay it along its road without force, and run both nuts on by hand only.",
+    "Set its rotation until the printed line is straight from end to end.",
+    "Tighten each end with two wrenches, to the torque that the manual sets, with your eye on the line.",
+    "Put the cushion clamps in their places, then move the hose by hand and look for everything it touches.",
+    "Run the system and check both fittings, then look at the line once more after the run."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الحرارة والأسلاك",
+   "title_en": "Heat and wires",
+   "text": "أبعد الخرطوم عن العادم، أو احمه بغلاف مقاوم للنار (Fire sleeve) إن حدده الدليل. ولا تربط سلكاً كهربائياً على خرطوم وقود. وإن مرّا متقاربين فالوقود يكون تحت السلك، حتى لا يقطر تسرب عليه.",
+   "text_en": "Keep the hose away from the exhaust, or protect it with a fire sleeve if the manual sets one. Do not tie an electric wire to a fuel hose. Where they run close together, the fuel goes below the wire, so that a leak does not drip on it."
+  },
+  {
+   "type": "check",
+   "q_ar": "رُكّب خرطوم والخط مستقيم، وفيه ارتخاء. بعد ساعات طيران ظهر على غلافه خط رفيع لامع، ولا تسرب. ما معناه، وماذا تفعل؟",
+   "q_en": "A hose was fitted with a straight line and some slack. After some hours of flight a thin shiny line shows on its cover, and there is no leak. What does it mean, and what do you do?",
+   "a_ar": "هناك شيء يلمسه حين يهتز المحرك، وقد لا تراه والمحرك ساكن. جد الحافة وأبعد الخرطوم أو اسنده بمشبك مبطن في موضعه. ثم افحص عمق الأثر وقارنه بما يقبله الدليل، وإلا فاستبدله.",
+   "a_en": "Something touches it when the engine shakes, and you may not see it with the engine still. Find the edge, and move the hose away or support it with a cushion clamp in its place. Then check the depth of the mark against what the manual accepts, or else replace the hose."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء أن يُشد الخرطوم بمفتاح واحد. ثم أن يُختار خرطوم أقصر «لأنه أرتب». ثم أن يُفحص الخلوص والمحرك ساكن فقط. ثم أن يُقرَّب المشبك من الوصلة، فيمنع الانحناء ويُجهد الطرف.\n\nودليل الطائرة نفسه يطلب مع أول تغيير للزيت والمرشح أن تُفحص الخراطيم بحثاً عن خدش واحتكاك، وأن يُنظر في تثبيتها وطريقها وسندها.\n\nالخلاصة: خط مستقيم، وارتخاء قليل، وجزء مستقيم عند كل وصلة، وانحناءة واسعة، ومسافة تبقى والمحرك يهتز.",
+   "text_en": "The most common mistake is to tighten the hose with one wrench. Next is to choose a shorter hose \"because it is tidier\". Next is to check the clearance only with the engine still. Next is to put the clamp close to the fitting, so that it stops the bending and strains the end.\n\nThe airplane's own handbook asks, with the first change of oil and filter, that the hoses be checked for abrasion and chafing, and that their security, routing and support be looked at.\n\nSummary: a straight line, a little slack, a straight piece at each fitting, a wide bend, and a clearance that stays while the engine shakes."
+  }
+ ],
+ "key_terms": [
+  "flexible_hose",
+  "lay_line",
+  "hose_slack",
+  "bend_radius",
+  "minimum_bend_radius",
+  "cushion_clamp",
+  "fire_sleeve",
+  "nut",
+  "torque"
+ ],
+ "facts_used": [
+  "hose.slack",
+  "hose.support_max"
+ ],
+ "parts": [
+  "oil_cooler_hose",
+  "oil_cooler",
+  "engine_mount",
+  "firewall"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ركّبت خرطوماً فظهر خطه المطبوع ملتفاً حوله. ما السبب الأقرب؟",
+   "q_en": "You fitted a hose and its printed line winds around it. What is the most likely cause?",
+   "choices_ar": [
+    "الخرطوم طويل جداً",
+    "الضغط أعلى من اللازم",
+    "الصامولة جرّت طرف الخرطوم معها عند الشد",
+    "الخرطوم قديم"
+   ],
+   "choices_en": [
+    "The hose is far too long",
+    "The pressure is too high",
+    "The nut dragged the end of the hose along as it was tightened",
+    "The hose is old"
+   ],
+   "answer": 2,
+   "explain_ar": "الطرف البعيد مربوط، فكل دوران في هذا الطرف يصير التواءً في الجسم.",
+   "explain_en": "The far end is held, so every turn at this end becomes twist in the body."
+  },
+  {
+   "q_ar": "لماذا يُترك ارتخاء في الخرطوم؟",
+   "q_en": "Why is slack left in a hose?",
+   "choices_ar": [
+    "لأن طوله يتغير حين يأتي الضغط",
+    "ليسهل طلاؤه",
+    "ليبرد السائل فيه",
+    "ليصل إلى أكثر من وصلة"
+   ],
+   "choices_en": [
+    "Because its length changes when the pressure comes",
+    "To make it easy to paint",
+    "To cool the fluid in it",
+    "So that it reaches more than one fitting"
+   ],
+   "answer": 0,
+   "explain_ar": "الخرطوم المشدود يسحب وصلتيه مع كل ضغط.",
+   "explain_en": "A hose fitted tight pulls on its two fittings with every rise of pressure."
+  },
+  {
+   "q_ar": "أين يبدأ الانحناء الصحيح؟",
+   "q_en": "Where does a correct bend begin?",
+   "choices_ar": [
+    "عند حافة الصامولة مباشرة",
+    "داخل الوصلة",
+    "في أي مكان، فالوصلة مرنة",
+    "بعد جزء مستقيم لا يقل عن مثلي قطر الخرطوم"
+   ],
+   "choices_en": [
+    "Right at the edge of the nut",
+    "Inside the fitting",
+    "Anywhere, because the fitting is flexible",
+    "After a straight piece of at least twice the hose diameter"
+   ],
+   "answer": 3,
+   "explain_ar": "الوصلة المعدنية لا تنحني، فالإجهاد كله يتجمع عند حافتها.",
+   "explain_en": "The metal fitting does not bend, so all the strain gathers at its edge."
+  },
+  {
+   "q_ar": "ماذا يعني الرقم بعد الشرطة على الخرطوم؟",
+   "q_en": "What does the number after the dash on a hose mean?",
+   "choices_ar": [
+    "قطره الخارجي",
+    "مقاس الأنبوب الذي يناسبه",
+    "عمره بالسنوات",
+    "طوله"
+   ],
+   "choices_en": [
+    "Its outside diameter",
+    "The size of the tube that it suits",
+    "Its life in years",
+    "Its length"
+   ],
+   "answer": 1,
+   "explain_ar": "يُطابَق رقم الخرطوم مع رقم الأنبوب، ولا يُقاس بالمسطرة.",
+   "explain_en": "The number of the hose is matched to the number of the tube; it is not measured with a ruler."
+  },
+  {
+   "q_ar": "الخلوص بين خرطوم وحافة معدنية يبدو كافياً والمحرك ساكن. لماذا لا يكفي هذا؟",
+   "q_en": "The clearance between a hose and a metal edge looks enough with the engine still. Why is that not enough?",
+   "choices_ar": [
+    "لأن الخرطوم يبرد في الطيران فقط",
+    "لأن المحرك يتحرك على وسائده والخرطوم ينتفخ بالضغط",
+    "لأن الحافة تتمدد وحدها",
+    "لأن الضوء يخدع العين"
+   ],
+   "choices_en": [
+    "Because the hose cools only in flight",
+    "Because the engine moves on its mounts and the hose swells with pressure",
+    "Because the edge grows by itself",
+    "Because the light deceives the eye"
+   ],
+   "answer": 1,
+   "explain_ar": "الخلوص المطلوب هو الذي يبقى في كل حالات التشغيل.",
+   "explain_en": "The clearance that is needed is the one that remains in every operating condition."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, pp. 9-15 to 9-16 (open lines are sealed), pp. 9-16 to 9-17 (where hose is used, lay lines and markings, quarter and year of manufacture), p. 9-18 (preformed hose is never straightened), p. 9-19 (dash number)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-21 (slack, flex, twisting, bending, clearance, support), p. 9-22 (Figure 9-40, right and wrong hose lines; rubber-cushioned and plain clamps), p. 9-23 (clamp size)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, paragraph 9-29 d (2), p. 9-16 (the printed line shows a twist), paragraph 9-30 d, pp. 9-19 to 9-20 (same type, size and length, no twist, slack, routing and clamping), Figure 9-9, p. 9-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-23 (fuel hose without twist, separation from wiring, fuel line below the wires)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21; Section 8, Oil and Oil Filter Change, p. 8-15"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نسبة الارتخاء {{fact:hose.slack}} وأبعد مسافة بين سندين {{fact:hose.support_max}}.",
+   "reason": "قيمتان عامتان من GEN ص 9-21، وفي AC 43.13-1B ص 9-19 و9-20 مثلهما. ليستا حداً لخرطوم بعينه في هذه الطائرة."
+  },
+  {
+   "claim_ar": "الخرطوم يقصر غالباً مع الضغط.",
+   "reason": "GEN ص 9-21 يقول إنه يقصر، ورسم 9-9 في AC 43.13-1B يعطي تغيراً في الاتجاهين. لذلك كتب الدرس أن الطول يتغير ويغلب أن يقصر."
+  },
+  {
+   "claim_ar": "الاحتكاك بين الصامولة وطرف الخرطوم هو ما يولد الالتواء عند الشد.",
+   "reason": "شرح ميكانيكي وممارسة ورشة. الكتابان يذكران خطر الالتواء وعلامته، ولا يصفان لحظة نشوئه."
+  },
+  {
+   "claim_ar": "مسار خرطومي المبرّد ونهاياتهما كما في المجسّم.",
+   "reason": "من دليل الصيانة وكتالوج القطع، ولم يُفتحا."
+  },
+  {
+   "claim_ar": "المبرّد يهتز مع المحرك، والجدار الناري وقاعدة المحرك لا يتبعان حركته.",
+   "reason": "استنتاج من مكان المبرّد. دليل المعلومات ص 7-21 يضعه على الحاجز الخلفي للمحرك، ولا يذكر حركته."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

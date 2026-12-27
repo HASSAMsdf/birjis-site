@@ -1,0 +1,331 @@
+{
+ "id": "E258",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 258,
+ "title_ar": "أشرطة الألوان على أنابيب السوائل",
+ "title_en": "Colour bands on fluid lines",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يقرأ العلامات الثلاث على شريط خط السوائل: اللون والرمز والكلمة.",
+  "أن يميز أشرطة الوقود والزيت والهيدروليك بعضها من بعض.",
+  "أن يذكر المواضع التي يتكرر فيها الشريط على الخط، ومتى تحل محله بطاقة أو طلاء.",
+  "أن يشرح لماذا لا يكفي اللون وحده، ويتحقق من الخط بطرفيه وبمخطط النظام."
+ ],
+ "objectives_en": [
+  "Read the three signs on the tape of a fluid line: color, symbol and word.",
+  "Tell the bands of fuel, oil and hydraulic fluid from one another.",
+  "Name the places where the tape is repeated along a line, and when a tag or paint takes its place.",
+  "Explain why the color alone is not enough, and prove a line by its two ends and the system diagram."
+ ],
+ "summary_ar": "تعلم أن تقرأ شريط خط السوائل: لون يدلك، ورمز وكلمة يثبتان. وتعرف متى يخدعك اللون، ولماذا يبقى مخطط النظام وطرفا الخط هما الحكم قبل أن تفك أي صامولة.",
+ "summary_en": "Learn to read the band on a fluid line: a color that leads you, a symbol and a word that prove it. See when the color deceives you, and why the system diagram and the two ends of the line are the judges before you undo any nut.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "ترفع غطاء المحرك فترى أنابيب معدنية متشابهة، يمر بعضها قرب بعض. في واحد وقود، وفي آخر زيت. لو أرخيت الصامولة الخطأ لخرج الوقود على محرك ما زال ساخناً. فقبل أن تضع المفتاح تسأل: ما الذي داخل هذا الخط؟\n\nذكر الدرس E032 أن بعض الطائرات تلف على خطوط السوائل (Fluid lines) شريط تعريف (Identification tape). هنا تتعلم أن تقرأه، وتعرف متى يكذب عليك اللون.",
+   "text_en": "You lift the engine cowl and see metal tubes that look alike, some running close to others. One holds fuel and another holds oil. If you slackened the wrong nut, fuel would come out onto an engine that is still hot. So before the wrench goes on you ask: what is inside this line?\n\nLesson E032 mentioned that some aircraft carry an identification tape around their fluid lines. Here you learn to read it, and to know when the color lies to you."
+  },
+  {
+   "type": "text",
+   "heading": "شريط واحد وثلاث علامات",
+   "heading_en": "One tape, three signs",
+   "text": "على الشريط لون ورمز وكلمة. اللون تراه من بعيد، فيقودك إلى الخط. والرمز شكل أسود على شريط أبيض ضيق بجانب اللون، فيبقى مقروءاً حين يبهت اللون أو يضعف الضوء. والكلمة تقول اسم السائل أو النظام صراحة.\n\nوقد تأتي معها كلمة خطر. FLAM تعني قابل للاشتعال، وتوضع على خطوط الوقود. وTOXIC تعني سام، وتحل محلها حين يكون السائل ساماً. وPHDAN للمواد ذات الخطر الفيزيائي، كالأكسجين والنيتروجين. وقد تضاف كلمة عن عمل الخط نفسه: تصريف، أو تهوية، أو ضغط، أو رجوع.",
+   "text_en": "The tape carries a color, a symbol and a word. The color is what you see from afar, and it leads you to the line. The symbol is a black shape on a narrow white strip beside the color, so it stays readable when the color fades or the light is weak. The word names the fluid or the system outright.\n\nA hazard word may come with them. FLAM means flammable, and it goes on fuel lines. TOXIC means poisonous, and it takes its place when the fluid is toxic. PHDAN is for materials that are physically dangerous, such as oxygen and nitrogen. A word about the job of the line itself may be added too: drain, vent, pressure or return."
+  },
+  {
+   "type": "steps",
+   "title": "أشرطة تستحق الحفظ",
+   "title_en": "Bands worth remembering",
+   "items": [
+    "الوقود: أحمر، ورمزه نجمة رباعية، وكلمته FUEL.",
+    "الزيت: أصفر، ورمزه مربعات كرقعة الشطرنج، وكلمته LUBRICATION أي التزييت.",
+    "الهيدروليك: نصف أزرق ونصف أصفر، ورمزه دوائر سوداء، وكلمته HYDRAULIC.",
+    "الهواء المضغوط لتشغيل الأنظمة: نصف برتقالي ونصف أزرق، ورمزه خطوط متقاطعة، وكلمته PNEUMATIC.",
+    "هواء العدادات: نصف برتقالي ونصف أبيض، ورمزه خط متعرج، وكلمته INSTRUMENT AIR.",
+    "أكسجين التنفس: أخضر، ورمزه مستطيلات سوداء، وكلمته BREATHING OXYGEN."
+   ],
+   "items_en": [
+    "Fuel: red, its symbol is a four-pointed star, its word is FUEL.",
+    "Oil: yellow, its symbol is squares like a chessboard, its word is LUBRICATION.",
+    "Hydraulic: half blue and half yellow, its symbol is black circles, its word is HYDRAULIC.",
+    "Pneumatic systems: half orange and half blue, their symbol is crossed lines, their word is PNEUMATIC.",
+    "Instrument air: half orange and half white, its symbol is a zigzag, its words are INSTRUMENT AIR.",
+    "Breathing oxygen: green, its symbol is black rectangles, its words are BREATHING OXYGEN."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أين تجد الشريط؟",
+   "heading_en": "Where is the tape?",
+   "text": "يوضع عند طرفي الخط، ومرة على الأقل في كل حيز يمر به. ويوضع أيضاً بجانب كل صمام ومرشح ومنظّم وملحق على الخط مباشرة. فإن عبر الخط حاجزاً (Bulkhead) وجدته معرَّفاً من الجهتين.\n\nوليس كل تعريف شريطاً. على خط ساخن أو في مكان زيتي قد تجد بطاقة معدنية. وفي حجرة المحرك يستعمل الطلاء، حيث قد يُسحب شريط انفك إلى مدخل هواء المحرك.",
+   "text_en": "It goes at both ends of a line, and at least once in every compartment the line passes through. It also goes right beside each valve, filter, regulator and accessory on the line. So where a line crosses a bulkhead, you find it identified on both sides.\n\nNot every marking is a tape. On a hot line, or in an oily place, you may find a metal tag. In the engine compartment paint is used, where a tape that came loose could be drawn into the engine's air intake."
+  },
+  {
+   "type": "text",
+   "heading": "متى يخدعك اللون",
+   "heading_en": "When the color deceives you",
+   "text": "وسخ يغطي النصف الأزرق من شريط الهيدروليك، فيبقى النصف الأصفر وحده. ومن بعيد يشبه شريط الزيت. الرمز يحسم: دوائر لا مربعات.\n\nولون على أنبوب بلا كلمة ولا رمز قد لا يتكلم عن السائل أبداً. أنابيب الألومنيوم الصغيرة تحمل أحياناً لوناً يدل على سبيكتها. الأحمر فيها اسم سبيكة لا علامة وقود، والأزرق مع الأصفر اسم سبيكة أخرى لا علامة هيدروليك. وأنابيب العدادات في بعض الطائرات تُلوّن لتمييز الضغط الساكن للطيار من غيره، والأحمر أحدها.\n\nولا تخلط لون الشريط بلون السائل. الوقود 100LL أزرق، وشريط الوقود أحمر. والسائل الهيدروليكي المعدني أحمر، وشريطه أزرق وأصفر.",
+   "text_en": "Dirt covers the blue half of a hydraulic band, and only the yellow half is left. From afar it looks like an oil band. The symbol decides: circles, not squares.\n\nAnd a color on a tube with no word and no symbol may not be speaking about the fluid at all. Small aluminum tubes sometimes carry a color that tells their alloy. Red there names an alloy, not fuel, and blue with yellow names another alloy, not hydraulic fluid. On some aircraft the instrument lines are colored to tell the pilot's static pressure from the others, and red is one of those colors.\n\nDo not mix up the color of the band and the color of the liquid. 100LL fuel is blue, and the fuel band is red. Mineral hydraulic fluid is red, and its band is blue and yellow."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "band_three_signs",
+   "caption": "لون ورمز وكلمة: كيف تقرأ شريط الخط، ومتى يخدعك اللون.",
+   "caption_en": "Color, symbol and word: how to read the band on a line, and when the color deceives you.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "ثلاثة أنابيب من المعدن نفسه. لا شيء على سطحها يقول ما الذي يجري داخلها.",
+     "text_en": "Three tubes of the same metal. Nothing on their surface says what runs inside them."
+    },
+    {
+     "at": 0.12,
+     "show": 0.28,
+     "text": "يُلف الشريط على الأول، فتقرأ ثلاث علامات: لون أحمر، ونجمة رباعية، وكلمة FUEL أي وقود.",
+     "text_en": "The tape is wrapped around the first, and you read three signs: a red color, a four-pointed star, and the word FUEL."
+    },
+    {
+     "at": 0.32,
+     "show": 0.46,
+     "text": "لكل سائل علاماته. الزيت أصفر بمربعات، والهيدروليك أزرق وأصفر بدوائر.",
+     "text_en": "Each fluid has its own signs. Oil is yellow with squares, and hydraulic is blue and yellow with circles."
+    },
+    {
+     "at": 0.49,
+     "show": 0.6,
+     "text": "يغطي الوسخ النصف الأزرق ومعظم الكلمة. يبقى الأصفر، فيشبه خط الهيدروليك خط الزيت.",
+     "text_en": "Dirt covers the blue half and most of the word. The yellow is left, so the hydraulic line looks like the oil line."
+    },
+    {
+     "at": 0.63,
+     "show": 0.71,
+     "text": "الرمز يحسم: هذه دوائر وتلك مربعات. لا تثق بلون وحده.",
+     "text_en": "The symbol decides: these are circles and those are squares. Never trust a color alone."
+    },
+    {
+     "at": 0.74,
+     "show": 0.86,
+     "text": "على خط طويل يتكرر الشريط: عند الطرفين، وفي كل حيز بين الحواجز، وبجانب المرشح.",
+     "text_en": "On a long line the tape is repeated: at both ends, in every compartment between the bulkheads, and beside the filter."
+    },
+    {
+     "at": 0.89,
+     "show": 0.97,
+     "text": "حلقة حمراء بلا كلمة ولا رمز قد تدل على سبيكة الأنبوب، لا على وقود داخله.",
+     "text_en": "A red ring with no word and no symbol may tell the alloy of the tube, not that there is fuel inside it."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الأخضر: لا زيت ولا شحم",
+   "title_en": "Green: no oil, no grease",
+   "text": "إذا قرأت BREATHING OXYGEN فأبعد يديك وأدواتك الزيتية. الأكسجين يتفاعل مع المواد البترولية وقد تشتعل. لا يوضع على وصلاته إلا ما يسمح به دليل النظام.",
+   "text_en": "If you read BREATHING OXYGEN, keep oily hands and tools away. Oxygen reacts with petroleum products and they may ignite. Only what the manual of the system allows goes on its fittings."
+  },
+  {
+   "type": "text",
+   "heading": "وفي 172S؟",
+   "heading_en": "And on the 172S?",
+   "text": "لا تفترض أن على كل خط فيها شريطاً. المرجع هو دليل الصيانة ومخطط النظام، والتأكيد هو الخط نفسه: تتبعه من طرف إلى طرف. خط يخرج من مصفاة الوقود (Fuel strainer) إلى مضخة المحرك هو خط وقود، حمل شريطاً أم لم يحمل. وخط يصل أسطوانة المكبح الرئيسية بالعجلة فيه سائل المكابح {{fact:fluid.hydraulic}}.\n\nوإن وجدت شريطاً يخالف ما تقوله الوصلتان، فتوقف. قد يكون الخط استُبدل ونُسي شريطه القديم. ومن يستبدل خطاً معرَّفاً عليه أن يعيد تعريفه.",
+   "text_en": "Do not assume that every line on it carries a tape. The reference is the maintenance manual and its system diagram, and the proof is the line itself: follow it from end to end. A line that leaves the fuel strainer for the engine's pump is a fuel line, tape or no tape. A line that joins the brake master cylinder to the wheel holds the brake fluid, {{fact:fluid.hydraulic}}.\n\nIf you find a tape that disagrees with what the two ends say, stop. The line may have been replaced and its old tape forgotten. Whoever replaces an identified line must identify it again."
+  },
+  {
+   "type": "show3d",
+   "label": "تتبّع الخطوط من طرف إلى طرف: وقود، وزيت، وسائل مكابح",
+   "label_en": "Follow the lines from end to end: fuel, oil and brake fluid",
+   "parts": [
+    "fuel_strainer",
+    "engine_fuel_pump",
+    "injector_line",
+    "oil_cooler_hose",
+    "brake_line",
+    "brake_master_cylinder"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "تجد أنبوباً رفيعاً عليه حلقة حمراء واحدة عند طرفه، بلا كلمة ولا رمز. ماذا تستنتج؟",
+   "q_en": "You find a thin tube with one red ring at its end, with no word and no symbol. What do you conclude?",
+   "a_ar": "لا تستنتج السائل. قد تكون الحلقة علامة سبيكة الأنبوب. تتبّع الخط إلى طرفيه وقارنه بمخطط النظام، ولا تفكه قبل أن تعرف ما فيه.",
+   "a_en": "You do not conclude which fluid it is. The ring may be the mark of the tube's alloy. Follow the line to both its ends and compare with the system diagram, and do not open it before you know what is in it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء أن تحفظ الألوان وتنسى الرموز. ثم أن تثق بلون واحد من شريط ذي لونين. ثم أن تظن أن كل أحمر وقود. ثم أن تركّب خطاً جديداً ولا تعيد شريطه.\n\nالخلاصة: اللون يدلك على الخط، والرمز والكلمة يثبتان ما فيه، وطرفا الخط ومخطط النظام هما الحكم. وإن اختلفت العلامات فلا تفك شيئاً حتى تعرف السبب.",
+   "text_en": "The most common mistake is to memorize the colors and forget the symbols. Next is to trust one color of a two-color band. Next is to think that every red is fuel. Next is to fit a new line and not put its tape back.\n\nSummary: the color leads you to the line, the symbol and the word prove what is in it, and the two ends of the line and the system diagram are the judges. If the signs disagree, open nothing until you know why."
+  }
+ ],
+ "key_terms": [
+  "fluid_line",
+  "identification_tape",
+  "alloy_band",
+  "hydraulic_fluid",
+  "bulkhead",
+  "fuel_strainer",
+  "supplemental_oxygen"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "parts": [
+  "fuel_strainer",
+  "engine_fuel_pump",
+  "injector_line",
+  "oil_cooler_hose",
+  "brake_line",
+  "brake_master_cylinder"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما العلامات الثلاث على شريط تعريف الخط؟",
+   "q_en": "What are the three signs on the identification tape of a line?",
+   "choices_ar": [
+    "الضغط والحرارة والطول",
+    "لون ورمز وكلمة",
+    "اسم الصانع والتاريخ والوزن",
+    "رقم الطائرة ولونها"
+   ],
+   "choices_en": [
+    "Pressure, temperature and length",
+    "A color, a symbol and a word",
+    "The maker, the date and the weight",
+    "The number and the color of the aircraft"
+   ],
+   "answer": 1,
+   "explain_ar": "كل علامة تثبت الأخرى، فإن غابت واحدة بقيت اثنتان.",
+   "explain_en": "Each sign confirms the others, so if one is lost two remain."
+  },
+  {
+   "q_ar": "شريط ترى منه نصفاً أصفر فقط، وبجانبه دوائر سوداء. ما الخط؟",
+   "q_en": "You can see only a yellow half of a band, with black circles beside it. What is the line?",
+   "choices_ar": [
+    "زيت",
+    "ماء",
+    "وقود",
+    "هيدروليك"
+   ],
+   "choices_en": [
+    "Oil",
+    "Water",
+    "Fuel",
+    "Hydraulic"
+   ],
+   "answer": 3,
+   "explain_ar": "رمز الزيت مربعات. الدوائر رمز الهيدروليك، ونصفه الأزرق مغطى.",
+   "explain_en": "The oil symbol is squares. Circles are the hydraulic symbol, and its blue half is covered."
+  },
+  {
+   "q_ar": "أين يوضع شريط التعريف؟",
+   "q_en": "Where does the identification tape go?",
+   "choices_ar": [
+    "عند الطرفين، وفي كل حيز، وبجانب الصمامات والمرشحات",
+    "عند طرف واحد يكفي",
+    "في وسط الخط فقط",
+    "على الصامولة"
+   ],
+   "choices_en": [
+    "At both ends, in every compartment, and beside valves and filters",
+    "At one end, which is enough",
+    "Only in the middle of the line",
+    "On the nut"
+   ],
+   "answer": 0,
+   "explain_ar": "من يفتح أي لوح يجب أن يجد الخط معرَّفاً أمامه.",
+   "explain_en": "Whoever opens any panel should find the line identified there."
+  },
+  {
+   "q_ar": "لماذا يستعمل الطلاء بدل الشريط في حجرة المحرك؟",
+   "q_en": "Why is paint used in place of tape in the engine compartment?",
+   "choices_ar": [
+    "لأنه أجمل",
+    "لأن الشريط ممنوع في كل مكان",
+    "لأن شريطاً ينفك قد يُسحب إلى مدخل هواء المحرك",
+    "لأن الطلاء يبرد الخط"
+   ],
+   "choices_en": [
+    "Because it looks better",
+    "Because tape is forbidden everywhere",
+    "Because a tape that comes loose could be drawn into the engine's air intake",
+    "Because paint cools the line"
+   ],
+   "answer": 2,
+   "explain_ar": "لا يُترك في حجرة المحرك ما قد ينفك ويدخل مع الهواء.",
+   "explain_en": "Nothing that may come loose and go in with the air is left in the engine compartment."
+  },
+  {
+   "q_ar": "سائل أزرق يقطر من خط شريطه أحمر عليه نجوم. هل بينهما تعارض؟",
+   "q_en": "A blue liquid drips from a line whose tape is red with stars. Do they disagree?",
+   "choices_ar": [
+    "نعم، فالشريط خطأ",
+    "نعم، فالسائل زيت",
+    "لا، فلون الشريط لا يصف لون السائل، ووقود 100LL أزرق",
+    "لا، لأن كل السوائل زرقاء"
+   ],
+   "choices_en": [
+    "Yes, so the tape is wrong",
+    "Yes, so the liquid is oil",
+    "No: the color of the tape does not describe the color of the liquid, and 100LL fuel is blue",
+    "No, because all liquids are blue"
+   ],
+   "answer": 2,
+   "explain_ar": "الأحمر والنجمة يعنيان وقوداً، وصبغة 100LL زرقاء.",
+   "explain_en": "Red and the star mean fuel, and 100LL is dyed blue."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-7 (Fluid Line Identification: color codes, words and symbols; tape, tags and paint; FLAM, TOXIC, PHDAN; where the markers go; no petroleum lubricant on oxygen lines), p. 9-10 (Figure 9-16, identification of aircraft fluid lines; Figure 9-17, tape and metal tags)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-1 (color bands painted on small aluminum tubing), p. 9-2 (Figure 9-1, color codes of aluminum alloy tubing)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, Table 12-1, p. 12-22 (color codes for pitot-static systems)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 12, p. 12-2 (mineral-based hydraulic fluid is dyed red); Chapter 14, p. 14-6 (100LL is dyed blue); Chapter 16, p. 16-14 (Figure 16-26, marked oxygen tubing)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel System, p. 7-24 (path of the fuel); Section 8, Landing Gear, p. 8-21 (hydraulic fluid of the brakes)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الرمز الأسود على الأبيض يبقى مقروءاً حين يبهت اللون.",
+   "reason": "تعليل تعليمي. الكتاب يذكر العلامات الثلاث ويرسمها، ولا يشرح سبب جمعها."
+  },
+  {
+   "claim_ar": "وسخ يغطي النصف الأزرق فيشبه شريط الهيدروليك شريط الزيت.",
+   "reason": "مثال مبني على ألوان الرسم 9-16، وليس حادثة مذكورة في الكتاب."
+  },
+  {
+   "claim_ar": "ما تحمله خطوط 172S من أشرطة أو طلاء.",
+   "reason": "لم يُذكر في مصدر عام. الدرس لا يدعي وجودها ويحيل إلى دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

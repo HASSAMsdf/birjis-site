@@ -1,0 +1,303 @@
+{
+ "id": "E255",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 255,
+ "title_ar": "مثبتات ربع اللفة",
+ "title_en": "Quarter-turn fasteners",
+ "ata": [
+  "20",
+  "71"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمّي قطع مثبت ربع اللفة الثلاث، ويقول أيها في اللوح وأيها في الهيكل.",
+  "أن يشرح كيف يحوّل المجرى المائل ربع لفة إلى شد يضم اللوح إلى الهيكل.",
+  "أن يعلل لماذا لا يفتح الاهتزاز مثبتاً مقفولاً، ولماذا يفتح مثبتاً في منتصف الطريق.",
+  "أن يغلق لوحاً ويتحقق من كل مثبت بالعين واليد."
+ ],
+ "objectives_en": [
+  "Name the three parts of a quarter-turn fastener, and say which are in the panel and which in the frame.",
+  "Explain how a sloping slot turns a quarter turn into a pull that draws the panel to the frame.",
+  "Explain why vibration does not open a locked fastener, and why it opens one that is halfway.",
+  "Close a panel and check every fastener by eye and by hand."
+ ],
+ "summary_ar": "برغي يحتاج إلى لفات كثيرة وصامولة، وهذا يكفيه ربع لفة. السر مجرى مائل يصعد عليه نابض ثم يسقط في تجويف. تعرف هنا القطع الثلاث، وكيف تمسك، وماذا يقول لك رأس بارز في غطاء المحرك.",
+ "summary_en": "A bolt needs many turns and a nut, and a quarter turn is enough for this one. The secret is a sloping slot that a spring climbs before it drops into a hole. Here you learn the three parts, how they hold, and what a head standing proud in the cowling tells you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لوح يُفتح كثيراً",
+   "heading_en": "A panel that is opened often",
+   "text": "مرسل الطوارئ (ELT) في السيسنا مركّب خلف الجدار الخلفي للمقصورة. ولكي تصل إليه يطلب منك دليل المعلومات أن تفتح مثبتات الجدار التي تُفتح بالتدوير. لا مفتاح ربط، ولا صواميل تُجمع في علبة.\n\nفكّر في البديل: برغي يدور لفات كثيرة، وصامولة قد تسقط بين كابلات التحكم. اللوح الذي يُفتح في كل فحص يحتاج إلى شيء أسرع، وإلى قطع لا تضيع. هذا هو المثبت السريع (Quick-release fastener, ATA 20)، ومنه مثبت ربع اللفة. لكن كيف يمسك ربع لفة لوحاً في تيار الهواء؟",
+   "text_en": "The emergency locator transmitter (ELT) of the Cessna is mounted behind the aft wall of the cabin. To reach it, the information manual asks you to undo the fasteners of that wall, which open by turning. No wrench, and no nuts to collect in a box.\n\nThink of the other way: a bolt that turns many times, and a nut that may fall among the control cables. A panel that is opened at every inspection needs something faster, with parts that do not get lost. This is the quick-release fastener, and the quarter-turn fastener is one of them. But how does a quarter turn hold a panel in the airstream?"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث قطع",
+   "heading_en": "Three parts",
+   "text": "مسمار المثبت (Stud, ATA 20) له رأس بشق، وساق قصيرة بلا سن. حلقة المسمار (Grommet, ATA 20) تمسكه في ثقب اللوح، فيبقى معه حين تنزع اللوح. والمقبس (Receptacle, ATA 20) مبرشم في الهيكل، وفيه الجزء الذي يمسك المسمار.\n\nمن المقابس نوع ثابت، ونوع عائم يتحرك قليلاً ليعوّض فرقاً صغيراً في مكان الثقب.",
+   "text_en": "The stud has a slotted head and a short shank without a thread. The grommet holds it in the hole of the panel, so it stays with the panel when you take the panel off. And the receptacle is riveted to the frame, and has in it the piece that holds the stud.\n\nSome receptacles are rigid, and some float: they move a little to make up for a small difference in the place of the hole."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يقفل المجرى المائل؟",
+   "heading_en": "How does the sloping slot lock?",
+   "text": "في نوع شائع يكون المقبس نابضاً من سلك مشدود بين برشامين. وفي ساق المسمار مجرى يبدأ مفتوحاً من الأسفل، ثم يلتف حول الساق صاعداً. هذا هو المجرى المائل (Cam slot, ATA 20).\n\nتدفع المسمار فيدخل السلك في فم المجرى. ثم تديره مع عقارب الساعة، فيصعد السلك على الميل. السلك مثبت في الهيكل، فالذي ينزل هو المسمار، ومعه اللوح. وحين يلتصق اللوح بالهيكل ينثني السلك قليلاً ويصير نابضاً يشد.\n\nفي آخر الميل تجويف. يسقط السلك فيه، فتشعر بنقرة صغيرة. ليخرج منه عليه أن ينثني مرة أخرى فوق الحافة، والاهتزاز لا يفعل ذلك. ما يفعله هو مفكك حين تديره ربع لفة بالعكس.",
+   "text_en": "In one common type the receptacle is a wire spring stretched between two rivets. And in the shank of the stud there is a slot that begins open at the bottom and then climbs around the shank. This is the cam slot.\n\nYou press the stud, and the wire enters the mouth of the slot. Then you turn it clockwise, and the wire climbs the slope. The wire is fixed to the frame, so it is the stud that goes down, and the panel with it. When the panel meets the frame, the wire bends a little and becomes a spring that pulls.\n\nAt the end of the slope there is a hole. The wire drops into it, and you feel a small click. To come out it must bend again over the edge, and vibration does not do that. What does it is your screwdriver, when you turn it a quarter turn the other way."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "quarter_turn_cam",
+   "caption": "اللوح والهيكل مقطوعان من الأمام لترى المسمار والنابض. الشكل من كتاب الفني العام، والمقاسات ليست حقيقية.",
+   "caption_en": "The panel and the frame are cut open in front so that you see the stud and the spring. The shape is from the general mechanic's handbook; the sizes are not real.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "فوق: اللوح ومسماره، تمسكه الحلقة. تحت: الهيكل ونابض من سلك مبرشم فيه.",
+     "text_en": "Above: the panel and its stud, held by the grommet. Below: the frame, and a wire spring riveted to it."
+    },
+    {
+     "at": 0.17,
+     "show": 0.3,
+     "text": "تضع اللوح في مكانه، فيدخل السلك في فم المجرى. الرأس ما زال بارزاً: لا شيء يمسك بعد.",
+     "text_en": "You put the panel in place, and the wire enters the mouth of the slot. The head still stands proud: nothing holds yet."
+    },
+    {
+     "at": 0.32,
+     "show": 0.49,
+     "text": "تدير جزءاً من الطريق وتترك. السلك واقف على ميل المجرى، فيرد المسمار إلى الوراء. لم يُقفل شيء.",
+     "text_en": "You turn part of the way and let go. The wire stands on the slope of the slot, so it pushes the stud back. Nothing is locked."
+    },
+    {
+     "at": 0.545,
+     "show": 0.735,
+     "text": "تكمل ربع اللفة. يصعد السلك في المجرى المائل، فيسحب المسمار إلى الأسفل ويشد اللوح على الهيكل.",
+     "text_en": "You finish the quarter turn. The wire climbs the sloping slot, so it draws the stud down and pulls the panel tight on the frame."
+    },
+    {
+     "at": 0.75,
+     "text": "انظر من الجنب: سقط السلك في تجويف نهاية المجرى. الاهتزاز لا يخرجه، بل ربع لفة بالعكس.",
+     "text_en": "Look from the side: the wire has dropped into the hole at the end of the slot. Vibration does not bring it out; a quarter turn the other way does."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "فكرة واحدة، وأشكال مختلفة",
+   "heading_en": "One idea, different shapes",
+   "text": "في أنواع أخرى لا مجرى في الساق. يعبر المسمار قضيب صغير، وفي المقبس سطح مائل يصعد عليه القضيب ثم يستقر في تجويف. الفكرة نفسها: ميل يشد، ثم تجويف يحبس. وفي بعضها جناح علوي في المقبس يدفع المسمار إلى الخارج حين تفتحه، فترى فوراً أنه مفتوح. وبعضها لا يفتحه مفك عادي، بل مفتاح خاص به.\n\nالأنواع لا تتبادل، ولا الأطوال. طول المسمار محسوب لسماكة القطع التي يضمها، وبعضها يحمل هذه السماكة مكتوبة على رأسه. مسمار أطول يُقفل ويترك اللوح يهتز، ومسمار أقصر لا يبلغ المقبس. الطول من كتالوج القطع.\n\nوأي نوع على غطاء محرك السيسنا 172S؟ دليل المعلومات لا يقول. فلا تفترض أنه نوع السلك الذي رأيته هنا: انظر إلى الرأس والمقبس، واسأل كتالوج القطع.\n\nوهناك نوع أثقل للوح يحمل جزءاً من حمل الهيكل، راجع الدرس E157.",
+   "text_en": "In other types there is no slot in the shank. A small pin passes through the stud, and the receptacle has a sloping surface that the pin climbs before it rests in a hollow. The idea is the same: a slope that pulls, then a hollow that keeps. In some of them an upper wing on the receptacle pushes the stud out when you open it, so you see at once that it is open. And some are not opened by an ordinary screwdriver, but by a key of their own.\n\nThe types are not interchangeable, and neither are the lengths. The length of the stud is worked out for the thickness of the parts it draws together, and some carry this thickness marked on the head. A longer stud locks and leaves the panel shaking, and a shorter one does not reach the receptacle. The length comes from the parts catalog.\n\nAnd which type is on the engine cowling of the Cessna 172S? The information manual does not say. So do not assume that it is the wire type you saw here: look at the head and the receptacle, and ask the parts catalog.\n\nThere is also a heavier type for a panel that carries part of the load of the structure, see lesson E157."
+  },
+  {
+   "type": "show3d",
+   "label": "مثبتات غطاء المحرك، والجدار الخلفي للمقصورة",
+   "label_en": "The fasteners of the engine cowling, and the aft wall of the cabin",
+   "parts": [
+    "cowl_fastener",
+    "cowl_upper",
+    "baggage_aft_wall"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "رأس بارز = مثبت مفتوح",
+   "title_en": "A head standing proud = an open fastener",
+   "text": "مرّر نظرك على الصف من زاوية منخفضة. رأس أعلى من جيرانه يعني أن السلك ما زال على الميل أو خارج المجرى. لا يعني أنه «شبه مقفول»: نصف الطريق لا يمسك شيئاً. وعلى غطاء المحرك قد يبدأ الخطر الذي قرأته في الدرس E070 من رأس واحد.",
+   "text_en": "Look along the row from a low angle. A head higher than its neighbours means that the wire is still on the slope, or outside the slot. It does not mean \"almost locked\": halfway holds nothing. And on the engine cowling the danger you read about in lesson E070 can begin with one head."
+  },
+  {
+   "type": "steps",
+   "title": "أغلق لوحاً بمثبتات ربع اللفة",
+   "title_en": "Close a panel with quarter-turn fasteners",
+   "items": [
+    "اقرأ الرؤوس أولاً: غطاء المحرك في الطائرات الخفيفة قد يحمل براغي ومثبتات سريعة معاً. لا تدر برغياً كأنه مثبت.",
+    "تأكد أن كل مسمار موجود في اللوح ويدور بحرية، وأن المقابس سليمة وبرشامها ثابت.",
+    "ضع اللوح حتى تتقابل الثقوب كلها. إن لم تتقابل فحرّك اللوح، ولا تجرّه بالمثبت.",
+    "اختر مفكاً يملأ الشق، واضغط، وأدر ربع لفة مع عقارب الساعة حتى تشعر بالنقرة.",
+    "افحص بالعين: كل الرؤوس مستوية. وافحص باليد: حافة اللوح لا ترتفع."
+   ],
+   "items_en": [
+    "Read the heads first: the cowling of a light aircraft may carry both screws and quick fasteners. Do not turn a screw as if it were a fastener.",
+    "Make sure that every stud is there in the panel and turns freely, and that the receptacles are sound and their rivets firm.",
+    "Place the panel until all the holes line up. If they do not, move the panel; do not drag it with the fastener.",
+    "Choose a screwdriver that fills the slot, press, and turn a quarter turn clockwise until you feel the click.",
+    "Check by eye: all the heads are level. Check by hand: the edge of the panel does not lift."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أدرت المثبت ربع لفة، لكنك لم تشعر بنقرة، والرأس يعود وحده إلى مكانه. ماذا حدث؟",
+   "q_en": "You turned the fastener a quarter turn, but you felt no click, and the head goes back by itself. What happened?",
+   "a_ar": "لم يصل السلك إلى التجويف، أو لم يدخل المجرى أصلاً. افتح وانظر: هل الثقوب متقابلة؟ هل النابض منثنٍ أو مكسور؟ هل المسمار بالطول المطلوب؟ القوة الزائدة لا تجيب عن أي سؤال منها.",
+   "a_en": "The wire did not reach the hole, or never entered the slot. Open it and look: do the holes line up? Is the spring bent or broken? Is the stud of the required length? More force answers none of these questions."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«أشده لفة أخرى ليكون أقوى.» لا سن فيه. بعد ربع اللفة لا يزيد الشد، بل ينكسر شيء.\n\n«واحد مفتوح من صف كامل لا يهم.» جيرانه يحملون نصيبه، وحافة اللوح تبدأ بالحركة عنده.\n\n«المسمار ضاع، فأضع واحداً يشبهه.» الشبه لا يقول الطول ولا النوع.\n\n«الرأس مستوٍ، إذن هو مقفول.» غالباً، لكن مقبساً مكسوراً يترك الرأس مستوياً واللوح حراً. لهذا تجرّب الحافة بيدك.",
+   "text_en": "\"I will give it another turn to make it stronger.\" It has no thread. After the quarter turn the pull does not grow; something breaks.\n\n\"One open in a whole row does not matter.\" Its neighbours carry its share, and the edge of the panel begins to move there.\n\n\"The stud is lost, so I will fit one that looks like it.\" The look tells you neither the length nor the type.\n\n\"The head is level, so it is locked.\" Usually, but a broken receptacle leaves the head level and the panel free. That is why you try the edge with your hand."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "مسمار يبقى في اللوح، وحلقة تمسكه، ومقبس في الهيكل. المجرى المائل يحوّل ربع لفة إلى شد، والتجويف في آخره يحبس النابض. لا قفل قبل التجويف: رأس بارز يعني مثبتاً مفتوحاً. النوع والطول من الكتالوج، والحكم الأخير لعينك ويدك.",
+   "text_en": "A stud that stays in the panel, a grommet that holds it, and a receptacle in the frame. The sloping slot turns a quarter turn into a pull, and the hole at its end keeps the spring. There is no lock before the hole: a head standing proud means an open fastener. The type and the length come from the catalog, and the last word belongs to your eye and your hand."
+  }
+ ],
+ "key_terms": [
+  "quick_release_fastener",
+  "fastener_stud",
+  "stud_grommet",
+  "fastener_receptacle",
+  "cam_slot",
+  "cowling",
+  "access_panel",
+  "vibration",
+  "ipc"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cowl_fastener",
+  "cowl_upper",
+  "baggage_aft_wall"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي قطعة من المثبت تبقى في الهيكل حين تنزع اللوح؟",
+   "q_en": "Which part of the fastener stays in the frame when you take the panel off?",
+   "choices_ar": [
+    "مسمار المثبت",
+    "الحلقة",
+    "المقبس",
+    "لا شيء، تخرج كلها معاً"
+   ],
+   "choices_en": [
+    "The stud",
+    "The grommet",
+    "The receptacle",
+    "None, they all come off together"
+   ],
+   "answer": 2,
+   "explain_ar": "المقبس مبرشم في الهيكل. والمسمار تمسكه الحلقة في اللوح، فلا يسقط.",
+   "explain_en": "The receptacle is riveted to the frame. The grommet holds the stud in the panel, so it does not fall."
+  },
+  {
+   "q_ar": "ما الذي يشد اللوح إلى الهيكل أثناء ربع اللفة؟",
+   "q_en": "What draws the panel to the frame during the quarter turn?",
+   "choices_ar": [
+    "مجرى مائل يصعد عليه السلك، فينزل المسمار",
+    "سن دقيق في الساق",
+    "ضغط يدك على الرأس",
+    "ضغط الهواء على اللوح"
+   ],
+   "choices_en": [
+    "A sloping slot that the wire climbs, so the stud goes down",
+    "A fine thread on the shank",
+    "The pressure of your hand on the head",
+    "The pressure of the air on the panel"
+   ],
+   "answer": 0,
+   "explain_ar": "السلك ثابت في الهيكل، فصعوده في المجرى يعني نزول المسمار ومعه اللوح.",
+   "explain_en": "The wire is fixed to the frame, so when it climbs in the slot, the stud goes down and the panel with it."
+  },
+  {
+   "q_ar": "لماذا لا يفتح الاهتزاز مثبتاً مقفولاً؟",
+   "q_en": "Why does vibration not open a locked fastener?",
+   "choices_ar": [
+    "لأن الرأس ثقيل",
+    "لأن الطلاء يلصقه",
+    "لأن فيه مسماراً فاصلاً",
+    "لأن السلك مستقر في تجويف، ولا يخرج إلا إذا انثنى فوق حافته"
+   ],
+   "choices_en": [
+    "Because the head is heavy",
+    "Because the paint glues it",
+    "Because it has a cotter pin",
+    "Because the wire rests in a hole, and comes out only if it bends over its edge"
+   ],
+   "answer": 3,
+   "explain_ar": "النابض نفسه يحبس السلك في التجويف. ربع لفة بالعكس يرفعه فوق الحافة.",
+   "explain_en": "The spring itself keeps the wire in the hole. A quarter turn the other way lifts it over the edge."
+  },
+  {
+   "q_ar": "رأس مثبت على غطاء المحرك أعلى قليلاً من جيرانه. ماذا تستنتج؟",
+   "q_en": "The head of a fastener on the cowling is a little higher than its neighbours. What do you conclude?",
+   "choices_ar": [
+    "هذا شكله الطبيعي",
+    "المثبت غير مقفول، ولا يحمل نصيبه",
+    "المثبت مشدود أكثر من اللازم",
+    "الغطاء بارد"
+   ],
+   "choices_en": [
+    "That is its normal shape",
+    "The fastener is not locked, and does not carry its share",
+    "The fastener is too tight",
+    "The cowling is cold"
+   ],
+   "answer": 1,
+   "explain_ar": "المسمار لم ينزل إلى آخره. قبل الطيران يُقفل ويُفحص مقبسه.",
+   "explain_en": "The stud has not gone all the way down. Before flight it is locked and its receptacle is checked."
+  },
+  {
+   "q_ar": "مسمار مثبت مفقود من لوح. من أين تعرف البديل؟",
+   "q_en": "A stud is missing from a panel. How do you know the replacement?",
+   "choices_ar": [
+    "من لوح مجاور يشبهه",
+    "بالتجربة حتى يُقفل واحد",
+    "من كتالوج القطع: النوع والطول لهذا اللوح",
+    "أي مسمار بالقطر نفسه"
+   ],
+   "choices_en": [
+    "From a similar panel next to it",
+    "By trying until one locks",
+    "From the parts catalog: the type and the length for this panel",
+    "Any stud of the same diameter"
+   ],
+   "answer": 2,
+   "explain_ar": "الطول محسوب لسماكة القطع، والأنواع لا تتبادل. القفل وحده لا يثبت أنه المناسب.",
+   "explain_en": "The length is worked out for the thickness of the parts, and the types are not interchangeable. Locking alone does not prove that it is right."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-64 to 7-67, Figures 7-58, 7-60 and 7-61 (captive and turn-lock fasteners); Chapter 11, p. 11-1 (common screwdriver for a cowling fastener)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-19 (cowling attached with screws and/or quick-release fasteners)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 9, Supplement 4, p. S4-3 (turn fasteners of the aft cabin partition)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع مثبتات غطاء المحرك والجدار الخلفي في 172S وشكلها.",
+   "reason": "دليل المعلومات يسمي مثبتات الجدار «مثبتات تُفتح بالتدوير» بلا وصف، ولا يصف مثبتات الغطاء. يؤكدهما كتالوج قطع الهيكل أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "صعود السلك على الميل وانثناؤه وسقوطه في التجويف مع نقرة تُحس.",
+   "reason": "قراءة لشكل القطع في GEN Figure 7-58 ولقوله إن النابض يعطي قوة القفل وإن الطول يُقاس إلى قاع ثقب النابض؛ الكتاب لا يصف الحركة خطوة خطوة."
+  },
+  {
+   "claim_ar": "مسمار أطول يترك اللوح يهتز، وأقصر لا يبلغ المقبس، وفحص الحافة باليد.",
+   "reason": "استنتاج من قاعدة اختيار الطول حسب السماكة في GEN p. 7-66؛ يُطابق مع دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

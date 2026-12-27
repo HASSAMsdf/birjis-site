@@ -1,0 +1,327 @@
+{
+ "id": "E265",
+ "track": "engineer",
+ "section": 1,
+ "module": "E29",
+ "order": 265,
+ "title_ar": "طبقات المواد المركبة وفحص النقر",
+ "title_en": "Composite layers and the tap test",
+ "ata": [
+  "51",
+  "32",
+  "57"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا تُرص طبقات المادة المركبة باتجاهات مختلفة",
+  "أن يعلل تغير صوت النقرة فوق انفصال بين الطبقات",
+  "أن يرتب خطوات فحص النقر ويحدد حدود الضرر",
+  "أن يفرّق بين صوت سببه عيب وصوت سببه تصميم القطعة"
+ ],
+ "objectives_en": [
+  "Explain why the plies of a composite are laid in different directions",
+  "Give the reason why the sound of a tap changes over a delamination",
+  "Put the steps of a tap test in order and find the edge of the damage",
+  "Tell a sound caused by a defect from a sound caused by the design of the part"
+ ],
+ "summary_ar": "حصاة تترك أثراً صغيراً على غطاء العجلة. تعرف كيف بُنيت طبقات المادة المركبة، ولماذا ترن وهي ملتصقة ويخفت صوتها حين تنفصل، وكيف ترسم بنقرات خفيفة حدود ضرر لا تراه العين.",
+ "summary_en": "A pebble leaves a small mark on a wheel fairing. You learn how the plies of a composite are built, why they ring when they are bonded and sound dull when they separate, and how light taps draw the edge of damage that the eye cannot see.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حصاة، وأثر صغير، وسؤال",
+   "heading_en": "A pebble, a small mark, and a question",
+   "text": "هبطت سيسنا 172S على مدرج فيه حصى، فضربت حصاة غطاء العجلة. على الطلاء أثر بحجم ظفر. لنفترض أن هذا الغطاء من مادة مركبة، وستعرف بعد قليل كيف تتأكد من ذلك. في الدرس E045 عرفت أن الضرر داخل القطعة المركبة قد يكون أوسع من أثره. لكن أين ينتهي؟\n\nلا تراه عينك، لأنه بين الطبقات. هنا تتعلم كيف بُنيت هذه الطبقات، ولماذا يغيّر انفصالها صوت النقرة، وكيف ترسم حدود ضرر لا يُرى.",
+   "text_en": "A Cessna 172S lands on a runway with gravel on it, and a pebble hits the wheel fairing. On the paint there is a mark the size of a fingernail. Suppose that this fairing is a composite part; a little later you will learn how to make sure. In lesson E045 you learned that the damage inside a composite part may be wider than its mark. But where does it end?\n\nYour eye does not see it, because it is between the layers. Here you learn how these layers are built, why their separation changes the sound of a tap, and how to draw the edge of damage that cannot be seen."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا طبقات؟",
+   "heading_en": "Why layers?",
+   "text": "المادة المركبة (Composite material) ألياف في راتنج (Resin). الليف يحمل الحمل. والراتنج يثبّت الألياف في مكانها، وينقل الحمل بينها، ويحميها.\n\nوالليف قوي على طوله فقط. لوح أليافه كلها في اتجاه واحد متين على طولها وضعيف على عرضها. لذلك تُرص الطبقات (Ply) بعضها فوق بعض، ولكل منها اتجاه ألياف (Fiber orientation): واحدة بالطول، وأخرى بالعرض، وأخرى مائلة. هكذا يحمل اللوح من كل جهة.\n\nأما المعدن فمتانته متقاربة في كل اتجاه، ولهذا لا تسمع عن «اتجاه» في رقعته كما تسمع هنا.",
+   "text_en": "A composite material is fibers in a resin. The fiber carries the load. The resin holds the fibers in their place, passes the load between them and protects them.\n\nA fiber is strong only along its length. A sheet with all its fibers in one direction is strong along them and weak across them. So the plies are laid one on another, and each has its own fiber orientation: one lengthwise, one crosswise, one at a slant. In this way the sheet carries loads from every side.\n\nThe strength of a metal is much the same in every direction, and that is why you do not hear of a “direction” in its patches as you do here."
+  },
+  {
+   "type": "text",
+   "heading": "الطبقات قوية ما دامت كتلة واحدة",
+   "heading_en": "The layers are strong as long as they are one body",
+   "text": "الراتنج يجعل الطبقات تنثني كأنها لوح واحد. فإن انفتح بين طبقتين، صار عندك لوحان رقيقان. هذا هو الانفصال بين الطبقات (Delamination). وقد تصنعه ضربة خفيفة: حصاة، أو أداة سقطت. ويسمى ذلك ضرر الصدمة (Impact damage).\n\nعند الشد قد لا يظهر فرق كبير، لأن الألياف ما زالت تُسحب على طولها. وعند الضغط يظهر الخطر: قد تنبعج كل طبقة رقيقة وحدها، ومع تكرار الحمل قد يتسع الانفصال.",
+   "text_en": "The resin makes the layers bend as if they were one sheet. If it opens between two of them, you have two thin sheets. This is delamination. A light blow may cause it: a pebble, or a tool that was dropped. That is called impact damage.\n\nIn tension there may be little difference, because the fibers are still pulled along their length. In compression the danger shows: each thin layer may buckle by itself, and as the load repeats the separation may grow."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يتغير الصوت؟",
+   "heading_en": "Why does the sound change?",
+   "text": "انقر على لوح طبقاته ملتصقة. يهتز اللوح كله، وهو صلب، فتسمع رنيناً صافياً حاداً. وانقر فوق انفصال. لا تتحرك إلا الطبقة الرقيقة التي فوق الفراغ، وهي لينة، فتسمع صوتاً مكتوماً قصيراً. هذا هو فحص النقر (Tap test).\n\nفأذنك لا تسمع العيب نفسه، بل تسمع مقدار الصلابة تحت النقرة.",
+   "text_en": "Tap a sheet whose layers are bonded. The whole sheet vibrates, and it is stiff, so you hear a clear, sharp ring. Tap over a delamination. Only the thin layer above the gap moves, and it is soft, so you hear a short, dull thud. This is the tap test.\n\nSo your ear does not hear the defect itself. It hears how stiff the part is under the tap."
+  },
+  {
+   "type": "text",
+   "heading": "أين تجد هذه المواد في 172S؟",
+   "heading_en": "Where do you find these materials on a 172S?",
+   "text": "يصف دليل المعلومات 172S بأنها طائرة معدنية، وقشرة جناحها من الألومنيوم. فلا تبحث عن الطبقات في الهيكل، بل في الأغطية الخفيفة التي تُركّب فوقه: أغطية العجلات، وهي تجهيز أساسي في 172S، وأطراف الجناح.\n\nيعدّ كتاب هيكل الطائرة الأغطية الانسيابية (Fairing) من القطع التي تُصنع من مواد مركبة. لكن دليل المعلومات لا يذكر مادة هذه الأغطية في 172S. قد تكون من ألياف زجاجية (Fiberglass)، وقد تكون من بلاستيك بلا طبقات. لذلك اعرف مادة قطعتك أولاً من دليل الصيانة أو كتالوج القطع: ما لا طبقات فيه لا ينفصل، ولا يفيدك فيه فحص النقر.",
+   "text_en": "The information manual describes the 172S as a metal airplane with an aluminum wing skin. So do not look for plies in the structure. Look in the light covers fitted over it: the wheel fairings, which are standard equipment on the 172S, and the wing tips.\n\nThe airframe handbook counts fairings among the parts that are made of composites. But the information manual does not name the material of these covers on the 172S. They may be fiberglass, or they may be a plastic with no plies. So first find out the material of your part from the maintenance manual or the parts catalog: what has no plies cannot delaminate, and the tap test is of no use on it."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "ring_or_thud",
+   "caption": "غطاء العجلة الأيمن، وتحته مقطع في جداره عند الخط المتقطع. نفترض هنا أنه مادة مركبة. الطبقات والقطعة المعدنية للتوضيح.",
+   "caption_en": "The right wheel fairing, and a cut through its wall at the dashed line. We suppose here that it is a composite. The plies and the metal piece are only an illustration.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تضرب حصاة الغطاء وتترك أثراً صغيراً. في المقطع طبقات أليافها باتجاهات مختلفة. تحت الأثر ينفتح فراغ بين طبقتين، ولا يظهر من الخارج.",
+     "text_en": "A pebble hits the fairing and leaves a small mark. In the cut the plies have fibers in different directions. Under the mark a gap opens between two plies, and it does not show outside."
+    },
+    {
+     "at": 0.18,
+     "show": 0.36,
+     "text": "تبدأ بمكان سليم. اللوح كله يهتز معاً، والموجة سريعة وتبقى طويلاً: رنين صافٍ.",
+     "text_en": "You start at a good place. The whole sheet vibrates together, and the wave is quick and lasts long: a clear ring."
+    },
+    {
+     "at": 0.37,
+     "show": 0.56,
+     "text": "تقترب من الأثر. فوق الفراغ لا تهتز إلا الطبقات الرقيقة العليا، فتخمد الموجة سريعاً: صوت مكتوم.",
+     "text_en": "You come nearer to the mark. Above the gap only the thin upper plies move, and the wave dies quickly: a dull thud."
+    },
+    {
+     "at": 0.57,
+     "show": 0.81,
+     "text": "تنقر حول المكان من كل جهة. كل نقرة تعطي علامة، والعلامات ترسم حدود الضرر: أوسع بكثير من الأثر.",
+     "text_en": "You tap round the place from every side. Each tap gives a mark, and the marks draw the edge of the damage: much wider than the pebble's mark."
+    },
+    {
+     "at": 0.82,
+     "show": 0.98,
+     "text": "وهنا يتغير الصوت أيضاً، لأن قطعة معدنية خلف الجدار. هذا من التصميم. قارنه بالمكان نفسه على الغطاء الآخر.",
+     "text_en": "Here the sound changes too, because there is a piece of metal behind the wall. This is by design. Compare it with the same place on the other fairing."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أغطية العجلات وطرف الجناح، والحامل المعدني خلف جدار الغطاء",
+   "label_en": "Show on the aircraft: the wheel fairings and the wing tip, and the metal bracket behind the wall of the fairing",
+   "parts": [
+    "wheel_fairing",
+    "nose_wheel_fairing",
+    "wingtip",
+    "fairing_bracket"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "خطوات فحص النقر",
+   "title_en": "The steps of a tap test",
+   "items": [
+    "اعرف ما خلف السطح: كم طبقة، وأين القلب والحامل والبراغي.",
+    "نظّف السطح وجففه. الزيت والماء والطين تغيّر الصوت.",
+    "اختر مكاناً هادئاً.",
+    "انقر أولاً مكاناً تعرف أنه سليم، واحفظ صوته. هو مرجعك.",
+    "انقر خفيفاً وسريعاً بحافة قطعة نقود أو مطرقة نقر صغيرة، بخطوات متقاربة، على المنطقة كلها.",
+    "حين يتغير الصوت ضع علامة. ثم اقترب من كل جهة حتى تكتمل الحدود.",
+    "ارسم الحدود وقسها واكتبها، فهذا الفحص لا يترك سجلاً وحده."
+   ],
+   "items_en": [
+    "Know what is behind the surface: how many plies, and where the core, the bracket and the screws are.",
+    "Clean the surface and dry it. Oil, water and mud change the sound.",
+    "Choose a quiet place.",
+    "First tap a place that you know is good, and keep its sound in mind. It is your reference.",
+    "Tap lightly and quickly with a coin or a small tap hammer, in close steps, over the whole area.",
+    "When the sound changes, make a mark. Then come in from every side until the edge is complete.",
+    "Draw the edge, measure it and write it down, because this test leaves no record by itself."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "النقرة خفيفة",
+   "title_en": "The tap is light",
+   "text": "الضربة القوية تصنع العيب الذي تبحث عنه. وإن وجدت صوتاً مكتوماً فلا تفتح السطح لتتأكد. سجّله واسأل دليل الصيانة: هل يُقبل، أم يُصلح، أم تُبدل القطعة؟ هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "A hard blow makes the very defect you are looking for. And if you find a dull sound, do not open the surface to be sure. Record it and ask the maintenance manual: is it accepted, is it repaired, or is the part replaced? This lesson is for educational use only."
+  },
+  {
+   "type": "text",
+   "heading": "متى تخدعك أذنك؟",
+   "heading_en": "When does your ear mislead you?",
+   "text": "يتغير الصوت أيضاً حيث تغيّر البناء: فوق الحامل، وقرب البراغي والحواف، وحيث زادت الطبقات. هذا من تصميم القطعة وليس عيباً. لذلك قارن بالمكان نفسه على الغطاء الآخر، لا بمكان بعيد على الغطاء نفسه.\n\nوللفحص حدود. يكشف الانفصال القريب من السطح في لوح رقيق، ولا يوثق به في لوح كثير الطبقات. وفي اللوح الذي قلبه خلايا نحل (Honeycomb core) لا يصل إلى الوجه البعيد. ونتيجته تعتمد على أذن الفاحص وخبرته، فلا يجريه إلا شخص مؤهل يعرف ما خلف السطح. وعند الشك توجد طرق أدق في E034، منها الموجات فوق الصوتية.",
+   "text_en": "The sound also changes where the build changes: over the bracket, near screws and edges, and where there are more plies. That is how the part was designed, and not a defect. So compare with the same place on the other fairing, not with a far place on the same one.\n\nThe test has limits. It finds a separation near the surface of a thin sheet, and it cannot be trusted on a sheet of many plies. On a panel with a honeycomb core it does not reach the far face. Its result depends on the ear and the experience of the inspector, so only a qualified person who knows what is behind the surface should do it. When in doubt there are more exact methods in E034, ultrasonic inspection among them."
+  },
+  {
+   "type": "check",
+   "q_ar": "نقرت على غطاء العجلة الأيمن فتغيّر الصوت في شريط ضيق، وتغيّر بالشكل نفسه في المكان نفسه من الغطاء الأيسر. ماذا تستنتج؟",
+   "q_en": "You tap the right wheel fairing and the sound changes in a narrow strip. It changes in the same way at the same place on the left fairing. What do you conclude?",
+   "a_ar": "الأرجح أنه من البناء، كحامل أو طبقة زائدة خلف الجدار. أتأكد من الرسم في الدليل قبل أن أكتبه عيباً.",
+   "a_en": "Most likely it is the build, such as a bracket or an extra ply behind the wall. I check the drawing in the manual before I write it down as a defect."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: النقر على الأثر وحده، دون ما حوله.\n\nثانياً: البدء بالمكان المشكوك فيه بلا صوت مرجعي.\n\nثالثاً: فحص غطاء عليه طين أو ماء، أو في حظيرة صاخبة.\n\nرابعاً: القول إن القطعة سليمة لأن السطح أملس. النظر لا يكشف ما بين الطبقات.\n\nخامساً: ملء الأثر بمعجون وطلاؤه، فيختفي الأثر ويبقى الانفصال.",
+   "text_en": "First: tapping only the mark, and not what is round it.\n\nSecond: starting at the suspect place with no reference sound.\n\nThird: testing a fairing with mud or water on it, or in a noisy hangar.\n\nFourth: saying that the part is good because the surface is smooth. Looking does not show what is between the layers.\n\nFifth: filling the mark and painting it, so that the mark is gone and the delamination remains."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "كل طبقة قوية في اتجاه أليافها، والراتنج يجعل الطبقات لوحاً واحداً. إن انفصلت، صار الصوت مكتوماً. انقر خفيفاً، وابدأ بمكان سليم، وارسم الحدود من كل جهة، وفرّق بين العيب والتصميم. والدليل يحكم على ما وجدت.",
+   "text_en": "Each ply is strong along its fibers, and the resin makes the plies one sheet. If they separate, the sound becomes dull. Tap lightly, start at a good place, draw the edge from every side, and tell a defect from the design. The manual judges what you find."
+  }
+ ],
+ "key_terms": [
+  "composite_material",
+  "ply",
+  "fiber_orientation",
+  "resin",
+  "fiberglass",
+  "delamination",
+  "tap_test",
+  "impact_damage",
+  "honeycomb_core",
+  "ndi",
+  "fairing"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wheel_fairing",
+  "nose_wheel_fairing",
+  "wingtip",
+  "fairing_bracket"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا تُرص الطبقات باتجاهات ألياف مختلفة؟",
+   "q_en": "Why are the plies laid with different fiber orientations?",
+   "choices_ar": [
+    "لأن الليف قوي على طوله، فتحمل الطبقات معاً من كل جهة",
+    "ليكون السطح أملس",
+    "لتخف القطعة",
+    "ليلتصق الطلاء"
+   ],
+   "choices_en": [
+    "Because a fiber is strong along its length, so together the plies carry loads from every side",
+    "To make the surface smooth",
+    "To make the part lighter",
+    "To make the paint stick"
+   ],
+   "answer": 0,
+   "explain_ar": "اتجاه واحد يعطي متانة على طوله فقط. تعدد الاتجاهات يوزعها.",
+   "explain_en": "One direction gives strength along it only. Several directions spread it."
+  },
+  {
+   "q_ar": "ماذا يعني صوت مكتوم وسط منطقة ترن رنيناً صافياً؟",
+   "q_en": "What does a dull sound mean in the middle of an area that rings clear?",
+   "choices_ar": [
+    "طلاء أسمك من المعتاد دائماً",
+    "قطعة سليمة تماماً",
+    "احتمال انفصال بين الطبقات قرب السطح",
+    "شد زائد في البراغي"
+   ],
+   "choices_en": [
+    "Always paint that is thicker than usual",
+    "A perfectly good part",
+    "Possible delamination near the surface",
+    "Screws that are too tight"
+   ],
+   "answer": 2,
+   "explain_ar": "الطبقة الرقيقة فوق الفراغ لينة، فلا ترن. وقبل الحكم تُستبعد أجزاء التصميم.",
+   "explain_en": "The thin layer above the gap is soft, so it does not ring. Before judging, parts of the design are ruled out."
+  },
+  {
+   "q_ar": "ما أول مكان تنقره؟",
+   "q_en": "Which place do you tap first?",
+   "choices_ar": [
+    "وسط الأثر",
+    "مكان تعرف أنه سليم، ليكون صوته مرجعاً",
+    "حافة القطعة قرب البرغي",
+    "أي مكان، فالترتيب لا يهم"
+   ],
+   "choices_en": [
+    "The middle of the mark",
+    "A place that you know is good, so that its sound is the reference",
+    "The edge of the part near a screw",
+    "Any place, because the order does not matter"
+   ],
+   "answer": 1,
+   "explain_ar": "الفحص مقارنة. بلا صوت مرجعي لا معنى لكلمة مكتوم.",
+   "explain_en": "The test is a comparison. Without a reference sound the word dull means nothing."
+  },
+  {
+   "q_ar": "تغيّر الصوت فوق الحامل المعدني داخل الغطاء. ما الأصح؟",
+   "q_en": "The sound changes over the metal bracket inside the fairing. What is most correct?",
+   "choices_ar": [
+    "عيب يوجب تبديل القطعة",
+    "ماء داخل الغطاء",
+    "النقر بقوة أكبر للتأكد",
+    "قد يكون من التصميم، فأقارنه بالمكان نفسه على الغطاء الآخر"
+   ],
+   "choices_en": [
+    "A defect that calls for a new part",
+    "Water inside the fairing",
+    "Tapping harder to make sure",
+    "It may be the design, so I compare it with the same place on the other fairing"
+   ],
+   "answer": 3,
+   "explain_ar": "الأجزاء الداخلية تغيّر درجة الصوت وهي في مكانها الصحيح.",
+   "explain_en": "Internal parts change the pitch although they are where they should be."
+  },
+  {
+   "q_ar": "أي ضرر لا يكفي فيه فحص النقر؟",
+   "q_en": "For which damage is a tap test not enough?",
+   "choices_ar": [
+    "انفصال قريب من سطح لوح رقيق",
+    "انفصال تحت أثر حصاة على غطاء رقيق",
+    "انفصال عند الوجه البعيد للوح قلبه خلايا نحل",
+    "منطقة مكتومة قرب السطح"
+   ],
+   "choices_en": [
+    "A separation near the surface of a thin sheet",
+    "A separation under the mark of a pebble on a thin fairing",
+    "A separation at the far face of a panel with a honeycomb core",
+    "A dull area near the surface"
+   ],
+   "answer": 2,
+   "explain_ar": "النقر يكشف ما هو قريب من السطح الذي تنقره. الوجه البعيد يحتاج وصولاً من جهته أو طريقة أخرى.",
+   "explain_en": "A tap finds what is near the surface you tap. The far face needs access from its own side, or another method."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 7, p. 7-1 and 7-2 (fairings among the composite parts, fibers, matrix, ply orientation, metals compared), p. 7-12 and 7-13 (delamination, low-energy impact, behavior in tension and compression), p. 7-15 and 7-16 with fig. 7-24 (visual inspection and its limit, tap test, clear ring and dull thud, pitch changes by design, thick laminates, impact duration and stiffness)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 5, Section 8, p. 5-53 (tap testing: light taps, known good area, whole area, dry clean surface, shallow defects, far side of a honeycomb, no record, qualified personnel)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5 (all metal airplane, aluminum skin of the wing) and p. 7-14 (wheel fairings are standard equipment on the main and nose wheels)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أغطية العجلات وأطراف الجناح في 172S قد تكون من ألياف زجاجية أو من بلاستيك.",
+   "reason": "The reviewer searched both information manuals: neither names the material of the wheel fairings or the wing tips, so the lesson only supposes a composite fairing. To be settled in the maintenance manual or the illustrated parts catalog of the 172S."
+  },
+  {
+   "claim_ar": "الحامل المعدني خلف جدار غطاء العجلة يغيّر صوت النقر.",
+   "reason": "The bracket is on the part card fairing_bracket; that internal parts change the pitch is AF p. 7-15; the two were put together here."
+  },
+  {
+   "claim_ar": "مثال الحصاة مثال تعليمي وليس حادثة موثقة.",
+   "reason": "Made up to show low-energy impact damage, AF p. 7-13."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

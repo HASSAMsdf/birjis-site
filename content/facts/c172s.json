@@ -9270,5 +9270,302 @@
   "loc": "Chapter 6, p. 6-14",
   "status": "verified",
   "note": "Same example, printed as 85 °C (185 °F), plus or minus 2 °C: the valve is completely closed. Not a value of the 172S."
+ },
+ {
+  "key": "tube.flare_aircraft",
+  "value": 37,
+  "unit": "°",
+  "source_id": "AC43.13",
+  "loc": "Chapter 9, paragraph 9-30 b, p. 9-18",
+  "status": "verified",
+  "note": "The correct aviation flare forming tool. FAA-H-8083-30B Figure 9-11 (p. 9-6) draws the same angle between the tube axis and the flare wall; its text on p. 9-4 gives the tool dies as 35 to 37 degrees."
+ },
+ {
+  "key": "tube.flare_car",
+  "value": 45,
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 9, p. 9-4",
+  "status": "verified",
+  "note": "Automotive flaring tool, not permitted on aircraft tubing. AC 43.13-1B p. 9-18 gives the same angle in its caution."
+ },
+ {
+  "key": "hose.slack",
+  "value": "5–8",
+  "unit": "%",
+  "source_id": "GEN",
+  "loc": "Chapter 9, p. 9-21",
+  "status": "verified",
+  "note": "Slack or bend to be provided in a flexible hose line, as a share of its total length. AC 43.13-1B paragraph 9-30 d, p. 9-19 gives the same share."
+ },
+ {
+  "key": "hose.support_max",
+  "value": 24,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 9, p. 9-21",
+  "status": "verified",
+  "note": "Greatest distance between supports of a flexible hose; the page adds that closer supports are desirable. AC 43.13-1B p. 9-20 gives the same distance."
+ },
+ {
+  "key": "filiform.rh_min",
+  "value": 78,
+  "unit": "%",
+  "source_id": "GEN",
+  "loc": "Chapter 8, p. 8-5 (Filiform Corrosion); the same in AC 43.13-1B, p. 6-7, paragraph 6-16",
+  "status": "verified",
+  "note": "lower end of the relative humidity of the air at which filiform corrosion occurs"
+ },
+ {
+  "key": "filiform.rh_max",
+  "value": 90,
+  "unit": "%",
+  "source_id": "GEN",
+  "loc": "Chapter 8, p. 8-5 (Filiform Corrosion); the same in AC 43.13-1B, p. 6-7, paragraph 6-16",
+  "status": "verified",
+  "note": "upper end of the relative humidity of the air at which filiform corrosion occurs"
+ },
+ {
+  "key": "filiform.storage_rh",
+  "value": 70,
+  "unit": "%",
+  "source_id": "GEN",
+  "loc": "Chapter 8, p. 8-6 (Filiform Corrosion); the same in AC 43.13-1B, p. 6-7, paragraph 6-16",
+  "status": "verified",
+  "note": "relative humidity below which an aircraft is stored to prevent filiform corrosion"
+ },
+ {
+  "key": "paint.exterior_weight",
+  "value": 19.2,
+  "unit": "lb",
+  "source_id": "IM",
+  "loc": "Section 6, p. 6-18 (equipment list, item 11-02-S, paint, overall exterior; arm 95.4 in aft of the datum)",
+  "status": "verified",
+  "note": "weight of the whole exterior paint of the 172S in the sample equipment list: overall white and the colored stripe decals together"
+ },
+ {
+  "key": "papi.on_path",
+  "value": 3,
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "2-1-2b, FIG 2-1-5, p. 2-1-4; PHAK Chapter 14, Figure 14-30, p. 14-17",
+  "note": "زاوية المسار حين يُرى ضوءان أبيضان وضوءان أحمران في مثال الشكل المطبوع (المسار الشائع). قد تختلف الزاوية من مدرج إلى آخر",
+  "status": "verified"
+ },
+ {
+  "key": "vgsi.obst_side",
+  "value": "±10",
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "2-1-2a4, p. 2-1-1 (VASI); 2-1-2b, p. 2-1-4 (PAPI)",
+  "note": "الزاوية عن امتداد خط وسط المدرج التي يضمن المؤشر داخلها الابتعاد عن العوائق عادة؛ القيمة نفسها للنوعين",
+  "status": "verified"
+ },
+ {
+  "key": "papi.obst_range",
+  "value": 3.4,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "2-1-2b, p. 2-1-4",
+  "note": "المسافة من عتبة المدرج التي يضمن فيها مسار PAPI الابتعاد عن العوائق عادة، وقد تُقصَّر في مطار معين",
+  "status": "verified"
+ },
+ {
+  "key": "vasi.obst_range",
+  "value": 4,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "2-1-2a4, p. 2-1-1",
+  "note": "المسافة من عتبة المدرج التي يضمن فيها مسار VASI الابتعاد عن العوائق",
+  "status": "verified"
+ },
+ {
+  "key": "aim.climb_report_min",
+  "value": 500,
+  "unit": "ft/min",
+  "source_id": "AIM",
+  "loc": "4-4-10d, Adherence to Clearance, p. 4-4-8",
+  "status": "verified",
+  "note": "أقل معدل صعود أو نزول؛ إن عجز الطيار عنه أخبر المراقب. الصفحة تكتبه: 500 feet a minute"
+ },
+ {
+  "key": "nav3.climb_7k_alt",
+  "value": 7000,
+  "unit": "ft",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Figure 5-7, Time, Fuel and Distance to Climb, p. 5-18",
+  "status": "verified",
+  "note": "ارتفاع ضغطي، وهو أول صف في الجدول ينزل فيه معدل الصعود تحت 500 ft/min"
+ },
+ {
+  "key": "nav3.climb_7k_roc",
+  "value": 455,
+  "unit": "ft/min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Figure 5-7, Time, Fuel and Distance to Climb, p. 5-18",
+  "status": "verified",
+  "note": "معدل الصعود في صف 7000 ft: 2550 lb، القلابات مرفوعة، خانق كامل، حرارة قياسية. الصف السابق 6000 ft يعطي 505"
+ },
+ {
+  "key": "phak.luaw_call_after",
+  "value": 90,
+  "unit": "s",
+  "source_id": "PHAK",
+  "loc": "Chapter 14, ATC Instructions - Line Up and Wait (LUAW), p. 14-35",
+  "status": "verified",
+  "note": "إن لم يصل تصريح الإقلاع خلال هذه المدة من العبارة، يتصل الطيار بالبرج فوراً"
+ },
+ {
+  "key": "aim.luaw_event_after",
+  "value": 2,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "5-2-5c, Line Up and Wait (LUAW), Note, p. 5-2-3",
+  "status": "verified",
+  "note": "المدة التي مرت على الأقل بين العبارة والحادثة في الحوادث التي حللتها FAA لطائرات تنتظر على المدرج"
+ },
+ {
+  "key": "ex.node_in",
+  "value": 75,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: التيار الكلي الداخل إلى نقطة الالتقاء A، قُرئ في الصفحة وفي الشكل"
+ },
+ {
+  "key": "ex.node_a",
+  "value": 30,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: تيار الفرع الأول الخارج من نقطة الالتقاء"
+ },
+ {
+  "key": "ex.node_b",
+  "value": 20,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: تيار الفرع الثالث الخارج من نقطة الالتقاء"
+ },
+ {
+  "key": "ex.node_x",
+  "value": 25,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: تيار الفرع الثاني المجهول، والحساب مراجع: 75 ناقص 30 ناقص 20"
+ },
+ {
+  "key": "ex.loop_s",
+  "value": 24,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: جهد المصدر في الحلقة"
+ },
+ {
+  "key": "ex.loop_a",
+  "value": 12,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: هبوط الجهد في الجزء الأول"
+ },
+ {
+  "key": "ex.loop_b",
+  "value": 10,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: هبوط الجهد في الجزء الثاني"
+ },
+ {
+  "key": "ex.loop_x",
+  "value": 2,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: هبوط الجهد المجهول، والحساب مراجع: 24 ناقص 12 ناقص 10"
+ },
+ {
+  "key": "ex.rpm_step",
+  "value": 10,
+  "unit": "rpm",
+  "source_id": "NAV3-IM",
+  "loc": "Section 7, p. 7-30",
+  "status": "verified",
+  "note": "أصغر خطوة يعرضها رقم الدوران تحت المؤشر في صفحات المحرك"
+ },
+ {
+  "key": "radio.vhf_range",
+  "value": "30–300",
+  "unit": "MHz",
+  "source_id": "AF",
+  "loc": "Chapter 11, Figure 11-75, p. 11-31",
+  "status": "verified",
+  "note": "حدود نطاق VHF؛ مطبوعة في الرسم وفي نص الصفحة نفسها"
+ },
+ {
+  "key": "radio.uhf_range",
+  "value": "300–3000",
+  "unit": "MHz",
+  "source_id": "AF",
+  "loc": "Chapter 11, Figure 11-75, p. 11-31",
+  "status": "verified",
+  "note": "حدود نطاق UHF؛ الصفحة تكتب الحد الأعلى 3 GHz"
+ },
+ {
+  "key": "radio.marker_freq",
+  "value": 75,
+  "unit": "MHz",
+  "source_id": "AF",
+  "loc": "Chapter 11, Figure 11-75, p. 11-31",
+  "status": "verified",
+  "note": "تردد منارات العلامة"
+ },
+ {
+  "key": "radio.com_band",
+  "value": "118.000–136.975",
+  "unit": "MHz",
+  "source_id": "IFH",
+  "loc": "Chapter 2, p. 2-2",
+  "status": "verified",
+  "note": "ترددات الاتصال المدني مع المراقبة الجوية؛ وAF ص 11-31 يعطي الحدين نفسيهما"
+ },
+ {
+  "key": "radio.gs_band",
+  "value": "329.15–335.00",
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "1-1-9 d 1, p. 1-1-16",
+  "status": "verified",
+  "note": "ترددات مسار النزول؛ وAF ص 11-31 يطبع قيمة مقرّبة"
+ },
+ {
+  "key": "radio.gps_l1",
+  "value": 1575.42,
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "1-1-18 a 3, p. 1-1-42",
+  "status": "verified",
+  "note": "تردد L1 لنظام GPS؛ وAF ص 11-31 يطبعه مقرّباً"
+ },
+ {
+  "key": "antenna.half_wave_com_low",
+  "value": 3.96,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-38",
+  "status": "verified",
+  "note": "طول نصف الموجة عند أول نطاق الاتصال كما تطبعه الصفحة؛ الصيغة على الصفحة نفسها تعطي قيمة تختلف في الخانة الأخيرة فقط"
  }
 ]

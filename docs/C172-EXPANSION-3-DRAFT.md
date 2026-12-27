@@ -32,7 +32,7 @@ E260 | Dissimilar metals: galvanic corrosion | معدنان مختلفان: ال
 E261 | Filiform corrosion under the paint | التآكل الخيطي تحت الطلاء | GEN ch8 | مثال السيسنا: E033
 E262 | Removing corrosion and protecting the metal again | إزالة التآكل وحماية المعدن من جديد | GEN ch8 | مثال السيسنا: E033
 E263 | Primer and topcoat | طبقة الأساس وطبقة الطلاء الأخيرة | AF ch8 | مثال السيسنا: E046
-E264 | Crazing, scratches and cracks in acrylic windows | التشعر والخدوش والشقوق في الشبابيك الأكريليك | AF ch4 | مثال السيسنا: E043
+E264 | Crazing, scratches and cracks in acrylic windows | التشقق الشعري والخدوش والشقوق في الشبابيك الأكريليك | AF ch4 | مثال السيسنا: E043
 E265 | Composite layers and the tap test | طبقات المواد المركبة وفحص النقر | AF ch7 | مثال السيسنا: E045
 الوحدة E30: الوثائق والإنسان
 E266 | Service bulletin, service letter and AD: the difference | الفرق بين نشرة الخدمة ورسالة الخدمة وتوجيه الصلاحية | GEN ch2 | مثال السيسنا: E006

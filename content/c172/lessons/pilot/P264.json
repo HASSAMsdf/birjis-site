@@ -1,0 +1,369 @@
+{
+ "id": "P264",
+ "track": "pilot",
+ "section": 1,
+ "module": "P27",
+ "order": 264,
+ "title_ar": "أضواء المدرج التي يشغلها الطيار",
+ "title_en": "Pilot-controlled runway lights",
+ "acs": [
+  "XI.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح ماذا يعدّ المستقبِل الأرضي حين يضغط الطيار مفتاح الإرسال.",
+  "أن يشغّل أضواء المدرج بالعدد الأكبر أولاً، ثم يخفض شدتها عند الحاجة.",
+  "أن يقرر متى يعيد الضغط، ولماذا يفعل ذلك والمدرج مضاء.",
+  "أن يبحث بالترتيب عن سبب عدم الاستجابة: المسافة والتردد والراديو والأضواء.",
+  "أن يفرّق بين تشغيل الأضواء وبين إعلان الموقع أو الإذن بالهبوط."
+ ],
+ "objectives_en": [
+  "Explain what the ground receiver counts when the pilot presses the push-to-talk switch.",
+  "Light the runway with the largest number first, then lower the intensity when needed.",
+  "Decide when to click again, and why he does so while the runway is lit.",
+  "Search in order for the reason of no response: distance, frequency, radio and lights.",
+  "Tell switching on the lights apart from announcing a position or having permission to land."
+ ],
+ "summary_ar": "في مطارات كثيرة بلا برج تبقى أضواء المدرج مطفأة حتى يشغّلها الطيار من الجو بضغطات على مفتاح الإرسال. هنا تفهم ماذا يعدّ المطار، ولماذا تبدأ بالعدد الأكبر، ولماذا قد لا يستجيب، ومتى تعيد الضغط حتى لا ينطفئ الضوء وأنت تهبط.",
+ "summary_en": "At many airports without a tower the runway lights stay off until a pilot switches them on from the air by clicking the push-to-talk switch. Here you understand what the airport counts, why you begin with the largest number, why it may not respond, and when to click again so that the light does not go out while you land.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تصل ليلاً إلى مطار صغير بلا برج. الخريطة على الشاشة تقول إنك قريب منه، وتحتك سواد. المطار موجود، لكن أضواءه مطفأة، وأنت من يشغّلها من مقعدك.\n\nعرفت في الدرس P062 أن ذلك يتم بضغطات على مفتاح الإرسال، وفي الدرس P157 ألوان الأضواء، وفي الدرس P093 الطيران الليلي كله. وهنا نقف عند الضغطات نفسها: ماذا يسمع المطار؟ ولماذا نبدأ دائماً بالعدد الأكبر؟ ولماذا قد لا يستجيب؟ ومتى تعيد الضغط والأضواء مشتعلة أمامك؟",
+   "text_en": "At night you arrive at a small airport without a tower. The map on the screen says that you are near it, and below you is blackness. The airport is there, but its lights are off, and you are the one who switches them on from your seat.\n\nLesson P062 told you that this is done by clicks on the push-to-talk switch, lesson P157 taught the colours of the lights, and lesson P093 the whole of night flying. Here we stop at the clicks themselves: what does the airport hear? Why do we always begin with the largest number? Why may it not respond? And when do you click again although the lights are burning in front of you?"
+  },
+  {
+   "type": "text",
+   "heading": "المطار لا يفهمك، بل يعدّ",
+   "heading_en": "The airport does not understand you, it counts",
+   "text": "الإنارة التي يتحكم بها الطيار (Pilot-controlled lighting) تبدأ بمستقبِل راديو صغير على الأرض. حين تضغط مفتاح الإرسال (Push-to-talk) يبث الراديو موجته، حتى لو لم تقل كلمة. وحين ترفع إصبعك تختفي الموجة.\n\nالمستقبِل لا يفهم الكلام. إنه يعدّ: كم مرة ظهرت الموجة واختفت خلال {{fact:pcl.click_window}}؟ العدد وحده هو الأمر. لذلك ارفع إصبعك تماماً بعد كل ضغطة. الضغطة الطويلة تُعدّ واحدة مهما طالت.",
+   "text_en": "Pilot-controlled lighting begins with a small radio receiver on the ground. When you press the push-to-talk switch, the radio sends out its wave, even if you do not say a word. When you lift your finger, the wave disappears.\n\nThe receiver does not understand speech. It counts: how many times did the wave appear and disappear within {{fact:pcl.click_window}}? The number alone is the command. So lift your finger completely after every click. One long press counts as one, however long it is."
+  },
+  {
+   "type": "steps",
+   "title": "ثلاثة أوامر في نظام FAA",
+   "title_en": "Three commands in the FAA system",
+   "items": [
+    "{{fact:pcl.clicks_high}} ضغطات: كل الأضواء، بأعلى شدة متاحة.",
+    "{{fact:pcl.clicks_medium}} ضغطات: شدة متوسطة، أو أقل.",
+    "{{fact:pcl.clicks_low}} ضغطات: أدنى شدة متاحة."
+   ],
+   "items_en": [
+    "{{fact:pcl.clicks_high}} clicks: all the lights, at the highest intensity available.",
+    "{{fact:pcl.clicks_medium}} clicks: medium intensity, or lower.",
+    "{{fact:pcl.clicks_low}} clicks: the lowest intensity available."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا نبدأ بالعدد الأكبر؟",
+   "heading_en": "Why begin with the largest number?",
+   "text": "لأنه الأمر الوحيد الذي يضيء كل ما يمكن أن يضاء. بعض الأضواء، مثل أضواء تعريف طرف المدرج، قد لا تعمل مع العدد الأصغر. وأعلى شدة أسهل رؤية من بعيد. ثم تقترب فيصير الضوء مزعجاً ويُفسد تكيّف عينك مع الظلام، فتخفضه بالعدد الأوسط أو الأصغر.\n\nوقد تخفض ولا يتغير شيء. هذا ليس عطلاً دائماً. بعض المدارج لأضوائها شدة واحدة فقط. وحيث توجد أضواء اقتراب قبل المدرج، تغيّر ضغطاتك شدتها هي، وتبقى أضواء الحافة على درجة محددة مسبقاً. ومؤشر الانحدار البصري (VGSI) قد يضيء معها، وقد يُشغَّل وحده.",
+   "text_en": "Because it is the only command that lights everything that can be lit. Some lights, such as the runway end identifier lights, may not work with the smaller number. And the highest intensity is easier to see from far away. Then you get closer, the light becomes unpleasant and spoils the dark adaptation of your eyes, so you lower it with the middle or the smallest number.\n\nYou may lower it and nothing changes. That is not always a fault. The lights of some runways have one intensity only. And where there are approach lights before the runway, your clicks change the intensity of those, while the edge lights stay at a step set in advance. The visual glideslope indicator (VGSI) may come on with them, or it may be switched on by itself."
+  },
+  {
+   "type": "text",
+   "heading": "ساعة لا تراها",
+   "heading_en": "A clock you cannot see",
+   "text": "تبقى الأضواء مضاءة {{fact:pcl.on_duration}} من آخر أمر. لا تستطيع أن تطفئ أضواء المدرج قبل ذلك، ولا يخبرك شيء كم بقي لها. وكل أمر جديد يعيد الساعة إلى أولها.\n\nومن هنا فخ معروف: تصل فتجد المدرج مضاءً، فتشكر حظك وتنسى المفتاح. لكن طياراً قبلك هو الذي شغّله، وقد ينطفئ وأنت في الاقتراب النهائي (Final approach). فاضغط دائماً حين تمر فوق المطار، أو قبل أن تدخل الاقتراب النهائي، حتى لو كان كل شيء مضاءً. عندئذ تكون قريباً بما يكفي، ومعك المدة كاملة.",
+   "text_en": "The lights stay on for {{fact:pcl.on_duration}} from the last command. You cannot switch the runway lights off before that, and nothing tells you how much is left. Every new command sets the clock back to its beginning.\n\nThis makes a well-known trap: you arrive, find the runway lit, thank your luck and forget the switch. But it was a pilot before you who lit it, and it may go out while you are on final approach. So always click when you pass over the airport, or before you enter the final approach, even if everything is lit. Then you are close enough, and you have the full time."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "mike_click_lights",
+   "caption": "ضغطات على مفتاح الإرسال ومطار مظلم: متى يستجيب، ومتى تنطفئ أضواؤه؟",
+   "caption_en": "Clicks on the push-to-talk switch and a dark airport: when does it respond, and when do its lights go out?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.112,
+     "text": "ضغطت العدد الصحيح خلال {{fact:pcl.click_window}} وأنت بعيد. وصلت الموجة ضعيفة إلى المستقبِل، فبقي المطار مظلماً.",
+     "text_en": "You clicked the right number within {{fact:pcl.click_window}} while far away. The wave reached the receiver weakly, so the airport stayed dark."
+    },
+    {
+     "at": 0.17,
+     "show": 0.3,
+     "text": "دخلت مدى المستقبِل، فأعدت العدد الأكبر: {{fact:pcl.clicks_high}} ضغطات. تضيء كل الأضواء بأعلى شدة، وتبدأ الساعة.",
+     "text_en": "You are inside the range of the receiver, so you repeat the largest number: {{fact:pcl.clicks_high}} clicks. All the lights come on at full brightness, and the clock starts."
+    },
+    {
+     "at": 0.35,
+     "show": 0.45,
+     "text": "الضوء الآن أقوى مما تحتاج. {{fact:pcl.clicks_medium}} ضغطات تخفضه درجة، وتعيد الساعة إلى أولها.",
+     "text_en": "The light is now stronger than you need. {{fact:pcl.clicks_medium}} clicks lower it one step, and set the clock back to its beginning."
+    },
+    {
+     "at": 0.465,
+     "show": 0.54,
+     "text": "{{fact:pcl.clicks_low}} ضغطات: أدنى شدة. المدرج ما زال واضحاً، وعينك تحفظ تكيّفها مع الظلام.",
+     "text_en": "{{fact:pcl.clicks_low}} clicks: the lowest intensity. The runway is still clear, and your eyes keep their adaptation to the dark."
+    },
+    {
+     "at": 0.57,
+     "show": 0.73,
+     "text": "انتظرت طويلاً في دائرة المطار. الساعة تجري من آخر أمر، فانتهت قبل أن تهبط وانطفأ كل شيء.",
+     "text_en": "You waited a long time in the traffic pattern. The clock runs from the last command, so it ended before you landed and everything went out."
+    },
+    {
+     "at": 0.775,
+     "show": 0.96,
+     "text": "تعيد العدد الأكبر قبل أن تدخل الاقتراب النهائي. الساعة كاملة الآن، وتهبط والمدرج مضاء.",
+     "text_en": "You click the largest number again before you enter the final approach. The clock is full now, and you land with the runway lit."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ضغطت ولم يضئ شيء. ابحث بهذا الترتيب",
+   "title_en": "You clicked and nothing lit. Search in this order",
+   "items": [
+    "المسافة: المستقبِل قد يكون ضعيف الحساسية عمداً، لأن مطارات متقاربة تستعمل التردد نفسه. اقترب وأعد الضغط.",
+    "التردد: هو كثيراً التردد المشترك لإعلان الحركة (CTAF)، لكن ليس دائماً. تجده في دليل المطارات (Chart Supplement) وخرائط الاقتراب، لا على الخريطة الجوية القطاعية (Sectional chart).",
+    "الراديو: هل التردد في الخانة النشطة أم ما زال في الانتظار؟ وهل ترسل لوحة الصوت على الراديو نفسه؟",
+    "الأضواء نفسها: قد تكون معطلة، والنوتام (NOTAM) يقول ذلك قبل الإقلاع.",
+    "النظام: في بعض المطارات نظام مختلف بأوامر أخرى، يشرحه دليل المطارات."
+   ],
+   "items_en": [
+    "The distance: the receiver may have a low sensitivity on purpose, because airports close to each other use the same frequency. Get closer and click again.",
+    "The frequency: it is often the common traffic advisory frequency (CTAF), but not always. You find it in the Chart Supplement and on approach charts, not on the sectional chart.",
+    "The radio: is the frequency in the active window, or still in standby? And does the audio panel transmit on that same radio?",
+    "The lights themselves: they may be out of service, and the NOTAM says so before you take off.",
+    "The system: some airports have a different system with other commands, which the Chart Supplement explains."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في السيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "على كل عجلة تحكم مفتاح إرسال، وفي المايكروفون اليدوي مفتاح ثالث. أي واحد منها يصلح، لكنه يشغّل الراديو الذي اخترته في لوحة الصوت فقط. فاضبط الترددات قبل النزول، لا وأنت تبحث عن المدرج.\n\nوتذكّر أن هذا كله يحتاج إلى كهرباء. إذا ضعف الشحن ليلاً فقد تطلب قائمة 172S قطع الناقل الثاني للإلكترونيات. معه يسكت الراديو الثاني ولوحة الصوت، ولهذا تختار الراديو الأول للإرسال أولاً. ضع تردد الأضواء عليه (راجع الدرس P097).",
+   "text_en": "There is a push-to-talk switch on each control wheel, and a third one in the hand microphone. Any of them will do, but it works only the radio that you have selected on the audio panel. So set the frequencies before the descent, not while you are looking for the runway.\n\nRemember that all this needs electricity. If the charging system fails at night, the 172S checklist may ask you to switch off the second avionics bus. With it the second radio and the audio panel go silent, and that is why you first select the first radio for transmitting. Put the lighting frequency on it (see lesson P097)."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: مفتاح الإرسال على عجلة التحكم، والمايكروفون اليدوي، ولوحة الصوت، وهوائي الاتصال",
+   "label_en": "On the model: the push-to-talk switch on the control wheel, the hand microphone, the audio panel and the communication antenna",
+   "parts": [
+    "ptt_switch",
+    "hand_microphone",
+    "audio_panel",
+    "com_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: مفتاح الإرسال، ومقبض التردد وزر نقله إلى الخانة النشطة، ولوحة الصوت",
+   "label_en": "In the cockpit: the push-to-talk switch, the frequency knob and the key that moves it to the active window, and the audio panel",
+   "panel": "nxi",
+   "hotspots": [
+    "mic_switch",
+    "com_knob",
+    "com_ff_transfer",
+    "audio_panel"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الضوء ليس إذناً، والضغطات ليست نداءً",
+   "title_en": "A light is not a permission, and clicks are not a call",
+   "text": "المدرج المضاء قد يكون عليه حيوان أو سيارة أو طائرة بلا راديو. والضغطات لا تخبر أحداً أين أنت، فأعلن موقعك بصوتك أيضاً (الدرس P159). وإذا لم تضئ الأضواء فلا تنزل نحو مدرج مظلم لتتأكد. اذهب إلى مطار بديل مضاء، واحمل من البداية وقوداً يكفي للوصول إليه.",
+   "text_en": "A lit runway may have an animal on it, a car, or an airplane without a radio. And clicks tell nobody where you are, so announce your position with your voice as well (lesson P159). If the lights do not come on, do not descend toward a dark runway to make sure. Go to another airport that is lit, and carry from the beginning enough fuel to reach it."
+  },
+  {
+   "type": "check",
+   "q_ar": "شغّلت الأضواء من بعيد، ثم انتظرت في دائرة المطار خلف طائرتين. المدرج ما زال مضاءً وأنت على وشك دخول الاقتراب النهائي. هل تضغط من جديد؟",
+   "q_en": "You lit the lights from far away, then waited in the traffic pattern behind two airplanes. The runway is still lit and you are about to enter the final approach. Do you click again?",
+   "a_ar": "نعم، بالعدد الأكبر. الساعة تجري منذ آخر أمر، ولا تعرف كم بقي. ضغطات قليلة الآن تعطيك المدة كاملة للهبوط والخروج من المدرج.",
+   "a_en": "Yes, with the largest number. The clock has been running since the last command, and you do not know how much is left. A few clicks now give you the full time to land and leave the runway."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "الأعداد أمريكية",
+   "title_en": "The numbers are American",
+   "text": "أعداد الضغطات والمدة هنا من نظام FAA. قد لا يوجد مثل هذا النظام في بلدك، أو توجد له قواعد أخرى. ابحث في دليل معلومات الطيران (AIP) الذي ينشره بلدك قبل أن تعتمد على ضوء لم تره.",
+   "text_en": "The numbers of clicks and the time here come from the FAA system. Your country may not have such a system, or may have other rules for it. Look in the aeronautical information publication (AIP) of your own country before you count on a light you have not seen."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• الضغط ببطء حتى ينتهي زمن العدّ قبل أن يكتمل العدد.\n• الضغط على تردد آخر، أو مع اختيار الراديو الخطأ في لوحة الصوت.\n• الضغط فوق كلام طيار آخر: انتظر حتى ينتهي.\n• خفض الشدة وطائرة أخرى في الاقتراب. الأضواء واحدة للجميع.\n• الاكتفاء بأن المدرج مضاء، من غير إعادة الضغط قبل الاقتراب النهائي.",
+   "text_en": "• Clicking so slowly that the counting time ends before the number is complete.\n• Clicking on another frequency, or with the wrong radio selected on the audio panel.\n• Clicking over another pilot's words: wait until he has finished.\n• Lowering the intensity while another airplane is on the approach. The lights are the same for everybody.\n• Being content that the runway is lit, without clicking again before the final approach."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المستقبِل يعدّ الضغطات ولا يسمع الكلام. ابدأ بالعدد الأكبر ليضيء كل شيء، ثم اخفض الشدة إن شئت. إن لم يستجب فاقترب، ثم راجع التردد والراديو. والساعة تبدأ من آخر أمر، فأعد الضغط قبل الاقتراب النهائي ولو كان المدرج مضاءً. وأعلن موقعك بصوتك، فالضوء لا يتكلم عنك.",
+   "text_en": "The receiver counts clicks and does not hear speech. Begin with the largest number so that everything lights, then lower the intensity if you wish. If it does not respond, get closer, then check the frequency and the radio. The clock starts at the last command, so click again before the final approach even if the runway is lit. And announce your position with your voice, for the light does not speak for you."
+  }
+ ],
+ "key_terms": [
+  "pilot_controlled_lighting",
+  "push_to_talk",
+  "ctaf",
+  "chart_supplement",
+  "notam",
+  "final_approach",
+  "vgsi",
+  "dark_adaptation"
+ ],
+ "facts_used": [
+  "pcl.click_window",
+  "pcl.clicks_high",
+  "pcl.clicks_medium",
+  "pcl.clicks_low",
+  "pcl.on_duration"
+ ],
+ "parts": [
+  "ptt_switch",
+  "hand_microphone",
+  "audio_panel",
+  "com_antenna"
+ ],
+ "cockpit": [
+  "mic_switch",
+  "com_knob",
+  "com_ff_transfer",
+  "audio_panel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يفهم مستقبِل الأضواء من إرسالك؟",
+   "q_en": "What does the lighting receiver understand of your transmission?",
+   "choices_ar": [
+    "اسم المطار الذي تقوله",
+    "رقم تسجيل طائرتك",
+    "عدد مرات ظهور الموجة خلال زمن قصير",
+    "طول الضغطة الواحدة"
+   ],
+   "choices_en": [
+    "The name of the airport that you say",
+    "The registration of your airplane",
+    "The number of times the wave appears within a short window of time",
+    "The length of a single press"
+   ],
+   "answer": 2,
+   "explain_ar": "العدد هو الأمر. الكلام لا يغيّر شيئاً، والضغطة الطويلة تُعدّ واحدة.",
+   "explain_en": "The number is the command. Speech changes nothing, and a long press counts as one."
+  },
+  {
+   "q_ar": "لماذا تبدأ بالعدد الأكبر من الضغطات حتى لو كنت تريد ضوءاً خافتاً؟",
+   "q_en": "Why do you begin with the largest number of clicks even if you want a dim light?",
+   "choices_ar": [
+    "ليضيء كل ما يمكن أن يضاء، ثم تخفض الشدة",
+    "لأن العدد الأصغر يطفئ المدرج نهائياً",
+    "لأن المدة تطول مع كل ضغطة إضافية",
+    "ليسمعك البرج"
+   ],
+   "choices_en": [
+    "So that everything that can be lit comes on, and then you lower the intensity",
+    "Because the smaller number switches the runway off for good",
+    "Because the time gets longer with every extra click",
+    "So that the tower hears you"
+   ],
+   "answer": 0,
+   "explain_ar": "بعض الأضواء قد لا يعمل مع العدد الأصغر. والمدة واحدة مهما كان العدد.",
+   "explain_en": "Some lights may not work with the smaller number. The time is the same whatever the number."
+  },
+  {
+   "q_ar": "على بعد كبير ضغطت بالعدد الصحيح وعلى التردد الصحيح، ولم يضئ شيء. ما أول تفسير تجربه؟",
+   "q_en": "From far away you clicked the right number on the right frequency, and nothing lit. Which explanation do you try first?",
+   "choices_ar": [
+    "المدرج مغلق حتماً",
+    "يجب أن تتكلم مع كل ضغطة",
+    "تحتاج إلى ضغطة واحدة طويلة",
+    "المستقبِل ضعيف الحساسية، فاقترب وأعد الضغط"
+   ],
+   "choices_en": [
+    "The runway is certainly closed",
+    "You must speak with every click",
+    "You need one long press",
+    "The receiver has a low sensitivity, so get closer and click again"
+   ],
+   "answer": 3,
+   "explain_ar": "تُضبط حساسية المستقبِل منخفضة حيث تشترك مطارات متقاربة في التردد، حتى لا تضيء مطاراً آخر.",
+   "explain_en": "The sensitivity is set low where airports close to each other share a frequency, so that you do not light another airport."
+  },
+  {
+   "q_ar": "وصلت فوجدت المدرج مضاءً. ماذا تفعل قبل الاقتراب النهائي؟",
+   "q_en": "You arrive and find the runway lit. What do you do before the final approach?",
+   "choices_ar": [
+    "لا شيء، فالأضواء تعمل",
+    "تعيد الضغط، فقد شغّلها غيرك ولا تعرف كم بقي لها",
+    "تضغط العدد الأصغر لتطفئها وتشغّلها من جديد",
+    "تنتظر حتى تنطفئ ثم تشغّلها"
+   ],
+   "choices_en": [
+    "Nothing, the lights are working",
+    "Click again, since someone else lit them and you do not know how much is left",
+    "Click the smallest number to switch them off and on again",
+    "Wait until they go out and then light them"
+   ],
+   "answer": 1,
+   "explain_ar": "كل أمر جديد يعيد المدة من أولها. ولا يمكن إطفاء أضواء المدرج قبل نهاية المدة.",
+   "explain_en": "Every new command starts the time again from the beginning. The runway lights cannot be switched off before the time ends."
+  },
+  {
+   "q_ar": "في 172S، التردد الصحيح في الخانة النشطة للراديو الأول، ولوحة الصوت على الراديو الثاني. ماذا يحدث حين تضغط؟",
+   "q_en": "In a 172S the right frequency is in the active window of the first radio, and the audio panel is on the second radio. What happens when you click?",
+   "choices_ar": [
+    "تضيء الأضواء بشدة أقل",
+    "تضيء بعد تأخير",
+    "لا تضيء، لأن الموجة خرجت من الراديو الثاني على تردد آخر",
+    "يرسل الراديوان معاً"
+   ],
+   "choices_en": [
+    "The lights come on at a lower intensity",
+    "They come on after a delay",
+    "They do not come on, because the wave went out from the second radio on another frequency",
+    "Both radios transmit together"
+   ],
+   "answer": 2,
+   "explain_ar": "مفتاح الإرسال يشغّل الراديو المختار في لوحة الصوت فقط.",
+   "explain_en": "The push-to-talk switch works only the radio selected on the audio panel."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "2-1-8, Pilot Control of Airport Lighting, pp. 2-1-11 and 2-1-13 to 2-1-15 (TBL 2-1-1, TBL 2-1-2, TBL 2-1-3); 2-1-7, p. 2-1-10"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Airport and Navigation Lighting Aids, p. 11-7"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Control of Airport Lighting, pp. 14-18 to 14-19 (Figure 14-34)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation XI, Task A, Night Operations, p. 63 (K2, lighting systems and pilot-controlled lighting)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Microphone and Headset Installations, pp. 7-67 to 7-68; GMA 1347 Audio Panel, p. 7-63; Section 3, Electrical Power Supply System Malfunctions, pp. 3-17 to 3-18 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب البحث عن سبب عدم الاستجابة: المسافة، ثم التردد، ثم الراديو، ثم الأضواء، ثم النظام.",
+   "reason": "جمعنا الأسباب من AIM 2-1-8 ومن وصف لوحة الصوت في NAV3-IM؛ والترتيب للتعليم، وليس قائمة رسمية. ينتظر مراجعة مدرب."
+  },
+  {
+   "claim_ar": "الضغطة الطويلة تُعدّ واحدة، والضغط فوق كلام طيار آخر أو خفض الشدة وغيرك في الاقتراب خطأ.",
+   "reason": "نتيجة منطقية من طريقة العدّ ومن أن التردد والأضواء مشتركة؛ لا تنص عليها الصفحات المقروءة حرفياً. تنتظر مراجعة مدرب."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

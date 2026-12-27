@@ -2508,5 +2508,285 @@
   "title_en": "Inside an air/oil strut",
   "title_ar": "داخل الدعامة الهوائية الزيتية",
   "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E252",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 252,
+  "title_en": "Reading the marks on a bolt head",
+  "title_ar": "قراءة العلامات على رأس البرغي",
+  "sources_hint": "GEN ch7 | مثال السيسنا: E028"
+ },
+ {
+  "id": "E253",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 253,
+  "title_en": "Grip length and washers",
+  "title_ar": "طول الساق الملساء والحلقات",
+  "sources_hint": "GEN ch7 | مثال السيسنا: E028"
+ },
+ {
+  "id": "E254",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 254,
+  "title_en": "Self-locking nuts and where they are not used",
+  "title_ar": "الصواميل ذاتية القفل وأين لا تُستعمل",
+  "sources_hint": "GEN ch7 | مثال السيسنا: E028"
+ },
+ {
+  "id": "E255",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 255,
+  "title_en": "Quarter-turn fasteners",
+  "title_ar": "مثبتات ربع اللفة",
+  "sources_hint": "GEN ch7 | مثال السيسنا: E070"
+ },
+ {
+  "id": "E256",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 256,
+  "title_en": "Flared and flareless tube fittings",
+  "title_ar": "وصلات الأنابيب المفلطحة وغير المفلطحة",
+  "sources_hint": "GEN ch9 | مثال السيسنا: E032"
+ },
+ {
+  "id": "E257",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 257,
+  "title_en": "Installing a flexible hose without twist or chafing",
+  "title_ar": "تركيب خرطوم مرن بلا التواء ولا احتكاك",
+  "sources_hint": "GEN ch9 | مثال السيسنا: E032"
+ },
+ {
+  "id": "E258",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 258,
+  "title_en": "Colour bands on fluid lines",
+  "title_ar": "أشرطة الألوان على أنابيب السوائل",
+  "sources_hint": "GEN ch9 | مثال السيسنا: E032"
+ },
+ {
+  "id": "E259",
+  "track": "engineer",
+  "module": "E28",
+  "module_title_ar": "البراغي والأنابيب والكابلات",
+  "order": 259,
+  "title_en": "Control cable strands and swaged terminals",
+  "title_ar": "أسلاك كابل التحكم ونهاياته المكبوسة",
+  "sources_hint": "GEN ch7 | مثال السيسنا: E052"
+ },
+ {
+  "id": "E260",
+  "track": "engineer",
+  "module": "E29",
+  "module_title_ar": "التآكل والطلاء والمواد",
+  "order": 260,
+  "title_en": "Dissimilar metals: galvanic corrosion",
+  "title_ar": "معدنان مختلفان: التآكل الغلفاني",
+  "sources_hint": "GEN ch8 | مثال السيسنا: E033"
+ },
+ {
+  "id": "E261",
+  "track": "engineer",
+  "module": "E29",
+  "module_title_ar": "التآكل والطلاء والمواد",
+  "order": 261,
+  "title_en": "Filiform corrosion under the paint",
+  "title_ar": "التآكل الخيطي تحت الطلاء",
+  "sources_hint": "GEN ch8 | مثال السيسنا: E033"
+ },
+ {
+  "id": "E262",
+  "track": "engineer",
+  "module": "E29",
+  "module_title_ar": "التآكل والطلاء والمواد",
+  "order": 262,
+  "title_en": "Removing corrosion and protecting the metal again",
+  "title_ar": "إزالة التآكل وحماية المعدن من جديد",
+  "sources_hint": "GEN ch8 | مثال السيسنا: E033"
+ },
+ {
+  "id": "E263",
+  "track": "engineer",
+  "module": "E29",
+  "module_title_ar": "التآكل والطلاء والمواد",
+  "order": 263,
+  "title_en": "Primer and topcoat",
+  "title_ar": "طبقة الأساس وطبقة الطلاء الأخيرة",
+  "sources_hint": "AF ch8 | مثال السيسنا: E046"
+ },
+ {
+  "id": "E264",
+  "track": "engineer",
+  "module": "E29",
+  "module_title_ar": "التآكل والطلاء والمواد",
+  "order": 264,
+  "title_en": "Crazing, scratches and cracks in acrylic windows",
+  "title_ar": "التشقق الشعري والخدوش والشقوق في الشبابيك الأكريليك",
+  "sources_hint": "AF ch4 | مثال السيسنا: E043"
+ },
+ {
+  "id": "E265",
+  "track": "engineer",
+  "module": "E29",
+  "module_title_ar": "التآكل والطلاء والمواد",
+  "order": 265,
+  "title_en": "Composite layers and the tap test",
+  "title_ar": "طبقات المواد المركبة وفحص النقر",
+  "sources_hint": "AF ch7 | مثال السيسنا: E045"
+ },
+ {
+  "id": "E266",
+  "track": "engineer",
+  "module": "E30",
+  "module_title_ar": "الوثائق والإنسان",
+  "order": 266,
+  "title_en": "Service bulletin, service letter and AD: the difference",
+  "title_ar": "الفرق بين نشرة الخدمة ورسالة الخدمة وتوجيه الصلاحية",
+  "sources_hint": "GEN ch2 | مثال السيسنا: E006"
+ },
+ {
+  "id": "E267",
+  "track": "engineer",
+  "module": "E30",
+  "module_title_ar": "الوثائق والإنسان",
+  "order": 267,
+  "title_en": "The special flight permit",
+  "title_ar": "تصريح الطيران الخاص",
+  "sources_hint": "GEN ch2 | مثال السيسنا: E009"
+ },
+ {
+  "id": "E268",
+  "track": "engineer",
+  "module": "E30",
+  "module_title_ar": "الوثائق والإنسان",
+  "order": 268,
+  "title_en": "The check flight after maintenance",
+  "title_ar": "رحلة الفحص بعد الصيانة",
+  "sources_hint": "GEN ch2 | مثال السيسنا: E005"
+ },
+ {
+  "id": "E269",
+  "track": "engineer",
+  "module": "E30",
+  "module_title_ar": "الوثائق والإنسان",
+  "order": 269,
+  "title_en": "The dirty dozen: twelve causes of maintenance errors",
+  "title_ar": "الدزينة القذرة: اثنا عشر سبباً لأخطاء الصيانة",
+  "sources_hint": "GEN ch14 | مثال السيسنا: E037"
+ },
+ {
+  "id": "E270",
+  "track": "engineer",
+  "module": "E30",
+  "module_title_ar": "الوثائق والإنسان",
+  "order": 270,
+  "title_en": "The SHEL model: person, paper, tool and place",
+  "title_ar": "نموذج شِل: الإنسان والورق والأداة والمكان",
+  "sources_hint": "GEN ch14 | مثال السيسنا: E037"
+ },
+ {
+  "id": "E271",
+  "track": "engineer",
+  "module": "E30",
+  "module_title_ar": "الوثائق والإنسان",
+  "order": 271,
+  "title_en": "The error chain: slices of cheese",
+  "title_ar": "سلسلة الأخطاء: شرائح الجبن",
+  "sources_hint": "GEN ch14 | مثال السيسنا: E037"
+ },
+ {
+  "id": "E272",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 272,
+  "title_en": "Kirchhoff's two laws",
+  "title_ar": "قانونا كيرشوف",
+  "sources_hint": "GEN ch12 | مثال السيسنا: E131"
+ },
+ {
+  "id": "E273",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 273,
+  "title_en": "Transistors and LEDs",
+  "title_ar": "الترانزستور والصمام الضوئي",
+  "sources_hint": "GEN ch12 | مثال السيسنا: E093"
+ },
+ {
+  "id": "E274",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 274,
+  "title_en": "Binary numbers in a digital airplane",
+  "title_ar": "الأعداد الثنائية في طائرة رقمية",
+  "sources_hint": "AF ch10 | مثال السيسنا: E096"
+ },
+ {
+  "id": "E275",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 275,
+  "title_en": "Data buses: how the boxes talk",
+  "title_ar": "ناقل البيانات: كيف تتكلم الوحدات",
+  "sources_hint": "AF ch10 | مثال السيسنا: E096"
+ },
+ {
+  "id": "E276",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 276,
+  "title_en": "Radio waves and frequency bands",
+  "title_ar": "موجات الراديو ونطاقات التردد",
+  "sources_hint": "AF ch11 | مثال السيسنا: E096"
+ },
+ {
+  "id": "E277",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 277,
+  "title_en": "Antennas: length, direction and ground plane",
+  "title_ar": "الهوائيات: الطول والاتجاه والسطح الأرضي",
+  "sources_hint": "AF ch11 | مثال السيسنا: E096"
+ },
+ {
+  "id": "E278",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 278,
+  "title_en": "The coaxial cable",
+  "title_ar": "الكابل المحوري",
+  "sources_hint": "AF ch11 | مثال السيسنا: E096"
+ },
+ {
+  "id": "E279",
+  "track": "engineer",
+  "module": "E31",
+  "module_title_ar": "الكهرباء والاتصال",
+  "order": 279,
+  "title_en": "How an autopilot servo moves a control",
+  "title_ar": "كيف تحرك مؤازرة الطيار الآلي سطح التحكم",
+  "sources_hint": "AF ch10 | مثال السيسنا: E047"
  }
 ]

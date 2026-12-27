@@ -1,0 +1,322 @@
+{
+ "id": "E262",
+ "track": "engineer",
+ "section": 1,
+ "module": "E29",
+ "order": 262,
+ "title_ar": "إزالة التآكل وحماية المعدن من جديد",
+ "title_en": "Removing corrosion and protecting the metal again",
+ "ata": [
+  "51"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يعلل ترتيب مراحل إزالة التآكل",
+  "أن يختار أداة تناسب الألومنيوم ويرفض ما يترك فيه فولاذاً",
+  "أن يصف شكل المنخفض بعد التنعيم واتجاهه على الجناح والبدن",
+  "أن يحدد من يقرر قبول العمق، وما يحدث إن تجاوز الحد",
+  "أن يعيد طبقات الحماية بترتيبها في اليوم نفسه"
+ ],
+ "objectives_en": [
+  "Give the reason for the order of the stages of corrosion removal",
+  "Choose a tool that suits aluminum and refuse one that leaves steel in it",
+  "Describe the shape of the hollow after blending and its direction on the wing and the fuselage",
+  "State who decides that the depth is accepted, and what happens beyond the limit",
+  "Put the protective layers back in their order on the same day"
+ ],
+ "summary_ar": "بقعتا تآكل لمعتا في اليوم نفسه، ثم عاد التآكل إلى واحدة. تعرف لماذا تأتي كل مرحلة قبل التي بعدها، ولماذا لا يلمس صوف الفولاذ الألومنيوم، ومن يقرر أن المعدن الباقي يكفي، وكيف تُعاد الحماية فوراً.",
+ "summary_en": "Two spots of corrosion shone on the same day, and then the corrosion came back to one of them. You learn why each stage comes before the next, why steel wool never touches aluminum, who decides that the metal left is enough, and how protection goes back at once.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مكان نظيف، ثم حفر جديدة",
+   "heading_en": "A clean spot, then new pits",
+   "text": "نظّف فنيان بقعتي تآكل متشابهتين على قشرة ألومنيوم. لمع المكانان في المساء نفسه، وطُليا في اليوم نفسه. بعد أشهر ارتفع الطلاء فوق البقعة الأولى، وبقيت الثانية سليمة. لم يكن الفرق في الجهد ولا في الطلاء، بل في الأداة: الأول استعمل صوف الفولاذ.\n\nعرض الدرس E033 مراحل المعالجة ورسم حفرة واحدة من أولها إلى آخرها. هنا تتعلم سبب كل مرحلة: لماذا هذا الترتيب، ولماذا هذه الأداة، ومن يقرر أن ما بقي من المعدن يكفي.",
+   "text_en": "Two technicians cleaned two similar spots of corrosion on an aluminum skin. Both places shone the same evening, and both were painted the same day. Months later the paint had lifted over the first spot, and the second was still sound. The difference was not in the effort or in the paint but in the tool: the first one had used steel wool.\n\nLesson E033 showed the stages of the treatment and drew one pit from beginning to end. Here you learn the reason for each stage: why this order, why this tool, and who decides that the metal that is left is enough."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا هذا الترتيب؟",
+   "heading_en": "Why this order?",
+   "text": "التنظيف قبل إزالة الطلاء، لأن الزيت يمنع مزيل الطلاء (Paint stripper) من العمل، ويخفي امتداد الضرر.\n\nإزالة الطلاء قبل الكشط، لأن التآكل يمتد تحت الطلاء أبعد مما ترى. لكن لا تزل أكثر مما يكفي لكشف الضرر كله.\n\nإزالة كل التآكل قبل التنعيم (Blending). إن نعّمت فوق بقايا مسحوق في قاع حفرة، أغلقت عليها وعاد التآكل من مكانه.\n\nالقياس بعد التنعيم، لأن العمق النهائي لا يُعرف قبله. والقياس قبل الطلاء، لأن الطلاء يخفي الجواب.\n\nثم الحماية فوراً. المعدن المكشوف بعد الكشط أضعف حالاً مما كان، فقد ذهبت عنه كل طبقاته.",
+   "text_en": "Clean before you strip, because oil stops the paint stripper from working and hides how far the damage goes.\n\nStrip before you abrade, because corrosion reaches farther under the paint than you can see. But do not take off more paint than is needed to show the whole damage.\n\nRemove all the corrosion before blending. If you blend over powder left at the bottom of a pit, you close it in, and the corrosion comes back from the same place.\n\nMeasure after blending, because the final depth is not known before it. And measure before painting, because paint hides the answer.\n\nThen protect at once. After abrading, the bare metal is worse off than before, because all its layers are gone."
+  },
+  {
+   "type": "text",
+   "heading": "أداة لكل معدن",
+   "heading_en": "A tool for each metal",
+   "text": "اعرف المعدن أولاً. الأداة الصحيحة للفولاذ قد تكون خاطئة للألومنيوم.\n\nعلى الألومنيوم تُستعمل وسادة كشط غير معدنية (Nonwoven abrasive pad)، أو ورق كشط ناعم يسمح به الدليل، أو صوف ألومنيوم، أو فرشاة ألياف. ولا يُستعمل صوف الفولاذ (Steel wool) ولا فرشاة الفولاذ أبداً. تنكسر منهما شظايا دقيقة وتنغرس في السطح. وتعرف من الدرس E260 ما يعنيه فولاذ يلامس ألومنيوم حين تصل الرطوبة: الألومنيوم هو الذي يُؤكل.\n\nوللسبب نفسه لا تنقل وسادة استعملتها على فولاذ إلى ألومنيوم. والأدوات الكهربائية أو الهوائية تحتاج حذراً على القشرة الرقيقة، لأن الحرارة قد تغيّر خواص المعدن.",
+   "text_en": "Know the metal first. The right tool for steel may be the wrong one for aluminum.\n\nOn aluminum you use a nonwoven abrasive pad, a fine abrasive paper that the manual allows, aluminum wool, or a fiber brush. Steel wool and steel brushes are never used. Tiny bits break off them and drive into the surface. You know from lesson E260 what steel touching aluminum means once moisture arrives: it is the aluminum that is eaten.\n\nFor the same reason, do not take a pad that you have used on steel to aluminum. Power tools need care on a thin skin, because the heat can change the properties of the metal."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "steel_splinters",
+   "caption": "بقعتان متشابهتان على قشرة ألومنيوم، في مقطع: واحدة نُظفت بصوف الفولاذ والثانية بوسادة غير معدنية. الأبعاد مكبّرة.",
+   "caption_en": "Two similar spots on an aluminum skin, in a cut: one cleaned with steel wool, the other with a nonmetallic pad. Sizes are enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "بقعتا تآكل متشابهتان بعد إزالة الطلاء. فوق الأولى صوف الفولاذ، وفوق الثانية وسادة غير معدنية.",
+     "text_en": "Two similar spots of corrosion with the paint off. Steel wool is over the first, a nonmetallic pad over the second."
+    },
+    {
+     "at": 0.1,
+     "show": 0.21,
+     "text": "الاثنان يزيلان المسحوق الأبيض. لكن الصوف تنكسر منه شظايا تنغرس في الألومنيوم.",
+     "text_en": "Both take the white powder off. But bits break off the wool and drive into the aluminum."
+    },
+    {
+     "at": 0.33,
+     "show": 0.46,
+     "text": "بالعين يلمع المكانان بالتساوي. وتحت العدسة تظهر شظايا الفولاذ في الأول وحده.",
+     "text_en": "To the eye both places shine the same. Under the magnifier the bits of steel show, in the first one only."
+    },
+    {
+     "at": 0.475,
+     "show": 0.71,
+     "text": "في اليوم نفسه تعود الطبقات إلى الاثنين: طلاء التحويل، ثم الأساسي، ثم النهائي.",
+     "text_en": "On the same day the layers go back on both: conversion coating, then primer, then topcoat."
+    },
+    {
+     "at": 0.725,
+     "show": 0.98,
+     "text": "بعد أشهر تمر رطوبة من الطلاء. عند كل شظية يُؤكل الألومنيوم من جديد ويرتفع الطلاء. والثاني سليم.",
+     "text_en": "Months later moisture passes through the paint. At each bit the aluminum is eaten again and the paint lifts. The second is sound."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "شكل المنخفض الأخير",
+   "heading_en": "The shape of the final hollow",
+   "text": "بعد إزالة التآكل لا يبقى المكان حفرة بحواف حادة. يُنعّم حتى يصير منخفضاً ضحلاً بيضوياً. يذكر كتاب الصيانة العام مثالاً عاماً: الطول عشرون ضعف العمق. وإن كانت الحفر متقاربة، تُجمع في منخفض واحد بدل سطح متموج.\n\nواتجاهه مهم. المحور الطويل يسير مع اتجاه الحمل: على امتداد الجناح في الجناح والمثبت الأفقي، وعلى طول البدن في البدن، وعمودياً في المثبت العمودي. وإن كان في المكان برغي فولاذي، فُكّه قبل التنعيم، حتى لا تصل برادته إلى الألومنيوم.",
+   "text_en": "After the corrosion is out, the place is not left as a hole with sharp edges. It is blended until it is a shallow oval hollow. The general maintenance handbook gives a general example: a length of twenty times the depth. If the pits are close together, they are joined in one hollow instead of a wavy surface.\n\nIts direction matters. The long axis runs with the load: along the span on the wing and the horizontal stabilizer, along the length on the fuselage, and upright on the vertical stabilizer. If there is a steel screw in the place, take it out before you blend, so that its filings do not reach the aluminum."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: قشرة الجناح والمثبت الأفقي والبدن والزعنفة. فكّر في اتجاه المنخفض على كل منها",
+   "label_en": "Show on the aircraft: the skin of the wing, the horizontal stabilizer, the fuselage and the fin. Think of the direction of the hollow on each",
+   "parts": [
+    "wing_skin",
+    "stabilizer_skin",
+    "fuselage_skin",
+    "fin_skin"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "من يقرر أن المعدن يكفي؟",
+   "heading_en": "Who decides that the metal is enough?",
+   "text": "ليست عينك، ولا رقم سمعته من زميل. دليل الصيانة هو الذي يذكر كم يجوز أن يُزال من هذه القطعة بالذات، وفي هذا الموضع منها. إن كان العمق داخل الحد، تكمل إلى الحماية. وإن تجاوزه، فالعمل صار إصلاحاً ببيانات معتمدة، أو تبديلاً للقطعة.\n\nواكتب العمق والموضع والمساحة في السجل. ما أُزيل لا يعود، والإزالة القادمة في المكان نفسه تبدأ من معدن أرق.",
+   "text_en": "Not your eye, and not a number you heard from a colleague. It is the maintenance manual that says how much may be removed from this very part, and at this place on it. If the depth is inside the limit, you go on to the protection. If it is beyond, the work has become a repair with approved data, or a replacement of the part.\n\nWrite the depth, the place and the area in the record. What has been removed does not come back, and the next removal at the same place starts from thinner metal."
+  },
+  {
+   "type": "steps",
+   "title": "سؤال قبل كل مرحلة",
+   "title_en": "A question before each stage",
+   "items": [
+    "قبل المزيل: هل غطيت ما يؤذيه؟ الإطارات، والشبابيك الأكريليك، ومانع التسرب، وفتحات الضغط الساكن.",
+    "قبل الكشط: هل ترى حول الضرر معدناً سليماً من كل جهة؟",
+    "قبل التنعيم: هل بقي في القاع مسحوق أو لون مختلف؟ انظر بعدسة مكبرة، وأعد الإزالة إن بقي شيء.",
+    "قبل القياس: هل صار المنخفض أملس، ومحوره الطويل في الاتجاه الصحيح؟",
+    "قبل الطلاء: هل قارنت العمق بحد الدليل، وكتبته؟",
+    "قبل أن تغادر: هل نُظف السطح وجف، وعادت إليه الطبقات اليوم؟"
+   ],
+   "items_en": [
+    "Before the stripper: have you covered what it harms? The tires, the acrylic windows, the sealant and the static ports.",
+    "Before abrading: do you see sound metal round the damage on every side?",
+    "Before blending: is there powder or a different color left at the bottom? Look with a magnifying glass, and repeat the removal if anything is left.",
+    "Before measuring: is the hollow smooth, with its long axis in the right direction?",
+    "Before painting: have you compared the depth with the limit in the manual, and written it down?",
+    "Before you leave: has the surface been cleaned and dried, and have its layers gone back on today?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الحماية في اليوم نفسه",
+   "heading_en": "Protection on the same day",
+   "text": "ثلاث طبقات تعود بترتيبها. طلاء التحويل الكيميائي (Conversion coating) على المعدن النظيف مباشرة، ثم الطلاء الأساسي (Primer)، ثم الطلاء النهائي (Topcoat). يشرح الدرس E263 ما تفعله كل طبقة.\n\nيطلب كتاب الصيانة العام أن تُعالج البقعة في يوم الطلاء نفسه. وإن تأخر الطلاء الأساسي بعد طلاء التحويل، يُعاد طلاء التحويل قبل المتابعة. وإن كان في المكان معدنان، فاقرأ في E260 كيف تفصل بينهما.",
+   "text_en": "Three layers go back in their order. The chemical conversion coating goes straight on the clean metal, then the primer, then the topcoat. Lesson E263 explains what each layer does.\n\nThe general maintenance handbook asks for the spot to be treated on the same day that it is painted. If the primer is late after the conversion coating, the conversion coating is applied again before going on. If there are two metals at the place, read in E260 how to separate them."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "مواد تؤذيك قبل أن تؤذي الطائرة",
+   "title_en": "Materials that hurt you before they hurt the aircraft",
+   "text": "مزيل الطلاء والمحاليل الحمضية تحرق الجلد والعين. البس قفازات ونظارات محكمة، واعمل في مكان مهوّى، واقرأ صحيفة بيانات السلامة أولاً. وعند تخفيف حمض، أضف الحمض إلى الماء، ولا تفعل العكس أبداً. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Paint stripper and acid solutions burn skin and eyes. Wear gloves and tight goggles, work in a ventilated place, and read the safety data sheet first. When you dilute an acid, add the acid to the water, never the other way round. This lesson is for educational use only."
+  },
+  {
+   "type": "check",
+   "q_ar": "انتهيت من تنعيم بقعة على قشرة الجناح مساءً، والعمق داخل الحد. زميلك المختص بالطلاء يأتي بعد أيام. ماذا تفعل الليلة؟",
+   "q_en": "You finish blending a spot on the wing skin in the evening, and the depth is inside the limit. The colleague who paints comes in a few days. What do you do tonight?",
+   "a_ar": "لا أترك المعدن مكشوفاً. أنظف السطح وأضع طلاء التحويل والطلاء الأساسي اليوم، إن كنت مخوّلاً بذلك. وإن لم يوضع الطلاء الأساسي في وقته، أعيد طلاء التحويل قبله.",
+   "a_en": "I do not leave the metal bare. I clean the surface and apply the conversion coating and the primer today, if I am authorized to. If the primer does not go on in time, I repeat the conversion coating before it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الحكم على العمل من اللمعان. شظايا الفولاذ قد لا تراها العين.\n\nثانياً: التوقف عند حدود الطلاء المرفوع، لا عند حدود التآكل.\n\nثالثاً: كشط زائد «للاطمئنان». كل كشط يرقق المعدن، وقد يزيل طبقة الألومنيوم النقي التي تحمي اللوح المكسو.\n\nرابعاً: القياس ثم متابعة الكشط دون قياس جديد.",
+   "text_en": "First: judging the work by the shine. The naked eye may not see the bits of steel.\n\nSecond: stopping at the edge of the lifted paint and not at the edge of the corrosion.\n\nThird: abrading more \"to be sure\". Every pass thins the metal, and it may take off the layer of pure aluminum that protects a clad sheet.\n\nFourth: measuring, then abrading again without a new measurement."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "نظّف، واكشف، وأزل كل التآكل، ونعّم، وقِس، ثم احمِ في اليوم نفسه. لكل مرحلة سبب يجعلها قبل التي بعدها. لا يلمس الفولاذ سطح الألومنيوم في أي مرحلة، لا صوفاً ولا فرشاة. ودليل الصيانة وحده يقول إن كان المعدن الباقي يكفي.",
+   "text_en": "Clean, uncover, remove all the corrosion, blend, measure, and then protect on the same day. Each stage has a reason to come before the next. Steel does not touch the aluminum surface at any stage, neither as wool nor as a brush. And only the maintenance manual says whether the metal that is left is enough."
+  }
+ ],
+ "key_terms": [
+  "corrosion",
+  "blending",
+  "paint_stripper",
+  "paint_stripping",
+  "nonwoven_pad",
+  "steel_wool",
+  "galvanic_corrosion",
+  "alclad",
+  "conversion_coating",
+  "primer",
+  "topcoat",
+  "maintenance_manual"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_skin",
+  "stabilizer_skin",
+  "fuselage_skin",
+  "fin_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يُمنع صوف الفولاذ على الألومنيوم؟",
+   "q_en": "Why is steel wool forbidden on aluminum?",
+   "choices_ar": [
+    "لأن شظايا منه تنغرس في السطح، ويبدأ عندها تآكل غلفاني لاحقاً",
+    "لأنه أضعف من أن يزيل المسحوق",
+    "لأنه يترك لوناً أحمر على اليد",
+    "لأنه يلمّع السطح أكثر مما يلزم"
+   ],
+   "choices_en": [
+    "Because bits of it drive into the surface, and galvanic corrosion starts at them later",
+    "Because it is too weak to remove the powder",
+    "Because it leaves a red color on the hand",
+    "Because it polishes the surface more than needed"
+   ],
+   "answer": 0,
+   "explain_ar": "الشظية الفولاذية مهبط صغير داخل الألومنيوم. حين تصلها رطوبة يُؤكل المعدن حولها.",
+   "explain_en": "A steel bit is a small cathode inside the aluminum. When moisture reaches it, the metal round it is eaten."
+  },
+  {
+   "q_ar": "متى يُقاس العمق الذي يُقارن بحد الدليل؟",
+   "q_en": "When do you measure the depth that is compared with the limit in the manual?",
+   "choices_ar": [
+    "قبل إزالة الطلاء",
+    "بعد إزالة الطلاء مباشرة",
+    "بعد إزالة كل التآكل والتنعيم، وقبل الطلاء",
+    "بعد الطلاء النهائي"
+   ],
+   "choices_en": [
+    "Before the paint comes off",
+    "Right after the paint comes off",
+    "After all the corrosion is out and the spot is blended, and before painting",
+    "After the topcoat"
+   ],
+   "answer": 2,
+   "explain_ar": "قبل التنعيم لا يُعرف العمق النهائي، وبعد الطلاء لا يُرى.",
+   "explain_en": "Before blending the final depth is not known, and after painting it cannot be seen."
+  },
+  {
+   "q_ar": "كيف يكون اتجاه المنخفض البيضوي على قشرة الجناح؟",
+   "q_en": "How does the oval hollow lie on the wing skin?",
+   "choices_ar": [
+    "محوره الطويل من الأمام إلى الخلف",
+    "محوره الطويل على امتداد الجناح",
+    "دائري دائماً",
+    "أي اتجاه يناسب يد الفني"
+   ],
+   "choices_en": [
+    "Its long axis runs from front to back",
+    "Its long axis runs along the span",
+    "It is always round",
+    "Any direction that suits the hand of the technician"
+   ],
+   "answer": 1,
+   "explain_ar": "المحور الطويل يسير مع الحمل: على امتداد الجناح في الجناح، وعلى طول البدن في البدن.",
+   "explain_en": "The long axis runs with the load: along the span on the wing, and along the length on the fuselage."
+  },
+  {
+   "q_ar": "بعد التنعيم تجاوز العمق حد الدليل. ما الخطوة التالية؟",
+   "q_en": "After blending, the depth is beyond the limit in the manual. What is the next step?",
+   "choices_ar": [
+    "طبقة طلاء أسمك فوق المكان",
+    "ملء المنخفض بمعجون ثم الطلاء",
+    "الطيران بحذر حتى الفحص القادم",
+    "إصلاح ببيانات معتمدة، أو تبديل القطعة"
+   ],
+   "choices_en": [
+    "A thicker coat of paint over the place",
+    "Filling the hollow with putty, then painting",
+    "Flying with care until the next inspection",
+    "A repair with approved data, or a replacement of the part"
+   ],
+   "answer": 3,
+   "explain_ar": "الطلاء والمعجون لا يعيدان المعدن الذي ذهب. خارج الحد يصير العمل إصلاحاً.",
+   "explain_en": "Paint and putty do not bring back the metal that has gone. Beyond the limit the work becomes a repair."
+  },
+  {
+   "q_ar": "وسادة استعملتها على حامل فولاذي، وأمامك الآن بقعة على لوح ألومنيوم. ماذا تفعل؟",
+   "q_en": "You have used a pad on a steel bracket, and now you have a spot on an aluminum sheet. What do you do?",
+   "choices_ar": [
+    "أستعملها نفسها بعد نفضها",
+    "آخذ وسادة جديدة للألومنيوم",
+    "أغسلها بالماء ثم أستعملها",
+    "أستعمل وجهها الآخر"
+   ],
+   "choices_en": [
+    "I use the same one after shaking it out",
+    "I take a new pad for the aluminum",
+    "I wash it with water and then use it",
+    "I use its other side"
+   ],
+   "answer": 1,
+   "explain_ar": "الوسادة تحمل برادة الفولاذ إلى الألومنيوم. لكل معدن وسادته.",
+   "explain_en": "The pad carries steel filings to the aluminum. Each metal has its own pad."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-6 (steel wool and used pads leave steel in aluminum), p. 8-14 and 8-15 (order of the treatment, stripping, shape and direction of the hollow, steel fasteners out first), p. 8-16 and 8-17 (Figures 8-23 to 8-25), p. 8-18 (Alclad, painted aluminum, same day), p. 8-22 (no steel wool or steel brushes)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-17 and 6-18 (safety, acid into water), p. 6-26 to 6-28, paragraph 6-136 (steps for aluminum, tools allowed and not allowed, one metal for each tool, heat in thin skin, inspect again, blend, clean, measure, conversion coating at once)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الفنيين والبقعتين مثال تعليمي وليس حادثة موثقة.",
+   "reason": "Made up to show the effect of embedded steel, which GEN p. 8-6 and 8-15 state in general."
+  },
+  {
+   "claim_ar": "المحور الطويل للمنخفض يسير مع اتجاه الحمل.",
+   "reason": "GEN p. 8-15 gives the directions; the reason (the main load) is a deduction."
+  },
+  {
+   "claim_ar": "الإزالة القادمة في المكان نفسه تبدأ من معدن أرق، ولذلك يُسجل العمق.",
+   "reason": "A deduction from the need to document the damage; the exact rule for repeated rework is in the maintenance manual."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

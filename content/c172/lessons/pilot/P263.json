@@ -1,0 +1,385 @@
+{
+ "id": "P263",
+ "track": "pilot",
+ "section": 1,
+ "module": "P27",
+ "order": 263,
+ "title_ar": "ألوان مؤشرات مسار النزول",
+ "title_en": "PAPI and VASI colours on the glidepath",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يشرح لماذا يتغير لون ضوء ثابت حين يتغير ارتفاع الطائرة.",
+  "أن يقرأ حالات الـPAPI الخمس، ويقول من أي جهة يزحف الأحمر.",
+  "أن يقرأ صفّي الـVASI، ويختار المسار المناسب للسيسنا 172S في النوع ذي الصفوف الثلاثة.",
+  "أن يصحح مبكراً وبتصحيح صغير، ويفهم لماذا يعود المسار إليه إذا أوقف النزول.",
+  "أن يذكر أين يتوقف ضمان الابتعاد عن العوائق، وما الذي لا تقوله الأضواء."
+ ],
+ "objectives_en": [
+  "Explain why the colour of a fixed light changes when the height of the airplane changes.",
+  "Read the five states of the PAPI, and say from which side the red spreads.",
+  "Read the two bars of the VASI, and choose the right path for the Cessna 172S on the three-bar kind.",
+  "Correct early and with a small correction, and understand why the path comes back to him if he stops the descent.",
+  "Say where the protection from obstacles ends, and what the lights do not tell."
+ ],
+ "summary_ar": "بجانب المدرج أضواء بيضاء وحمراء تقول لك هل أنت على مسار النزول. هنا تفهم كيف يصنع حدّ واحد في كل صندوق هذه الألوان، ومن أي جهة يزحف الأحمر حين تنزل تحت المسار، وكيف تصحح مبكراً، وأين ينتهي ما تضمنه لك.",
+ "summary_en": "Beside the runway, white and red lights tell you whether you are on the glidepath. Here you understand how one edge in each box makes these colours, from which side the red spreads when you sink below the path, how to correct early, and where their protection ends.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "مطار جديد في الليل. أمامك أضواء مدرج في أرض سوداء، ولا ترى قبله شجرة ولا تلة. هل ارتفاعك مناسب، أم أنك تنزل نحو شيء لا تراه؟ بجانب المدرج أضواء بيضاء وحمراء تجيبك في لحظة.\n\nعرفت في الدرس P062 ماذا تعني الألوان، وفي الدرس P184 أن هذه الأضواء لا تنخدع كما تنخدع العين. وهنا نسأل: كيف يعطي صندوق ثابت على الأرض لوناً يخص ارتفاعك أنت؟ من يفهم الجواب يقرأ الأضواء وهي تتغير، فيصحح قبل أن يبتعد عن المسار.",
+   "text_en": "A new airport at night. In front of you are runway lights in black ground, and you see no tree and no hill before them. Is your height right, or are you descending toward something you cannot see? Beside the runway, white and red lights answer you at once.\n\nLesson P062 told you what the colours mean, and lesson P184 that these lights are not fooled the way the eye is. Here we ask: how does a fixed box on the ground give a colour that belongs to your own height? Whoever understands the answer reads the lights while they change, and corrects before he is far from the path."
+  },
+  {
+   "type": "text",
+   "heading": "صندوق واحد وحدّ واحد",
+   "heading_en": "One box and one edge",
+   "text": "مؤشر الانحدار البصري (VGSI) صناديق ضوء بجانب المدرج. كل صندوق يرسل حزمة واحدة: جزؤها الأعلى أبيض وجزؤها الأسفل أحمر، وبينهما حدّ يصعد من الصندوق بزاوية ثابتة نحو الطائرات القادمة.\n\nالصندوق لا يعرف أين أنت ولا يبدّل لونه. عينك هي التي تعبر الحد: فوقه ترى أبيض، وتحته ترى أحمر. ولهذا قد يرى طياران اللون مختلفاً في اللحظة نفسها، وكلاهما على حق.\n\nالصندوق الواحد يقول شيئاً واحداً: أنت فوق زاويته أو تحتها. ولكي تعرف أنك على المسار تلزم زاويتان مختلفتان على الأقل، والمسار بينهما.",
+   "text_en": "A visual glideslope indicator (VGSI) is a set of light boxes beside the runway. Each box sends out one beam: its upper part is white and its lower part red, and between them is an edge that rises from the box at a fixed angle toward the arriving airplanes.\n\nThe box does not know where you are and does not change its colour. It is your eye that crosses the edge: above it you see white, below it you see red. So two pilots may see different colours at the same moment, and both are right.\n\nOne box says one thing only: you are above its angle or below it. To know that you are on the path, at least two different angles are needed, with the path between them."
+  },
+  {
+   "type": "text",
+   "heading": "الأضواء الأربعة: PAPI",
+   "heading_en": "Four lights: the PAPI",
+   "text": "في مؤشر مسار الاقتراب الدقيق (PAPI) صف واحد، يقع عادة يسار المدرج، وفيه أربعة أضواء أو ضوءان. زوايا الأضواء متدرجة، وأعلاها زاوية الضوء الأقرب إلى المدرج.\n\nمن هنا يأتي ترتيب التغيّر. إذا نزلت تحت المسار زحف الأحمر من جهة المدرج إلى الخارج، ضوءاً بعد ضوء. وإذا ارتفعت فوقه زحف الأبيض من الخارج نحو المدرج. وفي المسار الشائع، وزاويته {{fact:papi.on_path}}، تقع زاوية عينك بين حدّ الضوء الثاني وحدّ الثالث.",
+   "text_en": "The precision approach path indicator (PAPI) is a single row, normally on the left of the runway, with four lights or two. The angles of the lights go up in steps, and the light nearest the runway has the highest one.\n\nThe order of the change comes from this. If you sink below the path, red spreads outward from the runway side, one light after another. If you rise above it, white spreads from the outside toward the runway. On the common path, whose angle is {{fact:papi.on_path}}, the angle of your eye lies between the edge of the second light and the edge of the third."
+  },
+  {
+   "type": "steps",
+   "title": "خمس قراءات للأضواء الأربعة",
+   "title_en": "Five readings of the four lights",
+   "items": [
+    "أربعة بيض: أنت عالٍ.",
+    "ثلاثة بيض وأحمر واحد: أعلى قليلاً من المسار.",
+    "أبيضان وأحمران: على المسار.",
+    "أبيض واحد وثلاثة حمر: أخفض قليلاً من المسار.",
+    "أربعة حمر: أنت منخفض. أوقف النزول الآن."
+   ],
+   "items_en": [
+    "Four white: you are high.",
+    "Three white and one red: slightly above the path.",
+    "Two white and two red: on the path.",
+    "One white and three red: slightly below the path.",
+    "Four red: you are low. Stop the descent now."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "صفّان، واحد بعد الآخر: VASI",
+   "heading_en": "Two bars, one beyond the other: the VASI",
+   "text": "النوع الآخر يُسمى VASI. في شكله الأكثر شيوعاً صفّان من الأضواء على طول المدرج، قريب وبعيد، وزاوية البعيد أعلى. على المسار تكون عينك فوق حدّ القريب فتراه أبيض، وتحت حدّ البعيد فتراه أحمر. والبعيد يظهر لك فوق القريب، فترى الأحمر فوق الأبيض. وبين اللونين قد يمر لون وردي قصير، وهو علامة أنك تعبر الحدّ الآن.\n\nوعلى بعض المدارج ثلاثة صفوف ومساران. المسار الأعلى لطائرات كبيرة يجلس طيارها عالياً فوق عجلاته. أما في السيسنا 172S فاستعمل المسار الأدنى، أي الصفين القريب والأوسط.",
+   "text_en": "The other kind is called VASI. In its most common form it has two bars of lights along the runway, a near one and a far one, and the far one has the higher angle. On the path your eye is above the edge of the near bar, so you see it white, and below the edge of the far bar, so you see it red. The far bar appears to you above the near one, so you see red over white. Between the two colours a short pink may pass, a sign that you are crossing the edge now.\n\nSome runways have three bars and two paths. The upper path is for large airplanes whose pilot sits high above his wheels. In the Cessna 172S use the lower path, that is, the near and middle bars."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "papi_beam_edges",
+   "caption": "عين الطيار تعبر الحدود: كيف يتغير لون كل ضوء حين تنزل، وحين تثبت على ارتفاعك؟",
+   "caption_en": "The pilot's eye crosses the edges: how does each light change when you sink, and when you hold your height?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "صندوق واحد وطياران. الأعلى فوق الحدّ فيراه أبيض، والأسفل تحته فيراه أحمر، في اللحظة نفسها.",
+     "text_en": "One box and two pilots. The upper one is above the edge and sees white; the lower one is below it and sees red, at the same moment."
+    },
+    {
+     "at": 0.17,
+     "show": 0.27,
+     "text": "أربعة صناديق وأربعة حدود. وأنت على المسار تكون فوق حدّين وتحت حدّين: أبيضان وأحمران.",
+     "text_en": "Four boxes and four edges. On the path you are above two edges and below two: two white and two red."
+    },
+    {
+     "at": 0.31,
+     "show": 0.43,
+     "text": "تنزل تحت المسار فتعبر عينك حدّاً واحداً. يحمرّ ضوء ثالث، والأحمر يزحف من جهة المدرج.",
+     "text_en": "You sink below the path and your eye crosses one edge. A third light turns red, and the red spreads from the runway side."
+    },
+    {
+     "at": 0.46,
+     "show": 0.57,
+     "text": "نزلت تحت الحدود الأربعة: كلها حمراء. أوقف النزول، فلا أحد يضمن ما تحتك.",
+     "text_en": "You are below all four edges: they are all red. Stop the descent; nobody guarantees what lies below you."
+    },
+    {
+     "at": 0.6,
+     "show": 0.72,
+     "text": "تحافظ على ارتفاعك وتقترب، فتكبر زاويتك فوق الأضواء. يعود المسار إليك بلا صعود: الآن انزل من جديد.",
+     "text_en": "You hold your height and get closer, so your angle above the lights grows. The path comes back to you without a climb: now descend again."
+    },
+    {
+     "at": 0.745,
+     "show": 0.85,
+     "text": "نسيت أن تنزل وبقيت مستوياً، فعبرت الحدود كلها: أربعة بيض، وأنت عالٍ والمدرج قريب.",
+     "text_en": "You forgot to descend and stayed level, so you crossed every edge: four white, and you are high with the runway close."
+    },
+    {
+     "at": 0.88,
+     "show": 0.97,
+     "text": "الـVASI: فوق حدّ الصف القريب فهو أبيض، وتحت حدّ البعيد فهو أحمر. الأحمر فوق الأبيض: أنت على المسار.",
+     "text_en": "The VASI: you are above the edge of the near bar, so it is white, and below the edge of the far bar, so it is red. Red over white: you are on the path."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "التغيّر أهم من اللون",
+   "heading_en": "The change matters more than the colour",
+   "text": "حين يحمرّ ضوء ثالث فأنت تعرف مبكراً أنك تنزل تحت المسار. زد القدرة، واضبط الوضع حتى لا تنقص السرعة، وخفف النزول (راجع الدرس P077). ولا يلزمك أن تصعد: إذا حافظت على ارتفاعك وأنت تقترب، كبرت الزاوية بينك وبين الأضواء، فيعود اللون الأبيض وحده. عندها انزل من جديد. ومن ينسى ويبقى مستوياً يعبر المسار ويرى أربعة بيض.\n\nوالحدود زوايا لا أقدام. كلما اقتربت من المدرج تقاربت، وعلى نصف المسافة يكفي نصف الخطأ ليتغير ضوء. فاجعل تصحيحك أصغر كلما اقتربت. وقرب العتبة تفقد الأضواء فائدتها، وينتقل نظرك إلى المدرج نفسه (الدرس P196).",
+   "text_en": "When a third light turns red, you know early that you are sinking below the path. Add power, set the attitude so that the speed does not fall, and reduce the descent (see lesson P077). You do not have to climb: if you hold your height while you get closer, the angle between you and the lights grows, so the white comes back by itself. Then descend again. Whoever forgets and stays level crosses the path and sees four white.\n\nThe edges are angles, not feet. The closer you are to the runway, the closer together they lie, and at half the distance half the error is enough to change a light. So make your corrections smaller as you get closer. Near the threshold the lights lose their use, and your eyes move to the runway itself (lesson P196)."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "كلها حمراء؟ أوقف النزول",
+   "title_en": "All red? Stop the descent",
+   "text": "تحت المسار لا يضمن لك أحد الابتعاد عن الأشجار والأعمدة، وليلاً لن تراها. أوقف النزول وزد القدرة حتى يعود الأبيض، ثم تابع. وإن لم يستقر الاقتراب فأعد المحاولة (الدرس P084). وتدرّب على هذه الأضواء مع مدربك، وفي النهار أولاً.",
+   "text_en": "Below the path nobody guarantees you clearance from trees and poles, and at night you will not see them. Stop the descent and add power until the white returns, then continue. If the approach does not settle, go around (lesson P084). Practise with these lights together with your instructor, and by day first."
+  },
+  {
+   "type": "text",
+   "heading": "منطقة الأمان لها حدود",
+   "heading_en": "The safe area has limits",
+   "text": "يضمن المسار عادة الابتعاد عن العوائق داخل قطاع ضيق أمام المدرج: {{fact:vgsi.obst_side}} عن امتداد خط وسطه، وحتى {{fact:papi.obst_range}} من العتبة في الـPAPI و{{fact:vasi.obst_range}} في الـVASI. أما الضوء نفسه فيُرى ليلاً من أبعد من ذلك بكثير، ومن جهات خارج القطاع. فلا تنزل عليه لمجرد أنك رأيته: اصطف مع المدرج أولاً.\n\nوقد يكون القطاع أضيق أو أقصر في مطار معين، ويُكتب ذلك في دليل المطارات (Chart Supplement) أو في النوتام (NOTAM). والأضواء لا تقول شيئاً عن يمينك ويسارك ولا عن سرعتك. خذ الاتجاه من المدرج، والسرعة من شريط السرعة.",
+   "text_en": "The path normally keeps you clear of obstacles inside a narrow sector in front of the runway: {{fact:vgsi.obst_side}} from its extended centreline, and out to {{fact:papi.obst_range}} from the threshold for the PAPI and {{fact:vasi.obst_range}} for the VASI. At night the light itself is seen from much farther away, and from directions outside the sector. So do not descend on it only because you have seen it: line up with the runway first.\n\nAt a given airport the sector may be narrower or shorter, and this is written in the Chart Supplement or in a NOTAM. The lights say nothing about your left and right or about your speed. Take the direction from the runway and the speed from the airspeed tape."
+  },
+  {
+   "type": "text",
+   "heading": "في السيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "لا جهاز في القمرة يعرض هذه الألوان. تراها من الزجاج الأمامي فقط، وتعود بينها إلى شريط السرعة.\n\nوانتبه إلى أمر يخص طائرتك. بلا محرك وبلا ريح تقطع 172S في أفضل انزلاقها نحو {{fact:glide.nm_per_1000ft}}، وهذا انحدار يبلغ نحو ضعف انحدار المسار الشائع. أي إن القدرة هي التي تبقيك على اللونين الصحيحين. ولو توقف المحرك وأنت على أبيضين وأحمرين، بعيداً عن المدرج، فلن تصل إليه.",
+   "text_en": "No instrument in the cockpit shows these colours. You see them only through the windshield, and between looks you return to the airspeed tape.\n\nNote something about your own airplane. Without engine and without wind, a 172S at its best glide covers about {{fact:glide.nm_per_1000ft}}, a slope about double that of the common path. So it is power that keeps you on the right two colours. If the engine stopped while you saw two white and two red, far from the runway, you would not reach it."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: الزجاج الأمامي الذي ترى منه الأضواء، والخانق الذي يبقيك على المسار",
+   "label_en": "On the model: the windshield through which you see the lights, and the throttle that keeps you on the path",
+   "parts": [
+    "windshield",
+    "throttle_control"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: شريط السرعة ومؤشر السرعة الرأسية والخانق",
+   "label_en": "In the cockpit: the airspeed tape, the vertical speed indicator and the throttle",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "vsi",
+    "throttle"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على أبيضين وأحمرين. بعد لحظات احمرّ ضوء ثالث، فأوقفت النزول وبقيت على ارتفاعك. ماذا سترى بعد قليل، ولماذا؟",
+   "q_en": "You see two white and two red. Moments later a third light turns red, so you stop the descent and hold your height. What will you see soon, and why?",
+   "a_ar": "يعود ذلك الضوء أبيض. ارتفاعك لم يتغير، لكن مسافتك من الأضواء تقصر، فتكبر زاويتك فوقها حتى تعبر عينك الحدّ. عندها ابدأ النزول من جديد، وإلا صارت كلها بيضاء.",
+   "a_en": "That light turns white again. Your height has not changed, but your distance from the lights is getting shorter, so your angle above them grows until your eye crosses the edge. Then start descending again, or they will all turn white."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ضوء واحد بثلاثة ألوان",
+   "title_en": "One light with three colours",
+   "text": "في بعض المطارات ضوء واحد: أخضر على المسار، وكهرماني فوقه، وأحمر تحته. وبين الأخضر والأحمر شريط ضيق كهرماني داكن. من رآه وهو ينزل ظنّ أنه عالٍ، وهو في الحقيقة يعبر إلى الأحمر. وهناك نوع يومض: على المسار أبيض ثابت، أو أبيض وأحمر بالتناوب، وفوقه أبيض يومض، وتحته أحمر ثابت، ثم يومض الأحمر إذا نزلت أكثر. فاعرف نوع المؤشر قبل أن تصل.",
+   "text_en": "Some airports have a single light: green on the path, amber above it and red below it. Between the green and the red lies a narrow band of dark amber. A pilot who saw it while descending would think he is high, when in truth he is crossing into the red. There is also a pulsating kind: on the path steady white, or white and red in turn; above it pulsating white; below it steady red, and the red pulsates if you go lower. So know which kind of indicator there is before you arrive."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "المثال أمريكي",
+   "title_en": "The example is American",
+   "text": "أخذنا الأنواع والأرقام من كتب FAA. كل بلد ينشر أنواع مؤشراته وحدودها في دليل معلومات الطيران (AIP)، فارجع إلى ما ينشره بلدك.",
+   "text_en": "We took the kinds and the numbers from FAA books. Each country publishes the kinds of its indicators and their limits in its aeronautical information publication (AIP), so go back to what your own country publishes."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• انتظار الأحمر الرابع قبل أي تصحيح.\n• الصعود الحاد عند رؤية ثلاثة حمر، ثم المرور فوق المسار.\n• النزول على الأضواء من بعيد أو من زاوية جانبية قبل الاصطفاف مع المدرج.\n• مطاردة كل تغيّر قرب العتبة.\n• سؤال الأضواء عن السرعة. طائرة بطيئة جداً ترى أبيضين وأحمرين أيضاً.",
+   "text_en": "• Waiting for the fourth red before any correction.\n• Climbing sharply on seeing three red, then passing above the path.\n• Descending on the lights from far away or from the side before lining up with the runway.\n• Chasing every change near the threshold.\n• Asking the lights about the speed. An airplane that is far too slow also sees two white and two red."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "كل صندوق حدّ واحد: أبيض فوقه وأحمر تحته، وعينك هي التي تعبر. في الـPAPI أبيضان وأحمران، وفي الـVASI الأحمر فوق الأبيض. الأحمر يزيد حين تنزل، ويبدأ من جهة المدرج. صحّح مع أول تغيّر، تصحيحاً صغيراً. وإذا صارت كلها حمراء فأوقف النزول فوراً. والمؤشر يخبرك عن ارتفاعك فقط، ولا يضمن شيئاً خارج قطاعه.",
+   "text_en": "Each box is one edge: white above it, red below it, and it is your eye that crosses. On the PAPI two white and two red, on the VASI red over white. Red grows when you sink, and it starts from the runway side. Correct at the first change, with a small correction. If they all turn red, stop the descent at once. The indicator tells you about your height only, and guarantees nothing outside its sector."
+  }
+ ],
+ "key_terms": [
+  "vgsi",
+  "papi",
+  "final_approach",
+  "stabilized_approach",
+  "aiming_point",
+  "obstruction",
+  "chart_supplement",
+  "notam",
+  "go_around"
+ ],
+ "facts_used": [
+  "papi.on_path",
+  "vgsi.obst_side",
+  "papi.obst_range",
+  "vasi.obst_range",
+  "glide.nm_per_1000ft"
+ ],
+ "parts": [
+  "windshield",
+  "throttle_control"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "vsi",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يرى طيار أربعة أضواء بيضاء، ويرى طيار آخر خلفه أربعة حمراء في اللحظة نفسها؟",
+   "q_en": "Why does one pilot see four white lights while another pilot behind him sees four red ones at the same moment?",
+   "choices_ar": [
+    "لأن الصندوق يبدّل لونه كل بضع ثوانٍ",
+    "لأن كل واحد منهما في زاوية مختلفة من حزمة الضوء",
+    "لأن البرج يختار اللون لكل طائرة",
+    "لأن الضوء يحمرّ كلما بعدت الطائرة"
+   ],
+   "choices_en": [
+    "Because the box changes its colour every few seconds",
+    "Because each of them is at a different angle in the light beam",
+    "Because the tower chooses the colour for each airplane",
+    "Because the light turns red as the airplane gets farther away"
+   ],
+   "answer": 1,
+   "explain_ar": "الصندوق يرسل أبيض إلى أعلى وأحمر إلى أسفل دائماً. الأول فوق كل الحدود والثاني تحتها كلها.",
+   "explain_en": "The box always sends white upward and red downward. The first pilot is above all the edges, the second below all of them."
+  },
+  {
+   "q_ar": "على الـPAPI ترى أبيض واحداً وثلاثة حمراً. أين أنت؟",
+   "q_en": "On the PAPI you see one white and three red. Where are you?",
+   "choices_ar": [
+    "أعلى قليلاً من المسار",
+    "على المسار تماماً",
+    "يسار امتداد خط الوسط",
+    "أخفض قليلاً من المسار"
+   ],
+   "choices_en": [
+    "Slightly above the path",
+    "Exactly on the path",
+    "Left of the extended centreline",
+    "Slightly below the path"
+   ],
+   "answer": 3,
+   "explain_ar": "زيادة الأحمر على اثنين تعني أنك تحت المسار. والأضواء لا تقول شيئاً عن اليمين واليسار.",
+   "explain_en": "More than two red means that you are below the path. The lights say nothing about left and right."
+  },
+  {
+   "q_ar": "أنت أخفض قليلاً من المسار، فأوقفت النزول وحافظت على ارتفاعك. ما الذي يعيدك إلى المسار؟",
+   "q_en": "You are slightly below the path, so you stop the descent and hold your height. What brings you back to the path?",
+   "choices_ar": [
+    "اقترابك من الأضواء يكبّر زاويتك فوقها",
+    "نقص السرعة يرفع الطائرة",
+    "المؤشر يخفض زاويته لك",
+    "لا شيء، يجب أن تصعد دائماً"
+   ],
+   "choices_en": [
+    "Getting closer to the lights makes your angle above them larger",
+    "The loss of speed lifts the airplane",
+    "The indicator lowers its angle for you",
+    "Nothing, you must always climb"
+   ],
+   "answer": 0,
+   "explain_ar": "الارتفاع ثابت والمسافة تقصر، فتكبر الزاوية حتى تعبر الحدّ من جديد.",
+   "explain_en": "The height is constant and the distance gets shorter, so the angle grows until you cross the edge again."
+  },
+  {
+   "q_ar": "في VASI ذي ثلاثة صفوف، أي مسار يستعمل طيار السيسنا 172S؟",
+   "q_en": "On a three-bar VASI, which path does the pilot of a Cessna 172S use?",
+   "choices_ar": [
+    "الأعلى: الصفان الأوسط والبعيد",
+    "أي مسار، فلا فرق",
+    "الأدنى: الصفان القريب والأوسط",
+    "يهمل المؤشر، فهو للطائرات الكبيرة فقط"
+   ],
+   "choices_en": [
+    "The upper one: the middle and far bars",
+    "Either path, there is no difference",
+    "The lower one: the near and middle bars",
+    "He ignores the indicator, it is only for large airplanes"
+   ],
+   "answer": 2,
+   "explain_ar": "المسار الأعلى وُضع لطائرات يجلس طيارها عالياً فوق عجلاته. والأدنى للطائرات الأخرى.",
+   "explain_en": "The upper path was made for airplanes whose pilot sits high above the wheels. The lower one is for the others."
+  },
+  {
+   "q_ar": "رأيت الـPAPI من بعيد ليلاً، والمدرج عن يمينك لا أمامك. ماذا تفعل؟",
+   "q_en": "At night you see the PAPI from far away, and the runway is to your right, not ahead of you. What do you do?",
+   "choices_ar": [
+    "تنزل فوراً حتى ترى أبيضين وأحمرين",
+    "تنتظر حتى تصطف مع المدرج وتدخل منطقة الأمان، ثم تنزل على الأضواء",
+    "تنزل حتى ترى أربعة حمر ثم تستوي",
+    "تطفئ أضواءك حتى تراه أوضح"
+   ],
+   "choices_en": [
+    "Descend at once until you see two white and two red",
+    "Wait until you are lined up with the runway and inside the safe area, then descend on the lights",
+    "Descend until you see four red, then level off",
+    "Turn your own lights off to see it better"
+   ],
+   "answer": 1,
+   "explain_ar": "الضوء يُرى خارج المنطقة التي يضمن فيها الابتعاد عن العوائق. الاصطفاف أولاً، ثم النزول.",
+   "explain_en": "The light can be seen outside the area in which it guarantees clearance from obstacles. Line up first, then descend."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "2-1-2a, Visual Approach Slope Indicator (VASI), pp. 2-1-1 to 2-1-3; 2-1-2b, Precision Approach Path Indicator (PAPI), pp. 2-1-3 to 2-1-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "2-1-2c and 2-1-2d, Tri-color and Pulsating Systems, pp. 2-1-4 to 2-1-6"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Visual Glideslope Indicators, pp. 14-16 to 14-17 (Figures 14-29 to 14-31)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, Visual Approach Slope Indicator (VASI), p. 9-38 (the colour change through pink; all red and obstruction clearance)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Approaches and Landings, pp. 11-10 to 11-11 (Figure 11-7)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Maximum Glide, Figure 3-1, p. 3-23 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "زاوية المسار الشائع {{fact:papi.on_path}}.",
+   "reason": "المفتاح papi.on_path جديد، قرأناه في AIM ص 2-1-4 وPHAK ص 14-17، وينتظر المراجعة. الزاوية قد تختلف من مدرج إلى آخر."
+  },
+  {
+   "claim_ar": "حدود القطاع {{fact:vgsi.obst_side}} و{{fact:papi.obst_range}} و{{fact:vasi.obst_range}}.",
+   "reason": "المفاتيح vgsi.obst_side وpapi.obst_range وvasi.obst_range جديدة، قرأناها في AIM ص 2-1-1 و2-1-4، وتنتظر المراجعة."
+  },
+  {
+   "claim_ar": "انحدار 172S بلا محرك نحو ضعف انحدار المسار الشائع.",
+   "reason": "حساب من حقيقتين في الدرس: مسافة الانزلاق لكل ارتفاع، وزاوية المسار. الحساب بلا ريح وعند سرعة أفضل انزلاق والقلابات مرفوعة. ينتظر مراجعة مدرب."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

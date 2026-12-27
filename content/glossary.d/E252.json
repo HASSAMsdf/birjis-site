@@ -1,0 +1,5 @@
+[
+  {"id":"bolt_head_marking","en":"Bolt head marking","ar":"علامة رأس البرغي","ata":"20","status":"needs_review","note":"اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رمز بارز أو غائر يدل على مادة البرغي أو صنفه"},
+  {"id":"close_tolerance_bolt","en":"Close-tolerance bolt","ar":"البرغي ضيق التفاوت","ata":"20","status":"needs_review","note":"اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+  {"id":"corrosion_resistant_steel","en":"Corrosion-resistant steel","ar":"الفولاذ المقاوم للتآكل","ata":"20","status":"needs_review","note":"اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

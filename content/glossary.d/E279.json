@@ -1,0 +1,7 @@
+[
+ {"id": "autopilot_servo", "en": "Autopilot servo", "ar": "مؤازرة الطيار الآلي", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ محرك صغير يحول إشارة الطيار الآلي إلى قوة على كابل التحكم؛ في بطاقات القطع: محرك الالتفاف ومحرك الانحدار"},
+ {"id": "capstan", "en": "Capstan", "ar": "بكرة السحب", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ البكرة التي يلتف عليها كابل الربط"},
+ {"id": "bridle_cable", "en": "Bridle cable", "ar": "كابل الربط", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كابل قصير من بكرة المؤازرة إلى مشبكين على كابل التحكم؛ غير كابل الربط بين الجنيحين"},
+ {"id": "servo_clutch", "en": "Servo clutch (electromagnetic)", "ar": "قابض المؤازرة", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "follow_up_signal", "en": "Follow-up (feedback) signal", "ar": "إشارة المتابعة", "ata": "22", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

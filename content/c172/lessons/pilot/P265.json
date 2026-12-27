@@ -1,0 +1,342 @@
+{
+ "id": "P265",
+ "track": "pilot",
+ "section": 1,
+ "module": "P27",
+ "order": 265,
+ "title_ar": "أضواء الطائرة ليلاً: إلى أين تتجه؟",
+ "title_en": "Airplane lights at night: which way is it going?",
+ "acs": [
+  "XI.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يذكر لون كل ضوء من أضواء الموقع ومكانه، ويشرح لماذا لا يرى الثلاثة معاً.",
+  "أن يستنتج اتجاه طائرة أخرى من اللون، بأن يتخيل نفسه في مقعد طيارها.",
+  "أن يقرأ تغيّر اللون على أنه انعطاف، ويقول إلى أي جهة.",
+  "أن يميّز الضوء الذي سيمر من جانب والضوء الذي يقترب من نقطة لقاء.",
+  "أن يذكر الأضواء التي لا تدل على الاتجاه."
+ ],
+ "objectives_en": [
+  "Name the colour and place of each position light, and explain why he does not see all three together.",
+  "Work out the direction of another airplane from the colour, by imagining himself in its pilot's seat.",
+  "Read a change of colour as a turn, and say to which side.",
+  "Tell a light that will pass on one side from a light that is approaching a meeting point.",
+  "Name the lights that do not show the direction."
+ ],
+ "summary_ar": "في الليل تصير الطائرة الأخرى نقطة ملونة بين النجوم. هنا تتعلم كيف تعرف من لونها إلى أين تتجه، من غير جدول تحفظه: تتخيل نفسك في مقعد طيارها. وتتعلم ماذا يعني أن يتغير اللون، ولماذا أخطر الأضواء هو الذي لا يتحرك من مكانه.",
+ "summary_en": "At night the other airplane becomes a coloured point among the stars. Here you learn how to know from its colour where it is heading, without a table to memorise: you imagine yourself in its pilot's seat. And you learn what a change of colour means, and why the most dangerous light is the one that does not leave its place.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في النهار ترى طائرة فتعرف في لحظة إلى أين تتجه: لها أنف وذيل وجناحان. في الليل يختفي هذا كله، وتبقى نقطة ملونة صغيرة بين النجوم. ومن هذه النقطة عليك أن تعرف: هل تبتعد، أم تعبر أمامك، أم تأتي نحوك؟\n\nذكر الدرس P093 ألوان الأضواء، وذكر الدرس P009 لمن الأولوية حين ترى أحدها. وهنا نتعلم كيف تصل إلى الاتجاه بنفسك، من غير جدول تحفظه، وماذا يقول تغيّر اللون، وماذا يقول الضوء الذي لا يتحرك.",
+   "text_en": "By day you see an airplane and know at once where it is heading: it has a nose, a tail and two wings. At night all this disappears, and a small coloured point is left among the stars. From this point you must find out: is it going away, crossing in front of you, or coming at you?\n\nLesson P093 mentioned the colours of the lights, and lesson P009 who has the right of way when you see one of them. Here we learn how to work out the direction yourself, without a table to memorise, what a change of colour says, and what a light that does not move says."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة ألوان، ثلاث جهات",
+   "heading_en": "Three colours, three sides",
+   "text": "على كل طائرة تطير ليلاً أضواء الموقع (Position lights)، وتسمى أضواء الملاحة أيضاً: أحمر على طرف الجناح الأيسر، وأخضر على طرف الجناح الأيمن، وأبيض في الذيل. وهي في العادة ثابتة لا تومض.\n\nضوءا الطرفين موجهان إلى الأمام والجانب، والأبيض موجه إلى الخلف. لذلك لا ترى الثلاثة معاً، بل ترى ما يقع في جهتك أنت. فاللون لا يصف الطائرة، بل يصف المكان الذي تنظر منه إليها.",
+   "text_en": "Every airplane that flies at night has position lights, also called navigation lights: red on the left wingtip, green on the right wingtip, and white at the tail. They are normally steady and do not flash.\n\nThe two tip lights point forward and to the side, and the white one points backward. So you do not see all three together, but only what faces your side. The colour does not describe the airplane; it describes the place from which you are looking at it."
+  },
+  {
+   "type": "text",
+   "heading": "اجلس في مقعده",
+   "heading_en": "Sit in his seat",
+   "text": "لا تحفظ حالات. تخيّل أنك جالس في مقعد الطيار الآخر: الأحمر عند يدك اليسرى، والأخضر عند يدك اليمنى. ثم اسأل: إذا كان من ينظر إليّ يرى يدي اليسرى، فإلى أين يتجه أنف طائرتي؟\n\nإذا رأيت الأحمر وحده فأنت تنظر إلى جانبه الأيسر، ومن هذا الجانب يكون أنفه إلى يسارك. إذن سيتحرك نحو يسارك. والأخضر وحده هو الجانب الأيمن، وأنفه إلى يمينك. وإذا رأيت اللونين معاً فانظر إلى ترتيبهما: الأخضر عن يسارك والأحمر عن يمينك يعني أنك ترى وجهه. وإذا رأيت الأبيض وحده فأنت خلفه.",
+   "text_en": "Do not memorise cases. Imagine that you are sitting in the other pilot's seat: red is at your left hand and green at your right hand. Then ask: if the person looking at me sees my left hand, which way does the nose of my airplane point?\n\nIf you see red alone, you are looking at his left side, and from that side his nose is to your left. So he will move toward your left. Green alone is the right side, with the nose to your right. If you see both colours together, look at their order: green on your left and red on your right means that you are seeing his face. And if you see white alone, you are behind him."
+  },
+  {
+   "type": "text",
+   "heading": "اللون الذي يتغير",
+   "heading_en": "The colour that changes",
+   "text": "الطائرة التي تنعطف تدير جوانبها أمامك، فيتغير اللون. كنت تطير مستقيماً وترى اللونين معاً، ثم اختفى الأخضر؟ لقد انعطف إلى يمينه، وأنت ترى الآن جانبه الأيسر. واختفاء الأحمر يعني العكس. وإذا ظهر الأبيض مكان لون من لوني الطرفين فقد صرت في جهة ذيله: إما انعطف، وإما مرّ وأخذ يبتعد.\n\nومن هنا علامة مفيدة. في المواجهة ينحرف كل طيار إلى يمينه (الدرس P009). فإذا رأيت بعد انعطافك أحمر وحده فقد صرت في جهة يساره، وستمران واليسار مقابل اليسار. وإذا بقي اللونان معاً فمقدمته ما زالت نحوك، فزد انعطافك. واستمر في مراقبته حتى يمر.",
+   "text_en": "An airplane that turns shows you one side after another, so the colour changes. You were flying straight and saw both colours, then the green disappeared? He has turned to his right, and now you see his left side. If the red disappears, it is the other way round. And if white appears in the place of a tip colour, you are now on the side of his tail: either he has turned, or he has passed and is going away.\n\nThis gives a useful sign. When two airplanes meet head-on, each pilot turns to his right (lesson P009). If after your turn you see red alone, you are now on his left side, and you will pass left side to left side. If both colours stay, his nose is still toward you, so turn more. And keep watching him until he has passed."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "which_way_lights",
+   "caption": "نقطة ملونة في الظلام، ثم الطائرة التي وراءها: إلى أين تتجه؟",
+   "caption_en": "A coloured point in the dark, then the airplane behind it: which way is it going?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "نقطة حمراء وحدها. هذا جانبه الأيسر، فمقدمته إلى يسارك: يعبر أمامك من اليمين إلى اليسار.",
+     "text_en": "A red point alone. This is its left side, so its nose is to your left: it crosses in front of you from right to left."
+    },
+    {
+     "at": 0.16,
+     "show": 0.28,
+     "text": "نقطة خضراء وحدها. هذا جانبه الأيمن، ومقدمته إلى يمينك: يعبر من اليسار إلى اليمين.",
+     "text_en": "A green point alone. This is its right side, and its nose is to your right: it crosses from left to right."
+    },
+    {
+     "at": 0.31,
+     "show": 0.44,
+     "text": "اللونان معاً، الأخضر عن يسارك والأحمر عن يمينك. أنت ترى وجهه، وهو قادم نحوك.",
+     "text_en": "Both colours together, green on your left and red on your right. You are seeing its face, and it is coming toward you."
+    },
+    {
+     "at": 0.47,
+     "show": 0.6,
+     "text": "ينعطف كل منكما إلى يمينه. يختفي الأخضر ويبقى الأحمر، فتمران والجانب الأيسر مقابل الأيسر.",
+     "text_en": "Each of you turns to his right. The green disappears and the red stays, and you pass left side to left side."
+    },
+    {
+     "at": 0.64,
+     "show": 0.76,
+     "text": "نقطة بيضاء وحدها: ضوء ذيله. أنت خلفه، وهو يطير في اتجاهك مبتعداً.",
+     "text_en": "A white point alone: its tail light. You are behind it, and it is flying the same way as you, going away."
+    },
+    {
+     "at": 0.79,
+     "show": 0.925,
+     "text": "نقطة حمراء تكبر ولا تتحرك من مكانها في زجاجك. مساراكما يلتقيان: انعطف مبكراً ومرّ خلفه.",
+     "text_en": "A red point that grows and does not leave its place in your windshield. Your paths meet: turn early and pass behind it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الضوء الذي لا يتحرك",
+   "heading_en": "The light that does not move",
+   "text": "الاتجاه وحده لا يخبرك بالخطر. راقب مكان الضوء في زجاجك وأنت تطير مستقيماً. إذا انزلق نحو جهة فستمر الطائرة من تلك الجهة. وإذا بقي في مكانه وكبر أو زاد سطوعه، فأنتما ذاهبان إلى نقطة واحدة، مهما كان لونه.\n\nوقارنه بالأفق إن ظهر لك: ضوء فوق الأفق أعلى منك غالباً، وضوء تحته أخفض منك. ولا تحدّق في نقطة واحدة، ففي الظلام يبدو لك الضوء الثابت كأنه يتحرك (راجع الدرس P185). انظر إليها، ثم إلى الأفق أو طرف جناحك، ثم عد.",
+   "text_en": "The direction alone does not tell you the danger. Watch the place of the light in your windshield while you fly straight. If it slides to one side, the airplane will pass on that side. If it stays in its place and grows or becomes brighter, you are both going to one point, whatever its colour.\n\nCompare it with the horizon if you can see one: a light above the horizon is probably higher than you, and a light below it is lower. Do not stare at one point, for in the dark a steady light seems to move (see lesson P185). Look at it, then at the horizon or your wingtip, then come back."
+  },
+  {
+   "type": "steps",
+   "title": "أضواء لا تدل على الاتجاه",
+   "title_en": "Lights that do not show the direction",
+   "items": [
+    "ضوء الوميض (Strobe light) والمنارة الوامضة: من أضواء منع التصادم (Anticollision lights). يُريان من جهات كثيرة، فيقولان «هنا طائرة» فقط. ابحث بعدهما عن اللون الثابت.",
+    "ضوء الهبوط (Landing light): أبيض قوي موجه إلى الأمام. إذا كبر أمامك فلا تحسبه ضوء ذيل، فهو طائرة وجهها إليك.",
+    "نجم أو مصباح شارع: أضواء الطائرات تضيع بينها. الضوء الذي يتحرك بين النجوم أو بين أضواء المدينة هو على الأرجح طائرة."
+   ],
+   "items_en": [
+    "The strobe light and the flashing beacon: they belong to the anticollision lights. They are seen from many sides, so they say only «an airplane is here». After them, look for the steady colour.",
+    "The landing light: strong white, pointing forward. If it grows in front of you, do not take it for a tail light; it is an airplane that is facing you.",
+    "A star or a street lamp: the lights of airplanes are lost among them. A light that moves among the stars or among the lights of the city is probably an airplane."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على السيسنا 172S",
+   "heading_en": "On the Cessna 172S",
+   "text": "ضوءا الملاحة على طرفي جناحها، وضوء الذيل في أعلى دفة الاتجاه، والمنارة في أعلى الذيل، وضوء وميض على كل طرف. لكل نوع مفتاحه يسار شاشة PFD. تُضاء أضواء الموقع من غروب الشمس إلى شروقها، على الأرض وفي الجو.\n\nوافهم الآن لماذا نفحصها واحداً واحداً قبل الرحلة. لو انطفأ الأخضر وحده، فالطائرة التي تواجهك ستقرأ الأحمر الباقي وتظن أنك تعبر إلى يسارها، وأنت في الحقيقة تأتي نحوها.\n\nوجناحك العالي يحجب ما فوقك وجهة المنعطف. فارفعه لحظة وانظر قبل أن تنعطف (راجع الدرس P068).",
+   "text_en": "Its navigation lights are on the wingtips, the tail light is at the top of the rudder, the beacon is on top of the fin, and there is a strobe light on each tip. Each kind has its switch to the left of the PFD. Position lights are lit from sunset to sunrise, on the ground and in the air.\n\nNow you understand why we check them one by one before the flight. If the green alone went out, an airplane facing you would read the red that is left and think that you are crossing to its left, while in truth you are coming at it.\n\nYour high wing hides what is above you and the side of the turn. So lift it for a moment and look before you turn (see lesson P068)."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: ضوءا الملاحة على طرفي الجناح، وضوء الذيل، وضوءا الوميض، والمنارة",
+   "label_en": "On the model: the navigation lights on the wingtips, the tail light, the strobe lights and the beacon",
+   "parts": [
+    "navigation_lights",
+    "tail_light",
+    "strobe_lights",
+    "beacon_light"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: مفاتيح الأضواء الخارجية",
+   "label_en": "In the cockpit: the switches of the exterior lights",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تنتظر حتى تتأكد",
+   "title_en": "Do not wait until you are sure",
+   "text": "المسافة لا تُقرأ من نقطة ضوء. ضوء خافت قد يكون طائرة قريبة، وضوء ساطع قد يكون بعيداً. إذا رأيت اللونين معاً، أو ضوءاً لا يتحرك من مكانه، فغيّر مسارك مبكراً وبوضوح. وليست كل طائرة أو عائق مضاءً، فلا تجعل السماء السوداء تطمئنك.",
+   "text_en": "Distance cannot be read from a point of light. A dim light may be an airplane close by, and a bright one may be far away. If you see both colours together, or a light that does not leave its place, change your path early and clearly. And not every aircraft or obstacle is lit, so do not let a black sky reassure you."
+  },
+  {
+   "type": "check",
+   "q_ar": "ترى ضوءاً أخضر ثابتاً عن يسارك. يتحرك في زجاجك ببطء نحو الوسط، ثم يعبر أمامك إلى يمينك. ثم يظهر الأبيض مكانه. ماذا حدث؟",
+   "q_en": "You see a steady green light on your left. It moves slowly in your windshield toward the middle, then passes in front of you to your right. Then white appears in its place. What happened?",
+   "a_ar": "رأيت جانبه الأيمن، فأنفه إلى يمينك، ولذلك عبر من اليسار إلى اليمين. وحين ابتعد صرت في جهة ذيله، فرأيت الأبيض. مر أمامك وهو الآن يبتعد.",
+   "a_en": "You saw his right side, so his nose was to your right, and that is why he crossed from left to right. As he moved on, you came to the side of his tail, so you saw the white. He passed in front of you and is now going away."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• حفظ «أحمر يسار» ثم نسيان يسار مَن: هو يسار الطيار الآخر، لا يسارك.\n• الظن أن الأخضر يعني الأمان. لا يعني إلا الجانب الأيمن.\n• أخذ الاتجاه من الوميض.\n• الاطمئنان لأن الضوء لا يتحرك. هذا هو الخطر نفسه.\n• التحديق في ضوء واحد وترك بقية السماء.",
+   "text_en": "• Memorising «red left» and then forgetting whose left: it is the other pilot's left, not yours.\n• Thinking that green means safety. It means only the right side.\n• Taking the direction from the strobe.\n• Feeling safe because the light does not move. That is the danger itself.\n• Staring at one light and leaving the rest of the sky."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اجلس في مقعده: الأحمر عند يساره والأخضر عند يمينه والأبيض خلفه. أحمر وحده يعبر إلى يسارك، وأخضر وحده يعبر إلى يمينك، والأخضر عن يسارك مع الأحمر عن يمينك قادم نحوك، والأبيض وحده يبتعد. وإذا تغيّر اللون وأنت تطير مستقيماً فقد انعطف، أو مرّ وابتعد. والضوء الذي يثبت في مكانه ويكبر يطلب منك أن تتحرك الآن.",
+   "text_en": "Sit in his seat: red at his left, green at his right, white behind him. Red alone crosses to your left, green alone crosses to your right, green on your left with red on your right is coming at you, and white alone is going away. If the colour changes while you fly straight, he has turned, or has passed and is going away. And a light that keeps its place and grows asks you to move now."
+  }
+ ],
+ "key_terms": [
+  "position_lights",
+  "anticollision_lights",
+  "strobe_light",
+  "beacon_light",
+  "landing_light",
+  "see_and_avoid",
+  "scanning",
+  "right_of_way",
+  "autokinesis"
+ ],
+ "facts_used": [],
+ "parts": [
+  "navigation_lights",
+  "tail_light",
+  "strobe_lights",
+  "beacon_light"
+ ],
+ "cockpit": [
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ترى ليلاً ضوءاً أحمر ثابتاً وحده أمامك. إلى أين يتجه أنف الطائرة الأخرى تقريباً؟",
+   "q_en": "At night you see a steady red light alone ahead of you. Roughly where does the nose of the other airplane point?",
+   "choices_ar": [
+    "إلى يمينك",
+    "إلى يسارك",
+    "نحوك مباشرة",
+    "بعيداً عنك في اتجاهك نفسه"
+   ],
+   "choices_en": [
+    "To your right",
+    "To your left",
+    "Straight at you",
+    "Away from you, the same way as you"
+   ],
+   "answer": 1,
+   "explain_ar": "الأحمر على طرف جناحه الأيسر. وأنت ترى جانبه الأيسر، ومن هذا الجانب يكون الأنف إلى يسارك.",
+   "explain_en": "Red is on his left wingtip. You are seeing his left side, and from that side the nose is to your left."
+  },
+  {
+   "q_ar": "أنت تطير مستقيماً. كنت ترى أخضر عن يسارك وأحمر عن يمينك، ثم اختفى الأخضر وبقي الأحمر. ماذا فعلت الطائرة الأخرى؟",
+   "q_en": "You are flying straight. You saw green on your left and red on your right, then the green disappeared and the red stayed. What did the other airplane do?",
+   "choices_ar": [
+    "انعطفت إلى يسارها",
+    "أطفأت أضواءها",
+    "صعدت",
+    "انعطفت إلى يمينها"
+   ],
+   "choices_en": [
+    "It turned to its left",
+    "It switched its lights off",
+    "It climbed",
+    "It turned to its right"
+   ],
+   "answer": 3,
+   "explain_ar": "كانت تواجهك. وانعطافها إلى يمينها يدير جانبها الأيسر إليك، وعليه الأحمر.",
+   "explain_en": "It was facing you. Its turn to the right shows you its left side, which carries the red."
+  },
+  {
+   "q_ar": "ضوء أحمر عن يمينك يبقى في المكان نفسه من زجاجك ويكبر. ما المعنى الأهم؟",
+   "q_en": "A red light on your right stays in the same place in your windshield and grows. What is the most important meaning?",
+   "choices_ar": [
+    "مساراكما يلتقيان، فتصرف مبكراً",
+    "الطائرة واقفة في الجو",
+    "الطائرة تبتعد عنك",
+    "لا خطر ما دام اللون أحمر لا أخضر"
+   ],
+   "choices_en": [
+    "Your paths meet, so act early",
+    "The airplane is standing still in the air",
+    "The airplane is going away from you",
+    "No danger as long as the colour is red and not green"
+   ],
+   "answer": 0,
+   "explain_ar": "ضوء ينزلق في الزجاج يمر من جهة. والضوء الثابت الذي يكبر يقترب من نقطة لقائكما.",
+   "explain_en": "A light that slides in the windshield passes on one side. A light that stays and grows is approaching the point where you meet."
+  },
+  {
+   "q_ar": "أي ضوء لا يخبرك إلى أين تتجه الطائرة؟",
+   "q_en": "Which light does not tell you where the airplane is heading?",
+   "choices_ar": [
+    "الأحمر الثابت على الطرف",
+    "الأبيض الثابت في الذيل",
+    "ضوء الوميض على الطرف",
+    "الأخضر الثابت على الطرف"
+   ],
+   "choices_en": [
+    "The steady red on the tip",
+    "The steady white at the tail",
+    "The strobe light on the tip",
+    "The steady green on the tip"
+   ],
+   "answer": 2,
+   "explain_ar": "الوميض من أضواء منع التصادم. يلفت النظر من جهات كثيرة، ولا يخص جهة واحدة.",
+   "explain_en": "The strobe is an anticollision light. It draws the eye from many sides and does not belong to one side."
+  },
+  {
+   "q_ar": "انطفأ الضوء الأخضر وحده في طائرتك 172S، وطائرة أخرى تواجهك ليلاً. ماذا سيظن طيارها؟",
+   "q_en": "Only the green light of your 172S has gone out, and another airplane is facing you at night. What will its pilot think?",
+   "choices_ar": [
+    "أنك تعبر إلى يمينه",
+    "أنك تعبر إلى يساره، وأنت في الحقيقة قادم نحوه",
+    "أنك تبتعد عنه",
+    "لن يتغير شيء، فالأحمر يكفي"
+   ],
+   "choices_en": [
+    "That you are crossing to his right",
+    "That you are crossing to his left, while in truth you are coming at him",
+    "That you are going away from him",
+    "Nothing changes, the red is enough"
+   ],
+   "answer": 1,
+   "explain_ar": "يرى الأحمر وحده فيقرأ جانباً أيسر يعبر. لذلك يُفحص كل ضوء قبل الرحلة الليلية.",
+   "explain_en": "He sees red alone and reads a left side that is crossing. That is why every light is checked before a night flight."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Airplane Equipment and Lighting, p. 11-6 (Figure 11-4); Autokinesis, p. 11-4; Approaches and Landings, p. 11-10 (distance at night)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, Aircraft Lighting Systems, Position Lights and Anticollision Lights, pp. 9-100 to 9-101 (Figures 9-174 to 9-177)"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-3-24, Use of Aircraft Lights, pp. 4-3-36 to 4-3-37; 8-1-6, p. 8-1-9; 8-1-8, Judgment Aspects of Collision Avoidance, pp. 8-1-10 to 8-1-11"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation XI, Task A, Night Operations, p. 63 (K3 and K7)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exterior Lighting, p. 7-54 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ضوءا الطرفين موجهان إلى الأمام والجانب، فلا ترى الأضواء الثلاثة معاً.",
+   "reason": "يذكر AF ص 9-100 أن الأبيض يُرى بزاوية واسعة من الخلف، ولا يعطي زوايا اللونين. الزوايا الدقيقة في 14 CFR (أجزاء اعتماد الطائرات) ولم تُقرأ هنا. ينتظر مراجعة."
+  },
+  {
+   "claim_ar": "رؤية اللونين معاً تعني أن الطائرة تواجهك.",
+   "reason": "يذكر AFH ص 11-6 أيضاً حالة الأحمر يساراً والأخضر يميناً لطائرة تطير في اتجاهك. من خلفها يظهر الضوء الأبيض أساساً، ولهذا لم نجعلها قاعدة في الدرس. ينتظر مراجعة مدرب."
+  },
+  {
+   "claim_ar": "ألوان أضواء طرفي الجناح في 172S.",
+   "reason": "دليل الطائرة يذكر أضواء ملاحة على الطرفين ولا يذكر ألوانها؛ اللون والجهة من AFH وAF لكل الطائرات."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

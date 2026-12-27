@@ -1,0 +1,23 @@
+[
+ {
+  "id": "fiber_orientation",
+  "en": "Fiber orientation",
+  "ar": "اتجاه الألياف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ زاوية ألياف كل طبقة في القطعة المركبة"
+ },
+ {
+  "id": "honeycomb_core",
+  "en": "Honeycomb core (sandwich panel)",
+  "ar": "قلب خلايا النحل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قلب خفيف بين وجهين رقيقين"
+ },
+ {
+  "id": "impact_damage",
+  "en": "Impact damage (composite)",
+  "ar": "ضرر الصدمة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

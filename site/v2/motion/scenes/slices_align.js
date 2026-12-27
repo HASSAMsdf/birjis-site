@@ -1,0 +1,38 @@
+// E271: Reason's slices on one small job, the gasket of the 172's fuel strainer bowl. Five slices stand between the error and the aircraft; each has holes, and a line gets through only where the holes stand on it.
+// Weeks before, two holes come on the line and nothing happens (latent, dashed); in one evening two more (active, full ring); in the morning the last slice still holds. Then: what if it had not, and what one closed hole does.
+// The slices and the two kinds of failure: FAA-H-8083-30B, ch. 14, p. 14-12; breaking the chain in maintenance: p. 14-29. Invented story. The aircraft is drawn from its own model.
+import { seg, lerp, alpha, mix, split, z1, tags, fade, line, disc, box, poly, side, sideAt, person, doc, tick, cross, rr, PI2 } from "../draw.js";
+const { min, max } = Math, N = ["المخزن", "البطاقة", "الفني", "الزميل", "الطيار"], OFF = [0.2, 0.8, 0.2, 0.8, 0.22], ON = [0.2, 0.35, 0.5, 0.56, 0.77], ST = [0, 0.15, 0.3, 0.45, 0.61, 0.73, 0.85], LIT = ["", "0", "1", "23", "4", "4", "0"];
+const DECO = [[0.2, 0.42, 0.08], [0.82, 0.2, 0.09], [0.78, 0.7, 0.07], [0.22, 0.86, 0.07]];
+export default {
+  id: "slices_align", kind: "diagram", dur: 30,
+  labels: { "المخزن": "Store", "البطاقة": "Card", "الفني": "Mechanic", "الزميل": "Peer", "الطيار": "Pilot", "الكأس": "Bowl", "الحشية": "Gasket", "لا حشية جديدة": "No new gasket", "سطر ناقص": "A line is missing", "حشية مثنية": "Folded gasket", "انصرف": "Gone home", "قطرة": "A drop", "لم ينظر أحد": "Nobody looked", "حشية جديدة": "New gasket" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const [A, B] = W / H > 2 ? split(W, H, 0.64) : [[0, 0, W, H * 0.58], [0, H * 0.58, W, H * 0.42]], T = tags(g, W, H, C, env), z = z1(W, H), rtl = env.lang !== "en", s = min(A[2] / 242, A[3] / 134), x0 = A[0] + (A[2] - 240 * s) / 2, M = (x) => (rtl ? A[0] * 2 + A[2] - x0 - x * s : x0 + x * s), Y = (y) => A[1] + A[3] / 2 + (y - 67) * s, now = ST.filter((t) => p >= t).length - 1, metal = mix(C.panel, C.struct, 0.7);
+    const shut = seg(p, 0.87, 0.9), open = ON.map((t) => seg(p, t - 0.035, t)), go = ON.reduce((a, t) => a + seg(p, t, t + 0.025), 0) * (1 - seg(p, 0.89, 0.93)), X = (i) => (i < 5 ? 22 + 28 * i : 168), end = lerp(X(Math.floor(go)), X(min(5, Math.floor(go) + 1)), go % 1);
+    // ---- the aircraft, then the slices from the farthest to the nearest, the line between them
+    const len = 82 * s, f = sideAt("strainer_bowl", 0, 0, len, 0, rtl), ax = M(168) - f[0], ay = Y(67) - f[1], hit = seg(go, 4.9, 5); side(g, ax, ay, len, 0, C, { flip: rtl, hi: { strainer_bowl: hit ? C.power : C.accent, fuel_strainer: hit ? C.power : C.accent } });
+    const ray = (a, b) => { const e = min(b, end); if (e > a) line(g, [[M(a), Y(67)], [M(e), Y(67)]], C.power, max(2.6, 2 * s)); };
+    for (let i = 4; i >= 0; i--) { ray(X(i), X(i + 1)); if (!i) ray(2, X(0)); const v = lerp(OFF[i], 0.5, open[i]), c = i > 1 ? C.power : C.ink, hs = [...DECO.map(([a, b, r]) => (i % 2 ? [1 - a, 1 - b, r] : [a, b, r])), ...(i || shut < 0.5 ? [[0.5, v, 0.13]] : [])], put = (d, fn) => { g.save(); g.transform((rtl ? -30 : 30) * s, -14 * s, 0, 78 * s, M(7 + 28 * i + d), Y(35)); fn(); g.restore(); };
+      for (const d of [4, 0]) { put(d, () => { rr(g, 0, 0, 1, 1, 0.1); for (const [a, b, r] of hs) { g.moveTo(a + r * 1.2, b); g.ellipse(a, b, r * 1.2, r, 0, 0, PI2); } }); g.fillStyle = mix(C.bg, C.caution, d ? 0.26 : !now || LIT[now].includes(i) ? 0.72 : 0.5); g.fill("evenodd"); }
+      if (open[i] > 0.02) { put(0, () => { g.beginPath(); g.ellipse(0.5, v, 0.156, 0.13, 0, 0, PI2); }); const w = !i && shut > 0.5; g.save(); if (w) { g.fillStyle = mix(C.bg, C.hyd, 0.6); g.fill(); } g.strokeStyle = w ? C.hyd : c; g.lineWidth = max(2, 1.5 * s); if (i < 2 && !w) g.setLineDash([4, 3]); g.stroke(); g.restore(); } }
+    ray(2, X(0) - 2); if (go < 0.02 || (go % 1 < 0.02 && go < 4.98)) disc(g, M(end), Y(67), 5 * z, C.hyd, C.bg, 1.5); if (hit) cross(g, M(168), Y(67), 7 * z, C);
+    N.forEach((n, i) => T(n, M(22 + 28 * i), Y(i % 2 ? 122 : 9), { at: "c", bg: null, c: LIT[now].includes(i) ? C.accent : C.ink }));
+    line(g, B[0] ? [[B[0], 8], [B[0], H - 8]] : [[8, B[1]], [W - 8, B[1]]], C.line, 1.5);
+    // ---- the same moment close up
+    const cx = B[0] + B[2] / 2, cy = B[1] + B[3] / 2, u = min(B[2] / 170, B[3] / 104, 2.4), Q = (x, y) => [cx + x * u, cy + y * u], R = (x, y, w, h, fl, e, q = 0, l = 1.4) => box(g, ...Q(x, y), w * u, h * u, q, fl, e, l), cap = (t, c) => T(t, ...Q(0, 43), { at: "c", c });
+    // the bowl under its head, cut open: k 0 the flat ring, 1 the folded one with its gap (no drop yet: that evening it looks dry)
+    const bowl = (x, k, c) => { R(x - 27, -38, 54, 15, metal, C.ink); R(x - 45, -34, 18, 7, metal, C.muted); R(x + 27, -34, 18, 7, metal, C.muted); const d = k * 5; g.save(); g.translate(...Q(x - 25, -17)); g.rotate(d * 0.02); const b = (a) => a.map(([m, n]) => [m * u, n * u]); poly(g, b([[3, 5], [47, 5], [47, 26], [38, 36], [12, 36], [3, 26]]), alpha(C.fuel, 0.4)); line(g, b([[0, 0], [0, 27], [11, 39], [39, 39], [50, 27], [50, 0]]), C.ink, 3); g.restore(); R(x - 28, -22.5, 9, 4.6, c, C.bg, 1, 1); if (k) { poly(g, [Q(x + 17, -22), Q(x + 26, -22), Q(x + 21, -17.5), Q(x + 27, -15.5), Q(x + 18, -15.5)], c, C.bg, 1); } else R(x + 19, -22.5, 9, 4.6, c, C.bg, 1, 1); };
+    const win = fade.bind(0, g, min(1, seg(p, ST[now] - 0.001, ST[now] + 0.02) + (now ? 0 : 1)));
+    win(() => {
+      if (!now) { bowl(0, 0, C.accent); T("الحشية", ...Q(-24, -20), { at: "l", d: 22 * u, lead: true }); T("الكأس", ...Q(25, 4), { at: "r", d: 14 * u, lead: true }); }
+      if (now === 1) { for (const i of [-1, 0, 1]) { for (const a of i ? [-9, 0, 9] : []) { disc(g, ...Q(i * 44 + a, -14 - (a ? 0 : 5)), 7.5 * u, null, i < 0 ? C.struct : C.muted, 3.5 * u); } if (!i) { g.save(); g.setLineDash([4, 4]); disc(g, ...Q(0, -15), 11 * u, null, C.power, 2); g.restore(); } R(i * 44 - 20, -8, 40, 26, metal, C.ink, 3); } R(-72, 18, 144, 5, C.muted); cap("لا حشية جديدة", C.power); }
+      if (now === 2) { doc(g, ...Q(-26, -48), 52 * u, 78 * u, C, { lines: 0 }); for (let i = 0; i < 6; i++) if (i !== 4) { line(g, [Q(-14, -39 + i * 12), Q(19, -39 + i * 12)], C.ink, 2); disc(g, ...Q(-20, -39 + i * 12), 1.8 * u, C.ink); } g.save(); g.setLineDash([4, 3]); R(-22, 4, 44, 10, alpha(C.power, 0.14), C.power, 2, 1.8); g.restore(); cap("سطر ناقص", C.power); }
+      if (now === 3) { bowl(-34, 1, C.power); T("حشية مثنية", ...Q(-34, 43), { at: "c", c: C.power }); fade(g, 0.3, () => person(g, ...Q(52, 32), 78 * u, C, { face: 1, walk: 1.2 })); if (p > 0.53) T("انصرف", ...Q(52, 43), { at: "c", c: C.power }); }
+      if (now === 4 || now === 5) { const k = 1.12 * u, L = 372 * k, q = sideAt("strainer_drain", 0, 0, L), [dx, dy] = Q(-10, 17); g.save(); g.beginPath(); g.rect(B[0] + 1, B[1] + 1, B[2] - 2, B[3] - 2); g.clip(); side(g, dx - q[0], dy - q[1], L, 0, C, { hi: { strainer_bowl: C.accent } }); const V = (a, b) => [dx + a * k, dy + b * k]; line(g, [[B[0], V(0, 21)[1]], [B[0] + B[2], V(0, 21)[1]]], C.line, 2); g.beginPath(); g.ellipse(...V(0, 20.5), 9 * k, 1.6 * k, 0, 0, PI2); g.fillStyle = C.fuel; g.fill(); const e = (p * 30) % 1; disc(g, ...V(0, lerp(1, 19, e * e)), 1.8 * k, C.fuel);
+        if (now === 4) { const c = mix(C.panel, C.ink, 0.72); for (const w of [[[42, 21], [31, 6], [44, 8]], [[34, 21], [33, 7], [44, 8], [37, -13]], [[37, -11], [24, -2], [8, 1]]]) line(g, w.map((v) => V(...v)), c, 5 * k); disc(g, ...V(31, -20), 6 * k, c); } g.restore(); T(now === 4 ? "قطرة" : "لم ينظر أحد", ...V(0, 14), { at: "l", d: 12 * k, c: now === 4 ? C.accent : C.power }); }
+      if (now === 6) { bowl(0, 0, C.hyd); T("حشية جديدة", ...Q(0, 43), { at: "c", c: C.hyd }); tick(g, ...Q(58, 4), 9 * z, C); }
+    });
+  },
+};
