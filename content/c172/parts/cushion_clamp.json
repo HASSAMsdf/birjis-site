@@ -1,0 +1,87 @@
+{
+ "id": "cushion_clamp",
+ "no": 608,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "مشبك مبطن للأسلاك",
+ "name_en": "Cushion clamp",
+ "function_ar": "طوق معدني مبطن بالمطاط يمسك حزمة الأسلاك إلى الهيكل فلا تتحرك ولا تحتك.",
+ "function_en": "A metal loop lined with rubber that holds a wire bundle to the structure so that it neither moves nor rubs.",
+ "description_ar": "المشبك المبطن (Cushion clamp, ATA 24) شريط معدني ملفوف على حزمة الأسلاك، بينه وبينها وسادة من المطاط. المعدن يعطي القوة، والمطاط يمنع حافته من أن تقطع العازل. يلتقي طرفا الشريط عند برغي واحد يثبتهما على الهيكل، وقد توضع تحتهما قطعة تباعد تبقي الحزمة بعيدة عن الصفيحة. المشبك الصحيح يمسك ولا يعصر: يطلب AC 43.13 ألا تنزلق الحزمة فيه إذا شُدت برفق على طولها، وألا يضغط الأسلاك في الوقت نفسه. ويُركب بحيث يحمل البرغي من فوق، فإذا ارتخى بقيت الحزمة معلقة ولم تسقط على ما تحتها. ومن غير المشابك تهتز الحزمة مع المحرك، فيبرى كل سلك جاره وحافة الجدار. مثال من الورشة: قاطع يفتح مرة كل أسبوع بلا سبب ظاهر. يتتبع الفني الحزمة فيجد مشبكاً تصلب مطاطه وتفتت، فصار الشريط المعدني نفسه يحك العازل حتى وصل إلى النحاس.",
+ "description_en": "The cushion clamp (ATA 24) is a metal strap wrapped round a wire bundle, with a rubber cushion between the two. The metal gives the strength, and the rubber keeps its edge from cutting the insulation. The two ends of the strap meet at one screw that holds them to the structure, and a spacer may be put under them to keep the bundle away from the sheet. The right clamp holds and does not squeeze: AC 43.13 asks that the bundle does not slide in it when it is pulled gently along its length, and at the same time that it does not pinch the wires. It is fitted so that the screw carries from above: if it loosens, the bundle stays hung and does not fall on what is below. Without clamps the bundle shakes with the engine, and each wire wears its neighbour and the edge of the wall. Example from the workshop: a breaker opens once a week with no visible cause. The mechanic follows the bundle and finds a clamp whose rubber had hardened and crumbled, so the metal strap itself was rubbing the insulation until it reached the copper.",
+ "location_ar": "على الجدار الناري من جهة المحرك، على فرع حزمة الأسلاك الذي يدخل جانب وحدة توزيع الطاقة.",
+ "location_en": "On the firewall, on the engine side, on the branch of the wire bundle that enters the side of the power distribution module.",
+ "mesh_nodes": [
+  "cushion_clamp"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.12,
+  -0.03,
+  0.04
+ ],
+ "inspection_ar": [
+  "شد الحزمة برفق على طولها: لا تنزلق في المشبك، ولا يظهر على العازل أثر ضغط.",
+  "انظر إلى المطاط: لا تصلب ولا تشقق ولا انتفاخ من زيت، ولا يخرج من تحت الشريط.",
+  "تأكد أن السلك لم ينحصر بين طرفي الشريط تحت البرغي.",
+  "تأكد أن المشبك لا يدور على برغيه، وأن الحزمة معلقة تحت نقطة التثبيت لا فوقها.",
+  "انظر إلى الحزمة بين كل مشبكين: لا ترتخي حتى تلمس صفيحة أو أنبوباً أو قطعة ساخنة."
+ ],
+ "inspection_en": [
+  "Pull the bundle gently along its length: it does not slide in the clamp, and there is no mark of pressure on the insulation.",
+  "Look at the rubber: not hard, not cracked, not swollen from oil, and not coming out from under the strap.",
+  "Make sure that no wire is caught between the two ends of the strap under the screw.",
+  "Make sure that the clamp does not turn on its screw, and that the bundle hangs below the fixing point and not above it.",
+  "Look at the bundle between each two clamps: it does not sag until it touches a sheet, a pipe or a hot part."
+ ],
+ "pilot_notes_ar": [
+  "إذا رأيت في فحص ما قبل الطيران سلكاً متدلياً أو مشبكاً مفتوحاً تحت غطاء المحرك، فلا تطر قبل أن يراه فني.",
+  "قاطع يفتح بلا سبب ظاهر أكثر من مرة: اطلب تتبع السلك، ولا تطلب تبديل القاطع فقط."
+ ],
+ "pilot_notes_en": [
+  "If you see on the preflight a hanging wire or an open clamp under the cowling, do not fly before a mechanic sees it.",
+  "A breaker that opens more than once with no visible cause: ask for the wire to be followed, and not only for the breaker to be changed."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "wire_harness",
+  "wire_grommet",
+  "firewall",
+  "wire_splice"
+ ],
+ "lessons": [
+  "E092",
+  "E099",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-81 to 9-83 (Figures 9-135 to 9-138)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-146 and 11-147 (p. 11-57) and Figures 11-11 to 11-13 (pp. 11-58 and 11-59)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان هذا المشبك وعدد المشابك على حزمة الجدار الناري ووجود قطعة التباعد تحته.",
+   "reason": "لا صفحة من دليل الطائرة تبين تثبيت أسلاكها. كتاب هيكل الطائرة وAC 43.13 يصفان المشبك المبطن وسيلة معتادة في الطائرات كلها. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

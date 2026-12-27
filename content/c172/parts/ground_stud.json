@@ -1,0 +1,93 @@
+{
+ "id": "ground_stud",
+ "no": 603,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "مسمار التأريض",
+ "name_en": "Ground stud",
+ "function_ar": "مسمار مثبت في هيكل الطائرة تعود إليه أسلاك الأجهزة، فيصير الهيكل نفسه طريق رجوع التيار.",
+ "function_en": "A stud fixed in the airframe to which the wires of the units return, so that the airframe itself is the way back for the current.",
+ "description_ar": "مسمار التأريض (Ground stud, ATA 24) نصف كل دائرة في الطائرة. الجهاز لا يعمل بسلك واحد: التيار يجب أن يعود إلى البطارية. وبدل سلك ثانٍ لكل جهاز يعود التيار في معدن الهيكل، ومسامير التأريض هي الأبواب التي يدخل منها. لذلك يُزال الدهان حول المسمار حتى يلمس المعدن المعدن، ثم توضع الأطراف وتُشد الصامولة وتحتها حلقة نابضة. ومخطط الدليل يرسم القطب السالب للبطارية موصولاً بالأرضي. وتطلب مراجع الصيانة ألا تشترك دائرتان مهمتان في مسمار واحد إذا كان ضياعه يعطلهما معاً. والتأريض السيئ يخدع الفاحص: سلك التغذية فيه جهد سليم، والجهاز لا يعمل أو يعمل ضعيفاً. القطعة المعروضة مسمار في الجدار الناري قرب البطارية. مثال من الورشة: مؤشران يتحركان معاً كلما شُغلت المضخة. الجهازان سليمان، لكن أرضيهما على مسمار واحد رخو وتحته تآكل، فيرتفع جهده مع كل حمل جديد.",
+ "description_en": "The ground stud (ATA 24) is one half of every circuit in the airplane. A unit does not work with one wire: the current must return to the battery. Instead of a second wire for each unit the current returns through the metal of the airframe, and the ground studs are the doors by which it goes in. That is why the paint is removed round the stud, so that metal touches metal, and then the lugs are put on and the nut is tightened over a spring washer. The diagram in the manual draws the negative terminal of the battery connected to ground. Maintenance references ask that two important circuits do not share one stud if its loss would stop both. A bad ground misleads the one who checks: the supply wire has a good voltage, and the unit does not work or works weakly. The part shown is a stud in the firewall near the battery. Example from the workshop: two indicators move together every time the pump is switched on. Both units are good, but their grounds are on one loose stud with corrosion under it, so its voltage rises with every new load.",
+ "location_ar": "في الرسم على الجدار الناري من جهة المحرك، إلى الداخل من صندوق البطارية، وعليه طرف الكابل السالب وسلكان رفيعان.",
+ "location_en": "In the drawing on the engine side of the firewall, inboard of the battery box, with the end of the negative cable and two thin wires on it.",
+ "mesh_nodes": [
+  "ground_stud"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.14,
+  0,
+  0.03
+ ],
+ "inspection_ar": [
+  "الصامولة ثابتة والأطراف لا تدور باليد: الاهتزاز أول ما يرخي التأريض.",
+  "المعدن حول المسمار نظيف ولامع تحت الأطراف، بلا دهان ولا مسحوق أبيض.",
+  "قِس هبوط الجهد بين الطرف والهيكل والدائرة تعمل: قراءة تزيد مع الحمل تعني وصلة سيئة.",
+  "لا تضف طرفاً جديداً إلى مسمار قائم قبل أن تعرف ما عليه.",
+  "بعد التنظيف احمِ الوصلة بما يحدده دليل الصيانة حتى لا يعود التآكل."
+ ],
+ "inspection_en": [
+  "The nut is tight and the lugs do not turn by hand: vibration is the first thing that loosens a ground.",
+  "The metal round the stud is clean and bright under the lugs, with no paint and no white powder.",
+  "Measure the voltage drop between the lug and the airframe with the circuit working: a reading that grows with the load means a bad joint.",
+  "Do not add a new lug to an existing stud before you know what is on it.",
+  "After cleaning protect the joint with what the maintenance manual names, so that corrosion does not come back."
+ ],
+ "pilot_notes_ar": [
+  "مؤشران يهتزان معاً عند تشغيل مصباح أو مضخة: اكتب ما شغلته لحظتها، فهذا وصف تأريض ضعيف.",
+  "قراءة وقود أو حرارة تتغير مع مفتاح كهربائي ليست حقيقية بالضرورة. ثق بحسابك للوقود حتى يُفحص العطل."
+ ],
+ "pilot_notes_en": [
+  "Two indicators that jump together when a light or a pump is switched on: write down what you switched on at that moment, for this describes a weak ground.",
+  "A fuel or temperature reading that changes with an electrical switch is not necessarily true. Trust your own fuel calculation until the fault is checked."
+ ],
+ "related": [
+  "firewall",
+  "battery_cable",
+  "battery_terminal",
+  "terminal_lug",
+  "bonding_jumper",
+  "wire_harness"
+ ],
+ "lessons": [
+  "E140",
+  "E091",
+  "E129",
+  "E161"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-45 (Figure 7-7, sheet 1)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-86, 9-87 (Figure 9-146) and 9-95"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-185 to 11-188, pp. 11-71 to 11-73"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع مسمار التأريض على الجدار الناري وما يصل إليه.",
+   "reason": "مخطط الدليل يرسم رمز الأرضي ولا يحدد موضعه على الهيكل. الشكل من وصف كتاب هيكل الطائرة لكل الطائرات، والموضع والأسلاك من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

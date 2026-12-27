@@ -1,0 +1,93 @@
+{
+ "id": "battery_cable",
+ "no": 599,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "كابل البطارية",
+ "name_en": "Battery cable",
+ "function_ar": "كابلان غليظان يحملان تيار البطارية: الموجب إلى وحدة توزيع الطاقة، والسالب إلى هيكل الطائرة.",
+ "function_en": "Two heavy cables that carry the battery's current: the positive one to the power distribution module, the negative one to the airframe.",
+ "description_ar": "كابل البطارية (Battery cable, ATA 24) من أغلظ أسلاك الطائرة، لأن تيار بادئ التشغيل كله يمر فيه. الكابل الموجب يصل القطب الموجب بمرحّل البطارية داخل وحدة توزيع الطاقة. والكابل السالب يصل القطب السالب بهيكل الطائرة، فيصير الهيكل المعدني نفسه طريق عودة التيار من كل جهاز. الغلظ هنا لغرض واحد: كلما كبر مقطع السلك وقصر طوله قلّت مقاومته، فقلّ ما يضيع من الجهد وهو قليل أصلاً في صباح بارد. وفي كل طرف حلقة معدنية مكبوسة على السلك تجلس على مسمارها، وفوق الكبس كم يعزله ويسنده. وللكابل عدو واحد هو الاحتكاك: إذا انكشف نحاس الكابل الموجب ولامس صفيحة ساخنة أو حادة صار قصراً لا يحدّه إلا ما تعطيه البطارية. القطعة المعروضة الكابلان مع أطرافهما. مثال من الورشة: بطارية جديدة وبادئ سليم والدوران بطيء. يقيس الفني هبوط الجهد على الكابل السالب أثناء التشغيل، فيجد الكبس متآكلاً تحت الكم.",
+ "description_en": "The battery cable (ATA 24) is one of the thickest wires in the airplane, because the whole current of the starter passes through it. The positive cable joins the positive terminal to the battery relay in the power distribution module. The negative cable joins the negative terminal to the airframe, so the metal airframe itself becomes the way back for the current of every unit. The thickness has one purpose: the larger the section of a wire and the shorter it is, the smaller its resistance, so less is lost from a voltage that is already low on a cold morning. At each end a metal ring pressed on the wire sits on its stud, and over the crimp a sleeve insulates and supports it. The cable has one enemy, chafing: if the copper of the positive cable is bared and touches a hot or sharp sheet, it makes a short that is limited only by what the battery can give. The part shown is the two cables with their ends. Example from the workshop: a new battery, a good starter and slow turning. The mechanic measures the voltage drop along the negative cable during the start and finds the crimp corroded under the sleeve.",
+ "location_ar": "على وجه الجدار الناري من جهة المحرك: الموجب ينزل من البطارية إلى وحدة توزيع الطاقة تحتها، والسالب يلتف إلى مسمار التأريض في الجدار.",
+ "location_en": "On the engine side of the firewall: the positive one goes down from the battery to the power distribution module below it, and the negative one goes round to the ground stud in the wall.",
+ "mesh_nodes": [
+  "battery_cable"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.22,
+  0.04,
+  0
+ ],
+ "inspection_ar": [
+  "تتبع الكابلين باليد والنظر على طولهما: عازل مقشر أو لامع من الاحتكاك أو قاسٍ من الحرارة.",
+  "انظر إلى الكبس في كل طرف: خيوط مقطوعة أو مسحوق أخضر يخرج من تحت الكم.",
+  "تأكد أن الكابل لا يلمس حافة صفيحة ولا أنبوب عادم ولا خرطوم وقود، وأن مشابكه ثابتة.",
+  "عند بطء الدوران قِس هبوط الجهد على كل كابل أثناء التشغيل قبل أن تبدل البطارية أو البادئ.",
+  "لا تصلح الكابل الغليظ بوصلة: وصل الأسلاك الغليظة يحتاج بيانات معتمدة، والمعتاد تبديل الكابل."
+ ],
+ "inspection_en": [
+  "Follow both cables by hand and eye along their length: insulation that is peeled, shiny from chafing or hard from heat.",
+  "Look at the crimp at each end: broken strands or green powder coming out from under the sleeve.",
+  "Make sure that the cable does not touch the edge of a sheet, an exhaust pipe or a fuel hose, and that its clamps are firm.",
+  "When the turning is slow measure the voltage drop along each cable during the start before you change the battery or the starter.",
+  "Do not repair the thick cable with a splice: splicing large wires needs approved data, and the usual way is to change the cable."
+ ],
+ "pilot_notes_ar": [
+  "رائحة عازل محترق مع التشغيل: أوقف المحاولة وأطفئ المفتاح الرئيسي، ولا تجرب مرة أخرى قبل الفحص.",
+  "المفتاح الرئيسي يقطع المرحّل فقط. الكابل من البطارية إلى المرحّل يبقى حياً دائماً ما دامت البطارية موصولة."
+ ],
+ "pilot_notes_en": [
+  "A smell of burnt insulation at start: stop the attempt and turn the master switch off, and do not try again before a check.",
+  "The master switch only opens the relay. The cable from the battery to the relay stays live as long as the battery is connected."
+ ],
+ "related": [
+  "battery",
+  "battery_terminal",
+  "battery_relay",
+  "ground_stud",
+  "power_distribution_jbox",
+  "starter_motor"
+ ],
+ "lessons": [
+  "E091",
+  "E129",
+  "E088",
+  "P023"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43 and p. 7-45 (Figure 7-7, sheet 1)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-27, 9-78, 9-79 and 9-90"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-22 (p. 11-10), 11-167 (p. 11-65) and 11-186 (p. 11-71)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار الكابلين وطولهما ونقطة تثبيت السالب على الهيكل.",
+   "reason": "مخطط الدليل يبين إلى أين يصل كل كابل ولا يبين مساره. المسار ونقطة التأريض من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

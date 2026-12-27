@@ -1,0 +1,94 @@
+{
+ "id": "elt_tray",
+ "no": 618,
+ "section": 1,
+ "group": "NN",
+ "ata": "25",
+ "name_ar": "حامل جهاز تحديد الطوارئ",
+ "name_en": "ELT mounting tray",
+ "function_ar": "حامل معدني مثبت في الهيكل يمسك جهاز الطوارئ في اتجاهه الصحيح، ويتركه بسرعة عند الحاجة.",
+ "function_en": "A metal carrier fixed to the structure that holds the emergency transmitter in its right direction and lets it go quickly when needed.",
+ "description_ar": "حامل جهاز تحديد الطوارئ (ELT mounting tray, ATA 25) له عملان يبدوان متضادين. في الحادث يجب أن يبقى الجهاز ملتصقاً بالهيكل، فلو تحرك في مكانه لما وصلت الصدمة إلى مفتاحه كما هي، ولانقطع كابل الهوائي. وبعد الحادث يجب أن يخرج بلا أدوات، لأن كثيراً من هذه الأجهزة تُؤخذ باليد مع هوائي صغير إلى مكان مكشوف. لذلك هو لوح معدني مثني الحواف مثبت ببراغٍ في هيكل قوي، له مصد يمنع الجهاز من الانزلاق إلى الأمام، وعليه شريطان بمشبكين سريعين. ويحدد الحامل الاتجاه أيضاً: الجهاز مع طول الطائرة ولوحة مفاتيحه إلى الأمام. وللوصول إليه تُفك المثبتات الدوارة في الحاجز الخلفي للمقصورة. القطعة المعروضة الحامل بلا الجهاز. مثال من الفحص الدوري: الجهاز يعمل والبطارية جديدة، لكن أحد الشريطين مرتخٍ ويتحرك الجهاز بين الأصابع. يُشد الشريط قبل التوقيع، فالجهاز الذي يطير من حامله لا ينقذ أحداً.",
+ "description_en": "The mounting tray of the emergency locator transmitter (ELT mounting tray, ATA 25) has two jobs that seem opposed. In an accident the unit must stay fast to the structure: if it moved in its place the impact would not reach its switch as it is, and the antenna cable would break. After the accident it must come out without tools, because many of these units are carried by hand with a small antenna to an open place. So it is a metal plate with bent edges, fixed by screws to a strong part of the structure, with a stop that keeps the unit from sliding forward, and on it are two straps with quick latches. The tray also sets the direction: the unit lies along the airplane with its control panel to the front. To reach it the turn fasteners of the rear partition of the cabin are undone. The part shown is the tray without the unit. Example from the periodic inspection: the unit works and the battery is new, but one of the two straps is loose and the unit moves between the fingers. The strap is tightened before signing, because a unit that flies out of its tray saves nobody.",
+ "location_ar": "في مخروط الذيل خلف الحاجز الخلفي للمقصورة، تحت جهاز الطوارئ مباشرة.",
+ "location_en": "In the tailcone behind the rear partition of the cabin, directly under the emergency transmitter.",
+ "mesh_nodes": [
+  "elt_tray"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.14,
+  0
+ ],
+ "inspection_ar": [
+  "حاول أن تحرك الجهاز بيدك في كل اتجاه: لا حركة بينه وبين الحامل، ولا بين الحامل والهيكل.",
+  "افتح المشبكين وأغلقهما: يعملان باليد، ولا يفتحان وحدهما بشد الشريط.",
+  "انظر إلى ثني الحواف وحول البراغي: لا شق ولا تآكل.",
+  "تأكد أن كابل الهوائي وسلك التحكم البعيد لهما مسافة رخوة ولا يمران تحت الجهاز.",
+  "بعد إعادة الجهاز تأكد أن اتجاهه صحيح، وأعد حاجز المقصورة بكل مثبتاته."
+ ],
+ "inspection_en": [
+  "Try to move the unit by hand in every direction: no movement between it and the tray, nor between the tray and the structure.",
+  "Open and close the two latches: they work by hand, and they do not open by themselves when the strap is pulled.",
+  "Look at the bends of the edges and round the screws: no crack and no corrosion.",
+  "Make sure that the antenna cable and the remote switch wire have some slack and do not pass under the unit.",
+  "After the unit is put back make sure that its direction is right, and refit the cabin partition with all its fasteners."
+ ],
+ "pilot_notes_ar": [
+  "اعرف قبل أول رحلة أين الجهاز وكيف يُفتح الحاجز الخلفي أمامه.",
+  "بعد هبوط اضطراري لا تستعجل إخراج الجهاز: إن كان يبث وهوائيه سليم فمكانه الأفضل هو الطائرة.",
+  "لا تضع أمتعة تضغط على الحاجز الخلفي للمقصورة."
+ ],
+ "pilot_notes_en": [
+  "Know before your first flight where the unit is and how the rear partition in front of it is opened.",
+  "After a forced landing do not hurry to take the unit out: if it transmits and its antenna is good, its best place is the airplane.",
+  "Do not put baggage that presses on the rear partition of the cabin."
+ ],
+ "related": [
+  "elt",
+  "elt_g_switch",
+  "elt_battery",
+  "elt_antenna",
+  "tailcone_bulkhead",
+  "baggage_aft_wall"
+ ],
+ "lessons": [
+  "E097",
+  "E016",
+  "P098"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 9, Supplement 1, pp. S1-4 and S1-9; Section 7, p. 7-71"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-64 and 11-65 (Figure 11-150)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الحامل وعدد الشرائط ونوع مشابكها وموضع براغيه.",
+   "reason": "الملحق يقول إن الجهاز مثبت خلف الحاجز ولا يصف حامله. الشكل من المعتاد في هذه الأجهزة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الجهة: الجهاز وحامله على خط الوسط في المجسم.",
+   "reason": "الملحق يقول إن الجهاز على الجانب الأيمن من مخروط الذيل. مكان الجهاز على المجسم قديم ولم يُغيّر هنا، فاتبعه الحامل. يُصحح الاثنان معاً."
+  }
+ ]
+}

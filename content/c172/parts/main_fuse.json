@@ -1,0 +1,98 @@
+{
+ "id": "main_fuse",
+ "no": 604,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "فاصمة صندوق التوزيع",
+ "name_en": "Junction box fuse",
+ "function_ar": "شريط معدني رفيع في غلاف يذوب إذا زاد التيار، فيقطع الدائرة قبل أن يحترق السلك.",
+ "function_en": "A thin metal strip in a housing that melts when the current is too high and opens the circuit before the wire burns.",
+ "description_ar": "فاصمة صندوق التوزيع (Junction box fuse, ATA 24) أضعف نقطة في الدائرة عن قصد. كل تيار الدائرة يمر في شريط من معدن ينصهر بحرارة قليلة. إذا زاد التيار على ما تحمله الفاصمة ذاب الشريط وانقطعت الدائرة، وبقي السلك سليماً. والفرق عن القاطع أن الفاصمة تعمل مرة واحدة ثم تُستبدل، ولا يصل إليها الطيار في الجو. فهي للدوائر التي يجب أن تبقى محمية داخل وحدة توزيع الطاقة أمام الجدار الناري. ودليل الطائرة الأقدم يذكر في الوحدة فاصمات بشفرتين من نوع السيارات ومعها فاصمات احتياطية، وفاصمة زجاجية واحدة للساعة. أما الطائرة ذات الشاشات فتحمي تغذية نواقلها ثلاثة قواطع في الوحدة، ويذكر دليلها فاصمة سريعة من نوع السيارات عند البطارية الاحتياطية. وهناك نوعان: سريع يحمي الأجهزة الحساسة، وبطيء يتحمل قفزة التيار القصيرة عند بدء الحمل. القطعة المعروضة فاصمة بشفرتين، وترى الشريط الرفيع بينهما. مثال من الورشة: جهاز لا يعمل والفاصمة ذائبة. وضع أحدهم فاصمة أكبر فعمل الجهاز أسبوعاً، ثم وُجد عازل السلك محترقاً، لأن الفاصمة الكبيرة لم تعد أضعف نقطة.",
+ "description_en": "The junction box fuse (ATA 24) is the weakest point of the circuit on purpose. The whole current of the circuit passes through a strip of metal that melts at a low temperature. When the current is more than the fuse can carry, the strip melts, the circuit is opened and the wire stays good. The difference from a breaker is that a fuse works once and is then replaced, and the pilot cannot reach it in the air. So it is for circuits that must stay protected in the power distribution module in front of the firewall. The older manual of the airplane mentions in the module fuses with two blades, of the automobile kind, with spare fuses, and one glass fuse for the clock. In the airplane with displays three breakers in the module protect the supply of its buses, and its manual mentions a fast fuse of the automobile kind at the standby battery. There are two kinds: a fast one that protects sensitive units, and a slow one that bears the short jump of current when a load starts. The part shown is a fuse with two blades, and you see the thin strip between them. Example from the workshop: a unit does not work and its fuse has melted. Someone fitted a larger fuse and the unit worked for a week; then the wire's insulation was found burnt, because the larger fuse was no longer the weakest point.",
+ "location_ar": "داخل وحدة توزيع الطاقة على الجانب الأيسر من الجدار الناري من جهة المحرك. المعروضة في آخر صف الفاصمات من الجهة الداخلية.",
+ "location_en": "Inside the power distribution module on the left side of the firewall, on the engine side. The one shown is at the inboard end of the row of fuses.",
+ "mesh_nodes": [
+  "main_fuse"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.12,
+  0.03,
+  0.02
+ ],
+ "inspection_ar": [
+  "الفاصمة الجديدة من النوع والمقدار المكتوبين في دليل الصيانة فقط، لا أكبر منهما.",
+  "ابحث عن سبب احتراقها قبل تركيب الجديدة: قصر في السلك أو جهاز تالف.",
+  "الشفرتان نظيفتان والماسك محكم: لون داكن أو تآكل يعني وصلة رخوة تسخن.",
+  "إذا استعملت فاصمة احتياطية فضع بدلاً منها قبل الرحلة التالية."
+ ],
+ "inspection_en": [
+  "The new fuse is only of the type and rating written in the maintenance manual, never larger.",
+  "Find out why it melted before you fit the new one: a short in the wire or a bad unit.",
+  "The two blades are clean and the holder grips: a dark colour or corrosion means a loose joint that gets hot.",
+  "If you use a spare fuse, put another in its place before the next flight."
+ ],
+ "pilot_notes_ar": [
+  "جهاز لا يعمل وقاطعه في مكانه: قد تكون فاصمته أمام الجدار الناري. لا يمكنك إصلاحها في الجو، فتعامل مع الجهاز كأنه مفقود.",
+  "لا تقبل من أحد أن يبدل الفاصمة بأكبر منها حتى تكمل الرحلة."
+ ],
+ "pilot_notes_en": [
+  "A unit does not work and its breaker is in: its fuse in front of the firewall may have melted. You cannot repair it in the air, so treat the unit as lost.",
+  "Do not accept that anyone fits a larger fuse so that you can finish the trip."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "circuit_breaker",
+  "terminal_block",
+  "breaker_bimetal",
+  "bus_bar"
+ ],
+ "lessons": [
+  "E092",
+  "E132",
+  "E140",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-35"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-45 (Figure 7-7, sheet 1) and p. 7-52"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-98 and 9-99 (Figure 9-172)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, pp. 12-28 and 12-29"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-99, p. 11-47"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الدائرة التي تحميها الفاصمة المعروضة وموضعها في الصف.",
+   "reason": "الدليل الأقدم يذكر الفاصمات داخل الوحدة، ودليل الطائرة بالشاشات يذكر ثلاثة قواطع للنواقل في الوحدة ويرسم فيها فاصمة واحدة على سلك مكتوب عليه أنه احتياطي غير مستعمل. صف الفاصمات في المجسم إذن أقرب إلى الطائرة الأقدم، وتوزيعها على الدوائر وترتيبها من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

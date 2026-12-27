@@ -1,0 +1,86 @@
+{
+ "id": "display_softkey",
+ "no": 614,
+ "section": 1,
+ "group": "NN",
+ "ata": "31",
+ "name_ar": "زر أسفل الشاشة",
+ "name_en": "Display softkey",
+ "function_ar": "زر على الحافة السفلى للشاشة تتغير وظيفته، وتكتبها الشاشة فوقه في كل صفحة.",
+ "function_en": "A key on the lower edge of the display whose job changes, and the screen writes it above the key on each page.",
+ "description_ar": "زر أسفل الشاشة (Display softkey, ATA 31) واحد من صف على الحافة السفلى. لا كلمة مطبوعة عليه، بل سهم صغير يشير إلى الشاشة فوقه. الكلمة التي تظهر هناك هي وظيفته الآن، وإذا تغيرت الصفحة تغيرت. بهذا يكفي صف واحد لعشرات الوظائف، أما الأزرار التي لها وظيفة ثابتة فتقع في أماكن أخرى من الإطار. وإذا لم تظهر فوق الزر كلمة فلا عمل له في هذه الصفحة. وفي الداخل يقول دليل الطائرة إن هذه الأزرار من نوع الغشاء: تحت الغطاء قبة مرنة تنضغط فتصل نصفي تلامس على اللوحة تحتها، ثم تعود وتعطي إصبعك النقرة. القطعة المعروضة زر واحد من شاشة الطيران، ترى فيه الغطاء والإطار والقبة وقطعة الدارة. مثال من المقصورة: ضغط الطالب الزر الذي حفظ مكانه فلم يحدث ما توقعه. كان في صفحة فرعية والكلمة فوق الزر قد تغيرت. قال له المدرب: اقرأ ثم اضغط.",
+ "description_en": "The display softkey (ATA 31) is one of a row on the lower edge. No word is printed on it, only a small arrow that points to the screen above it. The word that shows there is its job now, and when the page changes it changes too. In this way one row is enough for dozens of jobs, while the keys that have a fixed job are at other places of the frame. If no word shows above the key, it does nothing on this page. Inside, the airplane's manual says that these keys are of the membrane type: under the cap a flexible dome is pressed, joins the two halves of a contact on the board below it, then springs back and gives your finger the click. The part shown is one key of the primary flight display, in which you see the cap, the collar, the dome and the piece of circuit. Example from the cabin: the student pressed the key whose place he had learned by heart, and what he expected did not happen. He was on a sub-page and the word above the key had changed. The instructor told him: read, then press.",
+ "location_ar": "على الحافة السفلى لإطار شاشة الطيران الرئيسية. المعروض هو الزر السادس من اليسار.",
+ "location_en": "On the lower edge of the frame of the primary flight display. The one shown is the sixth key from the left.",
+ "mesh_nodes": [
+  "display_softkey"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  -0.06,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط كل زر مرة: نقرة واضحة، واستجابة واحدة على الشاشة لكل ضغطة.",
+  "ابحث عن زر عالق إلى الداخل أو أخفض من جيرانه.",
+  "انظر إلى الغطاء: لا شق ولا سهم ممحو.",
+  "نظّف الحافة بقطعة قماش رطبة قليلاً، ولا ترش سائلاً على الأزرار مباشرة.",
+  "الزر المعطل لا يُفتح في الطائرة: يُسجل العطل وتذهب الشاشة إلى ورشة معتمدة."
+ ],
+ "inspection_en": [
+  "Press each key once: a clear click, and one response on the screen for each press.",
+  "Look for a key stuck in or lower than its neighbours.",
+  "Look at the cap: no crack, and no arrow worn away.",
+  "Clean the edge with a slightly damp cloth, and do not spray liquid on the keys directly.",
+  "A failed key is not opened in the airplane: the fault is recorded and the display goes to an approved shop."
+ ],
+ "pilot_notes_ar": [
+  "اقرأ الكلمة فوق الزر قبل كل ضغطة، ولا تعتمد على حفظ مكانه.",
+  "إذا ضعت في الصفحات فابحث عن الكلمة التي تعيدك خطوة إلى الخلف، وعينك ترجع إلى الأفق بين ضغطة وأخرى.",
+  "حين يظهر تحذير يتغير أحد هذه الأزرار ليؤكده. الضغط يسكت الصوت ولا يصلح السبب."
+ ],
+ "pilot_notes_en": [
+  "Read the word above the key before each press, and do not rely on having learned its place.",
+  "If you get lost in the pages look for the word that takes you one step back, and let your eyes return to the horizon between one press and the next.",
+  "When a warning appears one of these keys changes to acknowledge it. The press silences the sound and does not cure the cause."
+ ],
+ "related": [
+  "pfd_screen",
+  "mfd_screen",
+  "display_backlight",
+  "g1000_displays_gi275",
+  "display_card_slot"
+ ],
+ "lessons": [
+  "P030",
+  "P033",
+  "P036",
+  "E096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-13 and 7-15 (Figure 7-2) and p. 7-72; Section 3, p. 3-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تركيب الزر من الداخل: شكل القبة ونصفي التلامس وقطعة الدارة.",
+   "reason": "دليل الطائرة يقول إن المفاتيح على الإطار من نوع الغشاء فقط، والتفاصيل من الشكل المعتاد لهذا النوع. يؤكدها صانع الشاشات."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "terminal_lug",
+ "no": 601,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "طرف السلك المكبوس",
+ "name_en": "Crimped terminal lug",
+ "function_ar": "حلقة معدنية تُكبس على طرف السلك، فيثبت بها على مسمار ويمر التيار بلا مقاومة تُذكر.",
+ "function_en": "A metal ring pressed on the end of a wire, which holds it on a stud and passes the current with almost no resistance.",
+ "description_ar": "طرف السلك المكبوس (Crimped terminal lug, ATA 24) يحوّل خيوطاً رفيعة طرية إلى وصلة صلبة. له جزءان: لسان مستوٍ فيه ثقب يدخل على المسمار، وأسطوانة تدخل فيها الخيوط المعراة ثم تُضغط بأداة خاصة. ويمتد عازله الملون فوق عازل السلك نفسه ويمسكه، فلا ينكسر النحاس من الاهتزاز عند نهاية الكبس. يطلب كتاب هيكل الطائرة شرطين: ألا تكون الوصلة أضعف من السلك في الشد، وأن تكون مقاومتها مهملة أمام مقاومته. والكبس الصحيح بين غلطين: العميق يقطع بعض الخيوط، والضحل يتركها رخوة فيدخل التآكل بينها وترتفع مقاومتها. وعلى المسمار الواحد لا توضع أكثر من أربعة أطراف، أكبرها ثقباً في الأسفل وأصغرها في الأعلى، بلا حلقات بين الألسنة. مثال من الورشة: جهاز ينطفئ مع اهتزاز المحرك ويعود وحده. شدّ الفني السلك برفق فخرج من طرفه بيده: كانت أداة الكبس من مقاس غير مقاس السلك.",
+ "description_en": "The crimped terminal lug (ATA 24) turns thin soft strands into a solid joint. It has two pieces: a flat tongue with a hole that goes over the stud, and a barrel that takes the bared strands and is then pressed with a special tool. Its coloured insulation reaches over the wire's own insulation and grips it, so that the copper does not break from vibration at the end of the crimp. The airframe handbook sets two conditions: the joint must not be weaker than the wire in tension, and its resistance must be negligible next to that of the wire. A good crimp lies between two mistakes: too deep cuts some of the strands, too shallow leaves them loose, so corrosion gets between them and the resistance rises. No more than four lugs go on one stud, the one with the largest hole at the bottom and the smallest on top, with no washers between the tongues. Example from the workshop: a unit goes off with the engine's vibration and comes back by itself. The mechanic pulled the wire gently and it came out of its lug in his hand: the crimping tool was of a size that did not suit the wire.",
+ "location_ar": "في كل موضع ينتهي فيه سلك على مسمار. المعروض على أحد مسامير وحدة توزيع الطاقة على الجدار الناري.",
+ "location_en": "Wherever a wire ends on a stud. The one shown is on one of the studs of the power distribution module on the firewall.",
+ "mesh_nodes": [
+  "terminal_lug"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.12,
+  -0.05,
+  0
+ ],
+ "inspection_ar": [
+  "اشدد السلك برفق: الطرف السليم لا يتحرك عن سلكه ولا يدور على مسماره.",
+  "انظر إلى نهاية العازل الملون: لا خيوط ظاهرة ولا خيوط مقطوعة ولا لون بني من الحرارة.",
+  "تأكد أن الألسنة مستوية بعضها على بعض، ولا لسان مثني أو معكوف ليصل إلى المسمار.",
+  "اكبس بأداة مضبوطة من مقاس السلك والطرف معاً، لا بزردية عادية."
+ ],
+ "inspection_en": [
+  "Pull the wire gently: a good lug does not move from its wire and does not turn on its stud.",
+  "Look at the end of the coloured insulation: no strands showing, none cut and no brown colour from heat.",
+  "Make sure that the tongues lie flat one on the other, and that no tongue is bent to reach the stud.",
+  "Crimp with a calibrated tool that suits both the wire and the lug, not with ordinary pliers."
+ ],
+ "pilot_notes_ar": [
+  "جهاز ينطفئ ويعود مع الاهتزاز أو المطبات غالباً وصلة رخوة لا جهاز تالف. اكتب متى يحدث ذلك بالضبط، فهذا يختصر البحث.",
+  "لا تهز الأسلاك تحت اللوحة بيدك لتعيد جهازاً إلى العمل."
+ ],
+ "pilot_notes_en": [
+  "A unit that goes off and comes back with vibration or bumps is often a loose joint, not a bad unit. Write down exactly when it happens: it shortens the search.",
+  "Do not shake the wires under the panel with your hand to bring a unit back to work."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "terminal_block",
+  "wire_splice",
+  "ground_stud",
+  "battery_cable",
+  "wire_harness"
+ ],
+ "lessons": [
+  "E092",
+  "E129",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-90 and 9-91 (Figures 9-152 to 9-156)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-174 and 11-175 (pp. 11-67 and 11-68) and 11-178 (p. 11-69)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-44 and 7-45 (Figure 7-7, sheet 1)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع هذا الطرف على المسمار المعروض ونوعه ولون عازله.",
+   "reason": "الدليل يرسم وصلات على مسامير وحدة توزيع الطاقة ولا يصف أطرافها. الشكل من وصف كتاب هيكل الطائرة لكل الطائرات، والموضع من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

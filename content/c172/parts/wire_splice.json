@@ -1,0 +1,87 @@
+{
+ "id": "wire_splice",
+ "no": 605,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "وصلة سلك",
+ "name_en": "Wire splice",
+ "function_ar": "أنبوب معدني صغير داخل كم عازل، يُكبس على طرفي سلكين فيصيران سلكاً واحداً.",
+ "function_en": "A small metal tube in an insulating sleeve, pressed on the ends of two wires so that they become one.",
+ "description_ar": "وصلة السلك (Wire splice, ATA 24) تجمع طرفي سلكين في أنبوب معدني واحد يُكبس من الجهتين، وفوقه كم عازل يغطي المعدن. تُستعمل في إصلاح سلك مقطوع، وتُستعمل أيضاً حين يكون السلك أغلظ من أن يدخل في سن القابس، فيُوصل بسلك أرفع يناسب السن. والقطعة المعروضة من هذا النوع الثاني: سلك رفيع من جهة وسلك أغلظ من الجهة الأخرى، والكم شفاف حتى ترى موضعي الكبس. الوصلة حل مقبول، لكنها ليست الحل الأول. يطلب AC 43.13 أن يبقى عدد الوصلات أقل ما يمكن، وألا توضع حيث يشتد الاهتزاز، وأن تكون في مكان يصل إليه الفاحص. وإذا احتاجت أسلاك الحزمة إلى أكثر من وصلة وُزعت على طولها حتى لا تتجمع في عقدة غليظة. مثال من الورشة: مصباح يضيء وينطفئ مع الرطوبة. السلك المكشوف سليم، لكن وصلة قديمة كان كمها مشقوقاً، فدخلها الماء وتآكل النحاس داخل الأنبوب.",
+ "description_en": "The wire splice (ATA 24) joins the ends of two wires in one metal tube that is pressed from both sides, with an insulating sleeve over the metal. It is used to repair a cut wire, and also when a wire is too thick to go into the contact of a connector: it is then joined to a thinner wire that suits the contact. The part shown is of this second kind: a thin wire on one side and a thicker one on the other, and the sleeve is clear so that you see the two places of the crimp. A splice is an accepted solution, but it is not the first one. AC 43.13 asks that the number of splices stays as small as possible, that they are not placed where vibration is strong, and that they are where an inspector can reach them. If the wires of a bundle need more than one splice, these are spread along it so that they do not gather in a thick knot. Example from the workshop: a lamp that goes on and off with damp weather. The exposed wire is good, but the sleeve of an old splice was split, so water got in and the copper corroded inside the tube.",
+ "location_ar": "في أحد الأسلاك الخارجة من قابس وحدة توزيع الطاقة على الجدار الناري، من جهة المحرك، تحت القابس الأقرب إلى الوسط.",
+ "location_en": "In one of the wires that leave the connector of the power distribution module on the firewall, on the engine side, under the connector nearer the middle.",
+ "mesh_nodes": [
+  "wire_splice"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.12,
+  -0.06,
+  0.04
+ ],
+ "inspection_ar": [
+  "انظر إلى الكم: شق أو أوساخ أو رطوبة داخله تعني أن المعدن لم يعد محمياً.",
+  "شد السلك برفق من جهتي الوصلة: لا يجوز أن يتحرك أي من الطرفين داخل الأنبوب.",
+  "تأكد أن الوصلة لا تقع تحت مشبك ولا عند انحناء السلك ولا في مكان شديد الاهتزاز.",
+  "إذا وجدت في السلك نفسه أكثر من وصلة بين قابسين فالأصلح تبديل السلك لا إضافة وصلة أخرى.",
+  "استعمل وصلة بمقاس السلك وأداة الكبس المخصصة لها، ولا تلف السلكين وتغطهما بشريط لاصق."
+ ],
+ "inspection_en": [
+  "Look at the sleeve: a crack, dirt or moisture inside it means that the metal is no longer protected.",
+  "Pull the wire gently on both sides of the splice: neither end may move in the tube.",
+  "Make sure that the splice is not under a clamp, at a bend of the wire or where vibration is strong.",
+  "If you find more than one splice in the same wire between two connectors, it is better to change the wire than to add another splice.",
+  "Use a splice of the wire's size and the crimping tool made for it, and do not twist the two wires together under adhesive tape."
+ ],
+ "pilot_notes_ar": [
+  "العطل الذي يأتي مع المطر أو الاهتزاز ثم يختفي كثيراً ما يكون في وصلة أو قابس. اكتب متى ظهر وفي أي ظرف، فهذا يختصر البحث.",
+  "لا تقبل إصلاحاً مؤقتاً لسلك مقطوع من غير قيد في سجل الطائرة."
+ ],
+ "pilot_notes_en": [
+  "A fault that comes with rain or vibration and then goes away is often in a splice or a connector. Write down when it appeared and in what conditions: this shortens the search.",
+  "Do not accept a temporary repair of a cut wire without an entry in the airplane's records."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "terminal_lug",
+  "connector_pin",
+  "wire_harness",
+  "cushion_clamp"
+ ],
+ "lessons": [
+  "E092",
+  "E035",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-78, 9-79 and 9-91 (Figure 9-155)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-97 (p. 11-46), 11-167 (p. 11-65) and 11-178 (p. 11-69)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وجود وصلة في هذا الموضع، وأي الأسلاك فيها وصلة في هذه الطائرة.",
+   "reason": "لا يذكر دليل الطائرة وصلات أسلاكه. كتاب هيكل الطائرة وAC 43.13 يصفان الوصلة قطعة معتادة في أسلاك الطائرات كلها، فرُسمت واحدة مثالاً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

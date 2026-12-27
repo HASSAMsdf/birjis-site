@@ -1,0 +1,100 @@
+{
+ "id": "ignition_key",
+ "no": 612,
+ "section": 1,
+ "group": "NN",
+ "ata": "80",
+ "name_ar": "مفتاح التشغيل",
+ "name_en": "Ignition key",
+ "function_ar": "المفتاح المعدني الذي تدير به مفتاح المغنيطين وبادئ التشغيل، وتقفل به الباب الأيسر.",
+ "function_en": "The metal key with which you turn the magneto and starter switch and lock the left door.",
+ "description_ar": "مفتاح التشغيل (Ignition key, ATA 80) قطعة صغيرة في جيب الطيار، ومنها يبدأ الحذر من المروحة. يدخل في مفتاح المغنيطين على اللوحة، وتديره بين أوضاعه: {{fact:ignition.positions}}. وضع التشغيل بنابض، فإذا تركت المفتاح عاد وحده. والمهم أن تفهم ما يعنيه الإطفاء هنا: المغنيط يولّد شرارته بنفسه من غير بطارية، وإطفاؤه يعني وصل دائرته بالأرضي. فإذا انقطع سلك التأريض بقي المغنيط حياً والمفتاح في جيبك. لذلك لا يكون إخراج المفتاح دليلاً على أن المروحة آمنة، بل عادة تقلل الخطر وتُري غيرك أن الطائرة متروكة. والمفتاح نفسه يقفل الباب الأيسر من الخارج، وهو الباب الوحيد الذي له قفل بمفتاح. القطعة المعروضة في مكانها على وضع الإطفاء مع حلقتها. مثال من الساحة: أراد طالب أن يدير المروحة بيده ليبعد شفرتها عن قضيب السحب، وقال إن المفتاح معي. أوقفه المدرب: تُعامل المروحة دائماً كأنها حية.",
+ "description_en": "The ignition key (ATA 80) is a small part in the pilot's pocket, and care about the propeller starts from it. It goes into the magneto switch on the panel, and you turn it between its positions: {{fact:ignition.positions}}. The start position has a spring, so when you let go of the key it returns by itself. It is important to understand what off means here: a magneto makes its spark by itself without a battery, and turning it off means joining its circuit to ground. If the ground wire is broken the magneto stays live with the key in your pocket. So taking the key out is not proof that the propeller is safe: it is a habit that lowers the danger and shows others that the airplane has been left. The same key locks the left door from outside, the only door that has a key lock. The part shown is in its place at the off position, with its ring. Example from the ramp: a student wanted to turn the propeller by hand to move its blade away from the tow bar, and said that he had the key with him. The instructor stopped him: a propeller is always treated as if it were live.",
+ "location_ar": "في مفتاح المغنيطين على الجانب الأيسر من اللوحة أمام الطيار، تحت شاشة الطيران.",
+ "location_en": "In the magneto switch on the left side of the panel in front of the pilot, below the flight display.",
+ "mesh_nodes": [
+  "ignition_key"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  -0.07,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى أسنان المفتاح: اعوجاج أو شق عند العنق يعني أنه قد ينكسر داخل القفل.",
+  "أدر المفتاح على أوضاعه كلها: يستقر في كل وضع بوضوح، ويعود وحده من وضع التشغيل.",
+  "تأكد أن المفتاح لا يخرج إلا من وضع الإطفاء: خروجه من وضع آخر يعني تآكل المفتاح أو القفل.",
+  "لا تعلق به سلسلة ثقيلة: وزنها واهتزازها يوسعان القفل مع الوقت.",
+  "بعد أي عمل على المفتاح أو أسلاكه يُفحص التأريض كما يحدد دليل الصيانة، والمروحة خالية حولها."
+ ],
+ "inspection_en": [
+  "Look at the teeth of the key: a bend or a crack at the neck means that it may break inside the lock.",
+  "Turn the key through all its positions: it settles clearly in each one, and returns by itself from the start position.",
+  "Make sure that the key comes out only at the off position: if it comes out at another one, the key or the lock is worn.",
+  "Do not hang a heavy bunch on it: its weight and its shaking widen the lock with time.",
+  "After any work on the switch or its wires the grounding is checked as the maintenance manual sets, with the area round the propeller clear."
+ ],
+ "pilot_notes_ar": [
+  "قبل أن تقترب من المروحة انظر إلى مفتاح المغنيطين بعينك: على الإطفاء، والمفتاح خارجه.",
+  "إذا أمسكت بالمفتاح أثناء دوران البادئ فاتركه حالما يعمل المحرك، ثم تأكد أنه رجع عن وضع التشغيل.",
+  "بعد الرحلة خذ المفتاح معك واقفل به الباب الأيسر."
+ ],
+ "pilot_notes_en": [
+  "Before you come near the propeller look at the magneto switch with your own eyes: at off, with the key out.",
+  "If you hold the key while the starter turns, let go of it as soon as the engine runs, then make sure that it has left the start position.",
+  "After the flight take the key with you and lock the left door with it."
+ ],
+ "related": [
+  "ignition_switch",
+  "magnetos",
+  "starter_motor",
+  "door_lock_cylinder",
+  "control_lock"
+ ],
+ "lessons": [
+  "P022",
+  "P072",
+  "P075",
+  "E088"
+ ],
+ "facts_used": [
+  "ignition.positions"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-18 and 7-22"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-13, 7-14 (Figure 7-2), 7-26 and 7-27; Section 4, Preflight inspection and Securing airplane"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, pp. 4-8 and 4-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المفتاح يخرج من القفل في وضع الإطفاء فقط.",
+   "reason": "لا تقوله صفحة من الدليلين. هو المعتاد في هذه المفاتيح، ويُطابق مع الطائرة نفسها أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "في الطائرة مغنيطان ومفتاح دوّار يُدار بمفتاح معدني.",
+   "reason": "بعض الطائرات الأحدث فيها إشعال إلكتروني، وقد تختلف أوضاع مفتاحها وشكله. المرجع دليل الطائرة نفسها."
+  }
+ ]
+}

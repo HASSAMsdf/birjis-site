@@ -1,0 +1,99 @@
+{
+ "id": "battery_vent_tube",
+ "no": 600,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "أنبوب تهوية البطارية",
+ "name_en": "Battery vent tube",
+ "function_ar": "أنبوب يأخذ غاز البطارية وبخار حمضها من فوق الخلايا ويقوده إلى خارج الطائرة.",
+ "function_en": "A tube that takes the battery's gas and acid fumes from above the cells and leads them out of the airplane.",
+ "description_ar": "أنبوب تهوية البطارية (Battery vent tube, ATA 24) يحل مشكلة لا تُرى. عند الشحن تطلق بطارية الرصاص المفتوحة غازي الأكسجين والهيدروجين، ومعهما رذاذ من الحمض إذا زاد الشحن. الهيدروجين المحبوس مع الهواء خليط قابل للانفجار، وبخار الحمض يأكل معدن الهيكل. لذلك يُجمع ما يخرج من الخلايا في مجمّع واحد فوقها، ثم يقوده أنبوب إلى الخارج. ويطلب AC 43.13 ألا يكون في مسار الأنبوب انحناء يحبس السائل أو الماء، لأن قطرة متجمدة تسده كما تسده سدادة. القطعة المعروضة هي المخرج بين قطبي البطارية، وعليه أول الخرطوم بمشبكه، ونهايته مقطوعة في الرسم. وفي البطارية المغلقة يقل الغاز كثيراً، لكن صمام الأمان فيها قد ينفّس إذا زاد الشحن. مثال من الورشة: يجد الفني صدأ أبيض على رأس مسامير الجدار الناري تحت البطارية. البطارية سليمة، لكن الخرطوم منفصل عن مخرجه، فكان كل ما تطلقه الخلايا يقع على المعدن تحتها.",
+ "description_en": "The battery vent tube (ATA 24) solves a problem that nobody sees. While it is charged an open lead battery gives off oxygen and hydrogen, and with them a spray of acid if it is overcharged. Hydrogen trapped with air is an explosive mixture, and acid fumes eat the metal of the airframe. So what comes out of the cells is collected in one manifold above them, and a tube then leads it outside. AC 43.13 asks that the run of the tube has no bend that traps liquid or water, because a frozen drop closes it as a plug would. The part shown is the outlet between the two terminals of the battery, with the first length of the hose and its clip on it, and its end is drawn cut. In a sealed battery there is far less gas, but its safety valve may vent if it is overcharged. Example from the workshop: the mechanic finds white corrosion on the heads of the firewall's fasteners below the battery. The battery is good, but the hose has come off its outlet, so everything that the cells gave off fell on the metal below.",
+ "location_ar": "بين قطبي البطارية على الجانب الأيسر من الجدار الناري، ويخرج خرطومه أمام البطارية إلى الأسفل.",
+ "location_en": "Between the two terminals of the battery on the left side of the firewall, with its hose going out in front of the battery and down.",
+ "mesh_nodes": [
+  "battery_vent_tube"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.14,
+  0.06,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الخرطوم على مخرجه ومشبكه في مكانه، ولا شق في طرفه.",
+  "تتبع المسار حتى آخره: لا التواء ولا نقطة منخفضة تجمع السائل.",
+  "تأكد أن فتحة الخروج إلى خارج الطائرة سالكة، فقد يسدها طين أو حشرة.",
+  "ابحث تحت البطارية وحول المخرج عن دهان متقشر أو مسحوق أبيض: هذا أثر الحمض.",
+  "نظف أثر الحمض وعادله بالمادة التي يحددها دليل الصيانة، ولا تكتفِ بمسحه."
+ ],
+ "inspection_en": [
+  "Make sure that the hose is on its outlet with its clip in place and no crack at its end.",
+  "Follow the run to its end: no kink and no low point that collects liquid.",
+  "Make sure that the opening outside the airplane is clear: mud or an insect may close it.",
+  "Look below the battery and round the outlet for peeling paint or white powder: this is a trace of acid.",
+  "Clean the trace of acid and neutralise it with what the maintenance manual names; wiping it is not enough."
+ ],
+ "pilot_notes_ar": [
+  "رائحة حادة لاذعة في المقصورة مع تيار شحن كبير لا ينقص: قد تكون البطارية تُشحن فوق طاقتها. اتبع قائمة الأعطال الكهربائية واهبط.",
+  "لا تقرّب لهباً من بطارية شُحنت للتو."
+ ],
+ "pilot_notes_en": [
+  "A sharp, biting smell in the cabin with a high charge current that does not fall: the battery may be overcharged. Follow the electrical failure checklist and land.",
+  "Do not bring a flame near a battery that has just been charged."
+ ],
+ "related": [
+  "battery",
+  "battery_cell",
+  "battery_terminal",
+  "firewall",
+  "battery_cable"
+ ],
+ "lessons": [
+  "E091",
+  "E033",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-45 (Figure 7-7, sheet 1)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list (item 24-02-R)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-20, 9-21 and 9-25"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-21 and 11-22, p. 11-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار الأنبوب ومكان خروجه من الطائرة وشكل الوصلة على المخرج.",
+   "reason": "مخطط الدليل يرسم مخرجاً بين القطبين، وقائمة المعدات تذكر مجمّعاً للبطارية، ولا صفحة تبين المسار ولا نهايته. لذلك رُسمت نهاية الخرطوم مقطوعة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "البطارية المركبة من النوع الذي يحتاج هذه التهوية.",
+   "reason": "نوع البطارية يختلف من طائرة إلى أخرى، والمغلقة تنفّس نادراً. يؤكده سجل الطائرة وكتيب صانع البطارية."
+  }
+ ]
+}

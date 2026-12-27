@@ -1,0 +1,92 @@
+{
+ "id": "connector_pin",
+ "no": 607,
+ "section": 1,
+ "group": "NN",
+ "ata": "24",
+ "name_ar": "سن التوصيل",
+ "name_en": "Connector contact pin",
+ "function_ar": "سن معدني في طرف سلك واحد، يلامس نظيره في الجهة الأخرى فيكتمل طريق التيار أو الإشارة.",
+ "function_en": "A metal pin on the end of one wire that touches its partner on the other side and completes the path of the current or the signal.",
+ "description_ar": "سن التوصيل (Connector contact pin, ATA 24) هو القطعة التي يحدث عندها التوصيل فعلاً، وكل ما حولها يخدمها. مقدمته سن أملس يدخل في تجويف يقابله، ومؤخرته أسطوانة تُكبس على نحاس السلك، وفيها ثقب صغير يرى منه الفني أن الخيوط وصلت إلى آخرها. وبينهما كتف يستند إليه السن داخل القابس. ومعظم قوابس الطائرات بأسنان مكبوسة لا ملحومة، ولكل سن سلك واحد. وأغلب ما يمر هنا تيارات صغيرة وإشارات، ولذلك يكفي أثر تآكل أو انثناء بسيط لتضيع الإشارة وإن بدا القابس سليماً من الخارج. القطعة المعروضة أول أسنان القابس خلف شاشة الطيران، مع سلكه. مثال من الورشة: بعد إعادة تركيب شاشة ظهرت علامة حمراء على قراءة واحدة فقط. القابس داخل ومشدود، لكن سناً واحداً لم يستقر في مكانه عند التجميع، فرجع إلى الخلف حين دُفع القابس ولم يلامس نظيره.",
+ "description_en": "The connector contact pin (ATA 24) is the piece where the connection really happens, and all that is round it serves it. Its front is a smooth pin that goes into a matching socket, and its back is a barrel pressed on the copper of the wire, with a small hole through which the mechanic sees that the strands have reached the end. Between them is a shoulder on which the pin rests in the plug. Most airplane connectors have crimped contacts and not soldered ones, and each contact takes one wire. Most of what passes here is small currents and signals, so a trace of corrosion or a slight bend is enough to lose the signal even if the plug looks good from outside. The part shown is the first of the contacts of the plug behind the primary flight display, with its wire. Example from the workshop: after a display was fitted again a red mark appeared on one reading only. The plug is in and tight, but one pin had not settled in its place when it was assembled, so it went back when the plug was pushed in and did not touch its partner.",
+ "location_ar": "داخل القابس على ظهر شاشة الطيران الرئيسية، في أول ثقب من صفه.",
+ "location_en": "Inside the plug on the back of the primary flight display, in the first hole of its row.",
+ "mesh_nodes": [
+  "connector_pin"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0.09,
+  0.05,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى صف الأسنان بضوء من الجنب: كلها على ارتفاع واحد ولا سن منثنٍ أو راجع إلى الخلف.",
+  "شد كل سلك برفق بعد التجميع حتى تتأكد أن سنّه مقفل في مكانه.",
+  "من ثقب الأسطوانة تأكد أن خيوط السلك ظاهرة، وأن العازل لم يدخل تحت الكبس.",
+  "أخرج السن بأداته المخصصة، ولا تستعمل دبوساً أو سلكاً يوسع التجويف.",
+  "املأ الثقوب الخالية من الأسلاك بسدادة حيث يطلبها دليل الصيانة، حتى لا يدخل منها الماء والغبار."
+ ],
+ "inspection_en": [
+  "Look along the row of contacts with a light from the side: all at one height, and no pin bent or pushed back.",
+  "Pull each wire gently after assembly to make sure that its pin is locked in its place.",
+  "Through the hole of the barrel make sure that the strands of the wire can be seen, and that the insulation did not go under the crimp.",
+  "Take the pin out with the tool made for it, and do not use a needle or a wire that widens the socket.",
+  "Fill the holes that have no wire with a plug where the maintenance manual asks for it, so that water and dust do not enter."
+ ],
+ "pilot_notes_ar": [
+  "غياب قراءة واحدة والباقي سليم قد يكون من سلك أو سن واحد، لا من الشاشة كلها. سجّل أي قراءة غابت بالضبط.",
+  "لا تفصل قابساً وتعيده بنفسك لتجرب: هذا عمل فني يُقيد في السجل."
+ ],
+ "pilot_notes_en": [
+  "One missing reading while the rest are good may come from one wire or one pin and not from the whole display. Record exactly which reading went missing.",
+  "Do not disconnect a plug and connect it again yourself to try: this is a mechanic's work that is entered in the records."
+ ],
+ "related": [
+  "g1000_displays_gi275",
+  "connector_plug",
+  "terminal_lug",
+  "wire_splice",
+  "pfd_screen"
+ ],
+ "lessons": [
+  "E092",
+  "E096",
+  "E035",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-92 to 9-95 (Figures 9-158 and 9-160)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-100 (p. 11-47), 11-234 (p. 11-98) and 11-235 (p. 11-99)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-13 to 7-15 (Figure 7-2)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل السن وكتفه وثقب الأسطوانة، وأي إشارة تمر في هذا الثقب من القابس.",
+   "reason": "كتاب هيكل الطائرة وAC 43.13 يذكران الأسنان المكبوسة في قوابس الطائرات عموماً، ولا صفحة من دليل الطائرة تصف قابس الشاشة. التفاصيل من الرسم. يؤكدها دليل التركيب عند صانع الشاشات."
+  }
+ ]
+}
