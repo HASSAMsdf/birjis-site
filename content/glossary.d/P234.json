@@ -1,0 +1,23 @@
+[
+ {
+  "id": "upslope_fog",
+  "en": "Upslope fog",
+  "ar": "ضباب المنحدرات",
+  "status": "needs_review",
+  "note": "هواء رطب مستقر يبرد وهو يصعد على أرض مائلة (AWH 18-6)."
+ },
+ {
+  "id": "frontal_fog",
+  "en": "Frontal fog",
+  "ar": "الضباب الجبهي",
+  "status": "needs_review",
+  "note": "مطر الجبهة يتبخر في الهواء البارد تحتها فيشبعه (AWH 18-6)."
+ },
+ {
+  "id": "steam_fog",
+  "en": "Steam fog",
+  "ar": "ضباب البخار",
+  "status": "needs_review",
+  "note": "هواء شديد البرودة فوق ماء أدفأ منه (AWH 18-7)."
+ }
+]

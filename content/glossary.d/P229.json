@@ -1,0 +1,5 @@
+[
+ {"id": "radar_echo", "en": "Radar echo", "ar": "صدى الرادار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يظهر على الشاشة من الطاقة العائدة من هدف"},
+ {"id": "reflectivity", "en": "Reflectivity (dBZ)", "ar": "الانعكاسية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مقياس الطاقة العائدة إلى الرادار من الهطول"},
+ {"id": "beam_blockage", "en": "Radar beam blockage", "ar": "انحجاب شعاع الرادار", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ منطقة خالية من الصدى خلف جبل"}
+]

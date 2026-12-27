@@ -7802,5 +7802,708 @@
   "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
   "status": "verified",
   "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.fb_no_wind",
+  "value": 1500,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, FB Wind and Temperature Aloft Forecast, p. 27-4",
+  "status": "verified",
+  "note": "لا تصدر الرياح لمستوى أقرب من هذا إلى ارتفاع المحطة"
+ },
+ {
+  "key": "awh.fb_no_temp",
+  "value": 2500,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, FB Wind and Temperature Aloft Forecast, p. 27-4",
+  "status": "verified",
+  "note": "لا تصدر الحرارة لمستوى أقرب من هذا إلى ارتفاع المحطة"
+ },
+ {
+  "key": "awh.fb_light",
+  "value": 5,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, FB Wind and Temperature Aloft Forecast, p. 27-4",
+  "status": "verified",
+  "note": "أقل من هذه السرعة تُكتب 9900"
+ },
+ {
+  "key": "awh.fb_dir6",
+  "value": 170,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd6",
+  "value": 9,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp6",
+  "value": 6,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_dir9",
+  "value": 200,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd9",
+  "value": 18,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp9",
+  "value": 0,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_dir12",
+  "value": 210,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd12",
+  "value": 30,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp12",
+  "value": -6,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_dir39",
+  "value": 250,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd39",
+  "value": 102,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp39",
+  "value": -52,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.isobar_step",
+  "value": 4,
+  "unit": "mb",
+  "source_id": "AWH",
+  "loc": "Chapter 25, Weather Chart Analysis Procedure, Step 1, p. 25-5",
+  "status": "verified",
+  "note": "الفرق المعتاد بين خطي ضغط متجاورين على خريطة التحليل السطحي"
+ },
+ {
+  "key": "awh.prog_chance",
+  "value": 25,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Short-Range Surface Prognostic (Prog) Charts, Precipitation, p. 27-49",
+  "status": "verified",
+  "note": "بداية الدرجة الفاتحة: احتمال هطول من هذه النسبة إلى أقل من نسبة الدرجة الداكنة"
+ },
+ {
+  "key": "awh.prog_likely",
+  "value": 55,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Short-Range Surface Prognostic (Prog) Charts, Precipitation, p. 27-49",
+  "status": "verified",
+  "note": "بداية الدرجة الداكنة: احتمال هطول بهذه النسبة أو أكثر"
+ },
+ {
+  "key": "awh.echo_rain",
+  "value": 15,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 15, Intensity of Liquid Precipitation, p. 15-17; Chapter 24, Echo Intensities, p. 24-40",
+  "status": "verified",
+  "note": "عند هذه القيمة وما فوقها يكون الصدى عادة من مطر، وتحتها من غيوم أو غبار أو حشرات"
+ },
+ {
+  "key": "awh.echo_light",
+  "value": 26,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Echo Intensities, Table 24-8, p. 24-40",
+  "status": "verified",
+  "note": "تحت هذه القيمة «خفيف»، ومنها يبدأ «متوسط»"
+ },
+ {
+  "key": "awh.echo_mod",
+  "value": 40,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Echo Intensities, Table 24-8, p. 24-40",
+  "status": "verified",
+  "note": "آخر «متوسط»، وفوقها «غزير»"
+ },
+ {
+  "key": "awh.echo_heavy",
+  "value": 50,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Echo Intensities, Table 24-8, p. 24-40",
+  "status": "verified",
+  "note": "آخر «غزير»، وفوقها «بالغ الشدة»"
+ },
+ {
+  "key": "awh.beam_range",
+  "value": 124,
+  "unit": "NM",
+  "source_id": "AWH",
+  "loc": "Chapter 15, Radar Beam Overshooting and Undershooting, p. 15-10",
+  "status": "verified",
+  "note": "مثال مطبوع: بُعد عن الرادار يقابله ارتفاع أدنى شعاع"
+ },
+ {
+  "key": "awh.beam_height",
+  "value": 18000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 15, Radar Beam Overshooting and Undershooting, p. 15-10",
+  "status": "verified",
+  "note": "مثال مطبوع: ارتفاع أدنى شعاع تقريباً عند ذلك البعد"
+ },
+ {
+  "key": "awh.scan_time",
+  "value": "4–11",
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 24, WSR-88D, Issuance, p. 24-37",
+  "status": "verified",
+  "note": "زمن مسحة كاملة بكل زوايا الهوائي"
+ },
+ {
+  "key": "awh.radar_late",
+  "value": "15–20",
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Limitations, p. 24-43; Chapter 22, p. 22-21",
+  "status": "verified",
+  "note": "قد تكون صورة الرادار المنقولة أقدم بهذا المقدار من العمر المكتوب عليها"
+ },
+ {
+  "key": "awh.geo_height",
+  "value": 22000,
+  "unit": "mi",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Satellite Observations, Description, p. 24-45",
+  "status": "verified",
+  "note": "ارتفاع تقريبي للأقمار الثابتة فوق خط الاستواء"
+ },
+ {
+  "key": "awh.ir_high",
+  "value": -50,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Infrared (IR) Imagery, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لحرارة غيمة عالية جداً"
+ },
+ {
+  "key": "awh.ir_low",
+  "value": 5,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Infrared (IR) Imagery, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لحرارة غيمة قريبة من سطح الأرض"
+ },
+ {
+  "key": "awh.ir_land",
+  "value": 20,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Infrared (IR) Imagery, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لحرارة اليابسة"
+ },
+ {
+  "key": "awh.albedo_ex",
+  "value": 72,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Visible Image Data Legend, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لنسبة الضوء المنعكس عن هدف في الصورة المرئية"
+ },
+ {
+  "key": "awh.cell_life",
+  "value": 30,
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Thunderstorm Cell Life Cycle, p. 22-2",
+  "status": "verified",
+  "note": "عمر الخلية الواحدة من أوله إلى آخره، رقم نموذجي"
+ },
+ {
+  "key": "phak.cell_mature",
+  "value": 15,
+  "unit": "min",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Thunderstorms, p. 12-22",
+  "status": "verified",
+  "note": "زمن تقريبي حتى تصل العاصفة إلى المرحلة الناضجة"
+ },
+ {
+  "key": "awh.cell_updraft",
+  "value": 3000,
+  "unit": "ft/min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Thunderstorm Cell Life Cycle, p. 22-2",
+  "status": "verified",
+  "note": "قد يتجاوزها التيار الصاعد في مرحلة الركام البرجي"
+ },
+ {
+  "key": "phak.gust_ahead",
+  "value": 15,
+  "unit": "mi",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Turbulence, p. 12-24",
+  "status": "verified",
+  "note": "أبعد مسافة مذكورة لجبهة الهبّات أمام الهطول"
+ },
+ {
+  "key": "awh.mb_width",
+  "value": 2.5,
+  "unit": "mi",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8",
+  "status": "verified",
+  "note": "أكبر قطر معتاد لمنطقة التيار الهابط الانفجاري كما هو مطبوع: أقل من هذا"
+ },
+ {
+  "key": "awh.mb_life",
+  "value": "5–15",
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8",
+  "status": "verified",
+  "note": "عمر التيار الهابط الانفجاري الواحد كما هو مطبوع"
+ },
+ {
+  "key": "awh.mb_down",
+  "value": 6000,
+  "unit": "ft/min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8; AIM 7-1-24, p. 7-1-63",
+  "status": "verified",
+  "note": "أقوى تيار هابط مذكور، وليس المعتاد"
+ },
+ {
+  "key": "awh.mb_loss",
+  "value": "30–90",
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8",
+  "status": "verified",
+  "note": "مدى الفقدان المطبوع بين الريح الأمامية والخلفية"
+ },
+ {
+  "key": "aim.mb_grow",
+  "value": 5,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-24, Microbursts, pp. 7-1-63 to 7-1-64",
+  "status": "verified",
+  "note": "تستمر الريح الأفقية بالاشتداد هذه المدة تقريباً بعد أن يضرب التيار الأرض"
+ },
+ {
+  "key": "aim.mb_alert_loss",
+  "value": 35,
+  "unit": "kt",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-24, Microburst Alerts, example, p. 7-1-69",
+  "status": "verified",
+  "note": "مثال الإنذار المطبوع في AIM"
+ },
+ {
+  "key": "aim.mb_alert_dist",
+  "value": 2,
+  "unit": "mi",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-24, Microburst Alerts, example, p. 7-1-69",
+  "status": "verified",
+  "note": "بعد أول لقاء عن المدرج على المسار النهائي في المثال نفسه"
+ },
+ {
+  "key": "awh.ice_clear_t",
+  "value": -10,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Icing Factors, p. 20-3",
+  "status": "verified",
+  "note": "الجليد الشفاف أكثر حدوثاً في هواء أدفأ من هذا؛ الصفحة نفسها تصفه بأنه توجيه عام فقط"
+ },
+ {
+  "key": "awh.ice_rime_t",
+  "value": -15,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Icing Factors, p. 20-3",
+  "status": "verified",
+  "note": "الجليد الخشن أكثر حدوثاً في هواء أبرد من هذا؛ الصفحة نفسها تصفه بأنه توجيه عام فقط"
+ },
+ {
+  "key": "awh.ice_cold_end",
+  "value": -20,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Supercooled Water and Icing Factors, pp. 20-2 to 20-3",
+  "status": "verified",
+  "note": "معظم التجمد بين درجة التجمد وهذه الدرجة، وتحتها تكون الغيوم من بلورات جليد غالباً"
+ },
+ {
+  "key": "aim.ice_expect",
+  "value": "−10 إلى +2",
+  "unit": "°C",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-19 b, p. 7-1-56",
+  "status": "verified",
+  "note": "مدى الحرارة الذي يطلب AIM توقع الجليد فيه مع هطول مرئي أو قطرات غيمة",
+  "value_en": "−10 to +2"
+ },
+ {
+  "key": "nav3.ice_edge",
+  "value": 0.25,
+  "unit": "in",
+  "source_id": "NAV3-IM",
+  "loc": "Section 3, Inadvertent Icing Encounter During Flight, step 6, p. 3-12",
+  "status": "verified",
+  "note": "سماكة الجليد على الحافة الأمامية التي يحذر الدليل من آثارها"
+ },
+ {
+  "key": "awh.fog_spread",
+  "value": 2,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Fog, p. 18-2",
+  "status": "verified",
+  "note": "نادراً ما يتكون الضباب إذا زاد الفرق بين الحرارة ونقطة الندى على هذا"
+ },
+ {
+  "key": "awh.fog_rad_wind",
+  "value": 5,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Radiation Fog, p. 18-3",
+  "status": "verified",
+  "note": "ريح حتى هذا المقدار تقريباً تخلط الهواء قليلاً وتعمّق الضباب الإشعاعي، والأقوى تبدده أو ترفعه"
+ },
+ {
+  "key": "awh.fog_adv_wind",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Advection Fog, p. 18-4; PHAK Chapter 12, p. 12-15",
+  "status": "verified",
+  "note": "ريح حتى هذا المقدار تقريباً تعمّق ضباب الانتقال، والأقوى ترفعه إلى غيوم طبقية منخفضة"
+ },
+ {
+  "key": "awh.ridge_wind",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 16, Other Phenomena, p. 16-16; Chapter 19, Low-Level Mountain Flying, p. 19-10",
+  "status": "verified",
+  "note": "ريح عند مستوى القمة تُعدّ من هذا الحد قوية؛ يُشتبه بعدها باضطراب خلف الأرض الوعرة"
+ },
+ {
+  "key": "aim.mtn_wind_limit",
+  "value": 35,
+  "unit": "mph",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-6-7, Mountain Flying, p. 7-6-6",
+  "status": "verified",
+  "note": "لا تطر بطائرة خفيفة إذا زادت الريح عند الارتفاع المنوي على هذا (ميل بري في الساعة كما هو مطبوع)"
+ },
+ {
+  "key": "aim.lee_downdraft",
+  "value": "1500–2000",
+  "unit": "ft/min",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-6-7, Mountain Flying, p. 7-6-6",
+  "status": "verified",
+  "note": "تيارات هابطة ليست نادرة على الجهة المحمية من الريح"
+ },
+ {
+  "key": "awh.cat_level",
+  "value": 15000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 19, Clear-Air Turbulence (CAT), p. 19-6; AIM Table 7-1-11, p. 7-1-61",
+  "status": "verified",
+  "note": "الارتفاع الذي يحدث فوقه الاضطراب في الهواء الصافي عادة"
+ },
+ {
+  "key": "vor.rx_height",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-22",
+  "status": "verified",
+  "note": "الارتفاع فوق الأرض في المثال المطبوع لمدى استقبال محطة VOR"
+ },
+ {
+  "key": "vor.rx_range",
+  "value": "40–45",
+  "unit": "miles",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-22",
+  "status": "verified",
+  "note": "مدى الاستقبال التقريبي عند الارتفاع المذكور في المثال؛ الكتاب يقول miles ولا يحدد النوع. حساب خط النظر على كرة الأرض يعطي قيمة قريبة بالميل البري"
+ },
+ {
+  "key": "vor.icpt_ex_diff",
+  "value": 45,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "مثال الاعتراض المطبوع: الفرق بين الشعاع 205 والشعاع 160"
+ },
+ {
+  "key": "vor.icpt_ex_angle",
+  "value": 90,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "مثال الاعتراض المطبوع: ضعف الفرق، والرسم في الصفحة التالية (Figure 9-16)"
+ },
+ {
+  "key": "vor.icpt_min",
+  "value": 20,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "أصغر زاوية اعتراض في القاعدة المطبوعة"
+ },
+ {
+  "key": "vor.icpt_max",
+  "value": 90,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "أكبر زاوية اعتراض في القاعدة المطبوعة؛ وPHAK ص 16-27 يذكر الحد نفسه"
+ },
+ {
+  "key": "vor.deg_dist",
+  "value": 60,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-27",
+  "status": "verified",
+  "note": "البعد عن المحطة الذي يكون عنده عرض الدرجة الواحدة ميلاً بحرياً واحداً"
+ },
+ {
+  "key": "vor.deg_width",
+  "value": 1,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-27",
+  "status": "verified",
+  "note": "عرض الدرجة الواحدة عند البعد المذكور؛ الحساب الدقيق 1.05، والكتاب يقرّبه"
+ },
+ {
+  "key": "vor.track_ex_first",
+  "value": 10,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-26",
+  "status": "verified",
+  "note": "مثال التتبع المطبوع: التصحيح الأول، الاتجاه 360 لمسار 350"
+ },
+ {
+  "key": "vor.track_ex_second",
+  "value": 5,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-26",
+  "status": "verified",
+  "note": "مثال التتبع المطبوع: التصحيح الثاني، الاتجاه 355 لمسار 350"
+ },
+ {
+  "key": "vor.track_first",
+  "value": 20,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "التصحيح الأول المقترح للرجوع إلى المسار عند تحرك الإبرة، ثم يُنصّف"
+ },
+ {
+  "key": "vor.align_error",
+  "value": 1,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-16",
+  "status": "verified",
+  "note": "دقة اتجاه أشعة المحطة: زائد أو ناقص هذه القيمة عموماً؛ وPHAK ص 16-23 يذكر القيمة نفسها. لا تشمل خطأ جهاز الاستقبال"
+ },
+ {
+  "key": "dme.ex_height",
+  "value": 12000,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-52 (Figure 11-122)",
+  "status": "verified",
+  "note": "ارتفاع الطائرة التقريبي في الرسم"
+ },
+ {
+  "key": "dme.ex_slant",
+  "value": "13.0",
+  "unit": "NM",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-52 (Figure 11-122)",
+  "status": "verified",
+  "note": "المسافة المائلة في الرسم؛ أعدنا الحساب بالمثلث فوافق"
+ },
+ {
+  "key": "dme.ex_ground",
+  "value": "12.8",
+  "unit": "NM",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-52 (Figure 11-122)",
+  "status": "verified",
+  "note": "المسافة على الأرض في الرسم نفسه"
+ },
+ {
+  "key": "dme.over_reading",
+  "value": "1.0",
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, pp. 16-27 to 16-28",
+  "status": "verified",
+  "note": "قراءة DME فوق المحطة تماماً على ارتفاع ميل بحري واحد فوقها"
+ },
+ {
+  "key": "dme.rule_height",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-19",
+  "status": "verified",
+  "note": "قاعدة إهمال الفرق: لكل هذا القدر من الارتفاع فوق المحطة"
+ },
+ {
+  "key": "dme.rule_dist",
+  "value": 1,
+  "unit": "NM",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-19",
+  "status": "verified",
+  "note": "قاعدة إهمال الفرق: هذا البعد أو أكثر؛ الصفحة تكتب one mile، والفصل يقيس DME بالميل البحري"
+ },
+ {
+  "key": "aim.ndb_band",
+  "value": "190–535",
+  "unit": "kHz",
+  "source_id": "AIM",
+  "loc": "Chapter 1, 1-1-2, p. 1-1-1",
+  "status": "verified",
+  "note": "المدى المعتاد لمنارات NDB حسب FAA؛ مطابق لـIFH Chapter 9, p. 9-3. تذكر AIM أن مدى ICAO أوسع"
+ },
+ {
+  "key": "aim.sat_fix_delay",
+  "value": 2,
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "Chapter 1, 1-1-17 a3, p. 1-1-26",
+  "status": "verified",
+  "note": "أقصى تأخير يذكره AIM قبل أن يكتشف قسم التحكم إرسالاً خاطئاً من قمر ويصححه"
+ },
+ {
+  "key": "im.raim_verify",
+  "value": 15,
+  "unit": "min",
+  "source_id": "IM",
+  "loc": "Section 9, Supplement 19, p. S19-13 and S19-14",
+  "status": "verified",
+  "note": "أو حسب قواعد البلد؛ والملحق 5 لجهاز أقدم يذكر الرقم نفسه في p. S5-12"
+ },
+ {
+  "key": "aim.adsb_uat",
+  "value": 978,
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "Chapter 4, 4-5-7 a2, p. 4-5-14",
+  "status": "verified",
+  "note": "وصلة UAT في الولايات المتحدة؛ وعليها وحدها خدمة FIS-B (4-5-9 a، ص 4-5-21)"
+ },
+ {
+  "key": "aim.adsb_1090",
+  "value": 1090,
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "Chapter 4, 4-5-7 a2, p. 4-5-14",
+  "status": "verified",
+  "note": "التردد نفسه الذي تعمل عليه أجوبة المرسل المجيب"
+ },
+ {
+  "key": "aim.tisb_update",
+  "value": "3–13",
+  "unit": "s",
+  "source_id": "AIM",
+  "loc": "Chapter 4, 4-5-8 d2(c), p. 4-5-20",
+  "status": "verified",
+  "note": "حسب نوع الرادار في منطقة التغطية؛ ويقابله في ADS-B نحو مرة كل ثانية"
  }
 ]

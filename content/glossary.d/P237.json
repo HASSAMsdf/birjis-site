@@ -1,0 +1,5 @@
+[
+ {"id": "reference_signal", "en": "Reference signal (VOR)", "ar": "الإشارة المرجعية", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إشارة محطة VOR التي تخرج بالتوقيت نفسه في كل الجهات"},
+ {"id": "variable_signal", "en": "Variable signal (VOR)", "ar": "الإشارة المتغيرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إشارة محطة VOR التي تدور كهربائياً حول المحطة"},
+ {"id": "line_of_sight", "en": "Line of sight", "ar": "خط النظر", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مسار الموجات العالية التردد جداً، وتقطعه الأرض والجبال"}
+]

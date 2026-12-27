@@ -1,0 +1,7 @@
+[
+ {"id": "thunderstorm_cell", "en": "Thunderstorm cell", "ar": "خلية العاصفة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خلية حمل واحدة من غيمة ركامية مزنية فيها برق ورعد"},
+ {"id": "updraft", "en": "Updraft", "ar": "التيار الصاعد", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ هواء صاعد في مساحة صغيرة"},
+ {"id": "downdraft", "en": "Downdraft", "ar": "التيار الهابط", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ هواء ينزل بسرعة في مساحة صغيرة، ومعه هطول غالباً"},
+ {"id": "gust_front", "en": "Gust front", "ar": "جبهة الهبّات", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الحافة الأمامية للهواء البارد الخارج من العاصفة على سطح الأرض"},
+ {"id": "storm_anvil", "en": "Anvil (cloud)", "ar": "سندان العاصفة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ القمة المنبسطة الممتدة للغيمة الركامية المزنية"}
+]

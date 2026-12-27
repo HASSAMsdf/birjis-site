@@ -831,3 +831,26 @@
 - **P226:** AWH p. 27-18 decodes WS020 as shear 'at 2,000 ft' while p. 27-15 says from the surface up to 2,000 ft; the lesson follows p. 27-15. AWH pp. 27-18 to 27-19 decode TSRA as 'rain showers', while RA is rain. The 06Z arrival is an exercise built on the printed forecast. One validator warning about bare numbers remains: days and hours of the code.
 - **أرقام محسوبة لا مطبوعة:** `phak.cr5_b_kt` و`phak.crmid_alt` و`phak.crmid_tas` و`phak.crmid_gph` (P222) و`phak.ldgx_tail` و`phak.ldgx_total` و`phak.ldgx_left` (P223) باقية «قيد التحقق» حتى يقرر شخص إذا الرقم المحسوب من رقمين مطبوعين يصير مؤكداً. ارتفاعا إكمال الاستعادة من الدوران اللولبي (P213) أضافهما المراجع، وانقرت صفحتاهما مرة ثانية قبل ما ينحفظان.
 - **كلمات تنتظر اختيار المالك:** «الدوران المغزلي» بعنوان P213 و«الدوران اللولبي» بالقاموس؛ «الغوص الحلزوني» بعنوان P214 و«النزول الحلزوني» بالقاموس؛ «التحكم المتقاطع» بعنوان P210 و«متقاطع الأوامر» بالقاموس. الدروس تذكر الاثنين.
+
+## دروس التوسعة P227–P245: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `P227`: The eight awh.fb_mid_* and awh.fb_8k_* values are computed, not printed. Their arithmetic is right, but a person must accept them as derived values. AWH p. 27-4 prints FOR USE 0500-0900Z while Table 27-2 prints 0200-0900Z.
+- `P228`: PHAK p. 13-13 says the forecast is issued twice a day, AWH says four times. The lesson should follow AWH.
+- `P229`: AWH Table 24-8 (p. 24-40) prints extreme as 50+ beside heavy as >40-50. The lesson follows AIM p. 7-1-49 (above 50).
+- `P230`: Two inferences without a printed sentence are in needs_review and need a person's yes: radiation fog often not showing in infrared at night (from AWH pp. 24-47, 24-48 and 18-3), and a thin high cloud being faint in visible and light in infrared (from Figures 24-18 and 24-21).
+- `P231`: The handbooks differ on the anvil: AWH p. 22-3 puts it in the mature stage, PHAK p. 12-22 at the start of dissipation. The lesson follows AWH. PHAK Fig. 12-28 labels the stage widths as heights (AWH Fig. 22-2 shows them as widths); the lesson leaves them out.
+- `P232`: The books differ on the size: PHAK p. 12-11 says 1 to 2 miles, AWH p. 22-8 says under 2.5 miles; the lesson uses AWH. The title 'الانفجار الهوائي الصغير' differs from the glossary word 'التيار الهابط الانفجاري'; the lesson gives both. 'ذيول المطر' for virga is a proposal.
+- `P233`: 'الماء فائق البرودة' and 'الجليد المختلط' are proposals, and the title says 'الصافي' where the glossary says 'الشفاف'.
+- `P234`: PHAK p. 12-15 explains advection fog with a sea breeze, narrower than AWH p. 18-4; the lesson follows AWH. 'ضباب المنحدرات', 'الضباب الجبهي' and 'ضباب البخار' are proposals.
+- `P235`: 'الدوامة الأفقية' (rotor) and 'الغيوم العدسية' (lenticular clouds) are proposals.
+- `P236`: 'الهزهزة' for chop is a proposal.
+- `P237`: PHAK p. 16-22 prints only 'miles' for the reception range at 1,000 ft. My line-of-sight arithmetic agrees with statute miles (about 45 statute = 39 NM). The fact stays needs_review.
+- `P238`: The TO/FROM flip on the line at right angles to the course follows from the definition in IFH p. 9-11, but no page draws that line. It is listed in needs_review.
+- `P239`: The equal-sided triangle proof and 'the same angle points at the station' are plain geometry; IFH and PHAK do not print them. They are listed in needs_review.
+- `P240`: 'A right-angled crossing is best' and 'read the side station last' are correct geometry, but PHAK and IFH do not state them. They wait for a printed government source.
+- `P241`: IFH p. 9-19 prints 'one mile' in the rule and the lesson reads it as a nautical mile; the error is about 1.3 percent either way. The 3D model has no DME antenna, so the lesson shows the marker beacon antenna on the same lower side.
+- `P242`: Handbook errors to record: PHAK p. 16-30 tells the pilot to correct opposite to the needle outbound, while IFH p. 9-8 and the geometry say toward it. IFH p. 9-4 text gives 005/185 for Figure 9-5 but the caption gives 095. IFH p. 9-8 prints 355 + 80 = 075 without the step of subtracting 360. PHAK p. 16-29 gives the band as 200-415 kHz against 190-535 in AIM and IFH (the lesson uses AIM). ADF as optional equipment is confirmed only for the two manuals in the library.
+- `P243`: The term geostationary_satellite is defined with the same Arabic in glossary.d/P230.json and glossary.d/P243.json. The validator accepts it, so I left both; one can be dropped at the merge.
+- `P244`: The text of 14 CFR 91.225 could not be opened from here (the network refused ecfr.gov), so its content was confirmed only through AIM 4-1-20 and 4-5-7. A person should open the regulation before the lesson leaves draft. No manual of a later 172S was available, so factory ADS-B equipment stays in needs_review.
