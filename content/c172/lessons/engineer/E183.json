@@ -1,0 +1,347 @@
+{
+ "id": "E183",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 219,
+ "title_ar": "أذرع التوصيل ومحاملها",
+ "title_en": "Connecting rods and their bearings",
+ "ata": [
+  "72",
+  "72-30"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف كيف تحوّل ذراع التوصيل الشوط المستقيم إلى دوران.",
+  "أن يميّز متى تُضغط الذراع ومتى تُشد، ومن يحمل كل حمل.",
+  "أن يشرح لماذا يُقسم الطرف الكبير، ولماذا يبقى كل غطاء مع ذراعه.",
+  "أن يعدد ما يُفحص في الذراع ومحملها عند العَمرة."
+ ],
+ "objectives_en": [
+  "Describe how the connecting rod turns the straight stroke into rotation.",
+  "Tell when the rod is squeezed and when it is stretched, and what carries each load.",
+  "Explain why the big end is split, and why each cap stays with its rod.",
+  "List what is inspected on the rod and its bearing at overhaul."
+ ],
+ "summary_ar": "ذراع التوصيل من الداخل: كيف يصير الشوط المستقيم دوراناً، ومتى تُدفع الذراع ومتى تُسحب، ولماذا يحمل غطاؤها وبراغيه أصعب اللحظات، وماذا يفحص الفني فيها.",
+ "summary_en": "The connecting rod from inside: how the straight stroke becomes rotation, when the rod is pushed and when it is pulled, why its cap and bolts carry the hardest moments, and what the technician inspects.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطعة بحركتين",
+   "heading_en": "One part, two motions",
+   "text": "المكبس لا يعرف إلا الذهاب والإياب. والمروحة لا تعرف إلا الدوران. بينهما قطعة واحدة طرفها الأول يتحرك مع المكبس، وطرفها الثاني يدور مع المرفق: ذراع التوصيل (Connecting rod, ATA 72-30). في محرك 172S أربع أذرع، لكل أسطوانة ذراعها ومرفقها.\n\nوهي قطعة لا تحصل على راحة: تُضغط ثم تُشد ثم تُضغط ما دام المحرك يعمل. ومن يعرف متى تُدفع ومتى تُسحب يعرف لماذا يُفحص الغطاء والبراغي بعناية لا تنالها قطع أكبر منها.",
+   "text_en": "The piston knows only back and forth. The propeller knows only round and round. Between them stands one part whose first end moves with the piston and whose second end turns with the crankpin: the connecting rod (ATA 72-30). The 172S engine has four rods, and each cylinder has its own rod and its own crankpin.\n\nIt is a part that gets no rest: it is squeezed, then stretched, then squeezed, as long as the engine runs. Whoever knows when it is pushed and when it is pulled knows why the cap and the bolts are inspected with a care that larger parts do not get."
+  },
+  {
+   "type": "text",
+   "heading": "طرف صغير وطرف كبير",
+   "heading_en": "A small end and a big end",
+   "text": "الطرف الصغير يحيط بمسمار المكبس (Piston pin)، وبينهما جلبة (Bushing)، أي أنبوب قصير من معدن ألين يعمل محملاً. حركته هنا تأرجح قليل، لا دوران كامل.\n\nوالطرف الكبير يحيط بالمرفق. ولأن عمود المرفق قطعة واحدة، كما رأيت في الدرس E182، لا يمكن إدخال حلقة كاملة عليه من طرفه. لذلك يُقسم الطرف الكبير نصفين: نصف في الذراع نفسها، ونصف يُسمى الغطاء (Rod cap). يوضعان على المرفق من جهتين متقابلتين، ثم تجمعهما براغي الذراع (Rod bolts).\n\nوفي كل نصف قشرة محمل (Bearing shell) رقيقة. المرفق لا يلمسها في التشغيل السليم، بل يدور على غشاء زيت يصل إليه من داخل العمود. هذا المحمل يأخذ زيته بعد المحامل الرئيسية: إن لم يصل إليها الزيت لم يصل إليه.",
+   "text_en": "The small end surrounds the piston pin, and between them is a bushing, a short tube of softer metal that acts as a bearing. The motion here is a small swing, not a full turn.\n\nThe big end surrounds the crankpin. Because the crankshaft is one piece, as you saw in lesson E182, a complete ring cannot be slid onto it from its end. So the big end is split into two halves: one half in the rod itself, and one half called the rod cap. They are placed on the crankpin from opposite sides, and then the rod bolts join them.\n\nEach half holds a thin bearing shell. In healthy running the crankpin does not touch it; it turns on a film of oil that reaches it from inside the shaft. This bearing gets its oil after the main bearings: if oil does not reach them, it does not reach this one."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يصير الخط دائرة",
+   "heading_en": "How a line becomes a circle",
+   "text": "اختر ثلاث نقاط على الذراع وراقب أثر كل واحدة. مركز الطرف الصغير يرسم خطاً مستقيماً، لأن جدار الأسطوانة لا يسمح للمكبس بغيره. مركز الطرف الكبير يرسم دائرة، لأنه مربوط بالمرفق. ونقطة في الوسط ترسم شكلاً بيضوياً: نصفها من الخط ونصفها من الدائرة. فالذراع لا «تحوّل» الحركة في موضع بعينه، بل تتغير حركتها شيئاً فشيئاً من طرف إلى طرف.\n\nوثمن هذا التحويل هو الميل. عند طرفي الشوط تكون الذراع على خط الأسطوانة تماماً، وفي وسطه تقريباً تبلغ أشد ميلها. حين تميل وهي مدفوعة تضغط المكبس على جانب من الجدار. هذا الضغط الجانبي من أسباب أن الجدار لا يتآكل بالتساوي حوله، وهو ما يكشفه القياس في الدرس E216.",
+   "text_en": "Choose three points on the rod and watch the track of each. The center of the small end draws a straight line, because the cylinder wall allows the piston nothing else. The center of the big end draws a circle, because it is tied to the crankpin. A point in the middle draws an oval: half of it from the line and half from the circle. So the rod does not \"convert\" the motion at one particular place; its motion changes little by little from end to end.\n\nThe price of this change is the tilt. At the two ends of the stroke the rod lies exactly on the line of the cylinder, and near the middle it reaches its greatest tilt. When it is tilted while being pushed, it presses the piston against one side of the wall. This side pressure is one of the reasons why the wall does not wear evenly all round, which is what the measuring in lesson E216 reveals."
+  },
+  {
+   "type": "text",
+   "heading": "متى تُدفع ومتى تُسحب",
+   "heading_en": "When it is pushed and when it is pulled",
+   "text": "في شوط القدرة يدفع الغاز المكبس، فتُضغط الذراع بين المكبس والمرفق. هذا الدفع كبير، ويقع على نصف المحمل الذي في الذراع، لا على الغطاء.\n\nثم انظر إلى آخر شوط العادم. المكبس يندفع نحو رأس الأسطوانة، ولا ضغط يُذكر فوقه يبطئه. عليه أن يقف ويعود، لكن القصور الذاتي (Inertia) يريد له أن يكمل. من يوقفه؟ المرفق، عبر الغطاء: تُشد الذراع كلها، والغطاء وبراغيه هي التي تمسك المكبس.\n\nوهذا السحب يكبر أسرع من الدورات: إذا تضاعفت الدورات صار أربعة أمثاله، كما في القوة الطاردة في الدرس E110. محرك 172S يعطي قدرته المقدرة عند {{fact:engine.power_rpm}}، والمكبس يقف ويعكس اتجاهه مرتين في كل دورة منها. لذلك كان تجاوز الدورات (Overspeed) خطراً على الغطاء والبراغي ولو كانت القدرة قليلة، كما في انحدار حاد سريع يدير فيه الهواء المروحة والخانق شبه مغلق.",
+   "text_en": "On the power stroke the gas pushes the piston, and the rod is squeezed between the piston and the crankpin. This push is large, and it falls on the half of the bearing that sits in the rod, not on the cap.\n\nNow look at the end of the exhaust stroke. The piston rushes toward the cylinder head, and there is hardly any pressure above it to slow it. It must stop and come back, but its inertia wants it to go on. What stops it? The crankpin, through the cap: the whole rod is stretched, and the cap and its bolts become what holds the piston.\n\nThis pull grows faster than the rpm: if the rpm doubles, the pull becomes four times as large, like the centrifugal force in lesson E110. The 172S engine gives its rated power at {{fact:engine.power_rpm}}, and the piston stops and reverses twice in every one of those turns. That is why an overspeed is a danger to the cap and the bolts even if the power is small, as in a steep, fast descent in which the air drives the propeller while the throttle is almost closed."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "rod_push_pull",
+   "caption": "المكبس والذراع والمرفق في الأسطوانة الأمامية اليمنى من المجسّم، والنظر من الخلف.",
+   "caption_en": "The piston, the rod and the crankpin of the model's front right cylinder, seen from behind.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.04,
+     "text": "الطرف الكبير مقسوم: الذراع من جهة والغطاء من الأخرى، ثم تجمعهما البراغي حول المرفق.",
+     "text_en": "The big end is split: the rod from one side and the cap from the other, then the bolts join them round the crankpin."
+    },
+    {
+     "at": 0.2,
+     "show": 0.45,
+     "text": "تتبع ثلاث نقاط: الطرف الصغير يرسم خطاً، والكبير يرسم دائرة، والوسط يرسم شكلاً بيضوياً.",
+     "text_en": "Follow three points: the small end draws a line, the big end a circle, and the middle an oval."
+    },
+    {
+     "at": 0.52,
+     "show": 0.6,
+     "text": "قرب وسط الشوط تميل الذراع أكثر ما تميل. وهي هنا تدفع المكبس نحو رأس الأسطوانة، فتضغطه أيضاً على جانب من الجدار.",
+     "text_en": "Near the middle of the stroke the rod tilts most. Here it pushes the piston toward the cylinder head, so it also presses it against one side of the wall."
+    },
+    {
+     "at": 0.66,
+     "show": 0.75,
+     "text": "شوط القدرة: الغاز يدفع، فتُضغط الذراع بين المكبس والمرفق. الغطاء لا يحمل هذا الدفع.",
+     "text_en": "The power stroke: the gas pushes, and the rod is squeezed between piston and crankpin. The cap does not carry this push."
+    },
+    {
+     "at": 0.84,
+     "show": 0.95,
+     "text": "آخر شوط العادم: المكبس يريد أن يكمل، فتُشد الذراع، ويمسكه الغطاء وبراغيه.",
+     "text_en": "The end of the exhaust stroke: the piston wants to go on, the rod is stretched, and the cap and its bolts hold it."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "افتح المجسّم: الذراع وغطاؤها وبراغيها وقشرتا المحمل والجلبة",
+   "label_en": "Open the model: the rod, its cap, its bolts, the bearing shells and the bushing",
+   "parts": [
+    "connecting_rod",
+    "rod_cap",
+    "rod_bolt",
+    "rod_bearing",
+    "piston_pin_bushing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الدورات، ومنها يكبر السحب على الأذرع، وضغط الزيت الذي يغذي محاملها",
+   "label_en": "Show in the cockpit: the rpm, which makes the pull on the rods grow, and the oil pressure that feeds their bearings",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "throttle"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "قوية وخفيفة معاً",
+   "heading_en": "Strong and light at once",
+   "text": "المطلوب من الذراع متناقض. يجب أن تكون صلبة حتى لا تنثني تحت الدفع، وخفيفة حتى لا يكبر السحب عند نهاية كل شوط، لأن وزنها نفسه مما يجب إيقافه. لذلك تُنحت ساقها على شكل الحرف I في أذرع كثيرة: يبقى المعدن على الحافتين حيث ينفع، ويُزال من الوسط.\n\nوللسبب نفسه تعود كل ذراع في التجميع إلى أسطوانتها وفي اتجاهها نفسه. هكذا يبقى توافقها مع مرفقها، ويبقى اتزان المحرك.",
+   "text_en": "What is asked of the rod is contradictory. It must be stiff so that it does not bend under the push, and light so that the pull at the end of every stroke does not grow, because its own weight is part of what has to be stopped. So in many rods the shank is shaped like the letter I: metal stays at the two edges, where it is useful, and is taken away from the middle.\n\nFor the same reason each rod goes back, in assembly, to its own cylinder and the same way round. This keeps its fit with its crankpin, and keeps the engine balanced."
+  },
+  {
+   "type": "steps",
+   "title": "ماذا يُفحص في الذراع عند العَمرة",
+   "title_en": "What is inspected on the rod at overhaul",
+   "items": [
+    "العين مع عدسة مكبرة: شقوق، تآكل، خدوش. ذراع ملتوية أو منحنية تُرفض بلا فحص آخر.",
+    "ظهر القشرتين ومقعدهما: التحام السطحين وتمزقهما (Galling)، كأنهما لُحما ثم نُزعا، يعني أن القشرة تحركت تحت حمل زائد، كالذي يأتي به تجاوز الدورات، وهذا يكفي لرفض الذراع كلها.",
+    "استقامة الذراع: يُدخل عمودان دقيقان في ثقبيها، ويُقاس أهما متوازيان.",
+    "الجلبة والمحمل: يُقاسان ويُقارنان بجدول الحدود."
+   ],
+   "items_en": [
+    "The eye with a magnifying glass: cracks, corrosion, scratches. A twisted or bent rod is rejected without further inspection.",
+    "The back of the shells and their seat: galling, metal that looks welded together and then torn apart, means that the shell moved under an excessive load, such as an overspeed brings, and this is enough to reject the whole rod.",
+    "The straightness of the rod: two accurate arbors are put into its two bores, and it is measured whether they are parallel.",
+    "The bushing and the bearing: they are measured and compared with the table of limits."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الغطاء ليس قطعة حرة",
+   "title_en": "The cap is not a free part",
+   "text": "غطاء كل ذراع لها وحدها. إن وُضع على ذراع أخرى أو قُلب فقد لا يبقى الثقب مستديراً، فيضيق غشاء الزيت في جهة. علّم كل غطاء قبل الفك بالطريقة التي يسمح بها الدليل، بلا خدش. وعزم البراغي وطريقة شدها، وهل تُستعمل ثانية أم تُبدّل، كلها من دليل عَمرة المحرك، لا من الذاكرة.",
+   "text_en": "The cap of each rod belongs to it alone. If it is put on another rod, or turned round, the bore may no longer be round, and the oil film becomes too thin on one side. Mark every cap before disassembly in the way the manual allows, without a scratch. The torque of the bolts, the way they are tightened, and whether they are used again or replaced all come from the engine's overhaul manual, not from memory."
+  },
+  {
+   "type": "check",
+   "q_ar": "انحدر طيار انحداراً حاداً وسريعاً والخانق شبه مغلق، فتجاوزت الدورات الحد لحظات. القدرة كانت قليلة. لماذا يُسجَّل الحادث ويُبلَّغ الفني؟",
+   "q_en": "A pilot descended steeply and fast with the throttle almost closed, and the rpm passed the limit for a few moments. The power was small. Why is it recorded and reported to the technician?",
+   "a_ar": "لأن شد الذراع وغطائها يأتي من سرعة المكبس، لا من ضغط الغاز. ثم يُنفَّذ ما يطلبه صانع المحرك بعد تجاوز الدورات.",
+   "a_en": "Because the pull on the rod and its cap comes from the speed of the piston, not from gas pressure. Then what the engine maker asks for after an overspeed is carried out."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن أشد ما تتحمله البراغي هو الاحتراق. الاحتراق يضغط الذراع، والبراغي تعمل حين تُشد.\n\nثانياً: الظن أن الطرف الصغير يدور حول مسماره. هو يتأرجح فقط.\n\nثالثاً: عدّ القشرة المخدوشة مشكلة محمل وحده. إن كان الخدش في ظهرها، فالذراع نفسها موضع السؤال.",
+   "text_en": "First: thinking that combustion is what loads the bolts most. Combustion squeezes the rod; the bolts work when it is stretched.\n\nSecond: thinking that the small end turns round its pin. It only swings.\n\nThird: treating a marked shell as a bearing problem alone. If the mark is on its back, the rod itself is in question."
+  },
+  {
+   "type": "text",
+   "heading": "خلاصة",
+   "heading_en": "Summary",
+   "text": "ذراع التوصيل تصل حركة مستقيمة بحركة دائرية، وتدفع الثمن ميلاً يضغط المكبس على الجدار. تُضغط في شوط القدرة، وتُشد في آخر شوط العادم، والغطاء وبراغيه يحملون الشد. طرفها الكبير مقسوم لأن العمود قطعة واحدة، ومحملها قشرتان على غشاء زيت. وكل ذراع بغطائها وأسطوانتها واتجاهها.",
+   "text_en": "The connecting rod joins a straight motion to a circular one, and pays for it with a tilt that presses the piston against the wall. It is squeezed on the power stroke and stretched at the end of the exhaust stroke, and the cap and its bolts carry the stretch. Its big end is split because the shaft is one piece, and its bearing is two shells on a film of oil. Each rod keeps its own cap, its own cylinder and its own way round."
+  }
+ ],
+ "key_terms": [
+  "connecting_rod",
+  "rod_cap",
+  "rod_bushing",
+  "bearing_shell",
+  "crankpin",
+  "piston_pin",
+  "oil_film",
+  "inertia",
+  "overspeed",
+  "galling"
+ ],
+ "facts_used": [
+  "engine.power_rpm"
+ ],
+ "parts": [
+  "connecting_rod",
+  "rod_cap",
+  "rod_bolt",
+  "rod_bearing",
+  "piston_pin_bushing",
+  "piston_pin",
+  "crankshaft"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الأثر الذي يرسمه مركز الطرف الكبير للذراع؟",
+   "q_en": "What track does the center of the rod's big end draw?",
+   "choices_ar": [
+    "خطاً مستقيماً",
+    "شكلاً بيضوياً",
+    "دائرة",
+    "لا يتحرك"
+   ],
+   "choices_en": [
+    "A straight line",
+    "An oval",
+    "A circle",
+    "It does not move"
+   ],
+   "answer": 2,
+   "explain_ar": "الطرف الكبير مربوط بالمرفق، والمرفق يدور على دائرة حول خط الدوران.",
+   "explain_en": "The big end is tied to the crankpin, and the crankpin goes round a circle about the line of rotation."
+  },
+  {
+   "q_ar": "متى يقع أكبر حمل على الغطاء وبراغيه؟",
+   "q_en": "When do the cap and its bolts carry their largest load?",
+   "choices_ar": [
+    "في آخر شوط العادم، حين يجب إيقاف المكبس وسحبه",
+    "في وسط شوط القدرة",
+    "والمحرك متوقف",
+    "في وسط شوط الانضغاط"
+   ],
+   "choices_en": [
+    "At the end of the exhaust stroke, when the piston must be stopped and pulled back",
+    "In the middle of the power stroke",
+    "With the engine stopped",
+    "In the middle of the compression stroke"
+   ],
+   "answer": 0,
+   "explain_ar": "القصور الذاتي يريد للمكبس أن يكمل، والمرفق يسحبه عبر الغطاء.",
+   "explain_en": "Inertia wants the piston to go on, and the crankpin pulls it back through the cap."
+  },
+  {
+   "q_ar": "لماذا الطرف الكبير مقسوم نصفين؟",
+   "q_en": "Why is the big end split in two?",
+   "choices_ar": [
+    "ليصير أخف فقط",
+    "ليدخل الزيت من الشق",
+    "لأن المحمل لا يُصنع إلا هكذا",
+    "لأن عمود المرفق قطعة واحدة لا تقبل حلقة كاملة من طرفها"
+   ],
+   "choices_en": [
+    "Only to make it lighter",
+    "So that oil enters through the joint",
+    "Because a bearing can be made no other way",
+    "Because the crankshaft is one piece and a complete ring cannot be slid onto it from its end"
+   ],
+   "answer": 3,
+   "explain_ar": "يوضع النصفان على المرفق من جهتين ثم يُجمعان بالبراغي.",
+   "explain_en": "The two halves are placed on the crankpin from both sides and then joined with bolts."
+  },
+  {
+   "q_ar": "وجد الفني على ظهر قشرة المحمل معدناً كأنه التحم ثم تمزق. ما القرار؟",
+   "q_en": "The technician finds metal on the back of a bearing shell that looks welded and then torn. What is the decision?",
+   "choices_ar": [
+    "تُصقل القشرة وتُركّب",
+    "تُرفض الذراع كلها",
+    "تُقلب القشرة إلى الجهة الأخرى",
+    "يُزاد الزيت فقط"
+   ],
+   "choices_en": [
+    "Polish the shell and fit it",
+    "Reject the whole rod",
+    "Turn the shell the other way round",
+    "Only add oil"
+   ],
+   "answer": 1,
+   "explain_ar": "هذا الأثر يعني حركة بين القشرة والذراع تحت حمل زائد، وهو يضعف معدن الذراع.",
+   "explain_en": "This mark means movement between shell and rod under an excessive load, and it weakens the metal of the rod."
+  },
+  {
+   "q_ar": "أين تبلغ الذراع أشد ميلها؟",
+   "q_en": "Where does the rod reach its greatest tilt?",
+   "choices_ar": [
+    "في أعلى الشوط",
+    "في أسفل الشوط",
+    "قرب وسط الشوط",
+    "لا تميل أبداً"
+   ],
+   "choices_en": [
+    "At the top of the stroke",
+    "At the bottom of the stroke",
+    "Near the middle of the stroke",
+    "It never tilts"
+   ],
+   "answer": 2,
+   "explain_ar": "عند طرفي الشوط تقع الذراع على خط الأسطوانة. بينهما يبتعد المرفق عن هذا الخط فتميل.",
+   "explain_en": "At the two ends of the stroke the rod lies on the line of the cylinder. Between them the crankpin moves away from that line and the rod tilts."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, pp. 1-9 to 1-11 (connecting rods, plain type; Figures 1-10 and 1-11), p. 1-22 (plain bearings)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-1 (oil film under the power stroke load), p. 6-12 (oil to the rod bearings)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-5 (rod inspection, galling), pp. 10-9 to 10-10 (rod alignment)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (engine)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ذراع محرك 172S من النوع البسيط، بغطاء وبرغيين وقشرتين وجلبة في الطرف الصغير.",
+   "reason": "PP ص 1-11 يصف هذا النوع لكل المحركات المتقابلة؛ التفاصيل كما يرسمها المجسّم، وتُطابق مع كتالوج قطع هذا المحرك الذي لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "الشد في آخر شوط العادم يقع على الغطاء والبراغي، ويكبر بمربع الدورات.",
+   "reason": "PP ص 1-9 يذكر قوى القصور عند نهاية كل شوط بلا تفصيل؛ التوزيع والتربيع من فيزياء الحركة، يراجعهما مختص."
+  },
+  {
+   "claim_ar": "ساق الذراع على شكل الحرف I.",
+   "reason": "PP ص 1-9 يذكر الشكلين I وH لأذرع المحركات الشعاعية؛ شكل ذراع هذا المحرك يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الضغط الجانبي للمكبس من أسباب تآكل الجدار بغير تساوٍ.",
+   "reason": "نتيجة من ميل الذراع؛ يراجعها مختص أو دليل العَمرة."
+  },
+  {
+   "claim_ar": "غطاء وُضع على ذراع أخرى أو قُلب قد لا يبقى معه الثقب مستديراً.",
+   "reason": "PP ص 1-11 يطلب أن تعود كل ذراع إلى أسطوانتها وبوضعها نفسه، ولا يذكر استدارة الثقب؛ التعليل من بطاقة الغطاء في الموقع ومعرفة ورشة عامة، يُطابق مع دليل عَمرة المحرك."
+  },
+  {
+   "claim_ar": "في انحدار سريع قد يدير الهواء المروحة فوق حد الدورات والقدرة قليلة.",
+   "reason": "PP ص 10-5 يربط تجاوز الدورات بحمل زائد على الطرف الكبير، وAFH ص 12-8 يقول إن المروحة الثابتة السرعة تسمح بنزول بقدرة بلا تجاوز دورات؛ أما أن الهواء يدير المروحة الثابتة الخطوة في انحدار سريع فمعرفة عامة يراجعها مختص."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
