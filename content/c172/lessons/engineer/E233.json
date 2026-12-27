@@ -1,0 +1,327 @@
+{
+ "id": "E233",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 200,
+ "title_ar": "المفاتيح وأنواعها",
+ "title_en": "Switches and their types",
+ "ata": [
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يحدد عدد أقطاب المفتاح ورمياته ويقرأ أسماء SPST وSPDT وDPST وDPDT.",
+  "أن يفرق بين المفتاح الذي يثبت والمفتاح اللحظي، ويعطي مثالاً على كل منهما من قمرة 172S.",
+  "أن يشرح لماذا يرهق المصباح والمحرك والملف المفتاح أكثر مما يقوله تياره المستمر.",
+  "أن يفحص مفتاحاً بمقياس المقاومة في كل وضع."
+ ],
+ "objectives_en": [
+  "Tell the number of poles and throws of a switch and read the names SPST, SPDT, DPST and DPDT.",
+  "Tell a switch that stays from a momentary one, and give an example of each from the 172S cockpit.",
+  "Explain why a lamp, a motor and a coil strain a switch more than its steady current suggests.",
+  "Check a switch with an ohmmeter in every position."
+ ],
+ "summary_ar": "ما الذي خلف العتلة: الأقطاب والرميات، والمفتاح الذي يثبت والذي يعيده نابض، ولماذا يرهقه المصباح عند الإغلاق والملف عند الفتح. ثم اقرأ مفاتيح قمرة سيسنا 172S بهذه العين وافحصها بمقياس المقاومة.",
+ "summary_en": "What is behind the lever: poles and throws, the switch that stays and the one a spring returns, and why a lamp strains it on closing and a coil on opening. Then read the switches of the Cessna 172S cockpit in this way and check them with an ohmmeter.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "مفتاحان متشابهان من الخارج",
+   "heading_en": "Two switches that look the same",
+   "text": "عتلتان في لوحة واحدة، لهما الشكل نفسه. خلف الأولى نقطتا تلامس، وخلف الثانية ست. ركّبت إحداهما مكان الأخرى فعملت الدائرة، ثم بعد أسابيع بقي الضوء مضيئاً والعتلة على OFF.\n\nما تلمسه إصبعك من المفتاح (Switch) هو العتلة. والذي يعمل هو ما خلفها: كم دائرة يفتح، وكم طريقاً يختار، وهل يثبت مكانه، وأي حمل يتحمل. هذا الدرس عن تلك الأسئلة الأربعة. أما ما يفعله كل مفتاح في الرحلة فراجعه في الدرس P023.",
+   "text_en": "Two levers on one panel have the same shape. Behind the first there are two contacts and behind the second there are six. One was fitted in place of the other and the circuit worked; weeks later the light stayed on with the lever at OFF.\n\nWhat your finger touches of a switch is the lever. What does the work is behind it: how many circuits it opens, how many ways it chooses between, whether it stays where you put it, and which load it can take. This lesson is about those four questions. For what each switch does in a flight, see lesson P023."
+  },
+  {
+   "type": "text",
+   "heading": "القطب والرمية",
+   "heading_en": "The pole and the throw",
+   "text": "في الداخل شفرة معدنية تتحرك. كل شفرة قطب (Switch pole, ATA 24)، وعدد الأقطاب هو عدد الدوائر المنفصلة التي يحركها المفتاح معاً. وكل نقطة تستطيع الشفرة أن تصل إليها رمية (Switch throw, ATA 24)، وعدد الرميات هو عدد الطرق المتاحة لكل قطب.\n\nمن العددين يأتي الاسم. SPST قطب واحد ورمية واحدة: يصل دائرة أو يفصلها. وSPDT قطب واحد ورميتان: يوجه التيار إلى طريق أو إلى آخر. وDPST قطبان ورمية واحدة: دائرتان بعتلة واحدة. وDPDT قطبان، ولكل منهما رميتان.",
+   "text_en": "Inside, a metal blade moves. Each blade is a switch pole (ATA 24), and the number of poles is the number of separate circuits that the switch moves together. Each point that the blade can reach is a switch throw (ATA 24), and the number of throws is the number of ways open to each pole.\n\nThe name comes from the two numbers. SPST is one pole and one throw: it connects a circuit or breaks it. SPDT is one pole and two throws: it sends the current one way or the other. DPST is two poles and one throw: two circuits with one lever. DPDT is two poles, each with two throws."
+  },
+  {
+   "type": "text",
+   "heading": "هل يثبت مكانه؟",
+   "heading_en": "Does it stay where you put it?",
+   "text": "المفتاح ذو الرميتين قد يكون له وضعان، فيكون القطب متصلاً بإحداهما دائماً. وقد يكون له وضع ثالث في الوسط لا يلمس فيه شيئاً، وهو OFF.\n\nوبعض المفاتيح لا يثبت. المفتاح اللحظي (Momentary switch, ATA 24) يعيده نابض حين ترفع إصبعك. وله نوعان كما في المرحّل (راجع الدرس E138): نوع مفتوح في العادة ينغلق ما دمت تضغط، ونوع مغلق في العادة ينفتح ما دمت تضغط.\n\nوالمفتاح الدقيق (Microswitch, ATA 24) لا تضغطه إصبع أصلاً. تكفيه حركة صغيرة من قطعة متحركة، ولذلك يعمل مفتاح حد (Limit switch) يوقف محرك القلابات عند نهاية المشوار.",
+   "text_en": "A double-throw switch may have two positions, and then the pole is always connected to one of the throws. Or it has a third position in the center where it touches nothing, and that is OFF.\n\nSome switches do not stay. A momentary switch (ATA 24) is returned by a spring when you lift your finger. It has two kinds, as in the relay (see lesson E138): a normally open one that closes only while you press, and a normally closed one that opens only while you press.\n\nA microswitch (ATA 24) is not pressed by a finger at all. A small movement of a moving part is enough for it, and so it works as a limit switch that stops the flap motor at the end of the travel."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "pole_throw",
+   "caption": "مفتاح واحد يكبر خطوة بعد خطوة، ثم يصير مفتاحين من قمرة 172S. الرسم للفكرة لا للشكل الحقيقي",
+   "caption_en": "One switch grows step by step, then becomes two switches of the 172S cockpit. The drawing shows the idea, not the real shape",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "قطب واحد ورمية واحدة. ترفع العتلة فينزل طرفها الداخلي بالشفرة إلى نقطة التلامس، ويضيء المصباح.",
+     "text_en": "One pole and one throw. You raise the lever, its inner end carries the blade down to the contact, and the lamp lights."
+    },
+    {
+     "at": 0.16,
+     "show": 0.265,
+     "text": "أضفنا رمية ثانية فوق الشفرة. العتلة إلى الأسفل الآن لا تفصل، بل تنقل التيار إلى المصباح الآخر.",
+     "text_en": "We added a second throw above the blade. Lever down no longer breaks the circuit; it moves the current to the other lamp."
+    },
+    {
+     "at": 0.32,
+     "show": 0.42,
+     "text": "لبعض هذه المفاتيح وضع ثالث في الوسط. الشفرة بين النقطتين لا تلمس أياً منهما: هذا هو OFF.",
+     "text_en": "Some of these switches have a third position in the center. The blade is between the two contacts and touches neither: this is OFF."
+    },
+    {
+     "at": 0.46,
+     "show": 0.59,
+     "text": "قطب ثانٍ على الوصلة نفسها. عتلة واحدة تحرك دائرتين، والوصلة عازلة، فلا يعبر تيار من واحدة إلى الأخرى.",
+     "text_en": "A second pole on the same link. One lever moves two circuits, and the link is insulated, so no current crosses from one to the other."
+    },
+    {
+     "at": 0.64,
+     "show": 0.745,
+     "text": "في MASTER لكل قطب نصفه. تطفئ ALT وحده فيبقى BAT، أما إطفاء BAT فيسحب ALT معه.",
+     "text_en": "In MASTER each pole has its own half. You turn ALT off alone and BAT stays, but turning BAT off pulls ALT with it."
+    },
+    {
+     "at": 0.82,
+     "show": 0.925,
+     "text": "مفتاح STBY BATT يثبت على ARM وعلى OFF. أما TEST فتمسكه بإصبعك، وحين ترفعها يعيده النابض إلى OFF.",
+     "text_en": "The STBY BATT switch stays at ARM and at OFF. TEST you hold with your finger, and when you lift it the spring returns the lever to OFF."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اقرأ مفاتيح 172S من جديد",
+   "heading_en": "Read the switches of the 172S again",
+   "text": "المفتاح الرئيسي MASTER مفتاح متأرجح (Rocker switch, ATA 24) بقطبين، لكل قطب نصفه: BAT وALT. وبينهما رباط: لا يصل ALT إلى ON إلا وBAT معه، ويمكن إطفاء ALT وحده. ومفتاح AVIONICS بقطبين أيضاً، نصف لكل ناقل، والنصفان مستقلان.\n\nمفتاح STBY BATT بعتلة (Toggle switch, ATA 24) وثلاثة أوضاع: يثبت على ARM وعلى OFF، ولا يثبت على TEST. ومفتاح الإشعال مثال على المفتاح الدوّار، يختار بين مواقعه، وموقع START وحده لحظي. ومفاتيح الأضواء عتلات تثبت، والأعلى تشغيل.\n\nوعلى العجلة أزرار لحظية: زر الإرسال، وفصل الطيار الآلي، ومفتاح الموازنة الكهربائية بنصفيه. ما يجب أن يتوقف حين ترفع يدك يُصنع لحظياً.",
+   "text_en": "The MASTER switch is a rocker switch (ATA 24) with two poles, and each pole has its own half: BAT and ALT. There is a tie between them: ALT cannot be at ON without BAT, and ALT can be turned off alone. The AVIONICS switch has two poles as well, one half for each bus, and the halves are independent.\n\nThe STBY BATT switch is a toggle switch (ATA 24) with three positions: it stays at ARM and at OFF, and it does not stay at TEST. The ignition switch is an example of a rotary switch that chooses between its positions, and only START is momentary. The light switches are toggles that stay, and up is on.\n\nOn the control wheel there are momentary buttons: push-to-talk, autopilot disconnect, and the electric trim switch with its two halves. What must stop when you lift your hand is made momentary."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: MASTER وAVIONICS وSTBY BATT ومفاتيح الأضواء والإشعال وذراع القلابات وزر الإرسال",
+   "label_en": "Show in the cockpit: MASTER, AVIONICS, STBY BATT, the light switches, the ignition switch, the flap lever and the push-to-talk button",
+   "panel": "nxi",
+   "hotspots": [
+    "master_switch",
+    "avionics_switch",
+    "stby_batt_switch",
+    "electrical_switches",
+    "ignition_switch",
+    "flap_lever_indicator",
+    "mic_switch"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أصعب لحظتين",
+   "heading_en": "The two hardest moments",
+   "text": "المفتاح المغلق يرتاح. المتاعب عند الإغلاق وعند الفتح.\n\nعند الإغلاق: الفتيل البارد في المصباح المتوهج مقاومته صغيرة، فيسحب لحظة التشغيل تياراً قد يبلغ خمسة عشر ضعف تياره المستمر. هذا تيار الاندفاع (Inrush current, ATA 24). ومحرك المضخة أو القلابات يبدأ أيضاً بأضعاف تياره. وقد تلتحم نقطتا التلامس في تلك اللحظة.\n\nعند الفتح: الملف يخزن طاقة في مجاله، فتخرج قوساً بين النقطتين. لهذا تقفز الشفرة في المفتاح الجيد قفزاً، مهما حركت العتلة ببطء، فلا يطول القوس.\n\nلذلك لا يكفي الرقم المكتوب على جسم المفتاح، لأنه للتيار المستمر والنقطتان مغلقتان. جدول الكتاب يقسمه على معامل حسب الحمل. وفي نظام {{fact:elec.system}} أكبر المعاملات للمصابيح المتوهجة، ثم الملفات، ثم المحركات، وأصغرها للمسخنات. ومفتاح المصابيح لا يُحمَّل إلا ثمن رقمه.",
+   "text_en": "A closed switch is at rest. The trouble comes when it closes and when it opens.\n\nWhen it closes: the cold filament of an incandescent lamp has a small resistance, so at the moment of switching on it draws a current that may reach fifteen times its steady current. This is the inrush current (ATA 24). The motor of a pump or of the flaps also starts with several times its current. The two contacts may weld together at that moment.\n\nWhen it opens: a coil stores energy in its field, and the energy comes out as an arc between the contacts. That is why the blade of a good switch snaps across, however slowly you move the lever, so that the arc does not last.\n\nSo the figure written on the body of the switch is not enough, because it is for steady current with the contacts closed. The handbook's table divides it by a factor that depends on the load. In a {{fact:elec.system}} system the largest factor is for incandescent lamps, then coils, then motors, and the smallest is for heaters. A switch for lamps is loaded with only one eighth of its figure."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "العتلة عادت، والدائرة مغلقة",
+   "title_en": "The lever has returned and the circuit is still closed",
+   "text": "قد ينكسر شيء داخل المفتاح ذي النابض، فترجع العتلة أو الزر إلى OFF وتبقى النقطتان متلاصقتين. لا تصدّق العتلة: صدّق الحمل، ثم جهاز القياس. ولا تستعمل قاطع الدائرة بديلاً عن المفتاح كل يوم، فذلك يقصّر عمره.",
+   "text_en": "Something may break inside a spring-loaded switch, so that the lever or the button returns to OFF while the contacts stay together. Do not believe the lever: believe the load, and then the meter. And do not use a circuit breaker in place of the switch every day; that shortens its life."
+  },
+  {
+   "type": "steps",
+   "title": "افحص مفتاحاً",
+   "title_en": "Check a switch",
+   "items": [
+    "اعزل البطارية الرئيسية والبطارية الاحتياطية بطريقة دليل الصيانة، ثم افصل سلكاً عن المفتاح حتى لا تقيس الدائرة كلها.",
+    "ضع مقياس المقاومة بين القطب ورميته. في وضع ON تريد مقاومة قريبة من الصفر.",
+    "في وضع OFF تريد ما لا نهاية. قراءة صغيرة هنا تعني نقطتين ملتحمتين.",
+    "كرر القياس لكل قطب ولكل رمية، وللوضع اللحظي وأنت ممسك به ثم بعد تركه.",
+    "حرك العتلة من جانب إلى جانب. رخاوة غير معتادة تنذر بعطل قريب، حتى لو نجح القياس."
+   ],
+   "items_en": [
+    "Isolate the main battery and the standby battery in the way the maintenance manual gives, then take one wire off the switch so that you do not measure the whole circuit.",
+    "Put the ohmmeter between the pole and its throw. At ON you want a resistance close to zero.",
+    "At OFF you want infinity. A small reading here means two welded contacts.",
+    "Repeat it for each pole and each throw, and for the momentary position while you hold it and after you let go.",
+    "Move the lever from side to side. Unusual looseness warns of an early failure, even if the measurement was good."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مفتاح STBY BATT على TEST والمصباح الأخضر مضيء. رفعت يدك فبقيت العتلة على TEST. هل يهم ذلك؟",
+   "q_en": "The STBY BATT switch is at TEST and the green lamp is on. You lift your hand and the lever stays at TEST. Does it matter?",
+   "a_ar": "نعم. هذا الوضع لحظي، والنابض هو الذي يخرج العتلة منه. بقاؤها يعني نابضاً أو آلية معطوبة، والبطارية ليست على ARM فلا تُشحن ولا تنتظر العطل. سجّله، ولا تكتفِ بدفع العتلة بيدك.",
+   "a_en": "Yes. This position is momentary, and the spring is what brings the lever out of it. If it stays, the spring or the mechanism has failed, and the battery is not at ARM, so it is not being charged and is not standing by. Write it up; do not just push the lever back by hand."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: مفتاح بديل يشبه الأصلي. البديل يكون من الصانع نفسه والطراز نفسه.\n\nثانياً: مفتاح صُنف للتيار المتناوب في دائرة تيار مستمر. قدرته هنا أقل مما كُتب عليه.\n\nثالثاً: الخلط بين الأقطاب والأوضاع. مفتاح بثلاثة أوضاع قد يكون بقطب واحد.",
+   "text_en": "First: a replacement that looks like the original. The replacement has the same make and the same model.\n\nSecond: a switch rated for alternating current in a direct current circuit. Here it can carry less than its marking says.\n\nThird: mixing up poles and positions. A switch with three positions may have a single pole."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "عُدّ الأقطاب لتعرف كم دائرة، والرميات لتعرف كم طريقاً، واسأل هل يثبت المفتاح أم يعيده نابض. ثم انظر إلى الحمل: المصباح والمحرك يرهقان المفتاح عند الإغلاق، والملف عند الفتح. والحكم الأخير لمقياس المقاومة لا لموضع العتلة.",
+   "text_en": "Count the poles to know how many circuits, count the throws to know how many ways, and ask whether the switch stays or a spring returns it. Then look at the load: a lamp and a motor strain the switch when it closes, and a coil when it opens. The last word belongs to the ohmmeter, not to the position of the lever."
+  }
+ ],
+ "key_terms": [
+  "switch_pole",
+  "switch_throw",
+  "momentary_switch",
+  "toggle_switch",
+  "rocker_switch",
+  "microswitch",
+  "limit_switch",
+  "inrush_current",
+  "master_switch",
+  "normally_open_contacts",
+  "normally_closed_contacts"
+ ],
+ "facts_used": [
+  "elec.system"
+ ],
+ "parts": [
+  "master_avionics_switches",
+  "standby_battery_switch",
+  "light_switches",
+  "ignition_switch",
+  "flap_switch_indicator",
+  "ptt_switch",
+  "electric_trim_switch"
+ ],
+ "cockpit": [
+  "master_switch",
+  "avionics_switch",
+  "stby_batt_switch",
+  "electrical_switches",
+  "ignition_switch",
+  "flap_lever_indicator",
+  "mic_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "مفتاح بعتلة واحدة يفصل دائرتين منفصلتين معاً، ولكل دائرة طريق واحد. ما اسمه؟",
+   "q_en": "One lever breaks two separate circuits together, and each circuit has one way. What is it called?",
+   "choices_ar": [
+    "SPST",
+    "SPDT",
+    "DPST",
+    "DPDT"
+   ],
+   "choices_en": [
+    "SPST",
+    "SPDT",
+    "DPST",
+    "DPDT"
+   ],
+   "answer": 2,
+   "explain_ar": "دائرتان تعني قطبين (DP)، وطريق واحد لكل منهما يعني رمية واحدة (ST).",
+   "explain_en": "Two circuits mean two poles (DP), and one way for each means a single throw (ST)."
+  },
+  {
+   "q_ar": "متى تكون النقطتان معرضتين للالتحام في دائرة مصباح متوهج؟",
+   "q_en": "When are the contacts at risk of welding in an incandescent lamp circuit?",
+   "choices_ar": [
+    "لحظة الإغلاق والفتيل بارد",
+    "بعد ساعة من التشغيل",
+    "والمفتاح مفتوح",
+    "عند ضعف البطارية"
+   ],
+   "choices_en": [
+    "At the moment of closing, with a cold filament",
+    "After an hour of use",
+    "While the switch is open",
+    "When the battery is weak"
+   ],
+   "answer": 0,
+   "explain_ar": "الفتيل البارد مقاومته صغيرة، فيسحب لحظة أضعاف تياره المستمر.",
+   "explain_en": "A cold filament has a small resistance, so for a moment it draws many times its steady current."
+  },
+  {
+   "q_ar": "أي هذه الأوضاع في قمرة 172S لحظي؟",
+   "q_en": "Which of these positions in the 172S cockpit is momentary?",
+   "choices_ar": [
+    "BAT على ON",
+    "TEST في مفتاح STBY BATT",
+    "NAV على ON",
+    "ARM في مفتاح STBY BATT"
+   ],
+   "choices_en": [
+    "BAT at ON",
+    "TEST on the STBY BATT switch",
+    "NAV at ON",
+    "ARM on the STBY BATT switch"
+   ],
+   "answer": 1,
+   "explain_ar": "TEST يُمسك باليد، ويعيده النابض إلى OFF حين تتركه. والباقي يثبت مكانه.",
+   "explain_en": "TEST is held by hand, and the spring returns it to OFF when you let go. The others stay where they are put."
+  },
+  {
+   "q_ar": "العتلة على OFF، ومقياس المقاومة يقرأ قريباً من الصفر بين القطب والرمية، والسلك مفصول. ماذا تستنتج؟",
+   "q_en": "The lever is at OFF, the ohmmeter reads close to zero between the pole and the throw, and the wire is off. What do you conclude?",
+   "choices_ar": [
+    "المفتاح سليم",
+    "البطارية فارغة",
+    "السلك مقطوع",
+    "النقطتان ملتصقتان في الداخل"
+   ],
+   "choices_en": [
+    "The switch is good",
+    "The battery is flat",
+    "The wire is broken",
+    "The contacts are stuck together inside"
+   ],
+   "answer": 3,
+   "explain_ar": "في OFF يجب أن تقرأ ما لا نهاية. الصفر يعني أن الدائرة مغلقة مهما قالت العتلة.",
+   "explain_en": "At OFF you should read infinity. Zero means that the circuit is closed, whatever the lever says."
+  },
+  {
+   "q_ar": "لماذا تقفز الشفرة قفزاً وإن حركت العتلة ببطء؟",
+   "q_en": "Why does the blade snap across even if you move the lever slowly?",
+   "choices_ar": [
+    "ليقصر زمن القوس بين النقطتين",
+    "ليسمع الطيار صوتاً",
+    "ليقل وزن المفتاح",
+    "ليزيد عدد الأقطاب"
+   ],
+   "choices_en": [
+    "To shorten the time of the arc between the contacts",
+    "So that the pilot hears a sound",
+    "To make the switch lighter",
+    "To add poles"
+   ],
+   "answer": 0,
+   "explain_ar": "القوس يحرق النقطتين ما دامتا قريبتين. الحركة السريعة تبعدهما بسرعة.",
+   "explain_en": "The arc burns the contacts as long as they are close. A quick movement takes them apart quickly."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-95 to 9-98 (switches: momentary contacts, ratings, poles and throws, toggle, rocker, rotary and micro switches; Figures 9-165 to 9-168)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-30 to 12-32 (poles, throws and positions, momentary and normally open or closed switches, microswitches, rotary selector switches)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-51 and 11-53, p. 11-16 to 11-17 (breaker used as a switch, switch inspection, ratings, Table 11-4 derating factors)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-48 (MASTER switch) and p. 7-49 (STBY BATT and AVIONICS switches)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
