@@ -2258,5 +2258,195 @@
   "title_en": "Decoding a TAF",
   "title_ar": "فك توقعات TAF",
   "sources_hint": "AWH ch27"
+ },
+ {
+  "id": "P227",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 227,
+  "title_en": "The winds aloft forecast",
+  "title_ar": "توقعات الرياح العليا",
+  "sources_hint": "AWH ch27"
+ },
+ {
+  "id": "P228",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 228,
+  "title_en": "Surface analysis and prognostic charts",
+  "title_ar": "خرائط التحليل السطحي والتوقعات",
+  "sources_hint": "AWH ch25, AWH ch27"
+ },
+ {
+  "id": "P229",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 229,
+  "title_en": "Reading weather radar",
+  "title_ar": "قراءة رادار الطقس",
+  "sources_hint": "AWH ch15"
+ },
+ {
+  "id": "P230",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 230,
+  "title_en": "Satellite pictures: visible and infrared",
+  "title_ar": "صور الأقمار الصناعية: المرئية والحرارية",
+  "sources_hint": "AWH ch24"
+ },
+ {
+  "id": "P231",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 231,
+  "title_en": "The life of a thunderstorm cell",
+  "title_ar": "حياة خلية العاصفة الرعدية",
+  "sources_hint": "AWH ch22"
+ },
+ {
+  "id": "P232",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 232,
+  "title_en": "The microburst",
+  "title_ar": "الانفجار الهوائي الصغير",
+  "sources_hint": "AWH ch22"
+ },
+ {
+  "id": "P233",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 233,
+  "title_en": "Icing types: clear, rime and mixed",
+  "title_ar": "أنواع التجمد: الصافي والخشن والمختلط",
+  "sources_hint": "AWH ch20"
+ },
+ {
+  "id": "P234",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 234,
+  "title_en": "Types of fog",
+  "title_ar": "أنواع الضباب",
+  "sources_hint": "AWH ch18"
+ },
+ {
+  "id": "P235",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 235,
+  "title_en": "Mountain waves",
+  "title_ar": "الموجات الجبلية",
+  "sources_hint": "AWH ch16"
+ },
+ {
+  "id": "P236",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 236,
+  "title_en": "Turbulence: causes and intensity",
+  "title_ar": "المطبات: الأسباب والشدة",
+  "sources_hint": "AWH ch19"
+ },
+ {
+  "id": "P237",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 237,
+  "title_en": "How a VOR works",
+  "title_ar": "كيف تعمل محطة VOR",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P238",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 238,
+  "title_en": "TO, FROM and the course needle",
+  "title_ar": "قراءة TO وFROM وإبرة المسار",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P239",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 239,
+  "title_en": "Intercepting and tracking a radial",
+  "title_ar": "اعتراض الشعاع وتتبعه",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P240",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 240,
+  "title_en": "Finding your position with two VORs",
+  "title_ar": "تحديد موقعك بمحطتَي VOR",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P241",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 241,
+  "title_en": "DME and slant range",
+  "title_ar": "جهاز DME والمسافة المائلة",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P242",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 242,
+  "title_en": "NDB and ADF",
+  "title_ar": "منارة NDB وجهاز ADF",
+  "sources_hint": "PHAK ch16"
+ },
+ {
+  "id": "P243",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 243,
+  "title_en": "WAAS and RAIM: can GPS be trusted now?",
+  "title_ar": "نظاما WAAS وRAIM: هل نثق بـGPS الآن؟",
+  "sources_hint": "AIM ch1"
+ },
+ {
+  "id": "P244",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 244,
+  "title_en": "ADS-B Out and ADS-B In",
+  "title_ar": "نظام ADS-B: الإرسال والاستقبال",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P245",
+  "track": "pilot",
+  "module": "P24",
+  "module_title_ar": "الملاحة الراديوية والفضائية",
+  "order": 245,
+  "title_en": "Course, track and heading on the moving map",
+  "title_ar": "المسار المطلوب والفعلي والاتجاه على الخريطة",
+  "sources_hint": "PHAK ch16, IFH ch5"
  }
 ]
