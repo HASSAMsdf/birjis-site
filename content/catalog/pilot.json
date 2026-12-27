@@ -2088,5 +2088,175 @@
   "title_en": "The accelerated stall",
   "title_ar": "الانهيار المتسارع",
   "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P210",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 210,
+  "title_en": "The cross-control stall",
+  "title_ar": "انهيار التحكم المتقاطع",
+  "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P211",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 211,
+  "title_en": "The elevator trim stall",
+  "title_ar": "انهيار موازن الرافع",
+  "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P212",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 212,
+  "title_en": "The secondary stall",
+  "title_ar": "الانهيار الثانوي",
+  "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P213",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 213,
+  "title_en": "The four phases of a spin",
+  "title_ar": "المراحل الأربع للدوران المغزلي",
+  "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P214",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 214,
+  "title_en": "The spiral dive",
+  "title_ar": "الغوص الحلزوني",
+  "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P215",
+  "track": "pilot",
+  "module": "P21",
+  "module_title_ar": "المناورات بالتفصيل",
+  "order": 215,
+  "title_en": "Upset prevention and recovery",
+  "title_ar": "تجنّب الخروج عن وضعية الطيران والتعافي منه",
+  "sources_hint": "AFH ch5"
+ },
+ {
+  "id": "P216",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 216,
+  "title_en": "Reading a takeoff distance table",
+  "title_ar": "قراءة جدول مسافة الإقلاع",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P217",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 217,
+  "title_en": "Headwind, tailwind and crosswind components",
+  "title_ar": "مركّبات الريح: الأمامية والخلفية والجانبية",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P218",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 218,
+  "title_en": "Runway surface and slope",
+  "title_ar": "سطح المدرج وميله",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P219",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 219,
+  "title_en": "Best angle and best rate of climb",
+  "title_ar": "أفضل زاوية صعود وأفضل معدل صعود",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P220",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 220,
+  "title_en": "What weight does to every number",
+  "title_ar": "أثر الوزن في كل رقم أداء",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P221",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 221,
+  "title_en": "Range and endurance",
+  "title_ar": "المدى ومدة البقاء في الجو",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P222",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 222,
+  "title_en": "Reading a cruise table",
+  "title_ar": "قراءة جدول التطواف",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P223",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 223,
+  "title_en": "What changes the landing distance",
+  "title_ar": "ما الذي يغيّر مسافة الهبوط",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P224",
+  "track": "pilot",
+  "module": "P22",
+  "module_title_ar": "الأداء بالتفصيل",
+  "order": 224,
+  "title_en": "V-speeds: what each one protects",
+  "title_ar": "السرعات المرجعية: ماذا تحمي كل واحدة",
+  "sources_hint": "PHAK ch11"
+ },
+ {
+  "id": "P225",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 225,
+  "title_en": "Decoding a METAR group by group",
+  "title_ar": "فك تقرير METAR مجموعة مجموعة",
+  "sources_hint": "AWH ch24"
+ },
+ {
+  "id": "P226",
+  "track": "pilot",
+  "module": "P23",
+  "module_title_ar": "قراءة الطقس من التقارير",
+  "order": 226,
+  "title_en": "Decoding a TAF",
+  "title_ar": "فك توقعات TAF",
+  "sources_hint": "AWH ch27"
  }
 ]
