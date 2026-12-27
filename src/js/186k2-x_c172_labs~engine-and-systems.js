@@ -2885,7 +2885,7 @@ LAB.pfd=function(P){
   else if(page==="eis"){ ctl=[{k:"rpm",ar:PF.cRpm,min:500,max:2900,step:10,v:2300,f:function(v){ return nf(v)+" RPM"; }},{k:"op",ar:PF.cOp,min:0,max:130,step:1,v:65,f:function(v){ return nf(v)+" psi"; }},
       {k:"ot",ar:PF.cOt,min:60,max:270,step:1,v:180,f:function(v){ return nf(v)+" °F"; }}]; tog=[{k:"fx",ar:PF.tX,v:false}]; }
   else if(page==="esp"){ ctl=[{k:"spd",ar:PF.cSpd,min:40,max:120,step:1,v:70,f:kt}]; tog=[{k:"ap",ar:PF.tAp,v:false},{k:"esp",ar:PF.tEsp,v:true}];
-    pre=[{ar:PF.pSlow,set:{spd:LSP!=null?LSP-6:52,ap:false,esp:true}},{ar:PF.pAp,set:{spd:95,ap:true}}]; }
+    pre=[{ar:PF.pSlow,set:{spd:LSP!=null?LSP-6:54,ap:false,esp:true}},{ar:PF.pAp,set:{spd:95,ap:true}}]; }
   else { ctl=[{k:"b0",ar:PF.cB0,min:0,max:60,step:5,v:30,f:dg}]; pre=[{ar:PF.pNH,set:{cs:0,i:0}},{ar:PF.pNL,set:{cs:1,i:0}}];
     act={ar:PF.rec,fn:function(st){ var n=(st.cs?PF.NL:PF.NH).length; st.i=(st.i|0)>=n?0:(st.i|0)+1; if(st.i===0) uInit(st); }};
     onSet=function(st,k){ if(k==="pre"||k==="b0"){ st.i=0; uInit(st); } }; }

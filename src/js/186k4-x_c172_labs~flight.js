@@ -549,7 +549,7 @@ LAB.aoa_stall=function(P){
       if(i<n-1){ var ax2=x-2, ay2=cyb; if(st.cbo&&i>=1) ln(g,[[ax2,ay2],[ax2-8,ay2]],K.alpha(C.muted,0.4),2,[2,2]); else K.flow(g,[[ax2,ay2],[ax2-8,ay2]],st.t,i<2?C.sys:C.gear,2,{v:run||i===0?20:0}); } }
     if(!M.ph) K.tx(g,AO.cables,M.pad+4,y1+h1-M.sm*0.4,{c:C.muted,s:M.sm,a:"left",mw:W*0.4});
   }
-  function preqF(v,fl){ var vs=fl?(wr?wr[0]:37):(gr?gr[0]:52), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
+  function preqF(v,fl){ var vs=fl?(wr?wr[0]:37):(gr?gr[0]:54), vm=vs*1.3, a3=(fl?0.16:0.1)/(vm*vm*vm); return a3*v*v*v+3*a3*Math.pow(vm,4)/v; }
   function drawSlow(g,W,H,st,C,M){
     var vs=st.fl?(wr?wr[0]:0):(gr?gr[0]:0), vm=vs*1.3, sp=st.sd, back=st.spd<vm, hn=st.spd<vs*1.09;
     var y0=head(g,W,C,M,AO.capSl,back?AO.back:AO.fSl1,{line:back?C.fuel:C.accent,tag:G.rel});
@@ -1982,7 +1982,7 @@ LAB.approach=function(P){
   var ctl=[], tog=[], pre=[], act=null, eq=[];
   function sig(da){ return Math.pow(Math.max(0.05,1-6.8756e-6*da),4.2559); }
   function landC(st){ var w=Wmax?st.W/Wmax:st.W/100, s=sig(st.da), h=st.hw/100, e=st.fs?0.1:0, fw=w*w, fd=1/s, fh=(1-h)*(1-h), fe=(1+e)*(1+e); return {fw:fw,fd:fd,fh:fh,fe:fe,r:fw*fd*fh*fe}; }
-  var VT=A30?(A30[0]+A30[1])/2:(AN?(AN[0]+AN[1])/2:64);
+  var VT=A30?(A30[0]+A30[1])/2:(AN?(AN[0]+AN[1])/2:69);
   var PH={normal:[[AP.n0,AP.nd0],[AP.n1,AP.nd1],[AP.n2,AP.nd2],[AP.n3,AP.nd3],[AP.n4,AP.nd4]],softland:[[AP.s0,AP.sd0],[AP.s1,AP.sd1],[AP.s2,AP.sd2],[AP.s3,AP.sd3],[AP.s4,AP.sd4]],
     shortland:[[AP.h0,AP.hd0],[AP.h1,AP.hd1],[AP.h2,AP.hd2],[AP.h3,AP.hd3],[AP.h4,AP.hd4]]};
   /* key frames [x 0..1 from the right, height 0..1, pitch°, speed (≥0: ×90 kt on the tape; −1 approach; −3 short approach)] */
@@ -2220,7 +2220,7 @@ LAB.abnormal_flight=function(P){
     /* side panel: attitude, airspeed and the height comparison */
     if(pw){ var sx=b.x, aR=Math.min(pw*0.2,b.h*0.15), aX=sx+aR+6, aY=b.y+aR+6, late=st.dl, ff=fl?Math.min(1,(cyc-3)/(late?3.2:0.8)):0;
       var pit=!fl?8:late?lerp(8,10,ff):lerp(8,-3,ff); adi(g,aX,aY,aR,pit,0,C);
-      var vy=VY!=null?VY:66, Vc=!fl?vy:late?lerp(vy,GRN?GRN[0]:52,ff):lerp(vy,E70!=null?E70:64,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
+      var vy=VY!=null?VY:66, Vc=!fl?vy:late?lerp(vy,GRN?GRN[0]:54,ff):lerp(vy,E70!=null?E70:64,ff), tX=aX+aR+20, tW=26, tH=aR*2, mk=[]; if(E70) mk.push({v:E70,t:nf(E70),col:C.accent}); if(E65) mk.push({v:E65,col:K.alpha(C.accent,0.7),dash:[3,2]});
       tape(g,tX+14,aY-aR,tW,tH,C,M,{lo:30,hi:95,v:Vc,marks:mk,arcs:GRN?[[GRN[0],Math.min(GRN[1],95),K.alpha(C.hyd,0.8),5]]:[],vc:late&&fl?C.power:C.accent});
       var msg=!fl?AB.climb:late?AB.stall:AB.lower; K.plate(g,msg,sx+pw/2,aY+aR+M.sm+8,C,{s:M.sm,c:late&&fl?C.power:C.ink,line:late&&fl?C.power:C.line,box:[sx,sx+pw],mw:pw-6});
       /* bars */ var by=aY+aR+M.sm*2+26, bw=pw-12, hmax=Math.max(st.h,e.need)*1.1;

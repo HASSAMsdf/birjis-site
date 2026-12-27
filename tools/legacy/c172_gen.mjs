@@ -237,7 +237,7 @@ async function modelPoints() {
   // per part: its pieces, each the triangles (x,y,z ×3, world space) of one connected run of a mesh (triangles that share a vertex
   // position): merged geometries keep their separate solids apart (the two fuel tanks, the four cable runs, the three fairings)
   return vm.runInContext(`(() => { const M = C7M.buildC172(); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
-    const LONE = ${JSON.stringify(LONE)}, own = (o, fn) => { fn(o); for (const c of o.children) if (!(c.userData && LONE.includes(c.userData.part_id))) own(c, fn); };   // a part's outline: with the small parts mounted on it, but for LONE
+    const LONE = ${JSON.stringify(LONE)}, own = (o, fn, out) => { fn(o); for (const c of o.children) { const u = c.userData || {}; if (!LONE.includes(u.part_id) && !(out && u.internal && u.detail !== undefined)) own(c, fn, out); } };   // a part's outline: with the small parts mounted on it, but for LONE and, on a part of the outside, the small parts hidden inside it (the drive inside the wing is no part of the flap's shape)
     for (const [id, g] of Object.entries(M.parts)) { const pieces = []; own(g, (m) => { if (!m.isMesh) return;
       const p = m.geometry.attributes.position, ix = m.geometry.index, nt = ix ? ix.count : p.count, at = (t) => (ix ? ix.getX(t) : t);
       const up = Array.from({ length: p.count }, (_, i) => i), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) up[a] = b; };
@@ -245,7 +245,7 @@ async function modelPoints() {
       for (let t = 0; t + 2 < nt; t += 3) { join(at(t), at(t + 1)); join(at(t + 1), at(t + 2)); }
       const W = []; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); W.push(v.x, v.y, v.z); }
       const by = new Map(); for (let t = 0; t + 2 < nt; t += 3) { const r = find(at(t)); let a = by.get(r); if (!a) by.set(r, (a = [])); for (let j = 0; j < 3; j++) { const i = at(t + j) * 3; a.push(W[i], W[i + 1], W[i + 2]); } }
-      for (const a of by.values()) pieces.push(a); });
+      for (const a of by.values()) pieces.push(a); }, !g.userData.internal);
       const kids = []; g.traverse((o) => { if (o !== g && o.userData && o.userData.part_id) kids.push(o.userData.part_id); });
       out[id] = { pieces, internal: !!g.userData.internal, kids }; }
     return JSON.stringify(out); })()`, ctx);
