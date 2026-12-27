@@ -40,14 +40,14 @@
    "type": "text",
    "heading": "المسار والصمامات",
    "heading_en": "The path and the valves",
-   "text": "محرك {{fact:engine.model}} يعمل بنظام الحوض الرطب (Wet sump): الزيت في حوض أسفل المحرك. تسحبه مضخة تروس داخل علبة الملحقات عبر مصفاة شفط الزيت (Oil suction screen, ATA 72-50) التي تحجز القطع الكبيرة. ثم يمر في صمام تنظيم ضغط الزيت (Oil pressure relief valve, ATA 79) الذي يعيد الزائد فيبقى الضغط في مداه، وفي مرشح الزيت كامل التدفق (Full-flow oil filter, ATA 79) الذي يمر فيه كل الزيت، وفيه صمام تجاوز يفتح إن انسد العنصر حتى لا ينقطع الزيت عن المحرك.\n\nوفي الطريق مبرّد الزيت (Oil cooler, ATA 79)، ومعه صمام التجاوز الحراري (Thermostatic bypass valve): يحوّل الزيت البارد حول المبرّد حتى يسخن، ثم يرسله فيه. ومن ممرات علبة المرفق يصل الزيت إلى المحامل وآلية الصمامات، ثم يعود بالجاذبية إلى الحوض. ويرسل حساسان الضغط والحرارة إلى شريط مؤشرات المحرك، وخط التنفس يُخرج غازات علبة المرفق إلى الخارج.",
-   "text_en": "The {{fact:engine.model}} engine uses a wet-sump system: the oil is held in a sump at the bottom of the engine. A gear-type pump inside the accessory housing draws it through the oil suction screen (ATA 72-50), which traps large pieces. The oil then passes the oil pressure relief valve (ATA 79), which returns the excess so that the pressure stays within its range, and the full-flow oil filter, through which all the oil passes; the filter has a bypass valve that opens if the element clogs, so that the oil supply to the engine is not cut off.\n\nAlong the way is the oil cooler, with its thermostatic bypass valve, which routes cold oil around the cooler until it warms up and then sends it through the cooler. From passages in the crankcase the oil reaches the bearings and the valve train, then returns by gravity to the sump. Two sensors send pressure and temperature to the engine indication strip, and the breather line vents crankcase gases overboard."
+   "text": "محرك {{fact:engine.model}} يعمل بنظام الحوض الرطب (Wet sump): الزيت في حوض أسفل المحرك. تسحبه مضخة تروس داخل علبة الملحقات عبر مصفاة شفط الزيت (Oil suction screen, ATA 72-50) التي تحجز القطع الكبيرة. وبعد المضخة صمام التجاوز الحراري (Thermostatic bypass valve): يرسل الزيت الساخن إلى مبرّد الزيت (Oil cooler, ATA 79)، ويحوّل الزيت البارد حول المبرّد حتى يسخن.\n\nوفي الحالتين يصل الزيت بعدها إلى مرشح الزيت كامل التدفق (Full-flow oil filter, ATA 79) الذي يمر فيه كل الزيت، ومعه صمام تجاوز يفتح إن انسد العنصر حتى لا ينقطع الزيت عن المحرك. ثم يأتي صمام تنظيم ضغط الزيت (Oil pressure relief valve, ATA 79): يعيد الزائد إلى الحوض فيبقى الضغط في مداه، ويذهب الباقي إلى المحرك. ومن ممرات علبة المرفق يصل الزيت إلى المحامل وآلية الصمامات، ثم يعود بالجاذبية إلى الحوض. ويرسل حساسان الضغط والحرارة إلى شريط مؤشرات المحرك، وخط التنفس يُخرج غازات علبة المرفق إلى الخارج.",
+   "text_en": "The {{fact:engine.model}} engine uses a wet-sump system: the oil is held in a sump at the bottom of the engine. A gear-type pump inside the accessory housing draws it through the oil suction screen (ATA 72-50), which traps large pieces. After the pump comes the thermostatic bypass valve: it sends hot oil to the oil cooler (ATA 79) and routes cold oil around the cooler until it warms up.\n\nEither way the oil then reaches the full-flow oil filter (ATA 79), through which all the oil passes; with it goes a bypass valve that opens if the element clogs, so that the oil supply to the engine is not cut off. Next is the oil pressure relief valve (ATA 79): it returns the excess to the sump so that the pressure stays within its range, and the rest goes to the engine. From passages in the crankcase the oil reaches the bearings and the valve train, then returns by gravity to the sump. Two sensors send pressure and temperature to the engine indication strip, and the breather line vents crankcase gases overboard."
   },
   {
    "type": "diagram",
    "diagram": "oil_system",
-   "caption": "مسار الزيت: الحوض، فمصفاة الشفط، فالمضخة، فالمرشح والمبرّد، فالمحامل، ثم العودة إلى الحوض.",
-   "caption_en": "The oil path: the sump, then the suction screen, the pump, the filter and the cooler, the bearings, and back to the sump."
+   "caption": "مسار الزيت: الحوض، فمصفاة الشفط، فالمضخة، فالمبرّد، فالمرشح، فصمام تنظيم الضغط، فالمحامل، ثم العودة إلى الحوض.",
+   "caption_en": "The oil path: the sump, then the suction screen, the pump, the cooler, the filter, the pressure relief valve, the bearings, and back to the sump."
   },
   {
    "type": "show3d",
@@ -176,8 +176,8 @@
    "type": "text",
    "heading": "الخلاصة",
    "heading_en": "Summary",
-   "text": "الزيت في 172S يُسحب من الحوض عبر المصفاة، وتدفعه المضخة عبر صمام التنظيم والمرشح والمبرّد إلى المحامل، ثم يعود بالجاذبية. تغيير الزيت فرصة للتشخيص: افحص المصفاة، واقطع المرشح، وسجّل ما تجد، وارجع إلى إرشادات الصانع عند وجود معدن. راقب الضغط في أول تشغيل، وشخّص بالترتيب قبل أن تضبط أي صمام.",
-   "text_en": "In the 172S the oil is drawn from the sump through the screen, and the pump pushes it through the relief valve, the filter and the cooler to the bearings; then it returns by gravity. An oil change is an opportunity for diagnosis: inspect the screen, cut open the filter, record what you find, and refer to the manufacturer's guidance when you find metal. Watch the pressure on the first run, and troubleshoot in order before you adjust any valve."
+   "text": "الزيت في 172S يُسحب من الحوض عبر المصفاة، وتدفعه المضخة عبر المبرّد والمرشح وصمام التنظيم إلى المحامل، ثم يعود بالجاذبية. تغيير الزيت فرصة للتشخيص: افحص المصفاة، واقطع المرشح، وسجّل ما تجد، وارجع إلى إرشادات الصانع عند وجود معدن. راقب الضغط في أول تشغيل، وشخّص بالترتيب قبل أن تضبط أي صمام.",
+   "text_en": "In the 172S the oil is drawn from the sump through the screen, and the pump pushes it through the cooler, the filter and the relief valve to the bearings; then it returns by gravity. An oil change is an opportunity for diagnosis: inspect the screen, cut open the filter, record what you find, and refer to the manufacturer's guidance when you find metal. Watch the pressure on the first run, and troubleshoot in order before you adjust any valve."
   }
  ],
  "key_terms": [
@@ -344,6 +344,10 @@
   {
    "id": "IPC",
    "loc": "Oil system (ATA 72-50/79 grouping per the Birjis catalog)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
   }
  ],
  "disclaimer": true,
@@ -354,8 +358,8 @@
    "reason": "From IM 2004 (training only); match with the POH of current 172S aircraft (needs_review seed: IM 2004 limits vs NXi POH)."
   },
   {
-   "claim_ar": "ترتيب المسار في IO-360-L2A: مصفاة الشفط، فمضخة تروس في علبة الملحقات، فصمام التنظيم، فالمرشح كامل التدفق بصمام تجاوزه، فالمبرّد بصمامه الحراري، فالممرات والمحامل.",
-   "reason": "Same open items as the part cards oil_pump, oil_filter and oil_cooler_bypass_valve; the exact order of relief valve, filter and cooler on this engine is not confirmed (check the engine manufacturer's manual)."
+   "claim_ar": "مع مرشح هذا المحرك صمام تجاوز يفتح إن انسد العنصر.",
+   "reason": "PP p. 6-7 describes it for full-flow filters in general; the information manual (p. 7-21) gives the order of the path but not this valve. Check the engine parts catalogue."
   },
   {
    "claim_ar": "نوع الزيت: معدني في التشغيل الأولي بعد العَمرة، ثم مشتت عديم الرماد، واللزوجة حسب حرارة الجو من صانع المحرك.",
@@ -375,5 +379,5 @@
   }
  ],
  "reviewed_by": null,
- "updated": "2026-12-03"
+ "updated": "2026-12-27"
 }

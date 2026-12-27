@@ -1043,7 +1043,7 @@ LAB.oil_system=function(P){
     var hd=head(g,W,C,M,OL.c1,low?OL.minOp+" · "+OL.noRun:OL.rP+": "+pZone(md2.p),{line:low||md2.starved?C.power:C.accent});
     var x0=M.pad, x1=W-M.pad, wd=x1-x0, y0=hd.y0+4, y1=H-M.pad, ht=y1-y0;
     var gR=Math.max(18,Math.min(ht*0.22,wd*0.1)), gx=x1-gR-4, gy=y0+gR+4, dX=M.ph?0:x1-12, rx1=M.ph?gx-gR-14:gx-gR-30;
-    /* nodes: sump (bottom left) -> screen -> pump -> relief -> filter -> cooler -> galleries (top) -> back to the sump */
+    /* nodes, in the order of the information manual (p. 7-21): sump (bottom left) -> screen -> pump -> cooler, or round it when cold -> filter -> relief valve (the excess back to the sump) -> galleries (top) -> back to the sump */
     var sx=x0+4, sw2=(rx1-x0)*0.42, sy=y1-Math.min(ht*0.26,62), sh=y1-sy-2, bw=Math.min((rx1-x0)*0.17,92), bh=Math.min(ht*0.13,24);
     var pX=sx+sw2*0.75, pY=sy-bh*1.5, rX=sx+sw2*0.2, fX=x0+(rx1-x0)*0.62, fY=pY, cX=fX, cY=y0+ht*0.32, gW=Math.max(bw*1.6,Math.min(112,(rx1-x0)*0.5)), gX=sx+12+gW/2, gY=y0+bh*0.8;
     var ok=st.rpm>0, fv=10+40*md2.flow, oc=C.fuel;
@@ -1053,30 +1053,31 @@ LAB.oil_system=function(P){
     K.tx(g,OL.sump,sx+sw2*0.38,sy+sh-Math.min(10,sh*0.3),{s:M.sm,c:C.ink,w:600,mw:sw2*0.6});
     var scX=pX, scY=sy+sh*0.72; g.save(); g.strokeStyle=K.mix(C.panel,C.ink,0.55); g.setLineDash([2,2]); g.strokeRect(scX-7,scY-6,14,12); g.restore();
     /* pipes */
-    var P1=[[scX,scY-6],[scX,pY+bh/2]], P2=[[pX+bw/2,pY],[fX-bw/2,fY]], Pr=[[pX,pY-bh/2],[pX,pY-bh*1.2],[rX,pY-bh*1.2],[rX,lvl+2]];
-    var P3=[[fX,fY-bh/2],[cX,cY+bh/2]], Pby=[[fX+bw/2+6,fY],[fX+bw/2+6,cY]], Pcb=[[cX-bw/2,cY],[cX-bw*0.9,cY],[cX-bw*0.9,gY+bh*0.6]], P4=[[cX,cY-bh/2],[cX,gY],[gX+gW/2,gY]];
+    var P1=[[scX,scY-6],[scX,pY+bh/2]], mX=fX-bw/2-Math.max(6,(fX-pX-bw)*0.4), mY=(fY+cY)/2, uY=cY-bh/2-(cY-gY-bh)*0.5, P2=[[pX+bw/2,pY],[mX,fY]], P2b=[[mX,fY],[fX-bw/2,fY]], Pr=[[cX,uY],[rX,uY],[rX,lvl+2]];
+    var P3=[[fX,fY-bh/2],[fX,mY]], P3b=[[cX,mY],[cX,cY+bh/2]], jY=cY+bh/2+(mY-cY-bh/2)*0.45, kY=cY-bh/2-(cY-bh/2-uY)*0.45, Pby=[[cX,jY],[cX+bw/2+6,jY],[cX+bw/2+6,kY],[cX,kY]], Pcb=[[mX,fY],[mX,mY],[fX,mY]], P4=[[cX,cY-bh/2],[cX,gY],[gX+gW/2,gY]];
     var Pret=[[gX-gW/2,gY+4],[sx+6,gY+4],[sx+6,sy+4]];
     var air=md2.starved;
     K.pipe(g,P1,C,oc,4,ok?st.fl:null,{v:fv,empty:!ok});
     K.pipe(g,P2,C,oc,4,ok?st.fl:null,{v:fv,empty:!ok});
     K.pipe(g,Pr,C,oc,3,md2.relief?st.fl:null,{v:fv*0.8,empty:!md2.relief});
     var useBy=!!st.cold, useFb=!!st.clog;
-    K.pipe(g,P3,C,oc,4,ok?st.fl:null,{v:fv,empty:!ok});
+    [P2b,P3].forEach(function(p){ K.pipe(g,p,C,oc,4,ok&&!useBy?st.fl:null,{v:fv,empty:!ok||useBy}); });
+    K.pipe(g,Pcb,C,oc,useBy?4:3,ok&&useBy?st.fl:null,{v:fv,empty:!ok||!useBy});
+    K.pipe(g,P3b,C,oc,4,ok?st.fl:null,{v:fv,empty:!ok});
     if(useFb) K.pipe(g,Pby,C,oc,3,ok?st.fl:null,{v:fv});
-    K.pipe(g,useBy?Pcb:P4,C,oc,4,ok?st.fl:null,{v:fv,empty:!ok});
-    if(!useBy) K.pipe(g,Pcb,C,oc,3,null,{empty:true}); else K.pipe(g,[[cX-bw*0.9,gY+bh*0.6],[cX-bw*0.9,gY],[gX+gW/2,gY]],C,oc,4,ok?st.fl:null,{v:fv});
+    K.pipe(g,P4,C,oc,4,ok?st.fl:null,{v:fv,empty:!ok});
     K.pipe(g,Pret,C,oc,3,ok?st.fl:null,{v:fv*0.6,empty:!ok});
     if(air&&ok){ for(var k=0;k<5;k++){ var u=md(st.fl*0.6+k/5,1); dot(g,scX,scY-6-(scY-pY-bh/2-6)*u,2.4,C.panel,0.95); ring(g,scX,scY-6-(scY-pY-bh/2-6)*u,2.6,C.ink,1); } }
     /* components */
     box(g,pX-bw/2,pY-bh/2,bw,bh,C,C.fuel,{on:air,t:OL.pump,s:M.sm});
     var rv=md2.relief; box(g,rX-bw*0.42,pY-bh*1.2-bh*0.35,bw*0.84,bh*0.7,C,C.struct,{t:M.ph?"":OL.rel,s:8.5,on:rv});
-    box(g,fX-bw/2,fY-bh/2,bw,bh,C,useFb?C.power:C.struct,{on:useFb,t:OL.filt,s:M.sm,fill:useFb?K.mix(C.panel,"#6A5530",0.5):null});
-    box(g,cX-bw/2,cY-bh/2,bw,bh,C,C.ctrl,{t:OL.cool,s:M.sm,on:!useBy,fill:useBy?K.surf(C,0.04):null});
-    if(!useBy) for(k=0;k<4;k++) line(g,[[cX-bw/2+6+k*(bw-12)/3,cY-bh/2+2],[cX-bw/2+6+k*(bw-12)/3,cY+bh/2-2]],K.alpha(C.ctrl,0.4),1);
+    box(g,cX-bw/2,cY-bh/2,bw,bh,C,useFb?C.power:C.struct,{on:useFb,t:OL.filt,s:M.sm,fill:useFb?K.mix(C.panel,"#6A5530",0.5):null});
+    box(g,fX-bw/2,fY-bh/2,bw,bh,C,C.ctrl,{t:OL.cool,s:M.sm,on:!useBy,fill:useBy?K.surf(C,0.04):null});
+    if(!useBy) for(k=0;k<4;k++) line(g,[[fX-bw/2+6+k*(bw-12)/3,fY-bh/2+2],[fX-bw/2+6+k*(bw-12)/3,fY+bh/2-2]],K.alpha(C.ctrl,0.4),1);
     box(g,gX-gW/2,gY-bh/2,gW,bh,C,C.struct,{t:OL.gal,s:M.sm,on:true});
     /* small labels */
-    if(!M.ph){ K.tx(g,OL.scr,scX+10,scY,{s:8.5,c:C.muted,a:"left",mw:Math.max(40,rx1-scX-14)}); K.tx(g,OL.tby,cX-bw*0.9-6,(cY+gY)/2,{s:8.5,c:useBy?C.accent:C.muted,a:"right",mw:cX-bw*0.9-x0-30});
-      if(useFb) K.tx(g,OL.fby,fX+bw/2+12,(fY+cY)/2,{s:8.5,c:C.power,a:"left",mw:rx1-fX-bw/2-14}); K.tx(g,OL.ret,sx+14,(gY+sy)/2,{s:8.5,c:C.muted,a:"left",mw:pX-sx-bw}); }
+    if(!M.ph){ K.tx(g,OL.scr,scX+10,scY,{s:8.5,c:C.muted,a:"left",mw:Math.max(40,rx1-scX-14)}); K.tx(g,OL.tby,mX-6,mY,{s:8.5,c:useBy?C.accent:C.muted,a:"right",mw:mX-rX-14});
+      if(useFb) K.tx(g,OL.fby,cX+bw/2+12,cY,{s:8.5,c:C.power,a:"left",mw:rx1-fX-bw/2-14}); K.tx(g,OL.ret,sx+14,(gY+sy)/2,{s:8.5,c:C.muted,a:"left",mw:pX-sx-bw}); }
     /* gauge with the verified marks only, and the dipstick */
     K.dial(g,gx,gy,gR,C,{min:0,max:PMX,v:st.pn,arcs:pArcs(C),title:OL.press});
     if(!M.ph&&gy+gR+M.sm*2+60<y1) dipstick(g,gx,gy+gR+M.sm*2+8,y1-(gy+gR+M.sm*2+8)-M.sm*1.6,q,C,M);
