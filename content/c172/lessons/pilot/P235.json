@@ -1,0 +1,322 @@
+{
+ "id": "P235",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 235,
+ "title_ar": "الموجات الجبلية",
+ "title_en": "Mountain waves",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يتأرجح الهواء المستقر بعد أن يعبر الجبل.",
+  "أن يحدد على رسم الموجة مكان الهواء الصاعد، والهابط، والغيوم العدسية، والدوامة الأفقية.",
+  "أن يقارن التيار الهابط خلف الجبل بمعدل صعود 172S.",
+  "أن يقرر من تنبؤ الريح والغيوم أن يؤجل الرحلة أو يستدير باكراً."
+ ],
+ "objectives_en": [
+  "To explain why stable air swings up and down after it crosses a mountain.",
+  "To point out on a drawing of the wave where the air rises, where it sinks, where the lenticular clouds stand and where the rotor turns.",
+  "To compare the downdraft behind the mountain with the rate of climb of the 172S.",
+  "To decide from the wind forecast and the clouds to put the flight off or to turn back early."
+ ],
+ "summary_ar": "ريح قوية وهواء مستقر وجبل في الطريق: يصعد الهواء فوق القمة ثم يهبط خلفها، ثم يتأرجح مسافة طويلة. نرى أين تقف الغيوم العدسية، وأين تدور الدوامة الأفقية، ولماذا قد تهبط 172S خلف الجبل وخانقها مفتوح كله.",
+ "summary_en": "A strong wind, stable air and a mountain in the way: the air rises over the top, sinks behind it, and then swings for a long distance. We see where the lenticular clouds stand, where the rotor turns, and why a 172S may sink behind the mountain with its throttle fully open.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "سماء زرقاء، والجبل واضح أمامك. تطير نحوه والريح تأتيك من فوق قمته. فجأة يبدأ الارتفاع بالنقصان. ترفع المقدمة وتفتح الخانق كله، والأرض ما زالت تقترب. الطائرة سليمة، لكن الهواء حولها ينزل أسرع مما تصعد هي.\n\nالدرس P048 ذكر الموجة الجبلية (Mountain wave) بين أسباب الاضطراب، والدرس P142 شرح الدوامات خلف المباني. هنا الحاجز جبل، وأثره يمتد أبعد وأعلى بكثير.",
+   "text_en": "A blue sky, and the mountain is clear ahead of you. You fly toward it, and the wind comes to you over its top. Suddenly the altitude begins to fall. You raise the nose and open the throttle fully, and the ground still comes closer. The airplane is healthy, but the air around it sinks faster than it can climb.\n\nLesson P048 named the mountain wave among the causes of turbulence, and lesson P142 explained the eddies behind buildings. Here the obstacle is a mountain, and its effect reaches much farther and higher."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تولد الموجة؟",
+   "heading_en": "How is the wave born?",
+   "text": "تحتاج الموجة إلى ثلاثة: ريح قوية، وجبل يعترضها، وهواء مستقر (راجع الدرس P146). تدفع الريح الهواء فوق القمة. وهو يبرد وهو يصعد، فيصير أثقل من الهواء حوله. لذلك ينزل ما إن يعبر القمة.\n\nلكنه يصل إلى مستواه الأول مسرعاً، فيتجاوزه إلى الأسفل. هناك يصير أدفأ وأخف مما حوله، فيرتد صاعداً. ثم يتكرر ذلك مرة بعد مرة، حتى تخمد الحركة بعيداً عن الجبل. ولو كان الهواء غير مستقر لما عاد: كان سيواصل الصعود ويبني غيوماً ركامية.",
+   "text_en": "The wave needs three things: a strong wind, a mountain across it, and stable air (see lesson P146). The wind pushes the air over the top. The air cools as it rises, and it becomes heavier than the air around it. So it sinks as soon as it has crossed the top.\n\nBut it reaches its first level at speed, and goes past it downward. There it is warmer and lighter than the air around it, so it bounces back up. This happens again and again until the movement dies far from the mountain. If the air were unstable, it would not come back: it would keep rising and build cumulus clouds."
+  },
+  {
+   "type": "text",
+   "heading": "غيوم تقف والهواء يعبرها",
+   "heading_en": "Clouds that stand while the air passes",
+   "text": "عند قمة كل موجة يبرد الهواء الصاعد. فإذا كان رطباً تكاثف بخاره، وظهرت غيمة ملساء الحواف كالعدسة. هذه هي الغيوم العدسية (Lenticular clouds). تصطف خطوطاً موازية للجبل وبينها فراغ صافٍ. الغيمة تبدو واقفة، لكن الريح تعبرها بسرعة: تتكون من طرف وتتبخر من الطرف الآخر.\n\nالحواف الملساء تعني اضطراباً قليلاً داخلها، والحواف المتكتلة تعني العكس. أما تحتها فقد يكون الاضطراب شديداً في الحالين. وإذا كان الهواء جافاً فلا غيوم أصلاً، والموجة موجودة.",
+   "text_en": "At the top of each wave the rising air cools. If it is moist, its vapor condenses, and a cloud with smooth edges appears, shaped like a lens. These are lenticular clouds. They stand in lines parallel to the mountain with clear gaps between them. The cloud seems to stand still, but the wind passes through it fast: it forms at one edge and evaporates at the other.\n\nSmooth edges mean little turbulence inside it, and lumpy edges mean the opposite. Below it, the turbulence may be severe in both cases. And if the air is dry there are no clouds at all, while the wave is there."
+  },
+  {
+   "type": "text",
+   "heading": "الدوامة الأفقية: أخطر ما في الموجة",
+   "heading_en": "The rotor: the most dangerous part of the wave",
+   "text": "تحت قمة الموجة الأولى، قرب مستوى الجبل أو أدنى منه، قد يدور الهواء حول محور أفقي كأنه أسطوانة. هذه هي الدوامة الأفقية (Rotor). فيها قص رياح واضطراب قد يبلغان أشد الدرجات، وقد تقلب الطائرة جانباً بقوة تزيد على ما تقدر عليه الجنيحات.\n\nوغيمتها، إن ظهرت، تبدو من بعيد ركامية بريئة ممزقة الأطراف. وأخطر ما تكون الدوامة قرب الأرض، عند الإقلاع والهبوط، حين تكون الطائرة بطيئة.",
+   "text_en": "Under the top of the first wave, near the level of the mountain or below it, the air may turn around a horizontal axis like a roller. This is the rotor. It holds wind shear and turbulence that may reach the strongest degrees, and it may roll the airplane harder than the ailerons can answer.\n\nIts cloud, if one appears, looks from far away like a harmless ragged cumulus. The rotor is most dangerous near the ground, on takeoff and landing, when the airplane is slow."
+  },
+  {
+   "type": "text",
+   "heading": "خلف القمة: الهواء ينزل أسرع مما تصعد",
+   "heading_en": "Behind the top: the air sinks faster than you climb",
+   "text": "من جهة الريح يصعد الهواء أملس ويرفعك معه. وخلف القمة، في الجهة المحمية من الريح (Leeward side)، يتبع الهواء السفح نازلاً. هذا تيار هابط (Downdraft). ويذكر دليل FAA أن تياراً هابطاً بمقدار {{fact:aim.lee_downdraft}} ليس نادراً هناك.\n\nقارنه بطائرتك: 172S تصعد {{fact:perf.roc_sl}} عند سطح البحر بأقصى وزن، وأقل من ذلك كلما ارتفعت. فالتيار ينزل بأكثر من ضعف ما تصعده. لا رفع المقدمة ولا الخانق يحل المسألة، بل الابتعاد عن مكان التيار.",
+   "text_en": "On the side the wind comes from, the air rises smoothly and lifts you with it. Behind the top, on the leeward side, the air follows the slope down. This is a downdraft. The FAA manual says that a downdraft of {{fact:aim.lee_downdraft}} is not rare there.\n\nCompare it with your airplane: the 172S climbs {{fact:perf.roc_sl}} at sea level at maximum weight, and less the higher it goes. So the air sinks at more than twice the rate of your climb. Neither raising the nose nor the throttle solves it; leaving the place of the downdraft does."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "ridge_wave",
+   "caption": "مقطع من الجنب والريح من اليسار: الأخضر هواء يصعد، والأصفر هواء ينزل. تابع الغيوم والدوامة والطائرة.",
+   "caption_en": "A side cut, wind from the left: green air rises, amber air sinks. Watch the clouds, the rotor and the airplane.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "الريح ترفع قطعة من هواء مستقر فوق الجبل. تبرد فتصير أثقل مما حولها، فتنزل وتتجاوز مستواها، ثم ترتد وتتأرجح.",
+     "text_en": "The wind lifts a piece of stable air over the mountain. It cools and becomes heavier than the air around it, so it sinks, goes past its level, bounces back and swings."
+    },
+    {
+     "at": 0.22,
+     "show": 0.38,
+     "text": "كل الهواء يتأرجح هكذا. عند كل قمة موجة يبرد ويتكاثف، فتقف غيمة عدسية، والريح تعبرها.",
+     "text_en": "All the air swings like this. At every wave top it cools and condenses, so a lenticular cloud stands there while the wind passes through it."
+    },
+    {
+     "at": 0.41,
+     "show": 0.56,
+     "text": "تحت قمة الموجة الأولى تدور الدوامة الأفقية، قريبة من الأرض ومن المدرج. هنا أشد الاضطراب.",
+     "text_en": "Under the first wave top the rotor turns, close to the ground and to the runway. The strongest turbulence is here."
+    },
+    {
+     "at": 0.585,
+     "show": 0.79,
+     "text": "طائرة 172S تقترب من الجبل بخانق كامل ومقدمة مرفوعة. الهواء ينزل بأكثر من ضعف صعودها، فتهبط نحو السفح.",
+     "text_en": "A 172S comes toward the mountain with full throttle and its nose up. The air sinks at more than twice its rate of climb, so it goes down toward the slope."
+    },
+    {
+     "at": 0.82,
+     "show": 0.985,
+     "text": "القرار السليم: يرى الطيار الغيوم العدسية من بعيد، فيستدير مبكراً وهو عالٍ، ويعود من حيث أتى.",
+     "text_en": "The sound decision: the pilot sees the lenticular clouds from far away, turns back early while still high, and returns the way he came."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "ما يظهر في القمرة: ارتفاع وسرعة يتغيران وأنت لم تلمس شيئاً",
+   "label_en": "What the cockpit shows: altitude and airspeed change while you touch nothing",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "airspeed_tape",
+    "trim_wheel_indicator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تعرف أنك داخلها؟",
+   "heading_en": "How do you know that you are in it?",
+   "text": "قد لا تشعر بأي اهتزاز. العلامة الأولى أن الارتفاع أو السرعة يتغيران وحدهما، أو أنك تحتاج إلى تعديل المقدمة والموازن مرة بعد مرة لتحفظ ارتفاعك. فإذا رأيت ذلك قرب جبل، فأنت في موجة.",
+   "text_en": "You may feel no bumps at all. The first sign is that the altitude or the airspeed changes by itself, or that you must correct the nose and the trim again and again to keep your altitude. If you see this near a mountain, you are in a wave."
+  },
+  {
+   "type": "steps",
+   "title": "القرار قبل الجبل",
+   "title_en": "The decision before the mountain",
+   "items": [
+    "على الأرض: اقرأ تنبؤ الريح في الأعلى عند مستوى القمة. من {{fact:awh.ridge_wind}} فأكثر توقع اضطراباً متوسطاً أو أشد خلف الجبل.",
+    "إذا زادت الريح عند ارتفاعك على {{fact:aim.mtn_wind_limit}}، فلا تطر هناك بطائرة خفيفة. ابقَ على الأرض أو غيّر الطريق.",
+    "ابحث في السماء عن غيوم عدسية، أو صف ركامي ممزق، أو غبار يندفع على السفح.",
+    "اقترب من الجبل بأكبر ارتفاع ممكن، ومعك دائماً مخرج: أرض أخفض، ومساحة تكفي لاستدارة كاملة إلى الخلف.",
+    "إذا بدأ الهبوط ولم يوقفه الخانق الكامل، فاستدر نحو الأرض الأخفض فوراً. لا تنتظر أن يتحسن."
+   ],
+   "items_en": [
+    "On the ground: read the winds aloft forecast at the level of the top. From {{fact:awh.ridge_wind}} up, expect moderate turbulence or worse behind the mountain.",
+    "If the wind at your altitude is more than {{fact:aim.mtn_wind_limit}}, do not fly there in a light airplane. Stay on the ground or change the route.",
+    "Look in the sky for lenticular clouds, a ragged line of cumulus, or dust driven down the slope.",
+    "Approach the mountain with as much altitude as possible, and always with a way out: lower ground, and room for a full turn back.",
+    "If you begin to sink and full throttle does not stop it, turn toward the lower ground at once. Do not wait for it to improve."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تتعلم الجبال وحدك",
+   "title_en": "Do not learn the mountains alone",
+   "text": "قبل أول رحلة لك في أرض جبلية، خذ تدريباً مع مدرب يعرف الطيران فيها. الريح في الممرات أقوى بكثير مما تقرؤه من محطة قريبة، والوادي الضيق قد لا يترك مكاناً للاستدارة.",
+   "text_en": "Before your first flight in mountain country, take training with an instructor who knows how to fly there. The wind in the passes is much stronger than what you read from a station nearby, and a narrow valley may leave no room to turn."
+  },
+  {
+   "type": "check",
+   "q_ar": "السماء خلف الجبل خالية من الغيوم تماماً، والريح عند القمة قوية. هل الطريق آمن؟",
+   "q_en": "The sky behind the mountain has no clouds at all, and the wind at the top is strong. Is the way safe?",
+   "a_ar": "لا. الغيوم العدسية تحتاج إلى رطوبة. إذا كان الهواء جافاً بقيت الموجة والدوامة بلا أي علامة. احكم بالريح والاستقرار، لا بالغيوم وحدها.",
+   "a_en": "No. Lenticular clouds need moisture. If the air is dry, the wave and the rotor are there without any sign. Judge by the wind and the stability, not by the clouds alone."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن الغيمة العدسية جميلة وهادئة فتطير تحتها. وأن تعالج الهبوط برفع المقدمة فقط، فتنقص السرعة ويقترب الانهيار. وأن تطمئن لأن الريح في مطارك خفيفة، والمهم ريح القمة. وأن تدخل ممراً لا تستطيع الاستدارة فيه.",
+   "text_en": "To think that a lenticular cloud is pretty and calm, and fly under it. To answer the sinking only by raising the nose, so that the airspeed falls and the stall comes closer. To feel safe because the wind at your airport is light, when the wind at the top is what matters. To enter a pass in which you cannot turn around."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "هواء مستقر وريح قوية وجبل: هذه وصفة الموجة. أمام القمة هواء يرفعك، وخلفها هواء ينزل أسرع من صعود 172S. الغيوم العدسية تقف عند القمم، والدوامة الأفقية تدور تحت أولاها. اقرأ ريح القمة وأنت على الأرض، واستدر باكراً.",
+   "text_en": "Stable air, a strong wind and a mountain: this is the recipe for the wave. Before the top the air lifts you, and behind it the air sinks faster than a 172S climbs. Lenticular clouds stand at the wave tops, and the rotor turns under the first of them. Read the wind at the top while you are on the ground, and turn back early."
+  }
+ ],
+ "key_terms": [
+  "mountain_wave",
+  "atmospheric_stability",
+  "lenticular_cloud",
+  "rotor",
+  "leeward_side",
+  "turbulence",
+  "wind_shear",
+  "winds_aloft_forecast",
+  "condensation"
+ ],
+ "facts_used": [
+  "aim.lee_downdraft",
+  "perf.roc_sl",
+  "awh.ridge_wind",
+  "aim.mtn_wind_limit"
+ ],
+ "parts": [],
+ "cockpit": [
+  "altitude_tape",
+  "airspeed_tape",
+  "trim_wheel_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا ينزل الهواء المستقر بعد أن يعبر قمة الجبل؟",
+   "q_en": "Why does stable air sink after it crosses the top of the mountain?",
+   "choices_ar": [
+    "لأنه برد وهو يصعد فصار أثقل مما حوله",
+    "لأن الريح تتوقف خلف الجبل",
+    "لأن الغيوم تدفعه إلى الأسفل",
+    "لأن الجبل أدفأ من الهواء"
+   ],
+   "choices_en": [
+    "Because it cooled as it rose and became heavier than the air around it",
+    "Because the wind stops behind the mountain",
+    "Because the clouds push it down",
+    "Because the mountain is warmer than the air"
+   ],
+   "answer": 0,
+   "explain_ar": "الهواء المستقر يقاوم الرفع: يعود إلى مستواه، ويتجاوزه بسرعته، فيبدأ التأرجح.",
+   "explain_en": "Stable air resists being lifted: it returns to its level, goes past it with its speed, and the swinging begins."
+  },
+  {
+   "q_ar": "أين تتكون الدوامة الأفقية عادة؟",
+   "q_en": "Where does the rotor usually form?",
+   "choices_ar": [
+    "فوق الغيمة العدسية",
+    "من جهة الريح قبل الجبل",
+    "تحت قمة الموجة الأولى، قرب مستوى الجبل أو أدنى منه",
+    "على القمة نفسها فقط"
+   ],
+   "choices_en": [
+    "Above the lenticular cloud",
+    "On the side the wind comes from, before the mountain",
+    "Under the top of the first wave, near the level of the mountain or below it",
+    "Only on the mountain top itself"
+   ],
+   "answer": 2,
+   "explain_ar": "تدور خلف الجبل تحت قمة الموجة، وأخطر ما تكون قرب الأرض عند الإقلاع والهبوط.",
+   "explain_en": "It turns behind the mountain under the top of the wave, and is most dangerous near the ground on takeoff and landing."
+  },
+  {
+   "q_ar": "غيمة عدسية تبدو واقفة فوق الوادي. ماذا يعني ذلك؟",
+   "q_en": "A lenticular cloud seems to stand above the valley. What does this mean?",
+   "choices_ar": [
+    "أن الهواء ساكن هناك",
+    "أن الريح تعبرها، وهي تتكون من طرف وتتبخر من الآخر",
+    "أن المطر قريب",
+    "أن الموجة انتهت"
+   ],
+   "choices_en": [
+    "That the air there is still",
+    "That the wind passes through it, and it forms at one edge and evaporates at the other",
+    "That rain is near",
+    "That the wave has ended"
+   ],
+   "answer": 1,
+   "explain_ar": "الغيمة تعلّم مكان قمة الموجة، والهواء يمر عبرها بسرعة الريح.",
+   "explain_en": "The cloud marks the place of the wave top, and the air passes through it at the speed of the wind."
+  },
+  {
+   "q_ar": "أنت خلف الجبل بخانق كامل وسرعة أفضل معدل صعود، والارتفاع ينقص. ما التصرف السليم؟",
+   "q_en": "You are behind the mountain with full throttle at the best rate of climb speed, and the altitude is falling. What is the sound action?",
+   "choices_ar": [
+    "ترفع المقدمة أكثر حتى يتوقف الهبوط",
+    "تنزل القلابات كلها",
+    "تواصل نحو القمة لأنها قريبة",
+    "تستدير نحو الأرض الأخفض مبتعداً عن السفح"
+   ],
+   "choices_en": [
+    "Raise the nose more until the sinking stops",
+    "Lower the flaps fully",
+    "Keep going to the top, because it is near",
+    "Turn toward the lower ground, away from the slope"
+   ],
+   "answer": 3,
+   "explain_ar": "التيار الهابط أقوى من صعود الطائرة. المخرج هو ترك مكانه، ورفع المقدمة أكثر يقربك من الانهيار.",
+   "explain_en": "The downdraft is stronger than the airplane's climb. The way out is to leave its place, and raising the nose more brings you closer to the stall."
+  },
+  {
+   "q_ar": "أي معلومة تكشف خطر الموجة وأنت ما زلت على الأرض؟",
+   "q_en": "Which piece of information shows the danger of the wave while you are still on the ground?",
+   "choices_ar": [
+    "ريح المدرج في مطار الإقلاع",
+    "لون الجبل",
+    "تنبؤ الريح في الأعلى عند مستوى القمة",
+    "طول المدرج"
+   ],
+   "choices_en": [
+    "The runway wind at the departure airport",
+    "The color of the mountain",
+    "The winds aloft forecast at the level of the top",
+    "The length of the runway"
+   ],
+   "answer": 2,
+   "explain_ar": "الموجة تصنعها ريح القمة. قد يكون مطارك هادئاً والريح فوق الجبل قوية.",
+   "explain_en": "The wave is made by the wind at the top. Your airport may be calm while the wind over the mountain is strong."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 16, Mountain Waves and Adverse Winds, pp. 16-2 to 16-3; Trapped Lee Waves, pp. 16-8 to 16-10; Rotors, pp. 16-10 to 16-11; Visual Indicators, p. 16-16"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 19, Takeoff and Landing, p. 19-9; Low-Level Mountain Flying, p. 19-10"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-6-7, Mountain Flying, p. 7-6-6; Paragraph 4-6-6, Guidance on Severe Turbulence and Mountain Wave Activity (MWA), p. 4-6-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Effect of Obstructions on Wind, pp. 12-10 to 12-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Figure 5-7, p. 5-18"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ريح القمة من {{fact:awh.ridge_wind}}، وحد الطائرة الخفيفة {{fact:aim.mtn_wind_limit}}، والتيار الهابط {{fact:aim.lee_downdraft}}",
+   "reason": "الأرقام مقروءة من صفحات AWH وAIM المذكورة في content/facts.d، وتنتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

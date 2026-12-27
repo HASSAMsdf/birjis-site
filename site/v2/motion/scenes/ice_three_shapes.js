@@ -1,0 +1,40 @@
+// P233: the front of the wing in section, the air from the left, and three clouds one after the other (AWH 20.3.1 to 20.3.4 and 20.3.10, pp. 20-2 to 20-7; AIM TBL 7-1-9, p. 7-1-58). Large drops run and freeze slowly:
+// two horns of clear ice and a wide disturbed area behind them. Small drops freeze where they land: white rime that grows forward. Mixed: layers of both. The strip below is the temperature of the air: 0 °C at the
+// right, colder to the left; its three soft zones are only the handbook's general guidance and carry no number. Sizes and thicknesses are a drawing.
+import { cl, seg, lerp, alpha, mix, z1, tags, line, disc, poly, fade, box, arrow, label, D2R, PI2 } from "../draw.js";
+const G = (x, w) => Math.exp(-((x / w) ** 2)), A = 2.2;
+// the ice: how thick at the angle f (degrees round the nose, 0 the very front, + up), in shares of the half thickness of the wing; fwd how much it leans into the wind; wake how far it pushes the air away
+const ICE = { clear: { th: (f) => 0.07 * G(f, 62) + 0.62 * (G(f - 33, 9) + G(f + 33, 9)), fwd: 0.25, wake: 0.72, big: 1 }, rime: { th: (f) => 0.62 * G(f, 22) + 0.035 * Math.sin(f * 0.9) * G(f, 34), fwd: 1.6, wake: 0.1, big: 0 }, mixed: { th: (f) => 0.2 * G(f, 40) + 0.4 * (G(f - 29, 13) + G(f + 29, 13)), fwd: 0.8, wake: 0.45, big: 0.5 } };
+const surf = (f) => [A * (1 - Math.cos(f * D2R)), -Math.sin(f * D2R)], out = (f, k, I) => { const [x, y] = surf(f), a = -Math.cos(f * D2R) - I.fwd, b = -Math.sin(f * D2R) * A, n = Math.hypot(a, b), t = I.th(f) * k; return [x + a / n * t, y + b / n * t]; };
+const half = (x) => (x <= 0 ? 0 : x >= A ? 1 : Math.sqrt(1 - (1 - x / A) ** 2));
+export default {
+  id: "ice_three_shapes", kind: "diagram", dur: 26,
+  labels: { "الجليد الشفاف": "Clear ice", "الجليد الخشن": "Rime ice", "الجليد المختلط": "Mixed ice", "شفاف": "Clear", "خشن": "Rime", "مختلط": "Mixed", "أبرد": "Colder", "قرن": "Horn", "هواء مضطرب": "Disturbed air", "قطرات كبيرة": "Large drops", "قطرات صغيرة": "Small drops", "كبيرة وصغيرة": "Large and small", "مقطع مقدمة الجناح": "Front of the wing, cut" },
+  facts: ["temp.water_freeze_c"],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), sy = H - 62 * z, white = mix(C.bg, C.ink, 0.9), glass = mix(C.bg, C.ctrl, 0.55), all = seg(p, 0.8, 0.84);
+    // one wing nose: (x, y) its front, b half its thickness in px, k how much ice, to the right it ends at x1
+    const nose = (kind, x, y, b, k, x1, n) => { const I = ICE[kind], P = ([u, v]) => [x + u * b, y + v * b], wk = I.wake * k, hit = (q) => (Math.abs(q) < 0.98 ? A * (1 - Math.sqrt(1 - q * q)) - (kind === "rime" ? 0.55 * G(q, 0.42) : kind === "clear" ? 0.3 * G(Math.abs(q) - 0.75, 0.28) : 0.3) * k : 9);
+      g.save(); g.beginPath(); g.rect(x - 4 * b, y - 2.6 * b, x1 - x + 4 * b, 5.2 * b); g.clip();
+      for (const s of [-1, 1]) for (const d of n) { const q = [], w = (u) => wk * cl((u + 1.5) / 1.4, 0, 1) ** 2 * Math.exp(-Math.max(0, u) / 9); for (let u = -4; u < (x1 - x) / b; u += 0.18) q.push(P([u, s * (Math.hypot(half(u + 0.25), d) + w(u) * (1 + 0.1 * Math.sin(u * 2.4 - p * 60) * k * (u > 0.6 ? 1 : 0)))])); line(g, q, alpha(C.sys, 0.85), 1.7 * z, { dash: [13 * z, 7 * z], off: -p * 1100 * z }); }
+      // the turning, broken air behind the ice
+      const m = kind === "rime" ? 0.09 : 0.24 * (kind === "clear" ? 1 : 0.72); if (k > 0.25) for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const u = 0.5 + ((i / 6 + p * 5) % 1) * 5.6, c = P([u, s * (half(u) + 0.05 + m * 1.05)]), a = s * p * 160 + i, r = m * b * (0.75 + 0.25 * Math.sin(i * 2.1)); g.beginPath(); g.arc(c[0], c[1], r, a, a + 4.4); g.strokeStyle = alpha(C.caution, 0.95 * cl((k - 0.25) * 2, 0, 1)); g.lineWidth = 1.8 * z; g.stroke(); }
+      const body = []; for (let f = -90; f <= 90; f += 5) body.push(P(surf(f))); poly(g, [[x1 + 9, y + b], ...body, [x1 + 9, y - b]], mix(C.panel, C.struct, 0.45), C.muted, 1.6);
+      if (k > 0.02) { const ring = (e) => { const o = []; for (let f = -84; f <= 84; f += 3) o.push(P(out(f, k * e, I))); for (let f = 84; f >= -84; f -= 12) o.push(P(surf(f))); return o; }; if (kind === "mixed") [1, 0.8, 0.6, 0.4, 0.2].forEach((e, i) => poly(g, ring(e), i % 2 ? white : glass, alpha(C.ink, 0.6), 1)); else poly(g, ring(1), kind === "rime" ? white : alpha(glass, 0.85), kind === "rime" ? C.muted : C.ink, 1.5);
+        if (kind === "rime") for (let i = 0; i < 26; i++) { const f = ((i * 37) % 66) - 33, e = ((i * 0.618) % 1) * 0.85, o = P(out(f, k * e, I)); disc(g, o[0], o[1], 0.028 * b, mix(C.bg, C.struct, 0.75)); } }
+      // the drops that arrive; a large one that lands runs back along the surface
+      const M = I.big === 1 ? 11 : I.big ? 20 : 30; for (let i = 0; i < M; i++) { const q = (((i * 0.618) % 1) * 2.4 - 1.2) * (I.big ? 0.8 : 1), s = (p * 13 + i * 0.7548) % 1, big = I.big === 1 || (I.big && i % 3 === 0), e = Math.min(hit(q), 1.2), u = lerp(-3.8, e, s), v = Math.abs(q) < 0.98 ? q : Math.sign(q) * (Math.abs(q) + (half(u + 0.8) * 0.7 + wk) * cl(u + 2, 0, 1)), o = P([u, v]); disc(g, o[0], o[1], (big ? 0.085 : 0.034) * b, C.ctrl, alpha(C.ink, 0.6), 1); }
+      if (I.big === 1 && k > 0.03) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const f = s * lerp(4, 74, (p * 9 + i / 3) % 1), o = P(out(f, k, I)); disc(g, o[0], o[1], 0.06 * b, C.ctrl); } g.restore(); };
+    // the strip of temperature
+    const X = (v) => lerp(18 * z, W - 34 * z, v), Z = [["rime", "خشن", 0.17, white], ["mixed", "مختلط", 0.5, mix(glass, white, 0.5)], ["clear", "شفاف", 0.83, glass]], h = 13 * z; box(g, X(0), sy, X(1) - X(0), h, 4, C.panel, C.line);
+    for (const [, , c, col] of Z) { const q = g.createLinearGradient(X(c - 0.24), 0, X(c + 0.24), 0); q.addColorStop(0, alpha(col, 0)); q.addColorStop(0.35, alpha(col, 0.9)); q.addColorStop(0.65, alpha(col, 0.9)); q.addColorStop(1, alpha(col, 0)); g.fillStyle = q; const a = Math.max(X(0), X(c - 0.24)), b = Math.min(X(1), X(c + 0.24)); g.fillRect(a, sy + 1, b - a, h - 2); }
+    line(g, [[X(1), sy - 5 * z], [X(1), sy + h + 5 * z]], C.ink, 2.4); T(env.fact("temp.water_freeze_c"), X(1), sy + h + 4 * z, { raw: true, at: "b", d: 4, w: 700 }); arrow(g, X(0.12), sy + h + 15 * z, X(0.02), sy + h + 15 * z, C.ctrl, 2.4 * z, 8 * z); T("أبرد", X(0.13), sy + h + 15 * z, { at: "r", d: 2, c: C.ctrl, w: 700 });
+    const Y = sy * 0.5, B = Math.min(sy * 0.23, W * 0.15), one = 1 - all; let kind = "clear", k = seg(p, 0.21, 0.35) - seg(p, 0.37, 0.41), pos = 0.83;
+    if (p > 0.41) { kind = "rime"; k = seg(p, 0.45, 0.57) - seg(p, 0.59, 0.62); pos = lerp(0.83, 0.17, seg(p, 0.39, 0.46)); } if (p > 0.62) { kind = "mixed"; k = seg(p, 0.66, 0.77); pos = lerp(0.17, 0.5, seg(p, 0.6, 0.66)); }
+    if (one > 0.02) fade(g, one, () => { const x = W * 0.36; nose(kind, x, Y, B, k, W + 4, [0.24, 0.62, 1.05]);
+      T.keep([x - B * 0.75, Y - B * 1.15, W - x + B, B * 2.3]); const m = X(pos); poly(g, [[m - 7 * z, sy - 15 * z], [m + 7 * z, sy - 15 * z], [m, sy - 3 * z]], C.accent); if (p < 0.19) T("مقطع مقدمة الجناح", W * 0.7, Y, { at: "c", w: 700, mw: W * 0.5 }); T(kind === "rime" ? "قطرات صغيرة" : kind === "clear" ? "قطرات كبيرة" : "كبيرة وصغيرة", W * 0.2, Y - B * 1.9, { at: "bt", d: 0, c: C.ctrl, w: 700, mw: W * 0.36 });
+      if (k > 0.2) T(kind === "clear" ? "الجليد الشفاف" : kind === "rime" ? "الجليد الخشن" : "الجليد المختلط", W * 0.7, Y, { at: "c", w: 700, mw: W * 0.5 });
+      if (p > 0.31 && p < 0.38) { const [u, v] = out(33, 1, ICE.clear); T("قرن", x + u * B, Y + v * B, { at: "l", d: 12 * z, lead: true, w: 700, c: C.accent }); T("هواء مضطرب", x + 2.6 * B, Math.max(Y - 1.75 * B, 31), { at: "t", d: 6 * z, c: C.caution, w: 700, mw: W * 0.4 }); } });
+    if (all > 0.02) fade(g, all, () => { const cw = X(1 / 3) - X(0), b = sy / 12; Z.forEach(([kd, t, c], i) => { const x = X(i / 3) + cw * 0.36, y = sy * (0.19 + 0.29 * i); line(g, [[X(c), y + b], [X(c), sy - 4 * z]], alpha(C.ink, 0.6), 1.5, { dash: [3, 4] }); nose(kd, x, y, b, 1, X((i + (i < 2 ? 1.35 : 0.96)) / 3), [0.24, 0.8]); T(t, X(c) + b, y, { at: "c", w: 700 }); }); });
+  },
+};

@@ -1,0 +1,340 @@
+{
+ "id": "P232",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 232,
+ "title_ar": "الانفجار الهوائي الصغير",
+ "title_en": "The microburst",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح كيف يتولد التيار الهابط الانفجاري من غيمة قد تبدو مسالمة.",
+  "أن يرتب ما تلقاه الطائرة: ريح أمامية، ثم تيار هابط، ثم ريح خلفية، وما تفعله السرعة والمسار في كل مرحلة.",
+  "أن يقارن ما يفعله هذا التيار بما تقدر عليه 172S.",
+  "أن يعرف علاماته بالعين وفي كلام البرج، وأن يقرر على الأرض أن ينتظر."
+ ],
+ "objectives_en": [
+  "To explain how a microburst is born from a cloud that may look harmless.",
+  "To put in order what the airplane meets: headwind, then downdraft, then tailwind, and what the airspeed and the path do in each.",
+  "To compare what a microburst does with what a 172S can do.",
+  "To know its signs by eye and in the tower's words, and to decide on the ground to wait."
+ ],
+ "summary_ar": "غيمة عالية ومطر لا يصل إلى الأرض، ثم هواء بارد يسقط وينتشر على المدرج. تدخل ريحاً أمامية فتفرح بالسرعة، ثم تياراً هابطاً، ثم ريحاً خلفية تأخذ كل شيء. نتابع المراحل الثلاث على إقلاع 172S، ونعرف لماذا الجواب هو الانتظار.",
+ "summary_en": "A high cloud, rain that never reaches the ground, then cold air that falls and spreads over the runway. You meet a headwind and enjoy the airspeed, then a downdraft, then a tailwind that takes it all away. We follow the three stages on a 172S takeoff and see why the answer is to wait.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "غيمة عالية قرب المطار. لا رعد، ولا مطر على المدرج، بل خطوط رمادية تتدلى من قاعدتها وتختفي في الهواء. تقلع نحوها، فتزيد سرعتك أكثر مما توقعت. وبعد لحظات تنقص السرعة وتقترب الأرض، والخانق مفتوح كله.\n\nهذا هو التيار الهابط الانفجاري (Microburst)، ويسمى أيضاً الانفجار الهوائي الصغير. إنه أشد أنواع قص الرياح (Wind shear). الدرس P048 عرّفك به على الاقتراب، والدرس P143 شرح كيف تغيّر الريح السرعة الجوية. هنا نتابعه من ولادته إلى نهايته، وعلى الإقلاع.",
+   "text_en": "A high cloud near the airport. No thunder and no rain on the runway, only grey streaks that hang from its base and disappear in the air. You take off toward it, and your airspeed grows more than you expected. Moments later the airspeed falls and the ground comes closer, with the throttle fully open.\n\nThis is a microburst. It is the most severe type of wind shear. Lesson P048 introduced it on the approach, and lesson P143 explained how the wind changes the airspeed. Here we follow it from its birth to its end, and on the takeoff."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يولد؟",
+   "heading_en": "How is it born?",
+   "text": "المطر الساقط من غيمة حملية يجر الهواء معه إلى أسفل. وإذا كان الهواء تحت الغيمة جافاً، تبخر المطر فيه. التبخر يبرّد الهواء، والبارد أثقل مما حوله، فيزداد نزوله. وقد يتبخر المطر كله قبل الأرض، فلا ترى منه إلا ذيول المطر (Virga) معلقة تحت الغيمة.\n\nحين يبلغ الهواء النازل الأرض لا يبقى له طريق إلا الجوانب، فينتشر في كل اتجاه كماء الصنبور على البلاط. عرض هذا كله أقل من {{fact:awh.mb_width}} عادة، وعمره {{fact:awh.mb_life}}. ولا يضعف حين يضرب الأرض: تبقى ريحه تشتد نحو {{fact:aim.mb_grow}} أخرى.",
+   "text_en": "Rain that falls from a convective cloud drags the air down with it. If the air under the cloud is dry, the rain evaporates in it. Evaporation cools the air, and cold air is heavier than the air around it, so it sinks faster. All the rain may evaporate before the ground, and then you see only virga: streaks of rain hanging under the cloud.\n\nWhen the sinking air reaches the ground it has no way left but sideways, so it spreads in every direction like tap water on a tiled floor. The whole thing is usually less than {{fact:awh.mb_width}} across, and it lives {{fact:awh.mb_life}}. It does not weaken when it strikes the ground: its wind goes on growing for about {{fact:aim.mb_grow}} more."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث رياح بترتيب واحد",
+   "heading_en": "Three winds in one order",
+   "text": "الهواء يخرج من المركز إلى الخارج. لذلك من يعبره من طرف إلى طرف ماراً بوسطه يلقى الترتيب نفسه مهما كانت جهته.\n\nأولاً ريح أمامية: الهواء المنتشر يأتي نحوك، فتقفز السرعة الجوية وتصعد الطائرة فوق المتوقع. ثم تيار هابط (Downdraft) في الوسط: ينزل الهواء وتنزل الطائرة معه. ثم ريح خلفية: الهواء المنتشر صار يجري معك، فتنقص السرعة الجوية بسرعة، وينقص الرفع، وينزل الأنف وحده.\n\nوانتبه: الانتشار ليس متساوياً دائماً. قد تكون الريح الأمامية ضعيفة أو غائبة، ويأتي الفقدان بلا مقدمة. فالقفزة إنذار إن جاءت، وغيابها ليس أماناً.",
+   "text_en": "The air leaves the center and goes outward. So whoever crosses it from edge to edge through its middle meets the same order, whatever the direction.\n\nFirst a headwind: the spreading air comes toward you, the airspeed jumps, and the airplane climbs above what you expected. Then a downdraft in the middle: the air goes down and the airplane goes down with it. Then a tailwind: the spreading air now runs with you, the airspeed falls quickly, lift falls, and the nose goes down on its own.\n\nTake care: the spreading is not always equal. The headwind may be weak or missing, and the loss comes with no introduction. So the jump is a warning if it comes, and its absence is not safety."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "dry_burst",
+   "caption": "إقلاع نحو غيمة مسالمة المظهر: فوق ما يفعله الهواء والطائرة، وتحت ما تفعله السرعة الجوية في المكان نفسه.",
+   "caption_en": "A takeoff toward a harmless-looking cloud: above, what the air and the airplane do; below, what the airspeed does at the same place.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "غيمة عالية وسماء مشمسة. المطر يتبخر قبل أن يصل إلى الأرض، فيبرد الهواء تحت الغيمة ويثقل، ويبدأ بالنزول.",
+     "text_en": "A high cloud and a sunny sky. The rain evaporates before it reaches the ground, so the air under the cloud cools, grows heavy and starts to sink."
+    },
+    {
+     "at": 0.18,
+     "show": 0.36,
+     "text": "يضرب الهواء البارد الأرض وينتشر في كل اتجاه، ويرفع حلقة غبار عند حافته. وتبقى ريحه تشتد بعد ذلك.",
+     "text_en": "The cold air strikes the ground and spreads in every direction, and raises a ring of dust at its edge. Its wind goes on growing after that."
+    },
+    {
+     "at": 0.38,
+     "show": 0.555,
+     "text": "تقلع نحوه، فتلقى ريحاً أمامية. تقفز السرعة الجوية فوق المتوقع، وتصعد الطائرة فوق المسار. يبدو هذا خبراً جيداً.",
+     "text_en": "You take off toward it and meet a headwind. The airspeed jumps above the expected line and the airplane climbs above the path. It looks like good news."
+    },
+    {
+     "at": 0.57,
+     "show": 0.695,
+     "text": "في الوسط تيار هابط: يتوقف الصعود، ثم تنزل الطائرة مع الهواء، وتضيع السرعة الزائدة.",
+     "text_en": "In the middle a downdraft: the climb stops, then the airplane goes down with the air, and the extra airspeed is lost."
+    },
+    {
+     "at": 0.71,
+     "show": 0.85,
+     "text": "ثم ريح خلفية: تهبط السرعة الجوية تحت خط الانهيار، وينحني المسار إلى الأرض مع أن القدرة كاملة.",
+     "text_en": "Then a tailwind: the airspeed falls below the stall line, and the path bends to the ground although the power is full."
+    },
+    {
+     "at": 0.86,
+     "show": 0.985,
+     "text": "الجواب على الأرض: تنتظر حتى تبتعد الغيمة. ثم تقلع في هواء هادئ، وتبقى السرعة والمسار على الخط المتوقع.",
+     "text_en": "The answer is on the ground: you wait until the cloud has moved away. Then you take off in calm air, and the airspeed and the path stay on the expected line."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "هل تصعد 172S منه؟",
+   "heading_en": "Can a 172S climb out of it?",
+   "text": "ضع رقمين جنباً إلى جنب. أفضل معدل صعود للطائرة عند مستوى سطح البحر {{fact:perf.roc_sl}}. وقد يبلغ التيار الهابط {{fact:awh.mb_down}}، أي نحو ثمانية أمثاله. الهواء ينزل أسرع بكثير مما تصعد الطائرة فيه.\n\nوالسرعة كذلك. تصعد بعد الإقلاع بسرعة {{fact:speed.takeoff_climb}}، والانهيار بلا قلابات عند الوزن الأقصى {{fact:speed.vs_kias_flaps0}}. أما الفقدان في هذا التيار فيذكر الكتاب له {{fact:awh.mb_loss}}. أي أن أصغر رقم فيه يساوي تقريباً كل ما بينك وبين الانهيار.",
+   "text_en": "Put two numbers side by side. The airplane's best rate of climb at sea level is {{fact:perf.roc_sl}}. The downdraft may reach {{fact:awh.mb_down}}, about eight times as much. The air goes down much faster than the airplane climbs in it.\n\nIt is the same with the airspeed. After takeoff you climb at {{fact:speed.takeoff_climb}}, and the stall with the flaps up at maximum weight is at {{fact:speed.vs_kias_flaps0}}. The loss that the handbook gives for a microburst is {{fact:awh.mb_loss}}. So its smallest number is about equal to everything that lies between you and the stall."
+  },
+  {
+   "type": "cockpit",
+   "label": "أين تراه في القمرة: قفزة السرعة ثم نقصها، والارتفاع الذي يتوقف عن الزيادة",
+   "label_en": "Where you see it in the cockpit: the airspeed jumps and then falls, and the altitude stops growing",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "altitude_tape",
+    "attitude"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تراه؟ وكيف يصلك خبره؟",
+   "heading_en": "How do you see it, and how are you told?",
+   "text": "بالعين: عمود ضيق من المطر الكثيف، أو ذيول مطر تحت غيمة حملية، أو حلقة غبار تدور عند الأرض. وقد تكون حلقة الغبار العلامة الوحيدة.\n\nبالرادار: لا تعتمد عليه. التيار صغير وقصير العمر، وقد يحدث بلا مطر على السطح، فلا يكشفه رادار الطقس العادي بسهولة. شاشة بلا ألوان لا تعني هواء آمناً.\n\nمن البرج: بعض المطارات فيها أجهزة تكشفه، ومطارات كثيرة ليس فيها شيء منها. مثال AIM لطائرة قادمة للهبوط: إنذار تيار هابط انفجاري، فقدان {{fact:aim.mb_alert_loss}} على بعد {{fact:aim.mb_alert_dist}} من المدرج. معناه أن السرعة ستنقص بهذا القدر في ذلك المكان. وإن لقيته أنت فبلّغ: كم فقدت أو كسبت، وعلى أي ارتفاع، وأين.",
+   "text_en": "By eye: a narrow shaft of heavy rain, or virga under a convective cloud, or a ring of dust blowing at the ground. The ring of dust may be the only sign.\n\nBy radar: do not rely on it. The microburst is small and short-lived, and it can happen with no rain at the surface, so ordinary weather radar does not easily find it. A screen without colors does not mean safe air.\n\nFrom the tower: some airports have equipment that detects it, and many airports have none. The AIM example for an airplane coming in to land: a microburst alert, a loss of {{fact:aim.mb_alert_loss}} at {{fact:aim.mb_alert_dist}} from the runway. It means that the airspeed will fall by that much at that place. If you are the one who meets it, report how much you lost or gained, at what altitude, and where."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تختبره",
+   "title_en": "Do not test it",
+   "text": "بعض هذه التيارات لا تنجو منه طائرة بأي أسلوب معروف. لا تقلع ولا تهبط باتجاه عاصفة رعدية قادمة، ولا تمر تحتها ولو رأيت الجهة الأخرى. وإقلاع الطائرة التي قبلك بسلام لا يثبت شيئاً: التيار يولد ويشتد في دقائق.",
+   "text_en": "Some microbursts cannot be escaped by any known technique. Do not take off or land toward an approaching thunderstorm, and do not pass under it even if you can see the other side. A safe takeoff by the airplane before you proves nothing: a microburst is born and grows within minutes."
+  },
+  {
+   "type": "steps",
+   "title": "القرار، من الأرض إلى الجو",
+   "title_en": "The decision, from the ground to the air",
+   "items": [
+    "قبل الإقلاع انظر إلى السماء على طول مسار الصعود، لا إلى المدرج وحده.",
+    "إن رأيت عمود مطر ضيقاً أو ذيول مطر أو حلقة غبار قرب المسار، فلا تقلع. انتظر.",
+    "انتظر حتى تبتعد الغيوم كلها، لا دفقة واحدة: قد يأتي بعده آخر في المكان نفسه.",
+    "على الاقتراب ألغِ المحاولة عند أول علامة، كما في الدرس P048.",
+    "إن وقعت فيه قرب الأرض: قدرة كاملة، وأبقِ الأنف في وضعية الصعود ولا تخفضه لتستعيد السرعة، واقبل سرعة أقل من المعتاد من غير أن يصيح منبه الانهيار."
+   ],
+   "items_en": [
+    "Before takeoff look at the sky along the whole climb path, not only at the runway.",
+    "If you see a narrow rain shaft, virga or a ring of dust near the path, do not take off. Wait.",
+    "Wait until all the clouds have moved away, not for one burst to end: another may follow in the same place.",
+    "On the approach, give up the attempt at the first sign, as in lesson P048.",
+    "If you are caught in it near the ground: full power, keep the nose at the climb attitude and do not lower it to regain airspeed, and accept a lower airspeed than usual without letting the stall warning sound."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أقلعت للتو، وفجأة زادت السرعة الجوية كثيراً من غير أن تغيّر شيئاً، وأمامك غيمة تتدلى منها ذيول مطر. ماذا تتوقع؟",
+   "q_en": "You have just taken off, and suddenly the airspeed grows a lot although you changed nothing. Ahead of you virga hangs from a cloud. What do you expect?",
+   "a_ar": "قد تكون هذه الريح الأمامية، أي الثلث الأول. بعدها تيار هابط ثم ريح خلفية. لا تخفض القدرة ولا الأنف، وابتعد عن الغيمة ما دمت تملك السرعة والارتفاع.",
+   "a_en": "This may be the headwind, the first third. After it come a downdraft and then a tailwind. Do not reduce the power or lower the nose, and turn away from the cloud while you still have airspeed and altitude."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تفرح بالقفزة الأولى فتسحب الخانق أو تخفض الأنف. وأن تنتظر رعداً ومطراً غزيراً حتى تصدق الخطر. وأن تثق بشاشة رادار خالية. وأن تخفض الأنف قرب الأرض لتستعيد سرعة أخذتها الريح. وأن تقلع بعد أول هدوء، والغيمة ما زالت فوق المسار.",
+   "text_en": "To enjoy the first jump and then pull the throttle back or lower the nose. To wait for thunder and heavy rain before believing in the danger. To trust an empty radar screen. To lower the nose near the ground to regain airspeed that the wind has taken. To take off at the first calm while the cloud is still over the path."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "هواء برّده المطر المتبخر يسقط، ثم ينتشر على الأرض في كل اتجاه. من يعبره يلقى ريحاً أمامية، ثم تياراً هابطاً، ثم ريحاً خلفية. تكسب قليلاً، ثم تخسر أكثر مما تملكه 172S. علاماته ذيول مطر أو عمود مطر أو حلقة غبار. تراه من الأرض، فتنتظر على الأرض.",
+   "text_en": "Air cooled by evaporating rain falls, then spreads over the ground in every direction. Whoever crosses it meets a headwind, then a downdraft, then a tailwind. You gain a little, then lose more than a 172S has to give. Its signs are virga, a rain shaft or a ring of dust. You see it from the ground, so you wait on the ground."
+  }
+ ],
+ "key_terms": [
+  "microburst",
+  "virga",
+  "wind_shear",
+  "thunderstorm",
+  "indicated_airspeed",
+  "headwind_component",
+  "tailwind_component",
+  "best_rate_climb_speed",
+  "stall_warning",
+  "go_around"
+ ],
+ "facts_used": [
+  "awh.mb_width",
+  "awh.mb_life",
+  "aim.mb_grow",
+  "perf.roc_sl",
+  "awh.mb_down",
+  "speed.takeoff_climb",
+  "speed.vs_kias_flaps0",
+  "awh.mb_loss",
+  "aim.mb_alert_loss",
+  "aim.mb_alert_dist"
+ ],
+ "parts": [],
+ "cockpit": [
+  "airspeed_tape",
+  "altitude_tape",
+  "attitude"
+ ],
+ "quiz": [
+  {
+   "q_ar": "بأي ترتيب تلقى الطائرة رياح التيار الهابط الانفجاري حين تعبره؟",
+   "q_en": "In what order does an airplane meet the winds of a microburst when it crosses it?",
+   "choices_ar": [
+    "ريح خلفية، ثم أمامية، ثم تيار هابط",
+    "ريح أمامية، ثم تيار هابط، ثم ريح خلفية",
+    "تيار هابط، ثم خلفية، ثم أمامية",
+    "ريح من الجنب طوال العبور"
+   ],
+   "choices_en": [
+    "Tailwind, then headwind, then downdraft",
+    "Headwind, then downdraft, then tailwind",
+    "Downdraft, then tailwind, then headwind",
+    "A side wind all the way across"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء ينتشر من المركز إلى الخارج: يأتي نحوك أولاً، ثم ينزل بك في الوسط، ثم يجري معك.",
+   "explain_en": "The air spreads from the center outward: it first comes toward you, then takes you down in the middle, then runs with you."
+  },
+  {
+   "q_ar": "لماذا يسرع الهواء في النزول تحت غيمة فوق هواء جاف؟",
+   "q_en": "Why does the air sink faster under a cloud that stands over dry air?",
+   "choices_ar": [
+    "لأن المطر يسخن الهواء",
+    "لأن الريح في الأعلى تدفعه",
+    "لأن الهواء الجاف أثقل دائماً",
+    "لأن المطر يتبخر فيبرّد الهواء ويصير أثقل مما حوله"
+   ],
+   "choices_en": [
+    "Because the rain heats the air",
+    "Because the wind aloft pushes it",
+    "Because dry air is always heavier",
+    "Because the rain evaporates, cools the air and makes it heavier than the air around it"
+   ],
+   "answer": 3,
+   "explain_ar": "التبخر يأخذ الحرارة من الهواء. والهواء البارد أثقل من جاره فينزل.",
+   "explain_en": "Evaporation takes heat from the air. Cold air is heavier than its neighbor, so it sinks."
+  },
+  {
+   "q_ar": "بعد الإقلاع زادت السرعة الجوية فجأة قرب غيمة حملية. ما أسوأ رد؟",
+   "q_en": "After takeoff the airspeed suddenly grows near a convective cloud. What is the worst response?",
+   "choices_ar": [
+    "خفض القدرة والأنف لأن السرعة كافية",
+    "إبقاء القدرة كاملة",
+    "الابتعاد عن الغيمة",
+    "توقع فقدان بعدها"
+   ],
+   "choices_en": [
+    "Reducing the power and the nose because the airspeed is enough",
+    "Keeping full power",
+    "Turning away from the cloud",
+    "Expecting a loss after it"
+   ],
+   "answer": 0,
+   "explain_ar": "من يخفض القدرة والأنف تفاجئه الريح الخلفية وهو بأنف منخفض وقدرة قليلة، وهذا يجعل الخروج أصعب.",
+   "explain_en": "Whoever lowers the power and the nose meets the tailwind nose-low and with little power, and that makes the recovery harder."
+  },
+  {
+   "q_ar": "شاشة رادار الطقس خالية من الألوان فوق المطار. ماذا تستنتج؟",
+   "q_en": "The weather radar screen shows no colors over the airport. What do you conclude?",
+   "choices_ar": [
+    "لا يوجد تيار هابط انفجاري",
+    "الرادار معطل",
+    "لا يكفي هذا: التيار صغير وقصير العمر وقد يكون بلا مطر على السطح",
+    "كل الغيوم بعيدة"
+   ],
+   "choices_en": [
+    "There is no microburst",
+    "The radar has failed",
+    "It is not enough: a microburst is small and short-lived and may have no rain at the surface",
+    "All clouds are far away"
+   ],
+   "answer": 2,
+   "explain_ar": "رادار الطقس العادي لا يكشف هذا التيار بسهولة. تبقى العين وذيول المطر وحلقة الغبار وكلام البرج.",
+   "explain_en": "Ordinary weather radar does not easily detect a microburst. Your eyes, virga, a ring of dust and the tower's words remain."
+  },
+  {
+   "q_ar": "لماذا لا تستطيع 172S أن تصعد من تيار هابط انفجاري قوي بقدرتها؟",
+   "q_en": "Why can a 172S not climb out of a strong microburst on its own power?",
+   "choices_ar": [
+    "لأن المحرك يتوقف في المطر",
+    "لأن الهواء قد ينزل أسرع بكثير من أفضل معدل صعود لها",
+    "لأن القلابات لا تتحرك",
+    "لأن وزنها خفيف"
+   ],
+   "choices_en": [
+    "Because the engine stops in rain",
+    "Because the air may go down much faster than its best rate of climb",
+    "Because the flaps do not move",
+    "Because the airplane is light"
+   ],
+   "answer": 1,
+   "explain_ar": "أقوى تيار هابط مذكور نحو ثمانية أمثال أفضل معدل صعود للطائرة. لذلك يكون الجواب تجنبه.",
+   "explain_en": "The strongest downdraft given is about eight times the airplane's best rate of climb. That is why the answer is to avoid it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 22, Thunderstorm Cell Life Cycle, p. 22-3; Chapter 6, Latent Heat, p. 6-6"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 22, Downburst and Microburst, pp. 22-7 to 22-11 (Figures 22-7 to 22-13)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 22, Encounter During Takeoff, pp. 22-11 to 22-14; Headwind/Tailwind Shear Response, p. 22-18; Thunderstorm Avoidance Guidance, p. 22-21"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-1-24, Microbursts, pp. 7-1-63 to 7-1-65 and 7-1-68 to 7-1-69"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-1-22, Wind Shear PIREPs, pp. 7-1-61 to 7-1-62"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Low-Level Wind Shear, p. 12-11 (Figure 12-17)"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii; Section 4, Normal Takeoff, p. 4-15; Section 5, Figure 5-3, p. 5-12"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عرض التيار الهابط الانفجاري {{fact:awh.mb_width}}، وعمره {{fact:awh.mb_life}}، وأقوى نزول {{fact:awh.mb_down}}، والفقدان {{fact:awh.mb_loss}}",
+   "reason": "الأرقام مقروءة من صفحة AWH المذكورة في content/facts.d، وتنتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "تشتد الريح {{fact:aim.mb_grow}} بعد أن يضرب التيار الأرض، ومثال الإنذار: فقدان {{fact:aim.mb_alert_loss}} على بعد {{fact:aim.mb_alert_dist}}",
+   "reason": "الأرقام مقروءة من صفحات AIM المذكورة في content/facts.d، وتنتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
