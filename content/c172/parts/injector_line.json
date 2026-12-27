@@ -1,0 +1,114 @@
+{
+ "id": "injector_line",
+ "no": 316,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "أنابيب الوقود إلى الفوهات",
+ "name_en": "Fuel injector lines",
+ "function_ar": "أنابيب معدنية رفيعة، واحد لكل فوهة، تنقل الوقود من الموزّع فوق المحرك إلى رؤوس الأسطوانات.",
+ "function_en": "Thin metal tubes, one for each nozzle, that carry the fuel from the divider on top of the engine to the cylinder heads.",
+ "description_ar": "أنابيب الوقود إلى الفوهات (Fuel injector lines, ATA 73) أنابيب معدنية رفيعة تخرج من موزّع الوقود فوق المحرك، ويذهب كل واحد منها إلى فوهة أسطوانة. تحمل وقوداً تحت ضغط فوق أجزاء حارة، ولذلك تؤخذ أي رطوبة عليها بجد. ولأنها طويلة ورفيعة تهتز مع المحرك، والمشابك هي التي تمنع هذا الاهتزاز من إتعاب المعدن قرب الوصلات. ولها أثر في التشغيل أيضاً: بعد إيقاف محرك حار يتبخر الوقود الباقي فيها ويخرج إلى مجمّع السحب، فتحتاج إلى أن تمتلئ من جديد. أما في الجو البارد فتبقى ممتلئة تقريباً. ولهذا يفرق دليل الطائرة بين تشغيل المحرك الحار والبارد. مثال من الهنجر: أثر ملون جاف عند صامولة أحد الأنابيب، والمشبك القريب مكسور. يستبدل الفني الأنبوب ويعيد المشبك إلى موضعه، لأن شد الصامولة لا يعالج شقاً سببه الاهتزاز.",
+ "description_en": "The fuel injector lines (ATA 73) are thin metal tubes that leave the flow divider on top of the engine, and each goes to the nozzle of one cylinder. They carry fuel under pressure above hot parts, so any wetness on them is taken seriously. Because they are long and thin they shake with the engine, and it is the clamps that keep this vibration from tiring the metal near the fittings. They matter for starting too: after a hot engine is shut down, the fuel left in them vaporizes and escapes into the intake manifold, so they need to fill again. In cold weather they stay almost full. That is why the airplane's manual separates starting a hot engine from starting a cold one. A hangar example: there is a dry colored trace at the nut of one line, and the clamp nearby is broken. The technician replaces the line and puts a clamp back in its place, because tightening the nut does not cure a crack caused by vibration.",
+ "location_ar": "فوق المحرك: تخرج من موزّع الوقود في الوسط وتتفرق إلى رؤوس الأسطوانات يميناً ويساراً.",
+ "location_en": "On top of the engine: they leave the flow divider in the middle and spread to the cylinder heads on the right and left.",
+ "mesh_nodes": [
+  "injector_line"
+ ],
+ "camera": {
+  "pos": [
+   2.32,
+   2.59,
+   1.24
+  ],
+  "target": [
+   1.7,
+   1.49,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "افحص كل أنبوب على طوله وعند وصلتيه بحثاً عن رطوبة أو أثر ملون جاف.",
+  "افحص المشابك: كلها موجودة وثابتة وفي المواضع التي يحددها الدليل.",
+  "ابحث عن ثني حاد أو تسطح أو احتكاك بحافة معدنية؛ أنبوب متضرر يُستبدل ولا يُقوَّم.",
+  "راجع نشرات صانع المحرك وتوجيهات الصلاحية التي تخص هذه الأنابيب وفترات فحصها.",
+  "لا تفك أنبوباً والمحرك حار أو المضخة المساعدة تعمل، وسد الطرفين فور الفك."
+ ],
+ "inspection_en": [
+  "Inspect every line along its length and at both fittings for wetness or a dry colored trace.",
+  "Inspect the clamps: all of them present, firm and at the places the manual sets.",
+  "Look for a sharp bend, flattening or rubbing on a metal edge; a damaged line is replaced, not straightened.",
+  "Check the engine maker's bulletins and the airworthiness directives that apply to these lines and their inspection intervals.",
+  "Do not undo a line while the engine is hot or the auxiliary pump is running, and plug both ends as soon as it is undone."
+ ],
+ "pilot_notes_ar": [
+  "المحرك الحار يُشغَّل بإجرائه الخاص في POH، لأن الوقود في هذه الأنابيب يتبخر بعد الإيقاف.",
+  "تذبذب مؤشر تدفق الوقود على الأرض في يوم حار قد يكون بخاراً في النظام؛ تذكر القائمة تشغيل المضخة المساعدة وضبط الخليط.",
+  "رائحة وقود قرب غطاء المحرك تمنع التشغيل حتى يُعرف مصدرها."
+ ],
+ "pilot_notes_en": [
+  "A hot engine is started by its own procedure in the POH, because the fuel in these lines vaporizes after shutdown.",
+  "A fluctuating fuel flow indicator on the ground on a hot day may be vapor in the system; the checklist calls for the auxiliary pump on and the mixture adjusted.",
+  "A smell of fuel near the cowling rules out a start until its source is known."
+ ],
+ "related": [
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "divider_plunger",
+  "fuel_flow_sensor",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E077",
+  "P072",
+  "E032",
+  "E078"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-23 and 2-24, Figure 2-36"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, pp. 3-13 and 3-32"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, p. 4-19"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraph 8-31 (fuel lines and fittings)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار كل أنبوب في المجسم ومواضع المشابك.",
+   "reason": "لا رسم عام لمسارها على هذه الطائرة. رُسمت من الموزّع إلى كل فوهة من غير أن تمر خلال أسطوانة، ولم تُرسم المشابك لأن مواضعها غير مؤكدة."
+  },
+  {
+   "claim_ar": "أنبوب متضرر يُستبدل ولا يُقوَّم، والمشبك المكسور سبب شق عند الوصلة.",
+   "reason": "ممارسة ورشة عامة؛ تُطابق مع دليل الصيانة ونشرات صانع المحرك."
+  },
+  {
+   "claim_ar": "توجد نشرات أو توجيهات صلاحية تخص فحص هذه الأنابيب.",
+   "reason": "معروف عموماً لمحركات الحقن من هذه الفئة؛ رقم التوجيه وانطباقه على هذا المحرك لم يُراجعا."
+  }
+ ]
+}

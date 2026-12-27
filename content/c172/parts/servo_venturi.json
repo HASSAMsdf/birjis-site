@@ -1,0 +1,94 @@
+{
+ "id": "servo_venturi",
+ "no": 307,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "فنتوري منظّم الحقن",
+ "name_en": "Servo venturi",
+ "function_ar": "جزء ضيق من مجرى الهواء يسرع فيه الهواء ويهبط ضغطه، فتعرف الوحدة من هذا الهبوط كمية الهواء.",
+ "function_en": "A narrow part of the air passage where the air speeds up and its pressure falls; from this fall the unit knows how much air is passing.",
+ "description_ar": "فنتوري منظّم الحقن (Servo venturi, ATA 73) تضييق مدروس في مجرى الهواء داخل وحدة التحكم بالوقود والهواء. يمر منه الهواء الذاهب إلى الأسطوانات كلها. وعند أضيق موضع، وهو الخصر، يسرع الهواء وينخفض ضغطه، وكلما مر هواء أكثر كان الانخفاض أكبر. يُنقل هذا الضغط المنخفض إلى أحد وجهي غشاء الهواء، ويصل إلى الوجه الآخر ضغط أنابيب الصدم. والفرق بين الضغطين هو القياس الذي يتبعه الوقود. فالفنتوري هنا أداة قياس فقط. لا يُرش الوقود فيه كما في المكربن، بل قرب الأسطوانات، ولهذا يقل خطر الجليد الذي يسببه تبخر الوقود في مجرى السحب. مثال من الهنجر: يُنزل الفني صندوق الهواء فيجد غباراً ناعماً على جدار الفنتوري. هذا غبار لم يحجزه المرشح، فيفحص جلوس المرشح والباب البديل قبل أن يعيد التركيب.",
+ "description_en": "The servo venturi (ATA 73) is a deliberate narrowing of the air passage inside the fuel/air control unit. The air going to all the cylinders passes through it. At the narrowest point, the throat, the air speeds up and its pressure falls, and the more air passes, the greater the fall. This low pressure is carried to one face of the air diaphragm, and the pressure from the impact tubes reaches the other face. The difference between the two is the measurement that the fuel follows. So here the venturi is only a measuring device. Fuel is not sprayed into it as in a carburetor but near the cylinders, which lowers the risk of the ice that evaporating fuel causes in the induction passage. A hangar example: the technician takes down the air box and finds fine dust on the wall of the venturi. The filter did not hold this dust back, so he inspects how the filter and the alternate air door sit before putting it back together.",
+ "location_ar": "داخل فوهة وحدة التحكم بالوقود والهواء تحت المحرك، بين صندوق الهواء وقرص الخانق.",
+ "location_en": "Inside the mouth of the fuel/air control unit under the engine, between the air box and the throttle plate.",
+ "mesh_nodes": [
+  "servo_venturi"
+ ],
+ "camera": {
+  "pos": [
+   2.21,
+   1.22,
+   0.21
+  ],
+  "target": [
+   1.86,
+   1.1,
+   0
+  ]
+ },
+ "explode": [
+  0.14,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "عند إنزال صندوق الهواء انظر إلى الجدار: غبار أو زيت عليه يدل على خلل في الترشيح قبله.",
+  "لا تكشط السطح ولا تخدشه؛ شكله جزء من القياس، والتنظيف بالطريقة التي يحددها الدليل فقط.",
+  "افحص الحشية بين الوحدة والمحرك ووصلات أنابيب السحب: هواء يدخل بعد الفنتوري لا تقيسه الوحدة فيُفقر الخليط.",
+  "تأكد قبل الإغلاق أن المجرى خالٍ من الخرق والأدوات والقطع السائبة."
+ ],
+ "inspection_en": [
+  "When the air box is taken down, look at the wall: dust or oil on it points to a filtering fault upstream.",
+  "Do not scrape or scratch the surface; its shape is part of the measurement, and cleaning is only by the method the manual sets.",
+  "Inspect the gasket between the unit and the engine and the joints of the intake pipes: the unit does not measure air that enters after the venturi, and it makes the mixture lean.",
+  "Before closing, make sure that no rag, tool or loose piece is left in the passage."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى مدخل الهواء ومرشحه؛ ما يمر منه يصل إلى هذا القياس.",
+  "إذا انسد المرشح انفتح الباب البديل من نفسه فاستمر الهواء، ولكن بقدرة أقل ومن غير ترشيح."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look at the air intake and its filter; what passes through them reaches this measurement.",
+  "If the filter becomes blocked, the alternate air door opens by itself and air keeps coming, but with less power and without filtering."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "servo_impact_tubes",
+  "servo_air_diaphragm",
+  "throttle_plate",
+  "air_box",
+  "induction_air_filter"
+ ],
+ "lessons": [
+  "E077",
+  "E079",
+  "P049"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-21, Figures 2-30 and 2-31"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-22, Figure 2-32"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-35 and 7-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "الفنتوري جلبة منفصلة في الفوهة، وعند خصرها شق ضيق يؤخذ منه الضغط.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. صورة المصدر (Figure 2-32) تظهر جلبة داخل الجسم، ومكان أخذ الضغط بالضبط لا يُرى فيها."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "servo_inlet_screen",
+ "no": 313,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "مصفاة مدخل المنظّم",
+ "name_en": "Servo fuel inlet screen",
+ "function_ar": "شبكة دقيقة عند دخول الوقود إلى المنظّم، تحمي ممراته الضيقة من الشوائب.",
+ "function_en": "A fine screen where the fuel enters the control unit; it protects the unit's narrow passages from dirt.",
+ "description_ar": "مصفاة مدخل المنظّم (Servo fuel inlet screen, ATA 73) إصبع مجوف من شبكة معدنية دقيقة، يقف خلف وصلة دخول الوقود في وحدة التحكم بالوقود والهواء. يدخل الوقود من طرفها المفتوح ويخرج من جوانبها، فتبقى الشوائب داخلها. وهي الحاجز الأخير قبل الأجزاء الضيقة في الوحدة: صمام الخليط وفتحة القياس ومقعد الصمام الكروي. وقبلها في الطريق شبكة مخرج الخزان ومصفاة الوقود على الجدار الناري، ولذلك لا يُنتظر أن تجمع كثيراً. فما يوجد عليها جاء غالباً مما بعد المصفاة الرئيسية، أي من مضخة المحرك أو الخراطيم، وله معنى. وإذا انسدت خنقت الوقود كله، ويظهر ذلك أولاً عند القدرة العالية حيث الطلب أكبر. مثال من الهنجر: بعد استبدال خرطوم يفتح الفني المصفاة فيجد فتات مطاط أسود. ينظفها، ثم يفحص الخرطوم من الداخل، فالتنظيف وحده لا يزيل المصدر.",
+ "description_en": "The servo fuel inlet screen (ATA 73) is a hollow finger of fine metal mesh that stands behind the fuel inlet fitting of the fuel/air control unit. The fuel enters by its open end and leaves through its sides, so the dirt stays inside it. It is the last barrier before the unit's narrow parts: the mixture valve, the metering jet and the seat of the ball valve. Before it on the way are the tank outlet screen and the fuel strainer on the firewall, so it is not expected to collect much. What is found on it most likely came from what follows the main strainer, that is, the engine's pump or the hoses, and it has a meaning. If it clogs, it chokes all the fuel, and this shows first at high power where the demand is greatest. A hangar example: after a hose was replaced, the technician opens the screen and finds black rubber crumbs. He cleans it and then inspects the hose from inside, because cleaning alone does not remove the source.",
+ "location_ar": "داخل قسم قياس الوقود في وحدة التحكم بالوقود والهواء تحت المحرك، خلف وصلة الوقود القادمة من مضخة المحرك.",
+ "location_en": "Inside the fuel metering section of the fuel/air control unit under the engine, behind the fitting of the line that comes from the engine's pump.",
+ "mesh_nodes": [
+  "servo_inlet_screen"
+ ],
+ "camera": {
+  "pos": [
+   1.63,
+   1.27,
+   -0.38
+  ],
+  "target": [
+   1.83,
+   1.11,
+   -0.05
+  ]
+ },
+ "explode": [
+  -0.1,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أخرج المصفاة ونظفها في الموعد وبالطريقة اللذين يحددهما دليل الصيانة، وافحص ما عليها قبل الغسل.",
+  "أغلق صمام قطع الوقود وأزل الضغط قبل فك الوصلة، واتبع احتياطات الحريق.",
+  "افحص الشبكة أمام ضوء بحثاً عن ثقب أو تمزق أو تآكل.",
+  "ركّب مانع تسرب جديداً، ثم افحص الوصلة تحت الضغط بحثاً عن التسرب قبل إعادة غطاء المحرك."
+ ],
+ "inspection_en": [
+  "Take the screen out and clean it at the time and by the method the maintenance manual sets, and inspect what is on it before washing.",
+  "Close the fuel shutoff valve and release the pressure before undoing the fitting, and follow the fire precautions.",
+  "Inspect the mesh against a light for a hole, a tear or corrosion.",
+  "Fit a new seal, then check the fitting for leaks under pressure before the cowling goes back on."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى هذه المصفاة في الفحص الخارجي؛ دورك أن تأخذ عينات الوقود كلها وأن تكون نظيفة.",
+  "هبوط تدفق الوقود عند القدرة العالية يُبلَّغ للصيانة، وانسداد المصافي من أسبابه المحتملة."
+ ],
+ "pilot_notes_en": [
+  "You do not see this screen on the walk-around; your part is to take all the fuel samples and find them clean.",
+  "A drop in fuel flow at high power is reported to maintenance; clogged screens are among its possible causes."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "servo_mixture_valve",
+  "servo_ball_valve",
+  "strainer_screen",
+  "engine_fuel_pump"
+ ],
+ "lessons": [
+  "E077",
+  "E074",
+  "E032"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-23, Figures 2-34 and 2-35"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-31, Figure 2-47 and Complete System"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-32 (rubber particles in the strainer)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-37 and Figure 7-6, p. 7-40"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "المصفاة إصبع يمتد على طول مجرى الهواء خلف وصلة المدخل.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. رسما المصدر (Figure 2-34 وFigure 2-47) يضعان المدخل ومصفاته موازيين لمحور صمامات القياس؛ في المجسم هي على طول المجرى لأن أنبوب الوقود يصل من الخلف."
+  },
+  {
+   "claim_ar": "الوقود يدخل من داخل المصفاة ويخرج من جوانبها.",
+   "reason": "مفهوم من موضعها خلف الوصلة في Figure 2-34؛ لا يذكره النص صراحة."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "servo_air_diaphragm",
+ "no": 309,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "غشاء الهواء في المنظّم",
+ "name_en": "Servo air diaphragm",
+ "function_ar": "غشاء مرن يشعر بكمية الهواء الداخلة إلى المحرك، فيسحب الصمام الكروي نحو الفتح كلما زادت.",
+ "function_en": "A flexible sheet that senses how much air enters the engine and pulls the ball valve further open as it grows.",
+ "description_ar": "غشاء الهواء في المنظّم (Servo air diaphragm, ATA 73) قرص مرن تسند وسطه صفيحة معدنية. على أحد وجهيه ضغط أنابيب الصدم، وعلى الوجه الآخر ضغط خصر الفنتوري. الضغط الأول أعلى، فيندفع الغشاء نحو الجهة المنخفضة ويسحب معه ساق الصمام الكروي فينفتح الصمام. وتساوي قوته فرق الضغطين مضروباً في مساحته، ولهذا يكون واسعاً: فرق صغير على مساحة كبيرة يكفي للعمل. فإذا فتحت الخانق زاد الهواء وزاد الفرق وزاد الوقود، من غير أن تلمس الخليط. وعند القدرة المنخفضة يكون الفرق أضعف من أن يضبط الوقود بانتظام، فيساعده نابض خفيف يبقي الصمام مفتوحاً بقدر الخمول. مثال من الهنجر: محرك ممتاز عند القدرة العالية وخشن عند الخمول. يعرف الفني أن غشاء الهواء ضعيف الأثر هناك، فيبدأ بتسرب السحب وضبط الخمول حسب الدليل، قبل أن يتهم الغشاء.",
+ "description_en": "The servo air diaphragm (ATA 73) is a flexible disc whose middle is backed by a metal plate. On one face is the pressure of the impact tubes and on the other the pressure of the venturi's throat. The first is higher, so the diaphragm moves toward the low side and pulls the stem of the ball valve with it, and the valve opens. Its force equals the pressure difference multiplied by its area, which is why it is wide: a small difference over a large area is enough to do the work. When you open the throttle, the air grows, the difference grows and the fuel grows, without your touching the mixture. At low power the difference is too weak to regulate the fuel steadily, so a light spring helps and keeps the valve open as far as idle needs. A hangar example: an engine is excellent at high power and rough at idle. The technician knows that the air diaphragm has little effect there, so he starts with induction leaks and the idle adjustment as the manual directs, before he blames the diaphragm.",
+ "location_ar": "داخل الجزء المستدير على جانب وحدة التحكم بالوقود والهواء تحت المحرك، وهو الأبعد عن مجرى الهواء بين الغشاءين.",
+ "location_en": "Inside the round section on the side of the fuel/air control unit under the engine; of the two diaphragms it is the one farther from the air passage.",
+ "mesh_nodes": [
+  "servo_air_diaphragm"
+ ],
+ "camera": {
+  "pos": [
+   2.07,
+   1.26,
+   0.37
+  ],
+  "target": [
+   1.84,
+   1.1,
+   0.05
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.16
+ ],
+ "inspection_ar": [
+  "لا يُرى الغشاء من غير فك الوحدة، وفكها عمل ورشة مؤهلة. عمل الخط هو أن يثبت أن العيب في الوحدة قبل إرسالها.",
+  "ابدأ بما قبله وبعده: مرشح الهواء، وفتحات أنابيب الصدم، وتسرب السحب، وضبط الخمول.",
+  "افحص درز الجزء المستدير ومساميره بحثاً عن أثر وقود.",
+  "راجع نشرات صانع الوحدة وتوجيهات الصلاحية التي تخص الوحدة المركبة."
+ ],
+ "inspection_en": [
+  "The diaphragm cannot be seen without taking the unit apart, which is work for a qualified shop. The job on the line is to prove that the fault is in the unit before sending it.",
+  "Start with what comes before and after it: the air filter, the openings of the impact tubes, induction leaks and the idle adjustment.",
+  "Inspect the seam of the round section and its screws for traces of fuel.",
+  "Check the unit maker's bulletins and the airworthiness directives that apply to the unit fitted."
+ ],
+ "pilot_notes_ar": [
+  "الوقود يتبع الهواء من نفسه حين تحرك الخانق؛ حرّكه بسلاسة.",
+  "إذا احتجت في الجو إلى إفقار الخليط حتى تهدأ خشونة الدورات المنخفضة، فالدليل يطلب الهبوط في أقرب مطار للإصلاح."
+ ],
+ "pilot_notes_en": [
+  "The fuel follows the air by itself when you move the throttle; move it smoothly.",
+  "If in flight you have to lean the mixture to calm roughness at low RPM, the manual calls for landing at the nearest airport for repairs."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "servo_fuel_diaphragm",
+  "servo_ball_valve",
+  "servo_venturi",
+  "servo_impact_tubes"
+ ],
+ "lessons": [
+  "E077",
+  "E071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-21 and 2-22, Figure 2-31"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-22 and 2-23 (constant-head idle spring)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-31"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "قطر الغشاء وطيّته وصفيحته وشكل النابض، والجزء المستدير على يمين الوحدة.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. لا صورة لهذا الغشاء بين مصادرنا؛ يظهر رسماً فقط في Figure 2-31."
+  },
+  {
+   "claim_ar": "فك داخل الوحدة عمل ورشة مؤهلة لهذا النوع وليس عمل الخط.",
+   "reason": "ممارسة عامة؛ حدود العمل المسموح تُطابق مع دليل الصيانة وتعليمات صانع الوحدة."
+  }
+ ]
+}
