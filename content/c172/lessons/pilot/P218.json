@@ -1,0 +1,319 @@
+{
+ "id": "P218",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 218,
+ "title_ar": "سطح المدرج وميله",
+ "title_en": "Runway surface and slope",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يذكر ثلاث طرق يأخذ بها السطح من قوة الدفع.",
+  "أن يحسب ميل المدرج، وأن يشرح كيف يصير جزء من الوزن قوة على طوله.",
+  "أن يقول ماذا يفعل الميل الصاعد والنازل في الإقلاع وفي الهبوط.",
+  "أن يستعمل علامة منتصف المدرج ليقرر، وأن يعرف متى لا تكفي."
+ ],
+ "objectives_en": [
+  "To name three ways in which the surface takes from the thrust.",
+  "To work out the slope of a runway, and to explain how a share of the weight becomes a force along it.",
+  "To say what an uphill and a downhill slope do in a takeoff and in a landing.",
+  "To use a mark at the middle of the runway to decide, and to know when it is not enough."
+ ],
+ "summary_ar": "جدول الإقلاع مكتوب لمدرج معبّد مستوٍ جاف. أما مدرجك فقد يكون عشباً، أو صاعداً، أو طرياً عند منتصفه. تعلّم ماذا يفعل السطح بالعجلات، وماذا يفعل الميل بالوزن، ومن أين تعرف ذلك قبل أن تدفع الخانق.",
+ "summary_en": "The takeoff table is written for a paved, level, dry runway. Yours may be grass, or uphill, or soft in the middle. Learn what the surface does to the wheels, what the slope does to the weight, and where to find out before you push the throttle.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "مدرجان طولهما واحد، والحرارة نفسها، والريح نفسها. على الأول تترك العجلات الأرض قرب منتصفه. وعلى الثاني تقترب الأشجار والعجلات ما زالت تدور. لم يتغير شيء في الطائرة، تغيّر ما تحتها.\n\nجدول الإقلاع في دليل السيسنا 172S مكتوب لمدرج معبّد مستوٍ جاف. ورأيت في الدرس P216 ملاحظته عن العشب الجاف. لكنه لا يقول شيئاً عن الميل، ولا عن العشب المبتل أو الطين. لذلك عليك أن تفهم ماذا يفعل السطح.",
+   "text_en": "Two runways have the same length, the same temperature and the same wind. On the first the wheels leave the ground near its middle. On the second the trees come closer and the wheels are still turning. Nothing in the airplane has changed; what is under it has.\n\nThe takeoff table in the Cessna 172S handbook is written for a paved, level, dry runway. In lesson P216 you saw its note about dry grass. But it says nothing about slope, and nothing about wet grass or mud. So you have to understand what the surface does."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث طرق يأخذ بها السطح من الدفع",
+   "heading_en": "Three ways the surface takes from the thrust",
+   "text": "• يقاوم التدحرج: يدور الإطار بسهولة على سطح صلب أملس، ولا يدور بنعومة على الحصى أو العشب.\n• يبتلع العجلة: يغوص الإطار في الأرض اللينة، فتصعد العجلة طوال الوقت من حفرة تصنعها بنفسها.\n• يسد الطريق: الطين والثلج والماء الواقف حاجز أمام العجلة، يجب أن تدفعه جانباً.\n\nوالنتيجة واحدة: يبقى من قوة الدفع (Thrust) قدر أقل للتسارع، فيطول الدرج. وللإقلاع من أرض لينة أسلوب خاص في الدرس P079.\n\nوقد تظن أن السطح الذي يبطئك هدية عند الهبوط. الطين قد يوقفك فعلاً. لكن الفرامل تحتاج إلى سطح يمسك به الإطار، والعشب والجليد لا يمسكان مثل الإسفلت الجاف. ففي جدول هبوط 172S يطيل العشب الجاف الدرج، ونسبته أكبر من نسبته في الإقلاع.",
+   "text_en": "• It resists rolling: a tire turns easily on a hard, smooth surface, and does not roll smoothly on gravel or grass.\n• It swallows the wheel: in soft ground the tire sinks, so the wheel is climbing all the time out of a hole that it makes itself.\n• It blocks the way: mud, snow and standing water are a barrier in front of the wheel, and it has to push them aside.\n\nThe result is the same: less of the thrust is left for acceleration, so the ground roll is longer. The takeoff from soft ground has a technique of its own, in lesson P079.\n\nYou might think that a surface that slows you is a gift at landing. Mud may indeed stop you. But the brakes need a surface that the tire can hold, and grass and ice do not hold like dry asphalt. In the 172S landing table dry grass makes the ground roll longer, and by a larger percentage than at takeoff."
+  },
+  {
+   "type": "text",
+   "heading": "الميل: جزء من الوزن يعمل",
+   "heading_en": "Slope: a share of the weight goes to work",
+   "text": "ميل المدرج (Runway gradient) هو فرق الارتفاع بين طرفيه مقسوماً على طوله، ويُكتب بالمئة. ميل {{fact:phak.grad_ex_pct}} يعني {{fact:phak.grad_ex_rise}} لكل {{fact:phak.grad_ex_run}}. والموجب صاعد، والسالب نازل.\n\nعلى مدرج مستوٍ يضغط الوزن على العجلات ولا يفعل غير ذلك. فإذا مال المدرج صار جزء من الوزن يعمل على طوله، نحو الأسفل دائماً (راجع الدرس P122). وفي الميول الصغيرة يكون هذا الجزء بقدر النسبة نفسها. خذ 172S بوزن {{fact:weight.max_takeoff_landing}} على ميل {{fact:phak.grad_ex_pct}}: يعمل من وزنها نحو {{fact:perf.slope_weight_ex}}. كأن أحداً ربط حبلاً بالطائرة وشدّه طوال الدرج: إلى الخلف وأنت صاعد، وإلى الأمام وأنت نازل.",
+   "text_en": "The runway gradient, or slope, is the difference in height between its two ends divided by its length, and it is written as a percentage. A slope of {{fact:phak.grad_ex_pct}} means {{fact:phak.grad_ex_rise}} for each {{fact:phak.grad_ex_run}}. Positive is uphill and negative is downhill.\n\nOn a level runway the weight presses on the wheels and does nothing else. When the runway slopes, a share of the weight works along it, always toward the lower end (see lesson P122). On small slopes this share is the same percentage. Take a 172S at {{fact:weight.max_takeoff_landing}} on a slope of {{fact:phak.grad_ex_pct}}: about {{fact:perf.slope_weight_ex}} of its weight goes to work. It is as if someone had tied a rope to the airplane and pulled it all through the roll: backward when you go uphill, forward when you go downhill."
+  },
+  {
+   "type": "text",
+   "heading": "صاعد أم نازل؟",
+   "heading_en": "Uphill or downhill?",
+   "text": "• الإقلاع صاعداً: درج أطول. وقد تواصل الأرض صعودها بعد المدرج، فيضيق الفراغ بينك وبينها.\n• الإقلاع نازلاً: درج أقصر.\n• الهبوط صاعداً: توقف أقصر في العادة.\n• الهبوط نازلاً: توقف أطول، لأن الفرامل تعمل ضد الوزن أيضاً.\n\nولا تختر الاتجاه من الميل وحده. إذا كان النازل مع ريح خلفية فأنت تكسب من جهة وتخسر من أخرى، وقد رأيت في الدرس P216 كم تأخذ الريح الخلفية. ولا توجد في جدول 172S نسبة للميل، فلا تخترع واحدة. إذا تعارض الميل والريح فاسأل مدربك أو من يعرف المطار، واترك هامشاً كبيراً.",
+   "text_en": "• Takeoff uphill: a longer ground roll. And the ground may go on rising after the runway, so the space between you and it is smaller.\n• Takeoff downhill: a shorter ground roll.\n• Landing uphill: usually a shorter stop.\n• Landing downhill: a longer stop, because the brakes work against the weight as well.\n\nDo not choose the direction from the slope alone. If downhill comes with a tailwind, you gain on one side and lose on the other, and in lesson P216 you saw how much a tailwind takes. The 172S table has no percentage for slope, so do not invent one. If slope and wind disagree, ask your instructor or someone who knows the airport, and leave a large margin."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "tilting_strip",
+   "caption": "مدرج واحد كأنه لوح يميل: ماذا يتغير تحت العجلات؟",
+   "caption_en": "One runway like a plank that tilts: what changes under the wheels?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "مدرج معبّد ومستوٍ. تدور العجلة بسهولة، ويذهب أكثر الدفع إلى التسارع. العلم يبين أين تترك العجلات الأرض.",
+     "text_en": "A paved, level runway. The wheel turns easily and most of the thrust goes into acceleration. The flag shows where the wheels leave the ground."
+    },
+    {
+     "at": 0.17,
+     "show": 0.355,
+     "text": "السطح نفسه صار عشباً. تغوص العجلة وتدفع ما أمامها، فيبقى للتسارع أقل. ابتعد العلم.",
+     "text_en": "The same strip is now grass. The wheel sinks and pushes what is ahead of it, so less is left for acceleration. The flag has moved away."
+    },
+    {
+     "at": 0.38,
+     "show": 0.565,
+     "text": "عاد معبّداً، لكنه صاعد. الوزن ما زال رأسياً، وجزء منه يشد إلى الخلف طوال الدرج. كبّرنا الميل لتراه.",
+     "text_en": "It is paved again, but uphill. The weight still points straight down, and a share of it pulls back all through the roll. We made the slope steeper so that you can see it."
+    },
+    {
+     "at": 0.585,
+     "show": 0.75,
+     "text": "أقلع في الاتجاه الآخر: الجزء نفسه من الوزن يدفعك إلى الأمام، فتترك العجلات الأرض قبل علامة المستوي.",
+     "text_en": "Take off in the other direction: the same share of the weight pushes you ahead, so the wheels leave the ground before the mark of the level runway."
+    },
+    {
+     "at": 0.775,
+     "show": 0.985,
+     "text": "والهبوط نازلاً هو الثمن: الجزء نفسه يدفعك إلى الأمام، والفرامل تعمل ضده وضد سرعتك معاً. تقف أبعد من علامة المستوي.",
+     "text_en": "Landing downhill is the price: the same share pushes you ahead, and the brakes work against it and against your speed together. You stop beyond the mark of the level runway."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تقلع من مدرج لا تعرفه",
+   "title_en": "Before you take off from a runway you do not know",
+   "items": [
+    "اقرأ في دليل المطارات (Chart Supplement) نوع السطح والطول والميل وجهته.",
+    "إذا كان السطح غير معبّد فامشِ على طوله كله: حفر، وبقع طرية، وماء، وعشب طويل.",
+    "خذ رقمك من الجدول وملاحظاته، ثم اسأل: ما الذي في يومي ولا يغطيه الجدول؟",
+    "ضع علامة عند منتصف المدرج، وقرر قبل أن تبدأ أي سرعة تريد أن تراها عندها.",
+    "إذا بقي شك، فأنقص الوزن أو انتظر أو لا تقلع."
+   ],
+   "items_en": [
+    "Read the surface, the length, the slope and its direction in the Chart Supplement.",
+    "If the surface is not paved, walk its whole length: holes, soft spots, water, tall grass.",
+    "Take your number from the table and its notes, then ask: what is there in my day that the table does not cover?",
+    "Set a mark at the middle of the runway, and decide before you start what speed you want to see there.",
+    "If a doubt is left, reduce the weight, or wait, or do not go."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قاعدة منتصف المدرج",
+   "title_en": "The rule of the middle",
+   "text": "يذكر دليل معلومات الطيران الأمريكي (AIM) قاعدة تقريبية: إذا لم تبلغ الطائرة عند منتصف المدرج {{fact:aim.half_way_pct}} من سرعة مغادرة الأرض، فألغِ الإقلاع. والسبب أن المسافة تتبع مربع السرعة، فسبعة أعشار السرعة تحتاج إلى نصف المسافة تقريباً.\n\nوللقاعدة حدود يذكرها الدليل نفسه: عداد السرعة قد لا يصلح للقراءة في السرعات القليلة، والقاعدة تفترض سطحاً واحداً من أوله إلى آخره. بقعة طرية في النصف الثاني تبطلها. وهي تحسب مغادرة الأرض وحدها، لا تجاوز عائق بعدها. ولا تحسب مدرجاً صاعداً ولا ريحاً خلفية، وكلاهما يحتاج إلى تسارع أكبر من المعتاد، وقد يمنع الإقلاع كله.",
+   "text_en": "The American Aeronautical Information Manual (AIM) gives a rule of thumb: if at the middle of the runway the airplane has not reached {{fact:aim.half_way_pct}} of the speed at which it leaves the ground, reject the takeoff. The reason is that the distance follows the square of the speed, so seven tenths of the speed need about half of the distance.\n\nThe rule has limits, and the manual itself gives them: the airspeed indicator may not be usable at low speeds, and the rule assumes one and the same surface from beginning to end. A soft spot in the second half breaks it. And it counts only leaving the ground, not clearing an obstacle after that. Nor does it count an uphill runway or a tailwind. Both of them need more acceleration than usual, and may make the takeoff impossible."
+  },
+  {
+   "type": "show3d",
+   "label": "العجلات هي التي تقابل السطح، والمروحة هي التي تدفع",
+   "label_en": "The wheels are what meets the surface, and the propeller is what pushes",
+   "parts": [
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "propeller"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "ما تنظر إليه عند علامة المنتصف: شريط السرعة، ويدك على الخانق",
+   "label_en": "What you look at when you pass the mark: the airspeed tape, with your hand on the throttle",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "throttle"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مدرج يصعد نحو الشمال، والريح خفيفة من الشمال. في أي اتجاه تهبط؟ وهل الإقلاع سهل مثله؟",
+   "q_en": "A runway goes uphill to the north, and there is a light wind from the north. In which direction do you land? And is the takeoff as easy to decide?",
+   "a_ar": "أهبط نحو الشمال: الريح الأمامية والصعود يعملان معاً على إيقافي. أما الإقلاع فلا جواب سهل له. نحو الشمال الريح أمامية فتساعدني، والميل صاعد فيبطئني. ونحو الجنوب العكس. ولا نسبة للميل في الجدول، فأسأل من يعرف المطار وأزيد الهامش.",
+   "a_en": "I land to the north: the headwind and the uphill slope both work to stop me. The takeoff has no easy answer. To the north the headwind helps me and the uphill slope slows me, and to the south it is the opposite. The table has no percentage for slope, so I ask someone who knows the airport and make the margin larger."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء الشائعة أن تأخذ رقم الجدول لمدرج ليس معبّداً ولا مستوياً. ومنها أن تطبق نسبة العشب الجاف على عشب مبتل أو طويل، وأن تختار الاتجاه النازل وتنسى أن الريح من الخلف. ومنها أن تحكم على الميل بعينك في الاقتراب، والميل يخدعها (راجع الدرس P184).\n\nالخلاصة: السطح يأخذ من الدفع، والميل يشغّل جزءاً من الوزن. صاعداً يطول الإقلاع ويقصر الهبوط، ونازلاً العكس. اعرف السطح والميل قبل أن تصل، وامشِ على ما لا تعرفه، وقرر عند المنتصف. والحساب الحقيقي من دليل طائرتك، وما لا يقوله الدليل يحتاج إلى هامش، لا إلى تخمين.",
+   "text_en": "Common mistakes are to take the table's number for a runway that is neither paved nor level, to use the dry grass percentage for grass that is wet or tall, and to choose the downhill direction and forget that the wind is from behind. Another is to judge the slope by eye on the approach, when slope deceives the eye (see lesson P184).\n\nSummary: the surface takes from the thrust, and the slope puts a share of the weight to work. Uphill makes the takeoff longer and the landing shorter, and downhill does the opposite. Know the surface and the slope before you arrive, walk what you do not know, and decide at the middle. The real calculation is made from your airplane's handbook, and what the handbook does not say needs a margin, not a guess."
+  }
+ ],
+ "key_terms": [
+  "runway_gradient",
+  "ground_roll",
+  "thrust",
+  "acceleration",
+  "rolling_friction",
+  "chart_supplement",
+  "rejected_takeoff",
+  "runway_slope_illusion"
+ ],
+ "facts_used": [
+  "phak.grad_ex_pct",
+  "phak.grad_ex_rise",
+  "phak.grad_ex_run",
+  "weight.max_takeoff_landing",
+  "perf.slope_weight_ex",
+  "aim.half_way_pct"
+ ],
+ "parts": [
+  "main_wheel_tire",
+  "nose_wheel_tire",
+  "propeller"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تطيل الأرض اللينة درج الإقلاع؟",
+   "q_en": "Why does soft ground lengthen the takeoff roll?",
+   "choices_ar": [
+    "تأخذ العجلات الغائصة جزءاً من قوة الدفع",
+    "تنقص قدرة المحرك فوقها",
+    "تزيد سرعة الانهيار",
+    "تجعل الهواء أرقّ"
+   ],
+   "choices_en": [
+    "The sunken wheels take part of the thrust",
+    "The engine gives less power over it",
+    "The stall speed rises",
+    "It makes the air thinner"
+   ],
+   "answer": 0,
+   "explain_ar": "ما يذهب إلى دفع العجلات في الأرض لا يبقى للتسارع.",
+   "explain_en": "What goes into pushing the wheels through the ground is not left for acceleration."
+  },
+  {
+   "q_ar": "طرف المدرج أعلى من بدايته، وأنت تهبط صاعداً. ماذا يفعل الوزن؟",
+   "q_en": "The far end of the runway is higher than its beginning, and you land uphill. What does the weight do?",
+   "choices_ar": [
+    "يدفعك إلى الأمام فيطول التوقف",
+    "لا يعمل على طول المدرج أبداً",
+    "يشدك جزء منه إلى الخلف، فيقصر التوقف في العادة",
+    "يرفع الطائرة عن العجلات"
+   ],
+   "choices_en": [
+    "It pushes you forward, so the stop is longer",
+    "It never works along the runway",
+    "A share of it pulls you back, so the stop is usually shorter",
+    "It lifts the airplane off its wheels"
+   ],
+   "answer": 2,
+   "explain_ar": "جزء الوزن يعمل نحو الطرف الأسفل دائماً، وهو الآن خلفك.",
+   "explain_en": "The share of the weight always works toward the lower end, and that end is now behind you."
+  },
+  {
+   "q_ar": "في جدول 172S لا توجد نسبة لميل المدرج. ماذا تفعل بمدرج صاعد؟",
+   "q_en": "The 172S table has no percentage for runway slope. What do you do with an uphill runway?",
+   "choices_ar": [
+    "أستعمل نسبة العشب بدلها",
+    "أعامل الرقم كحد أدنى، وأسأل من يعرف المطار، وأترك هامشاً كبيراً",
+    "أستعمل الرقم كما هو لأن الميل لا يؤثر",
+    "أضرب المسافة في الميل"
+   ],
+   "choices_en": [
+    "I use the grass percentage instead",
+    "I treat the number as a minimum, ask someone who knows the airport, and leave a large margin",
+    "I use the number as it is, because slope has no effect",
+    "I multiply the distance by the slope"
+   ],
+   "answer": 1,
+   "explain_ar": "النسبة المخترعة أخطر من غياب النسبة، لأنها تبدو كأنها جواب.",
+   "explain_en": "An invented percentage is more dangerous than none, because it looks like an answer."
+  },
+  {
+   "q_ar": "بلغت الطائرة السرعة المطلوبة عند المنتصف، وفي النصف الثاني بقعة موحلة. هل تكفي القاعدة؟",
+   "q_en": "The airplane has the required speed at the middle, and there is a muddy patch in the second half. Is the rule enough?",
+   "choices_ar": [
+    "نعم، فالنصف الثاني أسهل دائماً",
+    "نعم، إذا كانت الريح أمامية",
+    "نعم، لأن القاعدة تحسب العوائق أيضاً",
+    "لا، فالقاعدة تفترض سطحاً واحداً من أوله إلى آخره"
+   ],
+   "choices_en": [
+    "Yes, the second half is always easier",
+    "Yes, if there is a headwind",
+    "Yes, because the rule counts obstacles too",
+    "No, the rule assumes the same surface from beginning to end"
+   ],
+   "answer": 3,
+   "explain_ar": "قد يمنع الوحل أي تسارع آخر. لذلك تمشي على المدرج كله قبل الإقلاع.",
+   "explain_en": "The mud may stop any further acceleration. That is why you walk the whole runway before takeoff."
+  },
+  {
+   "q_ar": "ماذا تعني علامة السالب أمام ميل المدرج؟",
+   "q_en": "What does a minus sign in front of the runway slope mean?",
+   "choices_ar": [
+    "السطح غير صالح",
+    "المدرج نازل في الاتجاه المذكور",
+    "المدرج أقصر من المعلن",
+    "الريح خلفية في العادة"
+   ],
+   "choices_en": [
+    "The surface is not usable",
+    "The runway goes downhill in the direction given",
+    "The runway is shorter than published",
+    "The wind is usually from behind"
+   ],
+   "answer": 1,
+   "explain_ar": "الموجب يعني أن ارتفاع المدرج يزيد، والسالب أنه ينقص.",
+   "explain_en": "Positive means that the runway height increases, and negative that it decreases."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Runway Surface and Gradient, pp. 11-12 to 11-14 (Figures 11-15 to 11-17); Takeoff Performance and Landing Performance, pp. 11-16 to 11-17; Chapter 5, Forces in Climbs, p. 5-24"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-6-8, Use of Runway Half-way Signs at Unimproved Airports, pp. 7-6-8 to 7-6-9"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6, Soft/Rough-Field Takeoff and Climb, p. 6-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Weight Limits, p. 2-8; Section 5, Figure 5-5, conditions and notes, p. 5-14, and Figure 5-11, note on dry grass, p. 5-23 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال كتاب التدريب لحساب ميل المدرج بالمئة",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "جزء وزن 172S الذي يعمل على طول مدرج مائل، وهو حساب من الوزن ومن مثال الميل",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "نسبة السرعة عند منتصف المدرج في دليل AIM",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,315 @@
+{
+ "id": "E173",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 173,
+ "title_ar": "أضرار الأجسام الغريبة",
+ "title_en": "Foreign object damage (FOD)",
+ "ata": [
+  "12"
+ ],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن يعرّف ضرر الأجسام الغريبة، ويذكر من أين تأتي.",
+  "أن يتتبع طريق حصاة من الأرض إلى المروحة ثم إلى الذيل.",
+  "أن يشغّل 172S على الحصى ويقلع منه بأقل ضرر.",
+  "أن يعرف أين يبحث عن أثر الأجسام الغريبة بعد الطيران، ولماذا يخطر حزّ صغير."
+ ],
+ "objectives_en": [
+  "Define foreign object damage and say where the objects come from.",
+  "Follow the way of a stone from the ground to the propeller and then to the tail.",
+  "Run and take off a 172S on gravel with the least harm.",
+  "Know where to look for the marks of foreign objects after a flight, and why a small nick is dangerous."
+ ],
+ "summary_ar": "كيف تؤذي حصاة أو قطعة سلك طائرة 172S: طريقها إلى المروحة والذيل والإطار، وكيف تمنعها قبل التشغيل وأثناء الدرج، وأين تبحث عن أثرها.",
+ "summary_en": "How a stone or a piece of wire harms a 172S: its way to the propeller, the tail and the tire, how you prevent it before the start and while taxiing, and where you look for its marks.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطعة أصغر من ظفرك",
+   "heading_en": "A piece smaller than your fingernail",
+   "text": "قصاصة سلك أمان سقطت من يدك على الساحة. لم تنحنِ لتأخذها لأنها صغيرة. بعد ساعة وقفت فوقها 172S، وشغّل الطيار المحرك.\n\nالأجسام الغريبة الضارة (FOD) اسم للشيء وللضرر معاً: أي جسم سائب يؤذي طائرة أو إنساناً أو معدات. حصاة، قطعة خرسانة مكسورة من الأرض، خرقة، برغي، سلك. الحصاة قد تأتي وحدها. أما الخرقة والسلك فقد تركهما أحدنا.",
+   "text_en": "A clipping of safety wire fell from your hand onto the ramp. You did not bend down for it, because it was small. An hour later a 172S stood over it, and the pilot started the engine.\n\nFOD is the name of both the thing and the harm: any loose object that hurts an airplane, a person or equipment. A stone, a piece of broken concrete from the ground, a rag, a bolt, a wire. The stone may come by itself. The rag and the wire were left there by one of us."
+  },
+  {
+   "type": "text",
+   "heading": "طريق الحصاة",
+   "heading_en": "The way of the stone",
+   "text": "مروحة 172S قريبة من الأرض: بينها وبين الأرض {{fact:dim.prop_ground_clearance}} فقط والطائرة واقفة. حين تعطي قدرة عالية وأنت واقف، قد تلتقط المروحة الحصى من تحتها. تصيبه الشفرة قرب طرفها، وهناك أسرع جزء فيها، ثم تقذفه إلى الخلف.\n\nهكذا قد تترك الحصاة الواحدة أثرين: حزّاً في الحافة الأمامية (Leading edge) للشفرة، وأثراً في الحافة الأمامية للمثبت الأفقي (Horizontal stabilizer) في الذيل. لهذا يذكر دليل 172S المكانين معاً في فحص ما قبل الطيران بعد العمل على الحصى.",
+   "text_en": "The propeller of a 172S is close to the ground: only {{fact:dim.prop_ground_clearance}} lies between them when the airplane is standing. When you give high power while standing still, the propeller may pick up the stones beneath it. The blade hits them near its tip, where it moves fastest, and then hurls them backwards.\n\nSo a single stone may leave two marks: a nick in the leading edge of the blade, and a mark in the leading edge of the horizontal stabilizer at the tail. That is why the 172S handbook names both places together in the preflight inspection after operating on gravel."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يخطر حزّ صغير؟",
+   "heading_en": "Why is a small nick dangerous?",
+   "text": "الحزّ لا يضعف الشفرة لأنه أخذ منها معدناً كثيراً، بل لأن قوى الدوران تتزاحم عند قاعه (الدرس E153). هناك قد يبدأ شق، والشق قد ينتهي بانفصال جزء من الشفرة. ويحذّر دليل 172S من أن ضرر الحصى يقصّر عمر الشفرات كثيراً أمام التعب المعدني (Metal fatigue): أن يتشقق المعدن من أحمال صغيرة تتكرر.\n\nفالحصاة التي تراها على الأرض أرخص بكثير من الحزّ، والحزّ الذي تراه في الفحص أرخص بكثير من الذي لم تره.",
+   "text_en": "A nick does not weaken the blade because it took away much metal, but because the forces of turning crowd together at its bottom (lesson E153). A crack may start there, and the crack may end with a part of the blade breaking off. The 172S handbook warns that stone damage can greatly shorten the life of the blades against metal fatigue: metal cracking from small loads that repeat.\n\nSo the stone that you see on the ground is much cheaper than the nick, and the nick that you see in the inspection is much cheaper than the one you did not see."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "stone_journey",
+   "caption": "172S على أرض حصى. الحصى مكبّر حتى تراه. تتبّع الحصاة الملوّنة.",
+   "caption_en": "A 172S on gravel. The stones are drawn larger so that you see them. Follow the coloured stone.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "المحرك متوقف. الحصى تحت المروحة، وبين طرف الشفرة والأرض {{fact:dim.prop_ground_clearance}} فقط.",
+     "text_en": "The engine is stopped. There is gravel under the propeller, and only {{fact:dim.prop_ground_clearance}} between the blade tip and the ground."
+    },
+    {
+     "at": 0.13,
+     "show": 0.245,
+     "text": "الخانق كله إلى الأمام والطائرة واقفة: المروحة تسحب الحصاة من الأرض إلى طرف الشفرة.",
+     "text_en": "The throttle is fully forward and the airplane stands still: the propeller pulls the stone up from the ground to the blade tip."
+    },
+    {
+     "at": 0.285,
+     "show": 0.41,
+     "text": "الشفرة تقذفها إلى الخلف، فتصيب الحافة الأمامية للمثبت الأفقي. حصاة واحدة وأثران.",
+     "text_en": "The blade hurls it backwards, and it strikes the leading edge of the horizontal stabilizer. One stone, two marks."
+    },
+    {
+     "at": 0.47,
+     "show": 0.6,
+     "text": "عن قرب: حزّ في حافة الشفرة. خطوط الشد تلتف حول قاعه وتتزاحم، فقد يبدأ شق.",
+     "text_en": "Close up: a nick in the edge of the blade. The lines of pull bend around its bottom and crowd together, so a crack may start."
+    },
+    {
+     "at": 0.64,
+     "show": 0.79,
+     "text": "الطريقة الصحيحة: الخانق ببطء، والطائرة تتدحرج أولاً. فيبقى الحصى خلف المروحة.",
+     "text_en": "The right way: the throttle slowly, and the airplane rolls first. So the gravel stays behind the propeller."
+    },
+    {
+     "at": 0.83,
+     "show": 0.96,
+     "text": "والأفضل من ذلك: نظّف الأرض والمحرك متوقف، قبل أن يشغّله أحد.",
+     "text_en": "Better still: clear the ground with the engine stopped, before anyone starts it."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "كيف تشغّل وتقلع والأرض حصى",
+   "title_en": "How to run and take off when the ground is gravel",
+   "items": [
+    "قبل التشغيل: نظّف الأرض تحت المروحة وأمامها بمكنسة. وقف خارج قرصها حتى والمحرك متوقف (الدرس E171).",
+    "اختر لفحص المحرك مكاناً صلباً نظيفاً، ولا أحد ولا طائرة خلفك.",
+    "ادرج على الحصى بدورات منخفضة.",
+    "عند الإقلاع من مدرج حصى قدّم الخانق ببطء. دع الطائرة تتدحرج قبل أن ترتفع الدورات، فيبقى الحصى خلف المروحة لا تحتها.",
+    "بعد الطيران: افحص طرفي الشفرتين والحافة الأمامية للمثبت الأفقي والإطارات."
+   ],
+   "items_en": [
+    "Before the start: clear the ground beneath and in front of the propeller with a broom. Stand outside its disc even with the engine stopped (lesson E171).",
+    "Choose a firm, clean spot for the engine check, with no one and no airplane behind you.",
+    "Taxi over gravel at low engine speed.",
+    "When you take off from a gravel strip, advance the throttle slowly. Let the airplane start rolling before the revolutions rise, so that the gravel stays behind the propeller and not beneath it.",
+    "After the flight: inspect both blade tips, the leading edge of the horizontal stabilizer and the tires."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ليست المروحة وحدها",
+   "heading_en": "Not only the propeller",
+   "text": "الإطارات: معظم أعطال إطارات الطائرات تقع أثناء الإقلاع، وكثيراً ما يكون السبب جسماً مرّت فوقه العجلة. إن وجدت مسماراً مغروزاً في إطار مضغوط فلا تجسّه ولا تقلعه. علّم مكانه بالطباشير، ثم يُفرَّغ الهواء ويُفحص الجرح.\n\nومن خلفك: تيار مروحتك يرمي الحصى نحو الناس والطائرات. فانظر خلفك قبل أن تشغّل.\n\nوتحت غطاء المحرك: خرقة نسيها أحد أو عش طائر يسد طريق الهواء. فانظر في فتحتي هواء التبريد.\n\nوداخل الهيكل: برغي سقط تحت الأرضية، مع رطوبة ومعدن مختلف، قد يبدأ التآكل (Corrosion) في مكان لا يُنظر إليه. فافرش قماشة تحت عملك، واجمع البرادة والقصاصات فور انتهائك.",
+   "text_en": "The tires: most failures of aircraft tires happen during takeoff, and the cause is often an object that the wheel ran over. If you find a nail stuck in an inflated tire, do not probe it and do not pull it out. Mark its place with chalk, then the air is let out and the cut is inspected.\n\nAnd behind you: your propeller blast throws stones at people and airplanes. So look behind you before you start.\n\nAnd under the cowling: a rag someone forgot, or a bird's nest, blocks the way of the air. So look into the two cooling air inlets.\n\nAnd inside the structure: a bolt that fell under the floor, with moisture and a different metal, may start corrosion in a place no one looks at. So spread a cloth under your work, and collect the chips and clippings as soon as you finish."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "عادة الثواني العشر",
+   "title_en": "The ten-second habit",
+   "text": "حين تصل إلى الطائرة، وحين تتركها، قف وانظر إلى الأرض دائرة كاملة. التقط أي شيء، حتى لو لم يكن لك. وليكن قربك دائماً وعاء للقصاصات والخرق والبراغي القديمة. أمسك طرف السلك وأنت تقصه، ثم ضعه في الوعاء.",
+   "text_en": "When you reach the airplane and when you leave it, stop and look at the ground in a full circle. Pick up anything, even if it is not yours. And always keep a bin near you for clippings, rags and old bolts. Hold the end of the wire while you cut it, then put it into the bin."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أين يترك الحصى أثره",
+   "label_en": "Show on the airplane: where the gravel leaves its mark",
+   "parts": [
+    "propeller_tip",
+    "horizontal_stabilizer",
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "cooling_air_inlet"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "بعد هبوط على مدرج حصى وجدت آثاراً جديدة على الحافة الأمامية للمثبت الأفقي. أين تنظر بعدها فوراً؟",
+   "q_en": "After landing on a gravel strip you find fresh marks on the leading edge of the horizontal stabilizer. Where do you look immediately after that?",
+   "a_ar": "إلى طرفي شفرتي المروحة وحافتيهما الأماميتين. فما أصاب الذيل قد يكون مرّ بالمروحة قبله. وأي حزّ فيها يُعرض على فني الصيانة ويُقارن بحدود الصانع قبل الطيران التالي.",
+   "a_en": "At both propeller blade tips and their leading edges. What hit the tail may have passed the propeller first. And any nick in it is shown to a mechanic and compared with the maker's limits before the next flight."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: «ليست قمامتي». وفحص المحرك بقدرة كاملة فوق بقعة حصى. وعدّ الأدوات ونسيان القصاصات. والنظر إلى المروحة ونسيان الذيل.\n\nوالخلاصة: ما على الأرض يرتفع إلى المروحة، ثم يطير إلى الذيل. فالتقطه قبل التشغيل، واجعل الدورات منخفضة على الحصى، وتدحرج قبل القدرة. وبعد الطيران انظر إلى الطرفين والذيل والإطارات. وعن الأدوات خاصة راجع الدرس E127.",
+   "text_en": "Mistakes that keep coming back: \"it is not my litter\". An engine check at full power over a patch of gravel. Counting the tools and forgetting the clippings. Looking at the propeller and forgetting the tail.\n\nIn short: what lies on the ground rises to the propeller and then flies to the tail. So pick it up before the start, keep the revolutions low on gravel, and roll before you give power. After the flight, look at the tips, the tail and the tires. For tools in particular, see lesson E127."
+  }
+ ],
+ "key_terms": [
+  "fod",
+  "propeller",
+  "leading_edge",
+  "horizontal_stabilizer",
+  "metal_fatigue",
+  "corrosion",
+  "consumables",
+  "run_up_area"
+ ],
+ "facts_used": [
+  "dim.prop_ground_clearance"
+ ],
+ "parts": [
+  "propeller_tip",
+  "horizontal_stabilizer",
+  "main_wheel_tire",
+  "nose_wheel_tire",
+  "cooling_air_inlet"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "متى تلتقط المروحة الحصى أكثر؟",
+   "q_en": "When does the propeller pick up the most gravel?",
+   "choices_ar": [
+    "والطائرة تتدحرج بدورات منخفضة",
+    "والمحرك متوقف",
+    "بعد الإقلاع",
+    "بقدرة عالية والطائرة واقفة فوق الحصى"
+   ],
+   "choices_en": [
+    "While the airplane rolls at low engine speed",
+    "With the engine stopped",
+    "After takeoff",
+    "At high power with the airplane standing over the gravel"
+   ],
+   "answer": 3,
+   "explain_ar": "المروحة تعمل فوق الحصى نفسه ولا تتركه خلفها. لذلك تتدحرج أولاً ثم ترفع القدرة.",
+   "explain_en": "The propeller works over the same gravel and does not leave it behind. So you roll first and then raise the power."
+  },
+  {
+   "q_ar": "لماذا يذكر دليل 172S الذيل مع المروحة بعد العمل على الحصى؟",
+   "q_en": "Why does the 172S handbook name the tail together with the propeller after operating on gravel?",
+   "choices_ar": [
+    "لأن الذيل يلامس الأرض",
+    "لأن المروحة تقذف الحصى إلى الخلف فيصيب حافته الأمامية",
+    "لأن العجلات الرئيسية تحك الذيل",
+    "لأن الدهان هناك أرق"
+   ],
+   "choices_en": [
+    "Because the tail touches the ground",
+    "Because the propeller hurls the stones backwards and they hit its leading edge",
+    "Because the main wheels rub the tail",
+    "Because the paint is thinner there"
+   ],
+   "answer": 1,
+   "explain_ar": "المثبت الأفقي في طريق ما تقذفه المروحة.",
+   "explain_en": "The horizontal stabilizer lies in the way of what the propeller hurls back."
+  },
+  {
+   "q_ar": "تقلع من مدرج حصى. كيف تقدّم الخانق؟",
+   "q_en": "You take off from a gravel strip. How do you advance the throttle?",
+   "choices_ar": [
+    "دفعة واحدة والفرامل مشدودة",
+    "إلى النهاية قبل أن تتحرك الطائرة",
+    "ببطء، فتتدحرج الطائرة قبل أن ترتفع الدورات",
+    "لا فرق"
+   ],
+   "choices_en": [
+    "All at once with the brakes held",
+    "All the way before the airplane moves",
+    "Slowly, so that the airplane rolls before the revolutions rise",
+    "It makes no difference"
+   ],
+   "answer": 2,
+   "explain_ar": "هكذا يبقى الحصى خلف المروحة بدل أن يُسحب إليها.",
+   "explain_en": "This way the gravel stays behind the propeller instead of being pulled into it."
+  },
+  {
+   "q_ar": "وجدت مسماراً مغروزاً في إطار مضغوط. ماذا تفعل؟",
+   "q_en": "You find a nail stuck in an inflated tire. What do you do?",
+   "choices_ar": [
+    "أعلّم مكانه، ولا أقلعه قبل تفريغ الهواء، ثم يُفحص الإطار",
+    "أقلعه فوراً بالكماشة",
+    "أضغط عليه ليدخل",
+    "أتركه وأطير"
+   ],
+   "choices_en": [
+    "I mark its place, do not pull it out before the air is let out, and then the tire is inspected",
+    "I pull it out at once with pliers",
+    "I push it in",
+    "I leave it and fly"
+   ],
+   "answer": 0,
+   "explain_ar": "الجسم المغروز لا يُجسّ والإطار مضغوط. وبعد خروج الهواء قد يختفي مكان الجرح، فالعلامة تدلك عليه.",
+   "explain_en": "A stuck object is not probed while the tire is inflated. And once the air is out the place of the cut may vanish, so the mark leads you back to it."
+  },
+  {
+   "q_ar": "ما أخطر ما في حزّ صغير على الحافة الأمامية للشفرة؟",
+   "q_en": "What is the most dangerous thing about a small nick in the leading edge of a blade?",
+   "choices_ar": [
+    "يغيّر لون الشفرة",
+    "تتزاحم القوى عند قاعه فقد يبدأ شق",
+    "ينقص وزن الشفرة",
+    "يزيد الضجيج فقط"
+   ],
+   "choices_en": [
+    "It changes the color of the blade",
+    "Forces crowd at its bottom, so a crack may start",
+    "It makes the blade lighter",
+    "It only adds noise"
+   ],
+   "answer": 1,
+   "explain_ar": "لذلك يُقاس كل حزّ ويُعالج حسب حدود الصانع، ولا يُترك لأنه صغير.",
+   "explain_en": "That is why every nick is measured and treated according to the maker's limits, and not left because it is small."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-4 (what FOD is, clean ramp, receptacles for used hardware, rags and consumables); Chapter 8, p. 8-24 (dropped metal pieces and corrosion inside, drop cloth)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-21 (run-up spot free of debris, stones hurled back at the tail, chips and cracks), p. 2-16 (look behind before the start), p. 2-12 (rags and nests inside the cowling)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-91 and 13-92 (tires, clean ramps, takeoff failures), p. 13-81 and 13-82 (mark the damage, objects in the tread)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, p. 8-37 (inspection after a propeller strikes an object); Chapter 9, p. 9-10 (do not probe an inflated tire)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, p. 1-3 (propeller ground clearance); Section 4, p. 4-19 (inspection after gravel), p. 4-24 (slow throttle on gravel)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25 (inspection after gravel), p. 4-27 (taxi on gravel at low engine speed), p. 4-30 (slow throttle on gravel)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قف وانظر إلى الأرض دائرة كاملة عند الوصول والمغادرة، ونظّف تحت المروحة بمكنسة من خارج قرصها.",
+   "reason": "Habits proposed by the lesson; GEN p. 1-4 and AF p. 13-91 ask only for clean ramps and operation areas."
+  },
+  {
+   "claim_ar": "ما أصاب الذيل قد يكون مرّ بالمروحة قبله.",
+   "reason": "Follows from AFH p. 2-21 (the propeller may hurl stones back at the tail); wheels can also throw stones."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,331 @@
+{
+ "id": "P240",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 240,
+ "title_ar": "تحديد موقعك بمحطتَي VOR",
+ "title_en": "Finding your position with two VORs",
+ "acs": [
+  "VI.B",
+  "VI.D"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح لماذا يعطي شعاع واحد خطاً وشعاعان نقطة.",
+  "أن ينفّذ خطوات تحديد الموقع بمحطتين ويرسم الشعاعين من دائرتي المحطتين.",
+  "أن يبيّن أثر زاوية التقاطع في حجم منطقة الشك.",
+  "أن يختار ترتيب القراءة بجهاز واحد أو جهازين، ويتحقق من النقطة بالنظر."
+ ],
+ "objectives_en": [
+  "Explain why one radial gives a line and two radials a point.",
+  "Carry out the steps of a fix with two stations and draw the radials from the circles of the stations.",
+  "Show the effect of the crossing angle on the size of the area of doubt.",
+  "Choose the order of reading with one receiver or two, and verify the point by eye."
+ ],
+ "summary_ar": "شعاع واحد خط، وشعاعان يتقاطعان في موقعك. كيف تختار محطتين بزاوية تقاطع جيدة، ولماذا تطول منطقة الشك حين تضيق الزاوية، وكيف تتأكد من النقطة بالنظر إلى الأرض.",
+ "summary_en": "One radial is a line, and two radials cross at your position. How to choose two stations with a good crossing angle, why the area of doubt grows long when the angle is narrow, and how to verify the point by looking at the ground.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "توقفت الخريطة المتحركة، والأرض تحتك حقول متشابهة. قبل دقيقة كنت تعرف أين أنت، والآن لا تعرف. محطة VOR واحدة تعطيك خطاً طويلاً، ومحطتان تعطيانك نقطة.\n\nالدرسان P056 وP060 ذكرا هذه الطريقة باختصار. هنا تتعلم أن تختار المحطتين جيداً، وأن تقدّر كم تثق بالنقطة التي رسمتها.",
+   "text_en": "The moving map has stopped, and below you are fields that all look alike. A minute ago you knew where you were; now you do not. One VOR station gives you a long line, and two stations give you a point.\n\nLessons P056 and P060 mentioned this method in brief. Here you learn to choose the two stations well, and to judge how far you can trust the point that you drew."
+  },
+  {
+   "type": "text",
+   "heading": "الشعاع خط موقع",
+   "heading_en": "A radial is a line of position",
+   "text": "حين تتوسط الإبرة والنافذة FROM يكون المسار المختار هو شعاعك. ارسمه على الخريطة من المحطة إلى الخارج: أنت في مكان ما على هذا الخط. اسمه خط الموقع (Line of position)، لأن كل نقطة عليه تعطي القراءة نفسها.\n\nالمحطة الثانية تعطيك خطاً ثانياً. أنت على الأول وأنت على الثاني، ولا توجد إلا نقطة واحدة على الاثنين: التقاطع. هذا هو تحديد الموقع (Position fix).\n\nوحول كل محطة على الخريطة دائرة أرقام مدارة على الشمال المغناطيسي. ارسم الشعاع من هذه الدائرة مباشرة، فلا تحتاج إلى حساب الانحراف المغناطيسي (P170).",
+   "text_en": "When the needle is centered with FROM in the window, the selected course is your radial. Draw it on the chart from the station outward: you are somewhere on this line. It is called a line of position, because every point on it gives the same reading.\n\nThe second station gives you a second line. You are on the first and you are on the second, and only one point is on both: the crossing. This is a position fix.\n\nAround each station on the chart is a circle of numbers turned to magnetic north. Draw the radial straight from this circle, and you do not need to work out the variation (P170)."
+  },
+  {
+   "type": "steps",
+   "title": "خطوات التحديد",
+   "title_en": "Steps of the fix",
+   "items": [
+    "اختر من الخريطة محطتين قريبتين منك، في جهتين مختلفتين، ويفضَّل أن يكون الخطان متعامدين تقريباً.",
+    "اضبط المحطة الأولى واسمع رمزها. أدر المسار حتى تتوسط الإبرة والنافذة FROM، واكتب الرقم والوقت.",
+    "افعل الشيء نفسه مع المحطة الثانية فوراً، من دون أن تغيّر اتجاهك.",
+    "ارسم الشعاعين من دائرتي المحطتين. ضع علامة عند التقاطع، واكتب بجانبها الوقت.",
+    "انظر إلى الأرض: هل البلدة أو النهر أو الطريق عند التقاطع موجود فعلاً تحتك؟"
+   ],
+   "items_en": [
+    "Choose from the chart two stations near you, in two different directions, and preferably with the two lines crossing at nearly a right angle.",
+    "Tune the first station and listen to its identifier. Turn the course until the needle centers with FROM, and write down the number and the time.",
+    "Do the same with the second station at once, without changing your heading.",
+    "Draw the two radials from the circles of the two stations. Put a mark at the crossing, and write the time beside it.",
+    "Look at the ground: is the town, the river or the road at the crossing really below you?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم تثق بالنقطة؟",
+   "heading_en": "How far do you trust the point?",
+   "text": "الخط الذي ترسمه رفيع، لكن القياس ليس كذلك. المحطة دقيقة في حدود {{fact:vor.align_error}} تقريباً، ثم يأتي خطأ جهازك، وخطأ توسيط الإبرة، وخطأ قلمك. فالشعاع في الحقيقة مروحة ضيقة رأسها عند المحطة، تتسع كلما ابتعدت. درجة خطأ واحدة على بعد {{fact:vor.deg_dist}} تعني {{fact:vor.deg_width}} إلى الجنب.\n\nوحين تتقاطع مروحتان يبقى مكانك داخل المساحة المشتركة بينهما. إن كان الخطان متعامدين تقريباً فالمساحة صغيرة، ولا تمتد كثيراً في أي جهة. وإن كانت الزاوية بينهما ضيقة امتدت المساحة على طول الخطين: خطأ صغير في القراءة ينقل نقطة التقاطع مسافة كبيرة.\n\nلذلك لا يكفي أن تكون المحطتان قويتين. محطتان في الجهة نفسها منك، أو واحدة أمامك والأخرى خلفك تماماً، تعطيان خطين متطابقين تقريباً، ولا تعطيان نقطة.",
+   "text_en": "The line that you draw is thin, but the measurement is not. The station is accurate to about {{fact:vor.align_error}}, then come the error of your receiver, the error in centering the needle, and the error of your pencil. So a radial is really a narrow fan with its tip at the station, and it widens as you move away. One degree of error at {{fact:vor.deg_dist}} means {{fact:vor.deg_width}} to the side.\n\nWhen two fans cross, your place is inside the area they share. If the two lines cross at nearly a right angle, the area is small and does not stretch far in any direction. If the angle between them is narrow, the area stretches along the lines: a small error in the reading moves the crossing a long way.\n\nSo it is not enough that both stations are strong. Two stations in the same direction from you, or one ahead and the other exactly behind, give two lines that almost coincide, and give no point."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "two_vor_fix",
+   "caption": "خطان ونقطة: المروحتان نفسهما تتركان بقعة صغيرة أو شريطاً طويلاً بحسب الزاوية",
+   "caption_en": "Two lines and a point: the same two fans leave a small patch or a long strip, depending on the angle",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.245,
+     "text": "المحطة A: الإبرة في الوسط والنافذة FROM. الشعاع خط، والطائرة قد تكون في أي مكان عليه.",
+     "text_en": "Station A: the needle is centered with FROM. The radial is a line, and the airplane may be anywhere on it."
+    },
+    {
+     "at": 0.27,
+     "show": 0.405,
+     "text": "المحطة B تعطي خطاً ثانياً. نقطة واحدة فقط تقع على الخطين: موقعك.",
+     "text_en": "Station B gives a second line. Only one point is on both lines: your position."
+    },
+    {
+     "at": 0.42,
+     "show": 0.6,
+     "text": "لا خط بلا خطأ: كل شعاع مروحة ضيقة، والعرض هنا مكبّر. الخطان متعامدان تقريباً، فالمنطقة المشتركة صغيرة.",
+     "text_en": "No line is without error: each radial is a narrow fan, drawn wide here. The two lines cross at nearly a right angle, so the shared area is small."
+    },
+    {
+     "at": 0.62,
+     "show": 0.79,
+     "text": "المحطة C في جهة قريبة من جهة A. المروحتان بالعرض نفسه، لكن المنطقة المشتركة صارت شريطاً طويلاً.",
+     "text_en": "Station C lies in almost the same direction as A. The fans are as wide as before, but the shared area is now a long strip."
+    },
+    {
+     "at": 0.83,
+     "show": 1,
+     "text": "ارجع إلى B، ثم انظر من الشباك: البلدة التي عند التقاطع تحتك فعلاً. الآن تثق بالنقطة.",
+     "text_en": "Go back to B, then look out of the window: the town at the crossing is really below you. Now you can trust the point."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الطائرة لا تنتظر",
+   "heading_en": "The airplane does not wait",
+   "text": "بين القراءة الأولى والثانية تتحرك الطائرة. إن كان في طائرتك جهازا ملاحة فاضبط محطة على كل واحد واقرأ الرقمين معاً. وإن كان جهاز واحد فابدأ بالمحطة التي تقع أمامك أو خلفك، لأن شعاعها يتغير ببطء، واترك التي عن جنبك إلى الأخير، لأن شعاعها يتغير أسرع.\n\nوالنقطة التي تحصل عليها هي مكانك قبل لحظات، لا الآن. لهذا تكتب الوقت بجانبها، وتقدّم موقعك منها بالسرعة الأرضية والزمن (P173).",
+   "text_en": "Between the first reading and the second the airplane moves. If your airplane has two navigation receivers, set one station on each and read the two numbers together. If there is one receiver, begin with the station that is ahead of you or behind you, because its radial changes slowly, and leave the one at your side to the last, because its radial changes faster.\n\nThe point that you get is where you were moments ago, not now. That is why you write the time beside it, and move your position on from it with groundspeed and time (P173)."
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "في طراز اللوحة الرقمية جهازا ملاحة، لكن إبرة المسار على مؤشر الوضع الأفقي (HSI) تتبع مصدراً واحداً في كل مرة. المفتاح الوظيفي CDI ينقلها بين GPS والجهازين، فاقرأ أيهما على الشاشة قبل أن تكتب الرقم. وبعد أن تنتهي أعد المصدر إلى الذي كنت تتبعه.\n\nوفي طراز العدادات الدائرية يذكر دليل الطائرة جهازَي ملاحة واتصال في رف الأجهزة، والثاني من التجهيزات الاختيارية. انظر ما الموجود في طائرتك قبل الرحلة، لا حين تضيع.",
+   "text_en": "The glass-panel version has two navigation receivers, but the course needle on the horizontal situation indicator (HSI) follows one source at a time. The CDI softkey moves it between GPS and the two receivers, so read which one is on the display before you write the number. When you finish, return the source to the one you were following.\n\nIn the version with round gauges the airplane's manual shows two navigation and communication radios in the radio stack, the second being optional equipment. Look at what your airplane has before the flight, not when you are lost."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض الملاحة ومفتاح التبديل، ومقبض سماع الرمز، والمفتاح الوظيفي CDI، ومقبض المسار، ومؤشر HSI",
+   "label_en": "Show in the cockpit: the NAV knob and the transfer key, the knob for hearing the identifier, the CDI softkey, the course knob, and the HSI",
+   "panel": "nxi",
+   "hotspots": [
+    "nav_knob",
+    "nav_ff_transfer",
+    "nav_vol_id",
+    "pfd_softkeys",
+    "crs_baro",
+    "hsi"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "محطة واحدة قد تكفي",
+   "title_en": "One station may be enough",
+   "text": "إن كان مع المحطة ومع طائرتك جهاز قياس المسافة (Distance Measuring Equipment, DME) فالمسافة ترسم دائرة حول المحطة، والدائرة تقطع الشعاع بزاوية قائمة دائماً. هذه أفضل زاوية تقاطع، وتأتيك من محطة واحدة. التفاصيل في الدرس P241.",
+   "text_en": "If both the station and your airplane have distance measuring equipment (DME), the distance draws a circle around the station, and the circle always cuts the radial at a right angle. That is the best crossing angle, and it comes from a single station. The details are in lesson P241."
+  },
+  {
+   "type": "check",
+   "q_ar": "شعاعك من المحطة الأولى 040، ومن الثانية 055. لماذا تبحث عن محطة ثالثة؟",
+   "q_en": "Your radial from the first station is 040, and from the second 055. Why do you look for a third station?",
+   "a_ar": "لأن الخطين يتجهان إلى الجهة نفسها تقريباً، فالزاوية بينهما ضيقة. خطأ صغير في أي قراءة ينقل نقطة التقاطع بعيداً على طول الخطين. ابحث عن محطة عن جنبك بالنسبة إلى هذا الخط.",
+   "a_en": "Because the two lines point in almost the same direction, so the angle between them is narrow. A small error in either reading moves the crossing far along the lines. Look for a station to the side of this line."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقرأ والنافذة TO، ثم ترسم الرقم كأنه شعاع، فيخرج الخط من الجهة المعاكسة للمحطة. وأن ترسم الشعاع من خطوط الطول بدل دائرة المحطة. وأن تختار أقوى محطتين بدل أفضل زاوية. وأن تنسى أي جهاز يغذي الإبرة. وأن تصدق النقطة ولا تنظر من الشباك.",
+   "text_en": "Reading with TO in the window, and then drawing the number as if it were a radial, so the line leaves the station on the opposite side. Drawing the radial from the meridians instead of the station's circle. Choosing the two strongest stations instead of the best angle. Forgetting which receiver feeds the needle. And believing the point without looking out of the window."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "شعاع واحد خط، وشعاعان نقطة. كل خط مروحة ضيقة، فاختر محطتين يتقاطع خطاهما متعامدين تقريباً، وقريبتين منك. اقرأ مع FROM، بسرعة، واكتب الوقت. ثم اسأل الأرض: هل ما على الخريطة تحتك؟",
+   "text_en": "One radial is a line, and two radials are a point. Every line is a narrow fan, so choose two stations whose lines cross at nearly a right angle, and that are close to you. Read with FROM, quickly, and write the time. Then ask the ground: is what the chart shows below you?"
+  }
+ ],
+ "key_terms": [
+  "radial",
+  "line_of_position",
+  "position_fix",
+  "vor",
+  "obs",
+  "to_from_indicator",
+  "dme"
+ ],
+ "facts_used": [
+  "vor.align_error",
+  "vor.deg_dist",
+  "vor.deg_width"
+ ],
+ "parts": [],
+ "cockpit": [
+  "nav_knob",
+  "nav_ff_transfer",
+  "nav_vol_id",
+  "pfd_softkeys",
+  "crs_baro",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعطيك شعاع واحد من محطة VOR من دون مسافة؟",
+   "q_en": "What does one radial from a VOR station give you without a distance?",
+   "choices_ar": [
+    "نقطة على الخريطة",
+    "دائرة حول المحطة",
+    "خطاً أنت في مكان ما عليه",
+    "اتجاه مقدمتك"
+   ],
+   "choices_en": [
+    "A point on the chart",
+    "A circle around the station",
+    "A line that you are somewhere on",
+    "The direction of your nose"
+   ],
+   "answer": 2,
+   "explain_ar": "كل نقطة على الشعاع تعطي القراءة نفسها، فلا تعرف أين أنت عليه.",
+   "explain_en": "Every point on the radial gives the same reading, so you do not know where on it you are."
+  },
+  {
+   "q_ar": "أي محطتين تختار لتحديد موقعك؟",
+   "q_en": "Which two stations do you choose to find your position?",
+   "choices_ar": [
+    "محطتان يتقاطع شعاعاهما متعامدين تقريباً عند مكانك",
+    "محطتان أمامك في الجهة نفسها",
+    "واحدة أمامك والأخرى خلفك تماماً",
+    "أبعد محطتين تسمعهما"
+   ],
+   "choices_en": [
+    "Two stations whose radials cross at nearly a right angle at your place",
+    "Two stations ahead of you in the same direction",
+    "One ahead of you and the other exactly behind",
+    "The two farthest stations you can hear"
+   ],
+   "answer": 0,
+   "explain_ar": "التقاطع المتعامد يترك أصغر منطقة شك. الخطان المتقاربان يتركان منطقة طويلة.",
+   "explain_en": "A right-angled crossing leaves the smallest area of doubt. Two lines close in direction leave a long one."
+  },
+  {
+   "q_ar": "قرأت المسار والإبرة في الوسط والنافذة TO. كيف ترسم الشعاع؟",
+   "q_en": "You read the course with the needle centered and TO in the window. How do you draw the radial?",
+   "choices_ar": [
+    "ارسم الرقم كما هو من المحطة",
+    "ارسم الخط من الطائرة إلى الشمال",
+    "لا يمكن رسم شيء",
+    "أدر المسار حتى تظهر FROM والإبرة في الوسط، ثم ارسم ذلك الرقم"
+   ],
+   "choices_en": [
+    "Draw the number as it is from the station",
+    "Draw the line from the airplane to the north",
+    "Nothing can be drawn",
+    "Turn the course until FROM shows with the needle centered, then draw that number"
+   ],
+   "answer": 3,
+   "explain_ar": "الشعاع يُعدّ من المحطة إلى الخارج. الرقم مع TO هو عكسه.",
+   "explain_en": "A radial is counted outward from the station. The number with TO is its opposite."
+  },
+  {
+   "q_ar": "عندك جهاز ملاحة واحد، ومحطة أمامك ومحطة عن جنبك. أيهما تقرأ أخيراً، ولماذا؟",
+   "q_en": "You have one navigation receiver, one station ahead of you and one at your side. Which do you read last, and why?",
+   "choices_ar": [
+    "التي أمامك، لأنها أقرب دائماً",
+    "التي عن جنبك، لأن شعاعها يتغير أسرع وأنت تطير",
+    "لا فرق، فالأشعة ثابتة",
+    "التي أمامك، لأن رمزها أوضح"
+   ],
+   "choices_en": [
+    "The one ahead, because it is always closer",
+    "The one at your side, because its radial changes faster as you fly",
+    "No difference, since radials are fixed",
+    "The one ahead, because its identifier is clearer"
+   ],
+   "answer": 1,
+   "explain_ar": "حين تطير نحو محطة يبقى شعاعك منها ثابتاً تقريباً. أما التي عن جنبك فتعبر أشعتها واحداً بعد الآخر.",
+   "explain_en": "When you fly toward a station your radial from it stays almost the same. With the one at your side you cross its radials one after another."
+  },
+  {
+   "q_ar": "رسمت نقطة التقاطع، وهي تقع فوق بحيرة، وتحتك طريق ومدينة بلا ماء. ماذا تفعل؟",
+   "q_en": "You drew the crossing, and it lies over a lake, while below you are a road and a city with no water. What do you do?",
+   "choices_ar": [
+    "تصدق النقطة، فالأجهزة أدق من العين",
+    "تنزل لترى البحيرة",
+    "تعيد القراءة، وتتأكد من رمز كل محطة ومن FROM ومن مصدر الإبرة",
+    "تأخذ متوسط النقطة ومكان المدينة"
+   ],
+   "choices_en": [
+    "Trust the point, since instruments are more accurate than the eye",
+    "Descend to see the lake",
+    "Read again, and check the identifier of each station, FROM, and the source of the needle",
+    "Take the average of the point and the place of the city"
+   ],
+   "answer": 2,
+   "explain_ar": "الأرض هي الحكم. تعارضها مع النقطة يعني خطأ في القراءة أو الرسم أو المحطة.",
+   "explain_en": "The ground is the judge. A conflict with the point means an error in the reading, the drawing or the station."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, pp. 16-22 to 16-24, 16-27 to 16-28 and 16-34"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, pp. 9-10 to 9-11, 9-14 and 9-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-62 to 7-63, 7-65 and 7-67"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list, p. 6-19 (23-03-A); Section 7, pp. 7-10 to 7-11"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "دقة أشعة المحطة في حدود {{fact:vor.align_error}}.",
+   "reason": "IFH ص 9-16 وPHAK ص 16-23، وكلاهما يقول «عموماً». ينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "عرض الدرجة الواحدة {{fact:vor.deg_width}} على بعد {{fact:vor.deg_dist}}.",
+   "reason": "PHAK ص 16-27. تقريب مقبول؛ الحساب بالدائرة يعطي أكثر قليلاً. ينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "زاوية التقاطع الضيقة تطيل منطقة الشك، والمتعامدة تجعلها أصغر ما يمكن.",
+   "reason": "هندسة عامة من عرض كل شعاع، وPHAK وIFH يذكران التقاطع ولا يذكران أفضل زاوية بالنص. ينتظر مصدراً حكومياً يصفه."
+  },
+  {
+   "claim_ar": "بجهاز واحد تُقرأ المحطة التي عن الجنب أخيراً لأن شعاعها يتغير أسرع.",
+   "reason": "نتيجة هندسية: التغير الزاوي أكبر حين تكون المحطة عن الجنب. لا يذكرها الكتابان بالنص."
+  },
+  {
+   "claim_ar": "جهاز الملاحة والاتصال الثاني اختياري في طراز العدادات الدائرية.",
+   "reason": "قائمة التجهيزات في IM تضعه بحرف A، أي إضافي. طائرات كثيرة تحمله من المصنع، فيُطابق مع قائمة الطائرة نفسها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

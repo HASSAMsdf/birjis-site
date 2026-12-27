@@ -1,0 +1,23 @@
+[
+ {
+  "id": "paint_wax",
+  "en": "Paint wax",
+  "ar": "شمع الطلاء",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "alkaline_cleaner",
+  "en": "Alkaline cleaner",
+  "ar": "المنظف القلوي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "grease_fitting",
+  "en": "Grease fitting",
+  "ar": "نقطة التشحيم",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

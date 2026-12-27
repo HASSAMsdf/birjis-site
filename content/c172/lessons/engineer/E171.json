@@ -1,0 +1,319 @@
+{
+ "id": "E171",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 171,
+ "title_ar": "منطقة خطر المروحة",
+ "title_en": "Propeller danger zone",
+ "ata": [
+  "61"
+ ],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن يشرح لماذا لا ترى العين مروحة تدور.",
+  "أن يختار طريقه حول 172S بحيث يمر خلف الجناح لا قرب المروحة.",
+  "أن يعامل المروحة الواقفة كأنها ستدور، ويذكر السبب.",
+  "أن يحدد متى يقترب من العجلات، ومن أي جهة."
+ ],
+ "objectives_en": [
+  "Explain why the eye does not see a turning propeller.",
+  "Choose his way around a 172S so that it passes behind the wing and not near the propeller.",
+  "Treat a standing propeller as if it will turn, and give the reason.",
+  "Say when he may come near the wheels, and from which side."
+ ],
+ "summary_ar": "أين منطقة خطر المروحة حول 172S، ولماذا تختفي عن العين وهي تدور، ومن أين تمشي، ولماذا تبقى خطرة والمحرك متوقف والمفتاح على OFF.",
+ "summary_en": "Where the danger zone of the propeller is around a 172S, why it vanishes from the eye while it turns, which way to walk, and why it stays dangerous with the engine stopped and the switch at OFF.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "شيء لا تراه أمامك",
+   "heading_en": "Something in front of you that you do not see",
+   "text": "وصلتَ مع زميلك في طائرة 172S، وترك المحرك يدور لحظة. نزلتَ أنت لتضع حاجز العجلة الأمامية. الطريق الأقصر من الباب يمر بمحاذاة الأنف. وأمام الأنف لا يبدو شيء: ترى الساحة من خلاله. هناك المروحة.\n\nيذكر كتاب تعليم الطيران أناساً أصيبوا إصابات بليغة، ومنهم من مات، بعد أن شغّلوا المحرك بأنفسهم للتو. مشوا إلى حواجز العجلات أو إلى الباب أو نحو الذيل، فدخلوا في طريق المروحة. كانوا يعرفون أن المحرك يدور. لكنهم نسوا المروحة لأنهم لا يرونها.",
+   "text_en": "You have arrived with a colleague in a 172S, and he leaves the engine running for a moment. You get out to set the chock at the nose wheel. The shortest way from the door passes along the nose. In front of the nose there seems to be nothing: you see the ramp through it. That is where the propeller is.\n\nThe flight instruction handbook tells of people who were seriously injured, some of them fatally, just after they had started the engine themselves. They walked to the chocks, to the cabin or towards the tail, and into the path of the propeller. They knew that the engine was running. But they forgot the propeller, because they did not see it."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تختفي؟",
+   "heading_en": "Why does it vanish?",
+   "text": "حين تدور الشفرتان بسرعة لا تبقى أي منهما في مكان واحد وقتاً يكفي العين. ما تراه هو ما خلفهما، ومعه لمعة خفيفة أو ظل رقيق.\n\nلكن المكان ممتلئ. الشفرتان تمسحان قرصاً كاملاً قطره {{fact:prop.diameter}}. وحافته السفلى لا ترتفع عن الأرض إلا {{fact:dim.prop_ground_clearance}} والطائرة واقفة وقوفاً عادياً. أي أنه يبدأ من تحت الركبة ويصل إلى فوق رأسك. لا يوجد «من تحته» ولا «من جانبه».\n\nسمِّ هذا المكان منطقة خطر المروحة (Propeller danger zone): القرص نفسه، وما أمامه، والأرض القريبة من جانبيه، حيث تكفي خطوة أو انزلاقة لتصل إليه.",
+   "text_en": "When the two blades turn fast, neither stays in one place long enough for the eye. What you see is what lies behind them, with a slight gleam or a thin shadow.\n\nBut the place is full. The two blades sweep a whole disc with a diameter of {{fact:prop.diameter}}. Its lower edge is only {{fact:dim.prop_ground_clearance}} above the ground when the airplane stands normally. So it begins below the knee and reaches above your head. There is no \"under it\" and no \"beside it\".\n\nCall this place the propeller danger zone: the disc itself, what is in front of it, and the ground close to its sides, where one step or one slip is enough to reach it."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "unseen_disc",
+   "caption": "طائرة 172S على الساحة. الحلقة الحمراء رسمناها نحن: في الواقع لا تراها.",
+   "caption_en": "A 172S on the ramp. We drew the red ring: in real life you do not see it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "المحرك متوقف. ترى شفرتين وتعرف أين هما. هذا أسهل ما في الأمر.",
+     "text_en": "The engine is stopped. You see two blades and know where they are. This is the easy part."
+    },
+    {
+     "at": 0.13,
+     "show": 0.26,
+     "text": "المحرك يعمل. الشفرتان تختفيان وترى ما خلفهما. الحلقة تبين ما تمسحانه.",
+     "text_en": "The engine is running. The blades vanish and you see what is behind them. The ring shows what they sweep."
+    },
+    {
+     "at": 0.32,
+     "show": 0.45,
+     "text": "الطريق القصير من الباب إلى الأمام يمر بالقرص. قف. لا تخطُ خطوة أخرى.",
+     "text_en": "The short way from the door forward leads through the disc. Stop. Not one step more."
+    },
+    {
+     "at": 0.49,
+     "show": 0.62,
+     "text": "إن لزم الابتعاد: إلى الخلف، ثم خلف الجناح، ثم إلى الخارج بعيداً عن المروحة.",
+     "text_en": "If you must move away: to the rear, then behind the wing, then outward, far from the propeller."
+    },
+    {
+     "at": 0.67,
+     "show": 0.78,
+     "text": "المحرك متوقف والمفتاح على OFF. لكن السلك الأرضي مقطوع، فالمغناطيس حي والمروحة قد تدور.",
+     "text_en": "The engine is stopped and the switch is at OFF. But the ground lead is broken, so the magneto is live and the propeller may turn."
+    },
+    {
+     "at": 0.83,
+     "show": 0.96,
+     "text": "توقفت المروحة. الآن تعال إلى العجلة من الخلف، وابقَ خارج الحلقة دائماً.",
+     "text_en": "The propeller has stopped. Now come to the wheel from behind, and always stay outside the ring."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من أين تمشي؟ (بكلماتنا)",
+   "title_en": "Which way do you walk? (in our own words)",
+   "items": [
+    "الأصل: لا ينزل أحد ولا يقترب أحد والمحرك يعمل. انتظر حتى تتوقف المروحة تماماً.",
+    "إن اضطررت إلى الابتعاد والمحرك يعمل، فاتجه من الباب إلى الخلف، ومُرّ خلف الجناح، ثم إلى الخارج.",
+    "لا تدر حول طرف الجناح عائداً إلى الأنف. ابقَ حيث يراك الطيار أو ابتعد عن الطائرة كلها.",
+    "حواجز العجلات: الأفضل والمحرك متوقف. وإن كان يعمل فالخانق على الخمول، والاقتراب من خلف المروحة فقط، لا من الأمام ولا من الجنب.",
+    "أمسك بيد الراكب أو امشِ معه. هو لا يعرف ما لا يراه."
+   ],
+   "items_en": [
+    "The rule: no one gets out and no one comes near while the engine is running. Wait until the propeller has stopped completely.",
+    "If you must move away while the engine is running, go from the door to the rear, pass behind the wing, and then outward.",
+    "Do not walk around the wing tip and back to the nose. Stay where the pilot sees you, or go away from the airplane altogether.",
+    "Wheel chocks: best with the engine stopped. If it is running, the throttle is at idle, and you come only from behind the propeller, never from the front or the side.",
+    "Walk with your passenger, or hold his hand. He does not know what he does not see."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "والمحرك متوقف؟ ما زالت خطرة",
+   "heading_en": "And with the engine stopped? Still dangerous",
+   "text": "مفتاح المغناطيس لا يقطع تياراً، بل يؤرّض المغناطيس ليسكته. فإن انقطع السلك الأرضي بقي المغناطيس حياً والمفتاح على OFF، وهذا هو المغناطيس غير المؤرَّض (Hot magneto). راجع الدرس P022. حينها قد تكفي حركة بسيطة للمروحة باليد حتى يشتعل ما بقي من وقود في أسطوانة، فيدور المحرك فجأة.\n\nلا يظهر هذا من الخارج. لذلك يكتب دليل 172S تحذيراً صريحاً: حين تدير المروحة باليد عاملها كأن المفتاح في وضع التشغيل. والقاعدة نفسها عند تشغيل المفتاح الرئيسي أو وصل كهرباء خارجية.\n\nفلا تتكئ على المروحة، ولا تعلق عليها شيئاً، ولا تدفع الطائرة منها، ولا تقف في مستوى دورانها وأنت تحدّث أحداً.",
+   "text_en": "The magneto switch does not cut a current; it grounds the magneto to silence it. If the ground lead is broken, the magneto stays live with the switch at OFF, and this is the hot magneto. See lesson P022. Then a small movement of the propeller by hand may be enough to fire the fuel left in a cylinder, and the engine turns suddenly.\n\nNone of this shows from outside. That is why the 172S handbook prints a plain warning: when you turn the propeller by hand, treat it as if the switch were on. The same rule holds when the master switch is turned on or external power is connected.\n\nSo do not lean on the propeller, do not hang anything on it, do not push the airplane by it, and do not stand in its plane of rotation while you talk to someone."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قبل أن تشغّل: انظر، نادِ، انتظر",
+   "title_en": "Before you start the engine: look, call, wait",
+   "text": "من مقعد الطيار: تأكد بعينيك أن الناس والمعدات على مسافة آمنة من المروحة. شغّل المنارة الوامضة للطائرة (Beacon light) لتنبّه من حولك. نادِ بصوت عالٍ أن المنطقة يجب أن تخلو، ثم انتظر جواباً أو نظرة أخيرة قبل أن تدير المفتاح. وفي الليل تصبح المنارة أهم، لأن أحداً لا يرى المروحة ولا من يقترب منها.",
+   "text_en": "From the pilot's seat: make sure with your own eyes that people and equipment are at a safe distance from the propeller. Switch on the beacon light to warn those around you. Call out loudly that the area must be clear, then wait for an answer or a last look before you turn the key. At night the beacon matters more, because no one sees the propeller or the person coming near it."
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: مفتاح المغناطيس، والخليط الذي يوقف المحرك، ومفاتيح الأضواء ومنها المنارة الوامضة",
+   "label_en": "On the panel: the magneto switch, the mixture that stops the engine, and the light switches with the beacon among them",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch",
+    "mixture",
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المروحة وما يغريك بالاقتراب منها",
+   "label_en": "Show on the airplane: the propeller and what tempts you near it",
+   "parts": [
+    "propeller",
+    "propeller_tip",
+    "cabin_door",
+    "main_wheel_tire",
+    "nose_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "المحرك متوقف والمفتاح على OFF والمفتاح المعدني في جيبك. هل تدير الشفرة بيدك لتمسحها من الجهة الأخرى؟",
+   "q_en": "The engine is stopped, the switch is at OFF and the key is in your pocket. Do you turn the blade by hand to wipe its other side?",
+   "a_ar": "لا. المفتاح في جيبك لا يخبرك بحال السلك الأرضي. امشِ إلى الجهة الأخرى بدل أن تدير المروحة، وابقَ خارج مستوى دورانها. وإن لزم تدويرها فبإجراء الدليل ومع من هو مدرَّب عليه.",
+   "a_en": "No. The key in your pocket tells you nothing about the state of the ground lead. Walk to the other side instead of turning the propeller, and stay out of its plane of rotation. If it must be turned, then by the manual's procedure and with someone trained for it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: «سأمر بسرعة». و«المحرك على الخمول فقط». و«المفتاح في جيبي». وراكب ينزل ليصوّر والمروحة تدور. وفني يتكئ على الشفرة في الاستراحة.\n\nوالخلاصة: المروحة إما تدور فلا تُرى، أو واقفة وقد تدور. القرص من تحت الركبة إلى فوق الرأس. طريقك إلى الخلف ثم خلف الجناح. والأصل أن تنتظر حتى تتوقف. وقبل كل تشغيل: انظر، نادِ، انتظر.",
+   "text_en": "Mistakes that keep coming back: \"I will pass quickly\". \"The engine is only idling\". \"The key is in my pocket\". A passenger who gets out to take a photo while the propeller turns. A technician who leans on the blade during a break.\n\nIn short: a propeller either turns and is not seen, or stands and may turn. The disc runs from below the knee to above the head. Your way is to the rear, then behind the wing. The rule is to wait until it has stopped. And before every start: look, call, wait."
+  }
+ ],
+ "key_terms": [
+  "propeller_danger_zone",
+  "propeller",
+  "hot_magneto",
+  "p_lead",
+  "wheel_chock",
+  "idle_cutoff",
+  "beacon_light"
+ ],
+ "facts_used": [
+  "prop.diameter",
+  "dim.prop_ground_clearance"
+ ],
+ "parts": [
+  "propeller",
+  "propeller_tip",
+  "cabin_door",
+  "main_wheel_tire",
+  "nose_wheel_tire"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "mixture",
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا ينسى من يعرف الطائرة أن المروحة تدور أمامه؟",
+   "q_en": "Why does someone who knows the airplane forget that the propeller is turning in front of him?",
+   "choices_ar": [
+    "لأنها صامتة",
+    "لأنها تكاد لا تُرى وهي تدور",
+    "لأنها تتوقف عند الخمول",
+    "لأنها أعلى من رأسه"
+   ],
+   "choices_en": [
+    "Because it is silent",
+    "Because it can hardly be seen while it turns",
+    "Because it stops at idle",
+    "Because it is above his head"
+   ],
+   "answer": 1,
+   "explain_ar": "العين ترى ما خلف الشفرات. القرص موجود كله وإن لم تره.",
+   "explain_en": "The eye sees what lies behind the blades. The whole disc is there even if you do not see it."
+  },
+  {
+   "q_ar": "تنزل من الباب الأيسر والمحرك يعمل لأمر لا يمكن تأجيله. إلى أين؟",
+   "q_en": "You get out of the left door with the engine running, for something that cannot wait. Which way?",
+   "choices_ar": [
+    "إلى الأمام بمحاذاة الأنف",
+    "تحت الأنف منحنياً",
+    "إلى الأمام حول العجلة الأمامية",
+    "إلى الخلف ثم خلف الجناح"
+   ],
+   "choices_en": [
+    "Forward along the nose",
+    "Under the nose, bending down",
+    "Forward around the nose wheel",
+    "To the rear, then behind the wing"
+   ],
+   "answer": 3,
+   "explain_ar": "كل خطوة إلى الأمام تقربك من القرص. وحافته السفلى أدنى من ركبتك.",
+   "explain_en": "Every step forward takes you nearer to the disc. And its lower edge is lower than your knee."
+  },
+  {
+   "q_ar": "المفتاح على OFF. متى يمكن أن يدور المحرك من حركة يد على المروحة؟",
+   "q_en": "The switch is at OFF. When can the engine turn from a hand moving the propeller?",
+   "choices_ar": [
+    "إذا كان السلك الأرضي للمغناطيس مقطوعاً",
+    "إذا كانت البطارية فارغة",
+    "إذا كان المفتاح الرئيسي مطفأ",
+    "لا يمكن أبداً"
+   ],
+   "choices_en": [
+    "If the ground lead of the magneto is broken",
+    "If the battery is flat",
+    "If the master switch is off",
+    "Never"
+   ],
+   "answer": 0,
+   "explain_ar": "المغناطيس يولد شرارته بنفسه ولا يحتاج إلى البطارية. وإسكاته يعتمد على هذا السلك.",
+   "explain_en": "The magneto makes its own spark and does not need the battery. Silencing it depends on this lead."
+  },
+  {
+   "q_ar": "متى وكيف تقترب من حاجز العجلة الرئيسية؟",
+   "q_en": "When and how do you go near the chock of a main wheel?",
+   "choices_ar": [
+    "من الأمام حتى يراك الطيار",
+    "من الجنب لأنه أقصر",
+    "والمحرك متوقف أولاً، وإن كان يعمل فمن خلف المروحة فقط والخانق على الخمول",
+    "في أي وقت، فالعجلة بعيدة"
+   ],
+   "choices_en": [
+    "From the front so that the pilot sees you",
+    "From the side, because it is shorter",
+    "With the engine stopped first; if it is running, only from behind the propeller and with the throttle at idle",
+    "At any time, the wheel is far away"
+   ],
+   "answer": 2,
+   "explain_ar": "الاقتراب من الأمام أو الجنب يمر بالقرص. من الخلف لا يمر به.",
+   "explain_en": "Coming from the front or the side passes the disc. From the rear it does not."
+  },
+  {
+   "q_ar": "ما ترتيبك قبل أن تدير مفتاح التشغيل؟",
+   "q_en": "What is your order before you turn the start key?",
+   "choices_ar": [
+    "أنادي وأنا أدير المفتاح",
+    "أدير المفتاح ثم أشغّل المنارة الوامضة",
+    "أنظر حولي، أشغّل المنارة الوامضة، أنادي، ثم أنتظر",
+    "أكتفي بالمنارة الوامضة"
+   ],
+   "choices_en": [
+    "I call while I turn the key",
+    "I turn the key, then switch on the beacon",
+    "I look around, switch on the beacon, call, then wait",
+    "The beacon alone is enough"
+   ],
+   "answer": 2,
+   "explain_ar": "النداء بلا انتظار لا يعطي أحداً وقتاً ليبتعد.",
+   "explain_en": "A call without waiting gives no one time to move away."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-17 (nearly invisible propeller, chocks only from the rear of the propeller), p. 2-16 (clear area, beacon, call and wait, faulty switch); Chapter 11, p. 11-8 (lights before a start at night)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-4 (stay in the pilot's view), p. 1-13 (treat a propeller as if the ignition were on)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-31 (open ground lead: the propeller can start the engine)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, p. 1-3 (propeller ground clearance); Section 4, p. 4-7 (warning when pulling the propeller through by hand), p. 4-12 (starting checklist: propeller area clear, beacon)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-12 and 4-13 (propeller area clear, beacon), p. 4-48 (warning when turning the propeller by hand)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مُرّ خلف الجناح ثم إلى الخارج، والأصل ألا ينزل أحد والمحرك يعمل.",
+   "reason": "Our own practical rule, built on AFH p. 2-17 (approach only from the rear of the propeller). No page opened prescribes this exact route. To be confirmed by the reviewer."
+  },
+  {
+   "claim_ar": "القرص يبدأ من تحت الركبة ويصل إلى فوق الرأس.",
+   "reason": "Our own comparison from the two verified figures (ground clearance and diameter) with a standing adult; normal ground attitude."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

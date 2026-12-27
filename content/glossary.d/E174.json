@@ -1,0 +1,16 @@
+[
+ {
+  "id": "visual_inspection",
+  "en": "Visual inspection",
+  "ar": "الفحص البصري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ فحص بالعين يساعدها مصباح ومرآة وعدسة مكبرة"
+ },
+ {
+  "id": "inspection_mirror",
+  "en": "Inspection mirror",
+  "ar": "مرآة الفحص",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مرآة صغيرة على ذراع لها مفصل، لرؤية ما ليس في خط النظر"
+ }
+]

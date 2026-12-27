@@ -1,0 +1,6 @@
+[
+ {"id": "integrity", "en": "Integrity (of a navigation signal)", "ar": "سلامة الإشارة", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أن يحذر النظام في الوقت المناسب حين لا يصح الاعتماد عليه"},
+ {"id": "fde", "en": "Fault detection and exclusion (FDE)", "ar": "كشف العطل واستبعاده", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "sbas", "en": "Satellite-based augmentation system (SBAS)", "ar": "نظام التعزيز بالأقمار الصناعية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الاسم العام؛ WAAS واحد منها"},
+ {"id": "geostationary_satellite", "en": "Geostationary satellite", "ar": "القمر الثابت بالنسبة إلى الأرض", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

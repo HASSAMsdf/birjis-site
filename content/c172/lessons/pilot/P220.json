@@ -1,0 +1,320 @@
+{
+ "id": "P220",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 220,
+ "title_ar": "أثر الوزن في كل رقم أداء",
+ "title_en": "What weight does to every number",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا تزيد كل السرعات المرتبطة بالرفع عندما يزيد الوزن.",
+  "أن يبيّن لماذا يحاسبك الوزن مرتين في الإقلاع ومرة واحدة في الهبوط.",
+  "أن يذكر ما يرتفع وما ينخفض وما لا يتغير مع الوزن.",
+  "أن يختار صفحة الجدول الصحيحة لوزن يومه."
+ ],
+ "objectives_en": [
+  "To explain why all the speeds that depend on lift increase when the weight increases.",
+  "To show why weight charges you twice in the takeoff and once in the landing.",
+  "To name what goes up, what goes down and what does not change with weight.",
+  "To choose the right page of the table for the weight of the day."
+ ],
+ "summary_ar": "الطائرة نفسها والمحرك نفسه، لكن المقاعد كلها ممتلئة. أي أرقام الأداء يتغير، وإلى أي جهة، وبأي قدر؟ وما الرقم الوحيد الذي لا يهتم بالوزن؟ خريطة واحدة تجمع ما قرأته عن الوزن في دروس كثيرة.",
+ "summary_en": "The same airplane and the same engine, but with all the seats full. Which performance numbers change, in which direction, and by how much? And which one does not care about weight? One map that puts together what you have read about weight in many lessons.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تدرّب الطيار شهوراً مع مدربه وحده، ثم حصل على رخصته. واليوم معه ثلاثة أصدقاء وحقائبهم. المدرج هو نفسه، والجو هو نفسه، لكن العجلات تبقى على الأرض أطول، والصعود أبطأ، والأشجار أقرب مما اعتاد. لا عطل في الطائرة. إنها طائرة أخرى من ناحية الأداء.\n\nفي سيارة، أربعة ركاب جزء صغير من الوزن. وفي السيسنا 172S الوزن الفارغ القياسي {{fact:weight.empty_standard}}، وأقصى حمولة مفيدة (Useful load) {{fact:weight.useful_load}}، أي أكثر من نصفه. لذلك يصل أثر الحمولة إلى كل رقم.",
+   "text_en": "The pilot trained for months with only his instructor beside him, and then he got his license. Today he has three friends and their bags with him. The runway is the same and the weather is the same, but the wheels stay on the ground longer, the climb is slower, and the trees are closer than he is used to. Nothing is wrong with the airplane. In its performance, it is another airplane.\n\nIn a car, four people are a small part of the weight. In the Cessna 172S the standard empty weight is {{fact:weight.empty_standard}}, and the largest useful load is {{fact:weight.useful_load}}, which is more than half of it. That is why the load reaches every number."
+  },
+  {
+   "type": "text",
+   "heading": "السرعات أولاً",
+   "heading_en": "The speeds come first",
+   "text": "في الطيران المستوي يحمل الرفع الوزن كله. وعند زاوية الهجوم نفسها لا يأتي رفع أكثر إلا من سرعة أكبر. والرفع يتبع مربع السرعة، فلا تحتاج السرعة أن تزيد بقدر الوزن. مثال كتاب التدريب: وزن أكبر بنسبة {{fact:phak.wt_ex_big}} يحتاج سرعة أعلى بنسبة {{fact:phak.wt_ex_big_v}}. جرّبه: 1.1 × 1.1 = 1.21.\n\nوهذا يصيب كل سرعة مرتبطة بزاوية هجوم معينة: سرعة الانهيار، ومغادرة الأرض، والاقتراب، وأفضل انزلاق. كلها أعلى في الطائرة الأثقل. حتى سرعة المناورة (Maneuvering speed)، ولذلك ينقص حدها عندما تخف الطائرة.",
+   "text_en": "In level flight the lift carries all of the weight. At the same angle of attack, more lift can only come from more speed. Lift follows the square of the speed, so the speed does not have to grow as much as the weight. The example of the training handbook: a weight that is {{fact:phak.wt_ex_big}} greater needs a speed that is {{fact:phak.wt_ex_big_v}} higher. Try it: 1.1 × 1.1 = 1.21.\n\nThis touches every speed that belongs to a certain angle of attack: the stall speed, the speed for leaving the ground, the approach, the best glide. All are higher in the heavier airplane. Even the maneuvering speed, and that is why this limit goes down when the airplane becomes lighter."
+  },
+  {
+   "type": "text",
+   "heading": "الإقلاع يحاسبك مرتين",
+   "heading_en": "The takeoff charges you twice",
+   "text": "زد الوزن {{fact:phak.wt_ex_small}} وتابع الحساب:\n\n• المرة الأولى، السرعة: تحتاج سرعة أعلى بنحو {{fact:phak.wt_ex_small_v}}. والمسافة تتبع مربع السرعة، فتزيد نحو العُشر.\n• المرة الثانية، التسارع (Acceleration): الدفع نفسه يحرك كتلة أكبر، فالتسارع أبطأ. وهذا يضيف نحو عُشر آخر.\n\nوالنتيجة: 1.1 × 1.1 = 1.21، أي مسافة أطول بنسبة {{fact:phak.wt_ex_small_to}} على الأقل. وفي طائرة دفعها قليل بالنسبة إلى وزنها تصل الزيادة إلى {{fact:phak.wt_ex_low_tw}}، لأن المقاومة والاحتكاك يزيدان أيضاً. وقد رأيت ذلك في رقمي الدرس P115: زاد وزن 172S نحو السدس، فزاد الدرج نحو أربعة أعشار.\n\nأما الهبوط فيحاسبك مرة واحدة تقريباً. السرعة أعلى، لكن العجلات تضغط على الأرض أكثر، فتمسك الفرامل أكثر، ويبقى التباطؤ كما هو. وزن أكبر بنسبة {{fact:phak.wt_ex_small}} يعطي مسافة هبوط أطول بالنسبة نفسها، {{fact:phak.wt_ex_small_ldg}}.",
+   "text_en": "Add {{fact:phak.wt_ex_small}} to the weight and follow the calculation:\n\n• The first charge, speed: you need a speed about {{fact:phak.wt_ex_small_v}} higher. The distance follows the square of the speed, so it grows by about a tenth.\n• The second charge, acceleration: the same thrust moves a greater mass, so the acceleration is slower. This adds about another tenth.\n\nThe result: 1.1 × 1.1 = 1.21, a distance that is at least {{fact:phak.wt_ex_small_to}} longer. In an airplane that has little thrust for its weight the increase reaches {{fact:phak.wt_ex_low_tw}}, because the drag and the friction grow as well. You have seen this in the two numbers of lesson P115: the weight of the 172S grew by about a sixth, and the ground roll by about four tenths.\n\nThe landing charges you about once. The speed is higher, but the wheels press harder on the ground, so the brakes hold more, and the deceleration stays the same. A weight that is {{fact:phak.wt_ex_small}} greater gives a landing distance longer by the same percentage, {{fact:phak.wt_ex_small_ldg}}."
+  },
+  {
+   "type": "text",
+   "heading": "خريطة الوزن الزائد",
+   "heading_en": "The map of extra weight",
+   "text": "• يرتفع: كل السرعات التي ذكرناها، ومسافتا الإقلاع والهبوط، والحمل على جهاز الهبوط وعلى بنية الطائرة.\n• ينخفض: معدل الصعود وزاويته، لأن الفائض أقل (راجع الدرس P219). وسقف الخدمة. وسرعة الطيران المستوي بالقدرة نفسها. والمدى.\n• لا يتغير: أفضل زاوية انزلاق في هواء ساكن، لأن النسبة بين الرفع والمقاومة لا تعرف الوزن. الأثقل ينزلق على المسار نفسه، لكن بسرعة أعلى، فيصل إلى الأرض أبكر.\n\nوالوزن لا يبقى ثابتاً في الرحلة. وزن الوقود {{fact:fuel.avgas_lb_per_gal}}، وكل غالون يحترق يخفف الطائرة، فأثقل لحظة هي لحظة الإقلاع.",
+   "text_en": "• Goes up: all the speeds we have named, the takeoff and landing distances, and the load on the landing gear and on the structure.\n• Goes down: the rate and the angle of climb, because the excess is smaller (see lesson P219). The service ceiling. The level flight speed at the same power. The range.\n• Does not change: the best glide angle in still air, because the ratio of lift to drag does not know the weight. The heavier airplane glides along the same path, but at a higher speed, so it reaches the ground sooner.\n\nThe weight does not stay the same during the flight. The fuel weighs {{fact:fuel.avgas_lb_per_gal}}, and each gallon that burns makes the airplane lighter, so the heaviest moment is the takeoff."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "one_flight_twice",
+   "caption": "رحلة واحدة تطير مرتين: خفيفة وثقيلة، بالمحرك نفسه",
+   "caption_en": "One flight flown twice, light and heavy, with the same engine",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "المدرج نفسه والمحرك نفسه. الخفيفة تترك الأرض عند {{fact:perf.sf_roll_light}}، والثقيلة عند {{fact:perf.sf_roll_heavy}}.",
+     "text_en": "The same runway and the same engine. The light one leaves the ground at {{fact:perf.sf_roll_light}}, and the heavy one at {{fact:perf.sf_roll_heavy}}."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "ابتعدت الكاميرا. فوق التل نفسه للخفيفة هامش واسع، وللثقيلة هامش صغير.",
+     "text_en": "The camera has moved back. Over the same hill the light one has a wide margin, and the heavy one a small margin."
+    },
+    {
+     "at": 0.42,
+     "show": 0.6,
+     "text": "كل واحدة تقترب من سقفها. سقف الثقيلة أوطأ، وهي متأخرة في الطيران المستوي أيضاً.",
+     "text_en": "Each one comes close to its ceiling. The heavy one's ceiling is lower, and in level flight it is behind as well."
+    },
+    {
+     "at": 0.632,
+     "show": 0.78,
+     "text": "أُغلق الخانقان فوق النقطة نفسها. مسار الانزلاق واحد، لكن الثقيلة أسرع عليه.",
+     "text_en": "Both throttles are closed over the same point. The glide path is one, but the heavy one is faster along it."
+    },
+    {
+     "at": 0.812,
+     "show": 0.97,
+     "text": "لمستا الأرض في النقطة نفسها. الثقيلة لمستها أسرع، فتوقفت أبعد.",
+     "text_en": "Both touched down at the same point. The heavy one touched down faster, so it stopped farther along."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "من هنا يدخل الوزن: المقاعد والأمتعة وخزانات الوقود",
+   "label_en": "This is where the weight comes in: the seats, the baggage and the fuel tanks",
+   "parts": [
+    "front_passenger_seat",
+    "rear_seat",
+    "baggage_compartment",
+    "fuel_tank"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "من الوزن إلى الجدول",
+   "title_en": "From the weight to the table",
+   "items": [
+    "احسب وزن الإقلاع بأوزان حقيقية، لا بتقدير.",
+    "في 172S لمسافة الإقلاع القصير ثلاث صفحات بثلاثة أوزان. خذ الصفحة الأثقل من وزنك، أو استوفِ بين صفحتين (راجع الدرس P216).",
+    "جداول الصعود والطيران المستوي والهبوط فيه للوزن الأقصى وحده. إذا كنت أخف فاترك الفرق هامشاً لك.",
+    "خذ السرعة من الصفحة نفسها التي أخذت منها المسافة.",
+    "إذا لم يكفِ المدرج، فالوزن هو الرقم الوحيد الذي تستطيع أن تغيّره فوراً: راكب، أو حقيبة، أو وقود."
+   ],
+   "items_en": [
+    "Work out the takeoff weight with real weights, not with a guess.",
+    "In the 172S the short-field takeoff has three pages for three weights. Take the page that is heavier than you are, or interpolate between two pages (see lesson P216).",
+    "Its tables for the climb, the cruise and the landing are for the maximum weight only. If you are lighter, keep the difference as your margin.",
+    "Take the speed from the same page as the distance.",
+    "If the runway is not enough, the weight is the one number you can change at once: a passenger, a bag, or fuel."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "امتلاء المقاعد ليس إذناً",
+   "title_en": "Full seats are not a permission",
+   "text": "كثير من الطائرات يتجاوز وزنه الأقصى إذا امتلأت المقاعد وحجرة الأمتعة والخزانات معاً (راجع الدرس P037). الطائرة لا تمنعك، ولا يضيء مصباح. وقد لا يظهر الخطأ إلا على المدرج، أو عندما يتوقف المحرك فلا تجد ما تخففه. أقصى وزن للإقلاع في 172S هو {{fact:weight.max_takeoff_landing}}، وهو حد لا هدف.",
+   "text_en": "Many airplanes are over their maximum weight if the seats, the baggage compartment and the tanks are all full together (see lesson P037). The airplane does not stop you, and no light comes on. The mistake may show only on the runway, or when the engine stops and there is nothing you can take off the airplane. The maximum takeoff weight of the 172S is {{fact:weight.max_takeoff_landing}}, and it is a limit, not a target."
+  },
+  {
+   "type": "cockpit",
+   "label": "السرعة التي تطيرها تتبع وزنك، والعلامات على الشريط لا تعرفه",
+   "label_en": "The speed you fly follows your weight, and the marks on the tape do not know it",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "المدرج قصير واليوم حار، والحساب لا يترك لك هامشاً. تفكر في ترك جزء من الوقود، والتوقف للتزود في الطريق. ماذا تكسب وماذا تدفع؟",
+   "q_en": "The runway is short, the day is hot, and the calculation leaves you no margin. You think of leaving some of the fuel and stopping on the way to refuel. What do you gain, and what do you pay?",
+   "a_ar": "أكسب مرتين في الدرج، بسرعة أقل وتسارع أكبر، ثم صعوداً أشد ميلاً فوق العائق. وأدفع من المدى: يجب أن يكفي الباقي للوصول إلى المحطة ومعه الاحتياطي كاملاً (راجع الدرس P043). وأعيد حساب مركز الثقل، لأن الوقود المتروك يغيّره. ولا أترك الاحتياطي أبداً لأكسب مدرجاً.",
+   "a_en": "I gain twice in the ground roll, with a lower speed and a greater acceleration, and then a steeper climb over the obstacle. I pay with range: what is left must take me to the stop with the full reserve (see lesson P043). And I work out the center of gravity again, because the fuel left behind changes it. I never leave the reserve behind to gain runway."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء الشائعة أن تظن أن وزناً زاد بالعُشر يطيل الإقلاع بالعُشر فقط، أو أن الطائرة الأثقل تنزلق مسافة أقصر. ومنها أن تستعمل سرعة الوزن الأقصى في كل يوم، أو صفحة وزن أخف من وزنك. ومنها أن تتذكر كيف أقلعت وحدك، وتتوقع الشيء نفسه مع ثلاثة ركاب.\n\nالخلاصة: وزن أكثر يعني سرعة أعلى، وإقلاعاً يحاسبك مرتين، وهبوطاً يحاسبك مرة، وصعوداً أضعف وسقفاً أوطأ. وزاوية الانزلاق وحدها تبقى. احسب الوزن أولاً، ثم افتح الجدول. والحساب الحقيقي من دليل الطائرة التي تطير بها، بوزنها اليوم.",
+   "text_en": "Common mistakes are to think that a weight greater by a tenth makes the takeoff longer by only a tenth, or that a heavier airplane glides a shorter distance. Others are to use the maximum weight speed every day, or a page for a weight lighter than yours. Another is to remember how you took off alone, and to expect the same with three passengers.\n\nSummary: more weight means higher speeds, a takeoff that charges you twice, a landing that charges you once, a weaker climb and a lower ceiling. Only the glide angle stays. Work out the weight first, then open the table. The real calculation is made from the handbook of the airplane you fly, at its weight today."
+  }
+ ],
+ "key_terms": [
+  "weight",
+  "useful_load",
+  "max_takeoff_weight",
+  "acceleration",
+  "thrust",
+  "lift",
+  "service_ceiling",
+  "best_glide_speed",
+  "maneuvering_speed",
+  "ground_roll"
+ ],
+ "facts_used": [
+  "weight.empty_standard",
+  "weight.useful_load",
+  "phak.wt_ex_big",
+  "phak.wt_ex_big_v",
+  "phak.wt_ex_small",
+  "phak.wt_ex_small_v",
+  "phak.wt_ex_small_to",
+  "phak.wt_ex_low_tw",
+  "phak.wt_ex_small_ldg",
+  "fuel.avgas_lb_per_gal",
+  "weight.max_takeoff_landing",
+  "perf.sf_roll_light",
+  "perf.sf_roll_heavy"
+ ],
+ "parts": [
+  "front_passenger_seat",
+  "rear_seat",
+  "baggage_compartment",
+  "fuel_tank"
+ ],
+ "cockpit": [
+  "airspeed_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "زاد الوزن بالعُشر. لماذا يزيد درج الإقلاع أكثر من العُشر؟",
+   "q_en": "The weight has grown by a tenth. Why does the takeoff roll grow by more than a tenth?",
+   "choices_ar": [
+    "لأن المحرك يفقد عُشر قدرته",
+    "لأن الهواء يصير أرقّ",
+    "لأنك تحتاج سرعة أعلى، وتصل إليها بتسارع أبطأ",
+    "لأن المدرج يميل تحت الوزن"
+   ],
+   "choices_en": [
+    "Because the engine loses a tenth of its power",
+    "Because the air becomes thinner",
+    "Because you need a higher speed, and you reach it with a slower acceleration",
+    "Because the runway slopes under the weight"
+   ],
+   "answer": 2,
+   "explain_ar": "أثران معاً، وكل منهما نحو العُشر: 1.1 × 1.1 = 1.21.",
+   "explain_en": "Two effects together, each of about a tenth: 1.1 × 1.1 = 1.21."
+  },
+  {
+   "q_ar": "طائرتان من طراز واحد، إحداهما أثقل. تنزلقان في هواء ساكن من الارتفاع نفسه، كل واحدة بأفضل سرعة لوزنها. ماذا يحدث؟",
+   "q_en": "Two airplanes of one type, one of them heavier. They glide in still air from the same height, each at the best speed for its weight. What happens?",
+   "choices_ar": [
+    "تصلان المسافة نفسها، والأثقل تصل أبكر",
+    "تصل الأثقل مسافة أقصر كثيراً",
+    "تصل الأثقل مسافة أبعد كثيراً",
+    "تصلان معاً في اللحظة نفسها"
+   ],
+   "choices_en": [
+    "They reach the same distance, and the heavier one arrives sooner",
+    "The heavier one reaches a much shorter distance",
+    "The heavier one reaches a much greater distance",
+    "They arrive together at the same moment"
+   ],
+   "answer": 0,
+   "explain_ar": "الزاوية واحدة، والسرعة على المسار أعلى في الأثقل.",
+   "explain_en": "The angle is the same, and the heavier one is faster along the path."
+  },
+  {
+   "q_ar": "وزنك بين صفحتين من صفحات الإقلاع، وليس لديك وقت للاستيفاء. أي صفحة تأخذ؟",
+   "q_en": "Your weight is between two of the takeoff pages, and you have no time to interpolate. Which page do you take?",
+   "choices_ar": [
+    "صفحة الوزن الأخف، فأنت أخف من الأقصى",
+    "أي صفحة، فالفرق لا يهم",
+    "متوسط الرقمين بلا نظر إلى الوزن",
+    "صفحة الوزن الأثقل"
+   ],
+   "choices_en": [
+    "The page for the lighter weight, since you are below the maximum",
+    "Either page, the difference does not matter",
+    "The average of the two numbers, without looking at the weight",
+    "The page for the heavier weight"
+   ],
+   "answer": 3,
+   "explain_ar": "الخطأ يصبح في الجهة الآمنة: مسافة مكتوبة أطول مما تحتاج.",
+   "explain_en": "The error is then on the safe side: the written distance is longer than you need."
+  },
+  {
+   "q_ar": "لماذا تزيد مسافة الهبوط بقدر الوزن تقريباً، لا أكثر؟",
+   "q_en": "Why does the landing distance grow by about as much as the weight, and not more?",
+   "choices_ar": [
+    "لأن سرعة الهبوط لا تتغير",
+    "لأن العجلات تضغط على الأرض أكثر، فتمسك الفرامل أكثر",
+    "لأن المحرك في الخمول",
+    "لأن القلابات تحمل الزيادة"
+   ],
+   "choices_en": [
+    "Because the landing speed does not change",
+    "Because the wheels press harder on the ground, so the brakes hold more",
+    "Because the engine is at idle",
+    "Because the flaps carry the increase"
+   ],
+   "answer": 1,
+   "explain_ar": "يبقى التباطؤ كما هو تقريباً، فلا يبقى إلا أثر السرعة.",
+   "explain_en": "The deceleration stays about the same, so only the effect of the speed is left."
+  },
+  {
+   "q_ar": "ماذا يفعل الوزن الزائد بالصعود؟",
+   "q_en": "What does extra weight do to the climb?",
+   "choices_ar": [
+    "يزيد المعدل وينقص الزاوية",
+    "لا يغيّر شيئاً إذا كان الخانق كاملاً",
+    "ينقص المعدل والزاوية، وينزل سقف الخدمة",
+    "يرفع سقف الخدمة"
+   ],
+   "choices_en": [
+    "It increases the rate and decreases the angle",
+    "It changes nothing if the throttle is full",
+    "It decreases the rate and the angle, and lowers the service ceiling",
+    "It raises the service ceiling"
+   ],
+   "answer": 2,
+   "explain_ar": "القدرة نفسها تحمل أكثر، فيبقى للصعود أقل.",
+   "explain_en": "The same power carries more, so less is left for climbing."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Climb Performance Factors, p. 11-8; Takeoff Performance, p. 11-15; Landing Performance, p. 11-17; Chapter 10, Effects of Weight, p. 10-2, and Management of Weight and Balance Control, p. 10-4"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Glides, p. 3-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Figure 5-5, pp. 5-14 to 5-16; Figures 5-6 to 5-8 and 5-11, weight in the conditions, pp. 5-17 to 5-23 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii; Section 1, Standard Airplane Weights, p. 1-7"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نسب كتاب التدريب لأثر الوزن في السرعة ومسافتي الإقلاع والهبوط",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

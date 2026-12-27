@@ -39,8 +39,8 @@
    "type": "text",
    "heading": "القاطع يحمي السلك",
    "heading_en": "The circuit breaker protects the wire",
-   "text": "قاطع الدائرة (Circuit breaker, ATA 24) والمصهر (Fuse, ATA 24) يحميان السلك قبل الجهاز: إن مر تيار أكبر مما يتحمله السلك، بسبب قصر إلى الهيكل أو حمل زائد، فصلا الدائرة قبل أن يسخن العازل ويحترق. لذلك تُختار قيمة القاطع مع مقاس السلك وحمل الدائرة معاً، كما يشرح AC 43.13-1B. أمثلة من دليل المعلومات لنظام {{fact:elec.system}}: قاطع تسخين أنبوب بيتو {{fact:cb.pitot_heat}}، وقاطع القلابات {{fact:cb.flaps}}.\n\nالمصهر عنصر يذوب مرة واحدة ثم يُستبدل. والقاطع الحراري يفصل ويرتفع زره، ثم يمكن إعادته. والقاطع حر الفصل (Trip-free circuit breaker, ATA 24) يفصل داخلياً عند العطل حتى لو أمسك أحد زره مدفوعاً، فلا يمكن إجباره على حمل عطل. وفي بعض اللوحات التناظرية يجمع مفتاح الأضواء المفتاح والقاطع في قطعة واحدة.",
-   "text_en": "The circuit breaker (ATA 24) and the fuse protect the wire before the equipment: if more current flows than the wire can carry, because of a short to the airframe or an overload, they open the circuit before the insulation heats up and burns. That is why the breaker rating is chosen together with the wire size and the circuit load, as AC 43.13-1B explains. Examples from the Information Manual for the {{fact:elec.system}} system: the pitot heat circuit breaker is {{fact:cb.pitot_heat}}, and the flaps circuit breaker is {{fact:cb.flaps}}.\n\nA fuse is an element that melts once and is then replaced. A thermal circuit breaker trips and its button pops out, and it can then be reset. A trip-free circuit breaker opens internally on a fault even if someone holds its button pushed in, so it cannot be forced to carry a fault. On some analog panels, the light switches are switch-breakers: the switch and the circuit breaker combined in a single unit."
+   "text": "قاطع الدائرة (Circuit breaker, ATA 24) والمصهر (Fuse, ATA 24) يحميان السلك قبل الجهاز: إن مر تيار أكبر مما يتحمله السلك، بسبب قصر إلى الهيكل أو حمل زائد، فصلا الدائرة قبل أن يسخن العازل ويحترق. لذلك تُختار قيمة القاطع مع مقاس السلك وحمل الدائرة معاً، كما يشرح AC 43.13-1B. أمثلة من دليل المعلومات لنظام {{fact:elec.system}}: قاطع تسخين أنبوب بيتو {{fact:cb.pitot_heat_nav3}} في 172S بلوحة الشاشات و{{fact:cb.pitot_heat}} في النسخة الأقدم بالعدادات الدائرية، وقاطع القلابات {{fact:cb.flaps}}.\n\nالمصهر عنصر يذوب مرة واحدة ثم يُستبدل. والقاطع الحراري يفصل ويرتفع زره، ثم يمكن إعادته. والقاطع حر الفصل (Trip-free circuit breaker, ATA 24) يفصل داخلياً عند العطل حتى لو أمسك أحد زره مدفوعاً، فلا يمكن إجباره على حمل عطل. وفي بعض اللوحات التناظرية يجمع مفتاح الأضواء المفتاح والقاطع في قطعة واحدة.",
+   "text_en": "The circuit breaker (ATA 24) and the fuse protect the wire before the equipment: if more current flows than the wire can carry, because of a short to the airframe or an overload, they open the circuit before the insulation heats up and burns. That is why the breaker rating is chosen together with the wire size and the circuit load, as AC 43.13-1B explains. Examples from the Information Manual for the {{fact:elec.system}} system: the pitot heat circuit breaker is {{fact:cb.pitot_heat_nav3}} on the 172S with displays and {{fact:cb.pitot_heat}} on the older version with round gauges, and the flaps circuit breaker is {{fact:cb.flaps}}.\n\nA fuse is an element that melts once and is then replaced. A thermal circuit breaker trips and its button pops out, and it can then be reset. A trip-free circuit breaker opens internally on a fault even if someone holds its button pushed in, so it cannot be forced to carry a fault. On some analog panels, the light switches are switch-breakers: the switch and the circuit breaker combined in a single unit."
   },
   {
    "type": "motion",
@@ -207,6 +207,7 @@
  "facts_used": [
   "elec.system",
   "cb.pitot_heat",
+  "cb.pitot_heat_nav3",
   "cb.flaps"
  ],
  "parts": [
@@ -347,7 +348,7 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "قاطع تسخين أنبوب بيتو {{fact:cb.pitot_heat}} وقاطع القلابات {{fact:cb.flaps}} في نظام {{fact:elec.system}}.",
+   "claim_ar": "قاطع تسخين أنبوب بيتو {{fact:cb.pitot_heat_nav3}} بلوحة الشاشات و{{fact:cb.pitot_heat}} بالعدادات الدائرية، وقاطع القلابات {{fact:cb.flaps}} في نظام {{fact:elec.system}}.",
    "reason": "Values from IM 2004 (training only); breaker ratings may differ on current 172S NXi aircraft. Check the POH and wiring diagrams."
   },
   {

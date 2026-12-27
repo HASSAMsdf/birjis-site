@@ -1,0 +1,348 @@
+{
+  "id": "P213",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 213,
+  "title_ar": "المراحل الأربع للدوران المغزلي",
+  "title_en": "The four phases of a spin",
+  "acs": [
+    "VII.D"
+  ],
+  "level": "advanced",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يصف المراحل الأربع للدوران اللولبي وما يتغير بينها.",
+    "أن يشرح لماذا تكون الاستعادة المبكرة أرخص ارتفاعاً.",
+    "أن يرتب خطوات الاستعادة ويذكر ماذا تفعل كل خطوة.",
+    "أن يحدد من السرعة إن كان الدوران قد انتهى."
+  ],
+  "objectives_en": [
+    "Describe the four phases of a spin and what changes between them.",
+    "Explain why an early recovery costs less height.",
+    "Put the recovery steps in order and say what each one does.",
+    "Tell from the speed whether the spin is over."
+  ],
+  "summary_ar": "المراحل الأربع للدوران اللولبي من الدخول إلى الاستعادة، وماذا يستقر في كل مرحلة، ولماذا تأتي خطوات الخروج بهذا الترتيب نفسه في كتاب الطيران وفي إجراء الطوارئ للسيسنا 172S.",
+  "summary_en": "The four phases of a spin from entry to recovery, what settles in each of them, and why the steps out come in the same order in the flying handbook and in the emergency procedure of the Cessna 172S.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "الدوران اللولبي (Spin)، ويسمى أيضاً المغزلي، لا يبدأ كاملاً. له بداية قصيرة يسهل إيقافها، ثم حالة مستقرة يحافظ فيها على نفسه. من يعرف في أي مرحلة هو يعرف كم بقي له من الوقت، ولماذا لكل حركة في الاستعادة ترتيبها.\n\nعرفت في الدرس P017 أن الدوران يحتاج انهياراً وانعراجاً معاً، وعرفت خطوات الاستعادة باختصار. هنا ننزل السلم درجة درجة، ونسأل عند كل خطوة: ماذا تكسر؟",
+      "text_en": "A spin does not begin complete. It has a short beginning that is easy to stop, and then a settled state in which it keeps itself going. Whoever knows which phase he is in knows how much time is left, and why every movement of the recovery has its place in the order.\n\nLesson P017 showed that a spin needs a stall and yaw together, and gave the recovery steps in brief. Here we go down the ladder rung by rung, and at each step we ask: what does it break?"
+    },
+    {
+      "type": "text",
+      "heading": "السلم له أربع درجات",
+      "heading_en": "The ladder has four rungs",
+      "text": "الدخول (Entry): يجتمع الانهيار والانعراج، بقصد أو بغير قصد. ينهار أحد الجناحين انهياراً أعمق من الآخر فينزل، ويبدأ الأنف بالدوران نحوه.\n\nالبداية (Incipient): من أول الدوران حتى يستقر. قوى الهواء وقصور الكتلة لم تتوازن بعد، فتتغير الوضعية والسرعة من لحظة إلى أخرى. تأخذ في أغلب الطائرات من دورتين إلى أربع.\n\nالمتطورة (Developed): يثبت معدل الدوران والسرعة ومعدل النزول، ويصير المسار شبه عمودي. الدوران متوازن: يستمر وحده ما لم تتدخل.\n\nالاستعادة (Recovery): تكسر أوامرك هذا التوازن، فيتوقف الدوران وتنزل زاوية الهجوم (Angle of attack) تحت الحرجة. تأخذ من ربع دورة إلى عدة دورات، بحسب الطائرة ونوع الدوران.",
+      "text_en": "Entry: the stall and the yaw come together, on purpose or not. One wing is stalled more deeply than the other and drops, and the nose begins to turn toward it.\n\nIncipient: from the start of the rotation until it settles. The forces of the air and the inertia of the mass are not yet in balance, so attitude and speed change from moment to moment. In most airplanes it takes two to four turns.\n\nDeveloped: the rate of rotation, the speed and the rate of descent are steady, and the path is nearly vertical. The spin is in balance: it goes on by itself unless you act.\n\nRecovery: your controls break this balance, so the rotation stops and the angle of attack comes down below the critical one. It takes from a quarter of a turn to several turns, depending on the airplane and the kind of spin."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "spin_ladder",
+      "caption": "سلم الدوران: أربع مراحل وست خطوات",
+      "caption_en": "The spin ladder: four phases, six steps",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.135,
+          "text": "الدخول: الأنف مرتفع والمقود إلى الخلف، ثم دواسة يسرى مع الانهيار. الجناح الأحمر أعمق انهياراً، فينزل ويدور الأنف نحوه.",
+          "text_en": "Entry: nose high and wheel back, then left pedal together with the stall. The red wing is stalled more deeply, so it drops and the nose turns toward it."
+        },
+        {
+          "at": 0.15,
+          "show": 0.325,
+          "text": "البداية: ينحني المسار من الأمام إلى الأسفل، ويتسارع الدوران. لم يستقر شيء بعد، وهذا أفضل وقت للخروج.",
+          "text_en": "Incipient: the path bends from forward to downward and the rotation speeds up. Nothing has settled yet, and this is the best time to get out."
+        },
+        {
+          "at": 0.34,
+          "show": 0.48,
+          "text": "المتطورة: دورات متشابهة ومسار شبه عمودي. الدوران متوازن ويستمر وحده.",
+          "text_en": "Developed: one turn is like the next and the path is nearly vertical. The spin is in balance and goes on by itself."
+        },
+        {
+          "at": 0.5,
+          "show": 0.575,
+          "text": "نبطئ الصورة. الخطوة الأولى الخانق إلى الخمول، والثانية الجنيحات في الوسط. ما زال الدوران مستمراً.",
+          "text_en": "We slow the picture down. Step one is throttle to idle, step two is ailerons neutral. The rotation still goes on."
+        },
+        {
+          "at": 0.585,
+          "show": 0.74,
+          "text": "الثالثة دواسة يمنى كاملة، والرابعة فوراً المقود إلى الأمام. ثبّتهما: يبطئ الدوران ثم يتوقف.",
+          "text_en": "Step three is full right pedal, and step four, at once, wheel forward. Hold both: the rotation slows and then stops."
+        },
+        {
+          "at": 0.76,
+          "show": 0.845,
+          "text": "الخامسة: توقف الدوران، فتعود الدواسات إلى الوسط. الأنف منخفض والسرعة تزداد الآن.",
+          "text_en": "Step five: the rotation has stopped, so the pedals return to neutral. The nose is low and now the speed grows."
+        },
+        {
+          "at": 0.86,
+          "text": "السادسة: سحب لطيف يعيد الطائرة إلى الطيران المستوي، ثم القدرة المناسبة.",
+          "text_en": "Step six: a gentle pull brings the airplane back to level flight, and then the power that suits it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "لماذا لا تنتظر؟",
+      "heading_en": "Why not wait?",
+      "text": "كل درجة تكلفك ارتفاعاً. يذكر كتاب FAA أن الدورة الأولى تأخذ نحو {{fact:afh.spin_first_turn_alt}}، وكل دورة بعدها نحو نصف ذلك. ويطلب أن تبدأ الاستعادة قبل أن تكتمل دورة واحدة.\n\nوفي مرحلة البداية لم يستقر شيء بعد، فتوقفها أوامرك أسرع. لهذا ترى أن الدوران قرب الأرض لا علاج له عملياً: ارتفاع دائرة المطار لا يكفي لدورة واحدة وخروج بعدها. الوقاية هناك هي الدرس كله (راجع الدرس P210).",
+      "text_en": "Every rung costs you height. The FAA handbook says that the first turn takes about {{fact:afh.spin_first_turn_alt}}, and each turn after it about half of that. It asks you to begin the recovery before one full turn is complete.\n\nIn the incipient phase nothing has settled yet, so your controls stop it sooner. That is why a spin near the ground has practically no cure: the height of the traffic pattern is not enough for one turn and the pull-out after it. There, prevention is the whole lesson (see lesson P210)."
+    },
+    {
+      "type": "steps",
+      "title": "خطوات الاستعادة بترتيبها",
+      "title_en": "The recovery steps in their order",
+      "items": [
+        "الخانق إلى الخمول. القدرة تسرّع الدوران وقد تجعله أكثر استواءً.",
+        "الجنيحات في الوسط. إمالتها مع الدوران قد تسرّعه، وعكسه قد تجعله مستوياً وتؤخر الخروج.",
+        "دواسة كاملة عكس الدوران، بحركة سريعة حازمة، وثبّتها. هي أهم أداة هنا، لأنها توقف الانعراج.",
+        "المقود إلى الأمام بحزم وباستقامة، فور وصول الدواسة إلى آخرها. لا تنتظر توقف الدوران. هذه الحركة تنهي الانهيار.",
+        "ثبّت الاثنين حتى يتوقف الدوران، ثم أعد الدواسات إلى الوسط.",
+        "اسحب بلطف لتعود إلى الطيران المستوي، واضبط القدرة كما يناسب."
+      ],
+      "items_en": [
+        "Throttle to idle. Power speeds up the rotation and can make the spin flatter.",
+        "Ailerons neutral. Held with the spin they may speed it up; held against it they may flatten it and delay the recovery.",
+        "Full rudder against the rotation, with a quick, firm movement, and hold it. It is the most important control here, because it stops the yaw.",
+        "Wheel forward, firmly and straight, as soon as the pedal reaches its stop. Do not wait for the rotation to stop. This movement ends the stall.",
+        "Hold both until the rotation stops, then return the pedals to neutral.",
+        "Pull gently to return to level flight, and adjust the power as appropriate."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "هل يطابق هذا السيسنا 172S؟",
+      "heading_en": "Does this match the Cessna 172S?",
+      "text": "نعم، الترتيب نفسه في قسم الطوارئ من كتاب معلومات 172S. ويضيف أمرين: قد تحتاج دفع المقود إلى آخره إذا كان مركز الثقل خلفياً، وإرخاء الأوامر قبل توقف الدوران قد يطيل الاستعادة. ويبقى إجراء دليل طائرتك أنت هو المقدَّم دائماً على أي كتاب عام.\n\nوإذا لم تعرف جهة الدوران فانظر إلى مؤشر معدل الانعطاف فوق بوصلة مؤشر الوضع الأفقي (HSI)، واضغط الدواسة المعاكسة له. لا تسأل الكرة: حركتها تتبع مكان الجهاز في الطائرة لا جهة الدوران.",
+      "text_en": "Yes: the emergency section of the 172S information manual has the same order. It adds two things: you may need to push the wheel all the way if the center of gravity is aft, and releasing the controls before the rotation stops may lengthen the recovery. The procedure in your own airplane's handbook always comes before any general book.\n\nIf you do not know the direction of rotation, look at the turn rate indicator above the compass of the horizontal situation indicator (HSI), and press the pedal opposite to it. Do not ask the ball: it follows the place of the instrument in the airplane, not the direction of the spin."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر الوضع الأفقي وفوقه مؤشر معدل الانعطاف، والخانق، والمقود، وشريط السرعة",
+      "label_en": "Show in the cockpit: the horizontal situation indicator with the turn rate indicator above it, the throttle, the control wheel and the airspeed tape",
+      "panel": "nxi",
+      "hotspots": [
+        "hsi",
+        "throttle",
+        "control_wheel",
+        "airspeed_tape"
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: دفة الاتجاه التي توقف الانعراج، ودفة الارتفاع التي تنهي الانهيار، والجنيحات التي تبقى في الوسط",
+      "label_en": "Show on the airplane: the rudder that stops the yaw, the elevator that ends the stall, and the ailerons that stay neutral",
+      "parts": [
+        "rudder",
+        "elevator",
+        "aileron",
+        "rudder_pedals"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "كيف تعرف أنه انتهى؟",
+      "heading_en": "How do you know it is over?",
+      "text": "انظر إلى السرعة. في الدوران اللولبي تبقى قليلة وشبه ثابتة، لأن الجناح منهار. فإذا بدأت تزداد فأنت لم تعد في دوران لولبي. قد تكون خرجت منه، وقد تكون انتقلت إلى نزول حلزوني (Spiral dive)، وله علاج آخر في الدرس P214. وهذا مألوف في 172S: إذا طال الدوران دورتين أو ثلاثاً مال إلى أن يصير حلزوناً من نفسه، فتزداد السرعة ويزداد الحمل.\n\nوفي الخطوة الأخيرة فخ معروف: الأنف منخفض جداً والسرعة تقفز، فيسحب الطيار بقوة. السحب الزائد قد يعيد الانهيار، وقد يبدأ دوراناً جديداً (راجع الدرس P212). والسحب الضعيف جداً يترك السرعة تقترب من حدها. وإذا كانت القلابات نازلة فارفعها في أول فرصة بعد الدخول.",
+      "text_en": "Look at the speed. In a spin it stays low and nearly constant, because the wing is stalled. If it begins to grow, you are no longer in a spin. You may have come out of it, or you may have passed into a spiral dive, which has another cure in lesson P214. This is familiar in the 172S: when a spin lasts two or three turns, it tends to change into a spiral by itself, and speed and load grow.\n\nThe last step hides a well-known trap: the nose is very low and the speed jumps up, so the pilot pulls hard. Too much pull can bring the stall back and even start a new spin (see lesson P212). Too little lets the speed run toward its limit. If the flaps are down, raise them as soon as practicable after the entry."
+    },
+    {
+      "type": "check",
+      "q_ar": "ضغط زميلك الدواسة المعاكسة كاملة، ثم انتظر حتى يتوقف الدوران ليدفع المقود. ما الخطأ؟",
+      "q_en": "Your friend pressed full opposite rudder and then waited for the rotation to stop before pushing the wheel. What is wrong?",
+      "a_ar": "الدواسة وحدها تعمل ضد الانعراج، لكن الجناح ما زال منهاراً، والانتظار يأكل الارتفاع. المقود يتحرك إلى الأمام فور وصول الدواسة إلى آخرها، ويبقى الاثنان حتى يتوقف الدوران.",
+      "a_en": "The pedal alone acts against the yaw, but the wing is still stalled, and waiting eats height. The wheel moves forward as soon as the pedal reaches its stop, and both are held until the rotation stops."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "هذا درس فهم فقط",
+      "title_en": "This lesson is for understanding only",
+      "text": "لا تدخل دوراناً لولبياً بناءً على هذا الدرس. لا يُعرض إلا مع مدرب مؤهل، وفي طائرة يسمح دليلها بذلك وبالحمولة التي يسمح بها. وللارتفاع رقمان: كتاب FAA يطلب أن تكتمل الاستعادة عند {{fact:afh.spin_recovery_min_agl}} أو أعلى، وكتاب معلومات 172S يوصي بأكثر من ذلك بكثير: {{fact:spin.recovery_rec_agl}} أو أعلى. راجع قسم الحدود في دليل طائرتك مع مدربك.",
+      "text_en": "Do not enter a spin on the basis of this lesson. It is shown only with a qualified instructor, in an airplane whose handbook allows it, loaded as that handbook allows. There are two numbers for the height: the FAA handbook asks for a recovery that is complete at {{fact:afh.spin_recovery_min_agl}} or higher, and the 172S information manual recommends much more: {{fact:spin.recovery_rec_agl}} or higher. Go through the limitations section of your airplane's handbook with your instructor."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "محاولة رفع الجناح النازل بالجنيحات. ضغط الدواسة ببطء أو نصف ضغطة. إرخاء الأوامر قبل توقف الدوران. نسيان الدواسة مضغوطة بعد توقفه، فينعرج الأنف إلى الجهة الأخرى. سحب عنيف في النهاية.\n\nالخلاصة: الدخول يجمع الانهيار والانعراج، والبداية تبحث عن توازن، والمتطورة وجدته، والاستعادة تكسره. ترتيبها: خانق، جنيحات، دواسة، مقود، ثم دواسة إلى الوسط، ثم سحب لطيف. وأرخص درجة للخروج هي الأولى.",
+      "text_en": "Trying to lift the dropping wing with the ailerons. Pressing the pedal slowly or only halfway. Releasing the controls before the rotation stops. Leaving the pedal pressed after it has stopped, so that the nose yaws the other way. A violent pull at the end.\n\nIn summary: the entry brings the stall and the yaw together, the incipient phase looks for a balance, the developed phase has found it, and the recovery breaks it. The order is: throttle, ailerons, rudder, wheel, then rudder neutral, then a gentle pull. The cheapest rung to get off is the first."
+    }
+  ],
+  "key_terms": [
+    "spin",
+    "autorotation",
+    "stall",
+    "critical_angle_of_attack",
+    "angle_of_attack",
+    "yaw",
+    "rudder",
+    "aileron",
+    "elevator",
+    "spiral_dive",
+    "secondary_stall",
+    "center_of_gravity"
+  ],
+  "facts_used": [
+    "afh.spin_first_turn_alt",
+    "afh.spin_recovery_min_agl",
+    "spin.recovery_rec_agl"
+  ],
+  "parts": [
+    "rudder",
+    "elevator",
+    "aileron",
+    "rudder_pedals",
+    "control_wheel",
+    "throttle_control"
+  ],
+  "cockpit": [
+    "hsi",
+    "throttle",
+    "control_wheel",
+    "airspeed_tape"
+  ],
+  "quiz": [
+    {
+      "q_ar": "ما الذي يميز المرحلة المتطورة؟",
+      "q_en": "What marks the developed phase?",
+      "choices_ar": [
+        "السرعة تزداد باستمرار",
+        "معدل الدوران والسرعة ومعدل النزول ثابتة تقريباً",
+        "الجناحان يعملان بلا انهيار",
+        "الطائرة تصعد"
+      ],
+      "choices_en": [
+        "The speed grows all the time",
+        "The rate of rotation, the speed and the rate of descent are nearly steady",
+        "The wings work without a stall",
+        "The airplane climbs"
+      ],
+      "answer": 1,
+      "explain_ar": "القوى متوازنة، فيستمر الدوران وحده حتى تكسر توازنه.",
+      "explain_en": "The forces are in balance, so the spin goes on by itself until you break the balance."
+    },
+    {
+      "q_ar": "ما أول خطوتين في الاستعادة؟",
+      "q_en": "What are the first two steps of the recovery?",
+      "choices_ar": [
+        "المقود إلى الخلف، ثم القدرة كاملة",
+        "الدواسة، ثم القلابات",
+        "سحب المقود، ثم الجنيحات عكس الدوران",
+        "الخانق إلى الخمول، ثم الجنيحات في الوسط"
+      ],
+      "choices_en": [
+        "Wheel back, then full power",
+        "Rudder, then flaps",
+        "Pull the wheel, then ailerons against the spin",
+        "Throttle to idle, then ailerons neutral"
+      ],
+      "answer": 3,
+      "explain_ar": "تزيل أولاً ما يزيد الدوران سوءاً، ثم توقفه بالدواسة والمقود.",
+      "explain_en": "First you remove what makes the spin worse, then you stop it with rudder and wheel."
+    },
+    {
+      "q_ar": "متى تدفع المقود إلى الأمام؟",
+      "q_en": "When do you push the wheel forward?",
+      "choices_ar": [
+        "فور وصول الدواسة المعاكسة إلى آخرها",
+        "بعد أن يتوقف الدوران تماماً",
+        "قبل إغلاق الخانق",
+        "لا يُدفع أبداً"
+      ],
+      "choices_en": [
+        "As soon as the opposite rudder reaches its stop",
+        "After the rotation has stopped completely",
+        "Before closing the throttle",
+        "It is never pushed"
+      ],
+      "answer": 0,
+      "explain_ar": "لا تنتظر توقف الدوران. الدواسة توقف الانعراج، والمقود ينهي الانهيار.",
+      "explain_en": "Do not wait for the rotation to stop. The rudder stops the yaw, and the wheel ends the stall."
+    },
+    {
+      "q_ar": "كيف تعرف جهة الدوران في 172S إذا اختلطت عليك؟",
+      "q_en": "How do you find the direction of the spin in the 172S if you are confused?",
+      "choices_ar": [
+        "من الكرة",
+        "من صوت المحرك",
+        "من مؤشر معدل الانعطاف فوق HSI",
+        "من مؤشر الوقود"
+      ],
+      "choices_en": [
+        "From the ball",
+        "From the engine sound",
+        "From the turn rate indicator above the HSI",
+        "From the fuel indicator"
+      ],
+      "answer": 2,
+      "explain_ar": "المؤشر يتبع دوران الطائرة نفسه، أما الكرة فتتبع مكان جهازها.",
+      "explain_en": "The indicator follows the rotation of the airplane itself, while the ball follows the place of its instrument."
+    },
+    {
+      "q_ar": "توقف الدوران، والدواسة ما زالت مضغوطة إلى آخرها والسرعة تزداد. ماذا يحدث؟",
+      "q_en": "The rotation has stopped, the pedal is still fully pressed, and the speed is growing. What happens?",
+      "choices_ar": [
+        "لا شيء",
+        "ينعرج الأنف وتنزلق الطائرة جانباً",
+        "تنزل القلابات وحدها",
+        "يتوقف المحرك دائماً"
+      ],
+      "choices_en": [
+        "Nothing",
+        "The nose yaws and the airplane slips sideways",
+        "The flaps come down by themselves",
+        "The engine always stops"
+      ],
+      "answer": 1,
+      "explain_ar": "لذلك تعيد الدواسات إلى الوسط بمجرد توقف الدوران.",
+      "explain_en": "That is why you return the pedals to neutral as soon as the rotation stops."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Spin Awareness and Spin Procedures, pp. 5-22 to 5-24, Figures 5-15 and 5-16"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Recovery Phase, pp. 5-24 and 5-25, Figure 5-17; Common Errors, p. 5-26"
+    },
+    {
+      "id": "AFH",
+      "loc": "Glossary, Spin, p. G-14, the descending wing is the more stalled one"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 3, Spins, p. 3-30; Section 4, Spins, pp. 4-40 and 4-41"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VII, Task D, Spin Awareness, p. 45"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "ارتفاع الدورة الأولى من الدوران اللولبي رقم تقريبي عام.",
+      "reason": "رقم كتاب AFH (ص 5-23) للطائرات عامة، ودليل 172S يذكر رقماً قريباً لدورة واحدة مع الاستعادة. ينتظر المراجعة البشرية."
+    },
+    {
+      "claim_ar": "ارتفاع اكتمال الاستعادة: {{fact:afh.spin_recovery_min_agl}} في كتاب FAA، و{{fact:spin.recovery_rec_agl}} في كتاب معلومات 172S.",
+      "reason": "رقمان جديدان: AFH ص 5-23، وNAV3-IM ص 4-40. الأول حد أدنى عام، والثاني توصية الصانع لهذه الطائرة. ينتظران المراجعة البشرية."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

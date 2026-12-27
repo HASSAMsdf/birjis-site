@@ -1,0 +1,16 @@
+[
+ {
+  "id": "runway_width_illusion",
+  "en": "Runway width illusion",
+  "ar": "خدعة عرض المدرج",
+  "status": "needs_review",
+  "note": "مدرج أضيق أو أعرض من المعتاد يغير إحساس الطيار بارتفاعه (PHAK 17-10)."
+ },
+ {
+  "id": "runway_slope_illusion",
+  "en": "Runway slope illusion",
+  "ar": "خدعة ميل المدرج",
+  "status": "needs_review",
+  "note": "مدرج أو أرض صاعدة أو نازلة تغير إحساس الطيار بارتفاعه (PHAK 17-10)."
+ }
+]

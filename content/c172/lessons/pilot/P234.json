@@ -1,0 +1,311 @@
+{
+ "id": "P234",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 234,
+ "title_ar": "أنواع الضباب",
+ "title_en": "Types of fog",
+ "acs": [
+  "I.C"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح الطريقين الوحيدين إلى الضباب: حرارة تنزل إلى نقطة الندى، أو نقطة ندى تصعد إلى الحرارة.",
+  "أن يصف كيف يتكون كل نوع من الأنواع الخمسة، وأين.",
+  "أن يتوقع أي نوع يزول مع الشمس وأي نوع قد يبقى أياماً.",
+  "أن يقرر: ينتظر، أو يغيّر الوجهة، أو يلغي."
+ ],
+ "objectives_en": [
+  "To explain the only two ways to fog: a temperature that falls to the dew point, or a dew point that rises to the temperature.",
+  "To describe how each of the five types forms, and where.",
+  "To expect which type goes with the sun and which may stay for days.",
+  "To decide whether to wait, change the destination, or cancel."
+ ],
+ "summary_ar": "الضباب غيمة على الأرض، ولا يتكون إلا حين تلتقي الحرارة بنقطة الندى. في ثلاثة أنواع تنزل الحرارة، وفي نوعين تصعد نقطة الندى. نرى كل نوع في مكانه، ونتعلم أيها ينتظره طيار 172S ساعة وأيها يلغي الرحلة.",
+ "summary_en": "Fog is a cloud on the ground, and it forms only when the temperature and the dew point meet. In three types the temperature falls, and in two the dew point rises. We see each type in its own place, and learn which one a 172S pilot waits out and which one cancels the flight.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "صباح هادئ، والمطار تحت طبقة بيضاء. طائرتك 172S جاهزة، والسؤال: هل تنتظر أم تلغي؟ لا يجيبك تقرير الرؤية وحده. الجواب في نوع الضباب: نوع تأكله الشمس قبل الظهر، ونوع قد يبقى أياماً.\n\nالدرس P047 ذكر الأنواع بسطر لكل واحد، والدرس P145 شرح نقطة الندى (Dew point). هنا ندخل إلى كل نوع ونسأل سؤالاً واحداً: كيف وصل هذا الهواء إلى نقطة نداه؟",
+   "text_en": "A quiet morning, and the airport lies under a white layer. Your 172S is ready, and the question is whether to wait or to cancel. The visibility report alone does not answer you. The answer is in the type of fog: one type is eaten by the sun before noon, and another may stay for days.\n\nLesson P047 gave each type one line, and lesson P145 explained the dew point. Here we enter each type and ask one question: how did this air come to its dew point?"
+  },
+  {
+   "type": "text",
+   "heading": "طريقان فقط",
+   "heading_en": "Only two ways",
+   "text": "الضباب قطرات ماء معلقة قاعدتها على الأرض، تنزل معها الرؤية تحت {{fact:awh.fog_limit}}. يتكون حين تتساوى حرارة الهواء ونقطة نداه أو تكادان. ونادراً ما يتكون إذا زاد الفرق بينهما على {{fact:awh.fog_spread}}.\n\nولكي يلتقي الرقمان لا بد أن يتحرك أحدهما. إما أن يبرد الهواء فتنزل حرارته إلى نقطة الندى. وإما أن يدخل فيه بخار ماء جديد فتصعد نقطة الندى إلى الحرارة. كل أنواع الضباب من أحد هذين الطريقين.",
+   "text_en": "Fog is water drops hanging in the air with their base on the ground, and with it the visibility falls below {{fact:awh.fog_limit}}. It forms when the temperature of the air and its dew point are equal or nearly equal. It seldom forms if the difference between them is more than {{fact:awh.fog_spread}}.\n\nFor the two numbers to meet, one of them must move. Either the air cools and its temperature falls to the dew point. Or new water vapor enters it and the dew point rises to the temperature. Every type of fog comes by one of these two ways."
+  },
+  {
+   "type": "text",
+   "heading": "الضباب الإشعاعي: الأرض تبرد في مكانها",
+   "heading_en": "Radiation fog: the ground cools where it is",
+   "text": "ليلة صافية وريح خفيفة، وهواء رطب قرب الأرض. تفقد الأرض حرارتها إلى السماء، فتبرّد الهواء الملامس لها حتى نقطة نداه. هذا هو الضباب الإشعاعي (Radiation fog). يحدث فوق اليابسة فقط، لأن الماء لا يبرد في الليل إلا قليلاً. وينتظره الطيار خصوصاً بعد مطر تلته ليلة صافية، وفي المنخفضات حيث يتجمع الهواء البارد.\n\nريح حتى {{fact:awh.fog_rad_wind}} تزيده سمكاً، والأقوى تبدده أو ترفعه غيوماً منخفضة. وهو قليل السمك، ويزول عادة قبل الظهر إذا لم تأت غيوم فوقه تحجب الشمس.",
+   "text_en": "A clear night, a light wind, and moist air near the ground. The ground loses its heat to the sky and cools the air that touches it down to its dew point. This is radiation fog. It happens over land only, because water cools very little at night. The pilot expects it above all after rain followed by a clear night, and in low places where cold air collects.\n\nWind up to {{fact:awh.fog_rad_wind}} makes it deeper, and a stronger wind breaks it up or lifts it into low cloud. It is shallow, and it usually goes before noon if no clouds move in above it to hide the sun."
+  },
+  {
+   "type": "text",
+   "heading": "ضباب الانتقال: الهواء يسافر إلى سطح بارد",
+   "heading_en": "Advection fog: the air travels to a cold surface",
+   "text": "هنا لا تبرد الأرض، بل يتحرك الهواء. هواء رطب يمر فوق سطح أبرد منه، ماء بحر بارد أو أرض باردة، فيبرد من أسفله إلى نقطة نداه. هذا هو ضباب الانتقال (Advection fog). يكثر على السواحل: يتكون فوق الماء البارد ثم تحمله الريح إلى الداخل.\n\nيحتاج إلى ريح، ويزداد سمكاً معها حتى نحو {{fact:awh.fog_adv_wind}}. وقد يصل بسرعة في أي ساعة، ليلاً أو نهاراً. وهو أوسع من الإشعاعي وأطول بقاء، والشمس وحدها قد لا تكفي لإزالته.",
+   "text_en": "Here the ground does not cool; the air moves. Moist air passes over a surface colder than itself, cold sea water or cold ground, and cools from below to its dew point. This is advection fog. It is common on coasts: it forms over the cold water, and then the wind carries it inland.\n\nIt needs wind, and it grows deeper with it up to about {{fact:awh.fog_adv_wind}}. It may arrive quickly at any hour, night or day. It is wider than radiation fog and stays longer, and the sun alone may not be enough to remove it."
+  },
+  {
+   "type": "text",
+   "heading": "ضباب المنحدرات: الهواء يصعد فيبرد",
+   "heading_en": "Upslope fog: the air climbs and cools",
+   "text": "ريح تدفع هواء رطباً مستقراً على أرض ترتفع. وكل هواء يصعد يتمدد ويبرد. فإذا بلغ نقطة نداه وهو على السفح، تكوّن ضباب المنحدرات (Upslope fog). لا يحتاج إلى ليل ولا إلى سماء صافية، فقد يتكون تحت الغيوم. وهو كثيف غالباً، ويمتد إلى ارتفاعات عالية، ويبقى ما بقيت الريح تصعد بالهواء.",
+   "text_en": "A wind pushes moist, stable air over rising ground. All air that rises expands and cools. If it reaches its dew point on the slope, upslope fog forms. It needs neither night nor a clear sky; it can form under clouds. It is often dense, it reaches high up, and it stays as long as the wind keeps taking the air up."
+  },
+  {
+   "type": "text",
+   "heading": "نوعان بالماء لا بالبرد: الجبهي والبخار",
+   "heading_en": "Two types by water, not by cold: frontal and steam",
+   "text": "الضباب الجبهي (Frontal fog): قرب الجبهة الدافئة خصوصاً، يسقط المطر من الهواء الدافئ عبر هواء بارد تحته. يتبخر بعض المطر في البارد، فتصعد نقطة نداه حتى تلتقي بالحرارة. فيمتد البياض من الأرض إلى الغيوم، وقد يغطي مساحة واسعة ويطول.\n\nضباب البخار (Steam fog): هواء شديد البرودة يمر فوق ماء أدفأ منه، كبحيرة في صباح خريفي. يتبخر الماء إليه فيشبعه، ثم يتكاثف فوراً ويصعد خيوطاً كبخار القدر. وهو قليل السمك غالباً، لكن الهواء فيه غير مستقر، فقد يصحبه اضطراب وتجمد. ابتعد عنه ولو بدا رقيقاً.",
+   "text_en": "Frontal fog: above all near a warm front, rain falls from the warm air through cold air below it. Some of the rain evaporates in the cold air, and its dew point rises until it meets the temperature. The white then reaches from the ground up to the clouds, and it may cover a wide area and last long.\n\nSteam fog: very cold air passes over water warmer than itself, such as a lake on an autumn morning. Water evaporates into it and saturates it, then condenses at once and rises in threads like steam from a pot. It is often shallow, but the air in it is unstable, so turbulence and icing may come with it. Keep away from it even if it looks thin."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "fog_two_ways",
+   "caption": "خمسة أماكن وخمسة أنواع. تحت كل مكان خطان: حرارة الهواء ونقطة نداه. حيث يلتقي الخطان يظهر الضباب.",
+   "caption_en": "Five places and five types. Under each place there are two lines: the temperature of the air and its dew point. Where the lines meet, fog appears.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "الإشعاعي: ليلة صافية، والأرض تفقد حرارتها إلى السماء. يبرد الهواء الملامس لها حتى نقطة الندى، فيتكوّن الضباب قربها.",
+     "text_en": "Radiation: a clear night, and the ground loses its heat to the sky. The air that touches it cools to the dew point, and fog forms near the ground."
+    },
+    {
+     "at": 0.18,
+     "show": 0.335,
+     "text": "الانتقال: ريح تحمل هواء رطباً فوق ماء بارد. يبرد من أسفله حتى نقطة الندى، ثم يصل الضباب إلى اليابسة.",
+     "text_en": "Advection: a wind carries moist air over cold water. It cools from below to the dew point, and then the fog reaches the land."
+    },
+    {
+     "at": 0.35,
+     "show": 0.505,
+     "text": "المنحدرات: ريح تدفع الهواء على أرض ترتفع. الهواء الصاعد يبرد، وفي أعلى السفح يلتقي الخطان.",
+     "text_en": "Upslope: a wind pushes the air over rising ground. The rising air cools, and high on the slope the two lines meet."
+    },
+    {
+     "at": 0.52,
+     "show": 0.675,
+     "text": "الجبهي: مطر الهواء الدافئ يتبخر في الهواء البارد تحته ويملؤه بخاراً، فتصعد نقطة الندى حتى تلتقي بالحرارة.",
+     "text_en": "Frontal: rain from the warm air evaporates in the cold air below and fills it with vapor, so the dew point rises until it meets the temperature."
+    },
+    {
+     "at": 0.69,
+     "show": 0.845,
+     "text": "البخار: هواء شديد البرودة فوق ماء أدفأ منه. يتبخر الماء إليه، فتصعد نقطة الندى، ويرتفع الضباب خيوطاً.",
+     "text_en": "Steam: very cold air over warmer water. Water evaporates into it, the dew point rises, and the fog goes up in threads."
+    },
+    {
+     "at": 0.86,
+     "show": 0.985,
+     "text": "ثلاثة أنواع تنزل فيها الحرارة، ونوعان تصعد فيهما نقطة الندى. والنتيجة واحدة: طائرتك تنتظر على الأرض.",
+     "text_en": "In three types the temperature falls, and in two the dew point rises. The result is the same: your airplane waits on the ground."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اسأل قبل أن تنتظر",
+   "title_en": "Ask before you wait",
+   "items": [
+    "كم الفرق بين الحرارة ونقطة الندى في آخر تقريرين؟ وأي الرقمين يتحرك؟",
+    "سماء صافية وليلة هادئة على اليابسة؟ إشعاعي غالباً: انتظر الشمس، وراقب ألا تأتي غيوم فوقه.",
+    "ريح من البحر أو صاعدة على سفح؟ لا تعتمد على الظهر. يبقى غالباً ما بقيت هذه الريح.",
+    "مطر وجبهة؟ ألغِ أو غيّر الموعد: المساحة واسعة، والمطار البديل قد يكون تحت الضباب نفسه.",
+    "في الجو، إن رأيت البياض يغطي وجهتك فاستدر إلى مطار صافٍ وعندك وقود يكفي. لا تنتظر فوقه أملاً."
+   ],
+   "items_en": [
+    "How large is the difference between temperature and dew point in the last two reports? And which of the two is moving?",
+    "Clear sky and a calm night over land? Most likely radiation fog: wait for the sun, and watch that no clouds move in above it.",
+    "A wind from the sea or up a slope? Do not count on noon. It usually stays as long as this wind stays.",
+    "Rain and a front? Cancel or change the time: the area is wide, and the alternate airport may be under the same fog.",
+    "In the air, if you see the white cover your destination, turn to a clear airport while you have enough fuel. Do not wait above it in hope."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "من فوق ترى المدرج، ومن المسار قد لا تراه",
+   "title_en": "From above you see the runway; from the path you may not",
+   "text": "الضباب القليل السمك يخدع. تنظر من فوق عمودياً عبر طبقة رقيقة فترى المدرج. وعلى الاقتراب تنظر مائلاً عبر الطبقة كلها، فيختفي قرب الأرض تماماً. الدرس P144 يشرح هذه الرؤية المائلة. لا تنزل في الضباب بطيران بصري (VFR) مهما بدا رقيقاً.",
+   "text_en": "Shallow fog deceives. You look straight down through a thin layer and see the runway. On the approach you look at a slant through the whole layer, and it disappears just when you are near the ground. Lesson P144 explains this slant visibility. Do not descend into fog under VFR, however thin it looks."
+  },
+  {
+   "type": "check",
+   "q_ar": "الحرارة ثابتة منذ ساعات، والمطر يسقط من غيوم جبهة دافئة، ونقطة الندى تصعد في كل تقرير. ماذا تتوقع؟",
+   "q_en": "The temperature has been steady for hours, rain is falling from the clouds of a warm front, and the dew point is higher in every report. What do you expect?",
+   "a_ar": "ضباباً جبهياً. المطر يتبخر في الهواء البارد فيرفع نقطة نداه إلى الحرارة. قد يغطي مساحة واسعة ويطول، فاختر بديلاً بعيداً عن الجبهة أو ألغِ.",
+   "a_en": "Frontal fog. The rain evaporates in the cold air and raises its dew point to the temperature. It may cover a wide area and last long, so choose an alternate far from the front, or cancel."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تنتظر الظهر مع كل ضباب، وهو وعد يخص الإشعاعي وحده. وأن تظن أن الريح تزيل الضباب دائماً، مع أن ضباب الانتقال والمنحدرات يعيش منها. وأن تراقب الحرارة وتنسى نقطة الندى. وأن تختار بديلاً في الوادي نفسه أو على الساحل نفسه.",
+   "text_en": "To wait for noon with every fog, when that promise belongs to radiation fog alone. To think that wind always removes fog, when advection fog and upslope fog live on it. To watch the temperature and forget the dew point. To choose an alternate in the same valley or on the same coast."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "يلتقي الرقمان فيولد الضباب. في الإشعاعي والانتقال والمنحدرات تنزل الحرارة. وفي الجبهي والبخار تصعد نقطة الندى. الأول ينتظر الشمس، والثاني والثالث ينتظران تغير الريح، والجبهي ينتظر ابتعاد الجبهة. اعرف النوع أولاً، ثم قرر.",
+   "text_en": "The two numbers meet, and fog is born. In radiation, advection and upslope fog the temperature falls. In frontal and steam fog the dew point rises. The first waits for the sun, the second and third for the wind to change, and frontal fog for the front to move away. Know the type first, then decide."
+  }
+ ],
+ "key_terms": [
+  "dew_point",
+  "temp_dewpoint_spread",
+  "radiation_fog",
+  "advection_fog",
+  "upslope_fog",
+  "frontal_fog",
+  "steam_fog",
+  "condensation",
+  "warm_front",
+  "stratus_cloud",
+  "alternate_airport"
+ ],
+ "facts_used": [
+  "awh.fog_limit",
+  "awh.fog_spread",
+  "awh.fog_rad_wind",
+  "awh.fog_adv_wind"
+ ],
+ "parts": [],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ليلة صافية بعد مطر، وريح خفيفة، والمطار في أرض منخفضة. أي ضباب تتوقع في الصباح؟",
+   "q_en": "A clear night after rain, a light wind, and an airport in low ground. Which fog do you expect in the morning?",
+   "choices_ar": [
+    "ضباب البخار",
+    "ضباب المنحدرات",
+    "الضباب الإشعاعي",
+    "الضباب الجبهي"
+   ],
+   "choices_en": [
+    "Steam fog",
+    "Upslope fog",
+    "Radiation fog",
+    "Frontal fog"
+   ],
+   "answer": 2,
+   "explain_ar": "السماء الصافية تترك الأرض تفقد حرارتها، والمطر ترك رطوبة، والهواء البارد يتجمع في المنخفض.",
+   "explain_en": "The clear sky lets the ground lose its heat, the rain left moisture, and the cold air collects in the low ground."
+  },
+  {
+   "q_ar": "في أي نوعين تصعد نقطة الندى إلى الحرارة؟",
+   "q_en": "In which two types does the dew point rise to the temperature?",
+   "choices_ar": [
+    "الجبهي والبخار",
+    "الإشعاعي والانتقال",
+    "المنحدرات والإشعاعي",
+    "الانتقال والمنحدرات"
+   ],
+   "choices_en": [
+    "Frontal and steam",
+    "Radiation and advection",
+    "Upslope and radiation",
+    "Advection and upslope"
+   ],
+   "answer": 0,
+   "explain_ar": "في الاثنين يدخل بخار ماء جديد إلى الهواء: من المطر في الجبهي، ومن سطح الماء في البخار.",
+   "explain_en": "In both, new water vapor enters the air: from the rain in frontal fog, and from the water surface in steam fog."
+  },
+  {
+   "q_ar": "لماذا قد لا تزيل الشمس ضباب الانتقال مثل الإشعاعي؟",
+   "q_en": "Why may the sun not remove advection fog as it does radiation fog?",
+   "choices_ar": [
+    "لأنه لا يحدث إلا في الليل",
+    "لأنه أعلى من الغيوم",
+    "لأنه بلا قطرات ماء",
+    "لأن الريح تأتي دائماً بهواء رطب جديد يبرد فوق السطح نفسه"
+   ],
+   "choices_en": [
+    "Because it happens only at night",
+    "Because it is higher than the clouds",
+    "Because it has no water drops",
+    "Because the wind keeps bringing new moist air that cools over the same surface"
+   ],
+   "answer": 3,
+   "explain_ar": "سببه حركة الهواء لا برودة الليل. لذلك يبقى ما بقيت الريح والسطح البارد.",
+   "explain_en": "Its cause is the movement of air, not the cold of the night. So it stays as long as the wind and the cold surface stay."
+  },
+  {
+   "q_ar": "ماذا يبرّد الهواء في ضباب المنحدرات؟",
+   "q_en": "What cools the air in upslope fog?",
+   "choices_ar": [
+    "مطر يتبخر فيه",
+    "صعوده على الأرض المائلة وتمدده",
+    "ماء بارد تحته",
+    "إشعاع الأرض ليلاً"
+   ],
+   "choices_en": [
+    "Rain that evaporates in it",
+    "Climbing the sloping ground and expanding",
+    "Cold water below it",
+    "Radiation from the ground at night"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء الصاعد يتمدد فيبرد حتى نقطة نداه، حتى لو كانت السماء غائمة.",
+   "explain_en": "Rising air expands and cools to its dew point, even if the sky is cloudy."
+  },
+  {
+   "q_ar": "حلّقت فوق المطار ورأيت المدرج بوضوح عبر ضباب رقيق. ما القرار السليم؟",
+   "q_en": "You flew over the airport and saw the runway clearly through thin fog. What is the sound decision?",
+   "choices_ar": [
+    "تهبط لأنك رأيته",
+    "تذهب إلى مطار صافٍ، فالرؤية المائلة على الاقتراب أسوأ بكثير",
+    "تنزل ببطء حتى تراه ثانية",
+    "تدور فوقه حتى ينفد الوقود"
+   ],
+   "choices_en": [
+    "Land, because you saw it",
+    "Go to a clear airport, because the slant visibility on the approach is much worse",
+    "Descend slowly until you see it again",
+    "Circle above it until the fuel runs out"
+   ],
+   "answer": 1,
+   "explain_ar": "من فوق تنظر عبر سمك الطبقة فقط. وعلى الاقتراب يمر نظرك مائلاً عبر مسافة أطول بكثير منها.",
+   "explain_en": "From above you look only through the depth of the layer. On the approach your eye goes at a slant through a much longer stretch of it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 18, Fog, p. 18-2; Radiation Fog, pp. 18-2 to 18-3; Advection Fog, pp. 18-4 to 18-6"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 18, Upslope Fog and Frontal Fog, p. 18-6; Steam Fog, p. 18-7"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Fog, p. 12-15; Methods by Which Air Reaches the Saturation Point, p. 12-14"
+  },
+  {
+   "id": "AIM",
+   "loc": "FIG 7-1-23, weather phenomena, p. 7-1-80"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نادراً ما يتكون الضباب إذا زاد الفرق على {{fact:awh.fog_spread}}، وريح الإشعاعي حتى {{fact:awh.fog_rad_wind}}، وريح الانتقال حتى {{fact:awh.fog_adv_wind}}",
+   "reason": "الأرقام مقروءة من صفحات AWH المذكورة في content/facts.d، وتنتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

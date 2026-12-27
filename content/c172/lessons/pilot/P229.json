@@ -1,0 +1,337 @@
+{
+ "id": "P229",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 229,
+ "title_ar": "قراءة رادار الطقس",
+ "title_en": "Reading weather radar",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح ما هو صدى الرادار ومن أين يأتي لونه.",
+  "أن يقرأ درجات الشدة الأربع، وأن يبدأ دائماً بمفتاح الألوان.",
+  "أن يعدّد ما لا يراه الرادار مع أنه موجود.",
+  "أن يقدّر عمر الصورة، وأن يستعملها للابتعاد المبكر فقط."
+ ],
+ "objectives_en": [
+  "To explain what a radar echo is and where its colour comes from.",
+  "To read the four steps of intensity, and always to begin with the key to the colours.",
+  "To list what the radar does not see although it is there.",
+  "To judge the age of the picture, and to use it only for keeping away early."
+ ],
+ "summary_ar": "صورة الرادار ليست صورة للسماء. هي خريطة لما رد الإشارة إلى الهوائي. نعرف من أين يأتي اللون، ثم نبحث عن الأهم: ما هو موجود في السماء وغائب عن الشاشة، ومن أي وقت هذه الصورة.",
+ "summary_en": "A radar picture is not a picture of the sky. It is a map of what sent the signal back to the antenna. We learn where the colour comes from, and then look for what matters most: what is present in the sky and missing from the screen, and from what time the picture dates.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تفتح صورة الرادار قبل الرحلة. الشاشة خالية من الألوان فوق مطار الوصول. هل الطقس جيد هناك؟ لا تعرف بعد. قد يكون المطار تحت ضباب كثيف، أو تحت مطر لا يصل إليه الشعاع.\n\nالدرس P035 يعرض طبقة الطقس على شاشة الطائرة. هنا نرجع خطوة إلى الوراء: كيف تُصنع هذه الألوان، ومتى تغيب مع أن الطقس موجود.",
+   "text_en": "You open the radar picture before the flight. The screen shows no colours over your destination. Is the weather good there? You do not know yet. The airport may lie under thick fog, or under rain that the beam does not reach.\n\nLesson P035 presents the weather layer on the aircraft's screen. Here we go one step back: how these colours are made, and when they are missing although the weather is there."
+  },
+  {
+   "type": "text",
+   "heading": "ما هو الصدى؟",
+   "heading_en": "What is an echo?",
+   "text": "هوائي الرادار يرسل نبضة راديو قصيرة، ثم يصغي. إن اصطدمت النبضة بقطرات مطر عاد جزء صغير منها. وقت العودة يعطي البعد، واتجاه الهوائي يعطي الجهة. وما يظهر على الشاشة من هذه الطاقة العائدة اسمه صدى الرادار (Radar echo).\n\nقوة العودة اسمها الانعكاسية (Reflectivity)، ووحدتها dBZ. وأهم ما يحددها حجم القطرة. قطرة قطرها ضعف قطر أخرى ترد مثل ما ترده أربع وستون من الصغيرة. لذلك يلمع المطر الغزير، وتكاد الغيمة لا تظهر، لأن قطراتها دقيقة جداً. والصدى الذي يبلغ {{fact:awh.echo_rain}} أو أكثر هو عادة مطر.",
+   "text_en": "The radar's antenna sends out a short pulse of radio and then listens. If the pulse strikes raindrops, a small part of it comes back. The time of the return gives the distance, and the direction of the antenna gives the bearing. What appears on the screen from this returning energy is called a radar echo.\n\nThe strength of the return is called reflectivity, and its unit is dBZ. What decides it most is the size of the drop. A drop with twice the diameter of another sends back as much as sixty-four of the smaller ones. That is why heavy rain shines, while a cloud hardly appears, because its droplets are tiny. An echo of {{fact:awh.echo_rain}} or more is usually rain."
+  },
+  {
+   "type": "steps",
+   "title": "من الرقم إلى الكلمة، وإلى اللون",
+   "title_en": "From the number to the word, and to the colour",
+   "items": [
+    "أقل من {{fact:awh.echo_light}}: خفيف (LIGHT).",
+    "من {{fact:awh.echo_light}} إلى {{fact:awh.echo_mod}}: متوسط (MODERATE).",
+    "فوق {{fact:awh.echo_mod}} وحتى {{fact:awh.echo_heavy}}: غزير (HEAVY).",
+    "فوق {{fact:awh.echo_heavy}}: بالغ الشدة (EXTREME).",
+    "هذه الكلمات الأربع يقولها المراقب الجوي في الولايات المتحدة. أما اللون فيختاره من يرسم الخريطة: غالباً من الأخضر إلى الأصفر ثم الأحمر. اقرأ مفتاح الألوان أولاً."
+   ],
+   "items_en": [
+    "Below {{fact:awh.echo_light}}: LIGHT.",
+    "From {{fact:awh.echo_light}} to {{fact:awh.echo_mod}}: MODERATE.",
+    "Above {{fact:awh.echo_mod}} and up to {{fact:awh.echo_heavy}}: HEAVY.",
+    "Above {{fact:awh.echo_heavy}}: EXTREME.",
+    "These four words are what an air traffic controller in the United States says. The colour, however, is chosen by whoever draws the map: usually from green to yellow and then red. Read the key to the colours first."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما لا يراه الرادار",
+   "heading_en": "What radar does not see",
+   "text": "غياب اللون يعني شيئاً واحداً: لم يعد صدى. والأسباب كثيرة:\n• الضباب والغيوم: قطراتها أصغر من أن ترد إشارة قوية. فالرادار لا يقول شيئاً عن السقف والرؤية.\n• البعيد المنخفض: الأرض تنحني تحت الشعاع، فيرتفع عنها كلما ابتعد. على بعد {{fact:awh.beam_range}} يكون أدنى شعاع قريباً من {{fact:awh.beam_height}}، ويمر المطر المنخفض تحته بلا أثر.\n• ما وراء الجبل: انحجاب شعاع الرادار (Radar beam blockage). التضاريس توقفه، فيبقى خلفها قطاع خالٍ دائماً في صورة ذلك الرادار. والصورة المجموعة من رادارات كثيرة تقلل هذا النقص.\n• ما فوق الهوائي مباشرة: هناك مخروط لا يمسحه الشعاع.\n• الاضطراب: الرادار يرى القطرات، لا الهزات. والهواء حول العاصفة قد يكون عنيفاً بلا لون.",
+   "text_en": "A missing colour means one thing: no echo came back. The reasons are many:\n• Fog and cloud: their droplets are too small to send back a strong signal. So radar says nothing about ceiling and visibility.\n• What is far and low: the Earth curves away beneath the beam, so the beam is higher above it the farther it goes. At {{fact:awh.beam_range}} the lowest beam is near {{fact:awh.beam_height}}, and low rain passes beneath it without a trace.\n• What lies behind a mountain: this is beam blockage. Terrain stops the beam, and a sector behind it always stays empty in the picture of that radar. A picture put together from many radars makes this gap smaller.\n• What is straight above the antenna: there is a cone there that the beam does not sweep.\n• Turbulence: radar sees drops, not bumps. The air around a storm may be violent and have no colour."
+  },
+  {
+   "type": "text",
+   "heading": "صدى ليس مطراً",
+   "heading_en": "An echo that is not rain",
+   "text": "والعكس يحدث أيضاً. أسراب الطيور والخفافيش والحشرات، والمباني القريبة من الرادار، وتوربينات الرياح: كلها قد ترد صدى. علامتها في الحركة: المطر ينتقل بانتظام من صورة إلى التي تليها، وهذه تبقى مكانها أو تظهر وتختفي بلا اتجاه. لذلك لا تكتفِ بصورة واحدة. شغّل التتابع.\n\nوانظر إلى حواف اللون. خلايا أو خطوط صغيرة ينتقل لونها بسرعة من الأخضر إلى الأحمر تعني هطولاً حملياً، أي عواصف. ومساحة واسعة لونها هادئ ومتقارب تعني مطراً طبقياً.",
+   "text_en": "The opposite happens too. Flocks of birds, bats and insects, buildings near the radar, and wind turbines may all send back an echo. Their sign is in the movement: rain travels steadily from one picture to the next, while these stay in place or appear and vanish without a direction. So do not stop at one picture. Play the sequence.\n\nLook also at the edges of the colour. Small cells or lines whose colour changes quickly from green to red mean convective precipitation, that is, storms. A wide area of calm and even colour means stratiform rain."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "radar_slice",
+   "caption": "في الأعلى مقطع من السماء، وتحته ما تعرضه الشاشة في المكان نفسه. ميل الشعاع وانحناؤه مكبّران كثيراً.",
+   "caption_en": "Above, a slice of the sky. Below it, what the screen shows at the same place. The tilt and the curve of the beam are greatly exaggerated.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "الرادار يرسل نبضات في شعاع ضيق. الشعاع يرتفع عن الأرض كلما ابتعد. والهواء الصافي لا يرد شيئاً.",
+     "text_en": "The radar sends pulses in a narrow beam. The beam is higher above the ground the farther it goes. Clear air sends nothing back."
+    },
+    {
+     "at": 0.15,
+     "show": 0.27,
+     "text": "تلمس النبضة قطرات المطر، فيعود جزء منها: هذا هو الصدى، فتُرسم بقعة على الشاشة.",
+     "text_en": "The pulse touches raindrops and a part of it returns: this is the echo, and a patch is drawn on the screen."
+    },
+    {
+     "at": 0.31,
+     "show": 0.44,
+     "text": "في العاصفة قطرات أكبر، والقطرة الكبيرة ترد أكثر بكثير. فيصبح اللون في الوسط أحمر.",
+     "text_en": "In the storm the drops are larger, and a large drop sends back far more. So the colour in the middle becomes red."
+    },
+    {
+     "at": 0.48,
+     "show": 0.6,
+     "text": "ضباب فوق مطار. قطراته دقيقة، والشعاع يمر فوقه. الشاشة خالية، مع أن الطيار لا يرى المطار.",
+     "text_en": "Fog over an airport. Its droplets are tiny, and the beam passes above it. The screen is empty, although a pilot cannot see the airport."
+    },
+    {
+     "at": 0.64,
+     "show": 0.77,
+     "text": "خلف الجبل يهطل مطر منخفض على طريق طائرتك. الشعاع محجوب، والشاشة خالية هنا أيضاً.",
+     "text_en": "Behind the mountain low rain is falling on your aircraft's route. The beam is blocked, and the screen is empty here too."
+    },
+    {
+     "at": 0.81,
+     "show": 0.97,
+     "text": "العاصفة تتحرك، والبقعة باقية مكانها حتى تصل صورة جديدة. الشاشة تعرض الماضي.",
+     "text_en": "The storm moves on, and the patch stays in place until a new picture arrives. The screen shows the past."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "كم عمر هذه الصورة؟",
+   "title_en": "How old is this picture?",
+   "text": "الهوائي يحتاج إلى {{fact:awh.scan_time}} ليمسح السماء مرة واحدة بكل زواياه. ثم تُجمع صور رادارات كثيرة في صورة واحدة وتُرسل. فقد يكون المطر على شاشة الطائرة أقدم بمقدار {{fact:awh.radar_late}} من العمر المكتوب بجانبه. لو تحركت العاصفة نصف ميل بحري في الدقيقة لقطعت عشرة أميال في عشرين دقيقة. اللون يقول أين كان المطر، لا أين هو الآن.",
+   "text_en": "The antenna needs {{fact:awh.scan_time}} to scan the sky once at all its angles. Then the pictures of many radars are gathered into one and sent out. So the rain on the aircraft's screen may be older by {{fact:awh.radar_late}} than the age written beside it. If the storm moved half a nautical mile in a minute, it would cover ten miles in twenty minutes. The colour says where the rain was, not where it is."
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "In a 172S",
+   "text": "هذه الطائرة لا تحمل رادار طقس. ما قد تراه على الشاشة متعددة الوظائف صورة من رادارات على الأرض، تصل عبر وصلة البيانات (Datalink weather) إن كان الجهاز مركّباً والخدمة متاحة في بلدك.\n\nاستعملها هكذا:\n1. على الأرض: شغّل التتابع، واعرف إلى أين يتحرك الهطول.\n2. اقرأ معها تقرير METAR، فهو يعرف الضباب والسقف. راجع الدرس P225.\n3. في الجو: قرر مبكراً. ابتعد عن كل صدى شديد {{fact:wx.ts_avoid_distance}} على الأقل، أو عد، أو اهبط وانتظر.\n4. إن اختلفت عيناك والشاشة فخذ بالأسوأ منهما. عاصفة تراها ولا تظهر على الشاشة حقيقية، وصدى شديد لا تراه لا تقترب منه.",
+   "text_en": "This aircraft carries no weather radar. What you may see on the multi-function display is a picture from radars on the ground, received as datalink weather if the unit is fitted and the service exists in your country.\n\nUse it like this:\n1. On the ground: play the sequence and find out where the precipitation is moving.\n2. Read the METAR with it, because the METAR knows about fog and ceiling. See lesson P225.\n3. In the air: decide early. Keep at least {{fact:wx.ts_avoid_distance}} from every strong echo, or turn back, or land and wait.\n4. If your eyes and the screen disagree, go by the worse of the two. A storm that you see and the screen does not show is real, and a strong echo that you do not see is still to be kept away from."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الشاشة متعددة الوظائف، حيث قد تظهر صورة الرادار المنقولة ومعها عمرها",
+   "label_en": "Show in the cockpit: the multi-function display, where the datalinked radar picture may appear with its age",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "صورة الرادار خالية فوق مطار في وادٍ خلف سلسلة جبال. وتقرير METAR يقول رؤية ضعيفة ومطراً. من تصدّق؟",
+   "q_en": "The radar picture is empty over an airport in a valley behind a range of mountains. The METAR reports poor visibility and rain. Which do you believe?",
+   "a_ar": "تصدّق التقرير. الجبال قد تحجب الشعاع، أو يمر الشعاع فوق مطر منخفض. الشاشة الخالية تقول «لم يعد صدى»، ولا تقول «لا مطر».",
+   "a_en": "You believe the report. The mountains may block the beam, or the beam may pass over low rain. An empty screen says “no echo came back”. It does not say “no rain”."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ليست خريطة ممرات",
+   "title_en": "Not a map of passages",
+   "text": "فراغ بين صداين ليس ممراً. قد يكون أُغلق منذ دقائق، وقد يكون الاضطراب فيه شديداً بلا لون. طيار 172S يستعمل الرادار ليلتف بعيداً حول المنطقة كلها، ولا يستعمله ليمر بين خليتين.",
+   "text_en": "An empty space between two echoes is not a passage. It may have closed minutes ago, and the turbulence in it may be severe without any colour. A 172S pilot uses radar to go far around the whole area, never to pass between two cells."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• «لا لون، إذن لا غيوم».\n• قراءة الألوان دون النظر إلى المفتاح.\n• الحكم على شدة الثلج من لونه. الرادار لا يقيسها بثقة.\n• الاكتفاء بصورة واحدة بلا حركة.\n• حساب عمر الصورة من لحظة فتحها.",
+   "text_en": "• “No colour, so no cloud.”\n• Reading the colours without looking at the key.\n• Judging how heavy snow is from its colour. Radar does not measure it reliably.\n• Stopping at one picture without movement.\n• Counting the age of the picture from the moment you opened it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اللون طاقة عادت من القطرات، والقطرة الكبيرة ترد أكثر بكثير. الرادار لا يرى الضباب، ولا المطر المنخفض البعيد، ولا ما وراء الجبل، ولا الاضطراب. والصورة من الماضي. اقرأ المفتاح، وشغّل التتابع، وضع معها التقارير، ثم ابتعد مبكراً.",
+   "text_en": "Colour is energy that came back from drops, and a large drop sends back far more. Radar does not see fog, nor low rain far away, nor what is behind a mountain, nor turbulence. And the picture is from the past. Read the key, play the sequence, set the reports beside it, and then keep away early."
+  }
+ ],
+ "key_terms": [
+  "radar_echo",
+  "reflectivity",
+  "beam_blockage",
+  "nexrad",
+  "datalink_weather",
+  "thunderstorm",
+  "turbulence",
+  "metar"
+ ],
+ "facts_used": [
+  "awh.beam_height",
+  "awh.beam_range",
+  "awh.echo_heavy",
+  "awh.echo_light",
+  "awh.echo_mod",
+  "awh.echo_rain",
+  "awh.radar_late",
+  "awh.scan_time",
+  "wx.ts_avoid_distance"
+ ],
+ "parts": [],
+ "cockpit": [
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "الشاشة خالية من الصدى فوق مطار الوصول. ماذا تستنتج؟",
+   "q_en": "The screen shows no echo over your destination. What do you conclude?",
+   "choices_ar": [
+    "السماء هناك صافية",
+    "الرؤية هناك جيدة",
+    "الهواء هناك هادئ",
+    "لم يعد صدى قوي من هناك، ولا أكثر من ذلك"
+   ],
+   "choices_en": [
+    "The sky there is clear",
+    "The visibility there is good",
+    "The air there is calm",
+    "No strong echo came back from there, and nothing more"
+   ],
+   "answer": 3,
+   "explain_ar": "الضباب والغيوم والمطر المنخفض البعيد قد تكون كلها موجودة. اسأل تقرير المطار.",
+   "explain_en": "Fog, cloud and low rain far from the radar may all be there. Ask the airport's report."
+  },
+  {
+   "q_ar": "ما الذي يؤثر أكثر في قوة الصدى العائد من المطر؟",
+   "q_en": "What affects the strength of the echo from rain the most?",
+   "choices_ar": [
+    "حرارة القطرات",
+    "حجم القطرات",
+    "لون الغيمة",
+    "سرعة الطائرة"
+   ],
+   "choices_en": [
+    "The temperature of the drops",
+    "The size of the drops",
+    "The colour of the cloud",
+    "The speed of the aircraft"
+   ],
+   "answer": 1,
+   "explain_ar": "القطرة التي قطرها ضعف غيرها ترد أكثر بأربع وستين مرة.",
+   "explain_en": "A drop with twice the diameter sends back sixty-four times as much."
+  },
+  {
+   "q_ar": "مطر منخفض بعيد جداً عن الرادار لا يظهر على صورته. ما السبب الأرجح؟",
+   "q_en": "Low rain very far from the radar does not show on its picture. What is the most likely reason?",
+   "choices_ar": [
+    "أدنى شعاع يمر فوق المطر، لأنه يرتفع عن الأرض كلما ابتعد",
+    "الرادار لا يرى المطر نهاراً",
+    "المطر البعيد لا يرد أي طاقة أبداً",
+    "المطر تحرك أسرع من الشعاع"
+   ],
+   "choices_en": [
+    "The lowest beam passes over the rain, because it is higher above the ground the farther it goes",
+    "Radar cannot see rain by day",
+    "Distant rain never sends back any energy",
+    "The rain moved faster than the beam"
+   ],
+   "answer": 0,
+   "explain_ar": "انحناء الأرض وميل الشعاع يرفعانه فوق الأهداف المنخفضة البعيدة.",
+   "explain_en": "The curve of the Earth and the tilt of the beam lift it above targets that are low and far away."
+  },
+  {
+   "q_ar": "صدى قرب الرادار لا يتحرك في التتابع كله. ما هو على الأرجح؟",
+   "q_en": "An echo near the radar does not move through the whole sequence. What is it most likely to be?",
+   "choices_ar": [
+    "عاصفة تنمو",
+    "جبهة باردة",
+    "أهداف على الأرض، مثل المباني",
+    "مطر غزير جداً"
+   ],
+   "choices_en": [
+    "A growing storm",
+    "A cold front",
+    "Targets on the ground, such as buildings",
+    "Very heavy rain"
+   ],
+   "answer": 2,
+   "explain_ar": "الهطول ينتقل بانتظام. والصدى الثابت غالباً من الأرض.",
+   "explain_en": "Precipitation travels steadily. An echo that stands still is usually from the ground."
+  },
+  {
+   "q_ar": "على شاشة 172S ممر خالٍ بين صداين أحمرين، ومطارك خلفه. ما القرار؟",
+   "q_en": "The 172S's screen shows an empty lane between two red echoes, with your airport behind it. What do you decide?",
+   "choices_ar": [
+    "أعبر الممر بسرعة",
+    "ألتف بعيداً حول المنطقة كلها، أو أعود، أو أهبط وأنتظر",
+    "أنتظر التحديث القادم ثم أعبر",
+    "أعبر تحت الغيوم حيث لا لون"
+   ],
+   "choices_en": [
+    "I cross the lane quickly",
+    "I go far around the whole area, or turn back, or land and wait",
+    "I wait for the next update and then cross",
+    "I cross beneath the clouds, where there is no colour"
+   ],
+   "answer": 1,
+   "explain_ar": "الصورة قديمة، والاضطراب لا لون له. الرادار المنقول للقرار المبكر فقط.",
+   "explain_en": "The picture is old, and turbulence has no colour. Datalinked radar is only for the early decision."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 15, Weather Radar, pp. 15-1 to 15-19"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, Radar Observations, pp. 24-36 to 24-43"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 22, p. 22-21"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-12, ATC Inflight Weather Avoidance Assistance, pp. 7-1-49 to 7-1-50; 7-1-27, Thunderstorm Flying, pp. 7-1-76 to 7-1-77"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, GDL 69A XM Weather and Radio Data Link, p. 7-65 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حدود الشدة: {{fact:awh.echo_rain}} و{{fact:awh.echo_light}} و{{fact:awh.echo_mod}} و{{fact:awh.echo_heavy}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "على بعد {{fact:awh.beam_range}} يكون أدنى شعاع قرب {{fact:awh.beam_height}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "زمن مسح السماء مرة واحدة {{fact:awh.scan_time}}، والتأخر الإضافي {{fact:awh.radar_late}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

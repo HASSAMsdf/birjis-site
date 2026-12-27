@@ -1,0 +1,351 @@
+{
+ "id": "E174",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 174,
+ "title_ar": "كيف تفحص: الضوء والمرآة واللمس",
+ "title_en": "How to look: light, mirror and touch",
+ "ata": [
+  "05",
+  "51"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يضع المصباح والعين في المكان الذي يُظهر الشق ولا يبهر.",
+  "أن يتتبع شقاً من طرف إلى طرف، ثم يؤكده بالعدسة المكبرة.",
+  "أن يستعمل المرآة واللمس حيث لا تصل العين وحدها.",
+  "أن يفحص بترتيب ثابت: نظرة عامة، ثم منطقة منطقة، ثم المكان المشكوك فيه.",
+  "أن يميّز أثر الشق والبرشامة المتحركة والأنبوب المحتك، ويسجّل ما وجد."
+ ],
+ "objectives_en": [
+  "Place the lamp and the eye where a crack shows and nothing dazzles.",
+  "Follow a crack from end to end, then confirm it with the magnifying glass.",
+  "Use the mirror and the touch where the eye alone does not reach.",
+  "Inspect in a fixed order: a general look, then area by area, then the suspected spot.",
+  "Tell apart the signs of a crack, a working rivet and a chafed line, and record what was found."
+ ],
+ "summary_ar": "النظر مهارة: كيف تميل المصباح ليظهر الشق، وأين تضع عينك، ومتى تستعمل المرآة والعدسة واللمس، وبأي ترتيب تنظر إلى 172S، وكيف تبدو العيوب المشهورة.",
+ "summary_en": "Looking is a skill: how to tilt the lamp so that a crack shows, where to put your eye, when to use the mirror, the magnifier and the touch, in what order to look at a 172S, and what the well-known faults look like.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "نظر اثنان، ورأى واحد",
+   "heading_en": "Two looked, one saw",
+   "text": "وقف فنيان أمام غطاء محرك 172S. سلّط الأول مصباحه على صف البراشيم من الأمام وقال: سليم. أخذ الثاني المصباح وأنزله حتى صار شبه ملاصق للقشرة. فظهر خط رفيع يخرج من برشامة.\n\nالقطعة هي نفسها. الذي تغيّر هو طريق الضوء. الفحص البصري (Visual inspection) أقدم طرق الفحص وأكثرها استعمالاً، وأدواته ثلاث تعمل معاً: العين والمرآة والمصباح. وتساعدها عدسة مكبرة واليد.",
+   "text_en": "Two mechanics stood in front of the engine cowling of a 172S. The first pointed his lamp straight at the row of rivets and said: sound. The second took the lamp and lowered it until it almost lay on the skin. And a thin line showed, coming out of a rivet.\n\nThe part is the same. What changed is the way of the light. Visual inspection is the oldest way of inspecting and the most used, and its three tools work together: the eye, the mirror and the lamp. A magnifying glass and the hand help them."
+  },
+  {
+   "type": "text",
+   "heading": "الضوء المائل يصنع الظل",
+   "heading_en": "Tilted light makes the shadow",
+   "text": "الشق أخدود ضيق. إن وقع الضوء عمودياً على السطح دخل الأخدود وارتد عن كل ما حوله إلى عينك: ترى وهجاً ولا ترى خطاً. وإن مال الضوء بقيت إحدى حافتي الشق في الظل، فيظهر خطاً داكناً.\n\nلذلك تضع المصباح منخفضاً، بين {{fact:inspection.lamp_angle_min}} و{{fact:inspection.lamp_angle_max}} من السطح، وشعاعه قادم نحو وجهك. والضوء يرتد عن السطح بالميل نفسه، فأبقِ عينك فوق الشعاع المنعكس (Reflected beam) لا داخله.",
+   "text_en": "A crack is a narrow groove. If the light falls straight onto the surface, it enters the groove and bounces off everything around it into your eye: you see glare and no line. If the light is tilted, one edge of the crack stays in shadow, so the crack shows as a dark line.\n\nSo you hold the lamp low, between {{fact:inspection.lamp_angle_min}} and {{fact:inspection.lamp_angle_max}} from the surface, with its beam coming towards your face. The light bounces off the surface at the same tilt, so keep your eye above the reflected beam, not inside it."
+  },
+  {
+   "type": "steps",
+   "title": "من الشك إلى التأكيد",
+   "title_en": "From suspicion to confirmation",
+   "items": [
+    "أمل المصباح وحرّكه ببطء فوق المنطقة، وراقب الظلال لا البقع المضيئة.",
+    "إن ظهر خط، فأدر المصباح حتى يعبر الشعاع الخط. الضوء الذي يجري على طول الشق لا يصنع ظلاً.",
+    "تتبّع الخط إلى طرفيه. قد يكون الشق أطول مما رأيته أول مرة.",
+    "انظر بالعدسة المكبرة إلى الخط وإلى طرفيه.",
+    "إن بقي الشك فلا تخمّن: تُستعمل طريقة أخرى من طرق الفحص غير الإتلافي (الدرس E034)."
+   ],
+   "items_en": [
+    "Tilt the lamp and move it slowly over the area, and watch the shadows, not the bright spots.",
+    "If a line shows, turn the lamp until the beam crosses the line. Light that runs along a crack makes no shadow.",
+    "Follow the line to both its ends. The crack may be longer than what you saw first.",
+    "Look at the line and its ends through the magnifying glass.",
+    "If doubt remains, do not guess: another method of nondestructive inspection is used (lesson E034)."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "raking_light",
+   "caption": "مقطع في قشرة مبرشمة، ومعه ما تراه عينك. الشق مكبّر.",
+   "caption_en": "A section through a riveted skin, with what your eye sees. The crack is drawn larger.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "المصباح عمودي قرب عينك. يرتد الضوء إليك، فترى وهجاً ولا ترى الشق.",
+     "text_en": "The lamp is straight above, near your eye. The light bounces back to you, so you see glare and not the crack."
+    },
+    {
+     "at": 0.15,
+     "show": 0.31,
+     "text": "تخفض المصباح. يرتد الضوء بعيداً عنك، وتبقى حافة الشق في الظل، فيظهر خط خافت.",
+     "text_en": "You lower the lamp. The light bounces away from you, and the edge of the crack stays in shadow, so a faint line shows."
+    },
+    {
+     "at": 0.35,
+     "show": 0.45,
+     "text": "هبطت عينك إلى الشعاع المنعكس، فعاد الوهج. ارفعها فوقه.",
+     "text_en": "Your eye dropped into the reflected beam, and the glare came back. Raise it above the beam."
+    },
+    {
+     "at": 0.52,
+     "show": 0.71,
+     "text": "تدير المصباح حول المكان. على طول الشق يختفي الخط، وعبر الشق يصير أوضح ما يكون.",
+     "text_en": "You turn the lamp around the spot. Along the crack the line vanishes, and across the crack it is at its clearest."
+    },
+    {
+     "at": 0.75,
+     "show": 0.86,
+     "text": "تتبّع الخط والشعاع يعبره. الطرف أبعد مما ظننت.",
+     "text_en": "Follow the line while the beam crosses it. The end is farther than you thought."
+    },
+    {
+     "at": 0.89,
+     "show": 0.97,
+     "text": "العدسة المكبرة على الطرف تؤكد الشق وتبيّن أين ينتهي. وإن لم تكفِ، فطريقة فحص أخرى.",
+     "text_en": "The magnifying glass at the end confirms the crack and shows where it stops. If that is not enough, another method of inspection."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المرآة: عين خلف القطعة",
+   "heading_en": "The mirror: an eye behind the part",
+   "text": "قد يبدأ الشق حيث لا تقف العين أبداً. قاعدة مخروط المروحة مثال: وجهها الخلفي ينظر إلى غطاء المحرك، وقد يتشقق هناك. فتستعمل مرآة الفحص (Inspection mirror): مرآة صغيرة على ذراع لها مفصل.\n\nثلاثة شروط: حجم يكفي لترى القطعة، ووجه نظيف بلا خدوش، ومفصل مشدود يبقى حيث وضعته. ووجّه المصباح إلى المرآة نفسها، فيذهب الضوء إلى المكان الذي تراه فيها. وانتبه: المرآة تبدّل الجهات. فقبل أن تكتب «الجهة اليمنى» تأكد منها على القطعة لا في الصورة. والمرآة داخل فتحة الجناح في الدرس E157.",
+   "text_en": "A crack may start where the eye never stands. The spinner bulkhead is an example: its rear face looks at the cowling, and it may crack there. So you use an inspection mirror: a small mirror on an arm with a joint.\n\nThree conditions: a size large enough to see the part, a clean face without scratches, and a joint tight enough to stay where you set it. And point the lamp at the mirror itself, and the light goes to the place you see in it. Take care: the mirror swaps the sides. So before you write \"right side\", make sure of it on the part, not in the image. For the mirror inside a wing opening, see lesson E157."
+  },
+  {
+   "type": "text",
+   "heading": "اللمس يكمل النظر",
+   "heading_en": "Touch completes the look",
+   "text": "مرّر يدك برفق على القشرة. اليد تحس بانتفاخ أو خشونة لم ترهما العين، وهذه قد تكون علامة تآكل (Corrosion) متقدم يختبئ تحت الدهان. لكن اللمس لا يقيس، ولا يثبت أن المعدن سليم.\n\nوالكابل حالة خاصة: تمرر عليه قطعة قماش لا أصابعك (الدرس E052).",
+   "text_en": "Pass your hand gently over the skin. The hand feels a swelling or a roughness that the eye did not see, and these may be the sign of advanced corrosion hiding under the paint. But touch does not measure, and it does not prove that the metal is sound.\n\nA cable is a special case: you pass a cloth along it, not your fingers (lesson E052)."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قبل أن تمد يدك أو رأسك",
+   "title_en": "Before you reach in with a hand or your head",
+   "text": "المفتاح الرئيسي ومفتاح الإشعال على OFF، ولا شيء من جسمك في قرص المروحة (الدرس E171)، والمحرك والعادم باردان. ومصباح الجيب العادي لا يدخل خزان وقود: هناك يلزم مصباح مصرّح به للأجواء القابلة للانفجار.",
+   "text_en": "The master switch and the ignition switch are at OFF, no part of your body is in the propeller disc (lesson E171), and the engine and the exhaust are cold. And an ordinary pocket lamp does not go into a fuel tank: there you need a lamp approved for explosive atmospheres."
+  },
+  {
+   "type": "steps",
+   "title": "ترتيب النظر",
+   "title_en": "The order of looking",
+   "items": [
+    "انظر قبل أن تغسل: الزيت والسخام والغبار أدلة (الدرس E011). ثم نظّف، ولا تزل الدهان الواقي.",
+    "نظرة عامة على المنطقة: هل هي نظيفة؟ هل فيها جسم غريب؟ هل ينقص مثبت أو تغيّر شكله؟ هل القطع ثابتة؟",
+    "ثم قسّمها، وانتقل من جزء إلى الذي بجانبه في اتجاه واحد حتى لا تترك فراغاً.",
+    "في كل جزء: المصباح المائل، ثم المرآة لما هو مخفي، ثم اللمس.",
+    "عد إلى الأماكن المشكوك فيها وافحصها بالتفصيل.",
+    "سجّل: الحجم والشكل والمكان، ومعها صورة. عيب بلا مكان لن يجده أحد بعدك."
+   ],
+   "items_en": [
+    "Look before you wash: oil, soot and dust are evidence (lesson E011). Then clean, and do not take off the protective paint.",
+    "A general look at the area: is it clean? Is there a foreign object in it? Is a fastener missing or out of shape? Are the parts secure?",
+    "Then divide it, and go from one part to the next in one direction, so that you leave no gap.",
+    "In every part: the tilted lamp, then the mirror for what is hidden, then the touch.",
+    "Go back to the suspected spots and inspect them in detail.",
+    "Record: the size, the shape and the place, with a photograph. No one after you will find a fault without a place."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف تبدو العيوب؟",
+   "heading_en": "What do the faults look like?",
+   "text": "الشق (Crack): خط رفيع يلقي ظلاً ويستمر تحت الضوء المائل، وقد يبدأ عند ثقب أو زاوية. أما الخدش فضحل. والتمييز بينهما ليس سهلاً دائماً، لذلك تأتي العدسة ثم طريقة أخرى.\n\nالبرشامة المتحركة (Working rivet): أثر داكن حولها يمتد كخيط دخان. إنه مسحوق ألومنيوم من احتكاك صغير بين البرشامة والقشرة. معناه أن هناك حركة، لا أن البرشامة مرتخية حتماً. يُزال الأثر ثم يُبحث تحته عن نقر أو شق. وفي 172S انظر إلى غطاء المحرك وقشرة الجناح ومنطقة عجلات الهبوط.\n\nالأنبوب المحتك: أثر بلي في مكان واحد حيث يلمس الأنبوب شيئاً. افحص أنبوب المكبح على ساق العجلة. وعن الأسلاك راجع الدرس E092.\n\nلون تغيّر أو دهان اسودّ في بقعة واحدة: ربما حرارة زائدة. وانبعاج أو تموّج في القشرة: يظهره الضوء المائل قبل العين.",
+   "text_en": "A crack: a thin line that casts a shadow and goes on under the tilted light, and it may start at a hole or a corner. A scratch, on the other hand, is shallow. Telling them apart is not always easy, so the magnifier comes next, and then another method.\n\nA working rivet: a dark mark around it that trails off like a thread of smoke. It is aluminum powder from a small rubbing between the rivet and the skin. It means that there is movement, not that the rivet is necessarily loose. The mark is removed, and then you look beneath it for pitting or a crack. On a 172S, look at the engine cowling, the wing skin and the landing gear area.\n\nA chafed line: a mark of wear in one place, where the line touches something. Inspect the brake line on the wheel leg. For wires, see lesson E092.\n\nA changed color, or paint darkened in a single spot: perhaps too much heat. And a dent or a wave in the skin: the tilted light shows it before the eye does."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أماكن تحتاج الضوء أو المرآة أو اللمس",
+   "label_en": "Show on the airplane: places that need the light, the mirror or the touch",
+   "parts": [
+    "cowl_upper",
+    "spinner_bulkhead",
+    "brake_line",
+    "wing_skin",
+    "wing_inspection_plate"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "ملت بالمصباح ورأيت خطاً قرب برشامة. أدرت المصباح فاختفى الخط. هل زال الشك؟",
+   "q_en": "You tilted the lamp and saw a line near a rivet. You turned the lamp and the line vanished. Is the doubt gone?",
+   "a_ar": "لا. ربما صار الشعاع يجري على طول الخط، فلم يعد له ظل. أدر المصباح حتى يعبر الشعاع الخط، ثم انظر بالعدسة.",
+   "a_en": "No. The beam may now run along the line, so it has no shadow any more. Turn the lamp until the beam crosses the line, then look through the magnifier."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: مصباح قوي مسلّط من الأمام. وعين داخل الشعاع المنعكس. والتوقف عند أول طرف للشق. ومرآة متسخة أو مفصلها رخو. والغسيل قبل النظر. والفحص على عجل في برد أو ضجيج، وهما يزيدان الخطأ.\n\nوالخلاصة: أمل الضوء، وارفع عينك فوق انعكاسه، واعبر الخط بالشعاع، وتتبّعه إلى طرفيه، ثم أكّد وسجّل. وتذكّر: أنك لم ترَ عيباً لا يعني أنه غير موجود.",
+   "text_en": "Mistakes that keep coming back: a strong lamp pointed straight at the part. An eye inside the reflected beam. Stopping at the first end of the crack. A dirty mirror, or one with a slack joint. Washing before looking. And a hurried inspection in the cold or in noise, which both add to the errors.\n\nIn short: tilt the light, raise your eye above its reflection, cross the line with the beam, follow it to both ends, then confirm and record. And remember: that you saw no fault does not mean that there is none."
+  }
+ ],
+ "key_terms": [
+  "visual_inspection",
+  "inspection_mirror",
+  "working_rivet",
+  "corrosion",
+  "spinner_bulkhead",
+  "rivet",
+  "wire_chafing",
+  "discrepancy_list"
+ ],
+ "facts_used": [
+  "inspection.lamp_angle_min",
+  "inspection.lamp_angle_max"
+ ],
+ "parts": [
+  "cowl_upper",
+  "spinner_bulkhead",
+  "brake_line",
+  "wing_skin",
+  "wing_inspection_plate"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "تبحث عن شق سطحي. أين تضع المصباح؟",
+   "q_en": "You are looking for a surface crack. Where do you hold the lamp?",
+   "choices_ar": [
+    "عمودياً فوق المكان تماماً",
+    "خلف كتفك وبعيداً",
+    "منخفضاً ومائلاً، وشعاعه نحو وجهك",
+    "لا يهم ما دام قوياً"
+   ],
+   "choices_en": [
+    "Straight above the spot",
+    "Behind your shoulder and far away",
+    "Low and tilted, with its beam towards your face",
+    "It does not matter as long as it is strong"
+   ],
+   "answer": 2,
+   "explain_ar": "الضوء المائل يترك حافة الشق في الظل، فيظهر الخط.",
+   "explain_en": "Tilted light leaves the edge of the crack in shadow, so the line shows."
+  },
+  {
+   "q_ar": "رأيت وهجاً يملأ المكان ولا ترى السطح. ما أول ما تفعله؟",
+   "q_en": "Glare fills the spot and you do not see the surface. What do you do first?",
+   "choices_ar": [
+    "أرفع عيني فوق الشعاع المنعكس",
+    "أستعمل مصباحاً أقوى",
+    "أكتب «سليم»",
+    "أصنفر الدهان"
+   ],
+   "choices_en": [
+    "I raise my eye above the reflected beam",
+    "I use a stronger lamp",
+    "I write \"sound\"",
+    "I sand the paint"
+   ],
+   "answer": 0,
+   "explain_ar": "الوهج هو الشعاع المنعكس وقد دخل عينك.",
+   "explain_en": "The glare is the reflected beam entering your eye."
+  },
+  {
+   "q_ar": "وجدت شقاً. كيف تعرف طوله الحقيقي؟",
+   "q_en": "You found a crack. How do you learn its real length?",
+   "choices_ar": [
+    "أقيس الجزء الذي رأيته أولاً",
+    "أمرر الشعاع على طوله بالاتجاه نفسه",
+    "أسأل من فحصه قبلي",
+    "أجعل الشعاع يعبر الخط، وأتتبّعه إلى طرفيه"
+   ],
+   "choices_en": [
+    "I measure the part I saw first",
+    "I run the beam along it, in the same direction",
+    "I ask whoever inspected it before me",
+    "I make the beam cross the line and follow it to both ends"
+   ],
+   "answer": 3,
+   "explain_ar": "الشعاع الذي يعبر الشق يصنع أوضح ظل، والطرف قد يكون أبعد مما ظننت.",
+   "explain_en": "A beam that crosses the crack makes the clearest shadow, and the end may be farther than you thought."
+  },
+  {
+   "q_ar": "أثر أسود كالدخان حول برشامة في غطاء المحرك. ماذا يعني؟",
+   "q_en": "A black, smoke-like mark around a rivet on the cowling. What does it mean?",
+   "choices_ar": [
+    "زيت لا أهمية له",
+    "أن بين البرشامة والقشرة حركة، فيُزال الأثر ويُبحث تحته عن شق",
+    "أن البرشامة مرتخية حتماً",
+    "أن المحرك يحترق"
+   ],
+   "choices_en": [
+    "Oil that does not matter",
+    "That there is movement between the rivet and the skin, so the mark is removed and you look beneath it for a crack",
+    "That the rivet is certainly loose",
+    "That the engine is on fire"
+   ],
+   "answer": 1,
+   "explain_ar": "الأثر مسحوق ألومنيوم من الاحتكاك. يدل على حركة، والفحص يقرر الباقي.",
+   "explain_en": "The mark is aluminum powder from the rubbing. It shows movement, and the inspection decides the rest."
+  },
+  {
+   "q_ar": "ترى في المرآة شقاً في وجه خلفي. ما الذي تتأكد منه قبل أن تكتب مكانه؟",
+   "q_en": "In the mirror you see a crack in a rear face. What do you make sure of before you write its place?",
+   "choices_ar": [
+    "ثمن القطعة",
+    "لون الدهان",
+    "الجهة على القطعة نفسها، لأن المرآة تبدّل الجهات",
+    "اسم صانع المرآة"
+   ],
+   "choices_en": [
+    "The price of the part",
+    "The color of the paint",
+    "The side on the part itself, because the mirror swaps the sides",
+    "The name of the maker of the mirror"
+   ],
+   "answer": 2,
+   "explain_ar": "صورة المرآة معكوسة، فالجهة تُؤخذ من القطعة.",
+   "explain_en": "The image in a mirror is reversed, so the side is taken from the part."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-17 and 10-18 (visual inspection, surface cracks with a flashlight), p. 10-19 (limits of visual inspection); Chapter 8, p. 8-9 (smoking rivet), p. 8-11 (order of inspection, low angle, touch, mirrors)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 5, p. 5-9 to 5-12 (eye, mirror and flashlight; mirror condition; preliminary look; lighting, comfort, noise; precleaning; surface cracks; recordkeeping)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-62 (smoking rivets in the landing gear area); Chapter 4, p. 4-91 and 4-92 (black residue, movement not looseness)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-3 (visual inspection before cleaning; terms: chafing, crack, dent, scratch)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-12 (cracks on the rear-facing spinner plate, flashlight by day, darkened paint)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المصباح بين {{fact:inspection.lamp_angle_min}} و{{fact:inspection.lamp_angle_max}} من السطح.",
+   "reason": "New facts proposed in facts.d/E174.json from GEN p. 10-18 (same words in AC 43.13-1B p. 5-12)."
+  },
+  {
+   "claim_ar": "وجّه المصباح إلى المرآة نفسها، والمرآة تبدّل الجهات.",
+   "reason": "Plain geometry of a flat mirror, not a sentence of the books read."
+  },
+  {
+   "claim_ar": "انتقل من جزء إلى الذي بجانبه في اتجاه واحد.",
+   "reason": "Practical advice of the lesson; the books read ask for a general look, then a detailed one, and for a checklist followed in order."
+  },
+  {
+   "claim_ar": "انظر قبل أن تغسل.",
+   "reason": "PP p. 10-3 says not to clean before a preliminary look; GEN p. 8-11 starts corrosion inspection with cleaning and AF p. 2-62 cleans the opened aircraft. The lesson joins them: look, clean, look again."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

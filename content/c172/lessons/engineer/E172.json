@@ -1,0 +1,321 @@
+{
+ "id": "E172",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 172,
+ "title_ar": "المواد الكيميائية ونشرات سلامتها",
+ "title_en": "Chemicals and safety data sheets",
+ "ata": [
+  "12"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يقرأ معيّن الخطر على عبوة: أي لون لأي خطر، وماذا يعني الرقم.",
+  "أن يستخرج من نشرة السلامة أربعة أشياء قبل فتح العبوة.",
+  "أن يشرح نقطة الوميض، ولماذا تختلف بها سوائل متشابهة الشكل.",
+  "أن يحفظ المواد وخرقها وعبواتها بحيث لا يخدع من يأتي بعده."
+ ],
+ "objectives_en": [
+  "Read the risk diamond on a container: which color for which hazard, and what the number means.",
+  "Take four things out of the safety data sheet before opening the container.",
+  "Explain the flash point, and why liquids that look alike differ in it.",
+  "Store the materials, their rags and containers so that he does not mislead the next person."
+ ],
+ "summary_ar": "كيف تعرف ما في العبوة قبل أن تفتحها قرب 172S: معيّن الخطر على الملصق، ونشرة السلامة وراءه، ونقطة الوميض، والخلط الممنوع، والحفظ الصحيح.",
+ "summary_en": "How to know what is in the container before you open it near a 172S: the risk diamond on the label, the safety data sheet behind it, the flash point, forbidden mixing and proper storage.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "سائلان كالماء، وزجاج واحد",
+   "heading_en": "Two liquids like water, one windshield",
+   "text": "على الرف عبوتان، وفي كلتيهما سائل صافٍ، وعلى كلتيهما كلمة «نفثا». تريد أن تزيل بقعة عن الزجاج الأمامي في 172S.\n\nيقول كتاب الصيانة إن النفثا الأليفاتية (Aliphatic naphtha) تصلح لتنظيف الأكريليك. ويقول إن النفثا العطرية (Aromatic naphtha) سامة وتهاجم الأكريليك والمطاط. الشكل واحد ونصف الاسم واحد، والنتيجة زجاج سليم أو زجاج تالف. لا تكفي العين ولا الأنف. تكفي القراءة.\n\nوحتى الأليفاتية ليست اختيارك: هي سريعة الاشتعال، ودليل 172S يسمّي لزجاجه مادة محددة (الدرس E167).",
+   "text_en": "Two containers stand on the shelf. In both there is a clear liquid, and on both is the word \"naphtha\". You want to remove a stain from the windshield of a 172S.\n\nThe maintenance handbook says that aliphatic naphtha can be used for cleaning acrylic. It says that aromatic naphtha is toxic and attacks acrylic and rubber. The look is the same and half the name is the same, and the result is a sound windshield or a ruined one. The eye is not enough, nor is the nose. Reading is enough.\n\nAnd even the aliphatic one is not your choice: it catches fire easily, and the 172S handbook names a definite material for its windshield (lesson E167)."
+  },
+  {
+   "type": "text",
+   "heading": "المعيّن: الخطر في نظرة",
+   "heading_en": "The diamond: the hazard at a glance",
+   "text": "على ملصق كثير من المواد معيّن الخطر (Risk diamond): مربع قائم على رأسه، مقسوم إلى أربعة أقسام. الأحمر للاشتعال، والأزرق للصحة، والأصفر للتفاعل، والأبيض للخطر الخاص.\n\nفي الأقسام الثلاثة الملونة رقم من 0 إلى 4. الصفر يعني خطراً قليلاً أو معدوماً، والأربعة تعني خطراً شديداً. وفي الأبيض كلمة أو رمز: ALK للمادة القلوية، وAcid للحمضية، وCARC لما يسبب السرطان، وRAD للإشعاع. والحرف W وعليه خط يعني أن المادة تتفاعل بشدة مع الماء، فلا تُطفأ به ولا تُغسل به.\n\nالمعيّن يقول «كم» ولا يقول «ماذا تفعل». لهذا وراءه ورقة.",
+   "text_en": "The label of many materials carries a risk diamond: a square standing on its corner, divided into four parts. Red is for flammability, blue for health, yellow for reactivity and white for a special hazard.\n\nIn the three colored parts there is a number from 0 to 4. Zero means little or no hazard, and four means a severe one. In the white part there is a word or a sign: ALK for an alkali, Acid for an acid, CARC for what causes cancer and RAD for radiation. The letter W with a line through it means that the material reacts strongly with water, so it is not put out with water and not washed with it.\n\nThe diamond says \"how much\" and not \"what to do\". That is why there is a sheet behind it."
+  },
+  {
+   "type": "text",
+   "heading": "النشرة: أربعة أسئلة",
+   "heading_en": "The sheet: four questions",
+   "text": "نشرة السلامة (Safety data sheet, SDS)، وكانت تسمى قديماً MSDS، هي النسخة المفصلة من الملصق. فيها مكونات المادة وصيغها، وأخطارها، ووسائل الحماية منها، وما يُفعل إن لامست أحداً. المعلومات المطلوبة واحدة في كل النشرات، أما مكانها في الورقة فقد يختلف من صانع إلى آخر، كما يذكر كتاب FAA. فلا تحفظ مكان السطر، بل احفظ السؤال:\n\nما هي بالضبط؟ كيف تؤذي: بالبخار أم باللمس أم بالابتلاع أم بالنار؟ ماذا ألبس وأين أعمل؟ وماذا أفعل إن وصلت إليّ؟\n\nوالجواب الأخير يختلف من مادة إلى أخرى. فالوقود في العين مثلاً يحتاج غسلاً لا يقل عن {{fact:firstaid.fuel_eye_flush}} وطبيباً فوراً، كما يذكر كتاب PHAK. والسائل الهيدروليكي إذا دخل تحت الجلد يحتاج طبيباً فوراً مهما بدا الجرح صغيراً.",
+   "text_en": "The safety data sheet (SDS), formerly called MSDS, is the detailed version of the label. It holds the components of the material and their formulas, its hazards, the means of protection, and what is done if it touches someone. The required information is the same in all sheets, but its place on the page may differ from one maker to another, as the FAA handbook says. So do not memorize the place of the line; memorize the question:\n\nWhat exactly is it? How does it harm: by vapor, by touch, by swallowing or by fire? What do I wear and where do I work? And what do I do if it reaches me?\n\nThe last answer differs from one material to another. Fuel in the eye, for example, needs washing for at least {{fact:firstaid.fuel_eye_flush}} and a doctor at once, as PHAK says. Hydraulic fluid that gets under the skin needs a doctor at once, however small the wound looks."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "diamond_opens",
+   "caption": "معيّن الخطر كما في مثال كتاب FAA. كل قسم يضيء، وترى تحته ما يحذّرك منه، ثم تخرج النشرة.",
+   "caption_en": "The risk diamond as in the FAA book's example. Each part lights up, and below it you see what it warns you of; then the sheet comes out.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "وعاءان فيهما سائلان كالماء. العين لا تفرق بينهما. الملصق هو الفرق.",
+     "text_en": "Two jars with liquids like water. The eye cannot tell them apart. The label is the difference."
+    },
+    {
+     "at": 0.13,
+     "show": 0.26,
+     "text": "الأحمر: الاشتعال. البخار يزحف من الوعاء المفتوح إلى الشرارة، فتعود النار إليه.",
+     "text_en": "Red: flammability. The vapor creeps from the open jar to the spark, and the fire comes back to it."
+    },
+    {
+     "at": 0.31,
+     "show": 0.42,
+     "text": "الأزرق: الصحة. البخار يصل إلى الأنف، والقطرة تمر من الجلد العاري.",
+     "text_en": "Blue: health. The vapor reaches the nose, and the drop goes in through the bare skin."
+    },
+    {
+     "at": 0.47,
+     "show": 0.58,
+     "text": "الأصفر: التفاعل. مادة ثانية تُصب في الوعاء نفسه فيفور ويندفع إلى الخارج.",
+     "text_en": "Yellow: reactivity. A second material is poured into the same jar, and it boils up and bursts out."
+    },
+    {
+     "at": 0.63,
+     "show": 0.73,
+     "text": "الأبيض: خطر خاص. W وعليها خط: قطرة ماء واحدة تكفي لتفاعل عنيف.",
+     "text_en": "White: a special hazard. W with a line: a single drop of water is enough for a violent reaction."
+    },
+    {
+     "at": 0.79,
+     "show": 0.95,
+     "text": "وراء المعيّن النشرة: ما هي المادة، وما خطرها، وما الوقاية، وماذا تفعل إن لامستك.",
+     "text_en": "Behind the diamond is the sheet: what the material is, its hazard, the protection, and what to do if it touches you."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "نقطة الوميض: متى يصبح السائل بخاراً يشتعل",
+   "heading_en": "The flash point: when the liquid gives a vapor that burns",
+   "text": "السائل لا يحترق، بل بخاره. ونقطة الوميض (Flash point) هي أدنى حرارة يعطي عندها السائل بخاراً يكفي ليومض إذا مرّ به لهب.\n\nمذيب ستودارد (Stoddard solvent)، الذي يسمح به دليل 172S لتنظيف شفرات المروحة، يومض فوق {{fact:solvent.clean_flash_min}} بقليل. أما مذيب MEK فيومض عند نحو {{fact:solvent.mek_flash}}، أي أدنى من درجة تجمد الماء ({{fact:temp.water_freeze_f}}). فعبوة MEK مفتوحة في صباح شتوي بارد تعطي بخاراً يشتعل، والعين لا ترى فرقاً بين السائلين.\n\nلذلك يمنع كتاب FAA السوائل ذات نقطة الوميض المنخفضة في تنظيف الطائرة، ومنها بنزين الطيران وMEK والنفثا. وفي الكتاب نفسه صفحة أخرى تذكر النفثا وMEK بين المنظفات مع الحذر. فإن اختلف سطران فخذ الأسلم، ودليل طائرتك أولاً.",
+   "text_en": "It is not the liquid that burns but its vapor. The flash point is the lowest temperature at which a liquid gives off enough vapor to flash when a flame passes over it.\n\nStoddard solvent, which the 172S handbook allows for cleaning the propeller blades, flashes slightly above {{fact:solvent.clean_flash_min}}. MEK flashes at about {{fact:solvent.mek_flash}}, which is below the freezing point of water ({{fact:temp.water_freeze_f}}). So an open container of MEK on a cold winter morning gives off a vapor that burns, and the eye sees no difference between the two liquids.\n\nThat is why the FAA handbook rules out liquids with a low flash point for cleaning the airplane, among them aviation gasoline, MEK and naphtha. Another page of the same book lists naphtha and MEK among the cleaners, to be used with care. When two lines differ, take the safer one, and your airplane's manual first."
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تفتح العبوة (بكلماتنا)",
+   "title_en": "Before you open the container (in our own words)",
+   "items": [
+    "اقرأ الاسم كاملاً، لا أول كلمة منه، وقارنه بما يطلبه دليل الطائرة.",
+    "انظر إلى المعيّن: أي قسم رقمه أعلى؟",
+    "افتح النشرة على الأسئلة الأربعة، والبس ما تطلبه (الدرس E169).",
+    "هيّئ المكان: تهوية، ولا لهب ولا شرارة، وعبوة صغيرة بدل الكبيرة.",
+    "جرّب على موضع مخفي قبل قماش المقاعد أو البلاستيك، كما يطلب دليل 172S.",
+    "أغلق العبوة، وضع الخرق المشبعة في وعاء لا يشتعل، واكتب الاسم على أي عبوة نقلت إليها السائل."
+   ],
+   "items_en": [
+    "Read the whole name, not its first word, and compare it with what the airplane's manual asks for.",
+    "Look at the diamond: which part has the highest number?",
+    "Open the sheet at the four questions, and put on what it asks for (lesson E169).",
+    "Prepare the place: ventilation, no flame or spark, and a small container instead of the big one.",
+    "Try it on a hidden spot before the upholstery or the plastic, as the 172S handbook asks.",
+    "Close the container, put the soaked rags in a fireproof bin, and write the name on any container you poured the liquid into."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تخلط، ولا تجرّب",
+   "title_en": "Do not mix, and do not experiment",
+   "text": "بعض مواد معالجة السطوح يتفاعل بعنف إذا اختلط بمرقق الدهان. وقد لا يتسع الملصق لذكر ذلك، والنشرة تذكره. فلا تصب بقايا مادتين في وعاء واحد، ولا تستعمل قمعاً أو خرقة من مادة إلى أخرى. وعبوة بلا اسم لا يُشم ما فيها ليُعرف: تُعامل كأخطر ما قد تكون، وتُسلَّم لمن يتخلص منها.",
+   "text_en": "Some surface treatment materials react violently if they are mixed with paint thinner. The label may have no room to say so; the sheet says it. So do not pour the remains of two materials into one container, and do not carry a funnel or a rag from one material to another. And you do not smell a container without a name to find out what is in it: it is treated as the most dangerous thing it could be, and handed over to whoever disposes of it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: كل موضع له مادته",
+   "label_en": "Show on the airplane: each place has its own material",
+   "parts": [
+    "windshield",
+    "propeller",
+    "brake_line",
+    "battery",
+    "wing_skin"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "تجد في الرف زجاجة ماء شرب فيها سائل صافٍ، وعليها بخط اليد «للتنظيف». ماذا تفعل بها؟",
+   "q_en": "You find on the shelf a drinking-water bottle with a clear liquid, marked by hand \"for cleaning\". What do you do with it?",
+   "a_ar": "لا تستعملها ولا تشمها ولا تتركها. أبعدها عن الناس والطائرة، وأخبر المسؤول. اسم غير محدد يعني أنك لا تملك نشرتها، فلا تعرف خطرها ولا علاجها.",
+   "a_en": "Do not use it, do not smell it and do not leave it there. Keep it away from people and the airplane, and tell the person in charge. An unspecific name means that you do not have its sheet, so you know neither its danger nor the remedy."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: قراءة نصف الاسم. و«صديق للبيئة» يعني عند بعضهم «آمن للجلد»، وهذا غير صحيح دائماً. وبنزين الطيران لغسل قطعة. وصب المذيب في كأس أو زجاجة شرب. وخرقة مشبعة تُترك في زاوية.\n\nوالخلاصة: اللون يقول أي خطر، والرقم كم، والنشرة ماذا تفعل. البخار هو ما يحترق، ونقطة الوميض تقول متى. لا خلط، ولا عبوة بلا اسم. ثم افتحها.",
+   "text_en": "Mistakes that keep coming back: reading half the name. Some take \"environmentally friendly\" to mean \"safe for the skin\", and that is not always true. Aviation gasoline for washing a part. Pouring a solvent into a cup or a drinking bottle. A soaked rag left in a corner.\n\nIn short: the color says which hazard, the number how much, and the sheet what to do. It is the vapor that burns, and the flash point says when. No mixing, and no container without a name. Then open it."
+  }
+ ],
+ "key_terms": [
+  "safety_data_sheet",
+  "risk_diamond",
+  "flash_point",
+  "stoddard_solvent",
+  "ppe"
+ ],
+ "facts_used": [
+  "firstaid.fuel_eye_flush",
+  "solvent.clean_flash_min",
+  "solvent.mek_flash",
+  "temp.water_freeze_f"
+ ],
+ "parts": [
+  "windshield",
+  "propeller",
+  "brake_line",
+  "battery",
+  "wing_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ترى على عبوة معيّناً: الأحمر 4 والأزرق 2 والأصفر 3. ما الخطر الأشد؟",
+   "q_en": "You see a diamond on a container: red 4, blue 2, yellow 3. Which hazard is the most severe?",
+   "choices_ar": [
+    "الأذى الصحي",
+    "التفاعل مع مواد أخرى",
+    "الاشتعال",
+    "لا فرق بينها"
+   ],
+   "choices_en": [
+    "Harm to health",
+    "Reaction with other materials",
+    "Flammability",
+    "There is no difference"
+   ],
+   "answer": 2,
+   "explain_ar": "الأحمر للاشتعال، والأربعة أعلى درجة. ومع ذلك تبقى الأرقام الأخرى خطراً يجب احترامه.",
+   "explain_en": "Red is for flammability, and four is the highest degree. The other numbers still remain hazards to respect."
+  },
+  {
+   "q_ar": "ما معنى W وعليها خط في القسم الأبيض؟",
+   "q_en": "What does a W with a line through it in the white part mean?",
+   "choices_ar": [
+    "المادة تتفاعل بشدة مع الماء",
+    "تُغسل بالماء فقط",
+    "مادة سائلة",
+    "تُحفظ في مكان رطب"
+   ],
+   "choices_en": [
+    "The material reacts strongly with water",
+    "It is washed off with water only",
+    "It is a liquid",
+    "It is stored in a damp place"
+   ],
+   "answer": 0,
+   "explain_ar": "لا ماء عليها، لا للإطفاء ولا للغسل. النشرة تقول ما البديل.",
+   "explain_en": "No water on it, neither to put it out nor to wash it off. The sheet says what to use instead."
+  },
+  {
+   "q_ar": "أين تجد ما تفعله إن وصلت المادة إلى عينك؟",
+   "q_en": "Where do you find what to do if the material reaches your eye?",
+   "choices_ar": [
+    "في رقم القسم الأزرق",
+    "في اسم المادة",
+    "في لون السائل",
+    "في نشرة السلامة"
+   ],
+   "choices_en": [
+    "In the number of the blue part",
+    "In the name of the material",
+    "In the color of the liquid",
+    "In the safety data sheet"
+   ],
+   "answer": 3,
+   "explain_ar": "المعيّن يقول كم الخطر، والنشرة تقول ماذا تفعل. اقرأها قبل أن تحتاجها.",
+   "explain_en": "The diamond says how great the hazard is, and the sheet says what to do. Read it before you need it."
+  },
+  {
+   "q_ar": "لماذا تكون عبوة MEK مفتوحة خطرة حتى في يوم بارد؟",
+   "q_en": "Why is an open container of MEK dangerous even on a cold day?",
+   "choices_ar": [
+    "لأن السائل يتجمد وينفجر",
+    "لأن نقطة وميضه أدنى من درجة تجمد الماء، فيعطي بخاراً يشتعل",
+    "لأن البرد يزيد سميته",
+    "لأنه لا يتبخر"
+   ],
+   "choices_en": [
+    "Because the liquid freezes and explodes",
+    "Because its flash point is below the freezing point of water, so it gives off a vapor that burns",
+    "Because the cold makes it more toxic",
+    "Because it does not evaporate"
+   ],
+   "answer": 1,
+   "explain_ar": "الذي يحترق هو البخار. ونقطة الوميض المنخفضة تعني بخاراً كافياً حتى في البرد.",
+   "explain_en": "What burns is the vapor. A low flash point means enough vapor even in the cold."
+  },
+  {
+   "q_ar": "بقي قليل من مادة معالجة السطوح وقليل من مرقق الدهان. أين تضعهما؟",
+   "q_en": "A little surface treatment material and a little paint thinner are left. Where do you put them?",
+   "choices_ar": [
+    "معاً في وعاء واحد لتوفير المكان",
+    "كلاً في عبوته باسمه، ولا يختلطان",
+    "في مصرف الأرض",
+    "في زجاجة ماء فارغة"
+   ],
+   "choices_en": [
+    "Together in one container to save space",
+    "Each in its own named container, never mixed",
+    "Down the floor drain",
+    "In an empty water bottle"
+   ],
+   "answer": 1,
+   "explain_ar": "بعض هذه المواد يتفاعل بعنف مع مرقق الدهان. وعبوة بلا اسم فخ لمن يأتي بعدك.",
+   "explain_en": "Some of these materials react violently with paint thinner. And a container without a name is a trap for the next person."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-2 and 1-3 with Figure 1-2 (risk diamond, what the data sheet holds); Chapter 8, p. 8-22 (label and sheet, violent reaction with thinner), p. 8-25 (low flash point liquids not for cleaning, labeled containers), p. 8-27 (flash points, the two naphthas, review of the sheet)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 7, p. 7-52 (what the sheet lists); Chapter 8, p. 8-21 (storage, rags, protection)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, p. 17-13 and 17-14 (first aid differs by fluid: hydraulic fluid, oil, fuel)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-19 and 6-20 (oil: data sheet, skin and eye contact)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-23 (cleaning the propeller) and p. 8-24 (interior: read the solvent's instructions and test on a hidden place)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أدنى حرارة يعطي عندها السائل بخاراً يكفي ليومض.",
+   "reason": "Definition as in AF p. 12-2 and the glossary of AF; the numbers are in facts.d with status needs_review."
+  },
+  {
+   "claim_ar": "عبوة بلا اسم تُعامل كأخطر ما قد تكون.",
+   "reason": "Common shop safety practice; GEN p. 8-25 asks only for appropriately labeled containers."
+  },
+  {
+   "claim_ar": "النشرات الحديثة قد تأتي بترتيب موحد من الأقسام.",
+   "reason": "The library's books (GEN p. 1-2) say only that the place of the information may vary by maker. Current rules on the sheet's section order were not opened here, so the lesson does not name them."
+  },
+  {
+   "claim_ar": "يمنع كتاب FAA السوائل ذات نقطة الوميض المنخفضة، ومنها النفثا وMEK، ثم يذكرهما في صفحة أخرى بين المنظفات.",
+   "reason": "GEN p. 8-25 says low flash point (Class I) liquids, naming acetone, aviation gasoline, MEK, naphtha and toluol, are not to be used for aircraft cleaning; GEN p. 8-27 describes aliphatic naphtha and MEK as cleaning materials to be used with care. The lesson takes the safer statement and names both."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,342 @@
+{
+ "id": "P216",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 216,
+ "title_ar": "قراءة جدول مسافة الإقلاع",
+ "title_en": "Reading a takeoff distance table",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يقول ماذا يعني كل رقم من الرقمين في خانة جدول الإقلاع، وأين يبدأ وأين ينتهي.",
+  "أن يقرأ مسافة تقع بين صفين أو عمودين بالاستيفاء، وأن يختار متى يأخذ الصف الأعلى كاملاً.",
+  "أن يطبق ملاحظات الريح والعشب المكتوبة مع الجدول على الرقم الصحيح.",
+  "أن يكتشف قراءة خاطئة بنظرة إلى الخانات المجاورة."
+ ],
+ "objectives_en": [
+  "To say what each of the two numbers in a cell of a takeoff table means, where it starts and where it ends.",
+  "To read a distance that falls between two rows or two columns by interpolation, and to choose when to take the higher row whole.",
+  "To apply the wind and grass notes printed with the table to the right number.",
+  "To catch a wrong reading by a look at the cells around it."
+ ],
+ "summary_ar": "في كل خانة من جدول الإقلاع رقمان يبدآن من نقطة واحدة وينتهيان في نقطتين. تعلّم ماذا يعني كل منهما، وكيف تقرأ ما بين صفين، وكيف تطبق الملاحظات المكتوبة مع الجدول من غير أن تخطئ الرقم الذي تعود إليه.",
+ "summary_en": "Each cell of a takeoff table holds two numbers that start at one point and end at two. Learn what each one means, how to read between two rows, and how to apply the notes printed with the table without taking the wrong number as the base.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "جدول الإقلاع في دليل الطائرة صفحة مليئة بالأرقام. مطارك على ارتفاع لا يذكره أي صف، والحرارة بين عمودين، والمدرج عشبي، والريح خفيفة من الخلف. أين رقمك أنت؟\n\nفي الدرس P041 عرفت ما الذي يحدد مسافة الإقلاع، وخطوات استعمال الجدول. هنا نقف عند الخانة نفسها: ماذا يعني الرقمان فيها، وكيف تقرأ ما بين خانتين، وماذا تفعل الملاحظات المكتوبة مع الجدول.",
+   "text_en": "The takeoff table in the airplane's handbook is a page full of numbers. Your field is at an altitude that no row shows, the temperature is between two columns, the runway is grass, and there is a light wind from behind. Where is your own number?\n\nIn lesson P041 you learned what decides the takeoff distance, and the steps for using the table. Here we stop at the cell itself: what its two numbers mean, how to read between two cells, and what the notes printed with the table do."
+  },
+  {
+   "type": "text",
+   "heading": "رقمان في كل خانة",
+   "heading_en": "Two numbers in each cell",
+   "text": "يبدأ الرقمان من نقطة واحدة: حيث تحرر الفرامل. الأول مسافة الدرج على الأرض (Ground roll)، وتنتهي حيث تترك العجلات المدرج. والثاني مسافة الإقلاع الكلية (Total takeoff distance)، وتنتهي حيث تمر الطائرة فوق عائق مرجعي ارتفاعه {{fact:phak.to_obstacle}}.\n\nإذن الرقم الثاني يحوي الأول، فلا تجمعهما. والفرق بينهما هو ما تقطعه الطائرة في الجو قبل أن تعلو العائق. فإذا كانت في نهاية المدرج أشجار، فالرقم الثاني هو الذي يقرر.\n\nوللجدول اتجاه: كلما نزلت صفاً زاد الارتفاع الضغطي (Pressure altitude) وطالت المسافة، وكلما انتقلت إلى عمود أحر طالت أيضاً. احفظ هذا الاتجاه، فهو فحص سريع لكل رقم تقرؤه. وحين نقول هنا «الصف الأعلى» نقصد صف الارتفاع الأعلى، وإن كان مطبوعاً تحت الآخر.",
+   "text_en": "Both numbers start at one point: where you release the brakes. The first is the ground roll, and it ends where the wheels leave the runway. The second is the total takeoff distance, and it ends where the airplane passes over a reference obstacle {{fact:phak.to_obstacle}} high.\n\nSo the second number contains the first: do not add them. The difference between them is what the airplane covers in the air before it is above the obstacle. If there are trees at the end of the runway, it is the second number that decides.\n\nThe table also has a direction: with each row down, the pressure altitude is higher and the distance is longer, and with each step to a hotter column it is longer too. Remember this direction, because it is a quick check on every number you read. When we say \"the higher row\" here, we mean the row of the higher altitude, although it is printed under the other one."
+  },
+  {
+   "type": "text",
+   "heading": "ما بين صفين",
+   "heading_en": "Between two rows",
+   "text": "خذ مثال كتاب التدريب. في عمود {{fact:phak.interp_oat}} مسافة الدرج {{fact:phak.interp_low}} على ارتفاع {{fact:phak.interp_alt_low}}، و{{fact:phak.interp_high}} على ارتفاع {{fact:phak.interp_alt_high}}. ومطارك في منتصف الطريق، على {{fact:phak.interp_alt}}. اجمع الرقمين واقسم على اثنين: الجواب نحو {{fact:phak.interp_mid}}.\n\nهذا هو الاستيفاء (Interpolation): تفترض أن المسافة تكبر بالتدريج بين الصفين، فتأخذ من الفرق بقدر ما قطعت من الطريق. في الوسط نصف الفرق، وعند ربع الطريق ربعه.\n\nوهناك طريق أبسط: خذ الصف الأعلى كاملاً كأن مطارك عليه. يقول كتاب التدريب إن القيم الأسوأ قليلاً من الواقع تعطي تقديراً معقولاً وهامش أمان صغيراً. وفي المثال المحلول في كتاب معلومات السيسنا 172S يدخل الطيار الجدول بالوزن الأعلى والارتفاع الأعلى والحرارة الأعلى.",
+   "text_en": "Take the training handbook's example. In the {{fact:phak.interp_oat}} column the ground roll is {{fact:phak.interp_low}} at {{fact:phak.interp_alt_low}}, and {{fact:phak.interp_high}} at {{fact:phak.interp_alt_high}}. Your field is halfway, at {{fact:phak.interp_alt}}. Add the two numbers and divide by two: the answer is about {{fact:phak.interp_mid}}.\n\nThis is interpolation: you assume that the distance grows gradually between the two rows, so you take as much of the difference as the part of the way you have gone. In the middle it is half the difference, and at a quarter of the way it is a quarter.\n\nThere is a simpler way: take the higher row whole, as if your field were on it. The training handbook says that values slightly worse than the real ones give a reasonable estimate and a small margin of safety. And in the worked example of the Cessna 172S information manual, the pilot enters the table with the next higher weight, altitude and temperature."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "shelf_runways",
+   "caption": "صفوف الجدول رفوف على جبل: أين تقرأ ما بين رفين؟",
+   "caption_en": "The rows of the table are shelves on a mountain: where do you read between two of them?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.22,
+     "text": "كل رف صف من الجدول. الطائرة نفسها تبدأ من الجميع معاً، وتترك الأرض متأخرة كلما علا الرف.",
+     "text_en": "Each shelf is a row of the table. The same airplane starts on all of them together, and the higher the shelf, the later it leaves the ground."
+    },
+    {
+     "at": 0.24,
+     "show": 0.43,
+     "text": "مطارك بين رفين. صِل نهايتي الدرج بخط مستقيم، واقرأ المسافة على ارتفاعك أنت: هذا هو الاستيفاء.",
+     "text_en": "Your field is between two shelves. Join the two ends of the roll with a straight line and read the distance at your own height: this is interpolation."
+    },
+    {
+     "at": 0.45,
+     "show": 0.54,
+     "text": "أو خذ الرف الأعلى كاملاً. حساب أقل ومسافة أطول، والزيادة هامش في صفك.",
+     "text_en": "Or take the shelf above whole. Less arithmetic and a longer distance, and the extra is a margin on your side."
+    },
+    {
+     "at": 0.565,
+     "show": 0.73,
+     "text": "العمود الأحر يطيل كل درج. الخط المتقطع نهايته القديمة، والرفوف الأعلى تطول أكثر.",
+     "text_en": "The hotter column makes every roll longer. The dashed mark is where it ended before, and the higher shelves grow more."
+    },
+    {
+     "at": 0.755,
+     "show": 0.97,
+     "text": "والرقم الثاني يبدأ من النقطة نفسها، ويستمر في الجو حتى تمر الطائرة فوق العائق. فهو يحوي الأول.",
+     "text_en": "The second number starts at the same point and goes on in the air until the airplane is over the obstacle. So it contains the first."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "حساب الاستيفاء، خطوة خطوة",
+   "title_en": "Interpolation, step by step",
+   "items": [
+    "اقرأ رقمي الصفين اللذين تقع بينهما، في العمود نفسه وبالوزن نفسه.",
+    "اطرح الأصغر من الأكبر. هذا هو الفرق الذي تقسمه.",
+    "احسب أين أنت بين الصفين: نصف الطريق، أم ربعه، أم غير ذلك.",
+    "خذ هذا القدر من الفرق، وأضفه إلى الرقم الأصغر.",
+    "إذا كانت حرارتك بين عمودين أيضاً، فأعد الحساب في العمود الثاني، ثم استوفِ بين الجوابين.",
+    "انظر إلى الجواب. إذا خرج عن الرقمين اللذين بدأت بهما فقد أخطأت."
+   ],
+   "items_en": [
+    "Read the numbers of the two rows you are between, in the same column and at the same weight.",
+    "Take the smaller from the larger. This is the difference you will divide.",
+    "Work out where you are between the rows: half of the way, a quarter, or some other part.",
+    "Take that part of the difference and add it to the smaller number.",
+    "If your temperature is between two columns too, do the same in the second column, then interpolate between the two answers.",
+    "Look at the answer. If it is outside the two numbers you started with, you have made a mistake."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الملاحظات جزء من الجدول",
+   "heading_en": "The notes are part of the table",
+   "text": "أرقام الخانات لمدرج معبّد مستوٍ جاف بلا ريح. فإذا اختلف يومك، جاء دور الملاحظات المكتوبة مع الجدول. تجدها فوق الأرقام في كتاب التدريب، وتحتها في دليل السيسنا 172S، والنسب فيهما واحدة:\n• ريح أمامية: أنقص المسافتين {{fact:phak.to_note_pct}} لكل {{fact:phak.to_note_head}}.\n• ريح خلفية حتى {{fact:phak.to_note_tail_max}}: زد المسافتين {{fact:phak.to_note_pct}} لكل {{fact:phak.to_note_tail}}.\n• عشب جاف: زد المسافتين {{fact:phak.to_note_grass}} من رقم الدرج.\n\nقارن السطرين الأولين: عقدتان من الخلف تأخذان منك ما تعطيه تسع عقد من الأمام. وانتبه في العشب: النسبة من رقم الدرج وحده، ثم تضيف الناتج نفسه إلى الرقمين. فالعشب يبطئك ما دامت العجلات عليه، لا في الجو. وهذه النسب لهذا الجدول وحده، ولجدول الهبوط نسبه.",
+   "text_en": "The numbers in the cells are for a paved, level, dry runway with no wind. When your day is different, it is the turn of the notes printed with the table. In the training handbook they are above the numbers, in the Cessna 172S handbook below them, and the percentages are the same in both:\n• Headwind: shorten both distances by {{fact:phak.to_note_pct}} for each {{fact:phak.to_note_head}}.\n• Tailwind up to {{fact:phak.to_note_tail_max}}: lengthen both distances by {{fact:phak.to_note_pct}} for each {{fact:phak.to_note_tail}}.\n• Dry grass: lengthen both distances by {{fact:phak.to_note_grass}} of the ground roll figure.\n\nCompare the first two lines: two knots from behind take from you what nine knots from ahead give. And be careful with grass: the percentage is of the ground roll alone, and then you add that same result to both numbers. Grass slows you while the wheels are on it, not in the air. These percentages belong to this table only; the landing table has its own."
+  },
+  {
+   "type": "text",
+   "heading": "مثال كامل",
+   "heading_en": "A full example",
+   "text": "المسألة من كتاب التدريب: الوزن {{fact:phak.to_ex_weight}}، والارتفاع الضغطي {{fact:phak.interp_alt_high}}، والحرارة {{fact:phak.to_ex_oat}}، والريح أمامية {{fact:phak.to_ex_wind}}.\n\nتعطي الخانة {{fact:phak.to_ex_roll}} للدرج، و{{fact:phak.to_ex_total}} للمسافة الكلية. والريح ضعف ما في الملاحظة، فالتخفيض ضعف النسبة: {{fact:phak.to_ex_cut}}. يبقى للدرج {{fact:phak.to_ex_roll_wind}}، وللمسافة الكلية {{fact:phak.to_ex_total_wind}}.\n\nلاحظ أن التخفيض طُبق على الرقمين. وبقي ما لا تذكره هذه الملاحظات: ميل المدرج، والعشب المبتل، وهامشك أنت. راجع الدرس P218.",
+   "text_en": "The problem is from the training handbook: weight {{fact:phak.to_ex_weight}}, pressure altitude {{fact:phak.interp_alt_high}}, temperature {{fact:phak.to_ex_oat}}, headwind {{fact:phak.to_ex_wind}}.\n\nThe cell gives {{fact:phak.to_ex_roll}} for the ground roll and {{fact:phak.to_ex_total}} for the total distance. The wind is twice the one in the note, so the cut is twice the percentage: {{fact:phak.to_ex_cut}}. That leaves {{fact:phak.to_ex_roll_wind}} for the roll and {{fact:phak.to_ex_total_wind}} for the total distance.\n\nNotice that the cut is applied to both numbers. What these notes do not cover is still left: the slope of the runway, wet grass, and your own margin. See lesson P218."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "هذه أرقام للتعلم",
+   "title_en": "These numbers are for learning",
+   "text": "أرقام المثال لطائرة كتاب التدريب، لا لطائرتك. الحساب الحقيقي يؤخذ من دليل الطائرة التي ستطيرها، ومن الورقة الخاصة بوزنها. وقد قيست المسافات بطائرة جديدة بحال جيدة. فإذا كانت طائرتك أقدم، أو إطارها ناقص الهواء، طالت المسافة ولن يخبرك الجدول.",
+   "text_en": "The numbers of the example are for the training handbook's airplane, not for yours. The real calculation is made from the handbook of the airplane you are going to fly, and from the sheet for its weight. The distances were measured with a new airplane in good order. If yours is older, or a tire is low on air, the distance is longer, and the table will not tell you."
+  },
+  {
+   "type": "show3d",
+   "label": "ما يفترضه الجدول: القلابات والمروحة والعجلات",
+   "label_en": "What the table assumes: the flaps, the propeller and the wheels",
+   "parts": [
+    "wing_flaps",
+    "propeller",
+    "main_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة ما تذكره شروط الجدول وملاحظاته: القلابات والخانق والخليط",
+   "label_en": "Show in the cockpit what the table's conditions and notes name: the flaps, the throttle and the mixture",
+   "panel": "nxi",
+   "hotspots": [
+    "flap_lever_indicator",
+    "throttle",
+    "mixture"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "في جدول كتاب التدريب خانة طُبع فيها رقم الدرج {{fact:phak.misprint_roll}}، والمسافة الكلية {{fact:phak.misprint_total}}. ماذا تفعل بها؟",
+   "q_en": "In the training handbook's table there is a cell with a printed ground roll of {{fact:phak.misprint_roll}} and a total distance of {{fact:phak.misprint_total}}. What do you do with it?",
+   "a_ar": "لا أستعملها. الدرج جزء من المسافة الكلية، فلا يمكن أن يزيد عليها: في الخانة خطأ طباعة. أنظر إلى الصف الذي قبله والعمودين المجاورين فأرى أن رقم الدرج وحده شاذ.",
+   "a_en": "I do not use it. The ground roll is part of the total distance, so it can never be larger: the cell holds a printing mistake. I look at the row before it and the two columns beside it, and I see that only the ground roll number does not fit."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء الشائعة أن تجمع الرقمين، أو أن تنظر إلى الدرج وحده وفي نهاية المدرج عائق. ومنها أن تأخذ نسبة العشب من المسافة الكلية، أو أن تعامل الريح الخلفية كالأمامية. ومنها أن تقرأ ورقة وزن آخر، أو أن تخترع رقماً لخانة فيها شَرطات بدل الأرقام.\n\nالخلاصة: رقمان من بداية واحدة، والثاني يحوي الأول. بين صفين استوفِ، أو خذ الصف الأعلى. ثم طبق الملاحظات كما كُتبت، كل نسبة على رقمها، وانظر هل يتفق الجواب مع اتجاه الجدول.",
+   "text_en": "Common mistakes are to add the two numbers, or to look only at the ground roll when there is an obstacle at the end of the runway. Others are to take the grass percentage from the total distance, or to treat a tailwind like a headwind. Others again are to read the sheet of another weight, or to invent a number for a cell that has dashes instead of figures.\n\nSummary: two numbers with one start, and the second contains the first. Between two rows, interpolate or take the higher row. Then apply the notes as they are written, each percentage to its own number, and see whether the answer agrees with the direction of the table."
+  }
+ ],
+ "key_terms": [
+  "performance_chart",
+  "ground_roll",
+  "takeoff_distance",
+  "interpolation",
+  "pressure_altitude",
+  "headwind_component",
+  "short_field_takeoff"
+ ],
+ "facts_used": [
+  "phak.to_obstacle",
+  "phak.interp_oat",
+  "phak.interp_low",
+  "phak.interp_alt_low",
+  "phak.interp_high",
+  "phak.interp_alt_high",
+  "phak.interp_alt",
+  "phak.interp_mid",
+  "phak.to_note_pct",
+  "phak.to_note_head",
+  "phak.to_note_tail_max",
+  "phak.to_note_tail",
+  "phak.to_note_grass",
+  "phak.to_ex_weight",
+  "phak.to_ex_oat",
+  "phak.to_ex_wind",
+  "phak.to_ex_roll",
+  "phak.to_ex_total",
+  "phak.to_ex_cut",
+  "phak.to_ex_roll_wind",
+  "phak.to_ex_total_wind",
+  "phak.misprint_roll",
+  "phak.misprint_total"
+ ],
+ "parts": [
+  "wing_flaps",
+  "propeller",
+  "main_wheel_tire"
+ ],
+ "cockpit": [
+  "flap_lever_indicator",
+  "throttle",
+  "mixture"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الفرق بين الرقمين في الخانة الواحدة؟",
+   "q_en": "What is the difference between the two numbers in one cell?",
+   "choices_ar": [
+    "المسافة التي تلزم للتوقف إذا ألغيت الإقلاع",
+    "مسافة الإقلاع بريح ومسافته بلا ريح",
+    "ما تقطعه الطائرة في الجو حتى تمر فوق العائق",
+    "هامش الأمان الذي أضافه الصانع"
+   ],
+   "choices_en": [
+    "The distance needed to stop if you reject the takeoff",
+    "The takeoff with wind and the takeoff without wind",
+    "What the airplane covers in the air until it passes over the obstacle",
+    "The safety margin added by the manufacturer"
+   ],
+   "answer": 2,
+   "explain_ar": "الأول ينتهي حيث تترك العجلات المدرج، والثاني ينتهي فوق العائق، وكلاهما يبدأ من تحرير الفرامل.",
+   "explain_en": "The first ends where the wheels leave the runway, the second ends above the obstacle, and both start at the brake release."
+  },
+  {
+   "q_ar": "مطارك عند ربع الطريق بين صفين. كيف تستوفي؟",
+   "q_en": "Your field is a quarter of the way between two rows. How do you interpolate?",
+   "choices_ar": [
+    "أضيف ربع الفرق إلى الرقم الأصغر",
+    "آخذ متوسط الرقمين دائماً",
+    "أضيف ربع الرقم الأكبر إلى الأصغر",
+    "أطرح ربع الفرق من الرقم الأصغر"
+   ],
+   "choices_en": [
+    "I add a quarter of the difference to the smaller number",
+    "I always take the average of the two numbers",
+    "I add a quarter of the larger number to the smaller",
+    "I take a quarter of the difference from the smaller number"
+   ],
+   "answer": 0,
+   "explain_ar": "تأخذ من الفرق بقدر ما قطعت من الطريق. والمتوسط صحيح في الوسط فقط.",
+   "explain_en": "You take as much of the difference as the part of the way you have gone. The average is right only in the middle."
+  },
+  {
+   "q_ar": "ملاحظة العشب تقول: زد المسافتين نسبة من رقم الدرج. كيف تطبقها؟",
+   "q_en": "The grass note says: lengthen both distances by a percentage of the ground roll. How do you apply it?",
+   "choices_ar": [
+    "أحسب نسبة من كل رقم على حدة",
+    "أزيد رقم الدرج وحده وأترك الثاني",
+    "أحسب النسبة من مجموع الرقمين",
+    "أحسبها من الدرج وأضيف الناتج نفسه إلى الرقمين"
+   ],
+   "choices_en": [
+    "I take the percentage of each number separately",
+    "I lengthen the ground roll only and leave the second",
+    "I take the percentage of the two numbers added together",
+    "I take it from the ground roll and add that same result to both numbers"
+   ],
+   "answer": 3,
+   "explain_ar": "العشب يطيل الجزء الذي تقطعه العجلات. وهذه الزيادة تدخل في الرقمين لأن الثاني يحوي الأول.",
+   "explain_en": "Grass lengthens the part covered on the wheels. That increase goes into both numbers, because the second contains the first."
+  },
+  {
+   "q_ar": "المدرج قصير، ومعك ريح خلفية خفيفة. ماذا يقول الجدول؟",
+   "q_en": "The runway is short and you have a light tailwind. What does the table say?",
+   "choices_ar": [
+    "الريح الخفيفة لا تغير شيئاً",
+    "العقدة من الخلف تطيل أكثر بكثير مما تقصّر عقدة من الأمام",
+    "أنقص المسافة بالنسبة نفسها كالريح الأمامية",
+    "الريح تؤثر في المسافة الكلية فقط"
+   ],
+   "choices_en": [
+    "A light wind changes nothing",
+    "A knot from behind lengthens far more than a knot from ahead shortens",
+    "I shorten the distance by the same percentage as for a headwind",
+    "The wind changes only the total distance"
+   ],
+   "answer": 1,
+   "explain_ar": "النسبة نفسها تأتي من عقد أقل بكثير إذا كانت الريح من الخلف. إقلاعك في الاتجاه الآخر قد يكون هو الجواب.",
+   "explain_en": "The same percentage comes from far fewer knots when the wind is from behind. Taking off in the other direction may be the answer."
+  },
+  {
+   "q_ar": "قرأت في الصف الأعلى رقماً أصغر من رقم الصف الأدنى، وفي العمود نفسه. ماذا يعني هذا؟",
+   "q_en": "In the row for the higher altitude you read a smaller number than in the row for the lower one, in the same column. What does it mean?",
+   "choices_ar": [
+    "الهواء الرقيق يقصّر الدرج",
+    "الصف الأعلى لوزن أخف دائماً",
+    "أخطأت القراءة أو في الجدول خطأ، فأعيد وأقارن",
+    "يجب أن أستوفي بينهما"
+   ],
+   "choices_en": [
+    "Thin air shortens the ground roll",
+    "The higher row is always for a lighter weight",
+    "I have misread it or the table has a mistake, so I read again and compare",
+    "I must interpolate between them"
+   ],
+   "answer": 2,
+   "explain_ar": "في العمود الواحد تطول المسافة مع الارتفاع. رقم يخالف الاتجاه يحتاج إلى قراءة ثانية قبل أن تستعمله.",
+   "explain_en": "In one column the distance grows with altitude. A number that goes against the direction needs a second reading before you use it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Performance Charts and Interpolation, pp. 11-19 to 11-20 (Figure 11-21); Takeoff Charts, Sample Problem 3, pp. 11-20 to 11-22 (Figure 11-24)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Sample Problem, Takeoff, pp. 5-3 to 5-5; Figure 5-5, Short Field Takeoff Distance, pp. 5-14 to 5-16 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الاستيفاء من كتاب التدريب: رقما الصفين ورقم الوسط",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "ملاحظات الريح والعشب المكتوبة مع جدول المثال",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "المثال الكامل من كتاب التدريب: الدرج والمسافة الكلية قبل الريح وبعدها",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الخانة التي طُبع فيها الدرج أكبر من المسافة الكلية",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

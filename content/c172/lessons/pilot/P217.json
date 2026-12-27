@@ -1,0 +1,315 @@
+{
+ "id": "P217",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 217,
+ "title_ar": "مركّبات الريح: الأمامية والخلفية والجانبية",
+ "title_en": "Headwind, tailwind and crosswind components",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يحسب الزاوية بين الريح والمدرج، وأن ينتبه إلى أي شمال نُسبت الريح.",
+  "أن يشرح لماذا يكون مجموع الجزأين أكبر من سرعة الريح.",
+  "أن يستعمل حيلة الساعة للريح المستعرضة، ويقول متى تصح ومتى تعطي أكثر من الحقيقة.",
+  "أن يعرف متى تصير الريح خلفية، وماذا يكسب من الطرف الآخر للمدرج."
+ ],
+ "objectives_en": [
+  "To work out the angle between the wind and the runway, and to notice which north the wind is given from.",
+  "To explain why the two parts add up to more than the wind speed.",
+  "To use the clock trick for the crosswind, and to say when it is exact and when it gives more than the truth.",
+  "To know when the wind becomes a tailwind, and what the other end of the runway gives."
+ ],
+ "summary_ar": "اتجاه الريح رقم، واتجاه المدرج رقم، وما تحتاجه ليس في أي منهما. تعلّم كيف تقسم الريح إلى جزء على طول المدرج وجزء عمودي عليه، بالمخطط أولاً ثم بساعة في رأسك، ومتى تخدعك هذه الساعة.",
+ "summary_en": "The wind has a number, the runway has a number, and what you need is in neither. Learn how to divide the wind into a part along the runway and a part across it, first with the chart and then with a clock in your head, and when that clock deceives you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تقول المحطة اتجاه الريح وسرعتها، ورقم المدرج أمامك. لكن سؤالك غير ذلك: كم من هذه الريح يقصّر إقلاعي؟ وكم منها يدفعني إلى الجانب؟ وهل فيها جزء يأتي من الخلف؟\n\nعلّمك الدرس P044 ماذا تفعل بأدوات التحكم أمام ريح مستعرضة. هنا نحسب فقط: نقسم الريح إلى مركّباتها، وتسمى مكوّناتها أيضاً، أي أجزائها، على الورق ثم في الرأس. ونفهم لماذا تصح الحيلة التي يستعملها الطيارون، وأين تخدعهم.",
+   "text_en": "The station gives the wind's direction and speed, and the runway number is in front of you. But your question is a different one: how much of this wind shortens my takeoff? How much of it pushes me sideways? And does some of it come from behind?\n\nLesson P044 taught you what to do with the controls in a crosswind. Here we only calculate: we divide the wind into its components, that is its parts, on paper and then in the head. And we see why the trick that pilots use is right, and where it deceives them."
+  },
+  {
+   "type": "text",
+   "heading": "الزاوية أولاً",
+   "heading_en": "The angle first",
+   "text": "رقم المدرج هو اتجاهه مقرّباً إلى أقرب عشر درجات، بعد حذف الصفر الأخير. اطرح من هذا الاتجاه اتجاه الريح، تحصل على زاوية الريح. وإذا زاد الفرق على نصف دائرة فاطرحه من الدائرة الكاملة. وتذكر أن اتجاه الريح هو الجهة التي تأتي منها.\n\nوانتبه إلى الشمال. رقم المدرج منسوب إلى الشمال المغناطيسي، ومثله الريح في البث الصوتي للمطار. أما في تقرير الطقس المكتوب (METAR) فالريح منسوبة إلى الشمال الحقيقي. فإذا كان الفرق بين الشمالين كبيراً حيث تطير، فصحّح قبل أن تطرح.",
+   "text_en": "The number of a runway is its direction rounded to the nearest ten degrees, with the last zero left out. Take the wind direction from this direction and you have the wind angle. If the difference is more than half a circle, take it from the full circle. And remember that the wind direction is the side it comes from.\n\nWatch the north. The runway number is measured from magnetic north, and so is the wind in the airport's voice broadcast. But in the written weather report (METAR) the wind is measured from true north. If the difference between the two norths is large where you fly, correct it before you subtract."
+  },
+  {
+   "type": "text",
+   "heading": "ظل السهم",
+   "heading_en": "The shadow of the arrow",
+   "text": "ارسم الريح سهماً طوله سرعتها. ضع مسطرة على طول المدرج، وأخرى عمودية عليه، وانظر إلى ظل السهم على كل منهما. الظل الأول هو مكوّن الرياح الأمامية (Headwind component)، والثاني هو مكوّن الرياح المستعرضة (Crosswind component).\n\nولا تتوقع أن يكون مجموعهما سرعة الريح. هما ضلعا مثلث قائم الزاوية، والريح ضلعه الأطول، فمجموعهما أكبر منها.\n\nوفي دليل الطائرة مخطط يعطيك الظلين. خذ مثال كتاب التدريب: مدرج اتجاهه {{fact:phak.wc_ex_rwy}}، وريح من {{fact:phak.wc_ex_from}} سرعتها {{fact:phak.wc_ex_wind}}. الزاوية {{fact:phak.wc_ex_angle}}، والمخطط يعطي {{fact:phak.wc_ex_head}} من الأمام و{{fact:phak.wc_ex_cross}} من الجانب.",
+   "text_en": "Draw the wind as an arrow whose length is its speed. Lay one ruler along the runway and another across it, and look at the arrow's shadow on each. The first shadow is the headwind component, and the second is the crosswind component.\n\nDo not expect them to add up to the wind speed. They are two sides of a right triangle and the wind is its longest side, so together they are more than the wind.\n\nThe airplane's handbook has a chart that gives you the two shadows. Take the training handbook's example: a runway whose direction is {{fact:phak.wc_ex_rwy}}, and a wind from {{fact:phak.wc_ex_from}} at {{fact:phak.wc_ex_wind}}. The angle is {{fact:phak.wc_ex_angle}}, and the chart gives {{fact:phak.wc_ex_head}} from ahead and {{fact:phak.wc_ex_cross}} from the side."
+  },
+  {
+   "type": "steps",
+   "title": "حيلة الساعة: اقرأ الزاوية كأنها دقائق",
+   "title_en": "The clock trick: read the angle as minutes",
+   "items": [
+    "خمس عشرة درجة: ربع ساعة. ربع الريح من الجانب.",
+    "ثلاثون درجة: نصف ساعة. نصف الريح من الجانب، كما في المثال.",
+    "خمس وأربعون درجة: ثلاثة أرباع الساعة. ثلاثة أرباع الريح. والحقيقة أقل قليلاً: نحو سبعة أعشار.",
+    "ستون درجة فأكثر: ساعة كاملة. احسب الريح كلها من الجانب. والحقيقة عند الستين نحو سبعة أثمان."
+   ],
+   "items_en": [
+    "Fifteen degrees: a quarter of an hour. A quarter of the wind is from the side.",
+    "Thirty degrees: half an hour. Half of the wind is from the side, as in the example.",
+    "Forty-five degrees: three quarters of an hour. Three quarters of the wind. The truth is a little less: about seven tenths.",
+    "Sixty degrees and more: a full hour. Count the whole wind as from the side. The truth at sixty is about seven eighths."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تصح الحيلة، ومتى تخدع؟",
+   "heading_en": "Why is the trick right, and when does it deceive?",
+   "text": "حيلة الساعة قاعدة تقريبية للرأس، ليست من دليل الطائرة. والمثلث هو الذي يبيّن متى تصح. في الزوايا الصغيرة ينمو الظل العمودي بانتظام تقريباً: كل درجة تضيف القدر نفسه. وعند الثلاثين يبلغ نصف السهم تماماً. والدقائق تفعل الشيء نفسه، فتتفق الساعة مع الحقيقة إلى هنا. بعدها يتباطأ الظل، لأن السهم يقترب من الوضع العمودي ولا يبقى له الكثير ليكسبه. أما الساعة فتواصل بالسرعة نفسها، فتعطيك أكثر من الحقيقة. وهذا خطأ في الجهة الآمنة: تظن الريح المستعرضة أقوى مما هي.\n\nلكن لا تقلب الحيلة لتحسب الريح الأمامية. في المثال بقي حتى العمودية ستون درجة، فتقول الساعة إن الريح كلها أمامية. وهي ليست كذلك. والخطأ هنا في الجهة الخطرة، لأنك ستنقص به مسافة الإقلاع. لهذا الجزء استعمل المخطط.",
+   "text_en": "The clock trick is a rule of thumb for the head; it does not come from the airplane's handbook. It is the triangle that shows when it is right. At small angles the shadow across the runway grows almost evenly: each degree adds the same amount. At thirty it reaches exactly half of the arrow. Minutes do the same, so the clock agrees with the truth up to here. After that the shadow slows down, because the arrow is coming close to square across and has little left to gain. The clock goes on at the same pace, so it gives you more than the truth. This is an error on the safe side: you think the crosswind is stronger than it is.\n\nBut do not turn the trick round to find the headwind. In the example there are sixty degrees left to square across, so the clock says that the whole wind is a headwind. It is not. And here the error is on the dangerous side, because you will use it to shorten your takeoff distance. For this part use the chart."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "clock_shadow",
+   "caption": "ظلّا الريح على المدرج، وساعة تقرأ الزاوية دقائق",
+   "caption_en": "The wind's two shadows on the runway, and a clock that reads the angle as minutes",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "الريح من الأمام تماماً. ظلها على طول المدرج كامل، ولا ظل لها على المسطرة العمودية. الساعة فارغة.",
+     "text_en": "The wind is straight from ahead. Its shadow along the runway is full, and it has no shadow on the ruler across. The clock is empty."
+    },
+    {
+     "at": 0.16,
+     "show": 0.36,
+     "text": "دارت ثلاثين درجة: نصف ساعة، ونصف الريح من الجانب. الساعة والحقيقة متساويتان.",
+     "text_en": "It has turned thirty degrees: half an hour, and half of the wind is from the side. The clock and the truth are equal."
+    },
+    {
+     "at": 0.38,
+     "show": 0.57,
+     "text": "عند الستين امتلأت الساعة، والظل لم يكتمل بعد. الساعة تعطيك أكثر من الحقيقة: خطأ في الجهة الآمنة.",
+     "text_en": "At sixty the clock is full, but the shadow is not complete yet. The clock gives you more than the truth: an error on the safe side."
+    },
+    {
+     "at": 0.59,
+     "show": 0.77,
+     "text": "تجاوزت الريح الجناح. ما زال فيها جزء مستعرض، لكن الظل الآخر عبر الصفر وصار ريحاً خلفية.",
+     "text_en": "The wind has passed the wing. It still has a crosswind part, but the other shadow has crossed zero and become a tailwind."
+    },
+    {
+     "at": 0.79,
+     "show": 0.97,
+     "text": "أقلع من الطرف الآخر: الريح نفسها، والجزء الخلفي صار أمامياً. والمستعرض بقي بطوله.",
+     "text_en": "Take off from the other end: the wind is the same, and the tailwind part is now a headwind. The crosswind has kept its length."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حين تتجاوز الريح الجناح",
+   "heading_en": "When the wind passes the wing",
+   "text": "حين تكون الريح عمودية تماماً يصير الظل على طول المدرج صفراً. وإذا دارت أكثر ظهر من الجهة الأخرى: صار مكوّن الرياح الخلفية (Tailwind component). لذلك ينزل مخطط السيسنا 172S تحت خط الصفر. وهذه الريح تبدو لك مستعرضة، لكنها تدفعك أيضاً من الخلف. وفي الدرس P216 رأيت كم تطيل عقدتان من الخلف مسافة الإقلاع.\n\nوالحل كثيراً ما يكون في المدرج نفسه، من طرفه الآخر: يصير الجزء الخلفي أمامياً بالمقدار نفسه. أما الجزء المستعرض فيبقى كما هو، ويأتيك من الجهة الأخرى.",
+   "text_en": "When the wind is exactly square across, its shadow along the runway becomes zero. If it turns further, the shadow appears on the other side: it has become a tailwind component. That is why the Cessna 172S chart goes below the zero line. Such a wind looks like a crosswind to you, but it also pushes you from behind. In lesson P216 you saw how much two knots from behind lengthen the takeoff distance.\n\nThe answer is often the same runway from its other end: the tailwind part becomes a headwind part of the same size. The crosswind part stays as it was, and comes to you from the other side."
+  },
+  {
+   "type": "show3d",
+   "label": "الجناح هو خط الفصل: ما يأتي من أمامه فيه جزء أمامي، وما يأتي من خلفه فيه جزء خلفي",
+   "label_en": "The wing is the dividing line: a wind from ahead of it has a headwind part, a wind from behind it has a tailwind part",
+   "parts": [
+    "wing",
+    "vertical_stabilizer"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "ضع اتجاه المدرج واتجاه الريح على قرص الاتجاه، وانظر إلى الزاوية بينهما",
+   "label_en": "Find the runway direction and the wind direction on the compass rose, and look at the angle between them",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "في الهبّات احسب الأسوأ",
+   "title_en": "In gusts, count the worse case",
+   "text": "هذه عادة حذرة، لا قاعدة من الدليل. إذا ذكر التقرير هبّة، فاحسب الريح المستعرضة بسرعة الهبّة، فقد تأتيك عند اللمس. واحسب فائدة الريح الأمامية بالريح الثابتة وحدها، فقد لا تكون الهبّة معك عند الإقلاع. ثم قارن الجانب بحدك الشخصي. وتذكر من الدرس P044 أن {{fact:wind.max_demo_xwind}} في دليل 172S قيمة أثبتها اختبار، لا حد تشغيلي ولا وعد لك.",
+   "text_en": "This is a careful habit, not a rule from the handbook. If the report gives a gust, work out the crosswind with the speed of the gust, because it may come at the touchdown. Work out the help of the headwind with the steady wind only, because the gust may not be with you at takeoff. Then compare the side part with your personal limit. And remember from lesson P044 that {{fact:wind.max_demo_xwind}} in the 172S handbook is a value shown in a test, not an operating limit and not a promise to you."
+  },
+  {
+   "type": "check",
+   "q_ar": "تأتي الريح من فوق كتفك الأيمن، من وراء الجناح قليلاً. يقول زميلك: هذه ريح مستعرضة، ولا تدخل في مسافة الإقلاع. هل هو على حق؟",
+   "q_en": "The wind comes over your right shoulder, from a little behind the wing. A friend says: this is a crosswind, and it does not enter the takeoff distance. Is he right?",
+   "a_ar": "لا. تجاوزت الريح الجناح، ففيها جزء خلفي صغير، والجدول يطيل المسافة حتى لعقدتين. أحسب الجزأين، ثم أسأل عن الطرف الآخر للمدرج، حيث يصير هذا الجزء أمامياً.",
+   "a_en": "No. The wind has passed the wing, so it has a small tailwind part, and the table lengthens the distance even for two knots. I work out both parts, and then I ask about the other end of the runway, where this part becomes a headwind."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء الشائعة أن تقارن سرعة الريح كلها بحدك من غير أن تحسب الزاوية. ومنها أن تطرح جزءاً من سرعة الريح لتحصل على الجزء الآخر، أو أن تأخذ الريح الأمامية من الساعة، أو أن تنسى أن الريح قد تجاوزت الجناح.\n\nالخلاصة: احسب الزاوية، ثم الظلين. للجانب تكفي الساعة: نصف الريح عند الثلاثين، وكلها من الستين. وللجزء الأمامي استعمل المخطط، أو احسب أقل مما تظن. ومن وراء الجناح لا توجد ريح أمامية أبداً. والحساب الأخير من دليل طائرتك.",
+   "text_en": "Common mistakes are to compare the whole wind speed with your limit without working out the angle, or to subtract one part from the wind speed to get the other. Others are to take the headwind from the clock, or to forget that the wind may have passed the wing.\n\nSummary: find the angle, then the two shadows. For the side the clock is enough: half the wind at thirty, all of it from sixty. For the part from ahead use the chart, or count less than you think. From behind the wing there is never a headwind. And the last word comes from your airplane's handbook."
+  }
+ ],
+ "key_terms": [
+  "headwind_component",
+  "crosswind_component",
+  "tailwind_component",
+  "max_demonstrated_crosswind",
+  "performance_chart",
+  "quartering_tailwind"
+ ],
+ "facts_used": [
+  "phak.wc_ex_rwy",
+  "phak.wc_ex_from",
+  "phak.wc_ex_wind",
+  "phak.wc_ex_angle",
+  "phak.wc_ex_head",
+  "phak.wc_ex_cross",
+  "wind.max_demo_xwind"
+ ],
+ "parts": [
+  "wing",
+  "vertical_stabilizer"
+ ],
+ "cockpit": [
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "الريح على ثلاثين درجة من المدرج. كم منها مستعرض؟",
+   "q_en": "The wind is thirty degrees off the runway. How much of it is crosswind?",
+   "choices_ar": [
+    "ثلثها",
+    "نصفها",
+    "كلها",
+    "ربعها"
+   ],
+   "choices_en": [
+    "A third of it",
+    "Half of it",
+    "All of it",
+    "A quarter of it"
+   ],
+   "answer": 1,
+   "explain_ar": "ثلاثون دقيقة نصف ساعة، والحقيقة هنا هي النصف تماماً.",
+   "explain_en": "Thirty minutes is half an hour, and here the truth is exactly half."
+  },
+  {
+   "q_ar": "لماذا لا تؤخذ الريح الأمامية من حيلة الساعة؟",
+   "q_en": "Why should the headwind not be taken from the clock trick?",
+   "choices_ar": [
+    "لأن الريح الأمامية لا تؤثر في الإقلاع",
+    "لأن الساعة تعطي رقماً أصغر من الحقيقة دائماً",
+    "لأن الريح الأمامية تتبع الشمال الحقيقي",
+    "لأنها تعطي أكثر من الحقيقة، فتظن المسافة أقصر مما هي"
+   ],
+   "choices_en": [
+    "Because a headwind does not affect the takeoff",
+    "Because the clock always gives less than the truth",
+    "Because the headwind follows true north",
+    "Because it gives more than the truth, so you think the distance is shorter than it is"
+   ],
+   "answer": 3,
+   "explain_ar": "الخطأ نفسه آمن للجانب وخطر للأمام، لأنك تزيد به الحذر هناك وتنقص به المسافة هنا.",
+   "explain_en": "The same error is safe for the side and dangerous for the part ahead: there it adds caution, here it shortens your distance."
+  },
+  {
+   "q_ar": "حصلت على الجزأين، ومجموعهما أكبر من سرعة الريح. ماذا يعني ذلك؟",
+   "q_en": "You have found the two parts, and together they are more than the wind speed. What does it mean?",
+   "choices_ar": [
+    "هذا طبيعي، فهما ضلعا مثلث قائم والريح ضلعه الأطول",
+    "أخطأت في طرح الاتجاهين",
+    "في الريح هبّة لم تُذكر",
+    "يجب أن تقسم كل جزء على اثنين"
+   ],
+   "choices_en": [
+    "It is normal: they are two sides of a right triangle, and the wind is its longest side",
+    "You made a mistake in subtracting the directions",
+    "The wind has a gust that was not reported",
+    "You must divide each part by two"
+   ],
+   "answer": 0,
+   "explain_ar": "كل ظل أقصر من السهم، لكن الاثنين معاً أطول منه إلا إذا كانت الريح على أحد المحورين.",
+   "explain_en": "Each shadow is shorter than the arrow, but the two together are longer, except when the wind lies along one of the lines."
+  },
+  {
+   "q_ar": "الريح تأتي من وراء جناحك الأيسر. تقلع من الطرف الآخر للمدرج. ماذا يتغير؟",
+   "q_en": "The wind comes from behind your left wing. You take off from the other end of the runway. What changes?",
+   "choices_ar": [
+    "يختفي الجزء المستعرض",
+    "لا يتغير شيء لأن الريح نفسها",
+    "يصير الجزء الخلفي أمامياً، ويبقى المستعرض بمقداره من الجهة اليمنى",
+    "يصير الجزء المستعرض أمامياً"
+   ],
+   "choices_en": [
+    "The crosswind part disappears",
+    "Nothing changes, because the wind is the same",
+    "The tailwind part becomes a headwind, and the crosswind keeps its size and comes from the right",
+    "The crosswind part becomes a headwind"
+   ],
+   "answer": 2,
+   "explain_ar": "درت نصف دائرة، فانقلب الأمام والخلف واليمين واليسار. والأطوال كما هي.",
+   "explain_en": "You turned half a circle, so ahead and behind, and right and left, are exchanged. The sizes are the same."
+  },
+  {
+   "q_ar": "قرأت الريح في تقرير METAR مكتوب. ماذا تفعل قبل أن تطرحها من اتجاه المدرج؟",
+   "q_en": "You read the wind in a written METAR. What do you do before you subtract it from the runway direction?",
+   "choices_ar": [
+    "لا شيء، فالرقمان من الشمال نفسه",
+    "أقلب الاتجاه لأن الريح تذهب إليه",
+    "أصحح الفرق بين الشمال الحقيقي والمغناطيسي إذا كان كبيراً",
+    "أضيف إليها سرعة الهبّة"
+   ],
+   "choices_en": [
+    "Nothing, because both numbers are from the same north",
+    "I turn the direction round, because it is where the wind goes",
+    "I correct for the difference between true and magnetic north if it is large",
+    "I add the speed of the gust to it"
+   ],
+   "answer": 2,
+   "explain_ar": "الريح المكتوبة منسوبة إلى الشمال الحقيقي، ورقم المدرج إلى المغناطيسي.",
+   "explain_en": "The written wind is measured from true north, and the runway number from magnetic north."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Crosswind and Headwind Component Chart, pp. 11-25 to 11-26 (Figure 11-31, printed there as 10-31)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 2-3-3, Runway Markings (Runway Designators), p. 2-3-2; Chapter 7, Section 1, wind in ATIS and ASOS/AWOS broadcasts, p. 7-1-39, and wind in a METAR, p. 7-1-82"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Figure 5-4, Crosswind Components, p. 5-13 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال كتاب التدريب لمخطط مكوّنات الريح: الاتجاهان والسرعة والزاوية والجزآن",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "حيلة الساعة لتقدير الريح المستعرضة: قاعدة تقريبية بلا صفحة مطبوعة",
+   "reason": "لم نجدها في كتب FAA التي فتحناها. الأرقام فيها محسوبة من جيب الزاوية، وتنتظر تأكيد مدرب طيران."
+  },
+  {
+   "claim_ar": "حساب الريح المستعرضة بسرعة الهبّة، والريح الأمامية بالريح الثابتة وحدها",
+   "reason": "عادة حذرة مكتوبة هكذا في الدرس، بلا صفحة مطبوعة. تنتظر تأكيد مدرب طيران."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

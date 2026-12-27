@@ -1,0 +1,346 @@
+{
+ "id": "P222",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 222,
+ "title_ar": "قراءة جدول التطواف",
+ "title_en": "Reading a cruise table",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يقرأ رأس جدول التطواف وملاحظاته قبل أن يقرأ أي رقم فيه.",
+  "أن يصل إلى الخانة الصحيحة بالترتيب: الارتفاع الضغطي، ثم الدورات، ثم عمود الحرارة.",
+  "أن يستوفي بين صفين حين لا يكون ارتفاعه مطبوعاً.",
+  "أن يكتشف أخطاء القراءة المعتادة: وحدة السرعة، والاحتياطي، والخليط."
+ ],
+ "objectives_en": [
+  "To read the heading and the notes of a cruise table before reading any number in it.",
+  "To reach the right cell in order: pressure altitude, then RPM, then the temperature column.",
+  "To interpolate between two rows when the altitude is not printed.",
+  "To catch the usual reading errors: the unit of speed, the reserve, and the mixture."
+ ],
+ "summary_ar": "جدول التطواف يحوّل ارتفاعاً وعدد دورات وحرارة إلى ثلاثة أرقام: القدرة والسرعة الجوية الحقيقية وتدفق الوقود. نقرأه خطوة بخطوة، ونستوفي بين صفين، ونتعلم الشروط التي تجعل أرقامه صحيحة.",
+ "summary_en": "A cruise table turns an altitude, an engine speed and a temperature into three numbers: power, true airspeed and fuel flow. We read it step by step, interpolate between two rows, and learn the conditions that make its numbers true.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "كل خطة رحلة تقوم على رقمين: السرعة في التطواف (Cruise)، وتدفق الوقود. إذا قرأتهما من الخانة المجاورة، جاءت الخطة كلها خاطئة وأنت مطمئن: وقت الوصول، والوقود، والمطار البديل.\n\nفي الدرس P043 رأيت جداول الصعود والتطواف معاً، ولماذا تُستعمل. هنا نبقى عند جدول واحد، ونقرأه كما يُقرأ على الطاولة: الإصبع على الصف، والعين على العمود.",
+   "text_en": "Every flight plan rests on two numbers: the speed in cruise, and the fuel flow. If you read them from the neighbouring cell, the whole plan is wrong while you feel safe: the arrival time, the fuel, and the alternate airport.\n\nIn lesson P043 you saw the climb and the cruise tables together, and why they are used. Here we stay with one table, and read it the way it is read on the desk: a finger on the row, and the eyes on the column."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يعطي الجدول، وماذا يطلب؟",
+   "heading_en": "What does the table give, and what does it ask?",
+   "text": "يطلب منك الجدول ثلاثة أشياء، ويعطيك ثلاثة.\n\nيطلب:\n• الارتفاع الضغطي (Pressure altitude)، لا ارتفاعك فوق البحر كما تقرأه بالضبط المحلي.\n• دورات المحرك في الدقيقة (RPM)، وهي ما تختاره أنت بالخانق.\n• الحرارة، مقارنة بالحرارة القياسية لذلك الارتفاع.\n\nويعطيك:\n• القدرة نسبة مئوية من أقصى قدرة.\n• السرعة الجوية الحقيقية (True airspeed)، وليست السرعة على الشاشة.\n• تدفق الوقود (Fuel flow) في الساعة.\n\nوفوق الجدول سطر الشروط: وزن الطائرة، والخليط، والريح. الأرقام صحيحة ضمن هذه الشروط فقط.",
+   "text_en": "The table asks you for three things and gives you three.\n\nIt asks for:\n• The pressure altitude, not your height above the sea as you read it with the local setting.\n• The engine revolutions per minute (RPM), which you choose with the throttle.\n• The temperature, compared with the standard temperature at that altitude.\n\nIt gives you:\n• The power as a percentage of the maximum power.\n• The true airspeed, which is not the speed on the display.\n• The fuel flow per hour.\n\nAbove the table is the line of conditions: the airplane's weight, the mixture, and the wind. The numbers are true only within these conditions."
+  },
+  {
+   "type": "steps",
+   "title": "مثال PHAK، خانة بعد خانة",
+   "title_en": "The PHAK example, cell by cell",
+   "items": [
+    "اقرأ الشروط أولاً: جو قياسي، بلا ريح، خليط فقير (Lean mixture)، والمدى محسوب بلا احتياطي.",
+    "ابحث في العمود الأول عن الارتفاع الضغطي {{fact:phak.cr5_alt}}. صار عندك مجموعة صفوف، لا صف واحد.",
+    "داخل هذه المجموعة ابحث عن {{fact:phak.cr5_b_rpm}}. ضع مسطرة تحت الصف، فما أسهل أن تقفز العين إلى الصف المجاور.",
+    "اقرأ على السطر نفسه: القدرة {{fact:phak.cr5_b_pct}}، والسرعة الحقيقية {{fact:phak.cr5_b_tas}}، والتدفق {{fact:phak.cr5_b_gph}}.",
+    "انتبه إلى الوحدة. السرعة هنا بالميل في الساعة. اقسمها على {{fact:phak.nm_in_sm}} لتحصل على العقد: {{fact:phak.cr5_b_kt}} تقريباً. من يكتب الرقم الأول في خطته كأنه عقد يصل متأخراً."
+   ],
+   "items_en": [
+    "Read the conditions first: standard atmosphere, zero wind, lean mixture, and a range worked out with no reserve.",
+    "In the first column find the pressure altitude {{fact:phak.cr5_alt}}. Now you have a group of rows, not one row.",
+    "Within this group find {{fact:phak.cr5_b_rpm}}. Put a ruler under the row, since the eye easily jumps to the neighbouring one.",
+    "Read along the same line: power {{fact:phak.cr5_b_pct}}, true airspeed {{fact:phak.cr5_b_tas}}, and fuel flow {{fact:phak.cr5_b_gph}}.",
+    "Watch the unit. The speed here is in miles per hour. Divide it by {{fact:phak.nm_in_sm}} to get knots: about {{fact:phak.cr5_b_kt}}. Whoever writes the first number in the plan as if it were knots arrives late."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ارتفاعك ليس في الجدول",
+   "heading_en": "Your altitude is not in the table",
+   "text": "تريد أن تطير على {{fact:phak.crmid_alt}}، والجدول يطبع {{fact:phak.cr5_alt}} ثم {{fact:phak.cr75_alt}}. هنا يأتي الاستيفاء (Interpolation): أن تأخذ القيمة بين قيمتين بنسبة المسافة بينهما.\n\nارتفاعك في المنتصف تماماً، فتأخذ منتصف كل رقم:\n• السرعة: بين {{fact:phak.cr5_b_tas}} و{{fact:phak.cr75_b_tas}}، فالمنتصف {{fact:phak.crmid_tas}}.\n• التدفق: بين {{fact:phak.cr5_b_gph}} و{{fact:phak.cr75_b_gph}}، فالمنتصف {{fact:phak.crmid_gph}}.\n\nابقَ في صف الدورات نفسه في المجموعتين. وإن أردت جواباً سريعاً فيه هامش أمان، فخذ القيمة الأسوأ من الصفين: السرعة الأقل والتدفق الأعلى.",
+   "text_en": "You want to fly at {{fact:phak.crmid_alt}}, and the table prints {{fact:phak.cr5_alt}} and then {{fact:phak.cr75_alt}}. This is where interpolation comes in: taking the value between two values in proportion to the distance between them.\n\nYour altitude is exactly in the middle, so you take the middle of each number:\n• Speed: between {{fact:phak.cr5_b_tas}} and {{fact:phak.cr75_b_tas}}, so the middle is {{fact:phak.crmid_tas}}.\n• Flow: between {{fact:phak.cr5_b_gph}} and {{fact:phak.cr75_b_gph}}, so the middle is {{fact:phak.crmid_gph}}.\n\nStay in the same RPM row in both groups. If you want a quick answer with a margin of safety, take the worse value of the two rows: the lower speed and the higher flow."
+  },
+  {
+   "type": "text",
+   "heading": "جدول سيسنا 172S",
+   "heading_en": "The table of the Cessna 172S",
+   "text": "يختلف جدول هذه الطائرة عن مثال الكتاب في شيء مهم: فيه ثلاث كتل متجاورة للحرارة، أبرد من القياسية، وقياسية، وأدفأ منها. وتحت كل كتلة الأعمدة الثلاثة نفسها، والسرعة فيه بالعقد.\n\nمثال من كتلة الحرارة القياسية عند {{fact:engine.power_rpm}}: على الارتفاع الأدنى من صفين متتاليين تقرأ {{fact:perf.cruise_8000_2700_ktas}} و{{fact:perf.cruise_8000_2700_gph}}، وعلى الأعلى {{fact:perf.cruise_10000_2700_ktas}} و{{fact:perf.cruise_10000_2700_gph}}.\n\nوقارن الكتل الثلاث على صف واحد: كلما دفئ الهواء نقصت القدرة ونقص التدفق، ونقصت السرعة قليلاً في معظم الصفوف، والدورات لم تتغير. الهواء الأدفأ أقل كثافة، فيدخل الأسطوانات هواء أقل. لذلك لا تكفي الدورات وحدها لتعرف قدرتك.",
+   "text_en": "The table of this airplane differs from the book's example in one important thing: it has three temperature blocks side by side, colder than standard, standard, and warmer. Under each block are the same three columns, and its speed is in knots.\n\nAn example from the standard block at {{fact:engine.power_rpm}}: at the lower of two successive altitudes you read {{fact:perf.cruise_8000_2700_ktas}} and {{fact:perf.cruise_8000_2700_gph}}, and at the higher one {{fact:perf.cruise_10000_2700_ktas}} and {{fact:perf.cruise_10000_2700_gph}}.\n\nCompare the three blocks along one row: the warmer the air, the lower the power and the flow, and in most rows the speed is a little lower too, while the RPM has not changed. Warmer air is less dense, so less air enters the cylinders. That is why RPM alone does not tell you your power."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "table_crosshair",
+   "caption": "شكل جدول التطواف في 172S. الأرقام من كتلة الحرارة القياسية، عند {{fact:engine.power_rpm}}.",
+   "caption_en": "The layout of the 172S cruise table. The numbers are from the standard temperature block, at {{fact:engine.power_rpm}}.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "المسطرة تنزل إلى الارتفاع الضغطي. هذه مجموعة صفوف، وليست جواباً بعد.",
+     "text_en": "The ruler comes down to the pressure altitude. This is a group of rows, not an answer yet."
+    },
+    {
+     "at": 0.2,
+     "show": 0.31,
+     "text": "داخل المجموعة تختار الدورات صفاً واحداً.",
+     "text_en": "Within the group the RPM chooses one row."
+    },
+    {
+     "at": 0.35,
+     "show": 0.55,
+     "text": "نافذة الحرارة تمر على الكتل الثلاث، وتقف على كتلتك. عند التقاطع ثلاثة أرقام.",
+     "text_en": "The temperature window passes over the three blocks and stops on yours. At the crossing are three numbers."
+    },
+    {
+     "at": 0.59,
+     "show": 0.7,
+     "text": "الدورات نفسها والكتلة نفسها، في مجموعة الارتفاع التالية: ثلاثة أرقام أخرى.",
+     "text_en": "The same RPM and the same block, in the next altitude group: three more numbers."
+    },
+    {
+     "at": 0.74,
+     "show": 0.97,
+     "text": "ارتفاعك بين الصفين؟ تتحرك الأرقام الثلاثة معه بالنسبة نفسها. في المنتصف تأخذ منتصف كل رقم.",
+     "text_en": "Is your altitude between the rows? The three numbers move with it in the same proportion. In the middle you take the middle of each number."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "اقرأ الملاحظة تحت الجدول",
+   "title_en": "Read the note under the table",
+   "text": "في جدول 172S صفوف قدرتها أعلى من حد التطواف بالخليط الفقير. الملاحظة تقول إنها مطبوعة للاستيفاء فقط، وإن الطيران فوق ذلك الحد يحتاج إلى خليط غني كامل. ومع الخليط الغني يحترق وقود أكثر مما يقوله العمود. وفي مثالنا صف من هذا النوع: صف الارتفاع الأدنى، بقدرة {{fact:perf.cruise_8000_2700_pct_bhp}}. هو موجود في الجدول، لكنه ليس دعوة.",
+   "text_en": "The 172S table has rows whose power is above the cruise limit for a lean mixture. The note says that they are printed for interpolation only, and that flying above that limit needs a full rich mixture. With a rich mixture more fuel is burned than the column says. Our example has a row of this kind: the one at the lower altitude, at a power of {{fact:perf.cruise_8000_2700_pct_bhp}}. It is in the table, but it is not an invitation."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الارتفاع، والخانق، والخليط، وشريط المحرك وفيه الدورات والتدفق",
+   "label_en": "Show in the cockpit: the altitude, the throttle, the mixture, and the engine strip with the RPM and the fuel flow",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "throttle",
+    "mixture",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: مسبار الحرارة الذي يعطيك مدخل الكتلة الصحيحة، والمروحة التي تقرأ دوراتها",
+   "label_en": "Show on the aircraft: the temperature probe that tells you which block to enter, and the propeller whose RPM you read",
+   "parts": [
+    "oat_probe",
+    "propeller"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "الحرارة على ارتفاعك أدفأ من القياسية بكثير، وقرأت التدفق من كتلة الحرارة القياسية. هل رقمك أعلى من الحقيقة أم أقل؟ وماذا عن السرعة؟",
+   "q_en": "The temperature at your altitude is much warmer than standard, and you read the flow from the standard block. Is your number above or below the truth? And the speed?",
+   "a_ar": "تدفقي المكتوب أعلى قليلاً من الحقيقي، لأن القدرة في الهواء الدافئ أقل. لكن سرعتي المكتوبة أعلى أيضاً، فأصل بعد الوقت المحسوب. الصحيح أن أدخل من كتلة الحرارة المناسبة.",
+   "a_en": "The flow I wrote is a little above the real one, because the power is lower in warm air. But the speed I wrote is too high as well, so I arrive later than planned. The right way is to enter through the proper temperature block."
+  },
+  {
+   "type": "text",
+   "heading": "الجدول على الورق، والطائرة في الجو",
+   "heading_en": "The table on paper, the airplane in the air",
+   "text": "وصلت إلى ارتفاع التطواف، وضبطت الدورات والخليط. قارن الآن: هل التدفق على الشاشة قريب من الجدول؟ إذا كان أعلى، فالخليط أغنى مما يفترضه الجدول غالباً. وإذا لم تقترب السرعة الحقيقية، فتذكر أن الجدول لطائرة سليمة بوزن محدد. اكتب ما تراه أنت، وخطط به المرة القادمة. والحساب الحقيقي يكون دائماً من دليل الطائرة التي تطيرها.",
+   "text_en": "You have reached cruise altitude and set the RPM and the mixture. Now compare: is the flow on the display close to the table? If it is higher, the mixture is most likely richer than the table assumes. If the true airspeed does not come close, remember that the table is for a sound airplane at a given weight. Write down what you see, and plan with it next time. The real calculation is always made from the handbook of the airplane that you fly."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• الدخول بالارتفاع المبين بدل الارتفاع الضغطي.\n• القفز إلى صف الدورات المجاور.\n• كتابة الميل في الساعة كأنه عقدة.\n• نسيان أن المدى والمدة في المثال بلا احتياطي.\n• مدّ الأرقام إلى ما بعد آخر صف. الاستيفاء يكون بين صفين مطبوعين فقط، وما وراء الجدول لا رقم له في الدليل، فلا تخترعه.",
+   "text_en": "• Entering with the indicated altitude instead of the pressure altitude.\n• Jumping to the neighbouring RPM row.\n• Writing miles per hour as if they were knots.\n• Forgetting that range and endurance in the example have no reserve.\n• Stretching the numbers past the last row. You interpolate only between two printed rows. The handbook has no number for what lies beyond the table, so do not invent one."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الشروط، ثم الارتفاع الضغطي، ثم الدورات، ثم كتلة الحرارة، ثم ثلاثة أرقام بوحداتها. وبين صفين خذ نسبة المسافة بينهما. الجدول دقيق بقدر دقة ما أدخلته أنت.",
+   "text_en": "The conditions, then the pressure altitude, then the RPM, then the temperature block, then three numbers with their units. Between two rows take the share of the distance between them. The table is only as exact as what you put into it."
+  }
+ ],
+ "key_terms": [
+  "performance_chart",
+  "pressure_altitude",
+  "true_airspeed",
+  "fuel_flow",
+  "interpolation",
+  "lean_mixture",
+  "leaning",
+  "standard_atmosphere",
+  "fuel_reserve"
+ ],
+ "facts_used": [
+  "phak.cr5_alt",
+  "phak.cr5_b_rpm",
+  "phak.cr5_b_pct",
+  "phak.cr5_b_tas",
+  "phak.cr5_b_gph",
+  "phak.nm_in_sm",
+  "phak.cr5_b_kt",
+  "phak.crmid_alt",
+  "phak.cr75_alt",
+  "phak.cr75_b_tas",
+  "phak.crmid_tas",
+  "phak.cr75_b_gph",
+  "phak.crmid_gph",
+  "engine.power_rpm",
+  "perf.cruise_8000_2700_ktas",
+  "perf.cruise_8000_2700_gph",
+  "perf.cruise_10000_2700_ktas",
+  "perf.cruise_10000_2700_gph",
+  "perf.cruise_8000_2700_pct_bhp",
+  "perf.cruise_10000_2700_pct_bhp"
+ ],
+ "parts": [
+  "oat_probe",
+  "propeller"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "throttle",
+  "mixture",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "بأي ترتيب تدخل جدول التطواف؟",
+   "q_en": "In which order do you enter a cruise table?",
+   "choices_ar": [
+    "الدورات، ثم الريح، ثم الوزن",
+    "تدفق الوقود، ثم الارتفاع",
+    "الارتفاع الضغطي، ثم الدورات، ثم عمود الحرارة",
+    "السرعة المبينة، ثم الحرارة"
+   ],
+   "choices_en": [
+    "RPM, then wind, then weight",
+    "Fuel flow, then altitude",
+    "Pressure altitude, then RPM, then the temperature column",
+    "Indicated airspeed, then temperature"
+   ],
+   "answer": 2,
+   "explain_ar": "الارتفاع يعطيك مجموعة صفوف، والدورات تختار الصف، والحرارة تختار الكتلة.",
+   "explain_en": "The altitude gives you a group of rows, the RPM chooses the row, and the temperature chooses the block."
+  },
+  {
+   "q_ar": "ارتفاعك في منتصف المسافة بين صفين مطبوعين. ماذا تفعل؟",
+   "q_en": "Your altitude is halfway between two printed rows. What do you do?",
+   "choices_ar": [
+    "تأخذ منتصف كل قيمة بين الصفين، عند الدورات نفسها",
+    "تجمع القيمتين",
+    "تأخذ الصف الأعلى دائماً، لأنه أدق",
+    "تغيّر الدورات بدل الارتفاع"
+   ],
+   "choices_en": [
+    "You take the middle of each value between the two rows, at the same RPM",
+    "You add the two values",
+    "You always take the higher row, because it is more exact",
+    "You change the RPM instead of the altitude"
+   ],
+   "answer": 0,
+   "explain_ar": "الاستيفاء يأخذ من القيمة النسبة نفسها التي قطعتها بين الارتفاعين.",
+   "explain_en": "Interpolation takes the same share of the value as you have covered between the two altitudes."
+  },
+  {
+   "q_ar": "على الصف نفسه، ماذا يحدث حين تنتقل من كتلة الهواء البارد إلى كتلة الهواء الدافئ؟",
+   "q_en": "Along the same row, what happens when you move from the cold block to the warm block?",
+   "choices_ar": [
+    "تزيد القدرة ويزيد التدفق",
+    "لا يتغير شيء، لأن الدورات واحدة",
+    "تزيد الدورات وحدها",
+    "تنقص القدرة وينقص التدفق"
+   ],
+   "choices_en": [
+    "Power and flow rise",
+    "Nothing changes, because the RPM is the same",
+    "Only the RPM rises",
+    "Power and flow fall"
+   ],
+   "answer": 3,
+   "explain_ar": "الهواء الأدفأ أقل كثافة، فتأخذ الأسطوانات هواء أقل عند الدورات نفسها.",
+   "explain_en": "Warmer air is less dense, so the cylinders take in less air at the same RPM."
+  },
+  {
+   "q_ar": "السرعة في عمود الجدول بالميل في الساعة، وخطتك بالعقد. ماذا تفعل؟",
+   "q_en": "The speed in the table is in miles per hour, and your plan is in knots. What do you do?",
+   "choices_ar": [
+    "تكتبها كما هي، فالفرق صغير",
+    "تحوّلها، والرقم بالعقد أصغر",
+    "تحوّلها، والرقم بالعقد أكبر",
+    "تضيف إليها الريح فقط"
+   ],
+   "choices_en": [
+    "You write it as it is, since the difference is small",
+    "You convert it, and the number in knots is smaller",
+    "You convert it, and the number in knots is larger",
+    "You only add the wind to it"
+   ],
+   "answer": 1,
+   "explain_ar": "الميل البحري أطول من الميل الأرضي، فعدد العقد أقل للسرعة نفسها.",
+   "explain_en": "A nautical mile is longer than a statute mile, so the same speed is fewer knots."
+  },
+  {
+   "q_ar": "لماذا طُبعت في جدول 172S صفوف قدرتها أعلى من حد التطواف بالخليط الفقير؟",
+   "q_en": "Why does the 172S table print rows whose power is above the cruise limit for a lean mixture?",
+   "choices_ar": [
+    "لأنها أسرع، فهي أفضل للرحلات الطويلة",
+    "لأنها خطأ في الطباعة",
+    "للاستيفاء فقط",
+    "لاستعمالها مع خليط أفقر"
+   ],
+   "choices_en": [
+    "Because they are faster, so they are better for long trips",
+    "Because they are a printing error",
+    "For interpolation only",
+    "To be used with a leaner mixture"
+   ],
+   "answer": 2,
+   "explain_ar": "الملاحظة تحت الجدول تقول ذلك. والطيران فوق الحد يحتاج إلى خليط غني كامل، فيتغير التدفق.",
+   "explain_en": "The note under the table says so. Flying above the limit needs a full rich mixture, and the flow changes."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Cruise and Range Performance Charts, Sample Problem 6 and Figure 11-27, p. 11-24; Figure 11-28, p. 11-25"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Interpolation, p. 11-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, cruise performance tables, pp. 5-19 to 5-20, and the sample problem, pp. 5-3 to 5-5 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "صف {{fact:phak.cr5_b_rpm}} على {{fact:phak.cr5_alt}} في مثال PHAK: {{fact:phak.cr5_b_pct}}، {{fact:phak.cr5_b_tas}}، {{fact:phak.cr5_b_gph}}، وتحويل السرعة إلى {{fact:phak.cr5_b_kt}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "صف الدورات نفسه على {{fact:phak.cr75_alt}}: {{fact:phak.cr75_b_tas}} و{{fact:phak.cr75_b_gph}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الاستيفاء عند {{fact:phak.crmid_alt}}: {{fact:phak.crmid_tas}} و{{fact:phak.crmid_gph}}، محسوب من الصفين المطبوعين",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

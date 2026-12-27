@@ -248,7 +248,7 @@ export function buildC172({ detail = true } = {}) {
   const cabX = [FW + 0.02, ...fuseX.filter((X) => X > FW + 0.03 && X <= RWX[1] + 1e-6)], LG = bodyGrid(cabX, 0.02);
   const LS = shellSoups(cabX, LG, (xm, b, side) => { const c = fcls(xm, b, side); return isGlass(c) ? c : c === "door" || c === "doorStripe" ? "doorIn" : "in"; }, isGlass, { ws: "in", dwin: "doorIn", win: "in", winR: "in" }, "in", "in");
   for (const k of ["in", "doorIn"]) flip(LS[k]);
-  const FLOOR = d("cabin.floor_h"); cabX.forEach((X, i) => { if (!i) return; const a = sectionAt(cabX[i - 1], 0.02), b = sectionAt(X, 0.02), za = halfAt(a, FLOOR), zb = halfAt(b, FLOOR); quad(LS.in, [a.x, FLOOR, -za], [a.x, FLOOR, za], [b.x, FLOOR, zb], [b.x, FLOOR, -zb]); });
+  const FLOOR = d("cabin.floor_h"); cabX.forEach((X, i) => { if (!i) return; const a = sectionAt(cabX[i - 1], 0.02), b = sectionAt(X, 0.02), za = halfAt(a, FLOOR), zb = halfAt(b, FLOOR); quad(LS.in, [a.x, FLOOR, za], [a.x, FLOOR, -za], [b.x, FLOOR, -zb], [b.x, FLOOR, zb]); });
   const [gSkin, gBelly, gSR, gSL, gFw, gWs, gDoor, gDoorS, gDwin, gWin, gWinR] = solids(["skin", "belly", "stripeR", "stripeL", "fw", "ws", "door", "doorStripe", "dwin", "win", "winR"].map((k) => FS[k] || []), 40), [gIn, gDoorIn] = solids([LS.in, LS.doorIn], 40);
   // seams: the door's outline along its own cells, the baggage door's on the left side
   const gridN = (i, j) => { const P = FG, a = P[i][(j + RING - 1) % RING], b = P[i][(j + 1) % RING], c = P[Math.max(0, i - 1)][j], e = P[Math.min(P.length - 1, i + 1)][j], p = P[i][j], s = sectionAt(fuseX[i]);

@@ -1,0 +1,114 @@
+{
+ "id": "cabin_speaker",
+ "no": 211,
+ "section": 1,
+ "group": "S",
+ "ata": "23",
+ "name_ar": "سماعة المقصورة",
+ "name_en": "Cabin speaker",
+ "function_ar": "سماعة في لوحة السقف الوسطية تُسمع الراديو لمن في المقصورة بلا سماعة رأس.",
+ "function_en": "A speaker in the center overhead console that lets the people in the cabin hear the radio without a headset.",
+ "description_ar": "سماعة المقصورة (Cabin speaker, ATA 23) تحوّل الإشارة الكهربائية القادمة من لوحة الصوت إلى صوت. مكانها لوحة السقف الوسطية فوق المقصورة، خلف شبكة تحميها. وهي لا تختار شيئاً بنفسها: تشغيلها ومستوى صوتها من لوحة الصوت. لذلك صمتها لا يعني عطلها دائماً، فقد تكون مطفأة هناك أو يكون صوتها منخفضاً. وهي مع الميكروفون اليدوي بديل سماعة الرأس: إذا تعطلت سماعة الرأس، تسمع البرج من السقف وترد بالميكروفون. لكنها ليست الاختيار الأول. ضجيج المحرك يغطي جزءاً من الكلام، ومدّ اليد إلى الميكروفون ثم إعادته يشغلانك عن الطيران. ولهذا يُنصح بسماعة رأس لها ميكروفون عند الفم. مثال من الساحة: انقطع الصوت في سماعة رأس الطالب وهو في دائرة المطار. أبقى الطائرة على مسارها أولاً، ثم شغّل سماعة المقصورة من لوحة الصوت، وأمسك الميكروفون اليدوي وأكمل نداءه. وبعد الهبوط وجد القابس نصف خارج من مكانه.",
+ "description_en": "The cabin speaker (ATA 23) turns the electrical signal from the audio panel into sound. It sits in the center overhead console above the cabin, behind a grille that protects it. It does not choose anything by itself: it is switched on and its volume is set at the audio panel. So a silent speaker is not always a failed one; it may be off there, or its volume may be low. Together with the hand-held microphone it stands in for a headset: if the headset fails, you hear the tower from the ceiling and answer with the microphone. But it is not the first choice. Engine noise covers part of the words, and reaching for the microphone and putting it back takes your attention from flying. That is why a headset with a microphone at the mouth is recommended. A ramp example: the sound in a student's headset stopped in the traffic pattern. He kept the airplane on its path first, then switched on the cabin speaker at the audio panel, took the hand-held microphone and finished his call. After landing he found the plug half out of its socket.",
+ "location_ar": "في سقف المقصورة، في لوحة السقف الوسطية، وفتحتها إلى الأسفل.",
+ "location_en": "In the cabin ceiling, in the center overhead console, with its opening facing down.",
+ "mesh_nodes": [
+  "cabin_speaker"
+ ],
+ "camera": {
+  "pos": [
+   -0.22,
+   1.54,
+   0.08
+  ],
+  "target": [
+   0.1,
+   1.84,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "شغّلها من لوحة الصوت واستمع: صوت واضح بلا خشخشة ولا انقطاع.",
+  "إن بقيت صامتة فابدأ باختيار السماعة ومستوى الصوت في لوحة الصوت، ثم السلك والوصلة، ثم السماعة نفسها.",
+  "افحص الشبكة ومساميرها: ثابتة، ولا قطعة سائبة قد تسقط على من تحتها.",
+  "ابحث عن بقعة ماء على البطانة حولها، فالماء القادم من السقف يصل إليها وإلى وصلتها."
+ ],
+ "inspection_en": [
+  "Switch it on at the audio panel and listen: clear sound, with no crackle and no break.",
+  "If it stays silent, start with the speaker selection and the volume at the audio panel, then the wire and the connector, then the speaker itself.",
+  "Inspect the grille and its screws: secure, with no loose piece that may fall on the people below.",
+  "Look for a water stain on the lining around it, because water from the roof reaches the speaker and its connector."
+ ],
+ "pilot_notes_ar": [
+  "جرّب سماعة المقصورة والميكروفون اليدوي على الأرض، حتى تجدهما بسرعة إذا تعطلت سماعة الرأس.",
+  "عند صمت الراديو طِر أولاً، ثم افحص قابس سماعة الرأس ولوحة الصوت، ثم جرّب سماعة المقصورة.",
+  "أبقِ الميكروفون اليدوي في مكان تصله يدك بلا بحث."
+ ],
+ "pilot_notes_en": [
+  "Try the cabin speaker and the hand-held microphone on the ground, so that you find them quickly if the headset fails.",
+  "When the radio goes silent, fly first, then check the headset plug and the audio panel, then try the cabin speaker.",
+  "Keep the hand-held microphone where your hand reaches it without a search."
+ ],
+ "related": [
+  "fuselage",
+  "audio_panel",
+  "hand_microphone",
+  "headset_jacks",
+  "headliner"
+ ],
+ "lessons": [
+  "P032",
+  "P065"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-47"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 2, pp. 2-2 and 2-3 and Figure 2-2"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-31 and 11-36"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, par. 12-10"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل السماعة: إطار مربع بشبكة مستديرة، ومخروط ومغناطيس خلفه، ومقاسها.",
+   "reason": "الدليل يذكر أنها في لوحة السقف الوسطية ولا يرسمها؛ الشكل والمقاس من اختيار الرسم ويُطابقان مع صور الطائرة."
+  },
+  {
+   "claim_ar": "موضعها الطولي في لوحة السقف: خلف المقعدين الأماميين بقليل من أعلى.",
+   "reason": "لا مصدر عام يعطي بعدها؛ وُضعت في اللوحة الوسطية المرسومة في البطانة، وتُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "ضجيج المحرك يغطي جزءاً من كلامها.",
+   "reason": "IFH يقول إن سماعة الرأس توصل الصوت إلى الأذن فلا يعيقه ضجيج القمرة؛ أن الضجيج يغطي كلام سماعة السقف استنتاج منه، ويُطابق مع مدرّس طيران."
+  },
+  {
+   "claim_ar": "الماء القادم من السقف يصل إلى السماعة ووصلتها.",
+   "reason": "استنتاج من مكانها خلف البطانة؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

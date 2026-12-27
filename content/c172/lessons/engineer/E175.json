@@ -1,0 +1,322 @@
+{
+ "id": "E175",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 175,
+ "title_ar": "أمر العمل وبطاقة المهمة",
+ "title_en": "Work order and task card",
+ "ata": [
+  "05"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يفرّق بين أمر العمل وبطاقة المهمة وقيد السجل.",
+  "أن يقرأ من بطاقة المهمة: أي طائرة، وأي مكان، وأي وثيقة، وأي خطوة.",
+  "أن يوقّع كل خطوة بعد أن ينجزها مباشرة، ولا يوقّع عن غيره.",
+  "أن يعرف ما يفعله حين يتوقف العمل قبل أن يكتمل، وحين يجد عيباً لم يكن في الأمر."
+ ],
+ "objectives_en": [
+  "Tell apart the work order, the task card and the record entry.",
+  "Read from a task card: which aircraft, which place, which document and which step.",
+  "Sign each step right after doing it, and never sign for someone else.",
+  "Know what to do when the job stops before it is complete, and when a fault turns up that was not in the order."
+ ],
+ "summary_ar": "أمر العمل يصف العمل كله، وبطاقة المهمة تحمل خطوات مهمة واحدة. ماذا تحمل البطاقة، ومتى يوضع التوقيع، ولماذا يكون المكان الفارغ أصدق من الذاكرة.",
+ "summary_en": "The work order describes the whole job, and the task card carries the steps of one task. What the card holds, when the signature is put, and why an empty box is more honest than memory.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "سؤال لا تجيب عنه الذاكرة",
+   "heading_en": "A question memory cannot answer",
+   "text": "طائرة 172S على الرافعة، وعجلتها الرئيسية على المحور. انتهت مناوبة الفني، وجاء زميله. الخطوة الباقية في ظنه هي غطاء العجلة. لكن هل رُكّب المسمار الفاصل (Cotter pin, ATA 20) الذي يمنع صامولة المحور من الدوران؟ بعد دقائق يخفيه الغطاء، ولا يراه أحد.\n\nلا ينفع هنا جواب مثل «أظن ذلك». الجواب على ورقة، أو على شاشة: بطاقة وُقّعت فيها كل خطوة ساعة تنفيذها. هذا الدرس عن هذه البطاقة، وعن الأمر الذي جاءت منه.",
+   "text_en": "A 172S stands on the jack, with its main wheel on the axle. The mechanic's shift has ended, and a colleague has come. The step left, he thinks, is the wheel fairing. But was the cotter pin fitted, the one that keeps the axle nut from turning? In a few minutes the fairing will hide it, and nobody will see it.\n\nAn answer like \"I think so\" is of no use here. The answer is on paper, or on a screen: a card on which each step was signed when it was done. This lesson is about that card, and about the order it came from."
+  },
+  {
+   "type": "steps",
+   "title": "الطريق من الطلب إلى السجل",
+   "title_en": "The way from the request to the record",
+   "items": [
+    "الطلب: يصف المالك المشكلة أو يطلب فحصاً. تُراجع معه السجلات والإصلاحات المطلوبة قبل البدء.",
+    "أمر العمل (Work order): وثيقة تصف العمل كله وأجره. وهو عقد يشمل القطع والمواد وأجر العمل.",
+    "بطاقة المهمة (Task card)، وتسمى أيضاً بطاقة العمل: ورقة لمهمة واحدة من هذا العمل، فيها خطواتها بالترتيب.",
+    "التنفيذ: خطوة، ثم توقيع، ثم الخطوة التالية.",
+    "المراجعة: لا مكان فارغاً في أي بطاقة، ولا عدة ولا خرقة خلف غطاء (الدرس E127).",
+    "قيد السجل: وصف ما أُنجز وتوقيع من يحق له (الدرسان E003 وE005). هذا يبقى مع الطائرة."
+   ],
+   "items_en": [
+    "The request: the owner describes the trouble or asks for an inspection. The records and the repairs needed are gone over with him before the start.",
+    "The work order: a document that describes the whole job and its price. It is a contract that covers parts, materials and labor.",
+    "The task card, also called a work card or job card: a sheet for one task of this job, with its steps in order.",
+    "The work: a step, then a signature, then the next step.",
+    "The review: no empty box on any card, and no tool or rag behind a cover (lesson E127).",
+    "The record entry: what was done, described and signed by the one entitled to sign (lessons E003 and E005). This stays with the aircraft."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تحمل البطاقة؟",
+   "heading_en": "What does the card hold?",
+   "text": "شكل البطاقة يختلف من جهة إلى أخرى، فلا تحفظ شكلاً. احفظ الأسئلة التي تجيب عنها:\n\nأي طائرة وأي أمر عمل؟ هوية الطائرة، ورقم العمل، والتاريخ.\n\nهل هي وحدها؟ رقمها بين البطاقات، مثل «الثانية من ثلاث».\n\nأين؟ المنطقة (Zone) من الطائرة.\n\nبأي وثيقة؟ مرجع المهمة في دليل الصيانة (Maintenance manual). البطاقة تدلك على الدليل ولا تحل محله.\n\nماذا أفعل؟ خطوات مرقّمة بترتيبها، ومعها الملاحظات المهمة.\n\nمن فعل؟ مكان لتوقيع من نفّذ. وفي بعض البطاقات مكان ثانٍ لشخص آخر يتحقق، لأن المهمة تطلب عينين غير عيني من نفّذها.",
+   "text_en": "The form of the card differs from one place to another, so do not learn a form by heart. Learn the questions it answers:\n\nWhich aircraft and which work order? The identity of the aircraft, the work number and the date.\n\nIs it the only one? Its number among the cards, such as \"the second of three\".\n\nWhere? The zone of the aircraft.\n\nBy which document? The reference of the task in the maintenance manual. The card points you to the manual and does not replace it.\n\nWhat do I do? Numbered steps in their order, with the important notes.\n\nWho did it? A place for the signature of the one who did the work. Some cards have a second place, for another person who checks, because the task asks for eyes other than those of the one who did it."
+  },
+  {
+   "type": "text",
+   "heading": "متى يوضع التوقيع؟",
+   "heading_en": "When is the signature put?",
+   "text": "القاعدة قصيرة: نفّذ الخطوة، ثم وقّعها، ثم انتقل. قبل أن يلمس القلم الورقة اقرأ سطر الخطوة مرة ثانية، وتأكد أنها تمت. والتوقيع لمن نفّذ بيده، لا لمن سمع.\n\nبهذا يصير المكان الفارغ معلومة: هنا توقف العمل. وعند تسليم المناوبة (Shift turnover) كلّم زميلك وجهاً لوجه، وراجعا البطاقة معاً: ما الذي تم، وما الخطوة التالية. وعلّم العمل غير المكتمل بعلامة واضحة على الطائرة. وماذا تفعل بعد مقاطعة قصيرة؟ راجع الدرس E037.\n\nأما من يجمع التواقيع إلى آخر النهار فيوقّع من الذاكرة. والذاكرة تملأ الفراغ بما اعتادت عليه، فتضيع الخطوة المنسية بين خطوات صحيحة.",
+   "text_en": "The rule is short: do the step, then sign it, then move on. Before the pen touches the paper, read the line of the step once more and make sure it is done. And the signature belongs to the one who did it by hand, not to the one who heard about it.\n\nIn this way an empty box becomes information: the work stopped here. At a shift turnover, talk to your colleague face to face, and go over the card together: what is done, and what the next step is. And mark the incomplete work with a clear tag on the aircraft. What do you do after a short interruption? See lesson E037.\n\nWhoever saves the signatures for the end of the day signs from memory. And memory fills the gap with what it is used to, so the forgotten step is lost among correct ones."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "sign_as_you_go",
+   "caption": "عجلة 172S الرئيسية وبطاقتها: مثال مختصر، لا بطاقة حقيقية.",
+   "caption_en": "The main wheel of the 172S and its card: a shortened example, not a real card.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "بطاقة لمهمة واحدة: أربع خطوات بترتيبها، وأمام كل خطوة مكان فارغ لتوقيع من ينفذها.",
+     "text_en": "A card for one task: four steps in order, and beside each step an empty place for the signature of the one who does it."
+    },
+    {
+     "at": 0.13,
+     "show": 0.35,
+     "text": "دخلت العجلة على المحور، فوُقّعت الأولى. ضُبطت الصامولة، فوُقّعت الثانية.",
+     "text_en": "The wheel went on the axle, so the first was signed. The nut was set, so the second was signed."
+    },
+    {
+     "at": 0.38,
+     "show": 0.46,
+     "text": "انتهت المناوبة قبل الخطوة الثالثة، فبقي مكانها فارغاً: هنا توقف العمل. وعُلّقت على العجلة علامة.",
+     "text_en": "The shift ended before the third step, so its place stayed empty: the work stopped here. And a tag was hung on the wheel."
+    },
+    {
+     "at": 0.5,
+     "show": 0.62,
+     "text": "زميله يقرأ البطاقة أولاً، ثم يركّب المسمار الفاصل، ثم يوقّع خطوته بيده.",
+     "text_en": "His colleague reads the card first, then fits the cotter pin, then signs his step with his own hand."
+    },
+    {
+     "at": 0.65,
+     "show": 0.82,
+     "text": "شخص ثانٍ يرى المسمار بعينه ويوقّع أنه تحقق. بعدها فقط يغطيه غطاء العجلة.",
+     "text_en": "A second person sees the pin with his own eyes and signs that he checked. Only then does the wheel fairing cover it."
+    },
+    {
+     "at": 0.84,
+     "show": 0.96,
+     "text": "الطريق الخطأ: وُقّعت البطاقة كلها في النهاية من الذاكرة. تبدو كاملة، وتحت الغطاء صامولة بلا مسمار.",
+     "text_en": "The wrong way: the whole card was signed at the end, from memory. It looks complete, and under the fairing is a nut without a pin."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "التوقيع شهادة",
+   "title_en": "The signature is testimony",
+   "text": "توقيعك يقول: أنا نفّذت هذه الخطوة، وهي كما يطلب الدليل. لا توقّع خطوة لم تنفّذها، ولا بنداً لم تفحصه كله، ولا مكان شخص آخر. وإن كنت لا تعرف هل تمت الخطوة، فافتح وانظر.",
+   "text_en": "Your signature says: I did this step, and it is as the manual asks. Do not sign a step you did not do, an item you did not fully check, or the place of another person. And if you do not know whether the step was done, open it and look."
+  },
+  {
+   "type": "show3d",
+   "label": "العجلة التي في المثال: الإطار وغطاؤه",
+   "label_en": "The wheel of the example: the tire and its fairing",
+   "parts": [
+    "main_wheel_tire",
+    "wheel_fairing",
+    "disc_brake"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "قبل الخطوة الأولى",
+   "title_en": "Before the first step",
+   "items": [
+    "طابق البطاقة مع الطائرة التي أمامك. البطاقة الخطأ خطأ معروف في الورش.",
+    "افتح المرجع المكتوب في الدليل، وتأكد أنه أحدث مراجعة.",
+    "انقل كل رقم وأنت تنظر إليه. رقمان يتبادلان مكانهما يغيّران القيمة كلها.",
+    "اقرأ البطاقة كلها، كأنك تراها أول مرة، حتى لو نفّذتها كثيراً."
+   ],
+   "items_en": [
+    "Match the card with the aircraft in front of you. The wrong card is a known mistake in workshops.",
+    "Open the reference written on it in the manual, and make sure it is the latest revision.",
+    "Copy each number while looking at it. Two digits that swap places change the whole value.",
+    "Read the whole card as if you saw it for the first time, even if you have done it many times."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "عيب لم يكن في الأمر",
+   "heading_en": "A fault that was not in the order",
+   "text": "رفعت غطاء المحرك لتبدّل مرشح الزيت، فوجدت أنبوباً محتكاً. لا تصلحه بصمت، ولا تؤجل كتابته. دوّنه ساعة وجدته في قائمة العيوب (Discrepancy list). ثم يُنقل إلى أمر العمل، ويُعرض على المالك، لأنه عمل وأجر لم يكونا في الاتفاق. وإذا تقرر إصلاحه فله خطواته ومرجعه وتوقيعه مثل غيره.",
+   "text_en": "You lifted the engine cowling to change the oil filter, and found a chafed line. Do not fix it silently, and do not put off writing it down. Note it in the discrepancy list the moment you find it. Then it goes to the work order and is shown to the owner, because it is work and a price that were not in the agreement. And if it is to be repaired, it has its steps, its reference and its signature like any other."
+  },
+  {
+   "type": "check",
+   "q_ar": "وجدت البطاقة موقّعة كلها، لكن زميلك يقول: «نسيت هل ركّبت المسمار». أيهما تصدّق؟",
+   "q_en": "You find the card fully signed, but your colleague says: \"I forget whether I fitted the pin.\" Which do you believe?",
+   "a_ar": "لا هذا ولا ذاك. توقيع لا يذكره صاحبه ليس دليلاً. انزع الغطاء وانظر إلى الصامولة.",
+   "a_en": "Neither. A signature its owner does not remember is no proof. Take the fairing off and look at the nut."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: توقيع البطاقة كلها دفعة واحدة في النهاية.\n\nثانياً: توقيع خطوة نفّذها زميل، لأنه مشغول.\n\nثالثاً: العمل من البطاقة وحدها دون فتح المرجع.\n\nرابعاً: ترك مكان فارغ دون سؤال: هل نُسي التوقيع أم نُسيت الخطوة؟\n\nخامساً: الظن أن البطاقة الموقّعة تغني عن قيد السجل.",
+   "text_en": "First: signing the whole card at once at the end.\n\nSecond: signing a step a colleague did, because he is busy.\n\nThird: working from the card alone without opening the reference.\n\nFourth: leaving an empty box without asking: was the signature forgotten, or the step?\n\nFifth: thinking that a signed card makes the record entry unnecessary."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أمر العمل يصف العمل كله، وبطاقة المهمة تقسمه إلى خطوات لها مرجع وترتيب. نفّذ، ثم اقرأ السطر، ثم وقّع. المكان الفارغ يخبر من بعدك أين توقفت، والعين الثانية ترى ما ستخفيه الأغطية. وما تجده زيادة يُكتب ساعة تجده. وفي النهاية يبقى قيد السجل مع الطائرة.",
+   "text_en": "The work order describes the whole job, and the task card divides it into steps with a reference and an order. Do it, read the line, then sign. The empty box tells the next person where you stopped, and the second pair of eyes sees what the covers will hide. Whatever extra you find is written the moment you find it. And in the end, the record entry stays with the aircraft."
+  }
+ ],
+ "key_terms": [
+  "work_order",
+  "task_card",
+  "maintenance_manual",
+  "shift_turnover",
+  "discrepancy_list",
+  "maintenance_record",
+  "cotter_pin"
+ ],
+ "facts_used": [],
+ "parts": [
+  "main_wheel_tire",
+  "wheel_fairing",
+  "disc_brake"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الفرق بين أمر العمل وبطاقة المهمة؟",
+   "q_en": "What is the difference between the work order and the task card?",
+   "choices_ar": [
+    "لا فرق، هما اسمان لورقة واحدة",
+    "أمر العمل للمالك، والبطاقة للطيار",
+    "أمر العمل يصف العمل كله، والبطاقة خطوات مهمة واحدة منه",
+    "البطاقة تُكتب بعد أن تطير الطائرة"
+   ],
+   "choices_en": [
+    "None, they are two names for one sheet",
+    "The work order is for the owner, the card is for the pilot",
+    "The work order describes the whole job, the card holds the steps of one task of it",
+    "The card is written after the aircraft has flown"
+   ],
+   "answer": 2,
+   "explain_ar": "العمل الواحد قد يحتاج عدة بطاقات.",
+   "explain_en": "One job may need several cards."
+  },
+  {
+   "q_ar": "متى توقّع الخطوة الثالثة؟",
+   "q_en": "When do you sign the third step?",
+   "choices_ar": [
+    "بعد أن أنجزها، وقبل أن أبدأ الرابعة",
+    "مع باقي الخطوات في آخر النهار",
+    "قبل أن أبدأها حتى لا أنسى",
+    "عندما يطلب المالك البطاقة"
+   ],
+   "choices_en": [
+    "After I have done it, and before I start the fourth",
+    "With the other steps at the end of the day",
+    "Before I start it, so that I do not forget",
+    "When the owner asks for the card"
+   ],
+   "answer": 0,
+   "explain_ar": "التوقيع يتبع العمل خطوة خطوة، فيدل المكان الفارغ على الخطوة الباقية.",
+   "explain_en": "The signature follows the work step by step, so the empty box points to the step left."
+  },
+  {
+   "q_ar": "استلمت عملاً، والخطوة الثالثة بلا توقيع والرابعة موقّعة. ماذا تفعل؟",
+   "q_en": "You take over a job, and the third step is unsigned while the fourth is signed. What do you do?",
+   "choices_ar": [
+    "أوقّع الثالثة، فالرابعة لا تكون إلا بعدها",
+    "أكمل من الخامسة",
+    "أبدّل البطاقة ببطاقة جديدة",
+    "أسأل من عمل قبلي، وأنظر بعيني إلى الخطوة الثالثة"
+   ],
+   "choices_en": [
+    "I sign the third, since the fourth only comes after it",
+    "I go on from the fifth",
+    "I swap the card for a new one",
+    "I ask the one who worked before me, and look at the third step with my own eyes"
+   ],
+   "answer": 3,
+   "explain_ar": "قد يكون التوقيع هو المنسي، وقد تكون الخطوة نفسها. النظر وحده يفصل بينهما.",
+   "explain_en": "The signature may be what was forgotten, or the step itself. Only looking tells them apart."
+  },
+  {
+   "q_ar": "وجدت أثناء تبديل المرشح شقاً في حامل. أمر العمل لا يذكره. ما الصحيح؟",
+   "q_en": "While changing the filter you found a crack in a bracket. The work order does not mention it. What is right?",
+   "choices_ar": [
+    "أتجاهله لأنه خارج الأمر",
+    "أدوّنه حالاً في قائمة العيوب، ثم يُنقل إلى أمر العمل ويُعرض على المالك",
+    "أصلحه ولا أكتب شيئاً",
+    "أخبر الطيار شفهياً فقط"
+   ],
+   "choices_en": [
+    "I ignore it because it is outside the order",
+    "I note it at once in the discrepancy list, then it goes to the work order and is shown to the owner",
+    "I repair it and write nothing",
+    "I only tell the pilot by word of mouth"
+   ],
+   "answer": 1,
+   "explain_ar": "العيب يُكتب ساعة يُكتشف، والعمل الزائد يدخل الأمر.",
+   "explain_en": "A fault is written the moment it is found, and the extra work goes into the order."
+  },
+  {
+   "q_ar": "لماذا تطلب بعض البطاقات توقيع شخص ثانٍ؟",
+   "q_en": "Why do some cards ask for the signature of a second person?",
+   "choices_ar": [
+    "ليقل أجر العمل",
+    "لأن الأول لا يعرف الكتابة",
+    "لأن عيناً أخرى قد ترى خطأ لا يراه من نفّذ",
+    "لأن الخطوة تُنفَّذ مرتين دائماً"
+   ],
+   "choices_en": [
+    "To lower the price of the job",
+    "Because the first one cannot write",
+    "Because another pair of eyes may see an error the one who did the work does not see",
+    "Because the step is always done twice"
+   ],
+   "answer": 2,
+   "explain_ar": "من نفّذ العمل يتوقع أنه صحيح. والتحقق نظرة مستقلة.",
+   "explain_en": "Whoever did the work expects it to be right. The check is an independent look."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-12 (steps, sequence and inspection requirements of a task; work cards), p. 14-13 (wrong work card, swapped digits, communication), p. 14-14 (each step signed by the one who did it as it is performed; turnover; read the item before signing), p. 14-16 (sign off each step only after it is completed; tag incomplete work), p. 14-17 (never sign for something not fully checked), p. 14-30, Figure 14-35 (sample job card, inspection by two persons)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-62 (records review with the owner, the work order as a contract, discrepancies recorded when found), p. 2-63 (discrepancies transferred to the work order, look for tools and rags before close-up, records signed off); Chapter 13, p. 13-71 (wheel back on, axle nut, cotter pin)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "العمل الواحد يُقسم إلى بطاقات، لكل مهمة بطاقة.",
+   "reason": "GEN shows a sample card numbered among others (Figure 14-35) and speaks of work cards; that one work order is divided into cards is the lesson's own summary of common practice."
+  },
+  {
+   "claim_ar": "الذاكرة تملأ الفراغ بما اعتادت عليه.",
+   "reason": "A plain wording of GEN p. 14-14 (a repetitive item may be skipped, and the mind wanders); not a sentence of the book."
+  },
+  {
+   "claim_ar": "المسمار الفاصل يؤمّن صامولة المحور، وغطاء العجلة يخفيه.",
+   "reason": "AF p. 13-71 gives the pin for a common brake assembly of light airplanes; for the 172S the detail must be read in its maintenance manual. The second signature on this step is an example, not a rule."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

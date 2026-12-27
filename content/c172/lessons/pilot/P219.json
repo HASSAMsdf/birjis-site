@@ -1,0 +1,321 @@
+{
+ "id": "P219",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 219,
+ "title_ar": "أفضل زاوية صعود وأفضل معدل صعود",
+ "title_en": "Best angle and best rate of climb",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يفرّق بين الصعود الأشد ميلاً والصعود الأسرع، وأن يختار بينهما.",
+  "أن يشرح لماذا تختلف السرعتان: فائض الدفع وفائض القدرة.",
+  "أن يصف ما يحدث للسرعتين مع الارتفاع حتى السقف المطلق.",
+  "أن يقول لماذا لا يبقى الطيار طويلاً على سرعة أفضل زاوية."
+ ],
+ "objectives_en": [
+  "To tell the steepest climb from the fastest climb, and to choose between them.",
+  "To explain why the two speeds are different: excess thrust and excess power.",
+  "To describe what happens to the two speeds with altitude, up to the absolute ceiling.",
+  "To say why a pilot does not stay at the best angle speed for long."
+ ],
+ "summary_ar": "شجرة أمامك أم غيمة فوقك؟ لكل سؤال سرعة صعود. تعرّف من أين تأتي السرعتان، ولماذا الأبطأ هي الأشد ميلاً، ولماذا تقتربان كلما ارتفعت حتى تصيرا سرعة واحدة عند السقف المطلق.",
+ "summary_en": "A tree ahead of you, or an altitude to reach? Each question has its own climb speed. Learn where the two speeds come from, why the slower one is the steeper one, and why they come closer as you climb until they are one speed at the absolute ceiling.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في نهاية المدرج صف من الأشجار. يريد الطيار أن يصعد «بأقصى ما يمكن»، فيثبّت السرعة التي يحفظها للصعود السريع. الطائرة تصعد فعلاً أسرع ما يمكن، لكنها تصل إلى الأشجار قبل أن ترتفع بما يكفي.\n\nالمشكلة في السؤال. «كم أرتفع قبل تلك الشجرة؟» سؤال عن المسافة. و«كم أرتفع في هذه الدقيقة؟» سؤال عن الزمن. ولكل سؤال سرعة. عرّفنا السرعتين في الدرس P043، وهنا ترى من أين تأتيان ولماذا تلتقيان في الأعلى.",
+   "text_en": "At the end of the runway stands a row of trees. The pilot wants to climb \"as well as possible\", so he holds the speed he remembers for the fast climb. The airplane really does climb as fast as it can, but it reaches the trees before it is high enough.\n\nThe trouble is in the question. \"How much height do I gain before that tree?\" is a question about distance. \"How much height do I gain in this minute?\" is a question about time. Each question has its own speed. We defined the two speeds in lesson P043; here you see where they come from, and why they meet high up."
+  },
+  {
+   "type": "text",
+   "heading": "طائرة واحدة وصعودان",
+   "heading_en": "One airplane, two climbs",
+   "text": "يعطي كتاب التدريب مثالاً لطائرة واحدة تصعد مرتين، كل مرة {{fact:phak.climb_ex_time}}، وبالخانق كاملاً في المرتين:\n\n• بسرعة أفضل زاوية صعود (Best angle-of-climb speed)، ورمزها VX: ترتفع {{fact:phak.climb_ex_ang_up}} وتقطع {{fact:phak.climb_ex_ang_fwd}} فوق الأرض.\n• بسرعة أفضل معدل صعود (Best rate-of-climb speed)، ورمزها VY: ترتفع {{fact:phak.climb_ex_rate_up}} وتقطع {{fact:phak.climb_ex_rate_fwd}}.\n\nبعد الزمن نفسه، الثانية أعلى. لكن ضع عائقاً على بعد {{fact:phak.climb_ex_ang_fwd}}. الثانية تصل إليه في نصف الزمن، فيكون ارتفاعها نصف ما كسبته: {{fact:phak.climb_ex_rate_half}} فقط. والأولى تصل متأخرة، لكنها أعلى. المسار الأشد ميلاً هو الذي يجتاز الشجرة.",
+   "text_en": "The training handbook gives the example of one airplane that climbs twice, each time for {{fact:phak.climb_ex_time}}, and with full throttle both times:\n\n• At the best angle-of-climb speed, written VX, it gains {{fact:phak.climb_ex_ang_up}} and covers {{fact:phak.climb_ex_ang_fwd}} over the ground.\n• At the best rate-of-climb speed, written VY, it gains {{fact:phak.climb_ex_rate_up}} and covers {{fact:phak.climb_ex_rate_fwd}}.\n\nAfter the same time, the second one is higher. But put an obstacle {{fact:phak.climb_ex_ang_fwd}} away. The second one gets there in half of the time, so its height is half of what it gained: only {{fact:phak.climb_ex_rate_half}}. The first one arrives later, but higher. It is the steeper path that clears the tree."
+  },
+  {
+   "type": "text",
+   "heading": "من أين تأتي السرعتان؟",
+   "heading_en": "Where do the two speeds come from?",
+   "text": "زاوية الصعود يحددها فائض الدفع (Excess thrust): ما يبقى من قوة الدفع بعد أن تحمل المقاومة (راجع الدرس P122). ودفع المروحة يقل كلما زادت السرعة، لذلك يكون أكبر فائض عند سرعة منخفضة. هناك VX.\n\nومعدل الصعود يحدده فائض القدرة (Excess power). والقدرة هي القوة مضروبة في السرعة، أي إن السرعة نفسها تدخل في الحساب. فكّر فيه هكذا: معدل الصعود هو ميل المسار مضروباً في سرعتك عليه. ابدأ من VX وزد السرعة قليلاً. يقل الميل شيئاً صغيراً، لكنك تتحرك على المسار أسرع، فيزيد المعدل. وتستمر الزيادة حتى يغلب نقص الميل. تلك هي VY، ولذلك هي أعلى من VX.",
+   "text_en": "The angle of climb is set by excess thrust: what is left of the thrust after it has carried the drag (see lesson P122). The thrust of a propeller becomes less as the speed increases, so the largest excess is found at a low speed. That is where VX is.\n\nThe rate of climb is set by excess power. Power is force multiplied by speed, so the speed itself enters the calculation. Think of it in this way: the rate of climb is the steepness of the path multiplied by your speed along it. Start at VX and add a little speed. The path becomes slightly less steep, but you move along it faster, so the rate increases. It goes on increasing until the loss of steepness wins. That is VY, and that is why it is higher than VX."
+  },
+  {
+   "type": "text",
+   "heading": "كلما ارتفعت اقتربتا",
+   "heading_en": "The higher you are, the closer they come",
+   "text": "في السيسنا 172S بالقلابات مرفوعة، VX هي {{fact:speed.vx_sl}} عند مستوى البحر وVY هي {{fact:speed.vy_sl}}. وعند {{fact:perf.vx_vy_high}} يذكر الدليل أن VX صارت {{fact:speed.vx_10000}} وVY صارت {{fact:speed.vy_10000}}. الأولى تزيد والثانية تنقص، فانكمش الفرق إلى أقل من النصف.\n\nالسبب أن الهواء الرقيق يقلل القدرة التي يعطيها المحرك، ويزيد القدرة التي تحتاجها الطائرة لتبقى مستوية. فيقل الفائض عند كل السرعات، وتضيق السرعات التي بقي عندها فائض. وفي النهاية تبقى سرعة واحدة تكفي للطيران المستوي، بلا أي صعود. هذا الارتفاع هو السقف المطلق (Absolute ceiling)، وعنده تلتقي VX وVY.\n\nولا تصل الطائرات إليه عملياً، لأن الصعود يبطؤ كثيراً قبله. لذلك يذكر الدليل سقف الخدمة (Service ceiling)، وهو أوطأ منه، حيث ما زال في الطائرة صعود ضعيف (راجع الدرس E148): في 172S {{fact:perf.service_ceiling}} بالوزن الأقصى وفي جو قياسي.",
+   "text_en": "In the Cessna 172S with the flaps up, VX is {{fact:speed.vx_sl}} at sea level and VY is {{fact:speed.vy_sl}}. At {{fact:perf.vx_vy_high}} the handbook says that VX has become {{fact:speed.vx_10000}} and VY has become {{fact:speed.vy_10000}}. The first increases and the second decreases, so the difference has shrunk to less than half.\n\nThe reason is that thin air reduces the power that the engine gives, and increases the power that the airplane needs to stay level. So the excess becomes smaller at every speed, and the range of speeds that still have an excess becomes narrower. In the end one speed is left that is enough for level flight, with no climb at all. This altitude is the absolute ceiling, and there VX and VY meet.\n\nIn practice airplanes do not reach it, because the climb becomes very slow before it. So the handbook gives the service ceiling, which is lower, where the airplane still has a weak climb (see lesson E148): in the 172S {{fact:perf.service_ceiling}} at maximum weight in a standard atmosphere."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "speed_tent",
+   "caption": "شجرة أمامك، ثم خيمة من السرعتين تلتقي في الأعلى",
+   "caption_en": "A tree ahead of you, then a tent of the two speeds that meets at the top",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.215,
+     "text": "أقلعتا معاً. الأسرع وصلت إلى الأشجار أولاً، لكن مسارها يمر في الشجرة. الأبطأ وصلت بعدها، ومرت من فوق.",
+     "text_en": "They left together. The faster one reached the trees first, but its path goes into the tree. The slower one came later and passed over."
+    },
+    {
+     "at": 0.265,
+     "show": 0.46,
+     "text": "المرة الثانية بلا أشجار. أوقف الساعة: بعد الزمن نفسه، صاحبة أفضل معدل أعلى، وأبعد كثيراً.",
+     "text_en": "The second time there are no trees. Stop the clock: after the same time, the one at the best rate is higher, and much farther away."
+    },
+    {
+     "at": 0.5,
+     "show": 0.57,
+     "text": "ضع السرعتين جنباً إلى جنب عند مستوى البحر. بينهما فرق واسع، والسهم الأخضر هو معدل الصعود.",
+     "text_en": "Put the two speeds side by side at sea level. There is a wide gap between them, and the green arrow is the rate of climb."
+    },
+    {
+     "at": 0.66,
+     "show": 0.74,
+     "text": "أعلى، في هواء أرقّ: أفضل زاوية زادت، وأفضل معدل نقصت. الفرق أقل من النصف، والسهمان أقصر.",
+     "text_en": "Higher, in thinner air: the best angle speed has increased and the best rate speed has decreased. The gap is less than half, and the arrows are shorter."
+    },
+    {
+     "at": 0.76,
+     "show": 0.97,
+     "text": "تلتقي السرعتان عند السقف المطلق. سرعة واحدة تبقي الطائرة مستوية، ولا سهم أخضر.",
+     "text_en": "The two speeds meet at the absolute ceiling. One speed keeps the airplane level, and there is no green arrow."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "المروحة والمحرك: من هنا يأتي الدفع والقدرة اللذان يبقى منهما الفائض",
+   "label_en": "The propeller and the engine: this is where the thrust and the power come from, and the excess is what is left of them",
+   "parts": [
+    "propeller",
+    "engine_io360"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "كيف تختار؟",
+   "title_en": "How do you choose?",
+   "items": [
+    "قبل الإقلاع اسأل: هل أمامي عائق؟ إذا كان نعم، فأنت تحتاج إلى أشد ميل، لا إلى أكبر معدل.",
+    "خذ السرعة من الدليل لوضع قلاباتك ووزنك. سرعة العائق بقلابات الإقلاع القصير غير VX بلا قلابات (راجع الدرس P081).",
+    "ثبّتها بوضع الأنف حتى تجتاز العائق. في بعض الطائرات يكفي فرق بضع عقد ليسوء الصعود كثيراً.",
+    "بعد العائق اخفض الأنف، ودع السرعة تزيد إلى VY.",
+    "وعندما يكفيك الارتفاع، انتقل إلى الصعود العادي: {{fact:speed.climb_normal}} في 172S. يبرد المحرك أفضل، وترى أمامك أكثر."
+   ],
+   "items_en": [
+    "Before takeoff ask: is there an obstacle ahead? If yes, you need the steepest path, not the greatest rate.",
+    "Take the speed from the handbook for your flap setting and your weight. The obstacle speed with short-field flaps is not the VX for flaps up (see lesson P081).",
+    "Hold it with the nose attitude until you have cleared the obstacle. In some airplanes a few knots of difference are enough to make the climb much worse.",
+    "After the obstacle, lower the nose and let the speed increase to VY.",
+    "When you have enough height, go to the normal climb: {{fact:speed.climb_normal}} in the 172S. The engine cools better, and you see more ahead."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "VX لوقت قصير فقط",
+   "title_en": "VX for a short time only",
+   "text": "يطلب دليل 172S أن يكون الصعود بأفضل زاوية أقصر ما يمكن، وأن تراقب حرارة المحرك. القدرة كاملة، والهواء الذي يبرّده قليل لأن السرعة منخفضة. والأنف مرفوع يخفي ما أمامك، وأنت أقرب إلى سرعة الانهيار مما أنت عند VY.",
+   "text_en": "The 172S handbook asks for a best angle climb to be as short as possible, and for the engine temperatures to be watched. The power is at maximum, and little air cools the engine because the speed is low. The raised nose hides what is ahead, and you are closer to the stall speed than you are at VY."
+  },
+  {
+   "type": "cockpit",
+   "label": "السرعة التي اخترتها تقرأها هنا، وحرارة المحرك في شريط المؤشرات",
+   "label_en": "You read the speed you have chosen here, and the engine temperatures on the indication strip",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "تصعد بسرعة VX، والأشجار تقترب، وتشعر أنك أوطأ مما تريد. هل ترفع الأنف أكثر؟",
+   "q_en": "You climb at VX, the trees come closer, and you feel lower than you want to be. Do you raise the nose more?",
+   "a_ar": "لا. VX هي بالتعريف أفضل زاوية تملكها الطائرة. إذا رفعت الأنف نقصت السرعة عنها، فتزيد المقاومة ويقل فائض الدفع، ويصير المسار أقل ميلاً وأنت أقرب إلى الانهيار. ثبّت السرعة، وتأكد أن الخانق كامل. والقرار الصحيح كان قبل الإقلاع، على الجدول.",
+   "a_en": "No. VX is by definition the best angle the airplane has. If you raise the nose, the speed falls below it, so the drag increases and the excess thrust becomes smaller, and the path is less steep while you are closer to the stall. Hold the speed and make sure that the throttle is full. The right decision was before the takeoff, with the table."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء الشائعة أن تظن أن أفضل زاوية توصلك إلى ارتفاعك أسرع، والعكس هو الصحيح. ومنها أن تصعد أبطأ من VX لتزيد الميل، وأن تبقى عليها بعد أن تجتاز العائق. ومنها أن تحفظ رقم مستوى البحر وتستعمله في الأعلى، أو أن تستعمل رقم القلابات المرفوعة والقلابات نازلة.\n\nالخلاصة: VX لأكبر ارتفاع في مسافة، ومصدرها فائض الدفع. وVY لأكبر ارتفاع في زمن، ومصدرها فائض القدرة. VX هي الأبطأ، وتزيد مع الارتفاع، وVY تنقص، وتلتقيان عند السقف المطلق حيث لا فائض. والحساب الحقيقي والسرعات الحقيقية من دليل الطائرة التي تطير بها.",
+   "text_en": "A common mistake is to think that the best angle takes you to your altitude sooner; the opposite is true. Others are to climb slower than VX to make the path steeper, and to stay at it after you have cleared the obstacle. Others are to remember the sea level number and use it high up, or to use the flaps-up number with the flaps down.\n\nSummary: VX gives the most height in a distance, and it comes from excess thrust. VY gives the most height in a time, and it comes from excess power. VX is the slower one and increases with altitude, VY decreases, and they meet at the absolute ceiling, where there is no excess. The real calculation and the real speeds come from the handbook of the airplane you fly."
+  }
+ ],
+ "key_terms": [
+  "best_angle_climb_speed",
+  "best_rate_climb_speed",
+  "excess_thrust",
+  "excess_power",
+  "absolute_ceiling",
+  "service_ceiling",
+  "thrust",
+  "power",
+  "drag"
+ ],
+ "facts_used": [
+  "phak.climb_ex_time",
+  "phak.climb_ex_ang_up",
+  "phak.climb_ex_ang_fwd",
+  "phak.climb_ex_rate_up",
+  "phak.climb_ex_rate_fwd",
+  "phak.climb_ex_rate_half",
+  "speed.vx_sl",
+  "speed.vy_sl",
+  "perf.vx_vy_high",
+  "speed.vx_10000",
+  "speed.vy_10000",
+  "perf.service_ceiling",
+  "speed.climb_normal"
+ ],
+ "parts": [
+  "propeller",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في مثال الكتاب، أي الصعودين يصل إلى العائق أولاً، وأيهما فوقه أعلى؟",
+   "q_en": "In the handbook's example, which climb reaches the obstacle first, and which one is higher over it?",
+   "choices_ar": [
+    "أفضل زاوية في الحالتين",
+    "أفضل معدل في الحالتين",
+    "أفضل زاوية تصل أولاً، وأفضل معدل أعلى",
+    "أفضل معدل يصل أولاً، وأفضل زاوية أعلى"
+   ],
+   "choices_en": [
+    "The best angle in both cases",
+    "The best rate in both cases",
+    "The best angle arrives first, and the best rate is higher",
+    "The best rate arrives first, and the best angle is higher"
+   ],
+   "answer": 3,
+   "explain_ar": "الأسرع يصل قبل الآخر، لكن مساره أقل ميلاً، فيكون أوطأ عند المسافة نفسها.",
+   "explain_en": "The faster one arrives before the other, but its path is less steep, so it is lower at the same distance."
+  },
+  {
+   "q_ar": "لماذا تكون VY أعلى من VX؟",
+   "q_en": "Why is VY higher than VX?",
+   "choices_ar": [
+    "لأن المحرك يعطي قدرة أقل عند VY",
+    "لأن معدل الصعود يجمع بين ميل المسار والسرعة عليه",
+    "لأن المقاومة تختفي عند السرعة الأعلى",
+    "لأن الدفع يزيد كلما زادت السرعة"
+   ],
+   "choices_en": [
+    "Because the engine gives less power at VY",
+    "Because the rate of climb puts together the steepness of the path and the speed along it",
+    "Because the drag disappears at the higher speed",
+    "Because the thrust grows as the speed increases"
+   ],
+   "answer": 1,
+   "explain_ar": "زيادة صغيرة في السرعة تأخذ قليلاً من الميل وتعطي أكثر منه في المعدل، حتى حد معين.",
+   "explain_en": "A small increase in speed takes a little of the steepness and gives back more in the rate, up to a certain point."
+  },
+  {
+   "q_ar": "تصعد 172S إلى ارتفاع عالٍ. ماذا يحدث للسرعتين المقروءتين؟",
+   "q_en": "A 172S climbs to a high altitude. What happens to the two speeds that you read?",
+   "choices_ar": [
+    "تزيد VX وتنقص VY",
+    "تنقص الاثنتان معاً",
+    "تنقص VX وتزيد VY",
+    "تبقى الاثنتان ثابتتين"
+   ],
+   "choices_en": [
+    "VX increases and VY decreases",
+    "Both decrease together",
+    "VX decreases and VY increases",
+    "Both stay the same"
+   ],
+   "answer": 0,
+   "explain_ar": "تقتربان من بعضهما حتى تلتقيا عند السقف المطلق.",
+   "explain_en": "They come closer to each other until they meet at the absolute ceiling."
+  },
+  {
+   "q_ar": "ماذا يبقى للطائرة عند السقف المطلق؟",
+   "q_en": "What is left to the airplane at the absolute ceiling?",
+   "choices_ar": [
+    "صعود بطيء بأي سرعة",
+    "فائض دفع بلا فائض قدرة",
+    "سرعة واحدة للطيران المستوي، ولا صعود",
+    "زاوية صعود أفضل من الأسفل"
+   ],
+   "choices_en": [
+    "A slow climb at any speed",
+    "Excess thrust without excess power",
+    "One speed for level flight, and no climb",
+    "A better climb angle than lower down"
+   ],
+   "answer": 2,
+   "explain_ar": "كل القدرة تذهب لإبقاء الطائرة مستوية، فلا فائض للصعود.",
+   "explain_en": "All the power goes into keeping the airplane level, so there is no excess for climbing."
+  },
+  {
+   "q_ar": "اجتزت العائق وأنت على VX. ما التالي؟",
+   "q_en": "You have cleared the obstacle at VX. What comes next?",
+   "choices_ar": [
+    "أبقى على VX حتى ارتفاع الرحلة",
+    "أخفض الأنف وأدع السرعة تزيد إلى VY، ثم إلى الصعود العادي",
+    "أرفع الأنف لأزيد الميل",
+    "أسحب الخانق إلى الخمول"
+   ],
+   "choices_en": [
+    "I stay at VX up to the cruising altitude",
+    "I lower the nose and let the speed increase to VY, then to the normal climb",
+    "I raise the nose to make the path steeper",
+    "I pull the throttle to idle"
+   ],
+   "answer": 1,
+   "explain_ar": "انتهى سؤال المسافة. الصعود الأسرع يبرّد المحرك أفضل ويبعدك عن سرعة الانهيار.",
+   "explain_en": "The question of distance is over. A faster climb cools the engine better and takes you away from the stall speed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Climb Performance, pp. 11-6 to 11-9 (Figures 11-7 to 11-10)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, Climbs and Climbing Turns, pp. 3-17 to 3-18 (Figures 3-19 and 3-20); Chapter 6, p. 6-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Normal Procedures, Enroute Climb, p. 4-32"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال كتاب التدريب للصعودين: الزمن والارتفاع والمسافة، وارتفاع الصعود الثاني عند منتصف مسافته",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الارتفاع الذي يذكر عنده دليل 172S القيمة الثانية للسرعتين",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

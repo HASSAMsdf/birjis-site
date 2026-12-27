@@ -1,0 +1,329 @@
+{
+  "id": "P206",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 206,
+  "title_ar": "الدوران حول نقطة",
+  "title_en": "Turns around a point",
+  "acs": [
+    "V.B"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يشرح أين تظهر النقطة من نافذته في كل ربع من الدورة: بمحاذاة طرف الجناح أو أمامه أو خلفه.",
+    "أن يحدد أين تميل المقدمة إلى داخل الدائرة وأين تميل إلى خارجها، وأن يذكر السبب.",
+    "أن يختار نصف القطر والارتفاع حتى يبقى الميلان معتدلاً والنقطة ظاهرة تحت الجناح.",
+    "أن يشرح لماذا لا يثبت طرف الجناح على النقطة."
+  ],
+  "objectives_en": [
+    "Explain where the point appears from the window in each quarter of the turn: beside the wingtip, ahead of it or behind it.",
+    "Decide where the nose points inside the circle and where it points outside it, and say why.",
+    "Choose the radius and altitude so that the bank stays moderate and the point stays visible under the wing.",
+    "Explain why the wingtip must not be held on the point."
+  ],
+  "summary_ar": "نظرة قريبة على الدوران حول نقطة من مقعد سيسنا 172S: أين تظهر النقطة بالنسبة إلى طرف الجناح في كل ربع، ومتى تكون المقدمة داخل الدائرة أو خارجها، ولماذا يخدعك تثبيت الجناح على النقطة.",
+  "summary_en": "A close look at turns around a point from the seat of a Cessna 172S: where the point appears relative to the wingtip in each quarter, when the nose is inside or outside the circle, and why holding the wing on the point misleads you.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "في الدرس P088 تعلمت القاعدة: أكبر ميلان والريح خلفك، وأخفه والريح أمامك. لكن من مقعدك لا ترى الدائرة من فوق. ترى جناحاً فوقك ونقطة تحته. فكيف تعرف أنك على الدائرة؟\n\nكثير من الطلاب يجدون حلاً يبدو منطقياً: يضعون طرف الجناح على النقطة ويبقونه عليها. هذا يصح في هواء ساكن فقط. أما مع الريح فيجب أن تراها أمام طرف الجناح في جزء من الدورة، وخلفه في جزء آخر. هذا الدرس يشرح لماذا، وأين تبحث عنها.",
+      "text_en": "In lesson P088 you learned the rule: the steepest bank with the wind behind you, the shallowest with the wind ahead of you. But from your seat you do not see the circle from above. You see a wing above you and a point under it. So how do you know that you are on the circle?\n\nMany students find a solution that seems logical: they put the wingtip on the point and keep it there. That works only in still air. With a wind, you have to see it ahead of the wingtip in one part of the turn and behind it in another. This lesson explains why, and where to look for it."
+    },
+    {
+      "type": "text",
+      "heading": "اختر النقطة والبعد والارتفاع",
+      "heading_en": "Choose the point, the distance and the altitude",
+      "text": "اختر نقطة ظاهرة وصغيرة: شجرة منفردة أو تقاطع طريقين. والارتفاع {{fact:acs.ground_ref_alt_agl}}. ثم اختر نصف القطر، وهو أهم قرار، لأنه يحدد كم ستميل في الدورة كلها.\n\nفي مثال كتاب التدريب السرعة الجوية {{fact:afh.turn_ex_air}} والريح {{fact:afh.turn_ex_wind}}. بنصف قطر {{fact:afh.turn_ex_r1}} تقريباً يكون الميلان {{fact:afh.turn_ex_r1_down}} والريح خلفك، و{{fact:afh.turn_ex_r1_up}} والريح أمامك. وبنصف قطر {{fact:afh.turn_ex_r2}} يصير {{fact:afh.turn_ex_r2_down}} ثم {{fact:afh.turn_ex_r2_up}} فقط. الدائرة الأوسع أهدأ وأسهل. ولا تتجاوز {{fact:afh.ground_ref_bank_max}}، لأن سرعة الانهيار ترتفع مع الميلان.",
+      "text_en": "Choose a point that is easy to see and small: a lone tree or the crossing of two roads. The altitude is {{fact:acs.ground_ref_alt_agl}}. Then choose the radius; it is the most important decision, because it sets how much you will bank all the way round.\n\nThe training handbook's example: an airspeed of {{fact:afh.turn_ex_air}} and a wind of {{fact:afh.turn_ex_wind}}. With a radius of about {{fact:afh.turn_ex_r1}} the bank is {{fact:afh.turn_ex_r1_down}} with the wind behind you, and {{fact:afh.turn_ex_r1_up}} with the wind ahead. With a radius of {{fact:afh.turn_ex_r2}} it becomes only {{fact:afh.turn_ex_r2_down}} and then {{fact:afh.turn_ex_r2_up}}. The wider circle is calmer and easier. And do not go beyond {{fact:afh.ground_ref_bank_max}}, because the stall speed rises with the bank."
+    },
+    {
+      "type": "text",
+      "heading": "المقدمة ليست على خط الدائرة",
+      "heading_en": "The nose is not on the line of the circle",
+      "text": "تخيل دورة إلى اليسار. حين تكون الريح خلفك أو أمامك تماماً فإنها لا تجرفك إلى الجنب. المقدمة عندها على خط المسار، وطرف الجناح يشير إلى النقطة. وهذا يحدث في موضعين فقط من الدورة كلها.\n\nوبين هذين الموضعين تحتاج زاوية تصحيح الريح (Wind correction angle)، والمقدمة تميل نحو الجهة التي تأتي منها الريح. إذا كنت في الجهة التي تذهب إليها الريح، أي بعد النقطة، فالريح تبعدك عنها، والمقدمة تميل إلى داخل الدائرة. وإذا كنت في الجهة التي تأتي منها الريح، فهي تدفعك نحو النقطة، والمقدمة تميل إلى خارج الدائرة. الجناح يدور مع المقدمة، فلا يبقى طرفه على النقطة.",
+      "text_en": "Picture a turn to the left. When the wind is exactly behind you or ahead of you it does not carry you sideways. The nose is then on the line of the track, and the wingtip points at the point. This happens in only two places in the whole turn.\n\nBetween these two places you need a wind correction angle, with the nose turned toward where the wind comes from. If you are on the side the wind is blowing toward, beyond the point, the wind carries you away from it and the nose points inside the circle. If you are on the side the wind comes from, it pushes you toward the point and the nose points outside the circle. The wing turns with the nose, so its tip does not stay on the point."
+    },
+    {
+      "type": "steps",
+      "title": "أين تبحث عن النقطة من المقعد الأيسر؟",
+      "title_en": "Where to look for the point from the left seat",
+      "items": [
+        "الدخول والريح خلفك: النقطة بمحاذاة طرف الجناح. الميلان في أكبره، فهي قريبة جداً من أسفل الجناح.",
+        "ربع الدورة، في الجهة التي تذهب إليها الريح: النقطة أمام طرف الجناح، لأن المقدمة مالت إلى الداخل.",
+        "نصف الدورة والريح أمامك: النقطة بمحاذاة الطرف من جديد، وأدنى في النافذة، لأن الميلان في أخفه.",
+        "ثلاثة أرباع الدورة، في الجهة التي تأتي منها الريح: النقطة خلف طرف الجناح، لأن المقدمة مالت إلى الخارج."
+      ],
+      "items_en": [
+        "The entry, with the wind behind you: the point is beside the wingtip. The bank is at its steepest, so it is very close under the wing.",
+        "A quarter of the way round, on the side the wind blows toward: the point is ahead of the wingtip, because the nose has turned inward.",
+        "Halfway round, with the wind ahead of you: the point is beside the tip again, and lower in the window, because the bank is at its shallowest.",
+        "Three quarters of the way round, on the side the wind comes from: the point is behind the wingtip, because the nose has turned outward."
+      ]
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "point_seat",
+      "caption": "النقطة من فوق، والنقطة من مقعدك",
+      "caption_en": "The point from above, and the point from your seat",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.105,
+          "text": "تدخل والريح خلفك بأكبر ميلان: النقطة بمحاذاة طرف الجناح، وقريبة من أسفله.",
+          "text_en": "You enter with the wind behind you and the steepest bank: the point is beside the wingtip, close under it."
+        },
+        {
+          "at": 0.12,
+          "show": 0.24,
+          "text": "في الجهة التي تذهب إليها الريح تميل المقدمة إلى داخل الدائرة، فترى النقطة أمام طرف الجناح.",
+          "text_en": "On the side the wind blows toward, the nose turns inside the circle, so you see the point ahead of the wingtip."
+        },
+        {
+          "at": 0.27,
+          "show": 0.42,
+          "text": "الريح أمامك: الميلان في أخفه، والنقطة بمحاذاة الطرف من جديد، لكنها أدنى في النافذة.",
+          "text_en": "The wind is ahead of you: the bank is at its shallowest, and the point is beside the tip again, but lower in the window."
+        },
+        {
+          "at": 0.45,
+          "show": 0.6,
+          "text": "في الجهة التي تأتي منها الريح تميل المقدمة إلى الخارج، والنقطة خلف طرف الجناح.",
+          "text_en": "On the side the wind comes from, the nose turns outward, and the point is behind the wingtip."
+        },
+        {
+          "at": 0.63,
+          "show": 0.74,
+          "text": "تعود إلى نقطة الدخول والميلان يكبر. سماكة الخط هي الميلان، والبعد لم يتغير.",
+          "text_en": "You come back to the entry point as the bank grows. The thickness of the line is the bank, and the distance has not changed."
+        },
+        {
+          "at": 0.78,
+          "text": "إذا أبقيت طرف الجناح على النقطة ضاع التصحيح: يقترب المسار منها في جهة ويبتعد في أخرى.",
+          "text_en": "If you keep the wingtip on the point the correction is lost: the track comes closer to it on one side and moves away on the other."
+        }
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الجناح العالي وطرفه والدعامة ونافذة الباب، وهي ما تراه حول النقطة",
+      "label_en": "Show on the airplane: the high wing, its tip, the strut and the door window, which frame your view of the point",
+      "parts": [
+        "wing",
+        "wingtip",
+        "wing_strut",
+        "door_window"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "الجناح العالي يخفي النقطة",
+      "heading_en": "The high wing hides the point",
+      "text": "في السيسنا 172S الجناح فوق رأسك. حين تميل إلى اليسار من المقعد الأيسر ينزل الجناح بينك وبين النقطة، وقد يغطيها في لحظة أكبر ميلان، أي عند الدخول. إذا غابت فغيّر الارتفاع أو نصف القطر قبل الدورة التالية، حتى تبقى ظاهرة طوال الوقت. كلما كنت أعلى ظهرت النقطة أبعد عن أسفل الجناح.\n\nوانظر إلى البعد عن النقطة لا إلى موقعها من الجناح. إذا كان البعد يكبر فزد الميلان قليلاً، وإذا كان يصغر فخففه. وأكمل دورتين على الأقل، ففي الأولى تكتشف الريح، وفي الثانية تصحح أثرها.",
+      "text_en": "In the Cessna 172S the wing is above your head. When you bank left from the left seat, the wing comes down between you and the point, and may cover it at the moment of steepest bank, which is the entry. If it disappears, change the altitude or the radius before the next turn, so that it stays in sight all the time. The higher you are, the farther below the wing the point appears.\n\nWatch the distance from the point, not its place against the wing. If the distance is growing, add a little bank; if it is shrinking, take some off. And fly at least two turns: in the first you discover the wind, and in the second you correct for its effect."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "لا ترفع الجناح لترى",
+      "title_en": "Do not lift the wing to see",
+      "text": "إذا غطى الجناح النقطة فلا ترفعه بالمقود وتكمل الدوران بالدواسة. هذا انزلاق للخارج (Skid) قرب الأرض، وهو بداية الانهيار متقاطع الأوامر (Cross-controlled stall)، راجع الدرس P017. اخرج من الدورة والجناحان مستويان، وابدأ من جديد. ووزّع نظرك: النقطة، ثم الارتفاع والسرعة والكرة، ثم السماء حولك. هذه المناورة تتعلمها مع مدربك.",
+      "text_en": "If the wing covers the point, do not lift it with the control wheel and carry the turn on with the rudder. That is a skid close to the ground, the beginning of a cross-controlled stall (see lesson P017). Leave the turn with the wings level and start again. Share your eyes out: the point, then the altitude, the airspeed and the ball, then the sky around you. You learn the maneuver with your instructor."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: شريط السرعة وشريط الارتفاع ومؤشر الموقف، وهي ما تمر عليه بنظرك بين نظرة وأخرى إلى النقطة",
+      "label_en": "Show in the cockpit: the airspeed tape, the altitude tape and the attitude indicator, which you glance at between looks at the point",
+      "panel": "nxi",
+      "hotspots": [
+        "airspeed_tape",
+        "altitude_tape",
+        "attitude"
+      ]
+    },
+    {
+      "type": "check",
+      "q_ar": "تدور إلى اليسار حول شجرة، وتراها الآن أمام طرف الجناح، والبعد عنها صحيح. هل أخطأت؟",
+      "q_en": "You are turning left around a tree, you see it now ahead of the wingtip, and the distance is right. Have you made a mistake?",
+      "a_ar": "لا. أنت في الجهة التي تذهب إليها الريح، والمقدمة مائلة إلى داخل الدائرة لتمنع الانجراف، فتظهر الشجرة أمام طرف الجناح. إذا أعدت الطرف إليها فقدت التصحيح وابتعدت.",
+      "a_en": "No. You are on the side the wind blows toward, and the nose is turned inside the circle to stop the drift, so the tree appears ahead of the wingtip. If you bring the tip back to it, you lose the correction and move away."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "تثبيت طرف الجناح على النقطة. الدخول والريح ليست خلفك. نقطة كبيرة غير محددة كقرية. دائرة ضيقة تجبرك على ميلان حاد. فقد الارتفاع والعين على الشجرة. تعديل الميلان بدفعات كبيرة بدل ضغط ناعم متواصل.\n\nالخلاصة: المسار دائرة، والمقدمة تميل إلى داخلها مرة وإلى خارجها مرة. إذا كانت الريح خلفك أو أمامك تماماً فالنقطة بمحاذاة طرف الجناح. وفي الجهة التي تذهب إليها الريح تكون النقطة أمامه، وفي الجهة التي تأتي منها الريح تكون خلفه. الذي يبقى ثابتاً هو البعد عن النقطة، لا موقعها من الجناح. وقارن هذه المناورة بأختيها في الدرسين P204 وP205: الريح واحدة والقاعدة واحدة.",
+      "text_en": "Holding the wingtip on the point. Entering in a direction other than downwind. A large, vague point such as a village. A tight circle that forces you into a steep bank. Losing altitude with your eyes on the tree. Changing the bank in big jumps instead of a smooth, continuous pressure.\n\nIn summary: the track is a circle, and the nose points inside it at one time and outside it at another. With the wind exactly behind you or ahead of you the point is beside the wingtip. On the side the wind blows toward it is ahead of the tip, and on the side the wind comes from it is behind it. What stays constant is the distance from the point, not its place against the wing. Compare this maneuver with its two sisters in lessons P204 and P205: the same wind and the same rule."
+    }
+  ],
+  "key_terms": [
+    "turns_around_a_point",
+    "ground_reference_maneuver",
+    "groundspeed",
+    "ground_track",
+    "wind_correction_angle",
+    "bank",
+    "coordinated_flight",
+    "skid",
+    "cross_controlled_stall"
+  ],
+  "facts_used": [
+    "acs.ground_ref_alt_agl",
+    "afh.turn_ex_air",
+    "afh.turn_ex_wind",
+    "afh.turn_ex_r1",
+    "afh.turn_ex_r1_down",
+    "afh.turn_ex_r1_up",
+    "afh.turn_ex_r2",
+    "afh.turn_ex_r2_down",
+    "afh.turn_ex_r2_up",
+    "afh.ground_ref_bank_max"
+  ],
+  "parts": [
+    "wing",
+    "wingtip",
+    "wing_strut",
+    "door_window",
+    "aileron",
+    "rudder"
+  ],
+  "cockpit": [
+    "airspeed_tape",
+    "altitude_tape",
+    "attitude"
+  ],
+  "quiz": [
+    {
+      "q_ar": "تدور إلى اليسار حول نقطة، وأنت في الجهة التي تذهب إليها الريح. أين تظهر النقطة؟",
+      "q_en": "You are turning left around a point, on the side the wind blows toward. Where does the point appear?",
+      "choices_ar": [
+        "خلف طرف الجناح",
+        "فوق الجناح",
+        "تحت الطائرة تماماً",
+        "أمام طرف الجناح"
+      ],
+      "choices_en": [
+        "Behind the wingtip",
+        "Above the wing",
+        "Directly under the airplane",
+        "Ahead of the wingtip"
+      ],
+      "answer": 3,
+      "explain_ar": "المقدمة مائلة إلى داخل الدائرة نحو الريح، فالجناح دار معها إلى الخلف قليلاً، وظهرت النقطة أمامه.",
+      "explain_en": "The nose is turned inside the circle, into the wind, so the wing has swung back a little with it and the point shows ahead of it."
+    },
+    {
+      "q_ar": "لماذا يخطئ من يبقي طرف الجناح على النقطة طوال الدورة مع وجود ريح؟",
+      "q_en": "Why is it a mistake to keep the wingtip on the point through the whole turn when there is a wind?",
+      "choices_ar": [
+        "لأنه يلغي زاوية تصحيح الريح، فيتغير بعده عن النقطة",
+        "لأن الجناح يصير أثقل",
+        "لأن السرعة الجوية تزيد إلى حد الخطر",
+        "لا خطأ في ذلك، فهو الطريقة الصحيحة"
+      ],
+      "choices_en": [
+        "Because it removes the wind correction angle, so the distance from the point changes",
+        "Because the wing becomes heavier",
+        "Because the airspeed rises to a dangerous value",
+        "There is no mistake; it is the right method"
+      ],
+      "answer": 0,
+      "explain_ar": "إشارة الطرف إلى النقطة تعني أن المقدمة على خط الدائرة تماماً، بلا تصحيح. وهذا يصح في موضعين فقط: والريح خلفك تماماً أو أمامك تماماً.",
+      "explain_en": "A tip pointing at the point means that the nose is exactly on the line of the circle, with no correction. That is right in only two places: with the wind exactly behind you or exactly ahead of you."
+    },
+    {
+      "q_ar": "في مثال كتاب التدريب، ماذا يحدث للميلان إذا كبر نصف القطر والسرعة والريح كما هما؟",
+      "q_en": "In the training handbook's example, what happens to the bank if the radius grows while the airspeed and the wind stay the same?",
+      "choices_ar": [
+        "يزيد في كل الدورة",
+        "لا يتغير",
+        "ينقص في كل الدورة، فيبقى الدوران هادئاً",
+        "ينقص والريح خلفك ويزيد والريح أمامك"
+      ],
+      "choices_en": [
+        "It increases all the way round",
+        "It does not change",
+        "It decreases all the way round, so the turn stays calm",
+        "It decreases downwind and increases upwind"
+      ],
+      "answer": 2,
+      "explain_ar": "القوس الأوسع يحتاج ميلاناً أخف للسرعة الأرضية نفسها. لذلك الحل للميلان الحاد هو دائرة أوسع.",
+      "explain_en": "A wider arc needs less bank at the same groundspeed. So the cure for a steep bank is a wider circle."
+    },
+    {
+      "q_ar": "عند الدخول غطى الجناح النقطة. ما التصرف الصحيح؟",
+      "q_en": "At the entry the wing covers the point. What is the right thing to do?",
+      "choices_ar": [
+        "ترفع الجناح بالمقود وتدور بالدواسة",
+        "تخرج من الدورة، ثم تغيّر الارتفاع أو نصف القطر وتبدأ من جديد",
+        "تكمل الدورة من الذاكرة",
+        "تنزل حتى تظهر النقطة"
+      ],
+      "choices_en": [
+        "Lift the wing with the control wheel and turn with the rudder",
+        "Leave the turn, then change the altitude or the radius and start again",
+        "Carry on the turn from memory",
+        "Descend until the point appears"
+      ],
+      "answer": 1,
+      "explain_ar": "يجب أن تبقى النقطة ظاهرة طوال المناورة. ورفع الجناح مع الدوران بالدواسة انزلاق للخارج، وهو خطر قرب الأرض.",
+      "explain_en": "The point must stay in sight throughout the maneuver. Lifting the wing and turning with the rudder is a dangerous skid close to the ground."
+    },
+    {
+      "q_ar": "في منتصف الدورة، والريح أمامك تماماً، أي وصف صحيح؟",
+      "q_en": "Halfway round, with the wind exactly ahead of you, which description is right?",
+      "choices_ar": [
+        "الميلان في أكبره والنقطة أمام طرف الجناح",
+        "الميلان في أخفه والنقطة خلف طرف الجناح",
+        "الميلان في أخفه والنقطة بمحاذاة طرف الجناح",
+        "الميلان صفر لأن الريح توقفت"
+      ],
+      "choices_en": [
+        "The bank is at its steepest and the point is ahead of the wingtip",
+        "The bank is at its shallowest and the point is behind the wingtip",
+        "The bank is at its shallowest and the point is beside the wingtip",
+        "The bank is zero because the wind has stopped"
+      ],
+      "answer": 2,
+      "explain_ar": "الريح من الأمام لا تجرفك إلى الجنب فلا تحتاج تصحيحاً، والسرعة الأرضية في أدناها فيكفي ميلان خفيف.",
+      "explain_en": "A wind from ahead does not carry you sideways, so no correction is needed, and the groundspeed is at its lowest, so a shallow bank is enough."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 7, Turns Around a Point, pp. 7-7 and 7-8; Figure 7-5, p. 7-8"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 7, Constant Radius During Turning Flight, pp. 7-3 to 7-5"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area V, Task B, PA.V.B.S3c, S5, S7, p. 37"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "مثال كتاب التدريب: {{fact:afh.turn_ex_air}} و{{fact:afh.turn_ex_wind}}؛ نصف القطر {{fact:afh.turn_ex_r1}} والميلان {{fact:afh.turn_ex_r1_down}} ثم {{fact:afh.turn_ex_r1_up}}؛ ونصف القطر {{fact:afh.turn_ex_r2}} والميلان {{fact:afh.turn_ex_r2_down}} ثم {{fact:afh.turn_ex_r2_up}}.",
+      "reason": "أرقام جديدة من AFH الفصل 7، ص 7-4، أعيد حسابها وصحت، وتنتظر المراجعة."
+    },
+    {
+      "claim_ar": "أكبر ميلان موصى به {{fact:afh.ground_ref_bank_max}}.",
+      "reason": "رقم جديد من AFH الفصل 7، ص 7-5 (ملف P205)، ينتظر المراجعة."
+    },
+    {
+      "claim_ar": "إذا بقي طرف الجناح على النقطة طوال الدورة مع وجود ريح تغيّر البعد عنها: أقرب والريح خلفك، وأبعد والريح أمامك.",
+      "reason": "نتيجة هندسية محسوبة (المقدمة على خط الدائرة بلا زاوية تصحيح)، وليست جملة مكتوبة في AFH."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

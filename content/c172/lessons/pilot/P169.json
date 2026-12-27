@@ -1,0 +1,301 @@
+{
+ "id": "P169",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 169,
+ "title_ar": "الاتجاه الحقيقي والمغناطيسي واتجاه البوصلة",
+ "title_en": "True, magnetic and compass heading",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن يميز الشمال الحقيقي والشمال المغناطيسي وشمال البوصلة.",
+  "أن يفسر لماذا يكون لمقدمة واحدة ثلاثة أرقام صحيحة.",
+  "أن ينتقل من الاتجاه الحقيقي إلى اتجاه البوصلة بالترتيب الصحيح والإشارة الصحيحة، ثم يعود.",
+  "أن يعرف أي رقم تستعمله الخريطة، وأي رقم تعرضه شاشة 172S."
+ ],
+ "objectives_en": [
+  "To tell true north, magnetic north and compass north apart.",
+  "To explain why one nose can have three correct numbers.",
+  "To go from the true heading to the compass heading in the right order with the right signs, and back again.",
+  "To know which number the chart uses and which one the 172S display shows."
+ ],
+ "summary_ar": "المقدمة تشير إلى جهة واحدة، ومع ذلك يمكن أن تصفها بثلاثة أرقام، وكلها صحيحة. تعلّم من أي شمال يُقاس كل رقم، وكيف تنتقل من خط الخريطة إلى الرقم الذي تطيره.",
+ "summary_en": "The nose points one way, yet you can describe it with three numbers, all of them correct. Learn from which north each number is measured, and how to go from the line on the chart to the number you fly.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "قست خطاً على الخريطة فوجدت 028. أدرت المقدمة حتى قرأت البوصلة 028، وطرت. بعد نصف ساعة لا ترى المطار. الخريطة صحيحة، والبوصلة سليمة، لكنهما لا تقيسان من المكان نفسه.\n\nرأيت هذه التصحيحات في الدرس P054 خطوات تُحفظ. هنا تفهمها، فلا تحتاج إلى حفظ الإشارة.",
+   "text_en": "You measured a line on the chart and found 028. You turned the nose until the compass read 028, and flew. Half an hour later you cannot see the airport. The chart is right and the compass is sound, but they do not measure from the same place.\n\nIn lesson P054 you met these corrections as steps to remember. Here you understand them, so you need not memorise the sign."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة شمالات",
+   "heading_en": "Three norths",
+   "text": "كل اتجاه زاوية تُقاس مع عقارب الساعة، من الشمال إلى مقدمتك. لكن أي شمال؟\n\nالشمال الحقيقي (True north) حيث تلتقي خطوط الطول. الخريطة مرسومة عليه. والشمال المغناطيسي (Magnetic north) هو الجهة التي يشير إليها مغناطيس حر، وهي تختلف قليلاً عن الأول. وشمال البوصلة (Compass north) هو الجهة التي تشير إليها بوصلة طائرتك أنت، لأن حديد الطائرة وأسلاكها تشدها قليلاً.",
+   "text_en": "Every direction is an angle measured clockwise, from north to your nose. But which north?\n\nTrue north is where the meridians meet. The chart is drawn on it. Magnetic north is the direction in which a free magnet points, and it differs a little from the first. Compass north is the direction in which the compass of your own aircraft points, because the iron and the wires of the aircraft pull it a little."
+  },
+  {
+   "type": "text",
+   "heading": "مقدمة واحدة وثلاثة أرقام",
+   "heading_en": "One nose and three numbers",
+   "text": "لذلك يصير للمقدمة نفسها ثلاثة أسماء. الاتجاه الحقيقي (True heading) من الشمال الحقيقي. والاتجاه المغناطيسي (Magnetic heading) من الشمال المغناطيسي. واتجاه البوصلة (Compass heading) هو ما تقرؤه على البوصلة. الفرق بين الأول والثاني اسمه الاختلاف المغناطيسي (Magnetic variation)، وبين الثاني والثالث انحراف البوصلة (Compass deviation).\n\nفي مثال PHAK الاتجاه الحقيقي 028، والاختلاف سبع درجات شرقاً، والانحراف زائد درجتين. تابع الطائرة في الرسم: هي لا تتحرك، والذي يدور هو ما نقيس منه.",
+   "text_en": "So the same nose gets three names. The true heading is measured from true north. The magnetic heading is measured from magnetic north. The compass heading is what you read on the compass. The difference between the first and the second is the magnetic variation, and between the second and the third the compass deviation.\n\nIn the PHAK example the true heading is 028, the variation is seven degrees east, and the deviation is plus two degrees. Watch the aircraft in the picture: it does not move. What turns is the thing we measure from."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "three_norths",
+   "caption": "المقدمة ثابتة، والشمال الذي نقيس منه يتغير",
+   "caption_en": "The nose stays still, and the north we measure from changes",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "على الخريطة: من الشمال الحقيقي إلى المقدمة 028. هذا الاتجاه الحقيقي.",
+     "text_en": "On the chart: from true north to the nose is 028. This is the true heading."
+    },
+    {
+     "at": 0.18,
+     "show": 0.36,
+     "text": "الشمال المغناطيسي إلى اليمين بسبع درجات. تدور الدائرة معه، والمقدمة لم تتحرك: صارت تقرأ 021.",
+     "text_en": "Magnetic north is seven degrees to the right. The rose turns with it and the nose has not moved: now it reads 021."
+    },
+    {
+     "at": 0.4,
+     "show": 0.55,
+     "text": "حديد الطائرة يشد البوصلة درجتين إلى الوراء، فتقرأ 023. هذا الرقم تطيره بالبوصلة.",
+     "text_en": "The aircraft's iron pulls the compass back by two degrees, so it reads 023. This is the number you fly by the compass."
+    },
+    {
+     "at": 0.59,
+     "show": 0.72,
+     "text": "ثلاث زوايا، وكلها صحيحة: كل واحدة تبدأ من شمال مختلف وتنتهي عند المقدمة نفسها.",
+     "text_en": "Three angles, all of them correct: each starts from a different north and ends at the same nose."
+    },
+    {
+     "at": 0.77,
+     "show": 0.98,
+     "text": "وهنا جُمع الاختلاف الشرقي بدل أن يُطرح. تطير 037، والمقدمة تبتعد عن خطك بضعف الاختلاف.",
+     "text_en": "Here east variation was added instead of subtracted. You fly 037, and the nose leaves your line by twice the variation."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا نطرح الشرقي؟",
+   "heading_en": "Why do we subtract east?",
+   "text": "اختلاف شرقي يعني أن الشمال المغناطيسي على يمين الشمال الحقيقي. أي أن خط البداية نفسه تقدّم مع عقارب الساعة، فصارت الزاوية إلى مقدمتك أصغر. لذلك تطرح. والاختلاف الغربي يؤخر خط البداية، فتكبر الزاوية وتجمع.\n\nفإذا نسيت الإشارة فارسم سهمين صغيرين وانظر. ويحفظها الطيارون بالإنجليزية بجملة يذكرها PHAK: east is least, west is best. الشرق أقل، والغرب أكثر.",
+   "text_en": "East variation means that magnetic north lies to the right of true north. The starting line itself has moved clockwise, so the angle to your nose has become smaller. That is why you subtract. West variation moves the starting line back, so the angle grows and you add.\n\nIf you forget the sign, draw two small arrows and look. Pilots remember it with a phrase that PHAK gives: east is least, west is best. East makes it less, west makes it more."
+  },
+  {
+   "type": "steps",
+   "title": "من الخريطة إلى البوصلة",
+   "title_en": "From the chart to the compass",
+   "items": [
+    "قس المسار الحقيقي على الخريطة، وصحّحه للريح: هذا الاتجاه الحقيقي. في المثال 028. راجع الدرس P055.",
+    "طبّق الاختلاف: سبع درجات شرقاً تُطرح، فيصير الاتجاه المغناطيسي 021.",
+    "خذ الانحراف من بطاقة البوصلة لهذا الاتجاه: زائد درجتين، فيصير اتجاه البوصلة 023.",
+    "في العودة من البوصلة إلى الخريطة امشِ بالعكس، واعكس كل إشارة: 023 ناقص اثنتين، ثم زائد سبع."
+   ],
+   "items_en": [
+    "Measure the true course on the chart and correct it for the wind: this is the true heading. In the example, 028. See lesson P055.",
+    "Apply the variation: seven degrees east are subtracted, so the magnetic heading is 021.",
+    "Take the deviation for this heading from the compass card: plus two degrees, so the compass heading is 023.",
+    "Going back from the compass to the chart, walk the other way and turn every sign round: 023 minus two, then plus seven."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أي رقم تراه في سيسنا 172S؟",
+   "heading_en": "Which number do you see in the Cessna 172S?",
+   "text": "في طراز NAV III تعرض الشاشة الأساسية الاتجاه المغناطيسي. يأتي من مقياس مغناطيسي داخل الجناح الأيسر، بعيداً عن المحرك وأسلاك اللوحة. فإذا طرت على مؤشر الوضع الأفقي (HSI) وقفت عند الخطوة الثانية: 021. ولا تحتاج إلى بطاقة الانحراف.\n\nأما إذا انطفأت الشاشة فتبقى البوصلة المغناطيسية أعلى الزجاج. وهنا تضيف الخطوة الثالثة، وتطير 023. وتذكّر أنك تقرؤها في طيران مستوٍ ثابت السرعة، كما في الدرس P133.",
+   "text_en": "On the NAV III model the primary display shows the magnetic heading. It comes from a magnetic sensor inside the left wing, away from the engine and the wires of the panel. So if you fly by the horizontal situation indicator (HSI), you stop at the second step: 021. You do not need the deviation card.\n\nBut if the display goes dark, the magnetic compass at the top of the windshield remains. Now you add the third step and fly 023. Remember to read it in level flight at a steady speed, as in lesson P133."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الاتجاه المغناطيسي على HSI، والبوصلة المغناطيسية",
+   "label_en": "Show in the cockpit: the magnetic heading on the HSI, and the magnetic compass",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: البوصلة المغناطيسية والشاشة الأساسية",
+   "label_en": "Show on the aircraft: the magnetic compass and the primary display",
+   "parts": [
+    "magnetic_compass",
+    "pfd_screen"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "ماذا يعني الرقم على الراديو؟",
+   "title_en": "What does the number on the radio mean?",
+   "text": "حين يعطيك المراقب اتجاهاً فهو مغناطيسي، وكذلك أرقام المدارج والريح التي يقولها البرج. وإذا كان الاتجاه حقيقياً يقال بعده true. أما خط الخريطة والرياح العليا المتنبأ بها فمن الشمال الحقيقي.",
+   "text_en": "When a controller gives you a heading, it is magnetic, and so are the runway numbers and the wind that the tower gives. If a direction is true, the word true is said after it. The line on the chart and the forecast winds aloft are from true north."
+  },
+  {
+   "type": "check",
+   "q_ar": "الاتجاه الحقيقي 180، والاختلاف عشر درجات غرباً، والانحراف ناقص درجتين. ما اتجاه البوصلة؟",
+   "q_en": "The true heading is 180, the variation ten degrees west, the deviation minus two degrees. What is the compass heading?",
+   "a_ar": "الغربي يُجمع: 190 مغناطيسي. ثم ناقص اثنتين: 188 على البوصلة. وهو مثال آخر من PHAK.",
+   "a_en": "West is added: 190 magnetic. Then minus two: 188 on the compass. It is another example from PHAK."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقلب الإشارة: عندها يصير الخطأ ضعف الاختلاف، لا الاختلاف وحده. وأن تبحث في بطاقة الانحراف بالاتجاه الحقيقي، والصحيح أن تدخلها بالاتجاه المغناطيسي. وأن تضيف الانحراف وأنت تطير على HSI. وأن تكتب رقماً في خطة الرحلة بلا كلمة تقول من أي شمال هو.",
+   "text_en": "To turn the sign round: then the error is twice the variation, not the variation alone. To enter the deviation card with the true heading; the right way is with the magnetic heading. To add the deviation while you fly by the HSI. To write a number in the flight plan without a word that says from which north it is."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الخريطة تقيس من الشمال الحقيقي، والمراقب والشاشة من المغناطيسي، والبوصلة من شمالها الخاص. الترتيب: حقيقي، ثم اختلاف، ثم مغناطيسي، ثم انحراف، ثم بوصلة. الشرقي يُطرح والغربي يُجمع، والعودة بالعكس. ومن أين تأتي قيمة الاختلاف وبطاقة الانحراف؟ هذا الدرس P170.",
+   "text_en": "The chart measures from true north, the controller and the display from magnetic north, and the compass from its own north. The order: true, then variation, then magnetic, then deviation, then compass. East is subtracted, west is added, and the way back is the reverse. Where do the variation and the deviation card come from? That is lesson P170."
+  }
+ ],
+ "key_terms": [
+  "true_heading",
+  "magnetic_heading",
+  "compass_heading",
+  "magnetic_variation",
+  "compass_deviation",
+  "magnetic_compass"
+ ],
+ "facts_used": [],
+ "parts": [
+  "magnetic_compass",
+  "pfd_screen"
+ ],
+ "cockpit": [
+  "hsi",
+  "magnetic_compass"
+ ],
+ "quiz": [
+  {
+   "q_ar": "من أي شمال يُقاس المسار على الخريطة؟",
+   "q_en": "From which north is a course on the chart measured?",
+   "choices_ar": [
+    "شمال البوصلة",
+    "الشمال الحقيقي",
+    "الشمال المغناطيسي",
+    "اتجاه المدرج"
+   ],
+   "choices_en": [
+    "Compass north",
+    "True north",
+    "Magnetic north",
+    "The runway direction"
+   ],
+   "answer": 1,
+   "explain_ar": "الخريطة مرسومة على خطوط الطول، وهي تلتقي عند الشمال الحقيقي.",
+   "explain_en": "The chart is drawn on the meridians, and they meet at true north."
+  },
+  {
+   "q_ar": "الاتجاه الحقيقي 090، والاختلاف تسع درجات شرقاً. ما الاتجاه المغناطيسي؟",
+   "q_en": "The true heading is 090 and the variation nine degrees east. What is the magnetic heading?",
+   "choices_ar": [
+    "099",
+    "090",
+    "108",
+    "081"
+   ],
+   "choices_en": [
+    "099",
+    "090",
+    "108",
+    "081"
+   ],
+   "answer": 3,
+   "explain_ar": "الشرقي يُطرح: خط البداية اقترب من مقدمتك، فصغرت الزاوية.",
+   "explain_en": "East is subtracted: the starting line has moved toward your nose, so the angle is smaller."
+  },
+  {
+   "q_ar": "ما الترتيب الصحيح؟",
+   "q_en": "Which is the right order?",
+   "choices_ar": [
+    "حقيقي، اختلاف، مغناطيسي، انحراف، بوصلة",
+    "حقيقي، انحراف، مغناطيسي، اختلاف، بوصلة",
+    "مغناطيسي، اختلاف، بوصلة، انحراف، حقيقي",
+    "لا يهم الترتيب"
+   ],
+   "choices_en": [
+    "True, variation, magnetic, deviation, compass",
+    "True, deviation, magnetic, variation, compass",
+    "Magnetic, variation, compass, deviation, true",
+    "The order does not matter"
+   ],
+   "answer": 0,
+   "explain_ar": "الاختلاف ينقلك من الحقيقي إلى المغناطيسي، ثم ينقلك الانحراف إلى بوصلة طائرتك.",
+   "explain_en": "Variation takes you from true to magnetic, then deviation takes you to your own aircraft's compass."
+  },
+  {
+   "q_ar": "تطير على HSI في طراز NAV III. أي رقم تجعله تحت العلامة؟",
+   "q_en": "You fly by the HSI of the NAV III model. Which number do you put under the index?",
+   "choices_ar": [
+    "الاتجاه الحقيقي",
+    "اتجاه البوصلة",
+    "الاتجاه المغناطيسي",
+    "المسار الحقيقي"
+   ],
+   "choices_en": [
+    "The true heading",
+    "The compass heading",
+    "The magnetic heading",
+    "The true course"
+   ],
+   "answer": 2,
+   "explain_ar": "الشاشة تعرض الاتجاه المغناطيسي، فلا حاجة إلى بطاقة البوصلة.",
+   "explain_en": "The display shows the magnetic heading, so you do not need the compass card."
+  },
+  {
+   "q_ar": "الاختلاف سبع درجات شرقاً، فجمعتها بدل أن تطرحها. كم يبتعد اتجاهك عن الصحيح؟",
+   "q_en": "The variation is seven degrees east, and you added it instead of subtracting it. How far is your heading from the right one?",
+   "choices_ar": [
+    "سبع درجات",
+    "أربع عشرة درجة",
+    "لا يبتعد",
+    "درجتان"
+   ],
+   "choices_en": [
+    "Seven degrees",
+    "Fourteen degrees",
+    "Not at all",
+    "Two degrees"
+   ],
+   "answer": 1,
+   "explain_ar": "لم تنقص السبع، وزدت سبعاً أخرى. لذلك يتضاعف الخطأ.",
+   "explain_en": "You did not take the seven away and you added another seven. So the error doubles."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Measurement of Direction, p. 16-5; Variation, pp. 16-6 to 16-8; Deviation, p. 16-8; TC ± WCA = TH ± V = MH ± D = CH, p. 16-20; Chapter 8, Variation and Deviation, pp. 8-24 to 8-25"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-2-10, Directions, p. 4-2-10; 7-1-4, winds aloft in the briefing, p. 7-1-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Horizontal Situation Indicator, p. 7-18; GMU 44 Magnetometer, p. 7-64"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

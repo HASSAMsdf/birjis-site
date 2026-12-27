@@ -1,0 +1,355 @@
+{
+ "id": "P171",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 171,
+ "title_ar": "قياس المسار بالمنقلة الملاحية",
+ "title_en": "Measuring a course with a plotter",
+ "acs": [
+  "VI.A"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصف جزأي المنقلة الملاحية، ويذكر ماذا يقيس كل منهما.",
+  "أن يضع الثقب والحافة في مكانهما الصحيح على خط الطول وخط المسار.",
+  "أن يختار بين رقمي السلمين بالسهم وبالتقدير المسبق.",
+  "أن يقيس المسافة بالميل البحري على المقياس الذي يناسب خريطته.",
+  "أن يقارن قياسه بشاشة سيسنا 172S، ويفسر الفرق بينهما."
+ ],
+ "objectives_en": [
+  "To describe the two parts of the navigation plotter and say what each one measures.",
+  "To put the hole and the edge in their right places on the meridian and the course line.",
+  "To choose between the numbers of the two scales by the arrow and by an estimate made beforehand.",
+  "To measure the distance in nautical miles on the scale that fits the chart.",
+  "To compare the measurement with the display of the Cessna 172S and explain the difference between them."
+ ],
+ "summary_ar": "كل خطة رحلة تبدأ برقم تقرؤه بيدك: اتجاه الخط الذي رسمته على الخريطة. تعلّم كيف تضع المنقلة الملاحية على خط الطول، وأي الرقمين تختار، وكيف تقيس المسافة بالأداة نفسها.",
+ "summary_en": "Every flight plan starts with a number you read by hand: the direction of the line you drew on the chart. Learn how to lay the plotter on the meridian, which of the two numbers to choose, and how to measure the distance with the same tool.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الدروس السابقة ظهر رقم جاهز اسمه المسار الحقيقي (True course). منه يبدأ حساب الريح، ثم الاختلاف، ثم انحراف البوصلة. فإذا كان الرقم الأول خطأ، فكل ما بعده خطأ، مهما كان الحساب دقيقاً.\n\nوالخطأ هنا ليس دائماً صغيراً. على الأداة نفسها رقمان تحت خط واحد، وبينهما نصف دائرة. من يختار الثاني يخطط لرحلة إلى الجهة المعاكسة تماماً.",
+   "text_en": "In the earlier lessons a ready number appeared, called the true course. The wind calculation starts from it, then the variation, then the deviation of the compass. If the first number is wrong, everything after it is wrong, however careful the arithmetic.\n\nAnd the error here is not always small. The tool itself shows two numbers under one line, half a circle apart. Whoever takes the second one plans a flight in exactly the opposite direction."
+  },
+  {
+   "type": "text",
+   "heading": "أداة واحدة من جزأين",
+   "heading_en": "One tool in two parts",
+   "text": "المنقلة الملاحية (Plotter) أداة واحدة تجمع منقلة زوايا ومسطرة، وترى خطوط الخريطة من خلالها. نصف الدائرة يقيس الاتجاه، والمسطرة تقيس المسافة. وفي منتصف حافة المسطرة ثقب صغير (Hole)، وهو مركز نصف الدائرة.\n\nعلى القوس سلمان. أمسك المنقلة والقوس إلى الأعلى. في منقلة كتاب PHAK السلم الخارجي من صفر إلى 180، والداخلي من 180 إلى 360. الأول لمن يطير نحو الطرف الأيمن للمسطرة، والثاني لمن يطير نحو طرفها الأيسر. ولكل سلم سهم يدلك على ذلك. وإن اختلف ترتيب السلمين في منقلتك، فالسهم هو الذي تتبعه، لا المكان.",
+   "text_en": "The plotter is one tool that joins a protractor and a ruler, and you see the lines of the chart through it. The half circle measures direction, and the ruler measures distance. In the middle of the ruler's edge there is a small hole, and it is the centre of the half circle.\n\nThere are two scales on the arc. Hold the plotter with the arc at the top. On the plotter in the PHAK the outer scale runs from zero to 180, and the inner one from 180 to 360. The first is for flying toward the right end of the ruler, and the second for flying toward its left end. Each scale has an arrow that tells you so. If the two scales are placed the other way round on your plotter, it is the arrow that you follow, not the place."
+  },
+  {
+   "type": "text",
+   "heading": "أي خط طول تختار؟",
+   "heading_en": "Which meridian do you choose?",
+   "text": "الاتجاه زاوية تُقاس من الشمال مع عقارب الساعة، وخط الطول (Longitude) هو خط الشمال الحقيقي المرسوم على الخريطة. لذلك تقيس الزاوية حيث يقطع مسارك خط طول، ولذلك اسم الناتج مسار حقيقي. راجع الدرس P167.\n\nلكن خطوط الطول تتقارب نحو القطب، فهي ليست متوازية. وخطك المستقيم يصنع مع كل واحد منها زاوية مختلفة قليلاً. لذلك خذ الخط القريب من منتصف المسار: زاويته وسط بين زاوية البداية وزاوية النهاية. في رحلة قصيرة لا ترى الفرق، ويكبر الفرق في رحلة طويلة نحو الشرق أو الغرب.",
+   "text_en": "A direction is an angle measured clockwise from north, and a meridian is the true north line that is drawn on the chart. So you measure the angle where your course crosses a meridian, and that is why the result is called a true course. See lesson P167.\n\nBut the meridians draw together toward the pole, so they are not parallel. Your straight line makes a slightly different angle with each of them. That is why you take the meridian near the middle of the course: its angle lies between the angle at the start and the angle at the end. On a short flight you do not see the difference; it grows on a long flight to the east or the west."
+  },
+  {
+   "type": "steps",
+   "title": "قياس الاتجاه خطوة خطوة",
+   "title_en": "Measuring the direction step by step",
+   "items": [
+    "قدّر أولاً بعينك: بين أي جهتين يقع المسار؟ من مطار الوادي إلى مطار التلال بين الشمال والشرق، فالرقم بين صفر و090.",
+    "ضع الثقب فوق نقطة تقاطع خط المسار مع خط الطول.",
+    "دون أن يتحرك الثقب، أدر المنقلة حتى تنطبق حافة المسطرة على خط المسار.",
+    "اتبع خط الطول من الثقب إلى القوس، واقرأ على السلم الذي يشير سهمه إلى جهة طيرانك.",
+    "قارن الرقم بتقديرك. هنا يقع خط الطول تحت 31، وتكتبه بثلاث خانات: {{fact:phak.log_tc}}. وهو بين الشمال والشرق كما توقعت."
+   ],
+   "items_en": [
+    "First estimate by eye: between which two directions does the course lie? From Wadi airport to Tilal airport it is between north and east, so the number is between zero and 090.",
+    "Put the hole over the point where the course line crosses the meridian.",
+    "Without moving the hole, turn the plotter until the edge of the ruler lies along the course line.",
+    "Follow the meridian from the hole to the arc, and read on the scale whose arrow points in the direction of your flight.",
+    "Compare the number with your estimate. Here the meridian lies under 31, and you write it with three digits: {{fact:phak.log_tc}}. It is between north and east, as you expected."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يظهر رقمان؟",
+   "heading_en": "Why are there two numbers?",
+   "text": "الخط على الورق لا يعرف إلى أين تطير. هو نفسه للذهاب وللعودة. لذلك يعطيك خط الطول رقمين بينهما 180: واحد لكل جهة. الأول {{fact:phak.log_tc}}، والثاني 211، واسمه المسار المعاكس (Reciprocal). في مثال آخر من PHAK الذهاب {{fact:phak.tc_ab}} والعودة {{fact:phak.tc_ba}}.\n\nولاحظ أن أرقام القوس تكبر عكس عقارب الساعة. السبب أن خط الطول ثابت، والمنقلة هي التي تدور. كلما دار مسارك إلى اليمين، تأخر خط الطول على القوس إلى اليسار، فيجب أن تكبر الأرقام إلى اليسار أيضاً.",
+   "text_en": "The line on the paper does not know which way you fly. It is the same for going and for coming back. So the meridian gives you two numbers that are 180 apart: one for each way. The first is {{fact:phak.log_tc}}, and the second 211, which is called the reciprocal. In another PHAK example the way out is {{fact:phak.tc_ab}} and the way back {{fact:phak.tc_ba}}.\n\nNotice that the numbers on the arc grow counter-clockwise. The reason is that the meridian stays still and it is the plotter that turns. The more your course turns to the right, the further the meridian falls back to the left on the arc, so the numbers must grow to the left too."
+  },
+  {
+   "type": "text",
+   "heading": "المسافة بالحافة نفسها",
+   "heading_en": "The distance with the same edge",
+   "text": "الآن أزح المنقلة على الخط حتى يقع صفر المسطرة على مطار المغادرة، واقرأ الرقم عند الوجهة: {{fact:phak.log_total}}. على المسطرة مقياسان: ميل بحري (Nautical mile, NM) وميل بري (Statute mile, SM). خذ البحري، لأن سرعتك بالعقدة. راجع الدرس P173.\n\nثم تأكد من مقياس الخريطة نفسه. الوجه الذي تستعمله هنا مكتوب عليه {{fact:chart.sectional_scale}}، وهو مقياس الخريطة الجوية القطاعية (Sectional chart). والوجه الآخر لخريطة مقياسها نصف ذلك، فإذا قلبت المنقلة بالخطأ قرأت ضعف المسافة.",
+   "text_en": "Now slide the plotter along the line until the zero of the ruler lies on the departure airport, and read the number at the destination: {{fact:phak.log_total}}. There are two scales on the ruler: nautical miles (NM) and statute miles (SM). Take the nautical one, because your speed is in knots. See lesson P173.\n\nThen check the scale of the chart itself. The side you use here is marked {{fact:chart.sectional_scale}}, which is the scale of the sectional chart. The other side is for a chart of half that scale, so if you turn the plotter over by mistake you read twice the distance."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "plotter_course",
+   "caption": "خريطة متخيلة بمقياس صحيح: الثقب، ثم الحافة، ثم السهم",
+   "caption_en": "An invented chart, true to scale: the hole, then the edge, then the arrow",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "ترسم خط المسار بين المطارين، وتختار خط الطول الذي يقطعه قرب منتصفه.",
+     "text_en": "You draw the course line between the two airports and choose the meridian that crosses it near the middle."
+    },
+    {
+     "at": 0.16,
+     "show": 0.31,
+     "text": "تضع ثقب المنقلة فوق نقطة التقاطع تماماً. الحافة ما زالت بعيدة عن الخط.",
+     "text_en": "You put the hole of the plotter exactly over the crossing. The edge is still away from the line."
+    },
+    {
+     "at": 0.33,
+     "show": 0.455,
+     "text": "تدير المنقلة حول الثقب، والثقب لا يتحرك، حتى تنطبق الحافة على خط المسار.",
+     "text_en": "You turn the plotter about the hole, and the hole does not move, until the edge lies along the course line."
+    },
+    {
+     "at": 0.47,
+     "show": 0.6,
+     "text": "تتبع خط الطول من الثقب إلى القوس. تحته رقمان: 031 على السلم الخارجي، و211 على الداخلي.",
+     "text_en": "You follow the meridian from the hole to the arc. Under it are two numbers: 031 on the outer scale and 211 on the inner one."
+    },
+    {
+     "at": 0.62,
+     "show": 0.74,
+     "text": "تطير من الوادي إلى التلال. سهم السلم الخارجي مع طيرانك، فالمسار 031.",
+     "text_en": "You fly from Wadi to Tilal. The arrow of the outer scale points with your flight, so the course is 031."
+    },
+    {
+     "at": 0.755,
+     "show": 0.85,
+     "text": "وفي العودة تبقى المنقلة في مكانها. الآن سهم السلم الداخلي مع طيرانك، فتقرأ 211.",
+     "text_en": "On the way back the plotter stays where it is. Now the arrow of the inner scale points with your flight, so you read 211."
+    },
+    {
+     "at": 0.865,
+     "show": 0.985,
+     "text": "تزيح المنقلة على الخط حتى يقع الصفر على مطار الوادي، وتقرأ الأميال البحرية عند مطار التلال.",
+     "text_en": "You slide the plotter along the line until its zero lies on Wadi airport, and read the nautical miles at Tilal airport."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "مسار نحو الشمال أو الجنوب",
+   "title_en": "A course to the north or the south",
+   "text": "خط يمتد نحو الشمال تقريباً قد لا يقطع أي خط طول. على منقلة PHAK سلم صغير داخل القوس لهذه الحالة: ضع الثقب على خط عرض (Latitude)، وطبّق الحافة على المسار، واقرأ السلم الصغير فوق خط العرض. وهنا أيضاً رقمان، وجهة طيرانك هي التي تختار.",
+   "text_en": "A line that runs almost north may not cross any meridian. The PHAK plotter has a small scale inside the arc for this case: put the hole on a parallel of latitude, lay the edge along the course, and read the small scale over the parallel. Here too there are two numbers, and the direction of your flight chooses."
+  },
+  {
+   "type": "text",
+   "heading": "قارن قياسك بشاشة سيسنا 172S",
+   "heading_en": "Compare your measurement with the display of the Cessna 172S",
+   "text": "بعد أن تُدخل الرحلة في شاشة طراز NAV III، افتح صفحة خطة الرحلة. المسافة يجب أن توافق قياسك. أما المسار فلا يطابقه: نظام GPS يحسب من الشمال الحقيقي، لكنه يعرض عليك المسار المغناطيسي (Magnetic course). فالفرق بين الرقمين يجب أن يساوي الاختلاف المغناطيسي في منطقتك تقريباً.\n\nفإذا وجدت الفرق نحو نصف دائرة فقد قرأت السلم الآخر. وإذا وجدت المسافة ضعف قياسك أو نصفه فراجع وجه المسطرة، ثم راجع النقطة التي أدخلتها.\n\nواحمل الخريطة معك وعليها الخط مرسوماً. في الليل يضيئها على حجرك مصباح صغير أسفل مقود الطيار، ولا يعمل إلا بعد تشغيل أضواء الملاحة.",
+   "text_en": "After you enter the flight in the display of the NAV III model, open the flight plan page. The distance should agree with your measurement. The course does not match it: the GPS system computes from true north, but it shows you the magnetic course. So the difference between the two numbers should be about equal to the magnetic variation of your area.\n\nIf you find a difference of about half a circle, you read the other scale. If the distance is twice your measurement or half of it, check the side of the ruler, then check the point you entered.\n\nCarry the chart with you, with the line drawn on it. At night a small lamp under the pilot's control wheel lights it on your lap, and it works only after you switch on the navigation lights."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح FPL لصفحة خطة الرحلة، ومقبض إضاءة مصباح الخرائط تحت المقود",
+   "label_en": "Show in the cockpit: the FPL key for the flight plan page, and the chart light dimmer under the control wheel",
+   "panel": "nxi",
+   "hotspots": [
+    "fpl",
+    "chart_light_dimmer"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قس على الأرض، لا في الجو",
+   "title_en": "Measure on the ground, not in the air",
+   "text": "القياس بالمنقلة يحتاج إلى عينيك ويديك معاً. افعله قبل الرحلة على طاولة. وفي الجو نادراً ما يكون عملياً. إذا احتجت إلى تغيير وجهتك فقدّر الاتجاه بحافة مستقيمة ووردة البوصلة المطبوعة حول محطة VOR، كما في الدرس P059. تذكّر أن هذه الوردة مغناطيسية.",
+   "text_en": "Measuring with a plotter needs both your eyes and your hands. Do it before the flight, on a table. In the air it is seldom practical. If you must change your destination, estimate the direction with a straight edge and the compass rose printed around a VOR station, as in lesson P059. Remember that this rose is magnetic."
+  },
+  {
+   "type": "check",
+   "q_ar": "زميلك يخطط لرحلة إلى الجنوب الغربي، وكتب 048. ما الذي حدث، وما الرقم الصحيح؟",
+   "q_en": "Your classmate is planning a flight to the southwest and wrote 048. What happened, and what is the right number?",
+   "a_ar": "الجنوب الغربي بين 180 و270، فالرقم 048 مستحيل. قرأ السلم الذي يشير سهمه إلى الجهة الأخرى. يضيف 180، فالمسار 228. والأفضل أن يعود إلى المنقلة ويقرأ السلم الصحيح.",
+   "a_en": "Southwest lies between 180 and 270, so 048 is impossible. He read the scale whose arrow points the other way. He adds 180, so the course is 228. Better still, he goes back to the plotter and reads the right scale."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تضع الثقب على المطار بدل تقاطع الخط مع خط الطول. وأن ينزلق الثقب وأنت تدير المنقلة. وأن تطبّق الحافة السفلى على المسار، والثقب على الحافة العليا. وأن تختار الرقم الأكبر أو الأوضح بدل السهم. وأن تعد في الاتجاه الخطأ بين رقمين على القوس. وأن تقيس من خط متقطع لتساوي الاختلاف (Isogonic line) وأنت تظنه خط طول.",
+   "text_en": "To put the hole on the airport instead of the crossing of the line and the meridian. To let the hole slip while you turn the plotter. To lay the lower edge along the course, although the hole is on the upper edge. To choose the larger or the clearer number instead of the arrow. To count the wrong way between two numbers on the arc. To measure from a dashed isogonic line, taking it for a meridian."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الثقب على التقاطع، والحافة على المسار، والقراءة على خط الطول، والسهم مع طيرانك. ثم الصفر على المغادرة، والمسافة بالميل البحري عند الوجهة.\n\nما بيدك الآن مسار حقيقي، وليس الرقم الذي تطيره. صحّحه للريح فيصير اتجاهاً حقيقياً: الدرس P055. ثم انتقل إلى المغناطيسي وإلى البوصلة: الدرسان P169 وP170.",
+   "text_en": "The hole on the crossing, the edge along the course, the reading on the meridian, the arrow with your flight. Then the zero on the departure, and the distance in nautical miles at the destination.\n\nWhat you now hold is a true course, not the number you fly. Correct it for the wind and it becomes a true heading: lesson P055. Then go on to magnetic and to the compass: lessons P169 and P170."
+  }
+ ],
+ "key_terms": [
+  "navigation_plotter",
+  "true_course",
+  "reciprocal_course",
+  "longitude",
+  "latitude",
+  "true_north",
+  "sectional_chart",
+  "magnetic_course",
+  "isogonic_line"
+ ],
+ "facts_used": [
+  "phak.log_tc",
+  "phak.tc_ab",
+  "phak.tc_ba",
+  "phak.log_total",
+  "chart.sectional_scale"
+ ],
+ "parts": [],
+ "cockpit": [
+  "fpl",
+  "chart_light_dimmer"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين تضع ثقب المنقلة؟",
+   "q_en": "Where do you put the hole of the plotter?",
+   "choices_ar": [
+    "على مطار المغادرة",
+    "على منتصف المسار دائماً، حتى لو لم يمر به خط طول",
+    "على تقاطع المسار مع خط طول قريب من منتصفه",
+    "على خط تساوي الاختلاف"
+   ],
+   "choices_en": [
+    "On the departure airport",
+    "Always on the middle of the course, even where no meridian passes",
+    "On the crossing of the course with a meridian near its middle",
+    "On an isogonic line"
+   ],
+   "answer": 2,
+   "explain_ar": "الثقب مركز القياس، فيجب أن يمر به الخطان معاً: خط المسار وخط الشمال.",
+   "explain_en": "The hole is the centre of the measurement, so both lines must pass through it: the course line and the north line."
+  },
+  {
+   "q_ar": "تحت خط الطول رقمان: 120 و300. مسارك نحو الشمال الغربي. أيهما تأخذ؟",
+   "q_en": "Under the meridian there are two numbers: 120 and 300. Your course is to the northwest. Which one do you take?",
+   "choices_ar": [
+    "300",
+    "120",
+    "210، وهو الوسط بينهما",
+    "أي واحد منهما"
+   ],
+   "choices_en": [
+    "300",
+    "120",
+    "210, halfway between them",
+    "Either of them"
+   ],
+   "answer": 0,
+   "explain_ar": "الشمال الغربي بين 270 و360. الرقم 120 هو مسار العودة، نحو الجنوب الشرقي.",
+   "explain_en": "Northwest lies between 270 and 360. The number 120 is the way back, toward the southeast."
+  },
+  {
+   "q_ar": "لماذا تقيس عند خط طول قريب من منتصف المسار في رحلة طويلة؟",
+   "q_en": "Why do you measure at a meridian near the middle of the course on a long flight?",
+   "choices_ar": [
+    "لأن الاختلاف المغناطيسي صفر هناك",
+    "لأن خطوط الطول تتقارب نحو القطب، فتختلف الزاوية من خط إلى آخر",
+    "لأن المسطرة أقصر من المسار",
+    "لأن الريح أضعف في منتصف الطريق"
+   ],
+   "choices_en": [
+    "Because the magnetic variation is zero there",
+    "Because the meridians draw together toward the pole, so the angle differs from one to the next",
+    "Because the ruler is shorter than the course",
+    "Because the wind is weaker halfway"
+   ],
+   "answer": 1,
+   "explain_ar": "زاوية المنتصف وسط بين زاويتي البداية والنهاية، فالخطأ يتوزع على الجهتين.",
+   "explain_en": "The angle at the middle lies between the angles at the start and at the end, so the error is shared by both sides."
+  },
+  {
+   "q_ar": "قست على الخريطة القطاعية بالوجه الآخر من المسطرة، وهو لخريطة أصغر مقياساً إلى النصف. ماذا تقرأ؟",
+   "q_en": "You measured on a sectional chart with the other side of the ruler, made for a chart of half the scale. What do you read?",
+   "choices_ar": [
+    "نصف المسافة",
+    "المسافة الصحيحة",
+    "المسافة بالميل البري",
+    "ضعف المسافة"
+   ],
+   "choices_en": [
+    "Half the distance",
+    "The right distance",
+    "The distance in statute miles",
+    "Twice the distance"
+   ],
+   "answer": 3,
+   "explain_ar": "على ذلك الوجه يمثل كل مليمتر ضعف ما يمثله على خريطتك، فيخرج الرقم مضاعفاً.",
+   "explain_en": "On that side every millimetre stands for twice as much as on your chart, so the number comes out doubled."
+  },
+  {
+   "q_ar": "قست {{fact:phak.log_tc}}، والشاشة تعرض 024 للمسار نفسه. الاختلاف في منطقتك سبع درجات شرقاً. ماذا تستنتج؟",
+   "q_en": "You measured {{fact:phak.log_tc}}, and the display shows 024 for the same course. The variation in your area is seven degrees east. What do you conclude?",
+   "choices_ar": [
+    "قرأت السلم الآخر",
+    "الشاشة معطلة",
+    "الرقمان متفقان: الأول حقيقي والثاني مغناطيسي",
+    "أدخلت الوجهة الخطأ"
+   ],
+   "choices_en": [
+    "You read the other scale",
+    "The display has failed",
+    "The two numbers agree: the first is true and the second magnetic",
+    "You entered the wrong destination"
+   ],
+   "answer": 2,
+   "explain_ar": "الاختلاف الشرقي يُطرح: 31 ناقص 7 يساوي 24. المسار واحد، وخط البداية مختلف.",
+   "explain_en": "East variation is subtracted: 31 minus 7 is 24. The course is one, and the starting line is different."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Measurement of Direction, p. 16-5, and Figure 16-7, p. 16-6; Plotter, p. 16-12, and Figure 16-18, p. 16-13; Charting the Course, p. 16-20; Diversion, p. 16-34; Aeronautical Charts, pp. 16-2 and 16-3"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-17, Impact of Magnetic Variation on PBN Systems, p. 1-1-39"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area VI, Task A, PA.VI.A.K5, p. 38"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Interior Lighting, chart light, p. 7-56"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المسار {{fact:phak.log_tc}} والمسافة {{fact:phak.log_total}}",
+   "reason": "من مثال التخطيط المطبوع في PHAK ص 16-20، الشكل 16-26؛ المطاران والخريطة مخترعان، والزاوية والطول في الرسم أعيد حسابهما. ينتظر الرقمان تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "المساران {{fact:phak.tc_ab}} و{{fact:phak.tc_ba}}",
+   "reason": "مثال PHAK ص 16-5 والشكل 16-7؛ الفرق بينهما 180 وأعيد حسابه. ينتظران تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "السلم الصغير يُقرأ فوق خط عرض للمسارات القريبة من الشمال والجنوب.",
+   "reason": "السلم مرسوم في الشكل 16-18 دون شرح في النص أو في التعليمات المطبوعة عليه؛ طريقة الاستعمال استنتاج هندسي من أرقامه، وأعيد حسابها."
+  },
+  {
+   "claim_ar": "السلم الخارجي لمن يطير نحو الطرف الأيمن والداخلي للأيسر.",
+   "reason": "تعليمات الشكل 16-18 تقول «السلم الذي يشير سهمه إلى جهة الطيران»، والأسهم في الشكل المطبوع غير واضحة؛ الجهة محسوبة من أرقام السلمين، وأعيد حسابها مرتين."
+  },
+  {
+   "claim_ar": "صفحة خطة الرحلة تعرض المسار المغناطيسي والمسافة.",
+   "reason": "AIM ص 1-1-39 يقول إن هذه الأنظمة تحسب من الشمال الحقيقي وتعرض المسار المغناطيسي؛ شكل الصفحة وإعدادها يُطابَقان مع دليل الشاشة في طائرتك."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

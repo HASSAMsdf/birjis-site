@@ -1,0 +1,111 @@
+{
+ "id": "control_column",
+ "no": 243,
+ "section": 1,
+ "group": "T",
+ "ata": "27",
+ "name_ar": "أنبوب عمود التحكم",
+ "name_en": "Control column tube",
+ "function_ar": "أنبوب يحمل عجلة التحكم ويمر عبر لوحة العدادات، فينقل إدارة العجلة ودفعها وسحبها إلى الآلية خلف اللوحة.",
+ "function_en": "A tube that carries the control wheel through the instrument panel and passes its turning, pushing and pulling to the mechanism behind the panel.",
+ "description_ar": "أنبوب عمود التحكم (Control column tube, ATA 27) جزء يمر عليه النظر سريعاً لأن العجلة أمامه. في 172S أنبوبان، واحد لكل عجلة. يبدأ الأنبوب من مركز العجلة، ويمر بطوق على وجه اللوحة، ثم يمتد خلفها إلى وصلة في أعلى إطار يربط العمودين، فما يفعله أحد الطيارين يظهر على عجلة الآخر. وللأنبوب حركتان لا تختلطان: يدور حول محوره فيعمل الجنيحان، وينزلق إلى الأمام والخلف فتعمل دفة الارتفاع، ومن الآلية خلف اللوحة تمضي الكابلات نحو الأسطح. وفي أعلى أنبوب الطيار ثقب، وفي أعلى الطوق ثقب مثله؛ حين يتطابقان يدخل فيهما قضيب قفل التحكم. لذلك يستحق موضع الطوق نظرة خاصة: هناك ينزلق الأنبوب ويدور كل مرة. على المجسم رُسم الأنبوبان مع الطوقين، والجزء الذي خلف اللوحة مبسط. مثال: شعر طالب بخشونة قصيرة عند سحب العجلة، فنظف الفني الأنبوب وفحصه، فوجد خدشاً طولياً حيث يمر بالطوق.",
+ "description_en": "The control column tube (ATA 27) is easy to overlook, because the wheel is in front of it. The 172S has two tubes, one per wheel. The tube starts at the center of the wheel, passes through a collar on the panel, and continues behind it to a joint at the top of a frame that links the two columns, so what one pilot does shows on the other's wheel. The tube has two motions that do not mix: it turns about its axis to work the ailerons, and slides forward and aft to work the elevator; from the mechanism behind the panel, cables run to the surfaces. The top of the pilot's tube has a hole, and the collar has a matching one; when they line up, the control lock rod goes through both. So the place at the collar deserves a special look: the tube slides and turns there every time. On the model, both tubes are drawn with their collars, and the part behind the panel is simplified. An example: a student felt a short rough spot when pulling the wheel; the technician cleaned and checked the tube, and found a scratch along it where it passes through the collar.",
+ "location_ar": "بين عجلة التحكم ولوحة العدادات أمام كل مقعد أمامي، ويكمل طريقه خلف اللوحة.",
+ "location_en": "Between the control wheel and the instrument panel in front of each front seat, continuing behind the panel.",
+ "mesh_nodes": [
+  "control_column"
+ ],
+ "camera": {
+  "pos": [
+   0.57,
+   1.7,
+   -0.1
+  ],
+  "target": [
+   0.94,
+   1.18,
+   0.27
+  ]
+ },
+ "explode": [
+  0,
+  -0.24,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك العجلة دوراناً ودفعاً وسحباً على مداها كله وراقب الأنبوب: ينزلق ويدور في الطوق بنعومة، بلا خشونة ولا تعلق.",
+  "اسحب العجلة وافحص سطح الأنبوب الظاهر: نظيف، مستقيم، بلا خدوش عميقة ولا تآكل.",
+  "افحص الطوق وتثبيته على اللوحة، والثقبين في أعلى الطوق والأنبوب: غير متسعين ولا مشوهين.",
+  "خلف اللوحة، وحسب دليل الصيانة: افحص وصلة طرف الأنبوب ومساميرها وتأمينها، وابتعاد حزم الأسلاك عن مسار الحركة.",
+  "بعد أي عمل خلف اللوحة أعد فحص الحركة كاملة، وتأكد أن الأسطح تتحرك في الاتجاه الصحيح."
+ ],
+ "inspection_en": [
+  "Turn, push and pull the wheel through its full travel and watch the tube: it slides and turns smoothly in the collar, with no roughness and no binding.",
+  "Pull the wheel back and check the exposed surface of the tube: clean, straight, with no deep scratches and no corrosion.",
+  "Check the collar and its mounting on the panel, and the two holes in the top of the collar and the tube: not enlarged and not deformed.",
+  "Behind the panel, in accordance with the maintenance manual: check the joint at the end of the tube, its bolts and their safetying, and the clearance of wire bundles from the path of motion.",
+  "After any work behind the panel, repeat the full travel check, and make sure the surfaces move in the correct direction."
+ ],
+ "pilot_notes_ar": [
+  "قبل التشغيل انظر إلى أعلى الأنبوب عند اللوحة: إن بقي قضيب القفل في الثقب فالجنيحان ودفة الارتفاع مقفولة.",
+  "لا تضع سماعة أو حقيبة أو جهازاً بين العجلة واللوحة: الأنبوب يحتاج مداه كله، وخاصة إلى الخلف عند الهبوط.",
+  "إن أحسست بخشونة أو تعلق في الفحص قبل الإقلاع فلا تطر، وسجل الملاحظة للصيانة."
+ ],
+ "pilot_notes_en": [
+  "Before starting, look at the top of the tube at the panel: if the lock rod is still in the hole, the ailerons and the elevator are locked.",
+  "Do not put a headset, a bag or a device between the wheel and the panel: the tube needs its full travel, especially aft during landing.",
+  "If you feel roughness or binding in the check before takeoff, do not fly, and record it for maintenance."
+ ],
+ "related": [
+  "control_wheel",
+  "control_lock",
+  "instrument_panel",
+  "control_cable",
+  "aileron",
+  "elevator"
+ ],
+ "lessons": [
+  "E054",
+  "P013",
+  "E048",
+  "E049"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-7, 7-8 (Figure 7-1), p. 7-27"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-18"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-24"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قطر الأنبوب وشكل الطوق وطول الجزء الذي خلف اللوحة على المجسم.",
+   "reason": "لا مقاس لها في المصادر العامة؛ الشكل من صورة اللوحة ومن رسم نظام التحكم (الشكل 7-1)، والجزء خلف اللوحة مبسط."
+  },
+  {
+   "claim_ar": "الأنبوب يصل خلف اللوحة إلى وصلة في أعلى إطار يربط العمودين.",
+   "reason": "قراءة من رسم الشكل 7-1 لا من نص؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "الخدش عند الطوق وخشونة الحركة.",
+   "reason": "مثال تعليمي مستنتج من طريقة عمل الأنبوب؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

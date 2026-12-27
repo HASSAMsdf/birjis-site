@@ -1,0 +1,325 @@
+{
+  "id": "P192",
+  "track": "pilot",
+  "section": 1,
+  "module": "P19",
+  "order": 192,
+  "title_ar": "إيجاز الركاب",
+  "title_en": "Passenger briefing",
+  "acs": [
+    "II.B"
+  ],
+  "level": "beginner",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يقود الراكب إلى الباب بعيداً عن المروحة ويشرح له السبب.",
+    "أن يري الراكب مكان المقعد وقفله والحزام ومقبض الباب والمطفأة في السيسنا 172S.",
+    "أن يشرح لماذا تبقى اليدان والقدمان بعيدة عن أدوات التحكم.",
+    "أن يقول بكلمات قليلة ماذا يفعل الراكب في الطارئ ومتى يسكت.",
+    "أن يتأكد من فهم الراكب بأن يدعه يجرب بيده."
+  ],
+  "objectives_en": [
+    "Lead the passenger to the door away from the propeller and explain the reason to him.",
+    "Show the passenger the seat and its lock, the belt, the door handle and the extinguisher in the Cessna 172S.",
+    "Explain why hands and feet stay away from the controls.",
+    "Say in a few words what the passenger does in an emergency and when he stops talking.",
+    "Make sure that the passenger has understood by letting him try with his own hand."
+  ],
+  "summary_ar": "ماذا تقول لراكب السيسنا 172S قبل التشغيل، وبأي ترتيب: المروحة، والمقعد المقفل، والحزام، والباب، والمطفأة، وأدوات التحكم، والطارئ، والصمت. وكيف تتأكد أنه فهم.",
+  "summary_en": "What to tell a passenger of the Cessna 172S before start, and in which order: the propeller, the locked seat, the belt, the door, the extinguisher, the controls, an emergency and silence. And how to make sure that he has understood.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "راكبك قد يجلس في طائرة صغيرة لأول مرة. لا يعرف أن المروحة التي لا يراها تدور، ولا أن المقعد يتحرك على سكة، ولا أن المقود الذي أمامه يحرك الطائرة. وأنت لا تستطيع أن تخرج من مقعدك في الجو لتفتح له بابه.\n\nإيجاز الركاب، ويسمى أيضاً إحاطة الركاب (Passenger briefing)، دقائق قليلة قبل التشغيل تعطيه فيها ما يحميه. ذكر الدرس P071 عناصره في فقرة. وهنا نمر عليه كاملاً في السيسنا 172S: أين كل شيء، وماذا تقول، وكيف تتأكد أنه فهم.",
+      "text_en": "Your passenger may be sitting in a small airplane for the first time. He does not know that the propeller he cannot see is turning, or that the seat moves on a rail, or that the yoke in front of him moves the airplane. And you cannot leave your seat in the air to open his door for him.\n\nThe passenger briefing is a few minutes before start in which you give him what protects him. Lesson P071 named its items in a paragraph. Here we go through it completely in the Cessna 172S: where everything is, what to say, and how to make sure that he has understood."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "يبدأ الإيجاز قبل الطائرة",
+      "title_en": "The briefing begins before the airplane",
+      "text": "المروحة الدائرة شبه غير مرئية، وضربتها قاتلة. قل لراكبك وأنتما بعيدان: سر معي، واقترب من الباب من جهة الذيل، ولا تمر أمام الباب نحو المقدمة أبداً. عاملها كأنها تدور دائماً، حتى والمحرك مطفأ. ولا يبقى راكب في الطائرة أثناء تزويدها بالوقود.",
+      "text_en": "A turning propeller is almost invisible, and its blow is lethal. Tell your passenger while you are both still far away: walk with me, come to the door from the tail side, and never pass forward of the door toward the nose. Treat it as if it were always turning, even with the engine off. And no passenger stays in the airplane while it is being refueled."
+    },
+    {
+      "type": "steps",
+      "title": "داخل المقصورة: قل، وأره، ودعه يجرب",
+      "title_en": "Inside the cabin: say it, show it, let him try it",
+      "items": [
+        "المقعد: «ارفع المقبض تحت وسط المقعد، وحرّكه، ثم اتركه». بعدها يدفع بجسمه إلى الأمام والخلف. إن تحرك المقعد فهو غير مقفل. ومقعد ينزلق في الإقلاع قد يجعل صاحبه يتمسك بالمقود.",
+        "الحزام: قطعة واحدة تجمع حزام الحوض وحزام الكتف (Shoulder harness). يسحبها ويدخل لسان الحزام (Link) في الإبزيم (Buckle) حتى يسمع صوت القفل. حزام الحوض منخفض ومشدود على الورك. ثم يفكه بنفسه مرة، بضغط زر الإبزيم أو برفع لسان التحرير فيه، حسب النوع في طائرتك. ويبقى مربوطاً في الدرج والإقلاع والهبوط.",
+        "الباب: لمقبض الباب ثلاثة أوضاع مكتوبة عنده: OPEN للخلف، وCLOSE للأعلى، وLOCK للأمام بمستوى مسند الذراع. يُقفل قبل الطيران ولا يُفتح في الجو. وللخروج يدور المقبض إلى الخلف حتى OPEN ثم يدفع الباب.",
+        "المطفأة: على أرضية المقصورة، بين المقعدين الأماميين أو قرب مقعد الطيار، حسب طائرتك. أره الطوق الذي يمسكها والحلقة التي تُسحب، وقل: لا تستعملها إلا إن طلبت منك.",
+        "المقود والدواسات: أمامه مقود ودواسات تتحرك مع أدواتك. يداه على ساقيه، وقدماه مسطحتان على الأرض بعيداً عن الدواسات، ولا حقيبة في حضنه."
+      ],
+      "items_en": [
+        "The seat: \"Lift the handle under the middle of the seat, move it, then let go.\" Then he pushes with his body forward and back. If the seat moves, it is not locked. A seat that slides during takeoff may make the person in it grab the yoke.",
+        "The belt: one assembly joins the lap belt and the shoulder harness. He pulls it out and puts the link into the buckle until he hears it snap. The lap belt is low and snug on the hips. Then he releases it himself once, by pressing the button of the buckle or by lifting its release latch, depending on the type in your airplane. It stays fastened during taxi, takeoff and landing.",
+        "The door: its handle has three positions marked beside it: OPEN aft, CLOSE up, and LOCK forward, level with the armrest. It is locked before flight and not opened in the air. To get out he turns the handle aft to OPEN, then pushes the door.",
+        "The extinguisher: on the cabin floor, between the two front seats or near the pilot's seat, depending on your airplane. Show him the clamp that holds it and the ring that is pulled, and say: do not use it unless I ask you.",
+        "The yoke and the pedals: in front of him are a yoke and pedals that move with yours. His hands are on his legs, his feet are flat on the floor away from the pedals, and there is no bag on his lap."
+      ]
+    },
+    {
+      "type": "motion",
+      "kind": "model",
+      "scene": "cabin_briefing",
+      "caption": "الإيجاز خطوة بخطوة على الطائرة نفسها: أين الشيء، وماذا يفعل الراكب بيده",
+      "caption_en": "The briefing step by step on the airplane itself: where the thing is, and what the passenger does with his own hand",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.145,
+          "text": "المروحة الدائرة لا تكاد تُرى. يأتي الراكب من جهة الذيل إلى الباب، ولا يمر أمامه.",
+          "text_en": "A turning propeller can hardly be seen. The passenger comes from the tail side to the door, and does not pass forward of it."
+        },
+        {
+          "at": 0.17,
+          "show": 0.305,
+          "text": "المقعد: يرفع المقبض ويحرك المقعد ثم يتركه. بعدها يدفع بجسمه، فلا يتحرك.",
+          "text_en": "The seat: he lifts the handle, moves the seat and lets go. Then he pushes with his body, and it does not move."
+        },
+        {
+          "at": 0.32,
+          "show": 0.41,
+          "text": "الحزام: يدخل اللسان في الإبزيم حتى يسمع صوت القفل، ثم يفكه بنفسه مرة.",
+          "text_en": "The belt: he puts the link into the buckle until it snaps, then releases it himself once."
+        },
+        {
+          "at": 0.46,
+          "show": 0.55,
+          "text": "مقبض الباب: يدور إلى الأمام حتى LOCK قبل الطيران، وإلى الخلف حتى OPEN للخروج.",
+          "text_en": "The door handle: it turns forward to LOCK before flight, and aft to OPEN to get out."
+        },
+        {
+          "at": 0.61,
+          "show": 0.72,
+          "text": "المطفأة: على الأرضية بين المقعدين هنا. يعرف مكانها وحلقتها، ولا يستعملها إلا بطلبك.",
+          "text_en": "The extinguisher: on the floor between the seats here. He knows its place and its ring, and uses it only when you ask."
+        },
+        {
+          "at": 0.74,
+          "show": 0.85,
+          "text": "المقود والدواسات أمامه تتحرك مع أدواتك. يداه على ساقيه، وقدماه بعيدتان عن الدواسات.",
+          "text_en": "The yoke and pedals in front of him move with your controls. His hands are on his legs, and his feet are away from the pedals."
+        },
+        {
+          "at": 0.87,
+          "show": 0.985,
+          "text": "الآن أسئلته، ثم يعيد لك بيده فك الحزام وفتح الباب. بعدها فقط تشغّل المحرك.",
+          "text_en": "Now his questions, then he repeats with his own hand how to release the belt and open the door. Only then do you start the engine."
+        }
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "مواضع الإيجاز على المجسّم: المقعد، والحزام، ومقبض الباب، والمطفأة",
+      "label_en": "The places of the briefing on the model: the seat, the belt, the door handle and the extinguisher",
+      "parts": [
+        "front_passenger_seat",
+        "safety_belts",
+        "door_handle_interior",
+        "fire_extinguisher"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "text",
+      "heading": "إن حدث طارئ",
+      "heading_en": "If there is an emergency",
+      "text": "قل له ثلاثة أشياء فقط، بصوت هادئ: أنا قائد الطائرة، وسأقول لك ماذا تفعل. قد أطلب منك قبل أن نلامس الأرض أن تحرر مزلاج بابك بإدارة المقبض نحو OPEN، حتى يسهل خروجك. وبعد أن تتوقف الطائرة تماماً: فك الحزام، واخرج من بابك، وابتعد نحو الخلف، لا نحو المقدمة والمروحة.\n\nلمقصورة 172S بابان فقط، وكلاهما عند المقعدين الأماميين. لذلك يعرف راكب المقعد الخلفي أن المقعد الذي أمامه يجب أن يتحرك أولاً، وأي باب يستعمل. وهو أيضاً يجرب إبزيم حزامه قبل الرحلة.",
+      "text_en": "Tell him only three things, in a calm voice: I am the pilot in command, and I will tell you what to do. Before we touch the ground I may ask you to unlatch your door by turning its handle toward OPEN, so that it is easy for you to get out. And after the airplane has stopped completely: release the belt, get out through your door, and move away toward the rear, not toward the nose and the propeller.\n\nThe cabin of the 172S has only two doors, and both are at the front seats. So the passenger in the rear seat knows that the seat in front of him must move first, and which door to use. He also tries his own buckle before the flight."
+    },
+    {
+      "type": "text",
+      "heading": "الراحة والكلام",
+      "heading_en": "Comfort and talking",
+      "text": "أره فتحة الهواء، واتفق معه أن يخبرك مبكراً إن شعر بدوار (الدرس P187). وقل له متى يسكت: أثناء الدرج والإقلاع والاقتراب والهبوط، إلا إن رأى خطراً. هذا ما نسميه حجرة القيادة المعقمة (Sterile cockpit). واطلب منه أن يشير إلى أي طائرة يراها. الراكب الذي عنده مهمة أهدأ، ويفيدك.\n\nواختم دائماً بسؤال: ما الذي تريد أن تسأل عنه؟ ثم دعه يعيد لك شيئين: كيف يفك الحزام، وكيف يفتح الباب.",
+      "text_en": "Show him the air vent, and agree that he tells you early if he feels sick (lesson P187). Tell him when to stop talking: during taxi, takeoff, approach and landing, unless he sees a danger. This is what we call the sterile cockpit. Ask him to point to any airplane he sees. A passenger who has a task is calmer, and he helps you.\n\nAlways finish with a question: what would you like to ask about? Then let him repeat two things to you: how to release the belt, and how to open the door."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "القاعدة المحلية هي التي تقرر",
+      "title_en": "The local rule decides",
+      "text": "في النظام الأمريكي يتأكد قائد الطائرة أن كل راكب عرف كيف يربط حزامه ويفكه، ويخبره متى يجب أن يكون مربوطاً. هذا مثال مرجعي فقط. ما يلزمك فعلاً هو قاعدة سلطة الطيران في بلدك وتعليمات مدرستك ودليل طائرتك.",
+      "text_en": "In the U.S. system the pilot in command makes sure that each passenger knows how to fasten and release his belt, and tells him when it must be fastened. This is only a reference example. What binds you is the rule of the aviation authority in your country, the instructions of your school and the handbook of your airplane."
+    },
+    {
+      "type": "check",
+      "q_ar": "راكبك قال: «فهمت كل شيء» دون أن يلمس شيئاً. هل انتهى الإيجاز؟",
+      "q_en": "Your passenger said \"I understood everything\" without touching anything. Is the briefing finished?",
+      "a_ar": "لا. اطلب منه أن يفك حزامه ويربطه، وأن يحرك مقبض الباب إلى OPEN ثم يعيده إلى LOCK، وأن يدفع مقعده ليتأكد من قفله. ما فعله بيده يتذكره في اللحظة الصعبة.",
+      "a_en": "No. Ask him to release his belt and fasten it again, to move the door handle to OPEN and back to LOCK, and to push his seat to make sure that it is locked. What he has done with his own hand he remembers in the hard moment."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تبدأ الإيجاز والمحرك يعمل. الصوت عالٍ، وانتباهك مطلوب خارج الطائرة.\n\nأن تقول «الأبواب والأحزمة كما تعرف». هو لا يعرف.\n\nأن تنسى المقعد الخلفي، أو تترك حقيبة أو هاتفاً حراً في المقصورة.\n\nأن تفترض مكان المطفأة. في بعض الكتيبات هي قرب مقعد الطيار، وفي غيرها بين المقعدين. انظر إلى طائرتك قبل أن تشير إليها.",
+      "text_en": "Starting the briefing with the engine running. It is loud, and your attention is needed outside the airplane.\n\nSaying \"the doors and belts, as you know\". He does not know.\n\nForgetting the rear seat, or leaving a bag or a telephone loose in the cabin.\n\nAssuming where the extinguisher is. In some handbooks it is near the pilot's seat, and in others between the two seats. Look at your airplane before you point to it."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "ابدأ بعيداً عن الطائرة: المروحة خطر حتى وهي ساكنة. ثم داخل المقصورة: مقعد مقفل، وحزام يُربط ويُفك، وباب يُقفل ويُفتح، ومطفأة يعرف مكانها، ويدان وقدمان بعيدة عن أدوات التحكم. اشرح ماذا يفعل في الطارئ ومتى يسكت، ثم اسأله، ودعه يجرب بيده. كل هذا قبل تشغيل المحرك.",
+      "text_en": "Begin away from the airplane: the propeller is a danger even when it stands still. Then in the cabin: a locked seat, a belt that he fastens and releases, a door that he locks and opens, an extinguisher whose place he knows, and hands and feet away from the controls. Explain what he does in an emergency and when to stop talking, then ask him, and let him try with his own hand. All this before the engine starts."
+    }
+  ],
+  "key_terms": [
+    "passenger_briefing",
+    "sterile_cockpit",
+    "safety_belt",
+    "shoulder_harness",
+    "seat_rail",
+    "fire_extinguisher"
+  ],
+  "facts_used": [],
+  "parts": [
+    "front_passenger_seat",
+    "safety_belts",
+    "door_handle_interior",
+    "fire_extinguisher",
+    "seat_position_handle",
+    "control_wheel",
+    "rudder_pedals",
+    "propeller"
+  ],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "من أين يقترب الراكب من باب السيسنا 172S؟",
+      "q_en": "From where does a passenger come to the door of the Cessna 172S?",
+      "choices_ar": [
+        "من أمام المقدمة، لأن الطيار يراه",
+        "من تحت المروحة إن كان المحرك مطفأ",
+        "من جهة الذيل، ولا يمر أمام الباب نحو المروحة",
+        "من أي جهة، فلا فرق"
+      ],
+      "choices_en": [
+        "From in front of the nose, because the pilot sees him",
+        "From under the propeller if the engine is off",
+        "From the tail side, and he does not pass forward of the door toward the propeller",
+        "From any side; it makes no difference"
+      ],
+      "answer": 2,
+      "explain_ar": "المروحة أمام الباب، وهي شبه غير مرئية حين تدور. الاقتراب من جهة الذيل يبقي الراكب بعيداً عنها، وتُعامل كأنها تدور حتى والمحرك مطفأ.",
+      "explain_en": "The propeller is forward of the door and almost invisible when it turns. Coming from the tail side keeps the passenger away from it, and it is treated as if it were turning even with the engine off."
+    },
+    {
+      "q_ar": "كيف يتأكد الراكب أن مقعده مقفل؟",
+      "q_en": "How does the passenger make sure that his seat is locked?",
+      "choices_ar": [
+        "يترك المقبض، ثم يدفع بجسمه إلى الأمام والخلف فلا يتحرك المقعد",
+        "يسأل الطيار فقط",
+        "يشد حزامه أكثر",
+        "يسمع المقبض يرجع إلى مكانه، وهذا يكفي"
+      ],
+      "choices_en": [
+        "He lets go of the handle, then pushes with his body forward and back, and the seat does not move",
+        "He only asks the pilot",
+        "He tightens his belt more",
+        "He hears the handle go back to its place, and that is enough"
+      ],
+      "answer": 0,
+      "explain_ar": "المقبض يحرر القفل، والدفع بالجسم يكشف إن كان مسمار القفل دخل في ثقبه. قد يرجع المقبض والمسمار بين ثقبين، فينزلق المقعد للخلف مع تسارع الإقلاع. والحزام لا يقفل المقعد.",
+      "explain_en": "The handle frees the lock, and pushing with the body shows whether the pin has entered its hole. The handle may go back while the pin is between two holes, and then the seat slides back with the acceleration of the takeoff. The belt does not lock the seat."
+    },
+    {
+      "q_ar": "أي وضع لمقبض الباب الداخلي يكون قبل الطيران؟",
+      "q_en": "In which position is the inside door handle before flight?",
+      "choices_ar": [
+        "OPEN للخلف",
+        "CLOSE للأعلى",
+        "أي وضع، فالباب مغلق",
+        "LOCK للأمام بمستوى مسند الذراع"
+      ],
+      "choices_en": [
+        "OPEN, aft",
+        "CLOSE, up",
+        "Any position, because the door is shut",
+        "LOCK, forward and level with the armrest"
+      ],
+      "answer": 3,
+      "explain_ar": "بعد أن يُسحب الباب ويُغلق يُدار المقبض للأمام إلى LOCK. وضع CLOSE يبقي الباب ممسوكاً لكنه غير مقفل، وOPEN يفتحه.",
+      "explain_en": "After the door has been pulled shut, the handle is turned forward to LOCK. CLOSE keeps the door latched but not locked, and OPEN opens it."
+    },
+    {
+      "q_ar": "لماذا تطلب من الراكب الأمامي أن يبعد يديه وقدميه وحقيبته عما أمامه؟",
+      "q_en": "Why do you ask the front passenger to keep his hands, feet and bag away from what is in front of him?",
+      "choices_ar": [
+        "لأن أدوات جهته تتعطل إذا لمسها",
+        "لأن المقود والدواسات أمامه تتحرك مع أدوات الطيار",
+        "لأن أدوات جهته تعمل فقط حين تتعطل أدوات الطيار",
+        "لأن مقوده معطل دائماً"
+      ],
+      "choices_en": [
+        "Because the controls on his side stop working if he touches them",
+        "Because the yoke and pedals in front of him move with the pilot's controls",
+        "Because the controls on his side work only when the pilot's have failed",
+        "Because his yoke is always disconnected"
+      ],
+      "answer": 1,
+      "explain_ar": "أدوات الجانبين متصلة. قدم على الدواسة أو حقيبة تسد المقود قد تمنع الطيار من تحريك الطائرة كما يريد، خصوصاً قرب الأرض.",
+      "explain_en": "The controls of the two sides are connected. A foot on the pedal or a bag that blocks the yoke may stop the pilot from moving the airplane as he wants, especially near the ground."
+    },
+    {
+      "q_ar": "ما أفضل طريقة لتعرف أن الراكب فهم؟",
+      "q_en": "What is the best way to know that the passenger has understood?",
+      "choices_ar": [
+        "أن تعيد الكلام كله بصوت أعلى",
+        "أن تعطيه دليل الطائرة ليقرأه",
+        "أن يفك الحزام ويحرك مقبض الباب بيده أمامك",
+        "أن يهز رأسه"
+      ],
+      "choices_en": [
+        "Repeating everything in a louder voice",
+        "Giving him the airplane's handbook to read",
+        "Letting him release the belt and move the door handle himself in front of you",
+        "That he nods"
+      ],
+      "answer": 2,
+      "explain_ar": "التجربة باليد تكشف ما لم يفهمه، وتجعله يتذكر الحركة في الطارئ. هزة الرأس أو القراءة أو إعادة الكلام لا تكشف ذلك.",
+      "explain_en": "Trying with the hand shows what he has not understood, and makes him remember the movement in an emergency. A nod, reading or hearing it again does not show it."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 2, p. 2-14 (passengers on the ramp, refueling), p. 2-16 (clear area before start) and p. 2-17 (the turning propeller)"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 2, p. 2-25 (the SAFETY list for briefing passengers, sterile flight deck)"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area II, Task B, p. 12 (passenger briefing)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-22 to 7-27 (seats, belts, doors) and p. 7-71 (fire extinguisher); Section 3, p. 3-6 to 3-8 (doors unlatched before a forced landing); Section 4, p. 4-12 (briefing before start)"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, p. 7-49 and 7-50 (fire extinguisher near the pilot's seat)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "في النظام الأمريكي يتأكد قائد الطائرة أن كل راكب عرف كيف يربط حزامه ويفكه ومتى.",
+      "reason": "تحقق في eCFR من 14 CFR 91.107؛ النص غير موجود في مكتبتنا."
+    },
+    {
+      "claim_ar": "مكان مطفأة الحريق.",
+      "reason": "IM p. 7-49 يذكرها قرب مقعد الطيار، وNAV3-IM p. 7-71 بين المقعدين الأماميين؛ راجع طائرتك."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

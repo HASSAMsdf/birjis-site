@@ -1,0 +1,322 @@
+{
+ "id": "P175",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 175,
+ "title_ar": "اختيار نقاط العبور",
+ "title_en": "Choosing checkpoints",
+ "acs": [
+  "VI.A",
+  "I.D"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يختبر أي معلم بسؤال واحد: كم مكاناً على الخريطة يشبهه؟",
+  "أن يجمع معلمين ليحصل على نقطة عبور لا تتكرر.",
+  "أن يختار عدد النقاط والمسافات بينها، ويضع الأولى قريباً من المطار.",
+  "أن يحدد حداً على كل جانب من المسار ومعلماً بعد الوجهة.",
+  "أن يتصرف بهدوء عندما لا تظهر نقطة في وقتها."
+ ],
+ "objectives_en": [
+  "Test any landmark with one question: how many places on the chart look like it?",
+  "Combine two features to get a checkpoint that does not repeat.",
+  "Choose the number of checkpoints and their spacing, with the first close to the airport.",
+  "Set a bracket on each side of the course and a feature beyond the destination.",
+  "Act calmly when a checkpoint does not appear on time."
+ ],
+ "summary_ar": "كيف تختار على الأرض المعالم التي ستثبت لك مكانك في الجو: سؤال واحد يكشف المعلم الضعيف، وجمع معلمين يعطيك مكاناً واحداً، وحدود على الجانبين تحرسك. نطبق كل ذلك على رحلة مخترعة نكملها في درس سجل الملاحة.",
+ "summary_en": "How to choose on the ground the landmarks that will prove your position in the air: one question exposes a weak landmark, combining two features leaves one place, and brackets on both sides guard you. We apply it all to an invented flight that continues in the navigation log lesson.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "رسمت خط المسار على الخريطة، وحسبت الاتجاه والزمن. بقي سؤال: كيف ستعرف في الجو أنك فعلاً فوق هذا الخط؟ الجواب في نقاط تختارها على الأرض قبل أن تقلع: نقطة العبور (Checkpoint)، وتسمى في دروس أخرى نقطة المراجعة. كل نقطة تجيب عن سؤالين معاً: هل أنا على المسار؟ وهل أنا في الوقت؟\n\nشرح الدرس P054 كيف تطير من نقطة إلى نقطة. هذا الدرس عن الاختيار نفسه، لأن نقطة سيئة قد تقنعك بأنك في مكان لست فيه.",
+   "text_en": "You drew the course line on the chart and calculated the heading and the time. One question remains: how will you know in the air that you really are over that line? The answer lies in points you choose on the ground before takeoff: the checkpoint. Each one answers two questions at once: am I on course, and am I on time?\n\nLesson P054 explained how to fly from one point to the next. This lesson is about the choice itself, because a bad checkpoint can convince you that you are somewhere you are not."
+  },
+  {
+   "type": "text",
+   "heading": "الرحلة التي سنخطط لها",
+   "heading_en": "The flight we are going to plan",
+   "text": "مثالنا رحلة بين مطارين اخترعناهما للتدريب: من مطار الوادي إلى مطار التلال. سنختار نقاطها هنا، ثم نملأ سجل الملاحة لها في الدرس P176. المسافة بينهما {{fact:phak.log_total}}، والمسار يتجه بين الشمال والشرق.\n\nالخط يبدأ من وسط مطار المغادرة وينتهي في وسط مطار الوجهة. ابحث عن النقاط على هذا الخط أو قريباً منه.",
+   "text_en": "Our example is a flight between two airports that we invented for training: from Wadi airport to Tilal airport. We choose its checkpoints here, and fill in its navigation log in lesson P176. The distance between them is {{fact:phak.log_total}}, and the course runs between north and east.\n\nThe line starts at the center of the departure airport and ends at the center of the destination airport. Look for checkpoints on this line or close to it."
+  },
+  {
+   "type": "text",
+   "heading": "سؤال واحد يكفي",
+   "heading_en": "One question is enough",
+   "text": "انظر إلى أي معلم على الخريطة واسأل: كم مكاناً آخر حول المسار يشبهه؟ إذا كان الجواب أكثر من واحد، فالمعلم وحده لا يكفي.\n\nالقرية الصغيرة دائرة على الخريطة، وحول المسار دوائر كثيرة مثلها. لذلك تُترك القرى الصغيرة، إلا في منطقة خالية لا يوجد فيها غيرها. أما المدينة الكبيرة فتظهر على الخريطة بقعة صفراء بشكلها الحقيقي، فتعرفها من حدودها.",
+   "text_en": "Look at any landmark on the chart and ask: how many other places around the course look like it? If the answer is more than one, the landmark alone is not enough.\n\nA small village is a circle on the chart, and there are many circles like it around the course. That is why small villages are left out, except in an empty area where there is no other. A large town, on the other hand, appears on the chart as a yellow patch in its real shape, so you know it by its outline."
+  },
+  {
+   "type": "text",
+   "heading": "اجمع معلمين فيبقى واحد",
+   "heading_en": "Combine two features and one place is left",
+   "text": "أقوى نقاط العبور هي تقاطع معلمين أو أكثر: جسر سكة حديد فوق انحناء نهر، أو سد على طرف بحيرة، أو طريق سريع يدخل مدينة من جهة معروفة. كل معلم تضيفه يحذف الأماكن المتشابهة، إلى أن يبقى مكان واحد.\n\nوفي الجو تتأكد بالطريقة نفسها: لا يكفي أن ترى الجسر. هل السكة في الاتجاه الصحيح؟ وهل ينحني النهر إلى الجهة المرسومة؟\n\nوأضف إلى النقاط حداً جانبياً (Bracket) على كل جهة من المسار: طريقاً أو نهراً أو تلالاً. إذا وصلت إليه عرفت أنك ابتعدت كثيراً.",
+   "text_en": "The strongest checkpoints are the meeting of two features or more: a railway bridge over a river bend, a dam at the end of a lake, or a highway entering a town from a known side. Every feature you add removes places that look alike, until one place is left.\n\nIn the air you confirm it in the same way: seeing the bridge is not enough. Does the railway run in the right direction? Does the river bend to the side that is drawn?\n\nAnd add to the checkpoints a bracket on each side of the course: a road, a river or hills. If you reach it, you know that you have gone too far."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "one_match",
+   "caption": "خريطة مخترعة للتدريب، لا لمكان حقيقي. السؤال نفسه لكل معلم: كم مكاناً على الخريطة يشبهه؟",
+   "caption_en": "An invented training chart, not a real place. The same question for every landmark: how many places on the chart look like it?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "هذا مسارك من مطار الوادي إلى مطار التلال. أي معلم على الطريق يصلح نقطة عبور؟",
+     "text_en": "This is your course from Wadi airport to Tilal airport. Which landmark on the way will do as a checkpoint?"
+    },
+    {
+     "at": 0.11,
+     "show": 0.225,
+     "text": "قرية صغيرة؟ على الخريطة خمس قرى مثلها. إذا رأيت واحدة، فلن تعرف أيها تحتك.",
+     "text_en": "A small village? There are five like it on the chart. If you see one, you will not know which one is below you."
+    },
+    {
+     "at": 0.265,
+     "show": 0.36,
+     "text": "انحناء النهر أفضل، لكن النهر ينحني ثلاث مرات.",
+     "text_en": "A river bend is better, but the river bends three times."
+    },
+    {
+     "at": 0.4,
+     "show": 0.47,
+     "text": "أضف معلماً ثانياً: انحناء عليه جسر سكة حديد. لم يبق على الخريطة إلا مكان واحد.",
+     "text_en": "Add a second feature: a bend with a railway bridge over it. Only one place is left on the chart."
+    },
+    {
+     "at": 0.515,
+     "show": 0.64,
+     "text": "أربع نقاط على الطريق، وتلال إلى اليسار، وطريق سريع إلى اليمين، ونهر عريض يوقفك إذا تجاوزت الوجهة.",
+     "text_en": "Four checkpoints on the way, hills on the left, a highway on the right, and a wide river to stop you if you pass the destination."
+    },
+    {
+     "at": 0.7,
+     "show": 0.835,
+     "text": "غيمة أخفت النقطة الثانية. لا تدر بحثاً عنها: ثبّت الاتجاه، فتظهر النقطة الثالثة في وقتها.",
+     "text_en": "A cloud has hidden the second checkpoint. Do not turn to look for it: hold the heading, and the third one appears on time."
+    },
+    {
+     "at": 0.85,
+     "show": 0.985,
+     "text": "زادت الريح ودفعتك إلى اليمين. الطريق السريع حد لا تعبره: عندما يقترب، أدر المقدمة إلى اليسار وعد نحو المسار.",
+     "text_en": "The wind has grown and pushed you to the right. The highway is a limit you do not cross: when it comes near, turn the nose left and go back toward the course."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "نقاط رحلتنا",
+   "title_en": "The checkpoints of our flight",
+   "items": [
+    "النقطة الأولى: جسر سكة حديد فوق انحناء النهر.",
+    "النقطة الثانية: سد على طرف بحيرة، والمسار يمر فوق السد نفسه.",
+    "النقطة الثالثة: بلدة كبيرة تخرج منها ثلاثة طرق.",
+    "النقطة الرابعة: مقلع حجارة واسع بين المسار والطريق السريع.",
+    "الحد الأيسر سلسلة تلال، والحد الأيمن الطريق السريع، وبعد مطار التلال نهر عريض: إذا رأيته تحتك فقد تجاوزت الوجهة."
+   ],
+   "items_en": [
+    "First checkpoint: a railway bridge over the river bend.",
+    "Second checkpoint: a dam at the end of a lake, with the course passing over the dam itself.",
+    "Third checkpoint: a large town with three roads leaving it.",
+    "Fourth checkpoint: a wide stone quarry between the course and the highway.",
+    "The left bracket is a line of hills, the right bracket is the highway, and beyond Tilal airport there is a wide river: if you see it below you, you have passed the destination."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كم نقطة، وعلى أي بعد؟",
+   "heading_en": "How many checkpoints, and how far apart?",
+   "text": "ضع نقاطاً كافية حتى لا تكون واحدة منها هي أملك الوحيد. في مثال كتاب التدريب، المسافات بين النقاط من {{fact:phak.log_leg5}} إلى {{fact:phak.log_leg4}}، أي بضع دقائق فقط بين نقطة وأخرى. وضع النقطة الأولى قريباً من المطار، حتى تكشف خطأ الاتجاه مبكراً وهو ما زال صغيراً.\n\nليست كل نقطة فوق الخط تماماً. على الخريطة القطاعية (Sectional chart) كل بوصة تساوي {{fact:chart.inch_nm}}. فإذا كان المعلم بعيداً عن خطك نصف بوصة، فتوقع أن تراه إلى جانبك على نصف هذه المسافة، لا تحتك.",
+   "text_en": "Use enough checkpoints that no single one is your only hope. In the training handbook's example, the distances between points run from {{fact:phak.log_leg5}} to {{fact:phak.log_leg4}}, only a few minutes from one to the next. And put the first one close to the airport, so that you catch a heading error early while it is still small.\n\nNot every checkpoint lies exactly on the line. On a sectional chart every inch is {{fact:chart.inch_nm}}. So if a landmark is half an inch from your line, expect to see it beside you at half that distance, not below you."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الزجاج الأمامي ونافذة الباب، ومنهما ترى المعالم. لاحظ أن غطاء المحرك يخفي ما هو تحت المقدمة مباشرة",
+   "label_en": "Show on the airplane: the windshield and the door window, through which you see the landmarks. Notice that the cowling hides what is directly under the nose",
+   "parts": [
+    "windshield",
+    "door_window",
+    "cowl_upper"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "اختر ما يُرى من مقعدك",
+   "heading_en": "Choose what can be seen from your seat",
+   "text": "في 172S الجناح فوقك، فترى الأرض بجانبك جيداً من نافذة الباب. لكن غطاء المحرك يخفي ما هو تحت المقدمة مباشرة. المعلم الذي يمر إلى جانبك قليلاً، وخاصة من جهة مقعدك، أسهل من معلم يمر تحت الطائرة بالضبط.\n\nفكر أيضاً في ما يتغير. النهر الصغير يجف صيفاً، والطريق الجديد لا يظهر على خريطة قديمة، والأبراج الرفيعة يصعب رؤيتها. البحيرة الكبيرة والمدينة والسكة والطريق السريع تبقى واضحة في معظم الأيام.",
+   "text_en": "In the 172S the wing is above you, so you see the ground beside you well through the door window. But the cowling hides what is directly under the nose. A landmark that passes a little to the side, especially on the side of your seat, is easier than one that passes exactly under the airplane.\n\nThink too about what changes. A small river dries up in summer, a new road does not appear on an old chart, and thin towers are hard to see. A large lake, a town, a railway and a highway stay clear on most days."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "الحدود تعمل عندما تفشل النقاط",
+   "title_en": "Brackets work when the checkpoints fail",
+   "text": "معلم طويل يوازي المسار، مثل طريق سريع أو نهر أو سلسلة جبال، يحرسك طوال الرحلة. اتفق مع نفسك قبل الإقلاع: لا أعبره. إذا وصلت إليه عرفت فوراً إلى أي جهة انجرفت، حتى لو لم تعرف أين أنت بالضبط على طوله.",
+   "text_en": "A long feature that runs along the course, such as a highway, a river or a line of mountains, guards you during the whole flight. Agree with yourself before takeoff: I do not cross it. If you reach it, you know at once to which side you have drifted, even if you do not know exactly where you are along it."
+  },
+  {
+   "type": "check",
+   "q_ar": "على مسارك بحيرتان متشابهتان، بينهما مسافة قصيرة. كيف تجعل إحداهما نقطة عبور صالحة؟",
+   "q_en": "On your course there are two lakes that look alike, a short distance apart. How do you make one of them a usable checkpoint?",
+   "a_ar": "أضيف معلماً ثانياً موجوداً عند واحدة فقط، مثل سد أو طريق يلامس طرفها، وأستعين بالزمن المقدر: البحيرتان لا تظهران في الدقيقة نفسها.",
+   "a_en": "I add a second feature that exists at only one of them, such as a dam or a road touching its end, and I use the estimated time as well: the two lakes do not appear at the same minute."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "اختيار معلم لأنه جميل على الخريطة، دون السؤال عن الأماكن التي تشبهه. الاعتماد على نقطة واحدة. نقطة أولى بعيدة جداً عن المطار. الدوران بحثاً عن نقطة لم تظهر، فتخسر الاتجاه وتضيع: ثبّت الاتجاه وانتظر التالية. اختيار هوائيات أو أبراج رفيعة ثم الاقتراب منها لرؤيتها، مع أن أسلاك تثبيتها تكاد لا تُرى.",
+   "text_en": "Choosing a landmark because it looks good on the chart, without asking which places look like it. Relying on a single checkpoint. A first checkpoint too far from the airport. Turning to look for a checkpoint that did not appear, so that you lose the heading and get lost: hold the heading and wait for the next one. Choosing antennas or thin towers and then flying close to see them, although the wires that hold them up are almost invisible."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "نقطة العبور الجيدة لها مكان واحد فقط على الخريطة يطابقها. اسأل كم مكاناً يشبهها، واجمع معلمين إذا زاد العدد على واحد. ضع نقاطاً كافية متقاربة، والأولى قريبة من المطار. اختر ما يُرى من مقعدك وما لا يتغير. أضف حداً على كل جانب ومعلماً بعد الوجهة، وإذا فاتتك نقطة فثبّت الاتجاه.",
+   "text_en": "A good checkpoint has only one place on the chart that matches it. Ask how many places look like it, and combine two features if the number is more than one. Use enough checkpoints, close together, with the first one near the airport. Choose what can be seen from your seat and what does not change. Add a bracket on each side and a feature beyond the destination, and if you miss a checkpoint, hold the heading."
+  }
+ ],
+ "key_terms": [
+  "checkpoint",
+  "pilotage",
+  "sectional_chart",
+  "true_course",
+  "dead_reckoning",
+  "ground_track"
+ ],
+ "facts_used": [
+  "phak.log_total",
+  "phak.log_leg5",
+  "phak.log_leg4",
+  "chart.inch_nm"
+ ],
+ "parts": [
+  "windshield",
+  "door_window",
+  "cowl_upper"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي معلم يصلح أفضل نقطة عبور؟",
+   "q_en": "Which landmark makes the best checkpoint?",
+   "choices_ar": [
+    "قرية صغيرة بين قرى كثيرة تشبهها",
+    "طريق ترابي رفيع لا يظهر على الخريطة",
+    "سد على طرف بحيرة يمر المسار فوقه",
+    "حقل مزروع بلون أخضر واضح"
+   ],
+   "choices_en": [
+    "A small village among many that look like it",
+    "A thin dirt road that is not on the chart",
+    "A dam at the end of a lake, right under the course",
+    "A planted field of a clear green color"
+   ],
+   "answer": 2,
+   "explain_ar": "السد مع البحيرة تركيب لا يتكرر حول المسار، ويُرى من بعيد. القرى والحقول تتشابه، والطريق الترابي لا مرجع له على الخريطة.",
+   "explain_en": "A dam together with a lake is a combination that does not repeat around the course, and it can be seen from far away. Villages and fields look alike, and the dirt road has no reference on the chart."
+  },
+  {
+   "q_ar": "لماذا تضيف معلماً ثانياً إلى انحناء النهر؟",
+   "q_en": "Why do you add a second feature to a river bend?",
+   "choices_ar": [
+    "ليحذف الانحناءات الأخرى المشابهة",
+    "ليصير الخط على الخريطة أقصر",
+    "لأن النهر لا يظهر على الخريطة وحده",
+    "لأن القاعدة تطلب معلمين لكل نقطة"
+   ],
+   "choices_en": [
+    "To remove the other bends that look like it",
+    "To make the line on the chart shorter",
+    "Because a river alone does not appear on the chart",
+    "Because a rule requires two features for each checkpoint"
+   ],
+   "answer": 0,
+   "explain_ar": "النهر ينحني مرات كثيرة. الجسر أو البلدة أو السكة عند انحناء واحد تجعل المكان فريداً. لا توجد قاعدة بعدد المعالم.",
+   "explain_en": "A river bends many times. A bridge, a town or a railway at one bend makes the place unique. There is no rule about the number of features."
+  },
+  {
+   "q_ar": "ما فائدة طريق سريع يوازي المسار على بعد أميال إلى اليمين؟",
+   "q_en": "What is the use of a highway that runs along the course a few miles to the right?",
+   "choices_ar": [
+    "يعطيك السرعة الأرضية مباشرة",
+    "يحل محل نقاط العبور كلها",
+    "يحميك من الريح الجانبية",
+    "حد يخبرك أنك انجرفت كثيراً إلى اليمين"
+   ],
+   "choices_en": [
+    "It gives you the groundspeed directly",
+    "It replaces all the checkpoints",
+    "It protects you from the crosswind",
+    "A limit that tells you that you have drifted far to the right"
+   ],
+   "answer": 3,
+   "explain_ar": "هو حد جانبي: إذا وصلت إليه فارجع نحو المسار. لكنه لا يخبرك أين أنت على طوله، فتبقى النقاط ضرورية.",
+   "explain_en": "It is a side bracket: if you reach it, turn back toward the course. But it does not tell you where you are along it, so checkpoints are still needed."
+  },
+  {
+   "q_ar": "مر الزمن المقدر للنقطة الثانية ولم ترها. ماذا تفعل أولاً؟",
+   "q_en": "The estimated time of the second checkpoint has passed and you have not seen it. What do you do first?",
+   "choices_ar": [
+    "تدور في دوائر حتى تجدها",
+    "تثبّت الاتجاه وتبحث عن النقطة التالية",
+    "تنزل لترى التفاصيل أوضح",
+    "تغير الاتجاه نحو أقرب قرية"
+   ],
+   "choices_en": [
+    "You circle until you find it",
+    "You hold the heading and look for the next checkpoint",
+    "You descend to see the details better",
+    "You change heading toward the nearest village"
+   ],
+   "answer": 1,
+   "explain_ar": "الاتجاه المثبت يبقي حسابك صالحاً. الدوران يضيع الاتجاه والزمن معاً، والنزول يقربك من العوائق. إذا طال الشك فانتقل إلى إجراءات الضياع (P060).",
+   "explain_en": "A steady heading keeps your calculation valid. Circling loses both heading and time, and descending brings you closer to obstacles. If the doubt lasts, move to the lost procedures (P060)."
+  },
+  {
+   "q_ar": "لماذا تضع النقطة الأولى قريباً من مطار المغادرة؟",
+   "q_en": "Why do you put the first checkpoint close to the departure airport?",
+   "choices_ar": [
+    "لأن الخريطة أدق قرب المطارات",
+    "لتكشف خطأ الاتجاه أو الريح مبكراً",
+    "لتقصر المسافة الكلية للرحلة",
+    "لأن المراقب الجوي يطلبها منك"
+   ],
+   "choices_en": [
+    "Because the chart is more accurate near airports",
+    "To catch a heading or wind error early",
+    "To shorten the total distance of the flight",
+    "Because the controller asks you for it"
+   ],
+   "answer": 1,
+   "explain_ar": "خطأ الاتجاه يبعدك أكثر كلما طرت. اكتشافه بعد دقائق قليلة يعني تصحيحاً صغيراً، والعودة إلى المطار ما زالت سهلة.",
+   "explain_en": "A heading error takes you farther off the longer you fly. Finding it after a few minutes means a small correction, and going back to the airport is still easy."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Pilotage, p. 16-12; Charting the Course, p. 16-18; Figure 16-26, p. 16-20"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المسافات {{fact:phak.log_total}} و{{fact:phak.log_leg5}} و{{fact:phak.log_leg4}}",
+   "reason": "من مثال التخطيط المطبوع في PHAK ص 16-20، الشكل 16-26؛ مجموع المراحل أعيد حسابه وهو صحيح. أسماء المطارين والمعالم مخترعة. تنتظر الأرقام تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "مقياس الخريطة القطاعية: كل بوصة {{fact:chart.inch_nm}}",
+   "reason": "من PHAK ص 16-12، ويطابق حساب المقياس 1:500,000؛ ينتظر تدقيقاً مستقلاً."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

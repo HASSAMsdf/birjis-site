@@ -1,0 +1,335 @@
+{
+ "id": "P184",
+ "track": "pilot",
+ "section": 1,
+ "module": "P19",
+ "order": 184,
+ "title_ar": "الخدع البصرية في الاقتراب",
+ "title_en": "Visual illusions on approach",
+ "acs": [
+  "I.H",
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح كيف يقدر الطيار مساره من شكل المدرج في الزجاج.",
+  "أن يتوقع أثر المدرج الأضيق أو الأعرض، والصاعد أو النازل، على إحساسه بالارتفاع.",
+  "أن يربط المطر والضباب الدخاني والضباب والأضواء بالخطأ الذي يصنعه كل منها.",
+  "أن يستعمل مؤشر الانحدار البصري ومقياس الارتفاع ليحكم على المسار بدل إحساسه.",
+  "أن يعيد المحاولة إذا لم تتفق الصورة مع الأجهزة."
+ ],
+ "objectives_en": [
+  "Explain how a pilot judges the path from the shape of the runway in the windshield.",
+  "Predict how a narrower or wider runway, or one that slopes up or down, changes the pilot's sense of height.",
+  "Link rain, haze, fog and lights with the error that each of them causes.",
+  "Use the visual glideslope indicator and the altimeter to judge the path instead of a feeling.",
+  "Go around if the picture and the instruments do not agree."
+ ],
+ "summary_ar": "عينك تقيس ارتفاعك بمقارنة المدرج الذي أمامك بمدرج تعرفه. فإذا اختلف العرض أو الميل خدعتك المقارنة، ونزلت أكثر أو أقل مما يجب. هنا تعرف كل خدعة، واتجاه الخطأ فيها، وما الذي لا ينخدع.",
+ "summary_en": "Your eye measures your height by comparing the runway ahead with a runway you know. If the width or the slope is different, the comparison fools you, and you descend more or less than you should. Here you learn each illusion, which way it leads you wrong, and what cannot be fooled.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تدربت شهوراً على مدرج واحد عريض ومستوٍ. واليوم تصل إلى مطار جديد، مدرجه ضيق ويصعد قليلاً. لم يتغير شيء في الطائرة ولا في مهارتك، ومع ذلك تشعر أنك عالٍ، فتخفض القدرة. وأنت في الحقيقة على المسار الصحيح، وقد بدأت تنزل تحته.\n\nالدرس P077 علمك أن نقطة التصويب الثابتة تعني مساراً ثابتاً. وهذا صحيح، لكنه لا يخبرك هل المسار نفسه بالزاوية المناسبة. هنا نتعلم متى تكذب الصورة.",
+   "text_en": "You trained for months on one wide, level runway. Today you arrive at a new airport whose runway is narrow and slopes up a little. Nothing has changed in the airplane or in your skill, and yet you feel high, so you reduce power. In fact you were on the correct path, and you have just started to sink below it.\n\nLesson P077 taught you that a steady aiming point means a steady path. That is true, but it does not tell you whether the path itself has the right angle. Here we learn when the picture lies."
+  },
+  {
+   "type": "text",
+   "heading": "الصورة المحفوظة في رأسك",
+   "heading_en": "The picture stored in your head",
+   "text": "المدرج مستطيل، لكنك تراه من الاقتراب شبه منحرف: طرفه البعيد أضيق من طرفه القريب. وشكله يتغير مع زاويتك. من مسار منخفض تراه قصيراً وعريضاً. ومن مسار عالٍ تراه طويلاً وضيقاً. ومع التكرار يحفظ دماغك شكل الاقتراب الصحيح على مدرجك المعتاد.\n\nهنا يأتي الفخ. الشكل يتغير أيضاً إذا كان المدرج نفسه مختلفاً. ودماغك لا يقول «هذا مدرج ضيق»، بل يقول «أنا عالٍ».",
+   "text_en": "The runway is a rectangle, but from the approach you see it as a trapezoid: its far end is narrower than its near end. Its shape changes with your angle. From a low path it looks short and wide. From a high path it looks long and narrow. With repetition your brain stores the shape of a correct approach on your usual runway.\n\nHere comes the trap. The shape also changes if the runway itself is different. And your brain does not say \"this is a narrow runway\". It says \"I am high\"."
+  },
+  {
+   "type": "text",
+   "heading": "العرض والميل",
+   "heading_en": "Width and slope",
+   "text": "خدعة عرض المدرج (Runway width illusion): المدرج الأضيق من المعتاد يبدو كأنك تراه من أعلى، فتنزل إلى مسار منخفض، وقد تلمس الأرض أو عائقاً قبل المدرج. والأعرض من المعتاد يعمل بالعكس: تشعر أنك منخفض، فتقترب عالياً، أو تبدأ التسوية عالياً ثم تهبط بقسوة.\n\nخدعة ميل المدرج (Runway slope illusion): المدرج الصاعد، أو الأرض الصاعدة قبله، يعطيك إحساساً بأنك عالٍ، فتنزل منخفضاً. والمدرج النازل يعطيك إحساساً بأنك منخفض، فتقترب عالياً.\n\nاحفظها بجملة واحدة: ضيق أو صاعد، تشعر أنك عالٍ، فتطير منخفضاً. وعريض أو نازل، بالعكس.",
+   "text_en": "The runway width illusion: a runway narrower than usual looks as if you saw it from higher up, so you go down to a low path and may touch the ground or an obstacle before the runway. A wider one works the other way: you feel low, so you approach high, or begin the round out high and then land hard.\n\nThe runway slope illusion: a runway that slopes up, or rising ground before it, makes you feel high, so you descend low. A runway that slopes down makes you feel low, so you approach high.\n\nRemember it in one sentence: narrow or uphill, you feel high, so you fly low. Wide or downhill, the opposite."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "runway_trick",
+   "caption": "المكان نفسه أمام ثلاثة مدارج. الخط المتقطع هو الشكل الذي تحفظه. الزوايا مرسومة أكبر من حقيقتها.",
+   "caption_en": "The same place in front of three runways. The dashed outline is the shape you remember. The angles are drawn larger than life.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "مدرجك المعتاد من المسار الصحيح: هذا هو الشكل الذي حفظه دماغك، وضوءان أبيضان وضوءان أحمران.",
+     "text_en": "Your usual runway from the correct path: this is the shape your brain has stored, with two white lights and two red ones."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "من المكان نفسه، مدرج أضيق: يبدو أطول وأنحف من الشكل الذي تحفظه، كأنك تراه من أعلى، فتظن أنك عالٍ.",
+     "text_en": "From the same place, a narrower runway: it looks longer and thinner than the shape you remember, as if seen from higher up, so you think you are high."
+    },
+    {
+     "at": 0.35,
+     "show": 0.5,
+     "text": "تنزل حتى يطابق الشكل ما تحفظه. لكنك الآن تحت المسار، قريب من الأشجار، والأضواء كلها حمراء.",
+     "text_en": "You descend until the shape matches the one you remember. But now you are below the path, close to the trees, and all the lights are red."
+    },
+    {
+     "at": 0.53,
+     "show": 0.72,
+     "text": "مدرج بالعرض المعتاد لكنه صاعد: يبدو أطول، فيأتي الإحساس الكاذب نفسه بأنك عالٍ.",
+     "text_en": "A runway of the usual width, but uphill: it looks longer, and the same false feeling of being high comes back."
+    },
+    {
+     "at": 0.75,
+     "show": 1,
+     "text": "هذه المرة تصدق الأضواء ومقياس الارتفاع، وتبقى على المسار. الصورة غريبة، والمسار صحيح.",
+     "text_en": "This time you trust the lights and the altimeter and stay on the path. The picture is strange, and the path is right."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "الهواء والضوء يخدعان أيضاً",
+   "title_en": "Air and light fool you too",
+   "items": [
+    "مطر على الزجاج الأمامي: يجعلك تشعر أنك أعلى، فتميل إلى اقتراب منخفض.",
+    "الضباب الدخاني (Haze): يجعل المدرج يبدو أبعد، فتميل إلى اقتراب منخفض. والهواء الصافي جداً يجعله يبدو أقرب، فتقترب عالياً.",
+    "الضباب: الدخول فيه يعطي إحساساً بأن المقدمة ترتفع، فيدفعها بعض الطيارين فجأة ويصير النزول حاداً.",
+    "أرض بلا معالم، مثل الماء أو الثلج أو الظلام: تشعر أنك عالٍ. هذه خدعة الاقتراب فوق ثقب أسود، وحركتها في الدرس P093.",
+    "أضواء مدرج ساطعة وحولها ظلام: يبدو المدرج أقرب، فتقترب عالياً. وصف مصابيح في طريق مستقيم قد يبدو مدرجاً."
+   ],
+   "items_en": [
+    "Rain on the windshield: it makes you feel higher, so you tend toward a low approach.",
+    "Haze: it makes the runway look farther away, so you tend toward a low approach. Very clear air makes it look closer, so you approach high.",
+    "Fog: entering it gives the feeling that the nose is rising, so some pilots push it down suddenly and the descent becomes steep.",
+    "Ground without features, such as water, snow or darkness: you feel high. This is the black-hole approach, and its motion is in Lesson P093.",
+    "Bright runway lights with darkness around them: the runway looks closer, so you approach high. And a row of lamps on a straight road may look like a runway."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي لا ينخدع؟",
+   "heading_en": "What cannot be fooled?",
+   "text": "مؤشر الانحدار البصري (VGSI)، مثل مؤشر مسار الاقتراب الدقيق (PAPI): ضوء على جانب المدرج مضبوط على زاوية محددة. لا يتأثر بعرض المدرج ولا بميله. أبيضان وأحمران يعني أنك على المسار. وكلما زاد الأحمر كنت أخفض (الدرس P062).\n\nومقياس الارتفاع: اطرح ارتفاع المدرج من قراءتك في كل مرحلة، وقارن بما اعتدت عليه في دائرة المطار. وانظر إليه كثيراً في كل اقتراب، ليلاً ونهاراً. وإن كان للمدرج مسار انحدار إلكتروني وأنت مدرب عليه فاستعمله أيضاً.",
+   "text_en": "The visual glideslope indicator (VGSI), such as the precision approach path indicator (PAPI): a light beside the runway set to a fixed angle. It is not affected by the runway's width or slope. Two white and two red mean you are on the path. The more red there is, the lower you are (Lesson P062).\n\nAnd the altimeter: subtract the runway elevation from your reading at each stage, and compare with what you are used to in the traffic pattern. Look at it often in every approach, by night and by day. If the runway has an electronic glideslope and you are trained on it, use that too."
+  },
+  {
+   "type": "steps",
+   "title": "في سيسنا 172S: قبل مطار جديد",
+   "title_en": "In the Cessna 172S: before a new airport",
+   "items": [
+    "في التخطيط: اقرأ عرض المدرج وميله وارتفاعه وما قبله من أرض، وهل فيه مؤشر انحدار بصري. واكتب جملة: «ضيق وصاعد، سأشعر أني عالٍ».",
+    "عند الوصول: إن أمكن فمر فوق المطار على ارتفاع مناسب وانظر إلى المدرج قبل أن تدخل الدائرة.",
+    "طر الدائرة بالأرقام التي تعرفها: السرعة على شريط السرعة، والارتفاع، ومعدل النزول. لا تغيرها لأن الصورة غريبة.",
+    "في الاقتراب النهائي انقل نظرك بين نقطة التصويب، ومؤشر الانحدار، وشريط السرعة، وشريط الارتفاع.",
+    "نظف الزجاج الأمامي قبل الرحلة. الماء والأوساخ عليه تفسد تقدير المسافة."
+   ],
+   "items_en": [
+    "In planning: read the runway's width, slope and elevation, and the ground before it, and whether it has a visual glideslope indicator. Write one sentence: \"narrow and uphill, I will feel high\".",
+    "On arrival: if possible, fly over the airport at a suitable height and look at the runway before you enter the pattern.",
+    "Fly the pattern by the numbers you know: the speed on the airspeed tape, the altitude, and the rate of descent. Do not change them because the picture is strange.",
+    "On final approach move your eyes between the aiming point, the glideslope indicator, the airspeed tape and the altitude tape.",
+    "Clean the windshield before the flight. Water and dirt on it spoil your judgment of distance."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الصورة تقول شيئاً والمؤشر يقول شيئاً آخر",
+   "title_en": "The picture says one thing and the indicator another",
+   "text": "صدق المؤشر، وصحح إليه مبكراً وأنت ما زلت بعيداً. وإن رأيت كل الأضواء حمراء فأنت منخفض جداً: زد القدرة وأوقف النزول حتى ترى أبيضين وأحمرين، ثم انزل على المسار. وإن لم تصل إلى الاقتراب المستقر (Stabilized approach)، أو بقيت تشك، فأعد المحاولة. إعادة المحاولة قرار جيد، لا اعتراف بالفشل.",
+   "text_en": "Trust the indicator, and correct to it early, while you are still far out. If you see all red, you are far too low: add power and stop the descent until you see two white and two red, then descend on the path. If you do not reach a stabilized approach, or you are still in doubt, go around. A go-around is a good decision, not an admission of failure."
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: السرعة والارتفاع في الاقتراب",
+   "label_en": "On the panel: speed and altitude on the approach",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "altitude_tape",
+    "throttle"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: الزجاج الذي ترى منه المدرج",
+   "label_en": "Show on the model: the windshield you see the runway through",
+   "parts": [
+    "windshield",
+    "pfd_screen",
+    "landing_taxi_lights"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "تعودت على مدرج ضيق، واليوم تهبط على مدرج عريض جداً. بماذا ستشعر، وأين الخطر؟",
+   "q_en": "You are used to a narrow runway, and today you land on a very wide one. What will you feel, and where is the danger?",
+   "a_ar": "ستشعر أنك منخفض. قد تقترب عالياً، وقد تبدأ التسوية وأنت ما زلت بعيداً عن السطح، فتفقد السرعة في الهواء وتهبط بقسوة. استعمل مؤشر الانحدار. وعند التسوية انظر إلى سطح المدرج أمامك بزاوية خفيفة، لا إلى ما تحتك مباشرة.",
+   "a_en": "You will feel low. You may approach high, and you may begin the round out while you are still well above the surface, lose speed in the air and land hard. Use the glideslope indicator. For the round out, look at the runway surface ahead of you at a shallow angle, not straight down."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تعد شعورك بأنك عالٍ دليلاً، فتخفض القدرة دون أن تنظر إلى المؤشر. وأن تنظر إلى المدرج وحده في آخر الاقتراب وتنسى السرعة. وأن تبحث عن مؤشر الانحدار بعد أن صرت منخفضاً. وأن تظن أن الخدع لا تكون إلا في الليل: مدرج ضيق في ظهيرة صافية يكفي.",
+   "text_en": "Taking the feeling of being high as proof, and reducing power without looking at the indicator. Looking only at the runway late in the approach and forgetting the speed. Looking for the glideslope indicator only after you have become low. Thinking that illusions exist only at night: a narrow runway on a clear noon is enough."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "عينك تقارن ولا تقيس. مدرج ضيق أو صاعد، ومطر، وضباب دخاني، وظلام: كلها تدفعك إلى الأسفل. ومدرج عريض أو نازل، وهواء صافٍ جداً، وأضواء ساطعة: تبقيك عالياً. اعرف المدرج قبل أن تصل، وصدق مؤشر الانحدار ومقياس الارتفاع، وأعد المحاولة عند الشك.",
+   "text_en": "Your eye compares, it does not measure. A narrow or uphill runway, rain, haze and darkness all push you down. A wide or downhill runway, very clear air and bright lights keep you high. Know the runway before you arrive, trust the glideslope indicator and the altimeter, and go around when in doubt."
+  }
+ ],
+ "key_terms": [
+  "runway_width_illusion",
+  "runway_slope_illusion",
+  "black_hole_approach",
+  "aiming_point",
+  "vgsi",
+  "papi",
+  "stabilized_approach",
+  "go_around",
+  "haze"
+ ],
+ "facts_used": [],
+ "parts": [
+  "windshield",
+  "pfd_screen",
+  "landing_taxi_lights"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "altitude_tape",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "مدرج أضيق مما اعتدت عليه. ما الذي تميل إليه إن لم تنتبه؟",
+   "q_en": "A runway narrower than you are used to. What do you tend to do if you are not aware?",
+   "choices_ar": [
+    "تقترب عالياً لأنك تشعر أنك منخفض",
+    "تقترب منخفضاً لأنك تشعر أنك عالٍ",
+    "لا يتغير شيء",
+    "تهبط على ممر الدرج"
+   ],
+   "choices_en": [
+    "Approach high because you feel low",
+    "Approach low because you feel high",
+    "Nothing changes",
+    "Land on the taxiway"
+   ],
+   "answer": 1,
+   "explain_ar": "الشكل الأضيق يشبه مدرجك المعتاد حين تراه من أعلى، فتنزل تحت المسار.",
+   "explain_en": "The narrower shape resembles your usual runway seen from higher up, so you sink below the path."
+  },
+  {
+   "q_ar": "مدرج نازل بعيداً عنك. ما الإحساس الكاذب؟",
+   "q_en": "A runway that slopes down away from you. What is the false feeling?",
+   "choices_ar": [
+    "أنك منخفض، فتقترب عالياً",
+    "أنك عالٍ، فتقترب منخفضاً",
+    "أن الريح خلفك",
+    "أن الطائرة تميل"
+   ],
+   "choices_en": [
+    "That you are low, so you approach high",
+    "That you are high, so you approach low",
+    "That you have a tailwind",
+    "That the airplane is banked"
+   ],
+   "answer": 0,
+   "explain_ar": "النازل عكس الصاعد. وقد يطول هبوطك حتى يضيق عليك المدرج.",
+   "explain_en": "Downhill is the opposite of uphill. Your landing may become long enough to run short of runway."
+  },
+  {
+   "q_ar": "أي مما يأتي يدلك على مسارك ولا يتأثر بعرض المدرج ولا بميله؟",
+   "q_en": "Which of these shows you your path and is not affected by the runway's width or slope?",
+   "choices_ar": [
+    "إحساسك بالمقعد",
+    "شكل المدرج في الزجاج",
+    "طول ظل الطائرة",
+    "مؤشر مسار الاقتراب الدقيق (PAPI)"
+   ],
+   "choices_en": [
+    "The feeling in your seat",
+    "The shape of the runway in the windshield",
+    "The length of the airplane's shadow",
+    "The precision approach path indicator (PAPI)"
+   ],
+   "answer": 3,
+   "explain_ar": "ضوؤه مضبوط على زاوية محددة. اقرأ ألوانه ولا تقارن المدرج بغيره.",
+   "explain_en": "Its light is set to a fixed angle. Read its colors and do not compare the runway with another one."
+  },
+  {
+   "q_ar": "في الاقتراب النهائي ترى كل أضواء PAPI حمراء، وتشعر أنك عالٍ. ماذا تفعل؟",
+   "q_en": "On final approach you see all the PAPI lights red, and you feel high. What do you do?",
+   "choices_ar": [
+    "تخفض القدرة لأنك تشعر أنك عالٍ",
+    "تغمض عينيك لحظة",
+    "تزيد القدرة وتوقف النزول حتى تعود إلى المسار، أو تعيد المحاولة",
+    "تطفئ أضواء الهبوط"
+   ],
+   "choices_en": [
+    "Reduce power because you feel high",
+    "Close your eyes for a moment",
+    "Add power and stop the descent until you are back on the path, or go around",
+    "Turn off the landing lights"
+   ],
+   "answer": 2,
+   "explain_ar": "الأحمر كله يعني منخفضاً جداً. المؤشر يقيس، وإحساسك يقارن.",
+   "explain_en": "All red means far too low. The indicator measures, and your feeling compares."
+  },
+  {
+   "q_ar": "كيف يخدعك المطر على الزجاج الأمامي؟",
+   "q_en": "How does rain on the windshield fool you?",
+   "choices_ar": [
+    "يجعلك تشعر أنك أعلى مما أنت",
+    "يجعلك تشعر أنك أسرع",
+    "يجعل المدرج أعرض",
+    "لا يؤثر في النظر"
+   ],
+   "choices_en": [
+    "It makes you feel higher than you are",
+    "It makes you feel faster",
+    "It makes the runway wider",
+    "It has no effect on sight"
+   ],
+   "answer": 0,
+   "explain_ar": "يبدو الأفق أخفض مما هو، فتشعر بارتفاع زائد وتميل إلى اقتراب منخفض.",
+   "explain_en": "The horizon appears lower than it is, so you feel extra height and tend toward a low approach."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Optical Illusions, pp. 17-10 to 17-12 (Figure 17-7)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 3, Optical Illusions, pp. 3-9 to 3-10 (Figure 3-9)"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-5b3 Illusions Leading to Landing Errors, pp. 8-1-7 to 8-1-8"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, runway perspective on final approach, pp. 9-5 to 9-6, and where to look in the round out, p. 9-7; Chapter 11, night illusions, p. 11-5 and p. 11-13"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors; Area IV, Task B, Normal Approach and Landing"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

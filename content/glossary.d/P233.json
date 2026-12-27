@@ -1,0 +1,16 @@
+[
+ {
+  "id": "supercooled_water",
+  "en": "Supercooled water",
+  "ar": "الماء فائق البرودة",
+  "status": "needs_review",
+  "note": "ماء ما زال سائلاً ودرجته تحت التجمد (AWH 20-2)."
+ },
+ {
+  "id": "mixed_ice",
+  "en": "Mixed ice",
+  "ar": "الجليد المختلط",
+  "status": "needs_review",
+  "note": "جليد شفاف وخشن معاً، يظهر طبقات عند النظر إليه من الجنب (AWH 20-3)."
+ }
+]

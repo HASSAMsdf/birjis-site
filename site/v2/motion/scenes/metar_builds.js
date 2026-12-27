@@ -1,0 +1,42 @@
+// P225: the handbook's example METAR stands above, written as it is printed; group after group lights up, and each one adds its piece to the airport below: the station, the wind, how far one sees, the storm, the cloud
+// cover, the air near saturation, and the remarks. The side panel shows how the code of the lit group is read: clock, wind rose, runway lights, the parts of the weather word, eighths of the sky, thermometers, the storm's age.
+import { cl, seg, segLin, lerp, alpha, mix, z1, tags, side, sky, cloud, land, run, rain, hills, tower, bolt, line, arrow, disc, box, poly, label, fade, compass, runEye, ground, D2R } from "../draw.js";
+const AT = [0, 0.13, 0.28, 0.42, 0.58, 0.72, 0.85, 1.01];
+const TK = "METAR KOKC 011955Z AUTO 22015G25KT 180V250 3/4SM R17L/2600FT +TSRA BR OVC010CB 18/16 A2992 RMK AO2 TSB25 TS OHD MOV E SLP132".split(" "), ON = [0, 0, 0.03, 0.06, 0.13, 0.2, 0.28, 0.34, 0.42, 0.51, 0.58, 0.72, 0.77, 0.85, 0.85, 0.87, 0.91, 0.91, 0.91, 0.91, 0.95];
+const on = (x, y, r, d) => [x + Math.sin(d * D2R) * r, y - Math.cos(d * D2R) * r];
+const face = (g, x, y, r, C, hands) => { disc(g, x, y, r, C.panel, C.muted, 2); for (let d = 0; d < 360; d += 30) line(g, [on(x, y, r * 0.84, d), on(x, y, r * 0.94, d)], C.ink, 1.4); for (const [k, d, c] of hands) line(g, [[x, y], on(x, y, r * k, d)], c, 3.4); };
+const fan = (g, x, y, r, a, b, c, e) => { const q = [[x, y]]; for (let i = 0; i <= 24; i++) q.push(on(x, y, r, lerp(a, b, i / 24))); poly(g, q, c, e, 1.4); };
+const NAMES = { "محطة آلية": "Automated station", "الريح": "Wind", "هبّات": "Gusts", "المدى البصري": "Visual range", "شديد": "Heavy", "عاصفة رعدية": "Thunderstorm", "مطر": "Rain", "غبش": "Mist", "السقف": "Ceiling", "الحرارة": "Temperature", "نقطة الندى": "Dew point", "ضغط الضبط": "Altimeter setting", "عمر العاصفة": "Age of the storm", "نحو الشرق": "To the east" }, N = Object.keys(NAMES);
+export default {
+  id: "metar_builds", kind: "diagram", dur: 32,
+  labels: NAMES,
+  facts: ["isa.sl_press_inhg"],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), n = AT.findIndex((a, i) => p < AT[i + 1]), fs = cl(W / 30, 11.5, 14.5), lh = fs * 1.62, u = (a, b) => seg(p, a, b);
+    // the printed report, broken into lines where it must be
+    let x = 9, y = lh * 0.75; const L = TK.map((t, i) => { const w = t.length * fs * 0.6; if (x + w > W - 7) { x = 9; y += lh; } x += w + fs * 0.62; return [t, ON[i], x - fs * 0.62 - w / 2, y, w]; });
+    const y0 = y + lh * 0.7, ph = H - y0, pw = W * 0.6, qw = W - pw, qx = pw + qw / 2, gy = y0 + ph * 0.8, qy = y0 + ph / 2, r = Math.min(qw * 0.4, ph * 0.33), cb = gy - ph * 0.42, cx = pw * (0.5 + 0.34 * segLin(p, 0.91, 1)), cw = pw * 0.66, fog = mix(C.bg, C.struct, 0.42);
+    // the airport, as far as the report has told it
+    sky(g, 0, y0, pw, gy - y0, C, { top: 0.15 }); hills(g, 0, gy, pw, ph * 0.42, C, { c: mix(C.bg, C.ctrl, 0.45) }); hills(g, 0, gy, pw, ph * 0.25, C, { k: 2, c: mix(C.bg, C.hyd, 0.42) }); g.fillStyle = alpha(fog, 0.94 * u(0.29, 0.34)); g.fillRect(0, y0, pw, gy - y0);
+    const puff = (cx, cy, w, c) => cloud(g, cx, cy, w, C, { c: mix(C.bg, C.ink, c) });
+    for (let i = 0; i < 6; i++) fade(g, cl(u(0.585, 0.66) * 6 - i, 0, 1), () => puff(pw * (0.02 + 0.2 * i), cb - pw * 0.075, pw * 0.42, 0.42)); fade(g, u(0.42, 0.45), () => { puff(cx, cb - ph * 0.17, cw, 0.2); puff(cx, cb - cw * 0.19, cw * 0.95, 0.34); rain(g, [cx - cw * 0.36, cb, cw * 0.74, gy - cb], p * 5200, C.ctrl, { a: 1.3, n: 40, len: 12 * z }); if ((p * 60) % 1 < 0.45) bolt(g, cx + cw * 0.12, cb, ph * 0.3, C.accent); });
+    land(g, 0, gy, pw, H - gy, C); run(g, 0, gy + ph * 0.09, pw, C, 7 * z); tower(g, pw * 0.86, gy, ph * 0.24, C); const len = pw * 0.33; side(g, pw * 0.5, gy + ph * 0.09 + 2 * z - ground(len), len, 0, C, { flip: true });
+    // the station's mast: its sock hangs until the wind group is read, and a gust lifts it; then the mist near the ground
+    const mx = pw * 0.16, mt = gy - ph * 0.2, w = u(0.13, 0.16), gust = Math.max(0, Math.sin(p * 190)) * w; line(g, [[mx, gy], [mx, mt]], C.ink, 2.4); box(g, mx - 6 * z, gy - ph * 0.09, 12 * z, 11 * z, 2, C.struct, C.ink, 1); line(g, [[mx, mt], on(mx, mt, 26 * z, lerp(172, 114 - 20 * gust, w))], C.accent, 7 * z);
+    for (const i of [5, 12, 19]) line(g, [[pw * i * 0.012, gy - i * z], [pw * (0.7 + i * 0.014), gy - i * z]], alpha(C.ink, 0.3 * u(0.51, 0.54)), 3 * z);
+    // the panel beside it, and the report above
+    g.fillStyle = C.panel; g.fillRect(pw, y0, qw, ph); g.fillStyle = C.bg; g.fillRect(0, 0, W, y0); line(g, [[pw, H], [pw, y0], [0, y0], [W, y0]], C.line);
+    for (const [t, a, tx, ty, tw] of L) { const lit = p >= a - 0.004 && a >= AT[n]; if (lit) box(g, tx - tw / 2 - 3, ty - lh * 0.43, tw + 6, lh * 0.86, 4, alpha(C.accent, 0.2), C.accent, 1.2); label(g, t, tx, ty, { s: fs, mono: true, w: 600, c: lit ? C.accent : a < AT[n] ? C.ink : alpha(C.muted, 0.6), mw: tw + 2 }); }
+    const J = (t, jx, jy, c = C.accent, o) => T(t, jx, jy, { at: "c", bg: null, mw: qw - 10, w: 700, c, ...o }), R = { raw: true, mono: true };
+    if (n === 0) { T(N[0], mx, mt, { at: "t", d: 8 * z, c: C.accent }); const v = u(0.02, 0.06); face(g, qx, qy - r * 0.25, r, C, [[0.5, 237.5 * v, C.ink], [0.78, 330 * v, C.accent]]); J("19:55 UTC", qx, qy + r * 1.05, C.accent, R); }
+    if (n === 1) { const cy = qy - r * 0.12, s = u(0.2, 0.215), d = 220 + 34 * s * (1 - u(0.235, 0.25)) * Math.sin((p - 0.2) * 260); compass(g, qx, cy, r, 0, C, { plane: false }); fade(g, s, () => fan(g, qx, cy, r * 0.98, 180, 250, alpha(C.accent, 0.28), C.accent)); arrow(g, ...on(qx, cy, r * 0.98, d), ...on(qx, cy, r * (0.36 - 0.3 * gust), d), C.sys, (3 + 3 * gust) * z, 13 * z); J(gust > 0.35 ? N[2] : N[1], qx, qy + r * 1.16, C.sys); }
+    if (n === 2) { const b = H - ph * 0.12, t = y0 + ph * 0.2, f = lerp(0.08, 0.42, u(0.34, 0.37)); g.fillStyle = fog; g.fillRect(pw, y0, qw, b - y0); runEye(g, qx, t, b, qw * 0.36, C, { far: f }); for (let i = 0; i < 11; i++) { const k = 1 / (1 + i * 0.4), v = cl((k - f) * 9 + 0.3, 0, 1); for (const e of [-0.4, 0.4]) disc(g, qx + e * qw * k, lerp(t, b, k), 4 * k * z, alpha(C.accent, v), alpha(C.accent, 0.4 * v), 5 * k * z); } J(N[3], qx, y0 + ph * 0.1); J("R17L", qx, H - ph * 0.06, C.ink, R); }
+    if (n === 3) [["+", N[4], 0.43], ["TS", N[5], 0.455], ["RA", N[6], 0.48], ["BR", N[7], 0.515]].forEach(([c, t, a], i) => fade(g, 0.25 + 0.75 * u(a, a + 0.012), () => { const h = ph / 4.3, cy = y0 + h * (0.62 + i + (i > 2 ? 0.18 : 0)); box(g, pw + 8, cy - h * 0.33, 34 * z, h * 0.66, 5, alpha(C.accent, 0.16), C.accent); label(g, c, pw + 8 + 17 * z, cy, { s: 15 * z, mono: true, w: 700, c: C.accent }); J(t, qx + 23 * z, cy, C.ink, { mw: qw - 42 * z - 14 }); }));
+    if (n === 4) { const k = 1 + Math.floor(7.99 * segLin(p, 0.59, 0.67)), cy = qy - ph * 0.12; for (let j = 0; j < 8; j++) fan(g, qx, cy, r * 0.92, j * 45, j * 45 + 45, j < k ? mix(C.panel, C.ink, 0.55) : mix(C.bg, C.ctrl, 0.35), C.bg); ["FEW", "SCT", "BKN", "OVC"].forEach((t, j) => J(t, pw + qw * (0.14 + 0.24 * j), cy + r * 1.3, j === (k > 2) + (k > 4) + (k > 7) ? C.accent : C.muted, { ...R, s: 11.5 * z }));
+      line(g, [[0, cb + 2], [pw, cb + 2]], C.accent, 2, { dash: [6, 5] }); arrow(g, pw * 0.36, gy, pw * 0.36, cb + 4, C.accent, 2.6); T(N[8], pw * 0.36, (cb + gy) / 2, { at: "r", d: 7, c: C.accent, w: 700 }); }
+    if (n === 5) { const by = y0 + ph * 0.56, v = u(0.725, 0.75) * ph; [[-0.24, 0.26, N[9], C.accent, "18"], [0.24, 0.23, N[10], C.ctrl, "16"]].forEach(([dx, h, t, c, s]) => { const tx = qx + dx * qw; line(g, [[tx, by], [tx, by - ph * 0.4]], C.bg, 9 * z); line(g, [[tx, by], [tx, by - h * v]], c, 5 * z); disc(g, tx, by, 9 * z, c); J(t, tx, by + 17 * z, c, { s: 11.5 * z, mw: qw * 0.47 }); J(s, tx - 15 * z, by - h * ph, c, R); });
+      fade(g, u(0.77, 0.785), () => { box(g, pw + qw * 0.08, y0 + ph * 0.72, qw * 0.84, ph * 0.12, 5, C.bg, C.accent, 1.8); J(env.fact("isa.sl_press_inhg"), qx, y0 + ph * 0.78, C.accent, { raw: true, mw: qw * 0.8 }); J(N[11], qx, y0 + ph * 0.9, C.ink); }); }
+    if (n === 6) { const cy = qy - r * 0.2, m = lerp(150, 330, u(0.87, 0.91)); face(g, qx, cy, r, C, []); fan(g, qx, cy, r * 0.8, 150, m, alpha(C.accent, 0.4)); line(g, [[qx, cy], on(qx, cy, r * 0.8, m)], C.accent, 3.4); J(N[12], qx, cy + r * 1.3);
+      if (p > 0.925) { const ay = cb - ph * 0.17; arrow(g, pw * 0.3, ay, pw * 0.72, ay, C.accent, 4 * z, 12 * z); T(N[13], pw * 0.5, ay, { at: "b", d: 7, c: C.accent }); } }
+  },
+};

@@ -1,0 +1,358 @@
+{
+ "id": "P185",
+ "track": "pilot",
+ "section": 1,
+ "module": "P19",
+ "order": 185,
+ "title_ar": "الرؤية الليلية: العصي والمخاريط",
+ "title_en": "Night vision: rods and cones",
+ "acs": [
+  "I.H",
+  "XI.A"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يفرق بين عمل المخاريط وعمل العصي في الشبكية.",
+  "أن يشرح لماذا يختفي ضوء خافت حين ينظر إليه مباشرة، ويستعمل النظر الجانبي.",
+  "أن يمسح السماء ليلاً بوقفات قصيرة متداخلة بدل التحديق.",
+  "أن يحمي تكيف عينيه مع الظلام قبل الرحلة وأثناءها.",
+  "أن يضبط أضواء القمرة بحيث يقرأ الأجهزة ويرى الخارج."
+ ],
+ "objectives_en": [
+  "Tell the work of the cones from the work of the rods in the retina.",
+  "Explain why a dim light disappears when you look straight at it, and use off-center viewing.",
+  "Scan the sky at night with short overlapping stops instead of staring.",
+  "Protect the eyes' dark adaptation before the flight and during it.",
+  "Set the cockpit lights so that you can read the instruments and see outside."
+ ],
+ "summary_ar": "في عينك جهازان للرؤية: المخاريط للنهار واللون والتفاصيل، والعصي لليل والحركة. ومركز نظرك ليس فيه عصي، فيصير أعمى في الظلام. هنا تتعلم كيف تنظر بجانب الشيء لتراه، وكيف تحمي عينيك من ضوء واحد يفسد كل شيء.",
+ "summary_en": "Your eye has two systems for seeing: cones for day, color and detail, and rods for night and movement. The center of your gaze has no rods, so in the dark it goes blind. Here you learn how to look beside a thing in order to see it, and how to protect your eyes from the single light that spoils everything.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ليلة صافية. لمحت بطرف عينك ضوءاً خافتاً، فأدرت نظرك إليه، فاختفى. نظرت بعيداً فعاد. لا شيء في الطائرة ولا في عينك تعطل. هذه طريقة عمل العين في الظلام.\n\nالدرس P093 أعطاك قواعد الطيران الليلي. وهنا نعرف السبب وراء تلك القواعد، لأن من يعرف السبب لا ينسى أن ينظر بجانب الشيء.",
+   "text_en": "A clear night. Out of the corner of your eye you caught a dim light, so you turned your gaze to it, and it disappeared. You looked away and it came back. Nothing has failed in the airplane or in your eye. This is how the eye works in the dark.\n\nLesson P093 gave you the rules of night flying. Here we learn the reason behind those rules, because a pilot who knows the reason does not forget to look beside the thing."
+  },
+  {
+   "type": "text",
+   "heading": "شبكية واحدة وجهازان",
+   "heading_en": "One retina, two systems",
+   "text": "يدخل الضوء من الحدقة، وتجمعه العدسة على الشبكية (Retina)، وهي طبقة من الخلايا الحساسة للضوء في مؤخرة العين. وفيها نوعان.\n\nالمخاريط (Cones): ترى اللون والتفاصيل الدقيقة، وتحتاج إلى ضوء قوي. وهي مجتمعة في وسط الشبكية، وخاصة في حفرة صغيرة اسمها النقرة المركزية (Fovea). حين تنظر إلى شيء مباشرة تقع صورته هناك.\n\nالعصي (Rods): ترى في الضوء الخافت وتلتقط الحركة، لكنها لا ترى اللون ولا التفاصيل. وهي منتشرة حول الوسط، ومنها تأتي الرؤية المحيطية (Peripheral vision)، ولا يوجد منها شيء تقريباً في النقرة المركزية. وبعد أن تتكيف مع الظلام تصير أكثر حساسية من المخاريط بآلاف المرات.",
+   "text_en": "Light enters through the pupil, and the lens gathers it on the retina, a layer of light-sensitive cells at the back of the eye. There are two kinds of them.\n\nThe cones: they see color and fine detail, and they need strong light. They are gathered in the middle of the retina, especially in a small pit called the fovea. When you look straight at something, its image falls there.\n\nThe rods: they see in dim light and pick up movement, but they do not see color or detail. They are spread around the middle and give you your peripheral vision, and there are almost none of them in the fovea. After they have adapted to the dark they become thousands of times more sensitive than the cones."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يختفي الضوء حين تنظر إليه؟",
+   "heading_en": "Why does the light disappear when you look at it?",
+   "text": "في الظلام تصمت المخاريط. فيصير وسط نظرك بلا خلايا تعمل، وهذه هي النقطة العمياء الليلية (Night blind spot). إذا نظرت إلى الضوء الخافت مباشرة وقعت صورته في هذا الفراغ، فلا تراه. وإذا نظرت بجانبه، نحو {{fact:vision.off_center_deg}}، وقعت صورته على العصي، فتراه رمادياً وبلا تفاصيل. لكنك تراه.\n\nولا تثبت نظرك طويلاً حتى بهذه الطريقة. بعد نحو {{fact:vision.stop_max}} تتوقف العصي في ذلك المكان عن إرسال إشارة جديدة، فتبهت الصورة. انقل نظرك إلى الجانب الآخر من الشيء، فتقع الصورة على عصي مرتاحة وتعود.",
+   "text_en": "In the dark the cones fall silent. The middle of your gaze is then left without any working cells, and this is the night blind spot. If you look straight at the dim light, its image falls in this gap, and you do not see it. If you look beside it, by about {{fact:vision.off_center_deg}}, its image falls on rods, and you see it gray and without detail. But you do see it.\n\nDo not hold your gaze for long even this way. After about {{fact:vision.stop_max}} the rods in that place stop sending a new signal, and the image fades. Move your gaze to the other side of the thing, so the image falls on rested rods and comes back."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "retina_gap",
+   "caption": "ما تراه، والعين التي تراه من فوق. تابع أين يقع الضوء على الشبكية. دوران العين مرسوم أكبر من حقيقته.",
+   "caption_en": "What you see, and the eye that sees it, from above. Follow where the light falls on the retina. The turn of the eye is drawn larger than life.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "في النهار تنظر إلى الطائرة مباشرة. صورتها تقع على المخاريط في وسط الشبكية، فترى لونها وتفاصيلها.",
+     "text_en": "By day you look straight at the airplane. Its image falls on the cones in the middle of the retina, so you see its color and detail."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "حل الظلام وصمتت المخاريط. الضوء ما زال يصل إلى المكان نفسه، لكن لا خلايا تعمل هناك، فاختفت الطائرة.",
+     "text_en": "Darkness has come and the cones are silent. The light still reaches the same place, but no cells are working there, so the airplane has disappeared."
+    },
+    {
+     "at": 0.36,
+     "show": 0.52,
+     "text": "أدرت عينك قليلاً. الضوء يقع الآن على العصي، فتظهر الطائرة رمادية بلا تفاصيل.",
+     "text_en": "You turned your eye a little. The light now falls on rods, and the airplane appears, gray and without detail."
+    },
+    {
+     "at": 0.55,
+     "show": 0.73,
+     "text": "أطلت التحديق فبهتت الصورة. تنظر إلى الجانب الآخر، فيقع الضوء على عصي مرتاحة وتعود الطائرة.",
+     "text_en": "You held your gaze too long and the image faded. You look to the other side, the light falls on rested rods, and the airplane comes back."
+    },
+    {
+     "at": 0.765,
+     "show": 0.88,
+     "text": "ضوء ساطع واحد يعطل العصي كلها. يعود الظلام ولا ترى شيئاً، ويبدأ التكيف من جديد ببطء.",
+     "text_en": "A single bright light puts all the rods out of action. The dark returns, you see nothing, and adaptation starts again slowly."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث درجات من الضوء",
+   "heading_en": "Three levels of light",
+   "text": "في النهار تعمل المخاريط، ونظرك مركزي وحاد. وفي الليل المظلم تعمل العصي وحدها، فتفقد اللون ومعظم التفاصيل، ولا ترى إلا الأجسام الكبيرة نسبياً.\n\nوبينهما فترة الغسق والفجر وضوء البدر، حين يعمل النوعان معاً وكل منهما ضعيف. كتاب FAA يعد هذه الفترة أخطر الثلاث على الرؤية. السماء ما زالت مضيئة فتظن أنك ترى جيداً، والأرض تحتك أظلمت، وطائرة بلا أضواء قد لا تظهر. لذلك شغّل أضواءك قبل أن تشعر أنك تحتاجها، وابدأ النظر الجانبي مبكراً.\n\nولا تخلط بين هذه النقطة العمياء ونقطة أخرى موجودة ليلاً ونهاراً: مكان خروج العصب البصري من العين، وليس فيه أي خلايا. العين الأخرى تغطيه عادة، إلا إذا حجبها عمود النافذة. فحرك رأسك قليلاً وأنت تبحث.",
+   "text_en": "By day the cones work, and your sight is central and sharp. On a dark night only the rods work, so you lose color and most detail, and you see only fairly large objects.\n\nBetween the two are dusk, dawn and full moonlight, when both kinds work together and each of them is weak. The FAA handbook considers this the most dangerous period of the three for viewing. The sky is still bright, so you think you see well, while the ground below you has gone dark, and an airplane without lights may not show. So turn on your lights before you feel you need them, and start off-center viewing early.\n\nDo not confuse this blind spot with another one that is there day and night: the place where the optic nerve leaves the eye, which has no cells at all. The other eye normally covers it, unless a window post is in its way. So move your head a little as you search."
+  },
+  {
+   "type": "steps",
+   "title": "المسح البصري (Scanning) ليلاً",
+   "title_en": "Scanning the sky at night",
+   "items": [
+    "ابدأ من أبعد ما يمكن أن تراه، ثم انزل نحو الطائرة، من جانب إلى جانب.",
+    "توقف وقفات قصيرة، ولا تزد الوقفة على {{fact:vision.stop_max}}.",
+    "اجعل كل وقفة تتداخل مع التي قبلها، حتى لا تترك فراغاً بينهما.",
+    "إذا لمحت شيئاً فلا تنظر إليه مباشرة. انظر فوقه، ثم إلى يمينه، ثم إلى يساره.",
+    "عد إلى مؤشر الموقف بين كل مسح وآخر. الأفق قد لا يكون هناك أصلاً."
+   ],
+   "items_en": [
+    "Start from the farthest place you can see, then come down toward the airplane, from side to side.",
+    "Make short stops, and let no stop last longer than {{fact:vision.stop_max}}.",
+    "Let each stop overlap the one before it, so that you leave no gap between them.",
+    "If you catch something, do not look straight at it. Look above it, then to its right, then to its left.",
+    "Return to the attitude indicator between one scan and the next. The horizon may not be there at all."
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "احم تكيف العين مع الظلام (Dark adaptation)",
+   "title_en": "Protect your dark adaptation",
+   "items": [
+    "في النهار الذي يسبق الرحلة الليلية: البس نظارة شمسية محايدة اللون في الشمس القوية. الشمس الطويلة تؤخر التكيف.",
+    "أعط عينيك نحو {{fact:vision.dark_adaptation_min}} في ضوء خافت. المخاريط تتكيف بسرعة، والعصي هي البطيئة.",
+    "ضوء ساطع واحد لثوانٍ قليلة يفسد ما بنيته. لا توجه مصباحك إلى وجه أحد، وأغمض عيناً واحدة إن لم تستطع تجنب الضوء.",
+    "أضواء منع التصادم الومّاضة لا تفسد التكيف، لأن ومضتها قصيرة جداً.",
+    "نقص الأكسجين (Hypoxia) يضعف حساسية العصي كثيراً. فالارتفاع والتدخين وأول أكسيد الكربون والتعب تضعف نظرك ليلاً قبل أن تشعر بأي شيء آخر (الدرس P180)."
+   ],
+   "items_en": [
+    "On the day before a night flight: wear neutral-tinted sunglasses in strong sunlight. Long exposure to the sun delays adaptation.",
+    "Give your eyes about {{fact:vision.dark_adaptation_min}} in dim light. The cones adapt quickly, and the rods are the slow ones.",
+    "One bright light for a few seconds spoils what you have built. Do not point your flashlight at anyone's face, and close one eye if you cannot avoid the light.",
+    "The flashing anticollision lights do not spoil the adaptation, because each flash is very short.",
+    "Hypoxia greatly weakens the sensitivity of the rods. So altitude, smoking, carbon monoxide and fatigue weaken your sight at night before you feel anything else (Lesson P180)."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في قمرة سيسنا 172S",
+   "heading_en": "In the cockpit of the Cessna 172S",
+   "text": "شاشتان كبيرتان أمامك، وضوؤهما قد يفسد تكيف عينيك. ما دام مقبض AVIONICS في لوحة التعتيم على OFF تضبط الشاشتان إضاءتهما وحدهما، وهذا للنهار. أما ليلاً فأدره من OFF حتى تأخذ أنت التحكم، ثم اخفض الإضاءة كلما تكيفت عيناك، حتى تقرأ بلا جهد ولا ترى وهجاً على الزجاج.\n\nولقراءة الخريطة استعمل ضوء الخريطة أسفل عجلة الطيار بشدة منخفضة. وهو لا يعمل إلا ومفتاح NAV على ON. الضوء الأحمر يحفظ التكيف أكثر، لكنه يغير ألوان الخريطة، فيختفي بعض رموزها. لذلك يكون الأبيض الخافت أفضل للقراءة. واجعل ضوء السقف مطفأً في الجو، ونظف الزجاج قبل الرحلة.",
+   "text_en": "Two large displays are in front of you, and their light can spoil your adaptation. As long as the AVIONICS knob on the dimming panel is at OFF, the displays set their own brightness, and that is for the day. At night turn it out of OFF so that you take control, then lower the light as your eyes adapt, until you can read without effort and see no glare on the windshield.\n\nTo read a chart, use the map light under the pilot's control wheel, at low brightness. It works only with the NAV switch ON. Red light preserves the adaptation better, but it changes the colors of the chart, so some of its symbols disappear. That is why dim white is better for reading. Keep the dome light off in the air, and clean the windshield before the flight."
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: لوحة التعتيم وضوء الخريطة ومفاتيح الأضواء",
+   "label_en": "On the panel: the dimming panel, the map light and the light switches",
+   "panel": "nxi",
+   "hotspots": [
+    "dimming_panel",
+    "chart_light_dimmer",
+    "electrical_switches"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: أضواء القمرة وحاجب الوهج",
+   "label_en": "Show on the model: the cockpit lights and the glareshield",
+   "parts": [
+    "dimmer_knobs",
+    "map_light",
+    "dome_light",
+    "glareshield"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "جرب الليلة: في غرفة شبه مظلمة انظر مباشرة إلى نجم خافت من النافذة، ثم انظر بجانبه. ماذا يحدث، ولماذا؟",
+   "q_en": "Try it tonight: in an almost dark room look straight at a faint star through the window, then look beside it. What happens, and why?",
+   "a_ar": "حين تنظر إليه مباشرة يبهت أو يختفي، لأن صورته تقع على مخاريط لا تعمل في الظلام. وحين تنظر بجانبه تقع الصورة على العصي فيظهر.",
+   "a_en": "When you look straight at it, it fades or disappears, because its image falls on cones that do not work in the dark. When you look beside it, the image falls on rods and it appears."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "إذا لم تعد ترى جيداً",
+   "title_en": "If you no longer see well",
+   "text": "إن بهرك ضوء قوي فثبت الطائرة بالأجهزة أولاً، وارفع إضاءة القمرة مؤقتاً حتى تقرأها، وأخّر الهبوط إن استطعت حتى يعود نظرك. وإن لاحظت أن نظرك يضعف على ارتفاع فانزل إلى ارتفاع آمن، ولا تتوقع أن يعود النظر فوراً، فقد يتأخر كثيراً. ومن يجد صعوبة دائمة في الرؤية ليلاً يراجع الطبيب الفاحص الجوي.",
+   "text_en": "If a strong light has dazzled you, first hold the airplane steady by the instruments, turn the cockpit lighting up for a while so you can read them, and delay the landing if you can until your sight comes back. If you notice your sight weakening at altitude, descend to a safe altitude, and do not expect your sight to return at once: it may take a long time. Anyone who always has difficulty seeing at night should see an aviation medical examiner."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تحدق في الضوء الخافت لتراه أفضل. وأن تترك الشاشات على إضاءة النهار. وأن تخرج من مكتب مضاء إلى الطائرة وتقلع فوراً. وأن تظن أن الغسق سهل لأن السماء مضيئة. وأن تقرأ خريطة ملونة تحت ضوء أحمر، فلا تميز الأرجواني من الأصفر.",
+   "text_en": "Staring at a dim light to see it better. Leaving the displays at daytime brightness. Walking out of a lit office to the airplane and taking off at once. Thinking dusk is easy because the sky is bright. Reading a colored chart under red light, and so failing to tell magenta from yellow."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المخاريط في وسط العين للنهار، والعصي حولها لليل. في الظلام انظر بجانب الشيء لا إليه، وتوقف وقفات قصيرة، وامنح عينيك وقتاً حتى تتكيفا، وأبعد الضوء الساطع. وخفض ضوء القمرة، ولا تنس الأكسجين.",
+   "text_en": "The cones in the middle of the eye are for the day, and the rods around them are for the night. In the dark look beside a thing, not at it, make short stops, give your eyes time to adapt, and keep bright light away. Turn the cockpit lights down, and do not forget oxygen."
+  }
+ ],
+ "key_terms": [
+  "rod_cells",
+  "cone_cells",
+  "retina",
+  "fovea",
+  "night_blind_spot",
+  "dark_adaptation",
+  "peripheral_vision",
+  "scanning",
+  "hypoxia",
+  "aviation_medical_examiner"
+ ],
+ "facts_used": [
+  "vision.off_center_deg",
+  "vision.stop_max",
+  "vision.dark_adaptation_min"
+ ],
+ "parts": [
+  "dimmer_knobs",
+  "map_light",
+  "dome_light",
+  "glareshield"
+ ],
+ "cockpit": [
+  "dimming_panel",
+  "chart_light_dimmer",
+  "electrical_switches"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ضوء خافت يختفي كلما نظرت إليه. ما السبب؟",
+   "q_en": "A dim light disappears whenever you look at it. Why?",
+   "choices_ar": [
+    "الضوء ينطفئ ويشتعل",
+    "صورته تقع على وسط الشبكية، وليس فيه عصي",
+    "الزجاج الأمامي متسخ",
+    "الطائرة تهتز"
+   ],
+   "choices_en": [
+    "The light goes off and on",
+    "Its image falls on the middle of the retina, which has no rods",
+    "The windshield is dirty",
+    "The airplane is vibrating"
+   ],
+   "answer": 1,
+   "explain_ar": "في الظلام تصمت المخاريط، ووسط الشبكية كله مخاريط تقريباً. انظر بجانب الضوء.",
+   "explain_en": "In the dark the cones fall silent, and the middle of the retina is almost all cones. Look beside the light."
+  },
+  {
+   "q_ar": "أي الخلايا ترى اللون؟",
+   "q_en": "Which cells see color?",
+   "choices_ar": [
+    "العصي",
+    "العصب البصري",
+    "المخاريط",
+    "العدسة"
+   ],
+   "choices_en": [
+    "The rods",
+    "The optic nerve",
+    "The cones",
+    "The lens"
+   ],
+   "answer": 2,
+   "explain_ar": "المخاريط للون والتفاصيل، والعصي للضوء الخافت والحركة.",
+   "explain_en": "Cones are for color and detail, rods are for dim light and movement."
+  },
+  {
+   "q_ar": "تتابع طائرة بعيدة ليلاً بالنظر الجانبي، فبهتت صورتها بعد لحظات. ماذا تفعل؟",
+   "q_en": "You are following a distant airplane at night with off-center viewing, and its image fades after a moment. What do you do?",
+   "choices_ar": [
+    "تنظر إليها مباشرة",
+    "ترفع إضاءة الشاشات",
+    "تفترض أنها ابتعدت",
+    "تنقل نظرك إلى الجانب الآخر منها"
+   ],
+   "choices_en": [
+    "Look straight at it",
+    "Turn up the displays",
+    "Assume it has gone away",
+    "Move your gaze to the other side of it"
+   ],
+   "answer": 3,
+   "explain_ar": "العصي في ذلك المكان توقفت عن إرسال إشارة جديدة. الصورة تعود حين تقع على عصي أخرى.",
+   "explain_en": "The rods in that place have stopped sending a new signal. The image comes back when it falls on other rods."
+  },
+  {
+   "q_ar": "أي الأوقات يعده كتاب FAA الأخطر على الرؤية؟",
+   "q_en": "Which time does the FAA handbook consider the most dangerous for viewing?",
+   "choices_ar": [
+    "الغسق والفجر وضوء البدر",
+    "منتصف النهار",
+    "ليلة بلا قمر",
+    "الصباح بعد الشروق بساعات"
+   ],
+   "choices_en": [
+    "Dusk, dawn and full moonlight",
+    "The middle of the day",
+    "A moonless night",
+    "The morning, hours after sunrise"
+   ],
+   "answer": 0,
+   "explain_ar": "المخاريط تضعف والعصي لم تأخذ دورها كاملاً، وأنت تظن أنك ترى جيداً.",
+   "explain_en": "The cones are weakening and the rods have not fully taken over, while you think you see well."
+  },
+  {
+   "q_ar": "قبل رحلة ليلية بنصف ساعة، أي تصرف يحمي تكيف عينيك؟",
+   "q_en": "Half an hour before a night flight, which action protects your dark adaptation?",
+   "choices_ar": [
+    "تنظر إلى مصباح الهبوط لتتأكد أنه يعمل",
+    "تبقى في غرفة شديدة الإضاءة حتى الإقلاع",
+    "تبقى في ضوء خافت وتخفض إضاءة الشاشات",
+    "تلبس نظارة شمسية داكنة في الجو ليلاً"
+   ],
+   "choices_en": [
+    "Look into the landing light to make sure it works",
+    "Stay in a very bright room until takeoff",
+    "Stay in dim light and turn the displays down",
+    "Wear dark sunglasses in the air at night"
+   ],
+   "answer": 2,
+   "explain_ar": "العصي تحتاج وقتاً طويلاً في الظلام، وضوء ساطع واحد يعيدها إلى البداية.",
+   "explain_en": "The rods need a long time in the dark, and a single bright light sends them back to the start."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Vision in Flight, pp. 17-19 to 17-25 (Figures 17-12 to 17-19)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, Night Vision, pp. 11-1 to 11-4 (Figures 11-1 to 11-3)"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-6 Vision in Flight, pp. 8-1-8 to 8-1-9; 8-1-2a2, p. 8-1-4"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 3, Eyes; Vision Under Dim and Bright Illumination, pp. 3-2 to 3-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Interior Lighting, pp. 7-55 to 7-56"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors; Area XI, Night Operations"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لا تزيد وقفة العين في المسح الليلي على {{fact:vision.stop_max}} تقريباً، وبعدها تبهت الصورة.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

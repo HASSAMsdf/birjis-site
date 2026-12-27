@@ -1,0 +1,333 @@
+{
+ "id": "P165",
+ "track": "pilot",
+ "section": 1,
+ "module": "P17",
+ "order": 165,
+ "title_ar": "النقاط الساخنة على مخطط المطار",
+ "title_en": "Hot spots on an airport diagram",
+ "acs": [
+  "II.D"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يقرأ مخطط المطار ويميز عليه المدارج والممرات والساحة.",
+  "أن يجد علامات HS ويعرف ماذا تقول وماذا لا تقول.",
+  "أن يفسر لماذا يخدع تقاطع المدارج وتقارب بداياتها الطيار.",
+  "أن يجهز لكل نقطة ساخنة على طريقه خطة من جملة واحدة قبل أن يتحرك."
+ ],
+ "objectives_en": [
+  "To read an airport diagram and tell runways, taxiways and the apron apart on it.",
+  "To find the HS marks and know what they say and what they do not say.",
+  "To explain why crossing runways and runway ends that lie close together mislead a pilot.",
+  "To prepare a one-sentence plan for each hot spot on the route before moving."
+ ],
+ "summary_ar": "بعض الأماكن على أرض المطار يخطئ فيها الطيارون أكثر من غيرها، فتُرسم حولها دائرة على المخطط ويُكتب بجانبها HS. تعلّم كيف تجدها، ولماذا هي خادعة، وكيف تستعد لها قبل أن تتحرك.",
+ "summary_en": "At some places on an airport pilots make more mistakes than elsewhere, so a circle is drawn around them on the diagram with HS beside it. Learn how to find them, why they mislead, and how to prepare for them before you move.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تطلب المراقبة منك أن تدرج إلى المدرج، والطريق يبدو سهلاً. ثم تصل إلى مكان تلتقي فيه ثلاثة طرق، وفيه لوحتان حمراوان، وأنت تفكر في قائمة الفحص. هنا يحدث الخطأ، ويحدث للطيارين واحداً بعد آخر في المكان نفسه.\n\nلهذا يضع رسامو المخطط علامة عند هذه الأماكن. إذا عرفتها وأنت واقف في الساحة، وصلت إليها بطيئاً ومنتبهاً، لا متفاجئاً.",
+   "text_en": "The controller clears you to taxi to the runway, and the way looks easy. Then you reach a place where three ways meet, with two red signs, while you are thinking about the checklist. This is where the mistake happens, and it happens to one pilot after another at the same place.\n\nThat is why the makers of the diagram put a mark at such places. If you know them while you still stand on the apron, you reach them slow and alert, not surprised."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا ترى على المخطط؟",
+   "heading_en": "What do you see on the diagram?",
+   "text": "مخطط المطار (Airport diagram) صورة للأرض من فوق، والشمال في أعلاها عادة. المدارج خطوط عريضة سوداء وعند كل طرف رقمه. والممرات أفتح لوناً، ومع كل ممر حرفه. وترى الساحة والمباني والبرج، وأماكن قد تنتظر فيها.\n\nفي الولايات المتحدة تجد مخططات بعض المطارات ذات الأبراج في دليل المطارات (Chart Supplement). وفي بلدك تجدها في نشرة معلومات الطيران. استعمل النسخة السارية دائماً، واقرأ النوتام معها: قد يكون الممر الذي على المخطط مغلقاً اليوم.",
+   "text_en": "The airport diagram is a picture of the ground from above, normally with north at the top. Runways are wide black lines with their number at each end. Taxiways are lighter, each with its letter. You also see the apron, the buildings, the tower, and places where you may have to wait.\n\nIn the United States the diagrams of selected towered airports are in the Chart Supplement. In your country they are in the aeronautical information publication. Always use the edition in force, and read the NOTAMs with it: a taxiway on the diagram may be closed today."
+  },
+  {
+   "type": "text",
+   "heading": "HS: النقطة الساخنة",
+   "heading_en": "HS: the hot spot",
+   "text": "النقطة الساخنة (Hot spot) موضع على أرض المطار يسهل فيه الالتباس أو دخول مدرج بالخطأ. تراها على المخطط دائرة أو شكلاً يحيط بالموضع، وبجانبه HS ورقم: HS 1 ثم HS 2. ومع كل رقم سطر قصير يشرح المشكلة، فاقرأه ولا تكتف بالدائرة.\n\nالعلامة ليست منعاً ولا أمراً بالتوقف. لا تعطيك تصريحاً ولا تسحبه. تقول شيئاً واحداً: هنا أخطأ غيرك، فانظر مرتين.",
+   "text_en": "A hot spot is a place on the airport surface where it is easy to be confused or to enter a runway by mistake. On the diagram you see it as a circle or a shape around the place, with HS and a number beside it: HS 1, then HS 2. With each number goes a short line that explains the problem, so read it and do not stop at the circle.\n\nThe mark is neither a prohibition nor an order to stop. It gives you no clearance and takes none away. It says one thing: others went wrong here, so look twice."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يخدعك هذا المكان؟",
+   "heading_en": "Why does this place mislead you?",
+   "text": "الأسباب قليلة ومتكررة. الأول تقاطع يجمع ممراً ومدرجين: يعرض PHAK مثالاً حقيقياً: تقف أمام لوحة حمراء عليها اسما مدرجين وأسهم، والمدرجان يتقاطعان أمامك. والثاني بدايتا مدرجين متقاربتان: الممر الواحد يوصلك إلى الاثنتين، فتصطف على الأقرب وهو ليس لك. والثالث مدرج يُستعمل ممراً أثناء أعمال البناء، فتنسى أنه مدرج.\n\nويزيد عليها سبب داخل رأسك: التوقع. أخذت هذا الطريق عشر مرات، فتسمع التعليمات التي تنتظرها، لا التي قيلت.",
+   "text_en": "The reasons are few and keep returning. The first is a junction of one taxiway with two runways: PHAK shows a real example: you stand before a red sign with the names of two runways and arrows, and the two runways cross ahead of you. The second is two runway ends close together: one taxiway leads to both, so you line up on the nearer one, which is not yours. The third is a runway used as a taxiway during construction work, so you forget that it is a runway.\n\nOne more reason sits in your own head: expectation. You have taken this way ten times, so you hear the instructions you are waiting for, not the ones that were given."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "مطار متخيل",
+   "title_en": "An invented airport",
+   "text": "المطار في الرسم التالي ليس مطاراً حقيقياً، ولا يصلح للملاحة. رسمناه ليجمع خدعتين: ممر يوصل إلى المدرج إن تابعت مستقيماً، وبدايتا مدرجين متقاربتان.",
+   "text_en": "The airport in the next picture is not a real one and is not for navigation. We drew it to bring two traps together: a taxiway that leads onto the runway if you go straight on, and two runway ends close together."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "hot_spot_route",
+   "caption": "من الساحة إلى المدرج 9: خدعتان على الطريق",
+   "caption_en": "From the apron to Runway 9: two traps on the way",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "مطار متخيل من فوق: المدارج خطوط عريضة بأرقامها، والممرات خطوط رفيعة بحروفها. أنت في الساحة.",
+     "text_en": "An invented airport from above: the runways are wide lines with their numbers, the taxiways thin lines with their letters. You are on the apron."
+    },
+    {
+     "at": 0.1,
+     "show": 0.2,
+     "text": "قبل أن تتحرك تبحث عن العلامات: HS 1 حيث يلتقي الممران، وHS 2 عند بدايتي المدرجين.",
+     "text_en": "Before you move you look for the marks: HS 1 where the two taxiways meet, and HS 2 at the two runway ends."
+    },
+    {
+     "at": 0.22,
+     "show": 0.36,
+     "text": "ترسم طريقك إلى المدرج 9: من B إلى A، ثم تعبر المدرج 14.",
+     "text_en": "You trace your route to Runway 9: from B to A, then across Runway 14."
+    },
+    {
+     "at": 0.39,
+     "show": 0.51,
+     "text": "عند HS 1 تبطئ. لو تابعت مستقيماً لدخلت المدرج أمام طائرة تهبط.",
+     "text_en": "At HS 1 you slow down. If you went straight on, you would enter the runway in front of a landing aircraft."
+    },
+    {
+     "at": 0.53,
+     "show": 0.7,
+     "text": "تنعطف يساراً إلى A، وتقف قبل خط المدرج 14 حتى يأتيك تصريح بعبوره.",
+     "text_en": "You turn left onto A, and you stop before the line of Runway 14 until you are cleared to cross it."
+    },
+    {
+     "at": 0.73,
+     "show": 0.84,
+     "text": "عند HS 2 المدرج 14 هو الأقرب إليك، لكنه ليس مدرجك. تعبره ولا تنعطف عليه.",
+     "text_en": "At HS 2 Runway 14 is the nearest to you, but it is not yours. You cross it and do not turn onto it."
+    },
+    {
+     "at": 0.87,
+     "show": 0.98,
+     "text": "جاءك التصريح واصطففت. أعلى الدائرة عند E، أي 9، والرقم على الأرض 9: هذا هو المدرج الصحيح.",
+     "text_en": "You were cleared, and you have lined up. The top of the rose is at E, that is 9, and the number on the ground is 9: this is the right runway."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تحرر الفرامل",
+   "title_en": "Before you release the brakes",
+   "items": [
+    "ارسم طريقك على المخطط بالقلم، من مكانك إلى خط الانتظار، أي علامة موقع الانتظار عند المدرج (Runway holding position marking).",
+    "ضع إشارة عند كل HS يمر به الطريق أو يقترب منه.",
+    "قل لكل واحدة جملة: «عند HS 1 أنعطف يساراً، ولا أتابع مستقيماً».",
+    "اضبط علامة الاتجاه (Heading bug) على اتجاه المدرج المخصص لك.",
+    "أنهِ القوائم الآن، أو أجّلها حتى تقف من جديد."
+   ],
+   "items_en": [
+    "Trace your route on the diagram with a pencil, from where you stand to the holding line, that is, the runway holding position marking.",
+    "Mark each HS that the route passes or comes near.",
+    "Say one sentence for each: “At HS 1 I turn left, I do not go straight on.”",
+    "Set the heading bug to the direction of your assigned runway.",
+    "Finish the checklists now, or leave them until you stop again."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض علامة الاتجاه، واتجاهك على مؤشر الوضع الأفقي (HSI)",
+   "label_en": "Show in the cockpit: the heading bug knob, and your heading on the horizontal situation indicator (HSI)",
+   "panel": "nxi",
+   "hotspots": [
+    "hdg_knob",
+    "hsi"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "عندما تصل إليها",
+   "heading_en": "When you get there",
+   "text": "أبطئ قبل الدائرة لا فيها. أوقف الكلام، وارفع عينيك عن الشاشات. اقرأ لوحة الموقع أولاً: على أي ممر أنا؟ ثم اللوحة الحمراء: أي مدرج أمامي؟ راجع ألوان اللوحات في الدرس P156.\n\nوإذا اختلف ما تراه عما على المخطط فقف قبل الخط واسأل. وللمطار الذي لا تعرفه اطلب التوجيه التدريجي (Progressive taxi) من البداية. وقبل أن تدفع الخانق على المدرج قارن اتجاهك برقمه: هذا آخر فحص يكشف الخدعة الثانية.",
+   "text_en": "Slow down before the circle, not inside it. Stop talking, and lift your eyes from the displays. Read the location sign first: which taxiway am I on? Then the red sign: which runway is ahead? For the colours of the signs see lesson P156.\n\nIf what you see differs from the diagram, stop before the line and ask. At an airport you do not know, ask for progressive taxi instructions from the start. And before you push the throttle on the runway, compare your heading with its number: this is the last check that uncovers the second trap."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأضواء التي تجعلك مرئياً أثناء الدرج",
+   "label_en": "Show on the aircraft: the lights that make you visible during taxi",
+   "parts": [
+    "landing_taxi_lights",
+    "beacon_light",
+    "navigation_lights"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "على سيسنا 172S",
+   "title_en": "On the Cessna 172S",
+   "text": "طائرتك صغيرة وقليلة الارتفاع، فقد لا يراها سائق شاحنة أو طيار طائرة كبيرة عند تقاطع مزدحم. أبقِ المنارة والأضواء تعمل أثناء الدرج. ولأنك وحدك في المقعد الأيسر فلا أحد يقرأ لك المخطط: ضعه على ركبتك مفتوحاً على الصفحة الصحيحة، واسأل الراكب أن يراقب الجهة اليمنى.",
+   "text_en": "Your aircraft is small and low, so a truck driver or the pilot of a large aircraft may not see it at a busy junction. Keep the beacon and the lights on while you taxi. And since you are alone in the left seat, nobody reads the diagram for you: keep it on your knee, open at the right page, and ask your passenger to watch the right side."
+  },
+  {
+   "type": "check",
+   "q_ar": "على طريقك HS 1، وعندك تصريح بالدرج إلى المدرج. هل تقف عندها؟",
+   "q_en": "HS 1 is on your route, and you have a clearance to taxi to the runway. Do you stop there?",
+   "a_ar": "العلامة وحدها لا تأمرك بالوقوف. تبطئ وتنظر مرتين. أما إذا كان أمامك خط انتظار مدرج فتقف قبله حتى يأتيك تصريح يذكر ذلك المدرج.",
+   "a_en": "The mark alone does not order you to stop. You slow down and look twice. But if a runway holding line is ahead, you stop before it until you get a clearance that names that runway."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تفتح المخطط أول مرة وأنت تتحرك. وأن تظن أن المكان الخالي من العلامة آمن: العلامة تخبرك أين كثر الخطأ، ولا تخبرك أين يستحيل. وأن تتبع الطائرة التي أمامك بدل المخطط، فقد يكون طريقها غير طريقك. وأن تستعمل مخططاً قديماً تغيرت حروف ممراته.",
+   "text_en": "To open the diagram for the first time while you move. To think that a place without a mark is safe: the mark tells you where mistakes are many, not where they are impossible. To follow the aircraft ahead instead of the diagram, though its route may not be yours. To use an old diagram whose taxiway letters have changed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "النقطة الساخنة مكان يتكرر فيه الخطأ، وعلامتها HS ورقم. ابحث عنها قبل أن تتحرك، وارسم طريقك، وقل جملة لكل واحدة. عندها أبطئ وانظر إلى اللوحات، ولا تعبر خط مدرج بلا تصريح. وقبل الإقلاع قارن اتجاهك برقم المدرج. والمرجع مخطط مطارك الرسمي ومدربك.",
+   "text_en": "A hot spot is a place where the same mistake returns, marked HS with a number. Look for it before you move, trace your route, and say one sentence for each. When you are there, slow down and look at the signs, and never cross a runway line without a clearance. Before takeoff compare your heading with the runway number. Your airport's official diagram and your instructor are the reference."
+  }
+ ],
+ "key_terms": [
+  "hot_spot",
+  "airport_diagram",
+  "runway_incursion",
+  "progressive_taxi",
+  "holding_position_marking",
+  "chart_supplement",
+  "heading_bug"
+ ],
+ "facts_used": [],
+ "parts": [
+  "landing_taxi_lights",
+  "beacon_light",
+  "navigation_lights"
+ ],
+ "cockpit": [
+  "hdg_knob",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا تعني دائرة مع HS 2 على مخطط المطار؟",
+   "q_en": "What does a circle with HS 2 on an airport diagram mean?",
+   "choices_ar": [
+    "موضع يكثر فيه الالتباس ويحتاج إلى انتباه أكبر",
+    "مدرج مغلق",
+    "مكان التزود بالوقود",
+    "أقصى سرعة للدرج رقمها 2"
+   ],
+   "choices_en": [
+    "A place where confusion is common and more attention is needed",
+    "A closed runway",
+    "The fuelling place",
+    "Taxi speed limit number 2"
+   ],
+   "answer": 0,
+   "explain_ar": "العلامة تنبيه من تجربة الآخرين، وليست أمراً ولا منعاً.",
+   "explain_en": "The mark is a warning from the experience of others, neither an order nor a prohibition."
+  },
+  {
+   "q_ar": "متى تبحث عن النقاط الساخنة على طريقك؟",
+   "q_en": "When do you look for the hot spots on your route?",
+   "choices_ar": [
+    "عند أول تقاطع",
+    "بعد الاصطفاف على المدرج",
+    "قبل أن تبدأ الدرج، والطائرة واقفة",
+    "حين ينبهك المراقب"
+   ],
+   "choices_en": [
+    "At the first junction",
+    "After lining up on the runway",
+    "Before you start to taxi, with the aircraft standing",
+    "When the controller warns you"
+   ],
+   "answer": 2,
+   "explain_ar": "التخطيط والطائرة واقفة يترك عينيك للخارج أثناء الحركة.",
+   "explain_en": "Planning while you stand leaves your eyes free for the outside while you move."
+  },
+  {
+   "q_ar": "بدايتا مدرجين متقاربتان، والممر واحد. ما الفحص الذي يكشف الاصطفاف الخطأ؟",
+   "q_en": "Two runway ends are close together and share one taxiway. Which check uncovers a wrong line-up?",
+   "choices_ar": [
+    "ضغط الزيت",
+    "مقارنة اتجاهك على HSI برقم المدرج",
+    "قراءة الساعة",
+    "لون خط الوسط"
+   ],
+   "choices_en": [
+    "The oil pressure",
+    "Comparing your heading on the HSI with the runway number",
+    "Reading the clock",
+    "The colour of the centreline"
+   ],
+   "answer": 1,
+   "explain_ar": "المدرجان قريبان في المكان، لكن اتجاه كل منهما مختلف.",
+   "explain_en": "The two runways are close in place, but each has a different direction."
+  },
+  {
+   "q_ar": "وصلت إلى تقاطع لا يشبه ما على المخطط. ماذا تفعل؟",
+   "q_en": "You reach a junction that does not look like the diagram. What do you do?",
+   "choices_ar": [
+    "أتابع ببطء وأخمّن",
+    "أتبع الطائرة التي أمامي",
+    "أعود إلى الساحة من تلقاء نفسي",
+    "أقف قبل أي خط انتظار وأسأل"
+   ],
+   "choices_en": [
+    "I go on slowly and guess",
+    "I follow the aircraft ahead",
+    "I return to the apron on my own",
+    "I stop before any holding line and ask"
+   ],
+   "answer": 3,
+   "explain_ar": "الوقوف والسؤال آمنان، والتخمين عند مدرج خطر.",
+   "explain_en": "Stopping and asking are safe; guessing beside a runway is not."
+  },
+  {
+   "q_ar": "مكان على المخطط بلا علامة HS. ماذا تستنتج؟",
+   "q_en": "A place on the diagram has no HS mark. What do you conclude?",
+   "choices_ar": [
+    "لا حاجة إلى تصريح هناك",
+    "لا شيء عن سلامته، فأبقى منتبهاً",
+    "لا مدرج قريب منه",
+    "يُسمح فيه بسرعة أكبر"
+   ],
+   "choices_en": [
+    "No clearance is needed there",
+    "Nothing about its safety, so I stay alert",
+    "No runway is near it",
+    "A higher speed is allowed there"
+   ],
+   "answer": 1,
+   "explain_ar": "العلامة تقول أين كثر الخطأ، وغيابها لا يضمن شيئاً.",
+   "explain_en": "The mark says where mistakes are many, and its absence guarantees nothing."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Chart Supplement, pp. 14-3 to 14-4; Runway Holding Position Sign, p. 14-8, and Figure 14-11, p. 14-9; Runway Incursion Avoidance and Runway Confusion, pp. 14-31 to 14-33, Figure 14-49"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 1, Runway Incursion Avoidance, p. 1-12; Chapter 2, Taxiing, pp. 2-18 to 2-19"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation II, Task D, Taxiing, PA.II.D.K6a, Hot Spots, and PA.II.D.R2, expectation bias, p. 13"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تعريف النقطة الساخنة ووجود سطر شرح مع كل رقم على المخطط.",
+   "reason": "لا تعرّفها صفحات المكتبة حرفياً: PHAK يصف مثالاً في الصفحتين 14-8 و14-9، والتعريف كما في معجم الموقع من الدرس P066. يُطابَق مع نشرة FAA الخاصة بها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

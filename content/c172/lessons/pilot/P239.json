@@ -1,0 +1,342 @@
+{
+ "id": "P239",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 239,
+ "title_ar": "اعتراض الشعاع وتتبعه",
+ "title_en": "Intercepting and tracking a radial",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يختار المسار الصحيح للدخول إلى المحطة أو الخروج منها على شعاع معين.",
+  "أن يحسب زاوية اعتراض مناسبة ويشرح لماذا يجب أن تكون أكبر من البعد الزاوي.",
+  "أن يقرر متى يبدأ الانعطاف من سرعة حركة الإبرة.",
+  "أن يجد زاوية تصحيح الريح بالتجربة، من دون مطاردة الإبرة."
+ ],
+ "objectives_en": [
+  "Select the correct course for going in to the station or out from it on a given radial.",
+  "Work out a suitable intercept angle and explain why it must be larger than the angle off the radial.",
+  "Decide when to begin the turn from the speed of the needle.",
+  "Find the wind correction angle by trial, without chasing the needle."
+ ],
+ "summary_ar": "كيف تنتقل من مكانك إلى شعاع VOR وتبقى عليه: زاوية اعتراض أكبر من بعدك الزاوي، وانعطاف يبدأ قبل الوسط، وتصحيح للريح تجده بالتجربة والتنصيف.",
+ "summary_en": "How to go from your place onto a VOR radial and stay on it: an intercept angle larger than your angle off, a turn that begins before the center, and a wind correction found by trial and halving.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تعرف الآن مكانك حول المحطة: قرأته من النافذة والإبرة في الدرس P238. لكن خطتك تقول إنك يجب أن تطير على شعاع آخر. إلى أي جهة تنعطف؟ وبأي زاوية؟ وحين تصل إلى الخط، كيف تبقى عليه والريح تدفعك عنه؟\n\nفي P056 رأيت هذه الخطوات باختصار. هنا تفهم من أين تأتي الأرقام، فلا تحفظها.",
+   "text_en": "You now know your place around the station: you read it from the window and the needle in lesson P238. But your plan says that you must fly on another radial. Which way do you turn? At what angle? And when you reach the line, how do you stay on it while the wind pushes you off?\n\nIn P056 you saw these steps in brief. Here you understand where the numbers come from, so you do not have to memorize them."
+  },
+  {
+   "type": "text",
+   "heading": "اختر المسار الذي ستطيره",
+   "heading_en": "Select the course you will fly",
+   "text": "الشعاع يُعدّ من المحطة إلى الخارج، أما أنت فقد تطيره في اتجاهين. إن كنت خارجاً من المحطة فمسارك هو رقم الشعاع نفسه، والنافذة FROM. وإن كنت داخلاً إليها على الشعاع 205 فمسارك عكسه، 025، والنافذة TO.\n\nاضبط محدد المسار على المسار الذي ستطيره فعلاً. عندها، حين تصير مقدمتك قريبة من المسار، تدلك الإبرة على جهة الخط مباشرة، ولا تقع في الإحساس المعكوس (P056).",
+   "text_en": "A radial is counted outward from the station, but you may fly it in two directions. If you are going out from the station, your course is the number of the radial itself, with FROM in the window. If you are coming in along the 205 radial, your course is the opposite, 025, with TO in the window.\n\nSet the course selector to the course that you will really fly. Then, once your nose is close to the course, the needle shows you directly on which side the line is, and you do not fall into reverse sensing (P056)."
+  },
+  {
+   "type": "text",
+   "heading": "زاوية الاعتراض",
+   "heading_en": "The intercept angle",
+   "text": "زاوية الاعتراض (Intercept angle) هي الزاوية بين اتجاه مقدمتك والمسار الذي تريد أن تدخل عليه. قارنها ببعدك الزاوي، أي عدد الدرجات بين شعاعك الآن والشعاع المطلوب. ولنبدأ بطائرة داخلة إلى المحطة في هواء ساكن.\n\nإن كانت زاوية الاعتراض مثل البعد الزاوي تماماً فمقدمتك تشير إلى المحطة نفسها، ولن تلقى الشعاع إلا عندها. وإن كانت أصغر منه مررت بجانب المحطة قبل أن تقطع الشعاع. لذلك يجب أن تكون أكبر.\n\nوإن كانت ضعفه صار المثلث متساوي الساقين: حين تصل إلى الشعاع يبقى لك إلى المحطة مثل ما طرته لتصل إليه. وإن كانت قائمة وصلت إلى الشعاع بأقصر طريق، لكنك لم تتقدم على طول المسار، وينتظرك انعطاف كبير. وأكبر من القائمة يعني أنك تطير عكس المسار.\n\nوكتاب التدريب يستعمل قاعدة الضعف نفسها للداخل إلى المحطة وللخارج منها.",
+   "text_en": "The intercept angle is the angle between the direction of your nose and the course you want to join. Compare it with your angle off, that is, the number of degrees between the radial you are on now and the one you want. Let us begin with an airplane going in to the station in still air.\n\nIf the intercept angle is exactly the same as the angle off, your nose points at the station itself, and you will meet the radial only there. If it is smaller, you pass beside the station before you cross the radial. So it must be larger.\n\nIf it is twice as large, the triangle has two equal sides: when you reach the radial, you have as much left to the station as you flew to get there. If it is a right angle, you reach the radial by the shortest way, but you have not advanced along the course, and a large turn awaits you. More than a right angle means that you are flying against the course.\n\nThe training handbook uses the same rule of doubling for going in to the station and for going out from it."
+  },
+  {
+   "type": "steps",
+   "title": "مثال من كتاب التدريب",
+   "title_en": "An example from the training handbook",
+   "items": [
+    "أنت على الشعاع 160، وتريد الدخول إلى المحطة على الشعاع 205. المسار إذن 025.",
+    "احسب الفرق بين الشعاعين: {{fact:vor.icpt_ex_diff}}.",
+    "ضاعف الفرق: {{fact:vor.icpt_ex_angle}}. القاعدة أن تبقى الزاوية بين {{fact:vor.icpt_min}} و{{fact:vor.icpt_max}}، فهذه في آخر الحد المسموح.",
+    "اضبط المسار 025. النافذة TO والإبرة إلى اليسار: لو كان وجهك إلى 025 لكان الشعاع عن يسارك.",
+    "الشعاع في اليسار، فانعطف من 025 إلى اليسار بمقدار الزاوية: يخرج الاتجاه 295. ثبّته حتى تبدأ الإبرة بالحركة، ثم ادخل على 025."
+   ],
+   "items_en": [
+    "You are on the 160 radial and want to go in to the station on the 205 radial. So the course is 025.",
+    "Work out the difference between the two radials: {{fact:vor.icpt_ex_diff}}.",
+    "Double the difference: {{fact:vor.icpt_ex_angle}}. The rule is to keep the angle between {{fact:vor.icpt_min}} and {{fact:vor.icpt_max}}, so this one is at the end of the allowed range.",
+    "Set the course 025. The window reads TO and the needle is to the left: facing 025, you would have the radial on your left.",
+    "The radial is to the left, so turn left from 025 by that angle: the heading comes out as 295. Hold it until the needle begins to move, then join 025."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ابدأ الانعطاف قبل أن تتوسط الإبرة",
+   "heading_en": "Begin the turn before the needle centers",
+   "text": "تبقى الإبرة ملتصقة بالحافة زمناً طويلاً، ثم تتحرك فجأة. السبب أنها تقيس زاوية، والأشعة تضيق نحو المحطة. على بعد {{fact:vor.deg_dist}} من المحطة عرض الدرجة الواحدة {{fact:vor.deg_width}}، وعلى نصف البعد نصف العرض. فكلما كنت أقرب أو أسرع، أو كانت زاوية اعتراضك أكبر، تحركت الإبرة أسرع.\n\nالطائرة لا تنعطف في مكانها، بل ترسم قوساً. راقب سرعة الإبرة، وابدأ الانعطاف قبل الوسط: مبكراً إن كانت سريعة، وقريباً من الوسط إن كانت بطيئة.",
+   "text_en": "The needle stays stuck at the edge for a long time, then moves suddenly. The reason is that it measures an angle, and radials narrow toward the station. At {{fact:vor.deg_dist}} from the station one degree is {{fact:vor.deg_width}} wide, and at half the distance it is half as wide. So the closer or faster you are, or the larger your intercept angle, the faster the needle moves.\n\nThe airplane does not turn on the spot; it draws an arc. Watch the speed of the needle and begin the turn before the center: early if it is fast, and near the center if it is slow."
+  },
+  {
+   "type": "text",
+   "heading": "البقاء على الشعاع: الريح والتجربة",
+   "heading_en": "Staying on the radial: the wind and trial",
+   "text": "الدرس P172 شرح لماذا تحتاج إلى زاوية تصحيح الريح (Wind correction angle). هنا تجدها بالتجربة، من دون حساب. مثال الكتاب: المسار 350، والريح من اليمين.\n\nطر الاتجاه 350 وراقب. تنجرف إلى اليسار، فتتحرك الإبرة إلى اليمين: الخط صار هناك. انعطف نحوها بتصحيح أول، وهو عادة {{fact:vor.track_first}}، حتى تعود إلى الوسط. ثم لا ترجع إلى 350، لأن الريح ما زالت موجودة. أبقِ نصف التصحيح، {{fact:vor.track_ex_first}}، أي الاتجاه 360. تتحرك الإبرة الآن إلى اليسار؟ إذن التصحيح أكبر من اللازم. ارجع إلى الخط وجرّب نصفه: {{fact:vor.track_ex_second}}، أي 355. إن ثبتت الإبرة فقد وجدت الجواب.\n\nكل تجربة تضيّق المجال حول الزاوية الصحيحة. وإن لم تكن الزاوية الأخيرة كافية وعاد الانجراف، فالجواب بينها وبين التي قبلها.",
+   "text_en": "Lesson P172 explained why you need a wind correction angle. Here you find it by trial, without a calculation. The example in the handbook: the course is 350, and the wind is from the right.\n\nFly heading 350 and watch. You drift to the left, so the needle moves to the right: the line is now there. Turn toward it with a first correction, usually {{fact:vor.track_first}}, until it returns to the center. Then do not go back to 350, because the wind is still there. Keep half of the correction, {{fact:vor.track_ex_first}}, that is, heading 360. Does the needle now move to the left? Then the correction is too large. Go back to the line and try half of that: {{fact:vor.track_ex_second}}, that is, 355. If the needle stays still, you have found the answer.\n\nEach trial narrows the range around the right angle. If the last angle is not enough and the drift comes back, the answer lies between it and the one before it."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "radial_intercept",
+   "caption": "ثلاث زوايا من المكان نفسه، ثم البقاء على الخط مع الريح: صحّح، نصّف، ثبّت",
+   "caption_en": "Three angles from the same place, then staying on the line in a wind: correct, halve, hold",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.195,
+     "text": "أنت بعيد عن الشعاع بزاوية. زاوية مثلها تقودك إلى المحطة نفسها، وضعفها يقطع الشعاع في الطريق، والقائمة تقطعه بأقصر طريق بلا تقدم على المسار.",
+     "text_en": "You are off the radial by some angle. The same angle leads you to the station itself, twice the angle cuts the radial on the way, and a right angle cuts it by the shortest way, with no advance along the course."
+    },
+    {
+     "at": 0.215,
+     "show": 0.33,
+     "text": "الضعف: حين تصل إلى الشعاع يبقى لك مثل ما طرت. الإبرة ملتصقة بالحافة لأنك بعيد بزاوية كبيرة.",
+     "text_en": "Twice the angle: when you reach the radial, as much is left as you flew. The needle is stuck at the edge because your angle off is large."
+    },
+    {
+     "at": 0.36,
+     "show": 0.475,
+     "text": "بدأت الإبرة تتحرك، فابدأ الانعطاف قبل الوسط. القوس يضعك على الخط، لا بعده.",
+     "text_en": "The needle has begun to move, so start the turn before the center. The arc puts you on the line, not past it."
+    },
+    {
+     "at": 0.52,
+     "show": 0.605,
+     "text": "الآن نقترب من الصورة. الريح من اليمين، والمقدمة على المسار: تنجرف إلى اليسار، فتذهب الإبرة إلى اليمين.",
+     "text_en": "Now we look closer. The wind is from the right and the nose is on the course: you drift left, so the needle goes right."
+    },
+    {
+     "at": 0.62,
+     "show": 0.72,
+     "text": "تصحيح أول يعيدك إلى الخط. ثم نصفه: تعبر الخط ببطء إلى الجهة الأخرى، فهو ما زال كبيراً.",
+     "text_en": "A first correction brings you back to the line. Then half of it: you cross slowly to the other side, so it is still too large."
+    },
+    {
+     "at": 0.74,
+     "show": 1,
+     "text": "ارجع إلى الخط، ثم أبقِ ربعه. المقدمة نحو الريح، والطريق على الشعاع، والإبرة ساكنة.",
+     "text_en": "Go back to the line, then keep a quarter of it. The nose is toward the wind, the track is on the radial, and the needle is still."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تطارد الإبرة",
+   "title_en": "Do not chase the needle",
+   "text": "من يدير مقدمته إلى الإبرة كلما تحركت يرسم حرف S حول الشعاع، ولا يستقر عليه. ومن يعيد توسيط الإبرة بتغيير المسار المختار كل مرة يصل إلى المحطة بخط منحنٍ مع الريح. اختر اتجاهاً بالأرقام، وثبّته، وانتظر ما تقوله الإبرة، ثم غيّره. وقرب المحطة لا تكبّر التصحيح: الإبرة تتحرك بسرعة هناك حتى لو كان خطؤك صغيراً.",
+   "text_en": "Whoever turns the nose to the needle each time it moves draws an S around the radial and never settles on it. And whoever centers the needle again by changing the selected course every time reaches the station along a curve bent by the wind. Choose a heading by its number, hold it, wait for what the needle says, and then change it. Close to the station do not enlarge the correction: the needle moves fast there even if your error is small."
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "في طراز اللوحة الرقمية ترى كل شيء في مؤشر الوضع الأفقي (HSI): المقدمة، وسهم المسار، والإبرة، وزاوية الاعتراض مرسومة بينها. ضع علامة الاتجاه على رقم الاعتراض قبل أن تنعطف، ثم انقلها إلى المسار حين تبدأ الإبرة بالحركة.\n\nوفي طراز العدادات الدائرية الإبرة في مؤشر مستقل، والمقدمة في مؤشر الاتجاه. وهذا الأخير ينحرف مع الوقت، فاضبطه على البوصلة المغناطيسية كل {{fact:phak.hi_realign}} تقريباً في طيران مستقيم. إن نسيت ذلك بحثت عن زاوية ريح لا وجود لها.",
+   "text_en": "In the glass-panel version you see everything on the horizontal situation indicator (HSI): the nose, the course arrow, the needle, and the intercept angle drawn between them. Put the heading bug on the intercept number before you turn, then move it to the course when the needle begins to move.\n\nIn the version with round gauges the needle is on a separate indicator, and the nose is on the heading indicator. The latter drifts with time, so set it to the magnetic compass about every {{fact:phak.hi_realign}} in straight flight. If you forget that, you will be searching for a wind angle that does not exist."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الوضع الأفقي، ومقبض المسار، ومقبض علامة الاتجاه، والبوصلة المغناطيسية",
+   "label_en": "Show in the cockpit: the HSI, the course knob, the heading bug knob, and the magnetic compass",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "crs_baro",
+    "hdg_knob",
+    "magnetic_compass"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت داخل إلى المحطة وبعيد عن الشعاع بزاوية، ووجّهت مقدمتك بزاوية اعتراض تساويها تماماً. أين ستلقى الشعاع؟",
+   "q_en": "You are going in to the station and are off the radial by some angle, and you set an intercept angle exactly equal to it. Where will you meet the radial?",
+   "a_ar": "عند المحطة نفسها فقط، لأن مقدمتك تشير إليها. لتلقاه قبلها يجب أن تكون زاوية الاعتراض أكبر من بعدك الزاوي عنه.",
+   "a_en": "Only at the station itself, because your nose points at it. To meet it earlier, the intercept angle must be larger than your angle off the radial."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تضبط رقم الشعاع وأنت داخل إلى المحطة، بدل عكسه. وأن تنتظر حتى تتوسط الإبرة ثم تنعطف، فتتجاوز الخط. وأن ترجع إلى رقم المسار بعد كل تصحيح، فتبدأ الانجراف من جديد. وأن تختار زاوية صغيرة وأنت قريب من المحطة، فتعبرها قبل أن تصل إلى الشعاع. وأن تزيد التصحيح قبل أن تعطي الأول وقته.",
+   "text_en": "Setting the number of the radial while going in to the station, instead of its opposite. Waiting until the needle centers and then turning, so you overshoot the line. Going back to the course number after every correction, so the drift begins again. Choosing a small angle when you are close to the station, so you pass it before you reach the radial. And adding to the correction before you have given the first one time."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اختر المسار الذي ستطيره، واعرف مكانك، ثم اجعل زاوية الاعتراض أكبر من بعدك الزاوي: الضعف قاعدة جيدة، والقائمة هي الحد. ابدأ الانعطاف حين تتحرك الإبرة، لا حين تتوسط. وبعدها جد زاوية الريح بالتجربة: صحّح، ثم نصّف، ثم ثبّت.",
+   "text_en": "Select the course that you will fly, know your place, then make the intercept angle larger than your angle off the radial: double is a good rule, and a right angle is the limit. Begin the turn when the needle moves, not when it centers. After that find the wind angle by trial: correct, then halve, then hold."
+  }
+ ],
+ "key_terms": [
+  "radial",
+  "intercept_angle",
+  "cdi",
+  "hsi",
+  "wind_correction_angle",
+  "reverse_sensing",
+  "heading_bug"
+ ],
+ "facts_used": [
+  "vor.icpt_ex_diff",
+  "vor.icpt_ex_angle",
+  "vor.icpt_min",
+  "vor.icpt_max",
+  "vor.deg_dist",
+  "vor.deg_width",
+  "vor.track_ex_first",
+  "vor.track_ex_second",
+  "vor.track_first",
+  "phak.hi_realign"
+ ],
+ "parts": [],
+ "cockpit": [
+  "hsi",
+  "crs_baro",
+  "hdg_knob",
+  "magnetic_compass"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تريد أن تطير داخلاً إلى المحطة على الشعاع 205. ما المسار الذي تضبطه؟",
+   "q_en": "You want to fly in to the station on the 205 radial. Which course do you set?",
+   "choices_ar": [
+    "205",
+    "115",
+    "025",
+    "295"
+   ],
+   "choices_en": [
+    "205",
+    "115",
+    "025",
+    "295"
+   ],
+   "answer": 2,
+   "explain_ar": "الشعاع يُعدّ من المحطة إلى الخارج، والداخل يطير عكسه: 025 والنافذة TO.",
+   "explain_en": "A radial is counted outward from the station, and going in you fly its opposite: 025 with TO in the window."
+  },
+  {
+   "q_ar": "أنت داخل إلى المحطة، وزاوية اعتراضك أصغر من بعدك الزاوي عن الشعاع. ماذا يحدث؟",
+   "q_en": "You are going in to the station, and your intercept angle is smaller than your angle off the radial. What happens?",
+   "choices_ar": [
+    "تصل إلى الشعاع بأقصر طريق",
+    "لا تقطع الشعاع قبل المحطة",
+    "تصل إليه في منتصف الطريق",
+    "تشير مقدمتك إلى المحطة نفسها"
+   ],
+   "choices_en": [
+    "You reach the radial by the shortest way",
+    "You do not cross the radial before the station",
+    "You reach it halfway",
+    "Your nose points at the station itself"
+   ],
+   "answer": 1,
+   "explain_ar": "عند التساوي تشير المقدمة إلى المحطة نفسها، وعند أصغر منه تمر بجانبها قبل أن تصل إلى الخط.",
+   "explain_en": "When equal, the nose points at the station itself; when smaller, you pass beside it before you reach the line."
+  },
+  {
+   "q_ar": "متى تبدأ الانعطاف للدخول على الشعاع؟",
+   "q_en": "When do you begin the turn onto the radial?",
+   "choices_ar": [
+    "قبل أن تتوسط الإبرة، بحسب سرعة حركتها",
+    "حين تتوسط الإبرة تماماً",
+    "بعد أن تعبر الإبرة الوسط إلى الجهة الأخرى",
+    "حين تنقلب النافذة"
+   ],
+   "choices_en": [
+    "Before the needle centers, depending on how fast it moves",
+    "When the needle is exactly centered",
+    "After the needle crosses the center to the other side",
+    "When the window flips"
+   ],
+   "answer": 0,
+   "explain_ar": "الطائرة ترسم قوساً. من ينتظر الوسط يتجاوز الخط.",
+   "explain_en": "The airplane draws an arc. Whoever waits for the center overshoots the line."
+  },
+  {
+   "q_ar": "صحّحت نحو الريح وعادت الإبرة إلى الوسط. ما الخطوة التالية؟",
+   "q_en": "You corrected into the wind and the needle returned to the center. What is the next step?",
+   "choices_ar": [
+    "ارجع إلى رقم المسار تماماً",
+    "غيّر المسار المختار حتى يوافق مقدمتك",
+    "ضاعف التصحيح",
+    "ارجع جزءاً فقط، وأبقِ تصحيحاً أصغر، ثم راقب"
+   ],
+   "choices_en": [
+    "Go back exactly to the course number",
+    "Change the selected course to match your nose",
+    "Double the correction",
+    "Go back only partway, keep a smaller correction, then watch"
+   ],
+   "answer": 3,
+   "explain_ar": "الريح ما زالت موجودة، فلو رجعت إلى رقم المسار لبدأ الانجراف من جديد. جرّب نصف التصحيح.",
+   "explain_en": "The wind is still there, so going back to the course number would start the drift again. Try half of the correction."
+  },
+  {
+   "q_ar": "أنت قريب من المحطة، والإبرة تنحرف بسرعة إلى الجنب. لماذا؟",
+   "q_en": "You are close to the station, and the needle moves quickly to the side. Why?",
+   "choices_ar": [
+    "لأن الريح تقوى قرب المحطة",
+    "لأن المقدمة تدور",
+    "لأن الأشعة تضيق نحو المحطة، فمسافة صغيرة إلى الجنب تساوي زاوية كبيرة",
+    "لأن الإشارة ضعفت"
+   ],
+   "choices_en": [
+    "Because the wind grows stronger near the station",
+    "Because the nose is turning",
+    "Because radials narrow toward the station, so a small distance off is a large angle",
+    "Because the signal has weakened"
+   ],
+   "answer": 2,
+   "explain_ar": "الإبرة تقيس زاوية لا مسافة. ثبّت اتجاهك قرب المحطة ولا تكبّر التصحيح.",
+   "explain_en": "The needle measures an angle, not a distance. Hold your heading near the station and do not enlarge the correction."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, pp. 9-14 to 9-16 (Figure 9-16)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, p. 8-22; Chapter 16, pp. 16-24 to 16-27 (Figure 16-32)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-10 to 7-11 and 7-43; Supplement 1, p. S1-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-62 and 7-65"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الاعتراض المطبوع: فرق {{fact:vor.icpt_ex_diff}} وزاوية اعتراض {{fact:vor.icpt_ex_angle}}، والحدان {{fact:vor.icpt_min}} و{{fact:vor.icpt_max}}.",
+   "reason": "مطبوع في IFH ص 9-14 والرسم ص 9-15. أعدنا حساب الاتجاه 295 فوافق المطبوع. ينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "عرض الدرجة الواحدة {{fact:vor.deg_width}} على بعد {{fact:vor.deg_dist}}.",
+   "reason": "PHAK ص 16-27. تقريب مقبول؛ الحساب بالدائرة يعطي أكثر قليلاً."
+  },
+  {
+   "claim_ar": "مثال التتبع: تصحيح {{fact:vor.track_ex_first}} ثم {{fact:vor.track_ex_second}}، والبداية من {{fact:vor.track_first}}.",
+   "reason": "الأولان من PHAK ص 16-26، والأخير من IFH ص 9-14. IFH يبدأ بالأكبر ثم ينصّفه، ونصفه هو تصحيح مثال PHAK، فجمعهما الدرس في سلسلة واحدة."
+  },
+  {
+   "claim_ar": "ضعف البعد الزاوي يعطي مثلثاً متساوي الساقين.",
+   "reason": "برهان هندسي بسيط من تعريف الزاويتين لطائرة داخلة إلى المحطة في هواء بلا ريح، ولا يذكره الكتابان بالنص. وكذلك القول إن الزاوية المساوية تشير إلى المحطة نفسها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "navigation_plotter",
+  "en": "Plotter (navigation)",
+  "ar": "المنقلة الملاحية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ منقلة ومسطرة في قطعة واحدة، PHAK ص 16-12"
+ },
+ {
+  "id": "reciprocal_course",
+  "en": "Reciprocal (course)",
+  "ar": "المسار المعاكس",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مسار العودة، PHAK ص 16-5"
+ }
+]

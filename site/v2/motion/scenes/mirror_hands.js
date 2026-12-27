@@ -1,0 +1,36 @@
+// E170: the signalman as the pilot sees him (his RIGHT hand is on the picture's LEFT) beside the Cessna from above, nose up, so both pictures share left and right.
+// Poses after AIM figures 4-3-16 to 4-3-24 and GEN figure 1-24. The aircraft turns to the side of the stretched arm. Its path is one S along the taxi line.
+import { cl, lerp, seg, alpha, mix, z1, tags, line, poly, disc, box, curve, top, topAt, fade, PI2 } from "../draw.js";
+// a pose: [elbow, hand] of the arm on the picture's left, then on its right; x from the middle (outward +), y up from the feet, in hundredths of his height
+const PT = [[24, 72], [43, 60]], CALL = [[24, 87], [27, 107]], ST = [0, 0.13, 0.28, 0.44, 0.6, 0.74, 0.87];
+const POSE = [[[[13, 95], [14.5, 115]], [[13, 95], [14.5, 115]]], [CALL, CALL], [PT, CALL], [CALL, PT], [[[23, 70], [40, 57]], [[23, 70], [40, 57]]], [[[13.5, 95], [-6, 111]], [[13.5, 95], [-6, 111]]], [[[25, 80], [0.5, 81]], [[13.5, 62], [14, 43]]]];
+const speed = (p) => seg(p, 0.15, 0.19) * (1 - 0.6 * seg(p, 0.62, 0.67)) * (1 - seg(p, 0.755, 0.785)), head = (p) => -44 * seg(p, 0.29, 0.4) + 44 * seg(p, 0.455, 0.575);
+const way = (p) => { let x = 0, y = 0; const n = Math.max(2, Math.round(p * 160)); for (let i = 0; i < n; i++) { const q = ((i + 0.5) / n) * p, v = speed(q) * p / n, h = head(q) * Math.PI / 180; x += v * Math.sin(h); y += v * Math.cos(h); } return [x, y]; };
+export default {
+  id: "mirror_hands", kind: "diagram", dur: 24,
+  labels: { "مستعد": "Ready", "تقدّم": "Come ahead", "انعطف يساراً": "Turn left", "انعطف يميناً": "Turn right", "أبطئ": "Slow down", "قف": "Stop", "أطفئ المحرك": "Cut the engine", "يسار الطيار": "Pilot's left", "يمين الطيار": "Pilot's right", "يمناه": "His right", "يسراه": "His left", "الموجّه": "Signalman" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), wide = W / H > 1.35, X = W * (wide ? 0.5 : 0.54), t = p * 24, k = ST.findLastIndex((s) => p >= s), m = seg(p, ST[k], ST[k] + 0.028), pulse = 0.5 + 0.5 * Math.sin(t * 5.2);
+    // ---- the signalman
+    const fs = env.w < 400 ? 13 : 13, hd = 30 * z, h = Math.min((H - hd - 26 * z) / 1.2, X * 0.98), u = h / 100, cx = X / 2, fy = H - 22 * z, P = (x, y) => [cx + x * u, fy - y * u], limb = (a, w, c) => line(g, a.map((q) => P(...q)), c, w * u), skin = mix(C.panel, C.ink, 0.72), suit = mix(C.panel, C.ctrl, 0.55), e = mix(C.panel, C.ink, 0.85), vest = C.accent;
+    box(g, 0, 0, X, H, 0, mix(C.bg, C.panel, 0.55)); line(g, [[X, 0], [X, H]], C.line, 1.5); line(g, [[0, fy + 2 * u], [X, fy + 2 * u]], C.muted, 1.5);
+    const mv = [[0, 0], [-10, 1.5], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], at = (i, s) => { const q = POSE[i][s].map((v) => [...v]), call = i === 1 || (i === 2 && s) || (i === 3 && !s); if (call) q[1][0] += lerp(1, -14, pulse); if (i === 4) { q[0][1] += lerp(-4, 5, pulse); q[1][1] += lerp(-9, 13, pulse); } if (i === 6 && !s) { const d = lerp(-5, 9, pulse); q[1][0] += d; q[0][0] += d * 0.35; } return q; };
+    const arm = (s) => { const a = at(Math.max(0, k - 1), s), b = at(k, s), q = b.map((v, i) => [lerp(a[i][0], v[0], m), lerp(a[i][1], v[1], m)]), d = s ? 1 : -1; return [[d * 10, 79], [d * q[0][0], q[0][1]], [d * q[1][0], q[1][1]]]; }, A = [arm(0), arm(1)];
+    for (const d of [-1, 1]) { limb([[d * 5, 47], [d * 6.6, 2]], 9.4, e); limb([[d * 5, 47], [d * 6.6, 2]], 7.8, mix(C.panel, C.struct, 0.6)); limb([[d * 6, 0.8], [d * 10, 0.8]], 4, e); }
+    const low = k === 5 || k === 6 || (k === 0); poly(g, curve([[-11, 80], [0, 82], [11, 80], [10, 62], [9.6, 46], [-9.6, 46], [-10, 62], [-11, 80]].map((q) => P(...q)), 3), mix(C.panel, vest, 0.8), e, 1.4);
+    for (const d of [-1, 1]) limb([[d * 5.6, 80], [d * 5.6, 46.6]], 2.2, C.ink); limb([[-9.8, 58], [9.8, 58]], 2.2, C.ink); limb([[0, 81], [0, 86]], 6, skin);
+    const hc = P(0, 91.5); g.beginPath(); g.ellipse(...hc, 6 * u, 7.6 * u, 0, 0, PI2); g.fillStyle = skin; g.fill(); g.strokeStyle = e; g.lineWidth = 1.4; g.stroke(); for (const d of [-1, 1]) { disc(g, hc[0] + d * 2.3 * u, hc[1] - 0.4 * u, 0.9 * u, C.bg); box(g, hc[0] + d * 6.4 * u - 1.6 * u, hc[1] - 3 * u, 3.2 * u, 6 * u, 1.4 * u, C.hyd, e, 1); } limb([[-1.8, 87.6], [1.8, 87.6]], 0.7, C.bg); line(g, curve([[-6.4, 94], [-5, 99], [0, 100.6], [5, 99], [6.4, 94]].map((q) => P(...q)), 5), C.ink, 1.6 * u);
+    A.forEach((a, s) => { const pt = (k === 2 && !s) || (k === 3 && s), [E, D] = [a[1], a[2]], l = Math.hypot(D[0] - E[0], D[1] - E[1]) || 1, n = [(D[0] - E[0]) / l, (D[1] - E[1]) / l], w = [D[0] - n[0] * 5, D[1] - n[1] * 5]; if (pt) limb(a, 11, alpha(C.accent, 0.35 * m)); limb([a[0], E, w], 7.6, e); limb([a[0], E, w], 6, suit); limb([w, [D[0] - n[0], D[1] - n[1]]], 5.4, e); limb([w, [D[0] - n[0], D[1] - n[1]]], 4, skin); if (pt) limb([[D[0] - n[0], D[1] - n[1]], [D[0] + n[0] * 3.5, D[1] + n[1] * 3.5]], 2, skin); });
+    T(["مستعد", "تقدّم", "انعطف يساراً", "انعطف يميناً", "أبطئ", "قف", "أطفئ المحرك"][k], X / 2, hd * 0.5 + 2, { at: "c", c: k === 5 ? C.power : C.accent, s: 17 * z, w: 700 });
+    if (k === 2 || k === 3) { const l = k === 2, q = P(l ? -34 : 34, 66); T(l ? "يمناه" : "يسراه", q[0], q[1], { at: "tb", d: 7 * u, c: C.accent }); }
+    // ---- the same left and right for both pictures
+    for (const [a, b, o] of [[0, X, 1], [X, W, 2]]) for (const l of [1, 0]) { const on = k === (l ? 2 : 3); if (o === 2 && !wide) continue; T(l ? "يسار الطيار" : "يمين الطيار", l ? a + 6 : b - 6, H - 10 * z, { at: l ? "r" : "l", d: 0, bg: null, c: on ? C.accent : C.muted, w: on ? 700 : 500 }); }
+    // ---- from above: the taxi line, the aircraft, the signalman ahead of the left wing tip
+    g.save(); g.beginPath(); g.rect(X + 1, 0, W - X, H); g.clip(); const w2 = W - X, L = Math.min(w2 * 0.46, H * 0.3), end = way(1), sc = Math.min((H * 0.94 - L * 1.25) / end[1], w2 * 2), x0 = X + w2 * 0.56 - end[0] * sc * 0.5, y0 = H - L * 0.82, W2 = (q) => [x0 + q[0] * sc, y0 - q[1] * sc], pts = [[x0, H + 5]]; for (let i = 0; i <= 40; i++) pts.push(W2(way(i / 40))); line(g, pts, alpha(C.caution, 0.75), 2.4 * z); { const q = W2(end); line(g, [[q[0] - 12 * z, q[1] - L * 0.36], [q[0] + 12 * z, q[1] - L * 0.36]], C.caution, 3 * z); }
+    const q = W2(way(p)), hg = head(p), run = 1 - seg(p, 0.9, 0.95), nose = topAt("propeller", q[0], q[1], L, hg), me = [W2(end)[0] - L * 0.64 + (x0 - W2(end)[0]) * (1 - seg(p, 0.2, 0.5)) * 0.4, 20 * z + L * 0.02], eye = topAt("windshield", q[0], q[1], L, hg);
+    line(g, [me, eye], alpha(C.sys, 0.6), 1.4, [5, 5]); top(g, q[0], q[1], L, hg, C, {}); g.save(); g.translate(...nose); g.rotate(hg * Math.PI / 180); if (run > 0) { g.beginPath(); g.ellipse(0, 0, L * 0.115, 3 * z, 0, 0, PI2); g.fillStyle = alpha(C.power, 0.55 * run); g.fill(); } line(g, [[-L * 0.115 * (run > 0.05 ? Math.cos(t * 17 * Math.max(run, 0.2)) : 1), 0], [L * 0.115 * (run > 0.05 ? Math.cos(t * 17 * Math.max(run, 0.2)) : 1), 0]], C.ink, 2 * z); g.restore();
+    disc(g, me[0], me[1], 7 * z, C.accent, C.ink, 1.5); A.forEach((a, s) => { const dx = (a[2][0] - a[0][0]) / 34; line(g, [[me[0] + (s ? 5 : -5) * z, me[1]], [me[0] + ((s ? 5 : -5) + dx * 13) * z, me[1] + 6 * z]], C.accent, 3 * z); }); g.restore();
+    if (k === 0) T("الموجّه", me[0], me[1], { at: "rb", d: 11 * z, c: C.accent });
+  },
+};

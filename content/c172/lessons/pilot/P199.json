@@ -1,0 +1,315 @@
+{
+ "id": "P199",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 199,
+ "title_ar": "الارتفاع المفاجئ والطفو فوق المدرج",
+ "title_en": "Ballooning and floating",
+ "acs": [
+  "IV.B",
+  "IV.N"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفسر كيف يصير الرفع أكبر من الوزن في التسوية، فتصعد الطائرة بدل أن تنزل.",
+  "أن يميز الانتفاخ من الطفو: سببهما، وما يراه الطيار في كل منهما.",
+  "أن يصف تصحيح الانتفاخ الصغير، ويذكر متى لا يصلح التصحيح.",
+  "أن يقرر إعادة المحاولة حين يمر الثلث الأول من المدرج والعجلات لم تلمس."
+ ],
+ "objectives_en": [
+  "To explain how the lift becomes greater than the weight in the round out, so that the airplane climbs instead of coming down.",
+  "To tell ballooning from floating: what causes each, and what the pilot sees.",
+  "To describe the correction of a small balloon, and say when no correction will do.",
+  "To decide on a go-around when the first third of the runway has passed and the wheels have not touched."
+ ],
+ "summary_ar": "تسحب المقود لتنزل بهدوء، فتصعد الطائرة. أو تنتظر اللمس، والمدرج يمر تحتك ولا تلمس. تعلّم لماذا يحدث الأمران، وكيف تصحح الصغير منهما، ومتى تترك الهبوط.",
+ "summary_en": "You pull to come down gently, and the airplane climbs. Or you wait for the touch while the runway passes below and nothing touches. Learn why both happen, how to correct the small ones, and when to give up the landing.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "المدرج يقترب، فتبدأ التسوية (Round out). تتوقع أن تنزل، لكن الطائرة ترتفع! أو تتوقع اللمس، فتبقى الطائرة معلقة والمدرج يجري تحتك. في الحالتين تشعر أن الهبوط أفلت من يدك.\n\nالأمر شائع عند كل متدرب، وله تفسير بسيط. من يفهمه يصحح الخطأ الصغير بهدوء، ويعرف متى يصير الخطأ أكبر من أن يُصحح. الهبوط كله في الدرس P077، والتسوية الصحيحة في الدرس P197. وهنا ما يخرج عنها. وهذا كله للفهم، والتدريب عليه يكون مع مدرب طيران.",
+   "text_en": "The runway is close, and you begin the round out. You expect to come down, but the airplane rises! Or you expect the touch, and the airplane hangs there while the runway runs by below you. Either way you feel that the landing has slipped out of your hand.\n\nThis is common for every student, and it has a simple explanation. If you understand it, you correct the small error calmly, and you know when the error is too large to correct. The whole landing is in lesson P077, and the correct round out in lesson P197. Here is what goes wrong with it. All of this is for understanding; the practice is done with a flight instructor."
+  },
+  {
+   "type": "text",
+   "heading": "سبب واحد: رفع أكثر من الحاجة",
+   "heading_en": "One cause: more lift than you need",
+   "text": "في النزول الثابت يساوي الرفع الوزن تقريباً. وحين تسحب المقود تكبر زاوية الهجوم (Angle of attack)، فيزيد الرفع لحظة. الزيادة الصغيرة هي ما تريده: توقف النزول شيئاً فشيئاً.\n\nالخطأ في المقدار. إذا رفعت الأنف بسرعة كبيرة زاد الرفع على الوزن كثيراً، فتوقف النزول وبدأ الصعود. هذا هو الارتفاع المفاجئ الذي في عنوان الدرس، واسمه أيضاً الانتفاخ (Ballooning). وإذا وصلت إلى المدرج بسرعة زائدة، كفى رفع الجناح لحمل الطائرة حتى والأنف منخفض، فلا تنزل قبل أن تذهب السرعة. هذا هو الطفو (Floating).",
+   "text_en": "In a steady descent the lift is about equal to the weight. When you pull the control wheel, the angle of attack grows and the lift increases for a moment. A small increase is what you want: it stops the descent little by little.\n\nThe error is in the amount. If you raise the nose too quickly, the lift grows well above the weight, the descent stops and a climb begins. This sudden rise is ballooning. And if you reach the runway with extra speed, the wing has enough lift to hold the airplane up with the nose still low, so it does not come down until the speed has gone. This is floating."
+  },
+  {
+   "type": "text",
+   "heading": "الانتفاخ: ترتفع والسرعة تنقص",
+   "heading_en": "Ballooning: you rise while the speed falls",
+   "text": "يبدأ الانتفاخ غالباً بإحساس. يرى الطيار الأرض مقبلة عليه، فيظن أنه ينزل أسرع مما ينبغي، ويسحب بقوة. فتصعد الطائرة والخانق على الخمول (Idle)، فتنفق سرعتها في الصعود.\n\nالخطر في القمة لا في الصعود. أنت الآن أعلى مما كنت، وأبطأ، والأنف مرفوع، والجناح قريب من زاوية الهجوم الحرجة (Critical angle of attack) التي ينهار عندها. إذا بقيت هكذا نقص الرفع، وسقطت الطائرة على عجلاتها من ذلك الارتفاع. وكلما كانت السرعة أكبر والسحب أسرع كان الانتفاخ أعلى.",
+   "text_en": "A balloon usually begins with a feeling. The pilot sees the ground coming up at him, thinks that he is descending too fast, and pulls hard. The airplane climbs with the throttle at idle, and spends its speed on the climb.\n\nThe danger is at the top, not in the climb. You are now higher than you were, and slower, with the nose raised and the wing close to its critical angle of attack, where it stalls. If you stay like this the lift falls away, and the airplane drops onto its wheels from that height. The higher the speed and the quicker the pull, the higher the balloon."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "balloon_float",
+   "caption": "الانتفاخ والطفو فوق المدرج نفسه، والخط المتقطع هو المسار الصحيح",
+   "caption_en": "Ballooning and floating over the same runway; the dashed line is the right path",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "في التسوية يرفع الطيار الأنف بسرعة. سهم الرفع يصير أطول من سهم الوزن.",
+     "text_en": "In the round out the pilot raises the nose too quickly. The lift arrow becomes longer than the weight arrow."
+    },
+    {
+     "at": 0.15,
+     "show": 0.28,
+     "text": "الطائرة تصعد بدل أن تنزل. الارتفاع يزيد، والسرعة تنقص.",
+     "text_en": "The airplane climbs instead of coming down. The height grows and the speed falls."
+    },
+    {
+     "at": 0.31,
+     "show": 0.42,
+     "text": "بقي الأنف عالياً بلا قدرة. الرفع يقل عن الوزن، فتسقط الطائرة على المدرج.",
+     "text_en": "The nose stays high with no power. The lift falls below the weight, and the airplane drops onto the runway."
+    },
+    {
+     "at": 0.45,
+     "show": 0.545,
+     "text": "التصحيح من القمة نفسها: أرخِ السحب قليلاً وثبّت الأنف، وأضف قدرة قليلة، فتنزل بهدوء.",
+     "text_en": "The correction from the same top: ease the pull a little and hold the nose there, add a little power, and you come down gently."
+    },
+    {
+     "at": 0.62,
+     "show": 0.76,
+     "text": "الطفو: السرعة زائدة، فتبقى الطائرة فوق المدرج وهو يجري تحتها.",
+     "text_en": "Floating: there is too much speed, so the airplane stays above the runway while it runs by below."
+    },
+    {
+     "at": 0.8,
+     "show": 0.93,
+     "text": "مرّ الثلث الأول والعجلات لم تلمس. قدرة كاملة، وإعادة المحاولة.",
+     "text_en": "The first third has passed and the wheels have not touched. Full power, and go around."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "انتفاخ صغير: ماذا تفعل؟",
+   "title_en": "A small balloon: what do you do?",
+   "items": [
+    "ثبّت الأنف: أوقف السحب أو أرخه قليلاً، ولا تدفع المقود إلى الأمام، فالمدرج قريب والعجلة الأمامية أول ما سيضربه.",
+    "دع الطائرة تبدأ النزول من جديد وحدها. هذا يصلح فقط ما دامت السرعة تكفي.",
+    "أضف قدرة قليلة إذا لزم، لتنزل على مهل. زيادة القدرة تدير الأنف إلى اليسار، فاضغط الدواسة اليمنى بقدر ما يبقيه مستقيماً.",
+    "أكمل التسوية من جديد بسحب أهدأ، ثم أعد الخانق إلى الخمول فور الملامسة.",
+    "إذا كانت الريح من الجانب فأبقِ تصحيحها طوال الوقت. الطائرة أبطأ الآن، فتحتاج إلى تصحيح أكبر."
+   ],
+   "items_en": [
+    "Hold the nose steady: stop pulling, or ease the pull a little, and do not push the control wheel forward. The runway is near, and the nosewheel would be the first thing to strike it.",
+    "Let the airplane start to descend again by itself. This works only while there is enough speed.",
+    "Add a little power if you need it, so that it comes down slowly. More power turns the nose to the left, so press the right pedal just enough to keep it straight.",
+    "Complete the round out again with a gentler pull, then bring the throttle back to idle right after the touchdown.",
+    "If the wind is from the side, keep its correction all the time. The airplane is slower now, so it needs more of it."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دفة الارتفاع التي يرفع بها المقود الأنف، والعجلة الأمامية ودعامتها التي تتضرر إذا لمست أولاً",
+   "label_en": "Show on the aircraft: the elevator, with which the control wheel raises the nose, and the nosewheel and its strut, which suffer if they touch first",
+   "parts": [
+    "elevator",
+    "nose_wheel_tire",
+    "nose_gear_strut"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "الطفو: المدرج يمر تحتك",
+   "heading_en": "Floating: the runway passes below you",
+   "text": "يبدأ الطفو قبل المدرج بكثير، من سرعة زائدة في الاقتراب النهائي. ومن أسبابها أن تكون عالياً، فتخفض الأنف لتلحق بنقطة التصويب (Aiming point)، فتصل إليها بسرعة لا تحتاجها.\n\nلا تستطيع الآن أن ترفع الأنف إلى وضع الملامسة، لأن السرعة ستحوّل ذلك إلى انتفاخ. ولا تدفع الطائرة إلى الأرض، لأنها قد تلمس بالعجلة الأمامية أولاً (راجع الدرس P200). الحل صبر ولمسات صغيرة: ارفع الأنف قليلاً كلما نقصت السرعة. والتأثير الأرضي (Ground effect) يقلل المقاومة (Drag)، فتنقص السرعة ببطء (راجع الدرس P016).\n\nوالثمن هو طول المدرج. كل ثانية طفو تأكل منه، فيبقى أقل للفرملة. وفي الريح المستعرضة يطول معه الوقت الذي قد تنجرف فيه إلى الجانب.",
+   "text_en": "Floating begins long before the runway, with extra speed on final approach. One cause is being high and lowering the nose to get back to the aiming point. You reach it with speed that you do not need.\n\nNow you cannot raise the nose to the touchdown attitude, because the speed would turn that into a balloon. And you must not push the airplane onto the ground, because it may touch with the nosewheel first (see lesson P200). The answer is patience and small touches: raise the nose a little as the speed falls. Ground effect reduces the drag, so the speed falls slowly (see lesson P016).\n\nThe price is runway length. Every second of floating eats some of it, and less is left for the brakes. And in a crosswind a longer float is more time in which you may drift to the side."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط السرعة، والخانق، وذراع القلّابات",
+   "label_en": "Show in the cockpit: the airspeed tape, the throttle and the flap lever",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "throttle",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "متى تترك الهبوط؟",
+   "title_en": "When do you give up the landing?",
+   "text": "أعد المحاولة (Go-around) في ثلاث حالات: الانتفاخ كبير، أو لن تلمس ضمن الثلث الأول من المدرج، أو الطائرة تنجرف إلى الجانب. القرار المبكر سهل، والمتأخر خطر. في سيسنا 172S تبدأ بالقدرة الكاملة، ثم القلّابات إلى {{fact:flaps.setting_20}}، ثم الصعود بسرعة {{fact:speed.balked_landing}}. وبقية الخطوات في الدرس P084.",
+   "text_en": "Go around in three cases: the balloon is large, or you will not touch down within the first third of the runway, or the airplane is drifting to the side. An early decision is easy, and a late one is dangerous. In the Cessna 172S you start with full power, then the flaps to {{fact:flaps.setting_20}}, then a climb at {{fact:speed.balked_landing}}. The rest of the steps are in lesson P084."
+  },
+  {
+   "type": "check",
+   "q_ar": "كيف تمنع الطفو قبل أن تصل إلى المدرج؟",
+   "q_en": "How do you prevent floating before you reach the runway?",
+   "a_ar": "بالسرعة الصحيحة في الاقتراب النهائي. يعطي دليل 172S مدى {{fact:speed.approach_flaps30}} والقلّابات كاملة، والسرعة الزائدة عليه تتحول إلى طفو. وإذا كنت عالياً فخفض القدرة أو أعد المحاولة، ولا تغطس نحو المدرج.",
+   "a_en": "With the right speed on final approach. The 172S handbook gives a range of {{fact:speed.approach_flaps30}} with full flaps, and speed above it turns into floating. If you are high, reduce the power or go around; do not dive at the runway."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• النظر إلى الأرض القريبة أمام الأنف، فتبدو مسرعة ويأتي السحب زائداً.\n• دفع المقود إلى الأمام بعد الانتفاخ، فتلمس العجلة الأمامية أولاً.\n• البقاء في قمة الانتفاخ والأنف عالٍ بلا قدرة.\n• محاولة إنزال طائرة طافية بالقوة.\n• نسيان تصحيح الريح أثناء الانشغال بالارتفاع.",
+   "text_en": "• Looking at the ground close in front of the nose, so that it seems to rush and the pull is too large.\n• Pushing the control wheel forward after a balloon, so that the nosewheel touches first.\n• Staying at the top of a balloon with the nose high and no power.\n• Trying to force a floating airplane down.\n• Forgetting the wind correction while busy with the height."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الانتفاخ رفع زائد من سحب سريع، والطفو رفع باقٍ من سرعة زائدة. الأول يُصحح بتثبيت الأنف وقدرة قليلة، والثاني بالصبر ولمسات صغيرة. وإذا كان الانتفاخ كبيراً، أو مر الثلث الأول من المدرج، فأفضل هبوط هو الذي تعيده.",
+   "text_en": "A balloon is extra lift from a quick pull, and a float is lift left over from extra speed. You correct the first by holding the nose and adding a little power, and the second by patience and small touches. If the balloon is large, or the first third of the runway has passed, the best landing is the one you try again."
+  }
+ ],
+ "key_terms": [
+  "flare",
+  "ballooning",
+  "floating",
+  "angle_of_attack",
+  "ground_effect",
+  "go_around",
+  "touchdown",
+  "aiming_point"
+ ],
+ "facts_used": [
+  "flaps.setting_20",
+  "speed.balked_landing",
+  "speed.approach_flaps30"
+ ],
+ "parts": [
+  "elevator",
+  "nose_wheel_tire",
+  "nose_gear_strut"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "throttle",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما السبب المباشر للانتفاخ؟",
+   "q_en": "What is the direct cause of a balloon?",
+   "choices_ar": [
+    "ضعف القدرة",
+    "رفع الأنف بسرعة أكبر مما يلزم",
+    "ضغط ناقص في الإطارات",
+    "فرملة مبكرة"
+   ],
+   "choices_en": [
+    "Too little power",
+    "Raising the nose more quickly than needed",
+    "Low tire pressure",
+    "Braking early"
+   ],
+   "answer": 1,
+   "explain_ar": "تكبر زاوية الهجوم فجأة، فيزيد الرفع على الوزن وتصعد الطائرة.",
+   "explain_en": "The angle of attack grows suddenly, so the lift exceeds the weight and the airplane climbs."
+  },
+  {
+   "q_ar": "لماذا تكون قمة الانتفاخ أخطر من الصعود نفسه؟",
+   "q_en": "Why is the top of a balloon more dangerous than the climb itself?",
+   "choices_ar": [
+    "لأن السرعة تكون أعلى ما يمكن",
+    "لأن العجلات تتوقف",
+    "لأن الهواء هناك أبرد",
+    "لأن السرعة نقصت والأنف مرفوع، فقد ينقص الرفع وتسقط الطائرة"
+   ],
+   "choices_en": [
+    "Because the speed is at its highest",
+    "Because the wheels stop",
+    "Because the air there is colder",
+    "Because the speed has fallen with the nose raised, so the lift may fall away and the airplane drops"
+   ],
+   "answer": 3,
+   "explain_ar": "الطائرة أعلى وأبطأ وقريبة من زاوية الهجوم الحرجة.",
+   "explain_en": "The airplane is higher, slower and close to the critical angle of attack."
+  },
+  {
+   "q_ar": "طائرة تطفو فوق المدرج بسرعة زائدة. ما التصرف الصحيح ما دام المدرج يكفي؟",
+   "q_en": "An airplane is floating above the runway with extra speed. What is right as long as there is enough runway?",
+   "choices_ar": [
+    "رفع الأنف قليلاً قليلاً كلما نقصت السرعة",
+    "دفع المقود لتلمس العجلات فوراً",
+    "رفع القلّابات دفعة واحدة",
+    "الضغط على الفرامل"
+   ],
+   "choices_en": [
+    "Raise the nose little by little as the speed falls",
+    "Push the control wheel so that the wheels touch at once",
+    "Raise the flaps all at once",
+    "Press the brakes"
+   ],
+   "answer": 0,
+   "explain_ar": "الدفع يجعل العجلة الأمامية تلمس أولاً، والسحب الكبير يصنع انتفاخاً.",
+   "explain_en": "Pushing makes the nosewheel touch first, and a large pull makes a balloon."
+  },
+  {
+   "q_ar": "مرّ الثلث الأول من المدرج والطائرة ما زالت طافية. ماذا تفعل؟",
+   "q_en": "The first third of the runway has passed and the airplane is still floating. What do you do?",
+   "choices_ar": [
+    "تنتظر أكثر",
+    "تنزل القلّابات أكثر",
+    "تعيد المحاولة",
+    "تطفئ المحرك"
+   ],
+   "choices_en": [
+    "Wait longer",
+    "Lower more flap",
+    "Go around",
+    "Stop the engine"
+   ],
+   "answer": 2,
+   "explain_ar": "ما بقي من المدرج قد لا يكفي للوقوف، والقدرة الكاملة الآن أسهل من الفرملة لاحقاً.",
+   "explain_en": "The runway left may not be enough to stop, and full power now is easier than braking later."
+  },
+  {
+   "q_ar": "أي سبب من هذه يصنع السرعة الزائدة التي تنتهي بالطفو؟",
+   "q_en": "Which of these makes the extra speed that ends in a float?",
+   "choices_ar": [
+    "ريح أمامية ثابتة",
+    "خفض الأنف للحاق بنقطة التصويب من ارتفاع زائد",
+    "إطار مضغوط أكثر من اللازم",
+    "ضوء الهبوط"
+   ],
+   "choices_en": [
+    "A steady headwind",
+    "Lowering the nose to get back to the aiming point from too high",
+    "A tire with too much pressure",
+    "The landing light"
+   ],
+   "answer": 1,
+   "explain_ar": "الطائرة تبادل ارتفاعها بسرعة، وتصل إلى المدرج ومعها هذه السرعة.",
+   "explain_en": "The airplane trades its height for speed, and arrives at the runway with that speed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Estimating Airplane Movement and Height, p. 9-7; Round Out (Flare), pp. 9-8 to 9-9; High Round Out, p. 9-31; Floating During Round Out, p. 9-32; Ballooning During Round Out, pp. 9-32 to 9-33; Go-Arounds, Attitude (left yaw with power), p. 9-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Normal Landing and Balked Landing, pp. 4-22, 4-23, 4-46 and 4-47 (facts only)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task B, PA.IV.B.S9 and S11, p. 20; Task N, p. 35"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

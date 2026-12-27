@@ -1,0 +1,334 @@
+{
+ "id": "P236",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 236,
+ "title_ar": "المطبات: الأسباب والشدة",
+ "title_en": "Turbulence: causes and intensity",
+ "acs": [
+  "I.C"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يذكر الأسباب الثلاثة للاضطراب، ومتى وأين يتوقع كل واحد.",
+  "أن يحكم على شدة الاضطراب بأربع كلمات، مما تفعله الطائرة ومما يحدث داخلها.",
+  "أن يبطئ 172S إلى سرعة المناورة المناسبة لوزنها، ويثبت الوضعية بدل أن يطارد الارتفاع.",
+  "أن يكتب تقرير اضطراب يفهمه من يأتي بعده."
+ ],
+ "objectives_en": [
+  "To name the three causes of turbulence, and when and where to expect each.",
+  "To judge the intensity of turbulence with four words, from what the airplane does and from what happens inside it.",
+  "To slow the 172S to the maneuvering speed for its weight, and to hold the attitude instead of chasing the altitude.",
+  "To make a turbulence report that the next pilot understands."
+ ],
+ "summary_ar": "المطبات ليست كلمة واحدة. سببها قد يكون شمساً أو مبنى أو طبقتين من الريح، وشدتها أربع درجات لها تعريف مكتوب. نرى ما يحدث للطائرة وللحزام وللقلم في كل درجة، ومتى يبطئ طيار 172S، وماذا يقول في اللاسلكي.",
+ "summary_en": "Bumps are not one single thing. The cause may be the sun, a building or two layers of wind, and the intensity has four degrees with a written definition. We see what happens to the airplane, to the belt and to the pencil in each degree, when a 172S pilot slows down, and what to say on the radio.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طيار يقول على اللاسلكي: «مطبات قوية». ماذا يعني؟ قد يكون فنجان قهوة اهتز، وقد تكون طائرة خرجت لحظات عن السيطرة. لهذا توجد أربع كلمات لها تعريف مكتوب ومعنى واحد عند الجميع.\n\nالناس يسمونها مطبات، واسمها الدقيق الاضطراب (Turbulence): حركة غير منتظمة للطائرة، سببها هواء تتغير سرعته أو جهته بسرعة. في هذا الدرس نسأل سؤالين: من أين جاء؟ وكم شدته؟",
+   "text_en": "A pilot says on the radio: \"strong bumps\". What does it mean? Perhaps a cup of coffee shook, and perhaps an airplane was out of control for a moment. That is why there are four words with a written definition and one meaning for everyone.\n\nPeople call them bumps, and the exact name is turbulence: an irregular movement of the airplane, caused by air whose speed or direction changes quickly. In this lesson we ask two questions: where did it come from, and how strong is it?"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أسباب",
+   "heading_en": "Three causes",
+   "text": "الأول الحمل الحراري (Convection): شمس تسخّن الأرض فيصعد هواء وينزل آخر. توقعه بعد ظهر يوم دافئ قليل الريح، تحت الغيوم الركامية وداخلها. فوق قممها يصير الهواء أملس عادة. وإذا كان الهواء جافاً فلا غيوم تنذرك (راجع الدرس P138).\n\nوالثاني ميكانيكي (Mechanical turbulence): ريح تصطدم بشجر أو مبانٍ أو جبال فتتكسر دوامات. يزيد مع سرعة الريح وخشونة الأرض. رأيته خلف حظيرة الطائرات في الدرس P142، وخلف الجبل في الدرس P235.\n\nوالثالث قص الرياح (Wind shear): تياران متجاوران يختلفان في السرعة أو الجهة، والاضطراب عند الحد بينهما. توقعه عند طبقة الانقلاب الحراري وقرب الجبهات. أما الاضطراب في الهواء الصافي (Clear-air turbulence) فأغلبه فوق {{fact:awh.cat_level}}، أي أعلى من السقف العملي لطائرتك {{fact:perf.service_ceiling}}.",
+   "text_en": "The first is convection: the sun heats the ground, so some air rises and other air sinks. Expect it on a warm afternoon with little wind, below and inside cumulus clouds. Above their tops the air is usually smooth. If the air is dry, there are no clouds to warn you (see lesson P138).\n\nThe second is mechanical turbulence: wind strikes trees, buildings or mountains and breaks into eddies. It grows with the wind speed and with the roughness of the ground. You saw it behind the hangar in lesson P142, and behind the mountain in lesson P235.\n\nThe third is wind shear: two currents side by side differ in speed or direction, and the turbulence is at the border between them. Expect it at a temperature inversion and near fronts. Clear-air turbulence is mostly above {{fact:awh.cat_level}}, which is higher than the service ceiling of your airplane, {{fact:perf.service_ceiling}}."
+  },
+  {
+   "type": "text",
+   "heading": "أربع كلمات للشدة",
+   "heading_en": "Four words for the intensity",
+   "text": "الشدة تُعرف من أثرها، لا من خوفك. خفيف (Light): تغيرات صغيرة عابرة في الارتفاع أو الوضعية، وشد خفيف على الحزام، وقد يتحرك شيء غير مثبت قليلاً. متوسط (Moderate): تغيرات أوضح، والسرعة تتأرجح، والحزام يشدك فعلاً، والأشياء تسقط من مكانها. لكن الطائرة تبقى تحت سيطرتك طوال الوقت.\n\nشديد (Severe): تغيرات كبيرة مفاجئة، وتأرجح كبير في السرعة، والحزام يمسكك بعنف، والأشياء تتطاير. وقد تخرج الطائرة لحظات عن السيطرة. بالغ الشدة (Extreme): الطائرة تُقذف بعنف، والسيطرة شبه مستحيلة، وقد يتضرر الهيكل.",
+   "text_en": "The intensity is known by its effect, not by your fear. Light: small, passing changes in altitude or attitude, a slight strain on the belt, and a loose object may move a little. Moderate: clearer changes, the airspeed swings, the belt really pulls you, and objects fall from their place. But the airplane stays under your control all the time.\n\nSevere: large, sudden changes, a large swing in the airspeed, the belt holds you violently, and objects fly about. The airplane may be out of control for moments. Extreme: the airplane is thrown about violently, control is practically impossible, and the structure may be damaged."
+  },
+  {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "belt_pencil",
+   "caption": "داخل المقصورة: الحزام والقلم والقارورة والسرعة. وتحتها خط ارتفاع الرحلة نفسها وهو يُرسم.",
+   "caption_en": "Inside the cabin: the belt, the pencil, the bottle and the airspeed. Below, the altitude line of the same flight as it is drawn.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "خفيف: الطائرة تهتز قليلاً، والحزام يشد شداً خفيفاً، والقلم يتحرك في مكانه. السرعة شبه ثابتة.",
+     "text_en": "Light: the airplane shakes a little, the belt strains slightly, and the pencil moves in its place. The airspeed is almost steady."
+    },
+    {
+     "at": 0.2,
+     "show": 0.37,
+     "text": "متوسط: الحزام يشدك فعلاً، والقلم يسقط إلى الأرضية، والسرعة تتأرجح. لكن الطائرة تطيعك طوال الوقت.",
+     "text_en": "Moderate: the belt really pulls you, the pencil falls to the floor, and the airspeed swings. But the airplane obeys you all the time."
+    },
+    {
+     "at": 0.4,
+     "show": 0.56,
+     "text": "شديد: تغيرات كبيرة مفاجئة، والحزام يمسكك بعنف، والأشياء تتطاير. قد تخرج الطائرة لحظات عن السيطرة.",
+     "text_en": "Severe: large, sudden changes, the belt holds you violently, and objects fly about. The airplane may be out of control for moments."
+    },
+    {
+     "at": 0.59,
+     "show": 0.74,
+     "text": "بالغ الشدة: الطائرة تُقذف بعنف والسيطرة شبه مستحيلة. لا مهارة تنفع هنا، والحل ألا تصل إليه.",
+     "text_en": "Extreme: the airplane is thrown about violently and control is practically impossible. No skill helps here; the answer is not to reach it."
+    },
+    {
+     "at": 0.77,
+     "show": 0.98,
+     "text": "الرحلة مرة ثانية: عند أول هزة يبطئ الطيار إلى سرعة المناورة {{fact:speed.va_2550}} بالوزن الأقصى، ويستدير خارجاً.",
+     "text_en": "The flight again: at the first bump the pilot slows to the maneuvering speed, {{fact:speed.va_2550}} at maximum weight, and turns out of it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الهزهزة، والمدة، وحجم الطائرة",
+   "heading_en": "Chop, duration and the size of the airplane",
+   "text": "إذا كانت الهزات سريعة شبه منتظمة ولا تغيّر ارتفاعك ولا وضعيتك تغيراً يُذكر، فاسمها هزهزة (Chop)، خفيفة أو متوسطة. تشبه سيارة على طريق محصّب.\n\nوالمدة لها كلمات أيضاً: عرضي (Occasional) لأقل من ثلث الوقت، ومتقطع (Intermittent) من الثلث إلى الثلثين، ومستمر (Continuous) لأكثر من الثلثين.\n\nوالهواء نفسه لا يهز الجميع بالقدر نفسه. فالأثر يختلف مع حجم الطائرة. لذلك يذكر التقرير نوع الطائرة، ولذلك قد يكون «خفيف» من طائرة كبيرة أكثر من خفيف عندك.",
+   "text_en": "If the bumps are quick and almost regular and hardly change your altitude or your attitude, the name is chop, light or moderate. It is like a car on a gravel road.\n\nDuration has its words too: occasional for less than one third of the time, intermittent from one third to two thirds, and continuous for more than two thirds.\n\nThe same air does not shake everyone by the same amount. The effect differs with the size of the airplane. That is why the report names the type of aircraft, and why a \"light\" from a large airplane may be more than light for you."
+  },
+  {
+   "type": "text",
+   "heading": "أبطئ أولاً",
+   "heading_en": "Slow down first",
+   "text": "حين تسرع تضربك الهبّة نفسها بحمل أكبر على الجناح. لذلك تبطئ إلى سرعة المناورة (Maneuvering speed)، والدرس P015 شرح لماذا تحمي الهيكل. والدليل يعطي السرعات نفسها حداً موصى به لدخول الهواء المضطرب: {{fact:speed.va_2550}} عند {{fact:weight.max_takeoff_landing}}، و{{fact:speed.va_2200}} عند {{fact:weight.va_table_mid}}، و{{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}. الأخف يبطئ أكثر.\n\nولا تبطئ كثيراً: تحتاج إلى هامش فوق الانهيار، لأن الهبّات تنقص السرعة فجأة. ثم ثبّت الوضعية والقدرة، ودع الارتفاع يتغير قليلاً. مطاردة الارتفاع بحركات كبيرة تزيد الحمل على الهيكل.",
+   "text_en": "When you are fast, the same gust strikes you with a greater load on the wing. So you slow to the maneuvering speed, and lesson P015 explained why it protects the structure. The manual gives the same speeds as the recommended maximum for entering turbulent air: {{fact:speed.va_2550}} at {{fact:weight.max_takeoff_landing}}, {{fact:speed.va_2200}} at {{fact:weight.va_table_mid}}, and {{fact:speed.va_1900}} at {{fact:weight.va_table_low}}. The lighter airplane slows more.\n\nDo not slow too much: you need a margin above the stall, because gusts take airspeed away suddenly. Then hold the attitude and the power, and let the altitude change a little. Chasing the altitude with large movements adds load to the structure."
+  },
+  {
+   "type": "cockpit",
+   "label": "ما تنظر إليه في الاضطراب: السرعة أولاً، ثم الأفق، ويدك على الخانق",
+   "label_en": "What you look at in turbulence: the airspeed first, then the horizon, with your hand on the throttle",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "attitude",
+    "throttle"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "ما يمسكك ويمسك أشياءك: الحزام وشبكة الأمتعة",
+   "label_en": "What holds you and your things: the belt and the baggage net",
+   "parts": [
+    "safety_belts",
+    "baggage_net"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "قبل الاضطراب وفيه وبعده",
+   "title_en": "Before, during and after turbulence",
+   "items": [
+    "قبل الإقلاع: اقرأ التنبؤ وتقارير الطيارين، وأحكم الأحزمة، وثبّت كل شيء سائب، حتى القلم.",
+    "عند أول هزة: خفف القدرة حتى تصل إلى سرعة المناورة لوزنك.",
+    "ثبّت الجناحين والوضعية بحركات صغيرة، ولا تطارد الارتفاع.",
+    "ابحث عن المخرج حسب السبب: فوق الغيوم الركامية الصغيرة من غير أن تدخلها، أو ابتعد عن الجبل والمباني، أو غيّر ارتفاعك عن طبقة القص.",
+    "إذا ازداد فاستدر إلى الهواء الذي جئت منه. ثم أبلغ: المكان، والوقت العالمي، والشدة، وهل كنت في الغيوم أو قربها، والارتفاع، ونوع الطائرة، والمدة."
+   ],
+   "items_en": [
+    "Before takeoff: read the forecast and the pilot reports, tighten the belts, and secure every loose thing, even the pencil.",
+    "At the first bump: reduce the power until you reach the maneuvering speed for your weight.",
+    "Keep the wings and the attitude steady with small movements, and do not chase the altitude.",
+    "Look for the way out according to the cause: above the small cumulus clouds without entering them, or away from the mountain and the buildings, or another altitude outside the shear layer.",
+    "If it grows, turn back to the air you came from. Then report: the place, the UTC time, the intensity, whether you were in or near clouds, the altitude, the type of aircraft, and the duration."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "شديد وبالغ الشدة: لا تدخلهما",
+   "title_en": "Severe and extreme: do not enter them",
+   "text": "هاتان الكلمتان ليستا تحدياً للمهارة. في العاصفة الرعدية قد تكفي هبّة لتجعل الجناح ينهار عند سرعة المناورة، أو لتضر الهيكل عند سرعة التطواف. إذا ذكرهما تنبؤ أو تقرير على طريقك فلا تقلع، أو اختر طريقاً آخر.",
+   "text_en": "These two words are not a test of skill. In a thunderstorm, one gust may be enough to stall the wing at the maneuvering speed, or to damage the structure at cruise speed. If a forecast or a report names them on your route, do not take off, or choose another route."
+  },
+  {
+   "type": "check",
+   "q_ar": "سقطت الخريطة عن لوحة القيادة، وشدك الحزام بوضوح، والسرعة تتأرجح، لكن الطائرة تستجيب لك طوال الوقت. ما الكلمة الصحيحة؟",
+   "q_en": "The chart fell off the panel, the belt clearly pulled you, and the airspeed swings, but the airplane answers you all the time. What is the right word?",
+   "a_ar": "متوسط. الأشياء خرجت من مكانها والسرعة تتأرجح، لكنك لم تفقد السيطرة ولا لحظة. لو خرجت الطائرة لحظات عن السيطرة لكان شديداً.",
+   "a_en": "Moderate. Objects left their place and the airspeed swings, but you did not lose control for a moment. If the airplane had been out of control for moments, it would be severe."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تصف الاضطراب بخوفك لا بأثره. وأن تحفظ سرعة مناورة واحدة وتنسى أن الأخف يبطئ أكثر. وأن تنتظر حتى يشتد قبل أن تبطئ. وأن تترك قلماً أو قارورة سائبة في المقصورة. وأن تمر في مطبات ولا تخبر أحداً.",
+   "text_en": "To describe turbulence by your fear and not by its effect. To remember one maneuvering speed and forget that the lighter airplane slows more. To wait until it is strong before you slow down. To leave a pencil or a bottle loose in the cabin. To pass through bumps and tell no one."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ثلاثة أسباب: حمل حراري، وعوائق في طريق الريح، وقص رياح. وأربع كلمات: خفيف ومتوسط وشديد وبالغ الشدة، تُعرف من أثرها على الطائرة والحزام والأشياء. عند أول هزة أبطئ إلى سرعة المناورة لوزنك، وثبّت الوضعية، وابحث عن المخرج، ثم أبلغ.",
+   "text_en": "Three causes: convection, obstacles in the way of the wind, and wind shear. Four words: light, moderate, severe and extreme, known by their effect on the airplane, the belt and the objects. At the first bump, slow to the maneuvering speed for your weight, hold the attitude, look for the way out, and then report."
+  }
+ ],
+ "key_terms": [
+  "turbulence",
+  "convection",
+  "mechanical_turbulence",
+  "wind_shear",
+  "clear_air_turbulence",
+  "chop",
+  "maneuvering_speed",
+  "load_factor",
+  "pirep",
+  "safety_belt"
+ ],
+ "facts_used": [
+  "awh.cat_level",
+  "perf.service_ceiling",
+  "speed.va_2550",
+  "weight.max_takeoff_landing",
+  "speed.va_2200",
+  "weight.va_table_mid",
+  "speed.va_1900",
+  "weight.va_table_low",
+  "speed.vno"
+ ],
+ "parts": [
+  "safety_belts",
+  "baggage_net"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "بعد ظهر دافئ وريح خفيفة وغيوم ركامية صغيرة. ما سبب المطبات غالباً، وأين الهواء أملس؟",
+   "q_en": "A warm afternoon, a light wind and small cumulus clouds. What most likely causes the bumps, and where is the air smooth?",
+   "choices_ar": [
+    "قص رياح، والهواء أملس تحت الغيوم",
+    "حمل حراري، والهواء أملس عادة فوق قمم الغيوم",
+    "مبانٍ، والهواء أملس داخل الغيوم",
+    "التيار النفاث، ولا هواء أملس"
+   ],
+   "choices_en": [
+    "Wind shear, and the air is smooth below the clouds",
+    "Convection, and the air is usually smooth above the cloud tops",
+    "Buildings, and the air is smooth inside the clouds",
+    "The jet stream, and there is no smooth air"
+   ],
+   "answer": 1,
+   "explain_ar": "الشمس تسخن الأرض فيصعد الهواء وينزل. وقمة الغيمة الركامية تعلّم نهاية الصعود تقريباً.",
+   "explain_en": "The sun heats the ground, and the air rises and sinks. The top of the cumulus roughly marks where the rising ends."
+  },
+  {
+   "q_ar": "ما الفرق بين المتوسط والشديد؟",
+   "q_en": "What is the difference between moderate and severe?",
+   "choices_ar": [
+    "في الشديد قد تخرج الطائرة لحظات عن السيطرة، وفي المتوسط تبقى تحتها دائماً",
+    "الشديد يحدث داخل الغيوم فقط",
+    "المتوسط لا يغيّر السرعة أبداً",
+    "الشديد يدوم وقتاً أطول"
+   ],
+   "choices_en": [
+    "In severe the airplane may be out of control for moments, and in moderate it always stays under control",
+    "Severe happens only inside clouds",
+    "Moderate never changes the airspeed",
+    "Severe lasts a longer time"
+   ],
+   "answer": 0,
+   "explain_ar": "الشدة تُقاس بأثرها على الطائرة ومن فيها، لا بمكانها ولا بمدتها.",
+   "explain_en": "The intensity is judged by the effect on the airplane and the people in it, not by the place or the duration."
+  },
+  {
+   "q_ar": "هزات سريعة شبه منتظمة لا تغيّر الارتفاع ولا الوضعية، لأكثر من ثلثي الوقت. كيف تبلغ عنها؟",
+   "q_en": "Quick, almost regular bumps that change neither the altitude nor the attitude, for more than two thirds of the time. How do you report them?",
+   "choices_ar": [
+    "اضطراب شديد عرضي",
+    "اضطراب متوسط متقطع",
+    "اضطراب بالغ الشدة",
+    "هزهزة خفيفة مستمرة"
+   ],
+   "choices_en": [
+    "Occasional severe turbulence",
+    "Intermittent moderate turbulence",
+    "Extreme turbulence",
+    "Continuous light chop"
+   ],
+   "answer": 3,
+   "explain_ar": "لا تغير في الارتفاع أو الوضعية يعني هزهزة، وأكثر من الثلثين يعني مستمرة.",
+   "explain_en": "No change of altitude or attitude means chop, and more than two thirds means continuous."
+  },
+  {
+   "q_ar": "تطير وحدك ووزن الطائرة {{fact:weight.va_table_low}}، وبدأت المطبات. إلى أي سرعة تبطئ؟",
+   "q_en": "You fly alone at a weight of {{fact:weight.va_table_low}}, and the bumps begin. To which speed do you slow?",
+   "choices_ar": [
+    "{{fact:speed.vno}}، لأنها نهاية القوس الأخضر",
+    "{{fact:speed.va_2550}}، فهي سرعة المناورة دائماً",
+    "{{fact:speed.va_1900}} أو أقل قليلاً، مع هامش فوق الانهيار",
+    "سرعة الانهيار تقريباً، فالأبطأ أفضل"
+   ],
+   "choices_en": [
+    "{{fact:speed.vno}}, because it is the end of the green arc",
+    "{{fact:speed.va_2550}}, because that is always the maneuvering speed",
+    "{{fact:speed.va_1900}} or a little less, with a margin above the stall",
+    "About the stall speed, because slower is better"
+   ],
+   "answer": 2,
+   "explain_ar": "سرعة المناورة تنقص مع الوزن. والإبطاء الزائد يترك هامشاً صغيراً فوق الانهيار.",
+   "explain_en": "The maneuvering speed falls with the weight. Slowing too much leaves a small margin above the stall."
+  },
+  {
+   "q_ar": "تقرير من طائرة كبيرة يقول «اضطراب خفيف» على طريقك وارتفاعك. ماذا تفهم؟",
+   "q_en": "A report from a large airplane says \"light turbulence\" on your route and altitude. What do you understand?",
+   "choices_ar": [
+    "أن الهواء هادئ تماماً لك",
+    "أن التقرير لا يفيدك أبداً",
+    "أن 172S لا تهتز في الهواء نفسه",
+    "أن أثره عليك قد يكون أشد، لأن طائرتك أصغر"
+   ],
+   "choices_en": [
+    "That the air is completely calm for you",
+    "That the report is of no use to you",
+    "That a 172S does not shake in the same air",
+    "That its effect on you may be stronger, because your airplane is smaller"
+   ],
+   "answer": 3,
+   "explain_ar": "أثر الهواء نفسه يختلف مع حجم الطائرة، ولهذا يذكر التقرير نوعها.",
+   "explain_en": "The effect of the same air differs with the size of the airplane, and that is why the report names its type."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 19, Turbulence, p. 19-1; Convective Turbulence, pp. 19-2 to 19-3; Mechanical Turbulence, pp. 19-4 to 19-5; Wind Shear Turbulence and CAT, pp. 19-5 to 19-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-1-21, PIREPs Relating to Turbulence, p. 7-1-60; Table 7-1-11, p. 7-1-61"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Airspeed Limitations, p. 2-4; Section 4, Maximum Recommended Turbulent Air Penetration Speed, p. 4-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Rough Air, p. 5-37"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 10, Turbulence, p. 10-23"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الاضطراب في الهواء الصافي أغلبه فوق {{fact:awh.cat_level}}",
+   "reason": "الرقم مقروء من AWH p. 19-6 وحاشية جدول AIM p. 7-1-61، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

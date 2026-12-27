@@ -1,0 +1,312 @@
+{
+ "id": "E169",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 169,
+ "title_ar": "حماية السمع والعينين واليدين",
+ "title_en": "Hearing, eye and hand protection",
+ "ata": [
+  "12"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يشرح كيف يضر الضجيج السمع بالتراكم وبالصوت الحاد القصير.",
+  "أن يختار واقي الأذن والعين واليد من الخطر نفسه، لا من العادة.",
+  "أن يعرف حدود كل واقٍ: ما يحميك منه وما لا يحميك منه.",
+  "أن يتصرف في الثواني الأولى حين يصل سائل إلى الجلد أو العين."
+ ],
+ "objectives_en": [
+  "Explain how noise harms hearing, by building up and by short sharp sound.",
+  "Choose the protection for ears, eyes and hands from the hazard itself, not from habit.",
+  "Know the limits of each protection: what it guards you from and what it does not.",
+  "Act in the first seconds when a fluid reaches the skin or an eye."
+ ],
+ "summary_ar": "كيف تحمي سمعك وعينيك ويديك حول 172S وفي الورشة: ما الذي يؤذي كلاً منها، وأي واقٍ يناسبه، وما حدوده، وماذا تفعل إن وصل السائل إليك.",
+ "summary_en": "How to protect your hearing, eyes and hands around the 172S and in the shop: what harms each of them, which protection suits it, what its limits are, and what to do if a fluid reaches you.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "القطعة الوحيدة التي لا بديل لها",
+   "heading_en": "The only part with no replacement",
+   "text": "تفحص مروحة 172S فتجد حزّة، فتُصلح أو تُبدّل. وتفحص إطاراً فتجده مهترئاً فتبدّله. لكن لا مخزن يعطيك طبلة أذن أو عيناً أو جلداً جديداً.\n\nالخطر حول الطائرة لا يبدو دائماً خطراً: صوت مثقاب، أو رذاذ صغير، أو خرقة مبللة بمذيب. وله ثلاثة مداخل إلى جسمك: الأذن والعين والجلد. لكل مدخل واقٍ، ولكل واقٍ حدود. معدات الحماية الشخصية (Personal protective equipment, PPE) جزء من العدة، كالمفتاح والمصباح.",
+   "text_en": "You inspect the propeller of a 172S and find a nick, so it is repaired or replaced. You inspect a tire, find it worn, and change it. But no store will give you a new eardrum, a new eye or new skin.\n\nThe danger around an airplane does not always look like danger: the sound of a drill, a small splash, a rag wet with solvent. It has three ways into your body: the ear, the eye and the skin. Each way in has its protection, and each protection has its limits. Personal protective equipment is part of the tool kit, like the wrench and the lamp."
+  },
+  {
+   "type": "text",
+   "heading": "الأذن: الضرر يتراكم",
+   "heading_en": "The ear: the harm adds up",
+   "text": "على الساحة لا يوجد مصدر واحد للضجيج: محركات طائرات، وشاحنات وقود، ومعدات أرضية، ولكل منها تردد خاص. مجتمعةً قد تسبب فقدان السمع (Hearing loss).\n\nوفي الحظيرة يختلف الأمر. مسدس البرشمة أو المثقاب الهوائي على قشرة الجناح يطلق صوتاً حاداً عالي التردد، وحتى التعرض القصير له قد يضر السمع. والتعرض المستمر يضره فعلاً.\n\nالصوت طاقة تنتشر، فكلما ابتعدت عن مصدره ضعف ما يصل إليك. فأول حماية مجانية: ابتعد إن لم يكن لك عمل هناك. والثانية واقي الأذن (Hearing protection)، وهو نوعان: خارجي يغطي الأذن كلها، وداخلي يدخل قناة الأذن. كلاهما يقلل الصوت الذي يبلغ طبلة الأذن، ولا يلغيه. ولهذا الواقي ثمن: قد لا تسمع من يناديك أو محركاً يقترب، فعوّض ذلك بعينيك.",
+   "text_en": "On the ramp there is not one source of noise: airplane engines, fuel trucks and ground equipment, each with a frequency of its own. Together they can cause hearing loss.\n\nIn the hangar it is different. A rivet gun or an air drill on the wing skin gives off a sharp, high-frequency sound, and even a short exposure to it can harm the hearing. Continued exposure does harm it.\n\nSound is energy that spreads out, so the farther you are from its source, the weaker it is when it reaches you. So the first protection is free: move away if you have no work there. The second is hearing protection, of two kinds: external, which covers the whole ear, and internal, which goes into the ear canal. Both reduce the sound that reaches the eardrum, and neither removes it. And this protection has a price: you may not hear someone calling you or an engine coming near, so make up for it with your eyes."
+  },
+  {
+   "type": "text",
+   "heading": "العين: لا وقت للرمش",
+   "heading_en": "The eye: no time to blink",
+   "text": "ثقب لوح، أو جلخ أداة، أو ضرب معدن بمطرقة، أو قص سلك: كلها تطلق شظايا أسرع من رمشة العين. البس نظارات الأمان (Safety goggles) قبل أن تشغّل الأداة، حتى لو كان على الجلاخة درع زجاجي. الدرع يحمي من جهة واحدة، والنظارة المحكمة على الوجه والأنف تحمي من الجهات كلها.\n\nوالسوائل تصل إلى العين أيضاً: وقود يرتد من فتحة الخزان، وسائل هيدروليكي تحت ضغط من خط المكبح، وحمض البطارية. وعند صب الأحماض أو خلطها يُلبس واقي الوجه (Face shield).\n\nولا تلبس عدسات لاصقة في الورشة حتى تحت النظارة: بعض المذيبات قد تُذيب العدسة، والغبار ينحبس تحتها.",
+   "text_en": "Drilling a panel, grinding a tool, striking metal with a hammer, cutting a wire: all of them throw off chips faster than you can blink. Put on safety goggles before you start the tool, even if the grinder has a glass shield. The shield guards from one side, and goggles that fit firmly against the face and nose guard from every side.\n\nFluids reach the eye too: fuel splashing back from the filler opening, hydraulic fluid under pressure from the brake line, and battery acid. When acids are poured or mixed, a face shield is worn.\n\nAnd do not wear contact lenses in the shop, even under goggles: some solvents may melt the lens, and dust gets trapped under it."
+  },
+  {
+   "type": "text",
+   "heading": "اليد: القفاز يُختار من السائل",
+   "heading_en": "The hand: the glove is chosen from the fluid",
+   "text": "جلد يديك ليس حاجزاً تاماً. بعض المذيبات يمر منه إلى الجسم، وحمض بطارية الرصاص يحرقه. والسائل الهيدروليكي في كثير من الطائرات الكبيرة، وأساسه إستر الفوسفات (Phosphate ester)، يذيب دهونه فيجف وقد يلتهب. سائل مكابح 172S من نوع آخر، زيت معدني، لكن القفاز والنظارة يُلبسان مع كل سائل هيدروليكي.\n\nالقفاز (Protective gloves) المناسب هو الذي لا ينفذ منه هذا السائل بالذات، فاقرأ نوعه في نشرة السلامة (الدرس E172). والقفاز المبلل من الداخل أسوأ من عدمه، لأنه يُبقي السائل على جلدك.\n\nوللقفاز حد: هو يحمي من السائل ومن الحافة الحادة، لا من أداة تدور. قرب مثقاب عمودي أو مخرطة قد يلتقطه الجزء الدوّار ويسحب اليد معه. اخلعه هناك وثبّت القطعة بملزمة بدل يدك.\n\nوالهواء المضغوط لا يُستعمل أبداً لتنظيف اليدين أو الملابس. الضغط يدفع الذرات تحت الجلد فيلتهب.",
+   "text_en": "The skin of your hands is not a complete barrier. Some solvents pass through it into the body, and the acid of a lead battery burns it. The hydraulic fluid of many large aircraft, based on phosphate ester, dissolves its fats so that it dries and may become inflamed. The brake fluid of the 172S is of another kind, a mineral oil, but gloves and goggles are worn with every hydraulic fluid.\n\nThe right protective glove is the one that this particular fluid does not pass through, so read its type in the safety data sheet (lesson E172). And a glove that is wet inside is worse than none, because it keeps the fluid on your skin.\n\nA glove has a limit: it guards against a fluid and a sharp edge, not against a tool that turns. Near a drill press or a lathe, the turning part may catch it and pull the hand along. Take it off there, and hold the work with a clamp instead of your hand.\n\nAnd compressed air is never used to clean hands or clothes. The pressure drives particles under the skin, and it becomes infected."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "three_ways_in",
+   "caption": "فني يثقب لوحاً ثم يخدم البطارية. راقب ما يصل إلى عينه وأذنه ويده بلا واقٍ، ثم معه.",
+   "caption_en": "A technician drills a panel, then services the battery. Watch what reaches his eye, ear and hand without protection, then with it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.08,
+     "text": "ثلاثة مداخل إلى جسمك: العين والأذن والجلد. كلها مكشوفة الآن.",
+     "text_en": "Three ways into your body: the eye, the ear and the skin. All of them are open now."
+    },
+    {
+     "at": 0.12,
+     "show": 0.25,
+     "text": "المثقاب يعمل. الشظايا تطير نحو الوجه أسرع من رمشة العين.",
+     "text_en": "The drill is running. The chips fly towards the face faster than the eye can blink."
+    },
+    {
+     "at": 0.29,
+     "show": 0.4,
+     "text": "نظارة محكمة على الوجه والأنف. الشظايا نفسها تصطدم بها وتسقط.",
+     "text_en": "Goggles that fit against the face and nose. The same chips strike them and fall."
+    },
+    {
+     "at": 0.44,
+     "show": 0.55,
+     "text": "لكن الصوت ما زال يصل. داخل قناة الأذن موجة قوية تضرب الطبلة.",
+     "text_en": "But the sound still gets through. Inside the ear canal a strong wave beats on the eardrum."
+    },
+    {
+     "at": 0.59,
+     "show": 0.69,
+     "text": "مع واقي الأذن تبقى الموجة لكنها أضعف كثيراً. هو يقلل الصوت ولا يلغيه.",
+     "text_en": "With hearing protection the wave is still there but much weaker. It reduces the sound and does not remove it."
+    },
+    {
+     "at": 0.73,
+     "show": 0.82,
+     "text": "عمل آخر وخطر آخر: قطرة من حمض البطارية تسقط على يد عارية فتحرقها.",
+     "text_en": "Another job, another danger: a drop of battery acid falls on a bare hand and burns it."
+    },
+    {
+     "at": 0.86,
+     "show": 0.97,
+     "text": "القفاز المناسب يوقف القطرة. الواقي يُختار من الخطر: لكل عمل واقيه.",
+     "text_en": "The right glove stops the drop. Protection is chosen from the danger: to each job its own."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تبدأ: ثلاثة أسئلة (بكلماتنا)",
+   "title_en": "Before you start: three questions (in our own words)",
+   "items": [
+    "ما الذي سيطير؟ شظايا أو غبار أو رذاذ: نظارات محكمة، ومع الأحماض واقي الوجه فوقها.",
+    "ما الذي سيصدر صوتاً، لي ولمن حولي؟ واقي الأذن قبل أن تبدأ الأداة، ونبّه جارك.",
+    "ما الذي سيلمس جلدي؟ قفاز يناسب السائل. وإن كانت الأداة تدور فلا قفاز بل ملزمة.",
+    "أين الماء النظيف؟ اعرف مكانه قبل أن تفتح أي مادة أكّالة."
+   ],
+   "items_en": [
+    "What will fly? Chips, dust or splashes: close-fitting goggles, and with acids a face shield as well.",
+    "What will make a noise, for me and for those around me? Hearing protection before the tool starts, and warn your neighbor.",
+    "What will touch my skin? A glove that suits the fluid. And if the tool turns, no glove but a clamp.",
+    "Where is the clean water? Know its place before you open any corrosive material."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "وصل السائل إليك: الثواني الأولى",
+   "title_en": "The fluid has reached you: the first seconds",
+   "text": "على الجلد: اغسل بالماء فوراً وكثيراً، وأزل القطعة المبللة من ملابسك. الوقود والزيت والسائل الهيدروليكي تُزال في أسرع وقت، للحريق وللصحة. حمض البطارية: ماء كثير، ثم بيكربونات الصوديوم لمعادلته.\n\nفي العين: ماء نظيف فوراً ودون توقف، ونادِ من يساعدك ويطلب الطبيب. ثم خذ معك اسم المادة أو نشرتها. وهذا الدرس للتعليم، وليس بديلاً عن الإسعاف.",
+   "text_en": "On the skin: wash with water at once and plenty of it, and take off the wet clothing. Fuel, oil and hydraulic fluid are removed as soon as possible, because of fire and because of health. Battery acid: plenty of water, then bicarbonate of soda to neutralize it.\n\nIn the eye: clean water at once and without stopping, and call someone who can help you and send for a doctor. Then take the name of the substance or its sheet with you. This lesson is for learning and does not replace first aid."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: مواضع تحتاج واقياً في الصيانة اليومية",
+   "label_en": "Show on the airplane: places that call for protection in everyday maintenance",
+   "parts": [
+    "battery",
+    "brake_line",
+    "fuel_filler_cap",
+    "oil_filter",
+    "wing_skin"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "check",
+   "q_ar": "زميلك يثقب لوحاً ويلبس نظارته وواقي أذنه، وأنت تمسك له المصباح بلا شيء. من يحتاج الواقي؟",
+   "q_en": "Your colleague is drilling a panel with goggles and hearing protection on, and you are holding the lamp for him with nothing. Who needs the protection?",
+   "a_ar": "أنت أيضاً. الشظايا والصوت لا يفرقان بين من يمسك المثقاب ومن يقف بجانبه. البس مثله قبل أن يبدأ، أو ابتعد.",
+   "a_en": "You do too. The chips and the sound do not distinguish between the one holding the drill and the one standing beside him. Put on the same as he has before he starts, or move away."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أخطاء تتكرر: «ثقب واحد فقط» بلا نظارة. ورفع واقي الأذن للحديث والأداة تعمل. ونظارة على الجبهة لا على العين. وغسل اليدين بالوقود أو المذيب لإزالة الشحم. وقفاز قطني مع مادة سائلة.\n\nوالخلاصة: اسأل ماذا سيطير، وماذا سيُسمع، وماذا سيلمسني. النظارة المحكمة قبل الأداة، وواقي الأذن قبل الصوت، والقفاز بحسب السائل. والماء النظيف قريب. ما تحميه هنا لا يُطلب من المخزن.",
+   "text_en": "Mistakes that keep coming back: \"just one hole\" without goggles. Lifting the hearing protection to talk while the tool is running. Goggles on the forehead and not on the eyes. Washing the hands with fuel or solvent to remove grease. A cotton glove with a liquid substance.\n\nIn short: ask what will fly, what will be heard, and what will touch me. Close-fitting goggles before the tool, hearing protection before the sound, and the glove according to the fluid. Clean water nearby. What you protect here cannot be ordered from the store."
+  }
+ ],
+ "key_terms": [
+  "ppe",
+  "hearing_loss",
+  "hearing_protection",
+  "safety_goggles",
+  "face_shield",
+  "protective_gloves",
+  "safety_data_sheet"
+ ],
+ "facts_used": [],
+ "parts": [
+  "battery",
+  "brake_line",
+  "fuel_filler_cap",
+  "oil_filter",
+  "wing_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يحتاج مسدس البرشمة إلى واقٍ حتى لدقائق؟",
+   "q_en": "Why does a rivet gun call for protection even for a few minutes?",
+   "choices_ar": [
+    "لأن صوته عالي التردد وقد يضر السمع في تعرض قصير",
+    "لأنه أعلى من صوت أي محرك",
+    "لأنه يسخّن الأذن",
+    "لأن الواقي يزيد دقة البرشمة"
+   ],
+   "choices_en": [
+    "Because its sound is of high frequency and can harm the hearing in a short exposure",
+    "Because it is louder than any engine",
+    "Because it heats the ear",
+    "Because the protection makes riveting more exact"
+   ],
+   "answer": 0,
+   "explain_ar": "الصوت الحاد القصير قد يضر، والتعرض المستمر يضر فعلاً. لذلك يُلبس الواقي قبل أول ضربة.",
+   "explain_en": "A short sharp sound can do harm, and continued exposure does. So the protection goes on before the first blow."
+  },
+  {
+   "q_ar": "على الجلاخة درع زجاجي سليم. هل تلبس نظارات محكمة؟",
+   "q_en": "The grinder has a sound glass shield. Do you wear close-fitting goggles?",
+   "choices_ar": [
+    "لا، الدرع يكفي",
+    "فقط إن كانت القطعة كبيرة",
+    "نعم، دائماً",
+    "فقط إن كان الدرع مخدوشاً"
+   ],
+   "choices_en": [
+    "No, the shield is enough",
+    "Only if the work is large",
+    "Yes, always",
+    "Only if the shield is scratched"
+   ],
+   "answer": 2,
+   "explain_ar": "الدرع في جهة واحدة، والشظية قد تأتي من الجانب. النظارة المحكمة على الوجه والأنف هي التي تغلق الطريق.",
+   "explain_en": "The shield is on one side, and a chip may come from the side. Goggles that fit firmly against the face and nose are what close the way."
+  },
+  {
+   "q_ar": "متى تخلع القفاز؟",
+   "q_en": "When do you take the glove off?",
+   "choices_ar": [
+    "حين تصب مذيباً",
+    "حين تعمل قرب أداة تدور قد تلتقطه",
+    "حين تلمس حافة لوح مقصوص",
+    "حين تضيف حمضاً"
+   ],
+   "choices_en": [
+    "When you pour a solvent",
+    "When you work near a turning tool that may catch it",
+    "When you touch the edge of a cut panel",
+    "When you add acid"
+   ],
+   "answer": 1,
+   "explain_ar": "القفاز يحمي من السائل والحافة. قرب الجزء الدوّار يصبح هو الخطر لأنه يُسحب واليد فيه.",
+   "explain_en": "A glove guards against fluid and edges. Near a turning part it becomes the danger, because it is pulled in with the hand inside it."
+  },
+  {
+   "q_ar": "سقطت قطرات من حمض البطارية على ساعدك. ما أول ما تفعل؟",
+   "q_en": "Drops of battery acid have fallen on your forearm. What do you do first?",
+   "choices_ar": [
+    "أمسحها بخرقة جافة وأكمل العمل",
+    "أنفخ عليها هواءً مضغوطاً",
+    "أضع شحماً عليها",
+    "أغسلها بماء كثير ثم أعادلها ببيكربونات الصوديوم"
+   ],
+   "choices_en": [
+    "Wipe them with a dry rag and go on working",
+    "Blow compressed air on them",
+    "Put grease on them",
+    "Wash them with plenty of water, then neutralize with bicarbonate of soda"
+   ],
+   "answer": 3,
+   "explain_ar": "الماء الكثير يخفف الحمض ويحمله بعيداً، ثم يعادل البيكربونات ما بقي.",
+   "explain_en": "Plenty of water dilutes the acid and carries it away, then the bicarbonate neutralizes what is left."
+  },
+  {
+   "q_ar": "أي جملة عن واقي الأذن صحيحة؟",
+   "q_en": "Which sentence about hearing protection is right?",
+   "choices_ar": [
+    "يمنع كل صوت، فلا حاجة إلى الانتباه",
+    "يفيد مع المحركات ولا يفيد مع الأدوات الهوائية",
+    "يقلل الصوت ولا يلغيه، فتبقى المسافة والانتباه مهمين",
+    "يُلبس داخل الحظيرة فقط"
+   ],
+   "choices_en": [
+    "It stops every sound, so there is no need to pay attention",
+    "It helps with engines but not with air tools",
+    "It reduces the sound and does not remove it, so distance and attention still matter",
+    "It is worn inside the hangar only"
+   ],
+   "answer": 2,
+   "explain_ar": "الواقي يقلل ولا يلغي. ومعه قد يفوتك نداء، فاستعمل عينيك.",
+   "explain_en": "The protection reduces and does not remove. With it you may miss a call, so use your eyes."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-1 to 1-3 (gloves and glasses, compressed air, eye protection at machines), p. 1-4 (noise, hearing protection), p. 1-20 and 1-21 (spilled fluids), p. 1-26 (protection when fueling); Chapter 5, p. 5-32 (sound weakens with distance); Chapter 8, p. 8-27 (solvents through the skin); Chapter 12, p. 12-91 (battery acid)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-12 and 4-14 (goggles at the grinder and when drilling); Chapter 7, p. 7-53 (eye and skin protection, contact lenses); Chapter 12, p. 12-2 and 12-3 (kinds of hydraulic fluid), p. 12-5 (phosphate ester fluid and the skin, gloves and eye protection with any hydraulic fluid)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-17 (gloves, goggles, clean water for emergencies); Chapter 9, p. 9-14 (fluid in the eye); Chapter 11, p. 11-8 and 11-9 (electrolyte)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23 (kind of brake fluid)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لا قفاز قرب أداة تدور كالمثقاب العمودي والمخرطة.",
+   "reason": "Common shop safety practice. The handbooks opened list the precautions for drill presses and lathes (GEN p. 1-2 and 1-3) without naming gloves. To be confirmed by the reviewer."
+  },
+  {
+   "claim_ar": "مع واقي الأذن قد لا تسمع من يناديك، فعوّض بعينيك.",
+   "reason": "Our own consequence; GEN p. 1-4 says only that the protection reduces the sound level that reaches the eardrum."
+  },
+  {
+   "claim_ar": "القفاز المبلل من الداخل أسوأ من عدمه.",
+   "reason": "Common shop safety practice; no page opened that prescribes it in these words."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

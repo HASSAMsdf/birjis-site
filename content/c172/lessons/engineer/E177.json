@@ -1,0 +1,317 @@
+{
+ "id": "E177",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 177,
+ "title_ar": "الأبعاد والتفاوتات",
+ "title_en": "Dimensions and tolerances",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يقرأ بُعداً على الرسم ويعرف وحدته، وأهو قطر أم نصف قطر أم مسافة بين مركزين.",
+  "أن يحسب الحد الأعلى والحد الأدنى والتفاوت من الزيادة والنقص.",
+  "أن يفرّق بين التفاوت والسماح، وبين الخلوص والتركيب بالكبس.",
+  "أن يحكم على قطعة مقيسة بالقبول أو الرفض."
+ ],
+ "objectives_en": [
+  "Read a dimension on a drawing and know its unit, and whether it is a diameter, a radius or a distance between centers.",
+  "Work out the upper limit, the lower limit and the tolerance from the plus and the minus.",
+  "Tell tolerance from allowance, and a clearance from a force fit.",
+  "Judge a measured part as accepted or rejected."
+ ],
+ "summary_ar": "لا قطعتان متطابقتان، لذلك يأتي كل بُعد بمدى مقبول. كيف تحسب الحدين والتفاوت، وكيف يضمن السماح أن يدور مسمار أو تثبت جلبة، ومتى ترفض قطعة.",
+ "summary_en": "No two parts are the same, so every dimension comes with an accepted range. How to work out the limits and the tolerance, how the allowance makes sure that a pin turns or a bushing stays, and when to reject a part.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لا قطعتان متطابقتان",
+   "heading_en": "No two parts are the same",
+   "text": "اطلب من مخرطة دقيقة مئة مسمار بالمقاس نفسه، ثم قِسها بميكرومتر. لن تجد مئة قراءة متساوية. ومع ذلك يجب أن يدخل أي مسمار منها في أي ثقب صُنع له، في محرك 172S اليوم أو في محرك آخر بعد سنوات.\n\nلهذا لا يعطيك الرسم رقماً واحداً، بل رقماً ومعه مدى مقبول. في الدرس E176 قرأت شكل القطعة، وهنا تقرأ حجمها، وتحكم: مقبولة أم مرفوضة؟",
+   "text_en": "Ask a precise lathe for a hundred pins of the same size, then measure them with a micrometer. You will not find a hundred equal readings. And yet any one of them must go into any hole made for it, in a 172S engine today or in another engine years from now.\n\nThat is why the drawing does not give you a single number, but a number with an accepted range. In lesson E176 you read the shape of a part; here you read its size, and you judge: accepted or rejected?"
+  },
+  {
+   "type": "text",
+   "heading": "كيف يُكتب البُعد",
+   "heading_en": "How a dimension is written",
+   "text": "خط البُعد يحمل الرقم في وسطه، وسهماه يقفان عند خطي الامتداد. وإذا كان الرقم بلا وحدة على رسم بالنظام الإنشي فهو بالإنش. ورسومات أحدث كثيرة بالمليمتر، فاقرأ جدول العنوان أولاً.\n\nالدائرة يُكتب لها قطرها، ومعه الحرف D أو الاختصار DIA. والقوس يُكتب له نصف قطره ومعه الحرف R. والمسافة بين ثقبين تُقاس من مركز إلى مركز، لا من حافة إلى حافة، لأن المركز هو ما يحدده الحفّار.\n\nوحين تتوازى الأبعاد يوضع أطولها أبعد عن القطعة. وأطولها عادة هو البُعد الكلي. فإن لم تجده فاجمع الأبعاد الجزئية، ولا تقِس الورقة.",
+   "text_en": "The dimension line carries the number in its middle, and its two arrowheads stand at the extension lines. A number without a unit on a drawing in the inch system is in inches. Many newer drawings are in millimeters, so read the title block first.\n\nA circle is given by its diameter, with the letter D or the abbreviation DIA. An arc is given by its radius, with the letter R. The distance between two holes is taken from center to center, not from edge to edge, because the center is what the driller marks.\n\nWhen dimensions run parallel, the longest is placed farthest from the part. The longest is usually the overall dimension. If you do not find it, add the separate dimensions; do not measure the paper."
+  },
+  {
+   "type": "text",
+   "heading": "التفاوت: زيادة ونقص",
+   "heading_en": "Tolerance: plus and minus",
+   "text": "خذ مثال كتاب الفني العام: {{fact:ex.tol_size}}، ومعه زيادة {{fact:ex.tol_plus}} ونقص {{fact:ex.tol_minus}}. الزيادة تعطيك الحد الأعلى: 0.225 + 0.0025 = 0.2275. والنقص يعطيك الحد الأدنى: 0.225 − 0.0005 = 0.2245. كل قراءة بين هذين الحدين مقبولة، ومنها الحدّان نفسهما.\n\nوالتفاوت المسموح (Tolerance) هو المسافة بين الحدين، أي مجموع الزيادة والنقص: 0.0025 + 0.0005 = 0.0030. لاحظ أن المدى هنا غير متوازن: القطعة يُسمح لها أن تكبر أكثر مما يُسمح لها أن تصغر.\n\nوإذا تساوت الزيادة والنقص كُتبا معاً بالعلامة ±. فالبُعد 0.225 ± 0.0025 تفاوته {{fact:ex.tol_sum_even}}، لا نصف ذلك.",
+   "text_en": "Take the example of the general handbook: {{fact:ex.tol_size}}, with a plus of {{fact:ex.tol_plus}} and a minus of {{fact:ex.tol_minus}}. The plus gives you the upper limit: 0.225 + 0.0025 = 0.2275. The minus gives you the lower limit: 0.225 − 0.0005 = 0.2245. Every reading between these two limits is accepted, the limits themselves included.\n\nThe tolerance is the distance between the two limits, that is, the sum of the plus and the minus: 0.0025 + 0.0005 = 0.0030. Notice that the range here is not balanced: the part is allowed to grow more than it is allowed to shrink.\n\nWhen the plus and the minus are equal they are written together with the sign ±. So 0.225 ± 0.0025 has a tolerance of {{fact:ex.tol_sum_even}}, not half of that."
+  },
+  {
+   "type": "text",
+   "heading": "صور أخرى للحدود",
+   "heading_en": "Other ways to write the limits",
+   "text": "قد يكتب الرسام الحدين مباشرة بدل الجمع والطرح. فالبُعد {{fact:ex.lim_size}} بزيادة {{fact:ex.lim_tol}} ونقص مثلها يظهر رقمين فوق بعضهما: {{fact:ex.lim_max}} ثم {{fact:ex.lim_min}}.\n\nوقد يُكتب حد واحد. في رسم المساقط الثلاثة لطائرة 172S كُتب ارتفاعها {{fact:dim.height}} ومعه الكلمة MAX، أي هذا أقصاه.\n\nوإن لم تجد تفاوتاً بجانب البُعد، فالتفاوت العام في جدول العنوان هو الذي يُطبَّق. لا يوجد بُعد بلا تفاوت.",
+   "text_en": "The draftsman may write the two limits directly instead of the plus and minus. So {{fact:ex.lim_size}} with a plus of {{fact:ex.lim_tol}} and a minus of the same appears as two numbers, one above the other: {{fact:ex.lim_max}} and then {{fact:ex.lim_min}}.\n\nA single limit may also be written. In the three-view drawing of the 172S the height is given as {{fact:dim.height}} with the word MAX, meaning that this is the most it can be.\n\nAnd if you find no tolerance beside the dimension, the general tolerance in the title block applies. There is no dimension without a tolerance."
+  },
+  {
+   "type": "text",
+   "heading": "السماح: علاقة قطعتين",
+   "heading_en": "Allowance: how two parts relate",
+   "text": "التفاوت يخص قطعة واحدة. أما السماح (Allowance) فهو الفرق المقصود بين قطعتين تجتمعان. سماح موجب يعني أن الثقب أكبر من المسمار، فيبقى خلوص (Clearance) ويدور المسمار أو ينزلق. وسماح سالب يعني أن القطعة أكبر من ثقبها قليلاً، فلا تدخل إلا بالكبس، وتبقى ثابتة. هذا هو التركيب بالكبس (Force fit).\n\nوقد تجد الاثنين في مكان واحد. في الطرف الصغير لذراع التوصيل قد تُكبس جلبة في ثقب الذراع فتثبت، وداخلها مسمار المكبس بخلوص رقيق فيبقى حر الدوران.",
+   "text_en": "Tolerance belongs to one part. Allowance is the intended difference between two parts that go together. A positive allowance means that the hole is larger than the pin, so a clearance remains and the pin turns or slides. A negative allowance means that the part is slightly larger than its hole, so it goes in only by pressing, and it stays fixed. This is a force fit.\n\nYou may find both in one place. In the small end of a connecting rod a bushing may be pressed into the bore of the rod, where it stays, while the piston pin inside it has a thin clearance and remains free to turn."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "size_bands",
+   "caption": "المقاس مقروء من ارتفاع الحافة العليا. لكل قطعة مدى، والمديان مرتبان حتى يدخل أي مسمار مقبول في أي ثقب مقبول.",
+   "caption_en": "The size is read from the height of the upper edge. Each part has its range, and the two ranges are arranged so that any accepted pin enters any accepted hole.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "خمسة مسامير طُلبت بمقاس واحد. لا أحد منها يصيب المقاس المكتوب تماماً.",
+     "text_en": "Five pins ordered to one size. None of them hits the written size exactly."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "الحدّان يحكمان: ما بينهما مقبول. وهنا يُسمح بالزيادة أكثر مما يُسمح بالنقص.",
+     "text_en": "The two limits judge: what lies between them is accepted. Here more is allowed above than below."
+    },
+    {
+     "at": 0.345,
+     "show": 0.535,
+     "text": "للثقب مدى خاص به، أعلى من مدى المسمار. أكبر مسمار في أصغر ثقب: ما زال بينهما خلوص.",
+     "text_en": "The hole has a range of its own, above that of the pin. The largest pin in the smallest hole: there is still a clearance."
+    },
+    {
+     "at": 0.55,
+     "show": 0.68,
+     "text": "أصغر مسمار في أكبر ثقب: الخلوص أوسع، لكنه محسوب ومقبول أيضاً.",
+     "text_en": "The smallest pin in the largest hole: the clearance is wider, but it was planned and is accepted too."
+    },
+    {
+     "at": 0.69,
+     "show": 0.85,
+     "text": "مسمار فوق حده دخل في ثقب واسع، ثم وقف عند ثقب آخر مقبول. لا تحكم بثقب واحد.",
+     "text_en": "A pin over its limit entered a wide hole, then stopped at another accepted hole. Do not judge by one hole."
+    },
+    {
+     "at": 0.86,
+     "text": "وإذا أراد المصمم قطعة ثابتة، جعلها أكبر من ثقبها قليلاً، فتُكبس وتبقى مكانها.",
+     "text_en": "And if the designer wants a part to stay fixed, he makes it slightly larger than its hole, so it is pressed in and stays."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ذراع التوصيل وعمود المرفق",
+   "label_en": "Show on the aircraft: the connecting rod and the crankshaft",
+   "parts": [
+    "connecting_rod",
+    "crankshaft"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "احكم على قطعة قستها",
+   "title_en": "Judge a part you have measured",
+   "items": [
+    "اقرأ البُعد وتفاوته من الرسم أو من جدول الحدود في دليل الصانع، وتأكد من الوحدة.",
+    "احسب الحد الأعلى والحد الأدنى واكتبهما قبل أن تقيس.",
+    "اختر أداة تقرأ أدق من التفاوت. مسطرة لا تحكم على جزء من ألف من الإنش (الدرس E116). وفحص «تدخل ولا تدخل» (الدرس E118) يحكم بالحدين بلا قراءة رقم.",
+    "قِس في أكثر من موضع واتجاه، وقارن كل قراءة بالحدين.",
+    "خارج الحدين تُرفض القطعة. لا تقرّب الرقم حتى يدخل."
+   ],
+   "items_en": [
+    "Read the dimension and its tolerance from the drawing or from the table of limits in the manufacturer's manual, and make sure of the unit.",
+    "Work out the upper and the lower limit and write them down before you measure.",
+    "Choose a tool that reads finer than the tolerance. A ruler cannot judge a thousandth of an inch (lesson E116). The go and no-go check (lesson E118) judges by the two limits without reading a number.",
+    "Measure at more than one place and direction, and compare every reading with the two limits.",
+    "Outside the limits the part is rejected. Do not round the number until it gets in."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "مجموعتان من الحدود في دليل المحرك",
+   "title_en": "Two sets of limits in the engine manual",
+   "text": "جدول الحدود في دليل المحرك يعطي أقصى وأدنى بُعد للقطعة الجديدة، ويعطي معهما حد الخدمة (Serviceable limit): أبعد ما يصل إليه التآكل والقطعة ما زالت صالحة. فاعرف من أي عمود تقرأ قبل أن تحكم.",
+   "text_en": "The table of limits in an engine manual gives the maximum and minimum dimensions of a new part, and with them the serviceable limit: how far wear may go while the part is still good. So know which column you are reading before you judge."
+  },
+  {
+   "type": "check",
+   "q_ar": "رسم يعطي 0.225 بزيادة 0.0025 ونقص 0.0005. قراءتك 0.2243. ما حكمك؟",
+   "q_en": "A drawing gives 0.225 with a plus of 0.0025 and a minus of 0.0005. Your reading is 0.2243. What do you decide?",
+   "a_ar": "مرفوضة. الحد الأدنى 0.2245، والقراءة أصغر منه. أعد القياس بعد فحص صفر الأداة، ولا تقل إن الفرق صغير: الحد وُضع لهذا.",
+   "a_en": "Rejected. The lower limit is 0.2245, and the reading is below it. Measure again after checking the zero of the tool, and do not say that the difference is small: that is what the limit is for."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول أن تأخذ الزيادة وحدها على أنها التفاوت، وهو مجموع الزيادة والنقص. والثاني أن تجرّب المسمار في ثقب واحد وتقبله لأنه دخل: قد يكون الثقب عند حده الأعلى، ولا يدخل المسمار في غيره. والثالث أن تخلط التفاوت بالسماح. والرابع أن تنسى التفاوت العام في جدول العنوان.\n\nالخلاصة: البُعد المكتوب هدف، والحدّان هما الحكم. التفاوت مدى قطعة واحدة، والسماح فرق مقصود بين قطعتين. وما خرج عن الحد يُرفض مهما كان الفرق صغيراً.",
+   "text_en": "The first mistake is to take the plus alone as the tolerance, which is the sum of the plus and the minus. The second is to try the pin in one hole and accept it because it went in: that hole may be at its upper limit, and the pin will not enter another. The third is to confuse tolerance with allowance. The fourth is to forget the general tolerance in the title block.\n\nIn short: the written dimension is a target, and the two limits are the judge. Tolerance is the range of one part, allowance is an intended difference between two parts. And what is outside the limit is rejected, however small the difference."
+  }
+ ],
+ "key_terms": [
+  "tolerance",
+  "allowance",
+  "force_fit",
+  "serviceable_limit",
+  "clearance",
+  "piston_pin",
+  "title_block",
+  "go_no_go",
+  "micrometer",
+  "connecting_rod"
+ ],
+ "facts_used": [
+  "ex.tol_size",
+  "ex.tol_plus",
+  "ex.tol_minus",
+  "ex.tol_sum_even",
+  "ex.lim_size",
+  "ex.lim_tol",
+  "ex.lim_max",
+  "ex.lim_min",
+  "dim.height"
+ ],
+ "parts": [
+  "connecting_rod",
+  "crankshaft"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "بُعد 0.225 بزيادة 0.0025 ونقص 0.0005. كم التفاوت؟",
+   "q_en": "A dimension of 0.225 with a plus of 0.0025 and a minus of 0.0005. What is the tolerance?",
+   "choices_ar": [
+    "0.0025",
+    "0.0005",
+    "0.0020",
+    "0.0030"
+   ],
+   "choices_en": [
+    "0.0025",
+    "0.0005",
+    "0.0020",
+    "0.0030"
+   ],
+   "answer": 3,
+   "explain_ar": "التفاوت مجموع الزيادة والنقص، لا الفرق بينهما.",
+   "explain_en": "The tolerance is the sum of the plus and the minus, not the difference between them."
+  },
+  {
+   "q_ar": "لا تفاوت مكتوباً بجانب بُعد على الرسم. ماذا تفعل؟",
+   "q_en": "There is no tolerance written beside a dimension on the drawing. What do you do?",
+   "choices_ar": [
+    "أقبل أي قياس قريب",
+    "أطبّق التفاوت العام من جدول العنوان",
+    "أفترض أن المقاس يجب أن يكون تاماً",
+    "أقيس الورقة"
+   ],
+   "choices_en": [
+    "I accept any reading that is close",
+    "I apply the general tolerance from the title block",
+    "I take it that the size must be exact",
+    "I measure the paper"
+   ],
+   "answer": 1,
+   "explain_ar": "التفاوت العام يُطبَّق على كل بُعد لم يُكتب له تفاوت خاص.",
+   "explain_en": "The general tolerance applies to every dimension that has no tolerance of its own."
+  },
+  {
+   "q_ar": "جلبة أكبر قليلاً من ثقبها، فتُكبس فيه. ما نوع السماح؟",
+   "q_en": "A bushing is slightly larger than its hole, so it is pressed in. What kind of allowance is this?",
+   "choices_ar": [
+    "سماح سالب، وتبقى الجلبة ثابتة",
+    "سماح موجب، وتدور الجلبة",
+    "لا سماح هنا، هذا خطأ في التصنيع",
+    "تفاوت عام"
+   ],
+   "choices_en": [
+    "A negative allowance, and the bushing stays fixed",
+    "A positive allowance, and the bushing turns",
+    "No allowance, this is a manufacturing error",
+    "A general tolerance"
+   ],
+   "answer": 0,
+   "explain_ar": "السالب للتركيب بالكبس، والموجب لقطعة تدور أو تنزلق.",
+   "explain_en": "Negative is for a force fit, positive for a part that turns or slides."
+  },
+  {
+   "q_ar": "مسمار دخل في الثقب الذي أمامك، لكن قياسه فوق حده الأعلى. ما الحكم؟",
+   "q_en": "A pin went into the hole in front of you, but its reading is above its upper limit. What is the verdict?",
+   "choices_ar": [
+    "مقبول لأنه دخل",
+    "مقبول إن دار بحرية",
+    "مرفوض، فقد لا يدخل في ثقب آخر مقبول",
+    "يُبرد حتى يناسب"
+   ],
+   "choices_en": [
+    "Accepted, because it went in",
+    "Accepted, if it turns freely",
+    "Rejected, for it may not enter another accepted hole",
+    "File it until it fits"
+   ],
+   "answer": 2,
+   "explain_ar": "الحكم للحدين لا لثقب واحد. والبرادة بلا تعليمات من الصانع تغيّر القطعة.",
+   "explain_en": "The limits are the judge, not one hole. And filing without the manufacturer's instructions changes the part."
+  },
+  {
+   "q_ar": "كيف تُعطى المسافة بين ثقبين على الرسم عادة؟",
+   "q_en": "How is the distance between two holes usually given on a drawing?",
+   "choices_ar": [
+    "من حافة إلى حافة",
+    "من حافة الورقة",
+    "من مركز إلى مركز",
+    "بنصف قطر كل ثقب"
+   ],
+   "choices_en": [
+    "From edge to edge",
+    "From the edge of the sheet",
+    "From center to center",
+    "By the radius of each hole"
+   ],
+   "answer": 2,
+   "explain_ar": "المركز نقطة واحدة لا تتغير مع قطر الثقب.",
+   "explain_en": "The center is a single point that does not change with the diameter of the hole."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 4, p. 4-9 (plus and minus figures, tolerance as their sum, the examples with 0.225; general tolerance in the title block), p. 4-17 (dimension and extension lines, diameters, radii, distances between hole centers, positive and negative allowance), p. 4-20 (no inch mark means inches, overall dimension), p. 4-21 (millimeters on newer drawings, limits written as 2.01 and 1.99, print tolerance)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-2 (measured parts compared with the service limits of the manufacturer), p. 10-7 (table of limits: serviceable limits and new part maximum and minimum); Chapter 1, p. 1-9 and p. 1-10 (bushings pressed into the bores of a rod), p. 1-13 (the full-floating piston pin is free to rotate)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, sheet 2, p. 1-4 (height given as a maximum)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أمثلة التفاوت بأرقامها.",
+   "reason": "New example facts ex.tol_* and ex.lim_* from GEN p. 4-9 and p. 4-21, waiting for a second reading; the two limits 0.2275 and 0.2245 and the tolerance 0.0030 are worked out in the text; the page prints 0.0030 but not the two limits, so they carry no fact key."
+  },
+  {
+   "claim_ar": "الجلبة مكبوسة في الطرف الصغير لذراع التوصيل ومسمار المكبس يتحرك داخلها.",
+   "reason": "PP p. 1-9 and p. 1-10 say this of articulated and master rods, and p. 1-13 says that the piston pin of modern engines turns freely; for the rod of the 172S engine it must be read in its overhaul manual."
+  },
+  {
+   "claim_ar": "المركز هو ما يحدده الحفّار.",
+   "reason": "The lesson's own reason; GEN p. 4-17 states the rule only."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

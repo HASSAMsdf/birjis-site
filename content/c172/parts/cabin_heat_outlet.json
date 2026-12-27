@@ -1,0 +1,109 @@
+{
+ "id": "cabin_heat_outlet",
+ "no": 212,
+ "section": 1,
+ "group": "S",
+ "ata": "21",
+ "name_ar": "مخرج الهواء الدافئ عند الأرضية",
+ "name_en": "Cabin heat floor outlet",
+ "function_ar": "مخرج في كل جانب عند الأرضية، خلف دواسات الدفة بقليل، يرسل الهواء الدافئ إلى مؤخرة المقصورة.",
+ "function_en": "An outlet on each side at floor level, just behind the rudder pedals, that sends warm air to the rear of the cabin.",
+ "description_ar": "مخرج الهواء الدافئ عند الأرضية (Cabin heat floor outlet, ATA 21) نهاية مجرى تدفئة. في 172S اثنان، واحد في كل جانب، خلف دواسات الدفة بقليل. يخرج الهواء من مجمّع (Manifold) أمام أقدام من يجلس في المقدمة، ويسير في مجرى على جانب المقصورة حتى المخرج. والمخرجان لمؤخرة المقصورة، مع أنهما قرب أقدام من في الأمام. أما المقعدان الأماميان فيدفئهما هواء من ثقوب في المجمّع نفسه. ومن المجمّع أيضاً يذهب الهواء إلى الزجاج الأمامي. والحرارة والكمية يحددهما مقبضا التدفئة (CABIN HT) والهواء (CABIN AIR) في اللوحة. وإذا سُحب مقبض الهواء وحده خرج من المخرجين هواء خارجي بلا تدفئة. والهواء الدافئ سخن حول كاتم العادم. إن تشقق الكاتم فقد يصل أول أكسيد الكربون إلى المقصورة من هنا، وهو غاز بلا لون ولا رائحة. مثال من الساحة: اشتكى راكب خلفي من البرد والتدفئة مفتوحة. نظر الطيار إلى الأرضية فوجد حقيبة صغيرة أمام المخرج الأيمن. أبعدها فوصل الدفء إلى الخلف.",
+ "description_en": "The cabin heat floor outlet (ATA 21) is the end of a heating duct. The 172S has two, one on each side, just behind the rudder pedals. The air leaves a manifold ahead of the feet of the people in front and runs in a duct along the side of the cabin to the outlet. The two outlets are for the rear of the cabin, although they are near the feet of the people in front. The front seats are warmed by air from holes in the manifold itself. From the manifold, air also goes to the windshield. The temperature and the amount are set by the heat knob (CABIN HT) and the air knob (CABIN AIR) on the panel. If only the air knob is pulled, outside air without heat comes out of the two outlets. The warm air was heated around the exhaust muffler. If the muffler cracks, carbon monoxide may reach the cabin from here, and it is a gas without color or smell. A ramp example: a rear passenger complained of the cold with the heat on. The pilot looked at the floor and found a small bag in front of the right outlet. He moved it away, and the warmth reached the rear.",
+ "location_ar": "على جانبي المقصورة عند الأرضية، خلف دواسات الدفة بقليل، وفتحته نحو الداخل.",
+ "location_en": "On both sides of the cabin at floor level, just behind the rudder pedals, with its mouth facing inboard.",
+ "mesh_nodes": [
+  "cabin_heat_outlet"
+ ],
+ "camera": {
+  "pos": [
+   0.77,
+   0.88,
+   0.1
+  ],
+  "target": [
+   0.95,
+   0.67,
+   0.42
+  ]
+ },
+ "explode": [
+  -0.2,
+  0.05,
+  0
+ ],
+ "inspection_ar": [
+  "انظر داخل كل مخرج بالمصباح: لا ورق ولا تراب ولا قطعة سقطت فيه.",
+  "افحص التثبيت والمجرى خلفه: لا ارتخاء، ولا شق، ولا وصلة منفصلة يضيع منها الهواء.",
+  "في تشغيل أرضي اسحب مقبض التدفئة وقارن الجهتين، ثم ادفعه وتأكد أن الهواء الدافئ انقطع.",
+  "إن ظهر سواد عند المخرج أو رائحة عادم فأوقف استعمال التدفئة، وافحص كاتم العادم وغلاف التسخين قبل الطيران."
+ ],
+ "inspection_en": [
+  "Look inside each outlet with a light: no paper, no dirt and nothing that has fallen into it.",
+  "Inspect how it is held and the duct behind it: nothing loose, no crack, and no separated joint where the air is lost.",
+  "During a ground run pull the heat knob and compare the two sides, then push it in and make sure that the warm air has stopped.",
+  "If you find soot at the outlet or a smell of exhaust, stop using the heat, and inspect the exhaust muffler and the heat shroud before flight."
+ ],
+ "pilot_notes_ar": [
+  "لا تضع حقيبة أو خريطة أمام المخرجين. هي تسد الدفء، وقد تنزلق تحت دواسات الدفة.",
+  "اسأل ركاب الخلف عن الحرارة، فما تشعر به عند قدميك ليس ما يصلهم.",
+  "عند رائحة عادم أو صداع أو دوار: أغلق التدفئة، وافتح الهواء الخارجي، واتبع إجراء دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Do not put a bag or a chart in front of the outlets. It blocks the warmth, and it may slide under the rudder pedals.",
+  "Ask the rear passengers about the temperature, because what you feel at your feet is not what reaches them.",
+  "If you smell exhaust or have a headache or dizziness: shut off the heat, open the outside air, and follow the procedure in your airplane's handbook."
+ ],
+ "related": [
+  "cabin_heat_air_controls",
+  "muffler_heat_shroud",
+  "defroster_outlets",
+  "overhead_vent",
+  "rudder_pedals",
+  "firewall"
+ ],
+ "lessons": [
+  "E081",
+  "P027",
+  "E080",
+  "P100"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-57 and 7-58 (Figure 7-8)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-39 and 7-40 (Figure 7-8)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, pp. 16-2, 16-58 and 16-59"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, p. 17-12"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المخرج: فم مستطيل يتجه نحو الداخل، ومجرى مرن مضلّع خلفه.",
+   "reason": "من الرسم الصغير في Figure 7-8؛ المقاس والمادة وطريقة التثبيت من اختيار الرسم وتُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "مسار المجرى من الجدار الناري إلى المخرج على جانب المقصورة.",
+   "reason": "الدليل يقول إنه يمتد على كل جانب؛ الارتفاع والانحناء من اختيار الرسم ويُطابقان مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "السواد عند المخرج علامة على تسرب العادم إلى هواء التدفئة.",
+   "reason": "استنتاج من طريقة العمل (هواء يسخن حول الكاتم)؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

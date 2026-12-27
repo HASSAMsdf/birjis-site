@@ -1,0 +1,335 @@
+{
+ "id": "P173",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 173,
+ "title_ar": "الوقت والسرعة والمسافة",
+ "title_en": "Time, speed and distance",
+ "acs": [
+  "VI.A",
+  "I.D"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يعرّف العقدة والميل البحري، ويختار الوحدات التي لا تحتاج تحويلاً.",
+  "أن يحوّل الدقائق إلى كسر من الساعة وبالعكس.",
+  "أن يحسب الزمن أو المسافة أو السرعة الأرضية من الاثنين الآخرين.",
+  "أن يشرح لماذا تُستعمل السرعة الأرضية لا السرعة الجوية في حساب الزمن.",
+  "أن يقدّر الجواب بالرأس ويكشف الخطأ الكبير."
+ ],
+ "objectives_en": [
+  "Define the knot and the nautical mile, and choose units that need no conversion.",
+  "Convert minutes to a fraction of an hour and back.",
+  "Calculate time, distance or groundspeed from the other two.",
+  "Explain why groundspeed, not airspeed, is used to calculate time.",
+  "Estimate the answer mentally and catch a gross error."
+ ],
+ "summary_ar": "ثلاث كميات تكفي لتخطيط أي مرحلة: المسافة والزمن والسرعة الأرضية. تتعلم كيف تستخرج واحدة من اثنتين، وكيف تحول الدقائق إلى ساعات، وكيف تحسب بالرأس أثناء الطيران، مع مثال على 172S.",
+ "summary_en": "Three quantities are enough to plan any leg: distance, time and groundspeed. You learn to find one from the other two, to turn minutes into hours, and to calculate in your head while flying, with an example on the 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "«متى نصل؟» سؤال يسأله كل راكب، وتسأله أنت لسبب أهم: الزمن هو الذي يأكل الوقود، والزمن هو الذي يخبرك متى يجب أن يظهر المعلم التالي. إذا عرفت اثنين من ثلاثة، المسافة والزمن والسرعة الأرضية، عرفت الثالث. الحساب نفسه بسيط، لكن الأخطاء فيه تتكرر في مكانين: الوحدات، وتحويل الدقائق إلى أجزاء من الساعة. هذا الدرس يعلمك الحساب بالقلم، ثم بالرأس وأنت تطير.",
+   "text_en": "\"When do we arrive?\" is a question every passenger asks, and you ask it for a better reason: time is what eats the fuel, and time is what tells you when the next landmark should appear. If you know two of the three, distance, time and groundspeed, you know the third. The arithmetic itself is simple, but the errors repeat in two places: the units, and turning minutes into parts of an hour. This lesson teaches you the calculation with a pencil, and then in your head while flying."
+  },
+  {
+   "type": "text",
+   "heading": "العقدة ميل بحري في الساعة",
+   "heading_en": "A knot is one nautical mile per hour",
+   "text": "الميل البحري (Nautical mile, NM) يساوي {{fact:phak.nm_feet}}، والميل البري (Statute mile, SM) أقصر منه: {{fact:phak.sm_feet}}. فالميل البحري يساوي {{fact:phak.nm_in_sm}} تقريباً. والعقدة (Knot, kt) هي سرعة ميل بحري واحد في الساعة.\n\nهذا التعريف يغنيك عن أي تحويل: قس المسافة بالميل البحري، وخذ السرعة بالعقدة، يخرج الزمن بالساعات. مؤشر السرعة في 172S بالعقدة، وجداول الطيران المستوي في دليلها بالعقدة أيضاً. لكن المنقلة الملاحية (Plotter) فيها المقياسان جنباً إلى جنب، فتأكد من الذي تقرأ منه. الريح التي سرعتها {{fact:phak.wind_ex_wind}} هي نفسها {{fact:phak.kt_ex_mph}}: الرقم اختلف، والريح لم تتغير.",
+   "text_en": "A nautical mile (NM) is {{fact:phak.nm_feet}}, and a statute mile (SM) is shorter: {{fact:phak.sm_feet}}. So one nautical mile is about {{fact:phak.nm_in_sm}}. A knot (kt) is a speed of one nautical mile per hour.\n\nThat definition saves you any conversion: measure the distance in nautical miles, take the speed in knots, and the time comes out in hours. The airspeed indicator of the 172S is in knots, and the cruise tables in its manual are in knots too. But a chart plotter has both scales side by side, so make sure which one you are reading. A wind of {{fact:phak.wind_ex_wind}} is the same wind as {{fact:phak.kt_ex_mph}}: the number changed, the wind did not."
+  },
+  {
+   "type": "text",
+   "heading": "ساعات عشرية لا دقائق",
+   "heading_en": "Decimal hours, not minutes",
+   "text": "السرعة تعني أميالاً في الساعة، فالزمن في الحساب يجب أن يكون بالساعات. اقسم الدقائق على ستين: نصف الساعة 0.5، وثلاثة أرباع الساعة 0.75. وفي الطريق المعاكس اضرب الكسر في ستين لتعود إلى الدقائق.\n\nهنا يقع أشهر خطأ. إذا أعطتك الحاسبة {{fact:nav3.sample_cruise_hr}} فالكسر خُمس ساعة، أي اثنتا عشرة دقيقة، وليس عشرين دقيقة.",
+   "text_en": "Speed means miles per hour, so the time in the calculation must be in hours. Divide the minutes by sixty: half an hour is 0.5, and three quarters of an hour is 0.75. In the other direction, multiply the fraction by sixty to get back to minutes.\n\nThis is where the best-known error happens. If the calculator gives you {{fact:nav3.sample_cruise_hr}}, the fraction is a fifth of an hour, which is twelve minutes, not twenty."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث علاقات من فكرة واحدة",
+   "heading_en": "Three relations from one idea",
+   "text": "السرعة الأرضية (Groundspeed) تقول لك طول القطعة التي تقطعها في ساعة واحدة. كل ما بعد ذلك قياس بهذه القطعة.\n\nالزمن هو عدد القطع التي تدخل في المسافة: المسافة مقسومة على السرعة الأرضية. والمسافة هي طول القطعة مضروباً في عدد الساعات. والسرعة الأرضية هي المسافة التي قطعتها مقسومة على الزمن الذي احتجته.",
+   "text_en": "Groundspeed tells you the length of the piece you cover in one hour. Everything after that is measuring with this piece.\n\nTime is the number of pieces that fit into the distance: the distance divided by the groundspeed. Distance is the length of the piece multiplied by the number of hours. And groundspeed is the distance you covered divided by the time you needed."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "hour_pieces",
+   "caption": "قطعة الساعة: كلما زادت السرعة الأرضية طالت القطعة، وقل عدد القطع في المسافة نفسها. الأطوال بمقياس صحيح.",
+   "caption_en": "The one-hour piece: the higher the groundspeed, the longer the piece, and the fewer pieces fit into the same distance. The lengths are true to scale.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.05,
+     "text": "طائرتان تنطلقان معاً على المسافة نفسها. السرعة الأرضية للأولى {{fact:phak.wind_ex_tail}} وللثانية {{fact:phak.wind_ex_air}}.",
+     "text_en": "Two airplanes start together over the same distance. The first has a groundspeed of {{fact:phak.wind_ex_tail}}, the second {{fact:phak.wind_ex_air}}."
+    },
+    {
+     "at": 0.09,
+     "show": 0.31,
+     "text": "دار العقرب دورة كاملة. ما قطعته كل طائرة الآن هو قطعة الساعة، وطولها سرعتها الأرضية.",
+     "text_en": "The hand has gone round once. What each airplane has covered now is its one-hour piece, and the length of that piece is its groundspeed."
+    },
+    {
+     "at": 0.35,
+     "show": 0.475,
+     "text": "الأولى وصلت: قطعة كاملة ونصف قطعة، أي ساعة ونصف الساعة. هذه هي قسمة المسافة على السرعة.",
+     "text_en": "The first has arrived: one whole piece and half a piece, an hour and a half. That is what dividing distance by speed means."
+    },
+    {
+     "at": 0.5,
+     "show": 0.59,
+     "text": "الثانية احتاجت ساعة وثلاثة أرباع الساعة: قطعها أقصر، فدخل منها في المسافة عدد أكبر.",
+     "text_en": "The second needed an hour and three quarters: its pieces are shorter, so more of them went into the distance."
+    },
+    {
+     "at": 0.65,
+     "show": 0.81,
+     "text": "اعكس السؤال: تعرف المسافة بين معلمين، والساعة تقول إنك قطعتها في نصف ساعة.",
+     "text_en": "Turn the question round: you know the distance between two landmarks, and the clock says that you covered it in half an hour."
+    },
+    {
+     "at": 0.84,
+     "show": 0.96,
+     "text": "ضع المسافة مرة ثانية بجانب الأولى فتحصل على قطعة الساعة: هي سرعتك الأرضية الآن.",
+     "text_en": "Lay the same distance down once more beside the first and you have the one-hour piece: that is your groundspeed now."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ثلاثة أمثلة محلولة",
+   "title_en": "Three worked examples",
+   "items": [
+    "الزمن: المسافة {{fact:phak.tsd_dist}} والسرعة الأرضية {{fact:phak.wind_ex_tail}}. القسمة تعطي {{fact:phak.tsd_time}}، أي ساعة ونصف الساعة.",
+    "المسافة: طرت {{fact:phak.tsd_time_dec}}، أي ساعة وثلاثة أرباع الساعة، بسرعة أرضية {{fact:phak.wind_ex_air}}. الضرب يعطي {{fact:phak.tsd_dist}}.",
+    "السرعة الأرضية: قطعت {{fact:phak.tsd_gs_dist}} في {{fact:phak.tsd_gs_time}}. القسمة تعطي {{fact:phak.tsd_gs}}.",
+    "راجع الجواب بالتقريب: هل المسافة أكبر من قطعة ساعة واحدة؟ إذن يجب أن يزيد الزمن على ساعة."
+   ],
+   "items_en": [
+    "Time: the distance is {{fact:phak.tsd_dist}} and the groundspeed {{fact:phak.wind_ex_tail}}. The division gives {{fact:phak.tsd_time}}, which is an hour and a half.",
+    "Distance: you flew for {{fact:phak.tsd_time_dec}}, which is an hour and three quarters, at a groundspeed of {{fact:phak.wind_ex_air}}. The multiplication gives {{fact:phak.tsd_dist}}.",
+    "Groundspeed: you covered {{fact:phak.tsd_gs_dist}} in {{fact:phak.tsd_gs_time}}. The division gives {{fact:phak.tsd_gs}}.",
+    "Check the answer by estimating: is the distance longer than one hour's piece? Then the time must be more than an hour."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مثال على 172S",
+   "heading_en": "An example on the 172S",
+   "text": "جدول الأداء يعطيك السرعة الجوية الحقيقية، لا السرعة الأرضية. في مثال التخطيط بدليل الطائرة، السرعة الجوية الحقيقية {{fact:nav3.sample_tas}} والريح من الأمام {{fact:nav3.sample_wind}}، فالسرعة الأرضية {{fact:nav3.sample_gs}}. ومسافة الطيران المستوي {{fact:nav3.sample_cruise_nm}} تحتاج {{fact:nav3.sample_cruise_hr}}.\n\nمن ينسى الريح يقسم على الرقم الأكبر، فيخرج زمن أقصر من الحقيقة، ووقود أقل من الحقيقة. والصعود يُحسب وحده، لأن السرعة الأرضية فيه أقل. وإذا كانت الريح من الجنب فخذ السرعة الأرضية من مثلث الرياح (الدرس P172).",
+   "text_en": "The performance table gives you true airspeed, not groundspeed. In the planning example of the airplane's manual, the true airspeed is {{fact:nav3.sample_tas}} and the headwind is {{fact:nav3.sample_wind}}, so the groundspeed is {{fact:nav3.sample_gs}}. The cruise distance of {{fact:nav3.sample_cruise_nm}} then needs {{fact:nav3.sample_cruise_hr}}.\n\nA pilot who forgets the wind divides by the larger number, and gets a time shorter than the truth and a fuel figure lower than the truth. The climb is calculated on its own, because the groundspeed in it is lower. And if the wind is from the side, take the groundspeed from the wind triangle (lesson P172)."
+  },
+  {
+   "type": "text",
+   "heading": "حساب الرأس في الجو",
+   "heading_en": "Mental arithmetic in the air",
+   "text": "القسمة على ستين تعطيك الأميال في الدقيقة: {{fact:phak.wind_ex_air}} تعني ميلين كل دقيقة، و{{fact:phak.tsd_gs}} تعني ميلاً ونصف الميل كل دقيقة.\n\nوعُشر الساعة ست دقائق، فاقسم السرعة الأرضية على عشرة تحصل على ما تقطعه في ست دقائق: مع {{fact:phak.wind_ex_air}} تقطع اثني عشر ميلاً. وإذا احتجت نصف ساعة بين معلمين، فضاعف المسافة بينهما: هذه سرعتك الأرضية.",
+   "text_en": "Dividing by sixty gives you miles per minute: {{fact:phak.wind_ex_air}} means two miles every minute, and {{fact:phak.tsd_gs}} means a mile and a half every minute.\n\nA tenth of an hour is six minutes, so divide the groundspeed by ten and you have what you cover in six minutes: at {{fact:phak.wind_ex_air}} you cover twelve miles. And if you need half an hour between two landmarks, double the distance between them: that is your groundspeed."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الشاشة المتعددة الوظائف حيث ترى الخريطة ومسارك، وصف المفاتيح الذي تفتح منه المؤقت بالزر TMR/REF",
+   "label_en": "Show in the cockpit: the multi-function display with the map and your route, and the softkeys, where TMR/REF opens the timer",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd",
+    "pfd_softkeys"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "السرعة على المؤشر لا تعطيك زمن الوصول",
+   "title_en": "The speed on the indicator does not give you the arrival time",
+   "text": "مؤشر السرعة الجوية يقيس حركتك في الهواء. لا تقسم المسافة على رقمه. إذا كانت الريح من الأمام أقوى مما توقعت، يبقى المؤشر على رقمه المعتاد تماماً، وأنت تتأخر دقيقة بعد دقيقة. الذي يكشف التأخر هو الساعة والمعلم.",
+   "text_en": "The airspeed indicator measures your motion through the air. Do not divide the distance by its number. If the headwind is stronger than you expected, the indicator stays exactly on its usual number while you fall behind minute after minute. What reveals the delay is the clock and the landmark."
+  },
+  {
+   "type": "check",
+   "q_ar": "عبرت جسراً، وبعد ست دقائق بالضبط عبرت سداً يبعد عنه تسعة أميال بحرية. ما سرعتك الأرضية؟",
+   "q_en": "You passed over a bridge, and exactly six minutes later over a dam nine nautical miles from it. What is your groundspeed?",
+   "a_ar": "ست دقائق عُشر ساعة، ففي الساعة الكاملة أقطع عشرة أضعاف: {{fact:phak.tsd_gs}}.",
+   "a_en": "Six minutes is a tenth of an hour, so in a whole hour I cover ten times as much: {{fact:phak.tsd_gs}}."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "القسمة على السرعة الجوية بدل السرعة الأرضية. خلط الميل البحري بالميل البري على المنقلة. قراءة الكسر العشري كأنه دقائق. ضرب السرعة في عدد الدقائق كما هو. قلب القسمة، أي قسمة السرعة على المسافة. قياس السرعة الأرضية بين معلمين قريبين جداً، فيصير خطأ ثوان قليلة خطأ كبيراً في السرعة.",
+   "text_en": "Dividing by airspeed instead of groundspeed. Mixing nautical and statute miles on the plotter. Reading the decimal fraction as if it were minutes. Multiplying the speed by the number of minutes as it stands. Turning the division around, dividing the speed by the distance. Measuring groundspeed between two landmarks that are very close, so that an error of a few seconds becomes a large error in the speed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "السرعة الأرضية هي طول القطعة التي تقطعها في ساعة. الزمن عدد القطع في المسافة، والمسافة قطعة مضروبة في الساعات، والسرعة مسافة مقسومة على زمن. ابق مع الميل البحري والعقدة، وحوّل الدقائق إلى كسر من الساعة، ولا تستعمل السرعة الجوية. وفي الجو استعمل حيلة عُشر الساعة، وراجع كل جواب بالتقريب.",
+   "text_en": "Groundspeed is the length of the piece you cover in an hour. Time is the number of pieces in the distance, distance is a piece multiplied by the hours, and speed is distance divided by time. Stay with nautical miles and knots, turn minutes into a fraction of an hour, and do not use airspeed. In the air use the tenth-of-an-hour trick, and check every answer by estimating."
+  }
+ ],
+ "key_terms": [
+  "groundspeed",
+  "true_airspeed",
+  "headwind_component",
+  "wind_triangle",
+  "flight_computer",
+  "dead_reckoning",
+  "checkpoint"
+ ],
+ "facts_used": [
+  "phak.nm_feet",
+  "phak.sm_feet",
+  "phak.nm_in_sm",
+  "phak.wind_ex_wind",
+  "phak.kt_ex_mph",
+  "nav3.sample_cruise_hr",
+  "phak.wind_ex_tail",
+  "phak.wind_ex_air",
+  "phak.tsd_dist",
+  "phak.tsd_time",
+  "phak.tsd_time_dec",
+  "phak.tsd_gs_dist",
+  "phak.tsd_gs_time",
+  "phak.tsd_gs",
+  "nav3.sample_tas",
+  "nav3.sample_wind",
+  "nav3.sample_gs",
+  "nav3.sample_cruise_nm"
+ ],
+ "parts": [],
+ "cockpit": [
+  "mfd",
+  "pfd_softkeys"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تقسم عليه المسافة لتعرف زمن الرحلة؟",
+   "q_en": "What do you divide the distance by to find the flight time?",
+   "choices_ar": [
+    "السرعة الجوية المبينة",
+    "السرعة الجوية الحقيقية",
+    "سرعة الريح",
+    "السرعة الأرضية"
+   ],
+   "choices_en": [
+    "Indicated airspeed",
+    "True airspeed",
+    "Wind speed",
+    "Groundspeed"
+   ],
+   "answer": 3,
+   "explain_ar": "المسافة مقيسة على الأرض، فتحتاج السرعة فوق الأرض. السرعة الجوية الحقيقية تكفي في هواء ساكن فقط.",
+   "explain_en": "The distance is measured on the ground, so you need the speed over the ground. True airspeed is enough only in still air."
+  },
+  {
+   "q_ar": "خرج الزمن في الحاسبة 1.1، والوحدة ساعات. كم دقيقة بعد الساعة الأولى؟",
+   "q_en": "The time on the calculator is 1.1, in hours. How many minutes past the first hour?",
+   "choices_ar": [
+    "إحدى عشرة دقيقة",
+    "عشر دقائق",
+    "ست دقائق",
+    "دقيقة واحدة"
+   ],
+   "choices_en": [
+    "Eleven minutes",
+    "Ten minutes",
+    "Six minutes",
+    "One minute"
+   ],
+   "answer": 2,
+   "explain_ar": "الكسر عُشر ساعة، وعُشر الستين ستة. من يقرأ الكسر كأنه دقائق يخطئ في كل زمن بعد ذلك.",
+   "explain_en": "The fraction is a tenth of an hour, and a tenth of sixty is six. Anyone who reads the fraction as minutes gets every later time wrong."
+  },
+  {
+   "q_ar": "رحلتان على المسافة نفسها. الأولى سرعتها الأرضية {{fact:phak.wind_ex_tail}} والثانية {{fact:phak.wind_ex_air}}. ماذا تتوقع قبل أي حساب؟",
+   "q_en": "Two flights over the same distance. The first has a groundspeed of {{fact:phak.wind_ex_tail}}, the second {{fact:phak.wind_ex_air}}. What do you expect before any calculation?",
+   "choices_ar": [
+    "الثانية تحتاج زمناً أطول",
+    "الأولى تحتاج زمناً أطول",
+    "الزمنان متساويان لأن المسافة واحدة",
+    "لا يمكن المقارنة دون معرفة الارتفاع"
+   ],
+   "choices_en": [
+    "The second needs more time",
+    "The first needs more time",
+    "The times are equal because the distance is the same",
+    "No comparison is possible without the altitude"
+   ],
+   "answer": 0,
+   "explain_ar": "قطعة الساعة أقصر في الرحلة الثانية، فتدخل في المسافة مرات أكثر. هذا التقدير يكشف القسمة المقلوبة.",
+   "explain_en": "One hour's piece is shorter in the second flight, so it fits into the distance more times. This estimate exposes a division done the wrong way round."
+  },
+  {
+   "q_ar": "مؤشر السرعة الجوية ثابت على رقمه المعتاد، ووصلت إلى المعلم متأخراً. ما التفسير الأقرب؟",
+   "q_en": "The airspeed indicator is steady on its usual number, and you reached the landmark late. What is the most likely explanation?",
+   "choices_ar": [
+    "المؤشر معطل",
+    "زاد ضغط الهواء على الأرض",
+    "المسافة على الخريطة خاطئة دائماً",
+    "الريح من الأمام أقوى مما حسبت"
+   ],
+   "choices_en": [
+    "The indicator has failed",
+    "The pressure on the ground has risen",
+    "The distance on the chart is always wrong",
+    "The headwind is stronger than you calculated"
+   ],
+   "answer": 3,
+   "explain_ar": "المؤشر لا يعرف الريح. السرعة الأرضية نقصت، فزاد الزمن. احسبها من المسافة والزمن، وعدّل الأزمنة التالية.",
+   "explain_en": "The indicator knows nothing about the wind. The groundspeed fell, so the time grew. Calculate it from distance and time, and revise the times that follow."
+  },
+  {
+   "q_ar": "قست المسافة بالميل البري، ثم قسمتها على سرعة أرضية بالعقدة. كيف يكون الزمن؟",
+   "q_en": "You measured the distance in statute miles and then divided it by a groundspeed in knots. How does the time come out?",
+   "choices_ar": [
+    "أقصر من الحقيقة",
+    "أطول من الحقيقة",
+    "صحيحاً",
+    "صفراً"
+   ],
+   "choices_en": [
+    "Shorter than the truth",
+    "Longer than the truth",
+    "Correct",
+    "Zero"
+   ],
+   "answer": 1,
+   "explain_ar": "الميل البري أقصر، فعدده في المسافة نفسها أكبر، والرقم الأكبر مقسوماً على السرعة نفسها يعطي زمناً أطول من الحقيقة.",
+   "explain_en": "A statute mile is shorter, so there are more of them in the same distance, and a larger number divided by the same speed gives a time longer than the truth."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Basic Calculations, p. 16-11; Fuel Consumption (time from groundspeed, climb), p. 16-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Sample Problem, pp. 5-5 to 5-7 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أمثلة الزمن والمسافة والسرعة: {{fact:phak.tsd_dist}}، {{fact:phak.tsd_time}}، {{fact:phak.tsd_time_dec}}، {{fact:phak.tsd_gs_dist}}، {{fact:phak.tsd_gs_time}}، {{fact:phak.tsd_gs}}",
+   "reason": "أرقام أمثلة مطبوعة في PHAK ص 16-11، قُرئت وأعيد حسابها، وتنتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "تعريف الميلين: {{fact:phak.nm_feet}}، {{fact:phak.sm_feet}}، والنسبة {{fact:phak.nm_in_sm}}، و{{fact:phak.kt_ex_mph}}",
+   "reason": "من PHAK ص 16-11، قُرئت، وتنتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "مثال 172S: {{fact:nav3.sample_tas}}، {{fact:nav3.sample_wind}}، {{fact:nav3.sample_gs}}، {{fact:nav3.sample_cruise_nm}}، {{fact:nav3.sample_cruise_hr}}",
+   "reason": "أرقام مثال التخطيط في دليل معلومات 172S NAV III ص 5-5 إلى 5-7، قُرئت وأعيد حسابها، وتنتظر تدقيقاً مستقلاً."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

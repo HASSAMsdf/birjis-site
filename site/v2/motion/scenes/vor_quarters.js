@@ -1,0 +1,31 @@
+// P238: the selected course and the line square to it cut the sky round a VOR into four quarters. The needle knows only on which side of the first line you are, the TO-FROM mark only on which side of the second. The airplane visits the
+// four; then its nose turns on the spot (the separate indicator does not stir, on the HSI the whole card turns and the needle stays on the same side of its pointer); then the knob turns the lines; then the signal is lost: same needle, a flag.
+import { cl, seg, lerp, alpha, mix, z1, tags, top, line, arrow, disc, box, poly, label, fade, compass, D2R } from "../draw.js";
+const nd = (d) => ((d + 540) % 360) - 180, RAD = (p) => 135 + 90 * seg(p, 0.2, 0.28) + 90 * seg(p, 0.33, 0.41) + 90 * seg(p, 0.45, 0.53), Q = [[135, 0.1], [225, 0.27], [315, 0.4], [45, 0.52]];
+export default {
+  id: "vor_quarters", kind: "flight", dur: 32,
+  labels: { "المؤشر المستقل": "Separate indicator", "مؤشر الوضع الأفقي": "HSI", "المقدمة تدور": "The nose turns", "لا إشارة": "No signal" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), CR = C.sys, mw = W * 0.55, S = [mw * 0.5, H * 0.5], R = Math.min(mw * 0.4, H * 0.3), crs = 45 * seg(p, 0.755, 0.86), rad = RAD(p) % 360, d = nd(rad - crs), lost = p > 0.905, from = Math.abs(d) < 90, n = cl((from ? -d : nd(d - 180)) / 10, -1, 1), hdg = rad + 90 + 360 * seg(p, 0.585, 0.725), V = (a, r) => [S[0] + Math.sin(a * D2R) * r, S[1] - Math.cos(a * D2R) * r], PX = { TO: C.hyd, FROM: C.ctrl }, w = lost ? null : Math.abs(Math.abs(d) - 90) < 2 ? "" : from ? "FROM" : "TO";
+    // ---- from above: the two lines, the quarter you are in
+    g.save(); g.beginPath(); g.rect(0, 0, mw, H); g.clip(); g.fillStyle = mix(C.bg, C.hyd, 0.08); g.fillRect(0, 0, mw, H); const l1 = seg(p, 0.01, 0.05), l2 = seg(p, 0.05, 0.09), far = H;
+    if (l2 && w) for (const k of Math.abs(d) < 3 ? [90, -90] : [d > 0 ? 90 : -90]) { const a = crs + (from ? 0 : 180), b = crs + k; poly(g, [S, V(a, far), V(a + nd(b - a) / 2, far * 1.5), V(b, far)], alpha(PX[w], 0.3 * l2)); }
+    line(g, [V(crs + 90, far * l2), V(crs - 90, far * l2)], alpha(C.ink, 0.6), 1.8, { dash: [6, 6] }); fade(g, l1, () => { line(g, [V(crs + 180, far), V(crs, far)], alpha(CR, 0.75), 2.6); arrow(g, ...V(crs, R * 1.15), ...V(crs, R * 1.48), CR, 3.4, 14); });
+    if (!lost) for (let i = 0; i < 3; i++) { const u = (p * 14 + i / 3) % 1; disc(g, ...S, R * u, null, alpha(C.muted, 0.5 * (1 - u)), 1.5); }
+    const hx = []; for (let k = 0; k < 6; k++) hx.push([S[0] + Math.cos(k * 60 * D2R) * 9 * z, S[1] + Math.sin(k * 60 * D2R) * 9 * z]); poly(g, hx, C.bg, lost ? C.power : C.ink, 2.2); disc(g, ...S, 2.4 * z, lost ? C.power : C.ink);
+    // what each quarter reads: the notes fill up as the airplane passes
+    const nw = 54 * z, nh = 36 * z; Q.forEach(([a, t]) => { const x = S[0] + (a < 180 ? 1 : -1) * mw * 0.345, out = a < 90 || a > 270, y = S[1] + (out ? -1 : 1) * (R * 0.98 + 26 * z), c = out ? PX.FROM : PX.TO; fade(g, seg(p, t, t + 0.04) * (1 - seg(p, 0.735, 0.76)), () => { box(g, x - nw / 2, y - nh / 2, nw, nh, 5, C.bg, c, a === rad ? 2.6 : 1.2); label(g, out ? "FROM" : "TO", x, y - nh * 0.22, { s: 12.5 * z, w: 700, c }); for (let k = -2; k < 3; k++) disc(g, x + k * 8 * z, y + nh * 0.24, 1.4 * z, C.muted); const e = x + (a < 180 ? -16 : 16) * z; line(g, [[e, y + nh * 0.06], [e, y + nh * 0.42]], CR, 3); }); });
+    const P = V(rad, R * 0.68), L = 40 * z; top(g, ...P, L, hdg, C); if (p > 0.585 && p < 0.725) { const q = (hdg - 100) * D2R; g.beginPath(); g.arc(...P, L * 0.72, q - 1.1, q); g.strokeStyle = C.accent; g.lineWidth = 3; g.stroke(); const e = [P[0] + Math.cos(q) * L * 0.72, P[1] + Math.sin(q) * L * 0.72]; arrow(g, e[0] + Math.sin(q) * 4, e[1] - Math.cos(q) * 4, e[0] - Math.sin(q) * 9, e[1] + Math.cos(q) * 9, C.accent, 3, 10); }
+    g.restore(); line(g, [[mw, 0], [mw, H]], C.muted, 1.5);
+    const cn = String(Math.round(crs) || 360).padStart(3, "0"), cy = V(crs, R * 1.3); if (l1 > 0.5) label(g, cn, cy[0] + (crs > 20 ? -30 : 21) * z, cy[1] + (crs > 20 ? -12 : 0) * z, { s: 13 * z, w: 700, mono: true, c: CR, bg: alpha(C.bg, 0.8) });
+    if (p > 0.585 && p < 0.735) label(g, env.t("المقدمة تدور"), S[0], H - 20 * z, { s: T.fs, w: 700, c: C.accent, bg: C.bg, mw: mw - 8 }); if (lost) label(g, env.t("لا إشارة"), S[0], S[1] + 24 * z, { s: T.fs, w: 700, c: C.power, bg: alpha(C.bg, 0.8), mw: mw - 8 });
+    // ---- the two instruments, fed with the same place and the same course
+    const ix = (mw + W) / 2, r = Math.min((W - mw) * 0.36, H * 0.17), y1 = H * 0.275, y2 = H * 0.755, name = (t, y) => label(g, env.t(t), ix, y - r - 20 * z, { s: T.fs, w: 700, c: C.muted, mw: W - mw - 8 });
+    const flag = (x, y) => { const a = r * 0.62, h = r * 0.32; box(g, x - a / 2, y - h / 2, a, h, 2, C.power, C.ink, 1.2); label(g, "NAV", x, y, { s: Math.max(11, r * 0.21), w: 700, c: C.bg }); };
+    name("المؤشر المستقل", y1); disc(g, ix, y1, r, C.panel, C.muted, 2.2); for (let q = 0; q < 360; q += 10) { const k = (q - crs - 90) * D2R, e = q % 30 ? 0.92 : 0.86; line(g, [[ix + Math.cos(k) * r * e, y1 + Math.sin(k) * r * e], [ix + Math.cos(k) * r * 0.98, y1 + Math.sin(k) * r * 0.98]], C.ink, q % 30 ? 1 : 1.7); } ["N", "E", "S", "W"].forEach((t, i) => { const k = (i * 90 - crs - 90) * D2R; label(g, t, ix + Math.cos(k) * r * 0.74, y1 + Math.sin(k) * r * 0.74, { s: 11.5 * z, w: 700, c: C.ink }); });
+    poly(g, [[ix - 6 * z, y1 - r - 7 * z], [ix + 6 * z, y1 - r - 7 * z], [ix, y1 - r + 3 * z]], CR); disc(g, ix, y1, r * 0.58, C.bg, C.line, 1.2); for (const k of [-1, -0.5, 0.5, 1]) disc(g, ix + k * r * 0.42, y1 - r * 0.08, 1.8, null, C.muted, 1.2); line(g, [[ix + n * r * 0.42, y1 - r * 0.4], [ix + n * r * 0.42, y1 + r * 0.2]], CR, 3.6);
+    if (lost) flag(ix, y1 + r * 0.38); else if (w) label(g, w, ix, y1 + r * 0.38, { s: Math.max(11, r * 0.22), w: 700, c: PX[w] });
+    name("مؤشر الوضع الأفقي", y2); compass(g, ix, y2, r, hdg % 360, C, { crs, dev: n, to: lost || !w ? 0 : from ? -1 : 1, names: crs < 15 ? { N: " ", S: " " } : {} }); const ca = (crs - hdg - 90) * D2R, u = (k) => [ix + Math.cos(ca) * r * k, y2 + Math.sin(ca) * r * k]; arrow(g, ...u(0.43), ...u(0.92), CR, 3.4, 16); if (lost) flag(ix, y2 + r * 0.42);
+  },
+};

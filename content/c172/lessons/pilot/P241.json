@@ -1,0 +1,345 @@
+{
+ "id": "P241",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 241,
+ "title_ar": "جهاز DME والمسافة المائلة",
+ "title_en": "DME and slant range",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف كيف يحوّل DME زمن السؤال والجواب إلى مسافة.",
+  "أن يرسم مثلث المسافة المائلة ويشرح لماذا لا يصل الرقم إلى الصفر فوق المحطة.",
+  "أن يقدّر متى يكون الفرق عن مسافة الخريطة مهملاً.",
+  "أن يحدد متى تكون السرعة الأرضية على DME صحيحة.",
+  "أن يحدد موقعه بشعاع ومسافة من محطة واحدة."
+ ],
+ "objectives_en": [
+  "Describe how DME turns the time of question and answer into a distance.",
+  "Draw the slant range triangle and explain why the number does not reach zero over the station.",
+  "Judge when the difference from the chart distance is negligible.",
+  "Tell when the groundspeed on DME is right.",
+  "Fix a position with a radial and a distance from one station."
+ ],
+ "summary_ar": "الطائرة تسأل المحطة وتقيس زمن الجواب، فتخرج المسافة المائلة لا مسافة الخريطة. لماذا يهمل الفرق في البعيد، ولماذا يبقى الارتفاع وحده على الشاشة فوق المحطة.",
+ "summary_en": "The airplane asks the station and measures the time of the answer, which gives the slant range, not the distance on the chart. Why the difference is negligible far away, and why only the height is left on the display over the station.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تمر فوق المحطة تماماً. اختفى مبناها تحت مقدمتك، وانقلبت نافذة VOR من TO إلى FROM. لكن شاشة المسافة لم تصل إلى الصفر. هل الجهاز معطل؟\n\nلا. جهاز قياس المسافة (Distance Measuring Equipment, DME) يقيس شيئاً آخر غير الذي ترسمه على الخريطة. من يعرف ماذا يقيس، يعرف متى يصدق الرقم كما هو، ومتى يصححه في رأسه.",
+   "text_en": "You pass exactly over the station. Its building has disappeared under the nose, and the VOR window has flipped from TO to FROM. But the distance display did not reach zero. Is the equipment faulty?\n\nNo. Distance measuring equipment (DME) measures something other than what you draw on the chart. Whoever knows what it measures knows when to believe the number as it is, and when to correct it in the head."
+  },
+  {
+   "type": "text",
+   "heading": "سؤال وجواب",
+   "heading_en": "Question and answer",
+   "text": "جهاز VOR يستمع فقط (P237)، وجهاز GPS يستمع فقط (P178). أما DME فيتكلم. الطائرة ترسل زوجاً من النبضات القصيرة إلى المحطة: هذا هو السؤال. تستقبله المحطة، وترد بزوج من النبضات على تردد آخر. وجهاز الطائرة يقيس الزمن بين إرسال السؤال ووصول الجواب.\n\nالإشارة تسير بسرعة معروفة، نحو {{fact:ifh.signal_speed}}. إذن الزمن مسافة: طريق أطول يعني انتظاراً أطول. والزمن المقيس للذهاب والعودة معاً، فالمسافة إلى المحطة نصف الطريق كله.\n\nلاحظ أنه عكس جهاز المستجيب في الدرس P163: هناك يسأل الرادار وتجيب الطائرة، وهنا تسأل الطائرة وتجيب الأرض.",
+   "text_en": "A VOR receiver only listens (P237), and a GPS receiver only listens (P178). DME talks. The airplane sends a pair of short pulses to the station: this is the question. The station receives it and answers with a pair of pulses on another frequency. The unit in the airplane measures the time between sending the question and the arrival of the answer.\n\nThe signal travels at a known speed, about {{fact:ifh.signal_speed}}. So time is distance: a longer way means a longer wait. The measured time is for going and coming back together, so the distance to the station is half of the whole way.\n\nNotice that this is the reverse of the transponder in lesson P163: there the radar asks and the airplane answers; here the airplane asks and the ground answers."
+  },
+  {
+   "type": "text",
+   "heading": "المسافة المائلة",
+   "heading_en": "Slant range",
+   "text": "النبضات لا تسير على الأرض، بل في خط مستقيم من الطائرة، وهي في الأعلى، إلى المحطة، وهي في الأسفل. فالرقم على الشاشة هو طول هذا الخط، واسمه المسافة المائلة (Slant range).\n\nارسم المثلث: ضلع على الأرض، وضلع هو ارتفاعك فوق المحطة، والمسافة المائلة وتر المثلث. الوتر أطول من كل ضلع، فالرقم أكبر من المسافة على الخريطة. وبعض الأجهزة تحسب المسافة على الأرض وتعرضها بدل المائلة، فاقرأ دليل جهازك.\n\nحين تكون بعيداً يكاد الوتر ينطبق على الضلع الأرضي. وكلما اقتربت صار الارتفاع أهم. وفوق المحطة تختفي المسافة على الأرض، ولا يبقى إلا الارتفاع: هذا هو الرقم الذي تراه.",
+   "text_en": "The pulses do not travel along the ground. They go in a straight line from the airplane, which is high, to the station, which is low. So the number on the display is the length of this line, and its name is slant range.\n\nDraw the triangle: one side on the ground, one side your height above the station, and the slant range is the longest side. The longest side is longer than either of the others, so the number is larger than the distance on the chart. Some units work out the distance over the ground and show it instead of the slant one, so read the manual of your unit.\n\nWhen you are far away, the longest side almost lies on the ground side. The closer you come, the more the height matters. Over the station the distance on the ground disappears, and only the height remains: that is the number you see."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "dme_slant",
+   "caption": "السؤال والجواب يصيران مسافة مائلة، وفوق المحطة لا يبقى إلا الارتفاع",
+   "caption_en": "Question and answer become a slant range, and over the station only the height remains",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.125,
+     "text": "الطائرة ترسل زوج نبضات، والمحطة ترد. الساعة تقيس الزمن بينهما، والحركة هنا مبطّأة كثيراً.",
+     "text_en": "The airplane sends a pair of pulses, and the station answers. The clock measures the time between them; the motion is slowed down a great deal here."
+    },
+    {
+     "at": 0.18,
+     "show": 0.355,
+     "text": "اقتربت الطائرة وسألت من جديد: الطريق أقصر، فالجواب أسرع. الزمن هو المسافة.",
+     "text_en": "The airplane has come closer and asks again: the way is shorter, so the answer is sooner. The time is the distance."
+    },
+    {
+     "at": 0.36,
+     "show": 0.52,
+     "text": "النبضات تسير في خط مائل. فالرقم وتر المثلث، لا ضلعه على الأرض. في الرسم السفلي خط لكل مسافة.",
+     "text_en": "The pulses travel along a slanting line. So the number is the longest side of the triangle, not the side on the ground. The lower drawing has a line for each distance."
+    },
+    {
+     "at": 0.53,
+     "show": 0.7,
+     "text": "في البعيد يكاد الخطان ينطبقان. وكلما اقتربت من المحطة ابتعد أحدهما عن الآخر.",
+     "text_en": "Far away the two lines almost coincide. The closer you come to the station, the farther apart they are."
+    },
+    {
+     "at": 0.76,
+     "show": 0.855,
+     "text": "فوق المحطة صارت المسافة على الأرض صفراً، وبقيت قراءة DME مساوية للارتفاع.",
+     "text_en": "Over the station the distance on the ground has become zero, and the DME reading is still equal to the height."
+    },
+    {
+     "at": 0.87,
+     "show": 1,
+     "text": "بعد المحطة تكبر القراءة من جديد. لم تصل إلى الصفر أبداً، والجهاز سليم.",
+     "text_en": "After the station the reading grows again. It never reached zero, and the unit is healthy."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "متى يهم الفرق؟",
+   "heading_en": "When does the difference matter?",
+   "text": "مثال من كتاب التدريب: طائرة على ارتفاع {{fact:dme.ex_height}} تقريباً تقرأ {{fact:dme.ex_slant}}، والمسافة على الأرض {{fact:dme.ex_ground}}. الفرق صغير مع أنها عالية، لأنها بعيدة.\n\nوالطرف الآخر: لو مررت فوق المحطة وأنت أعلى منها بمقدار {{fact:phak.nm_feet}}، وهو طول الميل البحري، لقرأت {{fact:dme.over_reading}} مع أنك فوقها تماماً.\n\nوبينهما قاعدة سهلة: لكل {{fact:dme.rule_height}} من ارتفاعك فوق المحطة ابتعد عنها {{fact:dme.rule_dist}} أو أكثر، فيصير الفرق مهملاً. فالرقم موثوق في الطريق، ويحتاج إلى تفكير قرب المحطة وأنت عالٍ.",
+   "text_en": "An example from the training handbook: an airplane at about {{fact:dme.ex_height}} reads {{fact:dme.ex_slant}}, while the distance on the ground is {{fact:dme.ex_ground}}. The difference is small although it is high, because it is far away.\n\nThe other end: if you passed over the station while higher than it by {{fact:phak.nm_feet}}, which is the length of a nautical mile, you would read {{fact:dme.over_reading}} although you are exactly over it.\n\nBetween them is an easy rule: for every {{fact:dme.rule_height}} of your height above the station, be {{fact:dme.rule_dist}} or more away from it, and the difference becomes negligible. So the number is reliable en route, and needs thought close to the station when you are high."
+  },
+  {
+   "type": "text",
+   "heading": "السرعة والزمن على الشاشة",
+   "heading_en": "Speed and time on the display",
+   "text": "كثير من الأجهزة تعرض أيضاً السرعة الأرضية (Groundspeed) والزمن الباقي إلى المحطة. الجهاز لا يقيسهما، بل يستنتجهما من سرعة تغيّر المسافة.\n\nلذلك يصحّان فقط وأنت تطير نحو المحطة مباشرة أو تبتعد عنها مباشرة، وبعد أن تستقر قليلاً. إن طرت بحيث تبقى المحطة عن جنبك فالمسافة تكاد لا تتغير، وتعرض الشاشة سرعة صغيرة وأنت تطير بسرعتك المعتادة. وكذلك فوق المحطة: تتوقف المسافة عن النقصان ثم تعود إلى الزيادة، فلا تصدق السرعة هناك.",
+   "text_en": "Many units also show groundspeed and the time left to the station. The unit does not measure them; it works them out from how fast the distance changes.\n\nSo they are right only when you fly directly toward the station or directly away from it, and after you have settled for a while. If you fly so that the station stays at your side, the distance hardly changes, and the display shows a small speed while you fly at your usual one. The same happens over the station: the distance stops decreasing and then grows again, so do not believe the speed there."
+  },
+  {
+   "type": "text",
+   "heading": "مسافة وشعاع: موقع من محطة واحدة",
+   "heading_en": "A distance and a radial: a fix from one station",
+   "text": "المسافة وحدها ترسم دائرة حول المحطة، والشعاع يرسم خطاً يخرج من مركزها. يتقاطعان في نقطة واحدة، والزاوية بينهما قائمة دائماً. هذه أفضل زاوية تقاطع كما رأيت في P240، وتأتيك من محطة واحدة.\n\nوفي كثير من الأجهزة لا تضبط ترددين: لكل تردد VOR تردد DME مقترن به، يختاره الجهاز وحده حين تضبط المحطة. لكن ليست كل محطة VOR معها DME، فانظر إلى الخريطة، ولا تصدق مسافة تظهر مع محطة لا DME فيها. ولـDME رمز مورس خاص به، نغمته أعلى ويُسمع مرات أقل. إن سمعته وحده فالمسافة تعمل، والشعاع لا يعمل.",
+   "text_en": "Distance alone draws a circle around the station, and the radial draws a line from its center. They cross at one point, and the angle between them is always a right angle. That is the best crossing angle, as you saw in P240, and it comes from a single station.\n\nWith many units you do not tune two frequencies: every VOR frequency has a DME frequency paired with it, and the unit selects it by itself when you tune the station. But not every VOR has a DME with it, so look at the chart, and do not believe a distance that appears with a station that has no DME. DME has a Morse identifier of its own, with a higher tone and heard less often. If you hear it alone, the distance works and the radial does not."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائي الملاحة على الذيل العمودي يلتقط الشعاع. وهوائي منارات العلامة تحت مخروط الذيل: في هذه الجهة السفلى نفسها يوضع هوائي DME إن كان مركباً، وهو غير مرسوم على هذا المجسم",
+   "label_en": "Show on the airplane: the navigation antenna on the fin receives the radial. And the marker beacon antenna under the tail cone: the DME antenna, when installed, is on this same lower side, and it is not drawn on this model",
+   "parts": [
+    "marker_antenna",
+    "nav_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "ليس في كل طائرة 172S جهاز DME. في طراز اللوحة الرقمية هو من التجهيزات الاختيارية، وهوائيه تحت مخروط الذيل، حيث لا يحجبه جسم الطائرة عن محطة على الأرض. فاقرأ قائمة تجهيزات طائرتك.\n\nوإن لم يوجد فالمسافة تأتي من GPS. وانتبه إلى الفرق: GPS يعطي المسافة الأفقية على الأرض، وDME يعطي المائلة. رقمان مختلفان قرب المحطة، وكلاهما صحيح.",
+   "text_en": "Not every 172S has a DME. In the glass-panel version it is optional equipment, and its antenna is under the tail cone, where the fuselage does not hide it from a station on the ground. So read the equipment list of your airplane.\n\nIf there is none, the distance comes from GPS. Mind the difference: GPS gives the horizontal distance over the ground, and DME gives the slant range. Two different numbers close to the station, and both are right."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض الملاحة الذي يضبط المحطة، ومعها DME إن كان مركباً، ومقبض سماع الرمز، والخريطة التي تعرض مسافة GPS",
+   "label_en": "Show in the cockpit: the NAV knob that tunes the station, and the DME with it if one is installed, the knob for hearing the identifier, and the map that shows GPS distance",
+   "panel": "nxi",
+   "hotspots": [
+    "nav_knob",
+    "nav_vol_id",
+    "mfd"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "زر HOLD",
+   "title_en": "The HOLD switch",
+   "text": "في بعض الأجهزة زر يثبّت المسافة على المحطة السابقة بينما تنتقل الإبرة إلى محطة جديدة. إن نسيته رسمت شعاعاً من محطة ومسافة من أخرى، فتخرج نقطة لا وجود لك فيها. تأكد من أي محطة تأتي المسافة قبل أن ترسمها.",
+   "text_en": "Some units have a switch that keeps the distance on the previous station while the needle moves to a new one. If you forget it, you draw a radial from one station and a distance from another, and get a point where you are not. Check which station the distance comes from before you draw it."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرتان تقرآن الرقم نفسه على DME من المحطة نفسها. الأولى منخفضة والثانية عالية. أيهما أقرب إلى المحطة على الخريطة؟",
+   "q_en": "Two airplanes read the same number on DME from the same station. The first is low and the second is high. Which one is closer to the station on the chart?",
+   "a_ar": "العالية. طول الوتر واحد في الحالتين، لكن ارتفاع الثانية يأخذ جزءاً أكبر منه، فيبقى للضلع الأرضي أقل.",
+   "a_en": "The high one. The longest side has the same length in both cases, but the height of the second takes a larger share of it, so less is left for the side on the ground."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تنتظر الصفر فوق المحطة. وأن تصدق السرعة الأرضية والمحطة عن جنبك. وأن تظن أن DME يعطيك اتجاهاً: هو يعطي دائرة، والاتجاه من VOR. وأن تطرح الارتفاع من الرقم مباشرة: المثلث لا يعمل هكذا، والفرق الحقيقي في البعيد أصغر بكثير. وأن تعتمد عليه منخفضاً خلف جبل، فهو يسير في خط النظر مثل VOR.",
+   "text_en": "Waiting for zero over the station. Believing the groundspeed while the station is at your side. Thinking that DME gives you a direction: it gives a circle, and the direction comes from the VOR. Subtracting the height straight from the number: the triangle does not work like that, and the real difference far away is much smaller. And relying on it when low behind a mountain, since it travels along the line of sight like VOR."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطائرة تسأل والأرض تجيب، والزمن بينهما مسافة. المسافة مائلة، من الهوائي إلى المحطة، فهي أكبر من مسافة الخريطة. الفرق مهمل في البعيد، وكبير قرب المحطة، وفوقها يبقى الارتفاع وحده. ومع الشعاع تعطيك محطة واحدة موقعاً كاملاً.",
+   "text_en": "The airplane asks and the ground answers, and the time between them is a distance. The distance is a slant one, from the antenna to the station, so it is larger than the distance on the chart. The difference is negligible far away and large close to the station, and over it only the height remains. Together with the radial, one station gives you a complete fix."
+  }
+ ],
+ "key_terms": [
+  "dme",
+  "slant_range",
+  "groundspeed",
+  "radial",
+  "position_fix",
+  "line_of_sight",
+  "gps"
+ ],
+ "facts_used": [
+  "ifh.signal_speed",
+  "dme.ex_height",
+  "dme.ex_slant",
+  "dme.ex_ground",
+  "phak.nm_feet",
+  "dme.over_reading",
+  "dme.rule_height",
+  "dme.rule_dist"
+ ],
+ "parts": [
+  "marker_antenna",
+  "nav_antenna"
+ ],
+ "cockpit": [
+  "nav_knob",
+  "nav_vol_id",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يقيس جهاز DME فعلاً؟",
+   "q_en": "What does DME really measure?",
+   "choices_ar": [
+    "قوة إشارة المحطة",
+    "الزمن بين إرسال النبضات ووصول جواب المحطة",
+    "فرق الطور بين إشارتين",
+    "الزاوية بين الطائرة والشمال"
+   ],
+   "choices_en": [
+    "The strength of the station's signal",
+    "The time between sending the pulses and the arrival of the station's answer",
+    "The phase difference between two signals",
+    "The angle between the airplane and north"
+   ],
+   "answer": 1,
+   "explain_ar": "الطائرة تسأل والمحطة تجيب، والزمن يتحول إلى مسافة.",
+   "explain_en": "The airplane asks and the station answers, and the time is converted into a distance."
+  },
+  {
+   "q_ar": "أنت فوق المحطة تماماً. ماذا تقرأ على DME؟",
+   "q_en": "You are exactly over the station. What do you read on DME?",
+   "choices_ar": [
+    "صفراً",
+    "نصف المسافة الأخيرة",
+    "لا شيء، لأن الجهاز يتوقف",
+    "ارتفاعك فوق المحطة تقريباً، بالميل البحري"
+   ],
+   "choices_en": [
+    "Zero",
+    "Half of the last distance",
+    "Nothing, because the unit stops",
+    "About your height above the station, in nautical miles"
+   ],
+   "answer": 3,
+   "explain_ar": "المسافة على الأرض صارت صفراً، ولم يبق من المثلث إلا الارتفاع.",
+   "explain_en": "The distance on the ground has become zero, and only the height is left of the triangle."
+  },
+  {
+   "q_ar": "متى يكون الفرق بين المسافة المائلة ومسافة الخريطة مهملاً؟",
+   "q_en": "When is the difference between slant range and chart distance negligible?",
+   "choices_ar": [
+    "حين تكون بعيداً عن المحطة بالنسبة إلى ارتفاعك",
+    "حين تكون قريباً وعالياً",
+    "حين تطير بسرعة ثابتة",
+    "حين تكون المحطة عن جنبك"
+   ],
+   "choices_en": [
+    "When you are far from the station relative to your height",
+    "When you are close and high",
+    "When you fly at a constant speed",
+    "When the station is at your side"
+   ],
+   "answer": 0,
+   "explain_ar": "في البعيد يكاد وتر المثلث ينطبق على ضلعه الأرضي.",
+   "explain_en": "Far away, the longest side of the triangle almost lies on its ground side."
+  },
+  {
+   "q_ar": "تطير والمحطة عن جنبك، والسرعة الأرضية على DME صغيرة جداً. ما السبب؟",
+   "q_en": "You are flying with the station at your side, and the groundspeed on DME is very small. Why?",
+   "choices_ar": [
+    "ريح أمامية قوية جداً",
+    "عطل في هوائي DME",
+    "المسافة إلى المحطة تكاد لا تتغير، والجهاز يستنتج السرعة من تغيرها",
+    "الجهاز يعرض السرعة العمودية"
+   ],
+   "choices_en": [
+    "A very strong headwind",
+    "A fault in the DME antenna",
+    "The distance to the station hardly changes, and the unit works out the speed from its change",
+    "The unit is showing vertical speed"
+   ],
+   "answer": 2,
+   "explain_ar": "السرعة على DME صحيحة فقط في الطيران المباشر نحو المحطة أو منها.",
+   "explain_en": "The speed on DME is right only when flying directly toward the station or away from it."
+  },
+  {
+   "q_ar": "لماذا يعطي DME مع شعاع VOR من المحطة نفسها موقعاً جيداً؟",
+   "q_en": "Why does DME with a VOR radial from the same station give a good fix?",
+   "choices_ar": [
+    "لأن الجهازين يعملان على التردد نفسه",
+    "لأن دائرة المسافة تقطع الشعاع بزاوية قائمة دائماً",
+    "لأن المحطة تعرف موقع الطائرة",
+    "لأن المسافة تصحح خطأ الشعاع"
+   ],
+   "choices_en": [
+    "Because both work on the same frequency",
+    "Because the circle of distance always cuts the radial at a right angle",
+    "Because the station knows the position of the airplane",
+    "Because the distance corrects the error of the radial"
+   ],
+   "answer": 1,
+   "explain_ar": "الشعاع يخرج من مركز الدائرة، فيقطعها عمودياً. والتقاطع العمودي يترك أصغر منطقة شك (P240).",
+   "explain_en": "The radial leaves the center of the circle, so it cuts it at a right angle. A right-angled crossing leaves the smallest area of doubt (P240)."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, pp. 16-27 to 16-28"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, pp. 9-17 and 9-19"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-7, pp. 1-1-6 to 1-1-7"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-51 to 11-52 (Figure 11-122)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-21 (34-27-O); Section 7, p. 7-67"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال الطائرة على ارتفاع {{fact:dme.ex_height}}: المائلة {{fact:dme.ex_slant}} والأرضية {{fact:dme.ex_ground}}.",
+   "reason": "من الرسم 11-122 في AF ص 11-52. الحساب بمثلث قائم يوافق المطبوع بعد التقريب."
+  },
+  {
+   "claim_ar": "القراءة فوق المحطة {{fact:dme.over_reading}} على ارتفاع ميل بحري فوقها.",
+   "reason": "PHAK ص 16-27 إلى 16-28. ينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "قاعدة إهمال الفرق: {{fact:dme.rule_dist}} لكل {{fact:dme.rule_height}}.",
+   "reason": "IFH ص 9-19. الصفحة نفسها تطبع مثالاً عددياً للمسافة القريبة لا يوافق حساب المثلث، فلم نستعمله. القاعدة صحيحة حسابياً."
+  },
+  {
+   "claim_ar": "السرعة على DME لا تُصدَّق فوق المحطة.",
+   "reason": "IFH ص 9-17 وPHAK ص 16-28 يقولان إنها صحيحة في الطيران المباشر نحو المحطة أو منها. إضافة «فوق المحطة» نتيجة هندسية من توقف المسافة عن النقصان."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

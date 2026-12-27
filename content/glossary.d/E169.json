@@ -1,0 +1,44 @@
+[
+ {
+  "id": "ppe",
+  "en": "Personal protective equipment (PPE)",
+  "ar": "معدات الحماية الشخصية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يلبسه الفني ليحمي جسمه."
+ },
+ {
+  "id": "hearing_loss",
+  "en": "Hearing loss",
+  "ar": "فقدان السمع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ضرر دائم من الضجيج."
+ },
+ {
+  "id": "hearing_protection",
+  "en": "Hearing protection",
+  "ar": "واقي الأذن",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خارجي يغطي الأذن أو داخلي في قناتها."
+ },
+ {
+  "id": "safety_goggles",
+  "en": "Safety goggles",
+  "ar": "نظارات الأمان",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ محكمة على الوجه والأنف."
+ },
+ {
+  "id": "face_shield",
+  "en": "Face shield",
+  "ar": "واقي الوجه",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يُلبس فوق النظارات مع الأحماض."
+ },
+ {
+  "id": "protective_gloves",
+  "en": "Protective gloves",
+  "ar": "قفازات الحماية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تُختار حسب السائل."
+ }
+]

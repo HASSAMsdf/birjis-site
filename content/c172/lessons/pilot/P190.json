@@ -1,0 +1,302 @@
+{
+  "id": "P190",
+  "track": "pilot",
+  "section": 1,
+  "module": "P19",
+  "order": 190,
+  "title_ar": "قائمة PAVE",
+  "title_en": "The PAVE checklist",
+  "acs": [
+    "I.H"
+  ],
+  "level": "beginner",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يذكر الجوانب الأربعة لقائمة PAVE ويسأل عن كل جانب أسئلة تخص السيسنا 172S.",
+    "أن يشرح كيف تجتمع الأخطار الصغيرة ويقوي بعضها بعضاً.",
+    "أن يشرح لماذا يخفي الضغط الخارجي ضيق هامش الأمان.",
+    "أن يختار علاجاً مناسباً لكل خطر، ويلغي الرحلة إن بقي الهامش ضيقاً."
+  ],
+  "objectives_en": [
+    "Name the four sides of the PAVE checklist and ask questions about each side that fit the Cessna 172S.",
+    "Explain how small hazards come together and strengthen each other.",
+    "Explain why external pressure hides how narrow the safety margin is.",
+    "Choose a suitable remedy for every hazard, and cancel the flight if the margin stays narrow."
+  ],
+  "summary_ar": "كيف تستعمل قائمة PAVE على رحلة حقيقية بالسيسنا 172S: أسئلة الطيار والطائرة والبيئة والضغوط الخارجية، وكيف تجتمع الأخطار الصغيرة، ولماذا يخفي الضغط الخارجي ضيق الهامش، وماذا تفعل لكل خطر.",
+  "summary_en": "How to use the PAVE checklist on a real flight in the Cessna 172S: the questions of the pilot, the aircraft, the environment and external pressures, how small hazards come together, why external pressure hides a narrow margin, and what to do about each hazard.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "رحلة بعد الظهر إلى مطار قريب. نمت أقل من المعتاد، لكنك بخير. الطائرة ثقيلة قليلاً، لكنها ضمن الحد. الريح جانبية، لكنك هبطت في مثلها. وصديقان ينتظران في المطار الآخر. لو سألك أحد عن أي واحد من هذه الأربعة لقلت: لا مشكلة. فهل الرحلة بلا مشكلة؟\n\nعرّفك الدرس P052 على قائمة PAVE وعلى الحدود الشخصية. وهنا نستعملها على رحلة حقيقية بالسيسنا 172S، ونتعلم الشيء الذي لا تراه إن قرأتها سطراً سطراً: كيف يضغط كل جانب على الجوانب الأخرى.",
+      "text_en": "An afternoon flight to a nearby airport. You slept less than usual, but you are fine. The airplane is a little heavy, but within the limit. The wind is across the runway, but you have landed in such a wind. And two friends are waiting at the other airport. If someone asked you about any one of these four, you would say: no problem. So is the flight without a problem?\n\nLesson P052 introduced you to the PAVE checklist and to personal minimums. Here we use it on a real flight in the Cessna 172S, and we learn the thing that you do not see if you read it line by line: how each side presses on the other sides."
+    },
+    {
+      "type": "steps",
+      "title": "الجوانب الأربعة: أسئلة لطائرتك اليوم",
+      "title_en": "The four sides: questions for your airplane today",
+      "items": [
+        "الطيار (Pilot): هل أنا جاهز لهذه الرحلة بالذات؟ أمرّ على قائمة IMSAFE (الدرس P188)، ثم أسأل عن المهارة: متى هبطت آخر مرة في ريح كهذه؟ أن تكون مؤهلاً على الورق لا يعني أنك متمرن اليوم.",
+        "الطائرة (Aircraft): هل تناسب السيسنا 172S هذه الرحلة؟ فيها أربعة مقاعد، لكن حمل أربعة بالغين وحقائبهم مع خزانين ممتلئين قد يتجاوز الوزن المسموح، فاحسب ولا تفترض. وهل يكفي المدرج بهذا الوزن وهذه الحرارة؟ وهل في الخزانين الوقود الذي طلبته فعلاً، ومعه احتياطي؟",
+        "البيئة (enVironment): كل ما هو خارج الطائرة. الطقس الآن والمتوقع، والتضاريس، والمطار ومدرجه، والنوتام (NOTAM)، والمجال الجوي، والليل. واسأل دائماً: ماذا لو جاء الطقس أسوأ من التوقع؟",
+        "الضغوط الخارجية (External pressures): من ينتظرني، ومن لا أريد أن أخيّب أمله، وماذا أريد أن أثبت؟ وهل أستطيع أن ألغي الآن دون خسارة؟"
+      ],
+      "items_en": [
+        "Pilot: am I ready for this particular flight? I go through the IMSAFE checklist (lesson P188), then ask about skill: when did I last land in a wind like this? Being qualified on paper does not mean being in practice today.",
+        "Aircraft: does the Cessna 172S suit this flight? It has four seats, but four adults, baggage and two full tanks may exceed the allowed weight, so calculate and do not assume. Is the runway long enough at this weight and temperature? And do the tanks really hold the fuel you ordered, with a reserve?",
+        "Environment: everything outside the airplane. The weather now and as forecast, the terrain, the airport with its runway and its NOTAMs, the airspace, and night. Always ask: what if the weather turns out worse than forecast?",
+        "External pressures: who is waiting for me, whom do I not want to disappoint, and what do I want to prove? And can I cancel now without a loss?"
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "أسئلة الطائرة على المجسّم: الوقود، والأمتعة، والمقاعد",
+      "label_en": "The aircraft questions on the model: fuel, baggage and seats",
+      "parts": [
+        "fuel_tank",
+        "baggage_compartment",
+        "rear_seat"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "text",
+      "heading": "الجوانب تضغط معاً",
+      "heading_en": "The sides press together",
+      "text": "تخيل الطائرة في وسط دائرة هي هامش الأمان. كل خطر كامن (Hazard) يدفع الدائرة نحو الطائرة من جهته. دفعة صغيرة من جهة واحدة لا تقلق أحداً. لكن أربع دفعات صغيرة قد لا تترك إلا مساحة ضيقة.\n\nوالجوانب لا تُجمع فقط، بل يقوّي بعضها بعضاً. الإرهاق يجعل الهبوط في ريح جانبية أصعب. والوزن الزائد يطيل مسافة الهبوط، فيصير المدرج المناسب قصيراً. لذلك لا تسأل عن كل بند وحده، بل اسأل: ماذا يبقى من الهامش حين يجتمعون؟\n\nأما الضغوط الخارجية فعملها مختلف وأخطر. هي لا تضيّق الهامش فقط، بل تغيّر نظرتك إليه: تجعلك تراه واسعاً كما كان. ولهذا يقول دليل الطيار إن إدارة الضغط الخارجي أهم مفتاح في إدارة المخاطر، لأنه الجانب الوحيد الذي قد يجعلك تتجاهل الجوانب الأخرى كلها.",
+      "text_en": "Imagine the airplane in the middle of a circle, which is the safety margin. Every hazard pushes the circle toward the airplane from its own side. One small push from one side worries nobody. But four small pushes may leave only a narrow space.\n\nThe sides do not only add up; they strengthen each other. Fatigue makes a crosswind landing harder. Extra weight lengthens the landing distance, so a suitable runway becomes short. So do not ask about each item alone; ask: what is left of the margin when they come together?\n\nExternal pressures work differently, and more dangerously. They do not only narrow the margin; they change how you see it: it still looks as wide as it was. That is why the pilot's handbook says that managing external pressure is the most important key to risk management, because it is the only side that can make you ignore all the other sides."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "four_sides",
+      "caption": "أربع دفعات صغيرة على هامش الأمان، والرابعة تخفي ما فعلته الثلاث",
+      "caption_en": "Four small pushes on the safety margin, and the fourth hides what the other three have done",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.09,
+          "text": "الطائرة وسط هامش أمان واسع. في الزوايا الجوانب الأربعة لقائمة PAVE.",
+          "text_en": "The airplane is in the middle of a wide safety margin. In the corners are the four sides of the PAVE checklist."
+        },
+        {
+          "at": 0.13,
+          "show": 0.24,
+          "text": "الطيار نام قليلاً. دفعة صغيرة من جهته، وما زال الهامش يبدو كافياً.",
+          "text_en": "The pilot slept little. A small push from his side, and the margin still looks enough."
+        },
+        {
+          "at": 0.26,
+          "show": 0.51,
+          "text": "ثم حمل ثقيل، ثم ريح جانبية. كل دفعة وحدها مقبولة، لكن الهامش ضاق من ثلاث جهات.",
+          "text_en": "Then a heavy load, then a crosswind. Each push alone is acceptable, but the margin has narrowed from three sides."
+        },
+        {
+          "at": 0.53,
+          "show": 0.68,
+          "text": "صديقان ينتظران. الضغط يضيف دفعته، ويرسم لك دائرة واسعة لم تعد موجودة.",
+          "text_en": "Two friends are waiting. The pressure adds its push, and draws for you a wide circle that no longer exists."
+        },
+        {
+          "at": 0.71,
+          "show": 0.82,
+          "text": "رسالة واحدة: قد نتأخر. تختفي الدائرة الوهمية، فترى الهامش الحقيقي كما هو.",
+          "text_en": "One message: we may be late. The false circle disappears, and you see the real margin as it is."
+        },
+        {
+          "at": 0.835,
+          "show": 0.98,
+          "text": "الآن عالج البقية: راحة، وحقائب أقل، وانتظار حتى تهدأ الريح. يتسع الهامش من جديد، وإلا فألغِ.",
+          "text_en": "Now treat the rest: rest, fewer bags, and waiting until the wind dies down. The margin opens again; if not, cancel."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "الخطوة الثانية: افعل شيئاً لكل خطر",
+      "title_en": "The second step: do something about every hazard",
+      "items": [
+        "الطيار: ارتح وأجّل ساعة، أو خذ مدرباً معك، أو اختر رحلة أسهل اليوم.",
+        "الطائرة: خفف الحقائب، أو خذ وقوداً أقل مع محطة تزود في الطريق، أو اختر مدرجاً أطول.",
+        "البيئة: انتظر حتى يتحسن الطقس، أو غيّر المسار، أو حدد مطاراً بديلاً قبل الإقلاع.",
+        "الضغوط: قل لمن ينتظرك إنك قد تتأخر أو لا تأتي، وخذ حقيبة صغيرة تكفي ليلة، واترك طريقة أخرى للوصول مثل السيارة.",
+        "إن بقي الهامش ضيقاً بعد هذا كله فألغِ الرحلة. الإلغاء نتيجة صحيحة للقائمة، وليس فشلاً فيها."
+      ],
+      "items_en": [
+        "Pilot: rest and wait an hour, or take an instructor with you, or choose an easier flight today.",
+        "Aircraft: take fewer bags, or less fuel with a fuel stop on the way, or choose a longer runway.",
+        "Environment: wait until the weather improves, or change the route, or choose an alternate airport before takeoff.",
+        "Pressures: tell those who are waiting that you may be late or may not come, take a small bag for one night, and keep another way to get there, such as a car.",
+        "If the margin is still narrow after all this, cancel the flight. Cancelling is a correct result of the checklist, not a failure in it."
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "tip",
+      "title": "متى تمر على القائمة؟",
+      "title_en": "When do you go through the checklist?",
+      "text": "مرة في البيت، وأنت تخطط. ومرة في المطار، لأن الطقس والوقود والركاب قد تغيروا. وفي الجو تستعمل فحصاً أقصر يتكرر، يشرحه الدرس P191. وحين تجد خطراً لا تعرف كيف تقدره فراجع مصفوفة المخاطر في الدرس P099.",
+      "text_en": "Once at home, while you plan. Once at the airport, because the weather, the fuel and the passengers may have changed. In the air you use a shorter check that repeats, which lesson P191 explains. When you find a hazard that you do not know how to rate, go back to the risk matrix in lesson P099."
+    },
+    {
+      "type": "check",
+      "q_ar": "في مثال بداية الدرس، أي جانب تبدأ به لو كان عندك تغيير واحد فقط؟",
+      "q_en": "In the example at the beginning of the lesson, which side would you start with if you could make only one change?",
+      "a_ar": "الضغوط الخارجية. رسالة إلى الصديقين بأنك قد تتأخر تزيل ما يجعلك ترى الهامش أوسع مما هو. بعدها تستطيع أن تحكم بهدوء على النوم والوزن والريح.",
+      "a_en": "External pressures. A message to the two friends that you may be late removes what makes you see the margin wider than it is. After that you can judge the sleep, the weight and the wind calmly."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تقرأ القائمة كأسئلة نعم أو لا، وكل جواب وحده. السؤال هو ماذا يبقى بعد أن تجتمع الأجوبة.\n\nأن تجد الخطر ثم لا تفعل شيئاً. القائمة تجد الأخطار، والعمل بعدها عليك.\n\nأن تظن أن «قانوني» تعني «آمن». القانون لا يعرف كيف نمت.\n\nأن تنسى حرف E لأنه لا يظهر في نشرة ولا في جدول.",
+      "text_en": "Reading the checklist as yes-or-no questions, each answer alone. The question is what is left after the answers come together.\n\nFinding the hazard and then doing nothing. The checklist finds the hazards; the work after it is yours.\n\nThinking that \"legal\" means \"safe\". The law does not know how you slept.\n\nForgetting the letter E because it appears in no weather report and no chart."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "تقسم قائمة PAVE الأخطار إلى أربعة جوانب: الطيار، والطائرة، والبيئة، والضغوط الخارجية. كل جانب يدفع هامش الأمان من جهته، والدفعات الصغيرة تجتمع. والضغط الخارجي يخفي عنك ضيق الهامش. اسأل الجوانب الأربعة في البيت وفي المطار، وافعل شيئاً لكل خطر تجده، وألغِ إن بقي الهامش ضيقاً.",
+      "text_en": "The PAVE checklist divides the hazards into four sides: pilot, aircraft, environment and external pressures. Each side pushes the safety margin from its own direction, and small pushes come together. External pressure hides from you how narrow the margin is. Question the four sides at home and at the airport, do something about every hazard you find, and cancel if the margin stays narrow."
+    }
+  ],
+  "key_terms": [
+    "pave_checklist",
+    "hazard",
+    "external_pressure",
+    "personal_minimums",
+    "risk_management",
+    "imsafe_checklist",
+    "risk_matrix"
+  ],
+  "facts_used": [],
+  "parts": [
+    "fuel_tank",
+    "baggage_compartment",
+    "rear_seat"
+  ],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "طيار يقول: «نومي قليل، والوزن قريب من الحد، والريح جانبية، لكن كل بند ضمن المسموح». أين الخطأ؟",
+      "q_en": "A pilot says: \"I slept little, the weight is near the limit and there is a crosswind, but every item is within what is allowed.\" Where is the mistake?",
+      "choices_ar": [
+        "حكم على كل بند وحده ونسي أنها تضغط معاً",
+        "الوزن لا يدخل في قائمة PAVE",
+        "النوم لا يهم إن كان الطيار مؤهلاً",
+        "لا خطأ في كلامه"
+      ],
+      "choices_en": [
+        "He judged each item alone and forgot that they press together",
+        "Weight is not part of the PAVE checklist",
+        "Sleep does not matter if the pilot is qualified",
+        "There is no mistake in what he says"
+      ],
+      "answer": 0,
+      "explain_ar": "العناصر الأربعة تجتمع ويقوي بعضها بعضاً: التعب يصعّب الهبوط في الريح، والوزن يطيل مسافته. السؤال هو ماذا يبقى من الهامش حين تجتمع. والوزن من جانب الطائرة، والنوم من جانب الطيار.",
+      "explain_en": "The four elements combine and strengthen each other: tiredness makes landing in the wind harder, and weight makes it longer. The question is what is left of the margin when they come together. Weight belongs to the aircraft side, and sleep to the pilot side."
+    },
+    {
+      "q_ar": "لماذا يسمي دليل الطيار إدارة الضغط الخارجي أهم مفتاح في إدارة المخاطر؟",
+      "q_en": "Why does the pilot's handbook call managing external pressure the most important key to risk management?",
+      "choices_ar": [
+        "لأنه الجانب الأسهل قياساً",
+        "لأنه يتعلق بوزن الركاب",
+        "لأنه قد يجعل الطيار يتجاهل الجوانب الثلاثة الأخرى",
+        "لأن القانون لا يذكر غيره"
+      ],
+      "choices_en": [
+        "Because it is the easiest side to measure",
+        "Because it concerns the weight of the passengers",
+        "Because it can make the pilot ignore the other three sides",
+        "Because the law mentions nothing else"
+      ],
+      "answer": 2,
+      "explain_ar": "الضغط الخارجي يؤثر في الحكم نفسه، فيرى الطيار الأخطار الأخرى أصغر مما هي. وهو لا يُقاس برقم مثل الوزن أو سرعة الريح.",
+      "explain_en": "External pressure affects judgment itself, so the pilot sees the other hazards smaller than they are. It cannot be measured with a number, as weight or wind speed can."
+    },
+    {
+      "q_ar": "أربعة أصدقاء بالغين مع حقائبهم يريدون الطيران بالسيسنا 172S والخزانان ممتلئان. أي جانب من PAVE تفحصه أولاً، وكيف؟",
+      "q_en": "Four adult friends with their bags want to fly in the Cessna 172S with both tanks full. Which PAVE side do you check first, and how?",
+      "choices_ar": [
+        "البيئة: تنظر إلى السحب",
+        "الطائرة: تحسب الوزن والتوازن قبل أن تعد أحداً بشيء",
+        "الطيار: تسأل نفسك هل أنت جائع",
+        "لا تفحص شيئاً، ففي الطائرة أربعة مقاعد"
+      ],
+      "choices_en": [
+        "Environment: you look at the clouds",
+        "Aircraft: you calculate weight and balance before you promise anyone anything",
+        "Pilot: you ask yourself whether you are hungry",
+        "You check nothing, because the airplane has four seats"
+      ],
+      "answer": 1,
+      "explain_ar": "عدد المقاعد لا يعني أن الوزن مسموح. حمل أربعة بالغين وحقائبهم مع وقود كامل قد يتجاوز الحد، فتحسب أولاً، وقد تخفف الحقائب أو الوقود.",
+      "explain_en": "The number of seats does not mean that the weight is allowed. Four adults, bags and full fuel may exceed the limit, so you calculate first, and you may take fewer bags or less fuel."
+    },
+    {
+      "q_ar": "أي تصرف يخفف الضغط الخارجي قبل الرحلة؟",
+      "q_en": "Which action reduces external pressure before the flight?",
+      "choices_ar": [
+        "أن تعد الركاب بموعد وصول دقيق",
+        "أن تتجنب الحديث عن الطقس معهم",
+        "أن تطير أسرع لتعوض التأخير",
+        "أن تخبرهم من البداية أن الرحلة قد تتأخر أو تُلغى"
+      ],
+      "choices_en": [
+        "Promising the passengers an exact arrival time",
+        "Avoiding the subject of weather with them",
+        "Flying faster to make up for the delay",
+        "Telling them from the start that the flight may be late or cancelled"
+      ],
+      "answer": 3,
+      "explain_ar": "حين يعرف الركاب أن التأخير أو الإلغاء ممكن يصير القرار أسهل عليك. الوعد بموعد دقيق وإخفاء الطقس يزيدان الضغط.",
+      "explain_en": "When the passengers know that a delay or cancellation is possible, the decision becomes easier for you. Promising an exact time and hiding the weather increase the pressure."
+    },
+    {
+      "q_ar": "مررت على القائمة وعالجت كل خطر تستطيع علاجه، وما زال الهامش ضيقاً. ما الخطوة التالية؟",
+      "q_en": "You went through the checklist and treated every hazard you could, and the margin is still narrow. What is the next step?",
+      "choices_ar": [
+        "تقلع وتراقب الوضع",
+        "تلغي الرحلة أو تؤجلها",
+        "تطلب من الركاب أن يقرروا",
+        "تعيد القائمة وتجيب بتفاؤل أكثر"
+      ],
+      "choices_en": [
+        "Take off and watch the situation",
+        "Cancel the flight or put it off",
+        "Ask the passengers to decide",
+        "Repeat the checklist and answer with more optimism"
+      ],
+      "answer": 1,
+      "explain_ar": "إن لم تستطع أن تخفف الخطر بما يكفي فالقرار هو الإلغاء أو التأجيل. وهو قرار قائد الطائرة، لا الركاب. والتفاؤل لا يغيّر الطقس ولا الوزن.",
+      "explain_en": "If you cannot reduce the risk enough, the decision is to cancel or put off the flight. It is the decision of the pilot in command, not of the passengers. Optimism changes neither the weather nor the weight."
+    }
+  ],
+  "sources": [
+    {
+      "id": "PHAK",
+      "loc": "Chapter 2, p. 2-8 to 2-10 and Figure 2-7 (the PAVE checklist, managing external pressures); p. 2-16 (the elements combine and interact)"
+    },
+    {
+      "id": "RMH",
+      "loc": "Chapter 3, p. 3-4 to 3-8 (identifying hazards with PAVE); Chapter 5, p. 5-1 and 5-2 (mitigating risk)"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area I, Task H, p. 8 (human factors and risk management)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "حمل أربعة بالغين وحقائبهم مع خزانين ممتلئين قد يتجاوز الوزن المسموح في 172S.",
+      "reason": "يتبع من أوزان دليل المعلومات (الحمولة المفيدة ووزن الوقود)؛ احسبه بأرقام طائرتك من تقرير وزنها."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

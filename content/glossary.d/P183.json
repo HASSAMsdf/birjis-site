@@ -1,0 +1,30 @@
+[
+ {
+  "id": "semicircular_canals",
+  "en": "Semicircular canals",
+  "ar": "القنوات الهلالية",
+  "status": "needs_review",
+  "note": "ثلاث حلقات في الأذن الداخلية فيها سائل وشعيرات تشعر ببدء الدوران ونهايته (IFH 3-4)."
+ },
+ {
+  "id": "otolith_organs",
+  "en": "Otolith organs",
+  "ar": "أعضاء حصى الأذن",
+  "status": "needs_review",
+  "note": "غشاء عليه بلورات دقيقة يشعر بالجاذبية والتسارع المستقيم (IFH 3-4 و3-5)."
+ },
+ {
+  "id": "coriolis_illusion",
+  "en": "Coriolis illusion",
+  "ar": "خدعة كوريوليس",
+  "status": "needs_review",
+  "note": "إحساس بدوران كاذب عند تحريك الرأس في انعطاف طويل (PHAK 17-7)."
+ },
+ {
+  "id": "somatogravic_illusion",
+  "en": "Somatogravic illusion",
+  "ar": "خدعة التسارع",
+  "status": "needs_review",
+  "note": "تسارع إلى الأمام يعطي إحساساً بأن المقدمة مرتفعة (PHAK 17-7)."
+ }
+]

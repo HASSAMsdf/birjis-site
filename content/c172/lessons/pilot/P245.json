@@ -1,0 +1,342 @@
+{
+ "id": "P245",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 245,
+ "title_ar": "المسار المطلوب والفعلي والاتجاه على الخريطة",
+ "title_en": "Course, track and heading on the moving map",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يميز بين المسار المطلوب والمسار الأرضي والاتجاه على الشاشة، ويقول من أين يأتي كل رقم.",
+  "أن يشرح لماذا تبقى المقدمة منحرفة عن الخط في الريح الجانبية، وهذا صحيح.",
+  "أن يستعمل البعد الجانبي مع المسارين ليعرف هل هو على الخط أم موازٍ له.",
+  "أن يعود إلى الخط بترتيب: يوقف الزيادة، ثم ينقص البعد، ثم يثبت.",
+  "أن يعرف ما الذي في أعلى خريطته، ومتى لا يكون هو مقدمة الطائرة."
+ ],
+ "objectives_en": [
+  "Tell the desired track, the ground track and the heading apart on the display, and say where each number comes from.",
+  "Explain why the nose stays turned away from the line in a crosswind, and that this is correct.",
+  "Use the cross-track distance together with the two tracks to know whether he is on the line or parallel to it.",
+  "Return to the line in order: stop the growth, shrink the distance, then hold.",
+  "Know what is at the top of his map, and when it is not the airplane's nose."
+ ],
+ "summary_ar": "على الخريطة المتحركة ثلاثة أرقام تفترق في الريح: المسار المطلوب، والمسار الأرضي، والاتجاه. أي رقمين يجب أن يتساويا، ولماذا لا يكفي التساوي حتى تكون على الخط، وكيف يكمل الصورةَ البعدُ الجانبي عن المسار.",
+ "summary_en": "On the moving map three numbers separate in the wind: the desired track, the ground track and the heading. Which two must be equal, why equal is not enough to be on the line, and how the cross-track distance completes the picture.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أنت فوق الخط الأرجواني على الخريطة، لكن مقدمة الطائرة منحرفة عنه، وأمامك ثلاثة أرقام لا تتساوى. طالب يرى ذلك فيدير المقدمة حتى تشير على طول الخط، وبعد دقائق يجد نفسه إلى جانبه. وطالب آخر يرى رقمين متساويين فيطمئن، وهو بعيد عن الخط منذ البداية.\n\nالأول ساوى الرقم الخطأ، والثاني نسي الرقم الرابع. الدرس P172 شرح لماذا تفترق هذه الخطوط في الريح. وهنا تقرؤها من الشاشة وتستعملها.",
+   "text_en": "You are over the magenta line on the map, but the airplane's nose points away from it, and three numbers in front of you are not equal. One student sees this and turns the nose until it points along the line, and minutes later finds himself beside it. Another student sees two equal numbers and relaxes, although he has been far from the line from the beginning.\n\nThe first made the wrong number equal, and the second forgot the fourth number. Lesson P172 explained why these lines separate in the wind. Here you read them from the display and use them."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة خطوط وثلاثة أرقام",
+   "heading_en": "Three lines and three numbers",
+   "text": "المسار المطلوب (Desired track, DTK) هو الخط بين نقطتين من خطتك. يحسبه الجهاز، ولا تغيره الريح.\n\nالمسار الأرضي (Ground track, TRK) هو الجهة التي تتحرك إليها الطائرة فعلاً فوق الأرض. يحسبها الجهاز من تغيّر موقعك، فلا يحتاج إلى أن يعرف الريح.\n\nالاتجاه (Heading) هو الجهة التي تشير إليها المقدمة. يأتي من مؤشر الاتجاه (Heading indicator) لا من الأقمار.\n\nرقمان يصفان الأرض، ورقم يصف المقدمة. فالمقارنة التي تبقيك على الطريق هي بين المسار الأرضي والمسار المطلوب. أما الفرق بين الاتجاه والمسار الأرضي فهو أثر الريح: في المثال الذي عرفته في P172، ريح جانبية سرعتها {{fact:afh.drift_ex_wind}} وطائرة سرعتها {{fact:afh.drift_ex_air}}، تبقى المقدمة منحرفة {{fact:afh.drift_ex_angle}} طوال الطريق، وهذا صحيح.",
+   "text_en": "The desired track (DTK) is the line between two points of your plan. The receiver calculates it, and the wind does not change it.\n\nThe ground track (TRK) is the direction in which the airplane is actually moving over the ground. The receiver calculates it from the change in your position, so it does not need to know the wind.\n\nThe heading is the direction in which the nose points. It comes from the heading indicator, not from the satellites.\n\nTwo numbers describe the ground, and one describes the nose. So the comparison that keeps you on your way is between the ground track and the desired track. The difference between the heading and the ground track is the effect of the wind: in the example you met in P172, a crosswind of {{fact:afh.drift_ex_wind}} and an airplane flying at {{fact:afh.drift_ex_air}}, the nose stays turned away by {{fact:afh.drift_ex_angle}} all the way, and that is correct."
+  },
+  {
+   "type": "text",
+   "heading": "متساويان، ومع ذلك لست على الخط",
+   "heading_en": "Equal, and still not on the line",
+   "text": "إذا تساوى المسار الأرضي والمسار المطلوب فأنت تسير موازياً للخط. وقد تكون فوقه أو بعيداً عنه، فالزاوية لا تخبرك بذلك.\n\nالرقم الرابع يخبرك: البعد الجانبي عن المسار (Cross-track distance, XTK)، وهو المسافة بين طائرتك والخط. واعرف معه على أي جانب من الخط أنت، حين تنظر في جهة المسار المطلوب. ويسمى أيضاً خطأ البعد عن المسار (Cross-track error).\n\nاقرأ الرقمين معاً: الفرق بين المسارين يقول هل يتغير البعد، والبعد يقول كم بقي. فإذا تساوى المساران ثبت البعد. وإذا مال مسارك الأرضي نحو الخط نقص البعد، وإذا مال عنه زاد.",
+   "text_en": "If the ground track equals the desired track, you are moving parallel to the line. You may be over it or far from it; the angle does not tell you.\n\nThe fourth number tells you: the cross-track distance (XTK), the distance between your airplane and the line. With it, know on which side of the line you are, looking in the direction of the desired track. It is also called cross-track error.\n\nRead the two together: the difference between the tracks says whether the distance is changing, and the distance says how much is left. If the two tracks are equal, the distance stays the same. If your ground track leans toward the line, the distance shrinks, and if it leans away, it grows."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "map_three_lines",
+   "caption": "خريطة متحركة والشمال إلى الأعلى: أي رقمين تساوي، وماذا يبقى؟",
+   "caption_en": "A moving map, north up: which two numbers do you make equal, and what is left?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "لا ريح: المقدمة والمسار الأرضي والمسار المطلوب في جهة واحدة، وأنت فوق الخط الأرجواني.",
+     "text_en": "No wind: the nose, the ground track and the desired track all point the same way, and you are over the magenta line."
+    },
+    {
+     "at": 0.17,
+     "show": 0.31,
+     "text": "هبت ريح من اليسار. المقدمة ما زالت على رقم المسار المطلوب، لكن المسار الأرضي مال إلى اليمين، والبعد الجانبي يزيد.",
+     "text_en": "A wind comes from the left. The nose is still on the number of the desired track, but the ground track leans right, and the cross-track distance grows."
+    },
+    {
+     "at": 0.34,
+     "show": 0.46,
+     "text": "أدرت المقدمة نحو الريح حتى تساوى المساران. توقف البعد عن الزيادة، لكنك موازٍ للخط ولست عليه.",
+     "text_en": "You turned the nose toward the wind until the two tracks were equal. The distance stopped growing, but you are parallel to the line, not on it."
+    },
+    {
+     "at": 0.5,
+     "show": 0.65,
+     "text": "أضفت درجات قليلة نحو الخط. صار المسار الأرضي إلى يسار المطلوب، فالبعد ينقص.",
+     "text_en": "You added a few degrees toward the line. The ground track is now to the left of the desired track, so the distance shrinks."
+    },
+    {
+     "at": 0.78,
+     "show": 0.92,
+     "text": "عند الخط أعدت التساوي. البعد صفر، والمقدمة منحرفة {{fact:afh.drift_ex_angle}} نحو الريح. اتركها هناك.",
+     "text_en": "At the line you made them equal again. The distance is zero, and the nose is turned {{fact:afh.drift_ex_angle}} toward the wind. Leave it there."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "صحّح بهذا الترتيب",
+   "title_en": "Correct in this order",
+   "items": [
+    "انظر إلى البعد الجانبي: كم هو، وعلى أي جهة الخط؟",
+    "أوقف زيادته أولاً: أدر المقدمة نحو الريح حتى يساوي المسار الأرضي المسار المطلوب.",
+    "أضف درجات قليلة نحو الخط، وثبّت الاتجاه، وانتظر. البعد ينقص الآن.",
+    "قبل أن يصل البعد إلى الصفر أعد المسار الأرضي إلى رقم المسار المطلوب.",
+    "احفظ الاتجاه الذي وصلت إليه. هو اتجاهك في هذه الريح، حتى تتغير أو تصل إلى النقطة التالية."
+   ],
+   "items_en": [
+    "Look at the cross-track distance: how much is it, and on which side is the line?",
+    "First stop it growing: turn the nose toward the wind until the ground track equals the desired track.",
+    "Add a few degrees toward the line, hold the heading, and wait. The distance now shrinks.",
+    "Before the distance reaches zero, bring the ground track back to the number of the desired track.",
+    "Remember the heading you ended with. It is your heading in this wind, until the wind changes or you reach the next point."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الجهاز يعطيك الجواب، فلا تجرّب طويلاً",
+   "heading_en": "The receiver gives you the answer, so do not experiment for long",
+   "text": "على شعاع VOR وجدت زاوية التصحيح بالتجربة والتنصيف (الدرس P239)، لأن الإبرة تخبرك بالنتيجة متأخرة. أما المسار الأرضي فيظهر رقماً بعد كل تغيير صغير في الاتجاه.\n\nوانتبه للإبرة نفسها. إبرة GPS تقيس المسافة ذاتها التي يقيسها البعد الجانبي، لكن مقياسها يصغر قرب المطار (الدرس P057). فقد تبتعد الإبرة عن الوسط وأنت تقترب من الخط، لأن المقياس هو الذي تغيّر. الرقم لا يخدعك هنا: ما دام ينقص فأنت تقترب.",
+   "text_en": "On a VOR radial you found the correction angle by trying and halving (lesson P239), because the needle shows you the result late. The ground track, however, appears as a number after every small change of heading.\n\nAnd watch the needle itself. The GPS needle measures the same distance as the cross-track number, but its scale gets smaller near the airport (lesson P057). So the needle may move away from the center while you are closing on the line, because it is the scale that changed. The number does not deceive you here: as long as it shrinks, you are getting closer."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يوجد في أعلى الخريطة؟",
+   "heading_en": "What is at the top of the map?",
+   "text": "الخريطة المتحركة (Moving map) نفسها يمكن أن تُعرض بأكثر من توجيه. الشمال إلى الأعلى (North up): مثل الخريطة الورقية، ورمز الطائرة هو الذي يدور. المسار الأرضي إلى الأعلى (Track up): أعلى الشاشة هو الجهة التي تتحرك إليها، وليس الجهة التي تشير إليها المقدمة. وهناك خريطة أعلاها المسار المطلوب، وأخرى أعلاها الاتجاه.\n\nلهذا يهم أن تعرف أي واحدة أمامك. في الريح الجانبية، بلدة تراها على الشاشة إلى الأمام تماماً والمسار إلى الأعلى ستجدها في الخارج إلى جانب المقدمة.",
+   "text_en": "The same moving map can be shown in more than one orientation. North up: like a paper chart, and it is the airplane symbol that turns. Track up: the top of the screen is the direction in which you are moving, not the direction in which the nose points. There is also a map with the desired track at the top, and another with the heading at the top.\n\nThat is why it matters to know which one is in front of you. In a crosswind, a town that you see straight ahead on a track-up screen will be found outside to one side of the nose."
+  },
+  {
+   "type": "text",
+   "heading": "في سيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "في طراز الشاشات تجتمع القراءة في مكانين. مؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI) في الشاشة الرئيسية يجمع الاتجاه وسهم المسار وإبرته، والشاشة متعددة الوظائف (Multi-Function Display, MFD) تعرض الخريطة.\n\nوفي اللوحة الأقدم تتوزع: مؤشر الاتجاه وحده، ومؤشر انحراف المسار (Course Deviation Indicator, CDI) وحده، والأرقام في صفحات مستقبل GPS. والمؤشر الذي يجمع الاثنين كان خياراً إضافياً. فأنت الذي تجمع الصورة في رأسك.\n\nوقد يختلف رقم المسار في الجهاز قليلاً عن الرقم المطبوع على الخريطة، لأن كلاً منهما قد يستعمل قيمة أخرى للانحراف المغناطيسي (الدرس P169).",
+   "text_en": "In the version with displays, the reading comes together in two places. The horizontal situation indicator (HSI) on the primary display joins the heading, the course arrow and its needle, and the multi-function display (MFD) shows the map.\n\nIn the older panel it is spread out: the heading indicator by itself, the course deviation indicator (CDI) by itself, and the numbers on the pages of the GPS receiver. The instrument that joins the two was an option. So it is you who puts the picture together in your head.\n\nThe course number in the receiver may differ slightly from the one printed on the chart, because each may use another value of magnetic variation (lesson P169)."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الوضع الأفقي حيث تقرأ الاتجاه والمسار، والشاشة متعددة الوظائف التي تعرض الخريطة، والعصا التي تغيّر مداها",
+   "label_en": "Show in the cockpit: the horizontal situation indicator where you read heading and course, the multi-function display that shows the map, and the joystick that changes its range",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "mfd",
+    "joystick"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الشاشتان، وهوائيا السقف اللذان يستقبلان GPS في طراز الشاشات، ومنهما تبدأ أرقام المسار الأرضي",
+   "label_en": "Show on the airplane: the two displays, and the two roof antennas that receive GPS in the version with displays, where the ground track numbers begin",
+   "parts": [
+    "pfd_screen",
+    "mfd_screen",
+    "com_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الخريطة للوعي، لا للملاحة وحدها",
+   "title_en": "The map is for awareness, not for navigation by itself",
+   "text": "دليل طراز الشاشات يمنع استعمال صفحة الخريطة للملاحة بالمعالم (Pilotage). فهي لزيادة الوعي بالموقف فقط، أما الملاحة فبالخرائط والبيانات الحالية. والخط الأرجواني مستقيم بين نقطتين، ولا يسأل عن جبل أو مجال محظور في طريقه. اتبع الأرقام، لكن انظر إلى الخارج وإلى خريطتك.",
+   "text_en": "The manual of the version with displays prohibits using the map page for pilotage. The page is only there to improve situational awareness; navigation is done with current charts and data. The magenta line is straight between two points, and it does not ask about a mountain or prohibited airspace in its way. Follow the numbers, but look outside and at your chart."
+  },
+  {
+   "type": "check",
+   "q_ar": "المسار المطلوب 090، والمسار الأرضي 084، والبعد الجانبي ينقص، والخط إلى يسارك. ماذا تفعل حين يقترب البعد من الصفر؟",
+   "q_en": "The desired track is 090, the ground track is 084, the cross-track distance is shrinking, and the line is to your left. What do you do as the distance approaches zero?",
+   "a_ar": "أنعطف إلى اليمين قليلاً حتى يصبح المسار الأرضي 090، ثم أثبّت الاتجاه الذي نتج مهما كان رقمه. لا أجعل المقدمة 090، إلا إذا لم تكن هناك ريح جانبية.",
+   "a_en": "I turn slightly right until the ground track is 090, then hold whatever heading results, whatever its number. I do not make the nose 090, unless there is no crosswind."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "مساواة الاتجاه بالمسار المطلوب بدل المسار الأرضي. والاطمئنان إلى تساوي المسارين من دون النظر إلى البعد. وتصحيح كبير يعبر بك الخط إلى الجهة الأخرى. والظن أن أعلى الشاشة هو مقدمة الطائرة دائماً. وملاحقة كل درجة تتغير، والعين داخل القمرة.",
+   "text_en": "Making the heading equal to the desired track instead of the ground track. Relaxing because the two tracks are equal, without looking at the distance. A large correction that carries you across the line to the other side. Believing that the top of the screen is always the airplane's nose. Chasing every degree that changes, with your eyes inside the cockpit."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ساوِ المسار الأرضي بالمسار المطلوب، واترك المقدمة حيث تضعها الريح. التساوي يعني أنك موازٍ للخط، والبعد الجانبي يقول هل أنت فوقه. أوقف زيادة البعد، ثم أنقصه بزاوية صغيرة، ثم عد إلى التساوي. واعرف دائماً ما الذي في أعلى خريطتك.",
+   "text_en": "Make the ground track equal to the desired track, and leave the nose where the wind puts it. Equal means you are parallel to the line, and the cross-track distance says whether you are over it. Stop the distance growing, then shrink it with a small angle, then return to equal. And always know what is at the top of your map."
+  }
+ ],
+ "key_terms": [
+  "desired_track",
+  "ground_track",
+  "cross_track_distance",
+  "wind_correction_angle",
+  "drift_angle",
+  "moving_map",
+  "track_up",
+  "hsi",
+  "cdi",
+  "cdi_scaling"
+ ],
+ "facts_used": [
+  "afh.drift_ex_air",
+  "afh.drift_ex_angle",
+  "afh.drift_ex_wind"
+ ],
+ "parts": [
+  "pfd_screen",
+  "mfd_screen",
+  "com_antenna"
+ ],
+ "cockpit": [
+  "hsi",
+  "mfd",
+  "joystick"
+ ],
+ "quiz": [
+  {
+   "q_ar": "المسار الأرضي يساوي المسار المطلوب، والبعد الجانبي ثابت وليس صفراً. ماذا يعني هذا؟",
+   "q_en": "The ground track equals the desired track, and the cross-track distance is steady but not zero. What does this mean?",
+   "choices_ar": [
+    "أنت فوق الخط تماماً",
+    "أنت تبتعد عن الخط",
+    "أنت تسير موازياً للخط، وإلى جانبه",
+    "الجهاز معطل"
+   ],
+   "choices_en": [
+    "You are exactly over the line",
+    "You are moving away from the line",
+    "You are moving parallel to the line, beside it",
+    "The receiver has failed"
+   ],
+   "answer": 2,
+   "explain_ar": "تساوي المسارين يخبرك عن الجهة فقط. والبعد الجانبي هو الذي يخبرك أين أنت من الخط.",
+   "explain_en": "Equal tracks tell you only about direction. The cross-track distance tells you where you are relative to the line."
+  },
+  {
+   "q_ar": "الخط إلى يسارك وتريد الرجوع إليه بهدوء. كيف يكون المسار الأرضي؟",
+   "q_en": "The line is to your left and you want to return to it gently. What should the ground track be?",
+   "choices_ar": [
+    "أقل بدرجات قليلة من المسار المطلوب، أي إلى يساره",
+    "مساوياً للمسار المطلوب",
+    "أكبر بدرجات قليلة من المسار المطلوب، أي إلى يمينه",
+    "عمودياً على المسار المطلوب دائماً"
+   ],
+   "choices_en": [
+    "A few degrees less than the desired track, that is, to its left",
+    "Equal to the desired track",
+    "A few degrees more than the desired track, that is, to its right",
+    "Always at a right angle to the desired track"
+   ],
+   "answer": 0,
+   "explain_ar": "المسار الأرضي هو الذي يحركك فوق الأرض. حين يميل نحو الخط ينقص البعد، وحين يتساوى المساران يثبت.",
+   "explain_en": "The ground track is what moves you over the ground. When it leans toward the line, the distance shrinks; when the two tracks are equal, it stays the same."
+  },
+  {
+   "q_ar": "أنت فوق الخط، والريح من اليسار، وتريد أن تبقى عليه. أي صورة صحيحة؟",
+   "q_en": "You are over the line, the wind is from the left, and you want to stay on it. Which picture is right?",
+   "choices_ar": [
+    "الاتجاه يساوي المسار المطلوب، والمسار الأرضي إلى يمينه",
+    "الاتجاه إلى يمين المسار المطلوب",
+    "الأرقام الثلاثة متساوية",
+    "المسار الأرضي يساوي المسار المطلوب، والاتجاه إلى يسارهما"
+   ],
+   "choices_en": [
+    "The heading equals the desired track, and the ground track is to its right",
+    "The heading is to the right of the desired track",
+    "The three numbers are equal",
+    "The ground track equals the desired track, and the heading is to the left of both"
+   ],
+   "answer": 3,
+   "explain_ar": "المقدمة تميل نحو الجهة التي تأتي منها الريح، والحركة فوق الأرض تبقى على الخط.",
+   "explain_en": "The nose leans toward the side the wind comes from, and the movement over the ground stays on the line."
+  },
+  {
+   "q_ar": "خريطتك معروضة والمسار الأرضي إلى الأعلى (Track up). ماذا يمثل أعلى الشاشة؟",
+   "q_en": "Your map is shown track up. What does the top of the screen represent?",
+   "choices_ar": [
+    "الشمال المغناطيسي",
+    "الجهة التي تتحرك إليها الطائرة فوق الأرض",
+    "الجهة التي تشير إليها المقدمة دائماً",
+    "الجهة التي تأتي منها الريح"
+   ],
+   "choices_en": [
+    "Magnetic north",
+    "The direction in which the airplane is moving over the ground",
+    "Always the direction in which the nose points",
+    "The direction the wind comes from"
+   ],
+   "answer": 1,
+   "explain_ar": "في الريح الجانبية تفترق المقدمة عن الحركة، فلا يكون أعلى الشاشة هو ما تراه أمام المقدمة.",
+   "explain_en": "In a crosswind the nose and the movement separate, so the top of the screen is not what you see ahead of the nose."
+  },
+  {
+   "q_ar": "تقترب من المطار وأنت راجع نحو الخط. تبتعد إبرة GPS عن الوسط، لكن رقم البعد الجانبي ينقص. ما التفسير؟",
+   "q_en": "You are nearing the airport and returning toward the line. The GPS needle moves away from the center, but the cross-track number is shrinking. What is the explanation?",
+   "choices_ar": [
+    "الرقم خطأ، فاتبع الإبرة",
+    "أنت تبتعد عن الخط",
+    "صار مقياس الإبرة أصغر، وأنت ما زلت تقترب",
+    "تغيّرت الريح"
+   ],
+   "choices_en": [
+    "The number is wrong, so follow the needle",
+    "You are moving away from the line",
+    "The needle's scale became smaller, and you are still getting closer",
+    "The wind has changed"
+   ],
+   "answer": 2,
+   "explain_ar": "المسافة نفسها تحرّك الإبرة أكثر على مقياس أصغر. والرقم يبقى مسافة حقيقية لا تتأثر بالمقياس.",
+   "explain_en": "The same distance moves the needle further on a smaller scale. The number remains a real distance that the scale does not affect."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Effect of Wind, p. 16-8 to 16-11 (heading, course, track, drift angle, wind correction angle)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 2, Information Management, p. 2-30 and 2-31 (map orientations; following the magenta line)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, Area Navigation, p. 9-22; GPS, p. 9-25 and 9-30 (cross-track error, linear deviation, change of needle sensitivity)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 7, Correcting Drift During Straight-and-Level Flight, p. 7-2 (the example of the wind)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, 1-1-17, p. 1-1-39 (magnetic variation in the displayed course)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Operating Limitations, p. 2-18; Section 7, Standard Avionics, p. 7-62 to 7-64"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-2, p. 7-10 and 7-11 (separate heading indicator, course deviation indicator and GPS receiver); Section 9, optional HSI supplement"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "time_zone",
+  "en": "Time zone",
+  "ar": "المنطقة الزمنية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 16-4"
+ },
+ {
+  "id": "daylight_saving_time",
+  "en": "Daylight saving time",
+  "ar": "التوقيت الصيفي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 16-4 و16-5"
+ }
+]

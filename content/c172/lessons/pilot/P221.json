@@ -1,0 +1,353 @@
+{
+ "id": "P221",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 221,
+ "title_ar": "المدى ومدة البقاء في الجو",
+ "title_en": "Range and endurance",
+ "acs": [
+  "I.F"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يفرّق بين المدى ومدة البقاء في الجو، ويقول أي سؤال يجيب عنه كل منهما.",
+  "أن يشرح لماذا تختلف سرعة أطول بقاء عن سرعة أبعد مدى.",
+  "أن يحسب المدة والمدى من تدفق الوقود والسرعة، خطوة بعد خطوة.",
+  "أن يقول ما الذي يغيّره كل من الوزن والارتفاع والريح في الجوابين."
+ ],
+ "objectives_en": [
+  "To tell range from endurance, and to say which question each one answers.",
+  "To explain why the speed for the longest time is not the speed for the longest distance.",
+  "To work out the time and the distance from the fuel flow and the speed, step by step.",
+  "To say what each of weight, altitude and wind changes in the two answers."
+ ],
+ "summary_ar": "كمية الوقود نفسها تعطيك أطول وقت في الجو بسرعة، وأبعد مسافة بسرعة أعلى منها. تعلّم من أين تأتي السرعتان، وكيف تحسب المدة والمدى من جدول، ومتى تحتاج كل واحدة في سيسنا 172S.",
+ "summary_en": "The same amount of fuel gives you the longest time in the air at one speed, and the longest distance at a higher one. Learn where the two speeds come from, how to work out time and distance from a table, and when you need each one in a Cessna 172S.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "وصلت فوق وجهتك، والضباب ما زال على المدرج. المراقب يقول إنه سينقشع قريباً. السؤال الآن: كم من الوقت أستطيع أن أنتظر؟\n\nويوم آخر، المطار الأقرب مغلق، والمطار الذي بعده بعيد. السؤال تغيّر: إلى أي مسافة أستطيع أن أصل؟\n\nالخزان واحد في الحالتين، لكن الجوابين يحتاجان إلى سرعتين مختلفتين. من يخلط بينهما يحرق وقوداً لا يحتاج إلى حرقه، في أسوأ وقت.",
+   "text_en": "You have arrived over your destination, and the fog is still on the runway. The controller says that it will lift soon. The question now is: how long can I wait?\n\nOn another day the nearest airport is closed, and the next one is far. The question has changed: how far can I get?\n\nThe tank is the same in both cases, but the two answers need two different speeds. Whoever mixes them up burns fuel that did not have to be burned, at the worst moment."
+  },
+  {
+   "type": "text",
+   "heading": "سؤالان ومقسومان",
+   "heading_en": "Two questions, two divisions",
+   "text": "مدة البقاء في الجو، أو التحمّل (Endurance)، زمن: كم ساعة يكفي الوقود. والمدى (Range) مسافة: كم ميلاً يكفي الوقود.\n\nلكل سؤال قسمة بسيطة:\n• المدة = الوقود ÷ تدفق الوقود (Fuel flow). فأطول مدة تأتي عند أقل تدفق في الساعة.\n• المدى = المدة × السرعة. فأبعد مدى يأتي حين يحترق أقل وقود في كل ميل، لا في كل ساعة.\n\nويسمي كتاب PHAK عدد الأميال من كل وحدة وقود «المدى النوعي (Specific range)». وهو السرعة مقسومة على تدفق الوقود.",
+   "text_en": "Endurance is a time: how many hours the fuel lasts. Range is a distance: how many miles the fuel lasts.\n\nEach question has a simple division:\n• Endurance = fuel ÷ fuel flow. So the longest time comes at the lowest flow per hour.\n• Range = endurance × speed. So the longest distance comes when the least fuel is burned in every mile, not in every hour.\n\nThe PHAK calls the number of miles from each unit of fuel the “specific range”. It is the speed divided by the fuel flow."
+  },
+  {
+   "type": "text",
+   "heading": "من أين تأتي السرعتان؟",
+   "heading_en": "Where do the two speeds come from?",
+   "text": "في الطيران المستوي يحتاج كل مقدار من السرعة إلى قدرة معينة. وفي طائرة بمروحة مثل طائرتك يتبع تدفق الوقود هذه القدرة تقريباً. ارسم التدفق مقابل السرعة، فيخرج منحنى له قاع: السرعة العالية تحتاج إلى قدرة كبيرة بسبب المقاومة الطفيلية، والسرعة البطيئة جداً تحتاج إلى قدرة كبيرة أيضاً بسبب المقاومة المستحثة (راجع الدرس P118).\n\n• قاع المنحنى هو أقل تدفق، فعنده أطول مدة.\n• وأبعد مدى يقع عند سرعة أعلى من القاع. زد السرعة قليلاً عن القاع: التدفق يكاد لا يتغير، لكن الأميال تزيد، فأنت تربح. واصل الزيادة حتى تصير الزيادة في الوقود أسرع من الزيادة في الأميال. عند هذه النقطة تماماً أبعد مدى، وهي نقطة أفضل نسبة رفع إلى مقاومة (L/D).",
+   "text_en": "In level flight every speed needs a certain power. In an airplane with a propeller, such as yours, the fuel flow follows this power closely. Draw the flow against the speed and you get a curve with a bottom: a high speed needs a lot of power because of parasite drag, and a very slow speed also needs a lot of power because of induced drag (see lesson P118).\n\n• The bottom of the curve is the lowest flow, so the longest time is there.\n• The longest distance lies at a speed above the bottom. Raise the speed a little from the bottom: the flow hardly changes, but the miles grow, so you gain. Go on until the fuel begins to grow faster than the miles. Exactly at that point is the longest range, and it is the point of the best lift-to-drag ratio (L/D)."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "range_ray",
+   "caption": "منحنى تدفق الوقود مقابل السرعة، ثم طائرتان بوقود الرحلة نفسه. الطبقة الخضراء في الخزان هي الاحتياطي، ولا تُمسّ.",
+   "caption_en": "The curve of fuel flow against airspeed, then two airplanes with the same trip fuel. The green layer in the tank is the reserve, and it is not touched.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "من السرعة العالية إلى البطيئة ينزل تدفق الوقود حتى القاع، ثم يرتفع من جديد. عند القاع أقل وقود في الساعة.",
+     "text_en": "From high speed to low the fuel flow goes down to a bottom, then rises again. At the bottom is the least fuel per hour."
+    },
+    {
+     "at": 0.22,
+     "show": 0.45,
+     "text": "ميل الخط من الصفر هو الوقود في كل ميل. أخفض خط يلمس المنحنى عند سرعة أعلى من القاع.",
+     "text_en": "The slope of the line from zero is the fuel in each mile. The lowest line touches the curve at a speed above the bottom."
+    },
+    {
+     "at": 0.48,
+     "show": 0.66,
+     "text": "طائرتان بوقود الرحلة نفسه: العليا بسرعة القاع، والسفلى بسرعة نقطة اللمس.",
+     "text_en": "Two airplanes with the same trip fuel: the upper one at the speed of the bottom, the lower one at the speed of the touching point."
+    },
+    {
+     "at": 0.81,
+     "show": 0.95,
+     "text": "السفلى أنهت وقود الرحلة أولاً، لكنها أبعد. والعليا بقيت في الجو وقتاً أطول، وتوقفت قبلها.",
+     "text_en": "The lower one finished the trip fuel first, but it is farther. The upper one stayed in the air longer, and stopped short of it."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "مثال محسوب من جدول PHAK",
+   "title_en": "A worked example from the PHAK table",
+   "items": [
+    "الجدول المطبوع في الكتاب لطائرة مثال، على ارتفاع {{fact:phak.cr5_alt}}، ومعها {{fact:phak.cr5_fuel}} بلا احتياطي. الأميال فيه أميال أرضية.",
+    "عند {{fact:phak.cr5_a_rpm}}: السرعة {{fact:phak.cr5_a_tas}} والتدفق {{fact:phak.cr5_a_gph}}. الوقود ÷ التدفق = {{fact:phak.cr5_a_end}} تقريباً، والمدى المطبوع {{fact:phak.cr5_a_range}}.",
+    "عند {{fact:phak.cr5_b_rpm}}: السرعة {{fact:phak.cr5_b_tas}} والتدفق {{fact:phak.cr5_b_gph}}. المدة {{fact:phak.cr5_b_end}}، والمدى {{fact:phak.cr5_b_range}}. أبطأ، لكنك تبقى أطول وتصل أبعد.",
+    "عند {{fact:phak.cr5_c_rpm}}: السرعة {{fact:phak.cr5_c_tas}} والتدفق {{fact:phak.cr5_c_gph}}. المدة تزيد من جديد إلى {{fact:phak.cr5_c_end}}، لكن المدى ينقص قليلاً إلى {{fact:phak.cr5_c_range}}.",
+    "النتيجة: بين الصفين الأخيرين افترق السؤالان. المدة ما زالت تكبر، والمدى تجاوز قمته."
+   ],
+   "items_en": [
+    "The table printed in the book is for an example airplane, at {{fact:phak.cr5_alt}}, with {{fact:phak.cr5_fuel}} and no reserve. Its miles are statute miles.",
+    "At {{fact:phak.cr5_a_rpm}}: the speed is {{fact:phak.cr5_a_tas}} and the flow {{fact:phak.cr5_a_gph}}. Fuel ÷ flow = about {{fact:phak.cr5_a_end}}, and the printed range is {{fact:phak.cr5_a_range}}.",
+    "At {{fact:phak.cr5_b_rpm}}: the speed is {{fact:phak.cr5_b_tas}} and the flow {{fact:phak.cr5_b_gph}}. The endurance is {{fact:phak.cr5_b_end}} and the range {{fact:phak.cr5_b_range}}. Slower, but you stay longer and get farther.",
+    "At {{fact:phak.cr5_c_rpm}}: the speed is {{fact:phak.cr5_c_tas}} and the flow {{fact:phak.cr5_c_gph}}. The endurance grows again to {{fact:phak.cr5_c_end}}, but the range falls a little to {{fact:phak.cr5_c_range}}.",
+    "The result: between the last two rows the two questions part. The time is still growing, and the distance has passed its peak."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "على سيسنا 172S",
+   "heading_en": "On the Cessna 172S",
+   "text": "يعطي دليل الطائرة الفكرة نفسها بأرقامه، ومعها احتياطي {{fact:nav3.sample_reserve_min}}. بقدرة تطواف (Cruise) عالية: المدى {{fact:perf.range}} والمدة {{fact:perf.endurance}}. وبأدنى قدرة في مخططاته، على ارتفاع أعلى قليلاً: المدى {{fact:perf.range_45pct}} والمدة {{fact:perf.endurance_45pct}}.\n\nقارن الربحين: زادت المدة أكثر من النصف، وزاد المدى أقل من الربع. السبب أنك صرت أبطأ، فكل ساعة إضافية تحمل أميالاً أقل.\n\nولهذا يُنصح عادة بسرعة أعلى قليلاً من سرعة أبعد مدى. يقول PHAK إن التطواف بعيد المدى (Long-range cruise) يخسر جزءاً واحداً من مئة من المدى، ويكسب مقابله سرعة أعلى بثلاثة إلى خمسة أجزاء من مئة. وعلى الجانب الآخر، لا تبطئ تحت سرعة أطول بقاء: هناك تحتاج إلى قدرة أكبر كلما أبطأت (راجع الدرس P124).",
+   "text_en": "The airplane's handbook gives the same idea in its own numbers, with a reserve of {{fact:nav3.sample_reserve_min}} included. At a high cruise power: range {{fact:perf.range}} and endurance {{fact:perf.endurance}}. At the lowest power in its charts, at a slightly higher altitude: range {{fact:perf.range_45pct}} and endurance {{fact:perf.endurance_45pct}}.\n\nCompare the two gains: the time grew by more than a half, and the distance by less than a quarter. The reason is that you became slower, so every extra hour carries fewer miles.\n\nThis is why a speed slightly above the one for the longest range is usually recommended. The PHAK says that long-range cruise loses one hundredth of the range and gains a speed three to five hundredths higher in return. On the other side, do not slow down below the speed for the longest endurance: there you need more power the slower you go (see lesson P124)."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يغيّر الجواب؟",
+   "heading_en": "What changes the answer?",
+   "text": "• الوزن: أبعد مدى يقع عند زاوية هجوم (Angle of attack) واحدة تقريباً مهما كان الوزن. فكلما خفّت الطائرة، مع احتراق الوقود أو بركاب أقل، نقصت السرعة المناسبة، ونقصت القدرة معها، وزادت الأميال من كل وحدة وقود.\n• الارتفاع: في الأعلى تكبر السرعة الجوية الحقيقية (True airspeed)، وتكبر القدرة المطلوبة معها بالنسبة نفسها تقريباً. لذلك لا يتغير المدى النوعي كثيراً.\n• الريح: لا تغيّر المدة. هي تغيّر المسافة فوق الأرض فقط، ولذلك يُحسب المدى دائماً بالسرعة الأرضية (Groundspeed) (راجع الدرس P043).\n• الخليط: كل جداول المدى تفترض أنك أفقرته كما يقول الدليل. خليط غني يحرق وقوداً لا تحسبه الجداول.",
+   "text_en": "• Weight: the longest range lies at nearly the same angle of attack whatever the weight. So as the airplane gets lighter, by burning fuel or with fewer passengers, the right speed falls, the power falls with it, and the miles from each unit of fuel grow.\n• Altitude: higher up the true airspeed is greater, and the power required grows with it in nearly the same proportion. So the specific range does not change much.\n• Wind: it does not change the endurance. It changes only the distance over the ground, so range is always worked out with the groundspeed (see lesson P043).\n• Mixture: all range tables assume that you leaned it as the handbook says. A rich mixture burns fuel that the tables do not count."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخانق الذي تختار به القدرة، والخليط، وتدفق الوقود على شريط المحرك، وشريط السرعة",
+   "label_en": "Show in the cockpit: the throttle that sets the power, the mixture, the fuel flow on the engine strip, and the airspeed tape",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "eis_strip",
+    "airspeed_tape"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الخزانان في الجناحين، والمحرك الذي يفرغهما، والمروحة التي تحوّل القدرة إلى دفع",
+   "label_en": "Show on the aircraft: the two tanks in the wings, the engine that empties them, and the propeller that turns power into thrust",
+   "parts": [
+    "fuel_tank",
+    "engine_io360",
+    "propeller"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الرقم في الجدول ليس وعداً",
+   "title_en": "The number in the table is not a promise",
+   "text": "يقول دليل الطائرة إن طريقة الإفقار والاضطراب وحال الطائرة قد تغيّر المدى والمدة بمقدار العُشر أو أكثر. اطرح الاحتياطي أولاً، ثم احسب. والحساب الحقيقي يكون من دليل الطائرة التي تطيرها أنت، لا من مثال في كتاب.",
+   "text_en": "The airplane's handbook says that leaning technique, turbulence and the condition of the airplane may change the range and the endurance by a tenth or more. Take the reserve away first, then calculate. The real calculation is made from the handbook of the airplane that you fly, not from an example in a book."
+  },
+  {
+   "type": "check",
+   "q_ar": "طُلب منك الانتظار فوق نقطة قريبة من المطار، ولا تعرف كم سيطول الانتظار. أي سرعة تختار من حيث المبدأ، ولماذا لا تختار أبطأ منها؟",
+   "q_en": "You are asked to hold over a point near the airport, and you do not know for how long. Which speed do you choose in principle, and why not a slower one?",
+   "a_ar": "أختار سرعة قريبة من سرعة أطول بقاء، لأن المهم الآن هو الزمن لا المسافة. وأترك فوقها هامشاً. الأبطأ منها يحتاج إلى قدرة أكبر، فيحرق أكثر، ويقرّبني من الانهيار.",
+   "a_en": "I choose a speed close to the one for the longest endurance, because what matters now is time, not distance. I keep a margin above it. A slower one needs more power, so it burns more and brings me closer to the stall."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• الظن أن أبطأ سرعة تعطي أبعد مسافة.\n• الظن أن فتح الخانق «للوصول قبل أن ينتهي الوقود» يفيد. هو يقصّر المدى والمدة معاً.\n• حساب المدى بالسرعة الجوية ونسيان الريح.\n• قراءة جدول «بلا احتياطي» كأن كل ما فيه متاح لك.",
+   "text_en": "• Thinking that the slowest speed gives the longest distance.\n• Thinking that opening the throttle “to arrive before the fuel runs out” helps. It shortens both range and endurance.\n• Working out the range with the airspeed and forgetting the wind.\n• Reading a “no reserve” table as if everything in it were yours to use."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المدة زمن، وأطولها عند أقل وقود في الساعة، أي عند قاع المنحنى. والمدى مسافة، وأبعده عند أقل وقود في الميل، أي عند سرعة أعلى من القاع. اسأل نفسك أولاً: هل أحتاج إلى وقت أم إلى مسافة؟ ثم اختر السرعة.",
+   "text_en": "Endurance is a time, and it is longest at the least fuel per hour, at the bottom of the curve. Range is a distance, and it is longest at the least fuel per mile, at a speed above the bottom. First ask yourself: do I need time or distance? Then choose the speed."
+  }
+ ],
+ "key_terms": [
+  "flight_range",
+  "endurance",
+  "specific_range",
+  "fuel_flow",
+  "long_range_cruise",
+  "lift_drag_ratio",
+  "true_airspeed",
+  "groundspeed",
+  "region_of_reversed_command",
+  "fuel_reserve"
+ ],
+ "facts_used": [
+  "phak.cr5_alt",
+  "phak.cr5_fuel",
+  "phak.cr5_a_rpm",
+  "phak.cr5_a_tas",
+  "phak.cr5_a_gph",
+  "phak.cr5_a_end",
+  "phak.cr5_a_range",
+  "phak.cr5_b_rpm",
+  "phak.cr5_b_tas",
+  "phak.cr5_b_gph",
+  "phak.cr5_b_end",
+  "phak.cr5_b_range",
+  "phak.cr5_c_rpm",
+  "phak.cr5_c_tas",
+  "phak.cr5_c_gph",
+  "phak.cr5_c_end",
+  "phak.cr5_c_range",
+  "nav3.sample_reserve_min",
+  "perf.range",
+  "perf.endurance",
+  "perf.range_45pct",
+  "perf.endurance_45pct"
+ ],
+ "parts": [
+  "fuel_tank",
+  "engine_io360",
+  "propeller"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "eis_strip",
+  "airspeed_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "عند أي سرعة يبقى الوقود نفسه أطول وقت؟",
+   "q_en": "At which speed does the same fuel last the longest time?",
+   "choices_ar": [
+    "عند أعلى سرعة في الطيران المستوي",
+    "عند السرعة التي يكون فيها تدفق الوقود أقل ما يمكن",
+    "عند السرعة التي تسبق الانهيار مباشرة",
+    "المدة لا تتعلق بالسرعة"
+   ],
+   "choices_en": [
+    "At the highest level-flight speed",
+    "At the speed where the fuel flow is lowest",
+    "At the speed just before the stall",
+    "Endurance does not depend on speed"
+   ],
+   "answer": 1,
+   "explain_ar": "المدة هي الوقود مقسوماً على التدفق، فأقل تدفق يعطي أطول مدة. وأبطأ من ذلك يحتاج إلى قدرة أكبر.",
+   "explain_en": "Endurance is fuel divided by flow, so the lowest flow gives the longest time. Slower than that needs more power."
+  },
+  {
+   "q_ar": "لماذا تكون سرعة أبعد مدى أعلى من سرعة أطول بقاء؟",
+   "q_en": "Why is the speed for the longest range higher than the speed for the longest endurance?",
+   "choices_ar": [
+    "لأن المحرك لا يعمل جيداً عند القدرة القليلة",
+    "لأن الريح تدفع الطائرة السريعة أكثر",
+    "لأن الوزن يقل عند السرعة العالية",
+    "لأن زيادة قليلة في السرعة فوق القاع تربح أميالاً أكثر مما تكلف وقوداً"
+   ],
+   "choices_en": [
+    "Because the engine does not run well at low power",
+    "Because the wind pushes a fast airplane more",
+    "Because the weight is lower at high speed",
+    "Because a small rise in speed above the bottom gains more miles than it costs in fuel"
+   ],
+   "answer": 3,
+   "explain_ar": "قرب القاع يكاد التدفق لا يتغير، والأميال في الساعة تزيد. الربح يستمر حتى نقطة أفضل L/D.",
+   "explain_en": "Near the bottom the flow hardly changes, while the miles per hour grow. The gain goes on until the point of the best L/D."
+  },
+  {
+   "q_ar": "في مثال PHAK، نزلت الدورات من الصف الأوسط إلى الصف الأخير. ماذا حدث؟",
+   "q_en": "In the PHAK example the revolutions went down from the middle row to the last one. What happened?",
+   "choices_ar": [
+    "زادت المدة ونقص المدى قليلاً",
+    "نقصت المدة وزاد المدى",
+    "زاد الاثنان",
+    "نقص الاثنان"
+   ],
+   "choices_en": [
+    "The time grew and the distance fell a little",
+    "The time fell and the distance grew",
+    "Both grew",
+    "Both fell"
+   ],
+   "answer": 0,
+   "explain_ar": "التدفق نقص، فطالت المدة. لكن السرعة نقصت أكثر، فخسر المدى ما كسبه الزمن وزيادة.",
+   "explain_en": "The flow fell, so the time grew. But the speed fell even more, so the distance lost all that the time had gained, and a little more."
+  },
+  {
+   "q_ar": "ماذا تفعل الريح الأمامية؟",
+   "q_en": "What does a headwind do?",
+   "choices_ar": [
+    "تقصّر المدة وتترك المدى",
+    "تقصّر المدة والمدى بالمقدار نفسه",
+    "تقصّر المدى فوق الأرض وتترك المدة",
+    "لا تغيّر شيئاً ما دامت السرعة المبينة ثابتة"
+   ],
+   "choices_en": [
+    "It shortens the endurance and leaves the range",
+    "It shortens both by the same amount",
+    "It shortens the range over the ground and leaves the endurance",
+    "It changes nothing as long as the indicated airspeed is constant"
+   ],
+   "answer": 2,
+   "explain_ar": "المحرك لا يعرف الريح، فالتدفق والمدة كما هما. لكن السرعة الأرضية أقل، فالأميال أقل.",
+   "explain_en": "The engine does not know the wind, so the flow and the time stay the same. But the groundspeed is lower, so there are fewer miles."
+  },
+  {
+   "q_ar": "خفّت الطائرة بعد ساعات من احتراق الوقود. ماذا يحدث لسرعة أبعد مدى؟",
+   "q_en": "The airplane has become lighter after hours of burning fuel. What happens to the speed for the longest range?",
+   "choices_ar": [
+    "تزيد",
+    "تنقص، وتنقص معها القدرة المطلوبة",
+    "تبقى كما هي، لأنها مرسومة على شريط السرعة",
+    "تصير مساوية لسرعة الانهيار"
+   ],
+   "choices_en": [
+    "It rises",
+    "It falls, and the power required falls with it",
+    "It stays the same, because it is marked on the airspeed tape",
+    "It becomes equal to the stall speed"
+   ],
+   "answer": 1,
+   "explain_ar": "زاوية الهجوم المناسبة ثابتة تقريباً. والوزن الأقل يحتاج عند الزاوية نفسها إلى سرعة أقل.",
+   "explain_en": "The right angle of attack is nearly constant. At the same angle a lower weight needs a lower speed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Range Performance, pp. 11-9 to 11-11 (Figures 11-11 to 11-13)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Region of Reversed Command, pp. 11-11 to 11-12"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Cruise and Range Performance, Sample Problem 6 and Figure 11-27, p. 11-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, p. 5-3, and the range and endurance profiles, pp. 5-21 to 5-22; Introduction, performance specifications, p. ii (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام صف {{fact:phak.cr5_a_rpm}} في مثال PHAK: {{fact:phak.cr5_a_tas}}، {{fact:phak.cr5_a_gph}}، {{fact:phak.cr5_a_end}}، {{fact:phak.cr5_a_range}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "أرقام صف {{fact:phak.cr5_b_rpm}} في مثال PHAK: {{fact:phak.cr5_b_tas}}، {{fact:phak.cr5_b_gph}}، {{fact:phak.cr5_b_end}}، {{fact:phak.cr5_b_range}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "أرقام صف {{fact:phak.cr5_c_rpm}} في مثال PHAK: {{fact:phak.cr5_c_tas}}، {{fact:phak.cr5_c_gph}}، {{fact:phak.cr5_c_end}}، {{fact:phak.cr5_c_range}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "شروط مثال PHAK: {{fact:phak.cr5_alt}} و{{fact:phak.cr5_fuel}} بلا احتياطي",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

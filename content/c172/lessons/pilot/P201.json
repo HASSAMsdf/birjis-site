@@ -1,0 +1,323 @@
+{
+ "id": "P201",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 201,
+ "title_ar": "الاتكاء على عجلة الأنف والهبوط القاسي والانجراف",
+ "title_en": "Wheelbarrowing, hard landing and drift",
+ "acs": [
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يقارن بين ثلاثة أخطاء في الهبوط بسؤال واحد: على أي عجلة يقع الوزن؟",
+  "أن يصف كيف يبدأ الاتكاء على عجلة الأنف، ولماذا تفقد معه الفرملة والاتجاه.",
+  "أن يفسر لماذا يحمل جهاز الهبوط أضعاف وزن الطائرة في الهبوط القاسي.",
+  "أن يشرح كيف يرفع اللمس مع الانجراف جناحاً، ويضع الحمل كله على عجلة واحدة."
+ ],
+ "objectives_en": [
+  "To compare three landing errors with one question: on which wheel does the weight fall?",
+  "To describe how wheelbarrowing begins, and why you lose braking and direction with it.",
+  "To explain why the landing gear carries several times the weight of the airplane in a hard landing.",
+  "To explain how touching down in a drift raises a wing and puts the whole load on one wheel."
+ ],
+ "summary_ar": "ثلاثة أخطاء تبدو مختلفة، ويجمعها سؤال واحد: أين يقع الوزن؟ على عجلة الأنف، أو على العجلتين الرئيسيتين دفعة واحدة، أو على عجلة واحدة من الجانب. تعلّم سبب كل خطأ وعلامته وجوابه.",
+ "summary_en": "Three errors look different, but one question joins them: where does the weight fall? On the nosewheel, on both main wheels at once, or on one wheel from the side. Learn the cause, the sign and the answer of each.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "العجلات لمست، والطائرة على المدرج. ومع ذلك قد ينثني جهاز الهبوط، أو تنفجر عجلة، أو يلمس طرف الجناح الأرض. ليس السبب ضعف الطائرة، بل حمل وقع في مكان لم يُصنع له.\n\nفي الدرس P198 رأيت كيف يصل الوزن إلى العجلات في هبوط جيد. وهنا نرى ثلاث طرق يصل بها إلى المكان الخطأ. هذا فهم للدراسة على الأرض، والتدريب عليه مع مدرب طيران.",
+   "text_en": "The wheels have touched, and the airplane is on the runway. Even so the landing gear may bend, a tire may burst, or a wingtip may touch the ground. The cause is not a weak airplane, but a load that fell where it was not meant to go.\n\nIn lesson P198 you saw how the weight reaches the wheels in a good landing. Here we see three ways in which it reaches the wrong place. This is understanding for study on the ground; the practice is done with a flight instructor."
+  },
+  {
+   "type": "text",
+   "heading": "سؤال واحد: أين يقع الوزن؟",
+   "heading_en": "One question: where does the weight fall?",
+   "text": "سيسنا 172S لها جهاز هبوط ثلاثي (Tricycle landing gear). العجلتان الرئيسيتان خلف مركز الثقل بقليل، فتحملان معظم الوزن، وعلى دعامتيهما الفولاذيتين تقع صدمة الهبوط. والعجلة الأمامية، واسمها أيضاً عجلة الأنف، بعيدة إلى الأمام، فتحمل القليل، وعملها التوجيه.\n\nفي كل هبوط اسأل: على أي عجلة يقع الوزن الآن، ومن أي اتجاه؟ الاتكاء على عجلة الأنف يضعه في الأمام. والهبوط القاسي يضعه كله في لحظة. واللمس مع الانجراف يضعه على جانب واحد.",
+   "text_en": "The Cessna 172S has a tricycle landing gear. The two main wheels are a little behind the center of gravity, so they carry most of the weight, and their steel legs take the shock of landing. The nosewheel is far forward, so it carries a little, and its work is steering.\n\nIn every landing ask: on which wheel does the weight fall now, and from which direction? Wheelbarrowing puts it at the front. A hard landing puts all of it there in one moment. A touch in a drift puts it on one side."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "three_footprints",
+   "caption": "أين يقع الوزن؟ الدائرة تحت كل عجلة بقدر حملها، والحلقة الرفيعة حمل الهبوط العادي",
+   "caption_en": "Where does the weight fall? The disc under each wheel is as large as its load; the thin ring is the load of a normal landing",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "هبوط عادي: العجلتان الرئيسيتان تحملان معظم الوزن، والعجلة الأمامية تحمل القليل.",
+     "text_en": "A normal landing: the main wheels carry most of the weight, and the nosewheel carries a little."
+    },
+    {
+     "at": 0.19,
+     "show": 0.385,
+     "text": "دفعت المقود وأنت مسرع. الوزن على العجلة الأمامية، والذيل يدور حولها.",
+     "text_en": "You pushed the control wheel at speed. The weight is on the nosewheel, and the tail swings round it."
+    },
+    {
+     "at": 0.41,
+     "show": 0.49,
+     "text": "تسحب بهدوء، فيعود الوزن إلى الخلف وتستقيم الطائرة.",
+     "text_en": "You pull gently, the weight goes back to the main wheels and the airplane comes straight."
+    },
+    {
+     "at": 0.53,
+     "show": 0.68,
+     "text": "هبوط قاسٍ: نزول سريع يتوقف في لحظة، فتحمل العجلتان الرئيسيتان أضعاف الوزن.",
+     "text_en": "A hard landing: a fast descent stops in a moment, and the main wheels carry several times the weight."
+    },
+    {
+     "at": 0.725,
+     "show": 0.875,
+     "text": "لمس مع انجراف: الإطار يقاوم الحركة الجانبية، فيرتفع جناح ويقع الحمل كله على عجلة واحدة.",
+     "text_en": "A touch in a drift: the tire resists the sideways motion, one wing rises, and the whole load falls on one wheel."
+    },
+    {
+     "at": 0.89,
+     "show": 0.98,
+     "text": "المقود نحو الجناح المرتفع فوراً، فينزل الجناح وتلمس العجلة الثانية.",
+     "text_en": "The control wheel goes toward the high wing at once, the wing comes down and the second wheel touches."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الاتكاء على عجلة الأنف",
+   "heading_en": "Leaning on the nosewheel",
+   "text": "اسمه بالإنجليزية (Wheelbarrowing)، من عربة اليد التي تسير على عجلة واحدة في مقدمتها. يبدأ غالباً هكذا: تلمس العجلات الثلاث معاً والسرعة زائدة، ثم يدفع الطيار المقود ليُلصق الطائرة بالمدرج. وقد يحدث في الإقلاع أيضاً، حين يُضغط المقود إلى الأمام مع زيادة السرعة.\n\nالنتيجة أمران. العجلتان الرئيسيتان خفيفتان، وفيهما كل الفرامل، فلا تكاد الفرملة تعمل. والطائرة تدور حول عجلتها الأمامية بأقل سبب، خصوصاً في ريح مستعرضة. وهذا أول طريق الدوران المفاجئ على الأرض (راجع الدرس P202).\n\nالجواب سحب هادئ يعيد الوزن إلى الخلف. وإذا سمح المدرج فإعادة المحاولة فوراً. وإذا كان البقاء على الأرض أسلم، فأغلق الخانق واضبط الأنف على وضع الهبوط بسلاسة وحزم.",
+   "text_en": "Its name in English is wheelbarrowing, after the hand cart that runs on one wheel at its front. It usually begins like this: all three wheels touch together with too much speed, and then the pilot pushes the control wheel to hold the airplane on the runway. It can also happen on takeoff, when the control wheel is pressed forward while the speed grows.\n\nTwo things follow. The main wheels are light, and all the brakes are on them, so the braking hardly works. And the airplane turns about its nosewheel for the smallest reason, above all in a crosswind. This is the first step toward a ground loop (see lesson P202).\n\nThe answer is a gentle pull that brings the weight back. If the runway allows it, go around at once. If staying on the ground is safer, close the throttle and set the nose to the landing attitude, smoothly but firmly."
+  },
+  {
+   "type": "text",
+   "heading": "الهبوط القاسي",
+   "heading_en": "The hard landing",
+   "text": "الهبوط القاسي (Hard landing) نزول سريع يتوقف في جزء من الثانية. من أسبابه تسوية متأخرة، أو تسوية عالية انتهت فيها السرعة فسقطت الطائرة (راجع الدرس P199).\n\nقد يبدو الارتفاع صغيراً، لكن انظر إلى المثال في كتاب AFH: سقوط حر من {{fact:afh.drop_height}} فقط يعادل نزولاً بمعدل {{fact:afh.drop_rate}} تقريباً. وإيقاف النزول يحتاج إلى قوة أكبر من الوزن، وتكبر القوة كلما كانت الضربة أقسى: قد يصل الحمل إلى ثلاثة أو أربعة أمثال وزن الطائرة.\n\nالإطارات والدعامة النابضية لا تلغي هذه القوة، بل تطيل زمن التوقف، فتصغر القوة. ولهذه الحماية حد.",
+   "text_en": "A hard landing is a fast descent that stops in a fraction of a second. Among its causes are a late round out, and a high one in which the speed ran out and the airplane dropped (see lesson P199).\n\nThe height may look small, but see the example in the AFH: a free fall of only {{fact:afh.drop_height}} is roughly equal to a descent of {{fact:afh.drop_rate}}. Stopping a descent needs a force larger than the weight, and the harder the strike, the larger the force: the load may reach three or four times the weight of the airplane.\n\nThe tires and the spring legs do not remove this force. They make the stop take longer, so the force is smaller. And that protection has a limit."
+  },
+  {
+   "type": "text",
+   "heading": "اللمس مع الانجراف",
+   "heading_en": "Touching down in a drift",
+   "text": "الإطار يدور إلى الأمام بسهولة، ولا يدور إلى الجانب أبداً. إذا لمست الطائرة وهي تتحرك جانباً، أمسك المدرج بأسفل العجلات، وبقي البدن فوقها يكمل حركته. فتميل الطائرة إلى جهة الحركة، ويرتفع الجناح الذي تأتي الريح من جهته، ويقع الوزن والصدمة على عجلة واحدة ومن جانبها.\n\nولا يحتاج هذا إلى زاوية كبيرة. حين يختلف اتجاه الإطار عن مساره {{fact:afh.cornering_angle}} فقط، يبلغ الحمل الجانبي (Side load) نصف الوزن الذي يحمله الإطار. لذلك تُزال الزاوية قبل اللمس، والطريقة في الدرس P078. وإذا لمست وأنت تنجرف فأدر المقود نحو الجناح المرتفع، وأوقف الانحراف بدفة الاتجاه.",
+   "text_en": "A tire rolls forward easily, and it never rolls sideways. If the airplane touches while it is moving sideways, the runway holds the bottom of the wheels while the body above them carries on. The airplane leans toward the way it was moving, the wing on the side the wind comes from rises, and the weight and the shock fall on one wheel, and from its side.\n\nThis does not need a large angle. When the tire's direction differs from its path by only {{fact:afh.cornering_angle}}, the side load reaches half the weight that the tire carries. So the angle is removed before the touch, and lesson P078 shows how. If you do touch while drifting, turn the control wheel toward the high wing, and stop the swerve with the rudder."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دعامة العجلة الرئيسية النابضية وإطارها، ودعامة العجلة الأمامية وعجلتها",
+   "label_en": "Show on the aircraft: the main gear spring leg and its tire, and the nose gear strut and its wheel",
+   "parts": [
+    "main_gear_strut",
+    "main_wheel_tire",
+    "nose_gear_strut",
+    "nose_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "العلامة والجواب",
+   "title_en": "The sign and the answer",
+   "items": [
+    "العجلة الأمامية ثقيلة والاتجاه يهرب: اسحب بهدوء، ولا تفرمل.",
+    "المدرج يصعد إليك بسرعة: قدرة تخفف النزول، أو إعادة المحاولة، ولا تسحب فجأة.",
+    "خط الوسط يتحرك إلى الجانب قبل اللمس: صحح الانجراف أو أعد المحاولة، ولا تلمس هكذا.",
+    "جناح يرتفع بعد اللمس: المقود نحوه فوراً، فكل تأخير يضعف أثر الجنيحين."
+   ],
+   "items_en": [
+    "The nosewheel is heavy and the direction is slipping away: pull gently, and do not brake.",
+    "The runway is coming up at you fast: power to soften the descent, or a go-around, and no sudden pull.",
+    "The centerline moves to one side before the touch: correct the drift or go around, and do not touch like this.",
+    "A wing rises after the touch: the control wheel toward it at once, because every delay weakens the ailerons."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "بعد الهبوط القاسي لا تطر من جديد",
+   "title_en": "After a hard landing, do not fly again",
+   "text": "من المقعد يصعب الحكم على قسوة الضربة، وقد لا ترى شيئاً والضرر موجود: تجعد في قشرة الجناح، أو تسرب وقود عند خط البرشام، أو تشوه في الجدار الناري. اكتب ما حدث في سجل الطائرة، وأبلغ مدرستك، ودع فني الصيانة يفحصها (راجع الدرس E055). الإبلاغ ليس اعترافاً بضعف، بل حماية لمن يطير بعدك.",
+   "text_en": "From the seat it is hard to judge how severe the strike was, and you may see nothing while the damage is there: a wrinkle in the wing skin, a fuel leak along a riveted seam, or a distorted firewall. Write what happened in the aircraft's record, tell your school, and let a maintenance technician inspect it (see lesson E055). Reporting is not a confession of weakness; it protects whoever flies after you."
+  },
+  {
+   "type": "check",
+   "q_ar": "لماذا لا تساعدك الفرامل حين تتكئ الطائرة على عجلة الأنف؟",
+   "q_en": "Why do the brakes not help you when the airplane is leaning on its nosewheel?",
+   "a_ar": "لأن الفرامل على العجلتين الرئيسيتين، وهما الآن شبه خفيفتين، والاحتكاك يتبع الوزن. والفرملة نفسها تُنزل الأنف أكثر، فتزيد المشكلة. أعد الوزن إلى الخلف أولاً.",
+   "a_en": "Because the brakes are on the main wheels, which are now almost light, and friction follows the weight. And the braking itself puts the nose further down, which makes the problem worse. Bring the weight back first."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• دفع المقود بعد اللمس «لتثبيت» الطائرة على المدرج.\n• سحب مفاجئ وقوي في آخر لحظة لإنقاذ نزول سريع.\n• إزالة زاوية التصحيح مبكراً، فتبدأ الطائرة بالانجراف قبل أن تلمس.\n• إرجاع الجنيحين إلى الوسط بعد اللمس مباشرة، والريح ما زالت من الجانب.\n• السكوت عن هبوط قاسٍ لأن الطائرة «تبدو سليمة».",
+   "text_en": "• Pushing the control wheel after the touch to “fix” the airplane to the runway.\n• A sudden, hard pull at the last moment to save a fast descent.\n• Taking out the crab angle too early, so that the airplane begins to drift before it touches.\n• Centering the ailerons right after the touch, while the wind is still from the side.\n• Saying nothing about a hard landing because the airplane “looks fine”."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "العجلتان الرئيسيتان صُنعتا للصدمة، والعجلة الأمامية للتوجيه، ولم تُصنع أي عجلة للحركة الجانبية. فأنزل الطائرة على العجلتين الرئيسيتين، بهدوء، ومقدمتها على اتجاه حركتها. وإذا رأيت أن الوزن سيقع في غير مكانه، فأعد المحاولة قبل أن يقع.",
+   "text_en": "The main wheels are made for the shock, the nosewheel for steering, and no wheel is made to move sideways. So bring the airplane down on its main wheels, gently, with the nose along its motion. And if you see that the weight is about to fall in the wrong place, go around before it does."
+  }
+ ],
+ "key_terms": [
+  "wheelbarrowing",
+  "hard_landing",
+  "tricycle_gear",
+  "side_load",
+  "center_of_gravity",
+  "crab_method",
+  "friction",
+  "hard_landing_inspection"
+ ],
+ "facts_used": [
+  "afh.drop_height",
+  "afh.drop_rate",
+  "afh.cornering_angle"
+ ],
+ "parts": [
+  "main_gear_strut",
+  "main_wheel_tire",
+  "nose_gear_strut",
+  "nose_wheel_tire"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي بداية من هذه شائعة للاتكاء على عجلة الأنف في الهبوط؟",
+   "q_en": "Which of these is a common beginning of wheelbarrowing in a landing?",
+   "choices_ar": [
+    "لمس العجلات الثلاث معاً بسرعة زائدة، ثم دفع المقود",
+    "هبوط بلا قلّابات",
+    "لمس العجلتين الرئيسيتين أولاً والأنف مرفوع",
+    "ضغط زائد في الإطار الأمامي"
+   ],
+   "choices_en": [
+    "All three wheels touching together with too much speed, then a push on the control wheel",
+    "A landing without flaps",
+    "The main wheels touching first with the nose raised",
+    "Too much pressure in the nose tire"
+   ],
+   "answer": 0,
+   "explain_ar": "السرعة الزائدة تبقي الجناح يحمل، والدفع ينقل الوزن الباقي إلى الأمام.",
+   "explain_en": "The extra speed keeps the wing carrying, and the push moves the remaining weight forward."
+  },
+  {
+   "q_ar": "ماذا تفعل الإطارات والدعامة النابضية بصدمة الهبوط؟",
+   "q_en": "What do the tires and the spring legs do with the shock of landing?",
+   "choices_ar": [
+    "تلغيها تماماً",
+    "تنقلها إلى العجلة الأمامية",
+    "تطيل زمن التوقف فتصغر القوة",
+    "تحولها إلى سرعة"
+   ],
+   "choices_en": [
+    "They remove it completely",
+    "They pass it to the nosewheel",
+    "They make the stop take longer, so the force is smaller",
+    "They turn it into speed"
+   ],
+   "answer": 2,
+   "explain_ar": "القوة تكبر حين يتوقف النزول في زمن أقصر.",
+   "explain_en": "The force grows when the descent stops in a shorter time."
+  },
+  {
+   "q_ar": "لمست الطائرة وهي تنجرف إلى اليمين. أي عجلة تأخذ معظم الحمل؟",
+   "q_en": "The airplane touches while drifting to the right. Which wheel takes most of the load?",
+   "choices_ar": [
+    "العجلة الرئيسية اليسرى",
+    "العجلة الرئيسية اليمنى",
+    "العجلة الأمامية",
+    "تتساوى العجلات"
+   ],
+   "choices_en": [
+    "The left main wheel",
+    "The right main wheel",
+    "The nosewheel",
+    "All wheels equally"
+   ],
+   "answer": 1,
+   "explain_ar": "المدرج يمسك أسفل العجلات والبدن يكمل إلى اليمين، فيميل إليها ويرتفع الجناح الأيسر.",
+   "explain_en": "The runway holds the bottom of the wheels while the body carries on to the right, so it leans that way and the left wing rises."
+  },
+  {
+   "q_ar": "شعرت أن الوزن على عجلة الأنف والاتجاه يهرب. ما أول تصرف؟",
+   "q_en": "You feel the weight on the nosewheel and the direction slipping away. What do you do first?",
+   "choices_ar": [
+    "فرملة قوية",
+    "دفع المقود أكثر",
+    "إطفاء المحرك",
+    "سحب المقود بهدوء"
+   ],
+   "choices_en": [
+    "Brake hard",
+    "Push the control wheel further",
+    "Stop the engine",
+    "Pull the control wheel gently"
+   ],
+   "answer": 3,
+   "explain_ar": "السحب يعيد الوزن إلى العجلتين الرئيسيتين، فيعود الاتجاه والفرملة.",
+   "explain_en": "The pull brings the weight back to the main wheels, and direction and braking return."
+  },
+  {
+   "q_ar": "متى تطير الطائرة من جديد بعد هبوط قاسٍ؟",
+   "q_en": "When does the airplane fly again after a hard landing?",
+   "choices_ar": [
+    "فوراً إذا دار المحرك",
+    "بعد أن تبرد الفرامل",
+    "بعد أن يفحصها فني الصيانة",
+    "في اليوم التالي دائماً"
+   ],
+   "choices_en": [
+    "At once if the engine runs",
+    "After the brakes have cooled",
+    "After a maintenance technician has inspected it",
+    "Always on the next day"
+   ],
+   "answer": 2,
+   "explain_ar": "قد يكون الضرر في الدعامة أو في الهيكل ولا يظهر من الخارج.",
+   "explain_en": "The damage may be in the leg or in the structure without showing from outside."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Wheelbarrowing, Hard Landing, and Touchdown in a Drift or Crab, p. 9-35; High Round Out and Late or Rapid Round Out, p. 9-31; Ground Loop, pp. 9-36 to 9-37; Wing Rising After Touchdown, p. 9-37; Crosswind After-Landing Roll (cornering angle and side load), p. 9-18"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Landing Gear, p. 7-33"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, Shock Absorbing and Non-Shock Absorbing Landing Gear, p. 13-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, Hard or Overweight Landing Inspection, p. 10-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Landing Gear System, p. 7-22, and Brake System, p. 7-43 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سقوط حر من {{fact:afh.drop_height}} يعادل نزولاً بمعدل {{fact:afh.drop_rate}} تقريباً",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "زاوية {{fact:afh.cornering_angle}} بين اتجاه الإطار ومساره تعطي حملاً جانبياً يساوي نصف الوزن المحمول",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,344 @@
+{
+ "id": "P180",
+ "track": "pilot",
+ "section": 1,
+ "module": "P19",
+ "order": 180,
+ "title_ar": "نقص الأكسجين: أربعة أنواع",
+ "title_en": "Hypoxia: four types",
+ "acs": [
+  "I.H"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يتتبع الأكسجين من الهواء إلى الخلية عبر أربع محطات.",
+  "أن يشرح الأنواع الأربعة لنقص الأكسجين، وأين ينقطع الطريق في كل نوع.",
+  "أن يشرح لماذا تقل كمية الأكسجين العابرة إلى الدم مع الارتفاع والنسبة ثابتة.",
+  "أن يعرف لماذا يصعب على الطيار أن يكتشف حالته بنفسه.",
+  "أن يختار التصرف المناسب عند الشك: نزول، أو أكسجين، أو هواء نقي، ثم هبوط."
+ ],
+ "objectives_en": [
+  "Follow oxygen from the air to the cell through four stations.",
+  "Explain the four types of hypoxia, and where the way is broken in each.",
+  "Explain why less oxygen crosses into the blood with altitude although its percentage stays the same.",
+  "Know why it is hard for a pilot to notice this condition in himself.",
+  "Choose the right action when in doubt: descend, use oxygen, or get fresh air, then land."
+ ],
+ "summary_ar": "قد يكون الهواء حولك كافياً ودماغك جائع إلى الأكسجين. الطريق من الهواء إلى الخلية أربع محطات، وكل نوع من أنواع نقص الأكسجين عطل في واحدة منها. هنا ترى أين ينقطع الطريق، ولماذا لا تنتبه، وماذا تفعل.",
+ "summary_en": "The air around you may be plenty while your brain is starved of oxygen. The way from the air to the cell has four stations, and each type of hypoxia is a failure at one of them. Here you see where the way breaks, why you do not notice, and what to do.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "نقص الأكسجين (Hypoxia) أن يصل إلى جسمك أكسجين أقل من حاجته. والدماغ من أشد الأعضاء تأثراً به، وهو العضو الذي تحكم به على حالك. لذلك قد تتراجع قيادتك وأنت تظن أنك بخير.\n\nالدرس P100 ذكر الأنواع الأربعة بسطر لكل نوع. هنا نتتبع الأكسجين من الهواء إلى الخلية، ونرى أين ينقطع الطريق في كل نوع. ومن عرف مكان الانقطاع عرف ماذا يفعل.",
+   "text_en": "Hypoxia means that your body gets less oxygen than it needs. The brain is especially sensitive to this, and it is the organ you use to judge your own condition. So your flying can get worse while you think you are fine.\n\nLesson P100 gave each of the four types one line. Here we follow oxygen from the air to the cell and see where the way breaks in each type. Whoever knows where the break is knows what to do."
+  },
+  {
+   "type": "text",
+   "heading": "أربع محطات",
+   "heading_en": "Four stations",
+   "text": "يمر الأكسجين بأربع محطات. في الرئة يعبر من الهواء إلى الدم. وفي الدم تحمله الخلايا الحمراء. والقلب يدفع هذا الدم إلى كل الجسم. وفي النهاية تأخذه الخلية وتستعمله.\n\nإن تعطلت محطة واحدة لم يصل ما يكفي، ولو كانت الثلاث الأخرى سليمة. وكل نوع من الأنواع الأربعة عطل في محطة.",
+   "text_en": "Oxygen passes four stations. In the lung it crosses from the air into the blood. In the blood the red cells carry it. The heart pushes this blood to the whole body. At the end the cell takes it and uses it.\n\nIf one station fails, not enough arrives, even if the other three are sound. Each of the four types is a failure at one station."
+  },
+  {
+   "type": "text",
+   "heading": "النوع الأول: القليل يعبر من الهواء",
+   "heading_en": "The first type: too little crosses from the air",
+   "text": "نسبة الأكسجين في الهواء ثابتة، على الأرض وفي الأعالي. الذي يتغير هو الضغط. كلما صعدت قل ضغط الهواء، وقلت معه حصة الأكسجين من هذا الضغط. هذه الحصة اسمها الضغط الجزئي (Partial pressure)، وهي التي تدفع الأكسجين عبر غشاء الرئة إلى الدم. فإذا ضعف الدفع عبر القليل.\n\nهذا هو نقص الأكسجين بسبب الارتفاع (Hypoxic hypoxia). وقد يصنعه أيضاً مجرى تنفس مسدود، لأن النتيجة واحدة: لا يصل إلى الرئة ما يكفي.",
+   "text_en": "The percentage of oxygen in the air is the same on the ground and high up. What changes is the pressure. As you climb, the air pressure falls, and oxygen's share of that pressure falls with it. This share is called the partial pressure, and it is what pushes oxygen through the lung's membrane into the blood. When the push is weak, little crosses.\n\nThis is hypoxic hypoxia, caused by altitude. A blocked airway can cause it too, because the result is the same: not enough reaches the lung."
+  },
+  {
+   "type": "text",
+   "heading": "الأنواع الثلاثة الباقية: داخل جسمك",
+   "heading_en": "The other three types: inside your body",
+   "text": "نقص الأكسجين الدموي (Hypemic hypoxia): الهواء كافٍ، لكن الدم لا يحمل كفايته. أشهر أسبابه أول أكسيد الكربون، لأنه يأخذ مكان الأكسجين على الخلايا الحمراء (الدرس P027). ومن أسبابه فقر الدم والتبرع بالدم. فقد يحتاج حجم الدم إلى عدة أسابيع ليعود، والأثر الخفيف على الأرض يصير خطراً في الجو.\n\nنقص الأكسجين الركودي (Stagnant hypoxia): الدم محمّل، لكنه لا يجري كما يجب. مثاله ساق خدرت لأنك جلست عليها. وفي الطيران تصنعه قوى التسارع الكبيرة في مناورة حادة، والبرد الذي يقلل الدم الواصل إلى الأطراف.\n\nنقص الأكسجين النسيجي (Histotoxic hypoxia): الأكسجين وصل، لكن الخلية لا تستطيع استعماله. سببه الكحول، والمخدرات، وبعض السموم.",
+   "text_en": "Hypemic hypoxia: the air is enough, but the blood cannot carry its share. Its best-known cause is carbon monoxide, because it takes oxygen's place on the red cells (Lesson P027). Anemia and donating blood are causes too. Blood volume can need several weeks to recover, and an effect that is slight on the ground becomes a risk in the air.\n\nStagnant hypoxia: the blood is loaded, but it does not flow as it should. An example is a leg that has gone numb because you sat on it. In flight, strong acceleration forces in a hard maneuver cause it, and so does cold, which cuts the blood that reaches the limbs.\n\nHistotoxic hypoxia: the oxygen has arrived, but the cell cannot use it. The cause is alcohol, narcotics, and some poisons."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "oxygen_chain",
+   "caption": "طريق واحد وأربعة أعطال. النقاط أكسجين، ولمعان الخلية هو ما يصلها منه. والفرق مرسوم أكبر من حقيقته.",
+   "caption_en": "One way and four failures. The dots are oxygen, and the glow of the cell is what reaches it. The difference is drawn larger than life.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "الطريق سليم: الأكسجين يعبر من الرئة، وتحمله الخلايا الحمراء، ثم تأخذه خلية الجسم.",
+     "text_en": "The way is sound: oxygen crosses from the lung, the red cells carry it, and the body cell takes it."
+    },
+    {
+     "at": 0.18,
+     "show": 0.32,
+     "text": "بسبب الارتفاع: ضغط الهواء أقل، فيعبر القليل، وتمضي الخلايا الحمراء بحمولة أقل من المعتاد.",
+     "text_en": "Hypoxic: the air pressure is lower, so little crosses, and the red cells travel with less than their usual load."
+    },
+    {
+     "at": 0.38,
+     "show": 0.52,
+     "text": "الدموي: الهواء كافٍ، لكن أول أكسيد الكربون شغل المقاعد، فلا مكان للأكسجين.",
+     "text_en": "Hypemic: the air is enough, but carbon monoxide has taken the seats, so there is no room for oxygen."
+    },
+    {
+     "at": 0.58,
+     "show": 0.72,
+     "text": "الركودي: الخلايا الحمراء محمّلة، لكن الدم يكاد يقف، فيصل الأكسجين متأخراً وقليلاً.",
+     "text_en": "Stagnant: the red cells are loaded, but the blood hardly moves, so oxygen arrives late and in small amounts."
+    },
+    {
+     "at": 0.78,
+     "show": 0.95,
+     "text": "النسيجي: كل شيء يصل، لكن خلية الجسم المسمومة لا تأخذه، فيعود الدم محمّلاً.",
+     "text_en": "Histotoxic: everything arrives, but the poisoned body cell does not take it, and the blood goes back loaded."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الأنواع تجتمع",
+   "heading_en": "The types add up",
+   "text": "ليست الأنواع قائمة تختار منها واحداً. طيار مدخن يحمل في دمه أول أكسيد الكربون، ثم يصعد ليلاً إلى ارتفاع متوسط، فيجمع نوعين معاً. والحر أو البرد الشديد، والحمى، والقلق تزيد حاجة الجسم إلى الأكسجين. لذلك قد يبدأ الأثر عندك أبكر مما يقوله الكتاب.",
+   "text_en": "The types are not a list from which you pick one. A pilot who smokes carries carbon monoxide in his blood, then climbs at night to a medium altitude, and so has two types at once. Extreme heat or cold, fever and anxiety raise the body's need for oxygen. So for you the effect may start earlier than the book says."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تنتبه؟",
+   "heading_en": "Why do you not notice?",
+   "text": "قد تكون أول علامة شعوراً بالراحة والنشوة. وقد يأتي صداع، أو بطء في الاستجابة، أو ضعف في الحكم، أو دوخة، أو وخز، أو نعاس، أو ازرقاق الأظافر والشفاه، أو ضيق في مجال الرؤية. تختلف الأعراض من شخص إلى آخر، لكنها عند الشخص نفسه تتكرر عادة بالشكل نفسه. ويمكن أن تعرف علامتك أنت في غرفة ضغط (Altitude chamber) تحت إشراف مختصين.\n\nوالوقت محدود. زمن الوعي المفيد (Time of useful consciousness) هو المدة التي تبقى فيها قادراً على قرار صحيح وفعل صحيح بلا أكسجين كافٍ. وهو يقصر بسرعة كلما زاد الارتفاع. في الأعالي التي تبلغها الطائرات النفاثة يقاس بالدقائق ثم بالثواني.",
+   "text_en": "The first sign can be a feeling of comfort and euphoria. There may also be a headache, slow reactions, weaker judgment, dizziness, tingling, drowsiness, blue fingernails and lips, or a narrower field of vision. The symptoms differ from one person to another, but in the same person they usually come back in the same form. You can learn your own sign in an altitude chamber, supervised by specialists.\n\nAnd time is limited. The time of useful consciousness is how long you remain able to make a correct decision and act on it without enough oxygen. It shrinks quickly with altitude. At the heights that jets reach, it is counted in minutes and then in seconds."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "شعور جيد في غير وقته",
+   "title_en": "A good feeling at the wrong time",
+   "text": "إذا كنت عالياً وشعرت بنشوة أو بثقة زائدة بلا سبب، فعاملها كإنذار. لا تنتظر علامة ثانية تؤكدها، لأن الحكم نفسه هو الذي يضعف. استعمل الأكسجين أو انزل أولاً، ثم فكر.",
+   "text_en": "If you are high and feel euphoric or overconfident for no reason, treat it as a warning. Do not wait for a second sign to confirm it, because judgment itself is what weakens. Use oxygen or descend first, then think."
+  },
+  {
+   "type": "steps",
+   "title": "ماذا تفعل عند الشك؟",
+   "title_en": "What do you do when in doubt?",
+   "items": [
+    "استعمل الأكسجين الإضافي إن وُجد، وانزل إلى ارتفاع أقل فوق أرض تسمح بذلك.",
+    "إن شككت بأول أكسيد الكربون فأغلق تدفئة المقصورة وافتح الهواء النقي، وأكمل خطوات الدرس P027. النزول وحده لا يخرجه من دمك.",
+    "تكلم: قل لمن معك ماذا تشعر، وأخبر المراقبة الجوية أنك تحتاج إلى النزول أو المساعدة.",
+    "إن لم تزل الأعراض سريعاً فاهبط في أقرب مطار مناسب.",
+    "إن كانت الأعراض شديدة، أو بقيت بعد الهبوط، فاطلب علاجاً طبياً. وإن لم تعرف السبب فاسأل طبيباً فاحصاً جوياً قبل أن تطير مرة أخرى."
+   ],
+   "items_en": [
+    "Use supplemental oxygen if there is any, and descend to a lower altitude where the ground allows it.",
+    "If you suspect carbon monoxide, shut off the cabin heat and open the fresh air, and complete the steps of Lesson P027. Descending alone does not take it out of your blood.",
+    "Speak up: tell those with you what you feel, and tell air traffic control that you need to descend or need help.",
+    "If the symptoms do not go away quickly, land at the nearest suitable airport.",
+    "If the symptoms are severe, or stay after landing, get medical treatment. If you do not know the cause, ask an aviation medical examiner before you fly again."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "في سيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "مقصورة 172S غير مضغوطة. فالارتفاع الضغطي الذي تقرؤه للطائرة هو الارتفاع الذي يعيشه جسمك. وسقف الخدمة {{fact:perf.service_ceiling}}، بينما تبدأ الآثار الواضحة عند شخص سليم من نحو {{fact:aeromed.hypoxia_significant_alt}}. أي إن الطائرة تقدر على ارتفاع قد لا يقدر عليه دماغك بلا أكسجين. والعين أسبق: تضعف رؤية الليل من نحو {{fact:aeromed.night_vision_hypoxia_alt}} (الدرس P185).\n\nفي الولايات المتحدة يشجع دليل الطيارين AIM على استعمال الأكسجين نهاراً فوق {{fact:aeromed.o2_recommend_day_alt}}. أما ما يلزم به القانون هناك ففي الدرس P100، وقانون بلدك هو الذي يحكم رحلتك. واسأل قبل التخطيط لرحلة عالية: هل في طائرتك أكسجين أصلاً؟\n\nشريط الارتفاع يقول لك أين أنت، ولا يقول لك كيف حالك.",
+   "text_en": "The cabin of the 172S is not pressurized. So the pressure altitude you read for the airplane is the altitude your body lives in. The service ceiling is {{fact:perf.service_ceiling}}, while clear effects in a healthy person start at about {{fact:aeromed.hypoxia_significant_alt}}. The airplane can manage an altitude that your brain may not manage without oxygen. The eye is earlier: night vision weakens from about {{fact:aeromed.night_vision_hypoxia_alt}} (Lesson P185).\n\nIn the United States the Aeronautical Information Manual (AIM) encourages the use of oxygen by day above {{fact:aeromed.o2_recommend_day_alt}}. What the law there requires is in Lesson P100, and your own country's law governs your flight. Before you plan a high flight, ask: does your airplane have oxygen at all?\n\nThe altitude tape tells you where you are. It does not tell you how you are."
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: الارتفاع، ومقبضا التدفئة والهواء",
+   "label_en": "On the panel: the altitude, and the heat and air knobs",
+   "panel": "nxi",
+   "hotspots": [
+    "altitude_tape",
+    "cabin_heat",
+    "cabin_air"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: من أين يدخل الهواء الدافئ والهواء النقي",
+   "label_en": "Show on the model: where the warm air and the fresh air come in",
+   "parts": [
+    "cabin_heat_air_controls",
+    "muffler_heat_shroud",
+    "overhead_vent"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "تبرعت بالدم أمس، ورحلتك اليوم منخفضة وقصيرة. أي نوع يهمك هنا، وماذا تفعل؟",
+   "q_en": "You donated blood yesterday, and today's flight is low and short. Which type matters here, and what do you do?",
+   "a_ar": "نقص الأكسجين الدموي: الهواء كافٍ، لكن ما يحمله الدم أقل من المعتاد مؤقتاً. أجّل الرحلة، واسأل الطبيب الفاحص الجوي متى تعود، واتبع ما يقوله قانون بلدك.",
+   "a_en": "Hypemic hypoxia: the air is enough, but for a while the blood carries less than usual. Put the flight off, ask the aviation medical examiner when you may return, and follow your country's law."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول إن نسبة الأكسجين تقل في الأعالي. النسبة ثابتة، والضغط هو الذي يقل. وأن تظن أن المشكلة لا تكون إلا في العلو، وأول أكسيد الكربون والكحول يصنعانها قرب الأرض. وأن تنتظر ألماً ينبهك، والأعراض تأتي بهدوء. وأن تعد إحساسك الجيد دليلاً على أنك بخير.",
+   "text_en": "Saying that the percentage of oxygen falls high up: the percentage is constant, and it is the pressure that falls. Thinking that the problem exists only at altitude, while carbon monoxide and alcohol cause it near the ground. Waiting for pain to warn you, while the symptoms come quietly. Taking a good feeling as proof that you are well."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطريق أربع محطات: هواء، ودم، وجريان، وخلية. نقص الأكسجين بسبب الارتفاع عطل في الأولى، والدموي في الثانية، والركودي في الثالثة، والنسيجي في الرابعة. النتيجة واحدة: دماغ يعمل بأقل من حاجته ولا يشعر. عند الشك: أكسجين أو نزول، وهواء نقي إن كان السبب غازاً، ثم كلام وهبوط.",
+   "text_en": "The way has four stations: air, blood, flow and cell. Hypoxic hypoxia is a failure at the first, hypemic at the second, stagnant at the third, and histotoxic at the fourth. The result is one: a brain that works on less than it needs and does not feel it. When in doubt: oxygen or a descent, fresh air if the cause is a gas, then speak up and land."
+  }
+ ],
+ "key_terms": [
+  "hypoxia",
+  "partial_pressure",
+  "hypoxic_hypoxia",
+  "hypemic_hypoxia",
+  "stagnant_hypoxia",
+  "histotoxic_hypoxia",
+  "time_of_useful_consciousness",
+  "supplemental_oxygen",
+  "carbon_monoxide",
+  "service_ceiling",
+  "pressure_altitude",
+  "aviation_medical_examiner"
+ ],
+ "facts_used": [
+  "perf.service_ceiling",
+  "aeromed.hypoxia_significant_alt",
+  "aeromed.night_vision_hypoxia_alt",
+  "aeromed.o2_recommend_day_alt"
+ ],
+ "parts": [
+  "cabin_heat_air_controls",
+  "muffler_heat_shroud",
+  "overhead_vent"
+ ],
+ "cockpit": [
+  "altitude_tape",
+  "cabin_heat",
+  "cabin_air"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يعبر أكسجين أقل إلى الدم عند الصعود؟",
+   "q_en": "Why does less oxygen cross into the blood in a climb?",
+   "choices_ar": [
+    "لأن نسبة الأكسجين في الهواء تقل",
+    "لأن الضغط الجزئي للأكسجين يقل",
+    "لأن القلب يبطئ",
+    "لأن الخلايا الحمراء تختفي"
+   ],
+   "choices_en": [
+    "Because the percentage of oxygen in the air falls",
+    "Because the partial pressure of oxygen falls",
+    "Because the heart slows down",
+    "Because the red cells disappear"
+   ],
+   "answer": 1,
+   "explain_ar": "النسبة ثابتة. الضغط هو الذي يقل، ومعه الدفع الذي يعبر به الأكسجين غشاء الرئة.",
+   "explain_en": "The percentage is constant. It is the pressure that falls, and with it the push that takes oxygen through the lung's membrane."
+  },
+  {
+   "q_ar": "طيار تنفس أول أكسيد الكربون من تدفئة معطوبة على ارتفاع منخفض. أي نوع هذا؟",
+   "q_en": "A pilot breathed carbon monoxide from a faulty heater at low altitude. Which type is this?",
+   "choices_ar": [
+    "بسبب الارتفاع",
+    "الركودي",
+    "الدموي",
+    "النسيجي"
+   ],
+   "choices_en": [
+    "Hypoxic",
+    "Stagnant",
+    "Hypemic",
+    "Histotoxic"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء فيه أكسجين كافٍ، لكن الغاز أخذ مكانه على الخلايا الحمراء، فلم يعد الدم يحمل كفايته.",
+   "explain_en": "The air has enough oxygen, but the gas has taken its place on the red cells, so the blood no longer carries enough."
+  },
+  {
+   "q_ar": "ما الذي يميز نقص الأكسجين النسيجي؟",
+   "q_en": "What sets histotoxic hypoxia apart?",
+   "choices_ar": [
+    "الأكسجين يصل لكن الخلية لا تستطيع استعماله",
+    "الدم يجري ببطء",
+    "مجرى التنفس مسدود",
+    "الهواء بارد جداً"
+   ],
+   "choices_en": [
+    "Oxygen arrives, but the cell cannot use it",
+    "The blood flows slowly",
+    "The airway is blocked",
+    "The air is very cold"
+   ],
+   "answer": 0,
+   "explain_ar": "الكحول والمخدرات وبعض السموم تعطل الخلية نفسها، ولو كان الهواء والدم والجريان سليماً.",
+   "explain_en": "Alcohol, narcotics and some poisons disable the cell itself, even when the air, the blood and the flow are sound."
+  },
+  {
+   "q_ar": "أنت عالٍ، وشعرت بنشوة وثقة بلا سبب. ما أول ما تفعله؟",
+   "q_en": "You are high and feel euphoric and confident for no reason. What do you do first?",
+   "choices_ar": [
+    "تنتظر حتى تظهر علامة ثانية",
+    "تكمل لأنك تشعر بخير",
+    "تفتح التدفئة",
+    "تستعمل الأكسجين أو تنزل"
+   ],
+   "choices_en": [
+    "Wait for a second sign to appear",
+    "Carry on, because you feel well",
+    "Turn on the heat",
+    "Use oxygen or descend"
+   ],
+   "answer": 3,
+   "explain_ar": "النشوة قد تكون أول علامة، والحكم يضعف معها. التصرف أولاً ثم التفكير.",
+   "explain_en": "Euphoria can be the first sign, and judgment weakens with it. Act first, then think."
+  },
+  {
+   "q_ar": "أي جملة صحيحة عن أنواع نقص الأكسجين؟",
+   "q_en": "Which statement about the types of hypoxia is true?",
+   "choices_ar": [
+    "لا يأتي نوعان معاً",
+    "قد يجتمع نوعان، مثل أثر التدخين مع الارتفاع",
+    "كلها لا تحدث إلا فوق سقف الخدمة",
+    "كلها تزول بالنزول وحده"
+   ],
+   "choices_en": [
+    "Two types never come together",
+    "Two types can come together, such as smoking plus altitude",
+    "None of them occurs below the service ceiling",
+    "All of them go away by descending alone"
+   ],
+   "answer": 1,
+   "explain_ar": "كل نوع عطل في محطة مختلفة، فتتجمع الآثار. والنزول لا يخرج أول أكسيد الكربون ولا الكحول من الجسم.",
+   "explain_en": "Each type is a failure at a different station, so the effects add up. And descending does not take carbon monoxide or alcohol out of the body."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Hypoxia (four types, symptoms, treatment, useful consciousness), pp. 17-3 to 17-4; Carbon monoxide and smoking, p. 17-12"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-2 Effects of Altitude (hypoxia), pp. 8-1-4 to 8-1-5; 8-1-4 Carbon Monoxide Poisoning in Flight, p. 8-1-6"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii (facts only)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cabin Heating, Ventilating and Defrosting System, p. 7-57 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

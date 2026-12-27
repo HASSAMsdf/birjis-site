@@ -1,0 +1,336 @@
+{
+ "id": "P238",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 238,
+ "title_ar": "قراءة TO وFROM وإبرة المسار",
+ "title_en": "TO, FROM and the course needle",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يقسم المنطقة حول المحطة إلى أربعة أرباع بالمسار المختار والخط المتعامد معه.",
+  "أن يقرأ العلامة والمسار والنافذة والإبرة بهذا الترتيب، ويحدد ربعه.",
+  "أن يبيّن لماذا لا يدخل اتجاه المقدمة في TO/FROM ولا في الإبرة.",
+  "أن يقارن المؤشر المستقل بمؤشر HSI في طرازَي 172S."
+ ],
+ "objectives_en": [
+  "Divide the area around the station into four quarters with the selected course and the line at right angles to it.",
+  "Read the flag, the course, the window and the needle in this order, and name the quarter.",
+  "Show why the direction of the nose enters neither TO/FROM nor the needle.",
+  "Compare the separate indicator with the HSI in the two versions of the 172S."
+ ],
+ "summary_ar": "المسار المختار والخط المتعامد معه يقسمان السماء حول محطة VOR إلى أربعة أرباع. النافذة والإبرة تقولان في أي ربع أنت، ومقدمة الطائرة لا تدخل في الحساب.",
+ "summary_en": "The selected course and the line at right angles to it divide the sky around a VOR into four quarters. The window and the needle say which quarter you are in, and the nose of the airplane is not in the calculation.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "الإبرة إلى اليمين. هل تنعطف يميناً؟ كثير من الطلاب ينعطفون فوراً، وبعضهم يبتعد بذلك عن المسار. السبب ليس الإبرة، بل قراءتها وحدها.\n\nالدرس P056 عرّفك بالإبرة وبمؤشر TO/FROM، والدرس P237 شرح كيف يقيس الجهاز الشعاع. هنا تتعلم أن تقرأ ثلاثة أشياء معاً: المسار المختار، والنافذة، والإبرة. ومنها ترسم مكانك حول المحطة، قبل أن تلمس المقود.",
+   "text_en": "The needle is to the right. Do you turn right? Many students turn at once, and some of them move away from the course by doing so. The reason is not the needle, but reading it alone.\n\nLesson P056 introduced you to the needle and the TO/FROM indicator, and lesson P237 explained how the receiver measures the radial. Here you learn to read three things together: the selected course, the window and the needle. From them you draw your place around the station, before you touch the yoke."
+  },
+  {
+   "type": "text",
+   "heading": "خطان يقسمان السماء",
+   "heading_en": "Two lines divide the sky",
+   "text": "حين تدير محدد المسار (Omnibearing Selector, OBS) فأنت ترسم خطاً في السماء: يمر بالمحطة، ويتجه إلى المسار الذي اخترته. تخيله سهماً طويلاً، طرفه الخلفي قبل المحطة ورأسه بعدها.\n\nارسم الآن خطاً ثانياً يمر بالمحطة ويتعامد مع الأول. صار حول المحطة أربعة أرباع، وطائرتك في واحد منها دائماً. كل ما يفعله المؤشر أنه يجيب عن سؤالين: على أي جانب من الخط الأول أنت؟ وعلى أي جانب من الخط الثاني؟",
+   "text_en": "When you turn the omnibearing selector (OBS) you draw a line in the sky: it passes through the station and points along the course you chose. Imagine it as a long arrow, with its tail before the station and its head after it.\n\nNow draw a second line through the station, at right angles to the first. There are now four quarters around the station, and your airplane is always in one of them. All that the indicator does is answer two questions: on which side of the first line are you? And on which side of the second?"
+  },
+  {
+   "type": "text",
+   "heading": "النافذة: قبل المحطة أم بعدها؟",
+   "heading_en": "The window: before the station or after it?",
+   "text": "مؤشر TO/FROM (TO/FROM indicator) يجيب عن الخط الثاني. إن كنت في النصف الذي فيه ذيل السهم فالمسار المختار، إن وصلت إليه وطرته، يأخذك إلى المحطة: ترى TO. وإن كنت في النصف الذي فيه رأس السهم فالمسار يبعدك عنها: ترى FROM.\n\nوحين تعبر الخط الثاني تنقلب النافذة من واحدة إلى الأخرى. لو كان وجهك في جهة المسار لكانت المحطة عندها عن جنبك تماماً، وقد تكون بعيدة. فالانقلاب وحده لا يعني أنك مررت فوق المحطة.",
+   "text_en": "The TO/FROM indicator answers for the second line. If you are in the half with the tail of the arrow, the selected course, once you reach it and fly it, takes you to the station: you see TO. If you are in the half with the head of the arrow, the course takes you away from it: you see FROM.\n\nWhen you cross the second line, the window flips from one to the other. If you were facing along the course, the station would then be exactly at your side, and it may be far away. So the flip alone does not mean that you passed over the station."
+  },
+  {
+   "type": "text",
+   "heading": "الإبرة: أين الخط؟",
+   "heading_en": "The needle: where is the line?",
+   "text": "الإبرة، أي مؤشر انحراف المسار (Course Deviation Indicator, CDI)، تجيب عن الخط الأول. قف في خيالك مكان الطائرة، ووجهك في جهة السهم. الإبرة تشير إلى الجهة التي فيها الخط. إبرة إلى اليمين: الخط عن يمينك، فأنت على يساره. إبرة إلى اليسار: أنت على يمينه.\n\nهذه القاعدة نفسها في TO وفي FROM. المهم أن يكون وجهك في جهة المسار المختار، لا في جهة مقدمة الطائرة.",
+   "text_en": "The needle, that is the course deviation indicator (CDI), answers for the first line. Stand in your imagination where the airplane is, facing the way the arrow points. The needle points to the side where the line is. Needle to the right: the line is on your right, so you are on its left. Needle to the left: you are on its right.\n\nThis rule is the same with TO and with FROM. What matters is that you face along the selected course, not along the nose of the airplane."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "vor_quarters",
+   "caption": "خطان يقسمان السماء: النافذة لخط والإبرة لخط، والمقدمة ليست في الحساب",
+   "caption_en": "Two lines divide the sky: the window for one, the needle for the other, and the nose is not in it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "المسار المختار سهم يمر بالمحطة، والخط المتقطع يتعامد معه. الطائرة في الربع الأول: TO، والإبرة إلى اليسار نحو الخط.",
+     "text_en": "The selected course is an arrow through the station, and the dashed line is at right angles to it. The airplane is in the first quarter: TO, with the needle to the left, toward the line."
+    },
+    {
+     "at": 0.2,
+     "show": 0.42,
+     "text": "عبرت الخط الأول فانتقلت الإبرة إلى الجهة الأخرى. ثم عبرت الخط المتقطع فانقلبت النافذة إلى FROM.",
+     "text_en": "It crossed the first line, so the needle moved to the other side. Then it crossed the dashed line, and the window flipped to FROM."
+    },
+    {
+     "at": 0.45,
+     "show": 0.57,
+     "text": "الربع الرابع: FROM والإبرة إلى اليسار. لكل ربع قراءة واحدة لا تتكرر.",
+     "text_en": "The fourth quarter: FROM with the needle to the left. Each quarter has one reading of its own."
+    },
+    {
+     "at": 0.585,
+     "show": 0.65,
+     "text": "تدور المقدمة دورة كاملة. المؤشر المستقل لا يتحرك، وفي HSI يدور القرص كله وتبقى الإبرة على الجهة نفسها من سهمها.",
+     "text_en": "The nose turns a full circle. The separate indicator does not stir; on the HSI the whole card turns, and the needle stays on the same side of its arrow."
+    },
+    {
+     "at": 0.755,
+     "show": 0.895,
+     "text": "والآن يدور المقبض: يدور الخطان، والطائرة في مكانها. حين يمر السهم بها تتوسط الإبرة والنافذة FROM: هذا شعاعك.",
+     "text_en": "Now the knob turns: the two lines turn, and the airplane stays. When the arrow passes through it, the needle centers with FROM: this is your radial."
+    },
+    {
+     "at": 0.905,
+     "show": 1,
+     "text": "انقطعت الإشارة. الإبرة ما زالت في الوسط، لكن علامة NAV في النافذة: لا توجد قراءة.",
+     "text_en": "The signal is lost. The needle is still centered, but the NAV flag is in the window: there is no reading."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ مكانك في أربع خطوات",
+   "title_en": "Read your place in four steps",
+   "items": [
+    "انظر إلى علامة التحذير أولاً. إن كانت ظاهرة فلا توجد قراءة.",
+    "اقرأ المسار المختار، وارسمه سهماً يمر بالمحطة. مثال: 090، سهم من الغرب إلى الشرق.",
+    "اقرأ النافذة. TO تعني النصف الذي فيه ذيل السهم: أنت غرب المحطة.",
+    "اقرأ الإبرة ووجهك إلى الشرق. إبرة إلى اليسار تعني أن الخط شمالك، فأنت جنوبه: مكانك جنوب غرب المحطة."
+   ],
+   "items_en": [
+    "Look at the warning flag first. If it is showing, there is no reading.",
+    "Read the selected course and draw it as an arrow through the station. Example: 090, an arrow from west to east.",
+    "Read the window. TO means the half with the tail of the arrow: you are west of the station.",
+    "Read the needle while facing east. Needle to the left means that the line is to the north of you, so you are south of it: your place is southwest of the station."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المقدمة خارج الحساب",
+   "heading_en": "The nose is not in the calculation",
+   "text": "لاحظ أننا لم نسأل في الخطوات الأربع عن اتجاه الطائرة. الجهاز لا يعرفه. دُر دورة كاملة في مكانك: النافذة لا تتغير، والإبرة لا تتغير. لذلك لا تقل «TO، إذن أنا متجه إلى المحطة». قد تكون مقدمتك إلى الجهة المعاكسة والنافذة تكتب TO.\n\nبعد أن تعرف مكانك فقط، قارن المسار بمؤشر الاتجاه. إن كانا متقاربين فالإبرة تدلك على جهة الانعطاف مباشرة. وإن كانا متعاكسين فالمؤشر المستقل يضعك في الإحساس المعكوس الذي شرحه P056: يكون الخط عن يسارك مثلاً والإبرة إلى اليمين. علاجه أن تختار المسار الذي تنوي أن تطيره.",
+   "text_en": "Notice that in the four steps we did not ask about the direction of the airplane. The receiver does not know it. Fly a full circle over your place: the window does not change, and the needle does not change. So do not say \"TO, therefore I am heading to the station\". Your nose may point the opposite way while the window reads TO.\n\nOnly after you know your place, compare the course with the heading indicator. If the two are close, the needle shows you directly which way to turn. If they are opposite, the separate indicator gives you the reverse sensing that P056 explained: for example, the line is on your left and the needle is to the right. The cure is to select the course that you intend to fly."
+  },
+  {
+   "type": "text",
+   "heading": "مؤشران في 172S",
+   "heading_en": "Two indicators on the 172S",
+   "text": "في طراز العدادات الدائرية مؤشر مستقل: قرص تدوّره بمقبض، وإبرة، ونافذة صغيرة واحدة. حين تكون الإشارة كافية تختفي علامة NAV من النافذة ويظهر مكانها TO أو FROM. هذا المؤشر لا يعرف مقدمة الطائرة، فعليك أن تتخيل السهم بنفسك.\n\nوفي طراز اللوحة الرقمية يظهر السهم داخل مؤشر الوضع الأفقي (HSI) على شاشة الطيران الرئيسية، فوق قرص يدور مع مقدمة الطائرة. القيمة نفسها، لكن الرسم جاهز: الطائرة الصغيرة في الوسط أنت، والسهم مرسوم في جهته الصحيحة بالنسبة إلى مقدمتك. لذلك ترى الخط في جهته الحقيقية منك، حتى لو كان المسار معاكساً لمقدمتك. ومثلث صغير يقوم مقام النافذة: إن أشار إلى رأس السهم فهو TO، وإن أشار إلى ذيله فهو FROM.",
+   "text_en": "The version with round gauges has a separate indicator: a card that you turn with a knob, a needle, and one small window. When the signal is sufficient, the NAV flag leaves the window and TO or FROM shows in its place. This indicator does not know where the nose points, so you must imagine the arrow yourself.\n\nIn the glass-panel version the arrow appears inside the horizontal situation indicator (HSI) on the primary flight display, over a card that turns with the nose. The value is the same, but the drawing is ready: the small airplane in the middle is you, and the arrow is drawn in its right direction relative to your nose. So you see the line on the side where it really is, even if the course is opposite to your nose. A small triangle does the work of the window: pointing to the head of the arrow it means TO, pointing to its tail it means FROM."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الوضع الأفقي بسهمه ومثلثه، ومقبض اختيار المسار، والمفتاح الوظيفي الذي يختار مصدر الإبرة",
+   "label_en": "Show in the cockpit: the HSI with its arrow and triangle, the knob that selects the course, and the softkey that chooses the source of the needle",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "crs_baro",
+    "pfd_softkeys"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: شاشة الطيران الرئيسية التي يظهر السهم في نصفها الأسفل، وهوائي الملاحة الذي يغذيها",
+   "label_en": "Show on the airplane: the primary flight display, with the arrow in its lower half, and the navigation antenna that feeds it",
+   "parts": [
+    "pfd_screen",
+    "nav_antenna"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "إبرة ترتجف؟",
+   "title_en": "A trembling needle?",
+   "text": "قد تجعل بعض سرعات دوران المروحة إبرة VOR تتذبذب. قبل أن تكتب عطلاً غيّر عدد الدورات قليلاً وراقب. إن هدأت الإبرة فالسبب من المروحة، لا من المحطة ولا من الجهاز.",
+   "text_en": "Some propeller speeds can make the VOR needle oscillate. Before you write up a fault, change the RPM slightly and watch. If the needle calms down, the cause is the propeller, not the station and not the receiver."
+  },
+  {
+   "type": "check",
+   "q_ar": "المسار المختار 360، والنافذة TO، والإبرة إلى اليمين. أين أنت؟",
+   "q_en": "The selected course is 360, the window reads TO, and the needle is to the right. Where are you?",
+   "a_ar": "السهم يتجه إلى الشمال، وTO تعني النصف الذي فيه ذيله، أي جنوب المحطة. ووجهك إلى الشمال والخط عن يمينك، أي إلى الشرق منك، فأنت غربه. مكانك جنوب غرب المحطة.",
+   "a_en": "The arrow points north, and TO means the half with its tail, that is, south of the station. You face north and the line is on your right, that is, to the east of you, so you are west of it. Your place is southwest of the station."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقرأ الإبرة قبل النافذة. وأن تظن أن TO تعني أنك تتجه إلى المحطة. وأن تنعطف نحو إبرة المؤشر المستقل والمسار المختار معاكس لاتجاهك. وأن تفهم انقلاب النافذة على أنه عبور فوق المحطة، وأنت على بُعد منها. وأن تأخذ إبرة في الوسط على أنها خبر جيد وعلامة التحذير في النافذة.",
+   "text_en": "Reading the needle before the window. Thinking that TO means you are heading to the station. Turning toward the needle of the separate indicator while the selected course is opposite to your heading. Taking the flip of the window for a passage over the station while you are at a distance from it. And taking a centered needle as good news while the warning flag is in the window."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المسار المختار خط يمر بالمحطة، والخط المتعامد معه يكمل أربعة أرباع. النافذة تقول قبل المحطة أو بعدها، والإبرة تقول في أي جهة الخط ووجهك في جهة المسار. المقدمة لا تدخل في الحساب. اقرأ بالترتيب: العلامة، ثم المسار، ثم النافذة، ثم الإبرة، وبعدها فقط قرر الانعطاف.",
+   "text_en": "The selected course is a line through the station, and the line at right angles to it completes the four quarters. The window says before the station or after it, and the needle says on which side the line is while you face along the course. The nose is not in the calculation. Read in order: the flag, then the course, then the window, then the needle, and only then decide on a turn."
+  }
+ ],
+ "key_terms": [
+  "vor",
+  "obs",
+  "cdi",
+  "to_from_indicator",
+  "hsi",
+  "radial",
+  "reverse_sensing"
+ ],
+ "facts_used": [],
+ "parts": [
+  "pfd_screen",
+  "nav_antenna"
+ ],
+ "cockpit": [
+  "hsi",
+  "crs_baro",
+  "pfd_softkeys"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا تعني TO في النافذة؟",
+   "q_en": "What does TO in the window mean?",
+   "choices_ar": [
+    "أن مقدمة الطائرة تتجه إلى المحطة",
+    "أن المسافة إلى المحطة تنقص",
+    "أن المسار المختار، إن وصلت إليه وطرته، يأخذك إلى المحطة",
+    "أن الطائرة على المسار المختار تماماً"
+   ],
+   "choices_en": [
+    "That the nose of the airplane points to the station",
+    "That the distance to the station is decreasing",
+    "That the selected course, once reached and flown, takes you to the station",
+    "That the airplane is exactly on the selected course"
+   ],
+   "answer": 2,
+   "explain_ar": "النافذة تقارن مكانك بالمسار المختار. اتجاه المقدمة لا يدخل فيها، والإبرة وحدها تقول إن كنت على الخط.",
+   "explain_en": "The window compares your place with the selected course. The direction of the nose is not in it, and only the needle says whether you are on the line."
+  },
+  {
+   "q_ar": "المسار المختار 360، والنافذة FROM، والإبرة إلى اليسار. أين الطائرة؟",
+   "q_en": "The selected course is 360, the window reads FROM, and the needle is to the left. Where is the airplane?",
+   "choices_ar": [
+    "شمال شرق المحطة",
+    "شمال غرب المحطة",
+    "جنوب شرق المحطة",
+    "جنوب غرب المحطة"
+   ],
+   "choices_en": [
+    "Northeast of the station",
+    "Northwest of the station",
+    "Southeast of the station",
+    "Southwest of the station"
+   ],
+   "answer": 0,
+   "explain_ar": "FROM تعني النصف الذي فيه رأس السهم: الشمال. ووجهك إلى الشمال والخط عن يسارك، فأنت شرقه.",
+   "explain_en": "FROM means the half with the head of the arrow: the north. You face north and the line is on your left, so you are east of it."
+  },
+  {
+   "q_ar": "أنت فوق بلدة والنافذة TO والإبرة إلى اليمين. درت دورة كاملة فوق البلدة نفسها. ماذا يحدث على المؤشر المستقل؟",
+   "q_en": "You are over a town, the window reads TO and the needle is to the right. You fly a full circle over the same town. What happens on the separate indicator?",
+   "choices_ar": [
+    "تنقلب النافذة إلى FROM في منتصف الدورة",
+    "تتبع الإبرة المقدمة ثم تعود",
+    "تظهر علامة NAV حتى تستقر",
+    "لا يتغير شيء تقريباً"
+   ],
+   "choices_en": [
+    "The window flips to FROM halfway through the circle",
+    "The needle follows the nose and then returns",
+    "The NAV flag shows until you settle",
+    "Almost nothing changes"
+   ],
+   "answer": 3,
+   "explain_ar": "المكان لم يتغير، والمسار المختار لم يتغير، فالقراءة نفسها. الجهاز لا يعرف اتجاه المقدمة.",
+   "explain_en": "The place has not changed and the selected course has not changed, so the reading is the same. The receiver does not know the direction of the nose."
+  },
+  {
+   "q_ar": "الإبرة في الوسط، والنافذة TO، والمسار المختار 270. على أي شعاع أنت؟",
+   "q_en": "The needle is centered, the window reads TO, and the selected course is 270. On which radial are you?",
+   "choices_ar": [
+    "الشعاع 270",
+    "الشعاع 090",
+    "الشعاع 180",
+    "الشعاع 360"
+   ],
+   "choices_en": [
+    "The 270 radial",
+    "The 090 radial",
+    "The 180 radial",
+    "The 360 radial"
+   ],
+   "answer": 1,
+   "explain_ar": "المسار 270 يأخذك إلى المحطة، أي أنك شرقها. والشعاع يُعدّ من المحطة إليك: 090.",
+   "explain_en": "The 270 course takes you to the station, so you are east of it. A radial is counted from the station to you: 090."
+  },
+  {
+   "q_ar": "الإبرة في الوسط تماماً، وعلامة NAV ظاهرة في النافذة. ما القراءة الصحيحة؟",
+   "q_en": "The needle is exactly centered, and the NAV flag shows in the window. What is the correct reading?",
+   "choices_ar": [
+    "أنت على المسار، والعلامة تخص الصوت فقط",
+    "أنت فوق المحطة",
+    "لا توجد قراءة يُعتمد عليها",
+    "المسار المختار معاكس لمقدمتك"
+   ],
+   "choices_en": [
+    "You are on course, and the flag concerns only the audio",
+    "You are over the station",
+    "There is no reading to rely on",
+    "The selected course is opposite to your nose"
+   ],
+   "answer": 2,
+   "explain_ar": "العلامة تعني أن الإشارة لا تكفي. إبرة بلا إشارة لا تقول شيئاً، حتى لو كانت في الوسط.",
+   "explain_en": "The flag means that the signal is not sufficient. A needle without a signal says nothing, even in the center."
+  }
+ ],
+ "sources": [
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, pp. 9-10 to 9-14 and 9-16 (Figures 9-12 to 9-15)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, pp. 16-23 to 16-24 (Figures 16-29 and 16-30)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-42 to 11-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-10 to 7-11; Supplement 1, pp. S1-11 and S1-13; Supplement 13, pp. S13-3 to S13-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-62 and 7-65"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تنقلب النافذة بين TO وFROM عند عبور الخط المتعامد مع المسار المختار، والمحطة عن الجنب.",
+   "reason": "نتيجة هندسية من تعريف المؤشر في IFH ص 9-11: المسار يقرّبك من المحطة قبل هذا الخط ويبعدك بعده. الصفحة لا ترسم الخط المتعامد نفسه. ينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "TO لا تعني أن الطائرة تتجه إلى المحطة.",
+   "reason": "IFH ص 9-11 يقول ذلك صراحة، بينما AF ص 11-42 و11-43 يصف TO وFROM بأن الطائرة تقترب أو تبتعد. اعتمدنا IFH لأنه يوافق طريقة عمل الجهاز."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

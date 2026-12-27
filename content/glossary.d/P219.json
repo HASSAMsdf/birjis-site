@@ -1,0 +1,5 @@
+[
+ {"id": "excess_thrust", "en": "Excess thrust", "ar": "فائض الدفع", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ على وزن فائض القدرة"},
+ {"id": "excess_power", "en": "Excess power", "ar": "فائض القدرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مستعمل في الدرس P043"},
+ {"id": "absolute_ceiling", "en": "Absolute ceiling", "ar": "السقف المطلق", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ على وزن سقف الخدمة"}
+]

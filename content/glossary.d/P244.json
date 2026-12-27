@@ -1,0 +1,4 @@
+[
+ {"id": "ads_b_out", "en": "ADS-B Out (transmitting)", "ar": "إرسال ADS-B", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ بث الطائرة هويتها وموقعها وارتفاعها وسرعتها"},
+ {"id": "ads_b_in", "en": "ADS-B In (receiving)", "ar": "استقبال ADS-B", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

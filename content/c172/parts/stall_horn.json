@@ -1,0 +1,110 @@
+{
+ "id": "stall_horn",
+ "no": 242,
+ "section": 1,
+ "group": "T",
+ "ata": "27",
+ "name_ar": "بوق تحذير الانهيار",
+ "name_en": "Stall warning horn",
+ "function_ar": "بوق في المقصورة يصدر صوته بالهواء حين يقترب الجناح من الانهيار، بلا كهرباء.",
+ "function_en": "A horn in the cabin that is sounded by air when the wing comes near the stall, without electricity.",
+ "description_ar": "بوق تحذير الانهيار (Stall warning horn, ATA 27) هو الجزء الذي تسمعه من نظام التحذير. والنظام بسيط: فتحة في الحافة الأمامية للجناح الأيسر، ثم أنبوب، ثم هذا البوق قرب الزاوية العليا اليسرى للزجاج الأمامي. حين تكبر زاوية الهجوم يصل الضغط المنخفض من أعلى الجناح إلى الفتحة، فيسحب الهواء من المقصورة عبر البوق ويصدر الصوت. إذن البوق يعمل بالسحب لا بالنفخ. وتسمعه قبل سرعة الانهيار بفرق {{fact:stall_warning.margin}}، في كل أوضاع الطيران. لكنه يحذرك من زاوية لا من سرعة: في دوران حاد قد يصدر وسرعتك أعلى مما تتوقع. ولا تجعله حارسك الوحيد. انسداد في الفتحة أو الأنبوب يسكته، وضجيج المقصورة قد يغطيه. لذلك يُجرَّب قبل الطيران بسحب الهواء من الفتحة عبر منديل نظيف. مثال من الورشة: كان الصوت ضعيفاً في التجربة والفتحة نظيفة. وجد الفني وصلة مرتخية بين الأنبوب والبوق، فكان الهواء يُسحب من الوصلة لا من البوق.",
+ "description_en": "The stall warning horn (ATA 27) is the part of the warning system that you hear. The system is simple: an opening in the leading edge of the left wing, then a tube, then this horn near the upper left corner of the windshield. As the angle of attack grows, the low pressure from the top of the wing reaches the opening, draws air from the cabin through the horn, and it sounds. So the horn works by suction and not by blowing. You hear it before the stall speed by a margin of {{fact:stall_warning.margin}}, in all flight conditions. But it warns you of an angle and not of a speed: in a steep turn it may sound while your speed is higher than you expect. Do not make it your only guard. A blockage in the opening or the tube silences it, and noise in the cabin may cover it. That is why it is tested before flight by drawing air from the opening through a clean handkerchief. A shop example: the sound was weak in the test although the opening was clean. The technician found a loose joint between the tube and the horn, so the air was drawn in at the joint and not through the horn.",
+ "location_ar": "في المقصورة أمام الطيار من جهة اليسار، قرب الزاوية العليا اليسرى للزجاج الأمامي.",
+ "location_en": "In the cabin, ahead of the pilot on the left side, near the upper left corner of the windshield.",
+ "mesh_nodes": [
+  "stall_horn"
+ ],
+ "camera": {
+  "pos": [
+   0.29,
+   1.69,
+   -0.08
+  ],
+  "target": [
+   0.55,
+   1.73,
+   -0.4
+  ]
+ },
+ "explode": [
+  -0.03,
+  -0.14,
+  0
+ ],
+ "inspection_ar": [
+  "جرّب النظام: منديل نظيف على فتحة الجناح وسحب خفيف للهواء، ومعك شخص يسمع في المقصورة. يجب أن يكون الصوت واضحاً.",
+  "إن كان الصوت ضعيفاً أو معدوماً فافحص الفتحة، ثم الأنبوب على طوله ووصلاته، ثم البوق نفسه.",
+  "افحص تثبيت البوق وفمه: لا ارتخاء، ولا غبار ولا ماء ولا شيء يسدّه.",
+  "لا تنفخ في الفتحة ولا في البوق ولا تستعمل هواءً مضغوطاً، فقد يتلف الجزء الذي يهتز."
+ ],
+ "inspection_en": [
+  "Test the system: a clean handkerchief over the opening in the wing and gentle suction, with someone listening in the cabin. The sound must be clear.",
+  "If the sound is weak or missing, inspect the opening, then the tube along its whole length and its joints, then the horn itself.",
+  "Inspect how the horn is held and its mouth: nothing loose, no dust, no water, and nothing that blocks it.",
+  "Do not blow into the opening or the horn and do not use compressed air, because the part that vibrates may be damaged."
+ ],
+ "pilot_notes_ar": [
+  "حين تسمعه خفف زاوية الهجوم أولاً حتى يسكت، ثم سوِّ الجناحين، ثم زد القدرة بحسب الحاجة.",
+  "النظام من المعدات المطلوبة لكل أنواع الطيران في دليل الطائرة. إن لم يصدر صوته في التجربة فلا تقلع.",
+  "سماعة الرأس تخفف صوته. تعلّم مع مدرّسك العلامات الأخرى أيضاً: ارتخاء أدوات التحكم والاهتزاز."
+ ],
+ "pilot_notes_en": [
+  "When you hear it, reduce the angle of attack first until it stops, then level the wings, then add power as needed.",
+  "The system is among the equipment that the airplane's handbook requires for every kind of operation. If it does not sound in the test, do not take off.",
+  "A headset makes it fainter. With your instructor learn the other signs as well: soft controls and buffet."
+ ],
+ "related": [
+  "stall_warning_inlet",
+  "wing",
+  "windshield",
+  "headliner"
+ ],
+ "lessons": [
+  "E098",
+  "P025",
+  "P011",
+  "P069",
+  "P090"
+ ],
+ "facts_used": [
+  "stall_warning.margin"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-62; Section 4, p. 4-11; Section 2, p. 2-13; Section 6, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-46; Section 4, pp. 4-11 and 4-30; Section 6, p. 6-20"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-33 and Figure 10-61"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5, pp. 5-3 and 5-17; Chapter 13, p. 13-26"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل البوق: قمع معدني صغير على حامل، مكشوف على جانب المقصورة، ومقاسه.",
+   "reason": "الدليل يذكر مكانه قرب الزاوية العليا اليسرى للزجاج الأمامي ولا يرسمه؛ قد يكون خلف البطانة. الشكل من اختيار الرسم ويُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "مسار الأنبوب من البوق إلى الجناح ثم خلف الحافة الأمامية حتى الفتحة.",
+   "reason": "الدليل يذكر الأنبوب ولا يبيّن مساره؛ المسار من اختيار الرسم ويُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "في البوق جزء يهتز قد يتلفه النفخ أو الهواء المضغوط.",
+   "reason": "AF يصف النوع ذا القصبة عموماً، والتحذير من الدرس E098؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "سماعة الرأس تخفف صوت البوق.",
+   "reason": "AFH يذكر أن ضجيج القمرة قد يغطيه؛ أثر سماعة الرأس استنتاج يُطابق مع مدرّس طيران."
+  }
+ ]
+}

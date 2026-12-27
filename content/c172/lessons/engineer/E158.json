@@ -1,0 +1,329 @@
+{
+ "id": "E158",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 158,
+ "title_ar": "المفصلات ومساميرها",
+ "title_en": "Hinges and hinge pins",
+ "ata": [
+  "52",
+  "27",
+  "55"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تشرح ما الذي تسمح به المفصلة وما الذي تمنعه.",
+  "أن تفرّق بين المفصلات المتفرقة ومفصلة البيانو، وتعطي مثالاً من السيسنا على كل منهما.",
+  "أن تشرح لماذا تتجمد المفصلة ولماذا تنكسر أذنها.",
+  "أن تعرف كيف يُؤمَّن المسمار، ولماذا يكون رأسه إلى الأعلى.",
+  "أن تفحص مفصلة وتزيّتها بالترتيب الصحيح."
+ ],
+ "objectives_en": [
+  "Explain what a hinge allows and what it stops.",
+  "Tell separate hinges from a piano hinge, and give an example of each from the Cessna.",
+  "Explain why a hinge freezes and why its lug breaks.",
+  "Know how a pin is secured, and why its head is up.",
+  "Check and lubricate a hinge in the right order."
+ ],
+ "summary_ar": "المفصلة تسمح بحركة واحدة وتمنع الباقي، ومسمار صغير يحمل كل القوة التي تعبرها. تعرّف على شكليها في السيسنا، ولماذا تتجمد من الداخل، وكيف تفحصها.",
+ "summary_en": "A hinge allows one movement and stops the rest, and a small pin carries all the force that crosses it. Meet its two forms on the Cessna, why it freezes from the inside, and how to check it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "باب ينزل بين يديك",
+   "heading_en": "A door that drops in your hands",
+   "text": "تفتح باب المقصورة في السيسنا، فتحس أن طرفه نزل قليلاً. ترفعه بيدك فيصعد، وتتركه فينزل. الباب سليم، والقفل سليم. الذي تعب هو قطعة صغيرة على الحافة الأمامية: المفصلة (Hinge).\n\nفي الطائرة مفصلات كثيرة. المفصلة التي تعبت على الباب تزعجك. أما على سطح التحكم فالمفصلات هي ما يمسكه بالطائرة.",
+   "text_en": "You open the cabin door of the Cessna, and feel that its edge has dropped a little. You lift it by hand and it goes up; you let go and it drops. The door is sound, and the latch is sound. What has worn is a small part on the front edge: the hinge.\n\nThere are many hinges on an aircraft. A worn hinge on a door annoys you. On a control surface, the hinges are what holds the surface to the aircraft."
+  },
+  {
+   "type": "text",
+   "heading": "حركة واحدة فقط",
+   "heading_en": "One movement only",
+   "text": "عمل المفصلة أن تسمح بحركة واحدة وتمنع كل ما سواها. السطح يدور حول خط المفصلة (Hinge line)، لكنه لا ينزلق، ولا يبتعد، ولا يميل.\n\nلكل مفصلة ثلاثة أجزاء. أذن (Lug) من الجزء الثابت، وأذن من الجزء المتحرك، ومسمار (Pin) يمر في الاثنتين. وكل قوة على السطح تعبر من أذن إلى أخرى خلال المسمار، فتحاول أن تقصه من الجنب. راجع القص في الدرس E154.",
+   "text_en": "The work of a hinge is to allow one movement and stop all the others. The surface turns about the hinge line, but it does not slide, move away or tilt.\n\nEvery hinge has three parts: a lug on the fixed part, a lug on the moving part, and a pin through both. Every force on the surface crosses from one lug to the other through the pin, and tries to cut it sideways. See shear in lesson E154."
+  },
+  {
+   "type": "text",
+   "heading": "نقطة هنا ونقطة هناك، أو خط كامل",
+   "heading_en": "A point here and there, or a whole line",
+   "text": "هناك شكلان. الأول مفصلات متفرقة: لسان يدخل بين أذنين، ومسمار قصير يجمعهما. في مجسّمنا يحمل الجنيح ودفة الارتفاع ودفة الاتجاه عدد من هذه المفصلات على خط واحد.\n\nوالثاني مفصلة البيانو (Piano hinge): شريطان طويلان تتداخل آذانهما كأصابع اليدين، ومسمار واحد طويل يمر فيها كلها. تناسب الحافة الرقيقة، لأن الحمل يتوزع على طولها ولا يجتمع في نقطة. هكذا رُسم لسان الموازنة على دفة الارتفاع اليمنى.",
+   "text_en": "There are two forms. The first is separate hinges: a tongue goes between two lugs, and a short pin joins them. In our model the aileron, the elevator and the rudder each hang on several of these on one line.\n\nThe second is the piano hinge: two long strips whose lugs interlock like the fingers of two hands, with one long pin through all of them. It suits a thin edge, because the load is spread along it and does not gather at one point. This is how the trim tab on the right elevator is drawn."
+  },
+  {
+   "type": "text",
+   "heading": "العدو يسكن داخل المفصلة",
+   "heading_en": "The enemy lives inside the hinge",
+   "text": "في مفصلة البيانو كثيراً ما يكون المسمار من فولاذ والشريطان من ألمنيوم. معدنان مختلفان متلامسان، وبينهما شق ضيق يجمع الغبار والملح والماء. هذه كل شروط التآكل الغلفاني (Galvanic corrosion)، راجع الدرس E033.\n\nوالأسوأ أنه يبدأ داخل الأذن، حيث لا ترى شيئاً. يكبر التآكل فيمسك المسمار، وتتجمد المفصلة. ثم يأتي من يحرك السطح بقوة، فلا يدور المسمار، بل تنكسر الأذن.",
+   "text_en": "In a piano hinge the pin is often steel and the two strips are aluminium. Two different metals touch, and the narrow gap between them collects dust, salt and water. These are all the conditions for galvanic corrosion; see lesson E033.\n\nWorse, it starts inside the lug, where you see nothing. The corrosion grows and grips the pin, and the hinge freezes. Then someone moves the surface with force; the pin does not turn, and the lug breaks instead."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "frozen_hinge",
+   "caption": "مفصلة بيانو واحدة من الأمام ومن الطرف: كيف تعمل، وكيف تتجمد من الداخل، وما الذي يحميها.",
+   "caption_en": "One piano hinge from the front and from the end: how it works, how it freezes from the inside, and what protects it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تتداخل آذان السطحين كأصابع اليدين، ثم يدخل مسمار واحد طويل فيها كلها.",
+     "text_en": "The lugs of the two surfaces interlock like fingers, then one long pin goes through all of them."
+    },
+    {
+     "at": 0.22,
+     "show": 0.27,
+     "text": "يدور السطح المتحرك حول المسمار صعوداً ونزولاً، ولا يستطيع أي حركة أخرى.",
+     "text_en": "The moving surface turns up and down about the pin, and can make no other movement."
+    },
+    {
+     "at": 0.41,
+     "show": 0.6,
+     "text": "يدخل الماء بين الآذان ويبقى. الفولاذ يلامس الألمنيوم، فيبدأ التآكل في الداخل حيث لا تراه.",
+     "text_en": "Water gets in between the lugs and stays. Steel touches aluminium, so corrosion starts inside, where you do not see it."
+    },
+    {
+     "at": 0.63,
+     "show": 0.75,
+     "text": "المسمار متجمد. تدفع السطح بقوة، فلا يدور المسمار بل تنكسر الأذن.",
+     "text_en": "The pin is frozen. You push the surface with force; the pin does not turn, and a lug breaks."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "المفصلة نفسها حين يُعتنى بها: مزيّت يطرد الماء، وحركة متكررة توصله إلى طول المسمار.",
+     "text_en": "The same hinge when it is cared for: a lubricant drives out the water, and repeated movement takes it along the whole pin."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "مفصلات السيسنا في المجسّم",
+   "label_en": "The hinges of the Cessna in the model",
+   "parts": [
+    "door_hinge",
+    "aileron_hinge",
+    "elevator_hinge",
+    "rudder_hinge",
+    "trim_tab_hinge"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "من يمسك المسمار نفسه؟",
+   "heading_en": "And what holds the pin?",
+   "text": "المسمار الذي يدور قد يخرج من مكانه أيضاً. لذلك لكل نوع طريقة أمان.\n\nالمسمار المخروطي (Taper pin) يدخل محكماً حيث لا يُسمح بأي ارتخاء. ومسمار الشوكة (Clevis pin) أسطوانة لها رأس مسطح، وفي طرفها ثقب للمسمار الفاصل (Cotter pin). تجده في الوصلات الثانوية التي لا تتحرك باستمرار. ويُركَّب ورأسه إلى الأعلى أو إلى الأمام: إن ضاع المسمار الفاصل بقي مسمار الشوكة في مكانه.\n\nوالمسمار الفاصل يُستعمل مرة واحدة. ولا يحل محله مسمار نابضي (Spring pin).",
+   "text_en": "A pin that turns can also work out of its place. So each kind has its way of being secured.\n\nThe taper pin goes in tight, where no play at all is allowed. The clevis pin is a cylinder with a flat head, and a hole in its end for a cotter pin. You find it in secondary linkages that do not move all the time. It is fitted with its head up or forward: if the cotter pin is lost, the clevis pin stays in its place.\n\nA cotter pin is used once. And a spring pin does not replace it."
+  },
+  {
+   "type": "steps",
+   "title": "افحص المفصلة بيدك وعينك",
+   "title_en": "Check a hinge with your hand and your eye",
+   "items": [
+    "حرّك السطح برفق إلى نهايتيه. اطلب حركة ناعمة بلا خشونة ولا صوت.",
+    "ثبّته في الوسط وهزّه قليلاً. الارتخاء (Free play) يعني مسماراً أو أذناً تآكلا، وحدّه في دليل الصيانة.",
+    "انظر إلى كل مسمار: موجود، ولم يخرج، ووسيلة أمانه في مكانها.",
+    "ابحث عن شق في الأذن، وعن برشامة مرتخية أو مقصوصة، وعن مسحوق أبيض أو رمادي أو أثر صدأ يخرج من بين الآذان.",
+    "نظّف ثم زيّت بالمزيّت الذي يسميه الدليل، وحرّك السطح عدة مرات حتى يصل إلى طول المسمار كله."
+   ],
+   "items_en": [
+    "Move the surface gently to both ends of its travel. Look for a smooth movement with no roughness and no noise.",
+    "Hold it in the middle and rock it a little. Free play means a worn pin or lug, and its limit is in the maintenance manual.",
+    "Look at every pin: it is there, it has not moved out, and its safety device is in place.",
+    "Look for a crack in a lug, for a loose or sheared rivet, and for white or grey powder or a trace of rust coming out between the lugs.",
+    "Clean, then lubricate with the lubricant that the manual names, and move the surface several times so that it reaches the whole length of the pin."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المفصلة المتجمدة لا تُجبَر",
+   "title_en": "Do not force a frozen hinge",
+   "text": "إن قاوم السطح يدك فتوقف وأبلغ. القوة لا تفك التآكل، بل تكسر الأذن. والأذن المكسورة قد لا تُرى إلا في الجو.",
+   "text_en": "If the surface resists your hand, stop and report it. Force does not free corrosion; it breaks the lug. And a broken lug may not show itself until you are in the air."
+  },
+  {
+   "type": "check",
+   "q_ar": "ثلاث مفصلات جديدة، كل واحدة تدور بنعومة وحدها. ركّبت السطح عليها كلها فصار ثقيلاً. أين تبحث؟",
+   "q_en": "Three new hinges each turn smoothly alone. You mount the surface on all of them and it becomes stiff. Where do you look?",
+   "a_ar": "في الخط لا في المفصلات. ثلاثة مسامير يجب أن تقع على مستقيم واحد. إن انحرف أحدها انحشر السطح في كل حركة. لا تعالجه بزيت أكثر، بل تأكد من المحاذاة والحشوات كما في دليل الصيانة.",
+   "a_en": "At the line, not at the hinges. The three pins must lie on one straight line. If one is off it, the surface binds at every movement. Do not treat it with more oil; check the alignment and the shims as in the maintenance manual."
+  },
+  {
+   "type": "text",
+   "heading": "بعد ليلة عاصفة",
+   "heading_en": "After a stormy night",
+   "text": "الريح القوية على طائرة واقفة تضرب أسطح التحكم بمصداتها مرة بعد مرة. لذلك يطلب دليل السيسنا عناية خاصة بالمصدات والمفصلات وحواملها إذا وقفت الطائرة في ريح شديدة. وقفل التحكم يمنع هذا الضرب من أصله، راجع الدرس E024.",
+   "text_en": "A strong wind on a parked aircraft beats the control surfaces against their stops again and again. So the manual of the Cessna asks for special attention to the stops, the hinges and their brackets if the aircraft has stood in a high wind. A control lock prevents this beating in the first place; see lesson E024."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الصرير يحتاج زيتاً وانتهى.» الصرير خبر. نظّف وانظر أولاً، فقد يغطي الزيت شقاً.\n\n«زيّتها ولم أحركها.» المزيّت بقي عند الحافة، والماء بقي في الداخل.\n\n«قليل من الارتخاء لا يضر.» الارتخاء على سطح تحكم باب من أبواب الرفرفة (Flutter)، راجع الدرس E048.\n\n«مسمار من العلبة يشبه القديم.» القطر والمادة يحددهما كتالوج القطع، لا الشبه.",
+   "text_en": "\"A squeak needs oil, and that is all.\" A squeak is news. Clean and look first, because oil may cover a crack.\n\n\"I lubricated it but did not move it.\" The lubricant stayed at the edge, and the water stayed inside.\n\n\"A little play does no harm.\" Play on a control surface is one of the ways into flutter; see lesson E048.\n\n\"A pin from the box looks like the old one.\" The diameter and the material are set by the parts catalog, not by likeness."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المفصلة تسمح بدوران واحد، والمسمار يحمل كل ما يعبرها. مفصلات متفرقة على خط مستقيم، أو مفصلة بيانو على طول الحافة. عدوها ماء محبوس بين فولاذ وألمنيوم. نظّف، زيّت، حرّك، وانظر إلى المسمار وأمانه، ولا تجبر ما لا يدور.",
+   "text_en": "A hinge allows one rotation, and the pin carries everything that crosses it. Separate hinges on a straight line, or a piano hinge along the edge. Its enemy is water held between steel and aluminium. Clean, lubricate, move, look at the pin and its safety, and do not force what does not turn."
+  }
+ ],
+ "key_terms": [
+  "hinge_line",
+  "piano_hinge",
+  "hinge_lug",
+  "clevis_pin",
+  "cotter_pin",
+  "free_play",
+  "flutter",
+  "galvanic_corrosion"
+ ],
+ "facts_used": [],
+ "parts": [
+  "door_hinge",
+  "aileron_hinge",
+  "elevator_hinge",
+  "rudder_hinge",
+  "trim_tab_hinge",
+  "aileron",
+  "elevator",
+  "rudder",
+  "elevator_trim_tab",
+  "cabin_door"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تسمح به المفصلة السليمة على سطح التحكم؟",
+   "q_en": "What does a sound hinge on a control surface allow?",
+   "choices_ar": [
+    "انزلاق على طول الخط",
+    "دوران حول خط المفصلة فقط",
+    "ميل قليل إلى الجنب",
+    "ابتعاد السطح تحت الحمل"
+   ],
+   "choices_en": [
+    "Sliding along the line",
+    "Rotation about the hinge line only",
+    "A little sideways tilt",
+    "The surface moving away under load"
+   ],
+   "answer": 1,
+   "explain_ar": "حركة واحدة، وكل ما عداها ارتخاء.",
+   "explain_en": "One movement, and anything else is play."
+  },
+  {
+   "q_ar": "لماذا مفصلة البيانو مكان معروف للتآكل؟",
+   "q_en": "Why is a piano hinge a well-known place for corrosion?",
+   "choices_ar": [
+    "لأنها قرب المحرك دائماً",
+    "لأن مسمارها من بلاستيك",
+    "لأنها لا تُطلى أبداً",
+    "لأن فولاذ المسمار يلامس ألمنيوم الشريط، والشق يحبس الرطوبة"
+   ],
+   "choices_en": [
+    "Because it is always near the engine",
+    "Because its pin is plastic",
+    "Because it is never painted",
+    "Because the steel of the pin touches the aluminium of the strip, and the gap holds moisture"
+   ],
+   "answer": 3,
+   "explain_ar": "معدنان مختلفان ورطوبة: هذا يكفي للتآكل الغلفاني.",
+   "explain_en": "Two different metals and moisture: that is enough for galvanic corrosion."
+  },
+  {
+   "q_ar": "لماذا يُركَّب مسمار الشوكة ورأسه إلى الأعلى؟",
+   "q_en": "Why is a clevis pin fitted with its head up?",
+   "choices_ar": [
+    "ليبقى في مكانه إن ضاع المسمار الفاصل",
+    "ليسهل طلاؤه",
+    "ليقل وزنه",
+    "ليدور أسرع"
+   ],
+   "choices_en": [
+    "So that it stays in place if the cotter pin is lost",
+    "So that it is easier to paint",
+    "So that it weighs less",
+    "So that it turns faster"
+   ],
+   "answer": 0,
+   "explain_ar": "الرأس يعلّقه، فلا يسقط بوزنه.",
+   "explain_en": "The head holds it up, so it does not fall by its own weight."
+  },
+  {
+   "q_ar": "زيّت مفصلة. ما الذي يكمل العمل؟",
+   "q_en": "You have lubricated a hinge. What completes the work?",
+   "choices_ar": [
+    "تترك المزيّت يجف",
+    "تغسلها بالماء",
+    "تحرك السطح عدة مرات ثم تمسح الزائد",
+    "تشد المسمار بمفتاح"
+   ],
+   "choices_en": [
+    "You let the lubricant dry",
+    "You wash it with water",
+    "You move the surface several times and then wipe off the excess",
+    "You tighten the pin with a wrench"
+   ],
+   "answer": 2,
+   "explain_ar": "الحركة تدخل المزيّت بين المسمار والآذان على الطول كله.",
+   "explain_en": "Movement takes the lubricant in between the pin and the lugs along the whole length."
+  },
+  {
+   "q_ar": "سطح تحكم يقاوم يدك بشدة في منتصف حركته. ماذا تفعل؟",
+   "q_en": "A control surface strongly resists your hand in the middle of its travel. What do you do?",
+   "choices_ar": [
+    "تدفعه حتى يتحرر",
+    "تتوقف وتبحث عن السبب وتبلّغ",
+    "تطير وتراقبه",
+    "ترخي الكابل"
+   ],
+   "choices_en": [
+    "You push it until it comes free",
+    "You stop, look for the cause and report it",
+    "You fly and watch it",
+    "You slacken the cable"
+   ],
+   "answer": 1,
+   "explain_ar": "قد تكون المفصلة متجمدة، والقوة تكسر الأذن.",
+   "explain_en": "The hinge may be frozen, and force breaks the lug."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-75 (pins); Chapter 8, pp. 8-13 to 8-14, Figures 8-21 and 8-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-101 to 7-104, p. 7-17; Chapter 6, par. 6-69, p. 6-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-24 to 1-25, Figures 1-50 and 1-52"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25 (stops, hinges and brackets after high wind)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-5 to 7-6 (hinged surfaces, trim tab)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصلات الجنيح والدفتين متفرقة، ومفصلة لسان الموازنة مفصلة بيانو، كما في المجسّم.",
+   "reason": "النوع والعدد على 172S بلا مصدر عام مفتوح. يُطابَق مع دليل الصيانة أو كتالوج القطع."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

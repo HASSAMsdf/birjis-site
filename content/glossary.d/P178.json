@@ -1,0 +1,4 @@
+[
+ {"id": "pseudorange", "en": "Pseudorange", "ar": "المسافة الزائفة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ البعد عن القمر محسوباً من زمن الإشارة، وفيه خطأ ساعة الجهاز"},
+ {"id": "ionosphere", "en": "Ionosphere", "ar": "الغلاف المتأين", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

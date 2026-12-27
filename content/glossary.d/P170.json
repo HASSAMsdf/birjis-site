@@ -1,0 +1,23 @@
+[
+ {
+  "id": "agonic_line",
+  "en": "Agonic line",
+  "ar": "خط انعدام الاختلاف المغناطيسي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 16-6"
+ },
+ {
+  "id": "compass_swing",
+  "en": "Compass swing (swinging the compass)",
+  "ar": "تدوير البوصلة لمعايرتها",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 8-24 و16-8"
+ },
+ {
+  "id": "compass_deviation_card",
+  "en": "Compass deviation (correction) card",
+  "ar": "بطاقة انحراف البوصلة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ PHAK ص 16-8"
+ }
+]

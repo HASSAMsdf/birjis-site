@@ -1,0 +1,18 @@
+[
+ {
+  "id": "quarantine",
+  "en": "Quarantine",
+  "ar": "العزل",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حفظ قطعة مشكوك فيها في مكان مقفل وعليها بطاقة حتى يُعرف أمرها"
+ },
+ {
+  "id": "counterfeit_part",
+  "en": "Counterfeit part",
+  "ar": "القطعة المزيفة",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ صُنعت لتبدو كالأصلية، ومتانتها ومصدرها غير مثبتين"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {"id": "ndb", "en": "Nondirectional radio beacon (NDB)", "ar": "المنارة اللاسلكية غير الاتجاهية", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تبث بالتساوي في كل الجهات"},
+ {"id": "adf", "en": "Automatic direction finder (ADF)", "ar": "جهاز تحديد الاتجاه الآلي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "relative_bearing", "en": "Relative bearing (RB)", "ar": "السمت النسبي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ زاوية من مقدمة الطائرة مع عقارب الساعة حتى المحطة"},
+ {"id": "magnetic_bearing", "en": "Magnetic bearing (MB)", "ar": "السمت المغناطيسي", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ اتجاه خط من نقطة إلى أخرى مقيساً من الشمال المغناطيسي"},
+ {"id": "homing", "en": "Homing (radio navigation)", "ar": "التوجّه خلف الإبرة", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إبقاء المحطة أمام المقدمة دون تصحيح للريح"}
+]

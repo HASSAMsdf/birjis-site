@@ -1,0 +1,327 @@
+{
+ "id": "P183",
+ "track": "pilot",
+ "section": 1,
+ "module": "P19",
+ "order": 183,
+ "title_ar": "فقدان الاتجاه والأذن الداخلية",
+ "title_en": "Spatial disorientation and the inner ear",
+ "acs": [
+  "I.H"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمي الأنظمة الثلاثة التي يعرف بها الجسم وضعه، وأيها يغلب حين ترى الأفق.",
+  "أن يشرح كيف تشعر القنوات الهلالية ببداية الدوران، ولماذا تصمت في الانعطاف الطويل.",
+  "أن يشرح لماذا يشعر الطيار بانعطاف معاكس حين تستوي الطائرة.",
+  "أن يفرق بين خدع القنوات الهلالية وخدع أعضاء حصى الأذن.",
+  "أن يرتب قمرته وعاداته بحيث يقل خطر التوهان، وأن يصدق الأجهزة."
+ ],
+ "objectives_en": [
+  "Name the three systems by which the body knows its position, and which one prevails when you can see the horizon.",
+  "Explain how the semicircular canals sense the start of a rotation, and why they fall silent in a prolonged turn.",
+  "Explain why the pilot feels a turn the other way when the airplane levels out.",
+  "Tell the illusions of the semicircular canals from those of the otolith organs.",
+  "Arrange the cockpit and flying habits so that the risk of disorientation is smaller, and trust the instruments."
+ ],
+ "summary_ar": "أذنك الداخلية تشعر بالتغيير، لا بالوضع. لذلك تصمت في انعطاف طويل، ثم تكذب حين تستوي. هنا ترى السائل والشعيرات وهي تصنع الخدعة خطوة خطوة، وتفهم لماذا لا تكفي الخبرة وحدها، ولماذا تنظر إلى الأجهزة وتصدقها.",
+ "summary_en": "Your inner ear senses change, not position. So it falls silent in a long turn, and then it lies when you level out. Here you see the fluid and the hairs make the illusion step by step, and you understand why experience alone is not enough, and why you look at the instruments and trust them.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "دخلت سحابة أو غباراً، واختفى الأفق. بعد دقيقة أنت متأكد أن الجناحين مستويان، ومؤشر الموقف يقول إنك مائل. أحدكما مخطئ، وهو أنت.\n\nفقدان الاتجاه اسمه في دروسنا التوهان المكاني (Spatial disorientation): ألا تعرف وضع طائرتك واتجاه حركتها في الفضاء. الدرس P092 علمك كيف تستعيد الطائرة من وضع غير طبيعي. وهنا نسأل سؤالاً أسبق: كيف يصنع الجسم هذا الخطأ أصلاً؟",
+   "text_en": "You entered a cloud or dust, and the horizon disappeared. A minute later you are sure the wings are level, and the attitude indicator says you are banked. One of you is wrong, and it is you.\n\nSpatial disorientation is not knowing your airplane's position and the direction of its motion in space. Lesson P092 taught you how to recover the airplane from an unusual attitude. Here we ask an earlier question: how does the body make this mistake in the first place?"
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أنظمة تتكلم معاً",
+   "heading_en": "Three systems speaking together",
+   "text": "يعرف جسمك وضعه من ثلاثة أنظمة. البصر: ما تراه العين. وجهاز التوازن (Vestibular system) في الأذن الداخلية: يشعر بالدوران والتسارع. والإحساس الجسدي (Somatosensory system): أعصاب الجلد والعضلات والمفاصل، وهو ما يقصده الطيار حين يقول إنه يطير «بإحساس المقعد».\n\nعلى الأرض تتفق الثلاثة. وفي الجو، حين ترى الأفق الطبيعي (Natural horizon)، يغلب البصر ويصحح أخطاء الآخرين. فإذا اختفى الأفق بقي الاثنان الآخران بلا رقيب، وكلاهما صنع للمشي لا للطيران. والإحساس الجسدي لا يستطيع أن يفرق بين الجاذبية وقوة المناورة: في انعطاف متناسق تشعر أن وزنك إلى أسفل المقعد كما في الطيران المستوي.",
+   "text_en": "Your body knows its position from three systems. Sight: what the eye sees. The vestibular system in the inner ear: it senses rotation and acceleration. And the somatosensory system: the nerves of the skin, muscles and joints, which is what a pilot means when he says he flies \"by the seat of the pants\".\n\nOn the ground the three agree. In the air, when you can see the natural horizon, sight prevails and corrects the mistakes of the other two. When the horizon disappears, those two are left without a supervisor, and both were made for walking, not for flying. The somatosensory system cannot tell gravity from the force of a maneuver: in a coordinated turn you feel your weight straight down into the seat, just as in level flight."
+  },
+  {
+   "type": "text",
+   "heading": "القنوات الهلالية: تشعر بالتغيير فقط",
+   "heading_en": "The semicircular canals: they sense only change",
+   "text": "في كل أذن داخلية ثلاث حلقات صغيرة متعامدة تقريباً، اسمها القنوات الهلالية (Semicircular canals). واحدة للميلان، وواحدة لرفع المقدمة وخفضها، وواحدة للدوران يميناً ويساراً. كل حلقة مملوءة بسائل، وفيها شعيرات دقيقة.\n\nحين تبدأ الدوران تتحرك الحلقة مع رأسك، ويتأخر السائل عن اللحاق بها. فتنحني الشعيرات، ويفهم الدماغ: نحن ندور. هذا صحيح.\n\nلكن إذا استمر الانعطاف بمعدل ثابت، لحق السائل بالجدار في نحو {{fact:aeromed.canal_catchup}}. فتقف الشعيرات مستقيمة، ويفهم الدماغ: توقفنا. والطائرة ما زالت تنعطف. ثم حين تسوي الجناحين يقف الجدار ويواصل السائل حركته، فتنحني الشعيرات إلى الجهة الأخرى. فتشعر أنك دخلت انعطافاً معاكساً، وأنت مستوٍ تماماً.",
+   "text_en": "In each inner ear there are three small rings, roughly at right angles to one another, called the semicircular canals. One is for roll, one for raising and lowering the nose, and one for turning right and left. Each ring is filled with fluid and has fine hairs in it.\n\nWhen you begin to rotate, the ring moves with your head, and the fluid lags behind it. The hairs bend, and the brain understands: we are turning. That is correct.\n\nBut if the turn goes on at a constant rate, the fluid catches up with the wall in about {{fact:aeromed.canal_catchup}}. The hairs stand straight, and the brain understands: we have stopped. The airplane is still turning. Then, when you level the wings, the wall stops and the fluid keeps moving, so the hairs bend the other way. You feel that you have entered a turn in the opposite direction, while you are perfectly level."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ear_canal",
+   "caption": "قناة هلالية واحدة من فوق الرأس في انعطاف طويل إلى اليمين. قارن المؤشر بإحساسك.",
+   "caption_en": "One semicircular canal from above the head in a long turn to the right. Compare the indicator with your feeling.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "طيران مستوٍ: الجدار والسائل ساكنان، والشعيرات مستقيمة. إحساسك صحيح.",
+     "text_en": "Level flight: the wall and the fluid are still, and the hairs stand straight. Your feeling is right."
+    },
+    {
+     "at": 0.155,
+     "show": 0.24,
+     "text": "يبدأ الانعطاف: الجدار يدور مع رأسك والسائل يتأخر، فتنحني الشعيرات. تشعر بالانعطاف، وهذا صحيح.",
+     "text_en": "The turn begins: the wall turns with your head and the fluid lags, so the hairs bend. You feel the turn, and that is right."
+    },
+    {
+     "at": 0.26,
+     "show": 0.56,
+     "text": "الانعطاف ثابت: لحق السائل بالجدار، فاستقامت الشعيرات. تشعر أنك مستوٍ، والمؤشر يقول إنك مائل.",
+     "text_en": "The turn is steady: the fluid has caught up with the wall, and the hairs are straight. You feel level, and the indicator says you are banked."
+    },
+    {
+     "at": 0.6,
+     "show": 0.69,
+     "text": "استوت الطائرة: وقف الجدار وواصل السائل، فانحنت الشعيرات إلى الجهة الأخرى. تشعر بانعطاف إلى اليسار لا وجود له.",
+     "text_en": "The airplane levels out: the wall has stopped and the fluid runs on, so the hairs bend the other way. You feel a turn to the left that does not exist."
+    },
+    {
+     "at": 0.74,
+     "show": 1,
+     "text": "بعد وقت يهدأ السائل ويزول الإحساس. المؤشر وحده كان صحيحاً من البداية إلى النهاية.",
+     "text_en": "After a while the fluid settles and the feeling goes. Only the indicator was right from beginning to end."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث خدع من سائل واحد",
+   "heading_en": "Three illusions from one fluid",
+   "text": "كل واحدة منها خدعة الأذن الداخلية (Vestibular illusion)، أي إحساس بحركة لا تحدث أو غياب إحساس بحركة تحدث.\n\nخدعة الميلان (The leans): ميلان بدأ ببطء شديد فلم تشعر به القنوات. ثم سويت الجناحين بسرعة، فشعرت بميلان معاكس. قد تجد نفسك مائلاً بجسمك في المقعد والطائرة مستوية.\n\nالحلزون القاتل (Graveyard spiral): في الانعطاف الطويل لا تشعر بالانعطاف، لكنك ترى الارتفاع ينقص. فتظنه نزولاً مستقيماً وتسحب المقود، فيضيق الحلزون ويزيد فقد الارتفاع.\n\nخدعة كوريوليس (Coriolis illusion): أنت في انعطاف طويل، والسائل يدور مع الحلقة، ثم أدرت رأسك فجأة لتلتقط قلماً. عندها يتحرك السائل في حلقة أخرى، وتشعر بدوران حول محور آخر، والطائرة لا تدور حوله. وهي من أعنف الخدع.",
+   "text_en": "Each of them is a vestibular illusion, that is, feeling a motion that is not happening, or not feeling one that is.\n\nThe leans: a bank that began so slowly that the canals did not sense it. Then you leveled the wings quickly and felt a bank the other way. You may find your body leaning in the seat while the airplane is level.\n\nThe graveyard spiral: in a prolonged turn you do not feel the turn, but you see the altitude falling. You take it for a straight descent and pull the yoke back, so the spiral tightens and you lose altitude faster.\n\nThe Coriolis illusion: you are in a prolonged turn, the fluid is moving with the ring, and you suddenly turn your head to pick up a pencil. The fluid moves in another ring, and you feel a rotation about another axis, one the airplane is not turning about. It is one of the strongest illusions."
+  },
+  {
+   "type": "text",
+   "heading": "أعضاء حصى الأذن: التسارع يشبه الميل",
+   "heading_en": "The otolith organs: acceleration feels like tilt",
+   "text": "بجانب القنوات أعضاء حصى الأذن (Otolith organs): غشاء عليه بلورات دقيقة ثقيلة. إذا أملت رأسك إلى الخلف انزلق الغشاء، فعرف الدماغ أنك مائل. لكن التسارع إلى الأمام يزلقه بالطريقة نفسها.\n\nلذلك تأتي خدعة التسارع (Somatogravic illusion): في الإقلاع ليلاً فوق أرض مظلمة تشعر أن المقدمة أعلى مما هي، فتدفعها إلى الأسفل قرب الأرض. وإذا أغلقت الخانق بسرعة شعرت بالعكس. وقد يصنع تيار صاعد مفاجئ، أو استواء مفاجئ بعد صعود، إحساساً كاذباً يدفعك أيضاً إلى خفض المقدمة.",
+   "text_en": "Beside the canals are the otolith organs: a membrane with tiny heavy crystals on it. If you tilt your head back, the membrane slides, and the brain knows you are tilted. But acceleration forward slides it in the same way.\n\nThis gives the somatogravic illusion: on a night takeoff over dark ground you feel the nose is higher than it is, so you push it down close to the ground. If you close the throttle quickly, you feel the opposite. A sudden updraft, or a sudden level-off after a climb, can also create a false sensation that makes you push the nose down."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الإحساس لا يُصلَح، بل يُهمَل",
+   "title_en": "The feeling is not repaired, it is ignored",
+   "text": "هذه الخدع طبيعية، وتحدث للطيار المتمرس أيضاً. التدريب يقللها ويعلمك أن تهملها، أما المعرفة وحدها فلا تمنعها. ابدأ بمؤشر الموقف، ثم استعمل المسح المتقاطع للأجهزة (Instrument cross-check) لتتأكد أنها تتفق، وقد الطائرة بها ولو كان جسمك يعترض. وإن لم تكن مؤهلاً للطيران بالأجهزة فلا تكمل نحو رؤية سيئة.",
+   "text_en": "These illusions are normal, and they happen to experienced pilots too. Training makes them fewer and teaches you to ignore them, but knowledge alone does not prevent them. Start with the attitude indicator, then use the instrument cross-check to make sure the instruments agree, and fly by them even if your body objects. And if you are not qualified to fly on instruments, do not continue toward poor visibility."
+  },
+  {
+   "type": "steps",
+   "title": "في سيسنا 172S: قلل فرص الخدعة",
+   "title_en": "In the Cessna 172S: give the illusion fewer chances",
+   "items": [
+    "قبل الرحلة: اقرأ الطقس، وضع لنفسك حداً للرؤية، ولا تطر ليلاً فوق أرض مظلمة دون تدريب.",
+    "رتب القمرة: الخريطة والقلم والمصباح في متناول يدك، حتى لا تنحني وتدير رأسك.",
+    "إن سقط شيء فاتركه. وإن اضطررت فحرك رأسك ببطء، والطائرة مستوية.",
+    "انظر إلى مؤشر الموقف في الشاشة الرئيسية، ثم أكده من الجهاز الاحتياطي ومن شريطي السرعة والارتفاع.",
+    "في الإقلاع ليلاً: راقب مؤشر الموقف ومعدل الصعود، ولا تخفض المقدمة لأن جسمك قال إنها عالية.",
+    "إن اختلط عليك الوضع فلا تجرب ولا تخمن: سوِّ الجناحين بالأجهزة، وتكلم مع المراقبة الجوية."
+   ],
+   "items_en": [
+    "Before the flight: read the weather, set yourself a visibility limit, and do not fly at night over dark ground without training.",
+    "Arrange the cockpit: chart, pencil and flashlight within reach, so you do not bend down and turn your head.",
+    "If something falls, leave it. If you must get it, move your head slowly, with the airplane level.",
+    "Look at the attitude indicator on the primary display, then confirm it with the standby instrument and with the airspeed and altitude tapes.",
+    "On a night takeoff: watch the attitude indicator and the rate of climb, and do not lower the nose because your body said it is high.",
+    "If you are disoriented, do not experiment and do not guess: level the wings by the instruments, and talk to air traffic control."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: الموقف والوضع الأفقي والجهاز الاحتياطي",
+   "label_en": "On the panel: attitude, horizontal situation, and the standby instrument",
+   "panel": "nxi",
+   "hotspots": [
+    "attitude",
+    "hsi",
+    "standby_gi275"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: الشاشة الرئيسية والمؤشر الاحتياطي",
+   "label_en": "Show on the model: the primary display and the standby indicator",
+   "parts": [
+    "pfd_screen",
+    "standby_indicator"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "طلب منك المدرب أن تغمض عينيك، ثم دخل ببطء شديد انعطافاً لطيفاً بميلان صغير، وثبته. بعد دقيقة سألك: ماذا نفعل؟ ماذا ستقول غالباً، ولماذا؟",
+   "q_en": "Your instructor asked you to close your eyes, then very slowly entered a gentle turn with a small bank, and held it. After a minute he asked: what are we doing? What will you probably say, and why?",
+   "a_ar": "ستقول غالباً إنكما مستويان. البداية كانت أبطأ من أن تشعر بها القنوات، ثم لحق السائل بالجدار فصمتت الشعيرات. افتح عينيك وانظر إلى مؤشر الموقف. هذه تجربة تُعمل مع مدرب وعلى ارتفاع آمن فقط.",
+   "a_en": "You will probably say that you are level. The beginning was too slow for the canals to sense, and then the fluid caught up with the wall and the hairs fell silent. Open your eyes and look at the attitude indicator. This is an experiment to do only with an instructor and at a safe altitude."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تقول «سأشعر إن مالت الطائرة». القنوات تشعر بالبداية والنهاية فقط، وقد تفوتها بداية بطيئة. وأن تصحح ميلاناً تحس به ولا يظهر على مؤشر الموقف. وأن تسحب المقود لأن الارتفاع ينقص، قبل أن تتأكد أن الجناحين مستويان. وأن تظن أن الخدع لا تصيب إلا المبتدئ. والتعب والمرض والكحول ونقص الأكسجين الخفيف تزيدها.",
+   "text_en": "Saying \"I will feel it if the airplane banks\": the canals sense only the beginning and the end, and they may miss a slow beginning. Correcting a bank that you feel but that does not appear on the attitude indicator. Pulling the yoke because the altitude is falling, before making sure the wings are level. Thinking that illusions strike only beginners. Fatigue, illness, alcohol and mild hypoxia make them more likely."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "القنوات الهلالية تشعر ببداية الدوران ونهايته، ولا تشعر بانعطاف ثابت. وأعضاء حصى الأذن تخلط بين التسارع والميل. فإذا غاب الأفق صار إحساسك شاهداً لا يعتمد عليه. انظر، وتأكد من جهاز آخر، وصدق الأجهزة، وحرك رأسك ببطء.",
+   "text_en": "The semicircular canals sense the beginning and the end of a rotation, and do not sense a steady turn. The otolith organs confuse acceleration with tilt. So when the horizon is gone, your feeling becomes an unreliable witness. Look, confirm with another instrument, trust the instruments, and move your head slowly."
+  }
+ ],
+ "key_terms": [
+  "spatial_disorientation",
+  "vestibular_illusion",
+  "semicircular_canals",
+  "otolith_organs",
+  "the_leans",
+  "graveyard_spiral",
+  "coriolis_illusion",
+  "somatogravic_illusion",
+  "attitude_indicator",
+  "instrument_cross_check",
+  "natural_horizon"
+ ],
+ "facts_used": [
+  "aeromed.canal_catchup"
+ ],
+ "parts": [
+  "pfd_screen",
+  "standby_indicator"
+ ],
+ "cockpit": [
+  "attitude",
+  "hsi",
+  "standby_gi275"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تشعر به القنوات الهلالية فعلاً؟",
+   "q_en": "What do the semicircular canals really sense?",
+   "choices_ar": [
+    "زاوية الميلان في كل لحظة",
+    "الارتفاع",
+    "تغير الدوران: بدايته ونهايته",
+    "السرعة الجوية"
+   ],
+   "choices_en": [
+    "The bank angle at every moment",
+    "The altitude",
+    "A change of rotation: its beginning and its end",
+    "The airspeed"
+   ],
+   "answer": 2,
+   "explain_ar": "الشعيرات تنحني فقط ما دام السائل والجدار مختلفي السرعة. وفي انعطاف ثابت يتساويان.",
+   "explain_en": "The hairs bend only while the fluid and the wall move at different speeds. In a steady turn they become equal."
+  },
+  {
+   "q_ar": "بعد انعطاف طويل إلى اليمين سويت الجناحين. بماذا قد تشعر؟",
+   "q_en": "After a long turn to the right you level the wings. What may you feel?",
+   "choices_ar": [
+    "بانعطاف إلى اليسار",
+    "بلا شيء أبداً",
+    "بأن الانعطاف إلى اليمين مستمر",
+    "بأن الطائرة تصعد"
+   ],
+   "choices_en": [
+    "A turn to the left",
+    "Nothing at all",
+    "That the turn to the right continues",
+    "That the airplane is climbing"
+   ],
+   "answer": 0,
+   "explain_ar": "الجدار وقف والسائل واصل حركته، فانحنت الشعيرات إلى الجهة المعاكسة.",
+   "explain_en": "The wall stopped and the fluid kept moving, so the hairs bent the opposite way."
+  },
+  {
+   "q_ar": "الارتفاع ينقص وأنت بلا أفق ولا تشعر بميلان. ما أول ما تفعله؟",
+   "q_en": "The altitude is falling, you have no horizon and you feel no bank. What do you do first?",
+   "choices_ar": [
+    "تسحب المقود بقوة",
+    "تغمض عينيك لتشعر أفضل",
+    "تدير رأسك باحثاً عن الأفق",
+    "تنظر إلى مؤشر الموقف وتسوي الجناحين إن كنت مائلاً"
+   ],
+   "choices_en": [
+    "Pull the yoke hard",
+    "Close your eyes to feel better",
+    "Turn your head to search for the horizon",
+    "Look at the attitude indicator, and level the wings if you are banked"
+   ],
+   "answer": 3,
+   "explain_ar": "قد تكون في الحلزون القاتل. السحب والطائرة مائلة يضيقه. الجناحان أولاً (الدرس P092).",
+   "explain_en": "You may be in a graveyard spiral. Pulling while banked tightens it. Wings first (Lesson P092)."
+  },
+  {
+   "q_ar": "لماذا تترك القلم الساقط في انعطاف طويل بلا رؤية؟",
+   "q_en": "Why do you leave a dropped pencil alone in a prolonged turn without visibility?",
+   "choices_ar": [
+    "لأنه رخيص",
+    "لأن حركة الرأس المفاجئة قد تصنع إحساساً عنيفاً بدوران كاذب",
+    "لأن الانحناء يغير مركز الثقل كثيراً",
+    "لأن الضوء يضعف"
+   ],
+   "choices_en": [
+    "Because it is cheap",
+    "Because a sudden head movement can create a violent false sense of rotation",
+    "Because bending down moves the center of gravity a lot",
+    "Because the light gets weak"
+   ],
+   "answer": 1,
+   "explain_ar": "هذه خدعة كوريوليس. رتب ما تحتاجه في متناول يدك قبل الإقلاع.",
+   "explain_en": "This is the Coriolis illusion. Put what you need within reach before takeoff."
+  },
+  {
+   "q_ar": "في إقلاع ليلي فوق أرض مظلمة شعرت أن المقدمة عالية جداً، ومؤشر الموقف في وضع الصعود المعتاد. ماذا تفعل؟",
+   "q_en": "On a night takeoff over dark ground you feel the nose is far too high, and the attitude indicator shows the normal climb attitude. What do you do?",
+   "choices_ar": [
+    "تدفع المقدمة إلى الأسفل",
+    "تغلق الخانق",
+    "تصدق المؤشر وتثبت وضع الصعود",
+    "تنتظر حتى يزول الإحساس ثم تنظر إلى الأجهزة"
+   ],
+   "choices_en": [
+    "Push the nose down",
+    "Close the throttle",
+    "Trust the indicator and hold the climb attitude",
+    "Wait for the feeling to pass, then look at the instruments"
+   ],
+   "answer": 2,
+   "explain_ar": "التسارع إلى الأمام يعطي إحساساً بالميل إلى الخلف. خفض المقدمة قرب الأرض هو الخطر الحقيقي.",
+   "explain_en": "Acceleration forward feels like tilting back. Lowering the nose near the ground is the real danger."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Spatial Disorientation and Illusions; Vestibular Illusions, pp. 17-6 to 17-8 (Figures 17-3 to 17-5); Coping with Spatial Disorientation, pp. 17-9 to 17-10"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 3, Ears and Vestibular Illusions, pp. 3-4 to 3-6 (Figures 3-3 to 3-6); Demonstration of Spatial Disorientation, pp. 3-7 to 3-8; Coping, pp. 3-8 to 3-9"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-5 Illusions in Flight, pp. 8-1-6 to 8-1-7"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قد يحتاج السائل في القناة الهلالية إلى نحو {{fact:aeromed.canal_catchup}} ليلحق بالجدار في انعطاف ثابت.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,4 @@
+[
+ {"id":"v_speeds","en":"V-speeds","ar":"السرعات المرجعية","status":"needs_review","note":"اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ أسماء قصيرة تبدأ بحرف V لسرعات محددة المعنى، مثل VY وVFE وVNE"},
+ {"id":"max_structural_cruising_speed","en":"Maximum structural cruising speed (VNO)","ar":"السرعة الهيكلية القصوى للتطواف","status":"needs_review","note":"اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا يُطار فوقها إلا في هواء أملس وبحذر؛ نهاية القوس الأخضر"}
+]

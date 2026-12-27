@@ -1,0 +1,358 @@
+{
+  "id": "P210",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 210,
+  "title_ar": "انهيار التحكم المتقاطع",
+  "title_en": "The cross-control stall",
+  "acs": [
+    "IV.N",
+    "VII.B",
+    "VII.C",
+    "VII.D"
+  ],
+  "level": "advanced",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح معنى الأوامر المتقاطعة ومتى تصير انهياراً.",
+    "أن يتتبع السلسلة التي تقود الطيار إليها في الانعطاف الأخير، حلقة حلقة.",
+    "أن يعلل لماذا يبلغ الجناح الداخلي زاوية الهجوم الحرجة أولاً.",
+    "أن يرتب خطوات الخروج، وأن يختار إعادة المحاولة قبل أن يحتاجها."
+  ],
+  "objectives_en": [
+    "Explain what crossed controls mean and when they become a stall.",
+    "Follow, link by link, the chain that leads a pilot to them in the last turn.",
+    "Give the reason why the inside wing reaches the critical angle of attack first.",
+    "Put the recovery steps in order, and choose a go-around before the recovery is needed."
+  ],
+  "summary_ar": "كيف تقود تصحيحات صغيرة ومنطقية إلى انهيار متقاطع الأوامر في الانعطاف الأخير، ولماذا ينهار الجناح الداخلي أولاً، وما ترتيب الخروج، وأي حلقة تكسرها قبل أن تبدأ السلسلة.",
+  "summary_en": "How small, reasonable corrections lead to a cross-controlled stall in the last turn, why the inside wing stalls first, the order of the way out, and which link to break before the chain starts.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "في الدرس P017 رأيت كيف ينتهي الانعطاف الأخير بدوران لولبي (Spin). يبقى سؤال محير: كيف يضع طيار عاقل يديه وقدميه في هذه الوضعية الغريبة؟ لا يفعلها مرة واحدة. يضغط ضغطة صغيرة، فتغيّر الطائرة وضعها، فيصحح بضغطة أخرى، وكل ضغطة تبدو له منطقية.\n\nهنا نمشي مع هذه السلسلة حلقة حلقة، لأن كسر حلقة واحدة ينهي القصة. اسم هذا الانهيار في بقية الدروس «الانهيار متقاطع الأوامر» (Cross-controlled stall)، وهو نفسه عنوان هذا الدرس.",
+      "text_en": "In lesson P017 you saw how the last turn ends in a spin. One question remains: how does a sensible pilot get his hands and feet into such a strange position? He does not do it all at once. He makes one small input, the airplane changes its attitude, he corrects with another input, and each one seems reasonable to him.\n\nHere we follow this chain link by link, because breaking one link ends the story. The other lessons call it the cross-controlled stall; it is the same as the title of this lesson."
+    },
+    {
+      "type": "text",
+      "heading": "ما معنى أوامر متقاطعة؟",
+      "heading_en": "What does cross-controlled mean?",
+      "text": "في انعطاف متناسق تعمل اليد والقدم في جهة واحدة: تميل يساراً وتضغط الدواسة اليسرى معها. في الأوامر المتقاطعة تختلف الجهتان: دفة الاتجاه (Rudder) إلى جهة، والجنيحان (Ailerons) إلى الجهة الأخرى.\n\nهذا وحده ليس انهياراً، فأنت تفعله عمداً في الانزلاق الأمامي (راجع الدرس P083). يصير انهياراً حين تتجاوز زاوية الهجوم (Angle of attack) الزاوية الحرجة والأوامر ما زالت متقاطعة. وأخطر صوره في الانزلاق للخارج (Skid): دواسة زائدة في جهة الانعطاف، وجنيح معاكس يمسك الميلان.",
+      "text_en": "In a coordinated turn the hand and the foot work toward the same side: you bank left and press the left pedal with it. With crossed controls the two sides differ: the rudder goes one way and the ailerons go the other way.\n\nThis alone is not a stall; you do it on purpose in a forward slip (see lesson P083). It becomes a stall when the angle of attack passes the critical angle while the controls are still crossed. Its most dangerous form is in a skid: too much pedal toward the turn, and opposite aileron holding the bank."
+    },
+    {
+      "type": "steps",
+      "title": "السلسلة، ولماذا تبدو كل حلقة منطقية",
+      "title_en": "The chain, and why each link seems reasonable",
+      "items": [
+        "ريح خلفية في الضلع الأساسي (Base leg) لم تنتبه لها تزيد سرعتك فوق الأرض، فتنعطف متأخراً أو بميلان قليل، وتتجاوز خط المدرج.",
+        "تريد أن تعود إلى الخط: تزيد الميلان، وتسحب المقود، وتضغط الدواسة الداخلية أكثر من اللازم ليدور الأنف أسرع.",
+        "يكبر الفرق بين رفع الجناحين، فيزيد الميلان من نفسه. تمسكه بجنيح معاكس: هنا تقاطعت الأوامر.",
+        "ينزل الأنف تحت الأفق، فتسحب أكثر لترفعه. كل سحبة تقرّب زاوية الهجوم من حدها.",
+        "ينهار الجناح الداخلي فيهوي. وقد تستمر الطائرة في الانقلاب حتى تصير مقلوبة، وهذا في العادة بداية دوران لولبي."
+      ],
+      "items_en": [
+        "A tailwind on the base leg that you did not notice raises your speed over the ground, so you turn late or with too little bank and pass the runway line.",
+        "You want to get back to the line: you add bank, pull the wheel and press the inside pedal too much so that the nose turns faster.",
+        "The difference in lift between the two wings grows, so the bank increases by itself. You hold it with opposite aileron: here the controls have crossed.",
+        "The nose drops below the horizon, so you pull more to raise it. Every pull brings the angle of attack closer to its limit.",
+        "The inside wing stalls and drops. The airplane may keep rolling until it is inverted, and that is usually the beginning of a spin."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "لماذا الجناح الداخلي أولاً؟",
+      "heading_en": "Why the inside wing first?",
+      "text": "الدواسة الزائدة تدير الأنف إلى داخل الانعطاف، فيسرع الجناح الخارجي ويبطئ الداخلي. الأسرع يرفع أكثر، لذلك يكبر الميلان. ثم يأتي الجنيح المعاكس: ليرفع الجناح الداخلي ينزل جنيحه، والجنيح النازل يزيد زاوية الهجوم في ذلك الجزء من الجناح ويزيد مقاومته.\n\nصار الجناح الأبطأ يعمل بزاوية أكبر. وحين تسحب المقود تكبر الزاوية على الجناحين معاً، فيبلغ الداخلي زاوية الهجوم الحرجة (Critical angle of attack) قبل الآخر. وإن بدأ الدوران بعد ذلك فجهته جهة الدواسة التي ضغطتها، أياً كان الجناح المرتفع.",
+      "text_en": "Too much pedal swings the nose into the turn, so the outside wing moves faster and the inside wing slower. The faster one lifts more, and that is why the bank grows. Then comes the opposite aileron: to raise the inside wing its aileron goes down, and a lowered aileron increases the angle of attack of that part of the wing and its drag.\n\nNow the slower wing works at a larger angle. When you pull the wheel, the angle grows on both wings together, so the inside one reaches the critical angle of attack before the other. If a spin begins after that, it turns toward the pedal you pressed, whichever wing is high."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "inside_wing_limit",
+      "caption": "أي جناح يبلغ حده أولاً؟",
+      "caption_en": "Which wing reaches its limit first?",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.11,
+          "text": "انعطاف متناسق إلى اليسار، تراه من الخلف، وتحته مقطع في كل جناح. الشعاع الأحمر هو الزاوية الحرجة.",
+          "text_en": "A coordinated turn to the left, seen from behind, with a cut through each wing under it. The red ray is the critical angle."
+        },
+        {
+          "at": 0.14,
+          "show": 0.31,
+          "text": "دواسة اليسار زائدة: يدور الأنف إلى الداخل، فيبطئ هواء الجناح الداخلي ويسرع هواء الخارجي، ويكبر الميلان.",
+          "text_en": "Too much left pedal: the nose swings inward, the air of the inside wing slows, that of the outside wing speeds up, and the bank grows."
+        },
+        {
+          "at": 0.33,
+          "show": 0.44,
+          "text": "تمسك الميلان بجنيح معاكس: ينزل جنيح الجناح الداخلي، فتكبر زاويته هو، وتصغر زاوية الآخر.",
+          "text_en": "You hold the bank with opposite aileron: the inside wing's aileron goes down, so its own angle grows and the other wing's angle shrinks."
+        },
+        {
+          "at": 0.46,
+          "show": 0.588,
+          "text": "ينزل الأنف تحت الأفق فتسحب: تكبر الزاويتان معاً، لكن الداخلية بدأت أقرب إلى الحد.",
+          "text_en": "The nose drops below the horizon and you pull: both angles grow together, but the inside one started closer to the limit."
+        },
+        {
+          "at": 0.62,
+          "show": 0.765,
+          "text": "تعبر الداخلية حدها: ينفصل الهواء عن ذلك الجناح فيهوي، وتنقلب الطائرة نحو الدواسة المضغوطة.",
+          "text_en": "The inside one crosses its limit: the air leaves that wing, it drops, and the airplane rolls toward the pressed pedal."
+        },
+        {
+          "at": 0.79,
+          "text": "المقود إلى الأمام أولاً: تبتعد الزاويتان عن الحد ويلتصق الهواء. بعدها ترفع الدواسة الزائدة وتسوّي الجناحين.",
+          "text_en": "Wheel forward first: both angles move away from the limit and the air holds on again. Then you take out the extra pedal and level the wings."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "إنذار قصير وأنف غير مرتفع",
+      "heading_en": "A short warning, and a nose that is not high",
+      "text": "في الانهيار البطيء تأتي العلامات واحدة بعد أخرى (راجع الدرس P208). أما هذا فقد يحدث بإنذار قليل جداً، والأنف ليس عالياً كما تتوقع، فلا تنتظر أن تراه فوق الأفق لتصدق أن الانهيار قريب.\n\nلذلك ابحث عن العلامة التي تسبق الانهيار نفسه: يدك تدفع إلى جهة وقدمك إلى الجهة الأخرى. ومعها يخرج مؤشر الانزلاق إلى خارج الانعطاف (راجع الدرس P110).",
+      "text_en": "In a slow stall the signs come one after another (see lesson P208). This one can happen with very little warning, and the nose is not as high as you expect, so do not wait to see it above the horizon before you believe that the stall is near.\n\nSo look for the sign that comes before the stall itself: your hand pushes one way and your foot the other way. With it the slip indicator moves to the outside of the turn (see lesson P110)."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر الموقف وتحته مؤشر الانزلاق، وشريط السرعة، ومؤشر زاوية الهجوم",
+      "label_en": "Show in the cockpit: the attitude indicator with the slip indicator under it, the airspeed tape and the angle of attack indicator",
+      "panel": "nxi",
+      "hotspots": [
+        "attitude",
+        "airspeed_tape",
+        "aoa_indicator"
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "الخروج، بهذا الترتيب",
+      "title_en": "The way out, in this order",
+      "items": [
+        "المقود إلى الأمام: خفّض زاوية الهجوم حتى يزول تحذير الانهيار.",
+        "ارفع الدواسة الزائدة، وسوِّ الجناحين بالجنيحات والدواسة معاً.",
+        "أضف القدرة حسب الحاجة، وأكمل الاستعادة، وعد إلى مسارك."
+      ],
+      "items_en": [
+        "Wheel forward: reduce the angle of attack until the stall warning is gone.",
+        "Take out the extra pedal, and level the wings with ailerons and rudder together.",
+        "Add power as needed, complete the recovery and return to your flight path."
+      ]
+    },
+    {
+      "type": "check",
+      "q_ar": "نزل الجناح الأيسر فجأة. لماذا لا تبدأ بإدارة المقود إلى اليمين؟",
+      "q_en": "The left wing drops suddenly. Why do you not begin by turning the wheel to the right?",
+      "a_ar": "لأن الجنيح الأيسر سينزل ويزيد زاوية الهجوم على جناح تجاوز حده أصلاً، فيشتد الانهيار فيه وقد يزيد انقلابه. خفّض الزاوية أولاً بالمقود إلى الأمام، ثم سوِّ الجناحين.",
+      "a_en": "Because the left aileron would go down and increase the angle of attack of a wing that is already past its limit, so its stall gets worse and it may roll even more. Reduce the angle first with the wheel forward, then level the wings."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الدواستان ودفة الاتجاه في جهة، والجنيحان في الجهة الأخرى، ودفة الارتفاع التي تسحب",
+      "label_en": "Show on the airplane: the pedals and the rudder on one side, the ailerons on the other, and the elevator that pulls",
+      "parts": [
+        "rudder_pedals",
+        "rudder",
+        "aileron",
+        "elevator"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "اكسر الحلقة الأولى",
+      "heading_en": "Break the first link",
+      "text": "أسهل حلقة تُكسر هي الأولى: لاحظ الريح في الضلع الأساسي، وابدأ الانعطاف أبكر إن كانت خلفك. وجناح السيسنا 172S فوق رأسك، فحين تميل ينزل الجناح الذي في جهة الانعطاف وقد يحجب المدرج لحظة. إن لم تره فلا تدر الأنف بالدواسة لتبحث عنه.\n\nوإن تجاوزت الخط فلا تجعل الانعطاف انزلاقاً للخارج، ولا تتجاوز عادةً ميلان {{fact:afh.base_final_bank_max}} على هذا الارتفاع القليل. أسلم حل هو إعادة المحاولة (Go-around) (راجع الدرس P084).",
+      "text_en": "The first link is the easiest to break: notice the wind on the base leg, and begin the turn earlier if it is behind you. The wing of the Cessna 172S is above your head, so when you bank, the wing on the side of the turn goes down and may hide the runway for a moment. If you cannot see it, do not swing the nose with the pedal to look for it.\n\nIf you pass the line, do not let the turn become a skid, and do not normally bank more than {{fact:afh.base_final_bank_max}} at this low height. The safest answer is a go-around (see lesson P084)."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "درس للأرض فقط",
+      "title_en": "A lesson for the ground only",
+      "text": "هذا الانهيار عرض لا تمرين: لا يُطلب أداؤه إلا من المتقدمين لشهادة المدرب. يعرضه مدرب مؤهل فقط، على ارتفاع يكفي للاستعادة حتى من دوران لولبي، بعد التأكد من خلو المنطقة، والقلابات مرفوعة، وضمن ما يسمح به دليل طائرتك. لا تجربه وحدك أبداً.",
+      "text_en": "This stall is a demonstration, not an exercise: only applicants for an instructor certificate may be asked to perform it. Only a qualified instructor shows it, at a height that allows recovery even from a spin, after making sure that the area is clear, with the flaps up, and within what your airplane's handbook allows. Never try it alone."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "إدارة الأنف نحو المدرج بالدواسة. إمساك الميلان بالجنيح المعاكس بدل رفع القدم. سحب المقود حين ينزل الأنف في الانعطاف. انتظار أنف مرتفع أو إنذار طويل. البدء بالجنيح بدل المقود إلى الأمام.\n\nالخلاصة: لا أحد يختار الأوامر المتقاطعة، بل يصل إليها بتصحيح فوق تصحيح. إذا شعرت أن يدك وقدمك تتصارعان قرب الأرض فالانعطاف نفسه هو الخطأ: أرخِ السحب، واجمع اليد والقدم في جهة واحدة، وأعد المحاولة.",
+      "text_en": "Turning the nose toward the runway with the pedal. Holding the bank with opposite aileron instead of easing the foot. Pulling the wheel when the nose drops in the turn. Waiting for a high nose or a long warning. Starting with the aileron instead of the wheel forward.\n\nIn summary: nobody chooses crossed controls; a pilot arrives there by one correction on top of another. If you feel your hand and foot fighting each other near the ground, the turn itself is the mistake: ease the pull, bring hand and foot to the same side, and go around."
+    }
+  ],
+  "key_terms": [
+    "cross_controlled_stall",
+    "skid",
+    "aileron",
+    "rudder",
+    "angle_of_attack",
+    "critical_angle_of_attack",
+    "slip_skid_indicator",
+    "base_leg",
+    "go_around",
+    "spin",
+    "coordinated_flight",
+    "stall_warning"
+  ],
+  "facts_used": [
+    "afh.base_final_bank_max"
+  ],
+  "parts": [
+    "rudder_pedals",
+    "rudder",
+    "aileron",
+    "elevator",
+    "wing",
+    "control_wheel"
+  ],
+  "cockpit": [
+    "attitude",
+    "airspeed_tape",
+    "aoa_indicator"
+  ],
+  "quiz": [
+    {
+      "q_ar": "متى تصير الأوامر المتقاطعة انهياراً؟",
+      "q_en": "When do crossed controls become a stall?",
+      "choices_ar": [
+        "حين تخرج الكرة من الوسط",
+        "حين تتجاوز زاوية الهجوم حدها الحرج وهي ما زالت متقاطعة",
+        "حين يزيد الميلان قليلاً",
+        "حين تنزل القلابات"
+      ],
+      "choices_en": [
+        "When the ball leaves the center",
+        "When the angle of attack passes its critical limit while they are still crossed",
+        "When the bank grows a little",
+        "When the flaps go down"
+      ],
+      "answer": 1,
+      "explain_ar": "الأوامر المتقاطعة وحدها انزلاق. الانهيار يأتي من زاوية الهجوم دائماً.",
+      "explain_en": "Crossed controls alone are a slip or a skid. A stall always comes from the angle of attack."
+    },
+    {
+      "q_ar": "تنعطف يساراً والطائرة تنزلق للخارج. ماذا يفعل الجنيح الأيسر حين تمسك الميلان؟",
+      "q_en": "In a skidding left turn, what does the left aileron do when you hold the bank?",
+      "choices_ar": [
+        "يرتفع ويخفض زاوية الهجوم هناك",
+        "يبقى في الوسط",
+        "ينزل ويزيد زاوية الهجوم هناك",
+        "يعمل كقلاب للجناحين"
+      ],
+      "choices_en": [
+        "It goes up and lowers the angle of attack there",
+        "It stays in the middle",
+        "It goes down and raises the angle of attack there",
+        "It works as a flap for both wings"
+      ],
+      "answer": 2,
+      "explain_ar": "لترفع الجناح الأيسر ينزل جنيحه، والجنيح النازل يزيد زاوية الهجوم على الجناح الأبطأ.",
+      "explain_en": "To raise the left wing its aileron goes down, and a lowered aileron increases the angle of attack of the slower wing."
+    },
+    {
+      "q_ar": "ما أول حركة في الخروج؟",
+      "q_en": "What is the first movement of the recovery?",
+      "choices_ar": [
+        "المقود إلى الأمام حتى يزول التحذير",
+        "المقود إلى الجهة المرتفعة",
+        "القدرة الكاملة",
+        "مزيد من الدواسة الداخلية"
+      ],
+      "choices_en": [
+        "Wheel forward until the warning is gone",
+        "Wheel toward the high wing",
+        "Full power",
+        "More inside pedal"
+      ],
+      "answer": 0,
+      "explain_ar": "خفض زاوية الهجوم أولاً. بعده الدواسة والجناحان، ثم القدرة حسب الحاجة.",
+      "explain_en": "Reducing the angle of attack comes first. The pedal and the wings follow, then power as needed."
+    },
+    {
+      "q_ar": "ما العلامة التي تسبق هذا الانهيار؟",
+      "q_en": "Which sign comes before this stall?",
+      "choices_ar": [
+        "أنف مرتفع جداً فوق الأفق",
+        "إنذار طويل لا يتوقف",
+        "سرعة تزيد بسرعة",
+        "اليد إلى جهة والقدم إلى الجهة الأخرى"
+      ],
+      "choices_en": [
+        "A nose very high above the horizon",
+        "A long, steady warning",
+        "A speed that rises quickly",
+        "The hand to one side and the foot to the other"
+      ],
+      "answer": 3,
+      "explain_ar": "قد يأتي الانهيار بإنذار قليل والأنف غير مرتفع. تصارع اليد والقدم يظهر قبله.",
+      "explain_en": "The stall may come with little warning and with the nose not high. The hand and foot fighting each other show up before it."
+    },
+    {
+      "q_ar": "تجاوزت خط المدرج في الانعطاف الأخير. ما أسلم حل؟",
+      "q_en": "You passed the runway line in the last turn. What is the safest answer?",
+      "choices_ar": [
+        "دواسة داخلية أكثر مع سحب خفيف",
+        "إعادة المحاولة",
+        "ميلان حاد حتى تعود إلى الخط",
+        "إنزال القلابات كاملة لتدور أسرع"
+      ],
+      "choices_en": [
+        "More inside pedal with a light pull",
+        "A go-around",
+        "A steep bank until you are back on the line",
+        "Full flaps to turn faster"
+      ],
+      "answer": 1,
+      "explain_ar": "إعادة المحاولة تكسر السلسلة قبل أن تبدأ. الباقي يضيف حلقات إليها.",
+      "explain_en": "A go-around breaks the chain before it starts. The others add links to it."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Cross-Control Stall, p. 5-20"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Stall Characteristics, p. 5-15, the downward-deflected aileron and the angle of attack"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Spin Awareness, p. 5-22, rotation in the direction of rudder application"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 7, Turns Around a Point, p. 7-8, the lowered wing of a high-wing airplane"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 5, Normal, slipping and skidding turns, pp. 5-23 and 5-24, Figure 5-35"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VII, Task B, PA.VII.B.R5, p. 43; Task C, PA.VII.C.R5, p. 44; Task D, PA.VII.D.K2, p. 45"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "الميلان في الانعطاف الأخير لا يزيد عن {{fact:afh.base_final_bank_max}} عادة.",
+      "reason": "رقم جديد من AFH، ص 5-20: يقول الكتاب إن الطيار يجب أن يتردد في تجاوزه على هذا الارتفاع، وليس حداً في دليل الطائرة."
+    },
+    {
+      "claim_ar": "الجناح الداخلي يبلغ الزاوية الحرجة أولاً لأنه أبطأ وجنيحه نازل.",
+      "reason": "جُمع من ثلاثة مواضع في AFH: الفرق في الرفع ص 5-20، والجنيح النازل ص 5-15، وجهة الدوران مع الدواسة ص 5-22. الكتاب لا يقولها في جملة واحدة."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

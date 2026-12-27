@@ -1,0 +1,287 @@
+{
+ "id": "E180",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 180,
+ "title_ar": "تسليم النوبة في الصيانة",
+ "title_en": "Shift handover in maintenance",
+ "ata": [
+  "05"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يشرح لماذا يزيد الخطأ عند تبديل المناوبة.",
+  "أن يكتب ورقة تسليم تذكر ما تم وما لم يتم وأين توقف العمل.",
+  "أن يسلّم العمل ويتسلّمه وجهاً لوجه عند الطائرة، ويعيد ما فهمه.",
+  "أن يتصرف حين لا يجد ورقة أو لا يجد زميله."
+ ],
+ "objectives_en": [
+  "Explain why errors grow at a change of shift.",
+  "Write a handover sheet that says what is done, what is not done and where the work stopped.",
+  "Hand over and take over work face to face at the aircraft, and repeat what he understood.",
+  "Act correctly when there is no sheet or no colleague."
+ ],
+ "summary_ar": "ما تم وما لم يتم قد لا يُرى على القطعة. تسليم المناوبة ينقل ما في رأس المغادر إلى القادم: ورقة ولقاء عند الطائرة وبطاقة على الناقص، ثم يعيد القادم ما فهمه.",
+ "summary_en": "What is done and what is not may not show on the part. A shift turnover carries what is in the head of the one who leaves to the one who arrives: a sheet, a meeting at the aircraft, a tag on what is missing, and then the one who arrives repeats what he understood.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثماني شمعات متشابهة",
+   "heading_en": "Eight plugs that look the same",
+   "text": "ركّب فني شمعات الإشعال (Spark plugs) الثماني على محرك طائرة 172S. ثبّتها كلها باليد، ثم شدّ ستاً منها بمفتاح العزم (Torque wrench). وانتهت مناوبته. غسل يديه وذهب، وقال لزميله عند الباب: «المحرك شبه جاهز».\n\nجاء الزميل فرأى ثماني شمعات في أماكنها. ركّب الأسلاك وأغلق الغطاء. شمعتان لم تُشدّا، ولا شيء في شكلهما يقول ذلك. والشمعة التي ثُبّتت باليد فقط لم تنضغط حلقة إحكامها (Gasket)، فلا تحبس الغاز الحار.\n\nالمعلومة الأهم خرجت من الباب مع صاحبها. وتسليم المناوبة (Shift turnover)، ويقال له أيضاً تسليم النوبة، هو نقل هذه المعلومة قبل أن تخرج. ذكره الدرس E037 بين وسائل منع الخطأ، وهنا تتعلم كيف تجريه.",
+   "text_en": "A technician fitted the eight spark plugs on the engine of a 172S. He seated them all by hand, then tightened six of them with the torque wrench. And his shift ended. He washed his hands and left, and at the door he said to his colleague: \"The engine is nearly ready.\"\n\nThe colleague came and saw eight plugs in their places. He fitted the leads and closed the cowling. Two plugs had not been tightened, and nothing in their looks says so. A plug that is only seated by hand has not compressed its gasket, so it does not hold the hot gas.\n\nThe most important information went out of the door with its owner. A shift turnover, also called a handover, is to pass this information on before it goes out. Lesson E037 named it among the ways to prevent errors; here you learn how to do it."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا المناوبة لحظة خطرة؟",
+   "heading_en": "Why is the change of shift a dangerous moment?",
+   "text": "لأن كثيراً من الخطوات يختفي بعد أن يتم، تحت غطاء أو قطعة أخرى. ولأن الخطوة التالية قد تعتمد على خطوة لا تراها. فإن بدأ القادم من ظنه، قد يترك خطوة لازمة أو يبني على خطوة لم تتم.\n\nوعند نهاية المناوبة يكون المغادر متعباً ومستعجلاً، والقادم لم يدخل بعد في العمل. فيميل الأول إلى الاختصار، ويخجل الثاني من السؤال. لذلك لا يُترك التسليم للمزاج، بل يكون له وقت ومكان وشكل ثابت.",
+   "text_en": "Because many steps cannot be seen once they are done, under a cover or another part. And because the next step may depend on one you cannot see. If the one who arrives starts from a guess, he may leave out a required step or build on a step that was not done.\n\nAt the end of the shift the one who leaves is tired and in a hurry, and the one who arrives is not yet in the work. The first tends to be short, and the second is shy to ask. So a handover is not left to mood; it has a time, a place and a fixed form."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "what_he_knew",
+   "caption": "رسم مبسّط من الأعلى، والمروحة إلى اليسار. الشمعة العليا والسفلى متجاورتان لتراهما. والدوائر الملونة هي ما يعرفه الفني.",
+   "caption_en": "A simplified view from above, propeller to the left. The upper and lower plugs are side by side so that you see both. The coloured rings are what the technician knows.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.21,
+     "text": "المغادر شدّ ست شمعات. واثنتان في الأسطوانة الخلفية اليسرى باليد فقط. هو وحده يعرف ذلك.",
+     "text_en": "The one who leaves has tightened six plugs. Two in the rear left cylinder are only hand-seated. He alone knows it."
+    },
+    {
+     "at": 0.225,
+     "show": 0.42,
+     "text": "ذهب وذهبت المعلومة معه. القادم يرى ثماني شمعات متشابهة، فيغلق الغطاء ويدور المحرك، فيتسرب الغاز الحار من اثنتين.",
+     "text_en": "He goes, and the information goes with him. The next one sees eight plugs, all alike; he closes the cowling, the engine runs, and hot gas escapes past two of them."
+    },
+    {
+     "at": 0.45,
+     "show": 0.665,
+     "text": "والآن بتسليم. ورقة كُتبت قبل الذهاب، وبطاقة على الناقص، والاثنان عند المحرك، والمغادر يشير إلى الموضع.",
+     "text_en": "Now with a handover. A sheet written before leaving, a tag on what is missing, both at the engine, and the one who leaves points to the place."
+    },
+    {
+     "at": 0.68,
+     "show": 0.82,
+     "text": "القادم يعيد ما فهمه سطراً سطراً. لو أخطأ لظهر الخطأ الآن، وزميله ما زال واقفاً.",
+     "text_en": "The one who arrives repeats what he understood, line by line. If he were wrong it would show now, while his colleague is still there."
+    },
+    {
+     "at": 0.835,
+     "text": "يبدأ من الخطوة الناقصة نفسها. يشدّ الشمعتين، ثم تُرفع البطاقة، ثم يُغلق الغطاء.",
+     "text_en": "He starts at the very step that is missing. He tightens the two plugs, then the tag comes off, then the cowling is closed."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "تسليم كامل في ست خطوات",
+   "title_en": "A complete handover in six steps",
+   "items": [
+    "اكتب قبل نهاية المناوبة، والعمل أمامك: ما تم، وما لم يتم، وأين توقفت بالضبط.",
+    "وقّع الخطوات التي نفذتها أنت، واترك الباقي فارغاً، كما في الدرس E175.",
+    "اجعل الناقص ظاهراً: علّق بطاقة «عمل غير مكتمل»، ودع الغطاء مفتوحاً، والوصلة غير المكتملة مفصولة أمام العين.",
+    "التقِ بالقادم عند الطائرة، لا عند الباب. أشر بيدك إلى كل موضع.",
+    "اذكر الصعوبات: برغي صعب فكّه، أو قطعة طُلبت ولم تصل، أو سطر في الدليل لم يكن واضحاً.",
+    "يعيد القادم الكلام بلغته: «ست مشدودة، واثنتان باليد. أبدأ بهما». ثم يتسلّم."
+   ],
+   "items_en": [
+    "Write before the end of the shift, with the work in front of you: what is done, what is not done, and where exactly you stopped.",
+    "Sign the steps that you did yourself, and leave the rest empty, as in lesson E175.",
+    "Make what is missing visible: hang a \"work not complete\" tag, leave the cover open, and leave an unfinished connector disconnected in plain view.",
+    "Meet the one who arrives at the aircraft, not at the door. Point with your hand to each place.",
+    "Tell the difficulties: a bolt that was hard to undo, a part that was ordered and has not come, a line of the manual that was not clear.",
+    "The one who arrives repeats it in his own words: \"Six are tight, two by hand. I start with those two.\" Then he takes over."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الورقة والكلام معاً",
+   "heading_en": "The paper and the talk together",
+   "text": "الورقة وحدها لا تجيب عن سؤال. والكلام وحده يُنسى قبل منتصف الليل. لذلك يطلب كتاب الفني العام الأمريكي الاثنين: المكتوب والشفهي. ويعدّ غياب أحدهما علامة تحذير من خطأ قادم.\n\nوإن لم تلتقيا فاتصل بالهاتف، والورقة مفتوحة أمام الاثنين. وإن لم يرد أحد فلا تكمل من حيث تظن. ارجع إلى آخر خطوة تستطيع أن تثبتها بنفسك، وافحص ما بعدها من جديد. وقد يعني هذا أن تفك ما رُكّب.",
+   "text_en": "Paper alone does not answer a question. Talk alone is forgotten before midnight. So the U.S. general maintenance handbook asks for both: written and oral. And it counts the absence of either as a warning that an error may follow.\n\nIf you cannot meet, telephone, with the sheet open in front of both. And if nobody answers, do not go on from where you think the work stands. Go back to the last step that you can prove yourself, and check everything after it again. This may mean taking apart what was fitted."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "«شبه جاهز» ليست معلومة",
+   "title_en": "\"Nearly ready\" is not information",
+   "text": "لا يعرف السامع ما الناقص، ولا أين هو. قل عدداً ومكاناً وحالة: «شمعتا الأسطوانة الخلفية اليسرى مثبّتتان باليد فقط، ولم تُشدّا».",
+   "text_en": "The listener does not know what is missing, or where it is. Give a number, a place and a state: \"The two plugs of the rear left cylinder are only seated by hand; they have not been tightened.\""
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: شمعات الإشعال على الأسطوانات",
+   "label_en": "Show on the aircraft: the spark plugs on the cylinders",
+   "parts": [
+    "spark_plug",
+    "cylinder_assembly"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "حادثة لم يقل فيها أحد شيئاً",
+   "heading_en": "An event in which nobody said anything",
+   "text": "بُدّلت قلابة (Flap) على طائرة ركاب كبيرة. والفنيون يعرفون هذا العمل على طراز آخر، فظنوا أن الطرازين متشابهان، ولم يعزلوا مخمّدات الرفع (Spoilers)، وهي ألواح فوق الجناح تقلل الرفع، بالطريقة الصحيحة. وعند تبديل المناوبة لم يذكر أحد كيف عُزلت، لأن أحداً لم يرَ في ذلك مشكلة.\n\nأقلعت الطائرة في اليوم التالي ومالت من نفسها إلى اليمين. واحتاج الطيار إلى إبقاء أداة التحكم إلى اليسار حتى هبط. الدرس لك: اذكر أيضاً ما فعلته بطريقة مختلفة، وما تظنه عادياً. فقد يكون هو الخطأ.",
+   "text_en": "A flap was changed on a large passenger aircraft. The technicians knew this job from another type, thought the two types were alike, and did not lock out the spoilers, plates on top of the wing that reduce lift, in the correct way. At the change of shift nobody mentioned how they had been locked out, because nobody saw a problem in it.\n\nThe aircraft took off the next day and rolled to the right by itself. The pilot had to hold the control to the left until he landed. The lesson for you: mention also what you did in a different way, and what you think is normal. That may be the error."
+  },
+  {
+   "type": "check",
+   "q_ar": "وصلت فوجدت ورقة تسليم كاملة وموقّعة، لكن زميلك ذهب. هل تبدأ؟",
+   "q_en": "You arrive and find a complete, signed handover sheet, but your colleague has gone. Do you start?",
+   "a_ar": "ليس بعد. اتصل به أولاً والورقة أمامك، وأعد عليه ما فهمته. فالعمل الذي بدأه غيرك يحتاج المكتوب والشفهي معاً.",
+   "a_en": "Not yet. First telephone him with the sheet in front of you, and repeat what you understood. Work that someone else started needs both the written and the oral part."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول أن تُكتب الورقة بعد غسل اليدين، من الذاكرة. والثاني أن تكتب ما أنجزته وتنسى ما لم تنجزه. والثالث أن يهز القادم رأسه بلا سؤال ولا إعادة. والرابع أن تغلق الغطاء «حتى لا يدخل الغبار» والعمل ناقص، فيظنه غيرك كاملاً. والخامس أن تحمل العمل كله في رأسك لأنك ستعود غداً. قد لا تعود.\n\nالخلاصة: ما لا يُرى يجب أن يُقال ويُكتب. ورقة، ولقاء عند الطائرة، وبطاقة على الناقص، وكلام يُعاد. عندها فقط ينتقل العمل من يد إلى يد كأن فنياً واحداً أنجزه.",
+   "text_en": "The first mistake is to write the sheet from memory, after the hands are washed. The second is to write what you did and forget what you did not do. The third is that the one who arrives nods without a question and without repeating. The fourth is to close the cover \"to keep the dust out\" while the work is not complete, so that others think it is. The fifth is to carry the whole job in your head because you will be back tomorrow. You may not be.\n\nIn short: what cannot be seen must be said and written. A sheet, a meeting at the aircraft, a tag on what is missing, and words repeated back. Only then does the work pass from hand to hand as though one technician had done it."
+  }
+ ],
+ "key_terms": [
+  "shift_turnover",
+  "task_card",
+  "human_factors",
+  "spark_plug",
+  "torque_wrench"
+ ],
+ "facts_used": [],
+ "parts": [
+  "spark_plug",
+  "cylinder_assembly"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي عبارة تصلح في التسليم؟",
+   "q_en": "Which sentence is good for a handover?",
+   "choices_ar": [
+    "كل شيء تمام تقريباً",
+    "بقي القليل",
+    "ست شمعات مشدودة، واثنتان في الأسطوانة الخلفية اليسرى باليد فقط",
+    "أكمل من حيث توقفت"
+   ],
+   "choices_en": [
+    "Everything is nearly fine",
+    "A little is left",
+    "Six plugs are tight, two in the rear left cylinder are only hand-seated",
+    "Go on from where I stopped"
+   ],
+   "answer": 2,
+   "explain_ar": "عدد ومكان وحالة، فلا يبقى شيء للظن.",
+   "explain_en": "A number, a place and a state, so that nothing is left to a guess."
+  },
+  {
+   "q_ar": "أين يكون لقاء التسليم؟",
+   "q_en": "Where is the handover meeting held?",
+   "choices_ar": [
+    "عند الطائرة، والعمل والورقة أمامكما",
+    "عند باب الورشة",
+    "في اليوم التالي",
+    "لا حاجة إليه إن كانت الورقة كاملة"
+   ],
+   "choices_en": [
+    "At the aircraft, with the work and the sheet in front of you both",
+    "At the door of the workshop",
+    "On the next day",
+    "It is not needed if the sheet is complete"
+   ],
+   "answer": 0,
+   "explain_ar": "الإشارة إلى الموضع تكشف ما تخفيه الكلمات.",
+   "explain_en": "Pointing at the place reveals what words hide."
+  },
+  {
+   "q_ar": "لماذا يعيد القادم الكلام بلغته؟",
+   "q_en": "Why does the one who arrives repeat it in his own words?",
+   "choices_ar": [
+    "ليطيل اللقاء",
+    "ليحفظ اسم زميله",
+    "لأن الورقة غير مهمة",
+    "ليظهر سوء الفهم قبل أن يصير عملاً"
+   ],
+   "choices_en": [
+    "To make the meeting longer",
+    "To remember his colleague's name",
+    "Because the sheet is not important",
+    "So that a misunderstanding shows before it becomes work"
+   ],
+   "answer": 3,
+   "explain_ar": "من أخطأ الفهم سيقوله خطأً، فيصحّحه المغادر.",
+   "explain_en": "One who misunderstood will say it wrong, and the one leaving corrects it."
+  },
+  {
+   "q_ar": "توقف العمل ووصلة كهربائية لم يكتمل تركيبها. كيف تتركها؟",
+   "q_en": "The work stops and an electrical connector is not completely fitted. How do you leave it?",
+   "choices_ar": [
+    "أدخلها قليلاً حتى لا تضيع",
+    "مفصولة وظاهرة للعين، وعليها بطاقة",
+    "مخفية خلف الغطاء",
+    "أكتب أنها رُكّبت"
+   ],
+   "choices_en": [
+    "Push it in a little so that it is not lost",
+    "Disconnected and plain to see, with a tag on it",
+    "Hidden behind the cover",
+    "Write that it was fitted"
+   ],
+   "answer": 1,
+   "explain_ar": "الوصلة المدخلة تبدو منجزة، ولو لم تُثبّت.",
+   "explain_en": "A connector that is pushed in looks finished, even if it is not secured."
+  },
+  {
+   "q_ar": "لم تجد ورقة، والمغادر لا يرد. ما الصحيح؟",
+   "q_en": "There is no sheet, and the one who left does not answer. What is right?",
+   "choices_ar": [
+    "أكمل من الخطوة التي أظنها",
+    "أغلق الغطاء وأنتظر",
+    "أسأل المالك أين وصل العمل",
+    "أرجع إلى آخر خطوة أستطيع إثباتها، وأفحص ما بعدها"
+   ],
+   "choices_en": [
+    "Go on from the step I guess",
+    "Close the cover and wait",
+    "Ask the owner where the work stands",
+    "Go back to the last step I can prove, and check what comes after it"
+   ],
+   "answer": 3,
+   "explain_ar": "ما لا تستطيع إثباته تعامله كأنه لم يتم.",
+   "explain_en": "What you cannot prove, you treat as not done."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-13 and 14-14 (shift change, steps that cannot be seen, face-to-face meeting, both oral and written, telephone call), p. 14-15 (never assume that work has been completed), p. 14-16 (tag unfinished work, leave an unfinished connector disconnected and visible), p. 14-32 (Figure 14-37: the flap change in which nothing was said at the turnover)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-38 (a spark plug is seated with the fingers and then tightened with a torque wrench; the gasket must be compressed to form a gastight seal)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "إعادة القادم للكلام بلغته.",
+   "reason": "GEN p. 14-14 asks for a meeting, a review of the paperwork, a discussion of the work and attention to the next step; the repeating back is general good practice and is not in the pages read."
+  },
+  {
+   "claim_ar": "الرجوع إلى آخر خطوة يمكن إثباتها.",
+   "reason": "A conclusion from GEN p. 14-14 and 14-16 (three steps back after a distraction), not a sentence of the handbook for a missing turnover."
+  },
+  {
+   "claim_ar": "المغادر متعب ومستعجل والقادم يخجل من السؤال.",
+   "reason": "General human-factors remark; GEN p. 14-16 treats fatigue but not at the turnover."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

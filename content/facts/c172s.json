@@ -357,7 +357,16 @@
   "source_id": "IM",
   "loc": "Section 7",
   "status": "verified",
-  "note": ""
+  "note": "IM الأقدم (لوحة العدادات الدائرية): مفتاح وقاطع بقطعة وحدة، «5-amp switch/breaker labeled PITOT HEAT»"
+ },
+ {
+  "key": "cb.pitot_heat_nav3",
+  "value": 10,
+  "unit": "A",
+  "source_id": "NAV3-IM",
+  "loc": "Section 7, p. 7-59",
+  "status": "verified",
+  "note": "172S بلوحة الشاشات: قاطع PITOT HEAT على لوحة القواطع، والمفتاح منفصل عنه"
  },
  {
   "key": "cb.flaps",
@@ -5462,5 +5471,3039 @@
   "loc": "4-1-13b, p. 4-1-11",
   "status": "verified",
   "note": "حد الرؤية لحذفها من التسجيل؛ الدليل يكتب miles ولا يحدد نوع الميل"
+ },
+ {
+  "key": "sealant.cure_slow_temp",
+  "value": 60,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 7, Two Part Sealants, p. 7-36",
+  "status": "verified",
+  "note": "تحتها يصير تصلّب المانع ذي المكوّنين بطيئاً جداً (قيمة عامة، لا لمادة بعينها)"
+ },
+ {
+  "key": "sealant.cure_max_temp",
+  "value": 120,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 7, Two Part Sealants, p. 7-36",
+  "status": "verified",
+  "note": "أقصى حرارة أثناء التصلّب في أي وقت (قيمة عامة، لا لمادة بعينها)"
+ },
+ {
+  "key": "fueling.lightning_distance",
+  "value": "5",
+  "unit": "mi",
+  "source_id": "GEN",
+  "loc": "Chapter 1, p. 1-27, item 8 (Prior to fueling)",
+  "status": "verified",
+  "note": "The handbook writes: miles. No fueling when lightning is within this distance."
+ },
+ {
+  "key": "tire.cool_wait",
+  "value": 3,
+  "unit": "hr",
+  "source_id": "AF",
+  "loc": "Chapter 13, p. 13-79",
+  "status": "verified",
+  "note": "Time to wait after a typical landing before the tire pressure is checked, so that the tire has cooled to ambient temperature."
+ },
+ {
+  "key": "tire.temp_step",
+  "value": 5,
+  "unit": "°F",
+  "source_id": "AF",
+  "loc": "Chapter 13, p. 13-78",
+  "status": "verified",
+  "note": "Temperature step in the handbook's rule: tire pressure typically changes 1 percent for every 5 °F."
+ },
+ {
+  "key": "tire.temp_step_pct",
+  "value": 1,
+  "unit": "%",
+  "source_id": "AF",
+  "loc": "Chapter 13, p. 13-78",
+  "status": "verified",
+  "note": "Pressure change in the handbook's rule: typically 1 percent for every 5 °F of temperature change."
+ },
+ {
+  "key": "tire.temp_drop",
+  "value": 50,
+  "unit": "°F",
+  "source_id": "AF",
+  "loc": "Chapter 13, p. 13-79",
+  "status": "verified",
+  "note": "Difference of ambient temperature between the two airports of the handbook's example (100 °F and 50 °F)."
+ },
+ {
+  "key": "tire.temp_drop_pct",
+  "value": 10,
+  "unit": "%",
+  "source_id": "AF",
+  "loc": "Chapter 13, p. 13-79",
+  "status": "verified",
+  "note": "Loss of tire pressure in the handbook's example for a difference of 50 °F."
+ },
+ {
+  "key": "firstaid.fuel_eye_flush",
+  "value": 15,
+  "unit": "min",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, p. 17-14",
+  "note": "أقل مدة لغسل العين بالماء النظيف بعد وصول الوقود إليها، مع طلب الطبيب فوراً.",
+  "status": "verified"
+ },
+ {
+  "key": "solvent.clean_flash_min",
+  "value": 105,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 8, p. 8-27",
+  "note": "أدنى نقطة وميض لمذيبات تنظيف الطائرة بلا احتياطات خاصة من الانفجار؛ ونقطة وميض مذيب ستودارد فوقها بقليل.",
+  "status": "verified"
+ },
+ {
+  "key": "solvent.mek_flash",
+  "value": 24,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 8, p. 8-27",
+  "note": "نقطة وميض مذيب MEK، تقريباً.",
+  "status": "verified"
+ },
+ {
+  "key": "inspection.lamp_angle_min",
+  "value": 5,
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 10, p. 10-18 (Surface Cracks): direct the light beam at a 5 to 45 degree angle to the inspection surface",
+  "note": "أقل ميل للمصباح من السطح عند البحث عن شقوق سطحية؛ والقيمة نفسها في AC 43.13-1B, p. 5-12",
+  "status": "verified"
+ },
+ {
+  "key": "inspection.lamp_angle_max",
+  "value": 45,
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 10, p. 10-18 (Surface Cracks): direct the light beam at a 5 to 45 degree angle to the inspection surface",
+  "note": "أكبر ميل للمصباح من السطح عند البحث عن شقوق سطحية؛ والقيمة نفسها في AC 43.13-1B, p. 5-12",
+  "status": "verified"
+ },
+ {
+  "key": "xpdr.unlawful_code",
+  "value": "7500",
+  "unit": "",
+  "source_id": "AIM",
+  "loc": "6-3-4, p. 6-3-9",
+  "note": "رمز المرسل المجيب عند التدخل غير المشروع، ولا يطلبه المراقب إلا بعد إبلاغ من الطيار (AIM 6-3-4، الصفحة 6-3-9، والفقرة 4-1-20e عن تغيير الرموز)",
+  "status": "verified"
+ },
+ {
+  "key": "geo.pole_lat",
+  "value": "90",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Latitude and Longitude, p. 16-3",
+  "note": "الزاوية من خط الاستواء إلى القطب: ربع دائرة، كما في الصفحة",
+  "status": "verified"
+ },
+ {
+  "key": "geo.lon_max",
+  "value": "180",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Latitude and Longitude, p. 16-3",
+  "note": "أقصى قياس شرقاً أو غرباً من خط الطول الرئيسي، كما في الصفحة",
+  "status": "verified"
+ },
+ {
+  "key": "geo.washington_lat",
+  "value": "39",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Latitude and Longitude, p. 16-3",
+  "note": "مثال الكتاب التقريبي لواشنطن، شمالاً",
+  "status": "verified"
+ },
+ {
+  "key": "geo.washington_lon",
+  "value": "77",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Latitude and Longitude, p. 16-3",
+  "note": "مثال الكتاب التقريبي لواشنطن، غرباً",
+  "status": "verified"
+ },
+ {
+  "key": "geo.chicago_lat",
+  "value": "42",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Latitude and Longitude, p. 16-3",
+  "note": "مثال الكتاب التقريبي لشيكاغو، شمالاً",
+  "status": "verified"
+ },
+ {
+  "key": "geo.chicago_lon",
+  "value": "88",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Latitude and Longitude, p. 16-3",
+  "note": "مثال الكتاب التقريبي لشيكاغو، غرباً",
+  "status": "verified"
+ },
+ {
+  "key": "g1000.lat_limit",
+  "value": "70",
+  "unit": "°",
+  "source_id": "NAV3-IM",
+  "loc": "Section 2, G1000 Limitations, p. 2-18",
+  "note": "حد خط العرض للملاحة بنظام G1000 شمالاً وجنوباً؛ وفي الصفحة منطقتان إضافيتان أضيق",
+  "status": "verified"
+ },
+ {
+  "key": "compass.card_step",
+  "value": "30",
+  "unit": "°",
+  "source_id": "NAV3-IM",
+  "loc": "Section 2, Placards, item 6, p. 2-22",
+  "note": "بطاقة معايرة البوصلة بفواصل 30 درجة؛ والرقم نفسه في IM ص 2-14 وفي PHAK ص 16-8",
+  "status": "verified"
+ },
+ {
+  "key": "compass.alt_off_deviation",
+  "value": "25",
+  "unit": "°",
+  "source_id": "IM",
+  "loc": "Section 3, Electrical Power Supply System Malfunctions, caution, p. 3-11",
+  "note": "أقصى انحراف يذكره التنبيه وجهة المولد من المفتاح الرئيسي مطفأة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tc_ab",
+  "value": "065°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Measurement of Direction, p. 16-5, and Figure 16-7, p. 16-6",
+  "note": "المسار من A إلى B في المثال المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tc_ba",
+  "value": "245°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Measurement of Direction, p. 16-5, and Figure 16-7, p. 16-6",
+  "note": "مسار العودة من B إلى A في المثال المطبوع؛ أعيد حسابه: 65 زائد 180",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tri_course",
+  "value": "090",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, p. 16-14",
+  "note": "مثال مطبوع لمثلث الرياح؛ أعيد حسابه من المعطيات: زاوية التصحيح نحو 13.6 والسرعة الأرضية نحو 88.3",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tri_wind_from",
+  "value": "045",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, p. 16-14",
+  "note": "مثال مطبوع لمثلث الرياح؛ أعيد حسابه من المعطيات: زاوية التصحيح نحو 13.6 والسرعة الأرضية نحو 88.3",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tri_wind",
+  "value": 40,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, p. 16-14",
+  "note": "مثال مطبوع لمثلث الرياح؛ أعيد حسابه من المعطيات: زاوية التصحيح نحو 13.6 والسرعة الأرضية نحو 88.3",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tri_heading",
+  "value": "076",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, pp. 16-15 and 16-16",
+  "note": "مثال مطبوع لمثلث الرياح؛ أعيد حسابه من المعطيات: زاوية التصحيح نحو 13.6 والسرعة الأرضية نحو 88.3",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tri_wca",
+  "value": 14,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, pp. 16-15 and 16-16",
+  "note": "مثال مطبوع لمثلث الرياح؛ أعيد حسابه من المعطيات: زاوية التصحيح نحو 13.6 والسرعة الأرضية نحو 88.3",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tri_gs",
+  "value": 88,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, pp. 16-15 and 16-16",
+  "note": "مثال مطبوع لمثلث الرياح؛ أعيد حسابه من المعطيات: زاوية التصحيح نحو 13.6 والسرعة الأرضية نحو 88.3",
+  "status": "verified"
+ },
+ {
+  "key": "afh.drift_ex_air",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Correcting Drift During Straight-and-Level Flight, p. 7-2",
+  "note": "سرعة الطائرة في مثال زاوية التصحيح",
+  "status": "verified"
+ },
+ {
+  "key": "afh.drift_ex_wind",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Correcting Drift During Straight-and-Level Flight, p. 7-2",
+  "note": "ريح من الجنب تماماً في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "afh.drift_ex_angle",
+  "value": 12,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Correcting Drift During Straight-and-Level Flight, p. 7-2",
+  "note": "زاوية التصحيح المطبوعة؛ الحساب يعطي نحو 11.5",
+  "status": "verified"
+ },
+ {
+  "key": "afh.drift_ex_wind_half",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Correcting Drift During Straight-and-Level Flight, p. 7-2",
+  "note": "نصف الريح في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "afh.drift_ex_angle_half",
+  "value": 6,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Correcting Drift During Straight-and-Level Flight, p. 7-2",
+  "note": "زاوية التصحيح المطبوعة؛ الحساب يعطي نحو 5.7",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tsd_dist",
+  "value": 210,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Basic Calculations, p. 16-11",
+  "note": "مثال مطبوع، أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tsd_time",
+  "value": 1.5,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Basic Calculations, p. 16-11",
+  "note": "مثال مطبوع، أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tsd_time_dec",
+  "value": 1.75,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Basic Calculations, p. 16-11",
+  "note": "ساعة و45 دقيقة في المثال المطبوع؛ أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tsd_gs_dist",
+  "value": 270,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Basic Calculations, p. 16-11",
+  "note": "مثال مطبوع، أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tsd_gs_time",
+  "value": 3,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Basic Calculations, p. 16-11",
+  "note": "مثال مطبوع، أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.tsd_gs",
+  "value": 90,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Basic Calculations, p. 16-11",
+  "note": "مثال مطبوع، أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.nm_feet",
+  "value": 6076.1,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Converting Knots to Miles Per Hour, p. 16-11",
+  "note": "طول الميل البحري",
+  "status": "verified"
+ },
+ {
+  "key": "phak.sm_feet",
+  "value": 5280,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Converting Knots to Miles Per Hour, p. 16-11",
+  "note": "طول الميل البري",
+  "status": "verified"
+ },
+ {
+  "key": "phak.nm_in_sm",
+  "value": 1.15,
+  "unit": "SM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Converting Knots to Miles Per Hour, p. 16-11",
+  "note": "معامل التحويل من العقدة إلى الميل في الساعة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.kt_ex_mph",
+  "value": 23,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Converting Knots to Miles Per Hour, p. 16-11",
+  "note": "20 عقدة في المثال المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_tas",
+  "value": 117,
+  "unit": "KTAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, pp. 5-5 to 5-7",
+  "note": "السرعة الجوية الحقيقية المختارة في مثال التخطيط",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_wind",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, pp. 5-5 to 5-7",
+  "note": "ريح أمامية متوقعة في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_gs",
+  "value": 107,
+  "unit": "kt",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, pp. 5-5 to 5-7",
+  "note": "117 ناقص 10",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_cruise_nm",
+  "value": 342,
+  "unit": "NM",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, pp. 5-5 to 5-7",
+  "note": "المسافة الكلية بعد طرح مسافة الصعود",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_cruise_hr",
+  "value": 3.2,
+  "unit": "hr",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, pp. 5-5 to 5-7",
+  "note": "342 على 107؛ أعيد حسابه: 3.196",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_start_fuel",
+  "value": 1.4,
+  "unit": "gal",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, p. 5-7",
+  "note": "وقود التشغيل والدرج والإقلاع",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_climb_fuel",
+  "value": 2.6,
+  "unit": "gal",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, pp. 5-6 and 5-7",
+  "note": "2.2 مع زيادة الحرارة",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_gph",
+  "value": 8.9,
+  "unit": "gal/hr",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Cruise, p. 5-5",
+  "note": "عند 2600 دورة في الدقيقة و8000 قدم وحرارة أعلى من القياسية",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_cruise_fuel",
+  "value": 28.5,
+  "unit": "gal",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, p. 5-7",
+  "note": "من مثال التخطيط المطبوع؛ أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_reserve_min",
+  "value": 45,
+  "unit": "min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Introduction, p. 5-3; Section 5, Sample Problem, Fuel Required, p. 5-7",
+  "note": "الاحتياطي المستعمل في المثال وفي مخططات المدى والتحمّل",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_reserve_fuel",
+  "value": 6.7,
+  "unit": "gal",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, p. 5-7",
+  "note": "من مثال التخطيط المطبوع؛ أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "nav3.sample_total_fuel",
+  "value": 39.2,
+  "unit": "gal",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Sample Problem, Fuel Required, p. 5-7",
+  "note": "من مثال التخطيط المطبوع؛ أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.fuel_ex_hr",
+  "value": 2.5,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, p. 16-15",
+  "note": "من مثال التخطيط المطبوع؛ أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.fuel_ex_gph",
+  "value": 8,
+  "unit": "gal/hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, p. 16-15",
+  "note": "من مثال التخطيط المطبوع؛ أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.fuel_ex_gal",
+  "value": 20,
+  "unit": "gal",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Wind Triangle, p. 16-15",
+  "note": "من مثال التخطيط المطبوع؛ أعيد حسابه وهو صحيح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_total",
+  "value": 53,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_leg4",
+  "value": 13,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع، المرحلة الرابعة وهي أطول المراحل",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_leg5",
+  "value": 8.5,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع، المرحلة الأخيرة وهي أقصر المراحل",
+  "status": "verified"
+ },
+ {
+  "key": "chart.inch_nm",
+  "value": 6.86,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Pilotage, p. 16-12",
+  "note": "بوصة واحدة على خريطة المقاطع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_tas",
+  "value": 115,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-18",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_wind",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-18",
+  "note": "من مثال التخطيط المطبوع، من 360°",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_tc",
+  "value": "031°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_wca",
+  "value": "3°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع، إلى اليسار",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_th",
+  "value": "028°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_var",
+  "value": "7°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع، شرقاً (6°30′ مقرّبة)",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_mh",
+  "value": "021°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_dev",
+  "value": "2°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع، تضاف",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_ch",
+  "value": "023°",
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_gs",
+  "value": 106,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_leg1",
+  "value": 11,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_leg2",
+  "value": 10,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_leg3",
+  "value": 10.5,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_t1",
+  "value": 6,
+  "unit": "min",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_t4",
+  "value": 7,
+  "unit": "min",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-26, p. 16-20",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_climb",
+  "value": 5,
+  "unit": "min",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-21",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_ete",
+  "value": 35,
+  "unit": "min",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-21",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.log_fuel",
+  "value": 4.7,
+  "unit": "gal",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-21",
+  "note": "من مثال التخطيط المطبوع",
+  "status": "verified"
+ },
+ {
+  "key": "aim.proposal_hold",
+  "value": 2,
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "Section 5-1-5 d, p. 5-1-19",
+  "note": "مدة حفظ خطة بالرؤية لم تُفعَّل بعد وقت الإقلاع المقترح",
+  "status": "verified"
+ },
+ {
+  "key": "aim.ete_change",
+  "value": 30,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "Section 6-2-6 g 4, p. 6-2-8",
+  "note": "تغيّر الزمن المقدر الذي يجب الإبلاغ عنه",
+  "status": "verified"
+ },
+ {
+  "key": "aim.no_plan_alert",
+  "value": 36,
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "Section 6-2-6 f 4, p. 6-2-8",
+  "note": "الزمن المعتاد حتى تبلّغ العائلة عن طائرة بلا خطة طيران، من مراجعة مهمات بحث أمريكية",
+  "status": "verified"
+ },
+ {
+  "key": "ifh.signal_speed",
+  "value": 186000,
+  "unit": "mi/s",
+  "source_id": "IFH",
+  "loc": "Chapter 9, Function of GPS, p. 9-26",
+  "note": "سرعة الإشارة التقريبية كما طُبعت في الصفحة، بالأميال البرية في الثانية",
+  "status": "verified"
+ },
+ {
+  "key": "gps.clock_ms_error",
+  "value": 186,
+  "unit": "mi",
+  "source_id": "IFH",
+  "loc": "Chapter 9, Function of GPS, p. 9-26",
+  "note": "محسوب من السرعة المطبوعة في الصفحة: مقسومة على ألف، أي المسافة التي تقطعها الإشارة في جزء من ألف من الثانية",
+  "status": "verified"
+ },
+ {
+  "key": "chart.ex_tower_msl",
+  "value": 2749,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-20; Figure 16-25, p. 16-19",
+  "note": "قمة أعلى عائق في مثال التخطيط المطبوع، فوق متوسط مستوى سطح البحر",
+  "status": "verified"
+ },
+ {
+  "key": "chart.ex_tower_agl",
+  "value": 1645,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-25, p. 16-19",
+  "note": "الرقم بين القوسين تحت 2749 في صورة الخريطة، عند أحد الأبراج التي قمتها 2749 (برج مجاور عنده 1619): طول البرج فوق الأرض",
+  "status": "verified"
+ },
+ {
+  "key": "chart.ex_ground",
+  "value": 1104,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Figure 16-25, p. 16-19",
+  "note": "محسوب من رقمي البرج: 2749 ناقص 1645",
+  "status": "verified"
+ },
+ {
+  "key": "chart.ex_mef",
+  "value": 2900,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-20; Figure 16-25, p. 16-19",
+  "note": "رقم أقصى ارتفاع المطبوع في المربع (النقطة E)؛ يسميه نص الصفحة أعلى ارتفاع",
+  "status": "verified"
+ },
+ {
+  "key": "chart.ex_mef_over",
+  "value": 151,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-20",
+  "note": "محسوب: 2900 ناقص 2749",
+  "status": "verified"
+ },
+ {
+  "key": "chart.ex_cruise",
+  "value": 5500,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, Charting the Course, p. 16-20",
+  "note": "الارتفاع الذي اختاره مثال التخطيط المطبوع، فوق متوسط مستوى سطح البحر",
+  "status": "verified"
+ },
+ {
+  "key": "chart.obst_min_agl",
+  "value": 200,
+  "unit": "ft",
+  "source_id": "CUG",
+  "loc": "VFR Terms and Symbols, obstacles, p. 12",
+  "note": "العوائق التي يزيد طولها على هذا الحد فوق الأرض تُرسم عادة على الخريطة القطاعية",
+  "status": "verified"
+ },
+ {
+  "key": "obst.guy_clear",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "AIM",
+  "loc": "7-6-4b, p. 7-6-3",
+  "note": "البعد الأفقي الأدنى عن كل برج هيكلي بسبب أسلاك التثبيت",
+  "status": "verified"
+ },
+ {
+  "key": "ex.tol_size",
+  "value": "0.225",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. البُعد المكتوب على الرسم."
+ },
+ {
+  "key": "ex.tol_plus",
+  "value": "0.0025",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. أكبر زيادة مسموحة فوق البُعد المكتوب."
+ },
+ {
+  "key": "ex.tol_minus",
+  "value": "0.0005",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. أكبر نقص مسموح تحت البُعد المكتوب."
+ },
+ {
+  "key": "ex.tol_sum_even",
+  "value": "0.0050",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-9",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. التفاوت حين تكون الزيادة والنقص متساويين، 0.0025 + 0.0025."
+ },
+ {
+  "key": "ex.lim_size",
+  "value": "2",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. البُعد المكتوب في مثال الكتابة بالحدين."
+ },
+ {
+  "key": "ex.lim_tol",
+  "value": "0.01",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. الزيادة والنقص في مثال الكتابة بالحدين."
+ },
+ {
+  "key": "ex.lim_max",
+  "value": "2.01",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. الحد الأعلى كما يُكتب على الرسم."
+ },
+ {
+  "key": "ex.lim_min",
+  "value": "1.99",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 4, p. 4-21",
+  "status": "verified",
+  "note": "رقم مثال حسابي في كتاب الفني العام، وليس بُعداً لقطعة في سيسنا 172S. الحد الأدنى كما يُكتب على الرسم."
+ },
+ {
+  "key": "aeromed.canal_catchup",
+  "value": "15–20",
+  "unit": "s",
+  "source_id": "IFH",
+  "loc": "Chapter 3, Sensory Systems for Orientation (Ears), p. 3-4",
+  "note": "نحو؛ المدة التي قد يحتاجها سائل القناة الهلالية ليبلغ سرعة جدارها في انعطاف ثابت، كما يذكرها الدليل",
+  "status": "verified"
+ },
+ {
+  "key": "vision.stop_max",
+  "value": "2–3",
+  "unit": "s",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Scanning Techniques, p. 17-23",
+  "note": "نحو؛ أطول وقفة للعين في المسح الليلي، وبعدها تبهت الصورة على العصي",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.thirst_deficit",
+  "value": 1.5,
+  "unit": "qt",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Dehydration and Heatstroke, p. 17-14",
+  "note": "نحو؛ نقص الماء الذي يبدأ عنده العطش عند معظم الناس",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.daily_water",
+  "value": "2–4",
+  "unit": "qt",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, Dehydration and Heatstroke, p. 17-14",
+  "note": "دليل عام لشرب الماء في اليوم الكامل؛ يختلف من شخص إلى آخر",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.alcohol_wait_careful",
+  "value": "12–24",
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "8-1-1 d2, p. 8-1-2",
+  "note": "توصية لمدة أطول بين آخر مشروب والطيران بحسب الكمية، وليست حداً قانونياً",
+  "status": "verified"
+ },
+ {
+  "key": "aeromed.new_medicine_wait",
+  "value": 48,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 17, p. 17-18",
+  "note": "أقل انتظار بعد أول جرعة من دواء جديد قبل الطيران، للتأكد من غياب الآثار الجانبية",
+  "status": "verified"
+ },
+ {
+  "key": "afh.flare_height",
+  "value": "10–20",
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Round Out (Flare), p. 9-8",
+  "note": "الارتفاع فوق الأرض الذي تبدأ عنده التسوية في نزول عادي (approaches 10 to 20 feet above the ground)",
+  "status": "verified"
+ },
+ {
+  "key": "afh.flare_look_down",
+  "value": "10–15",
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Estimating Airplane Movement and Height, p. 9-7",
+  "note": "زاوية النظر المركزي إلى الأسفل بالنسبة إلى المدرج عند بداية التسوية (shallow downward angle from 10° to 15° relative to the runway)",
+  "status": "verified"
+ },
+ {
+  "key": "afh.rect_course_offset",
+  "value": "½–¾",
+  "unit": "mi",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Rectangular Course, p. 7-5",
+  "status": "verified",
+  "note": "How far outside the field boundaries the rectangular course is flown: an equal distance between one-half and three-fourths of a mile on every side."
+ },
+ {
+  "key": "afh.ground_ref_bank_max",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-5; also p. 7-2",
+  "status": "verified",
+  "note": "Ground reference maneuvers: bank angles greater than this are avoided because of the higher stall speed. If the bank gets too steep, leave the maneuver and start again farther from the reference."
+ },
+ {
+  "key": "afh.sturn_ex_wca",
+  "value": 10,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, S-Turns, p. 7-10",
+  "status": "verified",
+  "note": "Handbook example: the wind correction angle at the point where the airplane is directly crosswind."
+ },
+ {
+  "key": "afh.sturn_ex_first",
+  "value": 100,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, S-Turns, p. 7-10",
+  "status": "verified",
+  "note": "Handbook example: heading change over the first quarter circle of ground track, from downwind to crosswind (90 + 10)."
+ },
+ {
+  "key": "afh.sturn_ex_last",
+  "value": 80,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, S-Turns, p. 7-10",
+  "status": "verified",
+  "note": "Handbook example: heading change over the last quarter circle of ground track, from crosswind to upwind (90 - 10)."
+ },
+ {
+  "key": "afh.turn_ex_air",
+  "value": 90,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example of a turn at a constant ground radius: the airspeed."
+ },
+ {
+  "key": "afh.turn_ex_wind",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example of a turn at a constant ground radius: the wind (100 kt groundspeed downwind, 80 kt upwind)."
+ },
+ {
+  "key": "afh.turn_ex_r1",
+  "value": 890,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, first radius (approximately)."
+ },
+ {
+  "key": "afh.turn_ex_r1_down",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, first radius: the bank directly downwind."
+ },
+ {
+  "key": "afh.turn_ex_r1_up",
+  "value": 33,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, first radius: the bank directly upwind (approximately). Recomputed from the groundspeeds: 32.6."
+ },
+ {
+  "key": "afh.turn_ex_r2",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, second radius."
+ },
+ {
+  "key": "afh.turn_ex_r2_down",
+  "value": 24,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, second radius: the bank directly downwind (approximately). Recomputed: 23.9."
+ },
+ {
+  "key": "afh.turn_ex_r2_up",
+  "value": 16,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 7, Constant Radius During Turning Flight, p. 7-4",
+  "status": "verified",
+  "note": "Handbook example, second radius: the bank directly upwind (approximately). Recomputed: 15.8."
+ },
+ {
+  "key": "afh.es_ex_speed_slow",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the slower airplane, at 6,000 ft."
+ },
+ {
+  "key": "afh.es_ex_alt_slow",
+  "value": 6000,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the altitude of the slower airplane."
+ },
+ {
+  "key": "afh.es_ex_speed_fast",
+  "value": 240,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the faster airplane, at 4,000 ft."
+ },
+ {
+  "key": "afh.es_ex_alt_fast",
+  "value": 4000,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example of energy height: the altitude of the faster airplane."
+ },
+ {
+  "key": "afh.es_ex_height",
+  "value": 6500,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 4, energy height, p. 4-8 (Figure 4-6, p. 4-7)",
+  "status": "verified",
+  "note": "Handbook example: the energy height of both airplanes, the height each would reach if it traded all its speed for altitude. Recomputed with h + V squared / 2g: about 6,440 and 6,550 ft, so the page rounds."
+ },
+ {
+  "key": "speed.vs_kias_flaps0_bank30",
+  "value": 52,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Performance, Figure 5-3, Stall Speeds, p. 5-12",
+  "status": "verified",
+  "note": "Stall speed at 2550 lb, power off, wing flaps up, at this bank in a level turn; the same in the most rearward and the most forward center of gravity tables. The page says that KIAS values are approximate."
+ },
+ {
+  "key": "speed.vs_kias_flaps0_bank45",
+  "value": 57,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Performance, Figure 5-3, Stall Speeds, p. 5-12",
+  "status": "verified",
+  "note": "Stall speed at 2550 lb, power off, wing flaps up, at this bank in a level turn; the same in the most rearward and the most forward center of gravity tables. The page says that KIAS values are approximate."
+ },
+ {
+  "key": "speed.vs_kias_flaps0_bank60",
+  "value": 68,
+  "unit": "KIAS",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Performance, Figure 5-3, Stall Speeds, p. 5-12",
+  "status": "verified",
+  "note": "Stall speed at 2550 lb, power off, wing flaps up, at this bank in a level turn; the same in the most rearward and the most forward center of gravity tables. The page says that KIAS values are approximate."
+ },
+ {
+  "key": "phak.accel_ex_vs",
+  "value": 50,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35",
+  "status": "verified",
+  "note": "Handbook example: normal unaccelerated stall speed. No particular airplane."
+ },
+ {
+  "key": "phak.accel_ex_n",
+  "value": 4,
+  "unit": "g",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35",
+  "status": "verified",
+  "note": "Handbook example: the load factor that is induced."
+ },
+ {
+  "key": "phak.accel_ex_v",
+  "value": 100,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35",
+  "status": "verified",
+  "note": "Handbook example: the speed at which the same airplane then stalls; the square root of 4 is 2, and 2 times 50 is 100."
+ },
+ {
+  "key": "afh.drop_height",
+  "value": 6,
+  "unit": "in",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hard Landing, p. 9-35",
+  "status": "verified",
+  "note": "ارتفاع السقوط الحر في مثال الكتاب؛ الحساب صحيح: سرعة السقوط من هذا الارتفاع تعادل المعدل المذكور معه"
+ },
+ {
+  "key": "afh.drop_rate",
+  "value": 340,
+  "unit": "ft/min",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hard Landing, p. 9-35",
+  "status": "verified",
+  "note": "معدل النزول المكافئ لذلك السقوط، والكتاب يقول إنه تقريبي"
+ },
+ {
+  "key": "afh.cornering_angle",
+  "value": 10,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Crosswind After-Landing Roll, p. 9-18",
+  "status": "verified",
+  "note": "زاوية بين اتجاه الإطار ومساره يبلغ عندها الحمل الجانبي نصف الوزن المحمول"
+ },
+ {
+  "key": "afh.hydro_factor",
+  "value": 8.6,
+  "unit": "",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "معامل القاعدة: يُضرب في الجذر التربيعي لضغط الإطار بوحدة psi، والناتج بالعقدة؛ لبداية النوع الديناميكي فقط"
+ },
+ {
+  "key": "afh.hydro_ex_psi",
+  "value": 24,
+  "unit": "psi",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "ضغط الإطار الرئيسي في مثال الكتاب، لا ضغط سيسنا"
+ },
+ {
+  "key": "afh.hydro_ex_kt",
+  "value": 42,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "نتيجة مثال الكتاب، تقريباً؛ أُعيد حسابها من القاعدة فوافقت"
+ },
+ {
+  "key": "afh.hydro_film_dyn",
+  "value": 0.1,
+  "unit": "in",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "أقل عمق للماء في النوع الديناميكي (عُشر الإنش)"
+ },
+ {
+  "key": "afh.hydro_film_vis",
+  "value": 0.001,
+  "unit": "in",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "أكبر سماكة لطبقة الماء في النوع اللزج (واحد من ألف من الإنش)"
+ },
+ {
+  "key": "afh.hydro_rr_low",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "انزلاق المطاط اللين قد يستمر حتى هذه السرعة الأرضية أو أقل"
+ },
+ {
+  "key": "phak.hydro_factor",
+  "value": 9,
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Water on the Runway and Dynamic Hydroplaning, p. 11-14",
+  "status": "verified",
+  "note": "معامل القاعدة نفسها مقرّباً"
+ },
+ {
+  "key": "afh.base_final_bank_max",
+  "value": 30,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 5, Cross-Control Stall, p. 5-20",
+  "status": "verified",
+  "note": "أكبر ميلان ينصح به الكتاب في الانعطاف من الضلع الأساسي إلى النهائي: يتردد الطيار في تجاوزه على هذا الارتفاع القليل"
+ },
+ {
+  "key": "afh.spin_first_turn_alt",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "AFH",
+  "loc": "Chapter 5, Spin Procedures, p. 5-23",
+  "status": "verified",
+  "note": "الارتفاع التقريبي الذي تأخذه الدورة الأولى من الدوران اللولبي؛ كل دورة بعدها نحو نصفه (نص الصفحة نفسها)"
+ },
+ {
+  "key": "afh.spin_recovery_min_agl",
+  "value": 1500,
+  "unit": "ft AGL",
+  "source_id": "AFH",
+  "loc": "Chapter 5, Spin Procedures, p. 5-23",
+  "status": "verified",
+  "note": "أقل ارتفاع تكتمل عنده الاستعادة من الدوران اللولبي المقصود، وقد تكتمل أعلى منه"
+ },
+ {
+  "key": "spin.recovery_rec_agl",
+  "value": 4000,
+  "unit": "ft AGL",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Spins, p. 4-40",
+  "status": "verified",
+  "note": "الارتفاع الذي يوصي كتاب معلومات 172S بأن تكتمل الاستعادة عنده أو أعلى منه؛ والصفحة نفسها تذكر الحد الأدنى النظامي 1500 قدم"
+ },
+ {
+  "key": "afh.upset_nose_up",
+  "value": 25,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 5, Defining an Airplane Upset, p. 5-1",
+  "status": "verified",
+  "note": "زاوية الأنف إلى الأعلى التي يبدأ بعدها تعريف الخروج عن وضعية الطيران"
+ },
+ {
+  "key": "afh.upset_nose_down",
+  "value": 10,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 5, Defining an Airplane Upset, p. 5-1",
+  "status": "verified",
+  "note": "زاوية الأنف إلى الأسفل التي يبدأ بعدها تعريف الخروج عن وضعية الطيران"
+ },
+ {
+  "key": "afh.upset_bank",
+  "value": 45,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 5, Defining an Airplane Upset, p. 5-1",
+  "status": "verified",
+  "note": "زاوية الميلان التي يبدأ بعدها تعريف الخروج عن وضعية الطيران"
+ },
+ {
+  "key": "phak.to_obstacle",
+  "value": 50,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22",
+  "note": "ارتفاع العائق المرجعي في رأس الجدول: Total feet to clear 50 ft OBS؛ وهو نفسه في جدول 172S بكتاب NAV3-IM، ص 5-14",
+  "status": "verified"
+ },
+ {
+  "key": "phak.interp_oat",
+  "value": 20,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Interpolation, pp. 11-19 to 11-20, Figure 11-21",
+  "note": "عمود الحرارة في مثال الاستيفاء",
+  "status": "verified"
+ },
+ {
+  "key": "phak.interp_alt_low",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Interpolation, pp. 11-19 to 11-20, Figure 11-21",
+  "note": "الصف الأدنى في مثال الاستيفاء",
+  "status": "verified"
+ },
+ {
+  "key": "phak.interp_alt_high",
+  "value": 3000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Interpolation, pp. 11-19 to 11-20, Figure 11-21",
+  "note": "الصف الأعلى في مثال الاستيفاء؛ وهو أيضاً الارتفاع الضغطي في Sample Problem 3، ص 11-21",
+  "status": "verified"
+ },
+ {
+  "key": "phak.interp_alt",
+  "value": 2500,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Interpolation, pp. 11-19 to 11-20, Figure 11-21",
+  "note": "الارتفاع المطلوب بين الصفين",
+  "status": "verified"
+ },
+ {
+  "key": "phak.interp_low",
+  "value": 1115,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Interpolation, pp. 11-19 to 11-20, Figure 11-21",
+  "note": "مسافة الدرج في الصف الأدنى؛ الرقم نفسه في Figure 11-24",
+  "status": "verified"
+ },
+ {
+  "key": "phak.interp_high",
+  "value": 1230,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Interpolation, pp. 11-19 to 11-20, Figure 11-21",
+  "note": "مسافة الدرج في الصف الأعلى؛ الرقم نفسه في Figure 11-24",
+  "status": "verified"
+ },
+ {
+  "key": "phak.interp_mid",
+  "value": 1173,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Interpolation, pp. 11-19 to 11-20, Figure 11-21",
+  "note": "جواب الكتاب بعد التقريب: (1115 + 1230) ÷ 2 = 1172.5",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_note_pct",
+  "value": 10,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22, note 2",
+  "note": "النسبة في ملاحظة الريح، للأمامية وللخلفية؛ والملاحظة نفسها في NAV3-IM، ص 5-14",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_note_head",
+  "value": 9,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22, note 2",
+  "note": "كل 9 عقد من ريح أمامية؛ والملاحظة نفسها في NAV3-IM، ص 5-14",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_note_tail",
+  "value": 2,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22, note 2",
+  "note": "كل عقدتين من ريح خلفية؛ والملاحظة نفسها في NAV3-IM، ص 5-14",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_note_tail_max",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22, note 2",
+  "note": "أكبر ريح خلفية تغطيها الملاحظة؛ والملاحظة نفسها في NAV3-IM، ص 5-14",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_note_grass",
+  "value": 15,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22, note 3",
+  "note": "من رقم الدرج، وتضاف إلى المسافتين؛ والملاحظة نفسها في NAV3-IM، ص 5-14",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_weight",
+  "value": 2400,
+  "unit": "lb",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21",
+  "note": "وزن المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_oat",
+  "value": 30,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21",
+  "note": "حرارة المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_wind",
+  "value": 18,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21",
+  "note": "الريح الأمامية في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_roll",
+  "value": 1325,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21; Chapter 11, Figure 11-24, p. 11-22",
+  "note": "مسافة الدرج قبل تصحيح الريح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_total",
+  "value": 2480,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21; Chapter 11, Figure 11-24, p. 11-22",
+  "note": "المسافة الكلية قبل تصحيح الريح",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_cut",
+  "value": 20,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21",
+  "note": "18 عقدة ضعف 9، فالتخفيض ضعف 10 بالمئة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_roll_wind",
+  "value": 1060,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21",
+  "note": "1325 − 265",
+  "status": "verified"
+ },
+ {
+  "key": "phak.to_ex_total_wind",
+  "value": 1984,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Sample Problem 3, p. 11-21",
+  "note": "2480 − 496",
+  "status": "verified"
+ },
+ {
+  "key": "phak.misprint_roll",
+  "value": 2145,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22",
+  "note": "وزن 2000 lb، ارتفاع 5000 ft، حرارة 30 °C: رقم مطبوع خطأ، لأنه أكبر من المسافة الكلية في الخانة نفسها؛ والخطأ نفسه في الصفين 6000 و7000",
+  "status": "verified"
+ },
+ {
+  "key": "phak.misprint_total",
+  "value": 1925,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-24, p. 11-22",
+  "note": "المسافة الكلية المطبوعة في الخانة نفسها",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wc_ex_rwy",
+  "value": 170,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Crosswind and Headwind Component Chart, Sample Problem 10, pp. 11-25 to 11-26",
+  "note": "اتجاه المدرج 17 في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wc_ex_from",
+  "value": 140,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Crosswind and Headwind Component Chart, Sample Problem 10, pp. 11-25 to 11-26",
+  "note": "اتجاه الريح في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wc_ex_wind",
+  "value": 25,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Crosswind and Headwind Component Chart, Sample Problem 10, pp. 11-25 to 11-26",
+  "note": "سرعة الريح في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wc_ex_angle",
+  "value": 30,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Crosswind and Headwind Component Chart, Sample Problem 10, pp. 11-25 to 11-26",
+  "note": "170 − 140",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wc_ex_head",
+  "value": 22,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Crosswind and Headwind Component Chart, Sample Problem 10, pp. 11-25 to 11-26",
+  "note": "مقروء من المخطط؛ بالحساب 25 × جتا 30 = 21.7",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wc_ex_cross",
+  "value": 13,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Crosswind and Headwind Component Chart, Sample Problem 10, pp. 11-25 to 11-26",
+  "note": "مقروء من المخطط؛ بالحساب 25 × جا 30 = 12.5",
+  "status": "verified"
+ },
+ {
+  "key": "phak.grad_ex_pct",
+  "value": 3,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Runway Surface and Gradient, p. 11-13",
+  "note": "مثال الكتاب: a 3 percent gradient",
+  "status": "verified"
+ },
+ {
+  "key": "phak.grad_ex_run",
+  "value": 100,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Runway Surface and Gradient, p. 11-13",
+  "note": "طول المدرج في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.grad_ex_rise",
+  "value": 3,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Runway Surface and Gradient, p. 11-13",
+  "note": "تغير الارتفاع لكل 100 قدم في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "perf.slope_weight_ex",
+  "value": 77,
+  "unit": "lb",
+  "source_id": "NAV3-IM",
+  "loc": "Section 2, Weight Limits, maximum takeoff weight, p. 2-8; method: PHAK Chapter 5, p. 5-24",
+  "note": "حساب: 2550 × 0.03 = 76.5. جزء الوزن على طول المسار = الوزن × جيب الزاوية، وهو في الميول الصغيرة يساوي نسبة الميل",
+  "status": "verified"
+ },
+ {
+  "key": "aim.half_way_pct",
+  "value": 70,
+  "unit": "%",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-6-8, Use of Runway Half-way Signs at Unimproved Airports, pp. 7-6-8 to 7-6-9",
+  "note": "نسبة من سرعة مغادرة الأرض عند منتصف المدرج؛ وحدود القاعدة a وb وc في الصفحتين نفسيهما",
+  "status": "verified"
+ },
+ {
+  "key": "perf.vx_vy_high",
+  "value": 10000,
+  "unit": "ft",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Normal Procedures, Enroute Climb, p. 4-32",
+  "note": "الارتفاع الذي تذكر عنده speed.vx_10000 وspeed.vy_10000",
+  "status": "verified"
+ },
+ {
+  "key": "phak.climb_ex_time",
+  "value": 30,
+  "unit": "s",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Angle of Climb (AOC) and Rate of Climb (ROC), pp. 11-7 to 11-8",
+  "note": "زمن الصعودين في المثال",
+  "status": "verified"
+ },
+ {
+  "key": "phak.climb_ex_ang_up",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Angle of Climb (AOC) and Rate of Climb (ROC), pp. 11-7 to 11-8",
+  "note": "الارتفاع المكتسب بأفضل زاوية",
+  "status": "verified"
+ },
+ {
+  "key": "phak.climb_ex_ang_fwd",
+  "value": 3000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Angle of Climb (AOC) and Rate of Climb (ROC), pp. 11-7 to 11-8",
+  "note": "المسافة فوق الأرض بأفضل زاوية",
+  "status": "verified"
+ },
+ {
+  "key": "phak.climb_ex_rate_up",
+  "value": 1500,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Angle of Climb (AOC) and Rate of Climb (ROC), pp. 11-7 to 11-8",
+  "note": "الارتفاع المكتسب بأفضل معدل",
+  "status": "verified"
+ },
+ {
+  "key": "phak.climb_ex_rate_fwd",
+  "value": 6000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Angle of Climb (AOC) and Rate of Climb (ROC), pp. 11-7 to 11-8",
+  "note": "المسافة فوق الأرض بأفضل معدل",
+  "status": "verified"
+ },
+ {
+  "key": "phak.climb_ex_rate_half",
+  "value": 750,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Angle of Climb (AOC) and Rate of Climb (ROC), pp. 11-7 to 11-8",
+  "note": "حساب: 1500 × 3000 / 6000، بمسار مستقيم",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wt_ex_big",
+  "value": 21,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Takeoff Performance, p. 11-15",
+  "note": "زيادة الوزن في مثال الكتاب الأول",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wt_ex_big_v",
+  "value": 10,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Takeoff Performance, p. 11-15",
+  "note": "زيادة سرعة مغادرة الأرض",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wt_ex_small",
+  "value": 10,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Takeoff Performance, p. 11-15",
+  "note": "زيادة الوزن في المثال الثاني",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wt_ex_small_v",
+  "value": 5,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Takeoff Performance, p. 11-15",
+  "note": "زيادة السرعة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wt_ex_small_to",
+  "value": 21,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Takeoff Performance, p. 11-15",
+  "note": "at least: زيادة مسافة الإقلاع",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wt_ex_low_tw",
+  "value": "25–30",
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Takeoff Performance, p. 11-15",
+  "note": "زيادة مسافة الإقلاع حين تكون نسبة الدفع إلى الوزن قليلة",
+  "status": "verified"
+ },
+ {
+  "key": "phak.wt_ex_small_ldg",
+  "value": 10,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-17",
+  "note": "زيادة مسافة الهبوط لزيادة الوزن نفسها",
+  "status": "verified"
+ },
+ {
+  "key": "phak.cr5_alt",
+  "value": 5000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_fuel",
+  "value": 38,
+  "unit": "gal",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "عمود 38 غالوناً بلا احتياطي في الجدول"
+ },
+ {
+  "key": "phak.cr5_a_rpm",
+  "value": 2700,
+  "unit": "RPM",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_a_tas",
+  "value": 134,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_a_gph",
+  "value": 9,
+  "unit": "gal/hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ مطبوع 9.0"
+ },
+ {
+  "key": "phak.cr5_a_end",
+  "value": 4.2,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ أعيد حسابه: 38 على 9.0 = 4.22"
+ },
+ {
+  "key": "phak.cr5_a_range",
+  "value": 565,
+  "unit": "mi",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ ميل أرضي؛ أعيد حسابه: 134 × 4.22 = 566"
+ },
+ {
+  "key": "phak.cr5_b_rpm",
+  "value": 2400,
+  "unit": "RPM",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_b_tas",
+  "value": 116,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_b_gph",
+  "value": 6.9,
+  "unit": "gal/hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_b_end",
+  "value": 5.5,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ أعيد حسابه: 38 على 6.9 = 5.51"
+ },
+ {
+  "key": "phak.cr5_b_range",
+  "value": 635,
+  "unit": "mi",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ ميل أرضي؛ أعيد حسابه: 116 × 5.5 = 638، والجدول مقرّب إلى 5"
+ },
+ {
+  "key": "phak.cr5_c_rpm",
+  "value": 2200,
+  "unit": "RPM",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_c_tas",
+  "value": 100,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي"
+ },
+ {
+  "key": "phak.cr5_c_gph",
+  "value": 6,
+  "unit": "gal/hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ مطبوع 6.0"
+ },
+ {
+  "key": "phak.cr5_c_end",
+  "value": 6.3,
+  "unit": "hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ أعيد حسابه: 38 على 6.0 = 6.33"
+ },
+ {
+  "key": "phak.cr5_c_range",
+  "value": 630,
+  "unit": "mi",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "صف 5000 قدم في جدول الكتاب المطبوع، لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير، بلا احتياطي؛ ميل أرضي؛ أعيد حسابه: 100 × 6.3 = 630"
+ },
+ {
+  "key": "phak.cr5_b_pct",
+  "value": 61,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "جدول الكتاب المطبوع لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير؛ صف 2400 دورة، 5000 قدم؛ نسبة من القدرة الفرملية"
+ },
+ {
+  "key": "phak.cr75_alt",
+  "value": 7500,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "مجموعة الصفوف التالية بعد 5000 قدم في الجدول نفسه"
+ },
+ {
+  "key": "phak.cr75_b_tas",
+  "value": 113,
+  "unit": "mph",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "جدول الكتاب المطبوع لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير؛ صف 2400 دورة، 7500 قدم"
+ },
+ {
+  "key": "phak.cr75_b_gph",
+  "value": 6.7,
+  "unit": "gal/hr",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Figure 11-27, p. 11-24",
+  "status": "verified",
+  "note": "جدول الكتاب المطبوع لطائرة مثال لا لطائرة 172S: 2300 lb، جو قياسي، بلا ريح، خليط فقير؛ صف 2400 دورة، 7500 قدم"
+ },
+ {
+  "key": "phak.ldgx_cross",
+  "value": 50,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ الارتفاع فوق الأرض الذي تُقاس منه المسافة"
+ },
+ {
+  "key": "phak.ldgx_runway",
+  "value": 3500,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S"
+ },
+ {
+  "key": "phak.ldgx_late",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ ما مرّ من المدرج قبل عبور ارتفاع 50 قدماً"
+ },
+ {
+  "key": "phak.ldgx_plan",
+  "value": 1600,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ من ارتفاع 50 قدماً، بسرعة 70 عقدة"
+ },
+ {
+  "key": "phak.ldgx_v_plan",
+  "value": 70,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S"
+ },
+ {
+  "key": "phak.ldgx_v_real",
+  "value": 80,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ الكتاب يسميها زيادة عشرة بالمئة، وهي 14 بالمئة"
+ },
+ {
+  "key": "phak.ldgx_wind",
+  "value": 10,
+  "unit": "kt",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ ريح خلفية"
+ },
+ {
+  "key": "phak.ldgx_pct",
+  "value": 20,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "مثال الكتاب المطبوع لطائرة مثال، لا لطائرة 172S؛ النسبة التي يضيفها الكتاب للسرعة الزائدة، ثم للريح الخلفية"
+ },
+ {
+  "key": "phak.ldgx_speed",
+  "value": 1920,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Landing Performance, p. 11-18",
+  "status": "verified",
+  "note": "1600 × 1.2 = 1920، كما هو مطبوع"
+ },
+ {
+  "key": "awh.mx_wind_dir",
+  "value": 220,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Group, p. 24-10",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب؛ بالنسبة إلى الشمال الحقيقي"
+ },
+ {
+  "key": "awh.mx_wind",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Group, p. 24-10",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب"
+ },
+ {
+  "key": "awh.mx_gust",
+  "value": 25,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Wind Group, p. 24-10",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب"
+ },
+ {
+  "key": "awh.mx_var_a",
+  "value": 180,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Variable Wind Direction, pp. 24-10 to 24-11",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب"
+ },
+ {
+  "key": "awh.mx_var_b",
+  "value": 250,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Variable Wind Direction, pp. 24-10 to 24-11",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب"
+ },
+ {
+  "key": "awh.var_deg",
+  "value": 60,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Variable Wind Direction (speed greater than 6 kt), p. 24-10",
+  "status": "verified",
+  "note": "أقل تغير في الاتجاه تُكتب بعده مجموعة التغير، والريح أسرع من 6 عقد"
+ },
+ {
+  "key": "awh.var_speed",
+  "value": 6,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Variable Wind Direction (speed greater than 6 kt), p. 24-10",
+  "status": "verified",
+  "note": "تُكتب مجموعة التغير فوق هذه السرعة، وعندها أو تحتها قد تُكتب VRB"
+ },
+ {
+  "key": "awh.mx_vis",
+  "value": "3/4",
+  "unit": "SM",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Visibility Group, p. 24-11",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب"
+ },
+ {
+  "key": "awh.mx_rvr",
+  "value": 2600,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Runway Visual Range (RVR) Group, p. 24-11",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب؛ المدرج 17 الأيسر"
+ },
+ {
+  "key": "awh.mx_base",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Sky Condition Group, pp. 24-15 to 24-16",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب؛ مئات الأقدام فوق سطح المطار: 010"
+ },
+ {
+  "key": "awh.mx_temp",
+  "value": 18,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Temperature/Dewpoint Group, p. 24-18",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب"
+ },
+ {
+  "key": "awh.mx_dew",
+  "value": 16,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Temperature/Dewpoint Group, p. 24-18",
+  "status": "verified",
+  "note": "تقرير المثال المطبوع في الكتاب"
+ },
+ {
+  "key": "awh.fog_limit",
+  "value": "5/8",
+  "unit": "SM",
+  "source_id": "AIM",
+  "loc": "FIG 7-1-23, weather phenomena, p. 7-1-80",
+  "status": "verified",
+  "note": "الضباب FG تحت هذه الرؤية، والغبش BR عندها أو فوقها"
+ },
+ {
+  "key": "awh.taf_radius",
+  "value": 5,
+  "unit": "SM",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Terminal Aerodrome Forecast (TAF), p. 27-6",
+  "status": "verified",
+  "note": "نصف قطر الدائرة حول وسط المدارج التي تصفها النشرة"
+ },
+ {
+  "key": "awh.tempo_max",
+  "value": 1,
+  "unit": "hr",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Temporary (TEMPO) Group, p. 27-16",
+  "status": "verified",
+  "note": "أطول مدة لكل نوبة، ومجموع النوبات أقل من نصف الفترة"
+ },
+ {
+  "key": "awh.prob",
+  "value": 30,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Probability (PROB) Group, p. 27-17",
+  "status": "verified",
+  "note": "PROB30 لعاصفة رعدية أو هطول"
+ },
+ {
+  "key": "awh.tx_dir1",
+  "value": 130,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب؛ بالنسبة إلى الشمال الحقيقي"
+ },
+ {
+  "key": "awh.tx_spd1",
+  "value": 12,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.tx_p6",
+  "value": 6,
+  "unit": "SM",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب؛ الحرف P: أكثر من"
+ },
+ {
+  "key": "awh.tx_bkn100",
+  "value": 10000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب؛ فوق سطح المطار"
+ },
+ {
+  "key": "awh.tx_ws_h",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Non-Convective Low-Level Wind Shear, pp. 27-14 to 27-15; example p. 27-18",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب؛ أعلى طبقة القص فوق سطح المطار"
+ },
+ {
+  "key": "awh.tx_ws_dir",
+  "value": 350,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.tx_ws_spd",
+  "value": 35,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.tx_vis5",
+  "value": 5,
+  "unit": "SM",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.tx_gust",
+  "value": 25,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.tx_bkn080",
+  "value": 8000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.tx_vis3",
+  "value": 3,
+  "unit": "SM",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.tx_cb",
+  "value": 3000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, TAF Examples, pp. 27-18 to 27-19",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الكتاب"
+ },
+ {
+  "key": "awh.fb_no_wind",
+  "value": 1500,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, FB Wind and Temperature Aloft Forecast, p. 27-4",
+  "status": "verified",
+  "note": "لا تصدر الرياح لمستوى أقرب من هذا إلى ارتفاع المحطة"
+ },
+ {
+  "key": "awh.fb_no_temp",
+  "value": 2500,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 27, FB Wind and Temperature Aloft Forecast, p. 27-4",
+  "status": "verified",
+  "note": "لا تصدر الحرارة لمستوى أقرب من هذا إلى ارتفاع المحطة"
+ },
+ {
+  "key": "awh.fb_light",
+  "value": 5,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, FB Wind and Temperature Aloft Forecast, p. 27-4",
+  "status": "verified",
+  "note": "أقل من هذه السرعة تُكتب 9900"
+ },
+ {
+  "key": "awh.fb_dir6",
+  "value": 170,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd6",
+  "value": 9,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp6",
+  "value": 6,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_dir9",
+  "value": 200,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd9",
+  "value": 18,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp9",
+  "value": 0,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_dir12",
+  "value": 210,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd12",
+  "value": 30,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp12",
+  "value": -6,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_dir39",
+  "value": 250,
+  "unit": "°",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_spd39",
+  "value": 102,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.fb_temp39",
+  "value": -52,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Table 27-1, Wind and Temperature Aloft Forecast Decoding Examples, p. 27-5",
+  "status": "verified",
+  "note": "نشرة المثال المطبوعة في الصفحة"
+ },
+ {
+  "key": "awh.isobar_step",
+  "value": 4,
+  "unit": "mb",
+  "source_id": "AWH",
+  "loc": "Chapter 25, Weather Chart Analysis Procedure, Step 1, p. 25-5",
+  "status": "verified",
+  "note": "الفرق المعتاد بين خطي ضغط متجاورين على خريطة التحليل السطحي"
+ },
+ {
+  "key": "awh.prog_chance",
+  "value": 25,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Short-Range Surface Prognostic (Prog) Charts, Precipitation, p. 27-49",
+  "status": "verified",
+  "note": "بداية الدرجة الفاتحة: احتمال هطول من هذه النسبة إلى أقل من نسبة الدرجة الداكنة"
+ },
+ {
+  "key": "awh.prog_likely",
+  "value": 55,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 27, Short-Range Surface Prognostic (Prog) Charts, Precipitation, p. 27-49",
+  "status": "verified",
+  "note": "بداية الدرجة الداكنة: احتمال هطول بهذه النسبة أو أكثر"
+ },
+ {
+  "key": "awh.echo_rain",
+  "value": 15,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 15, Intensity of Liquid Precipitation, p. 15-17; Chapter 24, Echo Intensities, p. 24-40",
+  "status": "verified",
+  "note": "عند هذه القيمة وما فوقها يكون الصدى عادة من مطر، وتحتها من غيوم أو غبار أو حشرات"
+ },
+ {
+  "key": "awh.echo_light",
+  "value": 26,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Echo Intensities, Table 24-8, p. 24-40",
+  "status": "verified",
+  "note": "تحت هذه القيمة «خفيف»، ومنها يبدأ «متوسط»"
+ },
+ {
+  "key": "awh.echo_mod",
+  "value": 40,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Echo Intensities, Table 24-8, p. 24-40",
+  "status": "verified",
+  "note": "آخر «متوسط»، وفوقها «غزير»"
+ },
+ {
+  "key": "awh.echo_heavy",
+  "value": 50,
+  "unit": "dBZ",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Echo Intensities, Table 24-8, p. 24-40",
+  "status": "verified",
+  "note": "آخر «غزير»، وفوقها «بالغ الشدة»"
+ },
+ {
+  "key": "awh.beam_range",
+  "value": 124,
+  "unit": "NM",
+  "source_id": "AWH",
+  "loc": "Chapter 15, Radar Beam Overshooting and Undershooting, p. 15-10",
+  "status": "verified",
+  "note": "مثال مطبوع: بُعد عن الرادار يقابله ارتفاع أدنى شعاع"
+ },
+ {
+  "key": "awh.beam_height",
+  "value": 18000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 15, Radar Beam Overshooting and Undershooting, p. 15-10",
+  "status": "verified",
+  "note": "مثال مطبوع: ارتفاع أدنى شعاع تقريباً عند ذلك البعد"
+ },
+ {
+  "key": "awh.scan_time",
+  "value": "4–11",
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 24, WSR-88D, Issuance, p. 24-37",
+  "status": "verified",
+  "note": "زمن مسحة كاملة بكل زوايا الهوائي"
+ },
+ {
+  "key": "awh.radar_late",
+  "value": "15–20",
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Limitations, p. 24-43; Chapter 22, p. 22-21",
+  "status": "verified",
+  "note": "قد تكون صورة الرادار المنقولة أقدم بهذا المقدار من العمر المكتوب عليها"
+ },
+ {
+  "key": "awh.geo_height",
+  "value": 22000,
+  "unit": "mi",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Satellite Observations, Description, p. 24-45",
+  "status": "verified",
+  "note": "ارتفاع تقريبي للأقمار الثابتة فوق خط الاستواء"
+ },
+ {
+  "key": "awh.ir_high",
+  "value": -50,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Infrared (IR) Imagery, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لحرارة غيمة عالية جداً"
+ },
+ {
+  "key": "awh.ir_low",
+  "value": 5,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Infrared (IR) Imagery, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لحرارة غيمة قريبة من سطح الأرض"
+ },
+ {
+  "key": "awh.ir_land",
+  "value": 20,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Infrared (IR) Imagery, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لحرارة اليابسة"
+ },
+ {
+  "key": "awh.albedo_ex",
+  "value": 72,
+  "unit": "%",
+  "source_id": "AWH",
+  "loc": "Chapter 24, Visible Image Data Legend, p. 24-47",
+  "status": "verified",
+  "note": "مثال مطبوع لنسبة الضوء المنعكس عن هدف في الصورة المرئية"
+ },
+ {
+  "key": "awh.cell_life",
+  "value": 30,
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Thunderstorm Cell Life Cycle, p. 22-2",
+  "status": "verified",
+  "note": "عمر الخلية الواحدة من أوله إلى آخره، رقم نموذجي"
+ },
+ {
+  "key": "phak.cell_mature",
+  "value": 15,
+  "unit": "min",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Thunderstorms, p. 12-22",
+  "status": "verified",
+  "note": "زمن تقريبي حتى تصل العاصفة إلى المرحلة الناضجة"
+ },
+ {
+  "key": "awh.cell_updraft",
+  "value": 3000,
+  "unit": "ft/min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Thunderstorm Cell Life Cycle, p. 22-2",
+  "status": "verified",
+  "note": "قد يتجاوزها التيار الصاعد في مرحلة الركام البرجي"
+ },
+ {
+  "key": "phak.gust_ahead",
+  "value": 15,
+  "unit": "mi",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Turbulence, p. 12-24",
+  "status": "verified",
+  "note": "أبعد مسافة مذكورة لجبهة الهبّات أمام الهطول"
+ },
+ {
+  "key": "awh.mb_width",
+  "value": 2.5,
+  "unit": "mi",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8",
+  "status": "verified",
+  "note": "أكبر قطر معتاد لمنطقة التيار الهابط الانفجاري كما هو مطبوع: أقل من هذا"
+ },
+ {
+  "key": "awh.mb_life",
+  "value": "5–15",
+  "unit": "min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8",
+  "status": "verified",
+  "note": "عمر التيار الهابط الانفجاري الواحد كما هو مطبوع"
+ },
+ {
+  "key": "awh.mb_down",
+  "value": 6000,
+  "unit": "ft/min",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8; AIM 7-1-24, p. 7-1-63",
+  "status": "verified",
+  "note": "أقوى تيار هابط مذكور، وليس المعتاد"
+ },
+ {
+  "key": "awh.mb_loss",
+  "value": "30–90",
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 22, Downburst and Microburst, p. 22-8",
+  "status": "verified",
+  "note": "مدى الفقدان المطبوع بين الريح الأمامية والخلفية"
+ },
+ {
+  "key": "aim.mb_grow",
+  "value": 5,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-24, Microbursts, pp. 7-1-63 to 7-1-64",
+  "status": "verified",
+  "note": "تستمر الريح الأفقية بالاشتداد هذه المدة تقريباً بعد أن يضرب التيار الأرض"
+ },
+ {
+  "key": "aim.mb_alert_loss",
+  "value": 35,
+  "unit": "kt",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-24, Microburst Alerts, example, p. 7-1-69",
+  "status": "verified",
+  "note": "مثال الإنذار المطبوع في AIM"
+ },
+ {
+  "key": "aim.mb_alert_dist",
+  "value": 2,
+  "unit": "mi",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-24, Microburst Alerts, example, p. 7-1-69",
+  "status": "verified",
+  "note": "بعد أول لقاء عن المدرج على المسار النهائي في المثال نفسه"
+ },
+ {
+  "key": "awh.ice_clear_t",
+  "value": -10,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Icing Factors, p. 20-3",
+  "status": "verified",
+  "note": "الجليد الشفاف أكثر حدوثاً في هواء أدفأ من هذا؛ الصفحة نفسها تصفه بأنه توجيه عام فقط"
+ },
+ {
+  "key": "awh.ice_rime_t",
+  "value": -15,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Icing Factors, p. 20-3",
+  "status": "verified",
+  "note": "الجليد الخشن أكثر حدوثاً في هواء أبرد من هذا؛ الصفحة نفسها تصفه بأنه توجيه عام فقط"
+ },
+ {
+  "key": "awh.ice_cold_end",
+  "value": -20,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 20, Supercooled Water and Icing Factors, pp. 20-2 to 20-3",
+  "status": "verified",
+  "note": "معظم التجمد بين درجة التجمد وهذه الدرجة، وتحتها تكون الغيوم من بلورات جليد غالباً"
+ },
+ {
+  "key": "aim.ice_expect",
+  "value": "−10 إلى +2",
+  "unit": "°C",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-1-19 b, p. 7-1-56",
+  "status": "verified",
+  "note": "مدى الحرارة الذي يطلب AIM توقع الجليد فيه مع هطول مرئي أو قطرات غيمة",
+  "value_en": "−10 to +2"
+ },
+ {
+  "key": "nav3.ice_edge",
+  "value": 0.25,
+  "unit": "in",
+  "source_id": "NAV3-IM",
+  "loc": "Section 3, Inadvertent Icing Encounter During Flight, step 6, p. 3-12",
+  "status": "verified",
+  "note": "سماكة الجليد على الحافة الأمامية التي يحذر الدليل من آثارها"
+ },
+ {
+  "key": "awh.fog_spread",
+  "value": 2,
+  "unit": "°C",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Fog, p. 18-2",
+  "status": "verified",
+  "note": "نادراً ما يتكون الضباب إذا زاد الفرق بين الحرارة ونقطة الندى على هذا"
+ },
+ {
+  "key": "awh.fog_rad_wind",
+  "value": 5,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Radiation Fog, p. 18-3",
+  "status": "verified",
+  "note": "ريح حتى هذا المقدار تقريباً تخلط الهواء قليلاً وتعمّق الضباب الإشعاعي، والأقوى تبدده أو ترفعه"
+ },
+ {
+  "key": "awh.fog_adv_wind",
+  "value": 15,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 18, Advection Fog, p. 18-4; PHAK Chapter 12, p. 12-15",
+  "status": "verified",
+  "note": "ريح حتى هذا المقدار تقريباً تعمّق ضباب الانتقال، والأقوى ترفعه إلى غيوم طبقية منخفضة"
+ },
+ {
+  "key": "awh.ridge_wind",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "AWH",
+  "loc": "Chapter 16, Other Phenomena, p. 16-16; Chapter 19, Low-Level Mountain Flying, p. 19-10",
+  "status": "verified",
+  "note": "ريح عند مستوى القمة تُعدّ من هذا الحد قوية؛ يُشتبه بعدها باضطراب خلف الأرض الوعرة"
+ },
+ {
+  "key": "aim.mtn_wind_limit",
+  "value": 35,
+  "unit": "mph",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-6-7, Mountain Flying, p. 7-6-6",
+  "status": "verified",
+  "note": "لا تطر بطائرة خفيفة إذا زادت الريح عند الارتفاع المنوي على هذا (ميل بري في الساعة كما هو مطبوع)"
+ },
+ {
+  "key": "aim.lee_downdraft",
+  "value": "1500–2000",
+  "unit": "ft/min",
+  "source_id": "AIM",
+  "loc": "Paragraph 7-6-7, Mountain Flying, p. 7-6-6",
+  "status": "verified",
+  "note": "تيارات هابطة ليست نادرة على الجهة المحمية من الريح"
+ },
+ {
+  "key": "awh.cat_level",
+  "value": 15000,
+  "unit": "ft",
+  "source_id": "AWH",
+  "loc": "Chapter 19, Clear-Air Turbulence (CAT), p. 19-6; AIM Table 7-1-11, p. 7-1-61",
+  "status": "verified",
+  "note": "الارتفاع الذي يحدث فوقه الاضطراب في الهواء الصافي عادة"
+ },
+ {
+  "key": "vor.rx_height",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-22",
+  "status": "verified",
+  "note": "الارتفاع فوق الأرض في المثال المطبوع لمدى استقبال محطة VOR"
+ },
+ {
+  "key": "vor.rx_range",
+  "value": "40–45",
+  "unit": "miles",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-22",
+  "status": "verified",
+  "note": "مدى الاستقبال التقريبي عند الارتفاع المذكور في المثال؛ الكتاب يقول miles ولا يحدد النوع. حساب خط النظر على كرة الأرض يعطي قيمة قريبة بالميل البري"
+ },
+ {
+  "key": "vor.icpt_ex_diff",
+  "value": 45,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "مثال الاعتراض المطبوع: الفرق بين الشعاع 205 والشعاع 160"
+ },
+ {
+  "key": "vor.icpt_ex_angle",
+  "value": 90,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "مثال الاعتراض المطبوع: ضعف الفرق، والرسم في الصفحة التالية (Figure 9-16)"
+ },
+ {
+  "key": "vor.icpt_min",
+  "value": 20,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "أصغر زاوية اعتراض في القاعدة المطبوعة"
+ },
+ {
+  "key": "vor.icpt_max",
+  "value": 90,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "أكبر زاوية اعتراض في القاعدة المطبوعة؛ وPHAK ص 16-27 يذكر الحد نفسه"
+ },
+ {
+  "key": "vor.deg_dist",
+  "value": 60,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-27",
+  "status": "verified",
+  "note": "البعد عن المحطة الذي يكون عنده عرض الدرجة الواحدة ميلاً بحرياً واحداً"
+ },
+ {
+  "key": "vor.deg_width",
+  "value": 1,
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-27",
+  "status": "verified",
+  "note": "عرض الدرجة الواحدة عند البعد المذكور؛ الحساب الدقيق 1.05، والكتاب يقرّبه"
+ },
+ {
+  "key": "vor.track_ex_first",
+  "value": 10,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-26",
+  "status": "verified",
+  "note": "مثال التتبع المطبوع: التصحيح الأول، الاتجاه 360 لمسار 350"
+ },
+ {
+  "key": "vor.track_ex_second",
+  "value": 5,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, p. 16-26",
+  "status": "verified",
+  "note": "مثال التتبع المطبوع: التصحيح الثاني، الاتجاه 355 لمسار 350"
+ },
+ {
+  "key": "vor.track_first",
+  "value": 20,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-14",
+  "status": "verified",
+  "note": "التصحيح الأول المقترح للرجوع إلى المسار عند تحرك الإبرة، ثم يُنصّف"
+ },
+ {
+  "key": "vor.align_error",
+  "value": 1,
+  "unit": "°",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-16",
+  "status": "verified",
+  "note": "دقة اتجاه أشعة المحطة: زائد أو ناقص هذه القيمة عموماً؛ وPHAK ص 16-23 يذكر القيمة نفسها. لا تشمل خطأ جهاز الاستقبال"
+ },
+ {
+  "key": "dme.ex_height",
+  "value": 12000,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-52 (Figure 11-122)",
+  "status": "verified",
+  "note": "ارتفاع الطائرة التقريبي في الرسم"
+ },
+ {
+  "key": "dme.ex_slant",
+  "value": "13.0",
+  "unit": "NM",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-52 (Figure 11-122)",
+  "status": "verified",
+  "note": "المسافة المائلة في الرسم؛ أعدنا الحساب بالمثلث فوافق"
+ },
+ {
+  "key": "dme.ex_ground",
+  "value": "12.8",
+  "unit": "NM",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-52 (Figure 11-122)",
+  "status": "verified",
+  "note": "المسافة على الأرض في الرسم نفسه"
+ },
+ {
+  "key": "dme.over_reading",
+  "value": "1.0",
+  "unit": "NM",
+  "source_id": "PHAK",
+  "loc": "Chapter 16, pp. 16-27 to 16-28",
+  "status": "verified",
+  "note": "قراءة DME فوق المحطة تماماً على ارتفاع ميل بحري واحد فوقها"
+ },
+ {
+  "key": "dme.rule_height",
+  "value": 1000,
+  "unit": "ft",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-19",
+  "status": "verified",
+  "note": "قاعدة إهمال الفرق: لكل هذا القدر من الارتفاع فوق المحطة"
+ },
+ {
+  "key": "dme.rule_dist",
+  "value": 1,
+  "unit": "NM",
+  "source_id": "IFH",
+  "loc": "Chapter 9, p. 9-19",
+  "status": "verified",
+  "note": "قاعدة إهمال الفرق: هذا البعد أو أكثر؛ الصفحة تكتب one mile، والفصل يقيس DME بالميل البحري"
+ },
+ {
+  "key": "aim.ndb_band",
+  "value": "190–535",
+  "unit": "kHz",
+  "source_id": "AIM",
+  "loc": "Chapter 1, 1-1-2, p. 1-1-1",
+  "status": "verified",
+  "note": "المدى المعتاد لمنارات NDB حسب FAA؛ مطابق لـIFH Chapter 9, p. 9-3. تذكر AIM أن مدى ICAO أوسع"
+ },
+ {
+  "key": "aim.sat_fix_delay",
+  "value": 2,
+  "unit": "hr",
+  "source_id": "AIM",
+  "loc": "Chapter 1, 1-1-17 a3, p. 1-1-26",
+  "status": "verified",
+  "note": "أقصى تأخير يذكره AIM قبل أن يكتشف قسم التحكم إرسالاً خاطئاً من قمر ويصححه"
+ },
+ {
+  "key": "im.raim_verify",
+  "value": 15,
+  "unit": "min",
+  "source_id": "IM",
+  "loc": "Section 9, Supplement 19, p. S19-13 and S19-14",
+  "status": "verified",
+  "note": "أو حسب قواعد البلد؛ والملحق 5 لجهاز أقدم يذكر الرقم نفسه في p. S5-12"
+ },
+ {
+  "key": "aim.adsb_uat",
+  "value": 978,
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "Chapter 4, 4-5-7 a2, p. 4-5-14",
+  "status": "verified",
+  "note": "وصلة UAT في الولايات المتحدة؛ وعليها وحدها خدمة FIS-B (4-5-9 a، ص 4-5-21)"
+ },
+ {
+  "key": "aim.adsb_1090",
+  "value": 1090,
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "Chapter 4, 4-5-7 a2, p. 4-5-14",
+  "status": "verified",
+  "note": "التردد نفسه الذي تعمل عليه أجوبة المرسل المجيب"
+ },
+ {
+  "key": "aim.tisb_update",
+  "value": "3–13",
+  "unit": "s",
+  "source_id": "AIM",
+  "loc": "Chapter 4, 4-5-8 d2(c), p. 4-5-20",
+  "status": "verified",
+  "note": "حسب نوع الرادار في منطقة التغطية؛ ويقابله في ADS-B نحو مرة كل ثانية"
  }
 ]

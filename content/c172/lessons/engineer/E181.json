@@ -1,0 +1,306 @@
+{
+ "id": "E181",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 181,
+ "title_ar": "القطع المشكوك باعتمادها",
+ "title_en": "Suspected unapproved parts",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يفحص القطعة وورقتها كسؤالين منفصلين، ويصنّف الحالات الأربع.",
+  "أن يذكر علامات تدعو إلى الشك عند الاستلام وأثناء الفحص.",
+  "أن يعزل القطعة المشتبه بها ويبلغ عنها دون أن يتلف الدليل.",
+  "أن يفرّق بين الأسماء الأمريكية وما يُتّبع محلياً."
+ ],
+ "objectives_en": [
+  "Check the part and its paper as two separate questions, and sort the four cases.",
+  "Name signs that raise a doubt on arrival and during an inspection.",
+  "Put a suspected part apart and report it without destroying the evidence.",
+  "Tell the U.S. names from what is followed locally."
+ ],
+ "summary_ar": "برغيان متشابهان، أحدهما قد ينكسر تحت الحمل. القطعة وورقتها سؤالان، ولا يُركّب إلا ما نجح في الاثنين. وما عداه يُعزل ويُسأل عنه الصانع ويُبلّغ عنه.",
+ "summary_en": "Two bolts look alike, and one of them may break under load. The part and its paper are two questions, and only what passes both is fitted. Anything else is put apart, the manufacturer is asked and it is reported.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "سعر أقل وعلبة مفتوحة",
+   "heading_en": "A lower price and an open box",
+   "text": "طلبت الورشة حلقات إحكام (Seals) لمكبح طائرة 172S. وصلت من بائع جديد، أرخص من المعتاد، في كيس غير مختوم. المقاس صحيح واللون أسود كالقديمة. والورقة التي معها صورة، والاسم عليها غير واضح.\n\nهل تركّبها؟ قد تكون سليمة. لكنك لا تستطيع أن تثبت ذلك، وهذا وحده يكفي لتتوقف. قطعة كهذه تسمى القطعة المشتبه بعدم اعتمادها (Suspected unapproved part, SUP). مرّ بك الاسم في الدرس E007، وهنا تتعلم كيف تلاحظها وماذا تفعل بها.",
+   "text_en": "The workshop ordered seals for the brake of a 172S. They came from a new seller, cheaper than usual, in a bag that is not sealed. The size is right and the colour is black like the old ones. And the paper with them is a copy, with a name that is not clear.\n\nDo you fit them? They may be good. But you cannot prove it, and that alone is enough to stop. Such a part is called a suspected unapproved part, SUP. You met the name in lesson E007; here you learn how to notice one and what to do with it."
+  },
+  {
+   "type": "text",
+   "heading": "القطعة وورقتها سؤالان",
+   "heading_en": "The part and its paper are two questions",
+   "text": "افحص القطعة وحدها، ثم الورقة وحدها. فتخرج أربع حالات يذكرها كتاب الفني العام الأمريكي.\n\nقطعة سليمة وورقة سليمة: هذه وحدها تُركّب، حسب دليل الصانع.\n\nقطعة سليمة وورقة ناقصة أو خاطئة: مشتبه بها.\n\nقطعة سيئة وورقة تبدو سليمة لكنها مزورة: مشتبه بها، وهي الأخطر لأن الورقة تطمئنك.\n\nقطعة سيئة وورقة سيئة: لا تُركّب أبداً.\n\nلاحظ أن الورقة الجيدة لا تصلح قطعة سيئة، وأن القطعة الجميلة لا تغني عن الورقة. وأوراق القطعة، ومنها بطاقة الإفراج المعتمدة (Authorized release certificate)، عرفتها في الدرس E064.",
+   "text_en": "Check the part by itself, then the paper by itself. This gives four cases, which the U.S. general maintenance handbook lists.\n\nGood part and good paper: only this one is fitted, by the manufacturer's manual.\n\nGood part and a missing or wrong paper: suspected.\n\nBad part and a paper that looks good but is false: suspected, and the most dangerous, because the paper reassures you.\n\nBad part and bad paper: never fitted.\n\nNotice that a good paper does not repair a bad part, and that a fine-looking part does not replace the paper. You met the papers of a part, the authorized release certificate among them, in lesson E064."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا يكفي أن تبدو مثلها؟",
+   "heading_en": "Why is it not enough to look the same?",
+   "text": "لأن المتانة لا تُرى. برغيان (Bolts) بالمقاس نفسه واللمعان نفسه، أحدهما من فولاذ عولج بالحرارة كما تطلب المواصفة، والآخر لا. الفرق لا يظهر إلا تحت الحمل، وقد يكون ذلك في الجو. وما تراه عينك هو العلامة على الرأس (الدرس E028): البرغي بلا علامة قليل المتانة.\n\nلذلك لا يُستعمل من البراغي والصواميل إلا ما يمكن تتبعه إلى مصدر معتمد. وما لا يُعرف مصدره قد يكون رديئاً أو مزيفاً (Counterfeit).",
+   "text_en": "Because strength cannot be seen. Two bolts have the same size and the same shine; one is of steel that was heat-treated as the specification asks, and the other is not. The difference shows only under load, and that may be in the air. What your eye can see is the mark on the head (lesson E028): a bolt with no mark is of low strength.\n\nSo only bolts and nuts that can be traced to an approved source are used. What has no known source may be substandard or counterfeit."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "twin_bolts",
+   "caption": "مثال تعليمي: برغيان متشابهان. ما يفرّق بينهما قبل الكسر هو العلامة والورقة.",
+   "caption_en": "A teaching example: two bolts that look alike. What tells them apart before one breaks is the mark and the paper.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.125,
+     "text": "برغيان جديدان بالمقاس نفسه واللمعان نفسه. لو نظرت إليهما فقط لركّبت أي واحد.",
+     "text_en": "Two new bolts, the same size and the same shine. If you only looked at them you would fit either."
+    },
+    {
+     "at": 0.135,
+     "show": 0.415,
+     "text": "يُشدّان بالحمل نفسه. الأول يصمد، والثاني يستطيل ثم ينكسر. الضعف كان داخله منذ البداية.",
+     "text_en": "They are pulled with the same load. The first holds, the second stretches and then breaks. The weakness was inside it from the start."
+    },
+    {
+     "at": 0.44,
+     "show": 0.63,
+     "text": "لا نكسر القطع لنعرفها. ننظر إلى العلامة على الرأس، ثم إلى الورقة: هل هي لهذه القطعة؟",
+     "text_en": "We do not break parts to know them. We look at the mark on the head, and then at the paper: is it for this part?"
+    },
+    {
+     "at": 0.65,
+     "show": 0.82,
+     "text": "سؤالان وأربع حالات. القطعة السليمة بورقتها السليمة هي وحدها التي تُركّب.",
+     "text_en": "Two questions, four cases. Only the good part with its good paper is fitted."
+    },
+    {
+     "at": 0.84,
+     "text": "المشتبه بها تُوسم وتُقفل مع ورقتها. ثم يُخبر المسؤول، ويُسأل الصانع، وتُبلّغ السلطة.",
+     "text_en": "The suspected one is tagged and locked away with its paper. Then the foreman is told, the maker is asked and the authority gets a report."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "كيف تلاحظها عند الاستلام",
+   "title_en": "How to notice it on arrival",
+   "items": [
+    "الغلاف: هل هو مختوم وعليه اسم المصدر؟ وهل فُتح وأُغلق من جديد؟",
+    "الرقم: طابق رقم القطعة على الغلاف وعلى القطعة وعلى الورقة مع كتالوج القطع المصوّر (IPC).",
+    "القطعة: ضعها بجانب القديمة. قارن العلامات والشكل واللون والوزن والحواف. وفي القواعد الأمريكية تحمل القطعة المصنوعة بموافقة تصنيع القطع (PMA) الحروف FAA-PMA واسم صاحب الموافقة ورقم القطعة.",
+    "آثار استعمال على قطعة تُباع جديدة: خدش، أو طلاء فوق صدأ، أو أثر مفتاح.",
+    "العمر: حلقات الإحكام لها مدة تخزين (Shelf life). اقرأ التاريخ على الكيس.",
+    "الورقة: من أصدرها؟ وهل تخص هذه القطعة نفسها؟ وهل فيها كشط أو تاريخ لا يُعقل؟"
+   ],
+   "items_en": [
+    "The package: is it sealed, with the name of the source on it? Has it been opened and closed again?",
+    "The number: compare the part number on the package, on the part and on the paper with the illustrated parts catalog (IPC).",
+    "The part: put it beside the old one. Compare the marks, the shape, the colour, the weight and the edges. Under the U.S. rules a part made under a Parts Manufacturer Approval (PMA) carries the letters FAA-PMA, the name of the holder and the part number.",
+    "Signs of use on a part sold as new: a scratch, paint over rust, the mark of a wrench.",
+    "The age: seals have a shelf life. Read the date on the bag.",
+    "The paper: who issued it? Is it for this very part? Is anything scraped out, or a date that cannot be right?"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "وماذا تفعل بها؟",
+   "heading_en": "And what do you do with it?",
+   "text": "أولاً: لا تركّبها، ولا تعدها إلى الرف. فقد يأخذها غيرك.\n\nثانياً: علّق عليها بطاقة، واعزلها في مكان مقفل مع غلافها وأوراقها كلها. هذا هو العزل (Quarantine)، وتبقى فيه حتى يُعرف أمرها.\n\nثالثاً: أخبر رئيس الورشة أو المسؤول عن الجودة. ثم يُسأل الصانع، فهو أعرف الناس بقطعته.\n\nرابعاً: تُبلّغ السلطة. في الولايات المتحدة تشرح النشرة الاستشارية (Advisory Circular) AC 21-29 كيف تُكتشف هذه القطع وكيف يُبلّغ عنها، ويُرسل البلاغ إلى سلطة الطيران هناك (FAA) باسم SUP Notification. هذه أسماء أمريكية. وفي العراق اتبع إجراء ورشتك وسلطة الطيران المدني العراقية.\n\nولا ترمِها ولا تردّها إلى البائع قبل أن يُقرر ذلك المسؤول. فهي الدليل، وقد يبيعها البائع لغيرك.",
+   "text_en": "First: do not fit it, and do not put it back on the shelf. Someone else may take it.\n\nSecond: hang a tag on it, and put it apart in a locked place with its package and all its papers. This is quarantine, and it stays there until its case is known.\n\nThird: tell the shop foreman or the person responsible for quality. Then the manufacturer is asked, for he knows his part best.\n\nFourth: the authority is told. In the United States the advisory circular AC 21-29 explains how such parts are detected and reported, and the report goes to the aviation authority there (FAA) under the name SUP Notification. These are U.S. names. In Iraq follow the procedure of your workshop and the Iraqi Civil Aviation Authority.\n\nDo not throw it away and do not return it to the seller before the responsible person decides. It is the evidence, and the seller may sell it to someone else."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "مشتبه بها لا تعني مزيفة",
+   "title_en": "Suspected does not mean counterfeit",
+   "text": "الشك سؤال وليس حكماً. كثيراً ما يكون النقص ورقة ضاعت، فيرسلها الصانع وتعود القطعة إلى الرف. لذلك لا تتهم أحداً. اكتب ما رأيته فقط، ودع غيرك يحكم.",
+   "text_en": "A doubt is a question, not a verdict. Often what is missing is a paper that was lost; the manufacturer sends it and the part goes back to the shelf. So accuse nobody. Write only what you saw, and let others judge."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: كالبر المكبح وبطانته",
+   "label_en": "Show on the aircraft: the brake caliper and its lining",
+   "parts": [
+    "brake_caliper",
+    "brake_lining"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "وإن كانت مركّبة أصلاً؟",
+   "heading_en": "And if it is already fitted?",
+   "text": "قد تجدها أثناء فحص لا أثناء استلام. مثال من نشرة أمريكية: طائرة قديمة بقماش مقاعد جديد، ولا ورقة في السجل تقول إنه يقاوم اللهب. قد يكون قطعة غير معتمدة، وعلى الفني أن يتأكد من أنه يطابق المواصفة قبل أن يوقّع. فالسجل الناقص علامة شك، مثل القطعة الغريبة تماماً.\n\nوإذا ثبت الشك فاسأل: أين ذهبت أخواتها من الطلبية نفسها؟",
+   "text_en": "You may find it during an inspection and not on arrival. An example from a U.S. circular: an older aircraft with new seat fabric, and no paper in the record that says it resists flame. It may be an unapproved part, and the mechanic has to make sure that it meets the standard before he signs. A gap in the record is a sign of doubt, just like a strange part.\n\nAnd if the doubt is confirmed, ask: where did the others of the same order go?"
+  },
+  {
+   "type": "check",
+   "q_ar": "الطائرة تنتظر، والقطعة وصلت ورقتها ناقصة، والمالك يقول: «ركّبها، والورقة تصل غداً». ما جوابك؟",
+   "q_en": "The aircraft is waiting, the part has come with an incomplete paper, and the owner says: \"Fit it, the paper comes tomorrow.\" What is your answer?",
+   "a_ar": "لا تُركّب اليوم. تُعزل حتى تصل الورقة وتُطابق. فإن لم تصل بقيت الطائرة بلا القطعة، وهذا أهون من طائرة لا نعرف ما فيها.",
+   "a_en": "It is not fitted today. It is put apart until the paper arrives and is compared. If it does not arrive the aircraft stays without the part, and that is better than an aircraft of which we do not know what is in it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول أن تنظر إلى الورقة وحدها لأنها أنيقة. والثاني أن ترمي الغلاف قبل أن تقارن. والثالث أن تضع القطعة المشكوك فيها على الطاولة «مؤقتاً» بلا بطاقة. والرابع أن تسكت لأن القطعة رخيصة وصغيرة. فالبرغي الصغير قد يحمل جنيحاً.\n\nالخلاصة: قطعة سليمة وورقة سليمة، وإلا فلا. توقف، واعزل، وأخبر، واسأل الصانع، ثم أبلغ. ولا يعود المشكوك فيه إلى الطائرة إلا بعد جواب مكتوب.",
+   "text_en": "The first mistake is to look only at the paper because it is neat. The second is to throw the package away before comparing. The third is to put the doubtful part on the bench \"for now\" without a tag. The fourth is to say nothing because the part is cheap and small. A small bolt may hold an aileron.\n\nIn short: a good part and a good paper, or not at all. Stop, put apart, tell, ask the manufacturer, then report. What is doubtful goes back to the aircraft only after a written answer."
+  }
+ ],
+ "key_terms": [
+  "suspected_unapproved_part",
+  "quarantine",
+  "counterfeit_part",
+  "traceability",
+  "pma",
+  "authorized_release_certificate",
+  "advisory_circular",
+  "ipc",
+  "part_number"
+ ],
+ "facts_used": [],
+ "parts": [
+  "brake_caliper",
+  "brake_lining"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "قطعة تبدو سليمة تماماً، ورقتها لا تخصها. ما حالتها؟",
+   "q_en": "A part looks perfectly good, but its paper is for another part. What is its state?",
+   "choices_ar": [
+    "سليمة وتُركّب",
+    "مشتبه بعدم اعتمادها، فتُعزل",
+    "تُركّب في مكان غير مهم",
+    "تُرمى فوراً"
+   ],
+   "choices_en": [
+    "Good, and it is fitted",
+    "Suspected unapproved, so it is put apart",
+    "It is fitted in a place that does not matter",
+    "It is thrown away at once"
+   ],
+   "answer": 1,
+   "explain_ar": "القطعة والورقة سؤالان، ويجب أن يكون جوابهما معاً سليماً.",
+   "explain_en": "The part and the paper are two questions, and both answers must be good."
+  },
+  {
+   "q_ar": "لماذا لا يكفي أن يطابق البرغي مقاس القديم؟",
+   "q_en": "Why is it not enough that the bolt has the size of the old one?",
+   "choices_ar": [
+    "لأن اللون قد يختلف",
+    "لأن القديم أفضل دائماً",
+    "لأن المقاس يتغير مع الوقت",
+    "لأن متانته لا تُرى، ولا يثبتها إلا مصدر معروف"
+   ],
+   "choices_en": [
+    "Because the colour may differ",
+    "Because the old one is always better",
+    "Because the size changes with time",
+    "Because its strength cannot be seen, and only a known source proves it"
+   ],
+   "answer": 3,
+   "explain_ar": "الفولاذ الرديء يلمع مثل الجيد.",
+   "explain_en": "Poor steel shines like good steel."
+  },
+  {
+   "q_ar": "أين توضع القطعة المشتبه بها؟",
+   "q_en": "Where is the suspected part put?",
+   "choices_ar": [
+    "في مكان مقفل مع بطاقة وغلافها وأوراقها",
+    "على رف الصالح حتى يأتي الجواب",
+    "في سلة المهملات",
+    "مع أدوات الفني"
+   ],
+   "choices_en": [
+    "In a locked place with a tag, its package and its papers",
+    "On the good shelf until the answer comes",
+    "In the waste bin",
+    "With the technician's tools"
+   ],
+   "answer": 0,
+   "explain_ar": "العزل يمنع غيرك من تركيبها، ويحفظ الدليل.",
+   "explain_en": "Quarantine keeps others from fitting it, and keeps the evidence."
+  },
+  {
+   "q_ar": "من أول من يُسأل خارج الورشة ليعرف أمر القطعة؟",
+   "q_en": "Who outside the workshop is a good first one to ask about the part?",
+   "choices_ar": [
+    "طيار آخر",
+    "بائع آخر",
+    "صانع القطعة",
+    "لا أحد"
+   ],
+   "choices_en": [
+    "Another pilot",
+    "Another seller",
+    "The manufacturer of the part",
+    "Nobody"
+   ],
+   "answer": 2,
+   "explain_ar": "الصانع يعرف علاماته وأرقامه وأوراقه.",
+   "explain_en": "The manufacturer knows his marks, his numbers and his papers."
+  },
+  {
+   "q_ar": "ماذا يعني اسم SUP Notification؟",
+   "q_en": "What does the name SUP Notification mean?",
+   "choices_ar": [
+    "بلاغ أمريكي إلى سلطة الطيران عن قطعة مشتبه بها",
+    "بطاقة قطعة صالحة",
+    "رقم قطعة",
+    "نموذج عراقي"
+   ],
+   "choices_en": [
+    "A U.S. report to the aviation authority about a suspected part",
+    "A tag of a serviceable part",
+    "A part number",
+    "An Iraqi form"
+   ],
+   "answer": 0,
+   "explain_ar": "الاسم أمريكي، ولكل دولة نظامها في الإبلاغ.",
+   "explain_en": "The name is a U.S. one, and each country has its own way of reporting."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-24 (Suspected Unapproved Parts: four types of parts, whom to tell, segregation and quarantine, the manufacturer, AC 21-29, SUP Notification), p. 2-8 (what is marked on a part made under a PMA)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, paragraph 7-34, p. 7-5 (hardware without traceability may be substandard or counterfeit) and paragraph 7-35, p. 7-5 (bolts with no markings are low strength); Chapter 9, paragraph 9-61, p. 9-45 (new interior fabric without a manufacturer's statement)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-71 (seals by part number, in a sealed package, from a reputable supplier; shelf life)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "علامات الشك عند الاستلام: الغلاف المفتوح، وآثار الاستعمال، والورقة المكشوطة.",
+   "reason": "GEN p. 2-24 says only that the part or the paper may be questionable; the list is general practice, with the sealed package and the shelf life from AF p. 13-71. AC 21-29 itself was not in the library."
+  },
+  {
+   "claim_ar": "لا تردّها إلى البائع قبل قرار المسؤول.",
+   "reason": "General practice; the pages read ask for quarantine until proper disposition is determined."
+  },
+  {
+   "claim_ar": "اسم البلاغ الأمريكي ورقم نموذجه.",
+   "reason": "GEN p. 2-24 prints the name SUP Notification without a form number, so no number is given."
+  },
+  {
+   "claim_ar": "ما يُتّبع في العراق.",
+   "reason": "The reporting system of the Iraqi Civil Aviation Authority was not in the library."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

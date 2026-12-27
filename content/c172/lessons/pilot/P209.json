@@ -1,0 +1,351 @@
+{
+  "id": "P209",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 209,
+  "title_ar": "الانهيار المتسارع",
+  "title_en": "The accelerated stall",
+  "acs": [
+    "V.A",
+    "VII.B",
+    "VII.C"
+  ],
+  "level": "advanced",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يشرح كيف ينهار الجناح بسرعة أعلى من الرقم المنشور.",
+    "أن يحسب بالتقريب كيف ترتفع سرعة الانهيار مع معامل الحمل.",
+    "أن يميز بين الميلان والسحب: أيهما يرفع سرعة الانهيار فعلاً.",
+    "أن يصف كيف يختلف هذا الانهيار في الإحساس، وما أول حركة تنهيه."
+  ],
+  "objectives_en": [
+    "Explain how the wing stalls at a speed above the published number.",
+    "Work out roughly how the stall speed rises with the load factor.",
+    "Tell bank from pull: which of the two really raises the stall speed.",
+    "Describe how this stall feels different, and the first movement that ends it."
+  ],
+  "summary_ar": "سرعة الانهيار ليست خطاً ثابتاً على الشريط. كلما سحبت المقود أكثر صعدت نحو سرعتك. كيف يحدث الانهيار المتسارع في السيسنا 172S، وكيف ينتهي بإرخاء السحب.",
+  "summary_en": "The stall speed is not a fixed line on the tape. The more you pull the wheel, the higher it climbs toward your speed. How the accelerated stall happens in the Cessna 172S, and how easing the pull ends it.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "تنظر إلى شريط السرعة، فتجد سرعتك أعلى بكثير من بداية القوس الأخضر، أي من سرعة الانهيار المنشورة، فتطمئن. ثم تسحب المقود لتشد الانعطاف، فترتجف الطائرة وتنهار. لم تنقص سرعتك إلى سرعة الانهيار، بل صعدت سرعة الانهيار إلى سرعتك.\n\nعرفت معامل الحمل في الدرس P015، والانعطاف الحاد في P087. هنا ننظر إلى لحظة واحدة: لقاء السرعتين. يسمى هذا الانهيار الهوائي المتسارع (Accelerated stall). وأكثر ما يحدث بلا قصد في انعطاف سيئ التنفيذ، أو عند الخروج من نزول حاد أو من انهيار سابق، أو حين يتجاوز الطيار خط المدرج في الانعطاف الأخير فيشد الانعطاف.",
+      "text_en": "You look at the airspeed tape, find your speed well above the bottom of the green arc, that is, above the published stall speed, and feel safe. Then you pull the wheel to tighten the turn, and the airplane shakes and stalls. Your speed did not fall to the stall speed; the stall speed climbed to yours.\n\nYou know the load factor from lesson P015 and the steep turn from P087. Here we look at one moment: the two speeds meeting. This is called the accelerated stall. It mostly happens unintentionally in a badly flown turn, when recovering from a steep descent or from an earlier stall, or when a pilot overshoots the runway line in the last turn and tightens the turn."
+    },
+    {
+      "type": "text",
+      "heading": "الرقم المنشور له شرط",
+      "heading_en": "The published number has a condition",
+      "text": "سرعة الانهيار {{fact:speed.vs_kias_flaps0}} في 172S صحيحة بشروط: القلابات مرفوعة، والوزن هو الأقصى، والمحرك بلا قدرة، والجناح يحمل وزن الطائرة فقط، أي إن معامل الحمل (Load factor) يساوي واحداً.\n\nحين تسحب يحمل الجناح أكثر من الوزن. وليحمل أكثر بالسرعة نفسها يحتاج زاوية هجوم (Angle of attack) أكبر، فتقترب من زاوية الهجوم الحرجة (Critical angle of attack) وأنت سريع. في جدول كتاب معلومات الطائرة تصعد سرعة الانهيار في انعطاف مستوٍ مع الميلان: {{fact:speed.vs_kias_flaps0_bank30}} عند ثلاثين درجة، ثم {{fact:speed.vs_kias_flaps0_bank45}} عند خمس وأربعين، ثم {{fact:speed.vs_kias_flaps0_bank60}} عند ستين. لاحظ أن القفزة الأخيرة أكبرها.",
+      "text_en": "The 172S stall speed of {{fact:speed.vs_kias_flaps0}} is true under conditions: the flaps up, the weight at its maximum, no power, and the wing carrying only the weight of the airplane, that is, a load factor of one.\n\nWhen you pull, the wing carries more than the weight. To carry more at the same speed it needs a larger angle of attack, so you come close to the critical angle while you are fast. In the information manual's table the stall speed in a level turn climbs with the bank: {{fact:speed.vs_kias_flaps0_bank30}} at thirty degrees, then {{fact:speed.vs_kias_flaps0_bank45}} at forty-five, then {{fact:speed.vs_kias_flaps0_bank60}} at sixty. Notice that the last jump is the largest."
+    },
+    {
+      "type": "text",
+      "heading": "القاعدة: الجذر التربيعي",
+      "heading_en": "The rule: the square root",
+      "text": "تصعد سرعة الانهيار مع الجذر التربيعي لمعامل الحمل. مثال كتاب FAA: طائرة تنهار عادة عند {{fact:phak.accel_ex_vs}}، فإذا سحب الطيار حتى {{fact:phak.accel_ex_n}} انهارت عند {{fact:phak.accel_ex_v}}. أربعة أضعاف الحمل، فضعف السرعة.\n\nاقرأها بالعكس أيضاً: إذا كنت تطير بضعف سرعة الانهيار فالجناح يستطيع أن يصنع رفعاً يساوي أربعة أضعاف الوزن قبل أن ينهار. وهذا أكثر من حد هيكل السيسنا في الفئة العادية والقلابات مرفوعة، وهو {{fact:load.normal_pos_flaps_up}}. لهذا توجد سرعة المناورة (Maneuvering speed): إذا سحبت بقوة وأنت تحتها انهار الجناح قبل أن يبلغ الهيكل حده (راجع الدرس P015).",
+      "text_en": "The stall speed climbs with the square root of the load factor. The FAA handbook's example: an airplane normally stalls at {{fact:phak.accel_ex_vs}}; if the pilot pulls until {{fact:phak.accel_ex_n}}, it stalls at {{fact:phak.accel_ex_v}}. Four times the load, twice the speed.\n\nRead it the other way too: if you fly at twice the stall speed, the wing can make lift equal to four times the weight before it stalls. That is more than the limit of the Cessna's structure in the normal category with the flaps up, which is {{fact:load.normal_pos_flaps_up}}. This is why there is a maneuvering speed: if you pull hard below it, the wing stalls before the structure reaches its limit (see lesson P015)."
+    },
+    {
+      "type": "text",
+      "heading": "السحب لا الميلان",
+      "heading_en": "The pull, not the bank",
+      "text": "الجدول مكتوب بالميلان، فيظن الطالب أن الميلان هو السبب. الميلان لا يرفع سرعة الانهيار وحده. يرفعها السحب الذي تضيفه لتبقى على ارتفاعك وأنت مائل. إذا ملت وتركت الأنف ينزل قليلاً بلا سحب بقي معامل الحمل قريباً من الواحد، لكنك تخسر ارتفاعاً.\n\nوالعكس صحيح: قد تنهار والجناحان مستويان، إذا سحبت المقود فجأة لتوقف نزولاً سريعاً. فاسأل دائماً: كم أسحب الآن؟ يجيبك جسمك: كلما ضغطك المقعد أكثر صعدت سرعة الانهيار أكثر.",
+      "text_en": "The table is written by bank, so students think that bank is the cause. Bank alone does not raise the stall speed. What raises it is the pull you add to keep your altitude while banked. If you bank and let the nose go down a little without pulling, the load factor stays close to one, but you lose altitude.\n\nThe reverse is true too: you can stall with the wings level, if you pull the wheel suddenly to stop a fast descent. So always ask: how much am I pulling now? Your body answers: the harder the seat presses you, the higher the stall speed has climbed."
+    },
+    {
+      "type": "text",
+      "heading": "كيف يختلف في الإحساس؟",
+      "heading_en": "How does it feel different?",
+      "text": "الارتجاج قد يكون أحدّ، والانهيار أعنف، والأنف ليس عالياً كما تتوقع، والسرعة ما زالت عالية. لذلك يفاجئ الطيار الذي ينتظر العلامات البطيئة (راجع الدرس P208). إذا كانت الكرة في الوسط مال الأنف إلى الأمام بعيداً عنك، كما يحدث والجناحان مستويان. وإذا لم تكن في الوسط فقد يتغير الميلان فجأة، وقد يبدأ دوران لولبي (Spin).",
+      "text_en": "The buffet may be sharper and the stall more aggressive, the nose is not as high as you expect, and the speed is still high. That is why it surprises a pilot who waits for the slow signs (see lesson P208). If the ball is centered, the nose pitches forward, away from you, just as it does with the wings level. If it is not centered, the bank may change suddenly and a spin may begin."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "stall_flood",
+      "caption": "سرعة الانهيار تصعد إليك",
+      "caption_en": "The stall speed climbs to you",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.075,
+          "text": "الارتفاع في هذه الصورة هو السرعة، لا البعد عن الأرض. الأحمر سرعة الانهيار: {{fact:speed.vs_kias_flaps0}} والجناح يحمل الوزن فقط.",
+          "text_en": "Height in this picture means speed, not distance from the ground. The red is the stall speed: {{fact:speed.vs_kias_flaps0}} while the wing carries only the weight."
+        },
+        {
+          "at": 0.1,
+          "show": 0.215,
+          "text": "تميل {{fact:acs.steep_turn_bank}} وتسحب لتبقى على ارتفاعك: يصير الحمل {{fact:phak.lf_bank_45}}، ويصعد الأحمر.",
+          "text_en": "You bank {{fact:acs.steep_turn_bank}} and pull to keep your altitude: the load becomes {{fact:phak.lf_bank_45}}, and the red climbs."
+        },
+        {
+          "at": 0.24,
+          "show": 0.345,
+          "text": "تسحب أكثر والميلان نفسه: يطول سهم الرفع، ويصعد الأحمر، وتأكل المقاومة من سرعتك.",
+          "text_en": "You pull more at the same bank: the lift arrow grows, the red climbs, and drag eats some of your speed."
+        },
+        {
+          "at": 0.37,
+          "show": 0.465,
+          "text": "يلتقيان: تنهار الطائرة وهي أسرع بكثير من الرقم المنشور.",
+          "text_en": "They meet: the airplane stalls while it is much faster than the published number."
+        },
+        {
+          "at": 0.5,
+          "show": 0.6,
+          "text": "ترخي السحب والميلان ما زال كما هو: ينزل الأحمر فوراً. السبب كان السحب لا الميلان.",
+          "text_en": "You ease the pull while the bank is still the same: the red falls at once. The cause was the pull, not the bank."
+        },
+        {
+          "at": 0.64,
+          "show": 0.715,
+          "text": "تسوّي الجناحين وتعود سرعتك، والأحمر عند رقمه الأول.",
+          "text_en": "You level the wings and your speed returns, with the red back at its first number."
+        },
+        {
+          "at": 0.76,
+          "text": "الجناحان مستويان، لكنك تسحب فجأة لتوقف نزولاً سريعاً: يقفز الأحمر نحوك بلا أي ميلان.",
+          "text_en": "The wings are level, but you pull suddenly to stop a fast descent: the red leaps toward you without any bank."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "كيف ينتهي؟",
+      "title_en": "How does it end?",
+      "items": [
+        "أرخِ السحب فوراً. ينزل معامل الحمل، فتنزل معه سرعة الانهيار تحت سرعتك في اللحظة نفسها.",
+        "بعد أن يسكت المنبه سوِّ الجناحين بالجنيحات والدواسة معاً.",
+        "اضبط القدرة، ثم عد إلى ارتفاعك بسحب لطيف."
+      ],
+      "items_en": [
+        "Ease the pull at once. The load factor falls, and the stall speed falls with it below your speed in the same moment.",
+        "When the horn is silent, level the wings with ailerons and rudder together.",
+        "Set the power, then return to your altitude with a gentle pull."
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الجناح الذي يحمل، ودفة الارتفاع التي تسحب، وفتحة المنبه",
+      "label_en": "Show on the airplane: the wing that carries, the elevator that pulls, and the horn's opening",
+      "parts": [
+        "wing",
+        "elevator",
+        "stall_warning_inlet"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر زاوية الهجوم وشريط السرعة ومؤشر الموقف",
+      "label_en": "Show in the cockpit: the angle of attack indicator, the airspeed tape and the attitude indicator",
+      "panel": "nxi",
+      "hotspots": [
+        "aoa_indicator",
+        "airspeed_tape",
+        "attitude"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "لا تجربه وحدك",
+      "title_en": "Do not try it alone",
+      "text": "هذا الدرس للفهم على الأرض. لا يُطلب أداء هذه المناورة إلا من المتقدمين لرخصة الطيار التجاري أو المدرب، لكن على كل طيار أن يعرف أسبابها وعلاجها. ولا تُنفذ إلا مع مدرب، بميلان قريب من {{fact:acs.steep_turn_bank}}، والقلابات مرفوعة دائماً لأن حد الحمل أقل وهي نازلة، وبسرعة لا تتجاوز سرعة المناورة لوزنك، وهي {{fact:speed.va_2550}} عند الوزن الأقصى. وإذا تجاوزت خط المدرج في الانعطاف الأخير فلا تشد الانعطاف، بل أعد المحاولة.",
+      "text_en": "This lesson is for understanding on the ground. Only applicants for a commercial pilot or instructor certificate may be asked to perform it, but every pilot should know what causes it and what cures it. It is done only with an instructor, at a bank close to {{fact:acs.steep_turn_bank}}, never with flaps, because the load limit is lower with them, and at a speed not above the maneuvering speed for your weight, which is {{fact:speed.va_2550}} at maximum weight. If you overshoot the runway line in the last turn, do not tighten the turn; go around."
+    },
+    {
+      "type": "check",
+      "q_ar": "أنت في انعطاف حاد مستوٍ وسمعت المنبه. زميلك يقول: أضف قدرة، فالسرعة هي المشكلة. بماذا تجيب؟",
+      "q_en": "You are in a level steep turn and hear the horn. Your friend says: add power, speed is the problem. What do you answer?",
+      "a_ar": "أرخي السحب أولاً. القدرة تحتاج وقتاً لترفع سرعتي، أما إرخاء السحب فينزل سرعة الانهيار فوراً. بعده أسوّي الجناحين وأضبط القدرة.",
+      "a_en": "I ease the pull first. Power needs time to raise my speed, but easing the pull lowers the stall speed at once. After that I level the wings and set the power."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "حفظ رقم واحد لسرعة الانهيار. لوم الميلان ونسيان السحب. السحب أكثر حين ينزل الأنف في الانعطاف. تسوية الجناحين قبل إرخاء السحب. الخروج من نزول سريع بسحب مفاجئ. نسيان أن الوزن الأخف يخفض سرعة المناورة أيضاً.\n\nالخلاصة: للانهيار زاوية واحدة وسرعات كثيرة. السحب يرفع سرعة الانهيار مع الجذر التربيعي للحمل، وإرخاؤه ينزلها فوراً. إذا ارتجفت الطائرة وأنت سريع فيدك هي السبب ويدك هي الحل.",
+      "text_en": "Memorizing one number for the stall speed. Blaming the bank and forgetting the pull. Pulling more when the nose drops in the turn. Leveling the wings before easing the pull. Leaving a fast descent with a sudden pull. Forgetting that a lighter weight lowers the maneuvering speed too.\n\nIn summary: the stall has one angle and many speeds. Pulling raises the stall speed with the square root of the load, and easing the pull lowers it at once. If the airplane shakes while you are fast, your hand is the cause and your hand is the cure."
+    }
+  ],
+  "key_terms": [
+    "accelerated_stall",
+    "load_factor",
+    "stall",
+    "angle_of_attack",
+    "critical_angle_of_attack",
+    "maneuvering_speed",
+    "limit_load_factor",
+    "steep_turn",
+    "buffet",
+    "coordinated_flight",
+    "spin",
+    "stall_warning"
+  ],
+  "facts_used": [
+    "speed.vs_kias_flaps0",
+    "speed.vs_kias_flaps0_bank30",
+    "speed.vs_kias_flaps0_bank45",
+    "speed.vs_kias_flaps0_bank60",
+    "phak.accel_ex_vs",
+    "phak.accel_ex_n",
+    "phak.accel_ex_v",
+    "load.normal_pos_flaps_up",
+    "acs.steep_turn_bank",
+    "speed.va_2550",
+    "phak.lf_bank_45"
+  ],
+  "parts": [
+    "wing",
+    "elevator",
+    "stall_warning_inlet",
+    "control_wheel"
+  ],
+  "cockpit": [
+    "aoa_indicator",
+    "airspeed_tape",
+    "attitude"
+  ],
+  "quiz": [
+    {
+      "q_ar": "ما الذي يحدث في الانهيار المتسارع؟",
+      "q_en": "What happens in an accelerated stall?",
+      "choices_ar": [
+        "تنقص السرعة إلى الرقم المنشور",
+        "تتغير الزاوية الحرجة",
+        "يتوقف المحرك عن الدفع",
+        "تصعد سرعة الانهيار حتى تبلغ سرعتك"
+      ],
+      "choices_en": [
+        "The speed falls to the published number",
+        "The critical angle changes",
+        "The engine stops pushing",
+        "The stall speed climbs until it reaches your speed"
+      ],
+      "answer": 3,
+      "explain_ar": "السحب يزيد ما يحمله الجناح، فيبلغ الزاوية الحرجة نفسها بسرعة أعلى.",
+      "explain_en": "The pull increases what the wing carries, so it reaches the same critical angle at a higher speed."
+    },
+    {
+      "q_ar": "صار معامل الحمل أربعة أضعاف. كيف تصير سرعة الانهيار؟",
+      "q_en": "The load factor has become four times as large. What happens to the stall speed?",
+      "choices_ar": [
+        "ضعفين",
+        "أربعة أضعاف",
+        "لا تتغير",
+        "تصير النصف"
+      ],
+      "choices_en": [
+        "It doubles",
+        "It becomes four times as high",
+        "It does not change",
+        "It becomes half"
+      ],
+      "answer": 0,
+      "explain_ar": "الجذر التربيعي للأربعة اثنان.",
+      "explain_en": "The square root of four is two."
+    },
+    {
+      "q_ar": "ملت بالطائرة وتركت الأنف ينزل بلا سحب. ماذا يحدث لسرعة الانهيار؟",
+      "q_en": "You bank the airplane and let the nose go down without pulling. What happens to the stall speed?",
+      "choices_ar": [
+        "تصعد كما في الجدول",
+        "تبقى قريبة من رقمها بلا حمل زائد",
+        "تتضاعف",
+        "تصير صفراً"
+      ],
+      "choices_en": [
+        "It climbs as in the table",
+        "It stays close to its number without extra load",
+        "It doubles",
+        "It becomes zero"
+      ],
+      "answer": 1,
+      "explain_ar": "الجدول لانعطاف مستوٍ تسحب فيه لتحفظ الارتفاع. الحمل يأتي من السحب.",
+      "explain_en": "The table is for a level turn in which you pull to keep the altitude. The load comes from the pull."
+    },
+    {
+      "q_ar": "ارتجفت الطائرة في انعطاف حاد. ما أول حركة؟",
+      "q_en": "The airplane shakes in a steep turn. What is the first movement?",
+      "choices_ar": [
+        "تسوية الجناحين",
+        "زيادة القدرة",
+        "إرخاء السحب",
+        "إنزال القلابات"
+      ],
+      "choices_en": [
+        "Leveling the wings",
+        "Adding power",
+        "Easing the pull",
+        "Lowering the flaps"
+      ],
+      "answer": 2,
+      "explain_ar": "إرخاء السحب ينزل الحمل وسرعة الانهيار معاً، فوراً. الباقي يأتي بعده.",
+      "explain_en": "Easing the pull lowers the load and the stall speed together, at once. The rest comes after it."
+    },
+    {
+      "q_ar": "لماذا لا يُتدرب عليه والقلابات نازلة؟",
+      "q_en": "Why is it never practiced with the flaps down?",
+      "choices_ar": [
+        "لأن الجناح يصير أقصر",
+        "لأن المنبه لا يعمل معها",
+        "لأن حد الحمل المسموح للهيكل أقل معها",
+        "لأن الطائرة لا تنهار معها"
+      ],
+      "choices_en": [
+        "Because the wing becomes shorter",
+        "Because the horn does not work with them",
+        "Because the load limit of the structure is lower with them",
+        "Because the airplane does not stall with them"
+      ],
+      "answer": 2,
+      "explain_ar": "القلابات النازلة تخفض حد معامل الحمل، والحمل في هذا الانهيار أكبر من المعتاد.",
+      "explain_en": "Lowered flaps reduce the load factor limit, and the load in this stall is higher than usual."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Accelerated Stalls, pp. 5-19 and 5-20"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 10, Steep Turns, p. 10-2, load factor at a level 45-degree bank and the square-root rule"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35; load factor in level turns, Figure 5-53, p. 5-34"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 5, Figure 5-3, Stall Speeds, p. 5-12"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation V, Task A, PA.V.A.K2d, load factor and accelerated stalls, p. 36; Area VII, Tasks B and C, pp. 43-44"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "سرعات الانهيار مع الميلان والقلابات مرفوعة: {{fact:speed.vs_kias_flaps0_bank30}}، ثم {{fact:speed.vs_kias_flaps0_bank45}}، ثم {{fact:speed.vs_kias_flaps0_bank60}}.",
+      "reason": "أرقام جديدة قُرئت من صورة الجدول 5-3 في كتاب معلومات الطائرة، ص 5-12، وتنتظر المراجعة."
+    },
+    {
+      "claim_ar": "مثال كتاب FAA: من {{fact:phak.accel_ex_vs}} إلى {{fact:phak.accel_ex_v}} عند {{fact:phak.accel_ex_n}}.",
+      "reason": "أرقام جديدة من PHAK، ص 5-35. الحساب مطابق للجذر التربيعي."
+    },
+    {
+      "claim_ar": "الميلان بلا سحب لا يرفع معامل الحمل.",
+      "reason": "يُستنتج من أن معامل الحمل هو الرفع مقسوماً على الوزن، ومن أن الشكل 5-53 في PHAK مرسوم للانعطاف المستوي فقط."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

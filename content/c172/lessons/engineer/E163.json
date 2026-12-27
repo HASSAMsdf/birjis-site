@@ -1,0 +1,372 @@
+{
+ "id": "E163",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 163,
+ "title_ar": "التزود بالوقود خطوة بخطوة مع الربط الكهربائي",
+ "title_en": "Fueling step by step with bonding",
+ "ata": [
+  "12",
+  "28"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح عمل كل سلك من أسلاك التزود.",
+  "أن ترتب خطوات الربط والتأريض قبل فتح الغطاء.",
+  "أن تفك الأسلاك بالترتيب العكسي وتشرح السبب.",
+  "أن تختار مكاناً صحيحاً للمشبك.",
+  "أن تجهز السيسنا 172S للتعبئة الكاملة."
+ ],
+ "objectives_en": [
+  "Explain the work of each fueling wire.",
+  "Put the bonding and grounding steps in order before the cap is opened.",
+  "Remove the wires in reverse order and explain why.",
+  "Choose a correct place for the clip.",
+  "Prepare the Cessna 172S for a full fill."
+ ],
+ "summary_ar": "أي سلك أولاً، وأين يُمسك، ومتى يُفتح الغطاء؟ تزود السيسنا 172S من المركبة خطوة بخطوة: تأريض، ثم وصل، ثم ربط الفوهة، ثم الوقود، ثم العودة بالترتيب العكسي.",
+ "summary_en": "Which wire first, where is it clipped, and when is the cap opened? Fueling the Cessna 172S from a truck step by step: ground, connect, bond the nozzle, then fuel, then back in reverse order.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "المشبك في يدك، والغطاء مغلق",
+   "heading_en": "The clip in your hand, the cap closed",
+   "text": "وصلت شاحنة الوقود إلى السيسنا. أمامك أسلاك، وفوهة، وغطاء. كل واحد منها سهل. الصعب هو الترتيب: سلك يأتي بعد الغطاء بدل أن يأتي قبله يساوي لا سلك.\n\nفي الدرس E027 عرفت لماذا تقفز الشرارة. هنا نتعلم اليدين: أي سلك أولاً، وأين يُمسك، ومتى يُفتح الغطاء، وكيف يُفك كل شيء.",
+   "text_en": "The fuel truck has reached the Cessna. In front of you are wires, a nozzle and a cap. Each of them is easy. The hard part is the order: a wire that comes after the cap instead of before it equals no wire.\n\nIn lesson E027 you learned why the spark jumps. Here we train the hands: which wire first, where it is clipped, when the cap is opened, and how everything comes off."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل كل سلك؟",
+   "heading_en": "What does each wire do?",
+   "text": "الطائرة قادمة من الجو بشحنة جمعتها من الهواء. وهي واقفة على إطارات مطاط، فقد تبقى الشحنة فيها.\n\nسلك تأريض الطائرة (Grounding) يصرف هذه الشحنة إلى الأرض. وسلك تأريض المركبة يفعل الشيء نفسه لها. والسلك الذي يصل المركبة بالطائرة، وهو الربط الكهربائي (Bonding)، يبقي جهدهما واحداً. وربط الفوهة يحمي أخطر مكان: حافة الفتحة حيث الأبخرة.\n\nوالشحنة لا تنتهي عند البداية. الوقود الجاري في الخرطوم يصنع شحنة جديدة كل ثانية. لذلك تبقى الأسلاك كلها حتى يُغلق الغطاء.",
+   "text_en": "The aircraft comes from the air with charge it has collected from it. It stands on rubber tires, so the charge may stay in it.\n\nThe wire that grounds the aircraft sends this charge to the earth. The wire that grounds the truck does the same for the truck. The wire that connects the truck to the aircraft, which is bonding, keeps the two at one potential. And the bond of the nozzle protects the most dangerous place: the edge of the opening, where the vapours are.\n\nThe charge does not end at the start. Fuel running in the hose makes new charge every second. That is why all the wires stay until the cap is closed."
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تلمس الخرطوم",
+   "title_en": "Before you touch the hose",
+   "items": [
+    "المحرك متوقف، والمفتاح الرئيسي وكل الأجهزة الكهربائية مطفأة، ولا أحد داخل الطائرة.",
+    "أفرغ جيب قميصك: قلم يسقط في الخزان يبقى فيه. واترك كل مصدر لهب بعيداً.",
+    "طابق النوع والدرجة مع لوحة الخزان (الدرس E162)، وصرّف نقاط التصريف قبل البدء.",
+    "البس واقي العينين، والقفازات تحمي الجلد.",
+    "أجّل التزود إن كانت طائرة قريبة تنفخ الغبار نحوك، أو كان البرق أقرب من {{fact:fueling.lightning_distance}}."
+   ],
+   "items_en": [
+    "The engine is stopped, the master switch and all electrical equipment are off, and nobody is in the aircraft.",
+    "Empty your shirt pocket: a pen that falls into the tank stays there. Leave every source of flame far away.",
+    "Match the type and grade with the tank placard (lesson E162), and drain the sumps before you start.",
+    "Wear eye protection; gloves protect the skin.",
+    "Put the fueling off if an aircraft nearby is blowing dust at you, or if lightning is nearer than {{fact:fueling.lightning_distance}}."
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "الترتيب: خمس خطوات ثم الوقود",
+   "title_en": "The order: five steps, then the fuel",
+   "items": [
+    "تقف المركبة بحيث تخرج إلى الأمام بلا رجوع. تُشد فرملة اليد وتوضع الأسافين عند العجلات.",
+    "أرّض الطائرة.",
+    "أرّض المركبة.",
+    "صِل المركبة بالطائرة بسلك.",
+    "اربط الفوهة بالطائرة والغطاء ما زال مغلقاً.",
+    "الآن فقط افتح الغطاء، وابدأ التدفق."
+   ],
+   "items_en": [
+    "The truck stops so that it can leave forward without backing. Its hand brake is set and its wheels are chocked.",
+    "Ground the aircraft.",
+    "Ground the truck.",
+    "Connect the truck to the aircraft with a wire.",
+    "Bond the nozzle to the aircraft while the cap is still closed.",
+    "Only now open the cap and start the flow."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "آخر ما رُبط أول ما يُفك",
+   "heading_en": "The last on is the first off",
+   "text": "تخيل الأسلاك أطباقاً فوق بعضها. لا تسحب الطبق الأسفل أولاً. توقف التدفق وترفع الفوهة، ثم تغلق الغطاء وتتأكد أنه جلس في مكانه. بعدها تفك ربط الفوهة، ثم السلك بين المركبة والطائرة، ثم تأريض المركبة، ثم تأريض الطائرة. وإن كانت الطائرة ستبقى في مكانها فيمكن أن يبقى سلك تأريضها.",
+   "text_en": "Imagine the wires as plates on top of each other. You do not pull the lowest plate first. You stop the flow and lift out the nozzle, then close the cap and make sure that it is seated. After that you take off the nozzle bond, then the wire between truck and aircraft, then the ground of the truck, then the ground of the aircraft. If the aircraft is going to stay where it is, its ground wire can stay on."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "fueling_stack",
+   "caption": "السيسنا ومركبة الوقود من فوق. رقم كل سلك هو دوره، وفي الجانب خمسة أطباق. أماكن المشابك للتوضيح.",
+   "caption_en": "The Cessna and the fuel truck from above. The number on each wire is its turn, and beside them are five plates. The places of the clips are for illustration.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "تقف المركبة بجانب الجناح ومقدمتها إلى الساحة المفتوحة، وتوضع الأسافين عند عجلاتها.",
+     "text_en": "The truck stops beside the wing with its nose to the open ramp, and its wheels are chocked."
+    },
+    {
+     "at": 0.13,
+     "show": 0.215,
+     "text": "1: تأريض الطائرة. تذهب شحنتها إلى الأرض.",
+     "text_en": "1: ground the aircraft. Its charge goes to the earth."
+    },
+    {
+     "at": 0.23,
+     "show": 0.315,
+     "text": "2: تأريض المركبة.",
+     "text_en": "2: ground the truck."
+    },
+    {
+     "at": 0.33,
+     "show": 0.415,
+     "text": "3: سلك بين المركبة والطائرة، فيبقى جهدهما واحداً.",
+     "text_en": "3: a wire between the truck and the aircraft, so they stay at one potential."
+    },
+    {
+     "at": 0.43,
+     "show": 0.505,
+     "text": "4: تصل الفوهة، وتُربط بالطائرة والغطاء مغلق.",
+     "text_en": "4: the nozzle arrives and is bonded to the aircraft while the cap is closed."
+    },
+    {
+     "at": 0.52,
+     "show": 0.62,
+     "text": "5: الآن فقط يُفتح الغطاء، ثم يتدفق الوقود.",
+     "text_en": "5: only now the cap is opened, and then the fuel flows."
+    },
+    {
+     "at": 0.67,
+     "show": 0.9,
+     "text": "بعد الانتهاء اعكس: الغطاء، ثم ربط الفوهة، ثم سلك الوصل، ثم تأريض المركبة، ثم تأريض الطائرة.",
+     "text_en": "At the end reverse: the cap, then the nozzle bond, then the connecting wire, then the truck ground, then the aircraft ground."
+    },
+    {
+     "at": 0.955,
+     "show": 1,
+     "text": "كل الأسلاك مفصولة، وتخرج المركبة إلى الأمام بلا رجوع.",
+     "text_en": "All wires are off, and the truck leaves forward without backing."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "أين تضع المشبك؟",
+   "title_en": "Where do you put the clip?",
+   "text": "على معدن مكشوف أو على نقطة مخصصة للتأريض. الطلاء يعزل، فالمشبك فوقه زينة. ولا تمسك العادم ولا المروحة: قد تتأذى المروحة، ولا شيء يضمن اتصالاً كهربائياً جيداً بين المحرك والهيكل. دليل معلومات 172S لا يسمي النقطة، فخذها من دليل الصيانة.",
+   "text_en": "On bare metal, or on a point made for grounding. Paint insulates, so a clip on top of it is decoration. Do not use the exhaust or the propeller: the propeller may be damaged, and nothing guarantees a good electrical connection between the engine and the airframe. The information manual of the 172S does not name the point, so take it from the maintenance manual."
+  },
+  {
+   "type": "text",
+   "heading": "على جناح السيسنا",
+   "heading_en": "On the wing of the Cessna",
+   "text": "فتحة التعبئة فوق الجناح العالي، ولكل جناح فتحته. اصعد بالدرجة والمقبض المخصصين لذلك إن وُجدا، أو بسلم، واحمِ سطح الجناح من الفوهة والخرطوم والمشبك.\n\nودليل 172S يطلب شيئين حتى يمتلئ الخزان تماماً: جناحان مستويان، ومنتقي الوقود على LEFT أو RIGHT، حتى لا يعبر الوقود من خزان إلى آخر. ولا تملأ حتى الفيض، وراقب المستوى بعينك لا بصوت التدفق. ثم انتظر وخذ عينة (الدرس E075).",
+   "text_en": "The filler opening is on top of the high wing, and each wing has its own. Climb with the step and the handle made for this if they are fitted, or with a ladder, and protect the surface of the wing from the nozzle, the hose and the clip.\n\nThe manual of the 172S asks for two things so that the tank fills completely: level wings, and the fuel selector at LEFT or RIGHT, so that fuel does not cross from one tank to the other. Do not fill until it spills, and watch the level with your eye and not by the sound of the flow. Then wait and take a sample (lesson E075)."
+  },
+  {
+   "type": "show3d",
+   "label": "غطاء التعبئة ولوحته ودرجة الصعود ومقبضه",
+   "label_en": "The filler cap, its placard, the step and the handle",
+   "parts": [
+    "fuel_filler_cap",
+    "fuel_cap_placard",
+    "refuel_step",
+    "refuel_handle",
+    "fuel_tank"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "المفتاح الرئيسي ومنتقي الوقود قبل التزود",
+   "label_en": "The master switch and the fuel selector before fueling",
+   "panel": "nxi",
+   "hotspots": [
+    "master_switch",
+    "fuel_selector"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "من برميل أو صفيحة",
+   "heading_en": "From a drum or a can",
+   "text": "تجنب ذلك إن استطعت، فاحتمال الوقود الملوث أكبر. وإن اضطررت فالترتيب: البرميل إلى الأرض، ثم الأرض إلى الطائرة، ثم الفوهة إلى الطائرة قبل فتح الغطاء. ويُربط القمع والمرشح أيضاً. ولا تستعمل دلواً من البلاستيك أبداً: لا يوصل الكهرباء، فتبقى الشحنة عليه ولا سلك ينفعه.",
+   "text_en": "Avoid this if you can, because dirty fuel is more likely. If you must, the order is: the drum to the ground, then the ground to the aircraft, then the nozzle to the aircraft before the cap is opened. The funnel and the filter are bonded too. Never use a plastic bucket: it does not conduct, so the charge stays on it and no wire can help."
+  },
+  {
+   "type": "check",
+   "q_ar": "بدأ التزود وانتبهت أن سلك المركبة بالطائرة سقط. هل تعيده فوراً؟",
+   "q_en": "The fueling has begun and you notice that the wire between the truck and the aircraft has fallen off. Do you put it back at once?",
+   "a_ar": "لا. لحظة التوصيل نفسها قد تصنع شرارة، والغطاء مفتوح والأبخرة حوله. أوقف التدفق، وأغلق الغطاء، ودع الأبخرة تذهب، ثم أعد الترتيب من أوله.",
+   "a_en": "No. The moment of connecting may itself make a spark, and the cap is open with vapours around it. Stop the flow, close the cap, let the vapours go, then begin the order again from the start."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«أفتح الغطاء وأربط بعد ذلك.» الربط بعد الغطاء يأتي بالشرارة إلى الأبخرة.\n\n«الشاحنة مؤرضة فلا حاجة لربط الفوهة.» الشرارة الأخطر تقفز بين الفوهة وحافة الفتحة. والذي يساوي جهدهما هو ربط الفوهة بالطائرة.\n\n«كل مطار مثل الآخر.» قد يختلف طلب التأريض وترتيبه. اتبع إجراء مكانك، والثابت في كل الكتب: ربط الفوهة قبل فتح الغطاء.",
+   "text_en": "\"I open the cap and bond after that.\" Bonding after the cap brings the spark to the vapours.\n\n\"The truck is grounded, so the nozzle needs no bond.\" The most dangerous spark jumps between the nozzle and the edge of the opening. What makes the two equal is the bond from the nozzle to the aircraft.\n\n\"Every airport is like the other.\" Whether grounding is asked for, and its order, may differ. Follow the procedure of your place. What is the same in all the books: bond the nozzle before you open the cap."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "مركبة ثابتة، ثم تأريض الطائرة، ثم تأريض المركبة، ثم سلك بينهما، ثم ربط الفوهة، ثم الغطاء. وعند الانتهاء اعكس كل شيء. دليل طائرتك الحالي وإجراء المطار يقرران التفاصيل.",
+   "text_en": "A secured truck, then the aircraft ground, then the truck ground, then a wire between them, then the nozzle bond, then the cap. At the end reverse everything. The current manual of your aircraft and the airport procedure decide the details."
+  }
+ ],
+ "key_terms": [
+  "bonding",
+  "grounding",
+  "static_electricity",
+  "fuel_grade",
+  "fuel_selector_valve",
+  "fuel_sampling"
+ ],
+ "facts_used": [
+  "fueling.lightning_distance"
+ ],
+ "parts": [
+  "fuel_filler_cap",
+  "fuel_cap_placard",
+  "refuel_step",
+  "refuel_handle",
+  "fuel_tank"
+ ],
+ "cockpit": [
+  "master_switch",
+  "fuel_selector"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما أول سلك بعد تثبيت المركبة؟",
+   "q_en": "Which wire is first after the truck is secured?",
+   "choices_ar": [
+    "ربط الفوهة",
+    "تأريض الطائرة",
+    "سلك بين المركبة والطائرة",
+    "لا يهم"
+   ],
+   "choices_en": [
+    "The nozzle bond",
+    "The aircraft ground",
+    "The wire between truck and aircraft",
+    "It does not matter"
+   ],
+   "answer": 1,
+   "explain_ar": "الطائرة أولاً، ثم المركبة، ثم وصلهما، ثم الفوهة.",
+   "explain_en": "The aircraft first, then the truck, then the connection between them, then the nozzle."
+  },
+  {
+   "q_ar": "متى يُفتح غطاء الخزان؟",
+   "q_en": "When is the tank cap opened?",
+   "choices_ar": [
+    "قبل وصول المركبة",
+    "قبل ربط الفوهة",
+    "بعد بدء التدفق",
+    "بعد ربط الفوهة بالطائرة"
+   ],
+   "choices_en": [
+    "Before the truck arrives",
+    "Before the nozzle is bonded",
+    "After the flow starts",
+    "After the nozzle is bonded to the aircraft"
+   ],
+   "answer": 3,
+   "explain_ar": "فتوصل كل الأسلاك والأبخرة ما زالت محبوسة.",
+   "explain_en": "So all wires are connected while the vapours are still shut in."
+  },
+  {
+   "q_ar": "انتهى التزود والغطاء مغلق. أي سلك يُفك أولاً؟",
+   "q_en": "Fueling is finished and the cap is closed. Which wire comes off first?",
+   "choices_ar": [
+    "ربط الفوهة",
+    "تأريض الطائرة",
+    "تأريض المركبة",
+    "كلها معاً"
+   ],
+   "choices_en": [
+    "The nozzle bond",
+    "The aircraft ground",
+    "The truck ground",
+    "All of them together"
+   ],
+   "answer": 0,
+   "explain_ar": "آخر ما رُبط أول ما يُفك.",
+   "explain_en": "The last on is the first off."
+  },
+  {
+   "q_ar": "أين لا تضع مشبك التأريض؟",
+   "q_en": "Where do you not put the ground clip?",
+   "choices_ar": [
+    "على نقطة تأريض مخصصة",
+    "على معدن مكشوف",
+    "على المروحة",
+    "على نقطة يسميها دليل الصيانة"
+   ],
+   "choices_en": [
+    "On a point made for grounding",
+    "On bare metal",
+    "On the propeller",
+    "On a point named by the maintenance manual"
+   ],
+   "answer": 2,
+   "explain_ar": "قد تتأذى المروحة، والاتصال بين المحرك والهيكل غير مضمون.",
+   "explain_en": "The propeller may be damaged, and the connection between engine and airframe is not guaranteed."
+  },
+  {
+   "q_ar": "أين يكون منتقي الوقود في 172S عند ملء الخزانين تماماً؟",
+   "q_en": "Where is the fuel selector of the 172S when both tanks are filled completely?",
+   "choices_ar": [
+    "على BOTH",
+    "مخلوعاً",
+    "على LEFT أو RIGHT",
+    "لا فرق"
+   ],
+   "choices_en": [
+    "At BOTH",
+    "Removed",
+    "At LEFT or RIGHT",
+    "No difference"
+   ],
+   "answer": 2,
+   "explain_ar": "حتى لا يعبر الوقود بين الخزانين فينقص الامتلاء.",
+   "explain_en": "So that fuel does not cross between the tanks and leave them short."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, Fueling Hazards and Fueling Procedures, pp. 1-26 to 1-28, Figure 1-32"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Fuel Contamination and Refueling Procedures, pp. 7-28 to 7-29"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, pp. 2-9 and 2-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-17; Section 1, p. 1-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-16"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المسافة التي يُؤجل عندها التزود بسبب البرق.",
+   "reason": "رقم كتاب GEN صفحة 1-27، وتُطابَق مع إجراءات المطار المحلية."
+  },
+  {
+   "claim_ar": "نقطة التأريض على 172S.",
+   "reason": "لا يسميها دليل المعلومات، وتُؤخذ من دليل الصيانة. مواضع الأسلاك في الرسم للتوضيح."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

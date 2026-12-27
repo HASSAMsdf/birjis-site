@@ -1,0 +1,330 @@
+{
+  "id": "P204",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 204,
+  "title_ar": "المسار المستطيل",
+  "title_en": "Rectangular course",
+  "acs": [
+    "V.B"
+  ],
+  "level": "intermediate",
+  "duration_min": 13,
+  "objectives_ar": [
+    "أن يشرح لماذا تختلف زوايا المسار الأربع في الميلان، مع أن المستطيل واحد.",
+    "أن يحدد في كل زاوية هل يدور أكثر من زاوية قائمة أم أقل منها، وأن يذكر السبب.",
+    "أن يختار سرعة إدخال الميلان: سريعة حين تدفعه الريح إلى الخارج، وبطيئة حين تدفعه إلى الداخل.",
+    "أن يضع المسار على البعد والارتفاع المناسبين حول حقل مناسب."
+  ],
+  "objectives_en": [
+    "Explain why the four corners of the course need different banks although the rectangle is the same.",
+    "Decide for each corner whether to turn through more or less than a right angle, and say why.",
+    "Choose the roll-in rate: quick when the wind pushes the airplane outward, slow when it pushes it inward.",
+    "Place the course at a suitable distance and altitude around a suitable field."
+  ],
+  "summary_ar": "نظرة قريبة على زوايا المسار المستطيل الأربع في سيسنا 172S: لماذا يكون الميلان في كل زاوية مختلفاً، ومتى تدور أكثر من زاوية قائمة ومتى أقل، وماذا يحدث إذا نسيت الريح.",
+  "summary_en": "A close look at the four corners of the rectangular course in the Cessna 172S: why the bank differs at each corner, when you turn through more or less than a right angle, and what happens if you forget the wind.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "المسار المستطيل (Rectangular course) دائرة مطار بلا مطار: أربعة أضلاع وأربع زوايا حول حقل، على ارتفاع ثابت. تعلمت فكرته مع باقي مناورات المرجع الأرضي في الدرس P088. هنا ننظر إلى شيء واحد: الزوايا الأربع.\n\nعلى الأرض تبدو الزوايا متشابهة تماماً. أما في الهواء فكل واحدة منها انعطاف مختلف: ميلان مختلف، ومقدار دوران مختلف، وسرعة مختلفة في إدخال الميلان. من يطيرها كلها بالطريقة نفسها يخرج عن المسار عند الزاوية الأولى، ثم يكرر الخطأ في دائرة المطار، حيث الزاوية الأخيرة هي الانعطاف إلى المدرج.",
+      "text_en": "The rectangular course is a traffic pattern without an airport: four legs and four corners around a field, at a constant altitude. You learned its idea with the other ground reference maneuvers in lesson P088. Here we look at one thing only: the four corners.\n\nOn the ground the corners look exactly alike. In the air each one is a different turn: a different bank, a different amount of turn, and a different roll-in rate. If you fly them all the same way you leave the course at the first corner, and then repeat the mistake in the traffic pattern, where the last corner is the turn to the runway."
+    },
+    {
+      "type": "text",
+      "heading": "ضع المسار في مكانه الصحيح",
+      "heading_en": "Put the course in the right place",
+      "text": "اختر حقلاً مستطيلاً أو مربعاً حدوده واضحة، كطرق أو قنوات ماء. وطر خارج حدوده لا فوقها، على بعد متساوٍ من جهاته الأربع: {{fact:afh.rect_course_offset}}، أي أقل من ميل واحد. إذا طرت فوق الحد تماماً لم تره، لأن أرضية الطائرة تحجبه. وإذا اقتربت منه كثيراً احتجت إلى ميلان حاد جداً في الزوايا، والميلان الحاد يرفع معامل الحمل (Load factor) وسرعة الانهيار (راجع الدرس P015).\n\nفي اختبار الطيار الخاص تدخل المناورة على ارتفاع {{fact:acs.ground_ref_alt_agl}}، وتحافظ عليه بحدود {{fact:acs.altitude_tol}}، وعلى السرعة الجوية بحدود {{fact:acs.airspeed_tol}}.\n\nفي السيسنا 172S الجناح فوقك: ترى الحقل من تحته والجناحان مستويان، فإذا ملت نحوه نزل الجناح بينك وبينه. لذلك حدد أين ستنتهي الزاوية قبل أن تميل.",
+      "text_en": "Choose a rectangular or square field with clear boundaries, such as roads or canals. Fly outside its boundaries, not above them, at the same distance on all four sides: {{fact:afh.rect_course_offset}}, which is less than one mile. If you fly exactly above the boundary you cannot see it, because the cabin floor hides it. And if you get too close, you need a very steep bank at the corners, and a steep bank raises the load factor and the stall speed (see lesson P015).\n\nIn the private pilot test you enter the maneuver at {{fact:acs.ground_ref_alt_agl}}; you hold the altitude within {{fact:acs.altitude_tol}}, and the airspeed within {{fact:acs.airspeed_tol}}.\n\nIn the Cessna 172S the wing is above you: you see the field under it with the wings level, but when you bank toward the field the wing comes down between you and it. So decide where the corner will end before you bank."
+    },
+    {
+      "type": "text",
+      "heading": "سؤالان عند كل زاوية",
+      "heading_en": "Two questions at every corner",
+      "text": "السؤال الأول: كم سرعتي فوق الأرض الآن، وكيف ستتغير حتى نهاية الزاوية؟ كلما زادت السرعة الأرضية (Groundspeed) احتجت ميلاناً أكبر لتدور القوس نفسه. فإذا كانت الريح خلفك عند بداية الزاوية بدأت بميلان كبير، ثم خففته لأن السرعة الأرضية تنقص وأنت تدور. وإذا كانت الريح أمامك بدأت بميلان خفيف، ثم زدته.\n\nالسؤال الثاني: أين ستشير المقدمة في الضلع القادم؟ في الضلعين اللذين تهب عليهما الريح من الجنب تحتاج زاوية تصحيح الريح (Wind correction angle)، والمقدمة فيهما مائلة نحو الجهة التي تأتي منها الريح (راجع الدرس P172). لذلك لا تدور زاوية قائمة تماماً في أي زاوية من الأربع: مرتين تزيد عليها، ومرتين تنقص عنها.",
+      "text_en": "The first question: how fast am I moving over the ground now, and how will that change by the end of the corner? The higher the groundspeed, the more bank you need to turn through the same arc. If the wind is behind you as the corner begins, you start with a large bank and then ease it, because the groundspeed falls as you turn. If the wind is ahead of you, you start with a shallow bank and then increase it.\n\nThe second question: where will the nose point on the next leg? On the two legs where the wind blows from the side you need a wind correction angle, with the nose turned toward where the wind comes from (see lesson P172). So you never turn through exactly a right angle at any of the four corners: twice you turn more, and twice less."
+    },
+    {
+      "type": "steps",
+      "title": "الزوايا الأربع بالترتيب (دوران إلى اليسار، والدخول والريح خلفك)",
+      "title_en": "The four corners in order (left turns, entered with the wind behind you)",
+      "items": [
+        "من الضلع الموازي (Downwind leg) إلى الضلع الأساسي (Base leg): السرعة الأرضية في أعلاها. أدخل الميلان بسرعة وليكن أكبر ميلان في المسار، ثم خففه بالتدريج. ودر أكثر من زاوية قائمة، حتى تميل المقدمة نحو الحقل.",
+        "من الضلع الأساسي إلى الضلع العكسي (Upwind leg): ميلان متوسط يخف حتى النهاية، لأن الريح تصير أمامك. المقدمة كانت مائلة نحو الحقل أصلاً، فتدور أقل من زاوية قائمة.",
+        "من الضلع العكسي إلى الضلع المستعرض (Crosswind leg): السرعة الأرضية في أدناها. أدخل ميلاناً خفيفاً ببطء، فالريح تدفعك نحو الحقل. ودر أقل من زاوية قائمة، حتى تبقى المقدمة مائلة إلى خارج المسار.",
+        "من الضلع المستعرض إلى الضلع الموازي: ميلان متوسط يكبر مع السرعة الأرضية، ودوران أكثر من زاوية قائمة، لأن المقدمة كانت إلى الخارج. ثم سوِّ الجناحين بسرعة عند النهاية."
+      ],
+      "items_en": [
+        "From the downwind leg to the base leg: the groundspeed is at its highest. Roll in quickly to the steepest bank of the course, then ease it gradually. Turn through more than a right angle, until the nose points a little toward the field.",
+        "From the base leg to the upwind leg: a medium bank that eases until the end, because the wind comes around ahead of you. The nose was already pointing toward the field, so you turn through less than a right angle.",
+        "From the upwind leg to the crosswind leg: the groundspeed is at its lowest. Roll slowly into a shallow bank, because the wind pushes you toward the field. Turn through less than a right angle, so that the nose stays pointed outside the course.",
+        "From the crosswind leg to the downwind leg: a medium bank that grows with the groundspeed, and a turn through more than a right angle, because the nose was pointing outward. Then level the wings quickly at the end."
+      ]
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "four_corners",
+      "caption": "أربع زوايا على الأرض، وأربعة انعطافات في الهواء",
+      "caption_en": "Four corners on the ground, four turns in the air",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.075,
+          "text": "الضلع الموازي: الريح خلفك، والسرعة الأرضية في أعلاها، والمقدمة على خط المسار.",
+          "text_en": "The downwind leg: the wind is behind you, the groundspeed is at its highest, and the nose is on the line of the course."
+        },
+        {
+          "at": 0.1,
+          "show": 0.17,
+          "text": "الزاوية الأولى: تدخل بسرعة أكبر ميلان (الخط المتقطع)، ثم تخففه بالتدريج مع نقصان السرعة الأرضية.",
+          "text_en": "The first corner: you roll in quickly to the steepest bank (the dashed line), then ease it gradually as the groundspeed falls."
+        },
+        {
+          "at": 0.24,
+          "show": 0.3,
+          "text": "درت أكثر من زاوية قائمة: المقدمة نحو الريح والحقل، والمسار يبقى موازياً للحد.",
+          "text_en": "You turned through more than a right angle: the nose points into the wind and toward the field, and the track stays parallel to the boundary."
+        },
+        {
+          "at": 0.34,
+          "show": 0.45,
+          "text": "الزاوية الثانية: ميلان متوسط يخف، ودوران أقل من زاوية قائمة. الآن الريح أمامك.",
+          "text_en": "The second corner: a medium bank that eases, and a turn through less than a right angle. Now the wind is ahead of you."
+        },
+        {
+          "at": 0.5,
+          "show": 0.58,
+          "text": "الزاوية الثالثة: ميلان خفيف تدخله ببطء، لأن الريح تدفعك إلى داخل المسار.",
+          "text_en": "The third corner: a shallow bank that you roll into slowly, because the wind pushes you into the course."
+        },
+        {
+          "at": 0.65,
+          "show": 0.775,
+          "text": "الزاوية الرابعة: الميلان يكبر مع السرعة الأرضية، ثم تسوي الجناحين بسرعة.",
+          "text_en": "The fourth corner: the bank grows with the groundspeed, and then you level the wings quickly."
+        },
+        {
+          "at": 0.82,
+          "text": "زاوية قائمة بلا تصحيح: تنجرف في الضلع الأساسي بعيداً عن الحقل، وفي الضلع المستعرض فوقه.",
+          "text_en": "A right angle without any correction: on the base leg you drift away from the field, and on the crosswind leg you drift over it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "لماذا مرة بسرعة ومرة ببطء؟",
+      "heading_en": "Why quickly once and slowly another time?",
+      "text": "في الزاوية الأولى تدفعك الريح إلى الأمام، أي إلى خارج المسار. كل ثانية تتأخر فيها عن الميلان تبعدك أكثر، ولهذا تدخله بسرعة، بلا عنف. وفي الزاوية الثالثة تدفعك الريح إلى داخل المسار، فينحني مسارك فوق الأرض نحو الحقل أسرع مما تتوقع. إذا أدخلت الميلان بسرعة هنا قطعت الزاوية واقتربت من الحقل.\n\nولنأخذ مثال كتاب التدريب: السرعة الجوية {{fact:afh.drift_ex_air}}، والريح من الجنب تماماً {{fact:afh.drift_ex_wind}}، فزاوية التصحيح نحو {{fact:afh.drift_ex_angle}}. في الزاوية الأولى تضيف هذا المقدار إلى الزاوية القائمة، وفي الثانية تطرحه منها. فالفرق بين الانعطافين ضعف زاوية التصحيح.",
+      "text_en": "At the first corner the wind pushes you onward, that is, out of the course. Every second you delay the bank takes you farther out, so you roll in quickly, but without being abrupt. At the third corner the wind pushes you into the course, so your track over the ground curves toward the field sooner than you expect. If you roll in quickly here you cut the corner and come close to the field.\n\nTake the training handbook's example: an airspeed of {{fact:afh.drift_ex_air}} and a direct crosswind of {{fact:afh.drift_ex_wind}}, so the correction angle is about {{fact:afh.drift_ex_angle}}. At the first corner you add this amount to the right angle, and at the second you take it away. So the difference between the two turns is twice the correction angle."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الجنيح ودفة الاتجاه، وهما يعملان معاً عند إدخال الميلان وإخراجه",
+      "label_en": "Show on the airplane: the aileron and the rudder, which work together as you roll in and out",
+      "parts": [
+        "aileron",
+        "rudder",
+        "wing"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر الوضع الأفقي لمتابعة الاتجاه، ومؤشر الموقف للميلان، وشريط الارتفاع",
+      "label_en": "Show in the cockpit: the HSI to follow the heading, the attitude indicator for the bank, and the altitude tape",
+      "panel": "nxi",
+      "hotspots": [
+        "hsi",
+        "attitude",
+        "altitude_tape"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "لا تشد الزاوية بالدواسة",
+      "title_en": "Do not tighten the corner with the rudder",
+      "text": "إذا رأيت أنك تجاوزت الزاوية فلا تضغط الدواسة لتدير المقدمة أسرع، ولا تسحب المقود. هذا الانعطاف غير المتناسق على ارتفاع منخفض يقود إلى الانهيار (راجع الدرس P017). زد الميلان باعتدال والكرة في الوسط، وإن لم يكفِ فاترك الزاوية تتسع وأصلح المسار في الضلع التالي. وإذا حدث هذا في دائرة المطار وتجاوزت خط المدرج في الانعطاف الأخير فأعد المحاولة. هذه المناورة تتعلمها مع مدربك، بعد أن تتأكدا من خلو المنطقة ومن وجود حقل قريب يصلح للهبوط الاضطراري.",
+      "text_en": "If you see that you have passed the corner, do not press the rudder to bring the nose around faster, and do not pull the control wheel. Such an uncoordinated turn at low altitude leads to a stall (see lesson P017). Increase the bank moderately with the ball centered, and if that is not enough, let the corner widen and repair the track on the next leg. If it happens in the traffic pattern and you overshoot the runway line in the last turn, go around. You learn this maneuver with your instructor, after you have both made sure that the area is clear and that a field suitable for an emergency landing is within reach."
+    },
+    {
+      "type": "check",
+      "q_ar": "وصلت إلى نهاية الضلع العكسي والريح أمامك. بأي ميلان تبدأ الزاوية، وهل تدور أكثر من زاوية قائمة أم أقل؟",
+      "q_en": "You reach the end of the upwind leg with the wind ahead of you. What bank do you start the corner with, and do you turn through more or less than a right angle?",
+      "a_ar": "أبدأ بميلان خفيف وأدخله ببطء، لأن السرعة الأرضية في أدناها والريح تدفعني إلى الداخل، ثم أزيده قليلاً. وأدور أقل من زاوية قائمة، لتبقى المقدمة مائلة نحو الريح في الضلع المستعرض.",
+      "a_en": "I start with a shallow bank and roll in slowly, because the groundspeed is at its lowest and the wind pushes me inward, and then I increase it a little. I turn through less than a right angle, so that the nose stays turned into the wind on the crosswind leg."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "استعمال الميلان نفسه في الزوايا الأربع. الدوران زاوية قائمة تماماً كل مرة، ثم البحث عن التصحيح بعد أن تنجرف. بدء المناورة قبل تثبيت الارتفاع أو قبل معرفة اتجاه الريح. فقد الارتفاع والعين على الحقل. بدء الانعطاف متأخراً. نسيان مراقبة الحركة الجوية حولك.\n\nالخلاصة: قبل كل زاوية اسأل عن السرعة الأرضية وعن اتجاه المقدمة في الضلع القادم. أكبر ميلان وأسرع إدخال عند ترك الضلع الموازي، وأخف ميلان وأبطأ إدخال عند ترك الضلع العكسي. وتدور أكثر من زاوية قائمة في الدخول إلى الضلع الأساسي وفي العودة إلى الضلع الموازي، وأقل منها في الزاويتين الأخريين. الخطوة التالية هي منعطفات S في الدرس P205.",
+      "text_en": "Using the same bank at all four corners. Turning through exactly a right angle every time, and then looking for the correction after you have drifted. Starting the maneuver before the altitude is steady or before you know the wind direction. Losing altitude with your eyes on the field. Starting the turn late. Forgetting to watch for traffic around you.\n\nIn summary: before every corner, ask about the groundspeed and about where the nose will point on the next leg. The steepest bank and the quickest roll-in come when you leave the downwind leg; the shallowest bank and the slowest roll-in come when you leave the upwind leg. You turn through more than a right angle going onto the base leg and going back onto the downwind leg, and less at the other two corners. The next step is S-turns, in lesson P205."
+    }
+  ],
+  "key_terms": [
+    "rectangular_course",
+    "ground_reference_maneuver",
+    "groundspeed",
+    "ground_track",
+    "wind_correction_angle",
+    "downwind_leg",
+    "base_leg",
+    "upwind_leg",
+    "crosswind_leg",
+    "bank",
+    "coordinated_flight",
+    "load_factor"
+  ],
+  "facts_used": [
+    "afh.rect_course_offset",
+    "acs.ground_ref_alt_agl",
+    "acs.altitude_tol",
+    "acs.airspeed_tol",
+    "afh.drift_ex_air",
+    "afh.drift_ex_wind",
+    "afh.drift_ex_angle"
+  ],
+  "parts": [
+    "wing",
+    "aileron",
+    "rudder",
+    "control_wheel",
+    "rudder_pedals"
+  ],
+  "cockpit": [
+    "hsi",
+    "attitude",
+    "altitude_tape",
+    "airspeed_tape"
+  ],
+  "quiz": [
+    {
+      "q_ar": "في أي زاوية من المسار المستطيل تحتاج أكبر ميلان عند البداية؟",
+      "q_en": "At which corner of the rectangular course do you need the steepest bank at the start?",
+      "choices_ar": [
+        "عند ترك الضلع العكسي، لأن الريح أمامك",
+        "عند ترك الضلع الموازي، لأن السرعة الأرضية في أعلاها",
+        "عند ترك الضلع الأساسي، لأن الريح من الجنب",
+        "الميلان متساوٍ في الزوايا الأربع"
+      ],
+      "choices_en": [
+        "Leaving the upwind leg, because the wind is ahead of you",
+        "Leaving the downwind leg, because the groundspeed is at its highest",
+        "Leaving the base leg, because the wind is from the side",
+        "The bank is equal at all four corners"
+      ],
+      "answer": 1,
+      "explain_ar": "في نهاية الضلع الموازي الريح خلفك، فالسرعة الأرضية في أعلاها، والقوس نفسه يحتاج ميلاناً أكبر.",
+      "explain_en": "At the end of the downwind leg the wind is behind you, so the groundspeed is at its highest and the same arc needs a larger bank."
+    },
+    {
+      "q_ar": "لماذا تدور أكثر من زاوية قائمة عند الانتقال من الضلع الموازي إلى الضلع الأساسي؟",
+      "q_en": "Why do you turn through more than a right angle going from the downwind leg to the base leg?",
+      "choices_ar": [
+        "لأن السرعة الجوية تزيد في الضلع الأساسي",
+        "لأن الحقل ليس مستطيلاً تماماً",
+        "لتكسب ارتفاعاً قبل الضلع التالي",
+        "لتنتهي والمقدمة مائلة نحو الريح، فلا تنجرف في الضلع الأساسي"
+      ],
+      "choices_en": [
+        "Because the airspeed increases on the base leg",
+        "Because the field is not exactly rectangular",
+        "To gain altitude before the next leg",
+        "To finish with the nose turned into the wind, so that you do not drift on the base leg"
+      ],
+      "answer": 3,
+      "explain_ar": "الريح على الضلع الأساسي من الجنب. تزيد الدوران بمقدار زاوية التصحيح، فتبدأ الضلع والمسار موازٍ للحد من أوله.",
+      "explain_en": "On the base leg the wind is from the side. You turn further by the correction angle, so the track is parallel to the boundary from the very start of the leg."
+    },
+    {
+      "q_ar": "تترك الضلع العكسي إلى الضلع المستعرض. كيف تدخل الميلان؟",
+      "q_en": "You leave the upwind leg for the crosswind leg. How do you roll into the bank?",
+      "choices_ar": [
+        "ببطء وبميلان خفيف، لأن الريح تدفعك إلى داخل المسار",
+        "بسرعة وبأكبر ميلان، لأن الريح أمامك",
+        "بالدواسة وحدها والجناحان مستويان",
+        "بسرعة، لأن السرعة الأرضية في أعلاها"
+      ],
+      "choices_en": [
+        "Slowly and to a shallow bank, because the wind pushes you into the course",
+        "Quickly and to the steepest bank, because the wind is ahead of you",
+        "With the rudder alone and the wings level",
+        "Quickly, because the groundspeed is at its highest"
+      ],
+      "answer": 0,
+      "explain_ar": "السرعة الأرضية هنا في أدناها، والريح تدفعك نحو الحقل وأنت تدور. الاستعجال يقطع الزاوية ويقربك منه.",
+      "explain_en": "The groundspeed is at its lowest here, and the wind pushes you toward the field as you turn. Hurrying cuts the corner and brings you close to it."
+    },
+    {
+      "q_ar": "طار طالب الزوايا الأربع بزاوية قائمة تماماً وبلا زاوية تصحيح. ماذا يحدث في الضلع الأساسي؟",
+      "q_en": "A student flies all four corners through exactly a right angle with no correction angle. What happens on the base leg?",
+      "choices_ar": [
+        "تنقص السرعة الجوية حتى الانهيار",
+        "يبقى المسار موازياً للحد لأن الريح من الجنب لا تؤثر",
+        "تجرفه الريح بعيداً عن الحقل ويتسع المسار",
+        "تجرفه الريح إلى فوق الحقل"
+      ],
+      "choices_en": [
+        "The airspeed falls until the airplane stalls",
+        "The track stays parallel to the boundary because a crosswind has no effect",
+        "The wind carries him away from the field and the course widens",
+        "The wind carries him over the field"
+      ],
+      "answer": 2,
+      "explain_ar": "في الضلع الأساسي تأتي الريح من جهة الحقل، فتدفع الطائرة إلى الخارج. وفي الضلع المستعرض يحدث العكس، فتدفعها نحو الحقل.",
+      "explain_en": "On the base leg the wind comes from the side of the field, so it pushes the airplane outward. On the crosswind leg the opposite happens: it pushes the airplane toward the field."
+    },
+    {
+      "q_ar": "لماذا لا تطير قريباً جداً من حدود الحقل؟",
+      "q_en": "Why do you not fly very close to the field boundaries?",
+      "choices_ar": [
+        "لأن الريح أقوى قرب الحدود",
+        "لأن الزوايا تحتاج عندها ميلاناً حاداً جداً، فيزيد معامل الحمل وسرعة الانهيار",
+        "لأن مؤشر الارتفاع يخطئ قرب الحقول",
+        "لأن المحرك يسخن في الانعطافات القريبة"
+      ],
+      "choices_en": [
+        "Because the wind is stronger near the boundaries",
+        "Because the corners then need a very steep bank, which raises the load factor and the stall speed",
+        "Because the altimeter reads wrong near fields",
+        "Because the engine overheats in close turns"
+      ],
+      "answer": 1,
+      "explain_ar": "القوس الأضيق يحتاج ميلاناً أكبر. البعد المناسب يجعل أكبر ميلان في المسار معتدلاً، والحقل ما زال واضحاً من مقعدك.",
+      "explain_en": "A tighter arc needs a larger bank. A suitable distance keeps the steepest bank of the course moderate, with the field still clearly visible from your seat."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 7, Rectangular Course, pp. 7-5 to 7-7; Figure 7-4, p. 7-6"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 7, Correcting Drift and Constant Radius Turns, pp. 7-2 to 7-5; high-wing visibility, p. 7-8"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Cross-Control Stall, p. 5-20, overshooting the final turn"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area V, Task B, PA.V.B.S3a, S7, p. 37"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "بعد المسار عن حدود الحقل {{fact:afh.rect_course_offset}}.",
+      "reason": "رقم جديد من AFH الفصل 7، ص 7-5، ينتظر المراجعة."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

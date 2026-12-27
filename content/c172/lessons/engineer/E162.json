@@ -1,0 +1,320 @@
+{
+ "id": "E162",
+ "track": "engineer",
+ "section": 1,
+ "module": "E18",
+ "order": 162,
+ "title_ar": "درجات الوقود وألوانها",
+ "title_en": "Fuel grades and colours",
+ "ata": [
+  "12",
+  "28"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن تفرق بين بنزين الطيران ووقود الطائرات النفاثة.",
+  "أن تشرح ما يقوله رقم الدرجة وما لا يقوله.",
+  "أن تربط كل درجة بلونها.",
+  "أن تسمي الدرجتين المعتمدتين في 172S.",
+  "أن تطابق اللوحة والفوهة والعينة قبل الطيران."
+ ],
+ "objectives_en": [
+  "Tell avgas from jet fuel.",
+  "Explain what the grade number says and what it does not say.",
+  "Connect each grade with its colour.",
+  "Name the two grades approved for the 172S.",
+  "Match the placard, the nozzle and the sample before flight."
+ ],
+ "summary_ar": "بنزين طيران أم وقود نفاثات؟ وأي درجة؟ تعلّم ما يقوله رقم الدرجة، ولماذا يُصبغ الوقود، ومعنى 100LL، وما تقبله السيسنا 172S، وكيف تطابق اللوحة مع الفوهة ومع الكأس.",
+ "summary_en": "Avgas or jet fuel? And which grade? Learn what the grade number says, why fuel is dyed, what 100LL means, what the Cessna 172S accepts, and how to match the placard with the nozzle and with the cup.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "سؤال عامل التزود",
+   "heading_en": "The question of the fueler",
+   "text": "تقف السيسنا على الساحة، ويسألك عامل التزود: «ماذا أضع؟». جواب «بنزين» لا يكفي. في المطار نفسه بنزين طيران ووقود نفاثات، وفي مطار آخر أكثر من درجة. والمحرك لا يسامح: درجة أقل مما يحتاج قد تضربه بالاحتراق الانفجاري في أول إقلاع.\n\nالجواب الصحيح ثلاثة أشياء: النوع، والدرجة، واللون الذي ستراه في الكأس.",
+   "text_en": "The Cessna stands on the ramp, and the fueler asks you: \"What do I put in?\" The answer \"gasoline\" is not enough. At the same airport there are aviation gasoline and jet fuel, and at another airport more than one grade. And the engine does not forgive: a grade lower than it needs may hit it with detonation on the first takeoff.\n\nThe right answer has three parts: the type, the grade, and the colour that you will see in the cup."
+  },
+  {
+   "type": "text",
+   "heading": "نوعان لا يلتقيان",
+   "heading_en": "Two types that never meet",
+   "text": "وقود الطيران المكبسي (Avgas) بنزين خفيف سريع التبخر، تحرقه المحركات المكبسية بشرارة. ووقود الطائرات النفاثة (Jet fuel) قريب من الكيروسين، أثقل وأبطأ تبخراً، وهو للمحركات التوربينية. محرك 172S المعتمد في دليله مكبسي يعمل بالشرارة، فوقود النفاثات فيه يعني فقد قدرة واحتراقاً انفجارياً وربما توقفاً.\n\nلماذا لا تكتشف الخطأ من أول تشغيل؟ جوابه في الدرس P070.",
+   "text_en": "Avgas is a light gasoline that evaporates fast, and piston engines burn it with a spark. Jet fuel is close to kerosene, heavier and slower to evaporate, and it is for turbine engines. The engine of the 172S, as approved in its manual, is a piston engine with spark ignition, so jet fuel in it means lost power, detonation and perhaps a stop.\n\nWhy do you not discover the mistake at the first start? The answer is in lesson P070."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يقول الرقم؟",
+   "heading_en": "What does the number say?",
+   "text": "درجة الوقود (Fuel grade) تصف شيئاً واحداً: كم يتحمل الوقود من ضغط وحرارة قبل أن ينفجر من نفسه. ويسمى هذا الرقم الأوكتاني (Octane rating). كلما ارتفع زاد التحمل. وهو لا يقول إن الوقود أقوى أو أنظف.\n\nقديماً كُتبت الدرجة برقمين، مثل 100/130: الأول للخليط الفقير، والثاني للخليط الغني، لأن الوقود الواحد يتحمل أكثر في الخليط الغني. واليوم نكتفي بالأول: 100.\n\nوالحرفان LL يعنيان «قليل الرصاص» (Low lead). درجة 100LL تتحمل مثل درجة 100، لكن الرصاص فيها أقل. ومع ذلك فيها رصاص أكثر مما كان في الدرجة 80 القديمة، ومنه الاتساخ بالرصاص في الشمعات (الدرس E084). أما كيف يحدث الاحتراق الانفجاري داخل الأسطوانة فراجع الدرس E146.",
+   "text_en": "The fuel grade describes one thing: how much pressure and heat the fuel can bear before it explodes by itself. This is called the octane rating. The higher it is, the more the fuel bears. It does not say that the fuel is stronger or cleaner.\n\nIn the past the grade was written with two numbers, such as 100/130: the first for a lean mixture, the second for a rich one, because the same fuel bears more in a rich mixture. Today we use only the first: 100.\n\nThe letters LL mean low lead. Grade 100LL bears as much as grade 100, but has less lead. Even so it has more lead than the old grade 80 had, and from it comes lead fouling of the plugs (lesson E084). For how detonation happens inside the cylinder, see lesson E146."
+  },
+  {
+   "type": "text",
+   "heading": "الصبغة: لغة العين",
+   "heading_en": "The dye: a language for the eye",
+   "text": "بنزين الطيران يُصبغ عمداً حتى تعرف درجته بالنظر. الأحمر كان للدرجة 80. الأخضر للدرجة 100. الأزرق للدرجة 100LL، وهو الأكثر وجوداً. والبنفسجي استُعمل لأكثر من درجة، منها 82UL. أما وقود النفاثات فبلا صبغة: شفاف أو بلون القش.\n\nودليل 172S يقبل درجتين فقط: 100LL الأزرق، و100 الأخضر. وتجدهما مكتوبتين على لوحة قرب غطاء كل خزان.",
+   "text_en": "Aviation gasoline is dyed on purpose so that you know its grade by looking. Red was for grade 80. Green is for grade 100. Blue is for grade 100LL, the most common one. Purple has been used for more than one grade, among them 82UL. Jet fuel has no dye: it is clear or straw coloured.\n\nThe manual of the 172S accepts two grades only: 100LL, blue, and 100, green. You find them written on a placard near the cap of each tank."
+  },
+  {
+   "type": "show3d",
+   "label": "لوحة الدرجة وغطاء التعبئة على جناح السيسنا",
+   "label_en": "The grade placard and the filler cap on the wing of the Cessna",
+   "parts": [
+    "fuel_cap_placard",
+    "fuel_filler_cap",
+    "fuel_tank",
+    "fuel_sampler_drain"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "اللون على المعدات أيضاً",
+   "heading_en": "Colour on the equipment too",
+   "text": "لا تنتظر الكأس. الشاحنة والخرطوم والفوهة تحمل العلامة نفسها: شريط بلون الدرجة، ولافتة باسم الوقود. لافتة بنزين الطيران حروف بيضاء على خلفية حمراء، ولافتة وقود النفاثات حروف بيضاء على خلفية سوداء.\n\nانتبه إلى فخ هنا: الخلفية الحمراء تعني «بنزين طيران» ولا تعني الدرجة 80. الدرجة في الشريط وفي الكلمة المكتوبة.\n\nوهناك حاجز من المعدن: فوهة وقود النفاثات تُصنع عادة أعرض من فتحة خزان البنزين، فلا تدخل. فإن لم تدخل الفوهة فتوقف واسأل. لا تصب من فوقها ولا تبدلها بأخرى أضيق.",
+   "text_en": "Do not wait for the cup. The truck, the hose and the nozzle carry the same mark: a band in the colour of the grade, and a decal with the name of the fuel. The decal of avgas has white letters on a red background, and the decal of jet fuel has white letters on a black background.\n\nMind a trap here: the red background means \"aviation gasoline\" and does not mean grade 80. The grade is in the band and in the written word.\n\nThere is also a barrier made of metal: a jet fuel nozzle is normally made wider than the opening of a gasoline tank, so it does not go in. If the nozzle does not go in, stop and ask. Do not pour from above it and do not change it for a narrower one."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "fuel_match",
+   "caption": "خمسة أنواع وقود بألوانها أمام ورقة بيضاء، وفتحة خزان السيسنا مقطوعة وبجانبها لوحة الدرجة.",
+   "caption_en": "Five fuels in their colours before a white card, and the tank opening of the Cessna cut open with the grade placard beside it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "خمس كؤوس بألوانها الحقيقية تقريباً. على اللوحة قرب الفتحة درجتان فقط: 100LL و100.",
+     "text_en": "Five cups in nearly their true colours. The placard near the opening has two grades only: 100LL and 100."
+    },
+    {
+     "at": 0.17,
+     "show": 0.28,
+     "text": "الدرجة 80 الحمراء: الفوهة تتسع لها الفتحة، لكن الشريط ليس على اللوحة. ارفض.",
+     "text_en": "Grade 80, red: the nozzle would fit the opening, but its band is not on the placard. Refuse."
+    },
+    {
+     "at": 0.325,
+     "show": 0.43,
+     "text": "الدرجة 100 الخضراء مكتوبة على اللوحة، فتدخل.",
+     "text_en": "Grade 100, green, is written on the placard, so it goes in."
+    },
+    {
+     "at": 0.48,
+     "show": 0.59,
+     "text": "الدرجة 100LL الزرقاء مكتوبة أيضاً، وهي الأكثر وجوداً.",
+     "text_en": "Grade 100LL, blue, is written too, and it is the most common."
+    },
+    {
+     "at": 0.635,
+     "show": 0.74,
+     "text": "82UL البنفسجي بنزين طيران، لكنه ليس على اللوحة. ارفض.",
+     "text_en": "82UL, purple, is aviation gasoline, but it is not on the placard. Refuse."
+    },
+    {
+     "at": 0.79,
+     "show": 0.9,
+     "text": "وقود النفاثات: شريطه أسود، وفوهته أعرض من الفتحة فلا تدخل. توقف واسأل.",
+     "text_en": "Jet fuel: its band is black, and its nozzle is wider than the opening and does not go in. Stop and ask."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "أربع نظرات قبل أن يجري الوقود، ونظرة بعده",
+   "title_en": "Four looks before the fuel flows, and one after",
+   "items": [
+    "اقرأ لوحة الدرجة قرب غطاء الخزان. لا تعتمد على الذاكرة ولا على طائرة أخرى تشبهها.",
+    "اطلب الوقود باسمه ودرجته، واقرأ اللافتة على الشاحنة أو المضخة.",
+    "طابق شريط الفوهة والخرطوم مع اللوحة.",
+    "انظر داخل الخزان: ماذا بقي فيه، وما لونه؟",
+    "بعد التزود واستقرار الوقود خذ عينة، وتحقق من اللون والرائحة (الدرس E075)، ثم طابق الإيصال: النوع والدرجة والكمية."
+   ],
+   "items_en": [
+    "Read the grade placard near the tank cap. Do not rely on memory or on another aircraft that looks like it.",
+    "Ask for the fuel by its name and grade, and read the decal on the truck or the pump.",
+    "Match the band on the nozzle and the hose with the placard.",
+    "Look into the tank: what is left in it, and what is its colour?",
+    "After fueling, when the fuel has settled, take a sample and check colour and smell (lesson E075), then check the receipt: type, grade and quantity."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لون لا تعرفه؟ لا تطر",
+   "title_en": "A colour you do not know? Do not fly",
+   "text": "لون باهت أو غريب قد يكون بريئاً، وقد يعني أن وقودين اختلطا. ابحث عن السبب أولاً. والقاعدة: لا تخرج طائرة إلى الطيران وفيها وقود مجهول. وإن دخلها وقود غير معتمد فدليل 172S يطلب تفريغ النظام كله، لا تخفيفه بوقود صحيح.",
+   "text_en": "A pale or strange colour may be innocent, and may mean that two fuels have mixed. Look for the cause first. The rule: no aircraft is released for flight with unknown fuel on board. And if an unapproved fuel has gone in, the manual of the 172S asks you to drain the whole system, not to dilute it with the right fuel."
+  },
+  {
+   "type": "check",
+   "q_ar": "لا يوجد في المطار 100LL، والموجود درجة 100 خضراء، ودرجة أقل حمراء. ماذا تختار للسيسنا؟",
+   "q_en": "The airport has no 100LL. It has grade 100, green, and a lower grade, red. What do you choose for the Cessna?",
+   "a_ar": "درجة 100 الخضراء، لأنها مكتوبة في الدليل وعلى اللوحة. والدرجة الأقل مرفوضة دائماً: يتحمل وقودها ضغطاً أقل مما يصنعه هذا المحرك.",
+   "a_en": "Grade 100, green, because it is written in the manual and on the placard. The lower grade is always refused: its fuel bears less pressure than this engine makes."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«رقم أعلى يعني قدرة أكثر.» الرقم تحمّل لا قوة. المحرك المصمم لدرجة 100 لا يكسب شيئاً من رقم أكبر.\n\n«الكأس زرقاء فكل شيء سليم.» خليط البنزين مع وقود النفاثات قد يبقى أزرق. الرائحة والإيصال يكملان العين.\n\n«اللافتة حمراء فهذا وقود الدرجة 80.» الأحمر خلفية لكل بنزين طيران.\n\n«بنزين السيارات بنزين أيضاً.» لا يدخل الطائرة إلا بتعديل معتمد عليها يسمح به.",
+   "text_en": "\"A higher number means more power.\" The number is endurance and not strength. An engine made for grade 100 gains nothing from a larger number.\n\n\"The cup is blue, so everything is fine.\" A mix of gasoline and jet fuel may stay blue. The smell and the receipt complete the eye.\n\n\"The decal is red, so this is grade 80.\" Red is the background for every aviation gasoline.\n\n\"Car gasoline is gasoline too.\" It goes into the aircraft only with an approved modification that allows it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اسأل عن ثلاثة: النوع، والدرجة، واللون. السيسنا 172S تقبل 100LL الأزرق و100 الأخضر، ولوحة الخزان تحكم. طابق اللوحة مع الفوهة قبل التدفق، ومع الكأس بعده. ودليل طائرتك الحالي هو المرجع الأخير.",
+   "text_en": "Ask about three things: type, grade and colour. The Cessna 172S accepts 100LL, blue, and 100, green, and the tank placard decides. Match the placard with the nozzle before the flow, and with the cup after it. The current manual of your aircraft has the last word."
+  }
+ ],
+ "key_terms": [
+  "avgas",
+  "jet_fuel",
+  "fuel_grade",
+  "octane_rating",
+  "low_lead",
+  "detonation",
+  "misfueling",
+  "fuel_sampling",
+  "lead_fouling"
+ ],
+ "facts_used": [],
+ "parts": [
+  "fuel_cap_placard",
+  "fuel_filler_cap",
+  "fuel_tank",
+  "fuel_sampler_drain"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يصف رقم الدرجة؟",
+   "q_en": "What does the grade number describe?",
+   "choices_ar": [
+    "قوة الوقود",
+    "نظافة الوقود",
+    "مقاومة الوقود للاحتراق الانفجاري",
+    "كمية الوقود في الشاحنة"
+   ],
+   "choices_en": [
+    "The strength of the fuel",
+    "The cleanliness of the fuel",
+    "The resistance of the fuel to detonation",
+    "The quantity of fuel in the truck"
+   ],
+   "answer": 2,
+   "explain_ar": "كلما ارتفع الرقم تحمّل الوقود ضغطاً وحرارة أكثر.",
+   "explain_en": "The higher the number, the more pressure and heat the fuel bears."
+  },
+  {
+   "q_ar": "ما لون 100LL؟",
+   "q_en": "What colour is 100LL?",
+   "choices_ar": [
+    "أزرق",
+    "أخضر",
+    "أحمر",
+    "بلون القش"
+   ],
+   "choices_en": [
+    "Blue",
+    "Green",
+    "Red",
+    "Straw"
+   ],
+   "answer": 0,
+   "explain_ar": "الأخضر للدرجة 100، والأزرق للدرجة 100LL.",
+   "explain_en": "Green is for grade 100, and blue is for grade 100LL."
+  },
+  {
+   "q_ar": "ما الدرجتان المعتمدتان في دليل 172S؟",
+   "q_en": "Which two grades does the manual of the 172S approve?",
+   "choices_ar": [
+    "80 و100",
+    "82UL و100LL",
+    "100LL ووقود النفاثات",
+    "100LL و100"
+   ],
+   "choices_en": [
+    "80 and 100",
+    "82UL and 100LL",
+    "100LL and jet fuel",
+    "100LL and 100"
+   ],
+   "answer": 3,
+   "explain_ar": "وهما مكتوبتان على اللوحة قرب غطاء كل خزان.",
+   "explain_en": "They are written on the placard near the cap of each tank."
+  },
+  {
+   "q_ar": "لافتة الشاحنة حروف بيضاء على خلفية سوداء. ماذا فيها؟",
+   "q_en": "The decal on the truck has white letters on a black background. What is in it?",
+   "choices_ar": [
+    "بنزين طيران",
+    "وقود طائرات نفاثة",
+    "ماء",
+    "زيت"
+   ],
+   "choices_en": [
+    "Aviation gasoline",
+    "Jet fuel",
+    "Water",
+    "Oil"
+   ],
+   "answer": 1,
+   "explain_ar": "الخلفية السوداء لوقود النفاثات، والحمراء لبنزين الطيران.",
+   "explain_en": "The black background is for jet fuel, and the red one for aviation gasoline."
+  },
+  {
+   "q_ar": "الفوهة أعرض من فتحة الخزان. ماذا تفعل؟",
+   "q_en": "The nozzle is wider than the tank opening. What do you do?",
+   "choices_ar": [
+    "أصب من فوق الفتحة",
+    "أطلب قمعاً",
+    "أوقف التزود وأتحقق من نوع الوقود",
+    "أوسع الفتحة"
+   ],
+   "choices_en": [
+    "Pour from above the opening",
+    "Ask for a funnel",
+    "Stop the fueling and check the type of fuel",
+    "Widen the opening"
+   ],
+   "answer": 2,
+   "explain_ar": "الفوهة العريضة حاجز ضد وقود النفاثات، فلا تلتف عليه.",
+   "explain_en": "The wide nozzle is a barrier against jet fuel, so do not go around it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, pp. 1-25 to 1-26, Figure 1-31"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, pp. 14-5 to 14-7, Figure 14-8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-27, Figure 7-32"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, pp. 2-7 to 2-9, Figures 2-10 and 2-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, p. 1-5; Section 2, pp. 2-16 and 2-21; Section 8, pp. 8-17 and 8-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-16"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

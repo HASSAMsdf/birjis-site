@@ -1,0 +1,16 @@
+[
+ {
+  "id": "partial_pressure",
+  "en": "Partial pressure",
+  "ar": "الضغط الجزئي",
+  "status": "needs_review",
+  "note": "حصة غاز واحد من ضغط خليط الغازات؛ هنا حصة الأكسجين من ضغط الهواء (PHAK 17-3)."
+ },
+ {
+  "id": "time_of_useful_consciousness",
+  "en": "Time of useful consciousness",
+  "ar": "زمن الوعي المفيد",
+  "status": "needs_review",
+  "note": "أطول مدة يبقى فيها الطيار قادراً على قرار سليم وتنفيذه بلا أكسجين إضافي عند ارتفاع معين (PHAK 17-4)."
+ }
+]

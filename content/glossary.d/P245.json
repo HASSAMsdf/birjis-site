@@ -1,0 +1,4 @@
+[
+ {"id": "cross_track_distance", "en": "Cross-track distance (XTK)", "ar": "البعد الجانبي عن المسار", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسافة العمودية بين الطائرة وخط المسار المطلوب؛ وتسمى أيضاً Cross-track error"},
+ {"id": "track_up", "en": "Track up (map orientation)", "ar": "المسار الأرضي إلى الأعلى", "ata": "34", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

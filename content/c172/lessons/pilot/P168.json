@@ -1,0 +1,291 @@
+{
+ "id": "P168",
+ "track": "pilot",
+ "section": 1,
+ "module": "P18",
+ "order": 168,
+ "title_ar": "المناطق الزمنية والتوقيت العالمي",
+ "title_en": "Time zones and Zulu time",
+ "acs": [],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن يفسر لماذا يختلف الوقت بين مكان وآخر من دوران الأرض.",
+  "أن يعرف التوقيت العالمي المنسق ولماذا يستعمله الطيران وحده.",
+  "أن يحول وقتاً محلياً إلى UTC وبالعكس، وينتبه إلى التاريخ.",
+  "أن يقرأ الوقت بأربعة أرقام ويقوله على الراديو."
+ ],
+ "objectives_en": [
+  "To explain from the Earth's rotation why the time differs from place to place.",
+  "To define Coordinated Universal Time and say why aviation uses it alone.",
+  "To convert a local time to UTC and back, and mind the date.",
+  "To read a time of four digits and say it on the radio."
+ ],
+ "summary_ar": "نشرة الطقس تقول 1800Z، وساعتك تقول شيئاً آخر. تعلّم من أين جاءت المناطق الزمنية، ولماذا يكتب الطيران كله بتوقيت واحد، وكيف تحوّل بلا خطأ.",
+ "summary_en": "The weather report says 1800Z and your watch says something else. Learn where time zones come from, why all of aviation writes in one time, and how to convert without a mistake.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تقرأ في النشرة أن الضباب ينقشع الساعة 0600، فتخطط للإقلاع في السادسة صباحاً. لكن الوقت في النشرة ليس وقت ساعتك. تصل إلى المطار، والضباب ما زال هناك لساعات.\n\nنشرات الطقس، والنوتام، وخطة الطيران، ووقت الوصول: كلها مكتوبة بتوقيت واحد. من لا يعرف كيف يحوّله يقرأ معلومة صحيحة، ويفهمها خطأ.",
+   "text_en": "You read in the report that the fog clears at 0600, so you plan to take off at six in the morning. But the time in the report is not the time on your watch. You reach the airport, and the fog stays for hours.\n\nWeather reports, NOTAMs, the flight plan, the time of arrival: all are written in one time. A pilot who cannot convert it reads correct information and understands it wrongly."
+  },
+  {
+   "type": "text",
+   "heading": "الأرض هي الساعة",
+   "heading_en": "The Earth is the clock",
+   "text": "الأرض تدور دورة كاملة في يوم، من الغرب إلى الشرق. فتقطع في كل ساعة {{fact:phak.earth_rate}} من خطوط الطول. الظهر (Noon) لحظة تكون الشمس فوق خط الطول الذي أنت عليه. في تلك اللحظة يكون الوقت صباحاً عند من هم غربك، وبعد الظهر عند من هم شرقك.\n\nلذلك قُسمت الأرض إلى مناطق زمنية (Time zones)، عرض كل منها نحو {{fact:phak.earth_rate}}، والفرق بين الواحدة وجارتها ساعة. الشرق يسبق، والغرب يتأخر. لكن الحدود على الخريطة متعرجة، لأن المدن والدول تختار التوقيت الذي يناسبها.",
+   "text_en": "The Earth makes one full turn in a day, from west to east. So in every hour it moves through {{fact:phak.earth_rate}} of longitude. Noon is the moment when the sun stands over the meridian you are on. At that moment it is morning for those to your west and afternoon for those to your east.\n\nSo the Earth was divided into time zones, each about {{fact:phak.earth_rate}} wide, with one hour between a zone and its neighbour. The east is ahead, the west is behind. But the borders on the map are crooked, because towns and countries choose the time that suits them."
+  },
+  {
+   "type": "text",
+   "heading": "وقت واحد للجميع",
+   "heading_en": "One time for everyone",
+   "text": "الطائرة تعبر المناطق، فأي ساعة تكتب؟ اتفق الطيران على وقت خط الطول صفر، خط غرينتش. اسمه التوقيت العالمي المنسق (UTC)، ويُسمى على الراديو زولو (Zulu)، ولذلك ترى الحرف Z بعد الوقت. هو نفسه في كل مكان، ولا يتغير حين تعبر حدوداً، ولا حين تبدّل دولة ساعتها في الصيف.\n\nويُكتب بنظام الأربع والعشرين ساعة: رقمان للساعة ورقمان للدقائق. التاسعة صباحاً 0900، والواحدة بعد الظهر 1300، والعاشرة مساءً 2200. وتقوله رقماً رقماً كما في الدرس P161. وإذا ذكرت وقتاً محلياً على الراديو فقل كلمة local بعده.",
+   "text_en": "The aircraft crosses zones, so which hour do you write? Aviation agreed on the time of the zero meridian, the Greenwich line. It is called Coordinated Universal Time (UTC), and on the radio it is called Zulu, which is why you see the letter Z after a time. It is the same everywhere. It does not change when you cross a border, nor when a country moves its clocks in summer.\n\nIt is written with the twenty-four-hour clock: two digits for the hour and two for the minutes. Nine in the morning is 0900, one in the afternoon 1300, ten at night 2200. You say it digit by digit, as in lesson P161. If you give a local time on the radio, say the word local after it."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تحوّل؟",
+   "title_en": "How do you convert?",
+   "items": [
+    "اعرف فرق مكانك عن UTC اليوم. الفرق يتغير إن كانت الدولة تستعمل التوقيت الصيفي.",
+    "أنت شرق غرينتش: ساعتك متقدمة، فاطرح الفرق لتصل إلى UTC. مثال بفرق ثلاث ساعات: 1500 محلية هي 1200Z.",
+    "أنت غرب غرينتش: ساعتك متأخرة، فاجمع الفرق. مثال بفرق ست ساعات: 1200 محلية هي 1800Z.",
+    "من UTC إلى المحلي تعكس العملية.",
+    "إذا عبرت منتصف الليل فقد تغيّر التاريخ أيضاً. 0100 محلية بفرق ثلاث ساعات شرقاً هي 2200Z من اليوم السابق."
+   ],
+   "items_en": [
+    "Know the difference between your place and UTC today. It changes if the country uses daylight saving time.",
+    "You are east of Greenwich: your clock is ahead, so subtract the difference to get UTC. Example with three hours: 1500 local is 1200Z.",
+    "You are west of Greenwich: your clock is behind, so add the difference. Example with six hours: 1200 local is 1800Z.",
+    "From UTC to local time you do the opposite.",
+    "If you pass midnight, the date changes too. 0100 local, three hours east, is 2200Z of the day before."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "earth_clock",
+   "caption": "الأرض من فوق القطب الشمالي: ثلاث ساعات ووقت واحد",
+   "caption_en": "The Earth from above the North Pole: three clocks and one time",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الأرض من فوق القطب الشمالي، تدور نحو الشرق. نصفها أمام الشمس نهار، والنصف الآخر ليل.",
+     "text_en": "The Earth from above the North Pole, turning toward the east. The half facing the sun has day, the other half night."
+    },
+    {
+     "at": 0.13,
+     "show": 0.26,
+     "text": "الشمس فوق المكان الشرقي: عنده الظهر، 1200. وعند غرينتش ما زال الصباح، 0900.",
+     "text_en": "The sun stands over the eastern place: it is noon there, 1200. At Greenwich it is still morning, 0900."
+    },
+    {
+     "at": 0.31,
+     "show": 0.43,
+     "text": "بعد ثلاث ساعات تصل غرينتش إلى الشمس. الآن الظهر عندها، والمكان الشرقي يقرأ 1500.",
+     "text_en": "Three hours later Greenwich reaches the sun. Now it is noon there, and the eastern place reads 1500."
+    },
+    {
+     "at": 0.51,
+     "show": 0.63,
+     "text": "المكان الغربي يصل بعدها بست ساعات: عنده الظهر، وغرينتش تقرأ 1800.",
+     "text_en": "The western place arrives six hours after that: it is noon there, and Greenwich reads 1800."
+    },
+    {
+     "at": 0.66,
+     "show": 0.79,
+     "text": "نشرة الطقس كُتبت الآن: 1800Z. ثلاث ساعات محلية مختلفة، ووقت واحد يفهمه الجميع.",
+     "text_en": "The weather report is written now: 1800Z. Three different clocks, and one time that everyone understands."
+    },
+    {
+     "at": 0.86,
+     "show": 0.98,
+     "text": "عند 2200Z عبر المكان الشرقي منتصف الليل: 0100 من يوم جديد. انتبه إلى التاريخ.",
+     "text_en": "At 2200Z the eastern place has passed midnight: 0100 of a new day. Mind the date."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "التوقيت الصيفي",
+   "title_en": "Daylight saving time",
+   "text": "حين تقدّم دولة ساعتها في الصيف يتغير الفرق ساعة كاملة. الأماكن غرب غرينتش يصغر فرقها، والأماكن شرقه يكبر. لا تحفظ رقماً واحداً لكل السنة، وراجع نشرة معلومات الطيران لبلدك. في العراق المرجع سلطة الطيران المدني العراقية.",
+   "text_en": "When a country moves its clocks forward in summer, the difference changes by a whole hour. For places west of Greenwich it becomes smaller, for places east of it larger. Do not learn one number for the whole year, and check your country's aeronautical information publication. In Iraq the reference is the Iraqi Civil Aviation Authority."
+  },
+  {
+   "type": "text",
+   "heading": "في رحلتك بسيسنا 172S",
+   "heading_en": "On your flight in the Cessna 172S",
+   "text": "اكتب وقت الإقلاع ووقت الوصول كليهما بتوقيت UTC، واطرح الأول من الثاني: هذه مدة الطيران، ولو نزلت في منطقة أخرى. ومن هذه المدة تحسب الوقود. أما غروب الشمس فتأخذه بتوقيت المكان الذي تهبط فيه: من يطير شرقاً يجد المساء يقترب منه أسرع.\n\nفي طراز NAV III تظهر الساعة في أسفل الشاشة الأساسية، وتأخذ وقتها من GPS. وفي الطراز ذي العدادات المستديرة ساعة رقمية تضبطها أنت. في الحالتين تأكد قبل الرحلة أي وقت تعرض: محلي أم UTC؟",
+   "text_en": "Write the time of takeoff and the time of arrival both in UTC, and subtract the first from the second: that is the flight time, even if you land in another zone. From this time you work out the fuel. Sunset you take in the time of the place where you land: if you fly east, the evening comes toward you faster.\n\nOn the NAV III model the clock is at the bottom of the primary display and takes its time from GPS. The model with round gauges has a digital clock that you set yourself. In both cases make sure before the flight which time it shows: local or UTC?"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الساعة الرقمية",
+   "label_en": "Show in the cockpit: the digital clock",
+   "panel": "classic",
+   "hotspots": [
+    "clock_oat_voltmeter"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت في مكان يسبق UTC بثلاث ساعات، والساعة على الجدار 1000. نشرة الطقس كُتبت 0650Z. منذ متى كُتبت؟",
+   "q_en": "You are at a place three hours ahead of UTC, and the clock on the wall says 1000. The weather report was written at 0650Z. How old is it?",
+   "a_ar": "الساعة 1000 المحلية هي 0700Z. فالنشرة كُتبت قبل عشر دقائق فقط، وليس قبل ثلاث ساعات.",
+   "a_en": "1000 local is 0700Z. So the report was written only ten minutes ago, not three hours ago."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تجمع حيث يجب أن تطرح. راجع نفسك بسؤال واحد: هل الشمس تصل إليّ قبل غرينتش؟ إذا نعم فساعتي أكبر من UTC. وأن تكتب وقتاً بلا Z ولا كلمة local، فلا يعرف أحد أيهما تقصد. وأن تحوّل الساعة وتنسى التاريخ. وأن تخلط وقتاً محلياً بوقت UTC في حساب مدة الرحلة.",
+   "text_en": "To add where you must subtract. Check yourself with one question: does the sun reach me before Greenwich? If yes, my clock is larger than UTC. To write a time with neither Z nor the word local, so that nobody knows which one you mean. To convert the hour and forget the date. To mix a local time with a UTC time when you work out the length of the flight."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الأرض تدور، فتصل الشمس إلى الشرق أولاً، والفرق بين منطقة وجارتها ساعة. الطيران يكتب بوقت واحد هو UTC، أو زولو، بأربعة أرقام. من الشرق اطرح، ومن الغرب اجمع، ثم انظر إلى التاريخ. واسأل دائماً: أي ساعة هذه؟",
+   "text_en": "The Earth turns, so the sun reaches the east first, and a zone differs from its neighbour by one hour. Aviation writes in one time, UTC or Zulu, with four digits. From the east subtract, from the west add, then look at the date. And always ask: which clock is this?"
+  }
+ ],
+ "key_terms": [
+  "utc",
+  "longitude",
+  "metar",
+  "notam"
+ ],
+ "facts_used": [
+  "phak.earth_rate"
+ ],
+ "parts": [],
+ "cockpit": [
+  "clock_oat_voltmeter"
+ ],
+ "quiz": [
+  {
+   "q_ar": "مكان يسبق UTC بثلاث ساعات، والساعة فيه 1400. كم الوقت بتوقيت زولو؟",
+   "q_en": "A place is three hours ahead of UTC, and its clock shows 1400. What is the time in Zulu?",
+   "choices_ar": [
+    "1700Z",
+    "1400Z",
+    "1100Z",
+    "0200Z"
+   ],
+   "choices_en": [
+    "1700Z",
+    "1400Z",
+    "1100Z",
+    "0200Z"
+   ],
+   "answer": 2,
+   "explain_ar": "المكان شرق غرينتش وساعته متقدمة، فتطرح ثلاث ساعات.",
+   "explain_en": "The place is east of Greenwich and its clock is ahead, so you subtract three hours."
+  },
+  {
+   "q_ar": "لماذا يكتب الطيران بتوقيت واحد؟",
+   "q_en": "Why does aviation write in one time?",
+   "choices_ar": [
+    "لأن الطائرة تعبر مناطق مختلفة، والجميع يحتاج إلى وقت يفهمه بلا تحويل خاطئ",
+    "لأن ساعات الطائرات لا تعمل بغيره",
+    "لأن الشمس لا تغيب عن غرينتش",
+    "لأن الطيران ممنوع ليلاً"
+   ],
+   "choices_en": [
+    "Because aircraft cross zones, and everyone needs a time understood without a wrong conversion",
+    "Because aircraft clocks work with nothing else",
+    "Because the sun never sets at Greenwich",
+    "Because flying at night is forbidden"
+   ],
+   "answer": 0,
+   "explain_ar": "وقت واحد يعني أن التصريح والنشرة وخطة الطيران تتفق على اللحظة نفسها.",
+   "explain_en": "One time means that the clearance, the report and the flight plan agree on the same moment."
+  },
+  {
+   "q_ar": "الشمس الآن فوق خط الطول الذي أنت عليه. كيف الوقت عند من هم غربك؟",
+   "q_en": "The sun is now over your meridian. What time of day is it for those to your west?",
+   "choices_ar": [
+    "بعد الظهر",
+    "الصباح",
+    "ظهر مثلك",
+    "منتصف الليل دائماً"
+   ],
+   "choices_en": [
+    "Afternoon",
+    "Morning",
+    "Noon, like yours",
+    "Always midnight"
+   ],
+   "answer": 1,
+   "explain_ar": "الأرض تدور نحو الشرق، فالغرب لم يصل إلى الشمس بعد.",
+   "explain_en": "The Earth turns toward the east, so the west has not reached the sun yet."
+  },
+  {
+   "q_ar": "أنت في مكان يتأخر عن UTC ست ساعات، والساعة 2000 مساءً. ما وقت UTC وتاريخه؟",
+   "q_en": "You are at a place six hours behind UTC, and it is 2000 in the evening. What are the UTC time and date?",
+   "choices_ar": [
+    "1400Z من اليوم نفسه",
+    "2600Z من اليوم نفسه",
+    "0200Z من اليوم السابق",
+    "0200Z من اليوم التالي"
+   ],
+   "choices_en": [
+    "1400Z of the same day",
+    "2600Z of the same day",
+    "0200Z of the day before",
+    "0200Z of the next day"
+   ],
+   "answer": 3,
+   "explain_ar": "تجمع ست ساعات فتعبر منتصف الليل: الوقت 0200 واليوم جديد عند غرينتش.",
+   "explain_en": "You add six hours and pass midnight: the time is 0200 and at Greenwich it is a new day."
+  },
+  {
+   "q_ar": "أقلعت 1430Z وهبطت 1615Z في منطقة زمنية أخرى. كيف تعرف مدة الطيران؟",
+   "q_en": "You took off at 1430Z and landed at 1615Z in another time zone. How do you find the flight time?",
+   "choices_ar": [
+    "أضيف ساعة لفرق المنطقة",
+    "أطرح الوقتين مباشرة، لأن كليهما بتوقيت UTC",
+    "أحتاج إلى معرفة وقت الغروب",
+    "لا يمكن حسابها"
+   ],
+   "choices_en": [
+    "I add an hour for the zone",
+    "I subtract the two times directly, because both are in UTC",
+    "I need to know the time of sunset",
+    "It cannot be worked out"
+   ],
+   "answer": 1,
+   "explain_ar": "هذه فائدة الوقت الواحد: الفرق بينهما ساعة وخمس وأربعون دقيقة، بلا تحويل.",
+   "explain_en": "That is the use of one time: the difference is one hour and forty-five minutes, with no conversion."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Time Zones, pp. 16-3 to 16-5, Figure 16-5"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-2-12, Time, p. 4-2-11"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, 24.4.3.3, date and time of a report ends with Z, p. 24-9"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Clock / O.A.T. Indicator, p. 7-62"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

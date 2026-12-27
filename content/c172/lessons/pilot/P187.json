@@ -1,0 +1,316 @@
+{
+  "id": "P187",
+  "track": "pilot",
+  "section": 1,
+  "module": "P19",
+  "order": 187,
+  "title_ar": "دوار الحركة",
+  "title_en": "Motion sickness",
+  "acs": [
+    "I.H"
+  ],
+  "level": "beginner",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يشرح لماذا يحدث دوار الحركة حين تختلف رسالة العين عن رسالة الأذن الداخلية.",
+    "أن يذكر علاماته ويتعرف على أولها.",
+    "أن يطبق خطوات التخفيف: إخبار المدرب، والهواء، والأفق، وهدوء الرأس.",
+    "أن يحدد فتحات الهواء ومقبض هواء المقصورة في السيسنا 172S.",
+    "أن يشرح لماذا لا يتناول الطيار دواء الدوار وهو يطير."
+  ],
+  "objectives_en": [
+    "Explain why motion sickness happens when the message of the eye differs from the message of the inner ear.",
+    "Name its signs and recognize the first of them.",
+    "Apply the steps that ease it: tell the instructor, air, the horizon, and a still head.",
+    "Locate the air vents and the cabin air knob in the Cessna 172S.",
+    "Explain why the pilot does not take motion sickness medicine while flying."
+  ],
+  "summary_ar": "لماذا يصيبك الغثيان في دروسك الأولى، وكيف تتعارض رسالة العين مع رسالة الأذن الداخلية، وما العلامات، وماذا تفعل في مقعدك: الهواء والأفق وهدوء الرأس، ولماذا لا تتناول دواء الدوار وأنت تطير.",
+  "summary_en": "Why you may feel nauseous in your first lessons, how the message of the eye conflicts with that of the inner ear, what the signs are, and what to do in your seat: air, the horizon and a still head, and why you do not take motion sickness medicine while you fly.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "في أحد دروسك الأولى، والهواء يهز الطائرة قليلاً، قد تشعر بضيق ثم بغثيان. هذا دوار الحركة (Motion sickness)، ويسمى أيضاً دوار الجو. يصيب طلبة كثيرين في رحلاتهم الأولى، ويزول عادة بعد دروس قليلة.\n\nاحفظ فكرتين من البداية. الأولى: هذا الشعور لا يقول شيئاً عن قدرتك على أن تصير طياراً. والثانية: له سبب مفهوم، ولهذا توجد أشياء بسيطة تخففه وأنت في مقعدك.",
+      "text_en": "In one of your first lessons, while the air is rocking the airplane a little, you may feel uneasy and then nauseous. This is motion sickness, also called airsickness. It happens to many students on their first flights, and it usually goes away after a few lessons.\n\nKeep two ideas from the start. First: this feeling says nothing about your ability to become a pilot. Second: it has a cause you can understand, and that is why there are simple things that ease it while you are in your seat."
+    },
+    {
+      "type": "text",
+      "heading": "السبب: رسالتان لا تتفقان",
+      "heading_en": "The cause: two messages that do not agree",
+      "text": "يعرف الدماغ وضع جسمك وحركته من ثلاثة مصادر: العينان، والأذن الداخلية (Inner ear) التي تحس بالحركة والتوازن، وأعصاب الجلد والعضلات والمفاصل. يشرح الدرس P183 كيف تعمل الأذن الداخلية وكيف تخدع الطيار. وفي أغلب الوقت تقول المصادر الثلاثة الشيء نفسه، فلا تنتبه إليها.\n\nيبدأ دوار الحركة حين تتعارض الرسائل. تخيل أنك تنظر إلى خريطة على ركبتك والطائرة تهتز. الأذن الداخلية تحس بكل صعود وهبوط. لكن العين ترى الخريطة والمقصورة، وهما تتحركان معك، فتقول: نحن ثابتون. يستقبل الدماغ رسالتين مختلفتين عن حالة الجسم نفسه، فيظهر الضيق والغثيان. والقلق والتوتر يزيدان الأمر، وهما كثيران في بداية التدريب.\n\nومن هنا تفهم العلاج الأول: أعطِ العين ما تحس به الأذن. ارفع نظرك إلى الأفق خارج الطائرة، فترى العين الحركة نفسها، وتعود الرسالتان إلى الاتفاق.",
+      "text_en": "The brain knows the position and motion of your body from three sources: the eyes, the inner ear, which senses motion and balance, and the nerves of the skin, muscles and joints. Lesson P183 explains how the inner ear works and how it can deceive a pilot. Most of the time the three sources say the same thing, so you do not notice them.\n\nMotion sickness begins when the messages conflict. Imagine that you are looking at a chart on your knee while the airplane is being rocked. The inner ear feels every rise and drop. But the eye sees the chart and the cabin, which move with you, so it says: we are still. The brain receives two different messages about the state of the same body, and unease and nausea appear. Anxiety and stress add to it, and both are common at the beginning of training.\n\nThis tells you the first remedy: give the eye what the ear feels. Raise your eyes to the horizon outside the airplane, so the eye sees the same motion and the two messages agree again."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "eye_ear_match",
+      "caption": "العين والأذن الداخلية: رسالتان عن حركة واحدة",
+      "caption_en": "The eye and the inner ear: two messages about one motion",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.08,
+          "text": "في هواء هادئ لا تحس الأذن الداخلية بحركة، ولا ترى العين حركة. الرسالتان متفقتان.",
+          "text_en": "In calm air the inner ear feels no motion and the eye sees none. The two messages agree."
+        },
+        {
+          "at": 0.15,
+          "show": 0.27,
+          "text": "يهتز الهواء وأنت تنظر إلى الخريطة: الأذن تحس بكل اهتزاز، والعين ترى خريطة ومقصورة ثابتتين.",
+          "text_en": "The air gets bumpy while you look at the chart: the ear feels every bump, and the eye sees a chart and a cabin that stay still."
+        },
+        {
+          "at": 0.36,
+          "show": 0.52,
+          "text": "الرسالتان متعارضتان، والفرق بينهما يتكرر مع كل اهتزاز. يظهر الغثيان والشحوب والتعرق.",
+          "text_en": "The two messages conflict, and the gap between them returns with every bump. Nausea, a pale face and sweating appear."
+        },
+        {
+          "at": 0.56,
+          "show": 0.76,
+          "text": "ترفع نظرك إلى الأفق، وهو ثابت في الخارج: ترى العين الحركة نفسها التي تحسها الأذن، فتتفق الرسالتان.",
+          "text_en": "You raise your eyes to the horizon, which stays still outside: the eye sees the same motion that the ear feels, so the messages agree."
+        },
+        {
+          "at": 0.81,
+          "show": 0.96,
+          "text": "تفتح فتحة الهواء وتبقي رأسك هادئاً، فيخف الغثيان شيئاً فشيئاً مع أن الاهتزاز مستمر.",
+          "text_en": "You open the air vent and keep your head still, and the nausea eases little by little although the bumps go on."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "علاماته",
+      "heading_en": "Its signs",
+      "text": "العلامات المعروفة هي: ضيق عام، وغثيان، ودوخة، وشحوب في الوجه، وتعرق، ثم القيء. لا تنتظر آخرها. الضيق العام أول القائمة، وعنده يكون العمل أسهل.\n\nوانتبه إلى وجه من يجلس بجانبك أيضاً. الراكب قد يخجل فلا يقول شيئاً، لكن الشحوب والتعرق يظهران عليه.",
+      "text_en": "The known signs are: general discomfort, nausea, dizziness, a pale face, sweating, and then vomiting. Do not wait for the last one. General discomfort comes first on the list, and that is when it is easier to act.\n\nWatch the face of the person beside you too. A passenger may feel shy and say nothing, but paleness and sweating show on him."
+    },
+    {
+      "type": "steps",
+      "title": "إذا بدأ الشعور وأنت في الدرس",
+      "title_en": "If the feeling starts during a lesson",
+      "items": [
+        "قل للمدرب فوراً. توجد طرق تساعدك، ولا يستطيع أن يستعملها إن لم يعرف.",
+        "افتح فتحة الهواء القريبة منك ووجّه الهواء الخارجي نحوك.",
+        "ثبّت نظرك على شيء خارج الطائرة، والأفق البعيد أفضل ما تختار.",
+        "أبقِ رأسك هادئاً، وتجنب كل حركة له لا تحتاجها، مثل الانحناء إلى أرضية المقصورة.",
+        "إن لم تتحسن فاتفق مع المدرب على إنهاء الدرس. درس قصير ناجح خير من درس طويل لا تتذكر منه إلا الغثيان."
+      ],
+      "items_en": [
+        "Tell the instructor at once. There are techniques that help, and he cannot use them if he does not know.",
+        "Open the air vent near you and aim the outside air at yourself.",
+        "Fix your eyes on something outside the airplane; the distant horizon is the best choice.",
+        "Keep your head still, and avoid every head movement you do not need, such as bending down to the cabin floor.",
+        "If you do not improve, agree with the instructor to end the lesson. A short lesson that went well is better than a long one of which you remember only the nausea."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "الهواء في السيسنا 172S",
+      "heading_en": "Air in the Cessna 172S",
+      "text": "في السيسنا 172S فتحة هواء قابلة للضبط قرب كل زاوية عليا من الزجاج الأمامي، واحدة للطيار وواحدة للراكب الأمامي، وفتحتان لمن يجلس في الخلف. تفتحها وتوجهها بيدك. وعلى اللوحة مقبضان: مقبض هواء المقصورة (CABIN AIR) تسحبه ليدخل هواء خارجي، ومقبض التدفئة (CABIN HT) الذي يدفّئه. إذا شعرت بالضيق والمقصورة حارة فأدخل مقبض التدفئة إلى آخره ليتوقف الهواء الدافئ، واسحب مقبض الهواء.\n\nتعرّف على هذه الفتحات والمقابض بيدك على الأرض قبل التشغيل. البحث عنها أول مرة وأنت متضايق يعني حركة رأس كثيرة، وهي آخر ما تحتاجه.",
+      "text_en": "The Cessna 172S has an adjustable air vent near each upper corner of the windshield, one for the pilot and one for the front passenger, and two vents for those who sit in the back. You open and aim them by hand. On the panel there are two knobs: the cabin air knob (CABIN AIR), which you pull to let outside air in, and the heat knob (CABIN HT), which warms it. If you feel uneasy and the cabin is hot, push the heat knob full in to stop the warm air, and pull the air knob out.\n\nGet to know these vents and knobs by hand on the ground before engine start. Searching for them for the first time while you feel unwell means a lot of head movement, which is the last thing you need."
+    },
+    {
+      "type": "show3d",
+      "label": "فتحة الهواء العلوية ومقابض التدفئة والهواء على المجسّم",
+      "label_en": "The overhead vent and the heat and air controls on the model",
+      "parts": [
+        "overhead_vent",
+        "cabin_heat_air_controls"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "cockpit",
+      "label": "مقبض هواء المقصورة ومقبض التدفئة",
+      "label_en": "The cabin air knob and the cabin heat knob",
+      "panel": "nxi",
+      "hotspots": [
+        "cabin_air",
+        "cabin_heat"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "كيف تقلل احتماله؟",
+      "heading_en": "How do you make it less likely?",
+      "text": "إن كنت من الذين يصيبهم الدوار فاطلب من المدرب رحلات أقصر في البداية، ثم أطيلوها درساً بعد درس. وأجّلا الدروس في الهواء المضطرب إلى أن ترتاح في الطائرة. ومع كل درس يقل القلق، وتألف الحركة.\n\nوللراكب الحق نفسه. أخبره قبل التشغيل أين فتحة الهواء، وقل له أن ينظر إلى الخارج، وأن يكلمك من أول شعور بالضيق. هذا جزء من إيجاز الركاب، وتفصيله في الدرس P192.",
+      "text_en": "If you are one of those who feel it, ask the instructor for shorter flights at first, then make them longer lesson by lesson. Put off lessons in turbulent air until you are comfortable in the airplane. With every lesson the anxiety gets less and you get used to the motion.\n\nA passenger has the same right. Before engine start, tell him where the air vent is, tell him to look outside, and ask him to speak up at the first feeling of unease. This is part of the passenger briefing, which lesson P192 covers in detail."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "لا دواء للدوار وأنت تطير",
+      "title_en": "No motion sickness medicine while you fly",
+      "text": "توجد أدوية تمنع دوار الحركة عند الركاب، لكن دليل الطيار لا يوصي بها لمن يطير، لأنها قد تسبب النعاس ومشكلات أخرى. لا تتناولها قبل درسك من تلقاء نفسك، حتى لو بيعت دون وصفة. اسأل الطبيب الفاحص الجوي أولاً، وراجع الدرس P188.",
+      "text_en": "There are medicines that prevent motion sickness in passengers, but the pilot's handbook does not recommend them for the person who is flying, because they can cause drowsiness and other problems. Do not take one before your lesson on your own decision, even if it is sold without a prescription. Ask the aviation medical examiner first, and see lesson P188."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تخفي الشعور عن المدرب خوفاً من رأيه فيك، فيستمر الدرس كما هو ويسوء حالك.\n\nأن تنظر إلى الخريطة أو الشاشة مدة طويلة والهواء مضطرب. ألقِ نظرة قصيرة ثم ارجع إلى الخارج.\n\nأن تنسى الطائرة وأنت مشغول بنفسك. إن كنت تطير وحدك فالتحكم بالطائرة أولاً، والهواء والأفق ثانياً، ثم قرر مبكراً أن تعود.\n\nأن تعد الدوار ضعفاً. هو اختلاف بين رسالتين، والجسم يتعلم.",
+      "text_en": "Hiding the feeling from the instructor because you fear his opinion of you, so the lesson goes on unchanged and you get worse.\n\nLooking at the chart or a screen for a long time in turbulent air. Take a short look, then go back outside.\n\nForgetting the airplane because you are busy with yourself. If you are flying alone, control of the airplane comes first, air and horizon second, then decide early to return.\n\nTreating the sickness as weakness. It is a difference between two messages, and the body learns."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "يأتي دوار الحركة من رسائل متعارضة: الأذن الداخلية تحس بالحركة، والعين داخل المقصورة لا تراها. أخبر المدرب، وافتح الهواء، وانظر إلى الأفق، وأبقِ رأسك هادئاً. ابدأ برحلات قصيرة في هواء هادئ، ولا تأخذ دواء للدوار وأنت تطير. وفي أغلب الحالات ينتهي الأمر بعد دروس قليلة.",
+      "text_en": "Motion sickness comes from conflicting messages: the inner ear feels the motion, and the eye inside the cabin does not see it. Tell the instructor, open the air, look at the horizon, and keep your head still. Start with short flights in calm air, and take no motion sickness medicine while you fly. In most cases it is over after a few lessons."
+    }
+  ],
+  "key_terms": [
+    "motion_sickness",
+    "inner_ear",
+    "vestibular_illusion",
+    "turbulence",
+    "aviation_medical_examiner"
+  ],
+  "facts_used": [],
+  "parts": [
+    "overhead_vent",
+    "cabin_heat_air_controls"
+  ],
+  "cockpit": [
+    "cabin_air",
+    "cabin_heat"
+  ],
+  "quiz": [
+    {
+      "q_ar": "ما سبب دوار الحركة؟",
+      "q_en": "What causes motion sickness?",
+      "choices_ar": [
+        "ضجيج المحرك العالي",
+        "رسائل متعارضة تصل إلى الدماغ عن حالة الجسم",
+        "ضعف في مهارة الطالب",
+        "برودة الهواء الخارجي"
+      ],
+      "choices_en": [
+        "The loud noise of the engine",
+        "Conflicting messages reaching the brain about the state of the body",
+        "A weakness in the student's skill",
+        "The coldness of the outside air"
+      ],
+      "answer": 1,
+      "explain_ar": "الأذن الداخلية تحس بالحركة، والعين التي تنظر داخل المقصورة لا تراها، فيستقبل الدماغ رسالتين مختلفتين. ولا علاقة للأمر بمهارة الطالب، والهواء البارد من الخارج يخفف الشعور ولا يسببه.",
+      "explain_en": "The inner ear feels the motion, and the eye looking inside the cabin does not see it, so the brain receives two different messages. It has nothing to do with the student's skill, and cool outside air eases the feeling rather than causing it."
+    },
+    {
+      "q_ar": "أنت تقرأ الخريطة في هواء مضطرب وبدأت تشعر بالغثيان. إلى أين تنظر؟",
+      "q_en": "You are reading the chart in turbulent air and begin to feel nauseous. Where do you look?",
+      "choices_ar": [
+        "إلى الخريطة عن قرب حتى يثبت نظرك",
+        "إلى أرضية المقصورة",
+        "إلى يد المدرب على الخانق",
+        "إلى الأفق خارج الطائرة"
+      ],
+      "choices_en": [
+        "At the chart from closer up, so that your eyes are steady",
+        "At the cabin floor",
+        "At the instructor's hand on the throttle",
+        "At the horizon outside the airplane"
+      ],
+      "answer": 3,
+      "explain_ar": "حين تنظر إلى الأفق ترى العين الحركة التي تحسها الأذن الداخلية، فتتفق الرسالتان. أما الخريطة والأرضية ويد المدرب فتتحرك معك، فتبقى العين تقول إنكم ثابتون.",
+      "explain_en": "When you look at the horizon, the eye sees the motion that the inner ear feels, so the two messages agree. The chart, the floor and the instructor's hand all move with you, so the eye keeps saying that you are still."
+    },
+    {
+      "q_ar": "أي تصرف يساعدك في الدرس عند أول شعور بالضيق؟",
+      "q_en": "Which action helps you in the lesson at the first feeling of unease?",
+      "choices_ar": [
+        "تخبر المدرب، وتفتح فتحة الهواء، وتقلل حركة رأسك",
+        "تسكت حتى ينتهي الدرس",
+        "تنحني لتبحث عن شيء على الأرضية",
+        "تتناول حبة للدوار وتكمل الطيران"
+      ],
+      "choices_en": [
+        "Tell the instructor, open the air vent, and move your head less",
+        "Stay silent until the lesson ends",
+        "Bend down to look for something on the floor",
+        "Take a motion sickness pill and go on flying"
+      ],
+      "answer": 0,
+      "explain_ar": "المدرب يعرف طرقاً تساعدك، والهواء الخارجي وهدوء الرأس يخففان الشعور. السكوت يضيع الوقت الأسهل للعمل، والانحناء حركة رأس زائدة، ودواء الدوار لا يوصى به لمن يطير لأنه قد يسبب النعاس.",
+      "explain_en": "The instructor knows techniques that help, and outside air and a still head ease the feeling. Silence wastes the time when it is easiest to act, bending down is an extra head movement, and motion sickness medicine is not recommended for the person flying because it can cause drowsiness."
+    },
+    {
+      "q_ar": "طالب يصيبه الدوار في كل درس من دروسه الأولى. ما الخطة المناسبة؟",
+      "q_en": "A student feels sick in each of his first lessons. What is the suitable plan?",
+      "choices_ar": [
+        "أن يترك التدريب",
+        "أن يطير دروساً أطول ليعتاد بسرعة",
+        "أن يبدأ برحلات قصيرة في هواء هادئ ثم يطيلها تدريجياً",
+        "أن يطير في الهواء المضطرب فقط"
+      ],
+      "choices_en": [
+        "To give up training",
+        "To fly longer lessons to get used to it quickly",
+        "To start with short flights in calm air, then lengthen them gradually",
+        "To fly only in turbulent air"
+      ],
+      "answer": 2,
+      "explain_ar": "الرحلات القصيرة ثم الأطول، وتأجيل دروس الهواء المضطرب، طريقة يذكرها دليل الطيار. والدوار يزول عادة بعد دروس قليلة، فلا سبب لترك التدريب.",
+      "explain_en": "Short flights that become longer, and putting off lessons in turbulence, is the way the pilot's handbook describes. The sickness usually goes away after a few lessons, so there is no reason to give up training."
+    },
+    {
+      "q_ar": "أين فتحة الهواء التي يستعملها الطيار في السيسنا 172S؟",
+      "q_en": "Where is the air vent that the pilot uses in the Cessna 172S?",
+      "choices_ar": [
+        "خلف المقعد الخلفي",
+        "على ذراع الخانق",
+        "قرب الزاوية العليا للزجاج الأمامي من جهته",
+        "لا توجد فتحة، والهواء يأتي من الباب فقط"
+      ],
+      "choices_en": [
+        "Behind the rear seat",
+        "On the throttle",
+        "Near the upper corner of the windshield on his side",
+        "There is no vent; air comes only through the door"
+      ],
+      "answer": 2,
+      "explain_ar": "فتحة قابلة للضبط قرب كل زاوية عليا من الزجاج الأمامي، واحدة للطيار وواحدة للراكب الأمامي. وللمقاعد الخلفية فتحتان، ومقبض هواء المقصورة على اللوحة يدخل هواءً إضافياً.",
+      "explain_en": "There is an adjustable vent near each upper corner of the windshield, one for the pilot and one for the front passenger. The rear seats have two vents, and the cabin air knob on the panel lets in more air."
+    }
+  ],
+  "sources": [
+    {
+      "id": "PHAK",
+      "loc": "Chapter 17, p. 17-12 (motion sickness) and p. 17-6 (the three systems of orientation)"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 17, p. 17-16 to 17-17 (motion sickness medicines and their side effects)"
+    },
+    {
+      "id": "AIM",
+      "loc": "8-1-1 c (medication: motion sickness agents)"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area I, Task H, PA.I.H.K1e (p. 8)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-57 and 7-59 (cabin air, cabin heat, adjustable ventilators)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "مثال الخريطة على الركبة: العين ترى خريطة ومقصورة ثابتتين والأذن الداخلية تحس بالاهتزاز.",
+      "reason": "مثالنا لشرح «الرسائل المتعارضة» المذكورة في PHAK p. 17-12؛ راجعه مع مختص بطب الطيران."
+    },
+    {
+      "claim_ar": "أماكن فتحات الهواء ومقبضي CABIN AIR وCABIN HT في 172S.",
+      "reason": "من NAV3-IM Section 7؛ طابقها مع POH طائرتك."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

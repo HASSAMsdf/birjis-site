@@ -727,3 +727,130 @@
 - **P160:** AIM prints no explicit list of what is not read back; that part is inference and is listed in needs_review.
 - **P161:** The acoustic reason for niner and the remark that Arabic has no P or V are general knowledge without a page; both are in needs_review.
 - **P162:** AIM lists more AWOS levels than AWH; the lesson does not count them. AIM p. 7-1-35 range is in nautical miles; AIM p. 4-1-11 does not name the mile of the visibility limit.
+
+## دروس التوسعة E158–E175 وP163–P179: ما تركه المراجع المستقل مفتوحاً (2026-12-24)
+
+الدروس كلها مسودات. الحقائق اللي قراها المراجع على صفحتها صارت `verified`؛ مصطلحات `content/glossary.d/` الجديدة كلها `needs_review` وتنتظر موافقة. هاي النقاط اللي تحتاج شخص أو مصدر ما موجود بالمكتبة:
+
+- **E158:** The advice in the check question (hinge pins on one straight line, shims) is sound practice, but I found no library page that says it. Glossary proposals piano_hinge, hinge_lug and clevis_pin need approval.
+- **E159:** Five glossary proposals (sealant, fillet_seal, wet_installation, sealant_cure, application_life) need approval.
+- **E161:** Whether the 172S has bonding jumpers, and where, needs the maintenance manual. Four glossary proposals (static_wick, precipitation_static, corona, bonding_jumper) need approval.
+- **E163:** The grounding point on the 172S is not named in the information manual, so it must come from the maintenance manual. AF p. 14-56 describes only the truck-to-aircraft bond, so local procedures may differ; the lesson says so.
+- **E164:** That every installation has its own dipstick is standard practice, but I found no library page that says it. The level for short flights between minimum and full stays in needs_review.
+- **E165:** The five tire facts are still needs_review and wait for approval.
+- **E166:** Two claims need the maintenance manual: that a jet passes a wheel bearing seal and drives out grease, and the list of 172S openings to cover. Glossary proposals alkaline_cleaner, grease_fitting and paint_wax need approval. For all nine lessons the validator still counts 10 errors: nine 'unknown scene' (allowed) and one 'src/js/*.gen.js out of date', which I was told not to regenerate.
+- **E167:** E043 used to recommend a windshield cover in the sun, against the manual (p. 8-24): corrected the same day.
+- **E168:** 'The letters differ between the standards of different countries' has no page in the library (E027 says the same); it is in needs_review. The two FAA books disagree on halon for class A and D fires and on carbon dioxide for class A; the safer reading is used and noted.
+- **E169:** No library page was found for three practice statements, all in needs_review: no gloves near a drill press or lathe, a glove wet inside is worse than none, and a call may be missed with hearing protection on.
+- **E170:** The crossed arms mean 'Stop' in the AIM but 'Emergency stop' in GEN and AFH. The lesson tells the student so openly; which set a given school or airfield uses is a local matter.
+- **E171:** The route behind the wing and the knee-to-head comparison are our own wording and are in needs_review. The part cards fin_tip and nav_antenna seem to still use the old word 'rotating light'; they are not mine to edit.
+- **E172:** The current US rule on safety data sheets is believed to fix a standard order of sections, unlike GEN p. 1-2. I could not open the rule (ecfr.gov and osha.gov are refused by the network here). A reviewer should confirm it; it is in needs_review.
+- **E175:** The detail of the axle nut and cotter pin, and that the wheel fairing hides it, should be confirmed in the 172S maintenance manual, which is not in the library. The lesson also needs an app build that has the parts main_axle, wheel_half, wheel_bearing, tire_valve and brake_disc.
+- **P163:** The local VFR code and the use of the alarm codes in Iraq need the Iraqi publication.
+- **P165:** The definition of a hot spot is not printed word for word in the library pages (PHAK gives only the example). Compare it with the FAA hot spot publication.
+- **P166:** That the spinner is hidden from the left seat is a judgement, not a printed fact. A 172S instructor could confirm it.
+- **P167:** Sixty minutes in a degree is a definition. PHAK p. G-17 names degrees, minutes and seconds without the count.
+- **P169:** The 028/021/023 example is the PHAK p. 16-20 flight log; its variation of 6.30 E is rounded there to 7.
+- **P170:** The 25 degree warning is only in the older round-gauge manual (IM p. 3-11); a text search of the NAV III manual did not find it.
+- **P171:** Reading the small scale over a parallel is worked out from the figure's numbers, not printed as an instruction. How the flight plan page shows the course should be compared with the display guide.
+- **P174:** 14 CFR 91.151 is not in the local source library, so I could not open the rule itself: match it with eCFR. The reserve in Iraq must come from the local rule.
+- **P176:** Handbook inconsistency, rightly left out of the lesson: PHAK Figure 16-26 (p. 16-20) prints 8,000 ft while the text on the same page chooses 5,500 ft.
+- **P177:** Handbook contradiction: PHAK 16-21 says an unactivated plan is held 1 hour, AIM 5-1-5 d says 2 hours. The lesson uses the AIM (newer) and says so in needs_review. The times and the office in Iraq must come from the local AIP.
+- **P178:** The narrow-angle explanation of poor satellite geometry is plain geometry: AIM 1-1-36 says only that unsuitable geometry makes the error too large. A government source that describes it is still wanted.
+- **P179:** IAC 2 has no id in content/sources.json, and one quiz question rests on it: a person should add it. The Chart Users' Guide page seen is a single page dated 2023 by the writer; match it with the current edition. PHAK 16-20 calls the 2,900 ft MEF the 'highest elevation'; the lesson rightly names it an MEF.
+
+## دفعة القطع الثالثة من التوسعة (28 قطعة: المقصورة ولوحة الأجهزة وأجهزة التحكم، 2026-12-24)
+
+كل قطعة رسمها كاتب ودقّقها مراجع مستقل. المفتوح:
+
+- **`rear_vent` متوقفة:** الفتحتان الخلفيتان هما الزوج الثاني بقطعة `overhead_vent` المرسومة أصلاً (NAV III Figure 7-8). تنفتح إذا انقسمت `overhead_vent` لقطعتين.
+- **`headset_jacks`:** مكان المقابس يختلف بين الدليلين (NAV III: جدار الجنب، IM الأقدم: مسند الذراع)؛ الرسم على نسخة الشاشات.
+- **`baggage_tiedown_ring`:** قائمة المعدات بيها عشر حلقات تثبيت، ونص القسم 7 ست؛ البطاقة ما تذكر عدداً.
+- **`ap_disconnect` و`fuel_shutoff_knob`:** اللون الأحمر من المعتاد بالطائرات، ما مكتوب بصفحة انفتحت.
+- **`light_switches` و`elt_remote_switch`:** ترتيب المفاتيح من اليسار لليمين، وأي جهة هي ON بمفتاح جهاز الاستغاثة، من الصور لا من نص.
+- **`power_outlet`:** حدود التيار مكتوبة (NAV III ص 7-70) وما دخلت الحقائق بعد.
+- **`hour_meter`:** الاسم الشائع «Hobbs» بدأ اسماً تجارياً؛ يبقى مذكوراً لأن طلبة الطيران يسمعونه، والقرار للمالك إذا يريده يروح.
+- **`cabin_placards`:** مكان كل لوحة تنبيه تقريبي.
+- **`pitot_heat_switch`:** قيمة القاطع تختلف بين نسختي 172S: مفتاح وقاطع بقطعة وحدة (IM القسم 7) مقابل قاطع منفصل (NAV III ص 7-59)؛ الدروس والبطاقة تسمّي النسختين.
+- **رسم الأساس:** `control_lock` صندوق بسيط؛ مربع المفتاح الرئيسي أكبر من الحقيقي، ولهذا `dimmer_knobs` بجنبه.
+
+## آخر دفعة دروس من القائمة الأولى (E176–E181 وP180–P192، 2026-12-24)
+
+كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- **E176:** The names third-angle and first-angle, the first-angle placing and the U.S. habit are not on a library page. They rest on a web search summary only, because the one source page I tried was blocked by the network. This is listed in needs_review.
+- **E177:** The inch unit of the examples comes from the rule on GEN p. 4-20 (no mark means inches); it is not printed beside the numbers on p. 4-9.
+- **E178:** The list of lines on the tag and the 'separate shelves' rule are the lesson's own summary of workshop practice, not a printed list; both are in needs_review.
+- **E179:** No library page defines who is qualified to make the independent check, and the Iraqi rule was not available; the lesson says so and refers to the authority.
+- **E180:** Repeating the handover back in one's own words, and going back to the last provable step, are good practice and not sentences of the handbook; both are in needs_review.
+- **E181:** AC 21-29 itself and the Iraqi reporting procedure were not in the library. The list of signs on arrival is general practice and stays in needs_review.
+- **P180:** The handbooks disagree on useful consciousness at 20,000 ft: PHAK Figure 17-1 (p. 17-4) gives 30 minutes or more, AIM 8-1-4 gives 5 to 12 minutes. The lesson gives no time for it, so nothing is wrong now.
+- **P181:** The lesson advises against the paper bag as a first step, while PHAK 17-5 and AIM 8-1-3b list it as a remedy. This is a deduction from AIM 8-1-3c (hypoxia and hyperventilation look alike and can occur together). A human reviewer should confirm it.
+- **P182:** 'Stop the descent, then continue slowly' is deduced from the slow-descent advice in PHAK 17-5, not a quoted procedure (needs_review entry added). PHAK 17-5 says drops or sprays may reduce the risk of an ear block in minor congestion, but also that they usually do not protect the sinuses adequately; the lesson keeps the stricter advice.
+- **P183:** PHAK 17-7 gives the threshold of the canals as a 'rotational acceleration of 2 degrees per second', which is the unit of a rate, not an acceleration. The number is not used in the lesson.
+- **P184:** Haze is «الضباب الدخاني» here and in the glossary, but P144 uses «الرهج»; one word should be chosen. (The old advice in P077 to look at the far end of the runway in the flare is corrected with this batch, AFH pp. 9-6 and 9-7.)
+- **P185:** The handbooks disagree on where night vision starts to weaken: PHAK 17-24 says above 4,000 ft, AIM, AFH and IFH say 5,000 ft (the lessons use 5,000). PHAK gives off-centre viewing as 5 to 10 degrees on p. 17-22 and 10 degrees on p. 17-23.
+- **P186:** The first-aid steps for heatstroke (shade, cooling, emergency help) and 'ask your doctor if your water is limited' are safety wording that PHAK 17-14 does not give; needs_review entries added for a medical reviewer. The catalogue title uses 'التعب' while the lesson and the glossary use 'الإرهاق'.
+- **P187:** Arabic terms in glossary.d/P187 are still needs_review.
+- **P188:** 14 CFR 91.17 was read only through PHAK and AIM; check the text in eCFR. The last letter of IMSAFE is Emotion in PHAK and AIM but eating in RMH 3-5; the lesson explains both.
+- **P189:** Arabic names of the five attitudes wait for the unified glossary. RMH 3-3 words the anti-authority antidote slightly differently from PHAK 2-5; the lesson follows PHAK. AFH chapter 18 advises leaving an open door alone until landing, while NAV3-IM 7-26 describes closing it in flight; the lesson sends the student to the airplane's manual.
+- **P191:** The glossary has قائمة التحقق for checklist, while this and most older lessons write قائمة الفحص; one word should be chosen for the whole site.
+- **P192:** Check 14 CFR 91.107 in eCFR; its text is not in our library. The catalogue title says إيجاز الركاب and the glossary says إحاطة الركاب; the lesson gives both, the owner may choose one. In the door step the handle on the 3D model stays upright (CLOSE) while the small drawing beside it turns to LOCK and OPEN. That a seat may slide in takeoff if its pin sits between two holes is not stated in the opened manuals, only the duty to check the lock (NAV3-IM 7-22, AFH 2-4).
+- **كلمات تنتظر اختيار المالك:** «قائمة الفحص» بالدروس و«قائمة التحقق» بالقاموس؛ «إيجاز الركاب» بالعنوان و«إحاطة الركاب» بالقاموس؛ «النوبة» بعنوان E180 و«تسليم المناوبة» بالقاموس. الدروس تذكر الاثنين.
+
+## أول 17 درس من القائمة الثانية (P193–P209، 2026-12-27)
+
+كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- **P195:** perf.stop_sum_ex (1535 ft) is not printed in any source. I saw its two parts, 960 ft and 575 ft, on IM p. ii, the method on AFH p. 6-14, and the sum is right. I left it out of facts_confirmed for that reason; someone must decide whether a computed sum may become verified.
+- **P197:** The picture of P077 (scene aiming_point) pointed at the far end of the runway in the round out; corrected with this batch.
+- **P199:** Glossary proposal: the lesson body and the catalogue title use «الارتفاع المفاجئ» while glossary.d proposes «الانتفاخ» for ballooning. One term should be chosen.
+- **P200:** AFH pp. 9-31 and 9-33 say inertia forces the tail down when the main wheels strike. That fits a tailwheel airplane, not a 172, whose CG is ahead of the main wheels, so the lesson explains the bounce by a late pull or nosewheel-first contact. A human reviewer should confirm this choice.
+- **P201:** AFH p. 9-35 says lift is practically zero when the descent stops, which contradicts p. 9-10 (some lift continues), so the lesson leaves it out. Glossary: new «الهبوط القاسي» against the existing «فحص الهبوط العنيف».
+- **P202:** The tailwheel airplane is drawn with the 172 outline and only the wheels moved, and the CG-to-wheel distance is larger than real. The scene comment says so, but the page does not. The explanation that weight on the nosewheel makes the airplane act like a tailwheel type is physics, not a sentence in the AFH.
+- **P203:** The 172S main tire pressure is 42 psi in the NAV III manual (p. 8-23) and 38 psi in the 2004 manual; the lesson uses the verified 42. The speed stretches on the scale are only drawn, not measured. The scene is 5984 bytes, close to the 6000 limit.
+- **P205:** The shape of the track under a constant bank is computed, not printed for S-turns (AFH pp. 7-3 and 7-4 describe the same effect for a full turn). It is listed in needs_review.
+- **P206:** What happens when the wingtip is held on the point (closer on one side, farther on the other) is computed geometry, not an AFH sentence. It is listed in needs_review.
+- **P207:** The handbook example is rounded: the two airplanes compute to 6,443 ft and 6,550 ft, not exactly 6,500 ft. The text says 'nearly', and it is noted in needs_review.
+- **P208:** AFH gives no fixed order between the horn and the buffet. The order horn then buffet, and both almost together in a sudden pull, are inferred and listed in needs_review; an instructor who knows the 172S should confirm them.
+- **P209:** The statement that bank without pull does not raise the load factor is derived from the definition of load factor (PHAK Figure 5-53 is drawn for level turns). It is listed in needs_review.
+- **كلمات تنتظر اختيار المالك:** «إلغاء الإقلاع» بالقاموس و«الإقلاع المرفوض» بعنوان P195؛ «الانتفاخ» بالنص و«الارتفاع المفاجئ» بعنوان P199؛ «الهبوط القاسي» بالدرس P201 و«الهبوط العنيف» بفحص E.
+
+## 17 درس بعدها من القائمة الثانية (P210–P226، 2026-12-27)
+
+كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 says both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was not touched.
+- **P214:** The general AFH procedure has a small push before leveling the wings, and the 172S procedure for a spiral in cloud (NAV3-IM p. 3-29) does not. The older 172S manual (IM p. 3-18) uses coordinated aileron and rudder there, while the newer one takes the feet off the pedals. The lesson gives the difference and puts the airplane's own handbook first; an instructor should confirm this.
+- **P215:** The upset limits are the FAA's training definition, not limits of the 172S; they stay needs_review until a person has looked at them.
+- **P217:** A flight instructor should confirm the clock trick and the gust habit, because no printed source was found for either.
+- **P222:** phak.cr5_b_kt, phak.crmid_alt, phak.crmid_tas and phak.crmid_gph are correct calculations, not numbers printed on a page, so they are not in facts_confirmed. A human should decide whether calculated values may stay as facts.
+- **P223:** The handbook contradicts itself: it states 20% on the increased distance but adds 320 and prints 2,240 / 3,240 / 260. The lesson follows the stated rule: 2,304 / 3,304 / 196. So phak.ldgx_tail, phak.ldgx_total and phak.ldgx_left are not printed on the page and are not in facts_confirmed; a human should approve keeping them.
+- **P224:** PHAK p. 5-37 contradicts PHAK pp. 5-36 and 11-19 on the protection below VA; the lesson follows p. 11-19. The lesson has no new facts, so there is no facts.d/P224.json.
+- **P225:** The AWH example contradicts its own rules (AUTO with CB and plain-language remarks), and p. 24-14 prints volcanic ash as VC where Table 24-3 has VA. One validator warning about bare numbers remains: clock times, runway number and code digits, not technical values.
+- **P226:** AWH p. 27-18 decodes WS020 as shear 'at 2,000 ft' while p. 27-15 says from the surface up to 2,000 ft; the lesson follows p. 27-15. AWH pp. 27-18 to 27-19 decode TSRA as 'rain showers', while RA is rain. The 06Z arrival is an exercise built on the printed forecast. One validator warning about bare numbers remains: days and hours of the code.
+- **أرقام محسوبة لا مطبوعة:** `phak.cr5_b_kt` و`phak.crmid_alt` و`phak.crmid_tas` و`phak.crmid_gph` (P222) و`phak.ldgx_tail` و`phak.ldgx_total` و`phak.ldgx_left` (P223) باقية «قيد التحقق» حتى يقرر شخص إذا الرقم المحسوب من رقمين مطبوعين يصير مؤكداً. ارتفاعا إكمال الاستعادة من الدوران اللولبي (P213) أضافهما المراجع، وانقرت صفحتاهما مرة ثانية قبل ما ينحفظان.
+- **كلمات تنتظر اختيار المالك:** «الدوران المغزلي» بعنوان P213 و«الدوران اللولبي» بالقاموس؛ «الغوص الحلزوني» بعنوان P214 و«النزول الحلزوني» بالقاموس؛ «التحكم المتقاطع» بعنوان P210 و«متقاطع الأوامر» بالقاموس. الدروس تذكر الاثنين.
+
+## دروس التوسعة P227–P245: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `P227`: The eight awh.fb_mid_* and awh.fb_8k_* values are computed, not printed. Their arithmetic is right, but a person must accept them as derived values. AWH p. 27-4 prints FOR USE 0500-0900Z while Table 27-2 prints 0200-0900Z.
+- `P228`: PHAK p. 13-13 says the forecast is issued twice a day, AWH says four times. The lesson should follow AWH.
+- `P229`: AWH Table 24-8 (p. 24-40) prints extreme as 50+ beside heavy as >40-50. The lesson follows AIM p. 7-1-49 (above 50).
+- `P230`: Two inferences without a printed sentence are in needs_review and need a person's yes: radiation fog often not showing in infrared at night (from AWH pp. 24-47, 24-48 and 18-3), and a thin high cloud being faint in visible and light in infrared (from Figures 24-18 and 24-21).
+- `P231`: The handbooks differ on the anvil: AWH p. 22-3 puts it in the mature stage, PHAK p. 12-22 at the start of dissipation. The lesson follows AWH. PHAK Fig. 12-28 labels the stage widths as heights (AWH Fig. 22-2 shows them as widths); the lesson leaves them out.
+- `P232`: The books differ on the size: PHAK p. 12-11 says 1 to 2 miles, AWH p. 22-8 says under 2.5 miles; the lesson uses AWH. The title 'الانفجار الهوائي الصغير' differs from the glossary word 'التيار الهابط الانفجاري'; the lesson gives both. 'ذيول المطر' for virga is a proposal.
+- `P233`: 'الماء فائق البرودة' and 'الجليد المختلط' are proposals, and the title says 'الصافي' where the glossary says 'الشفاف'.
+- `P234`: PHAK p. 12-15 explains advection fog with a sea breeze, narrower than AWH p. 18-4; the lesson follows AWH. 'ضباب المنحدرات', 'الضباب الجبهي' and 'ضباب البخار' are proposals.
+- `P235`: 'الدوامة الأفقية' (rotor) and 'الغيوم العدسية' (lenticular clouds) are proposals.
+- `P236`: 'الهزهزة' for chop is a proposal.
+- `P237`: PHAK p. 16-22 prints only 'miles' for the reception range at 1,000 ft. My line-of-sight arithmetic agrees with statute miles (about 45 statute = 39 NM). The fact stays needs_review.
+- `P238`: The TO/FROM flip on the line at right angles to the course follows from the definition in IFH p. 9-11, but no page draws that line. It is listed in needs_review.
+- `P239`: The equal-sided triangle proof and 'the same angle points at the station' are plain geometry; IFH and PHAK do not print them. They are listed in needs_review.
+- `P240`: 'A right-angled crossing is best' and 'read the side station last' are correct geometry, but PHAK and IFH do not state them. They wait for a printed government source.
+- `P241`: IFH p. 9-19 prints 'one mile' in the rule and the lesson reads it as a nautical mile; the error is about 1.3 percent either way. The 3D model has no DME antenna, so the lesson shows the marker beacon antenna on the same lower side.
+- `P242`: Handbook errors to record: PHAK p. 16-30 tells the pilot to correct opposite to the needle outbound, while IFH p. 9-8 and the geometry say toward it. IFH p. 9-4 text gives 005/185 for Figure 9-5 but the caption gives 095. IFH p. 9-8 prints 355 + 80 = 075 without the step of subtracting 360. PHAK p. 16-29 gives the band as 200-415 kHz against 190-535 in AIM and IFH (the lesson uses AIM). ADF as optional equipment is confirmed only for the two manuals in the library.
+- `P243`: The term geostationary_satellite is defined with the same Arabic in glossary.d/P230.json and glossary.d/P243.json. The validator accepts it, so I left both; one can be dropped at the merge.
+- `P244`: The text of 14 CFR 91.225 could not be opened from here (the network refused ecfr.gov), so its content was confirmed only through AIM 4-1-20 and 4-5-7. A person should open the regulation before the lesson leaves draft. No manual of a later 172S was available, so factory ADS-B equipment stays in needs_review.

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "bounced_landing",
+  "en": "Bounced landing",
+  "ar": "الارتداد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عودة الطائرة إلى الهواء بعد ملامسة قاسية أو بوضع خاطئ، AFH ص 9-33"
+ },
+ {
+  "id": "porpoising",
+  "en": "Porpoising",
+  "ar": "التأرجح الطولي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قفزات متتالية تبدأ بلمس العجلة الأمامية أولاً، AFH ص 9-34"
+ },
+ {
+  "id": "pilot_induced_oscillation",
+  "en": "Pilot-induced oscillation",
+  "ar": "التذبذب الذي يسببه الطيار",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تأرجح يكبر لأن تصحيح الطيار يأتي متأخراً، AFH ص 9-34"
+ }
+]

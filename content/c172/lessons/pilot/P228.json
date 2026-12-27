@@ -1,0 +1,337 @@
+{
+ "id": "P228",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 228,
+ "title_ar": "خرائط التحليل السطحي والتوقعات",
+ "title_en": "Surface analysis and prognostic charts",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح كيف تتحول أرقام المحطات إلى خطوط ضغط ومراكز.",
+  "أن يعرف الجبهات الأربع من رموزها، والجهة التي تتحرك إليها كل جبهة.",
+  "أن يفرّق بين خريطة تصف ساعة مضت وخريطة تتوقع ساعة قادمة.",
+  "أن يقارن الخريطتين ليعرف أين ستكون الجبهة ساعة ذهابه وساعة عودته."
+ ],
+ "objectives_en": [
+  "To explain how the numbers of the stations become isobars and pressure centres.",
+  "To know the four fronts by their symbols, and the side each one is moving toward.",
+  "To tell a chart that describes a past hour from a chart that forecasts a coming one.",
+  "To compare the two charts in order to know where the front will be at the hour of departure and at the hour of return."
+ ],
+ "summary_ar": "خريطتان تتشابهان في كل شيء إلا الوقت. الأولى ترسم ما رصدته المحطات في ساعة مضت، والثانية ترسم ما يُتوقع في ساعة قادمة. نتعلم كيف تُرسم الخطوط، وماذا تقول رموز الجبهات، ثم نضع رحلة قصيرة بين الخريطتين.",
+ "summary_en": "Two charts that look alike in everything except the time. The first draws what the stations observed at an hour that has passed, the second what is expected at an hour to come. We learn how the lines are drawn and what the symbols of the fronts say, and then we place a short flight between the two charts.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تذهب صباحاً إلى مطار قريب وتعود بعد الظهر. مطارك صافٍ الآن، ومطار الوصول صافٍ أيضاً. لكن خطاً أزرق على الخريطة يقف غرب مطارك. أين سيكون هذا الخط حين تعود؟\n\nخريطة واحدة لا تجيب. تحتاج إلى خريطتين: صورة الآن، وصورة لاحقاً. الفرق بينهما هو حركة الطقس.",
+   "text_en": "You leave in the morning for a nearby airport and return in the afternoon. Your airport is clear now, and so is the other one. But a blue line on the chart stands west of your airport. Where will that line be when you return?\n\nOne chart cannot answer. You need two: the picture of now and the picture of later. The difference between them is the movement of the weather."
+  },
+  {
+   "type": "text",
+   "heading": "من أرقام إلى خطوط",
+   "heading_en": "From numbers to lines",
+   "text": "خريطة التحليل السطحي (Surface analysis chart) تبدأ أرقاماً مبعثرة: كل محطة تكتب ضغطها محسوباً عند مستوى سطح البحر، وكلها في الساعة نفسها. ثم تُرسم خطوط الضغط المتساوي (Isobars): كل خط يمر بالأماكن التي ضغطها واحد. الضغط على جانب من الخط أعلى من رقمه، وعلى الجانب الآخر أقل. والفرق المعتاد بين خط والذي يليه {{fact:awh.isobar_step}}. ولا يتقاطع خطان أبداً، لأن المكان الواحد لا يحمل ضغطين.\n\nوفي وسط الحلقات المغلقة حرف واحد: H لأعلى ضغط في منطقته، وL لأدناه. الدرس P139 يشرح طقس كل منهما وكيف تدور الريح حوله. هنا نحتاج إلى مكانه فقط.",
+   "text_en": "The surface analysis chart begins as scattered numbers: every station writes down its pressure, worked out for sea level, and all of them at the same hour. Then the isobars are drawn: each line passes through the places that have the same pressure. On one side of a line the pressure is higher than its number, and on the other side it is lower. The usual difference between one line and the next is {{fact:awh.isobar_step}}. Two lines never cross, because one place cannot have two pressures.\n\nIn the middle of the closed rings stands one letter: H for the highest pressure of its area, and L for the lowest. Lesson P139 explains the weather of each and how the wind turns around it. Here we need only its place."
+  },
+  {
+   "type": "steps",
+   "title": "أربعة رموز وأربع جبهات",
+   "title_en": "Four symbols, four fronts",
+   "items": [
+    "مثلثات زرقاء على جانب واحد: الجبهة الباردة (Cold front). رأس المثلث يشير إلى الجهة التي تتقدم إليها.",
+    "أنصاف دوائر حمراء على جانب واحد: الجبهة الدافئة (Warm front). تتقدم إلى جهة أنصاف الدوائر.",
+    "مثلثات زرقاء على جانب وأنصاف دوائر حمراء على الجانب الآخر: الجبهة الثابتة (Stationary front). لا تتقدم إلى أي جهة.",
+    "مثلثات وأنصاف دوائر أرجوانية معاً على جانب واحد: الجبهة المسدودة (Occluded front). هنا لحقت الباردة بالدافئة.",
+    "وخط بني متقطع بلا رموز: الأخدود الجوي (Trough)، أي لسان من الضغط المنخفض. ليس جبهة، وقد يحمل طقساً سيئاً."
+   ],
+   "items_en": [
+    "Blue triangles on one side: a cold front. The point of the triangle shows the side it is advancing toward.",
+    "Red half circles on one side: a warm front. It advances toward the side of the half circles.",
+    "Blue triangles on one side and red half circles on the other: a stationary front. It advances toward neither side.",
+    "Purple triangles and half circles together on one side: an occluded front. Here the cold front has caught up with the warm one.",
+    "And a dashed brown line without symbols: a trough, a tongue of low pressure. It is not a front, yet it may carry bad weather."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "صورة الآن وصورة لاحقاً",
+   "heading_en": "The picture of now and the picture of later",
+   "text": "خريطة التحليل تصف ساعة مضت. وفي نظام الطقس الأمريكي تصدر ثماني مرات في اليوم، واحدة كل ثلاث ساعات. وجمع الأرصاد ورسمها يأخذ وقتاً، فهي قديمة قليلاً حين تفتحها.\n\nوخريطة التوقعات (Prognostic chart) تستعمل الرموز نفسها، لكنها لقطة لساعة قادمة. لا يوجد فيها رصد واحد، بل حساب. وعنوانها يحمل كلمة VALID وبعدها الساعة التي تصفها الصورة، لا ساعة إصدارها.\n\nولا تكفي الخريطتان لتعرف السقف والرؤية في مطارك. هما للصورة الكبيرة. وللمطار تقرير METAR ونشرة TAF، راجع الدرسين P225 وP226.",
+   "text_en": "The analysis chart describes an hour that has passed. In the American weather system it is issued eight times a day, once every three hours. Collecting the observations and drawing them takes time, so the chart is a little old when you open it.\n\nThe prognostic chart uses the same symbols, but it is a snapshot of an hour to come. There is not one observation in it, only calculation. Its title carries the word VALID followed by the hour the picture describes, not the hour it was issued.\n\nThe two charts are not enough to know the ceiling and the visibility at your airport. They are for the big picture. The airport has its METAR and its TAF: see lessons P225 and P226."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "chart_now_later",
+   "caption": "خريطة تمرين، وليست طقساً حقيقياً. الشمال في الأعلى، والشريط تحتها يبين الوقت الذي تصفه.",
+   "caption_en": "A practice chart, not real weather. North is at the top, and the bar below shows the time it describes.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "كل محطة تكتب ضغطها، وكلها في الساعة نفسها. أرقام مبعثرة بلا شكل.",
+     "text_en": "Every station writes down its pressure, all at the same hour. Scattered numbers without a shape."
+    },
+    {
+     "at": 0.13,
+     "show": 0.25,
+     "text": "الخطوط تصل بين الضغوط المتساوية. الحلقات تغلق حول L، وحول H.",
+     "text_en": "The lines join equal pressures. The rings close around L, and around H."
+    },
+    {
+     "at": 0.27,
+     "show": 0.4,
+     "text": "من L تخرج جبهتان: باردة بمثلثات زرقاء، ودافئة بأنصاف دوائر حمراء. الرموز على جهة التقدم.",
+     "text_en": "Two fronts leave L: a cold one with blue triangles and a warm one with red half circles. The symbols are on the side of advance."
+    },
+    {
+     "at": 0.42,
+     "show": 0.55,
+     "text": "خريطة التوقعات: الرموز نفسها، لكن لاحقاً. L تحركت شرقاً، والجبهة تركت مكانها المنقط.",
+     "text_en": "The prognostic chart: the same symbols, but later. L has moved east, and the front has left its dotted place."
+    },
+    {
+     "at": 0.57,
+     "show": 0.68,
+     "text": "قرب L لحقت الباردة بالدافئة: مسدودة. وفي الطرف الآخر توقف الخط: ثابتة، ورموزها على جانبين.",
+     "text_en": "Near L the cold front has caught the warm one: occluded. At the far end the line has stopped: stationary, with symbols on both sides."
+    },
+    {
+     "at": 0.7,
+     "show": 0.82,
+     "text": "لونا المطر: الأخضر الفاتح محتمل، والأخضر الداكن مرجّح. الدرجة تقول كم المطر محتمل، لا كم هو غزير.",
+     "text_en": "The two colours of rain: light green is possible, dark green is likely. The shade says how probable the rain is, not how heavy."
+    },
+    {
+     "at": 0.84,
+     "show": 0.98,
+     "text": "طائرتك تذهب إلى الوجهة، والجبهة تعبر مطارك خلفها. ساعة العودة تقف الجبهة في الطريق: انتظر حتى تمر.",
+     "text_en": "Your aircraft goes to its destination, and the front crosses your airport behind it. At the hour of return the front stands in the way: wait until it has passed."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "عنوانا خريطتين مطبوعتين في الكتاب. للتعلم، وليستا طقس اليوم",
+   "title_en": "The titles of two charts printed in the handbook. For learning, not today's weather",
+   "text": "1200Z SURFACE ANALYSIS … ISSUED: 1418Z\n06-HR FCST OF FRONTS/PRESSURE AND WEATHER … VALID: 1800 UTC\n\nالأولى تصف الساعة 12 وصدرت بعدها بأكثر من ساعتين. والثانية تصف الساعة 18 قبل أن تأتي.",
+   "text_en": "1200Z SURFACE ANALYSIS … ISSUED: 1418Z\n06-HR FCST OF FRONTS/PRESSURE AND WEATHER … VALID: 1800 UTC\n\nThe first describes 12Z and was issued more than two hours after it. The second describes 18Z before it has come."
+  },
+  {
+   "type": "text",
+   "heading": "ألوان الهطول في خريطة التوقعات",
+   "heading_en": "The colours of precipitation on the prognostic chart",
+   "text": "خريطة التوقعات القصيرة تلوّن مناطق الهطول، وتعطي كل نوع لونين:\n• الفاتح يعني «محتمل»: من {{fact:awh.prog_chance}} إلى أقل من {{fact:awh.prog_likely}}.\n• الداكن يعني «مرجّح»: {{fact:awh.prog_likely}} أو أكثر.\n\nالأخضر مطر، والأزرق ثلج، والأرجواني هطول مختلط، والبني مطر متجمد. والتخطيط الأحمر عواصف رعدية محتملة، والأحمر الداكن عواصف مرجّحة أو قد تكون شديدة. ودرجة اللون تقول كم الهطول محتمل، لا كم هو غزير. ومفتاح الألوان مرسوم أسفل الخريطة، فاقرأه أولاً لأن الألوان تتغير من مصدر إلى آخر.",
+   "text_en": "The short-range prognostic chart colours the areas of precipitation, and gives each kind two shades:\n• The light one means “chance”: from {{fact:awh.prog_chance}} to less than {{fact:awh.prog_likely}}.\n• The dark one means “likely”: {{fact:awh.prog_likely}} or more.\n\nGreen is rain, blue is snow, purple is mixed precipitation and brown is freezing rain. Red hatching is a chance of thunderstorms, and dark red means that storms are likely or may be severe. The shade says how probable the precipitation is, not how heavy. The key to the colours is drawn below the chart. Read it first, because colours change from one source to another."
+  },
+  {
+   "type": "steps",
+   "title": "رحلة 172S بين خريطتين",
+   "title_en": "A 172S flight between two charts",
+   "items": [
+    "اقرأ ساعة كل خريطة، وحوّلها إلى توقيتك.",
+    "ضع مطارك ومطار الوصول على الخريطتين.",
+    "ابحث عن أقرب جبهة إلى طريقك. رموزها تقول لك إلى أين تذهب.",
+    "قارن مكانها في الخريطتين. أين تكون ساعة ذهابك؟ وأين تكون ساعة عودتك؟",
+    "إن عبرت الجبهة طريقك بين الساعتين فغيّر وقت الرحلة، أو خطط للمبيت.",
+    "ثم افتح التقارير والتوقعات والتحذيرات لتلك الساعات. راجع الدرس P051."
+   ],
+   "items_en": [
+    "Read the hour of each chart and turn it into your own time.",
+    "Place your airport and the other airport on both charts.",
+    "Look for the front nearest to your route. Its symbols tell you where it is going.",
+    "Compare its place on the two charts. Where is it at your departure? Where is it at your return?",
+    "If the front crosses your route between the two hours, change the time of the flight or plan to stay overnight.",
+    "Then open the reports, forecasts and warnings for those hours. See lesson P051."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "في خريطة الآن تقف جبهة باردة غرب مطارك، وفي خريطة لاحقاً صارت شرقه. ومطار الوصول أبعد منها إلى الشرق في الخريطتين. تريد أن تعود بعد الظهر. ماذا تقول لك الخريطتان؟",
+   "q_en": "On the chart of now a cold front is west of your airport, and on the chart of later it is east of it. The other airport lies further east than the front on both charts. You want to return in the afternoon. What do the two charts tell you?",
+   "a_ar": "الجبهة تعبر مطارك وأنت غائب، ثم تقف بينك وبينه ساعة العودة. ستقابلها في الطريق. فإما أن تعود مبكراً قبل أن تصل إلى مطارك، أو تبيت حتى تمر فوق مطار الوصول أيضاً، أو تؤجل الرحلة إلى ما بعدها.",
+   "a_en": "The front crosses your airport while you are away, and at the hour of return it stands between you and home. You would meet it on the way. So either return early, before it reaches your airport, or stay overnight until it has passed the other airport too, or put the flight off until after it."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "أسرع منها، لكن لا تعبرها",
+   "title_en": "Faster than the front, but not through it",
+   "text": "طائرة 172S تطير بسرعة {{fact:perf.cruise_ktas}}، والجبهة الباردة تتقدم عادة بسرعة {{fact:phak.cold_front_speed}}. فأنت أسرع منها بنحو خمس مرات، وتستطيع أن تبتعد عنها مبكراً. وهذا هو استعمال الخريطة: الابتعاد. أما البحث عن فجوة في الجبهة فلا. راجع الدرس P150.",
+   "text_en": "A 172S flies at {{fact:perf.cruise_ktas}}, and a cold front usually advances at {{fact:phak.cold_front_speed}}. So you are about five times faster than it is, and you can move away from it early. That is what the chart is for: moving away. It is not for finding a gap in the front. See lesson P150."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• قراءة خريطة التوقعات كأنها رصد، أو خريطة التحليل كأنها طقس هذه الدقيقة.\n• خلط ساعة VALID بساعة الإصدار.\n• نسيان أن الساعات عالمية (UTC).\n• قراءة الأخضر الداكن كأنه مطر أغزر. هو مطر احتماله أكبر.\n• قلب معنى المثلثات. رأس المثلث يشير إلى الجهة التي تتقدم إليها الجبهة.\n• الاكتفاء بالخريطة وترك التقارير.",
+   "text_en": "• Reading the prognostic chart as an observation, or the analysis chart as the weather of this minute.\n• Mixing up the VALID hour with the hour of issue.\n• Forgetting that the hours are UTC.\n• Reading dark green as heavier rain. It is more probable rain.\n• Turning the meaning of the triangles around. The point of the triangle shows the side the front is advancing toward.\n• Stopping at the chart and leaving out the reports."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "التحليل صورة لساعة مضت، والتوقعات صورة لساعة قادمة، والرموز واحدة. الخطوط تصل بين الضغوط المتساوية، وH وL في وسط الحلقات، ورموز الجبهة على الجهة التي تتقدم إليها. ضع رحلتك بين الخريطتين، واسأل أين تكون الجبهة ساعة تذهب وساعة تعود.",
+   "text_en": "The analysis is a picture of an hour that has passed, the prognostic chart a picture of an hour to come, and the symbols are the same. The lines join equal pressures, H and L stand in the middle of the rings, and the symbols of a front are on the side it advances toward. Place your flight between the two charts, and ask where the front is when you leave and when you return."
+  }
+ ],
+ "key_terms": [
+  "surface_analysis_chart",
+  "prognostic_chart",
+  "isobar",
+  "high_pressure_system",
+  "low_pressure_system",
+  "trough",
+  "cold_front",
+  "warm_front",
+  "stationary_front",
+  "occluded_front",
+  "utc"
+ ],
+ "facts_used": [
+  "awh.isobar_step",
+  "awh.prog_chance",
+  "awh.prog_likely",
+  "perf.cruise_ktas",
+  "phak.cold_front_speed"
+ ],
+ "parts": [],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "على الخريطة خط عليه مثلثات زرقاء تشير رؤوسها إلى الشرق. ماذا يعني؟",
+   "q_en": "A line on the chart carries blue triangles whose points face east. What does it mean?",
+   "choices_ar": [
+    "جبهة دافئة تتحرك غرباً",
+    "جبهة ثابتة لا تتحرك",
+    "جبهة باردة تتقدم إلى الشرق",
+    "جبهة باردة تتراجع إلى الغرب"
+   ],
+   "choices_en": [
+    "A warm front moving west",
+    "A stationary front that does not move",
+    "A cold front advancing to the east",
+    "A cold front drawing back to the west"
+   ],
+   "answer": 2,
+   "explain_ar": "اللون الأزرق والمثلثات للجبهة الباردة، ورؤوسها على الجهة التي تتقدم إليها.",
+   "explain_en": "Blue and triangles belong to the cold front, and the points are on the side it advances toward."
+  },
+  {
+   "q_ar": "ما الفرق الأساسي بين خريطة التحليل السطحي وخريطة التوقعات؟",
+   "q_en": "What is the main difference between a surface analysis chart and a prognostic chart?",
+   "choices_ar": [
+    "الأولى تصف ساعة مضت من الأرصاد، والثانية تتوقع ساعة قادمة",
+    "الأولى للجبهات والثانية للضغط فقط",
+    "الأولى للطائرات الكبيرة والثانية للصغيرة",
+    "لا فرق، فهما اسمان لخريطة واحدة"
+   ],
+   "choices_en": [
+    "The first describes a past hour from observations, the second forecasts an hour to come",
+    "The first is for fronts and the second for pressure only",
+    "The first is for large aircraft and the second for small ones",
+    "None: they are two names for one chart"
+   ],
+   "answer": 0,
+   "explain_ar": "الرموز واحدة، والوقت مختلف. لذلك اقرأ الساعة في العنوان قبل أي خط.",
+   "explain_en": "The symbols are the same and the time is different. So read the hour in the title before any line."
+  },
+  {
+   "q_ar": "مثلثات زرقاء على جانب من الخط، وأنصاف دوائر حمراء على الجانب الآخر. ما هذه الجبهة؟",
+   "q_en": "Blue triangles on one side of the line and red half circles on the other. Which front is it?",
+   "choices_ar": [
+    "مسدودة",
+    "باردة سريعة",
+    "دافئة ضعيفة",
+    "ثابتة"
+   ],
+   "choices_en": [
+    "Occluded",
+    "A fast cold front",
+    "A weak warm front",
+    "Stationary"
+   ],
+   "answer": 3,
+   "explain_ar": "المثلثات تشير إلى جهة وأنصاف الدوائر إلى الجهة المقابلة، فلا تتقدم الجبهة إلى أي منهما. وفي المسدودة تكون الرموز كلها على جانب واحد.",
+   "explain_en": "The triangles point to one side and the half circles to the opposite one, so the front advances toward neither. In an occluded front all the symbols are on one side."
+  },
+  {
+   "q_ar": "منطقة خضراء داكنة على خريطة التوقعات القصيرة. ماذا تقول؟",
+   "q_en": "A dark green area on the short-range prognostic chart. What does it say?",
+   "choices_ar": [
+    "المطر هناك غزير جداً",
+    "المطر هناك مرجّح في تلك الساعة",
+    "المطر هطل هناك وانتهى",
+    "الرؤية هناك جيدة"
+   ],
+   "choices_en": [
+    "The rain there is very heavy",
+    "Rain is likely there at that hour",
+    "Rain fell there and is over",
+    "The visibility there is good"
+   ],
+   "answer": 1,
+   "explain_ar": "الدرجة الداكنة تعني احتمالاً أكبر، ولا تعني غزارة أكبر.",
+   "explain_en": "The dark shade means a higher probability, not a heavier fall."
+  },
+  {
+   "q_ar": "تخطط للعودة ساعة تكون فيها الجبهة الباردة فوق منتصف الطريق. ما القرار الأنسب لطيار 172S؟",
+   "q_en": "You plan to return at an hour when the cold front lies over the middle of the route. What is the best decision for a 172S pilot?",
+   "choices_ar": [
+    "أصعد فوق غيومها",
+    "أمر تحتها بسرعة",
+    "أغيّر وقت العودة أو أبيت حتى تعبر",
+    "أعتمد على أن الخريطة قد تخطئ"
+   ],
+   "choices_en": [
+    "I climb over its clouds",
+    "I pass quickly beneath it",
+    "I change the time of the return or stay overnight until it has passed",
+    "I count on the chart being wrong"
+   ],
+   "answer": 2,
+   "explain_ar": "الخريطة تعطيك الوقت لتقرر على الأرض. والجبهة تمر، والطائرة تنتظر.",
+   "explain_en": "The chart gives you the time to decide on the ground. The front passes, and the aircraft waits."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 25, Weather Chart Analysis and Surface Analysis Chart, pp. 25-4 to 25-9 (Table 25-2, Figures 25-3 to 25-7)"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 27, Short-Range Surface Prognostic (Prog) Charts, pp. 27-48 to 27-50 (Figures 27-24 and 27-25)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 13, Surface Analysis Chart, and Significant Weather Prognostic Charts, pp. 13-13 to 13-17"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 12, Cold Front, pp. 12-20 to 12-21"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الفرق المعتاد بين خطي ضغط {{fact:awh.isobar_step}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "المحتمل من {{fact:awh.prog_chance}} والمرجّح من {{fact:awh.prog_likely}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

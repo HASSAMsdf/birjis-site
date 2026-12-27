@@ -1,0 +1,16 @@
+[
+ {
+  "id": "lenticular_cloud",
+  "en": "Lenticular cloud",
+  "ar": "الغيوم العدسية",
+  "status": "needs_review",
+  "note": "غيوم كالعدسة تقف عند قمم الموجة الجبلية (AWH 16-8 و16-16)."
+ },
+ {
+  "id": "rotor",
+  "en": "Rotor (mountain wave)",
+  "ar": "الدوامة الأفقية",
+  "status": "needs_review",
+  "note": "دوامة محورها أفقي تتكون تحت قمة الموجة قرب مستوى الجبل أو أدنى منه (AWH 16-10)."
+ }
+]

@@ -1,0 +1,326 @@
+{
+  "id": "P191",
+  "track": "pilot",
+  "section": 1,
+  "module": "P19",
+  "order": 191,
+  "title_ar": "إدارة الموارد لطيار واحد",
+  "title_en": "Single-pilot resource management",
+  "acs": [
+    "I.H"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يعدد مصادر العون داخل السيسنا 172S وخارجها ويعطي مثالاً لكل منها.",
+    "أن يذكر أسئلة فحص الخمسة ويحدد متى يكرره.",
+    "أن يشرح كيف يتغير عبء العمل وقدرة الطيار على طول الرحلة.",
+    "أن ينقل مهام الهبوط إلى الوقت الهادئ، ويتعرف على علامات العمل فوق القدرة."
+  ],
+  "objectives_en": [
+    "List the sources of help inside and outside the Cessna 172S and give an example of each.",
+    "State the questions of the five P check and say when to repeat it.",
+    "Explain how the workload and the pilot's capacity change along the flight.",
+    "Move the tasks of the landing into the quiet time, and recognize the signs of working above capacity."
+  ],
+  "summary_ar": "تطير السيسنا 172S وحدك، لكن حولك من يساعدك: الراكب، والقوائم، والشاشات، والمراقبة الجوية. فحص الخمسة في خمس محطات، وكيف تنقل عمل الهبوط إلى الوقت الهادئ حتى يبقى تحت قدرتك.",
+  "summary_en": "You fly the Cessna 172S alone, but there is help around you: the passenger, the checklists, the displays and air traffic control. The five P check at five points, and how to move the work of the landing into the quiet time so that it stays below your capacity.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "في السيسنا 172S تطير وتلاحين وتتكلم وتراقب المحرك وحدك. لا يوجد طيار ثانٍ يمسك نصف العمل. لكن «وحدك» لا تعني «بلا عون». حولك أشخاص وأدوات تستطيع أن تأخذ جزءاً من الحمل، إن عرفت كيف تستعملها ومتى.\n\nعرّف الدرس P071 إدارة الموارد للطيار المنفرد (Single-pilot resource management) تعريفاً قصيراً. وهنا نتعلم أداتين منها: فحص الخمسة، وتوزيع العمل على زمن الرحلة.",
+      "text_en": "In the Cessna 172S you fly, navigate, talk and watch the engine alone. There is no second pilot to hold half of the work. But \"alone\" does not mean \"without help\". Around you are people and tools that can take a part of the load, if you know how and when to use them.\n\nLesson P071 gave single-pilot resource management a short definition. Here we learn two of its tools: the five P check, and spreading the work over the time of the flight."
+    },
+    {
+      "type": "steps",
+      "title": "من يستطيع أن يساعدك في 172S؟",
+      "title_en": "Who can help you in the 172S?",
+      "items": [
+        "الراكب في المقعد الأمامي: يراقب الطائرات الأخرى، ويمسك الخريطة، ويخبرك إن شم رائحة غريبة أو سمع صوتاً غريباً. لا يحتاج إلى خبرة، بل إلى طلب واضح.",
+        "قائمة الفحص ودليل الطائرة: اقرأ البند بصوت عالٍ والمس المفتاح الذي تقرؤه. الصوت واللمس معاً يقللان النسيان حين تطير وحدك.",
+        "الطيار الآلي (Autopilot)، إن كانت طائرتك مجهزة به: يحمل عنك تثبيت الارتفاع والاتجاه وأنت تبحث عن تردد. لكنك تبقى تراقبه.",
+        "الشاشات: الخريطة وبيانات المحرك والوقود. تفيدك إن جهزتها على الأرض، وتشغلك إن بدأت تجهزها في الجو المزدحم.",
+        "المراقبة الجوية ومحطات معلومات الطيران: معلومات عن الحركة والطقس، ومساعدة إن ضللت الطريق. وفي طارئ سريع قد لا يبقى وقت للاتصال، فالطيران أولاً."
+      ],
+      "items_en": [
+        "The passenger in the front seat: he watches for other airplanes, holds the chart, and tells you if he smells or hears something strange. He needs no experience, only a clear request.",
+        "The checklist and the airplane's handbook: read the item aloud and touch the switch you read. Voice and touch together reduce forgetting when you fly alone.",
+        "The autopilot, if your airplane has one: it takes over holding altitude and heading while you look for a frequency. But you keep watching it.",
+        "The displays: the map, the engine and the fuel. They help you if you prepared them on the ground, and they distract you if you start preparing them in a busy sky.",
+        "Air traffic control and flight service: information about traffic and weather, and help if you are lost. In a fast emergency there may be no time to call, so flying comes first."
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "مكان العون داخل المقصورة: المقعد الأمامي الأيمن، والشاشة الكبيرة، ولوحة الصوت بين الشاشتين",
+      "label_en": "Where the help is in the cabin: the right front seat, the multifunction display, and the audio panel between the two displays",
+      "parts": [
+        "front_passenger_seat",
+        "mfd_screen",
+        "audio_panel"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "cockpit",
+      "label": "أدوات تخفف الحمل على اللوحة: الشاشة الكبيرة، ولوحة الصوت، وأزرار الطيار الآلي",
+      "label_en": "Tools on the panel that lighten the load: the multifunction display, the audio panel and the autopilot keys",
+      "panel": "nxi",
+      "hotspots": [
+        "mfd",
+        "audio_panel",
+        "afcs_keys"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "فحص الخمسة",
+      "heading_en": "The five P check",
+      "text": "فحص الخمسة (5P check) خمسة أسئلة تبدأ كلها بالإنجليزية بحرف P. الخطة (Plan): هل ما زال المسار والطقس والوقود كما خططت؟ والطائرة (Plane): هل كل مؤشر طبيعي وكل جهاز يعمل؟ والطيار (Pilot): كيف حالي الآن، لا كيف كنت في الصباح؟ والركاب (Passengers): هل هم مرتاحون، وهل يضغطون عليّ؟ والبرمجة (Programming): هل الشاشات والترددات مضبوطة لما سيأتي، ومتى سأغيرها دون أن أنشغل؟\n\nالفرق بينه وبين قائمة PAVE في الدرس P190 هو الوقت. تلك تُستعمل أساساً قبل الرحلة لتجد الأخطار، وهذا يتكرر في محطات محددة أثناءها، لأن الأجوبة تتغير.",
+      "text_en": "The five P check (5P check) is five questions that all begin with the letter P in English. Plan: are the route, the weather and the fuel still as I planned? Plane: is every indication normal and every system working? Pilot: how am I now, not how was I this morning? Passengers: are they comfortable, and are they putting pressure on me? Programming: are the displays and frequencies set for what comes next, and when will I change them without being distracted?\n\nThe difference from the PAVE checklist in lesson P190 is time. That one is used mainly before the flight to find the hazards, and this one repeats at set points during it, because the answers change."
+    },
+    {
+      "type": "steps",
+      "title": "خمس محطات للقرار",
+      "title_en": "Five points for the decision",
+      "items": [
+        "وأنت تخطط على الأرض: أسهل مكان لتقول «لا»، فكل البدائل مفتوحة.",
+        "قبل الإقلاع مباشرة: ما زلت على الأرض، وترى الطقس بعينك.",
+        "في منتصف الرحلة: قبل أن تصبح المطارات البديلة خلفك. وفي الرحلة الطويلة كرره كل ساعة.",
+        "قبل أن تبدأ النزول: التحويل من هنا أهدأ من التحويل قرب الأرض.",
+        "قبل دخول دائرة المطار (Traffic pattern): هل أنا جاهز للهبوط فعلاً، أم أكمل لأنني وصلت؟"
+      ],
+      "items_en": [
+        "While you plan on the ground: the easiest place to say \"no\", because every alternative is open.",
+        "Just before takeoff: you are still on the ground, and you see the weather with your own eyes.",
+        "At the middle of the flight: before the alternate airports are behind you. On a long flight repeat it every hour.",
+        "Before you begin the descent: diverting from here is calmer than diverting near the ground.",
+        "Before entering the traffic pattern: am I really ready to land, or do I go on because I have arrived?"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "العمل يأتي في موجات",
+      "heading_en": "The work comes in waves",
+      "text": "لا يتوزع العمل على الرحلة بالتساوي. يرتفع عند الإقلاع، وينخفض في الطيران المستوي، ثم يبلغ أعلاه عند الاقتراب والهبوط. وقدرتك تسير في الاتجاه المعاكس: تتعب مع الوقت، فتنخفض قليلاً. حين يزيد العمل على القدرة تسقط مهمة دون أن تلاحظ: تردد لم يُضبط، أو قائمة لم تُقرأ.\n\nإدارة عبء العمل (Workload management) هي أن تنقل المهام من الموجة إلى الوقت الهادئ قبلها، وأن تعطي بعضها لغيرك. نشرة المطار ومخططه وتردداته كلها تُجهَّز في الطيران المستوي. ومراقبة الطائرات الأخرى يشارك فيها الراكب، وتبقى المسؤولية عليك.",
+      "text_en": "The work is not spread evenly over the flight. It rises at takeoff, falls in cruise, then reaches its highest point at the approach and landing. Your capacity goes the other way: you get tired with time, so it falls a little. When the work is more than the capacity, a task drops without your noticing: a frequency that was not set, or a checklist that was not read.\n\nWorkload management is to move tasks from the wave to the quiet time before it, and to give some of them to others. The airport's broadcast, its diagram and its frequencies are all prepared in cruise. The passenger shares in watching for other airplanes, and the responsibility stays yours."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "five_checks",
+      "caption": "خمس محطات، وخمسة أسئلة في كل محطة، وعمل ينتقل من وقت الزحام إلى الوقت الهادئ (رسم للفكرة)",
+      "caption_en": "Five points, five questions at each, and work that moves from the busy time to the quiet time (a drawing of the idea)",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.1,
+          "text": "المحطة الأولى: وأنت تخطط على الأرض. تسأل الأسئلة الخمسة، وكل البدائل ما زالت مفتوحة.",
+          "text_en": "The first point: while you plan on the ground. You ask the five questions, and every alternative is still open."
+        },
+        {
+          "at": 0.155,
+          "show": 0.235,
+          "text": "المحطة الثانية: قبل الإقلاع. الكتل في الأسفل هي العمل في كل وقت، والخط هو قدرتك.",
+          "text_en": "The second point: before takeoff. The blocks below are the work at each time, and the line is your capacity."
+        },
+        {
+          "at": 0.33,
+          "show": 0.435,
+          "text": "الثالثة في منتصف الرحلة. الطيار متعب، فتنخفض قدرته، ويصير عمل الهبوط أعلى منها.",
+          "text_en": "The third is at the middle of the flight. The pilot is tired, so his capacity falls, and the work of the landing becomes higher than it."
+        },
+        {
+          "at": 0.45,
+          "show": 0.6,
+          "text": "انقل مهمتين إلى الدقائق الهادئة، وأعطِ الراكب مهمة، واطلب من المراقبة الجوية المساعدة.",
+          "text_en": "Move two tasks into the quiet minutes, give the passenger one task, and ask the controller for help."
+        },
+        {
+          "at": 0.65,
+          "show": 0.73,
+          "text": "الرابعة قبل النزول: الأسئلة نفسها. عمل الهبوط صار تحت الخط، فتنزل.",
+          "text_en": "The fourth is before the descent: the same questions. The work of the landing is now under the line, so you descend."
+        },
+        {
+          "at": 0.79,
+          "show": 0.86,
+          "text": "الخامسة قبل دائرة المطار: هل أنا جاهز فعلاً؟ إن كان الجواب نعم فاهبط.",
+          "text_en": "The fifth is before the traffic pattern: am I really ready? If the answer is yes, land."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "كيف تعرف أنك فوق قدرتك؟",
+      "title_en": "How do you know that you are over your capacity?",
+      "text": "العلامة الأولى: تعمل أكثر وتنجز أقل. ثم تلتصق عينك بشيء واحد وتنسى الباقي. عندها توقف وفكّر، وأبطئ، ورتّب الأولويات. طِر الطائرة أولاً، ثم اترك ما يمكن تأجيله. وإن كنت تقترب من المطار فابتعد عنه إلى مكان هادئ، أو اطلب من المراقبة وقتاً.",
+      "text_en": "The first sign: you work more and accomplish less. Then your eye sticks to one thing and you forget the rest. At that moment stop and think, slow down, and put things in order of priority. Fly the airplane first, then leave what can wait. If you are getting close to the airport, move away from it to a quiet place, or ask the controller for time."
+    },
+    {
+      "type": "check",
+      "q_ar": "أنت في منتصف الرحلة والجو هادئ. ماذا تنقل من عمل الهبوط إلى هذه الدقائق؟",
+      "q_en": "You are halfway through the flight and everything is quiet. What work of the landing can you move into these minutes?",
+      "a_ar": "تستمع إلى نشرة المطار حين تصير في المدى، وتراجع مخططه والمدرج المتوقع، وتضبط التردد التالي في خانة الاستعداد، وتتفق مع الراكب على مراقبة الطائرات. وتمر على فحص الخمسة.",
+      "a_en": "You listen to the airport's broadcast once you are in range, review its diagram and the expected runway, set the next frequency in the standby window, and agree with the passenger on watching for airplanes. And you go through the five P check."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أن تطير صامتاً ولا تطلب شيئاً من أحد. الطلب المبكر جزء من المهارة.\n\nأن تعطي الراكب مهمة لم تشرحها له قبل الرحلة. الشرح مكانه إحاطة الركاب في الدرس P192.\n\nأن تظن أن الطيار الآلي أو الخريطة يعوضان نقص المهارة. البشر مراقبون ضعفاء للأجهزة التي تعمل وحدها، فراجعها عمداً.\n\nأن تمر على فحص الخمسة ثم لا تقرر. حتى «أكمل كما أنا» يجب أن تكون قراراً، لا عادة.",
+      "text_en": "Flying in silence and asking nobody for anything. An early request is part of the skill.\n\nGiving the passenger a task that you did not explain before the flight. The place for the explanation is the passenger briefing in lesson P192.\n\nThinking that the autopilot or the map makes up for missing skill. People are poor monitors of devices that work by themselves, so check them on purpose.\n\nGoing through the five P check and then not deciding. Even \"I go on as I am\" must be a decision, not a habit."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "إدارة الموارد لطيار واحد هي أن تستعمل كل عون متاح داخل الطائرة وخارجها، قبل الرحلة وأثناءها. اسأل أسئلة فحص الخمسة في خمس محطات: التخطيط، وقبل الإقلاع، ومنتصف الرحلة، وقبل النزول، وقبل دائرة المطار. وانقل عمل الهبوط إلى الوقت الهادئ قبله، حتى يبقى العمل دائماً تحت قدرتك.",
+      "text_en": "Single-pilot resource management means using every available help inside and outside the airplane, before and during the flight. Ask the questions of the five P check at five points: planning, before takeoff, the middle of the flight, before the descent, and before the traffic pattern. Move the work of the landing into the quiet time before it, so that the work always stays below your capacity."
+    }
+  ],
+  "key_terms": [
+    "single_pilot_resource_management",
+    "five_p_check",
+    "workload_management",
+    "situational_awareness",
+    "automation_management",
+    "checklist",
+    "passenger_briefing"
+  ],
+  "facts_used": [],
+  "parts": [
+    "front_passenger_seat",
+    "mfd_screen",
+    "audio_panel"
+  ],
+  "cockpit": [
+    "mfd",
+    "audio_panel",
+    "afcs_keys"
+  ],
+  "quiz": [
+    {
+      "q_ar": "متى يكون إلغاء الرحلة أو تغييرها أسهل؟",
+      "q_en": "When is it easiest to cancel or change the flight?",
+      "choices_ar": [
+        "عند دخول دائرة المطار",
+        "أثناء التخطيط على الأرض",
+        "قبل النزول مباشرة",
+        "في منتصف الرحلة"
+      ],
+      "choices_en": [
+        "On entering the traffic pattern",
+        "While planning on the ground",
+        "Just before the descent",
+        "In the middle of the flight"
+      ],
+      "answer": 1,
+      "explain_ar": "على الأرض كل البدائل مفتوحة، والمعلومات كلها أمامك. كل محطة بعدها تترك بدائل أقل، لذلك لا تؤجل قراراً تستطيع أن تتخذه الآن.",
+      "explain_en": "On the ground every alternative is open and all the information is in front of you. Every later point leaves fewer alternatives, so do not put off a decision that you can make now."
+    },
+    {
+      "q_ar": "أي مهمة تناسب راكباً بلا خبرة في المقعد الأمامي؟",
+      "q_en": "Which task suits a passenger without experience in the front seat?",
+      "choices_ar": [
+        "أن يضبط خليط الوقود",
+        "أن يمسك المقود وقت النزول",
+        "أن يقرر هل تكملون إلى الوجهة",
+        "أن يخبرك حين يرى طائرة أخرى"
+      ],
+      "choices_en": [
+        "Setting the fuel mixture",
+        "Holding the yoke during the descent",
+        "Deciding whether you go on to the destination",
+        "Telling you when he sees another airplane"
+      ],
+      "answer": 3,
+      "explain_ar": "مراقبة الطائرات الأخرى مهمة بسيطة تفيدك كثيراً. أما أدوات المحرك والمقود والقرار فتبقى للطيار.",
+      "explain_en": "Watching for other airplanes is a simple task that helps you a lot. The engine controls, the yoke and the decision stay with the pilot."
+    },
+    {
+      "q_ar": "في الطيران المستوي الهادئ قال الطيار: «سأرتاح الآن وأستمع إلى نشرة المطار حين أصل». ما المشكلة؟",
+      "q_en": "In quiet cruise the pilot said: \"I will rest now and listen to the airport's broadcast when I arrive.\" What is the problem?",
+      "choices_ar": [
+        "يضيف مهمة إلى أكثر أوقات الرحلة ازدحاماً",
+        "النشرة لا تُسمع قرب المطار",
+        "الراحة ممنوعة في الجو",
+        "لا مشكلة، فهذا توزيع جيد للعمل"
+      ],
+      "choices_en": [
+        "He adds a task to the busiest time of the flight",
+        "The broadcast cannot be heard near the airport",
+        "Rest is forbidden in the air",
+        "There is no problem; this spreads the work well"
+      ],
+      "answer": 0,
+      "explain_ar": "أعلى موجة عمل تكون عند الاقتراب والهبوط، وقدرته أقل بسبب التعب. النشرة من المهام التي تُنقل إلى الوقت الهادئ حين يصير المطار في المدى.",
+      "explain_en": "The highest wave of work comes at the approach and landing, and his capacity is lower because of tiredness. The broadcast is one of the tasks to move into the quiet time once the airport is in range."
+    },
+    {
+      "q_ar": "ما الفرق بين قائمة PAVE وفحص الخمسة؟",
+      "q_en": "What is the difference between the PAVE checklist and the five P check?",
+      "choices_ar": [
+        "الأولى للطائرات الكبيرة فقط",
+        "الثانية لا تهتم بالطيار",
+        "الأولى تُستعمل أساساً قبل الرحلة، والثانية تتكرر في محطات أثناءها",
+        "لا فرق، فهما اسمان لقائمة واحدة"
+      ],
+      "choices_en": [
+        "The first is only for large airplanes",
+        "The second does not deal with the pilot",
+        "The first is used mainly before the flight, and the second repeats at points during it",
+        "There is no difference; they are two names for one list"
+      ],
+      "answer": 2,
+      "explain_ar": "كلاهما يشمل الطيار والطائرة، لكن فحص الخمسة صُمم ليتكرر في محطات القرار، لأن الطقس والوقود وحال الطيار تتغير.",
+      "explain_en": "Both include the pilot and the airplane, but the five P check is made to repeat at the decision points, because the weather, the fuel and the pilot's condition change."
+    },
+    {
+      "q_ar": "أنت تقترب من المطار، وتعمل بسرعة لكنك تنسى الأشياء، وعينك على الراديو فقط. ماذا تفعل أولاً؟",
+      "q_en": "You are approaching the airport, working fast but forgetting things, and your eyes are only on the radio. What do you do first?",
+      "choices_ar": [
+        "تسرع أكثر حتى تلحق",
+        "تكمل الهبوط وتترك القائمة",
+        "تطير الطائرة، وتبطئ، وتبتعد لترتب أولوياتك",
+        "تغلق الراديو حتى نهاية الرحلة"
+      ],
+      "choices_en": [
+        "Work even faster to catch up",
+        "Continue the landing and leave the checklist",
+        "Fly the airplane, slow down, and move away to put your priorities in order",
+        "Turn the radio off until the end of the flight"
+      ],
+      "answer": 2,
+      "explain_ar": "هذه علامات العمل فوق القدرة. تطير أولاً، ثم تعطي نفسك وقتاً بعيداً عن الازدحام. الإسراع يزيد الأخطاء، وترك القائمة أو الراديو يخفي عنك معلومات تحتاجها.",
+      "explain_en": "These are the signs of working above your capacity. Fly first, then give yourself time away from the busy area. Hurrying adds mistakes, and leaving the checklist or the radio hides information that you need."
+    }
+  ],
+  "sources": [
+    {
+      "id": "PHAK",
+      "loc": "Chapter 2, p. 2-4 (SRM); p. 2-13 to 2-15 and Figure 2-9 (the Five Ps and the decision points); p. 2-23 to 2-25 and Figure 2-20 (resources, workload, task load and pilot capability); p. 2-31 (monitoring automation)"
+    },
+    {
+      "id": "RMH",
+      "loc": "Chapter 6, p. 6-3 and 6-4 (using other people and time management)"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area I, Task H, p. 8 (human factors and decision making)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "الطيار الآلي تجهيز يختلف من طائرة 172S إلى أخرى.",
+      "reason": "راجع قائمة تجهيزات طائرتك وملحق دليلها."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

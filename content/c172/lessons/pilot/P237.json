@@ -1,0 +1,326 @@
+{
+ "id": "P237",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 237,
+ "title_ar": "كيف تعمل محطة VOR",
+ "title_en": "How a VOR works",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف الإشارتين اللتين تبثهما محطة VOR، وما الذي يميز كل واحدة منهما.",
+  "أن يشرح كيف يصير فرق الطور بين الإشارتين رقماً هو الشعاع.",
+  "أن يبيّن لماذا لا يعتمد الشعاع على اتجاه المقدمة ولا على المسافة.",
+  "أن يفسر لماذا يزيد المدى مع الارتفاع، وماذا تعني علامة التحذير."
+ ],
+ "objectives_en": [
+  "Describe the two signals that a VOR station sends, and what is special about each.",
+  "Explain how the phase difference between the two signals becomes a number: the radial.",
+  "Show why the radial depends neither on the direction of the nose nor on the distance.",
+  "Explain why the range grows with height, and what the warning flag means."
+ ],
+ "summary_ar": "داخل محطة VOR: إشارة مرجعية واحدة لكل الجهات، وإشارة متغيرة تدور، وتأخر الثانية عن الأولى هو الشعاع. لماذا لا يهم اتجاه المقدمة، ولماذا تلتقط محطات أبعد كلما ارتفعت.",
+ "summary_en": "Inside a VOR station: one reference signal for all directions, one variable signal that turns, and the lag of the second behind the first is the radial. Why the direction of the nose does not matter, and why you receive farther stations as you climb.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الدرس P056 ضبطتَ محطة VOR، وسمعت رمزها، ودوّرت محدد المسار، فأعطاك الجهاز رقماً. لكن كيف عرف؟ الطائرة لا ترى المحطة، والجهاز لا يحمل خريطة، والمحطة لا تعرف أنك موجود. ومع ذلك يقول لك: أنت شرق المحطة.\n\nهنا نفتح المحطة نفسها. من يفهم كيف يولد الرقم يعرف ثلاثة أشياء: ما الذي يقوله الجهاز، وما الذي لا يستطيع أن يقوله، ومتى يسكت.",
+   "text_en": "In lesson P056 you tuned a VOR station, listened to its identifier, turned the course selector, and the receiver gave you a number. But how did it know? The airplane does not see the station, the receiver holds no map, and the station does not know that you exist. Still it tells you: you are east of the station.\n\nHere we open the station itself. Whoever understands how the number is born knows three things: what the receiver says, what it cannot say, and when it falls silent."
+  },
+  {
+   "type": "text",
+   "heading": "إشارتان من مكان واحد",
+   "heading_en": "Two signals from one place",
+   "text": "المحطة تبث إشارتين معاً. الأولى هي الإشارة المرجعية (Reference signal): تخرج واحدة في كل الجهات، ومن يسمعها في الشمال يسمعها بالتوقيت نفسه في الجنوب. والثانية هي الإشارة المتغيرة (Variable signal): تدور حول المحطة كهربائياً، فتصل إلى كل جهة في لحظة مختلفة.\n\nوالاثنتان مضبوطتان على الشمال المغناطيسي: هناك فقط تتطابقان تماماً.\n\nتخيل منارة على الساحل، ضوؤها يدور بسرعة ثابتة. وكلما مرّ الضوء بالشمال أضاء مصباح ثانٍ يراه الجميع في اللحظة نفسها. بحّار يعدّ الوقت من ومضة المصباح إلى أن يمر الضوء الدوّار على وجهه يعرف في أي جهة من المنارة هو، بلا بوصلة وبلا خريطة.",
+   "text_en": "The station sends two signals together. The first is the reference signal: it goes out the same in every direction, and whoever receives it in the north receives it with the same timing in the south. The second is the variable signal: it turns around the station electronically, so it reaches each direction at a different moment.\n\nBoth are set to magnetic north: only there do they match exactly.\n\nImagine a lighthouse on the coast whose beam turns at a steady speed. Each time the beam passes north, a second lamp flashes, and everyone sees it at the same moment. A sailor who counts the time from the flash until the turning beam crosses his face knows on which side of the lighthouse he is, with no compass and no map."
+  },
+  {
+   "type": "text",
+   "heading": "التأخر هو الشعاع",
+   "heading_en": "The lag is the radial",
+   "text": "الإشارتان موجتان تعلوان وتهبطان بالإيقاع نفسه. والفرق في التوقيت بينهما اسمه فرق الطور (Phase difference)، وقد رأيته في الدرس E137 بين ملفات المولد.\n\nطائرة شمال المحطة تستقبل القمتين معاً. وطائرة في الشرق تستقبل قمة الإشارة المتغيرة بعد ربع دورة. وفي الجنوب بعد نصف دورة، وفي الغرب بعد ثلاثة أرباع الدورة. ثم تكتمل الدورة في الشمال وتتطابق القمتان من جديد.\n\nجهاز الاستقبال يقيس هذا التأخر ويكتبه رقماً: ربع دورة هو 090، ونصفها 180، وثلاثة أرباعها 270. هذا الرقم هو الشعاع (Radial) الذي تقف عليه. ولأن البداية عند الشمال المغناطيسي فالأشعة كلها مغناطيسية. ولهذا تجد حول المحطة على الخريطة دائرة أرقام صفرها عند الشمال المغناطيسي، لا الحقيقي (P170).",
+   "text_en": "The two signals are waves that rise and fall to the same beat. The difference in timing between them is called the phase difference; you saw it in lesson E137 between the coils of the alternator.\n\nAn airplane north of the station receives the two peaks together. An airplane in the east receives the peak of the variable signal a quarter of a turn later. In the south it comes half a turn later, and in the west three quarters of a turn later. Then the turn is complete at north, and the two peaks match again.\n\nThe receiver measures this lag and writes it as a number: a quarter of a turn is 090, half a turn is 180, three quarters is 270. This number is the radial you are on. Because the start is at magnetic north, all radials are magnetic. That is why the circle of numbers printed round the station on the chart has its zero at magnetic north, not at true north (P170)."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "vor_two_signals",
+   "caption": "ضوء يدور ومصباح يومض: تأخر القمة الثانية عن الأولى هو الشعاع",
+   "caption_en": "A turning beam and a flashing lamp: the lag of the second peak behind the first is the radial",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.075,
+     "text": "المحطة تبث إشارة مرجعية: حلقة تخرج إلى كل الجهات معاً. قمتها على الشريط عند N دائماً.",
+     "text_en": "The station sends a reference signal: a ring that goes out to all sides together. Its peak on the strip is always at N."
+    },
+    {
+     "at": 0.09,
+     "show": 0.235,
+     "text": "والإشارة المتغيرة تدور. الطائرة في الشمال تستقبل القمتين معاً، فالشعاع 360.",
+     "text_en": "And the variable signal turns. The airplane in the north receives the two peaks together, so the radial is 360."
+    },
+    {
+     "at": 0.28,
+     "show": 0.47,
+     "text": "الطائرة صارت في الشرق: قمة الإشارة المتغيرة تصل بعد ربع دورة. الشعاع 090.",
+     "text_en": "The airplane is now in the east: the peak of the variable signal comes a quarter of a turn later. The radial is 090."
+    },
+    {
+     "at": 0.5,
+     "show": 0.735,
+     "text": "في الجنوب نصف دورة، وفي الغرب ثلاثة أرباعها. كلما زاد التأخر كبر الرقم.",
+     "text_en": "In the south half a turn, in the west three quarters. The larger the lag, the larger the number."
+    },
+    {
+     "at": 0.75,
+     "show": 0.84,
+     "text": "التأخر الآن بين الغرب والشمال: الطائرة على الشعاع 315، وهو خط يخرج من المحطة.",
+     "text_en": "The lag is now between west and north: the airplane is on the 315 radial, a line that leaves the station."
+    },
+    {
+     "at": 0.86,
+     "show": 0.92,
+     "text": "تدور المقدمة دورة كاملة في المكان نفسه، والرقم لا يتحرك. الشعاع يخص مكانك، لا مقدمتك.",
+     "text_en": "The nose turns a full circle over the same place, and the number does not move. The radial belongs to your place, not to your nose."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يعرف الجهاز، وماذا لا يعرف؟",
+   "heading_en": "What does the receiver know, and what does it not know?",
+   "text": "انظر ما الذي دخل في الحساب: توقيت إشارتين وصلتا إلى مكان الطائرة. لم يدخل فيه اتجاه المقدمة. لو درت حول نفسك فوق البلدة نفسها يبقى الشعاع كما هو، لأن مكانك لم يتغير. طائرة على الشعاع 315 قد تتجه مقدمتها إلى أي جهة.\n\nولم تدخل فيه المسافة. القريب والبعيد على الخط نفسه يستقبلان التأخر نفسه، فالشعاع خط طويل وليس نقطة. لتعرف أين أنت عليه تحتاج إلى محطة ثانية (P240) أو إلى جهاز قياس المسافة (P241).\n\nقارن هذا مع GPS في الدرس P178: هناك يقيس الجهاز زمن السفر فيخرج بمسافة. وهنا يقيس فرق توقيت بين إشارتين من مكان واحد فيخرج باتجاه.",
+   "text_en": "Look at what went into the calculation: the timing of two signals that reached the place where the airplane is. The direction of the nose did not go in. If you circle over the same town the radial stays as it is, because your place has not changed. An airplane on the 315 radial may have its nose pointing anywhere.\n\nDistance did not go in either. Someone near and someone far on the same line receive the same lag, so a radial is a long line, not a point. To know where you are on it you need a second station (P240) or distance measuring equipment (P241).\n\nCompare this with GPS in lesson P178: there the receiver measures travel time and gets a distance. Here it measures the difference in timing between two signals from one place and gets a direction."
+  },
+  {
+   "type": "text",
+   "heading": "متى يسكت؟ خط النظر",
+   "heading_en": "When does it fall silent? Line of sight",
+   "text": "موجات VOR عالية التردد جداً، وهي تسير في خط النظر (Line of sight): خط مستقيم من المحطة إليك. لا تنحني مع الأرض، ولا تمر من خلال الجبل. فإن كنت منخفضاً وبعيداً صارت المحطة تحت أفقك، وإن وقف بينكما جبل انقطعت الإشارة وأنت قريب.\n\nلذلك يزيد المدى مع الارتفاع. مثال من كتاب FAA: على ارتفاع {{fact:vor.rx_height}} فوق الأرض تُستقبل المحطة عادة من {{fact:vor.rx_range}} تقريباً، ومن أعلى يصير المدى أبعد. وقوة المحطة نفسها تضع حداً آخر.\n\nوحين تضعف الإشارة لا يستطيع الجهاز أن يقيس التأخر، فيُظهر علامة تحذير. معناها واحد: لا يوجد رقم الآن. إبرة ساكنة في الوسط مع علامة تحذير ليست على المسار، بل متوقفة.",
+   "text_en": "VOR waves have a very high frequency, and they travel along the line of sight: a straight line from the station to you. They do not bend with the earth, and they do not pass through a mountain. If you are low and far away, the station is below your horizon; and if a mountain stands between you, the signal is cut even when you are close.\n\nThat is why the range grows with height. An example from the FAA handbook: at {{fact:vor.rx_height}} above the ground a station is usually received from about {{fact:vor.rx_range}}, and from higher up the range is longer. The power of the station itself sets another limit.\n\nWhen the signal is weak, the receiver cannot measure the lag, so it shows a warning flag. It has one meaning: there is no number now. A needle resting in the center with a warning flag is not on course; it has stopped."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائي الملاحة على جانبي الذيل العمودي، قضيب إلى كل جهة، وتحته الزعنفة التي تحمله",
+   "label_en": "Show on the airplane: the navigation antenna on both sides of the fin, one rod to each side, and the fin that carries it",
+   "parts": [
+    "nav_antenna",
+    "vertical_stabilizer"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "في طائرة 172S",
+   "heading_en": "On the 172S",
+   "text": "الهوائي قضيبان على جانبي المثبت العمودي، يظهران من الأعلى كحرف V. في طراز اللوحة الرقمية يغذي هذا الهوائي الواحد جهازَي الملاحة كليهما. فإذا سكت الجهازان معاً، والمحطة تعمل وأنت في مداها، فابدأ بالشك في الهوائي وسلكه، لأنه الجزء المشترك بينهما.\n\nأما الرقم والإبرة فيظهران في مكانين مختلفين حسب الطراز. في اللوحة الرقمية ترى الإبرة داخل مؤشر الوضع الأفقي (HSI) على شاشة الطيران الرئيسية، وتختار مصدرها بالمفتاح الوظيفي CDI. وفي طراز العدادات الدائرية لها مؤشر مستقل بجانب بقية العدادات، وكان مؤشر HSI إضافة اختيارية.",
+   "text_en": "The antenna is two rods on both sides of the vertical stabilizer, which look like a letter V from above. In the glass-panel version this single antenna feeds both navigation receivers. So if both receivers fall silent while the station is working and you are within its range, begin by suspecting the antenna and its cable, because it is the part they share.\n\nThe number and the needle appear in different places depending on the version. On the glass panel you see the needle inside the horizontal situation indicator (HSI) on the primary flight display, and you choose its source with the CDI softkey. In the version with round gauges it has an indicator of its own beside the other gauges, and an HSI was an optional addition."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر HSI الذي يحمل الإبرة، والمفاتيح الوظيفية التي تختار المصدر، ومقبض ضبط التردد",
+   "label_en": "Show in the cockpit: the HSI that carries the needle, the softkeys that choose the source, and the knob that sets the frequency",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "pfd_softkeys",
+    "nav_knob"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الإبرة تقيس ما يصلها",
+   "title_en": "The needle measures what reaches it",
+   "text": "المحطة نفسها دقيقة، أما جهاز الاستقبال فيتقادم وقد ينحرف. إن كان في طائرتك جهازا ملاحة فاضبطهما على المحطة نفسها وقارن الرقمين: الفرق الكبير يعني أن أحدهما مخطئ. ولا تصدق أي رقم قبل أن تسمع رمز المحطة (P056).",
+   "text_en": "The station itself is accurate, but the receiver ages and may drift. If your airplane has two navigation receivers, set both to the same station and compare the two numbers: a large difference means that one of them is wrong. And do not believe any number before you hear the station's identifier (P056)."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرتان فوق المكان نفسه تماماً: الأولى تتجه شمالاً والثانية تتجه غرباً. أي منهما على شعاع أكبر؟",
+   "q_en": "Two airplanes are over exactly the same place: the first is heading north and the second west. Which one is on the larger radial?",
+   "a_ar": "لا فرق: الاثنتان على الشعاع نفسه. الجهاز يقيس تأخر الإشارة المتغيرة في ذلك المكان، والمكان واحد. اتجاه المقدمة لا يدخل في القياس.",
+   "a_en": "Neither: both are on the same radial. The receiver measures the lag of the variable signal at that place, and the place is the same. The direction of the nose does not enter the measurement."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تظن أن المحطة ترسل لكل جهة رقمها. هي ترسل إشارتين فقط، والرقم يولد في جهازك. وأن تظن أن الشعاع هو اتجاه مقدمتك. وأن تقرأ الشعاع كأنه حقيقي لا مغناطيسي، فتقيسه على الخريطة من خطوط الطول بدل دائرة المحطة. وأن تصدق إبرة ساكنة وعلامة التحذير ظاهرة. وأن تشك في المحطة لأنها اختفت، والسبب أنك منخفض أو خلف جبل.",
+   "text_en": "Thinking that the station sends each direction its own number. It sends only two signals, and the number is born in your receiver. Thinking that the radial is the direction of your nose. Reading the radial as if it were true and not magnetic, and so measuring it on the chart from the meridians instead of the station's circle. Believing a resting needle while the warning flag is showing. And suspecting the station because it disappeared, when the cause is that you are low or behind a mountain."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "إشارة ثابتة لكل الجهات، وإشارة تدور، والاثنتان تتطابقان عند الشمال المغناطيسي. تأخر الثانية عن الأولى هو الشعاع. الرقم يخص مكانك لا مقدمتك، ويعطيك خطاً لا نقطة. والموجة تسير في خط النظر: كلما ارتفعت التقطت محطات أبعد. ومع علامة التحذير لا يوجد رقم.",
+   "text_en": "One signal that is the same in all directions, one that turns, and both match at magnetic north. The lag of the second behind the first is the radial. The number belongs to your place, not to your nose, and it gives you a line, not a point. The wave travels along the line of sight: the higher you are, the farther the stations you receive. And with the warning flag there is no number."
+  }
+ ],
+ "key_terms": [
+  "vor",
+  "reference_signal",
+  "variable_signal",
+  "phase_difference",
+  "radial",
+  "line_of_sight",
+  "hsi"
+ ],
+ "facts_used": [
+  "vor.rx_height",
+  "vor.rx_range"
+ ],
+ "parts": [
+  "nav_antenna",
+  "vertical_stabilizer"
+ ],
+ "cockpit": [
+  "hsi",
+  "pfd_softkeys",
+  "nav_knob"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يقيس جهاز VOR في الطائرة ليعرف الشعاع؟",
+   "q_en": "What does the VOR receiver in the airplane measure to find the radial?",
+   "choices_ar": [
+    "قوة الإشارة كلما اقترب من المحطة",
+    "تأخر الإشارة المتغيرة عن الإشارة المرجعية",
+    "زمن سفر الإشارة من المحطة إلى الطائرة",
+    "اتجاه مقدمة الطائرة بالنسبة إلى المحطة"
+   ],
+   "choices_en": [
+    "How strong the signal is as it nears the station",
+    "The lag of the variable signal behind the reference signal",
+    "The travel time of the signal from the station to the airplane",
+    "The direction of the nose relative to the station"
+   ],
+   "answer": 1,
+   "explain_ar": "الإشارتان تتطابقان عند الشمال المغناطيسي، وكلما درت حول المحطة من الشمال نحو الشرق ثم الجنوب زاد تأخر الإشارة المتغيرة. هذا التأخر هو الشعاع.",
+   "explain_en": "The two signals match at magnetic north, and the farther round the station you are from north through east and south, the more the variable signal lags. That lag is the radial."
+  },
+  {
+   "q_ar": "تصل قمة الإشارة المتغيرة بعد قمة الإشارة المرجعية بنصف دورة. أين الطائرة؟",
+   "q_en": "The peak of the variable signal arrives half a turn after the peak of the reference signal. Where is the airplane?",
+   "choices_ar": [
+    "شمال المحطة",
+    "شرق المحطة",
+    "غرب المحطة",
+    "جنوب المحطة"
+   ],
+   "choices_en": [
+    "North of the station",
+    "East of the station",
+    "West of the station",
+    "South of the station"
+   ],
+   "answer": 3,
+   "explain_ar": "نصف الدورة من الشمال يصل إلى الجنوب، أي الشعاع 180.",
+   "explain_en": "Half a turn from north reaches the south, that is, the 180 radial."
+  },
+  {
+   "q_ar": "أنت على الشعاع 090، ثم درت بالطائرة إلى جهة أخرى وأنت فوق المكان نفسه تقريباً. ماذا يحدث للشعاع؟",
+   "q_en": "You are on the 090 radial, then you turn the airplane to another direction over almost the same place. What happens to the radial?",
+   "choices_ar": [
+    "يبقى كما هو",
+    "ينقلب إلى 270",
+    "يتبع اتجاه المقدمة الجديد",
+    "يصير صفراً حتى تستقر"
+   ],
+   "choices_en": [
+    "It stays as it is",
+    "It flips to 270",
+    "It follows the new direction of the nose",
+    "It becomes zero until you settle"
+   ],
+   "answer": 0,
+   "explain_ar": "الشعاع يخص مكان الطائرة. اتجاه المقدمة لا يدخل في القياس.",
+   "explain_en": "The radial belongs to the place of the airplane. The direction of the nose does not enter the measurement."
+  },
+  {
+   "q_ar": "ظهرت علامة التحذير على مؤشر VOR وأنت منخفض قرب جبال، والإبرة ساكنة في الوسط. ما الأقرب إلى الصواب؟",
+   "q_en": "The warning flag appears on the VOR indicator while you are low near mountains, and the needle rests in the center. What is most likely right?",
+   "choices_ar": [
+    "أنت على المسار تماماً، فتابع",
+    "المحطة ترسل شعاعاً خاطئاً",
+    "الإشارة لا تكفي للقياس، فلا تعتمد على الإبرة",
+    "الهوائي يحتاج إلى أن تنعطف نحو المحطة"
+   ],
+   "choices_en": [
+    "You are exactly on course, so continue",
+    "The station is sending a wrong radial",
+    "The signal is not enough to measure, so do not rely on the needle",
+    "The antenna needs you to turn toward the station"
+   ],
+   "answer": 2,
+   "explain_ar": "الموجة تسير في خط النظر، والجبل يقطعها. مع علامة التحذير لا توجد قراءة، مهما كان مكان الإبرة.",
+   "explain_en": "The wave travels along the line of sight, and the mountain cuts it. With the warning flag there is no reading, wherever the needle is."
+  },
+  {
+   "q_ar": "لماذا لا يكفي شعاع واحد لتعرف موقعك؟",
+   "q_en": "Why is one radial not enough to know your position?",
+   "choices_ar": [
+    "لأن الأشعة تتغير مع الوقت",
+    "لأن كل الطائرات على الخط نفسه تستقبل التأخر نفسه، قريبة كانت أو بعيدة",
+    "لأن الشعاع يحتاج إلى اتجاه المقدمة",
+    "لأن المحطة ترسل رقماً واحداً لكل الجهات"
+   ],
+   "choices_en": [
+    "Because radials change with time",
+    "Because every airplane on the same line receives the same lag, near or far",
+    "Because the radial needs the direction of the nose",
+    "Because the station sends one number to all directions"
+   ],
+   "answer": 1,
+   "explain_ar": "الشعاع خط يخرج من المحطة. المسافة لا تدخل في القياس، فتحتاج إلى خط ثانٍ أو إلى مسافة.",
+   "explain_en": "The radial is a line that leaves the station. Distance does not enter the measurement, so you need a second line or a distance."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, pp. 16-22 to 16-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-41 to 11-43 (Figures 11-96 to 11-98)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, pp. 9-10 to 9-11 and 9-14"
+  },
+  {
+   "id": "AIM",
+   "loc": "1-1-3 and 1-1-4, pp. 1-1-1 to 1-1-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-62 to 7-63, 7-65 and 7-67"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-10 to 7-11; Supplement 13, p. S13-3"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مدى الاستقبال التقريبي {{fact:vor.rx_range}} على ارتفاع {{fact:vor.rx_height}}.",
+   "reason": "مثال مطبوع في PHAK ص 16-22. الكتاب يكتب miles فقط، والحساب الهندسي لخط النظر يوافقه بالميل البري. ينتظر تدقيقاً مستقلاً."
+  },
+  {
+   "claim_ar": "المدى يزيد مع الارتفاع، من دون القول إنه يزيد بنسبة ثابتة.",
+   "reason": "PHAK ص 16-22 وAIM 1-1-3 يصفانه بأنه يتناسب مع الارتفاع، بينما هندسة خط النظر على سطح كرة تجعله يزيد أبطأ من ذلك. الدرس لا يذكر نسبة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

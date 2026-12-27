@@ -1,0 +1,333 @@
+{
+  "id": "P207",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 207,
+  "title_ar": "الطاقة: مبادلة الارتفاع بالسرعة",
+  "title_en": "Energy: trading height for speed",
+  "acs": [
+    "VII.A",
+    "IX.B"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يشرح أن سحب المقود لا يصنع طاقة، بل يحوّل السرعة إلى ارتفاع.",
+    "أن يستعمل فكرة ارتفاع الطاقة: كم ارتفاعاً تساوي السرعة التي معه.",
+    "أن يشرح لماذا يكلف القدم الواحد عقداً أكثر عندما تكون الطائرة بطيئة.",
+    "أن يقرر متى يبادل بالمقود ومتى يحتاج إلى الخانق."
+  ],
+  "objectives_en": [
+    "Explain that pulling the control wheel makes no energy; it turns speed into altitude.",
+    "Use the idea of energy height: how much altitude the speed in hand is worth.",
+    "Explain why one foot of climb costs more knots when the airplane is slow.",
+    "Decide when to trade with the control wheel and when the throttle is needed."
+  ],
+  "summary_ar": "نظرة قريبة على المبادلة بين الارتفاع والسرعة في سيسنا 172S: سقف الطاقة الذي لا يرفعه المقود، ولماذا يكلفك الصعود عقداً أكثر حين تكون بطيئاً، وماذا تفعل حين لا يبقى شيء تبادله.",
+  "summary_en": "A close look at trading altitude and airspeed in the Cessna 172S: the energy ceiling that the control wheel cannot raise, why a climb costs more knots when you are slow, and what to do when nothing is left to trade.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "تسحب المقود فتصعد الطائرة. يبدو أن المقود هو الذي يصنع الارتفاع. هذا الظن خطر، لأنه يبدو صحيحاً مدة قصيرة ثم يخونك: تسحب فلا تصعد، بل تبطئ وتنزل.\n\nفي الدرس P085 عرفت أن الخانق يزيد مجموع الطاقة وينقصه، وأن المقود يوزعه بين الارتفاع والسرعة. هنا ننظر إلى التوزيع نفسه: كم قدماً تكسب حين تبادل، وكم عقدة تخسر، ومتى ينتهي ما معك. يساعدك هذا حين يتوقف المحرك، وحين تصعد نحو أرض مرتفعة، وحين تقترب من المدرج منخفضاً.",
+      "text_en": "You pull the control wheel and the airplane climbs. It looks as if the wheel made the altitude. That belief is dangerous, because it seems true for a short time and then lets you down: you pull, and instead of climbing the airplane slows and sinks.\n\nIn lesson P085 you learned that the throttle raises and lowers the total energy, and that the control wheel shares it between altitude and airspeed. Here we look at the sharing itself: how many feet you gain when you trade, how many knots you lose, and when you run out. It helps you when the engine stops, when you climb toward rising ground, and when you approach a runway too low."
+    },
+    {
+      "type": "text",
+      "heading": "سقف لا يرفعه المقود",
+      "heading_en": "A ceiling the wheel cannot raise",
+      "text": "للطائرة طاقتان: الطاقة الكامنة (Potential energy) في ارتفاعها، والطاقة الحركية (Kinetic energy) في سرعتها. تخيل أنك حولت كل سرعتك إلى ارتفاع. الارتفاع الذي تبلغه عندها يسمى ارتفاع الطاقة (Energy height). هو سقف فوق رأسك، والمسافة بينك وبينه هي سرعتك مكتوبة بالأقدام. لن تصل إليه فعلاً، لأن الطائرة تنهار قبله.\n\nحين تسحب المقود تقترب من السقف، فتضيق المسافة وتنقص السرعة. وحين تدفعه تبتعد عنه فتزيد السرعة. لكن السقف نفسه لا يتحرك بالمقود. ترفعه قوة الدفع (Thrust) إذا زادت على المقاومة (Drag)، وتنزله المقاومة إذا زادت على الدفع. لذلك تصح المبادلة بلا حساب للخانق مدة قصيرة فقط.",
+      "text_en": "The airplane has two energies: potential energy in its altitude and kinetic energy in its speed. Imagine that you turned all your speed into altitude. The altitude you would reach is called the energy height. It is a ceiling above your head, and the gap between you and it is your speed, written in feet. You never really reach it, because the airplane stalls before that.\n\nWhen you pull the wheel you move closer to the ceiling, so the gap narrows and the speed falls. When you push it you move away from the ceiling and the speed rises. But the wheel does not move the ceiling itself. Thrust raises it when it is greater than drag, and drag lowers it when it is greater than thrust. That is why you can trade without thinking of the throttle only for a short time."
+    },
+    {
+      "type": "text",
+      "heading": "السرعة تساوي أقل مما تظن",
+      "heading_en": "Speed is worth less than you think",
+      "text": "مثال كتاب التدريب: طائرة على ارتفاع {{fact:afh.es_ex_alt_slow}} بسرعة {{fact:afh.es_ex_speed_slow}}، وأخرى على {{fact:afh.es_ex_alt_fast}} بسرعة {{fact:afh.es_ex_speed_fast}}. لهما السقف نفسه تقريباً: {{fact:afh.es_ex_height}}. أي إن كل سرعة الطائرة الأولى لا تساوي إلا بضع مئات من الأقدام.\n\nوالطاقة الحركية تتبع مربع السرعة. نصف السرعة ليس نصف الطاقة، بل ربعها. فإذا كنت في السيسنا 172S على سرعة التطواف {{fact:perf.cruise_ktas}} وسحبت حتى اقتربت من {{fact:speed.best_glide}}، فقد أنفقت أكثر من نصف طاقة سرعتك. وما بقي لك فوق سرعة الانهيار {{fact:speed.vs_kias_flaps0}} قليل.",
+      "text_en": "The training handbook's example: one airplane at {{fact:afh.es_ex_alt_slow}} with a speed of {{fact:afh.es_ex_speed_slow}}, and another at {{fact:afh.es_ex_alt_fast}} with {{fact:afh.es_ex_speed_fast}}. They have nearly the same ceiling: {{fact:afh.es_ex_height}}. So all the speed of the first airplane is worth only a few hundred feet.\n\nKinetic energy goes with the square of the speed. Half the speed is not half the energy but a quarter of it. If you are cruising in the Cessna 172S at {{fact:perf.cruise_ktas}} and pull until you are close to {{fact:speed.best_glide}}, you have spent more than half of the energy of your speed. Little is left above the stall speed of {{fact:speed.vs_kias_flaps0}}."
+    },
+    {
+      "type": "text",
+      "heading": "القدم نفسه أغلى حين تبطئ",
+      "heading_en": "The same foot costs more when you are slow",
+      "text": "من المربع تخرج نتيجة ثانية. إذا صعدت القدر نفسه من الارتفاع مرتين، مرة وأنت سريع ومرة بنصف تلك السرعة، خسرت في المرة الثانية نحو ضعف العقد. لذلك تصعد في التطواف قليلاً فتخسر عقداً قليلة، أما قرب سرعة الاقتراب فالصعود القليل نفسه يأخذ من سرعتك كثيراً.\n\nوحين تصير بطيئاً جداً تزيد المقاومة أيضاً مع كبر زاوية الهجوم (راجع الدرس P124). فإذا زادت على الدفع نزل السقف في الوقت الذي تقترب فيه منه. هذه هي اللحظة التي تسحب فيها فلا تصعد.",
+      "text_en": "A second result comes out of the square. If you climb the same amount of height twice, once when you are fast and once at half that speed, the second climb costs you about twice the knots. So a small climb in cruise costs only a few knots, but near approach speed the same small climb takes a lot of your airspeed.\n\nWhen you become very slow the drag also rises as the angle of attack grows (see lesson P124). If it becomes greater than the thrust, the ceiling comes down just as you come close to it. That is the moment when you pull and do not climb."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "energy_ceiling",
+      "caption": "تحت سقف الطاقة",
+      "caption_en": "Under the energy ceiling",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.08,
+          "text": "من الأرض إلى الطائرة ارتفاعك، ومن الطائرة إلى السقف سرعتك. معاً هما طاقتك كلها.",
+          "text_en": "From the ground to the airplane is your altitude, and from the airplane to the ceiling is your speed. Together they are all your energy."
+        },
+        {
+          "at": 0.11,
+          "show": 0.215,
+          "text": "تسحب المقود: ترتفع الطائرة وتضيق الفجوة، والسقف في مكانه.",
+          "text_en": "You pull the wheel: the airplane rises and the gap narrows, while the ceiling stays where it is."
+        },
+        {
+          "at": 0.24,
+          "show": 0.32,
+          "text": "بقي ربع الفجوة، فبقي نصف السرعة، واقترب الخط الأحمر: تحته الطائرة تطير، وعنده تنهار.",
+          "text_en": "A quarter of the gap is left, so half the speed is left, and the red line is near: below it the airplane flies, at it the airplane stalls."
+        },
+        {
+          "at": 0.36,
+          "show": 0.49,
+          "text": "تدفع المقود إلى الأمام: تخسر ارتفاعاً، فتتسع الفجوة وتعود السرعة. والسقف لم يتحرك.",
+          "text_en": "You push the wheel forward: you lose altitude, so the gap opens and the speed comes back. The ceiling has not moved."
+        },
+        {
+          "at": 0.53,
+          "show": 0.655,
+          "text": "تغلق الخانق وتبقى على ارتفاعك: المقاومة تنزل السقف، فتضيق الفجوة وتنقص السرعة.",
+          "text_en": "You close the throttle and hold your altitude: drag lowers the ceiling, so the gap narrows and the speed falls."
+        },
+        {
+          "at": 0.69,
+          "show": 0.795,
+          "text": "تواصل السحب لتبقى على الارتفاع نفسه: يصل الخط الأحمر إليك، ولا شيء يبقى للمبادلة.",
+          "text_en": "You keep pulling to stay at the same altitude: the red line reaches you, and nothing is left to trade."
+        },
+        {
+          "at": 0.83,
+          "text": "تخفض الأنف أولاً فتعود الفجوة، ثم ترفع القدرة السقف. الخانق وحده يفعل ذلك.",
+          "text_en": "You lower the nose first, so the gap opens, and then the power raises the ceiling. Only the throttle does that."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "أي أداة أستعمل؟",
+      "title_en": "Which control do I use?",
+      "items": [
+        "عالٍ وبطيء، أو منخفض وسريع: المجموع قريب من الصحيح، فبادل بالمقود، بهدوء، ثم اضبط الخانق والموازنة عند السرعة الجديدة.",
+        "منخفض وبطيء: لا شيء تبادله. زد القدرة، ولا تسحب.",
+        "بطيء جداً حتى إن القدرة الكاملة لا تكفي، ومعك ارتفاع: أخفض الأنف أولاً. تخسر قليلاً من الارتفاع، فتزيد السرعة وتنقص المقاومة، وعندها فقط ترفع القدرة السقف.",
+        "توقف المحرك وأنت أسرع من سرعة أفضل انزلاق: السرعة الزائدة رصيد. حافظ على الارتفاع حتى تنزل السرعة إليها، ثم أخفض الأنف لتبقى عليها (راجع الدرس P095)."
+      ],
+      "items_en": [
+        "High and slow, or low and fast: the total is about right, so trade with the wheel, gently, then set the throttle and the trim for the new speed.",
+        "Low and slow: there is nothing to trade. Add power, and do not pull.",
+        "So slow that even full power is not enough, with altitude in hand: lower the nose first. You lose a little altitude, the speed rises and the drag falls, and only then does the power raise the ceiling.",
+        "The engine stops while you are faster than best glide speed: the extra speed is savings. Hold the altitude until the speed comes down to it, then lower the nose to stay on it (see lesson P095)."
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: دفة الارتفاع التي تبادل، والمروحة التي تضيف",
+      "label_en": "Show on the airplane: the elevator, which trades, and the propeller, which adds",
+      "parts": [
+        "elevator",
+        "propeller",
+        "throttle_control"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: شريط السرعة وشريط الارتفاع معاً، والخانق",
+      "label_en": "Show in the cockpit: the airspeed tape and the altitude tape together, and the throttle",
+      "panel": "nxi",
+      "hotspots": [
+        "airspeed_tape",
+        "altitude_tape",
+        "throttle"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "المبادلة قرب الأرض",
+      "title_en": "Trading close to the ground",
+      "text": "كل هذه المبادلات تفترض أن تحتك ارتفاعاً. قرب الأرض لا تستطيع أن تخفض الأنف لتشتري سرعة. لذلك لا تنفق سرعتك وأنت منخفض، ولا تسحب لتتجاوز عائقاً إذا لم تكن الطائرة تصعد بالقدرة. وإذا كانت السرعة عالية فاسحب بلطف، فالسحب المفاجئ يرفع معامل الحمل (راجع الدرس P015). جرّب المبادلة مع مدربك على ارتفاع كافٍ.",
+      "text_en": "All these trades assume that there is altitude under you. Close to the ground you cannot lower the nose to buy speed. So do not spend your speed when you are low, and do not pull to clear an obstacle if the airplane is not climbing on its power. When the speed is high, pull gently, because an abrupt pull raises the load factor (see lesson P015). Try the trade with your instructor, with enough altitude."
+    },
+    {
+      "type": "check",
+      "q_ar": "تطير مستوياً، وأغلقت الخانق، وأبقيت الارتفاع ثابتاً بسحب المقود. من أين تأتي الطاقة التي تأخذها المقاومة؟",
+      "q_en": "You are flying level, you close the throttle, and you keep the altitude constant by pulling the wheel. Where does the energy that drag takes come from?",
+      "a_ar": "من السرعة وحدها. السقف ينزل نحوي وأنا على ارتفاعي، فتضيق المسافة حتى أصل إلى سرعة الانهيار. لأحفظ السرعة أخفض الأنف وأقبل أن أنزل، أو أزيد القدرة.",
+      "a_en": "From the speed alone. The ceiling comes down toward me while I stay at my altitude, so the gap narrows until I reach the stall speed. To keep the speed I lower the nose and accept a descent, or I add power."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "السحب لإصلاح ارتفاع ناقص والسرعة ناقصة أيضاً. الظن أن سرعة التطواف في السيسنا رصيد كبير، وهي كلها لا تساوي إلا بضع مئات من الأقدام. نسيان الخانق بعد المبادلة، فلا تبقى الطائرة على الحالة الجديدة. النظر إلى شريط الارتفاع وحده: اقرأ الشريطين معاً دائماً.\n\nالخلاصة: المقود ينقلك تحت السقف صعوداً ونزولاً، والدفع والمقاومة يحركان السقف نفسه. وطاقة السرعة تتبع مربعها، فالصعود يكلفك عقداً أكثر كلما أبطأت. قبل أن تسحب اسأل: كم بقي بيني وبين السقف؟",
+      "text_en": "Pulling to repair a lack of altitude when speed is lacking too. Believing that the Cessna's cruise speed is a large reserve, when all of it is worth only a few hundred feet. Forgetting the throttle after the trade, so that the airplane does not stay in the new state. Looking at the altitude tape alone: always read the two tapes together.\n\nIn summary: the wheel moves you up and down under the ceiling, while thrust and drag move the ceiling itself. The energy of speed goes with its square, so a climb costs you more knots the slower you are. Before you pull, ask: how much is left between me and the ceiling?"
+    }
+  ],
+  "key_terms": [
+    "energy_management",
+    "kinetic_energy",
+    "potential_energy",
+    "energy_height",
+    "thrust",
+    "drag",
+    "best_glide_speed",
+    "angle_of_attack",
+    "stall",
+    "throttle",
+    "elevator"
+  ],
+  "facts_used": [
+    "afh.es_ex_alt_slow",
+    "afh.es_ex_speed_slow",
+    "afh.es_ex_alt_fast",
+    "afh.es_ex_speed_fast",
+    "afh.es_ex_height",
+    "perf.cruise_ktas",
+    "speed.best_glide",
+    "speed.vs_kias_flaps0"
+  ],
+  "parts": [
+    "elevator",
+    "propeller",
+    "throttle_control",
+    "control_wheel"
+  ],
+  "cockpit": [
+    "airspeed_tape",
+    "altitude_tape",
+    "throttle"
+  ],
+  "quiz": [
+    {
+      "q_ar": "ماذا يفعل سحب المقود بسقف الطاقة؟",
+      "q_en": "What does pulling the control wheel do to the energy ceiling?",
+      "choices_ar": [
+        "يرفعه",
+        "لا يحركه، بل يقربك منه فتنقص السرعة",
+        "يلغيه",
+        "ينزله إلى مستوى الأرض"
+      ],
+      "choices_en": [
+        "It raises it",
+        "It does not move it; it brings you closer to it, so the speed falls",
+        "It removes it",
+        "It lowers it to ground level"
+      ],
+      "answer": 1,
+      "explain_ar": "المقود يوزع الطاقة ولا يصنعها. السقف يتحرك بالفرق بين الدفع والمقاومة.",
+      "explain_en": "The wheel shares out energy and does not make it. The ceiling moves with the difference between thrust and drag."
+    },
+    {
+      "q_ar": "نقصت سرعتك إلى النصف. كم بقي من الطاقة الحركية؟",
+      "q_en": "Your speed has fallen to half. How much of the kinetic energy is left?",
+      "choices_ar": [
+        "النصف",
+        "ثلاثة أرباع",
+        "الربع",
+        "كلها، لأن الوزن لم يتغير"
+      ],
+      "choices_en": [
+        "Half",
+        "Three quarters",
+        "A quarter",
+        "All of it, because the weight has not changed"
+      ],
+      "answer": 2,
+      "explain_ar": "الطاقة الحركية تتبع مربع السرعة: نصف في نصف يساوي ربعاً.",
+      "explain_en": "Kinetic energy goes with the square of the speed: a half times a half is a quarter."
+    },
+    {
+      "q_ar": "أنت منخفض وبطيء. لماذا لا ينفع السحب؟",
+      "q_en": "You are low and slow. Why does pulling not help?",
+      "choices_ar": [
+        "لأن الخانق يتوقف عن العمل",
+        "لأن مقياس الارتفاع يتأخر",
+        "لأن دفة الارتفاع لا تتحرك في السرعة المنخفضة",
+        "لأن الارتفاع والسرعة ناقصان معاً، والمقود لا يضيف طاقة"
+      ],
+      "choices_en": [
+        "Because the throttle stops working",
+        "Because the altimeter lags",
+        "Because the elevator does not move at low speed",
+        "Because altitude and speed are both lacking, and the wheel adds no energy"
+      ],
+      "answer": 3,
+      "explain_ar": "المبادلة تحتاج شيئاً زائداً في إحدى الجهتين. هنا المجموع ناقص، والقدرة وحدها تزيده.",
+      "explain_en": "A trade needs something to spare on one side. Here the total is short, and only power increases it."
+    },
+    {
+      "q_ar": "الطائرة بطيئة جداً، وتنزل والخانق كامل، وتحتها ارتفاع كافٍ. ما الخطوة الأولى؟",
+      "q_en": "The airplane is very slow and sinking at full throttle, with enough altitude below. What is the first step?",
+      "choices_ar": [
+        "تخفض الأنف لتزيد السرعة وتنقص المقاومة",
+        "تسحب المقود أكثر لتوقف النزول",
+        "تغلق الخانق",
+        "تنزل القلابات كاملة"
+      ],
+      "choices_en": [
+        "Lower the nose, so that the speed rises and the drag falls",
+        "Pull the wheel further to stop the descent",
+        "Close the throttle",
+        "Extend full flaps"
+      ],
+      "answer": 0,
+      "explain_ar": "في هذه الحالة لا يبقى فائض من القدرة. تخسر قليلاً من الارتفاع، فتنقص المقاومة، وتستطيع القدرة أن ترفع السقف من جديد.",
+      "explain_en": "In this state there is no power to spare. You lose a little altitude, the drag falls, and the power can raise the ceiling again."
+    },
+    {
+      "q_ar": "صعدت القدر نفسه من الارتفاع بلا زيادة في القدرة، مرة وأنت سريع ومرة بنصف تلك السرعة. أيهما كلفك عقداً أكثر؟",
+      "q_en": "You climb the same amount of height without adding power, once when you are fast and once at half that speed. Which climb cost you more knots?",
+      "choices_ar": [
+        "الصعود السريع",
+        "الصعود البطيء، نحو ضعف العقد",
+        "لا فرق بينهما",
+        "لا أحد منهما يكلف سرعة"
+      ],
+      "choices_en": [
+        "The fast climb",
+        "The slow climb, about twice the knots",
+        "There is no difference",
+        "Neither costs any speed"
+      ],
+      "answer": 1,
+      "explain_ar": "قيمة العقدة الواحدة من الطاقة تكبر مع السرعة. حين تبطئ تحتاج عقداً أكثر لتشتري القدم نفسه.",
+      "explain_en": "The energy in one knot grows with the speed. When you are slow you need more knots to buy the same foot."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 4, Viewing the Airplane as an Energy System, pp. 4-1 and 4-2; roles of the controls, pp. 4-4 and 4-5"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 4, energy height, pp. 4-7 and 4-8 (Figure 4-6, p. 4-7); Rule #3, p. 4-10; energy errors, p. 4-12; Figure 4-12, Cautions When Very Slow, p. 4-13"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 9, Emergency Approaches and Landings (Simulated), p. 9-28"
+    },
+    {
+      "id": "IM",
+      "loc": "Introduction, Performance - Specifications, p. ii; Section 5, Figure 5-3, p. 5-12"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "مثال كتاب التدريب لارتفاع الطاقة: {{fact:afh.es_ex_speed_slow}} على {{fact:afh.es_ex_alt_slow}}، و{{fact:afh.es_ex_speed_fast}} على {{fact:afh.es_ex_alt_fast}}، والسقف {{fact:afh.es_ex_height}}.",
+      "reason": "أرقام جديدة من AFH الفصل 4، ص 4-8، أعيد حسابها فوجدت مقربة، وتنتظر المراجعة."
+    },
+    {
+      "claim_ar": "القدر نفسه من الارتفاع يكلف نحو ضعف العقد عند نصف السرعة.",
+      "reason": "نتيجة حسابية من معادلة ارتفاع الطاقة في AFH، ص 4-7، وليست جملة مكتوبة في الكتاب."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

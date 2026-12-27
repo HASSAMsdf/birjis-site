@@ -1,0 +1,332 @@
+{
+ "id": "P194",
+ "track": "pilot",
+ "section": 1,
+ "module": "P20",
+ "order": 194,
+ "title_ar": "رفع الأنف والانفصال عن الأرض",
+ "title_en": "Rotation and liftoff",
+ "acs": [
+  "IV.A"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يحتاج الانفصال عن الأرض إلى السرعة والزاوية معاً.",
+  "أن يصف ما تفعله دفة الارتفاع والذيل والعجلات أثناء رفع الأنف.",
+  "أن يذكر سرعة رفع الأنف في الإقلاع العادي لطائرة 172S، وكيف يسحب.",
+  "أن يفسر كيف يعيد السحب الزائد أو إرخاء السحب الطائرة إلى المدرج.",
+  "أن يتوقع نزول الجناح الأيسر وانحراف الأنف في أول ثانية، ويصححهما."
+ ],
+ "objectives_en": [
+  "Explain why liftoff needs speed and angle together.",
+  "Describe what the elevator, the tail and the wheels do during rotation.",
+  "State the rotation speed of a normal takeoff in the 172S, and how to pull.",
+  "Explain how pulling too much, or relaxing the pull, brings the aircraft back to the runway.",
+  "Expect the left wing to go down and the nose to swing in the first second, and correct both."
+ ],
+ "summary_ar": "السحب لا يرفع الطائرة وحده: يعطي الجناح زاوية، والسرعة تكمل الباقي. تعلّم متى ترفع الأنف وكم، ولماذا تثبّت وضعاً واحداً، وماذا تراقب في أول ثانية بعد أن تترك العجلات المدرج.",
+ "summary_en": "The pull does not lift the aircraft alone: it gives the wing an angle, and the speed completes the rest. Learn when to raise the nose and how much, why you hold one attitude, and what to watch in the first second after the wheels leave the runway.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "في إقلاعه الأول يظن الطالب أن الطائرة ترتفع لأنه سحب عجلة التحكم (Control wheel). والسحب وحده لا يرفعها. الذي يرفعها جناح له سرعة كافية وزاوية كافية معاً، والسحب يعطي الزاوية فقط.\n\nهذا الدرس عن ثوانٍ قليلة: من لحظة السحب حتى تستقر الطائرة على وضع الصعود وهي ما زالت قريبة من المدرج. وفيها شيئان: رفع الأنف (Rotation)، ثم الانفصال عن الأرض (Liftoff). والإقلاع كله في الدرس P076.",
+   "text_en": "On the first takeoff the student thinks that the aircraft rises because he pulled the control wheel. The pull alone does not lift it. What lifts it is a wing that has enough speed and enough angle together, and the pull gives only the angle.\n\nThis lesson is about a few seconds: from the moment of the pull until the aircraft settles in the climb attitude, still close to the runway. There are two things in them: rotation, then liftoff. The whole takeoff is in lesson P076."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يحدث حين تسحب؟",
+   "heading_en": "What happens when you pull?",
+   "text": "أثناء الجري تقف الطائرة على عجلاتها الثلاث، فيلقى الجناح الهواء بزاوية هجوم (Angle of attack) صغيرة. الرفع أقل من الوزن، والعجلات تحمل الباقي.\n\nتسحب عجلة التحكم، فترتفع الحافة الخلفية لدفة الارتفاع (Elevator)، ويندفع الذيل إلى الأسفل. تدور الطائرة حول عجلتيها الرئيسيتين، وترتفع العجلة الأمامية وحدها. تكبر زاوية الهجوم فيكبر الرفع. وحين يزيد الرفع على الوزن قليلاً تترك العجلتان الرئيسيتان الأرض.\n\nفالانفصال نتيجة، وليس أمراً تعطيه. أنت تعطي الزاوية، والسرعة تكمل الباقي.",
+   "text_en": "During the roll the aircraft stands on its three wheels, so the wing meets the air at a small angle of attack. The lift is less than the weight, and the wheels carry the rest.\n\nYou pull the control wheel, the trailing edge of the elevator goes up, and the tail is pushed down. The aircraft turns about its main wheels, and the nosewheel alone comes up. The angle of attack grows, so the lift grows. When the lift is a little more than the weight, the main wheels leave the ground.\n\nSo liftoff is a result, not an order that you give. You give the angle, and the speed completes the rest."
+  },
+  {
+   "type": "text",
+   "heading": "متى، وكم؟",
+   "heading_en": "When, and how much?",
+   "text": "في الإقلاع العادي ترفع العجلة الأمامية عند {{fact:speed.rotate_normal}}. اسحب بالتدريج لا بشدة واحدة، حتى يرتفع الأنف قليلاً. ثم توقف عن زيادة السحب، وثبّت وضع الأنف (Pitch attitude)، وانتظر. بعد لحظة تنفصل الطائرة وحدها.\n\nأين يقف الأنف من الأفق بالضبط؟ هذا يريه لك مدربك على طائرتك، وتحفظه عينك. ويكون أخفض قليلاً في الصعود حين تكون الطائرة محمّلة.\n\nولا تتأخر كثيراً أيضاً، فمسافة الجري تتبع مربع السرعة. إذا زادت سرعة الانفصال بمقدار العُشر طالت المسافة أكثر من الخُمس. والريح القوية ذات الهبّات حالة خاصة: تبقى على الأرض قليلاً لتكسب هامشاً من السرعة، ثم ترفع الأنف بسلاسة وبلا تردد.",
+   "text_en": "In a normal takeoff you raise the nosewheel at {{fact:speed.rotate_normal}}. Pull gradually, not in one jerk, until the nose has come up a little. Then stop adding to the pull, hold the pitch attitude and wait. A moment later the aircraft leaves the ground by itself.\n\nWhere exactly does the nose stand against the horizon? Your instructor shows you this on your own aircraft, and your eye remembers it. It is a little lower in the climb when the aircraft is loaded.\n\nDo not be very late either, because the length of the roll follows the square of the speed. If the liftoff speed grows by one tenth, the distance grows by more than one fifth. A strong, gusty wind is a special case: you stay on the ground a little longer to gain a margin of speed, then you raise the nose smoothly and without hesitation."
+  },
+  {
+   "type": "text",
+   "heading": "خطآن يعيدانك إلى المدرج",
+   "heading_en": "Two errors that bring you back to the runway",
+   "text": "الأول أن تسحب أكثر من اللازم. تكبر الزاوية فترتفع الطائرة قليلاً، لكن المقاومة (Drag) تكبر أيضاً، فتتوقف السرعة عن الزيادة أو تنقص. يصير الرفع أقل من الوزن، وتعود الطائرة إلى المدرج. وإن اقتربت من زاوية الهجوم الحرجة (Critical angle of attack) فقد تدخل الانهيار الهوائي (Stall) والأرض تحتك مباشرة. ورفع الأنف كثيراً والعجلتان على الأرض يقرّب أسفل الذيل من المدرج (راجع الدرس E041).\n\nوالثاني عكسه. ترتفع الطائرة، فترخي السحب وينزل الأنف. تصغر الزاوية فجأة، فينقص الرفع، وتعود العجلات إلى المدرج.\n\nوالجواب واحد في الحالتين: وضع صحيح واحد تثبته قبل الانفصال وبعده.",
+   "text_en": "The first is to pull more than needed. The angle grows and the aircraft rises a little, but the drag grows too, so the speed stops growing or falls. The lift becomes less than the weight, and the aircraft comes back to the runway. If you come near the critical angle of attack, you may enter a stall with the ground right beneath you. Raising the nose very high while the main wheels are on the ground also brings the bottom of the tail close to the runway (see lesson E041).\n\nThe second is the opposite. The aircraft rises, you relax the pull and the nose goes down. The angle suddenly becomes smaller, the lift falls, and the wheels come back to the runway.\n\nThe answer is the same in both cases: one correct attitude, held before liftoff and after it."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "liftoff_curve",
+   "caption": "السرعة والزاوية معاً ترفعان الطائرة",
+   "caption_en": "Speed and angle together lift the aircraft",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تجري على العجلات الثلاث: السرعة تزيد والزاوية صغيرة. النقطة ما زالت في جهة الأرض، والمدرج يحمل الطائرة.",
+     "text_en": "You roll on three wheels: the speed grows and the angle is small. The dot is still on the ground side, and the runway carries the aircraft."
+    },
+    {
+     "at": 0.19,
+     "show": 0.33,
+     "text": "عند {{fact:speed.rotate_normal}} تسحب بالتدريج: ينزل الذيل، وترتفع العجلة الأمامية، وتصعد النقطة نحو الخط الأخضر.",
+     "text_en": "At {{fact:speed.rotate_normal}} you pull gradually: the tail goes down, the nosewheel comes up, and the dot rises toward the green line."
+    },
+    {
+     "at": 0.36,
+     "show": 0.49,
+     "text": "تثبّت الوضع والسرعة تزيد، فتعبر النقطة الخط: زاد الرفع على الوزن وانفصلت العجلتان الرئيسيتان.",
+     "text_en": "You hold the attitude while the speed grows, and the dot crosses the line: the lift is more than the weight and the main wheels leave the ground."
+    },
+    {
+     "at": 0.525,
+     "show": 0.685,
+     "text": "لو واصلت السحب لكبرت المقاومة ونقصت السرعة، فترجع النقطة خلف الخط قريبة من الانهيار، وتعود الطائرة إلى المدرج.",
+     "text_en": "If you went on pulling, the drag would grow and the speed fall: the dot goes back behind the line, close to the stall, and the aircraft returns to the runway."
+    },
+    {
+     "at": 0.715,
+     "show": 0.835,
+     "text": "ولو أرخيت السحب لنزل الأنف وصغرت الزاوية، فتسقط النقطة تحت الخط وتلمس العجلات المدرج من جديد.",
+     "text_en": "If you relaxed the pull, the nose would go down and the angle become smaller: the dot drops under the line and the wheels touch the runway again."
+    },
+    {
+     "at": 0.86,
+     "text": "الصحيح: وضع واحد ثابت. تزيد السرعة وتصعد الطائرة، وتحتاج زاوية هجوم أصغر لتحمل الوزن نفسه.",
+     "text_en": "The right way: one attitude, held. The speed grows and the aircraft climbs, and it needs a smaller angle of attack to carry the same weight."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أول ثانية في الهواء",
+   "heading_en": "The first second in the air",
+   "text": "ما دامت العجلتان الرئيسيتان على الأرض فهما تمسكان الطائرة مستوية. وحين تتركان المدرج يظهر رد فعل العزم (Torque reaction) أوضح ما يكون، فيميل الجناح الأيسر إلى النزول. والسرعة ما زالت قليلة، فأدوات التحكم أضعف جواباً، وتحتاج حركة أكبر من المعتاد.\n\nوفي اللحظة نفسها يرتفع الأنف، فيكبر الحمل غير المتماثل للمروحة (P-factor) ويذهب الأنف إلى اليسار. لذلك تبقى قدمك اليمنى تعمل (راجع الدرسين P014 وP193).\n\nوالطالب هنا يثبّت عينه على الأنف أو على السرعة، فلا يرى الجناح ينزل. وسّع نظرك: الأفق كله، من جناح إلى جناح.",
+   "text_en": "As long as the main wheels are on the ground they hold the aircraft level. When they leave the runway, torque reaction shows at its clearest, and the left wing tends to go down. The speed is still low, so the controls answer weakly and need more movement than usual.\n\nAt the same moment the nose is high, so P-factor grows and the nose goes to the left. That is why your right foot keeps working (see lessons P014 and P193).\n\nHere the student fixes his eyes on the nose or on the speed, and does not see the wing go down. Widen your look: the whole horizon, from wing to wing."
+  },
+  {
+   "type": "steps",
+   "title": "الترتيب خطوة بخطوة",
+   "title_en": "The order, step by step",
+   "items": [
+    "عينك على المدرج، وتلمح شريط السرعة (Airspeed tape) لمحات قصيرة.",
+    "عند سرعة رفع الأنف اسحب بالتدريج حتى تترك العجلة الأمامية الأرض.",
+    "ثبّت الوضع، ودع الطائرة تنفصل وحدها.",
+    "أبقِ الجناحين مستويين بعجلة التحكم، والأنف على امتداد المدرج بالدواسة.",
+    "استمر في تثبيت الوضع وهي تتسارع إلى سرعة الصعود {{fact:speed.takeoff_climb}}.",
+    "بعد أن تستقر السرعة عدّل الوضع قليلاً إن لزم، ثم أزل ضغط يدك بعجلة الموازنة (Trim wheel)."
+   ],
+   "items_en": [
+    "Keep your eyes on the runway, and give the airspeed tape short glances.",
+    "At the rotation speed pull gradually until the nosewheel leaves the ground.",
+    "Hold the attitude, and let the aircraft leave the ground by itself.",
+    "Keep the wings level with the control wheel, and the nose along the runway with the pedal.",
+    "Go on holding the attitude while it accelerates to the climb speed of {{fact:speed.takeoff_climb}}.",
+    "When the speed has settled, adjust the attitude a little if needed, then take the pressure off your hand with the trim wheel."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دفة الارتفاع والمثبت الأفقي والعجلة الأمامية والعجلتان الرئيسيتان",
+   "label_en": "Show on the aircraft: the elevator, the horizontal stabilizer, the nosewheel and the main wheels",
+   "parts": [
+    "elevator",
+    "horizontal_stabilizer",
+    "nose_wheel_tire",
+    "main_wheel_tire"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط السرعة ومؤشر الموقف وعجلة التحكم وعجلة الموازنة",
+   "label_en": "Show in the cockpit: the airspeed tape, the attitude indicator, the control wheel and the trim wheel",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "attitude",
+    "control_wheel",
+    "trim_wheel_indicator"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "السحب الأشد ليس حلاً",
+   "title_en": "A harder pull is not the answer",
+   "text": "إذا بلغت النقطة التي كان يجب أن تكون فيها في الهواء ولم ترتفع الطائرة، فلا تشد عجلة التحكم أكثر. أغلق الخانق (Throttle) وتوقف (راجع الدرس P195). وهذا الدرس للفهم: رفع الأنف مهارة تتعلمها في الطائرة مع مدربك.",
+   "text_en": "If you reach the point where you should have been in the air and the aircraft has not risen, do not pull the control wheel harder. Close the throttle and stop (see lesson P195). This lesson is for understanding: rotation is a skill that you learn in the aircraft with your instructor."
+  },
+  {
+   "type": "check",
+   "q_ar": "انفصلت الطائرة عن الأرض، فأرخيت السحب لتنظر إلى الشاشة. لماذا قد تلمس العجلات المدرج من جديد؟",
+   "q_en": "The aircraft left the ground, and you relaxed the pull to look at the display. Why may the wheels touch the runway again?",
+   "a_ar": "لأن الأنف نزل فصغرت زاوية الهجوم، والسرعة ما زالت قليلة. فصار الرفع أقل من الوزن. ثبّت الوضع أولاً، ثم انظر.",
+   "a_en": "Because the nose went down and the angle of attack became smaller, while the speed is still low. So the lift became less than the weight. Hold the attitude first, then look."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تشد عجلة التحكم فجأة لحظة تقرأ السرعة. وأن تطارد شريط السرعة بدل أن تثبّت الوضع. وأن ترخي السحب فور ارتفاع الطائرة. وأن تنسى الجناح الأيسر والدواسة اليمنى. وأن تدفع عجلة التحكم إلى الأمام لتبقيها على الأرض حتى تكسب سرعة، فهذا يضغط العجلة الأمامية على المدرج بلا فائدة.",
+   "text_en": "To jerk the control wheel the moment you read the speed. To chase the airspeed tape instead of holding the attitude. To relax the pull as soon as the aircraft rises. To forget the left wing and the right pedal. To push the control wheel forward to keep the aircraft on the ground until it gains speed, because this presses the nosewheel on the runway for no benefit."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "رفع الأنف يعطي الجناح زاوية، والسرعة تصنع الباقي. اسحب بالتدريج عند السرعة الصحيحة، وثبّت وضعاً واحداً، ودع الطائرة تنفصل وحدها. زاوية أكبر من اللازم تأكل السرعة، وزاوية أصغر من اللازم تنقص الرفع، وكلاهما يعيدك إلى المدرج. وفي أول ثانية راقب الجناحين والاتجاه، لا الشاشة.",
+   "text_en": "Rotation gives the wing an angle, and the speed does the rest. Pull gradually at the right speed, hold one attitude, and let the aircraft leave the ground by itself. Too large an angle eats the speed, too small an angle reduces the lift, and both bring you back to the runway. In the first second watch the wings and the direction, not the display."
+  }
+ ],
+ "key_terms": [
+  "rotation",
+  "angle_of_attack",
+  "critical_angle_of_attack",
+  "elevator",
+  "pitch_attitude",
+  "torque_reaction",
+  "p_factor",
+  "stall",
+  "trim_wheel"
+ ],
+ "facts_used": [
+  "speed.rotate_normal",
+  "speed.takeoff_climb"
+ ],
+ "parts": [
+  "elevator",
+  "horizontal_stabilizer",
+  "nose_wheel_tire",
+  "main_wheel_tire"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude",
+  "control_wheel",
+  "trim_wheel_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يجعل العجلتين الرئيسيتين تتركان المدرج؟",
+   "q_en": "What makes the main wheels leave the runway?",
+   "choices_ar": [
+    "الرفع زاد على الوزن، بالسرعة والزاوية معاً",
+    "قوة يد الطيار على عجلة التحكم",
+    "دفع المروحة إلى الأعلى",
+    "انتفاخ الإطارات مع السرعة"
+   ],
+   "choices_en": [
+    "The lift has become more than the weight, through speed and angle together",
+    "The strength of the pilot's hand on the control wheel",
+    "The propeller pushing upward",
+    "The tires swelling with speed"
+   ],
+   "answer": 0,
+   "explain_ar": "السحب يعطي الجناح زاوية هجوم أكبر. والرفع يحتاج السرعة والزاوية معاً، وحين يزيد على الوزن تنفصل الطائرة.",
+   "explain_en": "The pull gives the wing a larger angle of attack. Lift needs speed and angle together, and when it is more than the weight the aircraft leaves the ground."
+  },
+  {
+   "q_ar": "رفعت الأنف قليلاً عند السرعة الصحيحة، والطائرة لم تنفصل بعد. ماذا تفعل؟",
+   "q_en": "You have raised the nose a little at the right speed, and the aircraft has not left the ground yet. What do you do?",
+   "choices_ar": [
+    "تشد عجلة التحكم بقوة",
+    "تدفع عجلة التحكم إلى الأمام",
+    "تثبّت الوضع وتنتظر، فالسرعة ما زالت تزيد",
+    "تنزل القلابات كاملة"
+   ],
+   "choices_en": [
+    "Pull the control wheel hard",
+    "Push the control wheel forward",
+    "Hold the attitude and wait, since the speed is still growing",
+    "Lower the flaps fully"
+   ],
+   "answer": 2,
+   "explain_ar": "مع الوضع الثابت تزيد السرعة فيزيد الرفع حتى تنفصل وحدها. السحب الزائد يكبّر المقاومة ويؤخر الإقلاع.",
+   "explain_en": "With the attitude held, the speed grows and so does the lift, until the aircraft leaves the ground by itself. Pulling too much increases the drag and delays the takeoff."
+  },
+  {
+   "q_ar": "ماذا يحدث إذا سحبت أكثر من اللازم عند الانفصال؟",
+   "q_en": "What happens if you pull more than needed at liftoff?",
+   "choices_ar": [
+    "تصعد الطائرة أسرع دائماً",
+    "لا يتغير شيء، فالسرعة هي المهمة",
+    "ينقص استهلاك الوقود",
+    "تكبر المقاومة وتنقص السرعة، فقد تعود الطائرة إلى المدرج أو تنهار"
+   ],
+   "choices_en": [
+    "The aircraft always climbs faster",
+    "Nothing changes, because only the speed matters",
+    "The fuel consumption falls",
+    "The drag grows and the speed falls, so the aircraft may come back to the runway or stall"
+   ],
+   "answer": 3,
+   "explain_ar": "الزاوية الكبيرة ترفع الطائرة لحظة، ثم تأكل المقاومة سرعتها. وإذا وصلت إلى الزاوية الحرجة انهار الجناح.",
+   "explain_en": "The large angle lifts the aircraft for a moment, then the drag eats its speed. If it reaches the critical angle, the wing stalls."
+  },
+  {
+   "q_ar": "لماذا يميل الجناح الأيسر إلى النزول لحظة ترك العجلات الأرض؟",
+   "q_en": "Why does the left wing tend to go down at the moment the wheels leave the ground?",
+   "choices_ar": [
+    "لأن خزان الوقود الأيسر أثقل دائماً",
+    "لأن رد فعل العزم يظهر حين لا تعود العجلتان تمسكان الطائرة مستوية",
+    "لأن الجناح الأيسر أقصر",
+    "لأن القلاب الأيسر أكبر"
+   ],
+   "choices_en": [
+    "Because the left fuel tank is always heavier",
+    "Because torque reaction shows once the wheels no longer hold the aircraft level",
+    "Because the left wing is shorter",
+    "Because the left flap is larger"
+   ],
+   "answer": 1,
+   "explain_ar": "المحرك على أقصى قدرته، ورد فعله يميل بالطائرة إلى اليسار. صحّح فوراً بعجلة التحكم، والدواسة اليمنى تحفظ الاتجاه.",
+   "explain_en": "The engine is at full power, and its reaction rolls the aircraft to the left. Correct at once with the control wheel, while the right pedal keeps the direction."
+  },
+  {
+   "q_ar": "ريح قوية ذات هبّات أثناء الإقلاع. ما الأسلوب الأنسب؟",
+   "q_en": "A strong, gusty wind during the takeoff. What is the better technique?",
+   "choices_ar": [
+    "ترفع الأنف أبكر لتهرب من الأرض",
+    "تبقى على الأرض قليلاً لتكسب هامشاً من السرعة، ثم ترفع الأنف بسلاسة وبلا تردد",
+    "ترفع الأنف وتخفضه مع كل هبّة",
+    "تقلع بالخانق على النصف"
+   ],
+   "choices_en": [
+    "Raise the nose earlier to escape the ground",
+    "Stay on the ground a little longer to gain a margin of speed, then raise the nose smoothly and without hesitation",
+    "Raise and lower the nose with every gust",
+    "Take off with the throttle at half"
+   ],
+   "answer": 1,
+   "explain_ar": "إذا سكنت الهبّة فجأة نقصت سرعتك في الهواء. الهامش يبقيك فوق الانهيار وأدوات التحكم فعالة.",
+   "explain_en": "If the gust stops suddenly, your airspeed falls. The margin keeps you above the stall and the controls effective."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 6, Terms and Definitions, p. 6-1; Lift-Off, pp. 6-4 to 6-5; Initial Climb, p. 6-5; Common Errors, p. 6-6; Short-Field Takeoff, Lift-Off, p. 6-12 (holding the airplane on the ground)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Takeoff Performance, pp. 11-15 to 11-16; Chapter 5, Torque and P-Factor, pp. 5-30 to 5-32"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Normal Takeoff, p. 4-19"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IV, Task A, pp. 18 to 19"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -507,7 +507,110 @@
 - `ifh.trend_rise` = 150 ft [IFH Chapter 6, Figure 6-37 (example), p. 6-26] v — ناتج المثال: 1500 ÷ 60 × 6 = 150.
 - `phak.wind_right_of_surface` = 20–40 ° [PHAK Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12] v — القاعدة التقريبية: مقدار انحراف الريح على ارتفاع نحو 2000 قدم فوق سطح الأرض إلى يمين ريح السطح.
 - `phak.wind_right_height` = 2000 ft [PHAK Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12] v — الارتفاع فوق سطح الأرض الذي تصح عنده القاعدة التقريبية لانحراف الريح.
+- `ratio.volume_bdc` = 140 cu in [PP Chapter 1, p. 1-29] v — Handbook example: space in the cylinder with the piston at the bottom of the stroke. An example, not the 172S engine.
+- `ratio.volume_tdc` = 20 cu in [PP Chapter 1, p. 1-29] v — Handbook example: space in the cylinder with the piston at the top of the stroke. An example, not the 172S engine.
+- `ratio.example` = 7:1  [PP Chapter 1, p. 1-29] v — Handbook example: 140 to 20 written as a compression ratio. An example, not the 172S engine.
+- `disp.ex_area` = 23.7584 sq in [PP Chapter 1, p. 1-29] v — Handbook example: area of a piston of 5.5 in diameter.
+- `disp.ex_cylinder` = 130.6712 cu in [PP Chapter 1, p. 1-29] v — Handbook example: 23.7584 sq in x 5.5 in stroke, one piston.
+- `disp.ex_total` = 1829 cu in [PP Chapter 1, p. 1-29] v — Handbook example: 130.6712 cu in x 14 cylinders = 1829.3968, rounded.
+- `power.ex_stroke` = 0.5 ft [PP Chapter 1, p. 1-31] v — Handbook example: length of the stroke (the substitution line prints in instead of ft).
+- `power.ex_area` = 23.76 sq in [PP Chapter 1, p. 1-31] v — Handbook example: area of one piston.
+- `power.ex_rpm` = 3000 RPM [PP Chapter 1, p. 1-31 and 1-32] v — Handbook examples: engine speed used for the indicated and for the brake sum.
+- `power.ex_ihp` = 1069 hp [PP Chapter 1, p. 1-31] v — Handbook example: indicated horsepower of a 12 cylinder engine, printed 1,069.123.
+- `power.ex_force` = 200 lb [PP Chapter 1, p. 1-31 and 1-32 (Figure 1-40)] v — Handbook example: force on the scale of the Prony brake.
+- `power.ex_arm` = 3.18 ft [PP Chapter 1, p. 1-31 and 1-32 (Figure 1-40)] v — Handbook example: length of the arm of the Prony brake.
+- `power.ex_moment` = 636 lb-ft [PP Chapter 1, p. 1-31] v — Handbook example: 200 lb x 3.18 ft. A teaching sum, not a tightening value.
+- `power.ex_bhp` = 363 hp [PP Chapter 1, p. 1-32] v — Handbook example: brake horsepower worked out from the scale.
+- `power.friction_share` = 10–15 % [PP Chapter 1, p. 1-32 and 1-33] v — Friction horsepower may be as high as 10 to 15 percent of the indicated horsepower.
+- `power.mech_eff` = 90 % [PP Chapter 1, p. 1-35] v — Mechanical efficiency of the average aircraft reciprocating engine approaches this value.
+- `power.prop_eff` = 85 % [PP Chapter 1, p. 1-33] v — Handbook example of a propeller efficiency.
+- `timing.ex_intake_opens` = 50 ° [PP Chapter 1, p. 1-26 (Figure 1-37, example)] v — Intake valve starts to open this far before top center. Example chart in the handbook, not the 172S engine's own timing.
+- `timing.ex_intake_closes` = 30 ° [PP Chapter 1, p. 1-26 (Figure 1-37, example)] v — Intake valve closed this far after bottom center. Example chart in the handbook, not the 172S engine's own timing. The text of the same page gives about 50 to 75 degrees for this event.
+- `timing.ex_exhaust_opens` = 30 ° [PP Chapter 1, p. 1-26 (Figure 1-37, example)] v — Exhaust valve starts to open this far before bottom center. Example chart in the handbook, not the 172S engine's own timing. The text on p. 1-27 gives 50 to 75 degrees on some engines.
+- `timing.ex_exhaust_closes` = 25 ° [PP Chapter 1, p. 1-26 (Figure 1-37, example)] v — Exhaust valve closed this far after top center. Example chart in the handbook, not the 172S engine's own timing.
+- `timing.ex_overlap` = 75 ° [PP Chapter 1, p. 1-26 (Figure 1-37, example)] v — Both valves open: 50 + 25. Example chart in the handbook, not the 172S engine's own timing.
+- `timing.intake_close_range` = 50–75 ° [PP Chapter 1, p. 1-26] v — Text of the page: the intake valve is timed to close about this far past bottom center, depending on the engine.
+- `comb.flame_speed` = 100 ft/s [PP Chapter 10, p. 10-29] v — About this speed of flame travel in normal combustion.
+- `mix.correct` = 15:1  [PP Chapter 2, p. 2-4] v — Chemically correct (stoichiometric) mixture, air to fuel by weight; the same page gives it as 0.067.
+- `mix.max_power` = 12:1  [PP Chapter 2, p. 2-4] v — Approximately 12 parts of air to 1 part of gasoline by weight for maximum power. The same page calls 0.0725 to 0.080 the best power mixtures (about 13.8:1 to 12.5:1).
+- `mix.rich_limit` = 8:1  [PP Chapter 2, p. 2-4] v — Richest mixture of air and gasoline that will burn in an engine cylinder.
+- `mix.lean_limit` = 16:1  [PP Chapter 2, p. 2-4] v — Leanest mixture of air and gasoline that will burn in an engine cylinder, as this page gives it.
+- `lean.rec_rich` = 50 °F [NAV3-IM Section 4, Figure 4-4, p. 4-36] v — Recommended lean mixture: this much rich of peak EGT.
+- `lean.egt_spread` = 100 °F [NAV3-IM Section 4, p. 4-34] v — All cylinder EGTs should be within approximately this much of each other in normal operation; more means fuel injection maintenance.
+- `lean.power_limit` = 75 % [NAV3-IM Section 4, pp. 4-34 and 4-35] v — Full rich mixture above this power; leaning with EGT at this power and less.
+- `ve.alt` = 8000 ft [PHAK Chapter 7, p. 7-12] v — Altitude of the handbook's example for a typical engine without a supercharger.
+- `ve.power` = 75 % [PHAK Chapter 7, p. 7-12] v — Share of the sea-level power that a typical engine without a supercharger may produce at the altitude of ve.alt, because the air is less dense.
+- `oil.fly_every` = 30 days [NAV3-IM Section 8, Flyable Storage, p. 8-13] v — Minimum recommended operating frequency of the engine: one continuous flight hour with warm oil every 30 days or less.
+- `oil.start_wear` = 80 % [PP Chapter 6, p. 6-3] v — Startup can contribute up to this share of normal engine wear, due to the lack of lubrication during the start-up cycle.
+- `ex.boil_water` = 75 gal [PP Chapter 6, p. 6-32] v — Water that the heat value of one gallon of aviation gasoline can bring to the boil, as the handbook compares it.
+- `heat.exhaust` = 40–45 % [PP Chapter 1, Figure 1-42, p. 1-35] v — Share of the heat of combustion carried out with the exhaust; a reciprocating engine in general, not a value of the 172S.
+- `heat.power` = 25–30 % [PP Chapter 1, Figure 1-42, p. 1-35] v — Share of the heat of combustion converted into useful power; a reciprocating engine in general.
+- `heat.fins` = 15–20 % [PP Chapter 1, Figure 1-42, p. 1-35] v — Share of the heat of combustion removed by the fins; a reciprocating engine in general.
+- `heat.oil` = 5–10 % [PP Chapter 1, Figure 1-42, p. 1-35] v — Share of the heat of combustion removed by the oil; a reciprocating engine in general.
+- `awh.gust_variation` = 10 kt [AWH Chapter 10, Gust, p. 10-17] v — أقل فرق بين القمة والهدوء في تعريف الهبّة كما هو مطبوع في هذه الصفحة
+- `afh.gust_ex_normal` = 70 kt [AFH Chapter 9, Turbulent Air Approach and Landing, p. 9-20] v — السرعة العادية في مثال الدليل، ليست سرعة 172S
+- `afh.gust_ex_gust` = 15 kt [AFH Chapter 9, Turbulent Air Approach and Landing, p. 9-20] v — مقدار الهبّات في مثال الدليل
+- `afh.gust_ex_result` = 77 kt [AFH Chapter 9, Turbulent Air Approach and Landing, p. 9-20] v — السرعة بعد إضافة نصف مقدار الهبّات في مثال الدليل؛ النصف فيه كسر والدليل يقرّبه إلى الأسفل
+- `awh.llws_change` = 10 kt [AWH Chapter 19, Non-Convective Low-Level Wind Shear, p. 19-8] v — مقدار تغير الريح في التعريف المطبوع
+- `awh.llws_step` = 100 ft [AWH Chapter 19, Non-Convective Low-Level Wind Shear, p. 19-8] v — الارتفاع الذي يُحسب عليه التغير في التعريف نفسه، والطبقة أسمك من ضعف هذا المقدار
+- `awh.llws_below` = 2000 ft [AWH Chapter 19, Non-Convective Low-Level Wind Shear, p. 19-8] v — أقصى ارتفاع فوق السطح في التعريف نفسه
+- `awh.severe_shear` = 15 kt [AWH Chapter 19, Wind Shear, p. 19-8] v — تغير السرعة الجوية الذي تسميه بعض المراجع قصاً شديداً، كما هو مطبوع في هذه الصفحة
+- `awh.shear_time` = 5–15 s [AWH Chapter 22, Encounter During Takeoff After Lift-Off, p. 22-14] v — الوقت المتاح للتعرف والتصرف كما هو مطبوع في هذه الصفحة
+- `aim.shear_ex_loss` = 20 kt [AIM Paragraph 7-1-22, p. 7-1-62] v — مثال البلاغ في AIM
+- `aim.shear_ex_height` = 400 ft [AIM Paragraph 7-1-22, p. 7-1-62] v — الارتفاع في مثال البلاغ نفسه
+- `awh.dust_wind` = 15 kt [AWH Chapter 18, Dust Storm, p. 18-10] v — أقل ريح سطح ترفع الغبار؛ والصفحة نفسها تذكر ريحاً أقوى للسطح المغطى بالحصى المتراص
+- `awh.dust_height` = 3,000–6,000 ft [AWH Chapter 18, Dust Storm, p. 18-10] v — متوسط ارتفاع العاصفة الغبارية كما هو مطبوع
+- `awh.dust_settle` = 1000 ft/hr [AWH Chapter 18, Dust Storm, p. 18-10] v — معدل نزول الغبار بلا اضطراب
+- `awh.sand_height` = 10 ft [AWH Chapter 18, Sandstorm, p. 18-10] v — الطبقة التي يبقى فيها معظم الرمل؛ والمقابل المتري المطبوع بجانبها مقرّب
+- `awh.dust_vis_ex` = 3 SM [AWH Chapter 18, Dust Storm, p. 18-10] v — رؤية السطح المبلغة في مثال الصفحة
+- `phak.vap_t30` = 30 °C [PHAK Chapter 12, Figure 12-20, p. 12-14] v — حرارة المثال الأولى
+- `phak.vap_t20` = 20 °C [PHAK Chapter 12, Figure 12-20, p. 12-14] v — حرارة المثال الثانية، وهي نقطة الندى فيه
+- `phak.vap_t10` = 10 °C [PHAK Chapter 12, Figure 12-20, p. 12-14] v — حرارة المثال الثالثة
+- `phak.vap_c30` = 30 g [PHAK Chapter 12, Figure 12-20, p. 12-14] v — لكل متر مكعب من الهواء عند ضغط مستوى سطح البحر
+- `phak.vap_c20` = 17 g [PHAK Chapter 12, Figure 12-20, p. 12-14] v — لكل متر مكعب من الهواء عند ضغط مستوى سطح البحر
+- `phak.vap_c10` = 9 g [PHAK Chapter 12, Figure 12-20, p. 12-14] v — لكل متر مكعب من الهواء عند ضغط مستوى سطح البحر
+- `phak.vap_rh` = 56 % [PHAK Chapter 12, Figure 12-20, p. 12-14] v — 17 مقسومة على 30؛ القسمة تعطي 56.7 والكتاب يطبع 56
+- `phak.vap_out` = 8 g [PHAK Chapter 12, Figure 12-20, p. 12-14] v — 17 ناقص 9 لكل متر مكعب
+- `awh.dry_rate` = 3 °C per 1,000 ft [AWH Chapter 12, p. 12-2; PHAK Chapter 12, p. 12-13] v — معدل تبريد الهواء الصاعد غير المشبع
+- `awh.dew_rate` = 0.5 °C per 1,000 ft [AWH Chapter 12, p. 12-2] v — معدل نزول نقطة الندى في الهواء الصاعد غير المشبع
+- `awh.lcl_t` = 18 °C [AWH Chapter 12, Figure 12-2, p. 12-3] v — حرارة السطح في المثال
+- `awh.lcl_td` = 13 °C [AWH Chapter 12, Figure 12-2, p. 12-3] v — نقطة الندى على السطح في المثال
+- `awh.lcl_spread` = 5 °C [AWH Chapter 12, Figure 12-2, p. 12-3] v — طرح الرقمين المطبوعين في المثال
+- `awh.lcl_h` = 2000 ft [AWH Chapter 12, p. 12-4] v — مستوى التكاثف في المثال نفسه
+- `phak.cloud_low` = 6500 ft [PHAK Chapter 12, pp. 12-15 and 12-16, Figure 12-22; AWH Chapter 12, Table 12-3, p. 12-9] v — حد تقريبي فوق سطح الأرض؛ والصفحة 12-17 من الكتاب نفسه تطبع بداية أخرى للمستوى المتوسط
+- `phak.cloud_mid` = 20000 ft [PHAK Chapter 12, p. 12-16, Figure 12-22] v — حد تقريبي فوق سطح الأرض؛ وAWH صفحة 12-9 تعطي حدوداً تختلف بين المناطق
+- `phak.warm_front_speed` = 10–25 mph [PHAK Chapter 12, Warm Front, p. 12-18; AWH Chapter 11, p. 11-5] v — سرعة نموذجية
+- `phak.wf_c1` = 6000 ft [PHAK Chapter 12, Figure 12-25, p. 12-19] v — السقف في المحطة الثانية من المثال، فوق سطح الأرض
+- `phak.wf_v1` = 6 SM [PHAK Chapter 12, Figure 12-25, p. 12-19] v — الرؤية في المحطة الثانية من المثال
+- `phak.wf_c2` = 2000 ft [PHAK Chapter 12, Figure 12-25, p. 12-19] v — السقف في المحطة الثالثة من المثال، فوق سطح الأرض
+- `phak.wf_v2` = 3 SM [PHAK Chapter 12, Figure 12-25, p. 12-19] v — الرؤية في المحطة الثالثة من المثال
+- `phak.wf_c3` = 1000 ft [PHAK Chapter 12, Figure 12-25, p. 12-19] v — السقف عند الجبهة في المثال، من رمز METAR المطبوع
+- `phak.wf_v3` = 1 SM [PHAK Chapter 12, Figure 12-25, p. 12-19] v — الرؤية عند الجبهة في المثال
+- `phak.cold_front_speed` = 25–30 mph [PHAK Chapter 12, Cold Front, p. 12-20; AWH Chapter 11, p. 11-6] v — سرعة نموذجية؛ والمقارنة في آخر الصفحة نفسها تطبع مدى أوسع
+- `phak.cold_front_max` = 60 mph [PHAK Chapter 12, Cold Front, p. 12-20; AWH Chapter 11, p. 11-6] v — أعلى سرعة مسجلة لجبهات شديدة
+- `phak.squall_ahead` = 200 miles [PHAK Chapter 12, Comparison of Cold and Warm Fronts, p. 12-21] v — أقصى مسافة مذكورة أمام جبهة باردة قوية في أشهر الصيف
+- `phak.cf_t_ahead` = 24 °C [PHAK Chapter 12, Figure 12-26, p. 12-21] v — حرارة المحطة الثالثة، من رمز METAR المطبوع
+- `phak.cf_v_ahead` = 3 SM [PHAK Chapter 12, Figure 12-26, p. 12-21] v — رؤية المحطة الثالثة
+- `phak.cf_t_behind` = 8 °C [PHAK Chapter 12, Figure 12-26, p. 12-21] v — حرارة المحطة التي خلف الجبهة
+- `phak.cf_v_behind` = 10 SM [PHAK Chapter 12, Figure 12-26, p. 12-21] v — رؤية المحطة التي خلف الجبهة
+- `awh.frost_lift` = 30 % [AWH Chapter 20, Icing Hazards, p. 20-7] v — نقص الرفع مع صقيع أو ثلج أو جليد لا يزيد سمكه وخشونته على قطعة ورق زجاج خشن، على الحافة الأمامية أو السطح العلوي
+- `awh.frost_drag` = 40 % [AWH Chapter 20, Icing Hazards, p. 20-7] v — أعلى زيادة في المقاومة للحالة نفسها
+- `metar.ex_wind_group` = 27020G35KT  [AWH Chapter 24, Wind Gust, p. 24-10] v — مثال الدليل نفسه لمجموعة الريح في تقرير METAR
+- `metar.ex_wind_dir` = 270 ° [AWH Chapter 24, Wind Gust, p. 24-10] v — اتجاه الريح في مثال الدليل (من الغرب)، منسوب إلى الشمال الحقيقي
+- `metar.ex_wind_speed` = 20 kt [AWH Chapter 24, Wind Gust, p. 24-10] v — سرعة الريح في مثال الدليل
+- `metar.ex_wind_gust` = 35 kt [AWH Chapter 24, Wind Gust, p. 24-10] v — سرعة الهبّات في مثال الدليل
+- `metar.wind_average` = 2 min [AWH Chapter 24, Wind Group, p. 24-10] v — المدة التي يُحسب عليها متوسط اتجاه الريح وسرعتها في التقرير
+- `tower.initial_call_distance` = 15 mi [AIM 4-3-2a, p. 4-3-1] v — نحو؛ المسافة التي يُنصح بأن يتصل فيها الطيار القادم بالبرج أول مرة. المصدر يقول «miles» ولا يحدد نوع الميل
+- `chart.supplement_cycle` = 56 days [PHAK Chapter 14, Chart Supplement U.S., p. 14-3] v — دورة تجديد دليل المطارات الأمريكي
+- `pattern.cross_above` = 500 ft [AFH Chapter 8, Non-Towered Airports, p. 8-4] v — أقل ارتفاع فوق ارتفاع الدائرة عند عبور منتصف المدرج للقادم من الجهة الأخرى
+- `pattern.cross_clear` = 2 mi [AFH Chapter 8, Non-Towered Airports, p. 8-4] v — نحو؛ البعد عن الدائرة قبل النزول إلى ارتفاعها. المصدر يقول «miles» ولا يحدد نوع الميل
+- `ctaf.call_distance` = 10 mi [AIM 4-1-9c1 and Table 4-1-1, p. 4-1-4] v — المسافة التي يبدأ عندها القادم الاستماع والإعلان على التردد المشترك، ويستمر المغادر حتى يبلغها. المصدر يقول «miles» ولا يحدد نوع الميل
+- `awos.radio_range` = 25 NM [AIM 7-1-10b4, p. 7-1-35] v — أقصى مسافة صُممت لاستقبال بث محطة AWOS على تردد مستقل
+- `awos.fog_clear_delay` = 10 min [AWH Chapter 24, 24.3.2, p. 24-4] v — أقصى تأخر يذكره الدليل قبل أن تعرض المحطة تحسن الرؤية بعد انقشاع ضباب كثيف فجأة
+- `atis.omit_ceiling` = 5000 ft [AIM 4-1-13b, p. 4-1-11] v — قد يُحذف السقف والرؤية من التسجيل إن كان السقف أعلى من هذا الحد والرؤية فوق حدها
+- `atis.omit_visibility` = 5 mi [AIM 4-1-13b, p. 4-1-11] v — حد الرؤية لحذفها من التسجيل؛ الدليل يكتب miles ولا يحدد نوع الميل
 - `o320.power` = 160 hp [W172 Variants: 172N and 172P (verify)] n — القدرة المقننة لمحرك O-320 في طرازي 172N و172P (O-320-H2AD في 172N وO-320-D2J في 172P حسب بحث سابق)؛ تحقق في TCDS 3A12 وPOH الطراز، ولا تنطبق على طائرات معدّلة بشهادة نوع إضافية
+- `power.ex_imep` = 165 psi [PP Chapter 1, p. 1-31] n — Handbook example of an indicated horsepower sum. The page prints 1.65, but its own answer (1,069 hp) only comes out with 165: a misprint of the decimal point.
 - `reg.pax_currency_days` = 90 days [CFR61 61.57(a)] n — المدة السابقة التي تُعدّ فيها الإقلاعات والهبوطات لحداثة حمل الركاب؛ من الذاكرة: تحقق في eCFR
 - `reg.pax_currency_landings` = 3  [CFR61 61.57(a)(b)] n — عدد الإقلاعات والهبوطات المطلوبة لحداثة حمل الركاب نهاراً، والعدد نفسه ليلاً حتى التوقف الكامل؛ من الذاكرة: تحقق في eCFR
 - `msa.congested_height` = 1000 ft [CFR91 91.119(b)] n — الارتفاع الأدنى فوق أعلى عائق فوق المناطق المأهولة المكتظة؛ من الذاكرة: تحقق في eCFR
@@ -518,6 +621,7 @@
 - `nav.vor_cdi_full_scale` = 10 ° [PHAK Chapter 16, VOR navigation (verify)] n — نحو؛ الانحراف عن المسار المختار الذي يقابل انحراف إبرة VOR إلى حافة المؤشر؛ بعض المراجع تذكر مدى قريباً من هذه القيمة. من الذاكرة: تحقق في PHAK وIFH
 - `nav.gps_cdi_enroute` = 2.0 NM [IFH Chapter 9, GPS CDI scaling (verify); CRG / NXi Pilot's Guide (CDI scaling, flight phase)] n — الانحراف الكامل لإبرة الملاحة بالأقمار الصناعية في مرحلة الطيران بين المطارات، لأجهزة الاستقبال التي تدعم WAAS مثل G1000 NXi؛ الأجهزة الأقدم دون WAAS تستعمل مقياساً أوسع بين المطارات؛ من الذاكرة: تحقق في IFH وAIM وCRG
 - `pattern.downwind_offset` = 0.5–1 SM [AFH Chapter 8 (Airport traffic patterns: downwind leg) (verify)] n — نحو؛ بُعد الضلع الموازي عن المدرج كما يصفه AFH (يذكر الميل دون تحديد نوعه)؛ من الذاكرة: تحقق في AFH
+- `awh.close_rate` = 2.5 °C per 1,000 ft [AWH Chapter 12, p. 12-2] n — الفرق بين المعدلين المطبوعين؛ وPHAK صفحة 12-14 تعطي 4.4 °F وهو قريب جداً منه
 - `eis.skyhawk_standard_year` = 2025  [TXTEIS] n — سنة صار فيها الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة (إعلان الصانع، تموز 2025 حسب البحث)؛ eis.standard_year (2026) لبقية الطائرات المكبسية. تحقق من الإعلان
 
 ## المصادر (id | ترخيص | عنوان). us-gov = يجوز الترجمة والتكييف؛ facts = حقائق فقط بكلماتك
@@ -1286,6 +1390,78 @@
 - `phase_difference` | فرق الطور | Phase difference
 - `three_phase` | ثلاثي الطور | Three-phase
 - `oscilloscope` | راسم الإشارة | Oscilloscope
+- `relay` | المرحّل | Relay (electromagnetic switch)
+- `normally_open_contacts` | النقاط المفتوحة في العادة | Normally open (NO) contacts
+- `normally_closed_contacts` | النقاط المغلقة في العادة | Normally closed (NC) contacts
+- `relay_chatter` | اصطكاك المرحّل | Relay chatter
+- `multimeter` | المالتيميتر | Multimeter (volt-ohm-ammeter)
+- `voltmeter` | الفولتميتر | Voltmeter
+- `continuity_test` | فحص الاستمرارية | Continuity check
+- `current_shunt` | مجزّئ التيار | Current shunt
+- `ground_fault` | التماس مع الهيكل | Short to ground (ground fault)
+- `intermittent_fault` | العطل المتقطع | Intermittent fault
+- `intake_stroke` | شوط السحب | Intake stroke
+- `compression_stroke` | شوط الانضغاط | Compression stroke
+- `power_stroke` | شوط القدرة | Power stroke
+- `exhaust_stroke` | شوط العادم | Exhaust stroke
+- `bottom_dead_center` | النقطة الميتة السفلى | Bottom dead center (BDC)
+- `firing_order` | ترتيب الإشعال | Firing order
+- `crank_throw` | ذراع المرفق (الثنية) | Crank throw
+- `cylinder_numbering` | ترقيم الأسطوانات | Cylinder numbering
+- `compression_ratio` | نسبة الانضغاط | Compression ratio
+- `clearance_volume` | حجم الخلوص | Clearance volume
+- `swept_volume` | الحجم الممسوح | Swept volume (of one cylinder)
+- `indicated_horsepower` | القدرة البيانية | Indicated horsepower (IHP)
+- `friction_horsepower` | القدرة المفقودة | Friction horsepower (FHP)
+- `brake_horsepower` | القدرة الفرملية | Brake horsepower (BHP)
+- `mean_effective_pressure` | متوسط الضغط الفعال | Mean effective pressure
+- `mechanical_efficiency` | الكفاءة الميكانيكية | Mechanical efficiency
+- `prony_brake` | فرملة بروني | Prony brake
+- `valve_timing` | توقيت الصمامات | Valve timing
+- `valve_lead` | سبق الصمام | Valve lead (opening early)
+- `valve_lag` | تأخر الصمام | Valve lag (closing late)
+- `scavenging` | كنس الأسطوانة | Scavenging (of the cylinder)
+- `normal_combustion` | الاحتراق الطبيعي | Normal combustion
+- `flame_front` | جبهة اللهب | Flame front
+- `end_gas` | آخر الشحنة | End gas (last unburned part of the charge)
+- `cylinder_hot_spot` | نقطة ساخنة في الأسطوانة | Hot spot (in the combustion chamber)
+- `mixture_ratio` | نسبة الخليط | Mixture ratio (air to fuel, by weight)
+- `stoichiometric_mixture` | الخليط الصحيح كيميائياً | Stoichiometric (chemically correct) mixture
+- `rich_mixture` | الخليط الغني | Rich mixture
+- `lean_mixture` | الخليط الفقير | Lean mixture
+- `best_power_mixture` | خليط أفضل قدرة | Best power mixture
+- `best_economy_mixture` | خليط أفضل اقتصاد | Best economy mixture
+- `volumetric_efficiency` | الكفاءة الحجمية | Volumetric efficiency
+- `intake_charge` | الشحنة الداخلة | Charge (what enters the cylinder)
+- `service_ceiling` | سقف الخدمة | Service ceiling
+- `naturally_aspirated` | السحب الطبيعي بلا شاحن | Naturally aspirated (without a supercharger)
+- `supercharger` | الشاحن | Supercharger
+- `oil_film` | غشاء الزيت | Oil film
+- `viscosity` | اللزوجة | Viscosity
+- `oil_grade` | درجة الزيت | Oil grade (viscosity number)
+- `viscosity_index` | مؤشر اللزوجة | Viscosity index
+- `monograde_oil` | الزيت أحادي الدرجة | Monograde (straight grade) oil
+- `multigrade_oil` | الزيت متعدد الدرجات | Multigrade (multiviscosity) oil
+- `heat_budget` | ميزانية الحرارة | Heat budget (thermal distribution) of an engine
+- `engine_hot_spot` | البقعة الساخنة | Engine hot spot
+- `propeller_pitch` | خطوة المروحة | Propeller pitch
+- `geometric_pitch` | الخطوة الهندسية | Geometric pitch
+- `effective_pitch` | الخطوة الفعلية | Effective pitch
+- `propeller_slip` | انزلاق المروحة | Propeller slip
+- `thrust_bending` | انحناء الدفع | Thrust bending force
+- `torque_bending` | انحناء العزم | Torque bending force
+- `aerodynamic_twisting_moment` | عزم الالتواء الهوائي | Aerodynamic twisting moment
+- `centrifugal_twisting_moment` | عزم الالتواء الطارد | Centrifugal twisting moment
+- `stress` | الإجهاد | Stress
+- `strain` | الانفعال | Strain
+- `tension_stress` | الشد | Tension
+- `compression_stress` | الضغط (إجهاد) | Compression
+- `torsion_stress` | الالتواء (إجهاد) | Torsion
+- `shear_stress` | القص | Shear
+- `bending_stress` | الانحناء (إجهاد) | Bending
+- `fairing` | الغطاء الانسيابي | Fairing
+- `fillet` | الحشوة الانسيابية | Fillet
+- `stressed_panel` | اللوح المحمَّل | Stressed panel
 - `private_pilot_certificate` | شهادة الطيار الخاص | Private pilot certificate
 - `pilot_in_command` | قائد الطائرة | Pilot in command (PIC)
 - `category_class_rating` | تأهيل الفئة والصنف | Category and class rating
@@ -1854,6 +2030,31 @@
 - `land_breeze` | نسيم البر | Land breeze
 - `ridge` | امتداد المرتفع | Ridge
 - `trough` | الأخدود الجوي | Trough
+- `sea_breeze_front` | جبهة نسيم البحر | Sea breeze front
+- `eddy` | دوامة هوائية | Eddy
+- `leeward_side` | الجهة المحمية من الريح | Leeward side
+- `dust_storm` | العاصفة الغبارية | Dust storm
+- `sandstorm` | العاصفة الرملية | Sandstorm
+- `slant_range_visibility` | الرؤية المائلة | Slant range visibility
+- `haboob` | الهبوب | Haboob
+- `dust_devil` | الزوبعة الغبارية | Dust devil
+- `water_vapor` | بخار الماء | Water vapor
+- `relative_humidity` | الرطوبة النسبية | Relative humidity
+- `condensation` | التكاثف | Condensation
+- `air_parcel` | فقاعة الهواء | Air parcel
+- `lapse_rate` | معدل نزول الحرارة | Lapse rate
+- `conditional_instability` | عدم الاستقرار المشروط | Conditional instability
+- `surface_based_inversion` | الانقلاب السطحي | Surface-based inversion
+- `cirrus_cloud` | الغيوم السمحاقية | Cirrus (cirriform) cloud
+- `stratocumulus` | الغيوم الطبقية الركامية | Stratocumulus
+- `nimbostratus` | الغيوم الطبقية المزنية | Nimbostratus
+- `altostratus` | الغيوم الطبقية المتوسطة | Altostratus
+- `altocumulus` | الغيوم الركامية المتوسطة | Altocumulus
+- `cirrostratus` | الغيوم السمحاقية الطبقية | Cirrostratus
+- `cirrocumulus` | الغيوم السمحاقية الركامية | Cirrocumulus
+- `towering_cumulus` | الغيوم الركامية البرجية | Towering cumulus
+- `embedded_thunderstorm` | العاصفة المطمورة | Embedded thunderstorm
+- `deicing_fluid` | سائل إزالة الجليد | Deicing fluid
 
 ## القطع (id | عربي) — من content/catalog/parts.json
 

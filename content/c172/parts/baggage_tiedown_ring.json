@@ -1,0 +1,117 @@
+{
+ "id": "baggage_tiedown_ring",
+ "no": 210,
+ "section": 1,
+ "group": "S",
+ "ata": "25",
+ "name_ar": "حلقة تثبيت الأمتعة",
+ "name_en": "Baggage tie-down ring",
+ "function_ar": "حلقة معدنية مثبتة في حيّز الأمتعة تُربط بها أشرطة الشبكة، فتنقل شدّها إلى الطائرة.",
+ "function_en": "A metal ring fixed in the baggage space: the straps of the net are tied to it, and it carries their pull into the airplane.",
+ "description_ar": "حلقة تثبيت الأمتعة (Tie-down ring, ATA 25) برغي رأسه حلقة، ويسمى برغي العين (Eyebolt). يمر بها شريط شبكة الأمتعة، فينتقل شدّه إلى الأرضية أو الجانب. وهذا النوع من البراغي مصنوع لحمل شدّ خارجي. لشبكة الأمتعة في 172S ست حلقات: اثنتان على الأرضية قرب الجانبين أمام باب الأمتعة بقليل، واثنتان على الأرضية إلى الخلف وأقرب إلى الوسط، واثنتان تحت الزجاج الخلفي. أي حلقات تستعمل؟ يختلف ذلك بحسب منطقة الأمتعة وارتفاعها، ودليل الطائرة يحدده. والحلقات لا تزيد الوزن المسموح: حد المنطقتين معاً يبقى {{fact:bag.total_max}}. عملها أن تمسك الحمل في مكانه. فالحمل الذي ينزلق يغيّر مركز الثقل، والحمل الذي يطير إلى الأمام يصيب الركاب. مثال من الساحة: ربط طالب الأشرطة كلها بالحلقتين الخلفيتين على الأرضية، والحقيبة قرب المقعد الخلفي. هز الحقيبة بيده فتحركت إلى الأمام. ربط الشريطين الأماميين بالحلقتين أمام الباب، ثم هزها من جديد فبقيت مكانها.",
+ "description_en": "The baggage tie-down ring (ATA 25) is a bolt with a ring for a head, called an eyebolt. A strap of the baggage net passes through it, and its pull goes into the floor or the side. This kind of bolt is made to carry an outside pull. The baggage net of the 172S has six rings: two on the floor near the sides, a little ahead of the baggage door, two on the floor farther aft and closer to the middle, and two below the rear window. Which rings do you use? That changes with the baggage area and the height of the baggage, and the airplane's handbook states it. The rings do not raise the allowed weight: the limit for both areas together stays {{fact:bag.total_max}}. Their job is to hold the load in its place. A load that slides changes the center of gravity, and a load that flies forward strikes the occupants. A ramp example: a student tied all the straps to the two rear rings on the floor, with the bag near the rear seat. He shook the bag by hand and it moved forward. He tied the two forward straps to the rings ahead of the door, shook it again, and it stayed in place.",
+ "location_ar": "في حيّز الأمتعة خلف المقعد الخلفي: أربع على الأرضية، واثنتان على الجانبين تحت الزجاج الخلفي.",
+ "location_en": "In the baggage space behind the rear seat: four on the floor, and two on the sides below the rear window.",
+ "mesh_nodes": [
+  "baggage_tiedown_ring"
+ ],
+ "camera": {
+  "pos": [
+   -1.22,
+   0.87,
+   0.16
+  ],
+  "target": [
+   -1,
+   0.63,
+   0.42
+  ]
+ },
+ "explode": [
+  0,
+  0.09,
+  -0.09
+ ],
+ "inspection_ar": [
+  "عدّ الحلقات: ست، وكل واحدة في مكانها. ارفع ما فوقها من أمتعة قبل أن تعدّ.",
+  "أمسك كل حلقة وحاول تحريكها بيدك: لا ارتخاء ولا صوت.",
+  "انظر إلى الحلقة وساقها: لا انحناء ولا شق ولا تآكل، ولا حافة حادة تقطع الشريط.",
+  "افحص الأرضية أو الجانب حولها: لا شق، ولا ثقب متوسع، ولا أثر حركة."
+ ],
+ "inspection_en": [
+  "Count the rings: six, each in its place. Lift away any baggage over them before you count.",
+  "Hold each ring and try to move it by hand: no looseness and no rattle.",
+  "Look at the ring and its shank: no bend, no crack, no corrosion, and no sharp edge that would cut the strap.",
+  "Inspect the floor or the side around it: no crack, no enlarged hole, and no sign of movement."
+ ],
+ "pilot_notes_ar": [
+  "اعرف مكان الحلقات الست قبل أن تضع الأمتعة، فالحقائب تستر حلقات الأرضية.",
+  "اختر الحلقات كما يذكر دليل طائرتك، ثم شد الأشرطة وهز الحمل بيدك من كل جهة.",
+  "في الهبوط الاضطراري على الماء يطلب الدليل تثبيت الأغراض الثقيلة في منطقة الأمتعة أو التخلص منها. ما ربطته قبل الإقلاع لا يشغلك وقتها."
+ ],
+ "pilot_notes_en": [
+  "Know where the six rings are before you load the baggage, because the bags hide the rings on the floor.",
+  "Choose the rings as your airplane's handbook states, then tighten the straps and shake the load by hand from every side.",
+  "For a ditching, the handbook asks you to secure or get rid of heavy objects in the baggage area. What you tied down before takeoff will not take your attention then."
+ ],
+ "related": [
+  "baggage_compartment",
+  "baggage_net",
+  "floor_panel",
+  "baggage_door",
+  "rear_window"
+ ],
+ "lessons": [
+  "P037",
+  "P038",
+  "P018"
+ ],
+ "facts_used": [
+  "bag.total_max"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, pp. 6-9 and 6-19; Section 3, pp. 3-8 and 3-24"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-8, Figure 6-4 (p. 6-10) and p. 6-20; Section 7, p. 7-14; Section 3, pp. 3-6 and 3-15"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-51 (p. 7-10)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-39"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-14"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد الحلقات ست.",
+   "reason": "القسم 6 وFigure 6-4 يعدّان ست نقاط لربط الشبكة، وقائمة المعدات في NAV III (p. 6-19) تذكر طقماً من عشر حلقات بلا شرح؛ لذلك يقول النص إن الست لشبكة الأمتعة، ويُطابق العدد مع الطائرة."
+  },
+  {
+   "claim_ar": "شكل الحلقة: عين مستديرة على قاعدة وساق قصيرة، ومقاسها.",
+   "reason": "الدليل يسميها برغي عين (Eyebolt) أو حلقة ولا يعطي شكلاً ولا مقاساً؛ الشكل من اختيار الرسم ويُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "ارتفاع الحلقتين تحت الزجاج الخلفي.",
+   "reason": "Figure 6-4 يرسمهما فوق أعلى باب الأمتعة بلا مقاس؛ الارتفاع في المجسّم مقروء من الرسم تقريباً، ويُطابق مع صور الطائرة."
+  },
+  {
+   "claim_ar": "ما يثبت الحلقة من تحت الأرضية أو خلف الجانب.",
+   "reason": "لا مصدر عام يبيّنه؛ لم يُذكر في النص، ويُطابق مع دليل الصيانة."
+  }
+ ]
+}

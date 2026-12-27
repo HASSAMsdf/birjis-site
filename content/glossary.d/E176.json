@@ -1,0 +1,90 @@
+[
+ {
+  "id": "orthographic_projection",
+  "en": "Orthographic projection",
+  "ar": "الإسقاط المتعامد",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طريقة ترتيب المساقط كأن صندوقاً شفافاً حول القطعة فُتح وبُسط على الورقة"
+ },
+ {
+  "id": "third_angle_projection",
+  "en": "Third-angle projection",
+  "ar": "إسقاط الزاوية الثالثة",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسقط العلوي فوق الأمامي والأيمن إلى يمينه، وهو المعتاد في الرسومات الأمريكية"
+ },
+ {
+  "id": "first_angle_projection",
+  "en": "First-angle projection",
+  "ar": "إسقاط الزاوية الأولى",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسقط العلوي تحت الأمامي والأيمن إلى يساره"
+ },
+ {
+  "id": "sectional_view",
+  "en": "Sectional view (section)",
+  "ar": "المقطع",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ رسم وجه القطعة كأنها قُطعت بمستوى"
+ },
+ {
+  "id": "half_section",
+  "en": "Half section",
+  "ar": "نصف المقطع",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قطع حتى المحور فقط: نصف يظهر داخله ونصف يظهر خارجه"
+ },
+ {
+  "id": "revolved_section",
+  "en": "Revolved section",
+  "ar": "المقطع المُدار",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وجه القطع مُدار ومرسوم فوق المسقط نفسه"
+ },
+ {
+  "id": "removed_section",
+  "en": "Removed section",
+  "ar": "المقطع المنقول",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ وجه القطع مرسوم إلى جانب المسقط، وقد يكون مكبّراً"
+ },
+ {
+  "id": "cutting_plane_line",
+  "en": "Cutting-plane line",
+  "ar": "خط القطع",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يحدد أين قُطعت القطعة ومن أي جهة يُنظر إليها"
+ },
+ {
+  "id": "hidden_line",
+  "en": "Hidden line",
+  "ar": "خط الحافة المخفية",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شرطات قصيرة متساوية لحافة يغطيها سطح آخر"
+ },
+ {
+  "id": "phantom_line",
+  "en": "Phantom line",
+  "ar": "خط الوضع البديل",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شرطة طويلة وشرطتان قصيرتان: وضع آخر للقطعة أو مكان قطعة غير مرسومة"
+ },
+ {
+  "id": "break_line",
+  "en": "Break line",
+  "ar": "خط الكسر",
+  "ata": "20",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يبيّن أن جزءاً من طول القطعة لم يُرسم"
+ }
+]

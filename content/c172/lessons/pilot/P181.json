@@ -1,0 +1,323 @@
+{
+ "id": "P181",
+ "track": "pilot",
+ "section": 1,
+ "module": "P19",
+ "order": 181,
+ "title_ar": "فرط التنفس",
+ "title_en": "Hyperventilation",
+ "acs": [
+  "I.H"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح معنى فرط التنفس، ولماذا يحتاج الجسم إلى مقدار متوازن من ثاني أكسيد الكربون.",
+  "أن يصف الحلقة التي يغذي فيها الخوف التنفس السريع، ويغذي فيها التنفس السريع الخوف.",
+  "أن يستعيد تنفسه الطبيعي بالنفس البطيء والكلام المسموع وهو يقود الطائرة.",
+  "أن يفرق في قراره بين فرط التنفس ونقص الأكسجين، ويستبعد الأخطر أولاً."
+ ],
+ "objectives_en": [
+  "Explain what hyperventilation is, and why the body needs a balanced amount of carbon dioxide.",
+  "Describe the circle in which fear feeds fast breathing and fast breathing feeds fear.",
+  "Bring breathing back to normal by slow breaths and talking aloud, while flying the airplane.",
+  "Tell hyperventilation from hypoxia when deciding what to do, and rule out the more urgent one first."
+ ],
+ "summary_ar": "دوخة ووخز في الأصابع وإحساس بالاختناق، والهواء حولك كافٍ. السبب أحياناً أنك تتنفس أكثر مما تحتاج. هنا تفهم لماذا يضر التنفس الزائد، وكيف يغذي الخوف هذه الحلقة، وكيف تكسرها وأنت تقود.",
+ "summary_en": "Dizziness, tingling fingers and a feeling of suffocation, while the air around you is plenty. Sometimes the cause is that you breathe more than you need. Here you learn why too much breathing does harm, how fear feeds this circle, and how to break it while you fly.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "أنت تتدرب وحدك. اشتد الاضطراب، ولم تجد المطار حيث توقعته. بعد دقائق تشعر بدوخة ووخز في أصابعك، وكأن الهواء لا يكفيك. تظن أن في الطائرة عطلاً، والسبب نفَسك أنت.\n\nفرط التنفس (Hyperventilation) أن تتنفس أسرع وأعمق مما يحتاجه جسمك. وهو يحدث للطيارين أكثر مما يُظن. نادراً ما يعجزهم تماماً، لكنه يخيف من لا يعرفه، والخوف يزيده. ومن يعرفه يستطيع أن يوقفه بنفسه.",
+   "text_en": "You are training alone. The turbulence got worse, and you did not find the airport where you expected it. After a few minutes you feel dizzy, your fingers tingle, and it is as if you cannot get enough air. You think something in the airplane has failed, but the cause is your own breathing.\n\nHyperventilation means breathing faster and deeper than your body needs. It happens to pilots more often than people think. It rarely disables them completely, but it frightens those who do not know it, and fear makes it worse. Whoever knows it can stop it himself."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يختل؟",
+   "heading_en": "What goes out of balance?",
+   "text": "خلايا جسمك تنتج ثاني أكسيد الكربون (Carbon dioxide). يحمله الدم إلى الرئة، ثم تخرجه مع الزفير. وهو ليس فضلات فقط: مقداره في الدم هو الذي ينظم سرعة نفسك وعمقه. فإذا زاد تنفست أكثر، وإذا نقص تنفست أقل. جسمك يحتاج إلى مقدار متوازن منه، لا إلى التخلص منه كله.\n\nحين تتنفس أكثر من حاجتك يخرج منه أكثر مما تنتج، فينقص في الدم. وعندها تضيق الأوعية الدموية، فيصل إلى الخلايا أكسجين أقل. لهذا تشعر بأعراض تشبه نقص الأكسجين، مع أنك تتنفس كثيراً والهواء كافٍ.",
+   "text_en": "The cells of your body produce carbon dioxide. The blood carries it to the lungs, and you breathe it out. It is not only waste: its amount in the blood is what regulates how fast and how deep you breathe. When it rises you breathe more, and when it falls you breathe less. Your body needs a balanced amount of it, not to be rid of it all.\n\nWhen you breathe more than you need, more of it leaves than you produce, so it runs low in the blood. The blood vessels then narrow, and less oxygen reaches the cells. That is why you feel symptoms like those of hypoxia, although you are breathing a lot and the air is plenty."
+  },
+  {
+   "type": "text",
+   "heading": "حلقة تغذي نفسها",
+   "heading_en": "A circle that feeds itself",
+   "text": "تبدأ الحلقة بموقف متوتر لم تتوقعه. يسرع نفَسك دون أن تنتبه. ثم تأتي الدوخة، والوخز في اليدين والقدمين، والنعاس، وإحساس بالبرد أو الحر، وتشوش في النظر، وإحساس بالاختناق. فتظن أنك تحتاج إلى هواء أكثر، وتتنفس أسرع. وهكذا يزيد العلاج الخاطئ المشكلة.\n\nإن استمرت الحلقة فقد تأتي تشنجات مؤلمة في العضلات، ثم فقدان الوعي، وعندها يستعيد الجسم وحده السيطرة على التنفس. في الجو لا تسمح للأمر بأن يصل إلى هناك.",
+   "text_en": "The circle begins with a tense situation that you did not expect. Your breathing speeds up without your noticing. Then come dizziness, tingling in the hands and feet, drowsiness, a feeling of cold or heat, blurred sight, and a feeling of suffocation. So you think you need more air, and you breathe faster. In this way the wrong cure makes the problem bigger.\n\nIf the circle goes on, painful muscle spasms may come, then loss of consciousness, and at that point the body takes back control of breathing on its own. In the air you do not let it get that far."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "breath_circle",
+   "caption": "سجل دقائق متوترة: النفَس فوق، وثاني أكسيد الكربون تحته، ووعاء دموي مكبّر.",
+   "caption_en": "The record of some tense minutes: breathing above, carbon dioxide below it, and one blood vessel enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "نفَس هادئ: ما يخرج من ثاني أكسيد الكربون يساوي ما ينتجه الجسم، فيبقى مقداره متوازناً.",
+     "text_en": "Calm breathing: as much carbon dioxide leaves as the body produces, so its amount stays balanced."
+    },
+    {
+     "at": 0.18,
+     "show": 0.42,
+     "text": "موقف متوتر يسرع النفَس: يخرج ثاني أكسيد الكربون أكثر مما يُنتج، فينزل خطه عن الشريط الأخضر.",
+     "text_en": "A tense moment speeds the breath: more carbon dioxide leaves than is produced, and its line drops below the green band."
+    },
+    {
+     "at": 0.44,
+     "show": 0.62,
+     "text": "الوعاء يضيق، ويقل الأكسجين الواصل، فتأتي الدوخة والوخز. والخوف يسرع النفَس أكثر.",
+     "text_en": "The vessel narrows and less oxygen gets through, so dizziness and tingling come. Fear makes the breath even faster."
+    },
+    {
+     "at": 0.64,
+     "show": 0.8,
+     "text": "يبطئ الطيار نفَسه ويتكلم بصوت مسموع، فيبدأ ثاني أكسيد الكربون بالصعود.",
+     "text_en": "The pilot slows his breathing and talks aloud, and the carbon dioxide starts to rise."
+    },
+    {
+     "at": 0.88,
+     "show": 1,
+     "text": "بعد دقائق قليلة يعود المقدار المتوازن، ويتسع الوعاء، وتزول الأعراض.",
+     "text_en": "After a few minutes the balanced amount is back, the vessel opens, and the symptoms go."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "كيف تكسر الحلقة وأنت تقود؟",
+   "title_en": "How do you break the circle while flying?",
+   "items": [
+    "طر الطائرة أولاً: ثبّت الموقف، ووازنها بعجلة الموازنة حتى تخف يدك عن المقود.",
+    "انتبه إلى نفَسك: هل هو أسرع وأعمق مما يحتاجه شخص جالس؟",
+    "أبطئه بإرادتك، وارجع إلى نفَس عادي. هذا أفضل علاج، وأفضل وقاية أيضاً.",
+    "تكلم بصوت مسموع: اقرأ قائمة الفحص، أو صف ما تفعله، أو كلم المراقبة الجوية. من يتكلم لا يستطيع أن يلهث.",
+    "انتظر دقائق قليلة. الأعراض تخف سريعاً بعد أن يعود النفَس إلى طبيعته.",
+    "إن لم تخف فقد يكون السبب شيئاً آخر: عاملها كنقص في الأكسجين أو تسمم بأول أكسيد الكربون، واهبط."
+   ],
+   "items_en": [
+    "Fly the airplane first: steady the attitude, and trim it with the trim wheel so your hand can relax on the yoke.",
+    "Notice your breathing: is it faster and deeper than a seated person needs?",
+    "Slow it down deliberately and return to normal breathing. This is the best cure, and the best prevention too.",
+    "Talk aloud: read the checklist, describe what you are doing, or call air traffic control. Someone who is talking cannot pant.",
+    "Wait a few minutes. The symptoms ease quickly once breathing is back to normal.",
+    "If they do not ease, the cause may be something else: treat it as hypoxia or carbon monoxide poisoning, and land."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "فرط تنفس أم نقص أكسجين؟",
+   "heading_en": "Hyperventilation or hypoxia?",
+   "text": "الأعراض الأولى متشابهة، وقد يحدث الاثنان معاً. اسأل نفسك عن الارتفاع. عند شخص سليم تبدأ الآثار الواضحة لنقص الأكسجين بسبب الارتفاع من نحو {{fact:aeromed.hypoxia_significant_alt}} (الدرس P180). فإن كنت أدنى من ذلك بكثير وكان الموقف متوتراً، فالأقرب هو فرط التنفس. لكن أول أكسيد الكربون يعمل على أي ارتفاع. فإن كانت التدفئة مفتوحة أو شممت عادماً فابدأ بخطوات الدرس P027.\n\nوإن كنت تستعمل الأكسجين الإضافي فالترتيب مهم: اضبط الجهاز على أكسجين صافٍ فوراً، ثم افحص الجهاز وتدفقه، ثم أبطئ نفَسك. تستبعد نقص الأكسجين أولاً لأنه لا ينتظر. وإن كنت عالياً بلا أكسجين وشككت، فانزل وأبطئ نفَسك معاً. النزول لا يضر من كان نفَسه سريعاً، والانتظار قد يضر من نقص أكسجينه.",
+   "text_en": "The first symptoms are alike, and both can happen together. Ask yourself about the altitude. In a healthy person the clear effects of hypoxic hypoxia start at about {{fact:aeromed.hypoxia_significant_alt}} (Lesson P180). If you are far below that and the situation was tense, hyperventilation is more likely. But carbon monoxide works at any altitude. If the heat is on, or you smelled exhaust, begin with the steps of Lesson P027.\n\nIf you are using supplemental oxygen, the order matters: set the system to pure oxygen at once, then check the system and its flow, then slow your breathing. You rule out hypoxia first because it does not wait. If you are high without oxygen and in doubt, descend and slow your breathing together. A descent does no harm to someone who is breathing fast, and waiting may harm someone who is short of oxygen."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "وماذا عن الكيس الورقي؟",
+   "title_en": "What about the paper bag?",
+   "text": "تذكر كتب الطيران أن التنفس داخل كيس ورقي يعيد ثاني أكسيد الكربون أسرع. لكن الهواء الذي تعيد تنفسه فيه أكسجين أقل. فإن أخطأت التشخيص، وكان السبب نقص الأكسجين، فقد يزيد الكيس حالك سوءاً. وأنت تحتاج إلى يديك للقيادة. النفَس البطيء والكلام يكفيان عادة، ولا خطر فيهما.",
+   "text_en": "Aviation books mention that breathing into a paper bag brings the carbon dioxide back faster. But the air you breathe again has less oxygen in it. If your diagnosis is wrong and the cause is hypoxia, the bag may make you worse. And you need your hands to fly. Slow breathing and talking are usually enough, and there is no danger in them."
+  },
+  {
+   "type": "text",
+   "heading": "في سيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "عادات القمرة الجيدة تحميك من هذه الحلقة. اقرأ قوائم الفحص بصوت مسموع ولو كنت وحدك، فالكلام يضبط النفَس. ووازن الطائرة مبكراً بعجلة الموازنة: اليد المشدودة على المقود طوال الطريق تزيد التوتر. وزر الإرسال على المقود تحت إصبعك، فكلمة واحدة مع المراقبة الجوية تعني مساعدة وتعني نفَساً أهدأ.\n\nوافتح فتحة الهواء النقي القابلة للتوجيه، وهي الفتحة العلوية قرب الزجاج الأمامي. الهواء النقي لا يعالج فرط التنفس نفسه، لكنه الخطوة الصحيحة إن كان السبب غازاً، فلا تخسر شيئاً. ثم خفف الحمل: ارجع إلى معلم تعرفه، أو اطلب اتجاهاً إلى المطار.",
+   "text_en": "Good cockpit habits protect you from this circle. Read the checklists aloud even when you are alone, because talking steadies your breathing. Trim the airplane early with the trim wheel: a hand that grips the yoke all the way adds to the tension. The transmit switch is on the yoke under your finger, so one call to air traffic control means help, and it means calmer breathing too.\n\nOpen the overhead vent. Fresh air does not cure hyperventilation itself, but it is the right step if the cause is a gas, so you lose nothing. Then cut the workload: go back to a landmark you know, or ask for a heading to the airport."
+  },
+  {
+   "type": "cockpit",
+   "label": "على اللوحة: الموازنة، وزر الإرسال، والهواء",
+   "label_en": "On the panel: trim, the transmit switch, and air",
+   "panel": "nxi",
+   "hotspots": [
+    "trim_wheel_indicator",
+    "mic_switch",
+    "cabin_air"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على المجسم: زر الإرسال وفتحة الهواء العلوية",
+   "label_en": "Show on the model: the transmit switch and the overhead vent",
+   "parts": [
+    "ptt_switch",
+    "trim_wheel_indicator",
+    "overhead_vent"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "check",
+   "q_ar": "راكبك خائف من الاضطراب، يتنفس بسرعة، ويقول إن يديه تخدران. ماذا تفعل؟",
+   "q_en": "Your passenger is afraid of the turbulence, breathes fast, and says his hands are going numb. What do you do?",
+   "a_ar": "كلمه بهدوء واجعله يتكلم: اطلب منه أن يصف لك ما يراه على الأرض، أو أن يتنفس معك ببطء. الكلام يبطئ النفَس. وابحث عن هواء أهدأ. فإن لم يتحسن خلال دقائق فاهبط.",
+   "a_en": "Speak to him calmly and get him talking: ask him to describe what he sees on the ground, or to breathe slowly with you. Talking slows the breath. Look for smoother air. If he does not improve within a few minutes, land."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أن تأخذ أنفاساً أعمق لأنك تشعر بالاختناق، فتزيد المشكلة. وأن تترك الطائرة وتنشغل بجسمك. وأن تقول «هذا توتر فقط» وأنت على ارتفاع عالٍ أو والتدفئة مفتوحة، دون أن تستبعد نقص الأكسجين وأول أكسيد الكربون. وأن تخجل من طلب المساعدة، والكلام نفسه جزء من العلاج.",
+   "text_en": "Taking deeper breaths because you feel you are suffocating, which makes it worse. Leaving the airplane and busying yourself with your body. Saying \"it is only nerves\" while you are high or the heat is on, without ruling out hypoxia and carbon monoxide. Being ashamed to ask for help, when talking is itself part of the cure."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "التنفس الزائد يخرج ثاني أكسيد الكربون أكثر مما ينبغي، فتضيق الأوعية، وتأتي أعراض تخيفك، فتسرع أكثر. اكسر الحلقة: طر الطائرة، وأبطئ نفَسك، وتكلم بصوت مسموع. وإن كنت عالياً أو شككت بغاز فاستبعد الأخطر أولاً. وإن لم تتحسن خلال دقائق فاهبط.",
+   "text_en": "Too much breathing removes more carbon dioxide than it should, the vessels narrow, symptoms come that frighten you, and you breathe even faster. Break the circle: fly the airplane, slow your breathing, and talk aloud. If you are high or suspect a gas, rule out the more urgent cause first. If you do not improve within a few minutes, land."
+  }
+ ],
+ "key_terms": [
+  "hyperventilation",
+  "carbon_dioxide",
+  "hypoxia",
+  "hypoxic_hypoxia",
+  "supplemental_oxygen",
+  "carbon_monoxide",
+  "fresh_air_vent"
+ ],
+ "facts_used": [
+  "aeromed.hypoxia_significant_alt"
+ ],
+ "parts": [
+  "ptt_switch",
+  "trim_wheel_indicator",
+  "overhead_vent"
+ ],
+ "cockpit": [
+  "trim_wheel_indicator",
+  "mic_switch",
+  "cabin_air"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي ينقص في الدم عند فرط التنفس؟",
+   "q_en": "What runs low in the blood in hyperventilation?",
+   "choices_ar": [
+    "أول أكسيد الكربون",
+    "ثاني أكسيد الكربون",
+    "الماء",
+    "الخلايا الحمراء"
+   ],
+   "choices_en": [
+    "Carbon monoxide",
+    "Carbon dioxide",
+    "Water",
+    "Red cells"
+   ],
+   "answer": 1,
+   "explain_ar": "التنفس الزائد يخرج ثاني أكسيد الكربون أكثر مما ينتجه الجسم. ولا تخلط بينه وبين أول أكسيد الكربون، وهو غاز سام من العادم.",
+   "explain_en": "Too much breathing removes more carbon dioxide than the body produces. Do not confuse it with carbon monoxide, the poisonous gas from the exhaust."
+  },
+  {
+   "q_ar": "لماذا تغذي الحلقة نفسها؟",
+   "q_en": "Why does the circle feed itself?",
+   "choices_ar": [
+    "لأن المحرك يستهلك الهواء",
+    "لأن الارتفاع يزيد وحده",
+    "لأن الأعراض تخيف الطيار فيتنفس أسرع",
+    "لأن الأذن تنسد"
+   ],
+   "choices_en": [
+    "Because the engine uses up the air",
+    "Because the altitude rises by itself",
+    "Because the symptoms frighten the pilot and he breathes faster",
+    "Because the ear gets blocked"
+   ],
+   "answer": 2,
+   "explain_ar": "إحساس الاختناق يدفعه إلى نفَس أكثر، فينقص ثاني أكسيد الكربون أكثر.",
+   "explain_en": "The feeling of suffocation pushes him to breathe more, and the carbon dioxide falls further."
+  },
+  {
+   "q_ar": "أنت منخفض والموقف متوتر، وبدأ وخز في أصابعك ونفَسك سريع. ما أفضل تصرف؟",
+   "q_en": "You are low, the situation is tense, your fingers start to tingle and you breathe fast. What is the best action?",
+   "choices_ar": [
+    "تقود الطائرة وتبطئ نفَسك وتتكلم بصوت مسموع",
+    "تأخذ أعمق نفَس ممكن مرات متتالية",
+    "تحبس نفَسك حتى تهبط",
+    "تترك المقود وتستريح"
+   ],
+   "choices_en": [
+    "Fly the airplane, slow your breathing and talk aloud",
+    "Take the deepest breaths you can, one after another",
+    "Hold your breath until you land",
+    "Let go of the yoke and rest"
+   ],
+   "answer": 0,
+   "explain_ar": "النفَس العادي هو العلاج، والكلام يفرضه عليك. والقيادة تبقى أولاً.",
+   "explain_en": "Normal breathing is the cure, and talking forces it on you. Flying still comes first."
+  },
+  {
+   "q_ar": "طيار يستعمل الأكسجين الإضافي شعر بالدوخة. ما أول ما يفعله؟",
+   "q_en": "A pilot using supplemental oxygen feels dizzy. What does he do first?",
+   "choices_ar": [
+    "يغلق الأكسجين",
+    "يتنفس داخل كيس",
+    "ينتظر دقائق",
+    "يضبط الجهاز على أكسجين صافٍ ثم يفحصه"
+   ],
+   "choices_en": [
+    "Turn the oxygen off",
+    "Breathe into a bag",
+    "Wait a few minutes",
+    "Set the system to pure oxygen, then check it"
+   ],
+   "answer": 3,
+   "explain_ar": "قد يكون الجهاز معطلاً والسبب نقص الأكسجين. لذلك يستبعده أولاً ثم يهتم بسرعة نفَسه.",
+   "explain_en": "The system may have failed and the cause may be hypoxia. So he rules that out first, then attends to his breathing rate."
+  },
+  {
+   "q_ar": "لماذا لا يكون الكيس الورقي أول ما تلجأ إليه في الطائرة؟",
+   "q_en": "Why is the paper bag not the first thing to turn to in the airplane?",
+   "choices_ar": [
+    "لأنه ممنوع في كل البلدان",
+    "لأنه يرفع ضغط المقصورة",
+    "لأن هواءه أقل أكسجيناً، فقد يضر إن كان السبب نقص الأكسجين",
+    "لأنه يبرد الجسم"
+   ],
+   "choices_en": [
+    "Because it is forbidden in every country",
+    "Because it raises the cabin pressure",
+    "Because its air has less oxygen, so it may harm you if the cause is hypoxia",
+    "Because it cools the body"
+   ],
+   "answer": 2,
+   "explain_ar": "الأعراض متشابهة، والخطأ في التشخيص ممكن. النفَس البطيء والكلام يعملان بلا هذا الخطر.",
+   "explain_en": "The symptoms are alike, and a wrong diagnosis is possible. Slow breathing and talking work without that danger."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, Hyperventilation, pp. 17-4 to 17-5"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-3 Hyperventilation in Flight, p. 8-1-6; 8-1-2 (hypoxia), p. 8-1-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, Hyperventilation, p. 16-2"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task H, Human Factors"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الكيس الورقي قد يزيد الحال سوءاً إن كان السبب نقص الأكسجين، فلا يكون أول ما يلجأ إليه الطيار.",
+   "reason": "استنتاج من AIM 8-1-3c (الأعراض الأولى متشابهة وقد يحدث الاثنان معاً). أما PHAK 17-5 وAIM 8-1-3b فيذكران الكيس علاجاً بلا هذا التحذير. ينتظر رأي مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

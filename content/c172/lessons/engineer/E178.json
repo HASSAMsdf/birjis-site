@@ -1,0 +1,311 @@
+{
+ "id": "E178",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 178,
+ "title_ar": "وسم القطع المفكوكة",
+ "title_en": "Tagging removed parts",
+ "ata": [
+  "20"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يفرّق بين القطعة الصالحة والقابلة للإصلاح والمرفوضة، ويعرف على ماذا يقوم الحكم.",
+  "أن يكتب بطاقة تكفي فنياً لم يحضر الفك.",
+  "أن يربط البطاقة في وقتها ويضع كل قطعة في مكانها.",
+  "أن يشرح لماذا لا تُركّب قطعة بلا تاريخ."
+ ],
+ "objectives_en": [
+  "Tell apart a serviceable, a repairable and a rejected part, and know what the judgment rests on.",
+  "Write a tag that is enough for a technician who was not there.",
+  "Tie the tag at the right time and put each part in its place.",
+  "Explain why a part without a history is not fitted."
+ ],
+ "summary_ar": "القطعة لا تقول من أين جاءت ولا لماذا فُكت. البطاقة تقول ذلك: حالتها، ومكانها، وعيبها، ومن فكها. وقطعة ضاعت قصتها لا تعود إلى الطائرة.",
+ "summary_en": "A part does not say where it came from or why it was removed. The tag does: its state, its place, its defect and who removed it. And a part that has lost its story does not go back to the aircraft.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطعتان على رف واحد",
+   "heading_en": "Two parts on one shelf",
+   "text": "على رف الورشة مولدان متناوبان (Alternator) فُكّا من طائرتي 172S. الأول سليم، فُك ليصل الفني إلى ما خلفه. والثاني توقف عن الشحن. الاثنان نظيفان، وبالحجم والشكل نفسيهما. ومن فكّهما في إجازة اليوم.\n\nأيهما تركّب؟ لا يجيبك المعدن. تجيبك ورقة صغيرة كان يجب أن تُربط بكل منهما لحظة الفك. هذه هي بطاقة القطعة (Part tag)، وهي ذاكرة القطعة حين تترك طائرتها.",
+   "text_en": "On the shelf of the workshop lie two alternators, removed from two 172S aircraft. The first is good; it was removed so that the technician could reach what is behind it. The second stopped charging. Both are clean, and of the same size and shape. And the one who removed them is on leave today.\n\nWhich one do you fit? The metal does not answer. The answer is on a small paper that should have been tied to each of them at the moment of removal. This is the part tag, the memory of a part when it leaves its aircraft."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث حالات وثلاثة أماكن",
+   "heading_en": "Three states and three places",
+   "text": "بعد الفك والتنظيف والفحص تقع القطعة في واحدة من ثلاث حالات.\n\nصالحة (Serviceable): فُحصت وقيست، وهي ضمن حدود دليل الصانع، فيجوز تركيبها.\n\nقابلة للإصلاح (Repairable): فيها عيب، لكن الدليل يصف له إصلاحاً. لا تُركّب اليوم، بل تذهب إلى من يحق له إصلاحها، وقد تعود صالحة ومعها وثيقتها.\n\nمرفوضة (Rejected): عيبها خارج الحدود ولا إصلاح له. لا تعود إلى طائرة أبداً.\n\nالحالتان الأخيرتان معاً هما القطعة غير الصالحة (Unserviceable). والحكم للدليل وللقياس، لا للشكل ولا للخبرة وحدها. ولكل حالة مكانها: لا يجتمع الصالح مع غيره على رف واحد.",
+   "text_en": "After removal, cleaning and inspection a part falls into one of three states.\n\nServiceable: it was inspected and measured, it is within the limits of the manufacturer's manual, and it may be fitted.\n\nRepairable: it has a defect, but the manual describes a repair for it. It is not fitted today; it goes to those who are allowed to repair it, and it may come back serviceable, with its document.\n\nRejected: its defect is outside the limits and there is no repair for it. It never goes back to an aircraft.\n\nThe last two together are the unserviceable parts. The manual and the measurement judge, not the looks, and not experience alone. And each state has its place: a good part does not share a shelf with the others."
+  },
+  {
+   "type": "steps",
+   "title": "ماذا تكتب على البطاقة",
+   "title_en": "What you write on the tag",
+   "items": [
+    "اسم القطعة، ورقمها ورقمها التسلسلي كما هما مكتوبان عليها.",
+    "من أي طائرة أو محرك فُكت، ومن أي مكان: اليسار أم اليمين، والأسطوانة رقم كم.",
+    "لماذا فُكت: للوصول إلى غيرها، أم لعيب، أم لانتهاء عمرها. اكتب العيب كما رأيته، لا كلمة «عطلان» وحدها.",
+    "حالتها اليوم. وإن لم تُفحص بعد فاكتب ذلك بوضوح.",
+    "كم عملت، إن كان لها عمر محدد.",
+    "التاريخ واسمك."
+   ],
+   "items_en": [
+    "The name of the part, and its number and serial number as they are marked on it.",
+    "Which aircraft or engine it came from, and from which place: left or right, and which cylinder.",
+    "Why it was removed: to reach something else, for a defect, or because its life ended. Write the defect as you saw it, not just the word \"bad\".",
+    "Its state today. If it has not been inspected yet, say so clearly.",
+    "How long it has worked, if it has a limited life.",
+    "The date and your name."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "البطاقة تمشي مع القطعة",
+   "heading_en": "The tag travels with the part",
+   "text": "اربط البطاقة قبل أن تترك القطعة يدك، لا في آخر النهار. ولا تنزعها قبل التركيب. والمسامير والصواميل الصغيرة توضع في وعاء عليه الاسم نفسه.\n\nومن أين فُكت القطعة سطر لا يُهمل. أذرع التوصيل (Connecting rods) مثلاً تعود إلى الأسطوانة نفسها وبالاتجاه نفسه، ليبقى المحرك متوازناً والقطع متوافقة. فإن ضاع المكان ضاع هذا الشرط، والذراع سليمة.",
+   "text_en": "Tie the tag before the part leaves your hand, not at the end of the day. And keep it tied until the part is fitted. Small screws and nuts go into a container that carries the same name.\n\nWhere the part came from is a line you never skip. Connecting rods, for example, go back to the same cylinder and in the same position, so that the engine stays balanced and the parts keep their fit. If the place is lost, this condition is lost, even though the rod is good."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "tag_tells",
+   "caption": "المعدن لا يقول لماذا فُك. ثلاثة مولدات متشابهة، والبطاقة وحدها تفرّق بينها.",
+   "caption_en": "Metal does not say why it was removed. Three alternators look alike, and only the tag tells them apart.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "ثلاثة مولدات فُكت من ثلاث طائرات. على الطاولة تبدو واحدة.",
+     "text_en": "Three alternators removed from three aircraft. On the bench they look the same."
+    },
+    {
+     "at": 0.17,
+     "show": 0.37,
+     "text": "من فكّها رأى الفرق. واحد سليم، وواحد لا يشحن، وواحد مشقوق من الخلف. فكتب ذلك وربطه بالقطعة.",
+     "text_en": "The one who removed them saw the difference. One is good, one does not charge, one is cracked at the back. So he wrote it down and tied it to the part."
+    },
+    {
+     "at": 0.39,
+     "show": 0.565,
+     "text": "البطاقة تختار المكان: رف الصالح، أو ورشة الإصلاح، أو المرفوضات. ولا مكان يخلط بينها.",
+     "text_en": "The tag chooses the place: the good shelf, the repair shop or the rejects. No place mixes them."
+    },
+    {
+     "at": 0.575,
+     "show": 0.745,
+     "text": "طائرة تحتاج مولداً. يُؤخذ من رف الصالح وحده، وبطاقته معه حتى يُركّب.",
+     "text_en": "An aircraft needs an alternator. It is taken only from the good shelf, with its tag on until it is fitted."
+    },
+    {
+     "at": 0.76,
+     "text": "والآن القطع نفسها بلا بطاقات. واحد منها ما زال مشقوقاً، ولا أحد يعرف أيها. لذلك لا يُركّب أي منها.",
+     "text_en": "Now the same parts without tags. One of them is still cracked, and nobody knows which. So none of them is fitted."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قطع لا تُوسم ولا تُحفظ",
+   "title_en": "Parts that are neither tagged nor kept",
+   "text": "سلك الأمان (Safety wire) والمسمار الفاصل (Cotter pin) لا يعودان. تخلّص منهما فور فكهما، وركّب جديداً. وجودهما بين القطع المحفوظة دعوة إلى استعمالهما مرة ثانية.",
+   "text_en": "Safety wire and cotter pins do not go back. Dispose of them as soon as you remove them, and fit new ones. To find them among the kept parts is an invitation to use them a second time."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المولد المتناوب وذراع التوصيل",
+   "label_en": "Show on the aircraft: the alternator and the connecting rod",
+   "parts": [
+    "alternator_belt",
+    "connecting_rod"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "القطعة محددة العمر",
+   "heading_en": "The life-limited part",
+   "text": "بعض القطع لها حد إلزامي للاستبدال، كما في الدرس E017. وهذه لا يكفي أن تقول إنها سليمة، بل كم بقي من عمرها. لذلك تطلب القواعد الأمريكية ممن يفك قطعة محددة العمر (Life-limited part) أن يضبطها، حتى لا تُركّب بعد انتهاء حدها. والوسم واحد من سبع طرق تذكرها، ومنها السجل والعلامة على القطعة والعزل وإتلاف القطعة عمداً حتى لا تصلح للتركيب.\n\nوفي العراق ارجع إلى أنظمة سلطة الطيران المدني العراقية وإلى إجراءات ورشتك.",
+   "text_en": "Some parts have a mandatory replacement limit, as in lesson E017. For these it is not enough to say that they are good; you must say how much of their life is left. So the U.S. rules require the person who removes a life-limited part to control it, so that it is not installed after it has reached its limit. Tagging is one of seven methods they name; others are record keeping, marking the part, segregation, and mutilating the part on purpose so that it can no longer be fitted.\n\nIn Iraq, go by the regulations of the Iraqi Civil Aviation Authority and the procedures of your workshop."
+  },
+  {
+   "type": "text",
+   "heading": "قطعة بلا تاريخ",
+   "heading_en": "A part without a history",
+   "text": "وجدت على الرف قطعة نظيفة بلا بطاقة. هل تركّبها؟ لا. أنت لا تعرف كم عملت، ولا هل سقطت أو سخنت، ولا لماذا فُكت، ولا من أين جاءت. والعيب قد يكون داخلها، فلا تراه عينك.\n\nوحتى البرغي الصغير يحتاج مصدراً معروفاً: ما لا يمكن تتبعه إلى مصدر معتمد قد يكون رديئاً أو مزيفاً، لأن أحداً لا يستطيع أن يثبت متانته. هذه هي إمكانية التتبع (Traceability).\n\nاعزل القطعة، واكتب عليها «مجهولة التاريخ، لا تُركّب»، واسأل. قد يجد زميلك سجلها، وقد تفحصها جهة مخوّلة وتصدر لها وثيقة. وبلا ذلك لا تعود إلى الطائرة. وإن شككت في مصدرها أصلاً فاقرأ الدرس E181.",
+   "text_en": "You find a clean part on the shelf without a tag. Do you fit it? No. You do not know how long it has worked, whether it was dropped or overheated, why it was removed, or where it came from. And the defect may be inside it, where your eye cannot see it.\n\nEven a small bolt needs a known source: what cannot be traced to an approved source may be substandard or counterfeit, because nobody can prove its strength. This is traceability.\n\nSet the part apart, write on it \"history unknown, do not fit\", and ask. Your colleague may find its record, and an authorized shop may inspect it and issue a document for it. Without that it does not go back to the aircraft. And if you doubt its source in the first place, read lesson E181."
+  },
+  {
+   "type": "check",
+   "q_ar": "فككت قطعة سليمة للوصول إلى ما خلفها، وستعيدها بعد ساعة. هل تحتاج بطاقة؟",
+   "q_en": "You removed a good part to reach another one behind it, and you will put it back in an hour. Does it need a tag?",
+   "a_ar": "نعم. قد يتوقف العمل، أو يأتي غيرك، فتصبح الساعة أسبوعاً. سطران يكفيان: من أين فُكت، وأنها سليمة فُكت للوصول.",
+   "a_en": "Yes. The work may stop, or someone else may come, and the hour becomes a week. Two lines are enough: where it came from, and that it is good and was removed for access."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول أن تؤجل البطاقة إلى آخر العمل، فتكتبها من الذاكرة. والثاني أن تكتب «لا تعمل» بلا وصف، فيفحص غيرك من الصفر. والثالث أن تنزع البطاقة لتقرأها ثم تتركها على الطاولة. والرابع أن تأخذ قطعة من رف المنتظر إصلاحه لأن العمل مستعجل.\n\nالخلاصة: القطعة تترك الطائرة ومعها قصتها. صالحة، أو قابلة للإصلاح، أو مرفوضة، ولكل واحدة مكان. وما لا قصة له لا يُركّب.",
+   "text_en": "The first mistake is to leave the tag to the end of the job and write it from memory. The second is to write \"does not work\" with no description, so that another person has to start from zero. The third is to take the tag off to read it and then leave it on the bench. The fourth is to take a part from the shelf of those waiting for repair because the job is urgent.\n\nIn short: a part leaves the aircraft together with its story. Serviceable, repairable or rejected, and each has a place. And what has no story is not fitted."
+  }
+ ],
+ "key_terms": [
+  "part_tag",
+  "serviceable_part",
+  "repairable_part",
+  "unserviceable_part",
+  "rejected_part",
+  "traceability",
+  "life_limited_part",
+  "maintenance_manual",
+  "cotter_pin",
+  "safety_wire"
+ ],
+ "facts_used": [],
+ "parts": [
+  "alternator_belt",
+  "connecting_rod"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "متى تُربط بطاقة القطعة؟",
+   "q_en": "When is the part tag tied on?",
+   "choices_ar": [
+    "عند إرسالها إلى الإصلاح فقط",
+    "لحظة فكها، قبل أن تترك اليد",
+    "بعد تنظيف الورشة",
+    "عندما يسأل عنها المفتش"
+   ],
+   "choices_en": [
+    "Only when the part is sent for repair",
+    "At the moment of removal, before it leaves the hand",
+    "After the workshop is cleaned",
+    "When the inspector asks about it"
+   ],
+   "answer": 1,
+   "explain_ar": "ما يُكتب في وقته صحيح، وما يُكتب من الذاكرة تخمين.",
+   "explain_en": "What is written at the time is true; what is written from memory is a guess."
+  },
+  {
+   "q_ar": "قطعة فيها عيب يصف دليل الصانع إصلاحه. أين تضعها؟",
+   "q_en": "A part has a defect for which the manufacturer's manual describes a repair. Where do you put it?",
+   "choices_ar": [
+    "مع القطع الصالحة، فالعيب بسيط",
+    "أركّبها وأصلحها لاحقاً",
+    "أرميها فوراً",
+    "مع القابلة للإصلاح، ولا تُركّب قبل إصلاحها ووثيقتها"
+   ],
+   "choices_en": [
+    "With the good parts, for the defect is small",
+    "I fit it and repair it later",
+    "I throw it away at once",
+    "With the repairable parts, and it is not fitted before it is repaired and has its document"
+   ],
+   "answer": 3,
+   "explain_ar": "قابلة للإصلاح تعني غير صالحة اليوم، لا مرفوضة إلى الأبد.",
+   "explain_en": "Repairable means not serviceable today, not rejected for ever."
+  },
+  {
+   "q_ar": "لماذا تكتب رقم الأسطوانة على بطاقة ذراع التوصيل؟",
+   "q_en": "Why do you write the number of the cylinder on the tag of a connecting rod?",
+   "choices_ar": [
+    "لأن الذراع يجب أن تعود إلى الأسطوانة نفسها وبالاتجاه نفسه",
+    "لأن كل أسطوانة لها لون",
+    "ليعرف المالك كم دفع",
+    "لأن الأذرع بأطوال مختلفة دائماً"
+   ],
+   "choices_en": [
+    "Because the rod must go back to the same cylinder and in the same position",
+    "Because each cylinder has a colour",
+    "So that the owner knows what he paid",
+    "Because rods always have different lengths"
+   ],
+   "answer": 0,
+   "explain_ar": "بهذا يبقى توازن المحرك وتوافق القطع.",
+   "explain_en": "This keeps the balance of the engine and the fit of the parts."
+  },
+  {
+   "q_ar": "وجدت مضخة نظيفة لامعة بلا بطاقة ولا سجل. ما التصرف الصحيح؟",
+   "q_en": "You find a clean, shiny pump with no tag and no record. What is the right thing to do?",
+   "choices_ar": [
+    "أركّبها، فالنظافة دليل",
+    "أجرّبها على الطائرة ثم أقرر",
+    "أعزلها وأكتب أنها مجهولة التاريخ، وأسأل",
+    "أكتب لها بطاقة «صالحة»"
+   ],
+   "choices_en": [
+    "I fit it, for it is clean",
+    "I try it on the aircraft and then decide",
+    "I set it apart, write that its history is unknown, and ask",
+    "I write a \"serviceable\" tag for it"
+   ],
+   "answer": 2,
+   "explain_ar": "النظافة لا تقول كم عملت ولا لماذا فُكت.",
+   "explain_en": "Cleanliness does not say how long it worked or why it was removed."
+  },
+  {
+   "q_ar": "ماذا تفعل بالمسمار الفاصل القديم بعد فكه؟",
+   "q_en": "What do you do with the old cotter pin after removing it?",
+   "choices_ar": [
+    "أحفظه في وعاء مع بطاقة",
+    "أتخلص منه وأركّب جديداً",
+    "أعيد فرده وأستعمله",
+    "أضعه مع القطع الصالحة"
+   ],
+   "choices_en": [
+    "I keep it in a container with a tag",
+    "I dispose of it and fit a new one",
+    "I straighten it and use it again",
+    "I put it with the good parts"
+   ],
+   "answer": 1,
+   "explain_ar": "قطع التأمين تُستعمل مرة واحدة.",
+   "explain_en": "Locking parts are used once."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-1 (the technician determines whether a part is serviceable, repairable or rejected, by the manufacturer's manuals), p. 10-2 (parts laid out in order, containers for small parts, tags on damaged fittings, safety wire and cotter pins never used twice, dimensional inspection against service limits); Chapter 1, p. 1-11 (connecting rods go back to the same cylinder and the same relative position)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-16 and p. 2-17 (Section 43.10: control of a removed life-limited part, seven methods, tagging among them)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, paragraph 7-34, p. 7-5 (hardware traceable to an approved source); Chapter 9, paragraph 9-44, p. 9-36 (serviceable parts tag attached to the equipment, serviceable and reparable storage)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-84 (record all known information about an unserviceable tire and attach it to the tire)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ما يُكتب على البطاقة: قائمة الأسطر.",
+   "reason": "The library names the tag but prints no list of its lines; the list is the lesson's own summary from PP p. 10-2, GEN p. 2-16 and AF p. 13-84."
+  },
+  {
+   "claim_ar": "لا يجتمع الصالح مع غيره على رف واحد.",
+   "reason": "AC 43.13-1B p. 9-36 speaks of serviceable and reparable storage and GEN p. 2-17 of segregation; a rule for every part is workshop practice, not a sentence of the books."
+  },
+  {
+   "claim_ar": "القطعة غير الصالحة تشمل القابلة للإصلاح والمرفوضة.",
+   "reason": "The lesson's own grouping: PP p. 10-1 names serviceable, repairable and rejected; AF uses unserviceable for a tire that goes to retreading."
+  },
+  {
+   "claim_ar": "في العراق ارجع إلى أنظمة سلطة الطيران المدني العراقية.",
+   "reason": "The Iraqi rule on removed parts was not in the library."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

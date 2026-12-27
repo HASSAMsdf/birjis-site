@@ -1,0 +1,344 @@
+{
+  "id": "P212",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 212,
+  "title_ar": "الانهيار الثانوي",
+  "title_en": "The secondary stall",
+  "acs": [
+    "VII.B",
+    "VII.C"
+  ],
+  "level": "intermediate",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح لماذا قد تتجاوز الطائرة الزاوية الحرجة ثانية بعد استعادة ناجحة.",
+    "أن يميز بين اتجاه الأنف واتجاه حركة الطائرة.",
+    "أن يعدد الأسباب الثلاثة للانهيار الثانوي.",
+    "أن يصف رفع الأنف بعد الاستعادة، والعمل إذا عاد التحذير."
+  ],
+  "objectives_en": [
+    "Explain why the airplane can pass the critical angle again after a successful recovery.",
+    "Tell apart where the nose points and where the airplane goes.",
+    "List the three causes of a secondary stall.",
+    "Describe how to raise the nose after a recovery, and what to do if the warning returns."
+  ],
+  "summary_ar": "لماذا تنهار الطائرة مرة ثانية بعد استعادة صحيحة، ولماذا لا يكفي أن يكون الأنف فوق الأفق، وكيف ترفع أنف السيسنا 172S بتدرج حتى يتبعه مسارها.",
+  "summary_en": "Why an airplane stalls a second time after a correct recovery, why a nose above the horizon is not enough, and how to raise the nose of the Cessna 172S gradually so that its path follows.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "نفّذت الاستعادة كما تعلمتها: دفعت المقود، وسكت المنبه، وعادت الطائرة تطير. والآن الأنف تحت الأفق، والأرض تملأ الزجاج، ويدك تريد شيئاً واحداً: أن ترفع الأنف حالاً. هذه الرغبة طبيعية، وتزداد كلما اقتربت الأرض. وهي نفسها التي تصنع الانهيار التالي.\n\nالانهيار الثانوي (Secondary stall) هو انهيار يحدث بعد الاستعادة من انهيار سبقه. ذكرناه بسطرين في الدرس P090، وهنا ننظر إلى الثواني التي يولد فيها.",
+      "text_en": "You carried out the recovery as you learned it: you pushed the wheel, the horn went quiet, and the airplane was flying again. Now the nose is below the horizon, the ground fills the windshield, and your hand wants one thing: to raise the nose at once. This wish is natural, and it grows as the ground gets closer. It is also what makes the next stall.\n\nA secondary stall is a stall that happens after the recovery from an earlier one. Lesson P090 gave it two lines; here we look at the seconds in which it is born."
+    },
+    {
+      "type": "text",
+      "heading": "الأنف فوق، والطائرة تنزل",
+      "heading_en": "The nose is up, the airplane goes down",
+      "text": "زاوية الهجوم (Angle of attack) ليست بين الجناح والأفق، بل بين الجناح واتجاه حركة الطائرة في الهواء (راجع الدرس P011). بعد الاستعادة تتحرك الطائرة إلى الأسفل. إذا سحبت بقوة دار الأنف إلى الأعلى بسرعة، أما اتجاه الحركة فيتغير أبطأ منه، لأن الطائرة لها كتلة وسرعتها ما زالت قليلة. فتتسع الزاوية بينهما، وقد تعبر الزاوية الحرجة والأنف بالكاد فوق الأفق.\n\nوالسحب القوي يضيف سبباً ثانياً: يرفع معامل الحمل، فتصعد سرعة الانهيار نحو سرعتك القليلة (راجع الدرس P209).",
+      "text_en": "The angle of attack is not between the wing and the horizon. It is between the wing and the direction in which the airplane moves through the air (see lesson P011). After the recovery the airplane is moving downward. If you pull hard, the nose swings up quickly, but the direction of motion changes more slowly, because the airplane has mass and its speed is still low. The angle between them opens, and it can pass the critical angle while the nose is barely above the horizon.\n\nA hard pull adds a second cause: it raises the load factor, and the stall speed climbs toward your low speed (see lesson P209)."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "two_pull_ups",
+      "caption": "استعادة واحدة ويدان مختلفتان",
+      "caption_en": "One recovery, two different hands",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.115,
+          "text": "الانهيار الأول للاثنين: الأنف مرتفع والطائرة بدأت تنزل، فعبرت الزاوية بين الأنف واتجاه الحركة الحد الأحمر.",
+          "text_en": "The first stall for both: the nose is high while the airplane begins to sink, so the angle between the nose and the motion passes the red limit."
+        },
+        {
+          "at": 0.14,
+          "show": 0.26,
+          "text": "يدفع الطياران المقود: ينزل الأنف إلى اتجاه الحركة، فتصغر الزاوية وينتهي الانهيار. لا فرق بينهما حتى الآن.",
+          "text_en": "Both pilots push the wheel: the nose comes down to the direction of motion, the angle shrinks, and the stall ends. No difference between them so far."
+        },
+        {
+          "at": 0.28,
+          "show": 0.38,
+          "text": "المتعجل يسحب حالاً: صار أنفه فوق الأفق وطائرته ما زالت تنزل. تعبر الزاوية الحد من جديد: انهيار ثانٍ.",
+          "text_en": "The one in a hurry pulls at once: his nose is above the horizon while his airplane still goes down. The angle passes the limit again: a second stall."
+        },
+        {
+          "at": 0.4,
+          "show": 0.54,
+          "text": "تهبط طائرته بحدة أكبر. المتمهل انتظر حتى زادت سرعته، ثم رفع الأنف بتدرج، فتبعه المسار والزاوية صغيرة.",
+          "text_en": "His airplane drops more steeply. The patient one waited until his speed had grown, then raised the nose gradually, and the path followed with a small angle."
+        },
+        {
+          "at": 0.57,
+          "show": 0.8,
+          "text": "يبدأ المتعجل من أولها: يدفع، وينتظر السرعة، ثم يرفع بتدرج. والمتمهل يصعد منذ مدة.",
+          "text_en": "The one in a hurry starts all over: he pushes, waits for speed, then raises the nose gradually. The patient one has been climbing for a while."
+        },
+        {
+          "at": 0.84,
+          "text": "الاثنان يصعدان الآن. الفرق بين الارتفاعين هو ثمن سحبة واحدة قبل وقتها.",
+          "text_en": "Now both are climbing. The difference in height is the price of one pull that came too early."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "ثلاثة أبواب إلى الانهيار نفسه",
+      "heading_en": "Three doors to the same stall",
+      "text": "الأول هو السحب المبكر أو المفاجئ قبل أن تكفي السرعة، وهو أشهرها.\n\nالثاني أن الاستعادة الأولى لم تكتمل: دفعت المقود قليلاً، فلم تنخفض زاوية الهجوم بما يكفي، ثم رفعت الأنف.\n\nالثالث أن تعتمد على القدرة وحدها. القدرة الكاملة تقلل الارتفاع الذي تخسره، لكنها لا تُنهي الانهيار. الذي ينهيه هو خفض زاوية الهجوم.",
+      "text_en": "The first is pulling too early or too suddenly, before there is enough speed. It is the best known.\n\nThe second is that the first recovery was never complete: you pushed the wheel only a little, the angle of attack did not come down enough, and then you raised the nose.\n\nThe third is relying on power alone. Full power reduces the height you lose, but it does not end the stall. What ends it is reducing the angle of attack."
+    },
+    {
+      "type": "steps",
+      "title": "كيف ترفع الأنف بعد الاستعادة؟",
+      "title_en": "How do you raise the nose after a recovery?",
+      "items": [
+        "تأكد أولاً أن الانهيار انتهى: سكت المنبه، وزال الاهتزاز، وعاد المقود يقاوم يدك.",
+        "الجناحان مستويان، والقدرة كما يطلب إجراء الاستعادة، والسرعة تزداد أمامك على الشريط.",
+        "ارفع الأنف بسحب متدرج ومتناسق، يتبعه مسار الطائرة بدل أن يسبقه الأنف كثيراً.",
+        "إذا عاد المنبه وأنت تسحب فأرخِ السحب في اللحظة نفسها."
+      ],
+      "items_en": [
+        "First make sure that the stall is over: the horn is quiet, the buffet is gone, and the wheel resists your hand again.",
+        "Wings level, power as the recovery procedure asks, and the speed growing in front of you on the tape.",
+        "Raise the nose with a gradual, coordinated pull, so that the flight path can follow instead of being left far behind the nose.",
+        "If the horn returns while you pull, ease the pull at that same moment."
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: دفة الارتفاع التي تسحبها، وفتحة منبه الانهيار على حافة الجناح",
+      "label_en": "Show on the airplane: the elevator that you pull, and the stall warning opening on the edge of the wing",
+      "parts": [
+        "elevator",
+        "control_wheel",
+        "stall_warning_inlet",
+        "wing"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "منبه السيسنا يعطيك مهلة",
+      "heading_en": "The Cessna's horn gives you a margin",
+      "text": "في السيسنا 172S يبدأ صوت المنبه قبل سرعة الانهيار بنحو {{fact:stall_warning.margin}}. لذلك فالصوت أثناء الخروج ليس خبراً سيئاً انتهى أمره، بل سؤال موجه إلى يدك: هل تسحب أكثر مما تسمح به سرعتك الآن؟\n\nولا تذهب إلى الخطأ المعاكس. إذا تركت الأنف منخفضاً مدة طويلة زادت السرعة كثيراً وضاع ارتفاع بلا فائدة. المطلوب بينهما: لا قفزة ولا انتظار طويل.",
+      "text_en": "In the Cessna 172S the horn starts about {{fact:stall_warning.margin}} before the stall speed. So the sound during the pull-up is not bad news about something already over; it is a question for your hand: are you pulling more than your speed allows right now?\n\nDo not go to the opposite mistake either. If you leave the nose low for a long time, the speed grows a lot and height is lost for nothing. What you want lies between the two: no jump and no long wait."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر الموقف، وشريط السرعة، وشريط الارتفاع، ومؤشر زاوية الهجوم",
+      "label_en": "Show in the cockpit: the attitude indicator, the airspeed tape, the altitude tape and the angle of attack indicator",
+      "panel": "nxi",
+      "hotspots": [
+        "attitude",
+        "airspeed_tape",
+        "altitude_tape",
+        "aoa_indicator"
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "إذا حدث الانهيار الثاني",
+      "title_en": "If the second stall happens",
+      "items": [
+        "ادفع المقود بما يكفي لينتهي التحذير، كأنه الانهيار الأول تماماً.",
+        "سوِّ الجناحين بالجنيحات.",
+        "نسّق بالدواسة.",
+        "اضبط القدرة كما يلزم.",
+        "حين ينتهي الانهيار عد إلى مسارك، وهذه المرة بتدرج."
+      ],
+      "items_en": [
+        "Push the wheel enough to end the warning, exactly as if it were the first stall.",
+        "Level the wings with the ailerons.",
+        "Coordinate with the rudder.",
+        "Adjust the power as needed.",
+        "When the airplane is no longer stalled, return to your flight path, this time gradually."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "حساب الارتفاع",
+      "heading_en": "The height account",
+      "text": "كل انهيار يأخذ من ارتفاعك. في 172S قد تخسر أثناء الاستعادة حتى {{fact:stall.recovery_alt_loss_max}}. والاستعادة الثانية تبدأ من مكان أخفض من الأولى، وتخسر من جديد. لذلك يكون التدريب على ارتفاع تكتمل عنده كل استعادة فوق {{fact:acs.slow_stall_min_agl}}.\n\nكان التسرّع لتوفير الارتفاع، فانتهى بخسارة أكبر. هذه هي المفارقة كلها.",
+      "text_en": "Every stall takes something from your height. In the 172S a recovery may cost up to {{fact:stall.recovery_alt_loss_max}}. The second recovery starts lower than the first, and it loses height all over again. That is why training is done at a height where every recovery is complete above {{fact:acs.slow_stall_min_agl}}.\n\nThe hurry was meant to save height, and it ended in a bigger loss. That is the whole paradox."
+    },
+    {
+      "type": "check",
+      "q_ar": "خرجت من انهيار والأنف تحت الأفق. زميلك يقول: «ما دام الأنف سيبقى تحت الأفق فلن ننهار ثانية مهما سحبت». ما رأيك؟",
+      "q_en": "You have come out of a stall with the nose below the horizon. Your friend says: \"As long as the nose stays below the horizon we cannot stall again, however hard I pull.\" What do you think?",
+      "a_ar": "غير صحيح. الذي يحدد الانهيار هو الزاوية بين الجناح واتجاه الحركة، لا بين الأنف والأفق. إذا كانت الطائرة تنزل بحدة فقد تعبر الزاوية الحرجة والأنف ما زال تحت الأفق.",
+      "a_en": "Not true. What decides the stall is the angle between the wing and the direction of motion, not the angle between the nose and the horizon. If the airplane is descending steeply, it can pass the critical angle while the nose is still below the horizon."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "مع مدرب فقط",
+      "title_en": "Only with an instructor",
+      "text": "هذا الدرس للأرض. الانهيار الثانوي عرض لا تمرين: لا يُطلب أداؤه إلا من المتقدمين لشهادة المدرب، ويعرضه مدرب مؤهل على ارتفاع آمن وضمن ما يسمح به دليل طائرتك. لا تجربه وحدك. المطلوب منك في كل استعادة عادية أن تمنعه.",
+      "text_en": "This lesson is for the ground. A secondary stall is a demonstration, not an exercise: only applicants for an instructor certificate may be asked to perform it, and a qualified instructor shows it at a safe altitude and within what your airplane's handbook allows. Do not try it alone. Your task in every normal recovery is to prevent it."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "النظر إلى الأرض بدل السرعة. سحب واحد كبير بدل سحب متدرج. اعتبار الاستعادة منتهية لأن الأنف نزل. دفع الخانق وانتظار أن يحل المشكلة. تجاهل المنبه في أثناء الخروج.\n\nالخلاصة: الاستعادة لا تنتهي حين يسكت المنبه، بل حين يتبع مسار الطائرة أنفها إلى الأعلى. اخفض زاوية الهجوم كاملة، واترك السرعة تأتي، ثم ارفع بتدرج. الصبر هنا يوفر الارتفاع.",
+      "text_en": "Looking at the ground instead of the speed. One big pull instead of a gradual one. Treating the recovery as finished because the nose has come down. Pushing the throttle and waiting for it to solve the problem. Ignoring the horn during the pull-up.\n\nIn summary: a recovery does not end when the horn goes quiet. It ends when the flight path follows the nose upward. Reduce the angle of attack completely, let the speed come, then raise the nose gradually. Here patience saves height."
+    }
+  ],
+  "key_terms": [
+    "secondary_stall",
+    "stall",
+    "angle_of_attack",
+    "critical_angle_of_attack",
+    "load_factor",
+    "stall_warning",
+    "buffet",
+    "elevator",
+    "coordinated_flight"
+  ],
+  "facts_used": [
+    "stall_warning.margin",
+    "stall.recovery_alt_loss_max",
+    "acs.slow_stall_min_agl"
+  ],
+  "parts": [
+    "elevator",
+    "control_wheel",
+    "stall_warning_inlet",
+    "wing"
+  ],
+  "cockpit": [
+    "attitude",
+    "airspeed_tape",
+    "altitude_tape",
+    "aoa_indicator"
+  ],
+  "quiz": [
+    {
+      "q_ar": "لماذا قد تنهار الطائرة ثانية والأنف بالكاد فوق الأفق؟",
+      "q_en": "Why can the airplane stall again with the nose barely above the horizon?",
+      "choices_ar": [
+        "لأن المحرك بارد",
+        "لأن الأفق غير واضح",
+        "لأن اتجاه حركتها ما زال إلى الأسفل، فالزاوية بينه وبين الجناح كبيرة",
+        "لأن الدواسة في الوسط"
+      ],
+      "choices_en": [
+        "Because the engine is cold",
+        "Because the horizon is not clear",
+        "Because its direction of motion is still downward, so the angle between it and the wing is large",
+        "Because the pedals are centered"
+      ],
+      "answer": 2,
+      "explain_ar": "زاوية الهجوم تقاس من اتجاه الحركة في الهواء، لا من الأفق.",
+      "explain_en": "The angle of attack is measured from the direction of motion through the air, not from the horizon."
+    },
+    {
+      "q_ar": "أي تصرف يفتح الباب للانهيار الثانوي؟",
+      "q_en": "Which action opens the door to a secondary stall?",
+      "choices_ar": [
+        "سحب مفاجئ قبل أن تكفي السرعة",
+        "خفض زاوية الهجوم كاملة",
+        "انتظار زيادة السرعة",
+        "إبقاء الكرة في الوسط"
+      ],
+      "choices_en": [
+        "A sudden pull before there is enough speed",
+        "Reducing the angle of attack completely",
+        "Waiting for the speed to grow",
+        "Keeping the ball centered"
+      ],
+      "answer": 0,
+      "explain_ar": "هذا أشهر الأبواب الثلاثة، وأقواها إغراءً قرب الأرض.",
+      "explain_en": "This is the best known of the three doors, and the most tempting one near the ground."
+    },
+    {
+      "q_ar": "ماذا تفعل القدرة الكاملة وحدها في الانهيار؟",
+      "q_en": "What does full power alone do in a stall?",
+      "choices_ar": [
+        "تنهيه فوراً",
+        "تقلل خسارة الارتفاع ولا تنهي الانهيار",
+        "تمنع عمل المنبه",
+        "ترفع الزاوية الحرجة إلى الضعف"
+      ],
+      "choices_en": [
+        "It ends it at once",
+        "It reduces the loss of height and does not end the stall",
+        "It stops the horn from working",
+        "It doubles the critical angle"
+      ],
+      "answer": 1,
+      "explain_ar": "خفض زاوية الهجوم هو الذي ينهي الانهيار.",
+      "explain_en": "Reducing the angle of attack is what ends the stall."
+    },
+    {
+      "q_ar": "عاد صوت المنبه وأنت ترفع الأنف بعد الاستعادة. ماذا تفعل؟",
+      "q_en": "The horn returns while you raise the nose after a recovery. What do you do?",
+      "choices_ar": [
+        "أسحب أكثر لأخرج أسرع",
+        "أتجاهله لأن الانهيار انتهى",
+        "أنزل القلابات كاملة",
+        "أرخي السحب فوراً"
+      ],
+      "choices_en": [
+        "I pull harder to get out faster",
+        "I ignore it because the stall is over",
+        "I lower full flaps",
+        "I ease the pull at once"
+      ],
+      "answer": 3,
+      "explain_ar": "المنبه يسبق سرعة الانهيار بقليل، فما زال عندك وقت لترخي يدك.",
+      "explain_en": "The horn comes a little before the stall speed, so you still have time to ease your hand."
+    },
+    {
+      "q_ar": "ما ترتيب العمل إذا حدث الانهيار الثاني؟",
+      "q_en": "What is the order of work if the second stall happens?",
+      "choices_ar": [
+        "خفض زاوية الهجوم، ثم تسوية الجناحين، ثم التنسيق، ثم القدرة",
+        "القدرة، ثم السحب، ثم القلابات",
+        "تسوية الجناحين، ثم السحب",
+        "انتظار أن تخرج الطائرة وحدها"
+      ],
+      "choices_en": [
+        "Reduce the angle of attack, then level the wings, then coordinate, then the power",
+        "Power, then pull, then flaps",
+        "Level the wings, then pull",
+        "Wait for the airplane to come out by itself"
+      ],
+      "answer": 0,
+      "explain_ar": "الاستعادة نفسها من أولها، ثم رجوع متدرج إلى المسار.",
+      "explain_en": "The same recovery from the beginning, then a gradual return to the flight path."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Secondary Stall, pp. 5-18 and 5-19, Figure 5-13"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Fundamentals of Stall Recovery, p. 5-16; Common Errors, p. 5-21"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 5, Load Factors and Flight Maneuvers, Stalls, p. 5-36, gradual pull-up"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 4, Stalls, p. 4-30; Section 5, Figure 5-3, note 1, p. 5-12"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VII, Task B, PA.VII.B.R5, p. 43; Task C, PA.VII.C.R5, p. 44"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "dynamic_hydroplaning",
+  "en": "Dynamic hydroplaning",
+  "ar": "الانزلاق المائي الديناميكي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إسفين ماء يرفع الإطار بسرعة عالية، AFH ص 9-37"
+ },
+ {
+  "id": "viscous_hydroplaning",
+  "en": "Viscous hydroplaning",
+  "ar": "الانزلاق المائي اللزج",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طبقة ماء رقيقة جداً على سطح أملس، AFH ص 9-37"
+ },
+ {
+  "id": "reverted_rubber_hydroplaning",
+  "en": "Reverted rubber hydroplaning",
+  "ar": "انزلاق المطاط اللين",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ عجلة مقفلة يلين مطاطها ويحملها البخار، AFH ص 9-37"
+ }
+]

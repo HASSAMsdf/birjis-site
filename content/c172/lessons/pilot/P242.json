@@ -1,0 +1,316 @@
+{
+ "id": "P242",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 242,
+ "title_ar": "منارة NDB وجهاز ADF",
+ "title_en": "NDB and ADF",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح ما ترسله منارة NDB وما يستطيع جهاز ADF أن يعرفه منها.",
+  "أن يحسب السمت إلى المحطة من اتجاه الطائرة والسمت النسبي.",
+  "أن يميّز بين التوجّه خلف الإبرة وتتبع المسار في ريح جانبية.",
+  "أن يعدد الحالات التي تكذب فيها الإبرة، ويشرح لماذا يبقي رمز المنارة مسموعاً.",
+  "أن يتحقق من وجود الجهاز في طائرته من قائمة المعدات."
+ ],
+ "objectives_en": [
+  "Explain what an NDB transmits and what an ADF can find out from it.",
+  "Calculate the bearing to the station from the airplane's heading and the relative bearing.",
+  "Tell homing from tracking in a crosswind.",
+  "List the cases in which the needle lies, and explain why he keeps the beacon's identifier audible.",
+  "Check in the equipment list whether his airplane carries the receiver."
+ ],
+ "summary_ar": "منارة NDB تبث في كل الجهات، وإبرة ADF تشير إليها. كيف تجمع اتجاه الطائرة مع السمت النسبي لتعرف السمت إلى المحطة، ولماذا يختلف التوجّه خلف الإبرة عن تتبع المسار في الريح، ومتى تكذب الإبرة، وهل تحمل طائرتك 172S هذا الجهاز.",
+ "summary_en": "An NDB transmits in all directions, and the ADF needle points at it. How to add the airplane's heading to the relative bearing to find the bearing to the station, why homing differs from tracking in a wind, when the needle lies, and whether your 172S carries this receiver.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "تفتح خريطة مطار بعيد فتجد فيه منارة NDB، ولا تجد محطة VOR قريبة. فما الذي تعطيك هذه المنارة؟ وهل تستطيع طائرتك أن تستقبلها؟\n\nهذه أبسط وسيلة ملاحة لاسلكية: إبرة تشير إلى المحطة، لا أكثر. وبساطتها هي فخها، فالإبرة لا تقول لك أين أنت، ولا أي مسار تطير، ولا متى تكذب. في هذا الدرس تتعلم كيف تحوّل إشارة الإبرة إلى سمت تفهمه، ولماذا لا يكفي أن تطير خلفها.",
+   "text_en": "You open the chart of a remote airport and find an NDB there, but no VOR station nearby. What does this beacon give you? And can your airplane receive it at all?\n\nThis is the simplest radio navigation aid: a needle that points at the station, nothing more. Its simplicity is its trap, because the needle does not tell you where you are, which course to fly, or when it is lying. In this lesson you learn how to turn the needle's indication into a bearing you can understand, and why flying behind the needle is not enough."
+  },
+  {
+   "type": "text",
+   "heading": "المنارة والجهاز",
+   "heading_en": "The beacon and the receiver",
+   "text": "المنارة اللاسلكية غير الاتجاهية (Nondirectional radio beacon, NDB) جهاز أرضي يبث إشارته بالتساوي في كل الجهات، في نطاق {{fact:aim.ndb_band}}. إشارتها واحدة أينما كنت حولها، فلا تحمل إليك رقم شعاع كما تفعل محطة VOR (راجع الدرس P056). ولها ميزة: موجاتها ذات التردد المنخفض تتبع انحناء الأرض، فلا تحتاج إلى خط نظر، وتصلك وأنت منخفض ما دمت ضمن مداها.\n\nوفي الطائرة جهاز تحديد الاتجاه الآلي (Automatic direction finder, ADF): يعرف من أي جهة تأتي الإشارة، فيدير إبرة نحوها. وقبل أن تثق بالإبرة استمع إلى رمز المنارة بشفرة مورس وطابقه مع الخريطة.",
+   "text_en": "A nondirectional radio beacon (NDB) is a ground transmitter that sends its signal equally in all directions, in the {{fact:aim.ndb_band}} band. The signal is the same wherever you are around it, so it does not carry a radial number to you as a VOR station does (see lesson P056). It has one advantage: its low-frequency waves follow the curvature of the Earth, so they do not need line of sight, and they reach you at low altitude as long as you are within range.\n\nIn the airplane there is an automatic direction finder (ADF): it finds the direction the signal comes from and turns a needle toward it. Before you trust the needle, listen to the beacon's Morse code identifier and match it with the chart."
+  },
+  {
+   "type": "text",
+   "heading": "من الإبرة إلى السمت",
+   "heading_en": "From the needle to a bearing",
+   "text": "الإبرة تقيس زاوية واحدة: من مقدمة الطائرة، مع عقارب الساعة، حتى المحطة. هذه الزاوية هي السمت النسبي (Relative bearing, RB). فإن كانت الإبرة عند 000 فالمحطة أمامك، وعند 090 فهي عند طرف الجناح الأيمن، وعند 180 فهي خلفك.\n\nلكن السمت النسبي وحده لا يكفي، لأنه يتغير كلما انعطفت، والمحطة لم تتحرك. ما تريده هو السمت المغناطيسي إلى المحطة (Magnetic bearing to the station)، أي اتجاهها مقيساً من الشمال المغناطيسي. وتحصل عليه بجمع واحد: الاتجاه المغناطيسي (Magnetic heading) لطائرتك مع السمت النسبي.\n\nمثال: اتجاهك 045 والسمت النسبي 135، فالسمت إلى المحطة 180، أي أنها إلى الجنوب منك. وإن زاد المجموع على 360 فاطرح 360: الاتجاه 355 مع سمت نسبي 080 يعطي 435، فالسمت 075.\n\nولتعرف السمت المعاكس، من المحطة إليك، أضف 180 أو اطرحها. في المثال الأول يصبح 360، أي أنك إلى الشمال من المحطة.",
+   "text_en": "The needle measures one angle: from the nose of the airplane, clockwise, to the station. This angle is the relative bearing (RB). With the needle at 000 the station is ahead of you; at 090 it is off the right wingtip; at 180 it is behind you.\n\nBut the relative bearing alone is not enough, because it changes every time you turn, although the station has not moved. What you want is the magnetic bearing to the station: its direction measured from magnetic north. You get it with one addition: the airplane's magnetic heading plus the relative bearing.\n\nExample: your heading is 045 and the relative bearing is 135, so the bearing to the station is 180: it is south of you. If the sum is more than 360, subtract 360: heading 355 with a relative bearing of 080 gives 435, so the bearing is 075.\n\nFor the opposite bearing, from the station to you, add or subtract 180. In the first example it becomes 360: you are north of the station."
+  },
+  {
+   "type": "text",
+   "heading": "خلف الإبرة أم على مسار؟",
+   "heading_en": "Behind the needle, or on a course?",
+   "text": "أسهل طريقة أن تنعطف حتى تصبح الإبرة عند 000، ثم تبقيها هناك. هذا هو التوجّه خلف الإبرة (Homing). وفي الهواء الساكن يوصلك بخط مستقيم. أما في ريح جانبية فالريح تدفعك إلى جانب، فتتحرك الإبرة، فتلحقها، ثم تدفعك الريح ثانية. تصل إلى المحطة، لكن بخط منحنٍ أطول، في الجهة التي تهب إليها الريح.\n\nوالطريقة الأفضل تتبع المسار (Tracking): توجّه المقدمة نحو جهة الريح بزاوية تصحيح الريح (Wind correction angle)، كما في الدرس P172. عندها لا تقف الإبرة عند 000، بل تنحرف عنه بزاوية تساوي زاوية التصحيح، بعيداً عن الجهة التي تأتي منها الريح. علامة النجاح أن السمت إلى المحطة ثابت لا يتغير. وإن تحركت الإبرة واتجاهك ثابت فصحّح نحو الجهة التي تحركت إليها.",
+   "text_en": "The easiest way is to turn until the needle is at 000 and then keep it there. This is homing. In still air it takes you along a straight line. In a crosswind, however, the wind pushes you to one side, the needle moves, you follow it, and the wind pushes you again. You do reach the station, but along a longer, curved path on the downwind side.\n\nThe better way is tracking: point the nose toward the wind by a wind correction angle, as in lesson P172. The needle then does not rest at 000; it is off by an angle equal to the correction angle, to the side away from the wind. The sign of success is that the bearing to the station stays constant. If the needle moves while your heading is constant, correct toward the side it moved to."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "needle_sum",
+   "caption": "إبرة واحدة وجمع واحد، ثم ريح جانبية",
+   "caption_en": "One needle and one sum, then a crosswind",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "المنارة تبث في كل الجهات، والإبرة تشير إليها. الزاوية من المقدمة مع عقارب الساعة هي السمت النسبي: 135.",
+     "text_en": "The beacon transmits in all directions, and the needle points at it. The angle from the nose, clockwise, is the relative bearing: 135."
+    },
+    {
+     "at": 0.17,
+     "show": 0.31,
+     "text": "اتجاه الطائرة من الشمال 045. اجمعه مع السمت النسبي تحصل على السمت إلى المحطة: 180.",
+     "text_en": "The airplane's heading, from north, is 045. Add the relative bearing to it and you get the bearing to the station: 180."
+    },
+    {
+     "at": 0.36,
+     "show": 0.42,
+     "text": "تنعطف إلى اليمين: يزيد الاتجاه وينقص السمت النسبي بالمقدار نفسه، والمجموع باقٍ 180، لأن المحطة لم تتحرك.",
+     "text_en": "You turn right: the heading grows and the relative bearing shrinks by the same amount. The sum stays 180, because the station has not moved."
+    },
+    {
+     "at": 0.54,
+     "show": 0.68,
+     "text": "في ريح جانبية تبقي الإبرة عند 000: تدفعك الريح جانباً، فينحني خطك، ويتغير السمت طوال الطريق.",
+     "text_en": "In a crosswind you keep the needle at 000: the wind pushes you sideways, your path bends, and the bearing changes all the way."
+    },
+    {
+     "at": 0.77,
+     "show": 0.9,
+     "text": "الآن المقدمة نحو جهة الريح بزاوية تصحيح، والإبرة منحرفة بالمقدار نفسه: السمت ثابت والخط مستقيم.",
+     "text_en": "Now the nose points toward the wind by a correction angle, and the needle is off by the same amount: the bearing is constant and the path is straight."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "هل تحمل طائرتك هذا الجهاز؟",
+   "heading_en": "Does your airplane carry one?",
+   "text": "بصراحة: ربما لا. في دليلَي سيسنا 172S اللذين رجعنا إليهما، القديم ذي العدادات الدائرية والأحدث ذي الشاشات، يرد جهاز ADF في قائمة المعدات (Equipment list) تجهيزاً اختيارياً لا أساسياً. فافتح قائمة معدات طائرتك أنت.\n\nوإن وُجد فشكله يختلف. في الطائرة ذات العدادات الدائرية له مؤشر مستقل، وقرصه يُدار باليد: ضع الشمال في أعلاه فتقرأ السمت النسبي، أو ضع اتجاهك في أعلاه فتقرأ السمت المغناطيسي مباشرة، على أن تعيد ضبطه بعد كل انعطاف. أما في الطائرة ذات الشاشات فتظهر إبرته فوق مؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI)، تختارها بالمفاتيح الوظيفية. وقرص هذا المؤشر يدور وحده مع الطائرة، فتقرأ السمت المغناطيسي بلا جمع.",
+   "text_en": "Honestly: perhaps not. In the two Cessna 172S manuals we consulted, the older one with round gauges and the newer one with displays, the ADF is in the equipment list as optional equipment, not as basic equipment. So open the equipment list of your own airplane.\n\nIf it is installed, it looks different in each. In the round-gauge airplane it has a separate indicator whose card is turned by hand: set north at the top and you read the relative bearing, or set your heading at the top and you read the magnetic bearing directly, provided that you reset it after every turn. In the airplane with displays, its needle appears over the Horizontal Situation Indicator (HSI), and you select it with the softkeys. The card of that indicator turns by itself with the airplane, so you read the magnetic bearing without any addition."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مؤشر الوضع الأفقي الذي تظهر فوقه إبرة السمت، والمفاتيح الوظيفية التي تختارها",
+   "label_en": "Show in the cockpit: the HSI, over which the bearing needle appears, and the softkeys that select it",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "pfd_softkeys"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: شاشة الطيران الرئيسية، مكان إبرة السمت في الطائرة ذات الشاشات",
+   "label_en": "Show on the airplane: the primary flight display, where the bearing needle is in the airplane with displays",
+   "parts": [
+    "pfd_screen"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "متى تكذب الإبرة؟",
+   "heading_en": "When does the needle lie?",
+   "text": "العاصفة الرعدية (Thunderstorm): البرق إشارة لاسلكية قوية، فتميل الإبرة نحو مركز العاصفة وتترك المحطة.\n\nالليل: تصل إشارات محطات بعيدة فتتداخل مع محطتك، وتتأرجح الإبرة. وأشد ذلك بعد الغروب بقليل وبعد الفجر بقليل.\n\nالجبال: تعكس الموجات، فتتذبذب الإبرة أو تعطي سمتاً خاطئاً.\n\nالساحل: ينكسر مسار الموجات حين تعبر من البر إلى البحر أو تسير بمحاذاة الساحل.",
+   "text_en": "Thunderstorm: lightning is a strong radio signal, so the needle tends to swing toward the center of the storm and away from the station.\n\nNight: signals of distant stations arrive and interfere with your station, and the needle wanders. This is strongest just after sunset and just after dawn.\n\nMountains: they reflect the waves, so the needle fluctuates or shows a wrong bearing.\n\nCoastline: the waves bend when they pass from land to sea or run along the coast."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا راية تحذير في هذا الجهاز",
+   "title_en": "This receiver has no warning flag",
+   "text": "إذا ضاعت إشارة VOR ظهر لك تحذير، أما جهاز ADF فقد يعرض إبرة هادئة تماماً على سمت خاطئ، ولا يخبرك بشيء. دليلك الوحيد هو الصوت: أبقِ رمز المنارة مسموعاً ما دمت تعتمد عليها. فإن تشوّش الرمز أو انقطع أو سمعت محطة أخرى فلا تصدّق الإبرة، وارجع إلى وسيلة ثانية.",
+   "text_en": "When a VOR signal is lost you get a warning, but an ADF may show a perfectly calm needle on a wrong bearing and tell you nothing. Your only evidence is the sound: keep the beacon's identifier audible for as long as you rely on it. If the code becomes noisy, stops, or you hear another station, do not believe the needle, and go back to a second means of navigation."
+  },
+  {
+   "type": "check",
+   "q_ar": "اتجاهك 090 والسمت النسبي 270. أين المحطة منك؟",
+   "q_en": "Your heading is 090 and the relative bearing is 270. Where is the station from you?",
+   "a_ar": "المجموع 360، فالسمت إلى المحطة 360: هي إلى الشمال منك. والسمت النسبي 270 يعني أنها عند طرف جناحك الأيسر، وهذا يوافق أنك متجه شرقاً.",
+   "a_en": "The sum is 360, so the bearing to the station is 360: it is north of you. A relative bearing of 270 means it is off your left wingtip, which agrees with your flying east."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "قراءة السمت النسبي كأنه السمت المغناطيسي، من دون جمع الاتجاه. وترك مؤشر الاتجاه غير مضبوط على البوصلة، فيدخل خطؤه في كل جمع. ونسيان إعادة تدوير القرص اليدوي بعد الانعطاف. والتوجّه خلف الإبرة في ريح جانبية، ثم الاستغراب من الابتعاد عن المسار. ومطاردة الإبرة قرب المحطة، حيث تتحرك بسرعة: ثبّت اتجاهك حتى تعبر.",
+   "text_en": "Reading the relative bearing as if it were the magnetic bearing, without adding the heading. Leaving the heading indicator out of agreement with the compass, so that its error enters every sum. Forgetting to turn the hand-set card again after a turn. Homing in a crosswind, and then wondering why you are off course. Chasing the needle close to the station, where it moves quickly: hold your heading until you have passed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "منارة NDB تبث في كل الجهات، وجهاز ADF يدير إبرة نحوها. الإبرة سمت نسبي يُقاس من المقدمة، فاجمعه مع اتجاهك لتحصل على السمت إلى المحطة. في الريح الجانبية طر على مسار بزاوية تصحيح، ولا تلاحق الإبرة. واستمع إلى الرمز دائماً، لأن الجهاز لا يحذرك. وتأكد أولاً أن طائرتك تحمله.",
+   "text_en": "An NDB transmits in all directions, and the ADF turns a needle toward it. The needle shows a relative bearing measured from the nose, so add it to your heading to get the bearing to the station. In a crosswind, fly a course with a correction angle and do not chase the needle. Always listen to the identifier, because the receiver does not warn you. And first make sure that your airplane carries one."
+  }
+ ],
+ "key_terms": [
+  "ndb",
+  "adf",
+  "relative_bearing",
+  "magnetic_bearing",
+  "homing",
+  "magnetic_heading",
+  "wind_correction_angle",
+  "hsi",
+  "equipment_list",
+  "vor"
+ ],
+ "facts_used": [
+  "aim.ndb_band"
+ ],
+ "parts": [
+  "pfd_screen"
+ ],
+ "cockpit": [
+  "hsi",
+  "pfd_softkeys"
+ ],
+ "quiz": [
+  {
+   "q_ar": "اتجاه الطائرة 045، والشمال في أعلى قرص المؤشر، والإبرة عند 135. ما السمت إلى المحطة؟",
+   "q_en": "The airplane's heading is 045, north is at the top of the indicator's card, and the needle is at 135. What is the bearing to the station?",
+   "choices_ar": [
+    "090",
+    "135",
+    "180",
+    "225"
+   ],
+   "choices_en": [
+    "090",
+    "135",
+    "180",
+    "225"
+   ],
+   "answer": 2,
+   "explain_ar": "السمت إلى المحطة = الاتجاه + السمت النسبي، و045 مع 135 يساوي 180. أما 135 وحده فهو الزاوية من المقدمة لا من الشمال.",
+   "explain_en": "Bearing to the station = heading + relative bearing, and 045 with 135 makes 180. The 135 alone is the angle from the nose, not from north."
+  },
+  {
+   "q_ar": "انعطفت الطائرة إلى اليمين والمحطة في مكانها. ماذا يحدث للسمت النسبي وللسمت إلى المحطة؟",
+   "q_en": "The airplane turned to the right and the station stayed where it was. What happens to the relative bearing and to the bearing to the station?",
+   "choices_ar": [
+    "السمت النسبي يقل بمقدار الانعطاف، والسمت إلى المحطة لا يتغير",
+    "الاثنان يزيدان بمقدار الانعطاف",
+    "السمت النسبي لا يتغير، والسمت إلى المحطة يزيد",
+    "لا يتغير أي منهما ما دام الجهاز سليماً"
+   ],
+   "choices_en": [
+    "The relative bearing decreases by the amount of the turn, and the bearing to the station does not change",
+    "Both increase by the amount of the turn",
+    "The relative bearing does not change, and the bearing to the station increases",
+    "Neither changes as long as the receiver is working"
+   ],
+   "answer": 0,
+   "explain_ar": "المحطة لم تتحرك، فاتجاهها من الشمال ثابت. وما زاد في الاتجاه نقص من السمت النسبي، فيبقى المجموع نفسه.",
+   "explain_en": "The station has not moved, so its direction from north is constant. What the heading gained, the relative bearing lost, so the sum stays the same."
+  },
+  {
+   "q_ar": "تهب ريح جانبية، والطيار يبقي الإبرة عند 000 طوال الطريق. كيف يصل؟",
+   "q_en": "There is a crosswind, and the pilot keeps the needle at 000 all the way. How does he arrive?",
+   "choices_ar": [
+    "لا يصل إلى المحطة أبداً",
+    "بخط مستقيم، لأن الإبرة تصحح للريح",
+    "بخط مستقيم، لكن بسرعة أرضية أقل",
+    "بخط منحنٍ أطول في الجهة التي تهب إليها الريح"
+   ],
+   "choices_en": [
+    "He never reaches the station",
+    "Along a straight line, because the needle corrects for the wind",
+    "Along a straight line, but at a lower groundspeed",
+    "Along a longer, curved path on the downwind side"
+   ],
+   "answer": 3,
+   "explain_ar": "المقدمة تشير إلى المحطة، لكن الريح تدفع الطائرة جانباً باستمرار، فينحني الخط. تتبع المسار بزاوية تصحيح هو ما يعطي خطاً مستقيماً.",
+   "explain_en": "The nose points at the station, but the wind keeps pushing the airplane sideways, so the path bends. Tracking with a correction angle is what gives a straight line."
+  },
+  {
+   "q_ar": "كيف تعرف في الجو أن الإبرة قد تكون كاذبة؟",
+   "q_en": "How do you know in flight that the needle may be lying?",
+   "choices_ar": [
+    "تظهر راية حمراء على المؤشر",
+    "يتشوّش رمز المنارة في سماعتك أو ينقطع",
+    "تنطفئ الشاشة وحدها",
+    "تدور الإبرة دورة كاملة دائماً"
+   ],
+   "choices_en": [
+    "A red flag appears on the indicator",
+    "The beacon's identifier becomes noisy in your headset, or stops",
+    "The display switches itself off",
+    "The needle always makes a full turn"
+   ],
+   "answer": 1,
+   "explain_ar": "لا راية تحذير في مستقبل ADF. لكن ما يشوّش السمت يشوّش الرمز أيضاً في الغالب، لذلك تبقيه مسموعاً.",
+   "explain_en": "An ADF receiver has no warning flag. But what disturbs the bearing usually disturbs the identifier too, so you keep it audible."
+  },
+  {
+   "q_ar": "تريد أن تعرف هل تحمل طائرتك 172S جهاز ADF. ما الصحيح؟",
+   "q_en": "You want to know whether your 172S carries an ADF. What is correct?",
+   "choices_ar": [
+    "كل طائرة 172S تحمله لأنه تجهيز أساسي",
+    "لا تحمله أي طائرة 172S",
+    "هو تجهيز اختياري، فترجع إلى قائمة معدات طائرتك",
+    "يكفي أن تكون فيها شاشات زجاجية"
+   ],
+   "choices_en": [
+    "Every 172S carries one because it is basic equipment",
+    "No 172S carries one",
+    "It is optional equipment, so you check the equipment list of your own airplane",
+    "It is enough that the airplane has glass displays"
+   ],
+   "answer": 2,
+   "explain_ar": "الدليلان يذكرانه تجهيزاً اختيارياً في الجيلين. قائمة معدات طائرتك وحدها تقول ما فيها.",
+   "explain_en": "Both manuals list it as optional equipment in the two generations. Only the equipment list of your own airplane says what is in it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, 1-1-2 (Nondirectional Radio Beacon), p. 1-1-1"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Automatic Direction Finder, p. 16-29 to 16-31 (Figures 16-37 to 16-39)"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 9, Nondirectional Radio Beacon (NDB), p. 9-3 to 9-8 (Figures 9-3 to 9-7)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, equipment list, p. 6-22 (item 34-11-A); Section 9, Supplement 6, p. S6-5 to S6-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list, p. 6-21; Section 9, Supplement 7, p. S7-4 to S7-11"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نطاق ترددات منارة NDB {{fact:aim.ndb_band}}",
+   "reason": "المفتاح جديد في facts.d بحالة needs_review؛ مقروء من AIM 1-1-2 وIFH p. 9-3"
+  },
+  {
+   "claim_ar": "جهاز ADF تجهيز اختياري في 172S",
+   "reason": "مأخوذ من قائمتي المعدات في دليلي 2004 و2005/2006؛ قد تختلف سنوات الإنتاج اللاحقة، والمرجع قائمة معدات الطائرة نفسها"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

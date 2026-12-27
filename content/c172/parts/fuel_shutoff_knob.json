@@ -1,0 +1,108 @@
+{
+ "id": "fuel_shutoff_knob",
+ "no": 228,
+ "section": 1,
+ "group": "T",
+ "ata": "28",
+ "name_ar": "مقبض قطع الوقود",
+ "name_en": "Fuel shutoff control",
+ "function_ar": "مقبض أسفل الكونسول الأوسط: مدفوعاً إلى الداخل يمر الوقود، ومسحوباً كاملاً إلى الخارج ينقطع عن المحرك.",
+ "function_en": "A knob low on the center pedestal: pushed in, fuel flows; pulled fully out, fuel to the engine is cut off.",
+ "description_ar": "مقبض قطع الوقود (Fuel shutoff control, ATA 28) هو ما يصل بين يد الطيار وصمام القطع. الصمام بعيد في خط الوقود، والمقبض على وجه الكونسول، في أسفله إلى اليمين وفوق لوحة منتقي الوقود، وبينهما وصلة ميكانيكية. له وضعان صحيحان فقط: داخل تماماً (ON) أو خارج تماماً (OFF)، وتحته كتابة تذكّر بأن السحب يقطع. لا تخلطه بجاريه: المنتقي يختار الخزان، وذراع الخليط يوقف المحرك في نهاية الرحلة، أما هذا المقبض فللطوارئ: يُسحب في حريق المحرك وقبل الهبوط الاضطراري بلا قدرة، ليُمنع الوقود عن حجرة المحرك. وبالعكس، حين يريد الطيار إعادة تشغيل المحرك في الجو، فمن أول البنود أن يتأكد أن المقبض مدفوع. مثال: قبل التشغيل شغّل طالب مضخة الوقود فلم يظهر تدفق. لم يكرر المحاولة، بل نظر إلى أسفل الكونسول فوجد المقبض مسحوباً منذ الصيانة، فتوقف وسأل الفني قبل أن يدفعه.",
+ "description_en": "The fuel shutoff control (ATA 28) is what connects the pilot's hand to the shutoff valve. The valve is some distance away in the fuel line, and the knob is on the face of the pedestal, low down on the right and above the fuel selector plate, with a mechanical linkage between them. It has only two correct positions: fully in (ON) or fully out (OFF), and lettering under it is a reminder that pulling cuts the fuel off. Do not confuse it with its neighbors: the selector chooses the tank, the mixture control stops the engine at the end of the flight, and this knob is for emergencies: it is pulled for an engine fire and before a forced landing without power, to keep fuel away from the engine compartment. When the pilot wants to restart an engine in flight, however, one of the first items is to make sure the knob is pushed in. An example: before starting, a student turned on the fuel pump and no fuel flow showed. Instead of trying again he looked low on the pedestal, found the knob still pulled out since maintenance, and asked the technician before pushing it in.",
+ "location_ar": "على وجه الكونسول الأوسط، في أسفله إلى اليمين، فوق لوحة منتقي الوقود مباشرة.",
+ "location_en": "On the face of the center pedestal, low down on the right, just above the fuel selector plate.",
+ "mesh_nodes": [
+  "fuel_shutoff_knob"
+ ],
+ "camera": {
+  "pos": [
+   0.31,
+   0.97,
+   0.23
+  ],
+  "target": [
+   0.64,
+   0.79,
+   0.04
+  ]
+ },
+ "explode": [
+  -0.16,
+  0.03,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب المقبض كاملاً ثم ادفعه كاملاً: يصل إلى حدّيه بحركة نظيفة، ولا يقف في الوسط ولا يرتد.",
+  "مع زميل عند الصمام تأكد أن الصمام يفتح ويغلق تماماً حين يبلغ المقبض كل حدّ.",
+  "افحص تثبيت المقبض على ساقه وتثبيت الحلقة في وجه الكونسول: لا يدور ولا يخرج في اليد.",
+  "اقرأ الكتابة تحت المقبض: واضحة وتذكر اتجاه القطع.",
+  "بعد أي عمل في الكونسول تأكد أن المقبض مدفوع كاملاً، وأن لا سلك ولا غرض يعلق به."
+ ],
+ "inspection_en": [
+  "Pull the knob fully out and then push it fully in: it reaches both ends with a clean movement, and does not stop in the middle or spring back.",
+  "With a colleague at the valve, make sure the valve opens and closes completely when the knob reaches each end.",
+  "Check that the knob is firm on its shaft and its collar is firm in the face of the pedestal: it does not turn or come off in the hand.",
+  "Read the lettering under the knob: clear, and stating which direction cuts the fuel off.",
+  "After any work in the pedestal, make sure the knob is pushed fully in and no wire or object catches on it."
+ ],
+ "pilot_notes_ar": [
+  "في قائمة ما قبل التشغيل المسه وادفعه إلى آخره: هو منخفض، وقد يخفيه سلك اللاقط اليدوي.",
+  "في حريق المحرك أو قبل هبوط اضطراري بلا قدرة يُسحب كاملاً، في الترتيب الذي تعطيه قائمة طائرتك.",
+  "إن أردت إعادة تشغيل المحرك في الجو فتأكد أنه مدفوع، ثم أن المنتقي على BOTH."
+ ],
+ "pilot_notes_en": [
+  "In the before-start checklist, touch it and push it all the way in: it is low down, and the cord of the hand microphone may hide it.",
+  "For an engine fire, or before a forced landing without power, it is pulled fully out, in the order your airplane's checklist gives.",
+  "If you want to restart the engine in flight, make sure it is pushed in, and then that the selector is on BOTH."
+ ],
+ "related": [
+  "fuel_shutoff_valve",
+  "fuel_selector_valve",
+  "center_pedestal",
+  "mixture_control",
+  "firewall"
+ ],
+ "lessons": [
+  "P020",
+  "E074",
+  "P094",
+  "P096",
+  "E099",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-14 (Figure 7-2), p. 7-40 (Figure 7-6)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, pp. 3-6, 3-7, 3-9, 3-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-12"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12, p. 7-27B (Figure 7-6)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "اللون الأحمر للمقبض على المجسم.",
+   "reason": "الصورة رمادية ولا نص يذكر اللون، والمقبض فيها أفتح من مقبض الخليط الأحمر، فالصورة لا تثبت الأحمر؛ بقي اللون موافقاً لبطاقة الصمام وللقمرة في الموقع، ولم يُذكر في هذا النص. يُطابق مع الطائرة نفسها."
+  },
+  {
+   "claim_ar": "طريق الوصلة الميكانيكية من المقبض إلى الصمام.",
+   "reason": "مخطط الوقود يُظهر الوصلة خطاً متقطعاً فقط؛ لذلك رُسم على المجسم أولها القصير خلف وجه الكونسول، ويُطابق طريقها مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "غياب تدفق الوقود عند تشغيل المضخة والمقبض مسحوب.",
+   "reason": "مستنتج من موضع الصمام بعد المضخة في مخطط الوقود؛ مثال تعليمي."
+  }
+ ]
+}

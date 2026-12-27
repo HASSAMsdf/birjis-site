@@ -1,0 +1,359 @@
+{
+ "id": "P233",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 233,
+ "title_ar": "أنواع التجمد: الصافي والخشن والمختلط",
+ "title_en": "Icing types: clear, rime and mixed",
+ "acs": [
+  "I.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يتجمد الماء على الجناح لا في الغيمة.",
+  "أن يربط شكل كل نوع بحجم القطرات وحرارة الهواء: الشفاف، والخشن، والمختلط.",
+  "أن يفسر لماذا قرنا الجليد أخطر من وزنه.",
+  "أن يذكر ما يمنعه دليل 172S، وما يفعله الطيار عند أول جليد يراه."
+ ],
+ "objectives_en": [
+  "To explain why the water freezes on the wing and not in the cloud.",
+  "To connect the shape of each type with the drop size and the air temperature: clear, rime and mixed.",
+  "To explain why the horns of ice are more dangerous than its weight.",
+  "To state what the 172S handbook forbids, and what the pilot does at the first ice he sees."
+ ],
+ "summary_ar": "الجليد على حافة الجناح ليس شكلاً واحداً: قرنان شفافان، أو كتلة بيضاء خشنة، أو طبقات من الاثنين. نرى كيف تصنع القطرات والحرارة كل شكل، ولماذا يهمنا الشكل أكثر من الوزن، وماذا يفعل طيار 172S التي يُمنع عليها الطيران في التجمد.",
+ "summary_en": "Ice on the leading edge does not have one shape: two clear horns, a rough white lump, or layers of both. We see how drops and temperature make each shape, why the shape matters more than the weight, and what the pilot of a 172S does, an airplane that must not fly in icing.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "خرجت من طرف غيمة باردة، وعلى الحافة الأمامية للجناح شيء جديد. قد يكون زجاجياً لا تكاد تراه، وقد يكون أبيض خشناً. اسمه ليس مهماً لذاته، بل لأن شكله يخبرك بمقدار ما أصاب الهواء فوق جناحك.\n\nالدرس P049 عرّفك بالجليد على الهيكل (Structural icing)، والدرس P151 شرح الصقيع. هنا ننظر من قريب إلى الأنواع الثلاثة: كيف يولد كل واحد، وأي شكل يأخذ.",
+   "text_en": "You came out of the edge of a cold cloud, and there is something new on the leading edge of the wing. It may be glassy, so that you hardly see it, or white and rough. Its name does not matter for its own sake. It matters because its shape tells you how much harm was done to the air over your wing.\n\nLesson P049 introduced structural icing, and lesson P151 explained frost. Here we look closely at the three types: how each one is born, and what shape it takes."
+  },
+  {
+   "type": "text",
+   "heading": "ماء تحت التجمد وما زال سائلاً",
+   "heading_en": "Water below freezing that is still liquid",
+   "text": "القطرة الصغيرة في الغيمة لا تتجمد لمجرد أن حرارتها نزلت تحت {{fact:temp.water_freeze_c}}. قد تبقى سائلة، وتسمى الماء فائق البرودة (Supercooled water). يكفيها اصطدام لتتجمد، والاصطدام هو جناحك.\n\nلذلك يحتاج الجليد إلى شيئين معاً: ماء سائل تراه، غيمةً أو مطراً، وسطح تحت التجمد. ومعظمه يحدث بين {{fact:temp.water_freeze_c}} و{{fact:awh.ice_cold_end}}. وفي هواء أبرد من ذلك تكون الغيوم من بلورات جليد غالباً، وهذه لا تلتصق كالقطرات.",
+   "text_en": "A small drop in a cloud does not freeze just because its temperature has gone below {{fact:temp.water_freeze_c}}. It may stay liquid, and then it is called supercooled water. One hit is enough to freeze it, and the hit is your wing.\n\nSo ice needs two things together: liquid water that you can see, as cloud or rain, and a surface below freezing. Most of it happens between {{fact:temp.water_freeze_c}} and {{fact:awh.ice_cold_end}}. In colder air the clouds are mostly ice crystals, and these do not stick as drops do."
+  },
+  {
+   "type": "text",
+   "heading": "الجليد الشفاف: القطرة تسيل قبل أن تتجمد",
+   "heading_en": "Clear ice: the drop runs before it freezes",
+   "text": "قطرات كبيرة، وماء كثير، وهواء ليس بعيداً تحت التجمد. حين تصطدم القطرة يتجمد جزء صغير منها فقط، ويسيل الباقي على السطح ثم يتجمد ببطء. فلا يُحبس فيه إلا القليل من الهواء، ويخرج لامعاً كثيفاً. هذا هو الجليد الشفاف (Clear ice)، ويسمى أيضاً الجليد الصافي.\n\nوإذا كثر بنى قرنين: واحداً قرب أعلى الحافة الأمامية وآخر قرب أسفلها. والقرن يقف في وجه الهواء. ومن أخطر صوره ما يأتي من قطرات كبيرة جداً، كالمطر المتجمد (Freezing rain): يسيل ماؤها إلى الخلف ويتجمد بعيداً عن الحافة.",
+   "text_en": "Large drops, plenty of water, and air not far below freezing. When the drop hits, only a small part of it freezes, and the rest runs over the surface and then freezes slowly. Little air is trapped in it, so it comes out glossy and dense. This is clear ice, also called glaze ice.\n\nWhen there is much of it, it builds two horns: one near the top of the leading edge and one near the bottom. The horn stands in the way of the air. One of its most dangerous forms comes from very large drops, such as freezing rain: their water runs back and freezes far behind the edge."
+  },
+  {
+   "type": "text",
+   "heading": "الجليد الخشن: القطرة تتجمد في مكانها",
+   "heading_en": "Rime ice: the drop freezes where it lands",
+   "text": "قطرات صغيرة، وماء أقل، وهواء أبرد. تتجمد القطرة لحظة اصطدامها، وتحبس حولها هواء. فيتراكم الجليد الخشن (Rime ice): أبيض حليبي، هش، ينمو إلى الأمام في وجه الريح، ويتبع شكل الحافة أكثر من غيره. وهو أكثر الأنواع وروداً في التقارير.",
+   "text_en": "Small drops, less water, and colder air. The drop freezes the moment it hits, and traps air around it. So rime ice builds up: milky white, brittle, growing forward into the wind, and following the shape of the edge more closely than the others. It is the type reported most often."
+  },
+  {
+   "type": "text",
+   "heading": "الجليد المختلط: طبقة فوق طبقة",
+   "heading_en": "Mixed ice: layer over layer",
+   "text": "الغيمة ليست متساوية. تمر الطائرة بقطرات كبيرة، ثم صغيرة، ثم كبيرة، فتتوالى طبقات شفافة وأخرى بيضاء. هذا هو الجليد المختلط (Mixed ice). وقد يبني قرنين مثل الشفاف، فخطره قريب منه.\n\nوللحرارة توجيه عام فقط: الشفاف أكثر في هواء أدفأ من {{fact:awh.ice_clear_t}}، والخشن في هواء أبرد من {{fact:awh.ice_rime_t}}، والمختلط بينهما. لا تحكم بالحرارة وحدها، فكمية الماء أهم منها.",
+   "text_en": "A cloud is not the same all over. The airplane meets large drops, then small ones, then large ones again, and so clear and white layers follow one another. This is mixed ice. It may build horns as clear ice does, so its danger is close to that of clear ice.\n\nFor temperature there is only general guidance: clear ice is more common in air warmer than {{fact:awh.ice_clear_t}}, rime in air colder than {{fact:awh.ice_rime_t}}, and mixed ice in between. Do not judge by temperature alone, for the amount of water matters more."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ice_three_shapes",
+   "caption": "مقطع في مقدمة الجناح والهواء يأتي من اليسار. الشريط في الأسفل حرارة الهواء: التجمد عند اليمين، وأبرد نحو اليسار.",
+   "caption_en": "The front of the wing in section, with the air coming from the left. The strip below is the air temperature: freezing at the right, colder to the left.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "تحت {{fact:temp.water_freeze_c}} بقليل، وقطرات كبيرة ما زالت سائلة تأتي نحو جناح نظيف. الهواء يجري ناعماً حوله.",
+     "text_en": "A little below {{fact:temp.water_freeze_c}}, large drops that are still liquid come toward a clean wing. The air flows smoothly around it."
+    },
+    {
+     "at": 0.19,
+     "show": 0.365,
+     "text": "القطرة الكبيرة تسيل ثم تتجمد. فيتكوّن جليد شفاف بقرنين، فوق الحافة وتحتها، ويضطرب الهواء خلفهما في مساحة واسعة.",
+     "text_en": "A large drop runs and then freezes. So clear ice forms with two horns, above and below the edge, and the air behind them is disturbed over a wide area."
+    },
+    {
+     "at": 0.385,
+     "show": 0.585,
+     "text": "غيمة أبرد وقطرات صغيرة: كل قطرة تتجمد في مكانها وتحبس هواء. ينمو جليد خشن أبيض إلى الأمام، في وجه الريح.",
+     "text_en": "A colder cloud and small drops: each drop freezes where it lands and traps air. White rime ice grows forward, into the wind."
+    },
+    {
+     "at": 0.6,
+     "show": 0.785,
+     "text": "بين الاثنتين تأتي قطرات كبيرة ثم صغيرة، مرة بعد مرة، فتتوالى طبقات شفافة وبيضاء. هذا هو الجليد المختلط، وله قرنان أيضاً.",
+     "text_en": "Between the two, large drops and small drops come in turn, so clear and white layers follow one another. This is mixed ice, and it has horns too."
+    },
+    {
+     "at": 0.8,
+     "show": 0.97,
+     "text": "الأنواع الثلاثة فوق حرارتها. انظر إلى الهواء خلفها: أوسع اضطراب خلف القرنين. والحدود بينها توجيه عام، لا خط دقيق.",
+     "text_en": "The three types above their temperature. Look at the air behind them: the widest disturbance is behind the horns. The borders between them are general guidance, not an exact line."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الشكل قبل الوزن",
+   "heading_en": "The shape before the weight",
+   "text": "يظن كثيرون أن الجليد خطر لأنه ثقيل. الوزن موجود، لكنه صغير قياساً بما يفعله الشكل. القرنان يكسران الجريان الناعم فوق الجناح وتحته، فيتولد خلفهما هواء مضطرب واسع: مقاومة أكبر، ورفع أقل، وانهيار عند زاوية هجوم أصغر وسرعة أعلى.\n\nولا يحتاج الأمر إلى طبقة سميكة. خشونة كورق زجاج خشن على الحافة أو السطح العلوي قد تنقص الرفع {{fact:awh.frost_lift}} وتزيد المقاومة حتى {{fact:awh.frost_drag}}. ثم يرفع الطيار الأنف ليحافظ على ارتفاعه، فيتعرض أسفل الجناح والبدن لجليد جديد.\n\nومن مقعدك يصعب تمييز النوع، والشكل أصدق من اللون. فاسأل: هل له قرنان؟ هل يمتد خلف الحافة؟",
+   "text_en": "Many people think that ice is dangerous because it is heavy. The weight is there, but it is small compared with what the shape does. The two horns break the smooth flow over and under the wing, and a wide area of disturbed air grows behind them: more drag, less lift, and a stall at a smaller angle of attack and a higher airspeed.\n\nIt does not need a thick layer. Roughness like coarse sandpaper on the edge or the upper surface may reduce lift by {{fact:awh.frost_lift}} and raise drag by up to {{fact:awh.frost_drag}}. Then the pilot raises the nose to hold altitude, and the underside of the wing and the fuselage collects new ice.\n\nFrom your seat it is hard to tell the type, and the shape is more reliable than the color. So ask: does it have horns? Does it reach back behind the edge?"
+  },
+  {
+   "type": "show3d",
+   "label": "أين يتجمع الجليد على 172S: كل ما يواجه الهواء",
+   "label_en": "Where ice collects on a 172S: everything that faces the air",
+   "parts": [
+    "wing",
+    "propeller",
+    "windshield",
+    "horizontal_stabilizer",
+    "wing_strut",
+    "com_antenna",
+    "pitot_mast",
+    "cooling_air_inlet"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "وماذا عن 172S؟",
+   "heading_en": "What about the 172S?",
+   "text": "الجواب مكتوب في حدود التشغيل وعلى لوحة في القمرة: الطيران في ظروف تجمد معروفة ممنوع. لا يوجد على جناحها ما يزيل الجليد. تسخين أنبوب بيتو (Pitot heat) ومزيل الضباب عن الزجاج الأمامي (Windshield defroster) أدوات تساعدك على الخروج، لا إذن بالدخول.\n\nوالجليد لا يكتفي بالجناح. قد يسد مرشح هواء المحرك فتنقص الدورات. ويقول الدليل إنك مع {{fact:nav3.ice_edge}} على الحافة الأمامية تحتاج قدرة أكبر بكثير، وتزيد سرعة الاقتراب وسرعة الانهيار، ويطول الهبوط. ويطلب أن تبقى القلابات مرفوعة، لأن إنزالها مع جليد على الذيل قد يضعف الرافع.",
+   "text_en": "The answer is written in the operating limitations and on a placard in the cockpit: flight into known icing conditions is prohibited. There is nothing on its wing to remove ice. Pitot heat and the windshield defroster are tools that help you to get out, not permission to go in.\n\nIce does not stop at the wing. It may block the engine's air filter, and the RPM falls. The handbook says that with {{fact:nav3.ice_edge}} on the leading edge you need much more power, the approach and stall speeds go up, and the landing roll grows. It asks you to leave the flaps up, because lowering them with ice on the tail may weaken the elevator."
+  },
+  {
+   "type": "cockpit",
+   "label": "ما تمد يدك إليه عند أول جليد: تسخين بيتو، وتدفئة المقصورة والزجاج، ومراقبة الدورات",
+   "label_en": "What you reach for at the first ice: pitot heat, cabin heat and defroster, and a watch on the RPM",
+   "panel": "nxi",
+   "hotspots": [
+    "electrical_switches",
+    "cabin_heat",
+    "eis_strip",
+    "airspeed_tape"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من التخطيط إلى أول جليد",
+   "title_en": "From planning to the first ice",
+   "items": [
+    "قبل الرحلة: اعرف مستوى التجمد (Freezing level)، وأين الغيوم والمطر منه. إن اجتمعا على طريقك فغيّر الطريق أو الموعد.",
+    "في الجو توقع الجليد مع غيمة أو مطر وحرارة من {{fact:aim.ice_expect}}. لا تنتظر الصفر، ولا تحسب الأبرد آمناً.",
+    "عند أول أثر: تسخين بيتو، ثم اخرج من الرطوبة فوراً. العودة من حيث جئت هي أوضح طريق.",
+    "إن لم تستطع، فغيّر الارتفاع إلى هواء فوق التجمد. وقد يكون فوقك لا تحتك.",
+    "أخبر المراقبة الجوية، واهبط في أقرب مطار بسرعة اقتراب {{fact:speed.approach_noflap}} حسب مقدار الجليد."
+   ],
+   "items_en": [
+    "Before the flight: know the freezing level, and where cloud and rain lie from it. If they meet on your route, change the route or the time.",
+    "In the air, expect ice with cloud or rain and a temperature from {{fact:aim.ice_expect}}. Do not wait for zero, and do not take colder air as safe.",
+    "At the first trace: pitot heat, then leave the moisture at once. Going back the way you came is the clearest way.",
+    "If you cannot, change altitude to air above freezing. It may be above you, not below.",
+    "Tell air traffic control, and land at the nearest airport with an approach speed of {{fact:speed.approach_noflap}} depending on the amount of ice."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تجرب كم يتحمل الجناح",
+   "title_en": "Do not test how much the wing can carry",
+   "text": "في التجمد المتوسط والشديد قد تعجز طائرة خفيفة عن مواصلة الطيران، وقد لا يسبق الانهيار إنذار تعرفه. لا تكمل إلى الغيمة التالية لأن الطبقة رقيقة، ولا تدخل غيمة باردة لأن الغيمة السابقة لم تترك شيئاً.",
+   "text_en": "In moderate or severe icing a light airplane may be unable to go on flying, and the stall may come without the warning you know. Do not go on to the next cloud because the layer is thin, and do not enter a cold cloud because the last one left nothing."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء أن تطمئن لأن الجليد شفاف فلا تراه، أو أن تخاف من الوزن وتنسى الشكل، أو أن تخفض القلابات كالعادة على الاقتراب، أو أن تظن أن النزول يصل دائماً إلى هواء أدفأ.\n\nالخلاصة: قطرات كبيرة في هواء قريب من التجمد تسيل فتبني قرنين شفافين. وقطرات صغيرة في هواء أبرد تتجمد في مكانها فتبني جليداً خشناً أبيض. وبينهما طبقات. وعلى 172S جواب الأنواع الثلاثة واحد: لا تدخل، وإن وقعت فيه فاخرج فوراً.",
+   "text_en": "It is a mistake to feel safe because the ice is clear and you do not see it, to fear the weight and forget the shape, to lower the flaps on the approach as usual, or to think that going down always leads to warmer air.\n\nIn summary: large drops in air close to freezing run and build two clear horns. Small drops in colder air freeze where they land and build rough white ice. Between them there are layers. For a 172S the answer to all three types is the same: do not go in, and if you are caught, get out at once."
+  }
+ ],
+ "key_terms": [
+  "structural_icing",
+  "supercooled_water",
+  "clear_ice",
+  "rime_ice",
+  "mixed_ice",
+  "freezing_rain",
+  "freezing_level",
+  "leading_edge",
+  "pitot_heat",
+  "defroster",
+  "angle_of_attack",
+  "stall"
+ ],
+ "facts_used": [
+  "temp.water_freeze_c",
+  "awh.ice_cold_end",
+  "awh.ice_clear_t",
+  "awh.ice_rime_t",
+  "awh.frost_lift",
+  "awh.frost_drag",
+  "nav3.ice_edge",
+  "aim.ice_expect",
+  "speed.approach_noflap"
+ ],
+ "parts": [
+  "wing",
+  "propeller",
+  "windshield",
+  "horizontal_stabilizer",
+  "pitot_mast",
+  "induction_air_filter",
+  "wing_strut",
+  "com_antenna",
+  "cooling_air_inlet"
+ ],
+ "cockpit": [
+  "electrical_switches",
+  "cabin_heat",
+  "eis_strip",
+  "airspeed_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "على الحافة الأمامية قرنان لامعان، واحد في الأعلى وآخر في الأسفل. من أين جاءا غالباً؟",
+   "q_en": "On the leading edge there are two glossy horns, one at the top and one at the bottom. Where did they most likely come from?",
+   "choices_ar": [
+    "قطرات كبيرة سالت قبل أن تتجمد، في هواء ليس بعيداً تحت التجمد",
+    "قطرات صغيرة تجمدت لحظة اصطدامها",
+    "بلورات جليد التصقت بالجناح",
+    "صقيع تكوّن على الأرض"
+   ],
+   "choices_en": [
+    "Large drops that ran before they froze, in air not far below freezing",
+    "Small drops that froze the moment they hit",
+    "Ice crystals that stuck to the wing",
+    "Frost that formed on the ground"
+   ],
+   "answer": 0,
+   "explain_ar": "الماء الذي لا يتجمد فوراً يسيل قليلاً ثم يتجمد فوق وسط الحافة وتحته، فيبني القرنين. هذا هو الجليد الشفاف.",
+   "explain_en": "Water that does not freeze at once runs a little and then freezes above and below the middle of the edge, building the horns. This is clear ice."
+  },
+  {
+   "q_ar": "لماذا يكون الجليد الخشن أبيض؟",
+   "q_en": "Why is rime ice white?",
+   "choices_ar": [
+    "لأنه ثلج عادي",
+    "لأن الطلاء يظهر من خلاله",
+    "لأن القطرات تجمدت بسرعة فحبست هواء بينها",
+    "لأنه أثقل من الشفاف"
+   ],
+   "choices_en": [
+    "Because it is ordinary snow",
+    "Because the paint shows through it",
+    "Because the drops froze quickly and trapped air between them",
+    "Because it is heavier than clear ice"
+   ],
+   "answer": 2,
+   "explain_ar": "الهواء المحبوس يجعله معتماً وهشاً. والشفاف يتجمد ببطء فلا يحبس إلا القليل.",
+   "explain_en": "The trapped air makes it opaque and brittle. Clear ice freezes slowly, so it traps only a little."
+  },
+  {
+   "q_ar": "ما الضرر الأكبر للجليد على الجناح؟",
+   "q_en": "What is the greater harm that ice does on the wing?",
+   "choices_ar": [
+    "وزنه",
+    "شكله الذي يكسر جريان الهواء",
+    "لونه",
+    "صوته"
+   ],
+   "choices_en": [
+    "Its weight",
+    "Its shape, which breaks the airflow",
+    "Its color",
+    "Its sound"
+   ],
+   "answer": 1,
+   "explain_ar": "وزن الجليد صغير قياساً باضطراب الجريان الذي يصنعه شكله وخشونته.",
+   "explain_en": "The weight of the ice is small compared with the disturbed flow made by its shape and roughness."
+  },
+  {
+   "q_ar": "ما حكم الطيران بطائرة 172S في ظروف تجمد معروفة؟",
+   "q_en": "What applies to flying a 172S into known icing conditions?",
+   "choices_ar": [
+    "مسموح مع تسخين أنبوب بيتو",
+    "مسموح إذا كان الجليد خشناً فقط",
+    "مسموح لمدة قصيرة",
+    "ممنوع حسب حدود التشغيل"
+   ],
+   "choices_en": [
+    "Allowed with pitot heat",
+    "Allowed if the ice is only rime",
+    "Allowed for a short time",
+    "Prohibited by the operating limitations"
+   ],
+   "answer": 3,
+   "explain_ar": "المنع مكتوب في حدود التشغيل وعلى لوحة القمرة. وتسخين بيتو ومزيل الضباب للخروج، لا للدخول.",
+   "explain_en": "The prohibition is in the operating limitations and on the cockpit placard. Pitot heat and the defroster are for getting out, not for going in."
+  },
+  {
+   "q_ar": "هبطت طائرة على حافتها الأمامية جليد. لماذا يطلب الدليل ترك القلابات مرفوعة؟",
+   "q_en": "An airplane is landing with ice on its leading edge. Why does the handbook ask to leave the flaps up?",
+   "choices_ar": [
+    "لأن القلابات ممنوعة في البرد",
+    "لأن إنزالها مع جليد على الذيل قد يضعف فعالية الرافع",
+    "لأن الهبوط يصبح أقصر",
+    "لأن القلابات تذيب الجليد"
+   ],
+   "choices_en": [
+    "Because flaps are forbidden in the cold",
+    "Because lowering them with ice on the tail may weaken the elevator",
+    "Because the landing becomes shorter",
+    "Because the flaps melt the ice"
+   ],
+   "answer": 1,
+   "explain_ar": "القلابات تغيّر اتجاه الهواء الواصل إلى الذيل. ومع جليد شديد على المثبت الأفقي قد يفقد الرافع فعاليته.",
+   "explain_en": "The flaps change the direction of the air that reaches the tail. With heavy ice on the horizontal stabilizer the elevator may lose its effect."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 20, Supercooled Water; Structural Icing: Rime, Clear, SLD, Mixed, pp. 20-2 to 20-3"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 20, Icing Factors, pp. 20-3 to 20-4; Icing Hazards, pp. 20-6 to 20-7"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 4, Types of Icing and General Effects of Icing on Airfoils, pp. 4-13 to 4-15; Chapter 10, Structural Icing, pp. 10-23 to 10-24"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 7-1-19, PIREPs Relating to Airframe Icing, pp. 7-1-56 to 7-1-57; TBL 7-1-9, Icing Types, p. 7-1-58"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Kinds of Operation Limits, p. 2-11; placard, p. 2-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Inadvertent Icing Encounter During Flight, p. 3-12; Inadvertent Flight Into Icing Conditions, p. 3-29"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الشفاف أكثر في هواء أدفأ من {{fact:awh.ice_clear_t}}، والخشن في أبرد من {{fact:awh.ice_rime_t}}، ومعظم التجمد فوق {{fact:awh.ice_cold_end}}",
+   "reason": "الأرقام مقروءة من صفحات AWH المذكورة في content/facts.d، والكتاب يصفها بأنها توجيه عام. تنتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "توقع الجليد من {{fact:aim.ice_expect}}، وتحذير الدليل عند {{fact:nav3.ice_edge}} على الحافة الأمامية",
+   "reason": "الرقمان مقروءان من الصفحتين المذكورتين في content/facts.d، وينتظران تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,30 @@
+// P184: the same place on the same path, three runways. The dashed outline is the shape the pilot remembers, laid on the runway's near end. A narrower runway, or one that slopes up, looks longer than that shape, as
+// if seen from higher, so he sinks until the two match. The lights beside the runway are set to one angle and are not fooled. The runway is drawn by its true perspective from the aircraft's own distance and height.
+import { cl, seg, lerp, alpha, mix, split, z1, tags, side, sky, line, poly, disc, tree, arrow, fade, box } from "../draw.js";
+const S = 0.052, L = 1.2, W0 = 0.056;
+export default {
+  id: "runway_trick", kind: "flight", dur: 24,
+  labels: { "كما تحفظه": "Remembered", "أضيق": "Narrower", "صاعد": "Uphill", "تظن أنك هنا": "You think you are here", "المسار الصحيح": "Correct path", "أنت منخفض": "You are low", "مؤشر PAPI": "PAPI", "أبقِ المسار": "Hold the path" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, [A, B] = split(W, H, wide ? 0.53 : 0.57), z = z1(W, H), T = tags(g, W, H, C, env), nar = seg(p, 0.17, 0.26) - seg(p, 0.52, 0.57), up = seg(p, 0.57, 0.65), obey = seg(p, 0.35, 0.47) - seg(p, 0.52, 0.55), hold = seg(p, 0.76, 0.98);
+    const d = 1 - 0.27 * obey - 0.28 * hold, h = S * d * (1 - 0.5 * obey), w = W0 * (1 - 0.5 * nar), rise = 0.026 * up, feel = Math.max(seg(p, 0.24, 0.29) - seg(p, 0.35, 0.4), seg(p, 0.64, 0.68) - seg(p, 0.76, 0.8));
+    // the windshield
+    sky(g, ...A, C); g.save(); g.beginPath(); g.rect(...A); g.clip(); const cx = A[0] + A[2] / 2, hy = A[1] + A[3] * 0.24, F = A[3] * 10, Fx = Math.min(F, A[2] * 5.8), Y = (s, hh, r) => hy + F * (hh - r * s / L) / (d + s), X = (s, k, ww) => cx + Fx * k * ww / (d + s); g.fillStyle = mix(C.bg, C.hyd, 0.24); g.fillRect(A[0], hy, A[2], A[3]); line(g, [[A[0], hy], [A[0] + A[2], hy]], mix(C.bg, C.ink, 0.55), 1.6);
+    if (up > 0.01) { const e = Y(L, h, rise); poly(g, [[A[0], Y(0, h, rise)], [cx - A[2] * 0.36, e], [cx + A[2] * 0.36, e], [A[0] + A[2], Y(0, h, rise)]], alpha(mix(C.bg, C.hyd, 0.38), up)); }
+    const quad = (a, b, k0, k1, ww, r) => [[X(a, k0, ww), Y(a, h, r)], [X(a, k1, ww), Y(a, h, r)], [X(b, k1, ww), Y(b, h, r)], [X(b, k0, ww), Y(b, h, r)]]; poly(g, quad(0, L, -0.5, 0.5, w, rise), mix(C.panel, C.struct, 0.62), C.ink, 2); for (let i = 0; i < 9; i++) poly(g, quad(0.2 + i * 0.11, 0.26 + i * 0.11, -0.03, 0.03, w, rise), alpha(C.ink, 0.9)); for (let i = 0; i < 6; i++) { const k = -0.42 + i * 0.145 + (i > 2 ? 0.03 : 0); poly(g, quad(0.02, 0.07, k, k + 0.09, w, rise), alpha(C.ink, 0.9)); }
+    // what he remembers: the shape of the usual runway from the right path, as wide at its near end as this one
+    const y0 = Y(0, h, rise), ym = y0 - F * S * (w / W0) * L / (d + L), m = [[X(0, -0.5, w), y0], [X(L, -0.5, w), ym], [X(L, 0.5, w), ym], [X(0, 0.5, w), y0]]; line(g, [...m, m[0]], C.accent, 2.8, { dash: [8, 6] });
+    // the lights beside the runway: two white, two red on the path
+    const q = h / d / S, red = q > 1.12 ? 1 : q > 0.88 ? 2 : q > 0.72 ? 3 : 4, py = Y(0.1, h, rise), pr = Math.max(3.4 * z, 4.6 * z / Math.sqrt(d)), px = X(0.1, -0.5, W0) - 14 * z; for (let i = 0; i < 4; i++) { const c = i < red ? C.power : "#FFFFFF", x = px - i * pr * 2.7; disc(g, x, py, pr * 1.9, alpha(c, 0.25)); disc(g, x, py, pr, c); }
+    poly(g, [[A[0], A[1] + A[3]], [A[0], A[1] + A[3] * 0.94], [cx - A[2] * 0.2, A[1] + A[3] * 0.885], [cx + A[2] * 0.2, A[1] + A[3] * 0.885], [A[0] + A[2], A[1] + A[3] * 0.94], [A[0] + A[2], A[1] + A[3]]], mix(C.panel, C.struct, 0.35), C.muted); g.restore();
+    // from the side: the right path, the aircraft, and where he thinks he is
+    g.save(); g.beginPath(); g.rect(...B); g.clip(); sky(g, ...B, C, { top: 0.1, low: 0.22 }); const gy = B[1] + B[3] * (wide ? 0.74 : 0.86), ax = B[0] + B[2] * 0.27, K = B[2] * 0.52, V = Math.min(B[3] * 0.4, K * 0.8) / S, by = (u) => gy - V * S * u, len = Math.min(B[2] * 0.24, B[3] * 0.5); g.fillStyle = mix(C.bg, C.hyd, 0.24); g.fillRect(B[0], gy, B[2], B[3]); const rx = B[0] + 4, ry = gy - 24 * z * up; poly(g, [[rx - 9, ry], [ax, gy], [ax, B[1] + B[3]], [rx - 9, B[1] + B[3]]], mix(C.bg, C.hyd, 0.24)); line(g, [[rx, ry], [ax, gy]], C.struct, 7 * z, { cap: "butt" }); line(g, [[rx, ry - 1.5 * z], [ax, gy - 1.5 * z]], alpha(C.ink, 0.8), 1.6, { dash: [9, 8] });
+    for (const [u, k] of [[0.3, 15], [0.38, 19], [0.45, 14]]) tree(g, ax + K * u, gy + 1, k * z, C); line(g, [[ax, gy], [ax + K * 1.12, by(1.12)]], C.hyd, 2.2, { dash: [8, 6] }); const lift = len * 0.11, ex = ax + K * d, ey = gy - V * h - lift;
+    if (obey > 0.03) { const P = []; for (let i = 0; i <= 16; i++) { const o = obey * i / 16, dd = 1 - 0.27 * o; P.push([ax + K * dd, gy - V * S * dd * (1 - 0.5 * o)]); } line(g, P, C.power, 3); } const gh = V * S * 0.52; if (feel > 0.02) fade(g, feel, () => { side(g, ex, ey - gh, len, -2, C, { fill: alpha(C.accent, 0.12), edge: C.accent }); arrow(g, ex + len * 0.52, ey - 2, ex + len * 0.52, ey - gh + 2, C.accent, 2.6, 8); });
+    side(g, ex, ey, len, -3 - 4 * (obey > 0.05 && obey < 0.95 ? 1 : 0), C, { prop: true }); g.restore(); line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 1.5);
+    T.keep([ex - len * 0.55, ey - len * 0.25, len * 1.1, len * 0.45]); if (feel > 0.4) T.keep([ex - len * 0.55, ey - gh - len * 0.25, len * 1.1, len * 0.45]);
+    const top = Math.min(ym, Y(L, h, rise)); if (nar > 0.5 || up > 0.5) T(nar > 0.5 ? "أضيق" : "صاعد", cx, top, { at: "t", d: 6 * z, c: C.ink }); const yl = y0 + (ym - y0) * 0.45, xl = lerp(X(0, 0.5, w), X(L, 0.5, w), Math.min(0.45, cl((yl - y0) / (Y(L, h, rise) - y0), 0, 1))); T("كما تحفظه", xl, yl, { at: "r", d: 7 * z, c: C.accent }); T("مؤشر PAPI", px - pr * 4, py, { at: "bt", d: pr * 2 + 3 * z, c: C.ink });
+    T("المسار الصحيح", ax + K * 0.5, by(0.5), { at: "lt", d: 12 * z, c: C.hyd }); if (feel > 0.5) T("تظن أنك هنا", ex - len * 0.5, ey - gh, { at: "ltb", d: 6 * z, c: C.accent }); else if (obey > 0.6) T("أنت منخفض", ex + len * 0.5, ey, { at: "rbt", d: 11 * z, c: C.power }); else if (hold > 0.2) T("أبقِ المسار", ex + len * 0.5, ey, { at: "rbt", d: 11 * z, c: C.hyd });
+  },
+};

@@ -2291,7 +2291,7 @@ function eRes(g,x,y,s,C,glow,hi){ g.save(); g.strokeStyle=hi?C.accent:glow>0.05?
 LAB.electrical=function(P){
   P=P||{}; var view=["bus","cb","diagram","starter","pilot","fail"].indexOf(P.view)>=0?P.view:"bus";
   var SYS=K.ft("elec.system"), BV=K.ft("elec.battery"), AR=K.num("elec.alternator"), ARt=K.ft("elec.alternator"), LV=K.ft("elec.low_volts"),
-      CBF=K.num("cb.flaps"), CBP=K.num("cb.pitot_heat"), SB=K.num("elec.stby_batt_min"), GB=K.num("elec.gi275_batt_min"), GA=K.num("cockpit.gi275_after")!=null?String(K.num("cockpit.gi275_after")):null;
+      CBF=K.num("cb.flaps"), CBP=K.num("cb.pitot_heat_nav3"), SB=K.num("elec.stby_batt_min"), GB=K.num("elec.gi275_batt_min"), GA=K.num("cockpit.gi275_after")!=null?String(K.num("cockpit.gi275_after")):null;
   var CBS=[{n:EL.flaps,r:CBF},{n:EL.pitot,r:CBP}];
   function amp(v){ return nf(v)+" A"; }
   var ctl=[], tog=[], pre=[], act=null, onSet=null;
@@ -2425,7 +2425,7 @@ LAB.electrical=function(P){
     var bend=heat*10; g.save(); g.strokeStyle=K.mix("#B87333","#C0C0C0",0.4); g.lineWidth=3; g.beginPath(); g.moveTo(bx-bw*0.3,wy+bh*0.3); g.quadraticCurveTo(bx-bw*0.3+bend,wy,bx-bw*0.3+bend*0.6,wy-bh*0.3); g.stroke(); g.restore();
     var bt=popped?bh*0.3:0; g.save(); g.fillStyle=popped?"#EDEDED":K.mix(C.panel,C.ink,0.6); K.rr(g,bx-7,wy-bh/2-8-bt,14,10+bt,3); g.fill(); g.restore();
     if(popped&&!M.ph) K.tx(g,"⇧",bx+14,wy-bh/2-6-bt,{s:10,c:C.power});
-    K.tx(g,EL.cb+(m.r!=null?" · "+K.ft(st.cir|0?"cb.pitot_heat":"cb.flaps"):""),bx,wy+bh/2+10,{s:M.sm,c:C.ink,w:600,mw:wd*0.3});
+    K.tx(g,EL.cb+(m.r!=null?" · "+K.ft(st.cir|0?"cb.pitot_heat_nav3":"cb.flaps"):""),bx,wy+bh/2+10,{s:M.sm,c:C.ink,w:600,mw:wd*0.3});
     if(!M.ph) K.tx(g,EL.bimet,bx-bw/2-6,wy+bh*0.2,{s:8.5,c:C.muted,a:"right",mw:wd*0.18});
     /* chafe point */
     var chx=x0+wd*0.35; if(st.ch){ g.save(); g.fillStyle=K.surf(C,0.2); g.fillRect(chx-14,wy+3,28,10); g.restore(); if(!popped) spark(g,chx,wy+2,9,C,0.6+0.4*Math.sin(t*20)); K.tx(g,EL.short,chx,wy+24,{s:M.sm,c:C.power,mw:wd*0.25}); }
@@ -2450,7 +2450,7 @@ LAB.electrical=function(P){
     dot(g,P5[3][0],P5[3][1],3,K.mix(C.panel,C.ink,0.7));
     /* labels */
     K.tx(g,SYS?EL.P[0]+" · "+SYS:EL.P[0],xr-2,top-hB*0.12-8,{s:M.sm,c:C.muted,a:"right",mw:wd*0.4});
-    K.tx(g,EL.cb+(CBP!=null?" · "+K.ft("cb.pitot_heat"):""),cbx,top+s+8,{s:M.sm,c:C.muted,mw:wd*0.22}); K.tx(g,EL.sw,swx,top+s+8,{s:M.sm,c:C.muted,mw:wd*0.2});
+    K.tx(g,EL.cb+(CBP!=null?" · "+K.ft("cb.pitot_heat_nav3"):""),cbx,top+s+8,{s:M.sm,c:C.muted,mw:wd*0.22}); K.tx(g,EL.sw,swx,top+s+8,{s:M.sm,c:C.muted,mw:wd*0.2});
     K.tx(g,EL.elem,xl+s*1.4,top+(bot-top)*0.6,{s:M.sm,c:C.muted,a:"left",mw:wd*0.3}); K.tx(g,EL.gnd,xl+s*1.4,bot+s*0.6,{s:M.sm,c:C.muted,a:"left",mw:wd*0.25});
     /* the meter probe at point i */
     var px=P5[i][0], py=P5[i][1], mxm=Math.min(x1-50,Math.max(x0+60,px+(i>=3?wd*0.28:-wd*0.05))), mym=y0+hB*(i>=3?0.55:0.5);
@@ -2513,7 +2513,7 @@ LAB.electrical=function(P){
         if(view==="bus"){ r.push([EL.altI,m.alt?amp(m.ia):"—"]); if(ARt) r.push([EL.altA,ARt]); r.push([EL.load,amp(m.ld)+" · "+G.ex]); }
         else { if(LV) r.push([EL.lowV,LV]); r.push([EL.ann,m.low?EL.lit:EL.dark]); r.push([EL.avb,m.bat&&st.avn?G.on:G.off]); }
         return r; }
-      if(view==="cb"){ var c=cbModel(st); return [[EL.cb,c.r!=null?K.ft(st.cir|0?"cb.pitot_heat":"cb.flaps"):"—"],[EL.cCur,c.I!=null?nf(c.I,1)+" A":nf(c.rel*100)+" %"],[EL.verd,c.trip?EL.trip:EL.hold],[G.meaning,EL.rule]]; }
+      if(view==="cb"){ var c=cbModel(st); return [[EL.cb,c.r!=null?K.ft(st.cir|0?"cb.pitot_heat_nav3":"cb.flaps"):"—"],[EL.cCur,c.I!=null?nf(c.I,1)+" A":nf(c.rel*100)+" %"],[EL.verd,c.trip?EL.trip:EL.hold],[G.meaning,EL.rule]]; }
       if(view==="diagram"){ var i=st.i|0, v=dVolt(st,i); return [[EL.at,EL.P[i]],[EL.read,v?(SYS||"V"):"0 V"],[EL.cur,dFlow(st)?EL.flows:EL.none],[G.meaning,v?EL.vOk:EL.v0]]; }
       if(view==="starter"){ var s=sModel(st); return [[EL.cont,s.cls?EL.closed:EL.opened],[EL.motor,s.spin?EL.turn:EL.still],[EL.gear,s.eng?EL.eng:EL.rel],[G.state,s.msg]]; }
       var f=fModel(st), rr=[[EL.after,nf(f.ld,1)+" A · "+G.ex],[EL.lasts,nf(f.min)+" "+EL.minW+" · "+G.ex]];
@@ -2704,7 +2704,7 @@ LAB.instruments=function(P){
     asiDial(g,X[0],iy,r,C,st.sv,AR,false); altDial(g,X[1],iy,r,C,st.av,null,M); vsiDial(g,X[2],iy,r,C,st.vv);
     var lo=M.ph?11:0; K.tx(g,INS.rAsi,X[0],iy+r+26,{s:8.5,c:m.iced?C.power:C.muted,mw:r*2.3}); K.tx(g,INS.rAlt,X[1],iy+r+26+lo,{s:8.5,c:C.muted,mw:r*2.3}); K.tx(g,INS.rVsi,X[2],iy+r+26,{s:8.5,c:C.muted,mw:r*2.3});
     if(!M.ph&&CBPH()) K.tx(g,INS.cbP+" · "+CBPH(),ptx-wd*0.06,pty-hA*0.2,{s:8.5,c:st.heat?C.power:C.muted,a:"left"}); }
-  function CBPH(){ return K.ft("cb.pitot_heat"); }
+  function CBPH(){ return K.ft("cb.pitot_heat_nav3"); }
 
   /* ---------------- press: the three instruments, blockages, VSI lag ---------------- */
   function dPress(g,W,H,st,C,M){ var t=st.t, msg=st.bs?INS.bsM:st.bp?INS.bpM:INS.trend, hd=head(g,W,C,M,INS.capR,msg,{line:(st.bs||st.bp)?C.power:C.hyd});
