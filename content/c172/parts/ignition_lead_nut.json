@@ -1,0 +1,97 @@
+{
+ "id": "ignition_lead_nut",
+ "no": 584,
+ "section": 1,
+ "group": "MM",
+ "ata": "74",
+ "name_ar": "صامولة سلك الإشعال على الشمعة",
+ "name_en": "Ignition lead coupling nut",
+ "function_ar": "صامولة سداسية في آخر سلك الإشعال: تشد نهايته على الشمعة وتكمل التدريع حولها.",
+ "function_en": "A hexagonal nut at the end of the ignition lead: it holds the lead's end on the plug and completes the shielding round it.",
+ "description_ar": "صامولة سلك الإشعال على الشمعة (Ignition lead coupling nut, ATA 74) هي آخر قطعة في السلك قبل الشمعة. تدور حرة حول نهاية السلك، وفي داخلها قلاووظ يركب على قلاووظ أسطوانة الشمعة العلوية. حين تُشد يدخل كمّ السلك العازل في تجويف الشمعة، ويضغط نابضه على التماس الذي في القعر، وتستند حافة الصامولة إلى نهاية السلك فتمنعها من الاهتزاز. ولها عمل كهربائي أيضاً: تصل ضفيرة السلك بجسم الشمعة، فيبقى الجهد العالي محاطاً بالمعدن من الماغنيتو حتى رأس الأسطوانة، ولا يتسرب التشويش إلى الراديو. وتُفك الصامولة قبل نزع أي شمعة، وهنا يقع أكثر الضرر: من يسحب السلك مائلاً يكسر العازل داخل الشمعة، ومن يشد زيادة يتلف القلاووظ. مثال من الورشة: بعد تبديل الشمعات تظهر خشونة على ماغنيتو واحد. يجد الفني صامولة شُدت باليد فقط ونُسيت، والسلك يتحرك داخلها. فالقاعدة أن تُنهي كل شمعة كاملة قبل أن تنتقل إلى التالية.",
+ "description_en": "The ignition lead coupling nut (ATA 74) is the last piece of the lead before the plug. It turns freely round the end of the lead, and the thread inside it fits the thread of the plug's upper barrel. As it is tightened, the lead's insulating sleeve goes into the plug's well, its spring presses on the contact at the bottom, and the nut's shoulder bears on the end of the lead and keeps it from vibrating. It has an electrical job too: it joins the lead's braid to the plug's body, so the high voltage stays surrounded by metal from the magneto to the cylinder head and the interference does not leak into the radios. The nut is undone before any plug is removed, and this is where most of the damage happens: pulling the lead out at an angle breaks the insulator inside the plug, and tightening too much ruins the thread. A shop example: after the plugs are changed there is roughness on one magneto. The technician finds a nut that was only turned by hand and then forgotten, with the lead moving inside it. So the rule is to finish each plug completely before you go on to the next one.",
+ "location_ar": "على طرف سلك الإشعال فوق الشمعة. المرسومة هنا على الشمعة العلوية للأسطوانة الأمامية اليمنى، ومثلها على كل شمعة.",
+ "location_en": "At the end of the ignition lead, over the plug. The one drawn here is on the upper plug of the front right cylinder; there is one like it on every plug.",
+ "mesh_nodes": [
+  "ignition_lead_nut"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "القلاووظ الداخلي: بلا أسنان تالفة ولا صدأ، ويبدأ على الشمعة باليد بسهولة.",
+  "زوايا السداسي: غير مأكولة، ويُستعمل مفتاحها الخاص لا كماشة.",
+  "الشد بالأداة والقيمة التي يحددها الدليل، فالشد الزائد يتلف الأسطوانة والعازل.",
+  "لا يُختبر الشد بليّ نهاية السلك بعد التركيب، فالليّ نفسه يرخيها أو يكسرها.",
+  "عند النزع: السلك يخرج مستقيماً مع محور الشمعة، والكمّ الملتصق يُلف برفق حتى يتحرر."
+ ],
+ "inspection_en": [
+  "The inner thread: no damaged turns and no rust, and it starts on the plug easily by hand.",
+  "The corners of the hexagon: not rounded; its own wrench is used, not pliers.",
+  "Tightening with the tool and to the value the manual gives, because overtightening damages the barrel and the insulator.",
+  "The tightness is not tested by twisting the end of the lead after installation; the twisting itself loosens or breaks it.",
+  "On removal: the lead comes out straight along the plug's axis, and a stuck collar is turned gently until it comes free."
+ ],
+ "pilot_notes_ar": [
+  "إذا فُتح غطاء المحرك أمامك فانظر إلى نهايات الأسلاك العلوية: كلها جالسة ومستقيمة، ولا سلك معلقاً.",
+  "خشونة على ماغنيتو واحد بعد خدمة الشمعات: ارجع وأبلغ الصيانة، فقد تكون نهاية سلك غير مشدودة."
+ ],
+ "pilot_notes_en": [
+  "If the cowling is open in front of you, look at the ends of the upper leads: all seated and straight, and no lead hanging.",
+  "Roughness on one magneto after the plugs were serviced: go back and tell maintenance; a lead end may not have been tightened."
+ ],
+ "related": [
+  "ignition_harness",
+  "ignition_lead",
+  "plug_terminal",
+  "spark_plug",
+  "plug_shell"
+ ],
+ "lessons": [
+  "E084",
+  "E083",
+  "E119",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-8, Figures 4-12, 4-13; p. 4-31; p. 4-35 – 4-36, Figure 4-59; p. 4-38 – 4-39"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقاس الصامولة على أسلاك هذه الطائرة وشكل نهاية السلك (مستقيمة أم بزاوية).",
+   "reason": "كتالوج قطع صانع المحرك وصانع الماغنيتو لم يُفتح من هذا الجهاز. PP ص 4-8 يذكر مقاسين شائعين لهذه الصامولة، ولا يقول أيهما على هذا المحرك. المقاس من كتالوج الأسلاك ومن قائمة الشمعات المعتمدة."
+  },
+  {
+   "claim_ar": "الصامولة تصل ضفيرة السلك بجسم الشمعة.",
+   "reason": "PP ص 4-7 و4-8 يقول إن التدريع يحيط بالسلك كله ويوصل المجال إلى الأرض؛ دور الصامولة نفسها نتيجة من الشكل 4-13."
+  },
+  {
+   "claim_ar": "إنهاء كل شمعة قبل التالية.",
+   "reason": "نصيحة عمل عامة، والمثال تعليمي."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "starter_brushes",
+ "no": 590,
+ "section": 1,
+ "group": "MM",
+ "ata": "80",
+ "name_ar": "فرش بادئ التشغيل",
+ "name_en": "Starter brushes",
+ "function_ar": "قطع من الكربون تضغطها نوابض على المبدّل: تنقل تيار البطارية من الجزء الثابت إلى العضو الدوّار.",
+ "function_en": "Blocks of carbon pressed on the commutator by springs: they carry the battery's current from the fixed part to the armature.",
+ "description_ar": "فرش بادئ التشغيل (Starter brushes, ATA 80)، وتسمى الفحمات، هي الوصلة المنزلقة بين الكابل الثابت والعضو الذي يدور. كل فرشة قطعة صغيرة من كربون غرافيتي داخل صندوق معدني يسمح لها أن تنزلق نحو الداخل فقط، وخلفها نابض يدفعها على المبدّل النحاسي. ومنها يخرج سلك نحاسي مضفور مرن يحمل التيار، لأن النابض لا يصلح لحمله. واختير الكربون لأنه يوصل الكهرباء ولين في الوقت نفسه، فيهترئ هو ويبقى المبدّل سليماً، واستبدال الفرشة أرخص بكثير. ومع كل تشغيل تقصر الفرشة قليلاً ويتمدد النابض، فيضعف ضغطه. وحين يضعف التماس تظهر شرارات على المبدّل فتحرقه، ويسخن البادئ ويضعف. ولهذا يُقارن طول الفرشة بحد صانع البادئ في كل فحص يُفتح فيه. مثال من الساحة: بادئ لا يستجيب، ثم يعمل بعد طرقة خفيفة على جسمه. الطرقة حررت فرشة عالقة في صندوقها. ليست هذه طريقة إصلاح، بل دليل على أن البادئ يجب أن يُفتح.",
+ "description_en": "The starter brushes (ATA 80) are the sliding connection between the fixed cable and the armature that turns. Each brush is a small block of graphitic carbon in a metal box that lets it slide inwards only, with a spring behind it that pushes it on the copper commutator. A flexible braided copper wire comes out of it to carry the current, because the spring is not fit to carry it. Carbon was chosen because it conducts electricity and is soft at the same time: it is the brush that wears while the commutator stays sound, and replacing a brush is much cheaper. With each start the brush gets a little shorter and the spring stretches, so its pressure falls. When the contact is weak, sparks appear on the commutator and burn it, and the starter heats up and weakens. That is why the brush's length is compared with the starter manufacturer's limit at each inspection in which it is opened. A flight line example: a starter does not respond, then works after a light tap on its housing. The tap freed a brush that was stuck in its box. This is not a way to repair it but evidence that the starter must be opened.",
+ "location_ar": "داخل الطرف الخلفي لجسم البادئ، حول المبدّل. في المجسّم أربع فرش على قرص الحامل، كل واحدة في صندوقها.",
+ "location_en": "Inside the rear end of the starter's housing, round the commutator. The model has four brushes on the holder's plate, each in its own box.",
+ "mesh_nodes": [
+  "starter_brushes"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الطول: يُقاس ويُقارن بحد صانع البادئ، وتُستبدل الفرش كلها معاً.",
+  "الحركة: كل فرشة تنزلق في صندوقها بلا التصاق ولا ارتخاء جانبي كبير.",
+  "النوابض: ضغطها كافٍ وثابت، بلا صدأ ولا تغير لون من الحرارة.",
+  "الأسلاك المضفورة: غير مقطوعة، وبراغي أطرافها مشدودة.",
+  "سطح التماس: أملس وموافق لاستدارة المبدّل، وغبار الكربون يُزال من الغطاء.",
+  "لا زيت على الفرش: ابحث عن التسرب الذي أوصله إليها قبل تركيب الجديدة."
+ ],
+ "inspection_en": [
+  "Length: measured and compared with the starter manufacturer's limit; the brushes are replaced all together.",
+  "Movement: each brush slides in its box without sticking and without much side play.",
+  "The springs: enough steady pressure, with no rust and no color change from heat.",
+  "The braided wires: not broken, with their terminal screws tight.",
+  "The contact face: smooth and shaped to the commutator's round, and the carbon dust is removed from the cover.",
+  "No oil on the brushes: find the leak that brought it to them before new ones are fitted."
+ ],
+ "pilot_notes_ar": [
+  "نقرة من المرحّل ولا دوران، أو بادئ يعمل مرة ولا يعمل مرة: قد تكون الفرش أو الوصلات. سجّله من أول مرة.",
+  "لا تطلب من أحد أن يطرق البادئ وأنت تضغط START: المروحة قد تدور فجأة ويده بجانبها."
+ ],
+ "pilot_notes_en": [
+  "A click from the relay and no turning, or a starter that works one time and not the next: it may be the brushes or the connections. Record it the first time.",
+  "Do not ask anyone to tap the starter while you hold START: the propeller may turn suddenly with a hand beside it."
+ ],
+ "related": [
+  "starter_motor",
+  "starter_armature",
+  "starter_housing",
+  "starter_field_magnets",
+  "starter_relay"
+ ],
+ "lessons": [
+  "E088",
+  "E128",
+  "E105",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-3; p. 5-6 – 5-8, Figure 5-13"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-130; p. 12-141, p. 12-143, Figure 12-298"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-28; p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد الفرش في بادئ هذه الطائرة وشكل حاملها ونوابضها.",
+   "reason": "كتالوج قطع البادئ لم يُفتح من هذا الجهاز. PP ص 5-7 يذكر الفرش والنوابض والأسلاك في بادئات الطائرات الصغيرة، وGEN الشكل 12-298 يبيّن نوعين من الحوامل. العدد في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "حد استبدال الفرش.",
+   "reason": "PP ص 5-7 يعطي قاعدة عامة للطول؛ الحد الملزم من صانع البادئ، ولذلك لم تُكتب القاعدة في البطاقة."
+  },
+  {
+   "claim_ar": "الطرقة الخفيفة تحرر فرشة عالقة، والفرش تُستبدل كلها معاً.",
+   "reason": "ملاحظتان عامتان معروفتان في الورش؛ لم أجدهما في كتب FAA التي قُرئت."
+  }
+ ]
+}

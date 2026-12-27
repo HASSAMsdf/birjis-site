@@ -1,0 +1,106 @@
+{
+ "id": "starter_housing",
+ "no": 588,
+ "section": 1,
+ "group": "MM",
+ "ata": "80",
+ "name_ar": "جسم بادئ التشغيل",
+ "name_en": "Starter housing",
+ "function_ar": "العلبة الفولاذية لبادئ التشغيل: تحمي أجزاءه وتجمعها على محور واحد، وتكمل دائرة مجاله المغناطيسي.",
+ "function_en": "The starter's steel can: it protects its parts, holds them on one axis and completes the path of its magnetic field.",
+ "description_ar": "جسم بادئ التشغيل (Starter housing, ATA 80) علبة أسطوانية فيها كل ما يحول تيار البطارية إلى دوران. في وسطها العضو الدوّار، وعلى جدارها الداخلي أقطاب المجال، وفي غطائها الخلفي حامل الفرش ومحمل العمود. ويمتد برغيان طويلان من الغطاء الخلفي إلى المقدمة ويشدان الأجزاء بعضها إلى بعض. وللجسم عمل لا يظهر للعين: المجال المغناطيسي يحتاج إلى طريق مغلق من الحديد، والجدار الفولاذي هو هذا الطريق بين قطب وآخر. لذلك يُصنع سميكاً ومن فولاذ، لا من ألومنيوم خفيف. وتحته طرف معزول يدخل منه كابل البطارية الغليظ. ووجب عزله جيداً لأن تياراً كبيراً يمر فيه، وأي تلامس مع الجسم يعني قصراً على البطارية. والبادئ يعمل ثواني قليلة ثم يرتاح، فلا مروحة فيه، والجسم وحده يطرد الحرارة. مثال من الورشة: بادئ يعمل مرة ويسكت مرة. يهز الفني الكابل فيتحرك الطرف كله في عازله، وحوله أثر سخونة: الخلل في الوصلة لا في المحرك الكهربائي.",
+ "description_en": "The starter housing (ATA 80) is a cylindrical can that contains everything that turns the battery's current into rotation. In its middle is the armature, on its inner wall are the field poles, and in its rear cover are the brush holder and the shaft's bearing. Two long bolts run from the rear cover to the front and pull the parts together. The housing also has a job that the eye does not see: a magnetic field needs a closed path of iron, and the steel wall is that path from one pole to the next. That is why it is made thick and of steel, not of light aluminum. Under it is an insulated terminal where the battery's heavy cable comes in. It must be well insulated because a large current passes through it, and any contact with the housing means a short circuit across the battery. The starter works for a few seconds and then rests, so it has no fan, and the housing alone gets rid of the heat. A shop example: a starter works one time and is silent the next. The technician moves the cable and the whole terminal moves in its insulator, with signs of heating around it: the fault is in the connection, not in the electric motor.",
+ "location_ar": "في مقدمة المحرك من الأسفل، خلف الترس الحلقي وتحت غطاء المحرك. المرسوم هو العلبة الخلفية؛ ومقدمة البادئ وترسه مرسومان مع المحرك الكهربائي.",
+ "location_en": "At the lower front of the engine, behind the ring gear and under the cowling. What is drawn is the rear can; the starter's nose and its pinion are drawn with the motor.",
+ "mesh_nodes": [
+  "starter_housing"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "التثبيت على المحرك: لا حركة ولا أثر احتكاك عند القاعدة.",
+  "الجسم: بلا شق ولا انبعاج، فالانبعاج قد يصل إلى الأقطاب والعضو الدوّار.",
+  "البرغيان الطويلان: مشدودان، ورؤوسهما لم تتحرك من مكانها.",
+  "الطرف الكهربائي: نظيف ومشدود، وعازله بلا شق ولا سخونة، وغطاؤه المطاطي في مكانه.",
+  "افصل البطارية قبل أي عمل على الطرف، لأن الكابل قد يكون حياً عند خلل المرحّل."
+ ],
+ "inspection_en": [
+  "Attachment to the engine: no movement and no rubbing marks at the base.",
+  "The can: no crack and no dent; a dent may reach the poles and the armature.",
+  "The two long bolts: tight, with heads that have not moved from their places.",
+  "The electrical terminal: clean and tight, its insulator without cracks or signs of heat, and its rubber cover in place.",
+  "Disconnect the battery before any work on the terminal; the cable may be live if the relay is faulty."
+ ],
+ "pilot_notes_ar": [
+  "إذا بقي البادئ يدور بعد أن تركت المفتاح فاتبع قائمة دليل الطائرة فوراً: اقطع كهرباءه، ولا تحاول التشغيل مرة أخرى.",
+  "رائحة سخونة من مقدمة المحرك بعد محاولات كثيرة تعني أن البادئ يحتاج إلى أن يبرد المدة المكتوبة في الدليل."
+ ],
+ "pilot_notes_en": [
+  "If the starter keeps turning after you let go of the key, follow the airplane manual's checklist at once: cut its electricity and do not try to start again.",
+  "A smell of heat from the front of the engine after many attempts means the starter needs to cool for the time written in the manual."
+ ],
+ "related": [
+  "starter_motor",
+  "starter_armature",
+  "starter_field_magnets",
+  "starter_brushes",
+  "starter_mount_bolt",
+  "starter_ring_gear"
+ ],
+ "lessons": [
+  "E088",
+  "E133",
+  "E132",
+  "P072",
+  "P096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-3; p. 5-6 – 5-8, Figures 5-10 – 5-13"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-140 – 12-143, Figure 12-297"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-26; Section 7, p. 7-28; p. 7-34 – 7-35"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل جسم البادئ في هذه الطائرة ومادته وسماكته، وعدد براغيه الطويلة ومكان طرفه الكهربائي.",
+   "reason": "كتالوج قطع البادئ لم يُفتح من هذا الجهاز. NAV III (القسم 7 ص 7-28) يثبت البادئ في مقدمة المحرك، وPP الفصل 5 (ص 5-3) يقول إن جسم المحرك الكهربائي هو نفسه طريق المجال ولا يسمي المادة؛ كونه من فولاذ نتيجة من ذلك. الأعداد والأشكال في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "جهة البادئ: المجسّم يرسمه على يمين المحرك من الأسفل.",
+   "reason": "NAV III (القسم 7 ص 7-28) يضعه في مقدمة المحرك ولا يذكر الجهة. وهي مرتبطة بجهة المولد المفتوحة في TODO-VERIFY، وصورة AF الشكل 9-64 لطائرة خفيفة غير مسماة تُظهر المولد على اليمين. يحسمها كتالوج صانع المحرك."
+  },
+  {
+   "claim_ar": "البادئ بلا مروحة تبريد، والجسم وحده يطرد الحرارة.",
+   "reason": "معرفة عامة عن المحركات ذات العمل المتقطع؛ GEN ص 12-143 و12-144 يقول إن المحرك المتقطع يُترك ليبرد، ولا يذكر المروحة."
+  },
+  {
+   "claim_ar": "الإجراء عند بقاء البادئ يدور.",
+   "reason": "الترتيب الصحيح من قائمة دليل الطائرة نفسها، ولا تُستعمل هذه البطاقة بدلاً منها."
+  }
+ ]
+}

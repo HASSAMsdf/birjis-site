@@ -1,0 +1,102 @@
+{
+ "id": "alternator_housing",
+ "no": 592,
+ "section": 1,
+ "group": "MM",
+ "ata": "24",
+ "name_ar": "جسم المولد",
+ "name_en": "Alternator housing",
+ "function_ar": "غطاءان من ألومنيوم يمسكان الثابت بينهما، ويحملان محامل العمود وأذني التثبيت، ويمر الهواء من فتحاتهما.",
+ "function_en": "Two aluminum end frames that hold the stator between them; they carry the shaft's bearings and the mounting ears, and air passes through their openings.",
+ "description_ar": "جسم المولد (Alternator housing, ATA 24) غطاءان مسبوكان، أمامي وخلفي، يلتقيان حول حلقة الثابت وتجمعهما براغٍ طويلة. الغطاء الأمامي هو جهة الإدارة: فيه المحمل الأكبر لأن شد السير كله عليه، ومنه تخرج أذن التثبيت السفلى والأذن التي يمسكها ذراع الشد. والغطاء الخلفي فيه محمل صغير وحامل الفرش والدايودات، وعليه أطراف الكابلات. والجسم أكثر من غلاف: يحفظ مسافة صغيرة جداً ومتساوية بين الدوّار والثابت، ويسحب الحرارة من الدايودات المثبتة عليه. وفي الغطاءين فتحات كبيرة يدخل منها الهواء ويخرج بدفع المروحة. ولأن الجسم مشدود بين الحامل والذراع والسير، فإن أذن التثبيت أكثر مكان يتعرض للتعب والاهتزاز. مثال من الورشة: السير ينزلق بعد كل شد، والذراع مشدود. ينظف الفني الأذن السفلى ويفحصها بعدسة، فيجد شقاً يبدأ من ثقب البرغي: المولد كان يميل كلما شُد السير.",
+ "description_en": "The alternator housing (ATA 24) is two cast end frames, front and rear, that meet round the stator's ring and are held together by long bolts. The front frame is the drive end: it has the larger bearing, because all the belt's pull is on it, and it carries the lower mounting ear and the ear that the tension arm holds. The rear frame has a small bearing, the brush holder and the diodes, and the cable terminals are on it. The housing is more than a cover: it keeps a very small, even space between the rotor and the stator, and it draws heat from the diodes mounted on it. Both frames have large openings through which the fan drives the air in and out. Because the housing is held between the bracket, the arm and the belt, the mounting ear is the place most exposed to fatigue and vibration. A shop example: the belt slips after every adjustment, and the arm is tight. The technician cleans the lower ear, looks at it with a magnifier and finds a crack starting at the bolt hole: the alternator was tilting each time the belt was tightened.",
+ "location_ar": "في مقدمة المحرك خلف المروحة، تحت غطاء المحرك. في المجسّم على اليسار، خلف بكرة السير ومروحة المولد.",
+ "location_en": "At the front of the engine behind the propeller, under the cowling. In the model it is on the left, behind the belt's pulley and the alternator's fan.",
+ "mesh_nodes": [
+  "alternator_housing"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أذنا التثبيت: بلا شق، خصوصاً حول ثقب البرغي، ولا ثقب اتسع من الحركة.",
+  "فتحات الهواء: مفتوحة بلا زيت ولا وسخ ولا قماش منسي.",
+  "براغي الجمع: كاملة ومشدودة، والغطاءان متطابقان بلا فراغ.",
+  "أطراف الكابلات: نظيفة ومشدودة، وأغطيتها العازلة في مكانها.",
+  "تغير لون أو رائحة احتراق عند الغطاء الخلفي يدل على دايود أو وصلة ساخنة."
+ ],
+ "inspection_en": [
+  "The two mounting ears: no crack, especially round the bolt hole, and no hole enlarged by movement.",
+  "The air openings: open, without oil, dirt or a forgotten rag.",
+  "The through bolts: complete and tight, the two frames matching without a gap.",
+  "The cable terminals: clean and tight, with their insulating covers in place.",
+  "A color change or a burned smell at the rear frame points to a hot diode or connection."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر من فتحة التبريد إلى المولد والسير بلا أن تلمس المروحة: لا زيت، ولا سلك متدلٍ، ولا سير متآكل.",
+  "تنبيه جهد منخفض مع صوت غريب من مقدمة المحرك قد يعني مولداً غير ثابت: اتبع قائمة دليل الطائرة واهبط في أقرب وقت عملي."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection look through the cooling inlet at the alternator and the belt without touching the propeller: no oil, no hanging wire, no worn belt.",
+  "A low voltage alert together with a strange noise from the front of the engine may mean an alternator that is not secure: follow the airplane manual's checklist and land as soon as practical."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_stator",
+  "alternator_bearing",
+  "alternator_fan",
+  "alternator_diodes",
+  "alternator_bracket"
+ ],
+ "lessons": [
+  "E091",
+  "E110",
+  "E136",
+  "P023",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 – 9-39, Figures 9-64, 9-69, 9-70"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-156, Figure 12-317"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-18; Section 7, p. 7-28; Section 8, p. 8-16"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل جسم مولد هذه الطائرة ومادته، وعدد براغيه وفتحاته ومكان أذنيه وأطرافه.",
+   "reason": "كتالوج قطع المولد وكتالوج صانع المحرك لم يُفتحا من هذا الجهاز. NAV III (القسم 6 ص 6-18 والقسم 7 ص 7-28) يثبت المولد في مقدمة المحرك ويديره سير، وAF ص 9-39 يصف الجسم الذي يجمع الأجزاء ويثبت على المحرك، بلا تفصيل. الأعداد في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "جهة المولد: المجسّم يرسمه على يسار المحرك.",
+   "reason": "NAV III لا يذكر الجهة. وصورة AF الشكل 9-64 لطائرة خفيفة غير مسماة تُظهر المولد على يمين المحرك (مقدمة الطائرة إلى يمين الصورة)، فقد تكون الجهة في المجسّم معكوسة. البند مفتوح في TODO-VERIFY، ويحسمه كتالوج صانع المحرك."
+  },
+  {
+   "claim_ar": "المحمل الأمامي أكبر، والأذن أكثر مكان يتعرض للتعب.",
+   "reason": "معرفة عامة عن المولدات المدارة بسير؛ تُطابق مع دليل صانع المولد."
+  }
+ ]
+}

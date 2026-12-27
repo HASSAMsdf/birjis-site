@@ -1,0 +1,98 @@
+{
+ "id": "plug_ground_electrode",
+ "no": 586,
+ "section": 1,
+ "group": "MM",
+ "ata": "74",
+ "name_ar": "القطب الأرضي لشمعة الإشعال",
+ "name_en": "Spark plug ground electrode",
+ "function_ar": "القطب الموصول بجسم الشمعة: إليه تقفز الشرارة من القطب المركزي، والمسافة بينهما هي فجوة الشمعة.",
+ "function_en": "The electrode joined to the plug's body: the spark jumps to it from the center electrode, and the distance between them is the plug's gap.",
+ "description_ar": "القطب الأرضي لشمعة الإشعال (Spark plug ground electrode, ATA 74) لسان معدني يخرج من حافة جسم الشمعة وينحني نحو القطب المركزي ولا يلمسه. وبما أنه موصول بالجسم، والجسم مثبت في رأس الأسطوانة، فهو طريق رجوع التيار إلى المحرك. وفي المجسّم لسانان متقابلان من النوع الغليظ، ووجه كل منهما مقعر ليوافق استدارة القطب المركزي. وهناك شمعات بأقطاب دقيقة من معدن ثمين. وكل شرارة تأخذ معها قليلاً من المعدن، فتكبر الفجوة مع الساعات، فيحتاج الماغنيتو إلى جهد أعلى ليعبرها. والهواء المضغوط في الأسطوانة يصعّب العبور أكثر، ولذلك تظهر الفجوة الواسعة أولاً عند التشغيل وعند قدرة الإقلاع. ولأن الوجه مقعر، يخطئ المقياس المسطح: يستند إلى الحافتين ويترك الوسط، فيُستعمل مقياس سلكي مستدير موازٍ لمحور الشمعة. مثال من الورشة: كرة رصاص صغيرة عالقة بين القطبين. الشمعة سليمة، لكن التيار يعبر الرصاص بدل أن يقفز، فلا شرارة حتى تُنظف.",
+ "description_en": "The spark plug ground electrode (ATA 74) is a metal tongue that comes out of the rim of the plug's body and bends towards the center electrode without touching it. Because it is joined to the body, and the body is fixed in the cylinder head, it is the current's way back to the engine. In the model there are two tongues facing each other, of the massive kind, and the face of each is hollowed to follow the round center electrode. There are also plugs with fine electrodes of precious metal. Each spark takes a little metal with it, so the gap grows with the hours and the magneto needs a higher voltage to cross it. The compressed air in the cylinder makes the crossing harder still, and so a wide gap shows first at starting and at takeoff power. Because the face is hollow, a flat gauge gives a wrong reading: it rests on the two edges and misses the middle, so a round wire gauge is used, parallel to the plug's axis. A shop example: a small bead of lead is caught between the electrodes. The plug is sound, but the current crosses the lead instead of jumping, so there is no spark until it is cleaned.",
+ "location_ar": "في الطرف السفلي للشمعة داخل غرفة الاحتراق، حول رأس القطب المركزي. مرسوم في الشمعة العلوية للأسطوانة الأمامية اليمنى.",
+ "location_en": "At the lower end of the plug, inside the combustion chamber, round the tip of the center electrode. It is drawn in the upper plug of the front right cylinder.",
+ "mesh_nodes": [
+  "plug_ground_electrode"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الفجوة: تُقاس عند كل لسان بمقياس سلكي مستدير، وتُقارن بحدود صانع الشمعة.",
+  "السُّمك والشكل: لسان رقيق أو حافته حادة علامة تآكل شديد، فتُقارن الشمعة بحد الاستبدال عند صانعها.",
+  "الرواسب: سخام أسود من خليط غني، ولمعان رطب من زيت، وكرات رمادية من رصاص الوقود، ولكل واحد سبب يُعالج.",
+  "مادة منع الالتصاق لا تصل إلى القطبين، لأن الغرافيت الذي فيها يوصل الكهرباء.",
+  "شمعة سقطت على أرض صلبة لا تُركّب، ولو بدا القطبان سليمين."
+ ],
+ "inspection_en": [
+  "The gap: measured at each tongue with a round wire gauge and compared with the plug manufacturer's limits.",
+  "Thickness and shape: a thin tongue or one with a sharp edge is a sign of heavy wear, so the plug is compared with its manufacturer's replacement limit.",
+  "Deposits: black soot from a rich mixture, a wet shine from oil, gray beads from the lead in the fuel; each has a cause to be dealt with.",
+  "Antiseize compound does not reach the electrodes, because the graphite in it conducts electricity.",
+  "A plug that has fallen on a hard floor is not installed, even if the electrodes look sound."
+ ],
+ "pilot_notes_ar": [
+  "على الأرض خفف الخليط كما يقول دليل طائرتك، فالخليط الغني والدورات المنخفضة يراكمان الرواسب بين القطبين.",
+  "تقطع يظهر عند فتح الخانق للإقلاع: أوقف الإقلاع ما دام المدرج يكفي، فالفجوة الواسعة تفشل عند أعلى ضغط."
+ ],
+ "pilot_notes_en": [
+  "On the ground lean the mixture as your airplane's manual says; a rich mixture and low speed build up deposits between the electrodes.",
+  "Misfiring that appears as you open the throttle for takeoff: stop the takeoff while there is runway enough; a wide gap fails at the highest pressure."
+ ],
+ "related": [
+  "spark_plug",
+  "plug_center_electrode",
+  "plug_shell",
+  "plug_insulator",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E084",
+  "E118",
+  "E071",
+  "E146",
+  "P022",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-24, Figure 4-39; p. 4-33 – 4-35, Figures 4-55 – 4-57; p. 4-38, Figure 4-63"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-29; Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع القطب الأرضي وعدده في شمعات هذا المحرك: لسان واحد أم أكثر، وغليظ أم دقيق.",
+   "reason": "قائمة الشمعات المعتمدة لهذا المحرك لم تُفتح من هذا الجهاز. PP الفصل 4 (ص 4-35 و4-38) يصف النوعين في شمعات الطائرات عموماً، وNAV III (القسم 7 ص 7-34) يثبت شمعتين لكل أسطوانة ولا يذكر النوع."
+  },
+  {
+   "claim_ar": "لون الرواسب يدل على سببها.",
+   "reason": "PP ص 4-33 إلى 4-35 يصف السخام والزيت والرصاص بصورها؛ الألوان المختصرة هنا للتعليم وتُقارن بصور صانع الشمعة."
+  },
+  {
+   "claim_ar": "إيقاف الإقلاع عند التقطع.",
+   "reason": "قاعدة سلامة عامة؛ الإجراء من دليل الطائرة."
+  }
+ ]
+}

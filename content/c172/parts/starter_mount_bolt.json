@@ -1,0 +1,103 @@
+{
+ "id": "starter_mount_bolt",
+ "no": 591,
+ "section": 1,
+ "group": "MM",
+ "ata": "80",
+ "name_ar": "برغي تثبيت بادئ التشغيل",
+ "name_en": "Starter mounting bolt",
+ "function_ar": "برغي يشد قاعدة بادئ التشغيل على المحرك، ويبقي ترسه في المسافة الصحيحة من الترس الحلقي.",
+ "function_en": "A bolt that holds the starter's base on the engine and keeps its pinion at the right distance from the ring gear.",
+ "description_ar": "برغي تثبيت بادئ التشغيل (Starter mounting bolt, ATA 80) واحد من البراغي التي تمر في قاعدة البادئ وتدخل في بروز على مقدمة المحرك. وقد تظن أن عمله حمل وزن البادئ فقط، لكن أكبر حمل عليه يأتي في لحظة التشغيل: يدفع الترس الصغير أسنان الترس الحلقي ليدير المحرك، فيدفع المحرك البادئ بالقوة نفسها في الاتجاه المعاكس، ويحاول أن يلويه من مكانه. فالبراغي هي التي تقاوم هذا العزم. وشدها يصنع احتكاكاً بين القاعدة والمحرك، وهذا الاحتكاك هو الذي يمنع الانزلاق، ومعه في بعض التركيبات بنز محاذاة. فإن ارتخى برغي تحركت القاعدة قليلاً مع كل تشغيل، وتغيرت المسافة بين الترسين، فتأكل الأسنان بعضها بعضاً. والبروز من ألومنيوم، وقلاووظه أضعف من البرغي الفولاذي، فالشد الزائد يتلف المحرك لا البرغي. مثال من الورشة: صوت خشن عند التشغيل، وعلى الترس الحلقي أسنان مأكولة من جهة واحدة. قبل أن يطلب الفني ترساً جديداً يجد برغياً مرتخياً تحت البادئ.",
+ "description_en": "The starter mounting bolt (ATA 80) is one of the bolts that pass through the starter's base and go into a boss on the front of the engine. You might think it only carries the starter's weight, but its greatest load comes at the moment of starting: the small pinion pushes the teeth of the ring gear to turn the engine, so the engine pushes the starter with the same force the other way and tries to twist it out of its place. It is the bolts that resist this torque. Tightening them makes friction between the base and the engine, and it is this friction that prevents slipping, with an alignment pin as well in some installations. If a bolt loosens, the base moves a little with every start, the distance between the two gears changes, and the teeth eat each other away. The boss is aluminum and its thread is weaker than the steel bolt, so overtightening ruins the engine, not the bolt. A shop example: a harsh noise at starting, and teeth on the ring gear worn on one side. Before he orders a new gear, the technician finds a loose bolt under the starter.",
+ "location_ar": "عند قاعدة البادئ في مقدمة المحرك من الأسفل، ورأس البرغي من الأمام. في المجسّم برغيان، واحد على كل جانب من محور البادئ.",
+ "location_en": "At the starter's base at the lower front of the engine, with the bolt's head at the front. The model has two bolts, one on each side of the starter's axis.",
+ "mesh_nodes": [
+  "starter_mount_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الشد: يُفحص بعزم دليل الصيانة، ووسيلة الأمان من حلقة أو سلك موجودة كما في الدليل.",
+  "القاعدة: لا فراغ بينها وبين المحرك، ولا مسحوق أسود أو لمعان يدل على حركة.",
+  "البرغي نفسه: بلا انحناء ولا شق تحت الرأس ولا قلاووظ مأكول.",
+  "القلاووظ في المحرك: يدخل البرغي باليد أولاً؛ إن قاوم فتوقف ولا تجبره.",
+  "بعد التركيب: ترس البادئ والترس الحلقي متوازيان، وأسنانهما سليمة على الدائرة كلها.",
+  "قبل العمل في مقدمة المحرك تُفصل البطارية، ويُعامل المحرك كأنه حي."
+ ],
+ "inspection_en": [
+  "Tightness: checked to the maintenance manual's torque, with the locking device, washer or wire, in place as in the manual.",
+  "The base: no gap between it and the engine, and no black powder or shine that points to movement.",
+  "The bolt itself: no bend, no crack under the head and no worn thread.",
+  "The thread in the engine: the bolt goes in by hand first; if it resists, stop and do not force it.",
+  "After installation: the starter's pinion and the ring gear are parallel, with sound teeth all the way round.",
+  "Before work at the front of the engine the battery is disconnected and the engine is treated as live."
+ ],
+ "pilot_notes_ar": [
+  "صوت احتكاك معدني أو ضربة عند التشغيل يختلف عن المعتاد: توقف وأبلغ، فكل محاولة أخرى تأكل الأسنان.",
+  "في الفحص الخارجي انظر من فتحتي التبريد إن أمكن: برغي أو حلقة في أسفل الغطاء لا تتجاهلها."
+ ],
+ "pilot_notes_en": [
+  "A grinding of metal or a knock at starting that is not the usual sound: stop and report it, because every further attempt eats the teeth.",
+  "On the preflight inspection look in through the two cooling inlets if you can: do not ignore a bolt or a washer lying at the bottom of the cowling."
+ ],
+ "related": [
+  "starter_motor",
+  "starter_housing",
+  "starter_pinion",
+  "starter_ring_gear",
+  "crankcase"
+ ],
+ "lessons": [
+  "E088",
+  "E028",
+  "E030",
+  "E031",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-6 – 5-8, Figures 5-10 – 5-12"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-46; p. 7-49 – 7-50; p. 7-75"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-28"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد براغي تثبيت بادئ هذه الطائرة وأطوالها ومواضعها، وهل معها مسامير ثابتة أو بنز محاذاة.",
+   "reason": "كتالوج قطع البادئ لم يُفتح من هذا الجهاز. PP الشكل 5-11 (ص 5-7) يبيّن براغي التثبيت وبنز المحاذاة في بادئ يدير ترساً حلقياً، وNAV III (القسم 7 ص 7-28) يثبت البادئ في مقدمة المحرك. العدد والمواضع في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "الاحتكاك تحت القاعدة هو الذي يمنع الانزلاق، والبروز من ألومنيوم.",
+   "reason": "مبدأ عام في الوصلات المشدودة، ومادة علبة المرفق معروفة لهذا النوع من المحركات؛ تُطابق مع كتالوج الصانع."
+  },
+  {
+   "claim_ar": "أسنان مأكولة من جهة واحدة علامة على ميل البادئ.",
+   "reason": "معرفة عامة عن التروس؛ المثال تعليمي."
+  }
+ ]
+}

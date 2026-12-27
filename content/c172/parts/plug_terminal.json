@@ -1,0 +1,99 @@
+{
+ "id": "plug_terminal",
+ "no": 587,
+ "section": 1,
+ "group": "MM",
+ "ata": "74",
+ "name_ar": "طرف توصيل شمعة الإشعال",
+ "name_en": "Spark plug terminal barrel",
+ "function_ar": "الأسطوانة العلوية للشمعة: يدخل فيها طرف سلك الإشعال وتُشد عليها صامولته، وهي تحجب الجهد العالي بالمعدن.",
+ "function_en": "The plug's upper barrel: the end of the ignition lead goes into it and its nut is tightened on it, and its metal shields the high voltage.",
+ "description_ar": "طرف توصيل شمعة الإشعال (Spark plug terminal barrel, ATA 74)، ويسمى أسطوانة التدريع (Shielding barrel)، أنبوب معدني في أعلى الشمعة، من خارجه قلاووظ لصامولة السلك، ومن داخله كمّ من السيراميك العازل. في قعر هذا التجويف التماس الذي يستند إليه نابض السلك، ومنه ينزل الجهد إلى القطب المركزي. وهذا ما يميز شمعة الطائرة من شمعة السيارة: الجهد العالي لا يظهر في الهواء أبداً، بل يبقى داخل معدن موصول بالأرض، فلا يشوش على الراديو. لكن التجويف نفسه نقطة ضعف: إذا دخلته رطوبة أو لمسة إصبع أو بقايا مذيب، صار للشرارة طريق على سطح السيراميك إلى المعدن القريب. وفي بعض الأنواع حلقة إحكام في نهاية السلك تغلق التجويف على الرطوبة. والسيراميك هش، فسحب السلك مائلاً يكسره من الداخل ولا يظهر شيء من الخارج. مثال من الورشة: شمعة نظيفة القطبين لا تعطي شرارة على جهاز الفحص. يضيء الفني داخل التجويف، فيرى شقاً رفيعاً في السيراميك وخطاً أسود إلى المعدن.",
+ "description_en": "The spark plug terminal barrel (ATA 74), also called the shielding barrel, is a metal tube at the top of the plug, with a thread outside for the lead's nut and a sleeve of insulating ceramic inside. At the bottom of this well is the contact on which the lead's spring rests, and from it the voltage goes down to the center electrode. This is what sets an airplane's plug apart from a car's: the high voltage never appears in the open air but stays inside grounded metal, so it does not disturb the radios. But the well is itself a weak point: if moisture, the touch of a finger or some leftover solvent gets into it, the spark has a way over the ceramic's surface to the metal close by. In some types a seal at the end of the lead closes the well against moisture. The ceramic is brittle, so pulling the lead out at an angle breaks it inside while nothing shows outside. A shop example: a plug with clean electrodes gives no spark on the tester. The technician shines a light into the well and sees a fine crack in the ceramic and a black line to the metal.",
+ "location_ar": "أعلى الشمعة خارج رأس الأسطوانة، داخل صامولة سلك الإشعال. مرسوم في الشمعة العلوية للأسطوانة الأمامية اليمنى.",
+ "location_en": "The top of the plug, outside the cylinder head and inside the ignition lead's nut. It is drawn on the upper plug of the front right cylinder.",
+ "mesh_nodes": [
+  "plug_terminal"
+ ],
+ "camera": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "القلاووظ الخارجي: بلا أسنان مخدوشة، وتدخل عليه الصامولة باليد.",
+  "الأنبوب: بلا انبعاج ولا صدأ ولا شق، خصوصاً عند اتصاله بالسداسي.",
+  "السيراميك من الداخل: يُفحص بضوء بحثاً عن شق أو خط كربون.",
+  "التماس في القعر: نظيف بلا صدأ ولا مادة غريبة.",
+  "التنظيف بقطعة قماش أو لباد على عود مع المنظف المعتمد، ولا تُغمر الشمعة، ولا يبقى مذيب في التجويف.",
+  "لا تلمس كمّ السلك بأصابعك بعد تنظيفه، ولا تترك التجويف مفتوحاً للغبار."
+ ],
+ "inspection_en": [
+  "The outer thread: no nicked turns, and the nut goes on by hand.",
+  "The tube: no dent, rust or crack, especially where it joins the hexagon.",
+  "The ceramic inside: inspected with a light for a crack or a carbon line.",
+  "The contact at the bottom: clean, without rust or foreign material.",
+  "Cleaning with a cloth or a felt swab and the approved cleaner; the plug is not soaked, and no solvent stays in the well.",
+  "Do not touch the lead's sleeve with your fingers after cleaning it, and do not leave the well open to dust."
+ ],
+ "pilot_notes_ar": [
+  "طائرة وقفت طويلاً في الرطوبة قد تخشن أول التشغيل؛ إن لم يزل ذلك في فحص المغانيط فلا تقلع.",
+  "صوت طقطقة منتظم في السماعات يتبع دورات المحرك قد يدل على تدريع مفتوح عند شمعة أو سلك: سجّله."
+ ],
+ "pilot_notes_en": [
+  "An airplane that stood long in damp weather may run rough at first; if this has not gone by the magneto check, do not take off.",
+  "A regular ticking in the headset that follows the engine's speed may point to open shielding at a plug or a lead: record it."
+ ],
+ "related": [
+  "spark_plug",
+  "ignition_lead_nut",
+  "ignition_lead",
+  "plug_insulator",
+  "plug_shell",
+  "plug_center_electrode"
+ ],
+ "lessons": [
+  "E084",
+  "E083",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-7 – 4-8, Figure 4-13; p. 4-24, Figure 4-39; p. 4-36 – 4-39, Figure 4-59"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقاس قلاووظ الأسطوانة ونوعها على شمعات هذه الطائرة، وهل نهاية السلك من النوع المحكم ضد الرطوبة.",
+   "reason": "قائمة الشمعات المعتمدة وكتالوج الأسلاك لم يُفتحا من هذا الجهاز. PP ص 4-8 يذكر المقاسين الشائعين والنوع المحكم، ولا يقول أيها على هذا المحرك."
+  },
+  {
+   "claim_ar": "لمس الكمّ بالأصابع يترك أثراً تمر عليه الشرارة، والطقطقة في السماعات تدل على تدريع مفتوح.",
+   "reason": "ملاحظتان عمليتان عامتان؛ PP ص 4-38 يطلب مسح الكمّ بمذيب معتمد قبل التركيب ولا يذكر الأصابع."
+  },
+  {
+   "claim_ar": "شمعة السيارة مكشوفة الطرف.",
+   "reason": "مقارنة عامة للتقريب، لا من مصدر طيران."
+  }
+ ]
+}
