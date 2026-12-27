@@ -25,7 +25,7 @@ $("#bEnv").addEventListener("change",e=>{ if(GLOK){ GL.setEnv(e.target.value); G
 $("#bLivery").addEventListener("change",e=>{ S.livery=e.target.value; if(GLOK){ GL.sync(); GL.kick(); } });
 /* (R031) the viewer's quality: «تلقائي» (auto: by the device, stepping down when it cannot keep up) or a level kept as picked (052 GL.quality) */
 $("#bQual").addEventListener("change",e=>{ if(GLOK){ GL.quality(e.target.value); GL.kick(); } });
-ilExtra([["جودة العرض","Display quality"],["تلقائي","Auto"],["عالية","High"],["متوسطة","Medium"],["منخفضة","Low"]]);
+ilExtra([["خلفية فاتحة","Light backdrop"],["جودة العرض","Display quality"],["تلقائي","Auto"],["عالية","High"],["متوسطة","Medium"],["منخفضة","Low"]]);
 $("#bReset").addEventListener("click",()=>{ if(GLOK) GL.reset(); $("#bView").value="three"; });
 $("#bPlayAll").addEventListener("click",()=>{
   if(!GLOK) return;

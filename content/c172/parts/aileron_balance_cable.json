@@ -1,0 +1,109 @@
+{
+ "id": "aileron_balance_cable",
+ "no": 488,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "كابل الربط بين الجنيحين",
+ "name_en": "Aileron balance cable",
+ "function_ar": "كابل يصل الذراعين الزاويين في الجناحين: ينزل جنيح فيرفع الآخر.",
+ "function_en": "A cable that joins the bellcranks of the two wings: as one aileron goes down, it raises the other.",
+ "description_ar": "كابل الربط بين الجنيحين (Aileron balance cable, ATA 27) يمتد من جناح إلى جناح ولا يمر بالقمرة. حين تُدار العجلة يسحب كابل واحد ذراعاً زاوياً فينزل جنيحه، ويرتخي الكابل الآخر. وهنا يأتي دور كابل الربط: الذراع الذي تحرك يسحبه، فيدير هو الذراع في الجناح الثاني ويرفع جنيحه. هكذا تكتمل الحلقة، ولا يحتاج أي كابل إلى أن يدفع. ولا علاقة لهذا الكابل بعجلة الموازنة رغم اسمه الإنجليزي. يعرض المجسّم الكابل خلف الكابلين المباشرين، من ذراع إلى ذراع، وتمسكه بكرة في وسط المقصورة. مثال من الورشة: ركّب فني الكابلات، واكتفى بأن العجلة تدور بنعومة. طلب المفتش أن يقف شخص عند كل جناح، فتبيّن أن جنيحاً يتحرك والآخر يتأخر عنه. كان كابل الربط رخواً.",
+ "description_en": "The aileron balance cable (ATA 27) runs from wing to wing and does not pass through the cockpit. When the wheel is turned, one cable pulls a bellcrank and its aileron goes down, and the other cable is relaxed. Here the balance cable does its work: the bellcrank that moved pulls it, and it turns the bellcrank in the second wing and raises that aileron. So the loop is complete, and no cable has to push. In spite of its English name this cable has nothing to do with the trim wheel. The model shows the cable behind the two direct cables, from bellcrank to bellcrank, held by a pulley at the middle of the cabin. A shop example: a technician installed the cables and was content that the wheel turned smoothly. The inspector asked for a person to stand at each wing, and it turned out that one aileron moved and the other lagged behind it. The balance cable was slack.",
+ "location_ar": "فوق سقف المقصورة وداخل الجناحين، من الذراع الزاوي الأيسر إلى الأيمن، خلف كابلي الجنيح.",
+ "location_en": "Above the cabin ceiling and inside the wings, from the left bellcrank to the right one, behind the two aileron cables.",
+ "mesh_nodes": [
+  "aileron_balance_cable"
+ ],
+ "camera": {
+  "pos": [
+   -0.93,
+   2.74,
+   0.7
+  ],
+  "target": [
+   -0.43,
+   1.96,
+   0.02
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "بعد التركيب راقب الجنيحين معاً: يتحركان في اتجاهين متعاكسين ولا يتأخر أحدهما.",
+  "افحص طرفيه عند الذراعين: المسمار وصامولته ودبوس الأمان في مكانها.",
+  "افحصه بالقماشة وبالنظر حيث يمر على بكرة أو في دليل.",
+  "يُضبط شده مع شد الكابلين المباشرين كما يقول دليل الصيانة، فالثلاثة حلقة واحدة."
+ ],
+ "inspection_en": [
+  "After installation watch both ailerons together: they move in opposite directions and neither lags.",
+  "Inspect its two ends at the bellcranks: the pin, its nut and the cotter pin are in place.",
+  "Inspect it with a cloth and by eye where it passes over a pulley or through a fairlead.",
+  "Its tension is set together with that of the two direct cables as the maintenance manual says, because the three form one loop."
+ ],
+ "pilot_notes_ar": [
+  "في فحص أدوات التحكم انظر إلى الجنيحين كليهما. حركة واحد منهما لا تكفي.",
+  "في الفحص الخارجي، والقفل منزوع، ارفع جنيحاً برفق: يجب أن ينزل الآخر."
+ ],
+ "pilot_notes_en": [
+  "In the check of the flight controls look at both ailerons. The movement of one of them is not enough.",
+  "In the walk-around, with the control lock removed, raise one aileron gently: the other must go down."
+ ],
+ "related": [
+  "aileron",
+  "aileron_cable",
+  "control_cable",
+  "bellcrank",
+  "turnbuckle",
+  "cable_fairlead"
+ ],
+ "lessons": [
+  "E048",
+  "E047",
+  "E052",
+  "E053",
+  "P069",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "AF",
+   "loc": "Glossary, p. G-4; Chapter 2, p. 2-39"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149, pp. 7-35 to 7-38"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان الكابل بالضبط، والبكرة التي تمسكه في الوسط، ومروره في الأضلاع.",
+   "reason": "الطريق العام من رسم الدليلين (الشكل 7-1)، وهو رسم منظوري بلا مقاسات ولا أسماء على هذا الجزء. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الكابل المباشر يخفض الجنيح وكابل الربط يرفع الآخر في هذه الطائرة.",
+   "reason": "مسرد كتاب الهياكل يصفه هكذا عموماً، والرسم في الدليل يتفق معه. يراجعه فني على الطائرة."
+  },
+  {
+   "claim_ar": "مثال الجنيح الذي يتأخر عن الآخر.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

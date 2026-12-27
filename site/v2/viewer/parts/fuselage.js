@@ -81,11 +81,10 @@ export function fuselage(K) {
     const hinge = sweep(steps(-0.055, 0.055, 4).map((u) => on(u, half[1] + 0.001, 0.0055)), [0.0042, 0.0042], [0, 1, 0], 8), latch = (() => { const [X, a] = sf(0, -half[1] + 0.02), p = pt(X, a), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), nor(X, a)); return lathe([[0.0135, 0.002], [0.012, 0.005], [0.0095, 0.005], [0.0085, 0.0065], [0, 0.0065]], 16, "y").applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q).setPosition(...p)); })();
     detail("oil_access_door", "cowling_baffling", [[lid(0, -0.004, 0.005), M.plate], [lid(0.0045, -0.006, 0.0022), M.dark], [merge([hinge, latch]), M.metal]], { system: "structure", explode: [0, 0.22, 0.16] }); }
 
-  // ===== the propeller's end: the spinner's back plate with its rim and the flange inside the spinner's edge, and the screws that hold the spinner on that flange; the painted ends of the blades
+  // ===== the propeller's end: the spinner's back plate with its rim and the flange inside the spinner's edge, for the screws that hold the spinner (propulsion.js); the painted ends of the blades
   { const S = boxOf("spinner_mesh"), x = S.min.x, r = (S.max.z - S.min.z) / 2, y = (S.max.y + S.min.y) / 2, h = 0.072;
     const back = lathe([[h, 0.001], [h, -0.007], [r * 0.6, -0.007], [r * 0.68, -0.015], [r * 0.9, -0.015], [r + 0.001, -0.008], [r + 0.0035, -0.003], [r + 0.0035, 0.003], [r - 0.003, 0.003], [r - 0.003, 0.02], [r - 0.006, 0.02], [r - 0.006, 0.001], [h, 0.001]], 32, "x", 25).translate(x, y, 0);
-    const screw = lathe([[0.0026, -0.004], [0.0026, 0], [0.0056, 0], [0.0038, 0.0026], [0, 0.0032]], 8, "y"), screws = Array.from({ length: 10 }, (_, k) => { const a = ((k + 0.5) / 10) * 2 * Math.PI; return at(screw, x + 0.012, y + Math.cos(a) * (r - 0.0006), Math.sin(a) * (r - 0.0006), a, 0, 0); });
-    detail("spinner_bulkhead", "spinner", [[merge([back, ...screws]), M.metal]], { system: "prop", explode: [-0.05, 0.36, 0], look: [-0.5, 1, 0.7] }); }
+    detail("spinner_bulkhead", "spinner", [[back, M.metal]], { system: "prop", explode: [-0.05, 0.36, 0], look: [-0.5, 1, 0.7] }); }
   adopt("propeller_tip", "propeller", ["propeller_tips"], { system: "prop", explode: [0.25, 0, 0], always: true, look: [1, 0.35, 0.6] });
 
   // ===== the strip along the foot of the windshield: one leg on the cowl's deck, one on the glass, its ends run back along the sides towards the glass' rear corners

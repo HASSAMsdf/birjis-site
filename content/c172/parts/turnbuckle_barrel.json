@@ -1,0 +1,114 @@
+{
+ "id": "turnbuckle_barrel",
+ "no": 498,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "جسم مشد الكابل",
+ "name_en": "Turnbuckle barrel",
+ "function_ar": "أسطوانة في طرفيها لولبان متعاكسان: تديرها فيقترب طرفا الكابل أو يبتعدان معاً.",
+ "function_en": "A barrel with opposite threads at its two ends: you turn it and the two cable ends come closer or move apart together.",
+ "description_ar": "جسم مشد الكابل (Turnbuckle barrel, ATA 27) هو القسم الأوسط الذي تديره اليد في وصلة الشد. في داخله لولب يميني من طرف ولولب يساري من الطرف الآخر. لذلك تكفي دورة واحدة له ليدخل الطرفان معاً أو يخرجا معاً، والكابل نفسه لا يدور. وعلى الطرف اليساري حز أو تخشين يعرّف به، فلا يخلط الفني بين الجهتين. وفي وسطه ثقب يعبر منه سلك الأمان أو يستقر فيه خطاف المشبك. والخطر الخفي هو لولب لم يدخل بما يكفي: يبدو الجسم سليماً، وتمسكه سنون قليلة. يعرض المجسّم جسماً من النحاس الأصفر على كابل الجنيح فوق المقصورة. وتجد القطعة نفسها على كابلات الدفة والرافع والقلابات. مثال من الورشة: شد طالب الكابل حتى قرأ المقياس الرقم المطلوب، ففرح. عدّ الفني السنون الظاهرة، فكانت كثيرة في جهة ومعدومة في الأخرى. فُك الجسم وبدأ العمل من جديد بإدخال متساوٍ.",
+ "description_en": "The turnbuckle barrel (ATA 27) is the middle section that the hand turns in a turnbuckle. Inside it there is a right-hand thread from one end and a left-hand thread from the other. So one turn of it is enough for both ends to go in together or come out together, and the cable itself does not turn. The left-hand end has a groove or a knurl that identifies it, so the technician does not mix up the two sides. In its middle there is a hole through which safety wire passes or in which the hook of the clip sits. The hidden danger is a thread that has not gone in far enough: the barrel looks sound and only a few threads hold it. The model shows a brass barrel on the aileron cable above the cabin. You find the same piece on the rudder, elevator and flap cables. A shop example: a student tightened the cable until the tensiometer read the required figure, and was pleased. The technician counted the threads that showed; there were many on one side and none on the other. The barrel was undone, and the work began again with equal engagement.",
+ "location_ar": "في المجسّم على كابل الجنيح المباشر فوق سقف المقصورة، قرب خط الوسط. وتتكرر القطعة على كابلات التحكم الأخرى.",
+ "location_en": "In the model on the direct aileron cable above the cabin ceiling, near the center line. The piece is repeated on the other control cables.",
+ "mesh_nodes": [
+  "turnbuckle_barrel"
+ ],
+ "camera": {
+  "pos": [
+   -0.64,
+   2.33,
+   -0.25
+  ],
+  "target": [
+   -0.42,
+   1.99,
+   -0.14
+  ]
+ },
+ "explode": [
+  0,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "قارن السنون الظاهرة في الجهتين: متقاربة، ولا تزيد على ما يسمح به المرجع.",
+  "إذا كان في الجسم ثقب معاينة فاستعمله لتتأكد أن اللولب وصل إليه.",
+  "تأكد أن التأمين موجود في الطرفين: سلك أمان جديد أو مشبك جالس في مكانه.",
+  "ابحث عن انحناء أو سنون مشوهة أو أثر زردية على الجسم.",
+  "حرّك أداة التحكم إلى نهايتيها: لا يصل الجسم إلى بكرة ولا إلى دليل."
+ ],
+ "inspection_en": [
+  "Compare the threads that show on both sides: nearly equal, and no more than the reference allows.",
+  "If the barrel has a witness hole, use it to make sure that the thread has reached it.",
+  "Make sure that the locking is there at both ends: new safety wire or a clip seated in its place.",
+  "Look for a bend, deformed threads or the mark of pliers on the barrel.",
+  "Move the control to both ends: the barrel reaches no pulley and no fairlead."
+ ],
+ "pilot_notes_ar": [
+  "بعد صيانة الكابلات افحص الاتجاه والحركة الكاملة بنفسك، ولو كان التوقيع موجوداً.",
+  "رخاوة تظهر بين رحلة وأخرى قد تعني جسماً يدور لأن تأمينه ناقص. أبلغ ولا تطر."
+ ],
+ "pilot_notes_en": [
+  "After maintenance on the cables check the direction and the full movement yourself, even if the signature is there.",
+  "Slackness that appears between one flight and the next may mean a barrel that is turning because its locking is missing. Report it and do not fly."
+ ],
+ "related": [
+  "turnbuckle",
+  "turnbuckle_clip",
+  "cable_terminal",
+  "aileron_cable",
+  "control_cable",
+  "aileron_balance_cable"
+ ],
+ "lessons": [
+  "E052",
+  "E053",
+  "E030",
+  "E047",
+  "E179"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-165 to 7-167, p. 7-41; par. 7-179 to 7-184, pp. 7-43 to 7-47"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-44, Figure 2-76"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-75, 7-79 to 7-80"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان هذه الوصلة على كابل الجنيح فوق المقصورة.",
+   "reason": "رسم الدليلين (الشكل 7-1) يضع علامات على الكابلات فوق المقصورة قُرئت وصلات شد، بلا اسم ولا مقاس. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "القطعة نفسها على كابلات الدفة والرافع والقلابات.",
+   "reason": "رسوم الدليلين لا تسمي وصلات الشد ولا تعدّها. أي كابل فيه وصلة ومن أي نوع يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الجسم من النحاس الأصفر وفيه حز عند الطرف اليساري.",
+   "reason": "شكل شائع تصفه الكتب العامة. مادة هذه القطعة ونوعها في هذه الطائرة غير مذكورين في مصدر عام. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال السنون غير المتساوية.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

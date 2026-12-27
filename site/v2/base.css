@@ -166,7 +166,7 @@ main{flex:1;padding-block-end:40px}
 .v3d{position:relative;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:#0b0b0e;min-height:240px}
 .v3d .poster{padding:18px}.v3d .poster .art svg{width:min(560px,90%)}
 .vwrap{position:relative;background:#09090b}.vwrap.vfull{position:fixed;inset:0;z-index:60;border-radius:0}
-.vstage{position:relative;width:100%;aspect-ratio:16/10;max-height:78vh}.vwrap.vfull .vstage,.vwrap:fullscreen .vstage{aspect-ratio:auto;height:100vh;max-height:none}
+.vstage{position:relative;width:100%;min-height:0;aspect-ratio:16/10;max-height:78vh;background:#dfe6ee}.vwrap.vfull .vstage,.vwrap:fullscreen .vstage{aspect-ratio:auto;height:100vh;max-height:none}
 @media (max-width:720px){.vstage{aspect-ratio:4/5}}
 .vstage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .vlabels{position:absolute;inset:0;pointer-events:none;direction:ltr}.vlabel{direction:rtl}
@@ -190,11 +190,25 @@ main{flex:1;padding-block-end:40px}
 .vtour{position:absolute;inset-block-start:12px;inset-inline-end:12px;width:min(360px,calc(100% - 24px));max-block-size:calc(100% - 90px);overflow-y:auto;background:rgba(17,17,20,.95);border:1px solid var(--accent);border-radius:16px;padding:12px 16px;z-index:2}
 .vtour .btn{min-height:38px;padding:6px 12px;font-size:14px}
 .vhint{position:absolute;inset-block-start:10px;inset-inline-end:14px;margin:0;font-size:12px;color:var(--muted);pointer-events:none}
+.vwrap[data-env="light"] .vhint{color:#475463}
 .vcard~.vhint,.vtour:not([hidden])~.vhint{display:none}
-@media (max-width:720px){.vcard{inset-block-start:auto;inset-block-end:70px;inset-inline:8px;width:auto;max-height:45%}.vtour{inset-inline:8px;width:auto}.vhint{display:none}}
+/* the two ways of showing the chosen part (main.js): at the side the card does not use, on a phone over the whole width of the top */
+.vlook{position:absolute;inset-block-start:12px;inset-inline-end:12px;z-index:2;display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(17,17,20,.92);border:1px solid var(--line)}.vlook[hidden]{display:none}
+.vlook button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.vlook button:hover{background:var(--panel2)}.vlook button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.vlook i{width:14px;height:14px;border-radius:50%;background:#aeb6bf;border:2px solid #6b747e;flex:none}.vlook [data-l="place"] i{background:#f59a00;border-color:#8a5200}
+.vnote{position:absolute;inset-block-end:72px;inset-inline-end:16px;margin:0;font-size:12px;line-height:1.3;color:#3c4856;pointer-events:none}.vnote[hidden]{display:none}
+@media (max-width:720px) and (min-height:481px){.vlook{inset-inline:8px;inset-block-start:8px}.vlook button{flex:1;padding:0 8px;font-size:14px}.vnote{inset-inline:12px;inset-block:63px auto;font-size:11.5px;text-align:center}.vwrap.vreal .vcard{padding-block:8px}.vwrap.vreal .vcard>:not(h3,.x,.toolbar),.vwrap.vreal .vcard .toolbar>button{display:none}.vwrap.vreal .vcard .toolbar{margin:6px 0 0}}
+@media (max-width:720px) and (min-height:481px){.vcard{inset-block-start:auto;inset-block-end:70px;inset-inline:8px;width:auto;max-height:min(45%,calc(100% - 300px))}}
+@media (max-width:720px){.vtour{inset-inline:8px;width:auto}.vhint{display:none}}
+/* a phone on its side: the card at one side, the two buttons and the part at the other; a very narrow phone: a taller picture, so the card keeps its foot line */
+@media (max-width:760px) and (max-height:480px){.vstage{aspect-ratio:16/9}.vcard{width:min(300px,46%)}.vlook button{padding:0 8px;font-size:13.5px}.vnote{max-width:46%}}
+@media (max-width:359px) and (min-height:481px){.vstage{aspect-ratio:4/5.7}.vnote{font-size:10px}}
 /* phones (up to 560 px the 9–10 tools do not fit in one row of 44 px targets): a 2×5 grid of 44 px buttons that always fits (250 px),
    with the ⋯ panel and the part card moved above it; the ⋯ panel and a long tour step scroll inside the stage instead of reaching the bar */
-@media (max-width:560px){.vbar{display:grid;grid-template-columns:repeat(5,44px);gap:4px;padding:6px;overflow:visible}.vmore{inset-block-end:126px;max-block-size:calc(100% - 138px)}.vcard{inset-block-end:126px}.vtour{max-block-size:calc(100% - 138px)}}
+@media (max-width:560px){.vbar{display:grid;grid-template-columns:repeat(5,44px);gap:4px;padding:6px;overflow:visible}.vmore{inset-block-end:126px;max-block-size:calc(100% - 138px)}.vtour{max-block-size:calc(100% - 138px)}}
+@media (max-width:560px) and (min-height:481px){.vcard{inset-block-end:126px}.vwrap.vreal:not(.vfull):not(:fullscreen) .vstage{aspect-ratio:4/5.7}}
+.vwrap .vstage,.vwrap .vcard,.vwrap .vcard *{transition:none!important}   /* main.js measures them in the same step it changes them */
 /* cockpit */
 .cockpit-app{display:grid;gap:12px}
 .ck-top{justify-content:space-between;align-items:center;margin:0}.ck-top .tabs{margin:0}.ck-var{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}

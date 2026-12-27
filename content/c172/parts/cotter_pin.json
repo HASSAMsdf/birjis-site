@@ -1,0 +1,106 @@
+{
+ "id": "cotter_pin",
+ "no": 506,
+ "section": 1,
+ "group": "II",
+ "ata": "20",
+ "name_ar": "دبوس الأمان",
+ "name_en": "Cotter pin",
+ "function_ar": "سلك مثني يعبر ثقب المسمار وتُفتح ساقاه، فلا تدور الصامولة ولا يخرج المسمار.",
+ "function_en": "A folded wire that goes through the hole of the pin; its legs are spread, so the nut does not turn and the pin does not come out.",
+ "description_ar": "دبوس الأمان (Cotter pin, ATA 20) أرخص قطعة في الوصلة، وهي التي تبقيها مجمعة. هو سلك مثني على نفسه، له عين في طرف وساقان في الآخر. يدخل في شق الصامولة التاجية وثقب المسمار، ثم تُفتح ساقاه: واحدة فوق نهاية المسمار والأخرى إلى أسفل على جانب الصامولة. وإذا كانت الوصلة بلا صامولة عبر ثقب المسمار مباشرة. لا يحمل الدبوس حملاً، ولا يعوّض صامولة غير مشدودة. ولأن المعدن يتعب من الثني يُستعمل الدبوس مرة واحدة، ويُركب غيره عند كل فك. يعرض المجسّم الدبوس في وصلة كابل الجنيح بالذراع الزاوي، وعينه في جهة وساقاه مفتوحتان في الأخرى. وتجد القطعة نفسها في وصلات التحكم وصامولات العجلات وأماكن كثيرة. مثال من الورشة: وجد طالب دبوساً مستعملاً على الطاولة فعدّله بالزردية وأعاده. انكسرت ساقه في يد الفني حين لمسها.",
+ "description_en": "The cotter pin (ATA 20) is the cheapest piece in the joint, and it is the one that keeps it together. It is a wire folded on itself, with an eye at one end and two legs at the other. It goes through a slot of the castellated nut and the hole of the pin, and then its legs are spread: one over the end of the pin and the other down the side of the nut. If the joint has no nut, it goes straight through the hole of the pin. The cotter carries no load and does not make up for a nut that is not tight. Because the metal tires from bending, a cotter is used once, and another is fitted at every removal. The model shows the cotter in the joint of the aileron cable with the bellcrank, with its eye on one side and its legs spread on the other. You find the same piece in control joints, wheel nuts and many other places. A shop example: a student found a used cotter on the bench, straightened it with pliers and put it back. Its leg broke in the technician's hand when he touched it.",
+ "location_ar": "في المجسّم عند أسفل المسمار في شوكة كابل الجنيح الأيمن، يعبر شقوق الصامولة التاجية. وتتكرر القطعة في وصلات كثيرة.",
+ "location_en": "In the model at the lower end of the pin in the fork of the right aileron cable, through the slots of the castellated nut. The piece is repeated in many joints.",
+ "mesh_nodes": [
+  "cotter_pin"
+ ],
+ "camera": {
+  "pos": [
+   -0.22,
+   1.9,
+   4.16
+  ],
+  "target": [
+   -0.34,
+   2.03,
+   3.77
+  ]
+ },
+ "explode": [
+  0,
+  -0.03,
+  -0.12
+ ],
+ "inspection_ar": [
+  "ابحث عن العين في جهة والساقين المفتوحتين في الأخرى. وجود العين وحدها لا يكفي.",
+  "الساق فوق المسمار لا تتجاوز حافته، والساق على الصامولة لا تلمس الحلقة تحتها.",
+  "الدبوس يملأ الثقب تقريباً ولا يتحرك فيه بسهولة.",
+  "الثني بانحناء هادئ بلا زاوية حادة، ولا شق عند موضع الثني.",
+  "دبوس جديد عند كل فك، واجمع القصاصات قبل إغلاق اللوح."
+ ],
+ "inspection_en": [
+  "Look for the eye on one side and the two spread legs on the other. The eye alone is not enough.",
+  "The leg over the pin does not go past its edge, and the leg on the nut does not touch the washer under it.",
+  "The cotter nearly fills the hole and does not move easily in it.",
+  "The bend is a gentle curve without a sharp corner, and there is no crack at the bend.",
+  "A new cotter at every removal, and gather the clippings before the panel is closed."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي مرّر نظرك على مفصلات الأسطح ووصلاتها، واسأل عن كل ثقب فارغ في مسمار.",
+  "لا تضع سلكاً أو مشبك ورق مكان دبوس مفقود. الطائرة تنتظر الفني."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around run your eye over the hinges and joints of the surfaces, and ask about every empty hole in a pin.",
+  "Do not put a wire or a paper clip in the place of a missing cotter. The airplane waits for the technician."
+ ],
+ "related": [
+  "control_cable",
+  "castle_nut",
+  "clevis_pin",
+  "cable_terminal",
+  "cable_guard_pin",
+  "axle_nut"
+ ],
+ "lessons": [
+  "E030",
+  "E028",
+  "E121",
+  "E127",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-103, p. 7-17; par. 7-127, p. 7-26, Figures 7-6 and 7-7"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-75, 7-79 to 7-80, Figure 7-77"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-38"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "دبوس أمان في وصلة كابل الجنيح بالذراع الزاوي.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "القطعة نفسها في صامولات العجلات.",
+   "reason": "كتاب الهياكل يذكرها عموماً، وبطاقة صامولة المحور تتركها للتأكيد. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الدبوس المستعمل الذي انكسر.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

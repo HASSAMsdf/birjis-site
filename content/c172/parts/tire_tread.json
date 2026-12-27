@@ -1,0 +1,110 @@
+{
+ "id": "tire_tread",
+ "no": 512,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "مداس الإطار",
+ "name_en": "Tire tread",
+ "function_ar": "طبقة المطاط التي تلامس المدرج: تتمسك به، وتحمي النسيج تحتها، وتمرر أخاديدها الماء.",
+ "function_en": "The layer of rubber that touches the runway: it grips, protects the fabric beneath, and its grooves carry water away.",
+ "description_ar": "مداس الإطار (Tire tread, ATA 32) هو الجزء الذي صُنع ليتآكل حتى لا يتآكل ما تحته. يصفه كتاب هيكل الطائرة في فصله الثالث عشر بأنه منطقة التاج التي تلامس الأرض، وأن الشكل الأكثر شيوعاً على المدارج المعبدة فيه أخاديد تدور حول الإطار وبينها أضلاع. تساعد الأخاديد على تبريد الإطار، وتعطي الماء طريقاً يخرج منه، فيبقى المطاط ملامساً للمدرج المبلل. وطريقة التآكل تحكي ما حدث: تآكل الوسط يدل على ضغط زائد، وتآكل الكتفين على ضغط ناقص، وبقعة مسطحة على عجلة انزلقت وهي مفرملة. ويطلب دليل المعلومات فحص عمق المداس وتآكله وجروحه قبل كل رحلة، وتبديل الإطار إذا ظهرت الألياف. مثال من الساحة: إطار ما زالت أخاديده واضحة، لكن فيه بقعة مسطحة كبيرة؛ تُدار العجلة ببطء ويُنظر إلى البقعة: إن بان النسيج فلا رحلة.",
+ "description_en": "The tire tread (ATA 32) is the part made to wear so that what is beneath it does not. The airframe handbook describes it in its thirteenth chapter as the crown area that meets the ground, and says that the most common form for paved runways has grooves running around the tire with ribs between them. The grooves help cool the tire and give water a way out, so the rubber stays in contact with a wet runway. The way it wears tells what happened: wear in the center points to too much pressure, wear on the two shoulders to too little, and a flat spot to a wheel that skidded with the brake on. The information manual asks for the depth, wear and cuts of the tread to be checked before every flight, and for the tire to be replaced if fibers show. A ramp example: a tire whose grooves are still clear has a large flat spot; the wheel is turned slowly and the spot is examined: if the fabric shows, there is no flight.",
+ "location_ar": "على المحيط الخارجي للإطار. في المجسم قطاع مقصوص من الإطار الرئيسي الأيمن وحده، والمداس نفسه حول الإطارات كلها.",
+ "location_en": "Around the outside of the tire. The model shows a cut sector of the right main tire only; the same tread runs around every tire.",
+ "mesh_nodes": [
+  "tire_tread"
+ ],
+ "camera": {
+  "pos": [
+   0.28,
+   0.71,
+   1.86
+  ],
+  "target": [
+   -0.13,
+   0.36,
+   1.28
+  ]
+ },
+ "explode": [
+  0,
+  0.34,
+  0
+ ],
+ "inspection_ar": [
+  "أدر العجلة دورة كاملة وانظر إلى المداس كله، فالجزء الملامس للأرض مخفي.",
+  "قارن عمق الأخاديد في الوسط وعند الكتفين: الفرق بينهما يدلك على ضغط غير صحيح أو محاذاة سيئة.",
+  "ابحث عن الجروح والأجسام المغروزة، ولا تنزع جسماً عميقاً قبل تفريغ الإطار.",
+  "بدّل الإطار إذا ظهر النسيج، وارجع إلى حدود التآكل في دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Turn the wheel one full turn and look at the whole tread, because the part on the ground is hidden.",
+  "Compare the depth of the grooves in the center and at the shoulders: a difference points to wrong pressure or poor alignment.",
+  "Look for cuts and embedded objects, and do not pull out a deep object before the tire is deflated.",
+  "Replace the tire if the fabric shows, and refer to the wear limits in the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "افحص عمق المداس وتآكله وجروحه قبل كل رحلة، وحرّك الطائرة قليلاً لترى الجزء المخفي.",
+  "مداس ناعم على مدرج مبلل يزيد خطر الانزلاق المائي ويطيل مسافة التوقف.",
+  "ارفع قدميك عن المكابح قبل الملامسة: عجلة مقفلة عند الهبوط تصنع بقعة مسطحة في لحظة."
+ ],
+ "pilot_notes_en": [
+  "Check the depth, wear and cuts of the tread before every flight, and move the airplane a little to see the hidden part.",
+  "A smooth tread on a wet runway raises the risk of hydroplaning and lengthens the stopping distance.",
+  "Keep your feet off the brakes before touchdown: a locked wheel at landing makes a flat spot in an instant."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "tire_sidewall",
+  "tire_cord_plies",
+  "tire_bead",
+  "inner_tube"
+ ],
+ "lessons": [
+  "E059",
+  "E165",
+  "P203",
+  "P069",
+  "E014",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-76 – 13-77"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-79 – 13-82"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-14 – 9-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "إطار 172S الرئيسي بأخاديد محيطية، وعددها وعمقها كما في المجسم.",
+   "reason": "الأخاديد المحيطية هي الشكل الشائع في الفصل الثالث عشر؛ نقش الإطار يختلف من صانع إلى آخر، والعدد والعمق اختيار في الرسم."
+  },
+  {
+   "claim_ar": "المداس الناعم يزيد خطر الانزلاق المائي ومسافة التوقف.",
+   "reason": "يُطابق مع الدرس P203 ومصدره."
+  }
+ ]
+}

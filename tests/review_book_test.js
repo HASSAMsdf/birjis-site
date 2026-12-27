@@ -213,7 +213,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       for (const m of rv.matchAll(/<article class="lesson" data-v="((?:E|P|part-)[^"]*)"[^>]*>([\s\S]*?)<\/article>/g)) {
         const body = m[2].replace(/<p class="lead">[\s\S]*?<\/p>/g, (x) => (m[1].startsWith('part-') ? '' : x))   // a part's function is public (the viewer's data)
           .replace(/<p class="disclaimer"[^>]*>[\s\S]*?<\/p>/g, '');   // and so is the educational-use notice
-        for (const t of body.matchAll(/<(p|li|h3|td)[^>]*>([\s\S]*?)<\/\1>/g)) { const x = flat(t[2]); if (x.length >= 40) (STATIC.has(x) ? fixed : paid).add(x); } }
+        for (const t of body.matchAll(/<(p|li|h3|td)[^>]*>([\s\S]*?)<\/\1>/g)) { const x = flat(t[2]); if (x.length >= 40 && !LEAK.coded(x)) (STATIC.has(x) ? fixed : paid).add(x); } }
       ok(STATIC.size > 20 && [...fixed].every((x) => STATIC.has(x)), `render.mjs's fixed wording left out of the paid texts, exactly: ${STATIC.size} strings read from render.mjs, ${fixed.size} of them in the lessons (${[...fixed].map((x) => '«' + x.slice(0, 30) + '…»').join(' ')})`);
       // searched as tests/lib/leak.cjs expands a file: its text, its \u escapes decoded and every {z,n} raw-deflate payload opened
       const st = { opened: 0, failed: 0 }, app = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.join(APP, f), 'utf8')])), appText = Object.fromEntries(files.map((f) => [f, LEAK.expandParts(app[f], 3, st).map(flat).join(' \n ')]));

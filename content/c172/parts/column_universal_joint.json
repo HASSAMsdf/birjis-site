@@ -1,0 +1,107 @@
+{
+ "id": "column_universal_joint",
+ "no": 485,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "الوصلة المفصلية لعمود التحكم",
+ "name_en": "Control column universal joint",
+ "function_ar": "وصلة بمحورين متقاطعين خلف اللوحة: تمرر دوران الأنبوب وتسمح لزاويته أن تتغير.",
+ "function_en": "A joint with two crossed axes behind the panel: it passes the turn of the tube on and lets its angle change.",
+ "description_ar": "الوصلة المفصلية لعمود التحكم (Control column universal joint, ATA 27) تحل مشكلة بسيطة. الأنبوب يدور مع العجلة، وطرفه الأمامي مربوط بإطار يميل إلى الأمام والخلف مع كل دفع وسحب. لو كان الربط صلباً لانحشر الأنبوب أو انثنى. وفي هذا النوع من الوصلات شوكتان بينهما صليبة صغيرة (Cross)، وكل شوكة تتأرجح حول محور من محوريها. فتتغير الزاوية بين الجهتين، ويبقى الدوران ماراً من واحدة إلى الأخرى. ويُظهر رسم الدليل وصلة في أعلى كل طرف من الإطار خلف اللوحة، حيث ينتهي الأنبوب، ولا يسمي نوعها. يعرض المجسّم الشوكتين والصليبة عند الطرف الأمامي لكل أنبوب. مثال من الورشة: سمع طالب طقّة خفيفة كلما عكس اتجاه العجلة. وضع الفني يداً قبل الوصلة ويداً بعدها، وطلب أن تُدار العجلة ببطء، فتحركت جهة قبل الأخرى. كانت الصليبة قد تآكلت في شوكتها.",
+ "description_en": "The control column universal joint (ATA 27) solves a simple problem. The tube turns with the wheel, and its forward end is tied to a frame that leans forward and aft with every push and pull. If the connection were rigid, the tube would jam or bend. This kind of joint has two forks with a small cross between them, and each fork swings about one of the two axes of the cross. So the angle between the two sides changes, and the turn still passes from one to the other. The drawing in the manual shows a joint at the top of each end of the frame behind the panel, where the tube ends, and does not name its type. The model shows the two forks and the cross at the forward end of each tube. A shop example: a student heard a light click each time he reversed the wheel. The technician put one hand before the joint and one after it and asked for the wheel to be turned slowly, and one side moved before the other. The cross had worn in its fork.",
+ "location_ar": "خلف لوحة العدادات، عند الطرف الأمامي لكل أنبوب من أنبوبي عمود التحكم، في أعلى الإطار الذي يربط العمودين.",
+ "location_en": "Behind the instrument panel, at the forward end of each of the two control column tubes, at the top of the frame that links the two columns.",
+ "mesh_nodes": [
+  "column_universal_joint"
+ ],
+ "camera": {
+  "pos": [
+   1.27,
+   1.38,
+   0.61
+  ],
+  "target": [
+   1.14,
+   1.18,
+   0.27
+  ]
+ },
+ "explode": [
+  0.12,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تُدار العجلة ببطء ويدك على الجهتين: لا حركة ضائعة بين ما قبل الوصلة وما بعدها.",
+  "حرّك العمود إلى نهايتيه: تنثني الوصلة بنعومة ولا تلمس سلكاً ولا أنبوباً خلف اللوحة.",
+  "ابحث عن لمعان أو مسحوق أحمر حول المحاور، وعن شق عند جذر الشوكة.",
+  "تأكد أن كل مسمار فيها في مكانه ومؤمَّن.",
+  "يُزيَّت المفصل فقط إذا طلب دليل الصيانة ذلك، وبالمادة التي يسميها."
+ ],
+ "inspection_en": [
+  "The wheel is turned slowly with your hands on both sides: there is no lost motion between what is before the joint and what is after it.",
+  "Move the column to both ends: the joint bends smoothly and touches no wire and no line behind the panel.",
+  "Look for shiny metal or red powder around the axes, and for a crack at the root of the fork.",
+  "Make sure that every pin in it is in its place and safetied.",
+  "The joint is lubricated only if the maintenance manual asks for it, and with the material it names."
+ ],
+ "pilot_notes_ar": [
+  "الطقّة أو الحركة الفارغة عند عكس العجلة تُكتب وتُبلَّغ قبل الطيران.",
+  "في فحص أدوات التحكم اجمع الحركتين: أدر العجلة والعمود مسحوب، ثم أدرها وهو مدفوع. قد يظهر التعلق في زاوية واحدة فقط."
+ ],
+ "pilot_notes_en": [
+  "A click or lost motion when you reverse the wheel is written down and reported before flight.",
+  "In the check of the flight controls combine the two movements: turn the wheel with the column pulled, then turn it with the column pushed. A snag may show in one corner only."
+ ],
+ "related": [
+  "control_column",
+  "control_wheel_hub",
+  "control_wheel",
+  "aileron_cable",
+  "control_cable",
+  "instrument_panel"
+ ],
+ "lessons": [
+  "E054",
+  "E048",
+  "E049",
+  "E179",
+  "P013",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-1 to 6-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصلة من نوع الشوكتين والصليبة، وشكلها ومقاسها كما رُسمت.",
+   "reason": "رسم الدليلين (الشكل 7-1) يُظهر وصلة في أعلى الإطار عند نهاية كل عمود ولا يسميها. النوع استنتاج من أن الأنبوب يدور ويميل معاً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الإطار يميل إلى الأمام والخلف مع الدفع والسحب.",
+   "reason": "قراءة من الرسم نفسه، ولا نص صريحاً يقوله. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الطقّة عند عكس العجلة.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

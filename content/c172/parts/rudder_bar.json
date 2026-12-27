@@ -1,0 +1,121 @@
+{
+ "id": "rudder_bar",
+ "no": 489,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "قضيب الدواسات",
+ "name_en": "Rudder bar",
+ "function_ar": "أنبوب عرضي يدور في حوامل على الأرضية، وعليه تقف الدواسات وأذرع كابل الدفة والتوجيه.",
+ "function_en": "A cross tube that turns in brackets on the floor and carries the pedals and the arms for the rudder cable and the steering.",
+ "description_ar": "قضيب الدواسات (Rudder bar, ATA 27) أنبوب يمتد على عرض المقصورة أمام أقدام الطيارين. تُثبت عليه الدواسات، فإذا دُفعت دواسة دار الأنبوب في حوامله على الأرضية. ورُسم في المجسّم أنبوبان متوازيان: واحد للدواستين اليسريين والآخر لليمنيين. لذلك تتحرك دواسة الطيار ودواسة المساعد في الجهة نفسها سوية، ويشعر كل منهما بقدم الآخر. وعلى الأنبوب أذرع قصيرة تحوّل الدوران إلى سحب. ذراع منها لكابل الدفة، وذراع لنابض توجيه العجلة الأمامية، والدليل يذكر أن هذا النابض موصول بالعجلة الأمامية وبقضبان الدواسات. فدفعة واحدة تصل إلى الذيل وإلى العجلة معاً. مثال من الورشة: كانت الدواسات تصل إلى آخرها في جهة وتقف قبل النهاية في الأخرى، ولم يشعر أحد بذلك في طيران هادئ. نظر الفني تحت اللوحة فوجد قلماً بين ذراع الأنبوب وحامله.",
+ "description_en": "The rudder bar (ATA 27) is a tube that runs across the cabin ahead of the pilots' feet. The pedals are fixed on it, so when a pedal is pushed the tube turns in its brackets on the floor. The model has two parallel tubes: one for the two left pedals and the other for the two right ones. So the pilot's pedal and the copilot's pedal on the same side move together, and each of the two feels the foot of the other. On the tube there are short arms that turn the rotation into a pull. One of them is for the rudder cable, and one is for the steering spring of the nose wheel; the manual says that this spring is connected to the nose gear and to the rudder bars. So one push reaches the tail and the wheel together. A shop example: the pedals went to their end on one side and stopped short of it on the other, and nobody had felt it in calm flight. The technician looked under the panel and found a pen between the arm of the tube and its bracket.",
+ "location_ar": "على أرضية المقصورة تحت لوحة العدادات، يمتد عرضاً من جهة الطيار إلى جهة المساعد.",
+ "location_en": "On the cabin floor under the instrument panel, running across from the pilot's side to the copilot's side.",
+ "mesh_nodes": [
+  "rudder_bar"
+ ],
+ "camera": {
+  "pos": [
+   0.27,
+   1.21,
+   -0.36
+  ],
+  "target": [
+   1.12,
+   0.69,
+   0.21
+  ]
+ },
+ "explode": [
+  0.15,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك الدواسات إلى نهايتيها: يدور الأنبوب بنعومة ولا يلمس سلكاً ولا غطاء.",
+  "افحص حوامل الأرضية: البراغي محكمة ولا شق حولها ولا تآكل في مكان الدوران.",
+  "ابحث عن شق عند جذور الأذرع وعند مكان تثبيت الدواسات.",
+  "تأكد أن مسامير الكابل والنابض عند الأذرع في مكانها ومؤمَّنة.",
+  "ارفع كل جسم سائب عن أرضية الدواسات قبل أن تنهي الفحص."
+ ],
+ "inspection_en": [
+  "Move the pedals to both ends: the tube turns smoothly and touches no wire and no cover.",
+  "Inspect the floor brackets: the bolts are tight, there is no crack around them and no wear where the tube turns.",
+  "Look for a crack at the roots of the arms and where the pedals are fixed.",
+  "Make sure that the pins of the cable and the spring at the arms are in place and safetied.",
+  "Take every loose object off the floor at the pedals before you finish the inspection."
+ ],
+ "pilot_notes_ar": [
+  "قبل التشغيل انظر إلى الأرضية: لا قلم ولا زجاجة ولا سلك سماعة قرب الدواسات.",
+  "دواستك ودواسة المدرب تتحركان سوية. أرخِ قدمك حين يقول إن القيادة له.",
+  "خشونة الدواسات أو وقوفها قبل النهاية يُبلَّغان قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Before starting look at the floor: no pen, no bottle and no headset cord near the pedals.",
+  "Your pedal and the instructor's move together. Relax your feet when he says that he has the controls.",
+  "Rough pedals, or pedals that stop before the end, are reported before flight."
+ ],
+ "related": [
+  "rudder_pedals",
+  "pedal_pad",
+  "rudder_cable",
+  "steering_bungee",
+  "brake_master_cylinder",
+  "rudder"
+ ],
+ "lessons": [
+  "E050",
+  "E047",
+  "E053",
+  "E127",
+  "P073",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12 (ground control); p. 7-29 (brakes)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20 (ground control); p. 7-43 (brakes)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, p. 3-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أنبوبان متوازيان، واحد للدواستين اليسريين وآخر لليمنيين.",
+   "reason": "الدليلان يذكران القضبان بصيغة الجمع وأن الدواسات مربوطة ببعضها، والتوزيع بين الأنبوبين قراءة من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "عدد الحوامل وشكلها وأماكن الأذرع على الأنبوبين.",
+   "reason": "اختيار في الرسم داخل المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "ذراعا كابل الدفة في المجسّم على جهة المساعد.",
+   "reason": "الشكل 7-1 في الدليلين يرسم كابلي الدفة خارجين من جهة دواستي الطيار. تتبع الذراعان في المجسّم مسار كابل الدفة المرسوم من قبل، ويُصحح المكان مع ذلك المسار كله."
+  },
+  {
+   "claim_ar": "مثال القلم بين الذراع والحامل.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

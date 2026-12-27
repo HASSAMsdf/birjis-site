@@ -1,0 +1,102 @@
+{
+ "id": "castle_nut",
+ "no": 507,
+ "section": 1,
+ "group": "II",
+ "ata": "20",
+ "name_ar": "الصامولة التاجية",
+ "name_en": "Castellated nut",
+ "function_ar": "صامولة في أعلاها شقوق كأسنان القلعة يعبرها دبوس الأمان، فلا تدور على المسمار.",
+ "function_en": "A nut with slots in its top like the wall of a castle; the cotter pin goes through them, so it cannot turn on the pin.",
+ "description_ar": "الصامولة التاجية (Castellated nut, ATA 20) تجيب عن سؤال بسيط: كيف تبقى صامولة في مكانها في وصلة تدور؟ الاهتزاز والدوران يفكان الصامولة العادية مع الوقت. لهذه الصامولة شقوق في رأسها، وفي طرف المسمار ثقب. حين يتقابل شق مع الثقب يعبر الدبوس من الثلاثة، فيصير الدوران مستحيلاً ما دام الدبوس في مكانه. وإذا لم يتقابلا فلا تُشد الصامولة فوق الحد. تُغيَّر الحلقة التي تحتها أو تُغيَّر الصامولة نفسها. ومنها نوع أرق للوصلات التي تحمل من جانبها فقط، وهو أضعف في الشد. يعرض المجسّم الصامولة وحلقتها تحت شوكة كابل الجنيح الأيمن، والدبوس يعبر شقوقها. وتجد القطعة نفسها في مفصلات الأسطح وفي وصلات كثيرة تدور. مثال من الورشة: لم يتقابل الشق مع الثقب، فأراد طالب أن يزيد الشد قليلاً. ناوله الفني حلقة أرق، فتقابلا عند الشد الصحيح.",
+ "description_en": "The castellated nut (ATA 20) answers a simple question: how does a nut stay in place in a joint that turns? Vibration and rotation undo an ordinary nut with time. This nut has slots in its top, and the end of the pin has a hole. When a slot faces the hole, the cotter goes through all three, and turning becomes impossible as long as the cotter is in place. If they do not face each other, the nut is not tightened beyond the limit. The washer under it is changed, or the nut itself is changed. There is a thinner kind for joints that carry load only from the side, and it is weaker in tension. The model shows the nut and its washer under the fork of the right aileron cable, with the cotter through its slots. You find the same piece at the hinges of the surfaces and in many joints that turn. A shop example: the slot did not face the hole, and a student wanted to tighten a little more. The technician handed him a thinner washer, and the two lined up at the correct tightness.",
+ "location_ar": "في المجسّم على أسفل المسمار عند شوكة كابل الجنيح الأيمن، تحت الذراع الزاوي داخل الجناح. وتتكرر القطعة في وصلات أخرى.",
+ "location_en": "In the model on the lower end of the pin at the fork of the right aileron cable, under the bellcrank inside the wing. The piece is repeated in other joints.",
+ "mesh_nodes": [
+  "castle_nut"
+ ],
+ "camera": {
+  "pos": [
+   -0.05,
+   1.8,
+   3.98
+  ],
+  "target": [
+   -0.34,
+   2.03,
+   3.78
+  ]
+ },
+ "explode": [
+  0,
+  -0.12,
+  0
+ ],
+ "inspection_ar": [
+  "الدبوس يعبر شقين متقابلين وثقب المسمار، وساقاه مفتوحتان.",
+  "لا شق مكسور في الرأس، ولا أسنان لولب مشوهة.",
+  "في وصلة تدور يبقى الدوران حراً بعد الشد: حرّك الشوكة بيدك.",
+  "عند عدم التقابل غيّر الحلقة ولا تتجاوز الشد المسموح ولا تُرخِ الصامولة.",
+  "تأكد أن الصامولة من النوع الذي يطلبه الدليل، فالرقيقة لا تحل محل السميكة."
+ ],
+ "inspection_en": [
+  "The cotter goes through two opposite slots and the hole of the pin, and its legs are spread.",
+  "No broken slot in the top, and no deformed threads.",
+  "In a joint that turns the rotation stays free after tightening: move the fork by hand.",
+  "If they do not line up, change the washer; do not go past the allowed tightening and do not slacken the nut.",
+  "Make sure that the nut is of the kind that the manual asks for, because the thin one does not replace the thick one."
+ ],
+ "pilot_notes_ar": [
+  "عند مفصلات الدفة والرافع والجنيح انظر إلى الصامولة والدبوس معاً.",
+  "صامولة ظاهرة الشقوق وفارغة تعني أن الدبوس مفقود. لا تطر قبل أن يراها الفني."
+ ],
+ "pilot_notes_en": [
+  "At the hinges of the rudder, elevator and aileron look at the nut and the cotter together.",
+  "A nut with its slots showing and empty means that the cotter is missing. Do not fly before the technician sees it."
+ ],
+ "related": [
+  "control_cable",
+  "cotter_pin",
+  "clevis_pin",
+  "cable_terminal",
+  "rod_end_jam_nut",
+  "bellcrank"
+ ],
+ "lessons": [
+  "E028",
+  "E030",
+  "E031",
+  "E036",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-66 to 7-67, pp. 7-12 to 7-13; par. 7-127, p. 7-26"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-42, 7-50, 7-80"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "صامولة تاجية في وصلة كابل الجنيح بالذراع الزاوي.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "القطعة نفسها في مفصلات الأسطح.",
+   "reason": "كتالوج القطع يحدد أي مفصل فيه صامولة تاجية وأي مفصل فيه صامولة ذاتية القفل. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الحلقة الأرق.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

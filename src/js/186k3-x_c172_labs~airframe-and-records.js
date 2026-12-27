@@ -595,7 +595,7 @@ var ickA=(function(){
       init:function(st){ st.mo=4; st.mh=4; st.ph=0; st.ym=0; if(st.ovf==null) st.ovf=0; },
       calc:function(st){ st.h=st.hpm*st.mo; var d=hh!=null&&st.hire?nextDue(st):null; st.nx=d?d[0]:null; st.phase=d?d[1]:-1;
         st.first=(!st.hire||hh==null)?0:(am!=null&&hh/st.hpm>=am)?0:1; },
-      step:function(st,dt){ st.ph+=dt; st.mh=ez(st.mh,st.mo,dt,4); var tg=Math.max(st.hpm*12*1.06,hh!=null?hh*1.35:52); st.ym=st.ym?ez(st.ym,tg,dt,4):tg; },
+      step:function(st,dt){ st.ph+=dt; st.mh=ez(st.mh,st.mo,dt,4); var tg=Math.max(st.hpm*12*1.06,hh!=null?hh*1.35:54); st.ym=st.ym?ez(st.ym,tg,dt,4):tg; },
       draw:function(g,W,H,st,C){
         var M=K.m(W,H), top=cap(g,W,M,C,CAP), fy=top+(M.fs+12)/2, by=top+M.fs+20, bh=H-M.pad-by, i, o=st.ovf||0;
         var R=Math.max(26,Math.min(bh/2-4,W*0.16)), rcx=W-M.pad-R-2, rcy=by+bh/2;

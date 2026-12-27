@@ -1,0 +1,108 @@
+{
+ "id": "trim_wheel_sprocket",
+ "no": 492,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "الترس المسنن لعجلة الموازنة",
+ "name_en": "Trim wheel sprocket",
+ "function_ar": "ترس صغير على محور عجلة الموازنة: أسنانه تسحب السلسلة التي تحرك كابل الموازنة.",
+ "function_en": "A small toothed wheel on the shaft of the trim wheel: its teeth pull the chain that moves the trim cable.",
+ "description_ar": "الترس المسنن لعجلة الموازنة (Trim wheel sprocket, ATA 27) يدور مع العجلة التي يديرها الطيار بإصبعه. تقع كل حلقة من السلسلة بين سنين، فلا تنزلق مهما كان الحمل على اللسان. ولهذا فائدة ثانية: كل موضع للعجلة يقابله موضع واحد للسان، فيبقى المؤشر صادقاً. وقطر الترس أصغر من قطر العجلة، فتخف الحركة على الإصبع وتصير أدق. ورسم الدليل يُظهر حلقة تلتف حول محور العجلة وخطين ينزلان منها إلى الأرضية، ولا يسمي ما يلتف. لذلك رُسم في المجسّم ترس وسلسلة، والتأكيد ينتظر كتالوج القطع. وفي صرّة الترس برغي يثبته على المحور. مثال من الورشة: كانت العجلة تدور قليلاً قبل أن يتحرك اللسان، والسلسلة مشدودة. أمسك الفني الترس بيده، فتحرك على محوره. كان برغي الصرّة مرتخياً.",
+ "description_en": "The trim wheel sprocket (ATA 27) turns with the wheel that the pilot moves with a finger. Each link of the chain sits between two teeth, so it does not slip whatever the load on the tab. This has a second benefit: each position of the wheel matches one position of the tab, so the indicator stays true. The sprocket is smaller across than the wheel, so the movement is light on the finger and more precise. The drawing in the manual shows a loop around the shaft of the wheel and two lines going down from it to the floor, and does not name what goes around. So a sprocket and a chain are drawn in the model, and the confirmation waits for the parts catalogue. In the hub of the sprocket there is a screw that fixes it on the shaft. A shop example: the wheel turned a little before the tab moved, and the chain was tight. The technician held the sprocket with his hand and it moved on its shaft. The screw in the hub was loose.",
+ "location_ar": "داخل الكونسول الأوسط، على محور عجلة الموازنة بجانبها.",
+ "location_en": "Inside the center pedestal, on the shaft of the trim wheel, beside it.",
+ "mesh_nodes": [
+  "trim_wheel_sprocket"
+ ],
+ "camera": {
+  "pos": [
+   0.51,
+   1.03,
+   0.35
+  ],
+  "target": [
+   0.71,
+   0.88,
+   0.02
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.16
+ ],
+ "inspection_ar": [
+  "أدر العجلة ببطء والترس تحت عينك: كل حلقة تستقر بين سنين ولا تصعد فوق رأس السن.",
+  "ابحث عن سن مكسور أو منحنٍ أو مدبب من التآكل.",
+  "أمسك الترس وحاول أن تحركه وحده: لا حركة بينه وبين المحور.",
+  "بعد أي تركيب ضع العجلة عند علامة الإقلاع، وقارن اللسان في الذيل بالدليل."
+ ],
+ "inspection_en": [
+  "Turn the wheel slowly with the sprocket under your eye: each link settles between two teeth and does not climb over a tooth.",
+  "Look for a tooth that is broken, bent or worn to a point.",
+  "Hold the sprocket and try to move it alone: there is no movement between it and the shaft.",
+  "After any installation put the wheel at the takeoff mark, and compare the tab at the tail with the manual."
+ ],
+ "pilot_notes_ar": [
+  "أدر العجلة إلى نهايتيها في الفحص، ثم أعدها إلى علامة الإقلاع. الحركة ناعمة وبلا قفزات.",
+  "القفزة أو العجلة التي تدور بلا مقاومة ولا أثر في الأنف تُبلَّغ، وتبقى يدك على عجلة التحكم."
+ ],
+ "pilot_notes_en": [
+  "Turn the wheel to both ends in the check, and then return it to the takeoff mark. The movement is smooth and without jumps.",
+  "A jump, or a wheel that turns without resistance and without effect on the nose, is reported, and your hand stays on the control wheel."
+ ],
+ "related": [
+  "trim_wheel_indicator",
+  "trim_chain",
+  "trim_cable",
+  "trim_pointer",
+  "center_pedestal",
+  "trim_actuator"
+ ],
+ "lessons": [
+  "E049",
+  "E104",
+  "P126",
+  "P107",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-1 to 6-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-46, Figure 2-82"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في هذه الطائرة ترس وسلسلة عند عجلة الموازنة.",
+   "reason": "الدليلان لا يسميان ترساً ولا سلسلة. الشكل 7-1 (الورقة الثانية) يُظهر حلقة حول محور العجلة وخطين ينزلان منها. وكتاب الهياكل يذكر أسطوانة يلتف عليها الكابل في طائرات أخرى. البند مفتوح مع قطعة سلسلة الموازنة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "عدد أسنان الترس ومقاسه وجهته من العجلة وبرغي صرّته.",
+   "reason": "اختيار في الرسم داخل المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال البرغي المرتخي في صرّة الترس.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

@@ -39,7 +39,7 @@ if(GLOK){
     new IntersectionObserver(es=>{ if(es[0].isIntersecting) GL.show(); else GL.hide(); }).observe($view);
     new MutationObserver(()=>{ if(GLOK) GL.recolor(); }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(GLOK) GL.recolor(); });
-    perfWarm("hangar",()=>{ if(GLOK) GL.prepHangar(); },2500);
+    /* the page opens on the light backdrop: the hangar is built only when it is chosen in «البيئة» */
     perfWarm("ed",()=>{ if(GLOK) GL.prepEd(); },1500);
   }catch(e){ console.error(e); no3d("init"); }
 } else no3d(!window.THREE?"script":"webgl");

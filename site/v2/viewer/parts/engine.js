@@ -112,9 +112,9 @@ export function engine(K) {
   { const host = redraw("cylinder_assembly", A(merge(CYL.flatMap((c, i) => { if (i === ONE) return []; const q = cylinder(c, false); return [q.barrel, q.head, ...NUTS.map(([a, b]) => nut(c[0] + a, b, c[1]))]; })))), q = cylinder(CYL[ONE], true), into = host.parent.matrixWorld.clone().invert();
     for (const [n, geo] of [["one_barrel", q.barrel], ["one_head", q.head]]) { const me = new THREE.Mesh(A(geo).applyMatrix4(into), host.material); me.name = n; host.parent.add(me); } }
 
-  // the rocker boxes' covers: a flange on the box's gasket, a pressed dome, a screw at each corner
+  // the rocker boxes' covers: a flange on the box's gasket, a pressed dome (propulsion.js draws the screw at each corner)
   redraw("rocker_box_cover", A(merge(CYL.map(([x, s], i) => { const cy = (BOX.y0 + BOX.y1) / 2, hy = (BOX.y1 - BOX.y0) / 2, F = BOX.z + GAP, S = [...(i === ONE ? [[F + 0.0225, -15.5], [F + 0.015, -8.6], [F, -5.6]] : []), [F, 3], [F + 0.004, 3], [F + 0.004, -5], [F + 0.017, -7], [F + 0.025, -14]];   // ONE's is hollow: the rockers move in it
-    return merge([solid(outward(ringSoup(S.map(([z, d]) => square(BOX.hx + d / 1000, 16, d > 0 ? 7 : 5, z * s, x, cy, hy + d / 1000)))), 50), ...[1, -1].flatMap((a) => [1, -1].map((b) => alongZ(0.0038, 0.005, 6, x + a * (BOX.hx - 0.0055), cy + b * (hy - 0.0055), (F + 0.006) * s)))]); }))));
+    return solid(outward(ringSoup(S.map(([z, d]) => square(BOX.hx + d / 1000, 16, d > 0 ? 7 : 5, z * s, x, cy, hy + d / 1000)))), 50); }))));
 
   // the valves of the other three cylinders, each as far open as its lobe holds it: the head in the roof of the combustion chamber, the stem up into the rocker box. When the camshaft turns, in the lab, each goes with its own lobe
   { const W = CYL.flatMap(([x, s], i) => (i === ONE ? [] : ["i", "e"].map((k) => ({ i, k, s, x: x + (k === "i" ? -VX : VX) })))), one = ({ k, s, x }) => { const { r, s: q, tip } = VALVE[k]; return at(lathe([[0, 0.2905], [r, 0.2905], [r, 0.2925], [r * 0.8, 0.2972], [r * 0.42, 0.3015], [q, 0.31], [q, tip], [0, tip]].map(([a, z]) => [a, z * s]), 10, "z"), x, VY, 0); };

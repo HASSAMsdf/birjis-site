@@ -1,0 +1,99 @@
+{
+ "id": "engine_mount_bolt",
+ "no": 542,
+ "section": 1,
+ "group": "KK",
+ "ata": "71",
+ "name_ar": "برغي حامل المحرك",
+ "name_en": "Engine mount bolt",
+ "function_ar": "برغي قوي يشد أذن المحرك إلى حامله من خلال عوازل مطاطية.",
+ "function_en": "A strong bolt that clamps a lug of the engine to its mount through rubber isolators.",
+ "description_ar": "برغي حامل المحرك (Engine mount bolt, ATA 71) واحد من البراغي القليلة التي تحمل المحرك كله. يمر من حلقة في طرف أنبوب الحامل، ثم من عازلين مطاطيين على جانبيها، وينتهي في أذن بارزة من خلف علبة المرفق. فالمعدن لا يلمس المعدن: وزن المحرك وسحب المروحة وعزمها تمر كلها عبر المطاط، فتخف الاهتزازات قبل أن تصل إلى الجدار الناري والمقصورة. وعمل البرغي أن يبقي هذه المجموعة مضغوطة بالقدر الصحيح. فإذا ارتخى تحرك المحرك وضرب المعدن المعدن، وإذا شُد أكثر مما يجب انسحق المطاط وفقد مرونته. والمطاط يهرم ويهبط مع الزمن، ولهذا يُراجع البرغي بعد تبديل العوازل. مثال من الورشة: شكا طيار اهتزازاً يزداد عند الخمول، فوجد الفني عازلاً متشققاً هابطاً حول برغي سفلي، ومعه أثر احتكاك لامع على حلقة الحامل.",
+ "description_en": "The engine mount bolt (ATA 71) is one of the few bolts that carry the whole engine. It passes through a ring at the end of a mount tube, then through two rubber isolators, one on each side of the ring, and ends in a lug that stands out from the rear of the crankcase. So metal does not touch metal: the weight of the engine, the pull of the propeller and its torque all pass through the rubber, and the vibration is reduced before it reaches the firewall and the cabin. The job of the bolt is to keep this set pressed together by the right amount. If it loosens, the engine moves and metal strikes metal; if it is overtightened, the rubber is crushed and loses its spring. Rubber ages and settles with time, so the bolt is checked again after the isolators are changed. A shop example: a pilot complained of a vibration that grew at idle; the mechanic found a cracked, settled isolator around a lower bolt, and with it a shiny rubbing mark on the ring of the mount.",
+ "location_ar": "خلف المحرك وأمام الجدار الناري، عند النقاط التي تلتقي فيها أنابيب الحامل بأذني علبة المرفق العليا والسفلى من الجانبين.",
+ "location_en": "Behind the engine and ahead of the firewall, at the points where the mount tubes meet the upper and lower lugs of the crankcase on both sides.",
+ "mesh_nodes": [
+  "engine_mount_bolt"
+ ],
+ "camera": {
+  "pos": [
+   1.15,
+   1.61,
+   0.37
+  ],
+  "target": [
+   1.46,
+   1.48,
+   0.12
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص تأمين البرغي، وصمولته حيث توجد، وابحث عن صدأ أو ارتخاء.",
+  "افحص المطاط حوله بحثاً عن تشقق أو هبوط أو ليونة من الزيت.",
+  "ابحث عن أثر احتكاك لامع بين حلقة الحامل والبرغي.",
+  "لا تفك أي برغي قبل أن تحمل الرافعة وزن المحرك.",
+  "ركّب القطع بترتيبها وشد بالعزم الذي يحدده الدليل المعتمد."
+ ],
+ "inspection_en": [
+  "Check that the bolt is secured, and its nut where it has one, and look for rust or looseness.",
+  "Inspect the rubber around it for cracks, settling or softening from oil.",
+  "Look for a shiny rubbing mark between the ring of the mount and the bolt.",
+  "Do not loosen any of the bolts before the hoist carries the weight of the engine.",
+  "Install the pieces in their order and tighten to the torque set by the approved manual."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى هذه البراغي من الخارج: راقب الفراغ حول المخروط، فمحرك هابط يجعله غير متساوٍ.",
+  "اهتزاز جديد في المقصورة عند الخمول يُبلغ، ولو كان المحرك يعمل جيداً.",
+  "بعد هبوط قاسٍ اطلب فحص الحامل وبراغيه مع جهاز الهبوط."
+ ],
+ "pilot_notes_en": [
+  "You do not see these bolts from outside: watch the gap around the spinner; an engine that has settled makes it uneven.",
+  "Report a new vibration in the cabin at idle, even if the engine runs well.",
+  "After a hard landing ask for the mount and its bolts to be inspected together with the landing gear."
+ ],
+ "related": [
+  "engine_mount",
+  "engine_lifting_eye",
+  "crankcase",
+  "firewall",
+  "engine_io360"
+ ],
+ "lessons": [
+  "E069",
+  "E072",
+  "E028",
+  "E031",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Airframe, p. 7-5 (the firewall and the stringers that carry it; the mount bolts are not described)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-5 and 1-6 (mounting lugs on the crankcase); Chapter 8, p. 8-8 to 8-10 (hoist takes the weight, bolts and torque); p. 8-16 and 8-17 (mounts and isolators)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الحامل مربوط بالمحرك في أربع نقاط على مؤخرته، بعازلين لكل برغي.",
+   "reason": "PP ص 1-6 يذكر آذان التثبيت في مؤخرة العلبة عموماً؛ عدد النقاط ونوع العازل سؤال مفتوح في TODO-VERIFY. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "البرغي يدخل من الخلف نحو المحرك وينتهي سنّه في الأذن بلا صمولة.",
+   "reason": "اتجاه البرغي ونهايته اختيار للرسم؛ PP ص 8-10 يصف براغي حامل بصواميل عموماً. يُؤكد من دليل الصيانة."
+  },
+  {
+   "claim_ar": "مثال الاهتزاز عند الخمول.",
+   "reason": "مثال تعليمي وليس حادثة موثقة."
+  }
+ ]
+}

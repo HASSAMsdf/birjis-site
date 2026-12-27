@@ -1,0 +1,96 @@
+{
+ "id": "exhaust_port",
+ "no": 545,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "منفذ عادم الأسطوانة",
+ "name_en": "Cylinder exhaust port",
+ "function_ar": "ممر داخل رأس الأسطوانة تخرج منه الغازات المحترقة إلى أنبوب العادم.",
+ "function_en": "A passage in the cylinder head through which the burned gases leave for the exhaust pipe.",
+ "description_ar": "منفذ العادم (Cylinder exhaust port, ATA 72) أشد مكان حرارة في رأس الأسطوانة. حين يفتح صمام العادم تندفع الغازات في هذا الممر القصير وهي ما زالت متوهجة، ثم تخرج من سطح مستوٍ إلى أنبوب العادم. وليس له قطعة منفصلة: هو فراغ في الرأس نفسه، والمجسّم يرسم جداره وسطحه لترى طريقه. ولأنه حار جداً ترى الزعانف حوله أكثف من أي مكان آخر، ومقعد الصمام فيه من معدن يحتمل الحرارة. وعلامته المهمة عند السطح: إذا تلفت الحشية أو ارتخت الصواميل نفخ الغاز من الشق وترك أثراً فاتحاً كالمسحوق، وأكل حافة السطح مع الوقت، ومعه غاز خانق لا يُشم له أثر واضح. ولهذا لا يُؤجل هذا التسرب. مثال من الورشة: رأى فني خطاً رمادياً تحت أسطوانة واحدة، ففحص سخان المقصورة أيضاً، لأن هواءه يأتي من حول أنابيب العادم.",
+ "description_en": "The exhaust port (ATA 72) is the hottest place in the cylinder head. When the exhaust valve opens, the gases rush through this short passage while they are still glowing hot, then leave at a flat pad into the exhaust pipe. It has no separate piece: it is a space in the head itself, and the model draws its wall and its pad so that you can see the path. Because it is so hot, the fins around it are denser than anywhere else, and the valve seat in it is of a metal that can take the heat. Its important sign is at the pad: if the gasket fails or the nuts loosen, gas blows out of the gap and leaves a light, powdery trace, and with time it eats away the edge of the pad; with it comes a suffocating gas that has no clear smell of its own. That is why this leak is not put off. A shop example: a mechanic saw a gray line under one cylinder and inspected the cabin heater too, because its air comes from around the exhaust pipes.",
+ "location_ar": "في أسفل رأس كل أسطوانة، بجانب منفذ السحب، ويخرج منه أنبوب العادم نحو كاتم الصوت؛ يُرى على الأسطوانة الأمامية اليمنى المفتوحة.",
+ "location_en": "In the lower side of every cylinder head beside the intake port; the exhaust pipe leaves it toward the muffler. It is shown on the opened front right cylinder.",
+ "mesh_nodes": [
+  "exhaust_port"
+ ],
+ "camera": {
+  "pos": [
+   2.26,
+   1.19,
+   0.52
+  ],
+  "target": [
+   1.87,
+   1.33,
+   0.31
+  ]
+ },
+ "explode": [
+  0,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن أثر فاتح أو رمادي حول سطح المنفذ، فهو تسرب غاز.",
+  "افحص الصواميل والحشية، ولا تستعمل حشية قديمة مرة ثانية.",
+  "افحص الرأس بين المنفذ وثقب الشمعة بحثاً عن شقوق.",
+  "انظر بالمنظار الداخلي إلى الصمام ومقعده: احتراق غير متساوٍ على الحافة يعني تسرباً."
+ ],
+ "inspection_en": [
+  "Look for a light or gray trace around the pad of the port; it is a gas leak.",
+  "Check the nuts and the gasket, and do not use an old gasket again.",
+  "Inspect the head between the port and the spark plug hole for cracks.",
+  "Look at the valve and its seat with a borescope: uneven burning on the edge means a leak."
+ ],
+ "pilot_notes_ar": [
+  "رائحة عادم في المقصورة أو صداع مع التدفئة: أغلق السخان وافتح التهوية واهبط، ثم أبلغ عن المكان إن رأيت أثراً.",
+  "لا تلمس أسفل المحرك بعد الإطفاء، فهذه المنطقة آخر ما يبرد."
+ ],
+ "pilot_notes_en": [
+  "Exhaust smell in the cabin or a headache with the heat on: shut off the heater, open the vents and land; then report the place if you saw a trace.",
+  "Do not touch the underside of the engine after shutdown; this area is the last to cool."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "exhaust_riser",
+  "exhaust_gasket",
+  "exhaust_valve",
+  "intake_port",
+  "cylinder_fins"
+ ],
+ "lessons": [
+  "E080",
+  "E066",
+  "E067",
+  "E068",
+  "E070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Cylinder Heads, p. 1-14 and 1-15, Figure 1-17; Chapter 10, p. 10-41"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Exhaust System, p. 7-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exhaust System, p. 7-35"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "منفذ العادم أسفل الرأس وأقرب إلى المحرك من منفذ السحب.",
+   "reason": "ترتيب المنفذين في هذا الرأس سؤال مفتوح في TODO-VERIFY؛ المكان مأخوذ من الأنابيب المرسومة بالمجسّم."
+  },
+  {
+   "claim_ar": "سطح الأنبوب بمسمارين ملولبين وحشية.",
+   "reason": "اختيار للرسم. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  }
+ ]
+}

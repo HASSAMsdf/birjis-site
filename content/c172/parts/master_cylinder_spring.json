@@ -1,0 +1,103 @@
+{
+ "id": "master_cylinder_spring",
+ "no": 522,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "نابض رجوع الأسطوانة الرئيسية",
+ "name_en": "Master cylinder return spring",
+ "function_ar": "النابض داخل الأسطوانة الرئيسية: يعيد المكبس والدواسة إلى أول المشوار حين يرفع الطيار قدمه.",
+ "function_en": "The spring inside the master cylinder: it returns the piston and the pedal to the start of the stroke when the pilot lifts his foot.",
+ "description_ar": "نابض رجوع الأسطوانة الرئيسية (Master cylinder return spring, ATA 32) يعمل حين يتوقف الطيار عن العمل. حين تضغط القدم أعلى الدواسة ينزل المكبس وينضغط النابض، وحين تُرفع القدم يدفع النابض المكبس وعموده والدواسة إلى أول المشوار. هكذا يصف كتاب هيكل الطائرة في فصله الثالث عشر دورة الفرملة. وهذا الرجوع ليس للراحة فقط: عند نهايته تنفتح فتحة التعويض (Compensating port) بين الأسطوانة وخزانها، فيرجع السائل الزائد إذا تمدد بالحرارة، ويدخل سائل جديد إذا نقص. فإن كان النابض ضعيفاً أو مكسوراً وقف المكبس في وسط الطريق، وبقي ضغط قليل على البطانات، فتسخن العجلة بلا سبب ظاهر. وفي هذه الطائرة أسطوانة لكل مكبح عند دواسات الطيار، ولكل منها نابضها. مثال من الورشة: مكبح أيمن يسخن وحده؛ الكالبر سليم، لكن الدواسة لا ترجع كلها، فتُفتح الأسطوانة لا العجلة.",
+ "description_en": "The master cylinder return spring (ATA 32) works when the pilot stops working. When the foot presses the top of the pedal, the piston goes down and the spring is compressed; when the foot is lifted, the spring pushes the piston, its rod and the pedal to the start of the stroke. This is how the airframe handbook describes the braking cycle in its thirteenth chapter. The return is not only for comfort: at its end the compensating port opens between the cylinder and its reservoir, so extra fluid goes back when heat expands it, and new fluid enters when some is missing. If the spring is weak or broken, the piston stops halfway and a little pressure stays on the linings, so the wheel heats up with no visible cause. This airplane has a cylinder for each brake at the pilot's pedals, and each has its own spring. A shop example: the right brake alone gets hot; the caliper is sound, but the pedal does not come all the way back, so it is the cylinder that is opened and not the wheel.",
+ "location_ar": "داخل كل من أسطوانتي المكابح عند دواسات الطيار، تحت المكبس.",
+ "location_en": "Inside each of the two brake cylinders at the pilot's pedals, under the piston.",
+ "mesh_nodes": [
+  "master_cylinder_spring"
+ ],
+ "camera": {
+  "pos": [
+   1.39,
+   0.93,
+   -0.66
+  ],
+  "target": [
+   1.12,
+   0.85,
+   -0.27
+  ]
+ },
+ "explode": [
+  0.075,
+  -0.137,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط الدواسة وارفع يدك فجأة: يجب أن ترجع كلها وبسرعة واحدة في الجهتين.",
+  "عند فتح الأسطوانة افحص النابض: لفة مكسورة أو مثنية أو نقر صدأ أو قِصر عن الجديد.",
+  "قبل أن تتهم النابض تأكد أن الدواسة ووصلتها لا تحتكان بشيء."
+ ],
+ "inspection_en": [
+  "Press the pedal and let go suddenly: it should come all the way back, at the same speed on both sides.",
+  "When the cylinder is opened, inspect the spring for a broken or bent coil, rust pits, or a length shorter than a new one.",
+  "Before blaming the spring, make sure the pedal and its linkage do not rub on anything."
+ ],
+ "pilot_notes_ar": [
+  "بعد أن ترفع قدميك انظر إلى الدواستين: واحدة تبقى منخفضة تعني مكبحاً قد يجرّ.",
+  "لا تسند قدميك على أعلى الدواسات أثناء الدرج، فضغط خفيف مستمر يمنع الرجوع الكامل."
+ ],
+ "pilot_notes_en": [
+  "After you lift your feet, look at the two pedals: one that stays low means a brake that may be dragging.",
+  "Do not rest your feet on the top of the pedals while taxiing, because a light constant pressure prevents the full return."
+ ],
+ "related": [
+  "brake_master_cylinder",
+  "master_cylinder_piston",
+  "brake_fluid_filler",
+  "rudder_pedals"
+ ],
+ "lessons": [
+  "E060",
+  "E061",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-51 – 13-53"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل أسطوانة رئيسية في 172S نابض رجوع تحت المكبس.",
+   "reason": "الفصل الثالث عشر يصف نابض الرجوع داخل الأسطوانة الرئيسية عموماً؛ دليل المعلومات يذكر الأسطوانتين ولا يذكر ما بداخلهما."
+  },
+  {
+   "claim_ar": "عدد لفات النابض ومكانه كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "نابض ضعيف يترك ضغطاً قليلاً على البطانات.",
+   "reason": "استنتاج من عمل فتحة التعويض في الفصل الثالث عشر."
+  }
+ ]
+}

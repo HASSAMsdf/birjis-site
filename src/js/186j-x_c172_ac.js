@@ -196,7 +196,7 @@ function c7BuildAircraft(opt){
       if(pv){ const w=new T.Vector3().setFromMatrixPosition(pv.matrixWorld).applyMatrix4(A), ax=(pv.userData.hinge==="y"?new T.Vector3(0,1,0):new T.Vector3(0,0,1)).transformDirection(pv.matrixWorld).transformDirection(ROT);
         if(pv.userData.side===-1){ ax.negate(); u.mirror=true; u.dir[0]=-u.dir[0]; }   /* the left surface follows the airliners' mirror rule: a diff surface (aileron) deflects the other way, a flap the same way; moveParts mirrors dir[0] back */
         u.piv=[w.x,w.y,w.z]; u.hinge=[[w.x,w.y,w.z],[w.x+ax.x,w.y+ax.y,w.z+ax.z]]; }
-      else if(ANIM[id]&&ANIM[id].pv==="build"){ const w=new T.Vector3().setFromMatrixPosition(M.parts[pid].matrixWorld).applyMatrix4(A); u.piv=[w.x,w.y,w.z]; }   /* the propeller turns about its hub */
+      else if((ANIM[id]&&ANIM[id].pv==="build")||inChain(o,"propeller")||inChain(o,"spinner")){ const w=new T.Vector3().setFromMatrixPosition(M.parts.propeller.matrixWorld).applyMatrix4(A); u.piv=[w.x,w.y,w.z]; if(pid!=="propeller") u.turn="c7_propeller"; }   /* the propeller turns about its hub, and what is bolted to it (the blade tips, the spinner and its screws, the hub's parts) turns with it: 012 and 052 read u.turn */
       B.root.add(m);
     });
   });

@@ -227,6 +227,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       await pg.goto(URL); await pg.waitForFunction('typeof lrnOpen==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500);
       if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(1500); }
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1500);
+      if (ent !== PASSES[2][1]) await pg.waitForFunction('document.querySelector("#lArt").innerText.length>300', null, { timeout: 15000 }).catch(() => {});   // the text comes over the network: a busy machine takes longer
       const st = await pg.evaluate('({intro:Array.isArray(LESSONS[Object.keys(LESSONS)[0]][3].intro), lock:!!document.querySelector("#lArt .acLock"), text:document.querySelector("#lArt").innerText.length})');
       if (ent !== PASSES[2][1]) ok(st.intro && !st.lock && st.text > 300, `v2 ${who}: paid library lesson fetched from the server and shown (${st.text} chars)`);
       if (lang === 'en') { const key = (await pg.evaluate('Object.keys(LESSONS)[0]')) + ':3', want = Object.values((LEG.en || {})[key] || {}).filter((s) => s.length > 40 && !/[<&]/.test(s));

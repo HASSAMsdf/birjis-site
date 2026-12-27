@@ -7,7 +7,7 @@
 // part's function, a cockpit hotspot's card, a catalog title or a glossary term) or the app's own English already says it (the English
 // layer of the airliner app, ILDATA in src/js/138: «There is no difference between them» answers an airliner quiz too, and the Claude
 // copies keep that library). The probes say which *_en key they came from (kind), so a test can show that every kind is probed.
-const fs = require('fs'), path = require('path'), zlib = require('zlib'), { probeHits } = require('./leak.cjs');
+const fs = require('fs'), path = require('path'), zlib = require('zlib'), { probeHits, coded } = require('./leak.cjs');
 const ROOT = path.resolve(__dirname, '../..'), rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const ls = (d) => (fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.json')).sort() : []);
 const MIN = 30;
@@ -44,7 +44,7 @@ module.exports = function enProbes(opts = {}) {
   for (const t of ['engineer', 'pilot']) for (const f of ls(`content/c172/lessons/${t}`)) { const L = rd(`content/c172/lessons/${t}/${f}`); if (!opts.free && free.has(L.id)) continue; add(L.id, enTexts(L)); }
   for (const f of ls('content/c172/parts')) { const P = rd('content/c172/parts/' + f); add('part ' + P.id, enTexts(P)); }
   if (fs.existsSync(path.join(ROOT, 'content/c172/cockpit-modes.json'))) add('cockpit modes', enTexts(rd('content/c172/cockpit-modes.json')));
-  const seen = new Set(), uniq = out.filter(([, , p]) => (seen.has(p) ? false : (seen.add(p), true)));
+  const seen = new Set(), uniq = out.filter(([, , p]) => !coded(p) && (seen.has(p) ? false : (seen.add(p), true)));
   const pub = new Set(probeHits(publicText(), uniq.map((x) => x[2]), MIN).map(([pi]) => pi)), probes = uniq.filter((x, i) => !pub.has(i));
   return { probes, kinds: [...new Set(probes.map((x) => x[1]))].sort() };
 };

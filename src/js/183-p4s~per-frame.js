@@ -4,7 +4,8 @@ function updateTag(){
   try{ if(typeof edLabels==="function") edLabels(); }catch(e){}   /* (ed) layout labels of a detailed part */
   if(S.sel && ANIM[meshOf(S.sel)]){ const g=GL.getAnim(meshOf(S.sel)); if(g.play){ $("#aV").value=Math.round(g.v*100); $("#aPlay").textContent="إيقاف الحركة"; } }
   if(!$("#cEng").hidden){ ENG.forEach(id=>{ const g=GL.getAnim(id); if(g.play){ const i=document.querySelector(`#eList [data-v="${id}"]`); if(i) i.value=Math.round(g.v*100); } }); }
-  if(!S.sel){ $tag.hidden=true; return; }
+  if(typeof c7lkTick==="function") c7lkTick();
+  if(!S.sel||(typeof c7lkOn==="function"&&c7lkOn())){ $tag.hidden=true; return; }
   const pm=meshOf(S.sel), lv=pm!==S.sel?partLoc(S.sel):null;
   let ev=null;   /* (v32) a part with several instances (engines, gear legs): the name sits on the instance whose name chips are shown, not between them */
   if(!lv&&pm===S.sel&&typeof edHas==="function"&&edHas(S.sel)&&ED[S.sel].lab&&typeof edInstances==="function"){ const B=GL.dbg(), its=B.key==="b737"?null:edInstances(B,S.sel);

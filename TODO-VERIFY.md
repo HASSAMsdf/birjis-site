@@ -604,7 +604,7 @@
 
 ## الحركات، الموجة الثالثة (برومت 8، أُضيف 2026-12-24)
 - [ ] **نص `E007` (يحتاج رأي كاتب، والنص ما تغيّر):** يگول المالك ياخذ «الأصل» والهيئة تاخذ نسخة. وثيقة FAA AC 43.9-1G القسم 9 تگول نسخة موقّعة للمالك ونسخة للهيئة بلا كلمة «الأصل»؛ الحركة تمشي على الوثيقة.
-- [ ] **نص `P021` و`E086`، ترتيب الزيت (والنص ما تغيّر):** النص يذكر المرشح قبل المبرّد، ودليل المعلومات القسم 7 يمشّي الزيت للمبرّد ثم للمرشح. الحركة على الدليل؛ النصّان يحتاجون تصحيح.
+- [x] **نص `P021` و`E086`، ترتيب الزيت (انصلح 2026-12-27 على دليل المعلومات ص 7-21، وياه مختبر الزيت وبطاقة المرشح):** النص يذكر المرشح قبل المبرّد، ودليل المعلومات القسم 7 يمشّي الزيت للمبرّد ثم للمرشح. الحركة على الدليل؛ النصّان يحتاجون تصحيح.
 - [ ] **نص `P022`:** فقرة الإشعال الإلكتروني بيها ملاحظة تحرير («حسب بحث سابق بعده يتأكد») مو مكانها نص الدرس.
 - [ ] **`P002`:** الصورة تبيّن ثلاث هبوطات، والرقم بعده needs_review (‏14 CFR 61.57 ما انفتح)؛ الكلام يگول «العدد المطلوب».
 - [ ] **`E020`:** مكان خط الإسناد من نص الدرس نفسه، ويتأكد من TCDS وقسم الوزن بالدليل.
@@ -1029,7 +1029,7 @@
 - `E219`: Errors in the handbooks, not used in the lesson: GEN Figure 10-6 says ultrasonic inspection does not indicate depth, against GEN p. 10-23; AC 43.13-1B p. 5-17 gives an eddy current range up to 500 MHz that looks like a misprint.
 - `E220`: IM p. 8-12 asks for the propeller to be turned by hand every week, while NAV3 p. 8-13 says the engine maker does not recommend it in storage. The lesson follows the newer text; a human should check the engine maker's current bulletin. The respraying rule on PP p. 8-21 is written for engines stored in a shipping case.
 - `E221`: The final exploded view is a little small on a phone. PP p. 8-2 and AC p. 8-2 differ on when the engine may be run after a sudden reduction in speed; the lesson follows the stricter one.
-- `E222`: E086 says to start with the gauge and sensor when pressure is low and temperature normal, while E222 reads the dipstick first (PP p. 10-37 lists oil supply first, PP p. 6-19 lists the gauge first). E086 was outside my files; someone should choose one order. Measuring with a known-good gauge at the engine port is not described in the cited pages; the lesson leaves the method to the maintenance manual. The Arabic term for the half-split method awaits glossary review.
+- `E222`: E086 says to start with the gauge and sensor when pressure is low and temperature normal, while E222 reads the dipstick first (PP p. 10-37 lists oil supply first, PP p. 6-19 lists the gauge first). Settled on 2026-12-27: E086 now also reads the dipstick first, then the gauge and its sensor. Measuring with a known-good gauge at the engine port is not described in the cited pages; the lesson leaves the method to the maintenance manual. The Arabic term for the half-split method awaits glossary review.
 - `E224`: The handbooks differ. GEN p. 12-90 puts 1.240 at the lower edge of medium charge, while AF p. 9-22 calls it one third discharged. GEN needs no correction from 70 to 90 °F, while AF corrects from 80 °F. The lesson follows AF, and a battery technician should confirm that choice.
 - `E226`: The claim that extra resistance in the sense wire or the unit's ground raises the bus voltage is sound reasoning, but no library page states it. It stays in needs_review for a technician.
 - `E227`: The validator warning for the bare number 10 (the wire size) stays on purpose. AF chapter 9 has misprints in this section, so the drops were worked out from the PP p. 4-51 table.
@@ -1178,10 +1178,76 @@
 - `E196`: The nozzle's screen and shroud are described in PP 2-27 for another injection system; confirm for this engine from its parts catalog.
 - `E197`: I could not open eCFR (network blocked), so that idle adjustment is not in 14 CFR Part 43 Appendix A(c) stays in needs_review. The direction of the link's wheel in the picture is only illustrative; the real one comes from the unit's manual.
 - `E207`: Which drive (thread, solenoid or clutch) and which field (series or permanent magnet) this airplane's own starter has is not in the documents opened. The warnings about cranking while the propeller still turns, and about a new starter on a damaged ring, are shop knowledge with no FAA page; both are listed in needs_review.
-- `E208`: The older lesson E086 puts the relief valve before the filter; IM p. 7-21 puts it after. E086 should be corrected or explained (not my file). The places of the drilled passages in the picture are approximate, and the caption says so.
+- `E208`: The older lesson E086 puts the relief valve before the filter; IM p. 7-21 puts it after. E086 was corrected on 2026-12-27. The places of the drilled passages in the picture are approximate, and the caption says so.
 - `E209`: The gear type of this engine's pump, and the ball as the moving piece of its relief valve, are general descriptions (PP p. 6-6 and 6-8). The engine's parts catalogue was not opened.
 - `E210`: No FAA page opened describes part-flow (bypass) filtering; PP p. 6-7 defines only full flow. A public source is needed before release. The part card content/c172/parts/oil_filter.json says the Powerplant Handbook explains the partial filter; that is not so and should be corrected (not my file). Whether this filter has its own bypass valve, and where, is not proved by the documents opened.
 - `E211`: The inner shape of the valve and the symptom of the two cool hoses are reasoned from the oil's way, not printed; both are in needs_review. NAV3 p. 7-32 has a misprint that swaps the words pressure and temperature; the lesson does not repeat it.
+
+## 74 قطعة: الأسلاك والعجلات والمروحة (القائمة الثالثة، 2026-12-27)
+
+كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+**الأسلاك ومقود التحكم**
+
+- `control_wheel_hub`: They should clear with the build, check:3d and fill_part_geometry, which I was told not to run.
+- `column_universal_joint`: The arm of the frame that the joint should drive is not drawn, so the short shaft behind the joint ends free. The type of joint needs the maker's parts catalogue.
+- `aileron_cable`: It is mounted on control_cable while the catalogue says its parent is aileron, as is already the case for elevator_cable. The figure also shows a second small pulley at the middle of the cabin on the direct cable, and the model does not have it.
+- `aileron_balance_cable`: It is mounted on control_cable while the catalogue says its parent is aileron. The picture tool's 29 mm gap is from the direct cables; its forks sit on the bellcranks.
+- `rudder_bar`: To correct the side, the whole rudder cable must move left: its pulleys, control_cable and rudder_cable in empennage.js, clear of the elevator and trim cables. That is outside my files and needs a decision.
+- `trim_wheel_sprocket`: The sprocket and chain need the maker's parts catalogue.
+- `trim_pointer`: The 22 mm from the trim wheel is correct, because the pointer sits in the pedestal's slot. The link behind the slot is a drawing choice.
+- `flap_follow_up_cable`: The manuals do not name this line. Reading it as the follow-up cable, and the other as the motor's wires, needs the maker's parts catalogue or maintenance manual.
+- `cable_terminal`: The fork type on this airplane needs the maker's parts catalogue; the card says so.
+- `cable_fairlead`: Its exact place on this airplane is not proved; the card says so.
+- `turnbuckle_barrel`: Which cables have a turnbuckle, and of what type, needs the maker's parts catalogue.
+- `turnbuckle_clip`: Whether this airplane has clips or safety wire is not proved; the card says so.
+- `pulley_bracket`: The bracket's form and exact place need the maker's parts catalogue; the card says so.
+- `clevis_pin`: Pin or bolt at this aileron joint needs the maker's parts catalogue.
+
+**العجلات والمكابح**
+
+- `gear_leg_bolt`: How the leg is really held on the 172S (one bolt, its direction) needs the parts catalog; it is in needs_review.
+- `axle_nut`: The nut's form and its lock on the 172S need the parts catalog (needs_review).
+- `hub_cap`: Whether the cap is fitted together with the wheel fairing on the same airplane.
+- `tire_cord_plies`: Bias-ply tire on the 172S is not stated by the manual (needs_review).
+- `valve_cap`: How the main tire valve is reached with the fairings on.
+- `brake_hose`: A flexible hose on the 172S itself needs the parts catalog (needs_review).
+- `brake_back_plate`: The pressure plate on the other face of the disc (gear.js, part of brake_caliper, not mine to change) still starts 7 degrees after its lining.
+- `master_cylinder_spring`: The card of master_cylinder_piston (not mine) still speaks of the spring as part of its drawing in needs_review; the spring is now its own part.
+- `brake_fluid_filler`: Whether the reservoir is inside each cylinder on the 172S (needs_review).
+- `fairing_bracket`: The real form of the plate needs the parts catalog.
+- `nose_strut_upper_mount`: Two mounts and their form are a teaching picture; public sources only say the upper cylinder has fittings to the airframe (needs_review).
+- `nose_strut_lower_mount`: Same as the upper mount: the real attachment needs the parts catalog.
+- `steering_collar`: Whether the upper torque link hangs on the collar or on the cylinder is still open in TODO-VERIFY.
+- `steering_rod`: A separate rod besides the steering bungee on the 172S needs the parts catalog (needs_review).
+- `torque_link_bushing`: Bushing metal and count on the 172S need the parts catalog (needs_review).
+- `shimmy_damper_rod`: The card of shimmy_piston (not mine) still describes the shaft as part of that piece in its function and text; the shaft is now shimmy_damper_rod. Damper type on the 172S stays open in TODO-VERIFY.
+
+**المروحة وجسم المحرك**
+
+- `propeller_bolt`: The number of bolts is a choice of the picture. The manufacturer's parts catalogue could not be opened here.
+- `propeller_spacer`: Drawn about 32 mm thick because the gap in the base model fixes it, while the equipment list names a 3.5 inch spacer. To correct it the base model's propeller would have to move forward.
+- `spinner_screw`: The number of screws and the cross slot are choices of the picture; no public source found.
+- `engine_lifting_eye`: The exact place and shape of the two eyes need the manufacturer's parts catalogue; the search summary was read, the catalogue itself was not opened. The base model's crankcase ridge itself stands slightly above the cowling at the front (engine.js, not mine to change).
+- `engine_data_plate`: No public page opened gives the plate's place on this engine. Decide the place, and whether the parent is the sump (as drawn) or the crankcase (as in the catalogue).
+- `engine_mount_bolt`: Whether the bolt goes into a threaded lug or has a nut needs the maintenance manual.
+- `cylinder_fins`: The number of fins is a choice of the picture.
+- `intake_port`: The front-to-back order of the two ports and the two-stud flange are choices of the picture; to be confirmed in the parts catalogue.
+- `exhaust_port`: The front-to-back order of the two ports and the two-stud flange are choices of the picture; to be confirmed in the parts catalogue.
+- `piston_ring_groove`: The number of grooves in this exact engine needs the parts catalogue.
+- `rocker_cover_screw`: The count comes from a search summary; the catalogue itself was not opened. The spread around the edge and the slot shape are choices of the picture.
+- `oil_return_tube`: The tube's exact route needs the parts catalogue.
+- `oil_return_hose`: The hose and clamp count is known only from a search summary; the catalogue itself was not opened.
+- `oil_sump`: The picture tool reports it drawn on oil_sump_screen while the catalogue names the crankcase as parent; the wiring of the base part needs a decision.
+- `oil_sump_gasket`: Drawn on oil_sump while the catalogue names the crankcase as parent. Its existence is known only from a search summary; the catalogue itself was not opened.
+- `oil_filter_adapter`: The real place of the oil temperature sensor is already an open question in TODO-VERIFY (oil_temperature_probe).
+- `breather_hose`: The point where the hose leaves the engine is a choice of the picture; no public source found.
+
+**قطع قديمة انرسمت من جديد أو انراجعت**
+
+- `column_sprocket`: Needs the maker's parts catalogue or maintenance manual to show whether the 172S column has a sprocket or a drum.
+- `pedal_return_spring`: Needs the maker's parts catalogue or maintenance manual.
+- `flap_limit_switch`: Needs the maker's parts catalogue or maintenance manual.
 
 ## دروس التوسعة E198–E206 وE213 وE214 وE225 وE249: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
 

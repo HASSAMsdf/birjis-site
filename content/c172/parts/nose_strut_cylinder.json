@@ -1,0 +1,109 @@
+{
+ "id": "nose_strut_cylinder",
+ "no": 525,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "الأسطوانة الخارجية لساق العجلة الأمامية",
+ "name_en": "Nose strut outer cylinder",
+ "function_ar": "الأنبوب الخارجي الثابت في دعامة الأنف: يحبس الهواء والزيت، وينزلق المكبس في داخله.",
+ "function_en": "The fixed outer tube of the nose strut: it holds the air and the oil, and the piston slides inside it.",
+ "description_ar": "الأسطوانة الخارجية لساق العجلة الأمامية (Nose strut outer cylinder, ATA 32) هي النصف العلوي الثابت من دعامة الأنف. يشرح كتاب هيكل الطائرة في فصله الثالث عشر أن الدعامة الهوائية الزيتية أسطوانتان متداخلتان: العليا مربوطة بهيكل الطائرة ولا تنزلق، والسفلى هي المكبس الذي يحمل العجلة. وفي أعلى الأسطوانة العليا عادة صمام يُملأ منه السائل والهواء، وعند فمها السفلي موانع تسرب تمسك الضغط، وقبلها ماسحة تنظف المكبس حين يدخل. والسائل في هذه الطائرة {{fact:fluid.hydraulic}}، وضغط الهواء {{fact:strut.nose_pressure}} والدعامة بلا حمل. الأسطوانة نفسها قليلاً ما تتلف؛ الخطر عند فمها، حيث يحمل المكبس الأوساخ إلى الموانع. مثال من الساحة: حلقة زيت تتجمع عند فم الأسطوانة وتسيل على المكبس اللامع، فيُنظف المكبس ويُراقب، ثم تُبدَّل الموانع إن عاد الزيت.",
+ "description_en": "The nose strut outer cylinder (ATA 32) is the fixed upper half of the nose strut. The airframe handbook explains in its thirteenth chapter that an air and oil strut is two cylinders, one inside the other: the upper one is attached to the airframe and does not slide, and the lower one is the piston that carries the wheel. At the top of the upper cylinder there is usually a valve for filling it with fluid and air, and at its lower mouth are seals that hold the pressure, with a wiper before them that cleans the piston as it goes in. The fluid on this airplane is {{fact:fluid.hydraulic}}, and the air pressure is {{fact:strut.nose_pressure}} with no load on the strut. The cylinder itself seldom fails; the danger is at its mouth, where the piston carries dirt to the seals. A ramp example: a ring of oil gathers at the mouth of the cylinder and runs down the bright piston, so the piston is cleaned and watched, and the seals are replaced if the oil comes back.",
+ "location_ar": "تحت مقدمة الطائرة خلف المحرك وأمام الجدار الناري؛ يظهر طرفها السفلي فوق المكبس اللامع.",
+ "location_en": "Under the nose of the airplane, behind the engine and ahead of the firewall; its lower end shows above the bright piston.",
+ "mesh_nodes": [
+  "nose_strut_cylinder"
+ ],
+ "camera": {
+  "pos": [
+   1.83,
+   0.4,
+   0.43
+  ],
+  "target": [
+   1.5,
+   0.55,
+   0
+  ]
+ },
+ "explode": [
+  0.16,
+  0.03,
+  0
+ ],
+ "inspection_ar": [
+  "نظف فم الأسطوانة وابحث عن زيت جديد حول الموانع.",
+  "افحص سطحها الخارجي عند أماكن التثبيت والطوق بحثاً عن الشقوق والاحتكاك والتآكل.",
+  "قبل فتح أي وصلة أخرج ضغط الهواء كله بالطريقة المكتوبة في دليل الصيانة؛ دعامة مضغوطة قد تقذف مكبسها."
+ ],
+ "inspection_en": [
+  "Clean the mouth of the cylinder and look for fresh oil around the seals.",
+  "Inspect its outer surface at the mounts and the collar for cracks, rubbing and corrosion.",
+  "Before opening any fitting, release all the air pressure by the method in the maintenance manual; a pressurized strut can throw out its piston."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى طول المكبس الظاهر تحت الأسطوانة: قصر واضح يعني دعامة تحتاج إلى هواء أو سائل.",
+  "امسح المكبس اللامع بقطعة نظيفة في الفحص الخارجي، فالغبار عليه يجرح الموانع."
+ ],
+ "pilot_notes_en": [
+  "Look at the length of piston showing below the cylinder: if it is clearly short, the strut needs air or fluid.",
+  "Wipe the bright piston with a clean cloth on the preflight inspection, because dust on it cuts the seals."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_strut_piston",
+  "strut_seal",
+  "nose_strut_valve",
+  "nose_strut_upper_mount",
+  "steering_collar"
+ ],
+ "lessons": [
+  "E056",
+  "E014",
+  "E026",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [
+  "fluid.hydraulic",
+  "strut.nose_pressure"
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-8 – 13-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-10, 4-25"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كيف تُثبت أسطوانة دعامة الأنف في مقدمة 172S.",
+   "reason": "دليل المعلومات يذكر دعامة أمامية بالهواء والزيت ولا يصف تثبيتها؛ الفصل الثالث عشر يقول فقط إن للأسطوانة العليا وصلات تربطها بهيكل الطائرة. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل فم الأسطوانة وسماكتها ومجرى حلقة القفل كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام؛ داخل دعامة الأنف بند مفتوح في TODO-VERIFY."
+  }
+ ]
+}

@@ -90,6 +90,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const p = GL.getAnim('c7_propeller'); GL.setAnim('c7_propeller', 0, false); await w(1500);
         const f0 = GL.info().frame; await w(1500); const f1 = GL.info().frame; GL.kick(); await w(500); const f2 = GL.info().frame; GL.setAnim('c7_propeller', p.v, p.play); return { amb: +amb.toFixed(1), f: [f0, f1, f2], p }; });
       ok(idle.p.v > 0 && idle.amb > 0 && idle.amb <= 11.5, 'R031: the idle propeller is drawn at the low ambient rate (about 10 frames a second at most): ' + idle.amb);
+      // what is bolted to the propeller (the painted blade tips, the spinner) turns with it, about the same axis, on the aircraft and in the lessons' scenes
+      const turn = await pg.evaluate(() => { const B = GL.dbg(), of = (id) => (B.byId[id] || []).filter((m) => !m.userData.child), hub = of('c7_propeller')[0], v = new THREE.Vector3(), box = new THREE.Box3();
+        const bad = Object.keys(B.byId).filter((id) => of(id).some((m) => m.userData.turn && (m.userData.turn !== 'c7_propeller' || Math.abs(m.rotation.z - hub.rotation.z) > 1e-6 || m.userData.P.some((x, i) => Math.abs(x - hub.userData.P[i]) > 1e-6))));
+        const own = Object.keys(B.byId).filter((id) => of(id).some((m) => m.userData.turn)); hub.updateMatrixWorld(true); const reach = (m) => { m.updateMatrixWorld(true); const p = m.geometry.attributes.position, c = hub.getWorldPosition(new THREE.Vector3()); let best = null; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).sub(c); const r = Math.hypot(v.x, v.y); if (!best || r > best[0]) best = [r, Math.atan2(v.y, v.x)]; } return best; };
+        const a = reach(of('c7_propeller').slice().sort((x, y) => reach(y)[0] - reach(x)[0])[0]), t = reach(of('c7_propeller_tip')[0]); let d = Math.abs(a[1] - t[1]) % Math.PI; d = Math.min(d, Math.PI - d); return { bad, own, z: hub.rotation.z, gap: d, r: [a[0], t[0]] }; });
+      ok(!turn.bad.length && turn.own.includes('c7_propeller_tip') && turn.own.includes('c7_spinner') && Math.abs(turn.z) > 0.01 && turn.gap < 0.12 && turn.r[1] >= turn.r[0] - 0.02, 'the blade tips and the spinner turn with the propeller ' + JSON.stringify(turn));
       ok(idle.f[0] === idle.f[1] && idle.f[2] > idle.f[1], 'R031: with nothing moving no frame is drawn, and a change draws again ' + JSON.stringify(idle.f));
       const man = await pg.evaluate(async () => { const r = {}, sel = document.getElementById('bQual'), w = (ms) => new Promise((ok) => setTimeout(ok, ms)), cv = document.querySelector('#gl canvas');
         for (const v of ['low', 'medium', 'high', 'auto']) { sel.value = v; sel.dispatchEvent(new Event('change')); await w(600); let st = null; try { st = localStorage.getItem('atlas-q3d'); } catch (e) {}
@@ -118,7 +124,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       await pg.evaluate('GL.reset()'); await pg.waitForTimeout(600); }
     // a click on the model picks a Cessna part
     await pg.evaluate('GL.reset()'); await pg.waitForTimeout(900);
-    ok(await hangarBlocks(pg) === 0, 'default hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
+    ok(await pg.evaluate('GL.getEnv()+document.getElementById("bEnv").value') === 'lightlight' && !(await pg.evaluate('!!GL.ap()')), 'the parts page opens on the pale backdrop, and the hangar is not built before it is chosen');
+    await pg.evaluate('GL.setEnv("hangar")'); await pg.waitForTimeout(600);
+    ok(await hangarBlocks(pg) === 0, 'hangar view: no hangar mesh (crane, lights) between the camera and the Cessna');
     const pt = await pg.evaluate(() => { const p = GL.project('c7_fuselage'), r = document.getElementById('gl').getBoundingClientRect(); return p && p.ok ? { x: r.left + p.x, y: r.top + p.y } : null; });
     ok(!!pt, 'the fuselage is on screen');
     if (pt) { await pg.mouse.click(pt.x, pt.y); await pg.waitForTimeout(700); const sel = await pg.evaluate('S.sel'); ok(typeof sel === 'string' && sel.startsWith('c7_'), 'a click on the model picks a Cessna part: ' + sel); }
@@ -289,7 +297,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(await pg.evaluate('!S.flow&&GLOK&&!GL.dbg().root.parent.getObjectByName("c7xFlow").visible'), 'E4: a second press turns the Cessna\'s airflow off'); }
     for (const id of ['bReset', 'bExplode', 'bExplode', 'bXray', 'bXray', 'bPlayAll', 'bPlayAll', 'bFull', 'bFull']) { await pg.evaluate(`document.getElementById(${JSON.stringify(id)}).click()`); await pg.waitForTimeout(350);
       ok(await pg.evaluate('GLOK'), `dock ${id} on the Cessna: 3D still on`); }
-    for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar']], ['bLivery', ['gold', 'classic']]]) {
+    for (const [sel, vals] of [['bView', ['front', 'side', 'top', 'engine', 'three']], ['bEnv', ['sky', 'studio', 'hangar', 'light']], ['bLivery', ['gold', 'classic']]]) {
       for (const v of vals) { await pg.evaluate(`(()=>{ const e=document.getElementById(${JSON.stringify(sel)}); e.value=${JSON.stringify(v)}; e.dispatchEvent(new Event("change",{bubbles:true})); })()`); await pg.waitForTimeout(350);
         ok(await pg.evaluate('GLOK'), `dock ${sel}=${v} on the Cessna: 3D still on`); } }
     // E1 (186p): the engine lab, a button in «المزيد» on the Cessna only. Clicked: the engine alone and enlarged, the crankshaft turned

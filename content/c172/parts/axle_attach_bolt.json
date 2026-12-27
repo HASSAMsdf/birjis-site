@@ -1,0 +1,111 @@
+{
+ "id": "axle_attach_bolt",
+ "no": 509,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "برغي ربط المحور الرئيسي",
+ "name_en": "Main axle attach bolt",
+ "function_ar": "البراغي التي تثبت قدم المحور على أسفل ساق العجلة الرئيسية، فتنقل وزن الطائرة وقوة الفرملة بينهما.",
+ "function_en": "The bolts that fix the foot of the axle to the bottom of the main gear leg, passing the airplane's weight and the braking force between them.",
+ "description_ar": "برغي ربط المحور الرئيسي (Main axle attach bolt, ATA 32) واحد من مجموعة براغٍ تجمع المحور بالساق. يشرح كتاب هيكل الطائرة في فصله الثالث عشر أن المحور في جهاز الهبوط ذي الفولاذ النابضي قطعة منفصلة تُربط ببراغٍ على شفة في أسفل الساق، وأن رقائق مستدقة (Shims) توضع بينهما لضبط اتجاه العجلة وميلها. ويذكر الكتاب أن صفيحة عزم المكبح (Torque plate) مربوطة أيضاً على شفة المحور. لذلك يمر في هذه البراغي حملان: وزن الطائرة الذي يحاول أن يثني المحور عن الساق، وقوة الفرملة التي تحاول أن تدير الصفيحة حول المحور. ومعنى هذا أن فك المحور ليس عملاً بسيطاً: يجب أن تعود كل رقيقة إلى مكانها واتجاهها نفسه، وإلا تغيرت محاذاة العجلة. مثال من الورشة: إطار جديد بدأ يتآكل من حافة واحدة بعد عمل على المحور، فتبيّن أن رقيقة رُكّبت مقلوبة.",
+ "description_en": "The main axle attach bolt (ATA 32) is one of a group of bolts that join the axle to the leg. The airframe handbook explains in its thirteenth chapter that on spring-steel landing gear the axle is a separate part bolted to a flange at the bottom of the leg, and that tapered shims are placed between them to adjust the direction and the tilt of the wheel. The handbook also says that the torque plate of the brake is bolted to the axle flange. So two loads pass through these bolts: the weight of the airplane, which tries to bend the axle away from the leg, and the braking force, which tries to turn the plate around the axle. This means that removing the axle is not a simple job: every shim must go back to its own place and in the same direction, or the alignment of the wheel changes. A shop example: a new tire began to wear on one edge after work on the axle, and it turned out that a shim had been fitted the wrong way round.",
+ "location_ar": "عند أسفل كل ساق رئيسية، خلف العجلة من جهة الجسم، حول قدم المحور؛ تغطيها أغطية العجلة والمكبح.",
+ "location_en": "At the bottom of each main gear leg, behind the wheel on the side of the fuselage, around the foot of the axle; the wheel and brake fairings cover them.",
+ "mesh_nodes": [
+  "axle_attach_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0.14,
+   0.33,
+   0.82
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.18
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.14
+ ],
+ "inspection_ar": [
+  "افحص رؤوس البراغي وصواميلها: لا دوران ولا خط صدأ ولا طلاء مكسور عند الحافة.",
+  "ابحث حول قدم المحور عن شقوق تبدأ من الثقوب، خصوصاً بعد هبوط قاسٍ.",
+  "قبل الفك علّم مكان كل رقيقة واتجاهها، وأعدها كما كانت، ثم تحقق من المحاذاة.",
+  "شدّ البراغي بالترتيب والقيمة المكتوبين في دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Inspect the bolt heads and their nuts: no turning, no rust streak, and no broken paint at the edge.",
+  "Look around the foot of the axle for cracks that start at the holes, especially after a hard landing.",
+  "Before removal, mark the place and direction of each shim, put them back as they were, then check the alignment.",
+  "Tighten the bolts in the order and to the value written in the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى العجلتين من الأمام: عجلة تميل على غير عادتها قد تعني محوراً تحرك أو ساقاً انحنت.",
+  "تآكل الإطار من حافة واحدة أول علامة تراها، فأبلغ عنها قبل أن يظهر النسيج."
+ ],
+ "pilot_notes_en": [
+  "Look at both wheels from the front: a wheel that tilts in an unusual way may mean an axle that moved or a leg that bent.",
+  "Tire wear on one edge is the first sign you can see, so report it before the fabric shows."
+ ],
+ "related": [
+  "main_axle",
+  "main_gear_strut",
+  "brake_torque_plate",
+  "axle_nut",
+  "fairing_bracket"
+ ],
+ "lessons": [
+  "E055",
+  "E058",
+  "E060",
+  "E028",
+  "E014"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-16"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-10, 9-21"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في 172S يُثبت المحور على الساق ببراغٍ تمر أيضاً في صفيحة عزم المكبح.",
+   "reason": "دليل المعلومات لا يذكر هذه القطعة بالاسم، والوصف عام من كتاب هيكل الطائرة؛ يُطابق مع كتالوج قطع هذا الطراز ودليل صيانته."
+  },
+  {
+   "claim_ar": "عدد البراغي وترتيبها واتجاه رؤوسها كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "مثال الرقيقة المقلوبة.",
+   "reason": "مثال تعليمي مستنتج من عمل الرقائق في الفصل الثالث عشر."
+  }
+ ]
+}

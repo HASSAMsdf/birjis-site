@@ -1,0 +1,100 @@
+{
+ "id": "oil_return_tube",
+ "no": 550,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "أنبوب رجوع الزيت من الأسطوانة",
+ "name_en": "Cylinder oil return tube",
+ "function_ar": "أنبوب رفيع يعيد الزيت من علبة الروافع على رأس الأسطوانة إلى داخل المحرك بالجاذبية.",
+ "function_en": "A thin tube that takes oil from the rocker box on the cylinder head back into the engine by gravity.",
+ "description_ar": "أنبوب رجوع الزيت (Cylinder oil return tube, ATA 72) يحل مشكلة خاصة بالمحرك المستلقي على جانبيه. الزيت يصل إلى علبة الروافع في الطرف البعيد من الأسطوانة ليبرد الصمامات ويزيّت الروافع، ثم يجب أن يعود، وإلا امتلأت العلبة وتسلل الزيت إلى غرفة الاحتراق من جانب ساق الصمام. وليس هنا مضخة تسحبه: ثقله وحده يعيده. لذلك يخرج الأنبوب من قاع علبة الروافع وينزل مائلاً تحت الأسطوانة حتى يصل إلى علبة المرفق، ومنها إلى حوض الزيت. وما دام الميل هو الدافع الوحيد، فأي انبعاج أو انحناء يقلب ميله يوقف الرجوع. وهو يمر في مكان مزدحم، قريباً من أنابيب السحب والعادم، فاحتكاكه بجار له خطر آخر. مثال من الورشة: أسطوانة واحدة تدخن بعد الوقوف الطويل، وغطاء روافعها مليء بالزيت، فوجد الفني أنبوب رجوعها منبعجاً من أثر أداة.",
+ "description_en": "The cylinder oil return tube (ATA 72) solves a problem of an engine that lies on its sides. Oil reaches the rocker box at the far end of the cylinder to cool the valves and lubricate the rocker arms, and then it must come back; otherwise the box fills and oil creeps into the combustion chamber past the valve stem. No pump draws it here: its own weight brings it back. So the tube leaves the floor of the rocker box and runs down at a slope under the cylinder until it reaches the crankcase, and from there the oil goes to the sump. Since the slope is the only thing that moves the oil, any dent, or a bend that reverses the slope, stops the return. The tube runs in a crowded place, close to the intake and exhaust pipes, so rubbing against a neighbor is another hazard. A shop example: one cylinder smoked after standing for long and its rocker cover was full of oil; the mechanic found its return tube dented by a tool.",
+ "location_ar": "تحت كل أسطوانة، من قاع علبة الروافع على الرأس إلى جانب علبة المرفق فوق حوض الزيت.",
+ "location_en": "Under every cylinder, from the floor of the rocker box on the head to the side of the crankcase above the oil sump.",
+ "mesh_nodes": [
+  "oil_return_tube"
+ ],
+ "camera": {
+  "pos": [
+   1.36,
+   0.98,
+   0.89
+  ],
+  "target": [
+   1.73,
+   1.31,
+   0.28
+  ]
+ },
+ "explode": [
+  0,
+  -0.17,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن زيت رطب عند طرفيه، فالوصلتان أول ما يسرّب.",
+  "افحص طوله بحثاً عن انبعاج أو احتكاك بأنبوب مجاور.",
+  "تأكد أن ميله مستمر إلى الأسفل بلا موضع يتجمع فيه الزيت.",
+  "عند فك الأسطوانة انفخه ونظّفه وسُد طرفيه حتى التركيب."
+ ],
+ "inspection_en": [
+  "Look for wet oil at its two ends; the two joints are the first to leak.",
+  "Inspect along its length for dents or rubbing on a neighboring pipe.",
+  "Make sure it slopes down all the way, with no place where oil collects.",
+  "When the cylinder is off, blow it out, clean it and plug both ends until installation."
+ ],
+ "pilot_notes_ar": [
+  "زيت يقطر من منتصف المحرك من الأسفل قد يأتي من أحد هذه الأنابيب: صف مكان القطرة عند الإبلاغ.",
+  "دخان أزرق عند التشغيل من أسطوانة واحدة يُكتب في السجل، ولو اختفى بعد قليل."
+ ],
+ "pilot_notes_en": [
+  "Oil dripping from under the middle of the engine may come from one of these tubes: describe where the drop is when you report it.",
+  "Write blue smoke at start from one cylinder in the log, even if it goes away soon."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "oil_return_hose",
+  "rocker_box_cover",
+  "pushrod_tube",
+  "oil_sump",
+  "crankcase"
+ ],
+ "lessons": [
+  "E086",
+  "E066",
+  "E032",
+  "E164",
+  "E087"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21 (oil returns to the sump by gravity)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-34"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, Wet-Sump Lubrication System Operation, p. 6-13"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لكل أسطوانة في هذا المحرك أنبوب رجوع زيت مستقل ينزل من علبة الروافع.",
+   "reason": "الأدلة المفتوحة تقول فقط إن الزيت يعود بالجاذبية، ولا تسمي الأنبوب. ملخص بحث على الويب عن كتالوج قطع هذا المحرك يذكر أنبوب تصريف زيت لكل أسطوانة من الأربع. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "مسار الأنبوب ومكان دخوله إلى علبة المرفق كما في الرسم.",
+   "reason": "اختيار للرسم. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "الزيت يصل إلى علبة الروافع ليبرد الصمامات.",
+   "reason": "وصف عام لمحركات الصمامات العلوية؛ يُراجع مع دليل العمرة."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "breather_hose",
+ "no": 559,
+ "section": 1,
+ "group": "KK",
+ "ata": "79",
+ "name_ar": "خرطوم تنفيس علبة المرفق",
+ "name_en": "Crankcase breather hose",
+ "function_ar": "وصلة مرنة تأخذ أبخرة علبة المرفق من أعلى المحرك إلى أنبوب التنفيس.",
+ "function_en": "A flexible joint that takes the vapors of the crankcase from the top of the engine to the breather tube.",
+ "description_ar": "خرطوم تنفيس علبة المرفق (Crankcase breather hose, ATA 79) يصل بين طرفين لا يتحركان معاً: المحرك يهتز على عوازله، وأنبوب التنفيس مثبت في هيكل الطائرة. فلو كان الطريق كله معدناً لانكسر عند أول ضعف. يبدأ الخرطوم من وصلة عالية في مؤخرة المحرك، لأن البخار يُؤخذ من مكان بعيد عن الزيت المتناثر، ثم ينزل بلا جيب يتجمع فيه الماء. وما يمر داخله غاز حار ورطوبة ورذاذ زيت، فتبطن طبقة داكنة جداره مع الوقت. والخطر الحقيقي أن ينثني أو يهبط من الداخل، فيبدو سليماً وهو مغلق، فيرتفع الضغط في العلبة ويبحث الزيت عن مخرج عند أضعف مانع تسرب. مثال من الورشة: مانع تسرب أمامي بُدّل مرتين وظل يسرّب، ثم وُجد الخرطوم منثنياً خلف حزمة أسلاك، فلم يكن العيب في المانع.",
+ "description_en": "The crankcase breather hose (ATA 79) joins two ends that do not move together: the engine shakes on its isolators, and the breather tube is fixed to the airplane’s structure. If the whole path were metal, it would break at the first weak point. The hose starts from a fitting high on the rear of the engine, because the vapor is taken from a place away from the splashing oil, then it runs down with no pocket where water could collect. What passes inside is hot gas, moisture and a mist of oil, so a dark layer lines its wall with time. The real hazard is that it kinks or collapses inside, so that it looks sound while it is closed; the pressure in the case then rises and the oil looks for a way out at the weakest seal. A shop example: a front oil seal was changed twice and still leaked; then the hose was found kinked behind a bundle of wires, so the fault was not in the seal.",
+ "location_ar": "في مؤخرة المحرك من جهة اليسار، من أعلى علبة الملحقات نزولاً أمام الجدار الناري إلى أنبوب التنفيس المعدني.",
+ "location_en": "At the rear of the engine on the left, from the top of the accessory housing down in front of the firewall to the metal breather tube.",
+ "mesh_nodes": [
+  "breather_hose"
+ ],
+ "camera": {
+  "pos": [
+   0.65,
+   1.45,
+   -1.2
+  ],
+  "target": [
+   1.42,
+   1.17,
+   -0.1
+  ]
+ },
+ "explode": [
+  -0.12,
+  0,
+  -0.22
+ ],
+ "inspection_ar": [
+  "مرّر يدك على طوله كله وابحث عن ثنية أو موضع لين أو قاسٍ.",
+  "عند فكه انظر من طرف إلى طرف، فالانهيار الداخلي لا يُرى من الخارج.",
+  "افحص المشبكين ومواضع الاحتكاك بأنابيب الحامل والأسلاك.",
+  "أزل الرواسب الداكنة من داخله ومن أنبوب التنفيس معاً."
+ ],
+ "inspection_en": [
+  "Run your hand along its whole length and look for a kink or a soft or hard spot.",
+  "When it is off, look through it from end to end; an inner collapse cannot be seen from outside.",
+  "Inspect both clamps and the places where it may rub on the mount tubes and wires.",
+  "Remove the dark deposits from inside it and from the breather tube together."
+ ],
+ "pilot_notes_ar": [
+  "زيت كثير فجأة على أسفل البدن قد يخرج من هذا الطريق: قارن مستوى الزيت قبل الرحلة وبعدها.",
+  "في البرد الشديد اسأل: هل رُكّبت تجهيزات الشتاء وعازل أنبوب التنفيس؟"
+ ],
+ "pilot_notes_en": [
+  "A sudden lot of oil on the belly may come out by this path: compare the oil level before and after the flight.",
+  "In severe cold ask whether the winter kit and the insulation of the breather line are fitted."
+ ],
+ "related": [
+  "breather_tube",
+  "crankcase",
+  "accessory_housing",
+  "crankshaft_oil_seal",
+  "oil_filler_dipstick"
+ ],
+ "lessons": [
+  "E086",
+  "E032",
+  "E067",
+  "E087",
+  "E065"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-4 (crankcase vented to the atmosphere); Chapter 8, p. 8-8 (hoses clamped on tubes)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List, Figure 6-9, p. 6-23 (winterization kit, breather tube insulation); Section 9, Supplement 8, p. S8-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Equipment List, Figure 6-9 (Sheet 5), p. 6-22"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بين المحرك وأنبوب التنفيس المعدني خرطوم مرن بمشبكين.",
+   "reason": "دليل المعلومات يذكر خط تنفيس علبة المرفق وعازله، ولا يفصل الخرطوم عن الأنبوب. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "الخرطوم يبدأ من أعلى علبة الملحقات من جهة اليسار.",
+   "reason": "مكان الوصلة اختيار للرسم؛ نتيجة بحث على الويب تذكر وصلتها مع علبة الملحقات، لكن الصفحة لم تُفتح."
+  },
+  {
+   "claim_ar": "مثال مانع التسرب الذي بُدّل مرتين.",
+   "reason": "مثال تعليمي وليس حادثة موثقة."
+  }
+ ]
+}

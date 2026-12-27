@@ -1,0 +1,120 @@
+{
+ "id": "aileron_cable",
+ "no": 487,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "كابل الجنيح",
+ "name_en": "Aileron cable",
+ "function_ar": "كابل يسحب الذراع الزاوي في الجناح حين تدير العجلة، فيتحرك الجنيح.",
+ "function_en": "A cable that pulls the bellcrank in the wing when you turn the wheel, and so moves the aileron.",
+ "description_ar": "كابل الجنيح (Aileron cable, ATA 27) حبل من أسلاك فولاذ يحمل دوران العجلة إلى الجناح. جناح هذه الطائرة فوق المقصورة، فيسلك الكابل طريقاً طويلاً يبيّنه رسم الدليل. ينزل خلف لوحة العدادات إلى الأرضية، ويمضي تحتها إلى الخلف، ثم يصعد مع قائم الباب الخلفي إلى السقف. ومن هناك يعبر إلى الجناح المقابل حتى الذراع الزاوي. وعند كل انعطاف بكرة. الكابل يسحب ولا يدفع، لذلك لكل جناح كابل، وكابل الربط بين الجنيحين يكمل الحلقة. يعرض المجسّم الكابلين من تحت الأرضية إلى الذراعين، وقد رُسما أغلظ من الحقيقة ليظهرا. مثال من الورشة: قبل إغلاق بطانة السقف رأى الفني خطاً أسود على القماش. تتبعه فوجد الكابل يلمس سلكاً كهربائياً أُضيف حديثاً. كان العازل قد بدأ يُحزّ مع كل دورة للعجلة.",
+ "description_en": "The aileron cable (ATA 27) is a rope of steel wires that carries the turn of the wheel to the wing. The wing of this airplane is above the cabin, so the cable takes a long way, which the drawing in the manual shows. It goes down behind the instrument panel to the floor, runs aft under it, and then climbs with the rear door post to the roof. From there it crosses to the opposite wing and on to the bellcrank. At every turn there is a pulley. A cable pulls and does not push, so each wing has a cable, and the balance cable between the ailerons completes the loop. The model shows the two cables from under the floor to the two bellcranks, drawn thicker than the real ones so that they can be seen. A shop example: before the headliner was closed the technician saw a black line on the fabric. He followed it and found the cable touching an electric wire that had been added recently. Its insulation had begun to be cut with every turn of the wheel.",
+ "location_ar": "من تحت أرضية المقصورة، صعوداً مع قائمي البابين الخلفيين، ثم فوق السقف إلى الذراع الزاوي داخل كل جناح.",
+ "location_en": "From under the cabin floor, up along the two rear door posts, then above the ceiling to the bellcrank inside each wing.",
+ "mesh_nodes": [
+  "aileron_cable"
+ ],
+ "camera": {
+  "pos": [
+   0.35,
+   2.11,
+   0.88
+  ],
+  "target": [
+   -0.4,
+   1.86,
+   0.33
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "ركّز على ما يمر على البكرات وعلى آخر الكابل قرب نهايته المكبوسة، فهناك يتعب قبل غيره.",
+  "مرّر قماشة عليه، ثم انظر إليه أيضاً، فالسلك المكسور لا يبرز دائماً.",
+  "تابع طريقه كله والعجلة تتحرك: لا يلمس سلكاً كهربائياً ولا أنبوباً ولا حافة معدن.",
+  "إذا ثقلت الحركة بعد تركيب جديد فابحث عن كابلين متوازيين التف أحدهما على الآخر.",
+  "بعد أي عمل يراجع شخص ثانٍ الاتجاه: العجلة إلى اليمين ترفع الجنيح الأيمن وتخفض الأيسر.",
+  "يُضبط الشد بمقياس الشد وحسب دليل الصيانة، ثم تُؤمَّن وصلات الشد."
+ ],
+ "inspection_en": [
+  "Concentrate on what passes over the pulleys and on the end of the cable near its swaged terminal, because there it tires first.",
+  "Run a cloth over it and then look at it as well, because a broken wire does not always stick out.",
+  "Follow its whole way while the wheel moves: it touches no electric wire, no line and no metal edge.",
+  "If the movement is stiff after a new installation, look for two parallel cables with one twisted around the other.",
+  "After any work a second person checks the direction: the wheel to the right raises the right aileron and lowers the left one.",
+  "The tension is set with a tensiometer and by the maintenance manual, and then the turnbuckles are locked."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع أدر العجلة وانظر إلى الجنيحين: حركة كاملة وحرة، والمرفوع هو الذي في جهة الدوران.",
+  "العجلة الخشنة أو الرخوة تُبلَّغ قبل الطيران.",
+  "جنيح يتأخر أو لا يعود إلى الوسط يكفي لتأجيل الرحلة حتى يفحصه الفني."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff turn the wheel and look at the ailerons: full, free movement, and the raised one is on the side you turn to.",
+  "A rough or slack wheel is reported before flight.",
+  "An aileron that lags or does not return to the middle is enough to put off the flight until the technician has inspected it."
+ ],
+ "related": [
+  "aileron",
+  "control_cable",
+  "aileron_balance_cable",
+  "bellcrank",
+  "pulley",
+  "turnbuckle_barrel",
+  "cable_terminal"
+ ],
+ "lessons": [
+  "E048",
+  "E047",
+  "E052",
+  "E053",
+  "E179",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149, pp. 7-35 to 7-38"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-39 to 2-44"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-1 to 6-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أماكن البكرات وعددها، وعبور كل كابل إلى الجناح المقابل، وحيث يخترق الأضلاع.",
+   "reason": "الطريق العام من رسم الدليلين (الشكل 7-1)، وهو رسم منظوري بلا مقاسات ولا أسماء على هذا الجزء. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "انحراف الكابل الأيمن إلى الأمام قرب محرك الطيار الآلي داخل الجناح.",
+   "reason": "اختيار في الرسم حتى لا يمر الكابل داخل المحرك المرسوم في مكانه من قائمة المعدات. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الخط الأسود على بطانة السقف.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

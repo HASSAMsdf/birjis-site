@@ -1,0 +1,95 @@
+{
+ "id": "oil_sump_gasket",
+ "no": 553,
+ "section": 1,
+ "group": "KK",
+ "ata": "79",
+ "name_ar": "حشية حوض الزيت",
+ "name_en": "Oil sump gasket",
+ "function_ar": "طبقة سدّ رقيقة بين حوض الزيت وأسفل علبة المرفق تمنع خروج الزيت.",
+ "function_en": "A thin sealing layer between the oil sump and the bottom of the crankcase that keeps the oil in.",
+ "description_ar": "حشية حوض الزيت (Oil sump gasket, ATA 79) إطار رقيق يتبع شكل الشفة، وفيه ثقب لكل برغي. لا تحمل وزناً ولا عزماً، وعملها أن تملأ ما لا تراه العين: معدنان مخروطان لا يتطابقان تماماً، والزيت الحار يجد أدق فراغ. وتعمل لأنها تُضغط: البراغي تعصرها فتدخل في خشونة السطحين. ولهذا تُستعمل مرة واحدة، فبعد عصرها فقدت مرونتها وحفظت شكل السطح القديم. وفي حشية بهذا الطول يهم الترتيب: يُبدأ الشد من الوسط نحو الطرفين وبالتساوي، حتى لا تنثني أو تنحصر فقاعة. وهي تبقى مخفية عمرها كله، فلا يدل عليها إلا أثر زيت على حافة الشفة. مثال من الورشة: بقايا حشية قديمة لم تُكشط تركت نتوءاً تحت الجديدة، فسرّبت من اليوم الأول، وأُعيد العمل كله.",
+ "description_en": "The oil sump gasket (ATA 79) is a thin frame that follows the shape of the flange, with a hole for every bolt. It carries no weight and no torque; its job is to fill what the eye cannot see: two machined metal faces never match exactly, and hot oil finds the finest gap. It works because it is pressed: the bolts squeeze it into the roughness of both faces. That is why it is used only once; after it has been squeezed it has lost its spring and has kept the shape of the old surface. On a gasket this long the order matters: tightening starts from the middle toward the ends, and evenly, so that it does not fold or trap a bubble. It stays hidden all its life, and only a trace of oil at the edge of the flange points to it. A shop example: remains of an old gasket that were not scraped off left a bump under the new one; it leaked from the first day, and the whole job was done again.",
+ "location_ar": "على محيط شفة الحوض العليا، بينها وبين السطح السفلي لعلبة المرفق.",
+ "location_en": "Around the upper flange of the sump, between it and the lower face of the crankcase.",
+ "mesh_nodes": [
+  "oil_sump_gasket"
+ ],
+ "camera": {
+  "pos": [
+   2.29,
+   1.94,
+   0.9
+  ],
+  "target": [
+   1.75,
+   1.22,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث على حافة الشفة عن خط زيت، بعد أن تتأكد أنه لا ينزل من أعلى.",
+  "ركّب حشية جديدة كلما نُزع الحوض، ولا تعالج القديمة بمادة سدّ.",
+  "نظّف السطحين تماماً بلا أداة تخدش المعدن اللين.",
+  "طابق ثقوب الحشية مع الشفة قبل الشد، وشد بترتيب الدليل المعتمد."
+ ],
+ "inspection_en": [
+  "Look for a line of oil on the edge of the flange, after making sure it is not running down from above.",
+  "Fit a new gasket whenever the sump is removed, and do not treat the old one with sealant.",
+  "Clean both faces completely, with no tool that scratches the soft metal.",
+  "Match the holes of the gasket to the flange before tightening, and tighten in the order of the approved manual."
+ ],
+ "pilot_notes_ar": [
+  "هبوط بطيء في مستوى الزيت بين رحلة ورحلة يُتابع بالكتابة، فقد يكون نضحاً لا استهلاكاً.",
+  "زيت على أسفل بدن الطائرة خلف المحرك له أكثر من سبب: دع الفني يبحث، ولا تكتفِ بالمسح."
+ ],
+ "pilot_notes_en": [
+  "Follow a slow drop in the oil level from flight to flight in writing; it may be seepage and not consumption.",
+  "Oil on the belly behind the engine has more than one cause: let the mechanic look, and do not just wipe it off."
+ ],
+ "related": [
+  "oil_sump",
+  "crankcase",
+  "oil_sump_screen",
+  "oil_drain_plug",
+  "rocker_cover_gasket"
+ ],
+ "lessons": [
+  "E086",
+  "E065",
+  "E087",
+  "E031",
+  "E164"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-5 to 1-7, Figure 1-6; Chapter 6, p. 6-13 and p. 6-16 (new gaskets on reassembly)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بين حوض هذا المحرك وعلبة المرفق حشية.",
+   "reason": "لا تذكرها الأدلة المفتوحة. ملخص بحث على الويب عن كتالوج قطع هذا المحرك يذكر حشية حوض زيت واحدة لكل محرك. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "عدد ثقوب البراغي ومادة الحشية ولونها كما في الرسم.",
+   "reason": "اختيار للرسم."
+  },
+  {
+   "claim_ar": "الكتالوج يضع القطعة تحت علبة المرفق، والرسم يعلّقها على الحوض.",
+   "reason": "الحشية تتبع شفة الحوض وتُنزع معه."
+  }
+ ]
+}

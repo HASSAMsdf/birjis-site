@@ -25,15 +25,15 @@ export function controls(K) {
   // the flat top of a horn (s 1 right, -1 left): its own x to the right along the plate, y forward along it, z out of it (towards the pilot and up)
   const top = (zc, s) => frame(pt(zc)(HX * s, HV, 0), [0, 0, 1], [Math.cos(TILT), Math.sin(TILT), 0], [-Math.sin(TILT), Math.cos(TILT), 0]).multiply(new THREE.Matrix4().makeRotationZ(s * YAW));
   const wheel = (zc) => { const p = pt(zc);
-    const half = [[0.046, 0.0178, 0, 0.0125, 0.0142], [0.088, 0.0188, 0, 0.0128, 0.0138], [0.114, 0.0238, 0, 0.0138, 0.0136], [0.1262, 0.037, 0, 0.015, 0.0132], [0.1255, 0.055, -0.001, 0.016, 0.0132], [0.1195, 0.083, -0.003, 0.0165, 0.0132], [0.1125, 0.111, -0.004, 0.0155, 0.0128]];
+    const half = [[0.046, 0.0178, 0, 0.0125, 0.0142], [0.088, 0.0188, 0, 0.0128, 0.0138], [0.114, 0.0238, 0, 0.0138, 0.0136], [0.1262, 0.037, 0, 0.015, 0.0132], [0.1255, 0.055, -0.001, 0.014, 0.0114], [0.1195, 0.083, -0.003, 0.0144, 0.0112], [0.1125, 0.111, -0.004, 0.0135, 0.0108]];   // the last three: the core inside the grip (control_wheel_grip, cables.js)
     const U = [...half.slice().reverse().map(([u, ...r]) => [-u, ...r]), [0, 0.0175, 0, 0.0125, 0.0145], ...half], bar = sweep(U.map(([u, v, w]) => p(u, v, w)), (t) => { const q = U[Math.round(t * (U.length - 1))]; return [q[3], q[4]]; }, [1, 0, 0], 10);
     const heads = [-1, 1].map((s) => { const T = top(zc, s), n = 12, rim = (k, z) => sup(n, 0.0142 * k, 0.0205 * k, 5).map(([x, y]) => V(x, y, z).applyMatrix4(T).toArray());
       const low = (u, v, w, a, b, sl) => { const R = sup(n, b, a, 2.6); return R.map(([x, y]) => p(u * s + x, v + (y / a) * sl, w + y)); };   // a level cut through the horn: a fore and aft, b across; sl: how much higher its front is
       return solid(outward(ringSoup([low(0.1125, 0.106, -0.004, 0.0148, 0.0122, 0), low(0.1038, 0.1185, 0, 0.0195, 0.0196, 0.006), rim(1.06, -0.009), rim(1.06, -0.0015), rim(0.97, 0)], false, true)), 42); });
-    const O = [[0.0215, 0.1265], [0.0265, 0.121], [0.0335, 0.046], [0.0335, 0.031], [0.0205, 0.004]], out = [...O, ...O.slice().reverse().map(([u, v]) => [-u, v])], ring = (k, w, d = 0) => out.map(([u, v]) => p(u * k + Math.sign(u) * d, 0.066 + (v - 0.066) * k + 0, w));
-    const hub = solid(outward(ringSoup([ring(0.97, -0.021), ring(1, -0.0185, 0.003), ring(1, 0.008, 0.008), ring(0.86, 0.026, 0.006), ring(0.45, 0.032)])), 38), pad = solid(outward(ringSoup([ring(0.8, -0.027), ring(0.86, -0.0255), ring(0.88, -0.0205)], true, false)), 30);
+    const O = [[0.0215, 0.1265], [0.0265, 0.121], [0.0335, 0.046], [0.0335, 0.031], [0.0205, 0.004]], out = [...O, ...O.slice().reverse().map(([u, v]) => [-u, v])], ring = (k, w, d = 0) => out.map(([u, v]) => p(u * k + Math.sign(u) * d, 0.066 + (v - 0.066) * k + 0, w));   // the core of the hub: its cover and its pad are a part of their own (control_wheel_hub, cables.js)
+    const hub = solid(outward(ringSoup([ring(0.91, -0.0195), ring(0.94, -0.017, 0.003), ring(0.94, 0.006, 0.007), ring(0.81, 0.024, 0.005), ring(0.42, 0.029)])), 38);
     const sock = at(lathe([[0.02, 0.028], [0.02, 0.041], [0.0085, 0.041], [0.0085, panelX + 0.01 - XW]], 10), XW, YS, zc);   // the hub's socket and a thin core, so the wheel hangs on the panel also where its column, a small part, is not drawn
-    return merge([bar, ...heads, hub, pad, sock]); };
+    return merge([bar, ...heads, hub, sock]); };
   const WG = swap("control_wheel", merge([wheel(-ZW), wheel(ZW)]));
 
   // ===== the control column: the tube from the hub through a collar on the panel to its joint behind it; the hole on top is where the control lock goes in
@@ -64,9 +64,8 @@ export function controls(K) {
   const ZP = [[-0.36, 0, 1], [-0.18, 1, 1], [0.18, 0, 0], [0.36, 1, 0]], BY = 0.712, BX = [pedX - 0.008, pedX + 0.032], pad = (y0, y1, w0, w1, c) => { const n = 4, side = (k) => { const S = [[k * w0, y0]]; for (let i = 0; i <= n; i++) { const g = (i / n) * HP; S.push([k * (w1 - c + c * Math.cos(g)), y1 - c + c * Math.sin(g)]); } return S; }; return [...side(1), ...side(-1).reverse()]; };
   const face = (z) => frame([pedX - 0.056, 0.72, z], [0, 0, 1], [0.097, 0.9953, 0], [-0.9953, 0.097, 0]);   // on a pedal: x to the right, y up along it, z towards the pilot
   swap("rudder_pedals", merge([...ZP.map(([z, b]) => { const F = face(z), hinge = V(0, 0.072, -0.012).applyMatrix4(F).toArray();
-    return merge([put(slab(pad(0, 0.064, 0.036, 0.039, 0.006), 0, -0.007), F), put(slab(pad(0, 0.064, 0.036, 0.039, 0.006).map(([x, y]) => [-x, y]), 0.007, 0), F.clone().multiply(new THREE.Matrix4().makeRotationY(Math.PI))), ...[0.014, 0.032, 0.05].map((y) => put(slab(rect(0, y, 0.06, 0.005), 0.0022, 0), F)),
-      sweep([[BX[b], BY, z], [lerp(BX[b], hinge[0], 0.35), BY + 0.022, z], [hinge[0] + 0.012, hinge[1] - 0.02, z], hinge], [0.0085, 0.013], [1, 0, 0], 8), at(cyl(0.0075, 0.0075, 0.062, 10), ...hinge, HP, 0, 0)]); }),
-    ...BX.map((x) => at(cyl(0.0105, 0.0105, 0.81, 10), x, BY, 0, HP, 0, 0))]));
+    return merge([put(slab(pad(0, 0.064, 0.036, 0.039, 0.006), 0, -0.007), F), put(slab(pad(0, 0.064, 0.036, 0.039, 0.006).map(([x, y]) => [-x, y]), 0.007, 0), F.clone().multiply(new THREE.Matrix4().makeRotationY(Math.PI))),
+      sweep([[BX[b], BY, z], [lerp(BX[b], hinge[0], 0.35), BY + 0.022, z], [hinge[0] + 0.012, hinge[1] - 0.02, z], hinge], [0.0085, 0.013], [1, 0, 0], 8), at(cyl(0.0075, 0.0075, 0.062, 10), ...hinge, HP, 0, 0)]); })]));   // the two bars under them and the face of each pedal are parts of their own (rudder_bar, pedal_pad, cables.js)
   { const plate = [], tread = [], link = []; for (const [z, , pilot] of ZP) { const F = face(z), O = pad(0.07, 0.166, 0.039, 0.0385, 0.016);
       plate.push(put(slab(O, 0.0015, -0.0055), F), put(slab(O.map(([x, y]) => [-x, y]), 0.0055, 0), F.clone().multiply(new THREE.Matrix4().makeRotationY(Math.PI))), ...[-0.034, 0.034].map((x) => put(box(0.004, 0.05, 0.012).translate(x, 0.093, -0.0095), F)));
       tread.push(...[0.084, 0.1, 0.116, 0.132, 0.148].map((y) => put(slab(rect(0, y, y > 0.14 ? 0.05 : 0.06, 0.007), 0.0045, 0.0015), F)));

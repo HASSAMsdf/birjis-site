@@ -1,0 +1,114 @@
+{
+ "id": "cable_terminal",
+ "no": 496,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "نهاية الكابل المكبوسة",
+ "name_en": "Swaged cable terminal",
+ "function_ar": "قطعة فولاذ تُكبس على طرف الكابل وتعطيه نهاية صلبة تُربط بمسمار.",
+ "function_en": "A steel fitting pressed onto the end of the cable; it gives the cable a solid end that a pin can hold.",
+ "description_ar": "نهاية الكابل المكبوسة (Swaged cable terminal, ATA 27) تحل مسألة ربط حبل بذراع معدنية. الكابل أسلاك كثيرة، فلا يُثقب ولا يُلف عليه لولب. لذلك يدخل طرفه في أنبوب قصير من الفولاذ، ثم تكبس آلة خاصة الأنبوب من حوله حتى يمسك الأسلاك كلها. إذا نُفذ الكبس كما يجب حملت النهاية ما يحمله الكابل. وفي الطرف الآخر من القطعة شوكة أو عين أو لولب حسب ما تُربط به. وبعد الكبس تُوضع علامة حمراء على حد الكابل والأنبوب: إذا ظهرت فيها فجوة فالكابل ينزلق. يعرض المجسّم نهاية بشوكة على الذراع الزاوي الأيمن، وحد أنبوبها معلّم بالأحمر. وتجد القطعة نفسها عند الذراع الأيسر وكابل الربط وكابلات الذيل ووصلات الشد. مثال من الورشة: شد طالب الكابل بيده فبدا متيناً. أشار الفني إلى العلامة الحمراء، وكانت مشقوقة وبين نصفيها معدن لامع.",
+ "description_en": "The swaged cable terminal (ATA 27) solves the problem of joining a rope to a metal arm. A cable is many wires, so it cannot be drilled or threaded. Its end therefore goes into a short steel tube, and a special machine presses the tube around it until it grips all the wires. If the swaging is done as it must be, the terminal carries what the cable carries. The other end of the fitting is a fork, an eye or a thread, according to what it is joined to. After swaging a red mark is put on the border between the cable and the tube: if a gap appears in it, the cable is slipping. The model shows a terminal with a fork on the right bellcrank, with the border of its tube marked in red. You find the same piece at the left bellcrank, on the balance cable, on the cables of the tail and at the turnbuckles. A shop example: a student pulled the cable by hand and it seemed solid. The technician pointed to the red mark; it was split, with shiny metal between its two halves.",
+ "location_ar": "في المجسّم على آخر كابل الجنيح الأيمن، عند الذراع الأمامي للذراع الزاوي داخل الجناح. وتتكرر القطعة في نهايات الكابلات الأخرى.",
+ "location_en": "In the model on the end of the right aileron cable, at the forward arm of the bellcrank inside the wing. The piece is repeated at the ends of the other cables.",
+ "mesh_nodes": [
+  "cable_terminal"
+ ],
+ "camera": {
+  "pos": [
+   -0.04,
+   1.81,
+   3.95
+  ],
+  "target": [
+   -0.32,
+   2.05,
+   3.74
+  ]
+ },
+ "explode": [
+  0.06,
+  0,
+  -0.12
+ ],
+ "inspection_ar": [
+  "انظر إلى العلامة على حد الكابل والنهاية: متصلة وبلا فجوة.",
+  "ابحث عن شق في أنبوب النهاية وعن صدأ أو انحناء.",
+  "افحص الأسلاك عند خروجها من الأنبوب بالقماشة وبالنظر: هناك تُقرص وتنكسر.",
+  "تأكد أن الشوكة تدور بحرية على مسمارها فلا ينثني الكابل عندها.",
+  "نهاية فيها شك لا تُكبس ثانية. يُستبدل الكابل بالمواد التي يحددها دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Look at the mark on the border of the cable and the terminal: unbroken and with no gap.",
+  "Look for a crack in the tube of the terminal, and for rust or a bend.",
+  "Inspect the wires where they leave the tube with a cloth and by eye: there they are pinched and break.",
+  "Make sure that the fork turns freely on its pin, so the cable does not bend there.",
+  "A doubtful terminal is not pressed again. The cable is replaced with the materials that the maintenance manual gives."
+ ],
+ "pilot_notes_ar": [
+  "لا تراها من القمرة. ما تشعر به هو رخاوة جديدة في العجلة أو الدواسة، فأبلغ عنها.",
+  "حركة السطح الكاملة قبل الطيران تختبر النهايات كلها دفعة واحدة. لا تستعجل هذا الفحص."
+ ],
+ "pilot_notes_en": [
+  "You do not see it from the cockpit. What you feel is new slackness in the wheel or the pedal, so report it.",
+  "The full movement of a surface before flight tests all the terminals at once. Do not hurry this check."
+ ],
+ "related": [
+  "control_cable",
+  "aileron_cable",
+  "bellcrank",
+  "clevis_pin",
+  "turnbuckle_barrel",
+  "elevator_cable"
+ ],
+ "lessons": [
+  "E047",
+  "E052",
+  "E033",
+  "E048",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-147 to 7-149, pp. 7-30 to 7-32 and 7-35 to 7-37"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-40 to 2-41, Figures 2-68 to 2-70"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-75, Figure 7-69"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نهايات كابلات هذه الطائرة مكبوسة، ونهاية كابل الجنيح شوكة.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "وجود علامة حمراء على كل نهاية.",
+   "reason": "نشرة AC 43.13 تطلبها بعد الكبس عموماً. وجودها على هذه الطائرة يُرى بالفحص."
+  },
+  {
+   "claim_ar": "نوع الفولاذ في هذه النهاية.",
+   "reason": "لا يذكره مصدر عام لهذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال العلامة الحمراء المشقوقة.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

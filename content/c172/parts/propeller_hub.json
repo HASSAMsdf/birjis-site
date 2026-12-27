@@ -1,0 +1,106 @@
+{
+ "id": "propeller_hub",
+ "no": 534,
+ "section": 1,
+ "group": "KK",
+ "ata": "61",
+ "name_ar": "محور المروحة",
+ "name_en": "Propeller hub",
+ "function_ar": "وسط المروحة السميك: يحمل الريشتين معاً ويُربط بالبراغي على عمود المرفق.",
+ "function_en": "The thick middle of the propeller: it holds both blades together and is bolted onto the crankshaft.",
+ "description_ar": "محور المروحة (Propeller hub, ATA 61) في مروحة ثابتة الخطوة ليس علبة تدخلها الريش، بل الوسط السميك من القطعة المطروقة نفسها. لا يمكن فصله عن الريشتين، والمجسّم يرفع سطحه ملوّناً ليعرّفك بمنطقته فقط. فيه ثقب أوسط، وحوله دائرة ثقوب تمر منها براغي الربط، ووجهه الخلفي مستوٍ ليجلس على القطعة المباعدة ثم على شفة عمود المرفق. وعبر هذا الوجه يمر عزم المحرك كله إلى الريشتين، ويمر الدفع راجعاً إلى المحرك. وفي الطيران تشد الريشتان المحور من جانبيه في اتجاهين متعاكسين، فيبقى تحت حمل كبير ما دام يدور. ولهذا فأهم ما يُفحص فيه المنطقة حول ثقوب البراغي وبينها، ولا تُرى إلا بعد فك المخروط. مثال من الورشة: فكّ فني المخروط ليبحث عن سبب اهتزاز خفيف، فوجد أثر احتكاك لامعاً حول ثقب واحد، فلم يكتفِ بشد البرغي، بل أنزل المروحة ليفحص الوجهين.",
+ "description_en": "The propeller hub (ATA 61) of a fixed-pitch propeller is not a box that the blades plug into; it is the thick middle of the same forging. It cannot be separated from the blades, and the model lifts its surface as a colored skin only to show you its region. It has a hole in the middle, a circle of holes around it for the attaching bolts, and a flat rear face that sits on the spacer and, behind that, on the crankshaft flange. All the torque of the engine passes through this face to the blades, and the thrust passes back through it to the engine. In flight the two blades pull the hub from both sides in opposite directions, so it is under a large load as long as it turns. That is why the most important thing to inspect is the area around the bolt holes and between them, and it is seen only after the spinner is removed. A shop example: a mechanic took off the spinner to look for the cause of a light vibration and found a shiny rubbing mark around one hole; he did not just tighten the bolt but took the propeller down to inspect both faces.",
+ "location_ar": "في وسط المروحة داخل المخروط، على محور عمود المرفق، أمام القطعة المباعدة.",
+ "location_en": "In the middle of the propeller inside the spinner, on the axis of the crankshaft, in front of the spacer.",
+ "mesh_nodes": [
+  "propeller_hub"
+ ],
+ "camera": {
+  "pos": [
+   2.71,
+   1.57,
+   0.36
+  ],
+  "target": [
+   2.26,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "فك المخروط وافحص المنطقة حول ثقوب البراغي وبينها بحثاً عن شقوق.",
+  "والمروحة منزّلة: ابحث عن استطالة في الثقوب وعن اتساع في الثقب الأوسط.",
+  "افحص الوجه الخلفي: أثر احتكاك أو تآكل يعني أن السطحين كانا يتحركان.",
+  "نظّف الوجهين قبل التركيب، فذرة وسخ بينهما تميل المروحة وتغيّر مسارها.",
+  "الشق حول ثقوب البراغي أو بينها أو في الثقب الأوسط لا يُصلح: تخرج المروحة من الخدمة نهائياً."
+ ],
+ "inspection_en": [
+  "Remove the spinner and inspect the area around the bolt holes and between them for cracks.",
+  "With the propeller removed, look for elongated bolt holes and an enlarged middle hole.",
+  "Inspect the rear face: rubbing marks or corrosion mean that the two surfaces were moving.",
+  "Clean both faces before installation; a speck of dirt between them tilts the propeller and changes its track.",
+  "A crack around the bolt holes, between them or in the middle hole is not repaired: the propeller leaves service for good."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى المحور في الفحص الخارجي لأن المخروط يغطيه؛ علامته من الخارج مخروط مرتخٍ أو زيت حول قاعدته.",
+  "اهتزاز جديد يتغير مع الدورات قد يبدأ من هنا: خفّض القدرة واهبط وأبلغ."
+ ],
+ "pilot_notes_en": [
+  "You do not see the hub on the preflight because the spinner covers it; its signs outside are a loose spinner or oil around its base.",
+  "A new vibration that changes with the RPM may start here: reduce the power, land and report it."
+ ],
+ "related": [
+  "propeller",
+  "propeller_blade",
+  "propeller_bolt",
+  "propeller_spacer",
+  "spinner",
+  "crankshaft_flange"
+ ],
+ "lessons": [
+  "E089",
+  "E090",
+  "E016",
+  "E013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Propeller, p. 7-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Propeller, p. 7-36"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-76; par. 8-94, p. 8-39 (cracks at the bolt holes and the pilot bore)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, p. 7-20 and p. 7-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المحور قرص سميك بثقب أوسط ودائرة ثقوب، وعددها كما في الرسم.",
+   "reason": "وصف عام لمراوح الشفة؛ الدليل لا يذكر عدد البراغي ولا قطر دائرتها. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "وجه المحور الخلفي يجلس على قطعة مباعدة.",
+   "reason": "قائمة المعدات (IM ص 6-23) تذكر المباعدة وذراعها خلف ذراع المروحة، بلا رسم للتركيب."
+  },
+  {
+   "claim_ar": "منطقة المحور بالمجسّم تنتهي عند بداية الريشة المرسومة.",
+   "reason": "حد للرسم فقط، فالقطعة واحدة."
+  }
+ ]
+}

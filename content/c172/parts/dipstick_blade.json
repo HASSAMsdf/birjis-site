@@ -1,0 +1,99 @@
+{
+ "id": "dipstick_blade",
+ "no": 554,
+ "section": 1,
+ "group": "KK",
+ "ata": "79",
+ "name_ar": "مسطرة قياس الزيت",
+ "name_en": "Oil dipstick blade",
+ "function_ar": "الشريط المعدني المدرّج الذي ينغمس في الزيت ويبين مستواه.",
+ "function_en": "The marked metal strip that dips into the oil and shows its level.",
+ "description_ar": "مسطرة قياس الزيت (Oil dipstick blade, ATA 79) لا تعرف كم زيتاً في المحرك، بل تعرف أين يقف سطحه فقط. والعلامات عليها تحوّل الارتفاع إلى كمية، وهذا التحويل يصح في وضع واحد: الطائرة مستوية. فإذا مالت على أرض منحدرة تحرك الزيت نحو جهة، وقرأت المسطرة رقماً لا يصف الكمية. ولهذا أيضاً لا تصلح مسطرة محرك آخر، ولو كان طولها قريباً، فعلاماتها وُضعت لحوض آخر. وعند القراءة ابحث عن الحد الذي ينتهي عنده الزيت على وجهي الشريط، واقرأ الأقل، لأن الشريط قد يلامس جدار أنبوب التعبئة ويلتقط زيتاً أعلى من السطح. والزيت الجديد شفاف يصعب أن تراه، فأمِل المسطرة نحو الضوء. مثال من الموقف: قرأ طالب مستوى عالياً، ثم مسح المسطرة وأعادها ببطء بلا أن تلمس الجدار، فكان المستوى أقل بعلامة.",
+ "description_en": "The oil dipstick blade (ATA 79) does not know how much oil is in the engine; it only knows where the surface stands. The marks on it turn that height into a quantity, and this is right in one attitude only: with the airplane level. If it leans on sloping ground, the oil moves to one side and the blade reads a figure that does not describe the quantity. For the same reason the dipstick of another engine will not do, even if its length is close, because its marks were made for another sump. When reading, look for the line where the oil ends on both faces of the strip and take the lower one, because the strip may touch the wall of the filler tube and pick up oil from above the surface. New oil is clear and hard to see, so tilt the blade toward the light. A ramp example: a student read a high level, then wiped the blade and put it back slowly without touching the wall, and the level was one mark lower.",
+ "location_ar": "مثبتة أسفل غطاء فتحة الزيت، تنزل داخل أنبوب التعبئة إلى الحوض في يمين مؤخرة المحرك.",
+ "location_en": "Fixed under the oil filler cap; it goes down inside the filler tube into the sump, at the right rear of the engine.",
+ "mesh_nodes": [
+  "dipstick_blade"
+ ],
+ "camera": {
+  "pos": [
+   1.69,
+   1.03,
+   0.94
+  ],
+  "target": [
+   1.49,
+   1.31,
+   0.13
+  ]
+ },
+ "explode": [
+  -0.03744556081885743,
+  0.3388823254106597,
+  0.24526842336351617
+ ],
+ "inspection_ar": [
+  "تأكد أن العلامات مقروءة وأن الشريط مستقيم غير ملتوٍ.",
+  "افحص تثبيت الشريط بالغطاء: شريط مرتخٍ يقرأ خطأ وقد يسقط في الحوض.",
+  "انظر إلى ما على الشريط: زيت حليبي يعني ماءً، ونقاط لامعة تعني معدناً.",
+  "إن بُدّلت المسطرة فتأكد أنها لهذا المحرك وراجع قراءتها بعد تعبئة معلومة الكمية."
+ ],
+ "inspection_en": [
+  "Make sure the marks can be read and that the strip is straight, not twisted.",
+  "Check that the strip is firm in the cap: a loose one reads wrong and may fall into the sump.",
+  "Look at what is on the strip: milky oil means water, and shiny specks mean metal.",
+  "If the dipstick is changed, make sure it belongs to this engine and check its reading after filling a known quantity."
+ ],
+ "pilot_notes_ar": [
+  "اقرأ والطائرة على أرض مستوية وبعد أن ينزل الزيت، وامسح الشريط بخرقة نظيفة لا تترك خيوطاً.",
+  "لا تشغّل المحرك إذا كان المستوى أقل من {{fact:oil.min_operate}}.",
+  "أدخل المسطرة حتى آخرها وأغلق الغطاء بيدك جيداً."
+ ],
+ "pilot_notes_en": [
+  "Read it with the airplane on level ground and after the oil has drained down, and wipe the strip with a clean cloth that leaves no threads.",
+  "Do not operate the engine if the level is below {{fact:oil.min_operate}}.",
+  "Push the dipstick all the way in and close the cap firmly by hand."
+ ],
+ "related": [
+  "oil_filler_dipstick",
+  "oil_filler_tube",
+  "oil_sump",
+  "oil_access_door",
+  "breather_tube"
+ ],
+ "lessons": [
+  "E164",
+  "E086",
+  "E026",
+  "P069",
+  "P021"
+ ],
+ "facts_used": [
+  "oil.min_operate"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21; Section 4, Preflight Inspection, p. 4-10; Section 8, p. 8-15"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34; Section 4, p. 4-10"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-13"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الشريط وعلاماته كما في الرسم.",
+   "reason": "العلامات مرسومة بلا أرقام؛ تدريج مسطرة هذه الطائرة يُؤكد من الطائرة نفسها أو كتالوج الصانع."
+  },
+  {
+   "claim_ar": "قراءة الوجه الأقل والحذر من ملامسة جدار الأنبوب.",
+   "reason": "ممارسة عامة؛ لا نص لها في دليل المعلومات."
+  }
+ ]
+}

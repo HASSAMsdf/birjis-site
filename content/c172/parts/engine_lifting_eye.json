@@ -1,0 +1,86 @@
+{
+ "id": "engine_lifting_eye",
+ "no": 540,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "حلقة رفع المحرك",
+ "name_en": "Engine lifting eye",
+ "function_ar": "حلقة معدنية على ظهر المحرك يُعلّق بها خطاف الرافعة عند إنزال المحرك أو تركيبه.",
+ "function_en": "A metal eye on top of the engine that takes the hook of the hoist when the engine is removed or installed.",
+ "description_ar": "حلقة رفع المحرك (Engine lifting eye, ATA 72) لا تعمل في الطيران شيئاً، وعملها كله في ساعات قليلة من عمر المحرك: حين يُنزل من الطائرة أو يعود إليها. المحرك أثقل من أن يحمله أشخاص، ولا يجوز ربط حبل حول أنبوب سحب أو أسطوانة، لأنها لا تحتمل. لذلك في المحرك نقاط مخصصة للرفع يعلّق بها الميكانيكي حمّالة الرافعة. ومكان هذه النقاط ليس عشوائياً: تُختار حول مركز الثقل، حتى يبقى المحرك مستوياً إذا ترك قاعدته ولا يميل فيصدم الجدار الناري. وقبل فك أول برغي من القاعدة يُشد حبل الرافعة قليلاً ليحمل الوزن. مثال من الورشة: بدأ فريق بفك القاعدة والحبل مرتخٍ، فانتبه أحدهم وأوقفهم، لأن آخر برغي كان سيحمل المحرك كله وحده.",
+ "description_en": "The engine lifting eye (ATA 72) does nothing in flight; all its work is done in a few hours of the engine’s life, when the engine comes off the airplane or goes back on. The engine is too heavy to carry by hand, and a rope must not be tied around an intake pipe or a cylinder, because they cannot take it. So the engine has special lifting points where the mechanic hangs the sling of the hoist. The place of these points is not random: they are chosen around the center of gravity, so that the engine stays level when it leaves its mount and does not tip and hit the firewall. Before the first mount bolt is loosened, the hoist is raised a little so that it takes the weight. A shop example: a crew began to loosen the mount with the sling slack; one of them noticed and stopped the work, because the last bolt would have carried the whole engine alone.",
+ "location_ar": "على الحافة العليا الوسطى لعلبة المرفق بين صفّي الأسطوانات: واحدة أمام منتصف المحرك وأخرى خلفه، تحت غطاء المحرك العلوي.",
+ "location_en": "On the upper middle edge of the crankcase, between the two rows of cylinders: one ahead of the middle of the engine and one behind it, under the upper cowling.",
+ "mesh_nodes": [
+  "engine_lifting_eye"
+ ],
+ "camera": {
+  "pos": [
+   2.06,
+   1.69,
+   0.36
+  ],
+  "target": [
+   1.89,
+   1.53,
+   0.01
+  ]
+ },
+ "explode": [
+  0,
+  0.09,
+  0.09
+ ],
+ "inspection_ar": [
+  "قبل الرفع افحص الحلقة وبرغيها بحثاً عن شق أو انحناء أو ارتخاء.",
+  "افحص الحمّالة والخطاف، وتأكد أن الرافعة تحمل وزن المحرك وزيادة.",
+  "ارفع قليلاً حتى يزول الوزن عن القاعدة، ثم فك براغيها بالترتيب الذي يحدده الدليل.",
+  "ثبّت المحرك بحبال جانبية حتى لا يدور أو يتأرجح نحو الجدار الناري."
+ ],
+ "inspection_en": [
+  "Before lifting, inspect the eye and its bolt for a crack, a bend or looseness.",
+  "Inspect the sling and the hook, and make sure the hoist can carry the weight of the engine with a margin.",
+  "Lift just enough to take the weight off the mount, then remove its bolts in the order the manual sets.",
+  "Steady the engine with side lines so that it does not turn or swing toward the firewall."
+ ],
+ "pilot_notes_ar": [
+  "لا تستعمل الحلقة لسحب الطائرة أو ربطها؛ للطائرة نقاط ربط خاصة بها.",
+  "إذا رأيتها فوق المحرك والغطاء مرفوع فهي قطعة منه، وليست أداة نسيها أحد."
+ ],
+ "pilot_notes_en": [
+  "Do not use the eye to tow or tie down the airplane; the airplane has its own tie-down points.",
+  "If you see it on top of the engine with the cowling off, it belongs there; it is not a tool someone left behind."
+ ],
+ "related": [
+  "crankcase",
+  "engine_mount",
+  "engine_mount_bolt",
+  "engine_io360",
+  "firewall"
+ ],
+ "lessons": [
+  "E072",
+  "E069",
+  "E063",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 8, Removing the Engine, p. 8-8 to 8-9, Figure 8-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حلقتا الرفع على الحافة العليا الوسطى للعلبة، قبل منتصف المحرك وبعده.",
+   "reason": "PP ص 8-8 و8-9 يقول إن للمحركات نقاط رفع معلّمة ومكانها يختلف؛ مكانهما هنا اختيار للرسم على برغيين من براغي الحافة. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "عدد الحلقات اثنتان، وشكلهما كما في الرسم.",
+   "reason": "ملخص بحث على الويب عن كتالوج قطع هذا المحرك يذكر قطعة رفع اسمها شريط رفع، اثنتين لكل محرك، والشكل 8-9 في PP يظهر محركاً آخر بنقطتي رفع. الشكل اختيار للرسم. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "cable_guard_pin",
+ "no": 502,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "مسمار حماية الكابل",
+ "name_en": "Cable guard pin",
+ "function_ar": "مسمار قريب من حافة البكرة يمنع الكابل المرتخي من الخروج من مجراه.",
+ "function_en": "A pin close to the rim of the pulley that keeps a slack cable from leaving its groove.",
+ "description_ar": "مسمار حماية الكابل (Cable guard pin, ATA 27) قطعة لا تعمل في معظم الأيام. حين يكون الكابل مشدوداً يبقى في مجرى البكرة وحده. لكن الشد يتغير: الهيكل من الألومنيوم والكابل من الفولاذ، وكل منهما يتمدد مع الحرارة بمقدار مختلف. وعند لحظة ارتخاء قد يصعد الكابل فوق الحافة ويُحشر بين البكرة والحامل، فتُقفل أداة التحكم. يقف المسمار قريباً من محيط البكرة، بفراغ أضيق من الكابل، فلا يجد الكابل طريقاً للخروج. ويجب ألا يلمسه في العمل العادي، فالمسمار ليس دليلاً. يعرض المجسّم مسماراً برأس يعبر خدّي الحامل، وفي طرفه دبوس صغير يمسكه. وتجد القطعة نفسها عند البكرات الأخرى، وقد يكون الحارس صفيحة بدل المسمار. مثال من الورشة: أعاد طالب بكرة إلى مكانها وبقي في يده مسمار. قال إن الكابل يعمل من دونه. أرخى الفني الكابل قليلاً، فقفز فوق الحافة أمام عينيه.",
+ "description_en": "The cable guard pin (ATA 27) is a part that does no work on most days. While the cable is tight it stays in the groove of the pulley by itself. But the tension changes: the structure is aluminum and the cable is steel, and each expands with heat by a different amount. In a moment of slackness the cable may climb over the flange and jam between the pulley and the bracket, and the control is locked. The pin stands close to the rim of the pulley, with a gap narrower than the cable, so the cable finds no way out. It must not touch the cable in normal work, because the pin is not a fairlead. The model shows a pin with a head that crosses the two cheeks of the bracket, with a small cotter at its end that holds it. You find the same piece at the other pulleys, and the guard may be a plate in place of a pin. A shop example: a student put a pulley back in its place and a pin was left in his hand. He said that the cable worked without it. The technician slackened the cable a little, and it jumped over the flange before his eyes.",
+ "location_ar": "في المجسّم على حامل بكرة كابل الجنيح فوق قائم الباب الخلفي الأيمن، ملاصقاً لمحيط البكرة. وتتكرر القطعة عند البكرات الأخرى.",
+ "location_en": "In the model on the bracket of the aileron cable pulley above the right rear door post, close to the rim of the pulley. The piece is repeated at the other pulleys.",
+ "mesh_nodes": [
+  "cable_guard_pin"
+ ],
+ "camera": {
+  "pos": [
+   -0.05,
+   2.11,
+   0.55
+  ],
+  "target": [
+   -0.4,
+   1.98,
+   0.37
+  ]
+ },
+ "explode": [
+  0.13,
+  0.04,
+  0.03
+ ],
+ "inspection_ar": [
+  "عدّ الحراس بعد كل عمل على البكرات: لكل بكرة حارسها.",
+  "انظر إلى الفراغ بين المسمار والبكرة: أضيق من الكابل، ولا يلمسها.",
+  "ابحث عن حز لامع على المسمار، فهو يعني أن الكابل يحتك به.",
+  "تأكد أنه غير منحنٍ وأن دبوسه في مكانه."
+ ],
+ "inspection_en": [
+  "Count the guards after every work on the pulleys: each pulley has its guard.",
+  "Look at the gap between the pin and the pulley: narrower than the cable, and not touching it.",
+  "Look for a shiny groove on the pin, because it means that the cable rubs on it.",
+  "Make sure that it is not bent and that its cotter is in place."
+ ],
+ "pilot_notes_ar": [
+  "إذا وقفت أداة تحكم فجأة على الأرض فلا تحررها بالقوة. أوقف الرحلة واطلب الفني.",
+  "في برد شديد قد تشعر برخاوة أكثر في الأدوات. أبلغ إن كانت غير مألوفة."
+ ],
+ "pilot_notes_en": [
+  "If a control suddenly stops on the ground, do not free it by force. End the flight and call the technician.",
+  "In very cold weather you may feel more slackness in the controls. Report it if it is unusual."
+ ],
+ "related": [
+  "pulley",
+  "pulley_bracket",
+  "pulley_bearing",
+  "cable_fairlead",
+  "aileron_cable",
+  "cotter_pin"
+ ],
+ "lessons": [
+  "E047",
+  "E052",
+  "E053",
+  "E127"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-41 to 2-43, Figure 2-74"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149 (j), (l), p. 7-37"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الحارس عند هذه البكرة مسمار برأس ودبوس، ومكانه على الحامل.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الكابل قد يرتخي في البرد.",
+   "reason": "نتيجة من اختلاف تمدد الفولاذ والألومنيوم الذي يذكره كتاب الهياكل. مقدار التغير في هذه الطائرة في دليل الصيانة."
+  },
+  {
+   "claim_ar": "مثال المسمار الذي بقي في يد الطالب.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}
