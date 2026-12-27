@@ -1,0 +1,372 @@
+{
+ "id": "E198",
+ "track": "engineer",
+ "section": 1,
+ "module": "E22",
+ "order": 239,
+ "title_ar": "البحث عن تسرب في مجرى السحب",
+ "title_en": "Finding an induction leak",
+ "ata": [
+  "72",
+  "73"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح لماذا يُفقر الهواء الداخل بعد وحدة التحكم أسطوانة واحدة.",
+  "أن يعلل ظهور التسرب عند الخمول واختفاءه عند القدرة العالية.",
+  "أن يذكر العلامات التي تدعو إلى البحث، ويميّز الدليل من العلامة.",
+  "أن يرتب خطوات البحث الآمن: النظر، ثم الاستماع، ثم الضغط اللطيف والصابون حسب الدليل."
+ ],
+ "objectives_en": [
+  "Explain why air that enters after the control unit leans one cylinder.",
+  "Give the reason why the leak shows at idle and hides at high power.",
+  "Name the signs that call for a search, and tell a proof from a sign.",
+  "Put the steps of a safe search in order: look, listen, then gentle pressure and soap by the manual."
+ ],
+ "summary_ar": "تسرب مجرى السحب يدخل هواءً لم تقسه وحدة التحكم، فيُفقر أسطوانة واحدة، ويظهر عند الخمول أكثر. تتعلم سببه وعلاماته، وكيف تجده بالنظر والضغط اللطيف والصابون، لا بسائل يشتعل.",
+ "summary_en": "An induction leak lets in air that the control unit did not measure. It leans one cylinder and shows most at idle. You learn why, what the signs are, and how to find it by eye, gentle pressure and soap, never with a flammable liquid.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "أسطوانة واحدة تفسد الخمول",
+   "heading_en": "One cylinder spoils the idle",
+   "text": "محرك يهتز عند الخمول، ثم يهدأ حين يفتح الطيار الخانق. الخليط مضبوط، والشمعات نظيفة، والوقود يصل. فأين العيب؟ قد يكون في فتحة صغيرة لا يراها أحد: حشية منكمشة بين أنبوب السحب ورأس الأسطوانة. والحشية (Gasket) قطعة رقيقة تُضغط بين سطحين لتمنع التسرب بينهما.\n\nهذا هو تسرب مجرى السحب (Induction leak). في الغالب لا يوقف المحرك، لكنه يجعل أسطوانة واحدة تعمل بخليط يختلف عن خليط جاراتها. في هذا الدرس تعرف لماذا يحدث ذلك، ولماذا يظهر أكثر عند الخمول، وكيف تبحث عنه بترتيب وبلا خطر.",
+   "text_en": "An engine shakes at idle, then runs smoothly when the pilot opens the throttle. The mixture is set, the plugs are clean and the fuel arrives. So where is the fault? It may be in a small opening that nobody sees: a shrunken gasket between the intake pipe and the cylinder head. A gasket is a thin piece pressed between two surfaces to stop a leak between them.\n\nThis is an induction leak. It does not usually stop the engine, but it makes one cylinder run on a mixture that differs from its neighbors'. In this lesson you learn why that happens, why it shows most at idle, and how to look for it in order and without danger."
+  },
+  {
+   "type": "text",
+   "heading": "الهواء يُقاس مرة واحدة",
+   "heading_en": "The air is measured once",
+   "text": "في 172S يمر الهواء بالمرشح ثم صندوق الهواء، ثم يدخل وحدة التحكم بالوقود والهواء تحت المحرك. هناك يُقاس، ويُعطى من الوقود ما يناسبه. راجع الدرس E195.\n\nبعد ذلك يفترق الاثنان. الهواء يمضي وحده في مجمّع السحب (Intake manifold) وأنابيبه إلى الأسطوانات الأربع. والوقود يذهب إلى موزّع يقسمه بالتساوي على أربع فوهات، فوهة عند صمام السحب في كل أسطوانة. راجع الدرس E196.\n\nالآن تخيل فتحة بعد وحدة التحكم. كل هواء يدخل منها لم يمر بالقياس، فلا أحد يزيد الوقود من أجله. هذا هو الهواء غير المقيس (Unmetered air). وإذا كانت الفتحة عند طرف الأنبوب القريب من الأسطوانة ذهب معظمه إليها وحدها: وقودها كوقود جاراتها، وهواؤها أكثر. النتيجة خليط فقير (Lean mixture) في أسطوانة واحدة، وقد ترتفع حرارتها، أو تشعل مرة وتترك مرة.",
+   "text_en": "On the 172S the air passes the filter and the air box, then enters the fuel/air control unit under the engine. There it is measured, and it is given the fuel that suits it. See lesson E195.\n\nAfter that the two part. The air goes on alone through the intake manifold and its pipes to the four cylinders. The fuel goes to a divider that shares it equally among four nozzles, one at the intake valve of each cylinder. See lesson E196.\n\nNow imagine an opening after the control unit. Air that enters through it was never measured, so nobody adds fuel for it. This is unmetered air. If the opening is at the cylinder end of the pipe, most of that air goes to that cylinder alone: its fuel is the same as its neighbors', and its air is more. The result is a lean mixture in one cylinder, which may run too hot, or fire at times and miss at times."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يُدفع الهواء إلى الداخل؟",
+   "heading_en": "Why is the air pushed in?",
+   "text": "الهواء يتحرك من الضغط العالي إلى الضغط المنخفض. ومحرك 172S بلا ضاغط، فضغط الهواء في أنابيب سحبه لا يعلو على ضغط الجو حولها. لذلك لا يخرج شيء من الفتحة والمحرك يعمل، بل يُدفع هواء الخارج إلى الداخل.\n\nعند الخمول يكون قرص الخانق شبه مغلق، والمكابس تسحب من وراء باب ضيق. فيهبط الضغط في الأنبوب بعيداً تحت ضغط الخارج، ويصبح الدفع قوياً. وفي الوقت نفسه يكون هواء المحرك كله قليلاً. فالهواء الزائد حصة كبيرة من قليل.\n\nوعند القدرة العالية يُفتح القرص، فيقترب ضغط الأنبوب من ضغط الخارج، ويضعف الدفع. وهواء المحرك كثير. فتصبح الحصة صغيرة، ويهدأ المحرك. لهذا يختفي العيب حين تفتح الخانق، مع أن الفتحة باقية.",
+   "text_en": "Air moves from high pressure to low pressure. The 172S engine has no supercharger, so the pressure in its intake pipes does not rise above that of the air around them. Nothing goes out of the opening while the engine runs. Instead, the outside air is pushed in.\n\nAt idle the throttle plate is almost closed, and the pistons draw from behind a narrow door. The pressure in the pipe falls far below the outside pressure, and the push becomes strong. At the same time the whole engine takes little air. So the extra air is a large share of a little.\n\nAt high power the plate is open, the pressure in the pipe comes close to the outside pressure, and the push grows weak. The engine takes a lot of air. The share becomes small, and the engine runs smoothly. That is why the fault hides when you open the throttle, although the opening is still there."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "unmeasured_air",
+   "caption": "هواء لم يقسه أحد: الفتحة نفسها عند الخمول وعند القدرة العالية، ثم البحث عنها. رسم للفكرة، لا للقياس",
+   "caption_en": "Air that nobody measured: the same opening at idle and at high power, then the search for it. A drawing of the idea, not a measurement",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "كل كرة هواء مرت بوحدة التحكم مقيسة. تصل إلى الأسطوانتين بالتساوي، ومعها وقود متساوٍ.",
+     "text_en": "Every ball of air that passed the control unit has been measured. The two cylinders get equal air and equal fuel."
+    },
+    {
+     "at": 0.13,
+     "show": 0.28,
+     "text": "اقترب من شفة الأنبوب تحت الرأس: انكمشت الحشية، فبقيت فتحة بين الشفة والرأس.",
+     "text_en": "Come close to the pipe's flange under the head: the gasket has shrunk and left an opening between the flange and the head."
+    },
+    {
+     "at": 0.3,
+     "show": 0.44,
+     "text": "عند الخمول قرص الخانق شبه مغلق، فضغط الأنبوب بعيد تحت ضغط الخارج، ويُدفع هواء الخارج من الفتحة.",
+     "text_en": "At idle the throttle plate is almost closed. The pressure in the pipe is far below the outside pressure, and the outside air is pushed in through the opening."
+    },
+    {
+     "at": 0.46,
+     "show": 0.58,
+     "text": "الوقود لم يزد، والهواء زاد: خليط هذه الأسطوانة فقير، وجارتها سليمة. فيهتز المحرك.",
+     "text_en": "The fuel has not grown but the air has: this cylinder's mixture is lean, and its neighbor's is right. The engine shakes."
+    },
+    {
+     "at": 0.6,
+     "show": 0.78,
+     "text": "افتح الخانق: يقترب ضغط الأنبوب من ضغط الخارج، ويكثر الهواء المقيس. الفتحة نفسها صارت حصتها صغيرة.",
+     "text_en": "Open the throttle: the pressure in the pipe comes close to the outside pressure, and the measured air is plentiful. The same opening now has a small share."
+    },
+    {
+     "at": 0.8,
+     "show": 0.98,
+     "text": "المحرك متوقف: ضغط لطيف من الداخل، وماء وصابون من الخارج. الفقاعات تدلك على المكان.",
+     "text_en": "The engine is stopped: gentle pressure inside, soapy water outside. The bubbles show you the place."
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مجرى الهواء بين المرشح ووحدة التحكم فيه شق. هل يُفقر هذا الشق الخليط؟",
+   "q_en": "The air duct between the filter and the control unit has a crack. Does this crack lean the mixture?",
+   "a_ar": "لا، لأن الهواء يدخل قبل القياس، فيُحسب مع الباقي ويُعطى وقوده. لكنه لم يمر بالمرشح، فيحمل الغبار إلى المحرك. راجع الدرس E079.",
+   "a_en": "No, because the air enters before it is measured, so it is counted with the rest and given its fuel. But it did not pass the filter, so it carries dust into the engine. See lesson E079."
+  },
+  {
+   "type": "steps",
+   "title": "علامات تجعلك تشك",
+   "title_en": "Signs that make you suspect it",
+   "items": [
+    "خمول خشن، أو أسطوانة تشعل مرة وتترك مرة، والمحرك أهدأ عند فتح الخانق.",
+    "خليط خمول لا يستقر على ضبط مهما عدّلته. راجع الدرس E197.",
+    "أسطوانة تختلف عن جاراتها على صفحة LEAN، التي تعرض حرارة العادم وحرارة الرأس لكل أسطوانة.",
+    "ارتداد اللهب في مجرى السحب، فالخليط الفقير وتسرب أنبوب السحب من أسبابه."
+   ],
+   "items_en": [
+    "A rough idle, or a cylinder that fires at times and misses at times, while the engine is smoother with the throttle open.",
+    "An idle mixture that will not stay right however you adjust it. See lesson E197.",
+    "One cylinder that differs from its neighbors on the LEAN page, which shows the exhaust temperature and the head temperature of every cylinder.",
+    "A backfire into the intake: a lean mixture and a leaking intake pipe are among its causes."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط مؤشرات المحرك، والخانق الذي يخفي العيب حين تفتحه",
+   "label_en": "Show in the cockpit: the engine indication strip, and the throttle, which hides the fault when you open it",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "throttle"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أين تنظر؟",
+   "heading_en": "Where do you look?",
+   "text": "هذه العلامات تقول «ابحث»، ولا تقول «وجدته». فالشمعة المتسخة والفوهة المسدودة تعطيان علامات قريبة منها. الدليل هو المكان نفسه.\n\nلكل أنبوب سحب في 172S طرفان. طرف عند مجمّع السحب تحت المحرك، وطرف بشفة (Flange) مشدودة تحت رأس الأسطوانة، وبينهما الحشية. ابدأ بالأسطوانة التي دلّت عليها العلامات، وامش مع أنبوبها من طرف إلى طرف. ابحث عن شق أو ثقب أو أثر احتكاك، وعن شفة تتحرك باليد، وعن حشية بارزة أو ناقصة.\n\nوقائمة أعطال السحب في كتاب المحركات قصيرة وواضحة: حشوة منكمشة تُستبدل، وأنبوب مثقوب يُستبدل، ووصلة مرتخية تُشد. ليس في القائمة «زد الوقود».",
+   "text_en": "These signs say “look”. They do not say “found it”. A fouled plug and a blocked nozzle give similar signs. The proof is the place itself.\n\nEach intake pipe on the 172S has two ends. One is at the intake manifold under the engine. The other has a flange tightened under the cylinder head, with the gasket between them. Start with the cylinder that the signs point to, and follow its pipe from end to end. Look for a crack, a hole or a rubbing mark, for a flange that moves by hand, and for a gasket that sticks out or has a piece missing.\n\nThe powerplant handbook's list of induction faults is short and clear: a shrunken packing is replaced, a pipe with a hole is replaced, a loose joint is tightened. “Add more fuel” is not in the list."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أنبوب السحب، وحشيته تحت رأس الأسطوانة (اسمها على البطاقة: حشوة أنبوب السحب)، ووحدة التحكم، وأنبوب العادم الحار بجوارهما",
+   "label_en": "Show on the airplane: the intake pipe, its gasket under the cylinder head (the card is named intake pipe gasket), the control unit, and the hot exhaust riser beside them",
+   "parts": [
+    "intake_pipe",
+    "intake_gasket",
+    "cylinder_head",
+    "fuel_air_control_unit",
+    "exhaust_riser"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "اختبار الضغط اللطيف",
+   "title_en": "The gentle pressure test",
+   "items": [
+    "المحرك متوقف وبارد، ومفتاح الإشعال على OFF، ولا أحد قرب المروحة.",
+    "افتح دليل الصيانة: هل يسمح بهذا الاختبار على هذا المحرك؟ وأي فتحات تُسد؟ وما أعلى ضغط؟ لا تأخذ رقماً من طائرة أخرى.",
+    "يُدخل هواء بضغط لطيف في مجرى السحب. الآن انعكس الاتجاه: الداخل أعلى من الخارج، فيخرج الهواء من الفتحة.",
+    "استمع أولاً، فقد تسمع صفيراً خافتاً. ثم ضع ماءً وصابوناً على الوصلات والشفاه.",
+    "الفقاعات التي تكبر في مكان واحد هي التسرب. علّم المكان، ثم جفف الصابون.",
+    "تُركّب حشية جديدة، ويُستبدل الأنبوب التالف، ويُشد بالعزم الذي يعطيه الدليل. ثم يُعاد فحص الخمول ويُسجّل العمل."
+   ],
+   "items_en": [
+    "The engine is stopped and cold, the ignition switch is OFF, and nobody is near the propeller.",
+    "Open the maintenance manual: does it allow this test on this engine? Which openings are blocked? What is the highest pressure? Do not take a number from another airplane.",
+    "Air is put into the intake at a gentle pressure. Now the direction is reversed: the inside is higher than the outside, so air comes out of the opening.",
+    "Listen first; you may hear a faint hiss. Then put soapy water on the joints and flanges.",
+    "Bubbles that grow in one place are the leak. Mark the place, then wipe off the soap.",
+    "A new gasket is fitted, a damaged pipe is replaced, and the joint is tightened to the torque that the manual gives. Then the idle is checked again and the work is recorded."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا ترش سائلاً قابلاً للاشتعال",
+   "title_en": "Never spray anything flammable",
+   "text": "قد تسمع عن طريقة سريعة: يُرش وقود أو منظف على الأنابيب والمحرك يدور، ويُستمع إلى تغير الدوران. لا تفعلها. أنبوب العادم الحار يخرج من الرأس نفسه بجوار أنبوب السحب، والمروحة تدور أمامك. رشة واحدة قد تصبح حريقاً في حجرة المحرك. الماء والصابون والمحرك متوقف يعطيان الجواب نفسه.",
+   "text_en": "You may hear of a quick way: fuel or a cleaner is sprayed on the pipes while the engine runs, and you listen for a change of RPM. Do not do it. The hot exhaust riser leaves the same head beside the intake pipe, and the propeller is turning in front of you. One spray can become a fire in the engine compartment. Soapy water with the engine stopped gives the same answer."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: إغناء خليط الخمول حتى يهدأ المحرك. تعتدل الأسطوانة المصابة، وتغتني الثلاث الأخرى، فتتسخ شمعاتها.\n\nالثاني: القول إن الفتحة صغيرة فلا تهم. هي صغيرة أمام هواء الإقلاع، وكبيرة أمام هواء الخمول.\n\nالثالث: الخلط بين صوتين. في اختبار الانضغاط يعني الهواء المسموع من مرشح الهواء أن صمام السحب لا يغلق، ولا يعني تسرباً في الأنبوب. راجع الدرس E067.\n\nالرابع: إعادة الحشية القديمة. لقد أخذت شكل السطحين القديمين، ولن تملأ الفراغ مرة ثانية.",
+   "text_en": "First: enriching the idle mixture until the engine runs smoothly. The leaking cylinder comes right, the other three go rich, and their plugs foul.\n\nSecond: saying that the opening is small, so it does not matter. It is small beside the air of a takeoff, and large beside the air of idle.\n\nThird: mixing up two sounds. In a compression test, air heard at the air filter means that the intake valve does not close. It does not mean a leak in the pipe. See lesson E067.\n\nFourth: putting the old gasket back. It has taken the shape of the two old surfaces, and it will not fill the gap a second time."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الهواء يُقاس في وحدة التحكم، وكل ما يدخل بعدها لا يُحسب. الفتحة عند طرف أنبوب السحب تُفقر أسطوانة واحدة، وأثرها أكبر عند الخمول لأن الضغط في الأنبوب أدنى ولأن هواء المحرك أقل. ابحث بعينك من طرف إلى طرف، ثم بضغط لطيف وماء وصابون والمحرك متوقف، كما يقول الدليل. والعلاج حشية أو أنبوب أو شد، لا وقود أكثر.",
+   "text_en": "The air is measured in the control unit, and whatever enters after it is not counted. An opening at the end of an intake pipe leans one cylinder. Its effect is greatest at idle, because the pressure in the pipe is lowest and the engine's air is least. Search with your eyes from end to end, then with gentle pressure and soapy water while the engine is stopped, as the manual says. The cure is a gasket, a pipe or tightening, not more fuel."
+  }
+ ],
+ "key_terms": [
+  "induction_leak",
+  "unmetered_air",
+  "induction_system",
+  "intake_manifold",
+  "gasket",
+  "lean_mixture",
+  "idle_mixture_check",
+  "cylinder_head",
+  "exhaust_gas_temperature",
+  "maintenance_manual"
+ ],
+ "facts_used": [],
+ "parts": [
+  "intake_pipe",
+  "intake_gasket",
+  "cylinder_head",
+  "fuel_air_control_unit",
+  "fuel_injection_nozzle",
+  "exhaust_riser"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "throttle"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا يُفقر التسرب بعد وحدة التحكم خليط الأسطوانة؟",
+   "q_en": "Why does a leak after the control unit lean the cylinder's mixture?",
+   "choices_ar": [
+    "لأن الوقود يتسرب من الفتحة",
+    "لأن الهواء الداخل منها لم يُقس، فلا يُزاد له وقود",
+    "لأن الفوهة تنسد",
+    "لأن قرص الخانق يُغلق وحده"
+   ],
+   "choices_en": [
+    "Because fuel leaks out of the opening",
+    "Because the air entering there was not measured, so no fuel is added for it",
+    "Because the nozzle becomes blocked",
+    "Because the throttle plate closes by itself"
+   ],
+   "answer": 1,
+   "explain_ar": "الوقود يُحسب من الهواء المار في الوحدة. ما يدخل بعدها هواء بلا وقود.",
+   "explain_en": "The fuel is worked out from the air that passes the unit. What enters after it is air without fuel."
+  },
+  {
+   "q_ar": "متى يكون أثر الفتحة نفسها أكبر؟",
+   "q_en": "When does the same opening have the larger effect?",
+   "choices_ar": [
+    "عند القدرة العالية، لأن الهواء كثير",
+    "في كل حال بالتساوي",
+    "والمحرك متوقف",
+    "عند الخمول، لأن ضغط الأنبوب منخفض وهواء المحرك قليل"
+   ],
+   "choices_en": [
+    "At high power, because there is a lot of air",
+    "Equally at all times",
+    "With the engine stopped",
+    "At idle, because the pressure in the pipe is low and the engine takes little air"
+   ],
+   "answer": 3,
+   "explain_ar": "عند الخمول يقوى الدفع إلى الداخل، ويصبح الهواء الزائد حصة كبيرة من هواء قليل.",
+   "explain_en": "At idle the push inward is strong, and the extra air is a large share of a little air."
+  },
+  {
+   "q_ar": "ما الطريقة الآمنة لتحديد مكان التسرب؟",
+   "q_en": "What is the safe way to find the place of the leak?",
+   "choices_ar": [
+    "ضغط لطيف حسب الدليل وماء وصابون، والمحرك متوقف",
+    "رش وقود على الأنابيب والمحرك يدور",
+    "رفع سرعة الخمول حتى يختفي الاهتزاز",
+    "تقريب اليد من الأنابيب والمروحة تدور"
+   ],
+   "choices_en": [
+    "Gentle pressure by the manual and soapy water, with the engine stopped",
+    "Spraying fuel on the pipes while the engine runs",
+    "Raising the idle speed until the shaking stops",
+    "Holding a hand near the pipes while the propeller turns"
+   ],
+   "answer": 0,
+   "explain_ar": "الهواء يخرج من الفتحة فتظهر الفقاعات في مكانها، ولا شيء يشتعل.",
+   "explain_en": "Air comes out of the opening, bubbles show its place, and nothing can catch fire."
+  },
+  {
+   "q_ar": "ماذا يحدث إن أغنيت خليط الخمول لتخفي التسرب؟",
+   "q_en": "What happens if you enrich the idle mixture to hide the leak?",
+   "choices_ar": [
+    "تنغلق الفتحة مع الوقت",
+    "لا يتغير شيء في الأسطوانات الأخرى",
+    "تغتني الأسطوانات السليمة وتتسخ شمعاتها",
+    "يقل الوقود في كل الأسطوانات"
+   ],
+   "choices_en": [
+    "The opening closes with time",
+    "Nothing changes in the other cylinders",
+    "The sound cylinders go rich and their plugs foul",
+    "All the cylinders get less fuel"
+   ],
+   "answer": 2,
+   "explain_ar": "الوقود الزائد يُقسم على الجميع، والمصابة وحدها عندها هواء زائد.",
+   "explain_en": "The extra fuel is shared by all, but only the leaking one has extra air."
+  },
+  {
+   "q_ar": "في اختبار الانضغاط سمعت الهواء من مرشح الهواء. ما الأقرب؟",
+   "q_en": "In a compression test you hear air at the air filter. What is most likely?",
+   "choices_ar": [
+    "حشية أنبوب السحب منكمشة",
+    "صمام السحب لا يغلق جيداً",
+    "أنبوب السحب مثقوب",
+    "وحدة التحكم تقيس خطأ"
+   ],
+   "choices_en": [
+    "The intake pipe's gasket is shrunken",
+    "The intake valve does not close well",
+    "The intake pipe has a hole",
+    "The control unit measures wrongly"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء خرج من الأسطوانة نفسها عبر صمام السحب، ثم مضى في المجرى حتى المرشح.",
+   "explain_en": "The air left the cylinder itself past the intake valve, then went along the intake as far as the filter."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-33 (a leak at the cylinder end of an intake pipe leans the mixture below atmospheric pressure, and the cylinder may overheat or fire intermittently; the manifold of a fuel-injected engine handles only air)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, pp. 3-4 to 3-5 (inspection of induction systems, Figure 3-8: shrunken packing, hole in the pipe, loose mounting)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, pp. 10-36 and 10-38 (idle troubles, induction leaks, backfiring)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-23 (gentle internal pressure and bubbles, as used on an exhaust system)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, p. 16-54 (soapy solution forms bubbles at a leak)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, p. 8-6 (air heard at the air cleaner in a compression test: the intake valve)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-33 (EGT and CHT of every cylinder on the LEAN page), 7-35 (air induction system) and 7-36 (fuel injection system)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-16, first oil change note (intake and exhaust systems checked for cracks, leakage and security)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "اختبار مجرى السحب بضغط لطيف وماء وصابون، والاستماع إلى الصفير.",
+   "reason": "لا صفحة في مكتبتنا تصفه لمجرى السحب نفسه. الفكرة من PP ص 3-23 (اختبار العادم) وAF ص 16-54 (الصابون). يُؤكَّد من دليل صيانة 172S هل يُسمح به وكيف وبأي ضغط."
+  },
+  {
+   "claim_ar": "المحرك يهدأ عند فتح الخانق لأن حصة الهواء الزائد تصغر.",
+   "reason": "استنتاج من PP ص 10-33 (الأثر حين يقل ضغط السحب عن ضغط الجو) ومن فرق الضغط. لا صفحة تقوله بهذا اللفظ."
+  },
+  {
+   "claim_ar": "في محرك 172S حشية بين شفة كل أنبوب سحب ورأس الأسطوانة، والطرف الآخر عند مجمّع السحب تحت المحرك.",
+   "reason": "دليل الطيار يذكر أنابيب مجمّع السحب ولا يصف الشفة والحشية؛ الوصف من PP Figure 3-4 وبطاقة القطعة. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الأسطوانة المصابة تختلف عن جاراتها على صفحة LEAN.",
+   "reason": "الصفحة تعرض حرارة كل أسطوانة (NAV3-IM ص 7-33)، والربط بالتسرب استنتاج. اتجاه الفرق يتبع موضع الخليط من القمة (الدرس E147)."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
