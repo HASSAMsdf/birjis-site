@@ -1808,5 +1808,575 @@
   "title_en": "Suspected unapproved parts",
   "title_ar": "القطع المشكوك باعتمادها",
   "sources_hint": "GEN ch2"
+ },
+ {
+  "id": "E212",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 182,
+  "title_en": "Cutting open an oil filter",
+  "title_ar": "فتح مرشح الزيت وفحصه",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E215",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 183,
+  "title_en": "Top overhaul and major overhaul",
+  "title_ar": "العمرة الجزئية والعمرة الكاملة",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E216",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 184,
+  "title_en": "Measuring wear: new limits and service limits",
+  "title_ar": "قياس التآكل: حدود الجديد وحدود الخدمة",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E217",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 185,
+  "title_en": "Magnetic particle inspection",
+  "title_ar": "الفحص بالجسيمات المغناطيسية",
+  "sources_hint": "GEN ch10"
+ },
+ {
+  "id": "E218",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 186,
+  "title_en": "Dye penetrant inspection step by step",
+  "title_ar": "الفحص بالسائل النافذ خطوة بخطوة",
+  "sources_hint": "GEN ch10"
+ },
+ {
+  "id": "E219",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 187,
+  "title_en": "Eddy current and ultrasonic inspection: the idea",
+  "title_ar": "فكرة التيارات الدوامية والموجات فوق الصوتية",
+  "sources_hint": "GEN ch10"
+ },
+ {
+  "id": "E220",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 188,
+  "title_en": "Storing an engine without corrosion",
+  "title_ar": "خزن المحرك بلا تآكل",
+  "sources_hint": "PP ch8"
+ },
+ {
+  "id": "E221",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 189,
+  "title_en": "After a propeller strike: sudden stoppage",
+  "title_ar": "بعد ضربة المروحة: التوقف المفاجئ",
+  "sources_hint": "PP ch8"
+ },
+ {
+  "id": "E222",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 190,
+  "title_en": "Troubleshooting logic: from symptom to cause",
+  "title_ar": "منطق تتبّع العطل: من العرض إلى السبب",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E223",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 191,
+  "title_en": "Inside a lead-acid battery",
+  "title_ar": "داخل البطارية الرصاصية",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E224",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 192,
+  "title_en": "Battery capacity, charge and electrolyte checks",
+  "title_ar": "سعة البطارية وشحنها وفحص سائلها",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E226",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 193,
+  "title_en": "Voltage regulation: keeping the bus steady",
+  "title_ar": "تنظيم الجهد: إبقاء القضيب ثابتاً",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E227",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 194,
+  "title_en": "Choosing a wire: current, length and voltage drop",
+  "title_ar": "اختيار السلك: التيار والطول وهبوط الجهد",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E228",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 195,
+  "title_en": "Wire marking and routing",
+  "title_ar": "ترقيم الأسلاك ومساراتها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E229",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 196,
+  "title_en": "Crimping a terminal",
+  "title_ar": "كبس طرف السلك",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E230",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 197,
+  "title_en": "Wire splices",
+  "title_ar": "وصلات الأسلاك",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E231",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 198,
+  "title_en": "Wire bundles, lacing and clamps",
+  "title_ar": "حزم الأسلاك وربطها ومشابكها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E232",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 199,
+  "title_en": "Electrical connectors and their pins",
+  "title_ar": "الموصلات الكهربائية ودبابيسها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E233",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 200,
+  "title_en": "Switches and their types",
+  "title_ar": "المفاتيح وأنواعها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E234",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 201,
+  "title_en": "Electrical load analysis",
+  "title_ar": "تحليل الحمل الكهربائي",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E235",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 202,
+  "title_en": "Aluminum alloy numbers and tempers",
+  "title_ar": "أرقام سبائك الألمنيوم ورموز معالجتها",
+  "sources_hint": "GEN ch7"
+ },
+ {
+  "id": "E236",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 203,
+  "title_en": "Heat treatment and strain hardening",
+  "title_ar": "المعالجة الحرارية والتقسية بالتشكيل",
+  "sources_hint": "GEN ch7"
+ },
+ {
+  "id": "E237",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 204,
+  "title_en": "Solid rivet heads and markings",
+  "title_ar": "رؤوس البرشام الصلب وعلاماته",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E238",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 205,
+  "title_en": "Rivet layout: spacing and edge distance",
+  "title_ar": "توزيع البراشيم: المسافات والبعد عن الحافة",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E239",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 206,
+  "title_en": "Driving a rivet and judging it",
+  "title_ar": "دق البرشام والحكم عليه",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E240",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 207,
+  "title_en": "Removing a rivet without hurting the hole",
+  "title_ar": "خلع البرشام دون إتلاف الثقب",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E241",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 208,
+  "title_en": "Blind rivets",
+  "title_ar": "البراشيم العمياء",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E242",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 209,
+  "title_en": "Bending sheet metal: bend radius and grain",
+  "title_ar": "ثني الصفيحة: نصف قطر الثني واتجاه الحبيبات",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E243",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 210,
+  "title_en": "Classes of skin damage",
+  "title_ar": "أصناف ضرر القشرة",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E244",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 211,
+  "title_en": "Stop-drilling a crack and patching it",
+  "title_ar": "ثقب نهاية الشق وترقيعه",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E245",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 212,
+  "title_en": "Pascal's law in the brake line",
+  "title_ar": "قانون باسكال في خط المكبح",
+  "sources_hint": "AF ch12"
+ },
+ {
+  "id": "E246",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 213,
+  "title_en": "Hydraulic fluids and why they are never mixed",
+  "title_ar": "سوائل الهيدروليك ولماذا لا تُخلط",
+  "sources_hint": "AF ch12"
+ },
+ {
+  "id": "E247",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 214,
+  "title_en": "O-rings and seals",
+  "title_ar": "الحلقات المطاطية والحشوات",
+  "sources_hint": "AF ch12"
+ },
+ {
+  "id": "E248",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 215,
+  "title_en": "Bleeding air out of the brakes",
+  "title_ar": "إخراج الهواء من المكابح",
+  "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E250",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 216,
+  "title_en": "Tire construction and wear patterns",
+  "title_ar": "تركيب الإطار وأنماط تآكله",
+  "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E251",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 217,
+  "title_en": "Wheel halves and tie bolts: deflate first",
+  "title_ar": "نصفا العجلة وبراغيها: فرّغ الإطار أولاً",
+  "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E182",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 218,
+  "title_en": "Crankshaft parts: main journals, crankpins and the flange",
+  "title_ar": "أجزاء عمود المرفق: المحاور والشفة",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E183",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 219,
+  "title_en": "Connecting rods and their bearings",
+  "title_ar": "أذرع التوصيل ومحاملها",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E184",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 220,
+  "title_en": "Plain, ball and roller bearings",
+  "title_ar": "المحامل: العادية والكروية والأسطوانية",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E185",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 221,
+  "title_en": "Pistons and piston pins",
+  "title_ar": "المكابس ومساميرها",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E186",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 222,
+  "title_en": "Piston rings: what each one does",
+  "title_ar": "حلقات المكبس: وظيفة كل واحدة",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E187",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 223,
+  "title_en": "Cylinder barrel, head and cooling fins",
+  "title_ar": "برميل الأسطوانة ورأسها وزعانف التبريد",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E188",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 224,
+  "title_en": "Valves, seats and guides",
+  "title_ar": "الصمامات ومقاعدها وأدلتها",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E189",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 225,
+  "title_en": "From cam lobe to valve: the valve train",
+  "title_ar": "من الكامة إلى الصمام: سلسلة الحركة",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E190",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 226,
+  "title_en": "Hydraulic lifters and valve clearance",
+  "title_ar": "الرافعات الهيدروليكية وخلوص الصمام",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E191",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 227,
+  "title_en": "The accessory section and its gears",
+  "title_ar": "قسم الملحقات وتروسه",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E192",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 228,
+  "title_en": "Aviation gasoline: volatility and vapor lock",
+  "title_ar": "بنزين الطيران: التطاير والقفل البخاري",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E193",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 229,
+  "title_en": "The venturi: how air measures the fuel",
+  "title_ar": "الفنتوري: كيف يقيس الهواء الوقود",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E194",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 230,
+  "title_en": "The float carburetor on older models",
+  "title_ar": "مكربن العوامة في الطرازات الأقدم",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E195",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 231,
+  "title_en": "Inside the fuel injection servo",
+  "title_ar": "داخل منظّم حقن الوقود",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E196",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 232,
+  "title_en": "Inside the flow divider and the nozzle",
+  "title_ar": "داخل موزّع الوقود والفوهة",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E197",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 233,
+  "title_en": "Setting idle speed and idle mixture",
+  "title_ar": "ضبط سرعة التباطؤ وخليطه",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E207",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 234,
+  "title_en": "Inside the starter: motor, pinion and ring gear",
+  "title_ar": "داخل بادئ التشغيل: المحرك والترس",
+  "sources_hint": "PP ch5"
+ },
+ {
+  "id": "E208",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 235,
+  "title_en": "The oil's path through a wet-sump engine",
+  "title_ar": "طريق الزيت في محرك الحوض الرطب",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E209",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 236,
+  "title_en": "The gear pump and the pressure relief valve",
+  "title_ar": "المضخة الترسية وصمام تنفيس الضغط",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E210",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 237,
+  "title_en": "Full-flow and bypass oil filtering",
+  "title_ar": "ترشيح الزيت: الكامل والجزئي",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E211",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 238,
+  "title_en": "The oil cooler and its bypass valve",
+  "title_ar": "مبرد الزيت وصمام التجاوز",
+  "sources_hint": "PP ch6"
  }
 ]

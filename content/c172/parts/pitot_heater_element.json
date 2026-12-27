@@ -1,0 +1,111 @@
+{
+ "id": "pitot_heater_element",
+ "no": 434,
+ "section": 1,
+ "group": "FF",
+ "ata": "30",
+ "name_ar": "عنصر تسخين أنبوب بيتو",
+ "name_en": "Pitot heater element",
+ "function_ar": "سلك مقاومة داخل أنبوب بيتو يسخن بالكهرباء، فيمنع الجليد من سدّ فتحته.",
+ "function_en": "A resistance wire inside the pitot tube that is heated by electricity and keeps ice from blocking its opening.",
+ "description_ar": "عنصر تسخين أنبوب بيتو (Pitot heater element, ATA 30) سلك مقاومته كبيرة، مركّب في جسم الأنبوب نفسه. حين يشغّل الطيار مفتاح تسخين بيتو يمر فيه التيار فيسخن، ويسخن معه معدن الأنبوب من الأمام حيث يتجمع الجليد. وتيار هذه الدائرة ليس صغيراً: قاطعها {{fact:cb.pitot_heat_nav3}} في طراز الشاشات، و{{fact:cb.pitot_heat}} في الطراز الأقدم بالعدادات الدائرية. في الطيران يأخذ الهواء الحرارة، أما على الأرض فتبقى في المعدن، فيصبح الأنبوب بعد لحظات حاراً يحرق اليد. وعمله لا يظهر في السرعة: أنبوب بارد في جو صافٍ يعطي قراءة صحيحة، ولا ينكشف العطل إلا في الغيم البارد حين تحتاجه. وفي بعض الأنابيب يُبدَّل العنصر وحده، وفي بعضها يُبدَّل الأنبوب كله. مثال من الورشة: بقي الأنبوب بارداً في الفحص والقاطع مغلق. وصل التيار إلى الوصلة في الجناح ولم يمر بعدها. كان السلك مقطوعاً داخل الأنبوب.",
+ "description_en": "The pitot heater element (ATA 30) is a wire of high resistance built into the body of the tube itself. When the pilot switches the pitot heat on, the current passes through it and heats it, and with it the metal of the front of the tube, where ice gathers. The current of this circuit is not small: its breaker is {{fact:cb.pitot_heat_nav3}} in the model with displays, and {{fact:cb.pitot_heat}} in the older model with round gauges. In flight the air takes the heat away, but on the ground it stays in the metal, so within moments the tube is hot enough to burn a hand. Its work does not show in the airspeed: a cold tube in clear air gives a correct reading, and the fault appears only in cold cloud, when you need it. In some tubes the element is replaced by itself, and in others the whole tube is replaced. A shop example: the tube stayed cold in the test although the breaker was closed. The current reached the connector in the wing and did not pass beyond it. The wire was broken inside the tube.",
+ "location_ar": "داخل أنبوب بيتو تحت الجناح الأيسر، خلف فتحته الأمامية، وسلكاه يصعدان في الحامل إلى الجناح.",
+ "location_en": "Inside the pitot tube under the left wing, behind its front opening; its two wires go up through the mast into the wing.",
+ "mesh_nodes": [
+  "pitot_heater_element"
+ ],
+ "camera": {
+  "pos": [
+   0.68,
+   2.03,
+   -2.18
+  ],
+  "target": [
+   0.36,
+   1.87,
+   -1.66
+  ]
+ },
+ "explode": [
+  0.06,
+  -0.12,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل التسخين لحظات، ثم قرّب يدك أو المس بسرعة وحذر: يجب أن يدفأ الأنبوب. ثم أطفئه.",
+  "أو راقب قراءة التيار عند التشغيل: يجب أن تتغير؛ إن لم تتغير فالدائرة مقطوعة.",
+  "إن فتح القاطع فافحص استمرار السلك والتأريض أولاً، ثم العنصر.",
+  "افحص الوصلة عند أعلى الحامل: لا رطوبة، ولا صدأ، ولا لون غامق من الحرارة."
+ ],
+ "inspection_en": [
+  "Switch the heat on for a few moments, then bring your hand near or touch quickly and carefully: the tube must become warm. Then switch it off.",
+  "Or watch the current reading when you switch it on: it must change; if it does not, the circuit is open.",
+  "If the breaker opens, inspect the wire's continuity and the ground first, then the element.",
+  "Inspect the connector at the top of the mast: no moisture, no corrosion and no dark colour from heat."
+ ],
+ "pilot_notes_ar": [
+  "افحصه قبل كل رحلة قد تمر بغيم بارد: لن يخبرك مؤشر السرعة بأنه معطل.",
+  "لا تنسه مشغلاً على الأرض، ولا تضع الغطاء على أنبوب ما زال حاراً.",
+  "إن تعطل وأنت تقترب من رطوبة باردة فغيّر طريقك؛ وحتى وهو يعمل، ليس إذناً بالطيران في الجليد."
+ ],
+ "pilot_notes_en": [
+  "Check it before every flight that may pass through cold cloud: the airspeed indicator will not tell you that it has failed.",
+  "Do not forget it switched on on the ground, and do not put the cover on a tube that is still hot.",
+  "If it fails while you approach cold moisture, change your route; and even when it works it is not a permission to fly in icing."
+ ],
+ "related": [
+  "pitot_static",
+  "pitot_heat_switch",
+  "pitot_mast",
+  "pitot_drain_hole"
+ ],
+ "lessons": [
+  "E132",
+  "E094",
+  "P024",
+  "P049",
+  "P004"
+ ],
+ "facts_used": [
+  "cb.pitot_heat_nav3",
+  "cb.pitot_heat"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-59; Section 4, p. 4-8; Section 6, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-41"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-12 to 10-13 and Figure 10-23"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-19 and 12-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل العنصر: سلك ملفوف داخل الجدار خلف الفتحة، وعدد لفاته.",
+   "reason": "الدليل يذكر عنصر تسخين داخل جسم الأنبوب ولا يرسمه؛ الشكل من اختيار الرسم ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الوصلة الكهربائية عند أعلى الحامل داخل الجناح.",
+   "reason": "من اختيار الرسم؛ تُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "هل يُبدَّل العنصر وحده على 172S أم يُبدَّل الأنبوب كله.",
+   "reason": "AC 43.13 يذكر النوعين عموماً؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "القاطع {{fact:cb.pitot_heat_nav3}} لطراز الشاشات و{{fact:cb.pitot_heat}} للعدادات الدائرية.",
+   "reason": "يختلف حسب سنة الصنع؛ يُطابق مع دليل الطائرة المعينة."
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "elevator_hinge_bolt",
+ "no": 468,
+ "section": 1,
+ "group": "HH",
+ "ata": "27",
+ "name_ar": "برغي مفصل الرافع",
+ "name_en": "Elevator hinge bolt",
+ "function_ar": "محور صغير يمر في حاملي المفصلة، فيحمل الرافع على المثبت الأفقي ويدور السطح حوله.",
+ "function_en": "A small axle through the two brackets of the hinge; it carries the elevator on the horizontal stabilizer, and the surface turns about it.",
+ "description_ar": "برغي مفصل الرافع (Elevator hinge bolt, ATA 27) هو محور الدوران نفسه. يمر في ذراعي الحامل المتحرك وفي اللسان الثابت بينهما، فيدور الرافع حوله. وتحاول القوى أن تقصّه من جانبه، لا أن تشده على طوله، ولهذا ليس عمله أن يضغط الذراعين بقوة. إذا شُدّ أكثر من اللازم ثقلت الحركة، وإذا تُرك بلا تأمين خرج. الحل صامولة تاجية ومسمار فاصل (Cotter pin) يمر في طرف البرغي، فتبقى الصامولة في مكانها من غير ضغط. وتقول نشرة الصيانة العامة إن الصامولة ذاتية القفل وحدها لا تُستعمل على جزء يدور. وبراغي الرافع كلها على خط واحد، فإذا خرج واحد عن الخط قاومته البقية. مثال من الورشة: بعد تركيب الرافع صار يتحرك بثقل، وشكّ الطالب في الكابل. فصل الفني الكابل فبقي الثقل، فعرف أن السبب في المفاصل: حلقة رُكّبت في الجهة الخطأ سحبت حاملاً عن خطه.",
+ "description_en": "The elevator hinge bolt (ATA 27) is the axis of rotation itself. It passes through the two ears of the moving bracket and the fixed tongue between them, and the elevator turns about it. The forces try to cut it from the side and not to stretch it, so its job is not to squeeze the ears hard. If it is tightened too much the movement becomes heavy, and if it is left without locking it comes out. The answer is a castle nut and a cotter pin through the end of the bolt, so the nut stays in place without squeezing. The general maintenance circular says that a self-locking nut alone is not used on a part that turns. All the elevator bolts are on one line, and if one leaves the line the others resist it. A shop example: after the elevator was fitted it moved heavily, and the student suspected the cable. The technician disconnected the cable and the heaviness stayed, so he knew that the cause was in the hinges: a washer fitted on the wrong side had pulled a bracket off its line.",
+ "location_ar": "في كل مفصلة بين الحافة الخلفية للمثبت الأفقي ومقدمة الرافع، على خط المفصلة في النصفين.",
+ "location_en": "In each hinge between the trailing edge of the horizontal stabilizer and the front of the elevator, on the hinge line of the two halves.",
+ "mesh_nodes": [
+  "elevator_hinge_bolt"
+ ],
+ "camera": {
+  "pos": [
+   -4.72,
+   1.21,
+   1.65
+  ],
+  "target": [
+   -4.55,
+   0.88,
+   1.46
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.11
+ ],
+ "inspection_ar": [
+  "في كل مفصل رأس وصامولة ومسمار فاصل، وطرفا المسمار مثنيان ولا يلمسان شيئاً يتحرك.",
+  "أمسك الرافع قرب المفصل وحرّكه برفق في كل اتجاه. الارتخاء يعني برغياً أو ثقباً أو محملاً مهترئاً، ويُقارن بدليل الصيانة.",
+  "ابحث عن غبار داكن أو أثر بني عند المفصل، فهو معدن مبري أو صدأ.",
+  "إذا أُخرج البرغي فافحص ساقه: حز أو لمعان في جهة واحدة يعني استبداله بالنوع المحدد.",
+  "سجّل ترتيب الحلقات عند الفك وأعدها كما كانت، وركّب مسماراً فاصلاً جديداً."
+ ],
+ "inspection_en": [
+  "In each hinge there is a head, a nut and a cotter pin, and the two ends of the pin are bent and touch nothing that moves.",
+  "Hold the elevator near the hinge and move it gently in every direction. Looseness means a worn bolt, hole or bearing, and is compared with the maintenance manual.",
+  "Look for dark dust or a brown trace at the hinge: it is worn metal or rust.",
+  "If the bolt is taken out, inspect its shank: a groove or a shine on one side means that it is replaced by the specified type.",
+  "Record the order of the washers when you take it apart, put them back as they were, and fit a new cotter pin."
+ ],
+ "pilot_notes_ar": [
+  "في جولة الفحص انظر إلى كل مفصل وليس إلى أقربها فقط، وتأكد أن برغيه في مكانه.",
+  "بعد الوقوف في ريح قوية يطلب الدليل عناية خاصة بالمفاصل وحواملها. ابدأ بالبراغي.",
+  "نقرة أو صرير عند تحريك الرافع برفق خبر للصيانة. لا تزيّت المفصل من عندك."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look at every hinge and not only at the nearest one, and make sure that its bolt is in place.",
+  "After parking in a strong wind the manual asks for special attention to the hinges and their brackets. Start with the bolts.",
+  "A click or a squeak when you move the elevator gently is news for maintenance. Do not oil the hinge on your own."
+ ],
+ "related": [
+  "elevator_hinge",
+  "elevator",
+  "elevator_spar",
+  "stabilizer_spar",
+  "rudder_hinge_bolt",
+  "aileron_hinge_pin"
+ ],
+ "lessons": [
+  "E158",
+  "E028",
+  "E030",
+  "E049",
+  "E033",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8 and 4-25"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-64, p. 7-11; par. 7-103, p. 7-17"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-39 and 7-42"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصل الرافع يدور على برغي بصامولة تاجية ومسمار فاصل، وعدد البراغي واتجاه رؤوسها كما رُسمت.",
+   "reason": "الدليلان يذكران المفصلات وحواملها ولا يصفان ما يمر فيها. الصامولة التاجية والمسمار الفاصل اختيار يوافق نشرة الصيانة العامة للأجزاء التي تدور. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "كل براغي الرافع على خط واحد يقاوم من يخرج عنه، ومثال الحلقة في الجهة الخطأ.",
+   "reason": "من هندسة المفصلات عموماً، والمثال تعليمي وليس حادثة موثقة. مكان الحلقات في هذه الطائرة من كتالوج القطع."
+  }
+ ]
+}

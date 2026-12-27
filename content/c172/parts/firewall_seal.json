@@ -1,0 +1,99 @@
+{
+ "id": "firewall_seal",
+ "no": 449,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "مانع تسرب فتحة الحاجز الناري",
+ "name_en": "Firewall pass-through seal",
+ "function_ar": "جلبة تملأ الفتحة حول حزمة الأسلاك في الجدار الناري: تحمي العازل، وتمنع اللهب والعادم من العبور.",
+ "function_en": "A grommet that fills the opening around the wire bundle in the firewall: it protects the insulation and stops flame and exhaust gas from passing.",
+ "description_ar": "مانع تسرب فتحة الحاجز الناري (Firewall pass-through seal, ATA 53) جلبة مرنة تجلس في ثقب الجدار وتحضن ما يعبره. الجدار الناري قطعة عملها أن تكون بلا فتحات، لكن المحرك يحتاج أسلاكاً وخطوطاً وكابلات تعبر إليه. فكل عبور تسوية: ثقب لا بد منه، ومانع يعيد غلقه. وللمانع عملان. الأول حماية الحزمة من حافة المعدن الحادة، ويطلب كتاب هيكل الطائرة ذلك في كل ثقب تعبره أسلاك. والثاني إغلاق الفراغ: يذكر AC 43.13 أن العادم المتسرب يدخل المقصورة من موانع ناقصة في فتحات الجدار، ومعه أول أكسيد الكربون الذي لا لون له ولا رائحة. القطعة المعروضة حول الحزمة الرئيسية التي تخرج من وحدة توزيع الطاقة. مثال من الورشة: أضاف فني سلكاً لجهاز جديد فأخرج الجلبة ولم يعدها. بعد أسبوع أعطى كاشف أول أكسيد الكربون إنذاراً في التسلق. كان الجهاز يعمل جيداً، والثقب أيضاً.",
+ "description_en": "The firewall pass-through seal (ATA 53) is a flexible grommet that sits in the hole of the wall and hugs what passes through it. The firewall is a part whose work is to have no openings, but the engine needs wires, lines and cables that cross to it. So every crossing is a compromise: a hole that must exist and a seal that closes it again. The seal has two jobs. The first is to protect the bundle from the sharp edge of the metal, and the airframe handbook asks for this at every hole that wires pass. The second is to close the gap: AC 43.13 says that leaking exhaust gas enters the cabin through defective seals at firewall openings, and with it comes carbon monoxide, which has no colour and no smell. The part shown is around the main bundle that leaves the power distribution unit. Example from the workshop: a mechanic added a wire for a new unit, took out the grommet and did not put it back. A week later the carbon monoxide detector gave an alarm in the climb. The unit was working well, and so was the hole.",
+ "location_ar": "في ثقب بالجدار الناري حول حزمة الأسلاك الرئيسية، ولها شفة على وجهي الصفيحة. في المجسّم على الجهة اليسرى.",
+ "location_en": "In a hole of the firewall around the main wire bundle, with a lip on both faces of the sheet. In the model it is on the left side.",
+ "mesh_nodes": [
+  "firewall_seal"
+ ],
+ "camera": {
+  "pos": [
+   0.93,
+   1.25,
+   -0.03
+  ],
+  "target": [
+   1.29,
+   1.12,
+   -0.2
+  ]
+ },
+ "explode": [
+  -0.15,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص المانع من جهة المحرك ومن تحت اللوحة: تصلب أو تشقق أو انكماش يترك فراغاً.",
+  "أطفئ إضاءة الهنجر وضع مصباحاً في جهة وانظر من الأخرى: كل نقطة ضوء ممر للعادم.",
+  "تأكد أن الحزمة ثابتة بمشبك قريب ولا تتكئ على المانع وحده.",
+  "بعد إزالة سلك أو جهاز أغلق الفتحة غير المستعملة بما يقبله الدليل للجدار الناري، لا بأي مادة لينة."
+ ],
+ "inspection_en": [
+  "Check the seal from the engine side and from under the panel: hardening, cracking or shrinking leaves a gap.",
+  "Turn off the hangar lights, put a lamp on one side and look from the other: every point of light is a path for exhaust gas.",
+  "Make sure that the bundle is held by a clamp nearby and does not lean on the seal alone.",
+  "After removing a wire or a unit close the unused opening with what the manual accepts for the firewall, not with any soft material."
+ ],
+ "pilot_notes_ar": [
+  "رائحة عادم في المقصورة أو إنذار كاشف أول أكسيد الكربون: أغلق حرارة المقصورة وافتح الهواء النقي واهبط، ثم اطلب فحص موانع الجدار مع العادم.",
+  "لا ترى هذا المانع في الفحص الخارجي، فاسأل عنه بعد كل تركيب جهاز جديد."
+ ],
+ "pilot_notes_en": [
+  "A smell of exhaust in the cabin or an alarm of the carbon monoxide detector: shut the cabin heat, open the fresh air and land, then ask for a check of the firewall seals together with the exhaust.",
+  "You do not see this seal on the walk-around, so ask about it after every installation of a new unit."
+ ],
+ "related": [
+  "firewall",
+  "wire_harness",
+  "power_distribution_jbox",
+  "firewall_stiffener",
+  "muffler_heat_shroud"
+ ],
+ "lessons": [
+  "E099",
+  "E080",
+  "E092",
+  "E159",
+  "P027"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-44 to 7-47 (Figure 7-7)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-82 and 9-92"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, paragraphs 8-45 to 8-47, p. 8-23 (exhaust systems)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-24; Chapter 8, p. 8-4"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 17, p. 17-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع عبور الحزمة في الجدار وشكل المانع ومادته.",
+   "reason": "الدليل يضع وحدة توزيع الطاقة على جهة المحرك والقواطع والأجهزة داخل المقصورة، فلا بد أن تعبر الأسلاك الجدار. أما الموضع وشكل المانع ومادته فمن الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

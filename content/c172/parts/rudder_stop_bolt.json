@@ -1,0 +1,117 @@
+{
+ "id": "rudder_stop_bolt",
+ "no": 478,
+ "section": 1,
+ "group": "HH",
+ "ata": "27",
+ "name_ar": "برغي حد حركة دفة الاتجاه",
+ "name_en": "Rudder stop bolt",
+ "function_ar": "برغي يقف عنده ذراع دفة الاتجاه في نهاية حركته، واحد لليمين وواحد لليسار.",
+ "function_en": "A bolt against which the rudder arm rests at the end of its movement, one for the right and one for the left.",
+ "description_ar": "برغي حد حركة دفة الاتجاه (Rudder stop bolt, ATA 27) يحدد كم تستطيع الدفة أن تدور. في المجسّم برغيان أمام الذراع الذي في أسفل الدفة، فإذا تقدم أحد طرفي الذراع إلى آخره وقف على البرغي الذي أمامه. والمصدّ هنا ليس حماية فقط. يطلب دليل الطائرة في الخروج من الدوران اللولبي (Spin) أن تُدفع الدواسة المعاكسة حتى تصل الدفة إلى مصدّها، ثم تُدفع عجلة التحكم. فالمصدّ يقول للطيار إنه أعطى كل ما عند الدفة. لذلك إذا ضُبط مبكراً نقص من قوة الدفة يوم تحتاج إليها. مثال من الورشة: وصلت الدفة إلى مصدّها في اليمين قبل اليسار بحركة الدواستين نفسها. أراد الطالب أن يغيّر طول البرغي. أوقفه الفني، لأن ترتيب العمل في كتاب الهياكل يبدأ بالوسط، ثم شد الكابلات، والمصدّات آخر خطوة.",
+ "description_en": "The rudder stop bolt (ATA 27) sets how far the rudder can turn. The model has two bolts ahead of the arm at the bottom of the rudder; when one end of the arm goes fully forward it rests on the bolt ahead of it. A stop here is not only protection. For recovery from a spin the airplane's manual asks for the opposite pedal to be pushed until the rudder reaches its stop, and then for the control wheel to be pushed. So the stop tells the pilot that he has given all that the rudder has. If it is set too early, it takes away from the strength of the rudder on the day you need it. A shop example: with the same movement of the pedals the rudder reached its stop on the right before the left. The student wanted to change the length of the bolt. The technician stopped him, because the order of work in the airframe handbook begins with neutral, then the tension of the cables, and the stops are the last step.",
+ "location_ar": "عند نهاية مخروط الذيل تحت المثبت الأفقي، على حامل أمام ذراع الكابلات في أسفل دفة الاتجاه، واحد على كل جانب.",
+ "location_en": "At the end of the tailcone under the horizontal stabilizer, on a bracket ahead of the arm of the cables at the bottom of the rudder, one on each side.",
+ "mesh_nodes": [
+  "rudder_stop_bolt"
+ ],
+ "camera": {
+  "pos": [
+   -4.66,
+   1.08,
+   0.16
+  ],
+  "target": [
+   -4.38,
+   0.81,
+   0
+  ]
+ },
+ "explode": [
+  0.02,
+  -0.24,
+  0
+ ],
+ "inspection_ar": [
+  "ادفع الدواستين إلى نهايتيهما وزميلك عند الذيل: تصل الدفة إلى مصدّها في الجهتين ولا تحتك بشيء قبله.",
+  "انظر إلى رأس كل برغي ووجه الذراع: تفلطح أو انثناء يعني ضربة ريح أو سحباً تجاوز الحد.",
+  "افحص الحامل الذي يقف عليه البرغيان وما يثبّته.",
+  "تأكد أن الصواميل محكمة. برغي يدور وحده يغيّر مدى الدفة.",
+  "بعد أي ضبط تُقاس الزاويتان وتُقارنان بدليل الصيانة، ويراجع العمل شخص ثانٍ."
+ ],
+ "inspection_en": [
+  "Push the pedals to both ends with a colleague at the tail: the rudder reaches its stop on both sides and rubs on nothing before it.",
+  "Look at the head of each bolt and the face of the arm: flattening or bending means a blow from the wind or towing beyond the limit.",
+  "Inspect the bracket on which the two bolts stand and what holds it.",
+  "Make sure that the nuts are tight. A bolt that turns by itself changes the travel of the rudder.",
+  "After any adjustment the two angles are measured and compared with the maintenance manual, and a second person checks the work."
+ ],
+ "pilot_notes_ar": [
+  "بعد وقوف الطائرة في ريح قوية انظر إلى المصدّين والمفاصل قبل أن تحرك الدواستين.",
+  "في الخروج من الدوران اللولبي ادفع الدواسة المعاكسة حتى المصدّ وأمسكها، كما في دليل طائرتك.",
+  "ركّب قفل الدفة الخارجي إذا توقعت ريحاً قوية. المصدّ يوقف الدفة ولا يمنع الضربة."
+ ],
+ "pilot_notes_en": [
+  "After the airplane has stood in a strong wind look at the two stops and the hinges before you move the pedals.",
+  "In a spin recovery push the opposite pedal to the stop and hold it, as in your airplane's manual.",
+  "Fit the external rudder lock if you expect a strong wind. The stop halts the rudder and does not prevent the blow."
+ ],
+ "related": [
+  "rudder",
+  "rudder_spar",
+  "rudder_cable",
+  "rudder_pedals",
+  "elevator_stop_bolt",
+  "rudder_hinge_bolt"
+ ],
+ "lessons": [
+  "E053",
+  "E050",
+  "E179",
+  "P017",
+  "P213",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-25 and 4-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, pp. 8-10 and 8-11"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-43, 2-51 and 2-52"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مصدّا الدفة برغيان قابلان للضبط على حامل أمام الذراع تحت المثبت الأفقي.",
+   "reason": "دليل NAV3 يذكر مصدّات أسطح التحكم ويذكر مصدّ الدفة في الخروج من الدوران، ولا يصف شكلها أو مكانها. كتاب الهياكل يذكر مصدّات قابلة للضبط وغير قابلة. الشكل والمكان والعدد من اختيار الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الزاوية التي تقف عندها الدفة في المجسّم.",
+   "reason": "هي مدى حركة العرض في المجسّم وليست حد الطائرة. الحدود من شهادة النوع ودليل الصيانة، ولم تُكتب هنا."
+  },
+  {
+   "claim_ar": "مثال الوصول إلى المصدّ في جهة قبل الأخرى.",
+   "reason": "ترتيب الضبط من كتاب الهياكل. القصة نفسها مثال تعليمي."
+  }
+ ]
+}

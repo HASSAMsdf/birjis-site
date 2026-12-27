@@ -1,0 +1,8 @@
+[
+ {"id": "float_chamber", "en": "Float chamber", "ar": "حجرة العوامة", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "float_needle_valve", "en": "Needle valve (float chamber)", "ar": "الصمام الإبري", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "discharge_nozzle", "en": "Discharge nozzle (carburetor)", "ar": "فوهة التفريغ", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "carb_air_bleed", "en": "Air bleed", "ar": "نزف الهواء", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "idling_jet", "en": "Idling jet", "ar": "فوهة الخمول", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "accelerating_pump", "en": "Accelerating pump", "ar": "مضخة التسريع", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

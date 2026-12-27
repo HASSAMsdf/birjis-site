@@ -1,0 +1,119 @@
+{
+ "id": "rudder_cable",
+ "no": 479,
+ "section": 1,
+ "group": "HH",
+ "ata": "27",
+ "name_ar": "كابل دفة الاتجاه",
+ "name_en": "Rudder cable",
+ "function_ar": "كابلان متقابلان من الدواستين إلى دفة الاتجاه، يسحب كل واحد طرف الذراع الذي في جهته.",
+ "function_en": "Two opposite cables from the pedals to the rudder; each pulls the end of the arm on its own side.",
+ "description_ar": "كابل دفة الاتجاه (Rudder cable, ATA 27) يصل بين قدمي الطيار وآخر الطائرة. لكل دواسة كابل: تدفع اليمنى فيسحب الكابل الأيمن طرف الذراع الأيمن إلى الأمام، فتذهب الحافة الخلفية للدفة إلى اليمين ويتبعها الأنف. والكابل الأيسر يعود إلى الخلف في اللحظة نفسها. ويُظهر رسم الدليل الكابلين يمضيان جنباً إلى جنب تحت الأرضية ثم في مخروط الذيل، فوق أزواج من البكرات، حتى أسفل الدفة. ولأنهما متجاوران ومتشابهان، تنبّه نشرة الصيانة العامة إلى خطأين بعد العمل: كابلان متوازيان التف أحدهما على الآخر، وكابلان رُبطا بالعكس. مثال من الورشة: شعر الطيار بنبضة في الدواسة اليمنى عند الموضع نفسه كل مرة. وجد الفني بكرة لا تدور، والكابل ينزلق فوق بقعة مسطحة فيها. استبدل البكرة ثم فحص الكابل الذي كان يحتك بها، ولم يكتفِ بواحد منهما.",
+ "description_en": "The rudder cable (ATA 27) joins the pilot's feet and the far end of the airplane. Each pedal has a cable: you push the right one, the right cable pulls the right end of the arm forward, the trailing edge of the rudder goes to the right and the nose follows. The left cable goes back at the same moment. The drawing in the manual shows the two cables running side by side under the floor and then in the tailcone, over pairs of pulleys, to the bottom of the rudder. Because they are neighbours and look alike, the general maintenance circular warns of two mistakes after work: parallel cables with one twisted around the other, and cables connected in reverse. A shop example: a pilot felt a pulse in the right pedal at the same place each time. The technician found a pulley that did not turn, with the cable sliding over a flat spot in it. He replaced the pulley and then inspected the cable that had rubbed on it, and was not content with one of them.",
+ "location_ar": "من الدواستين تحت أرضية المقصورة إلى مؤخرة مخروط الذيل. في المجسّم يبدأ الجزء المعروض تحت الأرضية خلف الدواستين وينتهي عند الذراع في أسفل الدفة.",
+ "location_en": "From the pedals under the cabin floor to the rear of the tailcone. In the model the part shown begins under the floor behind the pedals and ends at the arm at the bottom of the rudder.",
+ "mesh_nodes": [
+  "rudder_cable"
+ ],
+ "camera": {
+  "pos": [
+   -4.11,
+   1.23,
+   0.55
+  ],
+  "target": [
+   -4.33,
+   0.8,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الكابلين حيث يمران على البكرات وقرب نهايتيهما المكبوستين، بالقماشة ثم بالنظر.",
+  "افحص الطرفين عند ذراع الدفة: المسمار وتأمينه موجودان، والوصلة تدور بحرية.",
+  "تتبع كل كابل وحده من أوله إلى آخره: لا يلتف على جاره ولا يلمس كابلات الرافع.",
+  "أدر البكرات وابحث عن بقعة مسطحة أو مجرى متآكل من جهة واحدة، فهي تتلف الكابل الجديد أيضاً.",
+  "بعد أي عمل يراجع شخص ثانٍ الاتجاه: الدواسة اليمنى تحرك الحافة الخلفية إلى اليمين.",
+  "الدواستان في الوسط والدفة في الوسط. الفرق يُضبط حسب دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Inspect the two cables where they pass over the pulleys and near their swaged ends, with a cloth and then by eye.",
+  "Inspect the two ends at the rudder arm: the pin and its locking are present, and the joint turns freely.",
+  "Follow each cable alone from beginning to end: it is not twisted around its neighbour and does not touch the elevator cables.",
+  "Turn the pulleys and look for a flat spot or a groove worn on one side, because they spoil a new cable as well.",
+  "After any work a second person checks the direction: the right pedal moves the trailing edge to the right.",
+  "Pedals in the middle, rudder in the middle. A difference is adjusted by the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "انتبه إلى إحساس قدميك في أول الدرج: حركة ناعمة بلا نبض ولا احتكاك.",
+  "صوت من تحت الأرضية مع حركة الدواسة يُبلَّغ قبل الطيران.",
+  "لا تترك شيئاً سائباً عند الدواستين، فقد يقف في طريق الحركة."
+ ],
+ "pilot_notes_en": [
+  "Pay attention to the feeling in your feet at the start of taxiing: smooth movement without pulses or rubbing.",
+  "A sound from under the floor when a pedal moves is reported before flight.",
+  "Leave nothing loose near the pedals: it may stand in the way of the movement."
+ ],
+ "related": [
+  "rudder",
+  "control_cable",
+  "rudder_pedals",
+  "pulley",
+  "turnbuckle",
+  "rudder_spar"
+ ],
+ "lessons": [
+  "E052",
+  "E050",
+  "E047",
+  "E053",
+  "E179",
+  "P078"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149, pp. 7-35 to 7-38"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-39 to 2-44"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-1"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أماكن البكرات وعددها والمسافة بين الكابلين كما رُسمت.",
+   "reason": "الطريق العام من رسم الدليلين (الشكل 7-1)، وهو رسم منظوري بلا مقاسات. المواضع الدقيقة من اختيار الرسم داخل المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "طرف كل كابل شوكة بمسمار على ذراع الدفة.",
+   "reason": "كتاب الهياكل يصف نهايات بشوكة عموماً. نوع النهاية في هذه الطائرة غير مذكور في مصدر عام. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال البكرة التي لا تدور والنبضة في الدواسة.",
+   "reason": "أثر البكرة العالقة من نشرة AC 43.13 وكتاب الهياكل. القصة نفسها مثال تعليمي."
+  }
+ ]
+}

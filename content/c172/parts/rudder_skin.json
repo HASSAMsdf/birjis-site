@@ -1,0 +1,129 @@
+{
+ "id": "rudder_skin",
+ "no": 474,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "صفيحة دفة الاتجاه",
+ "name_en": "Rudder skin",
+ "function_ar": "صفيحة رقيقة تلتف حول دفة الاتجاه من جهة إلى جهة وتعطيها سطحها الذي يدفعه الهواء.",
+ "function_en": "A thin sheet wrapped around the rudder from one side to the other; it gives the rudder the surface that the air pushes.",
+ "description_ar": "صفيحة دفة الاتجاه (Rudder skin, ATA 55) لوح يلتف حول الدفة، ومعه صفيحة مشكّلة لحافتها الأمامية كما يصف دليل المعلومات. وفي أسفل الحافة الخلفية لسان صغير يُضبط على الأرض (Ground adjustable trim tab). يثنيه الفني قليلاً لتطير الطائرة مستقيمة بلا ضغط على الدواسة. ودفة الاتجاه سطح قائم، فالماء الذي يدخلها ينزل إلى أسفلها، وهناك يبدأ البحث عن التآكل. وكل ما يضاف إلى الصفيحة خلف خط المفصلة، ولو طبقة طلاء، يغيّر توازن الدفة. في المجسّم رُسمت أضلاع خفيفة عليها مثل صفيحة الرافع، أما الدليل فلا يقول إن صفيحة الدفة مضلّعة. مثال من الساحة: رأى أحدهم اللسان الصغير منحنياً فظنه أثر ضربة وقوّمه بيده. في الرحلة التالية احتاج الطيار إلى ضغط دائم على دواسة واحدة. كان الانحناء ضبطاً مقصوداً.",
+ "description_en": "The rudder skin (ATA 55) is a panel wrapped around the rudder, with a formed sheet for its leading edge, as the information manual describes. At the bottom of the trailing edge there is a small tab that is set on the ground (ground adjustable trim tab). The technician bends it a little so that the airplane flies straight without pressure on a pedal. The rudder is an upright surface, so water that enters it runs to its bottom, and the search for corrosion begins there. Anything added to the skin behind the hinge line, even a coat of paint, changes the balance of the rudder. In the model light ridges are drawn on it like those of the elevator skin, but the manual does not say that the rudder skin is corrugated. A ramp example: someone saw the small tab bent, thought it was the trace of a blow, and straightened it by hand. On the next flight the pilot needed constant pressure on one pedal. The bend had been a deliberate setting.",
+ "location_ar": "جانبا دفة الاتجاه من خلف خط المفصلات إلى الحافة الخلفية، بين أسفلها وامتداد ثقل الموازنة في أعلاها. تتحرك مع الدفة.",
+ "location_en": "The two sides of the rudder from behind the hinge line to the trailing edge, between its bottom and the balance weight extension at its top. It moves with the rudder.",
+ "mesh_nodes": [
+  "rudder_skin"
+ ],
+ "camera": {
+  "pos": [
+   -6.51,
+   2.46,
+   3.12
+  ],
+  "target": [
+   -5.1,
+   1.53,
+   0
+  ]
+ },
+ "explode": [
+  -0.42,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الحافة الخلفية من الأسفل إلى الأعلى: لا شق ولا انبعاج ولا برشامة مرتخية.",
+  "افحص الصفيحة حول حوامل المفاصل وعند حافتها السفلى، فهناك تجتمع الأحمال والماء.",
+  "قارن الجهتين بضوء مائل، فأثر الضربة قد يظهر في الجهة المقابلة.",
+  "اللسان الأرضي يُضبط حسب دليل الصيانة وبعد ملاحظة مكتوبة من الطيار، لا بالنظر.",
+  "بعد أي رقعة أو طلاء يُفحص توازن الدفة قبل تركيبها."
+ ],
+ "inspection_en": [
+  "Inspect the trailing edge from bottom to top: no crack, no dent and no loose rivet.",
+  "Inspect the skin around the hinge brackets and at its lower edge, where the loads and the water meet.",
+  "Compare the two sides with a low-angle light, because the trace of a blow may show on the opposite side.",
+  "The ground adjustable tab is set by the maintenance manual and after a written note from the pilot, not by eye.",
+  "After any patch or painting the balance of the rudder is checked before it is fitted."
+ ],
+ "pilot_notes_ar": [
+  "حرّك الدفة برفق في جولة الفحص، ولا تمسكها من اللسان الصغير.",
+  "إذا احتجت إلى ضغط دائم على دواسة في الطيران المستوي فاكتب ذلك للصيانة، ولا تثنِ اللسان بنفسك.",
+  "أزل الثلج والجليد عن الدفة كلها، وتأكد أنه لا شيء منه في داخلها."
+ ],
+ "pilot_notes_en": [
+  "Move the rudder gently on the walk-around, and do not hold it by the small tab.",
+  "If you need constant pressure on a pedal in level flight, write it down for maintenance, and do not bend the tab yourself.",
+  "Remove snow and ice from the whole rudder, and make sure that there is none inside it."
+ ],
+ "related": [
+  "rudder",
+  "rudder_spar",
+  "rudder_rib",
+  "rudder_horn_balance",
+  "fin_skin",
+  "elevator_skin"
+ ],
+ "lessons": [
+  "E050",
+  "E046",
+  "E042",
+  "E044",
+  "P014",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-48"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-23 to 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-36"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-92 and 4-108"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-11 to 6-12"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الأضلاع الخفيفة على صفيحة الدفة وعددها.",
+   "reason": "الدليلان يصفان صفيحتي الرافع بالتضليع V ويصفان صفيحة دفة الاتجاه بأنها ملتفة فقط. رُسمت الأضلاع لأن المجسّم مرسوم بها. تُطابق مع صورة الطائرة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "اللوح قطعة واحدة تلتف حول الحافة الخلفية، وحدوده كما رُسمت.",
+   "reason": "الدليلان يقولان إنه ملتف ولا يحددان أين تقع وصلاته. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الماء يجتمع في أسفل الدفة.",
+   "reason": "استنتاج من وضعها القائم. كتاب الهياكل يقول إن الرطوبة تجتمع في الجيوب والزوايا والحافات الخلفية عموماً."
+  },
+  {
+   "claim_ar": "مثال اللسان الذي قُوّم باليد.",
+   "reason": "الدليلان يثبتان اللسان المضبوط على الأرض. القصة نفسها مثال تعليمي."
+  }
+ ]
+}

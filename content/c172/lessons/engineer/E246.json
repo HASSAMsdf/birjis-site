@@ -1,0 +1,331 @@
+{
+ "id": "E246",
+ "track": "engineer",
+ "section": 1,
+ "module": "E27",
+ "order": 213,
+ "title_ar": "سوائل الهيدروليك ولماذا لا تُخلط",
+ "title_en": "Hydraulic fluids and why they are never mixed",
+ "ata": [
+  "32",
+  "12"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يميّز عائلات السوائل الهيدروليكية الثلاث",
+  "أن يشرح لماذا يفسد السائل الخطأ الحلقة المطاطية",
+  "أن يسمي السائل الذي تستعمله مكابح 172S ودعامة أنفها ومصدره",
+  "أن يتأكد من نوع السائل بالترتيب الصحيح قبل أن يعبّئ",
+  "أن يذكر ما يلزم إذا دخل سائل خطأ"
+ ],
+ "objectives_en": [
+  "Tell apart the three families of hydraulic fluid",
+  "Explain why the wrong fluid spoils the rubber ring",
+  "Name the fluid that the brakes and the nose strut of the 172S use, and where that is written",
+  "Make sure of the type of fluid before filling, in the right order",
+  "State what must be done if a wrong fluid got in"
+ ],
+ "summary_ar": "علبتان على الرف وخزان ناقص. تعرف عائلات السوائل الثلاث، ولماذا يتلف السائل الخطأ حلقة مطاطية لا تراها، وما الذي تستعمله مكابح السيسنا، وماذا يحدث إن أخذت العلبة الأقرب.",
+ "summary_en": "Two cans on the shelf and a low reservoir. You learn the three families of fluid, why the wrong one spoils a rubber ring that you cannot see, what the Cessna's brakes use, and what happens if you take the nearest can.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ملعقة واحدة من العلبة الخطأ",
+   "heading_en": "One spoonful from the wrong can",
+   "text": "خزان مكبح السيسنا ناقص قليلاً. على الرف علبتان، وفي كل منهما سائل هيدروليكي (Hydraulic fluid). كلاهما زلق، وكلاهما لا ينضغط تقريباً. تأخذ الأقرب إليك.\n\nلا يحدث شيء في ذلك اليوم. ثم يظهر خيط من السائل عند العجلة، وتنزل الدواسة. لم ينكسر شيء. العلبة هي العطل.\n\nطلبت منك دروس سابقة أن تستعمل السائل المحدد وحده. هنا تعرف السبب.",
+   "text_en": "The brake reservoir of the Cessna is a little low. There are two cans on the shelf, and each holds hydraulic fluid. Both are slippery, and both hardly compress. You take the one nearest to you.\n\nNothing happens that day. Then a thread of fluid appears at the wheel, and the pedal sinks. Nothing has broken. The can is the fault.\n\nEarlier lessons told you to use only the specified fluid. Here you learn the reason."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث عائلات",
+   "heading_en": "Three families",
+   "text": "السائل المعدني (Mineral-base fluid) يُصنع من البترول. يُصبغ بالأحمر، ورائحته قريبة من رائحة الزيت الذي يفك البراغي الصدئة (Penetrating oil). وهو أقدم الثلاثة، وتستعمله معظم الطائرات الصغيرة. عيبه أنه يشتعل بسهولة.\n\nوالبولي ألفا أوليفين (Polyalphaolefin fluid) سائل صناعي صُنع ليقاوم الحريق أكثر. يعمل مع الحشوات نفسها التي تعمل مع المعدني، لكنه يثخن في البرد الشديد.\n\nوإستر الفوسفات (Phosphate ester fluid) سائل معظم طائرات النقل الكبيرة. يقاوم الحريق مقاومة عالية، لكنه قد يشتعل في ظروف معينة. ويفسده ماء الهواء الرطب، ويلين بعض الدهانات والمواد البلاستيكية.",
+   "text_en": "Mineral-base fluid is made from petroleum. It is dyed red, and it smells much like penetrating oil, the oil that frees rusty bolts. It is the oldest of the three, and most small aircraft use it. Its weakness is that it burns easily.\n\nPolyalphaolefin fluid is synthetic, made to resist fire better. It works with the same seals as the mineral fluid, but it thickens in severe cold.\n\nPhosphate ester fluid is the fluid of most large transport aircraft. It resists fire very well, but under certain conditions it can burn. Water from damp air spoils it, and it softens some paints and plastics."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تُخلط؟",
+   "heading_en": "Why are they never mixed?",
+   "text": "السبب الأول في السائل نفسه. المعدني وإستر الفوسفات تركيبان مختلفان، فلا يمتزجان. وقد يحدث بينهما تفاعل كيميائي. وحتى البولي ألفا أوليفين قد يفقد مقاومته للحريق إذا دخله سائل معدني.\n\nوالسبب الثاني أهم، وهو في المطاط. كل حلقة مطاطية (O-ring) صُنعت من مادة اختيرت لسائل محدد. حشوات المعدني من النيوبرين (Neoprene) أو البونا (Buna-N)، وهذه لا تتحمل إستر الفوسفات. وحشوات إستر الفوسفات من مطاط البيوتيل (Butyl) أو من الإيثيلين بروبيلين (Ethylene-propylene). والبيوتيل ينتفخ في سوائل البترول.\n\nفالسائل وحلقته زوج واحد. ضع أحدهما مع الزوج الآخر، فيفسد المطاط.",
+   "text_en": "The first reason is in the fluid itself. Mineral fluid and phosphate ester are two different make-ups, so they do not blend. A chemical reaction may take place between them. Even polyalphaolefin may lose its resistance to fire when mineral fluid gets into it.\n\nThe second reason matters more, and it is in the rubber. Each O-ring is made of a material chosen for a certain fluid. The seals for mineral fluid are neoprene or Buna-N, and these cannot stand phosphate ester. The seals for phosphate ester are butyl rubber or ethylene-propylene. And butyl swells in petroleum fluids.\n\nSo a fluid and its ring are one pair. Put one of them with the other pair, and the rubber is spoiled."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "fluid_and_ring",
+   "caption": "مكبحان مبسّطان، لكل واحد سائله وحلقته. الحلقة والانتفاخ مرسومان أكبر من الحقيقة، ولون إستر الفوسفات هنا للتمييز فقط.",
+   "caption_en": "Two simplified brakes, each with its own fluid and its own ring. The ring and its swelling are drawn larger than life, and the color of the phosphate ester here is only to tell it apart.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "لكل سائل حلقته. تدفع المكبسين فتخرج البطانتان، وترفع يدك فترجعان. الحلقتان سوداوان ومتشابهتان.",
+     "text_en": "Each fluid has its ring. You push the two pistons and the linings come out, and when you let go they return. The two rings are black and look alike."
+    },
+    {
+     "at": 0.19,
+     "show": 0.385,
+     "text": "أفرغنا المكبحين وبدّلنا السائلين. لا شيء يبدو مختلفاً في اللحظة الأولى.",
+     "text_en": "We drained the two brakes and exchanged the fluids. At first nothing looks different."
+    },
+    {
+     "at": 0.41,
+     "show": 0.5,
+     "text": "حلقة السائل المعدني تتلف في إستر الفوسفات، فيمر السائل من حولها وتبقى البطانة مكانها تقريباً.",
+     "text_en": "The ring for mineral fluid fails in phosphate ester, so the fluid gets past it and the lining hardly moves."
+    },
+    {
+     "at": 0.535,
+     "show": 0.63,
+     "text": "وحلقة البيوتيل تنتفخ في السائل المعدني، فيعلق المكبس. رفعت يدك وما زالت البطانة على القرص.",
+     "text_en": "And the butyl ring swells in mineral fluid, so the piston sticks. You have let go and the lining is still on the disc."
+    },
+    {
+     "at": 0.66,
+     "show": 0.91,
+     "text": "العلاج: إفراغ كامل، وحلقتان جديدتان، ثم السائل الصحيح لكل مكبح. الآن يعمل الاثنان.",
+     "text_en": "The cure: drain everything, fit two new rings, then the right fluid for each brake. Now both work."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي في السيسنا؟",
+   "heading_en": "What is in the Cessna?",
+   "text": "جدول الخدمة في دليل معلومات 172S يذكر مكانين فقط لهذا السائل: المكابح، ودعامة الأنف الممتصة للصدمات (Shock strut). والنوع في الاثنين واحد: {{fact:fluid.hydraulic}}، أي السائل المعدني الأحمر.\n\nفكل حشوة في الأسطوانتين الرئيسيتين وفي الكالبرين وفي دعامة الأنف اختيرت لهذا السائل. ولا تصلح مكانه علبة مكتوب عليها «سائل مكابح» من محل سيارات، ولا سائل من عربة خدمة طائرة نقل.",
+   "text_en": "The service table in the 172S information manual names only two places for this fluid: the brakes and the nose gear shock strut. The type is the same in both: {{fact:fluid.hydraulic}}, the red mineral fluid.\n\nSo every seal in the two master cylinders, in the two calipers and in the nose strut was chosen for this fluid. A can marked “brake fluid” from a car shop will not do in its place, and neither will the fluid from a transport aircraft's service cart."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة المكانين اللذين فيهما هذا السائل: دائرتا المكابح ودعامة الأنف",
+   "label_en": "Show on the aircraft the two places that hold this fluid: the brake circuits and the nose strut",
+   "parts": [
+    "brake_master_cylinder",
+    "brake_line",
+    "brake_caliper",
+    "nose_gear_strut"
+   ],
+   "mode": "system"
+  },
+  {
+   "type": "text",
+   "heading": "كيف تعرف ما في يدك؟",
+   "heading_en": "How do you know what you are holding?",
+   "text": "ابدأ من الورق: دليل الصيانة، أو اللوحة المثبتة عند الخزان أو على القطعة. ثم خذ السائل من علبته الأصلية التي عليها اسمه. وبعدها فقط انظر إلى لونه وشمّه من غير أن تقرّب أنفك منه.\n\nاللون يؤكد ولا يقرر. الأحمر يناسب المعدني. لكن السوائل الصناعية تُصبغ بألوان مختلفة، والبنفسجي والأخضر منها، والسائل القديم يغمق. فإن لم يطابق اللون ما كُتب على العلبة فتوقف. وإن كانت العلبة بلا اسم فلا تستعملها.",
+   "text_en": "Start from the paper: the maintenance manual, or the plate at the reservoir or on the unit. Then take the fluid from its original can with its name on it. Only after that look at its color and smell it, without bringing your nose close.\n\nColor confirms; it does not decide. Red fits mineral fluid. But synthetic fluids are dyed in different colors, purple and green among them, and old fluid turns darker. So if the color does not match what is written on the can, stop. And if the can has no name, do not use it."
+  },
+  {
+   "type": "steps",
+   "title": "إن دخل السائل الخطأ",
+   "title_en": "If the wrong fluid got in",
+   "items": [
+    "أوقف الطائرة عن الطيران، واكتب ما حدث. لا تنتظر أن يظهر تسرب.",
+    "لا تكتفِ بسحب السائل من الخزان أو بإخراج الهواء: السائل وصل إلى الخطوط والأسطوانات.",
+    "أفرغ السائل كله، واغسل الدائرة كما يصف الصانع.",
+    "غيّر كل الحشوات والحلقات التي لمسها، لا التي تسرب وحدها.",
+    "املأ بالسائل المحدد من علبة أصلية نظيفة، ثم أخرج الهواء (الدرس E248).",
+    "افحص التسرب والدواسة مضغوطة. وبعد التسجيل يعيد فني مؤهل الطائرة إلى الخدمة."
+   ],
+   "items_en": [
+    "Take the aircraft out of flying, and write down what happened. Do not wait for a leak to appear.",
+    "Do not stop at emptying the reservoir or bleeding the air: the fluid has reached the lines and the cylinders.",
+    "Drain all the fluid, and flush the circuit as the maker describes.",
+    "Change every seal and ring that it touched, not only the one that leaks.",
+    "Fill with the specified fluid from a clean original can, then bleed the air (lesson E248).",
+    "Look for leaks with the pedal pressed. After the record is made, a qualified mechanic returns the aircraft to service."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "سائل يشتعل ويؤذي",
+   "title_en": "A fluid that burns and hurts",
+   "text": "السائل المعدني سريع الاشتعال، فأبعده عن القرص الساخن وعن اللهب. والبس قفازين ونظارة واقية مع أي سائل هيدروليكي. إن دخل العين فاغسلها بالماء فوراً واطلب المساعدة الطبية. وأغلق العلبة بعد كل استعمال، فالغبار والرطوبة يفسدان السائل قبل أن يصل إلى الطائرة. هذا الدرس للتعليم فقط.",
+   "text_en": "Mineral fluid catches fire easily, so keep it away from a hot disc and from flames. Wear gloves and eye protection with any hydraulic fluid. If it gets into an eye, wash it with water at once and get medical help. Close the can after each use, because dust and damp spoil the fluid before it reaches the aircraft. This lesson is for teaching only."
+  },
+  {
+   "type": "check",
+   "q_ar": "وجدت في الخزان سائلاً أحمر، والعلبة التي في يدك فيها سائل أحمر بلا ملصق. هل تكمل النقص منها؟",
+   "q_en": "You find red fluid in the reservoir, and the can in your hand holds red fluid but has no label. Do you top up from it?",
+   "a_ar": "لا. اللون وحده لا يثبت النوع، وعلبة بلا اسم قد تكون فُتحت أو خُلطت. خذ علبة أصلية عليها الاسم الذي في الدليل. وابحث عن سبب النقص أيضاً: قد يكون تسرباً، وقد تكون البطانات اهترأت فتقدم المكبس وأخذ الكالبر سائلاً أكثر (الدرس E060).",
+   "a_en": "No. Color alone does not prove the type, and a can without a name may have been opened or mixed. Take an original can with the name that is in the manual. And look for the reason why the level is low: it may be a leak, or the linings may have worn, so that the piston has moved forward and the caliper has taken in more fluid (lesson E060)."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«كمية صغيرة لا تضر.» الحلقة لا تعرف الكمية. ما يلمسها هو ما يتلفها.\n\n«أفرغت الخطأ ووضعت الصحيح، فانتهى الأمر.» الحلقات التي لمسها السائل الخطأ ما زالت في مكانها.\n\n«المقاوم للحريق لا يشتعل.» مقاوم، وليس مانعاً. لكل سائل حد.\n\n«أضع نوعاً أفضل من المطلوب.» الأفضل هو ما كُتب في وثائق الطائرة. والبديل يحتاج إذناً مكتوباً فيها.",
+   "text_en": "“A small amount does no harm.” The ring knows nothing of amounts. What touches it is what spoils it.\n\n“I drained the wrong one and put in the right one, so it is over.” The rings that the wrong fluid touched are still in place.\n\n“Fire-resistant means it will not burn.” It resists fire; it is not fireproof. Every fluid has its limit.\n\n“I will put in something better than what is asked for.” The best is what is written in the aircraft's documents. A substitute needs written permission there."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "السوائل الهيدروليكية عائلات، والمعدني وإستر الفوسفات لا يمتزجان. ولكل واحد منهما حشواته، فالسائل الخطأ يتلف المطاط ثم يأتي التسرب. مكابح 172S ودعامة أنفها تستعملان {{fact:fluid.hydraulic}}. اقرأ الدليل واللوحة، وخذ من علبة أصلية، واستعمل اللون للتأكيد فقط. وإن دخل سائل خطأ يُفرغ كله وتُغيّر كل الحشوات.",
+   "text_en": "Hydraulic fluids come in families, and mineral fluid and phosphate ester do not blend. Each of the two has its own seals, so the wrong fluid spoils the rubber and then the leak comes. The brakes and the nose strut of the 172S use {{fact:fluid.hydraulic}}. Read the manual and the plate, take from an original can, and use the color only to confirm. If a wrong fluid got in, all of it is drained and every seal is changed."
+  }
+ ],
+ "key_terms": [
+  "hydraulic_fluid",
+  "mineral_base_fluid",
+  "phosphate_ester_fluid",
+  "polyalphaolefin_fluid",
+  "o_ring",
+  "packing_seal",
+  "fire_resistant",
+  "fireproof",
+  "shock_strut",
+  "brake_bleeding",
+  "master_cylinder",
+  "placard"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "parts": [
+  "brake_master_cylinder",
+  "brake_line",
+  "brake_caliper",
+  "nose_gear_strut",
+  "nose_strut_piston"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أي سائل تستعمله مكابح 172S ودعامة أنفها؟",
+   "q_en": "Which fluid do the brakes and the nose strut of the 172S use?",
+   "choices_ar": [
+    "إستر الفوسفات",
+    "سائل مكابح السيارات",
+    "زيت المحرك نفسه",
+    "السائل المعدني الأحمر الذي يحدده الدليل"
+   ],
+   "choices_en": [
+    "Phosphate ester",
+    "Automotive brake fluid",
+    "The engine's own oil",
+    "The red mineral fluid named in the manual"
+   ],
+   "answer": 3,
+   "explain_ar": "جدول الخدمة يذكر النوع نفسه للمكابح ولدعامة الأنف.",
+   "explain_en": "The service table names the same type for the brakes and for the nose strut."
+  },
+  {
+   "q_ar": "لماذا قد تتسرب دائرة صُنعت للسائل المعدني إذا دخلها إستر الفوسفات؟",
+   "q_en": "Why may a circuit built for mineral fluid leak if phosphate ester gets into it?",
+   "choices_ar": [
+    "لأن السائل الجديد أخف فيتسرب من الأنابيب",
+    "لأن حلقاتها صُنعت لسائل آخر، فيتلف مطاطها",
+    "لأن الضغط يرتفع كثيراً",
+    "لأن المعدن يذوب"
+   ],
+   "choices_en": [
+    "Because the new fluid is lighter and seeps out of the pipes",
+    "Because its rings were made for another fluid, so their rubber is spoiled",
+    "Because the pressure rises too much",
+    "Because the metal dissolves"
+   ],
+   "answer": 1,
+   "explain_ar": "السائل وحلقته زوج واحد. النيوبرين والبونا اختيرا للسائل المعدني، ولا يتحملان إستر الفوسفات.",
+   "explain_en": "A fluid and its ring are one pair. Neoprene and Buna-N are chosen for mineral fluid and cannot stand phosphate ester."
+  },
+  {
+   "q_ar": "بماذا تبدأ لتعرف النوع الصحيح؟",
+   "q_en": "What do you start from to know the right type?",
+   "choices_ar": [
+    "بالدليل أو اللوحة المثبتة على القطعة",
+    "بلون السائل",
+    "برائحته",
+    "بما استعمله الفني السابق"
+   ],
+   "choices_en": [
+    "The manual or the plate on the unit",
+    "The color of the fluid",
+    "Its smell",
+    "What the last mechanic used"
+   ],
+   "answer": 0,
+   "explain_ar": "اللون والرائحة للتأكيد بعد أن تعرف الاسم المكتوب.",
+   "explain_en": "Color and smell confirm, after you know the written name."
+  },
+  {
+   "q_ar": "دخل سائل خطأ ثم أُفرغ وعُبئ الصحيح. ما الذي بقي؟",
+   "q_en": "A wrong fluid got in, was drained, and the right one was filled. What is left to do?",
+   "choices_ar": [
+    "لا شيء",
+    "إضافة صبغة حمراء",
+    "تغيير كل الحشوات والحلقات التي لمسها",
+    "زيادة ضغط الإطار"
+   ],
+   "choices_en": [
+    "Nothing",
+    "Add a red dye",
+    "Change every seal and ring that it touched",
+    "Raise the tire pressure"
+   ],
+   "answer": 2,
+   "explain_ar": "المطاط الذي تأثر لا يعود كما كان. الإفراغ وحده لا يكفي.",
+   "explain_en": "Rubber that has been attacked does not go back to what it was. Draining alone is not enough."
+  },
+  {
+   "q_ar": "إستر الفوسفات مقاوم للحريق. ماذا يعني هذا؟",
+   "q_en": "Phosphate ester is fire-resistant. What does that mean?",
+   "choices_ar": [
+    "لا يشتعل أبداً",
+    "يطفئ النار",
+    "يشتعل أسرع من المعدني",
+    "يقاوم الاشتعال كثيراً، لكنه قد يشتعل في ظروف معينة"
+   ],
+   "choices_en": [
+    "It never burns",
+    "It puts fires out",
+    "It burns faster than mineral fluid",
+    "It resists burning strongly, but it can burn under certain conditions"
+   ],
+   "answer": 3,
+   "explain_ar": "المقاوم غير المانع. لهذا تبقى قواعد اللهب والسطح الساخن مع كل سائل.",
+   "explain_en": "Resistant is not the same as fireproof. So the rules about flames and hot surfaces stay for every fluid."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 12, p. 12-2 and 12-3 (three categories, color and odor, intermixing, seal materials), p. 12-5 (gloves and eye protection), p. 12-36 (seals and the wrong fluid); Chapter 13, p. 13-69 (red mineral fluid never mixed with phosphate ester in a brake system, all fluid out and all seals replaced)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, p. 9-13 and 9-14 (types of fluid, never mix categories, instruction plate, containers closed, flammability, eyes), p. 9-15 (original marked container, then color and smell)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-32 (butyl swells in petroleum solvents and is used with phosphate ester fluids; Buna-N and neoprene); Chapter 9, p. 9-16 (which rubber is not used with which fluid)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, Servicing, Landing Gear table, p. 8-21 (brakes and nose gear shock strut)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سائل مكابح السيارات لا يصلح مكان السائل المحدد.",
+   "reason": "يتبع قاعدة «لا سائل غير ما في اللوحة»؛ المراجع المقروءة لا تسمي سائل السيارات. الدرس E032 يقولها أيضاً."
+  },
+  {
+   "claim_ar": "حلقة البيوتيل المنتفخة تجعل المكبس يعلق (في الحركة).",
+   "reason": "كتاب FAA العام يقول إن البيوتيل ينتفخ في مذيبات البترول، وكتاب الهيكل يقول إن السائل الخطأ يعطي تسرباً وأعطالاً؛ تعليق المكبس نتيجة مرسومة لا جملة مطبوعة."
+  },
+  {
+   "claim_ar": "كل حشوات المكابح ودعامة الأنف في 172S من مادة تناسب هذا السائل.",
+   "reason": "نتيجة من النوع المحدد في جدول الخدمة؛ لا مصدر عام يسمي مادة الحشوات لهذا الطراز."
+  },
+  {
+   "claim_ar": "قد ينقص السائل بلا تسرب: البطانات تهترئ فيتقدم مكبس الكالبر ويأخذ سائلاً أكثر.",
+   "reason": "Added in review from lesson E060 (compensating port). No opened page states it in these words; confirm in the 172S maintenance manual or the brake maker's guide."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

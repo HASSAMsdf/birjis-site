@@ -1,0 +1,111 @@
+{
+ "id": "strut_end_fitting",
+ "no": 409,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "وصلة طرف دعامة الجناح",
+ "name_en": "Wing strut end fitting",
+ "function_ar": "قطعة صلبة في طرف أنبوب الدعامة، فيها عين يمر منها البرغي.",
+ "function_en": "A solid piece in the end of the strut tube, with an eye through which the bolt passes.",
+ "description_ar": "وصلة طرف دعامة الجناح (Wing strut end fitting, ATA 57) تحوّل أنبوباً رقيقاً إلى نقطة يمكن أن يُربط بها برغي. جدار الأنبوب رقيق، ولو ثُقب مباشرة لتمزق حول الثقب. لذلك تدخل في طرفه قطعة سميكة تُثبت بجداره، ويخرج منها لسان فيه عين. يدخل اللسان بين أذني وصلة الجناح أو وصلة الجسم، ويمر البرغي في الثلاثة معاً. هكذا ينتقل الحمل خطوة بعد خطوة: من جدار الأنبوب إلى القطعة، ومن العين إلى البرغي، ومن البرغي إلى الأذنين. في كل دعامة وصلة في طرفها العلوي وأخرى في طرفها السفلي. وأضعف مكان فيها حول العين، حيث يبقى من المعدن القليل، وعند خط دخولها في الأنبوب حيث يقف الماء. مثال من الورشة: رأى الطالب خطاً بنياً رفيعاً عند خط الدخول فمسحه. عاد الخط بعد يومين، فعرف الفني أن الماء يخرج من بين القطعتين ومعه بداية تآكل.",
+ "description_en": "The wing strut end fitting (ATA 57) turns a thin tube into a point to which a bolt can be attached. The tube wall is thin, and if it were drilled directly it would tear around the hole. So a thick piece goes into its end and is fixed to the wall, and a tongue with an eye comes out of it. The tongue enters between the two ears of the wing fitting or the fuselage fitting, and the bolt passes through all three. The load thus moves step by step: from the tube wall to the piece, from the eye to the bolt, and from the bolt to the ears. Each strut has one fitting at its upper end and one at its lower end. Its weakest places are around the eye, where little metal is left, and at the line where it enters the tube, where water stands. A shop example: a student saw a thin brown line at that entry line and wiped it off. The line came back two days later, and the technician knew that water was coming out between the two pieces with the beginning of corrosion.",
+ "location_ar": "في الطرف العلوي والطرف السفلي لكل دعامة، تحت الغطاءين الانسيابيين الصغيرين.",
+ "location_en": "At the upper and lower end of each strut, under the two small fairings.",
+ "mesh_nodes": [
+  "strut_end_fitting"
+ ],
+ "camera": {
+  "pos": [
+   0.65,
+   1.99,
+   2.83
+  ],
+  "target": [
+   0.34,
+   1.86,
+   2.43
+  ]
+ },
+ "explode": [
+  0,
+  -0.24,
+  0
+ ],
+ "inspection_ar": [
+  "ارفع الغطاء الانسيابي وافحص حول العين بضوء مائل وعدسة بحثاً عن شق يبدأ من حافة الثقب.",
+  "افحص خط دخول القطعة في الأنبوب: خط بني أو مسحوق أو طلاء مرفوع يعني ماءً أو حركة.",
+  "تأكد أن البرشام أو البراغي التي تثبتها في الأنبوب محكمة وبلا أثر داكن.",
+  "العين البيضوية لا تُصلح بتوسيعها من عندك. تُقاس وتُقارن بحدود دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Remove the fairing and inspect around the eye with a low-angle light and a magnifier for a crack that starts at the edge of the hole.",
+  "Inspect the line where the piece enters the tube: a brown line, powder or lifted paint means water or movement.",
+  "Check that the rivets or bolts that fix it in the tube are tight and have no dark trace.",
+  "An oval eye is not repaired by enlarging it on your own. It is measured and compared with the limits in the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى الغطاء الصغير عند طرفي الدعامة: ثابت، بلا مسمار ناقص، ولا أثر بني يسيل من تحته.",
+  "إن سمعت طقطقة عند هز طرف الجناح برفق فأبلغ الصيانة. لا تبحث عن السبب بفك الغطاء."
+ ],
+ "pilot_notes_en": [
+  "Look at the small fairing at both strut ends: secure, with no screw missing and no brown trace running from under it.",
+  "If you hear a click when you rock the wingtip gently, tell maintenance. Do not look for the cause by removing the fairing."
+ ],
+ "related": [
+  "wing_strut",
+  "strut_tube",
+  "strut_attach_fitting",
+  "strut_upper_bolt",
+  "strut_lower_bolt"
+ ],
+ "lessons": [
+  "E040",
+  "E033",
+  "E034",
+  "E015",
+  "E174"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-10 – 1-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-40"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-69, p. 6-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القطعة تدخل في طرف الأنبوب وتنتهي بلسان فيه عين، وتُثبت بجداره ببرشام أو براغٍ.",
+   "reason": "كتاب الهياكل يثبت وجود وصلات في طرفي الدعامات (ص 1-10)، والدليلان يثبتان مكان الربط لا شكله. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "طرفا الدعامة تحت غطاءين انسيابيين صغيرين.",
+   "reason": "موصوف في كتاب الهياكل عن الدعامات عموماً. البند مفتوح أيضاً في بطاقة الدعامة."
+  },
+  {
+   "claim_ar": "الطقطقة عند هز طرف الجناح علامة ارتخاء.",
+   "reason": "من فهم عام. البند مفتوح أيضاً في بطاقة وصلة تثبيت الدعامة."
+  },
+  {
+   "claim_ar": "مثال الورشة عن الخط البني عند طرف الأنبوب.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "strobe_flash_tube",
+ "no": 428,
+ "section": 1,
+ "group": "FF",
+ "ata": "33",
+ "name_ar": "أنبوب الضوء الوامض",
+ "name_en": "Strobe flash tube",
+ "function_ar": "أنبوب زجاجي مغلق فيه غاز، يلمع لحظة قصيرة حين يفرغ فيه مكثف وحدة التغذية.",
+ "function_en": "A sealed glass tube filled with gas that flashes for an instant when the capacitor of the power supply empties into it.",
+ "description_ar": "أنبوب الضوء الوامض (Strobe flash tube, ATA 33) هو الجزء الذي يخرج منه الوميض. ليس فيه فتيل يسخن كما في المصباح العادي، بل زجاج مغلق في داخله غاز الزينون، وفي كل طرف من طرفيه قطعة معدنية يصل إليها السلك. بين ومضة وأخرى لا يمر شيء. ثم يفرغ المكثف الموجود في وحدة التغذية جهده العالي مرة واحدة، فيصبح الغاز طريقاً للتيار ويلمع لمعة بيضاء قوية. ولهذا يراه الناس من بعيد وهو قطعة صغيرة. ويشيخ الأنبوب مع عدد الومضات، فيسود زجاجه قرب الطرفين ويضعف وميضه أو يتقطع. المرسوم هنا هذا النوع. أما في الضوء الأحدث بثنائيات مضيئة (LED) فلا أنبوب ولا غاز. مثال من الورشة: كان وميض أحد الطرفين يغيب مرة ويحضر مرة. قطع الفني القدرة وانتظر الوقت المحدد، ثم فحص الوصلة فوجدها محكمة، ونظر إلى الأنبوب فوجد طرفيه أسودين. كان الأنبوب قد انتهى.",
+ "description_en": "The strobe flash tube (ATA 33) is the part that the flash comes out of. It has no filament that heats up as in an ordinary lamp, but a sealed glass with xenon gas inside, and at each of its two ends a piece of metal that the wire reaches. Between one flash and the next nothing passes. Then the capacitor in the power supply empties its high voltage at once, so the gas becomes a path for the current and gives a strong white flash. That is why people see it from far away although it is a small piece. The tube ages with the number of flashes: its glass turns black near the ends, and its flash grows weak or comes and goes. The type drawn here is this one. In a newer light with light-emitting diodes (LED) there is no tube and no gas. A shop example: the flash on one wing tip was sometimes there and sometimes missing. The technician cut the power and waited for the specified time, then inspected the connector and found it tight, and looked at the tube and found both ends black. The tube was finished.",
+ "location_ar": "تحت الغطاء الشفاف للضوء الوامض على كل طرف من طرفي الجناح.",
+ "location_en": "Under the clear cover of the strobe light on each wing tip.",
+ "mesh_nodes": [
+  "strobe_flash_tube"
+ ],
+ "camera": {
+  "pos": [
+   0.52,
+   2.19,
+   5.81
+  ],
+  "target": [
+   0.31,
+   2.07,
+   5.46
+  ]
+ },
+ "explode": [
+  0,
+  0.04,
+  0.12
+ ],
+ "inspection_ar": [
+  "اقطع القدرة وانتظر الوقت الذي يحدده الصانع قبل أن تلمس الأنبوب أو وصلته؛ الجهد خطير.",
+  "انظر إلى الزجاج: لا شرخ، ولا سواد واضح عند الطرفين.",
+  "تأكد أن الأنبوب ثابت في قاعدته وأن الغطاء فوقه جاف من الداخل.",
+  "جرّب الطرفين معاً وقارن بينهما: القوة نفسها والانتظام نفسه."
+ ],
+ "inspection_en": [
+  "Cut the power and wait for the time that the maker specifies before you touch the tube or its connector; the voltage is dangerous.",
+  "Look at the glass: no crack and no clear blackening at the ends.",
+  "Make sure that the tube is secure in its base and that the cover over it is dry inside.",
+  "Test both wing tips together and compare them: the same strength and the same rhythm."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي راقب عدة ومضات من بعيد، لا ومضة واحدة: العيب قد يظهر ويختفي.",
+  "لا تقف قريباً من الطرف وتنظر إليه وهو يعمل، وحذّر من حولك قبل تشغيله على الأرض."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around watch several flashes from a distance and not only one: the fault may come and go.",
+  "Do not stand close to the tip and look at it while it works, and warn the people around you before you switch it on on the ground."
+ ],
+ "related": [
+  "strobe_lights",
+  "strobe_power_supply",
+  "wingtip"
+ ],
+ "lessons": [
+  "E093",
+  "E135",
+  "P093"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 6, p. 6-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 6, p. 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-101 and Figure 9-174"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-81"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الأنبوب المنحني كحلقة وقاعدته ومقاسهما.",
+   "reason": "الدليلان يذكران مكان الضوء ولا يرسمان ما بداخله؛ الشكل والمقاس من اختيار الرسم ويُطابقان مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "المرسوم هو النوع الأقدم ذو أنبوب الزينون، وليس نوع LED الأحدث.",
+   "reason": "AF يصف النوعين عموماً، والدليلان لا يذكران نوع هذا الضوء على 172S؛ النوع يختلف حسب سنة الصنع والتعديلات ويُطابق مع وثائق الطائرة."
+  },
+  {
+   "claim_ar": "الأنبوب يسود عند طرفيه ويضعف مع عدد الومضات.",
+   "reason": "خبرة عامة في أنابيب الوميض لم تُذكر في المصادر المقروءة؛ يُطابق مع تعليمات صانع الضوء."
+  },
+  {
+   "claim_ar": "المكثف قد يبقى مشحوناً بعد إطفاء المفتاح، فيُنتظر الوقت الذي يحدده الصانع قبل اللمس.",
+   "reason": "AF p. 9-101 يذكر أن الومضة من تفريغ مكثف بجهد عالٍ، وGEN p. 12-81 يطلب تفريغ المكثف قبل فحصه، ولا يذكران مدة الانتظار ولا طريقة العمل في هذه الوحدة؛ تؤخذ من تعليمات صانع الضوء."
+  }
+ ]
+}

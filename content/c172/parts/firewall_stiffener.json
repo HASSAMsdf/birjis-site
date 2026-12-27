@@ -1,0 +1,94 @@
+{
+ "id": "firewall_stiffener",
+ "no": 448,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "مقوّي الحاجز الناري",
+ "name_en": "Firewall stiffener",
+ "function_ar": "خط بارز مضغوط في صفيحة الجدار الناري يمنعها من الاهتزاز والتجعد بلا وزن يُذكر.",
+ "function_en": "A raised line pressed into the firewall sheet that keeps it from drumming and wrinkling with almost no weight.",
+ "description_ar": "مقوّي الحاجز الناري (Firewall stiffener, ATA 53) حرف بارز طويل يُضغط في الصفيحة نفسها أو شريط يُبرشم عليها. خذ ورقة وارفعها من طرفها فتتدلى، ثم اثنِ فيها طية بطولها فتقف. هذه هي الفكرة، ويصفها كتاب هيكل الطائرة عن الصفيح: الحرف البارز يجعله أصلب. والجدار الناري يحتاجها أكثر من غيره: صفيحة رقيقة واسعة، يهتز المحرك أمامها، ويُعلَّق عليها حامل المحرك وأجهزة كثيرة، وحولها حرارة. لو بقيت مستوية لرنّت مثل الطبل، والاهتزاز المتكرر يبدأ الشقوق. والخطوط المرسومة هنا قائمة وعلى جهة المحرك. ومهما كان المقوّي فهو لا يغيّر عمل الجدار الأول: حبس النار أمامه. مثال من الورشة: رأى الطالب شقاً رفيعاً عند نهاية الخط البارز واقترح ثقباً في رأسه ليوقفه. أجابه الفني: في هذا الجدار كل ثقب باب للنار والعادم. الإصلاح هنا بما يقوله الدليل فقط، وبمادة تتحمل النار.",
+ "description_en": "The firewall stiffener (ATA 53) is a long raised ridge pressed into the sheet itself or a strip riveted to it. Take a sheet of paper and lift it by its end and it hangs down, then make a fold along its length and it stands. This is the idea, and the airframe handbook describes it for sheet metal: a raised bead makes it stiffer. The firewall needs it more than others: a wide thin sheet with an engine shaking ahead of it, an engine mount and many units hung on it, and heat around it. If it stayed flat it would ring like a drum, and repeated shaking starts cracks. The lines drawn here are upright and on the engine side. Whatever the stiffener is, it does not change the first duty of the wall: to hold a fire ahead of it. Example from the workshop: a student saw a fine crack at the end of a raised line and suggested a hole at its tip to stop it. The mechanic answered: in this wall every hole is a door for fire and exhaust gas. Repair here is only what the manual says, and with a material that stands fire.",
+ "location_ar": "على وجه الجدار الناري من جهة المحرك، خطوط قائمة بين فتحات العبور والأجهزة المثبتة عليه.",
+ "location_en": "On the engine side of the firewall, upright lines between the pass-through openings and the units fixed to it.",
+ "mesh_nodes": [
+  "firewall_stiffener"
+ ],
+ "camera": {
+  "pos": [
+   2.46,
+   1.5,
+   0.64
+  ],
+  "target": [
+   1.31,
+   1.15,
+   0
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "نظف الوجه من الزيت أولاً، فالشق الرفيع يختفي تحته.",
+  "افحص نهايات الخطوط البارزة وما حول نقاط تثبيت حامل المحرك: هناك يبدأ الشق.",
+  "بعد هبوط قاسٍ على عجلة الأنف أو ضربة مروحة ابحث عن تجعد أو تشوه في الصفيحة كلها.",
+  "لا تثقب الجدار ولا تثبت عليه شيئاً إلا ببيانات معتمدة."
+ ],
+ "inspection_en": [
+  "Clean the oil off the face first, because a fine crack hides under it.",
+  "Check the ends of the raised lines and the area around the engine mount points: a crack starts there.",
+  "After a hard landing on the nose wheel or a propeller strike look for wrinkles or distortion in the whole sheet.",
+  "Do not drill the wall or fix anything to it without approved data."
+ ],
+ "pilot_notes_ar": [
+  "من باب فحص الزيت قد ترى جزءاً من الجدار: زيت جديد أو سخام عليه يستحق سؤالاً.",
+  "تجعد في الصفيح حول أسفل الزجاج الأمامي بعد هبوط على العجلة الأمامية قد يعني جداراً مشوهاً. لا تطر بالطائرة."
+ ],
+ "pilot_notes_en": [
+  "Through the oil door you may see part of the wall: fresh oil or soot on it deserves a question.",
+  "Wrinkled sheet around the bottom of the windshield after a landing on the nose wheel may mean a distorted wall. Do not fly the aircraft."
+ ],
+ "related": [
+  "firewall",
+  "engine_mount",
+  "firewall_seal",
+  "fuselage",
+  "gear_bulkhead"
+ ],
+ "lessons": [
+  "E099",
+  "E038",
+  "E044",
+  "P201"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-18; Chapter 4, p. 4-77"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7 (engine-mount structure and adjacent firewall)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, pp. 8-3 and 8-4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على الجدار الناري في 172S خطوط بارزة مضغوطة، وعددها واتجاهها.",
+   "reason": "الدليل يثبت الجدار الناري والعوارض التي تصل إليه ولا يصف سطحه. التقوية بالحرف البارز ممارسة عامة في الصفيح الرقيق كما في كتاب هيكل الطائرة. الخطوط المرسومة اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

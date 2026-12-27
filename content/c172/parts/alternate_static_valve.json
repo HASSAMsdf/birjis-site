@@ -1,0 +1,105 @@
+{
+ "id": "alternate_static_valve",
+ "no": 438,
+ "section": 1,
+ "group": "FF",
+ "ata": "34",
+ "name_ar": "صمام المصدر الساكن البديل",
+ "name_en": "Alternate static source valve",
+ "function_ar": "صمام خلف لوحة الأجهزة يفتح خط الضغط الساكن على هواء المقصورة حين يسحب الطيار مقبضه.",
+ "function_en": "A valve behind the instrument panel that opens the static line to the cabin air when the pilot pulls its knob.",
+ "description_ar": "صمام المصدر الساكن البديل (Alternate static source valve, ATA 34) هو الجزء المخفي من المقبض الذي تراه بجانب الخانق. المقبض في الأمام، وعموده يدخل من اللوحة إلى جسم الصمام خلفها. من جهة يتصل الجسم بخط الضغط الساكن، ومن جهة أخرى فيه فتحة على هواء المقصورة. والمقبض مدفوع تكون الفتحة مغلقة، فتأخذ الأجهزة من الخارج. والمقبض مسحوب تنفتح، فيدخل ضغط المقصورة إلى الخط. وأهم ما في الصمام إغلاقه المحكم. إن لم يُغلق تماماً دخل هواء المقصورة دائماً، فقرأت الأجهزة أعلى قليلاً من الحقيقة ولم يعرف أحد السبب، لأن المقبض يبدو في مكانه. ويتغير ضغط المقصورة مع التدفئة والتهوية والنوافذ، فتتغير القراءة معه. مثال من الورشة: لم ينجح فحص التسرب مرتين، وكل الوصلات محكمة. ضغط الفني المقبض إلى نهايته فتوقف التسرب. كان الصمام مفتوحاً قليلاً.",
+ "description_en": "The alternate static source valve (ATA 34) is the hidden part of the knob that you see beside the throttle. The knob is in front, and its shaft goes through the panel into the body of the valve behind it. On one side the body joins the static pressure line, and on another side it has an opening to the air of the cabin. With the knob pushed in, the opening is closed and the instruments take from the outside. With the knob pulled, it opens, and the pressure of the cabin enters the line. The most important thing in the valve is that it closes tightly. If it does not close fully, cabin air enters all the time, so the instruments read a little higher than the truth and nobody knows why, because the knob seems to be in its place. The pressure of the cabin changes with heating, ventilation and windows, so the reading changes with it. A shop example: the leak test failed twice although all the joints were tight. The technician pushed the knob to its end, and the leak stopped. The valve had been slightly open.",
+ "location_ar": "خلف لوحة الأجهزة مباشرة، على عمود المقبض الموجود بجانب الخانق.",
+ "location_en": "Directly behind the instrument panel, on the shaft of the knob that is beside the throttle.",
+ "mesh_nodes": [
+  "alternate_static_valve"
+ ],
+ "camera": {
+  "pos": [
+   1.26,
+   1.31,
+   -0.29
+  ],
+  "target": [
+   0.97,
+   1.12,
+   -0.05
+  ]
+ },
+ "explode": [
+  0.13,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "اسحب المقبض وادفعه: حركة سهلة حتى النهاية، ثم إغلاق تحس به.",
+  "افحص الصمام في فحص التسرب وهو مغلق؛ تسرب يختفي حين تضغط المقبض يعني أن الإغلاق غير محكم.",
+  "خلف اللوحة: صامولة التثبيت محكمة، ووصلة الخط ثابتة، والفتحة على المقصورة خالية من الغبار والقماش.",
+  "بعد أي عمل خلف اللوحة تأكد أن حزمة أسلاك لا تضغط على الصمام أو أنبوبه."
+ ],
+ "inspection_en": [
+  "Pull the knob and push it: an easy movement to the end, then a closing that you can feel.",
+  "Check the valve in the leak test while it is closed; a leak that goes away when you press the knob means that it does not close tightly.",
+  "Behind the panel: the fixing nut is tight, the joint of the line is secure, and the opening to the cabin is free of dust and cloth.",
+  "After any work behind the panel make sure that no wire bundle presses on the valve or its tube."
+ ],
+ "pilot_notes_ar": [
+  "قبل الطيران تأكد أن المقبض مدفوع إلى نهايته.",
+  "إن سحبته في الطيران فأبقِ التدفئة والتهوية والنوافذ على حال واحد، واستعمل جدول التصحيح في دليل الطائرة."
+ ],
+ "pilot_notes_en": [
+  "Before flight make sure that the knob is pushed fully in.",
+  "If you pull it in flight keep the heating, the ventilation and the windows as they are, and use the correction table in the airplane's handbook."
+ ],
+ "related": [
+  "alternate_static_knob",
+  "static_line",
+  "static_port",
+  "instrument_panel"
+ ],
+ "lessons": [
+  "E094",
+  "P024",
+  "P258",
+  "P049"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-59; Section 3, p. 3-30; Section 4, p. 4-8; Section 6, p. 6-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-41; Section 3, p. 3-18; Section 6, p. 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-13 and Figure 10-25"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, p. 8-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل جسم الصمام ووصلته وفتحته على المقصورة ومقاسه.",
+   "reason": "الدليلان يذكران الصمام ومكان مقبضه ولا يرسمانه؛ الشكل من اختيار الرسم ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "هل يغلق الصمام خط الفتحة الخارجية أيضاً حين يُسحب المقبض.",
+   "reason": "الدليلان لا يوضحان ذلك، فلم تذكره البطاقة؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "مكان المقبض: بجانب الخانق، وفي الرسم إلى يساره.",
+   "reason": "NAV3-IM p. 7-59 يقول بجانب الخانق، وIM p. 7-41 يقول تحته؛ المكان يختلف بين الطرازين، والرسم يتبع طراز الشاشات."
+  },
+  {
+   "claim_ar": "صمام لا يغلق تماماً يسبب قراءة أعلى قليلاً من الحقيقة، ويظهر في فحص التسرب.",
+   "reason": "استنتاج من أن ضغط المقصورة أقل من الضغط الخارجي (PHAK p. 8-11)؛ طريقة الفحص تُطابق مع دليل الصيانة."
+  }
+ ]
+}

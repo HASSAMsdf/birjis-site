@@ -1,0 +1,7 @@
+[
+ {"id": "ring_gap", "en": "Ring gap (end gap)", "ar": "فتحة الحلقة", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ring_groove", "en": "Ring groove", "ar": "أخدود الحلقة", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "blow_by", "en": "Blow-by", "ar": "الغاز المتسرب حول المكبس", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "oil_scraper_ring", "en": "Oil scraper ring", "ar": "الحلقة الكاشطة", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ring_seating", "en": "Ring seating", "ar": "استقرار الحلقات", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

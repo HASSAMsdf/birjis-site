@@ -1,0 +1,38 @@
+// E248: one brake circuit from the pedal down the gear leg to the wheel, with bubbles in the line (FAA-H-8083-31B, pp. 13-67 to 13-69). The foot goes to the floor and only squeezes the air; from below the pot pushes clean fluid up
+// and the bubbles leave through the reservoir; from above the pedal pumps them down and out of the port, which is shut before the foot comes up. At the end the pedal is firm and the wheel is held.
+import { cl, seg, segLin, lerp, alpha, mix, fit, z1, tags, fade, poly, disc, box, line, arrow, dial, tank, path, wheel } from "../draw.js";
+const N = [0, 1, 2, 3], at0 = (i) => 0.66 + i * 0.055, sum = (f) => N.reduce((s, i) => s + f(at0(i)), 0);
+export default {
+  id: "soft_pedal", kind: "flow", dur: 26,
+  labels: { "الخزان": "Reservoir", "فقاعات هواء": "Air bubbles", "وعاء الضغط": "Pressure pot", "الضغط عند المكبح": "Pressure at the brake", "المنفذ مفتوح": "Port open", "المنفذ مغلق": "Port closed", "خرطوم شفاف": "Clear hose", "لا تدعه يفرغ": "Keep it full" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W > H * 1.35, FW = wide ? 600 : 360, FH = wide ? 318 : 352, F = fit([0, 0, W, H], FW, FH, 4), u = F.s, M = F.P, R = (a) => a.map((q) => M(...q)), z = z1(W, H), T = tags(g, W, H, C, env), dx = FW - 360, dy = FH - 352, wx = 300 + dx, wy = 270 + dy, px = wx - 44;
+    const a = Math.max(seg(p, 0.05, 0.1) - seg(p, 0.2, 0.23), sum((t) => seg(p, t, t + 0.02) - seg(p, t + 0.035, t + 0.05)), 0.24 * seg(p, 0.92, 0.95)), firm = p > 0.9, held = seg(p, 0.92, 0.955), f1 = 2.1 * segLin(p, 0.31, 0.52), f2 = 0.425 * sum((t) => segLin(p, t + 0.003, t + 0.02));
+    const up = seg(p, 0.24, 0.27) - seg(p, 0.6, 0.62), dn = seg(p, 0.62, 0.65) - seg(p, 0.885, 0.905), open = (p > 0.285 && p < 0.545) || (dn > 0.5 && sum((t) => (p > t && p < t + 0.028 ? 1 : 0)) > 0), old = mix(C.panel, C.hyd, 0.42), nw = C.hyd, top = p < 0.6 ? f1 > 1 : p > 0.665, metal = mix(C.panel, C.struct, 0.5);
+    // the belly, the gear leg, the wheel on the ground: it turns until the brake holds it
+    line(g, [M(0, 326 + dy), M(FW, 326 + dy)], C.muted, 2.5); poly(g, R([[0, 134], [250 + dx, 134], [270 + dx, 142], [262 + dx, 150], [0, 150]]), mix(C.panel, C.struct, 0.35), C.muted, 1.3); poly(g, R([[222 + dx, 150], [246 + dx, 150], [wx + 4, wy - 8], [wx - 4, wy + 8]]), metal, C.muted, 1.4);
+    wheel(g, ...M(wx, wy), 56 * u, -(Math.min(p, 0.24) * 16 + Math.min(Math.max(p - 0.9, 0), 0.045) * 40), C); if (p < 0.24 || (firm && held < 0.8)) { const q = [0, 1, 2, 3, 4, 5].map((i) => M(wx + 63 * Math.cos(-0.7 - i * 0.2), wy + 63 * Math.sin(-0.7 - i * 0.2))); line(g, q, C.ink, 2.4 * z); arrow(g, ...q[4], ...q[5], C.ink, 2.4 * z, 9 * z); }
+    // the way of the fluid: up from the port to the master cylinder, then by the hose to the jar above; or down to the jar at the wheel
+    const line0 = path(R([[px, wy + 26], [px, wy - 22], [214 + dx, 164], [84, 164], [84, 122]])), X1 = 212 + dx * 0.45, X2 = 150 + dx * 0.6, hose1 = path(R([[142, 50], [142, 30], [X1, 30], [X1, 110]])), mid = path(R([[84, 122], [84, 74], [110, 64], [142, 64], [142, 50]])), hose2 = path(R([[px, wy + 26], [px - 18, wy + 36], [px - 48, wy - 20], [X2, wy - 34], [X2, wy + 30]]));
+    const tube = (q, c, w, e) => { line(g, q.part(0, 1), e || C.muted, (w + 3.2) * u); line(g, q.part(0, 1), c, w * u); }, jar = (x, y, v, h, c) => { tank(g, ...M(x - 25, y), 50 * u, 60 * u, v, C, old, { r: 5 }); tube(h, c, 6, alpha(C.ink, 0.7)); T.keep([...M(x - 25, y), 50 * u, 60 * u]); };
+    fade(g, up, () => {
+      const x = 22 + dx * 0.5, y = 206 + dy, V = p > 0.3 && p < 0.555, vx = x + 96; tube(path(R([[x + 34, y + 94], [x + 34, y + 104], [px - 40, y + 104], [px, wy + 26]])), nw, 7); tank(g, ...M(x, y), 68 * u, 98 * u, 0.62 - 0.1 * f1, C, nw, { r: 14 * u }); for (const k of [16, 34, 52]) arrow(g, ...M(x + k, y + 12), ...M(x + k, y + 30 + 8 * f1), C.sys, 2, 7);
+      box(g, ...M(vx - 9, y + 95), 18 * u, 18 * u, 3, C.panel, C.ink, 1.5); line(g, V ? R([[vx - 14, y + 90], [vx + 14, y + 90]]) : R([[vx, y + 82], [vx, y + 104]]), V ? C.accent : C.ink, 4 * z); jar(X1, 58, 0.42 + 0.17 * f1, hose1, f1 > 1.7 ? nw : old); if (up > 0.9) T("وعاء الضغط", ...M(x + 68, y + 40), { at: "r", d: 7, c: C.sys }); if (up > 0.9 && f1 < 2) T("خرطوم شفاف", ...M(X1 + 25, 62), { at: "r", d: 5, mw: 100 * u });
+    });
+    fade(g, dn, () => jar(X2, wy - 10, 0.4 + 0.2 * f2, hose2, f2 > 1.4 ? nw : old));
+    tube(line0, firm ? nw : old, 9); const n0 = p < 0.6 ? line0.part(0, cl(f1, 0, 1)) : firm ? [] : line0.part(cl(1 - f2, 0, 1), 1); if (n0.length > 1) line(g, n0, nw, 9 * u);
+    // the master cylinder and its reservoir, the rod, the top of the pedal and the scale of its travel
+    const cy = 60 + 40 * a, py = cy - 28, c = top ? nw : old; box(g, ...M(68, 52), 32 * u, 72 * u, 3, C.panel, C.muted, 1.8); g.fillStyle = c; g.fillRect(...M(70, cy + 8), 28 * u, (114 - cy) * u); box(g, ...M(69, cy), 30 * u, 9 * u, 2, mix(C.panel, C.ink, 0.6), C.ink, 1.2); tank(g, ...M(120, 50), 44 * u, 62 * u, p < 0.6 ? 0.62 + 0.09 * f1 : p < 0.9 ? 0.8 - 0.32 * f2 + 0.3 * seg(p, 0.8, 0.82) : 0.78, C, c, { r: 4 }); line(g, R([[100, 64], [120, 64]]), a > 0.1 ? C.muted : c, 6 * u, { cap: "butt" });
+    line(g, R([[84, cy], [84, py + 2]]), C.struct, 6 * u); poly(g, R([[46, py + 8], [52, py - 2], [112, py - 12], [114, py - 2]]), a > 0.05 ? C.accent : mix(C.panel, C.ink, 0.65), C.ink, 1.3); if (a > 0.15) arrow(g, ...M(66, py - 29), ...M(66, py - 7), C.accent, 4 * z, 10 * z);
+    line(g, R([[30, 34], [30, 78]]), C.muted, 1.5); for (const y of [34, 78]) line(g, R([[25, y], [35, y]]), C.muted, 1.5); poly(g, R([[42, py + 2], [32, py - 4], [32, py + 8]]), a > 0.8 && p < 0.24 ? C.power : C.accent);
+    // the caliper on the edge of the disc, its port under it
+    box(g, ...M(px - 11, wy - 24), 26 * u, 44 * u, 5 * u, mix(C.panel, held > 0.3 ? C.accent : C.ctrl, 0.55), held > 0.3 ? C.accent : C.ctrl, 2); const po = M(px, wy + 26); disc(g, ...po, 7 * u, open ? C.accent : C.panel, C.ink, 1.6); if (!open) line(g, R([[px - 5, wy + 26], [px + 5, wy + 26]]), C.ink, 2);
+    // the bubbles go with the fluid and are smaller under pressure
+    if (!firm) for (let i = 0; i < 5; i++) { const s = 0.26 + i * 0.1 + (i % 2) * 0.02, v = p < 0.6 ? s + f1 : s - f2, w = -v / 0.75, B = (q, o = 1) => fade(g, o * (p > 0.6 ? seg(p, 0.61, 0.64) : 1), () => disc(g, q.x, q.y, (5.6 - (i % 2)) * u * (p < 0.24 ? 1 - 0.42 * a : 1), C.bg, C.ink, 1.8)), O = (x, y, o) => { const [X, Y] = M(x, y); B({ x: X, y: Y }, o); }; if (v >= 0 && v < 1) B(line0.at(v)); else if (v < 0) w < 1 ? B(hose2.at(w)) : O(X2 + 10, wy + 28 - 40 * (w - 1), 1.3 - w); else if (v < 1.18) B(mid.at((v - 1) / 0.18)); else v < 2 ? B(hose1.at((v - 1.18) / 0.82)) : O(X1 + 10, 108 - 60 * (v - 2), 1 - (v - 2) * 3); }
+    // the pressure that reaches the brake
+    const r = 27 * u, [gx, gz] = M(px - 84 - dx * 0.1, wy - (wide ? 32 : 46)); fade(g, 1 - Math.max(up, dn), () => { line(g, [[gx + r, gz], M(px - 11, wy - 12)], C.muted, 2); dial(g, gx, gz, r, firm ? 0.8 * held : 0.22 * a, C, { c: firm ? C.hyd : C.power }); T.keep([gx - r, gz - r, 2 * r, 2 * r]); if (up + dn < 0.1) T("الضغط عند المكبح", gx, gz + r, { at: "b", d: 4, c: firm ? C.hyd : C.power, mw: 130 * u }); });
+    if (p < 0.2) { T("فقاعات هواء", ...M(140 + dx * 0.4, 172), { at: "b", d: 3 }); T("الخزان", ...M(166, 80), { at: "r", d: 5, c: C.hyd }); } if (dn > 0.9 && p > 0.76) { T("لا تدعه يفرغ", ...M(166, 78), { at: "r", d: 6, c: C.hyd, w: 700 }); if (a < 0.1) arrow(g, ...M(140, 64), ...M(98, 64), C.accent, 3 * z, 9 * z); }
+    if (Math.max(up, dn) > 0.9) { line(g, [po, M(px - 26, 334 + dy)], open ? C.accent : C.ink, 1.4); T(open ? "المنفذ مفتوح" : "المنفذ مغلق", ...M(px - 26, 340 + dy), { at: "l", d: 4, c: open ? C.accent : C.ink, w: 700 }); }
+  },
+};

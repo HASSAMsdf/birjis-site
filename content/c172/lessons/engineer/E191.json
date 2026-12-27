@@ -1,0 +1,325 @@
+{
+ "id": "E191",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 227,
+ "title_ar": "قسم الملحقات وتروسه",
+ "title_en": "The accessory section and its gears",
+ "ata": [
+  "72",
+  "72-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يذكر ما تحمله علبة الملحقات في 172S وما يقع في مقدمة المحرك.",
+  "أن يستنتج اتجاه أي ملحق من عدد التعشيقات بينه وبين عمود المرفق.",
+  "أن يشرح لماذا يدور عمود الكامات بنصف السرعة ولماذا تهم علامات التوقيت.",
+  "أن يميّز عطل توقيت عام من عيب في أسطوانة واحدة."
+ ],
+ "objectives_en": [
+  "State what the accessory case of the 172S carries and what is at the front of the engine.",
+  "Work out the direction of any accessory from the number of meshes between it and the crankshaft.",
+  "Explain why the camshaft turns at half speed and why timing marks matter.",
+  "Tell a general timing fault from a defect in one cylinder."
+ ],
+ "summary_ar": "في مؤخرة المحرك علبة تروس تقرر متى يفتح كل صمام ومتى تأتي كل شرارة. ثلاث قواعد تكفي لقراءتها: التعشيقات للاتجاه، والأسنان للسرعة، والعلامات للموعد.",
+ "summary_en": "At the back of the engine is a case of gears that decides when each valve opens and when each spark comes. Three rules are enough to read it: meshes for direction, teeth for speed, and marks for the moment.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "محرك عاد من الورشة. يدور، لكن قدرته ضعيفة ولا يستقر على الدوران البطيء. الشرارة موجودة، والوقود يصل، والأسطوانات تحبس الضغط. بعد يومين من البحث رُفع الغطاء الخلفي، فوُجد الترسان الصحيحان في مكانهما، لكن أحدهما مركّب متقدماً سناً واحداً.\n\nفي مؤخرة المحرك علبة صغيرة لا ينظر إليها أحد ما دامت لا تسرّب زيتاً. وفيها يتقرر متى يفتح كل صمام ومتى تأتي كل شرارة. الدرس E221 يتحدث عما تفعله ضربة المروحة بهذه التروس. وهنا نتعرف إليها وهي سليمة.",
+   "text_en": "An engine is back from the workshop. It turns, but its power is weak and it will not idle steadily. There is spark, fuel arrives, and the cylinders hold pressure. After two days of searching the rear cover came off, and the right two gears were in their places, but one of them had been fitted one tooth ahead.\n\nAt the back of the engine is a small case that nobody looks at as long as it does not leak oil. In it is decided when each valve opens and when each spark comes. Lesson E221 is about what a propeller strike does to these gears. Here we meet them in good health."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يوجد في الخلف؟",
+   "heading_en": "What is at the back?",
+   "text": "قسم الملحقات (Accessory section) مسبوك من سبيكة خفيفة، مثبت على مؤخرة علبة المرفق، في الجهة المقابلة للجدار الناري. من الخارج يحمل ما يحتاج إلى دوران المحرك: المغانيط، ومضخة الوقود، ومخرج عداد الدورات. ومضخة الزيت في داخله.\n\nومرشح الزيت مثبت عليه أيضاً، لكنه لا يدور. أما البادئ والمولد المتناوب في 172S ففي المقدمة: الأول يعمل على حلقة التروس، والثاني يديره سير.\n\nولكل ملحق وجه تثبيت خاص به، والتروس خلفه تعطيه السرعة التي صُنع لها.",
+   "text_en": "The accessory section is cast in a light alloy and bolted to the rear of the crankcase, on the side facing the firewall. On the outside it carries what needs the engine's rotation: the magnetos, the fuel pump and the tachometer drive. The oil pump is inside it.\n\nThe oil filter is also mounted on it, but it does not turn. The starter and the alternator of the 172S are at the front: the first works on the ring gear, and the second is driven by a belt.\n\nEach accessory has its own mounting pad, and the gears behind it give it the speed it was made for."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: علبة الملحقات والتروس التي في داخلها",
+   "label_en": "Show on the airplane: the accessory housing and the gears inside it",
+   "parts": [
+    "accessory_housing",
+    "crankshaft_gear",
+    "camshaft_gear",
+    "idler_gear",
+    "magneto_drive_gear",
+    "oil_pump_gears"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "القاعدة الأولى: كل تعشيق يعكس الاتجاه",
+   "heading_en": "Rule one: every mesh reverses the direction",
+   "text": "تبدأ السلسلة من ترس عمود المرفق (Crankshaft gear) في مؤخرة العمود. المروحة مثبتة على مقدمة العمود نفسه، فالترس يدور معها تماماً: مع عقارب الساعة حين تنظر من مقعد الطيار.\n\nكل ترس يلمسه يدور بعكسه. والترس الذي يلمس ذلك الترس يعود إلى الاتجاه الأول. فاتجاه أي ملحق تعرفه من عدد التعشيقات بينه وبين عمود المرفق: عدد فردي يعني عكسه، وعدد زوجي يعني معه.\n\nولهذا فائدة الترس الوسيط (Idler gear) اثنتان: يسد المسافة إلى ملحق بعيد، ويعيد الاتجاه كما كان. لكنه لا يغيّر نسبة السرعة بين ما قبله وما بعده.",
+   "text_en": "The train starts from the crankshaft gear at the rear of the shaft. The propeller is bolted to the front of the same shaft, so the gear turns exactly with it: clockwise when you look from the pilot's seat.\n\nEvery gear it touches turns the opposite way. And the gear touching that one goes back to the first direction. So you know the direction of any accessory from the number of meshes between it and the crankshaft: an odd number means opposite, an even number means the same way.\n\nThis gives the idler gear two uses: it bridges the distance to an accessory that is far away, and it brings the direction back to what it was. But it does not change the speed ratio between what comes before it and what comes after it."
+  },
+  {
+   "type": "text",
+   "heading": "القاعدة الثانية: الأسنان تقرر السرعة",
+   "heading_en": "Rule two: the teeth decide the speed",
+   "text": "ترس عمود الكامات (Camshaft gear) فيه ضعف أسنان ترس عمود المرفق. فحين يدور الصغير دورتين يكون الكبير قد دار دورة واحدة. وعرفت من الدرس E189 لماذا يجب أن يكون النصف بالضبط. وفي المغناطيس جزء آخر بنصف السرعة: الموزّع (Distributor)، لأن كل أسطوانة تحتاج إلى شرارته مرة في كل دورتين.\n\nفي شكل كتاب FAA يعشق الترسان مباشرة، فيدور عمود الكامات بعكس عمود المرفق، وهكذا رُسم مجسّمنا. وفي محركات أخرى يقف بينهما وسيط، فيدوران في الاتجاه نفسه. أيهما في محرك طائرتك؟ الجواب في دليل عَمرته. أما النصف فلا يتغير في الحالتين.",
+   "text_en": "The camshaft gear has twice as many teeth as the crankshaft gear. So while the small one makes two turns, the large one has made one. You know from lesson E189 why it must be exactly half. In the magneto there is another part at half speed, the distributor, because each cylinder needs its spark once in every two turns.\n\nIn the FAA handbook's picture the two gears mesh directly, so the camshaft turns opposite to the crankshaft, and our model is drawn that way. In other engines an idler stands between them, and they turn the same way. Which is it in your airplane's engine? The answer is in its overhaul manual. The half does not change in either case."
+  },
+  {
+   "type": "text",
+   "heading": "القاعدة الثالثة: السن الصحيح",
+   "heading_en": "Rule three: the right tooth",
+   "text": "السير قد ينزلق، أما التروس فتحفظ الزاوية كما رُكّبت، صحيحة كانت أو خاطئة. لذلك توضع على الأسنان علامات توقيت (Timing marks)، يطابقها الفني عند التجميع، والأحسن أن يراها فني آخر قبل إغلاق العلبة. إذا تقدّم ترس الكامات سناً واحداً تقدّمت كل الصمامات معاً، في الأسطوانات كلها.\n\nوعلامة هذا العطل أنه عام. عيب في صمام واحد يُضعف أسطوانة واحدة، أما سن في غير مكانه فيُضعفها جميعاً.",
+   "text_en": "A belt can slip, but gears keep the angle at which they were fitted, right or wrong. So there are timing marks on the teeth. The mechanic lines them up during assembly, and it is best that another mechanic looks at them before the case is closed. If the camshaft gear is one tooth ahead, all the valves are early together, in every cylinder.\n\nThe sign of this fault is that it is general. A defect in one valve weakens one cylinder, but a tooth in the wrong place weakens them all."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "gear_train_rear",
+   "caption": "تروس علبة الملحقات من الخلف. البرتقالي يدور مع عمود المرفق، والأزرق بعكسه. أماكنها وأعداد أسنانها للرسم فقط.",
+   "caption_en": "The gears of the accessory case from behind. Orange turns with the crankshaft and blue against it. Their places and numbers of teeth are only for the drawing.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "ترس واحد في مؤخرة عمود المرفق يدير كل ما في العلبة. يدور مع المروحة، مع عقارب الساعة من مقعد الطيار.",
+     "text_en": "One gear at the rear of the crankshaft drives everything in the case. It turns with the propeller, clockwise from the pilot's seat."
+    },
+    {
+     "at": 0.14,
+     "show": 0.36,
+     "text": "ترس عمود الكامات فيه ضعف الأسنان ويدور بعكسه. دورتان للصغير، دورة للكبير، فتلتقي العلامتان من جديد.",
+     "text_en": "The camshaft gear has twice the teeth and turns the opposite way. Two turns of the small one, one of the large one, and the marks meet again."
+    },
+    {
+     "at": 0.4,
+     "show": 0.52,
+     "text": "على كل جانب ترس وسيط يصل إلى مغناطيس بعيد. الوسيط بعكس عمود المرفق، وترس المغناطيس يعود معه.",
+     "text_en": "On each side an idler gear reaches a magneto that is far away. The idler goes against the crankshaft, and the magneto's gear goes with it again."
+    },
+    {
+     "at": 0.56,
+     "show": 0.69,
+     "text": "وتحته ترس يدير مضخة الزيت. ترسا المضخة متعشقان، فيدور كل منهما بعكس الآخر.",
+     "text_en": "Below it is a gear that drives the oil pump. The pump's two gears mesh, so each turns against the other."
+    },
+    {
+     "at": 0.76,
+     "show": 0.97,
+     "text": "والمحرك واقف: لو رُكّب ترس الكامات متقدماً سناً واحداً لما التقت العلامتان، ولتغيّر موعد الصمامات كلها.",
+     "text_en": "With the engine stopped: if the camshaft gear were fitted one tooth ahead, the marks would not meet, and the timing of every valve would change."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "هل في طائرتك مضخة فاكيوم؟",
+   "heading_en": "Does your airplane have a vacuum pump?",
+   "text": "هذا يعتمد على لوحة العدادات (الدرس E095). في 172S ذات العدادات الدائرية مضختا فاكيوم يديرهما المحرك من علبة الملحقات. وفي أول نسخ الشاشات مضخة واحدة، لمؤشر الموقف الاحتياطي وحده. والنسخ الأحدث بجهاز احتياطي إلكتروني لا تحتاج إليها.\n\nودرس عملي من قائمة معدات النسخة الأقدم: المضختان ليستا قطعة واحدة مكررة. رمز إحداهما ينتهي بحرفي CC، أي عكس عقارب الساعة، والأخرى بحرفي CW، أي معها. فشكل القاعدة وحده لا يكفي لاختيار الملحق.",
+   "text_en": "That depends on the instrument panel (lesson E095). A 172S with round gauges has two vacuum pumps driven by the engine from the accessory case. The first versions with screens have one pump, only for the standby attitude indicator. Newer versions with an electronic standby instrument do not need it.\n\nThere is a practical lesson in the equipment list of the older version: the two pumps are not the same item twice. The code of one ends with the letters CC, for counterclockwise, and the other with CW, for clockwise. So the shape of the pad alone is not enough to choose an accessory."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "من المروحة إلى المغناطيس: خط واحد",
+   "title_en": "From the propeller to the magneto: one line",
+   "text": "حين تحرك المروحة بيدك تدور كل هذه التروس، ويدور المغناطيسان، وقد تأتي شرارة. عامل المروحة دائماً كأن الإشعال يعمل.",
+   "text_en": "When you move the propeller by hand, all these gears turn, both magnetos turn, and a spark may come. Always treat the propeller as if the ignition were on."
+  },
+  {
+   "type": "check",
+   "q_ar": "في الرسم المتحرك أعلاه، بين عمود المرفق وترس المغناطيس وسيط واحد. والترس الذي يدير مضخة الزيت يعشق مع ترس عمود المرفق مباشرة. إلى أي جهة يدور كل منهما؟",
+   "q_en": "In the animation above there is one idler between the crankshaft and the magneto's gear. The gear that drives the oil pump meshes directly with the crankshaft gear. Which way does each of them turn?",
+   "a_ar": "المغناطيس مع عمود المرفق، لأن بينهما تعشيقين. والترس الذي يدير المضخة بعكسه، لأنه تعشيق واحد. وعلى عموده نفسه ترس المضخة الأول، فيدور معه. أما ترسها الثاني، الذي يعشق مع الأول، فيعود إلى اتجاه عمود المرفق.",
+   "a_en": "The magneto turns the same way as the crankshaft, because there are two meshes between them. The gear that drives the pump turns the opposite way, because there is one mesh. The pump's first gear is on the same shaft, so it turns with it. Its second gear, meshing with the first, is back to the crankshaft's direction."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أن تظن أن الترس الوسيط يبطئ ما بعده. أن تركّب ملحقاً لأن قاعدته طابقت، ولم تسأل عن اتجاهه وسرعته. أن تبحث عن خلل التوقيت في أسطوانة واحدة. وأن تكتفي بنظرك وحدك إلى علامات التوقيت.\n\nالخلاصة: ترس واحد في مؤخرة العمود يدير الجميع. التعشيقات تقرر الاتجاه، والأسنان تقرر السرعة، والعلامات تقرر الموعد.",
+   "text_en": "Thinking that an idler slows what comes after it. Fitting an accessory because its pad matched, without asking about its direction and speed. Looking for a timing fault in one cylinder. And trusting your own eyes alone on the timing marks.\n\nSummary: one gear at the rear of the shaft drives them all. The meshes decide the direction, the teeth decide the speed, and the marks decide the moment."
+  }
+ ],
+ "key_terms": [
+  "accessory_gear_train",
+  "accessory_section",
+  "gear",
+  "gear_ratio",
+  "idler_gear",
+  "timing_marks",
+  "magneto",
+  "distributor",
+  "camshaft",
+  "vacuum_pump"
+ ],
+ "facts_used": [],
+ "parts": [
+  "accessory_housing",
+  "crankshaft_gear",
+  "camshaft_gear",
+  "idler_gear",
+  "magneto_drive_gear",
+  "oil_pump_gears",
+  "magnetos",
+  "tach_drive"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "بين عمود المرفق وملحق ما ترس وسيط واحد. كيف يدور الملحق؟",
+   "q_en": "There is one idler gear between the crankshaft and an accessory. How does the accessory turn?",
+   "choices_ar": [
+    "عكس عمود المرفق دائماً",
+    "في اتجاه عمود المرفق",
+    "بنصف سرعته دائماً",
+    "لا يدور إلا مع البادئ"
+   ],
+   "choices_en": [
+    "Always opposite to the crankshaft",
+    "The same way as the crankshaft",
+    "Always at half its speed",
+    "It turns only with the starter"
+   ],
+   "answer": 1,
+   "explain_ar": "تعشيقان: الأول يعكس الاتجاه والثاني يعيده. والوسيط لا يغير نسبة السرعة.",
+   "explain_en": "Two meshes: the first reverses the direction and the second brings it back. The idler does not change the speed ratio."
+  },
+  {
+   "q_ar": "ما الذي يجعل عمود الكامات يدور بنصف سرعة عمود المرفق؟",
+   "q_en": "What makes the camshaft turn at half the speed of the crankshaft?",
+   "choices_ar": [
+    "زيت كثيف يبطئه",
+    "نوابض الصمامات تقاومه",
+    "ترسه فيه ضعف أسنان ترس عمود المرفق",
+    "ترس وسيط بينهما"
+   ],
+   "choices_en": [
+    "Thick oil slows it down",
+    "The valve springs hold it back",
+    "Its gear has twice as many teeth as the crankshaft gear",
+    "An idler gear between them"
+   ],
+   "answer": 2,
+   "explain_ar": "النسبة بين السرعتين هي نسبة الأسنان مقلوبة. ضعف الأسنان نصف السرعة.",
+   "explain_en": "The ratio of the speeds is the tooth ratio turned over. Twice the teeth is half the speed."
+  },
+  {
+   "q_ar": "بعد عَمرة ضعفت الأسطوانات كلها بالتساوي، والشرارة والوقود سليمان. بم تشك؟",
+   "q_en": "After an overhaul all the cylinders are weak by the same amount, with good spark and fuel. What do you suspect?",
+   "choices_ar": [
+    "ترس الكامات مركّب على سن غير صحيح",
+    "صمام عادم محترق في أسطوانة واحدة",
+    "قضيب دفع منحنٍ",
+    "مرشح الزيت مركّب مقلوباً"
+   ],
+   "choices_en": [
+    "The camshaft gear was fitted on the wrong tooth",
+    "A burned exhaust valve in one cylinder",
+    "A bent pushrod",
+    "The oil filter was put on upside down"
+   ],
+   "answer": 0,
+   "explain_ar": "العيب العام سببه عام. عمود واحد يأمر الصمامات كلها، فخطأ في ترسه يصيبها معاً.",
+   "explain_en": "A general fault has a general cause. One shaft gives orders to all the valves, so an error at its gear hits them all."
+  },
+  {
+   "q_ar": "ماذا يوجد من هذه في مقدمة محرك 172S لا على علبة الملحقات؟",
+   "q_en": "Which of these is at the front of the 172S engine and not on the accessory case?",
+   "choices_ar": [
+    "المغناطيسان",
+    "مرشح الزيت",
+    "مخرج عداد الدورات",
+    "المولد المتناوب"
+   ],
+   "choices_en": [
+    "The two magnetos",
+    "The oil filter",
+    "The tachometer drive",
+    "The alternator"
+   ],
+   "answer": 3,
+   "explain_ar": "المولد المتناوب يديره سير في المقدمة، والبادئ قريب منه عند حلقة التروس.",
+   "explain_en": "The alternator is driven by a belt at the front, and the starter is near it at the ring gear."
+  },
+  {
+   "q_ar": "مضخة فاكيوم جديدة تناسب القاعدة والبراغي تماماً. ما الذي تتأكد منه أيضاً قبل تركيبها؟",
+   "q_en": "A new vacuum pump fits the pad and the studs perfectly. What else do you make sure of before fitting it?",
+   "choices_ar": [
+    "لونها",
+    "أنها مصنوعة لاتجاه دوران تلك القاعدة",
+    "أنها أثقل من القديمة",
+    "أن المروحة أفقية"
+   ],
+   "choices_en": [
+    "Its color",
+    "That it is made for that pad's direction of rotation",
+    "That it is heavier than the old one",
+    "That the propeller is horizontal"
+   ],
+   "answer": 1,
+   "explain_ar": "قاعدتان متشابهتان قد تدوران في اتجاهين متعاكسين. الجواب في كتالوج القطع لا في الشكل.",
+   "explain_en": "Two pads that look alike may turn in opposite directions. The answer is in the parts catalog, not in the shape."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-7 (accessory section, gear trains and gear ratios; Figure 1-6), p. 1-20 (camshaft gear twice the size of the crankshaft gear and at one-half speed; Figure 1-28)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-2 (magnet geared to the engine), p. 4-6 (distributor at one-half crankshaft speed)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-6 (gear-type oil pump: two meshed gears turning opposite ways), p. 6-12 (Figure 6-15, idler shaft and accessory drive bushings)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-31 (propeller turning clockwise as viewed from the pilot's seat)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (starter and alternator at the front; magnetos, vacuum pumps and oil filter on the accessory case), p. 7-43 (two engine-driven vacuum pumps); Section 6, p. 6-22 (equipment list: dual pumps)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-30 (engine speed sensor on the tachometer drive pad), p. 7-60 (one engine-driven vacuum pump for the standby attitude indicator); Section 6, p. 6-22 (equipment list: one pump)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب التروس في محرك هذه الطائرة: هل يعشق ترس الكامات مباشرة مع ترس عمود المرفق أم عبر وسيط، وعدد الوسطاء، ومن أين تأخذ مضخة الزيت دورانها.",
+   "reason": "كتالوج قطع المحرك ودليل عمرته لم يُفتحا، وPP ص 1-20 يصف التعشيق المباشر وحده؛ أن بعض المحركات تضع وسيطاً بينهما معرفة عامة بلا صفحة مفتوحة. الدرس يقول إن الرسم بعد شكل الكتاب، ويحيل إلى دليل العمرة."
+  },
+  {
+   "claim_ar": "عدد مضخات الفاكيوم في أول نسخ الشاشات واحدة.",
+   "reason": "NAV3-IM ص 7-60 وقائمة المعدات ص 6-22 تقولان واحدة، وص 7-28 في الدليل نفسه تقول اثنتين. أخذنا بقسم النظام وقائمة المعدات."
+  },
+  {
+   "claim_ar": "حرفا CC وCW في رمزي المضختين يعنيان اتجاه الدوران.",
+   "reason": "الرمزان في قائمة المعدات IM ص 6-22 بلا شرح. المعنى معروف في هذا النوع من المضخات، ويُطابق مع كتالوج صانعها."
+  },
+  {
+   "claim_ar": "علامات التوقيت على الأسنان، ونظر فني ثانٍ قبل إغلاق العلبة، وأثر السن الخاطئ في كل الأسطوانات.",
+   "reason": "ممارسة معروفة ومنطق السلسلة. مكان العلامات وطريقة مطابقتها من دليل عمرة هذا المحرك وحده."
+  },
+  {
+   "claim_ar": "مضخة الوقود التي يديرها المحرك مثبتة على علبة الملحقات في هذا المحرك.",
+   "reason": "PP ص 1-7 يذكر مضخات الوقود بين ما يحمله قسم الملحقات عموماً، وNAV3-IM يذكر مضخة يديرها المحرك بلا مكانها. المكان من المجسّم، ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "النسخ الأحدث بجهاز احتياطي إلكتروني لا تحمل مضخة فاكيوم.",
+   "reason": "من الدرس E095؛ يُتأكد من قائمة معدات الطائرة نفسها."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

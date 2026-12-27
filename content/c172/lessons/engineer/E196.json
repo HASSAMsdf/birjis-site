@@ -1,0 +1,325 @@
+{
+ "id": "E196",
+ "track": "engineer",
+ "section": 1,
+ "module": "E21",
+ "order": 232,
+ "title_ar": "داخل موزّع الوقود والفوهة",
+ "title_en": "Inside the flow divider and the nozzle",
+ "ata": [
+  "73",
+  "73-10"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يصف قطع موزّع الوقود الثلاث: الغشاء والنابض والصمام المجوف.",
+  "أن يشرح لماذا يقسم الموزّع الوقود في الخمول وتقسمه الفوهات عند القدرة.",
+  "أن يذكر عملي نزف الهواء في الفوهة.",
+  "أن يستعمل القدرة التي تظهر عندها الخشونة ليرتب ما يفحصه."
+ ],
+ "objectives_en": [
+  "Describe the three parts of the flow divider: the diaphragm, the spring and the hollow valve.",
+  "Explain why the divider divides the fuel at idle and the nozzles divide it at power.",
+  "State the two jobs of the air bleed in the nozzle.",
+  "Use the power at which roughness shows to order what he inspects."
+ ],
+ "summary_ar": "من يقسم الوقود بالتساوي بين أربع أسطوانات؟ في الخمول شق ضيق في صمام الموزّع، وعند القدرة ثقب معايَر في كل فوهة. والنابض يغلق الأنابيب الأربعة دفعة واحدة، ونزف الهواء يصنع الرذاذ.",
+ "summary_en": "Who divides the fuel evenly among four cylinders? At idle a narrow gap in the divider's valve, and at power a calibrated hole in each nozzle. The spring shuts the four lines at one stroke, and the air bleed makes the spray.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "أربع أسطوانات، وحصص متساوية",
+   "heading_en": "Four cylinders, equal shares",
+   "text": "وحدة التحكم أرسلت القدر الصحيح من الوقود، لكن في أنبوب واحد. وعلى المحرك أربع أسطوانات تنتظر. إن أخذت واحدة أقل من غيرها ضعفت دفعتها عن دفعات البقية، فيهتز المحرك.\n\nفمن يقسم الوقود بالتساوي؟ الجواب الذي لا يتوقعه أكثر الطلبة: ليس جزء واحد دائماً. في الخمول يقسمه صمام صغير فوق المحرك، وعند القدرة تقسمه ثقوب داخل الفوهات. راجع الدرس E077 للنظام كله والدرس E078 لتنظيف الفوهة.",
+   "text_en": "The control unit has sent the right amount of fuel, but in one line. Four cylinders are waiting on the engine. If one gets less than the others, its push is weaker than theirs, and the engine shakes.\n\nSo who divides the fuel evenly? The answer that most students do not expect: it is not always the same part. At idle a small valve on top of the engine divides it, and at power it is holes inside the nozzles. See lesson E077 for the whole system and lesson E078 for cleaning a nozzle."
+  },
+  {
+   "type": "text",
+   "heading": "تحت غطاء الموزّع",
+   "heading_en": "Under the cover of the divider",
+   "text": "صمام توزيع الوقود (Fuel distribution valve)، ويسمى أيضاً موزّع الوقود، علبة صغيرة فوق المحرك يدخلها أنبوب وتخرج منها أربعة. تحت غطائها ثلاث قطع: غشاء (Diaphragm) مرن مثبت من حافته، وتحته صمام مجوف ينزلق في ثقب، وفوقه نابض يدفع الاثنين إلى الأسفل.\n\nالوقود يضغط على الغشاء من تحته، والنابض يدفعه من فوقه. فإذا غلب ضغط الوقود ارتفع الغشاء ومعه الصمام، وانكشفت الطرق إلى الأنابيب الأربعة.",
+   "text_en": "The fuel distribution valve, also called the flow divider, is a small box on top of the engine that one line enters and four leave. Under its cover there are three parts: a flexible diaphragm held at its edge, a hollow valve under it that slides in a bore, and a spring above it that pushes both down.\n\nThe fuel presses on the diaphragm from below, and the spring pushes it from above. If the fuel pressure wins, the diaphragm rises with the valve, and the ways to the four lines are uncovered."
+  },
+  {
+   "type": "text",
+   "heading": "في الخمول: الشق يقسم",
+   "heading_en": "At idle: the gap divides",
+   "text": "في الخمول يمر وقود قليل، فيرتفع الصمام قليلاً جداً. يبقى أمام كل أنبوب شق ضيق، وهو أضيق موضع في الطريق كله. والموضع الأضيق هو الذي يحدد كم يمر. فإذا تساوت الشقوق الأربعة تساوت الحصص.\n\nولولا النابض لسال الوقود بضغط يكاد يكون صفراً، فيأخذ أقرب أنبوب أو أوطؤها أكثر من غيره. النابض يجبر الوقود على أن يبني ضغطاً أولاً، ثم يمر.",
+   "text_en": "At idle little fuel passes, so the valve rises very little. A narrow gap remains in front of each line, and it is the narrowest place on the whole way. The narrowest place is what decides how much passes. If the four gaps are equal, the shares are equal.\n\nWithout the spring the fuel would run at almost no pressure, and the nearest or lowest line would take more than the others. The spring forces the fuel to build up pressure first and only then pass."
+  },
+  {
+   "type": "text",
+   "heading": "عند القدرة: الثقب يقسم",
+   "heading_en": "At power: the hole divides",
+   "text": "افتح الخانق فيزيد الوقود ويرتفع الضغط في الأنابيب، وينفتح الصمام كله. لم يعد ضيقاً. فأين صار أضيق موضع؟ داخل كل فوهة ثقب دقيق اسمه فتحة الفوهة المعايَرة (Nozzle restrictor)، يمر منه كل وقود الأسطوانة. أربعة ثقوب متساوية تحت ضغط واحد تعطي حصصاً متساوية.\n\nولهذا تُركّب على المحرك فوهات متماثلة، ويحدد كتالوج القطع أيها. وثقب أضاقته الرواسب يعني أسطوانة فقيرة وحدها.",
+   "text_en": "Open the throttle and the fuel flow increases, the pressure in the lines rises, and the valve opens fully. It is no longer narrow. So where is the narrowest place now? Inside each nozzle there is a fine hole called the nozzle restrictor, and all the fuel of that cylinder goes through it. Four equal holes under one pressure give equal shares.\n\nThat is why matching nozzles are fitted to an engine, and the parts catalog says which. A hole narrowed by deposits means one cylinder that is lean by itself."
+  },
+  {
+   "type": "text",
+   "heading": "والهواء بعد الثقب",
+   "heading_en": "And air after the hole",
+   "text": "بعد الثقب مباشرة يدخل إلى الفوهة قليل من الهواء من حولها، عبر ثقوب صغيرة تحميها شبكة هواء الفوهة (Nozzle air screen) وغلاف معدني. هذا الهواء يعمل عملين. يفتت الوقود إلى رذاذ يتبخر أسهل. ويجعل الضغط بعد الثقب قريباً من ضغط الهواء الخارجي، فلا يمتص سحب الأسطوانات الوقود من الثقب بقوة تتغير من لحظة إلى أخرى.\n\nودليل 172S يسمي فوهاتها من نوع نزف الهواء (Air bleed). فإذا غطى الزيت أو الطلاء هذه الشبكة تغيّر الخليط في أسطوانتها وحدها.",
+   "text_en": "Right after the hole a little air enters the nozzle from around it, through small holes protected by the nozzle air screen and a metal shroud. This air does two jobs. It breaks the fuel into a spray that vaporizes more easily. And it keeps the pressure after the hole close to the outside air pressure, so the suction of the cylinders does not pull the fuel through the hole with a force that changes from moment to moment.\n\nThe 172S manual calls its nozzles the air bleed type. If oil or paint covers this screen, the mixture changes in that cylinder alone."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "narrow_place_moves",
+   "caption": "الموضع الضيق هو الذي يقسم الوقود، وهو ينتقل من الموزّع إلى الفوهات. حركة الصمام مكبّرة",
+   "caption_en": "The narrow place is what divides the fuel, and it moves from the divider to the nozzles. The valve's movement is enlarged",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "المحرك واقف. النابض يدفع الغشاء والصمام إلى الأسفل، فتُغلق الأنابيب الأربعة كلها.",
+     "text_en": "The engine is stopped. The spring pushes the diaphragm and the valve down, so all four lines are shut."
+    },
+    {
+     "at": 0.21,
+     "show": 0.42,
+     "text": "في الخمول يرفع ضغط الوقود الغشاء قليلاً جداً. يمر الوقود من شق ضيق في الموزّع، وهذا الشق يقسمه بالتساوي.",
+     "text_en": "At idle the fuel pressure lifts the diaphragm very little. The fuel passes a narrow gap in the divider, and this gap divides it evenly."
+    },
+    {
+     "at": 0.46,
+     "show": 0.7,
+     "text": "زاد الوقود فانفتح الصمام كله. صار أضيق موضع هو الفتحة المعايَرة في كل فوهة، وبعدها يدخل الهواء فيفتت الوقود رذاذاً.",
+     "text_en": "The fuel flow increased and the valve opened fully. Now the narrowest place is the calibrated hole in each nozzle; after it air comes in and breaks the fuel into a spray."
+    },
+    {
+     "at": 0.74,
+     "show": 1,
+     "text": "سحبت الخليط إلى القطع فذهب الضغط. ينزل النابض بالصمام ويغلق الأنابيب الأربعة دفعة واحدة.",
+     "text_en": "You pulled the mixture to cutoff and the pressure is gone. The spring brings the valve down and shuts the four lines at one stroke."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: غشاء الموزّع وصمامه، والأنابيب الأربعة، والثقب والشبكة في كل فوهة",
+   "label_en": "Show on the airplane: the divider's diaphragm and valve, the four lines, and the hole and the screen in each nozzle",
+   "parts": [
+    "divider_diaphragm",
+    "divider_plunger",
+    "injector_line",
+    "nozzle_restrictor",
+    "nozzle_air_screen",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "الإغلاق بضربة واحدة",
+   "heading_en": "Shutting at one stroke",
+   "text": "اسحب مقبض الخليط إلى قطع الخمول (Idle cutoff). تقطع وحدة التحكم الوقود فيهبط الضغط تحت الغشاء، ويدفع النابض الصمام إلى الأسفل فتُغلق الأنابيب الأربعة معاً. لا يبقى وقود يقطر في مجاري السحب، فيقف المحرك وقفة واضحة.\n\nفإذا رأيت محركاً يتباطأ ويتلكأ قبل أن يقف، فابدأ بذراع الخليط على الوحدة: هل تصل إلى آخرها؟ ثم فكّر في صمام الخليط وصمام الموزّع.",
+   "text_en": "Pull the mixture control to idle cutoff. The control unit cuts the fuel, the pressure under the diaphragm falls, and the spring pushes the valve down, so the four lines are shut together. No fuel is left dribbling into the intake passages, and the engine stops cleanly.\n\nIf you see an engine that slows and hesitates before it stops, start with the mixture lever on the unit: does it reach its end? Then think of the mixture valve and the divider's valve."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "متى تظهر المشكلة؟",
+   "title_en": "When does the trouble show?",
+   "text": "اسأل الطيار: في أي قدرة؟ خشونة في الخمول وحده تضع في قائمتك الموزّع وتسرب مجرى السحب وضبط الخمول. وأسطوانة تختلف حرارة عادمها عند القدرة تضع الفوهة وأنبوبها أولاً. ومؤشر تدفق الوقود لا يحسم، لأن حساسه قبل الموزّع فيقيس المجموع لا حصة كل أسطوانة.",
+   "text_en": "Ask the pilot: at what power? Roughness at idle only puts the divider, an induction leak and the idle adjustment on your list. One cylinder whose exhaust temperature differs at power puts its nozzle and line first. The fuel flow indication does not settle it, because its sensor is before the divider and measures the total, not each cylinder's share."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: تدفق الوقود على شريط المؤشرات، ومقبض الخليط الذي يصل إلى القطع",
+   "label_en": "Show in the cockpit: the fuel flow on the indication strip, and the mixture control that goes to cutoff",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "mixture"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "وقود فوق محرك ساخن",
+   "title_en": "Fuel on top of a hot engine",
+   "text": "الموزّع وأنابيبه فوق المحرك وتحمل وقوداً تحت ضغط. أثر جاف ملون عند صامولة أنبوب، أو بلل على غطاء الموزّع، يوقف الطائرة حتى يُعرف سببه. ووقود على الغطاء يجعل الغشاء نفسه موضع شك، ولا يعالجه شد الصواميل.",
+   "text_en": "The divider and its lines are on top of the engine and carry fuel under pressure. A dry colored trace at the nut of a line, or wetness on the divider's cover, grounds the airplane until the cause is known. Fuel on the cover makes the diaphragm itself suspect, and tightening the nuts does not cure it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: الظن أن الموزّع يفتح لكل أسطوانة في دورها. الوقود يجري في الأنابيب الأربعة كلها طوال الوقت.\n\nالثاني: تبديل الفوهات كلها لخشونة لا تظهر إلا في الخمول.\n\nالثالث: الظن أن الهواء الداخل إلى الفوهة تسرب يجب سده. هو جزء من عملها.",
+   "text_en": "First: thinking that the divider opens for each cylinder in turn. Fuel flows in all four lines all the time.\n\nSecond: replacing all the nozzles for a roughness that shows only at idle.\n\nThird: thinking that the air entering the nozzle is a leak to be sealed. It is part of how it works."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أضيق موضع في الطريق هو الذي يقسم الوقود. في الخمول هو الشق في صمام الموزّع، وعند القدرة هو الثقب المعايَر في كل فوهة. والنابض يحفظ ضغطاً في الخمول ويغلق الأنابيب الأربعة معاً عند القطع. ونزف الهواء يفتت الوقود ويثبت الضغط بعد الثقب. فاسأل دائماً: في أي قدرة ظهرت المشكلة؟",
+   "text_en": "The narrowest place on the way is what divides the fuel. At idle it is the gap in the divider's valve, and at power it is the calibrated hole in each nozzle. The spring keeps a pressure at idle and shuts the four lines together at cutoff. The air bleed breaks up the fuel and steadies the pressure after the hole. So always ask: at what power did the trouble show?"
+  }
+ ],
+ "key_terms": [
+  "fuel_distribution_valve",
+  "divider_diaphragm_term",
+  "divider_valve_term",
+  "fuel_injector_line",
+  "fuel_injection_nozzle",
+  "nozzle_restrictor",
+  "air_bleed_nozzle",
+  "nozzle_screen_term",
+  "idle_cutoff",
+  "exhaust_gas_temperature",
+  "fuel_flow"
+ ],
+ "facts_used": [],
+ "parts": [
+  "divider_diaphragm",
+  "divider_plunger",
+  "injector_line",
+  "nozzle_restrictor",
+  "nozzle_air_screen",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "mixture"
+ ],
+ "quiz": [
+  {
+   "q_ar": "المحرك في الخمول. أي موضع يقسم الوقود بين الأسطوانات؟",
+   "q_en": "The engine is at idle. Which place divides the fuel among the cylinders?",
+   "choices_ar": [
+    "الشق الضيق في صمام الموزّع",
+    "الثقوب المعايَرة في الفوهات",
+    "الفنتوري",
+    "مصفاة مدخل المنظّم"
+   ],
+   "choices_en": [
+    "The narrow gap in the divider's valve",
+    "The calibrated holes in the nozzles",
+    "The venturi",
+    "The servo inlet screen"
+   ],
+   "answer": 0,
+   "explain_ar": "الصمام يرتفع قليلاً جداً في الخمول، فيكون هو أضيق موضع في الطريق.",
+   "explain_en": "At idle the valve rises very little, so it is the narrowest place on the way."
+  },
+  {
+   "q_ar": "عند قدرة عالية، لماذا تكون حصص الأسطوانات متساوية؟",
+   "q_en": "At high power, why are the shares of the cylinders equal?",
+   "choices_ar": [
+    "لأن الموزّع يفتح لكل أسطوانة في دورها",
+    "لأن الأنابيب متساوية الطول",
+    "لأن الطيار يضبط كل فوهة",
+    "لأن الضغط واحد والثقوب المعايَرة متساوية"
+   ],
+   "choices_en": [
+    "Because the divider opens for each cylinder in turn",
+    "Because the lines are of equal length",
+    "Because the pilot sets each nozzle",
+    "Because the pressure is the same and the calibrated holes are equal"
+   ],
+   "answer": 3,
+   "explain_ar": "الصمام مفتوح كله، فصارت ثقوب الفوهات أضيق موضع، وهي متماثلة.",
+   "explain_en": "The valve is fully open, so the holes of the nozzles are the narrowest place, and they match."
+  },
+  {
+   "q_ar": "ما عمل النابض فوق غشاء الموزّع؟",
+   "q_en": "What does the spring above the divider's diaphragm do?",
+   "choices_ar": [
+    "يدفع الوقود إلى الفوهات",
+    "يحفظ ضغطاً في الخمول ويغلق الأنابيب عند القطع",
+    "يزيد الوقود عند الخانق الكامل",
+    "يفتح الأنابيب بالترتيب"
+   ],
+   "choices_en": [
+    "It pushes the fuel to the nozzles",
+    "It keeps a pressure at idle and shuts the lines at cutoff",
+    "It adds fuel at full throttle",
+    "It opens the lines in order"
+   ],
+   "answer": 1,
+   "explain_ar": "الوقود لا يمر حتى يبني ضغطاً يغلب النابض، وحين يذهب الضغط ينزل الصمام.",
+   "explain_en": "Fuel does not pass until it builds a pressure that beats the spring, and when the pressure is gone the valve comes down."
+  },
+  {
+   "q_ar": "خشونة تظهر في الخمول وتختفي عند القدرة. ما الذي لا تبدأ به؟",
+   "q_en": "A roughness shows at idle and disappears at power. What do you not start with?",
+   "choices_ar": [
+    "فحص تسرب مجرى السحب",
+    "مراجعة ضبط الخمول",
+    "تبديل الفوهات الأربع",
+    "وضع الموزّع في قائمة الأسباب"
+   ],
+   "choices_en": [
+    "Checking for an induction leak",
+    "Reviewing the idle adjustment",
+    "Replacing the four nozzles",
+    "Putting the divider on the list of causes"
+   ],
+   "answer": 2,
+   "explain_ar": "ثقوب الفوهات تقسم الوقود عند القدرة، والمحرك سليم هناك. ابحث أولاً عما يعمل في الخمول.",
+   "explain_en": "The holes of the nozzles divide the fuel at power, and there the engine is healthy. Look first for what works at idle."
+  },
+  {
+   "q_ar": "ما فائدة الهواء الذي يدخل الفوهة بعد الثقب المعايَر؟",
+   "q_en": "What is the use of the air that enters the nozzle after the calibrated hole?",
+   "choices_ar": [
+    "يبرّد رأس الأسطوانة",
+    "يفتت الوقود ويثبت الضغط بعد الثقب",
+    "ينظف الأنابيب الأربعة",
+    "يغلق الفوهة عند القطع"
+   ],
+   "choices_en": [
+    "It cools the cylinder head",
+    "It breaks up the fuel and steadies the pressure after the hole",
+    "It cleans the four lines",
+    "It shuts the nozzle at cutoff"
+   ],
+   "answer": 1,
+   "explain_ar": "الثقب يصب في حجرة ضغطها قريب من ضغط الهواء الخارجي، فلا يغيّر سحب الأسطوانات الحصة، ويخرج الوقود رذاذاً.",
+   "explain_en": "The hole discharges into a chamber close to the outside air pressure, so the suction of the cylinders does not change the share, and the fuel leaves as a spray."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-23 (flow divider: spring, idle opening, fully open above idle)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-24 (flow divider and discharge nozzles, Figures 2-36 to 2-38)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-27 to 2-28 (air inlet holes, screen and shroud, Figure 2-45)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-36 (fuel manifold, spring tension on a diaphragm and valve, air-bleed nozzles, turbine transducer before the distribution unit)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-37 (continuous flow)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "فوهات هذه الطائرة لها شبكة أسطوانية تحت غلاف معدني، وأنها متماثلة على المحرك.",
+   "reason": "دليل الطائرة يؤكد نوع نزف الهواء فقط (NAV3-IM ص 7-36). وصف الشبكة والغلاف من PP ص 2-27 وهو لنظام حقن آخر. يُؤكَّد من كتالوج قطع المحرك."
+  },
+  {
+   "claim_ar": "شكل الصمام المجوف وثقوبه في الحركة، وأن النابض يمنع تفاوت الحصص في الخمول.",
+   "reason": "مبسط من PP ص 2-23 وFigure 2-36. المصدر يقول إن الموزّع يحفظ الوقود تحت ضغط ويقسمه في الخمول؛ تعليل الفرق بين أنبوب قريب وبعيد استنتاج."
+  },
+  {
+   "claim_ar": "ترتيب الأسباب حسب القدرة، ومعنى الوقود على غطاء الموزّع، ومعنى الوقوف المتلكئ.",
+   "reason": "ممارسة تشخيص عامة من بطاقات القطع؛ تُطابق مع دليل الصيانة ونشرات صانع المحرك."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

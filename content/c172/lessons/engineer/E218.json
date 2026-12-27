@@ -1,0 +1,324 @@
+{
+  "id": "E218",
+  "track": "engineer",
+  "section": 1,
+  "module": "E24",
+  "order": 186,
+  "title_ar": "الفحص بالسائل النافذ خطوة بخطوة",
+  "title_en": "Dye penetrant inspection step by step",
+  "ata": [
+    "20",
+    "51"
+  ],
+  "level": "intermediate",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح كيف يدخل السائل الشق وكيف يخرج منه",
+    "أن يرتب خطوات الفحص ويذكر سبب كل خطوة",
+    "أن يشرح كيف يخفي التنظيف الخاطئ شقاً موجوداً",
+    "أن يفرّق بين إشارة شق وأثر غسل ناقص",
+    "أن يذكر العيوب التي لا تكشفها هذه الطريقة"
+  ],
+  "objectives_en": [
+    "Explain how the liquid gets into a crack and how it comes out",
+    "Put the steps in order and give the reason for each",
+    "Explain how wrong cleaning hides a crack that is there",
+    "Tell a crack's indication from the trace of poor washing",
+    "Name the defects this method does not show"
+  ],
+  "summary_ar": "خط رفيع قرب ثقب برغي في عجلة 172S: خدش أم شق؟ خطوات الفحص بالسائل النافذ واحدة بعد أخرى، ولماذا قد يخفي التنظيف الخاطئ شقاً موجوداً، وكيف تقرأ الخط الذي يظهر، وما الذي لا يراه السائل أبداً.",
+  "summary_en": "A thin line near a bolt hole in a 172S wheel: a scratch or a crack? The steps of penetrant inspection one after another, why wrong cleaning can hide a crack that is there, how to read the line that appears, and what penetrant never sees.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "خدش أم شق؟",
+      "heading_en": "A scratch or a crack?",
+      "text": "فككت عجلة رئيسية من 172S ونظّفت النصفين (راجع الدرس E058). قرب ثقب أحد البراغي ترى خطاً رفيعاً. أهو خدش على الوجه، أم شق يدخل في المعدن؟ العدسة لا تكفي للجواب. والجسيمات المغناطيسية من الدرس E217 لا تنفع هنا، لأن نصف العجلة من سبيكة خفيفة لا تتمغنط.\n\nهنا يأتي الفحص بالسائل النافذ (Liquid penetrant inspection, ATA 51). ذكره الدرس E034 باختصار. وهذا الدرس يمشي معك خطوة خطوة، ويبيّن لماذا تُفسد خطوة واحدة العمل كله.",
+      "text_en": "You have taken a main wheel of a 172S apart and cleaned both halves (see lesson E058). Near one of the bolt holes you see a thin line. Is it a scratch on the face, or a crack that goes into the metal? The magnifier is not enough to answer. The magnetic particles of lesson E217 are no use here, because the wheel half is a light alloy that does not become magnetized.\n\nThis is where liquid penetrant inspection (ATA 51) comes in. Lesson E034 described it briefly. This lesson walks you through it step by step, and shows why one bad step ruins the whole job."
+    },
+    {
+      "type": "text",
+      "heading": "سائل يدخل حيث لا ترى",
+      "heading_en": "A liquid goes in where you cannot see",
+      "text": "السائل النافذ يدخل الفتحات الضيقة من نفسه ويبقى فيها. تسمى هذه الخاصية الشعرية (Capillary action)، ومثالها الحبر حين يتشربه ورق النشّاف. فإذا كان الشق مفتوحاً على السطح شرب السائل. ثم تمسح السطح فيبقى السائل في الشق وحده، ثم يسحبه مسحوق أبيض إلى الخارج فتراه.\n\nيصلح ذلك لكل مادة غير مسامية: الألومنيوم والمغنيسيوم والنحاس والفولاذ المقاوم للصدأ والتيتانيوم، وحتى الزجاج والبلاستيك. أما السطح المسامي أو الخشن فيشرب السائل كله، فتضيع الإشارة.\n\nوالسائل نوعان. الملوّن (Visible dye) أحمر تراه في الضوء العادي على خلفية بيضاء. والسائل النافذ الفلوري (Fluorescent penetrant) يتوهج أصفر مخضراً تحت الضوء الأسود (Black light)، ويبدو المعدن السليم حوله أزرق بنفسجياً داكناً.",
+      "text_en": "Penetrant enters narrow openings by itself and stays there. This is called capillary action; ink soaking into blotting paper is an example. If the crack is open to the surface, it drinks the liquid. Then you wipe the surface, the liquid stays only in the crack, and a white powder draws it out so that you can see it.\n\nThis works for any nonporous material: aluminum, magnesium, copper, stainless steel and titanium, and even glass and plastic. A porous or rough surface drinks the liquid all over, and the indication is lost.\n\nThere are two kinds of penetrant. Visible dye is red, and you see it in ordinary light on a white background. Fluorescent penetrant glows yellow-green under a black light, and the sound metal around it looks deep blue-violet."
+    },
+    {
+      "type": "steps",
+      "title": "الخطوات، ولماذا كل خطوة",
+      "title_en": "The steps, and why each one",
+      "items": [
+        "نظّف السطح وجففه: أزل الزيت والدهان وكل طبقة تسد فم الشق. الشق المملوء بالوسخ لا يشرب.",
+        "ضع السائل النافذ بالرش أو بالفرشاة أو بالتغطيس.",
+        "انتظر زمن التشرب (Penetrant dwell time) الذي تحدده تعليمات المادة والإجراء.",
+        "أزل الزائد عن السطح: امسح بقطعة قماش مرطبة بالمزيل، أو اغسل إذا كان النوع يُغسل بالماء. لا تغرق السطح، حتى لا يخرج السائل من الشق أيضاً.",
+        "جفف السطح، ثم ضع المظهِّر (Developer) طبقة رقيقة متساوية. يعمل مثل ورق النشّاف: يسحب السائل من الشق وينشره على حافتيه.",
+        "انتظر حتى يظهر، ثم انظر وفسّر وسجّل. وأخيراً نظّف كل البقايا، فبعضها يساعد على التآكل إذا تُرك."
+      ],
+      "items_en": [
+        "Clean and dry the surface: remove oil, paint and every coating that blocks the mouth of the crack. A crack full of dirt does not drink.",
+        "Apply the penetrant by spraying, brushing or dipping.",
+        "Wait for the penetrant dwell time given by the product's instructions and the procedure.",
+        "Remove the excess from the surface: wipe with a cloth moistened with remover, or rinse if it is the water-washable kind. Do not flood the surface, or the liquid comes out of the crack too.",
+        "Dry the surface, then apply the developer in a thin, even layer. It works like blotting paper: it draws the liquid out of the crack and spreads it along the edges.",
+        "Allow time for it to develop, then look, interpret and record. Finally clean off all residue, because some of it helps corrosion if it is left."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "التنظيف يقرر النتيجة",
+      "heading_en": "Cleaning decides the result",
+      "text": "أخطر خطأ لا يترك أثراً. من ينظف بفرشاة سلكية أو بقذف الرمل قد يسحب المعدن اللين فوق فم الشق فيغلقه. عندها لا يدخل السائل، ويبقى المظهِّر أبيض نظيفاً، ويُكتب «لا إشارة» والشق في مكانه.\n\nلذلك تختار طريقة التنظيف من الإجراء. وإذا كان السطح قد حُكّ من قبل، فقد يطلب الإجراء محلولاً كيميائياً يزيل طبقة رقيقة ويفتح الفم من جديد.",
+      "text_en": "The most dangerous mistake leaves no trace. Someone who cleans with a wire brush or by blasting may drag the soft metal over the mouth of the crack and close it. Then the liquid does not go in, the developer stays clean and white, and \"no indication\" is written down with the crack still there.\n\nThat is why you take the cleaning method from the procedure. If the surface has been rubbed before, the procedure may call for a chemical that removes a thin layer and opens the mouth again."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "brushed_shut",
+      "caption": "شقان متشابهان قرب ثقب برغي، وفنيان. فوق ما يراه الفاحص، وتحت مقطع في الشق مكبّر جداً.",
+      "caption_en": "Two cracks alike beside a bolt hole, and two technicians. Above, what the inspector sees; below, a cut through the crack, greatly enlarged.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.09,
+          "text": "الشق نفسه مرتين، والوسخ يملأ فمه. من فوق لا ترى إلا خطاً ضعيفاً تحت الوسخ.",
+          "text_en": "The same crack twice, its mouth full of dirt. From above you see only a weak line under the dirt."
+        },
+        {
+          "at": 0.15,
+          "show": 0.31,
+          "text": "على اليسار مذيب وقماش: خرج الوسخ وبقي الفم مفتوحاً. وعلى اليمين فرشاة سلكية: سحبت المعدن اللين فوق الفم فأغلقته.",
+          "text_en": "On the left, solvent and a cloth: the dirt comes out and the mouth stays open. On the right, a wire brush: it drags the soft metal over the mouth and closes it."
+        },
+        {
+          "at": 0.33,
+          "show": 0.505,
+          "text": "تضع السائل النافذ على الاثنين وتنتظر زمن التشرب. على اليسار ينزل السائل في الشق، وعلى اليمين يبقى فوق السطح.",
+          "text_en": "You apply penetrant to both and wait for the dwell time. On the left the liquid goes down into the crack; on the right it stays on the surface."
+        },
+        {
+          "at": 0.52,
+          "show": 0.645,
+          "text": "تمسح الزائد بقماش مرطب بالمزيل. السطحان نظيفان، والسائل بقي في الشق الأيسر وحده.",
+          "text_en": "You wipe off the excess with a cloth moistened with remover. Both surfaces are clean, and the liquid has stayed only in the left crack."
+        },
+        {
+          "at": 0.66,
+          "show": 0.825,
+          "text": "تضع طبقة رقيقة من المظهِّر. على اليسار يسحب السائل من الشق إلى الأعلى وينشره، وعلى اليمين لا يجد شيئاً يسحبه.",
+          "text_en": "You apply a thin layer of developer. On the left it draws the liquid up out of the crack and spreads it; on the right it finds nothing to draw."
+        },
+        {
+          "at": 0.84,
+          "show": 1,
+          "text": "على اليسار خط أحمر واضح: شق. وعلى اليمين سطح أبيض و«لا إشارة»، والشق ما زال في المعدن.",
+          "text_en": "On the left a clear red line: a crack. On the right a white surface and \"no indication\", and the crack is still in the metal."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "زمن التشرب ليس رقماً واحداً",
+      "heading_en": "Dwell time is not one number",
+      "text": "كلما كان العيب أدق احتاج السائل وقتاً أطول ليدخله. شق كالشعرة يحتاج زمناً أطول من ثقب صغير. ويؤثر دفء القطعة أيضاً. لذلك لا نكتب هنا رقماً: الزمن في تعليمات السائل الذي بيدك وفي إجراء الصانع. من يستعجل يفقد أصغر الشقوق أولاً، وهي التي جاء يبحث عنها.",
+      "text_en": "The finer the defect, the longer the liquid needs to enter it. A hairline crack needs more time than a small pore. The warmth of the part matters too. So we give no number here: the time is in the instructions of the penetrant in your hand and in the manufacturer's procedure. Whoever hurries loses the smallest cracks first, and those are the ones he came to find."
+    },
+    {
+      "type": "text",
+      "heading": "اقرأ ما ظهر",
+      "heading_en": "Read what appears",
+      "text": "خط أحمر رفيع: شق دقيق يحمل سائلاً قليلاً. خط أعرض وألمع: شق أعمق يحمل أكثر. وطول الإشارة يدل على امتداد العيب على السطح.\n\nمساحة واسعة بلا شكل حاد: غسل ناقص في الغالب، لا عيب. لا تخمّن: نظّف القطعة وأعد العمل كله من أوله. وخط منتظم حيث كُبست قطعة في أخرى: أثر طبيعي لخط التلاقي.",
+      "text_en": "A thin red line: a fine crack that holds a little liquid. A broader, brighter line: a deeper crack that holds more. The length of the indication shows how far the defect runs along the surface.\n\nA wide area with no sharp shape: usually poor washing, not a defect. Do not guess: clean the part and do the whole job again from the start. A regular line where one part is pressed into another: the normal mark of the fit line."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: نصف الجنط (أحد نصفي العجلة) والمروحة، قطعتان من سبيكة خفيفة يصلح لهما السائل النافذ",
+      "label_en": "Show on the aircraft: the wheel half and the propeller, two light-alloy parts suited to penetrant",
+      "parts": [
+        "wheel_half",
+        "propeller"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "ما لا يراه السائل",
+      "heading_en": "What the penetrant cannot see",
+      "text": "عيب داخل المعدن لا فم له على السطح: لا يدخله شيء، ولا يظهر.\n\nوشق انغلق: يذكر كتاب هيكل الطائرة أن شقوق مقعد كعب الإطار في العجلة تنطبق بشدة بعد نزع الإطار وزوال الحمل، فلا ينفع معها السائل في الغالب، وتُطلب التيارات الدوامية (الدرس E219).\n\nوالقطعة الفولاذية: الأفضل لها الجسيمات المغناطيسية إن توفر جهازها، لأنها ترى أيضاً ما تحت السطح بقليل.",
+      "text_en": "A defect inside the metal has no mouth at the surface: nothing goes in, and it does not show.\n\nA crack that has closed: the airframe handbook says that cracks in the wheel's bead seat area close up tightly once the tire is off and the load is gone, so penetrant is generally of no use there, and eddy current is required (lesson E219).\n\nA steel part: magnetic particles are the better choice if the equipment is available, because they also see what is slightly below the surface."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "مواد لها تعليمات",
+      "title_en": "Products with instructions",
+      "text": "اقرأ نشرة السلامة (Safety data sheet) لكل عبوة قبل فتحها، واعمل بما تطلبه من تهوية وحماية لليدين والعينين، وبعيداً عن اللهب والشرر. ولا تفحص بالسائل الفلوري قطعة عليها بقايا سائل أحمر، فمعظم الأصباغ الحمراء تطفئ التوهج. وأي شق مؤكد يوقف القطعة حتى يقرر شخص مؤهل. هذا الدرس للتعليم فقط.",
+      "text_en": "Read the safety data sheet of every can before you open it, use the ventilation and the hand and eye protection it asks for, and work away from flames and sparks. Do not use fluorescent penetrant on a part that still carries traces of red dye, because most red dyes put out the glow. Any confirmed crack takes the part out of service until a qualified person decides. This lesson is for education only."
+    },
+    {
+      "type": "check",
+      "q_ar": "أنهيت الخطوات، والمظهِّر أبيض تماماً. زميلك نظّف القطعة بفرشاة سلكية قبلك. هل تثق بالنتيجة؟",
+      "q_en": "You have finished the steps, and the developer is completely white. Your colleague cleaned the part with a wire brush before you. Do you trust the result?",
+      "a_ar": "لا. الفرشاة قد تكون سحبت المعدن فوق فم الشق فلم يدخله السائل. اسأل الإجراء عن طريقة فتح السطح من جديد، ثم أعد الفحص كله.",
+      "a_en": "No. The brush may have dragged metal over the mouth of the crack, so the liquid did not go in. Look in the procedure for how to open the surface again, then repeat the whole inspection."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أولاً: بدء العمل على سطح فيه دهان أو زيت.\n\nثانياً: استعجال زمن التشرب، أو مسح السطح قبل أن ينتهي.\n\nثالثاً: غسل قوي يفرغ الشق مع السطح.\n\nرابعاً: طبقة مظهِّر سميكة تغطي إشارة دقيقة.\n\nخامساً: ترك البقايا على القطعة بعد الفحص.",
+      "text_en": "First: starting on a surface with paint or oil on it.\n\nSecond: rushing the dwell time, or wiping the surface before it is over.\n\nThird: hard washing that empties the crack along with the surface.\n\nFourth: a thick layer of developer that covers a fine indication.\n\nFifth: leaving residue on the part after the inspection."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "السائل النافذ يكشف الشق المفتوح على سطح مادة غير مسامية: نظّف، ضع السائل، انتظر، أزل الزائد، ضع المظهِّر، انظر، ثم نظّف. كل خطوة تحمي فم الشق أو ما دخل فيه. وسطح أبيض بلا خط لا يعني شيئاً إلا إذا كان التنظيف والانتظار صحيحين.",
+      "text_en": "Penetrant shows a crack that is open to the surface of a nonporous material: clean, apply, wait, remove the excess, apply the developer, look, then clean. Every step protects the mouth of the crack or what has gone into it. A white surface with no line means nothing unless the cleaning and the waiting were done right."
+    }
+  ],
+  "key_terms": [
+    "liquid_penetrant",
+    "capillary_action",
+    "penetrant_dwell_time",
+    "penetrant_developer",
+    "fluorescent_penetrant",
+    "ndi",
+    "magnetic_particle",
+    "eddy_current",
+    "corrosion",
+    "safety_data_sheet"
+  ],
+  "facts_used": [],
+  "parts": [
+    "wheel_half",
+    "propeller",
+    "main_wheel_tire"
+  ],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "لماذا لا يكشف السائل النافذ شقاً داخل المعدن لا يصل إلى السطح؟",
+      "q_en": "Why does penetrant not show a crack inside the metal that does not reach the surface?",
+      "choices_ar": [
+        "لأن المظهِّر يغطيه",
+        "لأن لونه يختفي في العمق",
+        "لأن المعدن فوقه يسخن",
+        "لأن السائل لا يجد فتحة يدخل منها"
+      ],
+      "choices_en": [
+        "Because the developer covers it",
+        "Because its color disappears at depth",
+        "Because the metal above it gets warm",
+        "Because the liquid finds no opening to enter"
+      ],
+      "answer": 3,
+      "explain_ar": "الطريقة كلها تقوم على سائل يدخل من فم الشق. لا فم على السطح، فلا سائل ولا إشارة.",
+      "explain_en": "The whole method rests on a liquid that enters through the mouth of the crack. With no mouth at the surface there is no liquid and no indication."
+    },
+    {
+      "q_ar": "ما عمل المظهِّر؟",
+      "q_en": "What does the developer do?",
+      "choices_ar": [
+        "يذيب الدهان قبل الفحص",
+        "يسحب السائل من الشق وينشره فيصبح ظاهراً",
+        "يغلق الشق حتى لا يكبر",
+        "يغسل الزائد عن السطح"
+      ],
+      "choices_en": [
+        "It dissolves paint before the inspection",
+        "It draws the liquid out of the crack and spreads it so that it can be seen",
+        "It closes the crack so that it does not grow",
+        "It washes the excess off the surface"
+      ],
+      "answer": 1,
+      "explain_ar": "المظهِّر طبقة بيضاء رقيقة تعمل مثل ورق النشّاف: تسحب ما بقي في الشق وتعطيه خلفية يظهر عليها.",
+      "explain_en": "The developer is a thin white layer that works like blotting paper: it draws out what stayed in the crack and gives it a background to show on."
+    },
+    {
+      "q_ar": "نُظفت قطعة من الألومنيوم بفرشاة سلكية قبل الفحص. ما الخطر؟",
+      "q_en": "An aluminum part was cleaned with a wire brush before the inspection. What is the danger?",
+      "choices_ar": [
+        "أن يُغلق المعدن المسحوب فم الشق فلا يدخله السائل",
+        "أن تتمغنط القطعة",
+        "أن يتوهج السطح كله تحت الضوء الأسود",
+        "أن يدخل السائل بسرعة أكبر من اللازم"
+      ],
+      "choices_en": [
+        "That the dragged metal closes the mouth of the crack and the liquid does not go in",
+        "That the part becomes magnetized",
+        "That the whole surface glows under the black light",
+        "That the liquid goes in faster than it should"
+      ],
+      "answer": 0,
+      "explain_ar": "المعدن اللين ينسحب فوق الفتحة. تأتي النتيجة نظيفة والشق موجود، وهذا أخطر من إشارة كاذبة.",
+      "explain_en": "Soft metal is dragged over the opening. The result comes out clean with the crack still there, and that is worse than a false indication."
+    },
+    {
+      "q_ar": "ظهرت بعد المظهِّر بقعة حمراء واسعة بلا حدود واضحة. ماذا تفعل؟",
+      "q_en": "After the developer a wide red patch appears with no clear edges. What do you do?",
+      "choices_ar": [
+        "ترفض القطعة لأن الشق كبير",
+        "تضع مظهِّراً أكثر حتى تختفي",
+        "تنظّف القطعة وتعيد العمل كله من أوله",
+        "تسجل أن القطعة سليمة"
+      ],
+      "choices_en": [
+        "Reject the part because the crack is large",
+        "Apply more developer until it disappears",
+        "Clean the part and repeat the whole job from the start",
+        "Record that the part is sound"
+      ],
+      "answer": 2,
+      "explain_ar": "بقعة واسعة تدل في الغالب على غسل ناقص. لا يمكن الحكم على ما تحتها، فتعاد العملية كاملة.",
+      "explain_en": "A wide patch usually means poor washing. You cannot judge what lies under it, so the whole process is repeated."
+    },
+    {
+      "q_ar": "أي شق يحتاج زمن تشرب أطول؟",
+      "q_en": "Which crack needs a longer dwell time?",
+      "choices_ar": [
+        "شق دقيق كالشعرة",
+        "شق واسع مفتوح",
+        "ثقب صغير مستدير",
+        "كلها تحتاج الزمن نفسه"
+      ],
+      "choices_en": [
+        "A hairline crack",
+        "A wide, open crack",
+        "A small round pore",
+        "They all need the same time"
+      ],
+      "answer": 0,
+      "explain_ar": "كلما ضاقت الفتحة احتاج السائل وقتاً أطول ليدخلها. والزمن نفسه تعطيه تعليمات المادة.",
+      "explain_en": "The narrower the opening, the longer the liquid needs to enter it. The time itself is given by the product's instructions."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 10, Liquid Penetrant Inspection, p. 10-18 (principle, materials, visible and fluorescent dye, the six steps, interpretation 1 to 3), p. 10-19 (Figure 10-6, penetrating time, magnetic parts, developer, colors under black light), p. 10-20 (size and brilliance, false indications, press-fit line)"
+    },
+    {
+      "id": "AC43.13",
+      "loc": "Chapter 5, p. 5-28 (red dye neutralizes the fluorescence), p. 5-29 and 5-30 (principle, limits, Figure 5-13), p. 5-32 (Table 5-5: blasting and wire brushing may cover a defect), p. 5-33 and 5-34 (cleaners, etching, application, removal, drying, developer as a blotter, inspection light, post-cleaning)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 13, Inspection of the Wheel Halves, p. 13-40 and 13-41 (bead seat area: cracks close up, eddy current; drive key area: dye penetrant)"
+    },
+    {
+      "id": "PP",
+      "loc": "Chapter 10, Dye Penetrant Inspection, p. 10-6 and 10-7; Chapter 7, p. 7-21 (aluminum propeller: penetrant to confirm suspected cracks); Glossary, Penetrant dwell time"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "نصف العجلة الرئيسية في 172S من سبيكة خفيفة تُفحص بالسائل النافذ أو بالتيارات الدوامية.",
+      "reason": "المصدر كتاب هيكل الطائرة عن عجلات الطائرات الخفيفة عموماً. الطريقة المطلوبة لهذه العجلة في دليل صانعها."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

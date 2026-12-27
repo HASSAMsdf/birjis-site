@@ -1,0 +1,98 @@
+{
+ "id": "static_wick_base",
+ "no": 439,
+ "section": 1,
+ "group": "FF",
+ "ata": "23",
+ "name_ar": "قاعدة مفرّغ الشحنات",
+ "name_en": "Static wick base",
+ "function_ar": "صفيحة معدنية مبرشمة تمسك فتيل تفريغ الشحنة، وتوصل إليه الشحنة من هيكل الطائرة.",
+ "function_en": "A riveted metal plate that holds the static wick and brings it the charge from the structure of the airplane.",
+ "description_ar": "قاعدة مفرّغ الشحنات (Static wick base, ATA 23) صفيحة صغيرة مثبتة على ظهر الجنيح قرب حافته الخلفية، يقف عليها الفتيل. الفتيل يبلى ويُبدَّل، والقاعدة تبقى. وعملها ليس الحمل فقط، بل هي الطريق الوحيد للكهرباء: الشحنة التي يجمعها الهيكل في المطر والغبار تصل إلى الفتيل عبر معدن القاعدة، ثم تخرج من طرفه بهدوء بعيداً عن الهوائيات. لذلك يجب أن يلامس معدنها معدن الطائرة. طبقة صبغ أو صدأ تحتها تقطع الطريق، فيبقى الفتيل في مكانه جميلاً ولا يعمل. وبعد صاعقة قد تجد على القاعدة حفراً صغيرة من الاحتراق، وهي علامة على أن التيار مر من هنا. مثال من الورشة: بعد صبغ الجنيح عاد ضجيج الراديو في المطر. الفتائل كلها موجودة وجديدة. وجد الفني أن القواعد ركبت فوق الصبغ، فنظف مكانها حتى المعدن كما يحدد الدليل، ثم قاس الوصلة.",
+ "description_en": "The static wick base (ATA 23) is a small plate fixed on top of the aileron near its trailing edge, and the wick stands on it. The wick wears out and is replaced, and the base stays. Its work is not only to hold: it is the only path for the electricity. The charge that the structure collects in rain and dust reaches the wick through the metal of the base, then leaves quietly from its end, far from the antennas. So its metal must touch the metal of the airplane. A layer of paint or corrosion under it cuts the path, and the wick stays in its place, looking good and not working. After a lightning strike you may find small burned pits on the base, a sign that the current passed here. A shop example: after the aileron was painted, the noise in the radio in rain came back. All the wicks were there and new. The technician found that the bases had been fitted on top of the paint, so he cleaned their places down to the metal as the manual says, then measured the joint.",
+ "location_ar": "على السطح العلوي للجنيح قرب حافته الخلفية، تحت الطرف الأمامي لكل فتيل.",
+ "location_en": "On the upper surface of the aileron near its trailing edge, under the front end of each wick.",
+ "mesh_nodes": [
+  "static_wick_base"
+ ],
+ "camera": {
+  "pos": [
+   -0.87,
+   2.38,
+   4.85
+  ],
+  "target": [
+   -0.68,
+   2.08,
+   4.63
+  ]
+ },
+ "explode": [
+  -0.02,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "افحص البراشيم والصفيحة: لا ارتخاء، ولا أثر أسود حول برشام، ولا شق في الجلد حولها.",
+  "ابحث عن صدأ أو صبغ بين القاعدة والجلد، وعن حفر صغيرة قد تتركها صاعقة.",
+  "أمسك الفتيل قرب القاعدة وحركه برفق: يجب ألا يدور ولا يهتز.",
+  "بعد تركيب قاعدة تُقاس مقاومتها إلى الهيكل، والحد في دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Inspect the rivets and the plate: nothing loose, no black trace round a rivet, and no crack in the skin around it.",
+  "Look for corrosion or paint between the base and the skin, and for small pits that lightning may leave.",
+  "Hold the wick near the base and move it gently: it must not turn or shake.",
+  "After a base is fitted its resistance to the structure is measured; the limit is in the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي عدّ الفتائل ولا تشدها؛ قاعدة بلا فتيل أو قاعدة مرتخية تُبلَّغ.",
+  "إن ضعف الراديو في المطر فأبلغ عن ذلك بعد الهبوط: قد يكون السبب على الجناح لا في الراديو."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around count the wicks and do not pull them; a base without a wick or a loose base is reported.",
+  "If the radio grows weak in rain, report it after landing: the cause may be on the wing and not in the radio."
+ ],
+ "related": [
+  "wing_static_wicks",
+  "aileron",
+  "bonding_jumper",
+  "tail_static_wicks"
+ ],
+ "lessons": [
+  "E161"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-73 and 11-74 and Figure 11-160"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, p. 12-4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-48; Section 6, p. 6-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-70; Section 6, p. 6-18"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القاعدة صفيحة مبرشمة فيها سرج يمسك الفتيل، وعدد براشيمها.",
+   "reason": "AF يذكر التثبيت بمسامير أو براشيم أو لاصق عموماً، والدليلان لا يرسمان القاعدة؛ الشكل من اختيار الرسم ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الفتيل يُبدَّل وحده وتبقى القاعدة.",
+   "reason": "يصح في أنواع كثيرة؛ يُطابق مع كتالوج قطع 172S."
+  },
+  {
+   "claim_ar": "أماكن القواعد على الجنيح.",
+   "reason": "الدليلان يذكران الفتائل في نقاط مختلفة من الهيكل بلا رسم؛ الأماكن مأخوذة من رسم الفتائل نفسه."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "wire_size_selection",
+  "en": "Wire size selection",
+  "ar": "اختيار مقاس السلك",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "wire_chart",
+  "en": "Wire (conductor) chart",
+  "ar": "مخطط اختيار السلك",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "continuous_load",
+  "en": "Continuous load",
+  "ar": "الحمل المستمر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "intermittent_load",
+  "en": "Intermittent load",
+  "ar": "الحمل المتقطع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "allowable_voltage_drop",
+  "en": "Allowable voltage drop",
+  "ar": "هبوط الجهد المسموح",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "ground_return",
+  "en": "Ground return path",
+  "ar": "مسار العودة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

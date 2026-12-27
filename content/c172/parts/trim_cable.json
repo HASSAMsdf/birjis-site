@@ -1,0 +1,125 @@
+{
+ "id": "trim_cable",
+ "no": 471,
+ "section": 1,
+ "group": "HH",
+ "ata": "27",
+ "name_ar": "كابل موازنة الرافع",
+ "name_en": "Elevator trim cable",
+ "function_ar": "كابل يحمل حركة عجلة الموازنة من المقصورة إلى المشغّل داخل المثبت الأفقي.",
+ "function_en": "A cable that carries the movement of the trim wheel from the cabin to the actuator inside the horizontal stabilizer.",
+ "description_ar": "كابل موازنة الرافع (Elevator trim cable, ATA 27) لا يحرك الرافع بنفسه. يدير المشغّل داخل المثبت الأفقي، والمشغّل يحرك لسان الموازنة (Trim tab)، واللسان يستعمل الهواء ليغيّر وضع الرافع. وطريقه منفصل عن كابلي الرافع من أوله إلى آخره، ولهذا يبقى للطيار أثر على الأنف إذا انقطع الطريق الرئيسي. ويُظهر رسم الدليل أن الكابل ينزل من عجلة الموازنة إلى الأرضية، ويمضي إلى الخلف، ثم يصعد إلى المثبت ويصل إلى المشغّل في نصفه الأيمن، فوق بكرات صغيرة كثيرة الانعطاف. ويذكر كتاب الهياكل أن كابلات الموازنة تُصنع عادة من نوع أقل مرونة من كابلات القيادة الرئيسية. مثال من الورشة: بعد إعادة أرضية المقصورة صارت العجلة ثقيلة. زيّت الطالب المشغّل بلا فائدة. تتبع الفني الكابل من بدايته فوجد حافة لوح الأرضية تلمسه قرب بكرة.",
+ "description_en": "The elevator trim cable (ATA 27) does not move the elevator itself. It turns the actuator inside the horizontal stabilizer, the actuator moves the trim tab, and the tab uses the air to change the position of the elevator. Its way is separate from the two elevator cables from beginning to end, so the pilot still has an effect on the nose if the main way is broken. The drawing in the manual shows that the cable goes down from the trim wheel to the floor, runs to the rear, then climbs to the stabilizer and reaches the actuator in its right half, over small pulleys with many turns. The airframe handbook says that trim cables are usually made of a less flexible type than the main control cables. A shop example: after the cabin floor was put back the wheel became heavy. The student oiled the actuator without result. The technician followed the cable from its beginning and found the edge of a floor panel touching it near a pulley.",
+ "location_ar": "من عجلة الموازنة في المنصة الوسطى إلى تحت الأرضية، ثم مع مخروط الذيل صعوداً إلى داخل المثبت الأفقي، حتى المشغّل في النصف الأيمن.",
+ "location_en": "From the trim wheel in the center pedestal to under the floor, then up along the tailcone into the horizontal stabilizer, as far as the actuator in the right half.",
+ "mesh_nodes": [
+  "trim_cable"
+ ],
+ "camera": {
+  "pos": [
+   -3.7,
+   1.32,
+   -0.46
+  ],
+  "target": [
+   -4.2,
+   0.85,
+   0.01
+  ]
+ },
+ "explode": [
+  0,
+  -0.26,
+  0
+ ],
+ "inspection_ar": [
+  "أدر عجلة الموازنة بين نهايتيها وراقب الكابل: يجري في كل بكرة، ولا يتقاطع مع كابل آخر ولا يحتك بحافة.",
+  "مرّر قماشة على الجزء الذي يمر على البكرات الصغيرة، فالانثناء هناك أشد.",
+  "افحص حيث يدخل المثبت وحيث يصل إلى المشغّل: مستقر في مكانه وبلا سلك مكسور.",
+  "ابحث عن الصدأ في أسفل مخروط الذيل، حيث تجتمع الرطوبة.",
+  "بعد أي عمل راجع الاتجاه: دوران العجلة إلى الأمام يخفض الأنف، فترتفع الحافة الخلفية للسان."
+ ],
+ "inspection_en": [
+  "Turn the trim wheel between its two ends and watch the cable: it runs in every pulley, crosses no other cable and rubs on no edge.",
+  "Run a cloth over the part that passes over the small pulleys, because the bend there is sharper.",
+  "Inspect where it enters the stabilizer and where it reaches the actuator: settled in its place and without a broken wire.",
+  "Look for rust at the bottom of the tailcone, where moisture gathers.",
+  "After any work check the direction: turning the wheel forward lowers the nose, so the trailing edge of the tab goes up."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع اضبط المؤشر على علامة الإقلاع، وانظر في جولة الفحص إلى اللسان نفسه.",
+  "عجلة تدور بلا أثر على الأنف تعني انقطاعاً في الطريق. أمسك الوضع بيدك واهبط وأبلغ الصيانة.",
+  "إذا فقدت الرافع في الجو صارت الموازنة أداتك للميل. راجع الدرس P260."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff set the pointer to the takeoff mark, and on the walk-around look at the tab itself.",
+  "A wheel that turns with no effect on the nose means a break in the way. Hold the attitude by hand, land and tell maintenance.",
+  "If you lose the elevator in flight, the trim becomes your tool for pitch. See lesson P260."
+ ],
+ "related": [
+  "elevator_trim_tab",
+  "trim_actuator",
+  "trim_wheel_indicator",
+  "trim_chain",
+  "control_cable",
+  "elevator_cable"
+ ],
+ "lessons": [
+  "E049",
+  "E052",
+  "E047",
+  "P013",
+  "P126",
+  "P260"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39, Figure 2-65; p. 2-52"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149, pp. 7-35 to 7-38"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-10 to 6-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8 and 4-30"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أماكن البكرات الصغيرة وعددها، وحيث يعبر الكابل الأرضية ويدخل المثبت.",
+   "reason": "الطريق العام من رسم الدليلين (الشكل 7-1)، وهو رسم منظوري بلا مقاسات. فتحات العبور غير مرسومة في المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "طرفا الكابل يبدآن من سلسلة عند عجلة الموازنة.",
+   "reason": "هكذا رُسم في المجسّم مع بطاقة سلسلة عجلة الموازنة، والوصلة الحقيقية غير مثبتة في الدليلين. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "كابل الموازنة في هذه الطائرة من النوع الأقل مرونة.",
+   "reason": "كتاب الهياكل يقوله عن الطائرات عموماً. نوع هذا الكابل من كتالوج القطع."
+  },
+  {
+   "claim_ar": "مثال لوح الأرضية الذي لمس الكابل.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

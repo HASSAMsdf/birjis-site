@@ -1,0 +1,311 @@
+{
+  "id": "E236",
+  "track": "engineer",
+  "section": 1,
+  "module": "E26",
+  "order": 203,
+  "title_ar": "المعالجة الحرارية والتقسية بالتشكيل",
+  "title_en": "Heat treatment and strain hardening",
+  "ata": [
+    "51"
+  ],
+  "level": "advanced",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح لماذا يقسو المعدن ويصير هشاً عند تشكيله بارداً",
+    "أن يرتب خطوات المعالجة بالمحلول ويذكر عمل كل خطوة",
+    "أن يشرح كيف يقسّي التعتيق المعدن مع الزمن",
+    "أن يفرّق بين التعتيق الطبيعي والصناعي",
+    "أن يعلل حفظ بعض البرشام بارداً ومنع إعادته بعد التأخر"
+  ],
+  "objectives_en": [
+    "Explain why metal grows hard and brittle when it is worked cold",
+    "Put the steps of solution heat treatment in order and say what each does",
+    "Explain how ageing hardens the metal with time",
+    "Tell natural from artificial ageing",
+    "Give the reason for keeping some rivets cold and for not returning late ones"
+  ],
+  "summary_ar": "في الورشة ثلاجة للبرشام، وما تأخر منه على الطاولة لا يُدق. السبب نحاس محبوس داخل الألومنيوم يصنع مع الزمن أقفالاً صغيرة تقسّي المعدن، والبرد يؤخرها. ومعه الطريق الآخر: كيف يقسو المعدن حين تثنيه، ولماذا ينكسر.",
+  "summary_en": "The shop has a refrigerator for rivets, and one left too long on the bench is not driven. The reason is copper trapped inside the aluminum, which with time makes small locks that harden the metal, and cold holds them back. And the other way: how metal hardens as you bend it, and why it breaks.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا الثلاجة؟",
+      "heading_en": "Why the refrigerator?",
+      "text": "في ورشة الصفائح ثلاجة ليس فيها طعام. فيها برشام من سبيكة 2024. تأخذ منه ما يكفي عملك الآن فقط، وتدقه خلال دقائق. وما تأخر على الطاولة لا يُدق ولا يعود إلى الثلاجة.\n\nعرفت هذه القاعدة في الدرس E029. هنا تعرف سببها. والسبب نفسه يشرح الحرفين T وH اللذين قرأتهما في الدرس E235، ويشرح لماذا قد تتشقق حافة ثنيتها مرتين.",
+      "text_en": "In a sheet metal shop there is a refrigerator with no food in it. It holds rivets of 2024 alloy. You take only what your work needs now, and you drive them within minutes. A rivet left too long on the bench is not driven, and it does not go back in with the others.\n\nYou met this rule in lesson E029. Here you learn the reason for it. The same reason explains the letters T and H that you read in lesson E235, and explains why an edge may crack when you bend it twice."
+    },
+    {
+      "type": "text",
+      "heading": "طريقان إلى معدن أقسى",
+      "heading_en": "Two ways to a harder metal",
+      "text": "حين ينثني المعدن تنزلق طبقات دقيقة داخله بعضها على بعض. فإذا صعّبت الانزلاق صار المعدن أقوى وأقسى، وقلّت قابليته للتشكيل. وفي الألومنيوم طريقان إلى ذلك: أن تشكّله وهو بارد، أو أن تعالجه بالحرارة إذا كانت سبيكته تقبل ذلك.\n\nأما الألومنيوم النقي فلا تقسّيه الحرارة، لأنه لا يحتوي على ما يكفي من عنصر آخر يصنع فرقاً.",
+      "text_en": "When metal bends, very fine layers inside it slide over each other. Make that sliding harder and the metal becomes stronger and harder, and less easy to form. In aluminum there are two ways to do it: work it cold, or treat it with heat if its alloy responds to that.\n\nPure aluminum is not hardened by heat, because it does not hold enough of another element to make a difference."
+    },
+    {
+      "type": "text",
+      "heading": "التقسية بالتشكيل",
+      "heading_en": "Strain hardening",
+      "text": "كل ثني أو طرق أو درفلة على البارد يقسّي المعدن. هذه هي التقسية بالتشكيل (Strain hardening)، وتسمى أيضاً (Work hardening). والثمن هشاشة أكبر. اثنِ سلكاً في المكان نفسه مرات، فيقسو أولاً ثم ينكسر.\n\nفي الطائرة أغلب عملك على الصفائح تشكيل على البارد. فضلع الجناح في 172S صفيحة مشكّلة، وكل حافة تثنيها على البارد تقسو قليلاً. لذلك تثني مرة واحدة، بنصف القطر الصحيح (الدرس E044)، ولا تعيد ثني الحافة أو طرقها في المكان نفسه لتصحح خطأ.\n\nوالتلدين (Annealing) يمحو هذه القساوة: تسخين ثم إبقاء ثم تبريد في هواء ساكن. يصير المعدن ليناً سهل التشكيل، لكنه ضعيف، فلا تُركّب قطعة ملدّنة في مكان يحتاج إلى المتانة.",
+      "text_en": "Every bend, hammer blow or pass through cold rolls hardens the metal. This is strain hardening, also called work hardening. The price is more brittleness. Bend a wire at the same place several times: it first gets harder, then it breaks.\n\nOn an aircraft, most of your work on sheet is cold forming. A wing rib in the 172S is formed sheet, and every edge you bend cold hardens a little. So you bend once, with the right radius (lesson E044), and you do not bend the edge again or hammer the same place to correct a mistake.\n\nAnnealing wipes out this hardness: heating, holding, then cooling in still air. The metal becomes soft and easy to form, but weak, so an annealed part is not fitted where strength is needed."
+    },
+    {
+      "type": "text",
+      "heading": "المعالجة بالمحلول: احبس النحاس وهو موزع",
+      "heading_en": "Solution treatment: trap the copper while it is spread",
+      "text": "يذوب الملح في الماء فلا تعود تراه. وفي سبيكة 2024 يحدث ما يشبه ذلك، لكن في معدن صلب: عند حرارة عالية محددة تتوزع ذرات النحاس بين ذرات الألومنيوم. هذا هو المحلول الصلب (Solid solution).\n\nتبقى القطعة عند هذه الحرارة حتى يكتمل التوزع، ثم تُغمر في الماء فوراً. هذا هو التبريد السريع (Quenching)، وعمله أن يحبس النحاس موزعاً قبل أن يتجمع. ولو تأخرت القطعة بين الفرن والماء لتجمع بعض النحاس على حدود الحبيبات، وهي البلورات الصغيرة التي يتكون منها المعدن، فتضعف مقاومة هذه الحدود للتآكل (الدرس E033).\n\nالمفاجأة أن المعدن بعد الماء مباشرة طري. هذه هي الحالة W، وهي غير مستقرة.",
+      "text_en": "Salt dissolves in water and you no longer see it. In 2024 alloy something similar happens, but in a solid metal: at a set high temperature the copper atoms spread out among the aluminum atoms. This is a solid solution.\n\nThe part stays at this temperature until the spreading is complete, then it goes straight into water. This is quenching, and its job is to trap the copper while it is spread, before it gathers. If the part were delayed between the furnace and the water, some copper would gather at the boundaries of the grains, the small crystals that make up the metal, and these boundaries would resist corrosion less well (lesson E033).\n\nThe surprise is that right after the water the metal is soft. This is the W condition, and it is not stable."
+    },
+    {
+      "type": "text",
+      "heading": "التعتيق: الزمن يقسّي",
+      "heading_en": "Ageing: time does the hardening",
+      "text": "النحاس المحبوس لا يبقى ساكناً. مع الزمن تتكون منه جسيمات أصغر من أن تراها بالمجهر العادي، موزعة في كل مكان. كل جسيم مثل قفل يمنع الطبقات من الانزلاق، فتزداد المتانة. هذا هو التعتيق (Ageing).\n\nفي 2024 و2017 يحدث التعتيق في حرارة الغرفة: يبدأ سريعاً ويكتمل خلال أيام. هذا تعتيق طبيعي، ومنه T3 وT4. وفي سبائك مثل 6061 و7075 تحتاج المتانة الكاملة إلى فرن معتدل الحرارة وساعات: تعتيق صناعي، ومنه T6. وإن طال التسخين أكثر من اللازم كبرت الجسيمات وقلّ عددها، فتنزل المتانة من جديد.",
+      "text_en": "The trapped copper does not stay still. With time it forms particles too small to see with an ordinary microscope, spread everywhere. Each particle is like a lock that stops the layers from sliding, so the strength rises. This is ageing.\n\nIn 2024 and 2017 ageing happens at room temperature: it starts fast and is complete within days. This is natural ageing, and T3 and T4 come from it. In alloys such as 6061 and 7075, full strength needs an oven at moderate heat for hours: artificial ageing, and T6 comes from it. If the heating lasts too long, the particles grow and become fewer, and the strength falls again."
+    },
+    {
+      "type": "text",
+      "heading": "البرشامة: نافذة قصيرة",
+      "heading_en": "The rivet: a short window",
+      "text": "الآن اجمع الفكرتين. برشامة 2024 تحتاج إلى أن تكون طرية وقت الدق وقوية بعده. فتُعالج بالمحلول، ثم تُبرّد بسرعة، ثم توضع في الثلاجة. البرد لا يوقف التعتيق، بل يبطئه كثيراً.\n\nحين تخرجها يعود الزمن إلى سرعته: تدقها خلال دقائق، ثم تتعتّق في مكانها وتبلغ متانتها كاملة خلال أيام. وإذا فاتك الوقت لا تُرمى البرشامة، بل تُعزل وتعاد معالجتها بإجراء.\n\nوبرشامة 2117 لا تحتاج هذا كله، لأنها تبقى قابلة للدق بعد تعتيقها. لذلك هي الأكثر استعمالاً.",
+      "text_en": "Now put the two ideas together. A 2024 rivet has to be soft while it is driven and strong afterward. So it is solution treated, then quenched, then put in the refrigerator. Cold does not stop ageing; it slows it down greatly.\n\nWhen you take the rivet out, time returns to its speed: you drive it within minutes, then it ages in place and reaches full strength within days. If you miss the time, the rivet is not thrown away; it is set apart and treated again by a procedure.\n\nA 2117 rivet needs none of this, because it can still be driven after it has aged. That is why it is the one used most."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "cold_rivet",
+      "caption": "برشامتان من سبيكة 2024 من دفعة واحدة. فوق النحاس داخل المعدن، وتحت المتانة مع الزمن. المنحنيان للشكل العام بلا أرقام.",
+      "caption_en": "Two rivets of 2024 alloy from one batch. Above, the copper inside the metal; below, the strength as time passes. The curves show the general course, without numbers.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.1,
+          "text": "برشامة من سبيكة 2024 قبل المعالجة. النحاس متجمع في كتل، وما بينها ألومنيوم لين.",
+          "text_en": "A rivet of 2024 alloy before treatment. The copper is gathered in lumps, and what lies between them is soft aluminum."
+        },
+        {
+          "at": 0.15,
+          "show": 0.29,
+          "text": "في الفرن، عند الحرارة المحددة، تتفرق الكتل وتتوزع ذرات النحاس بين ذرات الألومنيوم. هذا محلول صلب.",
+          "text_en": "In the furnace, at the set temperature, the lumps break up and the copper atoms spread among the aluminum atoms. This is a solid solution."
+        },
+        {
+          "at": 0.31,
+          "show": 0.44,
+          "text": "تُغمر في الماء فوراً، فيُحبس النحاس موزعاً. البرشامة الآن طرية، ومتانتها في أول المنحنى.",
+          "text_en": "It goes straight into water, and the copper is trapped while spread. The rivet is soft now, its strength at the start of the curve."
+        },
+        {
+          "at": 0.47,
+          "show": 0.64,
+          "text": "واحدة على الطاولة وأخرى في الثلاجة. في حرارة الغرفة يصنع النحاس جسيمات دقيقة فتصعد المتانة. وفي البرد لا يكاد شيء يتغير.",
+          "text_en": "One on the bench, another in the refrigerator. At room temperature the copper forms fine particles and the strength climbs. In the cold hardly anything changes."
+        },
+        {
+          "at": 0.66,
+          "show": 0.83,
+          "text": "الآن تدق الاثنتين. التي بقيت في الغرفة قست، فلا يتشكل رأسها جيداً وقد يتشقق. والباردة ما زالت طرية، فيخرج رأسها سليماً.",
+          "text_en": "Now you drive both. The one left in the room has hardened: its head does not form well and may crack. The cold one is still soft, and its head comes out sound."
+        },
+        {
+          "at": 0.85,
+          "show": 1,
+          "text": "بعد الدق يكمل الزمن عمله: تتكون الجسيمات في البرشامة المدقوقة، فتقوى في مكانها بين الصفيحتين.",
+          "text_en": "After driving, time finishes the job: the particles form in the driven rivet, and it grows strong in place between the two sheets."
+        }
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: ضلع الجناح والقشرة، صفائح مشكّلة على البارد تجمعها برشامات",
+      "label_en": "Show on the aircraft: the wing rib and the skin, cold-formed sheets joined by rivets",
+      "parts": [
+        "wing_rib",
+        "wing_skin"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "فرن وساعة وماء ومواصفة",
+      "title_en": "An oven, a clock, water and a specification",
+      "text": "حرارة المعالجة وزمنها وتأخير الغمر ومدة الحفظ البارد أرقام دقيقة لكل سبيكة، والمجال المسموح ضيق. تأخذها من مواصفة المعالجة ومن دليل الصانع، لا من هذا الدرس. ولا تسخّن قشرة طائرة لتعدّلها: الحرارة قد تمحو معالجتها بلا أثر ظاهر (الدرس E036).",
+      "text_en": "The treatment temperature, its time, the delay before the quench and the cold storage life are exact figures for each alloy, and the allowed range is narrow. You take them from the heat treatment specification and the manufacturer's manual, not from this lesson. And do not heat an aircraft skin to straighten it: the heat can wipe out its treatment with no visible trace (lesson E036)."
+    },
+    {
+      "type": "check",
+      "q_ar": "بقيت ثلاث برشامات 2024 على الطاولة منذ الصباح. يريد زميلك أن يعيدها إلى الثلاجة لاستعمالها غداً. ما رأيك؟",
+      "q_en": "Three 2024 rivets have been on the bench since the morning. Your colleague wants to put them back in the refrigerator to use tomorrow. What do you think?",
+      "a_ar": "لا. لقد تعتّقت وقست، والبرد يبطئ ما بقي من التعتيق ولا يعيد ما حدث. تعزلها في علبة منفصلة وتعاد معالجتها بالمحلول قبل أي استعمال.",
+      "a_en": "No. They have aged and hardened, and cold slows the ageing that is left; it does not undo what has happened. They are put in a separate container and solution treated again before any use."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أولاً: الظن أن الماء هو الذي يقسّي الألومنيوم. الماء يحبس النحاس، والزمن يقسّي.\n\nثانياً: خلط برشام خرج من الثلاجة مع برشام ما زال فيها.\n\nثالثاً: ثني الحافة وتعديلها ذهاباً وإياباً.\n\nرابعاً: تسمية برشام الثلاجة «ملدّناً». هو معالج بالمحلول في الحالة W، ولو كان ملدّناً لما زاده الزمن قوة بعد الدق.",
+      "text_en": "First: thinking that the water hardens aluminum. The water traps the copper; time does the hardening.\n\nSecond: mixing rivets that have come out of the refrigerator with rivets that are still in it.\n\nThird: bending an edge and correcting it back and forth.\n\nFourth: calling icebox rivets \"annealed\". They are solution treated, in the W condition; if they were annealed, time would not strengthen them after driving."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "يقسو الألومنيوم بطريقين. التشكيل على البارد يقسّيه ويجعله أكثر هشاشة. والمعالجة الحرارية تذيب النحاس ثم تحبسه بالماء، ثم يصنع الزمن منه أقفالاً صغيرة. البرد يؤخر هذا الزمن، فتبقى برشامة 2024 طرية حتى تدقها، ثم تقوى في مكانها.",
+      "text_en": "Aluminum hardens in two ways. Cold working hardens it and makes it more brittle. Heat treatment dissolves the copper, then water traps it, then time makes small locks of it. Cold holds this time back, so a 2024 rivet stays soft until you drive it, then grows strong in place."
+    }
+  ],
+  "key_terms": [
+    "heat_treatment",
+    "strain_hardening",
+    "solution_heat_treatment",
+    "solid_solution",
+    "quenching",
+    "ageing",
+    "annealing",
+    "icebox_rivet",
+    "temper_designation",
+    "aluminum_alloy",
+    "solid_rivet",
+    "minimum_bend_radius"
+  ],
+  "facts_used": [],
+  "parts": [
+    "wing_rib",
+    "wing_skin"
+  ],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "ما عمل التبريد السريع في الماء بعد التسخين؟",
+      "q_en": "What does quenching in water after heating do?",
+      "choices_ar": [
+        "يقسّي المعدن فوراً إلى أقصى حد",
+        "ينظف سطح القطعة",
+        "يحبس النحاس موزعاً قبل أن يتجمع",
+        "يزيل النحاس من السبيكة"
+      ],
+      "choices_en": [
+        "It hardens the metal at once to the limit",
+        "It cleans the surface of the part",
+        "It traps the copper while it is spread, before it gathers",
+        "It removes the copper from the alloy"
+      ],
+      "answer": 2,
+      "explain_ar": "بعد الماء مباشرة يكون المعدن طرياً. القساوة تأتي مع الزمن حين تتكون الجسيمات الدقيقة.",
+      "explain_en": "Right after the water the metal is soft. Hardness comes with time, as the fine particles form."
+    },
+    {
+      "q_ar": "لماذا تُحفظ برشامة 2024 في الثلاجة؟",
+      "q_en": "Why is a 2024 rivet kept in a refrigerator?",
+      "choices_ar": [
+        "لأن البرد يبطئ التعتيق فتبقى طرية للدق",
+        "لأن البرد يزيد متانتها",
+        "حتى لا تتآكل",
+        "حتى تنكمش وتدخل في الثقب"
+      ],
+      "choices_en": [
+        "Because cold slows the ageing, so it stays soft enough to drive",
+        "Because cold makes it stronger",
+        "So that it does not corrode",
+        "So that it shrinks and fits the hole"
+      ],
+      "answer": 0,
+      "explain_ar": "تكون بعد المعالجة طرية وغير مستقرة. البرد يؤخر تقسّيها إلى ما بعد الدق.",
+      "explain_en": "After treatment it is soft and unstable. Cold holds back its hardening until after it is driven."
+    },
+    {
+      "q_ar": "ثنيت حافة صفيحة في الاتجاه الخطأ. لماذا لا تعيدها وتثنيها من جديد في المكان نفسه؟",
+      "q_en": "You bent the edge of a sheet the wrong way. Why not bend it back and bend it again at the same place?",
+      "choices_ar": [
+        "لأن الصفيحة تصير ملدّنة",
+        "لأن الكسوة تذوب",
+        "لأن اللون يتغير",
+        "لأن كل ثنية تقسّي المعدن وتقربه من التشقق"
+      ],
+      "choices_en": [
+        "Because the sheet becomes annealed",
+        "Because the cladding melts",
+        "Because the color changes",
+        "Because every bend hardens the metal and brings it closer to cracking"
+      ],
+      "answer": 3,
+      "explain_ar": "هذه هي التقسية بالتشكيل: قساوة أكثر وقابلية أقل للثني، حتى يتشقق.",
+      "explain_en": "This is strain hardening: more hardness and less ability to bend, until it cracks."
+    },
+    {
+      "q_ar": "ما الذي يقسّي سبيكة 2024 بعد أيام في حرارة الغرفة؟",
+      "q_en": "What hardens 2024 alloy after days at room temperature?",
+      "choices_ar": [
+        "طبقة أكسيد على السطح",
+        "جسيمات دقيقة موزعة تمنع الطبقات من الانزلاق",
+        "تبخر الماء من داخلها",
+        "تجمع النحاس في كتل كبيرة"
+      ],
+      "choices_en": [
+        "A layer of oxide on the surface",
+        "Fine, evenly spread particles that stop the layers from sliding",
+        "Water evaporating from inside it",
+        "The copper gathering in large lumps"
+      ],
+      "answer": 1,
+      "explain_ar": "الجسيمات الصغيرة الموزعة تعمل كأقفال. أما الكتل الكبيرة القليلة فتترك الطريق مفتوحاً.",
+      "explain_en": "Small, spread particles act as locks. A few large lumps leave the way open."
+    },
+    {
+      "q_ar": "برشامة 2024 خرجت من الثلاجة وتأخرت على الطاولة. ما الصحيح؟",
+      "q_en": "A 2024 rivet came out of the refrigerator and was left too long on the bench. What is right?",
+      "choices_ar": [
+        "تُدق بضربات أقوى",
+        "تعاد إلى الثلاجة مع البقية",
+        "تُعزل وتعاد معالجتها قبل استعمالها",
+        "تُسخّن بولاعة ثم تُدق"
+      ],
+      "choices_en": [
+        "It is driven with harder blows",
+        "It is returned to the refrigerator with the rest",
+        "It is set apart and treated again before use",
+        "It is heated with a lighter and then driven"
+      ],
+      "answer": 2,
+      "explain_ar": "البرد لا يعيد البرشامة طرية بعد أن قست. تعيدها معالجة كاملة بالمحلول وفق إجراء.",
+      "explain_en": "Cold does not make a rivet soft again after it has hardened. A full solution treatment by a procedure does."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 7, p. 7-13 (work hardening, brittleness), p. 7-14 (pure metals, solid solution compared with salt in water), p. 7-20 and 7-21 (cold work, steps of heat treatment, natural and artificial ageing), p. 7-22 (soaking, quenching, delay before the quench, soft state after it), p. 7-23 (particles as keys or locks, over-ageing, refrigeration, annealing)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 7, Heat-Treatment of Aluminum Alloy Rivets, p. 7-24 (2117, 2017 and 2024), p. 7-52 and 7-54 (icebox rivets, separate container, repeated treatment)"
+    },
+    {
+      "id": "AC43.13",
+      "loc": "Chapter 4, p. 4-19 (2024 rivets kept cold in the quenched condition or reheat treated)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 4, p. 4-31 (icebox rivets), p. 4-33 (Figure 4-77: 2024 rivets driven in the W condition)"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, Airframe, p. 7-5 (formed sheet metal ribs, aluminum skin)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "برشام هيكل 172S من سبيكة معينة أو يحتاج ثلاجة.",
+      "reason": "الدرس لا يقول ذلك. سبيكة كل برشامة في دليل الإصلاح الهيكلي للصانع، ولم يُفتح."
+    },
+    {
+      "claim_ar": "سبائك برشام أخرى غير التي في المثال تُحفظ باردة أيضاً.",
+      "reason": "المصادر تختلف في السبيكة الثانية: نشرة AC 43.13 تخص الأقطار الكبيرة منها، وكتاب المهندس العام يعمم. الدرس يذكر سبيكة المثال وحدها."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

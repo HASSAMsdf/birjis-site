@@ -820,7 +820,7 @@
 
 كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
 
-- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 says both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was not touched.
+- **P213:** The AFH disagrees with itself on p. 5-24 and Figure 5-16: two to four turns against about two for the incipient phase, and a quarter turn to several turns against 1/4 to 1/2 for the recovery; the lesson follows the text. Older lesson P017 said that both wings are stalled in a spin, while AFH p. 5-22 says at least one; P017 was corrected on 2026-12-27.
 - **P214:** The general AFH procedure has a small push before leveling the wings, and the 172S procedure for a spiral in cloud (NAV3-IM p. 3-29) does not. The older 172S manual (IM p. 3-18) uses coordinated aileron and rudder there, while the newer one takes the feet off the pedals. The lesson gives the difference and puts the airplane's own handbook first; an instructor should confirm this.
 - **P215:** The upset limits are the FAA's training definition, not limits of the 172S; they stay needs_review until a person has looked at them.
 - **P217:** A flight instructor should confirm the clock trick and the gust habit, because no printed source was found for either.
@@ -1018,3 +1018,167 @@
 - `P260`: The advice to choose a long and wide runway is an inference, not in the 172S books.
 - `P261`: The lesson gives the general 10-degree limit and also points to the 172S book's own timed turn, which uses a different bank (15 degrees for 60 seconds, NAV3 p. 3-26/3-27). The lesson explains the difference without printing the numbers; an instructor should confirm this is how it should be taught. Emergency radio rules (121.5, 7700) are from the American AIM.
 - `P262`: Statistics and migration months are American; months for Iraq need a local source. The propeller and induction filter remark, 'power first', and the go-around advice are inferences. AIM encourages the landing light while the 172S book (NAV3 p. 4-30) prefers the taxi light alone for visibility; the lesson says to follow the airplane's book.
+
+## دروس التوسعة، دفعة الصيانة والكهرباء (E212، E215–E224، E226–E236): ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E215`: PP p. 10-1 uses TBO for the hours left, against its own Glossary p. G-27; the lesson follows the Glossary meaning.
+- `E217`: The books differ: GEN p. 10-33/10-34 says demagnetizing between shots is not normally required, AC 43.13-1B p. 5-25/5-27 asks for it. The lesson says the procedure may require it. The steel of the 172S engine mount and crankshaft is not named in the maintenance manual pages in the library (already in needs_review).
+- `E218`: AC 43.13-1B p. 5-29 calls penetrant generally more sensitive than magnetic particles on steel, while GEN p. 10-18/10-19 recommends magnetic particles for magnetic parts; the lesson follows GEN. The wheel maker's manual was not opened (in needs_review).
+- `E219`: Errors in the handbooks, not used in the lesson: GEN Figure 10-6 says ultrasonic inspection does not indicate depth, against GEN p. 10-23; AC 43.13-1B p. 5-17 gives an eddy current range up to 500 MHz that looks like a misprint.
+- `E220`: IM p. 8-12 asks for the propeller to be turned by hand every week, while NAV3 p. 8-13 says the engine maker does not recommend it in storage. The lesson follows the newer text; a human should check the engine maker's current bulletin. The respraying rule on PP p. 8-21 is written for engines stored in a shipping case.
+- `E221`: The final exploded view is a little small on a phone. PP p. 8-2 and AC p. 8-2 differ on when the engine may be run after a sudden reduction in speed; the lesson follows the stricter one.
+- `E222`: E086 says to start with the gauge and sensor when pressure is low and temperature normal, while E222 reads the dipstick first (PP p. 10-37 lists oil supply first, PP p. 6-19 lists the gauge first). E086 was outside my files; someone should choose one order. Measuring with a known-good gauge at the engine port is not described in the cited pages; the lesson leaves the method to the maintenance manual. The Arabic term for the half-split method awaits glossary review.
+- `E224`: The handbooks differ. GEN p. 12-90 puts 1.240 at the lower edge of medium charge, while AF p. 9-22 calls it one third discharged. GEN needs no correction from 70 to 90 °F, while AF corrects from 80 °F. The lesson follows AF, and a battery technician should confirm that choice.
+- `E226`: The claim that extra resistance in the sense wire or the unit's ground raises the bus voltage is sound reasoning, but no library page states it. It stays in needs_review for a technician.
+- `E227`: The validator warning for the bare number 10 (the wire size) stays on purpose. AF chapter 9 has misprints in this section, so the drops were worked out from the PP p. 4-51 table.
+- `E228`: The clearance from control cables differs between references: 3 in in PP p. 4-57, 1/2 in under light hand pressure in AF p. 9-82 and AC p. 11-53. The maintenance manual decides. The meaning of the changed letter in the example mark is read from the drawing only and stays in needs_review. The lower half of the picture is rather empty after step 3.
+- `E229`: No library page describes a pull test of a crimp, forbids a second squeeze, or lists the visual marks. All three are in needs_review for an avionics technician.
+- `E230`: splice.end_distance stays needs_review, as the rules ask.
+- `E231`: The three bundle facts stay needs_review, as the rules ask.
+- `E233`: The handbooks contradict themselves on two switch types: AF p. 9-97 calls the SPDT 'ON in both positions' beside a center OFF, and GEN p. 12-30 describes the DPST with the DPDT text. The lesson follows the correct meaning.
+- `E234`: elec.stby_batt_min is marked verified in content/facts/c172s.json but its page (loc) is empty, and I did not see the value at its source; someone should add the page.
+- `E235`: Errors in the handbooks, avoided by the lesson: GEN p. 7-7 names 6061 under the 7000 series; AF p. 4-30 says 3003 contains magnesium, while GEN p. 7-7/7-8 says manganese. The alloy of each 172S part is in the structural repair manual, which was not opened.
+- `E236`: The books differ on 2017 rivets: AC 43.13-1B p. 4-19 asks for cold storage only above a certain diameter, GEN p. 7-24 and older lesson E029 say it for all. The lesson speaks of 2024 only; E029 may need a small correction, which I did not make. GEN p. 7-52 and AF p. 4-31 call icebox rivets 'annealed'; the lesson corrects this.
+
+## دروس التوسعة E237–E251 (الصفائح والبرشام، الفرامل والإطارات): ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E237`: GEN p. 7-56 points to the wrong figure for the head marks (they are in Fig. 7-35). The marks actually used on each row of the 172S are only in the structural repair manual, which was not opened; the lesson sends the student there.
+- `E238`: The handbook disagrees with itself: usual pitch 4 to 6D on p. 4-34, 6 to 8D at Fig. 4-81; the spacing on p. 4-33 is not the same as the minimum in Fig. 4-80. The lesson follows p. 4-34 and Fig. 4-80. The five needs_review notes on the worked example can be closed: I saw all five values on AF p. 4-34.
+- `E239`: The books differ on the smallest shop head width: AF Fig. 4-76 accepts 1.25D, AC 43.13 Fig. 4-6 asks for 1.5D. The lesson gives only the preferred shape and keeps its needs_review note.
+- `E240`: The sources differ on the drill: AF p. 4-44 to 4-46 says one size smaller (another figure for flush rivets), AC 43.13 p. 4-12 allows the same size as the shank. The lesson follows AF and gives no figure.
+- `E241`: GEN p. 7-58 says mechanical-lock rivets can in most cases replace solid ones one for one, while AF and AC 43.13 restrict them; the lesson takes the stricter rule. Where the manufacturer authorizes blind rivets on the 172S needs the structural repair manual, not opened (needs_review kept).
+- `E243`: The opening story (elevator hinge changed because of a small dent) is an invented example that rests on the general rule, not on a 172S page. The scene packs to 5880 of 6000 bytes, so there is almost no room for later additions.
+- `E244`: AF 4-90 lets some small stop-drilled cracks count as negligible, while AC 43.13 p. 4-40 asks for reinforcement: the lesson follows 'only when the maker's manual allows it', which a mechanic should confirm. Two needs_review items: looking again after drilling, and cracks starting at rivet holes on the 172S.
+- `E245`: That the 172S wheel piston has a larger area than its master cylinder piston has no public source and stays needs_review.
+- `E246`: AF 12-3 says the seals of one fluid suit none of the others, against AF 12-2 on polyalphaolefin: the lesson follows 12-2. Four needs_review items have no opened page in these words: automotive brake fluid, the swollen butyl ring making the piston stick, the seal material of the 172S, and worn linings lowering the fluid level (added by me from E060).
+- `E247`: Which seals the 172S brakes and nose strut use, and whether they have backup rings, must be read in the airplane's parts catalog, which was not available.
+- `E248`: The bleeding method for the 172S, and whether a lining wetted by fluid is cleaned or replaced, must come from the maintenance manual, which was not available.
+- `E250`: The sources give two wear limits: AC 43.13-1B says the base of any groove at any spot, while AF 13-79 says more than 1/8 of the circumference when the maker gives no instructions. The lesson teaches the stricter one and sends the student to the maintenance manual. Whether a given airplane has inner tubes must be read in its own equipment list.
+- `E251`: AF 13-37 and AC 43.13-1B par. 9-16/9-17 say to deflate before removing the wheel, while AF 13-84 allows an airworthy assembly to come off inflated. The lesson teaches the safer rule; the 172S maintenance manual decides and was not available.
+
+## 82 قطعة: الجناح والأضواء والبدن والذيل (القائمة الثالثة، 2026-12-27)
+
+كل قطعة رسمها كاتب وشافها مراجع مستقل بالصورة وعلى صفحة المصدر. كتالوج القطع ودليل الصيانة ما وصلوا، فأغلب المفتوح جوابه هناك. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+**الجناح وخزاناته**
+
+- `wing_leading_edge_skin`: The rivets and the length of the piece are choices of the picture (in needs_review).
+- `wing_nose_rib`: Number and stations of the ribs are not in an open source.
+- `wing_trailing_rib`: Number and stations of the ribs are not in an open source.
+- `wing_root_rib`: The picture tool flags it because it is mounted on front_spar while the catalogue parent is wing_rib. This is deliberate: detail.js paints rivet rows on children of wing_rib. The openings for the fuel and vent lines follow the model's own lines, not a drawing.
+- `spar_web`: Naming decision: the catalogue says «جذع العارضة», the glossary says «جسد العارضة». The spar's real section is not in an open source.
+- `spar_cap`: A structures engineer should confirm the load distribution. The cap section drawn is a choice of the picture.
+- `wing_attach_bolt`: One bolt per fitting, its fore-and-aft direction and the locking method are not in an open source.
+- `strut_tube`: The real section, wall thickness and drain holes are not in an open source.
+- `strut_end_fitting`: How the end is joined to the tube is not in an open source.
+- `strut_upper_bolt`: One bolt running fore and aft through two ears and an eye is a choice of the picture.
+- `strut_lower_bolt`: One bolt per fitting and its direction are not in an open source.
+- `aileron_skin`: Number and height of the corrugations are choices of the picture. 752 triangles for both sides.
+- `aileron_spar`: It is about 2.6 m long, so its close-up shows a thin line until the student zooms in. The section is a choice of the picture.
+- `aileron_rib`: Number and stations of the ribs are not in an open source.
+- `aileron_hinge_pin`: The hinge type and the way the pin is secured are not in an open source.
+- `flap_skin`: Number and height of the corrugations are choices of the picture.
+- `flap_spar`: Long and thin in its close-up. The section is a choice of the picture.
+- `flap_rib`: Number and stations of the ribs are not in an open source.
+- `wingtip_screw`: Head type and number of screws are not in an open source; one screw of the row is drawn on each side.
+- `tank_access_cover`: The three shapes over each tank in nav3 Figure 1-1 carry no label, so reading them as tank covers is probable, not proved. The tool's 15 mm flag is right as drawn: the cover lies in the wing skin above the drawn tank body.
+- `tank_filler_neck`: Base-model decision, not mine to change: the drawn cap (25 % chord) sits right over the drawn front spar (24 %), so the tube has to lean aft. In nav3 Figure 1-1 the tank panel starts at about 14 % chord, which suggests the spar line is drawn too far aft.
+- `tank_sealant_bead`: The type of sealant and the form of the bead on this aircraft are not in an open source.
+- `fuel_cap_gasket`: The section and material of the ring are not in an open source.
+- `fuel_cap_vent_valve`: The inside of the cap (disc, spring, cage) is a general form, not from a source for this aircraft.
+- `sampler_poppet`: The model shows three drain points and the manual lists more; adding them is a decision for the base part fuel_sampler_drain. The inside of the valve is a general form.
+
+**الأضواء وبيتو والضغط الساكن**
+
+- `nav_light_lens`: The exact outline of the lens needs the parts catalogue or a photo of a 172S.
+- `nav_light_lamp`: Whether a given 172S has a filament bulb or LED light is not settled by the two manuals; it is in needs_review.
+- `strobe_flash_tube`: Waiting time before touching the unit, and the lamp type on 172S, need the light maker's instructions.
+- `strobe_power_supply`: One supply near each wing tip is the writer's choice: the manuals I read do not say where it is or how many there are. Needs the parts catalogue or a photo.
+- `landing_light_lamp`: Which of the two lamps is outboard (drawn: landing outboard, taxi inboard), and filament or LED on a given aircraft, need the parts catalogue or a photo.
+- `taxi_light_lamp`: Same as the landing lamp: the order of the two lamps and the lamp type need the parts catalogue or a photo.
+- `courtesy_light_lamp`: Bulb shape and size are not in the manuals; they need the parts catalogue or a photo.
+- `stall_warning_tube`: The tube lightly touches the sun visor bracket behind the lining (about x 0.59, y 1.83, z -0.30 m); the route was there before and I left it. The real route needs the maintenance manual.
+- `pitot_heater_element`: The form of the element inside the tube is a teaching drawing; the manuals do not show it.
+- `pitot_drain_hole`: The 172S manuals I read do not mention this drain hole; its presence and position are in needs_review and need a photo or the parts catalogue.
+- `pitot_line`: The real route in the wing needs the maintenance manual.
+- `static_line`: The real route, and how water in the line shows on the instruments, need the maintenance manual. The picture tool prints LOOK for the parent only because of the limited --place list; in the full model it is on static_port.
+- `alternate_static_valve`: Decide whether the card should name both positions, since the two 172S versions differ; the drawing follows the screen version. The picture tool prints LOOK for the parent only because of the limited --place list; in the full model it is on alternate_static_knob.
+- `static_wick_base`: How the base is fixed to the skin needs the parts catalogue or a photo.
+- `bonding_jumper`: Neither 172S manual mentions this jumper, so its presence, number and place are unconfirmed. Decide whether to keep the part on general AC 43.13 grounds or wait for the parts catalogue or a photo.
+
+**البدن والأبواب**
+
+- `fuselage_frame`: No public source gives the number or place of the frames in the 172S; the card says so in needs_review.
+- `fuselage_skin`: The panel borders and rivet rows are a drawing choice, stated in needs_review.
+- `tailcone_skin`: The panel borders between the bulkheads are a drawing choice, stated in needs_review.
+- `gear_bulkhead`: In the model the gear leg enters the body ahead of the rear post, while the manual puts the attachment at the base of the post. This was already in needs_review and is not solved.
+- `door_sill`: The form of the lower sill and its strip is a drawing choice, stated in needs_review. Its foot meets the top of the gear leg by about 2 mm, by the shape writer's own figure; I saw nothing wrong there in the views.
+- `baggage_floor`: The proper cure is a floor that rises to the rear. That needs the net, rings and baggage block in cabin.js to move too. When lifted out, the floor goes up through the block that stands for the baggage.
+- `baggage_aft_wall`: The model has no opening to baggage area 2 and does not draw the second wall at its end. The baggage block and net still run slightly through this wall (cabin.js).
+- `firewall_stiffener`: This part has the weakest proof of existence: no public source shows beads on the 172S firewall, nor their number or direction. The card says so in needs_review.
+- `firewall_seal`: Where the bundle crosses the firewall and the seal's material are not proven; both are in needs_review.
+- `windshield_seal`: Whether the 172S uses a strip, tape or sealant is not proven; it is in needs_review.
+- `door_inner_pan`: The number and shape of the openings are a drawing choice, stated in needs_review.
+- `door_latch_bolt`: The form of the bolt is inferred, and the tip of the left bolt sits slightly inside the post flange. The form is in needs_review.
+- `door_striker_plate`: The catalogue gives cabin_door as its parent, but the plate is fixed to door_post. Changing the catalogue needs a decision.
+- `door_lock_cylinder`: The exact place under the handle is a drawing choice, stated in needs_review.
+- `door_hinge_pin`: The head, the way it is retained and the metal are not proven; they are in needs_review.
+- `window_hinge`: The place on the upper edge is inferred, and the count of two for each window is a drawing choice; both are in needs_review.
+- `baggage_door_hinge`: The front edge is inferred from the latch near the rear edge, and the number of hinges is not proven; both are in needs_review.
+- `baggage_door_seal`: No source names this seal on the 172S; it is in needs_review.
+- `antenna_gasket`: Whether the 172S has a separate gasket or only sealant is not proven; it is in needs_review.
+- `coax_cable`: The route is a drawing choice, stated in needs_review. The close-up shows only the first length, at the antenna.
+- `coax_connector`: The connector series is not proven; it is in needs_review. Outside my files: site/v2/viewer/parts/lamps.js line 10 calls removeFromParent, which three.js r128 does not have, so the model fails to build in the older app until that line is changed. With that one call supplied in my own test, the whole model builds on r128, including hull.js.
+
+**الذيل**
+
+- `stabilizer_skin`: Panel limits and rivet rows are drawing choices (in needs_review). The shape has 696 triangles, a little over the usual 600 and well under the cap of 1500.
+- `stabilizer_attach_bolt`: No public source gives the number, place or form of these bolts on the 172S (in needs_review). tailcone_bulkhead now also shows these four angles and the fin seat: whoever owns that part should look at it.
+- `elevator_skin`: The number and pitch of the ridges are drawing choices (in needs_review).
+- `elevator_spar`: The section, and the hinge brackets sitting on the forward spar, are by analogy with the rudder (in needs_review).
+- `elevator_rib`: The number and position of the ribs are drawing choices (in needs_review).
+- `elevator_hinge_bolt`: The 172S manuals name hinges and brackets but not what passes through them, so the bolt type, count and head direction stay in needs_review. The bolt heads enter the glass rear closing face of the stabilizer slightly.
+- `elevator_stop_bolt`: Place, number and form are drawing choices (in needs_review). The part is mounted on horizontal_stabilizer while the catalogue says elevator, because the elevator turns; the tool's LOOK line is therefore expected and needs acceptance.
+- `elevator_cable`: Mounted on control_cable while the catalogue says elevator (LOOK line expected). The cables do not move when the elevator is posed. The motion scenes shadow_board, tail_strike, say_direction and wash_evidence name only control_cable: decide whether they also need elevator_cable and rudder_cable. The pitch servo clamps fit the new upper cable only within about 1 cm.
+- `trim_cable`: No opening is drawn where it passes the floor and the lower skin of the stabilizer (stated in needs_review). Mounted on control_cable while the catalogue says elevator_trim_tab (LOOK line expected).
+- `fin_skin`: Panel limits and rivet rows are drawing choices (in needs_review). The shape has 680 triangles, a little over the usual 600.
+- `fin_attach_bolt`: Number and place of the bolts are not in a public source for the 172S (in needs_review). The nuts reach about 1 cm into the drawn center panel of the stabilizer.
+- `rudder_skin`: The light ridges follow the base model. The manuals call only the elevator skin corrugated, and nav3 Figure 1-1 shows the rudder plain; the card says so. Compare with a photo of a real 172S and decide whether the ridges stay.
+- `rudder_spar`: The sections and the foot plates are drawing choices (in needs_review).
+- `rudder_rib`: The number and heights of the ribs are drawing choices (in needs_review).
+- `rudder_hinge_bolt`: Bolt type and head direction are by analogy with AC 43.13 (in needs_review). The head enters the glass rear closing face of the fin slightly.
+- `rudder_stop_bolt`: Place, number and form are drawing choices (in needs_review). Mounted on horizontal_stabilizer while the catalogue says rudder, because the rudder turns (LOOK line expected).
+- `rudder_cable`: Mounted on control_cable while the catalogue says rudder (LOOK line expected). The cables do not move when the rudder is posed. The fork ends are in needs_review.
+- `beacon_lens`: The manuals give neither the colour of the beacon nor its light source. Red comes from the airframe handbook and the part's name (in needs_review).
+- `beacon_lamp`: The lamp type is not in the manuals; an older filament lamp is drawn and the card says so. Newer aircraft may have an LED unit.
+- `tail_light_lens`: The white colour is from the airframe handbook, not the 172S manuals (in needs_review). For all 20 cards the camera is still zero and waits for fill_part_geometry.
+
+## دروس التوسعة E182–E197 وE207–E211: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E182`: The one-piece nitrided shaft, hollow crankpins and three main bearings are general or taken from the model. They still need the engine's parts catalogue (already in needs_review).
+- `E183`: The rod's exact type and I-shaped shank on this engine need the parts catalogue. A specialist should confirm that air drives a fixed-pitch propeller past its limit in a fast descent (needs_review).
+- `E184`: Which main bearing carries the propeller's thrust on this engine, and the two tapered bearings in each wheel, need the parts catalogue and the maintenance manual (needs_review).
+- `E185`: The floating pin, soft plugs, oval piston and inner ribs on this engine need the parts catalogue or overhaul manual (needs_review).
+- `E186`: The number and material of the rings on this engine need the parts catalogue. The handbook contradicts itself: PP p. 1-12 puts compression rings in the 'three uppermost grooves', while p. 1-13 says most engines use two. The lesson uses two, as the model draws.
+- `E187`: Whether this engine's barrel is nitrided and choked, and how its fins are laid out, needs the engine maker's overhaul manual and parts catalogue. The lesson says 'some barrels', and needs_review records it.
+- `E188`: Heat leaving through the seat is not stated in the handbook, only the stem and guide road (PP p. 1-17). Sodium-filled valves, the guide material and the cold-sticking symptom for this engine need the maker's documents. All are in needs_review.
+- `E189`: Whether this engine has a separate lobe for each valve needs its parts catalogue, because in some opposed engines one lobe serves two facing lifters. The acceptable rocker travel comes from the engine maker.
+- `E190`: The order of the dry-clearance steps, pump-up, the ticking diagnosis, and whether this engine's lifters are hydraulic with no adjusting screw are not in the opened pages. They need the engine maker's manual and are in needs_review.
+- `E191`: The real gear layout of this engine (direct mesh or an idler to the camshaft, what drives the oil pump, where the fuel pump sits) and the meaning of CC and CW in the pump codes need the parts catalogue and overhaul manual. NAV3-IM p. 7-28 says dual vacuum pumps while pp. 7-60 and 6-22 say one; the lesson follows the latter and records it.
+- `E192`: The 30 min in nav3.hot_restart is the upper end of the page's '20 to 30 minutes'. The cool-weather look-alike faults (air at a fitting, blocked strainer, weak pump) are general practice and still need matching with the maintenance manual.
+- `E193`: That this airplane's unit is the venturi, impact tubes, two diaphragms and ball type is inferred from PP and from the manual's wording; needs the engine or unit parts catalog. On wide screens the real unit is still slightly cut at the divider line.
+- `E194`: The exact carburetor of the 172N and 172P and its details need those models' own manuals.
+- `E195`: Blocked impact tubes making the mixture lean is a deduction: NAV3-IM 3-29 gives only the power loss and the mixture setting. The type of unit needs the parts catalog. The 'air force' label still touches the lower edge of the discs but is readable.
+- `E196`: The nozzle's screen and shroud are described in PP 2-27 for another injection system; confirm for this engine from its parts catalog.
+- `E197`: I could not open eCFR (network blocked), so that idle adjustment is not in 14 CFR Part 43 Appendix A(c) stays in needs_review. The direction of the link's wheel in the picture is only illustrative; the real one comes from the unit's manual.
+- `E207`: Which drive (thread, solenoid or clutch) and which field (series or permanent magnet) this airplane's own starter has is not in the documents opened. The warnings about cranking while the propeller still turns, and about a new starter on a damaged ring, are shop knowledge with no FAA page; both are listed in needs_review.
+- `E208`: The older lesson E086 puts the relief valve before the filter; IM p. 7-21 puts it after. E086 should be corrected or explained (not my file). The places of the drilled passages in the picture are approximate, and the caption says so.
+- `E209`: The gear type of this engine's pump, and the ball as the moving piece of its relief valve, are general descriptions (PP p. 6-6 and 6-8). The engine's parts catalogue was not opened.
+- `E210`: No FAA page opened describes part-flow (bypass) filtering; PP p. 6-7 defines only full flow. A public source is needed before release. The part card content/c172/parts/oil_filter.json says the Powerplant Handbook explains the partial filter; that is not so and should be corrected (not my file). Whether this filter has its own bypass valve, and where, is not proved by the documents opened.
+- `E211`: The inner shape of the valve and the symptom of the two cool hoses are reasoned from the oil's way, not printed; both are in needs_review. NAV3 p. 7-32 has a misprint that swaps the words pressure and temperature; the lesson does not repeat it.

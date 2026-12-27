@@ -1,0 +1,125 @@
+{
+ "id": "fin_skin",
+ "no": 472,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "صفيحة المثبت الرأسي",
+ "name_en": "Vertical fin skin",
+ "function_ar": "صفيحة تلتف حول المثبت العمودي، تعطيه شكله وتساعد عارضته الوحيدة على حمل ضغط الهواء من الجانب.",
+ "function_en": "A sheet wrapped around the vertical stabilizer; it gives it its shape and helps its single spar to carry the air pressure from the side.",
+ "description_ar": "صفيحة المثبت الرأسي (Vertical fin skin, ATA 55) تغلّف المثبت العمودي. يذكر دليل المعلومات لوحاً يلتف حوله وصفيحة مشكّلة لحافته الأمامية، وزعنفة ظهرية عند جذره. أما الغطاء العلوي الذي يحمل الضوء الوامض فقطعة منفصلة. وللمثبت العمودي عارضة واحدة لا اثنتان، فيهم عمل الصفيحة أكثر: مع العارضة تصنع علبة مغلقة تقاوم الالتواء حين يضغط الهواء على جانب واحد. والسطح القائم له ميزة في الفحص، فأنت ترى جهتيه وأنت واقف. لكن الجهتين لا تقولان الشيء نفسه دائماً. مثال من الهنجر: لمس المثبت باب الهنجر من اليسار وبقي خدش صغير. فحص الطالب جهة الخدش وحدها. دار الفني إلى اليمين ووجد موجة خفيفة قرب الجذر، لأن الضربة ثنت السطح نحو تلك الجهة فانضغطت صفيحتها.",
+ "description_en": "The vertical fin skin (ATA 55) covers the vertical stabilizer. The information manual names a panel wrapped around it, a formed sheet for its leading edge, and a dorsal fin at its root. The cap at the top that carries the flashing light is a separate part. The vertical stabilizer has one spar and not two, so the work of the skin matters more: with the spar it makes a closed box that resists twist when the air presses on one side. An upright surface has an advantage in inspection, because you see both its sides while standing. But the two sides do not always say the same thing. A hangar example: the fin touched a hangar door from the left and a small scratch remained. The student inspected only the side of the scratch. The technician walked around to the right and found a slight wave near the root, because the blow had bent the surface to that side and its skin was compressed.",
+ "location_ar": "جانبا المثبت العمودي وحافته الأمامية، من فوق مخروط الذيل إلى تحت الغطاء العلوي، وتنتهي أمام مفصلات دفة الاتجاه.",
+ "location_en": "The two sides of the vertical stabilizer and its leading edge, from above the tailcone to below the top cap; it ends ahead of the rudder hinges.",
+ "mesh_nodes": [
+  "fin_skin"
+ ],
+ "camera": {
+  "pos": [
+   -2.73,
+   2.58,
+   3.33
+  ],
+  "target": [
+   -4.56,
+   1.58,
+   0
+  ]
+ },
+ "explode": [
+  0.34,
+  0.34,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الجهتين بضوء مائل وقارن بينهما، خصوصاً قرب الجذر.",
+  "اتبع صفوف البرشام على العارضة والأضلاع: رأس مائل أو أثر داكن يعني حركة.",
+  "افحص حيث تلتقي بالزعنفة الظهرية وبالغطاء العلوي: لا شق ولا انفتاح ولا ماء واقف.",
+  "بعد ضربة أو ريح شديدة افحص الجهتين والجذر ومخروط الذيل معاً.",
+  "لا يُثقب السطح لهوائي أو ضوء جديد إلا ببيانات معتمدة وصفيحة تقوية."
+ ],
+ "inspection_en": [
+  "Inspect both sides with a low-angle light and compare them, especially near the root.",
+  "Follow the rows of rivets on the spar and the ribs: a tilted head or a dark trace means movement.",
+  "Inspect where it meets the dorsal fin and the top cap: no crack, no opening and no standing water.",
+  "After a blow or a strong wind inspect both sides, the root and the tailcone together.",
+  "The surface is not drilled for a new antenna or light without approved data and a reinforcing plate."
+ ],
+ "pilot_notes_ar": [
+  "في جولة الفحص انظر إلى المثبت من اليسار ومن اليمين ومن الخلف.",
+  "قبل إدخال الطائرة إلى الهنجر انتبه إلى ارتفاع الذيل، فهو يعلو ويهبط مع دعامة الأنف.",
+  "أزل الثلج والصقيع عن المثبت العمودي كما تزيلهما عن الجناح."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look at the fin from the left, from the right and from behind.",
+  "Before the airplane goes into the hangar watch the height of the tail, because it rises and falls with the nose strut.",
+  "Remove snow and frost from the fin just as you do from the wing."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "fin_spar",
+  "fin_rib",
+  "dorsal_fin",
+  "fin_tip",
+  "rudder_skin"
+ ],
+ "lessons": [
+  "E042",
+  "E044",
+  "E015",
+  "E029",
+  "E023",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-48"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-21 to 1-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-89 and 4-91"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-15"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حدود اللوح ووصلته بصفيحة الحافة الأمامية والزعنفة الظهرية والغطاء العلوي وصفوف البرشام كما رُسمت.",
+   "reason": "الدليلان يذكران لوحاً ملتفاً وصفيحة للحافة الأمامية وزعنفة ظهرية ولا يرسمان حدودها. دمج اللوح مع الحافة تبسيط. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الصفيحة مع العارضة الواحدة تصنع علبة تقاوم الالتواء.",
+   "reason": "مبدأ عام في هياكل الصفيح، ولا نص يقوله عن هذه الطائرة. يراجعه فني هياكل."
+  },
+  {
+   "claim_ar": "مثال ضربة باب الهنجر وظهور الموجة في الجهة المقابلة.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

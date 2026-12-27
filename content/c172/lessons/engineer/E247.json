@@ -1,0 +1,329 @@
+{
+ "id": "E247",
+ "track": "engineer",
+ "section": 1,
+ "module": "E27",
+ "order": 214,
+ "title_ar": "الحلقات المطاطية والحشوات",
+ "title_en": "O-rings and seals",
+ "ata": [
+  "20",
+  "32"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح كيف تسد حلقة مطاطية فراغاً بين قطعتين، ولماذا يزيد الضغط إحكامها.",
+  "أن يفرّق بين حشوة القطعة المتحركة والحشية الساكنة، وبين حلقة تعمل في اتجاهين وحشوة تعمل في اتجاه واحد.",
+  "أن يضع حلقة الإسناد في الجانب الصحيح ويشرح ما تمنعه.",
+  "أن يركّب حلقة جديدة دون جرح ولا التواء، ويقرأ سبب التلف في حلقة قديمة."
+ ],
+ "objectives_en": [
+  "Explain how a rubber ring closes a gap between two parts, and why pressure makes it seal harder.",
+  "Tell a packing on a moving part from a static gasket, and a ring that seals both ways from a packing that seals one way.",
+  "Put a backup ring on the correct side and explain what it prevents.",
+  "Fit a new ring without a cut or a twist, and read the cause of damage on an old one."
+ ],
+ "summary_ar": "حلقة صغيرة من المطاط تمسك ضغط المكبح كله. كيف تنضغط في أخدودها، ولماذا يزيدها الضغط إحكاماً، وأين تقف حلقة الإسناد، وكيف تُتلف حلقة جديدة في ثانية واحدة عند التركيب.",
+ "summary_en": "One small rubber ring holds all the pressure of the brake. How it is squeezed in its groove, why pressure makes it tighter, where the backup ring stands, and how a new ring is ruined in one second while it is being fitted.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "ترى خيطاً رفيعاً من السائل تحت مكبح السيسنا الأيمن. الكالبر سليم، والخط سليم. العطل في قطعة لا تراها: حلقة مطاطية رفيعة داخل الكالبر.\n\nكل مكبس يحتاج إلى فراغ حوله حتى يتحرك. والسائل المضغوط يبحث عن هذا الفراغ بالذات. فمن يمنعه؟ حلقة لينة بين معدنين. إن فهمت كيف تعمل عرفت لماذا تتلف، ولماذا يتلفها غالباً من يركّبها.",
+   "text_en": "You see a thin trail of fluid under the right brake of the Cessna. The caliper is sound and so is the line. The fault is in a part you cannot see: a thin rubber ring inside the caliper.\n\nEvery piston needs a gap around it in order to move. Fluid under pressure looks for exactly that gap. What stops it? A soft ring between two pieces of metal. Once you understand how it works, you know why it fails, and why the person who fits it is often the one who ruins it."
+  },
+  {
+   "type": "text",
+   "heading": "حشوة تتحرك وحشية تقف",
+   "heading_en": "A packing moves, a gasket stands still",
+   "text": "السدادات نوعان، والفرق بينهما الحركة. الحشوة (Packing) تسد بين قطعتين تنزلق إحداهما في الأخرى، كمكبس في أسطوانة. والحشية (Gasket) تسد بين سطحين ساكنين يشدهما برغي، كالتي تحت غطاء صندوق الأذرع المتأرجحة (Rocker box cover) في محرك السيسنا.\n\nوالحلقة المطاطية (O-ring) تصلح للعملين، لكن ليست أي حلقة. حلقة صُنعت لوصلة ساكنة قد لا تصمد على مكبس يتحرك، حتى لو طابقتها في الشكل.\n\nأين الحشوات المتحركة في 172S؟ في الأسطوانة الرئيسية للمكابح (Master cylinder)، وفي الكالبر عند العجلة، وفي دعامة الأنف حيث ينزلق المكبس اللامع داخل الأسطوانة. رأيت هذه الأجزاء في الدرسين E060 وE056. هنا ننظر إلى الحلقة وحدها.",
+   "text_en": "There are two kinds of seal, and motion is the difference between them. A packing seals between two parts that slide in one another, such as a piston in a cylinder. A gasket seals between two still surfaces that a bolt pulls together, such as the one under the rocker box cover of the Cessna's engine.\n\nA rubber ring, the O-ring, can do both jobs, but not any ring. A ring made for a still joint may not last on a moving piston, even if the two look the same.\n\nWhere are the moving packings on the 172S? In the master cylinder of the brakes, in the caliper at the wheel, and in the nose strut, where the shiny piston slides inside the cylinder. You met these parts in lessons E060 and E056. Here we look at the ring alone."
+  },
+  {
+   "type": "text",
+   "heading": "الانضغاط: سد قبل أن يصل الضغط",
+   "heading_en": "The squeeze: sealed before the pressure arrives",
+   "text": "تجلس الحلقة في أخدود (Groove) محفور في المكبس. مقطعها دائرة، وقطر هذه الدائرة أكبر قليلاً من المكان المتاح لها. لذلك تنضغط بين قاع الأخدود وجدار الأسطوانة، وتلمس المعدنين معاً. هذا الانضغاط (Squeeze) يسد الفراغ والدواسة ما زالت حرة.\n\nثم تضغط الدواسة. يدفع السائل الحلقة إلى الجانب البعيد من الأخدود، فتتشوه وتضغط على الجدار أكثر. كلما زاد الضغط زاد الإحكام. وإن جاء الضغط من الجانب الآخر فعلت الشيء نفسه، فهي تعمل في الاتجاهين.\n\nلهذا يجب أن تبقى مرنة. حلقة شاخت وتصلبت لا تعود إلى استدارتها، فتترك فراغاً عند الضغط الخفيف.",
+   "text_en": "The ring sits in a groove cut in the piston. Its section is a circle, and that circle is slightly larger than the room it is given. So it is squeezed between the floor of the groove and the wall of the cylinder, and touches both pieces of metal. This squeeze closes the gap while the pedal is still free.\n\nThen you press the pedal. The fluid pushes the ring to the far side of the groove, so it changes shape and presses harder on the wall. The higher the pressure, the tighter the seal. If the pressure comes from the other side, the ring does the same, so it works in both directions.\n\nThat is why it must stay springy. A ring that has aged and hardened does not come back to its round shape, and leaves a gap when the pressure is light."
+  },
+  {
+   "type": "text",
+   "heading": "حين يهرب المطاط: حلقة الإسناد",
+   "heading_en": "When the rubber escapes: the backup ring",
+   "text": "المطاط لين. فإذا علا الضغط كثيراً انحشر جزء منه في الفراغ بين المكبس والجدار. ومع كل حركة يقضم المعدن منه قطعة، حتى يفتح للسائل طريقاً. هذا هو البثق (Extrusion).\n\nالعلاج حلقة إسناد (Backup ring): حلقة من مادة أصلب من المطاط تجلس في الأخدود نفسه خلف الحلقة المطاطية وتغلق الفراغ. مكانها دائماً في الجانب البعيد عن الضغط. ضعها في جانب الضغط فلا تفيد شيئاً، لأن المطاط يهرب من الجانب الآخر. وإن كان الضغط يأتي من الجانبين فحلقتان.\n\nكثير من المكابح فيها حلقات إسناد. وكتالوج القطع يقول لك هل في مكبحك واحدة. لا تضف حلقة ليست فيه، ولا ترمِ واحدة وجدتها.",
+   "text_en": "Rubber is soft. If the pressure rises far enough, part of it is forced into the gap between the piston and the wall. With each movement the metal nibbles a piece off it, until the fluid has a way out. This is extrusion.\n\nThe cure is a backup ring: a ring of a material harder than rubber that sits in the same groove behind the rubber ring and closes the gap. Its place is always on the side away from the pressure. Put it on the pressure side and it does nothing, because the rubber escapes on the other side. If pressure comes from both sides, two rings are used.\n\nMany brakes have backup rings. The parts catalog tells you whether yours has one. Do not add a ring that is not in it, and do not throw away one that you found."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ring_squeeze",
+   "caption": "مقطع في حلقة واحدة داخل أخدودها. الفراغ بين المكبس والجدار مكبّر كثيراً لتراه.",
+   "caption_en": "A cut through one ring in its groove. The gap between the piston and the wall is drawn far too wide so that you can see it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "الحلقة حرة في أخدودها: مقطعها دائرة، وأعلاها يبرز فوق المكبس.",
+     "text_en": "The ring is free in its groove: its section is a circle, and its top stands above the piston."
+    },
+    {
+     "at": 0.16,
+     "show": 0.28,
+     "text": "ينزلق جدار الأسطوانة فوقها فتنضغط بين المعدنين. سدت الفراغ، والضغط لم يصل بعد.",
+     "text_en": "The cylinder wall slides over it and squeezes it between the two metals. The gap is closed, and no pressure has come yet."
+    },
+    {
+     "at": 0.32,
+     "show": 0.47,
+     "text": "يصل السائل من اليسار، فيدفعها إلى الجانب البعيد فتضغط على الجدار أكثر.",
+     "text_en": "The fluid arrives from the left and pushes it to the far side, so it presses harder on the wall."
+    },
+    {
+     "at": 0.5,
+     "show": 0.635,
+     "text": "يعلو الضغط كثيراً: ينحشر المطاط في الفراغ، ويقضم المعدن حافته، ويبدأ التسرب.",
+     "text_en": "The pressure rises far higher: the rubber is forced into the gap, the metal nibbles its edge, and the leak begins."
+    },
+    {
+     "at": 0.65,
+     "show": 0.785,
+     "text": "حلقة إسناد في الجانب البعيد عن الضغط تغلق الفراغ. الضغط نفسه، ولا مكان يهرب إليه المطاط.",
+     "text_en": "A backup ring on the side away from the pressure closes the gap. The pressure is the same, and the rubber has nowhere to escape."
+    },
+    {
+     "at": 0.81,
+     "show": 0.98,
+     "text": "عند التركيب: فوق السن العارية تصل الحلقة مجروحة، وفوق كم رقيق تصل سليمة.",
+     "text_en": "While fitting: over the bare thread the ring arrives cut, and over a thin sleeve it arrives whole."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حشوة لها وجه",
+   "heading_en": "A packing that has a face",
+   "text": "ليست كل حشوة حلقة مستديرة. في بعض المكابح والأسطوانات الرئيسية حشوة مقطعها كحرف U، اسمها حشوة الكأس (U-cup). لها شفتان تفتحهما قوة السائل فتلتصقان بالجدار. وهي تسد في اتجاه واحد فقط، فيجب أن تتجه الشفتان نحو الضغط. اقلبها فيمر السائل من حولها. لذلك انظر إلى وجه القطعة القديمة قبل أن تخرجها.",
+   "text_en": "Not every packing is a round ring. Some brakes and master cylinders have a packing with a section like the letter U, called a U-cup. It has two lips, and the fluid spreads them against the wall. It seals in one direction only, so the lips must face the pressure. Turn it around and the fluid passes by it. So look at which way the old part faces before you take it out."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أين تعمل الحشوات المتحركة في المكابح ودعامة الأنف",
+   "label_en": "Show on the airplane: where moving packings work in the brakes and the nose strut",
+   "parts": [
+    "brake_master_cylinder",
+    "brake_caliper",
+    "nose_strut_piston"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "حلقتان سوداوان ليستا الحلقة نفسها",
+   "heading_en": "Two black rings are not the same ring",
+   "text": "المطاط المناسب لسائل قد يفسد في سائل آخر. مكابح 172S ودعامة أنفها تستعمل {{fact:fluid.hydraulic}}، فحشواتها مصنوعة له. أما لماذا لا تختلط السوائل ففي الدرس E246.\n\nوالشكل لا يخبرك بالمادة. وعلامات اللون على بعض الحلقات لا تكفي، فهي لا تذكر المقاس ولا العمر ولا حد الحرارة. المرجع هو الغلاف المغلق: عليه رقم القطعة وتاريخ الصنع. فحلقة بلا غلاف حلقة مجهولة، مكانها سلة المهملات. ولكل حلقة عمر على الرف (Shelf life) تجده عند صانعها.\n\nوفي الوقود مثال قريب. يحذّر دليل معلومات 172S من زيادة مادة منع التجمد في الوقود على التركيز الذي يذكره، لأنها عندئذ تضر الحلقات والسدادات في نظام الوقود والمحرك.",
+   "text_en": "Rubber that suits one fluid may be ruined in another. The brakes and the nose strut of the 172S use {{fact:fluid.hydraulic}}, so their packings are made for it. Why fluids are not mixed is in lesson E246.\n\nThe shape does not tell you the material. The color marks on some rings are not enough either, because they give no size, no age and no temperature limit. What counts is the sealed envelope: it carries the part number and the date of manufacture. A ring without its envelope is an unknown ring, and it belongs in the bin. Every ring also has a shelf life, which its maker gives.\n\nFuel offers a close example. The 172S information manual warns against adding more anti-icing additive to the fuel than the concentration it gives, because it then harms the rings and seals of the fuel system and the engine."
+  },
+  {
+   "type": "steps",
+   "title": "تركيب حلقة جديدة",
+   "title_en": "Fitting a new ring",
+   "items": [
+    "أخرج القديمة بأداة غير حادة، ولا تخدش الأخدود ولا الجدار.",
+    "نظّف الأخدود والقطع وافحصها. خدش في المعدن يتلف الحلقة الجديدة أيضاً.",
+    "أخرج الجديدة من غلافها الآن لا قبل ذلك، ودحرجها على مخروط أو قضيب أملس تحت عدسة مكبرة. التمدد الخفيف يفتح الشقوق الصغيرة فتراها.",
+    "اغمسها في سائل هيدروليكي نظيف من النوع نفسه.",
+    "غطِّ كل سن لولب وكل حافة حادة في طريقها بكم رقيق من الورق أو المعدن اللين.",
+    "ادفعها دفعاً مستقيماً إلى أخدودها، ولا تلفّها حولها نفسها.",
+    "بعد أن تستقر مرر أصابعك عليها بلطف حتى يزول أي التواء."
+   ],
+   "items_en": [
+    "Take the old one out with a tool that has no sharp edge, and do not scratch the groove or the wall.",
+    "Clean and inspect the groove and the parts. A scratch in the metal ruins the new ring too.",
+    "Take the new one out of its envelope now and not earlier, and roll it on a smooth cone or rod under a magnifier. The slight stretch opens small cracks so that you see them.",
+    "Dip it in clean hydraulic fluid of the same type.",
+    "Cover every thread and every sharp edge in its way with a thin sleeve of paper or soft metal.",
+    "Push it straight to its groove and do not let it roll over on itself.",
+    "Once it is seated, roll it gently with your fingers until any twist is gone."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "التسرب لا يُعالج بالشد",
+   "title_en": "A leak is not cured by tightening",
+   "text": "حلقة مجروحة لا يصلحها شد البرغي أكثر، فهي تسد بمرونتها لا بقوة الشد. فك القطعة وغيّر الحلقة. وبعد أن تفتح نظام المكابح يدخل الهواء، فأخرجه كما في الدرس E248، ثم افحص التسرب والدواسة مضغوطة. وهذا عمل فني مرخص بتعليمات دليل الصيانة.",
+   "text_en": "Tightening the bolt further does not repair a cut ring, because it seals by its springiness and not by the clamping force. Take the part apart and change the ring. Once you have opened the brake system, air gets in: remove it as in lesson E248, then check for leaks with the pedal pressed. This is work for a licensed technician with the instructions of the maintenance manual."
+  },
+  {
+   "type": "check",
+   "q_ar": "أخرجت حلقة قديمة من مكبح، وحافتها في جانب واحد مقضومة، وباقيها أملس. ماذا حدث؟",
+   "q_en": "You take an old ring out of a brake. On one side its edge is nibbled, and the rest is smooth. What happened?",
+   "a_ar": "بثق. دفع الضغط المطاط إلى الفراغ فقضمه المعدن. ابحث في الكتالوج: هل كان يجب أن تكون هنا حلقة إسناد؟ وهل كانت في الجانب الصحيح؟ وقس اهتراء المكبس والأسطوانة، فالفراغ الواسع يسهّل البثق.",
+   "a_en": "Extrusion. The pressure pushed the rubber into the gap and the metal nibbled it. Look in the catalog: should there have been a backup ring here? Was it on the correct side? And measure the wear of the piston and cylinder, because a wide gap makes extrusion easier."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«تشبهها، إذن تصلح.» المقاس قد يتطابق والمادة تختلف. رقم القطعة على الغلاف هو الحكم.\n\n«أستعمل مفكاً رفيعاً لأخرجها.» رأسه يخدش الأخدود، فتتسرب الحلقة الجديدة من أول يوم.\n\n«حلقة الإسناد في أي جانب.» في الجانب البعيد عن الضغط، وإلا فلا عمل لها.\n\n«أمسح مكبس دعامة الأنف في الفحص السنوي فقط.» الأوساخ عليه تصل إلى الحشوة وتجرحها. امسحه كثيراً بخرقة نظيفة.",
+   "text_en": "\"It looks the same, so it fits.\" The size may match while the material differs. The part number on the envelope decides.\n\n\"I use a thin screwdriver to pick it out.\" Its tip scratches the groove, and the new ring leaks from the first day.\n\n\"The backup ring can go on either side.\" It goes on the side away from the pressure, or it does no work.\n\n\"I wipe the nose strut piston only at the annual inspection.\" Dirt on it reaches the packing and cuts it. Wipe it often with a clean cloth."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الحلقة تسد لأنها منضغطة، ثم يزيدها ضغط السائل إحكاماً. وحلقة الإسناد تقف بعيداً عن الضغط وتمنع المطاط من الهرب. اختر الحلقة برقمها من غلاف مغلق، وبللها بالسائل الصحيح، ومررها فوق الأسنان بكم، وتأكد أنها لم تلتوِ. واقرأ القديمة قبل أن ترميها: مقضومة أو مجروحة أو متصلبة، ولكل علامة سبب.",
+   "text_en": "The ring seals because it is squeezed, and then the pressure of the fluid makes it tighter. The backup ring stands away from the pressure and stops the rubber from escaping. Choose the ring by its number from a sealed envelope, wet it with the correct fluid, pass it over threads with a sleeve, and make sure that it is not twisted. And read the old one before you throw it away: nibbled, cut or hardened, each mark has a cause."
+  }
+ ],
+ "key_terms": [
+  "o_ring",
+  "packing_seal",
+  "gasket",
+  "seal_groove",
+  "seal_squeeze",
+  "seal_extrusion",
+  "backup_ring",
+  "u_cup",
+  "shelf_life",
+  "master_cylinder",
+  "brake_caliper",
+  "hydraulic_fluid"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "parts": [
+  "brake_master_cylinder",
+  "brake_caliper",
+  "nose_strut_piston"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا تسد الحلقة المطاطية الفراغ قبل أن يصل أي ضغط؟",
+   "q_en": "Why does an O-ring close the gap before any pressure arrives?",
+   "choices_ar": [
+    "لأن السائل يلصقها بالجدار",
+    "لأن حلقة الإسناد تدفعها إلى الخارج",
+    "لأن مقطعها أكبر قليلاً من مكانها فتنضغط بين المعدنين",
+    "لأنها تدور مع المكبس"
+   ],
+   "choices_en": [
+    "Because the fluid glues it to the wall",
+    "Because the backup ring pushes it outward",
+    "Because its section is slightly larger than its room, so it is squeezed between the two metals",
+    "Because it turns with the piston"
+   ],
+   "answer": 2,
+   "explain_ar": "القطر أكبر قليلاً من المكان بين قاع الأخدود والجدار، فتلمس الحلقة المعدنين وهي ساكنة. ثم يضيف الضغط إحكاماً فوق هذا.",
+   "explain_en": "The diameter is slightly larger than the room between the floor of the groove and the wall, so the ring touches both metals while at rest. Pressure then adds tightness on top of that."
+  },
+  {
+   "q_ar": "أين تقف حلقة الإسناد؟",
+   "q_en": "Where does the backup ring stand?",
+   "choices_ar": [
+    "في الجانب البعيد عن الضغط",
+    "في جانب الضغط، لتحمي الحلقة من السائل",
+    "في أخدود منفصل بعيد عنها",
+    "تحت الحلقة في قاع الأخدود"
+   ],
+   "choices_en": [
+    "On the side away from the pressure",
+    "On the pressure side, to shield the ring from the fluid",
+    "In a separate groove far from it",
+    "Under the ring on the floor of the groove"
+   ],
+   "answer": 0,
+   "explain_ar": "المطاط يُدفع بعيداً عن الضغط، والفراغ الذي قد ينحشر فيه هناك. فهناك يجب أن يُغلق.",
+   "explain_en": "The rubber is pushed away from the pressure, and the gap it could be forced into is there. So that is where the gap must be closed."
+  },
+  {
+   "q_ar": "وجدت على الطاولة حلقة سوداء بلا غلاف، ومقاسها يطابق القديمة تماماً. ماذا تفعل؟",
+   "q_en": "You find a black ring without an envelope on the bench, and its size matches the old one exactly. What do you do?",
+   "choices_ar": [
+    "تركبها بعد غمسها في السائل",
+    "ترميها وتأخذ واحدة برقمها من غلاف مغلق",
+    "تركبها مع حلقة إسناد إضافية",
+    "تقرأ لونها وتركبها إن كان أسود"
+   ],
+   "choices_en": [
+    "Fit it after dipping it in the fluid",
+    "Throw it away and take one by its number from a sealed envelope",
+    "Fit it with an extra backup ring",
+    "Read its color and fit it if it is black"
+   ],
+   "answer": 1,
+   "explain_ar": "المقاس لا يذكر المادة ولا العمر. وقد يفسد سائل المكابح مطاطاً لم يُصنع له. الغلاف المغلق وحده يعرّفها.",
+   "explain_en": "Size tells neither the material nor the age. The brake fluid may ruin rubber that was not made for it. Only the sealed envelope identifies it."
+  },
+  {
+   "q_ar": "ركّبت حلقة جديدة فوق طرف مسنن دون كم، وظهر تسرب من أول ضغطة. ما الأرجح؟",
+   "q_en": "You slid a new ring over a threaded end without a sleeve, and it leaked at the first press. What is most likely?",
+   "choices_ar": [
+    "السائل بارد جداً",
+    "الضغط منخفض جداً فلم تتشوه الحلقة",
+    "الحلقة تحتاج إلى ساعات حتى تلين",
+    "الأسنان جرحت الحلقة أثناء التركيب"
+   ],
+   "choices_en": [
+    "The fluid is too cold",
+    "The pressure is too low, so the ring did not change shape",
+    "The ring needs hours to soften",
+    "The threads cut the ring while it was being fitted"
+   ],
+   "answer": 3,
+   "explain_ar": "الأسنان حواف حادة، والحلقة مشدودة وهي تعبرها. لذلك يغطى الطريق بكم رقيق. والحلقة المجروحة تُستبدل.",
+   "explain_en": "Threads are sharp edges, and the ring is stretched as it crosses them. That is why the way is covered with a thin sleeve. A cut ring is replaced."
+  },
+  {
+   "q_ar": "في الأسطوانة الرئيسية حشوة على شكل U. كيف تُركّب؟",
+   "q_en": "A master cylinder has a U-shaped packing. How is it fitted?",
+   "choices_ar": [
+    "شفتاها نحو الضغط",
+    "شفتاها بعيداً عن الضغط",
+    "في أي اتجاه، فهي تعمل في الاتجاهين",
+    "مقلوبة عند كل صيانة لتتساوى"
+   ],
+   "choices_en": [
+    "With its lips toward the pressure",
+    "With its lips away from the pressure",
+    "Either way, because it works in both directions",
+    "Reversed at each service so that it wears evenly"
+   ],
+   "answer": 0,
+   "explain_ar": "السائل يفتح الشفتين فتلتصقان بالجدار. إن جاء الضغط من ظهرها طواهما ومر.",
+   "explain_en": "The fluid spreads the lips against the wall. If the pressure comes from behind, it folds them and passes."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 12, p. 12-35 to 12-39 (packings and gaskets, O-rings, U-cups, color coding, backup rings, seal materials, O-ring installation, wipers, Figures 12-58 to 12-61); Chapter 13, p. 13-71 (brake seals, shelf life, Figure 13-122) and p. 13-9 (packing gland and wiper of a shock strut)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-34 to 7-35 (static ring on a moving part, two backup rings when pressure comes from both sides, inspection on a cone, gaskets)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-19 (caution: too much anti-icing additive damages O-rings and seals) and p. 8-21 (fluid of the brakes and the nose strut)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان الحشوات المتحركة في 172S: الأسطوانة الرئيسية والكالبر ودعامة الأنف.",
+   "reason": "The brake parts and the strut are named in the Information Manual (p. 7-29 and 8-21); that such units are sealed by packings is general handbook text (FAA-H-8083-31B, p. 12-35, 13-9 and 13-71). Which seal, how many and whether a backup ring is used must be read in the parts catalog of the airplane."
+  },
+  {
+   "claim_ar": "المعدن يقضم حافة المطاط المنحشر مع الحركة، والفراغ الواسع بعد الاهتراء يسهّل البثق.",
+   "reason": "FAA-H-8083-31B p. 12-37 (Figure 12-59) shows only that a ring without a backup ring extrudes into the gap. That the moving edge bites pieces off, and that a wider gap makes it worse, is general engineering knowledge that was not found in the opened pages."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

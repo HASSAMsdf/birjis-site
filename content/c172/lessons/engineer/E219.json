@@ -1,0 +1,314 @@
+{
+  "id": "E219",
+  "track": "engineer",
+  "section": 1,
+  "module": "E24",
+  "order": 187,
+  "title_ar": "فكرة التيارات الدوامية والموجات فوق الصوتية",
+  "title_en": "Eddy current and ultrasonic inspection: the idea",
+  "ata": [
+    "20",
+    "51"
+  ],
+  "level": "advanced",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح كيف تنشأ التيارات الدوامية وماذا يفعل بها الشق",
+    "أن يذكر أشياء غير الشق تحرك الإبرة",
+    "أن يشرح لماذا يلزم الوسط الرابط",
+    "أن يقرأ عمق العيب والسماكة المتبقية من النبضات",
+    "أن يشرح دور المعيار المرجعي في الطريقتين"
+  ],
+  "objectives_en": [
+    "Explain how eddy currents arise and what a crack does to them",
+    "Name things other than a crack that move the needle",
+    "Explain why the couplant is needed",
+    "Read the depth of a defect and the remaining thickness from the pulses",
+    "Explain the part the reference standard plays in both methods"
+  ],
+  "summary_ar": "شق تحت الدهان وتآكل على الوجه الآخر من القشرة: لا تراهما العين ولا يصل إليهما السائل. طريقتان تصلان: حلقات تيار تلتف حول الشق فتتحرك الإبرة، ونبضة صوت تعود من كل فراغ فيدل زمنها على عمقه.",
+  "summary_en": "A crack under the paint and corrosion on the far face of the skin: the eye does not see them and no liquid reaches them. Two methods do: loops of current that bend around a crack and move a needle, and a pulse of sound that returns from every void, its time telling the depth.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "عيب لا يصل إليه السائل",
+      "heading_en": "A defect the liquid cannot reach",
+      "text": "ذكر الدرس E218 عيوباً لا يراها السائل النافذ: شق انغلق بعد زوال الحمل، وشق تحت الدهان، وعيب داخل المعدن. وفي 172S مثال رابع: قشرة الجناح مبرشمة على الأضلاع والعارضتين، وقد يأكل التآكل وجهها الداخلي فلا يظهر شيء من الخارج.\n\nذكر الدرس E034 طريقتين لمثل هذه الحالات. هذا الدرس يفتح فكرة كل واحدة: الأولى ترسل تياراً في المعدن، والثانية ترسل فيه صوتاً. ثم يعود الجواب إلى الجهاز.",
+      "text_en": "Lesson E218 named defects that penetrant does not see: a crack that has closed after the load is gone, a crack under the paint, and a defect inside the metal. The 172S gives a fourth example: the wing skin is riveted to the ribs and the two spars, and corrosion may eat its inner face with nothing showing outside.\n\nLesson E034 named two methods for such cases. This lesson opens up the idea of each: the first sends a current into the metal, the second sends sound into it. Then the answer comes back to the instrument."
+    },
+    {
+      "type": "text",
+      "heading": "التيارات الدوامية: ملف فوق المعدن",
+      "heading_en": "Eddy currents: a coil over the metal",
+      "text": "في المجس (Probe) ملف يمر فيه تيار متناوب، فيصنع مجالاً مغناطيسياً يتغير باستمرار. والمجال المتغير يولّد جهداً في كل موصل يعبره (الدرس E134). فإذا قرّبت الملف من الألومنيوم دارت في المعدن تيارات في حلقات مغلقة، هي التيارات الدوامية (Eddy currents).\n\nلهذه التيارات مجال خاص بها يعاكس مجال الملف. فكل ما يغيّر التيارات يغيّر ممانعة الملف (Impedance)، أي مقاومته الكلية للتيار المتناوب، والجهاز يقيس هذا التغيّر.\n\nإن قابلت الحلقات شقاً لا تعبره، بل تلتف حول طرفه، فتتحرك الإبرة. ويكفي أن يكون المعدن موصلاً. أما الزجاج والبلاستيك فلا تدور فيهما هذه التيارات.",
+      "text_en": "The probe holds a coil that carries alternating current, so it makes a magnetic field that changes all the time. A changing field produces a voltage in every conductor it passes through (lesson E134). Bring the coil near aluminum and currents flow in the metal in closed loops: these are eddy currents.\n\nThese currents have a field of their own that opposes the field of the coil. So anything that changes the currents changes the impedance of the coil, meaning its total opposition to alternating current, and the instrument measures that change.\n\nWhen the loops meet a crack they do not cross it; they bend around its tip, and the needle moves. The metal only has to be a conductor. In glass and plastic these currents do not flow."
+    },
+    {
+      "type": "text",
+      "heading": "ماذا تقول الإبرة وماذا لا تقول",
+      "heading_en": "What the needle says and what it does not",
+      "text": "الإبرة لا تقول «شق». تقول إن شيئاً تغيّر: شق، أو سماكة نقصت، أو سبيكة أخرى، أو معالجة حرارية تغيّرت بعد حريق. حتى بُعد المجس عن المعدن (Lift-off) يغيّر القراءة.\n\nلذلك تبدأ دائماً بالمعيار المرجعي (Reference standard): قطعة من المادة نفسها فيها حزّ معروف. تضبط الجهاز عليها، ثم تقارن.\n\nويختار الإجراء تردد التيار: العالي لشقوق السطح، والمنخفض لما هو أعمق، كالطبقة الثانية تحت القشرة. وفي كثير من الحالات لا تحتاج إلى إزالة الدهان.",
+      "text_en": "The needle does not say \"crack\". It says that something has changed: a crack, a lost thickness, another alloy, or a heat treatment altered by fire. Even the distance of the probe from the metal, called lift-off, changes the reading.\n\nSo you always begin with the reference standard: a piece of the same material with a known notch in it. You set the instrument on it, and then you compare.\n\nThe procedure chooses the frequency of the current: high for surface cracks, low for what is deeper, such as the second layer under the skin. In many cases you do not need to remove the paint."
+    },
+    {
+      "type": "text",
+      "heading": "الموجات فوق الصوتية: صدى داخل المعدن",
+      "heading_en": "Ultrasound: an echo inside the metal",
+      "text": "في المجس الآخر بلورة هي محوّل الصوت (Transducer). تصلها نبضة كهربائية فترسل دفعة قصيرة من صوت تردده أعلى مما تسمعه الأذن. يسير الصوت في المعدن حتى يلقى وجهاً يعكسه، فيرجع إلى البلورة وتحوّله إلى كهرباء. هذه طريقة النبضة والصدى (Pulse-echo).\n\nالصوت ينعكس كله تقريباً عند الحد بين المعدن والهواء. ولهذه الحقيقة وجهان:\n\nالأول عائق: طبقة هواء رقيقة تحت المجس تمنع الصوت من الدخول. فتضع بينهما وسطاً رابطاً (Couplant)، كالماء أو الغليسرين أو الشحم.\n\nوالثاني هو الفائدة نفسها: الشق والفراغ فيهما هواء، فيردّان الصوت ويكشفان مكانهما.",
+      "text_en": "The other probe holds a crystal, the transducer. An electric pulse reaches it, and it sends out a short burst of sound at a frequency higher than the ear can hear. The sound travels through the metal until it meets a face that reflects it, then returns to the crystal, which turns it back into electricity. This is the pulse-echo method.\n\nSound is almost completely reflected at the boundary between metal and air. This fact has two sides:\n\nThe first is an obstacle: a thin layer of air under the probe keeps the sound out. So you put a couplant between them, such as water, glycerin or grease.\n\nThe second is the very use of the method: a crack or a void holds air, so it sends the sound back and gives away its place."
+    },
+    {
+      "type": "text",
+      "heading": "اقرأ الشاشة كأنها عمق",
+      "heading_en": "Read the screen as depth",
+      "text": "على الشاشة نبضة للوجه الأمامي ونبضة للوجه الخلفي، وبينهما مسافة تمثل سماكة القطعة. فإذا ظهرت نبضة ثالثة بينهما فهي من عيب، ومكانها بين النبضتين مثل مكان العيب بين الوجهين: نبضة في منتصف المسافة تعني عيباً في منتصف السماكة.\n\nوإذا اقتربت النبضة الخلفية من الأمامية، فالوجه البعيد صار أقرب، أي أن المعدن رقّ. هكذا تقاس السماكة المتبقية من جهة واحدة.\n\nلكن الشق الموازي لاتجاه الصوت لا يكاد يعكس شيئاً. لذلك توجد مجسات ترسل الصوت مائلاً.",
+      "text_en": "The screen shows one pulse for the front face and one for the back face, and the distance between them stands for the thickness of the part. If a third pulse appears between them, it comes from a defect, and its place between the two pulses is like the place of the defect between the two faces: a pulse halfway along means a defect at half the thickness.\n\nIf the back pulse moves closer to the front pulse, the far face has come nearer, which means the metal has thinned. This is how the remaining thickness is measured from one side.\n\nBut a crack that lies parallel to the sound hardly reflects anything. That is why there are probes that send the sound at an angle."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "loops_and_echoes",
+      "caption": "أولاً قشرة مدهونة عليها صف برشام، ثم قطعة سميكة مقطوعة. الشاشة مُدارة هنا ليقابل مقياسها عمق القطعة.",
+      "caption_en": "First a painted skin with a row of rivets, then a thick part cut through. The screen is turned here so that its scale runs beside the depth of the part.",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.1,
+          "text": "دهان سليم لا يُظهر شيئاً. تقرّب مجساً فيه ملف، فيدخل مجاله المتغير في المعدن عبر الدهان.",
+          "text_en": "Unbroken paint shows nothing. You bring up a probe with a coil in it, and its changing field enters the metal through the paint."
+        },
+        {
+          "at": 0.15,
+          "show": 0.28,
+          "text": "تدور في المعدن تيارات دوامية في حلقات منتظمة. تُضبط الإبرة على معدن سليم وتبقى مكانها.",
+          "text_en": "Eddy currents flow in the metal in regular loops. The needle is set on sound metal and stays where it is."
+        },
+        {
+          "at": 0.31,
+          "show": 0.45,
+          "text": "قرب برشامة تلتقي الحلقات بشق تحت الدهان. لا تعبره، بل تتزاحم حول طرفه، فتتحرك الإبرة.",
+          "text_en": "Beside a rivet the loops meet a crack under the paint. They do not cross it; they crowd around its tip, and the needle moves."
+        },
+        {
+          "at": 0.5,
+          "show": 0.655,
+          "text": "الطريقة الثانية صوت. الهواء تحت المجس يمنعه، والوسط الرابط يدخله. تصل النبضة إلى الوجه الخلفي وترجع: علامة لكل وجه.",
+          "text_en": "The second method is sound. Air under the probe keeps it out; couplant lets it in. The pulse reaches the back face and returns: one mark for each face."
+        },
+        {
+          "at": 0.68,
+          "show": 0.82,
+          "text": "فوق فراغ داخلي يرجع جزء من الصوت مبكراً. تظهر علامة ثالثة، ومكانها بين العلامتين مثل عمق الفراغ بين الوجهين.",
+          "text_en": "Over a void inside, part of the sound returns early. A third mark appears, and its place between the two marks is like the depth of the void between the faces."
+        },
+        {
+          "at": 0.84,
+          "show": 1,
+          "text": "وحيث أكل التآكل الوجه البعيد تقترب العلامة الخلفية من الأمامية. هكذا تعرف السماكة الباقية من جهة واحدة.",
+          "text_en": "And where corrosion has eaten the far face, the back mark moves closer to the front one. That is how you know the metal left from one side."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "أيهما تختار؟",
+      "heading_en": "Which one do you choose?",
+      "text": "التيارات الدوامية مناسبة لمكان صغير تعرف أنه يتشقق: حافة ثقب برشامة، أو مقعد كعب الإطار في نصف العجلة، حيث يطلبها كتاب هيكل الطائرة. وهي بطيئة على المساحات الواسعة.\n\nوالموجات فوق الصوتية مناسبة للعيب العميق ولقياس السماكة من جهة واحدة. وتحتاج سطحاً أملس يلامسه المجس جيداً.\n\nوالاختيار ليس لك وحدك: دليل الصيانة أو وثيقة الفحص تحدد الطريقة والمجس والتردد والمعيار المرجعي وحدود القبول.",
+      "text_en": "Eddy current suits a small place that you know tends to crack: the edge of a rivet hole, or the bead seat of a wheel half, where the airframe handbook requires it. It is slow over wide areas.\n\nUltrasound suits a deep defect and measuring thickness from one side. It needs a smooth surface that the probe touches well.\n\nThe choice is not yours alone: the maintenance manual or the inspection document sets the method, the probe, the frequency, the reference standard and the acceptance limits."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: قشرة الجناح والعارضة الأمامية ونصف العجلة، أماكن قد يختفي فيها العيب",
+      "label_en": "Show on the aircraft: the wing skin, the front spar and the wheel half, places where a defect may hide",
+      "parts": [
+        "wing_skin",
+        "front_spar",
+        "wheel_half"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "القراءة بلا معيار لا تعني شيئاً",
+      "title_en": "A reading without a standard means nothing",
+      "text": "جهاز لم يُضبط على معياره المرجعي يعطيك حركة إبرة أو نبضة، لا حكماً. الطريقتان تحتاجان شخصاً مدرباً ومؤهلاً، وما تراه إشارة تفسَّر بالإجراء. هذا الدرس يشرح الفكرة للتعليم، ولا يؤهلك لإجراء الفحص.",
+      "text_en": "An instrument that has not been set on its reference standard gives you a moving needle or a pulse, not a verdict. Both methods need a trained and qualified person, and what you see is an indication to be interpreted by the procedure. This lesson explains the idea for education; it does not qualify you to do the inspection."
+    },
+    {
+      "type": "check",
+      "q_ar": "على الشاشة نبضة أمامية ونبضة خلفية. حرّكت المجس قليلاً فاقتربت النبضة الخلفية من الأمامية، ولم تظهر نبضة ثالثة. ماذا يحتمل؟",
+      "q_en": "The screen shows a front pulse and a back pulse. You move the probe a little, the back pulse comes closer to the front pulse, and no third pulse appears. What is likely?",
+      "a_ar": "المعدن هنا أرق، والسبب المحتمل تآكل على الوجه البعيد. قارن بالرسم وبالمعيار، ثم افحص المنطقة كما يطلب الإجراء.",
+      "a_en": "The metal is thinner here, and a likely cause is corrosion on the far face. Compare with the drawing and the standard, then inspect the area as the procedure requires."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "أولاً: عدّ كل حركة للإبرة شقاً. حافة القطعة ورأس البرشامة وميل المجس تحرّكها أيضاً.\n\nثانياً: معيار من سبيكة أخرى أو معالجة أخرى، فتأتي المقارنة خاطئة.\n\nثالثاً: نسيان الوسط الرابط، ثم كتابة «لا صدى، القطعة سليمة».\n\nرابعاً: مسح سريع بمجس صغير يترك شرائط لم يمر عليها.",
+      "text_en": "First: calling every movement of the needle a crack. The edge of the part, a rivet head and a tilted probe move it too.\n\nSecond: a standard of another alloy or another heat treatment, so the comparison is wrong.\n\nThird: forgetting the couplant, then writing \"no echo, part is sound\".\n\nFourth: a quick scan with a small probe that leaves strips it never passed over."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "التيارات الدوامية حلقات تيار في معدن موصل، يكسر الشق شكلها فتتغير ممانعة الملف. والموجات فوق الصوتية نبضة تعود من كل حد مع الهواء، وزمن عودتها يدل على العمق. الأولى للسطح وما قرب منه، والثانية للعمق والسماكة. وكلتاهما مقارنة بمعيار معروف.",
+      "text_en": "Eddy currents are loops of current in a conducting metal; a crack breaks their shape and the impedance of the coil changes. Ultrasound is a pulse that comes back from every boundary with air, and the time it takes tells the depth. The first is for the surface and what lies near it, the second for depth and thickness. Both are a comparison with a known standard."
+    }
+  ],
+  "key_terms": [
+    "eddy_current",
+    "ultrasonic_inspection",
+    "inspection_probe",
+    "coil_impedance",
+    "lift_off",
+    "ultrasonic_transducer",
+    "couplant",
+    "pulse_echo",
+    "reference_standard",
+    "ndi",
+    "electromagnetic_induction",
+    "corrosion"
+  ],
+  "facts_used": [],
+  "parts": [
+    "wing_skin",
+    "front_spar",
+    "wheel_half"
+  ],
+  "cockpit": [],
+  "quiz": [
+    {
+      "q_ar": "لماذا تتحرك الإبرة عندما يصل مجس التيارات الدوامية إلى شق؟",
+      "q_en": "Why does the needle move when an eddy current probe reaches a crack?",
+      "choices_ar": [
+        "لأن الشق يجذب المجس",
+        "لأن التيارات تلتف حول الشق فتتغير ممانعة الملف",
+        "لأن الدهان ينكسر فوق الشق",
+        "لأن الصوت ينعكس عن الشق"
+      ],
+      "choices_en": [
+        "Because the crack attracts the probe",
+        "Because the currents bend around the crack and the impedance of the coil changes",
+        "Because the paint breaks over the crack",
+        "Because sound reflects from the crack"
+      ],
+      "answer": 1,
+      "explain_ar": "الحلقات لا تعبر الشق. يتغير مسارها ومجالها، فيتغير ما يشعر به الملف.",
+      "explain_en": "The loops do not cross the crack. Their path and their field change, so what the coil feels changes."
+    },
+    {
+      "q_ar": "في أي قطعة لا تصلح التيارات الدوامية؟",
+      "q_en": "In which part does eddy current not work?",
+      "choices_ar": [
+        "قشرة ألومنيوم مدهونة",
+        "نصف عجلة من سبيكة خفيفة",
+        "حافة ثقب برشامة",
+        "غطاء من ألياف الزجاج"
+      ],
+      "choices_en": [
+        "A painted aluminum skin",
+        "A light-alloy wheel half",
+        "The edge of a rivet hole",
+        "A fairing of glass fiber"
+      ],
+      "answer": 3,
+      "explain_ar": "الطريقة تحتاج مادة موصلة تدور فيها التيارات. ألياف الزجاج لا توصل.",
+      "explain_en": "The method needs a conducting material for the currents to flow in. Glass fiber does not conduct."
+    },
+    {
+      "q_ar": "ما سبب وضع الوسط الرابط تحت مجس الصوت؟",
+      "q_en": "Why is couplant put under the ultrasonic probe?",
+      "choices_ar": [
+        "ليطرد الهواء الذي يعكس الصوت قبل أن يدخل المعدن",
+        "ليبرّد المجس",
+        "ليملأ الشق ويظهر لونه",
+        "ليعزل المجس كهربائياً"
+      ],
+      "choices_en": [
+        "To drive out the air that reflects the sound before it enters the metal",
+        "To cool the probe",
+        "To fill the crack and show its color",
+        "To insulate the probe electrically"
+      ],
+      "answer": 0,
+      "explain_ar": "ينعكس الصوت كله تقريباً عند الحد بين المعدن والهواء. السائل يزيل هذا الحد تحت المجس.",
+      "explain_en": "Sound is almost completely reflected at the boundary between metal and air. The liquid removes that boundary under the probe."
+    },
+    {
+      "q_ar": "ظهرت نبضة ثالثة في منتصف المسافة بين نبضة الوجه الأمامي ونبضة الوجه الخلفي. أين العيب؟",
+      "q_en": "A third pulse appears halfway between the front-face pulse and the back-face pulse. Where is the defect?",
+      "choices_ar": [
+        "على الوجه الأمامي",
+        "على الوجه الخلفي",
+        "في منتصف السماكة تقريباً",
+        "خارج القطعة"
+      ],
+      "choices_en": [
+        "On the front face",
+        "On the back face",
+        "About halfway through the thickness",
+        "Outside the part"
+      ],
+      "answer": 2,
+      "explain_ar": "مكان النبضة بين النبضتين يماثل مكان العيب بين الوجهين.",
+      "explain_en": "The place of the pulse between the two pulses matches the place of the defect between the two faces."
+    },
+    {
+      "q_ar": "لماذا يُصنع المعيار المرجعي من مادة القطعة نفسها؟",
+      "q_en": "Why is the reference standard made of the same material as the part?",
+      "choices_ar": [
+        "ليكون أخف وزناً",
+        "لأن اختلاف السبيكة أو المعالجة يغيّر القراءة وحده",
+        "لأن القانون يمنع الفولاذ",
+        "ليُركّب بدل القطعة المشقوقة"
+      ],
+      "choices_en": [
+        "So that it is lighter",
+        "Because a different alloy or heat treatment changes the reading by itself",
+        "Because the law forbids steel",
+        "So that it can replace the cracked part"
+      ],
+      "answer": 1,
+      "explain_ar": "الجهاز يقيس الفرق. إذا اختلفت المادة ظهر فرق لا علاقة له بالعيب.",
+      "explain_en": "The instrument measures a difference. If the material differs, a difference shows that has nothing to do with a defect."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 10, Eddy Current Inspection, p. 10-20 (principle, uses, fire damage), p. 10-21 (operation, coatings, reference standard), p. 10-22 and 10-23 (Figures 10-10 to 10-13), p. 10-24 and 10-25 (Figures 10-14 to 10-16)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 10, Ultrasonic Inspection, p. 10-21 (one accessible surface, coupling), p. 10-22 and 10-23 (pulse echo, flaw pulse in proportion to its place, angle beam), p. 10-26 (Figure 10-18, thickness, reference standards, couplants), p. 10-27 (Figures 10-19 to 10-21); p. 10-19, Figure 10-6 (conductive materials, orientation of the defect)"
+    },
+    {
+      "id": "AC43.13",
+      "loc": "Chapter 5, p. 5-15 to 5-17 (eddy current: principle, high and low frequency, small local areas, corrosion thinning, lift-off, same alloy and heat treatment), p. 5-41 and 5-43 (ultrasonic: reflection at metal/gas interfaces, pulse-echo, couplants)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 13, Inspection of the Wheel Halves, p. 13-40 and 13-41 (bead seat area: eddy current required)"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, Airframe, p. 7-5 (wing: front and rear spars, formed ribs, aluminum skin)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "التيارات الدوامية أو الموجات فوق الصوتية تُستعمل في بنود فحص 172S.",
+      "reason": "لم يُفتح دليل صيانة 172S ولا وثيقة فحصه الإضافي. الدرس يشرح الفكرة من كتب عامة، والطريقة المطلوبة لكل قطعة في وثائق الصانع."
+    },
+    {
+      "claim_ar": "مقعد كعب الإطار في عجلة 172S يُفحص بالتيارات الدوامية.",
+      "reason": "كتاب هيكل الطائرة يقول ذلك عن عجلات الطائرات عموماً. دليل صانع العجلة يحدد الطريقة."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

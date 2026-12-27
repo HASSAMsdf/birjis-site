@@ -1,0 +1,102 @@
+{
+ "id": "taxi_light_lamp",
+ "no": 431,
+ "section": 1,
+ "group": "FF",
+ "ata": "33",
+ "name_ar": "مصباح الدرج",
+ "name_en": "Taxi light lamp",
+ "function_ar": "مصباح ينير للطيار الأرض القريبة أمام الطائرة وهي تدرج، ولا يكفي وحده للهبوط.",
+ "function_en": "A lamp that lights the near ground ahead of the airplane while it taxies, and is not enough by itself for landing.",
+ "description_ar": "مصباح الدرج (Taxi light lamp, ATA 33) جار مصباح الهبوط في الفتحة نفسها، وقد يشبهه في الشكل. الفرق في العمل: الطيار الذي يدرج لا يحتاج إلى أن يرى بعيداً، بل يحتاج إلى أن يرى حافة الممر والعلامات والناس أمامه. لذلك لم يُصمَّم ليعطي الإنارة التي يحتاجها الهبوط. ولأن المصباحين متقاربان فالخلط بينهما سهل، والحل قراءة النوع المكتوب على المصباح ومقارنته بوثائق الطائرة، لا بشكله. وفي طراز الشاشات يأخذ مصباح الهبوط قدرته من ناقل كهربائي، ويأخذها مصباح الدرج من ناقل آخر، فلا ينطفئان معاً إذا فُقد ناقل واحد. المرسوم هنا النوع الأقدم ذو الفتيل. مثال من الورشة: بدّل طالب المصباحين معاً ووضع كل واحد مكان الآخر. أضاء الاثنان في الفحص، لكن الطيار رأى وهو يدرج بقعة بعيدة صغيرة، ولم يرَ حافة الممر بجانبه.",
+ "description_en": "The taxi light lamp (ATA 33) is the neighbour of the landing lamp in the same opening, and it may look like it. The difference is in the work: a pilot who taxies does not need to see far, but needs to see the edge of the taxiway, the markings and the people ahead. So it is not designed to give the illumination that a landing needs. Because the two lamps are close to each other it is easy to mix them up, and the answer is to read the type written on the lamp and compare it with the airplane's documents, and not to judge by its shape. In the model with displays the landing lamp takes its power from one electrical bus and the taxi lamp from another, so they do not both go out if one bus is lost. The older type with a filament is drawn here. A shop example: a student changed both lamps and put each in the place of the other. Both lit in the test, but while taxiing the pilot saw a small spot far away, and did not see the edge of the taxiway beside him.",
+ "location_ar": "في فتحة ضوء الهبوط والدرج في الحافة الأمامية للجناح الأيسر؛ وفي الرسم هو المصباح الأقرب إلى المقصورة.",
+ "location_en": "In the opening of the landing and taxi lights in the leading edge of the left wing; in the drawing it is the lamp nearer to the cabin.",
+ "mesh_nodes": [
+  "taxi_light_lamp"
+ ],
+ "camera": {
+  "pos": [
+   0.93,
+   2.12,
+   -2.48
+  ],
+  "target": [
+   0.58,
+   2,
+   -2.68
+  ]
+ },
+ "explode": [
+  0.24,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "شغّل مفتاح الدرج وحده وتأكد أن مصباح الدرج هو الذي أضاء.",
+  "اقطع القدرة ودعه يبرد، ثم انظر: لا فتيل مقطوع، ولا سواد، ولا ماء في الداخل.",
+  "قبل التبديل اقرأ النوع المكتوب على المصباح القديم والجديد وقارنهما بوثائق الطائرة.",
+  "افحص الطرفين والسلكين خلفه، ثم جلسته في الحامل."
+ ],
+ "inspection_en": [
+  "Switch on the taxi switch alone and make sure that it is the taxi lamp that lights.",
+  "Cut the power and let it cool, then look: no broken filament, no blackening and no water inside.",
+  "Before a replacement read the type written on the old and the new lamp and compare them with the airplane's documents.",
+  "Inspect the two terminals and the wires behind it, then how it sits in its holder."
+ ],
+ "pilot_notes_ar": [
+  "لا تدرج أسرع مما يكشفه هذا الضوء أمامك.",
+  "أطفئه حين تتوقف وأمامك طائرة أو ناس؛ نوره في عيونهم.",
+  "إن لم يعمل مصباح الهبوط فلا تعدّ هذا بديلاً عنه: راجع متطلبات رحلتك."
+ ],
+ "pilot_notes_en": [
+  "Do not taxi faster than this light shows you the ground ahead.",
+  "Switch it off when you stop with an airplane or people in front of you; its light is in their eyes.",
+  "If the landing lamp does not work, do not count this one as its substitute: check what your flight requires."
+ ],
+ "related": [
+  "landing_taxi_lights",
+  "landing_light_lamp",
+  "wing",
+  "bus_bar"
+ ],
+ "lessons": [
+  "E093",
+  "E131",
+  "P093"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 6, p. 6-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 6, p. 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-101 to 9-102"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المصباح ومقاسه، ورسمه مطابقاً لمصباح الهبوط.",
+   "reason": "الدليلان يذكران مكان الضوء ولا يرسمان ما بداخله؛ الشكل والمقاس من اختيار الرسم ويُطابقان مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "المرسوم هو النوع الأقدم ذو الفتيل، وليس نوع LED الأحدث.",
+   "reason": "AF يصف النوعين عموماً، والدليلان لا يذكران نوع هذا الضوء على 172S؛ النوع يختلف حسب سنة الصنع والتعديلات ويُطابق مع وثائق الطائرة."
+  },
+  {
+   "claim_ar": "مصباح الدرج هو الأقرب إلى المقصورة.",
+   "reason": "الدليلان لا يحددان ترتيب الضوءين؛ الترتيب من اختيار الرسم ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "شعاع مصباح الدرج أقرب من شعاع مصباح الهبوط، والتبديل بينهما ممكن في الحامل.",
+   "reason": "AF يذكر أن ضوء الدرج أضعف من ضوء الهبوط ولا يذكر شكل الشعاع على 172S؛ يُطابق مع كتالوج القطع."
+  }
+ ]
+}

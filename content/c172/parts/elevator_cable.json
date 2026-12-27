@@ -1,0 +1,123 @@
+{
+ "id": "elevator_cable",
+ "no": 470,
+ "section": 1,
+ "group": "HH",
+ "ata": "27",
+ "name_ar": "كابل الرافع",
+ "name_en": "Elevator cable",
+ "function_ar": "كابلان من أسلاك فولاذ يسحبان مرفق الرافع: واحد يرفع السطح والآخر يخفضه.",
+ "function_en": "Two cables of steel wires that pull the elevator bellcrank: one raises the surface and the other lowers it.",
+ "description_ar": "كابل الرافع (Elevator cable, ATA 27) حبل من أسلاك فولاذ رفيعة يحمل أمر عجلة التحكم إلى الذيل. يصل إلى المرفق كابلان: العلوي إلى الذراع العليا والسفلي إلى الذراع السفلى. الكابل يسحب ولا يدفع، فيعمل العلوي حين تسحب العجلة ويعمل السفلي حين تدفعها. ويُظهر رسم الدليل طريقهما من تحت أرضية المقصورة إلى الخلف، ثم صعوداً داخل مخروط الذيل، مع بكرات عند كل تغيير في الاتجاه. وعند البكرة ينثني الكابل ويستقيم مع كل حركة، فتتعب أسلاكه هناك قبل غيرها. يعرض المجسّم الجزء الخلفي من الكابلين والرافع في الوسط. مثال من الورشة: مرّر الطالب قماشة على الكابل فلم تعلق بشيء، فأراد أن يوقّع. طلب الفني أن يُرخى الكابل ويُثنى برفق عند البكرة، فظهر طرفا سلك مكسور كان مستلقياً في مكانه بين إخوته.",
+ "description_en": "The elevator cable (ATA 27) is a rope of thin steel wires that carries the command of the control wheel to the tail. Two cables reach the bellcrank: the upper one at the upper arm and the lower one at the lower arm. A cable pulls and does not push, so the upper one works when you pull the wheel and the lower one works when you push it. The drawing in the manual shows their way from under the cabin floor to the rear, then up inside the tailcone, with pulleys at each change of direction. At a pulley the cable bends and straightens with every movement, so its wires tire there before anywhere else. The model shows the rear part of the two cables with the elevator in the middle. A shop example: a student ran a cloth along the cable, it snagged on nothing, and he wanted to sign. The technician asked for the cable to be slackened and bent gently at the pulley, and the two ends of a broken wire appeared; it had been lying in its place among the others.",
+ "location_ar": "من تحت أرضية المقصورة إلى مؤخرة مخروط الذيل. في المجسّم يبدأ الجزء المعروض خلف أرضية الأمتعة، ويمر العلوي فوق المثبت الأفقي والسفلي تحته.",
+ "location_en": "From under the cabin floor to the rear of the tailcone. In the model the part shown begins behind the baggage floor; the upper one passes over the horizontal stabilizer and the lower one under it.",
+ "mesh_nodes": [
+  "elevator_cable"
+ ],
+ "camera": {
+  "pos": [
+   -3.89,
+   1.33,
+   -1.05
+  ],
+  "target": [
+   -4.24,
+   0.88,
+   -0.05
+  ]
+ },
+ "explode": [
+  0,
+  -0.3,
+  0
+ ],
+ "inspection_ar": [
+  "ركّز على الأماكن التي يمر فيها الكابل على بكرة أو في دليل، وعلى ما يقرب من نهايته المكبوسة: هناك يتعب.",
+  "مرّر قماشة عليه بدل يدك، ثم افحصه بالنظر أيضاً، فالسلك المكسور لا يبرز دائماً.",
+  "ابحث عن الصدأ وعن أسلاك مسطحة لامعة، وعن كابل انزلق في نهايته المكبوسة.",
+  "تابع طريقه كله والعجلة تتحرك: لا يلمس حافة إطار ولا سلكاً كهربائياً ولا كابلاً آخر.",
+  "بعد أي عمل عليه يراجع شخص ثانٍ الاتجاه عند الذيل: سحب العجلة يرفع الحافة الخلفية.",
+  "يُضبط الشد بمقياس الشد وحسب دليل الصيانة، ثم تُؤمَّن وصلات الشد."
+ ],
+ "inspection_en": [
+  "Concentrate on the places where the cable passes over a pulley or through a fairlead, and on what is near its swaged end: there it tires.",
+  "Run a cloth over it instead of your hand, then inspect it by eye as well, because a broken wire does not always stick out.",
+  "Look for rust, for flat shiny wires, and for a cable that has slipped in its swaged end.",
+  "Follow its whole way while the wheel moves: it touches no frame edge, no electric wire and no other cable.",
+  "After any work on it a second person checks the direction at the tail: pulling the wheel raises the trailing edge.",
+  "The tension is set with a tensiometer and by the maintenance manual, and then the turnbuckles are locked."
+ ],
+ "pilot_notes_ar": [
+  "في فحص أدوات التحكم انظر إلى الرافع نفسه: حركة كاملة وحرة وفي الاتجاه الصحيح.",
+  "احتكاك أو خشونة أو رخاوة في العجلة تُبلَّغ قبل الطيران.",
+  "إذا انقطع كابل واحد في الجو بقي لك الآخر والموازنة والقدرة. راجع الدرس P260."
+ ],
+ "pilot_notes_en": [
+  "In the check of the flight controls look at the elevator itself: full, free movement in the correct direction.",
+  "Rubbing, roughness or slackness in the wheel is reported before flight.",
+  "If one cable breaks in flight you still have the other one, the trim and the power. See lesson P260."
+ ],
+ "related": [
+  "elevator",
+  "control_cable",
+  "elevator_bellcrank",
+  "pulley",
+  "turnbuckle",
+  "trim_cable"
+ ],
+ "lessons": [
+  "E052",
+  "E047",
+  "E053",
+  "E179",
+  "P260",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149, pp. 7-35 to 7-37; par. 7-153, p. 7-39"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-39 to 2-44"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-1"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أماكن البكرات وعددها والمسافات بين الكابلين، ومرور العلوي فوق المثبت والسفلي تحته كما رُسم.",
+   "reason": "الطريق العام من رسم الدليلين (الشكل 7-1)، وهو رسم منظوري بلا مقاسات. المواضع الدقيقة من اختيار الرسم داخل المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الكم المعدني المكبوس على طرف كل كابل قبل شوكة المرفق.",
+   "reason": "كتاب الهياكل ونشرة AC 43.13 يصفان نهايات مكبوسة للكابلات عموماً. نوع النهاية في هذه الطائرة غير مذكور في مصدر عام. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "العلوي يعمل عند سحب العجلة والسفلي عند دفعها.",
+   "reason": "من هندسة المرفق في رسم الدليلين، ولا نص صريحاً يقوله. يراجعه فني."
+  },
+  {
+   "claim_ar": "مثال السلك المكسور الذي لم تمسكه القماشة.",
+   "reason": "الطريقة من نشرة AC 43.13، وفيها صورة لكابل لم يكشفه المسح. القصة نفسها مثال تعليمي."
+  }
+ ]
+}

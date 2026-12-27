@@ -1,0 +1,6 @@
+[
+ {"id": "lacing_and_tying", "en": "Lacing and tying (of wire bundles)", "ar": "الربط بالخيط", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خيط متصل على طول الحزمة، أو ربطات منفصلة"},
+ {"id": "clove_hitch", "en": "Clove hitch", "ar": "عقدة الوتد", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لفتان يمر طرفاهما تحت الخيط المائل"},
+ {"id": "square_knot", "en": "Square knot", "ar": "العقدة المربعة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نصفا عقدة باتجاهين متعاكسين"},
+ {"id": "grommet", "en": "Grommet", "ar": "الحلقة الواقية", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إطار لين يغطي حافة الثقب"}
+]

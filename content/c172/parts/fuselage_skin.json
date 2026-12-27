@@ -1,0 +1,105 @@
+{
+ "id": "fuselage_skin",
+ "no": 442,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "صفيحة جلد البدن",
+ "name_en": "Fuselage skin panel",
+ "function_ar": "لوح من جلد البدن يغلق المقطع ويحمل معه: يشترك مع الأطر والمقويات في حمل القص والالتواء.",
+ "function_en": "A panel of the body skin that closes the section and carries load with it: it shares shear and twisting with the frames and stringers.",
+ "description_ar": "صفيحة جلد البدن (Fuselage skin panel, ATA 53) لوح رقيق من صفيح سبائك الألومنيوم يُبرشم على الأطر والمقويات الطولية. جلد البدن ليس غطاءً ولا قطعة واحدة، بل ألواح تلتقي عند صفوف برشام. ولأن بنية الطائرة شبه أحادية القشرة فاللوح نفسه يحمل جزءاً من الأحمال، ويذكر كتاب هيكل الطائرة أن سماكة الجلد قد تختلف من موضع إلى آخر حسب الحمل. اللوح المعروض من الجانب الأيمن بين باب المقصورة ومخروط الذيل، تحت النافذة الجانبية الخلفية. والحمل الزائد يكتب أثره على اللوح: تجعد مائل بين صفي برشام معناه أن اللوح قُصّ فوق ما يحتمل. لذلك لا يُحكم على الجلد من لمعانه. مثال من الورشة: أراد الطالب أن يثبت حاملاً صغيراً على الجلد ببرغيين. أوقفه الفني: كل ثقب في هذا اللوح ثقب في بنية تحمل، ولا يُفتح إلا ببيانات معتمدة.",
+ "description_en": "The fuselage skin panel (ATA 53) is a thin sheet of aluminium alloy riveted to the frames and stringers. The skin of the body is not a cover and not one piece, but panels that meet at rivet rows. Because the structure is semi-monocoque, the panel itself carries part of the loads, and the airframe handbook says that skin thickness can vary from place to place with the load. The panel shown is from the right side between the cabin door and the tail cone, under the rear side window. An overload writes its mark on the panel: a slanting wrinkle between two rivet rows means the panel was sheared beyond what it can bear. So skin is not judged by its shine. Example from the workshop: a student wanted to fix a small bracket to the skin with two screws. The mechanic stopped him: every hole in this panel is a hole in structure that carries load, and it is opened only with approved data.",
+ "location_ar": "جانب البدن الأيمن خلف باب المقصورة وتحت النافذة الجانبية الخلفية. الجلد نفسه يغلف البدن كله.",
+ "location_en": "The right side of the body, behind the cabin door and under the rear side window. The skin itself covers the whole body.",
+ "mesh_nodes": [
+  "fuselage_skin"
+ ],
+ "camera": {
+  "pos": [
+   -1.65,
+   1.57,
+   2.91
+  ],
+  "target": [
+   -0.93,
+   0.97,
+   0.5
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.3
+ ],
+ "inspection_ar": [
+  "انظر على طول اللوح بضوء مائل: التجعد والتموج يظهران بالظل قبل اللون.",
+  "افحص رؤوس البرشام: طلاء متشقق حولها أو أثر أسود يشبه الدخان يعني حركة بين الصفيحتين.",
+  "بعد هبوط قاسٍ أو اضطراب شديد ابحث عن تجعد مائل باقٍ في أعلى البدن وأسفله، ثم افحص ما تحته من الداخل.",
+  "عند الوصلات وتحت الطلاء ابحث عن انتفاخ أو مسحوق أبيض، فهما علامة تآكل بين الطبقتين."
+ ],
+ "inspection_en": [
+  "Look along the panel with slanting light: wrinkles and waviness show as shadow before colour.",
+  "Check the rivet heads: cracked paint around them or a black trace like smoke means movement between the two sheets.",
+  "After a hard landing or severe turbulence look for slanting wrinkles that stay at the top and bottom of the body, then check what is under them from inside.",
+  "At the joints and under the paint look for a bulge or white powder, which are signs of corrosion between the two layers."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي لا تكتفِ بالنظر من الأمام: انظر على طول الجانب من الذيل نحو المقدمة.",
+  "تجعد أو انبعاج جديد لم يكن أمس لا يُطار به قبل أن يراه فني."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around do not look only from the front: look along the side from the tail towards the nose.",
+  "A new wrinkle or dent that was not there yesterday is not flown before a mechanic sees it."
+ ],
+ "related": [
+  "fuselage",
+  "fuselage_frame",
+  "stringer",
+  "tailcone_skin",
+  "rear_side_window",
+  "door_post"
+ ],
+ "lessons": [
+  "E038",
+  "E041",
+  "E044",
+  "E029",
+  "E033",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-8 and 1-9; Chapter 4, pp. 4-89 and 4-91"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, pp. 10-14 and 10-15"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, pp. 6-15 and 6-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حدود هذا اللوح وصفوف برشامه في 172S.",
+   "reason": "الدليل يثبت أن الجلد من صفيح مشكّل ولا يرسم حدود ألواحه. الحدود المعروضة اختيار في الرسم على سطح البدن المرسوم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الصفيحة من سبيكة ألومنيوم.",
+   "reason": "هذا الشائع لهذا النوع من البناء كما يصفه كتاب هيكل الطائرة، ودليل المعلومات يقول صفيحاً مشكّلاً ولا يذكر السبيكة."
+  }
+ ]
+}

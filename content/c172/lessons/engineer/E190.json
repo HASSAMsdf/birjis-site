@@ -1,0 +1,315 @@
+{
+ "id": "E190",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 226,
+ "title_ar": "الرافعات الهيدروليكية وخلوص الصمام",
+ "title_en": "Hydraulic lifters and valve clearance",
+ "ata": [
+  "72",
+  "72-30"
+ ],
+ "level": "advanced",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يتغير خلوص الصمام وحده وما ضرر زيادته وانعدامه.",
+  "أن يسمّي ما في داخل الرافعة ويتتبع الزيت فيها خلال فتحة واحدة.",
+  "أن يفرّق بين التسرب المقصود والامتلاء الزائد.",
+  "أن يبيّن لماذا يُقاس الخلوص جافاً وبم يُصحَّح."
+ ],
+ "objectives_en": [
+  "Explain why valve clearance changes by itself and what harm too much or none does.",
+  "Name what is inside the lifter and follow the oil in it through one opening.",
+  "Tell bleed-down from pump-up.",
+  "Show why the clearance is measured dry and how it is corrected."
+ ],
+ "summary_ar": "كرة ونابض وقليل من الزيت المحبوس تجعل الرافعة الهيدروليكية قطعة تضبط طولها وحدها في كل دورة، فيبقى خلوص الصمام صفراً. تعرف أيضاً لماذا لا معنى لقياس الخلوص إلا والرافعة فارغة.",
+ "summary_en": "A ball, a spring and a little trapped oil make the hydraulic lifter a piece that sets its own length on every cycle, so valve clearance stays at zero. You also learn why measuring the clearance only makes sense with the lifter empty.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why it matters",
+   "text": "طائرة وقفت أسابيع. عند أول تشغيل تسمع طقطقة سريعة منتظمة من أحد الجانبين، ثم تخفت وتختفي خلال وقت قصير. في محرك آخر تبقى الطقطقة والزيت ساخن. الصوت واحد، ومعناه مختلف.\n\nمصدره في الغالب الرافعة الهيدروليكية (Hydraulic lifter). رأيتها في الدرس E189 قطعة تنزلق على النتوء وتدفع القضيب. لكن في داخلها قليل من الزيت يعمل عمل معدن يغيّر طوله. هنا نفتحها.",
+   "text_en": "An airplane has stood for weeks. At the first start you hear a quick, steady ticking from one side, and then it fades and is gone in a short time. In another engine the ticking stays with the oil hot. The sound is the same, and the meaning is different.\n\nIts source is most often the hydraulic lifter. In lesson E189 you saw it as a piece that slides on the lobe and pushes the rod. But inside it a little oil does the work of a metal that can change its length. Here we open it."
+  },
+  {
+   "type": "text",
+   "heading": "المشكلة: فراغ لا يثبت",
+   "heading_en": "The problem: a gap that will not stay the same",
+   "text": "الخلوص (Clearance) هنا هو الفراغ الباقي بين الذراع المتأرجحة وطرف ساق الصمام حين يكون الصمام مغلقاً.\n\nإذا كبر، ضاع أول الحركة في سدّه: يفتح الصمام أقل ولوقت أقصر، وتطرق القطع بعضها. وإذا انعدم وزاد الضغط على الساق، لم يصل الصمام إلى مقعده، وعرفت من الدرس E188 كيف يحترق.\n\nوالأصعب أنه يتغير وحده. الأسطوانة والقضيب والصمام معادن مختلفة وحرارتها مختلفة، فلا تتمدد معاً بالمقدار نفسه (الدرس E107). الرافعة الصلبة تحتاج برغي معايرة، وإلى فني يضبطه من وقت إلى آخر. والهيدروليكية تضبط نفسها في كل دورة.",
+   "text_en": "Clearance here is the gap left between the rocker arm and the tip of the valve stem while the valve is closed.\n\nIf it is large, the first part of the motion is lost in closing it up: the valve opens less and for a shorter time, and the pieces knock on each other. If there is none and the stem is still pressed, the valve does not reach its seat, and you know from lesson E188 how it burns.\n\nWhat makes it harder is that it changes by itself. The cylinder, the rod and the valve are different metals at different temperatures, so they do not expand together by the same amount (lesson E107). A solid lifter needs an adjusting screw, and a mechanic to set it from time to time. A hydraulic one sets itself on every cycle."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا في داخلها؟",
+   "heading_en": "What is inside it?",
+   "text": "الجسم من الخارج أسطوانة مجوفة، وجهها يلامس النتوء. يصل إليها زيت المحرك من ثقب في جانبها، فيملأ حجرة التغذية.\n\nوفي داخل الجسم أسطوانة صغيرة، ينزلق فيها مكبس الرافعة (Plunger). بين المكبس وقاعها حجرة الضغط. وفي القاع كرة صغيرة على ثقب، هي صمام كروي لعدم الرجوع (Ball check valve): الزيت يدخل من حجرة التغذية ولا يعود إليها. ونابض خفيف يدفع المكبس إلى الخارج، نحو قضيب الدفع. هذا النابض لا يقدر على فتح صمام المحرك، عمله فقط أن يلحق بالفراغ.",
+   "text_en": "The body on the outside is a hollow cylinder whose face touches the lobe. Engine oil reaches it through a hole in its side and fills the supply chamber.\n\nInside the body is a small cylinder, and the plunger slides in it. Between the plunger and the bottom of that cylinder is the pressure chamber. In the bottom is a small ball on a hole, the ball check valve, which allows no return: oil comes in from the supply chamber and cannot go back. A light spring pushes the plunger outward, toward the pushrod. This spring cannot open the engine valve. Its only job is to follow the gap."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الرافعة بين نتوء الكامة وقضيب الدفع",
+   "label_en": "Show on the airplane: the lifter between the cam lobe and the pushrod",
+   "parts": [
+    "hydraulic_lifter",
+    "cam_lobe",
+    "pushrod",
+    "rocker_arm"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "دورة واحدة داخل الرافعة",
+   "heading_en": "One cycle inside the lifter",
+   "text": "الصمام مغلق والرافعة على الجزء المستدير: النابض يدفع المكبس حتى يلمس القضيب، فلا يبقى فراغ. تكبر حجرة الضغط، فتبتعد الكرة عن ثقبها ويدخل الزيت ويملؤها.\n\nيأتي النتوء ويدفع الجسم: يحاول الزيت أن يرجع، فتنطبق الكرة على ثقبها. الزيت محبوس، ولا يكاد ينضغط، فتصير الرافعة كأنها قطعة واحدة.\n\nوبينما الصمام مفتوح يتسرب مقدار ضئيل ومحسوب بين المكبس وجداره. حين يُغلق الصمام يكون المكبس قد دخل قليلاً، فيعود النابض ويسد الفرق، ويدخل زيت جديد. وهكذا تتبع الرافعة تمدد المحرك دورة بعد دورة.",
+   "text_en": "With the valve closed and the lifter on the round part: the spring pushes the plunger until it touches the rod, and no gap is left. The pressure chamber grows, so the ball moves off its hole and oil comes in and fills it.\n\nThe lobe comes and pushes the body: the oil tries to go back, so the ball shuts on its hole. The oil is trapped and can hardly be compressed, so the lifter acts as if it were one solid piece.\n\nWhile the valve is open, a tiny and calculated amount leaks between the plunger and its wall. When the valve closes, the plunger has gone in a little, so the spring takes up the difference and new oil comes in. This is how the lifter follows the engine's expansion, cycle after cycle."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "lifter_oil_lock",
+   "caption": "مقطع في الرافعة، ومعه الذراع وساق الصمام. الحركات والفراغات مكبّرة كثيراً لتراها.",
+   "caption_en": "A cut through the lifter, and with it the rocker arm and the valve stem. The movements and gaps are drawn far larger so that you can see them.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "الصمام مغلق، وبين الذراع وساقه فراغ. النابض يدفع مكبس الرافعة نحو القضيب، فتبتعد الكرة عن ثقبها ويدخل الزيت حتى يختفي الفراغ.",
+     "text_en": "The valve is closed, with a gap between the arm and its stem. The spring pushes the plunger toward the rod, the ball moves off its hole, and oil comes in until the gap is gone."
+    },
+    {
+     "at": 0.19,
+     "show": 0.36,
+     "text": "يدفع النتوء الجسم. تنطبق الكرة على ثقبها ويُحبس الزيت، فتتحرك الرافعة كقطعة صلبة ويفتح الصمام.",
+     "text_en": "The lobe pushes the body. The ball shuts on its hole and the oil is trapped, so the lifter moves like a solid piece and the valve opens."
+    },
+    {
+     "at": 0.4,
+     "show": 0.52,
+     "text": "والصمام مفتوح يتسرب قليل من الزيت حول المكبس، فتقصر الرافعة شيئاً يسيراً.",
+     "text_en": "While the valve is open a little oil leaks around the plunger, and the lifter gets very slightly shorter."
+    },
+    {
+     "at": 0.56,
+     "show": 0.66,
+     "text": "يعود الجسم ويجلس الصمام على مقعده. يسد النابض الفرق، ويدخل زيت جديد بدل ما خرج.",
+     "text_en": "The body comes back and the valve sits on its seat. The spring takes up the difference and new oil replaces what left."
+    },
+    {
+     "at": 0.76,
+     "show": 0.97,
+     "text": "الفحص: رافعة بلا زيت، ومكبسها داخل إلى آخره. الآن يظهر الخلوص الجاف، وتقيسه الشريحة.",
+     "text_en": "The check: a lifter with no oil and its plunger all the way in. Now the dry clearance shows, and the feeler gauge measures it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كلمتان من الورشة",
+   "heading_en": "Two words from the workshop",
+   "text": "التسرب المقصود (Bleed-down) هو ما رأيته: لولاه لاستطاعت الرافعة أن تطول فقط، فلا يغلق الصمام حين يقصر الفراغ. والرافعة التي اهترأ مكبسها يزيد تسربها، فيضيع جزء من الرفع وتطقطق.\n\nوالامتلاء الزائد (Pump-up) عكسه: إذا انفصلت القطع لحظة، بسبب دورات زائدة أو نابض ضعيف، سدّت الرافعة ذلك الفراغ بالزيت فصارت أطول مما يجب، وأبقت الصمام مفتوحاً قليلاً حتى يتسرب الزائد.\n\nوللرافعة مدى محدود. إذا كان القضيب أطول أو أقصر من هذا المدى فلن يعوّض الزيت الفرق مهما دخل. وقد يعلق مكبس الرافعة في موضع واحد، بسبب وسخ مثلاً، فتصير الرافعة نفسها مصدر العطل.",
+   "text_en": "Bleed-down is what you saw: without it the lifter could only grow longer, and the valve would not close when the gap got shorter. A lifter with a worn plunger leaks more, so part of the lift is lost and it ticks.\n\nPump-up is the opposite: if the pieces part for a moment, from too many revolutions or a weak spring, the lifter fills that gap with oil and becomes longer than it should be, and it holds the valve slightly open until the extra leaks away.\n\nA lifter also has a limited range. If the rod is too long or too short for that range, no amount of oil will make up the difference. And the lifter's plunger may stick in one position, because of dirt for example, and then the lifter itself becomes the source of the trouble."
+  },
+  {
+   "type": "steps",
+   "title": "فحص الخلوص الجاف",
+   "title_en": "Checking the dry clearance",
+   "items": [
+    "افهم الفكرة أولاً: والرافعة ملآنة يكون الفراغ معدوماً دائماً، فلا شيء تقيسه. لذلك تُفرّغ من الزيت.",
+    "افتح دليل صانع المحرك على هذا الفحص بعينه. منه الطريقة والحد الأدنى والحد الأعلى.",
+    "تأكد أن الإشعال مطفأ وأن شمعات الإشعال منزوعة، ثم ضع مكبس المحرك عند أعلى شوط الانضغاط. هناك الصمامان مغلقان والرافعتان على الجزء المستدير.",
+    "ادفع الذراع نحو القضيب حتى يدخل مكبس الرافعة إلى آخره.",
+    "قس بشريحة قياس (الدرس E118) بين الذراع وطرف الساق.",
+    "إن خرج القياس من الحدين، صُحّح بقضيب دفع أطول أو أقصر من القائمة المعتمدة، ثم أعد القياس."
+   ],
+   "items_en": [
+    "Understand the idea first: with a full lifter the gap is always zero, so there is nothing to measure. That is why it is emptied of oil.",
+    "Open the engine maker's manual at this exact check. The method, the minimum and the maximum come from it.",
+    "Make sure that the ignition is off and the spark plugs are out, and then put the engine's piston at the top of the compression stroke. There both valves are closed and both lifters are on the round part.",
+    "Push the arm toward the rod until the lifter's plunger has gone all the way in.",
+    "Measure with a feeler gauge (lesson E118) between the arm and the tip of the stem.",
+    "If the measurement is outside the two limits, it is corrected with a longer or shorter pushrod from the approved list, and then measured again."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "رقم خلوص بلا كلمة «جاف» لا معنى له",
+   "title_en": "A clearance figure without the word dry means nothing",
+   "text": "الخلوص الجاف ليس فراغاً يعمل به المحرك. هو يقول إن الرافعة، حين تمتلئ، ستعمل قرب وسط مداها: عندها ما تطول به وما تقصر به. لذلك يُفضَّل أن يقع القياس في الوسط بين الحدين.",
+   "text_en": "The dry clearance is not a gap the engine runs with. It says that the lifter, once full, will work near the middle of its range, with room to grow longer and room to get shorter. That is why a measurement about halfway between the two limits is preferred."
+  },
+  {
+   "type": "check",
+   "q_ar": "بعد جلخ مقعد صمام ووجهه يجلس الصمام أعمق في الرأس، فيبرز طرف ساقه أكثر نحو الذراع. ماذا يحدث للخلوص الجاف، ولماذا يُقاس من جديد؟",
+   "q_en": "After a valve seat and face are ground, the valve sits deeper in the head and the tip of its stem stands out more toward the arm. What happens to the dry clearance, and why is it measured again?",
+   "a_ar": "يصغر. الساق أقرب إلى الذراع، فيدخل مكبس الرافعة أكثر. إذا خرج من مداه لم تعد الرافعة تقدر أن تقصر، فيبقى الصمام مرفوعاً قليلاً عن مقعده. يُصحَّح بقضيب أقصر من قائمة الصانع.",
+   "a_en": "It gets smaller. The stem is closer to the arm, so the lifter's plunger goes further in. If that takes it out of its range, the lifter can no longer get shorter, and the valve stays slightly off its seat. It is corrected with a shorter rod from the maker's list."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أول الأخطاء أن تقيس الخلوص والرافعة ملآنة. والثاني أن تخلط أجزاء رافعتين، فالمكبس وأسطوانته زوج واحد. والثالث أن تعدّ كل طقطقة طبيعية. ما يختفي بعد التشغيل بقليل هو رافعة كانت فارغة ثم امتلأت، وما يبقى والزيت ساخن يحتاج إلى فحص.\n\nالخلاصة: كرة تحبس الزيت، ونابض يلحق الفراغ، وتسرب صغير يترك مجالاً للتغيّر. هكذا يبقى الخلوص صفراً والمحرك يعمل، ولهذا لا يُقاس إلا جافاً.",
+   "text_en": "The first mistake is to measure the clearance with the lifter full. The second is to mix the parts of two lifters, because a plunger and its cylinder are one pair. The third is to call every ticking normal. What goes away soon after starting is a lifter that was empty and has filled, and what stays with the oil hot needs checking.\n\nSummary: a ball traps the oil, a spring follows the gap, and a small leak leaves room for change. That is how the clearance stays at zero while the engine runs, and why it is measured only dry."
+  }
+ ],
+ "key_terms": [
+  "hydraulic_lifter",
+  "clearance",
+  "lifter_plunger",
+  "ball_check_valve",
+  "dry_clearance",
+  "bleed_down",
+  "pump_up",
+  "pushrod",
+  "feeler_gauge",
+  "thermal_expansion"
+ ],
+ "facts_used": [],
+ "parts": [
+  "hydraulic_lifter",
+  "cam_lobe",
+  "pushrod",
+  "rocker_arm",
+  "camshaft",
+  "exhaust_valve"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يحبس الزيت في حجرة الضغط حين يبدأ النتوء بالدفع؟",
+   "q_en": "What traps the oil in the pressure chamber when the lobe begins to push?",
+   "choices_ar": [
+    "النابض الخفيف",
+    "قضيب الدفع",
+    "زيت آخر يأتي من المضخة",
+    "الكرة حين تنطبق على ثقبها"
+   ],
+   "choices_en": [
+    "The light spring",
+    "The pushrod",
+    "More oil coming from the pump",
+    "The ball when it shuts on its hole"
+   ],
+   "answer": 3,
+   "explain_ar": "يحاول الزيت أن يرجع فيدفع الكرة إلى مقعدها. بعدها لا مخرج إلا تسرب ضئيل حول المكبس.",
+   "explain_en": "The oil tries to go back and pushes the ball onto its seat. After that the only way out is a tiny leak around the plunger."
+  },
+  {
+   "q_ar": "لماذا صُمم تسرب صغير حول مكبس الرافعة؟",
+   "q_en": "Why is a small leak around the lifter's plunger designed in?",
+   "choices_ar": [
+    "حتى تقدر الرافعة أن تقصر إذا صغر الفراغ",
+    "ليبرد النتوء",
+    "لأن الصنع لا يمكن أن يكون أدق",
+    "ليخرج الهواء من شمعة الإشعال"
+   ],
+   "choices_en": [
+    "So that the lifter can get shorter if the gap becomes smaller",
+    "To cool the lobe",
+    "Because it cannot be made any more precisely",
+    "To let air out of the spark plug"
+   ],
+   "answer": 0,
+   "explain_ar": "بلا تسرب تطول الرافعة ولا تقصر أبداً، فيبقى الصمام مرفوعاً حين يتغير طول القطع.",
+   "explain_en": "Without the leak the lifter would grow and never get shorter, so the valve would stay lifted when the lengths of the parts change."
+  },
+  {
+   "q_ar": "فني يضع شريحة القياس بين الذراع وطرف الساق والرافعة ملآنة بالزيت. ماذا يجد؟",
+   "q_en": "A mechanic puts the feeler gauge between the arm and the stem tip with the lifter full of oil. What does he find?",
+   "choices_ar": [
+    "الخلوص الصحيح",
+    "خلوصاً أكبر من الحقيقي",
+    "لا فراغ، فلا معنى لقياسه",
+    "يعرف طول القضيب مباشرة"
+   ],
+   "choices_en": [
+    "The correct clearance",
+    "A clearance larger than the real one",
+    "No gap, so the measurement means nothing",
+    "He learns the length of the rod directly"
+   ],
+   "answer": 2,
+   "explain_ar": "الرافعة الملآنة سدّت الفراغ. الفحص يكون والرافعة فارغة ومكبسها داخل إلى آخره.",
+   "explain_en": "The full lifter has closed the gap. The check is made with the lifter empty and its plunger all the way in."
+  },
+  {
+   "q_ar": "بم يُصحَّح الخلوص الجاف في محرك رافعاته هيدروليكية وبلا برغي معايرة؟",
+   "q_en": "How is the dry clearance corrected in an engine with hydraulic lifters and no adjusting screw?",
+   "choices_ar": [
+    "بزيادة ضغط الزيت",
+    "بقضيب دفع بطول آخر من قائمة الصانع",
+    "بنابض أقوى",
+    "ببرد طرف ساق الصمام"
+   ],
+   "choices_en": [
+    "By raising the oil pressure",
+    "With a pushrod of another length from the maker's list",
+    "With a stronger spring",
+    "By filing the tip of the valve stem"
+   ],
+   "answer": 1,
+   "explain_ar": "أطوال القضبان المختلفة هي وسيلة الضبط، ولهذا يُعلَّم كل قضيب بمكانه.",
+   "explain_en": "Rods of different lengths are the means of adjustment, and that is why each rod is marked with its place."
+  },
+  {
+   "q_ar": "طقطقة عند أول تشغيل بعد وقوف طويل، اختفت بعد قليل ولم تعد. ما التفسير الأقرب؟",
+   "q_en": "A ticking at the first start after a long stand, gone after a short while and not coming back. What is the closest explanation?",
+   "choices_ar": [
+    "صمام مكسور",
+    "رافعة نزل زيتها أثناء الوقوف ثم امتلأت",
+    "دليل صمام مهترئ",
+    "ترس الكامات فقد سناً"
+   ],
+   "choices_en": [
+    "A broken valve",
+    "A lifter whose oil ran down while standing and which then filled",
+    "A worn valve guide",
+    "The camshaft gear lost a tooth"
+   ],
+   "answer": 1,
+   "explain_ar": "وهي فارغة لا تسد الفراغ فتطرق القطع. حين يصلها الزيت تسكت. أما ما يبقى فيُفحص.",
+   "explain_en": "While it is empty it does not close the gap, so the parts knock. When oil reaches it, it goes quiet. What stays has to be checked."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-20 (solid and hydraulic lifters, clearance, plunger, ball check valve, supply and pressure chambers), p. 1-21 (Figure 1-30; trapped oil as a cushion, predetermined leakage, refilling, assembled dry, clearance limits, push rods of different lengths)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-34 (too much and too little valve clearance), p. 10-35 (hydraulic lifters: limited range, may become stuck), p. 10-14 (a seat ground too far changes the valve clearance), p. 10-41 (push rods of different lengths marked for their place)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الامتلاء الزائد (Pump-up) يحدث حين تنفصل قطع السلسلة لحظة.",
+   "reason": "ممارسة معروفة في محركات الرافعات الهيدروليكية، ولا يذكرها كتاب FAA. تُطابق مع وثيقة صانع المحرك."
+  },
+  {
+   "claim_ar": "الطقطقة بعد الوقوف الطويل رافعة فرغ زيتها، والطقطقة الباقية والزيت ساخن تحتاج إلى فحص.",
+   "reason": "من بطاقة الرافعة الهيدروليكية وممارسة عامة، ولا نص لها في الصفحات المقروءة."
+  },
+  {
+   "claim_ar": "المكبس وأسطوانته زوج لا يُخلط.",
+   "reason": "ممارسة عَمرة معروفة؛ تُطابق مع دليل عمرة هذا المحرك."
+  },
+  {
+   "claim_ar": "ترتيب خطوات فحص الخلوص الجاف.",
+   "reason": "كتاب FAA يذكر التركيب الجاف والحدين وأطوال القضبان. وضع المكبس عند أعلى الانضغاط من ص 10-41 (فك الذراع والقضيب)، ودفع الذراع حتى آخرها ممارسة عامة تُطابق مع دليل الصانع."
+  },
+  {
+   "claim_ar": "في محرك هذه الطائرة رافعات هيدروليكية بلا برغي معايرة على الذراع.",
+   "reason": "لم يُفتح كتالوج قطع المحرك."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

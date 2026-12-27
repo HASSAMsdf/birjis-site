@@ -1,0 +1,317 @@
+{
+ "id": "E220",
+ "track": "engineer",
+ "section": 1,
+ "module": "E24",
+ "order": 188,
+ "title_ar": "خزن المحرك بلا تآكل",
+ "title_en": "Storing an engine without corrosion",
+ "ata": [
+  "72",
+  "10"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يشرح لماذا يصدأ محرك واقف ولا يصدأ محرك يطير بانتظام.",
+  "أن يرتّب خطوات حفظ الأسطوانات بالزيت الحافظ ويذكر سبب كل خطوة.",
+  "أن يقرأ لون سدادة التجفيف ويقرر ما يفعله بعدها.",
+  "أن يشرح لماذا لا تُدار المروحة باليد أثناء التخزين."
+ ],
+ "objectives_en": [
+  "Explain why an engine that stands rusts, and one that flies regularly does not.",
+  "Put the steps of preserving the cylinders with preservative oil in order, and give the reason for each.",
+  "Read the color of a desiccant plug and decide what to do next.",
+  "Explain why the propeller is not turned by hand during storage."
+ ],
+ "summary_ar": "ما الذي يجري داخل محرك واقف: من أين تأتي الرطوبة، وكيف يحمي الزيت الحافظ جدار الأسطوانة، وماذا تقول ألوان سدادات التجفيف، ولماذا تترك المروحة ساكنة.",
+ "summary_en": "What goes on inside an engine that stands idle: where the moisture comes from, how preservative oil protects the cylinder wall, what the colors of desiccant plugs say, and why you leave the propeller still.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "محرك لم يعمل فتآكل",
+   "heading_en": "An engine that wore without running",
+   "text": "طائرتان من طراز 172S خرجتا من الورشة في الشهر نفسه. الأولى تدرّب الطلبة كل أسبوع، والثانية وقفت قرب البحر أشهراً بعد رحلات قليلة. عند الفحص كان جدار أسطوانات الأولى أملس، وفي جدار الثانية نقر من الصدأ. الثانية هي التي لم تعمل، وهي التي تلف محركها.\n\nالدرس E024 رتّب التخزين من خارج الطائرة. هنا ندخل إلى الأسطوانة نفسها، لأن القرار الصحيح يأتي من فهم ما يجري على جدارها.",
+   "text_en": "Two 172S airplanes left the shop in the same month. The first trains students every week; the second stood near the sea for months after a few flights. At the inspection the cylinder walls of the first were smooth, and the walls of the second were pitted with rust. The second is the one that did not run, and the one whose engine was spoiled.\n\nLesson E024 put storage in order from outside the airplane. Here we go into the cylinder itself, because the right decision comes from understanding what goes on at its wall."
+  },
+  {
+   "type": "text",
+   "heading": "من أين يأتي الماء؟",
+   "heading_en": "Where does the water come from?",
+   "text": "احتراق الوقود يصنع ماءً ومواد أكّالة، ويبقى بعضها في الأسطوانة بعد الإطفاء. ويضاف إليه بخار الماء في الهواء، وهو أكثر قرب البحر والأنهار وفي الأجواء الرطبة.\n\nالمحرك الذي يعمل ينظّف نفسه: حرارة الاحتراق تبخّر الماء، والزيت الدائر يجدّد طبقة تغطي المعدن. فإذا وقف، سال الزيت عن الجدار شيئاً فشيئاً، وبقي فولاذ مكشوف أمامه ماء وأكسجين.\n\nلهذا ينصح دليل الطائرة برحلة متصلة يسخن فيها الزيت جيداً، مرة كل {{fact:oil.fly_every}} على الأقل. والمحرك الذي يطير أقل من ذلك قد لا يبلغ عمره المعتاد. أما تشغيل قصير على الأرض فلا يحل محل الرحلة.",
+   "text_en": "Burning fuel makes water and corrosive products, and some of them stay in the cylinder after shutdown. Added to that is the water vapor of the air, which is more plentiful near the sea, near rivers and in humid climates.\n\nAn engine that runs cleans itself: the heat of combustion drives off the water, and the circulating oil keeps renewing a film over the metal. Once it stops, the oil creeps down off the wall little by little, and bare steel is left facing water and oxygen.\n\nThat is why the airplane's handbook recommends a continuous flight that heats the oil well, at least once every {{fact:oil.fly_every}}. An engine that flies less may not reach its normal life. A short run on the ground does not take the place of the flight."
+  },
+  {
+   "type": "text",
+   "heading": "الزيت الحافظ: غشاء لا يُمس",
+   "heading_en": "Preservative oil: a film not to be touched",
+   "text": "إذا طال الوقوف فالزيت العادي لا يكفي. يُستعمل الزيت الحافظ (Preservative oil): زيت محرك مخلوط بمادة مانعة للتآكل تترك على المعدن غشاءً يشبه الشمع. يدخل المحرك أولاً بدل زيته، ويعمل به المحرك حتى يسخن ويصل إلى كل القطع. ثم يُرش داخل كل أسطوانة على حدة، من فتحة شمعة الإشعال.\n\nوالرش الأخير له شرط واحد: لا يتحرك عمود المرفق بعده. لو تحرك، تتحرك المكابس فتكشط حلقاتها الغشاء عن الجدار، وينكسر الختم الذي صنعه بين المكبس والجدار، فيدخل الهواء الرطب ويجد معدناً مكشوفاً.",
+   "text_en": "If the airplane stands for long, normal oil is not enough. Preservative oil is used: engine oil mixed with a corrosion preventive that leaves a wax-like film on the metal. First it goes into the engine in place of its own oil, and the engine runs on it until it is hot and the mixture has reached every part. Then it is sprayed into each cylinder on its own, through the spark plug hole.\n\nThe last spraying has one condition: the crankshaft does not move afterwards. If it moves, the pistons move, and their rings scrape the film off the wall. The seal that the film made between piston and wall breaks, moist air gets in, and it finds bare metal."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "film_scraped",
+   "caption": "داخل أسطوانة واحدة من محرك واقف: الغشاء، والسدادة، ويد تُدير المروحة",
+   "caption_en": "Inside one cylinder of an idle engine: the film, the plug, and a hand that turns the propeller",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "محرك وقف بزيته العادي. الزيت ينسحب عن الجدار، والماء الباقي من الاحتراق يلمس الفولاذ، فيبدأ الصدأ.",
+     "text_en": "An engine left standing with its normal oil. The oil drains off the wall, the water left by combustion touches the steel, and rust begins."
+    },
+    {
+     "at": 0.19,
+     "show": 0.302,
+     "text": "محرك آخر يُحفظ: المكبس في أسفل شوطه، والرذاذ يغطي الجدار كله بغشاء حافظ.",
+     "text_en": "Another engine is being preserved: the piston is at the bottom of its stroke, and the spray covers the whole wall with a preservative film."
+    },
+    {
+     "at": 0.33,
+     "show": 0.535,
+     "text": "رش ثانٍ والعمود ثابت، ثم لافتة تحمي الغشاء، ثم سدادة التجفيف. حبيباتها الزرقاء تأخذ الرطوبة.",
+     "text_en": "A second spraying with the crankshaft still, then a sign that protects the film, then the desiccant plug. Its blue grains take up the moisture."
+    },
+    {
+     "at": 0.55,
+     "show": 0.695,
+     "text": "شخص أدار المروحة دورة واحدة. الحلقات كشطت الغشاء، والهواء الرطب دخل من حول المكبس.",
+     "text_en": "Somebody turned the propeller once. The rings scraped the film away, and moist air came in past the piston."
+    },
+    {
+     "at": 0.73,
+     "show": 1,
+     "text": "الحبيبات تأخذ الرطوبة حتى يصير لونها وردياً، والصدأ يبدأ على الجدار المكشوف. اللون أنذر، والفحص يكشف.",
+     "text_en": "The grains take up moisture until they turn pink, and rust begins on the bare wall. The color gave the warning; an inspection finds the damage."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "حفظ الأسطوانات: الترتيب وأسبابه",
+   "title_en": "Preserving the cylinders: the order and its reasons",
+   "items": [
+    "صرّف الزيت، وضع الخليط الحافظ، ثم شغّل المحرك كما يحدد الصانع. السبب: الخليط يصل ساخناً إلى المحامل والتروس.",
+    "انزع أسلاك الشمعات كلها والشمعات العلوية. السبب: لا شرارة أثناء تحريك المروحة، وفتحة للرش.",
+    "أنزل مكبس كل أسطوانة إلى أسفل شوطه، ورشّها. السبب: ينكشف الجدار كله للرذاذ.",
+    "أوقف العمود في وضع ليس فيه أي مكبس في أعلى شوطه، ورشّ الأسطوانات كلها ثانية. السبب: بعد هذا الرش لا يتحرك العمود، فيبقى الغشاء سليماً.",
+    "علّق فوراً لافتة على المروحة: «لا تُدِر المروحة، المحرك محفوظ»، مع تاريخ الحفظ. السبب: أي دورة بعد الآن تكشط الغشاء.",
+    "ركّب سدادات التجفيف مكان الشمعات. السبب: حبيباتها تجفف الهواء المحبوس فوق المكابس.",
+    "رشّ الخليط في فتحة عادم كل أسطوانة وعلى صمام العادم، ثم أغلق فتحات العادم والسحب بأغطية محكمة. السبب: بقايا العادم أكّالة، والغطاء يمنع دخول هواء رطب جديد."
+   ],
+   "items_en": [
+    "Drain the oil, put in the preservative mixture, then run the engine as the maker sets out. Reason: the hot mixture reaches bearings and gears.",
+    "Take off all the spark plug leads and the top spark plugs. Reason: no spark while the propeller is moved, and a hole to spray through.",
+    "Bring the piston of each cylinder to the bottom of its stroke and spray it. Reason: the whole wall is open to the spray.",
+    "Stop the crankshaft where no piston is at the top of its stroke, and spray all the cylinders again. Reason: after this spraying the crankshaft does not move, so the film stays whole.",
+    "At once hang a sign on the propeller: \"Do not turn the propeller, engine preserved\", with the date of preservation. Reason: any turn from now on scrapes the film.",
+    "Fit desiccant plugs in place of the spark plugs. Reason: their grains dry the air shut in above the pistons.",
+    "Spray the mixture into the exhaust port of each cylinder and onto the exhaust valve, then close the exhaust and intake openings with tight covers. Reason: exhaust residue is corrosive, and the cover keeps fresh moist air out."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تقول ألوان السدادة؟",
+   "heading_en": "What do the colors of the plug say?",
+   "text": "سدادة التجفيف (Desiccant plug) غلاف شفاف فيه حبيبات هلام السيليكا (Silica gel). الحبيبات تمتص الرطوبة من هواء الأسطوانة ولا تذوب إذا تشبعت، وفيها صبغة يتغير لونها.\n\nالأزرق الساطع يعني هواءً جافاً. ومع زيادة الرطوبة النسبية يبهت الأزرق، ويصير بنفسجياً فاتحاً عند {{fact:desiccant.lavender_rh}}، ثم وردياً، ثم أبيض. وتحت تلك الرطوبة لا يحدث التآكل عادة. فاللون الأزرق خبر جيد، والوردي إنذار: الهواء حول الجدار صار رطباً.\n\nبعض السدادات تُجفَّف حبيباتها بالتسخين فيعود لونها. لكن تبديل السدادة وحده لا يكفي: ابحث من أين دخلت الرطوبة، وافحص جدار تلك الأسطوانة. وإذا أشارت أكثر من نصف السدادات إلى رطوبة زائدة، يُعاد رش الأسطوانات من الداخل.",
+   "text_en": "A desiccant plug is a clear case that holds grains of silica gel. The grains take up moisture from the air of the cylinder and do not dissolve when they are saturated, and they hold a dye that changes color.\n\nBright blue means dry air. As the relative humidity rises the blue pales, turns lavender at {{fact:desiccant.lavender_rh}}, then pink, then white. Below that humidity corrosion does not normally take place. So blue is good news and pink is an alarm: the air at the wall has become moist.\n\nThe grains of some plugs can be dried by heating, and their color comes back. But changing the plug is not enough on its own: find out where the moisture came in, and inspect the wall of that cylinder. If more than half of the plugs show too much moisture, the inside of the cylinders is sprayed again."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأسطوانات وشمعات الإشعال والمروحة",
+   "label_en": "Show on the aircraft: cylinders, spark plugs and propeller",
+   "parts": [
+    "cylinder_assembly",
+    "spark_plug",
+    "propeller",
+    "crankshaft"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "«أدر المروحة كل أسبوع» نصيحة قديمة",
+   "title_en": "\"Turn the propeller every week\" is old advice",
+   "text": "طبعة قديمة من دليل 172S كانت تطلب تدوير المروحة باليد كل أسبوع أثناء الوقوف. الطبعة الأحدث، المكتوبة للطائرة ذات الشاشات، تقول إن صانع المحرك لا ينصح بذلك في فترات التخزين. تدوير بارد باليد يمسح الزيت الباقي عن الجدار، ولا يسخّن شيئاً ولا يطرد ماءً. اتبع الدليل الخاص بطائرتك وآخر نشرة من صانع محركها.\n\nوهناك سبب ثانٍ: المروحة قد تُشغّل المحرك إن كان المغناطيس غير مؤرّض (الدرس E083). لا تلمسها بلا حاجة.",
+   "text_en": "An older edition of the 172S handbook asked for the propeller to be turned by hand every week while the airplane stood. The newer edition, written for the airplane with displays, says that the engine maker does not recommend it during storage. Turning it cold by hand wipes the remaining oil off the wall; it heats nothing and drives off no water. Follow the manual that belongs to your airplane and the latest bulletin of its engine maker.\n\nThere is a second reason: the propeller may start the engine if a magneto is not grounded (lesson E083). Do not touch it without need."
+  },
+  {
+   "type": "text",
+   "heading": "العودة إلى الخدمة",
+   "heading_en": "Back to service",
+   "text": "عند انتهاء التخزين تُنزع السدادات والأغطية، ويُصرّف الخليط الحافظ، ويُركّب مرشح جديد وزيت جديد. وقبل تركيب الشمعات تُدار المروحة باليد عدة دورات لتخرج بقايا الزيت من الأسطوانات. هنا التدوير له حاجة، وله شروط أمان: أسلاك الشمعات منزوعة، ومفتاح الإشعال مطفأ والمغناطيسان مؤرّضان، والخانق مغلق، والخليط على القطع، والعجلات محجوزة، ولا أحد في قوس المروحة.\n\nلا تتخطَّ هذه الخطوة: السائل المتجمع فوق المكبس لا ينضغط، وقد يكسر المحرك عند التشغيل. وبعد ساعات قليلة من العمل يُبدَّل الزيت والمرشح ثانية، في الموعد الذي يحدده الصانع.",
+   "text_en": "When storage ends, the plugs and covers come off, the preservative mixture is drained, and a new filter and new oil go in. Before the spark plugs are fitted, the propeller is turned by hand several revolutions so that the remaining oil leaves the cylinders. Here the turning has a purpose, and it has safety conditions: spark plug leads off, ignition switch off and both magnetos grounded, throttle closed, mixture at idle cut-off, wheels chocked, and nobody in the arc of the propeller.\n\nDo not skip this step: liquid collected above a piston does not compress, and it may break the engine at start. After a few hours of running the oil and the filter are changed once more, at the time the maker sets."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مفتاح الإشعال والخانق والخليط قبل لمس المروحة",
+   "label_en": "Show in the cockpit: ignition switch, throttle and mixture before touching the propeller",
+   "panel": "nxi",
+   "hotspots": [
+    "ignition_switch",
+    "throttle",
+    "mixture"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء تشغيل قصير على الأرض «حتى لا يصدأ»، وهو يصنع ماءً ولا يطرده. ثم صب المادة الحافظة فوق زيت المحرك بدل تحضير الخليط وحده. ثم تحريك المروحة بعد الرش الأخير. ثم وضع السدادات ونسيانها أشهراً بلا نظر إلى ألوانها.\n\nالخلاصة: عدو المحرك الواقف ماء على فولاذ مكشوف. الطيران المنتظم يطرد الماء، والغشاء الحافظ يغطي الفولاذ، والسدادة تجفف الهواء وتخبرك بحاله. والمروحة ساكنة حتى يحين العمل.",
+   "text_en": "The commonest mistake is a short run on the ground \"so that it does not rust\": it makes water and does not drive it off. Then pouring the preservative on top of the engine's oil instead of preparing the mixture by itself. Then moving the propeller after the last spraying. Then fitting the plugs and forgetting them for months without a look at their color.\n\nIn short: the enemy of an idle engine is water on bare steel. Regular flying drives the water off, the preservative film covers the steel, and the plug dries the air and tells you its state. The propeller stays still until there is work to do."
+  }
+ ],
+ "key_terms": [
+  "engine_preservation",
+  "preservative_oil",
+  "desiccant_plug",
+  "silica_gel",
+  "relative_humidity",
+  "corrosion",
+  "oil_film",
+  "flyable_storage",
+  "crankshaft"
+ ],
+ "facts_used": [
+  "oil.fly_every",
+  "desiccant.lavender_rh"
+ ],
+ "parts": [
+  "cylinder_assembly",
+  "spark_plug",
+  "propeller",
+  "crankshaft"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "throttle",
+  "mixture"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا لا يكفي تشغيل المحرك على الأرض دقائق كل أسبوع؟",
+   "q_en": "Why is it not enough to run the engine on the ground for a few minutes every week?",
+   "choices_ar": [
+    "لأن الزيت لا يسخن بما يكفي، فيبقى الماء الذي صنعه الاحتراق",
+    "لأن المروحة تتآكل على الأرض",
+    "لأن الوقود يصير أثقل",
+    "لأن المرشح لا يعمل على الأرض"
+   ],
+   "choices_en": [
+    "Because the oil does not get hot enough, so the water made by combustion stays",
+    "Because the propeller wears on the ground",
+    "Because the fuel gets heavier",
+    "Because the filter does not work on the ground"
+   ],
+   "answer": 0,
+   "explain_ar": "كل احتراق يصنع ماءً. لا يخرج إلا إذا سخن المحرك وزيته في رحلة متصلة.",
+   "explain_en": "Every combustion makes water. It leaves only when the engine and its oil get hot in a continuous flight."
+  },
+  {
+   "q_ar": "رُشّت الأسطوانات للمرة الأخيرة. ما الذي يفسد العمل؟",
+   "q_en": "The cylinders have had their last spraying. What spoils the work?",
+   "choices_ar": [
+    "تعليق لافتة على المروحة",
+    "تركيب سدادات التجفيف",
+    "تحريك المروحة ربع دورة",
+    "إغلاق فتحة العادم"
+   ],
+   "choices_en": [
+    "Hanging a sign on the propeller",
+    "Fitting the desiccant plugs",
+    "Moving the propeller a quarter turn",
+    "Closing the exhaust opening"
+   ],
+   "answer": 2,
+   "explain_ar": "أي حركة للعمود تحرّك المكابس، فتكشط الحلقات الغشاء وتكشف الجدار.",
+   "explain_en": "Any movement of the crankshaft moves the pistons; the rings scrape the film off and bare the wall."
+  },
+  {
+   "q_ar": "وجدت سدادة أسطوانة واحدة وردية وبقية السدادات زرقاء. ماذا تفعل؟",
+   "q_en": "You find the plug of one cylinder pink and the others blue. What do you do?",
+   "choices_ar": [
+    "لا شيء، فالوردي يعني جفافاً",
+    "تبدّل السدادة وتنسى الأمر",
+    "تدير المروحة لتوزع الرطوبة",
+    "تبحث عن مدخل الهواء الرطب، وتفحص جدار تلك الأسطوانة، ثم تضع سدادة جافة"
+   ],
+   "choices_en": [
+    "Nothing, since pink means dry",
+    "Change the plug and forget it",
+    "Turn the propeller to spread the moisture",
+    "Look for where the moist air got in, inspect the wall of that cylinder, then fit a dry plug"
+   ],
+   "answer": 3,
+   "explain_ar": "اللون يخبرك أن هواء تلك الأسطوانة رطب منذ مدة. السدادة الجديدة تجفف الهواء، لكنها لا تكشف صدأ بدأ.",
+   "explain_en": "The color tells you that the air of that cylinder has been moist for a while. A new plug dries the air, but it does not show rust that has begun."
+  },
+  {
+   "q_ar": "لماذا يُنزل المكبس إلى أسفل شوطه قبل رش الأسطوانة أول مرة؟",
+   "q_en": "Why is the piston brought to the bottom of its stroke before a cylinder is first sprayed?",
+   "choices_ar": [
+    "ليخرج الوقود الباقي",
+    "لينكشف جدار الأسطوانة كله للرذاذ",
+    "ليبرد الرأس أسرع",
+    "لينفتح الصمامان معاً"
+   ],
+   "choices_en": [
+    "So that the remaining fuel leaves",
+    "So that the whole cylinder wall is open to the spray",
+    "So that the head cools faster",
+    "So that both valves open"
+   ],
+   "answer": 1,
+   "explain_ar": "المكبس في الأعلى يغطي معظم الجدار، فيبقى تحته معدن بلا غشاء.",
+   "explain_en": "A piston at the top covers most of the wall, and leaves metal behind it without film."
+  },
+  {
+   "q_ar": "متى تُدار المروحة باليد في هذا العمل؟",
+   "q_en": "When is the propeller turned by hand in this work?",
+   "choices_ar": [
+    "كل يوم أثناء التخزين",
+    "بعد الرش الأخير مباشرة",
+    "عند الإعادة إلى الخدمة، والشمعات منزوعة وشروط الأمان مكتملة، ليخرج الزيت المتجمع",
+    "لا تُدار أبداً"
+   ],
+   "choices_en": [
+    "Every day during storage",
+    "Right after the last spraying",
+    "On return to service, with the spark plugs out and the safety conditions met, so that collected oil comes out",
+    "It is never turned"
+   ],
+   "answer": 2,
+   "explain_ar": "أثناء التخزين تبقى ساكنة. وعند الإعادة يجب أن يخرج السائل المتجمع قبل التشغيل، لأنه لا ينضغط.",
+   "explain_en": "During storage it stays still. On return to service the collected liquid must come out before starting, because it does not compress."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 8, pp. 8-18 to 8-21 (preservation and storage of engines, corrosion-preventive materials, dehydrating agents, engine preservation and return to service; Figures 8-18 and 8-19), p. 8-4 (depreservation, cylinder wall check, hydraulic lock)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, Flyable Storage, p. 8-13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, Flyable Storage, pp. 8-12 to 8-13 (older advice to rotate the propeller by hand; safety conditions before touching it)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الرطوبة النسبية التي يصير عندها لون سدادة التجفيف بنفسجياً فاتحاً، وتحتها لا يحدث التآكل عادة",
+   "reason": "رقم من كتاب محركات الطائرات، الصفحة 8-19، ينتظر مراجعة بشرية"
+  },
+  {
+   "claim_ar": "طبعة قديمة من دليل المعلومات تطلب تدوير المروحة كل أسبوع، والأحدث تنقل عن صانع المحرك أنه لا ينصح بذلك",
+   "reason": "تعارض بين طبعتين (IM ص 8-12 وNAV3-IM ص 8-13)، وأُخذ بالأحدث؛ يُطابَق مع نشرة صانع المحرك"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

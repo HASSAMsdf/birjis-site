@@ -1,0 +1,327 @@
+{
+ "id": "E226",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 193,
+ "title_ar": "تنظيم الجهد: إبقاء القضيب ثابتاً",
+ "title_en": "Voltage regulation: keeping the bus steady",
+ "ata": [
+  "24",
+  "24-30"
+ ],
+ "level": "advanced",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يرتّب خطوات التنظيم: قياس، ثم مقارنة بمرجع، ثم تعديل تيار المجال.",
+  "أن يشرح لماذا يكفي تيار صغير ليتحكم بخرج المولد كله.",
+  "أن يصف ما يفعله الجهد العالي والجهد المنخفض بالبطارية والأجهزة.",
+  "أن يميّز حدّ المولد من عطل المنظم حين ينخفض الجهد."
+ ],
+ "objectives_en": [
+  "Put the steps of regulation in order: measure, compare with a reference, then adjust the field current.",
+  "Explain why a small current is enough to control the whole output of the alternator.",
+  "Describe what high voltage and low voltage do to the battery and the equipment.",
+  "Tell the limit of the alternator from a fault in the regulator when the voltage falls."
+ ],
+ "summary_ar": "تشغّل ضوءاً أو تخفض الدورات فلا يتغير الجهد أمامك تقريباً. هناك من يقيس ويقارن ويصحح دون توقف. كيف يعمل هذا المنظم، ومتى يعجز، وماذا يفعل حين يفقد السيطرة.",
+ "summary_en": "You turn on a light or pull back the power, and the voltage in front of you hardly moves. Something is measuring, comparing and correcting without a pause. How this regulator works, when it can do no more, and what happens when it loses control.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم؟",
+   "heading_en": "Why does it matter?",
+   "text": "في سيارة ألعاب تعمل ببطارية، يبهت الضوء حين يدور المحرك. وفي طائرتك تشغّل ضوء الهبوط وتخفض الدورات وتنزل القلابات، والشاشة تكتب نحو {{fact:elec.system}} طوال الوقت. هذا الثبات لا يأتي وحده.\n\nالمولد المتناوب بطبعه متقلب. إن دار أسرع أعطى جهداً أعلى، وإن زاد الحمل نزل جهده. وأنت تغيّر الدورات والأحمال في كل رحلة. فلا بد من جزء يراقب جهد القضيب، ويعيده إلى قيمته كلما ابتعد عنها. والقضيب هو الناقل الكهربائي (Bus bar) الذي تتفرع منه الدوائر، كما رأيت في الدرس E131. هذا هو تنظيم الجهد (Voltage regulation).",
+   "text_en": "In a battery toy car the light dims when the motor turns. In your airplane you turn on the landing light, pull back the power and lower the flaps, and the display reads about {{fact:elec.system}} all the time. That steadiness does not come by itself.\n\nAn alternator is restless by nature. Turn it faster and its voltage goes up; load it more and its voltage goes down. And you change the engine speed and the loads on every flight. So something has to watch the voltage of the bus and bring it back whenever it moves away. The bus bar is the common conductor that the circuits branch from, as you saw in lesson E131. That is voltage regulation."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث خطوات لا تتوقف",
+   "heading_en": "Three steps that never stop",
+   "text": "المنظم يقيس أولاً: يأخذ عينة من جهد القضيب عبر سلك القياس (Sense wire). ثم يقارنها بجهد مرجعي (Reference voltage) ثابت في داخله. ثم يصحح: إن كانت العينة أقل من المرجع زاد تيار المجال (Field current)، وإن كانت أعلى أنقصه.\n\nوبعد التصحيح يقيس من جديد. هذه دائرة مغلقة، والنتيجة ترجع إلى البداية. لهذا لا يحتاج المنظم أن يعرف ما الذي شغّلته، ولا كم الدورات. يكفيه أن يرى أن الجهد ابتعد.",
+   "text_en": "The regulator measures first: it takes a sample of the bus voltage through the sense wire. Then it compares the sample with a fixed reference voltage inside itself. Then it corrects: if the sample is below the reference it raises the field current, and if it is above, it lowers it.\n\nAfter the correction it measures again. This is a closed loop, and the result goes back to the start. That is why the regulator does not need to know what you turned on or how fast the engine is running. It is enough to see that the voltage has moved away."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bus_voltage_trace",
+   "caption": "ميزان داخل المنظم يقارن القضيب بالمرجع، وميله هو الذي يحرك تيار المجال. الرسم الأول جهد القضيب، والثاني تيار المجال.",
+   "caption_en": "A balance inside the regulator compares the bus with the reference, and its tilt moves the field current. The upper trace is the bus voltage, the lower one the field current.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "شغّلت ضوءاً، فنزل الجهد ومال الميزان نحو المرجع. هذا الميل هو أمر الزيادة لتيار المجال.",
+     "text_en": "You turned on a light, so the voltage dipped and the balance tipped toward the reference. That tilt is the order to raise the field current."
+    },
+    {
+     "at": 0.19,
+     "show": 0.27,
+     "text": "زاد تيار المجال فعاد الجهد إلى {{fact:elec.system}} واستوى الميزان. المجال بقي أعلى من قبل لأن الحمل ما زال موجوداً.",
+     "text_en": "The field current grew, so the voltage came back to {{fact:elec.system}} and the balance is level. The field stays higher than before because the load is still there."
+    },
+    {
+     "at": 0.31,
+     "show": 0.6,
+     "text": "الدورات منخفضة جداً: وصل المجال إلى سقفه ولم يكف، فنزل الجهد تحت {{fact:elec.low_volts}}. هذا حد المولد.",
+     "text_en": "The RPM is very low: the field is at its ceiling and is not enough, so the voltage fell below {{fact:elec.low_volts}}. This is the limit of the alternator."
+    },
+    {
+     "at": 0.65,
+     "show": 0.71,
+     "text": "زدت الدورات، فعاد الجهد إلى مكانه، ونزل المجال لأنه لم يعد يحتاج إلى كل قوته.",
+     "text_en": "You raised the RPM, so the voltage went back to its place, and the field came down because it no longer needs its full strength."
+    },
+    {
+     "at": 0.74,
+     "show": 0.845,
+     "text": "عطل: انكسر الميزان وبقي المجال مفتوحاً. الجهد يصعد بلا رادع حتى يصل إلى حد الفصل.",
+     "text_en": "A fault: the balance is broken and the field stays open. The voltage climbs with nothing to hold it until it reaches the trip limit."
+    },
+    {
+     "at": 0.87,
+     "show": 0.97,
+     "text": "قطعت الحماية تيار المجال كله. توقف التوليد، والبطارية وحدها تحمل القضيب، والتنبيه ظاهر.",
+     "text_en": "The protection has cut the field current completely. Generation has stopped, the battery carries the bus alone, and the message is on."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا تيار المجال بالذات؟",
+   "heading_en": "Why the field current?",
+   "text": "خرج المولد يتبع ثلاثة أشياء عرفتها في الدرس E134: سرعة الدوران، وعدد اللفات، وقوة المجال. السرعة بيد الطيار، واللفات ثابتة منذ الصنع. تبقى قوة المجال.\n\nوهي أسهلها أيضاً. ملف المجال (Field winding) يأخذ تياراً صغيراً، والخرج الذي يتحكم به قد يصل إلى {{fact:elec.alternator}}. المنظم يمسك التيار الصغير فقط، كما تدير يد واحدة صنبوراً يفتح مجرى كبيراً.",
+   "text_en": "The output of the alternator depends on three things that you know from lesson E134: the speed of rotation, the number of turns, and the strength of the field. The speed belongs to the pilot, and the turns were fixed when it was made. The strength of the field is what is left.\n\nIt is also the easiest. The field winding takes a small current, and the output that it controls can reach {{fact:elec.alternator}}. The regulator handles only the small current, as one hand on a valve opens a large stream."
+  },
+  {
+   "type": "text",
+   "heading": "من نقاط تهتز إلى دائرة صلبة",
+   "heading_en": "From vibrating points to solid state",
+   "text": "المنظم القديم ميكانيكي. ملف صغير يحس بالجهد، فإذا علا جذب نقاط تلامس وفتحها، فيمر تيار المجال عبر مقاومة ويضعف. ينزل الجهد فتنغلق النقاط ويقوى. النقاط تفتح وتغلق مرات كثيرة، ومتوسط الحالتين هو المجال المطلوب. اسمه المنظم الاهتزازي (Vibrating-type regulator)، ونقاطه تحتاج عناية.\n\nوحدة تحكم المولد (Alternator control unit) بلا أجزاء متحركة. ثنائي زينر (Zener diode) من الدرس E136 هو المرجع: يبدأ بالتوصيل عند جهد محدد، فيشغّل ترانزستوراً يغيّر تيار المجال. وفي 172S تقع هذه الوحدة داخل وحدة توزيع الطاقة على الجدار الناري.",
+   "text_en": "The old regulator is mechanical. A small coil feels the voltage; when it rises, the coil pulls contact points open, so the field current has to pass through a resistor and weakens. The voltage falls, the points close, and the field grows strong again. The points open and close many times, and the average of the two states is the field that is needed. It is called a vibrating-type regulator, and its points need care.\n\nThe alternator control unit has no moving parts. The zener diode of lesson E136 is the reference: it begins to conduct at one set voltage and so works a transistor that changes the field current. In a 172S this unit sits inside the power distribution module on the firewall."
+  },
+  {
+   "type": "text",
+   "heading": "حين يعجز المنظم",
+   "heading_en": "When the regulator can do no more",
+   "text": "للمجال سقف. في تدريج بطيء وكل الأضواء مشغلة يعطي المنظم أقصى تيار مجال، والمولد لا يكفي لأنه يدور ببطء. ينزل الجهد، وتكمل البطارية النقص. فإذا نزل تحت {{fact:elec.low_volts}} ظهر تنبيه LOW VOLTS. هذا حد المولد لا عطل المنظم: زد الدورات أو خفف الحمل فيعود الجهد.",
+   "text_en": "The field has a ceiling. In a slow taxi with every light on, the regulator gives all the field current it can, and the alternator is still not enough because it turns slowly. The voltage falls, and the battery makes up the difference. If it drops below {{fact:elec.low_volts}} the LOW VOLTS message appears. That is the limit of the alternator and not a fault in the regulator: raise the RPM or take off some load, and the voltage comes back."
+  },
+  {
+   "type": "text",
+   "heading": "جهد عالٍ وجهد منخفض",
+   "heading_en": "High voltage and low voltage",
+   "text": "الجهد المنخفض لا يكسر شيئاً فوراً. لكن البطارية لا تُشحن، بل تفرغ في صمت.\n\nالجهد العالي أسوأ. يدفع في البطارية تياراً لا يصغر، فيسخن الكهرل ويتبخر ماؤه كما في الدرس E224، ويؤذي الإلكترونيات. لذلك في وحدة التحكم دائرة ثانية مستقلة الهدف: الحماية من الجهد الزائد (Overvoltage protection). في 172S بلوحة إلكترونية تفصل المولد إذا زاد الجهد على نحو {{fact:elec.overvolt_trip}}، بأن تفتح قاطع ALT FIELD، فينقطع تيار المجال ويتوقف الخرج. وتبقى البطارية وحدها.",
+   "text_en": "Low voltage breaks nothing at once. But the battery is not being charged; it is running down in silence.\n\nHigh voltage is worse. It pushes a current into the battery that does not shrink, so the electrolyte heats up and loses its water as in lesson E224, and it harms the electronics. That is why the control unit has a second circuit with its own purpose: overvoltage protection. In a 172S with an electronic panel it disconnects the alternator if the voltage goes above about {{fact:elec.overvolt_trip}}, by opening the ALT FIELD breaker, so the field current stops and the output with it. The battery is left alone."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تفصل البطارية والمولد يعمل",
+   "title_en": "Do not disconnect the battery while the alternator works",
+   "text": "البطارية تمتص قفزات الجهد السريعة التي لا يلحقها المنظم. إن فصلتها والمولد يعمل فقد تتلف قفزة واحدة ثنائيات المقوّم. ولا توصلها بأقطاب مقلوبة أبداً. وأي قياس على دائرة المجال والمحرك يعمل يكون بإجراء دليل الصيانة، بعيداً عن المروحة.",
+   "text_en": "The battery soaks up the quick jumps of voltage that the regulator cannot follow. If you disconnect it while the alternator works, a single jump may destroy the rectifier diodes. And never connect it with its poles reversed. Any measurement on the field circuit with the engine running follows the procedure of the maintenance manual, clear of the propeller."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: وحدة التحكم والمولد والبطارية ووحدة توزيع الطاقة",
+   "label_en": "Show on the airplane: the control unit, the alternator, the battery and the power distribution module",
+   "parts": [
+    "alternator_control_unit",
+    "alternator_belt",
+    "battery",
+    "power_distribution_jbox"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: المفتاح الرئيسي ونصفه ALT، وشريط بيانات المحرك حيث الجهد والتيار",
+   "label_en": "Show in the cockpit: the master switch with its ALT half, and the engine strip with the volts and amps",
+   "panel": "nxi",
+   "hotspots": [
+    "master_switch",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "وصلة سلك القياس متآكلة، فصارت لها مقاومة. المنظم سليم. ماذا يحدث لجهد القضيب؟",
+   "q_en": "A joint in the sense wire is corroded and has gained resistance. The regulator is healthy. What happens to the bus voltage?",
+   "a_ar": "يرتفع. يضيع جزء من الجهد في الوصلة، فيرى المنظم عينة أقل من الحقيقة، ويزيد تيار المجال ليصل بها إلى المرجع. المنظم يضبط ما يراه هو، لا ما على القضيب. لذلك تُفحص أسلاك القياس والأرضي قبل اتهام الوحدة.",
+   "a_en": "It rises. Part of the voltage is lost in the joint, so the regulator sees a sample that is lower than the truth, and it raises the field current to bring that sample up to the reference. A regulator holds what it sees, not what is on the bus. That is why the sense wire and the ground are checked before the unit is blamed."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المنظم يحرق الفائض.» لا فائض يُحرق. هو يمنع توليده من البداية بإضعاف المجال.\n\n«الجهد نزل في التدريج، إذن الوحدة تالفة.» زد الدورات أولاً. إن عاد الجهد وثبت فقد كان المولد عند حده، لا أكثر. وإن لم يعد فهناك عطل يُبحث عنه.\n\n«انفتح قاطع ALT FIELD، أعيده حتى يثبت.» الدليل يسمح بمحاولة واحدة. إن انفتح ثانية فهناك عطل، ويبحث عنه فني بعد الهبوط.",
+   "text_en": "\"The regulator burns off the surplus.\" There is no surplus to burn. It stops it from being made in the first place, by weakening the field.\n\n\"The voltage fell during taxi, so the unit is bad.\" First raise the RPM. If the voltage comes back and stays, the alternator was at its limit and that is all. If it does not, there is a fault to look for.\n\n\"The ALT FIELD breaker opened, so I reset it until it holds.\" The handbook allows one try. If it opens again there is a fault, and a technician looks for it after landing."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المنظم يقيس جهد القضيب ويقارنه بمرجع ويعدّل تيار المجال، ثم يعيد من البداية. تيار صغير يتحكم بخرج كبير. إذا وصل المجال إلى سقفه والمولد بطيء نزل الجهد، وهذا حد لا عطل. وإذا أفلت الجهد إلى أعلى قطعت الحماية المجال وبقيت البطارية وحدها.",
+   "text_en": "The regulator measures the bus voltage, compares it with a reference and adjusts the field current, then starts again. A small current controls a large output. If the field is at its ceiling and the alternator is slow, the voltage falls, and that is a limit and not a fault. If the voltage runs away upward, the protection cuts the field and the battery is left alone."
+  }
+ ],
+ "key_terms": [
+  "voltage_regulation",
+  "reference_voltage",
+  "field_current",
+  "field_winding",
+  "sense_wire",
+  "vibrating_regulator",
+  "alternator_control_unit",
+  "alternator",
+  "zener_diode",
+  "overvoltage_protection",
+  "bus_bar"
+ ],
+ "facts_used": [
+  "elec.system",
+  "elec.alternator",
+  "elec.low_volts",
+  "elec.overvolt_trip"
+ ],
+ "parts": [
+  "alternator_control_unit",
+  "alternator_belt",
+  "battery",
+  "power_distribution_jbox"
+ ],
+ "cockpit": [
+  "master_switch",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "شغّلت ضوء الهبوط فنزل جهد القضيب لحظة. ما أول شيء يغيّره المنظم؟",
+   "q_en": "You turn on the landing light and the bus voltage dips for a moment. What does the regulator change first?",
+   "choices_ar": [
+    "دورات المحرك",
+    "جهد البطارية",
+    "تيار المجال في المولد",
+    "مقاومة ضوء الهبوط"
+   ],
+   "choices_en": [
+    "The engine speed",
+    "The battery voltage",
+    "The field current of the alternator",
+    "The resistance of the landing light"
+   ],
+   "answer": 2,
+   "explain_ar": "المنظم لا يلمس الحمل ولا المحرك. يزيد تيار المجال فيعلو خرج المولد ويعود الجهد.",
+   "explain_en": "The regulator touches neither the load nor the engine. It raises the field current, so the output of the alternator goes up and the voltage returns."
+  },
+  {
+   "q_ar": "زادت الدورات والأحمال كما هي. كيف يبقى الجهد ثابتاً؟",
+   "q_en": "The RPM goes up and the loads stay the same. How does the voltage stay steady?",
+   "choices_ar": [
+    "ينقص المنظم تيار المجال",
+    "يزيد المنظم تيار المجال",
+    "تفصل البطارية نفسها",
+    "ينفتح قاطع ALT FIELD كل مرة"
+   ],
+   "choices_en": [
+    "The regulator lowers the field current",
+    "The regulator raises the field current",
+    "The battery disconnects itself",
+    "The ALT FIELD breaker opens every time"
+   ],
+   "answer": 0,
+   "explain_ar": "الدوران الأسرع يرفع الجهد، فيضعف المنظم المجال حتى تعود العينة إلى المرجع.",
+   "explain_en": "Faster rotation raises the voltage, so the regulator weakens the field until the sample is back at the reference."
+  },
+  {
+   "q_ar": "في تدريج بطيء والأضواء كلها مشغلة ظهر LOW VOLTS، ثم اختفى حين زدت الدورات. ما الأقرب؟",
+   "q_en": "In a slow taxi with all the lights on, LOW VOLTS appears and then goes out when you raise the RPM. What is most likely?",
+   "choices_ar": [
+    "المنظم تالف ويجب تبديله قبل الطيران",
+    "البطارية مقلوبة الأقطاب",
+    "الحماية من الجهد الزائد عملت",
+    "كان المجال عند سقفه والمولد بطيئاً، وهذا حد لا عطل"
+   ],
+   "choices_en": [
+    "The regulator is bad and must be replaced before flight",
+    "The battery is connected with its poles reversed",
+    "The overvoltage protection worked",
+    "The field was at its ceiling and the alternator was slow, which is a limit and not a fault"
+   ],
+   "answer": 3,
+   "explain_ar": "دليل المعلومات نفسه يذكر هذه الحالة. الدورات أعادت الجهد، فالمنظم والمولد يعملان.",
+   "explain_en": "The information manual describes this very case. More RPM brought the voltage back, so the regulator and the alternator are working."
+  },
+  {
+   "q_ar": "لماذا تقطع الحماية من الجهد الزائد تيار المجال بدل أن تقطع كابل الخرج الكبير؟",
+   "q_en": "Why does the overvoltage protection cut the field current instead of the heavy output cable?",
+   "choices_ar": [
+    "لأن كابل الخرج لا يمر فيه تيار",
+    "لأن قطع تيار صغير يوقف التوليد كله",
+    "لأن المجال هو الذي يشحن البطارية",
+    "لأن القطع هناك يرفع الدورات"
+   ],
+   "choices_en": [
+    "Because no current flows in the output cable",
+    "Because cutting a small current stops all the generation",
+    "Because the field is what charges the battery",
+    "Because a cut there raises the RPM"
+   ],
+   "answer": 1,
+   "explain_ar": "بلا مجال لا يتولد شيء، والتيار الصغير يُقطع بقاطع صغير وبلا قوس كبير.",
+   "explain_en": "Without a field nothing is generated, and a small current is cut by a small breaker without a large arc."
+  },
+  {
+   "q_ar": "جهد القضيب أعلى من المعتاد قليلاً في كل الدورات، ووحدة التحكم سليمة. أين تبحث أولاً؟",
+   "q_en": "The bus voltage is a little higher than usual at every RPM, and the control unit is healthy. Where do you look first?",
+   "choices_ar": [
+    "في سير المولد",
+    "في مصباح ضوء الهبوط",
+    "في وصلات سلك القياس وأرضي الوحدة",
+    "في مروحة الطائرة"
+   ],
+   "choices_en": [
+    "The alternator belt",
+    "The landing light bulb",
+    "The joints of the sense wire and the ground of the unit",
+    "The propeller"
+   ],
+   "answer": 2,
+   "explain_ar": "مقاومة زائدة في القياس أو الأرضي تجعل العينة أقل من الحقيقة، فيرفع المنظم الجهد دون أن يدري.",
+   "explain_en": "Extra resistance in the sense wire or the ground makes the sample lower than the truth, so the regulator raises the voltage without knowing it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-33 to 9-34 (sampling, reference, field current, overvoltage), p. 9-36 (vibrating regulator), p. 9-39 to 9-40 (solid-state control unit, zener diode, Figure 9-73)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, p. 11-11 (the battery damps voltage surges)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-50 to 7-51 (bus voltage, LOW VOLTS, ALT FIELD breaker); Section 3, p. 3-33 to 3-34 (excessive and insufficient rate of charge)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-32 to 7-33 (power distribution module, master switch)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تفصل وحدة التحكم المولد إذا زاد الجهد على نحو {{fact:elec.overvolt_trip}}.",
+   "reason": "Read on NAV3-IM p. 3-34 (172S with an electronic panel). The key is new and waits for the fact review; follow the handbook of the airplane at hand."
+  },
+  {
+   "claim_ar": "مقاومة زائدة في سلك القياس أو أرضي الوحدة ترفع جهد القضيب.",
+   "reason": "Follows from the loop described on FAA-H-8083-31B p. 9-33 to 9-34 and from voltage drop; no page states it in these words. An avionics or powerplant technician should confirm it."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

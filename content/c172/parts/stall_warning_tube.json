@@ -1,0 +1,96 @@
+{
+ "id": "stall_warning_tube",
+ "no": 433,
+ "section": 1,
+ "group": "FF",
+ "ata": "27",
+ "name_ar": "أنبوب هواء إنذار الانهيار",
+ "name_en": "Stall warning air tube",
+ "function_ar": "أنبوب هواء خلف الحافة الأمامية يصل فتحة تحذير الانهيار في الجناح بالبوق في المقصورة.",
+ "function_en": "An air tube behind the leading edge that joins the stall warning inlet in the wing to the horn in the cabin.",
+ "description_ar": "أنبوب هواء إنذار الانهيار (Stall warning air tube, ATA 27) هو الطريق بين الفتحة في الجناح الأيسر والبوق قرب الزجاج الأمامي. لا سلك فيه ولا قطعة تتحرك، ولا يمر فيه إلا الهواء. حين يصل الضغط المنخفض إلى الفتحة يُسحب هواء المقصورة عبر البوق، ثم يمشي في هذا الأنبوب ويخرج من الجناح. لذلك يجب أن يكون الأنبوب محكماً على طوله كله. إن انشق أو ارتخت وصلته دخل الهواء من الشق وترك البوق، فيضعف الصوت أو يسكت. وإن انثنى أو تجمع فيه ماء أو عشّشت فيه حشرة لم يمر الهواء. والعيب صامت: لا ضوء تحذير ولا قاطع يفتح، فلا يكشفه إلا التجربة. مثال من الورشة: بعد إصلاح في الحافة الأمامية جرّب الفني البوق فلم يسمع شيئاً، والفتحة نظيفة. تتبع الأنبوب فوجده مضغوطاً تحت مشبك رُكّب في الإصلاح. صحح المشبك وأعاد التجربة قبل أن يوقّع.",
+ "description_en": "The stall warning air tube (ATA 27) is the path between the opening in the left wing and the horn near the windshield. There is no wire in it and no moving piece, and nothing passes through it but air. When the low pressure reaches the opening, the air of the cabin is drawn through the horn, then it travels in this tube and leaves at the wing. So the tube must be tight along its whole length. If it cracks or its joint is loose, air enters at the crack and leaves the horn, and the sound grows weak or stops. If it is kinked, if water collects in it or an insect nests in it, the air does not pass. The fault is silent: no warning light and no breaker that opens, so only the test shows it. A shop example: after a repair to the leading edge the technician tested the horn and heard nothing, although the opening was clean. He followed the tube and found it squeezed under a clamp fitted in the repair. He corrected the clamp and repeated the test before he signed.",
+ "location_ar": "داخل الجناح الأيسر خلف الحافة الأمامية، من فتحة التحذير إلى جذر الجناح، ثم خلف البطانة إلى البوق.",
+ "location_en": "Inside the left wing behind the leading edge, from the warning inlet to the wing root, then behind the lining to the horn.",
+ "mesh_nodes": [
+  "stall_warning_tube"
+ ],
+ "camera": {
+  "pos": [
+   0.36,
+   2.22,
+   -2.57
+  ],
+  "target": [
+   0.59,
+   1.98,
+   -2.31
+  ]
+ },
+ "explode": [
+  0.16,
+  -0.05,
+  0
+ ],
+ "inspection_ar": [
+  "جرّب النظام بمنديل نظيف على الفتحة وسحب خفيف، وشخص يسمع في المقصورة: صوت واضح يعني طريقاً مفتوحاً محكماً.",
+  "إن كان الصوت ضعيفاً فافحص الوصلتين أولاً، عند الفتحة وعند البوق، ثم طول الأنبوب.",
+  "عند كل مشبك وانحناء: لا انثناء، ولا احتكاك، ولا شق، ولا مادة تصلبت.",
+  "بعد أي عمل في الحافة الأمامية أو في بطانة المقصورة أعد تجربة البوق."
+ ],
+ "inspection_en": [
+  "Test the system with a clean handkerchief over the opening and gentle suction, with someone listening in the cabin: a clear sound means an open and tight path.",
+  "If the sound is weak inspect the two joints first, at the opening and at the horn, then the length of the tube.",
+  "At every clamp and bend: no kink, no rubbing, no crack, and no material that has hardened.",
+  "After any work on the leading edge or on the cabin lining repeat the test of the horn."
+ ],
+ "pilot_notes_ar": [
+  "تجربة البوق قبل الطيران تفحص الأنبوب أيضاً، فلا تكتفِ بالنظر إلى الفتحة.",
+  "لا تنفخ في الفتحة لتنظفها: قد تدفع الوسخ إلى داخل الأنبوب وتؤذي البوق."
+ ],
+ "pilot_notes_en": [
+  "Testing the horn before flight tests the tube as well, so do not be content with looking at the opening.",
+  "Do not blow into the opening to clean it: you may push dirt into the tube and harm the horn."
+ ],
+ "related": [
+  "stall_warning_inlet",
+  "stall_horn",
+  "wing_skin",
+  "door_post"
+ ],
+ "lessons": [
+  "E098",
+  "P025",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-62; Section 4, p. 4-11; Section 6, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-46; Section 6, p. 6-20"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-33 and Figure 10-61"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار الأنبوب خلف الحافة الأمامية ثم في قائم الباب الأمامي حتى البوق.",
+   "reason": "الدليلان يذكران مواسير موصلة بين الفتحة والبوق ولا يبيّنان مسارها؛ المسار من اختيار الرسم ويُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "قطر الأنبوب ومادته، والكأس خلف الفتحة، وعدد المشابك.",
+   "reason": "من اختيار الرسم؛ تُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "أسباب العطل: ماء أو حشرة أو انثناء في الأنبوب.",
+   "reason": "من الدرس E098 وخبرة عامة؛ تُطابق مع دليل الصيانة."
+  }
+ ]
+}

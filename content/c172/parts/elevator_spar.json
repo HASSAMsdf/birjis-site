@@ -1,0 +1,125 @@
+{
+ "id": "elevator_spar",
+ "no": 466,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "عارضة الرافع",
+ "name_en": "Elevator spar",
+ "function_ar": "العضو الطولي داخل الرافع، تُركّب عليه حوامل المفصلات وينقل حمل السطح إليها وإلى أنبوب الالتواء.",
+ "function_en": "The long member inside the elevator; the hinge brackets are fitted on it, and it passes the load of the surface to them and to the torque tube.",
+ "description_ar": "عارضة الرافع (Elevator spar, ATA 55) صفيحة مثنية على شكل مجرى تمتد على طول كل نصف خلف الأنف. الصفيحة والأضلاع تجمع ضغط الهواء وتسلّمه إليها، وهي تسلّمه إلى المثبت الأفقي عند المفصلات. وعند الجذر لها عمل ثانٍ: تستقبل الالتواء من الأنبوب الذي يصل النصفين، فيدور النصف كله معه. ويذكر دليل المعلومات خلفها مجرى خلفياً (Aft channel)، وهو عضو أخف يسند الصفيحة في الجزء الخلفي. يعرض المجسّم الاثنين. فالرافع في داخله يشبه جناحاً صغيراً، لكن الفرق أن هذه العارضة تتحرك وتتعرض لضربات الريح والطائرة واقفة. مثال من الساحة: بعد عاصفة كان مصدّ الرافع مخدوشاً والصفيحة سليمة، فأراد الطالب أن يوقّع. طلب الفني أن يرى العارضة عند المفصلة الخارجية أولاً. فالمصدّ يوقف الوسط، أما الطرف فيكمل حركته بوزنه، والعارضة هي ما يلتوي بينهما.",
+ "description_en": "The elevator spar (ATA 55) is a sheet bent into a channel that runs along each half behind the nose. The skin and the ribs gather the air pressure and hand it to the spar, and the spar hands it to the horizontal stabilizer at the hinges. At the root it has a second job: it receives the twist from the tube that joins the two halves, so the whole half turns with the tube. Behind it the information manual names an aft channel, a lighter member that supports the skin in the rear part. The model shows both. So inside the elevator is like a small wing, but the difference is that this spar moves and takes the blows of the wind while the airplane is parked. A ramp example: after a storm the elevator stop was scratched and the skin was sound, so the student wanted to sign. The technician asked to see the spar at the outer hinge first. The stop halts the middle, but the tip goes on moving with its own weight, and the spar is what twists between them.",
+ "location_ar": "داخل نصفي الرافع: الأمامية خلف الأنف مباشرة على خط حوامل المفصلات، والمجرى الخلفي أمام لسان الموازنة.",
+ "location_en": "Inside the two halves of the elevator: the forward one directly behind the nose on the line of the hinge brackets, and the aft channel ahead of the trim tab.",
+ "mesh_nodes": [
+  "elevator_spar"
+ ],
+ "camera": {
+  "pos": [
+   -6.34,
+   2.86,
+   2.66
+  ],
+  "target": [
+   -4.61,
+   0.88,
+   0.8
+  ]
+ },
+ "explode": [
+  0,
+  -0.28,
+  0
+ ],
+ "inspection_ar": [
+  "افحص العارضة عند كل حامل مفصلة: شق يخرج من ثقب، أو برشام مرتخٍ، أو ثقب اتسع.",
+  "افحص الجذر حيث تلتقي العارضة بوصلة أنبوب الالتواء: لا حركة بين السطحين ولا تآكل.",
+  "اتبع صف البرشام على طولها من الخارج، فالأثر الداكن حول رأس يعني أنه يتحرك.",
+  "انظر إلى أسفل المجرى بالمرآة والمنظار، فهناك يقف الماء.",
+  "العارضة المثنية لا تُقوَّم من غير بيانات إصلاح معتمدة، وبعد الإصلاح يُفحص توازن السطح."
+ ],
+ "inspection_en": [
+  "Inspect the spar at each hinge bracket: a crack out of a hole, a loose rivet, or a hole that has grown.",
+  "Inspect the root where the spar meets the joint of the torque tube: no movement between the two surfaces and no corrosion.",
+  "Follow the row of rivets along it from outside: a dark trace around a head means that it moves.",
+  "Look at the bottom of the channel with a mirror and a borescope, because water stands there.",
+  "A bent spar is not straightened without approved repair data, and after the repair the balance of the surface is checked."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى الرافع من الخلف: الحافتان الخلفيتان للنصفين على خط واحد.",
+  "إذا ضربت الريح الرافع والطائرة بلا قفل فأخبر الصيانة، حتى لو كان يتحرك بحرية.",
+  "ضع قفل أدوات التحكم كلما أوقفت الطائرة، وأزله قبل التشغيل."
+ ],
+ "pilot_notes_en": [
+  "Look at the elevator from behind: the trailing edges of the two halves are in one line.",
+  "If the wind has beaten the elevator while the airplane stood without a lock, tell maintenance, even if it moves freely.",
+  "Fit the control lock whenever you park the airplane, and remove it before starting."
+ ],
+ "related": [
+  "elevator",
+  "elevator_hinge",
+  "elevator_torque_tube",
+  "elevator_rib",
+  "elevator_skin",
+  "stabilizer_spar"
+ ],
+ "lessons": [
+  "E042",
+  "E015",
+  "E049",
+  "E044",
+  "E054",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-23 to 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-89 and 4-91 to 4-92"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-36"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان العارضة الأمامية والمجرى الخلفي ومقطعهما، وحوامل المفصلات مثبتة على الأمامية.",
+   "reason": "الدليلان يسميان عارضة أمامية ومجرى خلفياً للرافع ولا يذكران المقطع والمكان. حوامل المفصلات مذكورة نصاً على عارضة دفة الاتجاه فقط، وهنا رُسمت بالقياس. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الطرف يكمل حركته بعد أن يوقف المصدّ الوسط فتلتوي العارضة.",
+   "reason": "استنتاج هندسي عام، ولا نص مفتوحاً يقوله عن هذه الطائرة. يراجعه فني هياكل."
+  },
+  {
+   "claim_ar": "مثال العاصفة والمصدّ المخدوش.",
+   "reason": "دليل NAV3 يطلب فحص المصدّات والمفصلات وحواملها بعد الريح. القصة نفسها مثال تعليمي."
+  }
+ ]
+}

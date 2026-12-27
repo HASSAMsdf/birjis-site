@@ -1,0 +1,310 @@
+{
+ "id": "E230",
+ "track": "engineer",
+ "section": 1,
+ "module": "E25",
+ "order": 197,
+ "title_ar": "وصلات الأسلاك",
+ "title_en": "Wire splices",
+ "ata": [
+  "20",
+  "24"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح ما هي وصلة السلك، ولماذا تضيف خطراً لم يكن في السلك.",
+  "أن يحدد أين لا تُقبل الوصلة: مكان شديد الاهتزاز، أو سلك يحتاج بيانات معتمدة، أو قرب نهاية السلك.",
+  "أن يوزّع الوصلات في الحزمة حتى لا تنتفخ في موضع واحد.",
+  "أن يفحص وصلة موجودة بالورق أولاً ثم بالعين."
+ ],
+ "objectives_en": [
+  "Explain what a wire splice is and why it adds a risk the wire did not have.",
+  "Tell where a splice is not accepted: where vibration is severe, in a wire that needs approved data, or near the end of the wire.",
+  "Stagger the splices of a bundle so that it does not swell in one place.",
+  "Inspect an existing splice, first on paper and then by eye."
+ ],
+ "summary_ar": "قص الموضع التالف ووصل الطرفين أسرع من سلك جديد، لكنه يضيف كبستين إلى سلك كان قطعة واحدة. متى تُقبل الوصلة في سيسنا 172S، وكم واحدة، وأين، ولماذا لا تقف الوصلات متجاورة في الحزمة.",
+ "summary_en": "Cutting out the damaged place and joining the ends is faster than a new wire, but it adds two crimps to a wire that was one piece. When a splice is accepted on the Cessna 172S, how many, where, and why splices do not lie side by side in a bundle.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "شكوى صغيرة وحل سريع",
+   "heading_en": "A small complaint and a quick fix",
+   "text": "كتب طالب في سجل طائرته 172S: ضوء الهبوط ينطفئ ويعود. تتبّع الفني السلك داخل الجناح الأيسر، فوجد عازله مقطوعاً والنحاس مكشوفاً في موضع واحد، وباقي السلك سليم. أمامه طريقان: سلك جديد من أوله إلى آخره، أو قص الموضع التالف ووصل الطرفين. الثاني أسرع بكثير، ولهذا يغري.\n\nالدرس E092 قال إن السلك التالف يُصلح بوصلة معتمدة، لا بلف الطرفين وشريط لاصق. وهذا الدرس يبدأ من السؤال التالي: متى تُقبل الوصلة أصلاً، وكم واحدة، وأين توضع؟",
+   "text_en": "A student wrote in the log of his 172S: the landing light goes out and comes back. The technician traced the wire inside the left wing and found its insulation cut and the copper bare in one place, with the rest of the wire sound. Two ways are open to him: a new wire from end to end, or cutting out the damaged place and joining the two ends. The second is much faster, and that is why it tempts.\n\nLesson E092 said that a damaged wire is repaired with an approved splice, not by twisting the ends and wrapping them in tape. This lesson starts from the next question: when is a splice accepted at all, how many, and where does it go?"
+  },
+  {
+   "type": "text",
+   "heading": "ما هي وصلة السلك؟",
+   "heading_en": "What is a wire splice?",
+   "text": "وصلة السلك (Wire splice, ATA 20) أنبوب معدني قصير، يدخل فيه طرف سلك من كل جهة، ثم يُكبس على كل طرف. هي أخت الطرف المكبوس (Crimped terminal lug, ATA 20) في الدرس E229، لكنها تجمع سلكاً بسلك بدل أن تربطه ببرغي.\n\nالمفضّل منها ما جاء عازله مركّباً عليه. والوصلة العارية تُقبل إذا غُطيت بغلاف بلاستيكي مثبت من طرفيه، حتى لا ينزلق ويكشف المعدن. وهناك وصلة محكمة ضد الرطوبة (Environmentally sealed splice, ATA 20) للأماكن التي يضربها الهواء والماء. ويعدّ الكتاب منها المنطقة القريبة من القلابات، فتذكّر ذلك في 172S.",
+   "text_en": "A wire splice (ATA 20) is a short metal tube. One wire end goes in from each side, and the tube is then crimped onto each end. It is the sister of the crimped terminal lug (ATA 20) of lesson E229, but it joins a wire to a wire instead of holding it on a stud.\n\nThe preferred kind comes with its insulation already on it. A bare splice is accepted if it is covered with plastic sleeving secured at both ends, so that the sleeve cannot slide away and bare the metal. There is also an environmentally sealed splice (ATA 20) for places beaten by wind and water. The handbook counts the area near the flaps among them, so remember it on the 172S."
+  },
+  {
+   "type": "text",
+   "heading": "كبستان لم تكونا في السلك",
+   "heading_en": "Two crimps the wire did not have",
+   "text": "السلك السليم قطعة واحدة. وحين تقصه وتصله، يعبر التيار كبستين جديدتين. فإن كُبست الوصلة أعمق من اللازم انقطعت شعيرات من السلك. وإن كُبست أقل من اللازم بقيت رخوة، فيدخلها التآكل وتزيد مقاومة الموضع. وعرفت من الدرس E132 أن المقاومة التي يعبرها تيار تسخن.\n\nمن هنا القاعدة الأولى: أقل عدد ممكن من الوصلات. الوصلة إصلاح لتلف، وليست طريقة لإطالة سلك قصير.",
+   "text_en": "A sound wire is one piece. When you cut it and splice it, the current crosses two new crimps. If the splice is crimped too deep, strands of the wire break. If it is not crimped deep enough, it stays loose, so corrosion gets in and the resistance at that place rises. And you know from lesson E132 that a resistance carrying current gets hot.\n\nHence the first rule: as few splices as possible. A splice repairs damage; it is not a way to lengthen a short wire."
+  },
+  {
+   "type": "steps",
+   "title": "ستة أسئلة قبل أن تقص",
+   "title_en": "Six questions before you cut",
+   "items": [
+    "هل تسمح بيانات الصيانة لطائرتك بوصلة هنا؟ بعض الصانعين يمنع الوصل.",
+    "ما نوع السلك؟ أسلاك القدرة، والأسلاك الغليظة، والكابل المحوري (Coaxial cable, ATA 23) للهوائيات، وأسلاك نقل البيانات لا تُوصل إلا ببيانات معتمدة.",
+    "هل المكان شديد الاهتزاز؟ إذن لا وصلة فيه أبداً. والمحرك هو مصدر الاهتزاز الأكبر في طائرتك.",
+    "هل في هذه القطعة وصلة أخرى؟ الحد في العادة وصلة واحدة بين كل نقطتي فصل، أي بين موصلين أو طرفين.",
+    "هل النهاية قريبة؟ ابتعد عن الموصل أو الطرف {{fact:splice.end_distance}} على الأقل.",
+    "هل ستُرى في الفحص الدوري؟ وصلة لا تصلها العين لا يصلها الفحص."
+   ],
+   "items_en": [
+    "Does the maintenance data of your airplane allow a splice here? Some manufacturers prohibit splicing.",
+    "What kind of wire is it? Power wires, large wires, the coaxial cable (ATA 23) of the antennas and data bus wires are spliced only with approved data.",
+    "Does the place vibrate severely? Then no splice there at all. The engine is the largest source of vibration on your airplane.",
+    "Is there another splice in this length? The usual limit is one splice between any two disconnect points, that is, between two connectors or terminals.",
+    "Is the end of the wire close? Stay at least {{fact:splice.end_distance}} away from the connector or terminal.",
+    "Will it be seen at the periodic inspection? A splice the eye cannot reach is a splice the inspection cannot reach."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أربع وصلات في حزمة واحدة",
+   "heading_en": "Four splices in one bundle",
+   "text": "لهذه القواعد استثناءات محددة، منها إصلاح معتمد يطلب غيرها. لكن قاعدة أخيرة تخص حزمة الأسلاك (Wire bundle, ATA 20). الوصلة أسمن من سلكها. فإذا احتاجت أربعة أسلاك إلى وصلات ووُضعت كلها عند نقطة واحدة، انتفخت الحزمة هناك. وقد لا تدخل عندها المشبك أو الثقب المخصص لها، وقد تزحم المكان فتصعب الصيانة.\n\nالحل توزيع الوصلات (Staggered splices, ATA 20) على طول الحزمة، فتقف كل وصلة بجانب أسلاك رفيعة، لا بجانب وصلة أخرى. والوصل داخل حزمة يحتاج موافقة هندسية قبل أن تبدأ.",
+   "text_en": "These rules have definite exceptions, among them an approved repair that calls for something else. But one last rule concerns the wire bundle (ATA 20). A splice is fatter than its wire. If four wires need splices and all of them are put at one point, the bundle swells there. It may then no longer fit its clamp or the hole meant for it, and it may crowd the place and make maintenance harder.\n\nThe answer is staggered splices (ATA 20): spread them along the bundle, so that each splice lies beside thin wires and not beside another splice. And splicing inside a bundle needs engineering approval before you begin."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "splice_stagger",
+   "caption": "الوصلات الأربع نفسها: متجاورة ثم موزّعة",
+   "caption_en": "The same four splices: side by side, then staggered",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "حزمة من سبعة أسلاك تُسحب في ثقب. المقطع في الأسفل أصغر من الثقب، فتعبر بسهولة.",
+     "text_en": "A bundle of seven wires is pulled through a hole. The slice below is smaller than the hole, so it passes easily."
+    },
+    {
+     "at": 0.16,
+     "show": 0.34,
+     "text": "أربعة أسلاك أُصلحت بوصلات عند نقطة واحدة. الوصلة أسمن من سلكها، فابتعدت الأسلاك وانتفخت الحزمة.",
+     "text_en": "Four wires were repaired with splices at one point. A splice is fatter than its wire, so the wires spread and the bundle swelled."
+    },
+    {
+     "at": 0.36,
+     "show": 0.5,
+     "text": "يصل الانتفاخ إلى الثقب فيتوقف: المقطع هنا أكبر من مقاس الثقب، والحزمة تضغط على حافته.",
+     "text_en": "The swelling reaches the hole and stops: here the slice is larger than the hole, and the bundle presses on its edge."
+    },
+    {
+     "at": 0.55,
+     "show": 0.73,
+     "text": "العمل نفسه والوصلات موزّعة: بجانب كل وصلة أسلاك رفيعة فقط، فلا يزيد السمك إلا قليلاً.",
+     "text_en": "The same work with the splices staggered: beside each splice there are only thin wires, so the thickness grows only a little."
+    },
+    {
+     "at": 0.74,
+     "show": 0.86,
+     "text": "تُسحب الحزمة من جديد، فتعبر الوصلات واحدة بعد أخرى، والمقطع يبقى داخل مقاس الثقب.",
+     "text_en": "The bundle is pulled again and the splices pass one after another, while the slice stays within the size of the hole."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "الوصلة الطارئة ليست إصلاحاً",
+   "title_en": "An emergency splice is not a repair",
+   "text": "يذكر كتاب هيكل الطائرة وصلات طارئة لسلك نحاسي انقطع. هي مؤقتة فقط، ويحل محلها إصلاح دائم في أقرب وقت. وسلك الألمنيوم التالف لا يُوصل حتى مؤقتاً. واقرأ تعليمات الصانع أولاً، فقد تمنع ذلك كله. وافصل مصادر الكهرباء قبل أي قص.",
+   "text_en": "The Airframe Handbook describes emergency splices for a broken copper wire. They are temporary only, and a permanent repair replaces them as soon as possible. A damaged aluminum wire is not spliced even temporarily. Read the manufacturer's instructions first, because they may prohibit all of it. And disconnect the electrical power sources before any cut."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: أضواء الهبوط في الجناح الأيسر، والقلابات، ووحدة توزيع الطاقة على الجدار الناري",
+   "label_en": "Show on the airplane: the landing lights in the left wing, the flaps, and the power distribution module on the firewall",
+   "parts": [
+    "landing_taxi_lights",
+    "wing_flaps",
+    "power_distribution_jbox",
+    "firewall"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "كيف تفحص وصلة موجودة؟",
+   "heading_en": "How do you inspect an existing splice?",
+   "text": "ابدأ من الورق: ابحث عن السلك في مخطط الأسلاك وفي سجل الطائرة. وصلة لا يذكرها أي منهما إصلاح لا يعرف أحد من عمله ولا بأي بيانات.\n\nثم انظر إليها: هل عازلها كامل ومثبت من الجهتين؟ هل تغيّر لونه من حرارة؟ هل يظهر نحاس بينه وبين السلك؟ هل في القطعة نفسها وصلة ثانية؟ وهل تقف بجانبها وصلات أخرى فتنتفخ الحزمة؟ أي جواب سيئ يُكتب ويُصلح، ولا يُغطى بشريط.",
+   "text_en": "Start with the paper: look for the wire in the wiring diagram and in the airplane's records. A splice that neither of them mentions is a repair nobody knows who made, or with what data.\n\nThen look at the splice. Is its insulation complete and held at both ends? Has heat changed its color? Does copper show between it and the wire? Is there a second splice in the same length? Do other splices lie beside it, so that the bundle swells? Any bad answer is written up and repaired, not covered with tape."
+  },
+  {
+   "type": "check",
+   "q_ar": "في حزمة واحدة ثلاث وصلات متجاورة، وكل واحدة مكبوسة جيداً وعازلها سليم. هل تقبلها؟",
+   "q_en": "One bundle has three splices side by side, each well crimped and with sound insulation. Do you accept them?",
+   "a_ar": "لا. جودة الكبس لا تكفي وحدها. الوصلات المتجاورة تنفخ الحزمة في موضع واحد، والمطلوب توزيعها على الطول. وابحث أيضاً عن البيانات التي سمحت بالوصل داخل هذه الحزمة.",
+   "a_en": "No. A good crimp is not enough by itself. Splices side by side swell the bundle in one place, and they are required to be staggered along it. Look too for the data that allowed splicing in this bundle."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: وصلة ثانية في السلك نفسه لأن الأولى نجحت. بعد التلف الثاني، ابحث عمّا يتلف السلك واستبدل السلك كله.\n\nثانياً: وضع الوصلات جنباً إلى جنب لأن العمل أسهل في مكان واحد.\n\nثالثاً: وصلة ملاصقة للموصل، في الجزء الذي يحتاجه من يعيد كبس الطرف لاحقاً.\n\nرابعاً: وصل كابل هوائي بوصلة سلك عادي.",
+   "text_en": "First: a second splice in the same wire because the first one worked. After the second damage, look for what is damaging the wire and replace the whole wire.\n\nSecond: putting the splices side by side because the work is easier in one place.\n\nThird: a splice right against the connector, in the length needed later by whoever crimps the terminal again.\n\nFourth: joining an antenna cable with an ordinary wire splice."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الوصلة تضيف كبستين إلى سلك كان قطعة واحدة، فاجعلها قليلة وظاهرة للفحص. لا وصلة في مكان شديد الاهتزاز، ولا أكثر من واحدة بين نقطتي فصل، ولا وصلة ملاصقة لنهاية السلك. وإن اجتمعت وصلات في حزمة فوزّعها. وقبل كل ذلك: هل تسمح بيانات طائرتك؟",
+   "text_en": "A splice adds two crimps to a wire that was one piece, so keep splices few and visible to the inspector. No splice where vibration is severe, no more than one between two disconnect points, and none right against the end of the wire. If several splices share a bundle, stagger them. And before all of that: does the data of your airplane allow it?"
+  }
+ ],
+ "key_terms": [
+  "wire_splice",
+  "sealed_splice",
+  "staggered_splices",
+  "crimp_terminal",
+  "wire_bundle",
+  "wiring_diagram"
+ ],
+ "facts_used": [
+  "splice.end_distance"
+ ],
+ "parts": [
+  "landing_taxi_lights",
+  "wing_flaps",
+  "power_distribution_jbox",
+  "firewall"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا توزّع الوصلات على طول الحزمة؟",
+   "q_en": "Why are the splices spread along the bundle?",
+   "choices_ar": [
+    "حتى يقل التيار في كل سلك",
+    "حتى لا تنتفخ الحزمة في موضع واحد",
+    "حتى يسهل عدّ الأسلاك",
+    "حتى لا تحتاج الوصلات إلى عازل"
+   ],
+   "choices_en": [
+    "So that less current flows in each wire",
+    "So that the bundle does not swell in one place",
+    "So that the wires are easier to count",
+    "So that the splices need no insulation"
+   ],
+   "answer": 1,
+   "explain_ar": "الوصلة أسمن من سلكها، والوصلات المتجاورة تزيد سمك الحزمة حتى لا تدخل مكانها.",
+   "explain_en": "A splice is fatter than its wire, and splices side by side thicken the bundle until it no longer fits its place."
+  },
+  {
+   "q_ar": "كم وصلة تُقبل في العادة في السلك بين موصلين؟",
+   "q_en": "How many splices are normally accepted in a wire between two connectors?",
+   "choices_ar": [
+    "بقدر عدد مواضع التلف",
+    "اثنتان إذا كانتا متباعدتين",
+    "لا حد إذا كان الكبس جيداً",
+    "واحدة على الأكثر"
+   ],
+   "choices_en": [
+    "As many as there are damaged places",
+    "Two, if they are far apart",
+    "No limit, if the crimps are good",
+    "One at most"
+   ],
+   "answer": 3,
+   "explain_ar": "الحد وصلة واحدة بين كل نقطتي فصل، إلا في استثناءات محددة منها إصلاح معتمد.",
+   "explain_en": "The limit is one splice between any two disconnect points, except in definite cases such as an approved repair."
+  },
+  {
+   "q_ar": "سلك تالف على المحرك في مكان شديد الاهتزاز. ما الصحيح؟",
+   "q_en": "A damaged wire on the engine, where vibration is severe. What is right?",
+   "choices_ar": [
+    "استبدال السلك دون وصلة",
+    "وصلة محكمة ضد الرطوبة",
+    "وصلتان بدل واحدة",
+    "وصلة عارية مع شريط لاصق"
+   ],
+   "choices_en": [
+    "Replace the wire, without a splice",
+    "An environmentally sealed splice",
+    "Two splices instead of one",
+    "A bare splice with adhesive tape"
+   ],
+   "answer": 0,
+   "explain_ar": "الوصل يُتجنب تماماً حيث الاهتزاز شديد، مهما كان نوع الوصلة.",
+   "explain_en": "Splicing is avoided entirely where vibration is severe, whatever the kind of splice."
+  },
+  {
+   "q_ar": "وجدت وصلة سليمة الشكل لا يذكرها مخطط الأسلاك ولا السجل. ماذا تعني؟",
+   "q_en": "You find a splice that looks sound, but neither the wiring diagram nor the records mention it. What does that mean?",
+   "choices_ar": [
+    "أنها وصلة من المصنع حتماً",
+    "أنها مقبولة لأن شكلها سليم",
+    "أنها إصلاح غير موثَّق يحتاج بحثاً",
+    "أن المخطط لا يهم في الأسلاك"
+   ],
+   "choices_en": [
+    "That it is certainly a factory splice",
+    "That it is acceptable because it looks sound",
+    "That it is an undocumented repair that needs investigation",
+    "That the diagram does not matter for wires"
+   ],
+   "answer": 2,
+   "explain_ar": "الشكل لا يخبرك من عمل الوصلة ولا بأي بيانات. يُكتب الاكتشاف ويُبحث عن أصله.",
+   "explain_en": "The look does not tell you who made the splice or with what data. The finding is written up and its origin is looked for."
+  },
+  {
+   "q_ar": "متى تُقبل وصلة معدنية بلا عازل مركّب عليها؟",
+   "q_en": "When is a splice without its own insulation accepted?",
+   "choices_ar": [
+    "إذا كان السلك قصيراً",
+    "إذا كانت قرب الموصل",
+    "إذا غُطيت بغلاف مثبت من طرفيه",
+    "لا تُقبل في أي حال"
+   ],
+   "choices_en": [
+    "When the wire is short",
+    "When it is close to the connector",
+    "When it is covered with a sleeve secured at both ends",
+    "Never"
+   ],
+   "answer": 2,
+   "explain_ar": "الغلاف المثبت من الطرفين يقوم مقام العازل، ولا ينزلق فيكشف المعدن.",
+   "explain_en": "A sleeve secured at both ends does the work of the insulation and cannot slide away and bare the metal."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-78 and 9-79 (spliced connections in wire bundles, Figure 9-132: staggered splices)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-91 (crimp depth of pre-insulated splices; emergency splicing repairs) and p. 9-68 (areas of severe wind and moisture, near the wing flaps among them)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-167, p. 11-65 (spliced connections in wire bundles, Figure 11-18)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54 (landing and taxi lights in the leading edge of the left wing)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المسافة الدنيا بين الوصلة ونهاية السلك: {{fact:splice.end_distance}}.",
+   "reason": "Read in AC 43.13-1B p. 11-65 and AF p. 9-79 as a general practice; the maintenance data of the airplane decides."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

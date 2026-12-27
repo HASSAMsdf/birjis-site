@@ -1,0 +1,117 @@
+{
+ "id": "strut_lower_bolt",
+ "no": 411,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "البرغي السفلي لدعامة الجناح",
+ "name_en": "Wing strut lower bolt",
+ "function_ar": "البرغي الذي يربط الطرف السفلي للدعامة بجسم الطائرة عند قاعدة القائم الأمامي للباب.",
+ "function_en": "The bolt that joins the lower end of the strut to the fuselage at the base of the forward door post.",
+ "description_ar": "البرغي السفلي لدعامة الجناح (Wing strut lower bolt, ATA 57) هو آخر نقطة في طريق الحمل من الجناح إلى الجسم. يذكر الدليل حاجزاً هيكلياً عند قاعدة القائمين الأماميين للبابين فيه وصلات لأسفل الدعامتين، ومن هذا البرغي يدخل حمل الدعامة إلى الحاجز. وهو يشبه البرغي العلوي، لكن حياته أصعب. الماء الذي يسيل على الدعامة ينتهي عنده، وما ترميه العجلة من طين وحصى يصل إليه، وأقدام الركاب قريبة منه. لذلك يكون التآكل أول ما يُتوقع هنا، والشق في الوصلة ثانياً. وميزته أنه قريب من الأرض، فلا عذر لمن لا ينظر إليه. ولأنه يحمل الدعامة كلها، لا يُفك إلا والجناح مسنود، وإلا هبط الجناح فوراً. مثال من الساحة: غسل الطالب الطائرة ثم وجّه الماء المضغوط إلى أسفل الدعامة. أوقفه الفني، لأن الماء المضغوط يدخل بين القطع ويُخرج الشحم والطلاء الواقي معه.",
+ "description_en": "The wing strut lower bolt (ATA 57) is the last point on the load path from the wing to the fuselage. The manual gives a bulkhead at the base of the forward door posts with fittings for the lower ends of the struts, and through this bolt the strut load enters the bulkhead. It resembles the upper bolt, but its life is harder. Water that runs down the strut ends here, mud and stones thrown by the wheel reach it, and the feet of the passengers are close to it. So corrosion is the first thing expected here and a crack in the fitting the second. Its advantage is that it is near the ground, so there is no excuse for not looking at it. Since it holds the whole strut, it is removed only with the wing supported; otherwise the wing drops at once. A ramp example: a student washed the airplane and pointed a pressure jet at the foot of the strut. The technician stopped him, because pressurized water gets between the parts and takes grease and protective paint with it.",
+ "location_ar": "أسفل جانب الجسم عند قاعدة القائم الأمامي للباب، في الطرف السفلي لكل دعامة.",
+ "location_en": "Low on the side of the fuselage at the base of the forward door post, at the lower end of each strut.",
+ "mesh_nodes": [
+  "strut_lower_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0.79,
+   0.87,
+   0.88
+  ],
+  "target": [
+   0.59,
+   0.7,
+   0.55
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "نظّف المكان أولاً. الطين يخفي الشق والتآكل، وهو نفسه يحبس الماء.",
+  "افحص الرأس والصامولة وتأمينها، ثم الأذنين حول الثقب بضوء مائل وعدسة.",
+  "ابحث عن انتفاخ في الطلاء أو مسحوق حول الوصلة وعلى القشرة خلفها.",
+  "انظر من داخل المقصورة أيضاً إن سمح الفحص: قاعدة قائم الباب هي الجهة الأخرى للوصلة نفسها.",
+  "لا يُخرج البرغي إلا والجناح مسنود، ويعود بالشد المكتوب في دليل الصيانة ثم يُؤمَّن."
+ ],
+ "inspection_en": [
+  "Clean the place first. Mud hides cracks and corrosion, and it also holds water.",
+  "Inspect the head, the nut and its locking, then the ears around the hole with a low-angle light and a magnifier.",
+  "Look for blistered paint or powder around the fitting and on the skin behind it.",
+  "Look from inside the cabin as well if the inspection allows it: the base of the door post is the other side of the same joint.",
+  "The bolt comes out only with the wing supported, and goes back with the torque given in the maintenance manual and is then locked."
+ ],
+ "pilot_notes_ar": [
+  "انحنِ وانظر إليه في كل فحص خارجي: الغطاء ثابت، ولا شق في الطلاء حوله، ولا أثر بني.",
+  "اطلب من الركاب ألا يضعوا أقدامهم على أسفل الدعامة أو غطائها عند الصعود.",
+  "بعد مدرج موحل اغسل المكان بماء عادي قليل الضغط وجففه."
+ ],
+ "pilot_notes_en": [
+  "Bend down and look at it on every walk-around: the fairing is secure, with no cracked paint around it and no brown trace.",
+  "Ask passengers not to put their feet on the foot of the strut or its fairing when they get in.",
+  "After a muddy runway wash the place with plain low-pressure water and dry it."
+ ],
+ "related": [
+  "wing_strut",
+  "strut_attach_fitting",
+  "strut_end_fitting",
+  "strut_upper_bolt",
+  "strut_tube",
+  "door_post"
+ ],
+ "lessons": [
+  "E040",
+  "E028",
+  "E033",
+  "E011",
+  "E166",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-10 – 1-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-37 – 7-40, p. 7-5 – 7-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-37 – 7-42"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-22, p. 6-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "برغي واحد يمر من الأمام إلى الخلف في أذنين وعين، برأس وصامولة سداسيين وحلقتين.",
+   "reason": "الدليلان يثبتان وصلات أسفل الدعامتين على حاجز قاعدة القائمين الأماميين للبابين ولا يصفان البرغي. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "العجلة ترمي الطين والحصى على أسفل الدعامة.",
+   "reason": "من فهم عام لمكانها، ولا نص مفتوحاً يقوله عن هذه الطائرة. يراجعه فني."
+  },
+  {
+   "claim_ar": "مثال الساحة عن الماء المضغوط.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

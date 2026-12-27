@@ -1,0 +1,306 @@
+{
+ "id": "E244",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 211,
+ "title_ar": "ثقب نهاية الشق وترقيعه",
+ "title_en": "Stop-drilling a crack and patching it",
+ "ata": [
+  "51"
+ ],
+ "level": "advanced",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا يتقدم الشق ولماذا يوقفه ثقب مستدير",
+  "أن يعلل البحث عن الطرف الحقيقي بالفحص قبل الثقب",
+  "أن يفرّق بين إيقاف الشق وإصلاحه",
+  "أن يرتب خطوات الرقعة من التنظيف إلى التسجيل"
+ ],
+ "objectives_en": [
+  "Explain why a crack moves on and why a round hole stops it",
+  "Give the reason for finding the real end by inspection before drilling",
+  "Tell stopping a crack from repairing it",
+  "Put the steps of the patch in order from cleaning to recording"
+ ],
+ "summary_ar": "شق قصير وثقب صغير عند طرفه. تتبعه من أول ما تراه إلى آخر برشامة: لماذا يتقدم مع كل اهتزازة، ولماذا يخطئ من يثقب حيث انتهى نظره، ولماذا لا يعيد الثقب متانة القشرة حتى تركب الرقعة.",
+ "summary_en": "A short crack with a small hole at its end. You follow it from the first sight to the last rivet: why it moves on at each shake, why drilling where your eye loses it is wrong, and why the hole does not give the skin its strength back until the patch is on.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثقب مقصود في رأس الشق",
+   "heading_en": "A hole put there on purpose",
+   "text": "على قشرة طائرة قديمة قد ترى شقاً قصيراً، وعند طرفه ثقب صغير مستدير. لم يخطئ أحد. هذا ثقب إيقاف الشق (Stop drilling).\n\nذكر الدرس E044 هذه الخطوة في سطر واحد داخل تسلسل الإصلاح. هنا تتبع شقاً واحداً من أول ما تراه إلى آخر برشامة. ستفهم لماذا يقف الشق عند ثقب، ولماذا يخطئ من يثقب حيث انتهى نظره، ولماذا لا تنتهي المهمة بالثقب.",
+   "text_en": "On the skin of an old aircraft you may see a short crack with a small round hole at its end. Nobody made a mistake. This is stop drilling.\n\nLesson E044 gave this step one line in the order of a repair. Here you follow one crack from the moment you see it to the last rivet. You will understand why a crack stops at a hole, why it is wrong to drill where your eye loses the crack, and why the job does not end with the hole."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يتقدم الشق؟",
+   "heading_en": "Why does a crack move on?",
+   "text": "للشق سببان يعملان معاً. الأول إجهاد يتجمع في نقطة واحدة، وهو تركيز الإجهاد (Stress concentration): حافة ثقب، أو خدش، أو أثر أداة. والثاني حمل يتكرر، مثل الاهتزاز. لذلك تجد كثيراً من شقوق القشرة خارجة من ثقب برشامة. وتجد مثلها حول فتحات التخفيف في الأضلاع والإطارات.\n\nورأس الشق أحدّ مكان في الصفيحة، فيتجمع الإجهاد عنده أكثر من أي مكان آخر. في كل اهتزازة تتباعد الحافتان قليلاً، ويتقدم الرأس قليلاً. الثقب يضع مكان الرأس الحاد حافة مستديرة، فيتوزع الإجهاد حولها ويقل احتمال أن يكمل الشق طريقه.",
+   "text_en": "A crack has two causes that work together. The first is stress that gathers at one point, a stress concentration: the edge of a hole, a scratch, a tool mark. The second is a load that repeats, such as vibration. That is why many cracks in the skin start from a rivet hole. You find others like them around the lightening holes of ribs and frames.\n\nThe tip of a crack is the sharpest place in the sheet, so stress gathers there more than anywhere else. At each shake the two edges part a little, and the tip moves on a little. The hole puts a round edge where the sharp tip was, so the stress spreads around it and the crack is less likely to go on its way."
+  },
+  {
+   "type": "text",
+   "heading": "أين ينتهي حقاً؟",
+   "heading_en": "Where does it really end?",
+   "text": "هنا يقع أكثر الخطأ. رأس الشق أدق من أن تراه العين، فالشق في الغالب أطول مما يبدو. فإذا ثقبت عند آخر ما تراه، بقي الرأس الحقيقي خلف الثقب، وبقي حاداً، وأكمل طريقه.\n\nلذلك تفحص قبل أن تثقب، بالطريقة التي يطلبها الإجراء. السائل النافذ يرسم الشق المفتوح على السطح كله (الدرس E218). والتيارات الدوامية تكشف ما لا يصل إليه السائل (الدرس E219).\n\nثم تثقب عند كل طرف من طرفي الشق، وعند كل انعطاف حاد في مساره. القطر في دليل الصانع. وبعد الثقب تنظر ثانية: إن بقي خط خارج حافة الثقب، فما زال الطرف أمامك.",
+   "text_en": "This is where most mistakes are made. The tip of a crack is too fine for the eye, so the crack is usually longer than it looks. If you drill at the last point you can see, the real tip stays beyond the hole, stays sharp, and goes on its way.\n\nSo you inspect before you drill, by the method that the procedure asks for. Liquid penetrant draws the whole of a crack that is open to the surface (lesson E218). Eddy currents find what the liquid cannot reach (lesson E219).\n\nThen you drill at each end of the crack, and at each sharp bend in its path. The diameter is in the maker's manual. After drilling you look again: if a line is left outside the edge of the hole, the end is still ahead of you."
+  },
+  {
+   "type": "text",
+   "heading": "الثقب يوقف، ولا يصلح",
+   "heading_en": "The hole stops; it does not repair",
+   "text": "توقف الشق، لكن انظر إلى حافتيه: ما زالتا منفصلتين. الحمل الذي كان يعبر من هذا المكان يلتف حوله الآن، ويثقل المعدن المجاور. والسبب الذي صنع الشق لم يتغير.\n\nلذلك يأتي بعد الثقب عملان. الأول تقوية تحمل الإجهاد فوق المكان التالف، أي رقعة أو لوح تقوية (Doubler). والثاني أن تبحث عن السبب: قطعة مرتخية تهتز، أو أثر أداة، أو برشام متحرك. وزيادة سماكة المعدن وحدها قد لا تعالج ما بدأ الشق.\n\nويسمح دليل الصانع أحياناً بشق صغير في موضع معين يُثقب طرفه ثم يُراقب بلا رقعة. هذا ضرر مهمل بحد مكتوب (الدرس E243)، وليس قراراً تأخذه من نفسك.",
+   "text_en": "The crack has stopped, but look at its two edges: they are still apart. The load that used to cross here now goes around, and it burdens the metal beside it. And the cause that made the crack has not changed.\n\nSo two jobs come after the hole. The first is a reinforcement that carries the stress across the damaged place, a patch or a doubler. The second is to look for the cause: a loose part that vibrates, a tool mark, a working rivet. Making the metal thicker may not by itself cure what started the crack.\n\nThe maker's manual sometimes allows a small crack at a certain place to be drilled at its end and then watched, without a patch. That is negligible damage with a written limit (lesson E243), not a decision you take by yourself."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "true_tip",
+   "caption": "الشق نفسه مرتين: ثقب مبكر، ثم ثقب عند الطرف الحقيقي ورقعة. العدسة تكبّر الطرف، والفتحة مرسومة أوسع من الحقيقة.",
+   "caption_en": "The same crack twice: drilled too soon, then drilled at the real end and patched. The glass enlarges the end, and the gap is drawn wider than it is.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.115,
+     "text": "شق في القشرة. كل شدة تباعد حافتيه. العين تفقده قبل أن ينتهي، والعدسة تريك بقيته الدقيقة.",
+     "text_en": "A crack in the skin. Each pull parts its edges. The eye loses it before it ends, and the glass shows you the fine rest of it."
+    },
+    {
+     "at": 0.15,
+     "show": 0.32,
+     "text": "تثقب حيث توقفت عينك. رأس الشق ما زال خلف الثقب، فيكمل طريقه مع كل شدة.",
+     "text_en": "You drill where your eye stopped. The tip of the crack is still beyond the hole, so it runs on with each pull."
+    },
+    {
+     "at": 0.36,
+     "show": 0.495,
+     "text": "الشق نفسه من البداية. السائل النافذ يرسمه كله، فتثقب عند طرفيه الحقيقيين.",
+     "text_en": "The same crack from the start. The penetrant draws all of it, so you drill at its two real ends."
+    },
+    {
+     "at": 0.54,
+     "show": 0.665,
+     "text": "الإجهاد يتوزع حول الثقب المستدير فيقف الشق. لكن الحافتين ما زالتا تتباعدان مع كل شدة.",
+     "text_en": "The stress spreads around the round hole, so the crack stops. But the edges still part with each pull."
+    },
+    {
+     "at": 0.7,
+     "show": 0.96,
+     "text": "الرقعة وبرشامها في معدن سليم: الحمل يعبر فوق الشق، والحافتان تبقيان معاً.",
+     "text_en": "The patch with its rivets in sound metal: the load crosses over the crack, and the edges stay together."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من الشق إلى آخر برشامة",
+   "title_en": "From the crack to the last rivet",
+   "items": [
+    "نظّف المكان، وانظر إلى ما خلف القشرة: أسلاك، وخطوط، وكابلات، ومقوٍّ قد يكون تشقق أيضاً.",
+    "حدد الطرفين الحقيقيين بالفحص المطلوب، وعلّمهما.",
+    "اثقب عند الطرفين وعند الانعطافات الحادة. أزل النتوءات، ونعّم حافتي الشق.",
+    "اقطع الرقعة من المادة والسماكة اللتين في البيانات. اجعلها تتسع لكل البرشام المطلوب في معدن سليم حول الشق، ودوّر زواياها.",
+    "اشطف حافة الرقعة الخارجية، واثنها قليلاً نحو القشرة، فتلتصق بها ولا يدخل الهواء تحتها.",
+    "احمِ السطحين المتلامسين من التآكل، وثبّت الرقعة بالمثبتات المؤقتة (Cleco)، ثم برشم (الدرسان E238 وE239).",
+    "سجّل موضع الشق وطوله وما فعلته، حتى يعود الفحص التالي إلى المكان نفسه."
+   ],
+   "items_en": [
+    "Clean the place, and look at what lies behind the skin: wires, lines, cables, and a stringer that may be cracked too.",
+    "Find the two real ends by the inspection that is asked for, and mark them.",
+    "Drill at both ends and at the sharp bends. Remove the burrs and smooth the edges of the crack.",
+    "Cut the patch from the material and thickness in the data. Make it large enough for all the rivets required, in sound metal around the crack, and round its corners.",
+    "Chamfer the edge of an outside patch and bend it slightly toward the skin, so that it lies close and the air does not get under it.",
+    "Protect the two touching surfaces from corrosion, hold the patch with temporary fasteners (Clecos), then rivet it (lessons E238 and E239).",
+    "Record the place of the crack, its length and what you did, so that the next inspection comes back to the same spot."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: قشرة الجسم مع المقوّيات والحواجز التي تُبرشم بها، ومن ثقوب هذا البرشام تبدأ شقوق كثيرة",
+   "label_en": "Show on the aircraft: the fuselage skin with the stringers and bulkheads riveted to it; many cracks start from the holes of these rivets",
+   "parts": [
+    "fuselage",
+    "stringer",
+    "tailcone_bulkhead"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قبل أن تلمس المثقاب",
+   "title_en": "Before you touch the drill",
+   "text": "لا يُثقب كل شق. القطع المصبوبة والمفصلات والوصلات عالية الإجهاد تُستبدل في الغالب ولا تُرقّع. ولا تثقب قشرة خلفها خزان وقود أو خط أو سلك لم تتأكد من مكانه. والإصلاح في هيكل يحمل يحتاج بيانات الصانع وشخصاً مؤهلاً يعيد الطائرة إلى الخدمة. هذا الدرس للتعليم فقط.",
+   "text_en": "Not every crack is drilled. Castings, hinges and highly stressed fittings are usually replaced, not patched. And do not drill a skin that has a fuel tank, a line or a wire behind it whose place you have not made sure of. A repair in structure that carries load needs the maker's data and a qualified person who returns the aircraft to service. This lesson is for teaching only."
+  },
+  {
+   "type": "check",
+   "q_ar": "ثُقب طرف شق في قشرة 172S ولم تُركّب رقعة. بعد أسابيع ظهر خط رفيع من الجهة الأخرى للثقب. ما الذي حدث؟",
+   "q_en": "The end of a crack in the skin of a 172S was drilled and no patch was put on. Weeks later a fine line appeared on the far side of the hole. What happened?",
+   "a_ar": "أحد أمرين: كان الثقب قبل الطرف الحقيقي، أو بقي الحمل والاهتزاز كما هما فبدأ شق جديد من حافة الثقب. في الحالتين تتوقف الطائرة، ويُحدد الطرف من جديد، ويُصلح المكان ببيانات الصانع، ويُبحث عن السبب.",
+   "a_en": "One of two things: the hole was short of the real end, or the load and the vibration stayed as they were and a new crack started from the edge of the hole. In both cases the aircraft stops, the end is found again, the place is repaired with the maker's data, and the cause is looked for."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الثقب عند آخر نقطة تراها العين بلا فحص.\n\nثانياً: ثقب طرف واحد ونسيان الآخر، أو نسيان انعطاف حاد في الوسط.\n\nثالثاً: ترك نتوءات في الثقب. كل نتوء حافة حادة قد يبدأ منها شق جديد.\n\nرابعاً: تغطية الشق برقعة صغيرة يقع برشامها قريباً من حافته.\n\nخامساً: إصلاح الشق وترك ما يهتز بجانبه.",
+   "text_en": "First: drilling at the last point the eye can see, with no inspection.\n\nSecond: drilling one end and forgetting the other, or forgetting a sharp bend in the middle.\n\nThird: leaving burrs in the hole. Each burr is a sharp edge from which a new crack may start.\n\nFourth: covering the crack with a small patch whose rivets fall close to its edge.\n\nFifth: repairing the crack and leaving the thing that vibrates beside it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الشق يتقدم لأن الإجهاد يتجمع عند رأسه الحاد ويتكرر. تجد رأسه بالفحص لا بالعين، وتضع مكانه ثقباً مستديراً. هذا يوقف الشق فقط. الرقعة هي التي تحمل الإجهاد فوق المكان، ومعالجة السبب هي التي تمنع عودته. والقطر والرقعة والحدود كلها من دليل الصانع.",
+   "text_en": "A crack moves on because stress gathers at its sharp tip and repeats. You find the tip by inspection, not by eye, and put a round hole in its place. That only stops the crack. It is the patch that carries the stress across the place, and dealing with the cause that keeps it from coming back. The diameter, the patch and the limits all come from the maker's manual."
+  }
+ ],
+ "key_terms": [
+  "stop_drilling",
+  "stress_concentration",
+  "metal_fatigue",
+  "liquid_penetrant",
+  "doubler",
+  "deburring",
+  "cleco_fastener",
+  "negligible_damage",
+  "lightening_hole",
+  "working_rivet",
+  "rivet",
+  "maintenance_manual"
+ ],
+ "facts_used": [],
+ "parts": [
+  "fuselage",
+  "stringer",
+  "tailcone_bulkhead"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يوقف ثقب مستدير شقاً؟",
+   "q_en": "Why does a round hole stop a crack?",
+   "choices_ar": [
+    "لأنه يزيل الحمل عن القشرة",
+    "لأنه يضع حافة مستديرة مكان الرأس الحاد، فيتوزع الإجهاد",
+    "لأنه يقسّي المعدن حوله",
+    "لأنه يجمع حافتي الشق"
+   ],
+   "choices_en": [
+    "Because it takes the load off the skin",
+    "Because it puts a round edge where the sharp tip was, so the stress spreads",
+    "Because it hardens the metal around it",
+    "Because it draws the edges of the crack together"
+   ],
+   "answer": 1,
+   "explain_ar": "الحمل باقٍ والحافتان منفصلتان. الذي تغيّر هو حدة الرأس الذي يتجمع عنده الإجهاد.",
+   "explain_en": "The load is still there and the edges are apart. What has changed is the sharpness of the tip where the stress gathers."
+  },
+  {
+   "q_ar": "أين تثقب؟",
+   "q_en": "Where do you drill?",
+   "choices_ar": [
+    "في منتصف الشق",
+    "عند آخر نقطة تراها العين",
+    "عند أقرب برشامة",
+    "عند الطرف الحقيقي الذي يحدده الفحص"
+   ],
+   "choices_en": [
+    "In the middle of the crack",
+    "At the last point the eye can see",
+    "At the nearest rivet",
+    "At the real end that the inspection finds"
+   ],
+   "answer": 3,
+   "explain_ar": "رأس الشق أدق مما تراه العين. إن ثقبت قبله بقي حاداً خلف الثقب.",
+   "explain_en": "The tip of a crack is finer than the eye can see. If you drill short of it, it stays sharp beyond the hole."
+  },
+  {
+   "q_ar": "ما عمل الرقعة بعد الثقب؟",
+   "q_en": "What does the patch do after the hole?",
+   "choices_ar": [
+    "تحمل الإجهاد فوق المكان التالف إلى معدن سليم",
+    "تخفي الشق عن العين",
+    "توقف الشق بدلاً من الثقب",
+    "تزيد وزن القشرة فلا تهتز"
+   ],
+   "choices_en": [
+    "It carries the stress across the damaged place to sound metal",
+    "It hides the crack from the eye",
+    "It stops the crack instead of the hole",
+    "It makes the skin heavier so that it does not vibrate"
+   ],
+   "answer": 0,
+   "explain_ar": "الثقب يوقف الشق، والرقعة تعيد طريق الحمل. كل منهما لا يغني عن الآخر.",
+   "explain_en": "The hole stops the crack, and the patch gives the load its path again. Neither takes the place of the other."
+  },
+  {
+   "q_ar": "ثُقب الشق ورُقّع، ثم عاد شق في المكان نفسه بعد أشهر. ما أول سؤال؟",
+   "q_en": "The crack was drilled and patched, then a crack came back at the same place months later. What is the first question?",
+   "choices_ar": [
+    "هل لون الطلاء مناسب؟",
+    "هل كانت الرقعة أكبر مما يجب؟",
+    "ما الذي يهتز أو يركز الإجهاد هنا؟",
+    "هل نجعل الرقعة أسمك بثلاث درجات؟"
+   ],
+   "choices_en": [
+    "Is the paint the right color?",
+    "Was the patch larger than it should be?",
+    "What vibrates or concentrates stress here?",
+    "Shall we make the patch three gauges thicker?"
+   ],
+   "answer": 2,
+   "explain_ar": "الشق نتيجة. إن بقي السبب عاد، وزيادة السماكة وحدها قد لا تعالجه.",
+   "explain_en": "The crack is a result. If the cause stays it comes back, and more thickness alone may not cure it."
+  },
+  {
+   "q_ar": "متى يُترك شق مثقوب الطرف بلا رقعة؟",
+   "q_en": "When is a crack with a drilled end left without a patch?",
+   "choices_ar": [
+    "حين يكون أقصر من ظفر",
+    "حين يسمح دليل الصانع بذلك لهذا الموضع وبهذا الحد",
+    "حين لا يكون تحته سلك",
+    "لا فرق، فالثقب إصلاح كامل"
+   ],
+   "choices_en": [
+    "When it is shorter than a fingernail",
+    "When the maker's manual allows it for this position, within this limit",
+    "When there is no wire under it",
+    "It makes no difference, since the hole is a full repair"
+   ],
+   "answer": 1,
+   "explain_ar": "هذا ضرر مهمل بحد مكتوب، ويُراقب. بلا هذا الحد المكتوب يحتاج المكان إلى إصلاح.",
+   "explain_en": "That is negligible damage with a written limit, and it is watched. Without that written limit the place needs a repair."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-89 (cracks from vibration leading away from rivets, what a visual inspection cannot tell), p. 4-90 (small cracks among negligible damage, Figure 4-170), p. 4-93 and 4-96 (a hole at each end and at sharp bends, lap patch, rounded corners, chamfered edge, Figures 4-174 and 4-175), p. 4-100 and 4-101 (cracks at lightening holes, burrs and corrosion protection before riveting)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-40 (drill the extreme ends, then add reinforcement; stress concentration together with repeated stress; extra thickness alone; castings replaced), p. 4-10 and 4-11 (continuous path for the load)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Airframe, p. 7-5 (bulkhead, stringer and skin of the fuselage)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بعد الثقب تنظر ثانية: إن بقي خط خارج الثقب فالطرف ما زال أمامك.",
+   "reason": "نتيجة منطقية من شرط الثقب عند الطرف؛ المرجعان لا يطبعانها خطوة مستقلة."
+  },
+  {
+   "claim_ar": "في قشرة 172S شقوق تبدأ من ثقوب البرشام.",
+   "reason": "كتاب هيكل الطائرة يقولها عن قشرة الطائرات عموماً؛ لا مصدر عام يخص هذا الطراز."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

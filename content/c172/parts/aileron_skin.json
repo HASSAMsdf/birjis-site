@@ -1,0 +1,114 @@
+{
+ "id": "aileron_skin",
+ "no": 412,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "صفيحة الجنيح",
+ "name_en": "Aileron skin",
+ "function_ar": "صفيحة ألومنيوم مضلّعة تغلّف الجنيح، وتضليعها يعطيها صلابة بلا وزن زائد.",
+ "function_en": "A corrugated aluminum sheet that covers the aileron; its corrugation makes it stiff without extra weight.",
+ "description_ar": "صفيحة الجنيح (Aileron skin, ATA 57) هي الغلاف الخارجي للجنيح. انظر إليها عن قرب فترى خطوطاً بارزة منتظمة من الأمام إلى الخلف. يصفها دليل المعلومات بأنها ألومنيوم مضلّع على شكل الحرف V، يلتقي وجهاه عند الحافة الخلفية. والتضليع ليس زينة: الصفيحة الرقيقة المستوية تنثني بسهولة، فإذا ثُنيت فيها أضلاع صارت أصلب بالوزن نفسه تقريباً. وهذا مهم في الجنيح أكثر من غيره، لأن كل وزن خلف خط المفصلة يطلب ثقلاً أمامه ليبقى السطح متوازناً. لهذا تُعامل رقعة إصلاح أو طبقة طلاء هنا معاملة مختلفة عن مثلها على الجناح. يعرض المجسّم طولاً واحداً من الصفيحة ليرى الطالب ما تحتها، وهي تتحرك مع الجنيح. مثال من الورشة: ملأ الطالب أخدوداً بين ضلعين بمعجون لأنه ظنه انبعاجاً. كان الأخدود من تصميم الصفيحة، والمعجون وزن في أسوأ مكان له.",
+ "description_en": "The aileron skin (ATA 57) is the outer cover of the aileron. Look at it closely and you see regular raised lines from front to rear. The information manual describes it as aluminum with a \"V\" type corrugation, whose two faces meet at the trailing edge. The corrugation is not decoration: a flat thin sheet bends easily, but with ridges formed in it, it becomes stiffer at nearly the same weight. This matters more in the aileron than elsewhere, because any weight behind the hinge line asks for a weight ahead of it to keep the surface balanced. So a repair patch or a coat of paint here is treated differently from the same thing on the wing. The model shows one length of the skin so that the student sees what is under it, and it moves with the aileron. A shop example: a student filled a groove between two ridges with putty, thinking it was a dent. The groove belonged to the design of the sheet, and the putty was weight in the worst place for it.",
+ "location_ar": "السطحان العلوي والسفلي للجنيح، من خلف عارضته حتى الحافة الخلفية. الطول المعروض في الجزء الداخلي من كل جنيح.",
+ "location_en": "The upper and lower surface of the aileron, from behind its spar to the trailing edge. The length shown is in the inner part of each aileron.",
+ "mesh_nodes": [
+  "aileron_skin"
+ ],
+ "camera": {
+  "pos": [
+   -1.77,
+   3.09,
+   4.43
+  ],
+  "target": [
+   -0.78,
+   2.03,
+   3.37
+  ]
+ },
+ "explode": [
+  -0.28,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الحافة الخلفية حيث يلتقي الوجهان: مستقيمة، والبرشام محكم، ولا انفتاح بينهما.",
+  "ابحث عن شق يبدأ عند نهاية ضلع من التضليع أو حول برشامة، فهذه أماكن يتركز فيها الإجهاد.",
+  "قارن الأخاديد ببعضها. الأخدود المختلف عن جيرانه انبعاج، والمتكرر بانتظام تصميم.",
+  "بعد أي إصلاح أو طلاء يُفحص توازن الجنيح حسب دليل الصيانة قبل تركيبه."
+ ],
+ "inspection_en": [
+  "Inspect the trailing edge where the two faces meet: straight, rivets tight, and no opening between them.",
+  "Look for a crack that starts at the end of a ridge or around a rivet: stress is concentrated in these places.",
+  "Compare the grooves with each other. A groove unlike its neighbours is a dent; one that repeats regularly is design.",
+  "After any repair or painting the balance of the aileron is checked by the maintenance manual before it is fitted."
+ ],
+ "pilot_notes_ar": [
+  "امسك الجنيح من حافته القوية برفق عند تحريكه، ولا تضغط على وسط الصفيحة.",
+  "أزل الثلج والطين عن الجنيح كله. الوزن العالق خلف المفصلة قد يخل بتوازنه.",
+  "انبعاج أو شق في الجنيح يُبلَّغ قبل الطيران ولو كان صغيراً."
+ ],
+ "pilot_notes_en": [
+  "Hold the aileron gently by its firm edge when you move it, and do not press on the middle of the skin.",
+  "Remove snow and mud from the whole aileron. Weight stuck behind the hinge can upset its balance.",
+  "A dent or crack in the aileron is reported before flight, even a small one."
+ ],
+ "related": [
+  "aileron",
+  "aileron_spar",
+  "aileron_rib",
+  "aileron_balance_weight",
+  "aileron_hinge"
+ ],
+ "lessons": [
+  "E048",
+  "E044",
+  "E046",
+  "E039",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23 – 1-24"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-11, 4-40"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد خطوط التضليع وشكلها وطول القطعة المعروضة كما رُسمت.",
+   "reason": "نوع التضليع ومكان التقاء الوجهين من الدليلين، والخطوط ظاهرة في رسم المنظر العلوي. العدد والمقطع اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الشقوق تبدأ عند نهاية التضليع.",
+   "reason": "من فهم عام لتركز الإجهاد، ولا نص مفتوحاً يقوله عن هذه الطائرة. يراجعه فني هياكل."
+  },
+  {
+   "claim_ar": "مثال الورشة عن المعجون في الأخدود.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

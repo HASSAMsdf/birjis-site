@@ -1,0 +1,107 @@
+{
+ "id": "wing_nose_rib",
+ "no": 402,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "ضلع مقدمة الجناح",
+ "name_en": "Wing nose rib",
+ "function_ar": "ضلع قصير أمام العارضة الأمامية، يحفظ انحناء مقدمة الجناح من الداخل.",
+ "function_en": "A short rib ahead of the front spar; it holds the curve of the wing nose from the inside.",
+ "description_ar": "ضلع مقدمة الجناح (Wing nose rib, ATA 57) ضلع قصير يبدأ خلف صفيحة الحافة الأمامية وينتهي عند العارضة الأمامية. الضلع الرئيسي يشكّل وسط الجناح، وهذا يشكّل أنفه فقط. يسميه كتاب الهياكل أيضاً ضلعاً كاذباً (False rib)، لأنه لا يمتد على وتر الجناح كله. عمله مهم رغم قصره: ضغط الهواء على المقدمة كبير وانحناؤها ضيق، فلو لم يسندها شيء من الداخل لتغيّر شكلها بين ضلع وآخر. هو صفيحة رقيقة لها حافة مثنية من كل جهة، تُبرشم بها القشرة من الخارج والعارضة من الخلف، وفي وسطه فتحة تخفف الوزن. يعرض المجسّم ضلعين منه في كل جناح، وقد فُصلا عن ضلعيهما الرئيسيين عند العارضة. مثال من الورشة: أصلح الطالب انبعاجاً في المقدمة فعادت الصفيحة ملساء، لكن الفني طلب مرآة وضوءاً، فوجد حافة الضلع خلفها ملتوية. لو أُغلق المكان لعاد الانبعاج.",
+ "description_en": "The wing nose rib (ATA 57) is a short rib that starts behind the leading edge skin and ends at the front spar. The main rib shapes the middle of the wing; this one shapes only its nose. The airframe handbook also calls it a false rib, because it does not span the whole chord. Its work matters although it is short: the air pressure on the nose is high and the curve is tight, so without support from inside the shape would change between one rib and the next. It is a thin sheet with a bent flange on every side; the skin is riveted to it from outside and the spar from behind, and a hole in the middle saves weight. The model shows two of them on each wing, separated from their main ribs at the spar. A shop example: a student repaired a dent in the nose and the sheet was smooth again, but the technician asked for a mirror and a light and found the rib flange behind it twisted. If the place had been closed, the dent would have come back.",
+ "location_ar": "داخل مقدمة الجناح، بين صفيحة الحافة الأمامية والعارضة الأمامية. الضلعان المعروضان في الجزء الخارجي من كل جناح.",
+ "location_en": "Inside the wing nose, between the leading edge skin and the front spar. The two ribs shown are in the outer part of each wing.",
+ "mesh_nodes": [
+  "wing_nose_rib"
+ ],
+ "camera": {
+  "pos": [
+   0.85,
+   2.27,
+   4.74
+  ],
+  "target": [
+   0.39,
+   2.06,
+   4.16
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إليه من أي فتحة وصول قريبة بمرآة وضوء: الحافة المثنية مستقيمة، وبلا شق عند زاوية الثني.",
+  "بعد كل ضربة على المقدمة افحص الضلع خلفها، ولا تكتفِ بالصفيحة الظاهرة.",
+  "افحص البرشام الذي يربطه بالعارضة: رأس مائل أو أثر داكن يعني حركة بين القطعتين.",
+  "ابحث حول فتحة التخفيف عن شق يبدأ من حافتها، وعن سلك أو أنبوب يحتك بها."
+ ],
+ "inspection_en": [
+  "Look at it through any nearby access opening with a mirror and a light: the flange is straight, with no crack at the bend.",
+  "After every blow to the nose inspect the rib behind it, not only the visible sheet.",
+  "Inspect the rivets that join it to the spar: a tilted head or a dark trace means movement between the two parts.",
+  "Around the lightening hole look for a crack that starts at its edge, and for a wire or tube that rubs on it."
+ ],
+ "pilot_notes_ar": [
+  "لا تراه، لكنك ترى أثره: مقدمة متموّجة بين صف برشام وآخر تعني أن السند خلفها قد تغيّر.",
+  "لا تدفع الطائرة من مقدمة الجناح. الصفيحة بين الأضلاع رقيقة ولا شيء خلفها."
+ ],
+ "pilot_notes_en": [
+  "You cannot see it, but you see its effect: a nose that waves between one rivet row and the next means that the support behind it may have changed.",
+  "Do not push the airplane by the wing nose. The sheet between the ribs is thin and there is nothing behind it."
+ ],
+ "related": [
+  "wing_rib",
+  "wing_leading_edge_skin",
+  "front_spar",
+  "wing_trailing_rib",
+  "wing_root_rib"
+ ],
+ "lessons": [
+  "E039",
+  "E044",
+  "E015",
+  "E174",
+  "P113"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-14 – 1-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-85"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6 – 2-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في جناح 172S أضلاع مقدمة منفصلة أمام العارضة الأمامية.",
+   "reason": "الدليلان يذكران أضلاعاً من صفائح مشكّلة ولا يفصلان أنواعها. النوع معروف في كتاب الهياكل (ص 1-14). يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "عدد أضلاع المقدمة وأماكنها وشكل فتحتها كما رُسمت.",
+   "reason": "القطعة نفسها يثبتها الدليلان، أما هذا التفصيل فلا نص ولا رسم فيهما يحدده. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن حافة الضلع الملتوية خلف الانبعاج.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

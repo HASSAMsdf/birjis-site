@@ -1,0 +1,355 @@
+{
+ "id": "E186",
+ "track": "engineer",
+ "section": 1,
+ "module": "E20",
+ "order": 222,
+ "title_ar": "حلقات المكبس: وظيفة كل واحدة",
+ "title_en": "Piston rings: what each one does",
+ "ata": [
+  "72",
+  "72-30"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يفرّق بين عمل حلقة الانضغاط وعمل حلقة الزيت.",
+  "أن يشرح أين تُحكم الحلقة الإغلاق ولماذا هي مشقوقة.",
+  "أن يعلل توزيع فتحات الحلقات عند التركيب.",
+  "أن يتتبع طريق الزيت المكشوط إلى علبة المرفق.",
+  "أن يعدد علامات الحلقة المهترئة أو الملتصقة."
+ ],
+ "objectives_en": [
+  "Tell the work of the compression ring from that of the oil ring.",
+  "Explain where a ring seals and why it is split.",
+  "Give the reason for spreading the ring gaps at assembly.",
+  "Trace the way of the scraped oil to the crankcase.",
+  "List the signs of a worn or stuck ring."
+ ],
+ "summary_ar": "ماذا تفعل كل حلقة: حلقتا الانضغاط تحبسان الغاز وتنقلان الحرارة، وحلقة الزيت تضبط الغشاء، والفتحات تُوزّع حتى لا يهرب الغاز، وكيف تظهر الحلقة المتعبة.",
+ "summary_en": "What each ring does: the compression rings hold the gas and carry heat, the oil ring sets the film, the gaps are spread so that the gas does not escape, and how a tired ring shows itself.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثلاث حلقات بين عالمين",
+   "heading_en": "Three rings between two worlds",
+   "text": "فوق المكبس لهب وضغط، وتحته زيت. بينهما فراغ ضيق حول المكبس، لأن المعدن يحتاج مكاناً ليتمدد. لو بقي الفراغ مفتوحاً لهرب الضغط إلى الأسفل، وصعد الزيت إلى الأعلى واحترق.\n\nما يغلق هذا الفراغ في محرك 172S حلقات رفيعة تجلس في أخاديد المكبس. الدرس E066 عرّفك بها باختصار، والدرس E067 علّمك أن تسمع تسربها. هنا ننظر إلى كل حلقة وحدها: ماذا تفعل، وكيف تفعله، وكيف تشتكي حين تتعب.",
+   "text_en": "Above the piston there are flame and pressure, below it there is oil. Between them is a narrow space round the piston, because metal needs room to expand. If that space stayed open, the pressure would escape downwards, and the oil would climb and burn.\n\nWhat closes this space in the 172S engine is a set of thin rings that sit in the grooves of the piston. Lesson E066 introduced them briefly, and lesson E067 taught you to hear them leak. Here we look at each ring by itself: what it does, how it does it, and how it complains when it is tired."
+  },
+  {
+   "type": "text",
+   "heading": "نابض على شكل حلقة",
+   "heading_en": "A spring in the shape of a ring",
+   "text": "حلقة المكبس مصنوعة أوسع قليلاً من الأسطوانة، ثم تُشق من مكان واحد. الشق يسمح بفتحها لتعبر فوق رأس المكبس وتنزل في أخدودها، ويسمح لها بعد ذلك أن تدفع نفسها إلى الخارج كالنابض. لذلك تبقى على الجدار حتى حين تهترئ قليلاً.\n\nوهي تُحكم الإغلاق في مكانين معاً: وجهها على جدار الأسطوانة، وجانبها على جانب الأخدود (Ring groove). ضغط الغاز نفسه يساعدها: يُجلسها على الجانب السفلي من أخدودها، ويدخل خلفها فيزيد دفعها إلى الجدار. حلقة جديدة في أخدود واسع مهترئ تسرّب مثل حلقة قديمة. والزيت شريك في العمل: طبقة رقيقة منه تملأ ما تبقى بين المعدنين، فالحلقة الجافة لا تُحكم.\n\nأكثر الحلقات من حديد الزهر الرمادي. وفي بعض المحركات تكون الحلقة العليا من فولاذ مطلي بالكروم، لأنها الأقرب إلى اللهب.",
+   "text_en": "A piston ring is made a little wider than the cylinder, and then split at one place. The split lets it be opened to pass over the piston head and drop into its groove, and afterwards lets it push itself outwards like a spring. So it stays on the wall even when it has worn a little.\n\nIt seals in two places at once: its face on the cylinder wall, and its side on the side of the ring groove. The gas pressure itself helps: it seats the ring on the lower side of its groove, and it gets in behind the ring and presses it harder against the wall. A new ring in a wide, worn groove leaks like an old ring. And oil is a partner in the work: a thin layer of it fills what is left between the two metals, so a dry ring does not seal.\n\nMost rings are gray cast iron. In some engines the top ring is steel plated with chromium, because it is the closest to the flame."
+  },
+  {
+   "type": "text",
+   "heading": "حلقتا الانضغاط: الغاز والحرارة",
+   "heading_en": "The compression rings: gas and heat",
+   "text": "حلقة الانضغاط (Compression ring) مكانها تحت الرأس مباشرة، وأكثر محركات الطائرات فيها اثنتان. عملها الأول أن تمنع الغاز من العبور. الغاز الذي ينجح في العبور يُسمى الغاز المتسرب حول المكبس (Blow-by): دفع ضائع، وحرارة تذهب إلى الزيت.\n\nوعملها الثاني أن تكون جسراً للحرارة من المكبس إلى الجدار المبرّد (الدرس E185).\n\nيبقى الشق نفسه، فتحة الحلقة (Ring gap): باب صغير لا يُغلق تماماً. الحل ليس في سده بل في مكانه. تُوزّع الفتحات حول المكبس عند التركيب، فلا تقع واحدة فوق الأخرى. الغاز الذي يعبر الفتحة الأولى يجد أمامه معدناً، وعليه أن يدور حول المكبس في فراغ ضيق ليصل إلى الثانية، فلا يعبر إلا القليل.",
+   "text_en": "The place of the compression ring is right below the head, and most aircraft engines have two. Its first job is to stop gas from passing. The gas that does get past is called blow-by: push that is lost, and heat that goes to the oil.\n\nIts second job is to be a bridge for heat from the piston to the cooled wall (lesson E185).\n\nThere remains the split itself, the ring gap: a small door that never closes fully. The answer is not to block it but to choose its place. The gaps are spread round the piston at assembly, so that none stands above another. Gas that passes the first gap finds metal in front of it, and has to go round the piston through a narrow space to reach the second, so only a little gets past."
+  },
+  {
+   "type": "text",
+   "heading": "حلقة الزيت: كم يبقى على الجدار؟",
+   "heading_en": "The oil ring: how much stays on the wall?",
+   "text": "عمود المرفق يقذف الزيت على الجدار، وأكثر مما يلزم. حلقة التحكم بالزيت (Oil control ring) تقع تحت حلقتي الانضغاط وفوق المسمار، وهي تقرر سماكة غشاء الزيت (Oil film). تترك ما يكفي ليزلق المكبس، وتكشط الباقي وهو نازل. الزيت المكشوط يدخل من ثقوب في قاع الأخدود إلى باطن المكبس ويسقط إلى علبة المرفق.\n\nإن سُدت الثقوب بالكربون صعد الزيت واحترق. وهو يترك كربوناً جديداً على الرأس والشمعات والصمامات، فيلتصق المزيد من الحلقات. عطل يغذي نفسه.\n\nوفي بعض المحركات حلقة أخرى في أسفل التنورة تسمى الحلقة الكاشطة (Oil scraper ring). حافتها تكشط الزيت إما إلى الأسفل وإما إلى الأعلى، حسب الجهة التي رُكّبت عليها، والجهة الصحيحة تختلف من محرك إلى آخر. لذلك يُتبع اتجاه كل حلقة كما في الدليل.",
+   "text_en": "The crankshaft throws oil on the wall, and more than is needed. The oil control ring sits below the compression rings and above the pin, and it decides the thickness of the oil film. It leaves enough for the piston to slide, and scrapes off the rest on the way down. The scraped oil goes through holes in the bottom of the groove to the inside of the piston, and drops into the crankcase.\n\nIf the holes are blocked with carbon, the oil climbs and burns. It leaves new carbon on the head, the plugs and the valves, and more rings stick. A fault that feeds itself.\n\nSome engines have one more ring at the bottom of the skirt, called the oil scraper ring. Its edge scrapes the oil either downwards or upwards, according to the way round it is fitted, and the right way differs from one engine to another. So the direction of every ring follows the manual."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "ring_gaps",
+   "caption": "مكبس الأسطوانة الأمامية اليمنى من المجسّم وحلقاته، ثم مقطع مكبّر لحافته. الفتحات والفراغات وغشاء الزيت مكبّرة.",
+   "caption_en": "The piston of the model's front right cylinder and its rings, then an enlarged section through its edge. The gaps, the spaces and the oil film are larger than they really are.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.05,
+     "text": "الحلقة المشقوقة تُفتح لتعبر فوق الرأس وتنغلق في أخدودها: حلقة الزيت أولاً، ثم حلقتا الانضغاط.",
+     "text_en": "The split ring is opened to pass over the head and closes in its groove: the oil ring first, then the compression rings."
+    },
+    {
+     "at": 0.2,
+     "show": 0.34,
+     "text": "الفتحات على خط واحد: الغاز الحار ينزل مستقيماً بين المكبس والجدار.",
+     "text_en": "The gaps are in one line: hot gas runs straight down between the piston and the wall."
+    },
+    {
+     "at": 0.4,
+     "show": 0.57,
+     "text": "وُزّعت الفتحات: على الغاز أن يدور حول المكبس من كل فتحة إلى التي تحتها.",
+     "text_en": "The gaps are spread: the gas has to go round the piston from each gap to the one below it."
+    },
+    {
+     "at": 0.6,
+     "show": 0.7,
+     "text": "مقطع مكبّر: حرارة الرأس تعبر الحلقات إلى الجدار، ومنه إلى الزعانف والهواء.",
+     "text_en": "An enlarged section: heat from the head crosses the rings into the wall, and from there goes to the fins and the air."
+    },
+    {
+     "at": 0.8,
+     "show": 0.95,
+     "text": "المكبس ينزل: حلقة الزيت تكشط الغشاء السميك، ويعود الفائض من الثقوب إلى باطن المكبس.",
+     "text_en": "The piston goes down: the oil ring scrapes the thick film, and the surplus returns through the holes to the inside of the piston."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "افتح المجسّم: الحلقات في أخاديدها على المكبس",
+   "label_en": "Open the model: the rings in their grooves on the piston",
+   "parts": [
+    "compression_ring",
+    "oil_control_ring",
+    "piston_rings",
+    "cylinder_barrel"
+   ],
+   "mode": "explode"
+  },
+  {
+   "type": "steps",
+   "title": "كيف تشتكي الحلقة المتعبة",
+   "title_en": "How a tired ring complains",
+   "items": [
+    "الهواء يُسمع من فتحة تهوية علبة المرفق أو من فتحة مقياس الزيت أثناء اختبار الانضغاط (الدرس E067).",
+    "تضع زيت محرك حول المكبس وتعيد القياس. إن ارتفع الانضغاط فالتسرب من الحلقات، وربما كان الجدار جافاً فقط.",
+    "استهلاك الزيت يرتفع من رحلة إلى رحلة. تابع الاتجاه في السجل، ولا تحكم من إضافة واحدة.",
+    "شمعة مبللة بالزيت في أسطوانة واحدة دون غيرها: ابدأ البحث منها.",
+    "حرارة الزيت أعلى من المعتاد، لأن غازاً حاراً يعبر إلى علبة المرفق.",
+    "حديد أو كروم متزايد في تحليل الزيت (الدرس E087)."
+   ],
+   "items_en": [
+    "Air is heard at the crankcase breather or at the oil dipstick opening during the compression test (lesson E067).",
+    "You put engine oil round the piston and measure again. If the compression rises, the leak is at the rings, and perhaps the wall was only dry.",
+    "The oil consumption rises from flight to flight. Follow the trend in the records, and do not judge from one filling.",
+    "A plug wet with oil in one cylinder and not in the others: start looking there.",
+    "The oil temperature is higher than usual, because hot gas passes into the crankcase.",
+    "Rising iron or chromium in the oil analysis (lesson E087)."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "شريط المحرك: حرارة الزيت وضغطه",
+   "label_en": "The engine strip: oil temperature and pressure",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الأيام الأولى للحلقة",
+   "heading_en": "A ring's first days",
+   "text": "وجه الحلقة الجديدة لا ينطبق على الجدار من أول دقيقة. يُترك على الجدار نمط تخشين متقاطع يمسك الزيت، فتُبرى قمم السطحين حتى يأخذ كل منهما شكل الآخر. هذا هو استقرار الحلقات (Ring seating)، وهو قلب التشغيل الأولي للمحرك (Engine break-in).\n\nلهذا يطلب دليل الطائرة قدرة طيران عالية نسبياً في الساعات الأولى، إلى أن يستقر استهلاك الزيت. القدرة والمدة مكتوبتان فيه. والمحرك الذي لم تستقر حلقاته يبقى يستهلك زيتاً كثيراً.",
+   "text_en": "The face of a new ring does not match the wall from the first minute. A crosshatch pattern is left on the wall, which holds oil, and the peaks of the two surfaces are rubbed down until each takes the shape of the other. This is ring seating, and it is the heart of the engine break-in.\n\nThat is why the aircraft's manual asks for a fairly high cruise power in the first hours, until the oil consumption is steady. The power and the time are written in it. An engine whose rings have not seated goes on using a lot of oil."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا كروم على كروم",
+   "title_en": "No chrome on chrome",
+   "text": "حلقة مطلية بالكروم لا تعمل على جدار مطلي بالكروم. قبل أن تركّب حلقة اعرف سطح الأسطوانة من علامتها ومن الدليل، وخذ نوع الحلقة وعددها واتجاهها وخلوصها الجانبي من دليل الصانع لا من الحلقة القديمة.",
+   "text_en": "A chromium-plated ring does not work on a chromium-plated wall. Before you fit a ring, find out the surface of the cylinder from its marking and from the manual, and take the type, number, direction and side clearance of the ring from the manufacturer's manual, not from the old ring."
+  },
+  {
+   "type": "check",
+   "q_ar": "الانضغاط جيد في الأسطوانات كلها، لكن شمعة واحدة مبللة بالزيت. أي حلقة تفحص أولاً، ولماذا؟",
+   "q_en": "Compression is good in all the cylinders, but one plug is wet with oil. Which ring do you suspect first, and why?",
+   "a_ar": "حلقة الزيت في تلك الأسطوانة. حلقتا الانضغاط تحبسان الغاز، أما الزيت الصاعد فمن حلقة زيت ملتصقة أو ثقوب مسدودة. وافحص دليل الصمام أيضاً.",
+   "a_en": "The oil ring of that cylinder. The compression rings hold the gas, but oil that climbs comes from a stuck oil ring or blocked holes. Check the valve guide too."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن الحلقات كلها تمنع الغاز. واحدة منها على الأقل عملها الزيت.\n\nثانياً: تركيب حلقة جديدة في أخدود لم يُقس. الإحكام في مكانين.\n\nثالثاً: ترك الفتحات في خط واحد لأنها «ستدور وحدها».\n\nرابعاً: الحكم على الحلقات من قراءة انضغاط واحدة والجدار جاف.",
+   "text_en": "First: thinking that all the rings stop gas. At least one of them is there for oil.\n\nSecond: fitting a new ring in a groove that was not measured. The seal is in two places.\n\nThird: leaving the gaps in one line because \"they will turn by themselves\".\n\nFourth: judging the rings from one compression reading with a dry wall."
+  },
+  {
+   "type": "text",
+   "heading": "خلاصة",
+   "heading_en": "Summary",
+   "text": "حلقات الانضغاط تحبس الغاز وتنقل حرارة المكبس إلى الجدار، وحلقة الزيت تضبط سماكة الغشاء وتعيد الفائض. الحلقة نابض مشقوق يُحكم على الجدار وعلى جانب الأخدود، وفتحاتها تُوزّع حتى لا يجد الغاز طريقاً مستقيماً. والحلقة المتعبة تظهر في صوت الهواء، وفي استهلاك الزيت، وفي حرارته.",
+   "text_en": "The compression rings hold the gas and carry the piston's heat to the wall, and the oil ring sets the thickness of the film and returns the surplus. A ring is a split spring that seals on the wall and on the side of its groove, and the gaps are spread so that the gas finds no straight way. A tired ring shows in the sound of air, in the oil consumption and in the oil's temperature."
+  }
+ ],
+ "key_terms": [
+  "compression_ring",
+  "oil_control_ring",
+  "oil_scraper_ring",
+  "ring_gap",
+  "ring_groove",
+  "ring_land",
+  "blow_by",
+  "oil_film",
+  "crankcase_breather",
+  "crosshatch_pattern",
+  "ring_seating",
+  "engine_break_in"
+ ],
+ "facts_used": [],
+ "parts": [
+  "compression_ring",
+  "oil_control_ring",
+  "piston_rings",
+  "cylinder_barrel"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تُوزّع فتحات الحلقات حول المكبس؟",
+   "q_en": "Why are the ring gaps spread round the piston?",
+   "choices_ar": [
+    "لتدور الحلقات أسرع",
+    "حتى لا يجد الغاز طريقاً مستقيماً إلى الأسفل",
+    "ليدخل الزيت إلى غرفة الاحتراق",
+    "ليخف وزن المكبس"
+   ],
+   "choices_en": [
+    "So that the rings turn faster",
+    "So that the gas finds no straight way down",
+    "So that oil enters the combustion chamber",
+    "To make the piston lighter"
+   ],
+   "answer": 1,
+   "explain_ar": "الغاز الذي يعبر فتحة يجد معدناً تحتها وعليه أن يدور حول المكبس.",
+   "explain_en": "Gas that passes one gap finds metal below it and has to go round the piston."
+  },
+  {
+   "q_ar": "في أي مكانين تُحكم الحلقة الإغلاق؟",
+   "q_en": "In which two places does a ring seal?",
+   "choices_ar": [
+    "على الرأس وعلى المسمار",
+    "على التنورة وعلى الذراع",
+    "على الصمام وعلى مقعده",
+    "على جدار الأسطوانة وعلى جانب الأخدود"
+   ],
+   "choices_en": [
+    "On the head and on the pin",
+    "On the skirt and on the rod",
+    "On the valve and on its seat",
+    "On the cylinder wall and on the side of the groove"
+   ],
+   "answer": 3,
+   "explain_ar": "لذلك يُقاس الأخدود قبل تركيب حلقة جديدة.",
+   "explain_en": "That is why the groove is measured before a new ring is fitted."
+  },
+  {
+   "q_ar": "أين يذهب الزيت الذي تكشطه حلقة الزيت؟",
+   "q_en": "Where does the oil go that the oil ring scrapes off?",
+   "choices_ar": [
+    "من ثقوب الأخدود إلى باطن المكبس ثم علبة المرفق",
+    "إلى غرفة الاحتراق",
+    "إلى مبرد الزيت مباشرة",
+    "إلى أنبوب العادم"
+   ],
+   "choices_en": [
+    "Through holes in the groove to the inside of the piston, then to the crankcase",
+    "To the combustion chamber",
+    "Straight to the oil cooler",
+    "To the exhaust pipe"
+   ],
+   "answer": 0,
+   "explain_ar": "إن سُدت هذه الثقوب بالكربون صعد الزيت واحترق.",
+   "explain_en": "If these holes are blocked with carbon, the oil climbs and burns."
+  },
+  {
+   "q_ar": "وضعت زيتاً حول المكبس فارتفع الانضغاط. على ماذا يدل ذلك؟",
+   "q_en": "You put oil round the piston and the compression rose. What does that show?",
+   "choices_ar": [
+    "على تسرب من صمام العادم",
+    "على شق في رأس الأسطوانة",
+    "على تسرب كان يمر من الحلقات",
+    "على شمعة تالفة"
+   ],
+   "choices_en": [
+    "A leak at the exhaust valve",
+    "A crack in the cylinder head",
+    "A leak that was passing the rings",
+    "A bad spark plug"
+   ],
+   "answer": 2,
+   "explain_ar": "الزيت أحكم لوقت قصير ما لم تُحكمه الحلقات، ولا أثر له على الصمامات.",
+   "explain_en": "The oil sealed for a short time what the rings did not, and it has no effect on the valves."
+  },
+  {
+   "q_ar": "ما القاعدة في الحلقات المطلية بالكروم؟",
+   "q_en": "What is the rule for chromium-plated rings?",
+   "choices_ar": [
+    "توضع دائماً في أخدود الزيت",
+    "لا تُستعمل مع جدار مطلي بالكروم",
+    "تُركّب بلا زيت",
+    "لا تحتاج إلى فتحة"
+   ],
+   "choices_en": [
+    "They always go in the oil groove",
+    "They are not used with a chromium-plated wall",
+    "They are fitted without oil",
+    "They need no gap"
+   ],
+   "answer": 1,
+   "explain_ar": "تُستعمل مع جدار فولاذي، والدليل يحدد النوع المناسب للأسطوانة.",
+   "explain_en": "They are used with a steel wall, and the manual states the right type for the cylinder."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, pp. 1-12 to 1-15 (piston rings, ring construction, compression, oil control and scraper rings, cylinder barrel; Figures 1-14 and 1-15)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-11 (ring grooves), pp. 10-19 to 10-20 (ring run-in), p. 10-37 (Figure 10-52), pp. 10-40 to 10-42 (rings seated on the lower ring lands, leakage past the rings, chrome rings, fitting the rings)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-1 (oil as a seal), p. 6-12 (oil thrown on the walls), p. 6-20 (metals in the oil)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 11, p. 11-24 (blow-by at the crankcase vent)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, para. 8-14, p. 8-6 (air at the dipstick opening)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-21 (new engine break-in)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل مكبس من محرك 172S حلقتا انضغاط وحلقة زيت واحدة.",
+   "reason": "PP ص 1-13 يقول إن أكثر محركات الطائرات تستعمل حلقتي انضغاط مع حلقة زيت أو أكثر، والمجسّم يرسم هذا الترتيب؛ العدد والمواد يُطابقان مع كتالوج قطع هذا المحرك الذي لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "الحلقات تنقل حرارة المكبس إلى الجدار.",
+   "reason": "معرفة عامة عن المحركات المكبسية؛ لم تُوجد بنصها في صفحات PP التي قُرئت."
+  },
+  {
+   "claim_ar": "الغاز الذي يدور حول المكبس بين فتحتين متباعدتين يعبر منه القليل فقط.",
+   "reason": "تعليل عام لتوزيع الفتحات؛ PP ص 10-42 يطلب التوزيع ولا يشرح سببه."
+  },
+  {
+   "claim_ar": "الانضغاط قد يبقى جيداً مع حلقة زيت ملتصقة.",
+   "reason": "نتيجة من اختلاف عمل الحلقتين وخبرة ورشة عامة؛ لم تُوجد بنصها في كتب FAA التي قُرئت."
+  },
+  {
+   "claim_ar": "حرارة الزيت ترتفع مع الغاز المتسرب.",
+   "reason": "جدول الأعطال PP ص 10-37 يربط الغاز المتسرب بحرارة الزيت العالية؛ التعليل معرفة عامة."
+  },
+  {
+   "claim_ar": "ضغط الغاز يدخل خلف حلقة الانضغاط ويزيد دفعها إلى الجدار.",
+   "reason": "PP ص 10-40 يذكر جلوس الحلقات على الجانب السفلي من الأخاديد تحت الضغط؛ أما الدفع من الخلف فمعرفة عامة عن المحركات المكبسية."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,6 @@
+[
+ {"id": "servo_regulator", "en": "Regulator (fuel injection servo)", "ar": "المنظّم", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "air_diaphragm", "en": "Air diaphragm", "ar": "غشاء الهواء", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_diaphragm", "en": "Fuel diaphragm", "ar": "غشاء الوقود", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "metering_jet", "en": "Metering jet", "ar": "فتحة القياس", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

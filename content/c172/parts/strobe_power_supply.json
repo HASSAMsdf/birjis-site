@@ -1,0 +1,107 @@
+{
+ "id": "strobe_power_supply",
+ "no": 429,
+ "section": 1,
+ "group": "FF",
+ "ata": "33",
+ "name_ar": "وحدة تغذية الضوء الوامض",
+ "name_en": "Strobe power supply",
+ "function_ar": "علبة ترفع جهد الكهرباء وتجمعها في مكثف، ثم تفرّغها دفعة واحدة في أنبوب الضوء الوامض.",
+ "function_en": "A box that raises the voltage and stores the charge in a capacitor, then empties it at once into the strobe flash tube.",
+ "description_ar": "وحدة تغذية الضوء الوامض (Strobe power supply, ATA 33) علبة معدنية مغلقة بين أسلاك الطائرة وأنبوب الوميض. تأخذ تياراً صغيراً من الناقل الكهربائي، وترفع جهده كثيراً، وتملأ به مكثفاً في داخلها، ثم تفرغه في الأنبوب مرة بعد مرة. فهي تعمل على مهل وتعطي في لحظة. وهنا الخطر: قد يبقى المكثف مشحوناً بعد إطفاء المفتاح، فلا تُفك العلبة ولا كبلها قبل أن يمر الوقت الذي يحدده صانعها. والكبل بينها وبين الأنبوب يحمل جهداً عالياً، فعازله المتشقق خطر على الناس وقد يشوّش على الراديو. المرسوم علبة في كل طرف من طرفي الجناح. مثال من الورشة: اشتكى الطيار من نقرة في السماعة مع كل ومضة، وتختفي حين يطفئ الوميض. لم يبدأ الفني بالراديو، بل فحص العلبة فوجد طرف سلكها الأرضي مرتخياً. ثبّته كما يحدد الدليل فسكتت النقرة.",
+ "description_en": "The strobe power supply (ATA 33) is a closed metal box between the wiring of the airplane and the flash tube. It takes a small current from the electrical bus, raises its voltage greatly, fills a capacitor inside it, then empties it into the tube again and again. So it works slowly and gives in an instant. Here is the danger: the capacitor may stay charged after the switch is off, so neither the box nor its cable is taken apart before the time that its maker specifies has passed. The cable between it and the tube carries a high voltage, so cracked insulation on it is a danger to people and may disturb the radio. The drawing shows one box in each wing tip. A shop example: the pilot complained of a click in the headset with every flash, which went away when he switched the strobe off. The technician did not begin with the radio but inspected the box, and found the end of its ground wire loose. He secured it as the manual says, and the click stopped.",
+ "location_ar": "في الرسم داخل طرف الجناح الأجوف، مثبتة على نهاية الجناح خلف الضوء الوامض، واحدة في كل جهة.",
+ "location_en": "In the drawing inside the hollow wing tip, fixed to the end of the wing behind the strobe light, one on each side.",
+ "mesh_nodes": [
+  "strobe_power_supply"
+ ],
+ "camera": {
+  "pos": [
+   0.51,
+   2.38,
+   5.93
+  ],
+  "target": [
+   0.19,
+   2.09,
+   5.35
+  ]
+ },
+ "explode": [
+  -0.02,
+  -0.02,
+  0.24
+ ],
+ "inspection_ar": [
+  "اقطع القدرة وانتظر الوقت المحدد من الصانع قبل أن تفك العلبة أو كبلها.",
+  "تأكد أن العلبة ثابتة بمساميرها، وأنها جافة، ولا أثر حرارة أو رائحة احتراق عليها.",
+  "تتبع الكبل إلى الأنبوب: لا احتكاك بحافة معدنية، ولا شق في العازل، والوصلة محكمة.",
+  "افحص طرف السلك الأرضي: معدن نظيف وتثبيت محكم."
+ ],
+ "inspection_en": [
+  "Cut the power and wait for the time specified by the maker before you undo the box or its cable.",
+  "Make sure that the box is held by its screws, that it is dry, and that it has no sign of heat or smell of burning.",
+  "Follow the cable to the tube: no rubbing on a metal edge, no crack in the insulation, and a tight connector.",
+  "Inspect the end of the ground wire: clean metal and a tight fastening."
+ ],
+ "pilot_notes_ar": [
+  "إن سمعت نقرة في السماعة بإيقاع الوميض فأطفئه لحظة: إن اختفت النقرة فاكتب ذلك في البلاغ، فهو يختصر البحث.",
+  "إن فتح قاطع الوميض مرة ثانية بعد إغلاقه فاتركه مفتوحاً وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "If you hear a click in the headset in the rhythm of the flash, switch the strobe off for a moment: if the click goes, write that in the report, because it shortens the search.",
+  "If the breaker of the strobe opens a second time after it was closed, leave it open and tell maintenance."
+ ],
+ "related": [
+  "strobe_lights",
+  "strobe_flash_tube",
+  "wingtip",
+  "light_switches"
+ ],
+ "lessons": [
+  "E093",
+  "E135"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-101; Chapter 11, p. 11-73"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-37 and 7-38; Section 6, p. 6-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-54 and 7-57; Section 6, p. 6-21"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-81"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان العلبة: واحدة داخل كل طرف من طرفي الجناح.",
+   "reason": "الدليلان لا يذكران العلبة؛ ذراع نظام الوميض في قائمة المعدات يقع عند الجناح لا عند الذيل، لكن العدد والمكان الدقيق يُطابقان مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل العلبة ومقاسها وتثبيتها ومسار كبلها.",
+   "reason": "من اختيار الرسم؛ يُطابق مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "المرسوم هو النوع الأقدم ذو أنبوب الزينون والمكثف، وليس نوع LED الأحدث.",
+   "reason": "AF يصف النوعين عموماً، والدليلان لا يذكران نوع هذا الضوء على 172S؛ النوع يختلف حسب سنة الصنع والتعديلات ويُطابق مع وثائق الطائرة."
+  },
+  {
+   "claim_ar": "الكبل أو الأرضي المرتخي قد يسبب نقرة في الراديو مع كل ومضة.",
+   "reason": "AF يصف تشويش الدوائر الكهربائية عموماً؛ الأعراض المذكورة هنا خبرة عامة وتُطابق مع فني إلكترونيات."
+  },
+  {
+   "claim_ar": "المكثف قد يبقى مشحوناً بعد إطفاء المفتاح، فيُنتظر الوقت الذي يحدده الصانع قبل اللمس.",
+   "reason": "AF p. 9-101 يذكر أن الومضة من تفريغ مكثف بجهد عالٍ، وGEN p. 12-81 يطلب تفريغ المكثف قبل فحصه، ولا يذكران مدة الانتظار ولا طريقة العمل في هذه الوحدة؛ تؤخذ من تعليمات صانع الضوء."
+  }
+ ]
+}

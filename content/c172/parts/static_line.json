@@ -1,0 +1,111 @@
+{
+ "id": "static_line",
+ "no": 437,
+ "section": 1,
+ "group": "FF",
+ "ata": "34",
+ "name_ar": "خط الضغط الساكن",
+ "name_en": "Static pressure line",
+ "function_ar": "أنبوب رفيع ينقل ضغط الهواء المحيط من الفتحة الساكنة إلى حاسوب بيانات الهواء والأجهزة.",
+ "function_en": "A thin tube that carries the pressure of the surrounding air from the static port to the air data computer and the instruments.",
+ "description_ar": "خط الضغط الساكن (Static pressure line, ATA 34) يبدأ خلف الفتحة الساكنة على يسار مقدمة الجسم، ويصعد بين الجلد والبطانة، ثم يعبر إلى ما وراء لوحة الأجهزة. وهو أكثر الخطوط عملاً: مقياس الارتفاع ومؤشر معدل الصعود ومؤشر السرعة كلها تأخذ منه. فإن أخطأت الثلاثة معاً فابدأ البحث به. ويتصل به فرع إلى صمام المصدر البديل، حتى يأخذ الضغط من المقصورة إن انسد الخارج. ومعظمه داخل المقصورة، لذلك يعمل الشق فيه كأن الصمام البديل مفتوح قليلاً: ضغط المقصورة أقل قليلاً من الخارج عادة، فيظهر الارتفاع والسرعة أعلى من الحقيقة. والعدو الثاني هو الماء. يتجمع في أخفض مكان من الخط، فتتأخر القراءات أو تقفز، وقد يتجمد في الجو البارد. مثال من الورشة: بعد ليلة ممطرة كان مقياس الارتفاع يصعد في قفزات. الفتحة كانت نظيفة، ووجد الفني ماءً في أخفض نقطة من الخط. أخرجه كما يحدد الدليل، ثم أجرى فحص التسرب.",
+ "description_en": "The static pressure line (ATA 34) begins behind the static port on the left of the forward fuselage and goes up between the skin and the lining, then crosses to the space behind the instrument panel. It is the line with the most work: the altimeter, the vertical speed indicator and the airspeed indicator all take from it. So if the three are wrong together, begin the search with it. A branch joins it to the alternate source valve, so that it takes the pressure of the cabin if the outside is blocked. Most of it is inside the cabin, so a crack in it acts as if the alternate valve were slightly open: the pressure of the cabin is usually a little lower than outside, so altitude and airspeed are shown higher than the truth. The second enemy is water. It collects at the lowest place of the line, so the readings lag or jump, and it may freeze in cold air. A shop example: after a rainy night the altimeter climbed in jumps. The port was clean, and the technician found water at the lowest point of the line. He removed it as the manual says, then made the leak test.",
+ "location_ar": "من خلف الفتحة الساكنة على يسار مقدمة الجسم، صعوداً خلف البطانة، ثم عبر الفراغ خلف لوحة الأجهزة.",
+ "location_en": "From behind the static port on the left of the forward fuselage, up behind the lining, then across the space behind the instrument panel.",
+ "mesh_nodes": [
+  "static_line"
+ ],
+ "camera": {
+  "pos": [
+   1.98,
+   1.96,
+   -1.41
+  ],
+  "target": [
+   1.08,
+   1.25,
+   -0.21
+  ]
+ },
+ "explode": [
+  0.12,
+  0.12,
+  0.1
+ ],
+ "inspection_ar": [
+  "افحص الوصلات عند الفتحة وعند التفرع وخلف اللوحة: محكمة، بلا شق ولا احتكاك.",
+  "ابحث عن الماء في أخفض مكان من الخط بعد مطر شديد أو غسل، وأخرجه كما يحدد الدليل.",
+  "تأكد أن الأنبوب يميل نحو مكان التصريف، وأنه لم ينخفض في الوسط بعد عمل خلف اللوحة.",
+  "بعد فتح أي وصلة يُجرى فحص التسرب المطلوب بجهاز معاير قبل الإعادة إلى الخدمة.",
+  "لا توجه هواءً نحو اللوحة والأجهزة موصولة: قد تتلف."
+ ],
+ "inspection_en": [
+  "Inspect the joints at the port, at the branch and behind the panel: tight, with no crack and no rubbing.",
+  "Look for water at the lowest place of the line after heavy rain or washing, and remove it as the manual says.",
+  "Make sure that the tube slopes toward the place where it drains, and that it has not sagged in the middle after work behind the panel.",
+  "After any joint is opened the required leak test is made with calibrated equipment before the return to service.",
+  "Do not send air toward the panel while the instruments are connected: they may be damaged."
+ ],
+ "pilot_notes_ar": [
+  "إن شككت بماء أو جليد في هذا الخط فاسحب مقبض المصدر البديل، كما يقول دليل الطائرة.",
+  "قبل الإقلاع قارن الارتفاع المعروض في الشاشة وفي المقياس الاحتياطي بارتفاع المطار."
+ ],
+ "pilot_notes_en": [
+  "If you suspect water or ice in this line, pull the alternate source knob, as the airplane's manual says.",
+  "Before takeoff compare the altitude on the display and on the standby altimeter with the elevation of the airport."
+ ],
+ "related": [
+  "static_port",
+  "alternate_static_valve",
+  "pitot_line",
+  "air_data_computer"
+ ],
+ "lessons": [
+  "E094",
+  "P028",
+  "P024",
+  "P258"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-59 and 7-64; Section 3, p. 3-30"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-41"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-12, 10-13 and 10-81; Figures 10-22 and 10-25"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-19 to 12-23"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, p. 8-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار الخط وقطره ومادته، ومكان التفرع إلى الصمام البديل.",
+   "reason": "الدليلان يذكران مواسير موصلة ولا يرسمان مسارها؛ المسار من اختيار الرسم ويُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "مكان التصريف في الخط الساكن على 172S، إن وجد.",
+   "reason": "AF وAC 43.13 يذكران مصارف في الأماكن المنخفضة عموماً؛ الدليلان لا يذكرانها، ولم تُرسم."
+  },
+  {
+   "claim_ar": "الرسم يبيّن الخط حتى حاسوب بيانات الهواء، ولا يبيّن الفروع إلى الأجهزة الاحتياطية.",
+   "reason": "مسار الفروع غير معروف من المصادر المقروءة."
+  },
+  {
+   "claim_ar": "تأخر القراءات أو قفزها بسبب ماء في أخفض مكان من الخط، والمثال المذكور.",
+   "reason": "AF p. 10-81 يقول إن الماء المحبوس يعطي قراءات غير دقيقة أو متقطعة، ولا يذكر التأخر والقفز بهذا الشكل؛ الوصف خبرة عامة ويُطابق مع دليل الصيانة."
+  }
+ ]
+}

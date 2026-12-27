@@ -1,0 +1,305 @@
+{
+ "id": "E221",
+ "track": "engineer",
+ "section": 1,
+ "module": "E24",
+ "order": 189,
+ "title_ar": "بعد ضربة المروحة: التوقف المفاجئ",
+ "title_en": "After a propeller strike: sudden stoppage",
+ "ata": [
+  "72",
+  "61"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يميّز بين التوقف المفاجئ وانخفاض الدورات المفاجئ، ويشرح لماذا يُفحص المحرك في الحالتين.",
+  "أن يتتبع مسار الصدمة من طرف الشفرة إلى المغناطيسين.",
+  "أن يرتّب الفحص من الخارج إلى الداخل بعد الضربة.",
+  "أن يرفض تشغيل المحرك «للتجربة» ويذكر السبب."
+ ],
+ "objectives_en": [
+  "Tell a sudden stoppage from a sudden reduction in speed, and explain why the engine is inspected in both cases.",
+  "Follow the path of the shock from the tip of the blade to the magnetos.",
+  "Put the inspection after a strike in order, from the outside to the inside.",
+  "Refuse to run the engine \"to try it\", and give the reason."
+ ],
+ "summary_ar": "ماذا تفعل الصدمة بخط من القطع التي تدور معاً: الشفرة، وعمود المرفق، والتروس، والمغناطيسان. ولماذا لا يعود المحرك إلى الطيران قبل فحص يحدده صانعه، ولو بدا سليماً.",
+ "summary_en": "What the shock does to a line of parts that turn together: the blade, the crankshaft, the gears and the magnetos. And why the engine does not fly again before the inspection its maker sets out, even if it looks whole.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "«المحرك يعمل، فلماذا نفحصه؟»",
+   "heading_en": "\"The engine runs, so why inspect it?\"",
+   "text": "في أثناء السير على الأرض انزلقت العجلة الأمامية لطائرة 172S في حفرة، فضربت المروحة حافة الإسفلت وتوقف المحرك في لحظة. شفرة انحنى طرفها، ولا أثر آخر. قال المالك: «نبدّل المروحة ونطير». والمحرك قد يعمل فعلاً بعد التبديل، وهنا الخطر.\n\nالدرس E065 قال لك ألا تحكم على المحرك بالنظر بعد الضربة. هنا نتتبع الصدمة قطعة قطعة لنعرف أين تختبئ.",
+   "text_en": "While taxiing, the nose wheel of a 172S dropped into a hole; the propeller struck the edge of the asphalt and the engine stopped in an instant. The tip of one blade is bent, and there is no other mark. \"Change the propeller and let us fly,\" said the owner. The engine may indeed run after the change, and that is the danger.\n\nLesson E065 told you not to judge the engine by its looks after a strike. Here we follow the shock part by part, to know where it hides."
+  },
+  {
+   "type": "text",
+   "heading": "توقف مفاجئ أم انخفاض مفاجئ؟",
+   "heading_en": "Sudden stoppage or sudden reduction?",
+   "text": "التوقف المفاجئ (Sudden stoppage) هو أن تهبط الدورات إلى الصفر في أقل من دورة واحدة للمروحة. سببه شفرة ضربت شيئاً، أو محرك التصقت قطعه من الداخل.\n\nوانخفاض الدورات المفاجئ (Sudden reduction in speed) أخف في الغالب: تضرب الشفرة شيئاً ثم تتجاوزه، ويستعيد المحرك دوراته ويستمر. لكنه يستدعي الفحص أيضاً. وكلما كانت الدورات أعلى لحظة الضربة كانت الصدمة أشد.\n\nولا يشترط أن يكون الشيء صلباً. ملامسة عشب طويل أو ماء أو ثلج تبطئ المروحة لحظة، وتستحق هي أيضاً الفحص الذي تطلبه تعليمات الصانع. لذلك يبدأ الإبلاغ من الطيار: ما الذي ضربته المروحة، وكم كانت الدورات، وهل توقف المحرك؟",
+   "text_en": "A sudden stoppage means that the rpm falls to zero in less than one turn of the propeller. Its cause is a blade that struck something, or an engine that seized inside.\n\nA sudden reduction in speed is usually milder: the blade strikes something and gets past it, and the engine recovers its rpm and goes on. But it calls for an inspection too. The higher the rpm at the moment of the strike, the harder the shock.\n\nThe object need not be hard. Touching tall grass, water or snow slows the propeller for a moment, and it too calls for the inspection that the maker's instructions ask for. So the report begins with the pilot: what did the propeller hit, what was the rpm, did the engine stop?"
+  },
+  {
+   "type": "text",
+   "heading": "مسار الصدمة",
+   "heading_en": "The path of the shock",
+   "text": "في محرك 172S المروحة مثبتة على شفة عمود المرفق (Crankshaft flange) مباشرة، بلا علبة تخفيض بينهما. فالضربة تصل إلى العمود كاملة.\n\nالشفرة تتوقف، والعمود الثقيل يريد أن يكمل دورته، فيُلوى العمود ويُثنى عند مقدمته. وفي مؤخرة العمود ترس يدير سلسلة تروس داخل علبة الملحقات، والتروس تدير المغناطيسين ومضخات وعمود الكامات. كل هذه القطع كانت تدور، وكل واحدة تريد أن تكمل دورانها. فالسن الواحد من الترس يحمل في لحظة ما لم يُصنع ليحمله.\n\nلهذا تذكر وثيقة FAA أن التوقف المفاجئ قد يضر تروس قسم الملحقات، واستقامة عمود المرفق، والملحقات نفسها، ومنها المغناطيسان. وفي المحركات التي تحمل أثقالاً موازنة متحركة على عمودها تُفحص هذه الأثقال أيضاً.",
+   "text_en": "On the 172S engine the propeller is bolted straight to the crankshaft flange, with no reduction gearbox between them. So the blow reaches the shaft in full.\n\nThe blade stops while the heavy crankshaft wants to finish its turn, so the shaft is twisted, and bent at its front. At the back of the shaft a gear drives a train of gears inside the accessory housing, and the gears drive the magnetos, pumps and the camshaft. All these parts were turning, and each wants to go on turning. So a single gear tooth carries, for a moment, what it was never made to carry.\n\nThat is why an FAA document says that a sudden stoppage may harm the gear train of the accessory section, the alignment of the crankshaft, and the accessories themselves, the magnetos among them. On engines that carry movable counterweights on the crankshaft, these are inspected too."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "shock_path",
+   "caption": "كل ما يدور مع المروحة يتلقى الصدمة معها. الانحناء والشق مكبّران كثيراً",
+   "caption_en": "Everything that turns with the propeller takes the shock with it. The bend and the crack are much enlarged",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "خط واحد يدور معاً: المروحة، وعمود المرفق، والتروس في المؤخرة، ثم المغناطيسان.",
+     "text_en": "One line that turns together: the propeller, the crankshaft, the gears at the back, and then the magnetos."
+    },
+    {
+     "at": 0.13,
+     "show": 0.275,
+     "text": "شفرة تضرب حافة صلبة، فيتوقف الخط كله في أقل من دورة، وينثني طرف الشفرة.",
+     "text_en": "A blade strikes a hard edge, the whole line stops in less than one turn, and the tip of the blade bends."
+    },
+    {
+     "at": 0.29,
+     "show": 0.5,
+     "text": "الصدمة تجري إلى الخلف: من الشفرة إلى شفة العمود، ثم العمود، ثم أسنان التروس، ثم المغناطيسين.",
+     "text_en": "The shock runs backward: from the blade to the flange, then the shaft, then the teeth of the gears, then the magnetos."
+    },
+    {
+     "at": 0.55,
+     "show": 0.665,
+     "text": "المحرك المغلق من الخارج يبدو سليماً، ولا علامة إلا على المروحة.",
+     "text_en": "Closed, and seen from outside, the engine looks whole, with no mark except on the propeller."
+    },
+    {
+     "at": 0.69,
+     "show": 0.8,
+     "text": "انظر من خلال العلبة: مقدمة العمود انحنت، وفي ترس خلفي سن متشقق. لا يظهر هذا إلا بالفحص.",
+     "text_en": "Look through the case: the front of the shaft is bent, and a gear at the back has a cracked tooth. Only an inspection shows this."
+    },
+    {
+     "at": 0.825,
+     "show": 1,
+     "text": "لذلك يُفك الخط ويُفحص كل جزء منه كما يحدد الصانع، ثم يعود المحرك إلى الخدمة.",
+     "text_en": "So the line is taken apart and every part of it is inspected as the maker sets out, and then the engine returns to service."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المروحة وعمود المرفق وعلبة الملحقات والمغناطيسان وقاعدة المحرك",
+   "label_en": "Show on the aircraft: propeller, crankshaft, accessory housing, magnetos and engine mount",
+   "parts": [
+    "propeller",
+    "crankshaft",
+    "accessory_housing",
+    "magnetos",
+    "engine_mount"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "الفحص من الخارج إلى الداخل",
+   "title_en": "The inspection, from the outside in",
+   "items": [
+    "أوقف الطائرة عن الطيران، واكتب ما حدث في السجل، وافتح تعليمات صانع المحرك وصانع المروحة الخاصة بالضربة.",
+    "افحص ما حول المحرك: غطاءه، وقاعدته وعوازل الاهتزاز فيها، والجدار الناري وثقوب براغيه.",
+    "أرسل المروحة إلى محطة إصلاح معتمدة. تقويمها في الساحة ممنوع، لأنه قد يخفي الضرر.",
+    "افحص شفة العمود بحثاً عن التواء أو شق، وقِس استقامتها بمقياس الساعة كما في الدرس E117.",
+    "صرّف الزيت وصفِّه، وافتح المرشح وافحص المصفاة. البرادة الثقيلة تعني محركاً يُنزل.",
+    "افحص علبة المرفق من الخارج، ومواضع تثبيت الأسطوانات عليها، بحثاً عن شقوق أو تسرب زيت.",
+    "انزع الملحقات وافحص التروس سناً سناً، وافحص المغناطيسين بتعليمات صانعهما.",
+    "افتح علبة المرفق إذا طلبت التعليمات ذلك، وافحص عمود المرفق وأذرع التوصيل بالفحص غير الإتلافي."
+   ],
+   "items_en": [
+    "Ground the airplane, write in the record what happened, and open the instructions of the engine maker and the propeller maker for a strike.",
+    "Inspect what surrounds the engine: the cowling, the mount and its vibration isolators, the firewall and its bolt holes.",
+    "Send the propeller to an approved repair station. Straightening it on the ramp is forbidden, because it can hide the damage.",
+    "Inspect the crankshaft flange for twist or cracks, and measure how true it runs with a dial indicator, as in lesson E117.",
+    "Drain and strain the oil, open the filter and check the screen. Heavy particles mean an engine that comes off.",
+    "Look over the outside of the crankcase, and the places where the cylinders are held to it, for cracks or oil leaks.",
+    "Remove the accessories, inspect the gears tooth by tooth, and inspect the magnetos by their maker's instructions.",
+    "Open the crankcase if the instructions call for it, and inspect the crankshaft and the connecting rods by nondestructive testing."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تجربة على حساب الفحص",
+   "title_en": "No trial run in place of the inspection",
+   "text": "محرك يدور بنعومة على الأرض قد يحمل سناً متشققاً أو عموداً بدأ فيه شق. والشق قد يكبر مع الدوران حتى تنكسر القطعة، ربما في الإقلاع. إن كان لصانع المحرك تعليمات فهي التي تحدد الفك والفحص. وإن لم تكن، فوثيقة FAA تطلب فتح علبة المحرك وفحص كل قطعة رئيسية فيه. هذا الدرس تعليمي ولا يحل محل تلك التعليمات.",
+   "text_en": "An engine that turns smoothly on the ground may carry a cracked tooth or a shaft in which a crack has begun. A crack may grow as the engine turns until the part breaks, perhaps on takeoff. If the engine maker has instructions, they set out the dismantling and the inspection. If there are none, the FAA document asks for the engine case to be opened and every major part inspected. This lesson is educational and does not take the place of those instructions."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا يكفي قياس واحد؟",
+   "heading_en": "Why is one measurement not enough?",
+   "text": "قياس استقامة الشفة سريع ومغرٍ. إن خرج عن حد الصانع أُنزل المحرك وانتهى السؤال. لكن إن بقي ضمن الحد فقد عرفت شيئاً واحداً: مقدمة العمود لم تنثنِ. لم تعرف شيئاً عن سن في ترس خلفي، ولا عن شق دقيق في العمود، ولا عن المغناطيسين.\n\nوالعكس صحيح أيضاً: زيت نظيف اليوم لا يبرئ المحرك، لأن السن المتشقق لم ينكسر بعد فلم يترك برادة. كل فحص يجيب عن سؤاله وحده، ولهذا هي قائمة كاملة.",
+   "text_en": "Measuring how true the flange runs is quick and tempting. If it is outside the maker's limit, the engine comes off and the question is closed. But if it is within the limit you have learned one thing only: the front of the shaft is not bent. You have learned nothing about a tooth of a gear at the back, nor about a fine crack in the shaft, nor about the magnetos.\n\nThe reverse holds too: clean oil today does not clear the engine, because a cracked tooth has not broken yet and so has left no filings. Each check answers its own question only, and that is why the list is a full one."
+  },
+  {
+   "type": "check",
+   "q_ar": "مروحة لمست عشباً طويلاً في مدرج ترابي، واستمر المحرك يدور، ولا أثر على الشفرات. هل ينتهي الأمر هنا؟",
+   "q_en": "A propeller touched tall grass on a dirt strip, the engine went on turning, and the blades show no mark. Does the matter end here?",
+   "a_ar": "لا. تباطؤ المروحة لحظة قد يحمّل العمود والتروس. يُبلَّغ عنه ويُكتب، وتُفحص المروحة والمحرك بحسب تعليمات الصانع أو نشراته.",
+   "a_en": "No. Slowing the propeller for a moment may load the shaft and the gears. It is reported and written down, and the propeller and engine are inspected as the maker's instructions or bulletins say."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء تبديل المروحة وحدها، فهي القطعة التي يُرى ضررها. ثم ألا يُبلَّغ عن ضربة «خفيفة». ثم الاكتفاء بفحص واحد جاء سليماً. ثم نسيان قاعدة المحرك والجدار الناري، وهما اللذان أمسكا بالمحرك لحظة الصدمة.\n\nالخلاصة: كل ما كان يدور مع المروحة تلقى الصدمة معها. اتبع الخط من الشفرة إلى الشفة، فالعمود، فالتروس، فالمغناطيسين. ولا يعود المحرك إلى الخدمة إلا بعد الفحص الذي يحدده صانعه، مكتوباً في السجل.",
+   "text_en": "The commonest mistake is to change the propeller only, because it is the part whose damage shows. Then not to report a \"light\" strike. Then to stop at one check that came out good. Then to forget the engine mount and the firewall, which held the engine at the moment of the shock.\n\nIn short: everything that was turning with the propeller took the shock with it. Follow the line from the blade to the flange, the shaft, the gears and the magnetos. The engine returns to service only after the inspection its maker sets out, written in the record."
+  }
+ ],
+ "key_terms": [
+  "prop_strike",
+  "sudden_stoppage",
+  "crankshaft_flange",
+  "crankshaft",
+  "gear",
+  "accessory_gear_train",
+  "magneto",
+  "counterweight",
+  "dial_indicator",
+  "ndi"
+ ],
+ "facts_used": [],
+ "parts": [
+  "propeller",
+  "crankshaft",
+  "accessory_housing",
+  "magnetos",
+  "engine_mount"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما التوقف المفاجئ للمحرك؟",
+   "q_en": "What is a sudden stoppage of the engine?",
+   "choices_ar": [
+    "إطفاء المحرك بذراع الخليط",
+    "هبوط الدورات إلى الصفر في أقل من دورة واحدة للمروحة",
+    "انخفاض الدورات عند فحص المغناطيس",
+    "توقف المحرك من نفاد الوقود"
+   ],
+   "choices_en": [
+    "Shutting the engine down with the mixture control",
+    "The rpm falling to zero in less than one turn of the propeller",
+    "The rpm drop of a magneto check",
+    "The engine stopping for lack of fuel"
+   ],
+   "answer": 1,
+   "explain_ar": "العبرة بسرعة التوقف. الإطفاء العادي أو نفاد الوقود يترك العمود يتباطأ على دورات كثيرة، فلا صدمة.",
+   "explain_en": "What counts is how quickly it stops. A normal shutdown or lack of fuel lets the shaft slow over many turns, so there is no shock."
+  },
+  {
+   "q_ar": "لماذا قد تتشقق أسنان تروس الملحقات في مؤخرة المحرك مع أن الضربة في المقدمة؟",
+   "q_en": "Why may the teeth of the accessory gears at the back of the engine crack, although the blow was at the front?",
+   "choices_ar": [
+    "لأن المغناطيسين وبقية القطع الدائرة تريد أن تكمل دورانها والعمود توقف",
+    "لأن الزيت يبرد فجأة",
+    "لأن الجدار الناري يضغط عليها",
+    "لأنها مصنوعة من الألمنيوم"
+   ],
+   "choices_en": [
+    "Because the magnetos and the other turning parts want to go on turning while the shaft has stopped",
+    "Because the oil cools suddenly",
+    "Because the firewall presses on them",
+    "Because they are made of aluminum"
+   ],
+   "answer": 0,
+   "explain_ar": "القطعة الدائرة لا تتوقف من تلقاء نفسها. الذي يوقفها هو سن الترس، فيحمل الصدمة كلها.",
+   "explain_en": "A turning part does not stop by itself. It is the gear tooth that stops it, so the tooth carries the whole shock."
+  },
+  {
+   "q_ar": "قيست شفة العمود بعد الضربة فجاءت ضمن الحد. ماذا يعني ذلك؟",
+   "q_en": "The flange was measured after the strike and is within the limit. What does that mean?",
+   "choices_ar": [
+    "المحرك سليم ويعود إلى الخدمة",
+    "المروحة سليمة أيضاً",
+    "لا حاجة إلى الكتابة في السجل",
+    "مقدمة العمود لم تنثنِ، وتبقى بقية القائمة"
+   ],
+   "choices_en": [
+    "The engine is sound and returns to service",
+    "The propeller is sound too",
+    "There is no need to write in the record",
+    "The front of the shaft is not bent, and the rest of the list remains"
+   ],
+   "answer": 3,
+   "explain_ar": "الفحص يجيب عن سؤاله وحده. التروس والمغناطيسان والشقوق الدقيقة لها فحوصها.",
+   "explain_en": "A check answers its own question only. Gears, magnetos and fine cracks have checks of their own."
+  },
+  {
+   "q_ar": "لا تجد عند صانع محرك قديم تعليمات للتوقف المفاجئ. ماذا تقول وثيقة FAA؟",
+   "q_en": "You find no sudden-stoppage instructions from the maker of an old engine. What does the FAA document say?",
+   "choices_ar": [
+    "يُشغَّل المحرك ساعة، فإن عمل فهو صالح",
+    "تُبدَّل المروحة والزيت فقط",
+    "تُفتح علبة المحرك، وتُفحص كل قطعة رئيسية بالنظر أو بالفحص غير الإتلافي",
+    "يُفحص مغناطيس واحد"
+   ],
+   "choices_en": [
+    "Run the engine for an hour, and if it works it is good",
+    "Change only the propeller and the oil",
+    "Open the engine case and inspect every major part visually or by nondestructive testing",
+    "Inspect one magneto"
+   ],
+   "answer": 2,
+   "explain_ar": "غياب التعليمات لا يعني غياب الفحص، بل يعني فحصاً أوسع.",
+   "explain_en": "The lack of instructions does not mean the lack of an inspection; it means a wider one."
+  },
+  {
+   "q_ar": "أي سؤال هو الأهم للطيار بعد أن لمست المروحة شيئاً واستمر المحرك يدور؟",
+   "q_en": "The propeller touched something and the engine went on turning. Which question to the pilot matters most?",
+   "choices_ar": [
+    "كم لتراً في الخزان؟",
+    "ماذا لمست المروحة، وكم كانت الدورات عندها؟",
+    "هل كان الراديو يعمل؟",
+    "كم راكباً معك؟"
+   ],
+   "choices_en": [
+    "How many liters are in the tank?",
+    "What did the propeller touch, and what was the rpm then?",
+    "Was the radio working?",
+    "How many passengers were with you?"
+   ],
+   "answer": 1,
+   "explain_ar": "شدة الصدمة تكبر مع الدورات ومع صلابة ما ضربته الشفرة، وهذا يوجّه الفحص.",
+   "explain_en": "The shock grows with the rpm and with the hardness of what the blade hit, and that guides the inspection."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, pp. 8-1 to 8-3 (piston engine sudden stoppage inspection; direct drive engines, preliminary and internal inspection; engine mount; accessory and drive inspection; note on tall grass, water or snow), pp. 8-31 and 8-39 (never straighten a damaged propeller; field straightening can conceal damage)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, pp. 8-1 to 8-2 (engine sudden stoppage or propeller strike, sudden reduction in speed)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, p. 7-20 (propeller after a ground strike or sudden stoppage)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, p. 1-4 (engine type: direct drive)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

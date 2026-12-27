@@ -1,0 +1,7 @@
+[
+ {"id": "electrical_connector", "en": "Electrical connector (plug and receptacle)", "ar": "الموصل الكهربائي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ قابس على الحزمة ومقبس على الوحدة"},
+ {"id": "pin_contact", "en": "Pin contact", "ar": "الدبوس", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نقطة تلامس تدخل في التجويف"},
+ {"id": "socket_contact", "en": "Socket contact", "ar": "التجويف", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نقطة تلامس يدخل فيها الدبوس"},
+ {"id": "connector_key", "en": "Connector key (polarization)", "ar": "نتوء التوجيه", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يسمح بزاوية تركيب واحدة"},
+ {"id": "backshell", "en": "Backshell", "ar": "الغلاف الخلفي", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يحمل مشبك تخفيف الشد خلف الموصل"}
+]

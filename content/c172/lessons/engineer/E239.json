@@ -1,0 +1,342 @@
+{
+ "id": "E239",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 206,
+ "title_ar": "دق البرشام والحكم عليه",
+ "title_en": "Driving a rivet and judging it",
+ "ata": [
+  "51",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصف ما يحدث للساق أثناء الدق بالترتيب",
+  "أن يحسب طول البرشامة بالأقطار من طول القبضة",
+  "أن يرتب خطوات الدق ويذكر دور السندان والقالب",
+  "أن يحكم على الرأس المشكَّل بالعرض والارتفاع والشكل",
+  "أن يربط كل عيب بسببه ويقرر الاستبدال"
+ ],
+ "objectives_en": [
+  "Describe in order what happens to the shank during driving",
+  "Work out the rivet length in diameters from the grip length",
+  "Put the driving steps in order and say what the bar and the set do",
+  "Judge a shop head by its width, height and shape",
+  "Match each fault to its cause and decide on replacement"
+ ],
+ "summary_ar": "ثوانٍ قليلة من الضرب تقرر هل تحمل البرشامة. ترى الساق تنتفخ أولاً فتملأ الثقب، ثم يتكون الرأس المشكَّل، وتتعلم قياسه بأقطار الساق، وتعرف سبب الرأس المائل والمتشقق والفراغ بين الصفيحتين.",
+ "summary_en": "A few seconds of blows decide whether a rivet will carry. You see the shank swell first and fill the hole, then the shop head form; you learn to measure it in shank diameters, and what causes a sloping head, a cracked head and a gap between the sheets.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثوانٍ قليلة، ثم لا رجعة",
+   "heading_en": "A few seconds, then no way back",
+   "text": "الثقب نظيف، والبرشامة صحيحة، والمسافات مضبوطة. بقي أن تضغط الزناد ثوانيَ قليلة. في هذه الثواني يتقرر كل شيء: هل تملأ الساق ثقبها؟ وهل يمسك الرأس الجديد الصفيحتين؟ وإذا أخطأت فلن تصلح البرشامة، بل ستخلعها.\n\nهذا الدرس عن أمرين: ماذا يفعل المعدن أثناء الدق، وكيف تحكم على النتيجة بعينك وبمقياس بسيط.",
+   "text_en": "The hole is clean, the rivet is right and the distances are correct. What is left is to press the trigger for a few seconds. In those seconds everything is decided: does the shank fill its hole, and does the new head hold the two sheets? If you get it wrong, you do not repair the rivet; you take it out.\n\nThis lesson is about two things: what the metal does while it is driven, and how to judge the result with your eye and a simple gauge."
+  },
+  {
+   "type": "text",
+   "heading": "ضربتان متعاكستان",
+   "heading_en": "Two opposite blows",
+   "text": "من فوق تضرب مطرقة البرشام (Rivet gun) الرأس المصنوع ضربات سريعة بالهواء المضغوط. ومن تحت يقف سندان البرشمة (Bucking bar)، وهو كتلة فولاذ ثقيلة ملساء. تدفع المطرقة البرشامة إلى السندان، فيرتد السندان ويدفعها إلى أعلى. وبين الضربتين تنعصر الساق.\n\nويحدث ذلك بترتيب. أولاً تنتفخ الساق فتملأ الثقب كله. ثم يتسع طرفها البارز ويقصر، فيصير الرأس المشكَّل (Shop head). لذلك لا يكفي أن يبدو الرأس جميلاً. ملء الثقب هو الذي يمنع الصفيحتين من الانزلاق.",
+   "text_en": "From above, the rivet gun strikes the manufactured head with fast blows driven by compressed air. From below stands the bucking bar, a heavy, smooth block of steel. The gun pushes the rivet onto the bar; the bar bounces and pushes it back up. Between the two blows the shank is squeezed.\n\nThis happens in order. First the shank swells and fills the whole hole. Then its protruding end grows wider and shorter and becomes the shop head. So it is not enough for the head to look nice. Filling the hole is what keeps the two sheets from sliding."
+  },
+  {
+   "type": "text",
+   "heading": "الطول قبل الضرب",
+   "heading_en": "The length comes before the blow",
+   "text": "الرأس الجديد يُصنع من المعدن الزائد خارج الثقب. فطول الساق يساوي طول القبضة (Grip length)، أي سماكة الصفائح كلها، ومعه نحو قطر ونصف للرأس.\n\nساق أطول من اللازم تنثني تحت الضرب بدل أن تنتفخ. وساق أقصر لا تكفي لرأس كامل. وعلامة القياس بعد الدق سهلة الحفظ: عرض الرأس المشكَّل قطر ونصف، وارتفاعه نصف قطر. هذا هو الشكل المفضل، وللحدود جدول في كتاب هيكل الطائرة يختلف قليلاً مع السبيكة.",
+   "text_en": "The new head is made from the extra metal outside the hole. So the shank length equals the grip length, which is the thickness of all the sheets, plus about one and a half diameters for the head.\n\nA shank that is too long bends under the blows instead of swelling. One that is too short does not give a full head. The size to look for afterward is easy to remember: the shop head is one and a half diameters wide and half a diameter high. This is the preferred shape; the limits are in a table of the airframe handbook and change a little with the alloy."
+  },
+  {
+   "type": "steps",
+   "title": "قبل الزناد",
+   "title_en": "Before the trigger",
+   "items": [
+    "تأكد أن الثقوب متطابقة، بلا نتوءات ولا رايش بين الصفيحتين.",
+    "ثبّت الصفائح بمثبتات مؤقتة على جانبي مكان الدق، حتى لا يبقى بينها فراغ.",
+    "اختر قالب البرشام (Rivet set)، وهو القطعة التي تلامس الرأس. الأصغر من الرأس يترك أثراً عليه، والأكبر يعلّم القشرة حوله.",
+    "اختر سنداناً يصل إلى المكان ويناسب وزنه البرشامة. الخفيف لا يعصرها كما يجب، والثقيل يدفع الصفيحة.",
+    "جرّب قوة المطرقة على قطعة خشب، واضبطها قبل أن تلمس الطائرة."
+   ],
+   "items_en": [
+    "Check that the holes line up, with no burrs and no chips between the sheets.",
+    "Clamp the sheets with temporary fasteners on both sides of the place, so that no gap is left between them.",
+    "Choose the rivet set, the piece that touches the head. One smaller than the head marks the head; a larger one marks the skin around it.",
+    "Choose a bucking bar that reaches the place and whose weight suits the rivet. A light one does not squeeze it properly; a heavy one pushes the sheet.",
+    "Try the force of the gun on a block of wood and adjust it before you touch the aircraft."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أثناء الدق",
+   "heading_en": "While driving",
+   "text": "المطرقة عمودية على السطح وملتصقة بالرأس، ووجه السندان عمودي على الساق. ابدأ ببطء، ثم أكمل بدفعة واحدة متصلة. إن بدأت بسرعة انزلق القالب، فيترك على الرأس حزّاً مقوساً، أو على القشرة هلالاً.\n\nولا تطل. كل ضربة تقسّي البرشامة، كما في الدرس E236. مطرقة ضعيفة تعمل طويلاً تعطيك برشامة قاسية لم يكتمل رأسها.\n\nواترك وزن السندان يعمل، ولا تضغط به بقوة. لكن لا ترفعه قبل أن تتوقف المطرقة، وإلا فقد يخترق قالب البرشام الصفيحة.",
+   "text_en": "The gun is perpendicular to the surface and snug on the head, and the face of the bar is square to the shank. Start slowly, then finish in one continuous burst. If you start fast, the set slips and leaves a curved cut on the head or a crescent on the skin.\n\nDo not take long. Every blow hardens the rivet, as in lesson E236. A weak gun working for a long time gives you a hard rivet whose head is not complete.\n\nLet the weight of the bar do the work, and do not press hard with it. But do not take it away before the gun has stopped, or the rivet set may be driven through the sheet."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "لغة الطرق",
+   "title_en": "The tap code",
+   "text": "داخل جناح 172S قد يمسك زميلك السندان عبر فتحة فحص، وأنت في الخارج لا ترى الرأس المشكَّل. فيطرق بالسندان على الهيكل. طرقة واحدة: لم يكتمل، أكمل. طرقتان: جيد. ثلاث: سيئ، يُخلع. اتفقا على المعنى قبل البدء، فقد يختلف من ورشة إلى أخرى.",
+   "text_en": "Inside the wing of a 172S your colleague may hold the bar through an inspection opening, while you, outside, cannot see the shop head. So he taps the bar on the structure. One tap: not complete, go on. Two taps: good. Three: bad, it comes out. Agree on the meaning before you start, because it may differ from shop to shop."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المطرقة ليست لعبة",
+   "title_en": "The gun is not a toy",
+   "text": "لا توجّه المطرقة إلى أحد أبداً. ولا تضغط الزناد إلا والقالب ملتصق ببرشامة أو بخشب، فقد ينطلق كالقذيفة. وافصل خرطوم الهواء حين تتركها. والبس واقي العينين وواقي الأذنين: صوتها يضر السمع ولو لوقت قصير.",
+   "text_en": "Never point the gun at anyone. Do not press the trigger unless the set is held against a rivet or a block of wood, because it may fly out like a shot. Disconnect the air hose when you put it down. Wear eye and ear protection: its noise harms hearing even in a short time."
+  },
+  {
+   "type": "steps",
+   "title": "احكم على البرشامة",
+   "title_en": "Judge the rivet",
+   "items": [
+    "الرأس المشكَّل: مستدير، ومستوٍ، وفي الوسط، وبلا شقوق. قس عرضه وارتفاعه بمقياس البرشام.",
+    "رأس مائل: كان السندان مائلاً أو انزلق.",
+    "رأس رقيق عريض وفي حافته شقوق: دق زائد، أو ضغط زائد بالسندان.",
+    "فراغ بين الصفيحتين: لم تكونا مثبتتين، فانتفخت الساق بينهما ومنعتهما من التلاصق.",
+    "ساق منثنية: طول غير مناسب، أو سندان لم يثبت.",
+    "الرأس المصنوع والقشرة حوله: بلا أثر قالب ولا انخفاض. ولا تدور البرشامة ولا تتحرك."
+   ],
+   "items_en": [
+    "The shop head: round, flat, centered and without cracks. Measure its width and height with a rivet gauge.",
+    "A sloping head: the bar was tilted, or it slipped.",
+    "A thin, wide head with cracks at its rim: too much driving, or too much pressure on the bar.",
+    "A gap between the sheets: they were not clamped, so the shank swelled between them and kept them apart.",
+    "A bent shank: the wrong length, or a bar that was not held steady.",
+    "The manufactured head and the skin around it: no mark of the set and no hollow. The rivet neither turns nor moves."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "drive_rivet",
+   "caption": "برشامة واحدة في مقطع: دق صحيح، ثم ثلاثة عيوب. في الدائرة الرأس المشكَّل من تحت. الحركة مبطّأة.",
+   "caption_en": "One rivet cut through: driven correctly, then three faults. The circle shows the shop head from below. The movement is slowed down.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "قبل الدق: حول الساق فراغ صغير في الثقب، ويبرز منها قطر ونصف. المطرقة على الرأس، والسندان تحت الساق.",
+     "text_en": "Before driving: there is a small gap around the shank in the hole, and one and a half diameters stick out. The gun is on the head, the bar under the shank."
+    },
+    {
+     "at": 0.14,
+     "show": 0.27,
+     "text": "الضربات من فوق، والسندان يردّها من تحت. تنتفخ الساق أولاً فتملأ الثقب، ولم يتكون الرأس بعد.",
+     "text_en": "The blows come from above and the bar returns them from below. First the shank swells and fills the hole; the head has not formed yet."
+    },
+    {
+     "at": 0.3,
+     "show": 0.45,
+     "text": "ثم يقصر الطرف البارز ويتسع. الرأس الجيد عرضه قطر ونصف وارتفاعه نصف قطر، مستدير ومستوٍ.",
+     "text_en": "Then the protruding end gets shorter and wider. A good head is one and a half diameters wide and half a diameter high, round and flat."
+    },
+    {
+     "at": 0.5,
+     "show": 0.61,
+     "text": "عيب أول: السندان مائل، فخرج الرأس مائلاً، سميكاً من جهة ورقيقاً من الأخرى.",
+     "text_en": "First fault: the bar was tilted, so the head came out sloping, thick on one side and thin on the other."
+    },
+    {
+     "at": 0.66,
+     "show": 0.77,
+     "text": "عيب ثانٍ: دق زائد. صار الرأس رقيقاً وعريضاً، وتشققت حافته لأن المعدن قسا.",
+     "text_en": "Second fault: too much driving. The head has become thin and wide, and its rim has cracked because the metal hardened."
+    },
+    {
+     "at": 0.82,
+     "show": 0.94,
+     "text": "عيب ثالث: الصفيحتان لم تكونا مثبتتين. انتفخت الساق في الفراغ بينهما وأبقتهما متباعدتين. العلاج في العيوب الثلاثة: استبدال.",
+     "text_en": "Third fault: the sheets were not clamped. The shank swelled in the gap between them and holds them apart. The remedy for all three faults: replace."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأضلاع داخل الجناح، والأغطية التي يصل منها السندان",
+   "label_en": "Show on the aircraft: the ribs inside the wing, and the covers through which the bar gets in",
+   "parts": [
+    "wing_skin",
+    "wing_rib",
+    "wing_inspection_plate"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "تُكمَل أم تُستبدل؟",
+   "heading_en": "Finish it or replace it?",
+   "text": "الرأس الذي لم يكتمل بعد قد يُكمَل فوراً بدفعة قصيرة. أما الرأس المائل أو المتشقق أو المسطّح أكثر من اللازم فلا تنفعه ضربة أخرى. المعدن قسا، والضرب يزيد الشقوق. والعلاج في كتاب الهيكل واحد لكل العيوب: استبدل البرشامة. وكيف تخلعها بلا ضرر؟ في الدرس E240.",
+   "text_en": "A head that is not complete yet may be finished at once with a short burst. But a head that slopes, is cracked or is flattened too much is not helped by another blow. The metal has hardened, and striking makes the cracks grow. The airframe handbook has one remedy for all these faults: replace the rivet. How do you take it out without harm? In lesson E240."
+  },
+  {
+   "type": "check",
+   "q_ar": "الرأس المشكَّل مستدير وبالقياس الصحيح، لكن شريحة رقيقة تدخل بين الصفيحتين قرب البرشامة. هل تقبلها؟",
+   "q_en": "The shop head is round and the right size, but a thin feeler blade goes in between the sheets near the rivet. Do you accept it?",
+   "a_ar": "لا. الساق انتفخت في الفراغ بين الصفيحتين، فصارت تبعدهما بدل أن تضمهما. تُستبدل، ويُثبَّت العمل جيداً قبل البرشامة الجديدة.",
+   "a_en": "No. The shank swelled into the gap between the sheets, so it holds them apart instead of together. Replace it, and clamp the work well before the new rivet."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الحكم على الرأس من الخارج وحده. قد يكون العيب في الجهة التي لا تراها.\n\nثانياً: محاولة تعديل رأس مائل بضربة من الجنب.\n\nثالثاً: برشامة أطول «ليكون الرأس أكبر».\n\nرابعاً: دق صف كامل قبل فحص البرشامة الأولى.",
+   "text_en": "First: judging only the outside head. The fault may be on the side you do not see.\n\nSecond: trying to straighten a sloping head with a blow from the side.\n\nThird: a longer rivet \"for a bigger head\".\n\nFourth: driving a whole row before checking the first rivet."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الساق تنتفخ أولاً ثم يتكون الرأس. الطول طول القبضة ومعه قطر ونصف. والرأس الجيد عرضه قطر ونصف وارتفاعه نصف قطر، مستدير ومستوٍ وبلا شقوق. مطرقة عمودية، وسندان ثابت، وصفائح متلاصقة، ودفعة قصيرة. وما كان معيباً يُستبدل.",
+   "text_en": "The shank swells first, then the head forms. The length is the grip length plus one and a half diameters. A good head is one and a half diameters wide and half a diameter high, round, flat and without cracks. A square gun, a steady bar, sheets held together, and a short burst. What is faulty is replaced."
+  }
+ ],
+ "key_terms": [
+  "solid_rivet",
+  "shop_head",
+  "manufactured_head",
+  "rivet_gun",
+  "rivet_set",
+  "bucking_bar",
+  "grip_length",
+  "cleco_fastener",
+  "deburring",
+  "strain_hardening"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_skin",
+  "wing_rib",
+  "wing_inspection_plate",
+  "stringer"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يحدث للساق أولاً حين يبدأ الدق؟",
+   "q_en": "What happens to the shank first when driving begins?",
+   "choices_ar": [
+    "تقصر البرشامة ثم ترتخي في الثقب",
+    "تنتفخ حتى تملأ الثقب",
+    "يتشقق طرفها ثم يستوي",
+    "يخرج الرأس المصنوع عن القشرة"
+   ],
+   "choices_en": [
+    "The rivet shortens and then loosens in the hole",
+    "It swells until it fills the hole",
+    "Its end cracks and then flattens",
+    "The manufactured head lifts off the skin"
+   ],
+   "answer": 1,
+   "explain_ar": "الانتفاخ يسبق تكوّن الرأس، وملء الثقب هو الذي يمنع انزلاق الصفيحتين.",
+   "explain_en": "The swelling comes before the head forms, and a filled hole is what keeps the sheets from sliding."
+  },
+  {
+   "q_ar": "كم يبرز من الساق تقريباً قبل الدق ليتكون رأس مشكَّل جيد؟",
+   "q_en": "About how much of the shank should protrude before driving to give a good shop head?",
+   "choices_ar": [
+    "نصف قطر",
+    "ثلاثة أقطار",
+    "سماكة صفيحة واحدة",
+    "قطر ونصف"
+   ],
+   "choices_en": [
+    "Half a diameter",
+    "Three diameters",
+    "The thickness of one sheet",
+    "One and a half diameters"
+   ],
+   "answer": 3,
+   "explain_ar": "الطول هو طول القبضة ومعه نحو قطر ونصف للرأس.",
+   "explain_en": "The length is the grip length plus about one and a half diameters for the head."
+  },
+  {
+   "q_ar": "وجدت رأساً مشكَّلاً رقيقاً وعريضاً جداً وفي حافته شقوق. ما السبب المرجّح؟",
+   "q_en": "You find a shop head that is thin and very wide, with cracks at its rim. What is the likely cause?",
+   "choices_ar": [
+    "دق زائد أو ضغط زائد بالسندان",
+    "ساق قصيرة جداً",
+    "ثقب ضيق",
+    "مطرقة لم تعمل وقتاً كافياً"
+   ],
+   "choices_en": [
+    "Too much driving, or too much pressure on the bar",
+    "A shank that is much too short",
+    "A tight hole",
+    "A gun that did not run long enough"
+   ],
+   "answer": 0,
+   "explain_ar": "استمر الضرب بعد اكتمال الرأس فاتسع المعدن بعد أن قسا، وتشقق.",
+   "explain_en": "The blows went on after the head was complete, so the hardened metal kept spreading and cracked."
+  },
+  {
+   "q_ar": "لماذا لا تطيل الدق بمطرقة ضعيفة؟",
+   "q_en": "Why should you not drive for a long time with a weak gun?",
+   "choices_ar": [
+    "لأن الهواء المضغوط يبرد القشرة",
+    "لأن الساق تصير أطول",
+    "لأن البرشامة تقسو قبل أن يكتمل رأسها",
+    "لأن السندان يسخن ويلتصق"
+   ],
+   "choices_en": [
+    "Because the compressed air cools the skin",
+    "Because the shank becomes longer",
+    "Because the rivet hardens before its head is complete",
+    "Because the bar heats up and sticks"
+   ],
+   "answer": 2,
+   "explain_ar": "كل ضربة تقسّي المعدن، فإذا طال الوقت صار أقسى من أن يتشكل.",
+   "explain_en": "Every blow hardens the metal; if it takes too long, the metal becomes too hard to form."
+  },
+  {
+   "q_ar": "رأس مشكَّل مائل بعد الدق. ما التصرف الصحيح؟",
+   "q_en": "A shop head slopes after driving. What is the right action?",
+   "choices_ar": [
+    "ضربة من الجنب حتى يستوي",
+    "تركه، فالشكل لا يهم",
+    "استبدال البرشامة وتثبيت السندان جيداً في البديلة",
+    "إضافة برشامة ثانية بجانبه"
+   ],
+   "choices_en": [
+    "A blow from the side until it is flat",
+    "Leave it, because the shape does not matter",
+    "Replace the rivet and hold the bar steady for the new one",
+    "Add a second rivet beside it"
+   ],
+   "answer": 2,
+   "explain_ar": "علاج الرأس المائل الاستبدال. السبب سندان مائل أو منزلق، فيُصلح السبب مع البرشامة الجديدة.",
+   "explain_en": "The remedy for a sloping head is replacement. The cause is a tilted or slipping bar, so the cause is corrected with the new rivet."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-30 to 4-32, 4-35 to 4-40, 4-43 and 4-44, Figures 4-76 and 4-97"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-21 and 4-25, Figure 4-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1, p. 1-4"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عرض الرأس المشكَّل الأدنى",
+   "reason": "المرجعان يختلفان: شكل 4-76 في كتاب هيكل الطائرة يقبل أقل قليلاً من قطر ونصف، وشكل 4-6 في AC 43.13 يجعل قطراً ونصفاً هو الأدنى. الدرس يذكر الشكل المفضل وحده ويحيل إلى الجدول، والحكم لدليل الصانع."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

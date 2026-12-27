@@ -1,0 +1,318 @@
+{
+ "id": "E240",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 207,
+ "title_ar": "خلع البرشام دون إتلاف الثقب",
+ "title_en": "Removing a rivet without hurting the hole",
+ "ata": [
+  "51",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يعلل البدء من الرأس المصنوع",
+  "أن يرتب خطوات الخلع ويذكر ما تحميه كل خطوة",
+  "أن يعرف علامة التوقف عن الثقب ويشرح ضرر تجاوزها",
+  "أن يتصرف مع ساق عالقة ومع رأس غاطس",
+  "أن يحكم على الثقب ويقرر قياس البرشامة الجديدة"
+ ],
+ "objectives_en": [
+  "Give the reason for starting from the manufactured head",
+  "Put the removal steps in order and say what each one protects",
+  "Know the sign to stop drilling and explain the harm of going past it",
+  "Deal with a stuck shank and with a flush head",
+  "Judge the hole and decide the size of the new rivet"
+ ],
+ "summary_ar": "البرشامة المعيبة لا قيمة لها، أما ثقبها فجزء من القشرة. تتعلم لماذا تبدأ من الرأس المصنوع، ومتى تقول لك الريشة توقف، وماذا يفعل الثقب العميق أو المنحرف، ثم كيف تحكم على الثقب قبل البرشامة الجديدة.",
+ "summary_en": "A faulty rivet is worth nothing, but its hole is part of the skin. You learn why you start from the manufactured head, when the drill tells you to stop, what drilling too deep or off center does, and how to judge the hole before the new rivet goes in.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "البرشامة رخيصة، والثقب غالٍ",
+   "heading_en": "The rivet is cheap, the hole is not",
+   "text": "في فحص جناح 172S وجدت برشامة رأسها مائل. ستُستبدل بأخرى لا تكاد تكلف شيئاً. لكن الثقب الذي ستتركه جزء من القشرة ومن الضلع تحتها. إن خرج سليماً أخذ برشامة بالقياس نفسه، وعادت الوصلة كما كانت. وإن اتسع احتاج إلى برشامة أكبر، واقتربت أنت من حدود المسافات التي عرفتها في الدرس E238.\n\nرأيت خطوات الخلع في الدرس E029. هنا تتعلم ما يحمي الثقب في كل خطوة، وكيف تقرأ العلامات التي تقول لك: توقف.",
+   "text_en": "While inspecting the wing of a 172S you find a rivet with a sloping head. It will be replaced by another that costs almost nothing. But the hole it leaves is part of the skin and of the rib below. If it comes out sound, it takes a rivet of the same size, and the joint is as it was. If it has grown, it needs a larger rivet, and you move closer to the limits of the distances you met in lesson E238.\n\nYou saw the steps of removal in lesson E029. Here you learn what protects the hole at each step, and how to read the signs that tell you to stop."
+  },
+  {
+   "type": "text",
+   "heading": "من أي رأس تبدأ؟",
+   "heading_en": "Which head do you start from?",
+   "text": "للبرشامة رأسان. الرأس المصنوع (Manufactured head) صُنع في قالب دقيق، فمركزه هو مركز الساق تقريباً. أما الرأس المشكَّل (Shop head) فقد كوّنته الضربات، وقد يكون منحرفاً عن الساق قليلاً. فإن اتخذته دليلاً انحرفت الريشة إلى جدار الثقب.\n\nلذلك تعمل دائماً من جهة الرأس المصنوع. ولحسن الحظ هو في الغالب من الخارج، حيث تصل يدك.",
+   "text_en": "A rivet has two heads. The manufactured head was made in an accurate die, so its center is nearly the center of the shank. The shop head was formed by blows and may be a little off the shank. If you take it as your guide, the drill wanders into the wall of the hole.\n\nSo you always work from the manufactured head. Luckily it is usually on the outside, where your hand can reach."
+  },
+  {
+   "type": "steps",
+   "title": "خمس خطوات، وماذا تحمي كل واحدة",
+   "title_en": "Five steps, and what each one protects",
+   "items": [
+    "ابرد سطحاً مستوياً صغيراً في أعلى الرأس البارز. على القبة تنزلق الريشة. ولا تلمس القشرة بالمبرد.",
+    "علّم الوسط بسنبك المركز، وتحت الصفيحة الرقيقة سندان أو خشب. من دونه تنخفض القشرة حول البرشامة. ونقرة سبيكة 2117 تغنيك غالباً عن البرد والتعليم.",
+    "خذ ريشة أصغر من الساق درجة واحدة. أدرها بيدك بضع دورات قبل تشغيل المثقاب، حتى تجلس في العلامة.",
+    "اثقب عمودياً إلى عمق الرأس وحده. ثم أدخل السنبك المستقيم في الثقب وأمله، فينكسر الرأس.",
+    "اطرد الساق بسنبك أرفع منها قليلاً، والصفيحة مسنودة من الجهة الأخرى حول البرشامة، لا تحتها."
+   ],
+   "items_en": [
+    "File a small flat on top of the protruding head. On a dome the drill slips. Do not touch the skin with the file.",
+    "Mark the middle with a center punch, with a bucking bar or wood behind a thin sheet. Without it the skin sinks around the rivet. The dimple of alloy 2117 often saves you the filing and the marking.",
+    "Take a drill one size smaller than the shank. Turn it a few times by hand before you start the motor, so that it settles in the mark.",
+    "Drill square to the surface, only as deep as the head. Then put a pin punch in the hole and tilt it, and the head breaks off.",
+    "Drive the shank out with a punch slightly thinner than the shank, with the sheet supported on the other side around the rivet, not under it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "اسمع ما يقوله الرأس",
+   "heading_en": "Listen to the head",
+   "text": "كثيراً ما ينفصل الرأس وحده ويصعد مع الريشة. هذه علامة الوصول: ارفع المثقاب فوراً. لا فائدة من عمق أكبر، والضرر يبدأ من هنا.\n\nماذا يحدث إن أكملت؟ ما بقي من الساق لم يعد الرأس يمسكه، فيدور مع الريشة داخل الثقب ويمزق المعدن حوله. وإن كانت العلامة بعيدة عن الوسط نزلت الريشة على جدار الثقب نفسه، وقطعت فيه هلالاً. في الحالتين لم يعد الثقب بقياسه الأول، وإن بدا قريباً منه.",
+   "text_en": "Often the head comes off by itself and climbs the drill. This is the sign that you have arrived: lift the drill at once. More depth gives you nothing, and the damage begins here.\n\nWhat happens if you go on? The head no longer holds what is left of the shank, so it turns with the drill inside the hole and tears the metal around it. And if the mark was off center, the drill comes down on the wall of the hole itself and cuts a crescent in it. In both cases the hole no longer has its first size, even if it looks close."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "three_holes",
+   "caption": "ثلاث برشامات في مقطع، وتحت كل واحدة ثقبها من فوق. الريشة نفسها، والفرق في العمق والمركز. التلف مكبّر.",
+   "caption_en": "Three rivets cut through, and under each its hole from above. The same drill; the difference is the depth and the center. The damage is enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "ثلاث برشامات بُردت رؤوسها وعُلّمت. علامة الثالثة بعيدة عن الوسط. الريشة أصغر من الساق.",
+     "text_en": "Three rivets with their heads filed flat and marked. The mark on the third is off center. The drill is smaller than the shank."
+    },
+    {
+     "at": 0.14,
+     "show": 0.29,
+     "text": "الأولى: وصلت الريشة إلى أسفل الرأس، فانفصل الرأس وصعد معها. هذه علامة التوقف.",
+     "text_en": "The first: the drill reached the base of the head, and the head came off and climbed with it. This is the sign to stop."
+    },
+    {
+     "at": 0.33,
+     "show": 0.47,
+     "text": "الثانية: استمر الثقب بعد انفصال الرأس. الساق بلا رأس يمسكها تدور مع الريشة، وتمزق المعدن حولها.",
+     "text_en": "The second: drilling went on after the head was off. With no head to hold it, the shank turns with the drill and tears the metal around it."
+    },
+    {
+     "at": 0.51,
+     "show": 0.63,
+     "text": "الثالثة: نزلت الريشة بعيداً عن الوسط، فقطعت جدار الثقب من جهة واحدة.",
+     "text_en": "The third: the drill came down off center and cut the wall of the hole on one side."
+    },
+    {
+     "at": 0.67,
+     "show": 0.795,
+     "text": "تُطرد السيقان بسنبك، والصفيحة مسنودة من تحت حول كل ثقب. انظر إلى الثقوب الثلاثة من فوق.",
+     "text_en": "The shanks are driven out with a punch, and the sheet is supported from below around each hole. Look at the three holes from above."
+    },
+    {
+     "at": 0.83,
+     "show": 0.96,
+     "text": "برشامة جديدة بالقياس نفسه تملأ الثقب الأول وحده. الثاني والثالث يحتاجان إلى قياس أكبر، إن سمح الدليل.",
+     "text_en": "A new rivet of the same size fills only the first hole. The second and the third need a larger size, if the manual allows it."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الساق لا تخرج",
+   "heading_en": "The shank will not come out",
+   "text": "قد تبقى الساق عالقة بعد كسر الرأس. السبب أنها انتفخت عند الدق وملأت الثقب، وهذا ما أردته يومها (الدرس E239). لا تزد قوة المطرقة على صفيحة رقيقة، فتنحني القشرة.\n\nيعطي كتاب الهيكل حلاً: اثقب الساق إلى نحو ثلثي سماكة المعدن بالريشة الصغيرة نفسها، فيرتخي أعلاها، ثم اطرد الباقي بالسنبك. هذا لساق عالقة فعلاً ولا تدور. إن بدأت تدور مع الريشة فتوقف.\n\nولا تقطع الرأس بإزميل ومطرقة. نشرة AC 43.13 لا تنصح به، لأنه يجرح القشرة ويشوّه الثقب.",
+   "text_en": "The shank may stay stuck after the head is broken off. The reason is that it swelled when it was driven and filled the hole, which is what you wanted that day (lesson E239). Do not use more hammer on a thin sheet; the skin bends.\n\nThe airframe handbook gives a way out: drill the shank to about two thirds of the thickness of the metal with the same small drill, so that its upper part loosens, then drive out the rest with the punch. This is for a shank that is really stuck and does not turn. If it starts to turn with the drill, stop.\n\nAnd do not cut the head off with a chisel and hammer. AC 43.13 advises against it, because it wounds the skin and distorts the hole."
+  },
+  {
+   "type": "text",
+   "heading": "الرأس الغاطس",
+   "heading_en": "The flush head",
+   "text": "الرأس الغاطس لا يُبرد، فهو مستوٍ أصلاً. علّم وسطه تماماً، وخذ ريشة أصغر من الساق بقليل، واثقب إلى عمق المخروط فقط. ثم اكسر الرأس بالسنبك، واطرد الساق.\n\nوانتبه إلى المقعد. إن تشوّه المقعد المخروطي أو استطال، لم يجلس الرأس الجديد مستوياً، ولو كان الثقب تحته سليماً.",
+   "text_en": "A flush head is not filed; it is flat already. Mark its exact middle, take a drill a little smaller than the shank, and drill only as deep as the cone. Then break the head off with the punch and drive out the shank.\n\nWatch the seat. If the conical seat is distorted or stretched, the new head will not sit flush, even when the hole below it is sound."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: قشرة الجناح والضلع والمقوّي، وخزان الوقود خلف بعض الصفوف",
+   "label_en": "Show on the aircraft: the wing skin, rib and stringer, and the fuel tank behind some of the rows",
+   "parts": [
+    "wing_skin",
+    "wing_rib",
+    "stringer",
+    "fuel_tank"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ما خلف البرشامة",
+   "title_en": "What is behind the rivet",
+   "text": "قبل الثقب اعرف ما تحت القشرة. في جناح 172S خزان وقود وأسلاك وكابلات. لا ثقب ولا دق في منطقة الخزان قبل تفريغه وتهويته حسب الدليل. البس النظارة، واجمع الرايش والرؤوس والسيقان وعدّها، فما يسقط داخل الجناح يصير جسماً غريباً ضاراً.\n\nوإن كنت ستخلع صفاً كاملاً فاسند الهيكل أولاً، حتى لا يتشوه حين تُفك وصلاته.",
+   "text_en": "Before you drill, know what is under the skin. In the wing of the 172S there are a fuel tank, wires and cables. No drilling and no driving in the area of the tank before it is drained and ventilated according to the manual. Wear eye protection, and collect and count the chips, heads and shanks, because what falls inside the wing becomes a harmful foreign object.\n\nIf you are going to take out a whole row, support the structure first, so that it does not distort when its joints are undone."
+  },
+  {
+   "type": "text",
+   "heading": "احكم على الثقب",
+   "heading_en": "Judge the hole",
+   "text": "الآن انظر إلى الثقب قبل أن تمد يدك إلى برشامة جديدة. هل هو مستدير؟ هل قياسه كما كان؟ هل في حافته نتوء أو شق؟\n\nمستدير وبقياسه: برشامة بالقياس والسبيكة نفسيهما. متسع أو مستطيل: لا تضع القياس القديم، لأن الساق لن تملأه وستحمل أقل من نصيبها. يُضبط الثقب للقياس التالي، بشرط أن تبقى المسافة من الحافة والخطوة ضمن الحدود. وعند الشق توقف، فالأمر صار إصلاح قشرة.",
+   "text_en": "Now look at the hole before you reach for a new rivet. Is it round? Is it the size it was? Is there a burr or a crack at its edge?\n\nRound and to size: a rivet of the same size and alloy. Enlarged or oval: do not put in the old size, because the shank will not fill the hole and will carry less than its share. The hole is finished to the next size, provided that the edge distance and the pitch stay within limits. At a crack, stop: this is now a skin repair."
+  },
+  {
+   "type": "check",
+   "q_ar": "كسرت الرأس وطردت الساق، فوجدت على جدار الثقب هلالاً صغيراً. هل تضع برشامة بالقياس نفسه لأن الثقب «شبه سليم»؟",
+   "q_en": "You broke off the head and drove out the shank, and found a small crescent cut in the wall of the hole. Do you put in a rivet of the same size because the hole is \"nearly sound\"?",
+   "a_ar": "لا. الريشة نزلت بعيداً عن الوسط وقطعت الجدار. الثقب لم يعد مستديراً، فلا تملؤه ساق مستديرة بالقياس القديم. يُقاس ويُضبط للقياس التالي إن سمحت المسافات والدليل.",
+   "a_en": "No. The drill came down off center and cut the wall. The hole is no longer round, so a round shank of the old size will not fill it. It is measured and finished to the next size if the distances and the manual allow."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: ريشة بقياس الثقب «ليخرج كل شيء مرة واحدة».\n\nثانياً: الاستمرار في الثقب بعد أن صعد الرأس.\n\nثالثاً: طرد الساق والصفيحة الرقيقة بلا سند.\n\nرابعاً: قبول ثقب مستطيل لأن الرأس الجديد سيغطيه.",
+   "text_en": "First: a drill the size of the hole \"to get it all out at once\".\n\nSecond: going on drilling after the head has climbed.\n\nThird: driving out the shank with a thin sheet unsupported.\n\nFourth: accepting an oval hole because the new head will cover it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الهدف ثقب سليم، لا برشامة مكسورة. ابدأ من الرأس المصنوع: سطح مستوٍ، وعلامة في الوسط، وريشة أصغر، وعمق الرأس فقط، ثم كسر وطرد مع سند. الرأس الذي يصعد يقول توقف. والعميق يدوّر الساق، والمنحرف يقطع الجدار. ثم احكم على الثقب قبل البرشامة الجديدة.",
+   "text_en": "The goal is a sound hole, not a broken rivet. Start from the manufactured head: a flat, a mark in the middle, a smaller drill, only the depth of the head, then break and drive out with support. A head that climbs says stop. Too deep spins the shank; off center cuts the wall. Then judge the hole before the new rivet."
+  }
+ ],
+ "key_terms": [
+  "solid_rivet",
+  "manufactured_head",
+  "shop_head",
+  "countersunk_head",
+  "center_punch",
+  "pin_punch",
+  "hand_file",
+  "twist_drill",
+  "bucking_bar",
+  "edge_distance",
+  "fod"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_skin",
+  "wing_rib",
+  "stringer",
+  "fuel_tank"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا تبدأ الخلع من الرأس المصنوع لا من الرأس المشكَّل؟",
+   "q_en": "Why do you start removal from the manufactured head and not from the shop head?",
+   "choices_ar": [
+    "لأنه ألين دائماً",
+    "لأن الرأس المشكَّل لا يُثقب",
+    "لأن مركزه أقرب إلى مركز الساق",
+    "لأنه أصغر قطراً من الساق"
+   ],
+   "choices_en": [
+    "Because it is always softer",
+    "Because the shop head cannot be drilled",
+    "Because its center is closer to the center of the shank",
+    "Because its diameter is smaller than the shank"
+   ],
+   "answer": 2,
+   "explain_ar": "الرأس المصنوع أكثر تناظراً حول الساق، فتبقى الريشة بعيدة عن جدار الثقب.",
+   "explain_en": "The manufactured head is more symmetrical about the shank, so the drill stays away from the wall of the hole."
+  },
+  {
+   "q_ar": "أثناء الثقب انفصل الرأس وصعد مع الريشة. ماذا تفعل؟",
+   "q_en": "While you drill, the head comes off and climbs the drill. What do you do?",
+   "choices_ar": [
+    "أرفع المثقاب، فقد وصلت إلى العمق المطلوب",
+    "أزيد الضغط حتى تخرج الساق",
+    "أبدل الريشة بأكبر وأكمل",
+    "أعكس الدوران وأكمل إلى الجهة الأخرى"
+   ],
+   "choices_en": [
+    "Lift the drill; the required depth is reached",
+    "Press harder until the shank comes out",
+    "Change to a larger drill and go on",
+    "Reverse the rotation and go on to the other side"
+   ],
+   "answer": 0,
+   "explain_ar": "صعود الرأس علامة أن الريشة بلغت أسفله. بعد ذلك تدور الساق وتمزق المعدن.",
+   "explain_en": "A climbing head is the sign that the drill has reached its base. Beyond that the shank spins and tears the metal."
+  },
+  {
+   "q_ar": "ما الذي يحدث إن ثقبت أعمق من الرأس بكثير؟",
+   "q_en": "What happens if you drill much deeper than the head?",
+   "choices_ar": [
+    "تصير الساق أقوى",
+    "قد تدور الساق مع الريشة وتمزق المعدن حول الثقب",
+    "ينغلق الثقب على الريشة",
+    "لا شيء ما دامت الريشة أصغر من الساق"
+   ],
+   "choices_en": [
+    "The shank becomes stronger",
+    "The shank may turn with the drill and tear the metal around the hole",
+    "The hole closes on the drill",
+    "Nothing, as long as the drill is smaller than the shank"
+   ],
+   "answer": 1,
+   "explain_ar": "بلا رأس يمسكها تدور الساق في مكانها، فيتسع الثقب حتى لو كانت الريشة صغيرة.",
+   "explain_en": "With no head to hold it, the shank spins in place, and the hole grows even though the drill is small."
+  },
+  {
+   "q_ar": "الرأس انكسر والساق عالقة بشدة في صفيحة رقيقة. ما الحل المناسب؟",
+   "q_en": "The head is off and the shank is stuck fast in a thin sheet. What is the right way out?",
+   "choices_ar": [
+    "مطرقة أثقل",
+    "قطع الرأس المشكَّل بإزميل",
+    "ريشة بقياس الثقب إلى الجهة الأخرى",
+    "ثقب الساق إلى نحو ثلثي السماكة ثم طرد الباقي مع سند"
+   ],
+   "choices_en": [
+    "A heavier hammer",
+    "Cutting off the shop head with a chisel",
+    "A drill the size of the hole, right through",
+    "Drilling the shank to about two thirds of the thickness, then driving out the rest with support"
+   ],
+   "answer": 3,
+   "explain_ar": "الثقب الجزئي يرخي الساق، والسند يحمي الصفيحة من الانحناء.",
+   "explain_en": "Drilling part of the way loosens the shank, and the support keeps the sheet from bending."
+  },
+  {
+   "q_ar": "الثقب بعد الخلع صار مستطيلاً قليلاً. لماذا لا تصلح برشامة بالقياس القديم؟",
+   "q_en": "After removal the hole has become slightly oval. Why is a rivet of the old size not good enough?",
+   "choices_ar": [
+    "لأن رأسها لن يغطي الثقب",
+    "لأن سبيكتها تتغير",
+    "لأن ساقها لا تملأ الثقب فتحمل أقل من نصيبها",
+    "لأنها ستكون أطول من اللازم"
+   ],
+   "choices_en": [
+    "Because its head will not cover the hole",
+    "Because its alloy changes",
+    "Because its shank does not fill the hole, so it carries less than its share",
+    "Because it will be too long"
+   ],
+   "answer": 2,
+   "explain_ar": "الساق التي لا تلامس جدار الثقب كله لا تأخذ حصتها من القص، فتضعف الوصلة.",
+   "explain_en": "A shank that does not touch the whole wall of the hole does not take its share of the shear, and the joint is weaker."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-44 to 4-46, Figure 4-98"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-12 and 4-16"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ريشة أصغر من الساق درجة واحدة",
+   "reason": "المراجع الحكومية تختلف: كتاب هيكل الطائرة يطلب ريشة أصغر من الساق، وAC 43.13 يذكر ريشة بقطر البرشامة. اخترنا الأصغر لأنه أسلم للثقب، والحكم لدليل الصانع."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

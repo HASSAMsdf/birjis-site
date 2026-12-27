@@ -1,0 +1,5 @@
+[
+ {"id": "divider_diaphragm_term", "en": "Diaphragm (flow divider)", "ar": "غشاء موزّع الوقود", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "divider_valve_term", "en": "Flow divider valve", "ar": "صمام موزّع الوقود الداخلي", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "nozzle_screen_term", "en": "Nozzle air screen", "ar": "شبكة هواء الفوهة", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

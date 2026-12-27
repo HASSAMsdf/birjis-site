@@ -1,0 +1,330 @@
+{
+ "id": "E210",
+ "track": "engineer",
+ "section": 1,
+ "module": "E23",
+ "order": 237,
+ "title_ar": "ترشيح الزيت: الكامل والجزئي",
+ "title_en": "Full-flow and bypass oil filtering",
+ "ata": [
+  "79",
+  "79-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يقارن بين الترشيح الجزئي والترشيح كامل التدفق وميزة كل منهما وعيبه.",
+  "أن يصف طريق الزيت داخل المرشح الملولب من حول الورق إلى الوسط.",
+  "أن يشرح متى يفتح صمام تجاوز المرشح ولماذا.",
+  "أن يفسر لماذا قد يبقى الضغط طبيعياً والمرشح مسدود."
+ ],
+ "objectives_en": [
+  "Compare bypass and full-flow filtering, with the advantage and the weakness of each.",
+  "Describe the oil's way inside a spin-on filter, from round the paper to the middle.",
+  "Explain when and why the filter's bypass valve opens.",
+  "Explain why the pressure may stay normal while the filter is blocked."
+ ],
+ "summary_ar": "نظامان لتنظيف الزيت: واحد يرشّح جزءاً منه في كل دورة، وآخر يرشّحه كله قبل المحامل كما في 172S. ثم الصمام الذي يفتح حين ينسد الورق، لأن زيتاً متسخاً خير من لا زيت.",
+ "summary_en": "Two systems for cleaning the oil: one filters a part of it on every trip, the other filters all of it before the bearings, as in the 172S. Then the valve that opens when the paper is blocked, because dirty oil is better than none.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطعة تنظّف، ولا يجوز أن تسدّ",
+   "heading_en": "A part that cleans and must never block",
+   "text": "مرشح الزيت الأدق يمسك شوائب أكثر، لكنه يقاوم الزيت أكثر، وقد ينسد. والمحامل لا تحتمل انقطاع الزيت ثواني. فكيف ننظف الزيت دون أن نجعل الورق خطراً على المحرك؟\n\nللمصممين جوابان: أن ينظفوا جزءاً من الزيت في كل دورة، أو أن ينظفوه كله ويضعوا بجانب الورق باباً للطوارئ. رأينا في الدرس E212 كيف نفتح المرشح القديم ونقرأ ما فيه. هنا ننظر إليه وهو يعمل.",
+   "text_en": "A finer oil filter holds more dirt, but it also resists the oil more, and it can become blocked. And the bearings cannot bear to lose their oil even for seconds. So how do we clean the oil without making the paper a danger to the engine?\n\nDesigners have two answers: to clean a part of the oil on every trip, or to clean all of it and put an emergency door beside the paper. In lesson E212 we saw how to open the old filter and read what is in it. Here we look at it while it works."
+  },
+  {
+   "type": "text",
+   "heading": "داخل المرشح الملولب",
+   "heading_en": "Inside the spin-on filter",
+   "text": "في 172S مرشح في مؤخرة علبة الملحقات. وفي العلبة المعدنية لهذا النوع عنصر المرشح (Filter element): ورق معالج بالراتنج، مطوي طيات كثيرة حول أنبوب مثقّب في الوسط. الطي يضع مساحة كبيرة في علبة صغيرة، فيمر الزيت في كل موضع ببطء.\n\nيدخل الزيت من ثقوب حول حافة القاعدة، ويملأ ما حول الورق، ثم يعبره إلى الداخل ويخرج من الأنبوب. لذلك تبقى الشوائب على الوجه الخارجي للورق. ويسند الأنبوب الورق حتى لا ينهار إلى الداخل. وفي العلبة أيضاً صمام يمنع الزيت من النزول منها والمحرك واقف (Anti-drainback valve).",
+   "text_en": "The 172S has its filter on the rear of the accessory housing. In the metal can of this type is the filter element: paper treated with resin and folded into many pleats round a tube full of holes in the middle. The folding puts a large area into a small can, so the oil passes slowly at every place.\n\nThe oil enters by holes round the edge of the base, fills the space round the paper, then crosses it to the inside and leaves by the tube. So the dirt stays on the outer face of the paper. The tube supports the paper so that it does not collapse inwards. The can also holds an anti-drainback valve, which keeps the oil from running out of it while the engine is stopped."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المرشح، وعنصر الورق داخله",
+   "label_en": "Show on the airplane: the filter and the paper element inside it",
+   "parts": [
+    "oil_filter",
+    "oil_filter_element",
+    "accessory_housing"
+   ],
+   "mode": "explode"
+  },
+  {
+   "type": "text",
+   "heading": "الترشيح الجزئي: قليل في كل مرة",
+   "heading_en": "Bypass filtering: a little at a time",
+   "text": "في الترشيح الجزئي (Bypass oil filtering) يذهب معظم الزيت من المضخة إلى المحامل مباشرة، ويأخذ فرع ضيق جزءاً صغيراً منه إلى المرشح، ثم يعيده إلى الحوض. بعد دورات كثيرة يكون معظم الزيت قد مرّ بالورق.\n\nميزته أن انسداد الورق لا يمس تغذية المحامل. وعيبه أن الذرة قد تعبر المحامل مرات كثيرة قبل أن يأتي دورها في المرشح. وحين ينسد الورق يتوقف التنظيف بصمت، ولا يتغير شيء تراه.",
+   "text_en": "In bypass oil filtering most of the oil goes from the pump straight to the bearings, and a narrow branch takes a small part of it to the filter and then back to the sump. After many trips most of the oil has been through the paper.\n\nIts advantage is that a blocked paper does not touch the supply of the bearings. Its weakness is that a particle may cross the bearings many times before its turn comes in the filter. And when the paper is blocked the cleaning stops silently, and nothing that you see changes."
+  },
+  {
+   "type": "text",
+   "heading": "كامل التدفق: كل الزيت، وباب للطوارئ",
+   "heading_en": "Full flow: all the oil, and an emergency door",
+   "text": "في الترشيح كامل التدفق (Full-flow oil filtering) يقف المرشح بين المضخة والمحامل، فيمر الزيت كله بالورق قبل أن يصل إليها. هذا نظام 172S، وهو الأكثر استعمالاً في محركات المكابس.\n\nثمنه أن الورق صار في الطريق الوحيد. لذلك يوضع بين ما قبل الورق وما بعده صمام تجاوز المرشح (Filter bypass valve)، وهو صمام صغير بنابض. الزيت يفقد شيئاً من ضغطه في عبور الورق، ويسمى الفرق بين الجهتين الضغط التفاضلي (Differential pressure). في ورق نظيف يكون الفرق صغيراً. وكلما امتلأ الورق كبر الفرق، حتى يغلب النابض فيفتح الصمام، قبل أن ينهار العنصر.\n\nعندها يصل إلى المحامل زيت لم يُرشّح. هذا سيئ، لكن البديل أسوأ: زيت متسخ خير من لا زيت.",
+   "text_en": "In full-flow oil filtering the filter stands between the pump and the bearings, so all the oil goes through the paper before it reaches them. This is the system of the 172S, and the most widely used one in piston engines.\n\nIts price is that the paper now stands in the only way. So a filter bypass valve, a small valve with a spring, is placed between the side before the paper and the side after it. The oil loses some of its pressure in crossing the paper, and the difference between the two sides is called differential pressure. With clean paper the difference is small. As the paper fills, it grows, until it overcomes the spring and the valve opens, before the element collapses.\n\nThen oil that has not been filtered reaches the bearings. That is bad, but the alternative is worse: dirty oil is better than no oil."
+  },
+  {
+   "type": "text",
+   "heading": "يفتح أيضاً والورق نظيف",
+   "heading_en": "It opens with clean paper too",
+   "text": "في صباح بارد يكون الزيت ثخيناً، فيقاومه الورق النظيف كأنه مسدود. يكبر الفرق ويفتح الصمام، ثم ينغلق حين يدفأ الزيت. فالدقائق الأولى بعد التشغيل البارد قد يمر فيها زيت غير مرشّح. وهذا سبب آخر للتسخين المسبق للمحرك (Engine preheat) في البرد، ولئلا تستعجل القدرة.",
+   "text_en": "On a cold morning the oil is thick, and clean paper resists it as if it were blocked. The difference grows and the valve opens, then it closes when the oil warms up. So in the first minutes after a cold start unfiltered oil may pass. This is one more reason to preheat the engine in the cold, and not to hurry the power."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا أحد سيخبرك",
+   "title_en": "Nobody will tell you",
+   "text": "بعض الطائرات الكبيرة فيها مؤشر أو ضوء للضغط التفاضلي. أما تنبيهات 172S على الشاشة فلا تذكر انسداد المرشح. وقد يبقى ضغط الزيت طبيعياً والصمام مفتوح، لأن الزيت ما زال يصل. الذي يحميك هو تبديل المرشح في موعده، وفتح القديم وقراءته، لا انتظار علامة في القمرة.",
+   "text_en": "Some large aircraft have an indicator or a light for the differential pressure. The alerts on the screen of the 172S do not mention a blocked filter. And the oil pressure may stay normal with the valve open, because the oil still arrives. What protects you is changing the filter on time, and opening and reading the old one, not waiting for a sign in the cockpit."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "filter_two_ways",
+   "caption": "عنصر المرشح الحقيقي، ثم مقطع في النظامين: الجزئي فوق وكامل التدفق تحت. المربعات الحمراء شوائب، وحجمها مكبّر.",
+   "caption_en": "The real filter element, then a cut through the two systems: bypass above and full flow below. The red squares are dirt, drawn much too large.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.13,
+     "text": "داخل العلبة عنصر من ورق مطوي حول أنبوب. الطي يضع مساحة كبيرة في مكان صغير.",
+     "text_en": "In the can is an element of folded paper round a tube. The folding puts a large area into a small place."
+    },
+    {
+     "at": 0.2,
+     "show": 0.3,
+     "text": "الجزئي: معظم الزيت يذهب إلى المحمل مباشرة ومعه شوائبه، وفرع ضيق ينظف قليلاً منه ويعيده إلى الحوض.",
+     "text_en": "Bypass: most of the oil goes straight to the bearing with its dirt, and a narrow branch cleans a little of it and returns it to the sump."
+    },
+    {
+     "at": 0.35,
+     "show": 0.45,
+     "text": "كامل التدفق: كل الزيت يعبر الورق من الخارج إلى الوسط، فيصل المحمل نظيفاً.",
+     "text_en": "Full flow: all the oil crosses the paper from the outside to the middle, so it reaches the bearing clean."
+    },
+    {
+     "at": 0.52,
+     "show": 0.65,
+     "text": "تمر الساعات ويمتلئ الورق. في كامل التدفق يكبر فرق الضغط بين الجهتين.",
+     "text_en": "The hours pass and the paper fills. In full flow the pressure difference between its two sides grows."
+    },
+    {
+     "at": 0.7,
+     "show": 0.83,
+     "text": "في الجزئي يتوقف التنظيف فقط. وفي الكامل يفتح صمام التجاوز: زيت متسخ خير من لا زيت.",
+     "text_en": "In the bypass system only the cleaning stops. In full flow the bypass valve opens: dirty oil is better than none."
+    },
+    {
+     "at": 0.88,
+     "show": 0.97,
+     "text": "مرشح جديد في موعده: ينغلق الصمام ويعود الزيت كله إلى الورق.",
+     "text_en": "A new filter on time: the valve closes and all the oil goes through the paper again."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "عند تبديل المرشح",
+   "title_en": "When the filter is changed",
+   "items": [
+    "اسأل عن ساعات المرشح القديم، ثم افتحه كما في الدرس E212 وسجل ما فيه.",
+    "تأكد أن حلقة الإحكام القديمة لم تبقَ على القاعدة: حلقتان فوق بعضهما تسربان الزيت.",
+    "استعمل المرشح الذي تحدده وثائق المحرك وحده. مرشح يشبهه في الشكل قد يختلف صمامه وورقه.",
+    "ركّبه وأمّنه كما تقول تعليماته، ثم شغّل المحرك: راقب صعود الضغط، ثم ابحث عن التسرب حول القاعدة.",
+    "قِس مستوى الزيت بعد التشغيل، لأن العلبة الجديدة أخذت حصتها من الحوض."
+   ],
+   "items_en": [
+    "Ask how many hours the old filter has, then open it as in lesson E212 and record what is in it.",
+    "Make sure that the old gasket has not stayed on the base: two gaskets on top of each other leak oil.",
+    "Use only the filter that the engine documents name. One that looks the same may have a different valve and different paper.",
+    "Fit it and secure it as its instructions say, then run the engine: watch the pressure rise, then look for leaks round the base.",
+    "Measure the oil level after the run, because the new can has taken its share from the sump."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "مرشح كامل التدفق مسدود تماماً، والطيار يرى ضغطاً طبيعياً. كيف يكون هذا؟ وما الذي يتلف؟",
+   "q_en": "A full-flow filter is completely blocked, and the pilot sees normal pressure. How can that be? And what is being damaged?",
+   "a_ar": "صمام التجاوز فتح، فالزيت يصل إلى المحامل من حول الورق، ولذلك بقي الضغط. لكنه يصل بشوائبه، فتخدش المحامل والأعمدة ببطء. الضغط يقول إن الزيت موجود، ولا يقول إنه نظيف.",
+   "a_en": "The bypass valve has opened, so the oil reaches the bearings by going round the paper, and the pressure stayed. But it arrives with its dirt, which slowly scratches the bearings and the shafts. Pressure says that the oil is there; it does not say that it is clean."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تخلط بين «الترشيح الجزئي» و«صمام التجاوز». الأول نظام يمر فيه معظم الزيت خارج المرشح دائماً. والثاني باب مغلق في نظام كامل التدفق، لا يفتح إلا عند الحاجة.\n\nالثاني: أن تخلط صمام تجاوز المرشح بصمام تجاوز المبرّد (الدرس E211). الأول يحركه فرق الضغط، والثاني تحركه الحرارة.\n\nالثالث: أن تظن أن المرشح يوقف كل شيء. يبقى ما هو أدق من مسامه، ويبقى الماء والأحماض، ولهذا نبدّل الزيت أيضاً لا المرشح وحده.",
+   "text_en": "First: mixing up \"bypass filtering\" and \"bypass valve\". The first is a system in which most of the oil always goes past the filter. The second is a closed door in a full-flow system that opens only when it is needed.\n\nSecond: mixing up the filter's bypass valve and the cooler's bypass valve (lesson E211). The first is moved by a difference of pressure, the second by temperature.\n\nThird: thinking that the filter stops everything. What is finer than its pores stays in the oil, and so do water and acids; that is why we change the oil too and not only the filter."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الجزئي ينظف قليلاً في كل مرة ولا يقطع الزيت أبداً. وكامل التدفق، وهو نظام 172S، ينظف كل قطرة قبل المحامل، ويحميه صمام يفتح إذا انسد الورق أو ثخن الزيت. حين يفتح الصمام ينجو المحرك من العطش لا من الأوساخ، ولا يراه أحد. فالموعد والقراءة هما حارسا هذا النظام.",
+   "text_en": "The bypass system cleans a little each time and never cuts off the oil. Full flow, the system of the 172S, cleans every drop before the bearings, and is protected by a valve that opens when the paper is blocked or the oil is thick. When that valve opens the engine is saved from thirst, not from dirt, and nobody sees it. So changing on time and reading the old filter are the guards of this system."
+  }
+ ],
+ "key_terms": [
+  "full_flow_oil_filter",
+  "filter_element",
+  "bypass_oil_filtering",
+  "filter_bypass_valve",
+  "anti_drainback_valve",
+  "differential_pressure",
+  "spin_on_filter",
+  "engine_preheat"
+ ],
+ "facts_used": [],
+ "parts": [
+  "oil_filter",
+  "oil_filter_element",
+  "accessory_housing",
+  "oil_pump",
+  "main_bearing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الفرق الأساسي بين النظامين؟",
+   "q_en": "What is the basic difference between the two systems?",
+   "choices_ar": [
+    "في كامل التدفق يمر الزيت كله بالورق قبل المحامل، وفي الجزئي يمر جزء منه فقط",
+    "الجزئي بلا ورق",
+    "كامل التدفق يعمل على الأرض فقط",
+    "الجزئي ينظف الزيت بعد المحامل، والكامل ينظف الوقود"
+   ],
+   "choices_en": [
+    "In full flow all the oil passes the paper before the bearings; in bypass filtering only a part of it does",
+    "The bypass system has no paper",
+    "Full flow works only on the ground",
+    "The bypass system cleans the oil after the bearings, full flow cleans the fuel"
+   ],
+   "answer": 0,
+   "explain_ar": "مكان المرشح هو الفرق: في الطريق الوحيد، أو في فرع بجانبه.",
+   "explain_en": "The place of the filter is the difference: in the only way, or in a branch beside it."
+  },
+  {
+   "q_ar": "ما الذي يفتح صمام تجاوز المرشح؟",
+   "q_en": "What opens the filter's bypass valve?",
+   "choices_ar": [
+    "حرارة الزيت العالية",
+    "سرعة الطائرة",
+    "فرق الضغط بين ما قبل الورق وما بعده",
+    "مفتاح في القمرة"
+   ],
+   "choices_en": [
+    "High oil temperature",
+    "The airplane's speed",
+    "The difference in pressure between the two sides of the paper",
+    "A switch in the cockpit"
+   ],
+   "answer": 2,
+   "explain_ar": "كلما قاوم الورق الزيت كبر الفرق، حتى يغلب النابض.",
+   "explain_en": "The more the paper resists the oil, the larger the difference, until it overcomes the spring."
+  },
+  {
+   "q_ar": "لماذا قد يفتح الصمام في تشغيل بارد والمرشح جديد؟",
+   "q_en": "Why may the valve open on a cold start with a new filter?",
+   "choices_ar": [
+    "لأن المرشح الجديد مسدود دائماً",
+    "لأن الزيت الثخين يصعب عليه عبور الورق فيكبر الفرق",
+    "لأن المضخة لا تعمل باردة",
+    "لأن الحوض فارغ"
+   ],
+   "choices_en": [
+    "Because a new filter is always blocked",
+    "Because thick oil crosses the paper with difficulty and the difference grows",
+    "Because the pump does not work when cold",
+    "Because the sump is empty"
+   ],
+   "answer": 1,
+   "explain_ar": "الصمام لا يعرف هل السبب وسخ أم برد. يعرف فرق الضغط فقط، وينغلق حين يدفأ الزيت.",
+   "explain_en": "The valve does not know whether the cause is dirt or cold. It knows only the difference of pressure, and it closes when the oil warms up."
+  },
+  {
+   "q_ar": "في أي جهة من الورق تجد الشوائب في هذا المرشح؟",
+   "q_en": "On which side of the paper do you find the dirt in this filter?",
+   "choices_ar": [
+    "داخل الأنبوب الأوسط",
+    "على القاعدة فقط",
+    "على الوجهين بالتساوي",
+    "على الوجه الخارجي"
+   ],
+   "choices_en": [
+    "Inside the middle tube",
+    "Only on the base",
+    "Equally on both faces",
+    "On the outer face"
+   ],
+   "answer": 3,
+   "explain_ar": "الزيت يدخل من حول الورق ويخرج من الوسط، فيترك ما يحمله على الوجه الذي قابله أولاً.",
+   "explain_en": "The oil enters round the paper and leaves through the middle, so it leaves what it carries on the face that it meets first."
+  },
+  {
+   "q_ar": "ما الذي يحمي 172S من مرشح مسدود لا يعرف به أحد؟",
+   "q_en": "What protects a 172S from a blocked filter that nobody knows about?",
+   "choices_ar": [
+    "ضوء انسداد المرشح على الشاشة",
+    "تبديل المرشح في موعده وفتح القديم وفحصه",
+    "هبوط ضغط الزيت الذي يحدث دائماً",
+    "رفع الدورات قبل كل إقلاع"
+   ],
+   "choices_en": [
+    "A blocked-filter light on the screen",
+    "Changing the filter on time and opening and inspecting the old one",
+    "The fall of oil pressure that always happens",
+    "Raising the engine speed before every takeoff"
+   ],
+   "answer": 1,
+   "explain_ar": "لا تنبيه لهذا في الطائرة، وقد يبقى الضغط طبيعياً لأن الصمام مفتوح.",
+   "explain_en": "The airplane has no alert for this, and the pressure may stay normal because the valve is open."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-7 to 6-8 and Figures 6-8, 6-9 (filter bypass valve, full-flow spin-on filter, anti-drainback valve, element), p. 6-17 to 6-18 (oil contaminants, filter change)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 12, p. 12-13 (fluid flows around the element and into its hollow core), p. 12-14 and Figure 12-18 (filter bypass valve, differential pressure indicators, effect of cold fluid)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, p. 5-23 (differential pressure across an oil filter)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 and 7-21 (full-flow filter on the rear of the accessory case; way of the oil)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-48 (list of the system annunciations)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الترشيح الجزئي: فرع ضيق يأخذ جزءاً صغيراً من الزيت إلى المرشح ثم إلى الحوض، ومعظم الزيت إلى المحامل مباشرة.",
+   "reason": "None of the FAA handbooks opened describes a part-flow (bypass) filter system: PP p. 6-7 defines only full flow. This is the usual textbook description and needs a public source before release."
+  },
+  {
+   "claim_ar": "موضع صمام التجاوز في الرسم داخل العلبة عند طرفها المغلق.",
+   "reason": "PP p. 6-7 puts a relief valve inside the spin-on filter without its exact place. Whether the filter of this engine has its own valve or uses one in the base is in the engine maker's documents, which were not opened."
+  },
+  {
+   "claim_ar": "الزيت يدخل من حول الورق ويخرج من الوسط في مرشح هذا المحرك.",
+   "reason": "AF p. 12-13 states this direction for a paper element of the same shape in hydraulic systems; PP p. 6-7 gives the supporting centre tube but not the direction."
+  },
+  {
+   "claim_ar": "حلقتا إحكام فوق بعضهما تسربان الزيت، ومرشح مشابه في الشكل قد يختلف داخله.",
+   "reason": "Shop knowledge, already used in lesson E086 for the double gasket; not printed on the pages opened."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,101 @@
+{
+ "id": "coax_cable",
+ "no": 461,
+ "section": 1,
+ "group": "GG",
+ "ata": "23",
+ "name_ar": "الكابل المحوري للهوائي",
+ "name_en": "Antenna coaxial cable",
+ "function_ar": "كابل محمي ينقل إشارة الراديو بين الهوائي ووحدة الاتصال بأقل ضياع وتشويش.",
+ "function_en": "A shielded cable that carries the radio signal between the antenna and the communication unit with little loss and noise.",
+ "description_ar": "الكابل المحوري للهوائي (Antenna coaxial cable, ATA 23) طريق الإشارة بين الهوائي وجهاز الاتصال. اسمه من شكله: موصل في الوسط، حوله عازل، ثم ضفيرة معدنية، ثم غلاف، وكلها على محور واحد. الضفيرة تحجز التشويش عن الموصل، وتحفظ معها المسافة الثابتة التي يعتمد عليها عمل الكابل. ومن هنا ضعفه: إذا انعصر أو انثنى بحدة تغيرت المسافة، وضاعت الإشارة عند تلك النقطة، والغلاف من الخارج سليم. في نسخة 172S ذات اللوحة الرقمية توجد وحدتا الاتصال في مخروط الذيل، فينزل الكابل من سقف المقصورة ويتجه إلى الخلف. أما طرقه كلها فلها قاعدة: يُثبت على طوله، ولا يُربط مع حزم الأسلاك الأخرى، ولا يُثنى بحدة. مثال من الورشة: ضعف جهاز بعد تغيير البطانة. لم يلمس أحد الجهاز، لكن مشبكاً جديداً عصر الكابل. أُرخي المشبك وبقي الضعف، فما انعصر في الداخل لا يعود، وأُبدل الكابل.",
+ "description_en": "The antenna coaxial cable (ATA 23) is the road of the signal between the antenna and the communication unit. Its name comes from its shape: a conductor in the middle, an insulator around it, then a metal braid, then a cover, all on one axis. The braid keeps noise away from the conductor, and with it is kept the steady distance on which the work of the cable depends. From here comes its weakness: if it is crushed or bent sharply the distance changes and the signal is lost at that point, while the cover looks sound from outside. In the 172S version with the digital panel the two communication units are in the tail cone, so the cable comes down from the cabin roof and goes aft. For every route there is a rule: it is secured along its length, it is not tied to other wire bundles, and it is not bent sharply. Example from the workshop: a radio became weak after the headliner was changed. Nobody had touched the unit, but a new clamp was crushing the cable. The clamp was loosened and the weakness stayed, because what is crushed inside does not come back, and the cable was replaced.",
+ "location_ar": "من تحت هوائي الاتصال الأيمن على السقف، فوق البطانة إلى الخلف، ثم إلى وحدة الإلكترونيات المتكاملة في مخروط الذيل.",
+ "location_en": "From under the right COM antenna on the roof, aft above the headliner, then to the integrated avionics unit in the tail cone.",
+ "mesh_nodes": [
+  "coax_cable"
+ ],
+ "camera": {
+  "pos": [
+   -0.59,
+   2.2,
+   0.89
+  ],
+  "target": [
+   -0.38,
+   1.92,
+   0.38
+  ]
+ },
+ "explode": [
+  0,
+  -0.2,
+  0
+ ],
+ "inspection_ar": [
+  "تتبع الكابل كله: لا انثناء حاد ولا موضع مفلطح تحت مشبك.",
+  "افحص ما قرب الوصلتين خصوصاً، فهناك يحدث أغلب الضرر.",
+  "تأكد أنه مثبت على طوله، وبعيد عن الحواف وكابلات التحكم، وغير مربوط مع حزمة أخرى.",
+  "لا تشده إلا باستقامة، ولا تعلق عليه مصباحاً، ولا تدس عليه حين تعمل في الذيل.",
+  "شكله السليم لا يكفي: إذا بقي الضعف فافحصه بالقياس الذي يطلبه دليل الجهاز."
+ ],
+ "inspection_en": [
+  "Follow the whole cable: no sharp bend and no flattened place under a clamp.",
+  "Check near the two connectors in particular, because most damage happens there.",
+  "Make sure that it is secured along its length, away from edges and control cables, and not tied to another bundle.",
+  "Pull it only in a straight line, do not hang a lamp on it, and do not step on it when you work in the tail.",
+  "A sound look is not enough: if the weakness stays, check it with the measurement that the manual of the unit asks for."
+ ],
+ "pilot_notes_ar": [
+  "ضعف في الإرسال والاستقبال معاً في جهاز واحد يشير إلى الهوائي أو كابله قبل الجهاز. جرّب الثاني وسجل الفرق.",
+  "لا تضع حقيبة ثقيلة على ما يظهر من كابلات خلف حجرة الأمتعة."
+ ],
+ "pilot_notes_en": [
+  "Weakness in both transmission and reception in one radio points to the antenna or its cable before the unit. Try the second one and record the difference.",
+  "Do not put a heavy bag on any cables that show behind the baggage compartment."
+ ],
+ "related": [
+  "com_antenna",
+  "coax_connector",
+  "antenna_gasket",
+  "integrated_avionics_unit",
+  "wire_harness",
+  "headliner"
+ ],
+ "lessons": [
+  "E016",
+  "E096",
+  "E092",
+  "P064"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-63 and 7-67"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, pp. 6-18 and 6-19 (equipment list)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-95; Chapter 11, pp. 11-40, 11-41, 11-74 and 11-75"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-120 and 11-121, p. 11-52"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريق الكابل بين الهوائي والوحدة: فوق البطانة وعلى الجهة اليمنى وأماكن مشابكه.",
+   "reason": "الدليل يثبت طرفيه فقط: الهوائي الأيمن على السقف والوحدة في الذيل. الطريق المرسوم أقصر طريق معقول داخل المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الطريق نفسه في نسخة العدادات التقليدية.",
+   "reason": "في تلك النسخة أجهزة الاتصال في اللوحة، وقائمة معداتها تذكر كابل الهوائي منفصلاً، فيتجه الكابل إلى الأمام لا إلى الذيل. المجسّم يعرض نسخة اللوحة الرقمية."
+  }
+ ]
+}

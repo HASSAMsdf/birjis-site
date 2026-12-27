@@ -1,0 +1,99 @@
+{
+ "id": "door_skin",
+ "no": 451,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "الصفيحة الخارجية للباب",
+ "name_en": "Cabin door outer skin",
+ "function_ar": "الصفيحة التي تراها من الخارج: تكمل شكل البدن وتغلق إطار الباب من جهة الهواء.",
+ "function_en": "The sheet you see from outside: it completes the shape of the body and closes the door frame on the air side.",
+ "description_ar": "الصفيحة الخارجية للباب (Cabin door outer skin, ATA 52) لوح رقيق مشكّل على انحناء البدن، حتى يمر الهواء من الجسم إلى الباب بلا درجة. الباب ليس لوحاً واحداً، بل طبقتان بينهما فراغ: هذه في الخارج، والهيكل الداخلي خلفها. كل طبقة وحدها تنثني باليد، وحين تلتقيان عند المحيط تصيران صندوقاً صلباً. في الصفيحة فتحة لمقبض يجلس غائراً قرب الحافة الخلفية، وفي الباب الأيسر وحده ثقب للمفتاح. وحين يُغلق الباب يجب أن تنطبق حافتها مع البدن من كل جهة. فالحافة البارزة لا تشوه الشكل فقط، بل تقول إن الباب نزل أو التوى. مثال من الساحة: فتحت الريح الباب بقوة حتى بلغ آخره. لم ينكسر شيء، لكن الطالب لاحظ في الصباح التالي أن الحافة الخلفية العليا تبعد عن البدن بقدر ظفر. فُحصت المفصلتان والمصد، ثم الصفيحة عند المفصلات، فظهر فيها تموج صغير.",
+ "description_en": "The cabin door outer skin (ATA 52) is a thin sheet formed to the curve of the body, so that air passes from the body to the door without a step. The door is not one sheet but two layers with a space between them: this one outside and the inner pan behind it. Each layer alone bends by hand, and when they meet round the edge they become a stiff box. In the sheet is an opening for a handle that sits recessed near the rear edge, and in the left door only a hole for the key. When the door is closed its edge must fit flush with the body on every side. An edge that stands out does not only spoil the shape, it says that the door has dropped or twisted. Example from the ramp: the wind threw the door open to its end. Nothing broke, but the next morning the student noticed that the upper rear edge stood away from the body by the thickness of a nail. Both hinges and the stop were checked, then the sheet at the hinges, and a small ripple appeared in it.",
+ "location_ar": "الوجه الخارجي لكل باب من بابي المقصورة، تحت النافذة وحولها. اللوح المعروض هو الجزء تحت النافذة.",
+ "location_en": "The outer face of each cabin door, below the window and around it. The sheet shown is the part below the window.",
+ "mesh_nodes": [
+  "door_skin"
+ ],
+ "camera": {
+  "pos": [
+   0.75,
+   1.46,
+   2.88
+  ],
+  "target": [
+   0.05,
+   0.99,
+   0.54
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.2
+ ],
+ "inspection_ar": [
+  "أغلق الباب وانظر بمحاذاة الجانب: الحافة في مستوى البدن من الجهات الأربع.",
+  "افحص ما حول المفصلتين والمصد والمقبض: تموج أو برشام متحرك أو شق صغير.",
+  "على الحافة السفلى ابحث عن طلاء منتفخ، فالماء الذي يدخل من النافذة يتجمع بين الطبقتين.",
+  "اضغط وسط اللوح برفق: طقة تتكرر تعني صفيحة فقدت سندها أو تمددت."
+ ],
+ "inspection_en": [
+  "Close the door and look along the side: the edge is level with the body on all four sides.",
+  "Check around the two hinges, the stop and the handle: a ripple, a moving rivet or a small crack.",
+  "On the lower edge look for blistered paint, because water that enters by the window gathers between the two layers.",
+  "Press the middle of the panel gently: a click that repeats means a sheet that lost its support or stretched."
+ ],
+ "pilot_notes_ar": [
+  "قبل الدخول انظر إلى خط الباب المغلق مع البدن، فالخط المنتظم يعني باباً في مكانه.",
+  "أمسك الباب بيدك دائماً في الريح. لا تتركه لها."
+ ],
+ "pilot_notes_en": [
+  "Before you enter look at the line of the closed door against the body, because an even line means a door in its place.",
+  "Always hold the door by hand in wind. Do not leave it to the wind."
+ ],
+ "related": [
+  "cabin_door",
+  "door_inner_pan",
+  "door_hinge",
+  "door_handle_exterior",
+  "door_lock_cylinder",
+  "door_seal"
+ ],
+ "lessons": [
+  "E043",
+  "E044",
+  "E033",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-17"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-26"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, pp. 2-4 and 2-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-89 and 4-91; Chapter 6, p. 6-5"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الباب مبني من صفيحة خارجية وهيكل داخلي يلتقيان عند المحيط، وصف البرشام حوله.",
+   "reason": "الدليل يصف مقابض الباب وقفله ونافذته ولا يصف بناءه. الطبقتان هما البناء الشائع لأبواب هذا الصنف من الطائرات. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

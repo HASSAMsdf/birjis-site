@@ -1,0 +1,93 @@
+{
+ "id": "pitot_drain_hole",
+ "no": 435,
+ "section": 1,
+ "group": "FF",
+ "ata": "34",
+ "name_ar": "فتحة تصريف أنبوب بيتو",
+ "name_en": "Pitot tube drain hole",
+ "function_ar": "ثقب صغير في أسفل أنبوب بيتو يخرج منه الماء قبل أن يصل إلى خط الضغط.",
+ "function_en": "A small hole in the bottom of the pitot tube through which water leaves before it reaches the pressure line.",
+ "description_ar": "فتحة تصريف أنبوب بيتو (Pitot tube drain hole, ATA 34) ثقب صغير في الجهة السفلى من الأنبوب. الفتحة الأمامية تواجه الهواء، فيدخل منها المطر أيضاً. الماء أثقل من الهواء فينزل إلى القاع، ويخرج من هذا الثقب، ويكمل الهواء طريقه إلى الخط. والثقب صغير حتى لا يضيع الضغط. وله أثر واضح عند الانسداد. إن انسدت المقدمة وبقي الثقب مفتوحاً هرب الضغط منه، ونزل مؤشر السرعة إلى الصفر، وهذا خطأ تراه فوراً. أما إن انسد الاثنان فيُحبس الضغط، ويتصرف مؤشر السرعة مثل مقياس الارتفاع: تكبر السرعة المعروضة حين تصعد وتصغر حين تنزل. وهذا أخطر لأنه يبدو معقولاً. مثال من الساحة: بعد وقوف الطائرة أياماً في مكان ترابي كانت مقدمة الأنبوب نظيفة. انحنى الطالب ونظر من تحت، فرأى الثقب مسدوداً بطين جاف. لم ينفخ فيه ولم يدخل فيه شيئاً، بل أبلغ الصيانة.",
+ "description_en": "The pitot tube drain hole (ATA 34) is a small hole in the lower side of the tube. The front opening faces the air, so rain enters it too. Water is heavier than air, so it falls to the bottom and leaves through this hole, and the air goes on to the line. The hole is small so that the pressure is not lost. It has a clear effect when something is blocked. If the front is blocked and the hole stays open, the pressure escapes through it and the airspeed indicator falls to zero, an error that you see at once. But if both are blocked, the pressure is trapped, and the airspeed indicator behaves like an altimeter: the airspeed shown grows when you climb and shrinks when you descend. This is more dangerous because it looks reasonable. A ramp example: after the airplane had stood for days in a dusty place, the front of the tube was clean. The student bent down and looked from below, and saw the hole blocked with dry mud. He did not blow into it or push anything into it, but told maintenance.",
+ "location_ar": "في الجهة السفلى من أنبوب بيتو تحت الجناح الأيسر، خلف فتحته الأمامية؛ يُرى من تحت فقط.",
+ "location_en": "In the lower side of the pitot tube under the left wing, behind its front opening; it is seen only from below.",
+ "mesh_nodes": [
+  "pitot_drain_hole"
+ ],
+ "camera": {
+  "pos": [
+   0.55,
+   1.44,
+   -1.83
+  ],
+  "target": [
+   0.4,
+   1.79,
+   -1.66
+  ]
+ },
+ "explode": [
+  0,
+  -0.045,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إليه من تحت بضوء: ثقب مفتوح نظيف، بلا طين ولا طلاء ولا حشرة.",
+  "إن كان مسدوداً فالفني ينظفه بسلك رفيع كما يحدد الدليل، بلا توسيع للثقب.",
+  "في فحص التسرب يُسد الثقب مؤقتاً؛ بعد الفحص تأكد أن الشريط أُزيل عنه.",
+  "بعد غسل الطائرة أو صبغها انظر إلى الثقب مرة ثانية."
+ ],
+ "inspection_en": [
+  "Look at it from below with a light: an open, clean hole with no mud, paint or insect.",
+  "If it is blocked, the technician clears it with a fine wire as the manual says, without making the hole larger.",
+  "In the leak test the hole is closed for a while; after the test make sure that the tape has been removed from it.",
+  "After the airplane is washed or painted look at the hole a second time."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى المقدمة وإلى الثقب، ولا تنفخ في أي منهما.",
+  "إن كبرت السرعة المعروضة مع الصعود والقدرة ووضع الطائرة لم يتغيرا فلا تصدقها: شغّل التسخين، وطِر بالوضع والقدرة."
+ ],
+ "pilot_notes_en": [
+  "In the walk-around look at the front and at the hole, and do not blow into either.",
+  "If the airspeed shown grows as you climb while the power and the attitude have not changed, do not believe it: switch the heat on, and fly by attitude and power."
+ ],
+ "related": [
+  "pitot_static",
+  "pitot_heater_element",
+  "pitot_line",
+  "pitot_mast"
+ ],
+ "lessons": [
+  "P024",
+  "P258",
+  "E094",
+  "E160"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 8, pp. 8-2, 8-10 and 8-11"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-12 and Figure 10-23"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, pp. 12-19 to 12-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وجود ثقب تصريف واحد في أنبوب هذه الطائرة، ومكانه على طول الأنبوب ومقاسه.",
+   "reason": "PHAK وAF يصفانه في أنابيب بيتو عموماً، ودليلا 172S لا يذكرانه؛ يُطابق مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "تنظيف الثقب بسلك رفيع.",
+   "reason": "AC 43.13 يذكره عموماً؛ يُطابق مع دليل صيانة الطائرة."
+  }
+ ]
+}
