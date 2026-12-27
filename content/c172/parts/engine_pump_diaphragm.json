@@ -1,0 +1,109 @@
+{
+ "id": "engine_pump_diaphragm",
+ "no": 304,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "غشاء المضخة المدارة بالمحرك",
+ "name_en": "Engine-driven pump diaphragm",
+ "function_ar": "غشاء مرن داخل مضخة المحرك، يتحرك ذهاباً وإياباً فيسحب الوقود ثم يدفعه.",
+ "function_en": "A flexible sheet inside the engine-driven pump that moves back and forth, drawing fuel in and then pushing it out.",
+ "description_ar": "غشاء المضخة المدارة بالمحرك (Engine-driven pump diaphragm, ATA 73) قرص مرن حافته مشدودة بين نصفي جسم المضخة ووسطه حر الحركة. يسحبه عمود من جهة المحرك فيكبر الفراغ فوقه ويدخل الوقود، ثم يعيده نابض فيصغر الفراغ ويخرج الوقود. فلا شيء يدور في الوقود، ولا عمود يمر خلاله. وللنابض فائدة أخرى: هو الذي يدفع الوقود لا المحرك، فإذا امتلأ الخط قصرت حركة الغشاء وبقي الضغط قريباً من قوة النابض. والغشاء نفسه هو الحاجز بين الوقود وجهة المحرك. فإذا انشق فقد يخرج الوقود من منفذ التصريف في الجسم السفلي، وقد يضعف التدفق. ومثل هذا المنفذ يُوصل بأنبوب يبعد الوقود عن العادم. مثال من الهنجر: بقعة وقود جديدة تحت غطاء المحرك بعد كل رحلة، والوصلات كلها جافة؛ يتتبع الفني البقعة إلى أنبوب تصريف المضخة، فيحكم على الغشاء ولا يشد الوصلات بلا سبب.",
+ "description_en": "The engine-driven pump diaphragm (ATA 73) is a flexible disc whose edge is clamped between the two halves of the pump's body and whose middle is free to move. A rod pulls it from the engine's side, the space above it grows and fuel comes in; then a spring returns it, the space shrinks and the fuel goes out. So nothing turns in the fuel, and no shaft passes through it. The spring has another use: it is what pushes the fuel, not the engine, so when the line is full the diaphragm moves less and the pressure stays near the spring's force. The diaphragm itself is the barrier between the fuel and the engine's side. If it splits, fuel may come out of the drain opening in the lower body, and the flow may weaken. Such an opening is connected to a tube that takes the fuel away from the exhaust. A hangar example: there is a new fuel stain under the cowling after every flight and all the fittings are dry; the technician follows the stain to the pump's drain tube, and so judges the diaphragm instead of tightening fittings for no reason.",
+ "location_ar": "داخل مضخة الوقود المدارة بالمحرك، بين نصفي جسمها، خلف المحرك عند علبة الملحقات.",
+ "location_en": "Inside the engine-driven fuel pump, between the two halves of its body, behind the engine at the accessory housing.",
+ "mesh_nodes": [
+  "engine_pump_diaphragm"
+ ],
+ "camera": {
+  "pos": [
+   1.15,
+   1.42,
+   -0.42
+  ],
+  "target": [
+   1.36,
+   1.28,
+   -0.08
+  ]
+ },
+ "explode": [
+  0,
+  0.1,
+  -0.05
+ ],
+ "inspection_ar": [
+  "افحص منفذ تصريف المضخة وأنبوبه: وقود يخرج منه علامة على الغشاء.",
+  "افحص الحافة بين نصفي الجسم ومساميرها بحثاً عن أثر وقود.",
+  "راجع نشرات صانع المحرك وتوجيهات الصلاحية التي تخص المضخة المركبة قبل إعادتها للخدمة.",
+  "الغشاء لا يُصلح في مكانه؛ تُستبدل المضخة أو تُعمّر حسب تعليمات صانعها."
+ ],
+ "inspection_en": [
+  "Inspect the pump's drain opening and its tube: fuel coming out of it points to the diaphragm.",
+  "Inspect the joint between the two halves of the body, and its screws, for traces of fuel.",
+  "Check the engine maker's bulletins and the airworthiness directives that apply to the pump fitted before returning it to service.",
+  "The diaphragm is not repaired in place; the pump is replaced or overhauled by its maker's instructions."
+ ],
+ "pilot_notes_ar": [
+  "هبوط مفاجئ في مؤشر تدفق الوقود قبل ضعف القدرة علامة عطل في هذه المضخة: اتبع قائمة الطوارئ، ومنها المضخة المساعدة.",
+  "بقعة وقود تحت غطاء المحرك تُبلَّغ للصيانة قبل الطيران، ولو كانت صغيرة."
+ ],
+ "pilot_notes_en": [
+  "A sudden drop of the fuel flow indicator before the power weakens is a sign that this pump has failed: follow the emergency checklist, which includes the auxiliary pump.",
+  "A fuel stain under the cowling is reported to maintenance before flight, even a small one."
+ ],
+ "related": [
+  "engine_fuel_pump",
+  "engine_pump_valves",
+  "aux_fuel_pump",
+  "accessory_housing"
+ ],
+ "lessons": [
+  "E076",
+  "E077",
+  "E074",
+  "P020"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Distribution, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Engine-Driven Fuel Pump Failure"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-10, Figure 14-13"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-35, p. 8-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-24"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مضخة المحرك في هذه الطائرة من نوع الغشاء.",
+   "reason": "صفحة المحرك IO-360-L2A عند صانعه تذكر «HiP Diaphragm» لمضخة الوقود (رآها البحث بتاريخ 2026-12-24، والصفحة نفسها لا تنفتح من هنا). دليل الطائرة لا يذكر النوع. يُؤكَّد من كتالوج قطع المحرك."
+  },
+  {
+   "claim_ar": "شكل الغشاء وصفيحتيه والنابض، وعدد مسامير الحافة.",
+   "reason": "شكل عام لهذا النوع من المضخات؛ لا رسم عام لداخل هذه المضخة بين مصادرنا."
+  },
+  {
+   "claim_ar": "النابض هو الذي يدفع الوقود، والضغط يبقى قريباً من قوته.",
+   "reason": "عمل عام معروف لمضخات الغشاء ذات النابض؛ لا مصدر بين وثائقنا يشرحه لهذه المضخة."
+  },
+  {
+   "claim_ar": "تلف الغشاء يظهر من منفذ التصريف وأنبوبه.",
+   "reason": "فهم عام لهذا النوع؛ يُطابق مع نشرات صانع المحرك ودليل الصيانة."
+  }
+ ]
+}

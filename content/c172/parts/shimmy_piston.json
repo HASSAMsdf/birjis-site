@@ -1,0 +1,106 @@
+{
+ "id": "shimmy_piston",
+ "no": 391,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "مكبس مخمد الرفرفة",
+ "name_en": "Shimmy damper piston",
+ "function_ar": "المكبس وعموده داخل مخمد الاهتزاز: يترك التوجيه البطيء يمر، ويقاوم الحركة السريعة فيهدأ تذبذب عجلة الأنف.",
+ "function_en": "The piston and its shaft inside the shimmy damper: it lets slow steering pass and resists fast movement, so the swinging of the nose wheel dies down.",
+ "description_ar": "مكبس مخمد الرفرفة (Shimmy damper piston, ATA 32) هو الجزء المتحرك من المخمد الجالس إلى جانب دعامة الأنف. وفي النوع المكبسي الذي يصفه كتاب هيكل الطائرة في فصله الثالث عشر يُثبت جسم المخمد على الأسطوانة العليا للدعامة، ويتصل عمود المكبس بالجزء السفلي الذي يدور مع العجلة؛ فكل دورة للعجلة تدفع المكبس داخل جسمه. وفي النوع الهيدروليكي يكون الجسم مملوءاً بالسائل كله، وفي المكبس ثقب صغير هو الطريق الوحيد من جهة إلى أخرى. وفي صورة الكتاب يخرج العمود من طرفي الجسم. والجسم المملوء شرط العمل: فقاعة هواء تنضغط ولا تقاوم، فيتحرك المكبس حراً في أول مشواره. ويصف الكتاب نوعاً آخر بلا سائل، مكبسه من المطاط وعليه طبقة رقيقة من الشحم، ولا يُضاف إليه سائل أبداً. ولا يقول المصدر العام أي النوعين على هذه الطائرة، فالدليل يحدد قبل أي خدمة. مثال من الساحة: طالب يحس رجفة في الدواسات بعد الهبوط، ثم يجد سائلاً حديثاً حول عمود المخمد، فيكتب العطل ولا يقلع ثانية.",
+ "description_en": "The shimmy damper piston (ATA 32) is the moving part of the damper that sits beside the nose strut. In the piston type that the airframe handbook describes in its thirteenth chapter, the body of the damper is fixed to the upper cylinder of the strut, and the shaft of the piston is connected to the lower part that turns with the wheel; so every turn of the wheel pushes the piston inside its body. In the hydraulic type the body is completely full of fluid, and a small hole in the piston is the only way from one side to the other. In the handbook's picture the shaft comes out of both ends of the body. A full body is the condition for its work: a bubble of air is squeezed and does not resist, so the piston moves freely at the start of its stroke. The handbook describes another type without fluid, whose piston is of rubber with a thin film of grease on it, and to which fluid is never added. The public source does not say which of the two types is on this airplane, so the manual decides before any servicing. A ramp example: a student feels a tremble in the pedals after landing, then finds fresh fluid around the shaft of the damper, so he writes the defect down and does not take off again.",
+ "location_ar": "داخل جسم المخمد الصغير إلى جانب دعامة الأنف، فوق الشوكة؛ يخرج عموده من الجسم ويتصل بالجزء الذي يدور مع العجلة.",
+ "location_en": "Inside the small body of the damper beside the nose strut, above the fork; its shaft comes out of the body and connects to the part that turns with the wheel.",
+ "mesh_nodes": [
+  "shimmy_piston"
+ ],
+ "camera": {
+  "pos": [
+   1.51,
+   0.65,
+   0.45
+  ],
+  "target": [
+   1.58,
+   0.48,
+   0.07
+  ]
+ },
+ "explode": [
+  -0.145,
+  0.039,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن سائل حول العمود عند طرفي الجسم: التسرب هناك يعني أن المكبس لم يعد يعمل في جسم مملوء.",
+  "افحص العمود الظاهر: مستقيم، نظيف، بلا خدش ولا صدأ يقطع مانع التسرب.",
+  "افحص برغي طرف العمود ونقاط التعليق: يرتخي ويهترئ مع الحمل المتكرر، وأي خلوص هناك يسمح بالرجفة قبل أن يتحرك المكبس.",
+  "تأكد أن المكبس لا يصل إلى آخر جسمه ضمن مدى التوجيه، وأن موقفات التوجيه سليمة.",
+  "اعرف النوع قبل الخدمة: الهيدروليكي يُملأ تماماً كما يقول الدليل أو يُبدل إن كان مغلقاً، والمطاطي لا يوضع فيه سائل."
+ ],
+ "inspection_en": [
+  "Look for fluid around the shaft at both ends of the body: a leak there means that the piston no longer works in a full body.",
+  "Inspect the shaft where it shows: straight, clean, with no scratch or rust that cuts the seal.",
+  "Inspect the bolt at the end of the shaft and the attachment points: they loosen and wear under repeated load, and any play there allows the tremble before the piston moves.",
+  "Make sure the piston does not reach the end of its body within the steering range, and that the steering stops are sound.",
+  "Know the type before servicing: the hydraulic one is filled completely as the manual says, or replaced if it is sealed, and no fluid is put into the rubber one."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي: المخمد مثبت، وعموده متصل من طرفه، ولا سائل حوله ولا تحته.",
+  "لا تُدر عجلة الأنف بعارضة السحب إلى أبعد من الحد المكتوب في دليل المعلومات، فدعامة الأنف وما يتصل بها يتضرر.",
+  "صف الرجفة حين تبلّغ عنها: عند أي سرعة بدأت، وهل كانت عند الدرج أو الهبوط؛ هذا يختصر البحث على الفني."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection: the damper is secure, its shaft is connected at its end, and there is no fluid around it or under it.",
+  "Do not turn the nose wheel with the tow bar beyond the limit written in the information manual, because the nose strut and what is connected to it are damaged.",
+  "Describe the tremble when you report it: at what speed it began, and whether it was while taxiing or landing; this shortens the mechanic's search."
+ ],
+ "related": [
+  "shimmy_damper",
+  "nose_gear_strut",
+  "torque_links",
+  "nose_strut_piston"
+ ],
+ "lessons": [
+  "E057",
+  "E014",
+  "E056",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-32 – 13-33, Figure 13-55"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4 h, 9-7 b"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, Ground Handling"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع مخمد 172S: هيدروليكي بمكبس فيه ثقب كما في المجسم، أو بلا سائل بمكبس مطاطي.",
+   "reason": "دليل المعلومات لا يذكر المخمد، وكتاب هيكل الطائرة (Chapter 13) يصف النوعين. يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "جهة المخمد، وحامله على الأسطوانة، واتصال العمود بلسان يرتفع من الطوق الذي يدور مع العجلة، وخروج العمود من الطرفين كما في المجسم.",
+   "reason": "اختيار في الرسم على مثال الشكل 13-55 في كتاب هيكل الطائرة؛ لا رسم عام لهذا الطراز."
+  },
+  {
+   "claim_ar": "فقاعة الهواء في الجسم تجعل المكبس حراً في أول مشواره.",
+   "reason": "استنتاج من شرط الملء الكامل الذي يذكره كتاب هيكل الطائرة؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

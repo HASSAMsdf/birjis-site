@@ -1,0 +1,99 @@
+{
+ "id": "alternator_stator",
+ "no": 336,
+ "section": 1,
+ "group": "Y",
+ "ata": "24",
+ "name_ar": "ثابت المولّد المتناوب",
+ "name_en": "Alternator stator",
+ "function_ar": "حلقة حديدية ثابتة فيها ثلاثة ملفات نحاسية، يتولد فيها التيار المتناوب حين يدور المجال داخلها.",
+ "function_en": "A fixed iron ring with three copper windings, in which the alternating current is produced as the field turns inside it.",
+ "description_ar": "ثابت المولّد المتناوب (Alternator stator, ATA 24) حلقة من صفائح حديدية بين نصفي جسم المولد، في مجاريها الداخلية ثلاثة ملفات من سلك نحاسي. يدور المجال المغناطيسي داخلها فيتولد في كل ملف تيار متناوب. والملفات موزعة حول الحلقة بالتساوي، فلا تصل موجاتها إلى القمة معاً بل واحدة بعد الأخرى، ويسمى ذلك التيار ثلاثي الأطوار. وتعاقبها هو الذي يعطي بعد التقويم تياراً مستمراً قليل التموج. وميزة هذا الترتيب أن التيار الكبير يؤخذ من ملفات ثابتة بأسلاك مثبتة، ولا تمر في الفحمات إلا كمية صغيرة لملف المجال. وحسب دليل المعلومات يعطي مولد 172S حتى {{fact:elec.alternator}} لنظام جهده {{fact:elec.system}}. وعدو الثابت الحرارة: حمل كبير مع هواء تبريد قليل يحرق عازل السلك فيتلامس ملفان. مثال من الورشة: مولد يعطي أقل من المطلوب عند تشغيل كل الأحمال ويصدر أزيزاً. يفتحه الفني فيجد أحد الملفات الثلاثة مسوداً.",
+ "description_en": "The alternator stator (ATA 24) is a ring of iron sheets between the two halves of the alternator's body, with three windings of copper wire in its inner slots. The magnetic field turns inside it, and an alternating current is produced in each winding. The windings are spread evenly round the ring, so their waves do not reach their peaks together but one after another; this is called three-phase current. Their succession is what gives, after rectifying, a direct current with little ripple. The advantage of this arrangement is that the large current is taken from fixed windings through fixed wires, and only a small amount, for the field winding, passes through the brushes. According to the information manual the 172S alternator gives up to {{fact:elec.alternator}} for a system of {{fact:elec.system}}. The stator's enemy is heat: a large load with little cooling air burns the wire's insulation, and two windings touch. A shop example: an alternator gives less than is needed with all the loads on, and it whines. The technician opens it and finds one of the three windings blackened.",
+ "location_ar": "في وسط جسم المولد بين غطائيه الأمامي والخلفي، يحيط بالدوّار من كل جهة.",
+ "location_en": "In the middle of the alternator's body between its front and rear covers, surrounding the rotor on every side.",
+ "mesh_nodes": [
+  "alternator_stator"
+ ],
+ "camera": {
+  "pos": [
+   2.37,
+   1.4,
+   -0.43
+  ],
+  "target": [
+   2.12,
+   1.28,
+   -0.12
+  ]
+ },
+ "explode": [
+  -0.12,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "لون الملفات: طور مسودّ والآخران طبيعيان يدل على قصر فيه أو على دايود تالف متصل به.",
+  "الاستمرارية بين الأطوار الثلاثة، والعزل عن الحديد: تُقاس حسب دليل صانع المولد.",
+  "السطح الداخلي: بلا أثر احتكاك بأصابع الدوّار.",
+  "فتحات التهوية في الغطاءين: مفتوحة بلا زيت ولا وسخ.",
+  "مسامير جمع الجسم وأطراف الأسلاك: ثابتة بلا ارتخاء ولا آثار سخونة."
+ ],
+ "inspection_en": [
+  "Color of the windings: one phase blackened while the other two look normal points to a short in it or to a failed diode connected to it.",
+  "Continuity between the three phases, and insulation from the iron: measured according to the alternator manufacturer's manual.",
+  "The inner surface: no marks of rubbing by the rotor's fingers.",
+  "The ventilation openings in both covers: open, without oil or dirt.",
+  "The through bolts of the body and the wire terminals: secure, with no looseness and no sign of heat."
+ ],
+ "pilot_notes_ar": [
+  "تيار شحن موجب مع الأحمال المعتادة يعني أن الثابت والدوّار يعملان؛ راقبه بعد التشغيل وفي الجو.",
+  "مولد يعمل جزئياً قد يكفي الأحمال الخفيفة ويعجز مع الأنوار والسخان؛ سجّل الأحمال التي كانت تعمل حين ظهر التنبيه."
+ ],
+ "pilot_notes_en": [
+  "A positive charging current with the usual loads means that the stator and rotor are working; watch it after starting and in flight.",
+  "An alternator that works only in part may carry light loads and fail with the lights and the pitot heat on; write down which loads were on when the annunciation appeared."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_rotor",
+  "alternator_diodes",
+  "alternator_control_unit"
+ ],
+ "lessons": [
+  "E091",
+  "E137",
+  "E134",
+  "P023",
+  "P097"
+ ],
+ "facts_used": [
+  "elec.alternator",
+  "elec.system"
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 – 9-39, Figures 9-65 – 9-69"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43; p. 7-50 – 7-51"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الثابت وعدد مجاريه وطريقة وصل أطواره في مولد هذه الطائرة.",
+   "reason": "كتالوج قطع المولد لم يُفتح من هذا الجهاز. دليل NAV III يثبت أن مولد 172S متناوب يدار بسير، وAF الفصل 9 (ص 9-37 إلى 9-39) يصف هذا الجزء في مولدات الطائرات الخفيفة عموماً. الطراز والشكل يُطابقان مع الكتالوج. عدد المجاري في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "طور مسودّ وحده يدل على قصر أو دايود تالف، والمولد الجزئي يصدر أزيزاً.",
+   "reason": "معرفة عامة معروفة في ورش المولدات؛ لم أجدها في AF بهذا اللفظ."
+  }
+ ]
+}

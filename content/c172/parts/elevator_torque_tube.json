@@ -1,0 +1,105 @@
+{
+ "id": "elevator_torque_tube",
+ "no": 379,
+ "section": 1,
+ "group": "CC",
+ "ata": "55",
+ "name_ar": "أنبوب تدوير الرافع",
+ "name_en": "Elevator torque tube",
+ "function_ar": "أنبوب يصل نصفي دفة الارتفاع عبر الذيل، فيدوران معاً حول خط المفصلة كأنهما سطح واحد.",
+ "function_en": "A tube that joins the two halves of the elevator across the tail, so they turn together about the hinge line like one surface.",
+ "description_ar": "أنبوب تدوير الرافع (Elevator torque tube, ATA 55)، ويسمى أيضاً أنبوب الالتواء، يحل مشكلة بسيطة: لدفة الارتفاع نصفان، واحد على كل جانب من الذيل، والطيار يعطي أمراً واحداً. يمر الأنبوب بين جذري النصفين على خط المفصلة، ويُربط كل نصف بطرف منه، ويركب عليه المرفق الذي تصل إليه كابلات عمود التحكم. يسحب الكابل ذراع المرفق فيدور الأنبوب حول محوره، ويدور معه النصفان بالزاوية نفسها. وحمله التواء: الكابل يديره من موضع المرفق، والهواء يقاوم عند الطرفين. لذلك يمر الحمل كله بوصلتي الجذر، وثقوب المسامير فيهما قد تستطيل مع الزمن، فيتأخر نصف عن الآخر. مثال من الورشة: حرّك فني الدفة من نصفها الأيسر، فتأخر النصف الأيمن قليلاً قبل أن يتبعه. لم تكن المفصلات هي السبب؛ كان ثقب مسمار عند الجذر الأيمن قد استطال، فأُوقفت الطائرة حتى أُصلحت الوصلة حسب دليل الصيانة.",
+ "description_en": "The elevator torque tube (ATA 55) solves a simple problem: the elevator has two halves, one on each side of the tail, and the pilot gives one command. The tube runs between the roots of the two halves on the hinge line, each half is fastened to one end of it, and on it sits the bellcrank that the cables of the control column reach. The cable pulls the arm of the bellcrank, the tube turns about its own axis, and both halves turn with it by the same angle. Its load is a twist: the cable turns it at the bellcrank, and the air resists at the two ends. So the whole load passes through the two root joints, and the bolt holes there may become elongated with time, and then one half lags behind the other. A shop example: a technician moved the elevator by its left half, and the right half lagged a little before it followed. The hinges were not the cause; a bolt hole at the right root had become elongated, and the airplane was grounded until the joint was repaired as the maintenance manual sets.",
+ "location_ar": "داخل نهاية مخروط الذيل، على خط مفصلة دفة الارتفاع، بين جذري نصفيها الأيمن والأيسر.",
+ "location_en": "Inside the end of the tailcone, on the hinge line of the elevator, between the roots of its right and left halves.",
+ "mesh_nodes": [
+  "elevator_torque_tube"
+ ],
+ "camera": {
+  "pos": [
+   -4.8,
+   1.19,
+   0.31
+  ],
+  "target": [
+   -4.55,
+   0.88,
+   0
+  ]
+ },
+ "explode": [
+  -0.3,
+  0.06,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك الدفة من أحد نصفيها وراقب النصف الآخر: يتبعه فوراً وبالمقدار نفسه.",
+  "افحص مسامير الوصلتين عند الجذرين بضوء ومرآة: كلها موجودة ومؤمّنة، ولا أثر حركة أو احتكاك حولها.",
+  "ابحث عن ثقب استطال عند مسمار أو برشامة؛ هذا عيب معروف في أنابيب الالتواء.",
+  "افحص سطح الأنبوب: لا انبعاج ولا خدش عميق ولا تآكل.",
+  "بعد أي فك أو تركيب افحص الحركة كلها واتجاهها، ووقوف الدفة عند مصدّاتها."
+ ],
+ "inspection_en": [
+  "Move the elevator by one half and watch the other: it follows at once and by the same amount.",
+  "Inspect the bolts of the two root joints with a light and a mirror: all present and secured, with no sign of movement or rubbing around them.",
+  "Look for an elongated hole at a bolt or a rivet; this is a known defect of torque tubes.",
+  "Inspect the surface of the tube: no dent, no deep scratch, no corrosion.",
+  "After any removal or installation check the full travel and its direction, and that the elevator stops at its stops."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي حرّك الدفة برفق وانظر إلى نصفيها: يتحركان معاً بلا صوت ولا تأخر.",
+  "إذا اختلف نصف عن الآخر أو سمعت طقطقة عند الجذر فلا تطِر، وسجّل ما رأيت."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection move the elevator gently and look at its two halves: they move together, without noise or lag.",
+  "If one half differs from the other, or you hear a click at the root, do not fly; write down what you saw."
+ ],
+ "related": [
+  "elevator",
+  "elevator_bellcrank",
+  "horizontal_stabilizer",
+  "tailcone_bulkhead",
+  "control_cable"
+ ],
+ "lessons": [
+  "E042",
+  "E049",
+  "E053",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-46, Figure 2-81"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, p. 9-9, Figure 9-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كل نصف من الدفة مربوط بطرف الأنبوب عند الجذر بشفة ومسامير، كما رُسم على المجسم.",
+   "reason": "نص دليل المعلومات (ص 7-6) يذكر الأنبوب ضمن بناء الدفة ولا يصف وصلتيه؛ شكل الشفتين وعدد المسامير وقطر الأنبوب اختيار للرسم. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "المرفق مركب على الأنبوب بين النصفين.",
+   "reason": "قراءة من رسم الشكل 7-1 لا من نص؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "استطالة ثقب المسمار وتأخر أحد النصفين.",
+   "reason": "AC 43.13 يذكر استطالة الثقوب في أنابيب الالتواء عموماً؛ والمثال تعليمي لا يستند إلى تقرير منشور عن هذه الطائرة."
+  }
+ ]
+}

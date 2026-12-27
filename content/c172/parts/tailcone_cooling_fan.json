@@ -1,0 +1,89 @@
+{
+ "id": "tailcone_cooling_fan",
+ "no": 366,
+ "section": 1,
+ "group": "BB",
+ "ata": "21",
+ "name_ar": "مروحة تبريد الإلكترونيات في مخروط الذيل",
+ "name_en": "Tailcone avionics cooling fan",
+ "function_ar": "مروحة كهربائية في الذيل تدفع الهواء على وحدتي الإلكترونيات وجهاز الإجابة الرادارية فلا تسخن.",
+ "function_en": "An electric fan in the tail that drives air over the integrated avionics units and the transponder so that they do not overheat.",
+ "description_ar": "مروحة تبريد الإلكترونيات في مخروط الذيل (Tailcone avionics cooling fan, ATA 21) مروحة صغيرة بمحرك تيار مستمر، إطارها مربع وريشها في الوسط. وحدات الإلكترونيات تستهلك كهرباء، وما تستهلكه يتحول معظمه إلى حرارة في صندوق مغلق داخل ذيل لا يجري فيه هواء كثير. والحرارة تقصر عمرها وتوقف بعضها فجأة. لذلك تدفع المروحة الهواء عليها قسراً ما دامت تعمل. وهي في نسخة 172S ذات الشاشات، وكهرباؤها من ناقل الإلكترونيات الثاني، من القاطع نفسه الذي يغذي الملاحة الثانية. ولا تعمل حين تغذي البطارية الاحتياطية النظام وحدها. وهي ليست ترفاً: قائمة المعدات المطلوبة في دليل الطائرة تضعها بين ما يجب أن يعمل لكل رحلة. مثال من الساحة: في الفحص الخارجي يشغل الطيار ناقل الإلكترونيات الثاني وينصت، فلا يسمع شيئاً من الخلف. الرحلة لا تبدأ قبل أن تُصلح.",
+ "description_en": "The tailcone avionics cooling fan (ATA 21) is a small fan with a direct current motor, with a square frame and blades in the middle. The avionics units use electricity, and most of what they use turns into heat, in a closed box inside a tail where little air moves. Heat shortens their life and stops some of them suddenly. So the fan forces air over them for as long as they work. It is on the glass-cockpit version of the 172S, and its power comes from the second avionics bus, through the same breaker that feeds the second navigation receiver. It does not run when the standby battery alone is feeding the system. It is not a luxury: the required equipment list in the airplane's manual puts it among what must work for every flight. A flight line example: on the preflight inspection the pilot turns on the second avionics bus and listens, and hears nothing from behind. The flight does not begin before it is repaired.",
+ "location_ar": "في مخروط الذيل خلف ستارة الأمتعة، على رف الإلكترونيات فوق الوحدتين المتكاملتين.",
+ "location_en": "In the tailcone behind the baggage curtain, on the avionics rack above the two integrated units.",
+ "mesh_nodes": [
+  "tailcone_cooling_fan"
+ ],
+ "camera": {
+  "pos": [
+   -1.46,
+   1.34,
+   -0.17
+  ],
+  "target": [
+   -1.72,
+   0.96,
+   0.02
+  ]
+ },
+ "explode": [
+  0.02,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "الدوران: تبدأ فوراً وتدور بلا صرير ولا اهتزاز.",
+  "الريش والإطار: بلا كسر، وبلا غبار متراكم ولا خيوط من الأمتعة.",
+  "مجرى الهواء: لا شيء يسد المدخل ولا فتحات الوحدات تحتها.",
+  "التثبيت والموصل: البراغي ثابتة، والسلك بعيد عن الريش وعن كابلات التحكم."
+ ],
+ "inspection_en": [
+  "Rotation: it starts at once and turns without squealing or vibration.",
+  "The blades and frame: not broken, with no build-up of dust and no threads from the baggage.",
+  "The air path: nothing blocking the inlet or the openings of the units under it.",
+  "The mounting and connector: screws firm, and the wire clear of the blades and of the control cables."
+ ],
+ "pilot_notes_ar": [
+  "اسمعها في الفحص الخارجي: شغّل المفتاح الرئيسي ثم ناقل الإلكترونيات الثاني وأنصت من جهة الذيل.",
+  "لا تترك الأجهزة مشغلة طويلاً على الأرض في الحر والمحرك واقف، والمروحة وحدها لا تكفي ذيلاً ساخناً."
+ ],
+ "pilot_notes_en": [
+  "Listen for it on the preflight inspection: turn on the master switch, then the second avionics bus, and listen toward the tail.",
+  "Do not leave the equipment on for long on the ground in the heat with the engine stopped; the fan alone is not enough for a hot tail."
+ ],
+ "related": [
+  "avionics_rack",
+  "integrated_avionics_unit",
+  "transponder_unit",
+  "panel_cooling_fan",
+  "master_avionics_switches"
+ ],
+ "lessons": [
+  "E096",
+  "P097",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-46 (Figure 7-7, sheet 2) and p. 7-66; Section 4, p. 4-8; Section 2, p. 2-12; Section 6, p. 6-18"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-71 and 11-72"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المروحة واتجاه الهواء ومكانها فوق الوحدتين.",
+   "reason": "الدليل يثبت المروحة في مخروط الذيل وعملها (ص 7-66)، وقائمة المعدات تضعها عند مقدمة الوحدتين (ص 6-18)، ولا تذكر اتجاه النفخ. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "لا تكفي المروحة وحدها ذيلاً ساخناً على الأرض.",
+   "reason": "نصيحة تشغيل عامة بلا رقم ولا نص في الدليل."
+  }
+ ]
+}

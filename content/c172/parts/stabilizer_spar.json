@@ -1,0 +1,137 @@
+{
+ "id": "stabilizer_spar",
+ "no": 375,
+ "section": 1,
+ "group": "CC",
+ "ata": "55",
+ "name_ar": "عارضة المثبت الأفقي",
+ "name_en": "Stabilizer spar",
+ "function_ar": "العضو الرئيسي داخل المثبت الأفقي، يمتد من طرف إلى طرف ويجمع حمل الذيل ثم يسلمه إلى مخروط الذيل.",
+ "function_en": "The main member inside the horizontal stabilizer; it runs from tip to tip, gathers the tail load and hands it to the tailcone.",
+ "description_ar": "عارضة المثبت الأفقي (Stabilizer spar, ATA 55) هي العمود الذي يحمل المثبت من الداخل. في المثبت عارضتان: أمامية خلف الحافة الأمامية، وخلفية أمام دفة الارتفاع. عملهما مثل عمل عارضتي الجناح: القشرة والأضلاع تجمع ضغط الهواء، ثم تحمله العارضتان نحو الوسط، وهناك يدخل إلى مخروط الذيل. لكن اتجاه الحمل يختلف. ففي الطيران المستوي تكون القوة على المثبت إلى أسفل غالباً حتى يتوازن الأنف، بينما يحمل الجناح إلى أعلى. وتجاور العارضة الخلفية مفصلات دفة الارتفاع، فتصلها قوة الدفة كلما حرّك الطيار عجلة القيادة. لذلك تهم المواضع التي حول المفصلات. مثال من الساحة: رأى الطالب تموجاً خفيفاً في القشرة العليا للمثبت على امتداد خط البرشام. لم يجد أثر ضربة فأراد أن يطير. أوقفه المدرب: خط البرشام هو مكان العارضة تحت القشرة، والتموج عليه قد يكون الأثر الوحيد لضرر لا يُرى.",
+ "description_en": "The stabilizer spar (ATA 55) is the beam that carries the stabilizer from inside. The stabilizer has two spars: a front one behind the leading edge, and a rear one ahead of the elevator. They work like the two wing spars: the skin and the ribs gather the air pressure, then the spars carry it toward the center, where it enters the tailcone. But the direction of the load is different. In level flight the force on the stabilizer is usually downward, to balance the nose, while the wing carries upward. The rear spar is next to the elevator hinges, so the force of the elevator reaches it every time the pilot moves the control wheel. That is why the places around the hinges matter. A ramp example: a student saw a slight ripple in the upper skin of the stabilizer along the line of rivets. He found no mark of a blow and wanted to fly. The instructor stopped him: the line of rivets is where the spar lies under the skin, and a ripple on it may be the only trace of damage that cannot be seen.",
+ "location_ar": "داخل المثبت الأفقي من الطرف الأيسر إلى الأيمن مروراً بمخروط الذيل، الأمامية خلف الحافة الأمامية والخلفية أمام مفصلات دفة الارتفاع.",
+ "location_en": "Inside the horizontal stabilizer from the left tip to the right one through the tailcone, the front one behind the leading edge and the rear one ahead of the elevator hinges.",
+ "mesh_nodes": [
+  "stabilizer_spar"
+ ],
+ "camera": {
+  "pos": [
+   -0.65,
+   4.78,
+   4.16
+  ],
+  "target": [
+   -4.29,
+   0.88,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.3,
+  0
+ ],
+ "inspection_ar": [
+  "تتبّع خطوط البرشام فوق العارضتين بضوء مائل: تموج أو انبعاج أو طلاء متشقق عليها يستحق فحص ما تحته.",
+  "افحص العارضة الخلفية حول حوامل المفصلات: شقوق تخرج من الثقوب، وبرشام مرتخٍ.",
+  "افحص الوسط حيث يرتبط المثبت بمخروط الذيل: البراغي والثقوب، والتآكل بين السطوح المتلامسة.",
+  "بعد أن يلمس الذيل الأرض أو يُصدم طرف المثبت افحص الجذر والطرف الآخر أيضاً، فقد ينتقل الضرر بعيداً عن مكان الضربة.",
+  "لا تُملأ انبعاجة على خط العارضة بالمعجون وتُطلى قبل أن يُفحص المعدن تحتها."
+ ],
+ "inspection_en": [
+  "Follow the lines of rivets over the two spars with a low-angle light: a ripple, a dent or cracked paint on them calls for an inspection of what is below.",
+  "Inspect the rear spar around the hinge brackets: cracks running out of the holes, and loose rivets.",
+  "Inspect the center where the stabilizer is attached to the tailcone: the bolts and holes, and corrosion between the touching surfaces.",
+  "After the tail touches the ground or a stabilizer tip is struck, inspect the root and the other tip as well, because damage can travel far from the place of the blow.",
+  "A dent on the spar line is not filled and painted before the metal under it has been inspected."
+ ],
+ "pilot_notes_ar": [
+  "مرّر نظرك على خط العارضة في سطحي المثبت: القشرة هناك يجب أن تكون مستقيمة بلا تموج.",
+  "قف خلف الطائرة وقارن طرفي المثبت: إذا بدا أحدهما أعلى من الآخر فاسأل الصيانة قبل الطيران.",
+  "لا تدفع الطائرة من المثبت ولا من دفة الارتفاع: الدفع يكون من دعامتي الجناح، والضغط على مخروط الذيل يكون فوق حاجز لا على القشرة بين الحواجز."
+ ],
+ "pilot_notes_en": [
+  "Run your eyes along the spar line on both surfaces of the stabilizer: the skin there must be straight, without ripples.",
+  "Stand behind the airplane and compare the two tips of the stabilizer: if one looks higher than the other, ask maintenance before flight.",
+  "Do not push the airplane by the stabilizer or the elevator: push on the two wing struts, and if you press on the tailcone, press over a bulkhead and not on the skin between the bulkheads."
+ ],
+ "related": [
+  "horizontal_stabilizer",
+  "stabilizer_rib",
+  "elevator_hinge",
+  "elevator",
+  "tailcone_bulkhead",
+  "fin_spar"
+ ],
+ "lessons": [
+  "E042",
+  "E041",
+  "E015",
+  "E049",
+  "P012",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-21 – 1-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-85 – 4-86, 4-103"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-12"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بُعد العارضتين عن الحافة الأمامية ومقطعهما.",
+   "reason": "الدليلان يثبتان عارضة أمامية وعارضة خلفية فقط. مكان الأمامية على المجسّم اختيار في الرسم، والخلفية قبل المفصلات مباشرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "العارضتان متصلتان من طرف إلى طرف عبر مخروط الذيل، وفي وسط الخلفية صفيحة وصل.",
+   "reason": "لا نص يقول هل العارضة قطعة واحدة أم موصولة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مفصلات دفة الارتفاع محمولة على العارضة الخلفية.",
+   "reason": "بناء شائع، والرسم يضعها كذلك. الدليلان لا يقولان أين تُثبت الحوامل. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "في العارضة الخلفية اليمنى فتحة يمر منها قضيب لسان الموازنة.",
+   "reason": "الدليلان يقولان إن مشغّل اللسان داخل المثبت، واللسان على دفة الارتفاع اليمنى، فلا بد من طريق للقضيب. شكل الفتحة ومكانها من الرسم."
+  }
+ ]
+}

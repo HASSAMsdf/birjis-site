@@ -1,0 +1,97 @@
+{
+ "id": "plug_insulator",
+ "no": 330,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "عازل الشمعة",
+ "name_en": "Spark plug insulator",
+ "function_ar": "جسم من السيراميك يعزل القطب المركزي عن جسم الشمعة، وينقل حرارة طرفها إلى رأس الأسطوانة.",
+ "function_en": "A ceramic body that insulates the center electrode from the plug's shell and carries the heat of the tip to the cylinder head.",
+ "description_ar": "عازل الشمعة (Spark plug insulator, ATA 74) جسم من سيراميك أكسيد الألمنيوم يحيط بالقطب المركزي من أول الشمعة إلى آخرها. وله عملان. الأول كهربائي: يجبر الجهد على الوصول إلى رأس القطب بدل أن يهرب إلى جسم الشمعة. والثاني حراري: ينقل حرارة طرفه، أي الأنف، إلى الجسم ثم إلى رأس الأسطوانة. وطول الأنف هو الذي يحدد المدى الحراري. الأنف الطويل يجعل طريق الحرارة طويلاً فتبقى الشمعة ساخنة، والقصير يبردها بسرعة. إذا كانت أبرد من اللازم لم تحرق ما يترسب عليها فتتسخ، وإذا كانت أسخن من اللازم توهج طرفها وأشعل الخليط قبل وقته. لذلك لا يختار الفني الشمعة بشكلها، بل من قائمة صانع المحرك. والسيراميك قوي على الحرارة ضعيف على الصدمة: شق لا تراه العين يكفي ليتسرب الجهد. مثال من الورشة: تسقط شمعة جديدة على الأرض وتبدو سليمة، فيستبعدها الفني ولا يركّبها.",
+ "description_en": "The spark plug insulator (ATA 74) is a body of aluminum oxide ceramic that surrounds the center electrode from one end of the plug to the other. It has two jobs. The first is electrical: it forces the voltage to reach the electrode's tip instead of escaping to the plug's shell. The second is thermal: it carries the heat of its end, called the nose, to the shell and then to the cylinder head. The length of the nose is what sets the heat range. A long nose makes the heat's path long, so the plug stays hot; a short one cools it quickly. If the plug is too cold it does not burn off what settles on it and becomes fouled; if it is too hot its tip glows and lights the mixture before its time. The technician therefore does not choose a plug by its looks but from the engine manufacturer's list. Ceramic is strong against heat and weak against shock: a crack that the eye cannot see is enough for the voltage to leak. A shop example: a new plug falls on the floor and looks sound, and the technician discards it instead of installing it.",
+ "location_ar": "داخل جسم الشمعة حول القطب المركزي: أنفه في غرفة الاحتراق، وأعلاه تجويف يدخل فيه سلك الإشعال. مرسوم في الشمعة العلوية للأسطوانة الأمامية على اليمين.",
+ "location_en": "Inside the plug's shell round the center electrode: its nose is in the combustion chamber, and its top is a well that the ignition lead enters. It is drawn in the upper plug of the front cylinder on the right.",
+ "mesh_nodes": [
+  "plug_insulator"
+ ],
+ "camera": {
+  "pos": [
+   1.94,
+   1.58,
+   0.66
+  ],
+  "target": [
+   1.81,
+   1.45,
+   0.29
+  ]
+ },
+ "explode": [
+  -0.09606998281982061,
+  0.12163699437670834,
+  0
+ ],
+ "inspection_ar": [
+  "الأنف: بلا شقوق ولا قطع مكسورة، بضوء قوي ومكبّر بعد التنظيف.",
+  "جدار التجويف العلوي: بلا شقوق ولا خطوط كربون، ويُنظف بقطعة قماش ومذيب معتمد بلا إغراق.",
+  "لون الأنف ورواسبه: اقرأهما قبل التنظيف، فهما دليل على الخليط والزيت والحرارة.",
+  "الشمعة التي سقطت لا تُركّب، ولو لم يظهر عليها شيء.",
+  "المدى الحراري حسب قائمة صانع المحرك، ولا يُغيّر لعلاج اتساخ متكرر قبل معرفة سببه."
+ ],
+ "inspection_en": [
+  "The nose: no cracks and no broken pieces, checked with a strong light and a magnifier after cleaning.",
+  "The wall of the upper well: no cracks and no carbon lines; clean it with a cloth and an approved solvent, without flooding it.",
+  "The nose's color and deposits: read them before cleaning, because they are evidence about the mixture, the oil and the heat.",
+  "A plug that has been dropped is not installed, even if nothing shows on it.",
+  "The heat range follows the engine manufacturer's list and is not changed to cure repeated fouling before its cause is known."
+ ],
+ "pilot_notes_ar": [
+  "لا تراه في الفحص الخارجي، وأثره في القمرة خشونة وهبوط على ماغنيتو واحد.",
+  "حرارة أسطوانات فوق المعتاد مع خشونة قد تعني اشتعالاً قبل وقته: خفّف القدرة وأغنِ الخليط حسب دليل الطائرة واهبط للفحص."
+ ],
+ "pilot_notes_en": [
+  "You do not see it on the preflight inspection; in the cockpit it shows as roughness and a drop on one magneto.",
+  "Cylinder temperatures above normal together with roughness may mean preignition: reduce power and enrich the mixture as the airplane's manual says, and land to have it checked."
+ ],
+ "related": [
+  "spark_plug",
+  "plug_center_electrode",
+  "plug_shell",
+  "ignition_lead",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E084",
+  "E146",
+  "E106",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-24 – 4-25, Figures 4-39 – 4-41; p. 4-35 – 4-38"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-15 – 8-17"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل العازل وطول أنفه في الشمعات المعتمدة لهذا المحرك.",
+   "reason": "كتالوج قطع صانع المحرك وقائمة الشمعات المعتمدة لم يُفتحا من هذا الجهاز. PP الفصل 4 (الشكلان 4-39 و4-64) يصف هذه الأجزاء في شمعات محركات الطائرات عموماً، ودليل NAV III (القسم 7 ص 7-34) يثبت شمعتين لكل أسطوانة في 172S. الطراز المركّب وشكله يُطابقان مع القائمة المعتمدة."
+  },
+  {
+   "claim_ar": "حرارة أسطوانات عالية مع خشونة قد تعني اشتعالاً مبكراً، والعمل خفض القدرة وإغناء الخليط.",
+   "reason": "مبدأ عام من PHAK الفصل 7؛ خطوات هذه الطائرة تُطابق مع POH."
+  }
+ ]
+}

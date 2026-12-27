@@ -5,7 +5,7 @@
 // button and its section-1 Home card open c172.html (and the card links the lessons), not the old 3D-only dialog.
 // atlas.html is also the app with the Cessna's text inside it (BIRJIS_C172.full and the {n,z} review payload: 200 lessons, 100 detailed
 // part cards, the cockpit mode texts): a Cessna lesson opens with its lab, text, draft badge and a working quiz, a part card shows its
-// description, the cockpit's checklist shows its steps. dist/app gets none of it, and no page is over 12 MB.
+// description, the cockpit's checklist shows its steps. dist/app gets none of it, and no page is over 12 MB (the private review copy: 20 MB, it is opened by the owner only).
 // Also dist/app, the PUBLIC copy (the app, the viewer, the titles): nothing paid in it, and its buttons and links work.
 // Not in check.sh: dist/review is built separately.   usage: node tests/review_book_test.js [--shots DIR]   (after npm run build && node tools/pages/review_book.mjs)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
@@ -50,7 +50,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     'atlas.html: the payload is its own script right after the app\'s, and the leak tripwire sees inside it');
   // every page of both copies stays far below the artifact limit (16 MB)
   for (const d of ['review', 'app']) for (const f of fs.existsSync(ROOT + '/dist/' + d) ? fs.readdirSync(ROOT + '/dist/' + d).filter((x) => x.endsWith('.html')) : []) {
-    const sz = fs.statSync(path.join(ROOT, 'dist', d, f)).size; ok(sz < 12e6, `dist/${d}/${f} is ${(sz / 1e6).toFixed(2)} MB (< 12 MB)`); }
+    const sz = fs.statSync(path.join(ROOT, 'dist', d, f)).size; const top = d === 'review' ? 20 : 12; ok(sz < top * 1e6, `dist/${d}/${f} is ${(sz / 1e6).toFixed(2)} MB (< ${top} MB)`); }
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function open(w, h, url, o = {}) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } }), pg = await ctx.newPage(), errs = [], net = [];

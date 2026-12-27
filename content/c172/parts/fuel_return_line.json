@@ -1,0 +1,102 @@
+{
+ "id": "fuel_return_line",
+ "no": 298,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "خط رجوع الوقود",
+ "name_en": "Fuel return line",
+ "function_ar": "خط يعيد قليلاً من الوقود من وحدة التحكم إلى الخزان الاحتياطي، فيبقى الوقود الواصل إلى المحرك أبرد.",
+ "function_en": "A line that takes a little fuel from the control unit back to the reservoir tank, so the fuel reaching the engine stays cooler.",
+ "description_ar": "خط رجوع الوقود (Fuel return line, ATA 28) تجده في الطائرات الأحدث من هذا الطراز وفي ما رُكبت عليه مجموعة التعديل، فلا تتوقعه في كل طائرة. يأخذ مقداراً محسوباً من الوقود من وحدة التحكم بالوقود والهواء، ويعيده عبر صمام باتجاه واحد إلى الخزان الاحتياطي تحت الأرضية. والسبب هو الحر: على الأرض في يوم حار يسير الوقود ببطء في خطوط ساخنة قرب المحرك، فيتبخر بعضه، والبخار يقطع انتظام التدفق فيخشن المحرك. وحين يرجع جزء من الوقود يزيد ما يمر في الخطوط، فيصل إلى المحرك أبرد وبخاره أقل. ولا يعود الوقود إلى خزاني الجناح، بل إلى الخزان الاحتياطي، ومنه يدور ثانية. وصمام الاتجاه الواحد يمنع الوقود من السير بالعكس من الخزان نحو وحدة التحكم. مثال من الهنجر: يشكو طيار من خشونة على الأرض في الصيف؛ ينظر الفني أولاً في سجل الطائرة ليعرف هل فيها هذا الخط، ثم يفحصه، قبل أن يغير شيئاً في الحقن.",
+ "description_en": "The fuel return line (ATA 28) is found on the later airplanes of this model and on those that have the modification kit, so do not expect it on every airplane. It takes a metered amount of fuel from the fuel/air control unit and returns it through a one-way valve to the reservoir tank under the floor. The reason is heat: on the ground on a hot day the fuel moves slowly through hot lines near the engine, some of it turns to vapor, and the vapor breaks up the steady flow, so the engine runs rough. When part of the fuel goes back, more passes through the lines, so it reaches the engine cooler and with less vapor. The fuel does not go back to the wing tanks but to the reservoir tank, and from there it goes round again. The one-way valve keeps fuel from going the wrong way, from the tank toward the control unit. A hangar example: a pilot complains of roughness on the ground in summer; the technician first looks in the airplane's records to learn whether it has this line, then inspects it, before changing anything in the injection.",
+ "location_ar": "من وحدة التحكم أسفل المحرك، عبر الجدار الناري، ثم تحت أرضية المقصورة إلى أعلى جانب الخزان الاحتياطي.",
+ "location_en": "From the control unit below the engine, through the firewall, then under the cabin floor to the upper side of the reservoir tank.",
+ "mesh_nodes": [
+  "fuel_return_line"
+ ],
+ "camera": {
+  "pos": [
+   2.56,
+   2.13,
+   3.01
+  ],
+  "target": [
+   1.1,
+   0.81,
+   0.08
+  ]
+ },
+ "explode": [
+  0,
+  -0.18,
+  0.1
+ ],
+ "inspection_ar": [
+  "اعرف أولاً من سجل الطائرة ورقمها التسلسلي هل فيها هذا الخط.",
+  "افحص الجزء الذي أمام الجدار الناري بحثاً عن تشقق أو تيبس أو قرب من العادم.",
+  "افحص الوصلات عند الجدار الناري والخزان الاحتياطي بحثاً عن بقع وقود.",
+  "تأكد من اتجاه صمام عدم الرجوع ومن عمله، حسب دليل الصيانة."
+ ],
+ "inspection_en": [
+  "First learn from the airplane's records and serial number whether it has this line.",
+  "Inspect the part ahead of the firewall for cracks, hardening or closeness to the exhaust.",
+  "Inspect the fittings at the firewall and at the reservoir tank for fuel stains.",
+  "Make sure of the direction of the check valve and that it works, according to the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "في الجو الحار اتبع إجراءات الطقس الحار في دليل طائرتك، بهذا الخط أو بدونه.",
+  "تذبذب مؤشر تدفق الوقود مع خشونة على الأرض علامة بخار؛ خطوات علاجه في دليل الطائرة، ومنها المضخة الإضافية."
+ ],
+ "pilot_notes_en": [
+  "In hot weather follow the hot weather procedures in your airplane's manual, with this line or without it.",
+  "A fluctuating fuel flow indication with roughness on the ground is a sign of vapor; the steps to cure it are in the airplane's manual, and the auxiliary pump is one of them."
+ ],
+ "related": [
+  "fuel_reservoir_tank",
+  "fuel_air_control_unit",
+  "aux_fuel_pump",
+  "engine_fuel_pump"
+ ],
+ "lessons": [
+  "E074",
+  "E077",
+  "E032",
+  "P020",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-24"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, Sheet 2, p. 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Return System, p. 7-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Excessive Fuel Vapor"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مسار الخط: خرطوم أمام الجدار الناري ثم أنبوب رفيع تحت الأرضية من الجهة اليمنى.",
+   "reason": "الدليل يثبت طرفي الخط وصمام عدم الرجوع فيه؛ أما المسار ونوع الأنبوب ومكان الصمام على الخط فاختيار في الرسم."
+  },
+  {
+   "claim_ar": "الخط موجود في الطائرات الأحدث وفي ما رُكبت عليه مجموعة التعديل.",
+   "reason": "حدّ الأرقام التسلسلية في الورقة الثانية من المخطط (دليل المعلومات ص 7-27B)؛ يُؤخذ من دليل الطائرة نفسها ولم يُذكر رقم في البطاقة."
+  }
+ ]
+}

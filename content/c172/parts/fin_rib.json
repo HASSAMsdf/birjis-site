@@ -1,0 +1,133 @@
+{
+ "id": "fin_rib",
+ "no": 378,
+ "section": 1,
+ "group": "CC",
+ "ata": "55",
+ "name_ar": "ضلع المثبت العمودي",
+ "name_en": "Fin rib",
+ "function_ar": "صفيحة أفقية داخل المثبت العمودي تحفظ شكله وتسند قشرته وتنقل ضغط الهواء إلى العارضة.",
+ "function_en": "A level sheet inside the vertical stabilizer that keeps its shape, supports its skin and passes the air pressure to the spar.",
+ "description_ar": "ضلع المثبت العمودي (Fin rib, ATA 55) صفيحة مشكّلة ترقد أفقياً داخل الزعنفة، والأضلاع مرتبة واحداً فوق الآخر، ويقصر الضلع كلما صعدنا لأن الزعنفة تضيق نحو أعلاها. تمتد الصفيحة من خلف الحافة الأمامية إلى العارضة، وشفتها المطوية تُبرشم بالقشرة من الجانبين. تمسك الأضلاع القشرة على شكلها الانسيابي، وتجمع ضغط الهواء الجانبي وتسلمه إلى العارضة. وللزعنفة عمل ثانٍ: في أعلاها الضوء الوامض، وعليها هوائي الملاحة. فلا بد أن تصعد الأسلاك داخلها بجوار الأضلاع. والسلك الذي يلامس حافة صفيحة مثقوبة يهترئ عازله مع الاهتزاز. والرسم مبسّط: يعرض بعض الأضلاع ولا يدل على عددها. مثال من الورشة: كان الضوء الوامض ينطفئ ويعود. بدّل الطالب المصباح ولم يتغير شيء. تتبّع الفني السلك داخل الزعنفة، فوجد عازله قد احتك بحافة فتحة سقطت منها الحلقة الواقية.",
+ "description_en": "The fin rib (ATA 55) is a formed sheet that lies level inside the fin. The ribs are arranged one above the other, and each is shorter than the one below it, because the fin narrows toward its top. The sheet runs from behind the leading edge to the spar, and its folded flange is riveted to the skin on both sides. The ribs hold the skin in its streamlined shape, gather the side pressure of the air and hand it to the spar. The fin has a second job: the flashing beacon light is at its top, and the NAV antenna is on it. So the wires must climb inside it beside the ribs. A wire that touches the edge of a drilled sheet loses its insulation through vibration. The drawing is simplified: it shows some of the ribs and does not show their number. A shop example: the flashing light kept going out and coming back. The student changed the lamp and nothing changed. The technician followed the wire inside the fin and found that its insulation had rubbed on the edge of a hole whose protective grommet had fallen out.",
+ "location_ar": "داخل المثبت العمودي فوق مخروط الذيل، أفقية تقريباً، من خلف الحافة الأمامية إلى العارضة.",
+ "location_en": "Inside the vertical stabilizer above the tailcone, nearly level, from behind the leading edge to the spar.",
+ "mesh_nodes": [
+  "fin_rib"
+ ],
+ "camera": {
+  "pos": [
+   -3.63,
+   2.73,
+   1.01
+  ],
+  "target": [
+   -4.5,
+   1.58,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.35
+ ],
+ "inspection_ar": [
+  "افحص صفوف البرشام الأفقية على جانبي الزعنفة: الصف يدل على ضلع، والطلاء المتشقق أو الأثر الداكن عليه يدل على حركة.",
+  "بعد أي ضربة من باب الهنجر افحص أعلى ضلع من الداخل، فقد تعود القشرة إلى شكلها ويبقى الضلع مثنياً.",
+  "افحص مواضع مرور الأسلاك عبر الأضلاع: حلقة واقية أو مشبك في مكانه، والعازل سليم.",
+  "ابحث عن شقوق عند شفاه الفتحات وعند التقاء الضلع بالعارضة.",
+  "لا يُثقب ضلع لتركيب هوائي أو ضوء جديد إلا ببيانات معتمدة وصفيحة تقوية."
+ ],
+ "inspection_en": [
+  "Inspect the level rows of rivets on both sides of the fin: a row marks a rib, and cracked paint or a dark trace on it points to movement.",
+  "After any blow from a hangar door inspect the top rib from inside, because the skin may spring back while the rib stays bent.",
+  "Inspect the places where wires pass through the ribs: a grommet or clamp in place, and sound insulation.",
+  "Look for cracks at the flanges of the holes and where the rib meets the spar.",
+  "A rib is not drilled to fit a new antenna or light without approved data and a reinforcing plate."
+ ],
+ "pilot_notes_ar": [
+  "قارن جانبي الزعنفة: انبعاج أو تموج في جانب واحد يُبلَّغ قبل الطيران.",
+  "انظر إلى أعلى الزعنفة: الضوء والهوائي ثابتان، ولا شق في القشرة حولهما.",
+  "ضوء وامض يعمل مرة ولا يعمل مرة قد يكون سلكاً محتكاً وليس مصباحاً: اكتب متى ينطفئ."
+ ],
+ "pilot_notes_en": [
+  "Compare the two sides of the fin: a dent or a ripple on one side only is reported before flight.",
+  "Look at the top of the fin: the light and the antenna are secure, and there is no crack in the skin around them.",
+  "A flashing light that works at times and not at others may be a rubbing wire and not a lamp: write down when it goes out."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "fin_spar",
+  "dorsal_fin",
+  "beacon_light",
+  "nav_antenna",
+  "stabilizer_rib",
+  "rudder"
+ ],
+ "lessons": [
+  "E042",
+  "E015",
+  "E093",
+  "E044",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-14, 1-21 – 1-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-81, 4-86, 4-100 – 4-101"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, par. 11-146, p. 11-57"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6 – 2-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أضلاع الزعنفة وارتفاعاتها وميلها.",
+   "reason": "الدليلان يذكران أضلاعاً من صفيح مشكّل بلا عدد. رُسم بعضها أفقياً للتعليم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "في الأضلاع فتحات تخفيف بشفة مطوية.",
+   "reason": "وصف عام من كتاب الهياكل لأضلاع الطائرات المعدنية. وجودها في زعنفة هذه الطائرة غير مثبت بنص. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "أسلاك الضوء الوامض وهوائي الملاحة تصعد داخل الزعنفة بجوار الأضلاع.",
+   "reason": "الدليلان يثبتان الضوء أعلى الزعنفة والهوائي على المثبت العمودي. مسار الأسلاك وطريقة حمايتها لا نص فيهما. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال السلك الذي احتك بحافة الفتحة.",
+   "reason": "مثال تعليمي؛ قاعدة الحلقة الواقية من AC 43.13، والحادثة نفسها غير موثقة."
+  }
+ ]
+}

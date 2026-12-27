@@ -1,0 +1,90 @@
+{
+ "id": "rocker_shaft",
+ "no": 274,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "محور الذراع المتأرجح",
+ "name_en": "Rocker shaft",
+ "function_ar": "قضيب فولاذي يعبر صندوق الأذرع وتدور عليه الذراعان، ويحمل قوة فتح الصمامين.",
+ "function_en": "A steel bar across the rocker box on which the two rockers turn; it carries the force that opens the valves.",
+ "description_ar": "محور الذراع المتأرجح (Rocker shaft, ATA 72) محور صغير يحمل أكثر مما يوحي به حجمه. حين يدفع قضيب الدفع من جهة ويقاوم النابض من الجهة الأخرى، تجتمع القوتان على المحور في الاتجاه نفسه، فيحمل مجموعهما في كل فتحة. وهو فولاذ مقسّى مصقول يجلس طرفاه في قاعدتين مصبوبتين في جدار الصندوق، وبينهما تدور الذراعان على طبقة زيت رقيقة. الأصل أن تدور الذراع على المحور، لا أن يدور المحور في الرأس. فإن ارتخى في قاعدتيه أو شدّت عليه الذراع دار معها، وخدش سطحه وقاعدتيه. وإذا التصق صمام في دليله زادت القوة كثيراً، فيتحرك المحور في قاعدته إلى أعلى وأسفل ويوسعها. لذلك لا يكفي بعد التصاق صمام أن يُصلح الدليل، بل تُفحص القاعدتان والمحور أيضاً. ويُسحب المحور جانبياً لتخرج الذراعان، وعندها يُعلَّم اتجاهه ومكانه. مثال من الورشة: يسحب الفني المحور فيرى لوناً برونزياً على سطحه. هذا معدن انتقل من جلبة الذراع، فيبحث عن ممر زيت مسدود قبل أن يركّب بديلاً.",
+ "description_en": "The rocker shaft (ATA 72) is a small axle that carries more than its size suggests. When the pushrod pushes on one side and the spring resists on the other, both forces meet on the shaft in the same direction, so it carries their sum at every opening. It is hardened, polished steel whose ends sit in two bosses cast in the wall of the box, and between them the two rockers turn on a thin film of oil. The arm is meant to turn on the shaft, not the shaft in the head. If the shaft is loose in its bosses, or the arm is tight on it, it turns with the arm and scores its surface and its bosses. If a valve sticks in its guide the force grows greatly, and the shaft works up and down in its boss and widens it. So after a valve has stuck it is not enough to repair the guide; the bosses and the shaft are inspected too. The shaft is pulled out sideways to free the two rockers, and its direction and place are then marked. A shop example: the technician pulls the shaft and sees a bronze colour on its surface. This is metal that has moved from the arm's bushing, so he looks for a blocked oil passage before he fits a replacement.",
+ "location_ar": "يعبر صندوق الأذرع على رأس الأسطوانة بموازاة عمود المرفق. مرسوم في الأسطوانة الأمامية اليمنى.",
+ "location_en": "It crosses the rocker box on the cylinder head, parallel to the crankshaft. Drawn in the front right cylinder.",
+ "mesh_nodes": [
+  "rocker_shaft"
+ ],
+ "camera": {
+  "pos": [
+   2.1,
+   1.57,
+   0.72
+  ],
+  "target": [
+   1.86,
+   1.42,
+   0.42
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص السطح تحت كل ذراع: خدوش أو درجة تُحس بالظفر أو معدن برونزي ملتصق أو لون حرارة.",
+  "قِس القطر والخلوص مع الجلبة وقارنهما بحدود دليل الصانع.",
+  "افحص القاعدتين في الرأس: خدوش أو شق أو ثقب صار بيضوياً، خصوصاً بعد التصاق صمام.",
+  "تأكد من وسيلة منع خروج المحور جانبياً كما في الدليل قبل تركيب الغطاء."
+ ],
+ "inspection_en": [
+  "Inspect the surface under each arm: scoring, a step that a fingernail can feel, bronze metal picked up, or the colour of heat.",
+  "Measure the diameter and the clearance in the bushing and compare them with the limits in the manufacturer's manual.",
+  "Inspect the two bosses in the head: scoring, a crack or a hole that has become oval, especially after a valve has stuck.",
+  "Make sure that the means of keeping the shaft from moving out sideways is as in the manual before the cover is fitted."
+ ],
+ "pilot_notes_ar": [
+  "لا يُرى من الخارج؛ ما يصل إليك هو صوت طرق أو زيت حول الغطاء، وكلاهما يُبلَّغ.",
+  "إعطاء الزيت وقته ليسخن بعد تشغيل بارد يحمي هذا المحور والذراعين عليه."
+ ],
+ "pilot_notes_en": [
+  "It is not seen from outside; what reaches you is a knocking sound or oil round the cover, and both are reported.",
+  "Giving the oil time to warm after a cold start protects this shaft and the rockers on it."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "rocker_arm",
+  "cylinder_head",
+  "rocker_box_cover",
+  "valve_guide"
+ ],
+ "lessons": [
+  "E066",
+  "E068",
+  "E031",
+  "E086"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-21 – 1-22, Figure 1-31"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4; p. 10-8; p. 10-41"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل أسطوانة من هذا المحرك محور واحد يحمل الذراعين معاً ويُسحب جانبياً.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ نتيجة بحث عن نشرة الصانع لفحص الدليل تقول إن المحور يُدفع إلى الخارج ثم تُنزع ذراع العادم، ولم تُفتح الصفحة. طول المحور وقطره في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "الذراع تدور على المحور، ولا يدور المحور في الرأس.",
+   "reason": "PP ص 10-4 و10-8 ينسب خدوش المحور وقاعدتيه إلى دورانه في الرأس عموماً؛ هل المحور في هذا المحرك مثبت أو عائم يُؤخذ من دليل العَمرة."
+  }
+ ]
+}

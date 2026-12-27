@@ -1,0 +1,101 @@
+{
+ "id": "magneto_drive_gear",
+ "no": 327,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "ترس إدارة الماغنيتو",
+ "name_en": "Magneto drive gear",
+ "function_ar": "ترس داخل علبة الملحقات يأخذ الدوران من تروس المحرك ويدير الماغنيتو بنسبة ثابتة لا تنزلق.",
+ "function_en": "A gear inside the accessory housing that takes the rotation from the engine's gears and turns the magneto at a fixed ratio that cannot slip.",
+ "description_ar": "ترس إدارة الماغنيتو (Magneto drive gear, ATA 74) يصل الماغنيتو بتروس الملحقات في مؤخرة المحرك. أسنانه تعشّق في ترس من مجموعة التوقيت، وصرّته تدير الوصلة الدافعة ثم عمود المغناطيس. واستعمال التروس هنا مقصود: السير قد ينزلق، أما الترس فيحفظ الزاوية بين عمود المرفق والمغناطيس في كل دورة. وعلى هذه الزاوية يقوم التوقيت كله، فالشرارة يجب أن تأتي حين يكون المكبس في موضعه الصحيح من شوط الانضغاط. ولذلك يركّب الفني الماغنيتو والمحرك مضبوط على علامة التوقيت، والماغنيتو في وضع شرارة الأسطوانة رقم واحد، ثم يضبط الفرق الدقيق بتدوير الماغنيتو قليلاً على قاعدته. فإذا عشّق الترس على سنّ مجاورة فلن يكفي هذا المدى لتصحيحه، ويُسحب الماغنيتو ويُعاد. والترس يعمل في زيت المحرك. مثال من الورشة: ماغنيتو أعيد تركيبه ولا يصل الفني إلى علامة التوقيت مهما دوّره على قاعدته. السبب تعشيق على السنّ الخطأ.",
+ "description_en": "The magneto drive gear (ATA 74) connects the magneto to the accessory gears at the back of the engine. Its teeth mesh with a gear of the timing train, and its hub turns the impulse coupling and then the magnet's shaft. Gears are used here for a reason: a belt can slip, but a gear keeps the angle between the crankshaft and the magnet in every turn. All the timing rests on this angle, because the spark must come when the piston is at its correct place in the compression stroke. The technician therefore installs the magneto with the engine set on its timing mark and the magneto in the firing position of cylinder number one, and then sets the fine difference by turning the magneto slightly on its mounting. If the gear is meshed one tooth away, that range is not enough to correct it, and the magneto is pulled out and installed again. The gear runs in engine oil. A shop example: a magneto has been reinstalled, and the technician cannot reach the timing mark however it is turned on its mounting. The cause is a gear meshed on the wrong tooth.",
+ "location_ar": "داخل علبة الملحقات في مؤخرة المحرك، أمام قاعدة الماغنيتو والوصلة الدافعة. مرسوم أمام الماغنيتو الأيسر.",
+ "location_en": "Inside the accessory housing at the back of the engine, ahead of the magneto's mounting and the impulse coupling. It is drawn ahead of the left magneto.",
+ "mesh_nodes": [
+  "magneto_drive_gear"
+ ],
+ "camera": {
+  "pos": [
+   1.1,
+   1.62,
+   -0.32
+  ],
+  "target": [
+   1.4,
+   1.47,
+   -0.08
+  ]
+ },
+ "explode": [
+  0.21,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الأسنان والماغنيتو منزوع: كسر أو تقشر أو اهتراء غير متساوٍ.",
+  "القطع التي تنقل الدوران إلى الوصلة الدافعة: بلا اهتراء ولا تفتت.",
+  "تثبيت الترس وأداة قفله على العمود حسب دليل الصانع، فسقوطه داخل العلبة يتلف بقية التروس.",
+  "برادة معدنية في المرشح أو المصفاة بعد شكوى من التوقيت توجّه البحث إلى تروس الملحقات.",
+  "بعد كل نزع يُعاد ضبط التوقيت مع المحرك وتُركّب حشية القاعدة جديدة."
+ ],
+ "inspection_en": [
+  "Inspect the teeth with the magneto removed: breakage, flaking or uneven wear.",
+  "The pieces that carry the rotation to the impulse coupling: not worn and not crumbling.",
+  "The gear's attachment and its locking device on the shaft as in the manufacturer's manual, because if it falls inside the housing it ruins the other gears.",
+  "Metal particles in the filter or screen after a timing complaint point the search to the accessory gears.",
+  "After every removal the timing to the engine is set again and a new mounting gasket is installed."
+ ],
+ "pilot_notes_ar": [
+  "هبوط كبير ومفاجئ على ماغنيتو واحد كان سليماً في الرحلة السابقة قد يكون توقيتاً تغيّر: لا تقلع وأبلغ الصيانة.",
+  "كل ماغنيتو يُدار وحده، فإن توقف أحدهما استمر المحرك على الآخر بقدرة أقل."
+ ],
+ "pilot_notes_en": [
+  "A large, sudden drop on one magneto that was sound on the previous flight may be timing that has changed: do not take off, and tell maintenance.",
+  "Each magneto is driven separately, so if one stops, the engine goes on running on the other with less power."
+ ],
+ "related": [
+  "magnetos",
+  "impulse_coupling",
+  "accessory_housing",
+  "idler_gear",
+  "crankshaft_gear",
+  "magneto_rotor"
+ ],
+ "lessons": [
+  "E083",
+  "E104",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-2; p. 4-11, Figure 4-19; p. 4-30, Figure 4-53"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-28; p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لكل ماغنيتو في هذا المحرك ترس إدارة منفصل، ومن أي ترس يأخذ الدوران وكم عدد أسنانه وكيف يُثبت.",
+   "reason": "PP ص 4-2 يقول إن المغناطيس معشّق بتروس المحرك، وNAV III (القسم 7 ص 7-28 و7-34) يضع الماغنيتوين على مؤخرة علبة الملحقات ويديرهما المحرك. تفاصيل الترس من كتالوج قطع المحرك، ولم يُفتح من هذا الجهاز. عدد الأسنان في المجسّم اختيار للرسم حتى يعشّق مع الترس الوسيط المرسوم بجانبه، فلا تُحسب منه نسبة السرعة."
+  },
+  {
+   "claim_ar": "الوصلة الدافعة بين الترس والعمود، وقد يكون بينهما وسائد مطاطية بدلها في أحد الماغنيتوين.",
+   "reason": "معرفة عامة عن محركات هذا النوع؛ تُطابق مع كتالوج قطع المحرك."
+  },
+  {
+   "claim_ar": "الترس يعمل في زيت المحرك.",
+   "reason": "معرفة عامة عن تروس الملحقات داخل العلبة؛ لم أجدها بهذا اللفظ في الصفحات التي قُرئت من PP، وتُطابق مع دليل صانع المحرك."
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "bus_bar",
+ "no": 357,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "قضيب التوزيع الكهربائي",
+ "name_en": "Electrical bus bar",
+ "function_ar": "قضبان معدنية خلف القواطع توزع الكهرباء: يدخلها كابل واحد، ويخرج منها إلى كل قاطع نصيبه.",
+ "function_en": "Metal bars behind the breakers that share out the power: one cable comes in, and every breaker takes its share from it.",
+ "description_ar": "قضيب التوزيع (Electrical bus bar, ATA 24) شريط معدني مكشوف مقاومته تكاد لا تُذكر، ونسميه في الدروس الناقل. يدخله كابل من وحدة توزيع الطاقة، وتُبرغى عليه القواطع صفاً واحداً، فيأخذ كل قاطع منه مباشرة. وهذا أنظف وأوثق من أسلاك تتفرع من سلك. وفي نسخة 172S ذات الشاشات ستة نواقل: ناقلان كهربائيان رئيسيان، وناقل أساسي وناقل تغذية متبادلة بينهما، وناقلان للإلكترونيات. لذلك تجد القواطع على اللوحة مجموعات. وهذا التقسيم يحصر العطل: إذا فُقد ناقل بقي غيره يعمل. والقضيب مكشوف وعليه جهد النظام كله قبل القواطع، فمفك يلمسه ويلمس الهيكل يصنع قصراً لا يوقفه قاطع الجهاز. مثال من الورشة: ثلاثة أجهزة متجاورة تنقطع معاً وقواطعها مدفوعة. يترك الفني الأجهزة ويفحص ما يجمعها، فيجد برغي كابل التغذية مرتخياً على القضيب.",
+ "description_en": "The electrical bus bar (ATA 24) is a bare metal strip whose resistance is almost nothing; in the lessons we simply call it the bus. A cable from the power distribution module comes in to it, and the breakers are screwed to it in a row, so each one takes its current straight from it. This is neater and more reliable than wires branching off a wire. The glass-cockpit version of the 172S has six buses: two primary electrical buses, an essential bus and a crossfeed bus between them, and two avionics buses. That is why you find the breakers on the panel in groups. This division confines a fault: if one bus is lost the others go on working. The bar is bare and carries the full system voltage ahead of the breakers, so a screwdriver touching it and the airframe makes a short that the equipment's breaker does not stop. A workshop example: three neighboring items fail together with their breakers pushed in. The technician leaves the items and inspects what they share, and finds the feed cable's screw loose on the bar.",
+ "location_ar": "خلف لوحة قواطع الدوائر في الحافة السفلى من لوحة الأجهزة، أمام الطيار.",
+ "location_en": "Behind the circuit breaker panel in the lower edge of the instrument panel, in front of the pilot.",
+ "mesh_nodes": [
+  "bus_bar"
+ ],
+ "camera": {
+  "pos": [
+   1.6,
+   0.93,
+   -0.06
+  ],
+  "target": [
+   0.97,
+   1.07,
+   -0.25
+  ]
+ },
+ "explode": [
+  0.2,
+  -0.05,
+  0
+ ],
+ "inspection_ar": [
+  "افصل البطارية الرئيسية والاحتياطية والطاقة الخارجية قبل أن تقترب بأداة من القضبان.",
+  "كل البراغي والأطراف: ثابتة؛ والوصلة المرتخية تسخن ويتغير لونها.",
+  "النظافة: لا شحم ولا غبار ولا تآكل. القضيب المتآكل، ولو قليلاً، يُفك ويُنظف حتى يلمع ثم يُعاد.",
+  "العوازل بين القضبان والهيكل: سليمة، ولا برادة معدن ولا برغي ساقط قربها."
+ ],
+ "inspection_en": [
+  "Disconnect the main battery, the standby battery and external power before you bring a tool near the bars.",
+  "All screws and terminals: firm; a loose connection gets hot and changes color.",
+  "Cleanliness: no grease, dirt or corrosion. A corroded bar, even slightly, is removed, cleaned until bright and refitted.",
+  "The insulators between the bars and the airframe: sound, with no metal chips and no dropped screw near them."
+ ],
+ "pilot_notes_ar": [
+  "إذا انطفأت مجموعة كاملة وقواطعها مدفوعة فالعطل في الناقل أو تغذيته، لا في الأجهزة. أبلغ عن المجموعة كلها.",
+  "على الشاشة جهدان: M للناقل الرئيسي وE للناقل الأساسي. اقرأ الاثنين.",
+  "لا تُدخل شيئاً خلف لوحة القواطع ولا تعلق عليها شيئاً."
+ ],
+ "pilot_notes_en": [
+  "If a whole group goes dead with its breakers pushed in, the fault is in the bus or its feed, not in the equipment. Report the whole group.",
+  "The display shows two voltages: M for the main bus and E for the essential bus. Read both.",
+  "Put nothing behind the breaker panel and hang nothing on it."
+ ],
+ "related": [
+  "instrument_panel",
+  "circuit_breaker_panel",
+  "circuit_breaker",
+  "power_distribution_jbox",
+  "wire_harness"
+ ],
+ "lessons": [
+  "E131",
+  "E091",
+  "E092",
+  "P023",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-43 and 7-44, p. 7-46 (Figure 7-7, sheet 2), pp. 7-50 and 7-52"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-46"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-8, p. 11-3"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "النواقل قضبان مسطحة خلف مجموعات القواطع في 172S، واحد لكل مجموعة.",
+   "reason": "المخطط (ص 7-46) يثبت النواقل الستة وقواطعها، وAF ص 9-46 وAC 43.13-1B الفقرة 11-8 يصفان القضيب عموماً. شكلها ومكانها خلف اللوحة من كتالوج القطع، ولم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "مكان دخول سلك التغذية على طرف كل قضيب.",
+   "reason": "المخطط (ص 7-45 و7-46) يرسم خطوط التغذية ولا يقول أين تُربط على القضيب؛ رُسمت عند الطرف الخارجي للتوضيح."
+  }
+ ]
+}

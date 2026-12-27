@@ -1,0 +1,98 @@
+{
+ "id": "cylinder_head",
+ "no": 263,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "رأس الأسطوانة",
+ "name_en": "Cylinder head",
+ "function_ar": "يغلق الطرف الخارجي للأسطوانة، وفيه غرفة الاحتراق والصمامان والشمعتان وصندوق الأذرع المتأرجحة.",
+ "function_en": "It closes the outer end of the cylinder and holds the combustion chamber, the two valves, the two plugs and the rocker box.",
+ "description_ar": "رأس الأسطوانة (Cylinder head, ATA 72) مسبوك من سبيكة ألمنيوم، لأن الألمنيوم خفيف وينقل الحرارة بسرعة وتسهل فيه الزعانف العميقة المتقاربة. يُسخَّن الرأس فيتمدد، ثم يُلف على البرميل الفولاذي، وحين يبرد ينكمش عليه ويصيران قطعة واحدة لا تُفك في العمل اليومي. في باطنه غرفة الاحتراق وفيها فتحتا الصمامين، وعلى وجهه الخارجي صندوق مفتوح تعمل فيه الأذرع والنوابض، وتحته مخرجان: واحد يصل أنبوب السحب والآخر يصل أنبوب العادم. وحول صمام العادم أسخن مكان في الأسطوانة، لذلك تكثر الزعانف هناك. والألمنيوم ألين من الفولاذ، فتُركّب فيه مقاعد ودليلان وجلبتا شمعتين من معادن أقسى. وعدوه الشق: يبدأ من حافة زعنفة أو حول مقعد صمام أو جلبة شمعة، ثم يكبر مع كل تسخين وتبريد. مثال من الورشة: يجد الفني زعنفة مكسورة قرب جلبة الشمعة. لا يكتفي ببرد الحافة، بل يتتبع الشق ليعرف هل بلغ أصل الزعنفة، لأن الشق في الأصل يعني رفض الرأس.",
+ "description_en": "The cylinder head (ATA 72) is cast from aluminium alloy, because aluminium is light, conducts heat quickly and allows deep, closely spaced fins. The head is heated so that it expands, then screwed on the steel barrel; as it cools it shrinks on it, and the two become one piece that is not taken apart in daily work. On its inner side is the combustion chamber with the openings of the two valves; on its outer face is an open box where the rockers and springs work; and under it are two openings, one for the intake pipe and one for the exhaust pipe. The area round the exhaust valve is the hottest place in the cylinder, so there are more fins there. Aluminium is softer than steel, so seats, guides and plug bushings of harder metals are fitted in it. Its enemy is the crack: it begins at the edge of a fin or round a valve seat or a plug bushing, and grows with every heating and cooling. A shop example: the technician finds a broken fin near the plug bushing. He does not settle for filing the edge, but follows the crack to learn whether it has reached the root of the fin, because a crack at the root means the head is rejected.",
+ "location_ar": "في الطرف الخارجي من الأسطوانة، تحت غطاء المحرك. مرسوم للأسطوانة الأمامية اليمنى المفكوكة في المجسّم.",
+ "location_en": "At the outer end of the cylinder, under the cowling. Drawn for the front right cylinder, the one taken apart in the model.",
+ "mesh_nodes": [
+  "cylinder_head"
+ ],
+ "camera": {
+  "pos": [
+   2.52,
+   1.9,
+   -0.55
+  ],
+  "target": [
+   1.86,
+   1.36,
+   0.35
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.13
+ ],
+ "inspection_ar": [
+  "افحص الزعانف واحدة واحدة: شق بلغ أصل الزعنفة سبب للرفض، والكسر قرب الحافة يُسوّى فقط ضمن ما يسمح به دليل الصانع.",
+  "انتبه للزعانف قرب جلبات الشمعات وجهة العادم، فكسرها يصنع بقعة ساخنة.",
+  "افحص صندوق الأذرع وقواعد محورها بحثاً عن الشقوق كلما رُفع الغطاء.",
+  "من الداخل ابحث بالمنظار عن شقوق تنطلق من مقعدي الصمامين أو من جلبة الشمعة.",
+  "أزل الأوساخ من بين الزعانف قبل الحكم عليها، فالوسخ يخفي الشق ويمنع التبريد."
+ ],
+ "inspection_en": [
+  "Inspect the fins one by one: a crack that has reached the root of a fin is cause for rejection, and a break near the edge is dressed only within what the manufacturer's manual allows.",
+  "Give attention to the fins near the plug bushings and on the exhaust side, because a break there makes a hot spot.",
+  "Inspect the rocker box and the bosses of its shaft for cracks whenever the cover is off.",
+  "From inside, use a borescope to look for cracks that spread from the valve seats or the plug bushing.",
+  "Remove dirt from between the fins before judging them, because dirt hides a crack and prevents cooling."
+ ],
+ "pilot_notes_ar": [
+  "حرارة رأس الأسطوانة على عرض المحرك هي صوت هذه القطعة: أسطوانة تسخن وحدها تُبلَّغ للصيانة.",
+  "في الصعود الطويل أعطِ المحرك هواءً كافياً بالسرعة التي يحددها دليل الطيران، فالزعانف لا تعمل بلا هواء."
+ ],
+ "pilot_notes_en": [
+  "The cylinder head temperature on the engine display is the voice of this part: a cylinder that runs hot on its own is reported to maintenance.",
+  "In a long climb give the engine enough air with the speed that the flight manual sets, because fins do nothing without air."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "cylinder_barrel",
+  "valve_seat",
+  "valve_guide",
+  "cht_probe",
+  "spark_plug"
+ ],
+ "lessons": [
+  "E066",
+  "E068",
+  "E151",
+  "E070",
+  "E106"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-14 – 1-15, Figures 1-16 – 1-18"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4; p. 10-11"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-41"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "رأس أسطوانة هذا المحرك من الألمنيوم، مثبت على البرميل بالتسخين واللولب، ومخرجاه من الأسفل.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-14 و1-15 يصف ذلك للأسطوانات المبرّدة بالهواء عموماً؛ شكل الرأس وعدد زعانفه وموضع الفتحتين في المجسّم رسم عام."
+  },
+  {
+   "claim_ar": "الشق يكبر مع كل تسخين وتبريد.",
+   "reason": "هندسة عامة معروفة عن التعب الحراري؛ PP ص 10-4 يذكر أماكن الشقوق وحكمها ولا يشرح نموها."
+  }
+ ]
+}

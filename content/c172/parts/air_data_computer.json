@@ -1,0 +1,106 @@
+{
+ "id": "air_data_computer",
+ "no": 363,
+ "section": 1,
+ "group": "BB",
+ "ata": "34",
+ "name_ar": "حاسوب بيانات الهواء",
+ "name_en": "Air data computer",
+ "function_ar": "يحوّل ضغط أنبوب بيتو والضغط الساكن وحرارة الهواء إلى سرعة وارتفاع وسرعة عمودية على الشاشة.",
+ "function_en": "It turns the pitot pressure, the static pressure and the air temperature into airspeed, altitude and vertical speed on the display.",
+ "description_ar": "حاسوب بيانات الهواء (Air data computer, ATA 34) هو المكان الذي ينتهي فيه الهواء وتبدأ الأرقام. يصل إليه أنبوبان: ضغط بيتو والضغط الساكن. ويصل إليه سلك من مجس الحرارة على سقف المقصورة. في داخله حساسات تحول الضغط إلى إشارة، ومعالج يحسب منها السرعة وارتفاع الضغط والسرعة العمودية والسرعة الحقيقية، ثم ترسمها الشاشة. وهذا في نسخة 172S ذات الشاشات. أما ذات العدادات الدائرية فيذهب فيها الأنبوبان إلى كل عداد مباشرة. والفرق في العطل: العدادات تتعطل واحداً واحداً، وهنا قد تختفي السرعة والارتفاع معاً. لذلك بقي عداد سرعة ومقياس ارتفاع احتياطيان يعملان بالضغط مباشرة. مثال من الورشة: السرعة على الشاشة وعلى العداد الاحتياطي ناقصتان بالقدر نفسه. الخطأ إذن قبل الحاسوب، في الأنبوب المشترك، فيبحث الفني عن تسرب لا عن وحدة تالفة.",
+ "description_en": "The air data computer (ATA 34) is the place where the air ends and the numbers begin. Two tubes reach it, pitot pressure and static pressure, and a wire from the temperature probe on the cabin roof. Inside, sensors turn the pressure into a signal, and a processor works out from it the airspeed, the pressure altitude, the vertical speed and the true airspeed, which the display then draws. This is on the glass-cockpit version of the 172S. In the one with round gauges the two tubes go straight to each instrument. The difference is in failure: gauges fail one by one, while here the airspeed and the altitude may disappear together. That is why a standby airspeed indicator and a standby altimeter that work directly by pressure were kept. A workshop example: the airspeed on the display and the one on the standby indicator are both low by the same amount. So the error is before the computer, in the shared tube, and the technician looks for a leak, not for a faulty unit.",
+ "location_ar": "خلف لوحة الأجهزة، أمام الشاشة متعددة الوظائف مباشرة من جهة الجدار الناري.",
+ "location_en": "Behind the instrument panel, just forward of the multi-function display on the firewall side.",
+ "mesh_nodes": [
+  "air_data_computer"
+ ],
+ "camera": {
+  "pos": [
+   1.35,
+   1.47,
+   0.33
+  ],
+  "target": [
+   1.04,
+   1.32,
+   0.1
+  ]
+ },
+ "explode": [
+  0.24,
+  0.04,
+  0.02
+ ],
+ "inspection_ar": [
+  "الأنبوبان ووصلتاهما: بلا شقوق ولا ثني ولا ارتخاء، وكل واحد على وصلته الصحيحة.",
+  "الموصل: مقفل وجاف، وأسلاكه لا تشد.",
+  "بعد فتح أي وصلة ضغط يُجرى اختبار التسرب الذي يحدده الدليل.",
+  "لا تنفخ في الأنبوبين والحاسوب موصول، فالضغط الزائد يتلف حساساته."
+ ],
+ "inspection_en": [
+  "The two tubes and their fittings: no cracks, kinks or looseness, and each on its correct fitting.",
+  "The connector: locked and dry, with no strain on its wires.",
+  "After any pressure connection is opened, the leak test set by the manual is carried out.",
+  "Do not blow into the tubes with the computer connected; too much pressure damages its sensors."
+ ],
+ "pilot_notes_ar": [
+  "علامة X حمراء على السرعة أو الارتفاع: استعمل العدادين الاحتياطيين، وافحص قاطعَي ADC/AHRS حسب القائمة.",
+  "أدخل ضغط المطار في الشاشة وفي المقياس الاحتياطي معاً، وقارنهما قبل الإقلاع.",
+  "الحاسوب لا يعرف أن الأنبوب مسدود، فهو يحسب من الضغط الذي يصله. الغطاء المنسي على أنبوب بيتو يعطي سرعة خاطئة بلا علامة حمراء."
+ ],
+ "pilot_notes_en": [
+  "A red X on the airspeed or the altitude: use the two standby instruments, and check the ADC/AHRS breakers as the checklist says.",
+  "Set the airport's pressure on both the display and the standby altimeter, and compare them before takeoff.",
+  "The computer does not know that the tube is blocked; it calculates from the pressure that reaches it. A cover forgotten on the pitot tube gives a wrong airspeed with no red mark."
+ ],
+ "related": [
+  "instrument_panel",
+  "pitot_static",
+  "oat_probe",
+  "static_port",
+  "mfd_screen",
+  "ahrs_unit"
+ ],
+ "lessons": [
+  "E094",
+  "P024",
+  "P028",
+  "E096",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-64; Section 3, p. 3-19; Section 6, p. 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-15, Figures 10-28 and 10-29"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, pp. 5-22 and 5-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ارتفاع الحاسوب وشكله واتجاه وصلتيه.",
+   "reason": "الدليل يقول خلف اللوحة وأمام الشاشة متعددة الوظائف (ص 7-64). الباقي من دليل التركيب."
+  },
+  {
+   "claim_ar": "النفخ في الأنبوبين يتلف الحساسات.",
+   "reason": "احتياط ورشة عام؛ الحد من دليل الصيانة."
+  },
+  {
+   "claim_ar": "الحاسوب لا يضع علامة حمراء عند انسداد الأنبوب.",
+   "reason": "استنتاج من طريقة عمله، لا نص في الدليل."
+  },
+  {
+   "claim_ar": "الترتيب في الطائرات الأحدث.",
+   "reason": "النص من دليل نسخة الشاشات الأولى؛ الطائرات الأحدث قد تحمل وحدات أخرى وترتيباً آخر."
+  }
+ ]
+}

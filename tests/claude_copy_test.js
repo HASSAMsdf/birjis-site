@@ -21,7 +21,7 @@ const JS = ['three', 'data', 'app', 'lessons'];
   const T = Object.fromEntries(FILES.map((f) => [f, fs.readFileSync(path.join(DIR, f), 'utf8')]));
   const all = fs.readdirSync(DIR), js = JS.map((n) => all.find((f) => new RegExp(`^${n}\\.[0-9a-f]{10}\\.js$`).test(f)) || n + ' missing'); for (const f of js) T[f] = all.includes(f) ? fs.readFileSync(path.join(DIR, f), 'utf8') : '';
   // the words of the lessons and of the part cards: a file a module or a group, that lessons.html asks for when one is opened (splitLessons)
-  const words = all.filter((f) => /^(les-[ep]\d+|card-[a-z]\d*)\.[0-9a-f]{10}\.js$/.test(f)); for (const f of words) T[f] = fs.readFileSync(path.join(DIR, f), 'utf8');
+  const words = all.filter((f) => /^(les-[ep]\d+|card-[a-z]{1,2}\d*)\.[0-9a-f]{10}\.js$/.test(f)); for (const f of words) T[f] = fs.readFileSync(path.join(DIR, f), 'utf8');
   // the lessons' texts of the app itself: a file a module, that index.html asks for when one of its lessons is opened (openPacks; 186l c7lFar)
   const packs = all.filter((f) => /^txt-[ep]\d+\.[0-9a-f]{10}\.js$/.test(f)); for (const f of packs) T[f] = fs.readFileSync(path.join(DIR, f), 'utf8');
   ok(all.slice().sort().join() === [...FILES, ...js, ...words, ...packs].sort().join(), `dist/claude holds its four pages, the four scripts of index.html, the ${words.length} text files of lessons.html and the ${packs.length} of the app only`);

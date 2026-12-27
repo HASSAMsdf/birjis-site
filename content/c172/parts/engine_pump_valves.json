@@ -1,0 +1,101 @@
+{
+ "id": "engine_pump_valves",
+ "no": 305,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "صماما المضخة المدارة بالمحرك",
+ "name_en": "Engine-driven pump valves",
+ "function_ar": "صمامان باتجاه واحد في مضخة المحرك: واحد يُدخل الوقود والآخر يُخرجه.",
+ "function_en": "Two one-way valves in the engine-driven pump: one lets fuel in and the other lets it out.",
+ "description_ar": "صماما المضخة المدارة بالمحرك (Engine-driven pump valves, ATA 73) يجعلان حركة الغشاء ضخاً في اتجاه واحد. من دونهما يخرج الوقود ويعود من الطريق نفسه. كل صمام قرص صغير يجلس على مقعد ويضغطه نابض خفيف. حين ينزل الغشاء يهبط الضغط فوقه، فيُفتح صمام الدخول ويُغلق صمام الخروج. وحين يصعد يرتفع الضغط، فينعكس الأمر. ولا شيء يحركهما من الخارج: فرق الضغط وحده يفتح ويغلق. وللترتيب فائدة ثانية: إذا وقف الغشاء ودفعت المضخة المساعدة الوقود من الخلف، فتح الضغط الصمامين معاً ومر الوقود إلى المحرك. وعدوهما الأوساخ والصدأ: ذرة تحت القرص تمنعه من الإغلاق فيرجع جزء من الوقود في كل ضربة ويضعف التدفق، والغشاء سليم. مثال من الهنجر: تدفق ضعيف وغشاء سليم ولا تسرب؛ تُستبدل المضخة، وتجد الورشة صدأ على مقعد أحد الصمامين، فيبحث الفني عن الماء في المصفاة والخزانين.",
+ "description_en": "The engine-driven pump valves (ATA 73) turn the diaphragm's movement into pumping in one direction. Without them the fuel would go out and come back the same way. Each valve is a small disc that sits on a seat and is pressed by a light spring. When the diaphragm goes down, the pressure above it drops, so the inlet valve opens and the outlet valve closes. When it goes up the pressure rises, and the opposite happens. Nothing moves them from outside: the pressure difference alone opens and closes them. The arrangement has a second use: if the diaphragm stops and the auxiliary pump pushes fuel from behind, the pressure opens both valves together and the fuel passes to the engine. Their enemies are dirt and rust: a speck under the disc keeps it from closing, so part of the fuel goes back at every stroke and the flow weakens although the diaphragm is sound. A hangar example: the flow is weak, the diaphragm is sound and there is no leak; the pump is replaced, the shop finds rust on the seat of one of the valves, and the technician looks for water in the strainer and the tanks.",
+ "location_ar": "في الجزء العلوي من مضخة الوقود المدارة بالمحرك، فوق الغشاء، بين فتحتي الدخول والخروج.",
+ "location_en": "In the upper part of the engine-driven fuel pump, above the diaphragm, between the inlet and outlet ports.",
+ "mesh_nodes": [
+  "engine_pump_valves"
+ ],
+ "camera": {
+  "pos": [
+   1.13,
+   1.45,
+   -0.4
+  ],
+  "target": [
+   1.36,
+   1.31,
+   -0.08
+  ]
+ },
+ "explode": [
+  0,
+  0.14,
+  -0.1
+ ],
+ "inspection_ar": [
+  "لا يُفحص الصمامان والمضخة مركبة؛ يُحكم عليهما من ضغط الوقود وتدفقه حسب دليل الصيانة.",
+  "إن ضعف التدفق فافحص المصفاة والتهوية والخطوط قبل الحكم على المضخة.",
+  "صدأ أو ماء في المصفاة سبب لفحص المضخة نفسها، لأن الماء وصل إليها.",
+  "تأكد من جهتي الدخول والخروج عند تركيب المضخة؛ وصلها بالعكس يوقف الوقود."
+ ],
+ "inspection_en": [
+  "The valves are not inspected with the pump installed; they are judged by fuel pressure and flow, according to the maintenance manual.",
+  "If the flow is weak, inspect the strainer, the vent and the lines before judging the pump.",
+  "Rust or water in the strainer is a reason to inspect the pump itself, because the water has reached it.",
+  "Make sure of the inlet and outlet sides when fitting the pump; connecting it backwards stops the fuel."
+ ],
+ "pilot_notes_ar": [
+  "تشغيل المضخة المساعدة عند تعطل مضخة المحرك يمرر الوقود عبرها إلى المحرك: اتبع قائمة الطوارئ في دليل طائرتك.",
+  "الماء الذي تصرفه قبل الرحلة ماء لا يصل إلى هذين الصمامين."
+ ],
+ "pilot_notes_en": [
+  "Turning on the auxiliary pump when the engine's pump fails sends fuel through it to the engine: follow the emergency checklist in your airplane's manual.",
+  "The water you drain before the flight is water that does not reach these valves."
+ ],
+ "related": [
+  "engine_fuel_pump",
+  "engine_pump_diaphragm",
+  "aux_fuel_pump",
+  "strainer_screen"
+ ],
+ "lessons": [
+  "E076",
+  "E077",
+  "E075",
+  "P020"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-37 – 7-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Engine-Driven Fuel Pump Failure"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-10, Figure 14-13"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-35 – 8-36, p. 8-21"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-24"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في مضخة هذه الطائرة صمام دخول وصمام خروج، كل منهما قرص بنابض.",
+   "reason": "وجودهما لازم لعمل مضخة الغشاء عموماً؛ أما شكلهما وعددهما في هذه المضخة فلا مصدر عام لهما بين مصادرنا. نوع المضخة نفسه لم يذكره دليل الطائرة (انظر بطاقة الغشاء)."
+  },
+  {
+   "claim_ar": "الوقود يمر عبر المضخة الواقفة بفتح الصمامين معاً.",
+   "reason": "الدليل يثبت أن المضخة المساعدة تكفي عند عطل مضخة المحرك (ص 7-41)؛ أما أن الطريق عبر الصمامين نفسيهما فاستنتاج من نوع المضخة."
+  }
+ ]
+}

@@ -10,21 +10,21 @@
  "function_en": "A box on the firewall that houses the battery, starter and external power contactors, and from which the main power feed goes out to the buses.",
  "description_ar": "وحدة توزيع الطاقة (Power distribution module, J-Box, ATA 24) صندوق معدني في حجرة المحرك، تلتقي فيه مصادر الكهرباء الثقيلة قبل أن تتوزع على الطائرة. في داخله مرحّلات (Contactors)، وهي مفاتيح كهرومغناطيسية كبيرة يشغّلها تيار صغير من مفتاح في القمرة: مرحّل البطارية الذي يغلقه نصف BAT من المفتاح الرئيسي، ومرحّل بادئ التشغيل الذي يغلقه موقع START، ومرحّل الطاقة الخارجية. وفيه نقاط توصيل المولد والبطارية، وعناصر حماية وقياس للتيار، ومنه تخرج التغذية إلى نواقل القمرة وقواطعها. يشرح كتاب هيكل الطائرة في فصل النظام الكهربائي، ويشرح PHAK في فصل أنظمة الطائرة، أن المرحّل يسمح بإبقاء الكابلات الثقيلة قصيرة في حجرة المحرك بينما تصل إلى القمرة أسلاك تحكم رفيعة فقط. لكن هذا يجعل الصندوق نقطة حرجة: طرف مرتخٍ أو متآكل فيه يسخن ويقطع التيار عن جزء كبير من النظام. مثال من الهنجر: شكوى من انطفاء الشاشات لحظياً عند التشغيل، فيجد الفني داخل الصندوق طرف كابل عليه أثر سخونة وتغير لون، فينظفه ويستبدل ما تلف ويشده حسب الدليل.",
  "description_en": "The power distribution module (J-Box, ATA 24) is a metal box in the engine compartment where the heavy electrical sources meet before their power is distributed through the airplane. Inside it are contactors, large electromagnetic switches operated by a small current from a switch in the cockpit: the battery contactor, closed by the BAT half of the master switch; the starter contactor, closed by the START position; and the external power contactor. It also holds the connection points for the alternator and the battery, along with current-protection and current-measuring elements, and from it the feed goes out to the cockpit buses and their circuit breakers. The Airframe Handbook, in its chapter on the electrical system, and the PHAK, in its chapter on aircraft systems, explain that a contactor lets the heavy cables stay short inside the engine compartment while only thin control wires reach the cockpit. But this makes the box a critical point: a loose or corroded terminal in it heats up and cuts power to a large part of the system. A hangar example: a complaint of the displays blanking momentarily during engine start; inside the box the technician finds a cable terminal with signs of heat and discoloration, cleans it, replaces whatever is damaged, and tightens it per the manual.",
- "location_ar": "في حجرة المحرك على الجدار الناري، تحت غطاء المحرك، قرب البطارية، وتعبر أسلاكه الجدار الناري إلى القمرة.",
- "location_en": "In the engine compartment on the firewall, under the cowling and near the battery; its wires pass through the firewall to the cockpit.",
+ "location_ar": "في حجرة المحرك على الجهة الأمامية اليسرى من الجدار الناري، تحت غطاء المحرك وتحت البطارية، وتعبر أسلاكه الجدار الناري إلى القمرة.",
+ "location_en": "In the engine compartment on the left forward side of the firewall, under the cowling and below the battery; its wires pass through the firewall to the cockpit.",
  "mesh_nodes": [
   "power_distribution_jbox"
  ],
  "camera": {
   "pos": [
    2,
-   1.65,
-   -0.6
+   1.64,
+   -1.2
   ],
   "target": [
    1.34,
-   1.11,
-   0.3
+   1.1,
+   -0.3
   ]
  },
  "explode": [
@@ -97,8 +97,8 @@
  "status": "draft",
  "needs_review": [
   {
-   "claim_ar": "وحدة توزيع الطاقة في 172S على الجدار الناري في حجرة المحرك، وفيها مرحّلات البطارية وبادئ التشغيل والطاقة الخارجية ونقاط توصيل المولد وعناصر قياس التيار.",
-   "reason": "المحتوى الدقيق للصندوق وموضعه من الذاكرة؛ يُطابق مع مخطط النظام الكهربائي في IM Section 7 ودليل الصيانة."
+   "claim_ar": "محتوى وحدة توزيع الطاقة بالتفصيل (المرحّلات ونقاط توصيل المولد وعناصر قياس التيار) وارتفاعها بالنسبة إلى البطارية.",
+   "reason": "الجهة الأمامية اليسرى من الجدار الناري، ووجود المرحّلات ووحدة تحكم المولد وموصل الطاقة الخارجية داخلها، من دليل المعلومات (القسم 7، ص 7-32) ودليل NAV III (ص 7-44)؛ التفاصيل والارتفاع يُطابقان مع دليل الصيانة."
   },
   {
    "claim_ar": "FAA-H-8083-31B (Chapter 9) وPHAK (Chapter 7) يشرحان المرحّل ودوره في إبقاء الكابلات الثقيلة قصيرة.",

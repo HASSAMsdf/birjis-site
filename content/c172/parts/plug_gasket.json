@@ -1,0 +1,91 @@
+{
+ "id": "plug_gasket",
+ "no": 332,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "حلقة إحكام الشمعة",
+ "name_en": "Spark plug gasket",
+ "function_ar": "حلقة نحاسية بين كتف الشمعة ورأس الأسطوانة، تنضغط عند الشد فتمنع خروج غازات الاحتراق وتنقل الحرارة.",
+ "function_en": "A copper ring between the plug's shoulder and the cylinder head; tightening squeezes it, so it keeps the combustion gases in and passes the heat on.",
+ "description_ar": "حلقة إحكام الشمعة (Spark plug gasket, ATA 74) حلقة رقيقة من النحاس توضع تحت كتف الشمعة. النحاس معدن لين، فحين تُشد الشمعة تنضغط الحلقة وتملأ الفراغات الدقيقة بين السطحين. وهكذا تفعل شيئين: تمنع غازات الاحتراق من الخروج حول القلاووظ، وتعطي حرارة الشمعة طريقاً جيداً إلى رأس الأسطوانة. وبعد أن تنضغط مرة تتصلب ولا تعود لينة، فلا تُحكم جيداً إذا أعيد استعمالها. لذلك تُركّب حلقة جديدة مع كل تركيب. وحلقة واحدة فقط: حلقتان ترفعان الشمعة فلا يصل طرفها إلى موضعه، وغيابها ينزل الطرف أكثر من اللازم. وفي بعض الطائرات تكون الحلقة نفسها حساس حرارة، وعندها لا تضاف معها حلقة أخرى. وسطح جلوسها على الرأس يجب أن يكون نظيفاً. مثال من الورشة: أثر أسود على شكل شعاع حول شمعة واحدة يعني أن الغاز كان يخرج منها. ينزعها الفني فيجد الحلقة القديمة نفسها، فيستبدلها ويفحص قلاووظ الجلبة.",
+ "description_en": "The spark plug gasket (ATA 74) is a thin copper ring placed under the plug's shoulder. Copper is a soft metal, so when the plug is tightened the ring is squeezed and fills the tiny spaces between the two surfaces. In this way it does two things: it keeps the combustion gases from leaving round the thread, and it gives the plug's heat a good path to the cylinder head. Once it has been squeezed it hardens and does not become soft again, so it does not seal well if it is used a second time. That is why a new gasket is installed every time. One gasket only: two lift the plug so that its end does not reach its place, and none lets the end go in too far. On some airplanes the gasket itself is a temperature sensor, and then no other gasket is added. The surface it sits on in the head must be clean. A shop example: a black mark like rays round one plug means that gas was escaping there. The technician removes the plug and finds the old gasket still in use, replaces it and inspects the bushing's thread.",
+ "location_ar": "حول قلاووظ الشمعة، بين كتفها وسطح الجلوس على رأس الأسطوانة. مرسومة في الشمعة العلوية للأسطوانة الأمامية على اليمين.",
+ "location_en": "Round the plug's thread, between its shoulder and the seating surface on the cylinder head. It is drawn on the upper plug of the front cylinder on the right.",
+ "mesh_nodes": [
+  "plug_gasket"
+ ],
+ "camera": {
+  "pos": [
+   1.89,
+   1.77,
+   0.54
+  ],
+  "target": [
+   1.81,
+   1.44,
+   0.29
+  ]
+ },
+ "explode": [
+  -0.03718838044638217,
+  0.047085288145822586,
+  0
+ ],
+ "inspection_ar": [
+  "حلقة جديدة مع كل تركيب، من النوع الذي يحدده صانع الشمعة.",
+  "حلقة واحدة فقط؛ وإذا كانت الحلقة حساس حرارة فلا تضف إليها أخرى.",
+  "تأكد أن الحلقة القديمة خرجت مع الشمعة ولم تبق ملتصقة على الرأس.",
+  "سطح الجلوس على الرأس: نظيف وجاف وبلا خدوش.",
+  "أثر أسود حول قاعدة الشمعة يدل على تسرب، ويُفحص معه القلاووظ وعزم الشد."
+ ],
+ "inspection_en": [
+  "A new gasket at every installation, of the type the plug manufacturer specifies.",
+  "One gasket only; if the gasket is a temperature sensor, do not add another to it.",
+  "Make sure that the old gasket came out with the plug and did not stay stuck to the head.",
+  "The seating surface on the head: clean, dry and without scratches.",
+  "A black mark round the plug's base shows a leak; inspect the thread and the tightening with it."
+ ],
+ "pilot_notes_ar": [
+  "حرارة أسطوانة واحدة تختلف فجأة عن أخواتها بعد خدمة الشمعات معلومة تستحق أن تبلغ بها الصيانة.",
+  "لا تفتح شمعة أو تشدها بنفسك على الساحة: الشد بلا مفتاح عزم يتلف الشمعة أو الجلبة."
+ ],
+ "pilot_notes_en": [
+  "One cylinder's temperature that suddenly differs from the others after the plugs were serviced is worth reporting to maintenance.",
+  "Do not loosen or tighten a plug yourself on the flight line: tightening without a torque wrench ruins the plug or its bushing."
+ ],
+ "related": [
+  "spark_plug",
+  "plug_shell",
+  "plug_insulator",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E084",
+  "E106",
+  "E119",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-24, Figure 4-39; p. 4-37 – 4-38, Figure 4-64"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-15 – 8-17"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع حلقة الإحكام وسُمكها في شمعات هذا المحرك، وهل فيه حلقة حساس حرارة.",
+   "reason": "كتالوج قطع صانع المحرك وقائمة الشمعات المعتمدة لم يُفتحا من هذا الجهاز. PP الفصل 4 (الشكلان 4-39 و4-64) يصف هذه الأجزاء في شمعات محركات الطائرات عموماً، ودليل NAV III (القسم 7 ص 7-34) يثبت شمعتين لكل أسطوانة في 172S. الطراز المركّب وشكله يُطابقان مع القائمة المعتمدة."
+  },
+  {
+   "claim_ar": "النحاس يتصلب بعد انضغاطه، وحلقتان أو غيابها يغيّران موضع طرف الشمعة، والأثر الأسود حول القاعدة يدل على تسرب.",
+   "reason": "PP ص 4-38 يطلب حلقة جديدة كل مرة ويمنع إضافة أخرى مع حلقة الحساس، ولا يذكر هذه الأسباب بهذا اللفظ؛ معرفة عامة تُطابق مع تعليمات صانع الشمعة."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "nozzle_restrictor",
+ "no": 318,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "الثقب المعاير في الفوهة",
+ "name_en": "Nozzle restrictor",
+ "function_ar": "ثقب دقيق القطر داخل الفوهة، يحدد مع ضغط الوقود كم يصل إلى الأسطوانة.",
+ "function_en": "A hole of exact diameter inside the nozzle; together with the fuel pressure it sets how much reaches the cylinder.",
+ "description_ar": "الثقب المعاير في الفوهة (Nozzle restrictor, ATA 73) ممر دقيق داخل فوهة الحقن يعبره كل وقود تلك الأسطوانة. قطره وضغط الوقود قبله يحددان معاً الكمية. وعند القدرة العالية يكون صمام الموزّع مفتوحاً كله، فتصير هذه الثقوب هي التي تقسم الوقود بين الأسطوانات. ولهذا يجب أن تتطابق الفوهات في المحرك الواحد: ثقب أضيق من غيره يعني أسطوانة أفقر. وإذا ضاق ثقب بالرواسب اختلفت حرارة عادم أسطوانته وحدها. وهناك نتيجة تخدع في الطائرات التي تستنتج التدفق من ضغط الوقود: الانسداد يرفع الضغط، فيقرأ المؤشر تدفقاً أكبر مع أن الوقود أقل. مثال من الهنجر: حرارة عادم أسطوانة واحدة تبتعد عن غيرها. ينظف الفني فوهتها ثم ينقلها إلى أسطوانة أخرى، إذا كان الدليل يسمح. إذا انتقل الفرق معها فالعيب فيها، وإذا بقي مكانه فالعيب في الأسطوانة أو في السحب عندها.",
+ "description_en": "The nozzle restrictor (ATA 73) is a fine passage inside the injection nozzle that all the fuel of that cylinder goes through. Its diameter and the fuel pressure ahead of it set the amount between them. At high power the divider's valve is fully open, so these holes become what divides the fuel among the cylinders. That is why the nozzles of one engine must match: a hole narrower than the others means a leaner cylinder. If deposits narrow a hole, the exhaust temperature of its cylinder alone becomes different. There is a misleading result in airplanes that work out the flow from the fuel pressure: the blockage raises the pressure, so the indicator reads a larger flow although there is less fuel. A hangar example: the exhaust temperature of one cylinder moves away from the others. The technician cleans its nozzle and then moves it to another cylinder, if the manual allows. If the difference moves with it, the fault is in the nozzle; if it stays, the fault is in the cylinder or in the induction there.",
+ "location_ar": "داخل كل فوهة حقن في رأس الأسطوانة، في طرفها الذي يصل إليه أنبوب الوقود.",
+ "location_en": "Inside every injection nozzle in the cylinder head, at the end where the fuel line arrives.",
+ "mesh_nodes": [
+  "nozzle_restrictor"
+ ],
+ "camera": {
+  "pos": [
+   1.62,
+   1.7,
+   0.61
+  ],
+  "target": [
+   1.78,
+   1.45,
+   0.31
+  ]
+ },
+ "explode": [
+  -0.12,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "انظر خلال الثقب أمام ضوء بعد التنظيف: يجب أن يكون مستديراً ونظيفاً.",
+  "لا تُدخل سلكاً ولا مثقاباً؛ خدش صغير يغيّر المعايرة ولا يُصلح.",
+  "تأكد أن الفوهات كلها من النوع والقياس اللذين يحددهما كتالوج القطع، وأن كل واحدة عادت إلى موضعها.",
+  "حيث تُعرض حرارة عادم كل أسطوانة، قارنها قبل العمل وبعده وسجّل القراءتين."
+ ],
+ "inspection_en": [
+  "After cleaning, look through the hole against a light: it must be round and clean.",
+  "Do not push in a wire or a drill; a small scratch changes the calibration and cannot be repaired.",
+  "Make sure that all the nozzles are of the type and size the parts catalog gives, and that each went back to its own place.",
+  "Where the exhaust temperature of each cylinder is shown, compare it before and after the work, and record both readings."
+ ],
+ "pilot_notes_ar": [
+  "في الطائرات ذات الشاشات راقب حرارة عادم الأسطوانات كلها؛ أسطوانة تبتعد وحدها تُبلَّغ للصيانة.",
+  "تدفق أعلى من المعتاد ليس دائماً وقوداً أكثر في الطائرات ذات العدادات الدائرية؛ قارنه بحرارة العادم."
+ ],
+ "pilot_notes_en": [
+  "In the airplanes with electronic displays, watch the exhaust temperature of all the cylinders; one that moves away by itself is reported to maintenance.",
+  "In the airplanes with round gauges, a flow higher than usual is not always more fuel; compare it with the exhaust temperature."
+ ],
+ "related": [
+  "fuel_injection_nozzle",
+  "nozzle_air_screen",
+  "divider_plunger",
+  "injector_line",
+  "fuel_flow_sensor"
+ ],
+ "lessons": [
+  "E078",
+  "E077",
+  "E147"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-24 (calibrated jet) and p. 2-23 (distribution above idle)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-27 (calibrated orifice)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-40, Figure 14-76"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-25"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الثقب المعاير قطعة صغيرة منفصلة داخل الفوهة، ومكانه عند طرف أنبوب الوقود.",
+   "reason": "PP ص 2-24 يذكر نافورة معايرة في كل فوهة ولا يقول هل تُنزع. الثقب القابل للنزع مذكور في ص 2-27 لنظام حقن آخر. يُؤكَّد من كتالوج قطع المحرك."
+  },
+  {
+   "claim_ar": "نقل الفوهة إلى أسطوانة أخرى للتشخيص، إذا كان الدليل يسمح.",
+   "reason": "ممارسة ورشة عامة يذكرها الدرس E078؛ بعض الأنظمة تخصص فوهة لكل أسطوانة، فيُراجع الدليل أولاً."
+  },
+  {
+   "claim_ar": "قطر القطعة وطولها.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة."
+  }
+ ]
+}

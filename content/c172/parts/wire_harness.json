@@ -1,0 +1,103 @@
+{
+ "id": "wire_harness",
+ "no": 358,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "حزمة الأسلاك الرئيسية",
+ "name_en": "Main wire harness",
+ "function_ar": "حزمة أسلاك مربوطة تعبر الجدار الناري وتمر خلف اللوحة ثم إلى الذيل، فتصل الكهرباء والإشارات بين أجزاء الطائرة.",
+ "function_en": "A tied bundle of wires that passes through the firewall, behind the panel and on to the tail, carrying power and signals between the parts of the airplane.",
+ "description_ar": "حزمة الأسلاك الرئيسية (Main wire harness, ATA 24) أسلاك كثيرة جُمعت وربطت لتسير طريقاً واحداً بدل أن تتدلى متفرقة. تبدأ عند وحدة توزيع الطاقة، وتعبر الجدار الناري من مانعة تحميها وتسد الفتحة، ثم تمر خلف الجزء السفلي من لوحة الأجهزة حيث تتفرع إلى القواطع والمفاتيح والشاشات. ومنها تكمل إلى الخلف حتى مخروط الذيل، حيث وحدات الإلكترونيات في نسخة 172S ذات الشاشات. والرباط يجمع الأسلاك، أما الذي يحملها فمشابك مبطنة مثبتة على الهيكل. وعدو الحزمة هو الاحتكاك: حافة معدنية تلمسها مع كل اهتزاز تأكل العازل حتى يظهر النحاس. لذلك تمر من كل فتحة في جلبة، وتبقى بعيدة عن كابلات التحكم وخطوط الوقود والعادم. مثال من الورشة: قاطع ينفصل مرة كل عدة رحلات. يتتبع الفني الحزمة بيده، فيجد مشبكاً فقد بطانته وتحته سلك مجروح.",
+ "description_en": "The main wire harness (ATA 24) is many wires gathered and tied so that they follow one route instead of hanging separately. It starts at the power distribution module and passes through the firewall in a seal that protects it and closes the hole, then runs behind the lower part of the instrument panel, where it branches to the breakers, switches and displays. From there it goes on aft to the tailcone, where the avionics units are on the glass-cockpit version of the 172S. The ties hold the wires together, but what carries them is cushioned clamps fixed to the structure. The harness's enemy is chafing: a metal edge touching it with every vibration eats the insulation until the copper shows. So it passes through every hole in a grommet, and stays clear of control cables, fuel lines and the exhaust. A workshop example: a breaker opens once every few flights. The technician follows the harness by hand and finds a clamp that has lost its cushion, with a cut wire under it.",
+ "location_ar": "من وحدة توزيع الطاقة عبر الجدار الناري، ثم خلف أسفل لوحة الأجهزة، ثم على يسار المقصورة وتحت الأرضية إلى مخروط الذيل.",
+ "location_en": "From the power distribution module through the firewall, then behind the bottom of the instrument panel, then along the left of the cabin and under the floor to the tailcone.",
+ "mesh_nodes": [
+  "wire_harness"
+ ],
+ "camera": {
+  "pos": [
+   1.99,
+   5.12,
+   -7.08
+  ],
+  "target": [
+   -0.46,
+   0.93,
+   -0.09
+  ]
+ },
+ "explode": [
+  0,
+  0.25,
+  -0.2
+ ],
+ "inspection_ar": [
+  "العازل على طول الحزمة: تشقق أو تصلب أو تغير لون أو تلوث بزيت أو وقود.",
+  "المشابك: محكمة ومبطنة، لا تعصر الأسلاك ولا تنزلق الحزمة فيها.",
+  "عبور الجدار الناري والحواجز: المانعة والجلب في مكانها، ولا فتحة مكشوفة.",
+  "البعد عن كابلات التحكم وخطوط الوقود والعادم، حتى حين تدفع الحزمة بيدك بلطف.",
+  "قرب الموصلات: ارتخاء يكفي ليمنع الشد، وحلقة منخفضة ينزل عندها الماء قبل أن يصل إلى الموصل."
+ ],
+ "inspection_en": [
+  "The insulation along the harness: cracking, hardening, discoloration, or contamination with oil or fuel.",
+  "The clamps: tight and cushioned, neither crushing the wires nor letting the harness slide in them.",
+  "Where it passes the firewall and bulkheads: the seal and grommets in place, and no open hole.",
+  "Clearance from control cables, fuel lines and the exhaust, even when you push the harness gently by hand.",
+  "Near the connectors: enough slack to prevent strain, and a low loop where water drops off before it reaches the connector."
+ ],
+ "pilot_notes_ar": [
+  "رائحة عازل محترق أو دخان من خلف اللوحة: اتبع قائمة الحريق الكهربائي في دليل الطائرة فوراً.",
+  "اكتب متى يظهر العطل المتقطع: في الدرج أو مع القلابات أو في المطبات. هذا يدل الفني على مكان الاحتكاك.",
+  "لا تضع أمتعة أو أدوات تضغط على أرضية أو جدار يظهر خلفه سلك."
+ ],
+ "pilot_notes_en": [
+  "A smell of burning insulation, or smoke from behind the panel: follow the electrical fire checklist in the airplane's manual at once.",
+  "Write down when an intermittent fault appears: in taxi, with the flaps or in turbulence. That points the technician to the place of the chafing.",
+  "Do not load baggage or tools against a floor or wall where a wire shows behind it."
+ ],
+ "related": [
+  "fuselage",
+  "power_distribution_jbox",
+  "bus_bar",
+  "avionics_rack",
+  "firewall",
+  "circuit_breaker_panel"
+ ],
+ "lessons": [
+  "E092",
+  "E140",
+  "E091",
+  "P096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-66 and 9-86 to 9-88"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-118A, 11-125 and 11-126, pp. 11-52 to 11-54; paragraphs 11-146 and 11-147, p. 11-57"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-45 and p. 7-46 (Figure 7-7), pp. 7-63 and 7-64"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريق الحزمة بالضبط: موضع عبورها الجدار الناري، والجهة اليسرى، ومرورها تحت الأرضية، وعدد المشابك والربطات.",
+   "reason": "الدليل يثبت طرفيها: وحدة التوزيع على الجدار الناري والوحدات في مخروط الذيل (ص 7-44 و7-63)، وقائمة معدات دليل 2004 تذكر أسلاك جسم الطائرة (ص 6-19). الطريق بينهما من مخططات الأسلاك في دليل الصيانة، ولم تُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "رُسمت حزمة رئيسية واحدة وفروع قليلة: إلى النواقل خلف القواطع، وإلى وحدتين خلف اللوحة، وإلى وحدات الرف في الذيل.",
+   "reason": "تبسيط للتعليم؛ في الطائرة حزم عدة تتفرع وتلتقي. أطراف الفروع من مخطط الكهرباء (ص 7-45 و7-46) ومن أماكن الوحدات (ص 7-63 و7-64)، أما عددها وطريقها فمن الرسم لا من الدليل."
+  }
+ ]
+}

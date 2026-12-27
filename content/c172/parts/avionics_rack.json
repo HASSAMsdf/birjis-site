@@ -1,0 +1,96 @@
+{
+ "id": "avionics_rack",
+ "no": 359,
+ "section": 1,
+ "group": "BB",
+ "ata": "34",
+ "name_ar": "رف الإلكترونيات في مخروط الذيل",
+ "name_en": "Tailcone avionics rack",
+ "function_ar": "رف معدني خلف حاجز الأمتعة يحمل وحدات الإلكترونيات البعيدة، ويبقيها ثابتة ومهوّاة وسهلة الوصول.",
+ "function_en": "A metal rack behind the baggage wall that carries the remote avionics units and keeps them firm, ventilated and easy to reach.",
+ "description_ar": "رف الإلكترونيات في مخروط الذيل (Tailcone avionics rack, ATA 34) موجود في نسخة 172S ذات الشاشات. الشاشات أمام الطيار تعرض فقط، أما الراديو والملاحة وجهاز الإجابة الرادارية فصناديق بعيدة في الذيل، يحملها هذا الرف خلف ستارة الأمتعة. والرف إطار من صفائح وزوايا معدنية مثبت على إطارات الجسم وقشرته، وفيه لكل وحدة مكان تنزلق إليه حتى تدخل موصلاتها الخلفية، ثم تُقفل. ومكانه له ثمن: الوزن في الذيل يحرك مركز الثقل إلى الخلف، والوصول إليه من حجرة الأمتعة. وفوقه مروحة، لأن عمر الإلكترونيات يقصر بالحرارة. وعدوه الثاني الماء، فقطرة تصل إلى موصل قد تُسكت وحدة كاملة. مثال من الورشة: وحدة تنقطع في المطبات وتعمل على الأرض. يجد الفني قفلها غير محكم، فتتراجع قليلاً عن موصلها مع كل هزة.",
+ "description_en": "The tailcone avionics rack (ATA 34) is on the glass-cockpit version of the 172S. The displays in front of the pilot only show; the radios, the navigation and the transponder are remote boxes in the tail, and this rack carries them behind the baggage curtain. The rack is a frame of metal sheet and angles fixed to the frames and skin of the fuselage. In it each unit has a place that it slides into until its rear connectors engage, and then it is locked. The location has a price: weight in the tail moves the center of gravity aft, and access is through the baggage compartment. Above it is a fan, because heat shortens the life of electronics. Its second enemy is water: a drop that reaches a connector may silence a whole unit. A workshop example: a unit cuts out in turbulence and works on the ground. The technician finds that its lock is not tight, so it backs a little off its connector with every jolt.",
+ "location_ar": "في مقدمة مخروط الذيل، خلف حاجز حجرة الأمتعة مباشرة؛ يصل إليه الفني من حجرة الأمتعة.",
+ "location_en": "At the front of the tailcone, just behind the wall of the baggage compartment; the technician reaches it from the baggage compartment.",
+ "mesh_nodes": [
+  "avionics_rack"
+ ],
+ "camera": {
+  "pos": [
+   -0.59,
+   2.09,
+   -1.66
+  ],
+  "target": [
+   -1.92,
+   0.85,
+   0
+  ]
+ },
+ "explode": [
+  0.16,
+  -0.1,
+  0
+ ],
+ "inspection_ar": [
+  "تثبيت الرف على الإطارات: البراغي والبرشام ثابتة، ولا شقوق عند الزوايا.",
+  "أقفال الوحدات: كل وحدة داخلة إلى آخرها ومقفلة، ولا تتحرك باليد.",
+  "الموصلات والأسلاك: ثابتة، بعيدة عن كابلات التحكم التي تمر في الذيل.",
+  "الربط الكهربائي بين الرف والهيكل: معدن نظيف على معدن نظيف.",
+  "الرطوبة والغبار: ابحث عن أثر ماء من فوق، وعن فتحات تهوية مسدودة."
+ ],
+ "inspection_en": [
+  "The rack's attachment to the frames: screws and rivets firm, and no cracks at the corners.",
+  "The unit locks: each unit fully home and locked, and not moving by hand.",
+  "The connectors and wires: secure, and clear of the control cables that run through the tail.",
+  "The electrical bond between the rack and the airframe: clean metal on clean metal.",
+  "Moisture and dust: look for water marks from above, and for blocked ventilation openings."
+ ],
+ "pilot_notes_ar": [
+  "لا تحشر أمتعة على ستارة حجرة الأمتعة أو خلفها، فوراءها أجهزتك وكابلات التحكم.",
+  "أي جهاز يُضاف إلى الرف أو يُرفع منه يغيّر الوزن الفارغ ومركز الثقل. تأكد أن ورقة الوزن محدثة."
+ ],
+ "pilot_notes_en": [
+  "Do not cram baggage against or behind the baggage compartment curtain; behind it are your equipment and the control cables.",
+  "Any unit added to the rack or taken from it changes the empty weight and center of gravity. Confirm that the weight sheet is up to date."
+ ],
+ "related": [
+  "fuselage",
+  "integrated_avionics_unit",
+  "transponder_unit",
+  "tailcone_cooling_fan",
+  "ahrs_unit",
+  "baggage_compartment"
+ ],
+ "lessons": [
+  "E096",
+  "E016",
+  "E100"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-63 to 7-66; Section 6, pp. 6-18 and 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-71 to 11-73, Figures 11-158 and 11-159"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الرف وتثبيته ونقاط حمله، وأن الوحدات تنزلق وتُقفل فيه.",
+   "reason": "الدليل يثبت وجود رفوف خلف ستارة الأمتعة (ص 7-63 و7-64) ولا يرسمها. الشكل من الوصف العام للرفوف في AF ص 11-71 و11-72. يُؤكَّد من كتالوج القطع."
+  },
+  {
+   "claim_ar": "مكان الرف خلف الحاجز مباشرة.",
+   "reason": "رُسم خلف الحاجز المرسوم في المجسم، فجاء أبعد قليلاً إلى الخلف من ذراع الوحدتين في قائمة المعدات (ص 6-18)."
+  },
+  {
+   "claim_ar": "الترتيب في الطائرات الأحدث.",
+   "reason": "النص من دليل نسخة الشاشات الأولى؛ الطائرات الأحدث قد تحمل وحدات أخرى وترتيباً آخر."
+  }
+ ]
+}

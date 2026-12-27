@@ -1,0 +1,100 @@
+{
+ "id": "strainer_bowl",
+ "no": 300,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "كأس مصفاة الوقود",
+ "name_en": "Fuel strainer bowl",
+ "function_ar": "كأس تحت رأس المصفاة يهدأ فيها الوقود، فيستقر الماء والرواسب في قاعها.",
+ "function_en": "A bowl under the strainer head where the fuel slows down, so water and sediment settle at its bottom.",
+ "description_ar": "كأس مصفاة الوقود (Fuel strainer bowl, ATA 28) هي الجزء السفلي الذي يُفك عند تنظيف المصفاة. يدخل الوقود من الرأس وينزل في الكأس، ثم لا يخرج إلا إذا صعد عبر الشبكة. وفي الكأس يتسع الطريق فيبطؤ الوقود، والماء أثقل منه فيبقى في القاع مع الرواسب، إلى أن يفتح الطيار أو الفني صمام التصريف. وللكأس حشية عند حافتها تمنع خروج الوقود ودخول الهواء معاً: فالكأس على خط يذهب إلى مضخة المحرك، والهواء الداخل يقطع انتظام الوقود. وتُصنع هذه الكؤوس من زجاج يُرى ما فيه أو من معدن، والمعدنية تحتاج أخذ العينة لأن العين لا ترى داخلها. ومكانها أمام الجدار الناري بين حرارة المحرك واهتزازه، فالتسرب منها يعني وقوداً قرب العادم. مثال من الهنجر: بعد تنظيف الكأس وتركيبها يشغّل الفني المضخة الإضافية ويراقب الحافة، فيرى قطرة تتكون كل دقيقة، فيفكها ويجد الحشية القديمة منطوية.",
+ "description_en": "The fuel strainer bowl (ATA 28) is the lower part that comes off when the strainer is cleaned. Fuel comes in at the head and goes down into the bowl, and it can leave only by going up through the screen. In the bowl the way becomes wider, so the fuel slows down; water is heavier, so it stays at the bottom with the sediment until the pilot or the technician opens the drain valve. A gasket at the bowl's rim stops leaks and also keeps air out: the bowl is on a line that goes to the engine's pump, and air that gets in breaks up the steady flow. Such bowls are made of glass, through which the contents are seen, or of metal, and a metal one needs a sample because the eye cannot see inside. It sits ahead of the firewall among the engine's heat and vibration, so a leak from it means fuel near the exhaust. A hangar example: after cleaning and refitting the bowl the technician runs the auxiliary pump and watches the rim, sees a drop form every minute, takes the bowl off again and finds the old gasket folded.",
+ "location_ar": "أسفل مصفاة الوقود على الجدار الناري من جهة المحرك، في موضع منخفض، ومن قاعها يخرج أنبوب التصريف.",
+ "location_en": "Below the fuel strainer on the engine side of the firewall, at a low place, with the drain tube leaving from its bottom.",
+ "mesh_nodes": [
+  "strainer_bowl"
+ ],
+ "camera": {
+  "pos": [
+   1.62,
+   0.95,
+   -0.49
+  ],
+  "target": [
+   1.36,
+   0.79,
+   -0.2
+  ]
+ },
+ "explode": [
+  0,
+  -0.19,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى ما في القاع قبل تفريغه: ماء أو صدأ أو قطع مطاط، وابحث عن مصدره.",
+  "افحص حافة الكأس والحشية، ولا تعد استعمال حشية يطلب دليل الصيانة تغييرها.",
+  "تأكد أن الكأس مركبة صحيحة ومثبتة ومؤمنة كما يحدد دليل الصيانة.",
+  "بعد التركيب افحص التسرب والوقود تحت ضغط المضخة الإضافية، بطريقة الدليل."
+ ],
+ "inspection_en": [
+  "Look at what is at the bottom before emptying it: water, rust or bits of rubber, and look for its source.",
+  "Inspect the bowl's rim and the gasket, and do not reuse a gasket that the maintenance manual asks you to change.",
+  "Make sure the bowl is correctly fitted, secured and safetied as the maintenance manual sets.",
+  "After installation, inspect for leaks with the fuel under the auxiliary pump's pressure, by the manual's method."
+ ],
+ "pilot_notes_ar": [
+  "خذ عينة من المصفاة قبل كل رحلة، فهي من أخفض نقاط النظام.",
+  "بعد التصريف تأكد أن الصمام أغلق ولا يقطر.",
+  "بقعة وقود حول أسفل غطاء المحرك أو رائحته توقف الرحلة حتى تُفحص."
+ ],
+ "pilot_notes_en": [
+  "Take a sample from the strainer before every flight, because it is one of the lowest points of the system.",
+  "After draining, make sure the valve has closed and does not drip.",
+  "A fuel stain around the bottom of the cowling, or its smell, stops the flight until it is inspected."
+ ],
+ "related": [
+  "fuel_strainer",
+  "strainer_screen",
+  "strainer_drain",
+  "firewall"
+ ],
+ "lessons": [
+  "E074",
+  "E075",
+  "E026",
+  "P020",
+  "P070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-33 – 14-34, Figures 14-59 – 14-60"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-36, p. 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الكأس في هذه الطائرة من معدن، وتثبتها صامولة وحلقة من الأسفل على أنبوب ينزل من وسط الرأس.",
+   "reason": "المخطط يرسم رأساً تحته كأس فيها شبكة وصمام تصريف، ولا يبين مادة الكأس ولا طريقة تثبيتها. الأنبوب الوسطي والصامولة والحلقة من أسماء قطع المصفاة في نتائج بحث عامة عن هذا الطراز، ولم تُفتح وثيقتها. وكتاب AF ص 14-33 يرسم أنواعاً أخرى. يُطابق مع دليل الصيانة أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "الكأس تُفحص والوقود تحت ضغط المضخة الإضافية.",
+   "reason": "عمل عام معروف بعد فتح خط وقود؛ الطريقة يحددها دليل الصيانة وحده."
+  }
+ ]
+}

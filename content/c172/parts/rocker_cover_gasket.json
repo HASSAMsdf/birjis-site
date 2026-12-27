@@ -1,0 +1,87 @@
+{
+ "id": "rocker_cover_gasket",
+ "no": 275,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "حشوة غطاء الصمامات",
+ "name_en": "Rocker box cover gasket",
+ "function_ar": "طبقة لينة بين غطاء صندوق الأذرع ورأس الأسطوانة تملأ الفراغ الدقيق وتمنع الزيت من الخروج.",
+ "function_en": "A soft layer between the rocker box cover and the cylinder head that fills the fine gap and keeps the oil in.",
+ "description_ar": "حشوة غطاء الصمامات (Rocker box cover gasket, ATA 72) قطعة رخيصة، لكن تلفها يظهر زيتاً على الأسطوانة وتحتها. سطحا الغطاء والرأس يبدوان مستويين، ومع ذلك تبقى بينهما فراغات دقيقة يعبرها الزيت الحار. تنضغط الحشوة بينهما فتسد هذه الفراغات، ولها شكل حافة الصندوق نفسه وثقوب تمر فيها البراغي. وعمرها يحدده أمران: الحرارة التي تقسّيها، وقوة الشد. الشد القليل يترك طريقاً للزيت، والشد الزائد يعصر الحشوة ويقوس حافة الغطاء بين البراغي، فيبدأ التسرب في الوسط مهما زدت الشد. لذلك علاج التسرب هو حشوة جديدة وسطح نظيف وغطاء مستوٍ، لا لفة إضافية على البرغي. ولا يُرفع الغطاء الملتصق بمفك بين الحافتين، لأن الخدش يصير ممراً دائماً. مثال من الورشة: خط زيت نازل من غطاء فوق أنبوب العادم. ينظف الفني المكان، ثم يفحص استواء الغطاء على سطح مستوٍ قبل أن يركّب حشوة جديدة، فيجده مقوساً.",
+ "description_en": "The rocker box cover gasket (ATA 72) is a cheap part, but when it fails, oil shows on the cylinder and under it. The faces of the cover and the head look flat, but fine gaps remain between them and hot oil passes there. The gasket is squeezed between the two and fills these gaps; it has the shape of the box's own rim, with holes for the screws. Two things decide its life: heat, which hardens it, and the tightness. Too little leaves a way for the oil; too much crushes the gasket and bows the rim of the cover between the screws, so a leak begins in the middle however much you tighten. So the cure for a leak is a new gasket, a clean face and a flat cover, not one more turn of the screw. A cover that sticks is not lifted with a screwdriver between the two rims, because the scratch becomes a lasting passage. A shop example: a line of oil runs down from a cover above the exhaust pipe. The technician cleans the place, then checks the cover for flatness on a flat surface before fitting a new gasket, and finds it bowed.",
+ "location_ar": "بين غطاء صندوق الأذرع وحافة رأس كل أسطوانة، عند الطرف الخارجي للمحرك.",
+ "location_en": "Between the rocker box cover and the rim of each cylinder head, at the outer end of the engine.",
+ "mesh_nodes": [
+  "rocker_cover_gasket"
+ ],
+ "camera": {
+  "pos": [
+   2.01,
+   1.6,
+   0.77
+  ],
+  "target": [
+   1.86,
+   1.41,
+   0.42
+  ]
+ },
+ "explode": [
+  0,
+  0.17,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث عن زيت رطب أو غبار ملتصق على خط الحشوة وتحته، خصوصاً فوق أنابيب العادم.",
+  "عند كل رفع للغطاء تُركّب حشوة من النوع المحدد في دليل الصانع، وتُفحص قبل التركيب.",
+  "نظّف السطحين من بقايا القديمة بأداة لا تخدش الألمنيوم، ولا تترك قطعاً تسقط في الصندوق.",
+  "افحص استواء حافة الغطاء قبل التركيب، وشد البراغي بالترتيب والعزم من دليل الصانع.",
+  "شغّل المحرك بعد التركيب ثم افحص خط الحشوة من جديد."
+ ],
+ "inspection_en": [
+  "Look for wet oil or stuck dust along the gasket's line and under it, especially above the exhaust pipes.",
+  "Whenever the cover is lifted a gasket of the type given in the manufacturer's manual is fitted, and it is inspected before fitting.",
+  "Clean both faces of the old remains with a tool that does not scratch the aluminium, and let no pieces fall into the box.",
+  "Check that the cover's rim is flat before fitting, and tighten the screws in the order and to the torque of the manufacturer's manual.",
+  "Run the engine after fitting and then inspect the gasket's line again."
+ ],
+ "pilot_notes_ar": [
+  "رائحة زيت محترق بعد الإقلاع أو دخان خفيف من فتحات المحرك على الأرض: أبلغ، فالزيت قد يصل إلى أنبوب عادم حار.",
+  "في الجولة الخارجية قبل الرحلة انظر إلى أسفل الغطاء وساق العجلة الأمامية: أثر زيت جديد يعني سؤالاً للصيانة."
+ ],
+ "pilot_notes_en": [
+  "A smell of burnt oil after take-off, or light smoke from the engine's openings on the ground: report it, because oil may be reaching a hot exhaust pipe.",
+  "In the walk-around before the flight look at the bottom of the cowling and the nose gear leg: a fresh trace of oil means a question for maintenance."
+ ],
+ "related": [
+  "rocker_box_cover",
+  "cylinder_head",
+  "cylinder_assembly",
+  "rocker_arm"
+ ],
+ "lessons": [
+  "E066",
+  "E031",
+  "E086",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-41; p. 10-43"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بين كل غطاء والرأس في هذا المحرك حشوة بشكل حافة الصندوق.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 10-41 و10-43 يذكر فحص الغطاء والحشوات عموماً. مادة الحشوة وشكلها وعدد براغيها من كتالوج الصانع، وفي هذه العائلة أكثر من شكل للغطاء."
+  },
+  {
+   "claim_ar": "الشد الزائد يقوس الحافة والحرارة تقسّي الحشوة.",
+   "reason": "ممارسة ورشة معروفة؛ PP يطلب التأكد من استواء الغطاء ولا يذكر السبب. العزم من دليل الصانع وحده."
+  }
+ ]
+}

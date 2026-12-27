@@ -10,6 +10,7 @@ import { makeEnv, ENVS } from "./envs.js";
 import { skinDetail } from "./detail.js";
 import { makeShade } from "./shade.js";
 import { buildC172, chooseSmall, closeUp, SYS, CYL, TRAVEL, CABIN } from "./model.js";
+import { CORE } from "./parts/engine.js";
 import { TOURS } from "./tours.js";
 
 const host = document.getElementById("v3d");
@@ -248,7 +249,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // a small part: the camera goes close to one piece of it, from the side it comes off to (model.js closeUp)
       if (one) { one.updateWorldMatrix(true, false); c.copy(one.userData.at).applyMatrix4(one.matrixWorld); const q = closeUp(one); dir = new THREE.Vector3(...q.pos).sub(new THREE.Vector3(...q.target)); d = dir.length(); dir.normalize(); r = d * Math.sin((camera.fov * Math.PI) / 360) / k; if (dir.y < 0.1) controls.maxPolarAngle = Math.PI * 0.95; }
       if (!mode.inside && !mode.lab) controls.minDistance = one ? d * 0.5 : 2.2;
-      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0])))); const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
+      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0]))));
+        // a low part, or one seen from below, would need the camera under the ground to stand above the card: the camera looks from a little higher instead
+        const s = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360), flat = Math.hypot(dir.x, dir.z) || 1, hx = dir.x / flat, hz = dir.z / flat;
+        for (let e = Math.asin(dir.y); e < 1.05 && c.y + s * Math.cos(e) + d * Math.sin(e) < 0.3; ) { e += 0.03; dir.set(hx * Math.cos(e), Math.sin(e), hz * Math.cos(e)); }
+        const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
         const m = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360) * up.y; c.addScaledVector(up, Math.max(m, Math.min(0, low)) / up.y); }   // never under the ground
       // a phone on its side: the card stands beside the part, which is framed in the width that is left
       const S = stage.getBoundingClientRect(), cr = !o && S.height < 420 && !card.hidden ? card.getBoundingClientRect() : null;
@@ -301,7 +306,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // round its trim tab, the propeller blades round the spinner) are not drawn or clicked: taken off the drawn layer, so a mode that turns them on or off
       // (the turning propeller) is not undone, and put back the next time
       for (const o of HELD) o.layers.enable(0); HELD.clear();
-      if (iso) for (let h = partOf(iso.parent); h; h = partOf(h.parent)) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== iso) hide(x); })(c);
+      if (iso) for (const lone of [iso, ...TWINS.filter((x) => x[0] === iso).map((x) => x[1])]) for (let h = lone.parent; h; h = h.parent) if (h.userData.part_id) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== lone) hide(x); })(c);
       req(); }
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); show(); }
@@ -351,7 +356,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const engHome = { s: eng.scale.clone() }, LAB_AT = new THREE.Vector3(0, 1.2, 0);   // where the engine stands in the lab
     function lab(on) { mode.lab = on; anim.lab = on; host.querySelector('[data-a="lab"]').setAttribute("aria-pressed", String(on));
       if (on) eng.traverse((o) => (o.visible = true)); show(); ground();
-      for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
+      for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing", "cylinder_barrel", "cylinder_head"]) P[id].traverse((o) => { if (!o.isMesh || (o.userData.part && o.userData.part !== id)) return;   // see-through casing in the lab; what is inside it stays solid
         if (on) { const cur = base(o), gh = cur.clone(); o.userData.solid = cur; gh.transparent = true; gh.opacity = 0.22; gh.depthWrite = false; setBase(o, gh); }   // under a highlight, the swap goes under it
         else if (o.userData.solid) { const gh = base(o); setBase(o, o.userData.solid); o.userData.solid = null; gh.dispose(); } });
       relight(true);
@@ -391,7 +396,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = TRAVEL.aileron * s * a.userData.side)); ELV.rotation.z = TRAVEL.elevator * Math.sin(T * 1.2); RUD.rotation.y = TRAVEL.rudder * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = TRAVEL.flaps * f)); moving = true; }
       if (anim.flow) { for (let i = 0; i < FN; i++) { fp[i * 3] -= dt * 6; if (fp[i * 3] < -7) fp[i * 3] = 4; } flowPts.attributes.position.needsUpdate = true; moving = true; }
       if (anim.fuel && fuelMat) { fuelMat.map.offset.x -= dt * 0.8; moving = true; }
-      if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
+      if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = (CORE.SPIN * a) / 2;   // the camshaft at half the crank's speed, the other way round (its gear is on the crank's gear); the valve gear and the idlers follow the two by themselves (parts/engine.js)
         pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
       controls.update();   // damping and the opening turn go on here; a change fires «change», which asks for a picture
       const baking = !!shade.ao?.pending && !mode.lab && now > aoFrom; if (baking) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end

@@ -1,0 +1,98 @@
+{
+ "id": "camshaft_gear",
+ "no": 279,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "ترس عمود الكامات",
+ "name_en": "Camshaft gear",
+ "function_ar": "ترس في مؤخرة عمود الكامات أسنانه ضعف أسنان ترس عمود المرفق، فيدور العمود بنصف سرعة المحرك.",
+ "function_en": "A gear at the rear of the camshaft with twice as many teeth as the crankshaft's, so the shaft turns at half the engine's speed.",
+ "description_ar": "ترس عمود الكامات (Camshaft gear, ATA 72) هو أكبر ترس في علبة الملحقات في هذا المجسّم، وكبره له سبب. دورة الاحتراق تكتمل في لفتين من عمود المرفق، وكل صمام يحتاج أن يفتح مرة واحدة فيها. فإذا كانت أسنان ترس الكامات ضعف أسنان الترس الذي يديره، دار العمود لفة مقابل لفتين، وصار كل نتوء يصل إلى رافعته مرة في كل دورة. والنسبة وحدها لا تكفي؛ يجب أن يبدأ الترسان من الوضع الصحيح. سن واحد في غير مكانه يقدّم الصمامات كلها أو يؤخرها، فيضعف المحرك أو لا يعمل، وقد يقترب صمام مفتوح من المكبس. لذلك يضع الصانع علامات على الأسنان، ويطابقها الفني ويطلب من زميل أن يراها قبل إغلاق العلبة. مثال من الورشة: محرك عاد من عَمرة ويدور بلا قوة على الأسطوانات الأربع معاً، والشرارة والوقود سليمان. حين تضعف الأسطوانات كلها بالقدر نفسه يفكر الفني في توقيت الكامات قبل أن يفكر في صمام واحد.",
+ "description_en": "The camshaft gear (ATA 72) is the largest gear in the accessory housing in this model, and there is a reason for its size. The combustion cycle is completed in two turns of the crankshaft, and each valve needs to open once in it. If the cam gear has twice as many teeth as the gear that drives it, the shaft turns once for two turns, and each lobe reaches its lifter once in every cycle. The ratio alone is not enough; the two gears must start from the right position. One tooth out of place makes all the valves early or late, so the engine is weak or does not run, and an open valve may come close to the piston. So the manufacturer puts marks on the teeth, and the technician matches them and asks a colleague to look at them before the housing is closed. A shop example: an engine comes back from overhaul and turns without power on all four cylinders together, while spark and fuel are sound. When all the cylinders are weak by the same amount, the technician thinks of the cam timing before he thinks of a single valve.",
+ "location_ar": "على الطرف الخلفي لعمود الكامات، داخل علبة الملحقات فوق ترس عمود المرفق.",
+ "location_en": "On the rear end of the camshaft, inside the accessory housing above the crankshaft gear.",
+ "mesh_nodes": [
+  "camshaft_gear"
+ ],
+ "camera": {
+  "pos": [
+   1.08,
+   1.63,
+   0.21
+  ],
+  "target": [
+   1.43,
+   1.47,
+   0
+  ]
+ },
+ "explode": [
+  -0.24,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الأسنان عند فتح العلبة: حفر أو تقشر أو سن مشقوق أو اهتراء على جهة واحدة.",
+  "افحص براغي تثبيته على العمود وتأمينها كما في دليل الصانع.",
+  "طابق علامات التوقيت قبل إغلاق العلبة، واطلب فحصاً ثانياً مسجلاً.",
+  "قِس الخلوص بين الأسنان وقارنه بحدود الدليل.",
+  "بعد توقف مفاجئ للمروحة تُفحص سلسلة التروس كلها كما تطلب تعليمات الصانع."
+ ],
+ "inspection_en": [
+  "Inspect the teeth when the housing is open: pits, flaking, a cracked tooth or wear on one side.",
+  "Inspect the bolts that hold it on the shaft and their locking, as in the manufacturer's manual.",
+  "Match the timing marks before the housing is closed, and ask for a second, recorded check.",
+  "Measure the backlash between the teeth and compare it with the manual's limits.",
+  "After a sudden stop of the propeller the whole gear train is inspected as the manufacturer's instructions require."
+ ],
+ "pilot_notes_ar": [
+  "ضعف متساوٍ في كل الأسطوانات بعد عَمرة أو عمل كبير سبب لعدم الإقلاع.",
+  "لمست المروحة الأرض أو أي جسم؟ لا رحلة أخرى قبل الفحص، ولو دار المحرك بنعومة."
+ ],
+ "pilot_notes_en": [
+  "Equal weakness on all cylinders after an overhaul or a large job is a reason not to take off.",
+  "Did the propeller touch the ground or any object? There is no other flight before the inspection, even if the engine runs smoothly."
+ ],
+ "related": [
+  "camshaft",
+  "cam_lobe",
+  "crankshaft_gear",
+  "idler_gear",
+  "accessory_housing"
+ ],
+ "lessons": [
+  "E065",
+  "E145",
+  "E104",
+  "E063"
+ ],
+ "facts_used": [
+  "engine.cylinders"
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-20 – 1-21, Figures 1-28 – 1-29; p. 1-7"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-3 – 10-4"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترس الكامات يعشق مباشرة مع ترس عمود المرفق في هذا المحرك.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-20 يقول إن ترس الكامات يعشق مع ترس على عمود المرفق عموماً؛ ونتائج بحث تذكر ترسين وسيطين في هذه العائلة، فقد تمر الحركة بهما. عدد الأسنان في المجسّم اختيار للرسم بنسبة الضعف، وموضع ترس المرفق بند مفتوح في TODO-VERIFY."
+  },
+  {
+   "claim_ar": "علامات التوقيت على الأسنان، وأثر سن في غير مكانه، والفحص بعد توقف المروحة المفاجئ.",
+   "reason": "ممارسة معروفة ومذكورة في بطاقة ترس عمود المرفق؛ مكان العلامات والتعليمات من وثائق الصانع."
+  },
+  {
+   "claim_ar": "في الحركة التعليمية بالمختبر يدور العمودان في الاتجاه نفسه.",
+   "reason": "ترسان متعاشقان مباشرة يدوران عكس بعضهما؛ اتجاه الدوران في المختبر تبسيط، ويُصحح بعد حسم البند الأول."
+  }
+ ]
+}

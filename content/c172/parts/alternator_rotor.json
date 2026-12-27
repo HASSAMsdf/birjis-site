@@ -1,0 +1,98 @@
+{
+ "id": "alternator_rotor",
+ "no": 335,
+ "section": 1,
+ "group": "Y",
+ "ata": "24",
+ "name_ar": "دوّار المولّد المتناوب",
+ "name_en": "Alternator rotor",
+ "function_ar": "الجزء الدوّار في المولد: ملف المجال بين قطبين بأصابع معدنية، يصنع مجالاً مغناطيسياً يدور داخل الثابت.",
+ "function_en": "The turning part of the alternator: the field winding between two sets of metal fingers, which makes a magnetic field that rotates inside the stator.",
+ "description_ar": "دوّار المولّد المتناوب (Alternator rotor, ATA 24) عمود تديره بكرة السير، وعليه ملف واحد هو ملف المجال، يحيط به من الجهتين نصفان من الحديد لهما أصابع متداخلة. حين يمر في الملف تيار صغير يصبح أحد النصفين قطباً شمالياً والآخر جنوبياً، فتتعاقب الأقطاب حول المحيط. ومع الدوران يمر أمام ملفات الثابت قطب شمالي ثم جنوبي، فيتولد فيها تيار متناوب. وهنا فكرة مهمة: قوة المجال تحددها كمية تيار الملف، ووحدة تحكم المولد هي التي تغيّرها. تزيد التيار إذا هبط الجهد وتنقصه إذا ارتفع، وتقطعه كلياً إذا زاد الجهد عن حده، فيتوقف التوليد والدوّار ما زال يدور. ويأتي هذا التيار أول الأمر من البطارية عبر الفحمات وحلقتي الانزلاق. مثال من الورشة: السير سليم ومشدود، والمولد لا يشحن. يقيس الفني ملف المجال فيجده مقطوعاً، فالدوّار يدور بلا مغناطيسية ولا يعطي شيئاً.",
+ "description_en": "The alternator rotor (ATA 24) is a shaft turned by the belt's pulley. On it is one winding, the field winding, enclosed from both sides by two iron halves with fingers that reach between each other. When a small current passes through the winding, one half becomes a north pole and the other a south pole, so the poles alternate round the rim. As it turns, a north pole and then a south pole pass the stator's windings, and an alternating current is produced in them. Here is an important idea: the strength of the field is set by the amount of current in the winding, and the alternator control unit is what changes it. It increases the current if the voltage falls and reduces it if the voltage rises, and it cuts it off completely if the voltage goes beyond its limit, so generation stops although the rotor is still turning. At first this current comes from the battery through the brushes and the two slip rings. A shop example: the belt is sound and tight, and the alternator does not charge. The technician measures the field winding and finds it open, so the rotor turns without magnetism and gives nothing.",
+ "location_ar": "على محور المولد داخل جسمه، يحيط به الثابت. طرفه الأمامي يحمل البكرة، وطرفه الخلفي يحمل حلقتي الانزلاق.",
+ "location_en": "On the alternator's axis inside its body, surrounded by the stator. Its front end carries the pulley and its rear end the two slip rings.",
+ "mesh_nodes": [
+  "alternator_rotor"
+ ],
+ "camera": {
+  "pos": [
+   2.32,
+   1.43,
+   -0.46
+  ],
+  "target": [
+   2.14,
+   1.28,
+   -0.12
+  ]
+ },
+ "explode": [
+  0.13,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "مقاومة ملف المجال وعزله عن العمود: تُقاس بجهاز وتُقارن بحدود صانع المولد.",
+  "المحامل: خشونة أو صوت أو ارتخاء عند تدوير البكرة والسير منزوع.",
+  "الأصابع: بلا أثر احتكاك بالثابت، فأي أثر يعني محملاً تالفاً أو عموداً منحنياً.",
+  "العمود عند البكرة: بلا اهتراء ولا دوران للبكرة عليه.",
+  "بعد أي فك يُعاد تجميع المولد ويُختبر على جهاز اختبار حسب دليل صانعه."
+ ],
+ "inspection_en": [
+  "The field winding's resistance and its insulation from the shaft: measured with a meter and compared with the alternator manufacturer's limits.",
+  "The bearings: roughness, noise or looseness when the pulley is turned with the belt removed.",
+  "The fingers: no marks of rubbing against the stator; any mark means a failed bearing or a bent shaft.",
+  "The shaft at the pulley: not worn, and the pulley not turning on it.",
+  "After any disassembly the alternator is put together and tested on a test bench according to its manufacturer's manual."
+ ],
+ "pilot_notes_ar": [
+  "المولد يحتاج إلى تيار مجال من نظام الطائرة، فبطارية فارغة تماماً قد لا تسمح له بأن يبدأ الشحن.",
+  "القسم ALT من المفتاح الرئيسي يقطع تيار هذا الملف: يتوقف الشحن والمحرك يستمر."
+ ],
+ "pilot_notes_en": [
+  "The alternator needs field current from the airplane's system, so a completely flat battery may not let it begin to charge.",
+  "The ALT section of the master switch cuts this winding's current: charging stops and the engine goes on running."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_stator",
+  "alternator_brushes",
+  "alternator_pulley",
+  "alternator_control_unit",
+  "battery"
+ ],
+ "lessons": [
+  "E091",
+  "E133",
+  "E134",
+  "P023",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-37 – 9-39, Figures 9-65, 9-70"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-28; p. 7-43; p. 7-48; p. 7-51"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الدوّار (نصفان بأصابع متداخلة) وعدد أقطابه في مولد هذه الطائرة.",
+   "reason": "كتالوج قطع المولد لم يُفتح من هذا الجهاز. دليل NAV III يثبت أن مولد 172S متناوب يدار بسير، وAF الفصل 9 (ص 9-37 إلى 9-39) يصف هذا الجزء في مولدات الطائرات الخفيفة عموماً. الطراز والشكل يُطابقان مع الكتالوج. AF ص 9-38 يقول إن ملف المجال على عمود الدوّار، والشكل 9-70 يبيّنه، ولا يشرح الأصابع بالنص. عددها في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "بطارية فارغة تماماً قد تمنع المولد من بدء الشحن.",
+   "reason": "AF ص 9-38 يقول إن ملف المجال يأخذ تياره من البطارية؛ الأثر العملي على 172S يُطابق مع POH."
+  }
+ ]
+}

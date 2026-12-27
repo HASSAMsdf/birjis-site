@@ -1,0 +1,93 @@
+{
+ "id": "piston_pin_bushing",
+ "no": 257,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "جلبة مسمار المكبس",
+ "name_en": "Piston pin bushing",
+ "function_ar": "جلبة مضغوطة في الطرف الصغير لذراع التوصيل، يتأرجح فيها مسمار المكبس.",
+ "function_en": "A bushing pressed into the small end of the connecting rod, in which the piston pin rocks.",
+ "description_ar": "جلبة مسمار المكبس (Piston pin bushing, ATA 72) أسطوانة قصيرة من معدن غير حديدي، كالبرونز، مضغوطة في الطرف الصغير لذراع التوصيل. الحركة هنا غير الحركة في الطرف الكبير: الذراع لا تدور حول المسمار، بل تتأرجح بزاوية صغيرة ذهاباً وإياباً، والحمل عليها كبير. لذلك يُختار لها معدن يتحمل الضغط وينزلق عليه الفولاذ دون أن يتلف. وأهم ما فيها الاستقامة: ثقبها يجب أن يوازي ثقب الطرف الكبير وألا يلتوي عنه، وإلا مال المكبس في الأسطوانة واحتك من جانب واحد. لهذا لا ينتهي العمل بضغط جلبة جديدة في مكانها؛ يُدخل الفني عموداً دقيقاً في كل ثقب من ثقبي الذراع، ويقيس التوازي والالتواء بينهما، ويقارن بجدول الصانع. والنحاس في تحليل الزيت قد يأتي منها كما يأتي من المحامل الكبيرة. مثال من الورشة: على جدار أسطوانة أثر لامع في جانب واحد. لا يكتفي الفني بمكبس جديد، بل يقيس الذراع، فيجد أن الجلبة التي رُكبت في آخر عمل مائلة.",
+ "description_en": "The piston pin bushing (ATA 72) is a short cylinder of a nonferrous metal, such as bronze, pressed into the small end of the connecting rod. The motion here differs from that at the big end: the rod does not turn around the pin but rocks back and forth through a small angle, and the load on it is high. So a metal is chosen for it that stands the pressure and on which steel slides without damage. What matters most is alignment: its bore must be parallel to the bore of the big end and not twisted from it, or the piston leans in the cylinder and rubs on one side. That is why the work does not end with pressing a new bushing into place; the technician puts an exact arbor into each of the rod's two bores, measures the parallelism and the twist between them, and compares with the manufacturer's table. Copper in the oil analysis may come from it, as it may come from the large bearings. A shop example: there is a shiny mark on one side of a cylinder wall. The technician does not settle for a new piston but measures the rod, and finds that the bushing fitted during the last job is out of line.",
+ "location_ar": "داخل الطرف الصغير لكل ذراع توصيل، حول منتصف مسمار المكبس.",
+ "location_en": "Inside the small end of each connecting rod, around the middle of the piston pin.",
+ "mesh_nodes": [
+  "piston_pin_bushing"
+ ],
+ "camera": {
+  "pos": [
+   2.19,
+   1.54,
+   0.38
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.19
+  ]
+ },
+ "explode": [
+  0.18,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "عند خلع أسطوانة حرّك الذراع على مسمارها: خشونة أو فراغ محسوس يستحق القياس.",
+  "بعد إخراج المسمار افحص وجه الجلبة بحثاً عن الخدوش وتغير اللون، وتأكد أنها لم تتحرك في الذراع.",
+  "بعد تبديل الجلبة افحص توازي ثقبي الذراع وتعامدهما، وقارن بجدول الصانع.",
+  "اربط ما تجده بتحليل الزيت: النحاس قد يأتي من هذه الجلب أو من المحامل أو من جلب الأذرع المتأرجحة."
+ ],
+ "inspection_en": [
+  "When a cylinder is off, move the rod on its pin: roughness or play that can be felt deserves measuring.",
+  "With the pin out, examine the face of the bushing for scores and discoloration, and make sure it has not moved in the rod.",
+  "After a bushing is replaced, check that the rod's two bores are parallel and square, and compare with the manufacturer's table.",
+  "Tie what you find to the oil analysis: copper may come from these bushings, from the bearings or from the rocker arm bushings."
+ ],
+ "pilot_notes_ar": [
+  "نقر خفيف ومنتظم يتغير مع القدرة يستحق بلاغاً: صف للفني الصوت ومتى يظهر.",
+  "لا تؤجل تغيير الزيت عن موعده، فالزيت الملوث يخدش السطوح الصغيرة كهذه أولاً بأول."
+ ],
+ "pilot_notes_en": [
+  "A light, regular tapping that changes with power deserves a report: describe the sound to the technician and when it appears.",
+  "Do not put off an oil change past its due time, because dirty oil keeps scratching small surfaces like this one."
+ ],
+ "related": [
+  "connecting_rod",
+  "piston_pin",
+  "piston_pin_plug",
+  "piston_rings",
+  "rod_bearing"
+ ],
+ "lessons": [
+  "E066",
+  "E065",
+  "E087"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-10 – 1-11, Figure 1-11; p. 1-22"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-20"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-9 – 10-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في الطرف الصغير لذراع هذا المحرك جلبة من برونز أو معدن قريب منه.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP الشكل 1-11 يبين جلبة برونز في طرف مسمار المكبس لذراع من هذا النوع، والمادة في هذا المحرك تُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "النقر الخفيف المنتظم قد يأتي من مسمار المكبس أو جلبته.",
+   "reason": "خبرة ورشة عامة، ولم أجدها في كتب FAA التي قُرئت."
+  }
+ ]
+}

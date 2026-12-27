@@ -1,0 +1,104 @@
+{
+ "id": "servo_mixture_valve",
+ "no": 312,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "صمام الخليط في المنظّم",
+ "name_en": "Servo mixture valve",
+ "function_ar": "صمام دوّار يحركه مقبض الخليط، فيفتح ممر الوقود أو يضيّقه أو يقطعه.",
+ "function_en": "A turning valve that the mixture knob moves; it opens the fuel passage, narrows it or shuts it off.",
+ "description_ar": "صمام الخليط في المنظّم (Servo mixture valve, ATA 73) صفيحة مستديرة تدور على وجه فيه ممر الوقود، وتحركها ذراع خارجية موصولة بمقبض الخليط في القمرة. دورانها يكشف الممر أو يغطيه. حين تدفع المقبض كله تستند الذراع إلى حد الغني ويكون الممر مكشوفاً، وكلما سحبت المقبض ضاق الممر وافتقر الخليط، وعند آخر السحب يُقطع الوقود فيتوقف المحرك. ويضغط نابض الصفيحة على وجهها حتى لا يتسرب الوقود حولها. ومكان الصمام في طريق الوقود بعد مصفاة المدخل وقبل فتحة القياس. وبقربه صمام الخمول، وهذا لا يحركه مقبض الخليط بل وصلة من ذراع الخانق. مثال من الهنجر: طيار يقول إن المحرك يستمر لحظات طويلة بعد سحب الخليط. ينظر الفني أولاً إلى الذراع والمقبض مسحوب كله: إذا لم تبلغ حد القطع فالعيب في ضبط الكابل، لا في الصمام.",
+ "description_en": "The servo mixture valve (ATA 73) is a round plate that turns on a face with the fuel passage in it; an outside lever joined to the mixture knob in the cockpit moves it. Its turning uncovers the passage or covers it. When you push the knob all the way, the lever rests on the rich stop and the passage is uncovered; the more you pull the knob, the narrower the passage and the leaner the mixture, and at the end of the pull the fuel is cut off and the engine stops. A spring presses the plate on its face so that fuel does not leak round it. In the fuel's path the valve comes after the inlet screen and before the metering jet. Near it is the idle valve, which the mixture knob does not move; a link from the throttle's lever does. A hangar example: a pilot says that the engine keeps running for a long moment after the mixture is pulled. With the knob pulled all the way, the technician first looks at the lever: if it does not reach the cutoff stop, the fault is in the rigging of the cable, not in the valve.",
+ "location_ar": "داخل قسم قياس الوقود على جانب وحدة التحكم بالوقود والهواء تحت المحرك، وذراعه خارج الجسم.",
+ "location_en": "Inside the fuel metering section on the side of the fuel/air control unit under the engine; its lever is outside the body.",
+ "mesh_nodes": [
+  "servo_mixture_valve"
+ ],
+ "camera": {
+  "pos": [
+   2.04,
+   1.25,
+   -0.38
+  ],
+  "target": [
+   1.85,
+   1.08,
+   -0.04
+  ]
+ },
+ "explode": [
+  0,
+  -0.1,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك مقبض الخليط من أوله إلى آخره: يجب أن تبلغ الذراع حد الغني وحد القطع.",
+  "افحص تأمين الذراع والكابل ونهايته، وحرية الحركة بلا احتكاك.",
+  "افحص حول محور الذراع بحثاً عن وقود رطب أو أثر ملون جاف؛ هناك مانع تسرب حول المحور.",
+  "عند إيقاف المحرك راقب التوقف: توقف بطيء يوجّه الفحص إلى ضبط الذراع ثم إلى الصمام وموزّع الوقود."
+ ],
+ "inspection_en": [
+  "Move the mixture knob from one end to the other: the lever must reach the rich stop and the cutoff stop.",
+  "Inspect the security of the lever, the cable and its end, and free movement without chafing.",
+  "Inspect round the lever's spindle for wet fuel or a dry colored trace; there is a seal round the spindle.",
+  "When the engine is shut down, watch how it stops: a slow stop points the inspection to the lever's rigging, then to the valve and the flow divider."
+ ],
+ "pilot_notes_ar": [
+  "أوقف المحرك بسحب الخليط إلى القطع كله حسب القائمة؛ هذا الصمام هو الذي يقطع الوقود.",
+  "محرك لا يتوقف بعد السحب الكامل يُبلَّغ للصيانة قبل الطيران التالي.",
+  "حركة خشنة أو متعثرة في مقبض الخليط تُبلَّغ أيضاً، فقد تكون من الكابل أو من الذراع."
+ ],
+ "pilot_notes_en": [
+  "Stop the engine by pulling the mixture fully to cutoff as the checklist directs; this is the valve that shuts off the fuel.",
+  "An engine that does not stop after a full pull is reported to maintenance before the next flight.",
+  "Rough or sticking movement of the mixture knob is reported too; it may come from the cable or from the lever."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "mixture_control",
+  "servo_inlet_screen",
+  "servo_fuel_diaphragm",
+  "divider_plunger"
+ ],
+ "lessons": [
+  "P019",
+  "E077",
+  "E147",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-23, Figures 2-34 and 2-35"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-31, Figure 2-47"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-36 and 7-37"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "شكل نافذة الصفيحة والنابض والجلبة ومانع التسرب، والمحور عمودي وذراع الخليط تحت الوحدة وذراع صمام الخمول فوقها.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. في الرسم (Figure 2-34) ذراع صمام الخمول وذراع الخليط على طرفين متقابلين من قسم القياس؛ أما أي الطرفين فوق وأيهما تحت على هذه الطائرة فغير مؤكد. وترتيب النابض من صورة المصدر Figure 2-35."
+  },
+  {
+   "claim_ar": "نابض يضغط الصفيحة على وجهها، وحول المحور مانع تسرب.",
+   "reason": "يُرى نابض وجلبة في صورة المصدر، ونصه لا يشرحهما؛ يُؤكَّد من كتالوج قطع الوحدة."
+  }
+ ]
+}

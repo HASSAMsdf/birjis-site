@@ -4,12 +4,15 @@
    2D drawing and thumbnails, HUD, MCDU tab, AMM note, the flight refusal, the library groups (its cockpit tab: 186k).
    Numbers shown to the student come only from verified C7D facts. GEO.c172 (the model's box) is internal: camera, explode scale
    and hangar size, never printed. The model's axes: v2 +X forward, +Y up, +Z right; the app's: nose at -z, +x right, wheels on y=0. */
-const C7_SYS={A:"struct",C:"struct",B:"sys",L:"sys",M:"sys",D:"ctrl",E:"gear",F:"power",G:"power",I:"power",J:"power",K:"power",H:"fuel",N:"struct",O:"struct",Q:"struct",R:"gear",S:"sys",T:"sys"};
+const C7_SYS={A:"struct",C:"struct",B:"sys",L:"sys",M:"sys",D:"ctrl",E:"gear",F:"power",G:"power",I:"power",J:"power",K:"power",H:"fuel",N:"struct",O:"struct",Q:"struct",R:"gear",S:"sys",T:"sys",U:"power",V:"power",W:"power",X:"fuel",Y:"power",AA:"power",BB:"sys",CC:"struct",DD:"gear",EE:"struct",FF:"sys",GG:"struct",HH:"struct",II:"ctrl",JJ:"gear",KK:"power",LL:"power",MM:"power",NN:"sys",OO:"sys"};
 const C7_IDS=[];   /* c7_<id> in catalog order */
 /* the catalog groups' titles in English (the catalog has group_title_ar only; the library and the card name the group in English) */
 const C7_GRP_EN={A:"Airframe",B:"Doors, windows and cabin",C:"Empennage (tail group)",D:"Flight controls",E:"Landing gear and brakes",F:"Engine",
   G:"Lubrication system",H:"Fuel and injection system",I:"Induction, exhaust and cooling",J:"Ignition and starting",K:"Propeller",L:"Electrical system",
-  M:"Instruments, avionics and safety",N:"Wing, seen from outside",O:"Fuselage, seen from outside",Q:"Tail, seen from outside",R:"Landing gear, seen from outside",S:"Seats and cabin",T:"Instrument panel and controls"};
+  M:"Instruments, avionics and safety",N:"Wing, seen from outside",O:"Fuselage, seen from outside",Q:"Tail, seen from outside",R:"Landing gear, seen from outside",S:"Seats and cabin",T:"Instrument panel and controls",
+  U:"Crankshaft and pistons, inside",V:"Cylinder and valve train, inside",W:"Lubrication, inside",X:"Fuel, inside",Y:"Ignition, starting and charging, inside",AA:"Induction, exhaust and heating, inside",
+  BB:"Electrical and avionics, inside",CC:"Structure and controls, inside",DD:"Wheels and brakes, inside",EE:"Wing: skins, ribs and fasteners",FF:"Wing: lights and sensors",GG:"Fuselage and doors",HH:"Tail",
+  II:"Drive to the control surfaces",JJ:"Wheels and brakes: details",KK:"Propeller and outside the engine",LL:"Around the engine: air, fuel and exhaust",MM:"Ignition, starting and charging: details",NN:"Electrical: wiring and connections",OO:"Cabin: details"};
 /* a verified fact as text ("180 BHP"), or "" (a fact that waits for review is never shown) */
 function c7Fact(k){ try{ const f=C7D.facts[k]; return f&&f.status==="verified"?C7R.factText(f):""; }catch(e){ return ""; } }
 /* parts of the Home tiles and the cinematic Home: the parts of the aircraft the site shows (the Cessna's 100 while it is the only one) */
@@ -61,7 +64,7 @@ function c7Merge(){
     if(cam&&cam[0]&&cam[1]){ const p=cam[0], t=cam[1], dx=p[2]-t[2], dy=p[1]-t[1], dz=-(p[0]-t[0]), n=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
       MAIN_ANG[k]=[Math.atan2(dx,dz),Math.acos(Math.max(-1,Math.min(1,dy/n)))]; }
   });
-  Object.keys(C7D.groups||{}).sort().forEach(L=>UI_GRP7.push({id:"c7"+L,ar:String(C7D.groups[L]).replace(/،[^،]*$/,"").trim(),en:C7_GRP_EN[L]||"",ata:[],c:C7_SYS[L]||"struct",bk:[],lt:L}));
+  Object.keys(C7D.groups||{}).sort((a,b)=>a.length-b.length||(a<b?-1:1)).forEach(L=>UI_GRP7.push({id:"c7"+L,ar:String(C7D.groups[L]).replace(/،[^،]*$/,"").trim(),en:C7_GRP_EN[L]||"",ata:[],c:C7_SYS[L]||"struct",bk:[],lt:L}));
   /* the library in English: the 13 group titles and the browse line under «تصفّح كل القطع» (150 writes it with this count) */
   c7Extra(UI_GRP7.filter(g=>g.en).map(g=>[g.ar,g.en]).concat([[`مرتبة في ${UI_GRP7.length} مجموعة بحسب أنظمة الطائرة`,`Sorted into ${UI_GRP7.length} groups by aircraft system`]]));
   AC.c172={name:"Cessna 172S"};

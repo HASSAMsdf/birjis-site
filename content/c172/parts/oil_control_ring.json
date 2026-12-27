@@ -1,0 +1,97 @@
+{
+ "id": "oil_control_ring",
+ "no": 261,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "حلقة التحكم بالزيت",
+ "name_en": "Oil control ring",
+ "function_ar": "حلقة تحت حلقات الضغط، تكشط الزيت الزائد عن جدار الأسطوانة وتترك طبقة رقيقة للتزييت.",
+ "function_en": "A ring below the compression rings that scrapes excess oil from the cylinder wall and leaves a thin film for lubrication.",
+ "description_ar": "حلقة التحكم بالزيت (Oil control ring, ATA 72) تجلس في أخدود تحت حلقات الضغط وفوق مسمار المكبس. يصل إلى جدار الأسطوانة زيت أكثر مما يلزم، وعمل هذه الحلقة أن تضبط سمك طبقته: تترك ما يكفي لتزييت المكبس والحلقات، وتعيد الباقي. والزيت المكشوط يمر من ثقوب في قاع الأخدود إلى داخل المكبس، ثم يعود إلى علبة المرفق. فإذا انسدت الثقوب بالكربون، أو علقت الحلقة في أخدودها، صعد الزيت إلى غرفة الاحتراق واحترق. وما يتركه كربون على رأس المكبس وشمعات الإشعال ورؤوس الصمامات. وهذا الكربون يدخل الأخاديد فيزيد التصاق الحلقات، فالعطل يغذي نفسه إن تُرك. وقد يكون انضغاط الأسطوانة جيداً مع ذلك كله، لأن حلقات الضغط ما زالت تعمل. مثال من الورشة: شمعة واحدة مبللة بالزيت في محرك انضغاط أسطواناته كلها جيد. لا يكتفي الفني بتنظيفها، بل يبحث عن طريق الزيت إلى تلك الأسطوانة: حلقة زيت عالقة أو دليل صمام مهترئ.",
+ "description_en": "The oil control ring (ATA 72) sits in a groove below the compression rings and above the piston pin. More oil reaches the cylinder wall than is needed, and this ring's job is to regulate the thickness of the film: it leaves enough to lubricate the piston and the rings and returns the rest. The scraped oil passes through holes in the bottom of the groove to the inside of the piston, and then goes back to the crankcase. If the holes are blocked by carbon, or the ring sticks in its groove, oil climbs into the combustion chamber and burns. What it leaves is carbon on the piston head, the spark plugs and the valve heads. This carbon gets into the grooves and makes the rings stick more, so the fault feeds itself if it is left alone. The cylinder's compression may still be good through all this, because the compression rings are still working. A shop example: one spark plug is wet with oil in an engine whose cylinders all have good compression. The technician does not settle for cleaning it, but looks for the oil's way into that cylinder: a stuck oil ring or a worn valve guide.",
+ "location_ar": "في الأخدود الذي تحت حلقات الضغط مباشرة، فوق ثقب مسمار المكبس.",
+ "location_en": "In the groove directly below the compression rings, above the piston pin bore.",
+ "mesh_nodes": [
+  "oil_control_ring"
+ ],
+ "camera": {
+  "pos": [
+   2.04,
+   1.57,
+   0.53
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.21
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.26
+ ],
+ "inspection_ar": [
+  "احسب استهلاك الزيت بين التغييرات وتابع اتجاهه، ولا تحكم من إضافة واحدة.",
+  "افحص شمعات الإشعال عند كل خلع: زيت أو كربون رطب في أسطوانة دون غيرها يحدد مكان المشكلة.",
+  "عند خلع المكبس تأكد أن ثقوب عودة الزيت في الأخدود مفتوحة، ونظّفها دون أن تخدش الأخدود.",
+  "تأكد من موضع كل حلقة واتجاهها عند التركيب: من حلقات الزيت ما يكشطه إلى الأسفل ومنها ما يدفعه إلى الأعلى.",
+  "خذ عدد الحلقات ونوعها وترتيبها من دليل الصانع، فهي تختلف من محرك إلى آخر."
+ ],
+ "inspection_en": [
+  "Work out the oil consumption between changes and follow its trend, and do not judge from a single addition.",
+  "Examine the spark plugs at every removal: oil or wet carbon in one cylinder and not in the others shows where the problem is.",
+  "When the piston is off, make sure the oil return holes in the groove are open, and clean them without scratching the groove.",
+  "Make sure of each ring's place and direction at installation: some oil rings scrape the oil down and some push it up.",
+  "Take the number, type and arrangement of the rings from the manufacturer's manual, because they differ from one engine to another."
+ ],
+ "pilot_notes_ar": [
+  "قس الزيت قبل كل رحلة وسجّل ما أضفته: الاتجاه أهم من قراءة واحدة.",
+  "دخان أزرق لا يختفي بعد التشغيل، أو شمعة تتسخ كثيراً في فحص المغنيطات، يُبلَّغ عنه."
+ ],
+ "pilot_notes_en": [
+  "Check the oil before every flight and record what you added: the trend matters more than one reading.",
+  "Blue smoke that does not clear after starting, or a plug that often fouls at the magneto check, is reported."
+ ],
+ "related": [
+  "piston_rings",
+  "compression_ring",
+  "piston_pin",
+  "cylinder_assembly",
+  "spark_plug",
+  "valves"
+ ],
+ "lessons": [
+  "E066",
+  "E086",
+  "E068",
+  "P019"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-12 – 1-13, Figures 1-14 – 1-15"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-37, 10-42"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل مكبس من هذا المحرك حلقة واحدة للتحكم بالزيت فوق المسمار.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-13 يقول واحدة أو أكثر، وقد توجد حلقة كاشطة أيضاً في أسفل المكبس في بعض المحركات. العدد والشكل في هذا المحرك يُطابقان مع الكتالوج."
+  },
+  {
+   "claim_ar": "الانضغاط قد يبقى جيداً مع حلقة زيت عالقة.",
+   "reason": "نتيجة من اختلاف عمل الحلقتين وخبرة ورشة عامة، ولم أجدها بنصها في كتب FAA التي قُرئت."
+  }
+ ]
+}

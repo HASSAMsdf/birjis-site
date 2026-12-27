@@ -1,0 +1,100 @@
+{
+ "id": "ground_strap",
+ "no": 354,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "شريط تأريض المحرك",
+ "name_en": "Engine ground strap",
+ "function_ar": "ضفيرة معدنية مرنة تصل المحرك بهيكل الطائرة، فيجد التيار الراجع طريقاً حول الوسائد المطاطية.",
+ "function_en": "A flexible metal braid that connects the engine to the airframe, so the returning current has a path around the rubber mounts.",
+ "description_ar": "شريط تأريض المحرك (Engine ground strap, ATA 24) ضفيرة مسطحة من أسلاك رفيعة، في كل طرف منها عروة تُشد ببرغي. يعود التيار في هذه الطائرة إلى البطارية عبر معدن الهيكل. لكن المحرك جالس على وسائد مطاطية، والمطاط عازل. لذلك يحتاج البادئ والمولد، وهما مؤرضان على المحرك، إلى جسر يعبر المطاط. وإذا انقطع الجسر أو ساءت وصلته بحث التيار عن طريق آخر، ككابل تحكم أو خط معدني، فيسخنه ويتلفه. والشريط ضفيرة لا قضيب لأن المحرك يتحرك على وسائده، فيجب أن يتبعه الشريط بلا شد ولا كسر. ويُجعل قصيراً قدر الإمكان، وبعيداً عن كل ما يتحرك. مثال من الورشة: البادئ يدور ببطء والبطارية ممتلئة. يجد الفني تحت العروة طلاءً وتآكلاً، فينظف المعدن حتى يلمع ويعيد التثبيت والحماية حسب الدليل، فيعود الدوران طبيعياً.",
+ "description_en": "The engine ground strap (ATA 24) is a flat braid of thin wires with an eye at each end that is bolted down. In this airplane the current returns to the battery through the metal of the airframe. But the engine sits on rubber mounts, and rubber is an insulator. So the starter and the alternator, which are grounded on the engine, need a bridge across the rubber. If the bridge breaks or its connection is poor the current looks for another path, such as a control cable or a metal line, and heats and damages it. The strap is a braid and not a bar because the engine moves on its mounts, and the strap must follow it without being stretched or broken. It is made as short as possible, and kept clear of everything that moves. A workshop example: the starter turns slowly although the battery is full. The technician finds paint and corrosion under the eye, cleans the metal until it shines, and restores the fastening and the protection as the manual says, and the cranking is normal again.",
+ "location_ar": "في حجرة المحرك، بين جسم المحرك وأنبوب من قاعدته، حول إحدى الوسائد المطاطية؛ رُسم في الأسفل من جهة اليمين.",
+ "location_en": "In the engine compartment, between the engine's body and a tube of its mount, around one of the rubber mounts; it is drawn at the bottom on the right side.",
+ "mesh_nodes": [
+  "ground_strap"
+ ],
+ "camera": {
+  "pos": [
+   1.58,
+   1.09,
+   0.51
+  ],
+  "target": [
+   1.45,
+   1.2,
+   0.13
+  ]
+ },
+ "explode": [
+  0.05,
+  -0.18,
+  0.12
+ ],
+ "inspection_ar": [
+  "الضفيرة: بلا أسلاك مقطوعة ولا اهتراء، خصوصاً قرب العروتين.",
+  "العروتان: ثابتتان، ومعدن نظيف على معدن نظيف بلا طلاء ولا تآكل تحتهما.",
+  "المسار: فيه ارتخاء يكفي حركة المحرك، ولا يلمس كابل تحكم ولا خرطوماً ولا العادم.",
+  "مشبك الأنبوب: محكم بلا أثر احتكاك على أنبوب القاعدة.",
+  "بعد أي عمل على المحرك أو وسائده تأكد أن الشريط أُعيد إلى مكانه."
+ ],
+ "inspection_en": [
+  "The braid: no broken strands and no fraying, especially near the two eyes.",
+  "The two eyes: firm, clean metal on clean metal, with no paint or corrosion under them.",
+  "The routing: enough slack for the engine's movement, and not touching a control cable, a hose or the exhaust.",
+  "The tube clamp: tight, with no chafing mark on the mount tube.",
+  "After any work on the engine or its mounts, confirm that the strap has been put back."
+ ],
+ "pilot_notes_ar": [
+  "بادئ يدور ببطء والبطارية مشحونة قد يكون سببه هذا الشريط. اذكر للفني أن الشاشات لم تضعف قبل التشغيل.",
+  "رائحة سخونة أو تصلب جديد في ذراع الخانق أو الخليط بعد محاولات تشغيل طويلة يُبلّغ عنه، فقد يكون التيار مر في كابله."
+ ],
+ "pilot_notes_en": [
+  "A starter that turns slowly with a charged battery may be caused by this strap. Tell the technician that the displays were not weak before starting.",
+  "A smell of heat, or a new stiffness in the throttle or mixture control after long starting attempts, is reported; the current may have passed through its cable."
+ ],
+ "related": [
+  "engine_mount",
+  "engine_mount_isolator",
+  "starter_motor",
+  "battery",
+  "throttle_control"
+ ],
+ "lessons": [
+  "E069",
+  "E088",
+  "E091",
+  "E140"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-86, Figure 9-145; Chapter 11, p. 11-72"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraphs 11-188 and 11-189, pp. 11-73 to 11-75"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-45 (Figure 7-7, sheet 1)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وجود شريط تأريض المحرك على 172S وعدده وطرفاه وجهته.",
+   "reason": "لم أجد له صفحة في دليلي الطائرة؛ المخطط (ص 7-45) يرسم رمز الأرضي عند البادئ والمولد فقط. ضرورة الجسر حول المطاط من AF ص 11-72 وAC 43.13-1B الفقرة 11-189 عن الطائرات عموماً. يُؤكَّد من كتالوج قطع الصانع، ولم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "التيار الذي لا يجد الشريط قد يمر في كابلات التحكم فيسخنها.",
+   "reason": "معرفة ورشة عامة يشرحها الدرس E069؛ لم أجدها بنصها في الكتب التي قُرئت."
+  },
+  {
+   "claim_ar": "البادئ والمولد مؤرضان على جسم المحرك نفسه.",
+   "reason": "استنتاج من رمز الأرضي في المخطط ومن تثبيتهما على المحرك، لا نص صريح."
+  }
+ ]
+}

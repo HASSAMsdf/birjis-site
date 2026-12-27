@@ -1,0 +1,103 @@
+{
+ "id": "rod_bolt",
+ "no": 255,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "برغي ذراع التوصيل",
+ "name_en": "Connecting rod bolt",
+ "function_ar": "برغي يشد الغطاء إلى ذراع التوصيل حول المرفق ويُبقي الطرف الكبير مغلقاً.",
+ "function_en": "A bolt that clamps the cap to the connecting rod around the crankpin and keeps the big end closed.",
+ "description_ar": "برغي ذراع التوصيل (Connecting rod bolt, ATA 72) صغير الحجم وكبير المسؤولية: به يبقى الغطاء على الذراع والمحرك يدور. في كل دورة يحاول المكبس، وهو يغيّر اتجاهه، أن يفتح الطرف الكبير، فيتكرر الحمل على البرغي مرات كثيرة في الثانية. والذي يحميه من التعب هو الشد المسبق: حين يُشد كما يجب يستطيل قليلاً كالنابض ويُبقي النصفين مضغوطين، فلا يصل إليه إلا جزء صغير من الحمل المتغير. أما البرغي الناقص الشد فيأخذ التغير كله حتى ينكسر، والبرغي الزائد الشد قد يستطيل ولا يعود. لذلك يحدد دليل الصانع طريقة الشد بدقة، وقد تكون بقياس الاستطالة لا بالعزم وحده، ويحدد أيضاً ما يُستبدل عند كل فك. وإذا انكسر البرغي والمحرك يعمل انفتح الطرف الكبير، وقد تضرب الذراع العلبة من الداخل. مثال من الورشة: يجد الفني عند استلام العمل أن شد أحد البراغي لم يُسجل. لا يكتفي بتجربته بالمفتاح، بل يعيد الخطوة من بدايتها كما في الدليل ثم يوقّع.",
+ "description_en": "The connecting rod bolt (ATA 72) is small in size and large in responsibility: it keeps the cap on the rod while the engine turns. In every revolution the piston, as it changes direction, tries to open the big end, so the load on the bolt repeats many times a second. What protects it from fatigue is preload: tightened as it should be, it stretches slightly like a spring and keeps the two halves pressed together, so only a small part of the changing load reaches it. An undertightened bolt takes the whole change until it breaks, and an overtightened bolt may stretch and not return. So the manufacturer's manual sets the tightening method exactly, which may be by measuring stretch and not by torque alone, and it also sets what is replaced at every disassembly. If the bolt breaks while the engine is running, the big end opens, and the rod may strike the case from inside. A shop example: on taking over a job the technician finds that the tightening of one bolt was not recorded. He does not settle for trying it with a wrench, but repeats the step from its beginning as in the manual, and then signs.",
+ "location_ar": "على جانبي الطرف الكبير لكل ذراع توصيل، داخل علبة المرفق.",
+ "location_en": "On both sides of the big end of each connecting rod, inside the crankcase.",
+ "mesh_nodes": [
+  "rod_bolt"
+ ],
+ "camera": {
+  "pos": [
+   2.19,
+   1.52,
+   0.18
+  ],
+  "target": [
+   1.86,
+   1.34,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.24
+ ],
+ "inspection_ar": [
+  "عند الفك افحص الأسنان: أسنان مهترئة أو مشوهة تعني رفض البرغي.",
+  "ابحث عن أثر الشد الزائد: ساق استطالت أو ضاقت في موضع لا تُعاد إلى المحرك.",
+  "ابحث عن الشقوق بالطريقة التي يحددها دليل الصانع، خصوصاً تحت الرأس وعند أول الأسنان.",
+  "نظّف مقاعد الرأس والصامولة قبل الشد، فالقذارة تحتها تعطي شداً كاذباً.",
+  "استعمل القطع المحددة لهذا المحرك فقط، وسجّل شد كل برغي على حدة."
+ ],
+ "inspection_en": [
+  "At disassembly examine the threads: worn or mutilated threads mean the bolt is rejected.",
+  "Look for signs of overtightening: a shank that has stretched or narrowed at one place does not go back into the engine.",
+  "Look for cracks by the method set in the manufacturer's manual, especially under the head and at the first threads.",
+  "Clean the seats of the head and the nut before tightening, because dirt under them gives a false tightness.",
+  "Use only the parts specified for this engine, and record the tightening of each bolt separately."
+ ],
+ "pilot_notes_ar": [
+  "تجاوز الدورات من أقسى ما يمر على هذا البرغي: راقب المقياس في الانحدار السريع، فالمروحة ثابتة الخطوة تسرع مع سرعة الطائرة.",
+  "طرق معدني قوي ومفاجئ من المحرك: خفف القدرة واهبط في أقرب مكان آمن حسب دليل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Overspeed is one of the hardest things this bolt meets: watch the gauge in a fast descent, because a fixed-pitch propeller speeds up with airspeed.",
+  "A strong, sudden metallic knock from the engine: reduce power and land at the nearest safe place as the flight manual directs."
+ ],
+ "related": [
+  "connecting_rod",
+  "rod_cap",
+  "rod_bearing",
+  "crankshaft"
+ ],
+ "lessons": [
+  "E065",
+  "E066",
+  "E063",
+  "E017"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-9 – 1-11, Figure 1-11"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل ذراع من هذا المحرك برغيان بصامولتين يثبتان الغطاء.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-11 يقول براغٍ أو جاويطات. العدد والشكل في المجسّم من الشكل 1-11 العام، ولا يذكر النص عددهما."
+  },
+  {
+   "claim_ar": "قد يكون الشد بقياس الاستطالة.",
+   "reason": "ممارسة معروفة في بعض المحركات؛ طريقة هذا المحرك من دليل العَمرة وحده."
+  },
+  {
+   "claim_ar": "شرح الشد المسبق والتعب وما يحدث إذا انكسر البرغي.",
+   "reason": "هندسة عامة معروفة؛ AC 43.13-1B فقرة 8-7 تشرح خطر الشد الخاطئ لصواميل الأسطوانات لا لبراغي الأذرع."
+  }
+ ]
+}

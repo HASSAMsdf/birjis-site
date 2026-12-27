@@ -1,0 +1,100 @@
+{
+ "id": "servo_fuel_diaphragm",
+ "no": 310,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "غشاء الوقود في المنظّم",
+ "name_en": "Servo fuel diaphragm",
+ "function_ar": "غشاء مرن تدفعه قوة الوقود بعكس قوة الهواء، فيقف الصمام الكروي عند الفتحة المناسبة.",
+ "function_en": "A flexible sheet that the fuel's force pushes against the air's force, so the ball valve stops at the right opening.",
+ "description_ar": "غشاء الوقود في المنظّم (Servo fuel diaphragm, ATA 73) قرص مرن يفصل بين حجرتين للوقود، ويشترك مع غشاء الهواء في ساق واحدة. على أحد وجهيه ضغط الوقود الداخل إلى الوحدة، وعلى الوجه الآخر، من جهة الصمام الكروي، ضغط الوقود بعد أن عبر المصفاة وصمام الخليط وفتحة القياس. الفرق بينهما يدفع الغشاء نحو إغلاق الصمام، وغشاء الهواء يشده نحو الفتح، فيقف الصمام حيث تتعادل القوتان. فإذا زاد الهواء انفتح الصمام وزاد الوقود، ويزيد معه فرق ضغطه حتى يعود التوازن عند كمية أكبر. ولأن الوحدة تقيس فرقاً بين ضغطين، فزيادة ضغط المضخة وحدها لا تغيّر الكمية إلا قليلاً. مثال من الهنجر: يشغّل الفني المضخة المساعدة والمحرك دائر، فلا يغتني الخليط إلا قليلاً جداً. هذا طبيعي ويذكره دليل الطائرة، وليس دليلاً على مضخة ضعيفة.",
+ "description_en": "The servo fuel diaphragm (ATA 73) is a flexible disc that separates two fuel chambers and shares one stem with the air diaphragm. On one face is the pressure of the fuel entering the unit; on the other, the side of the ball valve, is the pressure of the fuel after it has passed the screen, the mixture valve and the metering jet. The difference between them pushes the diaphragm toward closing the valve, the air diaphragm pulls it toward opening, and the valve stops where the two forces are equal. If the air grows, the valve opens and the fuel grows, and its pressure difference grows with it until the balance returns at a larger amount. Because the unit measures a difference between two pressures, more pump pressure alone changes the amount only a little. A hangar example: the technician switches the auxiliary pump on with the engine running, and the mixture becomes only very slightly richer. This is normal and the airplane's manual says so; it is not a sign of a weak pump.",
+ "location_ar": "داخل الجزء المستدير على جانب وحدة التحكم بالوقود والهواء تحت المحرك، بين الصمام الكروي وغشاء الهواء.",
+ "location_en": "Inside the round section on the side of the fuel/air control unit under the engine, between the ball valve and the air diaphragm.",
+ "mesh_nodes": [
+  "servo_fuel_diaphragm"
+ ],
+ "camera": {
+  "pos": [
+   2.07,
+   1.26,
+   0.35
+  ],
+  "target": [
+   1.84,
+   1.1,
+   0.04
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.11
+ ],
+ "inspection_ar": [
+  "لا يُفحص الغشاء في مكانه؛ فك الوحدة عمل ورشة مؤهلة.",
+  "افحص درز الجزء المستدير ومساميره: وقود رطب أو أثر ملون جاف هناك يعني تسرباً يجب إيقاف الطائرة من أجله.",
+  "إذا وجدت وقوداً في مجرى الهواء فاسأل أولاً عن تحضير زائد قبل التشغيل؛ تكراره من غير ذلك يوجّه الفحص إلى الوحدة.",
+  "احفظ الوحدة المنزوعة مسدودة الفتحات كما تطلب تعليمات صانعها حتى لا يجف المطاط أو يدخله وسخ."
+ ],
+ "inspection_en": [
+  "The diaphragm is not inspected in place; taking the unit apart is work for a qualified shop.",
+  "Inspect the seam of the round section and its screws: wet fuel or a dry colored trace there means a leak that grounds the airplane.",
+  "If you find fuel in the air passage, ask first about overpriming before a start; if it returns without that, it points the inspection to the unit.",
+  "Keep a removed unit with its openings plugged, as its maker's instructions require, so that the rubber does not dry out and dirt does not enter."
+ ],
+ "pilot_notes_ar": [
+  "تشغيل المضخة المساعدة مع مضخة محرك سليمة يغني الخليط قليلاً جداً؛ لا تنتظر منه زيادة كبيرة في التدفق.",
+  "رائحة وقود تحت غطاء المحرك تُبلَّغ للصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Running the auxiliary pump with a healthy engine pump enriches the mixture very slightly; do not expect a large rise in flow.",
+  "A smell of fuel under the cowling is reported to maintenance before flight."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "servo_air_diaphragm",
+  "servo_ball_valve",
+  "servo_mixture_valve",
+  "servo_inlet_screen"
+ ],
+ "lessons": [
+  "E077",
+  "E076"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-22, Figures 2-31 and 2-33"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-39 (auxiliary fuel pump operation)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "لون الغشاء وطيّته وصفيحته وثقوب مساميره.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. لون الغشاء وصفيحته المعدنية من صورة المصدر Figure 2-33."
+  },
+  {
+   "claim_ar": "وقود متكرر في مجرى الهواء من غير تحضير زائد يوجّه الفحص إلى الوحدة.",
+   "reason": "التحضير الزائد مذكور في NAV3-IM ص 7-39؛ أما ربط التكرار بالوحدة فاستنتاج عام يُطابق مع تعليمات صانعها."
+  },
+  {
+   "claim_ar": "الوحدة المنزوعة تُحفظ مسدودة الفتحات حتى لا يجف المطاط.",
+   "reason": "ممارسة عامة؛ الطريقة تُؤخذ من تعليمات صانع الوحدة."
+  },
+  {
+   "claim_ar": "فك داخل الوحدة عمل ورشة مؤهلة لهذا النوع وليس عمل الخط.",
+   "reason": "ممارسة عامة؛ حدود العمل المسموح تُطابق مع دليل الصيانة وتعليمات صانع الوحدة."
+  }
+ ]
+}

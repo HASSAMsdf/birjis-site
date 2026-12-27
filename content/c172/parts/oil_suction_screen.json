@@ -1,0 +1,101 @@
+{
+ "id": "oil_suction_screen",
+ "no": 285,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "مصفاة سحب الزيت",
+ "name_en": "Oil suction screen",
+ "function_ar": "شبكة معدنية في حوض الزيت، يمر منها الزيت قبل المضخة فتحجز القطع الكبيرة.",
+ "function_en": "A metal mesh in the oil sump; the oil passes through it before the pump, and it stops the large pieces.",
+ "description_ar": "مصفاة سحب الزيت (Oil suction screen, ATA 79) أول ما يمر فيه الزيت حين تسحبه المضخة من الحوض. وهي أسطوانة من شبكة معدنية لها رأس سداسي، تدخل في ثقب بالحوض وتُغلقه برأسها. وفتحاتها وسط بين حاجتين: يجب أن تكون صغيرة لتحجز القطع التي قد تتلف ترسي المضخة، وواسعة ليمر منها زيت كافٍ حتى وهو بارد وثقيل. أما الجسيمات الدقيقة فتمر منها ويحجزها المرشح بعد المضخة. ولأنها أول الطريق، فانسدادها أخطر من انسداد المرشح: للمرشح صمام تجاوز، والمصفاة لا يذكر لها الكتاب مثله، فإذا انسدت قلّ الزيت الواصل إلى المضخة وهبط الضغط. وهي أيضاً نافذة على داخل المحرك: القطعة التي تجدها فيها كبيرة في الغالب، ولها مصدر يجب أن يُعرف. مثال من الورشة: وُجدت في المصفاة قطعة مانع تسرب مطاطي بعد عمل قريب على المحرك. لم يكتفِ الفني برميها، بل بحث عن مكانها قبل أن تعود الطائرة إلى الطيران.",
+ "description_en": "The oil suction screen (ATA 79) is the first thing the oil passes through when the pump draws it from the sump. It is a cylinder of metal mesh with a hexagonal head; it goes into a hole in the sump and its head closes the hole. Its openings are a balance between two needs: small enough to stop pieces that could damage the pump's gears, and large enough to let enough oil through even when it is cold and thick. Fine particles pass through it and are stopped by the filter after the pump. Because it is at the start of the path, a blocked screen is more dangerous than a blocked filter: the filter has a bypass valve, while the handbook mentions none for the screen, so if it is blocked less oil reaches the pump and the pressure falls. It is also a window into the engine: a piece found in it is usually large, and it has a source that must be known. A shop example: a piece of rubber seal was found in the screen after recent work on the engine. The technician did not just throw it away; he looked for the place it came from before the airplane returned to flight.",
+ "location_ar": "داخل حوض الزيت أسفل المحرك؛ وهي مرسومة هنا داخلة من جداره الخلفي، ورأسها السداسي بسلك أمان ظاهر من الخارج.",
+ "location_en": "Inside the oil sump at the bottom of the engine; it is drawn here going in through the rear wall, with its hexagonal head and safety wire showing outside.",
+ "mesh_nodes": [
+  "oil_suction_screen"
+ ],
+ "camera": {
+  "pos": [
+   1.33,
+   1.25,
+   -0.39
+  ],
+  "target": [
+   1.54,
+   1.14,
+   -0.04
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "صرّف الزيت أولاً، ثم اقطع سلك الأمان وأخرج المصفاة، وضع تحتها وعاءً نظيفاً حتى لا تختلط شوائبه بما في الزيت.",
+  "افحص الشبكة بإضاءة جيدة وبمغناطيس قبل غسلها، واحتفظ بما تجده وسجّل نوعه وكميته.",
+  "قارن ما في المصفاة بما في حشوة المرشح: معدن في الاثنين يعني فحصاً أوسع قبل الطيران.",
+  "نظف الشبكة وتأكد أنها غير ممزقة ولا منفصلة عن رأسها.",
+  "ركّبها بحشية جديدة، واربطها وأمّنها كما يحدد دليل الصانع، ثم شغّل المحرك وافحص التسرب."
+ ],
+ "inspection_en": [
+  "Drain the oil first, then cut the safety wire and take out the screen, with a clean container under it so that its dirt does not mix with what is in the oil.",
+  "Inspect the mesh in good light and with a magnet before washing it, keep what you find, and record its kind and quantity.",
+  "Compare what is in the screen with what is in the filter element: metal in both means a wider inspection before flight.",
+  "Clean the mesh and make sure it is not torn and has not separated from its head.",
+  "Install it with a new gasket, tighten and secure it as the manufacturer's manual sets, then run the engine and check for leaks."
+ ],
+ "pilot_notes_ar": [
+  "لا تُرى المصفاة في الفحص الخارجي، لكن بقع الزيت تحت مقدمة الطائرة قد تكون من رأسها أو من المصرف: أبلغ عنها قبل الطيران.",
+  "ضغط زيت منخفض والزيت كافٍ: المصفاة المسدودة واحد من الأسباب، والفحص للفني لا للطيار.",
+  "اقرأ سجل الصيانة بعد تغيير الزيت: كلمة معدن في المصفاة تستحق سؤالاً قبل الرحلة."
+ ],
+ "pilot_notes_en": [
+  "The screen is not seen on the preflight inspection, but oil spots under the nose may come from its head or from the drain: report them before flight.",
+  "Low oil pressure with enough oil: a blocked screen is one of the causes, and finding it is the technician's job, not the pilot's.",
+  "Read the maintenance record after an oil change: the word metal beside the screen deserves a question before the flight."
+ ],
+ "related": [
+  "oil_sump_screen",
+  "oil_pump",
+  "oil_pump_gears",
+  "oil_drain_plug",
+  "oil_filter_element"
+ ],
+ "lessons": [
+  "E086",
+  "E087",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-7; p. 6-13, Figure 6-16"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-15 – 6-18, Figures 6-26 and 6-28; p. 6-19, Figure 6-30"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المصفاة تدخل أفقياً من الجدار الخلفي للحوض، ورأسها سداسي بسلك أمان.",
+   "reason": "دليل المعلومات ص 7-21 يثبت مصفاة السحب في الحوض دون موضع فتحتها؛ صورة PP ص 6-18 (الشكل 6-28) لحوض محرك من هذا النوع بلا اسم الطراز. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "المصفاة بلا صمام تجاوز.",
+   "reason": "استنتاج من سكوت PP وأدلة المعلومات؛ يُطابق مع دليل صانع المحرك."
+  },
+  {
+   "claim_ar": "شكل الشبكة وطولها وحجم فتحاتها في الرسم.",
+   "reason": "اختيار للرسم حتى تُقرأ الشبكة على الشاشة؛ القطعة الحقيقية تُؤخذ من IPC."
+  }
+ ]
+}

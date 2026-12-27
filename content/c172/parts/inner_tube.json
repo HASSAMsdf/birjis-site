@@ -1,0 +1,106 @@
+{
+ "id": "inner_tube",
+ "no": 395,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "الأنبوب الداخلي للإطار",
+ "name_en": "Tire inner tube",
+ "function_ar": "حلقة مطاطية مغلقة داخل الإطار تحبس هواء النفخ، ويخرج صمامها من ثقب في نصف العجلة.",
+ "function_en": "A closed rubber ring inside the tire that holds the inflation air; its valve comes out through a hole in the wheel half.",
+ "description_ar": "الأنبوب الداخلي للإطار (Tire inner tube, ATA 32) حلقة مجوفة من المطاط تملأ الإطار من الداخل. وتذكر قائمة معدات هذه الطائرة أنبوباً لكل إطار، في العجلتين الرئيسيتين وعجلة الأنف. وبينه وبين الإطار قسمة عمل: الإطار يحمل ويحتك بالأرض، والأنبوب يحبس الهواء وحده. ولأنه رقيق ومحصور بين المطاط والمعدن، فأكثر أعطاله تبدأ عند التركيب. ويجب أن يكون مقاسه مقاس الإطار نفسه، وهو في العجلات الرئيسية {{fact:tire.main_size}}، فالأصغر يتمدد فوق طاقته. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر بودرة التلك بين الأنبوب والإطار حتى يتحرك أثناء النفخ ولا يلتصق. ويُنفخ قليلاً حتى يأخذ شكله قبل جمع النصفين، حتى لا ينحصر بينهما. والأنبوب الصالح مرن، بلا تشقق ولا ثنيات، ويرجع إلى شكله الطبيعي؛ والذي أخذ شكلاً ثابتاً أو رقّ مطاطه يُرمى. مثال من الورشة: إطار يفقد ضغطه ببطء وصمامه سليم، فيُخرج الأنبوب ويُغمر بالماء، فتخرج فقاعات صغيرة من خط ثنية قديمة.",
+ "description_en": "The tire inner tube (ATA 32) is a hollow rubber ring that fills the tire from the inside. The equipment list of this airplane names a tube for every tire, in the two main wheels and the nose wheel. The work is divided between it and the tire: the tire carries the load and rubs on the ground, and the tube alone holds the air. Because it is thin and shut in between rubber and metal, most of its faults begin at fitting. Its size must be the size of the tire itself, which on the main wheels is {{fact:tire.main_size}}, because a smaller one stretches beyond its strength. The airframe handbook mentions in its thirteenth chapter talc powder between the tube and the tire, so that it moves during inflation and does not stick. It is inflated a little until it takes its shape before the halves are joined, so that it is not pinched between them. A serviceable tube is elastic, without cracks or creases, and returns to its natural shape; one that has taken a permanent set, or whose rubber has thinned, is thrown away. A workshop example: a tire loses its pressure slowly and its valve is sound, so the tube is taken out and dipped in water, and small bubbles come out along the line of an old crease.",
+ "location_ar": "داخل إطار العجلة، حول الجنط؛ لا يُرى منه من الخارج إلا الصمام الخارج من نصف العجلة. ويرسم المجسم أنبوبي العجلتين الرئيسيتين.",
+ "location_en": "Inside the tire of the wheel, around the rim; from outside only the valve that comes out of the wheel half is seen. The model draws the tubes of the two main wheels.",
+ "mesh_nodes": [
+  "inner_tube"
+ ],
+ "camera": {
+  "pos": [
+   0.62,
+   0.46,
+   2.5
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.28
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.22
+ ],
+ "inspection_ar": [
+  "انفخ الأنبوب خارج الإطار حتى يأخذ شكله فقط بلا تمدد، ثم اغمره بالماء أو بلّله، وابحث عن الفقاعات، وبلّل قلب الصمام أيضاً.",
+  "افحص قاعدة الصمام: اثنِ الصمام برفق وانظر إلى مكان التصاقه بالمطاط وإلى الجزء الذي يعبر ثقب العجلة، فهناك تبدأ الشقوق.",
+  "ابحث عن ثنيات ومناطق رقّ مطاطها من الاحتكاك، خصوصاً على القطر الداخلي حيث يلامس كعب الإطار؛ الأنبوب الذي رقّ لا يُركب.",
+  "افحص داخل الإطار قبل إدخال الأنبوب: أي نتوء أو خشونة يحكّه حتى يثقبه.",
+  "عند جمع نصفي العجلة تأكد أن الأنبوب لم ينحصر بينهما، ثم انفخ الإطار داخل قفص الأمان.",
+  "خزّن الأنبوب في علبته في مكان بارد مظلم جاف، ولا تعلقه على مسمار، فالثنية تضعف المطاط."
+ ],
+ "inspection_en": [
+  "Inflate the tube outside the tire only until it takes its shape without stretching, then dip it in water or wet it, look for bubbles, and wet the valve core too.",
+  "Inspect the base of the valve: bend the valve gently and look at the place where it is bonded to the rubber and at the part that passes through the hole in the wheel, because cracks begin there.",
+  "Look for creases and for areas where the rubber has thinned from rubbing, especially on the inner diameter where it touches the bead of the tire; a thinned tube is not fitted.",
+  "Inspect the inside of the tire before you put the tube in: any raised or rough spot rubs it until it is pierced.",
+  "When joining the wheel halves, make sure the tube is not pinched between them, then inflate the tire inside a safety cage.",
+  "Store the tube in its carton in a cool, dark, dry place, and do not hang it on a nail, because a crease weakens the rubber."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى الأنبوب، لكنك ترى أثره: إطار ينقص ضغطه بين رحلة وأخرى يحتاج إلى فحص الأنبوب، لا إلى نفخ متكرر.",
+  "صمام مائل في ثقبه يعني أن الإطار تحرك على العجلة وجرّ الأنبوب معه؛ لا تطر حتى تراه الصيانة.",
+  "الإطار الناقص الضغط قد ينزلق على العجلة عند الفرملة القوية، فاضبط الضغط قبل الرحلة."
+ ],
+ "pilot_notes_en": [
+  "You do not see the tube, but you see its effect: a tire whose pressure drops between one flight and the next needs its tube inspected, not repeated inflation.",
+  "A valve that leans in its hole means that the tire has moved on the wheel and dragged the tube with it; do not fly until maintenance has seen it.",
+  "An underinflated tire may slip on the wheel under hard braking, so set the pressure before the flight."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "tire_valve",
+  "wheel_half",
+  "wheel_tie_bolt"
+ ],
+ "lessons": [
+  "E059",
+  "E165",
+  "E058",
+  "E026",
+  "P069"
+ ],
+ "facts_used": [
+  "tire.main_size"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, Equipment List (32 – Landing Gear)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-75, 13-78 – 13-79, 13-87 – 13-89"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-18, 9-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قاعدة الصمام المدورة السميكة وزاوية خروج الصمام كما في المجسم.",
+   "reason": "اختيار في الرسم؛ لا رسم عام لأنبوب هذا المقاس."
+  }
+ ]
+}

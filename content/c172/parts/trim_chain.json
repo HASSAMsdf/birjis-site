@@ -1,0 +1,119 @@
+{
+ "id": "trim_chain",
+ "no": 386,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "سلسلة عجلة الموازنة",
+ "name_en": "Trim wheel chain",
+ "function_ar": "سلسلة على ترس محور عجلة الموازنة، تسحب كابلي الموازنة بلا انزلاق.",
+ "function_en": "A chain on a sprocket of the trim wheel shaft; it pulls the two trim cables without slipping.",
+ "description_ar": "سلسلة عجلة الموازنة (Trim wheel chain, ATA 27) تصل العجلة التي يديرها الطيار بالكابلات الذاهبة إلى الذيل. والمشكلة التي تحلها هي الانزلاق: الكابل المار على محور أملس قد ينزلق، فتدور العجلة ولا يصل الأمر كاملاً. أما السلسلة فتقع حلقاتها على أسنان ترس صغير في محور العجلة، فكل سن يمر يسحب معه حلقة، ويبقى المؤشر واللسان متوافقين. وطرفا السلسلة موصولان بكابلين ينزلان إلى بكرات عند الأرضية: إدارة العجلة إلى الأمام تسحب طرفاً، وإدارتها إلى الخلف تسحب الآخر. وتستعمل طائرات أخرى أسطوانة يلتف عليها الكابل بدل السلسلة (Cable drum). على المجسم رُسمت سلسلة وترس، والوصلة الفعلية في هذه الطائرة تُؤكد من كتالوج قطعها. مثال من الورشة: كان مؤشر الموازنة بعيداً قليلاً عن علامة الإقلاع واللسان في موضعه الصحيح. وجد الفني السلسلة مركبة مزاحة سناً واحدة بعد عمل في المنصة.",
+ "description_en": "The trim wheel chain (ATA 27) links the wheel the pilot turns with the cables that go to the tail. The problem it solves is slipping: a cable over a smooth shaft may slip, so the wheel turns and the command does not arrive in full. The links of a chain, however, sit on the teeth of a small sprocket on the wheel shaft, so every tooth that passes pulls a link with it, and the indicator and the tab stay matched. The two ends of the chain are joined to two cables that go down to pulleys at the floor: turning the wheel forward pulls one end, and turning it aft pulls the other. Other airplanes use a drum on which the cable winds in place of a chain (cable drum). On the model a chain and a sprocket are drawn, and the real connection in this airplane is to be confirmed from its parts catalog. A shop example: the trim indicator stood a little away from the takeoff mark while the tab was in its correct position. The technician found the chain fitted one tooth off after work in the pedestal.",
+ "location_ar": "داخل الكونسول الأوسط أسفل وسط لوحة العدادات، على محور عجلة الموازنة بجانبها، وتنزل نهايتاها نحو الأرضية.",
+ "location_en": "Inside the center pedestal below the middle of the instrument panel, on the shaft of the trim wheel beside it, with its two ends going down toward the floor.",
+ "mesh_nodes": [
+  "trim_chain"
+ ],
+ "camera": {
+  "pos": [
+   0.51,
+   0.97,
+   0.35
+  ],
+  "target": [
+   0.71,
+   0.82,
+   0.02
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.16
+ ],
+ "inspection_ar": [
+  "بعد فتح غطاء المنصة أدر العجلة كلها: السلسلة تجلس في الأسنان ولا تقفز ولا تلمس الغطاء.",
+  "افحص الحلقات واحدة واحدة: لا حلقة جامدة ولا شق ولا صدأ.",
+  "افحص أسنان الترس وتثبيته على المحور: لا سن مأكول ولا دوران مستقل عن العجلة.",
+  "تأكد أن العجلة تقف عند مصدها قبل أن تصل السلسلة إلى آخرها في الاتجاهين.",
+  "قارن المؤشر باللسان نفسه في الوضع المحايد وعند النهايتين."
+ ],
+ "inspection_en": [
+  "With the pedestal cover open turn the wheel through all its travel: the chain sits in the teeth, does not jump and does not touch the cover.",
+  "Inspect the links one by one: no stiff link, no crack, no rust.",
+  "Inspect the teeth of the sprocket and how it is fixed on the shaft: no worn tooth, and no turning separate from the wheel.",
+  "Make sure the wheel stops at its stop before the chain reaches its end in both directions.",
+  "Compare the indicator with the tab itself at neutral and at both ends."
+ ],
+ "pilot_notes_ar": [
+  "قبل الطيران أدر العجلة على مداها كله وزميلك ينظر إلى اللسان: إذا دارت العجلة ولم يتحرك اللسان فلا تطِر.",
+  "سقوط شيء صغير في فتحة العجلة قد يوقف السلسلة: لا تضع أقلاماً ولا نقوداً فوق المنصة."
+ ],
+ "pilot_notes_en": [
+  "Before flight turn the wheel through its whole travel while a colleague watches the tab: if the wheel turns and the tab does not move, do not fly.",
+  "A small object that falls into the slot of the wheel may jam the chain: do not put pens or coins on the pedestal."
+ ],
+ "related": [
+  "trim_wheel_indicator",
+  "trim_actuator",
+  "elevator_trim_tab",
+  "control_cable",
+  "pulley",
+  "center_pedestal"
+ ],
+ "lessons": [
+  "E047",
+  "E049",
+  "E053",
+  "E104",
+  "P013",
+  "P107"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, p. 6-1"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-46, Figure 2-82; p. 2-52"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, p. 9-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوصلة بين عجلة الموازنة والكابلات في 172S سلسلة وترس.",
+   "reason": "الدليلان لا يسميان سلسلة؛ رسم الشكل 7-1 يظهر خطاً يلتف حول محور العجلة وخطين ينزلان إلى بكرتين. PHAK ص 6-1 يذكر السلاسل في أنظمة التحكم عموماً، و AF ص 2-46 يذكر الأسطوانة. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "السلسلة على يمين العجلة، وعدد أسنان الترس وطول السلسلة.",
+   "reason": "اختيار للرسم داخل المنصة؛ لا مقاس في المصادر العامة."
+  },
+  {
+   "claim_ar": "فحص الحلقات والأسنان وتشحيمها.",
+   "reason": "AC 43.13 ص 9-9 يطلب أن تكون السلاسل والتروس سليمة ومشحمة في نظام عجلات الهبوط؛ استُعمل هنا بالقياس."
+  },
+  {
+   "claim_ar": "شيء صغير يسقط في فتحة العجلة قد يوقف السلسلة.",
+   "reason": "احتياط عام؛ لا نص عنه في دليل هذه الطائرة."
+  },
+  {
+   "claim_ar": "السلسلة المزاحة سناً واحدة.",
+   "reason": "مثال تعليمي؛ لا يستند إلى تقرير منشور."
+  }
+ ]
+}

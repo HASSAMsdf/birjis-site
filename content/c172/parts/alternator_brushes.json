@@ -1,0 +1,96 @@
+{
+ "id": "alternator_brushes",
+ "no": 338,
+ "section": 1,
+ "group": "Y",
+ "ata": "24",
+ "name_ar": "فحمات المولّد وحلقات الانزلاق",
+ "name_en": "Alternator brushes and slip rings",
+ "function_ar": "فحمتان صغيرتان تنزلقان على حلقتين معدنيتين، فتوصلان تيار المجال الصغير إلى الملف وهو يدور.",
+ "function_en": "Two small carbon brushes that slide on two metal rings and pass the small field current to the winding while it turns.",
+ "description_ar": "فحمات المولّد وحلقات الانزلاق (Alternator brushes and slip rings, ATA 24) هي الوصلة الكهربائية بين الجزء الثابت والدوّار. على طرف العمود الخلفي حلقتان ملساوان معزولتان إحداهما عن الأخرى، وكل حلقة موصولة بطرف من ملف المجال. وعلى كل حلقة تضغط فحمة صغيرة بنابض خفيف. يدخل تيار المجال من فحمة ويمر في الملف ويخرج من الأخرى. وهذه الحلقات كاملة غير مقطعة، بعكس مبدّل البادئ، لأن التيار هنا لا يحتاج إلى تبديل اتجاهه. ولأن التيار صغير تكون الفحمات أصغر وأطول عمراً من فحمات مولد التيار المستمر القديم. لكنها تهترئ على كل حال: حين تقصر يضعف ضغط النابض فيتقطع التماس، ثم يتوقف الشحن. ودليل 172S نفسه يذكر اهتراء فحمات المولد وانقطاع سيره بين أرجح أسباب تعطل المولد. مثال من الساحة: تنبيه الجهد المنخفض يظهر ويختفي مع الاهتزاز. السير سليم، ويجد الفني فحمة قصيرة لا يصلها النابض.",
+ "description_en": "The alternator brushes and slip rings (ATA 24) are the electrical connection between the fixed part and the rotor. On the rear end of the shaft are two smooth rings, insulated from each other, each connected to one end of the field winding. A small brush presses on each ring with a light spring. The field current enters by one brush, passes through the winding and leaves by the other. These rings are whole, not cut into segments like the starter's commutator, because the current here does not need its direction switched. Because the current is small, the brushes are smaller and last longer than those of the old direct current generator. They still wear: as they become short the spring's pressure weakens, the contact is interrupted, and then charging stops. The 172S manual itself names worn alternator brushes and a broken belt among the most likely causes of alternator failure. A flight line example: the low voltage annunciation comes and goes with vibration. The belt is sound, and the technician finds a short brush that its spring no longer reaches.",
+ "location_ar": "في مؤخرة المولد داخل الغطاء الخلفي، على طرف عمود الدوّار، والفحمتان فوق الحلقتين.",
+ "location_en": "At the back of the alternator inside the rear cover, on the end of the rotor's shaft, with the two brushes above the rings.",
+ "mesh_nodes": [
+  "alternator_brushes"
+ ],
+ "camera": {
+  "pos": [
+   2.34,
+   1.42,
+   -0.43
+  ],
+  "target": [
+   2.1,
+   1.29,
+   -0.12
+  ]
+ },
+ "explode": [
+  -0.21,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "طول الفحمتين وحرية حركتهما في الحامل، وتُستبدلان عند حد صانع المولد.",
+  "النابضان: ضغط ثابت، بلا صدأ ولا كسر.",
+  "الحلقتان: ملساوان ومستديرتان، بلا أخدود ولا زيت ولا حروق.",
+  "غبار الكربون في الغطاء يُزال، فتراكمه قد يصل بين الحلقتين.",
+  "أسلاك الفحمات وأطرافها ثابتة، وبعد الاستبدال يُختبر الشحن."
+ ],
+ "inspection_en": [
+  "The length of both brushes and their free movement in the holder; they are replaced at the alternator manufacturer's limit.",
+  "Both springs: steady pressure, no rust and no breakage.",
+  "Both rings: smooth and round, without grooves, oil or burns.",
+  "Carbon dust in the cover is removed, because a build-up may bridge the two rings.",
+  "The brush leads and terminals secure; after replacement the charging is tested."
+ ],
+ "pilot_notes_ar": [
+  "تنبيه جهد منخفض متقطع قد يسبق التوقف الكامل بساعات: لا تنتظر أن يثبت، وأبلغ عنه بعد أول مرة.",
+  "إن توقف الشحن في الجو فاتبع قائمة دليل الطائرة، وخفف الأحمال، واهبط في أقرب وقت عملي."
+ ],
+ "pilot_notes_en": [
+  "A low voltage annunciation that comes and goes may be hours ahead of a complete failure: do not wait for it to stay on, and report it the first time.",
+  "If charging stops in flight follow the checklist in the airplane's manual, reduce the loads, and land as soon as practical."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_rotor",
+  "alternator_control_unit",
+  "alternator_stator"
+ ],
+ "lessons": [
+  "E091",
+  "E130",
+  "P023",
+  "P097",
+  "P036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-33"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-38 – 9-39, Figures 9-70, 9-71"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل حامل الفحمات ومكانه حول العمود في مولد هذه الطائرة.",
+   "reason": "NAV III القسم 3 ص 3-33 يثبت أن لمولد 172S فحمات، وAF ص 9-38 يصف الحلقتين والفحمات عموماً. الشكل والمكان من كتالوج قطع المولد، ولم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "غبار الكربون قد يصل بين الحلقتين، والتنبيه المتقطع قد يسبق التوقف بساعات.",
+   "reason": "ملاحظتان عمليتان عامتان؛ لم أجدهما في المصادر التي قُرئت."
+  }
+ ]
+}

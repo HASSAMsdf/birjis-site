@@ -1,0 +1,100 @@
+{
+ "id": "distributor_block",
+ "no": 325,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "كتلة الموزّع",
+ "name_en": "Distributor block",
+ "function_ar": "كتلة عازلة ثابتة فيها طرف لكل سلك إشعال، تستقبل الجهد العالي من ذراع الموزّع وتسلّمه إلى السلك الصحيح.",
+ "function_en": "A fixed insulating block with a terminal for each ignition lead; it takes the high voltage from the distributor's finger and passes it to the right lead.",
+ "description_ar": "كتلة الموزّع (Distributor block, ATA 74) هي الجزء الثابت من الموزّع. مصنوعة من مادة عازلة، وفيها أطراف معدنية مرتبة في دائرة حول مسار ذراع الموزّع، وخلفها مقابس تدخل فيها أسلاك الإشعال. كلما حاذت الذراع طرفاً انتقل إليه الجهد عبر فجوة هواء صغيرة. وأرقام الأطراف هي ترتيب الشرارات، لا أرقام الأسطوانات: الطرف الأول لأسطوانة رقم واحد، والثاني للأسطوانة التي تليها في ترتيب الإشعال. لذلك يكفي تبديل سلكين في مكانيهما ليضطرب المحرك. وأخطر ما يصيب الكتلة هو الوميض السطحي (Flashover): تتجمع رطوبة أو زيت على السطح، فيترك الجهد طريقه ويجري على السطح إلى الأرض أو إلى طرف آخر. ويترك ذلك خطاً رفيعاً من الكربون يوصل الكهرباء حتى بعد أن يجف السطح. ولهذا تُشمّع القطع العازلة وتبقى فتحات تهوية الماغنيتو سالكة. مثال من الورشة: تقطع في الأسطوانة نفسها بعد غسل المحرك، ثم يبقى بعد جفافه. يجد الفني خط كربون بين طرفين في الكتلة.",
+ "description_en": "The distributor block (ATA 74) is the fixed part of the distributor. It is made of an insulating material and has metal terminals arranged in a circle round the path of the distributor's finger, with sockets behind them for the ignition leads. Each time the finger lines up with a terminal, the voltage crosses to it over a small air gap. The terminals are numbered in the order of the sparks, not by cylinder number: the first belongs to cylinder number one, and the second to the cylinder that follows it in the firing order. Exchanging two leads is therefore enough to make the engine run badly. The worst thing that happens to the block is flashover: moisture or oil collects on the surface, and the voltage leaves its path and runs over the surface to ground or to another terminal. It leaves a thin line of carbon that conducts even after the surface has dried. This is why the insulating parts are waxed and the magneto's vents are kept open. A shop example: the same cylinder misfires after the engine is washed, and goes on misfiring once it is dry. The technician finds a carbon line between two terminals in the block.",
+ "location_ar": "في أعلى مؤخرة الماغنيتو تحت الغطاء، خلف ترس الموزّع، ومقابسها الأربعة تحت مخارج الأسلاك. مرسومة في الماغنيتو الأيسر.",
+ "location_en": "At the top of the magneto's rear under the cover, behind the distributor gear, with its four sockets below the outlets of the leads. It is drawn in the left magneto.",
+ "mesh_nodes": [
+  "distributor_block"
+ ],
+ "camera": {
+  "pos": [
+   1.62,
+   1.71,
+   -0.28
+  ],
+  "target": [
+   1.33,
+   1.49,
+   -0.08
+  ]
+ },
+ "explode": [
+  -0.19,
+  0.05,
+  0
+ ],
+ "inspection_ar": [
+  "السطح والمقابس: بلا شقوق ولا خطوط كربون ولا زيت، بضوء قوي ومكبّر.",
+  "الأطراف المعدنية: غير محترقة ولا متآكلة، وفجوتها مع الذراع حسب دليل الصانع.",
+  "أسلاك الإشعال في مقابسها بترتيب الإشعال، وأطرافها جافة ومثبتة.",
+  "التنظيف بما يسمح به دليل صانع الماغنيتو وحده، ولا تُنزع طبقة الشمع؛ وإذا أُعيد التشميع يُمسح الفائض.",
+  "فتحات تهوية الماغنيتو سالكة، فهي تطرد الرطوبة والغازات التي يولدها القوس."
+ ],
+ "inspection_en": [
+  "Surface and sockets: no cracks, carbon lines or oil, checked with a strong light and a magnifier.",
+  "Metal terminals: not burned or eaten away, and their gap to the finger as in the manufacturer's manual.",
+  "The ignition leads in their sockets in the firing order, their ends dry and secure.",
+  "Clean only with what the magneto manufacturer's manual allows, and do not strip the wax coating; if it is waxed again, wipe off the excess.",
+  "The magneto's vents open, because they carry away the moisture and the gases that the arc produces."
+ ],
+ "pilot_notes_ar": [
+  "خشونة تظهر في الجو الرطب أو بعد غسل المحرك وتختفي حين يسخن: أبلغ عنها، فقد تكون بداية خط كربون.",
+  "ضغط الهواء المنخفض في الارتفاع يسهّل قفز الجهد إلى غير طريقه، فسجّل الارتفاع الذي بدأت عنده الخشونة."
+ ],
+ "pilot_notes_en": [
+  "Roughness that appears in humid weather or after an engine wash and goes away as it warms: report it, because it may be the start of a carbon line.",
+  "The low air pressure at altitude makes it easier for the voltage to jump out of its path, so write down the altitude at which the roughness began."
+ ],
+ "related": [
+  "magnetos",
+  "distributor_gear",
+  "magneto_coil",
+  "ignition_lead",
+  "ignition_harness"
+ ],
+ "lessons": [
+  "E083",
+  "E142",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-6 – 4-7, Figure 4-10; p. 4-10 – 4-11, Figure 4-17; p. 4-41"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل كتلة الموزّع ومقابسها ومادتها في ماغنيتو هذا المحرك.",
+   "reason": "كتالوج قطع صانع الماغنيتو وصانع المحرك لم يُفتح من هذا الجهاز. PP الفصل 4 (الشكل 4-17 ص 4-10) يبيّن القطعة في ماغنيتو من هذا النوع، ودليل NAV III (القسم 7 ص 7-34) يثبت أن في 172S مغناطيسين يديرهما المحرك دون تفصيل داخلهما. الطراز والشكل يُطابقان مع الكتالوج."
+  },
+  {
+   "claim_ar": "تقطع بعد غسل المحرك سببه خط كربون في الكتلة.",
+   "reason": "مثال تعليمي مبني على شرح PP ص 4-7 للوميض السطحي وخط الكربون؛ غسل المحرك ليس مذكوراً هناك."
+  },
+  {
+   "claim_ar": "بماذا تُنظف كتلة الموزّع.",
+   "reason": "المصدران يختلفان: AC 43.13-1B الفقرة 8-19 (ج) يقول لا تُنزع طبقة الشمع ولا يُستعمل أي مذيب، وPP ص 4-41 يسمح بمذيب معتمد ثم إعادة التشميع. يُتبع دليل صانع الماغنيتو."
+  }
+ ]
+}

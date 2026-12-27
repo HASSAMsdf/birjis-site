@@ -1,0 +1,94 @@
+{
+ "id": "starter_pinion",
+ "no": 334,
+ "section": 1,
+ "group": "Y",
+ "ata": "80",
+ "name_ar": "ترس البادئ الصغير",
+ "name_en": "Starter pinion",
+ "function_ar": "ترس صغير يخرج عند التشغيل ويعشّق في الترس الحلقي خلف المروحة فيدير المحرك، ثم يرجع إلى مكانه.",
+ "function_en": "A small gear that moves out for starting, meshes with the ring gear behind the propeller and turns the engine, then goes back to its place.",
+ "description_ar": "ترس البادئ الصغير (Starter pinion, ATA 80) في مقدمة البادئ، ويسمى مع آليته مجموعة الإدارة (Starter drive). في الراحة يقف خلف الترس الحلقي بلا تلامس. وحين تدير المفتاح إلى START يدور محرك البادئ، فيتقدم الترس ويدخل بين أسنان الترس الحلقي ويديره. ولأنه أصغر منه بكثير يدور مرات عديدة مقابل دورة واحدة للمروحة، فتتحول السرعة إلى عزم. وحين يشتعل المحرك يسبق الترس الحلقي ترس البادئ، فيديره بالعكس على لولبه ويعيده إلى الخلف. وفي المجموعة قابض يسمح له بالانزلاق، فلا يدير المحرك البادئ بسرعة تتلفه. ومشكلتان تظهران كثيراً: وسخ أو زيت متصلب يمنع الترس من الخروج، فيدور البادئ وحده والمروحة ساكنة. وأسنان مأكولة تصطدم ولا تعشّق فتسمع طحناً. مثال من الساحة: يدير الطالب المفتاح فيسمع أزيزاً سريعاً والمروحة لا تتحرك. يجد الفني لولب الترس مغطى بوسخ جاف، فينظفه حسب دليل صانع البادئ.",
+ "description_en": "The starter pinion (ATA 80) is at the front of the starter; together with its mechanism it is called the starter drive. At rest it stands behind the ring gear without touching it. When you turn the key to START the starter's motor turns, and the pinion moves forward, enters between the teeth of the ring gear and drives it. Because it is much smaller than the ring, it turns many times for one turn of the propeller, so speed is changed into torque. When the engine fires, the ring gear overtakes the pinion, turns it the other way on its screw thread and sends it back. A clutch in the drive lets it slip, so the engine does not turn the starter at a speed that would ruin it. Two troubles are common: dirt or hardened oil keeps the pinion from moving out, so the starter spins alone while the propeller stands still; and worn teeth strike without meshing, so you hear grinding. A flight line example: a student turns the key and hears a fast whirr while the propeller does not move. The technician finds the pinion's screw thread covered with dry dirt and cleans it according to the starter manufacturer's manual.",
+ "location_ar": "في أنف البادئ أسفل مقدمة المحرك، خلف حافة الترس الحلقي مباشرة. مرسوم في وضع الراحة.",
+ "location_en": "In the starter's nose at the lower front of the engine, directly behind the rim of the ring gear. It is drawn at rest.",
+ "mesh_nodes": [
+  "starter_pinion"
+ ],
+ "camera": {
+  "pos": [
+   2.44,
+   1.36,
+   0.37
+  ],
+  "target": [
+   2.17,
+   1.24,
+   0.08
+  ]
+ },
+ "explode": [
+  0.13,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "الأسنان: بلا كسر ولا حواف مأكولة، ويُفحص الترس الحلقي معها في المرة نفسها.",
+  "حركة الخروج والرجوع: حرة، واللولب نظيف، والتزييت فقط بما يسمح به صانع البادئ.",
+  "القابض: يمسك في اتجاه الإدارة وينزلق في الاتجاه الآخر، حسب طريقة الصانع.",
+  "في الراحة: مسافة واضحة بين الترس والحلقة، فالاحتكاك الدائم يترك برادة لامعة.",
+  "تثبيت البادئ: ارتخاؤه يغيّر عمق التعشيق فيتلف الترسين."
+ ],
+ "inspection_en": [
+  "The teeth: not broken and without eaten edges; inspect the ring gear with them at the same time.",
+  "Movement out and back: free, the screw thread clean, and lubricated only with what the starter manufacturer allows.",
+  "The clutch: holds in the driving direction and slips in the other, by the manufacturer's method.",
+  "At rest: a clear distance between pinion and ring, because constant rubbing leaves shiny metal dust.",
+  "The starter's mounting: if it is loose, the depth of mesh changes and both gears are ruined."
+ ],
+ "pilot_notes_ar": [
+  "اترك المفتاح حالما يشتعل المحرك، فالبقاء على START يتعب القابض.",
+  "انتظر حتى تقف المروحة تماماً قبل محاولة ثانية، فالترس لا يدخل بسلام بين أسنان متحركة.",
+  "بادئ يدور ومروحة ساكنة، أو صوت طحن: لا تكرر المحاولة وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Release the key as soon as the engine fires, because staying at START wears the clutch.",
+  "Wait until the propeller has stopped completely before a second attempt, because the pinion cannot enter safely between moving teeth.",
+  "The starter spins and the propeller stands still, or there is a grinding sound: do not repeat the attempt, and tell maintenance."
+ ],
+ "related": [
+  "starter_motor",
+  "starter_ring_gear",
+  "starter_armature",
+  "crankshaft",
+  "ignition_switch"
+ ],
+ "lessons": [
+  "E088",
+  "E104",
+  "E138",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-6 – 5-8, Figures 5-10 – 5-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-13; Section 7, p. 7-28; p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طريقة خروج الترس في بادئ هذه الطائرة: لولب يدفعه الدوران أم ملف لولبي، وهل فيها قابض انزلاق.",
+   "reason": "PP ص 5-6 يصف ترساً يخرج بالدوران ويعود حين يعمل المحرك، والشكل 5-13 يذكر القابض عموماً. كتالوج قطع البادئ لم يُفتح من هذا الجهاز. عدد الأسنان في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "وسخ أو زيت متصلب يمنع الترس من الخروج، وإدارة المفتاح والمروحة تدور تتلف الأسنان.",
+   "reason": "معرفة عامة معروفة في الورش؛ تُطابق مع دليل صانع البادئ."
+  }
+ ]
+}

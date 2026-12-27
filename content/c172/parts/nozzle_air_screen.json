@@ -1,0 +1,96 @@
+{
+ "id": "nozzle_air_screen",
+ "no": 317,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "شبكة هواء الفوهة",
+ "name_en": "Nozzle air bleed screen",
+ "function_ar": "شبكة أسطوانية دقيقة حول جسم الفوهة، تنقي الهواء الذي يدخلها ليختلط بالوقود.",
+ "function_en": "A fine cylindrical screen round the body of the nozzle; it cleans the air that enters to mix with the fuel.",
+ "description_ar": "شبكة هواء الفوهة (Nozzle air bleed screen, ATA 73) أسطوانة صغيرة من شبكة دقيقة تحيط بجسم فوهة الحقن تحت غلاف معدني. في جسم الفوهة فتحات صغيرة يدخل منها هواء من حول المحرك، فيلتقي بالوقود بعد الثقب المعاير ويفككه إلى قطرات قبل أن يصل إلى صمام السحب. والشبكة تمنع الغبار من دخول هذه الفتحات. أما الغلاف فيغطي معظم الشبكة ويترك فتحة قرب أسفله، فيغيّر الهواء اتجاهه فجأة قبل أن يصل إليها، فتبقى الأوساخ خارجاً، ويحميها أيضاً من الصدمات. فإذا غطى الشبكة زيت أو طلاء قل الهواء، وتغيّر الخليط في تلك الأسطوانة وحدها، ويبقى باقي المحرك سليماً. مثال من الهنجر: بعد إصلاح تسرب زيت فوق المحرك يبقى الخمول خشناً. ينظر الفني إلى أغلفة الفوهات فيجد واحداً مغموراً بزيت قديم، فينزع الفوهة وينظفها بالمذيب المعتمد.",
+ "description_en": "The nozzle air bleed screen (ATA 73) is a small cylinder of fine mesh that surrounds the body of the injection nozzle under a metal shroud. In the body of the nozzle are small holes through which air from round the engine enters; it meets the fuel after the calibrated hole and breaks it into drops before it reaches the intake valve. The screen keeps dust out of these holes. The shroud covers most of the screen and leaves an opening near its bottom, so the air changes direction sharply before it reaches the screen and the dirt stays outside; it also protects the screen from knocks. If oil or paint covers the screen, less air enters and the mixture changes in that cylinder alone, while the rest of the engine stays healthy. A hangar example: after an oil leak on top of the engine was repaired, the idle stays rough. The technician looks at the nozzle shrouds and finds one soaked in old oil, so he removes the nozzle and cleans it with the approved solvent.",
+ "location_ar": "حول جسم كل فوهة حقن في رأس الأسطوانة، تحت الغلاف المعدني للفوهة.",
+ "location_en": "Round the body of every injection nozzle in the cylinder head, under the nozzle's metal shroud.",
+ "mesh_nodes": [
+  "nozzle_air_screen"
+ ],
+ "camera": {
+  "pos": [
+   1.72,
+   1.66,
+   0.67
+  ],
+  "target": [
+   1.79,
+   1.44,
+   0.31
+  ]
+ },
+ "explode": [
+  -0.07,
+  0.07,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الغلاف وفتحته السفلية: لا زيت ولا طلاء ولا طين حشرات ولا انبعاج.",
+  "غطِّ الفوهات قبل غسل المحرك أو رش أي شيء قربها.",
+  "نظّف الفوهة كاملة بالمذيب والطريقة اللذين يحددهما الدليل؛ لا تفرك الشبكة بفرشاة خشنة ولا تنزع الغلاف المكبوس.",
+  "أثر وقود ملون على الغلاف من الخارج يعني أن الوقود يخرج من فتحات الهواء؛ ابحث عن انسداد أسفل الفوهة."
+ ],
+ "inspection_en": [
+  "Inspect the shroud and its lower opening: no oil, no paint, no insect mud and no dent.",
+  "Cover the nozzles before washing the engine or spraying anything near them.",
+  "Clean the whole nozzle with the solvent and the method the manual gives; do not scrub the screen with a stiff brush and do not pull off the pressed-on shroud.",
+  "A colored fuel trace on the outside of the shroud means that fuel is coming out of the air holes; look for a blockage at the nozzle's lower end."
+ ],
+ "pilot_notes_ar": [
+  "خشونة عند الخمول مع عمل جيد في الطيران المستوي تُسجَّل؛ الفوهات من أسبابها المحتملة.",
+  "لا ترى هذه الشبكة في الفحص الخارجي؛ ما يهمك هو أي زيت أو وقود جديد حول المحرك."
+ ],
+ "pilot_notes_en": [
+  "Roughness at idle with good running in level flight is written down; the nozzles are among its possible causes.",
+  "You do not see this screen on the walk-around; what matters to you is any new oil or fuel round the engine."
+ ],
+ "related": [
+  "fuel_injection_nozzle",
+  "nozzle_restrictor",
+  "injector_line",
+  "cylinder_assembly",
+  "intake_pipe"
+ ],
+ "lessons": [
+  "E078",
+  "E077"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-24, Figure 2-38 (air-bleed nozzles)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-27 and p. 2-28, Figure 2-45 (screen and shroud)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-36 (air-bleed type nozzles)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "فوهات محرك هذه الطائرة لها شبكة أسطوانية تحت غلاف مكبوس يترك فتحة قرب أسفله.",
+   "reason": "دليل الطائرة يؤكد أن الفوهات من نوع تنفيس الهواء فقط. وصف الشبكة والغلاف من PP ص 2-27 وهو لنظام حقن آخر، وصورة الفوهة لهذا النظام (Figure 2-38) تُظهر الغلاف ولا تُظهر ما تحته. يُؤكَّد من كتالوج قطع المحرك."
+  },
+  {
+   "claim_ar": "انسداد الشبكة بالزيت أو الطلاء يغيّر الخليط في أسطوانتها، وأثر الوقود على الغلاف يدل على انسداد أسفل الفوهة.",
+   "reason": "معرفة تشخيص عامة؛ تُطابق مع نشرات صانع المحرك ونظام الحقن."
+  },
+  {
+   "claim_ar": "ارتفاع الشبكة وعدد فتحاتها.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة."
+  }
+ ]
+}

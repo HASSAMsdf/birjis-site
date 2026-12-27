@@ -1,0 +1,111 @@
+{
+ "id": "muffler_core",
+ "no": 343,
+ "section": 1,
+ "group": "AA",
+ "ata": "78",
+ "name_ar": "داخل كاتم العادم",
+ "name_en": "Muffler inner chamber",
+ "function_ar": "حواجز وممرات داخل كاتم العادم تكسر نبضات الغاز فتخفض صوته قبل خروجه من الأنبوب الخلفي.",
+ "function_en": "Baffles and passages inside the muffler that break up the pulses of the gas and lower its noise before it leaves by the tailpipe.",
+ "description_ar": "داخل كاتم العادم (Muffler inner chamber, ATA 78) ما لا يُرى من الخارج: حواجز مثقبة وممر في الوسط، وأطراف الأنابيب الداخلة من الأسطوانات. كل أسطوانة تدفع عادمها دفعة بعد دفعة، وهذه الدفعات هي الصوت العالي. حين يضطر الغاز إلى المرور من ثقوب كثيرة وتغيير اتجاهه تختلط الدفعات وتضعف، فيخرج تيار أهدأ. وهذا الجزء يعيش في غاز شديد الحرارة من كل جانب، فيتآكل ويضعف قبل الجدار الخارجي، وقد يسرّع ذلك احتراق وقود متأخر داخل العادم. والخطر الأكبر ليس الصوت: قطعة تنفصل من حاجز قد تنتقل مع الغاز وتسد المخرج كلياً أو جزئياً. عندها لا يخرج العادم، فلا يدخل خليط جديد، وتنقص القدرة أو يتوقف المحرك. مثال من الورشة: طائرة صارت تحتاج مدرجاً أطول، والمحرك سليم في فحوصه. نظر الفني من فتحة الأنبوب الخلفي بمصباح ومرآة، فرأى قطعة معدن مائلة أمام المخرج. لم تنكسر لحظتها، بل كانت تتآكل منذ أشهر.",
+ "description_en": "The muffler's inner chamber (ATA 78) is what cannot be seen from outside: baffles with holes, a passage in the middle, and the ends of the pipes that come in from the cylinders. Each cylinder pushes out its exhaust in one burst after another, and these bursts are the loud noise. When the gas is forced to pass through many holes and to change its direction the bursts mix and weaken, and a quieter stream comes out. This part lives in very hot gas on every side, so it erodes and weakens before the outer wall does, and late burning of fuel inside the exhaust may speed this up. The greater danger is not the noise: a piece that breaks off a baffle may travel with the gas and block the outlet, partly or fully. The exhaust then cannot leave, no fresh mixture can enter, and power drops or the engine stops. A shop example: an aircraft began to need more runway while its engine passed its checks. The technician looked in at the end of the tailpipe with a lamp and a mirror and saw a piece of metal lying across the outlet. It had not broken at that moment; it had been wearing away for months.",
+ "location_ar": "داخل جسم كاتم العادم، تحت المحرك، ولا يُرى من الخارج. خروجه نحو الأمام في عرض التفكيك لإظهاره فقط.",
+ "location_en": "Inside the body of the muffler, under the engine, out of sight from outside. In the exploded view it slides forward only to be shown.",
+ "mesh_nodes": [
+  "muffler_core"
+ ],
+ "camera": {
+  "pos": [
+   2.2,
+   1.22,
+   0.58
+  ],
+  "target": [
+   1.77,
+   0.96,
+   0
+  ]
+ },
+ "explode": [
+  0.33,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر من فتحة الأنبوب الخلفي بمصباح ومرآة أو بمنظار داخلي: ابحث عن قطعة مائلة أو ثقوب اتسعت.",
+  "هز الكاتم برفق وهو مفكوك واستمع: خشخشة معدن تعني حاجزاً انفصل.",
+  "فُك النظام بالقدر الذي يسمح برؤية الحواجز، ولا تكتفِ بسلامة الجدار من الخارج.",
+  "انتفاخ أو بقعة محترقة على جدار الكاتم قد يكون سببها حاجزاً مكسوراً يوجه الغاز إلى نقطة واحدة.",
+  "إذا نقصت قدرة المحرك بلا سبب ظاهر فأضف مخرج العادم إلى قائمة الأسباب."
+ ],
+ "inspection_en": [
+  "Look in at the end of the tailpipe with a lamp and a mirror or a borescope: search for a piece out of line or holes that have grown.",
+  "Shake the muffler gently when it is off the aircraft and listen: a metal rattle means that a baffle has come loose.",
+  "Take the system apart as far as is needed to see the baffles, and do not be satisfied with a sound outer wall.",
+  "A bulge or a burnt patch on the muffler's wall may come from a broken baffle that sends the gas at one spot.",
+  "If the engine loses power for no clear reason, add the exhaust outlet to the list of causes."
+ ],
+ "pilot_notes_ar": [
+  "هذا الجزء لا يُرى في الفحص الخارجي. ما تلاحظه هو دوران ثابت أقل من المعتاد عند فتح الخانق كاملاً في بداية الإقلاع.",
+  "إذا لم تصل القدرة إلى ما اعتدت عليه فأوقف الإقلاع مبكراً، ولا تنتظر أن تتحسن في الجو.",
+  "تغيّر مفاجئ في صوت العادم أو خشخشة عند إيقاف المحرك يستحق تسجيلاً في سجل الأعطال."
+ ],
+ "pilot_notes_en": [
+  "This part is not seen on the walk-around. What you notice is a steady engine speed lower than usual at full throttle at the start of the takeoff.",
+  "If the power does not reach what you are used to, stop the takeoff early and do not wait for it to improve in the air.",
+  "A sudden change in the sound of the exhaust, or a rattle as the engine stops, deserves a line in the defect record."
+ ],
+ "related": [
+  "muffler_heat_shroud",
+  "heat_shroud",
+  "exhaust_riser",
+  "tailpipe",
+  "egt_probe"
+ ],
+ "lessons": [
+  "E080",
+  "E068",
+  "E071",
+  "E013",
+  "P027"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, Section 3, par. 8-45 – 8-49, p. 8-23 – 8-27, Figures 8-14 and 8-17 – 8-20"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-23 – 3-24, Figures 3-42 and 3-43"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exhaust System, p. 7-35"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list, item 78-01-R, p. 6-23 – 6-24"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب الداخل كما في الرسم: ممر مثقب في الوسط وحاجزان مثقبان وأربعة أطراف داخلة.",
+   "reason": "دليل الطائرة يثبت وجود الكاتم ولا يصف داخله. الترتيب من صور AC 43.13-1B (Figures 8-14 و8-17 – 8-20) وPP Figures 3-42 و3-43 لكواتم من هذا النوع عموماً؛ يُطابق مع كتالوج قطع الصانع."
+  },
+  {
+   "claim_ar": "الكاتم مرسوم بالطول تحت المحرك.",
+   "reason": "لا صفحة عندنا تقول إنه بالطول أو بالعرض. Figure 7-8 (IM ص 7-40 وNAV3-IM ص 7-58) مخطط جريان يرسم الغلاف أعرض مما هو طويل، وهذا تلميح ضعيف إلى الوضع العرضي. يُطابق مع كتالوج القطع أو صورة. وقائمة المعدات (NAV3-IM ص 6-23) تعطي مجموعة الكاتم والغلاف ذراعاً أبعد إلى الأمام من ذراع المحرك نفسه، بينما يرسمهما المجسّم تحت منتصف المحرك؛ الموضع الطولي أيضاً يحتاج صورة أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "خروج الداخل نحو الأمام في التفكيك.",
+   "reason": "للعرض فقط: الكاتم والأنبوب الخلفي مجموعة ملحومة (NAV3-IM ص 6-23)، والداخل لا يُسحب منها في الورشة."
+  },
+  {
+   "claim_ar": "هز الكاتم والاستماع، والخشخشة عند إيقاف المحرك.",
+   "reason": "ممارسة ورشة عامة لم تُربط بصفحة؛ طريقة الفحص من دليل الصيانة وحده."
+  }
+ ]
+}

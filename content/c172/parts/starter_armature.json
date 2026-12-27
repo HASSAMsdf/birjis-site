@@ -1,0 +1,103 @@
+{
+ "id": "starter_armature",
+ "no": 333,
+ "section": 1,
+ "group": "Y",
+ "ata": "80",
+ "name_ar": "عضو البادئ الدوّار",
+ "name_en": "Starter armature",
+ "function_ar": "الجزء الدوّار في محرك البادئ: يمر تيار البطارية في ملفاته فيدور بقوة ويدير ترس البادئ.",
+ "function_en": "The turning part of the starter's motor: battery current passes through its windings, so it turns strongly and drives the starter's pinion.",
+ "description_ar": "عضو البادئ الدوّار (Starter armature, ATA 80) قلب حديدي على عمود، في مجاريه ملفات من سلك نحاسي غليظ، وفي مؤخرته المبدّل (Commutator)، وهو حلقة من قطع نحاسية معزولة بعضها عن بعض. تضغط الفحمات على المبدّل فتسلّمه تيار البطارية، ويمر التيار في الملفات داخل مجال ملفات البادئ الثابتة، فتتولد قوة تدير العمود. والمبدّل ينقل التيار من ملف إلى الذي يليه مع الدوران، فتبقى القوة في الاتجاه نفسه. ومحرك البادئ من النوع الذي يعطي أكبر عزم وهو في أول حركته، وهذا ما يحتاجه المحرك الساكن. وثمن ذلك تيار كبير وحرارة سريعة، فلا هواء كافياً يبرده. لذلك يضع دليل الطائرة حدوداً لمدة التشغيل وفترات للتبريد. مثال من الساحة: طالب يكرر المحاولات بلا توقف، ثم يدور البادئ ببطء وتخرج رائحة احتراق. يجد الفني قطع المبدّل مسودّة، وعازل الملفات محترقاً.",
+ "description_en": "The starter armature (ATA 80) is an iron core on a shaft with windings of thick copper wire in its slots, and at its back the commutator, a ring of copper segments insulated from one another. The brushes press on the commutator and hand it the battery's current; the current passes through the windings inside the field of the starter's fixed coils, and a force is produced that turns the shaft. The commutator moves the current from one winding to the next as it turns, so the force stays in the same direction. The starter's motor is of the type that gives its greatest torque as it begins to move, which is just what a standing engine needs. The price is a large current and quick heating, with too little air to cool it. That is why the airplane's manual sets limits for the cranking time and periods for cooling. A flight line example: a student repeats the attempts without a pause, then the starter turns slowly and there is a burning smell. The technician finds the commutator's segments blackened and the insulation of the windings burned.",
+ "location_ar": "داخل جسم محرك البادئ في مقدمة المحرك من الأسفل، على محوره الطولي، والمبدّل من جهة الخلف.",
+ "location_en": "Inside the starter motor's body at the lower front of the engine, on its long axis, with the commutator at the rear.",
+ "mesh_nodes": [
+  "starter_armature"
+ ],
+ "camera": {
+  "pos": [
+   1.87,
+   1.38,
+   0.4
+  ],
+  "target": [
+   2.09,
+   1.23,
+   0.08
+  ]
+ },
+ "explode": [
+  -0.16,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "المبدّل: نظيف ومستدير وأملس، بلا قطع محترقة ولا عازل بارز بينها.",
+  "تنظيف المبدّل بورق صنفرة ناعم أو حجر الفحمات؛ ورق الكاربورندم ممنوع لأن حباته توصل الكهرباء.",
+  "الفحمات ونوابضها: طول كافٍ وضغط ثابت وأسلاك سليمة، حسب حدود الصانع.",
+  "الملفات: بلا رائحة احتراق ولا لحام مقذوف على الغطاء، وعزلها عن العمود يُقاس بجهاز.",
+  "محامل العمود: ارتخاؤها يجعل القلب يحتك بالجسم فيبطؤ البادئ ويسحب تياراً أكبر."
+ ],
+ "inspection_en": [
+  "The commutator: clean, round and smooth, without burned segments and without insulation standing up between them.",
+  "Clean the commutator with fine sandpaper or a brush seating stone; carborundum paper is forbidden because its grains conduct electricity.",
+  "The brushes and their springs: enough length, steady pressure and sound leads, according to the manufacturer's limits.",
+  "The windings: no burned smell and no solder thrown on the cover; their insulation from the shaft is measured with a tester.",
+  "The shaft bearings: if they are loose the core rubs on the body, so the starter slows and draws more current."
+ ],
+ "pilot_notes_ar": [
+  "التزم بمدة التشغيل وفترات التبريد المكتوبة في دليل الطائرة، ولا تعتمد على الذاكرة.",
+  "دوران بطيء للمروحة: توقف وفكر في البطارية أولاً، ولا تستمر في المحاولة.",
+  "رائحة احتراق أو دخان عند التشغيل: اتبع قائمة حريق التشغيل في دليل الطائرة."
+ ],
+ "pilot_notes_en": [
+  "Keep to the cranking time and the cooling periods written in the airplane's manual, and do not rely on memory.",
+  "The propeller turns slowly: stop and think of the battery first, and do not go on trying.",
+  "A burning smell or smoke during starting: follow the airplane manual's checklist for a fire during start."
+ ],
+ "related": [
+  "starter_motor",
+  "starter_pinion",
+  "battery",
+  "power_distribution_jbox",
+  "starter_ring_gear"
+ ],
+ "lessons": [
+  "E088",
+  "E133",
+  "E138",
+  "P072",
+  "P096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-2 – 5-3; p. 5-6 – 5-8, Figure 5-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-9; Section 4, p. 4-26; Section 7, p. 7-28; p. 7-34"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-29 – 9-30, Figure 9-48"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تفاصيل العضو الدوّار في بادئ هذه الطائرة: عدد المجاري وقطع المبدّل، وهل مجاله من ملفات أم من مغناطيس دائم.",
+   "reason": "كتالوج قطع البادئ لم يُفتح من هذا الجهاز. NAV III يثبت البادئ الكهربائي في مقدمة المحرك، وPP الفصل 5 (ص 5-2 و5-3 و5-7) يصف محرك بادئ متوالي اللف بعضو دوّار وفحمات ومبدّل عموماً. الأعداد في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "لحام مقذوف على الغطاء علامة سخونة، وارتخاء المحامل يجعل القلب يحتك بالجسم.",
+   "reason": "PP الشكل 5-13 يذكر اللحام المقذوف على غطاء الفحمات؛ أثر المحامل معرفة عامة تُطابق مع دليل صانع البادئ."
+  },
+  {
+   "claim_ar": "التكرار بلا تبريد يسوّد المبدّل ويحرق عازل الملفات.",
+   "reason": "حدود التشغيل والتبريد في NAV III القسم 4 ص 4-26؛ شكل التلف مثال تعليمي عام."
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "magneto_coil",
+ "no": 321,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "ملف الماغنيتو",
+ "name_en": "Magneto coil",
+ "function_ar": "ملفان فوق بعضهما على قلب حديدي: الأولي يصنع المجال، والثانوي يحوّل انهياره المفاجئ إلى جهد عالٍ للشرارة.",
+ "function_en": "Two windings, one over the other, on an iron core: the primary builds the field and the secondary turns its sudden collapse into the high voltage for the spark.",
+ "description_ar": "ملف الماغنيتو (Magneto coil, ATA 74) قلب حديدي يصل بين حذاءي القطبين فوق المغناطيس الدوّار، وحوله ملفان. الأولي لفات قليلة من سلك غليظ، والثانوي لفات كثيرة جداً من سلك رفيع فوقه ومعزول عنه. وهما محفوظان في غلاف عازل، ويُثبت الجميع على الحذاءين. ما دامت نقاط القطع مغلقة يسري في الأولي تيار يمسك المجال ويمنعه من التغير. وحين تفتح النقاط ينقطع التيار فجأة، فينقلب المجال في القلب بسرعة كبيرة ويولّد في الثانوي نبضة جهد عالٍ تذهب إلى الموزّع ثم إلى الشمعة. الفكرة نفسها في كل محوّل: كلما زادت لفات الثانوي زاد الجهد. وعدو الملف الرطوبة والزيت والوسخ على غلافه، لأنها تفتح للجهد طريقاً سطحياً إلى الأرض يترك خطاً رفيعاً من الكربون. مثال من الورشة: ماغنيتو يضعف بعد أن يسخن المحرك. يفحص الفني غلاف الملف فيجد فيه شقاً دقيقاً، فيستبدل الملف ولا يحاول ترميمه.",
+ "description_en": "The magneto coil (ATA 74) is an iron core that joins the two pole shoes above the rotating magnet, with two windings round it. The primary has a few turns of thick wire; the secondary has very many turns of fine wire over it and insulated from it. Both are enclosed in an insulating case, and the whole is fastened to the pole shoes. While the breaker points are closed, a current flows in the primary that holds the field and keeps it from changing. When the points open, the current stops suddenly, the field in the core reverses very fast, and a pulse of high voltage is produced in the secondary; it goes to the distributor and then to the plug. The idea is the same as in any transformer: the more turns in the secondary, the higher the voltage. The coil's enemies are moisture, oil and dirt on its case, because they give the voltage a path over the surface to ground, which leaves a thin line of carbon. A shop example: a magneto becomes weak once the engine is warm. The technician inspects the coil's case, finds a fine crack in it, and replaces the coil without trying to repair it.",
+ "location_ar": "في أعلى داخل جسم الماغنيتو، فوق المغناطيس الدوّار مباشرة وأمام الموزّع. مرسوم في الماغنيتو الأيسر.",
+ "location_en": "At the top inside the magneto housing, directly above the rotating magnet and ahead of the distributor. It is drawn in the left magneto.",
+ "mesh_nodes": [
+  "magneto_coil"
+ ],
+ "camera": {
+  "pos": [
+   1.13,
+   1.66,
+   -0.39
+  ],
+  "target": [
+   1.35,
+   1.49,
+   -0.08
+  ]
+ },
+ "explode": [
+  -0.16,
+  0.06,
+  0
+ ],
+ "inspection_ar": [
+  "الغلاف: نظيف وجاف وبلا شقوق ولا خطوط كربون رفيعة.",
+  "التنظيف بقماش بلا وبر وبالمذيب المعتمد فقط، ولا يُكشط الغلاف ولا يُغمر الملف إن كان في داخله مكثف.",
+  "التماس الذي يسلّم الجهد إلى الموزّع: نظيف وفي موضعه.",
+  "طرفا الملف الأولي إلى نقاط القطع والأرض: ثابتان وعازلهما سليم.",
+  "المقاومة والعزل يُقاسان بطريقة صانع الماغنيتو وحدوده، لا بالتخمين."
+ ],
+ "inspection_en": [
+  "The case: clean, dry, and free of cracks and of thin carbon lines.",
+  "Clean it with a lint-free cloth and the approved solvent only; do not scrape the case, and do not immerse the coil if there is a capacitor inside it.",
+  "The contact that hands the voltage to the distributor: clean and in its place.",
+  "The primary's two ends, to the breaker points and to ground: secure and with sound insulation.",
+  "Resistance and insulation are measured by the magneto manufacturer's method and limits, not by guesswork."
+ ],
+ "pilot_notes_ar": [
+  "هبوط كبير أو خشونة على ماغنيتو واحد بعد أن يسخن المحرك معلومة مفيدة للفني: سجّل متى ظهرت.",
+  "الرطوبة داخل الماغنيتو تظهر أكثر عند التشغيل والعمل على الأرض، لأن الحرارة في الطيران تجففها."
+ ],
+ "pilot_notes_en": [
+  "A large drop or roughness on one magneto after the engine is warm is useful to the technician: write down when it appeared.",
+  "Moisture inside the magneto shows up more during starting and ground operation, because the heat in flight dries it."
+ ],
+ "related": [
+  "magnetos",
+  "magneto_rotor",
+  "breaker_points",
+  "magneto_capacitor",
+  "distributor_gear",
+  "distributor_block"
+ ],
+ "lessons": [
+  "E083",
+  "E134",
+  "E071",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-3 – 4-7, Figures 4-5, 4-6; p. 4-10, Figure 4-17; p. 4-26; p. 4-41"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الملف وطريقة تثبيته واتصاله بالموزّع في ماغنيتو هذا المحرك.",
+   "reason": "كتالوج قطع صانع الماغنيتو وصانع المحرك لم يُفتح من هذا الجهاز. PP الفصل 4 (الشكل 4-17 ص 4-10) يبيّن القطعة في ماغنيتو من هذا النوع، ودليل NAV III (القسم 7 ص 7-34) يثبت أن في 172S مغناطيسين يديرهما المحرك دون تفصيل داخلهما. الطراز والشكل يُطابقان مع الكتالوج."
+  },
+  {
+   "claim_ar": "شق في غلاف الملف يُضعف الماغنيتو حين يسخن المحرك.",
+   "reason": "مثال تعليمي عام معروف في الورش؛ PP يذكر الشقوق والرطوبة وخطوط الكربون سبباً للتسرب، ولا يذكر السخونة بهذا اللفظ."
+  }
+ ]
+}

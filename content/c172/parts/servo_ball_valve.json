@@ -1,0 +1,100 @@
+{
+ "id": "servo_ball_valve",
+ "no": 311,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "الصمام الكروي في المنظّم",
+ "name_en": "Servo ball valve",
+ "function_ar": "كرة صغيرة أمام ثقب، يكبر البعد بينهما كلما زاد الهواء، فيمر من الوقود ما يناسبه.",
+ "function_en": "A small ball in front of a hole; the gap between them grows as the air grows, so the matching amount of fuel passes.",
+ "description_ar": "الصمام الكروي في المنظّم (Servo ball valve, ATA 73) كرة معدنية صغيرة على طرف الساق المشتركة بين الغشاءين، وأمامها مقعد فيه ثقب. الوقود المقاس يمر من هذا الثقب في طريقه إلى موزّع الوقود. والكرة لا تعمل كمفتاح له وضعان: هي تقف على بعد صغير من المقعد، ويتغير هذا البعد مع الهواء لحظة بلحظة. غشاء الهواء يبعدها، وغشاء الوقود يقربها. فالهواء المار في الوحدة هو الذي يحدد في النهاية كمية الوقود. وعند الخمول يكون البعد صغيراً جداً، ولهذا يكون أثر الشوائب هناك أكبر: ذرة على المقعد قد تغيّر الخمول. ولا يُنتظر من هذا الصمام أن يوقف المحرك، فذلك عمل صمام الخليط وموزّع الوقود. مثال من الهنجر: خمول خشن ظهر بعد فتح خط وقود. يشك الفني بشائبة دخلت، فيفحص مصفاة المدخل أولاً، ولا يفتح الوحدة بل يرسلها إلى ورشة مؤهلة.",
+ "description_en": "The servo ball valve (ATA 73) is a small metal ball on the end of the stem that the two diaphragms share, and in front of it is a seat with a hole. The metered fuel passes through this hole on its way to the flow divider. The ball does not work like a switch with two positions: it stands a small distance from the seat, and this distance changes with the air from moment to moment. The air diaphragm moves it away and the fuel diaphragm brings it closer. So it is the air passing through the unit that sets the amount of fuel in the end. At idle the distance is very small, and so dirt has more effect there: a speck on the seat may change the idle. This valve is not expected to stop the engine; that is the work of the mixture valve and the flow divider. A hangar example: a rough idle appeared after a fuel line was opened. The technician suspects that dirt got in, so he inspects the inlet screen first, and does not open the unit but sends it to a qualified shop.",
+ "location_ar": "داخل الجزء المستدير على جانب وحدة التحكم بالوقود والهواء تحت المحرك، عند طرف الساق الأقرب إلى مجرى الهواء.",
+ "location_en": "Inside the round section on the side of the fuel/air control unit under the engine, at the end of the stem nearest the air passage.",
+ "mesh_nodes": [
+  "servo_ball_valve"
+ ],
+ "camera": {
+  "pos": [
+   2.23,
+   1.22,
+   0.14
+  ],
+  "target": [
+   1.84,
+   1.1,
+   0.04
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.07
+ ],
+ "inspection_ar": [
+  "لا يُرى الصمام من الخارج؛ تتبعه من السلوك: خمول غير ثابت مع مصفاة نظيفة وسحب بلا تسرب.",
+  "افحص مصفاة المدخل قبل أن تحكم على الصمام؛ ما فيها قد يكون في المقعد أيضاً.",
+  "سد كل وصلة مفتوحة فوراً أثناء العمل؛ ذرة غبار قد تكفي لتغيير الخمول.",
+  "بعد تركيب وحدة جاءت من الورشة افحص التسرب ثم الخمول وخليطه حسب الدليل."
+ ],
+ "inspection_en": [
+  "The valve cannot be seen from outside; follow it by behaviour: an unsteady idle with a clean screen and no induction leak.",
+  "Inspect the inlet screen before you judge the valve; what is in it may be on the seat too.",
+  "Plug every open fitting at once during work; a speck of dust may be enough to change the idle.",
+  "After fitting a unit that came from the shop, check for leaks and then the idle and its mixture as the manual directs."
+ ],
+ "pilot_notes_ar": [
+  "خمول يصعد ويهبط من غير أن تلمس شيئاً يُسجَّل مع الحرارة ووضع الخليط.",
+  "خشونة الدورات المنخفضة التي لا تهدأ إلا بإفقار الخليط سببها قد يكون ضبط الوحدة؛ يطلب الدليل الهبوط في أقرب مطار للإصلاح."
+ ],
+ "pilot_notes_en": [
+  "An idle that rises and falls without your touching anything is written down with the temperature and the mixture setting.",
+  "Roughness at low RPM that calms only when you lean the mixture may come from the unit's adjustment; the manual calls for landing at the nearest airport for repairs."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "servo_fuel_diaphragm",
+  "servo_air_diaphragm",
+  "servo_inlet_screen",
+  "fuel_distribution_valve"
+ ],
+ "lessons": [
+  "E077",
+  "E071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-22, Figures 2-31 and 2-33"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-31"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-37 (flow follows the air)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "قطر الكرة وشكل المقعد وطول الساق.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة."
+  },
+  {
+   "claim_ar": "ذرة شائبة على المقعد قد تغيّر الخمول.",
+   "reason": "استنتاج من صغر الفتحة عند الخمول؛ لا صفحة بين مصادرنا تقوله لهذه الوحدة."
+  },
+  {
+   "claim_ar": "فك داخل الوحدة عمل ورشة مؤهلة لهذا النوع وليس عمل الخط.",
+   "reason": "ممارسة عامة؛ حدود العمل المسموح تُطابق مع دليل الصيانة وتعليمات صانع الوحدة."
+  }
+ ]
+}

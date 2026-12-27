@@ -1,0 +1,94 @@
+{
+ "id": "pushrod_tube",
+ "no": 277,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "أنبوب قضيب الدفع",
+ "name_en": "Pushrod shroud tube",
+ "function_ar": "غلاف رقيق يصل علبة المرفق برأس الأسطوانة، يعمل فيه قضيب الدفع محمياً ولا يتسرب الزيت من حوله.",
+ "function_en": "A thin cover that joins the crankcase to the cylinder head; the pushrod works protected inside it and oil does not leak out round it.",
+ "description_ar": "أنبوب قضيب الدفع (Pushrod shroud tube, ATA 72) يغلق المسافة المكشوفة بين علبة المرفق ورأس الأسطوانة. لولاه لعمل قضيب الدفع مكشوفاً بين الزعانف، ولتناثر الزيت على أسطوانات حارة. لا يحمل الأنبوب قوة الصمام أبداً؛ القضيب يتحرك داخله ولا يلمسه. عمله أن يحمي وأن يمنع التسرب. وفي بعض المحركات يرجع فيه الزيت أيضاً من صندوق الأذرع إلى العلبة، وفي بعضها أنبوب عودة مستقل. ولأن الأسطوانة تتمدد أكثر من الأنبوب حين تسخن، لا يُثبَّت طرفاه تثبيتاً صلباً، بل يجلسان على حشيات لينة تتبع هذه الحركة. وهذه الحشيات تقسو مع السنين، فيبدأ الرشح عند أحد الطرفين. والأنبوب رقيق الجدار، فالطرق أو الاتكاء عليه يترك انبعاجاً قد يلمس القضيب المتحرك. مثال من الورشة: زيت تحت أسطوانة، والشك في قاعدتها. ينظف الفني ويشغّل المحرك قليلاً، فيرى الخط يبدأ من طرف الأنبوب لا من القاعدة، فيتغير العمل كله.",
+ "description_en": "The pushrod shroud tube (ATA 72) closes the open distance between the crankcase and the cylinder head. Without it the pushrod would work in the open air between the fins and oil would be thrown on hot cylinders. The tube never carries the valve's force; the rod moves inside it and does not touch it. Its job is to protect and to keep oil from leaking. In some engines the oil also returns through it from the rocker box to the case; in others there is a separate return pipe. Because the cylinder expands more than the tube when it is hot, the tube's ends are not fixed rigidly but sit on soft seals that follow this movement. These seals harden over the years, and seepage begins at one end. The tube has a thin wall, so a blow or leaning on it leaves a dent that may touch the moving rod. A shop example: there is oil under a cylinder, and its base is suspected. The technician cleans the place and runs the engine briefly, then sees the line begin at the end of the tube and not at the base, and the whole job changes.",
+ "location_ar": "أنبوبان بين علبة المرفق ورأس كل أسطوانة. مرسومان فوق الأسطوانة في هذا المجسّم للأسطوانات الأربع.",
+ "location_en": "Two tubes between the crankcase and the head of each cylinder. In this model they are drawn above the cylinder, for all four.",
+ "mesh_nodes": [
+  "pushrod_tube"
+ ],
+ "camera": {
+  "pos": [
+   2.12,
+   1.8,
+   0.67
+  ],
+  "target": [
+   1.86,
+   1.46,
+   0.24
+  ]
+ },
+ "explode": [
+  0,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الطرفين بحثاً عن زيت رطب: الطرف عند العلبة والطرف عند الرأس.",
+  "ابحث عن انبعاج أو صدأ أو أثر احتكاك مع حاجز تبريد أو سلك شمعة.",
+  "نظّف قبل الحكم، ثم شغّل المحرك وافحص من جديد: الزيت يسيل بعيداً عن مصدره.",
+  "عند نزع الأسطوانة ركّب حشيات جديدة كما في دليل الصانع، وتأكد أن الأنبوب جالس في مكانه."
+ ],
+ "inspection_en": [
+  "Inspect both ends for wet oil: the end at the case and the end at the head.",
+  "Look for a dent, rust or rubbing marks from a cooling baffle or a plug lead.",
+  "Clean before judging, then run the engine and inspect again: oil runs far from its source.",
+  "When the cylinder is removed, fit new seals as in the manufacturer's manual and make sure that the tube is seated."
+ ],
+ "pilot_notes_ar": [
+  "تُرى الأنابيب من فتحة المحرك في بعض الأغطية: أنبوب مبلل بالزيت يُبلَّغ قبل الرحلة.",
+  "لا تعلّق شيئاً على أنابيب المحرك ولا تتكئ عليها وأنت تفحص الزيت."
+ ],
+ "pilot_notes_en": [
+  "The tubes can be seen through the engine's opening in some cowlings: a tube wet with oil is reported before the flight.",
+  "Do not hang anything on the engine's tubes or lean on them while you check the oil."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "pushrod",
+  "cylinder_head",
+  "crankcase",
+  "rocker_arm"
+ ],
+ "lessons": [
+  "E066",
+  "E013",
+  "E086",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-19 – 1-21, Figure 1-25"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-41 – 10-42"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أنابيب القضبان في هذا المحرك فوق الأسطوانات، وعمود الكامات فوق عمود المرفق.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-20 و1-21 لا يذكر الجهة. الموضع يتبع عمود الكامات في المجسّم الأصلي وبطاقته، ويُطابق مع صورة أو كتالوج."
+  },
+  {
+   "claim_ar": "طريق عودة الزيت من صندوق الأذرع في هذا المحرك: هذا الأنبوب أم أنبوب مستقل.",
+   "reason": "وصف عام؛ PP لا يحسمه لهذا المحرك. نتيجة بحث عن كتالوج الصانع تذكر أنابيب عودة زيت، ولم تُفتح الصفحة؛ فإن ثبتت يكون هذا الأنبوب غطاءً فقط، ولا أنبوب عودة مرسوماً في المجسّم."
+  },
+  {
+   "claim_ar": "طرفا الأنبوب على حشيات لينة.",
+   "reason": "وصف عام معروف؛ نوع الحشية وطريقة التثبيت من كتالوج الصانع."
+  }
+ ]
+}

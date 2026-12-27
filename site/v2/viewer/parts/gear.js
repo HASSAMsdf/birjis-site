@@ -3,7 +3,7 @@
 // The wheel, the brake and the nose strut are one mesh each in model.js, so nothing here can be adopted: these shapes are laid over the simple ones and hide them.
 // A thickness or a bolt circle below is a choice of the picture, not a dimension of the aircraft.
 export function gear(K) {
-  const { V, M, rad, lerp, steps, solid, outward, ringSoup, lathe, sweep, tube, cyl, box, at, merge, both, detail, pair, sec, sectionAt, halfAt, mx, RM, MX, MZ, LT, RN, NX, nTop, nMid, nLow, nDir, HP } = K;
+  const { V, M, rad, lerp, steps, solid, outward, ringSoup, lathe, sweep, tube, cyl, box, at, merge, both, detail, pair, redraw, sec, sectionAt, halfAt, mx, RM, MX, MZ, LT, RN, NX, nTop, nMid, nLow, nDir, HP, pedX } = K;
 
   // ---- around a main wheel: r from the axle, w metres inboard of the wheel's middle (minus: outboard), a the angle up from straight ahead, s the side
   const P = (r, a, w, s) => [MX + r * Math.cos(rad(a)), RM + r * Math.sin(rad(a)), (MZ - w) * s];
@@ -14,11 +14,17 @@ export function gear(K) {
   const slab = (r0, r1, w0, w1) => [[r0, w0], [r1, w0], [r1, w1], [r0, w1]];
   const pin = (r, len, seg, q, a, w, s) => { const p = P(q, a, w, s); return at(cyl(r, r, len, seg), p[0], p[1], p[2], HP, 0, 0); };   // a bolt or a stub along the axle's direction, its middle at w
 
+  const turnedAt = (q, a, prof, s, seg = 20, crease) => lathe(prof.map(([r, w]) => [r, (MZ - w) * s]), seg, "z", crease).translate(MX + q * Math.cos(rad(a)), RM + q * Math.sin(rad(a)), 0);   // the same about the line that runs beside the axle at (q, a)
+  const ringOf = (R, r, h, n = 8, ry = r) => Array.from({ length: n + 1 }, (_, i) => { const g = -((i % n) / n) * 2 * Math.PI; return [R + r * Math.cos(g), h + ry * Math.sin(g)]; });   // the closed round profile of an O-ring or a tube
+
   const lerpP = (p, q, k) => p.map((v, i) => lerp(v, q[i], k));
 
   // the leg: the same line the drawn leg follows, and a fairing round its upper part that flares onto the body where the leg comes out
   const legP = [[mx(LT[0]), LT[2], LT[1]], [MX + 0.01, 0.5, MZ - 0.55], [MX, 0.33, MZ - 0.2], [MX, RM + 0.03, MZ - 0.09]];
   const leg = (z, s = 1) => { for (let i = 1; i < 4; i++) if (z <= legP[i][2] || i === 3) { const a = legP[i - 1], b = legP[i], k = (z - a[2]) / (b[2] - a[2]); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), z * s]; } };
+  // the drawn leg ran on through the plate of the axle into the brake: here it follows the same line, narrows above the brake and ends on the back of that plate
+  redraw("main_gear_strut", both((s) => { const q = (w, y = leg(MZ - w)[1]) => [MX, y, (MZ - w) * s], S = [[0.075, 0.024], [0.065, 0.0227], [0.055, 0.0213], [0.038, 0.0207], [0.0235, 0.0205], [0.0235, 0.019], [0.0235, 0.019]];
+    return sweep([...legP.slice(0, 3).map(([x, y, z]) => [x, y, z * s]), q(0.166), q(0.143, RM + 0.054), q(0.123, RM + 0.036), q(0.1135, RM + 0.036)], (k) => S[Math.round(k * 6)], [1, 0, 0], 10); }));
   const inBody = (p) => { const c = sectionAt(mx(p[0])); return p[1] > c.bot && p[1] < c.top && halfAt(c, p[1]) > Math.abs(p[2]); };
   const drop = (z, s, af, ab, b) => { const c = leg(z, s), e = leg(z + 0.02, s), t = V(e[0] - c[0], e[1] - c[1], e[2] - c[2]).normalize(), up = V(0, t.z, -t.y).normalize();
     return Array.from({ length: 20 }, (_, i) => { const g = (i / 20) * 2 * Math.PI, x = Math.cos(g), y = Math.sin(g), u = x > 0 ? x * af : x * ab, v = b * y * (x > 0 ? 1 : Math.abs(y) ** 0.7); return [c[0] + u, c[1] + up.y * v, c[2] + up.z * v]; }); };
@@ -29,20 +35,34 @@ export function gear(K) {
     return solid(outward(ringSoup([onSkin, drop(Z0 + 0.055, s, 0.086, 0.145, 0.038), drop(Z0 + 0.1, s, 0.08, 0.115, 0.032), ...[0.35, 0.7, 1].map((k) => drop(lerp(Z0 + 0.1, Z1, k), s, lerp(0.08, 0.072, k), lerp(0.115, 0.1, k), lerp(0.032, 0.029, k)))], false, true)), 50); };
   detail("gear_leg_fairing", "main_gear_strut", [[both(legCover), M.paint]], { system: "gear", explode: [0.3, -0.04, 0], look: [0.7, -0.1, 0.9] });
 
-  // the axle: a stub that points outboard from the plate at the foot of the leg, a thread and a slotted nut at its outer end
-  const axle = (s) => merge([turned([[0, 0.119], [0.0505, 0.119], [0.0538, 0.1165], [0.0538, 0.1], [0.026, 0.0995], [0.022, 0.085], [0.0185, 0.08], [0.0185, -0.05], [0.0145, -0.052], [0.0145, -0.083], [0.012, -0.085], [0, -0.085]], s, 20),
-    turned([[0.0145, -0.068], [0.024, -0.068], [0.024, -0.08], [0.0145, -0.08]], s, 6), ...[45, 135, 225, 315].map((a) => pin(0.0055, 0.008, 6, 0.04, a, 0.1215, s))]);
+  // the axle: a stub that points outboard from the plate at the foot of the leg, a spacer that passes through the grease seal, a thread and a nut at its outer end;
+  // the four bolts of the plate also hold the torque plate of the brake, on the wheel's side
+  const axle = (s) => merge([turned([[0, 0.119], [0.0505, 0.119], [0.0538, 0.1165], [0.0538, 0.1048], [0.026, 0.1048], [0.026, 0.0965], [0.022, 0.085], [0.0185, 0.08], [0.0185, -0.0692], [0.0198, -0.0692], [0.0198, -0.0775], [0.0145, -0.0775], [0.0145, -0.092], [0.012, -0.094], [0, -0.094]], s, 18),
+    turned([[0.0145, -0.0778], [0.024, -0.0778], [0.024, -0.089], [0.0145, -0.089]], s, 6), ...[45, 135, 225, 315].flatMap((a) => [pin(0.0055, 0.008, 6, 0.04, a, 0.1215, s), pin(0.0055, 0.0046, 6, 0.04, a, 0.0975, s)])]);
   pair("main_axle", ["main_wheel_tire", "main_wheel_tire"], (s) => [[axle(s), M.metal]], { system: "gear", internal: true, explode: [0, -0.04, -0.45], look: [-0.3, 0.05, -1] });
 
-  // the outer half of the split wheel: the flange that holds the tyre's bead, the drum that goes under the tyre, the web with its through bolts, the boss for the bearing
-  const half = (s) => merge([turned([[0.0305, -0.066], [0.041, -0.066], [0.047, -0.054], [0.088, -0.0525], [0.106, -0.0665], [0.1185, -0.0665], [0.1185, -0.061], [0.1055, -0.05], [0.1015, 0], [0.095, 0], [0.092, -0.04], [0.045, -0.043], [0.041, 0], [0.0305, 0], [0.0305, -0.066]], s, 24),
-    ...[90, 210, 330].map((a) => pin(0.0085, 0.009, 6, 0.071, a, -0.057, s))]);
+  // the outer half of the split wheel: the flange that holds the tyre's bead, the drum that goes under the tyre, the web, the boss for the bearing and its grease seal; inside the boss a shoulder on which the bearing's cup sits
+  const half = (s) => turned([[0.0305, -0.0765], [0.041, -0.0765], [0.0425, -0.06], [0.047, -0.054], [0.088, -0.0525], [0.106, -0.0665], [0.1185, -0.0665], [0.1185, -0.061], [0.1055, -0.05], [0.1015, 0], [0.095, 0], [0.092, -0.04], [0.045, -0.043], [0.041, 0], [0.0278, 0], [0.0278, -0.053], [0.0305, -0.053], [0.0305, -0.0765]], s, 22);
   pair("wheel_half", ["main_wheel_tire", "main_wheel_tire"], (s) => [[half(s), M.metal]], { system: "gear", internal: true, explode: [0, 0, 0.42], look: [0.6, 0.25, 1] });
+  // the bolts that hold the two halves together: they pass through both webs, a washer under the head and under the nut; the nuts are on the brake's side
+  const tie = (s) => merge([90, 210, 330].flatMap((a) => [pin(0.0085, 0.007, 6, 0.071, a, -0.0585, s), pin(0.0098, 0.0018, 14, 0.071, a, -0.0543, s), pin(0.0046, 0.1165, 10, 0.071, a, 0.0045, s), pin(0.0098, 0.0018, 14, 0.071, a, 0.0479, s), pin(0.0082, 0.0085, 6, 0.071, a, 0.0531, s)]));
+  pair("wheel_tie_bolt", ["wheel_half", "wheel_half_l"], (s) => [[tie(s), M.metal]], { system: "gear", internal: true, explode: [0, 0, 0.15], look: [1, 0.35, 0.75] });
 
-  // the outer tapered roller bearing: cone, rollers in their cage, and the cup that sits in the boss
-  const roll = (s) => merge([turned([[0.0188, -0.069], [0.0225, -0.069], [0.0212, -0.052], [0.0188, -0.052], [0.0188, -0.069]], s, 16), turned([[0.0302, -0.068], [0.0302, -0.053], [0.0272, -0.053], [0.0288, -0.068], [0.0302, -0.068]], s, 16),
-    ...Array.from({ length: 12 }, (_, i) => { const a = i * 30, p = P(0.0252, a, -0.0605, s), q = P(0.0242, a, -0.0525, s), o = P(0.0262, a, -0.0685, s); return sweep([o, p, q], (k) => [lerp(0.0034, 0.0029, k), lerp(0.0034, 0.0029, k)], [Math.cos(rad(a)), Math.sin(rad(a)), 0], 6); })]);
+  // the outer tapered roller bearing: cone and rollers in their cage
+  const roll = (s) => merge([turned([[0.0188, -0.069], [0.0225, -0.069], [0.0212, -0.052], [0.0188, -0.052], [0.0188, -0.069]], s, 16),
+    ...Array.from({ length: 12 }, (_, i) => { const a = i * 30, p = P(0.0249, a, -0.0605, s), q = P(0.024, a, -0.0525, s), o = P(0.0258, a, -0.0685, s); return sweep([o, p, q], (k) => [lerp(0.0032, 0.0028, k), lerp(0.0032, 0.0028, k)], [Math.cos(rad(a)), Math.sin(rad(a)), 0], 6); })]);
   pair("wheel_bearing", ["main_wheel_tire", "main_wheel_tire"], (s) => [[roll(s), M.metal]], { system: "gear", internal: true, explode: [0, 0, 0.3], look: [0.45, 0.2, 1] });
+
+  // the bearing's cup: a hardened ring pressed into the boss of the wheel half, its inner face a cone on which the rollers run
+  pair("bearing_cup", ["wheel_bearing", "wheel_bearing_l"], (s) => [[turned([[0.0305, -0.0672], [0.0305, -0.0536], [0.0299, -0.053], [0.0271, -0.053], [0.0291, -0.068], [0.0298, -0.068], [0.0305, -0.0672]], s, 28, 25), M.metal]], { system: "gear", internal: true, explode: [0, 0, 0.042], look: [0.55, 0.2, 1] });
+  // the grease seal outside the bearing: a felt ring between two thin metal rings, held in the mouth of the boss by a snap ring; the axle's spacer turns in the felt
+  const seal = (s) => [[merge([turned([[0.0215, -0.0694], [0.0302, -0.0694], [0.0302, -0.0702], [0.0215, -0.0702], [0.0215, -0.0694]], s, 20), turned([[0.0225, -0.0738], [0.0302, -0.0738], [0.0302, -0.0746], [0.0225, -0.0746], [0.0225, -0.0738]], s, 20), arc([[0.0284, -0.0748], [0.0306, -0.0748], [0.0306, -0.0761], [0.0284, -0.0761]], 105, 435, s, 16)]), M.metal],
+    [turned([[0.02, -0.0704], [0.0298, -0.0704], [0.0298, -0.0736], [0.02, -0.0736], [0.02, -0.0704]], s, 20), M.dark]];
+  pair("grease_seal", ["wheel_bearing", "wheel_bearing_l"], seal, { system: "gear", internal: true, explode: [0, 0, 0.2], look: [0.55, 0.2, 1] });
+
+  // the inner tube: a closed rubber ring that fills the tyre and rests on the drum of the wheel; its valve leaves it through a thick round patch on the wheel's side
+  const inner = (s) => { const S = (r, w) => P(r, -48, w, s); return merge([turned(ringOf(0.1565, 0.055, 0, 11, 0.0605), s, 24), sweep([S(0.1144, -0.029), S(0.1092, -0.0321)], [0.0128, 0.0128], [0, 0, 1], 14), sweep([S(0.11, -0.0316), S(0.0855, -0.0452)], (k) => [lerp(0.0085, 0.0066, k), lerp(0.0085, 0.0066, k)], [0, 0, 1], 10)]); };
+  pair("inner_tube", ["main_wheel_tire", "main_wheel_tire"], (s) => [[inner(s), M.rubber]], { system: "gear", internal: true, explode: [0, 0, 0.22], look: [0.55, 0.2, 1] });
 
   // the valve of the inner tube comes out through a hole in the outer wheel half
   const valve = (s) => { const S = (r, w0, w1, seg = 10) => { const p = P(0.083, -48, (w0 + w1) / 2, s); return at(cyl(r, r, Math.abs(w1 - w0), seg), p[0], p[1], p[2], HP, 0, 0); }; return [[merge([S(0.0065, -0.046, -0.06), S(0.0042, -0.06, -0.074)]), M.rubber], [merge([S(0.0036, -0.074, -0.08), S(0.0048, -0.08, -0.092)]), M.metal]]; };
@@ -53,14 +73,33 @@ export function gear(K) {
   const disc = (s) => merge([turned([[0.028, 0.0502], [0.0478, 0.0502], [0.0478, 0.0988], [0.0868, 0.0988], [0.0868, 0.0855], [0.0525, 0.0855], [0.0525, 0.046], [0.028, 0.046], [0.028, 0.0502]], s, 30),
     ...[90, 210, 330].map((a) => pin(0.0055, 0.005, 6, 0.038, a, 0.0522, s))]);
   pair("brake_disc", ["disc_brake", "disc_brake"], (s) => [[disc(s), M.metal]], { system: "gear", internal: true, explode: [0, 0, -0.3], look: [0.7, 0.2, -1], always: true });   // always: it is the only disc drawn
-  const pads = (s) => merge([arc(slab(0.0542, 0.0855, 0.099, 0.1065), -28, 63, s), arc(slab(0.0542, 0.0855, 0.0785, 0.0853), -28, 63, s)]);
-  const rivets = (s) => merge([[0.103, 0.0088], [0.0817, 0.0088]].flatMap(([w, l]) => [[-20, 0.065], [5, 0.077], [30, 0.065], [52, 0.077]].map(([a, q]) => pin(0.0035, l, 8, q, a, w, s))));
+  // each lining is narrower at its two ends: there the anchor bolts of the caliper pass, in the lugs of the torque plate
+  const AN = [-14, 58], AQ = 0.062, padIn = (a) => (a < -0.9 || a > 44.9 ? 0.0742 : 0.0542), pad = (w0, w1, s) => { const A = [-28, -21, -14, -7, -1, -0.8, 8, 17, 26, 35, 44.8, 45, 51, 57, 63]; return solid(outward(ringSoup(A.map((a) => slab(padIn(a), 0.0855, w0, w1).map(([r, w]) => P(r, a, w, s))))), 35); };
+  const pads = (s) => merge([pad(0.099, 0.1065, s), pad(0.0785, 0.0853, s)]);
+  const rivets = (s) => merge([[0.103, 0.0088], [0.0817, 0.0088]].flatMap(([w, l]) => [[-20, 0.0798], [5, 0.077], [38, 0.062], [55, 0.0798]].map(([a, q]) => pin(0.0035, l, 8, q, a, w, s))));
   detail("brake_lining", "disc_brake", [[both(pads), M.dark], [both(rivets), M.metal]], { system: "gear", internal: true, explode: [0.26, -0.2, 0], look: [0.9, -0.75, -0.55] });
+  const PIS = [0.082, 22];   // the cylinder of the caliper: how far from the axle, and at which angle
   const lo = (a) => Math.max(0.0535, 0.0325 / Math.cos(rad(a))), inlet = 4;   // lo: the caliper's inner edge clears the axle's plate and the leg; inlet: the angle where the hose goes in
   const caliper = (s) => merge([arc((a) => slab(lo(a), 0.112, 0.11, 0.128), -19, 63, s, 10), arc((a) => slab(lo(a), 0.1, 0.1067, 0.11), -21, 63, s, 10),   // the body that holds the pistons, and the pressure plate
-    arc((a) => [[0.086, 0.128], [0.106, 0.128], [0.103, 0.137], [0.09, 0.137]], -12, 56, s), arc(slab(0.0885, 0.112, 0.0725, 0.1105), -5, 63, s), arc((a) => slab(lo(a), 0.112, 0.0725, 0.0783), -21, 63, s, 10),   // the fluid gallery, the bridge over the disc's edge, the back plate
-    pin(0.015, 0.014, 16, 0.082, 22, 0.133, s), ...[-14, 58].map((a) => pin(0.0085, 0.022, 12, 0.062, a, 0.132, s)), ...[2, 22, 42].map((a) => pin(0.005, 0.006, 6, 0.106, a, 0.131, s))]);
+    arc((a) => [[0.086, 0.128], [0.106, 0.128], [0.103, 0.137], [0.09, 0.137]], -12, 56, s), arc(slab(0.0885, 0.112, 0.0725, 0.1105), -5, 63, s), arc((a) => slab(lo(a), 0.112, 0.0725, 0.0783), -21, 63, s, 10),   // the fluid gallery, the bridge over the disc's edge, the back plate; the cylinder's cover; the two anchor bolts with their nuts; the bolts of the back plate
+    pin(0.0195, 0.014, 16, ...PIS, 0.133, s), ...AN.flatMap((a) => [pin(0.0058, 0.029, 8, AQ, a, 0.1138, s), pin(0.0092, 0.0075, 6, AQ, a, 0.1318, s), pin(0.0052, 0.004, 8, AQ, a, 0.1373, s)]), ...[2, 22, 42].map((a) => pin(0.005, 0.006, 6, 0.106, a, 0.131, s))]);
   detail("brake_caliper", "disc_brake", [[both(caliper), M.metal]], { system: "gear", internal: true, explode: [0.32, 0.1, 0], look: [0.9, -0.1, -0.6] });
+
+  // from far away, when the small parts are not drawn, the brake is a plain saddle over the disc's edge: it stays inside the caliper
+  redraw("disc_brake", both((s) => arc(slab(0.1025, 0.1105, 0.0735, 0.1265), -4, 61, s, 6)));
+  // inside the caliper: a round piston that pushes the pressure plate, hollow behind, with a groove round it for the O-ring that keeps the fluid in the cylinder
+  const pis = (s) => turnedAt(...PIS, [[0, 0.1103], [0.0158, 0.1103], [0.0172, 0.1115], [0.0172, 0.1172], [0.0142, 0.1174], [0.0142, 0.1222], [0.0172, 0.1224], [0.0172, 0.1268], [0.0162, 0.1276], [0.011, 0.1276], [0.011, 0.1175], [0, 0.1175]], s, 22, 30);
+  pair("brake_piston", ["disc_brake", "disc_brake"], (s) => [[pis(s), M.metal]], { system: "gear", internal: true, explode: [0.32, 0.1, 0.085], look: [0.9, 0.3, -0.6] });
+  pair("brake_piston_seal", ["disc_brake", "disc_brake"], (s) => [[turnedAt(...PIS, ringOf(0.0161, 0.0022, 0.1198, 8), s, 26), M.rubber]], { system: "gear", internal: true, explode: [0.32, 0.1, 0.125], look: [0.9, 0.3, -0.6] });
+  // the torque plate: bolted to the plate of the axle, it carries the caliper: the two anchor bolts slide in bushings in its two lugs
+  const torque = (s) => { const w0 = 0.1, w1 = 0.1046, R0 = 0.0278, R1 = 0.0535, RL = 0.0108, lug = (d) => { const c = AQ * Math.cos(rad(d)); return Math.max(R1, c + Math.sqrt(Math.max(0, RL * RL - AQ * AQ + c * c))); };
+    // its outline, [angle, radius]: the round hub, and from it a straight edge to the far side of each lug
+    const far = [0, 3.4, 6.4].map((d) => [d, lug(d)]).concat([[46.5, R1]]), near = [3.4, 6.4, 9, 10].map((d) => [d, lug(d)]), L = [...far.map(([d, r]) => [AN[0] - d, r]).reverse(), ...near.map(([d, r]) => [AN[0] + d, r]), ...steps(AN[0] + 14, AN[1] - 14, 4).map((g) => [g, R1]), ...near.map(([d, r]) => [AN[1] - d, r]).reverse(), ...far.map(([d, r]) => [AN[1] + d, r]), ...steps(AN[1] + 46.5, 360 + AN[0] - 46.5, 9).slice(1).map((g) => [g, R1])];
+    return [merge([solid(outward(ringSoup(L.map(([g, r]) => slab(R0, r, w0, w1).map(([q, w]) => P(q, g, w, s))), false, false)), 35), ...AN.map((a) => turnedAt(AQ, a, [[0.006, 0.0994], [0.0084, 0.0994], [0.0084, 0.1064], [0.006, 0.1064], [0.006, 0.0994]], s, 14))]), M.metal]; };
+  pair("brake_torque_plate", ["disc_brake", "disc_brake"], (s) => [torque(s)], { system: "gear", internal: true, explode: [0, 0, -0.37], look: [0.7, 0.1, -1] });
+  // the bleeder: a small hollow screw with a nipple at the low end of the caliper's passage, and its dust cap
+  const bleed = (s) => { const a = -12, t = [Math.sin(rad(a)), -Math.cos(rad(a))], q = P(0.0955, a, 0.1335, s), S = (r, k0, k1, seg = 10, r1 = r) => sweep([k0, k1].map((k) => [q[0] + t[0] * k, q[1] + t[1] * k, q[2]]), (k) => [lerp(r, r1, k), lerp(r, r1, k)], [0, 0, 1], seg); return [[merge([S(0.0036, -0.006, 0.004), S(0.0062, 0.003, 0.0095, 6), S(0.0036, 0.0095, 0.0135), S(0.0044, 0.0135, 0.0165, 10, 0.003)]), M.metal], [merge([S(0.0056, 0.0165, 0.025, 12, 0.005), S(0.0036, 0.025, 0.0275, 10)]), M.rubber]]; };
+  pair("brake_bleeder", ["disc_brake", "disc_brake"], bleed, { system: "gear", internal: true, explode: [0.32, 0.02, 0], look: [1, -0.3, -0.42] });
 
   // the brake line: a metal tube along the back of the leg, then a rubber hose under the leg to the caliper, with a fitting at each end of the hose
   const lineP = (s) => { const back = (z, r) => { const p = leg(z, s); return [p[0] - r, p[1], p[2]]; }, H = (x, y, w) => [MX + x, RM + y, (MZ - w) * s], z1 = MZ - 0.26, e = back(z1, 0.062), f = back(z1 + 0.024, 0.0605);
@@ -71,8 +110,16 @@ export function gear(K) {
 
   // the nose strut's piston: the bright tube that slides in the strut's cylinder; the part that shows is the one the drawn strut shows, the rest is inside
   const along = (q, k) => [q[0] + nDir.x * k, q[1] + nDir.y * k, 0], shows = Math.hypot(nLow[0] - nMid[0], nLow[1] - nMid[1]);
-  const rod = merge([sweep([along(nMid, -0.17), along(nMid, shows + 0.001)], [0.0218, 0.0218], [0, 0, 1], 20), ...[[-0.172, -0.155, 0.029], [-0.09, -0.06, 0.029]].map(([a, b, r]) => sweep([along(nMid, a), along(nMid, b)], [r, r], [0, 0, 1], 20))]);
+  // a turned shape about the strut's axis: profile [r, k], k metres down from the mouth of the cylinder
+  const down = (prof, seg = 20, crease) => at(lathe(prof.map(([r, k]) => [r, -k]), seg, "y", crease), nMid[0], nMid[1], 0, 0, 0, Math.atan2(nDir.x, -nDir.y));
+  const rod = down([[0.0186, -0.172], [0.029, -0.172], [0.029, -0.155], [0.0218, -0.155], [0.0218, -0.09], [0.029, -0.09], [0.029, -0.06], [0.0218, -0.06], [0.0218, shows + 0.001], [0, shows + 0.001], [0, 0.02], [0.0186, 0.02], [0.0186, -0.172]], 22);
   detail("nose_strut_piston", "nose_gear_strut", [[rod, M.metal]], { system: "gear", internal: true, explode: [nDir.x, nDir.y, 0].map((v) => +(v * 0.17).toFixed(3)), look: [0.8, 0.4, -1] });   // it slides out of the cylinder along its own axis, as far as the fork
+  // the orifice: a tube that hangs from the top of the cylinder into the hollow piston, and at its foot a plate with one small hole; the fluid must pass that hole when the piston moves
+  const orif = down([[0.0118, -0.187], [0.0315, -0.187], [0.0315, -0.1815], [0.0148, -0.1815], [0.0148, -0.108], [0.0178, -0.1075], [0.0178, -0.1025], [0.0168, -0.1015], [0.0085, -0.1015], [0.0042, -0.1045], [0.0042, -0.1075], [0.0118, -0.1085], [0.0118, -0.187]], 20, 30);
+  detail("strut_orifice", "nose_gear_strut", [[orif, M.metal]], { system: "gear", internal: true, explode: [nDir.x, nDir.y, 0].map((v) => +(v * -0.1).toFixed(3)), look: [0.75, -0.55, -1] });
+  // the seals in the mouth of the cylinder, round the piston: an O-ring, under it (away from the pressure) the back-up ring that supports it, and at the mouth the wiper that keeps dirt out
+  const back = (k) => down([[0.0222, k], [0.0312, k], [0.0312, k + 0.0035], [0.0222, k + 0.0035], [0.0222, k]], 18);
+  detail("strut_seal", "nose_gear_strut", [[merge([down(ringOf(0.0267, 0.0046, -0.0365, 8), 18), down([[0.0222, -0.0135], [0.0312, -0.0135], [0.0312, -0.0045], [0.0258, -0.0045], [0.0222, 0.0005], [0.0222, -0.0135]], 18)]), M.rubber], [back(-0.0312), M.plate]], { system: "gear", internal: true, explode: [nDir.x, nDir.y, 0].map((v) => +(v * 0.085).toFixed(3)), look: [0.8, 0.45, -1] });
 
   // ---- what hangs on the nose strut and on the legs
   // a point of the nose strut: k metres along its axis from q (plus: down), b metres behind the axis
@@ -94,8 +141,20 @@ export function gear(K) {
   const bolt = (p, r, z) => merge([across(r * 0.62, -z - 0.004, z + 0.007, p, 10), across(r, -z - 0.005, -z, p, 6), across(r, z, z + 0.005, p, 6)]);
   detail("torque_links", "nose_gear_strut", [[merge([linkU, linkL, across(0.0157, -0.0213, 0.0213, jA, 18)]), M.plate], [merge([bolt(jU, 0.0088, 0.0295), bolt(jL, 0.0072, 0.0268), bolt(jA, 0.0092, 0.0213)]), M.metal]], { system: "gear", explode: [-0.24, 0.02, 0], look: [-0.5, 0.24, -1] });
 
-  // where the tow bar takes hold: a collar with a wider foot just over the wheel's fairing, a lug behind it for the lower torque link, and a short pin with a head on each side
-  const col = merge([sweep([nAt(nLow, -0.034), nAt(nLow, -0.0305), nAt(nLow, 0.004)], (k) => (k < 0.1 ? [0.0285, 0.0285] : [0.0325, 0.0325]), [0, 0, 1], 20), sweep([nAt(nLow, -0.0045), nAt(nLow, -0.002), nAt(nLow, 0.014)], (k) => (k < 0.1 ? [0.0305, 0.05] : [0.0325, 0.0525]), [0, 0, 1], 20), arm([[nAt(nLow, -0.02, 0.026), 0.0125, 0.0125], [jL, 0.0125, 0.0098]]), across(0.0104, -0.0148, 0.0148, jL, 16)]), tp = nAt(nLow, -0.0185);
+  // the shimmy damper lies beside the strut: its body is held by an arm on the cylinder, and its shaft ends in an eye, bolted to the lug of the collar that turns with the wheel.
+  // t metres along it from its middle, plus toward the tail; the eye is level with the strut's axis
+  const DT = Math.PI / 2.4, DC = [nMid[0] + 0.03, nMid[1] + 0.03, 0.07], dAt = (t, y = 0, z = 0) => [DC[0] - Math.sin(DT) * t + Math.cos(DT) * y, DC[1] + Math.cos(DT) * t + Math.sin(DT) * y, DC[2] + z], damp = (prof, seg = 16, crease) => at(lathe(prof, seg, "y", crease), ...DC, 0, 0, DT);
+  const eyeT = (() => { let t = 0; for (let i = 0; i < 40; i++) { const p = dAt(t), k = (p[1] - nMid[1]) / nDir.y; t += (p[0] - (nMid[0] + nDir.x * k)) * 0.8; } return t; })(), eye = dAt(eyeT);
+  redraw("shimmy_damper", merge([damp([[0, -0.092], [0.0115, -0.092], [0.0178, -0.09], [0.0178, -0.077], [0.016, -0.076], [0.016, -0.004], [0.0178, -0.003], [0.0178, 0.008], [0.0115, 0.01], [0, 0.01]], 18, 30),
+    sweep([nAt(nMid, -0.05, -0.02, 0.022), dAt(-0.03, 0, -0.024), dAt(-0.045, 0, -0.012)], [0.0125, 0.006], [0, 1, 0], 10)]));
+  const turnZ = Math.atan2(nDir.x, -nDir.y), onEye = (g, h) => at(g, eye[0] - nDir.x * h, eye[1] - nDir.y * h, eye[2], 0, 0, turnZ);
+  const shaft = merge([damp([[0, -0.105], [0.0036, -0.105], [0.0045, -0.104], [0.0045, -0.046], [0.0128, -0.046], [0.0136, -0.045], [0.0136, -0.0425], [0.0118, -0.042], [0.0118, -0.038], [0.0136, -0.0375], [0.0136, -0.035], [0.0128, -0.034], [0.0045, -0.034], [0.0045, eyeT - 0.007], [0, eyeT - 0.007]], 16, 30), onEye(cyl(0.0092, 0.0092, 0.0096, 14), 0),
+    onEye(cyl(0.0066, 0.0066, 0.0042, 6), 0.0069), onEye(cyl(0.0062, 0.0062, 0.0036, 6), -0.0128)]);   // the bolt through the eye: its head over it, its nut under the lug
+  detail("shimmy_piston", "shimmy_damper", [[shaft, M.metal], [merge([damp(ringOf(0.0126, 0.0017, -0.04, 6), 16), ...[1, -1].map((f) => at(cyl(0.0017, 0.0017, 0.0126, 8), ...dAt(-0.04, 0.0085 * f), 0, 0, DT))]), M.dark]], { system: "gear", internal: true, explode: [-0.145, 0.039, 0], look: [-0.2, 0.45, 1] });
+
+  // where the tow bar takes hold: a collar with a wider foot just over the wheel's fairing, a lug behind it for the lower torque link, beside it a lug that rises to the eye of the shimmy damper, and a short pin with a head on each side
+  const kE = (eye[1] - nMid[1]) / nDir.y + 0.005, k0 = shows - 0.0345, flat = (ka, kb, za, zb) => { const k = (ka + kb) / 2; return at(box(0.018, kb - ka, zb - za), nMid[0] + nDir.x * k, nMid[1] + nDir.y * k, (za + zb) / 2, 0, 0, turnZ); };
+  const col = merge([flat(kE, kE + 0.006, 0.04, 0.0795), flat(kE + 0.006, k0, 0.04, 0.046), flat(k0, k0 + 0.0055, 0.0215, 0.046), sweep([nAt(nLow, -0.034), nAt(nLow, -0.0305), nAt(nLow, 0.004)], (k) => (k < 0.1 ? [0.0285, 0.0285] : [0.0325, 0.0325]), [0, 0, 1], 20), sweep([nAt(nLow, -0.0045), nAt(nLow, -0.002), nAt(nLow, 0.014)], (k) => (k < 0.1 ? [0.0305, 0.05] : [0.0325, 0.0525]), [0, 0, 1], 20), arm([[nAt(nLow, -0.02, 0.026), 0.0125, 0.0125], [jL, 0.0125, 0.0098]]), across(0.0104, -0.0148, 0.0148, jL, 16)]), tp = nAt(nLow, -0.0185);
   detail("tow_bar_pins", "nose_gear_fork", [[merge([col, ...[1, -1].map((s) => across(0.0125, 0.026 * s, 0.038 * s, tp))]), M.plate], [merge([1, -1].flatMap((s) => [across(0.0068, 0.036 * s, 0.056 * s, tp, 12), across(0.0098, 0.056 * s, 0.061 * s, tp, 12)])), M.metal]], { system: "gear", explode: [0.3, 0.05, 0], look: [0.7, 0.4, -1] });
 
   // the nose wheel's axle: a rod through both legs of the fork and the hub, a spacer on each side of the hub, a washer and a thin nut outside each leg, all inside the wheel's fairing
@@ -126,6 +185,11 @@ export function gear(K) {
     return [merge([solid(outward(ringSoup([wrap(z0), wrap(z1), wrap(z1, 0.004), wrap(z0, 0.004), wrap(z0)], false, false)), 35), rib(X - 0.036), rib(X + 0.036), pan, lip, cup]), merge([at(box(2 * W - 0.014, 0.0022, D - 0.014), X, y + 0.0009, (zi + D / 2) * s), ...[-2, -1, 0, 1, 2].map((k) => at(box(2 * W - 0.022, 0.0026, 0.0055), X, y + 0.0028, (zi + D / 2 + k * 0.0145) * s))])]; };
   const st = [step(1), step(-1)];
   detail("cabin_step", "main_gear_strut", [[merge([st[0][0], st[1][0]]), M.plate], [merge([st[0][1], st[1][1]]), M.dark]], { system: "structure", explode: [0.06, 0.26, 0], look: [0.55, 0.55, 0.95] });
+
+  // inside each brake master cylinder: the rod the toe pedal pushes down, the piston with its O-ring, and under it the spring that brings it back
+  const master = (z) => { const C = [pedX - 0.02, 0.88, z], L = (prof, seg, crease) => at(lathe(prof, seg, "y", crease), ...C, 0, 0, 0.5), H = steps(0, 1, 25).map((k) => { const g = k * 4.5 * 2 * Math.PI, q = V(0.0088 * Math.cos(g), lerp(-0.054, -0.014, k), 0.0088 * Math.sin(g)).applyAxisAngle(V(0, 0, 1), 0.5); return [C[0] + q.x, C[1] + q.y, C[2] + q.z]; });
+    return [merge([L([[0, -0.012], [0.0118, -0.012], [0.0118, -0.007], [0.0095, -0.0065], [0.0095, -0.0025], [0.0118, -0.002], [0.0118, 0.002], [0.0068, 0.003], [0.0068, 0.016], [0.0042, 0.017], [0.0042, 0.0635], [0, 0.0635]], 10, 30), sweep(H, [0.0013, 0.0013], [-Math.sin(0.5), Math.cos(0.5), 0], 4)]), L(ringOf(0.0108, 0.0021, -0.0045, 5), 10)]; }, mc = [-0.36, -0.18].map(master);
+  detail("master_cylinder_piston", "brake_master_cylinder", [[merge(mc.map((q) => q[0])), M.metal], [merge(mc.map((q) => q[1])), M.rubber]], { system: "gear", internal: true, explode: [-0.072, 0.132, 0], look: [0.35, 0.15, -1] });
 
   // ---- the low points: a tube from the bottom of the selector and of the strainer, down to a small valve in the bottom of the body that opens when a sampler cup pushes its stem
   const lowPoint = (from, x, z, r) => { const y = sectionAt(mx(x)).bot + (halfAt(sectionAt(mx(x)), sectionAt(mx(x)).bot + 0.004) < Math.abs(z) ? 0.002 : 0), D = (r0, a, b, seg = 14) => at(cyl(r0, r0, a - b, seg), x, y + (a + b) / 2, z);

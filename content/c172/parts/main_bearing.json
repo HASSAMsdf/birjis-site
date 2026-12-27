@@ -1,0 +1,114 @@
+{
+ "id": "main_bearing",
+ "no": 249,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "قشور المحامل الرئيسية",
+ "name_en": "Main bearing shells",
+ "function_ar": "قشرتان نصف دائريتين حول كل عنق رئيسي، يدور بينهما عمود المرفق على طبقة رقيقة من الزيت.",
+ "function_en": "Two half-round shells around each main journal, in which the crankshaft turns on a thin film of oil.",
+ "description_ar": "قشور المحامل الرئيسية (Main bearing shells, ATA 72) هي السطح الذي يدور فيه عمود المرفق. كل محمل قشرتان نصف دائريتين: واحدة تجلس في النصف الأيمن من علبة المرفق والأخرى في النصف الأيسر، فإذا جُمع النصفان اكتملت الحلقة حول العنق الرئيسي. وتحمل كل محمل عارضة داخلية هي جزء من جسم العلبة، فلا ينحني العمود تحت دفع المكابس. وهذا محمل انزلاقي بلا كرات ولا بكرات: وجه القشرة من معدن غير حديدي، كسبائك النحاس أو القصدير أو الرصاص، والزيت المضغوط يملأ الفراغ الرقيق بينه وبين العنق. ما دام الزيت موجوداً فالمعدنان لا يتلامسان، فإذا انقطع تلامسا وسخنا وتلفت القشرة في وقت قصير. وحين تهترئ القشرة يتسع الفراغ ويهرب منه الزيت أسرع، فقد يهبط الضغط على المقياس. ولا تُرى القشور والمحرك مجموع، فأخبارها تأتي مع الزيت: معدنها يظهر في التحليل وفي المرشح. مثال من الورشة: يُظهر تحليل الزيت ارتفاع النحاس والقصدير في عينتين متتاليتين، فيفتح الفني المرشح ويفحص طياته، ولا ينتظر حتى يهبط الضغط.",
+ "description_en": "The main bearing shells (ATA 72) are the surface in which the crankshaft turns. Each bearing is two half-round shells: one sits in the right half of the crankcase and the other in the left half, so when the halves are joined the ring around the main journal is complete. Each bearing is carried by an inner web that is part of the crankcase itself, so the shaft does not bend under the push of the pistons. This is a plain bearing, without balls or rollers: the face of the shell is a nonferrous metal, such as alloys of copper, tin or lead, and pressurized oil fills the thin gap between it and the journal. As long as the oil is there the two metals do not touch; if it is lost they touch and heat up, and the shell is ruined in a short time. As a shell wears, the gap widens and oil escapes through it faster, so the pressure on the gauge may fall. The shells cannot be seen while the engine is assembled, so news of them comes with the oil: their metal shows up in the analysis and in the filter. A shop example: oil analysis shows copper and tin rising in two samples in a row, so the technician opens the filter and examines its pleats, and does not wait for the pressure to fall.",
+ "location_ar": "داخل علبة المرفق، حول الأعناق الرئيسية لعمود المرفق، نصفها في كل نصف من العلبة.",
+ "location_en": "Inside the crankcase, around the main journals of the crankshaft, with one half in each half of the case.",
+ "mesh_nodes": [
+  "main_bearing"
+ ],
+ "camera": {
+  "pos": [
+   2.01,
+   1.54,
+   0.33
+  ],
+  "target": [
+   1.79,
+   1.37,
+   0.02
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.3
+ ],
+ "inspection_ar": [
+  "تابع اتجاه ضغط الزيت وحرارته بين رحلة وأخرى: هبوط يتكرر بلا سبب ظاهر يُبحث عنه قبل الرحلة التالية.",
+  "عند كل تغيير زيت افتح المرشح وافحص طياته، وانظر إلى مصفاة الشفط: برادة غير معتادة توقف المحرك حتى يُعرف مصدرها.",
+  "قارن نتائج تحليل الزيت بما قبلها: ارتفاع النحاس والقصدير معاً قد يدل على اهتراء المحامل.",
+  "بعد ارتطام المروحة أو التوقف المفاجئ اتبع تعليمات الصانع، فقد يتضرر ما في الداخل ولا يظهر شيء من الخارج.",
+  "عند العَمرة افحص وجوه القشور والأعناق بحثاً عن الخدوش وآثار التمزق والاهتراء، وقارن القياسات بجدول حدود الصانع."
+ ],
+ "inspection_en": [
+  "Follow the trend of oil pressure and temperature from flight to flight: a repeated drop with no visible cause is investigated before the next flight.",
+  "At every oil change open the filter and examine its pleats, and look at the suction screen: unusual metal stops the engine until its source is known.",
+  "Compare oil analysis results with the earlier ones: copper and tin rising together may point to bearing wear.",
+  "After a propeller strike or a sudden stoppage follow the manufacturer's instructions, because the inside may be damaged with nothing showing outside.",
+  "At overhaul examine the faces of the shells and the journals for scores, galling and wear, and compare the measurements with the manufacturer's table of limits."
+ ],
+ "pilot_notes_ar": [
+  "بعد التشغيل انظر إلى ضغط الزيت أولاً: إن لم يظهر في المدة التي يحددها دليل الطيران فأطفئ المحرك وابحث عن السبب.",
+  "امنح المحرك وقت الإحماء الذي يذكره دليل الطيران قبل القدرة العالية، خصوصاً في الجو البارد."
+ ],
+ "pilot_notes_en": [
+  "After starting, look at the oil pressure first: if it does not show within the time given in the flight manual, stop the engine and find out why.",
+  "Give the engine the warm-up that the flight manual describes before high power, especially in cold weather."
+ ],
+ "related": [
+  "crankshaft",
+  "crankcase",
+  "crankcase_through_bolt",
+  "rod_bearing",
+  "crankshaft_oil_seal",
+  "oil_pump",
+  "oil_filter"
+ ],
+ "lessons": [
+  "E065",
+  "E063",
+  "E086",
+  "E087"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-7 – 1-8, Figure 1-6; p. 1-22"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-20"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, p. 8-1 – 8-2"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4 – 10-5, 10-9"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-2, 8-3, 8-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 – 7-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-26 (Starting Engine), p. 4-49 (Cold Weather Operation)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كل محمل رئيسي في محرك هذه الطائرة قشرتان، نصف في كل نصف من العلبة.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-8 يصف هذا التقسيم لعلبة تنقسم في مستوى العمود، وهو وصف عام. عدد المحامل وشكل المحمل الأمامي ومادته تُطابق مع الكتالوج، والمجسّم يرسم ثلاثة محامل."
+  },
+  {
+   "claim_ar": "اتساع الفراغ باهتراء القشور يخفض ضغط الزيت.",
+   "reason": "سلوك عام معروف للمحامل الانزلاقية، ولم أجده بنصه في كتب FAA التي قُرئت."
+  }
+ ]
+}

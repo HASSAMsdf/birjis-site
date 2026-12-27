@@ -1,0 +1,134 @@
+{
+ "id": "strut_attach_fitting",
+ "no": 371,
+ "section": 1,
+ "group": "CC",
+ "ata": "57",
+ "name_ar": "وصلة تثبيت الدعامة",
+ "name_en": "Strut attach fitting",
+ "function_ar": "وصلة تمسك طرف دعامة الجناح: السفلى عند قاعدة قائم الباب الأمامي، والعليا على العارضة الأمامية للجناح.",
+ "function_en": "A fitting that holds the end of the wing strut: the lower one at the base of the forward door post, the upper one on the front spar of the wing.",
+ "description_ar": "وصلة تثبيت الدعامة (Strut attach fitting, ATA 57) تمسك طرفي دعامة الجناح. السفلى على حاجز هيكلي عند قاعدة قائم الباب الأمامي، والعليا على العارضة الأمامية للجناح. الدعامة تنقل حمل الجناح في الطيران وعلى الأرض إلى الجسم، فكل ما تحمله يمر في هاتين الوصلتين. وفي الطيران يرفع الجناح الدعامة فيشدها. وعلى الأرض يضغطها وزن الجناح والوقود. فيتكرر تبدل الحمل على البرغي وثقبه مع كل رحلة. ولهذا يهتم الفني بشكل الثقب كما يهتم بالبرغي: إذا صار الثقب بيضوياً فمعناه أن المعدن حوله اهترأ أو انضغط. مثال من الورشة: وجد الطالب ثقباً أعرض قليلاً في اتجاه واحد، فاقترح توسيعه وتركيب برغي أكبر. رفض الفني، لأن التوسيع يأخذ من معدن الوصلة ويضعفها. الوصلة التي تلف ثقبها تُستبدل، إلا إذا وُجدت طريقة إصلاح معتمدة لها.",
+ "description_en": "The strut attach fitting (ATA 57) holds the two ends of the wing strut. The lower one is on a structural bulkhead at the base of the forward door post, and the upper one is on the front spar of the wing. The strut carries the wing load to the fuselage in flight and on the ground, so everything it carries passes through these two fittings. In flight the wing lifts the strut and pulls it. On the ground the weight of the wing and the fuel presses it. So the load on the bolt and its hole changes direction with every flight. This is why the technician cares about the shape of the hole as much as about the bolt: a hole that has become oval means that the metal around it has worn or been crushed. A shop example: a student found a hole slightly wider in one direction, and suggested enlarging it and fitting a bigger bolt. The technician refused, because enlarging takes metal away from the fitting and weakens it. A fitting with a damaged hole is replaced, unless there is an approved repair method for it.",
+ "location_ar": "على جانبي الجسم أسفل الزاوية الأمامية للباب، وتحت كل جناح عند العارضة الأمامية، داخل الغطاءين الانسيابيين لطرفي الدعامة.",
+ "location_en": "On both sides of the fuselage below the forward corner of the door, and under each wing at the front spar, inside the two fairings at the ends of the strut.",
+ "mesh_nodes": [
+  "strut_attach_fitting"
+ ],
+ "camera": {
+  "pos": [
+   0.76,
+   2.15,
+   2.95
+  ],
+  "target": [
+   0.3,
+   1.98,
+   2.52
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "ارفع الغطاءين الانسيابيين عن طرفي الدعامة، ونظّف الوصلة قبل الحكم عليها.",
+  "افحص الأذنين حول ثقب البرغي بعدسة مكبّرة: الشق يبدأ عادة من حافة الثقب أو من خدش حاد.",
+  "انظر إلى شكل الثقب والبرغي: ثقب بيضوي أو برغي فيه درجة أو أثر احتكاك لا يعود إلى الخدمة دون قرار من بيانات الصيانة.",
+  "ابحث عن التآكل حيث يلتقي معدنان مختلفان، وتأكد أن الماء لا يبقى حول الوصلة السفلى.",
+  "تأكد أن البرغي وصامولته مؤمّنان، وافحص القشرة والبرشام حول الوصلة: التجعد يعني أن الحمل زاد عليها.",
+  "اسند الجناح كما يطلب دليل الصيانة قبل فك أي برغي من طرفي الدعامة."
+ ],
+ "inspection_en": [
+  "Remove the two fairings from the ends of the strut, and clean the fitting before judging it.",
+  "Inspect the ears around the bolt hole with a magnifying glass: a crack usually starts at the edge of the hole or at a sharp scratch.",
+  "Look at the shape of the hole and the bolt: an oval hole, or a bolt with a step or rubbing marks, does not return to service without a decision from the maintenance data.",
+  "Look for corrosion where two different metals meet, and make sure that water does not stay around the lower fitting.",
+  "Make sure that the bolt and its nut are secured, and inspect the skin and rivets around the fitting: a wrinkle means that it was overloaded.",
+  "Support the wing as the maintenance manual requires before removing any bolt from the ends of the strut."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي قف عند طرفي الدعامة: تجعد في القشرة أو برشامة حولها طلاء متشقق يُبلَّغ قبل الطيران.",
+  "صوت طقطقة من طرف الدعامة عندما يهتز الجناح على الأرض ليس أمراً عادياً، فأخبر الصيانة.",
+  "لا تفك الغطاء الانسيابي بنفسك لترى الوصلة؛ اطلب ذلك من الفني."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around stop at both ends of the strut: a wrinkle in the skin, or a rivet with cracked paint around it, is reported before flight.",
+  "A clicking sound from the end of the strut when the wing rocks on the ground is not normal, so tell maintenance.",
+  "Do not remove the fairing yourself to see the fitting; ask the technician to do it."
+ ],
+ "related": [
+  "wing_strut",
+  "front_spar",
+  "door_post",
+  "strut_fairing_lower",
+  "strut_fairing_upper",
+  "wing_attach_fitting"
+ ],
+ "lessons": [
+  "E040",
+  "E028",
+  "E033",
+  "E015",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 3, p. 3-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-2, 4-85 – 4-86"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, par. 4-59 – 4-60, p. 4-40"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-19 – 6-22, p. 6-9 – 6-10"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الوصلتين: أذنان يدخل بينهما لسان الدعامة، وبرغي واحد يمر من الأمام إلى الخلف، والعليا صفيحة مبرشمة على وجه العارضة الأمامية ولها ذراع إلى الأذنين.",
+   "reason": "الدليلان يثبتان الوصلتين ومكانهما ولا يصفان شكلهما. الأذنان والبرغي واتجاهه والصفيحة وذراعها اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الدعامة مشدودة في الطيران ومضغوطة على الأرض.",
+   "reason": "ميكانيكا عامة: كتاب المعرفة يقول إن الدعامة تنقل حمل الطيران والأرض، وكتاب الهياكل يقول إن اتجاه القوى على الجناح ينعكس بعد الإقلاع. الجملة نفسها غير موجودة حرفياً."
+  },
+  {
+   "claim_ar": "في الوصلة ثقب بلا جلبة لا يجوز توسيعه.",
+   "reason": "القاعدة من AC 43.13 للوصلات التي صُممت بلا جلبة. هل في وصلة هذه الطائرة جلبة أم لا؟ لا مصدر عاماً يقول ذلك. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "هناك توجيه صلاحية عن الشقوق قرب وصلة الدعامة السفلى في طرازات أقدم.",
+   "reason": "رقمه المذكور في البطاقات الأخرى (AD 2020-18-01) قيد التحقق، ولم يدخل نص هذه البطاقة. يُفتح على قاعدة توجيهات FAA."
+  },
+  {
+   "claim_ar": "صوت الطقطقة عند طرف الدعامة علامة ارتخاء.",
+   "reason": "فهم عام بلا نص منشور؛ يراجعه مهندس صيانة."
+  }
+ ]
+}

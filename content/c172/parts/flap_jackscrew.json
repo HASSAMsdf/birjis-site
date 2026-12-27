@@ -1,0 +1,108 @@
+{
+ "id": "flap_jackscrew",
+ "no": 382,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "لولب دفع القلابات",
+ "name_en": "Flap jackscrew",
+ "function_ar": "لولب يديره محرك القلابات، فتسير عليه صامولة وتحوّل الدوران إلى دفع وسحب.",
+ "function_en": "A screw turned by the flap motor; a nut travels along it and changes rotation into push and pull.",
+ "description_ar": "لولب دفع القلابات (Flap jackscrew, ATA 27) يحوّل دوران محرك القلابات إلى حركة مستقيمة. والمبدأ واحد في كل لولب وصامولة: إذا دار اللولب ومُنعت الصامولة من الدوران سارت على سنّه. هنا يدور اللولب عند صندوق التروس، والصامولة تدفع أنبوباً أو تسحبه، والأنبوب يدير المرفق، والمرفق يحرك القلاب. ودورة كاملة لا تقدّم الصامولة إلا بمقدار خطوة السن، ولهذا تكبر القوة وتبطؤ الحركة. وللولب فائدة ثانية: ضغط الهواء على القلاب لا يديره بسهولة إلى الخلف، فيبقى القلاب في موضعه بعد أن يتوقف المحرك. لكن السن يحمل ذلك كله بالاحتكاك، فعمره من نظافته وتشحيمه. مثال من خارج هذه الطائرة: يروي كتاب الصيانة العامة حادث طائرة نقل تآكل فيها سن صامولة لولب الموازنة لأن تشحيمه لم يكفِ، حتى انهار السن في الطيران وفُقدت السيطرة. اللولب هنا أصغر، والدرس واحد: السن الجاف يتآكل بصمت.",
+ "description_en": "The flap jackscrew (ATA 27) changes the rotation of the flap motor into straight movement. The principle is the same in every screw and nut: if the screw turns and the nut is kept from turning, the nut travels along the thread. Here the screw turns at the gearbox, the nut pushes or pulls a tube, the tube turns the bellcrank, and the bellcrank moves the flap. One full turn moves the nut only by the pitch of the thread, so the force becomes large and the movement slow. The screw has a second benefit: air pressure on the flap does not easily turn it backward, so the flap stays in its position after the motor stops. But the thread carries all this by friction, so its life comes from being clean and lubricated. An example from outside this airplane: the general maintenance handbook tells of an accident of a transport airplane in which the nut thread of the trim jackscrew wore because its lubrication was not sufficient, until the thread failed in flight and control was lost. The screw here is smaller, and the lesson is the same: a dry thread wears in silence.",
+ "location_ar": "داخل الجناح أمام القلاب، ممتد على طول الجناح من صندوق تروس المحرك إلى مرفق القلابات.",
+ "location_en": "Inside the wing ahead of the flap, lying along the wing from the gearbox of the motor to the flap bellcrank.",
+ "mesh_nodes": [
+  "flap_jackscrew"
+ ],
+ "camera": {
+  "pos": [
+   -0.93,
+   2.71,
+   2.11
+  ],
+  "target": [
+   -0.61,
+   1.99,
+   1.71
+  ]
+ },
+ "explode": [
+  0,
+  -0.16,
+  0
+ ],
+ "inspection_ar": [
+  "والطاقة مقطوعة، نظّف السن وانظر إليه على طوله: لا سن حاد أو مكسور، ولا برادة معدن في الشحم.",
+  "حرّك الصامولة باليد على اللولب: ارتخاء واضح يعني تآكلاً يُقاس حسب دليل الصيانة.",
+  "شحّم بالمادة التي يحددها الدليل فقط، بعد إزالة الشحم القديم.",
+  "افحص استقامة الأنبوب ووصلته بالمرفق: مسمار ودبوس تأمين في مكانهما.",
+  "راقب نهايتي الحركة: تتوقف الصامولة قبل آخر السن في الإنزال وفي الرفع."
+ ],
+ "inspection_en": [
+  "With power removed, clean the thread and look along all of it: no sharp or broken thread, and no metal particles in the grease.",
+  "Try to rock the nut on the screw by hand: clear play means wear, which is measured as the maintenance manual sets.",
+  "Lubricate only with the material the manual sets, after the old grease is removed.",
+  "Check that the tube is straight, and its joint at the bellcrank: pin and cotter pin in place.",
+  "Watch both ends of the travel: the nut stops before the end of the thread, extending and retracting."
+ ],
+ "pilot_notes_ar": [
+  "حركة القلابات أبطأ من المعتاد أو صوت احتكاك جديد ملاحظة تُسجّل، ولو وصلت القلابات إلى موضعها.",
+  "لا تنزل القلابات فوق سرعة موضعها: القوة التي تثبّت القلابين في موضعهما تمر بهذا السن."
+ ],
+ "pilot_notes_en": [
+  "Flaps that move slower than usual, or a new grinding sound, are worth writing up even if the flaps reach their position.",
+  "Do not extend the flaps above the speed of their position: the force that holds both flaps in place passes through this thread."
+ ],
+ "related": [
+  "flap_motor",
+  "flap_bellcrank",
+  "wing_flaps",
+  "flap_pushrod",
+  "trim_actuator"
+ ],
+ "lessons": [
+  "E051",
+  "E053",
+  "E104",
+  "P025"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-21, Figure 7-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-13, Figure 7-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Glossary, Jackscrew; Chapter 2, p. 2-39"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-30, Figure 14-33"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ما بين محرك القلابات والمرفق في 172S لولب دفع بصامولة.",
+   "reason": "رسم الشكل 7-3 يظهر وصلة مستقيمة من المحرك إلى المرفق دون أن يسميها، ولا نص في الدليلين يذكر لولباً؛ والأمر مفتوح أيضاً في TODO-VERIFY.md. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "اللولب يدور والصامولة تسير وتدفع أنبوباً.",
+   "reason": "ترتيب شائع في هذا النوع؛ قد تكون الصامولة هي التي تدور. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "ضغط الهواء لا يدير اللولب إلى الخلف بسهولة.",
+   "reason": "خاصية عامة للولب ذي الخطوة الصغيرة؛ لا نص عنها في دليل هذه الطائرة."
+  },
+  {
+   "claim_ar": "طول السن وقطر الأنبوب على المجسم.",
+   "reason": "اختيار للرسم؛ لا مقاس لهما في المصادر العامة."
+  }
+ ]
+}

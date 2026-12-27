@@ -1,0 +1,124 @@
+{
+ "id": "wing_attach_fitting",
+ "no": 370,
+ "section": 1,
+ "group": "CC",
+ "ata": "57",
+ "name_ar": "وصلة تثبيت الجناح بالبدن",
+ "name_en": "Wing attach fitting",
+ "function_ar": "وصلة معدنية تربط طرف عارضة الجناح بالعارضة العابرة فوق المقصورة، ومنها يدخل حمل الجذر إلى الجسم.",
+ "function_en": "A metal fitting that joins the end of the wing spar to the carry-through spar above the cabin; the load at the wing root enters the fuselage through it.",
+ "description_ar": "وصلة تثبيت الجناح بالبدن (Wing attach fitting, ATA 57) قطعة معدنية في الطرف الداخلي لعارضة الجناح. في كل جناح وصلة على العارضة الأمامية ووصلة على العارضة الخلفية، وتقابلهما فوق المقصورة العارضتان العابرتان. يجمع الجناح حمله من مساحة واسعة: من القشرة إلى الأضلاع، ثم إلى العارضتين. وعند الجذر يمر ما لا تأخذه الدعامة في وصلة صغيرة وبراغٍ قليلة. لذلك يتركز الحمل حول الثقوب، ويكون الشق الصغير هناك أخطر من شق مثله في القشرة. ولا ترى الوصلة من الخارج لأن غطاء جذر الجناح يخفيها، والعادة أن يُرفع هذا الغطاء للوصول إليها عند الفحص أو فك الجناح. مثال من الورشة: بعد هبوط قاسٍ فحص الطالب البرغي فوجده ثابتاً، فظن أن الوصلة سليمة. أضاء الفني حول الثقب بضوء مائل فظهر خط رفيع في الطلاء. بقيت الطائرة على الأرض حتى يُعرف: هل الخط في الطلاء وحده أم في المعدن تحته؟",
+ "description_en": "The wing attach fitting (ATA 57) is a metal piece at the inboard end of the wing spar. Each wing has one fitting on the front spar and one on the rear spar, and above the cabin the two carry-through spars face them. The wing gathers its load from a wide area: from the skin to the ribs, then to the two spars. At the root, whatever the strut does not take passes through a small fitting and a few bolts. So the load is concentrated around the holes, and a small crack there is more serious than the same crack in the skin. The fitting cannot be seen from the outside because the wing root fairing hides it, and that fairing is normally removed to reach the fitting for inspection or wing removal. A shop example: after a hard landing a student checked the bolt, found it secure and thought the fitting was sound. The technician shone a light at a low angle around the hole and a thin line appeared in the paint. The airplane stayed on the ground until one question was answered: is the line only in the paint, or in the metal under it?",
+ "location_ar": "عند جذر كل جناح فوق جانبي سقف المقصورة، على الطرف الداخلي للعارضة الأمامية وللعارضة الخلفية، تحت غطاء جذر الجناح.",
+ "location_en": "At the root of each wing, above the two sides of the cabin roof, on the inboard end of the front spar and of the rear spar, under the wing root fairing.",
+ "mesh_nodes": [
+  "wing_attach_fitting"
+ ],
+ "camera": {
+  "pos": [
+   0.92,
+   2.48,
+   0.26
+  ],
+  "target": [
+   0.23,
+   1.97,
+   0.56
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "ارفع غطاء الجذر وما يحجب الوصلة، ونظّفها، ثم افحص حول ثقوب البراغي بضوء مائل وعدسة مكبّرة بحثاً عن الشقوق.",
+  "ابحث عن ثقب صار بيضوياً أو برغي عليه أثر حركة: كلاهما يدل على ارتخاء أو حمل زائد.",
+  "افحص صفوف البرشام التي تثبت الوصلة بالعارضة: طلاء متشقق أو مسحوق داكن حول الرؤوس يعني أن شيئاً تحرك.",
+  "ابحث عن التآكل بين السطحين المتلامسين وحول البراغي، وعن ماء دخل من حافة الغطاء.",
+  "لا يُفك برغي من الوصلة إلا والجناح مسنود كما يطلب دليل الصيانة، والوصلة المشقوقة أو الملتوية تُستبدل."
+ ],
+ "inspection_en": [
+  "Remove the root fairing and whatever covers the fitting, clean it, then look for cracks around the bolt holes with a low-angle light and a magnifying glass.",
+  "Look for a hole that has become oval or a bolt with marks of movement: both point to looseness or overload.",
+  "Inspect the rows of rivets that hold the fitting to the spar: cracked paint or dark powder around the heads means that something has moved.",
+  "Look for corrosion between the touching surfaces and around the bolts, and for water that came in at the edge of the fairing.",
+  "No bolt of the fitting is removed unless the wing is supported as the maintenance manual requires, and a cracked or twisted fitting is replaced."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى الوصلة، لكنك ترى القشرة عند جذر الجناح: تجعد أو طلاء متشقق حول البرشام هناك يُبلَّغ قبل الطيران.",
+  "سجّل الهبوط القاسي والاضطراب الشديد. بين الفحوص الدورية لا يُفتح هذا المكان إلا إذا عُرف أن هناك سبباً.",
+  "تغيّر الفراغ بين غطاء الجذر والجسم من يوم إلى آخر سؤال للصيانة، وليس مسألة شكل."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the fitting, but you can see the skin at the wing root: a wrinkle, or cracked paint around the rivets there, is reported before flight.",
+  "Record a hard landing and severe turbulence. Between the scheduled inspections this area is opened only if someone knows there is a reason.",
+  "A gap between the root fairing and the fuselage that changes from one day to the next is a question for maintenance, not a matter of looks."
+ ],
+ "related": [
+  "front_spar",
+  "carry_through_spar",
+  "rear_spar",
+  "wing_root_fairing",
+  "strut_attach_fitting",
+  "wing"
+ ],
+ "lessons": [
+  "E040",
+  "E039",
+  "E015",
+  "E028",
+  "E033"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-15 – 1-16"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-85 – 4-86"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, par. 4-59 – 4-60, p. 4-40"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-22, p. 6-10"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الوصلة: لسان على العارضة بين صفيحتين على العارضة العابرة وبرغي واحد يمر من الأمام إلى الخلف.",
+   "reason": "الدليلان يثبتان وصلة بين الجناح والجسم على العارضتين ولا يصفان شكلها. الشكل وعدد البراغي واتجاهها، ووضع اللسان على الوجه الأمامي للعارضة، اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الوصلة مثبتة بالعارضة بصفوف برشام.",
+   "reason": "من البناء المعدني العام، ولا نص فيه لهذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "غطاء جذر الجناح يخفي الوصلات ويُرفع للوصول إليها.",
+   "reason": "هذا ما يقوله كتاب الهياكل عن الطائرات عموماً (ص 1-15). ما يُرفع في هذه الطائرة للوصول إلى الوصلة الأمامية والخلفية يحدده دليل الصيانة."
+  },
+  {
+   "claim_ar": "مثال الورشة عن الخط الرفيع في الطلاء بعد هبوط قاسٍ.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

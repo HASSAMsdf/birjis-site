@@ -1,0 +1,101 @@
+{
+ "id": "rocker_arm",
+ "no": 273,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "الذراع المتأرجح",
+ "name_en": "Rocker arm",
+ "function_ar": "رافعة صغيرة على محور، يدفعها قضيب الدفع من طرف فتضغط بطرفها الآخر على ساق الصمام وتفتحه.",
+ "function_en": "A small lever on a shaft: the pushrod pushes one end, and the other end presses the valve's stem and opens the valve.",
+ "description_ar": "الذراع المتأرجح (Rocker arm, ATA 72) يعكس اتجاه الحركة. عمود الكامات في وسط المحرك يدفع إلى الخارج، والصمام لا يُفتح إلا إذا دُفع إلى الداخل نحو الغرفة. الذراع بينهما: طرفه الأول فيه تجويف تستقر فيه كرة قضيب الدفع، ووسطه يدور على المحور، وطرفه الثاني وسادة محدبة تضغط على طرف الساق. والوسادة محدبة لأن الذراع يدور والصمام يتحرك في خط مستقيم، فتتدحرج نقطة التماس على الطرف بدلاً من أن تجره جانباً. ويصله الزيت من داخل قضيب الدفع الأجوف، فيزيت التجويف والمحور وطرف الساق ثم يعود. فإذا انسد هذا الطريق ظهر لون الحرارة على الوسادة أولاً. مثال من الورشة: بعد رفع الغطاء يدير الفني المروحة ببطء، والمغنيطان مطفآن والشمعات منزوعة، ويقارن حركة الذراعين. ذراع يتحرك أقل من جاره قد يعني نتوء كامة مهترئاً أو رافعة لا تمتلئ.",
+ "description_en": "The rocker arm (ATA 72) reverses the direction of motion. The camshaft in the middle of the engine pushes outward, but the valve opens only if it is pushed inward, toward the chamber. The rocker stands between them: its first end has a cup in which the pushrod's ball rests, its middle turns on the shaft, and its other end is a rounded pad that presses the tip of the stem. The pad is rounded because the rocker turns while the valve moves in a straight line, so the point of contact rolls on the tip instead of dragging it sideways. Oil reaches it from inside the hollow pushrod and lubricates the cup, the shaft and the tip of the stem before it returns. If this way is blocked, the colour of heat shows on the pad first. A shop example: with the cover off, the technician turns the propeller slowly, with both magnetos off and the plugs removed, and compares the movement of the two rockers. A rocker that moves less than its neighbour may mean a worn cam lobe or a lifter that does not fill.",
+ "location_ar": "في صندوق الأذرع على رأس الأسطوانة، ذراع لكل صمام. مرسومان في الأسطوانة الأمامية اليمنى.",
+ "location_en": "In the rocker box on the cylinder head, one arm for each valve. The two are drawn in the front right cylinder.",
+ "mesh_nodes": [
+  "rocker_arm"
+ ],
+ "camera": {
+  "pos": [
+   2.1,
+   1.59,
+   0.72
+  ],
+  "target": [
+   1.86,
+   1.42,
+   0.42
+  ]
+ },
+ "explode": [
+  0,
+  0.02,
+  0.2
+ ],
+ "inspection_ar": [
+  "افحص الوسادة وتجويف الكرة: حفر أو خدوش أو اهتراء أو لون حرارة.",
+  "افحص الذراع بحثاً عن الشقوق بالطريقة التي يحددها الصانع، خصوصاً حول ثقب المحور.",
+  "ممرات الزيت مفتوحة: نظّفها وتأكد أن ثقب الجلبة مقابل ثقب الذراع.",
+  "الخلوص على المحور ضمن حدود دليل الصانع، والذراع يتحرك بحرية بلا تأرجح جانبي زائد.",
+  "عند التركيب زيّت المحور وطرف الساق قبل إغلاق الغطاء، وأعد كل ذراع إلى مكانه."
+ ],
+ "inspection_en": [
+  "Inspect the pad and the ball's cup: pits, scoring, wear or the colour of heat.",
+  "Inspect the arm for cracks by the method the manufacturer sets, especially round the shaft's hole.",
+  "The oil passages are open: clean them, and make sure that the bushing's hole lines up with the arm's.",
+  "The clearance on the shaft is within the limits of the manufacturer's manual, and the arm moves freely without too much sideways play.",
+  "At assembly oil the shaft and the tip of the stem before closing the cover, and put each arm back in its own place."
+ ],
+ "pilot_notes_ar": [
+  "طقطقة منتظمة من أعلى المحرك لا تختفي بعد أن يسخن الزيت ويستقر ضغطه تُبلَّغ للصيانة.",
+  "راقب ضغط الزيت بعد التشغيل مباشرة: الأذرع آخر من يصله الزيت."
+ ],
+ "pilot_notes_en": [
+  "A regular ticking from the top of the engine that does not go away after the oil has warmed and its pressure has settled is reported to maintenance.",
+  "Watch the oil pressure right after starting: the rockers are the last to get oil."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "rocker_shaft",
+  "pushrod",
+  "rocker_box_cover",
+  "valve_spring",
+  "valves"
+ ],
+ "lessons": [
+  "E066",
+  "E145",
+  "E068",
+  "E104"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-18 – 1-19, Figure 1-25; p. 1-21 – 1-22, Figure 1-31"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-8; p. 10-41 – 10-43"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-12, Figure 6-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ذراع هذا المحرك بلا برغي معايرة، وفيه تجويف لكرة القضيب ووسادة محدبة.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-21 يصف الذراع عموماً، وبعض الأذرع فيها بكرة أو برغي معايرة؛ مع الرافعات الهيدروليكية يُضبط الخلوص بطول القضيب. الشكل في المجسّم عام."
+  },
+  {
+   "claim_ar": "الأذرع آخر ما يصله الزيت، ولون الحرارة يظهر على الوسادة أولاً.",
+   "reason": "استنتاج من مسار الزيت في PP ص 6-12 والشكل 6-15؛ لا نص يرتب القطع زمنياً."
+  },
+  {
+   "claim_ar": "مقارنة حركة الذراعين بتدوير المروحة.",
+   "reason": "ممارسة ورشة معروفة؛ طريقة قياس رفع الكامة وحدودها من دليل الصانع."
+  }
+ ]
+}

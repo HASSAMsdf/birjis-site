@@ -1,0 +1,91 @@
+{
+ "id": "valve_keeper",
+ "no": 271,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "مشبك ساق الصمام",
+ "name_en": "Valve keepers",
+ "function_ar": "نصفا مخروط يدخلان أخدود الساق ويقفلان صحن النابض عليها، فلا يسقط الصمام في الأسطوانة.",
+ "function_en": "Two half cones that enter the stem's groove and lock the spring's retainer on it, so the valve cannot drop into the cylinder.",
+ "description_ar": "مشبك ساق الصمام (Valve keepers, ATA 72) أصغر قطعة في الرأس، وعليها يتوقف بقاء الصمام في مكانه. هو نصفان من مخروط: من الداخل حافة صغيرة تدخل أخدود الساق، ومن الخارج ميل يطابق ثقب الصحن. تضغط النوابض الصحن إلى الخارج فيشد النصفين على الساق، وكلما زاد الضغط زاد القفل. لا برغي هنا ولا لحام، ولذلك يُفك بسهولة: يُضغط النابض بالأداة، فينزل الصحن ويتحرر النصفان. وصغر حجمه هو خطره عند العمل. نصف يسقط في صندوق الأذرع أو في أنبوب قضيب الدفع قد يصل إلى داخل المحرك، ونصف رُكّب مائلاً قد يفلت بعد ساعات. فإن أفلت الاثنان ارتخى الصحن وسقط الصمام على المكبس، والمحرك يعمل. لهذا يعدّ الفني القطع قبل العمل وبعده، ولا يخلط أنصافاً من صمامات مختلفة. مثال من الورشة: ينقص نصف واحد عند التجميع. يوقف الفني العمل ولا يأخذ نصفاً من أسطوانة أخرى، ويبحث عن المفقود حتى يجده، ثم يكمل.",
+ "description_en": "The valve keepers (ATA 72) are the smallest pieces in the head, and the valve's staying in place depends on them. They are two halves of a cone: inside, a small lip that enters the stem's groove; outside, a slope that matches the retainer's hole. The springs push the retainer outward, so it squeezes the halves on the stem, and the greater the push the stronger the lock. There is no bolt here and no weld, so it comes apart easily: the spring is compressed with the tool, the retainer goes down and the two halves come free. Their small size is their danger at work. A half that falls in the rocker box or in the pushrod's tube may reach the inside of the engine, and a half fitted tilted may slip out hours later. If both slip out, the retainer comes loose and the valve drops on the piston while the engine is running. So the technician counts the pieces before and after the work and does not mix halves from different valves. A shop example: one half is missing at assembly. The technician stops, does not take a half from another cylinder, looks for the missing one until it is found, and then goes on.",
+ "location_ar": "في صندوق الأذرع، داخل ثقب الصحن حول طرف ساق الصمام. مرسوم لصمامي الأسطوانة الأمامية اليمنى.",
+ "location_en": "In the rocker box, inside the retainer's hole round the tip of the valve's stem. Drawn for the two valves of the front right cylinder.",
+ "mesh_nodes": [
+  "valve_keeper"
+ ],
+ "camera": {
+  "pos": [
+   2.06,
+   1.56,
+   0.74
+  ],
+  "target": [
+   1.86,
+   1.4,
+   0.41
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.33
+ ],
+ "inspection_ar": [
+  "افحص الحافة الداخلية والسطح المائل: اهتراء أو حفر أو كسر في الطرف يعني الرفض.",
+  "افحص أخدود الساق معه، فالمشبك الجديد لا يمسك في أخدود مهترئ.",
+  "استعمل النصفين زوجاً واحداً من النوع المحدد لهذا الصمام.",
+  "سُدّ فتحات أنابيب قضبان الدفع وعودة الزيت قبل تحرير المشبك، حتى لا يسقط شيء داخل المحرك.",
+  "عُدّ الأنصاف قبل العمل وبعده، وسجّل ذلك."
+ ],
+ "inspection_en": [
+  "Inspect the inner lip and the sloping surface: wear, pits or a broken end mean rejection.",
+  "Inspect the stem's groove with it, because a new keeper does not hold in a worn groove.",
+  "Use the two halves as one pair, of the type specified for this valve.",
+  "Cover the openings of the pushrod tubes and the oil return before releasing the keepers, so that nothing falls into the engine.",
+  "Count the halves before and after the work, and record it."
+ ],
+ "pilot_notes_ar": [
+  "بعد عمل في الرأس اقرأ السجل قبل الرحلة: ما فُتح، وهل نُفذ التشغيل التجريبي وفُحص التسرب.",
+  "طرق معدني جديد من المحرك على الأرض: أوقفه ولا تجربه ثانية."
+ ],
+ "pilot_notes_en": [
+  "After work on the head read the log before the flight: what was opened, and whether the test run and the leak check were done.",
+  "A new metallic knock from the engine on the ground: shut it down and do not try it again."
+ ],
+ "related": [
+  "valves",
+  "valve_spring_retainer",
+  "valve_spring",
+  "intake_valve",
+  "exhaust_valve"
+ ],
+ "lessons": [
+  "E066",
+  "E067",
+  "E068"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-17 – 1-18, Figure 1-22; p. 1-21"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-41"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المشبك في هذا المحرك نصفان مخروطيان.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-17 و1-21 يصف مشبكاً مشقوقاً عموماً، والشكل 1-22 يظهر نصفين؛ نتيجة بحث عن كتالوج الصانع تذكر مشبكاً للصمام ولم تُفتح الصفحة."
+  },
+  {
+   "claim_ar": "عدّ القطع وسد الفتحات وعدم خلط الأنصاف.",
+   "reason": "ممارسة ورشة عامة معروفة لمنع القطع الغريبة؛ خطوات العمل من دليل الصانع."
+  }
+ ]
+}
