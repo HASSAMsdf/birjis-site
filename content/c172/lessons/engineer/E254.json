@@ -1,0 +1,306 @@
+{
+ "id": "E254",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 254,
+ "title_ar": "الصواميل ذاتية القفل وأين لا تُستعمل",
+ "title_en": "Self-locking nuts and where they are not used",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح كيف يمسك الطوق الليفي بسن البرغي، ومن أين تأتي مقاومة الدوران.",
+  "أن يقرر قبل إعادة الاستعمال هل بقيت للصامولة قدرتها على القفل.",
+  "أن يحدد المواضع التي لا تُستعمل فيها الصامولة ذاتية القفل، ويعلل كل موضع.",
+  "أن يعلل استعمال الصامولة التاجية والمسمار الفاصل في وصلة تدور."
+ ],
+ "objectives_en": [
+  "Explain how the fiber collar grips the thread of the bolt, and where the resistance to turning comes from.",
+  "Decide before reuse whether the nut still has its ability to lock.",
+  "Identify the places where a self-locking nut is not used, and give the reason for each.",
+  "Explain why a castle nut with a cotter pin is used in a joint that turns."
+ ],
+ "summary_ar": "صامولتان في نظام الجنيح نفسه: واحدة تكفيها حلقة صغيرة من الليف، وأخرى يعبرها مسمار. كيف يمسك الليف بالسن، ولماذا يخسر أمام الحرارة ومع مفصل يدور، وكيف تعرف بإصبعك أن الصامولة انتهت.",
+ "summary_en": "Two nuts in the same aileron system: a small ring of fiber is enough for one, and a pin passes through the other. How the fiber grips the thread, why it loses to heat and to a joint that turns, and how your finger tells you that the nut is finished.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "صامولتان، ونظام واحد",
+   "heading_en": "Two nuts, one system",
+   "text": "تتبع كابل الجنيح في السيسنا. البكرة التي يلتف عليها الكابل يمكن أن تثبتها صامولة ذاتية القفل. وبعدها تمسك شوكة الكابل بالذراع الزاوي (Bellcrank, ATA 27)، وهذه وصلة تدور، تقفلها على مجسّمنا صامولة تاجية (Castle nut, ATA 20) يعبرها مسمار فاصل (Cotter pin, ATA 20). النظام واحد، والحركة واحدة. لماذا لا يُستعمل النوع الأسهل في المكانين؟\n\nالدرس E028 أعطاك القاعدة: لا ذاتية القفل حيث يدور المفصل أو يسخن. هنا تفتح الصامولة وترى السبب. فإذا عرفته لم تحتج إلى حفظ القاعدة.",
+   "text_en": "Follow the aileron cable of the Cessna. The pulley that the cable runs over may be held by a self-locking nut. After it the cable's fork holds the bellcrank, and that is a joint that turns: on our model it is locked by a castle nut with a cotter pin through it. One system, one movement. Why not use the easier type in both places?\n\nLesson E028 gave you the rule: no self-locking nut where the joint turns or gets hot. Here you open the nut and see the reason. Once you know it, you do not need to memorize the rule."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يوجد داخلها؟",
+   "heading_en": "What is inside it?",
+   "text": "النوع الشائع صامولة عادية زِيد ارتفاعها. في أعلاها طوق ليفي (Fiber collar, ATA 20)، ومنه نوع من النايلون. الطوق بلا سن، وفتحته أضيق من البرغي.\n\nفي البداية تدور الصامولة بإصبعك كأي صامولة. ثم يصل البرغي إلى الطوق، فيشق طريقه ويطبع سنه فيه. من هنا تبدأ المقاومة: الطوق يضغط على البرغي من كل جهة، ويدفعه البرغي إلى أعلى، فتنضغط أسنان الصامولة على أسنان البرغي من الجهة التي تحمل. وتبقى مضغوطة، حتى مع اهتزاز شديد.\n\nلذلك لا يُقطع سن في الطوق أبداً. الطوق المسنَّن لا يقاوم شيئاً.",
+   "text_en": "The common type is an ordinary nut made taller. At its top there is a fiber collar; there is also a nylon one. The collar has no thread, and its opening is narrower than the bolt.\n\nAt first the nut turns with your finger like any nut. Then the bolt reaches the collar, forces its way in and presses its thread into it. From here the resistance begins: the collar squeezes the bolt from every side, and the bolt pushes it up, so the threads of the nut press on the threads of the bolt on the side that carries the load. They stay pressed, even in severe vibration.\n\nThat is why no one ever cuts a thread in the collar with a tap. A collar with a thread resists nothing."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "collar_holds",
+   "caption": "نصف الصامولة الأيسر مقطوع. الفراغ بين السنين مرسوم أكبر بكثير من حقيقته.",
+   "caption_en": "The left half of the nut is cut open. The play between the threads is drawn far larger than it is.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "انظر إلى النصف المقطوع: أسنان الصامولة في الأسفل، وفوقها طوق بلا سن، وفتحته أضيق من البرغي.",
+     "text_en": "Look at the cut half: the threads of the nut are below, and above them is a collar without a thread, with an opening narrower than the bolt."
+    },
+    {
+     "at": 0.14,
+     "show": 0.29,
+     "text": "تنزل الصامولة بإصبعك بسهولة. لا شيء يقاومها، حتى يصل طرف البرغي إلى الطوق.",
+     "text_en": "The nut goes down easily with your finger. Nothing resists it, until the end of the bolt reaches the collar."
+    },
+    {
+     "at": 0.32,
+     "show": 0.485,
+     "text": "يشق البرغي طريقه في الطوق ويطبع سنه فيه. ارتفعت المقاومة، فتحتاج إلى مفتاح.",
+     "text_en": "The bolt forces its way into the collar and presses its thread into it. The resistance has risen, so you need a wrench."
+    },
+    {
+     "at": 0.51,
+     "show": 0.64,
+     "text": "البرغي يدفع الطوق إلى أعلى، فتنضغط أسنان الصامولة على أسنانه من الجهة التي تحمل. تهتز الوصلة، ولا تدور الصامولة.",
+     "text_en": "The bolt pushes the collar up, so the threads of the nut press on its threads on the side that carries the load. The joint vibrates, and the nut does not turn."
+    },
+    {
+     "at": 0.655,
+     "show": 0.79,
+     "text": "حرارة عالية تفحّم الطوق. لم يبق احتكاك: إصبعك يدير الصامولة، فهي منتهية.",
+     "text_en": "High heat chars the collar. There is no friction left: your finger turns the nut, so it is finished."
+    },
+    {
+     "at": 0.825,
+     "text": "وحيث يدور المفصل: صامولة تاجية ومسمار فاصل. المسمار يعبر الاثنين، فلا تدور الصامولة على البرغي مهما تأرجح الذراع.",
+     "text_en": "And where the joint turns: a castle nut and a cotter pin. The pin passes through both, so the nut cannot turn on the bolt however much the lever swings."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "احتكاك يُستهلك",
+   "heading_en": "Friction that is used up",
+   "text": "القفل هنا احتكاك لا أكثر، والاحتكاك يُستهلك. كل فك وتركيب يوسّع الأثر في الطوق قليلاً. يمكن أن تُستعمل الصامولة مرات كثيرة، بشرطين: أن يبقى الطوق يقاوم، وألا يصير هشاً.\n\nإصبعك أول جهاز فحص. إن أدرت الصامولة به والبرغي داخل الطوق، فقد انتهت. وللمقاسات الكبيرة يعطي AC 43.13-1B جدولاً بأقل مقاومة مقبولة، تُقاس بمفتاح العزم والصامولة لم تلمس القطع بعد.",
+   "text_en": "The lock here is friction and nothing more, and friction gets used up. Every removal and installation widens the print in the collar a little. The nut may be used many times, on two conditions: the collar still resists, and it has not become brittle.\n\nYour finger is the first test instrument. If you turn the nut with it while the bolt is inside the collar, the nut is finished. For the larger sizes AC 43.13-1B gives a table of the least acceptable resistance, measured with a torque wrench while the nut has not yet touched the parts."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "اعرف نوعها قبل أن تحكم",
+   "title_en": "Know the type before you judge",
+   "text": "ليست كل صامولة ذاتية القفل ذات طوق ليفي. منها أنواع معدنية كلها، يمسك فيها جزء معدني بالسن. ومن هذه نوع يدور باليد بحرية عن قصد، ولا يقفل إلا حين يستقر على القطعة ويُشد. فاختبار الإصبع للطوق الليفي أو النايلون، والنوع يعرفه كتالوج القطع.\n\nوهناك صامولة تجمع الاثنين: ذاتية القفل ولها شقوق تاجية. مع المسمار الفاصل تجيزها نشرة AC 43.13-1B في أي نظام، لأن المسمار هو الذي يسد الطريق.",
+   "text_en": "Not every self-locking nut has a fiber collar. Some types are all metal, and a metal section grips the thread. One of these turns freely by hand on purpose, and locks only when it is seated on the part and tightened. So the finger test is for the fiber or nylon collar, and the parts catalog tells you the type.\n\nThere is also a nut that joins the two: it is self-locking and has the slots of a castle nut. With a cotter pin AC 43.13-1B allows it in any system, because it is the pin that blocks the way."
+  },
+  {
+   "type": "text",
+   "heading": "أين يخسر الاحتكاك؟",
+   "heading_en": "Where does friction lose?",
+   "text": "أولاً، حيث يدور المفصل. الذراع يتأرجح مع كل حركة جنيح، ويحاول أن يجر معه البرغي أو الصامولة. مقاومة الطوق قد تُغلب شيئاً فشيئاً. المسمار الفاصل لا يقاوم بالاحتكاك، بل يسد الطريق. راجع الدرس E030.\n\nوالبكرة؟ تدور هي ولا يدور برغيها: الصامولة تشد الحلقة الداخلية للمحمل على الحامل الثابت. لا شيء يجر الصامولة، فتجوز.\n\nثانياً، حيث ترتفع الحرارة. فوق حد يذكره المرجع يتفحم الليف، فيضيع القفل. قرب العادم تُستعمل صواميل خاصة تتحمل الحرارة، ولا يبدلها أحد بصامولة أخرى لأن سنها مناسب.\n\nثالثاً، حيث يتكرر الفك: ألواح الوصول وأبوابها، وكل قطعة تُفك عادة قبل الطيران أو بعده. «مرات كثيرة» لها آخر، والفك اليومي يبلغه بسرعة. لهذا تجد هناك مثبتات أخرى، منها ما في الدرس E255.",
+   "text_en": "First, where the joint turns. The bellcrank swings with every movement of the aileron, and it tries to drag the bolt or the nut along. The resistance of the collar may be overcome little by little. The cotter pin does not resist by friction; it blocks the way. See lesson E030.\n\nAnd the pulley? It turns, but its bolt does not: the nut clamps the inner ring of the bearing to the fixed bracket. Nothing drags the nut, so it is allowed.\n\nSecond, where the heat is high. Above a limit that the reference gives, the fiber chars, and the lock is lost. Near the exhaust, special nuts that stand the heat are used, and no one swaps them for another nut because its thread fits.\n\nThird, where removal is repeated: access panels and doors, and every part that is usually taken off before or after a flight. \"Many times\" has an end, and daily removal reaches it quickly. That is why you find other fasteners there, among them those of lesson E255."
+  },
+  {
+   "type": "show3d",
+   "label": "وصلة تدور تقفلها صامولة تاجية ومسمار، وبكرة يدور محملها وبرغيها ثابت",
+   "label_en": "A joint that turns, locked by a castle nut and a pin, and a pulley whose bearing turns while its bolt stands still",
+   "parts": [
+    "castle_nut",
+    "cotter_pin",
+    "bellcrank",
+    "pulley_bearing"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تعيد الصامولة",
+   "title_en": "Before you put the nut back",
+   "items": [
+    "اسأل الدليل: أي صامولة لهذا الموضع؟ وعلى المحرك لا تُستعمل ذاتية القفل إلا حيث يحددها صانعه.",
+    "انظر إلى الطوق: هل هو متشقق أو هش أو متفحم؟ انظر إلى سن البرغي: هل فيه تلف أو نتوء حول ثقب المسمار؟",
+    "أدر الصامولة بيدك. يجب أن تتوقف يدك حين يدخل البرغي في الطوق.",
+    "أكمل بالمفتاح، وأضف مقاومة الطوق إلى العزم إن طلب الدليل ذلك، كما في الدرس E031.",
+    "تأكد أن طرف البرغي عبر الطوق كله: نهايته المشطوفة وسن واحد على الأقل خارج الصامولة."
+   ],
+   "items_en": [
+    "Ask the manual: which nut belongs in this place? On the engine a self-locking nut is used only where its maker specifies it.",
+    "Look at the collar: is it cracked, brittle or charred? Look at the thread of the bolt: is it damaged, or is there a burr around the pin hole?",
+    "Turn the nut on by hand. Your hand must be stopped when the bolt enters the collar.",
+    "Go on with the wrench, and add the resistance of the collar to the torque if the manual asks for it, as in lesson E031.",
+    "Make sure that the end of the bolt has passed through the whole collar: its chamfered end and at least one thread stand out of the nut."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "شددت صامولة ذات طوق، وطرف البرغي ما زال داخل الطوق لا خارجه. العزم صحيح. هل تقبلها؟",
+   "q_en": "You tightened a nut with a collar, and the end of the bolt is still inside the collar and not outside it. The torque is right. Do you accept it?",
+   "a_ar": "لا. الطوق يقفل حين يعبره السن كله. هنا يمسك بجزء من البرغي فقط. البرغي قصير أو الحلقات أكثر من اللازم: راجع طول القبضة في الدرس E253.",
+   "a_en": "No. The collar locks when the full thread has passed through it. Here it grips only part of the bolt. The bolt is short, or there are too many washers: go back to the grip length in lesson E253."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«تدور بإصبعي، فأشدها أكثر.» العزم الزائد لا يعيد احتكاك الطوق، وقد يتلف البرغي.\n\n«أضع لاصقاً على السن وأستعملها.» لا مادة على السن إلا ما يطلبه الدليل.\n\n«السن مناسب، فهي مناسبة.» نوع القفل وحرارة المكان وحركة المفصل أسئلة أخرى.\n\n«ذاتية القفل أحدث، فهي أفضل من التاجية.» كل منهما أفضل في مكانها.",
+   "text_en": "\"It turns with my finger, so I will tighten it more.\" Extra torque does not bring back the friction of the collar, and it may damage the bolt.\n\n\"I will put an adhesive on the thread and use it.\" Nothing goes on the thread except what the manual asks for.\n\n\"The thread fits, so the nut fits.\" The type of lock, the heat of the place and the movement of the joint are other questions.\n\n\"Self-locking is newer, so it is better than a castle nut.\" Each is better in its own place."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "طوق بلا سن يمسك ببرغي أوسع منه، فيقاوم الدوران ويثبت مع الاهتزاز. القفل احتكاك: تنهيه الحرارة، ويستهلكه الفك، وقد يغلبه مفصل يدور. إن دارت الصامولة بإصبعك والبرغي داخل الطوق، فاستبدلها. وحيث يدور المفصل، المسمار الفاصل يسد الطريق ولا يراهن على الاحتكاك.",
+   "text_en": "A collar without a thread grips a bolt wider than itself, so it resists turning and holds in vibration. The lock is friction: heat ends it, removals use it up, and a joint that turns may overcome it. If the nut turns with your finger while the bolt is in the collar, replace it. And where the joint turns, the cotter pin blocks the way and does not bet on friction."
+  }
+ ],
+ "key_terms": [
+  "self_locking_nut",
+  "fiber_collar",
+  "castle_nut",
+  "cotter_pin",
+  "bolt",
+  "vibration",
+  "bellcrank",
+  "pulley",
+  "torque_wrench"
+ ],
+ "facts_used": [],
+ "parts": [
+  "castle_nut",
+  "cotter_pin",
+  "bellcrank",
+  "pulley_bearing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا تقاوم الصامولة الدوران حين يصل البرغي إلى الطوق؟",
+   "q_en": "Why does the nut resist turning when the bolt reaches the collar?",
+   "choices_ar": [
+    "لأن الطوق مغناطيسي",
+    "لأن سن الطوق معكوس",
+    "لأن الطوق بلا سن وفتحته أضيق من البرغي، فيضغط عليه",
+    "لأن الصامولة لمست القطعة"
+   ],
+   "choices_en": [
+    "Because the collar is magnetic",
+    "Because the thread of the collar runs the other way",
+    "Because the collar has no thread and its opening is narrower than the bolt, so it squeezes it",
+    "Because the nut has touched the part"
+   ],
+   "answer": 2,
+   "explain_ar": "البرغي يطبع سنه في الطوق، فيولد الاحتكاك قبل أن تصل الصامولة إلى القطعة.",
+   "explain_en": "The bolt presses its thread into the collar, so there is friction even before the nut reaches the part."
+  },
+  {
+   "q_ar": "صامولة ذات طوق ليفي تدور بإصبعك والبرغي داخل الطوق. ماذا تفعل؟",
+   "q_en": "A nut with a fiber collar turns with your finger while the bolt is in the collar. What do you do?",
+   "choices_ar": [
+    "تستبدلها",
+    "تقلبها على الوجه الآخر",
+    "تزيد عزم الشد",
+    "تضيف حلقة تحتها"
+   ],
+   "choices_en": [
+    "Replace it",
+    "Turn it over to its other face",
+    "Increase the torque",
+    "Add a washer under it"
+   ],
+   "answer": 0,
+   "explain_ar": "لم يبق احتكاك، أي لم يبق قفل.",
+   "explain_en": "There is no friction left, which means there is no lock left."
+  },
+  {
+   "q_ar": "لماذا تجوز ذاتية القفل على برغي بكرة تدور؟",
+   "q_en": "Why is a self-locking nut allowed on the bolt of a pulley that turns?",
+   "choices_ar": [
+    "لأن البكرة صغيرة",
+    "لأن الكابل يمسك الصامولة",
+    "لأن البكرات لا تهتز",
+    "لأن الحلقة الداخلية للمحمل مشدودة على الحامل، فلا يدور البرغي ولا الصامولة"
+   ],
+   "choices_en": [
+    "Because the pulley is small",
+    "Because the cable holds the nut",
+    "Because pulleys do not vibrate",
+    "Because the inner ring of the bearing is clamped to the bracket, so neither the bolt nor the nut turns"
+   ],
+   "answer": 3,
+   "explain_ar": "السؤال ليس: هل يدور شيء هنا؟ بل: هل تدور الصامولة أو البرغي؟",
+   "explain_en": "The question is not whether something turns here, but whether the nut or the bolt turns."
+  },
+  {
+   "q_ar": "ماذا تفعل الحرارة العالية بالصامولة ذات الطوق الليفي؟",
+   "q_en": "What does high heat do to a nut with a fiber collar?",
+   "choices_ar": [
+    "تشدها أكثر",
+    "تفحّم الطوق، فيضيع القفل",
+    "تلحمها بالبرغي",
+    "لا تغيّر شيئاً"
+   ],
+   "choices_en": [
+    "It tightens it",
+    "It chars the collar, so the lock is lost",
+    "It welds it to the bolt",
+    "It changes nothing"
+   ],
+   "answer": 1,
+   "explain_ar": "لهذا تُستعمل قرب العادم صواميل خاصة تتحمل الحرارة.",
+   "explain_en": "That is why special nuts that stand the heat are used near the exhaust."
+  },
+  {
+   "q_ar": "ما ميزة المسمار الفاصل في وصلة تدور؟",
+   "q_en": "What is the advantage of a cotter pin in a joint that turns?",
+   "choices_ar": [
+    "يسد طريق الصامولة، ولا يعتمد على الاحتكاك",
+    "يزيد عزم الشد",
+    "يمكن استعماله مرات كثيرة",
+    "يخفف وزن الوصلة"
+   ],
+   "choices_en": [
+    "It blocks the way of the nut, and does not rely on friction",
+    "It increases the torque",
+    "It can be used many times",
+    "It makes the joint lighter"
+   ],
+   "answer": 0,
+   "explain_ar": "المسمار يعبر البرغي وشق الصامولة معاً، فلا تدور واحدة من دون الأخرى.",
+   "explain_en": "The pin passes through the bolt and the slot of the nut together, so neither turns without the other."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-42 (castle nut, self-locking nuts and where they are used); p. 7-43 to 7-46, Figures 7-26 to 7-28 (all-metal types, elastic stop nut)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-64, p. 7-11 to 7-12, Table 7-2; par. 7-66, p. 7-12; Chapter 8, par. 8-9, p. 8-4 to 8-5"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-24 (exhaust locknuts)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع الصامولة على برغي بكرة الجنيح وعلى شوكة كابل الجنيح في 172S.",
+   "reason": "دليلا الطائرة لا يذكران العُدد. قاعدة البكرات من GEN p. 7-42 وAC par. 7-64، والصامولة التاجية من بطاقة القطعة. يؤكدهما كتالوج قطع الهيكل أو دليل الصيانة."
+  },
+  {
+   "claim_ar": "الذراع الذي يتأرجح قد يغلب مقاومة الطوق شيئاً فشيئاً.",
+   "reason": "استنتاج من منع ذاتية القفل على الوصلات التي تدور (GEN p. 7-42، AC 43.13-1B par. 7-64)؛ المرجعان يعطيان المنع ولا يصفان ما يحدث."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

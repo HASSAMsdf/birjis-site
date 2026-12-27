@@ -1,0 +1,316 @@
+{
+ "id": "E253",
+ "track": "engineer",
+ "section": 1,
+ "module": "E28",
+ "order": 253,
+ "title_ar": "طول الساق الملساء والحلقات",
+ "title_en": "Grip length and washers",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح لماذا يجب أن يملأ الجزء الأملس من الساق سماكة القطع، ولا يبقى سن داخل الثقب.",
+  "أن يميّز برغياً قصير القبضة من برغي طويل القبضة، ويصف عيب كل منهما في الوصلة.",
+  "أن يعدد ما تفعله الحلقة تحت الرأس وتحت الصامولة، ويعرف حدّها.",
+  "أن يفحص وصلة مشدودة ويكشف صامولة توقفت على نهاية السن لا على القطع."
+ ],
+ "objectives_en": [
+  "Explain why the smooth part of the shank must fill the thickness of the parts, with no thread left inside the hole.",
+  "Tell a bolt whose grip is too short from one whose grip is too long, and describe the fault each makes in the joint.",
+  "List what a washer does under the head and under the nut, and know its limit.",
+  "Check a tightened joint and find a nut that stopped on the end of the thread and not on the parts."
+ ],
+ "summary_ar": "طقّ مفتاح العزم، وما زالت الوصلة تتحرك. السبب قد يكون برغياً جزؤه الأملس أطول من القطع بقليل. لماذا يملأ الجزء الأملس الثقب كله، وماذا يفعل السن بجدار الثقب، وكيف تسد الحلقة الفرق الصغير، ومتى يكون الحل برغياً آخر.",
+ "summary_en": "The torque wrench clicked, and the joint still moves. The cause may be a bolt whose smooth part is a little longer than the parts. Why the smooth part fills the whole hole, what a thread does to the wall of a hole, how a washer takes up a small difference, and when the answer is another bolt.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "طقّ المفتاح، والوصلة تتحرك",
+   "heading_en": "The wrench clicked, and the joint moves",
+   "text": "أعدت البرغي العلوي لدعامة السيسنا إلى مكانه. شددت الصامولة حتى طقّ مفتاح العزم. ثم أمسكت طرف الدعامة وحركته، فتحرك.\n\nالعزم صحيح، والوصلة مرتخية. كيف؟ الصامولة شُدّت فعلاً، لكن على شيء آخر غير القطع. لتفهم ذلك انظر إلى ساق البرغي: فيها جزءان، ولكل منهما عمل. الدرس E028 عرّفك بهما في فقرة. وهنا ترى ماذا يحدث داخل الثقب حين يكون أحدهما في غير مكانه.",
+   "text_en": "You put the upper bolt of the Cessna's strut back in its place. You tightened the nut until the torque wrench clicked. Then you took hold of the strut end and moved it, and it moved.\n\nThe torque is right, and the joint is loose. How? The nut really was tightened, but against something other than the parts. To understand that, look at the shank of the bolt: it has two portions, and each has its own work. Lesson E028 introduced them in one paragraph. Here you see what happens inside the hole when one of them is in the wrong place."
+  },
+  {
+   "type": "text",
+   "heading": "ساق بجزأين",
+   "heading_en": "A shank in two portions",
+   "text": "الجزء الأملس يبدأ تحت الرأس، وطوله هو طول القبضة (Grip length, ATA 20). بعده الجزء المسنَّن، وعمله أن تمسك به الصامولة (Nut) وتشد.\n\nفي الدرس E111 طرحت طول السن من طول الساق، فكانت القبضة {{fact:ex.bolt_grip}}. ماذا يعني هذا الرقم على الطاولة؟ يعني أن هذا البرغي صُنع ليمسك قطعاً مجموع سماكتها قريب من ذلك. القاعدة بسيطة: طول القبضة يساوي سماكة القطع التي يشدها البرغي معاً. ويجوز أن يزيد عليها قليلاً، وسترى بعد قليل ما الذي يسد الفرق.",
+   "text_en": "The smooth portion starts under the head, and its length is the grip length. After it comes the threaded portion, whose work is to let the nut hold on and pull.\n\nIn lesson E111 you subtracted the length of the thread from the length of the shank, and the grip was {{fact:ex.bolt_grip}}. What does that number mean on the bench? It means that this bolt was made to hold parts whose thicknesses add up to about that much. The rule is simple: the grip length equals the thickness of the parts that the bolt holds together. It may be a little longer than that, and you will soon see what fills the difference."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا الجزء الأملس في الثقب؟",
+   "heading_en": "Why the smooth part belongs in the hole",
+   "text": "كثير من براغي الهيكل تحمل القص (Shear): تحاول القطع أن تنزلق بعضها على بعض، والساق تقف في طريقها. كل قطعة تدفع البرغي بجدار ثقبها.\n\nالجزء الأملس أسطوانة كاملة، فيستند إليه الجدار على السماكة كلها، ويتوزع الحمل. أما السن فلا يلمس الجدار إلا بقممه: خطوط رفيعة تحمل ما كان يحمله سطح كامل. تنغرز القمم في الجدار، ويتسع الثقب مع كل حمل يتبدل. والبرغي عند قاع السن أنحف منه في الجزء الأملس، فهو نفسه أضعف هناك.\n\nوالثقب المتسع عيب يكبر وحده. كتاب الفني العام يقول إن البرغي في ثقب واسع لا يحمل نصيبه من القص حتى تتشوه القطع وتصل إليه. فيقع نصيبه على جيرانه.",
+   "text_en": "Many bolts of the airframe carry shear: the parts try to slide over one another, and the shank stands in their way. Every part pushes the bolt with the wall of its hole.\n\nThe smooth portion is a full cylinder, so the wall rests on it over the whole thickness, and the load is spread. A thread touches the wall only with its crests: thin lines carry what a full surface used to carry. The crests dig into the wall, and the hole grows with every load that changes direction. And at the bottom of the thread the bolt is thinner than in its smooth portion, so the bolt itself is weaker there.\n\nA hole that has grown is a fault that feeds itself. The general mechanic's handbook says that a bolt in an oversized hole does not carry its share of the shear until the parts have deformed and reached it. So its share falls on its neighbours."
+  },
+  {
+   "type": "text",
+   "heading": "قصير، وطويل، ومناسب",
+   "heading_en": "Too short, too long, and right",
+   "text": "قبضة أقصر من السماكة: يدخل السن في الثقب، ويحدث ما قرأته الآن. لا حلقة تصلح ذلك. الحل برغي أطول قبضة.\n\nقبضة أطول من السماكة: تدور الصامولة إلى نهاية السن وتتوقف هناك، قبل أن تصل إلى القطع. المفتاح يطقّ، لأن الصامولة قاومته حقاً، لكنها تضغط على الساق لا على الوصلة. هذا ما حدث في أول الدرس.\n\nقبضة أطول بقليل: هنا تدخل الحلقة (Washer). تضعها تحت الصامولة أو تحت الرأس، فتملأ الفرق، وتضغط الصامولة عليها، وتضغط هي على القطع.",
+   "text_en": "A grip shorter than the thickness: the thread enters the hole, and what you have just read happens. No washer cures that. The answer is a bolt with a longer grip.\n\nA grip longer than the thickness: the nut runs to the end of the thread and stops there, before it reaches the parts. The wrench clicks, because the nut really did resist it, but it is pressing on the shank and not on the joint. That is what happened at the start of the lesson.\n\nA grip that is only a little longer: this is where the washer comes in. You put it under the nut or under the head, it fills the difference, the nut presses on it, and it presses on the parts."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "grip_in_hole",
+   "caption": "مقطع مبسّط في وصلة مثل وصلة الدعامة، بثلاثة براغٍ. الفراغات والتآكل مرسومة أكبر بكثير من حقيقتها.",
+   "caption_en": "A simplified section through a joint like the one of the strut, with three bolts. The gaps and the wear are drawn far larger than they are.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "برغي مناسب: الجزء الأملس يملأ الأذنين والعين، وطول القبضة يساوي القطع مع الحلقتين. السن خارج الثقب.",
+     "text_en": "The right bolt: the smooth part fills the two ears and the eye, and the grip length equals the parts with the two washers. The thread is outside the hole."
+    },
+    {
+     "at": 0.19,
+     "show": 0.27,
+     "text": "تشد الدعامة عينها إلى أسفل، فيستند جدار الثقب كله إلى الجزء الأملس. الحمل موزع.",
+     "text_en": "The strut pulls its eye down, and the whole wall of the hole rests on the smooth part. The load is spread."
+    },
+    {
+     "at": 0.35,
+     "show": 0.45,
+     "text": "برغي بالطول الكلي نفسه، لكن قبضته قصيرة. السن الآن داخل العين والأذن الثانية.",
+     "text_en": "A bolt of the same total length, but with a short grip. The thread is now inside the eye and the second ear."
+    },
+    {
+     "at": 0.46,
+     "show": 0.605,
+     "text": "يتبدل الحمل بين أعلى وأسفل. لا يلمس الجدار إلا قمم السن، فتنغرز فيه، ويتسع الثقب مع كل مرة.",
+     "text_en": "The load changes between up and down. Only the crests of the thread touch the wall, so they dig into it, and the hole grows each time."
+    },
+    {
+     "at": 0.655,
+     "show": 0.825,
+     "text": "برغي قبضته أطول بقليل. تتوقف الصامولة على نهاية السن قبل الحلقة: المفتاح يطقّ، والعين ما زالت تتحرك.",
+     "text_en": "A bolt whose grip is a little too long. The nut stops on the end of the thread before the washer: the wrench clicks, and the eye still moves."
+    },
+    {
+     "at": 0.835,
+     "text": "تفك الصامولة، وتضيف حلقة ثانية تسد الفرق، ثم تعيدها. الآن تضغط الصامولة على الحلقة، والحلقة على القطع.",
+     "text_en": "You take the nut off, add a second washer that fills the difference, and put the nut back. Now the nut presses on the washer, and the washer on the parts."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تفعل الحلقة أيضاً؟",
+   "heading_en": "What else does a washer do?",
+   "text": "الحلقة ليست حشوة فقط. تعطي الصامولة سطحاً مستوياً تدور عليه، فلا تحفر وجه القطعة. وتوزع الضغط. وتقف بين معدنين مختلفين، فيصيبها التآكل قبل أن يصيب القطعة. ومع الصامولة التاجية ترفع الشق حتى يقابل الثقب، راجع الدرس E030.\n\nلذلك توضع حلقة تحت الرأس وأخرى تحت الصامولة، إلا إذا قال الدليل غير ذلك. ومادتها من الكتالوج، لا من ذوقك: المراجع العامة نفسها تذكر الألومنيوم في موضع والفولاذ المطلي بالكادميوم في موضع آخر.",
+   "text_en": "A washer is not only a filler. It gives the nut a flat surface to turn on, so that it does not dig into the face of the part. It spreads the pressure. It stands between two different metals, so corrosion attacks it before it attacks the part. And with a castle nut it raises the slot until it meets the hole, see lesson E030.\n\nThat is why there is one washer under the head and another under the nut, unless the manual says otherwise. Its material comes from the catalog, not from your taste: the general references themselves name aluminum in one place and cadmium-plated steel in another."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تبنِ برجاً من الحلقات",
+   "title_en": "Do not build a tower of washers",
+   "text": "الحلقة تسد فرقاً صغيراً بين مقاسين متجاورين من طول القبضة. وتضع نشرة AC 43.13-1B حداً أعلى لسماكة الحلقات مجتمعة. إذا احتجت إلى كومة، ففي يدك البرغي الخطأ. خذ قبضة أقصر.",
+   "text_en": "A washer takes up a small difference between two neighbouring grip sizes. AC 43.13-1B sets an upper limit for the thickness of the washers together. If you need a stack, you have the wrong bolt in your hand. Take a shorter grip."
+  },
+  {
+   "type": "show3d",
+   "label": "برغيا وصلتين تحملان القص، ومعهما الحلقات",
+   "label_en": "The bolts of two joints that carry shear, with their washers",
+   "parts": [
+    "strut_upper_bolt",
+    "wing_attach_bolt",
+    "strut_lower_bolt"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "تأكد من القبضة قبل المفتاح",
+   "title_en": "Check the grip before the wrench",
+   "items": [
+    "خذ رقم البرغي وعدد الحلقات ومكانها من كتالوج قطع الطائرة ودليلها، وقس البرغي القديم أيضاً.",
+    "أدخل البرغي مع حلقة الرأس بلا صامولة، وانظر من الجهة الأخرى: أين ينتهي الجزء الأملس؟",
+    "إن بقي داخل القطعة فالقبضة قصيرة. وإن خرج قليلاً فالحلقة تكمله.",
+    "أدر الصامولة بيدك حتى تلمس الحلقة. إن وقفت قبلها فلا تشدّ.",
+    "بعد العزم حاول أن تدير الحلقة وأن تحرك القطع: لا شيء يتحرك، إلا في وصلة صُنعت لتدور، وحكمها في الدليل. ويبرز من الصامولة سن واحد على الأقل."
+   ],
+   "items_en": [
+    "Take the number of the bolt, and the number and place of the washers, from the aircraft's parts catalog and manual, and measure the old bolt too.",
+    "Put the bolt in with the head washer and without the nut, and look from the other side: where does the smooth portion end?",
+    "If it stays inside the part, the grip is short. If it comes out a little, the washer makes up for it.",
+    "Turn the nut on by hand until it touches the washer. If it stops before that, do not tighten.",
+    "After the torque, try to turn the washer and to move the parts: nothing moves, except in a joint that is made to turn, and for that one the manual decides. And at least one thread stands out of the nut."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "صامولة مشدودة بالعزم الصحيح، لكن الحلقة تحتها تدور بإصبعك. ماذا حدث؟",
+   "q_en": "A nut is tightened to the right torque, but the washer under it turns with your finger. What happened?",
+   "a_ar": "الصامولة توقفت على نهاية السن، فالقبضة أطول من القطع والحلقات. لا تزد العزم، فلن يصل إلى القطع. فكّ وراجع في الدليل: هل نقصت حلقة، أم أن البرغي ليس المطلوب؟",
+   "a_en": "The nut stopped on the end of the thread, so the grip is longer than the parts and washers. Do not add torque, for it will not reach the parts. Undo it and look in the manual: is a washer missing, or is this not the bolt it asks for?"
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الطول الكلي نفسه، فهو مناسب.» برغيان بطول واحد قد تختلف قبضتاهما. انظر إلى الجزء الأملس.\n\n«أزيد السن بكفة القلاووظ (Die) حتى تنزل الصامولة.» قد يدخل السن الجديد في الثقب، وقد زال عنه الطلاء الذي يحمي البرغي.\n\n«سقطت حلقة، والباقي يكفي.» تلك الحلقة هي الفرق بين الشد على القطع والشد على الساق.\n\n«المفتاح طقّ، فانتهى العمل.» العزم يقول إن الصامولة قاومت، ولا يقول ماذا قاومها.",
+   "text_en": "\"The total length is the same, so it fits.\" Two bolts of one length may have different grips. Look at the smooth portion.\n\n\"I will cut more thread with a die until the nut goes down.\" The new thread may reach into the hole, and the plating that protects the bolt is gone from it.\n\n\"A washer fell, but the rest is enough.\" That washer is the difference between tightening on the parts and tightening on the shank.\n\n\"The wrench clicked, so the work is done.\" The torque says that the nut met resistance; it does not say what resisted it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الجزء الأملس يعيش في الثقب، والسن يعيش في الصامولة. قبضة قصيرة تضع السن في الثقب، فيحفر جداره. وقبضة طويلة توقف الصامولة على الساق، فتبقى الوصلة مرتخية مع عزم صحيح. الحلقة تسد فرقاً صغيراً، وتحمي السطح. وما زاد على ذلك فبرغي آخر.",
+   "text_en": "The smooth portion lives in the hole, and the thread lives in the nut. A short grip puts thread in the hole, and it digs into the wall. A long grip stops the nut on the shank, so the joint stays loose with the right torque. A washer takes up a small difference and protects the surface. Anything more than that is a different bolt."
+  }
+ ],
+ "key_terms": [
+  "bolt",
+  "grip_length",
+  "washer",
+  "nut",
+  "shear_stress",
+  "torque_wrench",
+  "galvanic_corrosion",
+  "castle_nut"
+ ],
+ "facts_used": [
+  "ex.bolt_grip"
+ ],
+ "parts": [
+  "strut_upper_bolt",
+  "wing_attach_bolt",
+  "strut_lower_bolt"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "أين يجب أن ينتهي الجزء الأملس من الساق؟",
+   "q_en": "Where should the smooth part of the shank end?",
+   "choices_ar": [
+    "في منتصف سماكة القطع",
+    "عند آخر سماكة القطع، والحلقة تكمل الفرق الصغير",
+    "داخل الصامولة",
+    "تحت الرأس مباشرة"
+   ],
+   "choices_en": [
+    "In the middle of the thickness of the parts",
+    "At the end of the thickness of the parts, with a washer for the small difference",
+    "Inside the nut",
+    "Right under the head"
+   ],
+   "answer": 1,
+   "explain_ar": "القبضة تساوي السماكة. فيبقى السن خارج الثقب، وتصل الصامولة إلى الحلقة.",
+   "explain_en": "The grip equals the thickness. So the thread stays out of the hole, and the nut reaches the washer."
+  },
+  {
+   "q_ar": "لماذا يؤذي السن جدار الثقب؟",
+   "q_en": "Why does a thread hurt the wall of the hole?",
+   "choices_ar": [
+    "لأنه ساخن",
+    "لأنه من معدن مختلف دائماً",
+    "لأنه يدور مع الصامولة",
+    "لأنه يلمسه بقمم رفيعة، فيتركز الحمل وتنغرز"
+   ],
+   "choices_en": [
+    "Because it is hot",
+    "Because it is always a different metal",
+    "Because it turns with the nut",
+    "Because it touches it with thin crests, so the load is concentrated and they dig in"
+   ],
+   "answer": 3,
+   "explain_ar": "سطح أملس كامل صار بضعة خطوط، والحمل نفسه لم يتغير.",
+   "explain_en": "A full smooth surface has become a few lines, and the load is still the same."
+  },
+  {
+   "q_ar": "المفتاح طقّ والوصلة ما زالت تتحرك. ما السبب الأقرب؟",
+   "q_en": "The wrench clicked and the joint still moves. What is the most likely cause?",
+   "choices_ar": [
+    "القبضة أطول من القطع والحلقات، فتوقفت الصامولة على نهاية السن",
+    "الحلقة سميكة جداً",
+    "القبضة أقصر من اللازم",
+    "الرأس من الجهة الأمامية"
+   ],
+   "choices_en": [
+    "The grip is longer than the parts and washers, so the nut stopped on the end of the thread",
+    "The washer is too thick",
+    "The grip is too short",
+    "The head is on the forward side"
+   ],
+   "answer": 0,
+   "explain_ar": "الصامولة تضغط على الساق، فيصل العزم إلى قيمته قبل أن تنضغط القطع.",
+   "explain_en": "The nut presses on the shank, so the torque reaches its value before the parts are clamped."
+  },
+  {
+   "q_ar": "القبضة أقصر من سماكة القطع. ما الحل؟",
+   "q_en": "The grip is shorter than the thickness of the parts. What is the answer?",
+   "choices_ar": [
+    "حلقة إضافية تحت الصامولة",
+    "عزم أكبر",
+    "برغي بقبضة أطول",
+    "إزالة الحلقتين ليدخل الجزء الأملس أكثر"
+   ],
+   "choices_en": [
+    "One more washer under the nut",
+    "More torque",
+    "A bolt with a longer grip",
+    "Take off both washers so that the smooth part goes in further"
+   ],
+   "answer": 2,
+   "explain_ar": "حلقة تحت الصامولة لا تُخرج السن من الثقب، وحلقة تحت الرأس تسحب الجزء الأملس فيزيد العيب. وبلا حلقتين يبقى وجه القطعة بلا حماية.",
+   "explain_en": "A washer under the nut does not take the thread out of the hole, and one under the head draws the smooth part back, so the fault grows. And without the two washers the face of the part has no protection."
+  },
+  {
+   "q_ar": "كم حلقة يمكنك أن تضيف لبرغي قبضته طويلة؟",
+   "q_en": "How many washers may you add for a bolt whose grip is long?",
+   "choices_ar": [
+    "ما يكفي مهما كان العدد",
+    "ما يسد فرقاً صغيراً ضمن حد المراجع، وما زاد فبرغي بقبضة أقصر",
+    "لا يجوز استعمال أي حلقة",
+    "واحدة تحت الرأس فقط"
+   ],
+   "choices_en": [
+    "As many as it takes",
+    "Enough for a small difference within the limit of the references; beyond that, a bolt with a shorter grip",
+    "No washer is ever allowed",
+    "One under the head only"
+   ],
+   "answer": 1,
+   "explain_ar": "الحلقة تعوّض الفرق إلى المقاس القياسي التالي، لا أكثر.",
+   "explain_en": "A washer makes up the difference to the next standard size, and no more."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-37 (bolt and screw, grip length); p. 7-46 (plain washers); p. 7-47 to 7-48 (bolt and hole sizes, installation practices); Chapter 3, p. 3-4 (grip length example)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-37, p. 7-5 to 7-6; par. 7-39 to 7-40, p. 7-6 to 7-7; par. 7-85 to 7-86, p. 7-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-3, Figure 4-2 (shear and bearing stress)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قصة أول الدرس عن برغي الدعامة: عزم صحيح ووصلة تتحرك.",
+   "reason": "مثال تعليمي مطابق لمثال بطاقة البرغي العلوي للدعامة، وليس حادثة موثقة."
+  },
+  {
+   "claim_ar": "الصامولة التي تصل إلى نهاية السن تقاوم المفتاح فيطقّ دون أن تنضغط القطع، وقمم السن تنغرز في جدار الثقب.",
+   "reason": "استنتاج هندسي من قاعدة طول القبضة والحلقات في GEN p. 7-48 وAC 43.13-1B par. 7-37 ومن تعريف إجهاد التحميل في AF p. 4-3؛ المراجع تعطي القاعدة ولا تصف ما يحدث بهذا التفصيل."
+  },
+  {
+   "claim_ar": "عدد القطع والحلقات في وصلة دعامة 172S.",
+   "reason": "الدليلان لا يصفان براغي الوصلة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
