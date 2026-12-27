@@ -1,0 +1,351 @@
+{
+ "id": "P226",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 226,
+ "title_ar": "فك توقعات TAF",
+ "title_en": "Decoding a TAF",
+ "acs": [
+  "I.C"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يقرأ رأس TAF: متى كُتبت، ولأي مدة تصلح.",
+  "أن يقسّم النشرة إلى فترات، وأن يعرف أي سطر يلغي ما قبله وأي سطر يضاف إليه.",
+  "أن يفرّق بين وعد FM ووعد TEMPO ووعد PROB30.",
+  "أن يستخرج طقس ساعة وصوله، مع أسوأ ما يمكن فيها."
+ ],
+ "objectives_en": [
+  "To read the head of a TAF: when it was written and for how long it is valid.",
+  "To divide the forecast into periods, and to know which line replaces what came before and which is added to it.",
+  "To tell apart the promises made by FM, TEMPO and PROB30.",
+  "To take out the weather for the hour of arrival, with the worst it may bring."
+ ],
+ "summary_ar": "نشرة TAF ليست جملة واحدة، بل يوم مقسّم إلى فترات. نأخذ نشرة مطبوعة في كتاب الطقس سطراً سطراً، ونضع كل سطر على ساعة من أربع وعشرين ساعة، ثم نسأل السؤال الوحيد المهم: ماذا ينتظرني ساعة أصل؟",
+ "summary_en": "A TAF is not one sentence but a day divided into periods. We take a forecast printed in the weather handbook line by line, place each line on a twenty-four hour clock, and then ask the only question that matters: what waits for me at the hour when I arrive?",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "المطار مفتوح والسماء صافية في تقرير METAR. لكنك ستصل بعد ساعات، والتقرير لا يعرف المستقبل. نشرة التنبؤ للمطار (TAF) تعرف بعضه، بشرط أن تقرأ السطر الصحيح. ومن الأخطاء الشائعة أن يقرأ الطالب السطر الأول ويتوقف.\n\nعرّفك الدرس P050 بالنشرة. وهنا نفك واحدة كاملة. ورموز الريح والرؤية والغيوم هي رموز METAR نفسها، وقد فككتها في الدرس P225.",
+   "text_en": "The airport is open and the sky is clear in the METAR. But you will arrive hours from now, and that report does not know the future. The terminal aerodrome forecast (TAF) knows some of it, provided that you read the right line. A common mistake is to read the first line and stop.\n\nLesson P050 introduced the forecast. Here we decode a complete one. The codes for wind, visibility and clouds are the same as in a METAR, which you took apart in lesson P225."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "نشرة المثال، كما طُبعت في الكتاب. للتعلم، وليست طقس اليوم",
+   "title_en": "The example forecast, as printed in the handbook. For learning, not today's weather",
+   "text": "TAF KPIR 111140Z 1112/1212\n13012KT P6SM BKN100 WS020/35035KT\nTEMPO 1112/1114 5SM BR\nFM111500 16015G25KT P6SM SCT040 BKN250\nFM120000 14012KT P6SM BKN080 OVC150\nPROB30 1200/1204 3SM TSRA BKN030CB\nFM120400 14008KT P6SM SCT040 OVC080\nTEMPO 1204/1208 3SM TSRA OVC030CB",
+   "text_en": "TAF KPIR 111140Z 1112/1212\n13012KT P6SM BKN100 WS020/35035KT\nTEMPO 1112/1114 5SM BR\nFM111500 16015G25KT P6SM SCT040 BKN250\nFM120000 14012KT P6SM BKN080 OVC150\nPROB30 1200/1204 3SM TSRA BKN030CB\nFM120400 14008KT P6SM SCT040 OVC080\nTEMPO 1204/1208 3SM TSRA OVC030CB"
+  },
+  {
+   "type": "text",
+   "heading": "الرأس: من ومتى وإلى متى",
+   "heading_en": "The head: who, when and until when",
+   "text": "السطر الأول لا يحمل طقساً. KPIR رمز المطار. و111140Z وقت الكتابة: اليوم الحادي عشر، الساعة 11:40 بالتوقيت العالمي. و1112/1212 مدة الصلاحية: من اليوم الحادي عشر الساعة 12 إلى اليوم الثاني عشر الساعة 12. رقمان لليوم، ثم رقمان للساعة.\n\nالنشرة تصف دائرة صغيرة نصف قطرها {{fact:awh.taf_radius}} حول وسط المدارج، لا الطريق إليها. وتصدر أربع مرات في اليوم. وإذا رأيت TAF AMD فهي معدّلة، وتلغي السابقة فوراً.",
+   "text_en": "The first line carries no weather. KPIR is the airport. 111140Z is the time of writing: the eleventh day, at 11:40 UTC. 1112/1212 is the period of validity: from the eleventh day at 12Z to the twelfth day at 12Z. Two digits for the day, then two for the hour.\n\nThe forecast describes a small circle with a radius of {{fact:awh.taf_radius}} around the middle of the runways, not the route to it. It is issued four times a day. If you see TAF AMD, it is amended, and it cancels the previous one at once."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاث كلمات وثلاثة وعود",
+   "heading_en": "Three words, three promises",
+   "text": "السطر الثاني هو التنبؤ الأساسي. لا كلمة قبله، ويسري من بداية الصلاحية حتى أول FM. وبعده يبدأ كل سطر بكلمة تقول لك كيف تعامله:\n• FM تعني «ابتداءً من». تغير سريع يستمر حتى FM التالي أو نهاية النشرة. يأتي بعدها وصف كامل يحل محل كل ما قبله، ويُعاد فيه حتى العنصر الذي لم يتغير.\n• TEMPO تعني «مؤقتاً». احتماله أكثر من النصف، لكن في نوبات لا تزيد كل منها على {{fact:awh.tempo_max}}، ومجموعها أقل من نصف الفترة. ولا تُذكر إلا العناصر التي تتغير، فخذ الباقي من السطر الذي تعمل فوقه.\n• PROB30 تعني احتمالاً قدره {{fact:awh.prob}} لعاصفة أو هطول. قليل، لكنه ليس صفراً.\n\nوفي نشرات خارج الولايات المتحدة قد ترى PROB40 أيضاً، أو BECMG للتغير التدريجي (راجع الدرس P050).\n\nضع السطور على ساعة يوم كامل:",
+   "text_en": "The second line is the base forecast. No word stands before it, and it holds from the start of validity until the first FM. After it, every line begins with a word that tells you how to treat it:\n• FM means “from”. A fast change that lasts until the next FM or the end of the forecast. A complete description follows and replaces everything before it, and even an element that did not change is given again.\n• TEMPO means “for a time”. It is more likely than not, but in spells of no more than {{fact:awh.tempo_max}} each, which together fill less than half of the period. Only the elements that change are given, so take the rest from the line that it sits on.\n• PROB30 means a chance of {{fact:awh.prob}} of a thunderstorm or precipitation. Small, but not zero.\n\nIn forecasts outside the United States you may also see PROB40, or BECMG for a gradual change (see lesson P050).\n\nPlace the lines on the clock of a full day:"
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "taf_ring",
+   "caption": "نشرة المثال من كتاب AWH على دائرة أربع وعشرين ساعة، تبدأ من أعلاها. ارتفاعات الغيوم ليست بمقياس ثابت.",
+   "caption_en": "The AWH example forecast on a twenty-four hour ring that starts at the top. The cloud heights are not to an even scale.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "الرأس: وقت الكتابة، ثم مدة الصلاحية: دورة كاملة من الساعة 12 إلى الساعة 12 في اليوم التالي.",
+     "text_en": "The head: the time of writing, then the validity, a full turn from 12Z to 12Z on the next day."
+    },
+    {
+     "at": 0.14,
+     "show": 0.26,
+     "text": "السطر الأساسي حتى الساعة 15: سقف مرتفع، وفي الأسفل قص رياح. الريح في أعلى الطبقة تعاكس ريح السطح تقريباً.",
+     "text_en": "The base line until 15Z: a high ceiling, and low down, wind shear. The wind at the top of the layer is almost opposite to the surface wind."
+    },
+    {
+     "at": 0.29,
+     "show": 0.335,
+     "text": "فوقه TEMPO حتى الساعة 14: غبش يأتي ويذهب في نوبات. والباقي لا يتغير.",
+     "text_en": "On top of it, TEMPO until 14Z: mist that comes and goes in spells. The rest does not change."
+    },
+    {
+     "at": 0.42,
+     "show": 0.54,
+     "text": "سطر FM الأول يمحو كل ما قبله: ريح بهبّات، وغيوم جديدة، ولا قص رياح.",
+     "text_en": "The first FM wipes out everything before it: a gusty wind, new clouds, and no wind shear."
+    },
+    {
+     "at": 0.57,
+     "show": 0.67,
+     "text": "منتصف الليل العالمي: يوم جديد وسطر FM جديد. وفوقه PROB30: عاصفة باهتة، ثلاث فرص من عشر.",
+     "text_en": "Midnight UTC: a new day and a new FM. On top of it PROB30: a pale storm, three chances in ten."
+    },
+    {
+     "at": 0.72,
+     "show": 0.8,
+     "text": "من الساعة 04 صارت العاصفة متوقعة، في نوبات. السقف ينزل معها ثم يرتفع.",
+     "text_en": "From 04Z the storm is expected, in spells. The ceiling comes down with it and then rises."
+    },
+    {
+     "at": 0.88,
+     "show": 0.97,
+     "text": "ساعة وصولك: سطر FM السائد، ومعه TEMPO الذي يغطيها. خطط للأسوأ بينهما.",
+     "text_en": "Your hour of arrival: the FM that holds, with the TEMPO that covers it. Plan for the worse of the two."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "النشرة سطراً سطراً",
+   "title_en": "The forecast line by line",
+   "items": [
+    "13012KT P6SM BKN100: من بداية الصلاحية، ريح من {{fact:awh.tx_dir1}} بسرعة {{fact:awh.tx_spd1}}. والحرف P يعني رؤية أكثر من {{fact:awh.tx_p6}}. والسقف عند {{fact:awh.tx_bkn100}}.",
+    "WS020/35035KT: قص رياح (Wind shear) بين الأرض وارتفاع {{fact:awh.tx_ws_h}}. الأرقام الأخيرة هي الريح في أعلى الطبقة: من {{fact:awh.tx_ws_dir}} بسرعة {{fact:awh.tx_ws_spd}}. قارنها بريح السطح: الجهة انقلبت تقريباً (راجع الدرس P143).",
+    "TEMPO 1112/1114 5SM BR: بين الساعتين 12 و14 نوبات غبش تنزل فيها الرؤية إلى {{fact:awh.tx_vis5}}. الريح والسقف لم يُذكرا، فهما كما في السطر الأول.",
+    "FM111500 16015G25KT P6SM SCT040 BKN250: عند الساعة 15 صفحة جديدة. الريح أقوى مع هبّات إلى {{fact:awh.tx_gust}}. ولم يُذكر قص الرياح، فقد انتهى.",
+    "FM120000 14012KT P6SM BKN080 OVC150: عند منتصف الليل العالمي يبدأ اليوم الثاني عشر. السقف ينزل إلى {{fact:awh.tx_bkn080}}، وهو الطبقة BKN لا الطبقة OVC التي فوقها.",
+    "PROB30 1200/1204 3SM TSRA BKN030CB: في الساعات الأربع الأولى من اليوم احتمال قليل لعاصفة رعدية، برؤية {{fact:awh.tx_vis3}} وسقف {{fact:awh.tx_cb}}.",
+    "FM120400 14008KT P6SM SCT040 OVC080: عند الساعة 04 وصف كامل جديد، والريح أهدأ.",
+    "TEMPO 1204/1208 3SM TSRA OVC030CB: العاصفة نفسها لم تعد احتمالاً قليلاً. هي متوقعة، في نوبات، حتى الساعة 08."
+   ],
+   "items_en": [
+    "13012KT P6SM BKN100: from the start of validity, a wind from {{fact:awh.tx_dir1}} at {{fact:awh.tx_spd1}}. The letter P means a visibility of more than {{fact:awh.tx_p6}}. The ceiling is at {{fact:awh.tx_bkn100}}.",
+    "WS020/35035KT: wind shear between the ground and a height of {{fact:awh.tx_ws_h}}. The last digits are the wind at the top of the layer: from {{fact:awh.tx_ws_dir}} at {{fact:awh.tx_ws_spd}}. Compare it with the surface wind: the direction has almost reversed (see lesson P143).",
+    "TEMPO 1112/1114 5SM BR: between 12Z and 14Z, spells of mist in which the visibility falls to {{fact:awh.tx_vis5}}. The wind and the ceiling are not given, so they are as in the first line.",
+    "FM111500 16015G25KT P6SM SCT040 BKN250: at 15Z, a new page. The wind is stronger, with gusts to {{fact:awh.tx_gust}}. Wind shear is not given, so it has ended.",
+    "FM120000 14012KT P6SM BKN080 OVC150: at midnight UTC the twelfth day begins. The ceiling comes down to {{fact:awh.tx_bkn080}}: it is the BKN layer, not the OVC layer above it.",
+    "PROB30 1200/1204 3SM TSRA BKN030CB: in the first four hours of the day, a small chance of a thunderstorm, with a visibility of {{fact:awh.tx_vis3}} and a ceiling of {{fact:awh.tx_cb}}.",
+    "FM120400 14008KT P6SM SCT040 OVC080: at 04Z, a complete new description, and the wind is calmer.",
+    "TEMPO 1204/1208 3SM TSRA OVC030CB: the same storm is no longer a small chance. It is expected, in spells, until 08Z."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ساعة وصولك بطائرة 172S",
+   "heading_en": "The hour when your 172S arrives",
+   "text": "لنفرض أنك تصل في اليوم الثاني عشر عند الساعة 06 بالتوقيت العالمي. افعل ثلاثة أشياء:\n1. خذ آخر FM قبل ساعتك: هو FM120400. طقس مريح.\n2. وسّع النافذة ساعة قبل وصولك وساعة بعده، وأضف كل TEMPO وPROB وأي FM جديد يقع فيها: هنا TEMPO 1204/1208 وحده.\n3. خطط للأسوأ. الرؤية {{fact:awh.tx_vis3}} هي حد الطيران بالرؤية {{fact:vfr.vis_basic}} نفسه، بلا هامش، ومعها عاصفة رعدية فوق المطار.\n\nفالجواب ليس «السقف مرتفع». الجواب: غيّر ساعة الوصول أو الوجهة، واحمل وقوداً يكفي لمطار بديل بعيد عن العاصفة (راجع الدرس P059). والطائرة الخفيفة لا تنتظر تحت عاصفة، بل تبتعد عنها (راجع الدرس P048).",
+   "text_en": "Suppose that you arrive on the twelfth day at 06Z. Do three things:\n1. Take the last FM before your hour: it is FM120400. Comfortable weather.\n2. Widen the window to an hour before your arrival and an hour after it, and add every TEMPO and PROB, and any new FM, that falls inside: here, only TEMPO 1204/1208.\n3. Plan for the worst. The visibility of {{fact:awh.tx_vis3}} is the visual flight limit of {{fact:vfr.vis_basic}} itself, with no margin, and with it a thunderstorm over the airport.\n\nSo the answer is not “the ceiling is high”. The answer is: change the hour of arrival or the destination, and carry enough fuel for an alternate airport away from the storm (see lesson P059). A light airplane does not wait under a storm; it stays away from it (see lesson P048)."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الشاشة متعددة الوظائف، وقد تعرض نشرات الطقس المنقولة عبر وصلة البيانات",
+   "label_en": "Show in the cockpit: the multi-function display, which may show weather reports received by datalink",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "فخ الأرقام الستة",
+   "title_en": "The trap of the six digits",
+   "text": "FM100000 لا تعني الساعة العاشرة. الرقمان الأولان هما اليوم دائماً: اليوم العاشر، عند منتصف الليل العالمي. ونهاية المدة عند منتصف الليل تُكتب 24، وبدايتها 00. وكل الساعات عالمية، فحوّل وقت وصولك المحلي أولاً (راجع الدرس P168).",
+   "text_en": "FM100000 does not mean ten o'clock. The first two digits are always the day: the tenth day, at midnight UTC. A period that ends at midnight is written 24, and one that begins there 00. All the hours are UTC, so convert your local arrival time first (see lesson P168)."
+  },
+  {
+   "type": "check",
+   "q_ar": "في النشرة نفسها، تصل عند الساعة 13 من اليوم الحادي عشر. ما الرؤية التي تخطط عليها، وأي خطر لا تراه من مقعدك؟",
+   "q_en": "In the same forecast, you arrive at 13Z on the eleventh day. Which visibility do you plan for, and which danger can you not see from your seat?",
+   "a_ar": "تخطط على {{fact:awh.tx_vis5}}، لأن TEMPO 1112/1114 يغطي ساعتك. والخطر غير المرئي هو قص الرياح: ريح الاقتراب في الأعلى تأتي من جهة تكاد تعاكس ريح السطح، فتتغير سرعتك المبينة وأنت تنزل.",
+   "a_en": "You plan for {{fact:awh.tx_vis5}}, because TEMPO 1112/1114 covers your hour. The invisible danger is wind shear: the wind higher on the approach comes from a direction almost opposite to the surface wind, so your indicated airspeed changes as you descend."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• قراءة السطر الأول وحده.\n• خلط سطرين من FM، مع أن الثاني ألغى الأول.\n• إهمال TEMPO لأنه «مؤقت». العاصفة المؤقتة قد تكون فوقك أنت.\n• قراءة P6SM كأنها ستة أميال بالضبط.\n• استعمال نشرة قديمة بعد صدور نشرة معدّلة.\n• تمديد النشرة إلى الطريق كله.",
+   "text_en": "• Reading only the first line.\n• Mixing two FM lines, although the second has cancelled the first.\n• Neglecting a TEMPO because it is “temporary”. The temporary storm may be the one over you.\n• Reading P6SM as exactly six miles.\n• Using an old forecast after an amended one has been issued.\n• Stretching the forecast over the whole route."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اقرأ الرأس، ثم قسّم اليوم بسطور FM، ثم ضع TEMPO وPROB فوق فتراتها. حدّد ساعة وصولك، وخذ معها ساعة من كل جانب، وخطط لأسوأ ما كُتب هناك. ثم اطلب نشرة أحدث قبل أن تقلع.",
+   "text_en": "Read the head, then divide the day with the FM lines, then lay TEMPO and PROB over their periods. Find the hour of your arrival, take an hour on each side of it, and plan for the worst that is written there. Then ask for a newer forecast before you take off."
+  }
+ ],
+ "key_terms": [
+  "taf",
+  "metar",
+  "utc",
+  "wind_shear",
+  "prevailing_visibility",
+  "mist",
+  "ceiling",
+  "thunderstorm",
+  "cumulonimbus",
+  "alternate_airport"
+ ],
+ "facts_used": [
+  "awh.taf_radius",
+  "awh.tempo_max",
+  "awh.prob",
+  "awh.tx_dir1",
+  "awh.tx_spd1",
+  "awh.tx_p6",
+  "awh.tx_bkn100",
+  "awh.tx_ws_h",
+  "awh.tx_ws_dir",
+  "awh.tx_ws_spd",
+  "awh.tx_vis5",
+  "awh.tx_gust",
+  "awh.tx_bkn080",
+  "awh.tx_vis3",
+  "awh.tx_cb",
+  "vfr.vis_basic"
+ ],
+ "parts": [],
+ "cockpit": [
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا تعني 1112/1212 في رأس النشرة؟",
+   "q_en": "What does 1112/1212 mean in the head of the forecast?",
+   "choices_ar": [
+    "من الساعة 11:12 إلى الساعة 12:12",
+    "من الشهر الحادي عشر إلى الثاني عشر",
+    "من اليوم 11 الساعة 12 إلى اليوم 12 الساعة 12",
+    "ريح من جهتين"
+   ],
+   "choices_en": [
+    "From 11:12 to 12:12",
+    "From the eleventh month to the twelfth",
+    "From day 11 at 12Z to day 12 at 12Z",
+    "A wind from two directions"
+   ],
+   "answer": 2,
+   "explain_ar": "رقمان لليوم ثم رقمان للساعة، مرة للبداية ومرة للنهاية، بالتوقيت العالمي.",
+   "explain_en": "Two digits for the day and two for the hour, once for the start and once for the end, in UTC."
+  },
+  {
+   "q_ar": "ماذا يفعل سطر FM بما قبله؟",
+   "q_en": "What does an FM line do to what came before it?",
+   "choices_ar": [
+    "يلغيه كله ويعطي وصفاً كاملاً جديداً",
+    "يضيف إليه عنصراً واحداً",
+    "يصفه في مكان آخر",
+    "يؤكده لساعة أخرى"
+   ],
+   "choices_en": [
+    "It cancels all of it and gives a complete new description",
+    "It adds one element to it",
+    "It describes it at another place",
+    "It confirms it for another hour"
+   ],
+   "answer": 0,
+   "explain_ar": "FM تغير سريع ودائم. لذلك تُعاد فيه حتى العناصر التي لم تتغير.",
+   "explain_en": "FM is a fast, lasting change. That is why even the elements that did not change are repeated in it."
+  },
+  {
+   "q_ar": "في TEMPO 1112/1114 5SM BR لم تُذكر الريح. ما الريح إذن؟",
+   "q_en": "In TEMPO 1112/1114 5SM BR the wind is not given. So what is the wind?",
+   "choices_ar": [
+    "ساكنة",
+    "مجهولة",
+    "متغيرة الاتجاه",
+    "كما في السطر السائد في تلك الفترة"
+   ],
+   "choices_en": [
+    "Calm",
+    "Unknown",
+    "Variable in direction",
+    "As in the line that holds for that period"
+   ],
+   "answer": 3,
+   "explain_ar": "لا تذكر TEMPO إلا العناصر التي تتغير مؤقتاً. والباقي يبقى كما هو.",
+   "explain_en": "TEMPO gives only the elements that change for a time. The rest stays as it is."
+  },
+  {
+   "q_ar": "ما معنى 35035KT في WS020/35035KT؟",
+   "q_en": "What does 35035KT mean in WS020/35035KT?",
+   "choices_ar": [
+    "مقدار قص الرياح",
+    "الريح في أعلى طبقة القص",
+    "أقصى هبّة على السطح",
+    "الريح بعد ساعتين"
+   ],
+   "choices_en": [
+    "The amount of the wind shear",
+    "The wind at the top of the shear layer",
+    "The strongest gust at the surface",
+    "The wind two hours later"
+   ],
+   "answer": 1,
+   "explain_ar": "الرقم قبل الخط المائل هو ارتفاع أعلى الطبقة، وبعده الريح هناك. تعرف القص حين تقارنها بريح السطح.",
+   "explain_en": "The number before the slash is the height of the top of the layer, and after it is the wind there. You see the shear when you compare it with the surface wind."
+  },
+  {
+   "q_ar": "تصل عند الساعة 06 من اليوم 12. أي السطور تقرأ؟",
+   "q_en": "You arrive at 06Z on day 12. Which lines do you read?",
+   "choices_ar": [
+    "السطر الأول فقط",
+    "FM120000 وPROB30",
+    "FM120400 وTEMPO 1204/1208",
+    "كل السطور، وتأخذ المتوسط"
+   ],
+   "choices_en": [
+    "Only the first line",
+    "FM120000 and PROB30",
+    "FM120400 and TEMPO 1204/1208",
+    "All the lines, and you take the average"
+   ],
+   "answer": 2,
+   "explain_ar": "آخر FM قبل ساعتك هو السائد، وفوقه كل سطر مؤقت يغطي ساعتك.",
+   "explain_en": "The last FM before your hour is the one that holds, and on top of it every temporary line that covers your hour."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 27, Terminal Aerodrome Forecast (TAF), pp. 27-6 to 27-17"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 27, TAF Examples; Issuance, pp. 27-18 to 27-20"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-5, destination forecast, p. 7-1-11; 7-1-28, FIG 7-1-22 and FIG 7-1-23, pp. 7-1-78 to 7-1-80"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-1-4, TBL 3-1-1, p. 3-1-2"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نشرة AWH: ريح {{fact:awh.tx_dir1}} بسرعة {{fact:awh.tx_spd1}}، ورؤية أكثر من {{fact:awh.tx_p6}}، وسقف {{fact:awh.tx_bkn100}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "قص رياح حتى {{fact:awh.tx_ws_h}}، والريح في أعلاه {{fact:awh.tx_ws_dir}} بسرعة {{fact:awh.tx_ws_spd}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "غبش {{fact:awh.tx_vis5}}، وهبّات {{fact:awh.tx_gust}}، وسقف {{fact:awh.tx_bkn080}}، وعاصفة برؤية {{fact:awh.tx_vis3}} وسقف {{fact:awh.tx_cb}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "نصف القطر {{fact:awh.taf_radius}}، ونوبة TEMPO حتى {{fact:awh.tempo_max}}، واحتمال PROB30 {{fact:awh.prob}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,328 @@
+{
+ "id": "P224",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 224,
+ "title_ar": "السرعات المرجعية: ماذا تحمي كل واحدة",
+ "title_en": "V-speeds: what each one protects",
+ "acs": [
+  "I.F",
+  "I.G"
+ ],
+ "level": "beginner",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يصنّف كل سرعة مرجعية: أرضية، أو هدف، أو سقف.",
+  "أن يقول لكل سقف ما القطعة التي يحميها من الطائرة.",
+  "أن يشرح لماذا يختلف سقف القلّابات بين وضع وآخر.",
+  "أن يذكر ما لا تحمي منه سرعة المناورة.",
+  "أن يميّز السرعات التي لا تخص 172S."
+ ],
+ "objectives_en": [
+  "To sort every V-speed: a floor, a target or a ceiling.",
+  "To say, for every ceiling, which part of the airplane it protects.",
+  "To explain why the flap ceiling differs from one setting to another.",
+  "To state what the maneuvering speed does not protect from.",
+  "To recognise the speeds that do not belong to the 172S."
+ ],
+ "summary_ar": "قائمة السرعات المرجعية تبدو أرقاماً للحفظ. لكن كل واحدة جواب عن سؤال: ماذا يحدث إذا تجاوزتها؟ هنا تقسمها إلى أرضيات وأهداف وسقوف، وتربط كل سقف بالقطعة التي يحميها من طائرتك.",
+ "summary_en": "The list of V-speeds looks like numbers to memorise. But each one answers a question: what happens if I pass it? Here you sort them into floors, targets and ceilings, and tie every ceiling to the part of your airplane that it protects.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يحفظ طالب ثماني سرعات قبل الاختبار، ثم ينزل القلّابات في الاقتراب وهو أسرع من حدها. يعرف الرقم، لكنه لا يعرف ما الذي كان الرقم يحميه.\n\nالسرعات المرجعية (V-speeds) أسماء قصيرة تبدأ بحرف V، لكل منها معنى واحد متفق عليه. والسؤال النافع أمام كل واحدة: إذا تجاوزتها، ما الذي يتضرر؟",
+   "text_en": "A student memorises eight speeds before the test, then lowers the flaps on the approach while flying faster than their limit. The student knows the number, but not what the number was protecting.\n\nV-speeds are short names that begin with the letter V, each with one agreed meaning. The useful question for each of them is: if I pass it, what gets hurt?"
+  },
+  {
+   "type": "text",
+   "heading": "أرضية، وهدف، وسقف",
+   "heading_en": "A floor, a target, a ceiling",
+   "text": "ضع السرعات في ثلاث مجموعات:\n• الأرضية: لا تنزل تحتها، فتحتها لا يبقى للجناح ما يكفي من الرفع.\n• الهدف: سرعة تختارها لأنها تعطيك أفضل شيء تريده الآن. لا ينكسر شيء إذا ابتعدت عنها، لكنك تخسر.\n• السقف: لا تتجاوزه، ففوقه قد يتضرر جزء من الهيكل.\n\nوكل الأرقام هنا سرعات مبينة، كما تقرؤها على الشاشة، ومن دليل المعلومات لطائرة 172S.",
+   "text_en": "Put the speeds into three groups:\n• The floor: do not go below it, because below it the wing does not have enough lift left.\n• The target: a speed that you choose because it gives you the best of what you want now. Nothing breaks if you leave it, but you lose something.\n• The ceiling: do not pass it, because above it a part of the structure may be damaged.\n\nAll the numbers here are indicated speeds, as you read them on the display, from the 172S information manual."
+  },
+  {
+   "type": "text",
+   "heading": "الأرضيات: VS1 وVS0",
+   "heading_en": "The floors: VS1 and VS0",
+   "text": "سرعة الانهيار هي أقل سرعة تبقى عندها الطائرة تحت سيطرتك في الطيران الثابت.\n• سرعة VS1 تخص وضعاً محدداً، وهو هنا والقلّابات مرفوعة: {{fact:speed.vs_kias_flaps0}}.\n• سرعة VS0 تخص وضع الهبوط، أي والقلّابات منزلة كلها: {{fact:speed.vs_kias_flaps30}}.\n\nالفرق بينهما هدية القلّابات. لكن الأرضية تتحرك: هذان الرقمان للوزن الأقصى، بلا قدرة، والجناحان مستويان. في الانعطاف ترتفع الأرضية (راجع الدرس P015)، والطائرة تنهار بزاوية لا بسرعة (راجع الدرس P011).",
+   "text_en": "The stall speed is the lowest speed at which the airplane stays under your control in steady flight.\n• VS1 belongs to a stated configuration, here with the flaps up: {{fact:speed.vs_kias_flaps0}}.\n• VS0 belongs to the landing configuration, with the flaps fully down: {{fact:speed.vs_kias_flaps30}}.\n\nThe difference between them is the gift of the flaps. But the floor moves: these two numbers are for maximum weight, with no power and the wings level. In a turn the floor rises (see lesson P015), and an airplane stalls at an angle, not at a speed (see lesson P011)."
+  },
+  {
+   "type": "text",
+   "heading": "الأهداف: VX وVY والانزلاق",
+   "heading_en": "The targets: VX, VY and the glide",
+   "text": "• سرعة VX: أكبر ارتفاع في أقصر مسافة على الأرض، وهي عند مستوى البحر {{fact:speed.vx_sl}}. تختارها أمام عائق.\n• سرعة VY: أكبر ارتفاع في أقصر زمن، وهي عند مستوى البحر {{fact:speed.vy_sl}}. تختارها حين لا عائق.\n• أفضل انزلاق: أبعد مسافة بلا محرك، {{fact:speed.best_glide}} عند الوزن الأقصى.\n\nلا تحمي هذه السرعات قطعة، بل تحمي خطتك. ومع الارتفاع تزيد VX قليلاً وتنقص VY قليلاً.",
+   "text_en": "• VX: the most height in the shortest distance over the ground. At sea level it is {{fact:speed.vx_sl}}. You choose it in front of an obstacle.\n• VY: the most height in the shortest time. At sea level it is {{fact:speed.vy_sl}}. You choose it when there is no obstacle.\n• Best glide: the greatest distance without the engine, {{fact:speed.best_glide}} at maximum weight.\n\nThese speeds do not protect a part; they protect your plan. With altitude, VX rises a little and VY falls a little."
+  },
+  {
+   "type": "text",
+   "heading": "السقوف: لكل سقف قطعة",
+   "heading_en": "The ceilings: each has its part",
+   "text": "حمل الهواء يتبع مربع السرعة، فكل قطعة لها سرعة يصبح عندها الحمل أكبر مما صُممت له:\n• سرعة VFE تحمي القلّابات وما يحملها. القلّابة المنزلة تقف في وجه الهواء، وكلما نزلت أكثر زاد حملها. لذلك لها سقفان: {{fact:speed.vfe_10}} للوضع الأول، و{{fact:speed.vfe_10_30}} لما بعده.\n• سرعة VA، سرعة المناورة، تحمي الهيكل من يدك. تحتها ينهار الجناح قبل أن يبلغ الهيكل حده. وهي {{fact:speed.va_2550}} للطائرة الممتلئة، و{{fact:speed.va_1900}} للخفيفة.\n• سرعة VNO، السرعة الهيكلية القصوى للتطواف، تحمي الهيكل من الهبّات: {{fact:speed.vno}}. حمل الهبّة يكبر مع السرعة. فوقها هواء أملس فقط، وبحذر.\n• سرعة VNE، السرعة التي لا تُتجاوز، تحمي الطائرة كلها: {{fact:speed.vne}}. في كل حال، ولو كان الهواء أملس.",
+   "text_en": "The load of the air follows the square of the speed, so every part has a speed at which the load becomes more than it was designed for:\n• VFE protects the flaps and what carries them. A lowered flap stands in the face of the air, and the further down it is, the more load it takes. So it has two ceilings: {{fact:speed.vfe_10}} for the first setting, and {{fact:speed.vfe_10_30}} beyond it.\n• VA, the maneuvering speed, protects the structure from your hand. Below it the wing stalls before the structure reaches its limit. It is {{fact:speed.va_2550}} for the full airplane and {{fact:speed.va_1900}} for the light one.\n• VNO, the maximum structural cruising speed, protects the structure from gusts: {{fact:speed.vno}}. The load of a gust grows with speed. Above it, smooth air only, and with caution.\n• VNE, the never-exceed speed, protects the whole airplane: {{fact:speed.vne}}. In every case, even in smooth air."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "speed_guards",
+   "caption": "النقطة البيضاء سرعتك المبينة. الدائرة هدف، والجدار حد. أرقام 172S. الحركة للشرح، وليست تمريناً.",
+   "caption_en": "The white point is your indicated speed. A circle is a target, a wall is a limit. 172S numbers. An explanation, not an exercise.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "الأرضيتان: القلّابات مرفوعة فالجدار VS1، وحين تنزل كلها يتراجع الجدار إلى VS0.",
+     "text_en": "The two floors: with the flaps up the wall is VS1, and when they come fully down the wall moves back to VS0."
+    },
+    {
+     "at": 0.17,
+     "show": 0.29,
+     "text": "الأهداف: VX للارتفاع في أقصر مسافة، وVY في أقصر زمن. دائرتان، لا جداران.",
+     "text_en": "The targets: VX for height in the shortest distance, VY in the shortest time. Two circles, not walls."
+    },
+    {
+     "at": 0.32,
+     "show": 0.48,
+     "text": "القلّابات: كلما نزلت أكثر تراجع سقفها. أبطئ أولاً، ثم أنزلها.",
+     "text_en": "The flaps: the further down they go, the lower their ceiling. Slow down first, then lower them."
+    },
+    {
+     "at": 0.51,
+     "show": 0.65,
+     "text": "سقف المناورة VA: حركة كاملة واحدة للرافع يحملها الجناح وعارضته. وحين تخف الطائرة ينزل السقف.",
+     "text_en": "The maneuvering ceiling VA: one full movement of the elevator, carried by the wing and its spar. When the airplane is lighter, the ceiling comes down."
+    },
+    {
+     "at": 0.68,
+     "show": 0.81,
+     "text": "سقف التطواف VNO: هبّات تضرب الجناح من أسفل. ما دام الهواء مضطرباً فابق تحته.",
+     "text_en": "The cruise ceiling VNO: gusts strike the wing from below. As long as the air is rough, stay under it."
+    },
+    {
+     "at": 0.84,
+     "show": 0.96,
+     "text": "والخط الأحمر VNE: ليس لقطعة واحدة، بل للطائرة كلها، وفي كل هواء.",
+     "text_en": "And the red line VNE: not for one part but for the whole airplane, and in any air."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: القلّابات (VFE)، والرافع وعارضة الجناح (VA)، والدعامة (VNO)",
+   "label_en": "Show on the aircraft: the flaps (VFE), the elevator and the wing spar (VA), and the strut (VNO)",
+   "parts": [
+    "wing_flaps",
+    "elevator",
+    "front_spar",
+    "wing_strut"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "سرعة المناورة ليست إذناً",
+   "title_en": "The maneuvering speed is not a permission",
+   "text": "تحمي VA من حركة كاملة واحدة، لسطح واحد، في اتجاه واحد. ولا تحمي من دفع ثم سحب، ولا من سطحين إلى أقصاهما معاً. ولا تقل «أنا تحتها» قبل أن تسأل: كم وزني الآن؟ فبعد أن تحرق الوقود يصبح سقفك أدنى.",
+   "text_en": "VA protects against one full movement, of one control, in one direction. It does not protect against a push followed by a pull, or against two controls at full travel together. And do not say “I am below it” before you ask: what is my weight now? After you have burned fuel, your ceiling is lower."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: ألوان شريط السرعة، وذراع القلّابات التي كُتب عندها سقف كل وضع",
+   "label_en": "Show in the cockpit: the colours of the airspeed tape, and the flap lever, where the ceiling of each setting is written",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "سرعتان في الكتاب لا في طائرتك",
+   "heading_en": "Two speeds in the book, but not in your airplane",
+   "text": "تجد في الكتب أيضاً VLE وVLO: سقف الطيران والعجلات خارجة، وسقف إخراجها أو سحبها. هما للطائرات التي تطوي عجلاتها. وعجلات 172S ثابتة، فلا رقم لهما في دليلها.\n\nوليس كل سقف مرسوماً أمامك. على شريط السرعة ألوان لكل من VS0 وVS1 وVFE الكامل وVNO وVNE (راجع الدرس P127). أما VA فلا لون لها، وهي تتغير مع الوزن. لوحة صغيرة فوق الشاشة تذكر رقم الوزن الأقصى وحده، والأرقام الباقية في الدليل.",
+   "text_en": "In books you also find VLE and VLO: the ceiling for flying with the wheels out, and the ceiling for moving them out or in. They are for airplanes that fold their wheels away. The wheels of the 172S are fixed, so its handbook has no number for them.\n\nNot every ceiling is drawn in front of you. The airspeed tape has colours for VS0, VS1, the full-flap VFE, VNO and VNE (see lesson P127). VA has no colour, and it changes with weight. A small placard above the display gives only the number for maximum weight; the other numbers are in the handbook."
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على {{fact:speed.arc_yellow}}، أي في القوس الأصفر، والهواء أملس. ثم تشعر بأول هزة. ما السقف الذي يهمك الآن، وماذا تفعل؟",
+   "q_en": "You are in the yellow arc, {{fact:speed.arc_yellow}}, in smooth air. Then you feel the first bump. Which ceiling matters now, and what do you do?",
+   "a_ar": "سقف VNO، لأن الشرط الذي سمح لك بتجاوزه، وهو الهواء الأملس، انتهى. خفف القدرة وانزل بلطف إلى الأخضر، وإذا اشتد الاضطراب فإلى سرعة المناورة لوزنك أو أقل. ولا تسحب المقود بقوة لتبطئ، فأنت فوق VA.",
+   "a_en": "VNO, because the condition that let you pass it, smooth air, has ended. Reduce power and come back gently into the green, and if the turbulence becomes strong, to the maneuvering speed for your weight or less. Do not pull hard to slow down, because you are above VA."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• حفظ الرقم بلا القطعة التي يحميها.\n• إنزال القلّابات كلها عند سقف الوضع الأول.\n• استعمال VA الوزن الأقصى في طائرة خفيفة.\n• معاملة VX كأنها حد لا يُكسر، أو معاملة VNO كأنها مجرد هدف.\n• استعمال أرقام طائرة أخرى، ولو كانت من العائلة نفسها. الأرقام الملزمة في كتيب الطائرة التي تطيرها ولوحاتها.",
+   "text_en": "• Memorising the number without the part it protects.\n• Lowering the flaps fully at the ceiling of the first setting.\n• Using the maximum-weight VA in a light airplane.\n• Treating VX as a limit that must not be broken, or VNO as only a target.\n• Using the numbers of another airplane, even one of the same family. The numbers that bind you are in the handbook and on the placards of the airplane that you fly."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اسأل أمام كل حرف V: أرضية أم هدف أم سقف؟ الأرضية تحمي الرفع، والهدف يحمي الخطة، والسقف يحمي المعدن: القلّابات أولاً، ثم الهيكل من يدك، ثم الهيكل من الهبّات، ثم الطائرة كلها.",
+   "text_en": "For every letter V, ask: floor, target or ceiling? The floor protects the lift, the target protects the plan, and the ceiling protects the metal: first the flaps, then the structure from your hand, then the structure from gusts, then the whole airplane."
+  }
+ ],
+ "key_terms": [
+  "v_speeds",
+  "stall",
+  "flap_extended_speed",
+  "maneuvering_speed",
+  "max_structural_cruising_speed",
+  "never_exceed_speed",
+  "best_angle_climb_speed",
+  "best_rate_climb_speed",
+  "best_glide_speed",
+  "limit_load_factor",
+  "turbulence"
+ ],
+ "facts_used": [
+  "speed.vs_kias_flaps0",
+  "speed.vs_kias_flaps30",
+  "speed.vx_sl",
+  "speed.vy_sl",
+  "speed.best_glide",
+  "speed.vfe_10",
+  "speed.vfe_10_30",
+  "speed.va_2550",
+  "speed.va_1900",
+  "speed.vno",
+  "speed.vne",
+  "speed.arc_yellow"
+ ],
+ "parts": [
+  "wing_flaps",
+  "elevator",
+  "front_spar",
+  "wing_strut"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي مجموعة تقع فيها VY؟",
+   "q_en": "Which group does VY belong to?",
+   "choices_ar": [
+    "الهدف: أكبر ارتفاع في أقصر زمن",
+    "السقف: فوقها ينكسر الجناح",
+    "الأرضية: تحتها تنهار الطائرة",
+    "لا معنى لها في طائرة خفيفة"
+   ],
+   "choices_en": [
+    "The target: the most height in the shortest time",
+    "The ceiling: above it the wing breaks",
+    "The floor: below it the airplane stalls",
+    "It has no meaning in a light airplane"
+   ],
+   "answer": 0,
+   "explain_ar": "تختارها لأنها أفضل معدل صعود. إذا ابتعدت عنها خسرت من الصعود، ولم يتضرر شيء.",
+   "explain_en": "You choose it because it gives the best rate of climb. If you leave it you lose some climb, and nothing is damaged."
+  },
+  {
+   "q_ar": "لماذا سقف القلّابات الكاملة أدنى من سقف الوضع الأول؟",
+   "q_en": "Why is the ceiling for full flaps lower than the ceiling for the first setting?",
+   "choices_ar": [
+    "لأن المحرك أضعف عندها",
+    "لأن الطائرة تصبح أثقل",
+    "لأن القلّابة المنزلة أكثر تحمل قوة هواء أكبر عند السرعة نفسها",
+    "لأن العداد يخطئ أكثر"
+   ],
+   "choices_en": [
+    "Because the engine is weaker there",
+    "Because the airplane becomes heavier",
+    "Because a flap that is further down takes more air load at the same speed",
+    "Because the indicator is less accurate"
+   ],
+   "answer": 2,
+   "explain_ar": "السقف يحمي القلّابات وما يحملها. كلما نزلت أكثر واجهت الهواء أكثر، فتبلغ حدها عند سرعة أقل.",
+   "explain_en": "The ceiling protects the flaps and what carries them. The further down they are, the more they face the air, so they reach their limit at a lower speed."
+  },
+  {
+   "q_ar": "ممّ لا تحميك VA؟",
+   "q_en": "What does VA not protect you from?",
+   "choices_ar": [
+    "من حركة كاملة واحدة للرافع",
+    "من دفع المقود إلى أقصاه ثم سحبه إلى أقصاه",
+    "من هبّة عادية",
+    "من لا شيء، فهي تحمي من كل شيء"
+   ],
+   "choices_en": [
+    "One full movement of the elevator",
+    "Pushing the control wheel fully forward and then pulling it fully back",
+    "An ordinary gust",
+    "Nothing: it protects from everything"
+   ],
+   "answer": 1,
+   "explain_ar": "الحماية لحركة كاملة واحدة في اتجاه واحد. الحركات الكاملة المتتابعة أو في أكثر من محور قد تتجاوز حد الهيكل.",
+   "explain_en": "The protection covers one full movement in one direction. Full movements one after another, or about more than one axis, may exceed the limit of the structure."
+  },
+  {
+   "q_ar": "متى يجوز الطيران فوق VNO في 172S؟",
+   "q_en": "When may you fly above VNO in the 172S?",
+   "choices_ar": [
+    "في أي وقت، ما دمت تحت الخط الأحمر",
+    "عند الاستعجال فقط",
+    "حين تكون القلّابات منزلة",
+    "في الهواء الأملس فقط، وبحذر"
+   ],
+   "choices_en": [
+    "At any time, as long as you are below the red line",
+    "Only when you are in a hurry",
+    "When the flaps are down",
+    "Only in smooth air, and with caution"
+   ],
+   "answer": 3,
+   "explain_ar": "فوقها قد تتجاوز هبّة قوية حد حمل الهيكل. لذلك الشرط هو الهواء الأملس.",
+   "explain_en": "Above it a strong gust may exceed the load limit of the structure. That is why the condition is smooth air."
+  },
+  {
+   "q_ar": "لماذا لا تجد في دليل 172S رقماً لـVLE؟",
+   "q_en": "Why does the 172S handbook give no number for VLE?",
+   "choices_ar": [
+    "لأن عجلاتها ثابتة لا تُطوى",
+    "لأنها تساوي VNE دائماً",
+    "لأنها تُحسب قبل كل رحلة",
+    "لأنها رقم سري"
+   ],
+   "choices_en": [
+    "Because its wheels are fixed and do not fold away",
+    "Because it always equals VNE",
+    "Because it is calculated before every flight",
+    "Because it is a secret number"
+   ],
+   "answer": 0,
+   "explain_ar": "هذه السرعة لطائرة تخرج عجلاتها وتسحبها. لا يمكن أن تختار ذلك في 172S.",
+   "explain_en": "This speed is for an airplane that puts its wheels out and folds them in. In the 172S there is no such choice."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Performance Speeds, pp. 11-18 to 11-19; Chapter 8, Other Airspeed Limitations, pp. 8-9 to 8-10"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Rough Air; Vg Diagram, pp. 5-37 to 5-38"
+  },
+  {
+   "id": "AFH",
+   "loc": "Glossary, V-speeds, pp. G-17 to G-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, airspeed limitations and markings, Figures 2-1 and 2-2, pp. 2-4 to 2-5, and placards, pp. 2-21 to 2-22; Section 3, best glide, p. 3-5; Section 4, enroute climb, p. 4-32; Section 5, stall speeds, Figure 5-3, p. 5-12 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

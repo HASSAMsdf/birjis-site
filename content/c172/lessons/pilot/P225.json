@@ -1,0 +1,368 @@
+{
+ "id": "P225",
+ "track": "pilot",
+ "section": 1,
+ "module": "P23",
+ "order": 225,
+ "title_ar": "فك تقرير METAR مجموعة مجموعة",
+ "title_en": "Decoding a METAR group by group",
+ "acs": [
+  "I.C"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يقسّم تقرير METAR كاملاً إلى مجموعاته بالترتيب، بلا قائمة رموز أمامه.",
+  "أن يفك مجموعة الطقس الحاضر من اليسار إلى اليمين.",
+  "أن يستخرج السقف والرؤية ويقارنهما بحد الطيران بالرؤية.",
+  "أن يقرأ الملاحظات بعد RMK حين تهم قراره."
+ ],
+ "objectives_en": [
+  "To split a complete METAR into its groups in order, without a code list.",
+  "To decode the present weather group from left to right.",
+  "To take out the ceiling and the visibility and compare them with the visual flight limit.",
+  "To read the remarks after RMK when they matter to the decision."
+ ],
+ "summary_ar": "تقرير واحد حقيقي الشكل من كتاب الطقس، نفككه من أول حرف إلى آخر رقم. كل مجموعة تضيف قطعة إلى صورة المطار: الساعة، ثم الريح، ثم ما يُرى، ثم الغيوم، ثم الضغط. وفي النهاية تعرف هل تطير أم تنتظر.",
+ "summary_en": "One full report from the weather handbook, taken apart from the first letter to the last digit. Each group adds a piece to the picture of the airport: the time, then the wind, then what can be seen, the clouds and the pressure. At the end you know whether to fly or to wait.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "التقرير القصير السهل يقرؤه كل طالب. لكن أهم تقرير في حياتك سيكون طويلاً، لأن الطقس السيئ يملأ المجموعات. وفي تلك اللحظة لا وقت للتخمين.\n\nعرّفك الدرس P050 بتقرير METAR ومجموعاته. وهنا نأخذ تقريراً واحداً طويلاً من كتاب AWH، ونفكه مجموعة مجموعة بالترتيب الذي كُتب به.",
+   "text_en": "Any student can read a short, easy report. But the most important report of your life will be a long one, because bad weather fills the groups. At that moment there is no time to guess.\n\nLesson P050 introduced the METAR and its groups. Here we take one long report from the AWH and decode it group by group, in the order in which it is written."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "تقرير المثال، كما طُبع في الكتاب. للتعلم، وليس طقس اليوم",
+   "title_en": "The example report, as printed in the handbook. For learning, not today's weather",
+   "text": "METAR KOKC 011955Z AUTO 22015G25KT 180V250 3/4SM R17L/2600FT +TSRA BR OVC010CB 18/16 A2992 RMK AO2 TSB25 TS OHD MOV E SLP132",
+   "text_en": "METAR KOKC 011955Z AUTO 22015G25KT 180V250 3/4SM R17L/2600FT +TSRA BR OVC010CB 18/16 A2992 RMK AO2 TSB25 TS OHD MOV E SLP132"
+  },
+  {
+   "type": "text",
+   "heading": "الفكرة: كل مجموعة سؤال",
+   "heading_en": "The idea: each group is a question",
+   "text": "الترتيب ثابت في كل تقرير: من وأين ومتى، ثم الريح، ثم الرؤية، ثم الطقس الحاضر، ثم الغيوم، ثم الحرارة ونقطة الندى، ثم الضغط، ثم الملاحظات. والفراغ يفصل بين مجموعة وأخرى.\n\nإذا لم تحدث الظاهرة غابت مجموعتها، ولا يُكتب مكانها شيء. فلا تعدّ المجموعات، بل اعرفها من شكلها: KT ريح، وSM رؤية، ورقمان من خانتين يفصلهما خط مائل بلا وحدة حرارة، والحرف A أمام أربعة أرقام ضغط. تابع كيف تُبنى صورة المطار:",
+   "text_en": "The order is the same in every report: who, where and when, then the wind, the visibility, the present weather, the clouds, the temperature and dew point, the pressure, and the remarks. A space separates one group from the next.\n\nIf something does not occur, its group is left out, and nothing is written in its place. So do not count the groups; know them by their shape: KT is wind, SM is visibility, two two-digit numbers with a slash between them and no unit are temperature, and an A before four digits is pressure. Follow how the picture of the airport is built:"
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "metar_builds",
+   "caption": "تقرير المثال من كتاب AWH. الشمال في أعلى الوردة، والشرق إلى يمين المنظر.",
+   "caption_en": "The example report of the AWH. North is at the top of the rose, and east is to the right of the view.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "من وأين ومتى: محطة آلية، والساعة بالتوقيت العالمي. لا نعرف بعد أي شيء عن السماء.",
+     "text_en": "Who, where and when: an automated station, and the time in UTC. We know nothing about the sky yet."
+    },
+    {
+     "at": 0.13,
+     "show": 0.25,
+     "text": "الريح تأتي من الجنوب الغربي، والهبّات أقوى من المتوسط، والاتجاه يتأرجح داخل قطاع واسع.",
+     "text_en": "The wind comes from the southwest, the gusts are stronger than the average, and the direction swings across a wide sector."
+    },
+    {
+     "at": 0.28,
+     "show": 0.39,
+     "text": "الرؤية قليلة: التلال تختفي. وعلى المدرج الأيسر نفسه لا ترى إلا جزءاً من الأضواء.",
+     "text_en": "The visibility is low: the hills vanish. On the left runway itself you see only part of the lights."
+    },
+    {
+     "at": 0.42,
+     "show": 0.55,
+     "text": "الطقس الحاضر من اليسار: شديد، ثم عاصفة رعدية، ثم مطر. وبعدها غبش وحده.",
+     "text_en": "Present weather from the left: heavy, then thunderstorm, then rain. After it, mist on its own."
+    },
+    {
+     "at": 0.58,
+     "show": 0.69,
+     "text": "السماء ثمانية أثمان: مغطاة كلها. وأدنى طبقة مكسورة أو مطبقة هي السقف.",
+     "text_en": "The sky is eight eighths: fully covered. The lowest broken or overcast layer is the ceiling."
+    },
+    {
+     "at": 0.72,
+     "show": 0.82,
+     "text": "الحرارة ونقطة الندى متقاربتان، فالهواء قريب من التشبع. ثم رقم الضغط الذي تضبطه.",
+     "text_en": "The temperature and the dew point are close, so the air is near saturation. Then the pressure that you set."
+    },
+    {
+     "at": 0.85,
+     "show": 0.97,
+     "text": "الملاحظات: بدأت العاصفة في هذه الساعة، وهي فوق المحطة وتتجه شرقاً. الطائرة تنتظر على الأرض.",
+     "text_en": "The remarks: the storm began within this hour, it is overhead, and it is moving east. The airplane waits on the ground."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "فك التقرير بالترتيب",
+   "title_en": "Decoding the report in order",
+   "items": [
+    "METAR KOKC 011955Z AUTO: تقرير دوري للمحطة KOKC. اليوم الأول من الشهر، والساعة 19:55 بالتوقيت العالمي (راجع الدرس P168). وAUTO تعني أن الأجهزة كتبته وحدها بلا إنسان. ولو كان تصحيحاً لظهرت COR.",
+    "22015G25KT: الريح تأتي من {{fact:awh.mx_wind_dir}} من الشمال الحقيقي، بسرعة {{fact:awh.mx_wind}}، مع هبّات إلى {{fact:awh.mx_gust}}. الاتجاه والسرعة متوسط {{fact:metar.wind_average}}.",
+    "180V250: الاتجاه يتأرجح بين {{fact:awh.mx_var_a}} و{{fact:awh.mx_var_b}}. تظهر هذه المجموعة حين يتغير الاتجاه {{fact:awh.var_deg}} أو أكثر والريح أسرع من {{fact:awh.var_speed}}.",
+    "3/4SM: الرؤية على سطح المطار {{fact:awh.mx_vis}} فقط، أي أقل من ميل قانوني واحد. ولو سبقها الحرف M لكانت «أقل من» القيمة.",
+    "R17L/2600FT: المدى البصري للمدرج (RVR). جهاز قرب المدرج 17 الأيسر يقدّر أن الطيار يرى أمامه على المدرج {{fact:awh.mx_rvr}}.",
+    "+TSRA BR: عاصفة رعدية مع مطر شديد، ثم غبش. لا تجمع الشدة على كل شيء: علامة الزائد تصف المطر.",
+    "OVC010CB: السماء مغطاة كلها، والقاعدة على {{fact:awh.mx_base}} فوق الأرض، والغيمة ركامية مزنية (Cumulonimbus). هذه الطبقة هي السقف (Ceiling).",
+    "18/16 A2992: الحرارة {{fact:awh.mx_temp}} ونقطة الندى {{fact:awh.mx_dew}}. وضغط الضبط {{fact:isa.sl_press_inhg}}؛ الفاصلة العشرية لا تُكتب."
+   ],
+   "items_en": [
+    "METAR KOKC 011955Z AUTO: a routine report for the station KOKC. The first day of the month, at 19:55 in Coordinated Universal Time (see lesson P168). AUTO means that instruments wrote it alone, with no human. If it were a correction, COR would appear.",
+    "22015G25KT: the wind comes from {{fact:awh.mx_wind_dir}} from true north, at {{fact:awh.mx_wind}}, with gusts to {{fact:awh.mx_gust}}. The direction and the speed are an average over {{fact:metar.wind_average}}.",
+    "180V250: the direction swings between {{fact:awh.mx_var_a}} and {{fact:awh.mx_var_b}}. This group appears when the direction changes by {{fact:awh.var_deg}} or more and the wind is faster than {{fact:awh.var_speed}}.",
+    "3/4SM: the visibility at the surface is only {{fact:awh.mx_vis}}, less than one statute mile. If the letter M stood before it, it would mean “less than” the value.",
+    "R17L/2600FT: the runway visual range (RVR). An instrument near runway 17 left estimates that a pilot sees {{fact:awh.mx_rvr}} ahead along the runway.",
+    "+TSRA BR: a thunderstorm with heavy rain, and mist. Do not apply the intensity to everything: the plus sign describes the rain.",
+    "OVC010CB: the whole sky is covered, the base is {{fact:awh.mx_base}} above the ground, and the cloud is a cumulonimbus. This layer is the ceiling.",
+    "18/16 A2992: the temperature is {{fact:awh.mx_temp}} and the dew point {{fact:awh.mx_dew}}. The altimeter setting is {{fact:isa.sl_press_inhg}}; the decimal point is not written."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الطقس الحاضر كلمة مركبة",
+   "heading_en": "Present weather is a compound word",
+   "text": "اقرأ +TSRA قطعة قطعة من اليسار: الشدة أو القرب أولاً، ثم الوصف، ثم الظاهرة. علامة + شديد، وعلامة − خفيف، وبلا علامة متوسط. وVC في الأول تعني قرب المطار، لا فوقه. ثم الوصف TS أو SH أو FZ، ثم المطر RA أو الثلج SN أو البَرَد GR.\n\nوالغبش BR والضباب FG شيء واحد بكثافتين. الحد بينهما رؤية قدرها {{fact:awh.fog_limit}}: تحته ضباب، وعنده أو فوقه غبش. ولأن الرؤية هنا أفضل منه بقليل كُتب BR.",
+   "text_en": "Read +TSRA piece by piece from the left: the intensity or the nearness first, then the descriptor, then the phenomenon. The sign + is heavy, the sign − is light, and no sign is moderate. VC at the start means near the airport, not over it. Then the descriptor TS, SH or FZ, and then rain RA, snow SN or hail GR.\n\nMist BR and fog FG are one thing at two densities. The limit between them is a visibility of {{fact:awh.fog_limit}}: below it is fog, at or above it is mist. Because the visibility here is a little better than that, BR was written."
+  },
+  {
+   "type": "text",
+   "heading": "بعد RMK: ملاحظات تستحق القراءة",
+   "heading_en": "After RMK: remarks worth reading",
+   "text": "• AO2: محطة آلية فيها جهاز يميّز نوع الهطول (راجع الدرس P162).\n• TSB25: بدأت العاصفة عند الدقيقة 25 من الساعة نفسها. فعند كتابة التقرير كان عمرها نصف ساعة.\n• TS OHD MOV E: العاصفة فوق المحطة، وتتحرك نحو الشرق. الريح توصف بالجهة التي تأتي منها، أما حركة العاصفة فبالجهة التي تذهب إليها.\n• SLP132: الضغط عند مستوى سطح البحر {{fact:isa.sl_press_hpa}}، وقد حُذف أول الرقم.\n\nوانتبه إلى تناقض في المثال المطبوع: الكتاب نفسه يقول إن لاحقة CB وعبارات مثل OHD MOV E يضيفها مراقب بشري، بينما AUTO تعني تقريراً بلا إنسان. فلا تنتظر من تقرير آلي حقيقي أن يخبرك بهما دائماً.",
+   "text_en": "• AO2: an automated station with an instrument that tells the type of precipitation (see lesson P162).\n• TSB25: the thunderstorm began at minute 25 of the same hour. So when the report was written it was half an hour old.\n• TS OHD MOV E: the thunderstorm is overhead and moving towards the east. A wind is named by where it comes from, but the movement of a storm by where it is going.\n• SLP132: the pressure at sea level is {{fact:isa.sl_press_hpa}}, with the beginning of the number left out.\n\nNote a contradiction in the printed example: the handbook itself says that the suffix CB and phrases such as OHD MOV E are added by a human observer, while AUTO means a report with no human. So do not expect a real automated report always to tell you these."
+  },
+  {
+   "type": "text",
+   "heading": "هل تقلع بطائرة 172S؟",
+   "heading_en": "Do you take off in a 172S?",
+   "text": "لا، والتقرير يعطيك أربعة أسباب مستقلة:\n• عاصفة رعدية فوق المطار نفسه. وهذا وحده يكفي.\n• الرؤية أقل بكثير من {{fact:vfr.vis_basic}}، وهي حد الطيران بالرؤية حول معظم المطارات المراقبة.\n• السقف عند {{fact:vfr.ceiling_surface_area}} بالضبط، بلا أي هامش، والحرارة ونقطة الندى متقاربتان (راجع الدرس P145).\n• الهبّات تعبر المدرج 17 بزاوية كبيرة. ومكوّنها الجانبي أكبر من {{fact:wind.max_demo_xwind}}، وهي أكبر ريح جانبية مُجرَّبة لهذه الطائرة (راجع الدرس P217).\n\nوحين تبتعد العاصفة ويصبح السقف والرؤية والريح ضمن حدودك، يبقى رقم واحد تنقله إلى الطائرة بيدك: ضغط الضبط (راجع الدرس P128).",
+   "text_en": "No, and the report gives you four separate reasons:\n• A thunderstorm over the airport itself. This alone is enough.\n• The visibility is far below {{fact:vfr.vis_basic}}, the limit for visual flight around most controlled airports.\n• The ceiling is at exactly {{fact:vfr.ceiling_surface_area}}, with no margin, and the temperature and the dew point are close together (see lesson P145).\n• The gusts cross runway 17 at a large angle. Their crosswind component is greater than {{fact:wind.max_demo_xwind}}, the greatest crosswind demonstrated for this airplane (see lesson P217).\n\nWhen the storm has moved away and the ceiling, visibility and wind are within your limits, one number is left that you carry into the airplane by hand: the altimeter setting (see lesson P128)."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض ضغط الضبط، حيث تدخل الرقم الذي بعد الحرف A، والشاشة متعددة الوظائف",
+   "label_en": "Show in the cockpit: the altimeter setting knob, where you enter the number after the letter A, and the multi-function display",
+   "panel": "nxi",
+   "hotspots": [
+    "crs_baro",
+    "mfd"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "التقرير الآلي لا ينظر حوله",
+   "title_en": "An automated report does not look around",
+   "text": "المحطة الآلية تقيس ما فوق أجهزتها. قد تكون عاصفة قريبة في جهة لا تراها. قارن التقرير بالسماء وبالرادار، وانظر إلى وقته أولاً، واسأل مختص الطقس عند أي شك.",
+   "text_en": "An automated station measures what is above its instruments. A storm may be near, on a side that it does not see. Compare the report with the sky and the radar, look at its time first, and ask a weather briefer about any doubt."
+  },
+  {
+   "type": "check",
+   "q_ar": "تمرين مصطنع: VRB03KT 1/4SM FZFG VV002 M01/M01. صف المطار بكلماتك.",
+   "q_en": "A made-up exercise: VRB03KT 1/4SM FZFG VV002 M01/M01. Describe the airport in your own words.",
+   "a_ar": "ريح خفيفة بلا جهة ثابتة، وضباب متجمد، والرؤية ربع ميل قانوني. وVV رؤية رأسية إلى داخل الضباب، وهي تُحسب سقفاً، وهو هنا منخفض جداً. والحرف M يعني تحت الصفر، وتساوي الحرارة ونقطة الندى يعني أن الهواء مشبع.",
+   "a_en": "A light wind with no steady direction, freezing fog, and a visibility of a quarter of a statute mile. VV is the vertical visibility into the fog; it counts as the ceiling, and here it is very low. The letter M means below zero, and a temperature equal to the dew point means that the air is saturated."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• قراءة 22015 على أنها ريح تتجه نحو الجنوب الغربي. هي قادمة منه.\n• جعل أدنى طبقة سقفاً ولو كانت FEW.\n• خلط 3/4SM بثلاثة أو أربعة أميال.\n• نسيان الحرف M أمام الحرارة، وهو يعني تحت الصفر.\n• ترك الملاحظات بلا قراءة، وفيها هنا بداية العاصفة واتجاهها.\n• تجاهل وقت التقرير.",
+   "text_en": "• Reading 22015 as a wind that blows towards the southwest. It comes from there.\n• Taking the lowest layer as the ceiling even when it is FEW.\n• Mistaking 3/4SM for three or four miles.\n• Forgetting the letter M before the temperature, which means below zero.\n• Leaving the remarks unread, when here they hold the beginning of the storm and its direction.\n• Ignoring the time of the report."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الترتيب لا يتغير: من وأين ومتى، ريح، رؤية، طقس، غيوم، حرارة، ضغط، ملاحظات. اعرف المجموعة من شكلها، وابنِ صورة المطار قطعة قطعة، ثم اسأل سؤالاً واحداً: هل أريد أن أكون هناك؟",
+   "text_en": "The order never changes: who, where and when, wind, visibility, weather, clouds, temperature, pressure, remarks. Know each group by its shape, build the picture of the airport piece by piece, and then ask one question: do I want to be there?"
+  }
+ ],
+ "key_terms": [
+  "metar",
+  "utc",
+  "gust_factor",
+  "prevailing_visibility",
+  "runway_visual_range",
+  "mist",
+  "thunderstorm",
+  "cumulonimbus",
+  "ceiling",
+  "dew_point",
+  "altimeter_setting"
+ ],
+ "facts_used": [
+  "awh.mx_wind_dir",
+  "awh.mx_wind",
+  "awh.mx_gust",
+  "metar.wind_average",
+  "awh.mx_var_a",
+  "awh.mx_var_b",
+  "awh.var_deg",
+  "awh.var_speed",
+  "awh.mx_vis",
+  "awh.mx_rvr",
+  "awh.mx_base",
+  "awh.mx_temp",
+  "awh.mx_dew",
+  "isa.sl_press_inhg",
+  "awh.fog_limit",
+  "isa.sl_press_hpa",
+  "vfr.vis_basic",
+  "vfr.ceiling_surface_area",
+  "wind.max_demo_xwind"
+ ],
+ "parts": [],
+ "cockpit": [
+  "crs_baro",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا تعني 22015G25KT؟",
+   "q_en": "What does 22015G25KT mean?",
+   "choices_ar": [
+    "ريح نحو الجنوب الغربي وتزيد مع الارتفاع",
+    "ريح من الجنوب الغربي، مع هبّات أقوى من المتوسط",
+    "رؤية تتغير بين قيمتين",
+    "ريح متغيرة لا اتجاه لها"
+   ],
+   "choices_en": [
+    "A wind towards the southwest that increases with height",
+    "A wind from the southwest, with gusts stronger than the average",
+    "A visibility that changes between two values",
+    "A variable wind with no direction"
+   ],
+   "answer": 1,
+   "explain_ar": "الأرقام الثلاثة الأولى هي الجهة التي تأتي منها الريح بالنسبة إلى الشمال الحقيقي، وبعد G أقصى سرعة للهبّات.",
+   "explain_en": "The first three digits are the direction the wind comes from, relative to true north, and after G is the peak speed of the gusts."
+  },
+  {
+   "q_ar": "في +TSRA BR، ماذا تصف علامة الزائد؟",
+   "q_en": "In +TSRA BR, what does the plus sign describe?",
+   "choices_ar": [
+    "شدة الغبش",
+    "قرب العاصفة",
+    "زيادة الطقس سوءاً",
+    "شدة المطر"
+   ],
+   "choices_en": [
+    "The density of the mist",
+    "How near the storm is",
+    "That the weather is getting worse",
+    "The intensity of the rain"
+   ],
+   "answer": 3,
+   "explain_ar": "الشدة تخص الهطول في مجموعتها. لا تُعطى للعاصفة نفسها ولا للغبش في المجموعة التالية.",
+   "explain_en": "Intensity belongs to the precipitation in its own group. It is not given to the storm itself, or to the mist in the next group."
+  },
+  {
+   "q_ar": "لماذا كُتب BR ولم يُكتب FG؟",
+   "q_en": "Why was BR written, and not FG?",
+   "choices_ar": [
+    "لأن الرؤية أفضل من حد الضباب بقليل",
+    "لأن المطر يمنع الضباب",
+    "لأن المحطة آلية",
+    "لأن الهواء بارد جداً"
+   ],
+   "choices_en": [
+    "Because the visibility is a little better than the limit for fog",
+    "Because rain prevents fog",
+    "Because the station is automated",
+    "Because the air is very cold"
+   ],
+   "answer": 0,
+   "explain_ar": "الغبش والضباب قطيرات ماء معلقة. يفصل بينهما حد في الرؤية.",
+   "explain_en": "Mist and fog are both hanging droplets of water. A limit of visibility separates them."
+  },
+  {
+   "q_ar": "ماذا تعني TS OHD MOV E؟",
+   "q_en": "What does TS OHD MOV E mean?",
+   "choices_ar": [
+    "عاصفة إلى الشرق تقترب",
+    "عاصفة قادمة من الشرق",
+    "عاصفة فوق المحطة وتتحرك نحو الشرق",
+    "عاصفة انتهت شرق المطار"
+   ],
+   "choices_en": [
+    "A storm to the east is coming nearer",
+    "A storm coming from the east",
+    "A storm over the station, moving towards the east",
+    "A storm that has ended east of the airport"
+   ],
+   "answer": 2,
+   "explain_ar": "حركة الطقس تُكتب بالجهة التي يذهب إليها، بعكس الريح.",
+   "explain_en": "The movement of weather is written by the direction it goes to, the opposite of wind."
+  },
+  {
+   "q_ar": "ما السقف في FEW012 SCT030 BKN050؟",
+   "q_en": "What is the ceiling in FEW012 SCT030 BKN050?",
+   "choices_ar": [
+    "الطبقة الأولى",
+    "الطبقة الثالثة",
+    "الطبقة الثانية",
+    "لا سقف"
+   ],
+   "choices_en": [
+    "The first layer",
+    "The third layer",
+    "The second layer",
+    "There is no ceiling"
+   ],
+   "answer": 1,
+   "explain_ar": "السقف أدنى طبقة مكسورة أو مطبقة. FEW وSCT لا تغطيان أكثر من نصف السماء، فلا تُحسبان سقفاً.",
+   "explain_en": "The ceiling is the lowest broken or overcast layer. FEW and SCT cover no more than half the sky, so they do not count as one."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, METAR format and its groups, pp. 24-7 to 24-18"
+  },
+  {
+   "id": "AWH",
+   "loc": "Chapter 24, Remarks, pp. 24-18 to 24-24"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-28, FIG 7-1-22 and FIG 7-1-23, pp. 7-1-78 to 7-1-80; 7-1-29, weather phenomena, pp. 7-1-83 to 7-1-85"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-1-4, TBL 3-1-1, p. 3-1-2"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال AWH: ريح {{fact:awh.mx_wind_dir}} بسرعة {{fact:awh.mx_wind}} وهبّات {{fact:awh.mx_gust}}، وتأرجح بين {{fact:awh.mx_var_a}} و{{fact:awh.mx_var_b}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "مجموعة التغير: {{fact:awh.var_deg}} أو أكثر وفوق {{fact:awh.var_speed}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "رؤية {{fact:awh.mx_vis}}، ومدى بصري {{fact:awh.mx_rvr}}، وقاعدة {{fact:awh.mx_base}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "حرارة {{fact:awh.mx_temp}} ونقطة ندى {{fact:awh.mx_dew}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الحد بين الغبش والضباب {{fact:awh.fog_limit}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

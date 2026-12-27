@@ -1,0 +1,355 @@
+{
+ "id": "P223",
+ "track": "pilot",
+ "section": 1,
+ "module": "P22",
+ "order": 223,
+ "title_ar": "ما الذي يغيّر مسافة الهبوط",
+ "title_en": "What changes the landing distance",
+ "acs": [
+  "I.F",
+  "IV.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا تكبر مسافة الهبوط أسرع من السرعة.",
+  "أن يرتب العوامل في ثلاثة أسئلة: كم السرعة فوق الأرض، وما الذي يوقف، وأين اللمس؟",
+  "أن يجمع أثر أكثر من عامل في هبوط واحد، خطوة بعد خطوة.",
+  "أن يقول متى يصبح الجواب الصحيح هو إعادة المحاولة."
+ ],
+ "objectives_en": [
+  "To explain why the landing distance grows faster than the speed.",
+  "To sort the factors into three questions: how fast over the ground, what does the stopping, and where is the touch?",
+  "To add up the effect of several factors in one landing, step by step.",
+  "To say when the right answer becomes a go-around."
+ ],
+ "summary_ar": "مسافة الهبوط ليست رقماً ثابتاً في كتاب. كل عقدة زائدة، وكل نفخة ريح من الخلف، وكل متر تمر فوقه قبل اللمس يأخذ قطعة من المدرج. تعلّم أي العوامل يكبر بالمربع، وكيف تجمعها قبل أن تهبط.",
+ "summary_en": "The landing distance is not a fixed number in a book. Every extra knot, every breath of wind from behind and every metre you pass before the touch takes a piece of the runway. Learn which factors grow with the square, and how to add them up before you land.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "حسبت مسافة الهبوط صباحاً، وكانت أقل من نصف المدرج. والآن أنت أعلى قليلاً مما يجب، وأسرع قليلاً، والريح من خلفك قليلاً. كل واحدة تبدو صغيرة. فهل ما زال المدرج كافياً؟\n\nعرّفك الدرس P042 بعوامل الهبوط وبجدول الطائرة. وهنا ننظر إلى شيء واحد: كيف يعمل كل عامل، ولماذا تجتمع العوامل الصغيرة على مسافة كبيرة.",
+   "text_en": "You worked out the landing distance in the morning, and it was less than half the runway. Now you are a little higher than you should be, a little faster, and there is a little wind behind you. Each one looks small. Is the runway still enough?\n\nLesson P042 introduced the landing factors and the airplane's table. Here we look at one thing: how each factor works, and why small factors add up to a great distance."
+  },
+  {
+   "type": "text",
+   "heading": "السؤال الأول: كم سرعتك فوق الأرض؟",
+   "heading_en": "The first question: how fast are you over the ground?",
+   "text": "عند اللمس تحمل الطائرة طاقة حركية، ولا تقف حتى تُصرف كلها، وأكثرها في الهبوط القصير تصرفه الفرامل. وهذه الطاقة تتبع مربع السرعة. فإذا زادت السرعة عُشراً، صارت الطاقة 1.1 × 1.1 من قيمتها، أي زادت أكثر من الخُمس، وزادت المسافة معها.\n\nوالمهم هنا هو السرعة الأرضية (Groundspeed) لا السرعة على الشاشة. أربعة أشياء تغيّرها:\n• سرعة زائدة في الاقتراب: تدخل الحساب مباشرة، وبالمربع.\n• الريح: أمامية تطرح من سرعتك فوق الأرض، وخلفية تضيف إليها. لذلك تخسر من ريح خلفية أكثر مما تربح من ريح أمامية مثلها.\n• الوزن: طائرة أثقل تحتاج إلى سرعة أعلى لتحملها. وتكبر المسافة بنسبة الوزن نفسها تقريباً.\n• الارتفاع الكثافي (Density altitude): تقترب بالسرعة المبينة نفسها، لكن الهواء أخف، فسرعتك الحقيقية أعلى.",
+   "text_en": "At the touch the airplane carries kinetic energy, and it does not stop until all of it is gone. In a short landing the brakes take most of it. This energy follows the square of the speed. If the speed is a tenth higher, the energy becomes 1.1 × 1.1 of what it was, which is more than a fifth extra, and the distance grows with it.\n\nWhat matters here is the groundspeed, not the speed on the display. Four things change it:\n• Extra speed on the approach: it enters the sum directly, and squared.\n• Wind: a headwind is taken off your speed over the ground, and a tailwind is added to it. So you lose more from a tailwind than you gain from the same headwind.\n• Weight: a heavier airplane needs a higher speed to carry it. The distance grows in about the same proportion as the weight.\n• Density altitude: you approach at the same indicated speed, but the air is thinner, so your true speed is higher."
+  },
+  {
+   "type": "text",
+   "heading": "السؤالان الآخران: ما الذي يوقف؟ وأين اللمس؟",
+   "heading_en": "The other two questions: what stops you, and where do you touch?",
+   "text": "القوة التي توقف الطائرة هي احتكاك الإطارات في معظمها. تضعف على العشب والماء والثلج، وتضعف حين يبقى رفع على الجناحين فلا تستقر الطائرة على عجلاتها. والميل النازل يطيل الدرج (راجع الدرس P218)، والماء قد يرفع الإطار عن المدرج كله (راجع الدرس P203).\n\nوالسؤال الثالث ينساه الطالب: المدرج يبدأ بالنقصان قبل أن تلمس. جدول الهبوط يفترض أنك فوق عتبة المدرج على ارتفاع محدد. إذا كنت هناك أعلى أو أسرع، مرّ مدرج كثير من تحتك وأنت تطفو (راجع الدرس P199)، ولا فرامل في الهواء.",
+   "text_en": "The force that stops the airplane is mostly the friction of the tires. It is weaker on grass, water and snow, and weaker when lift is still on the wings and the airplane does not settle on its wheels. A downslope makes the roll longer (see lesson P218), and water may lift the tire off the runway altogether (see lesson P203).\n\nThe third question is the one students forget: the runway begins to run out before you touch. The landing table assumes that you are over the threshold at a given height. If you are higher or faster there, a lot of runway passes under you while you float (see lesson P199), and there are no brakes in the air."
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء صغيرة في هبوط واحد",
+   "heading_en": "Three small things in one landing",
+   "text": "يروي كتاب PHAK هبوطاً حقيقياً. طيار في الدورة قَبِل في آخر لحظة مدرجاً آخر، فاستدار استدارة ضيقة ونزل بسرعة. عبر ارتفاع {{fact:phak.ldgx_cross}} متأخراً، وأسرع مما خطط، والريح من خلفه. لم يكن أي خطأ منها كبيراً وحده. تابع كيف يأخذ كل واحد قطعته.",
+   "text_en": "The PHAK tells of a real landing. A pilot in the pattern accepted another runway at the last moment, so he turned tightly and came down fast. He passed the height of {{fact:phak.ldgx_cross}} late, faster than planned, and with the wind behind him. None of these errors was large on its own. Follow how each one takes its piece."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "runway_eaten",
+   "caption": "أطوال القطع بنسبها في مثال كتاب PHAK. الخط العمودي عند نهاية المدرج.",
+   "caption_en": "The pieces are drawn in the proportions of the PHAK example. The vertical line is the end of the runway.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "كما في الخطة: تعبر العتبة على الارتفاع الصحيح، وتقف قبل منتصف المدرج.",
+     "text_en": "As planned: you cross the threshold at the right height, and stop before the middle of the runway."
+    },
+    {
+     "at": 0.2,
+     "show": 0.36,
+     "text": "الارتفاع نفسه، لكن متأخراً. قطعة من المدرج مرّت من تحتك، وكل شيء انتقل إلى الأمام.",
+     "text_en": "The same height, but late. A piece of the runway has passed under you, and everything has moved forward."
+    },
+    {
+     "at": 0.39,
+     "show": 0.55,
+     "text": "سرعة زائدة: لمس أبعد ودرج أطول. قطعة ثانية.",
+     "text_en": "Extra speed: a later touch and a longer roll. A second piece."
+    },
+    {
+     "at": 0.58,
+     "show": 0.74,
+     "text": "ريح من الخلف: السرعة فوق الأرض أعلى، والطائرة تقف على حافة النهاية.",
+     "text_en": "Wind from behind: the speed over the ground is higher, and the airplane stops at the very edge of the end."
+    },
+    {
+     "at": 0.79,
+     "show": 0.95,
+     "text": "القرار الأسهل كان هنا، فوق العتبة: قدرة كاملة، وإعادة المحاولة، والمدرج كله ما زال لك.",
+     "text_en": "The easiest decision was here, over the threshold: full power and a go-around, with the whole runway still yours."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "الحساب، قطعة بعد قطعة",
+   "title_en": "The sum, piece by piece",
+   "items": [
+    "المدرج {{fact:phak.ldgx_runway}}. والمسافة المخططة من ارتفاع العبور إلى الوقوف {{fact:phak.ldgx_plan}}، بسرعة {{fact:phak.ldgx_v_plan}}. الخطة تأخذ أقل من نصف المدرج.",
+    "عبر الطيار الارتفاع نفسه بعد أن مرّ من تحته {{fact:phak.ldgx_late}} من المدرج. هذه القطعة ضاعت قبل أن يبدأ الحساب.",
+    "كانت سرعته {{fact:phak.ldgx_v_real}}. يضيف الكتاب {{fact:phak.ldgx_pct}} إلى المسافة المخططة: صارت {{fact:phak.ldgx_speed}}.",
+    "ومن خلفه ريح {{fact:phak.ldgx_wind}}. يضيف الكتاب {{fact:phak.ldgx_pct}} أخرى، وهذه المرة على المسافة الجديدة: صارت {{fact:phak.ldgx_tail}}.",
+    "أضف القطعة الضائعة: المجموع {{fact:phak.ldgx_total}}. بقي من المدرج {{fact:phak.ldgx_left}} فقط، والمدرج مبتل."
+   ],
+   "items_en": [
+    "The runway is {{fact:phak.ldgx_runway}}. The planned distance from the crossing height to the stop is {{fact:phak.ldgx_plan}}, at {{fact:phak.ldgx_v_plan}}. The plan takes less than half the runway.",
+    "The pilot passed that height after {{fact:phak.ldgx_late}} of runway had gone by below. This piece was lost before the sum began.",
+    "His speed was {{fact:phak.ldgx_v_real}}. The book adds {{fact:phak.ldgx_pct}} to the planned distance: it became {{fact:phak.ldgx_speed}}.",
+    "Behind him was a wind of {{fact:phak.ldgx_wind}}. The book adds another {{fact:phak.ldgx_pct}}, this time to the new distance: it became {{fact:phak.ldgx_tail}}.",
+    "Add the lost piece: the total is {{fact:phak.ldgx_total}}. Only {{fact:phak.ldgx_left}} of runway is left, and the runway is wet."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "لماذا يختلف رقمنا عن رقم الكتاب؟",
+   "title_en": "Why does our number differ from the book's?",
+   "text": "يقول الكتاب إن زيادة الريح تُحسب على المسافة بعد زيادة السرعة، ثم يأخذها في الطباعة من المسافة الأولى، فيخرج مجموعه أصغر قليلاً. حسبنا هنا كما تقول جملته. ومع ذلك فالحساب متفائل: السرعة زادت سُبعاً، لا عُشراً، والمربع يعطي أكثر.",
+   "text_en": "The book says that the wind's increase is worked out on the distance after the increase for speed, but in print it takes it from the first distance, so its total comes out a little smaller. Here we calculated as its sentence says. Even so the sum is optimistic: the speed was higher by a seventh, not by a tenth, and the square gives more."
+  },
+  {
+   "type": "text",
+   "heading": "على سيسنا 172S",
+   "heading_en": "On the Cessna 172S",
+   "text": "في مواصفات الطائرة، بالوزن الأقصى وعلى مدرج معبّد مستوٍ جاف عند سطح البحر، وبلا ريح: الدرج على الأرض {{fact:perf.ldg_ground_roll}}، والمسافة الكلية من فوق عائق {{fact:perf.ldg_50ft}}. انظر إلى النسبة: أكثر من نصف المسافة في الهواء، قبل أن تلمس العجلات. فالاقتراب الدقيق لا يقل أهمية عن الفرامل القوية.\n\nوفي ملاحظات جدولها دروس صغيرة:\n• كل عقدة من ريح خلفية تطيل المسافة أضعاف ما تقصّره عقدة من ريح أمامية.\n• العشب الجاف يضيف قرابة نصف الدرج على الأرض.\n• الهبوط والقلّابات مرفوعة يحتاج إلى سرعة أعلى، ويطيل المسافة أكثر من الثلث.\n\nوأرقام الجدول بتقنية الهبوط القصير: بلا قدرة، وبأقصى فرملة، وبسرعة {{fact:speed.short_approach}} فوق العائق. ليست رقمك في يوم عادي.",
+   "text_en": "In the airplane's specifications, at maximum weight on a paved, level, dry runway at sea level with no wind: the ground roll is {{fact:perf.ldg_ground_roll}}, and the total distance from over an obstacle is {{fact:perf.ldg_50ft}}. Look at the proportion: more than half the distance is in the air, before the wheels touch. So an accurate approach matters no less than strong brakes.\n\nThe notes of its table hold small lessons:\n• Each knot of tailwind lengthens the distance several times more than a knot of headwind shortens it.\n• Dry grass adds nearly half of the ground roll.\n• Landing with the flaps up needs a higher speed, and lengthens the distance by more than a third.\n\nThe numbers in the table use the short-field technique: power off, maximum braking, and {{fact:speed.short_approach}} over the obstacle. They are not your number on an ordinary day."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: القلّابات التي تخفض سرعة اللمس، والعجلة الرئيسية وقرص المكبح اللذان يصرفان الطاقة",
+   "label_en": "Show on the aircraft: the flaps that lower the touchdown speed, and the main wheel and brake disc that get rid of the energy",
+   "parts": [
+    "wing_flaps",
+    "main_wheel_tire",
+    "brake_disc"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: شريط السرعة، وفرق السرعة الأرضية والريح على الشاشة، وذراع القلّابات",
+   "label_en": "Show in the cockpit: the airspeed tape, the groundspeed and wind on the display, and the flap lever",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "pfd",
+    "flap_lever_indicator"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "القرار فوق العتبة، لا في آخر المدرج",
+   "title_en": "The decision is over the threshold, not at the end of the runway",
+   "text": "إذا عبرت العتبة عالياً أو سريعاً أو والريح من خلفك، فأعد المحاولة فوراً. الطيار في القصة كان يستطيع ذلك بسهولة. بعد اللمس لم يبق له إلا الفرامل، والمدرج مبتل. واحسب دائماً من دليل الطائرة التي تطيرها أنت، وبهامش يتفق عليه معك مدربك.",
+   "text_en": "If you cross the threshold high, or fast, or with the wind behind you, go around at once. The pilot in the story could have done so easily. After the touch he had only the brakes left, on a wet runway. Always calculate from the handbook of the airplane that you fly, with a margin agreed with your instructor."
+  },
+  {
+   "type": "check",
+   "q_ar": "المدرج قصير، وقد اعتدت أن تزيد عُشراً على سرعة الاقتراب. أيهما أولى: أن تترك هذه الزيادة، أم أن تضغط الفرامل بقوة أكبر بعد اللمس؟ ولماذا؟",
+   "q_en": "The runway is short, and you have the habit of adding a tenth to the approach speed. Which comes first: to give up this extra speed, or to press the brakes harder after the touch? And why?",
+   "a_ar": "السرعة أولاً. العُشر الزائد يضيف إلى الدرج أكثر من خُمسه، لأن الطاقة تتبع المربع، ويطيل الطفو أيضاً. أما الفرامل الأقوى فقد تقفل العجلات، ولا تعمل إلا بعد اللمس. لكن لا تنزل أبداً تحت السرعة المذكورة في الدليل.",
+   "a_en": "The speed comes first. The extra tenth adds more than a fifth to the ground roll, because energy follows the square, and it also makes the float longer. Harder braking may lock the wheels, and it works only after the touch. But never go below the speed given in the handbook."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• إضافة سرعة «للأمان» فوق مدرج قصير.\n• القول إن ريحاً خلفية خفيفة لا تهم.\n• حساب الدرج على الأرض وحده، ونسيان الجزء الذي في الهواء.\n• جمع النسب فوق الرقم الأول بدل ضرب كل نسبة في ما قبلها.\n• الاكتفاء بحساب الصباح، والهبوط بعد الظهر في هواء أدفأ وريح أخرى.",
+   "text_en": "• Adding speed “for safety” over a short runway.\n• Saying that a light tailwind does not matter.\n• Working out only the ground roll, and forgetting the part in the air.\n• Adding the percentages to the first number instead of multiplying each one by what came before it.\n• Relying on the morning's sum, and landing in the afternoon in warmer air and another wind."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ثلاثة أسئلة: كم سرعتي فوق الأرض؟ وما الذي يوقفني؟ وأين ألمس؟ الأول يكبر بالمربع، والثاني تقرره الأرض تحتك، والثالث تقرره أنت. والعوامل الصغيرة يُضرب بعضها في بعض، فلا تنتظر أن يكون أحدها كبيراً حتى تعيد المحاولة.",
+   "text_en": "Three questions: how fast am I over the ground? What stops me? Where do I touch? The first grows with the square, the second is decided by the ground under you, and the third by you. Small factors multiply one another, so do not wait for one of them to be large before you go around."
+  }
+ ],
+ "key_terms": [
+  "landing_distance",
+  "landing_roll",
+  "groundspeed",
+  "density_altitude",
+  "weight",
+  "headwind_component",
+  "friction",
+  "floating",
+  "go_around",
+  "hydroplaning"
+ ],
+ "facts_used": [
+  "phak.ldgx_cross",
+  "phak.ldgx_runway",
+  "phak.ldgx_plan",
+  "phak.ldgx_v_plan",
+  "phak.ldgx_late",
+  "phak.ldgx_v_real",
+  "phak.ldgx_pct",
+  "phak.ldgx_speed",
+  "phak.ldgx_wind",
+  "phak.ldgx_tail",
+  "phak.ldgx_total",
+  "phak.ldgx_left",
+  "perf.ldg_ground_roll",
+  "perf.ldg_50ft",
+  "speed.short_approach"
+ ],
+ "parts": [
+  "wing_flaps",
+  "main_wheel_tire",
+  "brake_disc"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "pfd",
+  "flap_lever_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "زادت سرعة اللمس عُشراً. ماذا يحدث للمسافة تقريباً؟",
+   "q_en": "The touchdown speed is a tenth higher. What happens to the distance, roughly?",
+   "choices_ar": [
+    "تزيد عُشراً",
+    "تتضاعف",
+    "لا تتغير إذا كانت الفرامل جيدة",
+    "تزيد أكثر من الخُمس"
+   ],
+   "choices_en": [
+    "It grows by a tenth",
+    "It doubles",
+    "It does not change if the brakes are good",
+    "It grows by more than a fifth"
+   ],
+   "answer": 3,
+   "explain_ar": "الطاقة التي يجب أن تُصرف حتى تقف تتبع مربع السرعة: 1.1 × 1.1 أكثر من واحد وخُمس.",
+   "explain_en": "The energy that must be got rid of before you stop follows the square of the speed: 1.1 × 1.1 is more than one and a fifth."
+  },
+  {
+   "q_ar": "تهبط على مدرج مرتفع بالسرعة المبينة نفسها. لماذا تحتاج إلى مسافة أطول؟",
+   "q_en": "You land on a high-altitude runway at the same indicated airspeed. Why do you need more distance?",
+   "choices_ar": [
+    "لأن الهواء الخفيف يضعف الفرامل",
+    "لأن السرعة الحقيقية فوق الأرض أعلى",
+    "لأن الطائرة أثقل على الارتفاع",
+    "لأن القلّابات لا تعمل"
+   ],
+   "choices_en": [
+    "Because thin air weakens the brakes",
+    "Because the true speed over the ground is higher",
+    "Because the airplane is heavier at altitude",
+    "Because the flaps do not work"
+   ],
+   "answer": 1,
+   "explain_ar": "في هواء أقل كثافة تقابل السرعة المبينة نفسها سرعة حقيقية أعلى. وقوة الفرملة تبقى كما هي تقريباً.",
+   "explain_en": "In less dense air the same indicated speed means a higher true speed. The braking force stays about the same."
+  },
+  {
+   "q_ar": "في مواصفات 172S، أين يقع أكثر من نصف المسافة الكلية من فوق العائق؟",
+   "q_en": "In the 172S specifications, where is more than half of the total distance over an obstacle?",
+   "choices_ar": [
+    "في الهواء قبل اللمس",
+    "في الدرج على الأرض",
+    "بعد الخروج من المدرج",
+    "نصفها على العجلة الأمامية وحدها"
+   ],
+   "choices_en": [
+    "In the air, before the touch",
+    "In the ground roll",
+    "After leaving the runway",
+    "Half of it on the nosewheel alone"
+   ],
+   "answer": 0,
+   "explain_ar": "الدرج أقل من نصف المجموع. لذلك تساوي دقة الاقتراب مدرجاً كثيراً.",
+   "explain_en": "The ground roll is less than half of the total. That is why an accurate approach is worth a lot of runway."
+  },
+  {
+   "q_ar": "سرعة زائدة تضيف نسبة، وريح خلفية تضيف نسبة أخرى. كيف تجمعهما؟",
+   "q_en": "Extra speed adds a percentage, and a tailwind adds another. How do you combine them?",
+   "choices_ar": [
+    "تأخذ الأكبر منهما فقط",
+    "تطرح إحداهما من الأخرى",
+    "تحسب الثانية على المسافة بعد الأولى",
+    "تقسم المجموع على اثنين"
+   ],
+   "choices_en": [
+    "You take only the larger one",
+    "You subtract one from the other",
+    "You work out the second on the distance after the first",
+    "You divide the sum by two"
+   ],
+   "answer": 2,
+   "explain_ar": "كل عامل يعمل على هبوط تغيّر بالعامل الذي قبله، فالنسب تُضرب ولا تُجمع.",
+   "explain_en": "Each factor works on a landing already changed by the one before it, so the percentages multiply and are not simply added."
+  },
+  {
+   "q_ar": "عبرت العتبة أعلى وأسرع مما يجب، والريح انقلبت من خلفك. ما أفضل قرار؟",
+   "q_en": "You crossed the threshold higher and faster than you should, and the wind has turned to come from behind. What is the best decision?",
+   "choices_ar": [
+    "أن تلمس بقوة لتبدأ الفرملة أبكر",
+    "أن تعيد المحاولة الآن",
+    "أن تدفع المقود إلى الأمام فوق المدرج",
+    "أن تنتظر حتى ترى نهاية المدرج"
+   ],
+   "choices_en": [
+    "To touch down hard so that braking begins earlier",
+    "To go around now",
+    "To push the control wheel forward over the runway",
+    "To wait until you see the end of the runway"
+   ],
+   "answer": 1,
+   "explain_ar": "ثلاثة عوامل صغيرة اجتمعت. الارتفاع والقدرة ما زالا معك، وبعد اللمس لا يبقى إلا الفرامل.",
+   "explain_en": "Three small factors have come together. You still have height and power, and after the touch only the brakes remain."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Landing Performance, pp. 11-16 to 11-18"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Effect of wind on takeoff and landing, Figure 11-19, p. 11-15; Runway surface and gradient, p. 11-13"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, short field landing distance table and its notes, p. 5-23 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, performance specifications, p. ii (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قصة الهبوط في PHAK: مدرج {{fact:phak.ldgx_runway}}، خطة {{fact:phak.ldgx_plan}} بسرعة {{fact:phak.ldgx_v_plan}}، وعبور متأخر {{fact:phak.ldgx_late}} بسرعة {{fact:phak.ldgx_v_real}} وريح خلفية {{fact:phak.ldgx_wind}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "زيادة {{fact:phak.ldgx_pct}} للسرعة ثم للريح: {{fact:phak.ldgx_speed}} ثم {{fact:phak.ldgx_tail}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "المجموع {{fact:phak.ldgx_total}} والباقي {{fact:phak.ldgx_left}}: محسوبان كما تقول جملة الكتاب، والمطبوع فيه أصغر قليلاً",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
