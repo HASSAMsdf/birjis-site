@@ -1,0 +1,117 @@
+{
+ "id": "tank_filler_neck",
+ "no": 421,
+ "section": 1,
+ "group": "EE",
+ "ata": "28",
+ "name_ar": "عنق تعبئة الوقود",
+ "name_en": "Fuel tank filler neck",
+ "function_ar": "الحلقة والأنبوب القصير تحت غطاء التعبئة، يدخل منهما الوقود إلى الخزان.",
+ "function_en": "The ring and short tube under the filler cap through which fuel enters the tank.",
+ "description_ar": "عنق تعبئة الوقود (Fuel tank filler neck, ATA 28) هو المدخل بين سطح الجناح وداخل الخزان. في أعلاه مقعد يجلس عليه مانع الغطاء، وتحته أنبوب قصير يوجّه الوقود إلى الداخل. ويذكر الدليل فيه علامة مهمة للتخطيط: لسان التعبئة (Filler tab). حين يُملأ الخزان حتى أسفل هذا اللسان تكون الكمية هي التعبئة المخفضة، التي تسمح بحمل أكبر في المقصورة. فالعنق إذن ليس فتحة فقط، بل مقياس تراه العين. وهو أيضاً المكان الذي تلامسه فوهة المضخة، ومنه يأتي خطران: شرارة الكهرباء الساكنة إن لم تُربط الطائرة، وخدش المقعد من فوهة تُلقى بقوة. والمقعد المخدوش يُدخل الماء ولو كان الغطاء جديداً. مثال من الساحة: طلب الطيار تعبئة حتى اللسان، فملأ العامل حتى الحافة ظاناً أنه يخدمه. أعاد الطيار حساب الوزن قبل أن يصعد الركاب.",
+ "description_en": "The fuel tank filler neck (ATA 28) is the entrance between the wing surface and the inside of the tank. At its top is a seat for the seal of the cap, and below it a short tube that leads the fuel in. The manual mentions in it a mark that matters for planning: the filler tab. When the tank is filled to the bottom of this tab the quantity is the reduced load, which allows more load in the cabin. So the neck is not only an opening but a gauge that the eye can read. It is also the place that the pump nozzle touches, and two dangers come from that: a spark of static electricity if the airplane is not bonded, and a scratch on the seat from a nozzle that is dropped in. A scratched seat lets water in even with a new cap. A ramp example: a pilot asked for fuel to the tab and the attendant filled to the brim, thinking that he was doing him a favour. The pilot recalculated the weight before the passengers got in.",
+ "location_ar": "تحت غطاء التعبئة في أعلى كل جناح، بين القشرة العليا وداخل الخزان.",
+ "location_en": "Under the filler cap on top of each wing, between the upper skin and the inside of the tank.",
+ "mesh_nodes": [
+  "tank_filler_neck"
+ ],
+ "camera": {
+  "pos": [
+   0.42,
+   2.26,
+   1.15
+  ],
+  "target": [
+   0.2,
+   2.04,
+   0.88
+  ]
+ },
+ "explode": [
+  0.08,
+  -0.18,
+  0
+ ],
+ "inspection_ar": [
+  "افحص مقعد المانع بإصبع نظيف وضوء: أملس، بلا خدش ولا انبعاج ولا رمل.",
+  "ابحث حول العنق عن بقع زرقاء، فالوصلة بينه وبين القشرة مكان محكم آخر قد يرشح.",
+  "تأكد أن لسان التعبئة موجود ومستقيم. اللسان المثني يعطي كمية خاطئة.",
+  "تأكد أن اللوحة الإرشادية قرب الفتحة مقروءة: نوع الوقود والكمية.",
+  "إن كان حول الفتحة حوض صغير له تصريف فتأكد أن التصريف مفتوح."
+ ],
+ "inspection_en": [
+  "Inspect the seal seat with a clean finger and a light: smooth, with no scratch, dent or sand.",
+  "Look for blue stains around the neck: the joint between it and the skin is another sealed place that may seep.",
+  "Check that the filler tab is present and straight. A bent tab gives a wrong quantity.",
+  "Check that the placard near the opening can be read: fuel grade and quantity.",
+  "If there is a small recess with a drain around the opening, check that the drain is open."
+ ],
+ "pilot_notes_ar": [
+  "انظر في العنق بعينك قبل كل رحلة ولا تكتفِ بالمؤشر. قارن المستوى باللسان.",
+  "اطلب الكمية بوضوح: «حتى اللسان» أو «ممتلئ»، ثم تحقق بنفسك.",
+  "اربط الطائرة كهربائياً قبل فتح الغطاء، وأبقِ الفوهة ملامسة للعنق أثناء التعبئة."
+ ],
+ "pilot_notes_en": [
+  "Look into the neck with your own eyes before every flight and do not rely on the gauge alone. Compare the level with the tab.",
+  "State the quantity clearly, \"to the tab\" or \"full\", and then check it yourself.",
+  "Bond the airplane before the cap is opened, and keep the nozzle in contact with the neck while fueling."
+ ],
+ "related": [
+  "fuel_tank",
+  "fuel_filler_cap",
+  "fuel_cap_gasket",
+  "tank_access_cover",
+  "wing_skin"
+ ],
+ "lessons": [
+  "E026",
+  "E163",
+  "E161",
+  "E074",
+  "P020",
+  "P070",
+  "P038"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-26"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-41"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, p. 2-13"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-56"
+  },
+  {
+   "id": "AF",
+   "loc": "Glossary, p. G-30 (scupper)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-33, p. 8-20 – 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل العنق وميله إلى الخلف وعمقه ومكان اللسان فيه كما رُسمت.",
+   "reason": "الدليلان يذكران فتحة تعبئة ولساناً، ولا يصفان العنق. الميل في المجسّم سببه أن الغطاء مرسوم فوق خط العارضة الأمامية. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "حول فتحة التعبئة حوض له تصريف.",
+   "reason": "يذكره قاموس كتاب الهياكل و AC 43.13-1B عن الطائرات عموماً، ولا نص يثبته لهذه الطائرة."
+  },
+  {
+   "claim_ar": "مثال الساحة عن التعبئة حتى الحافة بدل اللسان.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

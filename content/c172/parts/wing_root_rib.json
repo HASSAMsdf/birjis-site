@@ -1,0 +1,114 @@
+{
+ "id": "wing_root_rib",
+ "no": 404,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "ضلع جذر الجناح",
+ "name_en": "Wing root rib",
+ "function_ar": "أول ضلع في الجناح من جهة الجسم، يغلق نهاية الجناح ويوزع حمل القشرة على العارضتين.",
+ "function_en": "The first rib of the wing on the fuselage side; it closes the end of the wing and shares the skin load between the spars.",
+ "description_ar": "ضلع جذر الجناح (Wing root rib, ATA 57) هو أول ضلع عند التقاء الجناح بالجسم. يسميه كتاب الهياكل ضلع النهاية (Butt rib)، ويذكر أنه قد يُسمى ضلع ضغط حين يقاوم قوة تقرّب العارضتين إحداهما من الأخرى. وهو يختلف عن الضلع الذي في وسط الجناح في أمرين. الأول أن القشرة تنتهي عنده، فيجمع حملها ويسلمه للعارضتين. والثاني أن كل ما يعبر بين الجناح والمقصورة يمر فيه أو قربه: خط الوقود وأنبوب التهوية وأسلاك وكابلات. لذلك فيه فتحات عبور إلى جانب فتحات التخفيف. وهو بعيد عن النظر خلف غطاء جذر الجناح. يعرضه المجسّم في ثلاثة أطوال: أمام العارضة الأمامية، وبين العارضتين، وخلف الخلفية. مثال من الورشة: وجد الطالب خطاً لامعاً على أنبوب وقود عند مروره في الضلع. كانت الحلقة المطاطية في الفتحة قد خرجت، فصارت حافة الصفيحة تحكّ الأنبوب مع كل اهتزاز.",
+ "description_en": "The wing root rib (ATA 57) is the first rib where the wing meets the fuselage. The airframe handbook calls it a butt rib and says that it may be called a compression rib when it resists a force that pushes the two spars together. It differs from a rib in the middle of the wing in two ways. First, the skin ends at it, so it gathers the skin load and hands it to the spars. Second, everything that crosses between the wing and the cabin passes through it or near it: the fuel line, the vent tube, wires and cables. So it has passage holes as well as lightening holes. It is out of sight behind the wing root fairing. The model shows it in three lengths: ahead of the front spar, between the spars, and behind the rear one. A shop example: a student found a shiny line on a fuel tube where it passes through the rib. The rubber ring in the hole had come out, so the edge of the sheet rubbed the tube with every vibration.",
+ "location_ar": "عند جذر كل جناح فوق جانب سقف المقصورة، خلف غطاء جذر الجناح.",
+ "location_en": "At the root of each wing, above the side of the cabin roof, behind the wing root fairing.",
+ "mesh_nodes": [
+  "wing_root_rib"
+ ],
+ "camera": {
+  "pos": [
+   1.38,
+   2.89,
+   2.94
+  ],
+  "target": [
+   -0.01,
+   1.97,
+   0.62
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.16
+ ],
+ "inspection_ar": [
+  "بعد رفع غطاء الجذر افحص حواف الضلع والبرشام الذي يربطه بالعارضتين والقشرة.",
+  "افحص كل فتحة عبور: الحلقة الواقية في مكانها، ولا أثر احتكاك على الأنبوب أو السلك أو الكابل.",
+  "ابحث عن ماء وأوراق وتراب خلف الغطاء، وعن تآكل حيث تتلامس الصفائح.",
+  "رائحة وقود أو بقعة زرقاء هنا تُتبع إلى مصدرها قبل إعادة الغطاء."
+ ],
+ "inspection_en": [
+  "With the root fairing off, inspect the rib flanges and the rivets that join it to the spars and the skin.",
+  "Inspect every passage hole: its protective ring is in place, and there is no rub mark on the tube, wire or cable.",
+  "Look for water, leaves and dirt behind the fairing, and for corrosion where sheets touch.",
+  "A smell of fuel or a blue stain here is traced to its source before the fairing goes back."
+ ],
+ "pilot_notes_ar": [
+  "بقعة زرقاء أسفل جذر الجناح أو رائحة وقود في المقصورة تُبلَّغ قبل الطيران.",
+  "انظر إلى الغطاء الذي يخفيه: حافة مرفوعة تُدخل الماء إلى مكان لا يراه أحد حتى الفحص التالي."
+ ],
+ "pilot_notes_en": [
+  "A blue stain under the wing root or a smell of fuel in the cabin is reported before flight.",
+  "Look at the fairing that hides it: a raised edge lets water into a place that nobody sees until the next inspection."
+ ],
+ "related": [
+  "wing_rib",
+  "wing_root_fairing",
+  "front_spar",
+  "rear_spar",
+  "fuel_tank",
+  "wing_attach_fitting",
+  "wing_nose_rib",
+  "wing_trailing_rib"
+ ],
+ "lessons": [
+  "E039",
+  "E040",
+  "E015",
+  "E033",
+  "E032"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-14 – 1-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-24"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في الضلع فتحات لخط الوقود وأنبوب التهوية، وتمر الأسلاك والكابلات قربه.",
+   "reason": "مخطط نظام الوقود (IM ص 7-27) يثبت أن الخطين يعبران من الجناح إلى الجسم، ولا يقول من أي فتحة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "شكل ضلع الجذر وأطواله الثلاثة وفتحاته كما رُسمت.",
+   "reason": "القطعة نفسها يثبتها الدليلان، أما هذا التفصيل فلا نص ولا رسم فيهما يحدده. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "هل ضلع الجذر جدار لحيز الخزان المدمج أم يقع الخزان بعده؟",
+   "reason": "لا يحدده الدليلان. في المجسّم يبدأ الخزان بعد الضلع مباشرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن أنبوب الوقود الذي حكّته حافة الضلع.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

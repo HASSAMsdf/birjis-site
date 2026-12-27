@@ -1,0 +1,108 @@
+{
+ "id": "wing_trailing_rib",
+ "no": 403,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "ضلع مؤخرة الجناح",
+ "name_en": "Wing trailing edge rib",
+ "function_ar": "ضلع قصير خلف العارضة الخلفية، يحمل القشرة الرقيقة حتى حافة القلّابة أو الجنيح.",
+ "function_en": "A short rib behind the rear spar; it carries the thin skin up to the flap or aileron.",
+ "description_ar": "ضلع مؤخرة الجناح (Wing trailing edge rib, ATA 57) ضلع قصير يبدأ من العارضة الخلفية ويمتد إلى الخلف. أمامه الصندوق القوي بين العارضتين، وخلفه الفراغ الذي تتحرك فيه القلّابة والجنيح. يسند هذا الضلع ما بقي من القشرة في المؤخرة، ويحفظ عرض الشق بينها وبين السطح المتحرك. وارتفاع الجناح هنا قليل، فالضلع منخفض ويضيق نحو الخلف. وهو مثل بقية الأضلاع: صفيحة بحواف مثنية تُبرشم بها القشرة. والأحمال هنا أقل مما في الوسط، لكن المكان متعب بطريقة أخرى: يجتمع فيه الماء والتراب، ويهتز مع الأسطح المتحركة، ويُضرب إذا رُفعت القلّابة على شيء منسي. يعرض المجسّم ضلعين منه في كل جناح. مثال من الورشة: اشتكى الطيار من صوت احتكاك عند رفع القلّابات. كانت القلّابة سليمة، والسبب حافة قشرة هبطت لأن الضلع تحتها انثنى.",
+ "description_en": "The wing trailing edge rib (ATA 57) is a short rib that starts at the rear spar and runs aft. Ahead of it is the strong box between the two spars, and behind it the space where the flap and the aileron move. This rib supports what is left of the skin at the back and keeps the width of the gap between it and the moving surface. The wing is thin here, so the rib is low and tapers toward the rear. Like the other ribs it is a sheet with bent flanges to which the skin is riveted. The loads are smaller here than in the middle, but the place suffers in another way: water and dirt collect in it, it vibrates with the moving surfaces, and it takes a blow if the flap is raised on something left behind. The model shows two of them on each wing. A shop example: a pilot complained of a rubbing noise when the flaps came up. The flap was sound; the cause was a skin edge that had dropped because the rib under it was bent.",
+ "location_ar": "داخل مؤخرة الجناح خلف العارضة الخلفية، أمام القلّابة والجنيح مباشرة.",
+ "location_en": "Inside the rear of the wing, behind the rear spar and just ahead of the flap and the aileron.",
+ "mesh_nodes": [
+  "wing_trailing_rib"
+ ],
+ "camera": {
+  "pos": [
+   -0.55,
+   2.23,
+   4.92
+  ],
+  "target": [
+   -0.36,
+   2.08,
+   4.58
+  ]
+ },
+ "explode": [
+  -0.28,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أنزل القلّابات كاملاً وافحص المكان من الخلف: التراب والماء يجتمعان هنا ولا يُريان والقلّابات مرفوعة.",
+  "انظر إلى حافة القشرة فوق الضلع: مستقيمة، وعلى بعد متساوٍ من السطح المتحرك على طول الجناح.",
+  "ابحث عن شق عند زاوية الثني وحول البرشام القريب من العارضة الخلفية.",
+  "تأكد أن الكابل أو القضيب المار قربه لا يلمسه في أي وضع للجنيح والقلّابة."
+ ],
+ "inspection_en": [
+  "Lower the flaps fully and inspect the area from behind: dirt and water collect here and are not seen with the flaps up.",
+  "Look at the skin edge over the rib: straight, and at an even distance from the moving surface along the wing.",
+  "Look for a crack at the bend and around the rivets near the rear spar.",
+  "Check that no cable or rod passing near it touches it at any position of the aileron and flap."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الشق بين الجناح والقلّابة من الخلف: عرضه متساوٍ في الجهتين ولا شيء عالق فيه.",
+  "لا تقف على مؤخرة الجناح ولا تتكئ عليها. لا شيء تحتها إلا صفيحة وضلع خفيف."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look at the gap between wing and flap from behind: it is equally wide on both sides and nothing is caught in it.",
+  "Do not step or lean on the rear of the wing. Under it there is only sheet and a light rib."
+ ],
+ "related": [
+  "wing_rib",
+  "rear_spar",
+  "wing_flaps",
+  "aileron",
+  "wing_nose_rib",
+  "wing_root_rib"
+ ],
+ "lessons": [
+  "E039",
+  "E044",
+  "E051",
+  "E015",
+  "E033"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-13 – 1-14"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-13"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في جناح 172S أضلاع قصيرة خلف العارضة الخلفية.",
+   "reason": "الدليلان يذكران أضلاعاً من صفائح مشكّلة وعارضة خلفية جزئية الباع، ولا يفصلان أنواع الأضلاع. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "عدد أضلاع المؤخرة وأماكنها وشكلها كما رُسمت.",
+   "reason": "القطعة نفسها يثبتها الدليلان، أما هذا التفصيل فلا نص ولا رسم فيهما يحدده. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن صوت الاحتكاك عند رفع القلّابات.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

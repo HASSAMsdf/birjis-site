@@ -1,0 +1,121 @@
+{
+ "id": "tank_sealant_bead",
+ "no": 422,
+ "section": 1,
+ "group": "EE",
+ "ata": "28",
+ "name_ar": "خط مادة إحكام خزان الوقود",
+ "name_en": "Fuel tank sealant bead",
+ "function_ar": "خط من مادة مانعة على وصلات حيز الخزان، يجعل جزءاً من الجناح يحبس الوقود.",
+ "function_en": "A line of sealing compound on the joints of the tank bay; it makes part of the wing hold fuel.",
+ "description_ar": "خط مادة إحكام خزان الوقود (Fuel tank sealant bead, ATA 28) هو ما يحوّل حيزاً من صفائح مبرشمة إلى خزان. الصفائح المتراكبة والبرشام تحمل القوة، لكنها لا تمنع الوقود من التسلل بينها. لذلك يُمد على كل وصلة من الداخل خط من مانع تسرب مقاوم للوقود، وتُغطى به رؤوس البرشام. ويصفه كتاب الهياكل بأنه مانع من جزأين يُخلطان ثم يتصلّب. المادة مرنة عن قصد، لأن الجناح ينثني في كل رحلة والوصلة تتحرك قليلاً، والمادة القاسية تنفصل عن المعدن. ومن هنا يأتي التلف: مع العمر والجفاف والمواد الخطأ تفقد المرونة أو الالتصاق، فيبدأ رشح بطيء. ويحذر الدليل من أن زيادة مادة منع التجمد في الوقود قد تضر المانع. رسم المجسّم الخط على حواف الحيز كلها. مثال من الورشة: وضع الطالب مانعاً جديداً فوق القديم المرتخي فالتصق الجديد بالقديم، وانفصل الاثنان معاً عن المعدن.",
+ "description_en": "The fuel tank sealant bead (ATA 28) is what turns a bay of riveted sheets into a tank. Overlapping sheets and rivets carry the force, but they do not stop fuel from creeping between them. So a line of fuel-resistant sealant is laid along every joint from the inside, and the rivet heads are covered with it. The airframe handbook describes it as a two-part sealant that is mixed and then cures. The material is soft on purpose, because the wing bends on every flight and the joint moves slightly, and a hard material would part from the metal. Damage comes from there: with age, drying and wrong products it loses its softness or its grip, and a slow seepage begins. The manual warns that too much anti-icing additive in the fuel may harm the sealant. The model draws the bead along all the edges of the bay. A shop example: a student put new sealant over the old loose one; the new stuck to the old, and both came off the metal together.",
+ "location_ar": "داخل حيز الخزان في كل جناح، على خطوط التقاء القشرة بالعارضتين والأضلاع.",
+ "location_en": "Inside the tank bay of each wing, along the lines where the skin meets the spars and the ribs.",
+ "mesh_nodes": [
+  "tank_sealant_bead"
+ ],
+ "camera": {
+  "pos": [
+   1.77,
+   3.28,
+   3.35
+  ],
+  "target": [
+   -0.11,
+   1.98,
+   1.24
+  ]
+ },
+ "explode": [
+  0,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "من الخارج تتبّع البقعة الزرقاء إلى أعلى نقطة فيها. الوقود يسير بين الصفائح ويظهر بعيداً عن مكان خروجه.",
+  "من الداخل والخزان مفتوح ابحث عن حافة مرفوعة أو شق أو مكان يغوص بلا مرونة، خصوصاً في أخفض منطقة.",
+  "يُزال المانع القديم حتى المعدن بأداة غير معدنية، ويُنظف المكان بالمذيب المحدد قبل الجديد.",
+  "التزم بالخلط وزمن العمل وزمن التصلّب المكتوبة على المادة وفي الدليل، ثم اختبر التسرب.",
+  "لا يُعمل قرب الخزان إلا بعد التفريغ والتهوية وإبعاد مصادر الشرر."
+ ],
+ "inspection_en": [
+  "From outside follow a blue stain to its highest point. Fuel travels between the sheets and shows far from where it gets out.",
+  "From inside, with the tank open, look for a lifted edge, a crack or a place that has lost its spring, especially in the lowest area.",
+  "Old sealant is removed down to the metal with a nonmetallic tool, and the place is cleaned with the specified solvent before the new one.",
+  "Keep to the mixing, the working life and the curing time given on the product and in the manual, then test for leaks.",
+  "No work is done near the tank until it is defueled and ventilated and sources of sparks are removed."
+ ],
+ "pilot_notes_ar": [
+  "مرّر نظرك تحت الجناح على خطوط البرشام حول الخزان: أثر أزرق أو رطوبة يُبلَّغ مع مكانه.",
+  "بالاتفاق مع الصيانة ضع علامة عند حافة البقعة، ليعرف الفني هل تكبر من رحلة إلى أخرى.",
+  "لا تضف إلى الوقود مادة لم يذكرها الدليل، ولا تزد على النسبة المكتوبة فيه."
+ ],
+ "pilot_notes_en": [
+  "Pass your eye under the wing along the rivet lines around the tank: a blue trace or dampness is reported with its place.",
+  "With maintenance's agreement mark the edge of the stain, so that the technician knows whether it grows from flight to flight.",
+  "Add nothing to the fuel that the manual does not mention, and do not exceed the proportion written in it."
+ ],
+ "related": [
+  "fuel_tank",
+  "tank_access_cover",
+  "wing_skin",
+  "front_spar",
+  "rear_spar",
+  "wing_rib"
+ ],
+ "lessons": [
+  "E159",
+  "E074",
+  "E075",
+  "E039",
+  "E027",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-20"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-21, 14-47 – 14-48"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-32, p. 8-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المانع خط على حواف الحيز كلها وفوق رؤوس البرشام كما رُسم ووُصف.",
+   "reason": "الدليلان يثبتان خزاناً مدمجاً ومانعاً في الخزان، وكتاب الهياكل يصف العمل عموماً. نوع المادة وشكل الخط في هذه الطائرة لا يذكرهما مصدر مفتوح. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "وضع علامة حول أثر الوقود لمتابعته.",
+   "reason": "ممارسة عامة لا نص مفتوحاً لها. تُتفق عليها مع الصيانة، ومادة القلم يجب ألا تضر الألومنيوم."
+  },
+  {
+   "claim_ar": "مثال الورشة عن المانع الجديد فوق القديم.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

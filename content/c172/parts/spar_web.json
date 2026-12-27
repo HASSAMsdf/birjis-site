@@ -1,0 +1,111 @@
+{
+ "id": "spar_web",
+ "no": 405,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "جذع العارضة",
+ "name_en": "Spar web",
+ "function_ar": "الصفيحة القائمة بين شفتي العارضة، تحمل القص وتبقي الشفتين متباعدتين.",
+ "function_en": "The upright sheet between the two spar caps; it carries shear and keeps the caps apart.",
+ "description_ar": "جذع العارضة (Spar web, ATA 57)، ويسمى أيضاً جسد العارضة، هو الصفيحة القائمة التي تصل الشفة العليا بالشفة السفلى. أغلب ارتفاع العارضة منه، وهو مع ذلك أرق من الشفتين. السبب في نوع الحمل: حين ينحني الجناح إلى الأعلى تنضغط شفة وتُشد الأخرى، وتحاول كل واحدة أن تنزلق بالنسبة إلى الأخرى. يمنع الجذع هذا الانزلاق، وهذا هو القص. والصفيحة الرقيقة العالية قد تتجعد بخطوط مائلة، لذلك يذكر كتاب الهياكل مقويات قائمة تُبرشم عليها في بعض العوارض. فصل المجسّم قطعة من العارضة الأمامية قرب الجذر ليرى الطالب الجذع وحده والمقويات عليه. مثال من الورشة: أراد الطالب تمرير سلك فاختار وسط الجذع لأنه «فارغ». أوقفه الفني: كل ثقب في هذه الصفيحة يقطع طريق حمل، ولا يُثقب إلا ببيانات معتمدة.",
+ "description_en": "The spar web (ATA 57) is the upright sheet that joins the upper cap to the lower cap. It makes up most of the height of the spar, and yet it is thinner than the caps. The reason is the kind of load: when the wing bends upward one cap is compressed and the other is stretched, and each tries to slide relative to the other. The web prevents this sliding, and that is shear. A tall thin sheet may buckle in slanting lines, so the airframe handbook mentions upright stiffeners riveted to it in some spars. The model takes one piece out of the front spar near the root, so that the student sees the web alone with its stiffeners. A shop example: a student wanted to route a wire and chose the middle of the web because it was \"empty\". The technician stopped him: every hole in this sheet cuts a load path, and it is drilled only with approved data.",
+ "location_ar": "داخل الجناح بين القشرة العليا والسفلى، وهو الوجه القائم للعارضة. القطعة المعروضة من العارضة الأمامية في الجزء الداخلي من كل جناح.",
+ "location_en": "Inside the wing between the upper and lower skin; it is the upright face of the spar. The piece shown is from the front spar in the inner part of each wing.",
+ "mesh_nodes": [
+  "spar_web"
+ ],
+ "camera": {
+  "pos": [
+   0.99,
+   2.3,
+   1.96
+  ],
+  "target": [
+   0.24,
+   1.99,
+   1.43
+  ]
+ },
+ "explode": [
+  0.28,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى الصفيحة بضوء مائل: خطوط تجعد مائلة تعني أنها حُمّلت فوق طاقتها.",
+  "افحص صفي البرشام مع الشفتين ومع المقويات بحثاً عن رؤوس متحركة أو مائلة.",
+  "حول كل ثقب وفتحة ابحث عن شق، وتأكد أن الثقب موجود في الرسم المعتمد وليس إضافة.",
+  "ابحث عن مسحوق أبيض أو انتفاخ في الطلاء عند الحافة السفلى حيث يقف الماء."
+ ],
+ "inspection_en": [
+  "Look at the sheet with a low-angle light: slanting wrinkle lines mean that it has been overloaded.",
+  "Inspect the rivet rows at the caps and at the stiffeners for working or tilted heads.",
+  "Around every hole look for a crack, and check that the hole belongs to the approved drawing and is not an addition.",
+  "Look for white powder or blistered paint at the lower edge, where water stands."
+ ],
+ "pilot_notes_ar": [
+  "لا تراه في الفحص الخارجي. ما تراه هو صف البرشام على القشرة عند خط العارضة، فمرّر نظرك عليه.",
+  "سجّل الهبوط القاسي وتجاوز السرعة أو الحمل. الجذع المتجعد لا يظهر من الخارج دائماً."
+ ],
+ "pilot_notes_en": [
+  "You do not see it on the walk-around. What you see is the rivet row in the skin along the spar line, so pass your eye over it.",
+  "Record a hard landing and any excess of speed or load. A wrinkled web does not always show from the outside."
+ ],
+ "related": [
+  "front_spar",
+  "spar_cap",
+  "rear_spar",
+  "wing_rib",
+  "wing_skin"
+ ],
+ "lessons": [
+  "E039",
+  "E154",
+  "E155",
+  "E044",
+  "P015"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-12 – 1-14"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-85"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عارضة 172S مبنية من شفتين وجذع بينهما، وعلى الجذع مقويات قائمة.",
+   "reason": "الدليلان يثبتان عارضة أمامية وخلفية ولا يصفان مقطعهما. البناء من كتاب الهياكل عن العوارض المعدنية عموماً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان القطعة المفصولة وطولها وعدد المقويات والبرشام كما رُسمت.",
+   "reason": "القطعة نفسها يثبتها الدليلان، أما هذا التفصيل فلا نص ولا رسم فيهما يحدده. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "اسم القطعة في كتالوج المشروع «جذع العارضة» وفي قاموسه «جسد العارضة».",
+   "reason": "الكلمتان للشيء نفسه. توحيد الاسم قرار تحريري."
+  },
+  {
+   "claim_ar": "مثال الورشة عن السلك الذي أُريد تمريره في الجذع.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

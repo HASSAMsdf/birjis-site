@@ -1,0 +1,124 @@
+{
+ "id": "aileron_hinge_pin",
+ "no": 415,
+ "section": 1,
+ "group": "EE",
+ "ata": "27",
+ "name_ar": "مسمار مفصل الجنيح",
+ "name_en": "Aileron hinge pin",
+ "function_ar": "السلك الطويل الذي يمر في عُقد مفصلة الجنيح ويدور السطح حوله.",
+ "function_en": "The long wire that passes through the knuckles of the aileron hinge; the surface turns about it.",
+ "description_ar": "مسمار مفصل الجنيح (Aileron hinge pin, ATA 27) هو محور الدوران الحقيقي. المفصلة وريقتان لهما عُقد متداخلة، وهذا المسمار يمر في العُقد كلها فيجمعهما. إذا خرج انفصلت الوريقتان من غير أن ينكسر شيء. لهذا يُسأل عنه سؤالان: هل هو مستقيم وغير مهترئ؟ وما الذي يمنعه من الانزلاق خارجاً؟ في المجسّم ثُني طرفه ليبقى في مكانه، وفي طائرات أخرى تُستعمل طرق تأمين مختلفة. ويشرح كتاب الصيانة العام لماذا يتلف هذا المكان: المسمار فولاذ والمفصلة ألومنيوم، والمعدنان المختلفان مع الرطوبة يبدآن تآكلاً، والعُقد تحبس التراب والملح. ثم يبري التراب المسمار مع كل حركة. مثال من الورشة: سمع الطالب صريراً عند الجنيح فرش زيتاً من الخارج وسكت الصوت. طلب الفني تحريك الجنيح مرات عديدة، فخرج من العُقد سائل بني، وعندها فقط عُرف أن المسمار يحتاج إلى إخراج وفحص.",
+ "description_en": "The aileron hinge pin (ATA 27) is the real axis of rotation. The hinge is two leaves with interlocking knuckles, and this pin passes through all the knuckles and holds them together. If it comes out the two leaves separate although nothing is broken. So two questions are asked about it: is it straight and unworn, and what keeps it from sliding out? In the model its end is bent so that it stays in place; other aircraft use other ways of securing it. The general maintenance handbook explains why this place fails: the pin is steel and the hinge is aluminum, two different metals with moisture begin to corrode, and the knuckles trap dirt and salt. The dirt then files the pin with every movement. A shop example: a student heard a squeak at the aileron, sprayed oil from outside and the noise stopped. The technician asked for the aileron to be moved many times; a brown liquid came out of the knuckles, and only then was it known that the pin had to come out for inspection.",
+ "location_ar": "على خط دوران الجنيح، داخل عُقد كل مفصلة بين مؤخرة الجناح ومقدمة الجنيح.",
+ "location_en": "On the rotation line of the aileron, inside the knuckles of each hinge between the rear of the wing and the front of the aileron.",
+ "mesh_nodes": [
+  "aileron_hinge_pin"
+ ],
+ "camera": {
+  "pos": [
+   -0.7,
+   2.4,
+   4.17
+  ],
+  "target": [
+   -0.55,
+   2.09,
+   3.93
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.24
+ ],
+ "inspection_ar": [
+  "تأكد أن المسمار يملأ العُقد كلها من طرف إلى طرف، وأن تأمينه موجود.",
+  "حرّك الجنيح صعوداً ونزولاً ثم على طول المفصلة: حركة على الطول تعني أن المسمار أو العُقد اهترأت.",
+  "ابحث عن غبار داكن أو سائل بني عند العُقد، فهو معدن مبري مع رطوبة.",
+  "زيّت المفصلة بالمادة المحددة في الدليل وحرّكها عدة مرات حتى يدخل الزيت، ثم امسح الزائد.",
+  "المسمار المعوج أو المحزوز يُستبدل بالنوع المحدد، ولا يُقوَّم ولا يُعوَّض بسلك يشبهه."
+ ],
+ "inspection_en": [
+  "Check that the pin fills all the knuckles from end to end and that its securing is present.",
+  "Move the aileron up and down and then along the hinge: movement along it means that the pin or the knuckles are worn.",
+  "Look for dark dust or brown liquid at the knuckles: it is filed metal with moisture.",
+  "Lubricate the hinge with the product given in the manual and move it several times so that it enters, then wipe off the excess.",
+  "A crooked or grooved pin is replaced by the specified type; it is not straightened, and not replaced by a wire that looks like it."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى طرف كل مفصلة: طرف المسمار ظاهر في مكانه ولم يخرج.",
+  "بعد ريح قوية والطائرة واقفة يطلب الدليل عناية خاصة بالمفصلات. ابدأ بالمسمار.",
+  "لا تزيّت المفصلة من عندك لتسكت الصوت. الصوت معلومة، فأبلغ عنه أولاً."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look at the end of each hinge: the end of the pin is seen in its place and has not moved out.",
+  "After a strong wind on the parked airplane the manual asks for special attention to the hinges. Start with the pin.",
+  "Do not oil the hinge on your own to silence the noise. The noise is information, so report it first."
+ ],
+ "related": [
+  "aileron_hinge",
+  "aileron",
+  "aileron_spar",
+  "aileron_pushrod",
+  "rear_spar"
+ ],
+ "lessons": [
+  "E158",
+  "E048",
+  "E030",
+  "E033",
+  "P013",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-13"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-69, p. 6-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-24"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, p. 4-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصلات جنيح 172S من نوع مفصلة البيانو ولها مسمار واحد لكل مفصلة.",
+   "reason": "الدليلان يقولان إن الجنيحين معلقان بمفصلات ولا يذكران نوعها. الشكل مأخوذ من المجسّم وبطاقة المفصلة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "طرف المسمار مثني ليبقى في مكانه.",
+   "reason": "اختيار في الرسم. طريقة التأمين الحقيقية يحددها دليل الصيانة."
+  },
+  {
+   "claim_ar": "المسمار من الفولاذ والمفصلة من الألومنيوم.",
+   "reason": "هذا ما يقوله كتاب الصيانة العام عن مفصلات البيانو عموماً (ص 8-13)، لا عن هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن الصرير والسائل البني.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

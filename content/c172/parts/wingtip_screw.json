@@ -1,0 +1,105 @@
+{
+ "id": "wingtip_screw",
+ "no": 419,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "لولب طرف الجناح",
+ "name_en": "Wingtip screw",
+ "function_ar": "واحد من اللوالب التي تمسك غطاء طرف الجناح على آخر الجناح ويمكن فكها.",
+ "function_en": "One of the screws that hold the wingtip cover to the end of the wing and can be removed.",
+ "description_ar": "لولب طرف الجناح (Wingtip screw, ATA 57) واحد من صف لوالب على خط الوصل بين الجناح وطرفه. لماذا لولب لا برشامة؟ لأن الطرف أكثر قطعة تُضرب عند سحب الطائرة، ولأن وراءه أسلاك أضواء تحتاج إلى وصول، فيجب أن يُفك ويعود بسهولة. ويفرق كتاب الصيانة العام بين اللولب والبرغي: البرغي للأماكن التي تحتاج قوة كبيرة، واللولب حيث لا تكون القوة هي الأمر الحاسم. رأسه غاطس فيبقى مساوياً للسطح ولا يزعج الهواء، ومشقوق بشق متصالب للمفك. والخطأ الشائع فيه بسيط: لولب يُشد أكثر من اللازم على مادة رقيقة فيشققها من حافة الثقب. رسم المجسّم لولباً واحداً في كل طرف، على السطح العلوي. مثال من الورشة: كان لولب ناقصاً فوضع الطالب واحداً أطول «ليمسك أكثر». لمس رأسه المدبب سلك الضوء خلف الغطاء.",
+ "description_en": "The wingtip screw (ATA 57) is one of a row of screws on the joint line between the wing and its tip. Why a screw and not a rivet? Because the tip is the part most often struck when the airplane is moved, and because behind it are light wires that need access, so it must come off and go back easily. The general maintenance handbook separates the screw from the bolt: a bolt is for places that need great strength, a screw for places where strength is not the deciding factor. Its head is countersunk, so it stays level with the surface and does not disturb the air, and it has a cross recess for the screwdriver. The common mistake with it is simple: a screw tightened too much on thin material splits it from the edge of the hole. The model draws one screw at each tip, on the upper surface. A shop example: a screw was missing and a student fitted a longer one \"to hold better\". Its pointed end touched the light wire behind the cover.",
+ "location_ar": "على خط الوصل بين الجناح وغطاء طرفه. اللولب المعروض على السطح العلوي في كل جهة.",
+ "location_en": "On the joint line between the wing and its tip cover. The screw shown is on the upper surface on each side.",
+ "mesh_nodes": [
+  "wingtip_screw"
+ ],
+ "camera": {
+  "pos": [
+   0.3,
+   2.49,
+   5.48
+  ],
+  "target": [
+   0.15,
+   2.15,
+   5.29
+  ]
+ },
+ "explode": [
+  0,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن اللوالب كلها موجودة، ورؤوسها مساوية للسطح. رأس بارز يعني لولباً لم يدخل أو ثقباً تلف.",
+  "ابحث عن شق يخرج من الثقب نحو حافة الغطاء، فهو أول ما يظهر في هذا المكان.",
+  "استعمل مفكاً يطابق الشق تماماً. الشق المشوّه يجعل فك اللولب التالي ثقباً بالمثقاب.",
+  "البديل بالطول والنوع المحددين في كتالوج القطع. اللولب الأطول قد يلمس سلكاً أو أنبوباً."
+ ],
+ "inspection_en": [
+  "Check that all the screws are present with their heads level with the surface. A raised head means a screw that did not go in or a damaged hole.",
+  "Look for a crack running from the hole to the edge of the cover: it is the first thing to appear here.",
+  "Use a screwdriver that fits the recess exactly. A chewed recess turns the next removal into a drilling job.",
+  "The replacement has the length and type given in the parts catalogue. A longer screw may touch a wire or a tube."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي ابحث عن الفراغات لا عن اللوالب: ثقب فارغ يُرى أسرع من لولب موجود.",
+  "هزّ طرف الجناح برفق. الغطاء الذي يصدر صوتاً يُبلَّغ قبل الطيران.",
+  "لا تسد مكان لولب ناقص بشريط لاصق وتطير."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look for the gaps, not for the screws: an empty hole is seen faster than a screw that is there.",
+  "Rock the wingtip gently. A cover that makes a noise is reported before flight.",
+  "Do not cover the place of a missing screw with tape and fly."
+ ],
+ "related": [
+  "wingtip",
+  "wing_skin",
+  "wing_rib",
+  "navigation_lights",
+  "nav_light_lens"
+ ],
+ "lessons": [
+  "E029",
+  "E120",
+  "E045",
+  "E123",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-15 – 1-16"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-37 – 7-39"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6 – 2-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طرف جناح 172S مثبت بلوالب رأسها غاطس.",
+   "reason": "رسم الدليل يُظهر خط الوصل فقط. كتاب الهياكل يصف طرفاً يُفك مثبتاً بلوالب غاطسة في طائرة كبيرة ويقول إن غيرها يختلف (ص 1-15). يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان اللولب المعروض ونوع شقه وعدد اللوالب في الصف.",
+   "reason": "اختيار في الرسم، ولا نص يذكره. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن اللولب الأطول الذي لمس السلك.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

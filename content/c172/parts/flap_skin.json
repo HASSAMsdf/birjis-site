@@ -1,0 +1,114 @@
+{
+ "id": "flap_skin",
+ "no": 416,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "صفيحة القلاب",
+ "name_en": "Flap skin",
+ "function_ar": "الغلاف المضلّع للقلّابة، يضاف إليه في مقدمتها جزء مشكّل مدوّر.",
+ "function_en": "The corrugated cover of the flap, with a formed rounded section added at its front.",
+ "description_ar": "صفيحة القلاب (Flap skin, ATA 57) تغلّف القلّابة من فوق ومن تحت. يقول الدليل إن القلّابات مبنية مثل الجنيحين تقريباً، مع فرقين: لا أثقال موازنة فيها، ولها في المقدمة قطعة مشكّلة من الصفيح. الفرق الأول لأن القلّابة تمسكها السكك والمحرك فلا تتحرك مع الهواء وحدها. والثاني لأن مقدمة القلّابة تخرج إلى الهواء حين تنزل، ويمر فوقها تيار الشق، فيجب أن تكون مدوّرة ملساء. ومع القلّابات منزلة تكون هذه الصفيحة في طريق ما ترميه العجلات والمروحة، ولهذا تُرى عليها ضربات أكثر من الجنيح. يعرض المجسّم طولاً واحداً منها، ويتحرك مع القلّابة. مثال من الساحة: بعد هبوط على مدرج مرصوف بالحصى وجد الطالب انبعاجات صغيرة على السطح السفلي. كانت القلّابات منزلة كاملاً أثناء السير الطويل إلى الموقف، وكان يمكن رفعها بعد إخلاء المدرج.",
+ "description_en": "The flap skin (ATA 57) covers the flap above and below. The manual says that the flaps are built much like the ailerons, with two differences: they have no balance weights, and they have a formed sheet metal section at the front. The first is because the flap is held by its tracks and its motor and does not move with the air by itself. The second is because the front of the flap comes out into the air when it is lowered and the slot flow passes over it, so it must be round and smooth. With the flaps down this sheet lies in the path of whatever the wheels and the propeller throw, so more blows are seen on it than on the aileron. The model shows one length of it, and it moves with the flap. A ramp example: after landing on a gravel runway a student found small dents on the lower surface. The flaps had stayed fully down during the long taxi to parking, and could have been raised after clearing the runway.",
+ "location_ar": "السطحان العلوي والسفلي للقلّابة ومقدمتها المدوّرة، بين جسم الطائرة والجنيح. الطول المعروض في وسط كل قلّابة تقريباً.",
+ "location_en": "The upper and lower surface of the flap and its rounded front, between the fuselage and the aileron. The length shown is near the middle of each flap.",
+ "mesh_nodes": [
+  "flap_skin"
+ ],
+ "camera": {
+  "pos": [
+   -1.68,
+   2.9,
+   3.03
+  ],
+  "target": [
+   -0.83,
+   1.99,
+   2.12
+  ]
+ },
+ "explode": [
+  -0.28,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أنزل القلّابات كاملاً بعد التأكد من خلو المكان، ثم افحص المقدمة المدوّرة التي تختفي داخل الجناح.",
+  "افحص السطح السفلي بحثاً عن ضربات الحصى، وقيّم كل انبعاج بدليل الإصلاح.",
+  "ابحث عن خطوط احتكاك على السطح العلوي: تعني أن حافة الجناح أو السكة تلمس القلّابة.",
+  "افحص الحافة الخلفية والبرشام عند التقاء الوجهين، وزاويتي القلّابة حيث تبدأ الشقوق عادة."
+ ],
+ "inspection_en": [
+  "Lower the flaps fully after checking that the area is clear, then inspect the rounded front that hides inside the wing.",
+  "Inspect the lower surface for stone damage and assess every dent with the repair manual.",
+  "Look for rub lines on the upper surface: they mean that the wing edge or the track touches the flap.",
+  "Inspect the trailing edge and the rivets where the two faces meet, and the corners of the flap, where cracks often begin."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي والقلّابات منزلة انظر إلى الوجهين والمقدمة معاً. هذه فرصتك الوحيدة لرؤيتها.",
+  "لا تستعمل القلّابة درجة ولا مقبضاً. الصفيحة المضلّعة صلبة على الهواء لا على القدم.",
+  "على مدرج فيه حصى ارفع القلّابات بعد إخلاء المدرج كما تقول القائمة."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around with the flaps down look at both faces and the front together. It is your only chance to see them.",
+  "Do not use the flap as a step or a handle. Corrugated sheet is stiff against air, not against a foot.",
+  "On a gravel runway raise the flaps after clearing the runway, as the checklist says."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_spar",
+  "flap_rib",
+  "aileron_skin",
+  "wing_trailing_rib"
+ ],
+ "lessons": [
+  "E051",
+  "E044",
+  "E039",
+  "P025",
+  "P125",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-3"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23 – 1-24"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-13"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد خطوط التضليع وطول القطعة المعروضة وحدود المقدمة المشكّلة كما رُسمت.",
+   "reason": "نوع التضليع والمقدمة المشكّلة من الدليلين. العدد والحدود اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "زاويتا القلّابة مكان تبدأ فيه الشقوق عادة.",
+   "reason": "من فهم عام، ولا نص مفتوحاً يقوله عن هذه الطائرة. يراجعه فني هياكل."
+  },
+  {
+   "claim_ar": "مثال الساحة عن الانبعاجات بعد السير على الحصى.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

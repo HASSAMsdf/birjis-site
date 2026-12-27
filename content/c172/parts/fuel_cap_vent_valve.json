@@ -1,0 +1,114 @@
+{
+ "id": "fuel_cap_vent_valve",
+ "no": 424,
+ "section": 1,
+ "group": "EE",
+ "ata": "28",
+ "name_ar": "صمام تهوية غطاء الوقود",
+ "name_en": "Fuel cap vent valve",
+ "function_ar": "ممر الهواء داخل الغطاء: يُدخل الهواء مكان الوقود المستهلك ولا يترك الوقود يخرج.",
+ "function_en": "The air path inside the cap: it lets air in to replace the fuel used and does not let fuel out.",
+ "description_ar": "صمام تهوية غطاء الوقود (Fuel cap vent valve, ATA 28) يحل مشكلة لا تُرى: كلما استهلك المحرك وقوداً نقص ما في الخزان، فإن لم يدخل هواء مكانه انخفض الضغط، ثم قلّ التدفق حتى يقف المحرك. يذكر الدليل خطاً يصل الخزان الأيمن بالأيسر، وخط تهوية من الأيسر إلى الخارج فيه صمام عدم الرجوع ويخرج أسفل الجناح الأيسر قرب الدعامة، ويذكر أن غطاءي التعبئة مهوّيان أيضاً. فالغطاء طريق ثانٍ إذا انسد الأول. وفي المجسّم رُسم الصمام قرصاً يشده نابض خفيف إلى مقعده: حين ينخفض الضغط في الخزان يفتح القرص إلى الداخل ويدخل الهواء، وحين يتموج الوقود يبقى مغلقاً. ويحذر AC 43.13-1B من وضع غطاء غير مهوّى مكان المهوّى، لأنه قد يقطع الوقود أو يسحق الخزان. مثال من الساحة: فتح الطالب الغطاء فسمع شفطة هواء وابتسم. لم يبتسم الفني، فالصوت يعني أن الخزان كان يطلب هواءً ولا يجده.",
+ "description_en": "The fuel cap vent valve (ATA 28) solves a problem that is not seen: as the engine uses fuel the tank empties, and if no air comes in its place the pressure drops and then the flow falls until the engine stops. The manual gives a line that joins the right tank to the left, and a vent line with a check valve that leads overboard from the left tank and comes out under the left wing near the strut; both filler caps are vented as well. So the cap is a second way if the first is blocked. In the model the valve is drawn as a disc held to its seat by a light spring: when the pressure in the tank falls the disc opens inward and air enters, and when the fuel sloshes it stays closed. AC 43.13-1B warns against fitting an unvented cap in place of a vented one, because it may cut off the fuel or collapse the tank. A ramp example: a student opened the cap, heard a rush of air and smiled. The technician did not smile, for the sound means that the tank was asking for air and not getting it.",
+ "location_ar": "في أسفل غطاء التعبئة في كل جناح، داخل عنق التعبئة حين يُقفل الغطاء.",
+ "location_en": "In the underside of the filler cap of each wing, inside the filler neck when the cap is locked.",
+ "mesh_nodes": [
+  "fuel_cap_vent_valve"
+ ],
+ "camera": {
+  "pos": [
+   0.46,
+   1.93,
+   1.2
+  ],
+  "target": [
+   0.21,
+   2.05,
+   0.88
+  ]
+ },
+ "explode": [
+  0,
+  -0.24,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن ممر الهواء مفتوح: لا طلاء ولا شمع ولا طين حشرات في فتحته.",
+  "اختبر عمل الصمام بالطريقة المكتوبة في دليل الصيانة فقط. النفخ بالفم أو بهواء مضغوط ليس اختباراً وقد يتلفه.",
+  "عند استبدال الغطاء تأكد أن البديل من النوع المهوّى المحدد لهذه الطائرة.",
+  "إن وُجدت شفطة هواء عند فتح الغطاء فافحص خط التهوية تحت الجناح أيضاً، لا الغطاء وحده."
+ ],
+ "inspection_en": [
+  "Check that the air path is open: no paint, wax or insect mud in its opening.",
+  "Test the valve only by the method in the maintenance manual. Blowing with the mouth or with compressed air is not a test and may damage it.",
+  "When the cap is replaced make sure that the new one is the vented type specified for this airplane.",
+  "If there is a rush of air when the cap is opened, inspect the vent line under the wing as well, not only the cap."
+ ],
+ "pilot_notes_ar": [
+  "قائمة الفحص الخارجي تطلب شيئين من الغطاء: أن يكون محكماً، وأن تكون تهويته غير مسدودة.",
+  "شفطة هواء عند فتح الغطاء تُبلَّغ قبل الطيران ولا تُعد أمراً طبيعياً.",
+  "لا تغطِّ الغطاء بشريط لاصق في المطر، فقد تنسى إزالته وتسد طريق الهواء."
+ ],
+ "pilot_notes_en": [
+  "The walk-around checklist asks two things of the cap: that it is secure and that its vent is not blocked.",
+  "A rush of air when the cap is opened is reported before flight and is not taken as normal.",
+  "Do not cover the cap with tape in the rain: you may forget to remove it and block the air path."
+ ],
+ "related": [
+  "fuel_filler_cap",
+  "fuel_vent_line",
+  "tank_crossover_vent",
+  "fuel_cap_gasket",
+  "fuel_tank"
+ ],
+ "lessons": [
+  "E074",
+  "E075",
+  "E026",
+  "P020",
+  "P069",
+  "P070"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-26"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-41"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, p. 4-9 – 4-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-9 – 4-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-33, p. 8-20 – 8-21"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "داخل الغطاء صمام من قرص ونابض يفتح إلى الداخل.",
+   "reason": "الدليلان يثبتان أن الغطاءين مهوّيان ولا يصفان ما بداخلهما. الشكل نموذج عام اختير للرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الغطاء طريق هواء ثانٍ إذا انسد خط التهوية.",
+   "reason": "استنتاج من وصف النظام في الدليلين. لا نص يقول إنه يكفي وحده في كل حالات الطيران."
+  },
+  {
+   "claim_ar": "مثال الساحة عن شفطة الهواء.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

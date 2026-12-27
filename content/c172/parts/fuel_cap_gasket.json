@@ -1,0 +1,110 @@
+{
+ "id": "fuel_cap_gasket",
+ "no": 423,
+ "section": 1,
+ "group": "EE",
+ "ata": "28",
+ "name_ar": "حلقة إحكام غطاء الوقود",
+ "name_en": "Fuel cap gasket",
+ "function_ar": "حلقة مطاطية بين الغطاء ومقعده، تمنع المطر من الدخول والوقود من الخروج.",
+ "function_en": "A rubber ring between the cap and its seat; it keeps rain out and fuel in.",
+ "description_ar": "حلقة إحكام غطاء الوقود (Fuel cap gasket, ATA 28) أرخص قطعة في نظام الوقود، ومن أكثرها أثراً. تجلس بين أسفل الغطاء ومقعد عنق التعبئة، وتنضغط حين يُقفل الغطاء فتملأ الفراغ بينهما. مكانها على أعلى الجناح يعني أن المطر يقف فوقها ساعات والطائرة في الساحة، وأن الهواء يسحب من فوقها في الطيران. فإن ضعفت يدخل الماء والطائرة واقفة، ويخرج الوقود وهي تطير. والمطاط يتصلب مع الشمس والعمر، وينتفخ من بعض السوائل، ويُجرح من الرمل. ويطلب AC 43.13-1B عند فحص الأغطية التأكد من أنها من النوع الصحيح وأن حلقاتها بحالة جيدة. مثال من الساحة: تكرر الماء في عينة الخزان الأيمن وحده بعد كل ليلة ممطرة. بدّل الطالب الغطاءين بين الجناحين، فانتقل الماء إلى الأيسر، وعُرف أن الحلقة هي السبب لا الخزان.",
+ "description_en": "The fuel cap gasket (ATA 28) is the cheapest part of the fuel system and one of those with the most effect. It sits between the underside of the cap and the seat of the filler neck, and is squeezed when the cap is locked so that it fills the gap between them. Its place on top of the wing means that rain stands on it for hours on the ramp, and that the air pulls on it from above in flight. If it weakens, water comes in while the airplane is parked and fuel goes out while it flies. Rubber hardens with sun and age, swells with some fluids and is cut by sand. AC 43.13-1B asks, when caps are inspected, that they be of the correct type and that their rings be in good condition. A ramp example: water kept appearing in the sample of the right tank only, after every rainy night. The student exchanged the caps between the wings and the water moved to the left tank, so it was known that the ring was the cause and not the tank.",
+ "location_ar": "على أسفل غطاء التعبئة في أعلى كل جناح، بين الغطاء ومقعد العنق.",
+ "location_en": "On the underside of the filler cap on top of each wing, between the cap and the seat of the neck.",
+ "mesh_nodes": [
+  "fuel_cap_gasket"
+ ],
+ "camera": {
+  "pos": [
+   0.4,
+   2.34,
+   1.14
+  ],
+  "target": [
+   0.21,
+   2.06,
+   0.88
+  ]
+ },
+ "explode": [
+  0,
+  -0.12,
+  0
+ ],
+ "inspection_ar": [
+  "اثنِ الحلقة برفق وانظر إلى سطحها: شقوق دقيقة أو لمعان قاسٍ يعني أنها انتهت.",
+  "ابحث عن أثر المقعد عليها: خط منتظم حول الدائرة كلها. انقطاع الخط هو مكان التسرب.",
+  "نظّف الحلقة والمقعد معاً. حبة رمل تكفي لترك طريق للماء.",
+  "البديل من النوع المحدد لهذا الغطاء وللوقود. المطاط الخطأ ينتفخ أو يذوب."
+ ],
+ "inspection_en": [
+  "Flex the ring gently and look at its surface: fine cracks or a hard shine mean that it is finished.",
+  "Look for the mark of the seat on it: an even line around the whole circle. A break in the line is the place of the leak.",
+  "Clean the ring and the seat together. One grain of sand is enough to leave a path for water.",
+  "The replacement is of the type specified for this cap and for fuel. The wrong rubber swells or dissolves."
+ ],
+ "pilot_notes_ar": [
+  "بعد كل تعبئة تحسس أن الغطاء مقفل ومستوٍ، والحلقة غير بارزة من جهة.",
+  "بعد ليلة ممطرة خذ عينات من نقاط التصريف كلها، وراقب أي خزان يأتي منه الماء.",
+  "خط أزرق على القشرة خلف الغطاء بعد الرحلة يعني وقوداً خرج في الجو. أبلغ عنه."
+ ],
+ "pilot_notes_en": [
+  "After every fueling feel that the cap is locked and level, with the ring not sticking out on one side.",
+  "After a rainy night take samples from all the drain points and note which tank the water comes from.",
+  "A blue line on the skin behind the cap after a flight means that fuel went out in the air. Report it."
+ ],
+ "related": [
+  "fuel_filler_cap",
+  "tank_filler_neck",
+  "fuel_cap_vent_valve",
+  "fuel_tank",
+  "fuel_sampler_drain"
+ ],
+ "lessons": [
+  "E075",
+  "E026",
+  "E074",
+  "P020",
+  "P070",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 4, p. 4-9 – 4-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-9 – 4-11"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-19"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-33, p. 8-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-9 – 2-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في غطاء تعبئة 172S حلقة إحكام مسطحة بين الغطاء والمقعد.",
+   "reason": "الدليلان يذكران غطاءً محكماً وحلقات وموانع في نظام الوقود، ولا يصفان حلقة الغطاء. AC 43.13-1B يذكر حلقات الأغطية عموماً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "شكل الحلقة ومقاسها كما رُسمت.",
+   "reason": "اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الساحة عن تبديل الغطاءين بين الجناحين.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

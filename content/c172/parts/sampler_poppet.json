@@ -1,0 +1,114 @@
+{
+ "id": "sampler_poppet",
+ "no": 425,
+ "section": 1,
+ "group": "EE",
+ "ata": "28",
+ "name_ar": "قلب صمام أخذ عينة الوقود",
+ "name_en": "Fuel sampler drain poppet",
+ "function_ar": "القلب المتحرك في صمام التصريف: تدفعه كأس العينة فيفتح، ويعيده النابض فيغلق.",
+ "function_en": "The moving core of the drain valve: the sampler cup pushes it open and the spring closes it again.",
+ "description_ar": "قلب صمام أخذ عينة الوقود (Fuel sampler drain poppet, ATA 28) هو القطعة التي تتحرك حين تأخذ العينة. ساق صغيرة تبرز من أسفل الصمام، وفوقها قرص يجلس على مقعد، وحول القرص حلقة مطاطية، وفوق الجميع نابض يدفع إلى أسفل. يدفع طرف الكأس الساق إلى أعلى، فيرتفع القرص عن مقعده ويمر الوقود حوله. وحين تُبعد الكأس يعيده النابض، ووزن الوقود فوقه يساعد على الإغلاق. وهذا مثال بسيط على صمام القرص الذي يذكره كتاب الهياكل في صمامات الوقود. وعيبه من موقعه: هو في أخفض نقطة، فكل ذرة رمل أو صدأ في الخزان تنتهي عند مقعده. فإن علقت ذرة هناك بقي الصمام يقطر. مثال من الساحة: أخذ الطالب العينة ومشى، ثم رأى نقطة كل بضع ثوانٍ تسقط من الجناح. ضغط الساق مرة أخرى بسرعة فغسل الوقود المقعد وتوقف التقطير، ومع ذلك كتب الملاحظة.",
+ "description_en": "The fuel sampler drain poppet (ATA 28) is the part that moves when you take a sample. A small stem sticks out of the bottom of the valve, above it a disc sits on a seat, around the disc is a rubber ring, and over them all a spring pushes down. The tip of the cup pushes the stem up, the disc lifts off its seat and fuel passes around it. When the cup is taken away the spring returns it, and the weight of the fuel above helps to close it. It is a simple example of the poppet valve that the airframe handbook mentions among fuel valves. Its weakness comes from its place: it is at the lowest point, so every grain of sand or rust in the tank ends at its seat. If a grain sticks there the valve keeps dripping. A ramp example: a student took the sample and walked away, then saw a drop fall from the wing every few seconds. A quick second push on the stem let the fuel wash the seat and the dripping stopped, and the note was written all the same.",
+ "location_ar": "داخل كل صمام تصريف سريع: أسفل الخزانين وفي نقاط التصريف الأخرى. في المجسّم تظهر ثلاث نقاط منها.",
+ "location_en": "Inside each quick-drain valve: under the tanks and at the other drain points. The model shows three of these points.",
+ "mesh_nodes": [
+  "sampler_poppet"
+ ],
+ "camera": {
+  "pos": [
+   0.12,
+   1.97,
+   1.23
+  ],
+  "target": [
+   -0.11,
+   1.87,
+   0.9
+  ]
+ },
+ "explode": [
+  0,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "بعد كل تصريف راقب الصمام قليلاً: يجب أن يغلق من أول مرة ولا يقطر.",
+  "ساق لا تعود إلى مكانها أو تعود ببطء تعني نابضاً ضعيفاً أو تراباً. الصمام يُستبدل أو يُجدد حسب الدليل.",
+  "تقطير يتكرر بعد الغسل يعني حلقة تالفة أو مقعداً مخدوشاً، ولا يُعالج بشد الصمام أكثر.",
+  "افحص ما يخرج مع العينة: حبيبات تتكرر سؤال عن الخزان لا عن الصمام."
+ ],
+ "inspection_en": [
+  "After every draining watch the valve for a moment: it must close at once and not drip.",
+  "A stem that does not return, or returns slowly, means a weak spring or dirt. The valve is replaced or overhauled by the manual.",
+  "Dripping that returns after flushing means a damaged ring or a scratched seat, and is not cured by tightening the valve more.",
+  "Look at what comes out with the sample: grains that keep coming are a question about the tank, not about the valve."
+ ],
+ "pilot_notes_ar": [
+  "ادفع الساق مستقيمة إلى أعلى، ولا تُمِل الكأس. الدفع المائل يثني الساق ويترك الصمام مفتوحاً قليلاً.",
+  "لا تمشِ قبل أن ترى أن التقطير توقف. نقطة صغيرة تصبح بقعة وقود تحت طائرة سيُشغَّل محركها.",
+  "خذ العينة قبل كل رحلة وبعد كل تعبئة، من كل النقاط التي يذكرها الدليل."
+ ],
+ "pilot_notes_en": [
+  "Push the stem straight up and do not tilt the cup. A slanted push bends the stem and leaves the valve slightly open.",
+  "Do not walk away before you see that the dripping has stopped. A small drop becomes a pool of fuel under an airplane whose engine will be started.",
+  "Take samples before every flight and after every fueling, from all the points that the manual lists."
+ ],
+ "related": [
+  "fuel_sampler_drain",
+  "fuel_tank",
+  "fuel_strainer",
+  "fuel_reservoir_tank",
+  "fuel_cap_gasket"
+ ],
+ "lessons": [
+  "E075",
+  "E074",
+  "E032",
+  "E027",
+  "P070",
+  "P020"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 4, p. 4-9 – 4-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-9 – 4-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-42"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-18, 14-26"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-36, p. 8-21"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "داخل صمام التصريف في 172S قرص بساق وحلقة مطاطية ونابض كما رُسم.",
+   "reason": "الدليلان يثبتان صمامات تصريف سريع وكأس عينة ولا يصفان داخل الصمام. الشكل نموذج عام لصمام القرص. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "عدد نقاط التصريف المعروضة أقل من عددها الحقيقي.",
+   "reason": "الدليل يذكر نقاطاً أكثر تحت كل جناح. المجسّم يعرض ثلاثاً منذ البداية، والبند مفتوح في بطاقة الصمام."
+  },
+  {
+   "claim_ar": "ضغطة ثانية سريعة تغسل المقعد وتوقف التقطير.",
+   "reason": "ممارسة عامة من مثال تعليمي، ولا نص مفتوحاً لها. التقطير الذي يتكرر عمل صيانة."
+  }
+ ]
+}

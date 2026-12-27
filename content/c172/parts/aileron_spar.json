@@ -1,0 +1,104 @@
+{
+ "id": "aileron_spar",
+ "no": 413,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "عارضة الجنيح",
+ "name_en": "Aileron spar",
+ "function_ar": "العارضة الصغيرة في مقدمة الجنيح، تُثبت عليها المفصلات والأضلاع وأثقال الموازنة.",
+ "function_en": "The small spar at the front of the aileron; the hinges, ribs and balance weights are fixed to it.",
+ "description_ar": "عارضة الجنيح (Aileron spar, ATA 57) هي العمود الذي بُني عليه الجنيح كله. الجنيح جناح صغير، لكن بعارضة واحدة لا اثنتين، ومكانها في المقدمة قرب خط المفصلة. إليها تصل ثلاثة أشياء: المفصلات من الأمام، والأضلاع من الخلف، وقوس القضيب الذي يحركه. فحين يدفع القضيب الجنيح من مكان واحد، تنقل العارضة هذه الدفعة إلى طول الجنيح كله، ولولاها لالتوى الجزء القريب وتأخر البعيد. ويذكر الدليل أن هذه العارضة الأمامية تحمل أثقال الموازنة أيضاً، فاجتماع الوزن في المقدمة مقصود. رسمها المجسّم بمقطع مثل الحرف C، وتتحرك مع الجنيح. مثال من الورشة: تحرك طرف الجنيح باليد بينما بقي وسطه ثابتاً. بحث الطالب في المفصلات فلم يجد شيئاً، ثم وجد الفني صفاً من البرشام المرتخي بين العارضة والصفيحة.",
+ "description_en": "The aileron spar (ATA 57) is the post on which the whole aileron is built. The aileron is a small wing, but with one spar and not two, and its place is at the front near the hinge line. Three things reach it: the hinges from the front, the ribs from behind, and the bracket of the rod that moves it. When the rod pushes the aileron at one place, the spar passes that push along the whole aileron; without it the near part would twist and the far part would lag. The manual says that this forward spar also contains the balance weights, so the gathering of weight at the front is intended. The model draws it with a section like the letter C, and it moves with the aileron. A shop example: the tip of an aileron moved by hand while its middle stayed still. The student searched the hinges and found nothing; then the technician found a row of loose rivets between the spar and the skin.",
+ "location_ar": "داخل مقدمة الجنيح على طوله، خلف خط المفصلة مباشرة.",
+ "location_en": "Inside the front of the aileron along its whole length, just behind the hinge line.",
+ "mesh_nodes": [
+  "aileron_spar"
+ ],
+ "camera": {
+  "pos": [
+   3.58,
+   5.17,
+   7.05
+  ],
+  "target": [
+   -0.58,
+   2.05,
+   3.93
+  ]
+ },
+ "explode": [
+  0.16,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك طرفي الجنيح وحاول ليّه برفق: الجنيح السليم يتحرك قطعة واحدة.",
+  "افحص العارضة حول كل مفصلة وحول قوس القضيب، فالحمل يدخلها من هذه النقاط.",
+  "تأكد أن أثقال الموازنة ثابتة عليها ولا يتحرك منها شيء.",
+  "ابحث عن ماء محبوس وتآكل في أخفض مكان داخل المقدمة."
+ ],
+ "inspection_en": [
+  "Hold both ends of the aileron and try to twist it gently: a sound aileron moves as one piece.",
+  "Inspect the spar around every hinge and around the rod bracket: the load enters it at these points.",
+  "Check that the balance weights are secure on it and that none of them moves.",
+  "Look for trapped water and corrosion at the lowest place inside the nose."
+ ],
+ "pilot_notes_ar": [
+  "لا تراها، لكن حركتها تُختبر من القمرة: أدر عجلة القيادة وراقب الجنيح يتحرك كله معاً.",
+  "أي اهتزاز في عجلة القيادة يُبلَّغ بعد الهبوط، ولو اختفى وحده."
+ ],
+ "pilot_notes_en": [
+  "You do not see it, but its work is tested from the cabin: turn the control wheel and watch the aileron move all together.",
+  "Any vibration in the control wheel is reported after landing, even if it went away by itself."
+ ],
+ "related": [
+  "aileron",
+  "aileron_hinge",
+  "aileron_rib",
+  "aileron_skin",
+  "aileron_balance_weight",
+  "aileron_pushrod"
+ ],
+ "lessons": [
+  "E048",
+  "E039",
+  "E046",
+  "E155",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23 – 1-24"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-69, p. 6-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقطع عارضة الجنيح على شكل الحرف C وطولها كما رُسما.",
+   "reason": "الدليلان يذكران عارضة أمامية فيها أثقال موازنة ولا يصفان مقطعها. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "المفصلات وقوس القضيب مثبتة على العارضة نفسها.",
+   "reason": "البناء العام في كتاب الهياكل (ص 1-24)، وفي المجسّم كذلك. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن البرشام المرتخي بين العارضة والصفيحة.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

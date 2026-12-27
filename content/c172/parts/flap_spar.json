@@ -1,0 +1,107 @@
+{
+ "id": "flap_spar",
+ "no": 417,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "عارضة القلاب",
+ "name_en": "Flap spar",
+ "function_ar": "العارضة الصغيرة داخل القلّابة، تجمع حمل الهواء وتسلمه إلى البكرات والقضيب.",
+ "function_en": "The small spar inside the flap; it gathers the air load and hands it to the rollers and the rod.",
+ "description_ar": "عارضة القلاب (Flap spar, ATA 57) تمتد على طول القلّابة خلف مقدمتها المدوّرة. يقول الدليل إن القلّابة مبنية مثل الجنيح تقريباً، والجنيح مبني على عارضة أمامية، فهذه هي نظيرتها. والفرق في طريق الحمل. الجنيح معلق بمفصلات موزعة على طوله، أما القلّابة فتمسكها أماكن قليلة: أذرع البكرات التي تجري في السكك، ونقطة قضيب الدفع. لذلك تعمل العارضة هنا جسراً بين هذه الأماكن، وينحني وسطها تحت ضغط الهواء. ويكبر هذا الضغط بسرعة مع السرعة، ومنه يأتي حد السرعة مع القلّابات منزلة. رسمها المجسّم بمقطع مثل الحرف C، وتتحرك مع القلّابة. مثال من الورشة: أبلغ طيار أنه أنزل القلّابات فوق السرعة المسموحة. القلّابة بدت سليمة، لكن الفني فتح طريق النظر إلى ما حول أذرع البكرات، فوجد صفاً من البرشام قد مال على العارضة.",
+ "description_en": "The flap spar (ATA 57) runs along the flap behind its rounded front. The manual says that the flap is built much like the aileron, and the aileron is built on a forward spar, so this is its counterpart. The difference is the load path. The aileron hangs on hinges spread along it, but the flap is held at a few places: the arms of the rollers that run in the tracks, and the point of the push rod. So here the spar works as a bridge between these places, and its middle bends under the air pressure. That pressure grows quickly with speed, and from it comes the speed limit with flaps down. The model draws it with a section like the letter C, and it moves with the flap. A shop example: a pilot reported lowering the flaps above the permitted speed. The flap looked sound, but the technician opened the view to the roller arms and found a row of rivets tilted on the spar.",
+ "location_ar": "داخل القلّابة على طولها، خلف المقدمة المدوّرة مباشرة.",
+ "location_en": "Inside the flap along its length, just behind the rounded front.",
+ "mesh_nodes": [
+  "flap_spar"
+ ],
+ "camera": {
+  "pos": [
+   2.36,
+   4.27,
+   3.9
+  ],
+  "target": [
+   -0.71,
+   1.97,
+   1.6
+  ]
+ },
+ "explode": [
+  0.16,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص العارضة حول أذرع البكرات ونقطة القضيب أولاً: كل حمل القلّابة يخرج من هنا.",
+  "أمسك الحافة الخلفية عند كل ذراع وفي الوسط وقارن الحركة. حركة أكبر عند ذراع واحدة تعني ارتخاءً هناك.",
+  "بعد تجاوز حد السرعة ابحث عن برشام مائل وتجعد مائل في الصفيحة، حسب فحص الدليل لهذه الحالة.",
+  "ابحث عن ماء وتراب داخل المقدمة وعن تآكل عند الحافة السفلى للعارضة."
+ ],
+ "inspection_en": [
+  "Inspect the spar around the roller arms and the rod point first: all the load of the flap leaves here.",
+  "Hold the trailing edge at each arm and in the middle and compare the movement. More movement at one arm means looseness there.",
+  "After an overspeed look for tilted rivets and slanting wrinkles in the skin, using the inspection in the manual for that case.",
+  "Look for water and dirt inside the front and for corrosion at the lower edge of the spar."
+ ],
+ "pilot_notes_ar": [
+  "إن تجاوزت حد السرعة والقلّابات منزلة فاكتب ذلك. الأثر داخلي ولا يظهر لمن يطير بعدك.",
+  "قارن القلّابتين من الخلف وهما منزلتان: حافة منحنية في الوسط ليست طبيعية."
+ ],
+ "pilot_notes_en": [
+  "If you exceed the speed limit with the flaps down, write it up. The effect is inside and does not show to whoever flies next.",
+  "Compare the two flaps from behind when they are down: an edge that is bowed in the middle is not normal."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_rib",
+  "flap_skin",
+  "aileron_spar",
+  "rear_spar"
+ ],
+ "lessons": [
+  "E051",
+  "E039",
+  "E154",
+  "P025",
+  "P224"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23 – 1-24"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-12"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في القلّابة عارضة واحدة خلف المقدمة المدوّرة بمقطع مثل الحرف C.",
+   "reason": "الدليلان يقولان إن القلّابات مبنية مثل الجنيحين تقريباً، والجنيح له عارضة أمامية. المقطع والمكان الدقيق اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "القلّابة تمسكها أذرع بكرات تجري في سكك.",
+   "reason": "من بطاقة القلّابات الأم. شكل السكك والبكرات في هذه الطائرة بند مفتوح في قائمة التحقق."
+  },
+  {
+   "claim_ar": "مثال الورشة عن البرشام المائل بعد تجاوز السرعة.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

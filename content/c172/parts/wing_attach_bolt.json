@@ -1,0 +1,115 @@
+{
+ "id": "wing_attach_bolt",
+ "no": 407,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "برغي ربط الجناح",
+ "name_en": "Wing attach bolt",
+ "function_ar": "برغي يربط وصلة العارضة بالعارضة العابرة فوق المقصورة، ويحمل القص بينهما.",
+ "function_en": "A bolt that joins the spar fitting to the carry-through spar above the cabin and carries the shear between them.",
+ "description_ar": "برغي ربط الجناح (Wing attach bolt, ATA 57) هو البرغي الذي يمر في وصلة الجناح وفي ما يقابلها على الجسم، فيجعلهما قطعة واحدة. يذكر الدليل وصلات بين الجناح والجسم على العارضة الأمامية وعلى الخلفية، والبرغي هو ما يغلق كل وصلة. عمله الأول ليس الشد كبرغي عادي، بل القص: الوصلتان تحاولان الانزلاق إحداهما على الأخرى، والساق تمنعهما. لهذا يجب أن يملأ الجزء الأملس من الساق (Grip) سمك القطع كلها، فلا يقع اللولب داخل الثقب. وتحت الرأس والصامولة حلقتان توزعان الضغط وتحميان المعدن. ويجب أن يكون للصامولة تأمين يمنعها من الدوران. الجناح لا يعتمد على هذا البرغي وحده، فالدعامة تأخذ جزءاً من الحمل، لكن لا بديل عنه إذا خرج. مثال من الورشة: سقط برغي على الأرض عند التركيب، فأراد الطالب مسحه وإعادته. وضعه الفني جانباً ببطاقة، وطلب غيره بأوراقه.",
+ "description_en": "The wing attach bolt (ATA 57) passes through the wing fitting and through its counterpart on the fuselage and makes them one piece. The manual gives wing-to-fuselage fittings on the front spar and on the rear spar, and the bolt is what closes each joint. Its first job is not tension, as in an ordinary bolt, but shear: the two fittings try to slide on each other and the shank prevents it. So the smooth part of the shank, the grip, must fill the whole thickness of the parts and no thread may lie inside the hole. Under the head and the nut two washers spread the pressure and protect the metal. The nut must have a locking method that keeps it from turning. The wing does not rely on this bolt alone, since the strut takes part of the load, but nothing replaces it if it comes out. A shop example: a bolt fell on the floor during assembly and the student wanted to wipe it and use it. The technician set it aside with a tag and asked for another one with its papers.",
+ "location_ar": "في وصلات تثبيت الجناح بالبدن، عند جذر كل جناح، على العارضة الأمامية وعلى الخلفية.",
+ "location_en": "In the wing-to-fuselage fittings at the root of each wing, on the front spar and on the rear spar.",
+ "mesh_nodes": [
+  "wing_attach_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0.54,
+   2.13,
+   0.31
+  ],
+  "target": [
+   0.23,
+   1.97,
+   0.55
+  ]
+ },
+ "explode": [
+  0.55,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن الرأس والصامولة ملاصقان لحلقتيهما، وأن تأمين الصامولة موجود وسليم.",
+  "ابحث حول الرأس عن طلاء متشقق أو مسحوق داكن: البرغي الذي يتحرك يترك أثراً.",
+  "عند إخراجه افحص الساق: خط لامع أو درجة أو نقر تآكل تعني أن الثقب يحتاج فحصاً أيضاً.",
+  "البديل من نفس النوع والطول وبأوراقه. لا تُعوّض برغياً قصيراً بحلقة ناقصة ولا طويلاً بكومة حلقات.",
+  "لا يُفك وهو تحت الحمل: يُسند الجناح أولاً كما يطلب دليل الصيانة، وتؤخذ قيمة الشد من الدليل نفسه."
+ ],
+ "inspection_en": [
+  "Check that head and nut sit against their washers and that the locking of the nut is present and sound.",
+  "Around the head look for cracked paint or dark powder: a bolt that moves leaves a trace.",
+  "When it is out, inspect the shank: a shiny band, a step or corrosion pits mean that the hole needs inspection too.",
+  "The replacement is of the same type and length and has its papers. Do not make up for a short bolt with a missing washer or for a long one with a stack of washers.",
+  "It is not removed under load: the wing is supported first as the maintenance manual requires, and the torque comes from that manual."
+ ],
+ "pilot_notes_ar": [
+  "لا تراه في الفحص الخارجي. راقب بدله غطاء الجذر والقشرة قربه: فراغ جديد أو تجعد يُبلَّغ.",
+  "بعد تركيب جناح أو عمل كبير على الوصلة اقرأ سجل الصيانة قبل أول رحلة."
+ ],
+ "pilot_notes_en": [
+  "You do not see it on the walk-around. Watch the root fairing and the skin near it instead: a new gap or a wrinkle is reported.",
+  "After a wing has been fitted, or after major work on the joint, read the maintenance record before the first flight."
+ ],
+ "related": [
+  "front_spar",
+  "wing_attach_fitting",
+  "carry_through_spar",
+  "rear_spar",
+  "strut_upper_bolt",
+  "strut_lower_bolt"
+ ],
+ "lessons": [
+  "E040",
+  "E028",
+  "E031",
+  "E178",
+  "E181",
+  "E015"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-15"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-34 – 7-40, p. 7-5 – 7-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-37 – 7-42"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-22, p. 6-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل وصلة برغي واحد يمر من الأمام إلى الخلف، وله رأس وصامولة سداسيان وحلقتان.",
+   "reason": "الدليلان يثبتان الوصلات ولا يصفان براغيها. العدد والاتجاه والشكل اختيار في الرسم، مثل وصلة تثبيت الجناح. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "طريقة تأمين الصامولة.",
+   "reason": "لا يحددها مصدر مفتوح لهذه الطائرة. يحددها دليل الصيانة."
+  },
+  {
+   "claim_ar": "مثال الورشة عن البرغي الذي سقط على الأرض.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}
