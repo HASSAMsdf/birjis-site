@@ -1,0 +1,115 @@
+{
+ "id": "elevator_rib",
+ "no": 467,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "ضلع الرافع",
+ "name_en": "Elevator rib",
+ "function_ar": "صفيحة مشكّلة بين وجهي الرافع تحفظ شكله وتمنع صفيحتيه من الاقتراب أو الابتعاد تحت ضغط الهواء.",
+ "function_en": "A formed sheet between the two faces of the elevator; it keeps the shape and stops the two skins from moving together or apart under the air pressure.",
+ "description_ar": "ضلع الرافع (Elevator rib, ATA 55) صفيحة صغيرة تقف بين الوجه العلوي والوجه السفلي وتعطي الرافع سماكته. يقول كتاب هياكل الطائرات إن أضلاع أسطح التحكم في الطائرات الخفيفة تُكبس غالباً من صفيح ألومنيوم مستوٍ، وفيها ثقوب تخفف وزنها. وحافتها المثنية هي المكان الذي تُبرشم عليه الصفيحة. لا تخلط بين هذا الضلع وأضلاع التضليع في الصفيحة نفسها: الأول قطعة منفصلة في الداخل، والثانية ثنيات في الغلاف، وكلاهما يعمل في الاتجاه نفسه من الأمام إلى الخلف. وضلع الجذر يعمل أكثر من غيره، لأنه يغلق نهاية النصف، وقربه يدخل الالتواء من الأنبوب. مثال من الورشة: سمع الطالب خشخشة كلما حرّك الرافع، فظنها حبة رمل. فتش الفني فوجد رأس برشامة سائباً داخل السطح، سقط من ضلع كان يتحرك. كان الصوت أول خبر عن الضلع.",
+ "description_en": "The elevator rib (ATA 55) is a small sheet that stands between the upper and the lower face and gives the elevator its thickness. The airframe handbook says that the ribs of the control surfaces of light airplanes are often stamped from flat aluminum sheet and have holes that lighten them. Their bent edge is the place to which the skin is riveted. Do not confuse this rib with the ridges of the corrugated skin itself: the first is a separate part inside, the others are folds in the cover, and both work in the same direction, from front to rear. The root rib works harder than the others, because it closes the end of the half, and the twist from the tube enters near it. A shop example: a student heard a rattle each time he moved the elevator and thought it was a grain of sand. The technician searched and found a loose rivet head inside the surface; it had fallen from a rib that was moving. The sound was the first news of the rib.",
+ "location_ar": "داخل نصفي الرافع، بين العارضة الأمامية والمجرى الخلفي، وواحد منها يغلق جذر كل نصف.",
+ "location_en": "Inside the two halves of the elevator, between the forward spar and the aft channel; one of them closes the root of each half.",
+ "mesh_nodes": [
+  "elevator_rib"
+ ],
+ "camera": {
+  "pos": [
+   -5.11,
+   1.37,
+   1.32
+  ],
+  "target": [
+   -4.76,
+   0.88,
+   0.86
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "اتبع صفوف البرشام التي تجري من الأمام إلى الخلف، فتحت كل صف ضلع: لا طلاء مشقوق ولا أثر داكن.",
+  "حرّك السطح ببطء واستمع. الخشخشة في الداخل تعني قطعة سائبة يجب إخراجها ومعرفة مصدرها.",
+  "افحص بالمنظار حافات الثقوب وزوايا الضلع عند العارضة بحثاً عن شقوق.",
+  "افحص ضلع الجذر وما حول وصلة أنبوب الالتواء بعناية زائدة.",
+  "بعد استبدال ضلع أو برشام يُفحص توازن الرافع حسب دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Follow the rows of rivets that run from front to rear, because a rib lies under each row: no cracked paint and no dark trace.",
+  "Move the surface slowly and listen. A rattle inside means a loose piece that must be taken out and traced to its source.",
+  "With a borescope inspect the edges of the holes and the corners of the rib at the spar for cracks.",
+  "Inspect the root rib and what is around the joint of the torque tube with extra care.",
+  "After a rib or rivets are replaced the balance of the elevator is checked by the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "حرّك الرافع برفق واستمع. صوت في داخله يُبلَّغ كما يُبلَّغ الشق.",
+  "انبعاج على خط برشام يختلف عن انبعاج بين خطين. صف المكان للصيانة بدقة."
+ ],
+ "pilot_notes_en": [
+  "Move the elevator gently and listen. A sound inside it is reported just as a crack is.",
+  "A dent on a line of rivets is different from a dent between two lines. Describe the place to maintenance exactly."
+ ],
+ "related": [
+  "elevator",
+  "elevator_spar",
+  "elevator_skin",
+  "elevator_torque_tube",
+  "stabilizer_rib",
+  "aileron_rib"
+ ],
+ "lessons": [
+  "E042",
+  "E015",
+  "E044",
+  "E029",
+  "E174",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-23 to 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-89 and 4-91"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-36"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أضلاع الرافع وأماكنها وثقوبها كما رُسمت.",
+   "reason": "الدليلان يذكران أضلاعاً في الرافع بلا عدد ولا مكان. ثقوب التخفيف وصف عام من كتاب الهياكل. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "ضلع الجذر يغلق نهاية النصف وتدخل قربه الوصلة مع أنبوب الالتواء.",
+   "reason": "الدليلان يسميان أنبوب الالتواء والمرفق ولا يرسمان وصلتهما بالنصفين. رُسمت شفة عند ضلع الجذر للتوضيح. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال رأس البرشامة السائب.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

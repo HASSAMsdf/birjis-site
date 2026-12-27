@@ -1,0 +1,121 @@
+{
+ "id": "stabilizer_skin",
+ "no": 463,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "صفيحة المثبت الأفقي",
+ "name_en": "Horizontal stabilizer skin",
+ "function_ar": "صفائح رقيقة تلتف حول المثبت الأفقي، تعطيه شكله الانسيابي وتحمل ضغط الهواء مع العارضتين.",
+ "function_en": "Thin sheets wrapped around the horizontal stabilizer; they give it its streamlined shape and carry the air pressure together with the two spars.",
+ "description_ar": "صفيحة المثبت الأفقي (Horizontal stabilizer skin, ATA 55) هي السطح الذي يلمسه الهواء. ليست قطعة واحدة: يذكر دليل المعلومات لوحاً في الوسط ولوحاً على كل جانب، كل واحد يلتف من الوجه العلوي إلى السفلي، وصفائح مشكّلة للحافة الأمامية. في المجسّم يظهر لوح كل جانب مع حافته قطعة واحدة للتبسيط. الصفيحة الرقيقة وحدها ترتجف، لكنها حين تُبرشم على العارضتين والأضلاع تصير جزءاً من البنية وتنقل الالتواء إليها. لذلك يكون التجعد المائل فيها خبراً عن الداخل، وليس عيباً في الشكل فقط. وحافتها الأمامية يصل إليها ما يرتفع عن الأرض، ولهذا يطلب دليل الطائرة عناية بها بعد العمل من ساحة حصوية. مثال من الساحة: بعد أسبوع على مدرج ترابي وجد الطالب نقاطاً بلا طلاء على الحافة الأمامية. لم تكن شقوقاً، لكن الفني عالجها في اليوم نفسه، لأن التآكل يبدأ من المعدن المكشوف.",
+ "description_en": "The horizontal stabilizer skin (ATA 55) is the surface that the air touches. It is not one piece: the information manual names a panel in the center and a panel on each side, each wrapped from the upper face to the lower one, and formed sheets for the leading edge. In the model the panel of each side appears with its leading edge as one piece, to keep it simple. A thin sheet alone trembles, but riveted to the two spars and the ribs it becomes part of the structure and passes the twist to them. So a slanting wrinkle in it is news from the inside and not only a fault of shape. Its leading edge is reached by what rises from the ground, and for this reason the airplane's manual asks for care with it after work from a gravel field. A ramp example: after a week on a dirt runway a student found spots without paint on the leading edge. They were not cracks, but the technician treated them the same day, because corrosion starts at bare metal.",
+ "location_ar": "الوجهان العلوي والسفلي للمثبت الأفقي وحافته الأمامية، من جانب مخروط الذيل إلى قرب الطرف في كل نصف، وتنتهي أمام خط مفصلات الرافع.",
+ "location_en": "The upper and lower face of the horizontal stabilizer and its leading edge, from the side of the tailcone to near the tip on each half; it ends ahead of the elevator hinge line.",
+ "mesh_nodes": [
+  "stabilizer_skin"
+ ],
+ "camera": {
+  "pos": [
+   -2.82,
+   3.61,
+   2.35
+  ],
+  "target": [
+   -4.19,
+   0.88,
+   0.85
+  ]
+ },
+ "explode": [
+  0.42,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى الوجهين بضوء مائل: تجعد مائل أو موجة بين صفوف البرشام يستدعي فحص ما تحته.",
+  "افحص الحافة الأمامية من الجذر إلى الطرف: انبعاج أو طلاء مكشوط أو شق، خصوصاً بعد العمل من ساحة حصوية.",
+  "افحص رؤوس البرشام: أثر داكن حول الرأس أو رأس مائل يعني حركة بين الصفيحتين.",
+  "ابحث عن انتفاخ الطلاء والمسحوق الأبيض عند حافات الألواح، حيث تبقى الرطوبة بين صفيحتين.",
+  "لا يُملأ انبعاج ثم يُطلى قبل معرفة حال الضلع أو العارضة تحته."
+ ],
+ "inspection_en": [
+  "Look at both faces with a low-angle light: a slanting wrinkle or a wave between the rows of rivets calls for an inspection of what is under it.",
+  "Inspect the leading edge from root to tip: a dent, scraped paint or a crack, especially after work from a gravel field.",
+  "Inspect the rivet heads: a dark trace around a head or a tilted head means movement between the two sheets.",
+  "Look for blistered paint and white powder at the edges of the panels, where moisture stays between two sheets.",
+  "A dent is not filled and painted before the state of the rib or spar under it is known."
+ ],
+ "pilot_notes_ar": [
+  "في جولة الفحص مرّر نظرك على الحافة الأمامية والوجهين في كل جانب، ولا تكتفِ بالجانب الأقرب إليك.",
+  "أزل كل ثلج أو صقيع عن المثبت قبل الإقلاع. القليل منه يؤثر في أداء الطائرة والتحكم بها.",
+  "لا تضغط على الصفيحة لترفع العجلة الأمامية أو تدير الطائرة."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around run your eyes along the leading edge and both faces on each side, not only on the side nearest to you.",
+  "Remove all snow and frost from the stabilizer before takeoff. Even a little affects the performance and the handling of the airplane.",
+  "Do not press on the skin to lift the nosewheel or to turn the airplane."
+ ],
+ "related": [
+  "horizontal_stabilizer",
+  "stabilizer_spar",
+  "stabilizer_rib",
+  "stabilizer_tip",
+  "stabilizer_attach_bolt",
+  "tailcone_skin"
+ ],
+ "lessons": [
+  "E042",
+  "E044",
+  "E033",
+  "E029",
+  "E015",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-25 and 4-48"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-21 to 1-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-89 and 4-91 to 4-92"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حدود لوح كل جانب ووصلته بصفيحة الحافة الأمامية وصفوف البرشام كما رُسمت.",
+   "reason": "الدليلان يذكران لوحاً في الوسط ولوحين على الجانبين وصفائح للحافة الأمامية، ولا يرسمان حدودها ولا برشامها. دمج اللوح مع الحافة تبسيط في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "ما يرتفع عن الأرض يصل إلى الحافة الأمامية للمثبت.",
+   "reason": "دليل NAV3 يطلب الانتباه لكشط حافة الذيل الأفقي بعد العمل من ساحة حصوية، ومصدر الحصى استنتاج من الموضع."
+  },
+  {
+   "claim_ar": "مثال النقاط المكشوفة بعد المدرج الترابي.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

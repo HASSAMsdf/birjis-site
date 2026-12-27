@@ -1,0 +1,126 @@
+{
+ "id": "stabilizer_attach_bolt",
+ "no": 464,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "برغي ربط المثبت الأفقي",
+ "name_en": "Stabilizer attach bolt",
+ "function_ar": "واحد من البراغي التي تربط عارضتي المثبت الأفقي بإطارات مخروط الذيل، وفيها يمر حمل المثبت إلى الجسم.",
+ "function_en": "One of the bolts that join the two spars of the horizontal stabilizer to the frames of the tailcone; the load of the stabilizer passes through them to the body.",
+ "description_ar": "برغي ربط المثبت الأفقي (Stabilizer attach bolt, ATA 55) قطعة صغيرة يمر فيها عمل كبير. تجمع الصفيحة والأضلاع ضغط الهواء، وتحمله العارضتان إلى الوسط، ومن هناك يدخل إطارات مخروط الذيل عند نقاط الربط. والقوة على المثبت لا تبقى على حال واحدة: تكون عادة إلى الأسفل، وتتغير مع كل حركة للرافع ومع كل هبّة. فإذا كان البرغي مرتخياً تحرك ساقه في الثقب قليلاً كل مرة، فيتسع الثقب ويسوء الارتخاء. لذلك لا يكفي أن تُشد الصامولة من جديد، بل يُسأل ماذا حدث للثقب. في المجسّم برغيان في العارضة الأمامية وبرغيان في الخلفية، وهذا رسم للتوضيح، فدليلا الطائرة لا يذكران العدد ولا الشكل. مثال من الورشة: وجد الطالب صامولة مرتخية قليلاً وأراد شدها وإغلاق الفتحة. سأله الفني كم رحلة طارت الطائرة وهي هكذا. فُكّ البرغي، وكان الثقب قد صار بيضوياً.",
+ "description_en": "The stabilizer attach bolt (ATA 55) is a small part through which a large job passes. The skin and the ribs gather the air pressure, the two spars carry it to the center, and from there it enters the frames of the tailcone at the attach points. The force on the stabilizer does not stay the same: it is usually downward, and it changes with every movement of the elevator and with every gust. If the bolt is loose, its shank moves a little in the hole each time, so the hole grows and the looseness gets worse. So it is not enough to tighten the nut again; the question is what happened to the hole. The model has two bolts in the front spar and two in the rear one, and this is a drawing to explain, because the airplane's two manuals give neither the number nor the form. A shop example: a student found a nut slightly loose and wanted to tighten it and close the opening. The technician asked him how many flights the airplane had flown like that. The bolt was taken out, and the hole had become oval.",
+ "location_ar": "داخل مؤخرة مخروط الذيل، عند وسط عارضتي المثبت الأفقي. لا يُرى من الخارج.",
+ "location_en": "Inside the rear of the tailcone, at the center of the two spars of the horizontal stabilizer. It is not seen from outside.",
+ "mesh_nodes": [
+  "stabilizer_attach_bolt"
+ ],
+ "camera": {
+  "pos": [
+   -3.82,
+   1.08,
+   0.36
+  ],
+  "target": [
+   -4.09,
+   0.88,
+   0.11
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "نظّف المكان ثم انظر إلى الرأس والصامولة ووسيلة التأمين: كلها موجودة ولم تتحرك.",
+  "ابحث عن شق يخرج من ثقب البرغي في العارضة أو في الحامل، واستعمل ضوءاً مائلاً ومكبّراً.",
+  "طلاء مشقوق حول الرأس أو غبار معدني داكن علامة على حركة في الوصلة.",
+  "افحص التآكل حيث يلامس معدن معدناً آخر يختلف عنه، فالبلل بينهما يبدأ التآكل.",
+  "بعد ضربة على المثبت أو ملامسة الذيل للأرض تُفحص هذه البراغي وثقوبها قبل الطيران.",
+  "يُشد البرغي بالعزم المكتوب في دليل الصيانة ثم يُؤمَّن، ولا يُعاد استعمال مسمار فاصل أو سلك أمان."
+ ],
+ "inspection_en": [
+  "Clean the place, then look at the head, the nut and the means of locking: all present and not moved.",
+  "Look for a crack that starts at the bolt hole in the spar or in the bracket, with a low-angle light and a magnifier.",
+  "Cracked paint around the head or dark metal dust is a sign of movement in the joint.",
+  "Inspect for corrosion where one metal touches a different one, because moisture between them starts corrosion.",
+  "After a blow to the stabilizer or a tail strike these bolts and their holes are inspected before flight.",
+  "The bolt is tightened to the torque in the maintenance manual and then locked, and a cotter pin or safety wire is not used again."
+ ],
+ "pilot_notes_ar": [
+  "قف خلف الطائرة وانظر: المثبت مستوٍ، وطرفاه على ارتفاع واحد من جسم الطائرة.",
+  "إذا لمس الذيل الأرض أو ضرب شيء المثبت فلا تطر قبل فحص الداخل، حتى لو بدا الخارج سليماً.",
+  "طقطقة من الذيل عند تحريك الرافع برفق تُبلَّغ إلى الصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Stand behind the airplane and look: the stabilizer is level, and its two tips are at the same height from the body.",
+  "If the tail has touched the ground or something has hit the stabilizer, do not fly before the inside is inspected, even if the outside looks sound.",
+  "A click from the tail when you move the elevator gently is reported to maintenance before flight."
+ ],
+ "related": [
+  "horizontal_stabilizer",
+  "stabilizer_spar",
+  "tailcone_bulkhead",
+  "stabilizer_skin",
+  "fin_attach_bolt"
+ ],
+ "lessons": [
+  "E042",
+  "E041",
+  "E028",
+  "E030",
+  "E033",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-37 to 7-42"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-15"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-37 to 7-40, pp. 7-5 to 7-6; par. 7-103, p. 7-17"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المثبت الأفقي مربوط بمخروط الذيل ببراغٍ في عارضتيه، برغيان في كل عارضة، على حوامل صغيرة من إطارات الذيل.",
+   "reason": "الدليلان يذكران العارضتين ولا يذكران طريقة الربط. كتب الصيانة العامة تتكلم عن نقاط ربط الذيل بالجسم في الطائرات عموماً. العدد والمكان والشكل من اختيار الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "المكان لا يُرى من الخارج.",
+   "reason": "هذا وصف المجسّم. طريق الوصول إلى البراغي في الطائرة نفسها غير مذكور في مصدر عام. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "البرغي المرتخي يوسّع ثقبه مع تغير الحمل، ومثال الثقب البيضوي.",
+   "reason": "نشرة AC 43.13 تقول إن الشد الناقص يهري البرغي وما يربطه. تطبيقه على هذا المكان والمثال تعليميان وليسا حادثة موثقة."
+  }
+ ]
+}

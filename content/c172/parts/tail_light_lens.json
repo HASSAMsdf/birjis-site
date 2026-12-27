@@ -1,0 +1,108 @@
+{
+ "id": "tail_light_lens",
+ "no": 482,
+ "section": 1,
+ "group": "HH",
+ "ata": "33",
+ "name_ar": "عدسة ضوء الذيل",
+ "name_en": "Tail light lens",
+ "function_ar": "غطاء شفاف بلا لون على ضوء الذيل في أعلى دفة الاتجاه، يحمي مصدره ويترك ضوءه الأبيض ينتشر إلى الخلف.",
+ "function_en": "A clear, colourless cover on the tail light at the top of the rudder; it protects the source and lets its white light spread to the rear.",
+ "description_ar": "عدسة ضوء الذيل (Tail light lens, ATA 33) شفافة بلا لون، لأن الضوء المطلوب هنا أبيض. هذا فرقها عن عدستي طرفي الجناح: هناك اللون من العدسة في النوع القديم، وهنا العدسة تحمي وتنشر فقط. وبسبب ذلك يخفى عيبها. العدسة الملوّنة إذا بهتت تغيّر اللون ولاحظه الناس، أما الشفافة إذا صارت غائمة فالضوء يبقى أبيض لكنه يضعف. ولها أمر ثانٍ: هي على سطح متحرك. تدور مع دفة الاتجاه، وتقع في آخر الدفة بعيداً عن خط المفصلة، فأي زيادة في وزنها تدخل في توازن الدفة. لذلك لا تُستبدل بوحدة أخرى أثقل من غير مراجعة الدليل. مثال قبل طيران ليلي: قال الطالب إن ضوء الذيل يعمل. سأله المدرب من أين نظر إليه. من قرب الدفة بدا جيداً، ومن آخر الساحة كاد يختفي، فقد ابيضّ وجه العدسة من الشمس.",
+ "description_en": "The tail light lens (ATA 33) is clear and has no colour, because the light wanted here is white. This is its difference from the two wing tip lenses: there, in the older type, the colour comes from the lens, and here the lens only protects and spreads. For this reason its fault is hidden. When a coloured lens fades the colour changes and people notice; when a clear one becomes cloudy the light stays white but grows weak. There is a second matter: it is on a moving surface. It turns with the rudder and sits at the rear of the rudder, far from the hinge line, so any increase of its weight enters into the balance of the rudder. So it is not replaced by another, heavier unit without consulting the manual. An example before a night flight: a student said that the tail light worked. The instructor asked him where he had looked at it from. Close to the rudder it seemed good, and from the far end of the ramp it almost disappeared, because the face of the lens had turned white from the sun.",
+ "location_ar": "في أعلى دفة الاتجاه عند حافتها الخلفية، ووجهها إلى الخلف. تتحرك مع الدفة.",
+ "location_en": "At the top of the rudder at its trailing edge, facing the rear. It moves with the rudder.",
+ "mesh_nodes": [
+  "tail_light_lens"
+ ],
+ "camera": {
+  "pos": [
+   -5.97,
+   2.24,
+   0.25
+  ],
+  "target": [
+   -5.65,
+   2.13,
+   0
+  ]
+ },
+ "explode": [
+  -0.1,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إليها في ضوء النهار: لا غيمة ولا شق ولا ماء في داخلها.",
+  "تأكد أن حافتها محكمة على الدفة وأن براغيها موجودة.",
+  "شغّل أضواء الملاحة وانظر من بعيد، من الخلف ثم من الجانبين قليلاً.",
+  "نظّفها بالمادة المسموح بها فقط، فبعض المذيبات تجعل البلاستيك الشفاف غائماً.",
+  "إذا تغيّر نوع العدسة أو وحدة الضوء فراجع دليل الصيانة عن توازن الدفة."
+ ],
+ "inspection_en": [
+  "Look at it in daylight: no cloudiness, no crack and no water inside.",
+  "Make sure that its edge is tight on the rudder and that its screws are present.",
+  "Switch on the navigation lights and look from a distance, from behind and then a little from both sides.",
+  "Clean it only with the material allowed, because some solvents make clear plastic cloudy.",
+  "If the type of the lens or the light unit changes, consult the maintenance manual about the balance of the rudder."
+ ],
+ "pilot_notes_ar": [
+  "قبل الطيران الليلي ابتعد خلف الطائرة ثم انظر. لا تستطيع رؤية هذا الضوء من مقعدك.",
+  "عدسة غائمة أو مكسورة تُبلَّغ قبل أن يأتي الليل، فهذا الضوء هو ما يراه من يلحق بك."
+ ],
+ "pilot_notes_en": [
+  "Before a night flight walk away behind the airplane and then look. You cannot see this light from your seat.",
+  "A cloudy or broken lens is reported before night comes, because this light is what the one who follows you sees."
+ ],
+ "related": [
+  "tail_light",
+  "rudder",
+  "rudder_horn_balance",
+  "nav_light_lens",
+  "navigation_lights"
+ ],
+ "lessons": [
+  "E093",
+  "P009",
+  "P093",
+  "E046"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-100 to 9-101"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "العدسة شفافة بلا لون والضوء أبيض.",
+   "reason": "الدليلان يضعان ضوء ملاحة في أعلى الدفة ولا يذكران لونه. اللون الأبيض للضوء الخلفي من كتاب الهياكل. يُطابق مع الطائرة."
+  },
+  {
+   "claim_ar": "شكل العدسة وحافتها وبرغياها ومقاسها.",
+   "reason": "لا رسم لها في الدليلين، والشكل من المجسّم الأصلي للضوء. يؤكده كتالوج القطع عند الصانع."
+  },
+  {
+   "claim_ar": "الشمس وبعض المذيبات تجعل العدسة غائمة.",
+   "reason": "خبرة عامة في الأغطية البلاستيكية، ومادة هذه العدسة غير مذكورة في الدليلين. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "مثال العدسة التي ابيضّت.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

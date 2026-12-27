@@ -1,0 +1,113 @@
+{
+ "id": "elevator_stop_bolt",
+ "no": 469,
+ "section": 1,
+ "group": "HH",
+ "ata": "27",
+ "name_ar": "برغي حد حركة الرافع",
+ "name_en": "Elevator stop bolt",
+ "function_ar": "برغي يقف عنده ذراع مرفق الرافع في نهاية حركته، فيحدد أقصى زاوية يصل إليها السطح.",
+ "function_en": "A bolt against which the arm of the elevator bellcrank rests at the end of its movement; it sets the greatest angle that the surface reaches.",
+ "description_ar": "برغي حد حركة الرافع (Elevator stop bolt, ATA 27) يقول للرافع: إلى هنا فقط. في المجسّم برغيان، يقف الذراع السفلي للمرفق على واحد عند نهاية الرفع وعلى الآخر عند نهاية الخفض. ويقول كتاب الهياكل إن لكل سطح رئيسي عادة مجموعتين من المصدّات: واحدة عند السطح، وهي التي توقفه في الغالب، وأخرى عند أداة القيادة، تبقى بعيدة قليلاً وتحمي الكابلات من التمدد في المناورة العنيفة. ولأن البرغي ملولب يمكن تغيير طوله، وتثبّته صامولتان. وكل تغيير في طوله يغيّر زاوية الرافع القصوى، فلا يُلمس إلا مع قياس الزاوية وحسب دليل الصيانة. مثال من الساحة: وقفت الطائرة بلا قفل وذيلها إلى الريح. في الصباح تحرك الرافع بحرية، لكن رأس البرغي كان مفلطحاً والطلاء حوله مشقوقاً. فُحص المرفق وأنبوب الالتواء والمفصلات قبل الطيران، لأن الضربة مرّت فيها أيضاً.",
+ "description_en": "The elevator stop bolt (ATA 27) tells the elevator: this far and no farther. The model has two bolts; the lower arm of the bellcrank rests on one at the end of the upward travel and on the other at the end of the downward travel. The airframe handbook says that each main surface usually has two sets of stops: one at the surface, which is mostly the one that stops it, and another at the control in the cockpit, which stays a little away and protects the cables from stretching in a violent maneuver. Because the bolt is threaded its length can be changed, and two nuts hold it. Every change of its length changes the greatest angle of the elevator, so it is touched only with the angle being measured and by the maintenance manual. A ramp example: an airplane stood without a lock and with its tail to the wind. In the morning the elevator moved freely, but the head of the bolt was flattened and the paint around it was cracked. The bellcrank, the torque tube and the hinges were inspected before flight, because the blow had passed through them too.",
+ "location_ar": "داخل مؤخرة مخروط الذيل، على حامل تحت العارضة الخلفية للمثبت الأفقي، واحد أمام الذراع السفلي لمرفق الرافع وواحد خلفه.",
+ "location_en": "Inside the rear of the tailcone, on a bracket under the rear spar of the horizontal stabilizer, one ahead of the lower arm of the elevator bellcrank and one behind it.",
+ "mesh_nodes": [
+  "elevator_stop_bolt"
+ ],
+ "camera": {
+  "pos": [
+   -4.36,
+   0.69,
+   -0.42
+  ],
+  "target": [
+   -4.54,
+   0.81,
+   -0.06
+  ]
+ },
+ "explode": [
+  0,
+  -0.24,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك عجلة التحكم إلى نهايتيها وزميلك عند الذيل: يصل الذراع إلى البرغي في كل اتجاه، ولا يحتك السطح بشيء قبل ذلك.",
+  "انظر إلى رأس البرغي وإلى مكان ملامسته على الذراع: تفلطح أو خدش عميق أو طلاء مشقوق يعني ضربة قوية.",
+  "تأكد أن الصامولتين محكمتان وأن البرغي لا يدور باليد.",
+  "بعد ضربة ريح افحص معه الحامل والمرفق وأنبوب الالتواء والمفصلات.",
+  "بعد أي ضبط تُقاس زوايا الحركة بأداة قياس وتُقارن بدليل الصيانة. النظر لا يكفي."
+ ],
+ "inspection_en": [
+  "Move the control wheel to both ends with a colleague at the tail: the arm reaches the bolt in each direction, and the surface rubs on nothing before that.",
+  "Look at the head of the bolt and the place where it touches the arm: flattening, a deep scratch or cracked paint means a hard blow.",
+  "Make sure that the two nuts are tight and that the bolt does not turn by hand.",
+  "After a blow from the wind inspect the bracket, the bellcrank, the torque tube and the hinges together with it.",
+  "After any adjustment the angles of travel are measured with an instrument and compared with the maintenance manual. The eye is not enough."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع حرّك العجلة إلى نهايتيها. النهاية تكون ثابتة وواضحة، وليست لينة أو مبكرة.",
+  "إذا وقفت العجلة قبل مكانها المعتاد فلا تطر، فقد يكون شيء في طريق الحركة.",
+  "المصدّ يوقف السطح لكنه لا يمنع الضربة. استعمل القفل واربط الطائرة في الريح."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff move the wheel to both ends. The end is firm and clear, not soft or early.",
+  "If the wheel stops before its usual place, do not fly: something may be in the way of the movement.",
+  "A stop halts the surface but does not prevent the blow. Use the lock and tie the airplane down in wind."
+ ],
+ "related": [
+  "elevator",
+  "elevator_bellcrank",
+  "elevator_torque_tube",
+  "horizontal_stabilizer",
+  "rudder_stop_bolt",
+  "control_lock"
+ ],
+ "lessons": [
+  "E053",
+  "E049",
+  "E179",
+  "E054",
+  "P074",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-6 and 7-18; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-43, 2-51 and 2-52"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مصدّا الرافع برغيان قابلان للضبط على حامل تحت العارضة الخلفية للمثبت، ويقف عليهما الذراع السفلي للمرفق.",
+   "reason": "دليل NAV3 يذكر مصدّات أسطح التحكم ولا يصفها ولا يحدد مكانها. كتاب الهياكل يذكر مصدّات قابلة للضبط وغير قابلة. الشكل والمكان والعدد من اختيار الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الزاوية التي يقف عندها السطح في المجسّم.",
+   "reason": "هي مدى حركة العرض في المجسّم وليست حد الطائرة. الحدود من شهادة النوع ودليل الصيانة، ولم تُكتب هنا."
+  },
+  {
+   "claim_ar": "مثال الرأس المفلطح بعد الريح.",
+   "reason": "دليل NAV3 يطلب فحص المصدّات والمفصلات وحواملها بعد الريح. القصة نفسها مثال تعليمي."
+  }
+ ]
+}
