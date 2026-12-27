@@ -1,0 +1,348 @@
+{
+  "id": "E273",
+  "track": "engineer",
+  "section": 1,
+  "module": "E31",
+  "order": 273,
+  "title_ar": "الترانزستور والصمام الضوئي",
+  "title_en": "Transistors and LEDs",
+  "ata": [
+    "24",
+    "33"
+  ],
+  "level": "intermediate",
+  "duration_min": 13,
+  "objectives_ar": [
+    "أن يشرح لماذا يضيء الصمام الضوئي في اتجاه واحد فقط.",
+    "أن يبين بقانون كيرشوف للجهد لماذا يحتاج مقاومة على التوالي.",
+    "أن يصف كيف يفتح تيار القاعدة الصغير طريق التيار الكبير في ترانزستور NPN.",
+    "أن يميز بين الترانزستور مكبّراً والترانزستور مفتاحاً.",
+    "أن يذكر أين تعمل الصمامات الضوئية في قمرة 172S وحدود عمل الفني مع الوحدات الإلكترونية."
+  ],
+  "objectives_en": [
+    "Explain why an LED lights one way only.",
+    "Show with Kirchhoff's voltage law why it needs a resistor in series.",
+    "Describe how the small base current opens the way for the large current in an NPN transistor.",
+    "Tell a transistor used as an amplifier from one used as a switch.",
+    "Say where LEDs work in the cockpit of the 172S and where the technician's work on electronic units ends."
+  ],
+  "summary_ar": "لماذا يضيء الصمام الضوئي في اتجاه واحد ويتلف بلا مقاومة، وكيف يقود تيار صغير في قاعدة الترانزستور تياراً أكبر منه بكثير، مكبّراً أو مفتاحاً، وأين تجد القطعتين في سيسنا 172S.",
+  "summary_en": "Why an LED lights one way only and is destroyed without a resistor, how a small current in the base of a transistor steers one that is much larger, as an amplifier or as a switch, and where you find both parts in the Cessna 172S.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why it matters",
+      "text": "على طاولة التدريب صمام ضوئي أصفر وبطارية صغيرة. وصله متدرب مباشرة، فومض بقوة ثم انطفأ إلى الأبد. ووصل زميله واحداً آخر مع مقاومة فأضاء بهدوء، ثم عكس طرفيه فانطفأ، ثم أعاده فأضاء كأن شيئاً لم يحدث.\n\nفي هذه الدقائق ثلاثة أسئلة: لماذا يضيء في اتجاه واحد؟ ولماذا أتلفه الوصل المباشر؟ وكيف تستطيع إشارة ضعيفة جداً أن تشغله وتطفئه من بعيد بلا مرحّل؟ في قمرة 172S لوحات كاملة تضاء بهذه القطعة، ووراء كل شاشة ملايين من القطعة الثانية.",
+      "text_en": "On a training bench there is a yellow LED and a small battery. One trainee connected it directly: it flashed hard and then went dark for good. His classmate connected another one with a resistor and it lit calmly. Then he swapped its two leads and it went dark, then he put it back and it lit as if nothing had happened.\n\nThese few minutes hold three questions. Why does it light one way only? Why did the direct connection destroy it? And how can a very weak signal turn it on and off from far away without a relay? In the cockpit of a 172S whole panels are lit by this part, and behind every display there are millions of the second part."
+    },
+    {
+      "type": "text",
+      "heading": "ثنائي يعطي ضوءاً",
+      "heading_en": "A diode that gives light",
+      "text": "الصمام الضوئي هو الثنائي الباعث للضوء (Light-emitting diode, LED). هو ثنائي كالذي في الدرس E136: طبقة P وطبقة N وبينهما حاجز. في الانحياز الأمامي تعبر الإلكترونات الحاجز وتسقط في الثقوب، وكل سقوط يطلق طاقة. في الثنائي العادي تخرج هذه الطاقة حرارة. وفي مواد معينة تخرج ضوءاً، والمادة هي التي تحدد اللون.\n\nاعكس الطرفين فيتسع الحاجز ولا يعبر أحد. لا سقوط، فلا ضوء. لهذا يضيء في اتجاه واحد فقط، والمصباح ذو الفتيل يضيء في الاتجاهين.\n\nوإن نظرت داخل الغلاف الشفاف وجدت شريحة صغيرة جالسة في كأس عاكس على أحد الطرفين، وسلكاً رفيعاً كالشعرة يصلها بالطرف الثاني. وعلى حافة الغلاف جهة مسطحة تدلك على القطب، والحكم الأخير لمخطط الصانع.",
+      "text_en": "An LED is a light-emitting diode. It is a diode like the one in lesson E136: a P layer, an N layer and a barrier between them. In forward bias electrons cross the barrier and fall into the holes, and every fall gives off some energy. In an ordinary diode this energy comes out as heat. In certain materials it comes out as light, and the material decides the color.\n\nSwap the leads and the barrier widens and nothing crosses. No falling, so no light. That is why it lights one way only, while a filament lamp lights both ways.\n\nLook inside the clear case and you find a tiny chip sitting in a reflecting cup on one of the leads, and a wire as thin as a hair that joins it to the other lead. The rim of the case has a flat spot that tells you the polarity, and the maker's drawing has the last word."
+    },
+    {
+      "type": "text",
+      "heading": "لماذا يحتاج مقاومة؟",
+      "heading_en": "Why does it need a resistor?",
+      "text": "الفتيل يحد تياره بنفسه، والثنائي لا يفعل. منحناه يشرح السبب: تحت جهد صغير لا يمر شيء تقريباً، وبعده يصعد التيار صعوداً حاداً، فزيادة قليلة في الجهد تعني زيادة كبيرة في التيار. صِله بمصدر أعلى مما يريد، فيقفز التيار حتى يتلف.\n\nالحل قطعة على التوالي اسمها المقاومة (Resistor). وهنا يعمل قانون كيرشوف للجهد من الدرس E272: يأخذ الثنائي حصته الصغيرة، ويهبط الباقي كله على المقاومة، ومقدارها يحدد التيار بقانون أوم. الصمام الضوئي يريد فولتات قليلة، وجهد النظام في 172S {{fact:elec.system}}، فالفرق كبير ولا بد أن يحمله شيء.",
+      "text_en": "A filament limits its own current; a diode does not. Its curve shows why: below a small voltage almost nothing flows, and beyond it the current climbs steeply, so a little more voltage means a lot more current. Connect it to a source higher than it wants, and the current leaps until the part is destroyed.\n\nThe answer is a part in series called a resistor. Here Kirchhoff's voltage law from lesson E272 does the work: the diode takes its small share, all the rest drops across the resistor, and the size of the resistor sets the current by Ohm's law. An LED wants a few volts, and the system voltage of the 172S is {{fact:elec.system}}, so the difference is large and something must carry it."
+    },
+    {
+      "type": "text",
+      "heading": "الترانزستور: تيار صغير يقود تياراً كبيراً",
+      "heading_en": "The transistor: a small current steers a big one",
+      "text": "الترانزستور (Transistor) ثلاث طبقات بدل اثنتين. خذ النوع NPN: طبقة N اسمها الباعث (Emitter)، ثم طبقة P رقيقة جداً اسمها القاعدة (Base)، ثم طبقة N ثانية اسمها المجمّع (Collector). التيار الكبير يريد أن يمر من المجمّع إلى الباعث، والقاعدة بينهما تمنعه.\n\nمرّر الآن تياراً صغيراً من القاعدة إلى الباعث، بجهد نحو {{fact:ex.diode_drop}}. يضيق الحاجز عند الباعث وتندفع الإلكترونات منه إلى القاعدة. لكن القاعدة رقيقة وثقوبها قليلة، فلا يسقط فيها إلا القليل، والبقية تعبر إلى المجمّع. وإلكترونات تسير من الباعث إلى المجمّع تعني تياراً اصطلاحياً من المجمّع إلى الباعث، كما في الدرس E128. وهكذا يفتح التيار الصغير الطريق لتيار أكبر منه بكثير. ومثال الكتاب ترانزستور يحمل مئة ضعف تيار قاعدته.\n\nأوقف تيار القاعدة ينقطع التيار كله. وأنقصه إلى النصف ينقص التيار الكبير إلى النصف تقريباً، ما دام الترانزستور لم يُفتح على آخره. وعند الباعث يصح قانون كيرشوف: الخارج منه يساوي الداخل من القاعدة والمجمّع معاً.",
+      "text_en": "A transistor is three layers instead of two. Take the NPN type: an N layer called the emitter, then a very thin P layer called the base, then a second N layer called the collector. The large current wants to flow from the collector to the emitter, and the base between them stops it.\n\nNow pass a small current from the base to the emitter, at about {{fact:ex.diode_drop}}. The barrier at the emitter narrows and electrons rush from it into the base. But the base is thin and has few holes, so only a few of them fall in there, and the rest cross to the collector. Electrons that move from the emitter to the collector mean conventional current from the collector to the emitter, as in lesson E128. In this way the small current opens the path for a current much larger than itself. The book's example is a transistor that carries a hundred times its base current.\n\nStop the base current and all the current stops. Cut it to half and the large current falls to about half, as long as the transistor is not fully open. And at the emitter Kirchhoff's law holds: what leaves it equals what enters from the base and the collector together."
+    },
+    {
+      "type": "motion",
+      "kind": "flow",
+      "scene": "small_steers_big",
+      "caption": "تيار رفيع في القاعدة يفتح الطريق ويضيء الصمام",
+      "caption_en": "A thin base current opens the way and lights the LED",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.12,
+          "text": "المقبض على الصفر: لا تيار في القاعدة، والحاجز فوق الباعث واسع. لا يمر شيء مع أن البطارية موصولة.",
+          "text_en": "The knob is at zero: no current in the base, and the barrier above the emitter is wide. Nothing flows although the battery is connected."
+        },
+        {
+          "at": 0.17,
+          "show": 0.32,
+          "text": "تيار صغير يدخل القاعدة فيضيق الحاجز، ويندفع التيار الكبير من المجمّع إلى الباعث ويضيء الصمام.",
+          "text_en": "A small current enters the base, the barrier narrows, and the large current rushes from the collector to the emitter and lights the LED."
+        },
+        {
+          "at": 0.38,
+          "show": 0.5,
+          "text": "تخفّض تيار القاعدة بالمقبض، فينخفض التيار الكبير معه ويخفت الضوء. الصغير يقود الكبير.",
+          "text_en": "You turn the knob and lower the base current, so the large current falls with it and the light dims. The small one steers the big one."
+        },
+        {
+          "at": 0.58,
+          "show": 0.71,
+          "text": "تعكس الصمام: القاعدة تأمر كما كانت، لكن حاجزه هو يغلق الطريق، فلا تيار ولا ضوء.",
+          "text_en": "You reverse the LED: the base commands as before, but the LED's own barrier shuts the way, so there is no current and no light."
+        },
+        {
+          "at": 0.79,
+          "show": 0.9,
+          "text": "تعيده والترانزستور مفتوح كله، وتضع سلكاً مكان المقاومة: لا شيء يحمل فرق الجهد، فيقفز التيار ويسطع الصمام أكثر مما يحتمل.",
+          "text_en": "You put it back, with the transistor fully open, and place a wire where the resistor was: nothing carries the voltage difference, so the current leaps and the LED shines more than it can bear."
+        },
+        {
+          "at": 0.93,
+          "show": 0.97,
+          "text": "ينقطع ما في داخله فينطفئ. المقاومة كانت تحميه.",
+          "text_en": "The inside breaks and it goes dark. The resistor was protecting it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "مفتاح أم مقبض؟",
+      "heading_en": "A switch or a knob?",
+      "text": "للترانزستور عملان. إذا تغير تيار القاعدة بالتدريج تبعه التيار الكبير بالتدريج: هذا هو المكبّر، مثل إشارة ميكروفون ضعيفة تحرك سماعة. وإذا كان تيار القاعدة إما صفراً وإما كافياً لفتحه كله فهو مفتاح: يمرر أو لا يمرر، ولا شيء بينهما. ومن المفاتيح الصغيرة تُبنى الأجهزة الرقمية، وهذا موضوع الدرس E274.\n\nوهو يشبه مرحّل البطارية في الدرس E133: أمر صغير وتيار كبير. لكنه بلا ملف ولا نقاط تلامس، فلا صوت له ولا نقاط تتآكل، ويفتح ويغلق أسرع بكثير. ويبقى للمرحّل مكانه حين يكون التيار كبيراً جداً، كتيار البادئ.",
+      "text_en": "A transistor has two jobs. If the base current changes little by little, the large current follows it little by little: this is the amplifier, such as a weak microphone signal that moves a speaker. If the base current is either zero or enough to open it fully, it is a switch: it conducts or it does not, and nothing between. Digital units are built from these small switches, and that is the subject of lesson E274.\n\nIt is like the battery relay in lesson E133: a small command and a large current. But it has no coil and no contacts, so it makes no sound, has no contacts to wear, and opens and closes much faster. The relay keeps its place where the current is very large, such as the starter's."
+    },
+    {
+      "type": "text",
+      "heading": "في 172S",
+      "heading_en": "In the 172S",
+      "text": "في طائرات الشاشات لوحة المفاتيح ولوحة القواطع ولوحة أدوات المحرك والتدفئة والتهوية مضاءة من الداخل بصمامات ضوئية، ومقبض SW/CB PANELS يضبط شدتها. وفي طائرات العدادات الدائرية لكل رسالة في لوحة التنبيه صمامها الضوئي. ميزته على المصباح ذي الفتيل عمر أطول وحرارة أقل، ويضيء وينطفئ أسرع.\n\nأما الترانزستورات فلا تراها. هي داخل الوحدات الإلكترونية، ومنها وحدة تحكم المولد كما في الدرس E226. وحدود عملك واضحة: تفحص التغذية والتأريض والموصل، ثم تبدّل الوحدة كاملة. إصلاح ما في داخلها عمل ورشة مرخصة لذلك.",
+      "text_en": "In the airplanes with displays the switch panel, the circuit breaker panel and the panel of the engine, heat and air controls are lit from inside by LEDs, and the SW/CB PANELS knob sets their brightness. In the airplanes with round gauges every message of the annunciator panel has its own LED. What it gains over a filament lamp is a longer life and less heat, and it turns on and off faster.\n\nYou do not see the transistors. They are inside the electronic units, and the alternator control unit is one of them, as in lesson E226. The limit of your work is clear: you check the supply, the ground and the connector, then you replace the whole unit. Repairing what is inside is the work of a shop certified for it."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: لوحة التعتيم ومنها SW/CB PANELS، ولوحة المفاتيح التي يضيئها",
+      "label_en": "Show in the cockpit: the dimming panel with SW/CB PANELS, and the switch panel that it lights",
+      "panel": "nxi",
+      "hotspots": [
+        "dimming_panel",
+        "electrical_switches"
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: مقابض شدة الإضاءة، ولوحة القواطع المضاءة من الداخل، ووحدة تحكم المولد",
+      "label_en": "Show on the airplane: the dimmer knobs, the circuit breaker panel lit from inside, and the alternator control unit",
+      "parts": [
+        "dimmer_knobs",
+        "circuit_breaker_panel",
+        "alternator_control_unit"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "callout",
+      "tone": "warn",
+      "title": "شرارة لا تشعر بها",
+      "title_en": "A spark that you do not feel",
+      "text": "الطبقات داخل هذه القطع رقيقة جداً، وشحنة ساكنة من جسمك قد تتلفها دون أن ترى شرارة. لا تلمس دبابيس موصل وحدة إلكترونية، وأبقِ أغطيتها عليها، واتبع احتياطات التفريغ الكهروستاتيكي (Electrostatic discharge) في دليل الصيانة.",
+      "text_en": "The layers inside these parts are very thin, and a static charge from your body can destroy them without a spark that you can see. Do not touch the connector pins of an electronic unit, keep its caps on, and follow the electrostatic discharge precautions in the maintenance manual."
+    },
+    {
+      "type": "check",
+      "q_ar": "صمام ضوئي في دائرة تدريب لا يضيء. جهد المصدر سليم، وتيار القاعدة يصل إلى الترانزستور. ما أول شيئين تفحصهما؟",
+      "q_en": "An LED in a training circuit does not light. The supply voltage is good and base current reaches the transistor. What are the first two things to check?",
+      "a_ar": "اتجاه الصمام، فالمعكوس لا يضيء. ثم استمرارية الطريق على التوالي: المقاومة والوصلات، فقطع واحد يوقف التيار كله كما في الدرس E130.",
+      "a_en": "The direction of the LED, because a reversed one does not light. Then the continuity of the series path: the resistor and the joints, because one break stops all the current, as in lesson E130."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "«الترانزستور يصنع تياراً كبيراً من تيار صغير.» التيار الكبير يأتي من المصدر. القاعدة تفتح له الطريق فقط.\n\n«الصمام الضوئي المعكوس يحترق.» بجهد صغير يبقى مظلماً ولا يتلف. لكن جهداً عكسياً كبيراً يكسر الحاجز ويتلفه، فلا تجرب على الطائرة.\n\n«الجهد مناسب، فلا حاجة إلى مقاومة.» الذي يتلفه التيار، وتغير صغير في الجهد يزيده كثيراً.\n\n«لون الغلاف هو لون الضوء.» مادة الشريحة هي التي تحدد اللون.",
+      "text_en": "\"The transistor makes a large current out of a small one.\" The large current comes from the supply. The base only opens the way for it.\n\n\"A reversed LED burns out.\" At a small voltage it stays dark and is not harmed. But a large reverse voltage breaks the barrier and destroys it, so do not experiment on the airplane.\n\n\"The voltage is right, so no resistor is needed.\" What destroys it is current, and a small rise in voltage makes it much larger.\n\n\"The color of the case is the color of the light.\" The material of the chip decides the color."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "الصمام الضوئي ثنائي يخرج طاقته ضوءاً: يضيء في الانحياز الأمامي وحده، ويحتاج مقاومة على التوالي لأنه لا يحد تياره. والترانزستور ثلاث طبقات يفتح فيها تيار القاعدة الصغير طريق تيار كبير: بالتدريج مكبّراً، أو كاملاً مفتاحاً. ومن ملايين المفاتيح يصنع الجهاز الرقمي أعداده، وهذا في الدرس التالي.",
+      "text_en": "An LED is a diode that gives its energy out as light: it lights in forward bias only, and it needs a resistor in series because it does not limit its current. A transistor is three layers in which the small base current opens the way for a large one: little by little as an amplifier, or fully as a switch. From millions of switches a digital unit makes its numbers, and that is the next lesson."
+    }
+  ],
+  "key_terms": [
+    "transistor",
+    "transistor_base",
+    "transistor_emitter",
+    "transistor_collector",
+    "resistor",
+    "led_light",
+    "diode",
+    "forward_bias",
+    "reverse_bias",
+    "kirchhoff_voltage_law",
+    "ohms_law",
+    "relay",
+    "electrostatic_discharge",
+    "alternator_control_unit"
+  ],
+  "facts_used": [
+    "elec.system",
+    "ex.diode_drop"
+  ],
+  "parts": [
+    "dimmer_knobs",
+    "circuit_breaker_panel",
+    "alternator_control_unit"
+  ],
+  "cockpit": [
+    "dimming_panel",
+    "electrical_switches"
+  ],
+  "quiz": [
+    {
+      "q_ar": "لماذا لا يضيء الصمام الضوئي إذا عكست طرفيه؟",
+      "q_en": "Why does an LED not light if you swap its leads?",
+      "choices_ar": [
+        "لأن الضوء يخرج من الجهة الأخرى",
+        "لأن مقاومته تصير صفراً",
+        "لأن الشحنات لا تعبر الحاجز، فلا تسقط إلكترونات في الثقوب",
+        "لأن اللون يحتاج تياراً متناوباً"
+      ],
+      "choices_en": [
+        "Because the light comes out of the other side",
+        "Because its resistance becomes zero",
+        "Because the charges do not cross the barrier, so no electrons fall into holes",
+        "Because the color needs alternating current"
+      ],
+      "answer": 2,
+      "explain_ar": "الضوء هو طاقة السقوط عند الحاجز. الانحياز العكسي يوسع الحاجز فيقف العبور ويقف الضوء.",
+      "explain_en": "The light is the energy of the fall at the barrier. Reverse bias widens the barrier, so the crossing stops and the light stops."
+    },
+    {
+      "q_ar": "ما عمل المقاومة الموضوعة على التوالي مع الصمام الضوئي؟",
+      "q_en": "What does the resistor in series with an LED do?",
+      "choices_ar": [
+        "تحمل الفرق بين جهد المصدر وحصة الصمام، فتحد التيار",
+        "تزيد جهد الصمام",
+        "تحول التيار المتناوب إلى مستمر",
+        "تخزن الشحنة للومضة التالية"
+      ],
+      "choices_en": [
+        "It carries the difference between the source voltage and the LED's share, and so limits the current",
+        "It raises the voltage of the LED",
+        "It changes alternating current into direct current",
+        "It stores the charge for the next flash"
+      ],
+      "answer": 0,
+      "explain_ar": "مجموع الجهود حول الحلقة ثابت. ما لا يأخذه الصمام يهبط على المقاومة، ومنه يتحدد التيار.",
+      "explain_en": "The voltages round the loop are fixed. What the LED does not take drops across the resistor, and that sets the current."
+    },
+    {
+      "q_ar": "ترانزستور NPN يقود ضوءاً. قطعت سلك القاعدة وحده. ماذا يحدث؟",
+      "q_en": "An NPN transistor drives a light. You cut the base wire alone. What happens?",
+      "choices_ar": [
+        "يبقى الضوء كما هو لأن التيار الكبير لا يمر بسلك القاعدة",
+        "يزداد الضوء لأن المقاومة نقصت",
+        "يومض الضوء",
+        "ينطفئ الضوء لأن الحاجز عند الباعث عاد واسعاً"
+      ],
+      "choices_en": [
+        "The light stays as it is because the large current does not use the base wire",
+        "The light grows because the resistance fell",
+        "The light flashes",
+        "The light goes out because the barrier at the emitter is wide again"
+      ],
+      "answer": 3,
+      "explain_ar": "تيار القاعدة هو الذي يبقي الحاجز ضيقاً. من دونه يقف التيار الكبير أيضاً، مع أن طريقه لم يُقطع.",
+      "explain_en": "The base current is what keeps the barrier narrow. Without it the large current stops too, although its own path was not cut."
+    },
+    {
+      "q_ar": "من أين يأتي التيار الكبير الذي يمر من المجمّع إلى الباعث؟",
+      "q_en": "Where does the large current from the collector to the emitter come from?",
+      "choices_ar": [
+        "من القاعدة التي تكبّره",
+        "من مصدر الكهرباء الموصول بالدائرة",
+        "من الحرارة داخل القطعة",
+        "من المقاومة"
+      ],
+      "choices_en": [
+        "From the base, which enlarges it",
+        "From the supply connected to the circuit",
+        "From the heat inside the part",
+        "From the resistor"
+      ],
+      "answer": 1,
+      "explain_ar": "الترانزستور يتحكم ولا يولّد. المصدر يعطي التيار الكبير، والقاعدة تقرر كم يمر منه.",
+      "explain_en": "A transistor controls; it does not generate. The supply gives the large current, and the base decides how much of it passes."
+    },
+    {
+      "q_ar": "ماذا تكسب إذا حلّ ترانزستور يعمل مفتاحاً محل مرحّل صغير؟",
+      "q_en": "What do you gain if a transistor used as a switch replaces a small relay?",
+      "choices_ar": [
+        "حماية من كل تيار زائد",
+        "تياراً يمر في الاتجاهين",
+        "فتحاً وغلقاً أسرع بلا نقاط تلامس تتآكل",
+        "تحكماً بلا أي تيار أو جهد في الأمر"
+      ],
+      "choices_en": [
+        "Protection from every excess current",
+        "Current that flows both ways",
+        "Faster opening and closing with no contacts to wear",
+        "Control with no current or voltage in the command"
+      ],
+      "answer": 2,
+      "explain_ar": "لا ملف ولا نقاط ولا حركة. لكنه يحتاج أمراً عند القاعدة، ولا يغني عن القاطع.",
+      "explain_en": "No coil, no contacts and no movement. But it needs a command at the base, and it does not replace the breaker."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 12, p. 12-103 to 12-104 (light-emitting diode; diode curve, Figure 12-214)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 12, p. 12-105 to 12-108 (transistor: layers, base current, NPN, static damage; Figures 12-220 to 12-223)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 12, p. 12-83 (a resistor in series limits the current of a lamp)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 11, p. 11-9 to 11-12 (voltage that starts forward current, avalanche voltage, transistor as a switch, IE = IB + IC)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 11, p. 11-17 to 11-19 (LED colors and anatomy, Figures 11-41 and 11-42) and p. 11-20 to 11-21 (amplifier, beta)"
+    },
+    {
+      "id": "AF",
+      "loc": "Chapter 11, p. 11-24 to 11-25 (transistors in digital circuits, fully on or off; certified repair stations)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-55 (LED-lighted switch and circuit breaker panels, SW/CB PANELS dimmer)"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, p. 7-32 (annunciator panel, one LED for each message)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "الصمام الضوئي يحتاج مقاومة على التوالي لأنه لا يحد تياره.",
+      "reason": "The library has no sentence that says this of an LED. It is put together from GEN p. 12-83 (the series resistor limits the lamp's current, a shorted one burns the lamp), the steep diode curve of GEN Figure 12-214, p. 12-104, and Kirchhoff's voltage law. Standard electronics; a reviewer should confirm the wording."
+    },
+    {
+      "claim_ar": "لوحة المفاتيح ولوحة القواطع ولوحة أدوات المحرك مضاءة بصمامات ضوئية.",
+      "reason": "From the 2005/2006 manual (p. 7-55). Older or newer airplanes may have other panel lighting; check the airplane's own manual."
+    },
+    {
+      "claim_ar": "داخل وحدة تحكم المولد ترانزستورات.",
+      "reason": "Taken from lesson E226, which describes the electronic regulator in general; the 172S manuals in the library do not describe the inside of the unit."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

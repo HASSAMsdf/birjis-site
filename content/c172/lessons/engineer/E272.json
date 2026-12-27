@@ -1,0 +1,326 @@
+{
+  "id": "E272",
+  "track": "engineer",
+  "section": 1,
+  "module": "E31",
+  "order": 272,
+  "title_ar": "قانونا كيرشوف",
+  "title_en": "Kirchhoff's two laws",
+  "ata": [
+    "24"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يطبق قانون كيرشوف للتيار على نقطة التقاء ليجد تياراً لم يقسه.",
+    "أن يطبق قانون كيرشوف للجهد على حلقة مع إشارة صحيحة لكل جهد.",
+    "أن يفسر الموجب والسالب في تيار البطارية الرئيسية في 172S من نقطة الالتقاء.",
+    "أن يميز بين مولد متوقف وأحمال أكبر من عطاء المولد."
+  ],
+  "objectives_en": [
+    "Apply Kirchhoff's current law to a junction to find a current that was not measured.",
+    "Apply Kirchhoff's voltage law to a loop with the right sign for every voltage.",
+    "Explain the positive and negative main battery current of the 172S from the junction.",
+    "Tell a stopped alternator from loads greater than the alternator's output."
+  ],
+  "summary_ar": "قانونا كيرشوف أداة تعطيك الرقم الذي لم تقسه: التيارات عند نقطة الالتقاء والجهود حول الحلقة، مع مثال محسوب لكل منهما، ولماذا تنقلب إشارة تيار البطارية في سيسنا 172S حين يتوقف المولد.",
+  "summary_en": "Kirchhoff's two laws are a tool that gives you the number you did not measure: the currents at a junction and the voltages round a loop, with one worked example of each, and why the sign of the battery current in the Cessna 172S turns round when the alternator stops.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why it matters",
+      "text": "في منتصف الرحلة تنظر إلى تيار البطارية الرئيسية على الشاشة فتجده سالباً. الشاشات تعمل، والأضواء تعمل، ولا يوجد في القمرة مقياس لتيار المولد ولا لتيار الأضواء. ومع ذلك تعرف في لحظة أن المولد لا يغطي الأحمال.\n\nكيف عرفت وأنت لم تقس إلا سلكاً واحداً؟ بقانون عن التيار. وله أخ عن الجهد تجد به وصلة سيئة لا تراها. في E130 وE131 رأيت القانونين وأنت تتعلم التوالي والتوازي. هنا تستعملهما أداة: يعطيانك الرقم الذي لم تقسه.",
+      "text_en": "In the middle of a flight you look at the main battery current on the display and find it negative. The displays work, the lights work, and there is no gauge in the cockpit for the alternator's current or for the current of the lights. Yet you know at once that the alternator does not cover the loads.\n\nHow did you know, when you measured only one wire? By a law about current. It has a brother about voltage, and with that one you find a bad joint that you cannot see. In E130 and E131 you met the two laws while learning about series and parallel. Here you use them as a tool: they give you the number that you did not measure."
+    },
+    {
+      "type": "text",
+      "heading": "القانون الأول: ما يدخل يخرج",
+      "heading_en": "The first law: what goes in comes out",
+      "text": "نقطة الالتقاء (Junction) مكان في الدائرة تجتمع فيه عدة طرق. وقانون كيرشوف للتيار (Kirchhoff's current law) يقول: مجموع التيارات الداخلة إليها يساوي مجموع التيارات الخارجة منها. والسبب بسيط: التيار شحنات تتحرك، والشحنات لا تختفي في قطعة نحاس ولا تتكدس فيها.\n\nمثال الكتاب: يدخل إلى النقطة {{fact:ex.node_in}}. يخرج من فرع {{fact:ex.node_a}}، ومن فرع آخر {{fact:ex.node_b}}، والفرع الأوسط بلا مقياس. اطرح المعروفين من الداخل يبقَ {{fact:ex.node_x}}. هذا تيار الفرع الأوسط، ولم تلمسه.",
+      "text_en": "A junction is a place in the circuit where several paths meet. Kirchhoff's current law says: the sum of the currents that enter it equals the sum of the currents that leave it. The reason is simple: current is charge that moves, and charge does not vanish in a piece of copper or pile up in it.\n\nThe book's example: {{fact:ex.node_in}} enters the junction. {{fact:ex.node_a}} leaves by one branch and {{fact:ex.node_b}} by another, and the middle branch has no meter. Subtract the two known ones from what enters, and {{fact:ex.node_x}} is left. That is the current of the middle branch, and you never touched it."
+    },
+    {
+      "type": "text",
+      "heading": "نقطة واحدة تحكي حال البطارية",
+      "heading_en": "One junction tells you how the battery is",
+      "text": "في 172S ذات الشاشات نقطة التقاء كهذه داخل وحدة توزيع الطاقة على الجدار الناري. هي طرف مرحّل المولد، وعنده تلتقي ثلاثة طرق غليظة: تيار المولد، والكابلات الذاهبة إلى النواقل، والطريق إلى البطارية. ومقياس تيار البطارية الرئيسية يقف على الطريق الثالث وحده.\n\nالمولد يعمل: هو الداخل، والخارج أحمال وتيار شحن. فتيار البطارية هو ما أعطاه المولد ناقص ما أخذته الأحمال، ويظهر موجباً. توقف المولد: الأحمال ما زالت تخرج، ولا بد أن يدخل شيء مكان المولد. فينقلب تيار البطارية ويصير هو الداخل، ويظهر سالباً. وتظهر الإشارة سالبة أيضاً والمولد سليم، إن طلبت الأحمال أكثر مما يعطيه، لأن البطارية تكمل الفرق.",
+      "text_en": "The 172S with the displays has a junction like this inside the power distribution module on the firewall. It is the terminal of the alternator relay, and three heavy paths meet there: the alternator's current, the cables to the buses, and the path to the battery. The main battery ammeter stands on the third path only.\n\nThe alternator works: it is what enters, and what leaves is loads and charging current. So the battery current is what the alternator gave minus what the loads took, and it shows as positive. The alternator stops: the loads still leave, so something must enter in the alternator's place. The battery current turns round and becomes what enters, and it shows as negative. The sign is also negative with a healthy alternator, if the loads ask for more than it can give, because the battery makes up the difference."
+    },
+    {
+      "type": "motion",
+      "kind": "flow",
+      "scene": "bus_stud",
+      "caption": "عند طرف واحد: الداخل يساوي الخارج دائماً",
+      "caption_en": "At one terminal: what enters always equals what leaves",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.14,
+          "text": "المولد يعمل: يدخل تياره إلى نقطة الالتقاء، فيخرج جزء إلى الأحمال وجزء يشحن البطارية. الإبرة نحو الموجب، وهي على شاشتك رقم موجب.",
+          "text_en": "The alternator works: its current enters the junction, part leaves to the loads and part charges the battery. The needle leans to plus; on your display it is a positive number."
+        },
+        {
+          "at": 0.25,
+          "show": 0.42,
+          "text": "تشغّل ضوء الهبوط وتسخين بيتو: يكبر الخارج، فيكبر تيار المولد بالقدر نفسه، والإبرة لا تكاد تتحرك.",
+          "text_en": "You switch on the landing light and the pitot heat: more leaves, so the alternator's current grows by the same amount, and the needle hardly moves."
+        },
+        {
+          "at": 0.5,
+          "show": 0.7,
+          "text": "يتوقف المولد: يضعف تيار البطارية حتى الصفر ثم ينقلب. صارت هي الداخل، والإبرة نحو السالب.",
+          "text_en": "The alternator stops: the battery's current fades to zero and then turns round. Now the battery is what enters, and the needle leans to minus."
+        },
+        {
+          "at": 0.79,
+          "show": 0.93,
+          "text": "تطفئ الحملين الكبيرين: يصغر الخارج، فيصغر ما تعطيه البطارية، فتدوم وقتاً أطول.",
+          "text_en": "You switch the two large loads off: less leaves, so the battery gives less and lasts longer."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "القانون الثاني: عُد إلى حيث بدأت",
+      "heading_en": "The second law: come back to where you started",
+      "text": "الحلقة (Loop) طريق مغلق تبدأ من نقطة فيه وتعود إليها. وقانون كيرشوف للجهد (Kirchhoff's voltage law) يقول: المجموع الجبري للجهود حول الحلقة صفر. وكلمة «الجبري» تعني أن لكل جهد إشارة. امشِ مع التيار: عند المصدر تصعد فاكتب زائداً، وعند كل مقاومة تنزل فاكتب ناقصاً.\n\nمثال الكتاب: مصدر {{fact:ex.loop_s}} وثلاثة أجزاء على التوالي. هبط في الأول {{fact:ex.loop_a}} وفي الثاني {{fact:ex.loop_b}}. ابدأ من جهد المصدر واطرح الاثنين يبقَ {{fact:ex.loop_x}}. هذا هبوط الجزء الثالث، وبه يعود المجموع إلى الصفر.\n\nوقد يكون في الحلقة مصدران متقابلان. المولد والبطارية هكذا: جهد النظام {{fact:elec.system}}، والجهد الاسمي للبطارية، أي المكتوب عليها، {{fact:elec.battery}} فقط. المولد يصعد بك، والبطارية المعاكسة تنزلك، والفرق الباقي بينهما هو ما يدفع تيار الشحن. توقف المولد صارت البطارية وحدها هي التي تدفع، فانقلب التيار. القانونان يصفان الحدث نفسه من جهتين.",
+      "text_en": "A loop is a closed path: you start at one point of it and come back to that point. Kirchhoff's voltage law says: the algebraic sum of the voltages round the loop is zero. The word \"algebraic\" means that every voltage has a sign. Walk with the current: at the source you go up, so write plus, and at every resistance you go down, so write minus.\n\nThe book's example: a source of {{fact:ex.loop_s}} and three parts in series. {{fact:ex.loop_a}} drops in the first and {{fact:ex.loop_b}} in the second. Start from the source voltage and subtract the two, and {{fact:ex.loop_x}} is left. That is the drop of the third part, and with it the sum comes back to zero.\n\nA loop can hold two sources that face each other. The alternator and the battery do: the system voltage is {{fact:elec.system}}, and the nominal voltage of the battery, the one written on it, is only {{fact:elec.battery}}. The alternator takes you up, the opposing battery takes you down, and the difference that is left between them is what pushes the charging current. When the alternator stops, only the battery pushes, so the current turns round. The two laws describe the same event from two sides."
+    },
+    {
+      "type": "steps",
+      "title": "جد المجهول على الورق أولاً",
+      "title_en": "Find the unknown on paper first",
+      "items": [
+        "ارسم نقطة الالتقاء وحدها أو الحلقة وحدها، لا دائرة الطائرة كلها.",
+        "ضع سهماً على كل سلك، واكتب الأرقام المعروفة.",
+        "اترك مجهولاً واحداً، ثم اكتب: الداخل يساوي الخارج، أو: مجموع الجهود صفر.",
+        "جواب سالب ليس خطأ. معناه أن الاتجاه الحقيقي عكس السهم الذي رسمته.",
+        "قِس المجهول إن أمكن. إن خالف القياس الحساب فهناك طريق أو مقاومة لم ترسمها، مثل وصلة متآكلة."
+      ],
+      "items_en": [
+        "Draw the junction alone or the loop alone, not the whole circuit of the airplane.",
+        "Put an arrow on every wire and write the known numbers.",
+        "Leave one unknown, then write: what enters equals what leaves, or: the voltages add up to zero.",
+        "A negative answer is not a mistake. It means that the true direction is opposite to the arrow you drew.",
+        "Measure the unknown if you can. If the measurement disagrees with the sum, there is a path or a resistance that you did not draw, such as a corroded joint."
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: وحدة توزيع الطاقة حيث نقطة الالتقاء، وحساس تيار البطارية، والبطارية",
+      "label_en": "Show on the airplane: the power distribution module where the junction is, the battery current sensor, and the battery",
+      "parts": [
+        "power_distribution_jbox",
+        "current_sensor",
+        "battery",
+        "battery_relay"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: تيار البطاريتين في أسفل شريط المحرك، والمفتاح الرئيسي بنصفيه",
+      "label_en": "Show in the cockpit: the current of the two batteries at the bottom of the engine strip, and the master switch with its two halves",
+      "panel": "nxi",
+      "hotspots": [
+        "eis_strip",
+        "master_switch"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "المفتاح مطفأ والطرف حي",
+      "title_en": "The switch is off and the terminal is live",
+      "text": "إطفاء المفتاح الرئيسي يفتح مرحّل البطارية، لكن الكابل بين البطارية ومرحّلها يبقى حياً. لا تفك طرفاً في وحدة توزيع الطاقة ولا تضع عليه مفتاحاً قبل فصل البطارية كما يصف دليل صيانة الطائرة.",
+      "text_en": "Turning the master switch off opens the battery relay, but the cable between the battery and its relay stays live. Do not loosen a terminal in the power distribution module or put a wrench on it before the battery is disconnected as the airplane's maintenance manual describes."
+    },
+    {
+      "type": "check",
+      "q_ar": "تيار البطارية موجب صغير. شغّلت تسخين أنبوب بيتو وضوء الهبوط، فبقي موجباً كما كان تقريباً. من أين جاء تيارهما؟",
+      "q_en": "The battery current is a small positive. You switched on the pitot heat and the landing light, and it stayed positive, almost as before. Where did their current come from?",
+      "a_ar": "من المولد. زاد الخارج إلى الأحمال، وتيار البطارية لم يتغير، فلا بد أن الداخل من المولد زاد بالقدر نفسه. وحدة تحكم المولد هي التي رفعت عطاءه لتحفظ الجهد.",
+      "a_en": "From the alternator. More left toward the loads and the battery current did not change, so what enters from the alternator must have grown by the same amount. The alternator control unit raised its output to hold the voltage."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة",
+      "heading_en": "Common mistakes",
+      "text": "«المقياس يعرض تيار الطائرة كله.» يعرض تيار البطارية وحده. تيار الأحمال تستنتجه ولا تقرؤه.\n\n«السالب يعني أن المولد تعطل.» قد يكون سليماً والأحمال أكبر منه. أطفئ حملاً كبيراً وانظر: إن عاد موجباً فالمولد يعمل.\n\n«الوصلة السيئة تأكل التيار.» التيار الذي يدخل الوصلة يخرج منها كاملاً. الذي يهبط فيها هو الجهد.\n\n«أجمع الجهود فقط.» بلا إشارات يضيع المعنى. المصدر المعاكس يُطرح.",
+      "text_en": "\"The gauge shows all the current of the airplane.\" It shows the battery's current only. You work out the current of the loads; you do not read it.\n\n\"Negative means that the alternator has failed.\" It may be healthy with loads greater than it can carry. Switch a large load off and look: if the sign turns positive again, the alternator works.\n\n\"A bad joint eats current.\" The current that enters the joint leaves it in full. What drops in it is voltage.\n\n\"I just add the voltages.\" Without signs the meaning is lost. A source that faces the other way is subtracted."
+    },
+    {
+      "type": "text",
+      "heading": "الخلاصة",
+      "heading_en": "Summary",
+      "text": "عند نقطة الالتقاء: الداخل يساوي الخارج. وحول الحلقة: ما صعدته عند المصدر تنزله كله قبل أن تعود. اعرف كل القيم إلا واحدة، فيعطيك القانون الأخيرة. وفي 172S تكفي إشارة تيار البطارية لتعرف من يغذي الطائرة الآن: المولد أم البطارية. وما تفعله بعدها في الدرس P097.",
+      "text_en": "At a junction: what enters equals what leaves. Round a loop: all that you climbed at the source, you come down before you return. Know every value but one, and the law gives you the last. In the 172S the sign of the battery current is enough to tell who feeds the airplane now: the alternator or the battery. What you do next is in lesson P097."
+    }
+  ],
+  "key_terms": [
+    "kirchhoff_current_law",
+    "kirchhoff_voltage_law",
+    "circuit_junction",
+    "circuit_loop",
+    "voltage_drop",
+    "ammeter",
+    "alternator",
+    "alternator_control_unit",
+    "bus_bar",
+    "relay",
+    "series_circuit",
+    "parallel_circuit"
+  ],
+  "facts_used": [
+    "ex.node_in",
+    "ex.node_a",
+    "ex.node_b",
+    "ex.node_x",
+    "ex.loop_s",
+    "ex.loop_a",
+    "ex.loop_b",
+    "ex.loop_x",
+    "elec.system",
+    "elec.battery"
+  ],
+  "parts": [
+    "power_distribution_jbox",
+    "current_sensor",
+    "battery",
+    "battery_relay"
+  ],
+  "cockpit": [
+    "eis_strip",
+    "master_switch"
+  ],
+  "quiz": [
+    {
+      "q_ar": "المولد يعطي ضعف ما تأخذه الأحمال. ماذا يمر في طريق البطارية؟",
+      "q_en": "The alternator gives twice what the loads take. What flows in the battery's path?",
+      "choices_ar": [
+        "لا شيء، لأن الأحمال مكتفية",
+        "نصف تيار المولد، خارجاً من البطارية",
+        "نصف تيار المولد، داخلاً إلى البطارية",
+        "تيار المولد كله"
+      ],
+      "choices_en": [
+        "Nothing, because the loads have enough",
+        "Half of the alternator's current, out of the battery",
+        "Half of the alternator's current, into the battery",
+        "All of the alternator's current"
+      ],
+      "answer": 2,
+      "explain_ar": "الداخل يساوي الخارج. الأحمال تأخذ النصف، والنصف الباقي لا يجد إلا طريق البطارية فيشحنها، ويقرأ المقياس موجباً.",
+      "explain_en": "What enters equals what leaves. The loads take half, and the other half has no path but the battery's, so it charges it and the gauge reads positive."
+    },
+    {
+      "q_ar": "حول حلقة ضوء الهبوط جمعت هبوط الجهد في القاطع والمفتاح والمصباح، فكان المجموع أقل من جهد الناقل بوضوح. ماذا تستنتج؟",
+      "q_en": "Round the landing light loop you added the voltage drops of the breaker, the switch and the lamp, and the sum was clearly less than the bus voltage. What do you conclude?",
+      "choices_ar": [
+        "جزء من الحلقة لم تقسه يأخذ الباقي، مثل وصلة أو نقطة تأريض",
+        "ضاع بعض التيار في الطريق",
+        "القانون لا يصح في دوائر الطائرة",
+        "المصباح يأخذ جهداً أكثر من اللازم"
+      ],
+      "choices_en": [
+        "A part of the loop that you did not measure takes the rest, such as a joint or a ground point",
+        "Some current was lost on the way",
+        "The law does not hold in airplane circuits",
+        "The lamp takes more voltage than it should"
+      ],
+      "answer": 0,
+      "explain_ar": "المجموع حول الحلقة صفر دائماً. إن نقص شيء فهو في جزء لم تضع عليه المقياس.",
+      "explain_en": "The sum round the loop is always zero. If something is missing, it is in a part where you did not put the meter."
+    },
+    {
+      "q_ar": "لماذا يدخل التيار إلى البطارية والمولد يعمل، مع أن البطارية مصدر هي أيضاً؟",
+      "q_en": "Why does current flow into the battery while the alternator works, although the battery is a source too?",
+      "choices_ar": [
+        "لأن البطارية فارغة دائماً بعد التشغيل",
+        "لأن كابل البطارية أغلظ من غيره",
+        "لأن مرحّل البطارية يعكس الاتجاه",
+        "لأن جهد المولد أعلى من جهدها، والفرق يدفع التيار فيها"
+      ],
+      "choices_en": [
+        "Because the battery is always empty after starting",
+        "Because the battery cable is thicker than the others",
+        "Because the battery relay reverses the direction",
+        "Because the alternator's voltage is higher than the battery's, and the difference pushes current into it"
+      ],
+      "answer": 3,
+      "explain_ar": "المصدران متقابلان في الحلقة. الأعلى جهداً يدفع، والفرق بينهما يهبط في مقاومة الطريق.",
+      "explain_en": "The two sources face each other in the loop. The one with the higher voltage pushes, and the difference between them drops in the resistance of the path."
+    },
+    {
+      "q_ar": "تيار البطارية سالب. أطفأت تسخين أنبوب بيتو وضوء الهبوط فعاد موجباً. ما التفسير الأقرب؟",
+      "q_en": "The battery current is negative. You switched off the pitot heat and the landing light and it turned positive again. What is the likeliest explanation?",
+      "choices_ar": [
+        "المولد توقف ثم عاد وحده",
+        "كانت الأحمال أكبر مما يعطيه المولد في تلك اللحظة",
+        "المقياس موصول بالعكس",
+        "البطارية امتلأت فجأة"
+      ],
+      "choices_en": [
+        "The alternator stopped and came back by itself",
+        "The loads were greater than what the alternator gave at that moment",
+        "The gauge is wired backward",
+        "The battery filled up suddenly"
+      ],
+      "answer": 1,
+      "explain_ar": "نقص الخارج فصار الداخل من المولد كافياً وزيادة. المولد كان يعمل طوال الوقت، والبطارية كانت تكمل الفرق.",
+      "explain_en": "Less was leaving, so what entered from the alternator became more than enough. The alternator worked all the time, and the battery was making up the difference."
+    },
+    {
+      "q_ar": "حسبت تيار فرع فخرج الجواب سالباً، والأرقام صحيحة. ماذا يعني؟",
+      "q_en": "You worked out the current of a branch and the answer came out negative, and the numbers are right. What does it mean?",
+      "choices_ar": [
+        "الفرع مقطوع",
+        "يجب أن تعيد القياس بمقياس آخر",
+        "التيار يمر عكس السهم الذي رسمته",
+        "لا يمكن حل هذه الدائرة"
+      ],
+      "choices_en": [
+        "The branch is open",
+        "You must measure again with another meter",
+        "The current flows opposite to the arrow you drew",
+        "This circuit cannot be solved"
+      ],
+      "answer": 2,
+      "explain_ar": "الإشارة اتجاه لا خطأ. ومثلها إشارة تيار البطارية في القمرة: سالب يعني أنه خارج منها.",
+      "explain_en": "A sign is a direction, not an error. The sign of the battery current in the cockpit is the same: negative means that it flows out of the battery."
+    }
+  ],
+  "sources": [
+    {
+      "id": "GEN",
+      "loc": "Chapter 12, p. 12-41 to 12-42 (Kirchhoff's current law, junction, Figures 12-97 to 12-99)"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 12, p. 12-36 to 12-37 (Kirchhoff's voltage law, signs and opposing sources, Figures 12-84 to 12-87)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-43 to 7-45 (electrical system, power distribution module, Figure 7-7 sheet 1)"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 7, p. 7-50 (main battery ammeter: positive and negative values)"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "أرقام المثالين المحسوبين: نقطة الالتقاء والحلقة.",
+      "reason": "Worked examples of FAA-H-8083-30B p. 12-36 to 12-37 and p. 12-41 to 12-42, read on the pages and in Figures 12-87 and 12-99; the arithmetic was checked. The keys ex.node_* and ex.loop_* are new and wait for the fact review."
+    },
+    {
+      "claim_ar": "نقطة التقاء تيار المولد والبطارية والنواقل هي طرف مرحّل المولد داخل وحدة توزيع الطاقة.",
+      "reason": "Read from the wiring drawing of the 2005/2006 manual (Figure 7-7 sheet 1, p. 7-45); later airplanes may be wired another way. Check the wiring diagram manual of the serial number."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}
