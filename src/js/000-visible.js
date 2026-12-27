@@ -20,9 +20,14 @@ const TAB_HIDE=JETS?[]:["mat","ctl","sim"];
    ones (lesNo). With the airliners back on the site (JETS) every lesson shows. */
 const lesOn=(b,i)=>JETS||!LES_HIDE[b]||LES_HIDE[b].indexOf(+i)<0;
 const lesN=b=>(LESSONS[b]||[]).reduce((a,l,i)=>a+(lesOn(b,i)?1:0),0);
-const lesNo=(b,i)=>{ let n=0; for(let k=0;k<=i;k++) if(lesOn(b,k)) n++; return n; };
+/* the order a book is read in. A new Cessna lesson always joins its book at the end, because progress is saved by the place; when its unit
+   began earlier in the book it is still listed, numbered and walked with its unit */
+const LES_ORD={};
+const lesOrd=b=>{ const L=LESSONS[b]||[], c=LES_ORD[b]; if(c&&c.length===L.length) return c; const u=l=>l&&l.mod?+String(l.mod).slice(1)||0:0;
+  return LES_ORD[b]=L.map((l,i)=>i).sort((x,y)=>u(L[x])-u(L[y])||x-y); };
+const lesNo=(b,i)=>{ let n=0; for(const k of lesOrd(b)){ if(lesOn(b,k)) n++; if(k===+i) break; } return n; };
 /* the next shown lesson of the book after (d=1) or before (d=-1) lesson i, or -1 */
-const lesStep=(b,i,d)=>{ for(let k=i+d;k>=0&&k<LESSONS[b].length;k+=d) if(lesOn(b,k)) return k; return -1; };
+const lesStep=(b,i,d)=>{ const o=lesOrd(b); for(let k=o.indexOf(+i)+d;k>=0&&k<o.length;k+=d) if(lesOn(b,o[k])) return o[k]; return -1; };
 /* [book, index] of the lesson itself, or of the nearest shown one: an old link or «last lesson» can name a hidden lesson */
 const lesNear=(b,i)=>{ i=+i; if(lesOn(b,i)) return [b,i]; let k=lesStep(b,i,1); if(k<0) k=lesStep(b,i,-1); if(k>=0) return [b,k];
   const o=Object.keys(LESSONS).find(x=>lesN(x)); return o?[o,lesOn(o,0)?0:lesStep(o,0,1)]:[b,i]; };

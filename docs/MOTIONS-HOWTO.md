@@ -84,7 +84,7 @@ Centre and size in metres (forward, up, right); all pieces of a part together, s
 
 | part | layer | pieces | centre | size | explode |
 |---|---|---|---|---|---|
-| `accessory_housing` | int | 1 | 3.01, 1.4, 0 | 0.1, 0.3, 0.22 | 0, 0, -0.14 |
+| `accessory_housing` | int | 1 | 3.01, 1.4, 0 | 0.1, 0.3, 0.23 | 0, 0, -0.14 |
 | `ahrs_unit` | int | 2 | -0.53, 0.8, 0.27 | 0.16, 0.09, 0.24 | 0.01, 0.02, 0 |
 | `aileron` | ext | 2 | 0.92, 2.05, 0 | 0.67, 0.16, 10.49 | 0.2, 0.02, 0.04 |
 | `aileron_balance_cable` | int | 2 | 1.14, 2, 0 | 0.05, 0.1, 7.57 | 0, 0.04, 0 |
@@ -314,7 +314,7 @@ Centre and size in metres (forward, up, right); all pieces of a part together, s
 | `hour_meter` | int | 4 | 2.51, 1.38, 0.38 | 0.04, 0.02, 0.05 | 0, 0, 0.05 |
 | `hub_cap` | int | 2 | 1.54, 0.22, 0 | 0.12, 0.12, 2.77 | 0.07, -0.09, 0 |
 | `hydraulic_lifter` | int | 2 | 3.45, 1.47, 0.05 | 0.08, 0.02, 0.07 | 0.02, 0.01, -0.14 |
-| `idler_gear` | int | 2 | 3, 1.42, 0 | 0.02, 0.08, 0.18 | 0, 0, -0.12 |
+| `idler_gear` | int | 2 | 3, 1.41, 0 | 0.02, 0.07, 0.17 | 0, 0, -0.12 |
 | `ignition_harness` | int | 1 | 3.28, 1.39, 0 | 0.76, 0.3, 0.59 | 0, 0, -0.14 |
 | `ignition_lead` | int | 2 | 3.14, 1.49, 0.12 | 0.49, 0.08, 0.36 | 0, 0.03, -0.12 |
 | `ignition_switch` | int | 1 | 2.49, 1.14, -0.37 | 0.03, 0.03, 0.04 | 0 |
@@ -338,7 +338,7 @@ Centre and size in metres (forward, up, right); all pieces of a part together, s
 | `magnetic_compass` | int | 6 | 2.53, 1.6, 0 | 0.08, 0.11, 0.07 | 0, 0.03, -0.01 |
 | `magneto_capacitor` | int | 2 | 2.91, 1.45, -0.07 | 0.04, 0.02, 0.03 | 0, -0.01, -0.13 |
 | `magneto_coil` | int | 2 | 2.93, 1.49, -0.08 | 0.02, 0.02, 0.05 | 0, 0.01, -0.12 |
-| `magneto_drive_gear` | int | 1 | 2.99, 1.47, -0.08 | 0.04, 0.05, 0.05 | 0, 0.01, -0.17 |
+| `magneto_drive_gear` | int | 1 | 2.99, 1.47, -0.08 | 0.04, 0.07, 0.07 | 0, 0.01, -0.17 |
 | `magneto_rotor` | int | 2 | 2.94, 1.47, -0.08 | 0.06, 0.03, 0.02 | 0, 0, -0.13 |
 | `magnetometer` | int | 2 | 1.54, 2.05, -4.24 | 0.1, 0.08, 0.14 | -0.18, 0, 0 |
 | `magnetos` | int | 1 | 2.93, 1.47, 0 | 0.07, 0.08, 0.22 | 0, 0, -0.14 |

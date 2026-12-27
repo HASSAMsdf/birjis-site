@@ -37,7 +37,7 @@ E199 | What exhaust stains tell you | ماذا تقول آثار العادم | 
 E200 | Inside the magneto: the rotating magnet | داخل الماغنيتو: المغناطيس الدوار | PP ch4
 E201 | Breaker points, capacitor and coil | نقاط القطع والمكثف والملف | PP ch4
 E202 | The distributor: one spark to each cylinder | الموزّع: شرارة لكل أسطوانة | PP ch4
-E203 | The impulse coupling | الوصلة الدافعة | PP ch4
+E203 | Impulse coupling | الوصلة الدافعة | PP ch4
 E204 | Timing the magneto to the engine | توقيت الماغنيتو مع المحرك | PP ch4
 E205 | Spark plug heat range and reach | المدى الحراري لشمعة الإشعال وطول سنّها | PP ch4
 E206 | Reading spark plug deposits | قراءة رواسب شمعة الإشعال | PP ch4

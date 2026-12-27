@@ -11,7 +11,7 @@ export default {
   facts: [],
   draw(g, W, H, p, C, env) {
     const z = z1(W, H), T = tags(g, W, H, C, env), nm = (a, b) => p > a && p < b, metal = mix(C.panel, C.struct, 0.62), el = (x, y, a, b, c, w, f) => { g.beginPath(); g.ellipse(x, y, a, b, 0, 0, PI2); if (f) { g.fillStyle = f; g.fill(); } if (c) { g.strokeStyle = c; g.lineWidth = w; g.stroke(); } };
-    const A = 1 - seg(p, 0.475, 0.5), B = seg(p, 0.5, 0.525);
+    const A = 1 - seg(p, 0.47, 0.488), B = seg(p, 0.482, 0.5);
     if (A) fade(g, A, () => {
       const q = min(W * 0.36, H * 0.36), yr = H * 0.47, ys = yr + q * 0.6, on = seg(p, 0.15, 0.2), mv = seg(p, 0.31, 0.4), xr = W * 0.75, xk = xr - 4 * z, yt = ys - q * 0.2, x = lerp(W * 0.38, xk - q * 0.36, mv), hit = seg(p, 0.37, 0.41), paint = mix(C.ink, C.ctrl, 0.35), cr = q * 0.22, dx = Math.max(W * 0.14, 50 * z), dy = H * 0.17;
       // two skins lapped under a row of rivets

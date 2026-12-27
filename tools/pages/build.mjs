@@ -23,7 +23,7 @@ const NOT_AFFILIATED = `بيرجس موقع تعليمي مستقل، غير ت�
 if (!fs.existsSync(path.join(OUT, "index.html"))) { console.error("dist/site/index.html missing: run ./build.sh && python3 tools/mksite.py first"); process.exit(1); }
 
 // ---------- data
-const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
+const byUnit = (L) => L.sort((a, b) => a.module.slice(1) - b.module.slice(1)), CAT = { engineer: byUnit(rd("content/catalog/engineer.json")), pilot: byUnit(rd("content/catalog/pilot.json")) }, PCAT = rd("content/catalog/parts.json").parts;
 const SECTIONS = rd("content/sections.json").filter((s) => s.visible !== false), SOURCES = rd("content/sources.json");   // only what the site shows
 const FACTS = Object.fromEntries(loadFacts().map((f) => [f.key, f])), GLOSS = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
 const FREE = freeLessonIds(), LESSONS = Object.fromEntries(loadLessons().map((l) => [l.id, l])), PARTS = Object.fromEntries(loadParts().map((p) => [p.id, p]));

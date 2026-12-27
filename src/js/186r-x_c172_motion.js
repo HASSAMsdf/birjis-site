@@ -24,7 +24,7 @@ function mo3Mat(A,m0,how){ const k=m0.uuid+"|"+how; let m=A.mats[k]; if(m) retur
 function mo3Pose(A,v){
   const DEG=Math.PI/180, L=A.B.c.L, ex=v.explode||0, an=v.anim||{}, mv=v.move||{}, only=v.only?new Set(v.only):null, solid=new Set(v.solid||[]), gh=v.ghost==="rest"?null:new Set(v.ghost||[]), glow=v.glow||{}, ax=new THREE.Vector3();
   A.ms.forEach(e=>{ const u=e.u, q=e.q, id=e.id, tid=u.turn?u.turn.slice(3):id, D=ANIM[u.turn||u.id], dep=u.layer==="int";
-    q.visible=only?only.has(id)||solid.has(id)||(!!gh&&gh.has(id)):!dep||solid.has(id)||!!glow[id]; if(!q.visible) return;
+    q.visible=only?only.has(id)||solid.has(id)||(!!gh&&gh.has(id)):!dep||solid.has(id)||!!glow[id]; if(!q.visible){ q.position.set(e.P[0],e.P[1],e.P[2]); q.quaternion.identity(); return; }   /* at rest, for the box of a part that is framed and not drawn */
     const ghost=gh?gh.has(id):!solid.has(id)&&!glow[id]; q.material=mo3Mat(A,e.m0,glow[id]||(ghost?"ghost":"solid")); q.renderOrder=ghost?2:0;
     const s=u.mirror?-1:1, d=u.dir||[0,0,0]; q.position.set(e.P[0]+s*d[0]*ex*L,e.P[1]+d[1]*ex*L,e.P[2]+d[2]*ex*L); q.quaternion.identity();
     if(mv[id]){ const w=mo3V(mv[id]); q.position.add(w); }

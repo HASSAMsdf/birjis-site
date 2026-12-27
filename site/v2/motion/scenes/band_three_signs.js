@@ -1,6 +1,7 @@
 // E258: the identification tape of a fluid line (FAA-H-8083-30B, Figures 9-16 and 9-17). The tape is wrapped round a bare tube and gives a colour, a symbol and a word; dirt over the blue half
 // makes the hydraulic band look like the oil band and the symbol decides; where the tape is repeated along a line; a plain red ring is the tube's alloy.
-import { seg, mix, fit, z1, tags, line, box, poly, disc, fade } from "../draw.js"; import { label } from "../kit.js";
+import { seg, mix, fit, z1, tags, line, box, poly, disc, fade } from "../draw.js";
+import { label } from "../kit.js";
 const RED = "#d8232a", YEL = "#efdc1c", BLU = "#2f96d2", INK = "#101012", Q = Math.PI / 2, K = { fuel: [RED, RED, "FUEL"], oil: [YEL, YEL, "LUBRICATION"], hyd: [BLU, YEL, "HYDRAULIC"] };
 // the symbol of one row: shapes in u (across the strip, 0..1) and v (round the tube, in rows)
 const star = (n, f, h) => Array.from({ length: n }, (_, i) => [0.5 + Math.cos(i * 4 * Q / n) * f(i), Math.sin(i * 4 * Q / n) * f(i) * h]), sq = (u, v) => [[u, v], [u + 0.5, v], [u + 0.5, v + 0.5], [u, v + 0.5]];
