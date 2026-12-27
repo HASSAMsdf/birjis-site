@@ -1,0 +1,134 @@
+{
+ "id": "door_post",
+ "no": 374,
+ "section": 1,
+ "group": "CC",
+ "ata": "53",
+ "name_ar": "قائم الباب",
+ "name_en": "Door post bulkhead",
+ "function_ar": "عضو قائم على حافة فتحة الباب يعيد الحمل حولها، وعند قاعدته حاجز تبدأ منه الدعامة أو العجلة الرئيسية.",
+ "function_en": "An upright member at the edge of the door opening that carries the load around it; at its base is a bulkhead where the strut or the main gear begins.",
+ "description_ar": "قائم الباب (Door post bulkhead, ATA 53) عضو قائم من هيكل الجسم على حافة باب المقصورة. في كل جانب قائم أمامي أمام الباب وقائم خلفي وراءه. الجسم يحمل بقشرته، والباب فتحة كبيرة فيها. فالحمل الذي لا يجد قشرة يلتف حول الفتحة في القائمين والهيكل فوقها وتحتها. وعند قاعدة كل قائم حاجز تحت الأرضية يجمع حملاً ثقيلاً. فحاجز القائم الأمامي يحمل الوصلتين السفليتين لدعامتي الجناح. ومن القائمين الأماميين تمتد إلى الجدار الناري عوارض طولية تسند حامل المحرك. وعند قاعدة القائمين الخلفيين حاجز وقطع مطروقة تُثبَّت بها عجلات الهبوط الرئيسية. وهكذا يلتقي حول الباب رفع الجناح ووزن المحرك وصدمة الهبوط. مثال من الورشة: بعد هبوط قاسٍ صار الباب يحتك بإطاره. ظن الطالب أن المفصلة تحتاج ضبطاً. طلب الفني فحص القائم والحاجز تحت الأرضية أولاً، فقد يكون الذي تغيّر هو شكل الفتحة وليس الباب.",
+ "description_en": "The door post (ATA 53) is an upright member of the fuselage structure at the edge of the cabin door. On each side there is a forward post ahead of the door and a rear post behind it. The fuselage carries load in its skin, and the door is a large opening in it. So the load that finds no skin goes around the opening, through the two posts and the structure above and below it. At the base of each post, under the floor, is a bulkhead that gathers a heavy load. The bulkhead of the forward post carries the lower fittings of the two wing struts. From the forward posts, stringers run to the firewall and support the engine mount. At the base of the rear posts are a bulkhead and forgings to which the main landing gear is attached. In this way the lift of the wing, the weight of the engine and the shock of landing meet around the door. A shop example: after a hard landing the door began to rub on its frame. The student thought the hinge needed adjustment. The technician asked for the post and the bulkhead under the floor to be inspected first, because it may be the shape of the opening that has changed, not the door.",
+ "location_ar": "على حافتي فتحة باب المقصورة في الجانبين، من الأرضية إلى السقف، والحاجزان تحت الأرضية عند قاعدتها.",
+ "location_en": "On both edges of the cabin door opening on each side, from the floor to the roof, with the two bulkheads under the floor at their base.",
+ "mesh_nodes": [
+  "door_post"
+ ],
+ "camera": {
+  "pos": [
+   3.05,
+   2.35,
+   2.98
+  ],
+  "target": [
+   0.4,
+   1.19,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.5,
+  0
+ ],
+ "inspection_ar": [
+  "افحص زوايا فتحة الباب أولاً: الشقوق تبدأ حيث يتغير اتجاه الحمل فجأة.",
+  "افحص قاعدة القائم الأمامي حول وصلة الدعامة، من الداخل ومن الخارج: شقوق، وبرشام متحرك، وتجعد في القشرة.",
+  "بعد هبوط قاسٍ افحص حاجز القائم الخلفي وتثبيت العجلة الرئيسية به من تحت الأرضية.",
+  "ارفع ما يغطي أسفل القائمين وابحث عن ماء وأوساخ وتآكل، وتأكد أن فتحات التصريف سالكة.",
+  "باب تغيّر إغلاقه فجأة عرض وليس عيباً في الباب وحده: قارن شكل الفتحة قبل ضبط المفصلات."
+ ],
+ "inspection_en": [
+  "Inspect the corners of the door opening first: cracks start where the direction of the load changes suddenly.",
+  "Inspect the base of the forward post around the strut fitting, from inside and outside: cracks, moving rivets and wrinkles in the skin.",
+  "After a hard landing inspect the bulkhead of the rear post and the attachment of the main gear to it from under the floor.",
+  "Remove what covers the bottom of the posts and look for water, dirt and corrosion, and make sure that the drain holes are clear.",
+  "A door that suddenly closes differently is a symptom, not only a fault in the door: compare the shape of the opening before adjusting the hinges."
+ ],
+ "pilot_notes_ar": [
+  "إذا صار الباب يحتك أو يغلق بصعوبة بعد هبوط قاسٍ، فلا تدفعه بقوة وتنسَ الأمر: اكتبه في السجل وأخبر الصيانة.",
+  "انظر إلى القشرة أمام الباب ووراءه في الفحص الخارجي: تجعد مائل هناك يوقف الطيران.",
+  "لا تترك أرضية المقصورة مبللة بعد المطر: الماء ينزل إلى الحواجز تحتها."
+ ],
+ "pilot_notes_en": [
+  "If the door begins to rub or close with difficulty after a hard landing, do not push it hard and forget about it: write it in the log and tell maintenance.",
+  "On the walk-around look at the skin ahead of the door and behind it: a diagonal wrinkle there stops the flight.",
+  "Do not leave the cabin floor wet after rain: the water runs down to the bulkheads under it."
+ ],
+ "related": [
+  "fuselage",
+  "strut_attach_fitting",
+  "carry_through_spar",
+  "cabin_door",
+  "main_gear_strut",
+  "engine_mount",
+  "firewall"
+ ],
+ "lessons": [
+  "E041",
+  "E038",
+  "E040",
+  "E011",
+  "E033",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-7 – 1-9"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-85 – 4-86, 4-102"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, par. 4-59, p. 4-40"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-67, p. 6-15"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-14 – 10-15"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقطع القائمين، وصفيحة التقوية عند الزاوية العليا، وفتحات الحاجزين، وأن الحاجزين تحت الأرضية.",
+   "reason": "الدليلان يثبتان القوائم والحاجزين عند قواعدها ولا يصفان شكلها. الشكل من بناء الصفيح العام. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "القائمان يصلان من الأرضية إلى العارضتين العابرتين فوق المقصورة.",
+   "reason": "ربطهما بالعارضتين في الرسم فهم هندسي، ولا نص فيه. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "حاجز العجلات الرئيسية عند قاعدة القائمين الخلفيين.",
+   "reason": "هذا نص الدليلين (ص 7-5). لكن العجلة الرئيسية في المجسّم الأساسي مرسومة أمام القائم الخلفي بقليل؛ يُصحَّح مكانها أو مكان حافة الباب مع المجسّم الأساسي."
+  },
+  {
+   "claim_ar": "هناك توجيه صلاحية عن أسفل قائم الباب الأمامي في طرازات أقدم.",
+   "reason": "رقمه (AD 2020-18-01) وانطباقه قيد التحقق في TODO-VERIFY، ولم يدخل نص البطاقة."
+  },
+  {
+   "claim_ar": "مثال الباب الذي صار يحتك بعد هبوط قاسٍ.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة؛ يراجعه مهندس صيانة."
+  }
+ ]
+}

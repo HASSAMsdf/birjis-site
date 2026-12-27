@@ -1,0 +1,128 @@
+{
+ "id": "stabilizer_rib",
+ "no": 376,
+ "section": 1,
+ "group": "CC",
+ "ata": "55",
+ "name_ar": "ضلع المثبت الأفقي",
+ "name_en": "Stabilizer rib",
+ "function_ar": "صفيحة مشكّلة بين عارضتي المثبت الأفقي تعطيه شكله وتسند قشرته وتنقل ضغط الهواء إلى العارضتين.",
+ "function_en": "A formed sheet between the two spars of the horizontal stabilizer that gives it its shape, supports its skin and passes the air pressure to the spars.",
+ "description_ar": "ضلع المثبت الأفقي (Stabilizer rib, ATA 55) صفيحة رقيقة تقف بين العارضتين، وحافتها على شكل مقطع المثبت. وبها شفة مطوية تُبرشم بها القشرة. القشرة وحدها ترتجف وتنبعج تحت ضغط الهواء، فيمسكها الضلع في مكانها ويسلم الضغط إلى العارضتين. وأمام العارضة الأمامية أضلاع قصيرة تسند الحافة الأمامية التي تستقبل الهواء أولاً. وفي وسط الضلع فتحات تخفيف: الفتحة تنزع معدناً قليل العمل، وشفتها المطوية تعيد الصلابة إلى الصفيحة. فالضلع خفيف وقوي معاً، والخفة هنا مهمة لأن الذيل بعيد عن مركز الثقل. والرسم مبسّط: يعرض بعض الأضلاع في كل جانب ولا يدل على عددها. مثال من الورشة: رأى الطالب شقاً صغيراً عند شفة إحدى الفتحات، فأراد أن يبرده حتى يختفي. منعه الفني: الشق في الشفة يعني أن الصفيحة فقدت جزءاً من صلابتها. يُوقف الشق أو يُزال الجزء التالف، ثم تُركّب فوقه رقعة حسب بيانات الإصلاح.",
+ "description_en": "The stabilizer rib (ATA 55) is a thin sheet that stands between the two spars, and its edge has the shape of the stabilizer section. It has a folded flange to which the skin is riveted. The skin alone would tremble and dent under the air pressure, so the rib holds it in place and hands the pressure to the spars. Ahead of the front spar are short ribs that support the leading edge, which meets the air first. In the middle of the rib are lightening holes: the hole takes away metal that does little work, and its folded flange gives stiffness back to the sheet. So the rib is light and strong at the same time, and light weight matters here because the tail is far from the center of gravity. The drawing is simplified: it shows some of the ribs on each side and does not show their number. A shop example: a student saw a small crack at the flange of one of the holes and wanted to file it until it disappeared. The technician stopped him: a crack in the flange means that the sheet has lost part of its stiffness. The crack is stopped or the damaged piece is removed, and then a patch is fitted over it according to the repair data.",
+ "location_ar": "داخل نصفي المثبت الأفقي، من خلف الحافة الأمامية إلى العارضة الخلفية، على مسافات بين الجذر والطرف.",
+ "location_en": "Inside both halves of the horizontal stabilizer, from behind the leading edge to the rear spar, spaced between the root and the tip.",
+ "mesh_nodes": [
+  "stabilizer_rib"
+ ],
+ "camera": {
+  "pos": [
+   -3.54,
+   1.69,
+   1.32
+  ],
+  "target": [
+   -4.25,
+   0.88,
+   0.62
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص صفوف البرشام التي تمتد من الحافة الأمامية إلى الخلف: كل صف منها فوق ضلع، والطلاء المتشقق عليه يدل على حركة.",
+  "حدد مكان كل انبعاج في الحافة الأمامية: الانبعاج فوق ضلع قد يكون ثنى ضلع الأنف تحته.",
+  "من فتحات الوصول افحص شفاه الفتحات وزوايا الضلع عند العارضتين بحثاً عن الشقوق.",
+  "قارن القشرة بين ضلعين على الجانبين بضوء مائل: تموج أو انخفاض في جانب واحد يستحق النظر في الداخل. لا تختبرها بالضغط، فالدليل يمنع الضغط على سطح المثبت.",
+  "تأكد أن فتحات التصريف سالكة، فالماء الذي يبقى داخل المثبت يسبب التآكل ويزيد وزن الذيل."
+ ],
+ "inspection_en": [
+  "Inspect the rows of rivets that run from the leading edge to the rear: each row is over a rib, and cracked paint on it points to movement.",
+  "Locate every dent in the leading edge: a dent over a rib may have bent the nose rib under it.",
+  "Through the access openings inspect the flanges of the holes and the corners of the rib at the spars for cracks.",
+  "Compare the skin between two ribs on both sides with a low-angle light: a ripple or a hollow on one side only deserves a look inside. Do not test it by pressing, because the manual forbids pressure on the stabilizer surface.",
+  "Make sure that the drain holes are clear, because water that stays inside the stabilizer causes corrosion and adds weight to the tail."
+ ],
+ "pilot_notes_ar": [
+  "افحص الحافة الأمامية للمثبت بيدك وعينك: الحصى الذي ترميه العجلات والمروحة قد يصل إليها.",
+  "انبعاج صغير بين ضلعين يختلف عن انبعاج فوق خط برشام: صف مكانه للصيانة بدقة.",
+  "أزل الثلج والماء عن المثبت قبل أن يتجمد داخل شقوقه وعند مفصلاته."
+ ],
+ "pilot_notes_en": [
+  "Check the leading edge of the stabilizer with your hand and eye: stones thrown by the wheels and the propeller may reach it.",
+  "A small dent between two ribs is different from a dent on a line of rivets: describe its place to maintenance exactly.",
+  "Remove snow and water from the stabilizer before they freeze in its gaps and at its hinges."
+ ],
+ "related": [
+  "horizontal_stabilizer",
+  "stabilizer_spar",
+  "elevator",
+  "elevator_hinge",
+  "wing_rib",
+  "fin_rib"
+ ],
+ "lessons": [
+  "E042",
+  "E015",
+  "E044",
+  "E038",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-14, 1-21 – 1-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-81, 4-100 – 4-101, 4-106"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-70, p. 6-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6 – 2-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-12"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أضلاع المثبت وأماكنها.",
+   "reason": "الدليلان يذكران أضلاعاً ومقوّيات بلا عدد. رُسم بعضها للتعليم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "في الأضلاع فتحات تخفيف بشفة مطوية.",
+   "reason": "هذا وصف كتاب الهياكل لأضلاع الطائرات المعدنية عموماً. وجودها وعددها في مثبت هذه الطائرة غير مثبت بنص. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "أضلاع أنف قصيرة أمام العارضة الأمامية.",
+   "reason": "كتاب الهياكل يصفها في الجناح ويقول إن المثبت يُبنى مثله. الدليلان يذكران قشرة حافة أمامية مشكّلة ولا يذكران أضلاعها. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الحصى من العجلات والمروحة يصل إلى الحافة الأمامية للمثبت.",
+   "reason": "كتاب الطيران العملي يذكر الحجارة سبباً لأضرار الحواف الأمامية، ومصدر الحصى هنا استنتاج من الموضع."
+  }
+ ]
+}

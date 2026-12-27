@@ -1,0 +1,126 @@
+{
+ "id": "carry_through_spar",
+ "no": 373,
+ "section": 1,
+ "group": "CC",
+ "ata": "53",
+ "name_ar": "العارضة العابرة فوق المقصورة",
+ "name_en": "Carry-through spar",
+ "function_ar": "عارضة تعبر فوق المقصورة من جناح إلى جناح، وتُثبَّت بها عارضتا الجناحين، فتربطهما ببعضهما وبالجسم.",
+ "function_en": "A spar that crosses above the cabin from wing to wing. The wing spars are attached to it, so it ties the two wings to each other and to the fuselage.",
+ "description_ar": "العارضة العابرة فوق المقصورة (Carry-through spar, ATA 53) جزء من هيكل الجسم يمر بعرض السقف بين الجناحين. في هذه الطائرة عارضتان عابرتان: أمامية وخلفية. تُثبَّت بالأمامية العارضة الأمامية لكل جناح، وبالخلفية عارضته الخلفية. لا يوجد في هذه الطائرة جناح واحد متصل من طرف إلى طرف، بل جناحان منفصلان. والعارضة العابرة هي التي تكمل الطريق بينهما: قوى الجناح الأيمن تقابل فيها قوى الجناح الأيسر، ويدخل منها إلى الجسم الجزء الذي لا تنقله الدعامتان. وهي مثل أي عارضة: جسد قائم (Web) في الوسط، وشفة في أعلاه وشفة في أسفله. ومكانها يجعلها منسية، فهي فوق بطانة السقف ولا يراها أحد في الفحص اليومي. مثال من الورشة: بعد ليلة مطر ظهرت بقعة رطبة في بطانة السقف. جففها الطالب وأراد إغلاق الموضوع. لكن الفني أنزل البطانة، وبحث عن مدخل الماء، وفحص العارضة وزواياها بحثاً عن التآكل.",
+ "description_en": "The carry-through spar (ATA 53) is a part of the fuselage structure that passes across the roof between the wings. This airplane has two of them, a front one and a rear one. The front spar of each wing is attached to the front one, and its rear spar to the rear one. This airplane does not have one continuous wing from tip to tip, but two separate wings. The carry-through spar completes the path between them: the forces of the right wing meet the forces of the left wing in it, and the part that the two struts do not carry enters the fuselage through it. It is like any spar: an upright web in the middle, a flange at the top and a flange at the bottom. Its place makes it easy to forget, because it is above the headliner and nobody sees it in the daily inspection. A shop example: after a rainy night a damp spot appeared on the headliner. The student dried it and wanted to close the matter. But the technician lowered the headliner, looked for the place where the water came in, and inspected the spar and its corners for corrosion.",
+ "location_ar": "فوق المقصورة بعرض السقف، الأمامية خلف أعلى الزجاج الأمامي والخلفية وراءها، بين جذري الجناحين وفوق بطانة السقف.",
+ "location_en": "Above the cabin across the roof, the front one behind the top of the windshield and the rear one behind it, between the two wing roots and above the headliner.",
+ "mesh_nodes": [
+  "carry_through_spar"
+ ],
+ "camera": {
+  "pos": [
+   1.63,
+   3.09,
+   1.5
+  ],
+  "target": [
+   0.23,
+   1.97,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.35,
+  0
+ ],
+ "inspection_ar": [
+  "افحص أولاً ما يدل عليها: بقعة ماء أو رائحة رطوبة في بطانة السقف سبب كافٍ لإنزال البطانة والنظر فوقها.",
+  "افحص الشفتين والجسد بضوء جيد: انتفاخ الطلاء أو مسحوق أبيض يعني تآكلاً تحته.",
+  "افحص الطرفين عند وصلات الجناحين: شقوق حول الثقوب، وبرشام مرتخٍ، وأثر احتكاك.",
+  "بعد هبوط قاسٍ أو اضطراب شديد ابحث عن تجعد في الجسد وعن برشام مقصوص.",
+  "لا يُثقب جسدها ولا شفتاها لتمرير سلك أو تثبيت جهاز دون بيانات معتمدة.",
+  "ابحث في سجل الطائرة عن وثائق الفحص الإضافي التي تنطبق على رقمها التسلسلي."
+ ],
+ "inspection_en": [
+  "First check what points to it: a water spot or a damp smell in the headliner is reason enough to lower the headliner and look above it.",
+  "Inspect the two flanges and the web with a good light: blistered paint or white powder means corrosion under it.",
+  "Inspect both ends at the wing fittings: cracks around the holes, loose rivets and rubbing marks.",
+  "After a hard landing or severe turbulence look for wrinkles in the web and for sheared rivets.",
+  "Its web and flanges are not drilled to pass a wire or mount a unit without approved data.",
+  "Search the airplane records for supplemental inspection documents that apply to its serial number."
+ ],
+ "pilot_notes_ar": [
+  "أبلغ عن أي بقعة ماء في سقف المقصورة ولو جفّت: الذي يهم هو ما بقي فوق البطانة.",
+  "لا تضغط بطانة السقف ولا تعلّق بها شيئاً: فوقها هيكل وخطوط وأسلاك.",
+  "قبل شراء طائرة وقفت طويلاً في العراء اسأل: متى فُتح السقف آخر مرة وفُحص ما فوقه؟"
+ ],
+ "pilot_notes_en": [
+  "Report any water spot in the cabin roof even if it has dried: what matters is what stayed above the headliner.",
+  "Do not press on the headliner or hang anything from it: above it there are structure, lines and wires.",
+  "Before buying an airplane that stood outdoors for a long time, ask: when was the roof last opened and the area above it inspected?"
+ ],
+ "related": [
+  "fuselage",
+  "wing_attach_fitting",
+  "front_spar",
+  "rear_spar",
+  "door_post",
+  "headliner"
+ ],
+ "lessons": [
+  "E040",
+  "E041",
+  "E039",
+  "E033",
+  "E011"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-7, 1-12 – 1-13, 1-15"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-14 – 10-15"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-12"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-19 – 6-22, p. 6-9 – 6-10"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b), (f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقطع العارضتين: جسد وشفتان، ومقوّيات قائمة، وأطراف أسمك، والخلفية بشفتين إلى جهة واحدة.",
+   "reason": "الدليلان يثبتان عارضتين عابرتين أمامية وخلفية ولا يصفان مقطعهما. الشكل من البناء العام للعوارض (كتاب الهياكل ص 1-12 و1-13). يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "العارضتان بين القشرتين العليا والسفلى لوسط الجناح فوق المقصورة.",
+   "reason": "مكانهما على المجسّم مأخوذ من خط عارضتي الجناح في الرسم، ولا يذكر الدليل بُعداً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الماء الداخل من السقف يصل إلى العارضة العابرة ويسبب تآكلاً.",
+   "reason": "احتمال معقول من موضعها، والدرس E040 يذكره. لا يوجد مصدر عام مفتوح هنا يثبت حالات في هذه الطائرة؛ يبقى مفتوحاً كما في TODO-VERIFY."
+  },
+  {
+   "claim_ar": "إنزال البطانة يكشف العارضتين.",
+   "reason": "ما يلزم فكه للوصول إليهما يحدده دليل الصيانة."
+  }
+ ]
+}
