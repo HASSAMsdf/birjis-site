@@ -1,0 +1,350 @@
+{
+ "id": "P268",
+ "track": "pilot",
+ "section": 1,
+ "module": "P28",
+ "order": 268,
+ "title_ar": "التصريح، وكلمة «لا أستطيع»",
+ "title_en": "A clearance, and the word «unable»",
+ "acs": [
+  "III.A"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح على ماذا يُبنى التصريح، ويذكر ثلاثة أشياء لا يعد بها.",
+  "أن يسأل نفسه أربعة أسئلة قبل أن يعيد قراءة أي تصريح.",
+  "أن يرفض تصريحاً بجملة فيها الرفض والسبب والبديل.",
+  "أن يعطي مثالاً من صعود 172S أو سرعتها يستدعي كلمة Unable.",
+  "أن يفرّق بين ما يفعله قبل القبول، وبعده، وفي الطارئ."
+ ],
+ "objectives_en": [
+  "Explain what a clearance is built on, and name three things that it does not promise.",
+  "Ask himself four questions before he reads back any clearance.",
+  "Refuse a clearance with a sentence that has the refusal, the reason and the alternative.",
+  "Give an example from the climb or the speed of the 172S that calls for the word Unable.",
+  "Tell apart what he does before accepting, after accepting, and in an emergency."
+ ],
+ "summary_ar": "التصريح مبني على ما يعرفه المراقب: الحركة والمطار. الغيمة ووزن الطائرة وقدرتك أنت تعرفها. أربعة أسئلة قبل القبول، وجملة رفض من ثلاثة أجزاء، وماذا تفعل حين يتغير شيء بعد أن قبلت.",
+ "summary_en": "A clearance is built on what the controller knows: the traffic and the airport. The cloud, the weight of the airplane and your own ability are what you know. Four questions before you accept, a refusal in three parts, and what to do when something changes after you have accepted.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "صوت المراقب واثق، والتردد مزدحم، وأنت طالب. يقول لك: استدر إلى هذا الاتجاه. وأنت ترى غيمة على ذلك الاتجاه تماماً. من السهل أن تعيد القراءة وتستدير، لأن السكوت أخفّ من الكلام.\n\nالدرس P064 قال إن كلمة Unable حق وواجب. وهنا ترى لماذا: ما الذي يعرفه المراقب حين يعطيك التصريح، وما الذي لا يعرفه، وكيف ترفض بجملة واحدة تفيدكما معاً.",
+   "text_en": "The controller's voice is confident, the frequency is busy, and you are a student. He tells you to turn to a heading, and you see a cloud exactly on that heading. It is easy to read it back and turn, because silence is easier than speaking.\n\nLesson P064 said that the word Unable is a right and a duty. Here you see why: what the controller knows when he gives you the clearance, what he does not know, and how to refuse with one sentence that helps both of you."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "العبارات والقواعد هنا من كتب FAA، أي ممارسة الولايات المتحدة، ونستعملها مثالاً. راجع دليل معلومات الطيران (AIP) في بلدك.",
+   "text_en": "The phrases and rules here come from the FAA books, that is, the practice of the United States, and we use them as an example. Check your country's Aeronautical Information Publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "ما التصريح، وما الذي ليس فيه؟",
+   "heading_en": "What is a clearance, and what is not in it?",
+   "text": "تصريح المراقبة الجوية (ATC clearance) إذن بأن تمضي بشروط محددة داخل المجال المراقب. غرضه أن يمنع التصادم بين الطائرات التي يعرفها المراقب. وهو مبني على شيئين فقط: حركة معروفة، وحالة معروفة للمطار.\n\nفانظر إلى ما ليس فيه. لا يعدك بأن الطقس أمامك صالح، ولا بأن المدرج يكفي طائرتك، ولا بأنها تستطيع الصعود المطلوب. ولا يأذن لك بأن تخالف قاعدة، أو تنزل عن ارتفاع أدنى، أو تطير طيراناً غير آمن.",
+   "text_en": "An ATC clearance is a permission to proceed under stated conditions in controlled airspace. Its purpose is to prevent a collision between the aircraft that the controller knows about. It is built on two things only: known traffic, and known conditions of the airport.\n\nSo look at what is not in it. It does not promise that the weather ahead of you is suitable, or that the runway is long enough for your airplane, or that the airplane can make the climb. And it does not permit you to break a rule, go below a minimum altitude, or fly unsafely."
+  },
+  {
+   "type": "text",
+   "heading": "ما لا يراه المراقب",
+   "heading_en": "What the controller does not see",
+   "text": "شاشة المراقب تعرض الطائرات، وقد تعرض مناطق المطر أيضاً. لكن رادارها لا يكشف الغيوم نفسها. لذلك لا يعرف المراقب في حالات كثيرة هل سيدخلك توجيهه في غيمة. أنت من يرى الغيمة، ويعرف وزن الطائرة اليوم، ويعرف كم تدرّب.\n\nولهذا وضعت القواعد المسؤولية عندك: قائد الطائرة (Pilot in command, PIC) هو صاحب القرار النهائي في تشغيلها. وإن كان التصريح سيجعلك تخالف قاعدة، أو رأيت أنه يعرّض الطائرة للخطر، فأنت من عليه أن يطلب تعديله. والأفضل أن تسبق المشكلة، فتخبر المراقب بالطقس الذي أمامك قبل أن يعطيك الاتجاه.",
+   "text_en": "The controller's screen shows aircraft, and it may show areas of rain too. But its radar does not detect the clouds themselves. So in many cases he cannot know whether his vector will take you into cloud. You are the one who sees the cloud, who knows the weight of the airplane today, and who knows how much training you have.\n\nThat is why the rules put the responsibility with you: the pilot in command (PIC) has the final decision on the operation of the airplane. If the clearance would make you break a rule, or if in your opinion it puts the airplane in danger, you are the one who must ask for it to be amended. It is better still to be ahead of the problem and tell the controller about the weather in front of you before he gives you the heading."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "unable_new_lane",
+   "caption": "السماء نفسها مرتين: على شاشة المراقب، ثم كما هي في الجو",
+   "caption_en": "The same sky twice: on the controller's screen, then as it is in the air",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "على شاشة المراقب طائرة أخرى قادمة نحوك. يعطيك اتجاهاً يبدو له فارغاً: 060.",
+     "text_en": "On the controller's screen another aircraft is coming toward you. He gives you a heading that looks empty to him: 060."
+    },
+    {
+     "at": 0.2,
+     "show": 0.4,
+     "text": "والسماء نفسها كما هي: على ذلك الاتجاه غيمة، وشاشته لم تعرضها له.",
+     "text_en": "And the same sky as it is: there is a cloud on that heading, and his screen did not show it to him."
+    },
+    {
+     "at": 0.43,
+     "show": 0.6,
+     "text": "قبل أن تنعطف تقول: Unable، والسبب، وما تستطيعه. بقيت على اتجاهك حتى يأتي الجواب.",
+     "text_en": "Before you turn you say: Unable, the reason, and what you can do. You stay on your heading until the answer comes."
+    },
+    {
+     "at": 0.63,
+     "show": 0.78,
+     "text": "صار المراقب يعرف ما تعرفه أنت، فأعطاك تصريحاً جديداً، وأعدت قراءته.",
+     "text_en": "Now the controller knows what you know, so he gave you a new clearance, and you read it back."
+    },
+    {
+     "at": 0.8,
+     "text": "ممر واحد يناسبكما معاً: بعيد عن الطائرة الأخرى، وخارج الغيمة.",
+     "text_en": "One lane that suits you both: away from the other aircraft, and clear of the cloud."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "أربعة أسئلة قبل أن تضغط زر الإرسال",
+   "title_en": "Four questions before you press the transmit button",
+   "items": [
+    "هل فهمت؟ إن بقي شك فاسأل، ولا تنفذ.",
+    "هل يبقيني داخل القواعد؟ خارج الغيوم، وفوق الارتفاع الأدنى.",
+    "هل تستطيعه الطائرة اليوم، بوزنها وحرارة الجو وهذا المدرج؟",
+    "هل أستطيعه أنا الآن، بتدريبي وجاهزيتي؟",
+    "أربع مرات نعم: أعد القراءة ونفّذ بلا تأخير. مرة واحدة لا: قل Unable."
+   ],
+   "items_en": [
+    "Did I understand? If there is any doubt, ask, and do not act.",
+    "Does it keep me inside the rules? Clear of cloud, and above the minimum altitude.",
+    "Can the airplane do it today, with its weight, this temperature and this runway?",
+    "Can I do it now, with my training and my readiness?",
+    "Four times yes: read back and act without delay. One no: say Unable."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "جملة لها ثلاثة أجزاء",
+   "heading_en": "A sentence with three parts",
+   "text": "كلمة Unable وحدها تترك المراقب يخمّن. أضف السبب بكلمتين، ثم ما تستطيعه أنت:\n\nUnable heading zero six zero due to clouds. Request heading zero niner zero.\n\nالآن عنده ما يبني عليه تصريحاً آخر. وقد لا يعطيك ما طلبت كما هو، فتعاون معه: ربما لديه طائرة هناك. وإن أردت أن تعرف لماذا وجّهك هكذا، فاسأل بعد الهبوط بالهاتف، لا على تردد مزدحم.\n\nولا تنتظر الخطر كي تتكلم. إن كنت تفضّل مدرجاً آخر، أو دائرة كاملة تبعدك عن طائرة أمامك، أو لم تجهز بعد للإقلاع، فقل ذلك. المراقب يتوقع منك أن تخبره.",
+   "text_en": "The word Unable alone leaves the controller guessing. Add the reason in two words, and then what you can do:\n\nUnable heading zero six zero due to clouds. Request heading zero niner zero.\n\nNow he has something to build another clearance on. He may not give you exactly what you asked for, so cooperate with him: he may have an aircraft there. And if you want to know why he turned you that way, ask by telephone after landing, not on a busy frequency.\n\nDo not wait for danger before you speak. If you prefer another runway, or a full circle to get away from an aircraft ahead, or you are not yet ready for takeoff, say so. The controller expects you to tell him."
+  },
+  {
+   "type": "text",
+   "heading": "متى تقولها في 172S؟",
+   "heading_en": "When do you say it in a 172S?",
+   "text": "الصعود. أعطاك المراقب ارتفاعاً أعلى. يطلب AIM أن تخبره متى عجزت عن الصعود بمعدل {{fact:aim.climb_report_min}} على الأقل. وجدول 172S بالوزن الأقصى وحرارة قياسية يعطي {{fact:perf.roc_sl}} عند سطح البحر، ولا يبقى منها عند {{fact:nav3.climb_7k_alt}} إلا {{fact:nav3.climb_7k_roc}}. في يوم حار تكون أقل. فأخبره قبل أن ينتظر منك ارتفاعاً لن تبلغه في وقته.\n\nالسرعة. يطلب منك البرج أن تبقى سريعاً على الاقتراب النهائي. لكنك لا تُنزل القلابات بعد أول وضعية فوق {{fact:speed.vfe_10_30}}، والطائرة تحتاج إلى وقت كي تبطئ. قل له السرعة التي تستطيعها، وأين ستبدأ بالإبطاء.\n\nالمدرج. أعطاك مدرجاً والريح خلفك. راجع حساب المسافة في الدرس P223، فإن لم تكفِ فاطلب المدرج المقابل.",
+   "text_en": "The climb. The controller gives you a higher altitude. The AIM asks you to tell him whenever you cannot climb at {{fact:aim.climb_report_min}} or more. The 172S table at maximum weight and standard temperature gives {{fact:perf.roc_sl}} at sea level, and at {{fact:nav3.climb_7k_alt}} only {{fact:nav3.climb_7k_roc}} is left. On a hot day it is less. So tell him before he waits for an altitude that you will not reach in time.\n\nThe speed. The tower asks you to stay fast on final approach. But you do not lower the flaps past the first setting above {{fact:speed.vfe_10_30}}, and the airplane needs time to slow down. Tell him the speed that you can keep, and where you will begin to slow.\n\nThe runway. He gives you a runway with the wind behind you. Go back to the distance calculation in lesson P223, and if there is not enough, ask for the opposite runway."
+  },
+  {
+   "type": "text",
+   "heading": "بعد أن تقبل",
+   "heading_en": "After you accept",
+   "text": "يفهم المراقب من إعادة القراءة (Readback) أنك قبلت. ومنذ تلك اللحظة تلتزم بالتصريح، وتبدأ تنفيذه حالاً. وآخر تصريح سمعته هو الذي يحل محل ما قبله.\n\nإن تغيّر شيء بعد القبول، فلا تنحرف ثم تخبره. اطلب التعديل أولاً، وابقَ على تصريحك حتى يأتيك غيره. واطلبه مبكراً، لأن التصريح لا يأذن لك بدخول الغيوم وأنت تطير بالرؤية. والاستثناء هو الطارئ: عندها تفعل ما تحتاجه السلامة، ثم تخبر المراقب في أقرب لحظة وتأخذ تصريحاً معدّلاً.\n\nوإن سمعت كلمة immediately فالخطر قريب، والمراقب يحتاج إلى تنفيذ فوري.",
+   "text_en": "The controller understands from your readback that you have accepted. From that moment you keep to the clearance, and you begin to carry it out at once. The last clearance that you heard replaces the one before it.\n\nIf something changes after you accept, do not deviate and then tell him. Ask for the amendment first, and stay on your clearance until you get another one. Ask early, because a clearance does not permit you to enter cloud while you fly VFR. The exception is an emergency: then you do what safety needs, tell the controller as soon as you can, and get an amended clearance.\n\nIf you hear the word immediately, the danger is near and the controller needs you to act at once."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: زر الإرسال، ودائرة الـHSI التي تقارن عليها الاتجاه المطلوب بما تراه أمامك، وشريط الارتفاع",
+   "label_en": "Show in the cockpit: the transmit button, the HSI on which you compare the assigned heading with what you see ahead, and the altitude tape",
+   "panel": "nxi",
+   "hotspots": [
+    "mic_switch",
+    "hsi",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الزجاج الأمامي الذي ترى منه ما لا تعرضه شاشة المراقب، وزر الإرسال على المقود",
+   "label_en": "Show on the airplane: the windshield, through which you see what the controller's screen does not show, and the transmit button on the control wheel",
+   "parts": [
+    "windshield",
+    "ptt_switch"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تُعد قراءة ما تنوي رفضه",
+   "title_en": "Do not read back what you intend to refuse",
+   "text": "إن احتجت إلى لحظة كي تقرر، فقل Standby، أي انتظر (الدرس P064). من يعيد القراءة ثم يرفض يترك المراقب يبني على كلام لن يحدث، وقد رتّب عليه طائرات أخرى.",
+   "text_en": "If you need a moment to decide, say Standby, that is, wait (lesson P064). A pilot who reads back and then refuses leaves the controller building on something that will not happen, and he may already have arranged other aircraft around it."
+  },
+  {
+   "type": "check",
+   "q_ar": "تطير بالرؤية، وسمعت: Turn right heading zero six zero. على ذلك الاتجاه غيمة، والسماء مفتوحة إلى يمينها. ماذا تقول؟",
+   "q_en": "You are flying VFR and you hear: Turn right heading zero six zero. There is a cloud on that heading, and the sky is open to the right of it. What do you say?",
+   "a_ar": "Unable heading zero six zero due to clouds, request heading zero niner zero، ثم نداء طائرتك. الرفض، والسبب، والبديل، قبل أن أبدأ الانعطاف.",
+   "a_en": "Unable heading zero six zero due to clouds, request heading zero niner zero, then my call sign. The refusal, the reason and the alternative, before I begin the turn."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تظن أن التصريح ضمان من المراقب بأن الطريق آمن.\n• أن تعيد القراءة لأنك خجلت من أن ترفض.\n• أن تقول Unable وتسكت، بلا سبب ولا بديل.\n• أن تنحرف أولاً ثم تخبر المراقب، ولا طارئ عندك.\n• أن تجادل على التردد وطائرات أخرى تنتظر دورها في الكلام.",
+   "text_en": "• Believing that a clearance is the controller's guarantee that the way is safe.\n• Reading back because you were too shy to refuse.\n• Saying Unable and then nothing, with no reason and no alternative.\n• Deviating first and telling the controller afterwards, when you have no emergency.\n• Arguing on the frequency while other aircraft wait for their turn to speak."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "التصريح مبني على ما يعرفه المراقب، وأنت تعرف ما لا يعرفه. فاسأل نفسك أربعة أسئلة قبل أن تجيب. إن قبلت فأعد القراءة ونفّذ. وإن لم تستطع فقل Unable، مع السبب وما تستطيعه. وبعد القبول لا تنحرف بلا تصريح معدّل، إلا في طارئ.",
+   "text_en": "A clearance is built on what the controller knows, and you know things that he does not. So ask yourself four questions before you answer. If you accept, read back and act. If you cannot, say Unable, with the reason and what you can do. After you accept, do not deviate without an amended clearance, except in an emergency."
+  }
+ ],
+ "key_terms": [
+  "atc_clearance",
+  "pilot_in_command",
+  "readback",
+  "radar_vector",
+  "cloud_clearance",
+  "control_tower"
+ ],
+ "facts_used": [
+  "aim.climb_report_min",
+  "perf.roc_sl",
+  "nav3.climb_7k_alt",
+  "nav3.climb_7k_roc",
+  "speed.vfe_10_30"
+ ],
+ "parts": [
+  "windshield",
+  "ptt_switch"
+ ],
+ "cockpit": [
+  "mic_switch",
+  "hsi",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "على ماذا يُبنى تصريح المراقبة الجوية؟",
+   "q_en": "What is an ATC clearance built on?",
+   "choices_ar": [
+    "على الطقس الذي تراه أمامك",
+    "على وزن طائرتك وأدائها اليوم",
+    "على خبرتك المكتوبة في السجل",
+    "على حركة معروفة وحالة معروفة للمطار"
+   ],
+   "choices_en": [
+    "On the weather that you see ahead",
+    "On the weight and performance of your airplane today",
+    "On the experience written in your logbook",
+    "On known traffic and known conditions of the airport"
+   ],
+   "answer": 3,
+   "explain_ar": "ما لا يعرفه المراقب ليس في التصريح. إكماله عليك أنت.",
+   "explain_en": "What the controller does not know is not in the clearance. Completing it is up to you."
+  },
+  {
+   "q_ar": "أي جواب يفيد المراقب أكثر؟",
+   "q_en": "Which answer helps the controller most?",
+   "choices_ar": [
+    "Unable",
+    "Unable heading zero six zero due to clouds, request heading zero niner zero",
+    "Roger, we have clouds here",
+    "Heading zero six zero، ثم تنحرف حين تقترب من الغيمة"
+   ],
+   "choices_en": [
+    "Unable",
+    "Unable heading zero six zero due to clouds, request heading zero niner zero",
+    "Roger, we have clouds here",
+    "Heading zero six zero, and then you deviate when you get near the cloud"
+   ],
+   "answer": 1,
+   "explain_ar": "فيه الرفض والسبب والبديل، فيستطيع أن يبني تصريحاً آخر في الحال.",
+   "explain_en": "It has the refusal, the reason and the alternative, so he can build another clearance at once."
+  },
+  {
+   "q_ar": "قبلت اتجاهاً، وبعد قليل ظهرت غيمة بعيدة أمامك. لا طارئ. ماذا تفعل؟",
+   "q_en": "You accepted a heading, and a little later a cloud appears far ahead of you. There is no emergency. What do you do?",
+   "choices_ar": [
+    "أطلب تعديلاً الآن، وأبقى على التصريح حتى يأتي غيره",
+    "أنحرف حولها ثم أخبر المراقب",
+    "أدخلها لأنني قبلت التصريح",
+    "أغيّر التردد"
+   ],
+   "choices_en": [
+    "Ask for an amendment now, and stay on the clearance until another one comes",
+    "Go around it and then tell the controller",
+    "Enter it because I accepted the clearance",
+    "Change the frequency"
+   ],
+   "answer": 0,
+   "explain_ar": "ما زال عندك وقت. اطلب التعديل قبل أن تنحرف، ولا تدخل الغيوم وأنت تطير بالرؤية.",
+   "explain_en": "You still have time. Ask for the amendment before you deviate, and do not enter cloud while you fly VFR."
+  },
+  {
+   "q_ar": "تصعد بطائرة 172S ثقيلة، ونزل معدل الصعود تحت {{fact:aim.climb_report_min}} قبل الارتفاع المطلوب. ماذا تفعل؟",
+   "q_en": "You are climbing in a heavy 172S, and the climb rate falls below {{fact:aim.climb_report_min}} before the assigned altitude. What do you do?",
+   "choices_ar": [
+    "أرفع الأنف حتى يعود المعدل",
+    "أستوي حيث أنا ولا أقول شيئاً",
+    "أخبر المراقب بأنني لا أبلغ هذا المعدل",
+    "أنتظر حتى يسألني"
+   ],
+   "choices_en": [
+    "Raise the nose until the rate comes back",
+    "Level off where I am and say nothing",
+    "Tell the controller that I cannot reach this rate",
+    "Wait until he asks me"
+   ],
+   "answer": 2,
+   "explain_ar": "المراقب رتّب حركة أخرى على أنك ستصعد أسرع. ورفع الأنف يأخذ السرعة ولا يصنع قدرة.",
+   "explain_en": "The controller has arranged other traffic on the idea that you climb faster. Raising the nose takes away speed and does not make power."
+  },
+  {
+   "q_ar": "طارئ في الجو يجبرك على ترك التصريح. متى تخبر المراقب؟",
+   "q_en": "An emergency in the air forces you to leave the clearance. When do you tell the controller?",
+   "choices_ar": [
+    "في أقرب لحظة بعد أن تفعل ما تحتاجه السلامة",
+    "قبل أن تفعل أي شيء، وتنتظر موافقته",
+    "بعد الهبوط بالهاتف",
+    "لا يلزم أن تخبره"
+   ],
+   "choices_en": [
+    "As soon as you can, after you do what safety needs",
+    "Before you do anything, and you wait for his approval",
+    "By telephone after landing",
+    "You do not need to tell him"
+   ],
+   "answer": 0,
+   "explain_ar": "السلامة أولاً، ثم الإخبار في أقرب لحظة وطلب تصريح معدّل.",
+   "explain_en": "Safety first, then tell him as soon as you can and ask for an amended clearance."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-4-1, Clearance, a and b, p. 4-4-1; 4-4-4b and c, Amended Clearances, p. 4-4-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-4-7c, Pilot Responsibility upon Clearance Issuance, p. 4-4-6; 4-4-10a, b, d, f and g, Adherence to Clearance, pp. 4-4-7 to 4-4-10"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-1-17b and c, Radar Assistance to VFR Aircraft, p. 4-1-17; 5-5-2a, Air Traffic Clearance, p. 5-5-1; 5-5-9a, Speed Adjustments, p. 5-5-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-12a, ATC Radar Weather Display, p. 7-1-49"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, ATC Instructions, p. 14-33"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 5, Figure 5-7, Time, Fuel and Distance to Climb, p. 5-18; Section 2, Airspeed Limitations; facts only"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أقل معدل صعود قبل أن تخبر المراقب: {{fact:aim.climb_report_min}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "معدل صعود 172S عند {{fact:nav3.climb_7k_alt}} بالوزن الأقصى: {{fact:nav3.climb_7k_roc}}",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

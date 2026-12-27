@@ -1,0 +1,25 @@
+// P268: a clearance is made from what the controller sees. The same piece of sky twice: first his screen (two aircraft and an empty lane), then a curtain draws back and shows it as it is, with a cloud on that lane.
+// UNABLE with the reason and a request: the lane is given up before the turn, a new one is cleared, and it passes clear of the cloud and of the other aircraft (AIM 4-1-17c, 4-4-1, 4-4-10). Not to scale; phrases stay in English.
+import { seg, segLin, lerp, alpha, mix, z1, tags, top, line, disc, poly, box, cloud, label, fade, D2R } from "../draw.js";
+export default {
+  id: "unable_new_lane", kind: "flight", dur: 26,
+  labels: { "شاشة المراقب": "Controller's screen", "كما هي في الجو": "As it is in the air", "غيمة": "Cloud", "أنت": "You", "طائرة أخرى": "Other aircraft", "المراقب": "Controller" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const z = z1(W, H), T = tags(g, W, H, C, env), S = 50 * z, h = H - S, x0 = W * 0.2, d0 = Math.min(W * 0.46, h * 0.82), turn = seg(p, 0.8, 0.86), go = segLin(p, 0.8, 1), y0 = lerp(h * 0.87, h * 0.79, Math.min(1, p / 0.8)), u = (a, d) => [x0 + Math.sin(a * D2R) * d, h * 0.79 - Math.cos(a * D2R) * d], me = go ? u(90, go * W * 0.58) : [x0, y0], hd = 90 * turn, ot = [x0, lerp(h * 0.13, h * 0.36, p < 0.8 ? p / 0.8 : 1) + (p > 0.8 ? (p - 0.8) * h * 1.3 : 0)], X = W * (1 - seg(p, 0.2, 0.32)), cd = u(60, d0), cw = Math.min(W * 0.4, h * 0.62), l1 = seg(p, 0.06, 0.14), no = seg(p, 0.44, 0.5), l2 = seg(p, 0.64, 0.72), len = 44 * z;
+    const lane = (a, k, c, off) => { const n = [Math.cos(a * D2R) * 13 * z, Math.sin(a * D2R) * 13 * z], A = u(a, 20 * z), B = u(a, lerp(20 * z, W * 1.1, k)); if (k <= 0) return; poly(g, [[A[0] - n[0], A[1] - n[1]], [A[0] + n[0], A[1] + n[1]], [B[0] + n[0], B[1] + n[1]], [B[0] - n[0], B[1] - n[1]]], alpha(c, off ? 0.1 : 0.26)); for (const s of [-1, 1]) line(g, [[A[0] + s * n[0], A[1] + s * n[1]], [B[0] + s * n[0], B[1] + s * n[1]]], alpha(c, off ? 0.6 : 1), 1.8, { dash: off ? [3, 6] : null }); const m = u(a, d0 * (a > 80 ? 0.9 : 0.42)); label(g, a > 80 ? "090" : "060", m[0], m[1], { s: 14 * z, w: 700, mono: true, c: off ? C.muted : C.ink }); };
+    const lanes = () => { fade(g, 1 - seg(p, 0.7, 0.76), () => lane(60, l1, no > 0.5 ? C.muted : C.hyd, no > 0.5)); lane(90, l2, C.hyd); };
+    g.save(); g.beginPath(); g.rect(0, 0, W, h); g.clip();
+    // his screen: rings, a sweep, two marks
+    g.fillStyle = mix(C.bg, C.hyd, 0.07); g.fillRect(0, 0, W, h); const r0 = [W * 0.5, h * 0.5]; for (let i = 1; i < 6; i++) disc(g, r0[0], r0[1], i * 52 * z, null, alpha(C.hyd, 0.25), 1); const sw = p * 1700 * D2R; line(g, [r0, [r0[0] + Math.cos(sw) * W, r0[1] + Math.sin(sw) * W]], alpha(C.hyd, 0.4), 1.6); lanes();
+    for (const [q, c, dy] of [[me, C.accent, 1], [ot, C.ctrl, -1]]) { for (let i = 1; i < 5; i++) disc(g, q[0], q[1] + dy * i * 8 * z, 2 * z, alpha(c, 0.8 - i * 0.16)); box(g, q[0] - 6 * z, q[1] - 6 * z, 12 * z, 12 * z, 1, c); }
+    // the same sky as it is: drawn over the screen from the right as the curtain goes
+    if (X < W) { g.save(); g.beginPath(); g.rect(X, 0, W - X, h); g.clip(); g.fillStyle = mix(C.bg, C.hyd, 0.2); g.fillRect(0, 0, W, h); for (let i = 0; i < 12; i++) { const a = (i * 37 % 100) / 100 * W, b = (i * 53 + 20) % 100 / 100 * h; box(g, a - 30 * z, b - 18 * z, (52 + i * 9 % 30) * z, (30 + i * 7 % 22) * z, 2, mix(C.bg, i % 3 ? C.hyd : C.caution, i % 3 ? 0.27 : 0.17)); } poly(g, [[W * 0.62, h], [W * 0.68, h], [W * 0.92, 0], [W * 0.88, 0]], mix(C.bg, C.struct, 0.35)); lanes();
+      top(g, ot[0], ot[1], len, 180, C, { fill: mix(C.panel, C.ctrl, 0.55), prop: true }); cloud(g, cd[0] + 8 * z, cd[1] + 12 * z, cw, C, { c: alpha(C.bg, 0.4) }); cloud(g, cd[0], cd[1], cw, C); top(g, me[0], me[1], len, hd, C, { prop: true }); g.restore(); if (X > 2) line(g, [[X, 0], [X, h]], C.ink, 3); }
+    g.restore();
+    const real = X < W * 0.05; label(g, env.t(real ? "كما هي في الجو" : "شاشة المراقب"), W * 0.62, 14 * z, { s: T.fs, w: 700, c: real ? C.ink : C.hyd, bg: alpha(C.bg, 0.8) }); T.keep([W * 0.4, 2, W * 0.44, 24 * z]); T.keep([me[0] - 20 * z, me[1] - 20 * z, 40 * z, 40 * z]);
+    if (p < 0.8 || p > 0.93) T("أنت", me[0], me[1], { at: go ? "tb" : "lr", d: go ? 24 * z : 26 * z, c: C.accent }); if (p < 0.9) T("طائرة أخرى", ot[0], ot[1], { at: "rl", d: 28 * z, c: C.ctrl }); if (real) T("غيمة", cd[0], cd[1], { at: "c", c: C.bg, bg: null });
+    // the voice: who, and the words
+    g.fillStyle = C.bg; g.fillRect(0, h, W, S); line(g, [[0, h], [W, h]], C.line, 1.5); const v = p < 0.42 ? ["المراقب", C.hyd, "TURN RIGHT HEADING 060", "TRAFFIC 12 O'CLOCK"] : p < 0.62 ? ["أنت", C.accent, "UNABLE 060 DUE CLOUDS", "REQUEST HEADING 090"] : p < 0.72 ? ["المراقب", C.hyd, "TURN RIGHT HEADING 090", ""] : ["أنت", C.accent, "RIGHT HEADING 090", ""], nw = 74 * z; label(g, env.t(v[0]), W - 8 - nw / 2, h + S / 2, { s: T.fs, w: 700, c: v[1], mw: nw }); [v[2], v[3]].forEach((t, i) => t && label(g, t, (W - nw) / 2, h + S * (v[3] ? 0.29 + i * 0.42 : 0.5), { s: 14 * z, w: 700, mono: true, c: C.ink, mw: W - nw - 24 }));
+  },
+};

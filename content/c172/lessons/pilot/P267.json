@@ -1,0 +1,328 @@
+{
+ "id": "P267",
+ "track": "pilot",
+ "section": 1,
+ "module": "P28",
+ "order": 267,
+ "title_ar": "مواقع الساعة: أين الطائرة الأخرى؟",
+ "title_en": "Clock positions: where is the traffic?",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يضع قرص الساعة على نوافذ 172S، ويعرف ما الذي يحجب النظر بينها.",
+  "أن يقسّم تنبيه الحركة إلى قطعه الأربع، ويستنتج هل تعبر الحركة أمامه.",
+  "أن يزيح نظره إلى الجهة الصحيحة بالمقدار المناسب لريح جانبية أو لانعطاف.",
+  "أن يحوّل موقعاً معطى من معلم إلى جهة ينظر إليها."
+ ],
+ "objectives_en": [
+  "Place the clock face on the windows of the 172S and know what blocks the view between them.",
+  "Divide a traffic advisory into its four pieces and work out whether the traffic will cross ahead of him.",
+  "Move his eyes to the correct side, by the right amount for a crosswind or for a turn.",
+  "Turn a position given from a landmark into a direction to look."
+ ],
+ "summary_ar": "كيف تحوّل جملة المراقب عن حركة قريبة إلى مكان في نافذة 172S: قرصا ساعة، واحد ثابت على مسارك وواحد يدور مع مقدمتك، ومقدار الإزاحة بينهما في الريح وفي الانعطاف.",
+ "summary_en": "How to turn the controller's sentence about nearby traffic into a place in a window of the 172S: two clock faces, one fixed on your track and one that turns with your nose, and the shift between them in wind and in a turn.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "يقول المراقب: Traffic, two o’clock, three miles, westbound. جملة قصيرة، والطائرتان تتحركان وأنت تسمع. إن نظرت إلى المكان الخطأ ضاعت ثوانٍ وأنت تفتش سماء فارغة.\n\nالدرس P061 شرح متابعة الرحلة، ولماذا يعدّ المراقب الساعات من مسارك الأرضي (Ground track, TRK) لا من مقدمة طائرتك. وهنا الخطوة التالية: كيف تحوّل الجملة إلى مكان في نافذة، وكم تزيح نظرك عنه.",
+   "text_en": "The controller says: Traffic, two o'clock, three miles, westbound. It is a short sentence, and both airplanes move while you hear it. If you look in the wrong place, you lose seconds searching an empty sky.\n\nLesson P061 explained flight following, and why the controller counts the hours from your ground track (TRK) and not from your nose. Here is the next step: how to turn the sentence into a place in a window, and how far to move your eyes from it."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "العبارات وترتيبها هنا من كتب FAA، أي ممارسة الولايات المتحدة، ونستعملها مثالاً. راجع دليل معلومات الطيران (AIP) في بلدك.",
+   "text_en": "The phrases and their order here come from the FAA books, that is, the practice of the United States, and we use them as an example. Check your country's Aeronautical Information Publication (AIP)."
+  },
+  {
+   "type": "text",
+   "heading": "الساعة على نوافذ السيسنا",
+   "heading_en": "The clock on the Cessna's windows",
+   "text": "تخيّل قرص ساعة نائماً حول الطائرة، ومقعدك في مركزه. الثانية عشرة أمامك، والثالثة إلى يمينك، والسادسة خلفك، والتاسعة إلى يسارك. بين الثانية عشرة والثالثة زاوية قائمة، فالساعة الواحدة ثلث زاوية قائمة.\n\nفي 172S تقع الثانية عشرة فوق غطاء المحرك، في الزجاج الأمامي. والتاسعة في نافذة بابك، والثالثة في نافذة الباب الآخر. والسادسة وراء الزجاج الخلفي، ولا تكاد تراها من مقعدك.\n\nوبين النوافذ أشياء ثابتة تحجب النظر: قائما الباب الأماميان، والجناح العالي فوقك. لا تكتفِ بتحريك عينيك. حرّك رأسك كي تنظر حولها.",
+   "text_en": "Imagine a clock face lying flat around the airplane, with your seat at its center. Twelve is ahead of you, three is to your right, six is behind you and nine is to your left. Between twelve and three there is a right angle, so one hour is a third of a right angle.\n\nIn the 172S, twelve is above the engine cowling, in the windshield. Nine is in the window of your door, and three is in the window of the other door. Six is behind the rear window, and you can hardly see it from your seat.\n\nBetween the windows there are fixed things that block the view: the two front door posts, and the high wing above you. Do not only move your eyes. Move your head to look around them."
+  },
+  {
+   "type": "text",
+   "heading": "أربع قطع في جملة واحدة",
+   "heading_en": "Four pieces in one sentence",
+   "text": "تنبيه الحركة الجوية (Traffic advisory) يأتي بترتيب ثابت، وكل قطعة تجيب عن سؤال عندك:\n\n• موقع الساعة: إلى أي نافذة أنظر؟\n• المسافة بالأميال البحرية: كم ستبدو الطائرة صغيرة؟\n• الجهة التي تسير إليها: هل تعبر أمامي أم تبتعد؟\n• الطراز والارتفاع إن عُرفا: ماذا أتوقع، وفوق الأفق أم تحته؟\n\nجرّب القطعة الثالثة على مثالنا. مسارك إلى الشمال، والحركة عند الثانية، أي إلى يمينك وأمامك، وهي تسير غرباً. إذن تسير نحو خطك، وقد تعبر أمامك. ولو قال eastbound لكانت تبتعد عنك.\n\nأما الارتفاع، فالطائرة التي تراها فوق الأفق أعلى منك على الأرجح، والتي تحته أدنى منك. وقد يعطيك المراقب ارتفاعاً لم يتحقق منه مع طيارها، فلا تحصر بحثك في خط واحد.",
+   "text_en": "A traffic advisory comes in a fixed order, and each piece answers a question of yours:\n\n• The clock position: which window do I look at?\n• The distance in nautical miles: how small will the airplane look?\n• The direction in which it is moving: does it cross ahead of me or go away?\n• The type and altitude, if known: what do I expect, and above or below the horizon?\n\nTry the third piece on our example. Your track is north and the traffic is at two o'clock, that is, ahead of you and to the right, and it is moving west. So it is moving toward your line and may cross ahead of you. If he had said eastbound, it would be going away from you.\n\nAs for altitude, an airplane that you see above the horizon is probably higher than you, and one below it is lower. The controller may give you an altitude that he has not verified with its pilot, so do not limit your search to one line."
+  },
+  {
+   "type": "text",
+   "heading": "كم تزيح نظرك؟",
+   "heading_en": "How far do you move your eyes?",
+   "text": "فوق طائرتك قرصان. قرص المراقب ثابت على مسارك. وقرصك أنت ملتصق بالمقدمة ويدور معها. ما دامت المقدمة على المسار، فالقرصان متطابقان. وحين تميل المقدمة نحو الريح يفترقان، والحركة لم تتحرك من مكانها.\n\nالقاعدة سطر واحد: دارت المقدمة إلى جهة، فابحث في الجهة الأخرى من الرقم الذي سمعته.\n\nوكم؟ في مثال AFH سرعة الطائرة {{fact:afh.drift_ex_air}} والريح من الجنب {{fact:afh.drift_ex_wind}}، وزاوية تصحيح الريح (Wind correction angle, WCA) نحو {{fact:afh.drift_ex_angle}}. هذا أقل من نصف ساعة على القرص. ولا تبلغ الإزاحة ساعة كاملة إلا إذا صارت الريح الجانبية نصف سرعتك في الهواء.\n\nوالانعطاف أكبر أثراً من الريح بكثير. إن درت ربع دورة والمراقب يتكلم، انزاحت الحركة ثلاث ساعات كاملة، لأن كلامه كان عن مسارك قبل أن تدور.",
+   "text_en": "There are two clock faces over your airplane. The controller's face is fixed on your track. Your own face is stuck to the nose and turns with it. As long as the nose is on the track, the two faces agree. When the nose turns into the wind they separate, and the traffic has not moved from its place.\n\nThe rule is one line: if the nose has turned to one side, search on the other side of the number that you heard.\n\nAnd how far? In the AFH example the airplane flies at {{fact:afh.drift_ex_air}} with a direct crosswind of {{fact:afh.drift_ex_wind}}, and the wind correction angle (WCA) is about {{fact:afh.drift_ex_angle}}. That is less than half an hour on the clock face. The shift reaches a full hour only when the crosswind is half of your airspeed.\n\nA turn matters much more than the wind. If you turn a quarter of a circle while the controller is speaking, the traffic shifts by three full hours, because his words were about your track before you turned."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "two_clock_rings",
+   "caption": "الحركة لا تتحرك. الذي يدور هو قرصك أنت (الميل مبالغ فيه)",
+   "caption_en": "The traffic does not move. What turns is your own clock face (the crab is exaggerated)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "لا ريح، والمقدمة على المسار. قرص المراقب وقرصك متطابقان: قال الثانية، وتراها عند الثانية.",
+     "text_en": "No wind, and the nose is on the track. The controller's clock and yours agree: he said two, and you see it at two."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "ريح من اليسار، فدارت المقدمة نحوها، ودار قرصك معها. تنظر إلى الثانية على قرصك، فلا تجد شيئاً.",
+     "text_en": "The wind is from the left, so the nose turned into it, and your clock turned too. You look at two on your clock and find nothing."
+    },
+    {
+     "at": 0.37,
+     "show": 0.5,
+     "text": "أزح نظرك إلى الجهة المعاكسة لدوران المقدمة. الحركة في مكانها، وهي على قرصك عند الثالثة.",
+     "text_en": "Move your eyes to the side opposite to the turn of the nose. The traffic is where it was, and on your clock it is at three."
+    },
+    {
+     "at": 0.55,
+     "show": 0.74,
+     "text": "الآن بلا ريح: يقول الثانية وأنت تنعطف يميناً ربع دورة. الثانية على قرصك صارت سماء فارغة.",
+     "text_en": "Now without wind: he says two while you turn right a quarter of a circle. Two on your clock is now empty sky."
+    },
+    {
+     "at": 0.77,
+     "text": "القاعدة نفسها: درت يميناً، فابحث إلى اليسار. انزاحت الحركة ثلاث ساعات، من الثانية إلى الحادية عشرة.",
+     "text_en": "The same rule: you turned right, so search to the left. The traffic shifted by three hours, from two to eleven."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الاتجاه في أعلى دائرة الـHSI، والمسار الأرضي TRK على الشاشة متعددة الوظائف. الفرق بينهما هو مقدار إزاحة نظرك (الدرس P245)",
+   "label_en": "Show in the cockpit: the heading at the top of the HSI, and the ground track TRK on the multi-function display. The difference between them is how far to move your eyes (lesson P245)",
+   "panel": "nxi",
+   "hotspots": [
+    "hsi",
+    "mfd"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "من الأذن إلى العين",
+   "title_en": "From the ear to the eye",
+   "items": [
+    "ضع الرقم الذي سمعته على القرص، محسوباً من مسارك.",
+    "أزح نظرك إلى الجهة المعاكسة لدوران المقدمة: قليلاً للريح، وأكثر إن كنت في انعطاف.",
+    "ابدأ من هناك، ثم وسّع نحو ساعة إلى كل جهة. توقف بنظرك عند كل قطاع كما في الدرس P068.",
+    "انظر فوق الأفق وتحته، وحول قائم الباب.",
+    "أجب: Traffic in sight إن رأيتها، وإن لم ترها فقل ذلك.",
+    "إن لم ترها وأقلقك قربها، فاطلب توجيهاً رادارياً (Radar vector) يبعدك عنها. خدمة الرادار للطيران بالرؤية لا تشمله في العادة إلا إذا طلبته."
+   ],
+   "items_en": [
+    "Put the number that you heard on the clock face, counted from your track.",
+    "Move your eyes to the side opposite to the turn of the nose: a little for wind, more if you are in a turn.",
+    "Start from there, then widen by about an hour to each side. Stop your eyes at each sector, as in lesson P068.",
+    "Look above and below the horizon, and around the door post.",
+    "Answer: Traffic in sight if you see it, and if you do not, say so.",
+    "If you do not see it and it worries you, ask for a radar vector away from it. The radar service for VFR flights does not normally include one unless you ask for it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "حين لا يعطيك ساعة",
+   "heading_en": "When he does not give you an hour",
+   "text": "إن لم يحدد المراقب طائرتك على راداره بعد، فلا مسار عنده يعدّ منه الساعات. عندها يعطيك مكان الحركة من معلم: Traffic, eight miles south of the airport, northeast-bound. هذه الجملة لا تقول لك إلى أين تنظر. ضع على الخريطة ثلاثة أشياء: المعلم، والحركة، وموقعك أنت. ثم اعرف في أي نافذة تقع.\n\nوتذكر كتب FAA حالة أخرى لطائرات تناور بسرعة، كطائرات الاختبار: يعطيها المراقب جهة من الجهات الثماني، مثل northeast، لأن الساعة تفقد معناها حين تدور المقدمة كل لحظة.",
+   "text_en": "If the controller has not yet identified you on his radar, he has no track of yours to count the hours from. He then gives you the place of the traffic from a landmark: Traffic, eight miles south of the airport, northeast-bound. This sentence does not tell you where to look. Put three things on the chart: the landmark, the traffic, and your own position. Then find which window it is in.\n\nThe FAA books mention another case, for airplanes that maneuver rapidly, such as test airplanes: the controller gives them one of the eight compass directions, such as northeast, because the clock loses its meaning when the nose turns every moment."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الزجاج الأمامي ونافذة الباب والزجاج الخلفي حيث تقع الساعات، وقائم الباب الذي يخفي واحدة منها",
+   "label_en": "Show on the airplane: the windshield, the door window and the rear window where the hours lie, and the door post that hides one of them",
+   "parts": [
+    "windshield",
+    "door_window",
+    "rear_window",
+    "door_post"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "تمرين والطائرة واقفة",
+   "title_en": "An exercise with the airplane parked",
+   "text": "اجلس في مقعدك وعدّ الساعات على النوافذ، ثم اعرف أي ساعة يخفيها قائم الباب عن عينك أنت. بعدها يقول لك زميلك رقماً وجهة ريح، فتشير بيدك إلى المكان قبل أن تعدّ إلى ثلاثة.",
+   "text_en": "Sit in your seat and count the hours on the windows, then find which hour the door post hides from your own eye. After that a friend gives you a number and a wind direction, and you point to the place before you count to three."
+  },
+  {
+   "type": "check",
+   "q_ar": "مسارك إلى الشمال، والريح من اليسار، فالمقدمة مائلة إلى اليسار. سمعت: Traffic, two o’clock. من أين تبدأ؟",
+   "q_en": "Your track is north and the wind is from the left, so the nose is turned to the left. You hear: Traffic, two o'clock. Where do you start?",
+   "a_ar": "من بعد الثانية قليلاً، نحو الثالثة. دارت المقدمة إلى اليسار، فانزاحت الحركة إلى اليمين.",
+   "a_en": "A little past two, toward three. The nose turned to the left, so the traffic shifted to the right."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تضع الرقم على مقدمة الطائرة وأنت تصحح لريح جانبية.\n• أن تزيح نظرك إلى جهة الريح نفسها. الإزاحة إلى الجهة الأخرى.\n• أن تنعطف وأنت تسمع، ثم تبحث عن الرقم كما قيل.\n• أن تسمع الساعة وتنسى الجهة، فلا تعرف هل تعبر أمامك.\n• أن تحرّك عينيك فقط، والطائرة خلف قائم الباب.",
+   "text_en": "• Putting the number on the nose while you are correcting for a crosswind.\n• Moving your eyes toward the wind. The shift is to the other side.\n• Turning while you listen, then searching for the number as it was said.\n• Hearing the hour and forgetting the direction, so you do not know whether it will cross ahead of you.\n• Moving only your eyes while the airplane is behind the door post."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الساعة تقول لك أي نافذة، والجهة تقول لك هل ستعبر أمامك. ضع الرقم على مسارك، ثم أزح نظرك إلى الجهة المعاكسة لدوران المقدمة: أقل من ساعة للريح في العادة، وساعات للانعطاف. وابدأ من هناك ووسّع بحثك، لأن الرقم يدلك ولا ينظر بدلاً منك.",
+   "text_en": "The hour tells you which window, and the direction tells you whether it will cross ahead of you. Put the number on your track, then move your eyes to the side opposite to the turn of the nose: usually less than an hour for wind, and hours for a turn. Start there and widen your search, because the number guides you and does not look for you."
+  }
+ ],
+ "key_terms": [
+  "traffic_advisory",
+  "ground_track",
+  "wind_correction_angle",
+  "drift_angle",
+  "radar_vector",
+  "scanning",
+  "see_and_avoid",
+  "windshield"
+ ],
+ "facts_used": [
+  "afh.drift_ex_air",
+  "afh.drift_ex_wind",
+  "afh.drift_ex_angle"
+ ],
+ "parts": [
+  "windshield",
+  "door_window",
+  "rear_window",
+  "door_post"
+ ],
+ "cockpit": [
+  "hsi",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "سمعت: Traffic, ten o’clock. المقدمة مائلة إلى اليمين لأن الريح من اليمين. أين تقع الحركة من مقدمتك؟",
+   "q_en": "You hear: Traffic, ten o'clock. The nose is turned to the right because the wind is from the right. Where is the traffic from your nose?",
+   "choices_ar": [
+    "بين العاشرة والحادية عشرة",
+    "عند الثانية",
+    "بين التاسعة والعاشرة",
+    "عند الثانية عشرة تماماً"
+   ],
+   "choices_en": [
+    "Between ten and eleven",
+    "At two",
+    "Between nine and ten",
+    "Exactly at twelve"
+   ],
+   "answer": 2,
+   "explain_ar": "دارت المقدمة يميناً، فانزاحت الحركة يساراً على قرصك: من العاشرة نحو التاسعة.",
+   "explain_en": "The nose turned right, so the traffic shifted left on your clock face: from ten toward nine."
+  },
+  {
+   "q_ar": "مسارك إلى الشمال، والحركة عند العاشرة ومتجهة شرقاً. ماذا تتوقع؟",
+   "q_en": "Your track is north, and the traffic is at ten o'clock, moving east. What do you expect?",
+   "choices_ar": [
+    "قد تعبر أمامك من اليسار إلى اليمين",
+    "تبتعد عنك إلى اليسار",
+    "تسير خلفك وفي جهتك",
+    "تقف في مكانها"
+   ],
+   "choices_en": [
+    "It may cross ahead of you from left to right",
+    "It goes away from you to the left",
+    "It is behind you and going your way",
+    "It stays in one place"
+   ],
+   "answer": 0,
+   "explain_ar": "هي أمامك وإلى يسارك، وتسير شرقاً أي نحو خطك.",
+   "explain_en": "It is ahead of you and to the left, and it moves east, that is, toward your line."
+  },
+  {
+   "q_ar": "زاوية التصحيح {{fact:afh.drift_ex_angle}}. كم تنزاح الحركة على قرصك؟",
+   "q_en": "The wind correction angle is {{fact:afh.drift_ex_angle}}. How far does the traffic shift on your clock face?",
+   "choices_ar": [
+    "ثلاث ساعات",
+    "ساعتين",
+    "ساعة كاملة",
+    "أقل من نصف ساعة"
+   ],
+   "choices_en": [
+    "Three hours",
+    "Two hours",
+    "A full hour",
+    "Less than half an hour"
+   ],
+   "answer": 3,
+   "explain_ar": "الساعة ثلث زاوية قائمة، وهذه الزاوية أقل من نصف ذلك الثلث.",
+   "explain_en": "An hour is a third of a right angle, and this angle is less than half of that third."
+  },
+  {
+   "q_ar": "قال المراقب: twelve o’clock، ومقدمتك على المسار بلا ريح. ثم درت فوراً ربع دورة إلى اليسار. أين تبدأ البحث الآن من مقدمتك؟",
+   "q_en": "The controller said twelve o'clock while your nose was on the track, with no wind. Then you turned left at once, a quarter of a circle. Where do you start your search from your nose now?",
+   "choices_ar": [
+    "عند الثانية عشرة",
+    "عند الثالثة",
+    "عند السادسة",
+    "عند التاسعة"
+   ],
+   "choices_en": [
+    "At twelve",
+    "At three",
+    "At six",
+    "At nine"
+   ],
+   "answer": 1,
+   "explain_ar": "دارت المقدمة ثلاث ساعات إلى اليسار، فصار ما كان أمامك إلى يمينك.",
+   "explain_en": "The nose turned three hours to the left, so what was ahead of you is now to your right."
+  },
+  {
+   "q_ar": "سمعت: Traffic, eight miles south of the airport, northeast-bound. ماذا تفعل أولاً؟",
+   "q_en": "You hear: Traffic, eight miles south of the airport, northeast-bound. What do you do first?",
+   "choices_ar": [
+    "تنظر إلى الثامنة من مقدمتك",
+    "تنظر خلفك لأنها إلى الجنوب",
+    "تضع المطار والحركة وموقعك على الخريطة، ثم تعرف في أي نافذة هي",
+    "تنتظر حتى يقول المراقب ساعة"
+   ],
+   "choices_en": [
+    "Look at eight o'clock from your nose",
+    "Look behind you because it is to the south",
+    "Place the airport, the traffic and yourself on the chart, then find which window it is in",
+    "Wait until the controller gives an hour"
+   ],
+   "answer": 2,
+   "explain_ar": "المكان هنا من المطار، لا منك. لا بد أن تعرف موقعك أنت قبل أن تعرف الجهة.",
+   "explain_en": "The place here is from the airport, not from you. You must know your own position before you know the direction."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-1-15, Radar Traffic Information Service, b, c and d, pp. 4-1-14 to 4-1-16; FIG 4-1-1, p. 4-1-15, and FIG 4-1-2, p. 4-1-16"
+  },
+  {
+   "id": "AIM",
+   "loc": "5-5-10, Traffic Advisories (Traffic Information), p. 5-5-7; 5-5-8, See and Avoid, p. 5-5-6"
+  },
+  {
+   "id": "AIM",
+   "loc": "8-1-8b, Determining Relative Altitude, p. 8-1-10; 8-1-8j, Visual Obstructions in the Cockpit, p. 8-1-11"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 7, Correcting Drift During Straight-and-Level Flight, p. 7-2"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
