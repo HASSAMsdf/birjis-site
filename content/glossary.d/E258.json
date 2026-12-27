@@ -1,0 +1,4 @@
+[
+ {"id": "identification_tape", "en": "Identification tape (fluid line)", "ar": "شريط التعريف", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شريط بلون ورمز وكلمة يُلف على خط السوائل ليدل على ما فيه"},
+ {"id": "alloy_band", "en": "Alloy color band (tubing)", "ar": "حلقة لون السبيكة", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لون يُطلى على أنبوب الألومنيوم الصغير ليدل على سبيكته لا على السائل"}
+]

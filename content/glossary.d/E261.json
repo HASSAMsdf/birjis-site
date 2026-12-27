@@ -1,0 +1,23 @@
+[
+ {
+  "id": "oxygen_concentration_cell",
+  "en": "Oxygen concentration cell",
+  "ar": "خلية تركيز الأكسجين",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تآكل بين موضعين من المعدن نفسه يختلف الأكسجين عندهما"
+ },
+ {
+  "id": "polyurethane_finish",
+  "en": "Polyurethane finish",
+  "ar": "طلاء البولي يوريثان",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "skin_lap",
+  "en": "Skin lap (lap joint)",
+  "ar": "وصلة التراكب",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ حافة لوح فوق لوح"
+ }
+]

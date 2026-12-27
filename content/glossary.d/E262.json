@@ -1,0 +1,23 @@
+[
+ {
+  "id": "nonwoven_pad",
+  "en": "Nonwoven abrasive pad (nonmetallic)",
+  "ar": "وسادة كشط غير معدنية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ألياف تحمل حبيبات كاشطة، بلا فولاذ"
+ },
+ {
+  "id": "steel_wool",
+  "en": "Steel wool",
+  "ar": "صوف الفولاذ",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لا يُستعمل على الألومنيوم"
+ },
+ {
+  "id": "paint_stripper",
+  "en": "Paint stripper",
+  "ar": "مزيل الطلاء",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]
