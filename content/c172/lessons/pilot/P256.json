@@ -1,0 +1,341 @@
+{
+ "id": "P256",
+ "track": "pilot",
+ "section": 1,
+ "module": "P26",
+ "order": 256,
+ "title_ar": "خشونة المحرك والقدرة الجزئية",
+ "title_en": "Rough engine and partial power",
+ "acs": [
+  "IX.C"
+ ],
+ "level": "advanced",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يتصرف بالترتيب عند الخشونة: الطيران، ثم الاتجاه إلى مكان هبوط، ثم التشخيص.",
+  "أن يربط ما يراه (الدورات، تدفق الوقود، ضغط الزيت) بالمحاولة التي تناسبه في 172S.",
+  "أن يميّز الحالة التي لا محاولة فيها: ضغط زيت مفقود وحرارة ترتفع.",
+  "أن يعامل القدرة الباقية كقدرة مستعارة، ويخطط طريقاً فيه مكان هبوط دائماً."
+ ],
+ "objectives_en": [
+  "Act in order when the engine runs rough: fly, then head for a place to land, then diagnose.",
+  "Link what is seen (rpm, fuel flow, oil pressure) to the trial that fits it in a 172S.",
+  "Recognize the case with nothing to try: oil pressure gone and temperature rising.",
+  "Treat the remaining power as borrowed, and plan a path that always has a place to land."
+ ],
+ "summary_ar": "المحرك لم يتوقف، لكنه يهتز أو ضعف. هذه الحالة تخدع أكثر من التوقف الكامل. تتعلم ماذا تنظر إليه أولاً، وأي محاولة تناسب كل علامة في 172S، ومتى تتوقف عن المحاولة، وكيف تختار طريقك بقدرة قد تنتهي في أي لحظة.",
+ "summary_en": "The engine has not stopped, but it shakes or has become weak. This case misleads pilots more than a complete stop. You learn what to look at first, which trial fits each sign in a 172S, when to stop trying, and how to choose your path with power that may end at any moment.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طِر بالطائرة أولاً: ثبّت السرعة ووازن الطائرة، ثم أدر المقدمة نحو أقرب مكان هبوط مناسب، وبعدها ابحث عن السبب.\n\nالمحرك المتوقف يقرر عنك: ستهبط الآن. أما المحرك الذي يهتز أو يضعف فيترك القرار لك، وهنا الخطر. كل دقيقة يعملها تغريك بأن تكمل الرحلة. ويحذّر AFH من هذا بالضبط: حالات كثيرة كانت تكفيها هبطة احترازية هادئة، فأخّرها الطيار بالأمل حتى صارت هبوطاً اضطرارياً.\n\nالدرس P094 تكلم عن القدرة الناقصة بعد الإقلاع مباشرة، والدرس P095 عن التوقف الكامل. وهنا حالتنا: أنت في الطيران المستوي، والمحرك يعمل، لكنه ليس كما كان.",
+   "text_en": "Fly the airplane first: hold the speed and trim, then turn the nose toward the nearest suitable place to land, and only after that look for the cause.\n\nA stopped engine decides for you: you will land now. An engine that shakes or weakens leaves the decision to you, and that is the danger. Every minute it runs tempts you to finish the trip. The AFH warns of exactly this: in many cases a calm precautionary landing would have been enough, but the pilot delayed it with hope until it became a forced landing.\n\nLesson P094 spoke about reduced power just after takeoff, and lesson P095 about a complete stop. Here is our case: you are in level flight and the engine runs, but not as it did."
+  },
+  {
+   "type": "text",
+   "heading": "اسمان لما تحسّه",
+   "heading_en": "Two names for what you feel",
+   "text": "خشونة المحرك تعني أنه يهتز لأن احتراقه غير منتظم: أسطوانة لا تشتعل جيداً، أو خليط غير مناسب. والفقد الجزئي للقدرة (Partial power loss) يعني أنه يعطي أقل مما تطلب. قد يأتيان معاً، وقد يأتي أحدهما وحده: محرك سلس لكنه ضعيف، أو خشن وما زال قوياً.\n\nفي 172S مروحة ثابتة الخطوة، فالضعف يظهر مباشرة على عداد الدورات (rpm) دون أن تلمس الخانق (Throttle). ثم انظر إلى تدفق الوقود (Fuel flow) وضغط الزيت وحرارته. هذه القراءات تقول لك أي محاولة تختار.",
+   "text_en": "A rough engine shakes because its combustion is uneven: a cylinder does not fire well, or the mixture is unsuitable. A partial power loss means that it gives less than you ask for. They may come together, and one may come alone: an engine that is smooth but weak, or rough but still strong.\n\nThe 172S has a fixed-pitch propeller, so weakness shows directly on the rpm gauge without your touching the throttle. Then look at the fuel flow, the oil pressure and the oil temperature. These readings tell you which trial to choose."
+  },
+  {
+   "type": "steps",
+   "title": "الترتيب العام",
+   "title_en": "The general order",
+   "items": [
+    "السرعة أولاً، ثم وازن الطائرة لتخفّ يدك.",
+    "أدر المقدمة نحو أقرب مطار، واحفظ ارتفاعك، واعرف أي حقل تصل إليه الآن.",
+    "انظر قبل أن تلمس: الزيت، وتدفق الوقود، وكمية الوقود، وموضع مختار الوقود.",
+    "جرّب شيئاً واحداً يناسب ما رأيت.",
+    "أعطه وقتاً. إن لم يتحسن المحرك فأعد الذراع إلى مكانه، ثم انتقل إلى المحاولة التالية.",
+    "أخبر المراقبة أو التردد الذي أنت عليه، واهبط حتى لو عاد المحرك سلساً."
+   ],
+   "items_en": [
+    "Speed first, then trim, so that your hand is relieved.",
+    "Turn the nose toward the nearest airport, keep your altitude, and know which field you can reach now.",
+    "Look before you touch: the oil, the fuel flow, the fuel quantity and the position of the fuel selector.",
+    "Try one thing that fits what you saw.",
+    "Give it time. If the engine does not improve, put the control back where it was, then go on to the next trial.",
+    "Tell air traffic control or the frequency you are on, and land even if the engine becomes smooth again."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "علامة، ثم محاولة",
+   "heading_en": "A sign, then a trial",
+   "text": "هذا ما يذكره دليل 172S، بكلماتنا:\n\n• خشونة خفيفة، وكل القراءات عادية: الأرجح شمعة متسخة (Fouled spark plug). أدر المفتاح لحظة من BOTH إلى L ثم R لتتأكد: هبوط واضح في القدرة على جهة واحدة يدل على شمعة أو مغناطيس. أفقر الخليط إلى وضع الطيران الأفقي الموصى به وانتظر بضع دقائق. لم ينفع؟ جرّب خليطاً أغنى.\n• خشونة مفاجئة أو طرقعة: الأرجح المغناطيس. المفتاح يدلك على الجهة السليمة. جرّب قدرة أخرى وخليطاً أغنى لتبقى على BOTH. وإلا فابقَ على الجهة السليمة.\n• تدفق الوقود يهبط فجأة ثم تسقط القدرة، وفي الخزان وقود: مضخة المحرك. شغّل المضخة الكهربائية فوراً.\n• تدفق الوقود يتأرجح والقدرة تموج: بخار في الوقود. شغّل المضخة الكهربائية، واضبط الخليط حتى يسلس المحرك، وإن بقي التأرجح فبدّل إلى الخزان الآخر. وحين يستقر التدفق أطفئ المضخة.\n\nوبعد عطل الشمعة أو المغناطيس أو المضخة يطلب الدليل أن تنهي الرحلة وتُصلح الطائرة. واجعل هذا قاعدتك بعد كل خشونة لا تعرف سببها. ولتفاصيل المفتاح راجع الدرس P022. ولا تبحث هنا عن تسخين المكربن، فهذا المحرك يحقن الوقود. وإذا انسد مرشح الهواء بالجليد انفتح الباب البديل بالشفط (راجع الدرس E079).",
+   "text_en": "This is what the 172S manual says, in our words:\n\n• Slight roughness with all readings normal: most likely a fouled spark plug. Turn the key for a moment from BOTH to L and then R to check: a clear drop in power on one side points to a plug or a magneto. Lean the mixture to the recommended cruise setting and wait several minutes. No help? Try a richer mixture.\n• Sudden roughness or misfiring: most likely the magneto. The key shows you the good side. Try another power setting and a richer mixture so that you can stay on BOTH. If not, stay on the good side.\n• The fuel flow falls suddenly and then the power drops, with fuel in the tank: the engine-driven pump. Switch on the electric pump at once.\n• The fuel flow swings and the power surges: vapor in the fuel. Switch on the electric pump, set the mixture until the engine is smooth, and if the swinging stays, change to the other tank. When the flow is steady, switch the pump off.\n\nAfter a failed plug, magneto or pump the manual asks you to end the flight and have the airplane repaired. Make this your rule after any roughness whose cause you do not know. For the details of the key see lesson P022. Do not look for carburetor heat here, because this engine injects its fuel. If ice blocks the air filter, the alternate air door is opened by suction (see lesson E079)."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "حالة لا تُجرَّب",
+   "title_en": "A case with nothing to try",
+   "text": "ضغط الزيت اختفى وحرارته ترتفع في الوقت نفسه؟ لا تبحث عن محاولة. المحرك قد يقف قريباً. خفّض القدرة فوراً، واختر حقلك الآن، واستعمل أقل قدرة توصلك إليه.\n\nأما إذا أضاء تنبيه الزيت وبقي الضغط والحرارة طبيعيين فقد يكون العطل في الحساس أو في صمام تنظيم الضغط. ومع ذلك اهبط في أقرب مطار لتعرف.",
+   "text_en": "The oil pressure is gone and the temperature is rising at the same time? Do not look for something to try. The engine may stop soon. Reduce power at once, choose your field now, and use the least power that takes you there.\n\nIf the oil warning comes on but the pressure and the temperature stay normal, the fault may be in the sensor or in the pressure relief valve. Even so, land at the nearest airport to find out."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "engine_strip",
+   "caption": "ورق يسجّل المحرك: العلامة، ثم الذراع التي تجيبها",
+   "caption_en": "A paper that records the engine: the sign, then the control that answers it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "خشونة خفيفة والتدفق ثابت. على L تهبط الدورات كثيراً، وعلى R قليلاً. عد إلى BOTH، ثم أفقر الخليط وانتظر حتى يهدأ الخط.",
+     "text_en": "Slight roughness with a steady flow. On L the rpm drops a lot, and on R a little. Go back to BOTH, then lean the mixture and wait until the line calms down."
+    },
+    {
+     "at": 0.21,
+     "show": 0.385,
+     "text": "التدفق يسقط أولاً، ثم تتبعه الدورات. هذه مضخة المحرك. شغّل المضخة الكهربائية، فيعود التدفق ثم القدرة.",
+     "text_en": "The flow falls first, and then the rpm follows it. This is the engine-driven pump. Switch on the electric pump, and the flow returns and then the power."
+    },
+    {
+     "at": 0.4,
+     "show": 0.585,
+     "text": "التدفق والدورات يتأرجحان معاً: بخار في الوقود. المضخة أولاً، ثم الخليط، ثم الخزان الآخر إن بقي التأرجح.",
+     "text_en": "The flow and the rpm swing together: vapor in the fuel. The pump first, then the mixture, then the other tank if the swinging stays."
+    },
+    {
+     "at": 0.6,
+     "show": 0.755,
+     "text": "ضغط الزيت يختفي وحرارته ترتفع، والمحرك ما زال سلساً. لا محاولة هنا: خفّض القدرة واختر حقلك.",
+     "text_en": "The oil pressure disappears and its temperature rises, while the engine is still smooth. There is nothing to try here: reduce power and choose your field."
+    },
+    {
+     "at": 0.77,
+     "show": 0.985,
+     "text": "المحرك نفسه يقف في اللحظة نفسها فوق طريقين. فوق الغابة لا مكان، ومن حقل إلى حقل يوجد مكان دائماً.",
+     "text_en": "The same engine stops at the same moment on two routes. Over the forest there is no place, and from field to field there is always one."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "القدرة الباقية مستعارة",
+   "heading_en": "The remaining power is borrowed",
+   "text": "قل لنفسك: هذه القدرة ليست لي، وقد تُسحب في أي لحظة. فلا تشترِ بها مسافة، بل اشترِ بها خيارات.\n\n• احفظ الارتفاع ما دمت تستطيع. الارتفاع يبقى معك إذا ذهب المحرك.\n• لا ترسم خطاً مستقيماً إلى البيت فوق غابة أو مدينة. اختر طريقاً تمر فيه من حقل إلى حقل، حتى لو طال قليلاً.\n• لا تمد الاقتراب معتمداً على المحرك. ادخل عالياً قليلاً، ثم انزل بالقلابات حين تضمن المدرج.\n\nفي هذا المحرك الضعيف شيء جيد واحد: يعطيك وقتاً لتختار، وهذا ما لا يملكه من توقف محركه. لا تنفق هذا الوقت في الأمل.",
+   "text_en": "Tell yourself: this power is not mine, and it may be taken back at any moment. So do not buy distance with it, buy choices.\n\n• Keep the altitude as long as you can. Altitude stays with you if the engine goes.\n• Do not draw a straight line home over a forest or a city. Choose a path that takes you from field to field, even if it is a little longer.\n• Do not stretch the approach relying on the engine. Come in a little high, then come down with flaps when the runway is certain.\n\nOne thing about this weak engine is good: it gives you time to choose, and a pilot whose engine has stopped does not have that. Do not spend this time on hope."
+  },
+  {
+   "type": "text",
+   "heading": "إذا هبطت في حقل والمحرك ما زال يعمل",
+   "heading_en": "If you land in a field with the engine still running",
+   "text": "استفد من قدرته في الاقتراب، لكن لا تبنِ عليها. وينصح AFH عموماً بإطفاء المحرك وقطع الوقود قبل اللمس مباشرة. السبب أن محركاً متقلباً قد يدفعك فجأة في أسوأ لحظة، وأن المحرك الأبرد يقلل خطر الحريق. لكن قائمة 172S للهبوط الاحترازي تضع قطع الخليط وإطفاء المغانيط بعد اللمس، وقائمة طائرتك هي التي تُتبع. وأما اختيار الحقل نفسه فموضوع الدرس P254.",
+   "text_en": "Use its power in the approach, but do not build on it. The AFH generally advises switching the engine and the fuel off just before touchdown. The reason is that an unsteady engine may push you suddenly at the worst moment, and that a cooler engine lowers the fire risk. But the 172S checklist for a precautionary landing puts the mixture cutoff and the magnetos after touchdown, and the checklist of your airplane is the one to follow. Choosing the field itself is the subject of lesson P254."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: المغانيط، وشمعة الإشعال، ومضخة المحرك، ومفتاح المضخة الكهربائية",
+   "label_en": "On the model: the magnetos, a spark plug, the engine-driven pump and the switch of the electric pump",
+   "parts": [
+    "magnetos",
+    "spark_plug",
+    "engine_fuel_pump",
+    "fuel_pump_switch"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: شريط المحرك أولاً، ثم المفتاح، والخليط، والخانق، ومختار الوقود",
+   "label_en": "In the cockpit: the engine strip first, then the key, the mixture, the throttle and the fuel selector",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "ignition_switch",
+    "mixture",
+    "throttle",
+    "fuel_selector"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "المحرك يهتز فجأة. على L صار سلساً، وعلى R عاد يهتز بقوة. ماذا يعني هذا، وماذا تفعل؟",
+   "q_en": "The engine suddenly shakes. On L it became smooth, and on R it shook hard again. What does this mean, and what do you do?",
+   "a_ar": "على L يعمل المغناطيس الأيسر وحده، وهو السليم إذن، والعطل في الأيمن. جرّب قدرة أخرى وخليطاً أغنى لترى هل يمكن البقاء على BOTH. إن لم يمكن فابقَ على L واهبط في أقرب مطار.",
+   "a_en": "On L only the left magneto works, so it is the good one, and the fault is in the right one. Try another power setting and a richer mixture to see whether you can stay on BOTH. If not, stay on L and land at the nearest airport."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "القائمة والتدريب",
+   "title_en": "The checklist and the practice",
+   "text": "القائمة التي تعمل بها هي قائمة الطائرة التي تطير بها، وكلامنا للفهم فقط. لا تجرّب تبديل المغانيط أو إفقار الخليط وحدك لترى ما يحدث: التدريب على هذه الحالة مع مدرب، وعلى ارتفاع آمن. وانتبه لليد السريعة: بعد R يأتي OFF.",
+   "text_en": "The checklist to work with is the one of the airplane you are flying; what we say is only for understanding. Do not switch magnetos or lean the mixture alone just to see what happens: practice this case with an instructor and at a safe altitude. Beware of a fast hand: next to R comes OFF."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "• التشخيص قبل السرعة والاتجاه.\n• تحريك أربعة أشياء معاً، فلا تعرف ما الذي نفع.\n• إكمال الرحلة لأن المحرك «تحسّن».\n• خط مستقيم فوق أرض بلا حقول.\n\nالخلاصة: طِر، ثم اتجه، ثم انظر، ثم جرّب شيئاً واحداً يناسب العلامة. الزيت المفقود لا يُجرَّب معه شيء. وعامل كل دقيقة من المحرك كدقيقة مستعارة: انتقل بها من مكان هبوط إلى آخر حتى تصل.",
+   "text_en": "• Diagnosing before the speed and the direction.\n• Moving four things at once, so that you do not know which one helped.\n• Finishing the trip because the engine \"got better\".\n• A straight line over ground without fields.\n\nSummary: fly, then turn, then look, then try one thing that fits the sign. With the oil gone there is nothing to try. Treat every minute of the engine as a borrowed minute: use it to go from one landing place to the next until you arrive."
+  }
+ ],
+ "key_terms": [
+  "partial_power_loss",
+  "fouled_spark_plug",
+  "magneto",
+  "mixture",
+  "leaning",
+  "fuel_flow",
+  "engine_driven_fuel_pump",
+  "auxiliary_fuel_pump",
+  "precautionary_landing",
+  "forced_landing"
+ ],
+ "facts_used": [],
+ "parts": [
+  "engine_io360",
+  "magnetos",
+  "spark_plug",
+  "engine_fuel_pump",
+  "aux_fuel_pump",
+  "fuel_pump_switch"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "ignition_switch",
+  "mixture",
+  "throttle",
+  "fuel_selector"
+ ],
+ "quiz": [
+  {
+   "q_ar": "المحرك صار خشناً في الطيران المستوي. ما أول عمل؟",
+   "q_en": "The engine has become rough in level flight. What is the first action?",
+   "choices_ar": [
+    "تبديل المفتاح إلى L",
+    "إغناء الخليط",
+    "تثبيت السرعة والتوجه نحو أقرب مكان هبوط",
+    "قراءة القائمة كاملة"
+   ],
+   "choices_en": [
+    "Turning the key to L",
+    "Enriching the mixture",
+    "Holding the speed and heading for the nearest place to land",
+    "Reading the whole checklist"
+   ],
+   "answer": 2,
+   "explain_ar": "الطيران أولاً ثم الاتجاه. التشخيص يأتي بعدهما، وأنت تقترب من مكان آمن.",
+   "explain_en": "Fly first, then the direction. Diagnosis comes after them, while you get closer to a safe place."
+  },
+  {
+   "q_ar": "تدفق الوقود هبط فجأة، وبعده سقطت القدرة، وفي الخزان وقود كافٍ. ما المحاولة المناسبة في 172S؟",
+   "q_en": "The fuel flow fell suddenly, then the power dropped, and there is enough fuel in the tank. Which trial fits in a 172S?",
+   "choices_ar": [
+    "تشغيل المضخة الكهربائية فوراً",
+    "إفقار الخليط والانتظار بضع دقائق",
+    "تبديل المفتاح إلى R",
+    "فتح تسخين المكربن"
+   ],
+   "choices_en": [
+    "Switching on the electric fuel pump at once",
+    "Leaning the mixture and waiting several minutes",
+    "Turning the key to R",
+    "Opening the carburetor heat"
+   ],
+   "answer": 0,
+   "explain_ar": "هذه علامة عطل مضخة المحرك، والمضخة الكهربائية تقوم مقامها. ولا مكربن في هذا المحرك.",
+   "explain_en": "This is the sign of a failed engine-driven pump, and the electric pump takes its place. This engine has no carburetor."
+  },
+  {
+   "q_ar": "ضغط الزيت صفر وحرارته ترتفع. ماذا تجرّب؟",
+   "q_en": "The oil pressure is zero and the temperature is rising. What do you try?",
+   "choices_ar": [
+    "خليطاً أغنى حتى يبرد المحرك",
+    "المغناطيس الأيسر ثم الأيمن",
+    "قدرة كاملة للوصول بسرعة إلى البيت",
+    "لا شيء: أخفض القدرة وأختار حقلاً وأستعمل أقل قدرة توصلني"
+   ],
+   "choices_en": [
+    "A richer mixture until the engine cools",
+    "The left magneto and then the right",
+    "Full power to get home quickly",
+    "Nothing: I reduce power, choose a field and use the least power that takes me there"
+   ],
+   "answer": 3,
+   "explain_ar": "المحرك قد يقف قريباً، ولا ذراع في القمرة تعيد الزيت.",
+   "explain_en": "The engine may stop soon, and no control in the cockpit brings the oil back."
+  },
+  {
+   "q_ar": "المحرك ضعيف لكنه يعمل. أي طريق أفضل؟",
+   "q_en": "The engine is weak but running. Which path is better?",
+   "choices_ar": [
+    "الأقصر إلى البيت، ولو فوق غابة واسعة",
+    "الذي يمر من حقل إلى حقل نحو أقرب مطار، ولو طال قليلاً",
+    "الدوران في المكان حتى يتحسن المحرك",
+    "الأخفض، ليكون الهبوط أقرب"
+   ],
+   "choices_en": [
+    "The shortest one home, even over a wide forest",
+    "The one that goes from field to field toward the nearest airport, even if a little longer",
+    "Circling in place until the engine improves",
+    "The lowest one, so that the landing is nearer"
+   ],
+   "answer": 1,
+   "explain_ar": "القدرة مستعارة. إذا سُحبت الآن فالمهم أن يكون تحتك مكان تصل إليه.",
+   "explain_en": "The power is borrowed. If it is taken back now, what matters is that a place you can reach lies below."
+  },
+  {
+   "q_ar": "بعد إفقار الخليط عاد المحرك سلساً. ماذا تفعل؟",
+   "q_en": "After you leaned the mixture the engine is smooth again. What do you do?",
+   "choices_ar": [
+    "أكمل الرحلة كما كانت",
+    "أطفئ المحرك وأعيد تشغيله للتأكد",
+    "أهبط وأطلب فحصه، لأن السبب ما زال فيه",
+    "أعود إلى خليط أغنى من البداية"
+   ],
+   "choices_en": [
+    "Continue the trip as planned",
+    "Shut the engine down and restart it to make sure",
+    "Land and ask for an inspection, because the cause is still there",
+    "Go back to a richer mixture from the start"
+   ],
+   "answer": 2,
+   "explain_ar": "المحاولة أزالت العرض، لا السبب. وفني الصيانة هو من يجد السبب.",
+   "explain_en": "The trial removed the symptom, not the cause. It is the mechanic who finds the cause."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Types of Emergency Landings, p. 18-1 (precautionary landings delayed by wishful thinking); p. 18-4 (power of an irregularly running engine; engine and fuel off just before touchdown); Figure 18-11, p. 18-16 (rough engine, loss of rpm, loss of fuel pressure: causes and actions)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Emergency Approaches and Landings (Simulated), p. 9-29 (critical items: selector, quantity, pump, mixture, magneto switch)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IX, Task C, K1, p. 53 (causes of partial or complete power loss)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Rough Engine Operation or Loss of Power, pp. 3-31 to 3-33; Precautionary Landing With Engine Power, p. 3-8; Excessive Fuel Vapor, p. 3-13; Icing, p. 3-12 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Rough Engine Operation or Loss of Power, p. 3-20 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الترتيب العام: السرعة، ثم الاتجاه، ثم النظر، ثم محاولة واحدة تُعاد إن لم تنفع.",
+   "reason": "الأجزاء من AFH ومن دليل 172S، لكن جمعها في ست خطوات وفكرة «محاولة واحدة في كل مرة» ترتيب تعليمي منا، وينتظر مراجعة مدرب."
+  },
+  {
+   "claim_ar": "الدخول أعلى قليلاً ثم النزول بالقلابات حين يُضمن المدرج مع محرك ضعيف.",
+   "reason": "تطبيق منا لفكرة AFH ص 18-4 على محرك لا يُعتمد عليه، وينتظر مراجعة مدرب."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

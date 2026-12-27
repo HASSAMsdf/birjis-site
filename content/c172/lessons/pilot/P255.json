@@ -1,0 +1,382 @@
+{
+ "id": "P255",
+ "track": "pilot",
+ "section": 1,
+ "module": "P26",
+ "order": 255,
+ "title_ar": "الهبوط الاضطراري على الماء",
+ "title_en": "Ditching",
+ "acs": [
+  "IX.B",
+  "IX.D"
+ ],
+ "level": "advanced",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يميّز بين العباب والموج القصير، ويعرف وجه الموجة من ظهرها.",
+  "أن يختار اتجاه الهبوط على الماء من الريح والعباب معاً، لا من الريح وحدها.",
+  "أن يشرح لماذا يلمس الماء في 172S بوضعية مستوية ونزول ثابت، بلا تسوية.",
+  "أن يرتب ما قبل اللمس وما بعده: الأبواب، والنافذة، والخروج، ثم نفخ السترة في الخارج."
+ ],
+ "objectives_en": [
+  "Tell swell from short waves, and know the face of a wave from its back.",
+  "Choose the ditching heading from wind and swell together, not from the wind alone.",
+  "Explain why a 172S touches the water in a level attitude with a steady descent and no flare.",
+  "Put in order what comes before and after touchdown: the doors, the window, getting out, and then inflating the vest outside."
+ ],
+ "summary_ar": "الماء يبدو أوسع حقل، لكنه يتحرك. تتعلم كيف تقرأ العباب والريح لتختار اتجاهك، وكيف تلمس الماء بطائرة لها عجلات ثابتة وجناح عالٍ، ولماذا تُحرَّر الأبواب قبل اللمس ولا تُنفخ السترة إلا في الخارج.",
+ "summary_en": "Water looks like the widest field of all, but it moves. You learn to read the swell and the wind to choose your heading, how to touch the water in an airplane with fixed wheels and a high wing, and why the doors are unlatched before touchdown and the vest is inflated only outside.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طِر بالطائرة أولاً: السرعة ثم الاتجاه، قبل القائمة وقبل الراديو.\n\nأنت فوق الماء والشاطئ أبعد من مدى انزلاقك. الماء تحتك واسع بلا أسلاك ولا أشجار، فيبدو سهلاً. لكنه ليس أرضاً: سطحه يصعد وينزل، وارتفاعك فوقه يصعب تقديره، والطائرة لا تبقى طافية طويلاً. فالنجاة فيه عملان: لمسة صحيحة، ثم خروج سريع.\n\nالدرس P095 شرح الهبوط الاضطراري كله، والدرس P098 ذكر عدة النجاة (Survival kit). وهنا ننظر إلى حالة واحدة: الهبوط الاضطراري على الماء (Ditching).",
+   "text_en": "Fly the airplane first: the speed and then the direction, before the checklist and before the radio.\n\nYou are over water and the shore is farther than your glide range. The water below is wide, without wires or trees, so it looks easy. But it is not land: its surface rises and falls, your height above it is hard to judge, and the airplane does not stay afloat for long. So surviving here is two jobs: a correct touchdown, then a quick exit.\n\nLesson P095 explained the whole emergency landing, and lesson P098 mentioned the survival kit. Here we look at one case: ditching, the emergency landing on water."
+  },
+  {
+   "type": "text",
+   "heading": "قرّر والمحرك يعمل",
+   "heading_en": "Decide while the engine runs",
+   "text": "إذا تأكدت أن الشاطئ لا يُبلغ، فاهبط على الماء قبل أن ينفد الوقود، لا بعده. القدرة هنا تساوي الكثير: بها تختار مكانك، وتنزل ببطء ثابت، وتصحح. ومن ينتظر آخر قطرة يهبط بلا شيء من هذا.\n\nوإن رأيت سفينة فاهبط قربها. وقل في ندائك أين أنت وكم شخصاً معك، فمن يبحث عنك يبحث عن شيء صغير في مكان واسع.",
+   "text_en": "If you are sure that the shore cannot be reached, ditch before the fuel runs out, not after. Power is worth a great deal here: with it you choose your place, descend slowly and steadily, and correct. A pilot who waits for the last drop lands with none of this.\n\nIf you see a ship, ditch near it. Say in your call where you are and how many people are with you, because those who look for you are looking for something small in a wide place."
+  },
+  {
+   "type": "text",
+   "heading": "البحر يتكلم بلغتين",
+   "heading_en": "The sea speaks two languages",
+   "text": "الأولى العباب (Swell): موج طويل واسع يأتي من اضطراب بعيد، ويحفظ اتجاهه حتى لو هبت الريح هنا من جهة أخرى. والثانية الموج القصير الذي ترسمه الريح المحلية، ومعه خطوط بيضاء طويلة على السطح تمتد مع الريح. العباب يريك شكل السطح الذي ستهبط عليه، والموج القصير يريك الريح.\n\nللموجة جانبان. وجه الموجة (Swell face) هو الجانب المقابل لك، الصاعد أمامك كجدار. وظهرها هو الجانب البعيد عنك بعد القمة، ينزل أمامك. احفظ قاعدة واحدة: تجنّب الوجه. من يصطدم به قد يتوقف بعنف، أو يُقذف في الهواء فيسقط على الموجة التالية.",
+   "text_en": "The first is the swell: long, wide waves that come from a distant disturbance and keep their direction even if the wind here blows from another side. The second is the short chop drawn by the local wind, and with it long white streaks on the surface that run along the wind. The swell shows you the shape of the surface you will land on, and the chop shows you the wind.\n\nA wave has two sides. The swell face is the side toward you, rising ahead of you like a wall. Its back is the side away from you, past the crest, and it falls away ahead of you. Remember one rule: avoid the face. Whoever hits it may stop violently, or be thrown into the air and drop onto the next wave."
+  },
+  {
+   "type": "text",
+   "heading": "أي اتجاه؟",
+   "heading_en": "Which heading?",
+   "text": "تعلمت أن تهبط مواجهاً للريح. على الماء قد يكون هذا خطأ: إذا جاء العباب من جهة الريح، فإن الهبوط في وجهها يضعك أمام وجه كل موجة. لذلك تقول قائمة 172S شيئين:\n\n• ريح خفيفة وعباب كبير: اهبط موازياً لخطوط العباب. هكذا يبقى الماء تحت طول الطائرة شبه مستوٍ، واللمس على القمة أو على ظهر الموجة أفضل. وللخط الواحد اتجاهان، فخذ الذي تأتي فيه الريح إلى وجهك أكثر.\n• ريح شديدة وبحر هائج: اهبط مواجهاً للريح، لأن السرعة على الماء تنخفض كثيراً. وحاول مع ذلك أن تلمس بعد القمة، على ظهر الموجة.\n\nوإذا اختلط عبابان فوازِ الأكبر. ثم ابحث أمامك عن بقعة فيها ظلال أقل ورغوة أقل.",
+   "text_en": "You learned to land into the wind. On water this can be a mistake: if the swell comes from the same side as the wind, landing into the wind puts you against the face of every wave. So the 172S checklist says two things:\n\n• Light wind and heavy swell: land parallel to the lines of the swell. The water under the length of the airplane then stays almost level, and touching down on the crest or on the back of the wave is better. One line has two directions, so take the one that brings the wind more onto your nose.\n• High wind and heavy sea: land into the wind, because the speed over the water drops a great deal. Even so, try to touch down past the crest, on the back of the wave.\n\nIf two swells are mixed, land parallel to the larger. Then look ahead for a patch with fewer shadows and less foam."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "ditch_heading",
+   "caption": "البحر من فوق ومن الجانب: أين يضعك كل اتجاه؟",
+   "caption_en": "The sea from above and from the side: where does each heading put you?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "خطوط العباب تنزل من أعلى الصورة، والريح الخفيفة من الجهة نفسها تقريباً. الوجه هو الجانب المقابل لك، والظهر بعد القمة.",
+     "text_en": "The lines of the swell come down from the top of the picture, and the light wind from almost the same side. The face is the side toward you, and the back is past the crest."
+    },
+    {
+     "at": 0.17,
+     "show": 0.345,
+     "text": "واجهت الريح وحدها. فجاءك الماء كجدار صاعد، وأصابت الطائرة وجه الموجة. هذا ما تتجنبه.",
+     "text_en": "You faced only the wind. So the water came at you like a rising wall, and the airplane hit the face of the wave. This is what you avoid."
+    },
+    {
+     "at": 0.37,
+     "show": 0.545,
+     "text": "وازِ الخطوط. لها اتجاهان، فخذ الذي يقترب من الريح أكثر. من الخلف ترى الموجة تمر تحتك، وأنت على القمة.",
+     "text_en": "Turn parallel to the lines. There are two directions, so take the one closer to the wind. From behind you see the wave pass under you while you are on the crest."
+    },
+    {
+     "at": 0.56,
+     "show": 0.7,
+     "text": "نزول بطيء ثابت ووضعية مستوية حتى الماء، والباب محرَّر. من يسوّي عالياً يسقط من ارتفاع لم يقدّره.",
+     "text_en": "A slow, steady descent in a level attitude all the way to the water, with the door unlatched. A pilot who flares high drops from a height he misjudged."
+    },
+    {
+     "at": 0.77,
+     "show": 0.98,
+     "text": "يستقر الجناح على السطح والمقصورة تحته. يخرج الاثنان من الباب أولاً، ثم تُنفخ السترة بعيداً عن الطائرة.",
+     "text_en": "The wing settles on the surface with the cabin below it. Both people get out through the door first, and then the vests are inflated clear of the airplane."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ترتيب قائمة 172S والمحرك يعطي قدرة، بكلماتنا",
+   "title_en": "The order of the 172S checklist with power available, in our words",
+   "items": [
+    "الراديو: Mayday على {{fact:com.emergency_vhf}} مع مكانك ونيتك، والمرسل المجيب على {{fact:xpdr.emergency_code}}.",
+    "الأشياء الثقيلة في حجرة الأمتعة: ثبّتها، أو ارمها إن أمكن.",
+    "ظهور المقاعد: في أقصى وضع قائم.",
+    "المقاعد والأحزمة: مقفلة ومشدودة.",
+    "القلابات: من {{fact:flaps.setting_20}} إلى الكاملة.",
+    "القدرة: اضبطها على نزول ثابت قدره {{fact:ditch.power_descent}} عند {{fact:ditch.power_speed}}.",
+    "الاقتراب: الاتجاه الذي اخترته من الريح والعباب.",
+    "بابا المقصورة: حرّر مزلاجيهما.",
+    "اللمس: وضعية مستوية، ومعدل النزول نفسه حتى الماء.",
+    "الوجه: احمه لحظة اللمس بمعطف مطوي.",
+    "جهاز ELT: شغّله.",
+    "الخروج: من البابين. إن لم ينفتحا فافتح النافذة ودع الماء يدخل حتى يتساوى الضغط.",
+    "السترات والطوف: انفخها بعد أن تبتعد عن الطائرة."
+   ],
+   "items_en": [
+    "Radio: Mayday on {{fact:com.emergency_vhf}} with your place and your intention, and the transponder on {{fact:xpdr.emergency_code}}.",
+    "Heavy objects in the baggage area: secure them, or throw them out if possible.",
+    "Seat backs: as upright as they go.",
+    "Seats and belts: locked and tight.",
+    "Flaps: from {{fact:flaps.setting_20}} to full.",
+    "Power: set it for a steady descent of {{fact:ditch.power_descent}} at {{fact:ditch.power_speed}}.",
+    "Approach: the heading you chose from wind and swell.",
+    "Both cabin doors: unlatch them.",
+    "Touchdown: a level attitude, with the same rate of descent all the way to the water.",
+    "Face: protect it at touchdown with a folded coat.",
+    "ELT: switch it on.",
+    "Getting out: through the doors. If they do not open, open the window and let the water in until the pressure is equal.",
+    "Vests and raft: inflate them once you are clear of the airplane."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا بلا تسوية؟",
+   "heading_en": "Why no flare?",
+   "text": "على المدرج ترفع الأنف قبل اللمس، وهذه هي التسوية (Round out). على الماء لا تفعل ذلك في 172S، لأنك لا تعرف متى. سطح الماء الأملس لا يعطي عينك شيئاً تقيس عليه، فيسوّي الطيار عالياً ثم يسقط، أو لا يسوّي أبداً ويدخل الماء بأنفه. النزول البطيء الثابت يلغي السؤال: تنتظر الماء حتى يأتي.\n\nستقرأ في أدلة عامة أن الأنف يُرفع قليلاً عند الماء. الحكم لقائمة الطائرة التي تطير بها.\n\nوبلا محرك لا تستطيع أن تثبت نزولاً بطيئاً. تذكر القائمة عندها {{fact:speed.emergency_landing_noflap}} والقلابات مرفوعة، أو {{fact:speed.emergency_landing_flaps}} مع {{fact:flaps.setting_10}} فقط، لأن قلابات أقل تعطي وضعية أنسب للماء.",
+   "text_en": "On a runway you raise the nose before touchdown, and this is the round out, or flare. On water you do not do this in a 172S, because you do not know when. A smooth water surface gives your eye nothing to measure by, so the pilot flares too high and then drops, or never flares and goes in nose first. A slow, steady descent removes the question: you wait for the water to come.\n\nYou will read in general guides that the nose is raised a little at the water. The judge is the checklist of the airplane you are flying.\n\nWithout an engine you cannot hold a slow descent. The checklist then gives {{fact:speed.emergency_landing_noflap}} with the flaps up, or {{fact:speed.emergency_landing_flaps}} with only {{fact:flaps.setting_10}}, because less flap gives a better attitude for the water."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "السترة تُنفخ في الخارج",
+   "title_en": "The vest is inflated outside",
+   "text": "البس سترة النجاة (Flotation gear) قبل اللمس، ولا تنفخها داخل المقصورة. إذا دخل الماء وأنت في سترة منفوخة، فقد ترفعك نحو السقف وتبعدك عن الباب. قل هذا لراكبك قبل الرحلة فوق الماء، لا وأنت تهبط (راجع الدرس P192).",
+   "text_en": "Put the life vest on before touchdown, and do not inflate it in the cabin. If water comes in while you wear an inflated vest, it may lift you toward the ceiling and away from the door. Tell your passenger this before a flight over water, not while you are coming down (see lesson P192)."
+  },
+  {
+   "type": "text",
+   "heading": "بعد أن تتوقف، في السيسنا 172S",
+   "heading_en": "After it stops, in the Cessna 172S",
+   "text": "الجناحان وخزاناتهما يطفوان، خصوصاً إذا كانت الخزانات شبه فارغة، وقد يعطيانك بضع دقائق. لكن الجناح هنا فوق رأسك. فقد يستقر الجناح على سطح الماء وتكون المقصورة تحته مباشرة. لا تنتظر أن تطفو كقارب: اعرف طريقك إلى الباب واخرج.\n\nيُحرَّر المزلاج قبل اللمس حتى لا يبقى أمامك إلا دفع الباب. لكن الماء في الخارج قد يضغط عليه فيبقيه مغلقاً، وهنا تنفع النافذة: حين يدخل الماء يتساوى الضغط على الجانبين فينفتح الباب.\n\nوصحح الانجراف بالدفة قبل اللمس مباشرة إن استطعت. الطائرة ذات الجناح العالي غير ثابتة على الماء في الريح الجانبية، وقد تميل على جنبها.",
+   "text_en": "The wings and their tanks float, especially if the tanks are nearly empty, and they may give you several minutes. But here the wing is above your head. So the wing may settle on the surface with the cabin just below it. Do not expect it to float like a boat: know your way to the door and get out.\n\nThe latch is released before touchdown so that all you have left to do is push the door. But the water outside may press on it and hold it shut, and here the window helps: when water comes in, the pressure on both sides becomes equal and the door opens.\n\nTake out the drift with the rudder just before touchdown if you can. A high-wing airplane is unstable on the water in a crosswind and may roll onto its side."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: مقبض الباب، والنافذة التي تُفتح، والخزان في الجناح، وجهاز ELT",
+   "label_en": "On the model: the door handle, the window that opens, the tank in the wing, and the ELT",
+   "parts": [
+    "door_handle_interior",
+    "door_window",
+    "fuel_tank",
+    "elt"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: مفتاح تردد الطوارئ، والخانق الذي يثبت النزول، وذراع القلابات، ومفتاح ELT",
+   "label_en": "In the cockpit: the emergency frequency key, the throttle that holds the descent, the flap lever and the ELT switch",
+   "panel": "nxi",
+   "hotspots": [
+    "com_ff_transfer",
+    "throttle",
+    "flap_lever_indicator",
+    "elt_remote"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "ريح خفيفة من الشمال، وعباب كبير يأتي من الشمال أيضاً. خطوطه تمتد من الشرق إلى الغرب. إلى أين تهبط؟",
+   "q_en": "A light wind from the north, and a heavy swell that also comes from the north. Its lines run from east to west. Which way do you ditch?",
+   "a_ar": "شرقاً أو غرباً، موازياً للخطوط. الهبوط شمالاً يواجه الريح الخفيفة، لكنه يضعك أمام وجوه الموج. والريح هنا جانبية في الاتجاهين بالتساوي، فاختر الأقرب إلى سفينة أو شاطئ.",
+   "a_en": "East or west, parallel to the lines. Ditching northward faces the light wind, but it puts you against the faces of the waves. The wind here is a crosswind equally in both directions, so choose the one nearer to a ship or a shore."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "القائمة والتدريب",
+   "title_en": "The checklist and the practice",
+   "text": "القائمة التي تعمل بها هي قائمة الطائرة التي تطير بها، وكلامنا للفهم فقط. الهبوط على الماء لا يُجرَّب. ما تتدرب عليه مع مدربك هو النزول الثابت على ارتفاع آمن، والقرار، ومعرفة طريقك إلى الباب والمقبض والطائرة واقفة.",
+   "text_en": "The checklist to work with is the one of the airplane you are flying; what we say is only for understanding. Ditching is not something to try out. What you practice with your instructor is the steady descent at a safe height, the decision, and knowing your way to the door and its handle while the airplane is parked."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "• مواجهة الريح دون النظر إلى العباب.\n• الانتظار حتى ينفد الوقود.\n• تسوية عالية فوق ماء أملس.\n• نسيان مزلاج الباب، أو نفخ السترة في المقصورة.\n\nالخلاصة: قرّر والقدرة في يدك. اقرأ العباب ثم الريح، ووازِ الخطوط في الريح الخفيفة، وتجنّب وجه الموجة دائماً. انزل ببطء ثابت ووضعية مستوية والأبواب محرَّرة. ثم اخرج، ثم انفخ السترة.",
+   "text_en": "• Facing the wind without looking at the swell.\n• Waiting until the fuel is gone.\n• A high flare over smooth water.\n• Forgetting the door latch, or inflating the vest in the cabin.\n\nSummary: decide while you have power in your hand. Read the swell and then the wind, land parallel to the lines in a light wind, and always avoid the face of a wave. Come down slowly and steadily in a level attitude with the doors unlatched. Then get out, then inflate the vest."
+  }
+ ],
+ "key_terms": [
+  "ditching",
+  "swell",
+  "swell_face",
+  "forced_landing",
+  "precautionary_landing",
+  "flotation_gear",
+  "flare",
+  "elt",
+  "emergency_frequency",
+  "squawk_code"
+ ],
+ "facts_used": [
+  "com.emergency_vhf",
+  "xpdr.emergency_code",
+  "flaps.setting_20",
+  "ditch.power_descent",
+  "ditch.power_speed",
+  "speed.emergency_landing_noflap",
+  "speed.emergency_landing_flaps",
+  "flaps.setting_10"
+ ],
+ "parts": [
+  "cabin_door",
+  "door_handle_interior",
+  "door_window",
+  "fuel_tank",
+  "elt",
+  "wing"
+ ],
+ "cockpit": [
+  "com_ff_transfer",
+  "throttle",
+  "flap_lever_indicator",
+  "elt_remote"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما وجه الموجة، ولماذا تتجنبه؟",
+   "q_en": "What is the face of a swell, and why do you avoid it?",
+   "choices_ar": [
+    "الجانب الذي تضربه الشمس، لأنه يبهر العين",
+    "الجانب المقابل لك الصاعد أمامك، لأن الطائرة تصطدم به",
+    "أعلى نقطة في الموجة، لأنها ضيقة",
+    "الجانب البعيد عنك بعد القمة، لأنه ينزل"
+   ],
+   "choices_en": [
+    "The side lit by the sun, because it dazzles the eye",
+    "The side toward you, rising ahead of you, because the airplane runs into it",
+    "The highest point of the wave, because it is narrow",
+    "The side away from you past the crest, because it falls"
+   ],
+   "answer": 1,
+   "explain_ar": "الوجه كجدار صاعد أمامك. اللمس عليه يوقف الطائرة بعنف أو يقذفها نحو الموجة التالية.",
+   "explain_en": "The face is like a rising wall ahead of you. Touching down on it stops the airplane violently or throws it toward the next wave."
+  },
+  {
+   "q_ar": "ريح خفيفة وعباب كبير. أي اتجاه تذكر قائمة 172S؟",
+   "q_en": "A light wind and a heavy swell. Which heading does the 172S checklist give?",
+   "choices_ar": [
+    "مواجهاً للريح دائماً",
+    "مع الريح لتصل إلى الشاطئ",
+    "نحو وجه أكبر موجة",
+    "موازياً لخطوط العباب"
+   ],
+   "choices_en": [
+    "Always into the wind",
+    "With the wind, to reach the shore",
+    "Toward the face of the largest wave",
+    "Parallel to the lines of the swell"
+   ],
+   "answer": 3,
+   "explain_ar": "موازاة العباب تبقي الماء تحت الطائرة شبه مستوٍ. ومواجهة الريح للريح الشديدة والبحر الهائج.",
+   "explain_en": "Landing parallel to the swell keeps the water under the airplane almost level. Into the wind is for high winds and heavy seas."
+  },
+  {
+   "q_ar": "لماذا لا تسوّي قبل لمس الماء في 172S؟",
+   "q_en": "Why do you not flare before touching the water in a 172S?",
+   "choices_ar": [
+    "لأن الارتفاع فوق الماء يصعب تقديره، والنزول البطيء الثابت لا يحتاج إلى تقديره",
+    "لأن القلابات لا تعمل فوق الماء",
+    "لأن الأنف العالي يمنع الراديو",
+    "لأن السرعة يجب أن تكون عالية عند اللمس"
+   ],
+   "choices_en": [
+    "Because height above water is hard to judge, and a slow steady descent does not need it",
+    "Because the flaps do not work over water",
+    "Because a high nose blocks the radio",
+    "Because the speed must be high at touchdown"
+   ],
+   "answer": 0,
+   "explain_ar": "التسوية المبكرة فوق سطح أملس تنتهي بسقوط من ارتفاع. القائمة تثبت معدل النزول حتى الماء.",
+   "explain_en": "An early flare over a smooth surface ends in a drop from height. The checklist holds the rate of descent all the way to the water."
+  },
+  {
+   "q_ar": "توقفت الطائرة والباب لا ينفتح رغم تحرير مزلاجه. ماذا تفعل؟",
+   "q_en": "The airplane has stopped, and the door does not open although its latch is released. What do you do?",
+   "choices_ar": [
+    "تنفخ السترة لتدفع الباب بها",
+    "تنتظر حتى تطفو الطائرة أعلى",
+    "تفتح النافذة وتدع الماء يدخل حتى يتساوى الضغط، ثم تدفع الباب",
+    "تشغّل المحرك من جديد"
+   ],
+   "choices_en": [
+    "Inflate the vest to push the door with it",
+    "Wait until the airplane floats higher",
+    "Open the window and let the water in until the pressure is equal, then push the door",
+    "Start the engine again"
+   ],
+   "answer": 2,
+   "explain_ar": "الماء في الخارج يضغط على الباب. حين يمتلئ الداخل يزول الفرق فينفتح.",
+   "explain_en": "The water outside presses on the door. When the inside fills, the difference is gone and it opens."
+  },
+  {
+   "q_ar": "متى تنفخ سترة النجاة؟",
+   "q_en": "When do you inflate the life vest?",
+   "choices_ar": [
+    "قبل الإقلاع فوق الماء",
+    "بعد أن تخرج وتبتعد عن الطائرة",
+    "عند لمس الماء مباشرة",
+    "حين تحرر مزلاج الباب"
+   ],
+   "choices_en": [
+    "Before takeoff over water",
+    "After you are out and clear of the airplane",
+    "At the moment of touching the water",
+    "When you unlatch the door"
+   ],
+   "answer": 1,
+   "explain_ar": "هذا آخر بند في القائمة. السترة المنفوخة في الداخل قد تعيقك عن الباب.",
+   "explain_en": "This is the last item of the checklist. A vest inflated inside may keep you from the door."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "Paragraph 6-3-3, Ditching Procedures, pp. 6-3-3 to 6-3-8 (Figures 6-3-1 to 6-3-5: swell, face and back, parallel heading, wind streaks, power, high-wing airplanes)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Paragraph 6-3-2, Obtaining Emergency Assistance, pp. 6-3-2 to 6-3-3 (the message; ditch near a surface vessel)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Types of Emergency Landings, p. 18-1; Water (Ditching) and Snow, p. 18-7"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IX, Task B, p. 52, and Task D, K3c Overwater operations, p. 54"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Ditching, pp. 3-8 to 3-9; Forced Landings, p. 3-24 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Ditching, p. 3-6 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام الاقتراب إلى الماء مع القدرة: السرعة ومعدل النزول.",
+   "reason": "مقروءة من NAV3-IM ص 3-8 ومطابقة لـIM ص 3-6، وتنتظر تأكيد مراجع بشري؛ والحكم لقائمة POH للطائرة نفسها."
+  },
+  {
+   "claim_ar": "وضعية اللمس: مستوية وبنزول ثابت في 172S.",
+   "reason": "دليل 172S يطلب وضعية مستوية بلا تسوية، وAIM ص 6-3-7 يصف عموماً أنفاً مرفوعاً قرب الانهيار. أخذنا بدليل الطائرة وذكرنا الفرق في الدرس."
+  },
+  {
+   "claim_ar": "السترة المنفوخة في المقصورة قد ترفع لابسها وتعيقه.",
+   "reason": "القائمة تقول فقط أن تُنفخ بعد الابتعاد عن الطائرة؛ والسبب شرح منا بالمنطق الفيزيائي، ينتظر مرجعاً."
+  },
+  {
+   "claim_ar": "المصطلحات العربية: العباب، ووجه الموجة.",
+   "reason": "اقتراحنا؛ تنتظر المطابقة مع المعجم الموحد."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

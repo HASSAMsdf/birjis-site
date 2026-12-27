@@ -1,0 +1,352 @@
+{
+ "id": "P258",
+ "track": "pilot",
+ "section": 1,
+ "module": "P26",
+ "order": 258,
+ "title_ar": "انسداد أنبوب بيتو أو الفتحة الساكنة",
+ "title_en": "Blocked pitot tube or static port",
+ "acs": [
+  "IX.C"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يعدّ الأجهزة التي تكذب، فيعرف هل الانسداد في أنبوب بيتو أم في الفتحة الساكنة.",
+  "أن يقول اتجاه خطأ السرعة في الصعود وفي النزول لكل حالة.",
+  "أن يتعرف على الانسداد الجزئي الذي لا يظهر إلا في النزول.",
+  "أن يلخّص قائمة 172S لانسداد المصدر الساكن بترتيبها، ويشرح سبب كل خطوة.",
+  "أن يعرف لماذا لا يكفي أن تتفق الشاشة مع الأجهزة الاحتياطية."
+ ],
+ "objectives_en": [
+  "Count the instruments that lie, and so know whether the blockage is in the pitot tube or in the static port.",
+  "Say which way the airspeed is wrong in a climb and in a descent for each case.",
+  "Recognize the partial blockage that shows itself only in the descent.",
+  "Summarize the 172S checklist for a blocked static source in its order, and explain the reason for each step.",
+  "Know why it is not enough that the screen agrees with the standby instruments."
+ ],
+ "summary_ar": "أرقام الشاشة تبدو سليمة وهي خاطئة. هنا تتعلم أن تسأل: كم جهازاً يكذب، وفي أي اتجاه، وأنت تصعد أو تنزل؟ ثم تفتح المصدر البديل في السيسنا 172S بالترتيب، وتعرف ماذا تتوقع أن ترى حين تعود الأجهزة إلى الحقيقة.",
+ "summary_en": "The numbers on the screen look healthy, and they are wrong. Here you learn to ask how many instruments are lying, and in which direction, while you climb or descend. Then you open the alternate source of the Cessna 172S in order, and you know what to expect when the instruments return to the truth.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طِر بالطائرة أولاً: ثبّت الموقف (Attitude) والقدرة قبل أن تصدّق أي رقم تشك فيه.\n\nتبدأ النزول نحو المطار. تخفض القدرة، لكن الارتفاع على الشاشة لا يتحرك، والسرعة تزيد وحدها. كل رقم يبدو سليماً، ولا علامة حمراء. إذا صدّقت الرقم رفعت الأنف لتنقصه، فتقترب من الانهيار، لأن سرعتك الحقيقية لم تزد.\n\nالدرس P024 شرح النظام وتسخين الأنبوب ومعنى الانسداد. هنا ننظر عن قرب إلى سؤال واحد: من يكذب، وفي أي اتجاه؟ والحكم دائماً لقائمة الطائرة التي تطير بها، ولا تتدرب على هذه الحالات إلا مع مدرب.",
+   "text_en": "Fly the airplane first: set the attitude and the power before you believe any number that you doubt.\n\nYou begin the descent toward the airport. You reduce the power, but the altitude on the screen does not move, and the airspeed grows by itself. Every number looks healthy, and there is no red mark. If you believe the number you raise the nose to reduce it, and you move toward the stall, because your true speed has not grown.\n\nLesson P024 explained the system, the heating of the tube and the meaning of a blockage. Here we look closely at one question: which one is lying, and in which direction? The checklist of the airplane you fly always rules, and you practice these cases only with an instructor."
+  },
+  {
+   "type": "text",
+   "heading": "كم جهازاً يكذب؟",
+   "heading_en": "How many instruments are lying?",
+   "text": "أنبوب بيتو (Pitot tube) يخدم جهازاً واحداً: مؤشر السرعة الجوية. أما الفتحة الساكنة، أي فتحة الضغط الساكن (Static port)، فتخدم ثلاثة: السرعة، ومقياس الارتفاع، ومؤشر السرعة العمودية (VSI).\n\nومن هنا أول سؤال في التشخيص:\n\n• السرعة وحدها غريبة، والارتفاع والسرعة العمودية يتبعان ما تفعله الطائرة: الشك في أنبوب بيتو.\n• الارتفاع متجمد، والسرعة العمودية على الصفر، والسرعة غريبة، وأنت تعرف أنك تصعد أو تنزل: الشك في الفتحة الساكنة.\n\nوفي الطيران المستوي عند ارتفاع الانسداد نفسه لا يظهر خطأ الفتحة الساكنة. الضغط المحبوس يساوي ضغط المكان، فتبدو الأجهزة الثلاثة صادقة حتى تغيّر ارتفاعك.",
+   "text_en": "The pitot tube serves one instrument: the airspeed indicator. The static port serves three: the airspeed, the altimeter and the vertical speed indicator (VSI).\n\nThis gives the first question of the diagnosis:\n\n• Only the airspeed is strange, and the altitude and the vertical speed follow what the airplane does: suspect the pitot tube.\n• The altitude is frozen, the vertical speed is at zero, the airspeed is strange, and you know that you are climbing or descending: suspect the static port.\n\nIn level flight at the very altitude of the blockage, the static port fault does not show. The trapped pressure equals the pressure of the place, so the three instruments look honest until you change your altitude."
+  },
+  {
+   "type": "text",
+   "heading": "الفتحة الساكنة مسدودة: الاتجاه يتغير",
+   "heading_en": "A blocked static port: the direction changes",
+   "text": "الضغط المحبوس خلف الانسداد هو ضغط الارتفاع الذي حدث عنده. يتجمد مقياس الارتفاع على ذلك الارتفاع، ويبقى مؤشر السرعة العمودية على الصفر. أما السرعة فتتبع القاعدة الآتية:\n\n• فوق ارتفاع الانسداد: السرعة المعروضة أقل من الحقيقة. تنقص كلما صعدت، والطائرة لم تبطئ.\n• تحت ارتفاع الانسداد: السرعة المعروضة أعلى من الحقيقة. تزيد كلما نزلت، والطائرة لم تسرع.\n\nالحالة الثانية هي الأخطر لأنها تأتي قرب الأرض. ترى رقماً عالياً فترفع الأنف، فتقترب من الانهيار وأنت تظن أنك سريع.\n\nوالانسداد الجزئي أشد خداعاً. يكتب AFH أن الأجهزة قد تعمل عادياً في الإقلاع والصعود والطيران المستوي، ثم يظهر الخطأ في النزول، لأن الضغط يصل متأخراً. فتبدو أعلى مما أنت، وأسرع مما أنت، ونزولك أبطأ من الحقيقة. وإذا صعدت بعدها هبطت السرعة المعروضة سريعاً نحو أرقام الانهيار.",
+   "text_en": "The pressure trapped behind the blockage is the pressure of the altitude where it happened. The altimeter freezes at that altitude, and the vertical speed indicator stays at zero. The airspeed follows this rule:\n\n• Above the altitude of the blockage, the airspeed shown is lower than the truth. It falls as you climb, although the airplane has not slowed down.\n• Below the altitude of the blockage, the airspeed shown is higher than the truth. It grows as you descend, although the airplane has not sped up.\n\nThe second case is the more dangerous one, because it comes near the ground. You see a high number and raise the nose, so you come close to the stall while you think that you are fast.\n\nA partial blockage deceives even more. The AFH writes that the instruments may work normally in the takeoff, the climb and level flight, and then the error appears in the descent, because the pressure arrives late. You seem higher than you are and faster than you are, and your descent seems slower than it really is. If you then climb, the airspeed shown drops quickly toward the stall numbers."
+  },
+  {
+   "type": "text",
+   "heading": "أنبوب بيتو مسدود: السرعة وحدها",
+   "heading_en": "A blocked pitot tube: only the airspeed",
+   "text": "إذا انسدت الفتحة الأمامية وبقيت فتحة التصريف مفتوحة، خرج الضغط منها وسقطت السرعة المعروضة إلى الصفر بسرعة. هذا خطأ صريح، فلن تصدّقه.\n\nوإذا انسدت الاثنتان، بقي الضغط محبوساً. في الطيران المستوي لا يتحرك الرقم ولو غيّرت القدرة. وفي الصعود يزيد، وقد شرح الدرس P024 خطره. وفي النزول ينقص، فتخاف من البطء وتخفض الأنف، والطائرة تسرع حقاً.\n\nلاحظ أن الاتجاه عكس اتجاه الفتحة الساكنة: مع بيتو يزيد الرقم في الصعود وينقص في النزول، ومع الساكنة ينقص في الصعود ويزيد في النزول. وفي 172S يبدأ إجراء الجليد بمفتاح PITOT HEAT على ON.",
+   "text_en": "If the front opening is blocked and the drain hole stays open, the pressure leaves through it, and the airspeed shown falls to zero quickly. This is an open error, so you will not believe it.\n\nIf both are blocked, the pressure stays trapped. In level flight the number does not move even if you change the power. In a climb it grows, and lesson P024 explained that danger. In a descent it falls, so you fear being slow and lower the nose, and the airplane really does speed up.\n\nNotice that the direction is the reverse of the static port: with the pitot tube the number grows in a climb and falls in a descent, and with the static port it falls in a climb and grows in a descent. In the 172S the icing procedure begins with the PITOT HEAT switch ON."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "static_ghost",
+   "caption": "الطائرة التي تطير، والطائرة التي تصفها أجهزتها",
+   "caption_en": "The airplane that flies, and the airplane that its instruments describe",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "طيران مستوٍ، والجليد يسد الفتحة الساكنة. الإبرة العريضة هي الحقيقة، والرفيعة ما تراه. الإبرتان معاً، فلا يظهر شيء.",
+     "text_en": "Level flight, and ice blocks the static port. The wide needle is the truth, and the thin needle is what you see. They lie together, so nothing shows."
+    },
+    {
+     "at": 0.18,
+     "show": 0.31,
+     "text": "تصعد، والأجهزة تركتك عند ارتفاع الانسداد. الارتفاع متجمد، والعمودية صفر، والسرعة تنقص وأنت لم تبطئ.",
+     "text_en": "You climb, but the instruments have left you at the altitude of the blockage. The altitude is frozen, the vertical speed is zero, and the airspeed falls although you have not slowed."
+    },
+    {
+     "at": 0.41,
+     "show": 0.61,
+     "text": "تنزل تحت ذلك الارتفاع فينقلب الخطأ: السرعة تزيد. رفع الطيار أنفه لينقصها، فاقتربت السرعة الحقيقية من المنطقة الحمراء.",
+     "text_en": "You descend below that altitude and the error turns over: the airspeed grows. The pilot raised the nose to reduce it, and the true speed came close to the red zone."
+    },
+    {
+     "at": 0.64,
+     "show": 0.8,
+     "text": "تسحب ALT STATIC AIR وأنت تنزل، فتقفز الإبر إلى الحقيقة، أعلى منها قليلاً. تخفض الأنف وتعود السرعة.",
+     "text_en": "You pull ALT STATIC AIR while you descend, and the needles jump to the truth, a little above it. You lower the nose and the speed returns."
+    },
+    {
+     "at": 0.82,
+     "show": 0.985,
+     "text": "رحلة أخرى: انسد أنبوب بيتو وتصريفه. جهاز واحد يكذب، والسرعة تزيد في الصعود. قارن بالفتحة الساكنة: ثلاثة تكذب، والسرعة تنقص.",
+     "text_en": "Another flight: the pitot tube and its drain are blocked. One instrument lies, and the airspeed grows in the climb. Compare it with the static port: three lie, and the airspeed falls."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قائمة 172S إذا شككت في المصدر الساكن",
+   "title_en": "The 172S checklist when you suspect the static source",
+   "items": [
+    "صمام ALT STATIC AIR بجانب الخانق: اسحبه إلى وضع التشغيل.",
+    "مقبضا CABIN HT وCABIN AIR: اسحبهما.",
+    "فتحات التهوية: أغلقها.",
+    "السرعة: ارجع إلى جدول التصحيح للمصدر البديل في القسم 5 من الدليل."
+   ],
+   "items_en": [
+    "The ALT STATIC AIR valve beside the throttle: pull it on.",
+    "The CABIN HT and CABIN AIR knobs: pull them.",
+    "The vents: close them.",
+    "The airspeed: refer to the correction chart for the alternate source in Section 5 of the manual."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا هذا الترتيب، وماذا ترى بعده؟",
+   "heading_en": "Why this order, and what do you see after it?",
+   "text": "الخطوة الأولى تعطي الأجهزة ضغطاً مفتوحاً من المقصورة. لكن هذا الضغط يتغير مع التدفئة والتهوية والنوافذ. لذلك وُضع جدول التصحيح لمقصورة بترتيب محدد: النوافذ وفتحات التهوية مغلقة، والتدفئة وهواء المقصورة وإزالة الضباب على أقصاها. الخطوتان الثانية والثالثة تقرّبان مقصورتك من هذا الترتيب.\n\nافتح الصمام وأنت تصعد أو تنزل. إذا قفزت الأجهزة قفزة واضحة فقد كان الانسداد في المصدر الساكن، فابقَ على البديل بقية الرحلة. وضغط المقصورة أقل قليلاً من الخارج، فتوقع ارتفاعاً وسرعة أعلى قليلاً مما كان المصدر العادي سيعرضه. وهذا يهمك في الاقتراب: إذا طرت على الرقم الذي اعتدت عليه، كانت سرعتك الفعلية أقل قليلاً مما هي عليه مع المصدر العادي. فصحّح الرقم من الجدول قبل أن تقترب.\n\nومقدار الفرق يختلف بين نسخ الدليل، فخذه من دليل طائرتك.",
+   "text_en": "The first step gives the instruments an open pressure from the cabin. But this pressure changes with the heat, the vents and the windows. So the correction chart was made for a cabin in one set arrangement: windows and vents closed, and the heat, the cabin air and the defroster at maximum. The second and third steps bring your cabin close to that arrangement.\n\nOpen the valve while you are climbing or descending. If the instruments make a clear jump, the blockage was in the static source, so stay on the alternate for the rest of the flight. The cabin pressure is a little lower than outside, so expect an altitude and an airspeed a little higher than the normal source would show. This matters on the approach: if you fly the number you are used to, your real speed is a little lower than it is with the normal source. So correct the number from the chart before you approach.\n\nThe size of the difference varies between editions of the manual, so take it from the manual of your airplane."
+  },
+  {
+   "type": "text",
+   "heading": "شاهدان من أنبوب واحد",
+   "heading_en": "Two witnesses from one tube",
+   "text": "في 172S بشاشات G1000 يحسب حاسوب بيانات الهواء (ADC) الأرقام من هذه الضغوط. والحاسوب لا يعرف أن الفتحة مسدودة، فيحسب رقماً خاطئاً ويعرضه بلا علامة. أما علامة X الحمراء فتعني عطلاً آخر له قائمة أخرى.\n\nولا تقل: الشاشة والعداد الاحتياطي متفقان، إذن الرقم صحيح. الاثنان يأخذان الضغط من الفتحات نفسها، فيكذبان معاً. ابحث عن شاهد لا يمر بهذه الأنابيب: الأفق خارج النافذة، ومؤشر الموقف الاحتياطي، ودورات المحرك، والسرعة الأرضية من GPS بعد أن تحسب حساب الريح.",
+   "text_en": "In a 172S with G1000 screens the air data computer (ADC) works the numbers out from these pressures. The computer does not know that the port is blocked, so it works out a wrong number and shows it without any mark. A red X means a different failure, with a different checklist.\n\nDo not say: the screen and the standby instrument agree, so the number is right. Both take their pressure from the same openings, so they lie together. Look for a witness that does not pass through these tubes: the horizon outside the window, the standby attitude indicator, the engine rpm, and the GPS groundspeed once you have allowed for the wind."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "قرب الأرض احذر الرقم العالي",
+   "title_en": "Near the ground beware of the high number",
+   "text": "في النزول بفتحة ساكنة مسدودة تبدو أسرع مما أنت. لا ترفع الأنف لتصلح رقماً. ثبّت موقفاً وقدرة تعرف سرعتهما من تدريبك، وافتح المصدر البديل، ثم اقرأ من جديد.",
+   "text_en": "In a descent with a blocked static port you seem faster than you are. Do not raise the nose to repair a number. Set an attitude and a power whose speed you know from your training, open the alternate source, and then read again."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: أنبوب بيتو والفتحة الساكنة، وصمام المصدر البديل، ومفتاح التسخين",
+   "label_en": "On the model: the pitot tube and the static port, the alternate source valve and the heating switch",
+   "parts": [
+    "pitot_static",
+    "static_port",
+    "alternate_static_knob",
+    "pitot_heat_switch"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: شريط السرعة، وشريط الارتفاع، وصمام المصدر البديل، والأجهزة الاحتياطية",
+   "label_en": "In the cockpit: the airspeed tape, the altitude tape, the alternate source valve and the standby instruments",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "altitude_tape",
+    "alt_static_valve",
+    "standby_2017_2022",
+    "standby_gi275"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "بدأت النزول من ارتفاع ثابت. الارتفاع لا يتغير، والسرعة العمودية صفر، والسرعة تزيد مع أنك خفضت القدرة ورفعت الأنف قليلاً. ما الذي تشك فيه، وماذا تفعل؟",
+   "q_en": "You began a descent from level flight. The altitude does not change, the vertical speed is zero, and the airspeed grows although you reduced the power and raised the nose a little. What do you suspect, and what do you do?",
+   "a_ar": "ثلاثة أجهزة تكذب، فالشك في الفتحة الساكنة، والانسداد حدث عند ارتفاع أعلى مني. أعيد الأنف إلى موقف النزول المعروف مع قدرته، ولا أطارد الرقم. أسحب ALT STATIC AIR وأنا أنزل، فإذا قفزت القراءات أكملت القائمة وبقيت على المصدر البديل حتى الهبوط.",
+   "a_en": "Three instruments are lying, so I suspect the static port, and the blockage happened at an altitude above me. I return the nose to the known descent attitude with its power, and I do not chase the number. I pull ALT STATIC AIR while I descend, and if the readings jump I complete the checklist and stay on the alternate source until landing."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "أخطاء شائعة",
+   "title_en": "Common mistakes",
+   "text": "• رفع الأنف أو خفضه لإصلاح رقم سرعة لا يوافق الموقف والقدرة.\n• حفظ الاتجاه بلا سؤال: أين أنا من ارتفاع الانسداد؟\n• تجربة المصدر البديل في طيران مستوٍ، ثم القول إن شيئاً لم يتغير.\n• الثقة بالرقم لأن العداد الاحتياطي يعرض مثله.\n• نسيان فحص الفتحتين قبل الطيران، وبعد كل غسل للطائرة.",
+   "text_en": "• Raising or lowering the nose to repair an airspeed that does not fit the attitude and the power.\n• Memorizing the direction without the question: where am I compared with the altitude of the blockage?\n• Trying the alternate source in level flight, and then saying that nothing changed.\n• Trusting the number because the standby instrument shows the same.\n• Forgetting to check both openings before flight, and after every wash of the airplane."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "جهاز واحد يكذب: أنبوب بيتو. ثلاثة تكذب: الفتحة الساكنة. مع الفتحة الساكنة تقرأ أقل من الحقيقة فوق ارتفاع الانسداد، وأكثر منها تحته. مع بيتو المسدود كله يزيد الرقم صعوداً وينقص نزولاً. ثبّت الموقف والقدرة، وافتح المصدر البديل حسب القائمة، ثم صحح من الجدول.",
+   "text_en": "One instrument lies: the pitot tube. Three lie: the static port. With the static port you read less than the truth above the altitude of the blockage, and more than the truth below it. With a fully blocked pitot tube the number grows in a climb and falls in a descent. Set the attitude and the power, open the alternate source by the checklist, and then correct from the chart."
+  }
+ ],
+ "key_terms": [
+  "pitot_tube",
+  "static_port",
+  "static_pressure",
+  "pitot_heat",
+  "alternate_static_source",
+  "airspeed_indicator",
+  "altimeter",
+  "vsi",
+  "adc"
+ ],
+ "facts_used": [],
+ "parts": [
+  "pitot_static",
+  "static_port",
+  "alternate_static_knob",
+  "pitot_heat_switch",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "altitude_tape",
+  "alt_static_valve",
+  "standby_2017_2022",
+  "standby_gi275"
+ ],
+ "quiz": [
+  {
+   "q_ar": "في الصعود تزيد السرعة المعروضة وحدها، والارتفاع والسرعة العمودية يتحركان كالمعتاد. أين الشك؟",
+   "q_en": "In a climb only the airspeed shown grows by itself, while the altitude and the vertical speed move as usual. Where is the suspicion?",
+   "choices_ar": [
+    "في الفتحة الساكنة",
+    "في أنبوب بيتو وفتحة تصريفه معاً",
+    "في المصدر البديل",
+    "في ضبط ضغط مقياس الارتفاع"
+   ],
+   "choices_en": [
+    "In the static port",
+    "In the pitot tube together with its drain hole",
+    "In the alternate source",
+    "In the altimeter pressure setting"
+   ],
+   "answer": 1,
+   "explain_ar": "جهاز واحد يكذب، وهو السرعة. الضغط محبوس في الأنبوب، والضغط الساكن حوله يقل مع الصعود، فيزيد الرقم.",
+   "explain_en": "One instrument lies, the airspeed. The pressure is trapped in the tube, and the static pressure around it falls in the climb, so the number grows."
+  },
+  {
+   "q_ar": "انسدت الفتحة الساكنة في الطيران المستوي، ثم نزلت كثيراً تحت ذلك الارتفاع. كيف تكون السرعة المعروضة؟",
+   "q_en": "The static port was blocked in level flight, and then you descended well below that altitude. How is the airspeed shown?",
+   "choices_ar": [
+    "أعلى من الحقيقة",
+    "أقل من الحقيقة",
+    "صفراً",
+    "صحيحة دائماً"
+   ],
+   "choices_en": [
+    "Higher than the truth",
+    "Lower than the truth",
+    "Zero",
+    "Always correct"
+   ],
+   "answer": 0,
+   "explain_ar": "الضغط المحبوس أقل من ضغط المكان الجديد، فيبدو الفرق أكبر وتبدو أسرع.",
+   "explain_en": "The trapped pressure is lower than the pressure of the new place, so the difference looks larger and you seem faster."
+  },
+  {
+   "q_ar": "لماذا تسحب مقبضي CABIN HT وCABIN AIR وتغلق فتحات التهوية بعد سحب ALT STATIC AIR؟",
+   "q_en": "Why do you pull the CABIN HT and CABIN AIR knobs and close the vents after you pull ALT STATIC AIR?",
+   "choices_ar": [
+    "حتى يدفأ الطيار",
+    "حتى يذوب الجليد عن الفتحة الساكنة",
+    "حتى يقل صوت المقصورة",
+    "حتى يقترب ضغط المقصورة من الوضع الذي وُضع له جدول التصحيح"
+   ],
+   "choices_en": [
+    "To warm the pilot",
+    "To melt the ice on the static port",
+    "To make the cabin quieter",
+    "To bring the cabin pressure close to the arrangement that the correction chart was made for"
+   ],
+   "answer": 3,
+   "explain_ar": "ضغط المقصورة يتغير مع التدفئة والتهوية والنوافذ، والجدول صالح لترتيب واحد.",
+   "explain_en": "The cabin pressure changes with the heat, the vents and the windows, and the chart is valid for one arrangement."
+  },
+  {
+   "q_ar": "متى تكشف تجربة المصدر البديل الانسداد بوضوح؟",
+   "q_en": "When does trying the alternate source show the blockage clearly?",
+   "choices_ar": [
+    "عند الوقوف على الأرض",
+    "في الطيران المستوي عند ارتفاع الانسداد",
+    "في الصعود أو النزول",
+    "بعد إطفاء الشاشة"
+   ],
+   "choices_en": [
+    "When standing on the ground",
+    "In level flight at the altitude of the blockage",
+    "In a climb or a descent",
+    "After switching the screen off"
+   ],
+   "answer": 2,
+   "explain_ar": "عند ارتفاع الانسداد يتساوى الضغطان فلا يظهر فرق. بالصعود أو النزول تقفز القراءة.",
+   "explain_en": "At the altitude of the blockage the two pressures are equal, so no difference shows. In a climb or a descent the reading jumps."
+  },
+  {
+   "q_ar": "شاشة G1000 والعداد الاحتياطي يعرضان السرعة نفسها. ماذا يثبت ذلك إذا شككت في انسداد؟",
+   "q_en": "The G1000 screen and the standby instrument show the same airspeed. What does that prove if you suspect a blockage?",
+   "choices_ar": [
+    "أن السرعة صحيحة",
+    "لا يثبت شيئاً، لأن الاثنين يأخذان الضغط من الفتحات نفسها",
+    "أن أنبوب بيتو سليم",
+    "أن حاسوب بيانات الهواء معطل"
+   ],
+   "choices_en": [
+    "That the airspeed is right",
+    "Nothing, because both take their pressure from the same openings",
+    "That the pitot tube is sound",
+    "That the air data computer has failed"
+   ],
+   "answer": 1,
+   "explain_ar": "ابحث عن شاهد مستقل: الموقف والقدرة، والأفق، والسرعة الأرضية مع حساب الريح.",
+   "explain_en": "Look for an independent witness: attitude and power, the horizon, and the groundspeed with the wind allowed for."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8, Blockage of the Pitot-Static System, pp. 8-10 to 8-12 (Figures 8-9 to 8-11); alternate static source indications, p. 8-3"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Pitot-Static System, pp. 18-14 to 18-16 (Figure 18-10; partial static blockage; confirming with the alternate source)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IX, Task C, K2c (pitot-static system malfunction), p. 53"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Static Source Blockage, p. 3-13; Static Source Blocked, p. 3-30; Air Data System Failure, p. 3-19; Icing, item 1, p. 3-12; Section 5, Figure 5-1 (Sheet 2), p. 5-10; Section 7, Pitot-Static System, p. 7-59; Section 4, Preflight, static source opening, p. 4-10 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, Static Source Blocked, pp. 3-18 to 3-19; Section 7, p. 7-41 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقدار الفرق مع المصدر البديل يختلف بين نسخ الدليل.",
+   "reason": "IM ص 3-19 يذكر فرقاً أصغر في السرعة والارتفاع، وNAV3-IM ص 3-30 يذكر فرقاً أكبر لطائرة الشاشات. لذلك لم نكتب رقماً في الدرس."
+  },
+  {
+   "claim_ar": "عند القراءة نفسها تكون السرعة الفعلية مع المصدر البديل أقل قليلاً منها مع المصدر العادي.",
+   "reason": "قورن جدولا المعايرة في NAV3-IM ص 5-9 و5-10 في أوضاع القلابات الثلاثة: السرعة المعايرة مع المصدر البديل أقل عند القراءة نفسها، وتتساوى في بعض أبطأ القراءات. ولا نقول إنها أقل من الرقم المقروء، لأن السرعة المعايرة في الاقتراب أعلى منه في الجدولين. ينتظر مراجعاً بشرياً."
+  },
+  {
+   "claim_ar": "السرعة الأرضية من GPS ودورات المحرك شاهدان لا يمران بأنابيب بيتو والضغط الساكن.",
+   "reason": "شرح منا لمبدأ العمل، وليس نصاً من الدليل."
+  },
+  {
+   "claim_ar": "في 172S بالشاشات تأخذ الأجهزة الاحتياطية الضغط من المصادر نفسها.",
+   "reason": "NAV3-IM ص 7-59 يصف التوصيل إلى الحاسوب والأجهزة التقليدية معاً؛ وللجهاز GI 275 في الطائرات الأحدث يلزم التحقق من دليل NXi."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
