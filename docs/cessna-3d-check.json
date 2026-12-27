@@ -7,9 +7,9 @@
    "viewport": "390x844",
    "level": "low",
    "before": {
-    "calls": 82,
-    "triangles": 31021,
-    "geometries": 217,
+    "calls": 81,
+    "triangles": 30973,
+    "geometries": 216,
     "textures": 9
    },
    "pixelRatio": 1,
@@ -19,7 +19,7 @@
     "cardFromList": 388,
     "cardFromClick": 386,
     "clickedInNormalView": 108,
-    "clickedInInsideView": 130,
+    "clickedInInsideView": 121,
     "clickedInEngineLab": [
      "crankshaft_gear",
      "crankshaft_oil_seal",
@@ -67,7 +67,11 @@
      "seat_recline_lever",
      "seat_height_crank",
      "seat_rail_stop",
+     "inertia_reel",
+     "door_handle_interior",
      "headliner",
+     "overhead_vent",
+     "dome_light",
      "fire_extinguisher",
      "baggage_net",
      "pfd_screen",
@@ -99,6 +103,7 @@
      "ptt_switch",
      "ap_disconnect",
      "electric_trim_switch",
+     "toe_brake",
      "map_light",
      "main_bearing",
      "piston_pin_bushing",
@@ -118,10 +123,13 @@
      "engine_pump_valves",
      "strut_orifice",
      "strut_seal",
+     "bearing_cup",
      "inner_tube",
      "brake_piston",
      "brake_piston_seal",
+     "master_cylinder_piston",
      "valve_keeper",
+     "oil_drain_plug",
      "servo_impact_tubes",
      "servo_air_diaphragm",
      "servo_fuel_diaphragm",
@@ -166,6 +174,7 @@
      "engine_airframe_unit",
      "tailcone_cooling_fan",
      "panel_cooling_fan",
+     "wing_attach_fitting",
      "carry_through_spar",
      "door_post",
      "fin_spar",
@@ -196,32 +205,35 @@
     },
     "sky": {
      "drawCalls": 88
+    },
+    "light": {
+     "drawCalls": 81
     }
    },
    "exploded": {
     "moved": 364,
     "stats": {
-     "calls": 81,
-     "triangles": 30541,
-     "geometries": 741,
-     "textures": 14
+     "calls": 80,
+     "triangles": 30493,
+     "geometries": 224,
+     "textures": 15
     }
    },
    "xray": {
     "insidePartsShown": 77,
     "stats": {
-     "calls": 159,
-     "triangles": 85650,
-     "geometries": 741,
-     "textures": 14
+     "calls": 158,
+     "triangles": 85602,
+     "geometries": 305,
+     "textures": 16
     }
    },
    "lab": {
     "stats": {
      "calls": 70,
      "triangles": 36932,
-     "geometries": 742,
-     "textures": 14
+     "geometries": 340,
+     "textures": 16
     }
    },
    "cut": [
@@ -284,10 +296,10 @@
     }
    ],
    "after": {
-    "calls": 82,
-    "triangles": 31021,
+    "calls": 81,
+    "triangles": 30973,
     "geometries": 742,
-    "textures": 14
+    "textures": 16
    },
    "disposed": {
     "geometries": 0,
@@ -301,24 +313,131 @@
    "viewport": "1280x800",
    "level": "high",
    "before": {
-    "calls": 67,
-    "triangles": 19647,
-    "geometries": 70,
+    "calls": 81,
+    "triangles": 30973,
+    "geometries": 217,
     "textures": 13
    },
    "pixelRatio": 2,
    "ceiling": 2,
    "parts": {
-    "total": 100,
-    "cardFromList": 100,
-    "cardFromClick": 99,
-    "clickedInNormalView": 33,
-    "clickedInInsideView": 64,
+    "total": 388,
+    "cardFromList": 388,
+    "cardFromClick": 386,
+    "clickedInNormalView": 110,
+    "clickedInInsideView": 170,
     "clickedInEngineLab": [
-     "camshaft",
-     "piston_rings"
+     "oil_pump",
+     "crankshaft_gear",
+     "crankshaft_oil_seal",
+     "rod_cap",
+     "rod_bolt",
+     "rod_bearing",
+     "piston_pin_plug",
+     "compression_ring",
+     "oil_control_ring",
+     "valve_seat",
+     "valve_guide",
+     "intake_valve",
+     "exhaust_valve",
+     "valve_spring",
+     "valve_spring_retainer",
+     "rocker_arm",
+     "rocker_shaft",
+     "pushrod",
+     "cam_lobe",
+     "camshaft_gear",
+     "hydraulic_lifter",
+     "idler_gear",
+     "oil_pump_gears",
+     "oil_drain_plug",
+     "oil_filter_element",
+     "oil_filler_tube",
+     "throttle_plate",
+     "servo_venturi",
+     "servo_impact_tubes",
+     "divider_diaphragm",
+     "magneto_capacitor",
+     "impulse_coupling",
+     "alternator_pulley"
+    ],
+    "clickedWhenShownAlone": [
+     "alternator_control_unit",
+     "wheel_bearing",
+     "seat_rail_stop",
+     "standby_indicator",
+     "cabin_placards",
+     "friction_lock",
+     "alternate_static_knob",
+     "standby_battery_switch",
+     "light_switches",
+     "fuel_pump_switch",
+     "pitot_heat_switch",
+     "dimmer_knobs",
+     "elt_remote_switch",
+     "power_outlet",
+     "hour_meter",
+     "ptt_switch",
+     "ap_disconnect",
+     "electric_trim_switch",
+     "main_bearing",
+     "piston_pin_bushing",
+     "piston_pin",
+     "tank_outlet_screen",
+     "sender_float",
+     "vent_check_valve",
+     "selector_rotor",
+     "strainer_screen",
+     "aux_pump_motor",
+     "aux_pump_vanes",
+     "engine_pump_valves",
+     "strut_orifice",
+     "strut_seal",
+     "bearing_cup",
+     "inner_tube",
+     "brake_piston",
+     "brake_piston_seal",
+     "valve_keeper",
+     "servo_air_diaphragm",
+     "servo_fuel_diaphragm",
+     "servo_ball_valve",
+     "servo_mixture_valve",
+     "servo_inlet_screen",
+     "divider_plunger",
+     "nozzle_air_screen",
+     "nozzle_restrictor",
+     "magneto_rotor",
+     "magneto_coil",
+     "breaker_points",
+     "distributor_gear",
+     "distributor_block",
+     "plug_center_electrode",
+     "plug_insulator",
+     "plug_shell",
+     "plug_gasket",
+     "starter_armature",
+     "alternator_stator",
+     "alternator_diodes",
+     "alternator_brushes",
+     "intake_gasket",
+     "exhaust_gasket",
+     "egt_probe",
+     "muffler_core",
+     "cabin_heat_duct",
+     "engine_mount_isolator",
+     "battery_relay",
+     "starter_relay",
+     "external_power_relay",
+     "current_sensor",
+     "standby_battery_controller",
+     "bus_bar",
+     "integrated_avionics_unit",
+     "air_data_computer",
+     "flap_cable",
+     "trim_chain"
     ],
     "groupWithoutShape": [
+     "wing",
      "engine_io360"
     ],
     "noFreePoint": []
@@ -334,39 +453,42 @@
    ],
    "environments": {
     "studio": {
-     "drawCalls": 67
+     "drawCalls": 82
     },
     "hangar": {
-     "drawCalls": 73
+     "drawCalls": 88
     },
     "sky": {
-     "drawCalls": 77
+     "drawCalls": 92
+    },
+    "light": {
+     "drawCalls": 81
     }
    },
    "exploded": {
-    "moved": 77,
+    "moved": 364,
     "stats": {
-     "calls": 67,
-     "triangles": 19647,
-     "geometries": 150,
-     "textures": 25
+     "calls": 81,
+     "triangles": 30973,
+     "geometries": 225,
+     "textures": 19
     }
    },
    "xray": {
-    "insidePartsShown": 69,
+    "insidePartsShown": 77,
     "stats": {
-     "calls": 140,
-     "triangles": 39275,
-     "geometries": 150,
-     "textures": 25
+     "calls": 158,
+     "triangles": 85602,
+     "geometries": 306,
+     "textures": 20
     }
    },
    "lab": {
     "stats": {
-     "calls": 34,
-     "triangles": 4654,
-     "geometries": 151,
-     "textures": 25
+     "calls": 72,
+     "triangles": 37514,
+     "geometries": 343,
+     "textures": 20
     }
    },
    "cut": [
@@ -400,9 +522,9 @@
     {
      "view": "front",
      "out": [
-      -56,
-      -56,
-      -215,
+      -54,
+      -54,
+      -218,
       -114
      ],
      "ok": true
@@ -429,10 +551,10 @@
     }
    ],
    "after": {
-    "calls": 67,
-    "triangles": 19647,
-    "geometries": 151,
-    "textures": 25
+    "calls": 81,
+    "triangles": 30973,
+    "geometries": 743,
+    "textures": 27
    },
    "disposed": {
     "geometries": 0,

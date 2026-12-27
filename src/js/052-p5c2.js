@@ -444,10 +444,10 @@ const GL = !HAS3D ? null : (()=>{
       ox=(u.mirror?-1:1)*d[0]*total; oy=d[1]*total; oz=d[2]*total; }
       if(envMode==="hangar"&&ex>0){ const m0=expMin(); oy-=m0.y*ex*L; oz-=m0.z*ex*L; }   /* v19 airport: the exploded set is lifted and moved back, so the wheels stay on the apron and the nose stays clear of the terminal */
       let rx=0,ry=0,rz=0,mx=0,my=0,mz=0,sc=1,useQ=false;
-      const an=ANIM[id];
+      const aid=u.turn||id, an=ANIM[aid];   /* (c7) u.turn: the part this one turns with */
       if(an&&an.t==="gear"&&ffGearPose(m,u,getV,ox,oy,oz)) return;   /* landing gear: leg plan in p5d.js */
       if(an){
-        const v=getV(id);
+        const v=getV(aid);
         if(an.t==="rot"&&(!an.mk||(m.material&&m.material.userData.mk===an.mk))){
           let phi=(an.a[0]+(an.a[1]-an.a[0])*v)*DEG;
           if(u.axis){ /* about the swept hinge line; a mirrored surface turns the other way about its mirrored axis */
@@ -460,8 +460,8 @@ const GL = !HAS3D ? null : (()=>{
         } else if(an.t==="move"){ const k=u.mvk!==undefined?u.mvk:(an.unit==="ln"?B.engLn:rc); mx=an.vec[0]*k*v; my=an.vec[1]*k*v; mz=an.vec[2]*k*v; }
         else if(an.t==="spin"){
           const mkOK=!an.mk||(m.material&&m.material.userData.mk===an.mk);
-          if(spinT[id]!==sec){ spinT[id]=sec; spinA[id]=(spinA[id]||0)+dt*an.spd*v; }   /* one angle for the part per picture: counted per mesh, the propeller's red tips turned away from its blades */
-          if(mkOK){ if(an.ax==="z") rz=spinA[id]; else if(an.ax==="y") ry=spinA[id]; else rx=spinA[id]; }
+          if(spinT[aid]!==sec){ spinT[aid]=sec; spinA[aid]=(spinA[aid]||0)+dt*an.spd*v; }   /* one angle for the part per picture: counted per mesh, the propeller's red tips turned away from its blades */
+          if(mkOK){ if(an.ax==="z") rz=spinA[aid]; else if(an.ax==="y") ry=spinA[aid]; else rx=spinA[aid]; }
         }
         else if(an.t==="breathe"){ sc=1+an.amp*v*(0.6+0.4*Math.sin(sec*2)); }
       }
