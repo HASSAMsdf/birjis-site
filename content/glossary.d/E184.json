@@ -1,0 +1,8 @@
+[
+ {"id": "plain_bearing", "en": "Plain bearing", "ar": "المحمل العادي (الانزلاقي)", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ball_bearing", "en": "Ball bearing", "ar": "المحمل الكروي", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "roller_bearing", "en": "Straight roller bearing", "ar": "محمل البكرات الأسطوانية", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "radial_load", "en": "Radial load", "ar": "الحمل القطري", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "thrust_load", "en": "Thrust load (axial load)", "ar": "الحمل المحوري", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "bearing_cage", "en": "Bearing cage (retainer)", "ar": "قفص المحمل", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

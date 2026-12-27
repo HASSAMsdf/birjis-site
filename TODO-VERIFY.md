@@ -1156,3 +1156,29 @@
 - `beacon_lens`: The manuals give neither the colour of the beacon nor its light source. Red comes from the airframe handbook and the part's name (in needs_review).
 - `beacon_lamp`: The lamp type is not in the manuals; an older filament lamp is drawn and the card says so. Newer aircraft may have an LED unit.
 - `tail_light_lens`: The white colour is from the airframe handbook, not the 172S manuals (in needs_review). For all 20 cards the camera is still zero and waits for fill_part_geometry.
+
+## دروس التوسعة E182–E197 وE207–E211: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E182`: The one-piece nitrided shaft, hollow crankpins and three main bearings are general or taken from the model. They still need the engine's parts catalogue (already in needs_review).
+- `E183`: The rod's exact type and I-shaped shank on this engine need the parts catalogue. A specialist should confirm that air drives a fixed-pitch propeller past its limit in a fast descent (needs_review).
+- `E184`: Which main bearing carries the propeller's thrust on this engine, and the two tapered bearings in each wheel, need the parts catalogue and the maintenance manual (needs_review).
+- `E185`: The floating pin, soft plugs, oval piston and inner ribs on this engine need the parts catalogue or overhaul manual (needs_review).
+- `E186`: The number and material of the rings on this engine need the parts catalogue. The handbook contradicts itself: PP p. 1-12 puts compression rings in the 'three uppermost grooves', while p. 1-13 says most engines use two. The lesson uses two, as the model draws.
+- `E187`: Whether this engine's barrel is nitrided and choked, and how its fins are laid out, needs the engine maker's overhaul manual and parts catalogue. The lesson says 'some barrels', and needs_review records it.
+- `E188`: Heat leaving through the seat is not stated in the handbook, only the stem and guide road (PP p. 1-17). Sodium-filled valves, the guide material and the cold-sticking symptom for this engine need the maker's documents. All are in needs_review.
+- `E189`: Whether this engine has a separate lobe for each valve needs its parts catalogue, because in some opposed engines one lobe serves two facing lifters. The acceptable rocker travel comes from the engine maker.
+- `E190`: The order of the dry-clearance steps, pump-up, the ticking diagnosis, and whether this engine's lifters are hydraulic with no adjusting screw are not in the opened pages. They need the engine maker's manual and are in needs_review.
+- `E191`: The real gear layout of this engine (direct mesh or an idler to the camshaft, what drives the oil pump, where the fuel pump sits) and the meaning of CC and CW in the pump codes need the parts catalogue and overhaul manual. NAV3-IM p. 7-28 says dual vacuum pumps while pp. 7-60 and 6-22 say one; the lesson follows the latter and records it.
+- `E192`: The 30 min in nav3.hot_restart is the upper end of the page's '20 to 30 minutes'. The cool-weather look-alike faults (air at a fitting, blocked strainer, weak pump) are general practice and still need matching with the maintenance manual.
+- `E193`: That this airplane's unit is the venturi, impact tubes, two diaphragms and ball type is inferred from PP and from the manual's wording; needs the engine or unit parts catalog. On wide screens the real unit is still slightly cut at the divider line.
+- `E194`: The exact carburetor of the 172N and 172P and its details need those models' own manuals.
+- `E195`: Blocked impact tubes making the mixture lean is a deduction: NAV3-IM 3-29 gives only the power loss and the mixture setting. The type of unit needs the parts catalog. The 'air force' label still touches the lower edge of the discs but is readable.
+- `E196`: The nozzle's screen and shroud are described in PP 2-27 for another injection system; confirm for this engine from its parts catalog.
+- `E197`: I could not open eCFR (network blocked), so that idle adjustment is not in 14 CFR Part 43 Appendix A(c) stays in needs_review. The direction of the link's wheel in the picture is only illustrative; the real one comes from the unit's manual.
+- `E207`: Which drive (thread, solenoid or clutch) and which field (series or permanent magnet) this airplane's own starter has is not in the documents opened. The warnings about cranking while the propeller still turns, and about a new starter on a damaged ring, are shop knowledge with no FAA page; both are listed in needs_review.
+- `E208`: The older lesson E086 puts the relief valve before the filter; IM p. 7-21 puts it after. E086 should be corrected or explained (not my file). The places of the drilled passages in the picture are approximate, and the caption says so.
+- `E209`: The gear type of this engine's pump, and the ball as the moving piece of its relief valve, are general descriptions (PP p. 6-6 and 6-8). The engine's parts catalogue was not opened.
+- `E210`: No FAA page opened describes part-flow (bypass) filtering; PP p. 6-7 defines only full flow. A public source is needed before release. The part card content/c172/parts/oil_filter.json says the Powerplant Handbook explains the partial filter; that is not so and should be corrected (not my file). Whether this filter has its own bypass valve, and where, is not proved by the documents opened.
+- `E211`: The inner shape of the valve and the symptom of the two cool hoses are reasoned from the oil's way, not printed; both are in needs_review. NAV3 p. 7-32 has a misprint that swaps the words pressure and temperature; the lesson does not repeat it.

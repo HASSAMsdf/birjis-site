@@ -1,0 +1,7 @@
+[
+ {"id": "rod_cap", "en": "Connecting rod cap", "ar": "غطاء ذراع التوصيل", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "rod_bushing", "en": "Piston pin bushing (small end)", "ar": "جلبة الطرف الصغير", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "bearing_shell", "en": "Bearing shell (bearing insert)", "ar": "قشرة المحمل", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "overspeed", "en": "Engine overspeed", "ar": "تجاوز الدورات", "ata": "72", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "galling", "en": "Galling", "ar": "التحام السطحين وتمزقهما", "ata": "20", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

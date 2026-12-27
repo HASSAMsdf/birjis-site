@@ -1,0 +1,37 @@
+[
+ {
+  "id": "lifter_plunger",
+  "en": "Lifter plunger",
+  "ar": "مكبس الرافعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "ball_check_valve",
+  "en": "Ball check valve",
+  "ar": "صمام كروي لعدم الرجوع",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "dry_clearance",
+  "en": "Dry valve clearance",
+  "ar": "الخلوص الجاف للصمام",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "bleed_down",
+  "en": "Bleed-down (of a lifter)",
+  "ar": "التسرب المقصود في الرافعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "pump_up",
+  "en": "Pump-up (of a lifter)",
+  "ar": "الامتلاء الزائد في الرافعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

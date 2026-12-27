@@ -1,0 +1,6 @@
+[
+ {"id": "bypass_oil_filtering", "en": "Bypass (part-flow) oil filtering", "ar": "الترشيح الجزئي للزيت", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "filter_bypass_valve", "en": "Filter bypass valve", "ar": "صمام تجاوز المرشح", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "anti_drainback_valve", "en": "Anti-drainback valve", "ar": "صمام منع رجوع الزيت", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "spin_on_filter", "en": "Spin-on filter", "ar": "المرشح الملولب", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

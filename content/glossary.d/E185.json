@@ -1,0 +1,10 @@
+[
+ {"id": "piston_crown", "en": "Piston crown (piston head)", "ar": "رأس المكبس (التاج)", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "piston_skirt", "en": "Piston skirt", "ar": "تنورة المكبس", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ring_land", "en": "Ring land", "ar": "حافة الحلقات", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "full_floating_pin", "en": "Full-floating piston pin", "ar": "المسمار الطافي", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "piston_pin_plug", "en": "Piston pin plug", "ar": "سدادة مسمار المكبس", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "piston_boss", "en": "Piston pin boss", "ar": "صرّة المسمار", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "case_hardening", "en": "Case hardening", "ar": "تقسية السطح", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "cam_ground_piston", "en": "Cam-ground piston", "ar": "المكبس البيضوي", "ata": "72-30", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

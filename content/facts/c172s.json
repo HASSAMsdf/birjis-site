@@ -9126,5 +9126,149 @@
   "loc": "Chapter 5, p. 5-28; Figure 5-44, p. 5-29",
   "status": "verified",
   "note": "مثال الكتاب: القوة التي يخرج بها المكبس الكبير"
+ },
+ {
+  "key": "avgas.vp",
+  "value": "5.5–7",
+  "unit": "psi",
+  "source_id": "AF",
+  "loc": "Chapter 14, Reciprocating Engine Fuel - AVGAS, p. 14-3",
+  "status": "verified",
+  "note": "ضغط بخار بنزين الطيران عند الحرارة المذكورة في avgas.vp_temp؛ الصفحة تطبع: between 5.5 pounds per square inch (psi) and 7.0 psi"
+ },
+ {
+  "key": "avgas.vp_temp",
+  "value": 100,
+  "unit": "°F",
+  "source_id": "AF",
+  "loc": "Chapter 14, Reciprocating Engine Fuel - AVGAS, p. 14-3",
+  "status": "verified",
+  "note": "الحرارة التي يُعطى عندها ضغط بخار بنزين الطيران في الصفحة نفسها"
+ },
+ {
+  "key": "nav3.vapor_oat",
+  "value": 80,
+  "unit": "°F",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Fuel Vapor Procedures, p. 4-38",
+  "status": "verified",
+  "note": "حرارة الجو الخارجي التي يتكوّن فوقها بخار الوقود عادةً على الأرض"
+ },
+ {
+  "key": "nav3.vapor_swing",
+  "value": 1,
+  "unit": "gal/hr",
+  "source_id": "NAV3-IM",
+  "loc": "Section 3, Excessive Fuel Vapor, p. 3-32",
+  "status": "verified",
+  "note": "تأرجح مؤشر تدفق الوقود الذي يدل على بخار زائد إذا زاد على هذا المقدار"
+ },
+ {
+  "key": "nav3.hot_restart",
+  "value": 30,
+  "unit": "min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Starting Engine, p. 4-25",
+  "status": "verified",
+  "note": "الصفحة تذكر 20 إلى 30 دقيقة بعد الإيقاف، ثم حالاً ثانية بعد 30 دقيقة تقريباً"
+ },
+ {
+  "key": "carb.ice_oat_likely",
+  "value": 70,
+  "unit": "°F",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, p. 7-9",
+  "status": "verified",
+  "note": "Carburetor ice is most likely below this outside air temperature when the humidity is high; general figure for float-type carburetors"
+ },
+ {
+  "key": "carb.ice_rh_likely",
+  "value": 80,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, p. 7-9",
+  "status": "verified",
+  "note": "Relative humidity above which carburetor ice is most likely; general figure"
+ },
+ {
+  "key": "carb.ice_oat_max",
+  "value": 100,
+  "unit": "°F",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, p. 7-9",
+  "status": "verified",
+  "note": "Outside air temperature at which carburetor ice is still possible; general figure"
+ },
+ {
+  "key": "carb.ice_rh_low",
+  "value": 50,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, p. 7-9",
+  "status": "verified",
+  "note": "Relative humidity at which carburetor ice is still possible; general figure"
+ },
+ {
+  "key": "carb.heat_loss",
+  "value": 15,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 7, p. 7-10",
+  "status": "verified",
+  "note": "Largest loss of power with carburetor heat on; general figure"
+ },
+ {
+  "key": "motor.ex_volts",
+  "value": 28,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-142",
+  "status": "verified",
+  "note": "Handbook example of a small DC motor (counter emf section): the source voltage."
+ },
+ {
+  "key": "motor.ex_ohms",
+  "value": 0.1,
+  "unit": "ohm",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-142",
+  "status": "verified",
+  "note": "Same example: the armature resistance, printed as about 0.1 ohm."
+ },
+ {
+  "key": "motor.ex_amps",
+  "value": 280,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-142",
+  "status": "verified",
+  "note": "Same example: 28 divided by 0.1, the apparent current with the armature at rest."
+ },
+ {
+  "key": "motor.ex_run",
+  "value": 4,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-142",
+  "status": "verified",
+  "note": "Same example: the current found in normal operation, printed as about 4 amperes."
+ },
+ {
+  "key": "oil.cooler_ex_begin",
+  "value": 65,
+  "unit": "°C",
+  "source_id": "PP",
+  "loc": "Chapter 6, p. 6-14",
+  "status": "verified",
+  "note": "Handbook example (opposed dry-sump engine), printed as approximately 65 °C (150 °F): the cooler bypass valve is open below it and begins to close at it. Not a value of the 172S."
+ },
+ {
+  "key": "oil.cooler_ex_shut",
+  "value": 85,
+  "unit": "°C",
+  "source_id": "PP",
+  "loc": "Chapter 6, p. 6-14",
+  "status": "verified",
+  "note": "Same example, printed as 85 °C (185 °F), plus or minus 2 °C: the valve is completely closed. Not a value of the 172S."
  }
 ]

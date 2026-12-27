@@ -1,0 +1,6 @@
+[
+ {"id": "volatility", "en": "Volatility (of a fuel)", "ar": "التطاير", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "vapor_pressure", "en": "Vapor pressure", "ar": "ضغط البخار", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "fuel_injector_line", "en": "Fuel injector lines", "ar": "أنابيب الوقود إلى الفوهات", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "intake_manifold", "en": "Intake manifold (induction pipes to the cylinders)", "ar": "مجمّع السحب", "ata": "73", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]
