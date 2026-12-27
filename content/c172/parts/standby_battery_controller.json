@@ -1,0 +1,92 @@
+{
+ "id": "standby_battery_controller",
+ "no": 356,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "وحدة تحكم البطارية الاحتياطية",
+ "name_en": "Standby battery controller",
+ "function_ar": "لوحة إلكترونية صغيرة تراقب النظام وتقرر متى تحمل البطارية الاحتياطية الناقل الأساسي، وتقيس تيارها.",
+ "function_en": "A small electronic board that watches the system, decides when the standby battery carries the essential bus, and measures its current.",
+ "description_ar": "وحدة تحكم البطارية الاحتياطية (Standby battery controller, ATA 24) لوحة إلكترونية مطبوعة (Printed circuit board) خلف لوحة الأجهزة، في نسخة 172S ذات الشاشات. البطارية الاحتياطية وحدها لا تعرف متى تعمل، وهذه الوحدة هي التي تعرف. ففيها أربع دوائر يبيّنها مخطط الدليل: مفتاح إلكتروني يصل البطارية بالناقل الأساسي أو يفصلها، وسلك يراقب جهد الناقل الرئيسي، ودائرة تقيس الجهد أثناء الاختبار وتضيء مصباحه، ومقاومة قياس يظهر منها تيار البطارية على الشاشة. ويحمي سلكي القياس فيوزان صغيران على اللوحة، يمكن للفني أن يستبدلهما. مثال من الورشة: الاختبار ينجح ومصباحه يضيء، لكن تيار البطارية الاحتياطية لا يظهر على الشاشة. يبدأ الفني بهذين الفيوزين قبل أن يستبدل الوحدة. ويلمس معدن الهيكل قبل أن يمسكها، لأن شحنة ساكنة من يده قد تتلف قطعها.",
+ "description_en": "The standby battery controller (ATA 24) is a printed circuit board behind the instrument panel, on the glass-cockpit version of the 172S. The standby battery by itself does not know when to work; this unit is what knows. The manual's diagram shows four circuits in it: an electronic switch that connects the battery to the essential bus or disconnects it, a wire that watches the main bus voltage, a circuit that measures the voltage during the test and lights the test lamp, and a measuring resistance from which the battery's current is shown on the display. Two small fuses on the board, which the technician can replace, protect the measuring wires. A workshop example: the test passes and its lamp lights, but the standby battery's current does not appear on the display. The technician starts with these two fuses before replacing the unit. And he touches the metal of the airframe before he holds it, because a static charge from his hand may damage its components.",
+ "location_ar": "خلف لوحة الأجهزة قرب البطارية الاحتياطية؛ رُسمت من جهة الطيار.",
+ "location_en": "Behind the instrument panel near the standby battery; it is drawn on the pilot's side.",
+ "mesh_nodes": [
+  "standby_battery_controller"
+ ],
+ "camera": {
+  "pos": [
+   1.34,
+   1.43,
+   -0.02
+  ],
+  "target": [
+   1,
+   1.28,
+   -0.19
+  ]
+ },
+ "explode": [
+  0.24,
+  0.02,
+  0.02
+ ],
+ "inspection_ar": [
+  "تثبيت اللوحة على قوائمها: ثابتة، ولا يلمس ظهرها معدناً ولا سلكاً.",
+  "الموصل: مقفل ودبابيسه نظيفة وغير منحنية.",
+  "الفيوزان الصغيران: سليمان، ولا يُستبدلان إلا بالنوع الذي يحدده الدليل.",
+  "القطع واللوحة: بلا أثر حرارة ولا رطوبة ولا رائحة احتراق.",
+  "بعد العمل يُجرى اختبار البطارية الاحتياطية، وتُقارن قراءة تيارها بالدليل."
+ ],
+ "inspection_en": [
+  "The board on its posts: secure, with its back touching no metal and no wire.",
+  "The plug: locked, with its pins clean and not bent.",
+  "The two small fuses: sound, and replaced only with the type the manual sets.",
+  "The components and the board: no sign of heat, no moisture and no burnt smell.",
+  "After the work the standby battery test is run, and its current reading is compared with the manual."
+ ],
+ "pilot_notes_ar": [
+  "لا تراها، لكنك تختبرها مع البطارية: ضع المفتاح على TEST قبل التشغيل وانتظر المصباح.",
+  "بعد التشغيل، والمفتاح على ARM، يجب أن يظهر تيار S موجباً: البطارية تُشحن والوحدة تعمل."
+ ],
+ "pilot_notes_en": [
+  "You do not see it, but you test it together with the battery: set the switch to TEST before starting and wait for the lamp.",
+  "After starting, with the switch at ARM, the S current should show positive: the battery is charging and the unit is working."
+ ],
+ "related": [
+  "instrument_panel",
+  "standby_battery",
+  "standby_battery_switch",
+  "bus_bar",
+  "mfd_screen"
+ ],
+ "lessons": [
+  "P023",
+  "P097",
+  "E091",
+  "E136"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-47 (Figure 7-7, sheet 3), pp. 7-49, 7-50 and 7-52; Section 3, p. 3-18; Section 4, p. 4-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, p. 11-72"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان الوحدة قرب البطارية الاحتياطية، ولوحة مكشوفة على قوائم.",
+   "reason": "الدليل يثبت وجود لوحة التحكم ومحتواها (ص 7-47 و7-52) ولا يذكر مكانها ولا غلافها. يُؤكَّد من كتالوج القطع."
+  },
+  {
+   "claim_ar": "الوحدة هي التي تقرر الوصل بمراقبة جهد الناقل الرئيسي.",
+   "reason": "ص 3-18 تقول إن البطارية الاحتياطية تحمل الناقل الأساسي تلقائياً حين يهبط جهد الناقل الرئيسي، ومخطط ص 7-47 يرسم المفتاح والمراقبة في هذه الوحدة. الربط بين النصين استنتاج."
+  }
+ ]
+}

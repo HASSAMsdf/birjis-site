@@ -1,0 +1,104 @@
+{
+ "id": "battery_relay",
+ "no": 350,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "مرحّل البطارية",
+ "name_en": "Battery relay",
+ "function_ar": "مفتاح كهرومغناطيسي كبير يصل البطارية الرئيسية بكهرباء الطائرة حين تشغّل نصف BAT من المفتاح الرئيسي.",
+ "function_en": "A large electromagnetic switch that connects the main battery to the airplane's electrical system when you turn on the BAT half of the master switch.",
+ "description_ar": "مرحّل البطارية (Battery relay, ATA 24) مفتاح كبير يحركه مغناطيس كهربائي، ويسمى أيضاً القاطع التلامسي (Contactor). ترى فيه علبة مستديرة، ومربطين غليظين للتيار الكبير، ومربطين رفيعين للملف. يصل كابل البطارية إلى مربط غليظ، ويمضي من الآخر إلى مرحّل البادئ وإلى النواقل. وعندما تشغّل BAT يكتمل طريق الملف إلى الأرضي، فيمر فيه تيار صغير، وتنطبق النقاط الكبيرة، وتبقى منطبقة طوال الرحلة. وعندما تطفئ المفتاح تنفتح. بهذا يبقى الكابل الثقيل قصيراً في حجرة المحرك، ولا يصل إلى القمرة إلا سلك رفيع. والملف يأخذ تياره من البطارية نفسها، فإذا ضعفت كثيراً انفتح المرحّل، أو لم ينغلق من البداية. مثال من الساحة: طائرة تُركت ومفتاحها الرئيسي مشغّل طوال الليل. في الصباح تشغّل BAT فلا تسمع الطقة. البطارية أفرغ من أن تحرك المرحّل، والعلاج خدمتها حسب الدليل، لا تكرار المحاولة.",
+ "description_en": "The battery relay (ATA 24) is a large switch moved by an electromagnet, and it is also called a contactor. What you see is a round can, two thick studs for the large current, and two thin terminals for the coil. The battery cable comes to one thick stud, and from the other the current goes on to the starter relay and to the buses. When you turn on BAT, the coil's path to ground is completed, a small current flows in it, and the large contacts close and stay closed for the whole flight. When you turn the switch off they open. In this way the heavy cable stays short in the engine compartment and only a thin wire reaches the cockpit. The coil takes its current from the battery itself, so if the battery becomes very weak the relay opens, or does not close in the first place. A flight line example: an airplane was left with its master switch on all night. In the morning you turn on BAT and hear no click. The battery is too flat to move the relay, and the cure is to have it serviced as the manual says, not to keep trying.",
+ "location_ar": "داخل وحدة توزيع الطاقة على الجهة الأمامية اليسرى من الجدار الناري، تحت غطاء المحرك، بين مرحّلَي البادئ والطاقة الخارجية في الرسم.",
+ "location_en": "Inside the power distribution module on the left forward side of the firewall, under the cowling; in the drawing it is between the starter relay and the external power relay.",
+ "mesh_nodes": [
+  "battery_relay"
+ ],
+ "camera": {
+  "pos": [
+   1.54,
+   1.21,
+   -0.62
+  ],
+  "target": [
+   1.33,
+   1.07,
+   -0.29
+  ]
+ },
+ "explode": [
+  0.24,
+  -0.04,
+  0
+ ],
+ "inspection_ar": [
+  "افصل البطارية أولاً: المربط الغليظ من جهتها يبقى موصولاً بها والمفتاح الرئيسي مطفأ.",
+  "المربطان الغليظان: وصلات ثابتة بلا تغير لون ولا تآكل، والواقيات العازلة في مكانها.",
+  "مربطا الملف وسلكاهما: ثابتان، وعازلهما سليم.",
+  "العمل: طقة عند تشغيل BAT وأخرى عند إطفائه، ثم يُقاس فرق الجهد بين المربطين الغليظين بطريقة الدليل.",
+  "معظم المرحّلات لا تُصلح: المعيب يُستبدل، ولا تُفتح علبته لتنظيف النقاط."
+ ],
+ "inspection_en": [
+  "Disconnect the battery first: the thick stud on its side stays connected to it with the master switch off.",
+  "The two thick studs: connections firm, without discoloration or corrosion, and the insulating boots in place.",
+  "The two coil terminals and their wires: firm, with sound insulation.",
+  "Operation: a click when BAT is turned on and another when it is turned off, then the voltage across the two thick studs is measured as the manual says.",
+  "Most relays are not repairable: a faulty one is replaced, and its can is not opened to clean the contacts."
+ ],
+ "pilot_notes_ar": [
+  "الطقة الخافتة عند تشغيل BAT طبيعية، فهي صوت انطباق المرحّل.",
+  "لا طقة ولا شاشات: توقف وأبلغ الصيانة، ولا تكرر تشغيل المفتاح.",
+  "إطفاء المفتاح الرئيسي بعد الرحلة هو الذي يفتح المرحّل. إن نسيته أفرغ الملف والأحمال البطارية."
+ ],
+ "pilot_notes_en": [
+  "The faint click when you turn on BAT is normal; it is the sound of the relay closing.",
+  "No click and no displays: stop and tell maintenance, and do not keep working the switch.",
+  "Turning off the master switch after the flight is what opens the relay. If you forget it, the coil and the loads drain the battery."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "battery",
+  "starter_relay",
+  "external_power_relay",
+  "current_sensor",
+  "master_avionics_switches"
+ ],
+ "lessons": [
+  "E138",
+  "E091",
+  "E133",
+  "P023",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-44, p. 7-45 (Figure 7-7, sheet 1) and p. 7-48; Section 6, p. 6-18"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-32, 7-33 and 7-36"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-46 and 9-47, Figures 9-84 and 9-85"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-48, p. 11-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب المرحّلات الثلاثة داخل الوحدة واتجاه محورها.",
+   "reason": "الدليل يقول إنها داخل الوحدة (ص 7-44) ومخططه يرسم شكلها (ص 7-45)، ولا يذكر ترتيبها. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "لا تُفتح علبة المرحّل لتنظيف النقاط.",
+   "reason": "AC 43.13-1B الفقرة 11-48 تقول إن معظم المرحّلات لا تُصلح؛ والحكم على هذا المرحّل من دليل الصيانة."
+  }
+ ]
+}

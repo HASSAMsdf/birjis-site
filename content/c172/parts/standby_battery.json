@@ -1,0 +1,104 @@
+{
+ "id": "standby_battery",
+ "no": 355,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "البطارية الاحتياطية",
+ "name_en": "Standby battery",
+ "function_ar": "بطارية ثانية خلف اللوحة تغذي الناقل الأساسي وحده إذا توقف المولد والبطارية الرئيسية معاً.",
+ "function_en": "A second battery behind the panel that feeds only the essential bus if both the alternator and the main battery are lost.",
+ "description_ar": "البطارية الاحتياطية (Standby battery, ATA 24) موجودة في نسخة 172S ذات الشاشات. حين صارت أجهزة الطيران شاشات صار انقطاع الكهرباء أخطر، فوُضعت بطارية ثانية مستقلة بين الجدار الناري ولوحة الأجهزة. وهي لا تدير بادئ التشغيل ولا الأضواء الخارجية، بل تغذي الناقل الأساسي (Essential bus) وحده، وعليه ما تحتاجه لتطير وتهبط. يتحكم بها مفتاح من ثلاثة أوضاع: ARM تُشحن فيه وتبقى جاهزة، وOFF تُفصل فيه، وTEST يختبرها قبل تشغيل المحرك. وعند أطرافها فيوز يحمي كابلها. وتكفيه {{fact:elec.stby_batt_min}} على الأقل، فهي وقت للهبوط لا لإكمال الرحلة. وحين تعمل وحدها تتوقف مراوح تبريد الإلكترونيات. مثال من الساحة: قبل التشغيل يمسك الطيار المفتاح على TEST فلا يضيء مصباح الاختبار. البطارية لا تحمل حملها، فلا يبدأ الرحلة ويستدعي الصيانة، مع أن كل ما على الشاشات يبدو سليماً.",
+ "description_en": "The standby battery (ATA 24) is on the glass-cockpit version of the 172S. When the flight instruments became displays, losing electrical power became more serious, so a second, independent battery was placed between the firewall and the instrument panel. It does not turn the starter or run the exterior lights; it feeds only the essential bus, which carries what you need to fly and land. A switch with three positions controls it: ARM, in which it charges and stays ready; OFF, in which it is disconnected; and TEST, which tests it before the engine is started. A fuse at its terminals protects its cable. It is enough for at least {{fact:elec.stby_batt_min}}, so it is time to land, not to finish the trip. When it is working alone the avionics cooling fans stop. A flight line example: before starting, the pilot holds the switch at TEST and the test lamp does not light. The battery is not carrying its load, so he does not begin the flight and calls maintenance, although everything on the displays looks normal.",
+ "location_ar": "بين الجدار الناري ولوحة الأجهزة، على حامل خلف اللوحة؛ رُسمت من جهة الطيار.",
+ "location_en": "Between the firewall and the instrument panel, on a bracket behind the panel; it is drawn on the pilot's side.",
+ "mesh_nodes": [
+  "standby_battery"
+ ],
+ "camera": {
+  "pos": [
+   1.48,
+   1.55,
+   -0.58
+  ],
+  "target": [
+   1.04,
+   1.28,
+   -0.34
+  ]
+ },
+ "explode": [
+  0.24,
+  0.05,
+  -0.12
+ ],
+ "inspection_ar": [
+  "التثبيت: الحزام أو المثبّت محكم، والحامل بلا شقوق، والبطارية لا تتحرك باليد.",
+  "الغلاف: بلا انتفاخ ولا تشقق ولا أثر سائل.",
+  "الفيوز والموصل والكابل: ثابتة ونظيفة، ولا يلمس الكابل أداة تحكم خلف اللوحة.",
+  "السعة: تُختبر أو تُستبدل البطارية في المواعيد وبالطريقة التي يحددها دليل الصيانة.",
+  "عند العمل خلف اللوحة ضع المفتاح على OFF وافصلها، فهي تبقى مصدر كهرباء والبطارية الرئيسية مفصولة."
+ ],
+ "inspection_en": [
+  "Mounting: the strap or hold-down tight, the bracket without cracks, and the battery does not move by hand.",
+  "The case: no swelling, no cracks and no trace of liquid.",
+  "The fuse, the plug and the cable: firm and clean, with the cable touching no control behind the panel.",
+  "Capacity: the battery is tested or replaced at the times and in the way the maintenance manual sets.",
+  "When working behind the panel set the switch to OFF and disconnect it; it is still a source of power with the main battery disconnected."
+ ],
+ "pilot_notes_ar": [
+  "اختبرها قبل تشغيل المحرك في كل رحلة حسب القائمة، ثم اترك المفتاح على ARM.",
+  "على OFF لا تُشحن ولا تعمل وحدها عند العطل.",
+  "راقب تيارها تحت الحرف S وجهد الناقل الأساسي تحت E. إذا حملت الناقل فابدأ الهبوط ولا تنتظر.",
+  "أعد المفتاح إلى OFF بعد إيقاف المحرك حسب القائمة، حتى لا تُفرغ البطارية."
+ ],
+ "pilot_notes_en": [
+  "Test it before starting the engine on every flight as the checklist says, then leave the switch at ARM.",
+  "At OFF it does not charge and does not take over by itself in a failure.",
+  "Watch its current under the letter S and the essential bus voltage under E. If it is carrying the bus, start your landing and do not wait.",
+  "Return the switch to OFF after shutting down as the checklist says, so that the battery does not drain."
+ ],
+ "related": [
+  "instrument_panel",
+  "standby_battery_controller",
+  "standby_battery_switch",
+  "battery",
+  "bus_bar",
+  "pfd_screen"
+ ],
+ "lessons": [
+  "P023",
+  "P097",
+  "P036",
+  "E091",
+  "P069"
+ ],
+ "facts_used": [
+  "elec.stby_batt_min"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-44, p. 7-47 (Figure 7-7, sheet 3), pp. 7-48 to 7-50, p. 7-52 and p. 7-66; Section 3, p. 3-18; Section 4, pp. 4-12 and 4-23; Section 6, p. 6-18"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Electrical system (standby battery)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "جهة البطارية وارتفاعها وشكل حاملها ونوعها.",
+   "reason": "الدليل يقول بين الجدار الناري واللوحة فقط (ص 7-44). رُسمت من جهة الطيار قرب مفتاحها. النوع والشكل من كتالوج القطع."
+  },
+  {
+   "claim_ar": "فيوز البطارية عند أطرافها مباشرة.",
+   "reason": "الدليل يقول إن الفيوز عند البطارية (ص 7-52) والمخطط يرسمه في خطها؛ مكانه بالضبط غير مذكور."
+  },
+  {
+   "claim_ar": "حجم البطارية في المجسم.",
+   "reason": "لم أجد أبعادها في الدليل. قُدّر الحجم من وزنها ووزن البطارية الرئيسية في قائمة المعدات (ص 6-18). الأبعاد من كتالوج القطع."
+  }
+ ]
+}

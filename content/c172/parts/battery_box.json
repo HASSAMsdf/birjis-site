@@ -1,0 +1,103 @@
+{
+ "id": "battery_box",
+ "no": 349,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "صندوق البطارية",
+ "name_en": "Battery box",
+ "function_ar": "وعاء معدني بغطاء يمسك البطارية الرئيسية على الجدار الناري، ويحمي ما حولها من حمضها وغازها.",
+ "function_en": "A metal container with a lid that holds the main battery on the firewall and protects what is around it from its acid and gas.",
+ "description_ar": "صندوق البطارية (Battery box, ATA 24) هو الوعاء الذي تجلس فيه البطارية الرئيسية. في 172S تكون البطارية داخل غطاء المحرك على يسار الجدار الناري، في مكان حار يهتز. فتحتاج إلى ما يمسكها ويفصلها عن المعدن حولها. وصناديق البطاريات في الطائرات عموماً من معدن محمي من الحمض، ولها غطاء يُرفع، وتهوية وتصريف إلى خارج الطائرة. والسبب أن بطارية الرصاص تطلق وهي تُشحن غازاً قابلاً للانفجار، وقد يتسرب منها حمض يأكل الألمنيوم. ويمسك البطارية مثبّت يُشد باعتدال: إن ارتخى تحركت البطارية، وإن زاد شده انبعج جدارها وتلامست ألواحها من الداخل. والمعدن حول الأطراف يزيد خطر القصر، لذلك تُغطى الأطراف بواقيات عازلة. مثال من الورشة: يرفع الفني الغطاء فيجد رواسب بيضاء في زاوية الوعاء. ينزع البطارية، ويعادل الحمض، ويشطف ويجفف، ثم يفحص المعدن تحت الرواسب قبل أن يعيدها.",
+ "description_en": "The battery box (ATA 24) is the container the main battery sits in. On the 172S the battery is inside the cowling on the left of the firewall, in a hot place that vibrates. So it needs something to hold it and to keep it apart from the metal around it. Battery boxes on airplanes in general are made of metal protected against acid, with a lid that lifts, and with venting and drainage to the outside of the airplane. The reason is that a lead-acid battery gives off an explosive gas while it is being charged, and acid that eats aluminum may leak from it. A hold-down, tightened moderately, keeps the battery in place: if it is loose the battery moves, and if it is too tight the case buckles and the plates touch inside. Metal around the terminals raises the danger of a short, so the terminals are covered with insulating boots. A workshop example: the technician lifts the lid and finds white deposits in a corner of the container. He removes the battery, neutralizes the acid, rinses and dries, then inspects the metal under the deposits before he puts the battery back.",
+ "location_ar": "داخل غطاء المحرك على الجهة اليسرى من الوجه الأمامي للجدار الناري، حول البطارية الرئيسية.",
+ "location_en": "Inside the cowling on the left side of the forward face of the firewall, around the main battery.",
+ "mesh_nodes": [
+  "battery_box"
+ ],
+ "camera": {
+  "pos": [
+   1.84,
+   1.68,
+   -0.7
+  ],
+  "target": [
+   1.4,
+   1.35,
+   -0.3
+  ]
+ },
+ "explode": [
+  0.2,
+  -0.02,
+  -0.16
+ ],
+ "inspection_ar": [
+  "المثبّت والغطاء: ثابتان بلا إفراط في الشد؛ قيمة الشد من دليل الصيانة.",
+  "قاع الوعاء وزواياه: رواسب أو طلاء منتفخ علامة حمض. يُعادل ويُشطف ويُجفف، ثم يُفحص المعدن تحته.",
+  "التهوية والتصريف: الفتحات سالكة، والخراطيم موصولة، ومخرجها لا يصب على الهيكل.",
+  "الكابلات عند دخولها: العازل سليم، وواقيات الأطراف في مكانها.",
+  "عند النزع يُفصل كابل الأرضي أولاً، وعند التركيب يوصل آخراً، حتى لا تصنع أداة قصراً مع المعدن."
+ ],
+ "inspection_en": [
+  "The hold-down and the lid: secure without being overtightened; the tightening value comes from the maintenance manual.",
+  "The bottom and corners of the container: deposits or blistered paint are a sign of acid. It is neutralized, rinsed and dried, then the metal under it is inspected.",
+  "Venting and drainage: the openings clear, the hoses connected, and their outlet not running onto the structure.",
+  "The cables where they enter: the insulation sound and the terminal boots in place.",
+  "On removal the ground cable is disconnected first, and on installation it is connected last, so that a tool does not make a short to the metal."
+ ],
+ "pilot_notes_ar": [
+  "الصندوق تحت غطاء المحرك، فلا تفحصه في الفحص الخارجي. سجل الصيانة يقول متى فُحص آخر مرة.",
+  "آثار سائل جافة أسفل الغطاء من اليسار، أو رائحة لاذعة قربه، تُبلّغ للصيانة. لا تمسحها بيدك، فقد تكون حمضاً."
+ ],
+ "pilot_notes_en": [
+  "The box is under the cowling, so you do not check it on the preflight inspection. The maintenance record says when it was last inspected.",
+  "Dried traces of liquid at the bottom left of the cowling, or a sharp smell near it, are reported to maintenance. Do not wipe them with your hand; they may be acid."
+ ],
+ "related": [
+  "battery",
+  "power_distribution_jbox",
+  "battery_relay",
+  "firewall"
+ ],
+ "lessons": [
+  "E091",
+  "E092",
+  "E033",
+  "P023"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43; Section 6, p. 6-18"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-88; Chapter 8, p. 8-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-24 and 9-27"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-22, pp. 11-9 and 11-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لبطارية 172S صندوق بهذا الشكل: وعاء وغطاء ومثبّتان وفتحة تصريف.",
+   "reason": "دليل الطائرة يذكر مكان البطارية فقط (ص 7-43). وجود الصندوق وغطائه وتهويته من GEN ص 12-88 وAF ص 9-24 عن الطائرات عموماً. يُؤكَّد الشكل والتثبيت من كتالوج قطع الصانع، ولم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "ارتفاع الصندوق على الجدار الناري وترتيبه مع وحدة توزيع الطاقة.",
+   "reason": "لا يذكره الدليل؛ أُخذ من مكان البطارية المرسومة في المجسم."
+  }
+ ]
+}
