@@ -1,0 +1,103 @@
+{
+ "id": "magnetometer",
+ "no": 365,
+ "section": 1,
+ "group": "BB",
+ "ata": "34",
+ "name_ar": "مقياس المجال المغناطيسي",
+ "name_en": "Magnetometer",
+ "function_ar": "يقيس اتجاه المجال المغناطيسي للأرض من داخل الجناح، بعيداً عن حديد المحرك وتيارات اللوحة.",
+ "function_en": "It measures the direction of the earth's magnetic field from inside the wing, away from the engine's iron and the panel's currents.",
+ "description_ar": "مقياس المجال المغناطيسي (Magnetometer, ATA 34) بوصلة إلكترونية بلا إبرة ولا سائل ولا جزء متحرك. في نسخة 172S ذات الشاشات يحس اتجاه مجال الأرض ويرسله إلى وحدة الوضعية والاتجاه، فتثبت به الاتجاه على الشاشة. لذلك لا تحتاج إلى ضبط الاتجاه على البوصلة كل حين، كما في مؤشر الاتجاه الجيروسكوبي. ومكانه داخل الجناح الأيسر مقصود: المجال الذي يقيسه ضعيف، والمحرك قطعة حديد كبيرة، وكل سلك يمر فيه تيار يصنع مجالاً. فوُضع بعيداً عن ذلك كله. وحساسيته هي نقطة ضعفه: برغي فولاذي عادي بدل برغي غير مغناطيسي، أو أداة نُسيت في الجناح، تكفي لتحرف الاتجاه بلا أي تنبيه. مثال من الورشة: بعد إصلاح في الجناح صار الاتجاه على الشاشة يخالف المدرج. الفني لم يلمس المقياس، لكنه ثبّت غطاءً قربه ببرغي ممغنط.",
+ "description_en": "The magnetometer (ATA 34) is an electronic compass with no needle, no liquid and no moving part. On the glass-cockpit version of the 172S it senses the direction of the earth's field and sends it to the attitude and heading unit, which uses it to hold the heading on the display. So you do not have to reset the heading to the compass every so often, as with a gyroscopic heading indicator. Its place inside the left wing is deliberate: the field it measures is weak, the engine is a large piece of iron, and every wire carrying current makes a field. So it was put away from all of that. Its sensitivity is its weak point: an ordinary steel screw in place of a nonmagnetic one, or a tool forgotten in the wing, is enough to turn the heading with no warning at all. A workshop example: after a repair in the wing the heading on the display disagreed with the runway. The technician had not touched the magnetometer, but he had fastened a cover near it with a magnetized screw.",
+ "location_ar": "داخل الجناح الأيسر، فوق القشرة السفلية؛ رُسم على ضلع في الجزء الخارجي، أبعد من الخزان.",
+ "location_en": "Inside the left wing, above the lower skin; it is drawn on a rib in the outer part, farther out than the tank.",
+ "mesh_nodes": [
+  "magnetometer"
+ ],
+ "camera": {
+  "pos": [
+   0.21,
+   1.87,
+   -4.53
+  ],
+  "target": [
+   -0.05,
+   2.05,
+   -4.24
+  ]
+ },
+ "explode": [
+  0,
+  -0.22,
+  0
+ ],
+ "inspection_ar": [
+  "التثبيت: ثابت ومستوٍ، وبراغيه من النوع غير المغناطيسي الذي يحدده الدليل.",
+  "ما حوله: لا قطعة فولاذ ولا أداة ولا سلك جديد يحمل تياراً قربه.",
+  "الموصل والسلك: ثابتان وجافان، ولا يلمسان كابل الجنيحين.",
+  "بعد العمل قربه أو استبداله تُجرى معايرة الاتجاه حسب دليل صيانة النظام.",
+  "أضواء الجناح: شغّلها وراقب الاتجاه. تغيّره مع التشغيل يدل على تيار يمر قربه."
+ ],
+ "inspection_en": [
+  "The mounting: firm and level, with screws of the nonmagnetic type the manual sets.",
+  "Its surroundings: no steel item, no tool and no new wire carrying current near it.",
+  "The connector and the wire: firm and dry, and not touching the aileron cable.",
+  "After work near it or its replacement, the heading calibration is carried out as the system's maintenance manual says.",
+  "The wing lights: turn them on and watch the heading. A change when they come on points to current passing near it."
+ ],
+ "pilot_notes_ar": [
+  "قارن الاتجاه على الشاشة بالبوصلة وبالمدرج قبل الإقلاع، فهذا يكشف انحرافاً لا تصحبه علامة حمراء.",
+  "على ساحة فيها حديد تسليح أو قرب طائرات أخرى قد يهتز الاتجاه لحظات. ابتعد وانتظر قبل أن تحكم.",
+  "إن غاب الاتجاه وبقي الأفق فطِر بالبوصلة المغناطيسية، وتذكر أخطاءها في الانعطاف."
+ ],
+ "pilot_notes_en": [
+  "Compare the heading on the display with the compass and with the runway before takeoff; this shows an error that no red mark goes with.",
+  "On a ramp with reinforcing steel or near other airplanes the heading may waver for a moment. Move away and wait before you judge.",
+  "If the heading is lost and the horizon stays, fly by the magnetic compass, and remember its errors in turns."
+ ],
+ "related": [
+  "wing_skin",
+  "ahrs_unit",
+  "magnetic_compass",
+  "wing_inspection_plate",
+  "pfd_screen"
+ ],
+ "lessons": [
+  "E095",
+  "P029",
+  "P133",
+  "E133",
+  "E096"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-64; Section 3, p. 3-20; Section 6, p. 6-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-45 and 10-47, Figure 10-86"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, p. 5-15 (flux valve) and p. 5-22"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بعد المقياس عن جذر الجناح، والضلع الذي يحمله، وشكل حامله.",
+   "reason": "الدليل يقول داخل الجناح الأيسر (ص 7-64) والبعد عن الأمام من قائمة المعدات (ص 6-21). رُسم على ضلع في الجزء الخارجي، ولا يذكر الدليل أي حيز. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "براغي التثبيت غير مغناطيسية، ومعايرة بعد أي عمل قربه، واختبار الأضواء، وتأثر الاتجاه بحديد الساحة.",
+   "reason": "معرفة عامة عن هذه المقاييس يذكر بعضها الدرسان E095 وE096؛ الإجراء من دليل صيانة النظام."
+  },
+  {
+   "claim_ar": "الترتيب في الطائرات الأحدث.",
+   "reason": "النص من دليل نسخة الشاشات الأولى؛ الطائرات الأحدث قد تحمل وحدات أخرى وترتيباً آخر."
+  }
+ ]
+}

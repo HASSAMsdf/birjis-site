@@ -1,0 +1,112 @@
+{
+ "id": "pitch_servo",
+ "no": 369,
+ "section": 1,
+ "group": "BB",
+ "ata": "22",
+ "name_ar": "محرك الانحدار للطيار الآلي",
+ "name_en": "Autopilot pitch servo",
+ "function_ar": "محرك كهربائي صغير في الذيل يشد كابل دفة الارتفاع، فيرفع الأنف أو يخفضه بأمر الطيار الآلي.",
+ "function_en": "A small electric motor in the tail that pulls the elevator cable and raises or lowers the nose at the autopilot's command.",
+ "description_ar": "محرك الانحدار للطيار الآلي (Autopilot pitch servo, ATA 22) يحرك دفة الارتفاع بدل يد الطيار. بناؤه كبناء محرك الالتفاف: محرك وتروس وبكرة، وكابل ربط مثبت بمشبكين على كابل دفة الارتفاع. به يحافظ الطيار الآلي على الارتفاع أو على سرعة عمودية. لكن القوة على دفة الارتفاع تتغير مع السرعة والقدرة والتحميل. لذلك يعمل معه محرك آخر على لسان الموازنة، يخفف الحمل عنه حتى لا يبقى يشد طوال الوقت. وإذا لم يخف الحمل بسرعة كافية ظهر تنبيه الموازنة على وجه الطيار الآلي. ومن هنا القاعدة: لا تدفع العجلة والطيار الآلي يعمل. تدفع أنت، فيظن النظام أن الحمل من الهواء، فيوازن ضدك، ثم تفصله فيقفز الأنف. مثال من الورشة: الطائرة تصعد وتنزل ببطء حول الارتفاع المختار. يبدأ الفني باحتكاك كابل دفة الارتفاع وبشد كابل الربط، قبل الحاسوب.",
+ "description_en": "The autopilot pitch servo (ATA 22) moves the elevator in place of the pilot's hand. It is built like the roll servo: a motor, gears and a drum, with a bridle cable clamped at two points to the elevator cable. With it the autopilot holds an altitude or a vertical speed. But the force on the elevator changes with speed, power and loading. So another motor works with it on the trim tab and takes the load off it, so that it does not keep pulling all the time. If the load is not relieved quickly enough, a trim annunciation appears on the face of the autopilot. Hence the rule: do not push the wheel with the autopilot on. You push, the system takes the load as coming from the air and trims against you, and then you disconnect it and the nose jumps. A workshop example: the airplane climbs and descends slowly around the selected altitude. The technician starts with friction in the elevator cable and with the tension of the bridle cable, before the computer.",
+ "location_ar": "في مخروط الذيل، إلى الخلف كثيراً من رف الإلكترونيات، على حامل بجانب كابل دفة الارتفاع؛ رُسم من جهة اليسار.",
+ "location_en": "In the tailcone, well aft of the avionics rack, on a bracket beside the elevator cable; it is drawn on the left side.",
+ "mesh_nodes": [
+  "pitch_servo"
+ ],
+ "camera": {
+  "pos": [
+   -2.78,
+   1.23,
+   -0.63
+  ],
+  "target": [
+   -3.06,
+   0.8,
+   -0.16
+  ]
+ },
+ "explode": [
+  0.02,
+  0.16,
+  -0.12
+ ],
+ "inspection_ar": [
+  "كابل الربط ومشبكاه: بلا أسلاك مقطوعة ولا انزلاق، والشد من دليل الصيانة.",
+  "الحركة بلا كهرباء: دفة الارتفاع تتحرك بين نهايتيها بحرية، ولا يلمس مشبك بكرة أو إطاراً.",
+  "الحامل: براغيه مؤمنة، ولا شقوق في القشرة أو الإطار حوله.",
+  "المكان حوله: لا أداة منسية ولا سلك متدلٍ قرب الكابلات في الذيل.",
+  "بعد العمل يُجرى اختبار الطيار الآلي الأرضي كاملاً كما في ملحق دليل الطائرة."
+ ],
+ "inspection_en": [
+  "The bridle cable and its clamps: no broken wires and no slipping, with the tension from the maintenance manual.",
+  "Movement without power: the elevator moves freely between its stops, and no clamp touches a pulley or a frame.",
+  "The bracket: its screws secured, and no cracks in the skin or frame around it.",
+  "The space around it: no forgotten tool and no hanging wire near the cables in the tail.",
+  "After the work the full ground test of the autopilot is carried out as in the supplement of the airplane's manual."
+ ],
+ "pilot_notes_ar": [
+  "الطيار الآلي مفصول في الإقلاع والهبوط، واختباره قبل كل رحلة شرط لاستعماله.",
+  "إن تحرك الأنف أو عجلة الموازنة وحدهما: أمسك العجلة بثبات، واضغط زر الفصل وأبقه مضغوطاً، ووازن باليد، ثم افتح القاطع.",
+  "قبل أن تفصله في الجو أمسك العجلة وتوقع حملاً، ثم افصل."
+ ],
+ "pilot_notes_en": [
+  "The autopilot is off for takeoff and landing, and its test before every flight is a condition for using it.",
+  "If the nose or the trim wheel moves by itself: hold the wheel firmly, press the disconnect button and keep it pressed, trim by hand, then pull the breaker.",
+  "Before you disconnect it in the air, hold the wheel and expect a load, then disconnect."
+ ],
+ "related": [
+  "fuselage",
+  "roll_servo",
+  "elevator",
+  "control_cable",
+  "elevator_trim_tab",
+  "ap_disconnect"
+ ],
+ "lessons": [
+  "P034",
+  "E049",
+  "E047",
+  "E052",
+  "P013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-18; Section 9, Supplement 3, pp. S3-5 to S3-7, S3-14 to S3-19 and S3-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-18"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, pp. 10-60 to 10-62, Figure 10-109"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, paragraph 12-18, p. 12-7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "جهة المحرك في الذيل وشكل حامله.",
+   "reason": "قائمة المعدات (ص 6-18) تثبت وجوده وبعده عن الأمام فقط. رُسم بجانب الكابل المرسوم لدفة الارتفاع من جهة اليسار. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "بناؤه: محرك وبكرة وكابل ربط بمشبكين.",
+   "reason": "الشكل من AF ص 10-60 و10-62 عن الأنظمة ذات الكابلات عموماً، والدليل لا يصف داخل المحرك."
+  },
+  {
+   "claim_ar": "احتكاك كابل دفة الارتفاع أو شد كابل الربط يجعل الطائرة تصعد وتنزل حول الارتفاع.",
+   "reason": "AC 43.13-1B الفقرة 12-18 تطلب الانتباه إلى شد كابل الربط وحاله؛ العَرَض نفسه ملاحظة ورشة عامة."
+  },
+  {
+   "claim_ar": "الطائرات بلا طيار آلي، والطائرات الأحدث بنظام آخر.",
+   "reason": "القائمة تذكره مع الطيار الآلي ذي المحورين؛ يُطابق مع قائمة معدات الطائرة نفسها."
+  }
+ ]
+}

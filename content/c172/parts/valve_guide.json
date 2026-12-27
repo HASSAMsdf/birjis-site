@@ -1,0 +1,99 @@
+{
+ "id": "valve_guide",
+ "no": 266,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "دليل الصمام",
+ "name_en": "Valve guide",
+ "function_ar": "أنبوب من معدن مقاوم للاهتراء تنزلق فيه ساق الصمام، فيُبقيها مستقيمة وينقل حرارتها إلى الرأس.",
+ "function_en": "A tube of wear-resistant metal in which the valve's stem slides; it keeps the stem straight and carries its heat to the head.",
+ "description_ar": "دليل الصمام (Valve guide, ATA 72) أنبوب من البرونز أو الفولاذ يُركّب بالانكماش في رأس الأسطوانة. ساق الصمام تنزلق فيه ذهاباً وإياباً مرة كل دورتين للمحرك، ويبقى رأس الصمام متمركزاً فوق مقعده ما دام الخلوص بينهما صحيحاً. وللدليل عمل ثانٍ أقل شهرة: هو طريق الحرارة من الساق إلى زعانف الرأس، وهذا مهم في صمام العادم خصوصاً. والخلوص هنا دقيق في الاتجاهين. فإذا زاد تأرجحت الساق وجلس الصمام مائلاً، ودخل زيت أكثر إلى الغرفة. وإذا ضاق بسبب كربون أو زيت متفحم التصقت الساق، فيتأخر الصمام في الإغلاق أو يبقى مفتوحاً، ويهتز المحرك وتضعف أسطوانة. ويظهر الالتصاق عادة والمحرك بارد. لذلك يُنظَّف الدليل قبل فحصه، لأن الكربون يملأ الحفر ويخفيها. مثال من الورشة: طيار يشكو من خشونة في أول دقائق كل صباح تختفي بعد التسخين. يفحص الفني ساق صمام العادم ودليله بطريقة الصانع، قبل أن يثني الالتصاق قضيب الدفع.",
+ "description_en": "The valve guide (ATA 72) is a tube of bronze or steel shrunk into the cylinder head. The valve's stem slides back and forth in it once in every two turns of the engine, and the valve's head stays centred over its seat as long as the clearance between them is correct. The guide has a second, less well-known job: it is the path of heat from the stem to the head's fins, which matters above all for the exhaust valve. The clearance is delicate in both directions. If it grows, the stem rocks, the valve sits tilted and more oil enters the chamber. If carbon or burnt oil narrows it, the stem sticks, and the valve closes late or stays open; the engine shakes and one cylinder weakens. Sticking usually appears when the engine is cold. The guide is therefore cleaned before it is inspected, because carbon fills pits and hides them. A shop example: a pilot complains of roughness in the first minutes of every morning that goes away after warming. The technician checks the exhaust valve's stem and its guide by the manufacturer's method, before the sticking bends the pushrod.",
+ "location_ar": "داخل رأس الأسطوانة، بين ممر الغاز وصندوق الأذرع، دليل لكل صمام. مرسومان في الأسطوانة الأمامية اليمنى.",
+ "location_en": "Inside the cylinder head, between the gas passage and the rocker box, one guide for each valve. The two are drawn in the front right cylinder.",
+ "mesh_nodes": [
+  "valve_guide"
+ ],
+ "camera": {
+  "pos": [
+   2.08,
+   1.56,
+   0.67
+  ],
+  "target": [
+   1.86,
+   1.4,
+   0.35
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.24
+ ],
+ "inspection_ar": [
+  "نظّف الدليل من الكربون أولاً، ثم افحصه: الكربون يخفي الحفر التي يعود الصمام فيلتصق بسببها.",
+  "قِس الخلوص بين الساق والدليل بالطريقة والأداة التي يحددها الصانع، خصوصاً في جهة العادم.",
+  "افحص تمركز الدليل مع المقعد؛ الدليل المائل يترك علامة تماس في جهة واحدة من الصمام.",
+  "ابحث عن دليل تحرك من مكانه أو عن شق في المعدن حوله."
+ ],
+ "inspection_en": [
+  "Clean the guide of carbon first and then inspect it: carbon hides the pits that make the valve stick again.",
+  "Measure the clearance between stem and guide by the method and tool that the manufacturer sets, especially on the exhaust side.",
+  "Check that the guide is concentric with the seat; a tilted guide leaves a contact mark on one side of the valve.",
+  "Look for a guide that has moved from its place, or a crack in the metal round it."
+ ],
+ "pilot_notes_ar": [
+  "خشونة عند التشغيل البارد تزول بعد التسخين علامة معروفة على صمام يلتصق في دليله: اكتبها في السجل ولا تنتظر.",
+  "الزيت النظيف وتغييره في وقته يقللان ما يتفحم في الدليل."
+ ],
+ "pilot_notes_en": [
+  "Roughness at a cold start that goes away after warming is a known sign of a valve sticking in its guide: write it in the log and do not wait.",
+  "Clean oil, changed on time, reduces what burns onto the guide."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "cylinder_head",
+  "exhaust_valve",
+  "intake_valve",
+  "valve_seat",
+  "pushrod"
+ ],
+ "lessons": [
+  "E066",
+  "E068",
+  "E087",
+  "E071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-15; p. 1-17, Figure 1-21"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4; p. 10-13"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-39 – 10-41"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-5"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "دليلا الصمامين في هذا المحرك من البرونز أو الفولاذ ومركّبان بالانكماش.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-15 يذكر النوعين عموماً؛ معدن كل دليل ومقاسه في هذا المحرك من وثائق الصانع."
+  },
+  {
+   "claim_ar": "الالتصاق يظهر عادة والمحرك بارد، وقد يثني قضيب الدفع.",
+   "reason": "ممارسة معروفة لهذه العائلة ومذكورة في بطاقة الصمامات؛ نشرة صانع المحرك لفحص الدليل لم تُفتح من هذا الجهاز."
+  }
+ ]
+}

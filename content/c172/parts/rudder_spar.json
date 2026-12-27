@@ -1,0 +1,113 @@
+{
+ "id": "rudder_spar",
+ "no": 475,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "عارضة دفة الاتجاه",
+ "name_en": "Rudder spar",
+ "function_ar": "العضو القائم داخل دفة الاتجاه، يحمل حوامل مفصلاتها، وفي أسفله ذراع يسحبه كابل من كل جانب.",
+ "function_en": "The upright member inside the rudder; it carries the hinge brackets, and at its bottom is an arm that a cable pulls on each side.",
+ "description_ar": "عارضة دفة الاتجاه (Rudder spar, ATA 55) هي العمود الذي تُعلَّق به الدفة. يذكر دليل المعلومات اثنتين: أمامية ثُبّتت عليها حوامل المفصلات والأضلاع، ووسطى (Center spar) تسند الصفيحة في منتصف طريقها إلى الخلف. الأمامية تسلّم ضغط الهواء إلى المثبت العمودي عند المفصلات. وفي أسفلها يصل أمر الطيار: يُظهر رسم الدليل كابلين يصلان إلى ذراع عند أسفل الدفة. حين يتقدم أحد طرفي الذراع تدور العارضة ومعها الدفة كلها. فهي تُلف من أسفلها، والهواء يقاوم على طولها حتى الأعلى. لذلك ينظر الفني إلى أسفلها قبل كل شيء. مثال من الورشة: بعد سحب بزاوية حادة كان على ذراع الدفة خدش صغير. لم يكتفِ الفني به، وفحص أسفل العارضة فوجد برشامتين مرتخيتين. دخلت القوة من عجلة الأنف، ومرت في الدواسات والكابلات، وانتهت هنا.",
+ "description_en": "The rudder spar (ATA 55) is the post on which the rudder hangs. The information manual names two: a front one on which the hinge brackets and the ribs are fixed, and a center spar that supports the skin half way to the rear. The front one hands the air pressure to the vertical stabilizer at the hinges. At its bottom the pilot's command arrives: the drawing in the manual shows two cables reaching an arm at the bottom of the rudder. When one end of the arm goes forward the spar turns, and the whole rudder with it. So it is twisted from its bottom while the air resists along its length to the top. For this reason the technician looks at its bottom before anything else. A shop example: after towing at a sharp angle there was a small scratch on the rudder arm. The technician was not content with it; he inspected the bottom of the spar and found two loose rivets. The force had entered at the nosewheel, passed through the pedals and the cables, and ended here.",
+ "location_ar": "داخل دفة الاتجاه من أسفلها إلى أعلاها: الأمامية خلف خط المفصلات، والوسطى في منتصف الطريق إلى الحافة الخلفية. الذراع تحتها داخل نهاية مخروط الذيل.",
+ "location_en": "Inside the rudder from bottom to top: the front one behind the hinge line, and the center one half way to the trailing edge. The arm is below them, inside the end of the tailcone.",
+ "mesh_nodes": [
+  "rudder_spar"
+ ],
+ "camera": {
+  "pos": [
+   -3.83,
+   2.38,
+   3.72
+  ],
+  "target": [
+   -4.94,
+   1.45,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.32
+ ],
+ "inspection_ar": [
+  "افحص أسفل العارضة حيث يُربط ذراع الكابلات: شق أو ثقب متسع أو برشام مرتخٍ.",
+  "افحص مكان كل حامل مفصلة عليها، من الأسفل إلى الأعلى.",
+  "انظر إلى الدفة من الخلف: حافتها الخلفية خط مستقيم. الالتواء فيها يعني فحص العارضة.",
+  "بعد ريح شديدة أو سحب تجاوز حد التوجيه افحص الذراع والعارضة والمصدّين معاً.",
+  "ابحث عن التآكل في أسفل العارضتين بالمرآة والمنظار."
+ ],
+ "inspection_en": [
+  "Inspect the bottom of the spar where the arm of the cables is attached: a crack, an enlarged hole or a loose rivet.",
+  "Inspect the place of each hinge bracket on it, from bottom to top.",
+  "Look at the rudder from behind: its trailing edge is a straight line. A twist in it means an inspection of the spar.",
+  "After a strong wind or towing beyond the steering limit inspect the arm, the spar and the two stops together.",
+  "Look for corrosion at the bottom of the two spars with a mirror and a borescope."
+ ],
+ "pilot_notes_ar": [
+  "حرّك الدفة برفق من وسطها وانظر: أعلاها وأسفلها يتحركان معاً بلا تأخر.",
+  "اسحب الطائرة بقضيب السحب ولا تتجاوز حد دوران عجلة الأنف، فأثر التجاوز قد يصل إلى الدفة.",
+  "إذا تركت الطائرة في الريح فركّب قفل الدفة الخارجي، وأزله قبل السحب وقبل التشغيل."
+ ],
+ "pilot_notes_en": [
+  "Move the rudder gently at its middle and look: its top and its bottom move together without lag.",
+  "Tow the airplane with the tow bar and do not pass the turning limit of the nosewheel: the effect of passing it may reach the rudder.",
+  "If you leave the airplane in the wind, fit the external rudder lock, and remove it before towing and before starting."
+ ],
+ "related": [
+  "rudder",
+  "rudder_hinge",
+  "rudder_rib",
+  "rudder_skin",
+  "rudder_cable",
+  "fin_spar"
+ ],
+ "lessons": [
+  "E050",
+  "E042",
+  "E015",
+  "E044",
+  "E023",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, pp. 8-10 and 8-11"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-23 to 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-89 and 4-91"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مقطع العارضتين ومكان الوسطى، وذراع الكابلات مربوط بأسفل الأمامية بصفيحتين.",
+   "reason": "الدليلان يسميان العارضتين، والرسم 7-1 يُظهر الكابلين يصلان إلى ذراع في أسفل الدفة. طريقة ربط الذراع بالعارضة من اختيار الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "القوة من سحب عجلة الأنف تصل إلى أسفل الدفة عبر الدواسات والكابلات.",
+   "reason": "الدليلان يثبتان اتصال الدواسات بعجلة الأنف وبالدفة. المثال نفسه تعليمي، وليس حادثة موثقة."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "starter_ring_gear",
+ "no": 252,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "الترس الحلقي لبادئ التشغيل",
+ "name_en": "Starter ring gear and support",
+ "function_ar": "طوق مسنن خلف المروحة يدور مع عمود المرفق، ويعشّق فيه ترس البادئ ليدير المحرك عند التشغيل.",
+ "function_en": "A toothed ring behind the propeller that turns with the crankshaft; the starter's gear meshes with it to turn the engine for starting.",
+ "description_ar": "الترس الحلقي لبادئ التشغيل (Starter ring gear, ATA 72) طوق مسنن كبير على قرص حامل، يُثبت في مقدمة عمود المرفق خلف المروحة ويدور معه. عند التشغيل يخرج ترس البادئ الصغير ويعشّق في أسنانه. ولأن الطوق أكبر كثيراً من ترس البادئ، تتحول دورات البادئ السريعة إلى دوران أبطأ وأقوى، يكفي لتحريك المكابس ضد الانضغاط. وحين يعمل المحرك وحده يسبق الطوق ترس البادئ، فيعيده إلى الخلف ويخرجه من التعشيق. والبادئ والمولد كلاهما في مقدمة هذا المحرك، والمولد يدور بسير، وقد يكون في القرص الحامل نفسه حز يمر فيه هذا السير. ولا تهترئ الأسنان بالتساوي: يميل المحرك إلى التوقف عند مواضع متقاربة، فيبدأ التعشيق من الأسنان نفسها كل مرة. لذلك لا يكفي النظر إلى ما يظهر منه؛ يُفحص المحيط كله. مثال من الساحة: يدير الطالب المفتاح فيسمع صوت طحن والمروحة لا تكاد تتحرك. يجد الفني في الطوق أسناناً مأكولة الحواف، وعلى بعد ربع دورة أسناناً سليمة.",
+ "description_en": "The starter ring gear (ATA 72) is a large toothed ring on a support disc, attached at the front of the crankshaft behind the propeller and turning with it. For starting, the starter's small gear moves out and meshes with its teeth. Because the ring is much larger than the starter's gear, the starter's fast turns become a slower and stronger rotation, enough to move the pistons against compression. When the engine runs by itself, the ring overtakes the starter's gear, spins it back and takes it out of mesh. The starter and the alternator are both at the front of this engine, the alternator is driven by a belt, and the support disc itself may have a groove in which this belt runs. The teeth do not wear evenly: the engine tends to stop at similar positions, so meshing starts on the same teeth every time. That is why looking at the visible part is not enough; the whole rim is inspected. A flight line example: a student turns the key and hears a grinding sound while the propeller hardly moves. The technician finds teeth with eaten edges on the ring, and sound teeth a quarter of a turn away.",
+ "location_ar": "في مقدمة المحرك خلف المروحة ومخروطها، مثبت على شفة عمود المرفق وأمام علبة المرفق.",
+ "location_en": "At the front of the engine behind the propeller and spinner, attached to the crankshaft flange and ahead of the crankcase.",
+ "mesh_nodes": [
+  "starter_ring_gear"
+ ],
+ "camera": {
+  "pos": [
+   2.71,
+   1.65,
+   0.63
+  ],
+  "target": [
+   2.18,
+   1.37,
+   0
+  ]
+ },
+ "explode": [
+  0.36,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص محيط الأسنان كاملاً بحثاً عن أسنان مكسورة أو مأكولة أو عليها نتوءات، واتبع احتياطات السلامة قبل تدوير المروحة، فقد يشتعل المحرك.",
+  "افحص ترس البادئ مع الطوق في المرة نفسها، فالأسنان التالفة في أحدهما تتلف الآخر.",
+  "ابحث عن شقوق في القرص الحامل حول مواضع التثبيت، وعن أي أثر احتكاك بما حوله.",
+  "إن كان سير المولد يمر على القرص فافحص الحز: حواف سليمة، بلا زيت ولا مطاط ملتصق.",
+  "بعد ارتطام المروحة افحصه مع مقدمة العمود حسب تعليمات الصانع."
+ ],
+ "inspection_en": [
+  "Inspect the whole rim for teeth that are broken, eaten away or burred, and follow the safety precautions before turning the propeller, because the engine may fire.",
+  "Inspect the starter's gear together with the ring, because damaged teeth on one ruin the other.",
+  "Look for cracks in the support disc around the attachment points, and for any mark of rubbing against what is near it.",
+  "If the alternator belt runs on the disc, inspect the groove: sound edges, with no oil and no rubber stuck to it.",
+  "After a propeller strike inspect it together with the front of the shaft according to the manufacturer's instructions."
+ ],
+ "pilot_notes_ar": [
+  "لا تعد إدارة المفتاح والمروحة ما زالت تدور: يصطدم ترس البادئ بأسنان متحركة.",
+  "صوت طحن، أو بادئ يدور والمروحة ساكنة: توقف عن المحاولة وأبلغ الصيانة.",
+  "عامل المروحة دائماً كأنها ستدور، ولا تمد يدك بينها وبين غطاء المحرك في الفحص الخارجي."
+ ],
+ "pilot_notes_en": [
+  "Do not turn the key again while the propeller is still turning: the starter's gear would hit moving teeth.",
+  "A grinding sound, or a starter that spins while the propeller stands still: stop trying and tell maintenance.",
+  "Always treat the propeller as if it is about to turn, and do not reach between it and the cowling on the preflight inspection."
+ ],
+ "related": [
+  "crankshaft",
+  "starter_motor",
+  "alternator_belt",
+  "propeller",
+  "crankshaft_oil_seal",
+  "crankshaft_gear"
+ ],
+ "lessons": [
+  "E088",
+  "E091",
+  "P072",
+  "E065"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 5, p. 5-6 – 5-8, Figures 5-10 – 5-13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-2"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طوق البادئ في هذه الطائرة على قرص حامل خلف المروحة، وقد يكون في القرص حز لسير المولد.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ IM ص 7-19 يضع البادئ والمولد المدار بالسير في مقدمة المحرك، وPP يصف طوقاً على قرص محور المروحة. الشكل والحز وعدد الأسنان تُطابق مع الكتالوج، وعدد الأسنان في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "المحرك يميل إلى التوقف عند مواضع متقاربة فتهترئ أسنان محددة أكثر من غيرها.",
+   "reason": "ملاحظة عامة معروفة في الورش، ولم أجدها في كتب FAA التي قُرئت."
+  },
+  {
+   "claim_ar": "إدارة المفتاح والمروحة تدور قد تتلف الأسنان.",
+   "reason": "تحذير عام معروف؛ يُطابق مع دليل البادئ ودليل الطيران."
+  }
+ ]
+}

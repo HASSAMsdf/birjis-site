@@ -1,0 +1,131 @@
+{
+ "id": "fin_spar",
+ "no": 377,
+ "section": 1,
+ "group": "CC",
+ "ata": "55",
+ "name_ar": "عارضة المثبت العمودي",
+ "name_en": "Fin spar",
+ "function_ar": "العمود القائم داخل المثبت العمودي، يحمل القوة الجانبية للذيل وينزل بها إلى مخروط الذيل.",
+ "function_en": "The upright beam inside the vertical stabilizer; it carries the side force of the tail and takes it down to the tailcone.",
+ "description_ar": "عارضة المثبت العمودي (Fin spar, ATA 55) عمود من صفيح مشكّل يصعد من مخروط الذيل إلى أعلى الزعنفة، أمام دفة الاتجاه. في المثبت الأفقي عارضتان، أما دليل هذه الطائرة فيذكر للمثبت العمودي عارضة واحدة مع أضلاع ومقوّيات وقشرة تلتف حولها. تعمل الزعنفة كلوح واقف مثبت من أسفله فقط. فإذا ضغط الهواء على جانبها، أو دفع الطيار دواسة الاتجاه، مالت الزعنفة إلى الجانب الآخر، ووقع أكبر انحناء عند القاعدة. العارضة هي التي تقاوم هذا الانحناء، وتسلم القوة إلى حواجز مخروط الذيل. لذلك يبحث الفني أولاً عند قاعدتها وعند حوامل المفصلات. مثال من الساحة: تُركت الطائرة ليلة عاصفة وضربت الريح دفة الاتجاه حتى مصدّها. فحص الطالب الدفة والمصدّ فوجدهما سليمين. طلب الفني أن يُفحص أيضاً ما تُعلَّق عليه الدفة، فالضربة انتقلت من المفصلات إلى الزعنفة نفسها.",
+ "description_en": "The fin spar (ATA 55) is a beam of formed sheet metal that rises from the tailcone to the top of the fin, ahead of the rudder. The horizontal stabilizer has two spars, but for the vertical stabilizer the manual of this airplane mentions one spar, with ribs, reinforcements and a skin that wraps around them. The fin works like an upright board fixed only at its bottom. When air presses on its side, or the pilot pushes a rudder pedal, the fin bends to the other side, and the greatest bending is at the base. The spar resists this bending and hands the force to the bulkheads of the tailcone. So the technician looks first at its base and at the hinge brackets. A ramp example: the airplane was left out on a stormy night, and the wind beat the rudder against its stop. The student inspected the rudder and the stop and found them sound. The technician asked for what the rudder hangs on to be inspected as well, because the blow had passed from the hinges to the fin itself.",
+ "location_ar": "داخل المثبت العمودي قرب حافته الخلفية أمام مفصلات دفة الاتجاه، من مخروط الذيل إلى أعلى الزعنفة.",
+ "location_en": "Inside the vertical stabilizer near its rear edge ahead of the rudder hinges, from the tailcone to the top of the fin.",
+ "mesh_nodes": [
+  "fin_spar"
+ ],
+ "camera": {
+  "pos": [
+   -2.73,
+   2.35,
+   2.48
+  ],
+  "target": [
+   -4.8,
+   1.53,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.35
+ ],
+ "inspection_ar": [
+  "افحص قاعدة العارضة حيث ترتبط بمخروط الذيل: البراغي مؤمّنة، ولا شقوق حول الثقوب، ولا تجعد في القشرة حولها.",
+  "افحص موضع كل حامل مفصلة: برشام متحرك أو شق يخرج من ثقب علامة على ضربة أو اهتزاز.",
+  "بعد ريح شديدة على طائرة متروكة بلا قفل خارجي للدفة افحص المصدّ والمفصلات والعارضة معاً.",
+  "انظر إلى الزعنفة من الخلف: ميل عن الوضع القائم أو موجة على خط العارضة يستوجب قياساً حسب دليل الصيانة.",
+  "ابحث عن التآكل في أسفلها حيث يصل الماء والأوساخ إلى داخل مخروط الذيل."
+ ],
+ "inspection_en": [
+  "Inspect the base of the spar where it is attached to the tailcone: bolts secured, no cracks around the holes, and no wrinkles in the skin around it.",
+  "Inspect the place of each hinge bracket: a moving rivet or a crack running out of a hole is a sign of a blow or vibration.",
+  "After strong wind on an airplane left without an external rudder lock, inspect the stop, the hinges and the spar together.",
+  "Look at the fin from behind: a lean away from upright, or a wave on the spar line, calls for a measurement according to the maintenance manual.",
+  "Look for corrosion at its bottom, where water and dirt reach the inside of the tailcone."
+ ],
+ "pilot_notes_ar": [
+  "قف خلف الذيل في الفحص الخارجي: الزعنفة مستقيمة قائمة، ودفة الاتجاه على امتدادها.",
+  "بعد ليلة عاصفة لا تكتفِ بتحريك الدفة: انظر إلى القشرة أمام المفصلات وعند قاعدة الزعنفة.",
+  "إذا وجدت الدفة قد خبطت طويلاً في الريح فأخبر الصيانة قبل الطيران، حتى لو تحركت بحرية.",
+  "في مكان تشتد فيه الريح ركّب القفل الخارجي فوق الزعنفة ودفة الاتجاه بعد الوقوف، وارفعه قبل تشغيل المحرك."
+ ],
+ "pilot_notes_en": [
+  "Stand behind the tail on the walk-around: the fin is straight and upright, and the rudder is in line with it.",
+  "After a stormy night do not only move the rudder: look at the skin ahead of the hinges and at the base of the fin.",
+  "If you find that the rudder has been banging in the wind for a long time, tell maintenance before flight, even if it moves freely.",
+  "Where the wind is strong, fit the external lock over the fin and the rudder after parking, and remove it before starting the engine."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "fin_rib",
+  "rudder_hinge",
+  "rudder",
+  "tailcone_bulkhead",
+  "dorsal_fin",
+  "stabilizer_spar"
+ ],
+ "lessons": [
+  "E042",
+  "E041",
+  "E050",
+  "E015",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-21 – 1-23"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-85 – 4-86, 4-103"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-15"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-18"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "العارضة قرب الحافة الخلفية أمام المفصلات.",
+   "reason": "الدليلان يذكران عارضة واحدة ولا يحددان مكانها من الأمام إلى الخلف. وضعها قرب المفصلات فهم هندسي. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "قدم العارضة وطريقة تثبيتها في مخروط الذيل.",
+   "reason": "لا نص يصف القدم ولا براغيها. رُسمت بصفيحتين مثلثتين وبراغٍ للتعليم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "حوامل مفصلات دفة الاتجاه مثبتة بالعارضة.",
+   "reason": "الدليلان يقولان إن حوامل المفصلات على عارضة الدفة نفسها؛ ما يقابلها على الزعنفة من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الريح التي ضربت الدفة حتى مصدّها ثم فحص الزعنفة.",
+   "reason": "مثال تعليمي مبني على أن الضرر قد ينتقل بعيداً عن مكان الضربة، وليس حادثة موثقة."
+  }
+ ]
+}

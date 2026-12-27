@@ -1,0 +1,102 @@
+{
+ "id": "throttle_plate",
+ "no": 306,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "قرص الخانق",
+ "name_en": "Throttle plate",
+ "function_ar": "قرص يدور داخل مجرى الهواء فيفتحه أو يضيّقه، فيحدد كمية الهواء الداخلة إلى المحرك.",
+ "function_en": "A disc that turns inside the air passage and opens or narrows it, so it sets how much air enters the engine.",
+ "description_ar": "قرص الخانق (Throttle plate, ATA 73) هو الجزء الذي يحركه مقبض الخانق في القمرة فعلاً. وهو قرص معدني رقيق مثبت على محور يقطع مجرى الهواء داخل وحدة التحكم بالوقود والهواء. حين تدفع المقبض يدور القرص حتى يواجه الهواء بحافته فيقل اعتراضه، وحين تسحب المقبض يعود فيغلق المجرى إلا قليلاً يكفي للدوران البطيء. ولا يلمس القرص الوقود: هو يغيّر الهواء، فتتغير سرعة الهواء في الفنتوري، فيتبعه الوقود. والمحور موصول من الخارج بوصلة قابلة للضبط بصمام الخمول في قسم الوقود، فيتحرك الاثنان معاً. وبعد القرص يبدأ مجمّع السحب، ولهذا ينخفض الضغط خلف القرص كلما ضاق المجرى. مثال من الهنجر: طيار يشكو أن المحرك لا يبلغ دوراته القصوى؛ قبل البحث في الوقود يطلب الفني دفع المقبض إلى آخره وينظر إلى الذراع على الوحدة. ذراع لا تبلغ حدّها تعني قرصاً لا ينفتح كله.",
+ "description_en": "The throttle plate (ATA 73) is the part that the throttle knob in the cockpit really moves. It is a thin metal disc fixed to a shaft that crosses the air passage inside the fuel/air control unit. When you push the knob, the disc turns until its edge faces the air and it is less in the way; when you pull the knob, it turns back and closes the passage except for the little that slow running needs. The plate does not touch the fuel: it changes the air, the speed of the air in the venturi changes, and the fuel follows. Outside, the shaft is joined by an adjustable link to the idle valve in the fuel section, so the two move together. The intake manifold begins behind the plate, which is why the pressure behind it falls as the passage narrows. A hangar example: a pilot complains that the engine does not reach its full RPM; before looking into the fuel, the technician asks for the knob to be pushed all the way and looks at the lever on the unit. A lever that does not reach its stop means a plate that does not open fully.",
+ "location_ar": "داخل وحدة التحكم بالوقود والهواء تحت المحرك، في مجرى الهواء خلف الفنتوري وقبل مجمّع السحب.",
+ "location_en": "Inside the fuel/air control unit under the engine, in the air passage behind the venturi and before the intake manifold.",
+ "mesh_nodes": [
+  "throttle_plate"
+ ],
+ "camera": {
+  "pos": [
+   2.14,
+   1.21,
+   0.24
+  ],
+  "target": [
+   1.82,
+   1.1,
+   0
+  ]
+ },
+ "explode": [
+  0.09,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "حرّك المقبض من أوله إلى آخره وانظر إلى الذراع على الوحدة: يجب أن تبلغ حدّيها.",
+  "افحص تأمين الذراع ووصلة صمام الخمول؛ وصلة مرتخية تغيّر الخمول وخليطه.",
+  "تحسس خلوص المحور حسب الدليل؛ محور متآكل قد يُدخل هواء لم يُقَس.",
+  "إذا فُتح مجرى الهواء فافحص حافة القرص والجدار حولها، وتأكد من خلو المجرى من أي قطعة سائبة قبل الإغلاق."
+ ],
+ "inspection_en": [
+  "Move the knob from one end to the other and watch the lever on the unit: it must reach both stops.",
+  "Inspect the security of the lever and of the link to the idle valve; a loose link changes the idle and its mixture.",
+  "Feel the play of the shaft as the manual directs; a worn shaft may let in air that has not been measured.",
+  "If the air passage is open, inspect the edge of the plate and the wall round it, and make sure that nothing loose is left in the passage before closing it."
+ ],
+ "pilot_notes_ar": [
+  "مقبض خانق ثقيل أو متقطع الحركة، أو لا يبلغ نهايتيه، يُبلَّغ للصيانة قبل الطيران.",
+  "إغلاق الخانق لا يوقف المحرك؛ يوقفه سحب الخليط إلى القطع حسب القائمة."
+ ],
+ "pilot_notes_en": [
+  "A throttle knob that is stiff, moves in jerks or does not reach both ends is reported to maintenance before flight.",
+  "Closing the throttle does not stop the engine; pulling the mixture to cutoff stops it, as the checklist directs."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "servo_venturi",
+  "servo_mixture_valve",
+  "throttle_control",
+  "air_box"
+ ],
+ "lessons": [
+  "P019",
+  "E077",
+  "E071",
+  "E079"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-21 to 2-23, Figures 2-31 and 2-34"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-29 (rigging the controls) and p. 2-31, Figure 2-47"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-35 to 7-37"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "القرص على محور عمودي بمسمارين، وذراع الخانق تحت الوحدة، والوصلة إلى صمام الخمول فوقها.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. في الرسم (Figure 2-47) ذراع الخانق والوصلة إلى صمام الخمول على طرف واحد من المحور، وفُرّقتا هنا على طرفيه لضيق المكان تحت حوض الزيت. اتجاه المحور ومكان الذراع والوصلة على هذه الطائرة غير مؤكد."
+  },
+  {
+   "claim_ar": "تآكل المحور قد يُدخل هواء لم يُقَس.",
+   "reason": "معرفة ورشة عامة؛ لا صفحة بين مصادرنا تذكره لهذه الوحدة."
+  }
+ ]
+}

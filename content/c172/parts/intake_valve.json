@@ -1,0 +1,91 @@
+{
+ "id": "intake_valve",
+ "no": 267,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "صمام السحب",
+ "name_en": "Intake valve",
+ "function_ar": "يفتح طريق الهواء والوقود إلى الأسطوانة في شوط السحب، ثم يغلقه بإحكام في بقية الدورة.",
+ "function_en": "It opens the way for air and fuel into the cylinder on the intake stroke, then shuts it tightly for the rest of the cycle.",
+ "description_ar": "صمام السحب (Intake valve, ATA 72) أكبر الصمامين رأساً في هذا الرسم، لأن الشحنة تدخل بفرق ضغط صغير فتحتاج فتحة أوسع، أما غازات العادم فيدفعها ضغط أعلى. يُفتح قبل أن يبلغ المكبس أعلى نقطة بقليل، ويُغلق بعد أن يبدأ المكبس صعوده، فيستفيد المحرك من اندفاع الهواء. وحياته أسهل من حياة أخيه: الهواء البارد والوقود يمران عليه في كل دورة فيبرّدانه، ولذلك يُصنع من فولاذ أبسط، وتكون ساقه في الغالب مصمتة، وقد تكون أرفع من ساق صمام العادم. وجهه المائل مجلوخ ليطابق المقعد، وطرف ساقه مقسّى لأن الذراع يطرقه في كل فتحة، وقربه أخدود يمسك فيه المشبك. والصمامان متشابهان لكن لا يحل أحدهما محل الآخر، فالمعدن مختلف؛ ولهذا كثيراً ما يُميَّز طرف صمام السحب بسطح مستوٍ صغير. مثال من الورشة: في اختبار الانضغاط يُسمع الهواء من مدخل السحب، فيعرف الفني أن المتهم صمام السحب لا صمام العادم.",
+ "description_en": "The intake valve (ATA 72) has the larger head of the two in this drawing, because the charge enters with a small pressure difference and needs a wider opening, while the exhaust gases are pushed by a higher pressure. It opens slightly before the piston reaches its highest point and closes after the piston has begun to rise, so the engine profits from the rush of the air. Its life is easier than its brother's: cool air and fuel pass over it in every cycle and cool it, so it is made of a simpler steel, and its stem is mostly solid and may be thinner than the exhaust valve's. Its sloping face is ground to match the seat, the tip of its stem is hardened because the rocker strikes it at every opening, and near the tip is a groove in which the keepers hold. The two valves look alike, but one does not replace the other, because the metal is different; for this reason the tip of an intake valve is often marked with a small flat. A shop example: in the compression test air is heard from the intake, so the technician knows that the suspect is the intake valve and not the exhaust valve.",
+ "location_ar": "في رأس الأسطوانة: رأسه في سقف الغرفة وساقه في الدليل وطرفها في صندوق الأذرع. مرسوم في الأسطوانة الأمامية اليمنى، بالأزرق المخضر.",
+ "location_en": "In the cylinder head: its head in the roof of the chamber, its stem in the guide, and the tip in the rocker box. Drawn in the front right cylinder, in blue-green.",
+ "mesh_nodes": [
+  "intake_valve"
+ ],
+ "camera": {
+  "pos": [
+   1.55,
+   1.61,
+   0.12
+  ],
+  "target": [
+   1.83,
+   1.4,
+   0.34
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.18
+ ],
+ "inspection_ar": [
+  "استمع في اختبار الانضغاط: هواء من مدخل السحب يشير إلى هذا الصمام.",
+  "بالمنظار افحص الحافة ووجه التماس: حفر أو كربون أو خط تماس متقطع.",
+  "عند الفك افحص طرف الساق وأخدود المشبك: حفر أو تشقق أو حافة مهترئة.",
+  "تأكد من نوع الصمام قبل التركيب، فصمام السحب لا يوضع مكان صمام العادم."
+ ],
+ "inspection_en": [
+  "Listen in the compression test: air from the intake points to this valve.",
+  "With a borescope inspect the edge and the contact face: pits, carbon or a broken contact line.",
+  "At disassembly inspect the tip of the stem and the keeper groove: pits, cracks or a worn edge.",
+  "Make sure of the type of valve before installing it; an intake valve is not put in the place of an exhaust valve."
+ ],
+ "pilot_notes_ar": [
+  "خشونة مع ضعف في القدرة على كل وضع قد تكون أسطوانة لا تسحب شحنتها كاملة: لا تقلع واطلب الفحص.",
+  "حياة صمام السحب أسهل، لكن لا تهمله: مرشح الهواء النظيف يحمي وجهه من الغبار."
+ ],
+ "pilot_notes_en": [
+  "Roughness with weak power at every setting may be a cylinder that does not draw its full charge: do not take off, and ask for an inspection.",
+  "The intake valve's life is easier, but do not neglect it: a clean air filter protects its face from dust."
+ ],
+ "related": [
+  "valves",
+  "exhaust_valve",
+  "valve_seat",
+  "valve_guide",
+  "valve_keeper",
+  "intake_pipe"
+ ],
+ "lessons": [
+  "E066",
+  "E145",
+  "E067",
+  "E068"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-16 – 1-18, Figures 1-20 – 1-22"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-12; p. 10-39 – 10-40"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "رأس صمام السحب أكبر من رأس صمام العادم، وساقه أرفع.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-18 يقول إن ساق السحب قد تكون أرفع في بعض المحركات؛ كبر الرأس ممارسة تصميم معروفة لا يذكرها PP. القياسات في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "الغبار الداخل مع الهواء يضر وجه الصمام.",
+   "reason": "هندسة عامة معروفة؛ أثر الغبار على الجدار والحلقات أوضح وأشهر."
+  }
+ ]
+}

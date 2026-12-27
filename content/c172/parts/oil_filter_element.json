@@ -1,0 +1,110 @@
+{
+ "id": "oil_filter_element",
+ "no": 287,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "حشوة مرشح الزيت",
+ "name_en": "Oil filter element",
+ "function_ar": "ورق مطوي داخل علبة المرشح، يمر منه الزيت كله فتبقى الشوائب الدقيقة بين طياته.",
+ "function_en": "Pleated paper inside the filter can; all the oil passes through it and the fine dirt stays between its folds.",
+ "description_ar": "حشوة مرشح الزيت (Oil filter element, ATA 79) ورق ترشيح مشبع براتنج ومطوي طيات كثيرة حول أنبوب فولاذي في الوسط. والطي هو سر الحشوة: يضع مساحة ورق كبيرة في علبة صغيرة، فيمر الزيت ببطء من مسام دقيقة دون أن يقل الدفع. يدخل الزيت من حول الحشوة، ويعبر الورق إلى الداخل، ويخرج من الأنبوب الأوسط الذي يسند الورق حتى لا ينهار تحت الضغط. وإذا انسد الورق أو كان الزيت بارداً وثقيلاً يفتح صمام التجاوز، فيصل الزيت إلى المحرك غير مرشّح، لأن الزيت المتسخ خير من لا زيت. وفي المرشح الملولب لا تُبدَّل الحشوة وحدها، بل يُبدَّل المرشح كله. لكن القديم لا يُرمى قبل أن يُفتح، فطيات الورق تحفظ ما دار في المحرك منذ آخر تغيير. مثال من الورشة: نشر الفني الورق تحت ضوء قوي، فرأى ذرات لامعة. قرّب المغناطيس فالتصق بعضها. الذي التصق حديد، والباقي معدن آخر، ولكل منهما مصدر يُبحث عنه.",
+ "description_en": "The oil filter element (ATA 79) is resin-treated filter paper folded into many pleats around a steel tube in the middle. The folding is the secret of the element: it puts a large area of paper in a small can, so the oil passes slowly through fine pores without the flow being cut down. The oil enters from around the element, passes through the paper to the inside, and leaves through the center tube, which supports the paper so that it does not collapse under pressure. If the paper is blocked, or the oil is cold and thick, the bypass valve opens and the oil reaches the engine unfiltered, because dirty oil is better than no oil. In a spin-on filter the element is not replaced alone; the whole filter is replaced. But the old one is not thrown away before it is opened, because the folds of the paper keep what has gone round in the engine since the last change. A shop example: the technician spread the paper under a strong light and saw shiny particles. He brought a magnet close and some of them stuck to it. Those that stuck are iron, the rest is another metal, and each has a source to be looked for.",
+ "location_ar": "داخل علبة مرشح الزيت على علبة الملحقات بمؤخرة المحرك، ولا تُرى إلا بعد قطع العلبة.",
+ "location_en": "Inside the oil filter can on the accessory housing at the rear of the engine; it is seen only after the can is cut open.",
+ "mesh_nodes": [
+  "oil_filter_element"
+ ],
+ "camera": {
+  "pos": [
+   1.6,
+   1.55,
+   0.31
+  ],
+  "target": [
+   1.34,
+   1.43,
+   0
+  ]
+ },
+ "explode": [
+  -0.18,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اقطع علبة المرشح القديم بأداة القطع المخصصة لا بالمنشار، فالمنشار يضيف برادة من عنده.",
+  "أخرج الورق من العلبة وانشر طياته بهدوء، وافحصها بضوء قوي.",
+  "افصل الحديد عن غيره بمغناطيس نظيف، واغسل الورق وصفِّ ما ينزل منه لترى الباقي.",
+  "سجّل نوع ما وجدت وكميته وعدد ساعات المرشح، وقارنه بالتغييرات السابقة وبمصفاة السحب.",
+  "معدن أكثر من المعتاد: لا تُعد الطائرة إلى الطيران قبل قرار حسب تعليمات صانع المحرك."
+ ],
+ "inspection_en": [
+  "Cut the old filter can with the special cutting tool, not with a saw, because a saw adds chips of its own.",
+  "Take the paper out of the can, spread its folds gently and inspect them in strong light.",
+  "Separate the iron from the rest with a clean magnet, then wash the paper and strain what comes off it to see the rest.",
+  "Record the kind and quantity of what you found and the hours on the filter, and compare them with earlier changes and with the suction screen.",
+  "More metal than usual: do not return the airplane to flight before a decision made by the engine manufacturer's instructions."
+ ],
+ "pilot_notes_ar": [
+  "لا مؤشر في القمرة يخبرك أن الحشوة انسدت: صمام التجاوز يفتح بصمت، فالحماية هي التغيير في وقته.",
+  "دع الزيت يسخن قبل القدرة العالية: الزيت البارد الثقيل قد يمر من التجاوز بلا ترشيح.",
+  "اسأل عن نتيجة فتح المرشح حين تستلم الطائرة بعد الصيانة؛ إنها خبر عن صحة المحرك."
+ ],
+ "pilot_notes_en": [
+  "No indicator in the cockpit tells you that the element is blocked: the bypass valve opens silently, so the protection is changing it on time.",
+  "Let the oil warm before high power: cold, thick oil may go through the bypass without being filtered.",
+  "Ask what was found when the filter was opened when you take the airplane after maintenance; it is news about the engine's health."
+ ],
+ "related": [
+  "oil_filter",
+  "oil_suction_screen",
+  "oil_pump",
+  "oil_pressure_relief_valve",
+  "accessory_housing"
+ ],
+ "lessons": [
+  "E087",
+  "E086",
+  "E013",
+  "E065"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-7 – 6-8, Figures 6-8 and 6-9"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-17 – 6-18, Figure 6-29"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 and Engine Lubrication System, p. 7-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مرشح هذا المحرك من النوع الملولب بعلبة تُقطع، وحشوته ورق مطوي حول أنبوب في الوسط.",
+   "reason": "دليل المعلومات ص 7-19 و7-21 يثبت مرشحاً كامل التدفق في مؤخرة علبة الملحقات دون وصف داخله؛ الوصف من PP ص 6-7 و6-8 لهذا النوع من المرشحات. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "الزيت يدخل من حول الحشوة ويخرج من وسطها.",
+   "reason": "الاتجاه المعتاد في هذا النوع؛ PP ص 6-7 يصف أنبوب الوسط ومقاومة الانهيار دون ذكر الاتجاه صراحة للمرشح الملولب."
+  },
+  {
+   "claim_ar": "موضع صمام التجاوز: داخل المرشح أو في قاعدته.",
+   "reason": "PP ص 6-7 يذكره داخل المرشح الملولب؛ لهذا المحرك يُطابق مع دليل الصانع."
+  },
+  {
+   "claim_ar": "عدد الطيات وأقراص الطرفين والنابض في الرسم.",
+   "reason": "اختيار للرسم؛ العدد الحقيقي أكبر من المرسوم على الأرجح."
+  },
+  {
+   "claim_ar": "المنشار يضيف برادة إلى ما في المرشح.",
+   "reason": "سبب معروف لاستعمال أداة القطع؛ PP ص 6-18 يصف أداة القطع دون ذكر المنشار."
+  }
+ ]
+}

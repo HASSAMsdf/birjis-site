@@ -1,0 +1,107 @@
+{
+ "id": "beacon_lens",
+ "no": 480,
+ "section": 1,
+ "group": "HH",
+ "ata": "33",
+ "name_ar": "عدسة ضوء التنبيه الأحمر",
+ "name_en": "Beacon lens",
+ "function_ar": "غطاء شفاف أحمر على الضوء الوامض في أعلى المثبت العمودي، يعطي الضوء لونه ويحمي ما في داخله.",
+ "function_en": "A clear red cover on the flashing light at the top of the vertical stabilizer; it gives the light its colour and protects what is inside.",
+ "description_ar": "عدسة ضوء التنبيه الأحمر (Beacon lens, ATA 33) هي القبة الملوّنة في أعلى الذيل. في النوع المرسوم هنا يخرج الضوء من المصباح أبيض، والعدسة هي التي تجعله أحمر. ويصف كتاب الهياكل ضوء منع التصادم بأنه مصدر داخل غلاف زجاجي أحمر بارز، ويذكر أنواعاً أحدث بثنائيات ضوئية (LED). وشكلها المستدير له سبب: الضوء يجب أن يُرى من حول الطائرة كلها، لا من جهة واحدة. ومكانها العالي يخدم الرؤية ويصعّب الفحص، فلا يراها أحد عن قرب إلا من سلم، وقد يبقى فيها شق مدة طويلة. مثال من الساحة: رأى الطالب الضوء يومض أحمر فكتب أنه سليم. طلب المدرب أن يدور حول الطائرة وينظر من الجهة الأخرى. من هناك كان الوميض أبيض: قطعة من العدسة مكسورة، والمطر يدخل إلى المصباح.",
+ "description_en": "The beacon lens (ATA 33) is the coloured dome at the top of the tail. In the type drawn here the light leaves the lamp white, and the lens makes it red. The airframe handbook describes an anticollision light as a source inside a protruding red glass housing, and mentions newer types with light-emitting diodes (LED). Its round shape has a reason: the light must be seen from all around the airplane and not from one side. Its high place helps it to be seen and makes it hard to inspect: nobody sees it closely except from a ladder, and a crack may stay in it for a long time. A ramp example: a student saw the light flash red and wrote that it was sound. The instructor asked him to walk around the airplane and look from the other side. From there the flash was white: a piece of the lens was broken, and the rain was reaching the lamp.",
+ "location_ar": "فوق الغطاء العلوي للمثبت العمودي، في أعلى نقطة من الذيل، حول مصباح الضوء الوامض.",
+ "location_en": "On the top cap of the vertical stabilizer, at the highest point of the tail, around the lamp of the flashing light.",
+ "mesh_nodes": [
+  "beacon_lens"
+ ],
+ "camera": {
+  "pos": [
+   -4.97,
+   2.48,
+   0.34
+  ],
+  "target": [
+   -5.17,
+   2.34,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.12,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إليها من سلم ثابت ومن كل الجهات: لا شق، ولا لون باهت، ولا ماء في الداخل.",
+  "تأكد أن حافتها جالسة على قاعدتها وأن ما يثبّتها محكم.",
+  "شغّل الضوء وقارن لونه من الأمام والخلف والجانبين.",
+  "نظّفها بقماش ناعم وبالمادة التي يسمح بها دليل الصيانة فقط.",
+  "عند الاستبدال طابق النوع واللون مع وثائق الطائرة، ثم اختبر الضوء."
+ ],
+ "inspection_en": [
+  "Look at it from a stable ladder and from all sides: no crack, no faded colour and no water inside.",
+  "Make sure that its edge sits on its base and that what holds it is tight.",
+  "Switch the light on and compare its colour from the front, the rear and both sides.",
+  "Clean it with a soft cloth and only with the material that the maintenance manual allows.",
+  "When it is replaced, compare the type and colour with the airplane's documents, then test the light."
+ ],
+ "pilot_notes_ar": [
+  "قف بعيداً بضع خطوات في جولة الفحص وانظر إلى أعلى المثبت من اليمين ومن اليسار.",
+  "وميض أبيض من هذا الضوء يعني عدسة مكسورة. أبلغ الصيانة قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Stand a few steps away on the walk-around and look at the top of the fin from the right and from the left.",
+  "A white flash from this light means a broken lens. Tell maintenance before flight."
+ ],
+ "related": [
+  "beacon_light",
+  "beacon_lamp",
+  "fin_tip",
+  "vertical_stabilizer",
+  "nav_light_lens"
+ ],
+ "lessons": [
+  "E093",
+  "P093",
+  "P004"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 6 (equipment list, item 33-04)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 6, p. 6-21 (item 33-04)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-101 to 9-102 and Figure 9-177"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لون العدسة أحمر.",
+   "reason": "الدليلان يذكران ضوءاً وامضاً في أعلى المثبت العمودي ولا يذكران لونه. اللون من كتاب الهياكل ومن اسم القطعة. يُطابق مع وثائق الطائرة وصورتها."
+  },
+  {
+   "claim_ar": "شكل القبة وحلقاتها وقاعدتها وطريقة تثبيتها.",
+   "reason": "لا رسم لها في الدليلين. الشكل من المجسّم الأصلي للضوء. يؤكده كتالوج القطع عند الصانع."
+  },
+  {
+   "claim_ar": "المصدر في الداخل أبيض والعدسة تلوّنه.",
+   "reason": "يصح للنوع ذي المصباح المرسوم هنا. في نوع LED قد يأتي اللون من المصدر نفسه، والدليلان لا يذكران النوع."
+  },
+  {
+   "claim_ar": "مثال العدسة المكسورة من جهة واحدة.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

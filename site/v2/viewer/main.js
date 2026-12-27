@@ -10,6 +10,7 @@ import { makeEnv, ENVS } from "./envs.js";
 import { skinDetail } from "./detail.js";
 import { makeShade } from "./shade.js";
 import { buildC172, chooseSmall, closeUp, SYS, CYL, TRAVEL, CABIN } from "./model.js";
+import { CORE } from "./parts/engine.js";
 import { TOURS } from "./tours.js";
 
 const host = document.getElementById("v3d");
@@ -100,7 +101,7 @@ function boot() {
     const detail = skinDetail(M.root, P, [mats.paint, mats.stripe, mats.stripe2], { size: level === "high" ? 2048 : 1024, relief: level !== "low", anisotropy: level === "low" ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy()) });
     // inside parts are hidden until X-ray, a system, the cutaway or the lab; the seats and the two control wheels stay, they show through the windows
     const rest = (g) => !!g.userData.seen, eng = M.groups.engine; Object.values(P).forEach((g) => { if (g.userData.internal) g.visible = rest(g); });
-    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.plate, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
+    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.plate, mats.liner]; const WORN = new Set(SHELL); M.root.traverse((o) => { if (o.isMesh && !o.userData.fx) WORN.add(o.material); }); const own = (m) => (m.userData.o ||= { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }); WORN.forEach(own);   // every material of the aircraft, and how it is when nothing fades it
 
     // ---- render on demand
     // a picture is drawn only when something changed (need) or moves; after half a second with nothing to do the frame loop stops, and req() starts it again
@@ -161,11 +162,12 @@ function boot() {
     // one the cabin shares), so the plane that opened the skin left them standing in the air (the beacon was an orange dot over the cut: the picture boards).
     // The dark ones get a copy of the dark material that only they wear; the gear, the propeller, the tubes and the cabin's parts stay whole as before
     const ON_SKIN = /^(beacon|tail_light|nav_light_[lr]|strobes|landing_lights|antennas_body|elt_whip|gps_antenna|fuselage_seams|door_seams|air_inlets|stall_warning_inlet)$/;
-    const skinDark = mats.dark.clone(); M.root.traverse((o) => { if (o.isMesh && ON_SKIN.test(o.name) && o.material === mats.dark) o.material = skinDark; });
+    const skinDark = mats.dark.clone(); M.root.traverse((o) => { if (o.isMesh && ON_SKIN.test(o.name) && o.material === mats.dark) o.material = skinDark; }); WORN.add(skinDark);
     const CUT = [...SHELL, mats.light_red, mats.light_green, mats.light_white, skinDark];
 
     // ---- selection, hover, labels
-    const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let selected = null, hovered = null;
+    const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null;   // the flowing fuel line's own material (animations, below)
+    const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let selected = null, hovered = null, veiled = false /* everything but the inside part chosen is faded (ghost, below) */;
     const tag = document.createElement("div"); tag.className = "vlabel"; tag.style.transitionProperty = "none"; /* its place is measured right after it is set: reduced motion gives every element a very short transition */ const labObj = new CSS2DObject(tag); labObj.center.set(0.5, 1.12); labObj.visible = false;   // the name stands over the part, not on it
     scene.add(labObj);
     const menu = (k, v) => { const e = host.querySelector(`.vmore [data-s="${k}"]`); if (e) e.value = v; };   // a menu shows what is on, also when a tour, a click in the picture or reset changed it (choosing the option it already shows would do nothing)
@@ -192,11 +194,12 @@ function boot() {
     function relight(force) { M.root.traverse((o) => { if (!o.isMesh || o.userData.fx) return; const b = base(o), L = "emissive" in b ? lightOf(o) : null /* basic materials (the flowing fuel line) have no emissive */, key = L ? L[0] + ":" + L[1] : "";
         if ((!force && key === (o.userData.lit || "")) || (!L && !glow.has(o))) return;
         if (glow.has(o)) { o.material.dispose(); o.material = b; glow.delete(o); } o.userData.lit = key; if (!L) return;
-        const m = b.clone(); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
+        const m = b.clone(); if (veiled && solid(o)) Object.assign(m, own(b)); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
         m.emissive = new THREE.Color(L[0]); m.emissiveIntensity = L[1]; glow.set(o, b); o.material = m; }); req(); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
       const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material))
         && !(mode.cut && CUT.includes(glow.get(h.object) || h.object.material) && cutPlane.distanceToPoint(h.point) < 0) /* a light or an antenna the cut took away is not there to click */);
+      if (veiled) { const h = hits.find((x) => solid(x.object)); if (h) return { g: partOf(h.object), point: h.point }; }   // the part chosen shows through the faded ones, so a click on it is a click on it
       // a click goes through what the eye goes through: a window pane in front of a cabin part that shows through it (the seats, the control wheels,
       // the displays), and in the engine lab the see-through casing in front of the parts moving inside it. With nothing of that behind, the pane or the casing is chosen
       let first = null, through = "";
@@ -248,7 +251,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // a small part: the camera goes close to one piece of it, from the side it comes off to (model.js closeUp)
       if (one) { one.updateWorldMatrix(true, false); c.copy(one.userData.at).applyMatrix4(one.matrixWorld); const q = closeUp(one); dir = new THREE.Vector3(...q.pos).sub(new THREE.Vector3(...q.target)); d = dir.length(); dir.normalize(); r = d * Math.sin((camera.fov * Math.PI) / 360) / k; if (dir.y < 0.1) controls.maxPolarAngle = Math.PI * 0.95; }
       if (!mode.inside && !mode.lab) controls.minDistance = one ? d * 0.5 : 2.2;
-      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0])))); const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
+      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0]))));
+        // a low part, or one seen from below, would need the camera under the ground to stand above the card: the camera looks from a little higher instead
+        const s = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360), flat = Math.hypot(dir.x, dir.z) || 1, hx = dir.x / flat, hz = dir.z / flat;
+        for (let e = Math.asin(dir.y); e < 1.05 && c.y + s * Math.cos(e) + d * Math.sin(e) < 0.3; ) { e += 0.03; dir.set(hx * Math.cos(e), Math.sin(e), hz * Math.cos(e)); }
+        const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
         const m = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360) * up.y; c.addScaledVector(up, Math.max(m, Math.min(0, low)) / up.y); }   // never under the ground
       // a phone on its side: the card stands beside the part, which is framed in the width that is left
       const S = stage.getBoundingClientRect(), cr = !o && S.height < 420 && !card.hidden ? card.getBoundingClientRect() : null;
@@ -283,16 +290,28 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       flyTo(P, T); }
 
     // ---- modes
-    function ghost(on, k = 0.12) { for (const m of SHELL) { const o = m.userData.o; m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } relight(true); }
+    // the skin turns to glass in the inside view and under a system. An inside part stands behind others from nearly every side (the oil pump behind the
+    // crankcase, the units behind the baggage wall): while one is chosen, or lit by a tour step or a lesson link, in the inside view, everything else fades
+    // round it (veiled). The parts asked for wear private copies of their materials (relight), which keep them solid. Not in the cutaway, the lab, a system or a part shown alone
+    const around = () => mode.xray && !mode.cut && !mode.lab && !mode.iso && !mode.system && (!!selected?.userData.internal || [...linked].some((g) => g.userData.internal));
+    const solid = (o) => { for (let g = partOf(o); g; g = partOf(g.parent)) if (g === selected || linked.has(g)) return true; return false; };
+    function ghost(k = 0.12) { veiled = around(); const see = mode.xray || !!mode.system;
+      for (const m of WORN) { const o = own(m), on = veiled || (see && SHELL.includes(m)); m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } relight(true); }
     // what shows is decided here, in one place, from everything that is on (the inside view, the cutaway, a system, a part shown alone, the engine lab,
     // the view from the cabin, the part chosen), so that no mode undoes another one's work
     const CABIN_IN = new Set(["seats_rails", "control_wheel", "rudder_pedals", "safety_belts", "flap_switch_indicator", "trim_wheel_indicator", "master_avionics_switches", "ignition_switch", "cabin_heat_air_controls",
       "center_pedestal", "standby_indicator", "audio_panel", "throttle_control", "mixture_control", "magnetic_compass", "sun_visor", "headliner", "overhead_vent", "dome_light", "fire_extinguisher"]);
     const under = (a, b) => { for (let x = a; x; x = x.parent) if (x === b) return true; return false; };   // a is b, or sits inside it
-    const HELD = new Set();
-    function show() { const all = Object.values(P), iso = mode.iso ? P[mode.iso] : null, isoLab = iso && under(iso, eng);
+    const HELD = new Set(); let boxes = null;
+    // what stands clear of the parts asked for, in the aircraft as it is put together: faded round them it would only be in the way, so it is not drawn
+    function clear(g, gs) { if (!boxes) { if (mode.explode || tweens.size) return false; boxes = new Map(Object.values(P).map((x) => [x, ownBox(x)])); }
+      const b = boxes.get(g); return !b.isEmpty() && !gs.some((x) => { const w = boxes.get(x); return w.isEmpty() || w.clone().expandByScalar(Math.max(0.3, 0.5 * w.getSize(new THREE.Vector3()).length())).intersectsBox(b); }); }
+    function show() { if (veiled !== around()) ghost();
+      if (fuelMat) { const off = veiled && !solid(fuelLine); fuelMat.transparent = off; fuelMat.opacity = off ? 0.12 : 1; fuelMat.depthWrite = !off; }   // it cannot wear a light, so it fades by itself
+      const all = Object.values(P), iso = mode.iso ? P[mode.iso] : null, isoLab = iso && under(iso, eng);
       const inWanted = (g) => (mode.inside && CABIN_IN.has(g.userData.part_id)) || (mode.cut ? true : mode.system ? g.userData.system === mode.system : mode.xray ? true : rest(g));
-      const on = new Set(all.filter((g) => !g.userData.internal || inWanted(g))); if (selected) on.add(selected); for (const g of linked) on.add(g);   // the part chosen always shows, and so do the parts of a tour step or of a lesson link
+      const on = new Set(all.filter((g) => !g.userData.internal || inWanted(g))); if (veiled) { const gs = [selected, ...linked].filter(Boolean); for (const g of [...on]) if (g.userData.internal && clear(g, gs)) on.delete(g); }
+      if (selected) on.add(selected); for (const g of linked) on.add(g);   // the part chosen always shows, and so do the parts of a tour step or of a lesson link
       for (const g of [...on]) for (let x = partOf(g.parent); x; x = partOf(x.parent)) on.add(x);   // a group stays on for a part mounted in it (the engine holds oil, fuel and ignition parts and has no shape of its own)
       for (const g of all) g.visible = mode.lab ? under(g, eng) && (!isoLab || under(g, iso) || under(iso, g)) : iso ? under(iso, g) || (under(g, iso) && on.has(g)) : on.has(g);
       for (const g of SMALL) g.userData.on = g.visible;   // small() decides which of them are drawn
@@ -301,15 +320,15 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // round its trim tab, the propeller blades round the spinner) are not drawn or clicked: taken off the drawn layer, so a mode that turns them on or off
       // (the turning propeller) is not undone, and put back the next time
       for (const o of HELD) o.layers.enable(0); HELD.clear();
-      if (iso) for (let h = partOf(iso.parent); h; h = partOf(h.parent)) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== iso) hide(x); })(c);
+      if (iso) for (const lone of [iso, ...TWINS.filter((x) => x[0] === iso).map((x) => x[1])]) for (let h = lone.parent; h; h = h.parent) if (h.userData.part_id) for (const c of h.children) if (!c.userData.part_id) (function hide(q) { if (q.isMesh && partOf(q) !== iso && q.layers.isEnabled(0)) { q.layers.disable(0); HELD.add(q); } for (const x of q.children) if (x !== lone) hide(x); })(c);
       req(); }
     function setMode(m, on) {
-      if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); show(); }
+      if (m === "xray") { mode.xray = on; ghost(); show(); }
       if (m === "cut") { mode.cut = on; cutR.hidden = !on; for (const mm of CUT) { mm.clippingPlanes = on ? [cutPlane] : null; if (SHELL.includes(mm)) mm.side = on ? THREE.DoubleSide : THREE.FrontSide; mm.needsUpdate = true; } relight(true); show(); }
       if (m === "explode") explode(on);
       host.querySelector(`[data-a="${m}"]`)?.setAttribute("aria-pressed", String(!!on)); req();
     }
-    function system(s) { mode.system = s; menu("system", s); linked.clear(); /* as before: choosing a system (or reset) ends the lights of a lesson link */ ghost(!!s || mode.xray); show();
+    function system(s) { mode.system = s; menu("system", s); linked.clear(); /* as before: choosing a system (or reset) ends the lights of a lesson link */ ghost(); show();
       if (s) fit(Object.values(P).filter((g) => g.userData.system === s), 1.4); anim.fuel = s === "fuel"; req(); }
     // in the engine lab the engine keeps the lab's place; its place in the aircraft (apart or not) is where the lab puts it back when it closes. Once the lab
     // has been open during the movement, the engine is left out of it to the end (closing the lab has already put it where the movement ends)
@@ -333,7 +352,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const level0 = () => { AIL.concat(FLP).forEach((x) => (x.rotation.z = 0)); ELV.rotation.z = 0; RUD.rotation.y = 0; };   // the control surfaces back to neutral, when «play» stops by its button or by reset
     const flowPts = new THREE.BufferGeometry(), FN = 260, fp = new Float32Array(FN * 3); for (let i = 0; i < FN; i++) { fp[i * 3] = 4 - Math.random() * 11; fp[i * 3 + 1] = 0.4 + Math.random() * 2.4; fp[i * 3 + 2] = (Math.random() - 0.5) * 12; }
     flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow); notAircraft.push(flow);
-    const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null; if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
+    if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
     // the turning propeller: at speed the two blades are a faint disc (drawn once on a canvas: denser toward the hub, the painted tips a ring)
     const blades = ["propeller_blades", "propeller_tips"].map((n) => M.groups.prop.getObjectByName(n)); let disc = null;
@@ -351,7 +370,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const engHome = { s: eng.scale.clone() }, LAB_AT = new THREE.Vector3(0, 1.2, 0);   // where the engine stands in the lab
     function lab(on) { mode.lab = on; anim.lab = on; host.querySelector('[data-a="lab"]').setAttribute("aria-pressed", String(on));
       if (on) eng.traverse((o) => (o.visible = true)); show(); ground();
-      for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
+      for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing", "cylinder_barrel", "cylinder_head"]) P[id].traverse((o) => { if (!o.isMesh || (o.userData.part && o.userData.part !== id)) return;   // see-through casing in the lab; what is inside it stays solid
         if (on) { const cur = base(o), gh = cur.clone(); o.userData.solid = cur; gh.transparent = true; gh.opacity = 0.22; gh.depthWrite = false; setBase(o, gh); }   // under a highlight, the swap goes under it
         else if (o.userData.solid) { const gh = base(o); setBase(o, o.userData.solid); o.userData.solid = null; gh.dispose(); } });
       relight(true);
@@ -391,7 +410,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = TRAVEL.aileron * s * a.userData.side)); ELV.rotation.z = TRAVEL.elevator * Math.sin(T * 1.2); RUD.rotation.y = TRAVEL.rudder * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = TRAVEL.flaps * f)); moving = true; }
       if (anim.flow) { for (let i = 0; i < FN; i++) { fp[i * 3] -= dt * 6; if (fp[i * 3] < -7) fp[i * 3] = 4; } flowPts.attributes.position.needsUpdate = true; moving = true; }
       if (anim.fuel && fuelMat) { fuelMat.map.offset.x -= dt * 0.8; moving = true; }
-      if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
+      if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = (CORE.SPIN * a) / 2;   // the camshaft at half the crank's speed, the other way round (its gear is on the crank's gear); the valve gear and the idlers follow the two by themselves (parts/engine.js)
         pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
       controls.update();   // damping and the opening turn go on here; a change fires «change», which asks for a picture
       const baking = !!shade.ao?.pending && !mode.lab && now > aoFrom; if (baking) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end

@@ -1,0 +1,111 @@
+{
+ "id": "oil_pump_gears",
+ "no": 283,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "ترسا مضخة الزيت",
+ "name_en": "Oil pump gears",
+ "function_ar": "ترسان متعشقان داخل مضخة الزيت، يحملان الزيت بين أسنانهما من جهة السحب إلى جهة الدفع.",
+ "function_en": "Two meshed gears inside the oil pump that carry the oil between their teeth from the suction side to the pressure side.",
+ "description_ar": "ترسا مضخة الزيت (Oil pump gears, ATA 79) ترسان متعشقان يدوران داخل غلاف ضيق. الأول على عمود إدارة يديره المحرك، والثاني وسيط يدوّره الأول فيدور بعكس اتجاهه. تلتقط الأسنان الزيت من جهة السحب، فيُحبس بينها وبين جدار الغلاف، ويُحمل من حول الترسين إلى جهة الدفع. ولا يرجع من الوسط، لأن الأسنان متداخلة هناك وتسد الطريق. ولهذا تسمى المضخة موجبة الإزاحة: كل دورة تنقل كمية الزيت نفسها تقريباً، فإذا زادت دورات المحرك زاد الزيت المدفوع. ويعتمد عمل الترسين على خلوص صغير بين الأسنان والغلاف. فإذا اتسع هذا الخلوص بالبلى أو بخدش من برادة، رجع جزء من الزيت إلى جهة السحب وضعف الدفع. ومصفاة السحب تأتي قبل المضخة، أما المرشح فيأتي بعدها، فلا يحمي الترسين إلا المصفاة، وهي لا تحجز إلا القطع الكبيرة. مثال من الورشة: وُجدت برادة في مصفاة السحب، ثم فُتحت المضخة، فظهرت خدوش دائرية على جدار الغلاف مقابل رؤوس الأسنان. فهم الفني أن المعدن مر من هنا قبل أن يصل إلى المرشح.",
+ "description_en": "The oil pump gears (ATA 79) are two meshed gears that turn inside a close-fitting housing. The first is on a drive shaft turned by the engine; the second is an idler that the first one turns, so it rotates the opposite way. The teeth pick up the oil on the suction side, the oil is trapped between them and the wall of the housing, and it is carried around the outside of the gears to the pressure side. It does not come back through the middle, because the teeth are meshed there and block the way. That is why the pump is called a positive displacement pump: every turn moves about the same amount of oil, so more engine rpm means more oil delivered. The gears depend on a small clearance between the teeth and the housing. If wear or a scratch from a metal chip widens it, part of the oil slips back to the suction side and the delivery weakens. The suction screen comes before the pump and the filter comes after it, so only the screen protects the gears, and it stops only the large pieces. A shop example: metal chips were found in the suction screen, and when the pump was opened there were circular scratches on the housing wall opposite the tips of the teeth. The technician understood that the metal had passed through here before it reached the filter.",
+ "location_ar": "داخل غلاف مضخة الزيت في علبة الملحقات بمؤخرة المحرك، ولا يُرى الترسان إلا بعد فتح المضخة.",
+ "location_en": "Inside the oil pump housing, in the accessory housing at the rear of the engine; the gears are seen only after the pump is opened.",
+ "mesh_nodes": [
+  "oil_pump_gears"
+ ],
+ "camera": {
+  "pos": [
+   1.12,
+   1.44,
+   0.26
+  ],
+  "target": [
+   1.42,
+   1.3,
+   0
+  ]
+ },
+ "explode": [
+  -0.13,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "لا تُفتح المضخة في الفحص الدوري؛ راقب حالتها من ضغط الزيت ومن المعدن الذي تجده في المصفاة والمرشح.",
+  "عند فتحها افحص أسنان الترسين بحثاً عن الخدوش والنقر والكسور، وافحص وجهيهما الجانبيين.",
+  "افحص جدار الغلاف مقابل رؤوس الأسنان: الخدوش الدائرية أثر معدن مر مع الزيت.",
+  "قِس الخلوص بين الأسنان والغلاف بالطريقة التي يحددها دليل صانع المحرك، وقارنه بحده هو لا بالتقدير.",
+  "بعد التجميع شغّل المحرك وتأكد أن ضغط الزيت يرتفع في الوقت الذي يحدده الدليل."
+ ],
+ "inspection_en": [
+  "The pump is not opened in a routine inspection; follow its condition through the oil pressure and the metal you find in the screen and the filter.",
+  "When it is opened, inspect the teeth of both gears for scratches, pitting and breaks, and inspect their side faces.",
+  "Inspect the housing wall opposite the tips of the teeth: circular scratches are the trace of metal that passed with the oil.",
+  "Measure the clearance between the teeth and the housing by the method in the engine manufacturer's manual, and compare it with that manual's limit, not with an estimate.",
+  "After assembly run the engine and make sure the oil pressure rises within the time the manual sets."
+ ],
+ "pilot_notes_ar": [
+  "راقب ضغط الزيت بعد التشغيل مباشرة: ارتفاعه أول دليل على أن الترسين يدفعان الزيت.",
+  "لا تطِر بزيت أقل من {{fact:oil.min_operate}}؛ إذا نقص الزيت سحبت المضخة هواءً معه.",
+  "إذا هبط الضغط وارتفعت حرارة الزيت معاً فقد يكون المحرك على وشك التوقف: خفف القدرة، واختر مكاناً للهبوط، واتبع قائمة POH."
+ ],
+ "pilot_notes_en": [
+  "Watch the oil pressure right after starting: its rise is the first sign that the gears are moving the oil.",
+  "Do not fly with less oil than {{fact:oil.min_operate}}; when the oil is low the pump draws air with it.",
+  "If the pressure falls and the oil temperature rises together, the engine may be about to fail: reduce power, choose a place to land and follow the POH checklist."
+ ],
+ "related": [
+  "oil_pump",
+  "oil_suction_screen",
+  "oil_pressure_relief_valve",
+  "oil_filter_element",
+  "accessory_housing"
+ ],
+ "lessons": [
+  "E086",
+  "E087",
+  "E071"
+ ],
+ "facts_used": [
+  "oil.min_operate"
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-6, Figure 6-6"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-7; p. 6-12, Figure 6-15; p. 6-13"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Low Oil Pressure, p. 3-32 – 3-33"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مضخة زيت هذا المحرك من نوع الترسين المتعشقين.",
+   "reason": "دليل المعلومات ص 7-21 يذكر مضخة زيت يديرها المحرك ولا يذكر نوعها؛ PP ص 6-6 يصف مضخة التروس في المحركات عموماً. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "الترسان في الرسم أحدهما فوق الآخر، والعمود المُدار في الأعلى، وعدد الأسنان كما هو مرسوم.",
+   "reason": "اختيار للرسم فقط؛ لا صفحة عامة تحدد ترتيبهما أو عدد أسنانهما في هذا المحرك."
+  },
+  {
+   "claim_ar": "اتساع الخلوص بالبلى أو الخدش يُرجع جزءاً من الزيت إلى جهة السحب.",
+   "reason": "نتيجة من وصف PP ص 6-6 أن الخلوص بين الأسنان والغلاف صغير؛ لم تُربط بنص صريح."
+  },
+  {
+   "claim_ar": "إذا نقص الزيت سحبت المضخة هواءً معه.",
+   "reason": "ممارسة معروفة؛ PP ص 6-9 و6-19 يذكران نقص الزيت بين أسباب هبوط الضغط دون ذكر الهواء."
+  }
+ ]
+}

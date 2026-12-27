@@ -1,0 +1,101 @@
+{
+ "id": "alternator_diodes",
+ "no": 337,
+ "section": 1,
+ "group": "Y",
+ "ata": "24",
+ "name_ar": "دايودات تقويم المولّد",
+ "name_en": "Alternator rectifier diodes",
+ "function_ar": "ستة صمامات كهربائية باتجاه واحد داخل المولد، تحوّل تياره المتناوب إلى تيار مستمر يناسب الطائرة.",
+ "function_en": "Six one-way electrical valves inside the alternator that change its alternating current into the direct current the airplane uses.",
+ "description_ar": "دايودات تقويم المولّد (Alternator rectifier diodes, ATA 24) هي ثنائيات تسمح للتيار بالمرور في اتجاه واحد فقط. عددها ستة: اثنان لكل طور من أطوار الثابت الثلاثة، واحد لنصف الموجة الموجب وواحد للسالب. وهكذا يخرج التيار دائماً من الطرف نفسه مهما انقلب داخل الملفات. ولأن الأطوار تتعاقب تملأ قمة أحدها فراغ الآخر، فيخرج تيار مستمر قليل التموج. وتجلس الدايودات على صفيحتين معدنيتين عند الغطاء الخلفي، تأخذان حرارتها إلى هواء التبريد. ولها عمل ثانٍ: تمنع البطارية من التفريغ في ملفات المولد حين يقف المحرك. ويضر الدايود أمران: السخونة، والجهد المعكوس، فتوصيل بطارية أو مصدر خارجي بأقطاب مقلوبة يتلفها في لحظة. مثال من الورشة: تنبيه جهد منخفض عند الأحمال الكبيرة وأزيز في السماعات يتغير مع دورات المحرك. يفحص الفني الدايودات واحداً واحداً، فيجد واحداً يوصل في الاتجاهين.",
+ "description_en": "The alternator rectifier diodes (ATA 24) let current pass in one direction only. There are six: two for each of the stator's three phases, one for the positive half of the wave and one for the negative. In this way the current always leaves by the same terminal, however it reverses inside the windings. Because the phases follow each other, the peak of one fills the gap of another, and a direct current with little ripple comes out. The diodes sit on two metal plates at the rear cover, which take their heat to the cooling air. They have a second job: they keep the battery from discharging into the alternator's windings when the engine is stopped. Two things harm a diode: heat, and reversed voltage, so connecting a battery or external power with the poles exchanged ruins them in a moment. A shop example: a low voltage annunciation with large loads, and a whine in the headsets that changes with the engine's speed. The technician checks the diodes one by one and finds one that conducts in both directions.",
+ "location_ar": "داخل الغطاء الخلفي للمولد، خلف الثابت، على صفيحتين حول العمود.",
+ "location_en": "Inside the alternator's rear cover, behind the stator, on two plates round the shaft.",
+ "mesh_nodes": [
+  "alternator_diodes"
+ ],
+ "camera": {
+  "pos": [
+   2.39,
+   1.43,
+   -0.38
+  ],
+  "target": [
+   2.1,
+   1.28,
+   -0.12
+  ]
+ },
+ "explode": [
+  -0.17,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "كل دايود يوصل في اتجاه ويمنع في الآخر؛ يُفحص منفصلاً عن الملفات بجهاز مناسب.",
+  "الأطراف الملحومة: بلا تشقق ولا سواد ولا لحام منصهر.",
+  "الصفيحتان: نظيفتان وثابتتان، ومعزولتان حيث يجب العزل.",
+  "قبل وصل البطارية أو المصدر الخارجي تأكد من الأقطاب، ثم افحص المولد إذا حدث خطأ.",
+  "لا يُشغّل المولد وطرف خرجه مفصول، فالجهد يرتفع ويتلف الدايودات."
+ ],
+ "inspection_en": [
+  "Each diode conducts one way and blocks the other; check it disconnected from the windings with a suitable tester.",
+  "The soldered terminals: no cracks, no blackening and no melted solder.",
+  "The two plates: clean and secure, and insulated where they must be.",
+  "Before connecting the battery or external power make sure of the poles, and check the alternator if a mistake was made.",
+  "Do not run the alternator with its output terminal disconnected, because the voltage rises and ruins the diodes."
+ ],
+ "pilot_notes_ar": [
+  "أزيز في السماعات ترتفع نغمته مع دورات المحرك علامة مفيدة للفني: سجّلها ولو كان الشحن طبيعياً.",
+  "عند استعمال المصدر الخارجي اتبع دليل الطائرة، ومنه أن يكون قسما المفتاح الرئيسي ALT وBAT على OFF قبل الوصل."
+ ],
+ "pilot_notes_en": [
+  "A whine in the headsets whose pitch rises with the engine's speed is a useful sign for the technician: write it down even if charging is normal.",
+  "When using external power follow the airplane's manual, including having both sections of the master switch, ALT and BAT, at OFF before connecting it."
+ ],
+ "related": [
+  "alternator_belt",
+  "alternator_stator",
+  "alternator_control_unit",
+  "battery",
+  "external_power_receptacle"
+ ],
+ "lessons": [
+  "E091",
+  "E136",
+  "E137",
+  "P023",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, p. 9-38 – 9-39, Figures 9-65 – 9-69"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-49; Section 7, p. 7-43"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد الدايودات ومكانها وشكل صفيحتيها في مولد هذه الطائرة.",
+   "reason": "كتالوج قطع المولد لم يُفتح من هذا الجهاز. دليل NAV III يثبت أن مولد 172S متناوب يدار بسير، وAF الفصل 9 (ص 9-37 إلى 9-39) يصف هذا الجزء في مولدات الطائرات الخفيفة عموماً. الطراز والشكل يُطابقان مع الكتالوج. AF ص 9-38 يذكر ستة دايودات مثبتة على الجسم عموماً."
+  },
+  {
+   "claim_ar": "دايود تالف يظهر أزيزاً في السماعات، وفصل طرف الخرج أو قلب الأقطاب يتلف الدايودات.",
+   "reason": "معرفة عامة معروفة عن المولدات المتناوبة؛ لم أجدها في AF بهذا اللفظ، وتُطابق مع دليل صانع المولد."
+  },
+  {
+   "claim_ar": "الدايودات تمنع البطارية من التفريغ في ملفات المولد حين يقف المحرك.",
+   "reason": "نتيجة عامة لعمل الدايود في اتجاه واحد (AF ص 9-38)؛ لم أجدها بهذا اللفظ."
+  }
+ ]
+}

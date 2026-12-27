@@ -1,0 +1,111 @@
+{
+ "id": "egt_probe",
+ "no": 342,
+ "section": 1,
+ "group": "AA",
+ "ata": "77",
+ "name_ar": "مجس حرارة غاز العادم",
+ "name_en": "Exhaust gas temperature probe",
+ "function_ar": "مزدوج حراري طرفه داخل أنبوب العادم، يقيس حرارة الغاز الخارج من الأسطوانة ويرسلها إلى شاشة المحرك.",
+ "function_en": "A thermocouple with its tip inside the exhaust pipe; it measures the heat of the gas leaving the cylinder and sends it to the engine display.",
+ "description_ar": "مجس حرارة غاز العادم (Exhaust gas temperature probe, ATA 77) يدخل طرفه في مجرى الغاز بعد فتحة العادم بقليل، ويمسكه طوق حول الأنبوب. هو مزدوج حراري: سلكان من معدنين مختلفين يلتقيان عند الطرف، ويولّد التقاؤهما جهداً صغيراً يكبر مع الحرارة. ولأن الغاز يتغير أسرع من المعدن، يستجيب هذا المجس قبل مجس رأس الأسطوانة. وفائدته ضبط الخليط: حين تُفقِر الخليط ترتفع حرارة الغاز حتى قمة ثم تنخفض، ومن موضعك من القمة تعرف أأنت في الجهة الغنية أم الفقيرة. وتختلف النسخ: في 172S ذات الشاشات المضيئة مجس في أنبوب عادم كل أسطوانة، والشاشة تعرض أسخنها ثم الكل في صفحة الخليط. أما الطائرات الأقدم ذات العدادات الدائرية فلها مجس واحد في أنبوب العادم الخلفي يقيس الغاز المختلط. المجسّم يعرض النسخة ذات الشاشات. مثال من الورشة: علامة X حمراء على أسطوانة واحدة. وجد الفني سلك المجس يلامس الأنبوب الحار وقد احترق غلافه، فالعطل في السلك لا في الأسطوانة.",
+ "description_en": "The exhaust gas temperature probe (ATA 77) has its tip in the stream of gas a little after the exhaust port, and a clamp round the pipe holds it. It is a thermocouple: two wires of different metals meet at the tip, and their junction makes a small voltage that grows with heat. Because the gas changes faster than the metal, this probe answers before the one in the cylinder head. Its use is to set the mixture: as you lean, the temperature of the gas rises to a peak and then falls, and from your place beside the peak you know whether you are on the rich or the lean side. The versions differ: in a 172S with the lit displays there is a probe in the exhaust pipe of every cylinder, and the display shows the hottest one, then all of them on the lean page. The older aircraft with round gauges have a single probe in the tailpipe, which measures the mixed gas. The model shows the version with the displays. A shop example: a red X on one cylinder. The technician finds the probe's lead touching the hot pipe with its cover burnt, so the fault is in the lead and not in the cylinder.",
+ "location_ar": "على كل أنبوب عادم صاعد، تحت شفته بقليل، وطرف المجس داخل الأنبوب. سلكه يبتعد عن الأنبوب نحو وحدة بيانات المحرك. في الطائرات الأقدم مجس واحد في أنبوب العادم الخلفي.",
+ "location_en": "On each exhaust riser, a little below its flange, with the tip of the probe inside the pipe. Its lead goes away from the pipe toward the engine data unit. In the older aircraft there is one probe in the tailpipe.",
+ "mesh_nodes": [
+  "egt_probe"
+ ],
+ "camera": {
+  "pos": [
+   2.17,
+   1.15,
+   0.6
+  ],
+  "target": [
+   1.89,
+   1.22,
+   0.3
+  ]
+ },
+ "explode": [
+  0.12,
+  0,
+  0.07
+ ],
+ "inspection_ar": [
+  "افحص الطوق: مجس مرتخٍ يهتز ويقرأ خطأ، وقد يفتح ثقبه طريقاً للغاز.",
+  "ابحث حول الثقب عن سخام أو خط رمادي، فكل ثقب في أنبوب العادم موضع تسرب محتمل.",
+  "تتبع السلك من المجس حتى أول رباط: لا يلامس الأنبوب، ولا يُشد مع اهتزاز المحرك.",
+  "نظّف الوصلة وأحكمها إذا كانت القراءة تقفز، فالجهد صغير جداً ويتأثر بأي مقاومة زائدة.",
+  "إذا اختفت قراءة أسطوانة فاختبر المجس وسلكه قبل أن تشك في الأسطوانة."
+ ],
+ "inspection_en": [
+  "Check the clamp: a loose probe shakes and reads wrongly, and its hole may open a way for the gas.",
+  "Look round the hole for soot or a gray line, because every hole in an exhaust pipe is a possible place for a leak.",
+  "Follow the lead from the probe to the first tie: it must not touch the pipe, and must not be pulled as the engine shakes.",
+  "Clean and tighten the connection if the reading jumps, because the voltage is very small and any extra resistance affects it.",
+  "If the reading of one cylinder disappears, test the probe and its lead before you doubt the cylinder."
+ ],
+ "pilot_notes_ar": [
+  "عند إفقار الخليط حرّك المقبض ببطء وراقب القمة على شاشة المحرك، فالقراءة تتأخر ثواني عن يدك. واتبع حدود القدرة التي يذكرها دليل الطيران قبل أن تعتمد عليها.",
+  "علامة X حمراء على أسطوانة في صفحة الخليط تعني عطلاً في المجس أو سلكه: سجّلها، ولا تفسرها أسطوانة متوقفة.",
+  "في طائرة بعدادات دائرية أنت ترى قراءة واحدة للمحرك كله، فلا تخبرك أي أسطوانة تختلف."
+ ],
+ "pilot_notes_en": [
+  "When you lean the mixture move the control slowly and watch for the peak on the engine display, because the reading is some seconds behind your hand. Follow the power limits given in the flight manual before you rely on it.",
+  "A red X on a cylinder on the lean page means a fault in the probe or its lead: record it, and do not read it as a dead cylinder.",
+  "In an aircraft with round gauges you see one reading for the whole engine, so it does not tell you which cylinder differs."
+ ],
+ "related": [
+  "exhaust_riser",
+  "cht_probe",
+  "tailpipe",
+  "exhaust_gasket",
+  "mixture_control"
+ ],
+ "lessons": [
+  "E147",
+  "P031",
+  "P135",
+  "E071",
+  "E151"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exhaust Gas Temperature, p. 7-33"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list, item 77-05-S, p. 6-23 – 6-24"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, engine instruments, p. 7-20 – 7-21 (one thermocouple in the tailpipe)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-38, Figure 6-60"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, leaning using exhaust gas temperature, p. 4-34 – 4-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "موضع المجس على الأنبوب: تحت الشفة بقليل، ويمسكه طوق.",
+   "reason": "NAV3-IM ص 7-33 يقول إن المجس في أنبوب عادم كل أسطوانة ولا يحدد المسافة. الموضع والطوق من PP ص 6-38 وFigure 6-60 عموماً؛ يُطابقان مع دليل الصيانة أو صورة."
+  },
+  {
+   "claim_ar": "مسار السلك وشكل وصلته.",
+   "reason": "من اختيار الرسم؛ الدليل يقول فقط إن الإشارة تصل إلى وحدة بيانات المحرك."
+  },
+  {
+   "claim_ar": "مجس الغاز يستجيب قبل مجس رأس الأسطوانة.",
+   "reason": "استنتاج عام من كتلة المعدن؛ لم يُربط بصفحة."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "oil_drain_plug",
+ "no": 286,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "مصرف حوض الزيت",
+ "name_en": "Oil sump drain",
+ "function_ar": "سدادة في أسفل حوض الزيت، تُفتح ليخرج الزيت القديم كله عند تغييره.",
+ "function_en": "A plug at the bottom of the oil sump, opened to let all the old oil out when it is changed.",
+ "description_ar": "مصرف حوض الزيت (Oil sump drain, ATA 79) أخفض فتحة في نظام الزيت، ولهذا يخرج منها الزيت كله بالجاذبية. والحاجة إليه أن الزيت لا يبلى وحده، بل يجمع معه ما لا نريده: وقوداً وماءً وأحماضاً وغباراً وكربوناً وذرات معدن. والمرشح يحجز الذرات، لكنه لا يُخرج الماء ولا الحمض، فالحل أن يخرج الزيت كله ويدخل زيت جديد. والسدادة ملولبة في قاع الحوض وتحتها حشية، ويؤمّنها سلك حتى لا يفكها الاهتزاز، لأن سقوطها في الطيران يعني خروج الزيت في وقت قصير. وقد يوضع مكان السدادة في بعض الطائرات صمام تصريف سريع يُفتح بلا فك. والزيت الخارج معلومة أيضاً: لونه ورائحته وما يترسب منه في الوعاء. مثال من الورشة: أنهى فني تغيير الزيت وربط السدادة، ثم ناداه زميله إلى عمل آخر قبل أن يؤمّنها. وعند المراجعة وجد المفتش السدادة بلا سلك، فأوقف إغلاق غطاء المحرك حتى أُمّنت وفُحص التسرب والمحرك دائر ثم بعد إيقافه.",
+ "description_en": "The oil sump drain (ATA 79) is the lowest opening in the oil system, so all the oil leaves through it by gravity. It is needed because oil does not simply wear out; it collects things we do not want: fuel, water, acids, dirt, carbon and metal particles. The filter stops the particles, but it does not remove the water or the acid, so the answer is to let all the oil out and put new oil in. The plug is threaded into the floor of the sump with a gasket under it, and a wire secures it so that vibration cannot loosen it, because losing it in flight means the oil is gone in a short time. On some airplanes a quick-drain valve, opened without being removed, may take the place of the plug. The oil that comes out is information too: its color, its smell and what settles from it in the container. A shop example: a technician finished an oil change and tightened the plug, then a colleague called him to another job before he had secured it. At the check the inspector found the plug without its wire, and he stopped the cowling from being closed until it was secured and the leak check was done with the engine running and again after shutdown.",
+ "location_ar": "في قاع حوض الزيت أسفل المحرك، ويُوصل إليه من تحت بعد فتح غطاء المحرك السفلي.",
+ "location_en": "In the floor of the oil sump at the bottom of the engine; it is reached from below after the lower cowling is opened.",
+ "mesh_nodes": [
+  "oil_drain_plug"
+ ],
+ "camera": {
+  "pos": [
+   1.35,
+   0.98,
+   0.4
+  ],
+  "target": [
+   1.55,
+   1.11,
+   0.05
+  ]
+ },
+ "explode": [
+  0,
+  -0.15,
+  0
+ ],
+ "inspection_ar": [
+  "صرّف الزيت والمحرك دافئ لا ساخن، والمفتاح على OFF، وفي وعاء نظيف يتسع له كله.",
+  "انظر إلى الزيت الخارج وإلى قاع الوعاء بحثاً عن معدن أو ماء قبل أن ترميه.",
+  "افحص سن السدادة وسن الحوض: سن متضرر لا يُصلح بزيادة الشد.",
+  "ركّب حشية جديدة، واربط السدادة وأمّنها بالسلك كما يحدد دليل الصانع.",
+  "بعد ملء الزيت شغّل المحرك، ثم أطفئه وافحص حول السدادة وعلى أرض الموقف."
+ ],
+ "inspection_en": [
+  "Drain the oil with the engine warm but not hot, the switch OFF, into a clean container that holds all of it.",
+  "Look at the oil that comes out and at the bottom of the container for metal or water before you throw it away.",
+  "Inspect the thread of the plug and of the sump: a damaged thread is not repaired by tightening harder.",
+  "Fit a new gasket, tighten the plug and secure it with wire as the manufacturer's manual sets.",
+  "After filling the oil run the engine, then shut it down and check around the plug and on the ground under it."
+ ],
+ "pilot_notes_ar": [
+  "انظر تحت مقدمة الطائرة في كل فحص خارجي: بقعة زيت جديدة قد تكون من المصرف، ولا تطِر قبل معرفة مصدرها.",
+  "أول رحلة بعد تغيير الزيت: افحص المستوى بنفسك، وراقب ضغط الزيت بعد التشغيل وفي الصعود.",
+  "لا تفتح المصرف لتنقص زيتاً زائداً؛ هذا عمل صيانة يُسجّل."
+ ],
+ "pilot_notes_en": [
+  "Look under the nose on every preflight inspection: a new oil spot may come from the drain; do not fly before its source is known.",
+  "On the first flight after an oil change, check the level yourself and watch the oil pressure after starting and in the climb.",
+  "Do not open the drain to let out extra oil; that is maintenance work and it is recorded."
+ ],
+ "related": [
+  "oil_sump_screen",
+  "oil_suction_screen",
+  "oil_filter",
+  "oil_filler_dipstick",
+  "cowling_baffling"
+ ],
+ "lessons": [
+  "E086",
+  "E087",
+  "E164",
+  "E030"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-17, Draining Oil"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-13, Figure 6-16; p. 6-18, Figure 6-28"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, Oil and Oil Filter Change, p. 8-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مصرف هذا المحرك سدادة ملولبة في قاع الحوض بحشية وسلك أمان.",
+   "reason": "دليل المعلومات ص 8-15 يطلب تصريف الحوض دون وصف المصرف؛ وقد يكون على الطائرة صمام تصريف سريع. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "موضع السدادة في القاع إلى يمين الوسط.",
+   "reason": "موضع الرسم؛ PP ص 6-18 (الشكل 6-28) يظهر سدادة قرب مصفاة الحوض في محرك من هذا النوع دون اسم الطراز."
+  },
+  {
+   "claim_ar": "في بعض الطائرات صمام تصريف سريع مكان السدادة.",
+   "reason": "معرفة عامة؛ يُربط بمصدر عام قبل اعتماده."
+  },
+  {
+   "claim_ar": "يُصرَّف الزيت والمحرك دافئ.",
+   "reason": "ممارسة عامة مذكورة في الدرس E086؛ تُطابق مع دليل الصيانة."
+  }
+ ]
+}

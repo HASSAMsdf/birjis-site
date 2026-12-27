@@ -1,0 +1,114 @@
+{
+ "id": "strut_upper_bolt",
+ "no": 410,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "البرغي العلوي لدعامة الجناح",
+ "name_en": "Wing strut upper bolt",
+ "function_ar": "البرغي الذي يربط الطرف العلوي للدعامة بوصلتها على العارضة الأمامية للجناح.",
+ "function_en": "The bolt that joins the upper end of the strut to its fitting on the front spar of the wing.",
+ "description_ar": "البرغي العلوي لدعامة الجناح (Wing strut upper bolt, ATA 57) يمر في أذني الوصلة على العارضة الأمامية وفي عين طرف الدعامة بينهما. كل ما تأخذه الدعامة من رفع الجناح يدخلها من هذا المكان، فيقاوم البرغي القص في مقطعين، واحد عند كل أذن. ولأن العين بين أذنين، لا يميل البرغي كما يميل لو كان معلقاً من جهة واحدة. وتبدل الحمل بين الطيران والأرض قد يحرك الوصلة حركة صغيرة جداً، وهذه الحركة هي ما يبحث الفني عن أثره. وقد يصل إليه ماء يسيل على القشرة السفلى، فيجف ويترك التراب والملح. ويُفحص بعد رفع الغطاء الانسيابي الصغير. مثال من الورشة: أعاد الطالب البرغي وشد الصامولة حتى توقفت، وبقيت الوصلة تتحرك بيده. قارن الفني الساق بسمك القطع فوجد حلقة ناقصة: وصلت الصامولة إلى نهاية اللولب قبل أن تضم القطع.",
+ "description_en": "The wing strut upper bolt (ATA 57) passes through the two ears of the fitting on the front spar and through the eye of the strut end between them. Everything that the strut takes from the lift of the wing enters it here, so the bolt resists shear in two sections, one at each ear. Because the eye sits between two ears, the bolt does not tilt as it would if it were held from one side only. The change of load between flight and ground can move the joint very slightly, and the trace of that movement is what the technician looks for. Water that runs along the lower skin can reach it, dry there and leave dirt and salt. It is inspected with the small fairing removed. A shop example: a student put the bolt back and tightened the nut until it stopped, yet the joint still moved by hand. The technician compared the shank with the thickness of the parts and found a washer missing: the nut had reached the end of the thread before it clamped them.",
+ "location_ar": "تحت الجناح عند الطرف العلوي للدعامة، في الوصلة المثبتة على العارضة الأمامية.",
+ "location_en": "Under the wing at the upper end of the strut, in the fitting that is fixed to the front spar.",
+ "mesh_nodes": [
+  "strut_upper_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0.53,
+   1.74,
+   2.83
+  ],
+  "target": [
+   0.33,
+   1.89,
+   2.49
+  ]
+ },
+ "explode": [
+  0.3,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "بعد رفع الغطاء تأكد من وجود الرأس والحلقتين والصامولة وتأمينها، كلها في مكانها.",
+  "حاول أن تدير الرأس بيدك فقط. لا يُختبر الشد بمفتاح إلا بإجراء الدليل.",
+  "ابحث عن مسحوق داكن أو بني حول الأذنين، فهو معدن احتك ثم تأكسد.",
+  "عند إخراجه قارن قطر الساق في مكان الأذنين وفي مكان العين. خط بارز يعني اهتراءً.",
+  "الجناح يُسند قبل إخراج البرغي. بلا هذا البرغي لا تحمل الدعامة شيئاً."
+ ],
+ "inspection_en": [
+  "With the fairing removed check that the head, the two washers, the nut and its locking are all in place.",
+  "Try to turn the head with your fingers only. Tightness is not tested with a wrench except by the procedure in the manual.",
+  "Look for dark or brown powder around the ears: it is metal that rubbed and then oxidized.",
+  "When it is out, compare the shank at the ears and at the eye. A ridge means wear.",
+  "The wing is supported before the bolt comes out. Without this bolt the strut carries nothing."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى أعلى الدعامة لا إلى أسفلها فقط: الغطاء ثابت ولا أثر سائل بني.",
+  "حلقة ربط الطائرة قريبة من هنا في المجسّم. الحبل المشدود أكثر من اللازم يحمّل المكان نفسه."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look at the top of the strut and not only at the bottom: the fairing is secure and there is no brown run.",
+  "In the model the tie-down ring is close to this place. A rope pulled too tight loads the same area."
+ ],
+ "related": [
+  "wing_strut",
+  "strut_attach_fitting",
+  "strut_end_fitting",
+  "strut_lower_bolt",
+  "front_spar",
+  "wing_attach_bolt"
+ ],
+ "lessons": [
+  "E040",
+  "E028",
+  "E031",
+  "E015",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-10 – 1-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-37 – 7-40, p. 7-5 – 7-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-37 – 7-42"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-22, p. 6-10"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "برغي واحد يمر من الأمام إلى الخلف في أذنين وعين، برأس وصامولة سداسيين وحلقتين.",
+   "reason": "الدليلان يثبتان وصلة بين الجناح والدعامة على العارضة الأمامية ولا يصفانها. البند مفتوح أيضاً في بطاقة وصلة تثبيت الدعامة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان الوصلة العليا على طول الجناح وقربها من حلقة الربط.",
+   "reason": "مأخوذ من المجسّم لا من نص. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن الحلقة الناقصة.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "piston_pin_plug",
+ "no": 259,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "سدادة مسمار المكبس",
+ "name_en": "Piston pin plug",
+ "function_ar": "سدادة من ألمنيوم لين في طرف مسمار المكبس، تمنع الفولاذ من خدش جدار الأسطوانة.",
+ "function_en": "A plug of soft aluminum in the end of the piston pin that keeps the steel from scoring the cylinder wall.",
+ "description_ar": "سدادة مسمار المكبس (Piston pin plug, ATA 72) قطعة صغيرة من ألمنيوم لين نسبياً توضع في كل طرف من طرفي المسمار الأجوف. المسمار طافٍ، فهو يستطيع أن ينزلق إلى الجانبين أثناء العمل، وطرفه من فولاذ مصلّد. لو لمس جدار الأسطوانة لحفر فيه خطاً على طول الشوط، ولفقدت الحلقات إحكامها عند ذلك الخط. أما السدادة فتلمس الجدار بدلاً منه: معدنها ألين من فولاذ الأسطوانة، فتنزلق على الجدار المزيّت ولا تخدشه، وتهترئ هي قبله. وهذا مثال جيد على فكرة تتكرر في المحرك: قطعة رخيصة تُضحى بها لتسلم قطعة غالية. وأهم شرط فيها إحكامها داخل المسمار، فالسدادة الرخوة تتحرك وتهترئ أسرع. مثال من الورشة: يُظهر المنظار خطين طوليين متقابلين على جدار أسطوانة واحدة، عند مستوى طرفي المسمار. خدش الحلقات ينتشر عادة حول المحيط، فيشك الفني في السدادتين أولاً، ويخلع الأسطوانة ليتأكد.",
+ "description_en": "The piston pin plug (ATA 72) is a small piece of relatively soft aluminum put into each end of the hollow pin. The pin is floating, so it can slide to either side during operation, and its end is hardened steel. If it touched the cylinder wall it would cut a line in it along the stroke, and the rings would lose their seal at that line. The plug touches the wall instead: its metal is softer than the cylinder's steel, so it slides on the oiled wall without scoring it, and it wears before the wall does. It is a good example of an idea that returns throughout the engine: a cheap part is given up to save an expensive one. Its most important condition is its fit in the pin, because a loose plug moves and wears faster. A shop example: the borescope shows two opposite lengthwise lines on the wall of one cylinder, at the level of the pin's ends. Scoring from the rings usually spreads around the wall, so the technician suspects the two plugs first, and removes the cylinder to make sure.",
+ "location_ar": "في طرفي مسمار المكبس، بين المسمار وجدار الأسطوانة.",
+ "location_en": "In the two ends of the piston pin, between the pin and the cylinder wall.",
+ "mesh_nodes": [
+  "piston_pin_plug"
+ ],
+ "camera": {
+  "pos": [
+   2.12,
+   1.49,
+   0.49
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.18
+  ]
+ },
+ "explode": [
+  0.32,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص جدار الأسطوانة بالمنظار عند مستوى طرفي المسمار بحثاً عن خط طولي مستقيم.",
+  "عند خلع المكبس افحص وجه السدادة بحثاً عن اهتراء مائل أو حبيبات مغروسة.",
+  "قس إحكام السدادة في المسمار وقارنه بجدول الصانع.",
+  "ركّب النوع الذي يحدده دليل الصانع لهذا المحرك فقط."
+ ],
+ "inspection_en": [
+  "Examine the cylinder wall with a borescope at the level of the pin's ends for a straight lengthwise line.",
+  "When the piston is off, examine the face of the plug for slanted wear or embedded particles.",
+  "Measure the fit of the plug in the pin and compare it with the manufacturer's table.",
+  "Fit only the type that the manufacturer's manual specifies for this engine."
+ ],
+ "pilot_notes_ar": [
+  "لا علامة مباشرة للسدادة في القمرة؛ قد يصلك أثرها استهلاكَ زيت يزيد رحلة بعد رحلة، فسجّل كل إضافة.",
+  "إذا أخبرك الفني بارتفاع الألمنيوم في تحليل الزيت فاسأله عن الفحص التالي قبل أن تخطط لرحلة طويلة."
+ ],
+ "pilot_notes_en": [
+  "The plug has no direct sign in the cockpit; its effect may reach you as oil consumption that grows flight after flight, so record every addition.",
+  "If the technician tells you that aluminum is rising in the oil analysis, ask about the next inspection before you plan a long flight."
+ ],
+ "related": [
+  "piston_rings",
+  "piston_pin",
+  "piston_pin_bushing",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E066",
+  "E068",
+  "E087"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-12 – 1-13, Figure 1-14"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-20"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في هذا المحرك سدادة ألمنيوم في كل طرف من مسمار المكبس.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-13 والشكل 1-14 يصفان سدادة ألمنيوم في طرف المسمار عموماً، والشكل والنوع في هذا المحرك يُطابقان مع الكتالوج."
+  },
+  {
+   "claim_ar": "خدش السدادة يظهر خطاً طولياً عند مستوى طرفي المسمار، وخدش الحلقات ينتشر حول المحيط.",
+   "reason": "استنتاج من موضع القطعتين وخبرة ورشة عامة، ولم أجده في كتب FAA التي قُرئت."
+  }
+ ]
+}

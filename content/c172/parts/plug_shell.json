@@ -1,0 +1,98 @@
+{
+ "id": "plug_shell",
+ "no": 331,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "جسم الشمعة المعدني",
+ "name_en": "Spark plug shell",
+ "function_ar": "الجسم الفولاذي الملولب للشمعة: يثبتها في رأس الأسطوانة، ويحمل القطب الأرضي، ويحجب السلك في أعلاه.",
+ "function_en": "The plug's threaded steel body: it holds the plug in the cylinder head, carries the ground electrode, and shields the lead at its top.",
+ "description_ar": "جسم الشمعة المعدني (Spark plug shell, ATA 74) فولاذ مشغول بدقة، ويُطلى غالباً ليقاوم الصدأ والالتصاق. أسفله قلاووظ يدخل في جلبة رأس الأسطوانة، وفي نهايته القطب الأرضي. وفي وسطه سداسي لمفتاح الشمعات، وتحته كتف مستوٍ يضغط على حلقة الإحكام. وأعلاه أسطوانة مجوفة بقلاووظ آخر تُشد عليه صامولة سلك الإشعال، فتكمل حجب السلك حتى الشمعة. والجسم أيضاً طريق رجوع الكهرباء إلى الأرض، وطريق الحرارة من العازل إلى رأس الأسطوانة. وبينه وبين العازل حلقات إحكام داخلية تمنع خروج الغازات. لذلك فإن الشد الزائد خطر: الكتف يقف على الحلقة والقلاووظ يستمر في النزول، فيتمدد الجسم وينفتح الإحكام الداخلي. وطول القلاووظ يجب أن يناسب الجلبة: الطويل قد يلمس المكبس أو الصمام، ويتجمع الكربون على أسنانه. مثال من الورشة: شمعة لا تدخل باليد إلا بصعوبة، فيتوقف الفني وينظف قلاووظ الجلبة، ولا يجبرها بالمفتاح.",
+ "description_en": "The spark plug shell (ATA 74) is precisely machined steel, usually plated to resist rust and seizing. At the bottom a thread goes into the bushing in the cylinder head, and at its end is the ground electrode. In the middle is a hexagon for the plug socket, and below it a flat shoulder that presses on the gasket. The top is a hollow barrel with another thread, on which the ignition lead's nut is tightened, so that the lead's shielding is complete right up to the plug. The shell is also the electricity's way back to ground, and the heat's way from the insulator to the cylinder head. Between it and the insulator are inner seals that keep the gases in. Overtightening is therefore dangerous: the shoulder stops on the gasket while the thread goes on down, so the shell stretches and the inner seal opens. The thread's length must suit the bushing: one that is too long may touch the piston or a valve, and carbon collects on its teeth. A shop example: a plug goes in by hand only with difficulty, so the technician stops and cleans the bushing's thread instead of forcing the plug with the wrench.",
+ "location_ar": "في رأس الأسطوانة تحت غطاء المحرك؛ قلاووظه السفلي في الرأس وسداسيّه خارجه. مرسوم في الشمعة العلوية للأسطوانة الأمامية على اليمين.",
+ "location_en": "In the cylinder head under the cowling; its lower thread is in the head and its hexagon outside. It is drawn in the upper plug of the front cylinder on the right.",
+ "mesh_nodes": [
+  "plug_shell"
+ ],
+ "camera": {
+  "pos": [
+   1.94,
+   1.58,
+   0.66
+  ],
+  "target": [
+   1.81,
+   1.44,
+   0.29
+  ]
+ },
+ "explode": [
+  -0.06198063407730362,
+  0.07847548024303765,
+  0
+ ],
+ "inspection_ar": [
+  "القلاووظان: بلا أسنان مكسورة أو مخدوشة ولا كربون متراكم.",
+  "السداسي: غير مستدير الزوايا، ويُستعمل مقبس شمعات عميق مستقيم مع محورها.",
+  "الأسطوانة العلوية: بلا صدأ ولا انبعاج ولا شق.",
+  "ابدأ التركيب باليد حتى تجلس الشمعة على الحلقة، ثم شدها بمفتاح عزم إلى قيمة الصانع.",
+  "مادة منع الالتصاق تُوضع قليلة وعلى القلاووظ وحده، حيث يحددها صانع الشمعة، ولا تصل إلى القطبين، لأن الغرافيت فيها يوصل الكهرباء."
+ ],
+ "inspection_en": [
+  "Both threads: no broken or nicked teeth and no built-up carbon.",
+  "The hexagon: corners not rounded; use a deep plug socket held straight along its axis.",
+  "The upper barrel: no rust, dents or cracks.",
+  "Start it by hand until the plug seats on its gasket, then tighten it with a torque wrench to the manufacturer's value.",
+  "Antiseize compound is used sparingly, on the threads only and where the plug manufacturer specifies, and must not reach the electrodes, because the graphite in it conducts electricity."
+ ],
+ "pilot_notes_ar": [
+  "صوت نفخ منتظم من تحت الغطاء بعد عمل على الشمعات قد يكون شمعة غير محكمة: أطفئ المحرك وأبلغ الصيانة.",
+  "بعد أي عمل على الشمعات اعمل فحص المغانيط كاملاً قبل أول إقلاع."
+ ],
+ "pilot_notes_en": [
+  "A regular puffing sound from under the cowling after work on the plugs may be a plug that is not sealed: shut the engine down and tell maintenance.",
+  "After any work on the plugs do the complete magneto check before the first takeoff."
+ ],
+ "related": [
+  "spark_plug",
+  "plug_gasket",
+  "plug_insulator",
+  "plug_center_electrode",
+  "cylinder_assembly",
+  "ignition_lead"
+ ],
+ "lessons": [
+  "E084",
+  "E126",
+  "E119",
+  "P022",
+  "E071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-24 – 4-25, Figures 4-39, 4-42; p. 4-35 – 4-39, Figures 4-60, 4-64"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-15 – 8-17"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الجسم وطول قلاووظه ونوع الجلبة في رأس أسطوانة هذا المحرك، وعدد الأقطاب الأرضية.",
+   "reason": "كتالوج قطع صانع المحرك وقائمة الشمعات المعتمدة لم يُفتحا من هذا الجهاز. PP الفصل 4 (الشكلان 4-39 و4-64) يصف هذه الأجزاء في شمعات محركات الطائرات عموماً، ودليل NAV III (القسم 7 ص 7-34) يثبت شمعتين لكل أسطوانة في 172S. الطراز المركّب وشكله يُطابقان مع القائمة المعتمدة."
+  },
+  {
+   "claim_ar": "صوت نفخ منتظم يدل على شمعة غير محكمة.",
+   "reason": "ملاحظة عامة معروفة في الورش؛ لم أجدها في كتب FAA التي قُرئت."
+  },
+  {
+   "claim_ar": "أين توضع مادة منع الالتصاق على القلاووظ.",
+   "reason": "في PP نفسه نصان: ص 4-35 تقول لا توضع على أول الأسنان، وص 4-38 تقول توضع على أول سنين أو ثلاث. تُتبع تعليمات صانع الشمعة."
+  }
+ ]
+}

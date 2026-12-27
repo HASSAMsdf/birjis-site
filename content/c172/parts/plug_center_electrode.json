@@ -1,0 +1,101 @@
+{
+ "id": "plug_center_electrode",
+ "no": 329,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "القطب المركزي للشمعة",
+ "name_en": "Spark plug center electrode",
+ "function_ar": "القضيب الموصل في وسط الشمعة: يستقبل الجهد من سلك الإشعال، ومن رأسه تقفز الشرارة إلى القطب الأرضي.",
+ "function_en": "The conducting rod in the middle of the plug: it takes the voltage from the ignition lead, and the spark jumps from its tip to the ground electrode.",
+ "description_ar": "القطب المركزي للشمعة (Spark plug center electrode, ATA 74) يمتد في محور الشمعة من أعلاها إلى غرفة الاحتراق. طرفه العلوي في قعر تجويف الشمعة، ويلامسه نابض سلك الإشعال. ورأسه السفلي يواجه القطب الأرضي وبينهما فجوة هواء صغيرة. يصل الجهد العالي إلى الرأس فلا يجد طريقاً إلا القفز، وهذه القفزة هي الشرارة. وكل شرارة تنقل معها قليلاً جداً من معدن القطب، فتكبر الفجوة مع الساعات. والفجوة الكبيرة تحتاج إلى جهد أعلى، فيصعب التشغيل ويبحث الجهد عن أضعف نقطة في العازل أو السلك. لهذا تُصنع الأقطاب من معادن تتحمل الحرارة، وتجد شمعات بأقطاب غليظة وأخرى بأقطاب دقيقة من معدن ثمين. وفي بعض الشمعات مقاومة داخل القطب تقلل هذا التآكل. مثال من الورشة: محرك صعب التشغيل، والبطارية والوقود سليمان. يجد الفني الفجوات أوسع من الحد في معظم الشمعات، والأقطاب صارت بيضاوية.",
+ "description_en": "The spark plug center electrode (ATA 74) runs along the plug's axis from its top to the combustion chamber. Its upper end is at the bottom of the plug's well, where the ignition lead's spring touches it. Its lower tip faces the ground electrode, with a small air gap between them. The high voltage reaches the tip and finds no other way but to jump, and that jump is the spark. Each spark carries away a very small amount of the electrode's metal, so the gap grows with the hours. A wide gap needs a higher voltage, so starting becomes harder and the voltage looks for the weakest point in the insulator or the lead. That is why the electrodes are made of metals that stand the heat, and why you find plugs with massive electrodes and others with fine ones of precious metal. In some plugs a resistor inside the electrode reduces this erosion. A shop example: an engine is hard to start, and the battery and fuel are good. The technician finds the gaps wider than the limit in most of the plugs, with the electrodes worn to an oval.",
+ "location_ar": "في محور الشمعة داخل عازلها، ورأسه في غرفة الاحتراق. مرسوم في الشمعة العلوية للأسطوانة الأمامية على اليمين.",
+ "location_en": "On the plug's axis inside its insulator, with its tip in the combustion chamber. It is drawn in the upper plug of the front cylinder on the right.",
+ "mesh_nodes": [
+  "plug_center_electrode"
+ ],
+ "camera": {
+  "pos": [
+   1.94,
+   1.57,
+   0.66
+  ],
+  "target": [
+   1.81,
+   1.44,
+   0.29
+  ]
+ },
+ "explode": [
+  -0.13325836326620277,
+  0.16872228252253094,
+  0
+ ],
+ "inspection_ar": [
+  "شكل الرأس: تآكل بيضاوي أو رقيق يعني نهاية عمر الشمعة حسب حدود صانعها.",
+  "الفجوة تُقاس بمقياس سلكي مستدير، لأن المقياس المسطح يخطئ مع القطب المستدير.",
+  "يُضبط القطب الأرضي وحده بأداته؛ والضغط على القطب المركزي يكسر العازل.",
+  "التماس العلوي داخل التجويف: بلا صدأ ولا مادة غريبة.",
+  "رواسب الرصاص أو الكربون أو الزيت بين القطبين تقصر الشرارة، ونوعها يدل على سببها."
+ ],
+ "inspection_en": [
+  "Shape of the tip: worn oval or thin means the end of the plug's life according to its manufacturer's limits.",
+  "The gap is measured with a round wire gauge, because a flat gauge gives a wrong reading on a round electrode.",
+  "Only the ground electrode is adjusted, with its own tool; pressing on the center electrode breaks the insulator.",
+  "The upper contact inside the well: no rust and no foreign material.",
+  "Lead, carbon or oil deposits between the electrodes short out the spark, and their kind points to the cause."
+ ],
+ "pilot_notes_ar": [
+  "العمل الطويل على الدورات الخاملة يجمع الرواسب بين القطبين؛ اتبع دليل الطائرة في الدورات والخليط على الأرض.",
+  "شمعة متسخة تظهر هبوطاً وخشونة على ماغنيتو واحد؛ إن لم تنظف بإجراء الدليل فلا تقلع."
+ ],
+ "pilot_notes_en": [
+  "Long running at idle collects deposits between the electrodes; follow the airplane's manual for speed and mixture on the ground.",
+  "A fouled plug shows as a drop and roughness on one magneto; if the manual's procedure does not clear it, do not take off."
+ ],
+ "related": [
+  "spark_plug",
+  "plug_insulator",
+  "plug_shell",
+  "ignition_lead",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E084",
+  "E118",
+  "E071",
+  "P022",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-24 – 4-25, Figures 4-39, 4-40; p. 4-33 – 4-35, Figure 4-57; p. 4-38, Figure 4-63"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-29"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-15 – 8-17"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل القطب ونوعه (غليظ أم دقيق، وبمقاومة أم بدونها) في شمعات هذا المحرك.",
+   "reason": "كتالوج قطع صانع المحرك وقائمة الشمعات المعتمدة لم يُفتحا من هذا الجهاز. PP الفصل 4 (الشكلان 4-39 و4-64) يصف هذه الأجزاء في شمعات محركات الطائرات عموماً، ودليل NAV III (القسم 7 ص 7-34) يثبت شمعتين لكل أسطوانة في 172S. الطراز المركّب وشكله يُطابقان مع القائمة المعتمدة."
+  },
+  {
+   "claim_ar": "الضبط يكون للقطب الأرضي وحده، والضغط على المركزي يكسر العازل.",
+   "reason": "قاعدة عامة معروفة في خدمة الشمعات؛ تُطابق مع تعليمات صانع الشمعة."
+  },
+  {
+   "claim_ar": "الفجوة تكبر فيصعب التشغيل، والأقطاب تصبح بيضاوية.",
+   "reason": "PP ص 4-35 يثبت كبر الفجوة وحاجتها إلى جهد أعلى؛ المثال تعليمي، وحد الاستبدال من صانع الشمعة."
+  }
+ ]
+}

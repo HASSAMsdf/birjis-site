@@ -1,0 +1,95 @@
+{
+ "id": "valve_seat",
+ "no": 265,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "مقعد الصمام",
+ "name_en": "Valve seat",
+ "function_ar": "حلقة معدنية قاسية في رأس الأسطوانة يجلس عليها وجه الصمام فيغلق الغرفة وينقل حرارته.",
+ "function_en": "A hard metal ring in the cylinder head on which the valve's face sits, sealing the chamber and carrying away its heat.",
+ "description_ar": "مقعد الصمام (Valve seat, ATA 72) حلقة تُركّب في سقف الغرفة لأن ألمنيوم الرأس لا يتحمل طرق الصمام وحرارته. تكون الحلقة أكبر قليلاً من مكانها، فيُسخَّن الرأس وتُدخل فيه، وحين يبرد يطبق عليها. ولها وجه مائل مجلوخ يطابق ميل وجه الصمام، وبين الوجهين شريط ضيق من التماس. وعلى هذا الشريط عملان: يمنع الغاز من المرور والصمام مغلق، وينقل الحرارة من رأس الصمام إلى الأسطوانة. فإذا كان الشريط متقطعاً بالكربون أو حفرة صغيرة مر منه غاز حار في كل دورة، ويكبر المكان ثم تحترق حافة الصمام. وإذا كان عريضاً جداً بقي عليه الكربون، وإذا كان ضيقاً جداً قلّت الحرارة المنقولة. ويجب أن يكون المقعد متمركزاً مع الدليل، فإن مال أحدهما لم يجلس الصمام على المحيط كله. مثال من الورشة: في اختبار الانضغاط يُسمع الهواء من أنبوب العادم. يشغّل الفني المحرك من جديد كما في الدليل ثم يعيد الاختبار؛ فإن بقي الصوت نظر بالمنظار إلى المقعد وحافة الصمام.",
+ "description_en": "The valve seat (ATA 72) is a ring fitted in the roof of the chamber, because the head's aluminium cannot stand the valve's hammering and heat. The ring is slightly larger than its place, so the head is heated, the ring is put in, and the head closes on it as it cools. It has a ground sloping face that matches the slope of the valve's face, and between the two is a narrow band of contact. This band has two jobs: it keeps gas from passing while the valve is shut, and it carries heat from the valve's head to the cylinder. If carbon or a small pit breaks the band, hot gas passes there in every cycle, the place grows and the valve's edge burns. If the band is too wide, carbon stays on it; if it is too narrow, less heat passes. The seat must be concentric with the guide, because if either is tilted the valve does not sit on the whole circle. A shop example: in the compression test air is heard from the exhaust pipe. The technician runs the engine again as in the manual and repeats the test; if the sound stays, he looks with a borescope at the seat and the valve's edge.",
+ "location_ar": "في سقف غرفة الاحتراق، حلقة لكل صمام. مرسومان في الأسطوانة الأمامية اليمنى.",
+ "location_en": "In the roof of the combustion chamber, one ring for each valve. The two are drawn in the front right cylinder.",
+ "mesh_nodes": [
+  "valve_seat"
+ ],
+ "camera": {
+  "pos": [
+   1.99,
+   1.53,
+   -0.08
+  ],
+  "target": [
+   1.86,
+   1.4,
+   0.3
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.09
+ ],
+ "inspection_ar": [
+  "بالمنظار: شريط التماس متصل ومنتظم على المحيط كله، بلا حفر ولا بقعة أفتح أو أغمق من بقية الشريط.",
+  "ابحث عن شق في الرأس ينطلق من حافة المقعد، خصوصاً بين المقعدين.",
+  "عند العَمرة تأكد أن في الحلقة معدناً يكفي للجلخ، وأنها ثابتة في مكانها.",
+  "الجلخ يكون بعد إصلاح الدليل أو تبديله، لأن الدليل هو مركز أداة الجلخ.",
+  "زاوية المقعد وعرض شريطه من دليل الصانع وحده."
+ ],
+ "inspection_en": [
+  "With a borescope: the band of contact is continuous and even round the whole circle, with no pits and no patch lighter or darker than the rest.",
+  "Look for a crack in the head that starts at the edge of the seat, especially between the two seats.",
+  "At overhaul make sure that the ring has enough metal left for grinding and that it is firm in its place.",
+  "Grinding comes after the guide has been repaired or replaced, because the guide centres the grinding tool.",
+  "The angle of the seat and the width of its band come only from the manufacturer's manual."
+ ],
+ "pilot_notes_ar": [
+  "أسطوانة تضعف أو خشونة لا تزول مع التسخين تُبلَّغ، فقد يكون الصمام لا يجلس على مقعده.",
+  "الخليط الصحيح حسب دليل الطيران يقلل الكربون والحرارة على المقعدين."
+ ],
+ "pilot_notes_en": [
+  "A cylinder that weakens, or roughness that does not go away with warming, is reported; a valve may not be sitting on its seat.",
+  "The correct mixture as in the flight manual reduces carbon and heat on both seats."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "cylinder_head",
+  "exhaust_valve",
+  "intake_valve",
+  "valve_guide"
+ ],
+ "lessons": [
+  "E066",
+  "E067",
+  "E068"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-15; p. 1-17"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-4; p. 10-13 – 10-15, Figures 10-18 – 10-23"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-39 – 10-40"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل رأس من هذا المحرك حلقتا مقعد مركّبتان بالانكماش.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-15 و10-13 يصف الحلقات للرؤوس المصنوعة من الألمنيوم عموماً؛ معدن المقعد وزاويته في هذا المحرك من دليل العَمرة."
+  },
+  {
+   "claim_ar": "كيف يحرق التسرب حافة الصمام، وأثر عرض الشريط على الكربون ونقل الحرارة.",
+   "reason": "شرح عام معروف؛ يُطابق مع PP ص 10-14 و10-15 ومع وثائق الصانع."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "id": "trim_actuator",
+ "no": 385,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "مشغّل لوح الموازنة",
+ "name_en": "Trim tab actuator",
+ "function_ar": "آلية داخل المثبت الأفقي، يديرها كابل الموازنة فتدفع قضيب اللسان أو تسحبه وتمسكه في مكانه.",
+ "function_en": "A mechanism inside the horizontal stabilizer; the trim cable turns it, and it pushes or pulls the tab rod and holds it in place.",
+ "description_ar": "مشغّل لوح الموازنة (Trim tab actuator, ATA 27) جسم أسطواني صغير داخل المثبت الأفقي، وعنده ينتهي الدوران وتبدأ الحركة المستقيمة. تدور عجلة الموازنة فيسحب الكابل بكرة في مقدمة المشغّل، فيدور ما بداخله، ويخرج من خلفه طرف يدفع قضيب لسان الموازنة أو يسحبه. ولفّات كثيرة من العجلة تعطي حركة قصيرة للسان، ولهذا يضبط الطيار الموازنة بدقة. وللمشغّل عمل ثانٍ لا يقل عن الأول: يمسك اللسان. الهواء يضغط على اللسان طوال الطيران، والمشغّل هو الذي يمنعه من الابتعاد عن موضعه، فإذا ارتخى داخله أصبح اللسان يهتز وقد تبدأ الرفرفة. وإذا كانت الآلية لولبية فللولبها نهاية، لذلك يُفحص ألا يتجاوز حده واللسان في أقصى موضعيه. مثال من الورشة: كان اللسان يتحرك قليلاً باليد، ومسمارا القضيب سليمان. أمسك الفني القضيب عند خروجه من المثبت فوجد الحركة نفسها هناك، فعرف أن الارتخاء داخل المشغّل لا بعده.",
+ "description_en": "The trim tab actuator (ATA 27) is a small cylindrical body inside the horizontal stabilizer, and there rotation ends and straight movement begins. The trim wheel turns, the cable pulls a pulley at the front of the actuator, what is inside it turns, and an end comes out behind it that pushes or pulls the rod of the trim tab. Many turns of the wheel give the tab a short movement, and this is why the pilot can set the trim finely. The actuator has a second job no smaller than the first: it holds the tab. The air presses on the tab all through the flight, and the actuator is what keeps it from leaving its position; if it becomes loose inside, the tab shakes and flutter may begin. If the mechanism is a screw, the screw has an end, so it is checked that it does not pass its limit with the tab at its two extreme positions. A shop example: the tab moved a little by hand, and the two pins of the rod were sound. The technician held the rod where it leaves the stabilizer and found the same movement there, so he knew the play was inside the actuator and not after it.",
+ "location_ar": "داخل المثبت الأفقي أمام دفة الارتفاع؛ ويظهر في رسم نظام الموازنة في الجانب الأيمن أمام لسان الموازنة.",
+ "location_en": "Inside the horizontal stabilizer ahead of the elevator; the drawing of the trim system shows it on the right side, ahead of the trim tab.",
+ "mesh_nodes": [
+  "trim_actuator"
+ ],
+ "camera": {
+  "pos": [
+   -4.19,
+   1.38,
+   0.61
+  ],
+  "target": [
+   -4.39,
+   0.86,
+   0.2
+  ]
+ },
+ "explode": [
+  0,
+  -0.26,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك اللسان وحرّكه برفق: قارن الارتخاء بحد دليل الصيانة، ثم ابحث أين يبدأ: المفصلة أم القضيب أم المشغّل.",
+  "افحص تثبيت المشغّل داخل المثبت: المشبكان والمسامير ثابتة ومؤمّنة.",
+  "افحص الكابل على بكرة المشغّل: ملفوف في مكانه، بلا سلك مكسور ولا طبقات متراكبة.",
+  "أدر العجلة إلى نهايتيها: تقف عند المصدات قبل أن يصل المشغّل إلى آخر شوطه.",
+  "نظّف وشحّم كما يحدد الدليل، وبعد أي تبديل تأكد أن الإدارة إلى الأمام ترفع اللسان."
+ ],
+ "inspection_en": [
+  "Hold the tab and move it gently: compare the play with the limit in the maintenance manual, then find where it starts: the hinge, the rod or the actuator.",
+  "Inspect the mounting of the actuator inside the stabilizer: clamps and bolts tight and secured.",
+  "Inspect the cable on the pulley of the actuator: lying in its place, no broken wire and no crossed turns.",
+  "Turn the wheel to both ends: it stops at the stops before the actuator reaches the end of its stroke.",
+  "Clean and lubricate as the manual sets, and after any replacement confirm that turning forward raises the tab."
+ ],
+ "pilot_notes_ar": [
+  "قبل الإقلاع اضبط الموازنة على علامة الإقلاع، وانظر في الفحص الخارجي إلى اللسان نفسه.",
+  "اهتزاز دقيق في عجلة التحكم يزيد مع السرعة قد يأتي من لسان مرتخٍ: خفف السرعة واهبط وسجّله."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff set the trim to the takeoff mark, and on the preflight inspection look at the tab itself.",
+  "A fine vibration in the control wheel that grows with speed may come from a loose tab: reduce speed, land and report it."
+ ],
+ "related": [
+  "elevator_trim_tab",
+  "trim_tab_pushrod",
+  "trim_chain",
+  "trim_wheel_indicator",
+  "horizontal_stabilizer",
+  "control_cable"
+ ],
+ "lessons": [
+  "E049",
+  "E053",
+  "E104",
+  "P013",
+  "P107",
+  "P126"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 2), p. 7-8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-46, 2-52"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-10, 6-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المشغّل في الجانب الأيمن من المثبت.",
+   "reason": "نص ص 7-6 يذكر أنه داخل المثبت دون تحديد الجانب؛ الجانب من رسم الشكل 7-1، ولسان الموازنة في الدفة اليمنى."
+  },
+  {
+   "claim_ar": "داخل المشغّل آلية لولبية.",
+   "reason": "لا نص يصف داخله؛ والأمر مفتوح في TODO-VERIFY.md. AF ص 2-52 يذكر اللوالب في أنظمة الموازنة عموماً. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "يدير الكابل المشغّل ببكرة في مقدمته.",
+   "reason": "الرسم لا يفصل هذا الموضع؛ قد يكون ترساً وسلسلة قصيرة."
+  },
+  {
+   "claim_ar": "اهتزاز يزيد مع السرعة قد يأتي من لسان مرتخٍ، فتُخفَّف السرعة ويُهبط.",
+   "reason": "توجيه عام؛ يُطابق مع كتيب الطيران وإجراءات دليل المعلومات."
+  },
+  {
+   "claim_ar": "شكل المشغّل ومشبكيه ومقاسه على المجسم.",
+   "reason": "اختيار للرسم حتى يلتقي بقضيب اللسان؛ لا مقاس في المصادر العامة."
+  }
+ ]
+}

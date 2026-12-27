@@ -1,0 +1,95 @@
+{
+ "id": "grease_seal",
+ "no": 394,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "مانع تسرب شحم العجلة",
+ "name_en": "Wheel grease seal",
+ "function_ar": "حلقة تغلق فم صرّة العجلة خارج المحمل: تحفظ الشحم داخله، وتمنع الماء والغبار من الوصول إليه.",
+ "function_en": "A ring that closes the mouth of the wheel's boss outside the bearing: it keeps the grease in, and stops water and dust from reaching it.",
+ "description_ar": "مانع تسرب شحم العجلة (Wheel grease seal, ATA 32) هو باب التجويف الذي يجلس فيه محمل العجلة. ويرتب كتاب هيكل الطائرة في فصله الثالث عشر ما في هذا التجويف: الحلقة الخارجية، ثم البكرات المخروطية، ثم مانع الشحم، وقد يمسكها في مكانها مشبك حلقي. ومن أنواعه المعروفة في الطائرات الخفيفة حلقة لبّاد بين حلقتين رقيقتين من المعدن، وفي هذا النوع يكون اللبّاد هو العامل كله: طري وماصّ، يلامس الجزء الثابت على المحور ملامسة خفيفة، فتدور العجلة ولا يخرج الشحم. ولا يظهر فشله عليه أولاً، بل على المحمل: خطوط الماء وخدوش الحبيبات تبدأ من باب لم يعد يغلق. ولذلك يطلب التعميم الاستشاري للفحص والإصلاح أن يبقى اللبّاد طرياً وماصّاً: إن قسا يُغسل، فإن لم يطرَ يُبدل. ولكل نصف من العجلة مانعه، والداخلي منهما جار المكبح، فالشحم الخارج منه قد يصل إلى القرص والبطانات. مثال من الورشة: فني يجد غباراً ملتصقاً بحلقة شحم حول الصرّة، فلا يكتفي بمسحها، بل يفتح المحمل وينظفه ويبدل المانع قبل التشحيم.",
+ "description_en": "The wheel grease seal (ATA 32) is the door of the cavity in which the wheel bearing sits. The airframe handbook lists in its thirteenth chapter what is in this cavity: the cup, then the tapered rollers, then the grease seal, and a ring clip may hold them in place. One of its known types on light airplanes is a felt ring between two thin metal rings, and in this type the felt does all the work: soft and absorbent, it touches the fixed part on the axle lightly, so the wheel turns and the grease does not come out. Its failure does not show on it first, but on the bearing: the lines of water and the scratches of particles begin at a door that no longer closes. That is why the advisory circular on inspection and repair asks for the felt to be kept soft and absorbent: if it hardens it is washed, and if it does not become soft it is replaced. Each half of the wheel has its own seal, and the inner one is the neighbor of the brake, so grease that comes out of it may reach the disc and the linings. A workshop example: a mechanic finds dust stuck to a ring of grease around the boss, so he does not only wipe it, but opens the bearing, cleans it and replaces the seal before greasing.",
+ "location_ar": "في فم صرّة نصف العجلة، بين المحمل الخارجي وصمولة المحور، حول الجزء الثابت على المحور؛ ويرسم المجسم مانع الجهة الخارجية وحده.",
+ "location_en": "In the mouth of the wheel half's boss, between the outer bearing and the axle nut, around the fixed part on the axle; the model draws only the seal of the outer side.",
+ "mesh_nodes": [
+  "grease_seal"
+ ],
+ "camera": {
+  "pos": [
+   0.15,
+   0.29,
+   1.72
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.36
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.2
+ ],
+ "inspection_ar": [
+  "قبل الفك انظر حول الصرّة وعلى القرص: شحم مرشوش أو غبار ملتصق بطبقة شحم يعني أن المانع لا يغلق.",
+  "افحص اللبّاد بيدك: طري وماصّ. القاسي يُغسل بمنظف بترولي، فإن بقي قاسياً يُبدل.",
+  "افحص الحلقات المعدنية والمشبك: لا اعوجاج ولا كسر، وكل منها في مجراه.",
+  "افحص سطح الجزء الذي يلامسه اللبّاد على المحور: خشونة أو صدأ هناك يأكل مانعاً جديداً بسرعة.",
+  "نظّف المحمل وشحّمه بالنوع المحدد قبل إغلاق المانع، فلا فائدة من إغلاق الباب على شحم ملوث."
+ ],
+ "inspection_en": [
+  "Before removal, look around the boss and on the disc: sprayed grease, or dust stuck to a film of grease, means that the seal does not close.",
+  "Feel the felt with your hand: soft and absorbent. A hard one is washed with a petroleum-base cleaner, and if it stays hard it is replaced.",
+  "Inspect the metal rings and the clip: no bend and no break, and each one in its groove.",
+  "Inspect the surface that the felt touches on the axle: roughness or rust there eats a new seal quickly.",
+  "Clean the bearing and grease it with the specified type before you close the seal, because there is no use in closing the door on dirty grease."
+ ],
+ "pilot_notes_ar": [
+  "شحم على وجه العجلة أو على المكبح في الفحص الخارجي يستحق البلاغ: مصدره قد يكون هذا المانع، ومكبح عليه شحم لا يُعتمد عليه.",
+  "بعد الدرج في ماء عميق أو على أرض رملية أخبر الصيانة، فالمانع يقلل ما يدخل ولا يمنعه كله."
+ ],
+ "pilot_notes_en": [
+  "Grease on the face of the wheel or on the brake at the preflight inspection deserves a report: its source may be this seal, and a brake with grease on it cannot be relied on.",
+  "After taxiing in deep water or on sandy ground, tell maintenance, because the seal reduces what gets in and does not stop all of it."
+ ],
+ "related": [
+  "wheel_bearing",
+  "bearing_cup",
+  "wheel_half",
+  "main_axle"
+ ],
+ "lessons": [
+  "E058",
+  "E033",
+  "E060",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-34, 13-37 – 13-40"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 e"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مانع الشحم في عجلة 172S الرئيسية حلقة لبّاد بين حلقتين معدنيتين يمسكها مشبك حلقي.",
+   "reason": "كتاب هيكل الطائرة (Chapter 13) يذكر مانع الشحم والمشبك، وAC 43.13-1B يذكر اللبّاد في العجلات عموماً؛ لا مصدر عام يحدد نوعه في هذا الطراز. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الشحم الخارج من المانع قد يصل إلى القرص والبطانات ويضعف المكبح.",
+   "reason": "ممارسة عامة معروفة؛ يُطابق مع تعليمات صانع المكبح."
+  },
+  {
+   "claim_ar": "خشونة السطح الذي يلامسه اللبّاد تأكل المانع الجديد.",
+   "reason": "استنتاج من عمل القطعة؛ لا نص عام يذكره لهذه العجلة."
+  }
+ ]
+}

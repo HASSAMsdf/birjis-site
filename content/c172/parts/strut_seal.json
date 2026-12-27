@@ -1,0 +1,104 @@
+{
+ "id": "strut_seal",
+ "no": 390,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "موانع تسرب الدعامة",
+ "name_en": "Strut seals",
+ "function_ar": "حلقات عند الفم السفلي لأسطوانة دعامة الأنف: تحبس السائل والهواء داخلها، وتمسح الوسخ عن المكبس.",
+ "function_en": "Rings at the lower mouth of the nose strut's cylinder: they hold the fluid and the air inside it, and wipe the dirt off the piston.",
+ "description_ar": "موانع تسرب الدعامة (Strut seals, ATA 32) مجموعة حلقات تجلس في الفم المفتوح لأسطوانة دعامة الأنف، حول المكبس اللامع. ويصف كتاب هيكل الطائرة في فصله الثالث عشر عملين مختلفين هناك. الأول للحشوة: تسد المجرى بين أنبوبين ينزلق أحدهما في الآخر، فلا يخرج السائل ولا ضغط الهواء الذي فوقه. والثاني للحلقة الماسحة (Wiper ring) عند الفم: تكشط الغبار والطين والثلج عن المكبس قبل أن تصل إلى الحشوة. والحلقة المطاطية المستديرة (O-ring) تعمل لأنها مضغوطة بين جدارين، وقد توضع معها حلقة سند في الجهة البعيدة عن الضغط حتى لا تُدفع إلى الخلوص الضيق. والمطاط يُصنع لسائل بعينه، وسائل هذه الدعامة حسب دليل المعلومات {{fact:fluid.hydraulic}}، فلا يوضع غيره. ورطوبة خفيفة على المكبس طبيعية، لأن الحلقة تتزيت بها، أما السائل النازل فتسرب. مثال من الورشة: حلقات جديدة عادت إلى التسرب بعد أيام، والسبب نقرة تآكل صغيرة على المكبس كانت تقطع المطاط في كل حركة.",
+ "description_en": "The strut seals (ATA 32) are a set of rings that sit in the open mouth of the nose strut's cylinder, around the bright piston. The airframe handbook describes two different jobs there in its thirteenth chapter. The first belongs to the packing: it closes the path between two tubes that slide one inside the other, so neither the fluid nor the pressure of the air above it gets out. The second belongs to the wiper ring at the mouth: it scrapes dust, mud and ice off the piston before they reach the packing. The round rubber ring (O-ring) works because it is squeezed between two walls, and a back-up ring may be placed with it on the side away from the pressure, so that it is not pushed into the narrow gap. The rubber is made for one certain fluid, and the fluid of this strut according to the information manual is {{fact:fluid.hydraulic}}, so no other is used. Slight dampness on the piston is normal, because the ring is lubricated by it, but fluid running down is a leak. A workshop example: new rings began to leak again after a few days, and the cause was a small corrosion pit on the piston that cut the rubber on every stroke.",
+ "location_ar": "داخل الطرف السفلي لأسطوانة دعامة الأنف، في الحلقة الضيقة بين جدارها والمكبس اللامع الخارج منها.",
+ "location_en": "Inside the lower end of the nose strut's cylinder, in the narrow ring between its wall and the bright piston that comes out of it.",
+ "mesh_nodes": [
+  "strut_seal"
+ ],
+ "camera": {
+  "pos": [
+   1.77,
+   0.62,
+   -0.31
+  ],
+  "target": [
+   1.52,
+   0.48,
+   0
+  ]
+ },
+ "explode": [
+  0.021,
+  -0.082,
+  0
+ ],
+ "inspection_ar": [
+  "امسح المكبس ثم حرّك الدعامة وانظر مرة ثانية: غشاء رطب خفيف مقبول، والقطرة أو الخيط السائل تسرب يُبحث عن سببه.",
+  "قبل أن تلوم الحلقات افحص سطح المكبس كله: خدش أو نقرة أو صدأ يقطع الحلقة الجديدة كما قطع القديمة.",
+  "لا تزد شد صمولة الحشوة لإيقاف التسرب، فالشد في أغلب الحالات يزيده ولا ينقصه.",
+  "عند التفكيك ركّب حلقات جديدة من النوع والعدد اللذين يحددهما الدليل؛ الحلقة المستعملة لا تعود، لأنها انتفخت أو أخذت شكل مكانها.",
+  "اترك الحلقة في غلافها حتى لحظة التركيب، وزيّتها، وغطِّ الحواف الحادة في طريقها، وتأكد أنها لم تلتف.",
+  "فرّغ هواء الدعامة كله من الصمام قبل فتحها."
+ ],
+ "inspection_en": [
+  "Wipe the piston, then work the strut and look again: a light damp film is acceptable, but a drop or a running line of fluid is a leak whose cause is looked for.",
+  "Before you blame the rings, inspect the whole surface of the piston: a scratch, a pit or rust cuts the new ring as it cut the old one.",
+  "Do not tighten the packing gland nut more to stop a leak, because in most cases tightening makes it worse, not better.",
+  "When the strut is apart, fit new rings of the type and number that the manual specifies; a used ring is not refitted, because it has swollen or taken the shape of its place.",
+  "Leave the ring in its package until the moment of fitting, lubricate it, cover the sharp edges on its way, and make sure it has not twisted.",
+  "Release all the air of the strut through the valve before you open it."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى المكبس والشوكة تحته: سائل نازل، أو تراب ملتصق بطبقة زيت، يعني أن حلقة تسرّب.",
+  "نظّف الجزء اللامع بخرقة نظيفة بعد أرض موحلة أو مغبرة؛ كل حبة رمل تبقى عليه تمر على المطاط.",
+  "دعامة أوطأ مما كانت في الرحلة السابقة تُبلّغ للصيانة، ولا تُعالج بالنفخ وحده."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the piston and at the fork under it: fluid running down, or dirt stuck to a film of oil, means that a ring is leaking.",
+  "Clean the bright part with a clean rag after muddy or dusty ground; every grain of sand left on it passes over the rubber.",
+  "A strut that is lower than it was on the last flight is reported to maintenance, and is not treated with inflation alone."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_strut_piston",
+  "strut_orifice"
+ ],
+ "lessons": [
+  "E056",
+  "E026",
+  "E014",
+  "P069"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9, 13-12 – 13-14, 13-69, 13-71"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7 a, 9-30 e – h"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد الحلقات وترتيبها في دعامة 172S كما في المجسم: حلقة مطاطية، وتحتها حلقة سند، ثم الحلقة الماسحة عند الفم.",
+   "reason": "وصف عام من كتاب هيكل الطائرة (Chapter 13)؛ لا مصدر عام يرسم حشوة هذا الطراز. يُطابق مع دليل الصيانة وكتالوج القطع."
+  },
+  {
+   "claim_ar": "مقاطع الحلقات وسماكتها.",
+   "reason": "اختيار في الرسم."
+  }
+ ]
+}

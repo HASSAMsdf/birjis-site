@@ -1,0 +1,106 @@
+{
+ "id": "rod_bearing",
+ "no": 256,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "قشور محمل ذراع التوصيل",
+ "name_en": "Connecting rod bearing shells",
+ "function_ar": "قشرتان نصف دائريتين داخل الطرف الكبير للذراع، ينزلق فيهما المرفق على طبقة زيت.",
+ "function_en": "Two half-round shells inside the rod's big end, in which the crankpin slides on a film of oil.",
+ "description_ar": "قشور محمل ذراع التوصيل (Connecting rod bearing shells, ATA 72) قشرتان رقيقتان داخل الطرف الكبير، واحدة في الذراع والأخرى في الغطاء. ويصل الزيت إليهما من داخل عمود المرفق: يدخل عند المحامل الرئيسية ويسير في ممرات العمود حتى يخرج من المرفق (Crankpin). فهما أبعد من المحامل الرئيسية على طريق الزيت، ولهذا يؤذيهما الضغط الضعيف بسرعة. وفي بعض المحركات تكون القشرة من فولاذ رقيق، مطلي بطبقات من معادن ألين. وتمسك القشرتين ضغطة الغطاء عليهما؛ فإذا تحركت القشرة قليلاً داخل الذراع تحت حمل عالٍ أو تجاوز للدورات، تركت على المعدن آثار تمزق كأن السطحين التحما ثم انفصلا. وهذه الآثار تُضعف الذراع كما يُضعفها التآكل. وبين اهتراء بطيء وتلف سريع فرق في الزيت: الأول يرفع أرقام التحليل قليلاً قليلاً، والثاني يترك قشوراً تُرى بالعين. مثال من الورشة: يفتح الفني المرشح فيجد رقائق لامعة لا يجذبها المغناطيس. قد تكون من محمل أو من مكبس، فلا يُشغَّل المحرك قبل أن يُعرف مصدرها.",
+ "description_en": "The connecting rod bearing shells (ATA 72) are two thin shells inside the big end, one in the rod and the other in the cap. Oil reaches them from inside the crankshaft: it enters at the main bearings and runs through passages in the shaft until it comes out at the crankpin. They are farther along the oil's path than the main bearings, so weak pressure harms them quickly. In some engines the shell is thin steel plated with layers of softer metals. The shells are held by the clamping of the cap; if a shell moves slightly inside the rod under high load or overspeed, it leaves torn marks on the metal, as if the two surfaces had welded and then parted. These marks weaken the rod as corrosion does. Slow wear and fast failure look different in the oil: the first raises the analysis figures little by little, the second leaves flakes that the eye can see. A shop example: the technician opens the filter and finds shiny flakes that a magnet does not attract. They may come from a bearing or from a piston, so the engine is not run before their source is known.",
+ "location_ar": "داخل الطرف الكبير لكل ذراع توصيل، حول المرفق، نصفها في الذراع ونصفها في الغطاء.",
+ "location_en": "Inside the big end of each connecting rod, around the crankpin, half in the rod and half in the cap.",
+ "mesh_nodes": [
+  "rod_bearing"
+ ],
+ "camera": {
+  "pos": [
+   2.2,
+   1.5,
+   -0.19
+  ],
+  "target": [
+   1.86,
+   1.33,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.26
+ ],
+ "inspection_ar": [
+  "عند كل تغيير زيت افحص المرشح ومصفاة الشفط، وافصل بمغناطيس ما هو حديدي عن غيره.",
+  "اقرأ تحليل الزيت بالاتجاه لا برقم واحد: الألمنيوم والنحاس والقصدير قد تأتي من هذه المحامل.",
+  "عند الفك افحص وجه القشرة بحثاً عن الخدوش العميقة والتقشر، وظهرها بحثاً عن أثر حركة داخل الذراع.",
+  "لا تنظف وجه القشرة بفرشاة سلك ولا بمكشط.",
+  "قس المرفق وقارنه بجدول حدود الصانع، وخذ نوع القشرة المناسبة من دليله."
+ ],
+ "inspection_en": [
+  "At every oil change examine the filter and the suction screen, and separate with a magnet what is steel or iron from what is not.",
+  "Read oil analysis by its trend and not by a single figure: aluminum, copper and tin may come from these bearings.",
+  "At disassembly examine the face of the shell for deep scores and flaking, and its back for signs of movement inside the rod.",
+  "Do not clean the face of a shell with a wire brush or a scraper.",
+  "Measure the crankpin and compare it with the manufacturer's table of limits, and take the right type of shell from the manual."
+ ],
+ "pilot_notes_ar": [
+  "راقب ضغط الزيت مباشرة بعد التشغيل وفي كل مرور على العدادات، فمنه يعيش هذا المحمل.",
+  "لا تطر وكمية الزيت أقل من الحد الذي في دليل الطيران، ولا تضف نوعاً لا يسمح به."
+ ],
+ "pilot_notes_en": [
+  "Watch the oil pressure right after starting and on every scan of the gauges, because this bearing lives on it.",
+  "Do not fly with less oil than the limit in the flight manual, and do not add a type that it does not allow."
+ ],
+ "related": [
+  "connecting_rod",
+  "rod_cap",
+  "rod_bolt",
+  "crankshaft",
+  "main_bearing",
+  "oil_pump",
+  "oil_filter"
+ ],
+ "lessons": [
+  "E065",
+  "E087",
+  "E086",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-8, 1-11, Figure 1-11; p. 1-22"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-20"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-5, 10-9"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-20 – 7-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "محمل الذراع في هذا المحرك قشرتان رقيقتان.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-11 يصف محملاً من قطعتين للذراع البسيطة في المحركات المتقابلة، والمادة تُطابق مع الكتالوج."
+  },
+  {
+   "claim_ar": "الزيت يصل إلى المرفق من ممرات العمود بعد المحامل الرئيسية.",
+   "reason": "PP ص 1-8 يذكر أن المرفق أجوف وفيه ممر للزيت؛ ترتيب الطريق في هذا المحرك يُطابق مع مخطط الزيت في دليله."
+  }
+ ]
+}

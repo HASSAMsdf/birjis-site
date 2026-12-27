@@ -1,0 +1,112 @@
+{
+ "id": "oil_pressure_sensor",
+ "no": 291,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "حساس ضغط الزيت",
+ "name_en": "Oil pressure sensor",
+ "function_ar": "حساس يحوّل ضغط الزيت إلى إشارة كهربائية يقرؤها الطيار على مؤشر ضغط الزيت.",
+ "function_en": "A sensor that turns the oil pressure into an electrical signal the pilot reads on the oil pressure indicator.",
+ "description_ar": "حساس ضغط الزيت (Oil pressure sensor, ATA 79) يأخذ ضغط الزيت من خط رفيع يصل من مقدمة المحرك، ويحوله إلى إشارة كهربائية. داخله غشاء رقيق ينحني مع الضغط، وانحناؤه يغيّر الإشارة. وقديماً كان أنبوب الزيت نفسه يصل إلى لوحة العدادات، فإذا انكسر فقد يدخل زيت ساخن إلى المقصورة. أما هنا فالزيت يبقى في جهة المحرك، ولا يعبر إلى الطيار إلا سلك. ولم يُثبَّت الحساس على المحرك مباشرة، بل على الحاجز الخلفي، والخط بينهما ينقل إليه الضغط. وفي الطائرة شيء آخر لا تخلطه به: مفتاح ضغط منخفض منفصل في مؤخرة علبة الملحقات، يضيء الإنذار حين يقل الضغط عن {{fact:oil.press_min}}. فلديك شاهدان مستقلان: مؤشر من الحساس، وإنذار من المفتاح. مثال من الساحة: أضاء الإنذار والمؤشر في مداه الطبيعي والحرارة ثابتة. الشاهدان مختلفان، فهبط الطيار في أقرب مطار، ووجد الفني أن العطل في المفتاح لا في المحرك.",
+ "description_en": "The oil pressure sensor (ATA 79) takes the oil pressure from a thin line that comes from the front of the engine, and turns it into an electrical signal. Inside it a thin diaphragm bends with the pressure, and its bending changes the signal. In older airplanes the oil line itself reached the instrument panel, and if it broke, hot oil could come into the cabin. Here the oil stays on the engine side, and only a wire goes across to the pilot. The sensor is not fixed directly on the engine but on the rear baffle, and the line between them brings the pressure to it. The airplane has another thing that must not be confused with it: a separate low-pressure switch at the rear of the accessory housing, which turns on the warning when the pressure is below {{fact:oil.press_min}}. So you have two independent witnesses: an indicator from the sensor and a warning from the switch. A ramp example: the warning came on while the indicator was in its normal range and the temperature was steady. The two witnesses disagreed, so the pilot landed at the nearest airport, and the technician found that the fault was in the switch, not in the engine.",
+ "location_ar": "على الحاجز الخلفي للمحرك، يصل إليه خط زيت من أعلى مقدمة المحرك؛ وهو مرسوم هنا فوق مبرد الزيت.",
+ "location_en": "On the rear baffle of the engine, reached by an oil line from the upper front of the engine; it is drawn here above the oil cooler.",
+ "mesh_nodes": [
+  "oil_pressure_sensor"
+ ],
+ "camera": {
+  "pos": [
+   1.18,
+   1.58,
+   0.56
+  ],
+  "target": [
+   1.47,
+   1.42,
+   0.31
+  ]
+ },
+ "explode": [
+  -0.12,
+  0.08,
+  0.05
+ ],
+ "inspection_ar": [
+  "افحص خط الزيت من مقدمة المحرك إلى الحساس كله: احتكاك أو انثناء حاد أو وصلة رطبة؛ تسربه يفقد زيت المحرك لا القراءة وحدها.",
+  "افحص تثبيت الحساس على الحاجز والحاجز نفسه: شق فيه ينقل الاهتزاز إلى الوصلة.",
+  "افحص الموصّل وأسلاكه من الاحتكاك والتآكل والزيت.",
+  "إذا شككت بالقراءة فقارنها بمقياس معاير كما يحدد دليل الصيانة قبل تغيير الحساس أو ضبط صمام الضغط.",
+  "بعد أي فك شغّل المحرك وتأكد من القراءة ومن عدم التسرب عند الوصلة."
+ ],
+ "inspection_en": [
+  "Inspect the oil line all the way from the front of the engine to the sensor for rubbing, a sharp bend or a wet fitting; a leak there loses engine oil, not only the reading.",
+  "Inspect how the sensor is held on the baffle, and the baffle itself: a crack in it passes the vibration to the fitting.",
+  "Inspect the connector and its wires for rubbing, corrosion and oil.",
+  "If you doubt the reading, compare it with a calibrated gauge as the maintenance manual sets before you change the sensor or adjust the pressure valve.",
+  "After any disconnection run the engine and confirm the reading and that the fitting does not leak."
+ ],
+ "pilot_notes_ar": [
+  "بعد التشغيل انظر إلى مؤشر الضغط أولاً؛ إن لم يرتفع في الوقت الذي تحدده قائمة POH فأطفئ المحرك.",
+  "إذا أضاء إنذار الضغط فاقرأ المؤشر والحرارة: إن كانا طبيعيين فاهبط في أقرب مطار، وإن هبط الضغط وارتفعت الحرارة فخفف القدرة واختر مكاناً للهبوط.",
+  "علامة X حمراء على المؤشر عطل في القراءة، ويبقى مفتاح الإنذار المنفصل شاهدك الثاني."
+ ],
+ "pilot_notes_en": [
+  "After starting look at the pressure indicator first; if it does not rise within the time the POH checklist sets, shut down the engine.",
+  "If the pressure warning comes on, read the indicator and the temperature: if both are normal, land at the nearest airport; if the pressure falls and the temperature rises, reduce power and choose a place to land.",
+  "A red X on the indicator is a fault in the reading, and the separate warning switch remains your second witness."
+ ],
+ "related": [
+  "firewall",
+  "oil_cooler",
+  "oil_temperature_probe",
+  "oil_pressure_relief_valve",
+  "cowling_baffling"
+ ],
+ "lessons": [
+  "P031",
+  "P135",
+  "E086",
+  "P072"
+ ],
+ "facts_used": [
+  "oil.press_min"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Instruments, p. 7-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Oil Pressure, p. 7-32; Section 6, equipment list, p. 6-23 – 6-24; Section 3, Low Oil Pressure, p. 3-32 – 3-33"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-8 – 6-9"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "القطعة الأم في الكتالوج هي الجدار الناري، والرسم والنص يضعان الحساس على الحاجز الخلفي للمحرك.",
+   "reason": "دليل المعلومات ص 7-20 يقول إن خط الزيت يصل إلى الحاجز الخلفي ويتصل بالحساس هناك، وقائمة معدات NAV III (ص 6-23 و6-24) تضعه أمام الجدار الناري عند مستوى المبرد؛ يحتاج سطر الكتالوج قرار المالك."
+  },
+  {
+   "claim_ar": "الحساس على الحاجز الأيمن فوق مبرد الزيت، ومثبت بمشبك.",
+   "reason": "الدليل يذكر الحاجز الخلفي دون جهة ولا طريقة تثبيت؛ اختيار للرسم. كتالوج قطع الطائرة لم يُفتح."
+  },
+  {
+   "claim_ar": "الخط كله من مقدمة المحرك إلى الحساس، والرسم يظهر آخره فقط.",
+   "reason": "مسار الخط لا تصفه وثيقة عامة؛ رُسمت نهايته حتى لا نخترع طريقه."
+  },
+  {
+   "claim_ar": "داخل الحساس غشاء ينحني فتتغير الإشارة.",
+   "reason": "وصف عام لمرسلات الضغط الكهربائية من PP ص 6-9؛ النوع الدقيق في هذه الطائرة يُؤخذ من دليل الصيانة."
+  },
+  {
+   "claim_ar": "كان أنبوب الزيت يصل في الطائرات الأقدم إلى لوحة العدادات، وقد يدخل زيت منه إلى المقصورة إذا انكسر.",
+   "reason": "PP ص 6-9 يقول إن المرسل الكهربائي حل محل أنابيب طويلة مملوءة بالسائل؛ أثر الكسر في المقصورة استنتاج."
+  }
+ ]
+}

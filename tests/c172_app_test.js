@@ -79,7 +79,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
       ok(lk.decal === 'c7_cabin_door|c7dark c7_cowling_baffling|c7dark c7_door_window|glass c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
-      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_light c7_courtesy_light c7_dome_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_mfd_screen c7_navigation_lights c7_pfd_screen c7_strobe_lights c7_tail_light', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights, strobes, courtesy and dome lights): ' + lk.glow); }
+      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_light c7_courtesy_light c7_dome_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_map_light c7_mfd_screen c7_navigation_lights c7_pfd_screen c7_strobe_lights c7_tail_light', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights, strobes, courtesy and dome lights): ' + lk.glow); }
     // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
     // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
     { const q0 = await pg.evaluate('GL.quality()');
@@ -134,6 +134,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400);
     const xr = await pg.evaluate(() => { const B = GL.dbg(); return Object.keys(PARTS).filter(k => k.startsWith('c7_') && PARTS[k].int && (B.byId[k] || []).some(m => m.visible && m.material.opacity >= 0.5)).length; });   // the engine group answers through its parts' meshes
     ok(xr === s.int && s.int >= 69, `X-ray shows the ${s.int} internal parts (${xr})`);
+    // an inside part that is chosen can be seen from every side: everything round it fades, a tap on it is a tap on it, and all comes back with it
+    { const op = () => pg.evaluate(() => { const B = GL.dbg(), f = (id) => { const L = (B.byId[id] || []).filter((m) => m.visible).map((m) => m.material.opacity); return L.length ? [Math.min(...L), Math.max(...L)] : null; }; return { pump: f('c7_oil_pump'), case: f('c7_crankcase'), skin: f('c7_fuselage'), elt: f('c7_elt') }; });
+      await pg.evaluate('S.xray=false; syncDock(); select("c7_oil_pump")'); await pg.waitForTimeout(900); await pg.waitForFunction('!GL.camState().goalOn', null, { timeout: 15000 }).catch(() => {}); const a = await op();
+      ok(a.pump && a.pump[0] >= 0.5 && a.case && a.case[1] < 0.5 && a.skin && a.skin[1] < 0.5 && !a.elt, 'an inside part chosen (oil pump): it is solid, the crankcase in front of it and the skin fade, what is far from it is not drawn ' + JSON.stringify(a));
+      const at = await pg.evaluate(() => { scrollTo(0, 0); const p = GL.project('c7_oil_pump'), r = document.getElementById('gl').getBoundingClientRect(), x = r.left + p.x, y = r.top + p.y, e = document.elementFromPoint(x, y); return { ok: p.ok, x: Math.round(x), y: Math.round(y), on: e && e.tagName }; });
+      ok(at.ok && at.on === 'CANVAS', 'the chosen oil pump is on screen, clear of the card ' + JSON.stringify(at)); if (at.ok) { await pg.mouse.click(at.x, at.y); await pg.waitForTimeout(400); const k = await pg.evaluate('S.sel'); ok(k === 'c7_oil_pump', 'a tap on it through the faded parts keeps it chosen: ' + k); }
+      await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400); const z = await op();
+      ok(z.case && z.case[0] >= 0.5 && z.elt && z.elt[0] >= 0.5, 'nothing chosen: the inside parts are solid again ' + JSON.stringify(z)); }
     await pg.evaluate('S.xray=false; syncDock(); GL.sync()');
     // the pieces move in the viewer's own frame: once the explode (S.ex, eased per page frame) reaches its end, wait for two drawn frames (a slow frame, e.g. while
     // shaders recompile, can take longer than a fixed wait)
@@ -294,7 +302,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const lab = () => pg.evaluate(() => { const B = GL.dbg(), L = B.c7Lab, own = id => (B.byId[id] || []).filter(m => m.parent === B.root), ax = new THREE.Vector3(0, 0, -1), q = new THREE.Quaternion();
       const vis = B.root.children.filter(m => m.visible && m.userData && m.userData.id).map(m => m.userData.id);
       return { on: C7X.lab, gl: GLOK, pressed: document.getElementById('bLab').getAttribute('aria-pressed'), box: !document.getElementById('c7xBox').hidden, more: document.getElementById('uiMore').hidden,
-        crank: own('c7_crankshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, C7X.a)), cam: own('c7_camshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, C7X.a / 2)),
+        crank: own('c7_crankshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, C7X.a)), cam: own('c7_camshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, -C7X.a / 2)),
+        tip: ['intake_valve', 'valve_keeper', 'rocker_arm', 'pushrod', 'hydraulic_lifter'].map(id => own('c7_' + id)[0].position.x), one: ['cylinder_barrel', 'cylinder_head', 'cam_lobe', 'idler_gear'].filter(id => own('c7_' + id).some(m => m.visible)).length,
         pis: own('c7_piston_rings').map(m => m.position.x), rods: own('c7_connecting_rod').length, mv: L ? L.mv.size : 0, sc: own('c7_crankcase')[0].scale.x,
         other: vis.filter(id => !L || !L.set.has(id)).length, eng: new Set(vis).size, a: C7X.a }; });
     // the second sample is taken once a piston has moved (every 350 ms, up to 3.5 s): two samples on either side of the end of a stroke sit
@@ -303,7 +312,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (let i = 0; i < 10; i++) { await pg.waitForTimeout(350); l2 = await lab(); if (l2.pis.some((x, j) => Math.abs(x - l1.pis[j]) > 0.005)) break; }
     ok(l1.on && l1.gl && l1.pressed === 'true' && l1.box && l1.more, 'E1: the lab is on, its button pressed, «المزيد» closed, the box open, 3D on ' + JSON.stringify([l1.on, l1.gl, l1.pressed, l1.box, l1.more]));
     ok(l2.a > l1.a && l1.crank < 1e-3 && l2.crank < 1e-3, `E1: the crankshaft turns by the lab's angle (${l1.a.toFixed(2)} -> ${l2.a.toFixed(2)} rad)`);
-    ok(l1.cam < 1e-3 && l2.cam < 1e-3, 'E1: the camshaft turns at half the crank\'s angle');
+    ok(l1.cam < 1e-3 && l2.cam < 1e-3, 'E1: the camshaft turns at half the crank\'s angle, the other way round');
+    ok(l2.one === 4, `E1: the cylinder that is taken apart is whole in the lab, with its lobes and the idler gears (${l2.one} of 4)`);
     ok(l1.pis.length === 4 && l1.rods === 4 && l1.mv === 10 && l1.pis.some((x, i) => Math.abs(x - l2.pis[i]) > 0.005), 'E1: four pistons and four rods move, the pistons slide: ' + JSON.stringify([l1.pis, l2.pis].map(a => a.map(x => +x.toFixed(3)))));
     ok(Math.abs(l2.pis[0] + l2.pis[1]) < 2e-3 && Math.abs(l2.pis[2] + l2.pis[3]) < 2e-3, 'E1: the two pistons of a pair move out and in together');
     ok(l2.other === 0 && l2.eng > 20 && l2.sc > 3, `E1: only the engine shows (${l2.eng} parts), enlarged (${l2.sc})`);

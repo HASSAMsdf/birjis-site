@@ -1,0 +1,111 @@
+{
+ "id": "flap_cable",
+ "no": 384,
+ "section": 1,
+ "group": "CC",
+ "ata": "27",
+ "name_ar": "كيبل القلابات",
+ "name_en": "Flap cable",
+ "function_ar": "كابلان يعبران فوق المقصورة بين مرفقي القلابات، فيتحرك القلاب البعيد مع القريب.",
+ "function_en": "Two cables that cross above the cabin between the flap bellcranks, so the far flap moves with the near one.",
+ "description_ar": "كيبل القلابات (Flap cable, ATA 27) هو ما يجعل محركاً واحداً يكفي لجناحين. يخرج كابلان من مرفق القلابات في جناح، ويعبران فوق سقف المقصورة إلى المرفق في الجناح الآخر. ولأن الكابل يسحب ولا يدفع يتقاسمان العمل: واحد ينقل حركة الإنزال والثاني ينقل حركة الرفع. وتوجههما بكرات في الطريق، ووصلة شد (Turnbuckle) تضبط شد الكابل، وتضبط معه تساوي القلابين. ومكانهما لا يراه الطيار، فلا يظهر عيبهما إلا في القلاب البعيد عن المحرك: إذا انقطع كابل الإنزال نزل قلاب وبقي الثاني مرفوعاً، فتميل الطائرة إلى جهة القلاب المرفوع. مثال من الورشة: مرّر فني قطعة قماش على الكابل قرب بكرة، فعلقت بطرف سلك مكسور لا تراه العين. لم يحاول قص السلك وترك الباقي، لأن الكابل الذي ينكسر فيه سلك عند البكرة يُبدّل كله.",
+ "description_en": "The flap cable (ATA 27) is what lets one motor serve two wings. Two cables leave the flap bellcrank in one wing and cross above the cabin ceiling to the bellcrank in the other. Because a cable pulls and cannot push, they share the work: one carries the extending movement and the other the retracting movement. Pulleys guide them on the way, and a turnbuckle adjusts the tension of the cable and, with it, the match of the two flaps. They lie where the pilot cannot see them, so their fault shows only at the flap that is far from the motor: if the extending cable breaks, one flap goes down and the other stays up, and the airplane rolls toward the side of the raised flap. A shop example: a technician passed a cloth along the cable near a pulley, and it snagged on the end of a broken wire that the eye had missed. He did not try to cut off the wire and leave the rest, because a cable with a broken wire at a pulley is replaced as a whole.",
+ "location_ar": "من مرفق القلابات في الجناح الأيمن إلى مثيله في الأيسر، خلف العارضة الخلفية وفوق سقف المقصورة.",
+ "location_en": "From the flap bellcrank in the right wing to its twin in the left, behind the rear spar and above the cabin ceiling.",
+ "mesh_nodes": [
+  "flap_cable"
+ ],
+ "camera": {
+  "pos": [
+   -4.75,
+   7.55,
+   0.84
+  ],
+  "target": [
+   -0.55,
+   1.95,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "مرّر قطعة قماش على طول الكابلين، وخاصة قرب البكرات والنهايات: السلك المكسور يعلق بها.",
+  "أدر البكرات قليلاً باليد: تدور بحرية، وأخدودها نظيف، والكابل في وسطه.",
+  "افحص وصلة الشد: سلك الأمان أو المشبك في مكانه، والأسنان داخلة كما يحدد الدليل.",
+  "افحص ابتعاد الكابلين عن الأسلاك والأنابيب فوق السقف على مدى الحركة كله.",
+  "قِس الشد بجهاز القياس وقارنه بدليل الصيانة، ولا تضبطه باليد والتقدير."
+ ],
+ "inspection_en": [
+  "Pass a cloth along both cables, above all near the pulleys and the end fittings: a broken wire snags it.",
+  "Turn the pulleys a little by hand: they turn freely, the groove is clean and the cable runs in its middle.",
+  "Inspect the turnbuckle: safety wire or clip in place, and the threads engaged as the manual sets.",
+  "Check that the cables stay clear of the wires and pipes above the ceiling over the whole travel.",
+  "Measure the tension with a tensiometer and compare it with the maintenance manual; do not set it by hand and guess."
+ ],
+ "pilot_notes_ar": [
+  "أنزل القلابات على الأرض قبل الطيران وانظر إلى الجناحين كليهما، لا إلى الجناح القريب منك فقط.",
+  "بقلاب نازل وآخر مرفوع قد يلزم الجنيح كله تقريباً لإبقاء الجناحين مستويين في سرعة الاقتراب؛ لذلك يُكتشف هذا العيب على الأرض لا في الجو."
+ ],
+ "pilot_notes_en": [
+  "Extend the flaps on the ground before flight and look at both wings, not only at the one near you.",
+  "With one flap down and the other up, almost full aileron may be needed to keep the wings level at approach speed; so this fault is to be found on the ground, not in the air."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_bellcrank",
+  "flap_motor",
+  "turnbuckle",
+  "pulley",
+  "control_cable",
+  "headliner"
+ ],
+ "lessons": [
+  "E047",
+  "E051",
+  "E052",
+  "E053",
+  "P025"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-21, Figure 7-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-13, Figure 7-3"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, pp. 7-35, 7-37"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-44, 2-52"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, p. 18-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كابلان بين المرفقين يعبران فوق المقصورة على بكرات، وفيهما وصلتا شد.",
+   "reason": "قراءة من رسم الشكل 7-3 لا من نص؛ في الرسم بكرة بجانب كل مرفق وبكرات فوق المقصورة ووصلات شد هناك، وعلى المجسم بكرة بجانب كل مرفق وزوج في الوسط، ومكانها الدقيق وعددها اختيار للرسم. كتالوج قطع الصانع (IPC) ودليل صيانته لم يُفتحا من هذا الجهاز؛ يُؤكَّد منهما."
+  },
+  {
+   "claim_ar": "أي الكابلين ينقل الإنزال وأيهما ينقل الرفع، وربط كل كابل بذراع مقابلة في الجناح الآخر.",
+   "reason": "ترتيب المجسم حتى يدور المرفقان في الاتجاه الصحيح؛ يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "سُمك الكابل على المجسم أكبر من الحقيقي.",
+   "reason": "كُبّر حتى يُرى؛ ليس مقاساً."
+  }
+ ]
+}

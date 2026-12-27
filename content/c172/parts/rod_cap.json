@@ -1,0 +1,95 @@
+{
+ "id": "rod_cap",
+ "no": 254,
+ "section": 1,
+ "group": "U",
+ "ata": "72",
+ "name_ar": "غطاء ذراع التوصيل",
+ "name_en": "Connecting rod cap",
+ "function_ar": "النصف القابل للفك من الطرف الكبير لذراع التوصيل، يُغلق الحلقة حول المرفق.",
+ "function_en": "The removable half of the connecting rod's big end; it closes the ring around the crankpin.",
+ "description_ar": "غطاء ذراع التوصيل (Connecting rod cap, ATA 72) نصف حلقة يكمل الطرف الكبير للذراع. عمود المرفق قطعة واحدة، فلا يمكن أن تُدخَل إليه حلقة كاملة من طرفه حتى تصل إلى المرفق (Crankpin). والحل أن يُقسم الطرف الكبير: توضع الذراع على المرفق من جهة، والغطاء من الجهة المقابلة، ثم يُربطان. وفي كل نصف قشرة من محمل الذراع. ويعمل الغطاء أكثر ما يعمل عند نهاية الشوط: يصل المكبس إلى أبعد نقطة ويريد أن يستمر، والغطاء هو الذي يسحبه إلى الداخل، ويكبر هذا السحب كلما زادت الدورات. والغطاء وذراعه زوج واحد؛ لو وُضع على ذراع أخرى أو قُلب لما بقي الثقب مستديراً، ولضاق مكان الزيت من جانب. ولهذا يعود كل زوج إلى أسطوانته وبوضعه نفسه، فيبقى التوافق والاتزان. مثال من الورشة: وُضعت الأغطية كلها في صندوق واحد بلا علامات. يوقف المشرف العمل، فما كان فكاً بسيطاً صار يحتاج إلى معرفة صاحب كل غطاء وقياس كل ذراع من جديد.",
+ "description_en": "The connecting rod cap (ATA 72) is a half ring that completes the big end of the rod. The crankshaft is one piece, so a complete ring cannot be slid along it from its end as far as the crankpin. The answer is to split the big end: the rod is placed on the crankpin from one side and the cap from the opposite side, and then they are fastened together. Each half holds one shell of the rod bearing. The cap works hardest at the end of the stroke: the piston reaches its farthest point and wants to go on, and it is the cap that pulls it back in; this pull grows as rpm rises. The cap and its rod are a pair; placed on another rod, or turned around, the bore would not stay round, and the space for the oil would be too tight on one side. That is why each pair goes back to its own cylinder and in the same position, which keeps the fit and the balance. A shop example: all the caps were put in one box without marks. The supervisor stops the work, because what was a simple disassembly now needs the owner of each cap to be found and each rod to be measured again.",
+ "location_ar": "داخل علبة المرفق، على الطرف الكبير لكل ذراع توصيل، في الجهة البعيدة عن المكبس.",
+ "location_en": "Inside the crankcase, on the big end of each connecting rod, on the side away from the piston.",
+ "mesh_nodes": [
+  "rod_cap"
+ ],
+ "camera": {
+  "pos": [
+   2.15,
+   1.51,
+   -0.26
+  ],
+  "target": [
+   1.86,
+   1.33,
+   -0.01
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.2
+ ],
+ "inspection_ar": [
+  "ضع علامة على كل غطاء مع ذراعه ورقم أسطوانته قبل الفك، بطريقة لا تخدش المعدن.",
+  "افحص الغطاء كله بعدسة مكبرة بحثاً عن الشقوق والتآكل، خصوصاً عند مواضع البراغي.",
+  "افحص مقعد القشرة: معدن يبدو كأنه التحم ثم تمزق يعني أن القشرة كانت تتحرك، وهو سبب كافٍ لرفض الذراع كلها.",
+  "نظّف سطحي التلاقي بين الغطاء والذراع، فبرادة صغيرة بينهما تغيّر شكل الثقب.",
+  "بعد التجميع تأكد أن الذراع تتحرك بحرية على المرفق، كما يحدد دليل الصانع."
+ ],
+ "inspection_en": [
+  "Mark each cap with its rod and its cylinder number before disassembly, in a way that does not scratch the metal.",
+  "Examine the whole cap with a magnifying glass for cracks and corrosion, especially where the bolts pass.",
+  "Examine the seat of the shell: metal that looks as if it had welded and then torn means the shell was moving, and that is enough reason to reject the whole rod assembly.",
+  "Clean the faces where the cap meets the rod, because a small metal chip between them changes the shape of the bore.",
+  "After assembly make sure the rod moves freely on the crankpin, as the manufacturer's manual sets."
+ ],
+ "pilot_notes_ar": [
+  "لا يُفحص الغطاء قبل الرحلة، فاحمه باحترام حد الدورات: كل تجاوز يزيد السحب عليه.",
+  "سجّل أي تجاوز للدورات ولو كان لحظة، ليقرر الفني ما يلزم من فحص."
+ ],
+ "pilot_notes_en": [
+  "The cap is not inspected before flight, so protect it by respecting the rpm limit: every overspeed adds to the pull on it.",
+  "Record any overspeed even if it lasted a moment, so that the technician can decide what inspection is needed."
+ ],
+ "related": [
+  "connecting_rod",
+  "rod_bolt",
+  "rod_bearing",
+  "crankshaft",
+  "piston_rings"
+ ],
+ "lessons": [
+  "E065",
+  "E066",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-10 – 1-11, Figure 1-11"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-5"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ذراع هذا المحرك من النوع البسيط، وطرفها الكبير مقسوم بغطاء.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-11 يقول إن المحركات المتقابلة تستعمل الذراع البسيطة بغطاء ومحمل من قطعتين، وهو وصف للنوع لا لهذا المحرك وحده."
+  },
+  {
+   "claim_ar": "الغطاء هو الذي يسحب المكبس عند نهاية الشوط، ويزداد السحب مع الدورات.",
+   "reason": "نتيجة من فيزياء الحركة الترددية؛ PP ص 1-9 يذكر قوى القصور عند توقف المكبس وتغيير اتجاهه دون هذا التفصيل."
+  },
+  {
+   "claim_ar": "تبديل الغطاء أو قلبه يفسد استدارة الثقب.",
+   "reason": "ممارسة عامة معروفة؛ PP ص 1-11 يطلب إعادة الذراع إلى الأسطوانة والوضع نفسيهما للمحافظة على التوافق والاتزان."
+  }
+ ]
+}

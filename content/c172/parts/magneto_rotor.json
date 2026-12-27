@@ -1,0 +1,103 @@
+{
+ "id": "magneto_rotor",
+ "no": 320,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "مغناطيس الماغنيتو الدوّار",
+ "name_en": "Magneto rotating magnet",
+ "function_ar": "مغناطيس دائم على عمود الماغنيتو يديره المحرك، فيتغير المجال في قلب الملف ومن هذا التغير تُصنع الشرارة.",
+ "function_en": "A permanent magnet on the magneto's shaft, turned by the engine; the changing field in the coil's core is what the spark is made from.",
+ "description_ar": "مغناطيس الماغنيتو الدوّار (Magneto rotating magnet, ATA 74) مغناطيس دائم على عمود يديره المحرك، يدور في الفجوة بين حذاءين من الحديد (Pole shoes) داخل جسم الماغنيتو. حين يقابل قطباه الحذاءين يمر في قلب الملف أكبر قدر من المجال، وحين يبتعدان عنهما يقل المجال ثم ينعكس اتجاهه. هذا التغير يولّد التيار في الملف بلا بطارية، ولذلك يبقى المحرك يعمل إذا انطفأت كهرباء الطائرة. وعلى العمود نفسه في المجسّم ترس صغير يدير ترس الموزّع، وكامة تفتح نقاط القطع. فحركة القطع الثلاث مرتبطة، وضبط بعضها مع بعض هو التوقيت الداخلي: تفتح النقاط بعد أن يتجاوز المغناطيس وضع التعادل بقليل، وهو الوضع المسمى فجوة E، وعنده تكون الشرارة أقوى. مثال من الورشة: محرك صعب التشغيل، وشرارة أحد الماغنيتوين ضعيفة، والملف سليم. يجد الفني أن النقاط تفتح والمغناطيس بعيد عن موضعه الصحيح، فيعيد ضبط التوقيت الداخلي حسب دليل الصانع ثم يفحص توقيت الماغنيتو مع المحرك.",
+ "description_en": "The magneto rotating magnet (ATA 74) is a permanent magnet on a shaft that the engine turns. It rotates in the gap between two iron pole shoes inside the magneto's housing. When its poles stand opposite the shoes, the most magnetic field passes through the coil's core; as they move away, the field falls and then reverses its direction. This change produces the current in the coil without a battery, and that is why the engine keeps running if the airplane's electrical power is lost. On the same shaft in the model there is a small gear that turns the distributor gear, and a cam that opens the breaker points. The movement of the three is therefore linked, and setting them to each other is the internal timing: the points open when the magnet has just passed the neutral position, at the position called the E-gap, where the spark is strongest. A shop example: an engine is hard to start, the spark of one magneto is weak and its coil is sound. The technician finds that the points open while the magnet is far from its correct position, so the internal timing is set again according to the manufacturer's manual and the magneto-to-engine timing is checked afterwards.",
+ "location_ar": "على المحور الأوسط داخل جسم الماغنيتو، بين الوصلة الدافعة من جهة المحرك ونقاط القطع في الخلف. مرسوم في الماغنيتو الأيسر، ومثله في الأيمن.",
+ "location_en": "On the central axis inside the magneto housing, between the impulse coupling on the engine side and the breaker points at the back. It is drawn in the left magneto; the right one has its own.",
+ "mesh_nodes": [
+  "magneto_rotor"
+ ],
+ "camera": {
+  "pos": [
+   1.12,
+   1.62,
+   -0.39
+  ],
+  "target": [
+   1.35,
+   1.47,
+   -0.08
+  ]
+ },
+ "explode": [
+  -0.12,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "التوقيت الداخلي: علامة الترس في موضعها، والنقاط تبدأ بالفتح عند فجوة E، بالأدوات والقيم التي يحددها صانع الماغنيتو.",
+  "محامل العمود: خشونة أو ارتخاء عند تدويره باليد والماغنيتو منزوع يستدعي إرساله إلى ورشة مختصة.",
+  "مانع الزيت حول العمود: زيت داخل الجسم يلوّث النقاط ويفتح للجهد طريقاً إلى الأرض.",
+  "الكامة نظيفة وملساء ومزيّتة بقدر قليل، ومثبتة على العمود.",
+  "فك المغناطيس من الجسم شغل عَمرة، لا شغل ساحة."
+ ],
+ "inspection_en": [
+  "Internal timing: the gear's mark in its place and the points starting to open at the E-gap, with the tools and values the magneto manufacturer specifies.",
+  "Shaft bearings: roughness or looseness when it is turned by hand with the magneto removed means it goes to a specialized shop.",
+  "The oil seal round the shaft: oil inside the housing fouls the points and gives the voltage a path to ground.",
+  "The cam is clean, smooth, lightly oiled and secure on the shaft.",
+  "Taking the magnet out of the housing is overhaul work, not flight line work."
+ ],
+ "pilot_notes_ar": [
+  "الماغنيتو لا يحتاج إلى البطارية: إطفاء المفتاح الرئيسي في الجو لا يوقف المحرك.",
+  "كل دورة للمروحة تدير هذا المغناطيس، فقد تكفي حركة باليد لإشعال المحرك إذا لم يكن الماغنيتو مؤرّضاً.",
+  "في الطائرات الأحدث ذات الإشعال الإلكتروني لا تجد هذه القطعة؛ ارجع إلى دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "The magneto does not need the battery: turning the master switch off in flight does not stop the engine.",
+  "Every turn of the propeller turns this magnet, so moving it by hand can be enough to fire the engine if the magneto is not grounded.",
+  "Newer airplanes with electronic ignition do not have this part; check your own airplane's manual."
+ ],
+ "related": [
+  "magnetos",
+  "magneto_coil",
+  "breaker_points",
+  "distributor_gear",
+  "impulse_coupling",
+  "magneto_drive_gear"
+ ],
+ "lessons": [
+  "E083",
+  "E133",
+  "E134",
+  "P022"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-2 – 4-6, Figures 4-3 – 4-9; p. 4-10, Figure 4-17; p. 4-26; p. 4-30"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-48; Section 7, p. 7-34"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب القطع على العمود (وصلة دافعة، مغناطيس، ترس صغير، كامة) وعدد الأقطاب والأسنان في ماغنيتو هذا المحرك.",
+   "reason": "كتالوج قطع صانع الماغنيتو وصانع المحرك لم يُفتح من هذا الجهاز. PP الفصل 4 (الشكل 4-17 ص 4-10) يبيّن القطعة في ماغنيتو من هذا النوع، ودليل NAV III (القسم 7 ص 7-34) يثبت أن في 172S مغناطيسين يديرهما المحرك دون تفصيل داخلهما. الطراز والشكل يُطابقان مع الكتالوج. عدد الأسنان في المجسّم اختيار للرسم يحقق نسبة نصف سرعة عمود المرفق للموزّع."
+  },
+  {
+   "claim_ar": "الطائرات الأحدث بإشعال إلكتروني بلا هذه القطعة.",
+   "reason": "من بطاقة المغانيط وحقائق eis.* التي ما زالت needs_review؛ يُطابق مع دليل طائرة مسلَّمة."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "integrated_avionics_unit",
+ "no": 360,
+ "section": 1,
+ "group": "BB",
+ "ata": "34",
+ "name_ar": "وحدتا الإلكترونيات المتكاملتان",
+ "name_en": "Integrated avionics units",
+ "function_ar": "صندوقان متماثلان، في كل منهما راديو وملاحة ومستقبل GPS ومعالج يجمع بيانات الأجهزة ويرسلها إلى الشاشتين.",
+ "function_en": "Two identical boxes, each holding a radio, navigation, a GPS receiver and a processor that gathers the equipment's data and sends it to the two displays.",
+ "description_ar": "وحدتا الإلكترونيات المتكاملتان (Integrated avionics units, ATA 34) قلب نظام الشاشات في نسخة 172S ذات الشاشات. في كل واحدة مستقبل GPS، ومستقبل ملاحة VHF، وجهاز اتصال VHF، ومعالجات النظام الرئيسية. أما وحدات القياس، كحاسوب بيانات الهواء ووحدة حساسات المحرك، فترسل ما عندها إلى هاتين الوحدتين، وهما توصلانه إلى الشاشتين. فالشاشة أمامك وجه، والعقل في الذيل. وهما اثنتان لسبب: الأولى فيها COM1 وNAV1، والثانية فيها COM2 وNAV2، وتغذية الأولى من ناقل الإلكترونيات الأول والناقل الأساسي، وتغذية الثانية من ناقل الإلكترونيات الثاني. فإذا تعطلت واحدة بقي لك راديو وملاحة. والطيار الآلي يعتمد على الثانية، فإذا تعطلت لم يبق له إلا نمط الميلان. مثال من الهنجر: COM2 وNAV2 صامتان معاً وCOM1 يعمل. العطل المشترك يدل على الوحدة الثانية أو قاطعها أو ناقلها، لا على هوائيين تعطلا في يوم واحد.",
+ "description_en": "The integrated avionics units (ATA 34) are the heart of the display system on the glass-cockpit version of the 172S. Each one contains a GPS receiver, a VHF navigation receiver, a VHF communication radio and the system's main processors. The measuring units, such as the air data computer and the engine sensor unit, send what they have to these two units, and they pass it to the two displays. So the display in front of you is a face, and the brain is in the tail. There are two of them for a reason: the first has COM1 and NAV1 and the second has COM2 and NAV2, and the first is fed from the first avionics bus and the essential bus, and the second from the second avionics bus. If one fails you still have a radio and navigation. The autopilot depends on the second; if that fails it is left with the roll mode only. A hangar example: COM2 and NAV2 are both silent and COM1 works. The shared fault points to the second unit, its breaker or its bus, not to two antennas that failed on the same day.",
+ "location_ar": "في رف الإلكترونيات داخل مخروط الذيل، خلف ستارة الأمتعة، جنباً إلى جنب تحت مروحة التبريد.",
+ "location_en": "In the avionics rack inside the tailcone, behind the baggage curtain, side by side under the cooling fan.",
+ "mesh_nodes": [
+  "integrated_avionics_unit"
+ ],
+ "camera": {
+  "pos": [
+   -1.2,
+   1.18,
+   -0.44
+  ],
+  "target": [
+   -1.76,
+   0.85,
+   0
+  ]
+ },
+ "explode": [
+  0.32,
+  0.05,
+  0
+ ],
+ "inspection_ar": [
+  "كل وحدة داخلة إلى آخرها في مكانها ومقفلة.",
+  "الموصلات ووصلات الهوائيات: ثابتة وجافة، ودبابيسها غير منحنية.",
+  "فتحات التهوية نظيفة، والمروحة فوقها تدور.",
+  "بعد الاستبدال تُحمّل البرامج والإعدادات ويُختبر النظام كما يحدد الدليل، فالوحدة الجديدة لا تعرف طائرتك.",
+  "لا تُفتح الوحدة في الهنجر: فيوزاتها الداخلية تُستبدل عند جهة خدمة معتمدة."
+ ],
+ "inspection_en": [
+  "Each unit fully home in its place and locked.",
+  "The connectors and antenna connections: firm and dry, with pins not bent.",
+  "The ventilation openings clean, and the fan above them turning.",
+  "After replacement the software and settings are loaded and the system is tested as the manual sets; a new unit does not know your airplane.",
+  "The unit is not opened in the hangar: its internal fuses are replaced by an authorized service facility."
+ ],
+ "pilot_notes_ar": [
+  "اختبر الراديوين قبل الرحلة، وليكن الثاني جاهزاً على تردد تحتاجه.",
+  "إذا توقف COM وNAV من الرقم نفسه معاً فانتقل إلى الآخر، ثم انظر إلى القاطع. إن وجدته مفتوحاً فأعده مرة واحدة، وإن فتح ثانية فاتركه وأبلغ الصيانة.",
+  "قبل أن تطفئ ناقلاً للإلكترونيات انقل الاتصال والملاحة إلى الناقل الذي سيبقى."
+ ],
+ "pilot_notes_en": [
+  "Test both radios before the flight, and have the second ready on a frequency you will need.",
+  "If the COM and the NAV of the same number stop together, change to the other, then look at the breaker. If it is open, reset it once; if it opens again, leave it and tell maintenance.",
+  "Before you turn off one avionics bus, move your communication and navigation to the bus that will stay on."
+ ],
+ "related": [
+  "avionics_rack",
+  "tailcone_cooling_fan",
+  "transponder_unit",
+  "ahrs_unit",
+  "pfd_screen",
+  "mfd_screen"
+ ],
+ "lessons": [
+  "E096",
+  "P032",
+  "P057",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-46 (Figure 7-7, sheet 2), pp. 7-52, 7-63 and 7-66; Section 3, pp. 3-18 and 3-19; Section 6, p. 6-18; Section 9, Supplement 3, p. S3-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-71 and 11-72"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الوحدتان جنباً إلى جنب، وشكل الصندوق ومقبضه وموصلاته.",
+   "reason": "الدليل يقول إنهما في رفوف في مخروط الذيل (ص 7-63) ولا يرسمهما. يُطابق مع دليل التركيب."
+  },
+  {
+   "claim_ar": "تحميل البرامج والإعدادات بعد الاستبدال.",
+   "reason": "معرفة عامة عن هذا النوع من الوحدات؛ الخطوات من دليل صيانة النظام."
+  },
+  {
+   "claim_ar": "الترتيب في الطائرات الأحدث.",
+   "reason": "النص من دليل نسخة الشاشات الأولى؛ الطائرات الأحدث قد تحمل وحدات أخرى وترتيباً آخر."
+  },
+  {
+   "claim_ar": "إعادة قاطع الوحدة مرة واحدة فقط.",
+   "reason": "الدليل يكتب هذه القاعدة لقاطعَي ADC/AHRS (ص 3-19)، ولا يضع قائمة لتوقف إحدى الوحدتين؛ عُممت هنا. قائمة طائرتك هي الأصل."
+  }
+ ]
+}

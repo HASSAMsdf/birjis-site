@@ -1,0 +1,104 @@
+{
+ "id": "beacon_lamp",
+ "no": 481,
+ "section": 1,
+ "group": "HH",
+ "ata": "33",
+ "name_ar": "مصباح ضوء التنبيه الأحمر",
+ "name_en": "Beacon lamp",
+ "function_ar": "مصدر الضوء تحت العدسة الحمراء في أعلى الذيل. المرسوم هنا مصباح بفتيل في مقبسه.",
+ "function_en": "The source of light under the red lens at the top of the tail. A lamp with a filament in its socket is drawn here.",
+ "description_ar": "مصباح ضوء التنبيه الأحمر (Beacon lamp, ATA 33) هو ما يضيء تحت العدسة. المرسوم مصباح زجاجي بفتيل، قاعدته المعدنية تجلس في مقبس، ومنه سلكان ينزلان داخل المثبت العمودي. ودليلا الطائرة يذكران الضوء الوامض ومفتاحه وقاطعه ولا يصفان ما في داخله. ويذكر كتاب الهياكل أكثر من نوع: ضوء يدور بمحرك، أو ضوء ثابت تحت مرايا تدور، أو ثنائيات ضوئية (LED) في الأحدث. لذلك يبدأ العمل بوثائق الطائرة التي أمامك، لا بشكل المصباح في طائرة أخرى. وفي النوع المرسوم تحتاج الومضة إلى شيء يقطع التيار ويعيده، فضوء ثابت لا يومض ليس عيبه في المصباح غالباً. مثال من الورشة: لم يعمل الضوء، فاستبدل الطالب المصباح ولم يتغير شيء. قاس الفني عند المقبس فوجد الجهد واصلاً والطرف الأرضي مقطوعاً. كان المصباح القديم سليماً.",
+ "description_en": "The beacon lamp (ATA 33) is what gives light under the lens. A glass lamp with a filament is drawn; its metal base sits in a socket, and two wires go down from it inside the vertical stabilizer. The airplane's two manuals name the flashing light, its switch and its breaker and do not describe what is inside. The airframe handbook mentions more than one type: a light turned by a motor, a fixed light under turning mirrors, or light-emitting diodes (LED) in the newer ones. So the work begins with the documents of the airplane in front of you and not with the shape of the lamp in another airplane. In the type drawn the flash needs something that cuts the current and restores it, so a steady light that does not flash is mostly not the fault of the lamp. A shop example: the light did not work, so a student changed the lamp and nothing changed. The technician measured at the socket and found that the voltage arrived and the ground side was broken. The old lamp had been good.",
+ "location_ar": "داخل العدسة الحمراء فوق الغطاء العلوي للمثبت العمودي، وسلكاه ينزلان داخل المثبت.",
+ "location_en": "Inside the red lens on the top cap of the vertical stabilizer; its two wires go down inside the fin.",
+ "mesh_nodes": [
+  "beacon_lamp"
+ ],
+ "camera": {
+  "pos": [
+   -4.87,
+   2.44,
+   0.26
+  ],
+  "target": [
+   -5.17,
+   2.31,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.19,
+  0
+ ],
+ "inspection_ar": [
+  "افصل الطاقة قبل رفع العدسة، ودع المصباح يبرد.",
+  "انظر إلى الفتيل والزجاج: فتيل مقطوع أو زجاج أسود يعني مصباحاً منتهياً.",
+  "افحص المقبس والسلكين: لا تآكل ولا أثر حرارة ولا عزل مشقوق.",
+  "قبل الحكم على المصباح تأكد أن الجهد يصل إلى المقبس وأن الطرف الأرضي موصول.",
+  "ركّب النوع المذكور في وثائق الطائرة فقط، ثم راقب الوميض من الخارج."
+ ],
+ "inspection_en": [
+  "Remove power before you lift the lens, and let the lamp cool.",
+  "Look at the filament and the glass: a broken filament or a black glass means a lamp that is finished.",
+  "Inspect the socket and the two wires: no corrosion, no sign of heat and no cracked insulation.",
+  "Before you judge the lamp make sure that the voltage reaches the socket and that the ground side is connected.",
+  "Fit only the type named in the airplane's documents, then watch the flash from outside."
+ ],
+ "pilot_notes_ar": [
+  "شغّل الضوء قبل المحرك واطلب من شخص في الخارج أن يؤكد أنه يومض، فقد لا تراه من مقعدك.",
+  "إذا توقف الضوء فاكتب ذلك، ثم اعرف هل هو مطلوب لرحلتك. راجع الدرس P004."
+ ],
+ "pilot_notes_en": [
+  "Switch the light on before the engine and ask a person outside to confirm that it flashes, because you may not see it from your seat.",
+  "If the light has stopped, write it down, then find out whether it is required for your flight. See lesson P004."
+ ],
+ "related": [
+  "beacon_light",
+  "beacon_lens",
+  "light_switches",
+  "fin_tip",
+  "nav_light_lamp"
+ ],
+ "lessons": [
+  "E093",
+  "E131",
+  "P004",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-37; Section 6 (equipment list, item 33-04)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-54; Section 6, p. 6-21 (item 33-04)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-100 to 9-102 and Figure 9-177"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المصدر مصباح بفتيل في مقبس معدني وله سلكان.",
+   "reason": "الدليلان لا يذكران نوع المصدر. كتاب الهياكل يذكر أكثر من نوع. رُسم النوع القديم للتعليم. يؤكده كتالوج القطع حسب سنة الصنع والتعديلات."
+  },
+  {
+   "claim_ar": "في النوع المرسوم شيء خارج المصباح يقطع التيار ليصنع الومضة.",
+   "reason": "استنتاج من عمل المصباح ذي الفتيل. الدليلان لا يذكران وحدة وميض. يُطابق مع مخطط أسلاك الطائرة."
+  },
+  {
+   "claim_ar": "طريق السلكين داخل المثبت العمودي.",
+   "reason": "لا نص عنه في الدليلين. رُسم نازلاً في الغطاء العلوي للتوضيح."
+  },
+  {
+   "claim_ar": "مثال الطرف الأرضي المقطوع.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

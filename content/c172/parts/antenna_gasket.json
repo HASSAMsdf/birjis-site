@@ -1,0 +1,101 @@
+{
+ "id": "antenna_gasket",
+ "no": 460,
+ "section": 1,
+ "group": "GG",
+ "ata": "23",
+ "name_ar": "حشية قاعدة الهوائي",
+ "name_en": "Antenna base gasket",
+ "function_ar": "حشية رقيقة تحت قاعدة الهوائي تمنع الماء من الدخول من ثقوب السقف.",
+ "function_en": "A thin gasket under the foot of the antenna that stops water from entering through the holes in the roof.",
+ "description_ar": "حشية قاعدة الهوائي (Antenna base gasket, ATA 23) لوح رقيق لين على شكل قاعدة الهوائي، فيه ثقب للوصلة وثقوب للبراغي. الهوائي يحتاج ثقباً في سقف المقصورة ليصل كابله، والسقف أول مكان يقف عليه المطر. يصف كتاب هيكل الطائرة التركيب: تُشد البراغي حتى تنضغط القاعدة على الحشية، وإذا لم تُستعمل حشية يُسد الفراغ بمادة إحكام. وللحشية وجه آخر يغيب عن الطالب: الهوائي يحتاج أيضاً تلامساً كهربائياً جيداً مع سطح الجسم، لأن هذا السطح نصفه الثاني. والماء الذي يتسلل تحت حشية متعبة يفسد الاثنين معاً: يبلل البطانة، ويصنع تآكلاً يقطع التلامس. لذلك قد تكون أول علامة صوتاً ضعيفاً في الجهاز لا قطرة ماء. مثال من الورشة: أضاف فني طبقة إحكام فوق طبقة قديمة حول القاعدة. توقف الماء شهراً، ثم ظهر تآكل تحت الطبقتين: كانت قد حبسته هناك.",
+ "description_en": "The antenna base gasket (ATA 23) is a thin soft sheet in the shape of the antenna foot, with a hole for the connector and holes for the screws. The antenna needs a hole in the cabin roof for its cable, and the roof is the first place on which rain stands. The airframe handbook describes the installation: the bolts are tightened until the foot is drawn against the gasket, and if no gasket is used the gap is closed with a sealer. The gasket has another side that a student misses: the antenna also needs good electrical contact with the surface of the body, because this surface is its second half. Water that creeps under a tired gasket spoils both together: it wets the headliner, and it makes corrosion that breaks the contact. So the first sign may be a weak voice in the radio and not a drop of water. Example from the workshop: a mechanic put a new layer of sealer over an old one around the foot. The water stopped for a month, then corrosion appeared under both layers: they had locked it in.",
+ "location_ar": "على سقف المقصورة تحت قاعدة هوائي الاتصال. المعروضة في المجسّم تحت الهوائي الأيمن.",
+ "location_en": "On the cabin roof under the foot of the COM antenna. The one shown in the model is under the right antenna.",
+ "mesh_nodes": [
+  "antenna_gasket"
+ ],
+ "camera": {
+  "pos": [
+   -0.47,
+   2.34,
+   0.71
+  ],
+  "target": [
+   -0.31,
+   2.03,
+   0.47
+  ]
+ },
+ "explode": [
+  0,
+  -0.09,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الخط حول القاعدة: إحكام ناقص أو متشقق أو حافة مرتفعة.",
+  "ابحث عن فقاعات في الطلاء حول القاعدة أو مسحوق أبيض: تآكل تحتها.",
+  "عند فك الهوائي نظف السطحين كلياً، وركّب حشية جديدة، ثم أعد التلامس الكهربائي كما يطلب الدليل.",
+  "من الداخل انظر إلى البطانة تحت الهوائي: حلقة بنية تعني ماء دخل وجف.",
+  "بعد التركيب جرّب الجهاز إرسالاً واستقبالاً قبل أن تسلم الطائرة."
+ ],
+ "inspection_en": [
+  "Check the line around the foot: missing or cracked sealing, or a lifted edge.",
+  "Look for bubbles in the paint around the foot or white powder: corrosion under it.",
+  "When the antenna is removed clean both surfaces completely, fit a new gasket, then restore the electrical contact as the manual asks.",
+  "From inside look at the headliner under the antenna: a brown ring means water that entered and dried.",
+  "After fitting try the radio in transmission and reception before you hand over the aircraft."
+ ],
+ "pilot_notes_ar": [
+  "من على درجة التعبئة انظر إلى قاعدة الهوائيين: قاعدة تتحرك أو مانع مفتوح يُسجل قبل الطيران.",
+  "صوت يضعف بعد المطر ثم يتحسن في الجفاف معلومة مفيدة. اكتبها كما هي."
+ ],
+ "pilot_notes_en": [
+  "From the refuelling step look at the feet of the two antennas: a foot that moves or an open seal is recorded before flight.",
+  "A voice that gets weak after rain and better in dry weather is useful information. Write it as it is."
+ ],
+ "related": [
+  "com_antenna",
+  "coax_connector",
+  "coax_cable",
+  "gps_antenna",
+  "headliner",
+  "fuselage_skin"
+ ],
+ "lessons": [
+  "E016",
+  "E161",
+  "E033",
+  "P064"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-67"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 11, pp. 11-74 and 11-75"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 12, paragraph 12-9, pp. 12-3 and 12-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "تحت هوائي 172S حشية منفصلة، وليس مادة إحكام فقط.",
+   "reason": "كتاب هيكل الطائرة يذكر الطريقتين، والدليل يضع الهوائيين على سقف المقصورة ولا يذكر ما تحتهما. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "شكل الحشية وعدد ثقوبها.",
+   "reason": "تتبع قاعدة الهوائي المرسومة في المجسّم، وشكل القاعدة نفسه تقديري."
+  }
+ ]
+}

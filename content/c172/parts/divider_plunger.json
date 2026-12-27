@@ -1,0 +1,93 @@
+{
+ "id": "divider_plunger",
+ "no": 315,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "صمام موزّع الوقود الداخلي",
+ "name_en": "Flow divider valve",
+ "function_ar": "قطعة أسطوانية مجوفة يمر الوقود داخلها، ترتفع فتفتح الأنابيب إلى الفوهات وتهبط فتقطعها كلها.",
+ "function_en": "A hollow cylinder with fuel passing inside it; it rises and opens the lines to the nozzles, and drops and shuts off all of them.",
+ "description_ar": "صمام موزّع الوقود الداخلي (Flow divider valve, ATA 73) قطعة أسطوانية صغيرة معلقة بوسط الغشاء، وتتحرك معه داخل ثقب في جسم الموزّع. وهي مجوفة: يدخل الوقود المقاس جوفها، ثم يخرج إلى مجرى حولها يؤدي إلى أنابيب الفوهات. وعند الخمول ترتفع قليلاً جداً، وهذه الفتحة الضيقة هي التي تقسم الوقود بين الأسطوانات. ومع زيادة التدفق يرتفع الضغط في الأنابيب، فينفتح الصمام كله، ويصير التقسيم من عمل الثقوب المعايرة في الفوهات. وعند سحب الخليط إلى القطع تهبط القطعة فتغلق الأنابيب كلها دفعة واحدة، فيتوقف المحرك بلا تقطير. وخلوصها داخل الثقب دقيق، ولهذا تعلق إذا دخلها وسخ. مثال من الهنجر: خمول غير منتظم، والمحرك جيد عند القدرة العالية. يعرف الفني أن الموزّع هو الذي يقسم الوقود عند الخمول، فيضعه بين الاحتمالات مع تسرب السحب وضبط الخمول.",
+ "description_en": "The flow divider valve (ATA 73) is a small cylindrical piece that hangs from the middle of the diaphragm and moves with it inside a hole in the divider's body. It is hollow: the metered fuel enters its inside and then leaves into a groove round it that leads to the nozzle lines. At idle it rises very little, and this narrow opening is what divides the fuel among the cylinders. As the flow grows, the pressure in the lines rises, the valve opens fully, and the dividing becomes the work of the calibrated holes in the nozzles. When the mixture is pulled to cutoff, the piece drops and closes all the lines at one stroke, so the engine stops without dribbling. Its clearance in the hole is fine, and so it sticks if dirt gets in. A hangar example: the idle is uneven and the engine is good at high power. The technician knows that it is the divider that divides the fuel at idle, so he places it among the possibilities together with an induction leak and the idle adjustment.",
+ "location_ar": "في وسط موزّع الوقود فوق المحرك، تحت الغشاء مباشرة.",
+ "location_en": "In the middle of the flow divider on top of the engine, directly under the diaphragm.",
+ "mesh_nodes": [
+  "divider_plunger"
+ ],
+ "camera": {
+  "pos": [
+   2.05,
+   1.61,
+   0.32
+  ],
+  "target": [
+   1.79,
+   1.53,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.09,
+  0
+ ],
+ "inspection_ar": [
+  "لا يُرى الصمام من غير فك الموزّع؛ احكم عليه من الخمول ومن سرعة التوقف.",
+  "قارن الأسطوانات: عيب يظهر عليها كلها عند الخمول يوجّه إلى الموزّع أو الوحدة، وعيب في واحدة يوجّه إلى فوهتها أو أنبوبها.",
+  "سد وصلات الموزّع فور فك أي أنبوب؛ خلوص الصمام لا يتحمل الوسخ.",
+  "لا تطرق جسم الموزّع لتحرير الصمام؛ يُستبدل الموزّع أو يُرسل إلى ورشة مؤهلة."
+ ],
+ "inspection_en": [
+  "The valve cannot be seen without taking the divider apart; judge it by the idle and by how quickly the engine stops.",
+  "Compare the cylinders: a fault on all of them at idle points to the divider or the control unit, and a fault on one points to its nozzle or its line.",
+  "Plug the divider's fittings as soon as any line is undone; the valve's clearance does not tolerate dirt.",
+  "Do not tap the divider's body to free the valve; the divider is replaced or sent to a qualified shop."
+ ],
+ "pilot_notes_ar": [
+  "استمرار المحرك في الدوران لحظات بعد القطع يُسجَّل، فقد يكون من هذا الصمام أو من صمام الخليط.",
+  "خشونة عند الخمول تختفي مع زيادة القدرة معلومة مفيدة للفني؛ اكتبها كما هي."
+ ],
+ "pilot_notes_en": [
+  "An engine that keeps turning for a moment after cutoff is written down; it may come from this valve or from the mixture valve.",
+  "Roughness at idle that goes away with more power is useful information for the technician; write it as it is."
+ ],
+ "related": [
+  "fuel_distribution_valve",
+  "divider_diaphragm",
+  "injector_line",
+  "nozzle_restrictor",
+  "servo_mixture_valve"
+ ],
+ "lessons": [
+  "E077",
+  "E071",
+  "E078"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, p. 2-23 and p. 2-24, Figures 2-36 and 2-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "طول القطعة وفتحاتها الجانبية وأخدودها.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. المصدر يذكر أن الوقود يمر داخلها ويخرج من مجرى حولها؛ عدد الفتحات من عندنا في الرسم."
+  },
+  {
+   "claim_ar": "خلوص الصمام دقيق ويعلق إذا دخله وسخ.",
+   "reason": "معرفة عامة عن هذا النوع من الصمامات؛ لا صفحة بين مصادرنا تقوله لهذا الموزّع."
+  },
+  {
+   "claim_ar": "مكان الصمام فوق حافة التقاء نصفي علبة المرافق.",
+   "reason": "دليل الطائرة لا يرسم موضع الموزّع ولا حامله؛ يُؤكَّد من كتالوج قطع المحرك."
+  }
+ ]
+}

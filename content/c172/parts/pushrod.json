@@ -1,0 +1,96 @@
+{
+ "id": "pushrod",
+ "no": 276,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "قضيب دفع الصمام",
+ "name_en": "Pushrod",
+ "function_ar": "أنبوب خفيف بكرتين فولاذيتين ينقل دفعة الكامة من الرافعة إلى الذراع المتأرجح، ويحمل الزيت معه.",
+ "function_en": "A light tube with two steel ball ends that carries the cam's push from the lifter to the rocker arm and takes oil with it.",
+ "description_ar": "قضيب دفع الصمام (Pushrod, ATA 72) يعبر المسافة بين وسط المحرك ورأس الأسطوانة. طرفه الداخلي في تجويف الرافعة، وطرفه الخارجي في تجويف الذراع، وفي كل طرف كرة فولاذية مقسّاة تسمح له بأن يميل قليلاً مع حركة الذراع. ولماذا هو أنبوب لا قضيب مصمت؟ لأنه يندفع ويرجع مع كل فتحة، فكل غرام فيه حمل إضافي على النوابض، والأنبوب يقاوم الانثناء جيداً بوزن أقل. ثم إن جوفه طريق الزيت إلى الذراع ودليل الصمام، والكرتان مثقوبتان لذلك. وهو يدفع فقط، ولا شيء يسحبه: النوابض هي التي تعيده. وفي المحركات ذات الرافعات الهيدروليكية يُضبط خلوص الصمام عند العَمرة باختيار طول القضيب، ولذلك قد لا تتساوى أطوال القضبان. وعند التصاق صمام في دليله يكون القضيب أضعف حلقة، فينثني. مثال من الورشة: يُدحرج الفني قضيباً على سطح مستوٍ فيراه يتمايل. القضيب مثني، والسؤال الأهم: أي صمام ثناه؟",
+ "description_en": "The pushrod (ATA 72) crosses the distance between the middle of the engine and the cylinder head. Its inner end is in the lifter's cup and its outer end in the rocker's cup, and at each end is a hardened steel ball that lets it tilt slightly with the rocker's movement. Why a tube and not a solid rod? Because it is pushed and returns at every opening, so every gram in it is an extra load on the springs, and a tube resists bending well at a lower weight. Its hollow is also the oil's way to the rocker and the valve guide, and the balls are drilled for this. It only pushes, and nothing pulls it: the springs send it back. In engines with hydraulic lifters the valve clearance is set at overhaul by choosing the pushrod's length, so the rods may not all be equally long. When a valve sticks in its guide, the pushrod is the weakest link and bends. A shop example: the technician rolls a pushrod on a flat surface and sees it wobble. The rod is bent, and the more important question is which valve bent it.",
+ "location_ar": "داخل أنبوبه، بين الرافعة في علبة المرفق والذراع في رأس الأسطوانة، قضيب لكل صمام. مرسومان في الأسطوانة الأمامية اليمنى.",
+ "location_en": "Inside its tube, between the lifter in the crankcase and the rocker in the cylinder head, one rod for each valve. The two are drawn for the front right cylinder.",
+ "mesh_nodes": [
+  "pushrod"
+ ],
+ "camera": {
+  "pos": [
+   2.2,
+   1.92,
+   0.87
+  ],
+  "target": [
+   1.86,
+   1.46,
+   0.25
+  ]
+ },
+ "explode": [
+  0,
+  -0.017421728987126007,
+  0.25941565750567014
+ ],
+ "inspection_ar": [
+  "دحرج القضيب على سطح مستوٍ: أي تمايل يعني انثناءً ورفضاً.",
+  "افحص الكرتين: اهتراء أو حفر أو ارتخاء في طرف الأنبوب.",
+  "تأكد أن الزيت يمر من طرف إلى طرف، ونظّف الجوف من الداخل.",
+  "علّم مكان كل قضيب واتجاهه قبل نزعه، ثم أعده كما كان: السطوح أخذت شكل بعضها والأطوال قد تختلف.",
+  "قبل شد محور الذراع أو رأس الأسطوانة تأكد أن الكرة داخل تجويف الرافعة، وإلا انثنى القضيب."
+ ],
+ "inspection_en": [
+  "Roll the rod on a flat surface: any wobble means that it is bent and rejected.",
+  "Inspect the two balls: wear, pits or looseness in the end of the tube.",
+  "Make sure that oil passes from end to end, and clean the hollow inside.",
+  "Mark the place and direction of each rod before removing it and put it back as it was: the surfaces have worn to each other and the lengths may differ.",
+  "Before tightening the rocker shaft or the cylinder make sure that the ball is inside the lifter's cup, or the rod will bend."
+ ],
+ "pilot_notes_ar": [
+  "أسطوانة ساكتة مع اهتزاز قد تكون قضيباً مثنياً وصماماً لا يفتح: لا تقلع، وإذا حدث في الجو فاتبع قائمة الطوارئ.",
+  "الخشونة الصباحية التي تسبق ذلك هي الإنذار، فأبلغ عنها في أول مرة."
+ ],
+ "pilot_notes_en": [
+  "A dead cylinder with shaking may be a bent pushrod and a valve that does not open: do not take off, and if it happens in the air follow the emergency checklist.",
+  "The morning roughness that comes before it is the warning, so report it the first time."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "pushrod_tube",
+  "rocker_arm",
+  "hydraulic_lifter",
+  "valve_guide"
+ ],
+ "lessons": [
+  "E066",
+  "E071",
+  "E145",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-19 – 1-21, Figures 1-25 – 1-30"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-5"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-41 – 10-43"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قضبان هذا المحرك أنبوبية بكرتين فولاذيتين، ويمر الزيت في جوفها.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-21 يصف ذلك عموماً. مادة الأنبوب وطوله وقطره في المجسّم اختيار للرسم."
+  },
+  {
+   "claim_ar": "خفة القضيب تقلل الحمل على النوابض، وفحص الاستقامة يكون بالدحرجة.",
+   "reason": "PP ص 1-21 يقول إن الشكل الأنبوبي اختير لخفته ومتانته، ولا يذكر النوابض؛ والدحرجة ممارسة ورشة معروفة لا يصفها PP، وطريقة الصانع هي المرجع."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "cylinder_barrel",
+ "no": 262,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "برميل الأسطوانة",
+ "name_en": "Cylinder barrel",
+ "function_ar": "أسطوانة فولاذية بزعانف يتحرك فيها المكبس، تتحمل ضغط الاحتراق وتنقل جزءاً من حرارته إلى الهواء.",
+ "function_en": "A finned steel tube in which the piston moves; it withstands combustion pressure and passes part of the heat to the air.",
+ "description_ar": "برميل الأسطوانة (Cylinder barrel, ATA 72) هو النصف الفولاذي من الأسطوانة. وقع الاختيار على الفولاذ لأن المكبس وحلقاته يحتكان بسطحه الداخلي بلا توقف، ولأن الضغط داخله كبير. يُقسّى هذا السطح ثم يُصقل بخطوط متقاطعة دقيقة تمسك الزيت وتساعد الحلقات على أن تأخذ شكلها في ساعات التشغيل الأولى. والزعانف جزء من البرميل نفسه، تُخرط فيه ولا تُلحم عليه. الأسطوانة هنا نائمة على جانبها: في طرفها الخارجي أسنان لولبية يُثبَّت عليها الرأس، وفي طرفها الداخلي شفة تجلس على علبة المرفق وتشدها صواميل القاعدة. وبعض البراميل أضيق قليلاً عند طرف الرأس، فإذا سخن هذا الطرف أكثر من غيره تمدد وصار القطر متقارباً على طول الشوط. والاهتراء لا يأتي متساوياً: أشده عند نهاية الشوط قرب الرأس حيث الحرارة والضغط أكبر والزيت أقل، وقد تبقى بعده حافة لا تصلها الحلقات. مثال من الورشة: أسطوانة ضعيفة في اختبار الانضغاط والهواء يخرج من متنفس العلبة. ينظر الفني بالمنظار فيرى خدوشاً طولية على جدار البرميل.",
+ "description_en": "The cylinder barrel (ATA 72) is the steel half of the cylinder. Steel is chosen because the piston and its rings rub on its inner surface without stopping, and because the pressure inside is high. This surface is hardened and then finished with fine crossed lines that hold oil and help the rings bed in during the first hours of running. The fins are part of the barrel itself, machined in it and not welded on. The cylinder lies on its side here: at its outer end are threads that the head is fixed on, and at its inner end a flange that sits on the crankcase and is clamped by the base nuts. Some barrels are slightly narrower near the head end, so that when this end becomes hotter than the rest it expands and the diameter becomes nearly equal along the stroke. Wear does not come evenly: it is greatest at the end of the stroke near the head, where heat and pressure are higher and oil is scarcer, and a ridge that the rings do not reach may remain beyond it. A shop example: a cylinder is weak in the compression test and the air comes out of the crankcase breather. The technician looks with a borescope and sees lengthwise scratches on the barrel wall.",
+ "location_ar": "بين علبة المرفق ورأس الأسطوانة. مرسوم للأسطوانة الأمامية اليمنى المفكوكة في المجسّم.",
+ "location_en": "Between the crankcase and the cylinder head. Drawn for the front right cylinder, the one taken apart in the model.",
+ "mesh_nodes": [
+  "cylinder_barrel"
+ ],
+ "camera": {
+  "pos": [
+   2.52,
+   1.91,
+   -0.7
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.2
+  ]
+ },
+ "explode": [
+  0,
+  -0.21,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الجدار بالمنظار من فتحة الشمعة: خدوش طولية، أو صدأ، أو بقع زالت منها خطوط الصقل المتقاطعة.",
+  "عند العَمرة يقاس القطر في عدة ارتفاعات واتجاهين متعامدين لكشف المخروطية والبيضوية، والحدود من دليل الصانع.",
+  "افحص الزعانف: شقوق أو كسر أو أثر احتكاك بحاجز تبريد.",
+  "افحص شفة القاعدة: مستوية بلا شق ولا أثر حركة تحت الصواميل.",
+  "ابحث عن زيت أو سواد عند التقاء البرميل بالرأس، فقد يدل على تسرب من الوصلة."
+ ],
+ "inspection_en": [
+  "Look at the wall with a borescope through the plug hole: lengthwise scratches, rust, or patches where the crossed finishing lines are gone.",
+  "At overhaul the bore is measured at several heights and in two directions at right angles to find taper and out-of-roundness; the limits come from the manufacturer's manual.",
+  "Inspect the fins: cracks, breaks or rubbing marks from a cooling baffle.",
+  "Inspect the base flange: flat, with no crack and no sign of movement under the nuts.",
+  "Look for oil or black marks where the barrel meets the head; they may show a leak at the joint."
+ ],
+ "pilot_notes_ar": [
+  "استهلاك زيت يزيد من رحلة إلى أخرى قد يبدأ من جدار برميل أو حلقات مهترئة: سجّل ما تضيفه كل مرة.",
+  "الوقوف الطويل يترك جدار البرميل بلا زيت فيصدأ؛ الطيران المنتظم أفضل حماية له."
+ ],
+ "pilot_notes_en": [
+  "Oil consumption that grows from flight to flight may begin at a worn barrel wall or worn rings: record what you add each time.",
+  "A long time parked leaves the barrel wall without oil, and it rusts; regular flying is its best protection."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "cylinder_head",
+  "cylinder_base_nut",
+  "piston_rings",
+  "compression_ring",
+  "oil_control_ring"
+ ],
+ "lessons": [
+  "E066",
+  "E067",
+  "E068",
+  "E151",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-14 – 1-15, Figures 1-16 – 1-18"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-8 – 10-9, Figure 10-6"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-39 – 10-40"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "برميل أسطوانات هذا المحرك فولاذي ومثبت بالرأس بأسنان لولبية، وسطحه الداخلي مقسّى.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-14 و1-15 يصف ذلك للأسطوانات المبرّدة بالهواء عموماً، ويقول إن الأسنان اللولبية والتقسية والتضييق عند طرف الرأس في بعض المحركات. نوع المعالجة في هذا المحرك من وثائق الصانع."
+  },
+  {
+   "claim_ar": "في الورشة لا يُفصل البرميل عن الرأس، والمجسّم يفصلهما ليظهر كل واحد.",
+   "reason": "PP ص 10-41 يقول إن الأسطوانة تُستبدل مجموعة واحدة؛ اتجاه خروج البرميل في المجسّم (إلى الأسفل حتى يبين المكبس) وعدد زعانفه اختيار للرسم؛ في الورشة تخرج الأسطوانة كلها على طول محورها إلى الخارج."
+  },
+  {
+   "claim_ar": "الوقوف الطويل يصدئ جدار البرميل.",
+   "reason": "ممارسة عامة معروفة؛ لم نفتح تعليمات الصانع عن الحفظ من هذا الجهاز."
+  }
+ ]
+}

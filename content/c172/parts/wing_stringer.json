@@ -1,0 +1,132 @@
+{
+ "id": "wing_stringer",
+ "no": 372,
+ "section": 1,
+ "group": "CC",
+ "ata": "57",
+ "name_ar": "عارض طولي في الجناح",
+ "name_en": "Wing stringer",
+ "function_ar": "شريط معدني رفيع يمتد مع طول الجناح تحت القشرة، فيسندها بين الأضلاع حتى لا تتجعد.",
+ "function_en": "A thin metal strip that runs along the length of the wing under the skin and supports it between the ribs so that it does not wrinkle.",
+ "description_ar": "العارض الطولي في الجناح (Wing stringer, ATA 57) شريط من صفيح مشكّل بزاوية، يمتد مع باع الجناح تحت القشرة وتُبرشم القشرة به. القشرة تحمل جزءاً من أحمال الجناح، لكنها رقيقة. وإذا انضغطت صفيحة رقيقة بلا سند تجعدت بسرعة. يقسم العارض الطولي القشرة إلى شرائح ضيقة ويسند كل شريحة، فتبقى ملساء وتحمل أكثر. ويمر الحمل بعد ذلك من القشرة والعوارض الطولية إلى الأضلاع، ثم إلى العارضتين الرئيسيتين. فالفرق واضح: العارضة الرئيسية تحمل انحناء الجناح كله، والعارض الطولي يحمي شكل القشرة ويساعدها. والرسم هنا مبسّط: يعرض بعض العوارض الطولية تحت السطحين العلوي والسفلي ليفهم الطالب الفكرة، ولا يدل على عددها الحقيقي. مثال من الورشة: بعد رحلة في اضطراب شديد رأى الطالب طلاءً متشققاً حول صف من البرشام يمتد مع طول الجناح، فظنه طلاءً قديماً. نظر الفني من فتحة الفحص بالمرآة، فوجد العارض الطولي قد ابتعد عن القشرة عند ذلك الصف.",
+ "description_en": "The wing stringer (ATA 57) is a strip of sheet metal formed into an angle. It runs along the span of the wing under the skin, and the skin is riveted to it. The skin carries part of the wing loads, but it is thin. When a thin sheet is compressed without support, it wrinkles quickly. The stringer divides the skin into narrow strips and supports each strip, so the skin stays smooth and carries more. The load then passes from the skin and the stringers to the ribs, and then to the two main spars. So the difference is clear: the main spar carries the bending of the whole wing, while the stringer protects the shape of the skin and helps it. The drawing here is simplified: it shows some of the stringers under the upper and lower surfaces so that the student understands the idea, and it does not show their real number. A shop example: after a flight in severe turbulence a student saw cracked paint around a row of rivets running along the wing, and took it for old paint. The technician looked through the inspection opening with a mirror and found that the stringer had pulled away from the skin at that row.",
+ "location_ar": "داخل الجناحين، ملاصقة للوجه الداخلي للقشرة العليا والسفلى، من الجذر نحو الطرف، وتمر فوق حواف الأضلاع.",
+ "location_en": "Inside both wings, against the inner face of the upper and lower skin, from the root toward the tip, passing over the edges of the ribs.",
+ "mesh_nodes": [
+  "wing_stringer"
+ ],
+ "camera": {
+  "pos": [
+   5.34,
+   8.08,
+   9.71
+  ],
+  "target": [
+   0.04,
+   2.01,
+   2.88
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى القشرة من زاوية منخفضة: تموج بين صفين من البرشام قد يعني أن العارض الطولي تحته لم يعد يسندها.",
+  "افحص البرشام على امتداد العارض: طلاء متشقق أو أثر داكن حول الرؤوس علامة حركة.",
+  "من فتحات الفحص انظر إلى العارض نفسه بمرآة وضوء: انثناء، أو شق عند ضلع، أو فراغ بينه وبين القشرة.",
+  "ابحث عن التآكل بين العارض والقشرة السفلى حيث يمكن أن يبقى الماء، وتأكد أن فتحات التصريف سالكة.",
+  "العارض المشقوق أو المثني يُصلَح بوصلة تعيد له قوته حسب بيانات الصانع، ولا يُعدَّل باليد ويُترك."
+ ],
+ "inspection_en": [
+  "Look at the skin from a low angle: a ripple between two rows of rivets may mean that the stringer under it no longer supports it.",
+  "Inspect the rivets along the stringer: cracked paint or a dark mark around the heads is a sign of movement.",
+  "Through the inspection openings look at the stringer itself with a mirror and a light: a bend, a crack at a rib, or a gap between it and the skin.",
+  "Look for corrosion between the stringer and the lower skin, where water can stay, and make sure that the drain holes are clear.",
+  "A cracked or bent stringer is repaired with a splice that restores its strength according to the manufacturer's data; it is not straightened by hand and left."
+ ],
+ "pilot_notes_ar": [
+  "خطوط البرشام الممتدة مع طول الجناح تدلك على ما تحتها. انظر على امتدادها في الفحص الخارجي: يجب أن تكون القشرة حولها ملساء.",
+  "تجاعيد جديدة مائلة على القشرة بعد اضطراب شديد أو هبوط قاسٍ توقف الطيران حتى تفحصها الصيانة.",
+  "لا تتكئ على الجناح بين خطوط البرشام: القشرة هناك رقيقة، والعارض يسندها ولا يجعلها أرضية."
+ ],
+ "pilot_notes_en": [
+  "The lines of rivets along the wing tell you what lies under them. Look along them on the walk-around: the skin around them must be smooth.",
+  "New diagonal wrinkles in the skin after severe turbulence or a hard landing stop the flying until maintenance has inspected them.",
+  "Do not lean on the wing between the lines of rivets: the skin there is thin, and the stringer supports it but does not make it a floor."
+ ],
+ "related": [
+  "wing_skin",
+  "wing_rib",
+  "front_spar",
+  "rear_spar",
+  "stringer",
+  "wing_inspection_plate"
+ ],
+ "lessons": [
+  "E039",
+  "E038",
+  "E044",
+  "E029",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-7 – 1-8, 1-14, 1-16"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-2, 4-86, 4-101"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-12"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-70, p. 6-16"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-14 – 10-15"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد العوارض الطولية في كل سطح، ومقطعها، وأماكنها، وأين تنتهي.",
+   "reason": "الدليلان يذكران وجودها في الجناح فقط. رُسم بعضها بمقطع زاوية وبمسافات متساوية تقريباً للتعليم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "العوارض ممتدة بلا انقطاع فوق منطقة الخزان المدمج.",
+   "reason": "لا نص يقول كيف تمر في منطقة الخزان. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "العوارض تمر فوق حواف الأضلاع.",
+   "reason": "اختيار في الرسم؛ في البناء الحقيقي قد تمر في فتحات صغيرة في حافة الضلع. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الورشة عن العارض الذي ابتعد عن القشرة.",
+   "reason": "مثال تعليمي مبني على فصل الأضرار في كتاب الهياكل، وليس حادثة موثقة."
+  }
+ ]
+}

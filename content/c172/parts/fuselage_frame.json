@@ -1,0 +1,93 @@
+{
+ "id": "fuselage_frame",
+ "no": 441,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "إطار البدن",
+ "name_en": "Fuselage frame",
+ "function_ar": "حلقة عرضية تحت القشرة تحفظ شكل البدن عند موضعها، وتقسم القشرة إلى ألواح قصيرة لا تتجعد بسهولة.",
+ "function_en": "A cross ring under the skin that keeps the shape of the body at its place and divides the skin into short panels that do not buckle easily.",
+ "description_ar": "إطار البدن (Fuselage frame, ATA 53) حلقة من صفيح مثني تدور مع محيط البدن من الداخل. يسمي كتاب هيكل الطائرة هذه الأعضاء بأسماء كثيرة: إطار وحلقة وحاجز، والفرق بينها صغير ويتغير من صانع إلى آخر. الفكرة التي تفيد الطالب أن الحاجز صفيحة تسد المقطع أو تكاد، أما الإطار فيترك الوسط فارغاً لتمر الأمتعة والكابلات والأسلاك. مقطعه مجرى: جسد رقيق وشفتان. الشفة الخارجية تُبرشم عليها القشرة، والشفة الداخلية تمنع الحلقة من أن تلتوي. وحيث يعبره المقوّي الطولي تُفتح في حافته فتحة صغيرة على قدره. بهذه الشبكة من الأطر والمقويات تبقى القشرة الرقيقة في شكلها وهي تحمل. مثال من الورشة: وجد الطالب انبعاجاً طويلاً في القشرة وأراد قياس عمقه فقط. دخل الفني من الداخل ومرر المصباح على الإطار خلفه، فرأى شفته مثنية. القشرة تعود إلى مكانها أحياناً، أما الإطار المثني فيبقى شاهداً على الصدمة.",
+ "description_en": "The fuselage frame (ATA 53) is a ring of bent sheet metal that runs round the body on the inside. The airframe handbook gives these members many names: frame, ring and bulkhead, and the difference is small and changes from one manufacturer to another. The idea that helps a student is this: a bulkhead is a sheet that closes the section or nearly does, while a frame leaves the middle open so that baggage, cables and wires can pass. Its section is a channel: a thin web and two flanges. The skin is riveted to the outer flange, and the inner flange stops the ring from twisting. Where a stringer crosses it, a small opening of the same size is cut in its edge. With this net of frames and stringers the thin skin keeps its shape while it carries load. Example from the workshop: a student found a long dent in the skin and wanted only to measure its depth. The mechanic went inside, moved his lamp along the frame behind it and saw a bent flange. Skin sometimes springs back, but a bent frame stays as a witness of the blow.",
+ "location_ar": "داخل البدن تحت القشرة مباشرة. الإطار المعروض في المجسّم خلف المقصورة وقبل بداية وحدات الذيل.",
+ "location_en": "Inside the body, directly under the skin. The frame shown in the model is behind the cabin and ahead of the units in the tail.",
+ "mesh_nodes": [
+  "fuselage_frame"
+ ],
+ "camera": {
+  "pos": [
+   -0.32,
+   1.67,
+   1.65
+  ],
+  "target": [
+   -1.97,
+   0.9,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.45,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الشفتين على طول المحيط بضوء مائل: لا انثناء ولا تموج.",
+  "افحص الفتحات التي تعبرها المقويات الطولية، فالشق يبدأ عند الزوايا الحادة.",
+  "انظر إلى صف البرشام بين الإطار والقشرة: رأس مائل أو طلاء متشقق حوله أو أثر أسود يعني حركة.",
+  "في أسفل الإطار ابحث عن ماء محبوس وبداية تآكل."
+ ],
+ "inspection_en": [
+  "Check both flanges all round with slanting light: no bend and no waviness.",
+  "Check the openings where the stringers cross, because a crack starts at sharp corners.",
+  "Look at the rivet row between the frame and the skin: a tipped head, cracked paint around it or a black trace means movement.",
+  "At the bottom of the frame look for trapped water and the start of corrosion."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى الإطار في الفحص الخارجي، لكن صف البرشام العرضي على القشرة يدلك على مكانه.",
+  "انبعاج يعبر صفاً عرضياً من البرشام أخطر من انبعاج بين صفين. أبلغ عنه قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "You do not see the frame on the walk-around, but the cross row of rivets on the skin shows where it is.",
+  "A dent that crosses a cross row of rivets is more serious than one between two rows. Report it before flight."
+ ],
+ "related": [
+  "fuselage",
+  "stringer",
+  "tailcone_bulkhead",
+  "fuselage_skin",
+  "gear_bulkhead"
+ ],
+ "lessons": [
+  "E038",
+  "E041",
+  "E044"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-8 and 1-9; Chapter 4, pp. 4-91, 4-102 and 4-105"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في بدن 172S إطارات من هذا الشكل بين حاجز الباب وحواجز مخروط الذيل، وعددها.",
+   "reason": "الدليل يصف البدن بأنه حواجز ومقويات طولية وقشرة من الصفيح المشكّل، ولا يذكر عدد الإطارات ولا أماكنها. الشكل من كتاب هيكل الطائرة عن هذا البناء عموماً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان الإطار المعروض وعدد فتحاته ومقطعه.",
+   "reason": "اختيار في الرسم: يتبع سطح البدن المرسوم، وفتحاته عند المقويات الطولية المرسومة."
+  }
+ ]
+}

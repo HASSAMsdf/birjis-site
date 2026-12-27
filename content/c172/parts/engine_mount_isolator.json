@@ -1,0 +1,108 @@
+{
+ "id": "engine_mount_isolator",
+ "no": 348,
+ "section": 1,
+ "group": "AA",
+ "ata": "71",
+ "name_ar": "عازل اهتزاز حامل المحرك",
+ "name_en": "Engine mount isolator",
+ "function_ar": "وسادة من مطاط وفولاذ عند كل نقطة تثبيت، تحمل المحرك وتخفف اهتزازه قبل أن يصل إلى الطائرة.",
+ "function_en": "A pad of rubber and steel at each fixing point that carries the engine and softens its vibration before it reaches the aircraft.",
+ "description_ar": "عازل اهتزاز حامل المحرك (Engine mount isolator, ATA 71) شطيرة من مطاط بين قطع فولاذية، يمر في وسطها البرغي الذي يربط المحرك بحامله. هناك واحد عند كل ركن، ونصفه أمام كأس الحامل ونصفه خلفه، فالمحرك لا يلمس الأنابيب الفولاذية في أي مكان. المحرك المكبسي يدفع نبضة بعد نبضة، والمروحة أمامه كتلة كبيرة تدور. لو كان الربط معدناً بمعدن لوصل كل ذلك إلى الجدار الناري والعدادات وأقدام الركاب، ولتشققت اللحامات. المطاط يسمح بحركة صغيرة محدودة في كل اتجاه، فيمتص جزءاً من النبضة ويؤخر الباقي. وفي الأحمال الكبيرة يوقف المعدن الحركة. وفي الترتيب المرسوم هنا تبقى الغسالتان والبرغي حول كأس الحامل، فلا يفلت المحرك إذا تلف المطاط. والمطاط يشيخ من الحرارة والزيت والسنوات، فيهبط المحرك قليلاً وتتغير المسافات حوله. مثال من الورشة: لاحظ الفني أن مخروط المروحة أقرب إلى حافة الغطاء من الأسفل. لم يحرك الغطاء، بل فحص العوازل السفلى فوجد مطاطها قد لان من تسرب زيت قديم وانضغط.",
+ "description_en": "The engine mount isolator (ATA 71) is a sandwich of rubber between steel pieces, with the bolt that joins the engine to its mount passing through the middle. There is one at each corner, half of it ahead of the mount's cup and half behind it, so the engine touches the steel tubes nowhere. A piston engine pushes in one pulse after another, and the propeller ahead of it is a large turning mass. If metal were joined to metal all of this would reach the firewall, the instruments and the feet of those on board, and the welds would crack. The rubber allows a small, limited movement in every direction, so it absorbs part of the pulse and delays the rest. Under large loads the metal stops the movement. In the arrangement drawn here the washers and the bolt stay round the cup of the mount, so the engine does not come free if the rubber fails. Rubber ages from heat, oil and years, so the engine sinks a little and the distances round it change. A shop example: a technician noticed that the spinner was closer to the edge of the cowling at the bottom. He did not move the cowling; he inspected the lower isolators and found their rubber softened by an old oil leak and squeezed thin.",
+ "location_ar": "بين حامل المحرك ومؤخرة المحرك، عند أركان الحامل الأربعة: اثنان علويان واثنان سفليان، أمام الجدار الناري.",
+ "location_en": "Between the engine mount and the rear of the engine, at the four corners of the mount: two upper and two lower, ahead of the firewall.",
+ "mesh_nodes": [
+  "engine_mount_isolator"
+ ],
+ "camera": {
+  "pos": [
+   1.22,
+   1.62,
+   0.44
+  ],
+  "target": [
+   1.46,
+   1.48,
+   0.12
+  ]
+ },
+ "explode": [
+  -0.03,
+  0,
+  0.12
+ ],
+ "inspection_ar": [
+  "ابحث في المطاط عن شقوق أو انتفاخ أو انفصال عن الفولاذ: الملحق D في Part 43 يطلب فحص هذه الوسائد في الفحص السنوي وفحص 100 ساعة.",
+  "قارن العوازل الأربعة: واحد أرق من جاره يعني أنه هبط.",
+  "انظر إلى المسافة حول مخروط المروحة: إذا لم تكن متساوية فافحص العوازل والحامل قبل أن تعدّل الغطاء.",
+  "نظّف الزيت عنها وابحث عن مصدره، فالزيت يضعف المطاط.",
+  "البراغي والعزم وترتيب الوسائد من دليل الصيانة وحده."
+ ],
+ "inspection_en": [
+  "Look in the rubber for cracks, swelling or separation from the steel: Appendix D of Part 43 calls for these pads to be inspected at the annual and the 100-hour inspection.",
+  "Compare the four isolators: one that is thinner than its neighbour has settled.",
+  "Look at the distance round the spinner: if it is not even, inspect the isolators and the mount before you adjust the cowling.",
+  "Clean the oil off them and look for where it comes from, because oil weakens rubber.",
+  "The bolts, the torque and the order of the pads come only from the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "اهتزاز جديد في كل سرعات المحرك يستحق تسجيلاً. قد يكون من المروحة، وقد يكون من هذه العوازل.",
+  "في الفحص الخارجي انظر إلى الفراغ بين مخروط المروحة والغطاء: تغيّره عن المعتاد سؤال للفني.",
+  "بعد هبوط قاسٍ أو اصطدام المروحة بشيء لا تكتفِ بالنظر إلى المروحة: حامل المحرك وعوازله أخذت الصدمة أيضاً."
+ ],
+ "pilot_notes_en": [
+  "A new vibration at every engine speed deserves a record. It may come from the propeller, and it may come from these isolators.",
+  "On the walk-around look at the gap between the spinner and the cowling: a change from the usual is a question for the technician.",
+  "After a hard landing or a propeller strike do not only look at the propeller: the engine mount and its isolators took the shock as well."
+ ],
+ "related": [
+  "engine_mount",
+  "engine_io360",
+  "firewall",
+  "cowling_baffling",
+  "spinner",
+  "baffle_seal"
+ ],
+ "lessons": [
+  "E069",
+  "E110",
+  "E013",
+  "E072",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 8, p. 8-16 – 8-18, Figure 8-16"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "محرك 172S مربوط بحامله عبر عوازل من مطاط وفولاذ عند أربع نقاط.",
+   "reason": "دليل معلومات الطائرة لا يذكر هذه القطعة؛ وصفها من كتاب FAA العام لمحركات الطائرات. يُطابق وجودها وشكلها ومادتها مع كتالوج قطع الصانع، ولم نستطع فتحه من هنا."
+  },
+  {
+   "claim_ar": "العازل نصفان أمام كأس الحامل وخلفه وبرغي في الوسط.",
+   "reason": "الترتيب المرسوم شائع في هذا النوع؛ PP ص 8-17 – 8-18 يصف المبدأ (مطاط وفولاذ وحد للحركة) ولا يرسم المقطع. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "ميل نقاط التثبيت نحو مركز ثقل المحرك.",
+   "reason": "PP ص 8-17 – 8-18 يذكر نوعاً تميل وسائده نحو مركز الثقل وأنواعاً أخرى، ولا صفحة تقول أيها في 172S. الرسم مستقيم، ولم نذكر النوع في الوصف."
+  },
+  {
+   "claim_ar": "المسافة حول مخروط المروحة علامة على هبوط العوازل.",
+   "reason": "ملاحظة ورشة عامة لم تُربط بصفحة."
+  },
+  {
+   "claim_ar": "المحرك لا يفلت من حامله إذا تلف المطاط.",
+   "reason": "PP ص 8-18 يقول هذا عن عوازل المحركات التوربينية؛ هنا استنتاج من الترتيب المرسوم، ويُطابق مع دليل الصيانة."
+  }
+ ]
+}

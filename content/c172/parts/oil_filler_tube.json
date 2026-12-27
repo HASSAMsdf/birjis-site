@@ -1,0 +1,108 @@
+{
+ "id": "oil_filler_tube",
+ "no": 288,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "أنبوب تعبئة الزيت",
+ "name_en": "Oil filler tube",
+ "function_ar": "أنبوب مائل يصل فتحة التعبئة العالية بالمحرك، فينزل فيه الزيت ويمر منه قضيب القياس.",
+ "function_en": "A sloping tube that joins the high filler opening to the engine; oil goes down it and the dipstick passes through it.",
+ "description_ar": "أنبوب تعبئة الزيت (Oil filler tube, ATA 79) يرفع فتحة الزيت إلى مكان تصل إليه اليد. فالحوض في أسفل المحرك، والطيار يقف عند أعلاه ويفتح باباً صغيراً في الغطاء، وبينهما هذا الأنبوب. وهو يعمل عملين: طريق ينزل منه الزيت الجديد، ودليل يوجه قضيب القياس فيدخل بالميل نفسه كل مرة ويصل إلى العمق نفسه. ولهذا يهم أن يبقى مستقيماً وثابتاً: أنبوب مرتخٍ أو منحنٍ يغيّر قراءة المستوى، وقد يحتك به القضيب. وطرفه العلوي يغلقه الغطاء بمانع تسرب، وطرفه السفلي مثبت في المحرك. وداخل المحرك غازات تتسرب من حول المكابس، فأي فتحة في هذا الأنبوب أو في طرفيه تُخرج رذاذ زيت على مؤخرة المحرك. مثال من الساحة: مسح طيار زيتاً حول الغطاء، وعاد الزيت بعد كل رحلة مع أن الغطاء محكم. فحص الفني أسفل الأنبوب فوجد أثر التسرب يبدأ من وصلته بالمحرك لا من الغطاء.",
+ "description_en": "The oil filler tube (ATA 79) lifts the oil opening to a place the hand can reach. The sump is at the bottom of the engine, the pilot stands at its top and opens a small door in the cowling, and this tube is between them. It does two jobs: it is the way down for new oil, and it guides the dipstick so that it goes in at the same slope and to the same depth every time. That is why it matters that it stays straight and firm: a loose or bent tube changes the level reading, and the stick may rub on it. Its upper end is closed by the cap with a seal, and its lower end is fixed in the engine. Inside the engine there are gases that leak past the pistons, so any opening in this tube or at its ends lets oil mist out onto the rear of the engine. A ramp example: a pilot wiped oil from around the cap, and it came back after every flight although the cap was tight. The technician inspected the bottom of the tube and found that the trace of the leak started at its joint with the engine, not at the cap.",
+ "location_ar": "في المؤخرة اليمنى للمحرك، يصعد مائلاً من علبة المرفق إلى ما تحت باب الزيت في الغطاء العلوي.",
+ "location_en": "At the right rear of the engine, rising at a slope from the crankcase to just below the oil door in the upper cowling.",
+ "mesh_nodes": [
+  "oil_filler_tube"
+ ],
+ "camera": {
+  "pos": [
+   1.76,
+   1.52,
+   0.67
+  ],
+  "target": [
+   1.49,
+   1.37,
+   0.18
+  ]
+ },
+ "explode": [
+  -0.025,
+  0.222,
+  0.161
+ ],
+ "inspection_ar": [
+  "افحص وصلة الأنبوب السفلى بالمحرك: أثر زيت يبدأ منها يعني مانع تسرب أو تثبيتاً يحتاج إصلاحاً.",
+  "حرّك الأنبوب بيدك برفق والمحرك بارد: يجب ألا يرتخي ولا يدور.",
+  "ابحث عن شق أو انبعاج أو أثر احتكاك مع مبرد الزيت أو الأسلاك القريبة.",
+  "افحص حافته العليا التي يجلس عليها مانع الغطاء: خدش فيها يسرب الزيت مهما أُحكم الغطاء.",
+  "عند فك الأنبوب سد الفتحة في المحرك فوراً حتى لا يسقط فيها شيء."
+ ],
+ "inspection_en": [
+  "Inspect the lower joint of the tube with the engine: an oil trace that starts there means a seal or a fixing that needs repair.",
+  "Move the tube gently by hand with the engine cold: it must not be loose and must not turn.",
+  "Look for a crack, a dent or a rubbing mark against the oil cooler or the wires near it.",
+  "Inspect its upper rim, where the seal of the cap sits: a scratch there leaks oil however tight the cap is.",
+  "When the tube is removed, cover the opening in the engine at once so that nothing falls into it."
+ ],
+ "pilot_notes_ar": [
+  "أدخل القضيب على ميل الأنبوب حتى يجلس الغطاء، ثم اقرأ؛ قضيب لم ينزل كاملاً يعطي قراءة خاطئة.",
+  "أضف الزيت ببطء وبقمع نظيف، وانتظر حتى ينزل قبل أن تقيس من جديد؛ والحد الأدنى للتشغيل {{fact:oil.min_operate}}.",
+  "نظف حول الغطاء قبل فتحه، ولا تترك قطعة قماش أو غطاء قنينة قرب الفتحة: ما يسقط فيها يصل إلى الحوض."
+ ],
+ "pilot_notes_en": [
+  "Put the stick in along the slope of the tube until the cap sits, then read; a stick that is not fully down gives a wrong reading.",
+  "Add oil slowly with a clean funnel, and wait for it to run down before you measure again; the minimum for operation is {{fact:oil.min_operate}}.",
+  "Clean around the cap before opening it, and do not leave a rag or a bottle cap near the opening: what falls into it reaches the sump."
+ ],
+ "related": [
+  "oil_filler_dipstick",
+  "oil_access_door",
+  "crankcase",
+  "oil_sump_screen",
+  "oil_cooler"
+ ],
+ "lessons": [
+  "E164",
+  "E026",
+  "E086",
+  "P069"
+ ],
+ "facts_used": [
+  "oil.min_operate"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-34"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-13, Figure 6-16"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أنبوب منفصل يصل الغطاء بعلبة المرفق، مثبت في أسفله بقدم مائلة وصامولة على جدارها.",
+   "reason": "دليل المعلومات ص 7-21 يثبت أن الغطاء والمقياس في المؤخرة اليمنى للمحرك تحت باب في أعلى الغطاء، ولا يذكر الأنبوب ولا تثبيته. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "مادة الأنبوب وميله وطوله في الرسم.",
+   "reason": "اختيار للرسم بين موضع الغطاء وعلبة المرفق؛ لا صفحة عامة تحددها."
+  },
+  {
+   "claim_ar": "أنبوب مرتخٍ أو منحنٍ يغيّر قراءة المستوى.",
+   "reason": "نتيجة منطقية من أن القضيب يُقاس من الطرف العلوي للأنبوب؛ لم تُربط بنص منشور."
+  },
+  {
+   "claim_ar": "غازات علبة المرفق تدفع رذاذ الزيت من أي فتحة في الأنبوب.",
+   "reason": "ملاحظة ورشة عامة، مفتوحة أيضاً في بطاقة oil_filler_dipstick."
+  }
+ ]
+}

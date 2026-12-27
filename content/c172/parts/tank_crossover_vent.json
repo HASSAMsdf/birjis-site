@@ -1,0 +1,116 @@
+{
+ "id": "tank_crossover_vent",
+ "no": 295,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "خط التهوية بين الخزانين",
+ "name_en": "Tank crossover vent line",
+ "function_ar": "خط يصل الهواء في أعلى الخزانين أحدهما بالآخر، فيتنفس الخزان الأيمن عبر الأيسر.",
+ "function_en": "A line that joins the air spaces at the tops of the two tanks, so the right tank breathes through the left.",
+ "description_ar": "خط التهوية بين الخزانين (Tank crossover vent line, ATA 28) أنبوب يمر فوق المقصورة ويصل أعلى الخزان الأيمن بأعلى الأيسر. كل خزان يحتاج هواءً يدخله مكان الوقود الخارج، وإلا هبط الضغط فوق الوقود وقل نزوله. وفي هذه الطائرة لا يخرج إلى الجو من خطوط التهوية إلا خط واحد من الخزان الأيسر، فيصل الهواء إلى الأيمن عبر هذا الخط. وأغطية التعبئة مهوّاة أيضاً، فهي طريق ثانٍ للهواء. ويرسم المخطط لهذا الخط فرعاً ينزل إلى الخزان الاحتياطي، فيخرج منه الهواء والبخار ولا يحبسان الوقود. ولأن الخط يصل بين الخزانين من أعلى فإن بعض الوقود قد ينتقل من خزان إلى آخر إذا كانا ممتلئين تقريباً وجناح أخفض من الآخر. مثال من الساحة: طائرة ملئت ثم وقفت على أرض مائلة، فوجد الطيار صباحاً بقعة وقود تحت فتحة التهوية وكمية غير متساوية؛ يعيد التعبئة على أرض مستوية ويفحص الأغطية قبل أن يظن بالخزان تسرباً.",
+ "description_en": "The tank crossover vent line (ATA 28) is a tube that passes above the cabin and joins the top of the right tank to the top of the left. Each tank needs air to come in where fuel goes out; otherwise the pressure above the fuel drops and less fuel flows down. On this airplane only one of the vent lines opens to the outside, the one from the left tank, so air reaches the right tank through this line. The filler caps are vented too, so they are a second way for the air. The schematic draws a branch from this line down to the reservoir tank, so that air and vapor leave it and do not hold back the fuel. Because the line joins the tanks at the top, some fuel may move from one tank to the other if they are nearly full and one wing is lower than the other. A ramp example: an airplane was filled and then parked on sloping ground, and in the morning the pilot found a fuel stain below the vent opening and unequal quantities; the pilot tops up on level ground and inspects the caps before suspecting that the tank leaks.",
+ "location_ar": "بين الخزانين عند طرفيهما العلويين، يمر داخل وسط الجناح فوق سقف المقصورة.",
+ "location_en": "Between the two tanks at their upper ends, passing through the middle of the wing above the cabin roof.",
+ "mesh_nodes": [
+  "tank_crossover_vent"
+ ],
+ "camera": {
+  "pos": [
+   1.73,
+   3.27,
+   2.12
+  ],
+  "target": [
+   0.03,
+   2,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الوصلات عند الخزانين بحثاً عن بقع وقود أو رائحته في سقف المقصورة.",
+  "افحص الخراطيم إن وجدت بحثاً عن تيبس أو تشقق، والمشابك بحثاً عن ارتخاء.",
+  "تأكد أن الخط سالك غير منبعج، حسب طريقة دليل الصيانة.",
+  "تأكد أن الخط لا يحتك بكابل تحكم أو بحافة معدن."
+ ],
+ "inspection_en": [
+  "Inspect the connections at the two tanks for fuel stains, or for the smell of fuel in the cabin ceiling.",
+  "Inspect the hoses, if there are any, for hardening or cracking, and the clamps for looseness.",
+  "Make sure the line is clear and not dented, by the maintenance manual's method.",
+  "Make sure the line does not rub on a control cable or a metal edge."
+ ],
+ "pilot_notes_ar": [
+  "أوقف الطائرة على أرض مستوية بعد ملء الخزانين، فهذا يقلل انتقال الوقود وخروجه من التهوية.",
+  "انسداد التهوية يضعف نزول الوقود حتى يقف المحرك: افحص فتحة التهوية تحت الجناح الأيسر قبل كل رحلة.",
+  "اختلاف القراءة بين الخزانين بعد الوقوف على ميل لا يعني تسرباً دائماً، لكن تحقق بعينك."
+ ],
+ "pilot_notes_en": [
+  "Park on level ground after filling the tanks; it reduces fuel moving across and coming out of the vent.",
+  "A blocked vent weakens the flow of fuel until the engine stops: inspect the vent opening under the left wing before every flight.",
+  "Different readings of the two tanks after parking on a slope do not always mean a leak, but check with your own eyes."
+ ],
+ "related": [
+  "fuel_tank",
+  "vent_check_valve",
+  "fuel_vent_line",
+  "fuel_reservoir_tank",
+  "fuel_filler_cap"
+ ],
+ "lessons": [
+  "E074",
+  "E082",
+  "P020",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Fuel Venting, p. 7-26"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Fuel Venting, p. 7-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Figure 7-6, p. 7-40"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-9 – 14-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-31, p. 8-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الخط يمر داخل وسط الجناح مستقيماً، وفيه وصلة خرطوم عند كل جذر.",
+   "reason": "الدليل يثبت الخط ووصله بين الخزانين ولا يذكر مساره ولا وصلاته؛ المسار والخرطومان اختيار في الرسم."
+  },
+  {
+   "claim_ar": "فرع الخزان الاحتياطي يخرج من وسط الخط.",
+   "reason": "المخطط يرسم فرعاً من خط التهوية إلى الخزان الاحتياطي ولا يبين نقطة خروجه على الطائرة. رُسم أوله فقط."
+  },
+  {
+   "claim_ar": "انتقال الوقود بين خزانين ممتلئين تقريباً حين لا يكون الجناحان مستويين.",
+   "reason": "من دليل المعلومات ص 7-26 بمعناه؛ مثال الساحة والبقعة تحت التهوية فهم عام لا نص فيه."
+  },
+  {
+   "claim_ar": "خط واحد من الخزان الأيسر هو الذي يخرج إلى الجو.",
+   "reason": "هذا نص الدليلين (ص 7-26 و7-41). ومخطط NAV III (ص 7-40) يكتب كلمة التهوية عند الخزان الأيمن أيضاً، ولعلها تهوية الغطاء؛ أُخذ بالنص."
+  }
+ ]
+}

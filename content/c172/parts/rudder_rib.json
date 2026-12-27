@@ -1,0 +1,113 @@
+{
+ "id": "rudder_rib",
+ "no": 476,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "ضلع دفة الاتجاه",
+ "name_en": "Rudder rib",
+ "function_ar": "صفيحة أفقية داخل دفة الاتجاه تحفظ شكلها، وتجمع ضغط الهواء من صفيحتها إلى العارضتين.",
+ "function_en": "A level sheet inside the rudder; it keeps the shape and gathers the air pressure from the skin to the two spars.",
+ "description_ar": "ضلع دفة الاتجاه (Rudder rib, ATA 55) صفيحة مشكّلة تقف بين جهتي الدفة، وحافتها المثنية تُبرشم على الصفيحة. يقول دليل المعلومات إن الأضلاع مثبتة على العارضة الأمامية التي تحمل المفصلات. وشكلها يشبه ضلع الرافع، لكن وضعها مختلف: الدفة قائمة، فالضلع فيها مستوٍ مثل رف في خزانة. وما يسقط داخل الدفة يقف على هذا الرف: ماء وغبار وبرادة، وأحياناً رأس برشامة. لذلك تفيد الثقوب مرتين، تخفف الوزن وتترك الماء ينزل. والضلع العلوي قريب من امتداد ثقل الموازنة، فيصل إليه اهتزاز الثقل. مثال من الورشة: كان أعلى الدفة يهتز قليلاً باليد والمفصلة العليا سليمة. وضع الفني كفه على الصفيحة تحت الثقل وحرّك الدفة، فأحس بحركة في الداخل: ضلع ارتخى برشامه.",
+ "description_en": "The rudder rib (ATA 55) is a formed sheet that stands between the two sides of the rudder, and its bent edge is riveted to the skin. The information manual says that the ribs are fixed on the front spar, the one that carries the hinges. Its form is like that of the elevator rib, but its position is different: the rudder is upright, so the rib in it lies level like a shelf in a cupboard. What falls inside the rudder stops on this shelf: water, dust, metal chips, and sometimes a rivet head. So the holes are useful twice: they lighten the sheet and let the water go down. The top rib is close to the balance weight extension, so the vibration of the weight reaches it. A shop example: the top of the rudder shook a little by hand and the upper hinge was sound. The technician put his palm on the skin below the weight and moved the rudder, and he felt a movement inside: a rib whose rivets had loosened.",
+ "location_ar": "داخل دفة الاتجاه، بعضها بين العارضتين وبعضها خلف الوسطى حتى قرب الحافة الخلفية، واحد فوق الآخر.",
+ "location_en": "Inside the rudder, some between the two spars and some behind the center spar as far as near the trailing edge, one above the other.",
+ "mesh_nodes": [
+  "rudder_rib"
+ ],
+ "camera": {
+  "pos": [
+   -5.52,
+   2.09,
+   0.7
+  ],
+  "target": [
+   -5.13,
+   1.51,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.32
+ ],
+ "inspection_ar": [
+  "اتبع صفوف البرشام الأفقية في الجهتين، فتحت كل صف ضلع: لا طلاء مشقوق ولا أثر داكن.",
+  "ضع كفك على خط الضلع وزميلك يحرك الدفة برفق. الحركة تحت الكف تعني برشاماً مرتخياً.",
+  "افحص الضلع العلوي القريب من ثقل الموازنة بعد كل بلاغ عن اهتزاز.",
+  "بعد أي إصلاح أخرج البرادة ورؤوس البرشام الساقطة، ثم افحص توازن الدفة."
+ ],
+ "inspection_en": [
+  "Follow the level rows of rivets on both sides, because a rib lies under each row: no cracked paint and no dark trace.",
+  "Put your palm on the line of the rib while a colleague moves the rudder gently. Movement under the palm means loose rivets.",
+  "Inspect the top rib near the balance weight after every report of vibration.",
+  "After any repair take out the metal chips and the fallen rivet heads, then check the balance of the rudder."
+ ],
+ "pilot_notes_ar": [
+  "خشخشة داخل الدفة عند تحريكها تُبلَّغ إلى الصيانة قبل الطيران.",
+  "انبعاج على خط برشام أفقي قد يكون ضلعاً مثنياً. اكتب مكانه وارتفاعه عن أسفل الدفة."
+ ],
+ "pilot_notes_en": [
+  "A rattle inside the rudder when you move it is reported to maintenance before flight.",
+  "A dent on a level line of rivets may be a bent rib. Write down its place and its height from the bottom of the rudder."
+ ],
+ "related": [
+  "rudder",
+  "rudder_spar",
+  "rudder_skin",
+  "rudder_horn_balance",
+  "elevator_rib",
+  "fin_rib"
+ ],
+ "lessons": [
+  "E050",
+  "E042",
+  "E015",
+  "E029",
+  "E174",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-23 to 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-89 and 4-91 to 4-92"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-36"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أضلاع الدفة وارتفاعاتها وثقوبها كما رُسمت.",
+   "reason": "الدليلان يذكران أضلاعاً على العارضة الأمامية بلا عدد ولا مكان. ثقوب التخفيف وصف عام من كتاب الهياكل. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الثقوب تترك الماء ينزل، والضلع العلوي يصل إليه اهتزاز ثقل الموازنة.",
+   "reason": "استنتاج من وضع الدفة ومكان الثقل، ولا نص يقوله عن هذه الطائرة. يراجعه فني هياكل."
+  },
+  {
+   "claim_ar": "مثال الضلع الذي ارتخى برشامه.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

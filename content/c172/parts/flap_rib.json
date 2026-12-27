@@ -1,0 +1,107 @@
+{
+ "id": "flap_rib",
+ "no": 418,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "ضلع القلاب",
+ "name_en": "Flap rib",
+ "function_ar": "ضلع صغير داخل القلّابة، يحفظ شكلها من مقدمتها المدوّرة حتى حافتها الخلفية.",
+ "function_en": "A small rib inside the flap; it keeps the shape from the rounded front to the trailing edge.",
+ "description_ar": "ضلع القلاب (Flap rib, ATA 57) صفيحة مشكّلة مثل ضلع الجنيح، يصل بين عارضة القلّابة وحافتها الخلفية ويمسك الوجهين على بعد ثابت. لكن أضلاع القلّابة لا تتساوى في العمل. الضلع البعيد عن نقاط الحمل يسند الصفيحة فقط، والضلع القريب من ذراع بكرة أو من قضيب الدفع يحمل قوة مركزة تأتيه من قطعة صغيرة، ولهذا يكون هو الأهم في الفحص. وهناك سبب آخر للاهتمام به: القلّابة هي القطعة التي يتكئ عليها الناس ويصعدون عليها خطأً، والضلع أول ما ينثني تحتهم. يعرض المجسّم بعض الأضلاع، وتتحرك مع القلّابة. مثال من الهنجر: وجد الطالب أثر حذاء على القلّابة فمسحه. طلب الفني إنزالها والنظر على طول سطحها بضوء مائل، فظهر بين البرشام انخفاض خفيف، وتحته ضلع حافته ملتوية.",
+ "description_en": "The flap rib (ATA 57) is a formed sheet like the aileron rib; it joins the flap spar to its trailing edge and holds the two faces at a fixed distance. But the ribs of the flap do not all work equally. A rib far from the load points only supports the skin, while a rib near a roller arm or the push rod carries a concentrated force that comes from a small part, so it is the most important one to inspect. There is another reason to care about it: the flap is the part on which people lean and climb by mistake, and the rib is the first thing to bend under them. The model shows some of the ribs, and they move with the flap. A hangar example: a student found a shoe mark on a flap and wiped it off. The technician asked for the flap to be lowered and looked along its surface with a low-angle light; a slight hollow appeared between the rivets, and under it a rib with a twisted flange.",
+ "location_ar": "داخل القلّابة، بين عارضتها وحافتها الخلفية، على مسافات على طولها.",
+ "location_en": "Inside the flap, between its spar and its trailing edge, at intervals along its length.",
+ "mesh_nodes": [
+  "flap_rib"
+ ],
+ "camera": {
+  "pos": [
+   -1.07,
+   2.24,
+   2.44
+  ],
+  "target": [
+   -0.83,
+   1.98,
+   1.92
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "ابدأ بالأضلاع القريبة من أذرع البكرات والقضيب: برشام محكم، ولا شق عند الثني.",
+  "انظر على طول القلّابة بضوء مائل: انخفاض على خط ضلع يعني أن الضلع تحته تغيّر.",
+  "استمع عند تحريك القلّابة: خشخشة من الداخل تعني قطعة سائبة.",
+  "إن وُجد أثر قدم أو معدات فافحص الضلع والعارضة تحته ولا تكتفِ بتنظيف الأثر."
+ ],
+ "inspection_en": [
+  "Start with the ribs near the roller arms and the rod: rivets tight and no crack at the bend.",
+  "Look along the flap with a low-angle light: a hollow on a rib line means that the rib under it has changed.",
+  "Listen when the flap moves: a rattle from inside means a loose piece.",
+  "If there is a mark from a foot or equipment, inspect the rib and spar under it and do not only clean the mark."
+ ],
+ "pilot_notes_ar": [
+  "لا تتكئ على القلّابة أثناء الكلام مع الركاب، ولا تترك أحداً يصعد من خلالها.",
+  "إن رأيت أثر حذاء على القلّابة فاسأل قبل أن تطير. ليس كل ضرر يترك انبعاجاً واضحاً."
+ ],
+ "pilot_notes_en": [
+  "Do not lean on the flap while talking to passengers, and let nobody climb up by it.",
+  "If you see a shoe mark on the flap, ask before you fly. Not every damage leaves a clear dent."
+ ],
+ "related": [
+  "wing_flaps",
+  "flap_spar",
+  "flap_skin",
+  "aileron_rib",
+  "wing_trailing_rib"
+ ],
+ "lessons": [
+  "E051",
+  "E044",
+  "E039",
+  "E174",
+  "P025"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23 – 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-14"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أضلاع القلّابة وأماكنها وفتحة التخفيف فيها كما رُسمت.",
+   "reason": "الدليلان يقولان إن القلّابات مبنية مثل الجنيحين تقريباً، وفي الجنيح أضلاع من صفائح مشكّلة. العدد والأماكن اختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "أضلاع قرب أذرع البكرات والقضيب تحمل قوة مركزة.",
+   "reason": "استنتاج من طريق الحمل، ومكان الأذرع في هذه الطائرة بند مفتوح. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الهنجر عن أثر الحذاء على القلّابة.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

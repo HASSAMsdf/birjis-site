@@ -1,0 +1,108 @@
+{
+ "id": "fuel_flow_sensor",
+ "no": 319,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "حساس تدفق الوقود",
+ "name_en": "Fuel flow sensor",
+ "function_ar": "حساس في خط الوقود بين المنظّم والموزّع، تدير حركة الوقود عجلته فيرسل قراءة التدفق إلى الشاشة.",
+ "function_en": "A sensor in the fuel line between the control unit and the divider; the moving fuel turns its wheel, and it sends the flow reading to the display.",
+ "description_ar": "حساس تدفق الوقود (Fuel flow sensor, ATA 73) جسم صغير في الخط الواصل بين وحدة التحكم بالوقود والهواء وموزّع الوقود، فيمر به الوقود الذاهب إلى الفوهات. في داخله عجلة خفيفة يديرها الوقود، وكلما زاد التدفق أسرعت. يحوّل لاقط كهربائي دورانها إلى إشارة تذهب إلى حاسوب بيانات المحرك، فتظهر على شاشة المحرك باسم FFLOW. ومن هذه القراءة تُحسب كمية الوقود المستهلك منذ آخر تصفير، لكنها لا تخبرك بما بقي في الخزانين. وهذا الحساس في طائرات 172S ذات الشاشات الإلكترونية. أما ذات العدادات الدائرية فتأخذ القراءة من ضغط الوقود قرب الموزّع. وتُصنع حساسات هذا النوع بحيث يستمر مرور الوقود إذا تعطلت العجلة. مثال من الهنجر: علامة حمراء مكان قراءة التدفق، والمحرك يعمل طبيعياً. العيب في القياس لا في الوقود، فيبدأ الفني بالموصل الكهربائي والأسلاك قبل أن يفتح خط الوقود.",
+ "description_en": "The fuel flow sensor (ATA 73) is a small body in the line between the fuel/air control unit and the flow divider, so the fuel going to the nozzles passes through it. Inside it is a light wheel that the fuel turns; the greater the flow, the faster it goes. An electrical pickup turns its rotation into a signal that goes to the engine data computer, and it appears on the engine display as FFLOW. From this reading the amount of fuel used since the last reset is worked out, but it does not tell you what is left in the two tanks. This sensor is on the 172S airplanes with electronic displays. Those with round gauges take the reading from the fuel pressure near the divider. Sensors of this kind are made so that fuel keeps passing if the wheel fails. A hangar example: there is a red mark in place of the flow reading, and the engine runs normally. The fault is in the measuring, not in the fuel, so the technician starts with the electrical connector and the wires before opening the fuel line.",
+ "location_ar": "في خط الوقود بين وحدة التحكم تحت المحرك وموزّع الوقود فوقه.",
+ "location_en": "In the fuel line between the control unit under the engine and the flow divider on top of it.",
+ "mesh_nodes": [
+  "fuel_flow_sensor"
+ ],
+ "camera": {
+  "pos": [
+   1.7,
+   1.57,
+   -0.51
+  ],
+  "target": [
+   1.85,
+   1.41,
+   -0.15
+  ]
+ },
+ "explode": [
+  0,
+  0.16,
+  -0.05
+ ],
+ "inspection_ar": [
+  "افحص الوصلتين والجسم بحثاً عن تسرب، وافحص تثبيت الحساس بعيداً عن العادم والاحتكاك.",
+  "افحص الموصل الكهربائي والأسلاك: ثابتة وجافة ومحمية من الحرارة.",
+  "ركّبه باتجاه التدفق المرسوم عليه وبالوضع الذي يحدده الدليل، حتى تخرج فقاعات البخار.",
+  "لا تنفخ هواء مضغوطاً خلاله؛ تدور العجلة بسرعة كبيرة بلا وقود فتتلف محاملها."
+ ],
+ "inspection_en": [
+  "Inspect both fittings and the body for leaks, and inspect that the sensor is held clear of the exhaust and of chafing.",
+  "Inspect the electrical connector and the wires: firm, dry and protected from heat.",
+  "Fit it with the flow direction marked on it and in the position the manual sets, so that vapor bubbles can leave.",
+  "Do not blow compressed air through it; the wheel spins very fast without fuel and its bearings are damaged."
+ ],
+ "pilot_notes_ar": [
+  "علامة حمراء على مؤشر التدفق تعني أن المؤشر لا يعمل، لا أن الوقود انقطع؛ تأكد من صوت المحرك ودوراته.",
+  "حساب الوقود المستهلك لا يعرف ما في الخزانين؛ قارنه بمؤشر الكمية وبالقياس اليدوي قبل الطيران.",
+  "تذبذب التدفق مع خشونة المحرك قد يكون بخاراً في النظام؛ اتبع قائمة تثبيت تدفق الوقود."
+ ],
+ "pilot_notes_en": [
+  "A red mark on the flow indicator means that the indicator is not working, not that the fuel has stopped; confirm by the engine's sound and RPM.",
+  "The count of fuel used does not know what is in the two tanks; compare it with the quantity indicator and with the measurement by hand before flight.",
+  "Fluctuating flow with a rough engine may be vapor in the system; follow the checklist for stabilizing the fuel flow."
+ ],
+ "related": [
+  "fuel_distribution_valve",
+  "fuel_air_control_unit",
+  "injector_line",
+  "mfd_screen",
+  "fuel_quantity_sender"
+ ],
+ "lessons": [
+  "P031",
+  "E077",
+  "P043",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-30 and 7-31 (fuel flow)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-36 and 7-39"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, pp. 3-13 and 3-32"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-42 and p. 14-43, Figures 14-80 and 14-81"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان الحساس بالضبط ومسار الخط حوله وشكل جسمه.",
+   "reason": "دليل الطائرة يقول بين وحدة التحكم والموزّع فقط. رُسم في الخط بين أسطوانتي الجانب الأيسر، والشكل من رسوم حساسات هذا النوع في AF ص 14-42 و14-43. يُؤكَّد من دليل الصيانة."
+  },
+  {
+   "claim_ar": "يستمر مرور الوقود إذا تعطلت العجلة.",
+   "reason": "AF ص 14-42 يقوله عن حساسات هذا النوع عموماً؛ لا يذكره دليل الطائرة عن حساسها."
+  },
+  {
+   "claim_ar": "الهواء المضغوط يتلف محامل العجلة، ووضع التركيب يخرج الفقاعات.",
+   "reason": "إخراج الفقاعات من رسم AF ص 14-42 (Figure 14-80)؛ أما أثر الهواء المضغوط فمعرفة ورشة عامة تُطابق مع تعليمات صانع الحساس."
+  }
+ ]
+}

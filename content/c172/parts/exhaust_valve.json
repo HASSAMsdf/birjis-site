@@ -1,0 +1,102 @@
+{
+ "id": "exhaust_valve",
+ "no": 268,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "صمام العادم",
+ "name_en": "Exhaust valve",
+ "function_ar": "يخرج الغازات المحترقة من الأسطوانة في شوط العادم، ويتحمل أعلى حرارة بين القطع المتحركة في الرأس.",
+ "function_en": "It lets the burned gases out of the cylinder on the exhaust stroke and takes the highest heat of the moving parts in the head.",
+ "description_ar": "صمام العادم (Exhaust valve, ATA 72) يعيش في أصعب مكان من الأسطوانة: تمر الغازات الملتهبة حول رأسه وعنقه كلما فُتح، ولا يمر عليه هواء بارد كما يمر على صمام السحب. لذلك يُصنع من سبائك تقاوم الحرارة، ويُغطى وجهه أحياناً بطبقة قاسية. وله طريقان للتخلص من الحرارة: المقعد حين يُغلق، والدليل على طول الساق. ولهذا تكون ساقه أثخن، وفي بعض المحركات تكون مجوفة وفيها صوديوم يذوب ويتحرك مع الصمام فيحمل الحرارة من الرأس إلى الساق. والصوديوم خطر إذا لامس الهواء أو الماء، فلا يُقص صمام من هذا النوع ولا يُثقب، ويُتخلص منه كما يحدد الصانع. وإذا ضعف التماس مع المقعد سخنت بقعة من الحافة، وتسرب منها الغاز وزادت حرارتها، حتى تحترق. وقد تتمدد الساق من الحرارة والشد فيضيق قطرها عند العنق. مثال من الورشة: منظار يُظهر على رأس الصمام لوناً غير متناظر، جهة منه أفتح من الأخرى. هذه علامة بقعة ساخنة على الحافة، فيُتبع إجراء الصانع قبل أن تنكسر.",
+ "description_en": "The exhaust valve (ATA 72) lives in the hardest place in the cylinder: burning gases pass round its head and neck whenever it opens, and no cool air passes over it as it does over the intake valve. So it is made of alloys that resist heat, and its face is sometimes covered with a hard layer. It has two ways to get rid of heat: the seat when it is shut, and the guide along the stem. For this reason its stem is thicker, and in some engines it is hollow and holds sodium, which melts, moves with the valve and carries heat from the head to the stem. Sodium is dangerous when it meets air or water, so a valve of this type is not cut or drilled, and it is disposed of as the manufacturer directs. If the contact with the seat weakens, one spot on the edge heats up, gas leaks there and heats it more, until it burns. The stem may also stretch from heat and pull, so its diameter shrinks near the neck. A shop example: a borescope shows an uneven colour on the valve's head, one side lighter than the other. This is a sign of a hot spot on the edge, and the manufacturer's procedure is followed before it breaks.",
+ "location_ar": "في رأس الأسطوانة بجانب صمام السحب، فوق الفتحة التي تصل أنبوب العادم. مرسوم في الأسطوانة الأمامية اليمنى، بالأحمر.",
+ "location_en": "In the cylinder head beside the intake valve, above the opening that joins the exhaust pipe. Drawn in the front right cylinder, in red.",
+ "mesh_nodes": [
+  "exhaust_valve"
+ ],
+ "camera": {
+  "pos": [
+   2.17,
+   1.61,
+   0.13
+  ],
+  "target": [
+   1.89,
+   1.4,
+   0.36
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.18
+ ],
+ "inspection_ar": [
+  "استمع في اختبار الانضغاط: هواء من أنبوب العادم يشير إلى هذا الصمام.",
+  "بالمنظار انظر إلى رأسه: لون غير متناظر أو حافة متآكلة أو شق يستدعي إجراء الصانع.",
+  "عند الفك افحص تمدد الساق عند العنق بمقياس نصف القطر أو بقياس القطر، والصمام المتمدد يُرفض.",
+  "لا يُعاد صمام محترق أو مشقوق أو مثني إلى الخدمة، ولا تُجلخ حافته حتى تصير رقيقة كالسكين.",
+  "لا تقص ساقاً قد تكون فيها مادة الصوديوم ولا تثقبها ولا ترمها مع الخردة."
+ ],
+ "inspection_en": [
+  "Listen in the compression test: air from the exhaust pipe points to this valve.",
+  "With a borescope look at its head: an uneven colour, an edge that is eaten away, or a crack calls for the manufacturer's procedure.",
+  "At disassembly check the stem for stretch near the neck with a radius gauge or by measuring its diameter; a stretched valve is rejected.",
+  "A burned, cracked or bent valve does not go back into service, and its edge is not ground until it is thin like a knife.",
+  "Do not cut or drill a stem that may hold sodium, and do not throw it out with the scrap."
+ ],
+ "pilot_notes_ar": [
+  "اضبط الخليط كما في دليل الطيران: الحرارة الزائدة في غازات العادم تأكل من عمر هذا الصمام.",
+  "انخفاض مفاجئ في القدرة مع اهتزاز قوي ومنتظم قد يكون صماماً عالقاً أو مكسوراً: اتبع قائمة الطوارئ واختر مكان الهبوط مبكراً."
+ ],
+ "pilot_notes_en": [
+  "Set the mixture as in the flight manual: excess heat in the exhaust gases eats into this valve's life.",
+  "A sudden loss of power with a strong, regular shaking may be a stuck or broken valve: follow the emergency checklist and choose the landing place early."
+ ],
+ "related": [
+  "valves",
+  "intake_valve",
+  "valve_seat",
+  "valve_guide",
+  "valve_keeper",
+  "exhaust_riser"
+ ],
+ "lessons": [
+  "E066",
+  "E068",
+  "E067",
+  "E145",
+  "P019"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-14 – 1-18, Figures 1-20 – 1-22"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-11 – 10-12, Figures 10-12 – 10-14"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-39 – 10-40"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ساق صمام العادم في هذا المحرك أثخن من ساق السحب وقد تكون مملوءة بالصوديوم.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-17 و1-18 يذكر ذلك لبعض المحركات. نتيجة بحث عن صمامات هذه العائلة تذكر الصوديوم، ولم تُفتح صفحة الصانع. عامله كأنه مملوء حتى يثبت العكس."
+  },
+  {
+   "claim_ar": "اللون غير المتناظر على رأس الصمام علامة بقعة ساخنة على الحافة.",
+   "reason": "ممارسة معروفة في الفحص بالمنظار (E068)؛ صور القبول والرفض من نشرة صانع المحرك التي لم تُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "الصوديوم خطر إذا لامس الماء أيضاً.",
+   "reason": "كيمياء عامة معروفة؛ PP ص 1-18 يذكر الهواء وحده."
+  }
+ ]
+}

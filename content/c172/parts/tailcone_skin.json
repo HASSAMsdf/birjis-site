@@ -1,0 +1,95 @@
+{
+ "id": "tailcone_skin",
+ "no": 443,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "صفيحة مخروط الذيل",
+ "name_en": "Tailcone skin",
+ "function_ar": "جلد القسم الذي يضيق نحو الذيل: يغلقه ويحمل معه دفعات المثبتين إلى البدن.",
+ "function_en": "The skin of the section that narrows towards the tail: it closes it and helps carry the pushes of the stabilizers to the body.",
+ "description_ar": "صفيحة مخروط الذيل (Tailcone skin, ATA 53) لوح من الجلد يلتف على الجزء الخلفي من البدن حيث يضيق المقطع. يقول كتاب هيكل الطائرة إن مخروط الذيل مبني من أعضاء مثل أعضاء البدن، لكنه أخف عادة لأن أحماله أقل. ومع ذلك فعمله واضح: المثبتان ودفتاهما في نهايته يدفعان يميناً ويساراً وأعلى وأسفل، والمخروط ذراع طويلة تنقل هذه الدفعات إلى المقصورة. والجلد الرقيق قوي حين يُشد أو يُقص مع إطاره، ضعيف حين تضغطه بكفك في وسط اللوح. من هنا نصيحة في دليل الطائرة: من يحتاج أن يدفع على مخروط الذيل يضع يده عند حاجز، لا بين حاجزين، حتى لا ينبعج الجلد. وتعرف مكان الحاجز من صف البرشام العرضي. مثال من الساحة: أراد طالبان رفع عجلة الأنف قليلاً لتدوير الطائرة، فضغط أحدهما وسط اللوح وسمع طقة. بقي في الجلد انخفاض صغير، وسُجل للفحص قبل الطيران.",
+ "description_en": "The tailcone skin (ATA 53) is a skin panel wrapped on the rear part of the body where the section narrows. The airframe handbook says the tail cone is built of members like those of the fuselage, but usually lighter because its loads are smaller. Its work is still clear: the stabilizers and their control surfaces at its end push left and right, up and down, and the cone is a long arm that carries these pushes to the cabin. Thin skin is strong when it is pulled or sheared with its frame, and weak when you press it with your palm in the middle of the panel. From here comes advice in the aircraft manual: whoever must push on the tail cone puts the hand at a bulkhead, not between two, so that the skin does not buckle. You know the place of the bulkhead from the cross row of rivets. Example from the ramp: two students wanted to raise the nose wheel a little to turn the aircraft, and one pressed the middle of the panel and heard a click. A small hollow stayed in the skin, and it was recorded for inspection before flight.",
+ "location_ar": "جانب مخروط الذيل خلف حجرة الأمتعة. اللوح المعروض في المجسّم على الجانب الأيمن بين حاجزين.",
+ "location_en": "The side of the tail cone behind the baggage compartment. The panel shown in the model is on the right side between two bulkheads.",
+ "mesh_nodes": [
+  "tailcone_skin"
+ ],
+ "camera": {
+  "pos": [
+   -3.32,
+   2.23,
+   2.39
+  ],
+  "target": [
+   -2.78,
+   1.04,
+   0.22
+  ]
+ },
+ "explode": [
+  0,
+  0.15,
+  0.3
+ ],
+ "inspection_ar": [
+  "ابحث عن تجعد مائل أو انخفاض بين صفوف البرشام العرضية، ثم افحص الحاجزين والمقويات خلفه.",
+  "بعد لمس الذيل للمدرج افحص أسفل المخروط من الخارج ومن الداخل معاً.",
+  "افحص رؤوس البرشام عند الحواجز الخلفية قرب المثبتين: ميل أو أثر أسود يعني حركة.",
+  "في الأسفل ابحث عن أثر ماء أو تآكل، فالمخروط ينزل فيه ما يدخل من فوق."
+ ],
+ "inspection_en": [
+  "Look for a slanting wrinkle or a hollow between the cross rows of rivets, then check the two bulkheads and the stringers behind it.",
+  "After the tail touches the runway check the bottom of the cone from outside and from inside together.",
+  "Check the rivet heads at the rear bulkheads near the stabilizers: tilt or a black trace means movement.",
+  "At the bottom look for traces of water or corrosion, because what enters from above runs down in the cone."
+ ],
+ "pilot_notes_ar": [
+  "لا تدفع الطائرة من المخروط ولا من المثبت: يذكر الدليل قضيب السحب أو الدفع عند دعامتي الجناح. أما الضغط على الذيل لرفع عجلة الأنف فعند حاجز، أمام المثبت الأفقي مباشرة.",
+  "في الفحص الخارجي امش على جانبي المخروط كليهما، فالضربة في الهنجر تكون في جهة واحدة."
+ ],
+ "pilot_notes_en": [
+  "Do not push the aircraft by the cone or the stabilizer: the manual names the tow bar or pushing at the wing struts. Pressing the tail to raise the nose wheel is done at a bulkhead, just ahead of the horizontal stabilizer.",
+  "On the walk-around walk along both sides of the cone, because a hangar knock is on one side only."
+ ],
+ "related": [
+  "fuselage",
+  "tailcone_bulkhead",
+  "stringer",
+  "fuselage_skin",
+  "dorsal_fin",
+  "horizontal_stabilizer"
+ ],
+ "lessons": [
+  "E041",
+  "E023",
+  "E044",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-5 and 7-12; Section 8 (ground handling)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20; Section 8, p. 8-12"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-9 and 1-21; Chapter 4, pp. 4-89 and 4-91"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, pp. 10-14 and 10-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حدود لوح المخروط: بين أي حاجزين يبدأ وينتهي، وأين وصلته الطولية، وعدد صفوف برشامه.",
+   "reason": "لا يوجد مصدر عام يرسم ألواح مخروط الذيل في 172S. الحدود المعروضة على الحواجز والمقويات المرسومة في المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

@@ -58,8 +58,7 @@ export function tail(K) {
   // leading edge. Drawn about the hinge line: x forward, y across the thickness, z along the line; r: half the surface's thickness there
   const DEEP = 0.05, EYE = 0.014;
   const fork = (r) => { const w = r * 0.72, arm = (z) => slab([[-DEEP + 0.004, -w], ...arc(0, 0, EYE, -HP * 0.8, HP * 0.8, 6), [-DEEP + 0.004, w]], z - 0.0025, z + 0.0025);
-    return [merge([arm(-0.014), arm(0.014), at(box(0.005, 1.75 * w, 0.046), -DEEP + 0.0025, 0, 0), slab([[GAP + 0.012, 0.02], ...arc(0, 0, EYE - 0.001, HP * 1.2, HP * 2.8, 6), [GAP + 0.012, -0.02]], -0.005, 0.005),
-      at(cyl(0.006, 0.006, 0.05, 10), 0, 0, 0, HP, 0, 0), at(cyl(0.0105, 0.0105, 0.007, 6), 0, 0, 0.02, HP, 0, 0), at(cyl(0.0105, 0.0105, 0.009, 6), 0, 0, -0.021, HP, 0, 0)]), merge([-0.0085, 0.0085].map((z) => at(cyl(0.0125, 0.0125, 0.006, 14), 0, 0, z, HP, 0, 0)))]; };
+    return [merge([arm(-0.014), arm(0.014), at(box(0.005, 1.75 * w, 0.046), -DEEP + 0.0025, 0, 0), slab([[GAP + 0.012, 0.02], ...arc(0, 0, EYE - 0.001, HP * 1.2, HP * 2.8, 6), [GAP + 0.012, -0.02]], -0.005, 0.005)]), merge([...[-0.0085, 0.0085].map((z) => at(cyl(0.0125, 0.0125, 0.006, 14), 0, 0, z, HP, 0, 0)), at(cyl(0.006, 0.006, 0.0334, 10), 0, 0, 0, HP, 0, 0)])]; };   // the bushes, and the hole as it is seen from outside: the bolts are parts of their own (empennage.js)
 
   // ---- the elevator: two hinges on each half, beside the trim tab and beside the horn (the marks on the hinge line of Figure 1-1)
   // The surface is drawn again as strips that share their corners (nose, middle, rear), so that the nose can stop at each hinge and no seam shows
@@ -108,6 +107,7 @@ export function tail(K) {
   reshape(find("rudder_mesh"), merge([rud((h) => !blue(h)), swell])); reshape(find("rudder_stripe"), rud(blue));
   const line = new THREE.Vector3(mx(RH1[0]) - mx(RH0[0]), RH1[1] - RH0[1], 0).normalize(), fwd = new THREE.Vector3(line.y, -line.x, 0);
   const onLine = (g, h) => g.clone().applyMatrix4(new THREE.Matrix4().makeBasis(fwd, new THREE.Vector3().crossVectors(line, fwd), line).setPosition(mx(hingeX(h)), h, 0));
+  K.tailHinges = { eZ, rH, onLine };   // where the hinges are, for their bolts (empennage.js)
   const rFork = rH.map((h) => fork(rHalf(h))), rAll = (k) => merge(rH.map((h, i) => onLine(rFork[i][k], h)));
   detail("rudder_hinge", "rudder", [[rAll(0), M.metal], [rAll(1), M.dark]], { system: "controls", explode: [0.05, 0, 0.25], look: [-0.25, 0.25, 1] });
   const rHorn = foil([[NOTCH, 0], [FINTOP, 0], [2.25, 0], ...top.map(([y], i) => [y, [0.003, 0.014, 0.032][i]])].map(([y, back]) => vSt(y, (le, c, h) => ({ t: 0.09 * round(h), c0: (hornX(h) + back - le) / c, c1: (hingeX(h) + IN - le) / c }))), { nose: true });

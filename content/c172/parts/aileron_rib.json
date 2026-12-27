@@ -1,0 +1,115 @@
+{
+ "id": "aileron_rib",
+ "no": 414,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "ضلع الجنيح",
+ "name_en": "Aileron rib",
+ "function_ar": "ضلع صغير بين عارضة الجنيح وحافته الخلفية، يحفظ شكله ويسند صفيحته.",
+ "function_en": "A small rib between the aileron spar and its trailing edge; it keeps the shape and supports the skin.",
+ "description_ar": "ضلع الجنيح (Aileron rib, ATA 57) صفيحة صغيرة مشكّلة، عالية من الأمام ورفيعة من الخلف مثل إسفين. يبدأ عند عارضة الجنيح وينتهي قرب الحافة الخلفية، ويمسك وجهي الصفيحة على بعد ثابت. يذكر الدليل أضلاعاً من صفائح مشكّلة في الجنيح، ويقول كتاب الهياكل إن أضلاع أسطح التحكم تُكبس غالباً من صفيحة مستوية، وإن فتحاتها تخفف الوزن. وفي الجنيح يفيد التخفيف مرتين: ينقص وزن السطح، وينقص الثقل المطلوب أمام المفصلة. والصفيحة هنا مضلّعة وتسند نفسها، فلا تحتاج أضلاعاً متقاربة. يعرض المجسّم أربعة أضلاع في كل جنيح، وتتحرك معه. مثال من الورشة: كان في الجنيح انبعاج يعود كلما دُفع إلى الخارج. نظر الفني من فتحة المقدمة فوجد ضلعاً انفصل عن الصفيحة من جهة واحدة، فصار الهواء يدفعها ويتركها.",
+ "description_en": "The aileron rib (ATA 57) is a small formed sheet, tall at the front and thin at the rear like a wedge. It starts at the aileron spar and ends near the trailing edge, and holds the two faces of the skin at a fixed distance. The manual gives formed sheet metal ribs in the aileron, and the airframe handbook says that ribs of control surfaces are often stamped from flat sheet and that their holes save weight. In the aileron this saving counts twice: it reduces the weight of the surface and the weight needed ahead of the hinge. The skin here is corrugated and supports itself, so it does not need ribs close together. The model shows four ribs in each aileron, and they move with it. A shop example: a dent in an aileron came back every time it was pushed out. The technician looked through the opening at the nose and found a rib that had come off the skin on one side, so the air pushed the skin in and let it go.",
+ "location_ar": "داخل الجنيح، بين عارضته وحافته الخلفية، على مسافات على طوله.",
+ "location_en": "Inside the aileron, between its spar and its trailing edge, at intervals along its length.",
+ "mesh_nodes": [
+  "aileron_rib"
+ ],
+ "camera": {
+  "pos": [
+   -0.8,
+   2.28,
+   4.78
+  ],
+  "target": [
+   -0.61,
+   2.07,
+   4.36
+  ]
+ },
+ "explode": [
+  0,
+  0.2,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط برفق على الصفيحة فوق الضلع وبين ضلعين وقارن: المكان المسنود لا يغوص.",
+  "اطرق برفق واستمع: صوت خشخشة من الداخل يعني قطعة سائبة أو ضلعاً منفصلاً.",
+  "افحص البرشام على خط كل ضلع بحثاً عن رأس مائل أو أثر داكن.",
+  "لا تثقب الصفيحة قرب ضلع ولا تضف برشاماً أكبر إلا حسب بيانات الإصلاح، ثم افحص التوازن."
+ ],
+ "inspection_en": [
+  "Press gently on the skin over a rib and between two ribs and compare: the supported place does not sink.",
+  "Tap lightly and listen: a rattle from inside means a loose piece or a rib that has come off.",
+  "Inspect the rivets along each rib line for a tilted head or a dark trace.",
+  "Do not drill the skin near a rib or add larger rivets except by the repair data, and then check the balance."
+ ],
+ "pilot_notes_ar": [
+  "حين تحرك الجنيح في الفحص الخارجي استمع أيضاً. الخشخشة داخله سبب كافٍ لاستدعاء الفني.",
+  "بعد وقوف طويل في المطر راقب الماء الخارج من الجنيح عند رفعه: الماء المحبوس وزن خلف المفصلة."
+ ],
+ "pilot_notes_en": [
+  "When you move the aileron on the walk-around, listen as well. A rattle inside is reason enough to call the technician.",
+  "After long parking in rain watch for water coming out of the aileron when it is raised: trapped water is weight behind the hinge."
+ ],
+ "related": [
+  "aileron",
+  "aileron_spar",
+  "aileron_skin",
+  "aileron_balance_weight",
+  "wing_rib"
+ ],
+ "lessons": [
+  "E048",
+  "E044",
+  "E039",
+  "E046",
+  "E160"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-23 – 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-14"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أضلاع الجنيح وأماكنها وفتحة التخفيف فيها كما رُسمت.",
+   "reason": "الدليلان يذكران أضلاعاً من صفائح مشكّلة بلا عدد ولا أماكن. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "في مقدمة الجنيح فتحة يُرى منها داخله.",
+   "reason": "الفتحة من مثال الورشة، ولا نص مفتوحاً يثبتها. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الطرق والضغط باليد طريقة فحص أولية.",
+   "reason": "من فهم عام لفحص الصفائح، لا بديل عن طريقة دليل الصيانة. يراجعه فني."
+  },
+  {
+   "claim_ar": "مثال الورشة عن الضلع المنفصل والانبعاج الذي يعود.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  },
+  {
+   "claim_ar": "تضليع الصفيحة يغني عن أضلاع متقاربة.",
+   "reason": "استنتاج من نوع الصفيحة الذي يذكره الدليلان، ولا نص مفتوحاً يقوله. يراجعه فني هياكل."
+  }
+ ]
+}

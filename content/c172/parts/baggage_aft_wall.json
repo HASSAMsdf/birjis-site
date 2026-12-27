@@ -1,0 +1,95 @@
+{
+ "id": "baggage_aft_wall",
+ "no": 447,
+ "section": 1,
+ "group": "GG",
+ "ata": "25",
+ "name_ar": "الجدار الخلفي لحجرة الأمتعة",
+ "name_en": "Baggage compartment aft wall",
+ "function_ar": "حاجز خفيف خلف الأمتعة يفصلها عن مخروط الذيل، حتى لا تصل حقيبة إلى الكابلات والوحدات.",
+ "function_en": "A light partition behind the baggage that separates it from the tail cone, so that a bag does not reach the cables and units.",
+ "description_ar": "الجدار الخلفي لحجرة الأمتعة (Baggage compartment aft wall, ATA 25) لوح خفيف يقف خلف الأمتعة ويخفي وراءه مخروط الذيل. ليس من البنية التي تحمل الطائرة، بل فاصل: أمامه حقائب تتحرك، وخلفه كابلات تحكم وأسلاك ووحدات إلكترونية ومرسل الطوارئ (ELT). ولأن الفني يحتاج أن يصل إلى ما خلفه، يُثبَّت بمثبتات تُفتح بالتدوير، ويذكر ملحق مرسل الطوارئ في دليل الطائرة أن الوصول إليه يكون بفتحها. وانتبه إلى أمر يخلط فيه الطلبة: الحجرة في الدليل منطقتان. الأولى تنتهي عند هذا الجدار، والثانية تقع خلف موضعه ولها حد وزن أقل. أما مخروط الذيل نفسه فليس مخزناً. وفي نسخة اللوحة الرقمية يذكر الدليل ستارة أمتعة أمام رفوف الوحدات، فقد يختلف شكل الفاصل من نسخة إلى أخرى. مثال من الورشة: شكا طيار ثقلاً في الدواسات. كان أحدهم قد دسّ مظلة طويلة من حافة الجدار «لأن المكان فارغ»، فاستقرت بين كابلات التحكم. ما بين الكابلات يُفتح للفحص، لا للخزن.",
+ "description_en": "The baggage compartment aft wall (ATA 25) is a light panel that stands behind the baggage and hides the tail cone. It is not part of the structure that carries the aircraft, but a separator: ahead of it are bags that move, and behind it are control cables, wires, electronic units and the emergency locator transmitter (ELT). Because the mechanic must reach what is behind it, it is held by fasteners that open by turning, and the ELT supplement in the aircraft manual says that access to it is by opening them. Mind a point that students mix up: in the manual the compartment is two areas. The first ends at this wall, and the second lies behind its place and has a lower weight limit. The tail cone itself is not a store. For the version with the digital panel the manual names a baggage curtain ahead of the racks of units, so the form of the separator may differ from one version to another. Example from the workshop: a pilot complained of heavy pedals. Somebody had pushed a long umbrella past the edge of the wall \"because the place is empty\", and it came to rest among the control cables. The space among the cables is opened for inspection, not for storage.",
+ "location_ar": "خلف المنطقة الأولى من حجرة الأمتعة، من الأرضية إلى قرب بطانة السقف، أمام مخروط الذيل.",
+ "location_en": "Behind the first area of the baggage compartment, from the floor to near the headliner, ahead of the tail cone.",
+ "mesh_nodes": [
+  "baggage_aft_wall"
+ ],
+ "camera": {
+  "pos": [
+   0.49,
+   1.86,
+   1.21
+  ],
+  "target": [
+   -1.53,
+   0.95,
+   0
+  ]
+ },
+ "explode": [
+  0.25,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "تأكد أن المثبتات كلها مقفلة وأن اللوح لا يهتز باليد.",
+  "قبل إعادته عدّ الأدوات وانظر خلفه بالمصباح: لا قطعة منسية قرب الكابلات والبكرات.",
+  "في فتحات مرور الكابلات تأكد أن الكابل لا يلمس الحافة في كل مدى الحركة.",
+  "تأكد أن اللوحة الإرشادية عن مرسل الطوارئ، أعلى الجدار من اليمين، مقروءة وفي مكانها."
+ ],
+ "inspection_en": [
+  "Make sure that all fasteners are locked and that the panel does not shake by hand.",
+  "Before refitting it count the tools and look behind it with a lamp: no forgotten object near the cables and pulleys.",
+  "At the openings for the cables make sure that the cable does not touch the edge over its whole travel.",
+  "Make sure that the placard about the ELT, high on the right of the wall, is readable and in its place."
+ ],
+ "pilot_notes_ar": [
+  "في فحصك الداخلي ادفع الجدار بيدك دفعة خفيفة: لوح مفتوح قد يسقط على الكابلات.",
+  "ضع الحمولة في المنطقتين اللتين يحددهما الدليل فقط، ولا تدس شيئاً بين الكابلات والوحدات ولو كان خفيفاً."
+ ],
+ "pilot_notes_en": [
+  "On your inside check give the wall a light push by hand: an open panel may fall on the cables.",
+  "Put the load only in the two areas that the manual marks, and do not push anything, however light, among the cables and units."
+ ],
+ "related": [
+  "baggage_compartment",
+  "baggage_floor",
+  "baggage_net",
+  "elt",
+  "integrated_avionics_unit",
+  "control_cable"
+ ],
+ "lessons": [
+  "E041",
+  "E012",
+  "E173",
+  "P037"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 2 (placards); Section 6, pp. 6-8 and 6-9 (Figure 6-4); Section 7, p. 7-14; Supplement 4 (ELT)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2 (placards); Section 6, p. 6-13; Section 7, p. 7-63; Supplement 1"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الفاصل لوح صلب في كل نسخ 172S.",
+   "reason": "اللوحات الإرشادية وملحق مرسل الطوارئ يذكرون فاصل المقصورة الخلفي ومثبتاته، بينما يذكر دليل اللوحة الرقمية ستارة أمتعة أمام رفوف الوحدات (ص 7-63). يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان الجدار في المجسّم، وأنه يسد المقطع كله، وفتحاته ومثبتاته.",
+   "reason": "الدليل يرسم جدار المقصورة الخلفي عند نهاية المنطقة الأولى وجداراً ثانياً عند نهاية المنطقة الثانية، ولا يبيّن شكل المدخل بينهما. رُسم هنا الأول وحده مسدوداً، وفتحاته حيث تمر الكابلات المرسومة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "external_power_relay",
+ "no": 352,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "مرحّل الطاقة الخارجية",
+ "name_en": "External power relay",
+ "function_ar": "مفتاح كهرومغناطيسي يصل مصدر الكهرباء الأرضي بنظام الطائرة، ويبقى مفتوحاً في الطيران كله.",
+ "function_en": "An electromagnetic switch that connects a ground power source to the airplane's system, and stays open for the whole flight.",
+ "description_ar": "مرحّل الطاقة الخارجية (External power relay, ATA 24) واحد من المرحّلات المستديرة في وحدة توزيع الطاقة. يقف بين مأخذ الطاقة الخارجية، وهو جزء من الوحدة نفسها، وبين جهة البطارية. تحتاجه حين يكون الجو بارداً والبطارية ضعيفة، أو حين يعمل الفني طويلاً على الأجهزة والمحرك واقف. ملفه لا يأخذ تياره من الطائرة، بل من الدبوس الصغير في المأخذ، عبر ثنائي يمرر التيار باتجاه واحد. فإذا وُصل المصدر مقلوب القطبية لم ينطبق المرحّل. ومخطط الدليل يعيد ملفه إلى نصف BAT، فلا ينطبق إلا والمفتاح الرئيسي مشغّل. وفي الوحدة دائرة تساعد على إغلاق مرحّل البطارية أيضاً حين تكون البطارية أضعف من أن تحركه. وهي وسيلة خدمة، لا بديل عن صيانة بطارية ضعيفة. مثال من الساحة: المصدر موصول والشاشات مظلمة. يفحص الفني جهد المصدر وقطبيته، ثم الدبابيس، ثم يسأل: هل سُمعت الطقة؟",
+ "description_en": "The external power relay (ATA 24) is one of the round relays in the power distribution module. It stands between the external power receptacle, which is part of the module itself, and the battery side. You need it when the weather is cold and the battery weak, or when the technician works for a long time on the equipment with the engine stopped. Its coil does not take its current from the airplane but from the small pin in the receptacle, through a diode that passes current one way only. So if the source is connected with reversed polarity the relay does not close. The manual's diagram returns the coil to the BAT half, so it closes only with the master switch on. The module also has a circuit that helps to close the battery relay when the battery is too weak to move it. That is a servicing aid, not a substitute for maintaining a weak battery. A flight line example: the source is connected and the displays are dark. The technician checks the source's voltage and polarity, then the pins, then asks whether the click was heard.",
+ "location_ar": "داخل وحدة توزيع الطاقة على الجهة الأمامية اليسرى من الجدار الناري، وهو في الرسم أقربها إلى جنب الطائرة وإلى المأخذ الخارجي.",
+ "location_en": "Inside the power distribution module on the left forward side of the firewall; in the drawing it is the nearest to the side of the airplane and to the external receptacle.",
+ "mesh_nodes": [
+  "external_power_relay"
+ ],
+ "camera": {
+  "pos": [
+   1.54,
+   1.21,
+   -0.69
+  ],
+  "target": [
+   1.33,
+   1.07,
+   -0.35
+  ]
+ },
+ "explode": [
+  0.2,
+  -0.04,
+  -0.09
+ ],
+ "inspection_ar": [
+  "المربطان الغليظان ووصلاتهما: ثابتة ونظيفة، والواقيات العازلة في مكانها.",
+  "دبابيس المأخذ: مستقيمة، بلا حروق ولا تآكل، وباب المأخذ يغلق جيداً.",
+  "سلكا الملف والثنائي الموصول به: ثابتان وسليمان.",
+  "العمل: ينطبق مع مصدر صحيح والمفتاح الرئيسي مشغّل، وينفتح عند فصله."
+ ],
+ "inspection_en": [
+  "The two thick studs and their connections: firm and clean, with the insulating boots in place.",
+  "The receptacle's pins: straight, without burns or corrosion, and the receptacle door closes well.",
+  "The two coil wires and the diode connected to the coil: firm and sound.",
+  "Operation: it closes with a correct source and the master switch on, and opens when the source is disconnected."
+ ],
+ "pilot_notes_ar": [
+  "أطفئ المفتاح الرئيسي ومفتاحي الإلكترونيات قبل وصل المصدر، واتبع قائمة الطاقة الخارجية في دليل الطائرة.",
+  "بعد التشغيل وفصل المصدر تأكد أن البطارية تُشحن وأن تنبيه الجهد المنخفض انطفأ، وإلا فلا تطر.",
+  "تأكد قبل الدرج أن الكابل فُصل وأن باب المأخذ مغلق."
+ ],
+ "pilot_notes_en": [
+  "Turn off the master switch and both avionics switches before connecting the source, and follow the external power checklist in the airplane's manual.",
+  "After starting and disconnecting the source, confirm that the battery is charging and that the low voltage annunciation has gone out; otherwise do not fly.",
+  "Before taxi, confirm that the cable has been disconnected and the receptacle door is closed."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "external_power_receptacle",
+  "battery_relay",
+  "battery"
+ ],
+ "lessons": [
+  "E138",
+  "E136",
+  "E091",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-44, p. 7-45 (Figure 7-7, sheet 1), pp. 7-52 and 7-53; Section 4, pp. 4-14 and 4-15"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-32 and 7-36"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-46 and 9-47, Figure 9-84"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-48, p. 11-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان المرحّل داخل الوحدة قرب المأخذ، واتجاه محوره.",
+   "reason": "الدليل يثبت وجوده وشكله العام (ص 7-44 و7-45) ولا يذكر ترتيبه. وُضع أقرب إلى جنب الطائرة لأن المأخذ في ذلك الجنب. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "القطبية المقلوبة لا تغلق المرحّل.",
+   "reason": "استنتاج من الثنائي المرسوم على ملفه في المخطط (ص 7-45)، لا نص صريح في الدليل."
+  }
+ ]
+}

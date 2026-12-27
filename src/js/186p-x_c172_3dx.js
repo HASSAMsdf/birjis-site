@@ -35,13 +35,17 @@ const c7xEsc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt
    crank at 3 rad/s (0.6 with reduced motion), the casing parts see-through. The moving parts follow the drawn crank itself: each
    cylinder's crank throw is read from the crankshaft mesh (C7M.CYL gives the cylinder's place and side), its piston slides with the
    throw's sideways travel and its rod swings in the plane of the throw, so the two pistons of a pair move out and in together (they
-   balance each other, as the tour says); the camshaft turns about its own line at half the crank's speed */
-const C7X_LAB={k:3.2,lift:1.2-1.05,w:3,wr:0.6,glass:0.22,
-  case:["crankcase","cylinder_assembly","rocker_box_cover","intercylinder_baffle","oil_sump_screen","accessory_housing"]};
+   balance each other, as the tour says); the camshaft turns about its own line at half the crank's speed, the other way round (its gear is on the crank's
+   gear). The valve gear of the cylinder that is taken apart, the idler gears and what turns with the magneto's gear stand where the model's own engine says (C7M.pose, C7M.GEARS) */
+const C7X_LAB={eye:0.0193,pin:0.013,rod:["rod_cap","rod_bolt","rod_bearing","piston_pin_bushing"],pis:["piston_pin","piston_pin_plug","compression_ring","oil_control_ring"],
+  gear:["intake_valve","exhaust_valve","valve_spring","valve_spring_retainer","valve_keeper","rocker_arm","pushrod","hydraulic_lifter"],cam:["cam_lobe","camshaft_gear"],k:3.2,lift:1.2-1.05,w:3,wr:0.6,glass:0.22,
+  case:["crankcase","cylinder_assembly","rocker_box_cover","intercylinder_baffle","oil_sump_screen","accessory_housing","cylinder_barrel","cylinder_head"]};
 const c7xOn=()=>typeof GLOK!=="undefined"&&GLOK&&typeof S!=="undefined"&&S.ac==="c172"&&!!GL&&!!GL.dbg()&&GL.dbg().key==="c172";
 /* the engine's meshes and the lab's pivots, worked out once per build from the meshes themselves (app axes: the model's +X forward is
    −z, its +Z right is +x): the crank and the camshaft turn about their centre lines (along −z); each piston and rod is matched to its
    cylinder by where it sits from the crank; each throw is the middle of the crank's vertices at that cylinder, off the axis */
+/* where a moving shape of the valve gear stands (C7M.pose), from the middle of the crank in the app's axes: the model's z is the app's x, its x the app's -z */
+function c7xGear(m4,id,v,a){ const s=C7M.pose(id,v,a), T=THREE; return m4.makeRotationAxis(new T.Vector3(0,0,-1),s.q).scale(new T.Vector3(s.s,1,1)).setPosition(s.z,s.y,0); }
 function c7xLabPrep(B){
   if(B.c7Lab!==undefined) return B.c7Lab;
   const T=THREE, P=PARTS.c7_engine_io360, ids=["c7_engine_io360"].concat((P&&P.kids)||[]);
@@ -52,19 +56,27 @@ function c7xLabPrep(B){
   if(!crank||!cam||!CYL||!CYL.length) return (B.c7Lab=null);
   const c=ctr(crank), mv=new Map(), cyl=m=>{ const p=ctr(m), side=p.x>=c.x?1:-1, fx=c.z-p.z; let best=-1, bd=1/0;
     CYL.forEach((q,i)=>{ if(q[1]!==side) return; const d=Math.abs(q[0]-fx); if(d<bd){ bd=d; best=i; } }); return best; };
-  /* the throws: the crank's vertices within half a cylinder gap of each cylinder's place along the axis */
-  const pos=crank.geometry.attributes.position, gap=CYL.length>1?Math.abs(CYL[1][0]-CYL[0][0])/2:0.05, thr=CYL.map(q=>{ const z=c.z-q[0], t=new T.Vector3(); let n=0;
+  /* the throws: the middle of each crankpin, from the crank's vertices on the pin itself (C7X_LAB.pin to each side of the cylinder's place along the axis; the cheeks begin farther out) */
+  const pos=crank.geometry.attributes.position, gap=C7X_LAB.pin, thr=CYL.map(q=>{ const z=c.z-q[0], t=new T.Vector3(); let n=0;
     for(let i=0;i<pos.count;i++){ if(Math.abs(pos.getZ(i)-z)<gap){ t.x+=pos.getX(i); t.y+=pos.getY(i); n++; } }
     if(!n) return null; t.divideScalar(n); t.x-=c.x; t.y-=c.y; t.z=0; return t.lengthSq()>1e-8?t:null; });
   if(thr.some(t=>!t)) return (B.c7Lab=null);
-  mv.set(crank,{k:"crank",c}); mv.set(cam,{k:"cam",c:ctr(cam)});
+  mv.set(crank,{k:"crank",c}); const cc=new T.Vector3(c.x,c.y+C7M.CORE.CAMY,c.z); mv.set(cam,{k:"cam",c:cc});
   own("c7_piston_rings").forEach(m=>{ const i=cyl(m); if(i>=0) mv.set(m,{k:"pis",i}); });
-  own("c7_connecting_rod").forEach(m=>{ const i=cyl(m); if(i<0) return; const b=box(m), L=b.max.x-b.min.x, s=CYL[i][1];
-    mv.set(m,{k:"rod",i,s,L,o:new T.Vector3(s>0?b.max.x:b.min.x,(b.min.y+b.max.y)/2,(b.min.z+b.max.z)/2)}); });   /* o: the rod's outer end, at the piston */
+  /* each rod is drawn already joined to its crankpin. arm: o its small end (the box's outer end less the eye's radius, at the crankshaft's height), len from there to the crankpin, a0 its angle as drawn */
+  const arm=CYL.map(()=>null);
+  own("c7_connecting_rod").forEach(m=>{ const i=cyl(m); if(i<0) return; const b=box(m), s=CYL[i][1], x0=(s>0?b.max.x-C7X_LAB.eye:b.min.x+C7X_LAB.eye)-c.x, dx=thr[i].x-x0;
+    arm[i]={s,x0,len:Math.hypot(dx,thr[i].y),a0:Math.atan2(thr[i].y,dx),o:new T.Vector3(c.x+x0,c.y,c.z-CYL[i][0])}; mv.set(m,{k:"rod",i}); });
+  if(arm.some(x=>!x)) return (B.c7Lab=null);
+  /* the small parts of the rods and pistons go along with them (the cap closes the big end) */
+  const rd=new Map(); ["rod","pis"].forEach(k=>C7X_LAB[k].forEach(id=>own("c7_"+id).forEach(m=>{ const fx=c.z-ctr(m).z, i=CYL.reduce((n,q,j)=>Math.abs(q[0]-fx)<Math.abs(CYL[n][0]-fx)?j:n,0); rd.set(m,{k,i}); ids.push("c7_"+id); })));   /* by their place along the shaft: a cap lies across the shaft's line from its cylinder */
+  C7X_LAB.cam.forEach(id=>own("c7_"+id).forEach(m=>rd.set(m,{k:"cam",c:cc})));
+  const zv=c.z-CYL[C7M.CORE.ONE][0]; C7X_LAB.gear.forEach(id=>own("c7_"+id).forEach(m=>{ const v=ctr(m).z>zv?"i":"e"; rd.set(m,{k:"gear",id,v,in0:c7xGear(new T.Matrix4(),id,v,0).invert()}); }));   /* the intake valve and what moves it stand behind the cylinder's middle, the exhaust's before it; they are drawn as far open as they stand with the crank as drawn (in0 takes that back) */
+  Object.keys(C7M.GEARS).forEach(id=>own("c7_"+id).forEach(m=>{ const g=C7M.GEARS[id]; rd.set(m,{k:"turn",r:g.r,c:new T.Vector3(c.x+(id==="idler_gear"&&ctr(m).x<c.x?-g.z:g.z),c.y+g.y,c.z)}); }));
   const glass=new Set(C7X_LAB.case.map(id=>"c7_"+id)), iso=new Set(ids.filter(id=>!glass.has(id))), ghost={};
   glass.forEach(id=>{ ghost[id]=C7X_LAB.glass; });
-  return (B.c7Lab={set:new Set(ids),iso,ghost,mv,c,thr,to:new T.Vector3(0,c.y+C7X_LAB.lift,0),ax:new T.Vector3(0,0,-1),ax2:new T.Vector3(0,0,1),
-    q:new T.Quaternion(),qc:new T.Quaternion(),p:new T.Vector3(),v:new T.Vector3(),ids});
+  return (B.c7Lab={set:new Set(ids),iso,ghost,mv,rd,arm,c,thr,to:new T.Vector3(0,c.y+C7X_LAB.lift,0),ax:new T.Vector3(0,0,-1),ax2:new T.Vector3(0,0,1),
+    m4:new T.Matrix4(),q:new T.Quaternion(),qc:new T.Quaternion(),p:new T.Vector3(),v:new T.Vector3(),ids});
 }
 /* once a frame, after 052's moveParts has placed every part (B.c7Post): the lab hides what is not the engine and moves the engine */
 function c7xLabStep(B,dt){
@@ -74,14 +86,15 @@ function c7xLabStep(B,dt){
   L.qc.setFromAxisAngle(L.ax,a);
   B.root.children.forEach(m=>{ const u=m.userData; if(!u||!u.id) return;
     if(!L.set.has(u.id)){ if(m.visible){ m.visible=false; u.c7hid=true; } return; }
-    const r=L.mv.get(m); q.set(0,0,0,1); p.set(0,0,0);
+    const r=L.mv.get(m)||L.rd.get(m); q.set(0,0,0,1); p.set(0,0,0); let sx=1;
     if(r){
-      if(r.k==="crank"||r.k==="cam"){ q.setFromAxisAngle(L.ax,r.k==="crank"?a:a/2); p.copy(r.c).sub(v.copy(r.c).applyQuaternion(q)); }   /* the camshaft at half the crank's speed */
-      else { const t=v.copy(L.thr[r.i]).applyQuaternion(L.qc), dx=t.x;   /* the throw now: the piston and the rod's outer end slide with its sideways part */
-        if(r.k==="rod"){ const sn=Math.max(-1,Math.min(1,-t.y/(r.s*r.L))); q.setFromAxisAngle(L.ax2,Math.asin(sn)); p.copy(r.o).sub(v.copy(r.o).applyQuaternion(q)); }   /* its inner end follows the throw up and down */
+      if(r.c){ q.setFromAxisAngle(L.ax,r.k==="crank"?a:r.k==="cam"?C7M.CORE.SPIN*a/2:a*r.r); p.copy(r.c).sub(v.copy(r.c).applyQuaternion(q)); }   /* the camshaft at half the crank's speed */
+      else if(r.k==="gear"){ c7xGear(L.m4,r.id,r.v,C7M.CORE.SPIN*a/2).multiply(r.in0).decompose(p,q,v); sx=v.x; v.copy(L.c); v.x*=sx; p.add(L.c).sub(v.applyQuaternion(q)); }
+      else { const t=v.copy(L.thr[r.i]).applyQuaternion(L.qc), A=L.arm[r.i], x=t.x+A.s*Math.sqrt(A.len*A.len-t.y*t.y), g=Math.atan2(t.y,t.x-x)-A.a0, dx=x-A.x0;   /* the crankpin now; the small end stays on the cylinder's line, a rod's length away */
+        if(r.k==="rod"){ q.setFromAxisAngle(L.ax2,g); p.copy(A.o).sub(v.copy(A.o).applyQuaternion(q)); }   /* its big end stays on the crankpin */
         p.x+=dx; }
     }
-    m.quaternion.copy(q); m.scale.set(K,K,K); m.position.copy(p).sub(L.c).multiplyScalar(K).add(L.to);
+    m.quaternion.copy(q); m.scale.set(K*sx,K,K); m.position.copy(p).sub(L.c).multiplyScalar(K).add(L.to);
   });
   return true;
 }
@@ -96,6 +109,19 @@ function c7xLab(on){
     if(GLOK&&GL.dbg()===B){ GL.sync(); GL.reset(); GL.kick(); } }
   c7xUI();
 }
+/* an inside part stands behind other parts from nearly every side (the oil pump behind the crankcase, the units behind the baggage wall):
+   while one is chosen in the X-ray view, or a tour's step lights one, everything else fades round it. The chosen part, the parts inside it and
+   the other parts of the same lesson link (S.c7With, 186j) stay solid; the faded inside parts still take a tap. Not in the cutaway or the lab */
+const C7X_VEIL=0.1;
+function c7xAround(s,step){
+  if(C7X.cut||C7X.lab||s.isolate||s.layer!=="int") return;
+  const w=S.c7With&&S.sel===S.c7With[0]?S.c7With:null, ids=step||(S.sel?(w||[S.sel]):[]);
+  if(!ids.some(id=>PARTS[id]&&PARTS[id].int)) return;
+  if(!C7X.veil){ C7X.veil={}; Object.keys(PARTS).forEach(id=>{ if(PARTS[id].only==="c172"&&PARTS[id].int) C7X.veil[id]=C7X_VEIL; }); }
+  const B=GLOK&&GL.dbg(), on=ids.reduce((a,id)=>a.concat(partGrp(id)||[id]),[]), k=on.join();
+  s.isolate=new Set(on); s.ghost=C7X.veil; s.around=true;
+  if(B&&B.c7Far){ if(!B.c7FarK||B.c7FarK[0]!==k) B.c7FarK=[k,B.c7Far(on)]; s.far=B.c7FarK[1]; }   /* the inside parts well away from it are not drawn at all: less to draw, less in the way */
+}
 /* the page state the viewer draws (179 glState): in the lab the engine's internal parts show without X-ray, the rest of the aircraft
    fades out (the frame step then hides it), the casing is see-through; in the cutaway every internal part shows; in a tour the step's
    parts are lit (c7xTourGo works out the rest) */
@@ -108,6 +134,7 @@ function c7xLab(on){
       if(T.ghost&&L) s.ghost=T.ghost;
       else if(T.iso){ s.intOn=true; s.isolate=T.iso; s.ghost={}; }
       else if(T.int) s.layer="int"; }
+    c7xAround(s,T&&!T.ghost&&!T.iso&&T.int?T.ids:null);
     return s; };
 })();
 /* E2 the cutaway, as the /c172/ viewer cuts: the shell materials (the paint, both stripes and the glass) clipped by one upright plane
@@ -337,6 +364,6 @@ document.addEventListener("input",e=>{
   c7xObs(document.getElementById("view"));
   const r=document.getElementById("bReset"); if(r) r.addEventListener("click",()=>{ try{ c7xOff(); }catch(e){ console.error(e); } });
   /* a pick through the cut: no automatic X-ray (c7xXray) */
-  const oS=select; select=function(id){ const cut=C7X.cut&&c7xOn(), x0=S.xray; oS.apply(this,arguments);
+  const oS=select; select=function(id){ const cut=C7X.cut&&c7xOn(), x0=S.xray; if(S.c7With&&S.c7With[0]!==id) S.c7With=null; oS.apply(this,arguments);
     if(cut&&C7X.cut&&!x0&&S.xray&&S.xrayAuto){ S.xray=false; S.xrayAuto=false; syncDock(); if(GLOK){ GL.sync(); GL.kick(); } applyFlat(); } };
 })();

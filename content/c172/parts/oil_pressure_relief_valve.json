@@ -1,0 +1,117 @@
+{
+ "id": "oil_pressure_relief_valve",
+ "no": 284,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "صمام تنفيس ضغط الزيت",
+ "name_en": "Oil pressure relief valve",
+ "function_ar": "صمام بنابض يحد ضغط الزيت: يفتح حين يزيد الضغط ويعيد الزيت الزائد إلى الحوض.",
+ "function_en": "A spring-loaded valve that limits the oil pressure: it opens when the pressure is too high and returns the extra oil to the sump.",
+ "description_ar": "صمام تنفيس ضغط الزيت (Oil pressure relief valve, ATA 79) هو الذي يحدد ضغط الزيت في المحرك، ويسمى أيضاً صمام تنظيم الضغط لأن هذا عمله الحقيقي. فالمضخة تدفع أكثر مما يحتاجه المحرك، وكلما زادت الدورات زاد الدفع. يضغط نابض قطعة صغيرة على مقعدها، فيبقى الطريق إلى الحوض مغلقاً. وإذا غلب ضغط الزيت قوة النابض ارتفعت القطعة عن مقعدها، وعاد الزيت الزائد إلى الحوض. وحسب دليل المعلومات يصل الزيت إلى هذا الصمام بعد المرشح، ثم يذهب الباقي إلى أجزاء المحرك. والضغط المناسب وسط بين خطرين: ضغط قليل لا يحفظ غشاء الزيت في المحامل، وضغط كثير يسبب التسرب ويتلف أجزاء النظام. والمدى الطبيعي في هذه الطائرة {{fact:oil.press_normal}}. مثال من الورشة: ضغط يهبط ويرتفع بلا سبب ظاهر، والزيت كافٍ والمؤشر سليم. أخرج الفني الصمام فوجد ذرة صلبة على المقعد تمنعه من الإغلاق، فنظفه وفحصه، ولم يحتج إلى أي ضبط.",
+ "description_en": "The oil pressure relief valve (ATA 79) is what sets the oil pressure in the engine; it is also called the pressure regulating valve, because that is its real job. The pump delivers more than the engine needs, and the delivery grows with rpm. A spring presses a small piece onto its seat, so the way to the sump stays closed. When the oil pressure overcomes the spring, the piece lifts off its seat and the extra oil returns to the sump. According to the information manual the oil reaches this valve after the filter, and the rest then goes to the engine parts. The right pressure lies between two dangers: too little does not keep the oil film in the bearings, and too much causes leaks and damages the system. The normal range in this airplane is {{fact:oil.press_normal}}. A shop example: the pressure falls and rises for no visible reason, while the oil quantity is enough and the indicator is good. The technician took out the valve and found a hard particle on the seat that kept it from closing; he cleaned and inspected it, and no adjustment was needed.",
+ "location_ar": "في مؤخرة المحرك على مسار الزيت بعد المرشح؛ وهو مرسوم هنا في أعلى علبة المرفق من الخلف تحت سدادة سداسية، وموضعه الدقيق قيد التحقق.",
+ "location_en": "At the rear of the engine, in the oil path after the filter; it is drawn here in the upper rear of the crankcase under a hexagonal plug, and its exact place is still to be confirmed.",
+ "mesh_nodes": [
+  "oil_pressure_relief_valve"
+ ],
+ "camera": {
+  "pos": [
+   1.36,
+   1.63,
+   0.41
+  ],
+  "target": [
+   1.52,
+   1.5,
+   0.04
+  ]
+ },
+ "explode": [
+  0,
+  0.14,
+  0.047
+ ],
+ "inspection_ar": [
+  "قبل أن تلمس الصمام تأكد من كمية الزيت ونوعه ومن سلامة المؤشر والحساس ومصفاة السحب.",
+  "عند إخراجه افحص المقعد والقطعة المتحركة بحثاً عن خدش أو ذرة عالقة أو أثر تآكل، ونظفهما.",
+  "افحص النابض: الكسر والانحناء والصدأ، وقارنه بما يحدده دليل صانع المحرك.",
+  "ركّب حشية جديدة تحت السدادة، وأمّنها كما يحدد الدليل.",
+  "ضبط الضغط يكون والزيت في حرارة التشغيل، وبطريقة دليل الصانع وحدها، ثم افحص التسرب."
+ ],
+ "inspection_en": [
+  "Before touching the valve, confirm the oil quantity and type, and that the indicator, the sensor and the suction screen are good.",
+  "When it is out, inspect the seat and the moving piece for a scratch, a trapped particle or wear, and clean them.",
+  "Inspect the spring for breaks, bending and rust, and compare it with what the engine manufacturer's manual sets.",
+  "Fit a new gasket under the plug and secure the plug as the manual sets.",
+  "Pressure is adjusted with the oil at operating temperature and only by the method in the manufacturer's manual; then check for leaks."
+ ],
+ "pilot_notes_ar": [
+  "في الجو البارد يرتفع الضغط أول التشغيل ثم ينزل إلى مداه حين يسخن الزيت؛ لا تتجاوز {{fact:oil.press_max}}.",
+  "إذا أضاء إنذار ضغط الزيت والضغط والحرارة طبيعيان فقد يكون العطل في الحساس أو في هذا الصمام: اهبط في أقرب مطار ليُفحص.",
+  "ضغط يهبط مع حرارة ترتفع ليس عطل مؤشر؛ عامله كعطل محرك واتبع قائمة POH."
+ ],
+ "pilot_notes_en": [
+  "In cold weather the pressure is high at first after starting and comes down to its range as the oil warms; do not exceed {{fact:oil.press_max}}.",
+  "If the oil pressure warning comes on while pressure and temperature are normal, the fault may be in the sensor or in this valve: land at the nearest airport to have it inspected.",
+  "Falling pressure with rising temperature is not an indicator fault; treat it as an engine failure and follow the POH checklist."
+ ],
+ "related": [
+  "crankcase",
+  "oil_pump",
+  "oil_pump_gears",
+  "oil_filter",
+  "oil_pressure_sensor",
+  "oil_sump_screen"
+ ],
+ "lessons": [
+  "E086",
+  "P021",
+  "E071"
+ ],
+ "facts_used": [
+  "oil.press_normal",
+  "oil.press_max"
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-7 – 6-8, Figure 6-10"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-12, Figure 6-15; p. 6-16 – 6-17, Figure 6-27; p. 6-19, Figure 6-30"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Low Oil Pressure, p. 3-32 – 3-33; Section 7, p. 7-32"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الصمام في علبة المرفق عند مؤخرة المحرك من أعلاها على الجهة اليمنى، تحت سدادة سداسية تُفك من الخارج.",
+   "reason": "دليل المعلومات ص 7-21 يثبت وجود الصمام ومكانه في مسار الزيت لا موضعه على العلبة؛ PP ص 6-12 (الشكل 6-15) يرسمه في الخلف لمحرك عام. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "القطعة المتحركة في الرسم كرة يضغطها نابض.",
+   "reason": "اختيار للرسم؛ PP ص 6-8 يذكر نابضاً يُبقي الصمام على مقعده دون تحديد الشكل، والنوع يُؤخذ من IPC."
+  },
+  {
+   "claim_ar": "هل يُضبط الصمام في هذا المحرك ببرغي من الخارج أم بتغيير النابض أو الحلقات.",
+   "reason": "PP ص 6-8 يذكر الطريقتين لمحركات مختلفة؛ لا مصدر عام لهذا المحرك، فالبطاقة تحيل إلى دليل الصانع."
+  },
+  {
+   "claim_ar": "ترتيب الصمام بعد المرشح.",
+   "reason": "من دليل المعلومات ص 7-21؛ والدرسان E086 وP021 يرتبان الزيت بشكل آخر، وهو بند مفتوح في TODO-VERIFY.md."
+  },
+  {
+   "claim_ar": "ذرة صلبة على المقعد تمنع الصمام من الإغلاق فيتذبذب الضغط.",
+   "reason": "مثال تعليمي؛ PP ص 6-19 يربط الضغط المتذبذب بالصمام ويطلب إخراجه وتنظيفه وفحصه، دون ذكر الذرة."
+  }
+ ]
+}

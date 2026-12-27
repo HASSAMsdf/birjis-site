@@ -1,0 +1,93 @@
+{
+ "id": "current_sensor",
+ "no": 353,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "حساس تيار البطارية الرئيسية",
+ "name_en": "Main battery current sensor",
+ "function_ar": "يقيس التيار الداخل إلى البطارية الرئيسية والخارج منها، فتعرف من الشاشة هل تُشحن أم تُفرغ.",
+ "function_en": "It measures the current going into and out of the main battery, so the display tells you whether it is charging or discharging.",
+ "description_ar": "حساس تيار البطارية الرئيسية (Main battery current sensor, ATA 24) مقاومة صغيرة جداً ودقيقة تسمى الشنت (Shunt)، في طريق التيار الكبير داخل وحدة توزيع الطاقة. شكلها المعتاد شرائح معدنية رقيقة بين كتلتين من المعدن على قاعدة عازلة. حين يمر فيها التيار يظهر بين طرفيها فرق جهد صغير يتناسب معه، فيُقاس بسلكين رفيعين ويظهر على الشاشة بالأمبير. بذلك لا يحتاج الكابل الثقيل أن يصل إلى القمرة. وفي نسخة 172S ذات الشاشات تجد القراءة على شاشة المحرك تحت الحرف M. وإشارتها أهم من مقدارها: موجب يعني أن البطارية تُشحن، وسالب يعني أنها تُفرغ. وفي مخطط الدليل يتفرع كابل البادئ قبل الشنت، فلا يمر فيه تيار البادئ. مثال من الهنجر: القراءة ثابتة على الصفر مهما تغيرت الأحمال، والجهد سليم. يفحص الفني السلكين الرفيعين وبرغييهما قبل أن يتهم المولد أو البطارية.",
+ "description_en": "The main battery current sensor (ATA 24) is a very small, accurate resistance called a shunt, in the path of the large current inside the power distribution module. Its usual form is thin metal strips between two metal blocks on an insulating base. When current passes through it a small voltage appears between its ends, in proportion to the current; it is measured by two thin wires and shown on the display in amperes. So the heavy cable does not have to reach the cockpit. On the glass-cockpit version of the 172S you find the reading on the engine display under the letter M. Its sign matters more than its size: positive means that the battery is charging, and negative that it is discharging. In the manual's diagram the starter cable branches off before the shunt, so the starter's current does not pass through it. A hangar example: the reading stays at zero however the loads change, and the voltage is normal. The technician inspects the two thin wires and their screws before he blames the alternator or the battery.",
+ "location_ar": "داخل وحدة توزيع الطاقة على الجهة الأمامية اليسرى من الجدار الناري، بين المرحّلات ونقطة تغذية النواقل.",
+ "location_en": "Inside the power distribution module on the left forward side of the firewall, between the relays and the point that feeds the buses.",
+ "mesh_nodes": [
+  "current_sensor"
+ ],
+ "camera": {
+  "pos": [
+   1.67,
+   1.25,
+   -0.03
+  ],
+  "target": [
+   1.32,
+   1.14,
+   -0.24
+  ]
+ },
+ "explode": [
+  0.18,
+  0.08,
+  0.1
+ ],
+ "inspection_ar": [
+  "افصل البطارية أولاً، فالشنت في طريق التيار الكبير بلا قاطع يحميك.",
+  "البرغيان الكبيران: ثابتان، بلا تغير لون ولا تآكل.",
+  "البرغيان الصغيران وسلكا القياس: ثابتان، فأي ارتخاء يجعل القراءة تقفز أو تختفي.",
+  "الشرائح والقاعدة العازلة: بلا انحناء ولا أثر حرارة.",
+  "بعد العمل تُقارن قراءة الشاشة بالطريقة التي يحددها دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Disconnect the battery first; the shunt is in the path of the large current with no breaker to protect you.",
+  "The two large screws: firm, without discoloration or corrosion.",
+  "The two small screws and the measuring wires: firm, because any looseness makes the reading jump or disappear.",
+  "The strips and the insulating base: no bending and no sign of heat.",
+  "After the work the display's reading is compared in the way the maintenance manual sets."
+ ],
+ "pilot_notes_ar": [
+  "بعد التشغيل انظر إلى تيار M: موجب يعني أن المولد يعيد شحن البطارية.",
+  "تيار سالب مستمر والمحرك بدورات الطيران يعني أن المولد لا يحمل الأحمال. اتبع قائمة دليل الطائرة ولا تنتظر التنبيه."
+ ],
+ "pilot_notes_en": [
+  "After starting look at the M current: positive means that the alternator is recharging the battery.",
+  "A steady negative current with the engine at flight RPM means that the alternator is not carrying the loads. Follow the checklist in the airplane's manual and do not wait for the annunciation."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "battery",
+  "battery_relay",
+  "alternator_control_unit",
+  "mfd_screen"
+ ],
+ "lessons": [
+  "E091",
+  "E139",
+  "P023",
+  "P031",
+  "P097"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-44, p. 7-45 (Figure 7-7, sheet 1) and p. 7-50; Section 6, p. 6-18"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-46 and 9-47, Figure 9-84"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الحساس: شرائح بين كتلتين على قاعدة عازلة.",
+   "reason": "المخطط (ص 7-45) يرسمه شنتاً داخل الوحدة، أما قائمة المعدات (ص 6-18) فتسميه محوّل مقياس التيار. الشكل المرسوم هو الشكل المعتاد للشنت. يُؤكَّد من كتالوج القطع."
+  },
+  {
+   "claim_ar": "مكانه بين المرحّلات ووحدة تحكم المولد داخل العلبة.",
+   "reason": "الدليل يقول داخل الوحدة فقط (ص 7-44)."
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "door_latch_bolt",
+ "no": 453,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "لسان قفل الباب",
+ "name_en": "Door latch bolt",
+ "function_ar": "لسان مائل يخرج من حافة الباب الخلفية ويدخل في القائم فيمسك الباب مغلقاً.",
+ "function_en": "A slanted bolt that comes out of the rear edge of the door and enters the post to hold the door closed.",
+ "description_ar": "لسان قفل الباب (Door latch bolt, ATA 52) هو القطعة الصغيرة التي تمسك الباب فعلاً، أما المقبضان فيحركانها فقط. وجهه مائل، فحين يصل الباب إلى القائم يدفعه الميل إلى الداخل، ثم يخرج ويستقر خلف حافة الصفيحة المقابلة. ومن هنا نفهم ملاحظة في دليل الطائرة يخطئ فيها كثير من الركاب: المقبض الخارجي يبقى مسحوباً إلى الخارج ما دام الباب مفتوحاً، ولا يُدفع إلى مكانه إلا بعد أن ينطبق الباب تماماً. والمقبض الداخلي يكمل العمل: وضع الإغلاق للمزلاج، ثم وضع القفل الذي يتجاوز فيه المقبض نقطة الوسط فلا يعود وحده. مثال من المطار: دفع راكب المقبض الخارجي والباب نصف مفتوح ثم ضرب الباب ليغلقه. ارتد الباب مرتين، وفي الثالثة ظهرت على القائم خدشة لامعة. لم يكن الباب عنيداً، بل كان اللسان خارجاً في غير وقته.",
+ "description_en": "The door latch bolt (ATA 52) is the small part that really holds the door, while the two handles only move it. Its face is slanted, so when the door reaches the post the slant pushes it in, and then it comes out and rests behind the edge of the plate opposite. From this we understand a note in the aircraft manual that many passengers get wrong: the outside handle stays pulled out as long as the door is open, and it is pushed into its place only after the door is fully shut. The inside handle finishes the work: the close position for the latch, then the lock position, in which the handle passes the centre point and does not come back by itself. Example from the airport: a passenger pushed the outside handle in while the door was half open and then slammed the door to close it. The door bounced twice, and at the third time a bright scratch appeared on the post. The door was not stubborn, the bolt was out at the wrong time.",
+ "location_ar": "في الحافة الخلفية لكل باب من بابي المقصورة، قرب المقبض الخارجي، مقابل صفيحة على القائم الخلفي.",
+ "location_en": "In the rear edge of each cabin door, near the outside handle, opposite a plate on the rear post.",
+ "mesh_nodes": [
+  "door_latch_bolt"
+ ],
+ "camera": {
+  "pos": [
+   -0.57,
+   1.33,
+   0.22
+  ],
+  "target": [
+   -0.34,
+   1.19,
+   0.55
+  ]
+ },
+ "explode": [
+  0.1,
+  0,
+  -0.12
+ ],
+ "inspection_ar": [
+  "حرك المقبض ببطء والباب مفتوح: يدخل اللسان كله ويخرج كله بلا تعلق.",
+  "انظر إلى وجهه المائل: خدش في جهة واحدة يعني باباً نازلاً لا لساناً سيئاً.",
+  "نظفه وزيته بما يذكره الدليل، فالغبار مع الزيت الكثير يصير عجينة توقفه.",
+  "أغلق الباب وادفعه من الداخل إلى الخارج: لا حركة ولا صوت."
+ ],
+ "inspection_en": [
+  "Move the handle slowly with the door open: the bolt goes fully in and comes fully out without sticking.",
+  "Look at its slanted face: a scratch on one side means a door that has dropped, not a bad bolt.",
+  "Clean it and lubricate it with what the manual names, because dust with much oil becomes a paste that stops it.",
+  "Close the door and push it from inside outwards: no movement and no sound."
+ ],
+ "pilot_notes_ar": [
+  "أغلق بهذا الترتيب: اسحب الباب حتى ينطبق، ثم حرك المقبض إلى وضع القفل، ثم ادفع الباب بكتفك لتتأكد.",
+  "باب انفتح في الجو لا يعني هبوطاً طارئاً. حافظ على الطيران أولاً، ثم اتبع ما يقوله دليل طائرتك.",
+  "قل للراكب قبل الدخول: لا تدفع المقبض الخارجي والباب مفتوح."
+ ],
+ "pilot_notes_en": [
+  "Close in this order: pull the door until it fits, then move the handle to the lock position, then push the door with your shoulder to make sure.",
+  "A door that opened in the air does not mean an emergency landing. Keep flying the aircraft first, then follow what your aircraft manual says.",
+  "Tell the passenger before entering: do not push the outside handle in while the door is open."
+ ],
+ "related": [
+  "cabin_door",
+  "door_striker_plate",
+  "door_handle_interior",
+  "door_handle_exterior",
+  "door_lock_cylinder",
+  "door_inner_pan"
+ ],
+ "lessons": [
+  "E043",
+  "P018",
+  "P257"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-17 and 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-26 and 7-27"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المزلاج لسان مائل واحد بنابض في الحافة الخلفية قرب المقبض.",
+   "reason": "الدليلان يذكران مزلاج الباب وعلاقته بالمقبض الخارجي ولا يصفان شكل اللسان ولا مكانه. الشكل استنتاج من عمله ومن مكان المقبض عند الحافة الخلفية. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "وضع القفل يمسك اللسان نفسه، أو يحرك معه نقاط قفل أخرى حول الباب.",
+   "reason": "الدليل يصف حركة المقبض فقط. لا يُرسم في المجسّم إلا لسان واحد."
+  }
+ ]
+}

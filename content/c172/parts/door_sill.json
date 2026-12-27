@@ -1,0 +1,96 @@
+{
+ "id": "door_sill",
+ "no": 445,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "عتبة الباب",
+ "name_en": "Door sill",
+ "function_ar": "الحافة السفلى لفتحة الباب: تغلق البدن تحت الباب، وتصل القائمين، وتتحمل أقدام الداخلين.",
+ "function_en": "The lower edge of the door opening: it closes the body under the door, joins the two posts and bears the feet of those who enter.",
+ "description_ar": "عتبة الباب (Door sill, ATA 53) هي الحافة التي تعبر فوقها قدمك وأنت تدخل. الباب فتحة كبيرة في بدن يحمل بجلده، والحمل يلتف حولها في قائمين وعضو فوقها وعضو تحتها. العتبة هي العضو السفلي: صفيح مثني من القائم الأمامي إلى الخلفي يصل الجلد الخارجي بحافة الأرضية، وعليه شريط يتحمل الأحذية. ولأنها في الأسفل يتجمع عندها ما يدخل من الباب: مطر ورمل وماء تنظيف، وكتاب هيكل الطائرة يعد أسفل الأبواب من المواضع التي تُفحص بعناية بحثاً عن ضرر الماء والتآكل. وانتبه إلى الاسم: دليل الطائرة يستعمل العتبتين العلويتين للبابين عند ضبط استواء الطائرة عرضياً، وهما الحافة فوق الباب، لا هذه. مثال من الورشة: كشف الفني شريط العتبة لأن برغياً فيه دار بلا نهاية، فوجد تحته رملاً رطباً ومسحوقاً أبيض. الرمل يحبس الماء، والماء يأكل المعدن بصمت.",
+ "description_en": "The door sill (ATA 53) is the edge your foot crosses when you enter. The door is a large opening in a body that carries load with its skin, and the load goes round it in two posts, a member above and a member below. The sill is the lower member: bent sheet from the front post to the rear one that joins the outer skin to the edge of the floor, with a strip on it that bears shoes. Because it is at the bottom, what enters by the door gathers there: rain, sand and cleaning water, and the airframe handbook counts the area below doors among the places inspected with care for water damage and corrosion. Mind the name: the aircraft manual uses the two upper door sills when the aircraft is levelled sideways, and these are the edge above the door, not this one. Example from the workshop: the mechanic took off the sill strip because one of its screws turned without end, and under it he found damp sand and white powder. Sand holds water, and water eats metal in silence.",
+ "location_ar": "أسفل فتحة كل باب من بابي المقصورة، بين القائم الأمامي والقائم الخلفي، عند حافة الأرضية.",
+ "location_en": "At the bottom of the opening of each cabin door, between the front post and the rear post, at the edge of the floor.",
+ "mesh_nodes": [
+  "door_sill"
+ ],
+ "camera": {
+  "pos": [
+   0.64,
+   1.96,
+   2.12
+  ],
+  "target": [
+   0.07,
+   0.66,
+   0.48
+  ]
+ },
+ "explode": [
+  0,
+  -0.25,
+  0.2
+ ],
+ "inspection_ar": [
+  "ارفع ما يغطي العتبة ونظف الرمل، ثم ابحث عن تآكل عند البراغي والوصلات.",
+  "افحص الزاويتين حيث تلتقي العتبة بالقائمين: الشقوق تبدأ عند زوايا الفتحات.",
+  "تأكد أن الشريط العلوي ثابت وأن رؤوس براغيه غير بارزة.",
+  "مرر يدك على خط انضغاط حشوة الباب: انبعاج في الحافة يترك ممراً للماء."
+ ],
+ "inspection_en": [
+  "Lift what covers the sill and clean off the sand, then look for corrosion at the screws and joints.",
+  "Check the two corners where the sill meets the posts: cracks start at the corners of openings.",
+  "Make sure that the upper strip is firm and that its screw heads do not stand out.",
+  "Run your hand along the line where the door seal presses: a dent in the edge leaves a path for water."
+ ],
+ "pilot_notes_ar": [
+  "نظف حذاءك قبل الصعود، ولا تجر حقيبة على الحافة، ولا تقف عليها بكامل وزنك.",
+  "قبل إغلاق الباب انظر إلى العتبة: طرف حزام أو سماعة أو حصاة عليها يمنع الباب من الانطباق."
+ ],
+ "pilot_notes_en": [
+  "Clean your shoes before you climb in, do not drag a bag over the edge, and do not stand on it with your full weight.",
+  "Before you close the door look at the sill: a belt end, a headset or a stone on it stops the door from fitting."
+ ],
+ "related": [
+  "fuselage",
+  "cabin_door",
+  "door_post",
+  "door_seal",
+  "floor_panel",
+  "cabin_step"
+ ],
+ "lessons": [
+  "E043",
+  "E041",
+  "E160",
+  "E033",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-9; Chapter 6, p. 6-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-26; Section 8, p. 8-12"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-17; Section 8 (leveling)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل العتبة السفلى في 172S: صفيح مثني من قائم إلى قائم وعليه شريط واقٍ ببراغٍ.",
+   "reason": "الدليلان يذكران العتبتين العلويتين للبابين عند ضبط الاستواء، ولا يصفان الحافة السفلى. وجودها لازم لأن للباب فتحة لها حافة سفلى، أما شكلها وشريطها فاختيار في الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

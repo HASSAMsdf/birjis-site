@@ -1,0 +1,95 @@
+{
+ "id": "hydraulic_lifter",
+ "no": 280,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "الرافعة الهيدروليكية",
+ "name_en": "Hydraulic lifter",
+ "function_ar": "أسطوانة صغيرة بين نتوء الكامة وقضيب الدفع، تملأ نفسها بزيت المحرك فتلغي الفراغ وتعمل بهدوء.",
+ "function_en": "A small cylinder between the cam lobe and the pushrod that fills itself with engine oil, takes up the gap and works quietly.",
+ "description_ar": "الرافعة الهيدروليكية (Hydraulic lifter, ATA 72) تحل مشكلة قديمة: المحرك يتمدد حين يسخن، فيتغير الفراغ بين قطع الصمام. الفراغ الكبير يطرق ويتلف، وإذا انعدم الفراغ فقد يبقى الصمام مفتوحاً قليلاً. في داخل الرافعة مكبس صغير ونابض خفيف وصمام كروي. حين يكون الصمام مغلقاً يدفع النابض المكبس حتى يلامس القضيب، فيدخل زيت المحرك ويملأ الفراغ تحته. وحين يرفعها النتوء يُغلق الصمام الكروي ويُحبس الزيت، والزيت لا ينضغط، فتصير الرافعة كقطعة صلبة وتدفع القضيب. ويتسرب منها مقدار ضئيل في كل رفعة ثم يعوَّض، وبهذا تتبع تمدد المحرك وحدها بلا ضبط يومي. ولأنها تعتمد على الزيت فأي هواء أو وسخ فيها يُفقدها عملها: تطقطق وينقص رفع الصمام. ومدى تعويضها محدود، فقضيب بطول خاطئ يخرجها منه. مثال من الورشة: طقطقة عند أول تشغيل بعد وقوف طويل ثم تختفي. الرافعة فرغت وامتلأت؛ أما إن بقيت والزيت ساخن فالفحص واجب.",
+ "description_en": "The hydraulic lifter (ATA 72) solves an old problem: the engine expands when it is hot, so the gap between the valve's parts changes. A large gap knocks and does damage, and with no gap at all the valve may stay slightly open. Inside the lifter are a small plunger, a light spring and a ball valve. While the engine's valve is shut, the spring pushes the plunger until it touches the pushrod, and engine oil enters and fills the space under it. When the lobe raises the lifter, the ball valve closes and the oil is trapped; oil does not compress, so the lifter becomes like a solid piece and pushes the rod. A tiny amount leaks out at every lift and is then made up, and in this way it follows the engine's expansion by itself with no daily adjustment. Because it depends on oil, any air or dirt in it takes away its work: it ticks, and the valve's lift is reduced. Its range is limited, so a pushrod of the wrong length takes it out of that range. A shop example: a ticking at the first start after a long time parked, which then goes away. The lifter had emptied and then filled; but if it stays while the oil is hot, an inspection is due.",
+ "location_ar": "داخل علبة المرفق بين عمود الكامات وقضيب الدفع، رافعة لكل صمام. مرسومتان للأسطوانة الأمامية اليمنى.",
+ "location_en": "Inside the crankcase between the camshaft and the pushrod, one lifter for each valve. The two of the front right cylinder are drawn.",
+ "mesh_nodes": [
+  "hydraulic_lifter"
+ ],
+ "camera": {
+  "pos": [
+   2.1,
+   1.62,
+   0.36
+  ],
+  "target": [
+   1.86,
+   1.47,
+   0.05
+  ]
+ },
+ "explode": [
+  0,
+  0.05,
+  0.15
+ ],
+ "inspection_ar": [
+  "افحص الوجه الذي يلامس النتوء: حفر أو تقشر أو صدأ، ومعه النتوء نفسه.",
+  "عند الفك أبقِ أجزاء كل رافعة معاً ولا تخلط مكابس الرافعات، فكل زوج مطابَق.",
+  "نظّف ممرات الزيت والصمام الكروي؛ ذرة وسخ واحدة تمنعه من الإغلاق.",
+  "عند العَمرة يُفحص الخلوص والرافعة فارغة من الزيت كما في دليل الصانع، ويُصحح بطول القضيب."
+ ],
+ "inspection_en": [
+  "Inspect the face that touches the lobe for pits, flaking or rust, and the lobe itself with it.",
+  "At disassembly keep the parts of each lifter together and do not mix their plungers, because each pair is matched.",
+  "Clean the oil passages and the ball valve; a single speck of dirt keeps it from closing.",
+  "At overhaul the clearance is checked with the lifter empty of oil as in the manufacturer's manual, and corrected with the pushrod's length."
+ ],
+ "pilot_notes_ar": [
+  "طقطقة قصيرة بعد وقوف طويل معروفة، لكن راقب ضغط الزيت؛ وإن استمرت والزيت دافئ فأبلغ الصيانة.",
+  "الزيت الصحيح وتغييره في وقته هما كل ما تحتاجه الرافعة منك."
+ ],
+ "pilot_notes_en": [
+  "A short ticking after a long time parked is known, but watch the oil pressure; if it goes on with warm oil, tell maintenance.",
+  "The correct oil, changed on time, is all that the lifter needs from you."
+ ],
+ "related": [
+  "camshaft",
+  "cam_lobe",
+  "pushrod",
+  "crankcase",
+  "oil_filter"
+ ],
+ "lessons": [
+  "E066",
+  "E065",
+  "E086",
+  "E149",
+  "E107"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-20 – 1-21, Figure 1-30"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-35; p. 10-43"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-12, Figure 6-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في هذا المحرك رافعات هيدروليكية، ووجهها مستوٍ يلامس النتوء.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-20 و6-12 يصف الرافعة الهيدروليكية للمحركات المتقابلة عموماً، وبطاقة عمود الكامات تذكرها. نشرات الصانع تتحدث أيضاً عن رافعات ببكرات في محركات أحدث؛ النوع في محرك بعينه من رقمه التسلسلي."
+  },
+  {
+   "claim_ar": "أجزاء كل رافعة زوج مطابَق لا يُخلط.",
+   "reason": "ممارسة عَمرة معروفة؛ تُطابق مع دليل الصانع."
+  }
+ ]
+}

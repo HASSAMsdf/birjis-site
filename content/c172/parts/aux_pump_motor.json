@@ -1,0 +1,108 @@
+{
+ "id": "aux_pump_motor",
+ "no": 302,
+ "section": 1,
+ "group": "X",
+ "ata": "28",
+ "name_ar": "محرك المضخة المساعدة",
+ "name_en": "Auxiliary pump motor",
+ "function_ar": "محرك كهربائي صغير يدير المضخة المساعدة حين يشغلها الطيار من لوحة المفاتيح.",
+ "function_en": "A small electric motor that turns the auxiliary pump when the pilot switches it on at the switch panel.",
+ "description_ar": "محرك المضخة المساعدة (Auxiliary pump motor, ATA 28) يحول الكهرباء إلى دوران، فتعمل المضخة ولو كان محرك الطائرة واقفاً. ولهذا تصلح للتحضير قبل التشغيل، وتبقى احتياطاً إن تعطلت مضخة المحرك. والمحرك من نوع التيار المستمر في أبسط صوره: لفات على قلب حديدي مشقق يدور بين مغناطيسين، ومبدل على العمود تلامسه فرشاتان من الكربون فتصل إليه الكهرباء. وهو يعمل قرب الوقود، فمانع التسرب على عموده مهم: يفصل الوقود عن الأجزاء الكهربائية. ويأخذ المحرك تياره عبر مفتاح وقاطع دائرة، والقاطع الذي يقفز رسالة لا عائق: قد يكون المحرك علق أو سلكه احتك بالمعدن. وبرودته من الوقود المار بالمضخة، فتشغيله طويلاً بلا وقود يضره. مثال من الساحة: يضع الطيار المفتاح على التشغيل فلا يسمع أزيزاً ولا يتحرك مؤشر التدفق، وقاطع الدائرة في مكانه؛ فيوقف الرحلة، ويبدأ الفني بقياس الكهرباء عند وصلة المحرك.",
+ "description_en": "The auxiliary pump motor (ATA 28) turns electricity into rotation, so the pump works even when the airplane's engine is stopped. That is why it can prime before starting, and why it stays as a backup if the engine's pump fails. The motor is a direct-current one in its simplest form: windings on a slotted iron core turn between two magnets, and a commutator on the shaft is touched by two carbon brushes that bring it electricity. It works close to fuel, so the seal on its shaft matters: it keeps the fuel away from the electrical parts. The motor takes its current through a switch and a circuit breaker, and a breaker that pops is a message, not an obstacle: the motor may have jammed, or its wire may have rubbed on metal. It is cooled by the fuel passing through the pump, so running it for long without fuel harms it. A ramp example: the pilot sets the switch on, hears no hum and sees no movement of the flow indicator, and the circuit breaker is in; the flight is stopped, and the technician starts by measuring the electricity at the motor's connection.",
+ "location_ar": "داخل الجزء الأسطواني من المضخة المساعدة، تحت أرضية المقصورة في مقدمتها.",
+ "location_en": "Inside the cylindrical part of the auxiliary pump, under the forward cabin floor.",
+ "mesh_nodes": [
+  "aux_pump_motor"
+ ],
+ "camera": {
+  "pos": [
+   0.85,
+   0.71,
+   0.46
+  ],
+  "target": [
+   1.04,
+   0.56,
+   0.12
+  ]
+ },
+ "explode": [
+  -0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الأسلاك والوصلة وربط التأريض بحثاً عن احتكاك أو ارتخاء أو أثر حرارة.",
+  "استمع إليه: صوت خشن أو متقطع يسبق توقفه في الغالب.",
+  "ابحث عن وقود عند جهة المحرك أو من منفذ التصريف، فهو علامة تلف مانع العمود.",
+  "لا يُفتح المحرك في الطائرة؛ يُستبدل أو يُرسل إلى ورشة مرخصة حسب دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Inspect the wires, the connection and the ground bond for rubbing, looseness or signs of heat.",
+  "Listen to it: a rough or broken sound often comes before it stops.",
+  "Look for fuel on the motor's side or from the drain opening; it is a sign that the shaft seal has failed.",
+  "The motor is not opened on the airplane; it is replaced, or sent to a certificated shop, according to the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "قبل التشغيل استمع إلى صوت المضخة وراقب مؤشر تدفق الوقود: معاً يؤكدان أنها تعمل.",
+  "لا تتركها تعمل طويلاً والمحرك واقف والخليط غني، فقد يغرق المحرك.",
+  "قاطع دائرة قفز لا يُعاد إلا كما يقول دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Before starting, listen for the pump and watch the fuel flow indicator: together they confirm that it works.",
+  "Do not leave it running for long with the engine stopped and the mixture rich; the engine may flood.",
+  "A circuit breaker that has popped is reset only as your airplane's manual says."
+ ],
+ "related": [
+  "aux_fuel_pump",
+  "aux_pump_vanes",
+  "fuel_reservoir_tank",
+  "engine_fuel_pump"
+ ],
+ "lessons": [
+  "E076",
+  "E092",
+  "E074",
+  "P020",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Figure 7-6, p. 7-27 – 7-27B"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Auxiliary Fuel Pump Operation, p. 7-39 – 7-41"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-9"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 14, p. 14-31"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-35, p. 8-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المحرك من نوع التيار المستمر بمغناطيسين وفرشاتين.",
+   "reason": "الدليل يثبت مضخة كهربائية ومخططه يرسم محركاً أسطوانياً بجانب المضخة؛ ما في داخله شكل عام لمحرك صغير. يُطابق مع دليل صانع المضخة."
+  },
+  {
+   "claim_ar": "المحرك يبرده الوقود المار بالمضخة، وله مانع تسرب بمنفذ تصريف.",
+   "reason": "فهم عام لهذا النوع من المضخات؛ لا مصدر عام يثبته لهذه المضخة."
+  },
+  {
+   "claim_ar": "المحرك خلف رأس المضخة لا أمامه.",
+   "reason": "لا مصدر عام يبين اتجاه تركيب المضخة؛ اختيار في الرسم."
+  }
+ ]
+}

@@ -24,6 +24,7 @@ export function materials() {
     glass: new THREE.MeshStandardMaterial({ color: 0x223040, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.38, depthWrite: false, name: "glass" }),
     metal: new THREE.MeshStandardMaterial({ color: 0xc3c8ce, roughness: 0.3, metalness: 1, name: "metal" }),                 // bare aluminium and steel
     plate: new THREE.MeshStandardMaterial({ color: 0xe2e5e9, roughness: 0.45, metalness: 0.1, name: "plate" }),               // small covers and fairings in the body colour (they are not on the painted skin's detail sheet)
+    pale: new THREE.MeshStandardMaterial({ color: 0xe2e5e9, roughness: 0.45, metalness: 0.1, name: "pale" }),                 // the same on a part inside: the inside view turns the body colour to glass, and this stays solid
     dark: new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.55, metalness: 0.3, name: "dark" }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.93, metalness: 0, name: "rubber" }),              // tyres
     interior: new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.8, metalness: 0.05, name: "interior" }),
@@ -509,7 +510,7 @@ function addDetails(A) {
   const { part, parts, root, twins } = A, find = (n) => root.getObjectByName(n), G = (p) => (typeof p === "string" ? parts.get(p) || find(p) : p);
   root.updateMatrixWorld(true);
   const toFrame = (o) => { const inv = o.matrixWorld.clone().invert(); return (g) => g.applyMatrix4(inv); };
-  const put = (g, meshes, to) => { for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(to(geo), mat); me.name = name || g.name + "_mesh"; me.castShadow = !g.userData.internal; g.add(me); } g.updateMatrixWorld(true); return g; };
+  const put = (g, meshes, to) => { for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(to(geo), g.userData.internal && mat === A.M.plate ? A.M.pale : mat); me.name = name || g.name + "_mesh"; me.castShadow = !g.userData.internal; g.add(me); } g.updateMatrixWorld(true); return g; };
   // a new part mounted on `on` (a part id, or the name of a group such as the pivot "aileron_r"). always: big enough to be drawn in every view
   const detail = (id, on, meshes, o = {}) => { const host = G(on); if (!host) throw new Error(`parts: ${id} is mounted on ${on}, which is not there`);
     const g = part(id, [], { ...o, parent: host }); g.userData.detail = !o.always; g.updateMatrixWorld(true); return put(g, meshes, toFrame(g)); };
@@ -523,8 +524,10 @@ function addDetails(A) {
   const onBody = (g, X, H, side, lift = 0) => { const p = skinP(X, H, side), n = skinN(X, H, side); return g.clone().applyMatrix4(frame(n, [1, 0, 0]).setPosition(p[0] + n[0] * lift, p[1] + n[1] * lift, p[2] + n[2] * lift)); };
   const onWing = (g, z, u, s, lift = 0) => { const a = wingPt(z, Math.max(0.001, u - 0.02), s), b = wingPt(z, u + 0.02, s), t = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], p = wingPt(z, u, s), n = new THREE.Vector3().crossVectors(V(0, 0, 1), V(...t)).normalize(); if (n.y * s < 0) n.negate();
     return g.clone().applyMatrix4(frame([n.x, n.y, n.z], t).setPosition(p[0] + n.x * lift, p[1] + n.y * lift, p[2] + n.z * lift)); };
+  // a better shape for a part the model drew as a plain body: geo in the aircraft's axes, put on the mesh that is there (same mesh, name, material and origin: what turns or slides keeps its centre)
+  const redraw = (id, geo, name = id + "_mesh") => { const host = G(id), me = host && host.children.find((o) => o.isMesh && o.name === name); if (!me) throw new Error(`parts: redraw ${id}: no mesh ${name}`); me.updateMatrixWorld(true); me.geometry.dispose(); me.geometry = toFrame(me)(geo); me.userData.redrawn = true; return me; };
   const both = (f) => merge([f(1), f(-1)]), under = (o, g) => { for (let q = o; q; q = q.parent) if (q.userData.part_id) return q === g; return false; };   // o is a shape of g itself, not of a part mounted on g
-  const K = { ...A, THREE, V, HP, rad, lerp, clamp, steps, tab, solid, solids, sec, body, sweep, lathe, foil, ribbon, ringSoup, outward, box, pad, cyl, ball, tube, at, merge, seamBox, wingAt, wingSt, wingPt, skinP, skinN, sectionAt, halfAt, mx, HUB, FW, TAILX, ZR, ZT, ZE, AF, DOOR, SILL, RSW, RWX, WS0, WS1, TOP, BOT, nacaT, nacaC, find, detail, pair, adopt, onBody, onWing, both };
+  const K = { ...A, THREE, V, HP, rad, lerp, clamp, steps, tab, solid, solids, sec, body, sweep, lathe, foil, ribbon, ringSoup, outward, box, pad, cyl, ball, tube, at, merge, seamBox, wingAt, wingSt, wingPt, skinP, skinN, sectionAt, halfAt, mx, HUB, FW, TAILX, ZR, ZT, ZE, AF, DOOR, SILL, RSW, RWX, WS0, WS1, TOP, BOT, nacaT, nacaC, CYL, find, detail, pair, adopt, redraw, onBody, onWing, both };
   for (const f of DETAILS) f(K);
   // where to look at a part and how big one piece of it is: [x, y, z, diagonal] of one of its pieces (a part may be several alike along the wing), on the right side when it has one
   root.updateMatrixWorld(true);

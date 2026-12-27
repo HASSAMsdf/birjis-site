@@ -1,0 +1,112 @@
+{
+ "id": "baffle_seal",
+ "no": 347,
+ "section": 1,
+ "group": "AA",
+ "ata": "71",
+ "name_ar": "شريط إحكام عوارض التبريد",
+ "name_en": "Baffle seal",
+ "function_ar": "شريط مطاطي على الحافة العليا لعوارض التبريد، يسد الفرجة بينها وبين غطاء المحرك فلا يهرب الهواء.",
+ "function_en": "A rubber strip along the upper edge of the cooling baffles that closes the gap to the cowling so that the air cannot escape.",
+ "description_ar": "شريط إحكام عوارض التبريد (Baffle seal, ATA 71) شريط مرن يمتد على الحافة العليا للصفائح المحيطة بالمحرك، من الجانبين ومن الخلف. المحرك يهتز على وسائده والغطاء ثابت على جسم الطائرة، فلا يجوز أن تلامس الصفيحة الغطاء. وتبقى بينهما فرجة يسدها هذا الشريط، لأنه ينحني ولا ينكسر. وفائدته في طريقة التبريد نفسها: الهواء الداخل من الفتحتين الأماميتين يتجمع فوق المحرك بضغط أعلى، ويجب أن ينزل من بين زعانف الأسطوانات. فإذا وجد فرجة فوق الصفيحة هرب منها إلى الخلف دون أن يبرّد شيئاً. والضغط يساعد الشريط الصحيح، فهو يدفعه على باطن الغطاء. أما الشريط المطوي في الاتجاه المعاكس فيفتحه الضغط بدل أن يغلقه. مثال من الورشة: بعد تركيب الغطاء ارتفعت حرارة الأسطوانتين الخلفيتين. رفع الفني الغطاء فوجد شريط الخلف انقلب تحته عند التركيب. عدّله، ثم مرّر يده على الحافة كلها قبل الإغلاق.",
+ "description_en": "The baffle seal (ATA 71) is a flexible strip that runs along the upper edge of the sheets round the engine, on both sides and at the rear. The engine shakes on its rubber mounts while the cowling is fixed to the airframe, so the sheet must not touch the cowling. A gap is left between them, and this strip closes it, because it bends and does not break. Its use lies in the way the cooling works: the air that enters by the two front openings gathers above the engine at a higher pressure, and it has to go down between the fins of the cylinders. If it finds a gap above the sheet it escapes to the rear without cooling anything. The pressure helps a strip that lies correctly, because it pushes it against the inside of the cowling. A strip folded the other way is opened by the pressure instead of closed. A shop example: after the cowling had been fitted the two rear cylinders ran hotter. The technician lifted the cowling and found that the rear strip had folded under it. He set it right, then ran his hand along the whole edge before closing.",
+ "location_ar": "على الحافة العليا للعوارض يميناً ويساراً وخلف الأسطوانات الخلفية، ملاصقاً لباطن غطاء المحرك العلوي. الجهة الأمامية مفتوحة لدخول الهواء.",
+ "location_en": "On the upper edge of the baffles on the right, on the left and behind the rear cylinders, against the inside of the upper cowling. The front is open for the air to enter.",
+ "mesh_nodes": [
+  "baffle_seal"
+ ],
+ "camera": {
+  "pos": [
+   2.88,
+   2.6,
+   1.47
+  ],
+  "target": [
+   1.78,
+   1.49,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "مرّر يدك على الشريط كله: ابحث عن شق أو قطعة ناقصة أو مطاط تصلب.",
+  "تأكد أنه ينحني نحو جهة الضغط العالي، أي فوق الأسطوانات، لا نحو الخلف.",
+  "انظر إلى باطن الغطاء: خط احتكاك متصل يعني تلامساً جيداً، وانقطاعه يدل على مكان الفرجة.",
+  "افحص مسامير تثبيته وحافة الصفيحة تحتها بحثاً عن شقوق.",
+  "بعد تركيب الغطاء انظر من الفتحتين الأماميتين بمصباح: قد ترى الشريط المطوي قبل أن يسخن المحرك."
+ ],
+ "inspection_en": [
+  "Run your hand along the whole strip: look for a tear, a missing piece or rubber that has hardened.",
+  "Make sure that it bends toward the high-pressure side, which is above the cylinders, and not toward the rear.",
+  "Look at the inside of the cowling: an unbroken rubbing line means good contact, and a break in it shows where the gap is.",
+  "Inspect its rivets and the edge of the sheet under them for cracks.",
+  "After the cowling is fitted look in at the two front openings with a lamp: you may see a folded strip before the engine runs hot."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر من فتحتي التبريد: شريط متدلٍ أو قطعة مطاط سائبة تُبلّغ للصيانة قبل الطيران.",
+  "لا أبواب تبريد في هذه الطائرة تفتحها بيدك. إذا سخن المحرك في الصعود فوسائلك سرعة أكبر وخليط أغنى وقدرة أقل.",
+  "حرارة ارتفعت بعد صيانة رُفع فيها الغطاء معلومة مهمة: اذكرها كما هي للفني."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look in at the cooling openings: a hanging strip or a loose piece of rubber is reported to maintenance before flight.",
+  "This aircraft has no cowl flaps for you to open. If the engine heats in the climb your means are more speed, a richer mixture and less power.",
+  "A temperature that rose after maintenance in which the cowling was off is important information: tell it to the technician as it is."
+ ],
+ "related": [
+  "cowling_baffling",
+  "intercylinder_baffle",
+  "cylinder_assembly",
+  "engine_mount_isolator",
+  "oil_cooler",
+  "cht_probe"
+ ],
+ "lessons": [
+  "E070",
+  "E106",
+  "E013",
+  "P069",
+  "E151"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-35 – 6-37, Figures 6-55 and 6-57 (cowl panel air seal)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cooling System, p. 7-36"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Cooling System, p. 7-23"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على عوارض 172S شريط إحكام مطاطي يلامس باطن الغطاء.",
+   "reason": "دليل معلومات الطائرة لا يذكر هذه القطعة؛ وصفها من كتاب FAA العام لمحركات الطائرات. يُطابق وجودها وشكلها ومادتها مع كتالوج قطع الصانع، ولم نستطع فتحه من هنا."
+  },
+  {
+   "claim_ar": "الشريط مثبت على حافة العوارض بمسامير برشام.",
+   "reason": "PP ص 6-36 يصف مانعاً مطاطياً مثبتاً على ضلع في لوح الغطاء، لا على العارضة. الرسم يتبع العادة في محركات من هذا النوع؛ يُطابق مع صورة أو كتالوج القطع."
+  },
+  {
+   "claim_ar": "الشريط ينحني نحو جهة الضغط العالي، والمقلوب يفتحه الضغط.",
+   "reason": "استنتاج من فرق الضغط وممارسة ورش عامة؛ لا جملة صريحة في PP ص 6-36."
+  },
+  {
+   "claim_ar": "خط الاحتكاك على باطن الغطاء دليل تلامس.",
+   "reason": "ممارسة ورشة عامة لم تُربط بصفحة."
+  },
+  {
+   "claim_ar": "إذا سخن المحرك في الصعود: سرعة أكبر وخليط أغنى وقدرة أقل.",
+   "reason": "قاعدة عامة معروفة؛ خطوات هذه الطائرة من دليل الطيران وحده."
+  }
+ ]
+}

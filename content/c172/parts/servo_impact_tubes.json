@@ -1,0 +1,97 @@
+{
+ "id": "servo_impact_tubes",
+ "no": 308,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "أنابيب ضغط الصدم",
+ "name_en": "Servo impact tubes",
+ "function_ar": "أنابيب رفيعة تواجه الهواء الداخل فتأخذ ضغطه كاملاً وتنقله إلى أحد وجهي غشاء الهواء.",
+ "function_en": "Thin tubes that face the incoming air, take its full pressure and carry it to one face of the air diaphragm.",
+ "description_ar": "أنابيب ضغط الصدم (Servo impact tubes, ATA 73) أنابيب معدنية رفيعة داخل فوهة وحدة التحكم بالوقود والهواء، تميل من الجدار نحو الداخل وتواجه فتحاتها الهواء القادم. حين يصطدم الهواء بالفتحة يقف عندها فيضاف ضغط حركته إلى ضغطه، ولهذا يكون الضغط داخل الأنبوب أعلى من الضغط عند الجدار. وهي فكرة أنبوب البيتوت نفسها. ينتقل هذا الضغط في ممرات داخل الجسم إلى أحد وجهي غشاء الهواء، ويقابله على الوجه الآخر الضغط المنخفض عند خصر الفنتوري. فالأنابيب تعطي الطرف العالي من القياس، والفنتوري يعطي الطرف المنخفض. ويسمي دليل الطائرة مثل هذه الأنابيب أنابيب مرجع الهواء للحقن، ويذكر حالة نادرة جداً يسدها فيها الجليد فتهبط القدرة. مثال من الهنجر: يعمل المحرك بخشونة بعد تركيب صندوق الهواء. ينزل الفني الصندوق فيجد قطعة من حشية قديمة عالقة على فتحة أحد الأنابيب.",
+ "description_en": "The servo impact tubes (ATA 73) are thin metal tubes inside the mouth of the fuel/air control unit; they lean inward from the wall and their openings face the oncoming air. When the air strikes the opening it stops there, and the pressure of its motion is added to its own pressure, which is why the pressure inside the tube is higher than at the wall. It is the same idea as the pitot tube. This pressure travels through passages in the body to one face of the air diaphragm, and the low pressure of the venturi's throat meets it on the other face. So the tubes give the high end of the measurement and the venturi gives the low end. The airplane's manual calls such tubes the air reference tubes of the fuel injection, and mentions an extremely rare case in which ice blocks them and power falls. A hangar example: the engine runs rough after the air box was fitted. The technician takes the box down and finds a piece of old gasket stuck on the opening of one of the tubes.",
+ "location_ar": "داخل فوهة وحدة التحكم بالوقود والهواء تحت المحرك، أمام خصر الفنتوري.",
+ "location_en": "Inside the mouth of the fuel/air control unit under the engine, ahead of the venturi's throat.",
+ "mesh_nodes": [
+  "servo_impact_tubes"
+ ],
+ "camera": {
+  "pos": [
+   2.23,
+   1.21,
+   0.19
+  ],
+  "target": [
+   1.87,
+   1.09,
+   0
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "عند إنزال صندوق الهواء انظر بضوء إلى كل فتحة: يجب أن تكون مفتوحة ونظيفة.",
+  "تأكد أن الأنابيب ثابتة في الجدار وغير مثنية؛ ميلها جزء من القياس.",
+  "لا تُدخل سلكاً ولا تنفخ هواء مضغوطاً فيها؛ خلفها غشاء رقيق.",
+  "غطِّ فوهة الوحدة كلما بقيت مفتوحة."
+ ],
+ "inspection_en": [
+  "When the air box is taken down, look at every opening with a light: it must be open and clean.",
+  "Make sure that the tubes are firm in the wall and not bent; their angle is part of the measurement.",
+  "Do not push a wire into them or blow compressed air through them; there is a thin diaphragm behind them.",
+  "Cover the mouth of the unit whenever it is left open."
+ ],
+ "pilot_notes_ar": [
+  "الطيران في ظروف التجمد ممنوع لهذه الطائرة. إذا دخلتها بلا قصد فاخرج منها أولاً واتبع القائمة.",
+  "هبوط غير مفسَّر في القدرة أثناء التجمد قد يكون من جليد على المرشح، ونادراً جداً على هذه الأنابيب. يطلب الدليل عندها ضبط الخانق ثم الخليط للحصول على أعلى دورات."
+ ],
+ "pilot_notes_en": [
+  "Flight in icing conditions is prohibited for this airplane. If you enter them by accident, get out first and follow the checklist.",
+  "An unexplained fall in power during icing may come from ice on the filter and, extremely rarely, on these tubes. The manual then calls for setting the throttle and after it the mixture for the highest RPM."
+ ],
+ "related": [
+  "fuel_air_control_unit",
+  "servo_venturi",
+  "servo_air_diaphragm",
+  "air_box",
+  "induction_air_filter"
+ ],
+ "lessons": [
+  "E077",
+  "E079",
+  "P049"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-21 and 2-22, Figures 2-31 and 2-32"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-29"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3, pp. 3-9 and 3-18"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وحدة التحكم في محرك هذه الطائرة من النوع الذي يقيس الهواء بفنتوري وأنابيب صدم وغشاءين وصمام كروي.",
+   "reason": "دليل الطائرة يسمي الوحدة ويقول إنها تناسب الوقود مع الهواء (NAV3-IM ص 7-36)، ويسميها servo (ص 7-31)، ويذكر أنابيب مرجع الهواء (ص 3-29)، ولا يشرح داخلها. الشرح من PP الفصل 2 لهذا النوع عموماً. يُؤكَّد من كتالوج قطع المحرك وكتالوج قطع الوحدة."
+  },
+  {
+   "claim_ar": "في المجسم ثلاثة أنابيب: من اليمين ومن اليسار ومن الأسفل.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. العدد من صورة المصدر Figure 2-32 وحدها. نص المصدر لا يذكر عدداً، ولذلك لا تذكره البطاقة."
+  },
+  {
+   "claim_ar": "الهواء المضغوط قد يؤذي الغشاء خلف الأنابيب.",
+   "reason": "استنتاج من ترتيب الممرات، ولا صفحة بين مصادرنا تقوله؛ يُطابق مع تعليمات صانع الوحدة."
+  }
+ ]
+}

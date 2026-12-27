@@ -1,0 +1,95 @@
+{
+ "id": "cylinder_base_nut",
+ "no": 264,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "صامولة قاعدة الأسطوانة",
+ "name_en": "Cylinder base nut",
+ "function_ar": "تشد شفة الأسطوانة على علبة المرفق عبر جاويط، ومع أخواتها تحمل قوة الاحتراق كلها.",
+ "function_en": "It clamps the cylinder flange to the crankcase through a stud, and with the others it carries the whole force of combustion.",
+ "description_ar": "صامولة قاعدة الأسطوانة (Cylinder base nut, ATA 72) واحدة من مجموعة صواميل تحيط بشفة البرميل. في كل شوط قدرة يدفع الغاز الرأس إلى الخارج بالقوة نفسها التي يدفع بها المكبس، وهذه الصواميل والجاويطات تحتها هي التي تمنع الأسطوانة من ترك العلبة. وسر سلامتها أن يكون الشد متساوياً. فإذا ارتخت واحدة أخذت جاراتها حملها، فتتعب وتنكسر واحدة بعد أخرى، وقد تنتهي السلسلة بخروج الأسطوانة من مكانها. لذلك تُشد بالتدريج وبترتيب متقابل كما في دليل الصانع، على سطح نظيف مستوٍ، ثم تُؤمّن بالطريقة المحددة. ولا يوضع تحتها حاجز تبريد أو حامل أو أي شيء لم يذكره الدليل، لأن ما ينضغط تحت الصامولة مع الزمن يضيّع شدها. وبين الشفة والعلبة حلقة تمنع تسرب الزيت. مثال من الورشة: زيت حول قاعدة أسطوانة بعد تركيبها بأسابيع. لا يشد الفني الصامولة القريبة وحدها، بل يعد الأمر إنذاراً ويراجع شد القاعدة كلها كما في الدليل.",
+ "description_en": "The cylinder base nut (ATA 72) is one of a set of nuts round the barrel's flange. In every power stroke the gas pushes the head outward with the same force with which it pushes the piston, and these nuts and the studs under them are what keeps the cylinder from leaving the case. Their safety depends on even tightness. If one loosens, its neighbours take its load, and they tire and break one after another; the chain may end with the cylinder coming off. So they are tightened gradually and in an opposite order as in the manufacturer's manual, on a clean and flat surface, and then secured by the method specified. No baffle, bracket or anything else that the manual does not mention is put under them, because what is squeezed under a nut in time takes away its tightness. Between the flange and the case is a ring that stops oil leaking. A shop example: there is oil round the base of a cylinder some weeks after it was installed. The technician does not tighten only the nearest nut; he treats it as a warning and checks the tightness of the whole base as in the manual.",
+ "location_ar": "حول شفة قاعدة كل أسطوانة، على جانب علبة المرفق.",
+ "location_en": "Round the base flange of each cylinder, on the side of the crankcase.",
+ "mesh_nodes": [
+  "cylinder_base_nut"
+ ],
+ "camera": {
+  "pos": [
+   2.1,
+   1.61,
+   0.53
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.13
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.16
+ ],
+ "inspection_ar": [
+  "انظر إلى كل صامولة وأداة تأمينها، وإلى أثر حركة أو معدن مسحوق أو زيت حول الشفة.",
+  "بعد تركيب أسطوانة تُشد الصواميل بالترتيب والمراحل التي في دليل الصانع، ويُسجّل ذلك.",
+  "عند الخلع نظّف الجاويطات وافحصها: شق أو أسنان تالفة أو ارتخاء في العلبة.",
+  "إذا وُجد جاويط مكسور فافحص جيرانه أيضاً، فقد حملت حمله قبل أن يُكتشف.",
+  "لا تضع تحت الصامولة حاجزاً أو حاملاً، ولا تستبدلها بنوع ذاتي القفل لم يحدده الصانع."
+ ],
+ "inspection_en": [
+  "Look at every nut and its locking device, and for signs of movement, metal powder or oil round the flange.",
+  "After a cylinder is installed the nuts are tightened in the order and the stages given in the manufacturer's manual, and this is recorded.",
+  "At removal clean the studs and inspect them: a crack, damaged threads or looseness in the case.",
+  "If a stud is found broken, inspect its neighbours too, because they carried its load before it was found.",
+  "Do not put a baffle or a bracket under the nut, and do not replace it with a self-locking type that the manufacturer did not specify."
+ ],
+ "pilot_notes_ar": [
+  "زيت جديد أسفل المحرك أو اهتزاز لم تعرفه من قبل يُبلَّغ عنه قبل الرحلة التالية؛ قاعدة الأسطوانة من الأماكن التي تُفحص.",
+  "أول رحلة بعد تبديل أسطوانة تُنفذ كما تحدد الصيانة، ثم يُفحص المحرك من جديد."
+ ],
+ "pilot_notes_en": [
+  "Fresh oil under the engine, or a vibration you have not known before, is reported before the next flight; the cylinder base is one of the places that are checked.",
+  "The first flight after a cylinder change is flown as maintenance directs, and then the engine is inspected again."
+ ],
+ "related": [
+  "cylinder_assembly",
+  "cylinder_barrel",
+  "crankcase",
+  "crankcase_through_bolt"
+ ],
+ "lessons": [
+  "E031",
+  "E066",
+  "E063",
+  "E028"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-7; par. 8-9"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-41 – 10-43"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد صواميل القاعدة وتوزيعها ومقاسها في المجسّم.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ العدد والتوزيع اختيار للرسم ولا يذكره النص؛ وبعضها قد يكون على أطراف براغي العلبة الطويلة."
+  },
+  {
+   "claim_ar": "أول رحلة بعد تبديل أسطوانة لها تعليمات من الصيانة، ثم يُعاد الفحص.",
+   "reason": "ممارسة عامة معروفة؛ تعليمات صانع هذا المحرك لم تُفتح من هذا الجهاز."
+  }
+ ]
+}

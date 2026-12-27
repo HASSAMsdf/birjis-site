@@ -1,0 +1,111 @@
+{
+ "id": "brake_piston",
+ "no": 396,
+ "section": 1,
+ "group": "DD",
+ "ata": "32",
+ "name_ar": "مكبس المكبح",
+ "name_en": "Brake piston",
+ "function_ar": "قطعة معدنية مستديرة داخل الكالبر: يدفعها ضغط السائل، فتدفع البطانة نحو القرص الدوار.",
+ "function_en": "A round metal piece inside the caliper: the fluid pressure pushes it, and it pushes the lining toward the turning disc.",
+ "description_ar": "مكبس المكبح (Brake piston, ATA 32) هو المكان الذي يصير فيه ضغط السائل قوة. يجلس في أسطوانة محفورة في جسم الكالبر، ووجهه على صفيحة الضغط التي تحمل البطانة. وقوته هي ضغط السائل مضروباً في مساحة ظهره، ولهذا يُجعل مكبس العجلة عادةً أعرض من مكبس الأسطوانة الرئيسية: قدم الطيار تدفع مكبساً صغيراً، فيدفع السائل مكبساً أكبر. ومشواره قصير، لا يزيد على الفراغ بين البطانة والقرص، لكنه يخرج من أسطوانته أكثر كلما رقّت البطانة. وحوله أخدود فيه حلقة إحكام تمنع السائل من المرور بجانبه. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر ما يُفحص فيه عند التفكيك: التآكل، والخدوش، والحواف الناتئة، والاهتراء بالقياس، والعازل الحراري إن وُجد. والسبب مفهوم: جدار خشن يقطع الحلقة ويعيق الحركة. مثال من الورشة: بطانة واحدة رقّت قبل الأخرى، وعند الفك يظهر على جانب المكبس خط تآكل كان يبطئ رجوعه بعد كل فرملة.",
+ "description_en": "The brake piston (ATA 32) is the place where the pressure of the fluid becomes a force. It sits in a cylinder bored in the body of the caliper, with its face on the pressure plate that carries the lining. Its force is the pressure of the fluid multiplied by the area of its back, and that is why the piston at the wheel is usually made wider than the piston of the master cylinder: the pilot's foot pushes a small piston, and the fluid pushes a larger one. Its stroke is short, no more than the gap between the lining and the disc, but it comes further out of its cylinder as the lining gets thinner. Around it is a groove with a sealing ring that stops the fluid from passing beside it. The airframe handbook says in its thirteenth chapter what is inspected on it when the brake is apart: corrosion, scratches, burrs, wear by measurement, and the heat insulator if there is one. The reason is clear: a rough wall cuts the ring and hinders the movement. A workshop example: one lining became thin before the other, and when the brake was taken apart there was a line of corrosion on the side of the piston that slowed its return after every braking.",
+ "location_ar": "داخل الكالبر في كل عجلة رئيسية، في الجهة القريبة من البدن، بين حجرة السائل وصفيحة الضغط.",
+ "location_en": "Inside the caliper of each main wheel, on the side nearer the fuselage, between the fluid chamber and the pressure plate.",
+ "mesh_nodes": [
+  "brake_piston"
+ ],
+ "camera": {
+  "pos": [
+   0.36,
+   0.37,
+   0.94
+  ],
+  "target": [
+   0.03,
+   0.25,
+   1.17
+  ]
+ },
+ "explode": [
+  0.32,
+  0.1,
+  0.085
+ ],
+ "inspection_ar": [
+  "قبل التفكيك ابحث عن رطوبة بين الكالبر وصفيحة الضغط: السائل هناك جاء من حول المكبس.",
+  "بعد التفكيك نظّف المكبس وافحص جداره وأخدوده: تآكل، وخدوش، وحواف ناتئة.",
+  "قس المكبس وأسطوانته وقارنهما بحدود دليل المكبح، وابحث عن الشقوق في جسم الكالبر بالطريقة التي يحددها.",
+  "إن كان على وجه المكبس عازل حراري فتأكد أنه غير مشقوق وأن سماكته ضمن الحد.",
+  "بعد التجميع أخرج الهواء من السائل، وجرّب المكبح، وتأكد من غياب التسرب ومن أن العجلة تدور حرة بعد رفع القدم."
+ ],
+ "inspection_en": [
+  "Before taking it apart, look for dampness between the caliper and the pressure plate: fluid there has come from around the piston.",
+  "After taking it apart, clean the piston and inspect its wall and its groove: corrosion, scratches and burrs.",
+  "Measure the piston and its cylinder and compare them with the limits in the brake's manual, and look for cracks in the body of the caliper by the method it specifies.",
+  "If there is a heat insulator on the face of the piston, make sure it is not cracked and that its thickness is within the limit.",
+  "After assembly, remove the air from the fluid, try the brake, and make sure there is no leak and that the wheel turns freely after the foot is lifted."
+ ],
+ "pilot_notes_ar": [
+  "جرّب المكبحين عند أول حركة: استجابة ضعيفة في جهة واحدة قد تعني مكبساً لا يتحرك أو سائلاً يتسرب حوله.",
+  "مكبح يجرّ أو يصدر ضجيجاً من علامات قرب العطل التي يذكرها دليل المعلومات؛ توقف وأبلغ الصيانة.",
+  "بعد فرملة شديدة اترك المكابح تبرد قبل ضبط فرامل الوقوف، فالحرارة تنتقل من القرص إلى المكبس والسائل."
+ ],
+ "pilot_notes_en": [
+  "Try both brakes at the first movement: a weak response on one side may mean a piston that does not move or fluid leaking around it.",
+  "A brake that drags or makes noise is one of the signs of coming failure that the information manual names; stop and tell maintenance.",
+  "After heavy braking, let the brakes cool before you set the parking brake, because the heat passes from the disc to the piston and the fluid."
+ ],
+ "related": [
+  "disc_brake",
+  "brake_caliper",
+  "brake_lining",
+  "brake_piston_seal",
+  "master_cylinder_piston"
+ ],
+ "lessons": [
+  "E060",
+  "E033",
+  "E014",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22, 7-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44 – 13-45, 13-70 – 13-73"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7 f, g"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكبس واحد في كالبر كل عجلة، وشكله وقطره وموضع أخدوده كما في المجسم.",
+   "reason": "دليل المعلومات يقول إن المكبح بقرص واحد يعمل بالسائل ولا يذكر عدد المكابس، وكتاب هيكل الطائرة (Chapter 13) يرسم مكبحاً من النوع نفسه بمكبسين. اختيار في الرسم يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "مكبس العجلة أعرض من مكبس الأسطوانة الرئيسية في 172S.",
+   "reason": "قاعدة عامة في المكابح الهيدروليكية؛ لا مصدر عام يعطي القطرين لهذا الطراز."
+  },
+  {
+   "claim_ar": "خط التآكل على المكبس يبطئ رجوعه فترقّ بطانة قبل الأخرى.",
+   "reason": "استنتاج من نقاط الفحص في كتاب هيكل الطائرة (Chapter 13)؛ لا نص عام يقوله بهذه الصيغة."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "window_hinge",
+ "no": 457,
+ "section": 1,
+ "group": "GG",
+ "ata": "56",
+ "name_ar": "مفصلة الشباك المفتوح",
+ "name_en": "Openable window hinge",
+ "function_ar": "مفصلة صغيرة تربط إطار الشباك المفتوح بحافة فتحته في الباب، فيدور إلى الخارج.",
+ "function_en": "A small hinge that joins the frame of the openable window to the edge of its opening in the door, so that it swings outwards.",
+ "description_ar": "مفصلة الشباك المفتوح (Openable window hinge, ATA 56) تحمل شباك الباب حين يُفتح. قائمة المعدات في دليل الطائرة تسمي شباكي البابين شباكين بمفصلات، ويشرح الدليل بقية القصة: مزلاج على الحافة السفلى يمسك الشباك مغلقاً، وذراع بنابض تدفعه إلى الخارج وتبقيه مفتوحاً. ومن المزلاج السفلي والحركة إلى الخارج نفهم أن المفصلة في الجهة المقابلة، أي عند الحافة العليا. وحين يكون الشباك مفتوحاً في الطيران يرفعه الهواء ويهزه، فيصبح حمله على مفصلة صغيرة وبراغيها. وإطار الشباك يمسك بلاستيكاً، لذلك كل برغي قريب من حافته يُشد بحذر. مثال من الساحة: في يوم حار سار الطالب والشباك مفتوح، وكان يسمع نقراً مع كل اهتزاز. ظن أنها الذراع. حين أمسك الإطار من أعلاه وحركه رأى أن المفصلة نفسها تتحرك على الباب، فأغلق الشباك وسجل الملاحظة.",
+ "description_en": "The openable window hinge (ATA 56) carries the door window when it is open. The equipment list in the aircraft manual calls the windows of the two doors hinged windows, and the manual tells the rest of the story: a latch on the lower edge holds the window closed, and an arm with a spring pushes it outwards and keeps it open. From the lower latch and the outward movement we understand that the hinge is on the opposite side, at the upper edge. When the window is open in flight the air lifts it and shakes it, and its load comes on a small hinge and its screws. The window frame holds plastic, so every screw near its edge is tightened with care. Example from the ramp: on a hot day the student taxied with the window open and heard a clicking with every shake. He thought it was the arm. When he held the frame at its top and moved it he saw that the hinge itself was moving on the door, so he closed the window and recorded the remark.",
+ "location_ar": "على الحافة العليا لشباك كل باب من بابي المقصورة، بين إطار الشباك والباب.",
+ "location_en": "On the upper edge of the window in each cabin door, between the window frame and the door.",
+ "mesh_nodes": [
+  "window_hinge"
+ ],
+ "camera": {
+  "pos": [
+   0.37,
+   1.85,
+   0.87
+  ],
+  "target": [
+   0.26,
+   1.66,
+   0.51
+  ]
+ },
+ "explode": [
+  0,
+  0.12,
+  0.12
+ ],
+ "inspection_ar": [
+  "افتح الشباك وحركه برفق إلى الأعلى والجانب: لا لعب في المفصلة ولا حركة بينها وبين الباب.",
+  "افحص البراغي وما حولها من البلاستيك بحثاً عن شقوق قصيرة.",
+  "ابحث عن تآكل في محور المفصلة، ثم زيّتها وحركها عدة مرات.",
+  "أغلق الشباك وتأكد أن حافته العليا تنطبق على مانع التسرب من طرف إلى طرف."
+ ],
+ "inspection_en": [
+  "Open the window and move it gently up and sideways: no play in the hinge and no movement between it and the door.",
+  "Check the screws and the plastic around them for short cracks.",
+  "Look for corrosion in the axis of the hinge, then lubricate it and move it several times.",
+  "Close the window and make sure that its upper edge fits on the seal from end to end."
+ ],
+ "pilot_notes_ar": [
+  "قبل الطيران افتح الشباك وأغلقه مرة: فدليل الطائرة يذكر فتحه في حالات طوارئ، كتضرر الزجاج الأمامي أو إنذار أول أكسيد الكربون.",
+  "لا تترك الشباك مفتوحاً في طيران لا تعرف حد سرعته من دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Before flight open and close the window once: the aircraft manual names opening it in emergencies such as a damaged windshield or a carbon monoxide alarm.",
+  "Do not leave the window open in flight when you do not know its speed limit from your aircraft manual."
+ ],
+ "related": [
+  "door_window",
+  "window_latch",
+  "cabin_door",
+  "door_inner_pan",
+  "door_hinge_pin"
+ ],
+ "lessons": [
+  "E043",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, p. 3-36 and the carbon monoxide checklist; Section 6, p. 6-22 (equipment list); Section 7, p. 7-27"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-18"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, pp. 8-13 and 8-14"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 7, p. 7-57"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المفصلة على الحافة العليا، وعددها على كل شباك وشكلها.",
+   "reason": "قائمة المعدات تقول إن الشباكين بمفصلات، والدليل يضع المزلاج على الحافة السفلى ويقول إن الشباك يدور إلى الخارج. المكان العلوي استنتاج من ذلك، والعدد والشكل من الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "bonding_jumper",
+ "no": 440,
+ "section": 1,
+ "group": "FF",
+ "ata": "20",
+ "name_ar": "وصلة الربط الكهربائي",
+ "name_en": "Bonding jumper",
+ "function_ar": "ضفيرة معدنية قصيرة تعبر المفصلة، وتصل السطح المتحرك كهربائياً بهيكل الجناح.",
+ "function_en": "A short metal braid that crosses the hinge and joins the moving surface electrically to the structure of the wing.",
+ "description_ar": "وصلة الربط الكهربائي (Bonding jumper, ATA 20) ضفيرة من أسلاك رفيعة، في كل طرف منها حلقة وبرغي. طرف على الجناح وطرف على الجنيح. لماذا نحتاجها والمفصلة معدن؟ لأن في المفصلة شحماً وصبغاً وفراغاً صغيراً، فالتلامس يحضر ويغيب مع كل اهتزاز. الشحنة تقفز في الفراغ فيخشخش الراديو، وفي الصاعقة قد تحترق المفصلة. الضفيرة تعطي طريقاً ثابتاً لا يتقطع. ولها شرطان يبدوان متعاكسين: أن تكون قصيرة قدر الإمكان، وأن يبقى فيها ارتخاء يكفي حركة السطح كلها، فلا تشده ولا تعلق به. ووجه كل طرف يُنظف حتى المعدن قبل التثبيت، ثم يُحمى من الصدأ. مثال من الورشة: بعد تبديل ضفيرة صار الجنيح ثقيلاً قرب نهاية حركته. كانت الجديدة أقصر فشدّته. ركّب الفني الطول الذي يحدده الدليل، ثم حرّك الجنيح من نهاية إلى نهاية وهو يراقبها.",
+ "description_en": "The bonding jumper (ATA 20) is a braid of thin wires with an eye and a screw at each end. One end is on the wing and the other on the aileron. Why do we need it when the hinge is metal? Because in the hinge there is grease, paint and a small gap, so the contact comes and goes with every vibration. The charge jumps across the gap and the radio crackles, and in a lightning strike the hinge may burn. The braid gives a steady path that does not break. It has two conditions that seem opposed: to be as short as possible, and to keep enough slack for the whole movement of the surface, so that it neither pulls it nor catches on it. The face of each end is cleaned down to the metal before it is fastened, then protected from corrosion. A shop example: after a braid was replaced the aileron became heavy near the end of its travel. The new one was shorter and pulled it. The technician fitted the length that the manual specifies, then moved the aileron from end to end while he watched it.",
+ "location_ar": "في الفراغ بين الجناح والجنيح عند المفصلة؛ وفي الرسم واحدة في كل جناح مثالاً، بجانب المفصلة الوسطى.",
+ "location_en": "In the gap between the wing and the aileron at the hinge; the drawing shows one on each wing as an example, beside the middle hinge.",
+ "mesh_nodes": [
+  "bonding_jumper"
+ ],
+ "camera": {
+  "pos": [
+   -0.4,
+   1.72,
+   4.25
+  ],
+  "target": [
+   -0.52,
+   2.04,
+   4.01
+  ]
+ },
+ "explode": [
+  0,
+  -0.09,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى الضفيرة كلها: لا أسلاك مقطوعة، ولا صدأ، ولا مكان رقّ من الاحتكاك.",
+  "افحص الطرفين: برغي محكم، ووجه معدني نظيف، ولا صبغ تحت الحلقة.",
+  "حرّك الجنيح من نهاية إلى نهاية: يجب ألا تُشد الضفيرة ولا تعلق بالمفصلة.",
+  "بعد تبديلها تُقاس مقاومتها كما يحدد دليل الصيانة، ويُكتب العمل في السجل."
+ ],
+ "inspection_en": [
+  "Look at the whole braid: no broken wires, no corrosion, and no place worn thin by rubbing.",
+  "Inspect the two ends: a tight screw, a clean metal face, and no paint under the eye.",
+  "Move the aileron from end to end: the braid must not go tight or catch in the hinge.",
+  "After it is replaced its resistance is measured as the maintenance manual specifies, and the work is written in the record."
+ ],
+ "pilot_notes_ar": [
+  "إن رأيت ضفيرة مقطوعة أو متدلية فأبلغ الصيانة قبل الطيران: قد تعلق بالسطح المتحرك.",
+  "خشخشة الراديو التي تتغير مع حركة الجنيح معلومة مفيدة؛ اكتبها في البلاغ."
+ ],
+ "pilot_notes_en": [
+  "If you see a broken or hanging braid, tell maintenance before flight: it may catch in the moving surface.",
+  "Crackling in the radio that changes as the aileron moves is useful information; write it in the report."
+ ],
+ "related": [
+  "aileron",
+  "aileron_hinge",
+  "static_wick_base",
+  "wing_static_wicks"
+ ],
+ "lessons": [
+  "E161",
+  "E016",
+  "E092"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-85 to 9-87 and Figures 9-145 and 9-146; Chapter 11, p. 11-73"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, pp. 11-73 to 11-75, 11-80 and 11-81"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وجود وصلة ربط على جنيح 172S وعددها ومكانها؛ المرسوم واحدة في كل جناح مثالاً لا عدداً حقيقياً.",
+   "reason": "AC 43.13-1B (Chapter 11, pp. 11-80 and 11-81) يوصي بوصلة عبر كل مفصلة وبأكثر من واحدة لكل سطح تحكم، ودليلا 172S لا يذكرانها؛ العدد والمكان يُطابقان مع كتالوج القطع وصور الطائرة."
+  },
+  {
+   "claim_ar": "شكل الضفيرة وطولها وطريقة تثبيت طرفيها ببرغي.",
+   "reason": "من اختيار الرسم على مثال AF؛ يُطابق مع دليل الصيانة."
+  }
+ ]
+}

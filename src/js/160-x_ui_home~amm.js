@@ -145,7 +145,7 @@ function ammMount(root){
     if(e.target.closest("[data-ar]")){ delete AMMS.done[AMMS.task]; ammSave(); renderTab(); return; }
     const a=e.target.closest("[data-ata]"); if(a&&!a.classList.contains("none")){ const ch=a.dataset.ata, ids=Object.keys(PARTS).filter(partVisible).filter(id=>(PARTS[id].ata||"").match(/\d+/g)&&PARTS[id].ata.match(/\d+/g).indexOf(ch)>=0);
       el.querySelector("#ataOut").innerHTML=`الفصل ${ch}: `+ids.map(id=>`<button type="button" class="btn sm" data-ash="${id}" data-asa="">${esc(PARTS[id].ar)}</button>`).join(" ");
-      el.querySelectorAll("[data-ata]").forEach(b=>b.setAttribute("aria-pressed",b===a)); el.querySelector("#ataOut").scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"}); return; }   /* the parts are written under the whole grid: bring them into sight */
+      el.querySelectorAll("[data-ata]").forEach(b=>b.setAttribute("aria-pressed",b===a)); { const o=el.querySelector("#ataOut"); o.style.scrollMarginTop="80px"; o.scrollIntoView({block:o.offsetHeight>innerHeight*.6?"start":"center",behavior:reduced()?"auto":"smooth"}); } return; }   /* the parts are written under the whole grid: bring them into sight */
   });
   el.addEventListener("change",e=>{
     const c=e.target.closest("[data-as]"); if(!c) return; const d=AMMS.done[AMMS.task]||(AMMS.done[AMMS.task]={});

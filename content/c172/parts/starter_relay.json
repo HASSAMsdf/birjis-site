@@ -1,0 +1,102 @@
+{
+ "id": "starter_relay",
+ "no": 351,
+ "section": 1,
+ "group": "BB",
+ "ata": "24",
+ "name_ar": "مرحّل بادئ التشغيل",
+ "name_en": "Starter relay",
+ "function_ar": "مفتاح كهرومغناطيسي يمرر تيار البطارية الكبير إلى بادئ التشغيل ما دمت تمسك مفتاح الإشعال على START.",
+ "function_en": "An electromagnetic switch that passes the battery's large current to the starter for as long as you hold the ignition switch at START.",
+ "description_ar": "مرحّل بادئ التشغيل (Starter relay, ATA 24) يشبه مرحّل البطارية ويجاوره في الوحدة نفسها: علبة مستديرة بمربطين غليظين ومربطين رفيعين. لكنه لا يعمل إلا لحظات في كل رحلة، ويمر فيه حينها تيار كبير جداً. مربطه الغليظ الأول يأخذ تياره من بعد مرحّل البطارية، فلا يدور البادئ إلا والمفتاح الرئيسي مشغّل. ومن المربط الثاني يخرج كابل البادئ. وعندما تدير مفتاح الإشعال إلى START يصل تيار صغير إلى الملف، فتنطبق النقاط ويدور البادئ. وحين تترك المفتاح يعود وحده إلى BOTH فتنفتح. وأشهر شكوى منه طقطقة سريعة والمروحة واقفة: يسحب الملف النقاط، فيهبط الجهد من ضعف البطارية، فتفلت، ثم تتكرر الدورة. مثال من الساحة: طقة واحدة والمروحة واقفة. الأمر وصل إذن إلى المرحّل، فيبحث الفني فيما بعده: النقاط، ثم الكابل، ثم البادئ نفسه.",
+ "description_en": "The starter relay (ATA 24) looks like the battery relay and sits beside it in the same module: a round can with two thick studs and two thin terminals. But it works for only moments in each flight, and a very large current passes through it then. Its first thick stud is fed from after the battery relay, so the starter turns only with the master switch on. The starter cable leaves from the second stud. When you turn the ignition switch to START a small current reaches the coil, the contacts close and the starter turns. When you let go of the switch it returns to BOTH by itself and they open. The best known complaint is a rapid chatter with the propeller still: the coil pulls the contacts in, the voltage falls because the battery is weak, they let go, and the cycle repeats. A flight line example: a single click and the propeller does not move. So the command did reach the relay, and the technician looks beyond it: the contacts, then the cable, then the starter itself.",
+ "location_ar": "داخل وحدة توزيع الطاقة على الجهة الأمامية اليسرى من الجدار الناري، وهو في الرسم أقرب الثلاثة إلى وسط الطائرة.",
+ "location_en": "Inside the power distribution module on the left forward side of the firewall; in the drawing it is the nearest of the three to the middle of the airplane.",
+ "mesh_nodes": [
+  "starter_relay"
+ ],
+ "camera": {
+  "pos": [
+   1.54,
+   1.21,
+   -0.58
+  ],
+  "target": [
+   1.33,
+   1.07,
+   -0.25
+  ]
+ },
+ "explode": [
+  0.2,
+  -0.04,
+  0.09
+ ],
+ "inspection_ar": [
+  "افصل البطارية قبل أي عمل داخل الوحدة.",
+  "المربطان الغليظان: ابحث عن تغير لون أو تآكل؛ فالتيار الكبير يسخّن أي وصلة مرتخية.",
+  "كابل البادئ الخارج منه: عازله سليم، ومساره بعيد عن العادم والحواف.",
+  "العمل: ينطبق مع START وينفتح فور ترك المفتاح.",
+  "عند الطقطقة السريعة افحص شحن البطارية ووصلاتها قبل أن تستبدل المرحّل."
+ ],
+ "inspection_en": [
+  "Disconnect the battery before any work inside the module.",
+  "The two thick studs: look for discoloration or corrosion, because the large current heats any loose connection.",
+  "The starter cable leaving it: insulation sound, and routed clear of the exhaust and of edges.",
+  "Operation: it closes with START and opens as soon as the switch is released.",
+  "With rapid chatter, check the battery's charge and its connections before replacing the relay."
+ ],
+ "pilot_notes_ar": [
+  "التزم بمدة التشغيل ومدة الراحة في قائمة دليل الطائرة، فالحرارة تتراكم في البادئ والكابل والمرحّل.",
+  "بعد أن يشتغل المحرك اترك المفتاح وتأكد أنه عاد إلى BOTH.",
+  "طقطقة سريعة تعني غالباً بطارية ضعيفة. لا تصر على المفتاح، فكل محاولة تحرق النقاط أكثر."
+ ],
+ "pilot_notes_en": [
+  "Keep to the cranking and rest times in the airplane manual's checklist, because heat builds up in the starter, the cable and the relay.",
+  "Once the engine runs, let go of the switch and confirm that it has returned to BOTH.",
+  "A rapid chatter usually means a weak battery. Do not insist on the switch; every attempt burns the contacts more."
+ ],
+ "related": [
+  "power_distribution_jbox",
+  "starter_motor",
+  "battery_relay",
+  "battery",
+  "ignition_switch"
+ ],
+ "lessons": [
+  "E138",
+  "E088",
+  "E091",
+  "P072"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-35, p. 7-44 and p. 7-45 (Figure 7-7, sheet 1); Section 6, p. 6-18"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-22 and 7-32"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-46 and 9-47, Figure 9-84"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-48, p. 11-19"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان مرحّل البادئ بين المرحّلات داخل الوحدة، واتجاه محوره.",
+   "reason": "الدليل يثبت وجوده داخل الوحدة وشكله العام (ص 7-44 و7-45) ولا يذكر ترتيبه. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "تكرار الطقطقة يحرق النقاط أكثر.",
+   "reason": "معرفة ورشة عامة يشرحها الدرس E138؛ لم أجدها بنصها في الكتب التي قُرئت."
+  }
+ ]
+}

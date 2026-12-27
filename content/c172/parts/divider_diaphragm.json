@@ -1,0 +1,91 @@
+{
+ "id": "divider_diaphragm",
+ "no": 314,
+ "section": 1,
+ "group": "X",
+ "ata": "73",
+ "name_ar": "غشاء موزّع الوقود",
+ "name_en": "Flow divider diaphragm",
+ "function_ar": "غشاء مرن فوقه نابض وتحته الوقود، يرفعه الضغط فيفتح صمام الموزّع ويعيده النابض فيغلقه.",
+ "function_en": "A flexible sheet with a spring above it and fuel below; the pressure lifts it and opens the divider's valve, and the spring returns it and closes the valve.",
+ "description_ar": "غشاء موزّع الوقود (Flow divider diaphragm, ATA 73) قرص مرن حافته مشدودة بين جسم الموزّع وغطائه، ووسطه يحمل الصمام الداخلي. حين يدور المحرك يضغط الوقود القادم من وحدة التحكم على وجهه الأسفل، فيرفعه عكس قوة النابض، ويرتفع معه الصمام فينفتح الطريق إلى أنابيب الفوهات. وحين تسحب الخليط إلى القطع يهبط الضغط، فيدفعه النابض إلى أسفل ويغلق الصمام. فللنابض عملان: يبقي الوقود تحت ضغط حتى في الخمول، ويقطع الأنابيب كلها معاً عند الإيقاف. ويصف دليل الطائرة هذا بكلمات قليلة: يوزع الموزّع الوقود بشد نابض على غشاء وصمام. أما الوجه الأعلى للغشاء فيقابل هواء الجو، ولا وقود فيه. مثال من الهنجر: أثر وقود على غطاء الموزّع، ووصلات الأنابيب كلها جافة. وقود فوق الغشاء يعني أن الغشاء نفسه مشكوك فيه، وشد الوصلات لن ينفع.",
+ "description_en": "The flow divider diaphragm (ATA 73) is a flexible disc whose edge is clamped between the body of the divider and its cover and whose middle carries the inner valve. When the engine runs, the fuel coming from the control unit presses on its lower face and lifts it against the spring; the valve rises with it and the way to the nozzle lines opens. When you pull the mixture to cutoff, the pressure falls, the spring pushes the diaphragm down and the valve closes. So the spring has two jobs: it keeps the fuel under pressure even at idle, and it shuts off all the lines together at shutdown. The airplane's manual describes this in few words: the divider distributes the fuel through spring tension on a diaphragm and valve. The upper face of the diaphragm meets the outside air and there is no fuel on it. A hangar example: there is a trace of fuel on the divider's cover, and all the line fittings are dry. Fuel above the diaphragm means that the diaphragm itself is suspect, and tightening the fittings will not help.",
+ "location_ar": "داخل موزّع الوقود فوق المحرك، مشدود بين جسمه وغطائه تحت النابض.",
+ "location_en": "Inside the flow divider on top of the engine, clamped between its body and its cover, under the spring.",
+ "mesh_nodes": [
+  "divider_diaphragm"
+ ],
+ "camera": {
+  "pos": [
+   2.01,
+   1.72,
+   0.31
+  ],
+  "target": [
+   1.79,
+   1.54,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.15,
+  0
+ ],
+ "inspection_ar": [
+  "افحص غطاء الموزّع والدرز تحته بحثاً عن وقود رطب أو أثر ملون جاف.",
+  "نظّف الأثر وشغّل المحرك ثم افحص من جديد؛ بهذا تعرف هل خرج الوقود من الغطاء أو من وصلة أنبوب قريبة.",
+  "افحص مسامير الغطاء وتأمينها كما يطلب الدليل، من غير أن تفكها.",
+  "لا يُستبدل الغشاء على الطائرة؛ يُرسل الموزّع إلى ورشة مؤهلة أو يُستبدل."
+ ],
+ "inspection_en": [
+  "Inspect the divider's cover and the seam under it for wet fuel or a dry colored trace.",
+  "Clean the trace, run the engine and inspect again; this tells you whether the fuel came from the cover or from a line fitting nearby.",
+  "Inspect the cover's screws and their safetying as the manual requires, without undoing them.",
+  "The diaphragm is not replaced on the airplane; the divider is sent to a qualified shop or replaced."
+ ],
+ "pilot_notes_ar": [
+  "رائحة وقود بعد الإيقاف، أو بقعة تحت غطاء المحرك، تُبلَّغ للصيانة قبل الطيران التالي.",
+  "التوقف السريع بعد سحب الخليط علامة على أن النابض والغشاء يعملان؛ سجّل أي توقف أبطأ من المعتاد."
+ ],
+ "pilot_notes_en": [
+  "A smell of fuel after shutdown, or a stain under the cowling, is reported to maintenance before the next flight.",
+  "A quick stop after the mixture is pulled is a sign that the spring and the diaphragm work; write down any stop slower than usual."
+ ],
+ "related": [
+  "fuel_distribution_valve",
+  "divider_plunger",
+  "injector_line",
+  "fuel_air_control_unit"
+ ],
+ "lessons": [
+  "E077",
+  "E071"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 2, pp. 2-23 and 2-24, Figures 2-36 and 2-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-36"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "قطر الغشاء ولونه وطيّته وعدد مسامير الغطاء وشكل النابض.",
+   "reason": "شكل ونِسب من الرسوم العامة في المصدر لا من قياس على وحدة هذه الطائرة. ترتيب الغشاء تحت النابض من Figure 2-36 وصورة القطع Figure 2-37."
+  },
+  {
+   "claim_ar": "الوجه الأعلى للغشاء يقابل هواء الجو، والوقود على الغطاء يعني غشاء مشكوكاً فيه.",
+   "reason": "في الرسم (Figure 2-36) فتحة في الغطاء فوق الغشاء، وعندها لون هواء الجو. مكان الفتحة على موزّع هذه الطائرة والاستنتاج منه يُؤكَّدان من دليل الصيانة."
+  },
+  {
+   "claim_ar": "لا يُستبدل الغشاء على الطائرة.",
+   "reason": "ممارسة عامة؛ حدود العمل المسموح تُطابق مع دليل الصيانة وتعليمات صانع الموزّع."
+  }
+ ]
+}

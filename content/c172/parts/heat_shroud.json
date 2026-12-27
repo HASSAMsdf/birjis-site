@@ -1,0 +1,114 @@
+{
+ "id": "heat_shroud",
+ "no": 344,
+ "section": 1,
+ "group": "AA",
+ "ata": "21",
+ "name_ar": "غلاف تسخين هواء المقصورة",
+ "name_en": "Cabin heat shroud",
+ "function_ar": "قميص من صفيحة رقيقة يحيط بكاتم العادم، يمر الهواء بينه وبين الكاتم فيسخن ثم يذهب إلى المقصورة.",
+ "function_en": "A jacket of thin sheet round the muffler; air passes between it and the muffler, is warmed and then goes to the cabin.",
+ "description_ar": "غلاف تسخين هواء المقصورة (Cabin heat shroud, ATA 21) قميص من صفيحة رقيقة يحيط بكاتم العادم ولا يلامس الغاز. بينه وبين جدار الكاتم فراغ ضيق. يدخل إليه هواء خارجي من فتحة، ويدور حول الجدار الساخن فيأخذ منه الحرارة، ثم يخرج من فتحة أخرى نحو صمام التدفئة. الطريقة بسيطة ولا تأخذ شيئاً من قدرة المحرك، فهي تستفيد من حرارة كانت ستضيع. لكن فيها نقطة ضعف واحدة: بين العادم وهواء المقصورة جدار معدني واحد هو جدار الكاتم. فإذا تشقق اختلط أول أكسيد الكربون بالهواء الدافئ وسار معه إلى الركاب، والغلاف يخفي الشق عن العين. وهو مرسوم هنا من نصفين يُفكان كما في رسم الكتاب العام، والفحص الصحيح للكاتم يبدأ برفعه. مثال من الورشة: طلب المالك فحص التدفئة قبل الشتاء. من الخارج بدا كل شيء نظيفاً. رفع الفني النصف العلوي فوجد على جدار الكاتم خطاً رمادياً قرب لحام أحد الأنابيب. لم تطر الطائرة حتى استُبدل الكاتم.",
+ "description_en": "The cabin heat shroud (ATA 21) is a jacket of thin sheet that surrounds the muffler and never touches the gas. Between it and the muffler's wall there is a narrow space. Outside air enters it by one opening, passes round the hot wall and takes its heat, and leaves by another opening toward the cabin heat valve. The method is simple and takes nothing from the engine's power, because it uses heat that would be lost. But it has one weak point: between the exhaust and the cabin air there is a single metal wall, the wall of the muffler. If it cracks, carbon monoxide mixes with the warm air and travels with it to the people on board, and the shroud hides the crack from the eye. It is drawn here in two halves that come off, as in the figure of the general handbook, and a proper inspection of the muffler starts by lifting it. A shop example: the owner asked for a check of the heating before winter. From outside everything looked clean. The technician lifted the upper half and found a gray line on the muffler's wall near the weld of one of the pipes. The aircraft did not fly until the muffler was replaced.",
+ "location_ar": "حول جسم الكاتم تحت المحرك، بين الأنابيب الصاعدة. فتحة الهواء الخارجي مرسومة في النصف السفلي من جهة الأمام، وفتحة الهواء الدافئ في النصف العلوي من جهة الخلف واليمين.",
+ "location_en": "Round the body of the muffler under the engine, between the risers. The opening for outside air is drawn in the lower half toward the front, and the opening for warm air in the upper half toward the rear and the right.",
+ "mesh_nodes": [
+  "heat_shroud"
+ ],
+ "camera": {
+  "pos": [
+   2.14,
+   1.35,
+   0.6
+  ],
+  "target": [
+   1.78,
+   1.02,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.13,
+  0
+ ],
+ "inspection_ar": [
+  "ارفع نصفي الغلاف حين تفحص الكاتم: الشق الأهم هو الذي تحته.",
+  "ابحث على الوجه الداخلي للغلاف عن سخام أو خطوط رمادية، فهي أثر غاز خرج من جدار الكاتم.",
+  "افحص خط التقاء النصفين وفتحات الأنابيب: شق أو برغي ناقص يترك الصفيحة تهتز وتأكل ما تلامسه.",
+  "بعد التركيب تأكد أن خرطومي الهواء ثابتان على الفتحتين ولا يلامسان أنبوب عادم."
+ ],
+ "inspection_en": [
+  "Lift both halves of the shroud when you inspect the muffler: the crack that matters most is the one beneath it.",
+  "Look on the inner face of the shroud for soot or gray lines, which are traces of gas that came out of the muffler's wall.",
+  "Inspect the line where the halves meet and the openings for the pipes: a crack or a missing screw lets the sheet shake and wear what it touches.",
+  "After fitting it make sure that both air hoses are firm on their openings and do not touch an exhaust pipe."
+ ],
+ "pilot_notes_ar": [
+  "مقبض CABIN HT يفتح طريق الهواء القادم من هذا الغلاف. إذا شممت عادماً فأغلقه أولاً.",
+  "أول أكسيد الكربون نفسه بلا رائحة ولا لون: صداع أو دوخة مع التدفئة المفتوحة إنذار كافٍ. أغلق التدفئة وافتح الهواء والنوافذ حسب قائمة الطوارئ.",
+  "كاشف أول أكسيد الكربون في المقصورة يستحق نظرة كلما شغّلت التدفئة، ولا يغني عن فحص الكاتم."
+ ],
+ "pilot_notes_en": [
+  "The CABIN HT knob opens the way for the air that comes from this shroud. If you smell exhaust, close it first.",
+  "Carbon monoxide itself has no smell and no colour: a headache or dizziness with the heat on is warning enough. Shut off the heat and open the air and the windows as the emergency checklist says.",
+  "A carbon monoxide detector in the cabin deserves a look whenever you use the heat, and it does not replace the inspection of the muffler."
+ ],
+ "related": [
+  "muffler_heat_shroud",
+  "muffler_core",
+  "cabin_heat_duct",
+  "cabin_heat_valve",
+  "cabin_heat_air_controls",
+  "exhaust_riser"
+ ],
+ "lessons": [
+  "E081",
+  "E080",
+  "P027",
+  "E106",
+  "E013"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Exhaust System, p. 7-35, and Figure 7-8, p. 7-58"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, High Carbon Monoxide (CO) Level Annunciation, p. 3-36"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, equipment list, items 21-02-S and 78-01-R, p. 6-18 and 6-23 – 6-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 16, Exhaust Shroud Heaters, p. 16-58 – 16-59, Figures 16-96 – 16-98"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 3, p. 3-21, Figure 3-39"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, Section 3, par. 8-46 and 8-49, p. 8-23 and 8-26"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الغلاف من نصفين علوي وسفلي يُفكان.",
+   "reason": "دليل الطائرة يثبت الغلاف ولا يصف قطعه؛ النصفان من PP Figure 3-39 وصور AC 43.13-1B لأغلفة من هذا النوع. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "موضع فتحتي الهواء على الغلاف.",
+   "reason": "Figure 7-8 يُظهر هواء الاندفاع داخلاً من مقدمة الغلاف، والهواء الدافئ خارجاً من مؤخرته ثم ماضياً إلى اليمين ثم إلى الخلف؛ الموضع الدقيق من اختيار الرسم، وخرطوم الهواء الداخل غير مرسوم."
+  },
+  {
+   "claim_ar": "الكاتم مرسوم بالطول تحت المحرك.",
+   "reason": "لا صفحة عندنا تقول إنه بالطول أو بالعرض. Figure 7-8 (IM ص 7-40 وNAV3-IM ص 7-58) مخطط جريان يرسم الغلاف أعرض مما هو طويل، وهذا تلميح ضعيف إلى الوضع العرضي. يُطابق مع كتالوج القطع أو صورة. وقائمة المعدات (NAV3-IM ص 6-23) تعطي مجموعة الكاتم والغلاف ذراعاً أبعد إلى الأمام من ذراع المحرك نفسه، بينما يرسمهما المجسّم تحت منتصف المحرك؛ الموضع الطولي أيضاً يحتاج صورة أو دليل الصيانة."
+  }
+ ]
+}

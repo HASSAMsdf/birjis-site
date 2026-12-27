@@ -1,0 +1,90 @@
+{
+ "id": "valve_spring_retainer",
+ "no": 270,
+ "section": 1,
+ "group": "V",
+ "ata": "72",
+ "name_ar": "صحن تثبيت النابض",
+ "name_en": "Valve spring retainer",
+ "function_ar": "قرص على طرف ساق الصمام تضغط عليه النوابض، وفي وسطه مخروط يمسك المشبك بالساق.",
+ "function_en": "A disc at the end of the valve's stem that the springs push on; the cone in its middle holds the keepers on the stem.",
+ "description_ar": "صحن تثبيت النابض (Valve spring retainer, ATA 72) يحوّل ضغط النوابض إلى شد على ساق الصمام. حافته تحمل النابض الخارجي، ودرجة أصغر تحتها تحمل الداخلي وتبقيه في الوسط، وفي قلبه ثقب مخروطي أضيق من جهة النوابض. في هذا المخروط يجلس نصفا المشبك حول أخدود الساق. وكلما ضغط النابض على الصحن انسحب المخروط على المشبك وأطبق عليه أكثر، فلا حاجة إلى لحام ولا إلى برغي. ولأن الصحن يتحرك مع الصمام في كل فتحة يُصنع خفيفاً ومن فولاذ قوي. ويحمل فوق ذلك طرقات الذراع حين يكون الخلوص خاطئاً. وللنوابض من جهة الرأس مقعد يحمي معدن الرأس من احتكاكها. مثال من الورشة: عند إعادة تجميع أسطوانة يركّب الفني الصحن والمشبك، ثم يطرق طرف الساق طرقة خفيفة بمطرقة لينة ليتأكد أن المشبك جلس في مكانه، ويداه ووجهه بعيدان عن خط خروج القطع.",
+ "description_en": "The valve spring retainer (ATA 72) turns the springs' push into a pull on the valve's stem. Its rim carries the outer spring, a smaller step under it carries the inner spring and keeps it central, and in its middle is a conical hole that is narrower on the springs' side. In this cone the two halves of the keeper sit round the stem's groove. The harder the spring pushes the retainer, the more the cone is drawn over the keepers and grips them, so no welding and no bolt are needed. Because the retainer moves with the valve at every opening, it is made light and of strong steel. It also takes the rocker's blows when the clearance is wrong. On the head's side the springs have a seat that protects the head's metal from their rubbing. A shop example: when a cylinder is put together again, the technician fits the retainer and the keepers and then gives the tip of the stem a light tap with a soft hammer to make sure that the keepers are seated, with his hands and face away from the line in which the pieces could fly out.",
+ "location_ar": "في صندوق الأذرع، على طرف ساق الصمام فوق النوابض. مرسومان في الأسطوانة الأمامية اليمنى.",
+ "location_en": "In the rocker box, at the tip of the valve's stem over the springs. The two are drawn in the front right cylinder.",
+ "mesh_nodes": [
+  "valve_spring_retainer"
+ ],
+ "camera": {
+  "pos": [
+   2.06,
+   1.56,
+   0.74
+  ],
+  "target": [
+   1.86,
+   1.4,
+   0.4
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.3
+ ],
+ "inspection_ar": [
+  "افحص الحافة والثقب المخروطي: شق أو أثر انسحاب المشبك إلى داخل المعدن.",
+  "الصحنان والصمامان مغلقان بمستوى واحد تقريباً؛ صحن أخفض من جاره قد يعني نابضاً مكسوراً أو صماماً لم يُغلق.",
+  "ابحث عن لمعان على الحافة: الذراع يلمس الصحن بدل طرف الساق.",
+  "بعد التركيب تأكد أن نصفي المشبك جالسان بالتساوي في المخروط قبل إغلاق الغطاء."
+ ],
+ "inspection_en": [
+  "Inspect the rim and the conical hole: a crack, or a mark of the keepers being pulled into the metal.",
+  "With both valves shut the retainers stand at nearly the same level; one lower than its neighbour may mean a broken spring or a valve that has not closed.",
+  "Look for a shiny place on the rim: the rocker is touching the retainer instead of the tip of the stem.",
+  "After assembly make sure that both halves of the keeper sit evenly in the cone before the cover is closed."
+ ],
+ "pilot_notes_ar": [
+  "لا يراه الطيار ولا يفحصه، لكن قطعة تتحرر هنا تُسقط الصمام في الأسطوانة: كل صوت طرق جديد يُبلَّغ.",
+  "فقدان قدرة مفاجئ مع طرق معدني: خفف القدرة واتبع قائمة الطوارئ."
+ ],
+ "pilot_notes_en": [
+  "The pilot does not see or check it, but a piece that comes free here drops the valve into the cylinder: every new knocking sound is reported.",
+  "A sudden loss of power with a metallic knock: reduce power and follow the emergency checklist."
+ ],
+ "related": [
+  "valves",
+  "valve_spring",
+  "valve_keeper",
+  "intake_valve",
+  "exhaust_valve",
+  "rocker_arm"
+ ],
+ "lessons": [
+  "E066",
+  "E067",
+  "E068"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-17 – 1-18, Figure 1-22; p. 1-21"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 10, p. 10-11; p. 10-41"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الصحن: درجة للنابض الداخلي وثقب مخروطي.",
+   "reason": "كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز؛ PP ص 1-17 و1-21 يذكر الصحن ومجرى للمشبك فيه، والتفاصيل من الشكل 1-22 العام."
+  },
+  {
+   "claim_ar": "الطرق الخفيف على طرف الساق للتأكد من جلوس المشبك، وتفاوت مستوى الصحنين علامة على نابض مكسور.",
+   "reason": "ممارسة ورشة عامة معروفة؛ خطوات التجميع من دليل الصانع وحده."
+  }
+ ]
+}

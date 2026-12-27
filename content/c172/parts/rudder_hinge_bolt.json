@@ -1,0 +1,125 @@
+{
+ "id": "rudder_hinge_bolt",
+ "no": 477,
+ "section": 1,
+ "group": "HH",
+ "ata": "27",
+ "name_ar": "برغي مفصل دفة الاتجاه",
+ "name_en": "Rudder hinge bolt",
+ "function_ar": "محور صغير في كل مفصلة، تُعلَّق به دفة الاتجاه على المثبت العمودي وتدور حوله يميناً ويساراً.",
+ "function_en": "A small axle in each hinge; the rudder hangs by it on the vertical stabilizer and turns about it right and left.",
+ "description_ar": "برغي مفصل دفة الاتجاه (Rudder hinge bolt, ATA 27) يشبه برغي مفصل الرافع، لكنه قائم وليس نائماً، وهذا يغيّر أمرين. الأول أنه يحمل الدفة وهي معلّقة، فيضغط وزنها على المفاصل مع ضغط الهواء. والثاني أن اتجاه رأسه مهم: تذكر نشرة الصيانة العامة عن المسامير القائمة أن الرأس يوضع عادة إلى الأعلى، فإذا ضاع التأمين بقي المسمار في مكانه بوزنه. ورُسم الرأس في المجسّم إلى الأعلى لهذا السبب. ويمر البرغي في ذراعي حامل الدفة ولسان المثبت بينهما، وتحفظه صامولة تاجية ومسمار فاصل. وخط البراغي يميل إلى الخلف كلما ارتفع، مثل الحافة الخلفية للمثبت. مثال من خط الطيران: رفع الطالب أسفل الدفة برفق فسمع نقرة، وكانت كل البراغي في مكانها. أُخرج السفلي، فكان على ساقه حز بعرض اللسان، ورأسه وصامولته كالجديدين.",
+ "description_en": "The rudder hinge bolt (ATA 27) is like the elevator hinge bolt, but it stands upright instead of lying, and this changes two things. The first is that it carries a hanging rudder, so the weight presses on the hinges together with the air. The second is that the direction of its head matters: the general maintenance circular says of upright pins that the head is normally placed up, so if the locking is lost the pin stays in place by its own weight. In the model the head is drawn up for this reason. The bolt passes through the two ears of the rudder's bracket and the tongue of the fin between them, and a castle nut and a cotter pin keep it there. The line of the bolts leans to the rear as it rises, like the trailing edge of the fin. A flight line example: a student lifted the bottom of the rudder gently and heard a click, and all the bolts were in place. The lower one was taken out: its shank had a groove as wide as the tongue, while its head and nut were like new.",
+ "location_ar": "في كل مفصلة بين المثبت العمودي ودفة الاتجاه، من الأسفل إلى الأعلى، على خط مائل إلى الخلف.",
+ "location_en": "In each hinge between the vertical stabilizer and the rudder, from bottom to top, on a line that leans to the rear.",
+ "mesh_nodes": [
+  "rudder_hinge_bolt"
+ ],
+ "camera": {
+  "pos": [
+   -4.8,
+   1.73,
+   0.39
+  ],
+  "target": [
+   -4.92,
+   1.62,
+   0
+  ]
+ },
+ "explode": [
+  0.03,
+  0.11,
+  0
+ ],
+ "inspection_ar": [
+  "افحص المفاصل كلها من الأسفل إلى الأعلى: رأس وصامولة ومسمار فاصل. استعمل سلماً ثابتاً للعلوي.",
+  "ارفع أسفل الدفة قليلاً ثم حرّكها جانبياً. قارن الارتخاء بحد دليل الصيانة.",
+  "غبار داكن أو خط بني نازل من المفصل يعني معدناً مبرياً أو صدأ.",
+  "البرغي المحزوز لا يعود إلى مكانه. افحص الثقب والمحمل قبل تركيب الجديد.",
+  "ركّب مسماراً فاصلاً جديداً كل مرة، وتأكد أن الدفة تتحرك بحرية بعد التأمين."
+ ],
+ "inspection_en": [
+  "Inspect all the hinges from bottom to top: head, nut and cotter pin. Use a stable ladder for the upper one.",
+  "Lift the bottom of the rudder slightly, then move it sideways. Compare the looseness with the limit in the maintenance manual.",
+  "Dark dust or a brown line running down from the hinge means worn metal or rust.",
+  "A grooved bolt does not go back. Inspect the hole and the bearing before the new one is fitted.",
+  "Fit a new cotter pin every time, and make sure that the rudder moves freely after locking."
+ ],
+ "pilot_notes_ar": [
+  "في جولة الفحص ارفع نظرك إلى المفصلة العليا أيضاً، فهي الأبعد وأول ما يُنسى.",
+  "بعد ليلة عاصفة ابدأ بمفاصل الدفة ومصدّيها. قفل القمرة لا يمسك الدفة.",
+  "نقرة عند تحريك الدفة برفق خبر للصيانة قبل الطيران، حتى لو كانت البراغي كلها ظاهرة."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around raise your eyes to the upper hinge as well: it is the farthest and the first to be forgotten.",
+  "After a stormy night start with the rudder hinges and stops. The cabin lock does not hold the rudder.",
+  "A click when you move the rudder gently is news for maintenance before flight, even if all the bolts can be seen."
+ ],
+ "related": [
+  "rudder_hinge",
+  "rudder",
+  "rudder_spar",
+  "fin_spar",
+  "elevator_hinge_bolt",
+  "rudder_stop_bolt"
+ ],
+ "lessons": [
+  "E158",
+  "E050",
+  "E028",
+  "E030",
+  "E033",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, pp. 4-8 and 4-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-64, p. 7-11; par. 7-102 to 7-103, p. 7-17"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-39 and 7-42"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصل الدفة يدور على برغي رأسه إلى الأعلى بصامولة تاجية ومسمار فاصل، وعدد البراغي كما رُسم.",
+   "reason": "الدليلان يذكران المفصلات وحواملها ولا يصفان ما يمر فيها. قاعدة الرأس إلى الأعلى من نشرة AC 43.13 عن المسامير ذات الرأس المسطح، واستُعملت هنا بالقياس. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "وزن الدفة يضغط على المفاصل.",
+   "reason": "استنتاج من وضعها القائم. أي مفصلة تحمل الوزن في هذه الطائرة غير مذكور في مصدر عام."
+  },
+  {
+   "claim_ar": "مثال الساق المحزوزة.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

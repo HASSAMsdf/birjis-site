@@ -1,0 +1,114 @@
+{
+ "id": "spar_cap",
+ "no": 406,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "شفة العارضة",
+ "name_en": "Spar cap",
+ "function_ar": "الحافة العليا أو السفلى للعارضة، تحمل الشد والضغط حين ينحني الجناح.",
+ "function_en": "The upper or lower edge of the spar; it carries tension and compression when the wing bends.",
+ "description_ar": "شفة العارضة (Spar cap, ATA 57) هي الحافة السميكة في أعلى العارضة وفي أسفلها. حين يرفع الهواء الجناح ينحني طرفه إلى الأعلى، فتنضغط الشفة العليا وتُشد السفلى. وكلما ابتعدت الشفتان زادت مقاومة العارضة للانحناء، ولهذا يوضع المعدن عند الحافتين لا في الوسط. وللشفة عمل ثانٍ: هي السطح الذي تُبرشم عليه القشرة. ويتغير الحمل فيها على طول الجناح، فهو قليل عند الطرف ويكبر نحو وصلة الدعامة، وهناك تأخذ الدعامة جزءاً منه. وعلى الأرض ينعكس اتجاهه مع وزن الجناح والوقود. الشفة السفلى تهم الفاحص أكثر، لأن الشد المتكرر يفتح الشق الصغير، ولأن الماء ينزل إليها. فصل المجسّم طولاً قصيراً من الشفتين قرب الجذر وترك الجذع مكانه. مثال من الورشة: وجد الطالب خدشاً عرضياً على الشفة السفلى فقال إنه سطحي. أجابه الفني: كل خدش يُقيَّم بالدليل، والعرضي أسوأ لأنه يقطع طريق الشد، فلنقِس عمقه.",
+ "description_en": "The spar cap (ATA 57) is the thick edge at the top and bottom of the spar. When the air lifts the wing its tip bends upward, so the upper cap is compressed and the lower cap is stretched. The farther apart the two caps are, the better the spar resists bending; that is why the metal is at the edges and not in the middle. The cap has a second job: the skin is riveted to it. Its load changes along the wing, small at the tip and growing toward the strut fitting, where the strut takes part of it. On the ground the direction reverses under the weight of the wing and the fuel. The lower cap interests the inspector more, because repeated tension opens small cracks and water runs down to it. The model takes out a short length of both caps near the root and leaves the web in place. A shop example: a student found a crosswise scratch on the lower cap and called it superficial. The technician answered: every scratch is assessed by the manual, and a crosswise one is worse because it cuts across the tension; let us measure its depth.",
+ "location_ar": "على أعلى العارضة وأسفلها، ملاصقة للقشرة من الداخل. الطول المعروض من العارضة الأمامية في الجزء الداخلي من كل جناح.",
+ "location_en": "On the top and bottom of the spar, against the inside of the skin. The length shown is from the front spar in the inner part of each wing.",
+ "mesh_nodes": [
+  "spar_cap"
+ ],
+ "camera": {
+  "pos": [
+   0.96,
+   2.36,
+   1.98
+  ],
+  "target": [
+   0.23,
+   1.99,
+   1.43
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الشفة السفلى أولاً: خدوش عرضية وشقوق تبدأ من ثقوب البرشام.",
+  "ابحث عن التآكل بين الشفة والقشرة. انتفاخ القشرة بين برشامتين قد يكون أول علامة.",
+  "دقّق أكثر قرب وصلة الدعامة ووصلة الجذر، فهناك يدخل حمل كبير إلى الشفة من مكان صغير.",
+  "بعد حمل زائد تأكد أن الشفة العليا مستقيمة. الضغط يثنيها قبل أن يكسرها.",
+  "لا تُصقل شفة ولا يُوسّع ثقب فيها إلا حسب دليل الإصلاح، فكل معدن يُزال هنا كان يحمل."
+ ],
+ "inspection_en": [
+  "Inspect the lower cap first: crosswise scratches and cracks that start at rivet holes.",
+  "Look for corrosion between the cap and the skin. Skin that bulges between two rivets may be the first sign.",
+  "Look harder near the strut fitting and the root fitting, where a large load enters the cap through a small area.",
+  "After an overload check that the upper cap is straight. Compression bends it before it breaks it.",
+  "No cap is blended and no hole in it is enlarged except by the repair manual: any metal removed here was carrying load."
+ ],
+ "pilot_notes_ar": [
+  "انظر من طرف الجناح على خط العارضة في القشرة: موجة أو تجعد هناك يوقف الطيران حتى يُعرف السبب.",
+  "حدود الوزن وعامل الحمل تحمي هذه القطعة. لا تراها، لكنك تحمّلها في كل انعطاف شديد."
+ ],
+ "pilot_notes_en": [
+  "Sight along the spar line in the skin from the wingtip: a wave or wrinkle there stops the flight until the cause is known.",
+  "The weight and load factor limits protect this part. You do not see it, but you load it in every steep turn."
+ ],
+ "related": [
+  "front_spar",
+  "spar_web",
+  "wing_skin",
+  "strut_attach_fitting",
+  "wing_attach_fitting"
+ ],
+ "lessons": [
+  "E039",
+  "E154",
+  "E034",
+  "E033",
+  "P015",
+  "P123"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-12 – 1-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-69, p. 6-15"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شفتا عارضة 172S زاويتان مبرشمتان على الجذع كما رُسمتا.",
+   "reason": "الدليلان لا يصفان مقطع العارضة. يذكر كتاب الهياكل أشكالاً عدة للشفة (ص 1-13). يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الشفة السفلى أهم في الفحص، والخدش العرضي أخطر من الطولي.",
+   "reason": "استنتاج من اتجاه الشد في الطيران، لا نص مفتوح لهذه الطائرة. يراجعه فني هياكل."
+  },
+  {
+   "claim_ar": "مثال الورشة عن الخدش العرضي على الشفة السفلى.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  },
+  {
+   "claim_ar": "انحناء العارضة أكبر ما يكون نحو وصلة الدعامة.",
+   "reason": "استنتاج من جناح تسنده دعامة، ولا نص مفتوحاً يعطي توزيع الحمل في هذه الطائرة. يراجعه مهندس هياكل."
+  }
+ ]
+}

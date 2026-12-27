@@ -1,0 +1,92 @@
+{
+ "id": "breaker_points",
+ "no": 322,
+ "section": 1,
+ "group": "Y",
+ "ata": "74",
+ "name_ar": "نقاط القطع",
+ "name_en": "Breaker points",
+ "function_ar": "تماسان تفتحهما كامة على عمود الماغنيتو في اللحظة الصحيحة، فينقطع تيار الملف الأولي وتولد الشرارة.",
+ "function_en": "Two contacts opened at the right moment by a cam on the magneto's shaft; this breaks the primary current and the spark is made.",
+ "description_ar": "نقاط القطع (Breaker points, ATA 74) مفتاح ميكانيكي صغير في مؤخرة الماغنيتو. أحد التماسين ثابت على لوح موصول بالأرض ويمكن ضبط موضعه، والآخر على نابض ورقي معزول عن الجسم وموصول بالملف الأولي. وعلى النابض قطعة صغيرة تلامس الكامة، فإذا مر بها بروز الكامة دفعتها وفتحت التماسين. الإغلاق يترك التيار يسري في الأولي، والفتح يقطعه فجأة فتولد الشرارة. والمكثف الموصول معها على التوازي يمنع التقوس بين التماسين. ومن المهم أن تعرف كيف يعمل الإطفاء: مفتاح الإشعال على OFF يصل الأولي بالأرض، فيصبح فتح النقاط بلا أثر ولا تولد شرارة. ومنظر السطح يحكي السبب: رمادي مطفأ خشن قليلاً يعني أنه سليم، وأسود مدخّن يعني زيتاً، وبلورات خشنة مع سواد على الجوانب تعني مكثفاً مقطوعاً. مثال من الورشة: هبوط كبير على الماغنيتو الأيسر والشمعات سليمة. يفتح الفني الغطاء فيجد سطح التماس محروقاً ومحفوراً، فيستبدل مجموعة النقاط ويفحص المكثف معها.",
+ "description_en": "The breaker points (ATA 74) are a small mechanical switch at the back of the magneto. One contact is fixed on a plate connected to ground, and its position can be adjusted; the other is on a leaf spring that is insulated from the housing and connected to the primary winding. On the spring is a small block that rides on the cam; when the cam's lobe passes, it pushes the block and opens the contacts. Closed, they let the current flow in the primary; opening breaks it suddenly and the spark is made. The capacitor connected in parallel with them prevents arcing between the contacts. It is important to know how the magneto is switched off: with the ignition switch at OFF the primary is connected to ground, so the opening of the points has no effect and no spark is made. The look of the surface tells the cause: dull gray and slightly rough means sound, black and smoky means oil, and coarse crystals with sooty sides mean an open-circuited capacitor. A shop example: a large drop on the left magneto, and the plugs are sound. The technician opens the cover, finds the contact surface burned and pitted, replaces the point assembly and checks the capacitor with it.",
+ "location_ar": "في مؤخرة الماغنيتو تحت الغطاء، أسفل الكامة التي على طرف العمود. مرسومة في الماغنيتو الأيسر.",
+ "location_en": "At the back of the magneto under the cover, below the cam on the end of the shaft. They are drawn in the left magneto.",
+ "mesh_nodes": [
+  "breaker_points"
+ ],
+ "camera": {
+  "pos": [
+   0.99,
+   1.66,
+   -0.24
+  ],
+  "target": [
+   1.32,
+   1.46,
+   -0.08
+  ]
+ },
+ "explode": [
+  -0.1,
+  -0.04,
+  0
+ ],
+ "inspection_ar": [
+  "سطح التماس: رمادي مطفأ ومستوٍ تقريباً مقبول، وقمم بارزة أو حفر عميقة أو احتراق يعني استبدال المجموعة.",
+  "لا تباعد التماسين أكثر من الضروري عند الفحص، فالنابض إذا انثنى فقد قوته وارتد التماس عند السرعة.",
+  "القطعة التي تلامس الكامة ولبادتها: ثابتة، وفيها زيت قليل بلا فائض يصل إلى التماس.",
+  "لا يُبرد السطح ولا يُصقل إلا إذا أجاز دليل الصانع ذلك.",
+  "أي استبدال أو ضبط للنقاط يتبعه ضبط التوقيت الداخلي ثم التوقيت مع المحرك."
+ ],
+ "inspection_en": [
+  "Contact surface: dull gray and nearly even is acceptable; raised peaks, deep pits or burning mean the assembly is replaced.",
+  "Do not spread the contacts more than necessary when inspecting; a bent spring loses its force and the contact bounces at speed.",
+  "The block that rides on the cam and its felt pad: secure, with a little oil and no excess that could reach the contacts.",
+  "Do not file or dress the surface unless the manufacturer's manual allows it.",
+  "Any replacement or adjustment of the points is followed by setting the internal timing and then the timing to the engine."
+ ],
+ "pilot_notes_ar": [
+  "في فحص المغانيط: لا هبوط أبداً على أحدها قد يعني أن سلك التأريض مقطوع، أو أن التوقيت مضبوط قبل موضعه الصحيح، وليس أن الماغنيتو ممتاز.",
+  "مفتاح الإشعال على OFF يغلق دائرة إلى الأرض ولا يقطعها، بعكس المفاتيح الأخرى؛ لذلك تبقى المروحة خطرة إذا انقطع السلك."
+ ],
+ "pilot_notes_en": [
+  "In the magneto check, no drop at all on one of them may mean that its ground wire is broken, or that its timing is set ahead of the correct place, not that the magneto is excellent.",
+  "The ignition switch at OFF completes a circuit to ground instead of opening one, unlike other switches; that is why the propeller stays dangerous if the wire breaks."
+ ],
+ "related": [
+  "magnetos",
+  "magneto_capacitor",
+  "magneto_rotor",
+  "magneto_coil",
+  "ignition_switch"
+ ],
+ "lessons": [
+  "E083",
+  "E071",
+  "P022",
+  "E171"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 4, p. 4-3 – 4-5, Figures 4-5, 4-8, 4-9; p. 4-8 – 4-9; p. 4-31; p. 4-39 – 4-41, Figures 4-66 – 4-69"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, par. 8-19, Figures 8-9 – 8-11"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-29; Section 7, p. 7-34"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ماغنيتو هذا المحرك يعمل بنقاط قطع من النوع المبيّن، وكامته على عمود المغناطيس مباشرة.",
+   "reason": "كتالوج قطع صانع الماغنيتو وصانع المحرك لم يُفتح من هذا الجهاز. PP الفصل 4 (الشكل 4-17 ص 4-10) يبيّن القطعة في ماغنيتو من هذا النوع، ودليل NAV III (القسم 7 ص 7-34) يثبت أن في 172S مغناطيسين يديرهما المحرك دون تفصيل داخلهما. الطراز والشكل يُطابقان مع الكتالوج. PP ص 4-5 يقول إن الكامة تدار مباشرة من العمود أو عبر تروس."
+  }
+ ]
+}

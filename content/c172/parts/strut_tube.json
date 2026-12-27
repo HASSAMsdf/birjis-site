@@ -1,0 +1,118 @@
+{
+ "id": "strut_tube",
+ "no": 408,
+ "section": 1,
+ "group": "EE",
+ "ata": "57",
+ "name_ar": "أنبوب دعامة الجناح",
+ "name_en": "Wing strut tube",
+ "function_ar": "الجسم الطويل المجوّف لدعامة الجناح، يحمل الشد في الطيران والضغط على الأرض.",
+ "function_en": "The long hollow body of the wing strut; it carries tension in flight and compression on the ground.",
+ "description_ar": "أنبوب دعامة الجناح (Wing strut tube, ATA 57) هو ما يراه الناس حين يقولون «الدعامة»: جسم طويل بمقطع انسيابي بين وصلتين. هذه البطاقة عن الأنبوب وحده. شكله الانسيابي يقلل المقاومة، والمجسّم يبسّطه إلى مقطع بيضوي. وهو مجوّف، لأن المعدن البعيد عن المركز يقاوم الانثناء أكثر من المعدن الذي في الوسط، فالأنبوب أخف من قضيب بالقوة نفسها. وهذا مهم على الأرض خصوصاً، حين ينضغط الأنبوب: العمود الطويل المضغوط ينثني قبل أن ينكسر، وأي انبعاج يعجّل ذلك. وللتجويف ثمن، فالماء الذي يدخله لا يُرى. جعل المجسّم جدار الأنبوب رقيقاً ومفتوحاً من طرفيه ليرى الطالب أنه فارغ. مثال من الهنجر: اصطدم سلّم بالدعامة وترك انبعاجاً صغيراً في وسطها. قال الطالب إن المسافة عن الوصلتين تجعله آمناً، فأجابه الفني: الوسط هو أسوأ مكان لعمود مضغوط.",
+ "description_en": "The wing strut tube (ATA 57) is what people see when they say \"the strut\": a long body of streamlined section between two fittings. This card is about the tube alone. Its streamlined shape reduces drag; the model simplifies it to an oval section. It is hollow because metal far from the centre resists bending better than metal in the middle, so a tube is lighter than a rod of the same strength. This matters most on the ground, when the tube is compressed: a long column under compression bends before it breaks, and any dent hastens it. The hollow has a price, for water that gets inside is not seen. The model makes the wall thin and open at both ends so that the student sees that it is empty. A hangar example: a ladder struck the strut and left a small dent in its middle. The student said that the distance from the fittings made it safe; the technician answered that the middle is the worst place in a compressed column.",
+ "location_ar": "بين وصلة الدعامة عند قاعدة القائم الأمامي للباب ووصلتها تحت الجناح، في كل جهة.",
+ "location_en": "Between the strut fitting at the base of the forward door post and its fitting under the wing, on each side.",
+ "mesh_nodes": [
+  "strut_tube"
+ ],
+ "camera": {
+  "pos": [
+   3.25,
+   2.69,
+   5.5
+  ],
+  "target": [
+   0.46,
+   1.3,
+   1.52
+  ]
+ },
+ "explode": [
+  0.12,
+  -0.3,
+  0
+ ],
+ "inspection_ar": [
+  "انظر على طول الأنبوب من أحد طرفيه: يجب أن يكون مستقيماً بلا انحناء ولا التواء.",
+  "مرّر يدك على مقدمته ومؤخرته بحثاً عن انبعاج، وقيّم كل انبعاج بدليل الإصلاح، خصوصاً في الوسط.",
+  "تأكد أن فتحات التصريف مفتوحة إن وُجدت، وابحث عن أثر ماء أو مسحوق أبيض يخرج عند الطرف السفلي.",
+  "افحص المكان الذي يلامس فيه الغطاء الانسيابي الأنبوب: الاحتكاك يزيل الطلاء ثم المعدن."
+ ],
+ "inspection_en": [
+  "Sight along the tube from one end: it must be straight, with no bend or twist.",
+  "Run your hand over its front and rear edges for dents, and assess every dent with the repair manual, especially in the middle.",
+  "Check that drain holes, if fitted, are open, and look for traces of water or white powder coming out at the lower end.",
+  "Inspect the place where the fairing touches the tube: rubbing takes off the paint and then the metal."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى الدعامة من الأمام ومن الجنب، ولا تكتفِ بالمرور قربها.",
+  "لا تتعلق بالدعامة ولا تقف عليها ولا تدفعها من وسطها. إن دفعت الطائرة فادفع عند الطرف.",
+  "انبعاج جديد في الدعامة يوقف الطيران حتى يراه فني."
+ ],
+ "pilot_notes_en": [
+  "On the walk-around look at the strut from the front and from the side; do not just walk past it.",
+  "Do not hang on the strut, stand on it or push it in its middle. If you push the airplane, push near the end.",
+  "A new dent in the strut stops the flight until a technician has seen it."
+ ],
+ "related": [
+  "wing_strut",
+  "strut_end_fitting",
+  "strut_attach_fitting",
+  "strut_upper_bolt",
+  "strut_lower_bolt"
+ ],
+ "lessons": [
+  "E040",
+  "E033",
+  "E154",
+  "E034",
+  "P018",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-10 – 1-11"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-6"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, par. 6-69, p. 6-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "دعامة 172S أنبوب مجوّف مفتوح الطرفين، وسمك جداره كما رُسم.",
+   "reason": "الدليلان يسميان الدعامة ولا يصفان داخلها. بند الأنبوب ومادته مفتوح أيضاً في بطاقة الدعامة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "في الدعامة فتحات تصريف للماء.",
+   "reason": "لا نص مفتوحاً يثبتها. البند مفتوح أيضاً في بطاقة الدعامة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الدعامة مشدودة في الطيران ومضغوطة على الأرض.",
+   "reason": "استنتاج من مكانها تحت الجناح، والبند مفتوح أيضاً في بطاقة وصلة تثبيت الدعامة. يراجعه مهندس هياكل."
+  },
+  {
+   "claim_ar": "مثال الهنجر عن السلّم الذي ترك انبعاجاً.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  },
+  {
+   "claim_ar": "مقطع أنبوب الدعامة بيضوي متناظر كما رُسم.",
+   "reason": "تبسيط في الرسم. الدليلان يسميان الدعامة ولا يصفان مقطعها. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

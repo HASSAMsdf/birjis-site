@@ -1,0 +1,96 @@
+{
+ "id": "door_striker_plate",
+ "no": 454,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "صفيحة استقبال لسان الباب",
+ "name_en": "Door striker plate",
+ "function_ar": "صفيحة على القائم الخلفي فيها فتحة يستقر فيها اللسان، فتتلقى هي الضرب والاحتكاك بدل القائم.",
+ "function_en": "A plate on the rear post with an opening in which the bolt rests, so that the plate takes the knocks and rubbing instead of the post.",
+ "description_ar": "صفيحة استقبال لسان الباب (Door striker plate, ATA 52) قطعة معدنية صغيرة يقابلها اللسان كلما أُغلق الباب. لها حافة منحنية يصعد عليها اللسان، ثم فتحة يسقط فيها. هي ليست على الباب بل على الجسم، ومع ذلك يحسبها الفني من جهاز الباب، لأن نصف عمل المزلاج عندها. ولماذا لا يُثقب القائم وحده؟ لأن القائم عضو يحمل، وكل إغلاق طرقة عليه. أما الصفيحة فقطعة تُبدَّل حين تتآكل. وهي أيضاً لوحة يكتب عليها الباب تاريخه: أثر الاحتكاك في وسط الفتحة يعني باباً في مكانه، وأثر عند أسفلها يعني أنه نزل على مفصلته. مثال من الورشة: كان الباب يحتاج إلى ضربة قوية. أراد الطالب أن يوسع الفتحة بمبرد. منعه الفني ووضع لوناً خفيفاً على اللسان وأغلق الباب مرة: وقع الأثر أسفل الفتحة. ذهب إلى المفصلة، وبقيت الصفيحة كما هي.",
+ "description_en": "The door striker plate (ATA 52) is a small metal part that the bolt meets each time the door is closed. It has a curved edge on which the bolt climbs, then an opening into which it drops. It is not on the door but on the body, and still the mechanic counts it with the door mechanism, because half the work of the latch is done there. Why not just a hole in the post? Because the post is a member that carries load, and every closing is a knock on it. The plate is a part that is changed when it wears. It is also a board on which the door writes its history: a rubbing mark in the middle of the opening means a door in its place, and a mark at its bottom means that it has dropped on its hinge. Example from the workshop: the door needed a strong slam. The student wanted to widen the opening with a file. The mechanic stopped him, put a light colour on the bolt and closed the door once: the mark fell below the opening. He went to the hinge, and the plate stayed as it was.",
+ "location_ar": "على حافة قائم الباب الخلفي في كل جانب، مقابل لسان المزلاج تماماً.",
+ "location_en": "On the edge of the rear door post on each side, exactly opposite the latch bolt.",
+ "mesh_nodes": [
+  "door_striker_plate"
+ ],
+ "camera": {
+  "pos": [
+   -0.06,
+   1.31,
+   0.35
+  ],
+  "target": [
+   -0.41,
+   1.19,
+   0.54
+  ]
+ },
+ "explode": [
+  -0.12,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "اقرأ أثر الاحتكاك: مكانه بالنسبة إلى الفتحة يقول أين نزل الباب.",
+  "افحص حافة الفتحة: استدارة أو انثناء يسمح للسان بأن ينزلق منها.",
+  "تأكد أن برغييها محكمان، وأن القائم تحتها بلا شق.",
+  "لا توسع الفتحة بالمبرد قبل فحص المفصلة وقائم الباب."
+ ],
+ "inspection_en": [
+  "Read the rubbing mark: its place relative to the opening says where the door has dropped.",
+  "Check the edge of the opening: rounding or bending lets the bolt slip out of it.",
+  "Make sure that its two screws are tight and that the post under it has no crack.",
+  "Do not widen the opening with a file before checking the hinge and the door post."
+ ],
+ "pilot_notes_ar": [
+  "باب يحتاج ضربة ليُغلق ليس «طبع الطائرة». اطلب فحصه.",
+  "قبل إغلاق الباب أبعد طرف الحزام والثوب عن القائم الخلفي، فهناك يعلقان أمام اللسان."
+ ],
+ "pilot_notes_en": [
+  "A door that needs a slam to close is not \"the character of the aircraft\". Ask for a check.",
+  "Before closing the door move the belt end and clothes away from the rear post, because there they get caught ahead of the bolt."
+ ],
+ "related": [
+  "cabin_door",
+  "door_latch_bolt",
+  "door_post",
+  "door_hinge",
+  "door_handle_exterior"
+ ],
+ "lessons": [
+  "E043",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-17"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-26"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في 172S صفيحة استقبال بهذا الشكل على القائم الخلفي، ومثبتة ببرغيين.",
+   "reason": "الدليلان يصفان باباً يُغلق بمزلاج، فلا بد من موضع يستقبله على الجسم، ولا يسميان هذه القطعة ولا يرسمانها. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الكتالوج يضعها تحت باب المقصورة، وهي مثبتة على القائم لا على الباب.",
+   "reason": "بقيت مع الباب لأنها جزء من عمل المزلاج، والنص يقول صراحة إنها على الجسم."
+  }
+ ]
+}

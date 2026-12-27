@@ -1,0 +1,129 @@
+{
+ "id": "fin_attach_bolt",
+ "no": 473,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "برغي ربط المثبت الرأسي",
+ "name_en": "Vertical fin attach bolt",
+ "function_ar": "واحد من البراغي التي تمسك قدم عارضة المثبت العمودي بإطار مخروط الذيل.",
+ "function_en": "One of the bolts that hold the foot of the vertical stabilizer's spar to the frame of the tailcone.",
+ "description_ar": "برغي ربط المثبت الرأسي (Vertical fin attach bolt, ATA 55) يمسك قدم عارضة المثبت العمودي بمخروط الذيل. تخيّل لوحاً قائماً مثبتاً من أسفله فقط، ثم ادفع أعلاه من اليسار. يميل اللوح إلى اليمين، فتُشد البراغي التي في اليسار وتنضغط القدم في اليمين. وحين تأتي الدفعة من الجهة الثانية ينعكس كل شيء. هذا ما يحدث للمثبت العمودي مع كل هبّة جانبية ومع كل ضغطة على الدواسة. والدفعة صغيرة في الأعلى، لكن طول المثبت يكبّر أثرها عند القدم. في المجسّم أربعة براغٍ تمر في صفيحة القدم إلى إطار الذيل. ودليلا الطائرة يذكران العارضة ولا يصفان ربطها. مثال من الورشة: لاحظ الطالب خطاً بنياً ينزل من قدم العارضة في مخروط الذيل. تتبعه الفني إلى برغي صدئ وصل إليه الماء من شق عند جذر المثبت في الخارج.",
+ "description_en": "The vertical fin attach bolt (ATA 55) holds the foot of the vertical stabilizer's spar to the tailcone. Imagine an upright board fixed only at its bottom, then push its top from the left. The board leans to the right, so the bolts on the left are pulled and the foot on the right is pressed. When the push comes from the other side everything is reversed. This is what happens to the fin with every side gust and with every push on a pedal. The push at the top is small, but the length of the fin makes its effect at the foot larger. The model has four bolts that pass through the foot plate into the tail frame. The airplane's two manuals name the spar and do not describe how it is attached. A shop example: a student noticed a brown line running down from the foot of the spar in the tailcone. The technician followed it to a rusty bolt that water had reached from a crack at the root of the fin outside.",
+ "location_ar": "داخل مؤخرة مخروط الذيل، عند قدم عارضة المثبت العمودي، فوق مرور المثبت الأفقي.",
+ "location_en": "Inside the rear of the tailcone, at the foot of the vertical stabilizer's spar, above the place where the horizontal stabilizer passes.",
+ "mesh_nodes": [
+  "fin_attach_bolt"
+ ],
+ "camera": {
+  "pos": [
+   -4.21,
+   1.17,
+   0.26
+  ],
+  "target": [
+   -4.44,
+   0.93,
+   0
+  ]
+ },
+ "explode": [
+  0.02,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى كل رأس وصامولة ووسيلة تأمين: موجودة ولم تتحرك، والطلاء حولها غير مشقوق.",
+  "ابحث عن شق في زاوية ثنية القدم وحول الثقوب بضوء مائل ومكبّر.",
+  "أثر بني أو مسحوق أبيض عند القدم يعني أن الماء يصل إليها. ابحث عن طريقه في الأعلى.",
+  "بعد ضربة على المثبت أو ريح شديدة افحص البراغي وثقوبها والإطار تحتها.",
+  "البرغي يُشد بعزم دليل الصيانة ثم يُؤمَّن. الشد بالتقدير يضر البرغي والقدم."
+ ],
+ "inspection_en": [
+  "Look at each head, nut and means of locking: present and not moved, and the paint around them not cracked.",
+  "Look for a crack in the corner of the bent foot and around the holes with a low-angle light and a magnifier.",
+  "A brown trace or white powder at the foot means that water reaches it. Look for its way in above.",
+  "After a blow to the fin or a strong wind inspect the bolts, their holes and the frame under them.",
+  "The bolt is tightened to the torque in the maintenance manual and then locked. Tightening by guess harms the bolt and the foot."
+ ],
+ "pilot_notes_ar": [
+  "قف خلف الذيل: المثبت العمودي قائم ولا يميل إلى جهة.",
+  "لا تدفع الطائرة من المثبت العمودي أو دفة الاتجاه. دليل المعلومات يطلب أن يكون الدفع على مخروط الذيل عند إطار من إطاراته.",
+  "إذا لمس المثبت باباً أو طائرة أخرى فالرحلة تنتظر فحص الداخل."
+ ],
+ "pilot_notes_en": [
+  "Stand behind the tail: the fin is upright and leans to neither side.",
+  "Do not push the airplane by the fin or the rudder. The information manual asks that a push on the tailcone be made at one of its bulkheads.",
+  "If the fin has touched a door or another airplane, the flight waits for an inspection of the inside."
+ ],
+ "related": [
+  "vertical_stabilizer",
+  "fin_spar",
+  "tailcone_bulkhead",
+  "stabilizer_attach_bolt",
+  "dorsal_fin",
+  "fin_skin"
+ ],
+ "lessons": [
+  "E042",
+  "E041",
+  "E028",
+  "E030",
+  "E033",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, p. 1-21"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-37 to 7-42"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-15"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-37 to 7-40, pp. 7-5 to 7-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-12"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عارضة المثبت العمودي لها قدم مثنية تمر فيها أربعة براغٍ إلى إطار مخروط الذيل.",
+   "reason": "الدليلان يذكران عارضة واحدة ولا يذكران طريقة ربطها. كتب الصيانة العامة تتكلم عن منطقة ربط الذيل بالجسم عموماً. العدد والمكان والشكل من اختيار الرسم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "تُشد البراغي في جهة الدفعة وتنضغط القدم في الجهة الأخرى.",
+   "reason": "من مبدأ الانثناء عموماً، ولا نص يقوله عن هذه الطائرة. يراجعه فني هياكل."
+  },
+  {
+   "claim_ar": "مثال البرغي الصدئ والخط البني.",
+   "reason": "مثال تعليمي من فهم عام، وليس حادثة موثقة."
+  }
+ ]
+}

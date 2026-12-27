@@ -1,0 +1,112 @@
+{
+ "id": "oil_temperature_probe",
+ "no": 290,
+ "section": 1,
+ "group": "W",
+ "ata": "79",
+ "name_ar": "مجس حرارة الزيت",
+ "name_en": "Oil temperature probe",
+ "function_ar": "مجس تتغير مقاومته الكهربائية مع حرارة الزيت، فيقرأ الطيار الحرارة على الشاشة.",
+ "function_en": "A probe whose electrical resistance changes with the oil temperature, so the pilot reads the temperature on the display.",
+ "description_ar": "مجس حرارة الزيت (Oil temperature probe, ATA 79) برغي أجوف في طرفه أنبوب معدني مغلق يلامس الزيت، وداخل الأنبوب سلك دقيق معزول. مقاومة هذا السلك ترتفع كلما سخن، فترسل الدائرة تياراً صغيراً وتحسب من المقاومة درجة الحرارة. فالمجس لا يولّد كهرباء، بل يغيّر ما يمر فيه، ولهذا يفقد المؤشر قراءته إذا انقطع سلك واحد. ومكانه مقصود: في مسار الزيت بعد المبرد وقبل أن يدخل إلى المحرك، فيخبر الطيار بحرارة الزيت الذي سيصل إلى المحامل، لا بحرارة الزيت الراجع منها. وحد الحرارة الأعلى في هذه الطائرة {{fact:oil.temp_max_f}}. والحرارة تتغير ببطء، لأن الزيت كثير ويحتاج وقتاً ليسخن، فالقفزة المفاجئة في الرقم مشكلة كهرباء في الغالب. مثال من الورشة: قراءة تقفز في كل رحلة ثم تعود. لم يبدأ الفني بتغيير المجس، بل حرّك الموصّل والقراءة أمامه، فقفز الرقم. كان المجس سليماً والموصّل مرتخياً.",
+ "description_en": "The oil temperature probe (ATA 79) is a hollow bolt with a closed metal tube at its end that touches the oil, and inside the tube is a fine insulated wire. The resistance of this wire rises as it gets hotter, so the circuit sends a small current and works out the temperature from the resistance. The probe does not make electricity; it changes what passes through it, so the indicator loses its reading if one wire breaks. Its place is chosen on purpose: in the path of the oil after the cooler and before it enters the engine, so it tells the pilot the temperature of the oil that is about to reach the bearings, not of the oil coming back from them. The upper temperature limit in this airplane is {{fact:oil.temp_max_f}}. The temperature changes slowly, because there is a lot of oil and it takes time to heat, so a sudden jump in the number is usually an electrical problem. A shop example: a reading that jumps on every flight and then comes back. The technician did not start by changing the probe; he moved the connector while watching the reading, and the number jumped. The probe was good and the connector was loose.",
+ "location_ar": "في مؤخرة المحرك على علبة الملحقات قرب قاعدة مرشح الزيت، ومنه يخرج سلكان.",
+ "location_en": "At the rear of the engine on the accessory housing, near the base of the oil filter; two wires come out of it.",
+ "mesh_nodes": [
+  "oil_temperature_probe"
+ ],
+ "camera": {
+  "pos": [
+   1.06,
+   1.49,
+   -0.31
+  ],
+  "target": [
+   1.37,
+   1.37,
+   -0.05
+  ]
+ },
+ "explode": [
+  -0.12,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الموصّل والسلكين: ارتخاء أو تآكل أو احتكاك، قبل أن تشك بالمجس نفسه.",
+  "افحص أثر الزيت حول سن المجس، فهو يغلق ثقباً في مسار الزيت.",
+  "قبل تشغيل المحرك البارد قارن القراءة بحرارة الجو إن كانت ضمن تدريج المؤشر: فرق كبير يدل على خطأ في المجس أو دائرته.",
+  "عند الإخراج اقطع سلك الأمان، ثم افصل السلكين، ثم فك المجس بالمفتاح المناسب من رأسه السداسي لا من جسمه.",
+  "بعد التركيب أمّنه، وشغّل المحرك، وافحص التسرب وأن القراءة ترتفع بهدوء."
+ ],
+ "inspection_en": [
+  "Inspect the connector and the two wires for looseness, corrosion or rubbing before you suspect the probe itself.",
+  "Inspect for oil around the thread of the probe, because it closes a hole in the oil path.",
+  "Before starting a cold engine compare the reading with the outside temperature, if that is within the scale of the indicator: a large difference points to an error in the probe or its circuit.",
+  "To remove it cut the safety wire, then disconnect the two wires, then unscrew the probe with the proper wrench on its hexagonal head, not on its body.",
+  "After installation secure it, run the engine, and check for leaks and that the reading rises smoothly."
+ ],
+ "pilot_notes_ar": [
+  "راقب الحرارة مع الضغط: حرارة ترتفع وضغط يهبط معاً تحذير حقيقي، وليس عطل مؤشر.",
+  "علامة X حمراء على المؤشر تعني أن القراءة غير متوفرة، لا أن الحرارة طبيعية؛ اعتمد على الضغط وعد للفحص.",
+  "أعطِ الزيت وقتاً ليسخن بعد التشغيل قبل القدرة العالية، ولا تتجاوز {{fact:oil.temp_max_f}}."
+ ],
+ "pilot_notes_en": [
+  "Watch the temperature together with the pressure: temperature rising and pressure falling together is a real warning, not an indicator fault.",
+  "A red X on the indicator means the reading is not available, not that the temperature is normal; rely on the pressure and return for an inspection.",
+  "Give the oil time to warm after starting before high power, and do not exceed {{fact:oil.temp_max_f}}."
+ ],
+ "related": [
+  "accessory_housing",
+  "oil_filter",
+  "oil_pressure_sensor",
+  "oil_cooler",
+  "oil_cooler_bypass_valve"
+ ],
+ "lessons": [
+  "E107",
+  "E086",
+  "P135",
+  "P031"
+ ],
+ "facts_used": [
+  "oil.temp_max_f"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Instruments, p. 7-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Oil Temperature, p. 7-32; Section 6, equipment list, p. 6-23 – 6-24"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-9; p. 6-15 – 6-16, Figure 6-25"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 10, p. 10-36, Figure 10-68"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المجس مرسوم في الجدار الخلفي لعلبة الملحقات تحت قاعدة المرشح.",
+   "reason": "دليل المعلومات ص 7-20 يقول في علبة الملحقات، ودليل NAV III ص 7-32 يقول في قاعدة مرشح الزيت (oil filter adapter)؛ يُحسم الموضع بكتالوج القطع أو بصورة. كتالوج قطع هذا المحرك (IPC) لم يُفتح من هذا الجهاز."
+  },
+  {
+   "claim_ar": "مقاومة السلك ترتفع مع الحرارة وداخل المجس سلك ملفوف.",
+   "reason": "وصف عام من AF ص 10-36؛ دليل المعلومات يقول إن المقاومة تتغير فقط، ونوع العنصر في هذا المجس يُؤخذ من الصانع."
+  },
+  {
+   "claim_ar": "المجس بعد المبرد وقبل دخول الزيت إلى المحرك.",
+   "reason": "قاعدة عامة للحوض الرطب في PP ص 6-9، وتتفق مع مسار الزيت في دليل المعلومات ص 7-21؛ الموضع الدقيق مفتوح في البند الأول."
+  },
+  {
+   "claim_ar": "دليل NAV III ص 7-32 يكتب أن مجس الحرارة يُعرض ضغطاً وأن حساس الضغط يُعرض حرارة.",
+   "reason": "تبديل كلمتين في الدليل نفسه؛ لم نأخذ به."
+  }
+ ]
+}

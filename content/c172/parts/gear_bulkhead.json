@@ -1,0 +1,105 @@
+{
+ "id": "gear_bulkhead",
+ "no": 444,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "حاجز العجلات الرئيسية",
+ "name_en": "Main gear bulkhead",
+ "function_ar": "حاجز عند قاعدة القائمين الخلفيين يستقبل دفعة عجلات الهبوط الرئيسية ويوزعها على البدن.",
+ "function_en": "A bulkhead at the base of the rear door posts that takes the push of the main landing gear and spreads it into the body.",
+ "description_ar": "حاجز العجلات الرئيسية (Main gear bulkhead, ATA 53) جدار قصير يقطع أسفل البدن من جانب إلى جانب عند قاعدة قائمي الباب الخلفيين. يذكر دليل الطائرة في هذا الموضع حاجزاً وقطعاً مطروقة تُثبَّت بها عجلات الهبوط الرئيسية. لماذا قطع مطروقة؟ لأن ساق العجلة تدفع في نقطة صغيرة، والصفيح الرقيق لا يحتمل دفعة مركزة، فتأخذها القطعة السميكة ثم تسلمها للحاجز على مساحة أوسع، ومنه إلى القشرة والقائمين. والحاجز نفسه صفيحة مشكّلة لها شفة على محيطها ومقويات قائمة تمنع التجعد. وتمر عبره الكابلات والأسلاك في فتحات خاصة. مثال من الورشة: بعد هبوط قاسٍ بدت ساقا العجلات سليمتين. رفع الفني لوح الأرضية وفحص الحاجز والبرشام حول القطع المطروقة قبل أن يقول شيئاً، فالساق المرنة تعود إلى شكلها، وما استقبل دفعتها قد لا يعود.",
+ "description_en": "The main gear bulkhead (ATA 53) is a short wall that crosses the bottom of the body from side to side at the base of the rear door posts. The aircraft manual names at this place a bulkhead and forgings to which the main landing gear is attached. Why forgings? Because the gear leg pushes at a small point, and thin sheet cannot bear a concentrated push, so the thick piece takes it and hands it to the bulkhead over a wider area, and from there to the skin and the posts. The bulkhead itself is a formed sheet with a flange round its edge and upright stiffeners that prevent wrinkling. Cables and wires pass through it in openings made for them. Example from the workshop: after a hard landing both gear legs looked sound. The mechanic lifted the floor panel and checked the bulkhead and the rivets around the forgings before he said anything, because a springy leg returns to its shape, and what took its push may not.",
+ "location_ar": "تحت أرضية المقصورة، يصل بين قاعدتي قائمي الباب الخلفيين من جانب إلى جانب.",
+ "location_en": "Under the cabin floor, joining the bases of the two rear door posts from side to side.",
+ "mesh_nodes": [
+  "gear_bulkhead"
+ ],
+ "camera": {
+  "pos": [
+   1.43,
+   1.49,
+   0.84
+  ],
+  "target": [
+   -0.44,
+   0.56,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  -0.4,
+  0
+ ],
+ "inspection_ar": [
+  "بعد هبوط قاسٍ أو بوزن زائد ارفع ألواح الأرضية وافحص الحاجز كله، لا العجلة وحدها.",
+  "حول القطع المطروقة ابحث عن شقوق وبرشام متحرك وثقوب تمددت.",
+  "افحص الصفيحة والمقويات القائمة: تجعد مائل يعني حملاً زائداً.",
+  "في الفتحات تأكد أن الكابلات تمر حرة وأن الأسلاك لا تلمس الحافة.",
+  "عند أسفل الحاجز ابحث عن ماء وأوساخ محبوسة وبداية تآكل."
+ ],
+ "inspection_en": [
+  "After a hard or overweight landing lift the floor panels and check the whole bulkhead, not the wheel alone.",
+  "Around the forgings look for cracks, moving rivets and holes that have stretched.",
+  "Check the sheet and the upright stiffeners: a slanting wrinkle means overload.",
+  "In the openings make sure that the cables run free and that the wires do not touch the edge.",
+  "At the bottom of the bulkhead look for trapped water and dirt and the start of corrosion."
+ ],
+ "pilot_notes_ar": [
+  "لا يُرى في الفحص الخارجي، لذلك أخبر الورشة بكل هبوط قاسٍ حتى لو بدت الطائرة سليمة.",
+  "علامة من بعيد: طائرة تميل على الأرض إلى جانب، أو باب صار يحتك بإطاره بعد هبوط قاسٍ."
+ ],
+ "pilot_notes_en": [
+  "It is not seen on the walk-around, so tell the workshop about every hard landing even if the aircraft looks sound.",
+  "A sign from a distance: an aircraft that leans to one side on the ground, or a door that rubs its frame after a hard landing."
+ ],
+ "related": [
+  "fuselage",
+  "door_post",
+  "main_gear_strut",
+  "floor_panel",
+  "fuselage_frame",
+  "control_cable"
+ ],
+ "lessons": [
+  "E041",
+  "E014",
+  "E038",
+  "P201"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-102 and 4-105"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10, p. 10-14"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الحاجز: فتحاته ومقوياته القائمة وشكل القطع المطروقة وبراغيها.",
+   "reason": "الدليلان يذكران الحاجز والقطع المطروقة ومكانها ولا يصفان شكلها. الشكل من بناء الحواجز العام في كتاب هيكل الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "المسافة بين هذا الحاجز وموضع دخول ساق العجلة.",
+   "reason": "في المجسّم تدخل الساق البدن أمام القائم الخلفي، والدليل يضع التثبيت عند قاعدته. الفرق مسجل في قائمة التحقق ولم يُحسم."
+  }
+ ]
+}

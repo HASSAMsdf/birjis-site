@@ -1,0 +1,121 @@
+{
+ "id": "elevator_skin",
+ "no": 465,
+ "section": 1,
+ "group": "HH",
+ "ata": "55",
+ "name_ar": "صفيحة الرافع",
+ "name_en": "Elevator skin",
+ "function_ar": "صفيحة ألومنيوم مضلّعة تغلّف وجهي الرافع، وتضليعها يجعلها صلبة وخفيفة.",
+ "function_en": "A corrugated aluminum sheet that covers the two faces of the elevator; its corrugation makes it stiff and light.",
+ "description_ar": "صفيحة الرافع (Elevator skin, ATA 55) تغلّف الرافع، وهو دفة الارتفاع (Elevator). يذكر دليل المعلومات لكل نصف صفيحة علوية وصفيحة سفلية مضلّعتين على شكل الحرف V، وأمامهما صفيحة مشكّلة للأنف. تجري الأضلاع المضغوطة من الأمام إلى الخلف، فتبقى الصفيحة الرقيقة صلبة بلا وزن كبير. والوزن هنا مهم، لأن معظم الرافع خلف خط مفصلته، وكل زيادة في الخلف تحتاج إلى ما يوازنها في الأمام. والصفيحتان في النصف الأيمن مقطوعتان عند الحافة الخلفية ليجلس فيهما لسان الموازنة، فالنصفان ليسا متماثلين. والرافع علبة رقيقة مغلقة: الماء الذي يدخلها يبقى في زواياها ويأكل المعدن من الداخل. مثال من الورشة: رأى الطالب فقاعات صغيرة في الطلاء قرب الحافة الخلفية وأراد صنفرتها. نظر الفني إلى الداخل بالمنظار فوجد مسحوقاً أبيض. كان الطلاء آخر ما تأثر.",
+ "description_en": "The elevator skin (ATA 55) covers the elevator. The information manual names for each half an upper and a lower sheet with a \"V\" type corrugation, and a formed sheet for the nose ahead of them. The pressed ridges run from front to rear, so the thin sheet stays stiff without much weight. Weight matters here, because most of the elevator is behind its hinge line, and everything added at the rear needs something at the front to balance it. The two sheets of the right half are cut out at the trailing edge so that the trim tab sits in them, so the two halves are not the same. The elevator is a thin closed box: water that enters it stays in its corners and eats the metal from inside. A shop example: a student saw small bubbles in the paint near the trailing edge and wanted to sand them. The technician looked inside with a borescope and found white powder. The paint was the last thing to be affected.",
+ "location_ar": "الوجهان العلوي والسفلي للرافع، من خلف أنفه إلى الحافة الخلفية، على النصفين الأيمن والأيسر. تتحرك مع الرافع.",
+ "location_en": "The upper and lower face of the elevator, from behind its nose to the trailing edge, on the right and left halves. It moves with the elevator.",
+ "mesh_nodes": [
+  "elevator_skin"
+ ],
+ "camera": {
+  "pos": [
+   -6.31,
+   3.59,
+   2.16
+  ],
+  "target": [
+   -4.82,
+   0.88,
+   0.8
+  ]
+ },
+ "explode": [
+  -0.42,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "انظر على طول الأضلاع بضوء مائل: الأضلاع كلها متشابهة، والمختلف عن جيرانه انبعاج.",
+  "افحص الحافة الخلفية وزوايا قطع لسان الموازنة بحثاً عن شقوق وبرشام مرتخٍ.",
+  "انتفاخ الطلاء أو مسحوق أبيض عند البرشام قد يعني تآكلاً بدأ من الداخل، فانظر إلى الداخل قبل أن تعالج الخارج.",
+  "تأكد أن فتحات التصريف مفتوحة، وراقب هل يخرج ماء عند تحريك الرافع.",
+  "بعد أي رقعة أو طلاء يُفحص توازن الرافع حسب دليل الصيانة قبل أن يعود إلى الخدمة."
+ ],
+ "inspection_en": [
+  "Look along the ridges with a low-angle light: all the ridges are alike, and one unlike its neighbours is a dent.",
+  "Inspect the trailing edge and the corners of the trim tab cut-out for cracks and loose rivets.",
+  "Blistered paint or white powder at the rivets may mean corrosion that began inside, so look inside before you treat the outside.",
+  "Make sure that the drain holes are open, and watch whether water comes out when the elevator is moved.",
+  "After any patch or painting the balance of the elevator is checked by the maintenance manual before it returns to service."
+ ],
+ "pilot_notes_ar": [
+  "حرّك الرافع برفق من حافته، ولا تضغط بإبهامك على وسط الصفيحة.",
+  "في البرد تأكد أن الرافع خالٍ من الثلج والجليد من الخارج ومن الداخل أيضاً، فالدليل يطلب الأمرين.",
+  "شق عند الحافة الخلفية أو حول لسان الموازنة يوقف الرحلة حتى يراه الفني."
+ ],
+ "pilot_notes_en": [
+  "Move the elevator gently by its edge, and do not press with your thumb on the middle of the skin.",
+  "In cold weather make sure that the elevator is free of snow and ice outside and inside as well, because the manual asks for both.",
+  "A crack at the trailing edge or around the trim tab stops the flight until a technician has seen it."
+ ],
+ "related": [
+  "elevator",
+  "elevator_spar",
+  "elevator_rib",
+  "elevator_trim_tab",
+  "elevator_horn_balance",
+  "aileron_skin"
+ ],
+ "lessons": [
+  "E042",
+  "E046",
+  "E044",
+  "E033",
+  "E049",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-6"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-48"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-23 to 1-24"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-36"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-92 and 4-97"
+  },
+  {
+   "id": "P43D",
+   "loc": "(g)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد أضلاع التضليع ومقطعها والمسافة بينها كما رُسمت.",
+   "reason": "الدليلان يذكران النوع V ولا يذكران عدداً أو مقاساً. الخطوة في المجسّم قيمة رسم تعليمية. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "في الرافع فتحات تصريف.",
+   "reason": "كتاب الهياكل يطلب إبقاء فتحات التصريف نظيفة في الطائرات عموماً. مكانها وعددها في رافع هذه الطائرة لا نص عنهما. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال الفقاعات والمسحوق الأبيض.",
+   "reason": "مثال تعليمي من فهم عام للتآكل من الداخل، وليس حادثة موثقة."
+  }
+ ]
+}
