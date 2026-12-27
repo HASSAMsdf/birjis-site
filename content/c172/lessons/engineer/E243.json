@@ -1,0 +1,326 @@
+{
+ "id": "E243",
+ "track": "engineer",
+ "section": 1,
+ "module": "E26",
+ "order": 210,
+ "title_ar": "أصناف ضرر القشرة",
+ "title_en": "Classes of skin damage",
+ "ata": [
+  "51"
+ ],
+ "level": "advanced",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يسمي الخدش والأخدود والثلم والانبعاج والشق ويفرّق بينها",
+  "أن يشرح ما يضيفه كل صنف من الأصناف الأربعة إلى الطائرة",
+  "أن يعلل لماذا يغيّر الموضع صنف الضرر والحجم واحد",
+  "أن يرتب الأسئلة التي تقود من الضرر إلى صنفه"
+ ],
+ "objectives_en": [
+  "Name a scratch, a gouge, a nick, a dent and a crack and tell them apart",
+  "Explain what each of the four classes adds to the aircraft",
+  "Give the reason why the position changes the class of damage of the same size",
+  "Put in order the questions that lead from the damage to its class"
+ ],
+ "summary_ar": "خدش طويل يطير بعد دقائق، وانبعاج صغير يوقف الطائرة. لأن الحجم وحده لا يحكم. تتعلم الأصناف الأربعة: مهمل يُراقب، وضرر تجسره رقعة، وآخر توضع مكانه قطعة مطابقة، وقطعة تُستبدل كلها.",
+ "summary_en": "A long scratch flies again in minutes, and a small dent stops the aircraft, because size alone does not decide. You learn the four classes: negligible damage that is watched, damage that a patch bridges, damage replaced by a matching piece, and a part that is replaced whole.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "الحجم ليس الحكم",
+   "heading_en": "Size is not the judge",
+   "text": "في فحص طائرة 172S وجد الطالب ضررين. الأول خدش طويل لامع على قشرة الجناح، وقد أقلقه. والثاني انبعاج صغير عند مفصلة دفة الارتفاع، وكاد يمر عليه. قارن الفني الخدش بحدود الدليل، فنعّمه وحماه وسجّله. أما الانبعاج فأوقف الطائرة حتى تبدلت القطعة.\n\nذكر الدرس E044 أصناف الضرر في جملة واحدة قبل أن يشرح الرقعة. هنا تقف عند كل صنف: ما حده، وماذا يضيف إلى الطائرة، وكيف تصل إليه.",
+   "text_en": "While checking a 172S a student found two kinds of damage. The first was a long shiny scratch on the wing skin, and it worried him. The second was a small dent at an elevator hinge, and he nearly walked past it. The technician compared the scratch with the limits in the manual, smoothed it, protected it and recorded it. The dent stopped the aircraft until the part was changed.\n\nLesson E044 named the classes of damage in one sentence before it explained the patch. Here you stop at each class: where its limit is, what it adds to the aircraft, and how you arrive at it."
+  },
+  {
+   "type": "text",
+   "heading": "سمّ ما تراه",
+   "heading_en": "Name what you see",
+   "text": "للضرر أسماء دقيقة، لأن الدليل يعطي حداً لكل نوع.\n\nالخدش (Scratch): أثر خفيف من ملامسة عابرة. والأخدود (Gouge): أثر ضغط قوي أزاح المعدن أو أخذ منه. والثلم (Nick): كسر صغير على حافة. والانبعاج (Dent): تجويف من ضربة. والشق (Crack): انفصال في المعدن نفسه، سببه إجهاد زائد في ذلك المكان.\n\nثم ابحث عما لا تراه. الضربة على القشرة واضحة، لكن ما خلفها قد يكون انثنى أيضاً. تجعد في القشرة، أو برشام مرتخٍ أو متحرك حول المكان، يقول لك: افتح وانظر إلى الداخل قبل أن تصنّف.",
+   "text_en": "Damage has exact names, because the manual gives a limit for each kind.\n\nA scratch is a light mark from a passing touch. A gouge is the mark of heavy pressure that moved the metal or took some of it away. A nick is a small break on an edge. A dent is a hollow left by a blow. A crack is a separation in the metal itself, caused by too much stress at that place.\n\nThen look for what you cannot see. The blow on the skin is plain, but what lies behind it may have bent too. A wrinkle in the skin, or loose or working rivets around the place, tells you: open it and look inside before you classify."
+  },
+  {
+   "type": "text",
+   "heading": "الصنف الأول: ضرر مهمل",
+   "heading_en": "The first class: negligible damage",
+   "text": "الضرر المهمل (Negligible damage) ظاهر على السطح ولا يمس متانة القطعة. لا تضيف إليه مادة: تنعّمه، أو تعيد إليه حمايته، أو تتركه إذا سمح الدليل. لكن «مهمل» لا تعني «انسه». تمنعه من الانتشار، ثم تعود إليه في كل فحص.\n\nمثاله خدش قطع الكسوة النقية في لوح مكسو (الدرس E235). المعدن كله تقريباً في مكانه، لكن السبيكة تحت الخدش انكشفت، فيبدأ التآكل إن لم تُحمَ بسرعة.\n\nوالحد ليس واحداً. يختلف من قطعة إلى قطعة، ومن مكان إلى مكان على القطعة نفسها. لذلك تقرأه من دليل هذه الطائرة لهذا الموضع.",
+   "text_en": "Negligible damage shows on the surface and does not affect the strength of the part. You add no material to it: you smooth it, or give it back its protection, or leave it if the manual allows. But negligible does not mean forget it. You stop it from spreading, then you come back to it at every inspection.\n\nAn example is a scratch that has cut through the pure layer of a clad sheet (lesson E235). Nearly all the metal is still there, but the alloy under the scratch is bare, so corrosion starts if it is not protected quickly.\n\nAnd the limit is not one figure. It differs from part to part, and from place to place on the same part. So you read it from this aircraft's manual, for this position."
+  },
+  {
+   "type": "text",
+   "heading": "الصنف الثاني: ضرر يُصلح برقعة",
+   "heading_en": "The second class: damage repaired with a patch",
+   "text": "تجاوز الضرر الحد، وصار في مسار الحمل نقص. تجسره بقطعة وصل (Splice member) تعبر فوق المكان التالف وتركب على معدن سليم حوله من كل جهة. مادتها عادة من نوع مادة القطعة، وسماكتها مثل سماكتها أو أكبر بدرجة واحدة، حسب ما يطلبه الدليل.\n\nوقد يبقى فراغ مكان المعدن المقطوع، فتملؤه صفيحة حشو (Filler plate) بسماكة القشرة تعيد السطح أملس.\n\nشرطان لهذا الصنف: أن يتسع المكان لمعدن سليم حول الضرر، وأن تصل يدك أو أداتك إليه.",
+   "text_en": "The damage has gone past the limit, and something is now missing from the path of the load. You bridge it with a splice member that crosses over the damaged place and overlaps sound metal around it on every side. Its material is normally the same type as the part's, and its thickness is the same or one gauge more, as the manual asks.\n\nA gap may remain where the metal was cut out, so a filler plate as thick as the skin fills it and makes the surface smooth again.\n\nThere are two conditions for this class: there must be room for sound metal around the damage, and your hand or tool must be able to reach it."
+  },
+  {
+   "type": "text",
+   "heading": "الصنف الثالث: ضرر يُصلح بقطعة مُدخلة",
+   "heading_en": "The third class: damage repaired by insertion",
+   "text": "أحياناً يكون الضرر أكبر من أن تغطيه رقعة. وأحياناً تكون القطعة ذات شكل، مثل مقوٍّ طولي أو حاجز، ولو وضعت عليها رقعة عريضة لاصطدمت بما يجاورها أو أفسدت استقامتها.\n\nعندها تقص الجزء التالف كله، وتضع مكانه قطعة من المادة نفسها وبالشكل نفسه. هذا هو الإصلاح بالإدخال (Repair by insertion). والقطعة الجديدة لا تحمل شيئاً وهي بين طرفين مقصوصين، لذلك تُربط عند كل طرف بوصلة تنقل الحمل إليها ثم منها إلى الأصل.",
+   "text_en": "Sometimes the damage is too large for a patch to cover. Sometimes the part has a shape, like a stringer or a bulkhead, and a wide patch on it would strike what is next to it or spoil its alignment.\n\nThen you cut out the whole damaged portion and put in its place a piece of the same material and the same shape. This is repair by insertion. The new piece carries nothing while it lies between two cut ends, so it is joined at each end by a splice that carries the load into it and then out of it to the original."
+  },
+  {
+   "type": "text",
+   "heading": "الصنف الرابع: استبدال القطعة",
+   "heading_en": "The fourth class: replacing the part",
+   "text": "تُستبدل القطعة حين يجعل مكان الضرر أو امتداده الإصلاح غير عملي، أو حين يكون الاستبدال أرخص، أو حين يكون فكها سهلاً. ومن أمثلته: القطع المصبوبة والقطع المطروقة والمفصلات والقطع الصغيرة.\n\nوهناك سبب أهم: قطع عالية الإجهاد لا يعيد إليها أي إصلاح هامش أمانها. في هذه القطع يكفي شق صغير لتخرج من الطائرة.",
+   "text_en": "A part is replaced when the place or the extent of the damage makes a repair impractical, when replacement costs less, or when the part is easy to take off. Examples are castings, forgings, hinges and small members.\n\nThere is a more important reason: highly stressed parts whose margin of safety no repair can give back. In these, a small crack is enough to take the part off the aircraft."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "four_answers",
+   "caption": "لوح تعليمي من الهيكل تراه من الداخل، عليه أربعة أضرار بالحجم نفسه في أربعة مواضع. لكل ضرر جواب.",
+   "caption_en": "A training panel of the structure seen from inside, with four damages of the same size at four places. Each damage has its own answer.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "أربع دوائر متساوية: على القشرة المكشوفة مرتين، وعلى مقوٍّ طولي، وعلى مفصلة عند الحاجز.",
+     "text_en": "Four equal circles: two on the open skin, one on a stringer, and one on a hinge at the bulkhead."
+    },
+    {
+     "at": 0.12,
+     "show": 0.3,
+     "text": "انبعاج ضحل ضمن الحد. تنعّمه بلا مادة جديدة، ثم تعود إليه في كل فحص.",
+     "text_en": "A shallow dent within the limit. You smooth it with no new material, then come back to it at every inspection."
+    },
+    {
+     "at": 0.31,
+     "show": 0.49,
+     "text": "ثقب في القشرة. تنظف حافته، ثم تجسره برقعة برشامها كله في معدن سليم حوله.",
+     "text_en": "A hole in the skin. You clean its edge, then bridge it with a patch whose rivets are all in sound metal around it."
+    },
+    {
+     "at": 0.5,
+     "show": 0.69,
+     "text": "المقوّي انكسر. تقص الجزء التالف، وتضع قطعة مطابقة، وتصلها عند الطرفين.",
+     "text_en": "The stringer is broken. You cut out the damaged portion, put in a matching piece, and splice it at both ends."
+    },
+    {
+     "at": 0.7,
+     "show": 0.87,
+     "text": "شق صغير في مفصلة. لا رقعة هنا: القطعة كلها تُستبدل.",
+     "text_en": "A small crack in a hinge. No patch here: the whole part is replaced."
+    },
+    {
+     "at": 0.89,
+     "show": 0.98,
+     "text": "الحجم واحد والأجوبة أربعة. قررها نوع الضرر وموضعه وعمل القطعة.",
+     "text_en": "One size, four answers. The kind of damage, its place and the work of the part decided."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "أسئلة تقودك إلى الصنف",
+   "title_en": "Questions that lead you to the class",
+   "items": [
+    "نظّف المكان وحدد امتداد الضرر كله: على الوجهين، وفي البرشام حوله، وفي ما تحته.",
+    "سمّ القطعة وموضعها. دليل الصيانة يقسم القشرة إلى مناطق حرجة وأقل حرجاً، ولكل منها حدوده.",
+    "هل الضرر ضمن الحد المهمل المكتوب لهذا الموضع؟ إن كان كذلك فعالجه وسجّله وراقبه.",
+    "هل حوله معدن سليم يكفي لرقعة، ولا شيء يعترضها؟ هذا هو الصنف الثاني.",
+    "هل يمكن قص الجزء التالف ووصل قطعة مطابقة من الطرفين؟ هذا هو الثالث.",
+    "إن كان الجواب لا، أو كانت القطعة مفصلة أو مصبوبة أو مطروقة، فالغالب أنه الرابع."
+   ],
+   "items_en": [
+    "Clean the place and find the full extent of the damage: on both faces, in the rivets around it, and in what lies under it.",
+    "Name the part and the position. The maintenance manual divides the skin into areas that are critical and less critical, and each has its own limits.",
+    "Is the damage within the negligible limit written for this position? If so, treat it, record it and watch it.",
+    "Is there enough sound metal around it for a patch, with nothing in the way? That is the second class.",
+    "Can the damaged portion be cut out and a matching piece spliced in at both ends? That is the third.",
+    "If the answer is no, or the part is a hinge, a casting or a forging, it is most likely the fourth."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: قشرة ومقوٍّ وحاجز ومفصلة، أربعة مواضع لا تُعامل المعاملة نفسها",
+   "label_en": "Show on the aircraft: a skin, a stringer, a bulkhead and a hinge, four places that are not treated alike",
+   "parts": [
+    "fuselage",
+    "stringer",
+    "tailcone_bulkhead",
+    "elevator_hinge"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "التصنيف قرار مسؤول",
+   "title_en": "Classifying is a responsible decision",
+   "text": "الأصناف هنا لفهم الفكرة. القرار على طائرة حقيقية لشخص مؤهل، بحدود دليل الصانع. وإن لم تجد في الدليل حداً أو طريقة لضررك، فلا تقس على ضرر يشبهه: يُسأل الصانع. وكثير من إصلاحات الأصناف الثلاثة الأخيرة إصلاح كبير له بياناته وسجله (الدرس E007).",
+   "text_en": "The classes here are for understanding the idea. On a real aircraft the decision belongs to a qualified person, with the limits of the maker's manual. If you find no limit or method in the manual for your damage, do not judge by a damage that looks like it: the maker is asked. And many repairs of the last three classes are major repairs with their own data and records (lesson E007)."
+  },
+  {
+   "type": "check",
+   "q_ar": "انبعاجان متساويان في قشرة مخروط الذيل. الأول في منتصف المسافة بين حاجزين، والثاني فوق صف برشام الحاجز. هل صنفهما واحد؟",
+   "q_en": "Two equal dents in the skin of the tailcone. One is midway between two bulkheads, the other is on the rivet row of a bulkhead. Are they in the same class?",
+   "a_ar": "ليس بالضرورة. الثاني قد يكون ثنى الحاجز وأرخى البرشام، فتفحص ما تحته أولاً. ثم تقرأ حد كل موضع في الدليل. قد يخرج الأول مهملاً والثاني إصلاحاً.",
+   "a_en": "Not necessarily. The second may have bent the bulkhead and loosened the rivets, so you examine what is under it first. Then you read the limit for each position in the manual. The first may turn out negligible and the second a repair."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الحكم بالحجم وحده. نوع الضرر وموضعه وعمل القطعة تُسأل قبل الحجم.\n\nثانياً: فهم «مهمل» على أنه «لا يُسجّل». الضرر الذي لا يُسجّل لا يراقبه أحد.\n\nثالثاً: رقعة جديدة تركب على رقعة قديمة. الإصلاح القديم الملاصق يُزال ويُجمع مع الجديد في إصلاح واحد.\n\nرابعاً: نقل حد من منطقة إلى أخرى، أو من طائرة إلى أخرى، لأن الضرر متشابه.",
+   "text_en": "First: judging by size alone. Ask about the kind of damage, its position and the work of the part before the size.\n\nSecond: taking negligible to mean that it is not recorded. Nobody watches damage that is not recorded.\n\nThird: a new patch laid over an old one. The old repair next to it is removed and joined with the new one in a single repair.\n\nFourth: carrying a limit from one area to another, or from one aircraft to another, because the damage looks alike."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "أربعة أصناف، وفي كل صنف تضيف أكثر: لا شيء، ثم رقعة تجسر الضرر، ثم قطعة مطابقة توصل من طرفيها، ثم قطعة جديدة كاملة. الذي يختار بينها هو نوع الضرر وامتداده وموضعه وعمل القطعة، والحد مكتوب في دليل الصانع. ابدأ دائماً بما لا تراه خلف القشرة.",
+   "text_en": "Four classes, and in each you add more: nothing, then a patch that bridges the damage, then a matching piece spliced at both ends, then a whole new part. What chooses between them is the kind of damage, its extent, its position and the work of the part, and the limit is written in the maker's manual. Always begin with what you cannot see behind the skin."
+  }
+ ],
+ "key_terms": [
+  "negligible_damage",
+  "splice_member",
+  "filler_plate",
+  "repair_by_insertion",
+  "dent",
+  "gouge",
+  "nick",
+  "doubler",
+  "stop_drilling",
+  "alclad",
+  "working_rivet",
+  "maintenance_manual"
+ ],
+ "facts_used": [],
+ "parts": [
+  "fuselage",
+  "stringer",
+  "tailcone_bulkhead",
+  "elevator_hinge"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ماذا يعني أن الضرر مهمل؟",
+   "q_en": "What does it mean that damage is negligible?",
+   "choices_ar": [
+    "لا يُسجّل ولا يُنظر إليه ثانية",
+    "ظاهر على السطح ولا يمس المتانة، ويُراقب حتى لا ينتشر",
+    "تكفيه رقعة صغيرة",
+    "صغير الحجم في أي مكان"
+   ],
+   "choices_en": [
+    "It is not recorded and not looked at again",
+    "It shows on the surface, does not affect the strength, and is watched so that it does not spread",
+    "A small patch is enough for it",
+    "It is small in size, at any place"
+   ],
+   "answer": 1,
+   "explain_ar": "لا تضيف إليه مادة، لكنك تمنع انتشاره وتعود إليه في الفحوص. والحد يختلف بالموضع.",
+   "explain_en": "You add no material to it, but you keep it from spreading and come back to it at inspections. And the limit differs with the position."
+  },
+  {
+   "q_ar": "ما الذي يجب أن تركب عليه أطراف الرقعة؟",
+   "q_en": "What must the edges of a patch overlap?",
+   "choices_ar": [
+    "حافة الشق مباشرة",
+    "الطلاء المحيط بالضرر",
+    "رقعة سابقة إن وُجدت",
+    "معدن سليم حول الضرر"
+   ],
+   "choices_en": [
+    "The very edge of the crack",
+    "The paint around the damage",
+    "An earlier patch, if there is one",
+    "Sound metal around the damage"
+   ],
+   "answer": 3,
+   "explain_ar": "الرقعة تأخذ الحمل من معدن سليم وتعيده إلى معدن سليم. لذلك تحتاج إلى مكان حول الضرر.",
+   "explain_en": "A patch takes the load from sound metal and gives it back to sound metal. That is why it needs room around the damage."
+  },
+  {
+   "q_ar": "مقوٍّ طولي تلف منه جزء، والرقعة ستصطدم بالحاجز المجاور. ما الصنف الأقرب؟",
+   "q_en": "A portion of a stringer is damaged, and a patch would strike the bulkhead beside it. Which class is nearest?",
+   "choices_ar": [
+    "إصلاح بقطعة مُدخلة",
+    "ضرر مهمل",
+    "رقعة أسمك بثلاث درجات",
+    "ثقب عند نهاية الضرر فقط"
+   ],
+   "choices_en": [
+    "Repair by insertion",
+    "Negligible damage",
+    "A patch three gauges thicker",
+    "Only a hole at the end of the damage"
+   ],
+   "answer": 0,
+   "explain_ar": "يُقص الجزء التالف وتوضع قطعة بالمادة والشكل نفسيهما، ثم توصل عند كل طرف.",
+   "explain_en": "The damaged portion is cut out and a piece of the same material and shape is put in, then spliced at each end."
+  },
+  {
+   "q_ar": "شق صغير في مفصلة مطروقة عالية الإجهاد. ماذا يحدث في الغالب؟",
+   "q_en": "A small crack in a highly stressed forged hinge. What happens in most cases?",
+   "choices_ar": [
+    "يُنعّم ويُترك لأنه صغير",
+    "تُبرشم عليه رقعة",
+    "تُستبدل المفصلة",
+    "يُقص نصفها وتوصل"
+   ],
+   "choices_en": [
+    "It is smoothed and left because it is small",
+    "A patch is riveted over it",
+    "The hinge is replaced",
+    "Half of it is cut off and spliced"
+   ],
+   "answer": 2,
+   "explain_ar": "في القطع عالية الإجهاد لا يعيد الإصلاح هامش الأمان. وصغر الشق لا يغيّر ذلك.",
+   "explain_en": "In highly stressed parts a repair does not give the margin of safety back. The small size of the crack does not change that."
+  },
+  {
+   "q_ar": "ما أول ما تفعله قبل أن تختار الصنف؟",
+   "q_en": "What do you do first, before you choose the class?",
+   "choices_ar": [
+    "تقص مكان الضرر إلى شكل منتظم",
+    "تختار سماكة الرقعة",
+    "تطلب قطعة جديدة",
+    "تحدد امتداد الضرر كله، ومنه ما تحت القشرة"
+   ],
+   "choices_en": [
+    "You cut the damaged place to a regular shape",
+    "You choose the thickness of the patch",
+    "You order a new part",
+    "You find the full extent of the damage, including what is under the skin"
+   ],
+   "answer": 3,
+   "explain_ar": "تجعد القشرة أو برشام متحرك حول الضربة يدل على ضرر في الداخل قد يغيّر الصنف كله.",
+   "explain_en": "A wrinkle in the skin or working rivets around the blow point to damage inside, which may change the class altogether."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-89 and 4-90 (signs of damage inside, names of the kinds of damage, scratches through a clad surface), p. 4-90 (the four classes of damage), p. 4-91 (what decides whether sheet metal can be repaired, assessment of damage), p. 4-92 (previous repairs joined with the new one, repair material), p. 4-93 (critical areas in the maintenance manual, engineering support from the manufacturer, major repairs, patch and filler)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, p. 4-10 and 4-11 (continuous path for the load, repair equal to the original)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Airframe, p. 7-5 (formed sheet metal bulkhead, stringer and skin)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مفصلة دفة الارتفاع في 172S من القطع التي تُستبدل ولا تُصلح.",
+   "reason": "كتاب هيكل الطائرة يذكر المفصلات عموماً مثالاً على الاستبدال؛ حكم هذه المفصلة في دليل الصانع ولم يُفتح."
+  },
+  {
+   "claim_ar": "قصة الخدش والانبعاج في أول الدرس.",
+   "reason": "مثال تعليمي مركّب، والحكم فيه على حدود الدليل لا على هذا الدرس."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
