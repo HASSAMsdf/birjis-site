@@ -1808,5 +1808,225 @@
   "title_en": "Suspected unapproved parts",
   "title_ar": "القطع المشكوك باعتمادها",
   "sources_hint": "GEN ch2"
+ },
+ {
+  "id": "E212",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 182,
+  "title_en": "Cutting open an oil filter",
+  "title_ar": "فتح مرشح الزيت وفحصه",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E215",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 183,
+  "title_en": "Top overhaul and major overhaul",
+  "title_ar": "العمرة الجزئية والعمرة الكاملة",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E216",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 184,
+  "title_en": "Measuring wear: new limits and service limits",
+  "title_ar": "قياس التآكل: حدود الجديد وحدود الخدمة",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E217",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 185,
+  "title_en": "Magnetic particle inspection",
+  "title_ar": "الفحص بالجسيمات المغناطيسية",
+  "sources_hint": "GEN ch10"
+ },
+ {
+  "id": "E218",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 186,
+  "title_en": "Dye penetrant inspection step by step",
+  "title_ar": "الفحص بالسائل النافذ خطوة بخطوة",
+  "sources_hint": "GEN ch10"
+ },
+ {
+  "id": "E219",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 187,
+  "title_en": "Eddy current and ultrasonic inspection: the idea",
+  "title_ar": "فكرة التيارات الدوامية والموجات فوق الصوتية",
+  "sources_hint": "GEN ch10"
+ },
+ {
+  "id": "E220",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 188,
+  "title_en": "Storing an engine without corrosion",
+  "title_ar": "خزن المحرك بلا تآكل",
+  "sources_hint": "PP ch8"
+ },
+ {
+  "id": "E221",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 189,
+  "title_en": "After a propeller strike: sudden stoppage",
+  "title_ar": "بعد ضربة المروحة: التوقف المفاجئ",
+  "sources_hint": "PP ch8"
+ },
+ {
+  "id": "E222",
+  "track": "engineer",
+  "module": "E24",
+  "module_title_ar": "عمر المحرك وصحته",
+  "order": 190,
+  "title_en": "Troubleshooting logic: from symptom to cause",
+  "title_ar": "منطق تتبّع العطل: من العرض إلى السبب",
+  "sources_hint": "PP ch10"
+ },
+ {
+  "id": "E223",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 191,
+  "title_en": "Inside a lead-acid battery",
+  "title_ar": "داخل البطارية الرصاصية",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E224",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 192,
+  "title_en": "Battery capacity, charge and electrolyte checks",
+  "title_ar": "سعة البطارية وشحنها وفحص سائلها",
+  "sources_hint": "GEN ch12"
+ },
+ {
+  "id": "E226",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 193,
+  "title_en": "Voltage regulation: keeping the bus steady",
+  "title_ar": "تنظيم الجهد: إبقاء القضيب ثابتاً",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E227",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 194,
+  "title_en": "Choosing a wire: current, length and voltage drop",
+  "title_ar": "اختيار السلك: التيار والطول وهبوط الجهد",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E228",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 195,
+  "title_en": "Wire marking and routing",
+  "title_ar": "ترقيم الأسلاك ومساراتها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E229",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 196,
+  "title_en": "Crimping a terminal",
+  "title_ar": "كبس طرف السلك",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E230",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 197,
+  "title_en": "Wire splices",
+  "title_ar": "وصلات الأسلاك",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E231",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 198,
+  "title_en": "Wire bundles, lacing and clamps",
+  "title_ar": "حزم الأسلاك وربطها ومشابكها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E232",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 199,
+  "title_en": "Electrical connectors and their pins",
+  "title_ar": "الموصلات الكهربائية ودبابيسها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E233",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 200,
+  "title_en": "Switches and their types",
+  "title_ar": "المفاتيح وأنواعها",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E234",
+  "track": "engineer",
+  "module": "E25",
+  "module_title_ar": "الكهرباء داخل الطائرة",
+  "order": 201,
+  "title_en": "Electrical load analysis",
+  "title_ar": "تحليل الحمل الكهربائي",
+  "sources_hint": "AF ch9"
+ },
+ {
+  "id": "E235",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 202,
+  "title_en": "Aluminum alloy numbers and tempers",
+  "title_ar": "أرقام سبائك الألمنيوم ورموز معالجتها",
+  "sources_hint": "GEN ch7"
+ },
+ {
+  "id": "E236",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 203,
+  "title_en": "Heat treatment and strain hardening",
+  "title_ar": "المعالجة الحرارية والتقسية بالتشكيل",
+  "sources_hint": "GEN ch7"
  }
 ]
