@@ -1,0 +1,104 @@
+{
+ "id": "lining_rivet",
+ "no": 521,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "برشام بطانة المكبح",
+ "name_en": "Brake lining rivet",
+ "function_ar": "برشامة من معدن لين تثبت بطانة المكبح على صفيحتها، ورأسها غائر حتى لا يلمس القرص.",
+ "function_en": "A soft-metal rivet that fixes the brake lining to its plate, with its head sunk so it does not touch the disc.",
+ "description_ar": "برشام بطانة المكبح (Brake lining rivet, ATA 32) يمسك مادة تحتك وتسخن بصفيحة معدنية تحملها. يذكر كتاب هيكل الطائرة في فصله الثالث عشر أن البطانات مبرشمة على صفيحة الضغط والصفيحة الخلفية، وأن البرشامات القديمة تُخرج بسنبك، ثم تُبرشم البطانات الجديدة بأداة خاصة. رأس البرشامة يجلس في حفرة أعمق من وجه البطانة، فيبقى بعيداً عن القرص ما دامت المادة كافية. ومن هنا تأتي أهمية قياس السماكة: كلما تآكلت البطانة اقترب الرأس من القرص، فإذا وصل إليه حزّه حزاً دائرياً. وطريقة البرشمة تهم أيضاً: برشامة رخوة تترك البطانة تتحرك وتطقطق، وبرشامة ضُربت أكثر من اللازم تشق المادة حول الثقب. مثال من الورشة: حز رفيع عميق على القرص بعرض رأس برشامة؛ البطانة تُبدَّل، ويُقاس القرص قبل أن يعود إلى العمل.",
+ "description_en": "The brake lining rivet (ATA 32) holds a material that rubs and gets hot on the metal plate that carries it. The airframe handbook says in its thirteenth chapter that the linings are riveted to the pressure plate and the back plate, that the old rivets are driven out with a punch, and that the new linings are then riveted with a special tool. The head of the rivet sits in a hole deeper than the face of the lining, so it stays away from the disc as long as there is enough material. This is why measuring the thickness matters: as the lining wears, the head comes closer to the disc, and if it reaches it, it cuts a circular groove. The riveting itself matters too: a loose rivet lets the lining move and click, and a rivet struck too hard cracks the material around the hole. A shop example: a thin deep groove on the disc as wide as a rivet head; the lining is replaced, and the disc is measured before it goes back to work.",
+ "location_ar": "في كل بطانة على وجهي قرص المكبح، تمر من وجه البطانة إلى ظهر الصفيحة التي تحملها.",
+ "location_en": "In each lining on the two faces of the brake disc, passing from the face of the lining to the back of the plate that carries it.",
+ "mesh_nodes": [
+  "lining_rivet"
+ ],
+ "camera": {
+  "pos": [
+   0.22,
+   0.14,
+   0.85
+  ],
+  "target": [
+   0.01,
+   0.24,
+   1.19
+  ]
+ },
+ "explode": [
+  0.06,
+  -0.06,
+  0
+ ],
+ "inspection_ar": [
+  "انظر إلى عمق رؤوس البرشام تحت وجه البطانة؛ إن اقتربت من السطح فقد حان التبديل.",
+  "تأكد أن كل برشامة محكمة، وأن البطانة لا تتحرك على صفيحتها.",
+  "ابحث عن شقوق في مادة البطانة تبدأ من ثقوب البرشام.",
+  "استعمل البرشام والأداة اللذين يحددهما دليل المكبح، وافحص الصفيحة قبل البرشمة."
+ ],
+ "inspection_en": [
+  "Look at how deep the rivet heads are below the face of the lining; if they are near the surface, it is time to replace it.",
+  "Make sure every rivet is tight and the lining does not move on its plate.",
+  "Look for cracks in the lining material that start at the rivet holes.",
+  "Use the rivets and the tool that the brake manual specifies, and inspect the plate before riveting."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى القرص من فتحة الغطاء: حز دائري عميق يستحق فحص البطانة قبل الرحلة.",
+  "صرير جديد أو طقطقة عند الفرملة يُكتب للصيانة ولا يُنتظر."
+ ],
+ "pilot_notes_en": [
+  "Look at the disc through the opening of the fairing: a deep circular groove deserves a lining check before the flight.",
+  "A new squeal or click while braking is written up for maintenance and not left to wait."
+ ],
+ "related": [
+  "brake_lining",
+  "brake_back_plate",
+  "brake_caliper",
+  "brake_disc"
+ ],
+ "lessons": [
+  "E060",
+  "E029",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44 – 13-45"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-70 – 13-73"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بطانات مكبح 172S مبرشمة على صفائحها.",
+   "reason": "دليل المعلومات لا يذكر هذه القطعة بالاسم، والوصف عام من كتاب هيكل الطائرة؛ يُطابق مع كتالوج قطع هذا الطراز ودليل صيانته."
+  },
+  {
+   "claim_ar": "معدن البرشام ولونه وعدده وأماكنه كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام؛ معدن أحمر لين شائع في برشام البطانات."
+  },
+  {
+   "claim_ar": "رأس البرشامة غائر في البطانة؛ وبرشامة رخوة تترك البطانة تتحرك، وبرشامة مضروبة بشدة تشق المادة.",
+   "reason": "فهم عام للبرشمة؛ الفصل الثالث عشر يصف نزع البرشام وتركيبه ولا يقول هذا في صفحة محددة."
+  }
+ ]
+}

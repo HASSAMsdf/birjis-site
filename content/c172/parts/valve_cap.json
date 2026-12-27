@@ -1,0 +1,100 @@
+{
+ "id": "valve_cap",
+ "no": 517,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "غطاء صمام الإطار",
+ "name_en": "Tire valve cap",
+ "function_ar": "غطاء صغير يُلولب على طرف صمام الإطار، فيمنع الغبار والماء من الوصول إلى قلبه.",
+ "function_en": "A small cap screwed on the end of the tire valve that keeps dust and water from reaching its core.",
+ "description_ar": "غطاء صمام الإطار (Tire valve cap, ATA 32) أصغر قطعة في العجلة تلمسها يد الطيار. يُلولب على سنّ في طرف الصمام، وفي جانبه أضلاع تساعد الأصابع على مسكه. عمله الأول النظافة: ذرة رمل على إبرة قلب الصمام تكفي لتتركه نصف مفتوح، فيخسر الإطار هواءه ببطء. وعمله الثاني حماية السنّ من الضربات. لا يعتمد حبس الهواء عليه، فهذا عمل القلب الذي تحته، ولهذا لا تُعالج بغطاء مشدود صماماً يسرّب. ومع ذلك فإن غيابه معلومة: ربما نفخ أحدهم الإطار على عجل ونسيه، فيستحق الضغط قياساً. وإن كانت العجلة داخل غطاء انسيابي فقد تحتاج إلى تحريك الطائرة قليلاً حتى يظهر الصمام في الفتحة. مثال من الساحة: طيار قاس ضغط الإطار ووضع الغطاء على سطح الجناح وهو يكتب الرقم؛ عاد إلى العجلة قبل أن ينسى، فلا تبقى قطعة سائبة حول الطائرة.",
+ "description_en": "The tire valve cap (ATA 32) is the smallest part of the wheel that a pilot's hand touches. It screws onto a thread at the end of the valve, and ribs on its side help the fingers grip it. Its first job is cleanliness: a grain of sand on the pin of the valve core is enough to leave it half open, so the tire slowly loses its air. Its second job is to protect the thread from knocks. Holding the air does not depend on it; that is the work of the core beneath, and so a leaking valve is not cured with a tight cap. Even so, its absence is information: perhaps someone inflated the tire in a hurry and forgot it, so the pressure deserves a measurement. If the wheel is inside a fairing, you may need to move the airplane a little until the valve appears in the opening. A ramp example: a pilot measured the tire pressure and put the cap on the wing while writing the figure; he went back to the wheel before he forgot, so no loose item is left around the airplane.",
+ "location_ar": "على طرف صمام كل إطار، ويُوصل إليه من فتحة الغطاء الانسيابي.",
+ "location_en": "On the end of the valve of every tire, reached through the opening of the wheel fairing.",
+ "mesh_nodes": [
+  "valve_cap"
+ ],
+ "camera": {
+  "pos": [
+   0.24,
+   0.3,
+   1.69
+  ],
+  "target": [
+   0,
+   0.16,
+   1.37
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.13
+ ],
+ "inspection_ar": [
+  "تأكد أن الغطاء موجود ومشدود باليد، وأن سنّه وسنّ الصمام سليمان.",
+  "إن وجدت الصمام مكشوفاً فنظف طرفه وجرّب تسربه بقطرة ماء قبل تركيب غطاء جديد.",
+  "بعد كل نفخ أعد الغطاء، واحسب أدواتك وأغطيتك قبل أن تترك الطائرة."
+ ],
+ "inspection_en": [
+  "Make sure the cap is there and tight by hand, and that its thread and the valve's thread are sound.",
+  "If you find the valve bare, clean its end and test it for leaks with a drop of water before fitting a new cap.",
+  "After every inflation put the cap back, and count your tools and caps before leaving the airplane."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى الغطاء والصمام معاً في الفحص الخارجي: غطاء موجود وصمام مستقيم.",
+  "بعد قياس الضغط أعد الغطاء مباشرة، فهو أسهل قطعة تُنسى على الأرض."
+ ],
+ "pilot_notes_en": [
+  "Look at the cap and the valve together on the preflight inspection: the cap in place and the valve straight.",
+  "After measuring the pressure put the cap back at once; it is the easiest part to forget on the ground."
+ ],
+ "related": [
+  "tire_valve",
+  "valve_core",
+  "inner_tube",
+  "main_wheel_tire",
+  "wheel_fairing"
+ ],
+ "lessons": [
+  "E059",
+  "E165",
+  "E026",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-36 – 13-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-9, 4-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على صمام كل إطار في 172S غطاء ملولب بأضلاع كما في المجسم.",
+   "reason": "كتاب قيادة الطائرة في فصله الثاني يطلب أن يكون ساق الصمام مستقيماً وعليه غطاؤه؛ لا مصدر يصف الغطاء لهذا الطراز."
+  },
+  {
+   "claim_ar": "ذرة رمل على إبرة القلب قد تتركه نصف مفتوح.",
+   "reason": "خبرة ورشة عامة بلا صفحة محددة."
+  },
+  {
+   "claim_ar": "يُوصل إلى الصمام من فتحة الغطاء الانسيابي بعد تحريك الطائرة قليلاً.",
+   "reason": "لا مصدر عام يصف الوصول إلى الصمام والغطاء مركّب؛ يُطابق على الطائرة."
+  }
+ ]
+}

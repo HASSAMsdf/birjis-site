@@ -1,0 +1,110 @@
+{
+ "id": "fairing_bracket",
+ "no": 524,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "حامل الغطاء الانسيابي للعجلة",
+ "name_en": "Wheel fairing bracket",
+ "function_ar": "صفيحة معدنية مثبتة عند المحور، يُربط بها غطاء العجلة الانسيابي حتى لا يلمس الإطار.",
+ "function_en": "A metal plate fixed at the axle to which the wheel fairing is attached so that it does not touch the tire.",
+ "description_ar": "حامل الغطاء الانسيابي للعجلة (Wheel fairing bracket, ATA 32) يحمل قطعة خفيفة في مكان صعب. تذكر قائمة تجهيزات الطائرة مع أغطية العجلات صفيحة تثبيت لكل جانب، فالغطاء لا يستند إلى العجلة، لأنها تدور، بل إلى صفيحة ثابتة عند المحور. من الصفيحة يمتد ذراع داخل الغطاء، وتمر براغٍ من جدار الغطاء إليه. الحمل عليه ليس وزناً كبيراً، بل هو هواء يدفع واهتزاز لا يتوقف وحجارة ووحل. لذلك تبدأ المشكلة عادة بشق صغير عند ثني في الصفيحة أو حول ثقب، ثم يميل الغطاء ويقترب من الإطار. والمسافة بين الغطاء والإطار هي ما يحرسه الحامل: غطاء يلمس الإطار يحزّه، أو يحبس الوحل فيبطئ العجلة. مثال من مهبط ترابي: صوت احتكاك أثناء الدرج، والغطاء يتحرك باليد؛ الجاني برغيان سقطا من الحامل، لا الإطار.",
+ "description_en": "The wheel fairing bracket (ATA 32) carries a light part in a hard place. With the wheel fairings, the equipment list of the airplane gives a mounting plate for each side, so the fairing does not rest on the wheel, which turns, but on a fixed plate at the axle. An arm runs from the plate inside the fairing, and screws pass into it through the wall of the fairing. The load on it is not a large weight; it is pushing air, endless vibration, stones and mud. So trouble usually starts with a small crack at a bend in the plate or around a hole, and then the fairing leans and comes closer to the tire. The space between the fairing and the tire is what the bracket guards: a fairing that touches the tire cuts it, or traps mud and slows the wheel. A dirt-strip example: a rubbing sound while taxiing, and the fairing moves by hand; the culprit is two screws that fell out of the bracket, not the tire.",
+ "location_ar": "عند محور كل عجلة رئيسية، على الجهة الداخلية، وذراعه داخل الغطاء الانسيابي خلف العجلة.",
+ "location_en": "At the axle of each main wheel, on the inboard side, with its arm inside the wheel fairing behind the wheel.",
+ "mesh_nodes": [
+  "fairing_bracket"
+ ],
+ "camera": {
+  "pos": [
+   -0.59,
+   0.3,
+   0.89
+  ],
+  "target": [
+   -0.1,
+   0.24,
+   1.18
+  ]
+ },
+ "explode": [
+  -0.22,
+  0.1,
+  -0.16
+ ],
+ "inspection_ar": [
+  "والغطاء منزوع افحص ثنيات الصفيحة وثقوبها بحثاً عن الشقوق، وابحث عن ثقوب استطالت.",
+  "تأكد أن كل براغي الغطاء موجودة ومحكمة، وأن صواميلها على الحامل تمسك.",
+  "بعد التركيب أدر العجلة وتحقق من المسافة حول الإطار كله حسب الدليل.",
+  "إن نُزعت الأغطية فاسأل عن الوزن والاتزان وعن بيانات الأداء قبل الرحلة."
+ ],
+ "inspection_en": [
+  "With the fairing removed, inspect the bends and holes of the plate for cracks, and look for holes that have become elongated.",
+  "Make sure all the fairing screws are there and secure, and that their nuts on the bracket still hold.",
+  "After fitting, turn the wheel and check the space all around the tire as the manual directs.",
+  "If the fairings are removed, ask about weight and balance and about the performance data before the flight."
+ ],
+ "pilot_notes_ar": [
+  "حرّك كل غطاء عجلة برفق في الفحص الخارجي: حركة زائدة أو طقطقة تعني حاملاً مشقوقاً أو برغياً ناقصاً.",
+  "انظر إلى المسافة بين الغطاء والإطار، وأخرج الوحل والحجارة قبل الدرج."
+ ],
+ "pilot_notes_en": [
+  "Move each wheel fairing gently on the preflight inspection: too much movement or a click means a cracked bracket or a missing screw.",
+  "Look at the space between the fairing and the tire, and clear out mud and stones before taxiing."
+ ],
+ "related": [
+  "wheel_fairing",
+  "main_axle",
+  "axle_attach_bolt",
+  "main_wheel_tire",
+  "main_gear_strut"
+ ],
+ "lessons": [
+  "E156",
+  "E045",
+  "E014",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-10"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الصفيحة مثبتة مع براغي المحور وذراعها يمتد إلى الخلف داخل الغطاء كما في المجسم.",
+   "reason": "قائمة التجهيزات تثبت وجود صفيحة تثبيت (mounting plate) مع أغطية العجلات ولا تصف شكلها؛ وذراع وزنها في القائمة خلف مركز العجلة بقليل، وهذا يوافق ذراعاً يمتد إلى الخلف ولا يثبته. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "عدد البراغي وشكل الثنيات.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "الشقوق تبدأ عادة عند الثني أو حول الثقوب.",
+   "reason": "فهم عام لإجهاد الصفائح؛ لا صفحة محددة عن هذه القطعة."
+  }
+ ]
+}

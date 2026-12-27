@@ -1,0 +1,124 @@
+{
+ "id": "brake_hose",
+ "no": 518,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "خرطوم المكبح المرن",
+ "name_en": "Flexible brake hose",
+ "function_ar": "خرطوم مرن بين الأنبوب المعدني على الساق والكالبر: يوصل السائل المضغوط ويتبع حركة المكبح.",
+ "function_en": "A flexible hose between the metal tube on the leg and the caliper: it carries the fluid under pressure and follows the brake's movement.",
+ "description_ar": "خرطوم المكبح المرن (Flexible brake hose, ATA 32) هو آخر جزء من الطريق بين قدم الطيار والعجلة. ينزل السائل {{fact:fluid.hydraulic}} في أنبوب معدني على طول الساق، ثم يحتاج إلى وصلة لينة، لأن الكالبر ليس ثابتاً: ينزلق على مسماريه مع كل فرملة، ويقترب مع تآكل البطانات، والساق نفسها تنثني وتهتز. ويقول كتاب الصيانة العام في فصله التاسع إن الخرطوم المرن يُستعمل بين قطعة ثابتة وأخرى متحركة، وحيث يوجد اهتزاز. الخرطوم طبقات: بطانة داخلية من مطاط صناعي يقاوم السائل، ثم نسيج أو سلك يحمل الضغط، ثم غلاف. ولا يُركب مشدوداً ولا ملتوياً، بل بطول يسمح له بالحركة. والخرطوم الذي انتفخ أو لان يتمدد مع الضغط، فتصبح الدواسة رخوة ولو لم يظهر تسرب. مثال من الورشة: خرطوم يحتك بحافة الساق في كل فرملة، فيُبدَّل ويُعدّل مساره.",
+ "description_en": "The flexible brake hose (ATA 32) is the last part of the path between the pilot's foot and the wheel. The fluid {{fact:fluid.hydraulic}} goes down a metal tube along the leg, and then it needs a flexible link, because the caliper is not fixed: it slides on its two bolts with every braking, it moves in as the linings wear, and the leg itself bends and vibrates. The general maintenance handbook says in its ninth chapter that a flexible hose is used between a fixed part and a moving one, and where there is vibration. The hose is made in layers: an inner tube of synthetic rubber that resists the fluid, then fabric or wire that carries the pressure, then a cover. It is fitted neither stretched nor twisted, but with a length that lets it move. A hose that has swollen or softened expands under pressure, so the pedal becomes soft even with no leak in sight. A shop example: a hose rubs on the edge of the leg at every braking, so it is replaced and its route is corrected.",
+ "location_ar": "عند أسفل كل ساق رئيسية، من نهاية الأنبوب المعدني إلى الكالبر على الوجه الداخلي للعجلة.",
+ "location_en": "At the bottom of each main gear leg, from the end of the metal tube to the caliper on the inboard side of the wheel.",
+ "mesh_nodes": [
+  "brake_hose"
+ ],
+ "camera": {
+  "pos": [
+   0.21,
+   0.13,
+   0.56
+  ],
+  "target": [
+   -0.03,
+   0.29,
+   1.09
+  ]
+ },
+ "explode": [
+  0,
+  -0.12,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الخرطوم كله: شقوق أو انتفاخ أو ليونة أو سلك ظاهر أو احتكاك.",
+  "اتبع خط الكتابة على الخرطوم: إن دار حوله كاللولب فالخرطوم ملتوٍ ويجب تركيبه من جديد.",
+  "افحص الوصلتين والمكبح مضغوط: أي بلل يعني تسرباً، ولا تعالجه بزيادة الشد.",
+  "تأكد أن الخرطوم لا يلمس الإطار ولا القرص ولا حافة الساق في أي وضع.",
+  "بعد تبديل الخرطوم أخرج الهواء من الدائرة قبل إعادة الطائرة إلى الخدمة."
+ ],
+ "inspection_en": [
+  "Inspect the whole hose: cracks, swelling, softness, visible wire or rubbing.",
+  "Follow the line of print on the hose: if it winds around it like a screw, the hose is twisted and must be fitted again.",
+  "Inspect both end fittings with the brake applied: any wetness means a leak, and do not cure it by tightening more.",
+  "Make sure the hose does not touch the tire, the disc or the edge of the leg in any position.",
+  "After replacing the hose, bleed the air from the circuit before returning the airplane to service."
+ ],
+ "pilot_notes_ar": [
+  "انظر خلف العجلة إلى أسفل الساق: قطرة أو بلل حول الخرطوم يلغي الرحلة.",
+  "جرّب المكابح في أول الدرج: دواسة رخوة أو مشوارها طويل قد يكون سببها هواء أو خرطوماً لان."
+ ],
+ "pilot_notes_en": [
+  "Look behind the wheel at the bottom of the leg: a drop or wetness around the hose cancels the flight.",
+  "Test the brakes at the start of taxi: a soft pedal or a long travel may come from air in the line or a softened hose."
+ ],
+ "related": [
+  "brake_line",
+  "brake_caliper",
+  "caliper_anchor_bolt",
+  "brake_master_cylinder",
+  "brake_bleeder"
+ ],
+ "lessons": [
+  "E032",
+  "E060",
+  "E014",
+  "P069",
+  "P073",
+  "P026"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-43"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 9, p. 9-16 – 9-22"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-67 – 13-70"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7, 9-27, 9-30"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "خرطوم مرن بين الأنبوب المعدني والكالبر في 172S.",
+   "reason": "دليل المعلومات يذكر خطاً هيدروليكياً إلى كل مكبح ولا يفصّل أجزاءه؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "مسار الخرطوم وطوله ووصلتاه كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "خرطوم لان يتمدد مع الضغط فتصبح الدواسة رخوة.",
+   "reason": "استنتاج من عمل الخرطوم؛ لا جملة في صفحة محددة."
+  }
+ ]
+}

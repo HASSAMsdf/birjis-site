@@ -1,0 +1,113 @@
+{
+ "id": "axle_nut",
+ "no": 510,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "صامولة المحور",
+ "name_en": "Axle nut",
+ "function_ar": "الصامولة عند طرف المحور: تمنع العجلة من الخروج، وتضبط مقدار حرية محاملها.",
+ "function_en": "The nut at the end of the axle: it keeps the wheel from coming off and sets how freely its bearings run.",
+ "description_ar": "صامولة المحور (Axle nut, ATA 32) تُركّب على سنّ في الطرف الخارجي للمحور، بعد أن تدخل العجلة ومحاملها. لها عملان: تمنع العجلة من الخروج، وتضغط على المحامل بمقدار محدد. ويحذر كتاب هيكل الطائرة في فصله الثالث عشر من الخطأ في الاتجاهين: صامولة رخوة تترك خلوصاً يُتلف حلقات المحامل، وصامولة مشدودة أكثر من اللازم تمنع المحامل من حمل الوزن كما يجب، فتسخن. وفي الحالتين يتلف المحمل. لذلك تُشد بالطريقة والقيمة اللتين يكتبهما دليل الصيانة، والعجلة تدور باليد أثناء الشد. وبعد الشد تُقفل الصامولة: مسمار فاصل (Cotter pin) يمر في شقوق رأسها وفي ثقب المحور، ويُثنى طرفاه، فلا تدور وحدها. والمسمار الفاصل لا يُستعمل مرتين. ويحذر الكتاب من خطر آخر: يُفرَّغ الإطار قبل فك هذه الصامولة، فقد تكون هي ما يمسك عجلة تالفة. مثال من الورشة: عجلة تتأرجح باليد وهي مرفوعة، فيُفحص شد الصامولة والمحامل أولاً.",
+ "description_en": "The axle nut (ATA 32) is fitted on a thread at the outer end of the axle after the wheel and its bearings go on. It has two jobs: it keeps the wheel from coming off, and it presses on the bearings by a set amount. The airframe handbook warns in its thirteenth chapter about error both ways: a loose nut leaves play that damages the bearing races, and an overtightened nut keeps the bearings from carrying the weight as they should, so they overheat. Either way the bearing fails. So it is tightened by the method and value in the maintenance manual, while the wheel is turned by hand. After tightening, the nut is locked: a cotter pin passes through the slots in its head and a hole in the axle, and its two ends are bent, so the nut cannot turn by itself. A cotter pin is not used twice. The handbook warns of another danger: the tire is deflated before this nut is loosened, because the nut may be what holds a damaged wheel together. A shop example: a raised wheel rocks by hand, so the nut and the bearings are checked first.",
+ "location_ar": "على الطرف الخارجي لكل محور رئيسي، في وسط العجلة، خلف غطاء المحور إن رُكّب، وتحت الغطاء الانسيابي.",
+ "location_en": "On the outer end of each main axle, in the middle of the wheel, behind the hub cap if one is fitted, and under the wheel fairing.",
+ "mesh_nodes": [
+  "axle_nut"
+ ],
+ "camera": {
+  "pos": [
+   0.17,
+   0.36,
+   1.71
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.37
+  ]
+ },
+ "explode": [
+  0,
+  0.04,
+  0.95
+ ],
+ "inspection_ar": [
+  "تأكد أن المسمار الفاصل موجود وأن طرفيه مثنيان بلا كسر، ولا تعد استعمال مسمار قديم.",
+  "هزّ العجلة المرفوعة من الأعلى والأسفل: الخلوص يعني صامولة رخوة أو محملاً تالفاً.",
+  "أدر العجلة باليد: صوت خشن أو مقاومة سبب لنزعها وفحص المحامل وشحمها.",
+  "فرّغ الإطار قبل فك الصامولة، ولا تقف أمام وجه العجلة.",
+  "شدّ الصامولة بالطريقة المكتوبة في دليل الصيانة، فلا يكفي الشد باليد والخبرة."
+ ],
+ "inspection_en": [
+  "Make sure the cotter pin is there and its two ends are bent and not broken, and do not reuse an old pin.",
+  "Rock the raised wheel at the top and bottom: play means a loose nut or a damaged bearing.",
+  "Turn the wheel by hand: a rough sound or resistance is a reason to remove it and check the bearings and their grease.",
+  "Deflate the tire before loosening the nut, and do not stand facing the side of the wheel.",
+  "Tighten the nut by the method written in the maintenance manual; feel and experience are not enough."
+ ],
+ "pilot_notes_ar": [
+  "الصامولة مخفية عنك في الفحص الخارجي؛ عجلة مائلة أو أثر شحم على الجنط سبب لطلب الفحص.",
+  "صوت طحن أو اهتزاز من عجلة أثناء الدرج يعني أن تتوقف، فقد يكون المحمل بدأ يتلف."
+ ],
+ "pilot_notes_en": [
+  "The nut is hidden from you on the preflight inspection; a tilted wheel or a trace of grease on the wheel is a reason to ask for a check.",
+  "A grinding sound or vibration from a wheel while taxiing means you should stop, because the bearing may have begun to fail."
+ ],
+ "related": [
+  "main_axle",
+  "hub_cap",
+  "wheel_bearing",
+  "wheel_half",
+  "axle_attach_bolt"
+ ],
+ "lessons": [
+  "E058",
+  "E030",
+  "E028",
+  "E026",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-36 – 13-37"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-71 – 13-72"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, 7-127"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-16 – 9-17, 9-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "صامولة محور 172S تاجية يقفلها مسمار فاصل.",
+   "reason": "الفصل الثالث عشر يذكر المسمار الفاصل لصامولة المحور عموماً؛ شكل الصامولة ووسيلة قفلها على هذا الطراز يُطابقان مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الصامولة يغطيها الغطاء الانسيابي أو غطاء المحور فلا تُرى في الفحص الخارجي.",
+   "reason": "بند مفتوح في TODO-VERIFY مع الدرس E175؛ يُطابق على الطائرة."
+  }
+ ]
+}

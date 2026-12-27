@@ -1,0 +1,106 @@
+{
+ "id": "tire_sidewall",
+ "no": 513,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "جدار الإطار",
+ "name_en": "Tire sidewall",
+ "function_ar": "طبقة المطاط على جانبي الإطار: تحمي نسيجه من الجو والجروح، وعليها تُكتب بيانات الإطار.",
+ "function_en": "The layer of rubber on both sides of the tire: it protects the fabric from weather and cuts, and carries the tire's markings.",
+ "description_ar": "جدار الإطار (Tire sidewall, ATA 32) يمتد من حافة المداس إلى حافة تثبيت الإطار على الجنط. قد تظن أنه يحمل الوزن، لكن كتاب هيكل الطائرة يقول في فصله الثالث عشر إنه لا يضيف إلا قوة قليلة، وإن عمله الأول الحماية: يغطي طبقات النسيج من الجو والجروح، وقد يحتوي مواد تقاوم الأوزون. وعليه تُكتب بيانات الإطار، مثل المقاس وتصنيف الطبقات. ومقاس الإطار الرئيسي في دليل هذه الطائرة {{fact:tire.main_size}}. ويحذر الكتاب من خطأ شائع: لا يُنفخ الإطار إلى الضغط المكتوب على جداره، بل إلى الضغط الذي يحدده صانع الطائرة، وهو هنا {{fact:tire.main_pressure}}. والجدار ينثني مع كل دورة، فإن كان الضغط ناقصاً زاد انثناؤه وسخن. ويطلب دليل المعلومات البحث عن شقوق ضحلة تظهر مع العمر وسوء الخزن وطول التعرض للجو. مثال من الساحة: طائرة وقفت أشهراً في الشمس، فمداسها كالجديد وجدارها مشقق.",
+ "description_en": "The tire sidewall (ATA 32) runs from the edge of the tread to the bead that seats the tire on the wheel. You might think it carries the weight, but the airframe handbook says in its thirteenth chapter that it adds little strength and that its first job is protection: it covers the fabric layers from weather and cuts, and it may contain compounds that resist ozone. The tire's data is written on it, such as the size and the ply rating. The main tire size in this airplane's manual is {{fact:tire.main_size}}. The handbook warns of a common mistake: the tire is not inflated to the pressure written on its sidewall but to the pressure set by the airplane manufacturer, which here is {{fact:tire.main_pressure}}. The sidewall flexes at every turn, so if the pressure is low it flexes more and gets hot. The information manual asks for a search for shallow cracks that appear with age, poor storage and long exposure to the weather. A ramp example: an airplane stood for months in the sun, so its tread looks new and its sidewall is cracked.",
+ "location_ar": "على الوجهين الداخلي والخارجي لكل إطار، بين المداس وحافة الجنط. القطاع المقصوص في المجسم على الإطار الرئيسي الأيمن.",
+ "location_en": "On the inner and outer faces of every tire, between the tread and the edge of the wheel. The cut sector in the model is on the right main tire.",
+ "mesh_nodes": [
+  "tire_sidewall"
+ ],
+ "camera": {
+  "pos": [
+   0.33,
+   0.72,
+   1.95
+  ],
+  "target": [
+   -0.1,
+   0.34,
+   1.35
+  ]
+ },
+ "explode": [
+  0,
+  0.25,
+  0
+ ],
+ "inspection_ar": [
+  "افحص الوجهين، ولا تنسَ الوجه الداخلي الذي يخفيه المكبح والساق.",
+  "ميّز بين شقوق العمر الضحلة وجرح يصل إلى النسيج: الثاني يوقف الإطار عن الخدمة.",
+  "علّم أي انتفاخ بالطباشير والإطار منفوخ، فهو قد يختفي بعد التفريغ، ثم انزع الإطار.",
+  "طابق المقاس وتصنيف الطبقات المكتوبين على الجدار مع ما يطلبه دليل الطائرة."
+ ],
+ "inspection_en": [
+  "Inspect both faces, and do not forget the inner one, hidden by the brake and the leg.",
+  "Tell shallow age cracks from a cut that reaches the fabric: the second takes the tire out of service.",
+  "Mark any bulge with chalk while the tire is inflated, because it may disappear after deflation, then remove the tire.",
+  "Match the size and ply rating written on the sidewall with what the airplane's manual requires."
+ ],
+ "pilot_notes_ar": [
+  "مرّر نظرك على الجدار في كل فحص خارجي: شقوق أو جرح أو انتفاخ أسئلة للصيانة قبل الطيران.",
+  "لا تنفخ إلى الرقم المكتوب على الإطار، بل إلى رقم دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Run your eye over the sidewall on every preflight inspection: cracks, a cut or a bulge are questions for maintenance before flight.",
+  "Do not inflate to the number written on the tire, but to the number in your airplane's manual."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "tire_tread",
+  "tire_bead",
+  "tire_cord_plies",
+  "inner_tube"
+ ],
+ "lessons": [
+  "E059",
+  "E165",
+  "E026",
+  "P069",
+  "E014"
+ ],
+ "facts_used": [
+  "tire.main_pressure",
+  "tire.main_size"
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-76 – 13-78"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-81 – 13-82"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-14 – 9-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الضغط الرئيسي المعروض هو رقم دليل النسخة ذات الشاشات.",
+   "reason": "الدليل الأقدم يكتب رقماً آخر للمقاس نفسه؛ يُؤخذ الرقم من دليل الطائرة نفسها."
+  },
+  {
+   "claim_ar": "سماكة الجدار في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "id": "torque_link_bolt",
+ "no": 530,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "برغي ذراعي منع الدوران",
+ "name_en": "Torque link bolt",
+ "function_ar": "المسمار الذي تدور حوله ذراعا منع الدوران في مفصل من مفاصلهما الثلاثة خلف دعامة الأنف.",
+ "function_en": "The bolt that the torque links turn about at one of their three hinges behind the nose strut.",
+ "description_ar": "برغي ذراعي منع الدوران (Torque link bolt, ATA 32) محور صغير لا يتوقف عن العمل: كلما انضغطت الدعامة أو امتدت دارت الذراعان حوله قليلاً. للذراعين ثلاثة مفاصل: واحد أعلى عند الأسطوانة، وواحد أسفل عند المكبس، وثالث في الوسط يجمعهما. وفي كل مفصل برغٍ وجلبة. يحمل البرغي قوى التوجيه والاهتزاز من الجانبين، ومرات كثيرة في الدقيقة على أرض خشنة. ويقول دليل طرق الفحص والإصلاح AC 43.13 في فصله التاسع إن براغي ذراعي منع الدوران تميل إلى التآكل والارتخاء بسبب ما تحمله، ويطلب فحصها مع الجلبات وتزييتها. البرغي المتآكل يترك خلوصاً، والخلوص الصغير عند المفصل يصير حركة واضحة عند الإطار، فتبدأ العجلة بالاهتزاز. وتُقفل صامولته حتى لا تدور معه. مثال من الورشة: برغٍ أُخرج فظهرت عليه درجة تحسها بالظفر، فبُدّل هو وجلبته معاً.",
+ "description_en": "The torque link bolt (ATA 32) is a small axis that never stops working: whenever the strut is compressed or extended, the links turn about it a little. The links have three hinges: one at the top by the cylinder, one at the bottom by the piston, and a third in the middle that joins them. Each hinge has a bolt and a bushing. The bolt carries steering and vibration forces from both sides, many times a minute on rough ground. The guide to inspection and repair methods, AC 43.13, says in its ninth chapter that torque link bolts tend to wear and loosen because of the loads on them, and asks for them to be checked with the bushings and lubricated. A worn bolt leaves play, and a little play at the hinge becomes a clear movement at the tire, so the wheel starts to shimmy. Its nut is locked so that it does not turn with it. A shop example: a bolt was taken out and showed a step you could feel with a fingernail, so it was replaced together with its bushing.",
+ "location_ar": "خلف دعامة الأنف: في أعلى الذراعين وفي وسطهما وفي أسفلهما.",
+ "location_en": "Behind the nose strut: at the top, the middle and the bottom of the torque links.",
+ "mesh_nodes": [
+  "torque_link_bolt"
+ ],
+ "camera": {
+  "pos": [
+   1.28,
+   0.56,
+   0.36
+  ],
+  "target": [
+   1.46,
+   0.44,
+   0
+  ]
+ },
+ "explode": [
+  -0.02,
+  0.1,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك العجلة وأدرها يميناً ويساراً والأنف مرفوع، وراقب أي مفصل يتحرك أولاً: هناك الخلوص.",
+  "افحص صواميل البراغي ووسائل قفلها، وابحث عن أثر دوران.",
+  "عند الفك قِس البرغي حيث يجلس في الجلبة، وبدّله إن كان عليه حز أو درجة.",
+  "شحّم المفاصل في مواعيد دليل الصيانة وبمادته، وامسح الزائد حتى لا يجمع الرمل."
+ ],
+ "inspection_en": [
+  "Hold the wheel and turn it right and left with the nose raised, and watch which hinge moves first: that is where the play is.",
+  "Inspect the nuts and their locking devices, and look for a trace of turning.",
+  "On removal, measure the bolt where it sits in the bushing, and replace it if it has a groove or a step.",
+  "Grease the hinges at the intervals and with the material in the maintenance manual, and wipe off the excess so it does not collect sand."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى المفاصل الثلاثة في الفحص الخارجي: كل برغٍ في مكانه وعليه صامولته ووسيلة قفله.",
+  "اهتزاز الأنف بعد الملامسة يخف حين ترفع الحمل عن العجلة الأمامية؛ اكتبه للصيانة بعد التوقف."
+ ],
+ "pilot_notes_en": [
+  "Look at the three hinges on the preflight inspection: every bolt in place with its nut and locking device.",
+  "A shake in the nose after touchdown eases when you take the load off the nosewheel; write it up for maintenance after you stop."
+ ],
+ "related": [
+  "torque_links",
+  "torque_link_bushing",
+  "nose_gear_strut",
+  "steering_collar",
+  "shimmy_damper"
+ ],
+ "lessons": [
+  "E057",
+  "E056",
+  "E028",
+  "E030",
+  "P069",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9 – 13-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-4"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في كل مفصل برغٍ بصامولة مقفلة وجلبة.",
+   "reason": "وصف عام؛ شكل المسامير ووسائل قفلها على 172S يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "المفصل الأعلى على الأسطوانة نفسها أو على طوق التوجيه.",
+   "reason": "بند مفتوح في TODO-VERIFY؛ المجسم يرسمه على الطوق."
+  }
+ ]
+}

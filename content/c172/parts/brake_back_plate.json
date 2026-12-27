@@ -1,0 +1,111 @@
+{
+ "id": "brake_back_plate",
+ "no": 519,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "الصفيحة الخلفية للمكبح",
+ "name_en": "Brake back plate",
+ "function_ar": "الصفيحة التي تحمل بطانة المكبح على وجه القرص البعيد عن المكبس، فتكمل القبضة على القرص.",
+ "function_en": "The plate that carries the brake lining on the face of the disc away from the piston and completes the grip on the disc.",
+ "description_ar": "الصفيحة الخلفية للمكبح (Brake back plate, ATA 32) هي الفك الثاني في قبضة المكبح. على أحد وجهي القرص يدفع المكبس صفيحة الضغط وبطانتها، وعلى الوجه الآخر تقف الصفيحة الخلفية وعليها بطانة مثلها. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن جسم الأسطوانة مربوط بالصفيحة الخلفية ببراغٍ، والقرص بينهما. فحين يدفع السائل المكبس في اتجاه، يُسحب الجسم كله في الاتجاه المعاكس، فتضغط الصفيحة الخلفية من جهتها، وتتساوى القوتان. وفائدة هذا الشكل تظهر عند الصيانة: تُفك البراغي بين الجسم والصفيحة، فتخرج البطانات والعجلة في مكانها. ولأن الصفيحة تحمل القوة وتسخن، يجب أن تكون مستوية وبلا شقوق، وإلا لامست البطانة القرص من طرف واحد. مثال من الورشة: بطانة خلفية تآكلت حتى لمست الصفيحةُ القرصَ، فظهرت عليه حزوز دائرية، فبُدّلت البطانات وفُحص القرص.",
+ "description_en": "The brake back plate (ATA 32) is the second jaw in the grip of the brake. On one face of the disc the piston pushes the pressure plate and its lining; on the other face stands the back plate with a similar lining. The airframe handbook explains in its thirteenth chapter that the cylinder housing is bolted to the back plate, with the disc between them. So when the fluid pushes the piston one way, the whole housing is pulled the other way, the back plate presses from its side, and the two forces are equal. The benefit of this form appears at maintenance: the bolts between the housing and the plate are removed, and the linings come out with the wheel still in place. Because the plate carries the force and gets hot, it must be flat and free of cracks, or the lining touches the disc at one end only. A shop example: a back lining wore down until the plate touched the disc, and circular scores appeared on it, so the linings were replaced and the disc was inspected.",
+ "location_ar": "في كل مكبح رئيسي، بين العجلة والقرص، على الوجه الخارجي للقرص قبالة المكبس.",
+ "location_en": "In each main brake, between the wheel and the disc, on the outboard face of the disc opposite the piston.",
+ "mesh_nodes": [
+  "brake_back_plate"
+ ],
+ "camera": {
+  "pos": [
+   0.27,
+   0.34,
+   1.54
+  ],
+  "target": [
+   0.02,
+   0.25,
+   1.21
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.09
+ ],
+ "inspection_ar": [
+  "افحص الصفيحة بعد نزعها: شقوق عند ثقوب البراغي والبرشام، والتواء، وآثار حرارة.",
+  "ضعها على سطح مستوٍ لتكشف الالتواء، ولا تستعمل صفيحة ملتوية إلا بما يسمح به دليل المكبح.",
+  "قِس سماكة البطانة على الصفيحتين معاً، وقارن بينهما.",
+  "شدّ براغي الجسم بالتساوي وبالقيمة المكتوبة في الدليل، ثم جرّب أن الكالبر ما زال ينزلق."
+ ],
+ "inspection_en": [
+  "Inspect the plate after removal: cracks at the bolt and rivet holes, warping, and signs of heat.",
+  "Lay it on a flat surface to reveal warping, and do not use a warped plate except as the brake manual allows.",
+  "Measure the lining thickness on both plates and compare them.",
+  "Tighten the housing bolts evenly to the value in the manual, then check that the caliper still slides."
+ ],
+ "pilot_notes_ar": [
+  "الصفيحة مخفية، لكن أثرها على القرص ظاهر: حزوز دائرية عميقة تعني أن البطانة انتهت.",
+  "صوت احتكاك معدن بمعدن عند الفرملة سبب لإيقاف الطائرة وفحص المكبح."
+ ],
+ "pilot_notes_en": [
+  "The plate is hidden, but its mark on the disc can be seen: deep circular scores mean the lining is gone.",
+  "The sound of metal on metal while braking is a reason to stop the airplane and have the brake inspected."
+ ],
+ "related": [
+  "brake_caliper",
+  "brake_lining",
+  "lining_rivet",
+  "brake_disc",
+  "caliper_anchor_bolt",
+  "brake_piston"
+ ],
+ "lessons": [
+  "E060",
+  "E014",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44 – 13-45"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-70 – 13-73"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكبح 172S من النوع الذي تُربط فيه الأسطوانة بصفيحة خلفية تحمل بطانة.",
+   "reason": "الدليل يذكر مكبحاً هيدروليكياً بقرص واحد؛ تفصيل النوع من الفصل الثالث عشر، ويُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الصفيحة الخلفية على الوجه الخارجي للقرص والمكبس على الداخلي.",
+   "reason": "من وضع المكبح في المجسم وصور الفصل الثالث عشر؛ يُطابق على الطائرة."
+  },
+  {
+   "claim_ar": "عدد براغي الجسم وشكل الصفيحة كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  }
+ ]
+}

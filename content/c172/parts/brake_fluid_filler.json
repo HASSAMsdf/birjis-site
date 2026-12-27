@@ -1,0 +1,112 @@
+{
+ "id": "brake_fluid_filler",
+ "no": 523,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "سدادة تعبئة سائل المكابح",
+ "name_en": "Brake fluid filler plug",
+ "function_ar": "السدادة التي تُفتح لإضافة سائل المكابح إلى خزان الأسطوانة الرئيسية، وفيها ثقب صغير للهواء.",
+ "function_en": "The plug that is opened to add brake fluid to the master cylinder's reservoir, with a small hole for air.",
+ "description_ar": "سدادة تعبئة سائل المكابح (Brake fluid filler plug, ATA 32) تغلق الفتحة التي يدخل منها السائل. يصف كتاب هيكل الطائرة في فصله الثالث عشر أسطوانات رئيسية يكون خزانها في داخلها، تُملأ من فتحة خدمة فوقها، وفي سدادتها ثقب يصل الخزان بالهواء. وهذا الثقب الصغير مهم: حين ينزل مستوى السائل يدخل الهواء مكانه، ولو انسدّ لقاوم الفراغ نزول السائل. والسائل المطلوب في هذه الطائرة هو {{fact:fluid.hydraulic}}، ولا يُخلط بغيره، لأن موانع التسرب صُنعت لنوع واحد، وسائل خاطئ يفسدها. ومن يضيف السائل يسأل سؤالاً قبل أن يغلق السدادة: أين ذهب ما نقص؟ البطانات المتآكلة تأخذ قليلاً لأن المكابس تتقدم معها، لكن النقص المتكرر تسرب. مثال من الورشة: فني يمسح ما حول السدادة قبل فتحها، لأن حبة رمل تدخل الأسطوانة قد تجرح مانع المكبس.",
+ "description_en": "The brake fluid filler plug (ATA 32) closes the opening through which the fluid goes in. The airframe handbook describes in its thirteenth chapter master cylinders with the reservoir inside them, filled through a servicing port on top, whose plug has a hole that connects the reservoir to the air. This small hole matters: when the fluid level goes down, air takes its place, and if the hole were blocked a vacuum would resist the fluid. The fluid required on this airplane is {{fact:fluid.hydraulic}}, and it is not mixed with another, because the seals are made for one kind and the wrong fluid ruins them. Whoever adds fluid asks a question before closing the plug: where did the missing fluid go? Worn linings take a little, because the pistons move out with them, but a repeated loss is a leak. A shop example: a technician wipes around the plug before opening it, because a grain of sand that enters the cylinder can cut the seal of the piston.",
+ "location_ar": "في أعلى كل من أسطوانتي المكابح عند دواسات الطيار، تحت لوحة الأجهزة.",
+ "location_en": "At the top of each of the two brake cylinders at the pilot's pedals, under the instrument panel.",
+ "mesh_nodes": [
+  "brake_fluid_filler"
+ ],
+ "camera": {
+  "pos": [
+   1.32,
+   1.13,
+   -0.61
+  ],
+  "target": [
+   1.09,
+   0.93,
+   -0.27
+  ]
+ },
+ "explode": [
+  0,
+  0.14,
+  0
+ ],
+ "inspection_ar": [
+  "نظف ما حول السدادة قبل فتحها، وافحص أن ثقب الهواء فيها غير مسدود.",
+  "أضف السائل الذي يحدده الدليل فقط، من عبوة نظيفة مغلقة.",
+  "اكتب الكمية والتاريخ: نقص يتكرر يعني البحث عن تسرب عند الكالبر والوصلات والأسطوانة.",
+  "بعد الإغلاق امسح أي سائل سقط على الأرضية، حتى لا يخفي تسرباً حقيقياً في الفحص القادم."
+ ],
+ "inspection_en": [
+  "Clean around the plug before opening it, and check that its air hole is not blocked.",
+  "Add only the fluid that the manual specifies, from a clean, sealed container.",
+  "Write down the amount and the date: a repeated loss means looking for a leak at the caliper, the fittings and the cylinder.",
+  "After closing, wipe up any fluid on the floor, so it does not hide a real leak at the next inspection."
+ ],
+ "pilot_notes_ar": [
+  "لا تفتح السدادة في الفحص الخارجي؛ ابحث بدلاً من ذلك عن بلل أحمر تحت الدواسات وعند العجلتين.",
+  "دواسة ينزل مستواها رحلة بعد رحلة تطلب فحص السائل قبل أن تختفي الفرملة."
+ ],
+ "pilot_notes_en": [
+  "Do not open the plug on the preflight inspection; look instead for red wetness under the pedals and at both wheels.",
+  "A pedal that goes lower flight after flight calls for a fluid check before the braking disappears."
+ ],
+ "related": [
+  "brake_master_cylinder",
+  "master_cylinder_piston",
+  "master_cylinder_spring",
+  "brake_line",
+  "brake_bleeder"
+ ],
+ "lessons": [
+  "E060",
+  "E026",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-52 – 13-54"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-66 – 13-69"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 12, p. 12-2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-21"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7, 9-27"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "خزان السائل داخل كل أسطوانة رئيسية في 172S، وله سدادة تعبئة فوقه.",
+   "reason": "الفصل الثالث عشر يصف نوعين: خزان داخل الأسطوانة وخزان منفصل؛ دليل المعلومات لا يحدد النوع. يُطابق مع دليل الصيانة."
+  },
+  {
+   "claim_ar": "شكل السدادة ومكانها وثقبها كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  }
+ ]
+}
