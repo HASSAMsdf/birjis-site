@@ -41,9 +41,12 @@ export function kindOf(part, name) { return /^sys_/.test(name) || name === "tip"
 // and what of the room and of the lamp each spot sees (deep corners are darker, the lamp's shadow is soft): SKY directions round the part and KEY ones about the lamp,
 // each with a small depth picture of the part seen from there, all on one sheet made once for a part
 const SKY = 24, KEY = 6, ALL = SKY + KEY, COL = 6, ROW = 5, TILE = 320;
-const DIRS = []; for (let i = 0; i < SKY; i++) { const y = 1 - (2 * i + 1) / SKY, r = Math.sqrt(1 - y * y), a = i * 2.399963; DIRS.push(new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a))); }
-const LAMP = new THREE.Vector3(2.2, 4.2, 2.6).normalize();
-for (let i = 0; i < KEY; i++) { const a = i * 2.399963, r = 0.2 * Math.sqrt((i + 0.5) / KEY), x = new THREE.Vector3(0, 1, 0).cross(LAMP).normalize(), y = LAMP.clone().cross(x); DIRS.push(LAMP.clone().addScaledVector(x, r * Math.cos(a)).addScaledVector(y, r * Math.sin(a)).normalize()); }
+const DIRS = []; let LAMP = null;
+function aim() {   // made with the first look, never while the file is read: the page must open even when three.js did not arrive
+  if (LAMP) return; LAMP = new THREE.Vector3(2.2, 4.2, 2.6).normalize();
+  for (let i = 0; i < SKY; i++) { const y = 1 - (2 * i + 1) / SKY, r = Math.sqrt(1 - y * y), a = i * 2.399963; DIRS.push(new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a))); }
+  for (let i = 0; i < KEY; i++) { const a = i * 2.399963, r = 0.2 * Math.sqrt((i + 0.5) / KEY), x = new THREE.Vector3(0, 1, 0).cross(LAMP).normalize(), y = LAMP.clone().cross(x); DIRS.push(LAMP.clone().addScaledVector(x, r * Math.cos(a)).addScaledVector(y, r * Math.sin(a)).normalize()); }
+}
 const basis = (L, X, Y) => { X.set(Math.abs(L.y) < 0.9 ? 0 : 1, Math.abs(L.y) < 0.9 ? 1 : 0, 0).cross(L).normalize(); Y.crossVectors(L, X); };
 const SEEN = `uniform sampler2D lkMap; uniform vec3 lkDir[${ALL}];
 float lkD(vec2 o, vec2 t, float z, float b, float g){ vec2 uv=(o+clamp(t,vec2(0.5),vec2(${TILE}.0-0.5)))/vec2(${COL * TILE}.0,${ROW * TILE}.0); float d=z-unpackRGBAToDepth(texture2D(lkMap,uv)); return smoothstep(b,b*2.2,d)*exp(-d*g); }
@@ -128,6 +131,7 @@ const TAN = Math.tan((28 * Math.PI) / 360);
 // the displays: the part itself is only the board behind them, so what is mounted on it is shown with it, all of it (a part's inside pieces are otherwise left out, and of several alike one is shown)
 const WHOLE = new Set(["g1000_displays_gi275"]);
 export function makeLook(ren) {
+  aim();
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 0.02, 60), body = new THREE.Group(); scene.add(body);
   const hemi = new THREE.HemisphereLight(0xffffff, 0x9aa3ad, 0.16 * PIL), sun = new THREE.DirectionalLight(0xfffaf2, 0.95 * PIL); sun.position.copy(LAMP); scene.add(hemi, sun, sun.target);
   // the backdrop, light where the part stands and a little darker to the corners, and the table under it, which shows only the part's shadow. Both give the colour of the screen itself
