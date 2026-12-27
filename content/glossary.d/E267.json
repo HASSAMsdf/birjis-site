@@ -1,0 +1,16 @@
+[
+ {
+  "id": "special_airworthiness_certificate",
+  "en": "Special airworthiness certificate",
+  "ar": "شهادة صلاحية خاصة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تصدر لغير الفئات القياسية، ومنها تصريح الطيران الخاص"
+ },
+ {
+  "id": "fsdo",
+  "en": "Flight Standards District Office (FSDO)",
+  "ar": "مكتب السلطة المحلي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المكتب المحلي لـFAA الذي تُطلب منه النماذج والتصاريح"
+ }
+]

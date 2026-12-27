@@ -1,0 +1,16 @@
+[
+ {
+  "id": "service_letter",
+  "en": "Service Letter (SL)",
+  "ar": "رسالة الخدمة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ورقة من الصانع فيها شرح أو طريقة أو تصحيح للدليل"
+ },
+ {
+  "id": "operations_specifications",
+  "en": "Operations specifications (OpSpecs)",
+  "ar": "مواصفات التشغيل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شروط تكتبها السلطة لمشغّل تجاري"
+ }
+]

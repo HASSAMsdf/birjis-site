@@ -1,0 +1,44 @@
+[
+ {
+  "id": "binary_system",
+  "en": "Binary number system",
+  "ar": "النظام الثنائي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ نظام أعداد برقمين فقط، 0 و1 (GEN p. 3-27)"
+ },
+ {
+  "id": "binary_digit",
+  "en": "Bit (binary digit)",
+  "ar": "الخانة الثنائية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موضع واحد يحمل 0 أو 1 (GEN p. 3-27)"
+ },
+ {
+  "id": "place_value",
+  "en": "Place value",
+  "ar": "قيمة الخانة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ ما يساويه الرقم 1 في هذا الموضع (GEN p. 3-27)"
+ },
+ {
+  "id": "digital_signal",
+  "en": "Digital signal",
+  "ar": "الإشارة الرقمية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سلسلة من جهد ولا جهد تمثل عدداً (AF p. 11-3)"
+ },
+ {
+  "id": "analog_signal",
+  "en": "Analog signal",
+  "ar": "الإشارة التماثلية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جهد متصل يتغير مع الشيء الذي يمثله (AF p. 11-3)"
+ },
+ {
+  "id": "signal_noise",
+  "en": "Noise",
+  "ar": "التشويش",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كل تغيير غير مقصود في الإشارة (AF p. 11-3)"
+ }
+]

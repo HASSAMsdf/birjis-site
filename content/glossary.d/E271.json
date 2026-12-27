@@ -1,0 +1,30 @@
+[
+ {
+  "id": "swiss_cheese_model",
+  "en": "Swiss cheese model",
+  "ar": "نموذج الجبن السويسري",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ GEN الفصل 14، ص 14-12."
+ },
+ {
+  "id": "latent_failure",
+  "en": "Latent failure",
+  "ar": "الخلل الكامن",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ GEN الفصل 14، ص 14-12."
+ },
+ {
+  "id": "active_failure",
+  "en": "Active failure",
+  "ar": "الخلل النشط",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ GEN الفصل 14، ص 14-12."
+ },
+ {
+  "id": "chain_of_events",
+  "en": "Chain of events",
+  "ar": "سلسلة الأحداث",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ GEN الفصل 14، ص 14-29."
+ }
+]

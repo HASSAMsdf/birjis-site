@@ -9423,5 +9423,149 @@
   "loc": "5-2-5c, Line Up and Wait (LUAW), Note, p. 5-2-3",
   "status": "verified",
   "note": "المدة التي مرت على الأقل بين العبارة والحادثة في الحوادث التي حللتها FAA لطائرات تنتظر على المدرج"
+ },
+ {
+  "key": "ex.node_in",
+  "value": 75,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: التيار الكلي الداخل إلى نقطة الالتقاء A، قُرئ في الصفحة وفي الشكل"
+ },
+ {
+  "key": "ex.node_a",
+  "value": 30,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: تيار الفرع الأول الخارج من نقطة الالتقاء"
+ },
+ {
+  "key": "ex.node_b",
+  "value": 20,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: تيار الفرع الثالث الخارج من نقطة الالتقاء"
+ },
+ {
+  "key": "ex.node_x",
+  "value": 25,
+  "unit": "mA",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-41 to 12-42 (example, Figure 12-99)",
+  "status": "verified",
+  "note": "مثال الكتاب: تيار الفرع الثاني المجهول، والحساب مراجع: 75 ناقص 30 ناقص 20"
+ },
+ {
+  "key": "ex.loop_s",
+  "value": 24,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: جهد المصدر في الحلقة"
+ },
+ {
+  "key": "ex.loop_a",
+  "value": 12,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: هبوط الجهد في الجزء الأول"
+ },
+ {
+  "key": "ex.loop_b",
+  "value": 10,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: هبوط الجهد في الجزء الثاني"
+ },
+ {
+  "key": "ex.loop_x",
+  "value": 2,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 to 12-37 (example, Figure 12-87)",
+  "status": "verified",
+  "note": "مثال الكتاب: هبوط الجهد المجهول، والحساب مراجع: 24 ناقص 12 ناقص 10"
+ },
+ {
+  "key": "ex.rpm_step",
+  "value": 10,
+  "unit": "rpm",
+  "source_id": "NAV3-IM",
+  "loc": "Section 7, p. 7-30",
+  "status": "verified",
+  "note": "أصغر خطوة يعرضها رقم الدوران تحت المؤشر في صفحات المحرك"
+ },
+ {
+  "key": "radio.vhf_range",
+  "value": "30–300",
+  "unit": "MHz",
+  "source_id": "AF",
+  "loc": "Chapter 11, Figure 11-75, p. 11-31",
+  "status": "verified",
+  "note": "حدود نطاق VHF؛ مطبوعة في الرسم وفي نص الصفحة نفسها"
+ },
+ {
+  "key": "radio.uhf_range",
+  "value": "300–3000",
+  "unit": "MHz",
+  "source_id": "AF",
+  "loc": "Chapter 11, Figure 11-75, p. 11-31",
+  "status": "verified",
+  "note": "حدود نطاق UHF؛ الصفحة تكتب الحد الأعلى 3 GHz"
+ },
+ {
+  "key": "radio.marker_freq",
+  "value": 75,
+  "unit": "MHz",
+  "source_id": "AF",
+  "loc": "Chapter 11, Figure 11-75, p. 11-31",
+  "status": "verified",
+  "note": "تردد منارات العلامة"
+ },
+ {
+  "key": "radio.com_band",
+  "value": "118.000–136.975",
+  "unit": "MHz",
+  "source_id": "IFH",
+  "loc": "Chapter 2, p. 2-2",
+  "status": "verified",
+  "note": "ترددات الاتصال المدني مع المراقبة الجوية؛ وAF ص 11-31 يعطي الحدين نفسيهما"
+ },
+ {
+  "key": "radio.gs_band",
+  "value": "329.15–335.00",
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "1-1-9 d 1, p. 1-1-16",
+  "status": "verified",
+  "note": "ترددات مسار النزول؛ وAF ص 11-31 يطبع قيمة مقرّبة"
+ },
+ {
+  "key": "radio.gps_l1",
+  "value": 1575.42,
+  "unit": "MHz",
+  "source_id": "AIM",
+  "loc": "1-1-18 a 3, p. 1-1-42",
+  "status": "verified",
+  "note": "تردد L1 لنظام GPS؛ وAF ص 11-31 يطبعه مقرّباً"
+ },
+ {
+  "key": "antenna.half_wave_com_low",
+  "value": 3.96,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-38",
+  "status": "verified",
+  "note": "طول نصف الموجة عند أول نطاق الاتصال كما تطبعه الصفحة؛ الصيغة على الصفحة نفسها تعطي قيمة تختلف في الخانة الأخيرة فقط"
  }
 ]

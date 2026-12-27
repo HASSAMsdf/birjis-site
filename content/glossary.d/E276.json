@@ -1,0 +1,10 @@
+[
+ {"id": "radio_wave", "en": "Radio wave", "ar": "موجة الراديو", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مجالان كهربائي ومغناطيسي يبتعدان عن الهوائي"},
+ {"id": "wavelength", "en": "Wavelength", "ar": "الطول الموجي", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المسافة التي تقطعها الموجة في زمن دورة واحدة"},
+ {"id": "frequency_band", "en": "Frequency band", "ar": "النطاق الترددي", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "carrier_wave", "en": "Carrier wave", "ar": "الموجة الحاملة", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "amplitude_modulation", "en": "Amplitude modulation (AM)", "ar": "تضمين السعة", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ground_wave", "en": "Ground wave", "ar": "الموجة الأرضية", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "sky_wave", "en": "Sky wave", "ar": "الموجة السماوية", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "space_wave", "en": "Space wave", "ar": "الموجة الفضائية", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

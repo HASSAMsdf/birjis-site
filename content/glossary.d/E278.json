@@ -1,0 +1,8 @@
+[
+ {"id": "coaxial_cable", "en": "Coaxial cable", "ar": "الكابل المحوري", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ موصل في الوسط حوله عازل ثم ضفيرة ثم غلاف، كلها على محور واحد"},
+ {"id": "center_conductor", "en": "Center conductor (core)", "ar": "النواة", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "coax_insulator", "en": "Insulator (dielectric)", "ar": "العازل", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الطبقة بين النواة والضفيرة؛ تحفظ المسافة بينهما"},
+ {"id": "cable_braid", "en": "Braid", "ar": "الضفيرة", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ شبكة أسلاك رفيعة حول العازل: موصل ثان وتدريع. غير ضفيرة كابل التحكم (Strand)"},
+ {"id": "cable_jacket", "en": "Jacket", "ar": "الغلاف", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "coaxial_connector", "en": "Coaxial connector", "ar": "الوصلة المحورية", "ata": "23", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

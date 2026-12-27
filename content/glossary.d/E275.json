@@ -1,0 +1,23 @@
+[
+ {
+  "id": "twisted_pair",
+  "en": "Twisted pair",
+  "ar": "الزوج المجدول",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سلكان معزولان ملفوفان حول بعضهما (AF p. 9-66)"
+ },
+ {
+  "id": "message_label",
+  "en": "Label (of a data message)",
+  "ar": "اسم الرسالة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الجزء الذي يقول ما الذي تحمله الرسالة؛ لا تعريف له في مكتبة المصادر"
+ },
+ {
+  "id": "bus_analyzer",
+  "en": "Data bus analyzer",
+  "ar": "محلل ناقل البيانات",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جهاز يقرأ ما يُرسل على الناقل أو يرسل عليه (AC 43.13-1B par. 12-27)"
+ }
+]
