@@ -1,0 +1,340 @@
+{
+  "id": "P208",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 208,
+  "title_ar": "التعرف على الانهيار الوشيك",
+  "title_en": "Recognizing an impending stall",
+  "acs": [
+    "VII.A",
+    "VII.B",
+    "VII.C"
+  ],
+  "level": "intermediate",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يرتب علامات الانهيار الوشيك: ما يأتي بالتدريج، وما يأتي فجأة، وما يعني أن الجناح انهار.",
+    "أن يربط كل علامة بسببها في الجناح والهواء.",
+    "أن يشرح متى تتقارب العلامات أو تضعف، فلا ينتظر واحدة بعينها.",
+    "أن يتصرف عند أول علامة: يخفض زاوية الهجوم أولاً."
+  ],
+  "objectives_en": [
+    "Put the signs of an impending stall in order: those that creep in, those that start suddenly, and the one that means the wing has stalled.",
+    "Link each sign to its cause in the wing and the air.",
+    "Explain when the signs crowd together or grow faint, so that no single one is waited for.",
+    "Act at the first sign: reduce the angle of attack first."
+  ],
+  "summary_ar": "كيف تخبرك السيسنا 172S بأن الانهيار قريب: مقود رخو وهواء يخفت، ثم منبه، ثم ارتجاج، ثم أنف ينزل وحده. ولماذا تتصرف عند العلامة الأولى ولا تنتظر الثانية.",
+  "summary_en": "How the Cessna 172S tells you that a stall is near: soft controls and fading air noise, then the horn, then the buffet, then a nose that drops by itself. And why you act at the first sign and do not wait for the second.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "الانهيار الهوائي (Stall) لا يأتي بلا كلام. قبل أن يحدث تكلم الطائرة يدك وأذنك وجسمك وعينك، واحدة بعد أخرى. المشكلة أن الطيار المشغول بالمدرج أو بالراديو لا يسمع.\n\nفي الدرس P011 عرفت لماذا ينهار الجناح، وفي P090 كيف تستعيد. هنا ننظر إلى الثواني التي قبل ذلك فقط: ماذا يظهر أولاً، وماذا يظهر بعده، وما سبب كل علامة. كلما انتبهت للعلامة أبكر كان العلاج أسهل.",
+      "text_en": "A stall does not come without a word. Before it happens the airplane speaks to your hand, your ear, your body and your eye, one after the other. The trouble is that a pilot busy with the runway or the radio does not hear.\n\nIn lesson P011 you learned why the wing stalls, and in P090 how to recover. Here we look only at the seconds before that: what appears first, what appears after it, and what causes each sign. The earlier you notice the sign, the easier the cure."
+    },
+    {
+      "type": "text",
+      "heading": "ما يأتي بالتدريج: اليد والأذن",
+      "heading_en": "What creeps in: the hand and the ear",
+      "text": "حين تبطئ الطائرة يمر على أسطح التحكم هواء أبطأ، فيضعف أثرها. تشعر بأن المقود رخو: مقاومته لحركتك أقل، وتحتاج حركة أكبر لتحصل على النتيجة نفسها، وتتأخر الطائرة في الاستجابة. هذه علامة اليد. ولا تخلطها بثقل السحب: إذا بقيت الموازنة على سرعة التطواف احتجت سحباً قوياً لتبقي الأنف مرفوعاً، لكن أثر المقود يبقى ضعيفاً.\n\nوفي الوقت نفسه يتغير صوت الهواء على الجسم ويخفت. هذه علامة الأذن. وفي الطائرات منذ {{fact:cockpit.aoa_since}} تتدرج أضواء مؤشر زاوية الهجوم (Angle of attack indicator) أيضاً (راجع الدرس P137). هذه العلامات لا تبدأ في لحظة محددة، لذلك يسهل أن تعتادها ولا تنتبه. اسأل نفسك: هل يدي تعمل الآن أكثر مما كانت تعمل قبل دقيقة؟",
+      "text_en": "As the airplane slows, slower air passes over the control surfaces, so their effect weakens. The wheel feels soft: it resists your movement less, you need a larger movement for the same result, and the airplane is slow to answer. That is the sign for the hand. Do not confuse it with a heavy pull: if the trim is still set for cruise speed you need a strong pull to keep the nose up, and the wheel is still weak in its effect.\n\nAt the same time the sound of the air along the fuselage changes and fades. That is the sign for the ear. In airplanes since {{fact:cockpit.aoa_since}} the lights of the angle of attack indicator climb step by step too (see lesson P137). These signs do not begin at one clear moment, so it is easy to get used to them and not notice. Ask yourself: is my hand working harder now than it was a minute ago?"
+    },
+    {
+      "type": "text",
+      "heading": "ما يأتي فجأة: المنبه ثم الارتجاج",
+      "heading_en": "What starts suddenly: the horn, then the buffet",
+      "text": "بعد ذلك يصفر منبه الانهيار (Stall warning). في 172S يعمل بالهواء من فتحة في الحافة الأمامية للجناح الأيسر، ويسبق سرعة الانهيار بمقدار {{fact:stall_warning.margin}} في كل الأوضاع. من هذه اللحظة أنت في الانهيار الوشيك (Impending stall): زاوية الهجوم أطلقت التحذير، لكنها لم تبلغ زاوية الهجوم الحرجة (Critical angle of attack).\n\nوقرب الزاوية الحرجة يضطرب الهواء فوق الجناح، ويبدأ ذلك عند جذر الجناح (Wing root) قرب الجسم. الهواء المضطرب يهز الطائرة، وهذا هو الارتجاج (Buffet): تشعر به في المقعد وفي المقود. وهو علامة الجسم.",
+      "text_en": "Next the stall warning horn sounds. On the 172S it is worked by air from an opening in the leading edge of the left wing, and it comes {{fact:stall_warning.margin}} before the stall speed in all configurations. From this moment you are in an impending stall: the angle of attack has set off the warning but has not reached the critical angle of attack.\n\nClose to the critical angle the air over the wing breaks up, and this begins at the wing root, near the fuselage. The disturbed air shakes the airplane, and that is the buffet: you feel it in the seat and in the wheel. It is the sign for the body."
+    },
+    {
+      "type": "text",
+      "heading": "الأنف ينزل: لم تعد هذه علامة",
+      "heading_en": "The nose drops: this is no longer a sign",
+      "text": "إذا واصلت السحب تجاوز الجناح الزاوية الحرجة. ينزل الأنف وحده، ولا تستطيع أن توقفه بالسحب، وقد يهبط أحد الجناحين. هذا ليس تحذيراً، بل هو الانهيار الكامل (Full stall). من هنا ستخسر ارتفاعاً حتى لو أحسنت الاستعادة.\n\nلذلك لا تعدّ العلامات لتصل إلى الأخيرة. الغرض من معرفة الترتيب أن تعرف كم بقي أمامك، وأن تتوقف عند الأولى.",
+      "text_en": "If you keep pulling, the wing passes the critical angle. The nose goes down by itself, you cannot stop it by pulling, and one wing may drop. This is not a warning but the full stall itself. From here you will lose altitude even if you recover well.\n\nSo do not count the signs until you reach the last one. The point of knowing the order is to know how much is left, and to stop at the first."
+    },
+    {
+      "type": "motion",
+      "kind": "diagram",
+      "scene": "stall_recorder",
+      "caption": "شريط يسجل ما تحس به",
+      "caption_en": "A tape that records what you feel",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.075,
+          "text": "طيران عادي: حركات صغيرة على المقود تكفي، والهواء مسموع، ولا منبه.",
+          "text_en": "Normal flight: small wheel movements are enough, the air is loud, and there is no horn."
+        },
+        {
+          "at": 0.1,
+          "show": 0.245,
+          "text": "تبطئ والأنف يرتفع: تكبر حركة المقود لتعطي النتيجة نفسها، ويخفت صوت الهواء.",
+          "text_en": "You slow down and the nose rises: the wheel moves more for the same result, and the sound of the air fades."
+        },
+        {
+          "at": 0.27,
+          "show": 0.35,
+          "text": "يصفر المنبه: بدأ الانهيار الوشيك، والهواء ما زال ملتصقاً بمعظم الجناح.",
+          "text_en": "The horn sounds: the impending stall has begun, while the air still holds to most of the wing."
+        },
+        {
+          "at": 0.4,
+          "show": 0.475,
+          "text": "تواصل السحب: يضطرب الهواء عند جذر الجناح ويهز الطائرة. هذا هو الارتجاج.",
+          "text_en": "You keep pulling: the air breaks up at the wing root and shakes the airplane. This is the buffet."
+        },
+        {
+          "at": 0.5,
+          "show": 0.585,
+          "text": "تتجاوز الزاوية الحرجة: ينزل الأنف وحده والمقود مسحوب إلى آخره. هذا انهيار كامل.",
+          "text_en": "You pass the critical angle: the nose drops by itself with the wheel all the way back. This is a full stall."
+        },
+        {
+          "at": 0.65,
+          "show": 0.8,
+          "text": "المرة الثانية: ترخي السحب عند المنبه، فيسكت فوراً، ولا يأتي ارتجاج ولا ينزل الأنف وحده.",
+          "text_en": "The second time: you ease the pull at the horn, it stops at once, and no buffet comes and the nose does not drop by itself."
+        },
+        {
+          "at": 0.85,
+          "text": "سحب مفاجئ وأنت سريع: المنبه والارتجاج معاً تقريباً، والهواء ما زال عالياً. الشريط لا ينتظرك.",
+          "text_en": "A sudden pull while you are fast: the horn and the buffet come almost together, and the air is still loud. The tape does not wait for you."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "متى يتغير الترتيب؟",
+      "heading_en": "When does the order change?",
+      "text": "تأتي العلامات بهذا الترتيب حين تبطئ بهدوء. إذا سحبت المقود فجأة وأنت سريع كبرت زاوية الهجوم في لحظة: يأتي المنبه والارتجاج معاً تقريباً، والهواء ما زال عالياً والمقود ما زال متماسكاً.\n\nوفي الانهيار بدون قدرة (Power-off stall) يكون الارتجاج أضعف منه مع القدرة، وقد تكون أوضح علامة أن المقود مسحوب إلى آخره والطائرة تنزل بسرعة. وإذا كانت فتحة المنبه مسدودة فلن تسمعه. والنظر وحده لا يكفي، لأن الطائرة قد تنهار والأنف في أي وضع. حتى رقم سرعة الانهيار المنشور صحيح لحالة واحدة: وزن واحد، ومركز ثقل واحد، وطيران متناسق (Coordinated flight) بلا حمل زائد.",
+      "text_en": "The signs come in this order when you slow down gently. If you pull the wheel suddenly while you are fast, the angle of attack grows in an instant: the horn and the buffet come almost together, while the air is still loud and the wheel still firm.\n\nIn a power-off stall the buffet is weaker than with power, and the clearest sign may be that the wheel is all the way back while the airplane sinks fast. If the horn's opening is blocked, you will not hear it. Looking alone is not enough, because the airplane can stall with the nose in any attitude. Even the published stall speed is true for one case only: one weight, one center of gravity, and coordinated flight without extra load."
+    },
+    {
+      "type": "steps",
+      "title": "ماذا تفعل عند أول علامة؟",
+      "title_en": "What do you do at the first sign?",
+      "items": [
+        "أرخِ السحب أو ادفع المقود حتى يسكت المنبه ويزول الارتجاج. هذه الخطوة أولاً دائماً، لأنها وحدها تصغّر زاوية الهجوم.",
+        "بعد ذلك سوِّ الجناحين بالمقود والدواسة معاً، والكرة في الوسط.",
+        "ثم زد القدرة بقدر ما تحتاج لتعود إلى مسارك، ولا ترفع الأنف بسرعة حتى لا يعود الانهيار."
+      ],
+      "items_en": [
+        "Ease the pull or push the wheel until the horn stops and the buffet is gone. This step always comes first, because it alone makes the angle of attack smaller.",
+        "After that, level the wings with wheel and rudder pedals together, and the ball centered.",
+        "Then add the power you need to return to your path, and do not raise the nose quickly, or the stall may come back."
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: فتحة المنبه، وجذر الجناح حيث يبدأ الاضطراب، ودفة الارتفاع",
+      "label_en": "Show on the airplane: the horn's opening, the wing root where the disturbance begins, and the elevator",
+      "parts": [
+        "stall_warning_inlet",
+        "wing_root_fairing",
+        "elevator",
+        "stall_horn"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر زاوية الهجوم وشريط السرعة، والمقود",
+      "label_en": "Show in the cockpit: the angle of attack indicator, the airspeed tape and the control wheel",
+      "panel": "nxi",
+      "hotspots": [
+        "aoa_indicator",
+        "airspeed_tape",
+        "control_wheel"
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "هذا الدرس للفهم على الأرض",
+      "title_en": "This lesson is for understanding on the ground",
+      "text": "تتعلم العلامات في الجو مع مدرب مؤهل، على ارتفاع تكتمل عنده الاستعادة فوق {{fact:acs.slow_stall_min_agl}}. وإذا سمعت المنبه في دائرة المطار فلا تنتظر الارتجاج لتتأكد. قد لا يكون تحتك ارتفاع يكفي لخطوة أخرى.",
+      "text_en": "You learn the signs in the air with a qualified instructor, at an altitude where the recovery is complete above {{fact:acs.slow_stall_min_agl}}. If you hear the horn in the traffic pattern, do not wait for the buffet to make sure. There may not be enough altitude under you for one more step."
+    },
+    {
+      "type": "check",
+      "q_ar": "فحصت الطائرة قبل الرحلة ونسيت أن تنظر إلى فتحة المنبه، وفيها طين. ما العلامات التي تبقى لك إذا أبطأت كثيراً؟",
+      "q_en": "You did the preflight inspection but forgot to look at the horn's opening, and there is mud in it. Which signs are left to you if you become very slow?",
+      "a_ar": "كل ما عدا المنبه: المقود الرخو الذي يحتاج حركة أكبر، وخفوت صوت الهواء، وأضواء مؤشر زاوية الهجوم إن كان في الطائرة، ثم الارتجاج. لذلك نتعلم الانهيار بالأذن واليد والجسم، لا بالمنبه وحده.",
+      "a_en": "Everything except the horn: the soft wheel and its large movements, the fading sound of the air, the lights of the angle of attack indicator if the airplane has one, and then the buffet. That is why we learn the stall with the ear, the hand and the body, not with the horn alone."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "انتظار علامة ثانية لتأكيد الأولى. زيادة القدرة قبل خفض زاوية الهجوم. السحب حين يبدأ الأنف بالنزول، وهذا يزيد الانهيار سوءاً. الاعتماد على رقم سرعة واحد في الانعطاف. التعامل مع المنبه كأنه إزعاج، وهو أمر بأن ترخي السحب.\n\nالخلاصة: يد وأذن بالتدريج، ثم منبه، ثم ارتجاج، ثم أنف ينزل وحده. السبب واحد: زاوية الهجوم تكبر. والعلاج واحد عند أي علامة: صغّرها أولاً.",
+      "text_en": "Waiting for a second sign to confirm the first. Adding power before reducing the angle of attack. Pulling when the nose starts to drop, which deepens the stall. Relying on one speed number in a turn. Treating the horn as a nuisance, when it is an order to ease the pull.\n\nIn summary: hand and ear step by step, then the horn, then the buffet, then a nose that drops by itself. The cause is one: the angle of attack is growing. The cure is one at any sign: make it smaller first."
+    }
+  ],
+  "key_terms": [
+    "impending_stall",
+    "stall",
+    "angle_of_attack",
+    "critical_angle_of_attack",
+    "stall_warning",
+    "buffet",
+    "aoa_indicator",
+    "wing_root",
+    "coordinated_flight",
+    "stall_warning_inlet",
+    "slow_flight"
+  ],
+  "facts_used": [
+    "cockpit.aoa_since",
+    "stall_warning.margin",
+    "acs.slow_stall_min_agl"
+  ],
+  "parts": [
+    "stall_warning_inlet",
+    "stall_horn",
+    "wing_root_fairing",
+    "elevator",
+    "control_wheel"
+  ],
+  "cockpit": [
+    "aoa_indicator",
+    "airspeed_tape",
+    "control_wheel"
+  ],
+  "quiz": [
+    {
+      "q_ar": "أي علامة تأتي بالتدريج قبل المنبه حين تبطئ بهدوء؟",
+      "q_en": "Which sign creeps in before the horn when you slow down gently?",
+      "choices_ar": [
+        "نزول الأنف وحده",
+        "هبوط أحد الجناحين",
+        "مقود رخو يحتاج حركة أكبر",
+        "توقف المحرك"
+      ],
+      "choices_en": [
+        "The nose dropping by itself",
+        "One wing dropping",
+        "A soft wheel that needs larger movements",
+        "The engine stopping"
+      ],
+      "answer": 2,
+      "explain_ar": "الهواء الأبطأ يضعف أثر أسطح التحكم، فتكبر حركة يدك قبل أن يبدأ أي تحذير.",
+      "explain_en": "Slower air weakens the control surfaces, so your hand moves more before any warning begins."
+    },
+    {
+      "q_ar": "ماذا يعني أنك في الانهيار الوشيك؟",
+      "q_en": "What does it mean to be in an impending stall?",
+      "choices_ar": [
+        "التحذير بدأ، والزاوية الحرجة لم تُبلغ بعد",
+        "الجناح تجاوز الزاوية الحرجة",
+        "السرعة صفر",
+        "المحرك ضعيف"
+      ],
+      "choices_en": [
+        "The warning has begun, and the critical angle has not been reached yet",
+        "The wing has passed the critical angle",
+        "The airspeed is zero",
+        "The engine is weak"
+      ],
+      "answer": 0,
+      "explain_ar": "ما دمت قبل الزاوية الحرجة يكفي أن تصغّر زاوية الهجوم لتخرج.",
+      "explain_en": "As long as you are short of the critical angle, making the angle of attack smaller is enough to get out."
+    },
+    {
+      "q_ar": "الأنف ينزل وحده والمقود مسحوب إلى آخره. ماذا حدث؟",
+      "q_en": "The nose goes down by itself with the wheel all the way back. What has happened?",
+      "choices_ar": [
+        "المنبه تعطل",
+        "الطائرة تسارعت",
+        "الموازنة خاطئة فقط",
+        "انهيار كامل: الجناح تجاوز الزاوية الحرجة"
+      ],
+      "choices_en": [
+        "The horn has failed",
+        "The airplane has sped up",
+        "Only the trim is wrong",
+        "A full stall: the wing has passed the critical angle"
+      ],
+      "answer": 3,
+      "explain_ar": "هذه ليست علامة تحذير، بل الانهيار نفسه، ولا يعالجه مزيد من السحب.",
+      "explain_en": "This is not a warning sign but the stall itself, and more pulling does not cure it."
+    },
+    {
+      "q_ar": "سحبت المقود فجأة وأنت سريع. كيف تتغير العلامات؟",
+      "q_en": "You pull the wheel suddenly while you are fast. How do the signs change?",
+      "choices_ar": [
+        "تأتي أبطأ من المعتاد",
+        "يأتي المنبه والارتجاج معاً تقريباً، والهواء ما زال عالياً",
+        "لا يأتي أي منها لأن السرعة عالية",
+        "يأتي خفوت الهواء أولاً دائماً"
+      ],
+      "choices_en": [
+        "They come more slowly than usual",
+        "The horn and the buffet come almost together, while the air is still loud",
+        "None of them comes, because the speed is high",
+        "The fading of the air always comes first"
+      ],
+      "answer": 1,
+      "explain_ar": "المنبه والارتجاج يتبعان زاوية الهجوم، أما الصوت ورخاوة المقود فيتبعان السرعة.",
+      "explain_en": "The horn and the buffet follow the angle of attack, while the sound and the softness of the wheel follow the speed."
+    },
+    {
+      "q_ar": "سمعت المنبه في الانعطاف إلى الاقتراب النهائي. ما أول ما تفعله؟",
+      "q_en": "You hear the horn in the turn to final. What do you do first?",
+      "choices_ar": [
+        "أنتظر الارتجاج لأتأكد",
+        "أسحب لأحفظ الارتفاع",
+        "أرخي السحب لتصغر زاوية الهجوم",
+        "أزيد الميلان لأنهي الانعطاف"
+      ],
+      "choices_en": [
+        "Wait for the buffet to make sure",
+        "Pull to keep the altitude",
+        "Ease the pull so that the angle of attack gets smaller",
+        "Add bank to finish the turn"
+      ],
+      "answer": 2,
+      "explain_ar": "خفض زاوية الهجوم أولاً دائماً، ثم تسوية الجناحين، ثم القدرة بقدر الحاجة.",
+      "explain_en": "Reducing the angle of attack always comes first, then leveling the wings, then power as needed."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, slow flight cues, p. 5-11; Stalls, impending and full stall, p. 5-12; Stall Recognition, p. 5-13"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Stall Characteristics, p. 5-15; stall recovery steps, p. 5-16; Approaches to Stalls (Impending Stalls), p. 5-17"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VII, Tasks A, B and C, pp. 42-44"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Stalls, p. 4-39; Section 7, Stall Warning System, p. 7-62"
+    },
+    {
+      "id": "AF",
+      "loc": "Glossary, Buffeting, p. G-6"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "الترتيب المعروض: مقود رخو وصوت أهدأ، ثم المنبه، ثم الارتجاج، ثم نزول الأنف.",
+      "reason": "صفحات AFH 5-11 إلى 5-13 تذكر العلامات كلها، وتذكر المنبه والارتجاج معاً بلا ترتيب ثابت بينهما. وضع الارتجاج بعد المنبه مبني على هامش المنبه في كتاب معلومات الطائرة، وعلى أن الارتجاج من هواء بدأ يضطرب فوق الجناح."
+    },
+    {
+      "claim_ar": "عند سحب مفاجئ والسرعة عالية يأتي المنبه والارتجاج معاً تقريباً، والصوت والمقود لم يتغيرا.",
+      "reason": "نتيجة من أن المنبه والارتجاج يتبعان زاوية الهجوم وأن الصوت والمقود يتبعان السرعة، وليست جملة مكتوبة في الكتاب."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

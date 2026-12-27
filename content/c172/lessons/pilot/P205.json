@@ -1,0 +1,331 @@
+{
+  "id": "P205",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 205,
+  "title_ar": "انعطافات على شكل حرف S فوق طريق",
+  "title_en": "S-turns across a road",
+  "acs": [
+    "V.B"
+  ],
+  "level": "intermediate",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يصف لحظة عبور الطريق: الجناحان مستويان، والمسار عمودي على الطريق، والدوران المعاكس يبدأ فوراً.",
+    "أن يرسم من الذاكرة كيف يتغير الميلان في نصفي الدائرة، ولماذا كل نصف مرآة للآخر.",
+    "أن يميز العبور والريح خلفه، وهو سريع حاد، من العبور والريح أمامه، وهو هادئ خفيف.",
+    "أن يقرأ من شكل المسار أين كان الميلان خاطئاً."
+  ],
+  "objectives_en": [
+    "Describe the moment of crossing the road: wings level, the track at a right angle to the road, and the opposite turn starting at once.",
+    "Sketch from memory how the bank changes through the two half circles, and why each one mirrors the other.",
+    "Tell the crossing with the wind behind, quick and steep, from the crossing with the wind ahead, gentle and shallow.",
+    "Read from the shape of the track where the bank was wrong."
+  ],
+  "summary_ar": "نظرة قريبة على لحظة عبور الطريق في منعطفات S بطائرة سيسنا 172S: كيف يصل الميلان إلى الصفر فوق الطريق تماماً، ولماذا يبدأ نصف حاداً والآخر خفيفاً، وماذا يرسم الميلان الثابت على الأرض.",
+  "summary_en": "A close look at the moment of crossing the road in S-turns in the Cessna 172S: how the bank reaches zero exactly over the road, why one half begins steep and the other shallow, and what a constant bank draws on the ground.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "في الدوران حول نقطة تدور دائماً إلى جهة واحدة. أما في منعطفات S (S-turns across a road) فتقلب الدوران إلى الجهة الأخرى بعد كل نصف دائرة، والريح ما زالت تدفعك. فكرة المناورة وخطواتها في الدرس P088، وهنا ننظر إلى أصعب لحظة فيها: لحظة العبور فوق الطريق.\n\nفي هذه اللحظة ثلاثة أشياء تصح معاً: الجناحان مستويان، والمسار عمودي على الطريق، والارتفاع لم يتغير. من يتقنها يتعلم أن يخطط لنهاية الانعطاف قبل أن يصل إليها، وهذا ما يحتاجه كل طيار حين يخرج من انعطاف ليصطف على خط المدرج.",
+      "text_en": "In turns around a point you always turn the same way. In S-turns across a road you reverse the turn every half circle, with the wind still pushing you. The idea of the maneuver and its steps are in lesson P088; here we look at its hardest moment: crossing the road.\n\nAt that moment three things are right together: the wings are level, the track is at a right angle to the road, and the altitude has not changed. If you master it, you learn to plan the end of a turn before you reach it, which is what every pilot needs when rolling out of a turn to line up with the runway."
+    },
+    {
+      "type": "text",
+      "heading": "الطريق والريح",
+      "heading_en": "The road and the wind",
+      "text": "تختار طريقاً مستقيماً طويلاً، تهب الريح عليه من الجنب تماماً. تقترب منه والريح خلفك، أي إن مسارك عمودي عليه من البداية. الارتفاع {{fact:acs.ground_ref_alt_agl}}، بعد أن تستطلع المنطقة وتختار حقلاً يصلح لهبوط اضطراري.\n\nأكبر ميلان تحتاجه يأتي في أول المناورة، لأن السرعة الأرضية (Groundspeed) في أعلاها. لذلك هو الاختبار الأول لنصف القطر الذي اخترته: إذا احتجت أكثر من {{fact:afh.ground_ref_bank_max}} فنصف القطر أصغر مما تسمح به هذه الريح. اخرج من المناورة، وابدأ من جديد بقوس أوسع.",
+      "text_en": "You choose a long, straight road with the wind blowing exactly across it. You approach it with the wind behind you, so your track is at a right angle to it from the start. The altitude is {{fact:acs.ground_ref_alt_agl}}, after you have cleared the area and picked a field suitable for an emergency landing.\n\nThe steepest bank you need comes at the very beginning of the maneuver, because the groundspeed is at its highest. So it is the first test of the radius you chose: if you need more than {{fact:afh.ground_ref_bank_max}}, the radius is too small for this wind. Leave the maneuver and start again with a wider arc."
+    },
+    {
+      "type": "text",
+      "heading": "نصفان متساويان، وكل منهما مرآة الآخر",
+      "heading_en": "Two equal halves, each the mirror of the other",
+      "text": "نصف الدائرة الأول يبدأ والريح خلفك وينتهي والريح أمامك. فالميلان يبدأ كبيراً ويصغر، حتى يصير خفيفاً قبل الطريق، ثم صفراً فوقه.\n\nالنصف الثاني يبدأ من هناك: الريح أمامك، والسرعة الأرضية في أدناها، فيبدأ الميلان خفيفاً إلى الجهة الأخرى، ويكبر مع عودة الريح خلفك. أكبر ميلان فيه يأتي في آخره، قبل الطريق مباشرة. إذن الميلان في النصف الثاني هو الميلان في الأول مقروءاً من النهاية إلى البداية، وفي الجهة المعاكسة.",
+      "text_en": "The first half circle begins with the wind behind you and ends with the wind ahead of you. So the bank starts large and shrinks until it is shallow just before the road, then zero over it.\n\nThe second half starts from there: the wind is ahead of you and the groundspeed is at its lowest, so the bank begins shallow, the other way, and grows as the wind comes around behind you. Its steepest bank comes at its end, just before the road. So the bank of the second half is the bank of the first half read from the end to the beginning, on the opposite side."
+    },
+    {
+      "type": "steps",
+      "title": "العبوران ليسا متشابهين",
+      "title_en": "The two crossings are not alike",
+      "items": [
+        "العبور والريح خلفك: تخرج من ميلان كبير وتدخل ميلاناً كبيراً إلى الجهة الأخرى. ابدأ تسوية الجناحين قبل الطريق بمسافة كافية، لأن أمامك ميلاناً كبيراً تزيله، والأرض تمر بسرعة.",
+        "العبور والريح أمامك: تخرج من ميلان خفيف وتدخل ميلاناً خفيفاً. حركة المقود ناعمة صغيرة، والطريق يقترب ببطء.",
+        "في العبورين لا تطير مستوياً مدة من الزمن. استواء الجناحين نقطة تمر بها فوق الطريق، والدوران المعاكس يبدأ في اللحظة نفسها.",
+        "المقود والدواسة معاً في كل قلب للميلان، والكرة في الوسط (راجع الدرس P110)."
+      ],
+      "items_en": [
+        "Crossing with the wind behind you: you come out of a steep bank and go into a steep bank the other way. Start leveling the wings well before the road, because there is a lot of bank to take out and the ground passes quickly.",
+        "Crossing with the wind ahead of you: you come out of a shallow bank and go into a shallow bank. The movement of the control wheel is gentle and small, and the road approaches slowly.",
+        "In both crossings you do not fly level for a while. Wings level is a point you pass through over the road, and the opposite turn begins at that same moment.",
+        "Control wheel and rudder pedal together at every reversal, with the ball centered (see lesson P110)."
+      ]
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "road_crossing",
+      "caption": "الميلان على طول منعطف S، والصفر فوق الطريق",
+      "caption_en": "The bank along an S-turn, with zero over the road",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.09,
+          "text": "تقترب من الطريق والريح خلفك، ومسارك عمودي عليه، والجناحان مستويان.",
+          "text_en": "You approach the road with the wind behind you, your track at a right angle to it and the wings level."
+        },
+        {
+          "at": 0.11,
+          "show": 0.18,
+          "text": "فوق الطريق تبدأ الدوران فوراً بأكبر ميلان، لأن السرعة الأرضية في أعلاها.",
+          "text_en": "Over the road you start the turn at once with the steepest bank, because the groundspeed is at its highest."
+        },
+        {
+          "at": 0.24,
+          "show": 0.4495,
+          "text": "يخف الميلان مع السرعة الأرضية، ويصل إلى الصفر فوق الطريق تماماً. الريح الآن أمامك.",
+          "text_en": "The bank eases with the groundspeed and reaches zero exactly over the road. Now the wind is ahead of you."
+        },
+        {
+          "at": 0.46,
+          "show": 0.56,
+          "text": "بلا توقف يبدأ الدوران إلى الجهة الأخرى، لكن بميلان خفيف، فالسرعة الأرضية في أدناها.",
+          "text_en": "Without a pause the turn the other way begins, but with a shallow bank, because the groundspeed is at its lowest."
+        },
+        {
+          "at": 0.62,
+          "show": 0.755,
+          "text": "يكبر الميلان كلما عادت الريح خلفك. أكبره قبل الطريق مباشرة، ثم تسوي الجناحين.",
+          "text_en": "The bank grows as the wind comes around behind you. It is steepest just before the road, and then you level the wings."
+        },
+        {
+          "at": 0.8,
+          "text": "ميلان ثابت في النصفين: الريح تمد الأول بعيداً عن الطريق وتقصر الثاني، والعبور الأخير مائل والجناحان غير مستويين.",
+          "text_en": "A constant bank in both halves: the wind stretches the first far from the road and shortens the second, and the last crossing is at a slant with the wings still banked."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "أين تكون المقدمة في منتصف نصف الدائرة؟",
+      "heading_en": "Where is the nose halfway round the half circle?",
+      "text": "في منتصف نصف الدائرة الريح من الجنب تماماً، فتحتاج زاوية تصحيح الريح (Wind correction angle)، والمقدمة أبعد نحو الريح من المسار. لذلك لا تدور المقدمة بالمقدار نفسه في ربعي نصف الدائرة.\n\nفي مثال كتاب التدريب زاوية التصحيح {{fact:afh.sturn_ex_wca}}. في الربع الأول، والريح تأتي من خلفك، تدور المقدمة {{fact:afh.sturn_ex_first}}، وفي الربع الثاني {{fact:afh.sturn_ex_last}} فقط. المجموع نصف دورة كاملة، لكن أكثرها يحدث في الربع السريع. وفي نصف الدائرة التالي ينعكس الترتيب.",
+      "text_en": "Halfway round the half circle the wind is exactly from the side, so you need a wind correction angle, and the nose is farther round into the wind than the track. That is why the nose does not turn by the same amount in the two quarters of the half circle.\n\nIn the training handbook's example the correction angle is {{fact:afh.sturn_ex_wca}}. In the first quarter, with the wind coming from behind, the nose turns through {{fact:afh.sturn_ex_first}}, and in the second quarter through only {{fact:afh.sturn_ex_last}}. Together they make a full half turn, but more of it happens in the fast quarter. In the next half circle the order is reversed."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الجنيح ودفة الاتجاه والمقود، وهي ما تحركه عند قلب الميلان",
+      "label_en": "Show on the airplane: the aileron, the rudder and the control wheel, which you move to reverse the bank",
+      "parts": [
+        "aileron",
+        "rudder",
+        "control_wheel"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مؤشر الموقف وفيه مؤشر الانزلاق، وشريط الارتفاع",
+      "label_en": "Show in the cockpit: the attitude indicator with its slip/skid indicator, and the altitude tape",
+      "panel": "nxi",
+      "hotspots": [
+        "attitude",
+        "altitude_tape",
+        "control_wheel"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "اقرأ الخطأ من شكل المسار",
+      "heading_en": "Read the mistake from the shape of the track",
+      "text": "المسار على الأرض يحكي ما فعلته. إذا امتد النصف الأول بعيداً عن الطريق وبقي الثاني قريباً منه، فالميلان كان ثابتاً، والريح دفعت النصفين إلى جهتها. وعبور مائل على الطريق يعني أنك سويت الجناحين قبل أن يكتمل الدوران أو بعد أن اكتمل. والمرور فوق الطريق والجناحان مائلان يعني أنك بدأت التسوية متأخراً.\n\nأصلح النصف التالي لا النصف الذي مضى. إذا كان يبدأ والريح خلفك فابدأه بميلان أكبر، ثم خففه. وإذا كان يبدأ والريح أمامك فابدأه بميلان أخف، ثم زده.",
+      "text_en": "The track on the ground tells what you did. If the first half reaches far from the road and the second stays close to it, the bank was constant and the wind pushed both halves its own way. Crossing the road at a slant means that you leveled the wings before the turn was complete, or after it was. Passing over the road with the wings banked means that you started leveling too late.\n\nRepair the next half, not the one behind you. If it begins with the wind behind you, start it with more bank, then ease it. If it begins with the wind ahead of you, start it with less bank, then increase it."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "اقلب الدوران بهدوء",
+      "title_en": "Reverse the turn gently",
+      "text": "«بلا توقف» لا تعني بعنف. أدر المقود بسلاسة، ولا تسحبه وأنت تقلب الميلان، ولا تستعمل الدواسة وحدها لتدير المقدمة نحو الطريق. وانظر حولك قبل كل نصف دائرة، لأن الجناح العالي في 172S يحجب الجهة التي تدور إليها حين ينزل. هذه المناورة تتعلمها مع مدربك.",
+      "text_en": "Without a pause does not mean abruptly. Turn the control wheel smoothly, do not pull it while you reverse the bank, and do not use the rudder alone to bring the nose round to the road. Look around before every half circle: when the high wing of the 172S comes down it hides the side you are turning toward. You learn this maneuver with your instructor."
+    },
+    {
+      "type": "check",
+      "q_ar": "تعبر الطريق والريح أمامك. ما الميلان لحظة العبور، وبأي ميلان يبدأ نصف الدائرة التالي؟",
+      "q_en": "You cross the road with the wind ahead of you. What is the bank at the moment of crossing, and what bank does the next half circle begin with?",
+      "a_ar": "الميلان صفر فوق الطريق. ثم يبدأ النصف التالي بميلان خفيف إلى الجهة الأخرى، لأن السرعة الأرضية في أدناها، ويكبر كلما عادت الريح خلفي.",
+      "a_en": "The bank is zero over the road. Then the next half begins with a shallow bank the other way, because the groundspeed is at its lowest, and it grows as the wind comes around behind me."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "التوقف في طيران مستوٍ فوق الطريق قبل بدء الدوران المعاكس. الميلان الثابت في النصفين. النظر إلى الطريق وحده ونسيان الارتفاع. قلب الميلان بالمقود وحده، فيخرج مؤشر الانزلاق عن الوسط. اختيار طريق ليست الريح عمودية عليه.\n\nالخلاصة: الميلان يمر بالصفر فوق الطريق تماماً. حيث الريح خلفك يكون العبور بين ميلانين كبيرين، وحيث الريح أمامك بين ميلانين خفيفين. وإذا كان النصفان متساويين والعبور عمودياً فقد كان الميلان صحيحاً على طول الطريق بينهما. المناورة الثالثة، الدوران حول نقطة، في الدرس P206.",
+      "text_en": "Pausing in level flight over the road before starting the opposite turn. A constant bank in both halves. Looking only at the road and forgetting the altitude. Reversing the bank with the control wheel alone, so that the slip/skid indicator leaves the center. Choosing a road that the wind does not cross at a right angle.\n\nIn summary: the bank passes through zero exactly over the road. With the wind behind you the crossing lies between two steep banks, and with the wind ahead of you between two shallow ones. If the two halves are equal and the crossing is at a right angle, the bank was right all the way between them. The third maneuver, turns around a point, is in lesson P206."
+    }
+  ],
+  "key_terms": [
+    "s_turns",
+    "ground_reference_maneuver",
+    "groundspeed",
+    "ground_track",
+    "wind_correction_angle",
+    "bank",
+    "coordinated_flight",
+    "slip_skid_indicator",
+    "clearing_turn",
+    "rollout"
+  ],
+  "facts_used": [
+    "acs.ground_ref_alt_agl",
+    "afh.ground_ref_bank_max",
+    "afh.sturn_ex_wca",
+    "afh.sturn_ex_first",
+    "afh.sturn_ex_last"
+  ],
+  "parts": [
+    "aileron",
+    "rudder",
+    "control_wheel",
+    "rudder_pedals",
+    "wing"
+  ],
+  "cockpit": [
+    "attitude",
+    "altitude_tape",
+    "control_wheel",
+    "hsi"
+  ],
+  "quiz": [
+    {
+      "q_ar": "كم يكون الميلان لحظة عبور الطريق في منعطفات S؟",
+      "q_en": "What is the bank at the moment of crossing the road in S-turns?",
+      "choices_ar": [
+        "أكبر ميلان في المناورة",
+        "نصف أكبر ميلان",
+        "صفر: الجناحان مستويان، ثم يبدأ الدوران المعاكس فوراً",
+        "أي ميلان، فالمهم موقع الطائرة فقط"
+      ],
+      "choices_en": [
+        "The steepest bank of the maneuver",
+        "Half the steepest bank",
+        "Zero: the wings are level, and the opposite turn begins at once",
+        "Any bank, because only the position matters"
+      ],
+      "answer": 2,
+      "explain_ar": "قلب الدوران يحدث فوق الطريق مباشرة. الاستواء نقطة تمر بها، لا ضلع تطيره.",
+      "explain_en": "The turn is reversed directly over the road. Level is a point you pass through, not a leg you fly."
+    },
+    {
+      "q_ar": "أين يأتي أكبر ميلان في نصف الدائرة الذي تبدأه والريح أمامك؟",
+      "q_en": "Where does the steepest bank come in the half circle that you begin with the wind ahead of you?",
+      "choices_ar": [
+        "في آخره، قبل الطريق مباشرة، لأن الريح صارت خلفك",
+        "في أوله، عند ترك الطريق",
+        "في منتصفه، لأن الريح من الجنب",
+        "الميلان فيه ثابت"
+      ],
+      "choices_en": [
+        "At its end, just before the road, because the wind has come around behind you",
+        "At its start, on leaving the road",
+        "Halfway, because the wind is from the side",
+        "The bank in it is constant"
+      ],
+      "answer": 0,
+      "explain_ar": "يبدأ هذا النصف بأدنى سرعة أرضية وينتهي بأعلاها، فالميلان يكبر من أوله إلى آخره.",
+      "explain_en": "This half begins at the lowest groundspeed and ends at the highest, so the bank grows from start to finish."
+    },
+    {
+      "q_ar": "امتد النصف الأول من مسار طالب بعيداً عن الطريق، وبقي النصف الثاني قريباً منه. ما السبب الأقرب؟",
+      "q_en": "The first half of a student's track reaches far from the road, and the second half stays close to it. What is the most likely cause?",
+      "choices_ar": [
+        "الارتفاع كان عالياً",
+        "استعمل الدواسة مع المقود",
+        "عبر الطريق والجناحان مستويان",
+        "أبقى الميلان ثابتاً في النصفين، فدفعتهما الريح إلى جهتها"
+      ],
+      "choices_en": [
+        "The altitude was too high",
+        "He used the rudder together with the control wheel",
+        "He crossed the road with the wings level",
+        "He kept the bank constant in both halves, so the wind pushed both of them its own way"
+      ],
+      "answer": 3,
+      "explain_ar": "مع ميلان ثابت ترسم الطائرة دائرة منتظمة في الهواء، والهواء كله يتحرك مع الريح. فيمتد النصف الذي في الجهة التي تذهب إليها الريح، ويقصر النصف الآخر.",
+      "explain_en": "With a constant bank the airplane draws a regular circle in the air, and all the air moves with the wind. So the half on the side the wind blows toward stretches, and the other half gets shorter."
+    },
+    {
+      "q_ar": "في مثال كتاب التدريب، لماذا تدور المقدمة في الربع الأول من نصف الدائرة أكثر مما تدور في الربع الثاني؟",
+      "q_en": "In the training handbook's example, why does the nose turn through more in the first quarter of the half circle than in the second?",
+      "choices_ar": [
+        "لأن الطائرة أثقل في البداية",
+        "لأن المقدمة تصل عند منتصف نصف الدائرة إلى زاوية التصحيح نحو الريح، ثم تفقدها قبل الطريق",
+        "لأن السرعة الجوية تنقص في الربع الثاني",
+        "لأن البوصلة تتأخر في الانعطاف"
+      ],
+      "choices_en": [
+        "Because the airplane is heavier at the start",
+        "Because by the middle of the half circle the nose has taken up the correction angle into the wind, and it gives it back before the road",
+        "Because the airspeed falls in the second quarter",
+        "Because the compass lags in the turn"
+      ],
+      "answer": 1,
+      "explain_ar": "عند منتصف نصف الدائرة الريح من الجنب، فالمقدمة سابقة للمسار بمقدار زاوية التصحيح. وعند الطريق الريح أمامك تماماً فلا حاجة إليها.",
+      "explain_en": "Halfway round, the wind is from the side, so the nose is ahead of the track by the correction angle. At the road the wind is straight ahead and no correction is needed."
+    },
+    {
+      "q_ar": "في أول نصف دائرة احتجت ميلاناً أكبر من الحد الموصى به. ماذا تفعل؟",
+      "q_en": "In the first half circle you need more bank than the recommended limit. What do you do?",
+      "choices_ar": [
+        "تكمل، فالميلان سينقص بعد قليل",
+        "تضغط الدواسة بدل زيادة الميلان",
+        "تخرج من المناورة وتبدأ من جديد بنصف قطر أكبر",
+        "تنزل لتزيد السرعة"
+      ],
+      "choices_en": [
+        "Carry on, because the bank will soon decrease",
+        "Press the rudder instead of adding bank",
+        "Leave the maneuver and start again with a larger radius",
+        "Descend to gain speed"
+      ],
+      "answer": 2,
+      "explain_ar": "نصف القطر الأكبر يحتاج ميلاناً أخف للسرعة الأرضية نفسها. والميلان الحاد قرب الأرض يرفع سرعة الانهيار.",
+      "explain_en": "A larger radius needs a shallower bank at the same groundspeed. A steep bank near the ground raises the stall speed."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 7, S-Turns, pp. 7-8 to 7-10; Figure 7-6, p. 7-9"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 7, Constant Radius During Turning Flight, pp. 7-3 to 7-5; high-wing visibility, p. 7-8"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area V, Task B, PA.V.B.S3b, S5, S7, p. 37"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "أكبر ميلان موصى به في مناورات المرجع الأرضي {{fact:afh.ground_ref_bank_max}}.",
+      "reason": "رقم جديد من AFH الفصل 7، ص 7-2 و7-5، ينتظر المراجعة."
+    },
+    {
+      "claim_ar": "مثال كتاب التدريب: زاوية تصحيح {{fact:afh.sturn_ex_wca}}، ودوران المقدمة {{fact:afh.sturn_ex_first}} ثم {{fact:afh.sturn_ex_last}}.",
+      "reason": "أرقام جديدة من AFH الفصل 7، ص 7-10، تنتظر المراجعة."
+    },
+    {
+      "claim_ar": "مع ميلان ثابت يمتد نصف الدائرة الأول بعيداً عن الطريق ويقصر الثاني، ويكون العبور الأخير مائلاً.",
+      "reason": "نتيجة محسوبة من حركة الهواء مع الريح (AFH، ص 7-3 و7-4 تشرح الأثر نفسه في دورة كاملة)، وليست جملة مكتوبة عن منعطفات S."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}
