@@ -2168,5 +2168,215 @@
   "title_en": "Wheel halves and tie bolts: deflate first",
   "title_ar": "نصفا العجلة وبراغيها: فرّغ الإطار أولاً",
   "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E182",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 218,
+  "title_en": "Crankshaft parts: main journals, crankpins and the flange",
+  "title_ar": "أجزاء عمود المرفق: المحاور والشفة",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E183",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 219,
+  "title_en": "Connecting rods and their bearings",
+  "title_ar": "أذرع التوصيل ومحاملها",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E184",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 220,
+  "title_en": "Plain, ball and roller bearings",
+  "title_ar": "المحامل: العادية والكروية والأسطوانية",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E185",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 221,
+  "title_en": "Pistons and piston pins",
+  "title_ar": "المكابس ومساميرها",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E186",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 222,
+  "title_en": "Piston rings: what each one does",
+  "title_ar": "حلقات المكبس: وظيفة كل واحدة",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E187",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 223,
+  "title_en": "Cylinder barrel, head and cooling fins",
+  "title_ar": "برميل الأسطوانة ورأسها وزعانف التبريد",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E188",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 224,
+  "title_en": "Valves, seats and guides",
+  "title_ar": "الصمامات ومقاعدها وأدلتها",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E189",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 225,
+  "title_en": "From cam lobe to valve: the valve train",
+  "title_ar": "من الكامة إلى الصمام: سلسلة الحركة",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E190",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 226,
+  "title_en": "Hydraulic lifters and valve clearance",
+  "title_ar": "الرافعات الهيدروليكية وخلوص الصمام",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E191",
+  "track": "engineer",
+  "module": "E20",
+  "module_title_ar": "المحرك من الداخل",
+  "order": 227,
+  "title_en": "The accessory section and its gears",
+  "title_ar": "قسم الملحقات وتروسه",
+  "sources_hint": "PP ch1"
+ },
+ {
+  "id": "E192",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 228,
+  "title_en": "Aviation gasoline: volatility and vapor lock",
+  "title_ar": "بنزين الطيران: التطاير والقفل البخاري",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E193",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 229,
+  "title_en": "The venturi: how air measures the fuel",
+  "title_ar": "الفنتوري: كيف يقيس الهواء الوقود",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E194",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 230,
+  "title_en": "The float carburetor on older models",
+  "title_ar": "مكربن العوامة في الطرازات الأقدم",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E195",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 231,
+  "title_en": "Inside the fuel injection servo",
+  "title_ar": "داخل منظّم حقن الوقود",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E196",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 232,
+  "title_en": "Inside the flow divider and the nozzle",
+  "title_ar": "داخل موزّع الوقود والفوهة",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E197",
+  "track": "engineer",
+  "module": "E21",
+  "module_title_ar": "الوقود والخلط من الداخل",
+  "order": 233,
+  "title_en": "Setting idle speed and idle mixture",
+  "title_ar": "ضبط سرعة التباطؤ وخليطه",
+  "sources_hint": "PP ch2"
+ },
+ {
+  "id": "E207",
+  "track": "engineer",
+  "module": "E22",
+  "module_title_ar": "السحب والعادم والإشعال من الداخل",
+  "order": 234,
+  "title_en": "Inside the starter: motor, pinion and ring gear",
+  "title_ar": "داخل بادئ التشغيل: المحرك والترس",
+  "sources_hint": "PP ch5"
+ },
+ {
+  "id": "E208",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 235,
+  "title_en": "The oil's path through a wet-sump engine",
+  "title_ar": "طريق الزيت في محرك الحوض الرطب",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E209",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 236,
+  "title_en": "The gear pump and the pressure relief valve",
+  "title_ar": "المضخة الترسية وصمام تنفيس الضغط",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E210",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 237,
+  "title_en": "Full-flow and bypass oil filtering",
+  "title_ar": "ترشيح الزيت: الكامل والجزئي",
+  "sources_hint": "PP ch6"
+ },
+ {
+  "id": "E211",
+  "track": "engineer",
+  "module": "E23",
+  "module_title_ar": "التزييت والمروحة من الداخل",
+  "order": 238,
+  "title_en": "The oil cooler and its bypass valve",
+  "title_ar": "مبرد الزيت وصمام التجاوز",
+  "sources_hint": "PP ch6"
  }
 ]
