@@ -6,10 +6,10 @@ export default {
   labels: { "الهواء": "Air", "براغي الربط": "Tie bolts", "النصف الداخلي": "Inboard half", "النصف الخارجي": "Outboard half", "برغي مكسور": "Broken bolt", "صامولة المحور": "Axle nut", "الخطر هنا": "Danger here", "قلب الصمام": "Valve core", "البراغي مشدودة": "Bolts still tight", "المكبس": "Press" },
   facts: [],
   draw(g, W, H, p, C, env) {
-    const s = Math.min(W / 204, H / 174), z = z1(W, H), T = tags(g, W, H, C, env), Y0 = H - 40 * s, two = p > 0.5, M = (x, r) => [W / 2 + x * s, Y0 - r * s], R = (a, d = 0, m = 1) => a.map(([x, r]) => M(x + d, r * m)), metal = mix(C.panel, C.struct, 0.62), rub = mix(C.bg, C.struct, 0.38), light = mix(C.panel, C.ink, 0.7);
+    const s = Math.min(W / 204, H / 174), z = z1(W, H), T = tags(g, W, H, C, env), Y0 = H - 40 * s, two = p > 0.488, M = (x, r) => [W / 2 + x * s, Y0 - r * s], R = (a, d = 0, m = 1) => a.map(([x, r]) => M(x + d, r * m)), metal = mix(C.panel, C.struct, 0.62), rub = mix(C.bg, C.struct, 0.38), light = mix(C.panel, C.ink, 0.7);
     const crack = two ? 0 : seg(p, 0.18, 0.21), e = two ? 0 : seg(p, 0.375, 0.42), air = two ? 1 - segLin(p, 0.545, 0.61) : 1 - e, off = seg(p, 0.68, 0.72), b = seg(p, 0.74, 0.79), brg = seg(p, 0.82, 0.85), un = seg(p, 0.86, 0.895), c = seg(p, 0.9, 0.95), fly = Math.min(90, W / 2 / s - 42);
     const xo = e * fly + c * 30, xi = -e * 8 - c * 30, xt = e * fly * 0.42, loose = two ? 0 : seg(p, 0.335, 0.37) * 3, hot = two ? 0 : seg(p, 0.23, 0.27);
-    fade(g, 1 - seg(p, 0.485, 0.499) + seg(p, 0.501, 0.515), () => {
+    fade(g, 1 - seg(p, 0.474, 0.488) + seg(p, 0.488, 0.5), () => {
       if (e > 0) for (const k of [0, 1]) { g.fillStyle = alpha(C.power, 0.17 * e); g.fillRect(k ? W / 2 + 54 * s : 0, 0, W / 2 - 54 * s, H); }
       // the leg, the axle and its nut
       fade(g, 1 - off, () => { const d = -40 * off; line(g, R([[-66, 0], [-90, 92]], d), metal, 11 * s); poly(g, R([[-70, 7], [50, 7], [50, -7], [-70, -7]], d), light, C.muted); poly(g, R([[-43, 14], [-35, 14], [-35, -14], [-43, -14]], d), metal, C.muted); });

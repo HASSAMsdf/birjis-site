@@ -804,7 +804,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         await pg.setViewportSize(vp); await pg.waitForTimeout(200);
         // E001 in Arabic as drawn before it has any English: the same bytes once its English is there (below)
-        const ar0 = await pg.evaluate(() => [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML]);
+        const ar0 = await pg.evaluate(() => { const f = document.querySelector('#lArt figure[data-motion]'); if (f && f._mo) { f._mo.pause(); f._mo.seek(0); } return [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML]; }); // the motion plays by itself: stopped at its first picture in both
         // English: titles in English, the module line in English, and one «Arabic only for now» line above the Arabic text
         await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(900);
         const en = await pg.evaluate(() => { const art = document.getElementById('lArt'); return { h3: (art.querySelector('.lhd h3') || {}).textContent || '', want: C7D.lessons[0][4], meta: (art.querySelector('.c7lmeta') || {}).textContent || '',
@@ -881,7 +881,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         await pg.evaluate('ilSetLang("ar")'); await pg.waitForTimeout(600);
         ok(/الوحدة/.test(await pg.evaluate('(document.querySelector("#lArt .c7lmeta")||{}).textContent||""')), 'back to Arabic: the module line in Arabic again');
-        const ar1 = await pg.evaluate(() => [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML, document.querySelectorAll('#lArt .c7lar, #lArt [lang=en]').length]);
+        const ar1 = await pg.evaluate(() => { const f = document.querySelector('#lArt figure[data-motion]'); if (f && f._mo) { f._mo.pause(); f._mo.seek(0); } return [document.querySelector('#lArt .c7l').outerHTML, document.querySelector('#lArt .lquiz').outerHTML, document.querySelectorAll('#lArt .c7lar, #lArt [lang=en]').length]; });
         ok(ar1[0] === ar0[0] && ar1[1] === ar0[1] && !ar1[2], 'back to Arabic: E001 with its English fields draws byte for byte what it drew without them ' + [0, 1].map((j) => { if (ar1[j] === ar0[j]) return ''; let k = 0; while (ar1[j][k] === ar0[j][k]) k++; return `[${j}] at ${k}: «${ar0[j].slice(Math.max(0, k - 60), k + 100)}» now «${ar1[j].slice(Math.max(0, k - 60), k + 100)}»`; }).join(' ') + ' marks ' + ar1[2]);
       }
       errs.forEach((e) => ok(false, `lessons ${W}px: ` + e)); await ctx.close(); }
