@@ -1,0 +1,110 @@
+{
+ "id": "nose_strut_lower_mount",
+ "no": 527,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "المربط السفلي لساق العجلة الأمامية",
+ "name_en": "Nose strut lower mount",
+ "function_ar": "المربط الأسفل لأسطوانة دعامة الأنف: يأخذ معظم دفع العجلة إلى الخلف وإلى الجانب.",
+ "function_en": "The lower mount of the nose strut cylinder: it takes most of the wheel's push backward and to the side.",
+ "description_ar": "المربط السفلي لساق العجلة الأمامية (Nose strut lower mount, ATA 32) أقرب نقطة تثبيت إلى العجلة، ولهذا يكون نصيبه من الحمل أكبر. تخيل عصا تمسكها بيدين وتدفع طرفها: اليد القريبة من الدفع تتعب أكثر. كل حفرة، وكل فرملة تنقل الوزن إلى الأنف، وكل دوران سريع على الأرض يدفع أسفل الدعامة، فيستقبله هذا المربط ويحمله إلى أسفل الجدار الناري. وتحته مباشرة يدور طوق التوجيه حول الأسطوانة، فإذا ارتخى المربط شعر الطيار باهتزاز يشبه عطل مخمد الاهتزاز. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر أن كل أسطوانة دعامة تُربط بهيكل الطائرة بوصلات مناسبة، أما شكل الوصلة فيختلف من طائرة إلى أخرى. مثال من الورشة: اهتزاز في الأنف لم يذهب بعد تبديل المخمد، ثم ظهر خط لامع على الأسطوانة عند المربط: الأسطوانة نفسها كانت تتحرك.",
+ "description_en": "The nose strut lower mount (ATA 32) is the attach point nearest to the wheel, and so its share of the load is larger. Imagine a stick held in two hands and pushed at its end: the hand nearer the push gets tired sooner. Every hole, every braking that moves weight to the nose and every fast turn on the ground pushes the bottom of the strut, and this mount receives the push and carries it to the bottom of the firewall. Directly below it the steering collar turns around the cylinder, so if the mount is loose the pilot feels a vibration that resembles a faulty shimmy damper. The airframe handbook says in its thirteenth chapter that every strut cylinder is attached to the airframe by suitable connections; the form of the connection differs from airplane to airplane. A shop example: a vibration in the nose did not go away after the damper was replaced; then a bright line appeared on the cylinder at the mount: the cylinder itself was moving.",
+ "location_ar": "حول أسطوانة دعامة الأنف تحت المربط العلوي، بينها وبين أسفل الجدار الناري، فوق طوق التوجيه.",
+ "location_en": "Around the nose strut cylinder below the upper mount, between it and the bottom of the firewall, above the steering collar.",
+ "mesh_nodes": [
+  "nose_strut_lower_mount"
+ ],
+ "camera": {
+  "pos": [
+   1.82,
+   0.81,
+   0.5
+  ],
+  "target": [
+   1.42,
+   0.59,
+   0
+  ]
+ },
+ "explode": [
+  -0.0485,
+  0.186,
+  0
+ ],
+ "inspection_ar": [
+  "ابحث على الأسطوانة عند حافة المربط عن خط لامع أو مسحوق داكن: كلاهما يعني حركة.",
+  "افحص براغي الطوق وقدم المربط على الجدار الناري، وابحث عن شقوق عند اللحام والثقوب.",
+  "عند شكوى اهتزاز افحص المربطين وذراعي منع الدوران ووصلات التوجيه قبل تبديل المخمد."
+ ],
+ "inspection_en": [
+  "Look on the cylinder at the edge of the mount for a bright line or dark powder: both mean movement.",
+  "Inspect the bolts of the clamp and the foot of the mount on the firewall, and look for cracks at welds and holes.",
+  "For a vibration complaint, inspect the two mounts, the torque links and the steering joints before replacing the damper."
+ ],
+ "pilot_notes_ar": [
+  "اهتزاز يبدأ في سرعة معينة بعد الملامسة يُكتب للصيانة مع السرعة التي ظهر فيها.",
+  "خفف الحمل عن الأنف عند الدرج على أرض خشنة: سر ببطء واسحب عجلة القيادة إلى الخلف."
+ ],
+ "pilot_notes_en": [
+  "A vibration that starts at a certain speed after touchdown is written up for maintenance with the speed at which it appeared.",
+  "Take load off the nose when taxiing on rough ground: go slowly and hold the control wheel back."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_strut_cylinder",
+  "nose_strut_upper_mount",
+  "firewall",
+  "steering_collar",
+  "shimmy_damper"
+ ],
+ "lessons": [
+  "E056",
+  "E057",
+  "E014",
+  "P073",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9 – 13-10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-32"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5, 7-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-10 – 9-11"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كيف تُثبت أسطوانة دعامة الأنف في مقدمة 172S.",
+   "reason": "دليل المعلومات يذكر دعامة أمامية بالهواء والزيت ولا يصف تثبيتها؛ الفصل الثالث عشر يقول فقط إن للأسطوانة العليا وصلات تربطها بهيكل الطائرة. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "وجود مربط سفلي منفصل، وشكله طوقاً بذراعين، ولحامه وبراغيه.",
+   "reason": "اسم القطعة من كتالوجنا؛ الشكل والمكان تصور تعليمي في المجسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "نصيب المربط السفلي من حمل العجلة أكبر من نصيب العلوي.",
+   "reason": "نتيجة ميكانيكية لمكان المربطين في المجسم؛ تصح إن كان التثبيت الحقيقي من نقطتين كهاتين."
+  }
+ ]
+}

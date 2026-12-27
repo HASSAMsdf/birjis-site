@@ -1,0 +1,100 @@
+{
+ "id": "crankcase_half",
+ "no": 539,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "نصف علبة المرفق",
+ "name_en": "Crankcase half",
+ "function_ar": "واحد من نصفي جسم المحرك، يحمل نصف كل محمل رئيسي والأسطوانات التي في جهته.",
+ "function_en": "One of the two halves of the engine’s body; it carries half of every main bearing and the cylinders of its side.",
+ "description_ar": "نصف علبة المرفق (Crankcase half, ATA 72) يبين كيف يدخل عمود المرفق إلى المحرك أصلاً: العمود قطعة واحدة متعرجة لا يمكن إدخالها من ثقب، فقُسم الجسم من وسطه على مستوى عمودي يمر بمحور العمود. يوضع العمود في نصف، ثم يُطبق عليه النصف الآخر. وعلى وجه الالتقاء ترى جدراناً عرضية في كل منها نصف دائرة، وهي نصف مقعد محمل رئيسي. وعلى الجانب الخارجي سطحان مستويان بفتحتين كبيرتين تدخل منهما الأسطوانتان. والدقة هنا في وجه الالتقاء: لا حشية سميكة فيه، لأن سماكتها كانت ستغير قطر مقاعد المحامل، فالمعدن على المعدن مع طبقة سدّ رقيقة. ولهذا يصير أي خدش على هذا الوجه تسرباً أو محملاً غير مستدير. مثال من الورشة: وضع متدرب النصف على طاولة معدن عارية، فأوقفه الفني، ووضع تحته خشباً ملفوفاً بقماش.",
+ "description_en": "The crankcase half (ATA 72) shows how the crankshaft gets into the engine at all: the shaft is one crooked piece that cannot be pushed in through a hole, so the body is split down the middle, on an upright plane through the axis of the shaft. The shaft is laid in one half and the other half is closed over it. On the mating face you see walls across the case, each with a half circle in it: half of the seat of a main bearing. On the outside are two flat pads with large openings where the cylinders go in. The precision is in the mating face: there is no thick gasket in it, because its thickness would change the diameter of the bearing seats, so it is metal on metal with a thin film of sealant. That is why any scratch on this face becomes a leak or a bearing that is not round. A shop example: a trainee laid the half on a bare metal bench; the mechanic stopped him and put cloth-covered wood under it.",
+ "location_ar": "النصف الأيمن من جسم المحرك هو المرسوم، ويلتقي بالأيسر على مستوى عمودي في وسط المحرك من الأنف إلى علبة الملحقات.",
+ "location_en": "The right half of the engine’s body is the one drawn; it meets the left half on an upright plane in the middle of the engine, from the nose to the accessory housing.",
+ "mesh_nodes": [
+  "crankcase_half"
+ ],
+ "camera": {
+  "pos": [
+   2.36,
+   1.92,
+   -1.5
+  ],
+  "target": [
+   1.81,
+   1.38,
+   0.07
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.62
+ ],
+ "inspection_ar": [
+  "ابحث عن خط زيت على وصلة النصفين من الأعلى والأسفل، ونظّفه وراقبه بعد تشغيل.",
+  "افحص حول سطوح الأسطوانات ونقاط التثبيت بحثاً عن شقوق.",
+  "عند العمرة افحص مقاعد المحامل بحثاً عن أثر احتكاك بين النصفين والمعدن اللامع.",
+  "احمِ وجه الالتقاء من أي خدش، ونظّفه من بقايا السدّ بلا أداة حادة."
+ ],
+ "inspection_en": [
+  "Look for a line of oil on the joint of the two halves, above and below; clean it and watch it after a run.",
+  "Inspect around the cylinder pads and the attach points for cracks.",
+  "At overhaul inspect the bearing seats for signs that the halves have rubbed, and for shiny metal.",
+  "Protect the mating face from any scratch, and clean old sealant off it without a sharp tool."
+ ],
+ "pilot_notes_ar": [
+  "زيت يبلل وسط المحرك من فوق قد يكون من وصلة النصفين: أبلغ عنه بمكانه، لا بعبارة «يوجد زيت».",
+  "شق في العلبة لا يُراقب حتى يكبر: الطائرة تتوقف حتى يقرر الفني."
+ ],
+ "pilot_notes_en": [
+  "Oil wetting the middle of the engine on top may come from the joint of the halves: report where it is, not just “there is oil”.",
+  "A crack in the case is not watched until it grows: the airplane stays on the ground until the mechanic decides."
+ ],
+ "related": [
+  "crankcase",
+  "crankshaft",
+  "camshaft",
+  "cylinder_assembly",
+  "oil_sump",
+  "accessory_housing"
+ ],
+ "lessons": [
+  "E065",
+  "E063",
+  "E072",
+  "E013",
+  "E087"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Crankcase Sections, p. 1-5 to 1-7, Figures 1-5 and 1-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine, p. 7-19"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine, p. 7-28 (four-cylinder, horizontally opposed)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "علبة هذا المحرك نصفان يلتقيان على مستوى عمودي، وبينهما طبقة سدّ رقيقة بلا حشية.",
+   "reason": "PP الشكل 1-6 يظهر محركاً متقابلاً نموذجياً بنصفين ووجه التقاء؛ مادة السدّ معرفة عامة تُؤكد من دليل العمرة."
+  },
+  {
+   "claim_ar": "سماكة الجدران وعدد الجدران العرضية وشكلها كما في الرسم.",
+   "reason": "رسم تعليمي مبني على شكل العلبة بالمجسّم."
+  },
+  {
+   "claim_ar": "البراغي التي تجمع النصفين قطعة أخرى في المجسّم، وعددها ومكانها هناك اختيار للرسم.",
+   "reason": "عددها وترتيبها في كتالوج الصانع؛ لم يُفتح."
+  }
+ ]
+}

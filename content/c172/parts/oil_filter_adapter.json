@@ -1,0 +1,100 @@
+{
+ "id": "oil_filter_adapter",
+ "no": 555,
+ "section": 1,
+ "group": "KK",
+ "ata": "79",
+ "name_ar": "قاعدة تركيب مرشح الزيت",
+ "name_en": "Oil filter adapter",
+ "function_ar": "قاعدة معدنية على مؤخرة المحرك يُدار عليها مرشح الزيت ويمر منها الزيت إليه وعنه.",
+ "function_en": "A metal base on the rear of the engine onto which the oil filter is screwed, and through which oil goes to it and back.",
+ "description_ar": "قاعدة تركيب مرشح الزيت (Oil filter adapter, ATA 79) هي مفترق طرق للزيت. من جهة المحرك فيها ممرات: واحد يأتي بالزيت من المضخة، وآخر يأخذه نظيفاً إلى المحامل. ومن الجهة الأخرى وجه مستوٍ دائري تجلس عليه حلقة المرشح، وفي وسطه أنبوب قصير مسنن يُدار عليه المرشح ويعود منه الزيت بعد الترشيح. فالزيت يدخل المرشح من ثقوب حول الأنبوب، ويخرج من وسطه. وفي الطائرة ذات الشاشات يجلس حساس حرارة الزيت على القاعدة نفسها، فهي مكان يمر به الزيت كله؛ أما دليل الطائرة ذات العدادات فيضعه في علبة الملحقات. وهي تحت ضغط ما دام المحرك يدور، فتسرب صغير في حشيتها ليس نضحاً، بل زيت يُدفع إلى الخارج. ولهذا يُفحص وجهها كلما رُفع المرشح. مثال من الورشة: مرشح جديد يسرّب، ثم مرشح ثانٍ كذلك، والسبب خدش عميق على وجه القاعدة من مفك استُعمل لفك مرشح قديم.",
+ "description_en": "The oil filter adapter (ATA 79) is a crossroads for the oil. On the engine side it has passages: one brings oil from the pump and another takes it, now clean, to the bearings. On the other side is a flat round face on which the ring of the filter sits, and in its middle is a short threaded pipe onto which the filter is screwed and through which the oil comes back after filtering. So the oil enters the filter through holes around the pipe and leaves through the middle. In the airplane with display screens the oil temperature sensor sits on the adapter itself, because it is a place that all the oil passes; the manual of the airplane with round gauges places it in the accessory case. It is under pressure as long as the engine turns, so a small leak at its gasket is not seepage but oil being pushed out. That is why its face is inspected every time the filter comes off. A shop example: a new filter leaked, then a second one did the same; the cause was a deep scratch on the face of the adapter, made by a screwdriver used to remove an old filter.",
+ "location_ar": "على وجه علبة الملحقات في مؤخرة المحرك، بين العلبة ومرشح الزيت.",
+ "location_en": "On the face of the accessory housing at the rear of the engine, between the housing and the oil filter.",
+ "mesh_nodes": [
+  "oil_filter_adapter"
+ ],
+ "camera": {
+  "pos": [
+   1.05,
+   1.56,
+   0.24
+  ],
+  "target": [
+   1.37,
+   1.43,
+   0
+  ]
+ },
+ "explode": [
+  0.02,
+  0.17,
+  0
+ ],
+ "inspection_ar": [
+  "كلما رُفع المرشح افحص الوجه المستوي بحثاً عن خدوش أو بقايا حلقة قديمة.",
+  "افحص سن الأنبوب الأوسط، وتأكد أنه لم يخرج مع المرشح القديم.",
+  "ابحث عن زيت بين القاعدة وعلبة الملحقات بعد تشغيل قصير.",
+  "افحص تثبيت حساس الحرارة وسلكه وبراغي القاعدة وتأمينها."
+ ],
+ "inspection_en": [
+  "Every time the filter is off, inspect the flat face for scratches or pieces of an old ring.",
+  "Inspect the thread of the middle pipe and make sure it did not come out with the old filter.",
+  "Look for oil between the adapter and the accessory housing after a short run.",
+  "Check the fit of the temperature sensor and its wire, and the bolts of the adapter and how they are secured."
+ ],
+ "pilot_notes_ar": [
+  "بعد تبديل الزيت راقب ضغطه من أول التشغيل، وأطفئ المحرك إن لم يصعد في الوقت الذي يحدده الدليل.",
+  "زيت على الجدار الناري خلف المرشح يعني تسرباً تحت ضغط: لا تطِر."
+ ],
+ "pilot_notes_en": [
+  "After an oil change watch the pressure from the start, and shut down if it does not rise in the time the handbook sets.",
+  "Oil on the firewall behind the filter means a leak under pressure: do not fly."
+ ],
+ "related": [
+  "oil_filter",
+  "oil_filter_gasket",
+  "accessory_housing",
+  "oil_temperature_probe",
+  "oil_pump",
+  "safety_wire"
+ ],
+ "lessons": [
+  "E087",
+  "E086",
+  "E013",
+  "E004",
+  "E026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Instruments (oil temperature sensor in the oil filter adapter), p. 7-32; Lubrication System, p. 7-34"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine, p. 7-19; Engine Instruments, p. 7-20 (temperature probe in the accessory case); Engine Lubrication System, p. 7-21"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-7 and p. 6-17"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل القاعدة وعدد براغيها وثقوب الزيت فيها كما في الرسم.",
+   "reason": "اختيار للرسم. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "ترتيب ممرات الزيت: دخول من المحيط وخروج من الوسط.",
+   "reason": "وصف عام للمرشح الملولب؛ لا رسم لقاعدة هذه الطائرة في الأدلة المفتوحة."
+  },
+  {
+   "claim_ar": "مكان حساس حرارة الزيت.",
+   "reason": "NAV3 IM (ص 7-32) يضعه في قاعدة المرشح، وIM (ص 7-20) يضع المجس في علبة الملحقات؛ مكانه بالضبط سؤال مفتوح في TODO-VERIFY عند حساس حرارة الزيت."
+  }
+ ]
+}

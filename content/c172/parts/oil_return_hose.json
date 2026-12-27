@@ -1,0 +1,93 @@
+{
+ "id": "oil_return_hose",
+ "no": 551,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "خرطوم أنبوب رجوع الزيت ومشابكه",
+ "name_en": "Oil return tube hose and clamps",
+ "function_ar": "وصلة مطاطية قصيرة بمشبكين تربط أنبوب رجوع الزيت بعلبة المرفق.",
+ "function_en": "A short rubber joint with two clamps that connects the oil return tube to the crankcase.",
+ "description_ar": "خرطوم أنبوب رجوع الزيت (Oil return tube hose and clamps, ATA 72) قطعة قصيرة من المطاط بين معدنين لا يتحركان معاً. الأسطوانة تسخن وتتمدد وتهتز أكثر من علبة المرفق، ولو رُبط الأنبوب بينهما ربطاً صلباً لتشقق طرفه مع الوقت. فالمطاط يترك له حركة صغيرة ويبقى محكماً، وعلى كل طرف مشبك يضغطه على المعدن. والضغط داخله قليل جداً، فالزيت ينزل بثقله، لكن الحرارة حوله عالية: العادم قريب، والزيت نفسه حار. ولهذا يهرم المطاط من الحرارة قبل أي سبب آخر، فيقسو أولاً، ثم يتشقق عند حافة المشبك، ثم ينضح. وشد المشبك أكثر لا يعيد الحياة إلى مطاط قاسٍ، بل يقطعه. مثال من الورشة: شد فني مشبكاً ينضح ثلاث مرات في فحوص متتالية، ثم ضغط على الخرطوم بإصبعه فوجده كالخشب، فبدّله وانتهى التسرب.",
+ "description_en": "The oil return tube hose and clamps (ATA 72) are a short piece of rubber between two pieces of metal that do not move together. The cylinder gets hotter, expands and vibrates more than the crankcase, and if the tube between them were joined rigidly, its end would crack with time. The rubber leaves it a small movement and stays tight, and at each end a clamp presses it onto the metal. The pressure inside is very low, since the oil comes down by its own weight, but the heat around it is high: the exhaust is near and the oil itself is hot. That is why the rubber ages from heat before anything else: first it hardens, then it cracks at the edge of the clamp, then it seeps. Tightening the clamp more does not bring hard rubber back to life; it cuts it. A shop example: a mechanic tightened a seeping clamp three times at successive inspections, then pressed the hose with a finger and found it as hard as wood; he changed it and the leak ended.",
+ "location_ar": "عند الطرف السفلي لأنبوب الرجوع تحت كل أسطوانة، ملبّساً على فوهة قصيرة في جانب علبة المرفق.",
+ "location_en": "At the lower end of the return tube under every cylinder, fitted over a short nipple on the side of the crankcase.",
+ "mesh_nodes": [
+  "oil_return_hose"
+ ],
+ "camera": {
+  "pos": [
+   1.53,
+   1.07,
+   0.46
+  ],
+  "target": [
+   1.73,
+   1.26,
+   0.14
+  ]
+ },
+ "explode": [
+  0,
+  -0.13,
+  0
+ ],
+ "inspection_ar": [
+  "اضغط الخرطوم بإصبعك والمحرك بارد: القاسي كالخشب والمنتفخ اللين كلاهما يُبدّل.",
+  "افحص حافتي المشبكين بحثاً عن شقوق أو قطع في المطاط.",
+  "تأكد أن المشبك خلف حافة الفوهة، لا على طرفها.",
+  "ابحث عن أثر حرارة على الجهة القريبة من العادم.",
+  "استعمل خرطوماً ومشبكاً من النوع الذي يحدده كتالوج القطع."
+ ],
+ "inspection_en": [
+  "Press the hose with a finger when the engine is cold: one as hard as wood and one that is soft and swollen are both replaced.",
+  "Inspect the rubber at the edges of both clamps for cracks or cuts.",
+  "Make sure the clamp sits behind the lip of the nipple and not on its end.",
+  "Look for heat damage on the side near the exhaust.",
+  "Use a hose and a clamp of the type the parts catalog calls for."
+ ],
+ "pilot_notes_ar": [
+  "بقعة زيت صغيرة تتكرر في المكان نفسه تحت المحرك تستحق سطراً في السجل.",
+  "رائحة زيت محترق بعد الإقلاع قد تكون قطرة على العادم: راقب الضغط والحرارة واهبط لتُفحص."
+ ],
+ "pilot_notes_en": [
+  "A small oil spot that keeps coming back at the same place under the engine deserves a line in the log.",
+  "A smell of burned oil after takeoff may be a drop on the exhaust: watch the pressure and temperature and land to have it checked."
+ ],
+ "related": [
+  "oil_return_tube",
+  "cylinder_assembly",
+  "crankcase",
+  "exhaust_riser",
+  "oil_cooler_hose"
+ ],
+ "lessons": [
+  "E032",
+  "E086",
+  "E066",
+  "E013",
+  "E026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-13; Chapter 8, p. 8-8 (hoses clamped on tubes)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-21"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أنبوب رجوع الزيت يُربط بخرطوم قصير ومشبكين.",
+   "reason": "لا صفحة مفتوحة تذكره لهذا المحرك. ملخص بحث على الويب عن كتالوج قطع هذا المحرك يذكر ثمانية مشابك خرطوم مع أنابيب التصريف الأربعة، أي مشبكين لكل أنبوب. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "الخرطوم مرسوم عند الطرف السفلي للأنبوب.",
+   "reason": "نتيجة بحث عن محرك شقيق تذكر الترتيب نفسه؛ المكان هنا يُؤكد من كتالوج الصانع."
+  }
+ ]
+}

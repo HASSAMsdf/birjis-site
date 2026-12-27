@@ -1,0 +1,106 @@
+{
+ "id": "caliper_anchor_bolt",
+ "no": 520,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "مسمار انزلاق ماسك المكبح",
+ "name_en": "Caliper anchor bolt",
+ "function_ar": "مسمار أملس ينزلق عليه الكالبر داخل صفيحة العزم، فيتوسط القرص وتنتقل قوة الفرملة إلى الساق.",
+ "function_en": "A smooth bolt on which the caliper slides in the torque plate, so it centers on the disc and passes the braking force to the leg.",
+ "description_ar": "مسمار انزلاق ماسك المكبح (Caliper anchor bolt, ATA 32) يجمع بين عملين متعاكسين: يمسك بقوة في اتجاه، ويترك الحركة حرة في الاتجاه الآخر. يشرح كتاب هيكل الطائرة في فصله الثالث عشر المكبح ذا الكالبر الطافي: مسماران مربوطان بجسم الأسطوانة، يمران في صفيحة الضغط، وطرفاهما الأملسان ينزلقان داخل جلبتين (Bushings) في صفيحة العزم المربوطة بشفة المحور. عند الفرملة يريد القرص الدائر أن يأخذ الكالبر معه، فيمنعه المسماران، وتنتقل القوة إلى الصفيحة ثم إلى الساق. وفي الوقت نفسه ينزلق الكالبر عليهما قليلاً نحو الداخل أو الخارج، فتضغط البطانتان بالتساوي. ولهذا فإن نظافة السطح الأملس شرط لعمل المكبح: الصدأ يوقف الانزلاق، فتعمل بطانة وحدها. مثال من الورشة: بطانة رقيقة والأخرى كالجديدة؛ يُسحب الكالبر فيظهر مسمار صدئ، ثم يُنظَّف أو يُبدَّل كما يحدد دليل المكبح.",
+ "description_en": "The caliper anchor bolt (ATA 32) does two opposite jobs: it holds firmly in one direction and leaves movement free in the other. The airframe handbook explains the brake with a floating caliper in its thirteenth chapter: two bolts secured to the cylinder housing pass through the pressure plate, and their smooth ends slide in bushings in the torque plate, which is bolted to the axle flange. Under braking, the turning disc wants to take the caliper with it; the two bolts stop it, and the force passes to the plate and then to the leg. At the same time the caliper slides on them a little inboard or outboard, so both linings press equally. That is why a clean smooth surface is a condition for the brake to work: rust stops the sliding, and one lining works alone. A shop example: one lining is thin and the other looks new; the caliper is drawn out and a rusty bolt appears, and then it is cleaned or replaced as the brake manual specifies.",
+ "location_ar": "في كل مكبح رئيسي، يخرج المسماران من جسم الكالبر ويدخلان في ثقبي صفيحة العزم خلف العجلة.",
+ "location_en": "In each main brake: the two bolts come out of the caliper housing and enter the two holes of the torque plate behind the wheel.",
+ "mesh_nodes": [
+  "caliper_anchor_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0.24,
+   0.35,
+   0.84
+  ],
+  "target": [
+   0,
+   0.24,
+   1.17
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.1
+ ],
+ "inspection_ar": [
+  "حرّك الكالبر باليد والمكبح محرر: يجب أن ينزلق بحرية وبلا ارتخاء زائد.",
+  "افحص السطح الأملس: صدأ أو حزّ أو انحناء، وافحص الجلبتين في صفيحة العزم.",
+  "نظف المسمارين، ولا تضع عليهما مادة تزييت إلا التي يحددها دليل المكبح، فالشحم الزائد يجمع الغبار ويصل إلى البطانة.",
+  "تأكد من إحكام الصامولتين اللتين تثبتان المسمارين في جسم الكالبر."
+ ],
+ "inspection_en": [
+  "Move the caliper by hand with the brake released: it should slide freely and without excess looseness.",
+  "Inspect the smooth surface for rust, a groove or a bend, and inspect the two bushings in the torque plate.",
+  "Clean the bolts, and put no lubricant on them except what the brake manual specifies, because excess grease collects dust and reaches the lining.",
+  "Make sure the nuts that hold the two bolts in the caliper housing are secure."
+ ],
+ "pilot_notes_ar": [
+  "طائرة تنحرف إلى جهة عند الفرملة قد يكون فيها كالبر عالق على مسماريه: أبلغ عنها ولا تعوّض بالقدم وحدها.",
+  "عجلة ساخنة بعد درج قصير علامة مكبح لم يتحرر."
+ ],
+ "pilot_notes_en": [
+  "An airplane that pulls to one side under braking may have a caliper stuck on its bolts: report it and do not just compensate with your foot.",
+  "A wheel that is hot after a short taxi is a sign of a brake that has not released."
+ ],
+ "related": [
+  "brake_caliper",
+  "brake_torque_plate",
+  "brake_lining",
+  "brake_back_plate",
+  "main_axle"
+ ],
+ "lessons": [
+  "E060",
+  "E014",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-44 – 13-45"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-71 – 13-73"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-29"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كالبر 172S يطفو على مسماري تثبيت في صفيحة العزم.",
+   "reason": "دليل المعلومات لا يذكر هذه القطعة بالاسم، والوصف عام من كتاب هيكل الطائرة؛ يُطابق مع كتالوج قطع هذا الطراز ودليل صيانته."
+  },
+  {
+   "claim_ar": "مكان المسمارين وقطرهما وصامولتاهما كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "كالبر عالق على مسماريه يجعل الطائرة تنحرف عند الفرملة.",
+   "reason": "استنتاج من عمل الكالبر الطافي؛ أسباب أخرى ممكنة مثل الهواء في الخط."
+  }
+ ]
+}

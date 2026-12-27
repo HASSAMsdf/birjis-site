@@ -1,0 +1,97 @@
+{
+ "id": "torque_link_bushing",
+ "no": 531,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "جلبة ذراعي منع الدوران",
+ "name_en": "Torque link bushing",
+ "function_ar": "جلبة لينة داخل مفصل ذراعي منع الدوران: تتآكل هي وتُبدَّل، فتبقى الذراع سليمة.",
+ "function_en": "A soft sleeve inside the hinge of the torque links: it wears and is replaced, so the link itself stays sound.",
+ "description_ar": "جلبة ذراعي منع الدوران (Torque link bushing, ATA 32) قطعة صُنعت لتضحي بنفسها. لو دار البرغي مباشرة في ثقب الذراع لأكل الثقب مع الوقت، ولصار الإصلاح تبديل الذراع كلها. لذلك تُكبس في الثقب جلبة من معدن ألين يدور فيها البرغي، ولها حافة صغيرة من الجانب تمنع احتكاك الذراعين. تتآكل الجلبة فتُخرج وتُكبس أخرى مكانها. ويضع دليل طرق الفحص والإصلاح AC 43.13 في فصله التاسع الجلبات بين ما تُفحص حالته وتزييته في جهاز الهبوط. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر أن رقائق توضع بين ذراعي بعض الدعامات لضبط اتجاه العجلة، فلا تُرمَ قطعة رقيقة وُجدت في المفصل قبل معرفة عملها. مثال من الورشة: اهتزاز في الأنف والمخمد مملوء؛ يُرفع الأنف وتُحرك العجلة فيظهر خلوص في المفصل الأوسط، فتُبدَّل الجلبتان والبرغي ويختفي الاهتزاز.",
+ "description_en": "The torque link bushing (ATA 32) is a part made to sacrifice itself. If the bolt turned directly in the hole of the link, it would eat the hole away with time, and the repair would mean replacing the whole link. So a sleeve of softer metal is pressed into the hole and the bolt turns in it; it has a small flange at the side that keeps the links from rubbing. The bushing wears, is pressed out, and another is pressed in its place. The guide to inspection and repair methods, AC 43.13, puts bushings in its ninth chapter among the landing gear parts whose condition and lubrication are checked. The airframe handbook says in its thirteenth chapter that shims are placed between the links of some struts to adjust the direction of the wheel, so do not throw away a thin piece found in the hinge before knowing its job. A shop example: the nose shakes and the damper is full; the nose is raised, the wheel is moved, and play appears in the middle hinge, so the bushings and the bolt are replaced and the vibration goes away.",
+ "location_ar": "داخل ثقوب ذراعي منع الدوران عند مفاصلهما الثلاثة، حول البراغي.",
+ "location_en": "Inside the holes of the torque links at their three hinges, around the bolts.",
+ "mesh_nodes": [
+  "torque_link_bushing"
+ ],
+ "camera": {
+  "pos": [
+   1.28,
+   0.56,
+   0.36
+  ],
+  "target": [
+   1.46,
+   0.44,
+   0
+  ]
+ },
+ "explode": [
+  -0.06,
+  -0.09,
+  0
+ ],
+ "inspection_ar": [
+  "قِس الخلوص بين الجلبة والبرغي، وبدّل ما يتجاوز حد دليل الصيانة.",
+  "تأكد أن الجلبة لا تدور داخل ثقب الذراع، فهي مكبوسة ويجب أن تبقى ثابتة.",
+  "سجّل مكان كل رقيقة أو حلقة عند الفك، وأعدها إلى مكانها.",
+  "بعد التركيب شحّم المفصل وتأكد أن الذراعين تنطويان بحرية."
+ ],
+ "inspection_en": [
+  "Measure the play between the bushing and the bolt, and replace what exceeds the maintenance manual's limit.",
+  "Make sure the bushing does not turn in the hole of the link; it is pressed in and must stay fixed.",
+  "Record the place of every shim or washer on removal, and put them back in place.",
+  "After fitting, grease the hinge and make sure the links fold freely."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى الجلبة، لكنك تحس نتيجة تآكلها: عجلة أنف ترتجف وهي تسير مستقيمة.",
+  "إن قالت الصيانة إن الاهتزاز من المفاصل فلا تطلب تبديل المخمد وحده."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the bushing, but you can feel the result of its wear: a nosewheel that shakes while running straight.",
+  "If maintenance says the vibration comes from the hinges, do not ask for the damper alone to be replaced."
+ ],
+ "related": [
+  "torque_links",
+  "torque_link_bolt",
+  "nose_gear_strut",
+  "shimmy_damper"
+ ],
+ "lessons": [
+  "E057",
+  "E056",
+  "E014",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-10, 13-16"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-25"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في مفاصل ذراعي منع الدوران على 172S جلبات من معدن لين بحافة جانبية.",
+   "reason": "دليل المعلومات لا يذكر هذه القطعة بالاسم، والوصف عام من كتاب هيكل الطائرة؛ يُطابق مع كتالوج قطع هذا الطراز ودليل صيانته."
+  },
+  {
+   "claim_ar": "معدن الجلبات ولونها وعددها كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام؛ لون البرونز للتعليم."
+  }
+ ]
+}

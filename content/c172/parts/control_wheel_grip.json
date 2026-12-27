@@ -1,0 +1,110 @@
+{
+ "id": "control_wheel_grip",
+ "no": 484,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "مقبض مقود التحكم",
+ "name_en": "Control wheel grip",
+ "function_ar": "غلاف أسود على قرن العجلة تستقر عليه يد الطيار فلا تنزلق.",
+ "function_en": "A black sleeve on the horn of the wheel, where the pilot's hand rests without slipping.",
+ "description_ar": "مقبض مقود التحكم (Control wheel grip, ATA 27) هو الجزء الذي تلمسه اليد طوال الرحلة. يغلّف كل قرن من قرني العجلة بمادة داكنة تثبت عليها الأصابع، حتى لو كانت اليد رطبة. ويوصي كتاب الطيران بأن تُمسك العجلة بخفة وبالأصابع، بلا قبضة كاملة. فضغط الهواء على الأسطح يعود إلى اليد من هذا المكان، والقبضة الشديدة تخفيه عن الطيار. وعلى كل عجلة مفتاح للإرسال اللاسلكي، فيتكلم الطيار ويده في مكانها. يعرض المجسّم أربعة أغلفة سوداء على قرون العجلتين، ولكل واحد شفة مستديرة في طرفيه. مثال من الطيران: كانت يد طالب تتعب بعد دقائق من الطيران المستوي، وكانت الطائرة تصعد وتهبط قليلاً. طلب المدرب أن يرخي قبضته ويمسك بأطراف أصابعه، ثم أن يضبط الموازنة. سكنت الطائرة، وعاد إلى الطالب إحساسه بها.",
+ "description_en": "The control wheel grip (ATA 27) is the part that the hand touches during the whole flight. It wraps each of the two horns of the wheel in a dark material on which the fingers hold firmly, even when the hand is damp. The flying handbook recommends that the wheel be held lightly and with the fingers, without a full fist. The air pressure on the surfaces comes back to the hand at this place, and a tight fist hides it from the pilot. Each wheel has a push-to-talk switch, so the pilot speaks with the hand where it is. The model shows four black sleeves on the horns of the two wheels, each with a rounded lip at both ends. A flying example: a student's hand grew tired after some minutes of level flight, and the airplane climbed and sank a little. The instructor asked him to loosen his fist and hold with his fingertips, and then to set the trim. The airplane became still, and the student could feel it again.",
+ "location_ar": "على قرني كل عجلة، حيث توضع اليدان، أمام المقعدين الأماميين.",
+ "location_en": "On the two horns of each wheel, where the hands are placed, ahead of the two front seats.",
+ "mesh_nodes": [
+  "control_wheel_grip"
+ ],
+ "camera": {
+  "pos": [
+   0.21,
+   1.45,
+   0.54
+  ],
+  "target": [
+   0.75,
+   1.18,
+   0.27
+  ]
+ },
+ "explode": [
+  -0.12,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "حاول أن تدير الغلاف برفق: لا يدور على القرن ولا ينزلق عنه.",
+  "ابحث عن شق أو تفتت أو لزوجة في المادة، وعن حافة مرفوعة يعلق بها الكم.",
+  "نظّفه بالمادة التي يسمح بها الدليل، فبعض المذيبات تفسد المطاط والبلاستيك.",
+  "جرّب مفتاح الإرسال بعد أي عمل قربه: يرتد وحده ولا يعلق مضغوطاً."
+ ],
+ "inspection_en": [
+  "Try to turn the sleeve gently: it does not turn on the horn and does not slide off it.",
+  "Look for a crack, crumbling or stickiness in the material, and for a raised edge that catches a sleeve.",
+  "Clean it with the material that the manual allows, because some solvents damage rubber and plastic.",
+  "Try the push-to-talk switch after any work near it: it springs back by itself and does not stay pressed."
+ ],
+ "pilot_notes_ar": [
+  "أمسك بخفة، وأزل الضغط المستمر بعجلة الموازنة.",
+  "تكفي يد واحدة في معظم الرحلة، وتبقى الأخرى لذراع القدرة والموازنة.",
+  "إذا صمت التردد فجأة فتأكد أن مفتاح الإرسال ليس عالقاً تحت إبهامك أو تحت لوح على ركبتك."
+ ],
+ "pilot_notes_en": [
+  "Hold lightly, and remove a constant pressure with the trim wheel.",
+  "One hand is enough for most of the flight, and the other stays free for the throttle and the trim.",
+  "If the frequency suddenly goes silent, make sure that the push-to-talk switch is not held down by your thumb or by a board on your knee."
+ ],
+ "related": [
+  "control_wheel",
+  "control_wheel_hub",
+  "control_column",
+  "trim_wheel_indicator",
+  "aileron",
+  "elevator"
+ ],
+ "lessons": [
+  "E054",
+  "P101",
+  "P107",
+  "P013",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 3, p. 3-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, Figure 6-9, pp. 6-20, 6-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Figure 6-9, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-47"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-68"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مادة المقبض، وكونه غلافاً منفصلاً، وشكل الشفتين في طرفيه.",
+   "reason": "الصور في الدليلين تُظهر قروناً داكنة للعجلتين ولا تصف المادة. قد يكون السطح جزءاً من العجلة المصبوبة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال يد الطالب التي تتعب.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

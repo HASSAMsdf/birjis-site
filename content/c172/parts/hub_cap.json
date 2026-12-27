@@ -1,0 +1,109 @@
+{
+ "id": "hub_cap",
+ "no": 511,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "غطاء محور العجلة",
+ "name_en": "Wheel hub cap",
+ "function_ar": "غطاء معدني رقيق فوق طرف المحور: يمنع الغبار والماء من الوصول إلى محمل العجلة وشحمه.",
+ "function_en": "A thin metal cover over the end of the axle that keeps dust and water away from the wheel bearing and its grease.",
+ "description_ar": "غطاء محور العجلة (Wheel hub cap, ATA 32) صحن رقيق يغلق وسط العجلة من الخارج. تذكره قائمة تجهيزات الطائرة ذات الشاشات بين القطع الاختيارية، فقد تراه على طائرة ولا تراه على أخرى. خلفه مباشرة طرف المحور وصامولته، ثم المحمل الخارجي المملوء بالشحم. والشحم هو سبب وجود الغطاء: الغبار إذا اختلط به صار مثل عجينة تنعيم تأكل البكرات، والماء يغسله ويترك الصدأ. ويذكر كتاب هيكل الطائرة في فصله الثالث عشر أن إحكام غطاء المحور جزء من فحص العجلة وهي على الطائرة. الغطاء لا يحمل وزناً ولا يمسك العجلة: ما يمسكها هو الصامولة التي تحته. لكنه يدور مع العجلة، فإن ارتخى خشخش أو طار. مثال من الساحة: أثر شحم يرسم خطوطاً من وسط العجلة نحو الإطار قد يعني غطاءً مفقوداً أو محملاً ساخناً، فتُفحص العجلة قبل الرحلة.",
+ "description_en": "The wheel hub cap (ATA 32) is a thin dish that closes the middle of the wheel from outside. The equipment list of the airplane with displays gives it among the optional items, so you may see it on one airplane and not on another. Directly behind it are the end of the axle and its nut, then the outer bearing, packed with grease. The grease is the reason for the cap: dust mixed with it becomes like a grinding paste that eats the rollers, and water washes it out and leaves rust. The airframe handbook says in its thirteenth chapter that the security of the hub cap is part of inspecting the wheel on the airplane. The cap carries no weight and does not hold the wheel: what holds it is the nut underneath. But it turns with the wheel, so if it is loose it rattles or flies off. A ramp example: a trace of grease drawing lines from the middle of the wheel toward the tire may mean a missing cap or a hot bearing, so the wheel is checked before the flight.",
+ "location_ar": "في وسط الوجه الخارجي لكل عجلة رئيسية، فوق طرف المحور وصامولته؛ يخفيه الغطاء الانسيابي إن كان مركّباً.",
+ "location_en": "In the middle of the outer face of each main wheel, over the end of the axle and its nut; the wheel fairing hides it when fitted.",
+ "mesh_nodes": [
+  "hub_cap"
+ ],
+ "camera": {
+  "pos": [
+   0.16,
+   0.34,
+   1.71
+  ],
+  "target": [
+   -0.05,
+   0.22,
+   1.36
+  ]
+ },
+ "explode": [
+  0,
+  0.04,
+  1.08
+ ],
+ "inspection_ar": [
+  "تأكد أن الغطاء ثابت وغير متشقق ولا مثني الحافة، وأن براغيه كلها في مكانها.",
+  "ابحث على الجنط والإطار عن خطوط شحم خارجة من الوسط، واعرف مصدرها قبل تنظيفها.",
+  "عند نزع الغطاء انظر إلى الصامولة ووسيلة قفلها، وإلى لون الشحم: شحم داكن أو فيه برادة يعني محملاً يحتاج إلى فحص."
+ ],
+ "inspection_en": [
+  "Make sure the cap is secure, not cracked and not bent at the edge, and that all its screws are in place.",
+  "Look on the wheel and tire for lines of grease coming out from the middle, and find their source before cleaning them.",
+  "When the cap is removed, look at the nut and its locking device and at the colour of the grease: dark grease or grease with metal in it means a bearing that needs inspection."
+ ],
+ "pilot_notes_ar": [
+  "إن كانت طائرتك بلا أغطية انسيابية فالمس غطاء المحور في الفحص الخارجي وتأكد أنه لا يتحرك.",
+  "غطاء مفقود لا يعني أن العجلة ستخرج، لكن المحمل صار مكشوفاً: أبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "If your airplane has no wheel fairings, touch the hub cap on the preflight inspection and make sure it does not move.",
+  "A missing cap does not mean the wheel will come off, but the bearing is now exposed: tell maintenance."
+ ],
+ "related": [
+  "main_axle",
+  "axle_nut",
+  "wheel_bearing",
+  "grease_seal",
+  "wheel_half",
+  "wheel_fairing"
+ ],
+ "lessons": [
+  "E058",
+  "E014",
+  "P069",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-25, 13-36"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-7, 9-21"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الغطاء قطعة اختيارية، وقائمة التجهيزات في الدليل الأقدم لا تذكره.",
+   "reason": "القائمة ذات الشاشات تذكر hub caps اختيارية (p. 6-20)، وقائمة الدليل الأقدم لا تذكرها؛ يُتحقق من قائمة تجهيزات كل طائرة."
+  },
+  {
+   "claim_ar": "شكل الغطاء وعدد براغيه وتثبيته على نصف الجنط كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "هل يُركّب غطاء المحور مع الغطاء الانسيابي على الطائرة نفسها.",
+   "reason": "لا مصدر عام؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "الماء يغسل شحم المحمل ويترك الصدأ.",
+   "reason": "فهم عام لعمل المحامل؛ الفصل الثالث عشر يقول إن الغبار والرمل مع الشحم يصيران مادة كاشطة، ولا يذكر الماء."
+  }
+ ]
+}

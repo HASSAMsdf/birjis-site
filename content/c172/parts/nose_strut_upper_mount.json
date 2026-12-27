@@ -1,0 +1,109 @@
+{
+ "id": "nose_strut_upper_mount",
+ "no": 526,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "المربط العلوي لساق العجلة الأمامية",
+ "name_en": "Nose strut upper mount",
+ "function_ar": "المربط الأعلى الذي يمسك أسطوانة دعامة الأنف بهيكل المقدمة عند الجدار الناري.",
+ "function_en": "The higher of the mounts that hold the cylinder of the nose strut to the nose structure at the firewall.",
+ "description_ar": "المربط العلوي لساق العجلة الأمامية (Nose strut upper mount, ATA 32) يمسك أعلى الأسطوانة الثابتة. يقول كتاب هيكل الطائرة في فصله الثالث عشر إن للأسطوانة العليا في كل دعامة وصلات مناسبة تربطها بهيكل الطائرة. ومربط واحد لا يكفي: قضيب ممسوك من نقطة واحدة يدور حولها، أما نقطتان متباعدتان فتمنعان الميلان. حين تضرب العجلة حفرة تُدفع إلى الخلف، فيدفع أسفل الدعامة مربطه في اتجاه، ويدفع أعلاها هذا المربط في الاتجاه المعاكس، ومعاً يحملان الضربة إلى أسفل الجدار الناري. ولهذا تترك هبطة قوية على عجلة الأنف أثرها في الجدار نفسه: تجاعيد في الصفيحة أو برشام تحرك. مثال من الورشة: بعد هبوط ارتدّت فيه الطائرة على الأنف بدأ الفني من الجدار الناري حول المربطين، قبل أن ينظر إلى الإطار.",
+ "description_en": "The nose strut upper mount (ATA 32) holds the top of the fixed cylinder. The airframe handbook says in its thirteenth chapter that the upper cylinder of every strut has suitable connections that attach it to the airframe. One mount is not enough: a rod held at one point turns about it, but two points set apart prevent it from tilting. When the wheel hits a hole it is pushed back, so the lower part of the strut pushes its mount one way and the upper part pushes this mount the other way, and together they carry the blow to the bottom of the firewall. That is why a heavy landing on the nosewheel leaves its mark in the firewall itself: wrinkles in the sheet, or rivets that have moved. A shop example: after a landing in which the airplane bounced onto its nose, the technician started at the firewall around the two mounts before looking at the tire.",
+ "location_ar": "عند أعلى أسطوانة دعامة الأنف، بينها وبين أسفل الجدار الناري، داخل غطاء المحرك.",
+ "location_en": "At the top of the nose strut cylinder, between it and the bottom of the firewall, inside the engine cowling.",
+ "mesh_nodes": [
+  "nose_strut_upper_mount"
+ ],
+ "camera": {
+  "pos": [
+   1.76,
+   0.88,
+   0.44
+  ],
+  "target": [
+   1.42,
+   0.64,
+   0
+  ]
+ },
+ "explode": [
+  -0.077,
+  0.295,
+  0
+ ],
+ "inspection_ar": [
+  "افتح غطاء المحرك وافحص المربط وبراغيه: شقوق، أو طلاء مكسور، أو أثر حركة حول الأسطوانة.",
+  "بعد هبوط قاسٍ على الأنف ابحث في الجدار الناري عن تجاعيد وبرشام متحرك، من الجهتين.",
+  "هزّ الدعامة والأنف مرفوع حسب الدليل: يجب ألا تتحرك الأسطوانة داخل مربطها."
+ ],
+ "inspection_en": [
+  "Open the cowling and inspect the mount and its bolts: cracks, broken paint, or a trace of movement around the cylinder.",
+  "After a hard landing on the nose, look in the firewall for wrinkles and moved rivets, from both sides.",
+  "Rock the strut with the nose raised as the manual directs: the cylinder must not move in its mount."
+ ],
+ "pilot_notes_ar": [
+  "لا يظهر المربط من الخارج، لكن مروحة أقرب إلى الأرض أو غطاء محرك مائل بعد هبوط سيئ سبب لإيقاف الطائرة.",
+  "أبلغ الصيانة بكل هبوط لمست فيه عجلة الأنف الأرض أولاً."
+ ],
+ "pilot_notes_en": [
+  "The mount cannot be seen from outside, but a propeller closer to the ground or a tilted cowling after a bad landing is a reason to ground the airplane.",
+  "Tell maintenance about every landing in which the nosewheel touched first."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "nose_strut_cylinder",
+  "nose_strut_lower_mount",
+  "firewall",
+  "engine_mount"
+ ],
+ "lessons": [
+  "E056",
+  "E057",
+  "E014",
+  "P201",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9 – 13-10"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5, 7-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-10 – 9-11"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "كيف تُثبت أسطوانة دعامة الأنف في مقدمة 172S.",
+   "reason": "دليل المعلومات يذكر دعامة أمامية بالهواء والزيت ولا يصف تثبيتها؛ الفصل الثالث عشر يقول فقط إن للأسطوانة العليا وصلات تربطها بهيكل الطائرة. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "وجود مربطين، علوي وسفلي، وشكل كل منهما طوقاً بذراعين إلى أسفل الجدار الناري.",
+   "reason": "اسما القطعتين من كتالوجنا؛ الشكل والمكان تصور تعليمي في المجسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "ضربة الأنف تترك تجاعيد وبرشاماً متحركاً في الجدار الناري.",
+   "reason": "استنتاج من مسار الحمل؛ يُطابق مع فحص الهبوط القاسي في دليل الصيانة."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "shimmy_damper_rod",
+ "no": 532,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "ذراع مخمد الارتجاج",
+ "name_en": "Shimmy damper rod",
+ "function_ar": "عمود مكبس مخمد الاهتزاز: يصل الجزء الذي يدور مع العجلة بالمكبس داخل المخمد.",
+ "function_en": "The piston rod of the shimmy damper: it links the part that turns with the wheel to the piston inside the damper.",
+ "description_ar": "ذراع مخمد الارتجاج (Shimmy damper rod, ATA 32) يوصل رجفة العجلة إلى المكان الذي تُستهلك فيه. يشرح كتاب هيكل الطائرة في فصله الثالث عشر المخمد ذا المكبس: جسمه مثبت بالأسطوانة العليا الثابتة، وعموده متصل بالجزء السفلي الذي يدور مع العجلة، والمكبس على العمود داخل السائل. حين ترتجف العجلة يذهب العمود ويرجع بسرعة، فيُجبر السائل على المرور في ثقب ضيق، وتضيع طاقة الرجفة. وحين يوجّه الطيار ببطء يمر السائل بسهولة ولا يحس شيئاً. لذلك يجب ألا يضيع شيء من الحركة في الطريق: خلوص صغير في عين العمود يترك العجلة ترتجف قبل أن يبدأ المخمد بالعمل. ويجب أن يبقى سطح العمود لامعاً، لأنه يمر في مانع التسرب عند كل حركة. مثال من الساحة: زيت على عمود المخمد وغبار ملتصق به؛ يُنظف، ثم يُفحص المانع والمستوى.",
+ "description_en": "The shimmy damper rod (ATA 32) takes the shake of the wheel to the place where it is used up. The airframe handbook explains the piston-type damper in its thirteenth chapter: its body is fixed to the upper cylinder, which does not turn, its rod is connected to the lower part that turns with the wheel, and the piston is on the rod inside the fluid. When the wheel shakes, the rod goes back and forth quickly, so the fluid is forced through a narrow hole and the energy of the shake is lost. When the pilot steers slowly, the fluid passes easily and he feels nothing. That is why no movement may be lost on the way: a little play in the eye of the rod lets the wheel shake before the damper starts to work. The surface of the rod must stay bright, because it passes through a seal at every movement. A ramp example: there is oil on the damper rod with dust stuck to it; it is cleaned, and then the seal and the level are checked.",
+ "location_ar": "يخرج من طرف مخمد الاهتزاز على جانب دعامة الأنف، وعينه مربوطة بالجزء الذي يدور مع العجلة.",
+ "location_en": "It comes out of the end of the shimmy damper on the side of the nose strut, with its eye attached to the part that turns with the wheel.",
+ "mesh_nodes": [
+  "shimmy_damper_rod"
+ ],
+ "camera": {
+  "pos": [
+   1.51,
+   0.65,
+   0.45
+  ],
+  "target": [
+   1.58,
+   0.48,
+   0.07
+  ]
+ },
+ "explode": [
+  -0.235,
+  0.063,
+  0
+ ],
+ "inspection_ar": [
+  "امسح العمود وابحث عن خدوش أو صدأ أو انحناء، فكل خدش يقطع مانع التسرب.",
+  "حرّك العين باليد وابحث عن خلوص في برغيها وفي مكان ربطها.",
+  "ابحث عن سائل عند خروج العمود من الجسم: التسرب يفرغ المخمد ويدخل الهواء.",
+  "جرّب المخمد بالطريقة المكتوبة في دليل الصيانة قبل إعادة تركيبه."
+ ],
+ "inspection_en": [
+  "Wipe the rod and look for scratches, rust or a bend, because every scratch cuts the seal.",
+  "Move the eye by hand and look for play in its bolt and at its attachment.",
+  "Look for fluid where the rod leaves the body: a leak empties the damper and lets air in.",
+  "Test the damper by the method in the maintenance manual before refitting it."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر إلى جانب الدعامة: العمود مربوط من طرفه ولا زيت يقطر منه.",
+  "إن بدأ الاهتزاز بعد الهبوط فاسحب عجلة القيادة وخفف السرعة، ثم اكتب ما حدث."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look at the side of the strut: the rod is attached at its end and no oil drips from it.",
+  "If a shimmy starts after landing, hold the control wheel back and slow down, then write up what happened."
+ ],
+ "related": [
+  "shimmy_damper",
+  "shimmy_piston",
+  "nose_gear_strut",
+  "torque_links",
+  "steering_collar"
+ ],
+ "lessons": [
+  "E057",
+  "E014",
+  "E056",
+  "P026",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-30 – 13-33"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-22"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مخمد 172S من نوع المكبس والسائل، وعموده يخرج من طرفيه.",
+   "reason": "بند مفتوح في TODO-VERIFY: نوع مخمد الاهتزاز على هذا الطراز لا يحسمه مصدر عام."
+  },
+  {
+   "claim_ar": "عين العمود وبرغيها ومكان ربطها كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  }
+ ]
+}

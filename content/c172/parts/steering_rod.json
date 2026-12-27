@@ -1,0 +1,106 @@
+{
+ "id": "steering_rod",
+ "no": 529,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "ذراع توجيه العجلة الأمامية",
+ "name_en": "Nosewheel steering rod",
+ "function_ar": "قضيب يصل نابض التوجيه عند الدواسات بطوق العجلة الأمامية، فيدفعها أو يسحبها لتدور.",
+ "function_en": "A rod that links the steering bungee at the pedals to the nosewheel's collar and pushes or pulls it to turn.",
+ "description_ar": "ذراع توجيه العجلة الأمامية (Nosewheel steering rod, ATA 32) يحمل أمر القدم من المقصورة إلى العجلة. يذكر دليل المعلومات أن نابض توجيه مضغوطاً يصل بين دواسات دفة الاتجاه وجهاز الأنف، ويعرض كتاب هيكل الطائرة في فصله الثالث عشر صورة طائرة خفيفة يظهر فيها ذراع التوجيه القادم من الدواسة إلى الدعامة. على كل جانب ذراع: حين تضغط الدواسة اليمنى يُدفع واحد ويُسحب الآخر، فيدور الطوق. طرفه الأمامي عين (Rod end) مربوطة ببرغٍ في قرن الطوق، وتُلولب على القضيب حتى يُضبط طوله، ثم تُقفل بصامولة. وطول الذراعين هو ما يجعل العجلة مستقيمة والدواستين متساويتين. مثال من الورشة: طائرة تسير إلى اليسار والدواستان في الوسط؛ يُفحص ضغط الإطار والمكابح أولاً، ثم يُقاس ضبط الذراعين حسب دليل الصيانة.",
+ "description_en": "The nosewheel steering rod (ATA 32) carries the order of the foot from the cabin to the wheel. The information manual says that a spring-loaded steering bungee connects the rudder pedals to the nose gear, and the airframe handbook shows in its thirteenth chapter a photograph of a light airplane in which the steering rod from the pedal to the strut can be seen. There is a rod on each side: when the right pedal is pressed, one is pushed and the other is pulled, so the collar turns. Its front end is an eye (rod end) bolted to the horn of the collar; it is screwed onto the rod so that its length can be adjusted, then locked with a nut. The length of the two rods is what makes the wheel straight with the pedals level. A shop example: an airplane runs to the left with the pedals centered; the tire pressure and the brakes are checked first, and then the setting of the two rods is measured as the maintenance manual directs.",
+ "location_ar": "على جانبي مقدمة الطائرة من الأسفل، من نابض التوجيه عند الدواسات إلى طوق التوجيه على دعامة الأنف.",
+ "location_en": "On both sides under the nose of the airplane, from the steering bungee at the pedals to the steering collar on the nose strut.",
+ "mesh_nodes": [
+  "steering_rod"
+ ],
+ "camera": {
+  "pos": [
+   1.8,
+   0.62,
+   0.64
+  ],
+  "target": [
+   1.38,
+   0.54,
+   0.12
+  ]
+ },
+ "explode": [
+  0.1,
+  -0.14,
+  0
+ ],
+ "inspection_ar": [
+  "افحص القضيب على طوله: انحناء أو احتكاك حيث يمر قرب الهيكل، فالقضيب المنحني لا يُقوَّم باليد.",
+  "حرّك العين باليد: خلوص في كرتها أو برغيها يعود إلى الطيار اهتزازاً.",
+  "تأكد أن صامولة القفل محكمة، وأن السنّ الداخل في العين كافٍ كما يحدد الدليل.",
+  "بعد أي ضبط تأكد أن العجلة مستقيمة والدواستين في الوسط، وأن دفة الاتجاه تتحرك بحرية إلى حديها."
+ ],
+ "inspection_en": [
+  "Inspect the rod along its length for a bend, or rubbing where it passes near the structure; a bent rod is not straightened by hand.",
+  "Move the eye by hand: play in its ball or bolt comes back to the pilot as vibration.",
+  "Make sure the lock nut is secure and that enough thread enters the eye, as the manual specifies.",
+  "After any adjustment, make sure the wheel is straight with the pedals centered, and that the rudder moves freely to both stops."
+ ],
+ "pilot_notes_ar": [
+  "في الفحص الخارجي انظر خلف دعامة الأنف: ذراعان مستقيمتان وبراغيهما في مكانها.",
+  "طائرة تنحرف دائماً إلى جهة عند الدرج والدواستان في الوسط تُكتب للصيانة."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look behind the nose strut: two straight rods with their bolts in place.",
+  "An airplane that always drifts to one side while taxiing with the pedals centered is written up for maintenance."
+ ],
+ "related": [
+  "steering_bungee",
+  "steering_collar",
+  "rudder_pedals",
+  "nose_gear_strut"
+ ],
+ "lessons": [
+  "E057",
+  "E050",
+  "E014",
+  "P073",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-29"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7, 9-10"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في 172S ذراع توجيه على كل جانب بين نابض التوجيه وطوق على الدعامة.",
+   "reason": "الدليل يثبت نابض التوجيه بين الدواسات وجهاز الأنف ولا يفصّل القضبان؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "مسار الذراعين وخروجهما من أسفل المقدمة، والعين وصامولة القفل كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  }
+ ]
+}

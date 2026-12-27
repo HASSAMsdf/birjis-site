@@ -1,0 +1,99 @@
+{
+ "id": "tire_bead",
+ "no": 514,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "حافة تثبيت الإطار",
+ "name_en": "Tire bead",
+ "function_ar": "حافة الإطار القوية: حزمة أسلاك فولاذية مغلفة بالمطاط، تجلس على الجنط وتنقل الحمل إليه.",
+ "function_en": "The strong edge of the tire: a bundle of steel wire in rubber that sits on the wheel and passes the load to it.",
+ "description_ar": "حافة تثبيت الإطار (Tire bead, ATA 32) هي المكان الذي يلتقي فيه الإطار بالجنط. يشرح كتاب هيكل الطائرة في فصله الثالث عشر أنها حزم من أسلاك الفولاذ مغلفة بالمطاط، تلتف حولها طبقات النسيج فتُمسك، وأنها تنقل صدمات الهبوط وقوى الانثناء إلى الجنط. ولها طرفان: أصبع الحافة نحو وسط الإطار، وكعبها ملاصق لشفة الجنط. والسلك لا يتمدد مثل المطاط، ولهذا تبقى الحافة محكمة على قطرها. وهذا سبب صنع الجنط من نصفين: لا تُمط الحافة فوق شفة، بل يُفتح الجنط من حولها. لكنها تلتصق بالجنط مع الوقت، فيجب كسر التصاقها أولاً بضغط متساوٍ حول المحيط والإطار مفرغ. ويحذر الكتاب من دفعها بمفك، فالجنط من معدن لين نسبياً، والخدش فيه بداية شق. مثال من الورشة: خدش صغير عند شفة الجنط سببه مفك، فأُخرج نصف الجنط من الخدمة لفحصه.",
+ "description_en": "The tire bead (ATA 32) is where the tire meets the wheel. The airframe handbook explains in its thirteenth chapter that it is made of bundles of steel wire in rubber, that the fabric layers wrap around it and are anchored by it, and that it passes landing shocks and flexing forces to the wheel. It has two ends: the bead toe, toward the middle of the tire, and the bead heel, against the flange of the wheel. Wire does not stretch like rubber, and so the bead stays tight on its diameter. This is a reason for making the wheel in two halves: the bead is not stretched over a flange; the wheel is opened around it. But with time it sticks to the wheel, so its bond must first be broken by even pressure around the rim with the tire deflated. The handbook warns against prying it with a screwdriver, because the wheel is of a relatively soft metal and a scratch in it is the start of a crack. A shop example: a small scratch at the wheel flange was made by a screwdriver, so the wheel half was taken out of service to be inspected.",
+ "location_ar": "عند القطر الداخلي للإطار، على الجانبين، ملاصقة لشفتي الجنط من الداخل؛ لا تُرى والإطار مركّب. القطاع المقصوص في المجسم على الإطار الرئيسي الأيمن.",
+ "location_en": "At the inner diameter of the tire, on both sides, against the inside of the wheel flanges; it cannot be seen with the tire fitted. The cut sector in the model is on the right main tire.",
+ "mesh_nodes": [
+  "tire_bead"
+ ],
+ "camera": {
+  "pos": [
+   0.28,
+   0.58,
+   1.74
+  ],
+  "target": [
+   -0.05,
+   0.29,
+   1.28
+  ]
+ },
+ "explode": [
+  0,
+  0.07,
+  0
+ ],
+ "inspection_ar": [
+  "بعد نزع الإطار افحص الحافتين: سلك ظاهر أو مطاط ممزق أو انثناء يوقف الإطار عن الخدمة.",
+  "افحص مجلس الحافة على نصفي الجنط بحثاً عن التآكل والخدوش قبل تركيب إطار جديد.",
+  "اكسر التصاق الحافة بضغط متساوٍ والإطار مفرغ، ولا تستعمل مفكاً ولا عتلة حادة.",
+  "بعد النفخ تأكد أن الحافة جلست في مكانها على المحيط كله وبالتساوي."
+ ],
+ "inspection_en": [
+  "After the tire is removed, inspect both beads: visible wire, torn rubber or a kink takes the tire out of service.",
+  "Inspect the bead seat on both wheel halves for corrosion and scratches before fitting a new tire.",
+  "Break the bead's bond with even pressure and the tire deflated, and use no screwdriver or sharp lever.",
+  "After inflation, make sure the bead has seated in place evenly all the way around."
+ ],
+ "pilot_notes_ar": [
+  "الحافة هي ما يمسك الإطار بالجنط عند الفرملة: الضغط الناقص يضعف تمسكها، فقد يدور الإطار على الجنط.",
+  "علامة ذلك صمام مائل في ثقبه؛ إن رأيته فلا تطر."
+ ],
+ "pilot_notes_en": [
+  "The bead is what holds the tire to the wheel under braking: low pressure weakens its grip, and the tire may turn on the wheel.",
+  "The sign of this is a valve leaning in its hole; if you see it, do not fly."
+ ],
+ "related": [
+  "main_wheel_tire",
+  "wheel_half",
+  "tire_cord_plies",
+  "tire_sidewall",
+  "inner_tube",
+  "tire_valve"
+ ],
+ "lessons": [
+  "E059",
+  "E058",
+  "E165",
+  "E026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-76 – 13-77"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-33, 13-37"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-14, 9-16 – 9-20"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد حزم السلك وشكل مقطع الحافة كما في المجسم.",
+   "reason": "الفصل الثالث عشر يذكر حزمة إلى ثلاث حسب الإطار؛ الرسم يعرض واحدة اختياراً."
+  },
+  {
+   "claim_ar": "الضغط الناقص يضعف تمسك الحافة فقد يدور الإطار على الجنط.",
+   "reason": "يُطابق مع بند صمام الإطار المفتوح (tire_valve)."
+  }
+ ]
+}

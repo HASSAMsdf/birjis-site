@@ -1,0 +1,88 @@
+{
+ "id": "piston_skirt",
+ "no": 547,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "تنورة المكبس",
+ "name_en": "Piston skirt",
+ "function_ar": "الجزء السفلي من المكبس: يوجّه حركته داخل الأسطوانة ويحمل مسند مسمار المكبس.",
+ "function_en": "The lower part of the piston: it guides the movement in the cylinder and holds the bosses of the piston pin.",
+ "description_ar": "تنورة المكبس (Piston skirt, ATA 72) هي الجدار الذي يلي الأخاديد نحو عمود المرفق. الرأس يستقبل الضغط، أما التنورة فتبقي المكبس مستقيماً وهو يندفع: فذراع التوصيل مائل في معظم الدورة، فيدفع المكبس جانباً نحو جدار الأسطوانة، والتنورة هي التي تستند على الجدار بمساحة واسعة وبينهما طبقة زيت. وفي داخلها انتفاخان سميكان يحملان مسمار المكبس، وعبرهما تمر القوة كلها إلى الذراع. وقد لا يكون محيطها دائرة تامة: تُخرط قليلاً بيضوية، لأن المعدن قرب المسندين أكثر فيتمدد أكثر، فتصير مستديرة عندما تسخن. وهذه المنطقة ليست قطعة منفصلة، بل جزء من المكبس نفسه، والمجسّم يبعدها لتراها. مثال من الورشة: خدوش طولية على جهة واحدة من التنورة قادت الفني إلى زيت ملوث، لا إلى مكبس معيب.",
+ "description_en": "The piston skirt (ATA 72) is the wall beyond the grooves, on the crankshaft side. The head takes the pressure; the skirt keeps the piston straight while it is driven. The connecting rod is tilted for most of the turn, so it pushes the piston sideways toward the cylinder wall, and it is the skirt that rests on the wall over a wide area, with a film of oil between them. Inside it are two thick bosses that hold the piston pin, and through them all the force goes to the rod. Its outline may not be a true circle: it is machined slightly oval, because there is more metal near the bosses and it expands more, so the skirt becomes round when it is hot. This region is not a separate piece but part of the piston itself; the model moves it away so that you can see it. A shop example: scratches along one side of the skirt led the mechanic to dirty oil, not to a faulty piston.",
+ "location_ar": "داخل الأسطوانة، من آخر أخدود إلى طرف المكبس المواجه لعمود المرفق، وفي جانبيها ثقبا مسمار المكبس.",
+ "location_en": "Inside the cylinder, from the last groove to the end of the piston that faces the crankshaft; the holes of the piston pin are in its sides.",
+ "mesh_nodes": [
+  "piston_skirt"
+ ],
+ "camera": {
+  "pos": [
+   2.13,
+   1.56,
+   0.46
+  ],
+  "target": [
+   1.86,
+   1.37,
+   0.18
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.2
+ ],
+ "inspection_ar": [
+  "عند فك الأسطوانة ابحث على التنورة عن خدوش طولية أو معدن ملطّخ.",
+  "افحص حول مسندي المسمار بحثاً عن شقوق.",
+  "قس القطر في الاتجاه والحرارة اللذين يحددهما دليل العمرة، فالتنورة ليست دائرة تامة.",
+  "افحص جدار الأسطوانة المقابل للخدش، فالأثر يكون على الاثنين."
+ ],
+ "inspection_en": [
+  "When the cylinder is off, look on the skirt for scratches along its length or smeared metal.",
+  "Inspect around the pin bosses for cracks.",
+  "Measure the diameter in the direction and at the temperature the overhaul manual sets; the skirt is not a true circle.",
+  "Inspect the cylinder wall facing a scratch; the mark is on both."
+ ],
+ "pilot_notes_ar": [
+  "سخّن المحرك بدورات هادئة قبل القدرة العالية: المكبس يحتاج أن يتمدد إلى شكله الصحيح.",
+  "طرق معدني خفيف في محرك بارد يختفي مع الحرارة يُكتب في السجل، والذي لا يختفي يوقف الطائرة."
+ ],
+ "pilot_notes_en": [
+  "Warm the engine at gentle RPM before high power: the piston needs to expand to its right shape.",
+  "A light metallic knock in a cold engine that goes away with heat is written in the log; one that does not go away keeps the airplane on the ground."
+ ],
+ "related": [
+  "piston_rings",
+  "piston_head",
+  "piston_ring_groove",
+  "piston_pin",
+  "connecting_rod",
+  "cylinder_assembly"
+ ],
+ "lessons": [
+  "E066",
+  "E065",
+  "E087",
+  "E067",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, Pistons, p. 1-12 and 1-13, Figures 1-13 and 1-14"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل تنورة هذا المكبس وطولها كما في الرسم.",
+   "reason": "PP ص 1-12 و1-13 يصف التنورة عموماً؛ شكلها هنا يؤكده دليل العمرة."
+  },
+  {
+   "claim_ar": "التنورة مخروطة بيضوية قليلاً.",
+   "reason": "PP ص 1-12 يذكر المكابس المخروطة بهذه الطريقة عموماً؛ لا نص لهذا المحرك."
+  }
+ ]
+}

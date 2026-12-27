@@ -1,0 +1,105 @@
+{
+ "id": "valve_core",
+ "no": 516,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "قلب صمام الإطار",
+ "name_en": "Tire valve core",
+ "function_ar": "السدادة الصغيرة ذات النابض داخل صمام الإطار: تفتح عند النفخ أو القياس، وتغلق وحدها بعدهما.",
+ "function_en": "The small sprung plug inside the tire valve: it opens for inflating or gauging and closes by itself afterward.",
+ "description_ar": "قلب صمام الإطار (Tire valve core, ATA 32) هو الباب الذي يمر منه الهواء. قطعة صغيرة تُلولب داخل ساق الصمام، وفي وسطها إبرة يدفعها نابض إلى الخارج. حين يضغط رأس المنفاخ أو المقياس على الإبرة ينفتح الطريق، وحين يُرفع يعيد النابض الإبرة إلى مكانها، ويساعده ضغط الهواء نفسه على الإغلاق. وحول القلب حلقة لينة تمنع الهواء من المرور بين القلب والساق. ولأن القلب صغير وتحته هواء مضغوط، فإن فكه بلا انتباه خطر: يحذر كتاب هيكل الطائرة في فصله الثالث عشر من الوقوف في طريق الهواء والقلب، فقد ينطلق بقوة تجرح. والضغط الذي يحبسه في الإطار الرئيسي هو {{fact:tire.main_pressure}} حسب الدليل. مثال من الساحة: إطار ينقص قليلاً كل يوم، تُوضع قطرة ماء على فتحة الصمام فتظهر فقاعة؛ يُشد القلب أو يُبدَّل، ويُفحص الضغط من جديد.",
+ "description_en": "The tire valve core (ATA 32) is the door the air passes through. It is a small piece screwed into the stem of the valve, and in its middle is a pin that a spring pushes outward. When the head of the inflator or gauge presses the pin, the way opens; when it is lifted, the spring returns the pin, and the air pressure itself helps to close it. Around the core a soft ring keeps air from passing between the core and the stem. Because the core is small and has compressed air beneath it, removing it carelessly is dangerous: the airframe handbook warns in its thirteenth chapter against standing in the path of the air and the core, because it can fly out with enough force to injure. The pressure it holds in the main tire is {{fact:tire.main_pressure}} according to the manual. A ramp example: a tire loses a little every day; a drop of water is put on the mouth of the valve and a bubble appears; the core is tightened or replaced, and the pressure is checked again.",
+ "location_ar": "داخل ساق صمام كل إطار، تحت الغطاء الصغير مباشرة.",
+ "location_en": "Inside the valve stem of every tire, directly under the small cap.",
+ "mesh_nodes": [
+  "valve_core"
+ ],
+ "camera": {
+  "pos": [
+   0.3,
+   0.23,
+   1.65
+  ],
+  "target": [
+   0,
+   0.16,
+   1.35
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.07
+ ],
+ "inspection_ar": [
+  "ضع ماءً على فتحة الصمام: الفقاعات تعني قلباً رخواً أو متسخاً أو تالفاً.",
+  "شدّ القلب بأداته الخاصة برفق، وبدّله إذا بقي التسرب.",
+  "قبل فك القلب خفف الضغط أولاً وقف جانب مسار الهواء، وضع نظارة واقية."
+ ],
+ "inspection_en": [
+  "Put water on the mouth of the valve: bubbles mean a loose, dirty or damaged core.",
+  "Tighten the core gently with its own tool, and replace it if the leak remains.",
+  "Before removing the core, release the pressure first, stand to the side of the air's path, and wear eye protection."
+ ],
+ "pilot_notes_ar": [
+  "إن سمعت هسيساً بعد رفع المقياس فاضغط الإبرة مرة سريعة، فقد تكون ذرة غبار منعتها من الإغلاق، ثم قِس الضغط من جديد.",
+  "إطار يحتاج إلى هواء قبل كل رحلة فيه عطل، فلا تكتفِ بالنفخ."
+ ],
+ "pilot_notes_en": [
+  "If you hear a hiss after lifting the gauge, press the pin once quickly, because a grain of dust may have kept it from closing, then measure the pressure again.",
+  "A tire that needs air before every flight has a fault, so do not settle for inflating it."
+ ],
+ "related": [
+  "tire_valve",
+  "valve_cap",
+  "inner_tube",
+  "main_wheel_tire"
+ ],
+ "lessons": [
+  "E059",
+  "E165",
+  "E026",
+  "P069"
+ ],
+ "facts_used": [
+  "tire.main_pressure"
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-37, 13-84, 13-87"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-20"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-10 – 2-11"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-16 – 9-18"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أجزاء قلب الصمام وترتيبها (الإبرة والنابض والحلقة اللينة) كما في المجسم.",
+   "reason": "وصف عام لقلب صمام الإطارات؛ الفصل الثالث عشر يسمي قلب الصمام ولا يفصّل أجزاءه لهذا الإطار."
+  },
+  {
+   "claim_ar": "ضغطة سريعة على الإبرة قد تخرج ذرة غبار تمنع الإغلاق.",
+   "reason": "خبرة ورشة عامة بلا صفحة محددة."
+  },
+  {
+   "claim_ar": "الضغط الرئيسي المعروض هو رقم دليل النسخة ذات الشاشات.",
+   "reason": "الدليل الأقدم يكتب رقماً آخر للمقاس نفسه."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "flap_follow_up_cable",
+ "no": 494,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "كابل متابعة وضع القلابات",
+ "name_en": "Flap follow-up cable",
+ "function_ar": "كابل رفيع يحمل حركة القلابات راجعة إلى المفتاح، فيتحرك المؤشر معها.",
+ "function_en": "A thin cable that carries the movement of the flaps back to the switch, so the pointer moves with them.",
+ "description_ar": "كابل متابعة وضع القلابات (Flap follow-up cable, ATA 27) يسير عكس كل الكابلات التي تعرفها. الكابلات الأخرى تحمل أمر الطيار إلى السطح، وهذا يحمل خبر السطح إلى الطيار. يضع الطيار الذراع على موضع، فيدور المحرك وتنزل القلابات. وفي أثناء نزولها يسحب الكابل الآلية التي خلف المفتاح، فيتحرك المؤشر معها. ويذكر الدليل أن المؤشر على يسار المفتاح يبيّن حركة القلابات بالدرجات. وفي رسم نظام القلابات خطان عند المفتاح لا يسميهما الدليل. الأول يمضي إلى جهة محرك القلابات في الجناح الأيمن، ويُفهم أنه أسلاكه. والثاني ينتهي عند ذراع صغيرة على كابل القلابات فوق وسط المقصورة، وفُهم هنا أنه كابل المتابعة. رُسم في المجسّم سلكاً رفيعاً داخل غلاف أسود: تتحرك الذراع مع كابل القلابات فتحرّك السلك داخل غلافه. مثال من الورشة: كانت القلابات تنزل كاملة والمؤشر يتأخر عنها. لم يلمس الفني المؤشر، وتتبع الكابل إلى الباب فوجد مشبكاً يضغط غلافه.",
+ "description_en": "The flap follow-up cable (ATA 27) goes the opposite way to all the cables you know. The other cables carry the pilot's command to the surface, and this one carries the news of the surface to the pilot. The pilot puts the lever at a position, the motor turns and the flaps go down. While they go down, the cable pulls the mechanism behind the switch, so the pointer moves with them. The manual says that the pointer to the left of the switch shows the travel of the flaps in degrees. In the drawing of the flap system there are two lines at the switch that the manual does not name. The first goes towards the flap motor in the right wing, and it is understood to be its wires. The second ends at a small arm on the flap cable above the middle of the cabin, and here it is read as the follow-up cable. The model draws it as a thin wire inside a black sheath: the arm moves with the flap cable and moves the wire inside its sheath. A shop example: the flaps went down fully and the pointer lagged behind them. The technician did not touch the pointer; he followed the cable to the door and found a clamp squeezing its sheath.",
+ "location_ar": "يبدأ عند ذراع صغيرة على كابل القلابات فوق وسط المقصورة، ويمضي خلف كابلي القلابات إلى جذر الجناح الأيسر، ثم إلى الأمام مع حافة السقف، ثم نزولاً مع قائم الباب الأمامي الأيسر إلى ظهر مفتاح القلابات.",
+ "location_en": "It starts at a small arm on the flap cable above the middle of the cabin, runs behind the two flap cables to the root of the left wing, then forward along the edge of the roof, then down with the left front door post to the back of the flap switch.",
+ "mesh_nodes": [
+  "flap_follow_up_cable"
+ ],
+ "camera": {
+  "pos": [
+   -1.24,
+   2.63,
+   0.07
+  ],
+  "target": [
+   -0.6,
+   1.95,
+   -0.14
+  ]
+ },
+ "explode": [
+  0,
+  0.28,
+  0
+ ],
+ "inspection_ar": [
+  "أنزل القلابات وارفعها، وقارن المؤشر بالقلابة نفسها عند كل موضع.",
+  "تابع الغلاف كله: لا انثناء حاداً ولا مشبك يضغطه ولا احتكاك بحافة الباب.",
+  "افحص الطرفين: الذراع مشدودة على كابل القلابات ولا تنزلق عليه، والآلية خلف المفتاح تعود بنعومة.",
+  "اختلاف المؤشر يُعالج من سببه وحسب دليل الصيانة، ولا يُثنى المؤشر ليطابق."
+ ],
+ "inspection_en": [
+  "Lower and raise the flaps, and compare the pointer with the flap itself at each position.",
+  "Follow the whole sheath: no sharp bend, no clamp squeezing it and no rubbing on the door edge.",
+  "Inspect the two ends: the arm is tight on the flap cable and does not slip on it, and the mechanism behind the switch returns smoothly.",
+  "A difference in the pointer is corrected at its cause and by the maintenance manual, and the pointer is not bent to match."
+ ],
+ "pilot_notes_ar": [
+  "بعد اختيار القلابات انظر إلى المؤشر، ثم إلى القلابة من الشباك.",
+  "مؤشر ساكن والطائرة تغيّر وضعها يعني أن القلابات تحركت وأن الخبر لم يصل. طر على السرعة وعلى ما تراه."
+ ],
+ "pilot_notes_en": [
+  "After you select flaps look at the pointer, and then at the flap through the window.",
+  "A pointer that stands still while the airplane changes its attitude means that the flaps moved and the news did not arrive. Fly by the airspeed and by what you see."
+ ],
+ "related": [
+  "flap_switch_indicator",
+  "flap_cable",
+  "wing_flaps",
+  "flap_motor",
+  "flap_bellcrank",
+  "door_post"
+ ],
+ "lessons": [
+  "E051",
+  "P125",
+  "P025",
+  "P259"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-13, Figure 7-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-21, Figure 7-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "من الخطين غير المسميين في رسم نظام القلابات، الخط الذي ينتهي عند ذراع على كابل القلابات هو كابل المتابعة، والآخر أسلاك المحرك.",
+   "reason": "الشكل 7-3 في الدليلين يرسم الخطين من المفتاح ولا يسميهما، والمعنى قراءة من نهاية كل خط. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "الغلاف الأسود والمشابك وشكل الذراع، والحامل عند كل طرف.",
+   "reason": "اختيار في الرسم داخل المجسّم. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال المشبك الذي يضغط الغلاف.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

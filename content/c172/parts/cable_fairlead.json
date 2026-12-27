@@ -1,0 +1,105 @@
+{
+ "id": "cable_fairlead",
+ "no": 497,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "دليل مرور الكابل",
+ "name_en": "Cable fairlead",
+ "function_ar": "حلقة من مادة لينة في فتحة الضلع: تُبقي الكابل في وسطها فلا تحزّه حافة المعدن.",
+ "function_en": "A ring of soft material in the hole of a rib: it keeps the cable in the middle, so the metal edge does not cut it.",
+ "description_ar": "دليل مرور الكابل (Cable fairlead, ATA 27) يحمي شيئين معاً. حين يعبر الكابل ضلعاً في الجناح يمر من فتحة حافتها صفيحة رفيعة. ولو لمسها مع كل حركة لحزّت أسلاكه ونشر هو الصفيحة. فتوضع في الفتحة حلقة من الفينول أو من ألومنيوم لين تحيط بالكابل كله، فتتآكل هي قبل الكابل. والدليل يرشد فقط ولا يغيّر الاتجاه. إذا احتاج الكابل أن ينعطف فهذا عمل البكرة، والدليل الذي يُجبر على حني الكابل يُحفر من جانب واحد. وكثير منها نصفان، فيُركب حول كابل موجود بلا فك نهايته. يعرض المجسّم دليلاً بنياً من نصفين وأربعة براغٍ حول كابل الربط في ضلع من الجناح الأيمن. وتجد القطعة نفسها حيث تعبر الكابلات حواجز المقصورة ومخروط الذيل. مثال من الورشة: وجد طالب مسحوقاً بنياً تحت كابل. نظّفه وأغلق اللوح، فطلب الفني فتحه ثانية: المسحوق من الدليل، والكابل يمر مائلاً.",
+ "description_en": "The cable fairlead (ATA 27) protects two things together. When a cable crosses a rib of the wing it passes through a hole whose edge is thin sheet. If it touched that edge with every movement, the edge would cut its wires and it would saw the sheet. So a ring of phenolic or of soft aluminum is put in the hole; it surrounds the whole cable and wears before the cable does. A fairlead only guides and does not change the direction. If the cable has to turn, that is the work of a pulley, and a fairlead that is forced to bend a cable is dug out on one side. Many of them are in two halves, so they are fitted around a cable that is already there without undoing its end. The model shows a brown fairlead of two halves with four screws around the balance cable in a rib of the right wing. You find the same piece where the cables cross the frames of the cabin and the tailcone. A shop example: a student found brown powder under a cable. He cleaned it and closed the panel, and the technician asked him to open it again: the powder came from the fairlead, and the cable was passing at an angle.",
+ "location_ar": "في المجسّم داخل الجناح الأيمن، في فتحة ضلع يمر منها كابل الربط بين الجنيحين. وتتكرر القطعة حيث تعبر الكابلات ضلعاً أو حاجزاً.",
+ "location_en": "In the model inside the right wing, in the hole of a rib through which the aileron balance cable passes. The piece is repeated where cables cross a rib or a frame.",
+ "mesh_nodes": [
+  "cable_fairlead"
+ ],
+ "camera": {
+  "pos": [
+   -0.25,
+   2.18,
+   2.39
+  ],
+  "target": [
+   -0.45,
+   2.01,
+   2.07
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.13
+ ],
+ "inspection_ar": [
+  "انظر إلى الفتحة: مستديرة، ولم يُحفر فيها مجرى من جانب واحد.",
+  "ابحث عن شق أو كسر، وتأكد أن براغيه أو مشابكه في مكانها.",
+  "انظر من جهة الكابل: يمر مستقيماً في الوسط قبل الدليل وبعده.",
+  "نظّف الغبار والشحم المتجمع، فالرمل العالق فيه يبرد الكابل.",
+  "افحص الكابل نفسه في هذا المكان بالقماشة، فهو من أماكن التعب."
+ ],
+ "inspection_en": [
+  "Look at the hole: round, with no groove dug on one side.",
+  "Look for a crack or a break, and make sure that its screws or clips are in place.",
+  "Look along the cable: it passes straight through the middle before and after the fairlead.",
+  "Clean away gathered dust and grease, because sand held in it files the cable.",
+  "Inspect the cable itself at this place with a cloth, because it is one of the places where it tires."
+ ],
+ "pilot_notes_ar": [
+  "صوت حك خفيف مع حركة العجلة على الأرض والمحرك متوقف خبر مفيد للورشة. اذكر في أي موضع من الدوران سمعته.",
+  "ثقل العجلة الذي يزيد شهراً بعد شهر قد يبدأ من هنا. لا تتعود عليه."
+ ],
+ "pilot_notes_en": [
+  "A light rubbing sound with the movement of the wheel on the ground, with the engine stopped, is useful news for the shop. Say at which point of the turn you heard it.",
+  "A wheel that grows heavier month by month may begin here. Do not get used to it."
+ ],
+ "related": [
+  "control_cable",
+  "aileron_balance_cable",
+  "pulley",
+  "wing_rib",
+  "cable_guard_pin",
+  "elevator_cable"
+ ],
+ "lessons": [
+  "E047",
+  "E052",
+  "E053",
+  "E036"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-42 to 2-43, Figure 2-74"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, par. 7-149 (j), (n), pp. 7-37 to 7-38"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وجود دليل فينولي من نصفين في ضلع الجناح عند كابل الربط.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "أماكن الأدلة الأخرى في المقصورة ومخروط الذيل.",
+   "reason": "ذُكرت من القاعدة العامة في كتاب الهياكل: حيث يعبر الكابل فتحة في حاجز. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال المسحوق البني تحت الكابل.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

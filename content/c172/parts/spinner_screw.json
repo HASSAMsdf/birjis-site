@@ -1,0 +1,99 @@
+{
+ "id": "spinner_screw",
+ "no": 537,
+ "section": 1,
+ "group": "KK",
+ "ata": "61",
+ "name_ar": "لولب مخروط المروحة",
+ "name_en": "Spinner screw",
+ "function_ar": "لولب صغير برأس بارز يربط حافة المخروط باللوح الذي خلفه.",
+ "function_en": "A small raised-head screw that fastens the edge of the spinner to the plate behind it.",
+ "description_ar": "لولب المخروط (Spinner screw, ATA 61) أصغر قطعة في مقدمة الطائرة، لكنه من أول ما يفحصه الطيار. المخروط قشرة رقيقة لا تحمل نفسها، فتربطه لوالب على محيط قاعدته بلوح خلفي يدور مع المروحة. وكل لولب يحمل نصيباً من شد القشرة ومن اهتزاز المحرك. فإذا ارتخى واحد بدأت القشرة تتحرك تحت رأسه، فيتسع الثقب، ثم يخرج منه شق قصير يتجه إلى الحافة. ولهذا يذكر الكتاب العام للمحركات شد لوالب المخروط في الفحص الدوري للمروحة. وفقدان لولب واحد يغيّر التوازن قليلاً، ويزيد حمل جيرانه كثيراً. ولا يُستبدل بأي لولب قريب الشكل، فالأطول قد يمس ما خلفه، ومعدن مختلف قد يسبب تآكلاً. مثال من الموقف: وجد طالب رأساً ناقصاً على جانب المخروط البعيد عنه، لأنه دار حول المروحة بدل أن ينظر من جهة واحدة، فتأخرت الرحلة قليلاً ولم يُفقد المخروط.",
+ "description_en": "The spinner screw (ATA 61) is the smallest piece at the front of the airplane, yet it is one of the first things a pilot checks. The spinner is a thin shell that cannot hold itself, so screws around its base fasten it to a rear plate that turns with the propeller. Each screw carries its share of the pull of the shell and of the engine’s vibration. If one of them loosens, the shell begins to move under its head, the hole grows, and a short crack runs from it toward the edge. That is why the Powerplant Handbook includes the tightness of the spinner’s attaching screws in the periodic propeller inspection. Losing one screw changes the balance a little and raises the load on its neighbors a lot. It is not replaced by just any screw that looks alike: a longer one may touch what is behind it, and a different metal may cause corrosion. A ramp example: a student found a missing head on the far side of the spinner because he walked around the propeller instead of looking from one side; the flight left a little late, and the spinner was not lost.",
+ "location_ar": "على محيط قاعدة المخروط، عند الحافة التي تلتقي باللوح الخلفي أمام غطاء المحرك.",
+ "location_en": "Around the base of the spinner, at the edge that meets the rear plate ahead of the cowling.",
+ "mesh_nodes": [
+  "spinner_screw"
+ ],
+ "camera": {
+  "pos": [
+   2.37,
+   1.83,
+   0.24
+  ],
+  "target": [
+   2.23,
+   1.49,
+   0.04
+  ]
+ },
+ "explode": [
+  0.2,
+  0,
+  0
+ ],
+ "inspection_ar": [
+  "عدّ الرؤوس كلها حول القاعدة وتأكد أن لا واحد ناقص أو بارز.",
+  "افحص كل ثقب بحثاً عن شق يبدأ منه أو استطالة أو أثر احتكاك داكن.",
+  "راجع الشد في الفحص الدوري، ولا تشد أكثر من المطلوب فتسحق القشرة الرقيقة.",
+  "استعمل اللولب الذي يحدده كتالوج القطع نفسه، وأعد أي حلقة كانت تحت الرأس."
+ ],
+ "inspection_en": [
+  "Count all the heads around the base and make sure none is missing or standing out.",
+  "Inspect every hole for a crack starting from it, for elongation or for a dark rubbing mark.",
+  "Check the tightness at the periodic inspection, and do not overtighten and crush the thin shell.",
+  "Use the same screw that the parts catalog calls for, and put back any washer that was under the head."
+ ],
+ "pilot_notes_ar": [
+  "دُر حول المخروط وانظر إلى كل اللوالب، فالناقص يكون غالباً في الجهة التي لم تنظر إليها.",
+  "لا تطِر بلولب ناقص: قطعة منفصلة من المخروط تصيب الريش أو الزجاج."
+ ],
+ "pilot_notes_en": [
+  "Walk around the spinner and look at every screw; the missing one is often on the side you did not look at.",
+  "Do not fly with a missing screw: a piece that breaks off the spinner hits the blades or the windshield."
+ ],
+ "related": [
+  "spinner",
+  "spinner_bulkhead",
+  "propeller",
+  "propeller_hub",
+  "cooling_air_inlet"
+ ],
+ "lessons": [
+  "E090",
+  "E089",
+  "E016",
+  "E028",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 7, Propeller Inspection and Maintenance, p. 7-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4, Preflight Inspection, p. 4-10; Section 6, Figure 6-9, p. 6-23"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, Preflight Inspection, p. 4-10"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, Section 5, propeller inspection checklist"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "عدد لوالب المخروط وتوزيعها ونوع رأسها كما في الرسم.",
+   "reason": "الدليل يذكر قبة المخروط ولوحيه فقط، ولا يذكر المثبتات؛ وهو سؤال مفتوح في TODO-VERIFY. كتالوج قطع الصانع (IPC) لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "رأس اللولب بشق متصالب.",
+   "reason": "اختيار للرسم."
+  }
+ ]
+}

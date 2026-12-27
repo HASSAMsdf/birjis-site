@@ -1,0 +1,121 @@
+{
+ "id": "control_wheel_hub",
+ "no": 483,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "محور مقود التحكم",
+ "name_en": "Control wheel hub",
+ "function_ar": "وسط العجلة: يجمع قرنيها على أنبوب عمود التحكم، وينقل إليه الدوران والدفع والسحب.",
+ "function_en": "The middle of the wheel: it joins the two horns to the control column tube and passes it the turn, the push and the pull.",
+ "description_ar": "محور مقود التحكم (Control wheel hub, ATA 27) هو القسم الأوسط من العجلة، وعلى جانبيه القرنان اللذان تمسكهما اليد. كل ما تفعله اليد يمر من هنا إلى الأنبوب: تدير العجلة فيدور الأنبوب، وتسحبها أو تدفعها فينزلق معها. لذلك يجب أن تكون العجلة والأنبوب كأنهما قطعة واحدة. لو بقي بينهما خلوص صغير لتحركت العجلة قليلاً قبل أن يتحرك الجنيح، ولشعر الطيار بنقرة عند كل تغيير في الاتجاه. وفي وجه المحور غطاء يخفي ما تحته. والعجلة تحمل أيضاً مفتاح الإرسال اللاسلكي، فتمر أسلاكه من هذه المنطقة. يعرض المجسّم في وسط العجلتين غطاء أسود عليه وسادة بارزة، ومن جهة لوحة العدادات طوقاً معدنياً يدخل فيه الأنبوب ويعبره برغي. مثال من الورشة: أمسك طالب العجلة وهزها برفق، فتحركت قبل الأنبوب. ظن أن الكابلات رخوة. وضع الفني يده على الأنبوب نفسه، فوجد الحركة بينه وبين المحور وحده.",
+ "description_en": "The control wheel hub (ATA 27) is the middle section of the wheel, and at its two sides are the horns that the hand holds. Everything the hand does passes through here to the tube: you turn the wheel and the tube turns, you pull or push it and the tube slides with it. So the wheel and the tube must behave like one piece. If a small clearance remained between them, the wheel would move a little before the aileron did, and the pilot would feel a click at every change of direction. The face of the hub has a cover that hides what is under it. The wheel also carries the push-to-talk switch, so its wires pass through this area. In the middle of the two wheels the model shows a black cover with a raised pad on it and, on the instrument panel side, a metal collar that the tube enters, with a bolt across it. A shop example: a student held the wheel and shook it gently, and it moved before the tube did. He thought the cables were slack. The technician put his hand on the tube itself and found the movement between it and the hub alone.",
+ "location_ar": "في وسط عجلة الطيار وعجلة المساعد، بين القرنين وأنبوب عمود التحكم.",
+ "location_en": "In the middle of the pilot's and the copilot's wheels, between the two horns and the control column tube.",
+ "mesh_nodes": [
+  "control_wheel_hub"
+ ],
+ "camera": {
+  "pos": [
+   0.41,
+   1.32,
+   0.46
+  ],
+  "target": [
+   0.76,
+   1.17,
+   0.27
+  ]
+ },
+ "explode": [
+  -0.12,
+  0.02,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك العجلة بيد والأنبوب بالأخرى، وتأكد أنهما يتحركان سوية بلا خلوص بينهما.",
+  "انظر إلى الغطاء: ثابت في مكانه، بلا شق ولا حافة مرفوعة.",
+  "افحص مكان الربط بالأنبوب بعد رفع الغطاء كما يقول الدليل: لا شق حول الثقب ولا برغي مرتخٍ.",
+  "تابع أسلاك مفتاح الإرسال والعجلة تتحرك إلى نهايتيها: لا تُشد ولا تنحشر.",
+  "بعد أي فك أو تركيب يراجع شخص ثانٍ أن العجلة مستوية حين يكون الجنيحان في الوضع المحايد."
+ ],
+ "inspection_en": [
+  "Hold the wheel with one hand and the tube with the other, and make sure that they move together with no play between them.",
+  "Look at the cover: firm in its place, with no crack and no raised edge.",
+  "Inspect the joint with the tube after the cover is removed as the manual says: no crack around the hole and no loose bolt.",
+  "Follow the wires of the push-to-talk switch while the wheel moves to both ends: they are not pulled and not pinched.",
+  "After any removal or installation a second person checks that the wheel is level when the ailerons are neutral."
+ ],
+ "pilot_notes_ar": [
+  "في فحص أدوات التحكم حرّك العجلة إلى نهاياتها. الحركة الفارغة قبل أن يستجيب السطح تُبلَّغ قبل الطيران.",
+  "لا تجعل العجلة مقبضاً تستند إليه حين تعدّل المقعد أو تنهض منه.",
+  "ما تعلقه على وسط العجلة يجب ألا يغطي مفتاحاً وألا يعيق الدوران الكامل."
+ ],
+ "pilot_notes_en": [
+  "In the check of the flight controls move the wheel to its ends. Lost motion before the surface answers is reported before flight.",
+  "Do not use the wheel as a handle to lean on when you adjust the seat or get out of it.",
+  "What you attach to the middle of the wheel must cover no switch and must not hinder the full turn."
+ ],
+ "related": [
+  "control_wheel",
+  "control_wheel_grip",
+  "control_column",
+  "column_universal_joint",
+  "control_lock",
+  "aileron_cable"
+ ],
+ "lessons": [
+  "E054",
+  "E048",
+  "E053",
+  "E179",
+  "P013",
+  "P074"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, Figure 6-9, pp. 6-20, 6-24"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, Figure 6-9, p. 6-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-6; Figure 7-1 (sheet 1), p. 7-7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-47"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-68"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 6, pp. 6-1 to 6-3"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المحور والغطاء والوسادة، وطريقة ربط المحور بالأنبوب كما رُسمت.",
+   "reason": "قائمة المعدات تذكر العجلتين ووسادة للعجلة في بعض الطائرات، ولا مصدر عاماً يصف الربط بالأنبوب. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مرور أسلاك مفتاح الإرسال من منطقة المحور.",
+   "reason": "الدليلان يثبتان المفتاح على كل عجلة، ولا يصفان طريق السلك. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مثال العجلة التي تتحرك قبل الأنبوب.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "rocker_cover_screw",
+ "no": 549,
+ "section": 1,
+ "group": "KK",
+ "ata": "72",
+ "name_ar": "لولب غطاء الروافع",
+ "name_en": "Rocker cover screw",
+ "function_ar": "لولب صغير يضغط غطاء الروافع على حشيته حتى لا يخرج الزيت.",
+ "function_en": "A small screw that presses the rocker cover on its gasket so that no oil gets out.",
+ "description_ar": "لولب غطاء الروافع (Rocker cover screw, ATA 72) يعلّم درساً صغيراً في الشد: القوي ليس الأفضل. الغطاء معدن رقيق، وتحته حشية لينة، وداخله زيت يتناثر بلا ضغط يُذكر. فالمطلوب ضغط متساوٍ على الحشية كلها، لا قوة كبيرة في زاوية واحدة. وإذا شُد لولب أكثر من غيره انحنى الغطاء حوله وارتفع بين اللولبين، فيخرج الزيت من مكان لا لولب فيه. ولهذا يُدخل الفني اللوالب كلها باليد أولاً، ثم يشدها قليلاً قليلاً بترتيب متقابل. والسن الذي يدخل فيه اللولب من سبيكة ألومنيوم لينة، فالشد الزائد يفسده، وإصلاحه أصعب من تبديل اللولب. مثال من الورشة: غطاء يسرّب رغم حشية جديدة، والسبب غطاء انحنت حافته من شد قديم، فوُضع على سطح مستوٍ فظهر الفراغ تحته.",
+ "description_en": "The rocker cover screw (ATA 72) teaches a small lesson about tightening: harder is not better. The cover is thin metal, under it is a soft gasket, and inside is oil that splashes with almost no pressure. What is needed is an even pressure on the whole gasket, not a large force in one corner. If one screw is tightened more than the others, the cover bends around it and lifts between two screws, and the oil comes out at a place where there is no screw. That is why the mechanic starts all the screws by hand first, then tightens them little by little in a crossing order. The thread that takes the screw is in soft aluminum alloy, so overtightening ruins it, and repairing it is harder than changing a screw. A shop example: a cover leaked in spite of a new gasket; its edge had been bent by an old overtightening, and when it was laid on a flat surface the gap under it showed.",
+ "location_ar": "على محيط غطاء الروافع، في الزوايا وفي منتصف الحافتين العليا والسفلى، على الطرف الخارجي لرأس كل أسطوانة في جانبي المحرك.",
+ "location_en": "Around the edge of the rocker cover, at the corners and in the middle of the upper and lower edges, on the outer end of every cylinder head on both sides of the engine.",
+ "mesh_nodes": [
+  "rocker_cover_screw"
+ ],
+ "camera": {
+  "pos": [
+   2.03,
+   1.57,
+   0.77
+  ],
+  "target": [
+   1.86,
+   1.41,
+   0.43
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.12
+ ],
+ "inspection_ar": [
+  "افحص وجود اللوالب كلها، وابحث عن خط زيت ينزل من حافة الغطاء.",
+  "شدّها بالتدريج وبترتيب متقابل وبالعزم الذي يحدده الدليل المعتمد.",
+  "لا ترفع غطاء ملتصقاً بمفك: اطرقه بخفة بمطرقة لينة حتى ينفك.",
+  "لولب يدور بلا نهاية يعني سناً تالفاً: أصلحه، ولا تضع لولباً أكبر."
+ ],
+ "inspection_en": [
+  "Check that all the screws are there, and look for a line of oil running down from the edge of the cover.",
+  "Tighten them step by step, in a crossing order, to the torque set by the approved manual.",
+  "Do not pry off a cover that sticks with a screwdriver: tap it lightly with a soft mallet until it comes free.",
+  "A screw that keeps turning means a damaged thread: repair it, do not fit a bigger screw."
+ ],
+ "pilot_notes_ar": [
+  "رائحة زيت محترق بعد الصيانة مباشرة قد تأتي من غطاء لم يُشد جيداً: أبلغ قبل الرحلة التالية.",
+  "قطرة زيت تحت الأسطوانات لا تعني دائماً عطلاً كبيراً، لكن الفني هو الذي يقرر."
+ ],
+ "pilot_notes_en": [
+  "A smell of burned oil right after maintenance may come from a cover that was not tightened well: report it before the next flight.",
+  "A drop of oil under the cylinders is not always a big fault, but it is the mechanic who decides."
+ ],
+ "related": [
+  "rocker_box_cover",
+  "rocker_cover_gasket",
+  "cylinder_assembly",
+  "rocker_arm"
+ ],
+ "lessons": [
+  "E066",
+  "E028",
+  "E031",
+  "E004",
+  "E063"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, Cylinder Removal, p. 10-41 (rocker box covers); Cylinder Installation, p. 10-43 (flatness of the cover, tightening)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "لكل غطاء ستة لوالب برأس مشقوق: في الزوايا وفي منتصف الحافتين.",
+   "reason": "ملخص بحث على الويب عن كتالوج قطع هذا المحرك يذكر أربعة وعشرين لولباً لأربعة أغطية، أي ستة لكل غطاء، برأس عريض. توزيعها وشكل الشق اختيار للرسم. ملف كتالوج قطع الصانع (IPC) نفسه لم يُفتح من هذا الجهاز، وهو الذي يؤكد ذلك."
+  },
+  {
+   "claim_ar": "السن في الرأس من سبيكة ألومنيوم.",
+   "reason": "مستنتج من أن رأس الأسطوانة سبيكة ألومنيوم (PP ص 1-14)."
+  }
+ ]
+}

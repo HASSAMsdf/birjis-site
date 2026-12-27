@@ -1,0 +1,111 @@
+{
+ "id": "gear_leg_bolt",
+ "no": 508,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "برغي ربط ساق العجلة الرئيسية",
+ "name_en": "Main gear leg attach bolt",
+ "function_ar": "البرغي الذي يمسك الطرف الداخلي لساق العجلة الرئيسية بهيكل الجسم، فلا تتحرك الساق في مكانها.",
+ "function_en": "The bolt that holds the inner end of the main gear leg to the fuselage structure, so the leg cannot move in its place.",
+ "description_ar": "برغي ربط ساق العجلة الرئيسية (Main gear leg attach bolt, ATA 32) قطعة صغيرة تحمل عملاً كبيراً. يذكر دليل المعلومات أن ساق العجلة أنبوب من الفولاذ النابضي، وأن في الجسم حاجزاً وقطعاً مطروقة لتثبيت العجلات الرئيسية عند قاعدة عمودي البابين الخلفيين. تعمل الساق مثل عتلة: تدفعها الأرض إلى الأعلى عند العجلة، فتستند إلى حافة الجسم، ويحاول طرفها الداخلي أن ينزل، والبرغي وما حوله من وصلات يمنعانه. وعند الدوران على الأرض أو الهبوط المائل يحاول الحمل أن يسحب الساق أو يديرها، والبرغي يقاوم ذلك أيضاً. وتحت رأس البرغي وصامولته حلقتان (Washer) توزعان الضغط على المعدن. الخطر أن يرتخي قليلاً: حركة صغيرة تتكرر مع كل هبوط توسّع الثقب وتترك مسحوقاً داكناً. مثال من الورشة: طائرة هبطت هبوطاً قاسياً، فيبدأ الفني من أعلى الساق حيث البرغي، لا من العجلة وحدها.",
+ "description_en": "The main gear leg attach bolt (ATA 32) is a small part that does a large job. The information manual says that the gear leg is a tube of spring steel, and that the fuselage has a bulkhead and forgings for the main gear attachment at the base of the rear door posts. The leg works like a lever: the ground pushes it up at the wheel, it bears against the edge of the body, its inner end tries to go down, and the bolt with the fittings around it prevents that. When the airplane turns on the ground or lands with a side load, the load tries to pull the leg out or twist it, and the bolt resists that too. Under the head of the bolt and under its nut, washers spread the pressure over the metal. The danger is a little looseness: a small movement repeated at every landing enlarges the hole and leaves a dark powder. A shop example: an airplane has made a hard landing, so the technician starts at the top of the leg, where the bolt is, and not at the wheel alone.",
+ "location_ar": "عند الطرف الداخلي لكل ساق رئيسية، داخل أسفل الجسم وتحت أرضية المقصورة، يميناً ويساراً؛ لا يظهر من الخارج.",
+ "location_en": "At the inner end of each main gear leg, inside the bottom of the fuselage under the cabin floor, right and left; it cannot be seen from outside.",
+ "mesh_nodes": [
+  "gear_leg_bolt"
+ ],
+ "camera": {
+  "pos": [
+   0.2,
+   0.74,
+   0.77
+  ],
+  "target": [
+   -0.03,
+   0.61,
+   0.44
+  ]
+ },
+ "explode": [
+  0,
+  0.16,
+  0.06
+ ],
+ "inspection_ar": [
+  "اكشف أعلى الساق بالطريقة التي يصفها دليل الصيانة، وابحث حول البرغي عن مسحوق داكن أو طلاء متشقق: كلاهما علامة حركة.",
+  "حرّك الساق باليد والطائرة مرفوعة حسب الدليل: أي خلوص عند الجسم يعني برغياً مرتخياً أو ثقباً متسعاً.",
+  "بعد هبوط قاسٍ أو حمل جانبي افحص البرغي ووصلاته بحثاً عن انحناء وشقوق، واتبع الفحص الخاص في دليل الصيانة.",
+  "لا تركّب إلا البرغي الذي يحدده كتالوج القطع، وشدّه بالقيمة المكتوبة في دليل الصيانة وحده."
+ ],
+ "inspection_en": [
+  "Uncover the top of the leg by the method in the maintenance manual, and look around the bolt for dark powder or cracked paint: both are signs of movement.",
+  "Move the leg by hand with the airplane jacked as the manual directs: any play at the body means a loose bolt or an enlarged hole.",
+  "After a hard landing or a side load, inspect the bolt and its fittings for bending and cracks, and follow the special inspection in the maintenance manual.",
+  "Fit only the bolt that the parts catalog specifies, and tighten it to the value written in the maintenance manual alone."
+ ],
+ "pilot_notes_ar": [
+  "لا ترى هذا البرغي في الفحص الخارجي، لكنك ترى أثره: طائرة واقفة تميل إلى جهة، أو ساق ليست مثل أختها.",
+  "اكتب كل هبوط قاسٍ أو انزلاق جانبي في سجل الطائرة، ولو بدت العجلة سليمة."
+ ],
+ "pilot_notes_en": [
+  "You cannot see this bolt on the preflight inspection, but you can see its effect: a parked airplane that leans to one side, or a leg that does not stand like the other.",
+  "Write every hard landing or sideways skid in the airplane record, even if the wheel looks sound."
+ ],
+ "related": [
+  "main_gear_strut",
+  "gear_bulkhead",
+  "main_axle",
+  "fuselage"
+ ],
+ "lessons": [
+  "E055",
+  "E014",
+  "E028",
+  "E033",
+  "P201",
+  "P026"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-5, 7-22"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-10 – 9-11"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ساق العجلة الرئيسية في 172S مثبتة عند طرفها الداخلي ببرغٍ.",
+   "reason": "دليل المعلومات يثبت الساق النابضية والحاجز والقطع المطروقة عند قاعدة عمود الباب الخلفي، ولا يسمي وسيلة التثبيت؛ يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "اتجاه البرغي وعدد البراغي وحجمها وحلقاتها كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  },
+  {
+   "claim_ar": "تعمل الساق مثل عتلة تستند إلى حافة الجسم ويمسك البرغي طرفها الداخلي.",
+   "reason": "شرح ميكانيكي عام، لا جملة في صفحة من المصادر المذكورة."
+  },
+  {
+   "claim_ar": "مكان دخول الساق في المجسم أمام عمود الباب الخلفي، والدليل يضع التثبيت عند قاعدة العمود.",
+   "reason": "بند مفتوح في TODO-VERIFY مع gear_bulkhead."
+  }
+ ]
+}

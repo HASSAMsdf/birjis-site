@@ -1,0 +1,114 @@
+{
+ "id": "steering_collar",
+ "no": 528,
+ "section": 1,
+ "group": "JJ",
+ "ata": "32",
+ "name_ar": "طوق توجيه العجلة الأمامية",
+ "name_en": "Nose steering collar",
+ "function_ar": "طوق يدور حول أسفل أسطوانة دعامة الأنف: يستقبل ذراعي التوجيه ويدير العجلة الأمامية.",
+ "function_en": "A collar that turns around the lower end of the nose strut cylinder: it receives the steering rods and turns the nosewheel.",
+ "description_ar": "طوق توجيه العجلة الأمامية (Nose steering collar, ATA 32) يحل مسألة بسيطة: كيف تدير عجلة تحمل الطائرة، وأسطوانتها ثابتة لا تدور؟ الجواب حلقة تدور حول الأسطوانة. يشرح كتاب هيكل الطائرة في فصله الثالث عشر أن معظم الطائرات الصغيرة تُوجَّه بوصلات ميكانيكية من دواسات دفة الاتجاه، تصل قضبانها إلى قرنين على أسفل الدعامة. يدفع قضيب قرناً ويسحب الآخر القرن المقابل، فيدور الطوق، وتنقل ذراعا منع الدوران حركته إلى المكبس والشوكة والعجلة. ويذكر دليل هذه الطائرة أن نابض التوجيه يصل الدواسات بجهاز الأنف، وأن الدواسات تدير العجلة نحو {{fact:steer.bungee_deg}} إلى كل جهة، ثم تزيد الفرملة المختلفة الزاوية حتى {{fact:steer.diff_brake_deg}}. الطوق يعيش في الوحل والماء، وخلوصه يصل إلى يد الطيار اهتزازاً. مثال من الورشة: طوق جاف يئن عند الدوران، فيُنظف ويُشحم حسب جدول التزييت.",
+ "description_en": "The nose steering collar (ATA 32) solves a simple problem: how do you turn a wheel that carries the airplane when its cylinder is fixed and does not turn? The answer is a ring that turns around the cylinder. The airframe handbook explains in its thirteenth chapter that most small airplanes are steered by mechanical links from the rudder pedals, whose rods reach two horns on the lower part of the strut. One rod pushes a horn while the other pulls the opposite one, so the collar turns, and the torque links pass its movement to the piston, the fork and the wheel. The manual of this airplane says that a steering bungee connects the pedals to the nose gear, that the pedals turn the wheel about {{fact:steer.bungee_deg}} to each side, and that differential braking then increases the angle up to {{fact:steer.diff_brake_deg}}. The collar lives in mud and water, and its play reaches the pilot as vibration. A shop example: a dry collar groans when turned, so it is cleaned and greased according to the lubrication schedule.",
+ "location_ar": "حول الطرف السفلي لأسطوانة دعامة الأنف، فوق ذراعي منع الدوران مباشرة، تحت مقدمة الطائرة.",
+ "location_en": "Around the lower end of the nose strut cylinder, directly above the torque links, under the nose of the airplane.",
+ "mesh_nodes": [
+  "steering_collar"
+ ],
+ "camera": {
+  "pos": [
+   1.26,
+   0.67,
+   0.39
+  ],
+  "target": [
+   1.51,
+   0.47,
+   0
+  ]
+ },
+ "explode": [
+  -0.0467,
+  0.179,
+  0
+ ],
+ "inspection_ar": [
+  "أدر العجلة باليد يميناً ويساراً والأنف مرفوع: الحركة ناعمة، والطوق لا يهتز على الأسطوانة.",
+  "افحص القرنين والأذنين بحثاً عن شقوق، خصوصاً بعد سحب تجاوز حد الدوران.",
+  "نظف الطوق وشحمه بالمادة والمواعيد المكتوبة في دليل الصيانة."
+ ],
+ "inspection_en": [
+  "Turn the wheel by hand right and left with the nose raised: the movement is smooth and the collar does not rock on the cylinder.",
+  "Inspect the horns and the ears for cracks, especially after a tow that went past the turn limit.",
+  "Clean the collar and grease it with the material and at the intervals written in the maintenance manual."
+ ],
+ "pilot_notes_ar": [
+  "عند السحب لا تتجاوز {{fact:tow.nose_turn_limit}} عن الوسط إلى أي جهة، فالحد يحمي الطوق وما يتصل به.",
+  "إن شعرت بالدواسات ثقيلة أو تتحرك بلا أثر على العجلة أثناء الدرج فتوقف."
+ ],
+ "pilot_notes_en": [
+  "When towing, do not go past {{fact:tow.nose_turn_limit}} from the center to either side; the limit protects the collar and what is connected to it.",
+  "If the pedals feel heavy or move with no effect on the wheel while taxiing, stop."
+ ],
+ "related": [
+  "nose_gear_strut",
+  "steering_rod",
+  "torque_links",
+  "steering_bungee",
+  "shimmy_damper",
+  "nose_strut_cylinder"
+ ],
+ "lessons": [
+  "E057",
+  "E050",
+  "E023",
+  "P026",
+  "P073"
+ ],
+ "facts_used": [
+  "steer.bungee_deg",
+  "steer.diff_brake_deg",
+  "tow.nose_turn_limit"
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-25, 13-29"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 13, p. 13-9 – 13-10"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, p. 7-20"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-10"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 9, 9-4, 9-7"
+  },
+  {
+   "id": "P43D",
+   "loc": "(e)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "في 172S طوق يدور حول الأسطوانة ويحمل قرني التوجيه ومفصل ذراع منع الدوران العليا.",
+   "reason": "بند مفتوح في TODO-VERIFY: لا مصدر عام يحسم هل تُربط الذراع العليا بالأسطوانة أو بطوق التوجيه؛ الفصل الثالث عشر يذكر قرني الدواسات على أسفل الدعامة. يُطابق مع كتالوج القطع."
+  },
+  {
+   "claim_ar": "شكل الطوق والقرنين والأذنين ومكانها كما في المجسم.",
+   "reason": "اختيار في الرسم بلا مصدر عام."
+  }
+ ]
+}

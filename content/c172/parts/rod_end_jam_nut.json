@@ -1,0 +1,101 @@
+{
+ "id": "rod_end_jam_nut",
+ "no": 504,
+ "section": 1,
+ "group": "II",
+ "ata": "27",
+ "name_ar": "صامولة قفل طرف الذراع",
+ "name_en": "Rod end jam nut",
+ "function_ar": "صامولة رقيقة تُشد على القضيب فتقفل طرفه الملولب ويبقى الطول ثابتاً.",
+ "function_en": "A thin nut tightened against the rod; it locks the threaded end, and the length stays fixed.",
+ "description_ar": "صامولة قفل طرف الذراع (Rod end jam nut, ATA 27) لا تحمل القضيب، بل تحرس طوله. طرف القضيب ملولب ليُضبط، وكل ما يدور ليُضبط قد يدور وحده مع الاهتزاز. بعد أن يصل الطول إلى ما يطلبه الدليل تُدار الصامولة على الساق حتى تستند إلى نهاية القضيب وتُشد. عندها تضغط أسنان الساق على أسنان القضيب، فلا يدور أحدهما بلا الآخر. ولو ارتخت لتحرك الطرف قليلاً في كل رحلة، فيتغير وضع الجنيح المحايد وتميل الطائرة إلى جهة. يعرض المجسّم الصامولة على ساق المحمل الأمامي لقضيب الجنيح الأيمن. وتجد القطعة نفسها عند الطرف الآخر وعند كل قضيب ملولب في الطائرة. مثال من الورشة: رسم الفني خطاً رفيعاً من الطلاء يعبر من الصامولة إلى القضيب. بعد شهر نظر طالب فوجد الخط مكسوراً في موضع الالتقاء. عرف العيب قبل أن يلمس مفتاحاً.",
+ "description_en": "The rod end jam nut (ATA 27) does not carry the rod; it guards its length. The end of the rod is threaded so that it can be set, and everything that turns to be set may turn by itself with vibration. When the length is what the manual asks for, the nut is run along the shank until it bears on the end of the rod, and it is tightened. Then the threads of the shank press on the threads of the rod, and neither turns without the other. If it came loose, the end would move a little in every flight, the neutral position of the aileron would change and the airplane would lean to one side. The model shows the nut on the shank of the forward bearing of the right aileron rod. You find the same piece at the other end and at every threaded rod in the airplane. A shop example: the technician drew a thin line of paint across from the nut to the rod. A month later a student looked and found the line broken where the two meet. He knew the fault before he touched a wrench.",
+ "location_ar": "في المجسّم على الساق الملولبة في الطرف الأمامي لقضيب دفع الجنيح الأيمن، بين المحمل والقضيب.",
+ "location_en": "In the model on the threaded shank at the forward end of the right aileron pushrod, between the bearing and the rod.",
+ "mesh_nodes": [
+  "rod_end_jam_nut"
+ ],
+ "camera": {
+  "pos": [
+   -0.3,
+   2.34,
+   4.11
+  ],
+  "target": [
+   -0.46,
+   2.05,
+   3.85
+  ]
+ },
+ "explode": [
+  0.05,
+  0.1,
+  0.04
+ ],
+ "inspection_ar": [
+  "حاول أن تديرها بإصبعك: لا تتحرك.",
+  "انظر إلى خط الطلاء إن وُجد: متصل بين الصامولة والقضيب.",
+  "تأكد أنها مستندة إلى القضيب بلا فراغ بينهما.",
+  "بعد شدها تأكد أن المحمل ما زال في وضعه ولم يدر معها.",
+  "يُضبط الشد بما يقوله دليل الصيانة، ثم يراجعه شخص ثانٍ."
+ ],
+ "inspection_en": [
+  "Try to turn it with your finger: it does not move.",
+  "Look at the line of paint if there is one: unbroken between the nut and the rod.",
+  "Make sure that it bears on the rod with no gap between them.",
+  "After it is tightened make sure that the bearing is still in its position and did not turn with it.",
+  "The tightening is what the maintenance manual says, and then a second person checks it."
+ ],
+ "pilot_notes_ar": [
+  "طائرة بدأت تميل إلى جهة والوقود متوازن تستحق كلمة في سجل الأعطال.",
+  "قارن الجنيحين بالقلابات والعجلة مستوية: يجب أن يكون الجنيحان متماثلين."
+ ],
+ "pilot_notes_en": [
+  "An airplane that has begun to lean to one side with the fuel balanced deserves a line in the defect log.",
+  "Compare the ailerons with the flaps while the wheel is level: the two ailerons must look alike."
+ ],
+ "related": [
+  "aileron_pushrod",
+  "rod_end_bearing",
+  "bellcrank",
+  "aileron",
+  "castle_nut"
+ ],
+ "lessons": [
+  "E053",
+  "E028",
+  "E031",
+  "E048",
+  "E179"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, pp. 2-44 to 2-45, Figure 2-79"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, p. 7-42 (check nut); p. 7-76, Figure 7-71"
+  },
+  {
+   "id": "P43D",
+   "loc": "(f)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "صامولة قفل على الساق الملولبة في قضيب الجنيح.",
+   "reason": "كتب الصيانة العامة تصف هذه القطعة في أنظمة التحكم بالكابلات عموماً، ولا يسميها دليلا هذه الطائرة. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "خط الطلاء بين الصامولة والقضيب.",
+   "reason": "عادة شائعة في الورش، ولا نص عنها في المصادر المفتوحة لهذه القطعة. يراجعه فني."
+  },
+  {
+   "claim_ar": "مثال خط الطلاء المكسور.",
+   "reason": "قصة تعليمية من فهم عام، وليست حادثة موثقة."
+  }
+ ]
+}
