@@ -9342,5 +9342,86 @@
   "loc": "Section 6, p. 6-18 (equipment list, item 11-02-S, paint, overall exterior; arm 95.4 in aft of the datum)",
   "status": "verified",
   "note": "weight of the whole exterior paint of the 172S in the sample equipment list: overall white and the colored stripe decals together"
+ },
+ {
+  "key": "papi.on_path",
+  "value": 3,
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "2-1-2b, FIG 2-1-5, p. 2-1-4; PHAK Chapter 14, Figure 14-30, p. 14-17",
+  "note": "زاوية المسار حين يُرى ضوءان أبيضان وضوءان أحمران في مثال الشكل المطبوع (المسار الشائع). قد تختلف الزاوية من مدرج إلى آخر",
+  "status": "verified"
+ },
+ {
+  "key": "vgsi.obst_side",
+  "value": "±10",
+  "unit": "°",
+  "source_id": "AIM",
+  "loc": "2-1-2a4, p. 2-1-1 (VASI); 2-1-2b, p. 2-1-4 (PAPI)",
+  "note": "الزاوية عن امتداد خط وسط المدرج التي يضمن المؤشر داخلها الابتعاد عن العوائق عادة؛ القيمة نفسها للنوعين",
+  "status": "verified"
+ },
+ {
+  "key": "papi.obst_range",
+  "value": 3.4,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "2-1-2b, p. 2-1-4",
+  "note": "المسافة من عتبة المدرج التي يضمن فيها مسار PAPI الابتعاد عن العوائق عادة، وقد تُقصَّر في مطار معين",
+  "status": "verified"
+ },
+ {
+  "key": "vasi.obst_range",
+  "value": 4,
+  "unit": "NM",
+  "source_id": "AIM",
+  "loc": "2-1-2a4, p. 2-1-1",
+  "note": "المسافة من عتبة المدرج التي يضمن فيها مسار VASI الابتعاد عن العوائق",
+  "status": "verified"
+ },
+ {
+  "key": "aim.climb_report_min",
+  "value": 500,
+  "unit": "ft/min",
+  "source_id": "AIM",
+  "loc": "4-4-10d, Adherence to Clearance, p. 4-4-8",
+  "status": "verified",
+  "note": "أقل معدل صعود أو نزول؛ إن عجز الطيار عنه أخبر المراقب. الصفحة تكتبه: 500 feet a minute"
+ },
+ {
+  "key": "nav3.climb_7k_alt",
+  "value": 7000,
+  "unit": "ft",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Figure 5-7, Time, Fuel and Distance to Climb, p. 5-18",
+  "status": "verified",
+  "note": "ارتفاع ضغطي، وهو أول صف في الجدول ينزل فيه معدل الصعود تحت 500 ft/min"
+ },
+ {
+  "key": "nav3.climb_7k_roc",
+  "value": 455,
+  "unit": "ft/min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 5, Figure 5-7, Time, Fuel and Distance to Climb, p. 5-18",
+  "status": "verified",
+  "note": "معدل الصعود في صف 7000 ft: 2550 lb، القلابات مرفوعة، خانق كامل، حرارة قياسية. الصف السابق 6000 ft يعطي 505"
+ },
+ {
+  "key": "phak.luaw_call_after",
+  "value": 90,
+  "unit": "s",
+  "source_id": "PHAK",
+  "loc": "Chapter 14, ATC Instructions - Line Up and Wait (LUAW), p. 14-35",
+  "status": "verified",
+  "note": "إن لم يصل تصريح الإقلاع خلال هذه المدة من العبارة، يتصل الطيار بالبرج فوراً"
+ },
+ {
+  "key": "aim.luaw_event_after",
+  "value": 2,
+  "unit": "min",
+  "source_id": "AIM",
+  "loc": "5-2-5c, Line Up and Wait (LUAW), Note, p. 5-2-3",
+  "status": "verified",
+  "note": "المدة التي مرت على الأقل بين العبارة والحادثة في الحوادث التي حللتها FAA لطائرات تنتظر على المدرج"
  }
 ]
