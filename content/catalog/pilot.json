@@ -2448,5 +2448,175 @@
   "title_en": "Course, track and heading on the moving map",
   "title_ar": "المسار المطلوب والفعلي والاتجاه على الخريطة",
   "sources_hint": "PHAK ch16, IFH ch5"
+ },
+ {
+  "id": "P246",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 246,
+  "title_en": "Class B airspace",
+  "title_ar": "المجال الجوي Class B",
+  "sources_hint": "PHAK ch15, AIM ch3"
+ },
+ {
+  "id": "P247",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 247,
+  "title_en": "Class C airspace",
+  "title_ar": "المجال الجوي Class C",
+  "sources_hint": "PHAK ch15, AIM ch3"
+ },
+ {
+  "id": "P248",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 248,
+  "title_en": "Class D airspace",
+  "title_ar": "المجال الجوي Class D",
+  "sources_hint": "PHAK ch15, AIM ch3"
+ },
+ {
+  "id": "P249",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 249,
+  "title_en": "Class E airspace and its floors",
+  "title_ar": "المجال الجوي Class E وبداياته",
+  "sources_hint": "PHAK ch15, AIM ch3"
+ },
+ {
+  "id": "P250",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 250,
+  "title_en": "Class G airspace by day and by night",
+  "title_ar": "المجال الجوي Class G نهاراً وليلاً",
+  "sources_hint": "PHAK ch15, AIM ch3"
+ },
+ {
+  "id": "P251",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 251,
+  "title_en": "Special VFR",
+  "title_ar": "الطيران البصري الخاص (Special VFR)",
+  "sources_hint": "AIM ch4"
+ },
+ {
+  "id": "P252",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 252,
+  "title_en": "Prohibited, restricted and military areas",
+  "title_ar": "المناطق المحظورة والمقيدة والعسكرية",
+  "sources_hint": "PHAK ch15, AIM ch3"
+ },
+ {
+  "id": "P253",
+  "track": "pilot",
+  "module": "P25",
+  "module_title_ar": "المجال الجوي طبقة طبقة",
+  "order": 253,
+  "title_en": "Reading a NOTAM and a TFR",
+  "title_ar": "قراءة NOTAM وTFR",
+  "sources_hint": "AIM ch5, AIM ch3"
+ },
+ {
+  "id": "P254",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 254,
+  "title_en": "Choosing a landing field",
+  "title_ar": "اختيار حقل للهبوط",
+  "sources_hint": "AFH ch18"
+ },
+ {
+  "id": "P255",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 255,
+  "title_en": "Ditching",
+  "title_ar": "الهبوط الاضطراري على الماء",
+  "sources_hint": "AFH ch18, AIM ch6"
+ },
+ {
+  "id": "P256",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 256,
+  "title_en": "Rough engine and partial power",
+  "title_ar": "خشونة المحرك والقدرة الجزئية",
+  "sources_hint": "AFH ch18"
+ },
+ {
+  "id": "P257",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 257,
+  "title_en": "A door opens in flight",
+  "title_ar": "انفتاح الباب أثناء الطيران",
+  "sources_hint": "AFH ch18"
+ },
+ {
+  "id": "P258",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 258,
+  "title_en": "Blocked pitot tube or static port",
+  "title_ar": "انسداد أنبوب بيتو أو الفتحة الساكنة",
+  "sources_hint": "PHAK ch8"
+ },
+ {
+  "id": "P259",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 259,
+  "title_en": "Asymmetric flaps",
+  "title_ar": "عدم تماثل القلابات",
+  "sources_hint": "AFH ch18"
+ },
+ {
+  "id": "P260",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 260,
+  "title_en": "Loss of elevator control",
+  "title_ar": "فقدان التحكم بالرافع",
+  "sources_hint": "AFH ch18"
+ },
+ {
+  "id": "P261",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 261,
+  "title_en": "Flying into cloud by mistake",
+  "title_ar": "الدخول إلى الغيوم بالخطأ",
+  "sources_hint": "AFH ch18"
+ },
+ {
+  "id": "P262",
+  "track": "pilot",
+  "module": "P26",
+  "module_title_ar": "الطوارئ بالتفصيل",
+  "order": 262,
+  "title_en": "Birds near the airport",
+  "title_ar": "الطيور قرب المطار",
+  "sources_hint": "AIM ch7"
  }
 ]
