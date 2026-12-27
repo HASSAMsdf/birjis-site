@@ -1,0 +1,309 @@
+{
+ "id": "E264",
+ "track": "engineer",
+ "section": 1,
+ "module": "E29",
+ "order": 264,
+ "title_ar": "التشقق الشعري والخدوش والشقوق في الشبابيك الأكريليك",
+ "title_en": "Crazing, scratches and cracks in acrylic windows",
+ "ata": [
+  "56"
+ ],
+ "level": "beginner",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يميز بين الخدش والتشقق الشعري والشق في نافذة أكريليك",
+  "أن يذكر سببين للتشقق الشعري",
+  "أن يعلل وقوف الشق عند ثقب الإيقاف",
+  "أن يحدد متى لا يُقبل إصلاح في الزجاج الأمامي"
+ ],
+ "objectives_en": [
+  "Tell a scratch, crazing and a crack in an acrylic window apart",
+  "Name two causes of crazing",
+  "Give the reason why a crack stops at a stop hole",
+  "State when a repair in the windshield is not accepted"
+ ],
+ "summary_ar": "ثلاث علامات تلمع في الشمس على شبابيك 172: خدش في السطح، وشبكة شقوق شعرية من مذيب، وشق يمتد من برغي. تتعلم كيف تفرّق بينها، ولماذا يوقف ثقب صغير الشق، ولماذا لا يكفي وحده.",
+ "summary_en": "Three marks shine in the sun on the windows of a 172: a scratch in the surface, a web of crazing from a solvent, and a crack that runs from a screw. You learn how to tell them apart, why a small hole stops a crack, and why it is not enough by itself.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ثلاث علامات لا تتشابه",
+   "heading_en": "Three marks that are not alike",
+   "text": "طالب يفحص سيسنا 172S قبل الطيران، والشمس منخفضة. يرى في الزجاج الأمامي ثلاث علامات: خطاً رفيعاً لامعاً، وبقعة كأنها شبكة عنكبوت، وخطاً ثالثاً يخرج من برغي عند الحافة. كلها تلمع، فهل كلها خدوش؟\n\nلا. الأولى قد يكفيها شمع. والثانية لا يمسحها شيء. والثالثة قد تطول في الطيران القادم. راجع الدرس E043 عن مادة الشبابيك وتركيبها. هنا تتعلم أن تفرّق بين الثلاث، وتعرف ماذا يُفعل لكل واحدة.",
+   "text_en": "A student is checking a Cessna 172S before a flight, and the sun is low. He sees three marks in the windshield: a thin bright line, a patch like a spider's web, and a third line that comes out of a screw at the edge. They all shine, so are they all scratches?\n\nNo. Wax may be enough for the first. Nothing wipes away the second. And the third may grow longer on the next flight. Lesson E043 covers the material of the windows and how they are fitted. Here you learn to tell the three apart, and what is done about each one."
+  },
+  {
+   "type": "text",
+   "heading": "الخدش: أخدود في السطح",
+   "heading_en": "A scratch: a groove in the surface",
+   "text": "الخدش أخدود حفره شيء صلب جاء من الخارج، مثل حبة غبار تحت قماش جاف. يبقى في السطح ولا يخترق السماكة. وأول ضرره أنه يبعثر الضوء أمام عينك.\n\nالشبابيك من الأكريليك (Acrylic)، وهو بلاستيك شفاف (Transparent plastic) ألين من الزجاج. الخدش الدقيق تملؤه طبقة شمع رقيقة فيقل لمعانه. والخدش الأعمق قد يُلمّع بمادة يسميها دليل الطائرة. لكن لا تطل الفرك في مكان واحد: الحرارة تلين السطح، فتبقى بقعة تشوّه الصورة. ولا تصنفر الزجاج الأمامي صنفرة تفسد الرؤية من خلاله.",
+   "text_en": "A scratch is a groove cut by something hard that came from outside, such as a grain of dust under a dry cloth. It stays in the surface and does not go through the thickness. The first harm it does is to scatter light in front of your eyes.\n\nThe windows are made of acrylic, a transparent plastic that is softer than glass. A thin coat of wax fills a fine scratch, and it shines less. A deeper one may be polished with a material that the aircraft's manual names. But do not rub one place for long: the heat softens the surface, and a spot is left that distorts the picture. And do not sand the windshield in any way that spoils the view through it."
+  },
+  {
+   "type": "text",
+   "heading": "التشقق الشعري: ضرر من مادة أو من إجهاد",
+   "heading_en": "Crazing: damage from a substance or from stress",
+   "text": "التشقق الشعري (Crazing)، ويسميه عنوان الدرس «التشعر»، شقوق دقيقة كثيرة متجاورة في سطح البلاستيك. لم يحفرها شيء. لها سببان يذكرهما كتاب هيكل الطائرة:\n\nالأول مادة تهاجم البلاستيك: الوقود، والكحول، والأسيتون، ومرققات الطلاء، وبخاخ تنظيف الزجاج، وسائل إزالة الجليد. والثاني إجهاد زائد في السطح، كلوح ثُني على البارد أكثر مما يحتمل.\n\nوحتى الغطاء قد يسببه: غطاء يلامس الزجاج قد يمتص رطوبة الهواء ويطلق أبخرة ضارة. والشمع لا يعالج هذه الشبكة، لأنها شقوق في المادة لا وسخ عليها.",
+   "text_en": "Crazing is a crowd of many tiny cracks side by side in the surface of the plastic. Nothing cut them. The airframe handbook gives two causes for it:\n\nThe first is a substance that attacks the plastic: gasoline, alcohol, acetone, paint thinners, window cleaning spray and deicing fluid. The second is too much stress in the surface, as in a sheet that was bent cold farther than it can take.\n\nEven a cover can cause it: a cover that touches the windshield may take up moisture from the air and give off harmful vapors. Wax does not cure this web, because it is made of cracks in the material, not of dirt on it."
+  },
+  {
+   "type": "text",
+   "heading": "الشق: يدخل السماكة ويطول",
+   "heading_en": "A crack: it goes into the thickness and grows",
+   "text": "يبدأ الشق غالباً من حافة أو من ثقب برغي، حيث يضغط المعدن على البلاستيك. وقد يقطع السماكة كلها.\n\nوخطره في طرفه. كل شد في اللوح يصل إلى الشق فيلتف حوله، ويتجمع عند الطرف الحاد. يسمى هذا تركيز الإجهاد (Stress concentration). والمادة هناك تنفتح أكثر فيطول الشق.",
+   "text_en": "A crack usually starts at an edge or at a screw hole, where the metal presses on the plastic. It may cut through the whole thickness.\n\nIts danger is at its end. Every pull in the pane reaches the crack, turns round it, and crowds at the sharp end. This is called stress concentration. There the material opens a little more, and the crack grows longer."
+  },
+  {
+   "type": "text",
+   "heading": "فكرة ثقب الإيقاف",
+   "heading_en": "The idea of the stop hole",
+   "text": "عند أول ظهور للشق يذكر الكتاب حلاً بسيطاً: ثقب صغير عند طرفه تماماً. هذا ثقب إيقاف الشق (Stop drilling). الطرف الحاد صار حافة مستديرة، فتوزع الإجهاد على مساحة أوسع، ووقف الشق.\n\nالفكرة نفسها في المعدن في الدرس E244. لكن الأكريليك يحتاج مثقاباً مشحوذاً له، يكشط المادة كشطاً ولا يقطعها. وهو لا ينقل الحرارة جيداً، فقد يسخن ويلين حول الثقب.\n\nوالثقب حل مؤقت حتى يُستبدل اللوح أو يُصلح إصلاحاً أدوم. ولا يكون أي إصلاح في خط نظر الطيار عند الهبوط أو في الطيران العادي. واللوح المرقّع لا يساوي الجديد، لا في وضوحه ولا في متانته. لذلك يُستبدل الزجاج المتضرر في أغلب الأحوال.",
+   "text_en": "At the first sign of a crack the handbook gives a simple measure: a small hole exactly at its end. This is stop drilling. The sharp end has become a round edge, so the stress is spread over a wider area, and the crack stops.\n\nIt is the same idea as for metal in lesson E244. But acrylic needs a drill ground for it, one that scrapes the material and does not cut it. It carries heat away poorly, so it may heat up and soften round the hole.\n\nThe hole is a temporary measure, until the pane is replaced or given a more lasting repair. No repair may be in the pilot's line of vision during landing or normal flight. And a patched pane is not the equal of a new one, neither in clearness nor in strength. That is why damaged windows are replaced in most cases."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "pane_flaws",
+   "caption": "لوح واحد أمام شمس منخفضة، وتحته مقطع في سماكته عند الخط المتقطع. الأعماق مكبّرة.",
+   "caption_en": "One pane in front of a low sun, and below it a cut through its thickness at the dashed line. The depths are enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "خدش: أخدود في السطح يبعثر الضوء. إن كان دقيقاً ملأته طبقة شمع رقيقة، فمر الضوء مستقيماً.",
+     "text_en": "A scratch: a groove in the surface that scatters the light. If it is fine, a thin coat of wax fills it, and the light passes straight."
+    },
+    {
+     "at": 0.185,
+     "show": 0.38,
+     "text": "قماش عليه كحول. لم يحفر شيئاً، لكن المادة تفككت في شقوق دقيقة كثيرة. هذا تشقق شعري، ولا يعالجه شمع.",
+     "text_en": "A cloth with alcohol. It cut nothing, but the material broke up into many fine fissures. This is crazing, and wax does not cure it."
+    },
+    {
+     "at": 0.4,
+     "show": 0.635,
+     "text": "شق من ثقب برغي. يخترق السماكة كلها. خطوط الشد تلتف حوله وتتجمع عند طرفه الحاد، فيطول مع كل شدة.",
+     "text_en": "A crack from a screw hole. It goes through the whole thickness. The lines of pull turn round it and crowd at its sharp end, so it grows with each pull."
+    },
+    {
+     "at": 0.645,
+     "show": 0.84,
+     "text": "ثقب صغير عند الطرف تماماً. الخطوط تتوزع حول حافته المستديرة، فيقف الشق مع أن الشد مستمر.",
+     "text_en": "A small hole exactly at the end. The lines spread round its round edge, and the crack stops although the pull goes on."
+    },
+    {
+     "at": 0.855,
+     "show": 0.98,
+     "text": "نزلت الشمس. الخدش المشمّع يكاد يختفي، والشبكة تلمع أمام المدرج، والشق وثقبه باقيان. دليل الصيانة يقرر، والأغلب استبدال اللوح.",
+     "text_en": "The sun has gone lower. The waxed scratch is almost gone, the web shines in front of the runway, and the crack and its hole remain. The maintenance manual decides, and most often the pane is replaced."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "أربعة أسئلة لكل علامة",
+   "title_en": "Four questions for each mark",
+   "items": [
+    "هل هي وسخ؟ اغسل بماء كثير وصابون معتدل، بيدك أو بقماش ناعم نظيف، ثم انظر من جديد. الترتيب الكامل في E167.",
+    "ما شكلها؟ أخدود واحد، أم شبكة، أم خط يبدأ من ثقب أو حافة؟",
+    "هل تمر في خط نظر الطيار؟ ما يحجب الرؤية لا يُقبل، وقد تُقبل بعض الأضرار عند الحافة.",
+    "هل طالت منذ آخر فحص؟ قارنها بصورتها وطولها في السجل."
+   ],
+   "items_en": [
+    "Is it dirt? Wash with plenty of water and mild soap, with your hand or a clean soft cloth, then look again. The full order is in E167.",
+    "What is its shape: one groove, a web, or a line that starts at a hole or an edge?",
+    "Is it in the pilot's line of vision? What blocks the view is not accepted, while some kinds of damage may be accepted at the edge.",
+    "Has it grown since the last inspection? Compare it with its picture and its length in the record."
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الزجاج الأمامي ونافذة الباب والنوافذ الخلفية، وكلها تُفحص بالأسئلة نفسها",
+   "label_en": "Show on the aircraft: the windshield, the door window and the rear windows, all checked with the same questions",
+   "parts": [
+    "windshield",
+    "door_window",
+    "rear_side_window",
+    "rear_window"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "سائل لا يلمس الشباك",
+   "title_en": "A liquid that must not touch the window",
+   "text": "دليل المعلومات لطائرة 172S يحذر من سوائل تهاجم بلاستيك الشبابيك وقد تسبب التشقق الشعري، ومنها البنزين والكحول والأسيتون ومنظف الزجاج. وقد يصل السائل من عمل قريب: كحول يذيب الصقيع عن الجناح، أو مزيل طلاء على السقف. غطِّ الشبابيك قبل أن تبدأ. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "The information manual of the 172S warns about liquids that attack the plastic of the windows and may make it craze, among them gasoline, alcohol, acetone and glass cleaner. The liquid may also come from work nearby: alcohol that melts frost on the wing, or paint stripper on the roof. Cover the windows before you start. This lesson is for educational use only."
+  },
+  {
+   "type": "check",
+   "q_ar": "في نافذة الباب شبكة لامعة لم تكن موجودة الشهر الماضي، ولا أثر لأي احتكاك. ماذا تسأل أولاً؟",
+   "q_en": "In the door window there is a shining web that was not there last month, and no trace of rubbing. What do you ask first?",
+   "a_ar": "بأي سائل نُظفت، وهل عمل أحد بمذيب أو كحول قربها. هذا شكل التشقق الشعري. لا ينفعه التلميع، فأسجله ويقيّمه الفني بدليل الصيانة.",
+   "a_en": "What liquid it was cleaned with, and whether anybody worked with a solvent or alcohol near it. This is what crazing looks like. Polishing does not help it, so I record it, and the mechanic judges it with the maintenance manual."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: تلميع التشقق الشعري كأنه خدوش. تفرك طويلاً، ويسخن السطح، ولا تذهب الشبكة.\n\nثانياً: ثقب الشق قبل طرفه. يبقى الطرف الحاد خلف الثقب، فيكمل الشق.\n\nثالثاً: عدّ الثقب نهاية العمل. الشق ما زال هناك، واللوح ينتظر قراراً.\n\nرابعاً: شد براغي الإطار حول الشق حتى يبدو مغلقاً. الضغط الزائد من أسباب الشقوق.",
+   "text_en": "First: polishing crazing as if it were scratches. You rub for long, the surface heats up, and the web does not go.\n\nSecond: drilling the crack short of its end. The sharp end is left beyond the hole, and the crack goes on.\n\nThird: taking the hole for the end of the job. The crack is still there, and the pane is waiting for a decision.\n\nFourth: tightening the frame screws round the crack until it looks closed. Too much pressure is one of the causes of cracks."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الخدش أخدود في السطح، والتشقق الشعري شبكة من سائل أو إجهاد، والشق يدخل السماكة ويطول من طرفه. ثقب الإيقاف يوزع الإجهاد ويكسب وقتاً، ولا يعيد اللوح سليماً. نظّف بالماء، وأبعد المذيبات، واسأل عن خط النظر، واترك الحد لدليل الصيانة.",
+   "text_en": "A scratch is a groove in the surface, crazing is a web made by a liquid or by stress, and a crack goes into the thickness and grows from its end. A stop hole spreads the stress and gains time, and does not make the pane sound again. Clean with water, keep solvents away, ask about the line of vision, and leave the limit to the maintenance manual."
+  }
+ ],
+ "key_terms": [
+  "crazing",
+  "acrylic",
+  "transparent_plastic",
+  "windshield",
+  "stress_concentration",
+  "stop_drilling",
+  "windshield_wax",
+  "stress"
+ ],
+ "facts_used": [],
+ "parts": [
+  "windshield",
+  "door_window",
+  "rear_side_window",
+  "rear_window"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يميز الشق عن الخدش؟",
+   "q_en": "What sets a crack apart from a scratch?",
+   "choices_ar": [
+    "الشق يلمع والخدش لا يلمع",
+    "الشق قد يخترق السماكة ويطول من طرفه",
+    "الشق يظهر في الزجاج الأمامي فقط",
+    "الشق يُعالج بالشمع"
+   ],
+   "choices_en": [
+    "A crack shines and a scratch does not",
+    "A crack may go through the thickness and grow from its end",
+    "A crack appears only in the windshield",
+    "A crack is cured with wax"
+   ],
+   "answer": 1,
+   "explain_ar": "الخدش أخدود في السطح. أما الشق فيدخل السماكة، ويتجمع الإجهاد عند طرفه الحاد فيطول.",
+   "explain_en": "A scratch is a groove in the surface. A crack goes into the thickness, and stress crowds at its sharp end, so it grows."
+  },
+  {
+   "q_ar": "ظهرت على نافذة شبكة شقوق دقيقة بعد مسحها بالكحول. ما هذه؟",
+   "q_en": "A web of fine cracks appears on a window after it was wiped with alcohol. What is it?",
+   "choices_ar": [
+    "خدوش من القماش",
+    "بقايا صابون",
+    "شحنة ساكنة",
+    "تشقق شعري سببه المذيب"
+   ],
+   "choices_en": [
+    "Scratches from the cloth",
+    "Soap that was left behind",
+    "A static charge",
+    "Crazing caused by the solvent"
+   ],
+   "answer": 3,
+   "explain_ar": "الكحول من المواد التي تهاجم الأكريليك. الضرر في المادة نفسها.",
+   "explain_en": "Alcohol is one of the substances that attack acrylic. The damage is in the material itself."
+  },
+  {
+   "q_ar": "لماذا يقف الشق عند ثقب صغير في طرفه؟",
+   "q_en": "Why does a crack stop at a small hole at its end?",
+   "choices_ar": [
+    "لأن الحافة المستديرة توزع الإجهاد على مساحة أوسع",
+    "لأن الثقب يخفف وزن اللوح",
+    "لأن الثقب يبرّد البلاستيك",
+    "لأن الهواء يمر منه فيقل الضغط"
+   ],
+   "choices_en": [
+    "Because the round edge spreads the stress over a wider area",
+    "Because the hole makes the pane lighter",
+    "Because the hole cools the plastic",
+    "Because air passes through it and the pressure falls"
+   ],
+   "answer": 0,
+   "explain_ar": "الطرف الحاد يجمع الإجهاد في نقطة. الثقب يزيل هذه النقطة.",
+   "explain_en": "The sharp end gathers the stress at a point. The hole takes that point away."
+  },
+  {
+   "q_ar": "شق صغير في وسط الزجاج الأمامي، أمام عيني الطيار تماماً. ما الأقرب إلى الصواب؟",
+   "q_en": "There is a small crack in the middle of the windshield, right in front of the pilot's eyes. What is closest to right?",
+   "choices_ar": [
+    "ثقب إيقاف ثم طيران دون تسجيل",
+    "ملء الشق بالشمع",
+    "لا تطير، وسجّله. الإصلاح لا يكون في خط النظر، فالأغلب استبدال اللوح",
+    "تلميعه حتى يختفي"
+   ],
+   "choices_en": [
+    "A stop hole, then flying with no record",
+    "Filling the crack with wax",
+    "Do not fly, and record it. A repair does not belong in the line of vision, so the pane is most likely replaced",
+    "Polishing it until it disappears"
+   ],
+   "answer": 2,
+   "explain_ar": "الإصلاح في خط نظر الطيار غير مقبول، والقرار من دليل الصيانة.",
+   "explain_en": "A repair in the pilot's line of vision is not accepted, and the decision comes from the maintenance manual."
+  },
+  {
+   "q_ar": "ماذا يحدث إن لمّعت بقعة واحدة من الأكريليك طويلاً؟",
+   "q_en": "What happens if you polish one spot of acrylic for a long time?",
+   "choices_ar": [
+    "تصير أصلب",
+    "تتآكل كالمعدن",
+    "تلين بالحرارة فتتشوه الصورة من خلالها",
+    "لا شيء، فالمادة لا تتأثر بالحرارة"
+   ],
+   "choices_en": [
+    "It becomes harder",
+    "It corrodes like metal",
+    "The heat softens it, and the picture through it is distorted",
+    "Nothing, because heat has no effect on the material"
+   ],
+   "answer": 2,
+   "explain_ar": "الأكريليك يلين بالحرارة، والاحتكاك يصنع حرارة كافية.",
+   "explain_en": "Acrylic softens with heat, and rubbing makes enough of it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 7, p. 7-53 (acrylic is a thermoplastic; damage that obstructs the pilots' vision), p. 7-54 (cold bending and crazing), p. 7-55 (drilling acrylic), p. 7-56 with fig. 7-93 (repair or replace, stop holes, cleaning, forbidden liquids), p. 7-57 (dry cloth, wax, polishing heat)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 3, p. 3-19 and 3-20 with fig. 3-21 (stop drilling, repairs not in the line of vision), p. 3-21 (cleaning and polishing), p. 3-22 (too much pressure from the fastenings), p. 3-23 (windows of nonpressurized airplanes: usually replaced, stop drilling, no sanding that harms the view), p. 3-24 (wax fills minute scratches; covers, vapors and crazing)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, p. 8-23 and 8-24 (windshield and windows: liquids that attack the plastic, wax, canvas cover)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الشق يبدأ غالباً من حافة أو من ثقب برغي.",
+   "reason": "AF p. 7-56 speaks of cracks at any hole or tear, and AC 43.13 p. 3-22 of panels under pressure from their fastenings; that it is the usual place is taken from lesson E043."
+  },
+  {
+   "claim_ar": "مزيل الطلاء والكحول قد يصلان إلى الشبابيك من عمل قريب.",
+   "reason": "The liquids are in the lists of AF p. 7-56 and of the information manual; the examples of nearby work come from lesson E167."
+  },
+  {
+   "claim_ar": "الشمع لا يعالج التشقق الشعري.",
+   "reason": "A deduction: AC 43.13 p. 3-24 says that a thin coat of wax fills minute scratches, and neither handbook offers wax or polishing for crazing."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

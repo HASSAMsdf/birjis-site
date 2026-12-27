@@ -1,0 +1,325 @@
+{
+ "id": "E263",
+ "track": "engineer",
+ "section": 1,
+ "module": "E29",
+ "order": 263,
+ "title_ar": "طبقة الأساس وطبقة الطلاء الأخيرة",
+ "title_en": "Primer and topcoat",
+ "ata": [
+  "51"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميز عمل الطلاء الأساسي من عمل الطلاء النهائي",
+  "أن يفحص نظافة السطح بالماء قبل الطلاء",
+  "أن يعلل سقوط الطلاء عن سطح بقي عليه دهن",
+  "أن يعلل فحص موازنة سطح التحكم بعد طلائه"
+ ],
+ "objectives_en": [
+  "Tell the job of the primer from the job of the topcoat",
+  "Check with water that a surface is clean before painting",
+  "Give the reason why paint comes off a surface that is still greasy",
+  "Give the reason for checking the balance of a control surface after it is painted"
+ ],
+ "summary_ar": "طلاء لامع يقشر عن معدن نظيف المظهر. تعرف ماذا يفعل الطلاء الأساسي وماذا يفعل الطلاء النهائي، وكيف يكشف الماء دهناً لا تراه، ولماذا يغيّر الطلاء وزن الطائرة ويستوجب فحص موازنة الجنيح ودفة الارتفاع.",
+ "summary_en": "A glossy paint peels off metal that looked clean. You learn what the primer does and what the topcoat does, how water shows grease that you cannot see, and why paint changes the weight of the aircraft and calls for a balance check of the ailerons and the elevator.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "الطلاء الجيد الذي سقط",
+   "heading_en": "The good paint that fell off",
+   "text": "اشترى مالك طائرة أغلى طلاء لامع، وطلى به لوحاً على الجناح. بعد أسابيع رفع الهواء حافة منه، فانقشرت قطعة كاملة، وتحتها معدن يلمع. لم يكن العيب في الطلاء اللامع، بل فيما تحته.\n\nعرّفك الدرس E046 على نظام التشطيب وعيوبه. هنا تنظر عن قرب إلى طبقتين فيه: الأساس الذي لا يراه أحد، والطبقة الأخيرة التي يراها الجميع. ما عمل كل منهما؟ وما الذي يجعلهما تمسكان؟",
+   "text_en": "An owner bought the most expensive glossy paint and painted a panel on the wing with it. Weeks later the airflow lifted an edge, and a whole piece peeled off, with shining metal under it. The fault was not in the glossy paint but in what was beneath it.\n\nLesson E046 introduced the finish system and its defects. Here you look closely at two of its layers: the base that nobody sees, and the last coat that everybody sees. What does each one do? And what makes them hold?"
+  },
+  {
+   "type": "text",
+   "heading": "الطلاء الأساسي: يمسك ويحمي",
+   "heading_en": "The primer: it holds and protects",
+   "text": "الطلاء الأساسي (Primer) هو قاعدة التشطيب كله. له ثلاثة أعمال. يلتصق بالمعدن. ويمنع التآكل، لأن فيه مواد تُضحّى قبل المعدن أو تجعل سطحه خاملاً حين تصل الرطوبة. ويعطي الطبقة التالية سطحاً تتمسك به.\n\nشكله مطفأ بلا لمعان، ولا يصلح أن يكون آخر طبقة. ولأنه يختفي تحت اللون، يستهين به كثيرون. لكن الذي يقشر معه الطلاء كله هو الأساس الضعيف.",
+   "text_en": "The primer is the foundation of the whole finish. It has three jobs. It bonds to the metal. It holds corrosion back, because it contains substances that are given up before the metal, or that make its surface passive when moisture arrives. And it gives the next coat a surface to hold on to.\n\nIt is flat, with no gloss, and it is not fit to be the last coat. Because it disappears under the color, many people think little of it. But when all the paint peels, it is a weak base that lets it go."
+  },
+  {
+   "type": "text",
+   "heading": "الطلاء النهائي: يواجه الطقس",
+   "heading_en": "The topcoat: it faces the weather",
+   "text": "الطلاء النهائي (Topcoat) هو الدرع الخارجي. يتكون الطلاء من ثلاثة أشياء: راتنج يصنع الغشاء، وصباغ (Pigment) يعطي اللون، ومذيب يخففه حتى يمكن رشه ثم يتبخر.\n\nعمله أن يبعد عن الأساس والمعدن ما يهاجمهما: الشمس، والماء، والسوائل، والاحتكاك. وطلاء البولي يوريثان معروف بأنه يقاوم الأشعة فوق البنفسجية والمواد الكيميائية والخدش. وسطحه الأملس لا يمسك الأوساخ والزيت بسهولة، فيسهل غسله. لكنه ليس ضماناً: عرفت من E261 أن التآكل الخيطي يمشي تحته أيضاً.\n\nلا تحل طبقة محل الأخرى. أساس بلا طبقة نهائية يضعف في الطقس، وطبقة نهائية بلا أساس تتمسك بضعف.",
+   "text_en": "The topcoat is the outer shield. A paint is made of three things: a resin that makes the film, a pigment that gives the color, and a solvent that thins it so that it can be sprayed and then evaporates.\n\nIts job is to keep away from the primer and the metal what attacks them: sun, water, fluids and rubbing. Polyurethane paint is known for resisting ultraviolet rays, chemicals and scratches. Its smooth surface does not hold dirt and oil easily, so it is easy to wash. But it is no guarantee: you know from E261 that filiform corrosion creeps under it too.\n\nNeither layer replaces the other. A primer without a topcoat weakens in the weather, and a topcoat without a primer holds on poorly."
+  },
+  {
+   "type": "text",
+   "heading": "السؤال قبل أول طبقة: هل السطح نظيف؟",
+   "heading_en": "The question before the first coat: is the surface clean?",
+   "text": "أهم جزء في الطلاء هو تجهيز السطح، وهو أطول من الرش نفسه. بصمة إصبع أو أثر شمع لا تراه يكفي ليمنع الالتصاق (Adhesion).\n\nالماء يكشفه لك. اسكب ماءً نظيفاً على السطح وراقبه. إن تجمع قطرات، أو انفتحت في الغشاء فجوات، فهناك دهن. وإن انبسط غشاءً واحداً متصلاً، فالسطح نظيف. يسمى هذا اختبار انكسار غشاء الماء (Water break test).\n\nبعده يأتي طلاء التحويل الكيميائي (Conversion coating) الذي عرفته في E033 وE262، ثم يجف السطح تماماً، ثم الطلاء الأساسي بأسرع ما يمكن، قبل أن يتسخ السطح من جديد.",
+   "text_en": "The most important part of painting is preparing the surface, and it takes longer than the spraying itself. A fingerprint or a trace of wax that you cannot see is enough to stop the adhesion.\n\nWater shows it to you. Pour clean water over the surface and watch. If it gathers in beads, or if gaps open in the film, there is grease. If it spreads in one unbroken film, the surface is clean. This is called the water break test.\n\nAfter it comes the chemical conversion coating that you know from E033 and E262. Then the surface dries completely, and the primer goes on as soon as possible, before the surface gets dirty again."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "paint_grip",
+   "caption": "لوح ألومنيوم واحد، بقي على نصفه دهن. كل طبقة تقف قبل نهاية التي تحتها حتى تراها كلها. السماكات مكبّرة.",
+   "caption_en": "One aluminum panel with grease left on half of it. Each coat stops before the end of the one below, so that you see them all. The thicknesses are enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.155,
+     "text": "ماء نظيف على المعدن. على النصف الأيسر يتجمع قطرات، فهناك دهن. وعلى الأيمن ينبسط غشاءً متصلاً.",
+     "text_en": "Clean water on the metal. On the left half it gathers in beads, so there is grease. On the right it spreads in an unbroken film."
+    },
+    {
+     "at": 0.165,
+     "show": 0.3,
+     "text": "طلاء التحويل يغطي المعدن النظيف بطبقة رقيقة جداً، ولا يأخذ على بقع الدهن.",
+     "text_en": "The conversion coating covers the clean metal with a very thin layer, and does not take on the spots of grease."
+    },
+    {
+     "at": 0.31,
+     "show": 0.44,
+     "text": "ثم الطلاء الأساسي، مطفأ بلا لمعان: يلتصق بما تحته، ويمنع التآكل، ويعطي مقبضاً لما فوقه.",
+     "text_en": "Then the primer, flat with no gloss: it bonds to what is below, holds corrosion back, and gives a grip to what is above."
+    },
+    {
+     "at": 0.455,
+     "show": 0.7,
+     "text": "ثم الطلاء النهائي اللامع: يصد الشمس والمطر عن الطبقات التي تحته. الآن يبدو النصفان متشابهين.",
+     "text_en": "Then the glossy topcoat: it turns sun and rain away from the layers below. Now the two halves look alike."
+    },
+    {
+     "at": 0.735,
+     "show": 0.98,
+     "text": "يمر الهواء. فوق الدهن ينفصل الأساس والنهائي معاً عن المعدن، وعلى النصف النظيف تبقى كل طبقة ممسكة بالتي تحتها.",
+     "text_en": "The airflow passes. Over the grease the primer and the topcoat come off the metal together, and on the clean half each layer still holds the one below."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "نظام واحد ووقت محدد",
+   "heading_en": "One system and a set time",
+   "text": "اختر الطبقات كلها من نظام واحد متوافق، وخذ أزمنته من ورقة بيانات المنتج. فليس كل أساس يناسب كل طبقة نهائية: ينبه كتاب هيكل الطائرة إلى أن أساس كرومات الزنك لا يوضع تحت البولي يوريثان.\n\nوبين الطبقتين مهلة. إن رششت الطبقة النهائية ضمنها، تماسكت الطبقتان. وإن فاتت، فقد يلزم أن تخشّن سطح الأساس قليلاً قبل أن تكمل. وإن ظهر ضعف التصاق بعد ذلك كله، فلا علاج له بطبقة فوقه: يُزال الطلاء كله من المكان، ويُعرف السبب، ثم يبدأ العمل من أوله.",
+   "text_en": "Choose all the coats from one system whose parts go together, and take its times from the product data sheet. Not every primer suits every topcoat: the airframe handbook warns that a zinc chromate primer does not go under polyurethane.\n\nThere is a time window between the two coats. If you spray the topcoat inside it, the two coats bond. If it has passed, the primer may have to be roughened a little before you go on. And if poor adhesion shows after all this, no coat on top will cure it: all the paint comes off the area, the cause is found, and the work starts from the beginning."
+  },
+  {
+   "type": "text",
+   "heading": "الطلاء وزن، ومكانه مهم",
+   "heading_en": "Paint is weight, and its place matters",
+   "text": "في قائمة معدات سيسنا 172S في دليل المعلومات بند اسمه الطلاء الخارجي. وزنه {{fact:paint.exterior_weight}}، وذراعه أبعد إلى الخلف من الحد الخلفي لمركز الثقل. فمن يضيف طبقة فوق القديمة على الطائرة كلها يزيد وزنها ويزيح مركز ثقلها إلى الخلف. لهذا يُحدَّث سجل الوزن، كما في E022.\n\nوأدق مكان هو سطح التحكم. أغلب مساحة الجنيح أو دفة الارتفاع خلف خط المفصلة، فأغلب وزن الطلاء هناك أيضاً. رأيت في الدرس E046 كيف يصير السطح ثقيل الحافة الخلفية، وكيف يقود ذلك إلى الرفرفة (Flutter). لذلك تُفحص موازنة كل سطح تحكم بعد طلائه، بطريقة دليل الصيانة وحدوده.",
+   "text_en": "The equipment list of the Cessna 172S in the information manual has an item called exterior paint. It weighs {{fact:paint.exterior_weight}}, and its arm is farther aft than the aft limit of the center of gravity. So a new coat over the old one on the whole aircraft makes it heavier and moves its center of gravity aft. That is why the weight record is updated, as in E022.\n\nThe most delicate place is a control surface. Most of the area of an aileron or an elevator is behind the hinge line, so most of the weight of the paint is there too. In lesson E046 you saw how the surface becomes trailing-edge heavy, and how that leads to flutter. So the balance of every control surface is checked after it is painted, by the method and the limits of the maintenance manual."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: قشرة الجنيح ودفة الارتفاع التي تُفحص موازنتها بعد الطلاء، وثقل موازنة الجنيح أمام المفصلة",
+   "label_en": "Show on the aircraft: the aileron and elevator skins, whose balance is checked after painting, and the aileron balance weight ahead of the hinge",
+   "parts": [
+    "aileron_skin",
+    "elevator_skin",
+    "aileron_balance_weight",
+    "wing_skin"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن ترش لوحاً صغيراً",
+   "title_en": "Before you spray a small panel",
+   "items": [
+    "اقرأ دليل الصيانة وورقة بيانات المنتج: أي أساس، وأي طبقة نهائية، وأي مهلة بينهما.",
+    "غطِّ الشبابيك وفتحات الضغط الساكن وأنبوب بيتو وفتحات التصريف.",
+    "نظّف، ثم اشطف، ثم اختبر بالماء. كرر حتى ترى غشاءً متصلاً.",
+    "اشطف الوصلات المخفية جيداً. ما يبقى فيها من محلول التجهيز يبدأ منه تآكل.",
+    "ضع الأساس بطبقات خفيفة، ثم الطبقة النهائية ضمن المهلة.",
+    "أزل الأغطية كلها، وتأكد أن الفتحات سالكة، وسجّل ما وضعته."
+   ],
+   "items_en": [
+    "Read the maintenance manual and the product data sheet: which primer, which topcoat, and what time between them.",
+    "Cover the windows, the static ports, the pitot tube and the drain holes.",
+    "Clean, rinse, and then test with water. Repeat until you see an unbroken film.",
+    "Rinse the hidden joints well. Any preparation solution left in them starts corrosion.",
+    "Apply the primer in light coats, then the topcoat inside the time window.",
+    "Take off all the covers, make sure that the openings are clear, and record what you applied."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "رمز الطلاء على قائم الباب",
+   "title_en": "The paint code on the doorpost",
+   "text": "يذكر دليل المعلومات لوحة صغيرة أسفل قائم الباب الأمامي الأيسر، عليها رمز الطلاء الخارجي للطائرة. ابدأ منها ومن كتالوج القطع حين تحتاج لوناً لإصلاح صغير، ولا تختر اللون بالنظر.",
+   "text_en": "The information manual mentions a small plate low on the left forward doorpost that carries the code of the airplane's exterior paint. Start from it and from the parts catalog when you need a color for a small repair, and do not choose the color by eye."
+  },
+  {
+   "type": "check",
+   "q_ar": "لوح جديد أساسه ممتاز، لكن أحداً مسحه بقماشة فيها شمع قبل الطبقة النهائية. ماذا تتوقع؟",
+   "q_en": "A new panel has an excellent primer, but somebody wiped it with a cloth that had wax on it before the topcoat. What do you expect?",
+   "a_ar": "ضعف التصاق بين الطبقتين. الأساس يبقى على المعدن، والطبقة النهائية تنفصل عنه، أو تظهر فيها عين السمكة (Fisheye)، أي حفر صغيرة ذكرها الدرس E046. الأساس نفسه يحتاج سطحاً نظيفاً فوقه أيضاً.",
+   "a_en": "Poor adhesion between the two coats. The primer stays on the metal, and the topcoat comes off it or shows fisheyes, the small craters named in lesson E046. A primer needs a clean surface on top of it too."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: لمس السطح باليد بعد تنظيفه.\n\nثانياً: ترك الأساس وحده لأيام في الشمس والمطر، ثم الطلاء فوقه دون سؤال.\n\nثالثاً: خلط أساس من نظام مع طبقة نهائية من نظام آخر.\n\nرابعاً: علاج القشور بطبقة جديدة فوقها.\n\nخامساً: طلاء الجنيح أو دفة الارتفاع كأنه لوح عادي، دون فحص موازنته.",
+   "text_en": "First: touching the surface with your hand after cleaning it.\n\nSecond: leaving the primer alone for days in sun and rain, then painting over it without asking.\n\nThird: mixing the primer of one system with the topcoat of another.\n\nFourth: treating peeling with a new coat on top.\n\nFifth: painting an aileron or an elevator like an ordinary panel, without checking its balance."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الأساس يمسك بالمعدن ويمنع التآكل، والطبقة النهائية تصد الطقس وتعطي اللون. وكلاهما يسقط إن بقي تحته دهن. اختبر بالماء، واعمل بنظام واحد وضمن مهلته. وتذكر أن الطلاء وزن: يُسجل على الطائرة، ويُفحص على كل سطح تحكم.",
+   "text_en": "The primer holds the metal and keeps corrosion back, and the topcoat turns away the weather and gives the color. Both come off if grease is left beneath them. Test with water, and work with one system inside its time window. And remember that paint is weight: it is recorded for the aircraft, and checked on every control surface."
+  }
+ ],
+ "key_terms": [
+  "primer",
+  "topcoat",
+  "conversion_coating",
+  "paint_adhesion",
+  "water_break_test",
+  "pigment",
+  "polyurethane_finish",
+  "hinge_line",
+  "static_balance",
+  "flutter",
+  "weight_and_balance"
+ ],
+ "facts_used": [
+  "paint.exterior_weight"
+ ],
+ "parts": [
+  "aileron_skin",
+  "elevator_skin",
+  "aileron_balance_weight",
+  "wing_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما عمل الطلاء الأساسي؟",
+   "q_en": "What is the job of the primer?",
+   "choices_ar": [
+    "يعطي اللون واللمعان الأخير",
+    "يجعل السطح أثقل حتى لا يهتز",
+    "يغني عن تنظيف المعدن",
+    "يلتصق بالمعدن، ويمنع التآكل، ويمسك الطبقة التالية"
+   ],
+   "choices_en": [
+    "It gives the final color and gloss",
+    "It makes the surface heavier so that it does not shake",
+    "It makes cleaning the metal unnecessary",
+    "It bonds to the metal, holds corrosion back, and holds the next coat"
+   ],
+   "answer": 3,
+   "explain_ar": "الأساس قاعدة التشطيب. لونه مطفأ، ولا يلتصق إلا بسطح نظيف.",
+   "explain_en": "The primer is the foundation of the finish. It is flat, and it bonds only to a clean surface."
+  },
+  {
+   "q_ar": "سكبت ماءً نظيفاً على لوح غسلته، فتجمع في مكان منه قطرات. ما معنى ذلك؟",
+   "q_en": "You pour clean water over a panel you have washed, and in one place it gathers in beads. What does it mean?",
+   "choices_ar": [
+    "بقي هناك دهن أو شمع، فأعد التنظيف",
+    "السطح جاهز للأساس",
+    "الماء بارد أكثر من اللازم",
+    "طلاء التحويل يعمل جيداً"
+   ],
+   "choices_en": [
+    "Grease or wax is left there, so clean it again",
+    "The surface is ready for the primer",
+    "The water is too cold",
+    "The conversion coating is working well"
+   ],
+   "answer": 0,
+   "explain_ar": "السطح النظيف يحمل غشاءً متصلاً. القطرات والفجوات تعني تلوثاً.",
+   "explain_en": "A clean surface carries an unbroken film. Beads and gaps mean contamination."
+  },
+  {
+   "q_ar": "طلاء لوح يتقشر ومعه الأساس، والمعدن تحته لامع. ما الإصلاح؟",
+   "q_en": "The paint of a panel peels together with its primer, and the metal under it shines. What is the repair?",
+   "choices_ar": [
+    "طبقة نهائية ثانية فوق القشور",
+    "لصق الحواف المرفوعة",
+    "إزالة الطلاء كله من المكان، ومعرفة السبب، ثم البدء من التجهيز",
+    "تلميع المكان بالشمع"
+   ],
+   "choices_en": [
+    "A second topcoat over the peeling",
+    "Gluing the lifted edges down",
+    "Removing all the paint from the area, finding the cause, and starting again from the preparation",
+    "Polishing the place with wax"
+   ],
+   "answer": 2,
+   "explain_ar": "ضعف الالتصاق لا يُعالج من فوق. تُزال الطبقات ويُصلح السبب.",
+   "explain_en": "Poor adhesion is not cured from above. The coats come off and the cause is put right."
+  },
+  {
+   "q_ar": "لماذا تُفحص موازنة الجنيح بعد طلائه؟",
+   "q_en": "Why is the balance of an aileron checked after it is painted?",
+   "choices_ar": [
+    "لأن اللون الجديد يغيّر شكل الجناح",
+    "لأن أغلب وزن الطلاء يقع خلف خط المفصلة، وقد يقود إلى الرفرفة",
+    "لأن الطلاء يمنع حركة المفصلة",
+    "لأن سجل الوزن يطلب رقماً لكل جنيح"
+   ],
+   "choices_en": [
+    "Because the new color changes the shape of the wing",
+    "Because most of the weight of the paint is behind the hinge line, and that can lead to flutter",
+    "Because the paint stops the hinge from moving",
+    "Because the weight record asks for a number for each aileron"
+   ],
+   "answer": 1,
+   "explain_ar": "وزن يُضاف خلف المفصلة يجعل السطح ثقيل الحافة الخلفية. الطريقة والحدود في دليل الصيانة.",
+   "explain_en": "Weight added behind the hinge makes the surface trailing-edge heavy. The method and the limits are in the maintenance manual."
+  },
+  {
+   "q_ar": "فاتت المهلة بين الأساس والطبقة النهائية. ماذا تفعل؟",
+   "q_en": "The time window between the primer and the topcoat has passed. What do you do?",
+   "choices_ar": [
+    "أرش طبقة نهائية أسمك",
+    "أرجع إلى ورقة بيانات المنتج، فقد يلزم تخشين الأساس أولاً",
+    "لا شيء، فالمهلة للتذكير فقط",
+    "أمسح الأساس بالشمع ثم أرش"
+   ],
+   "choices_en": [
+    "I spray a thicker topcoat",
+    "I go back to the product data sheet, because the primer may have to be roughened first",
+    "Nothing, because the window is only a reminder",
+    "I wipe the primer with wax and then spray"
+   ],
+   "answer": 1,
+   "explain_ar": "بعد المهلة قد لا تتماسك الطبقتان. ورقة البيانات تقول كيف يُجهز الأساس من جديد.",
+   "explain_en": "After the window the two coats may not bond. The data sheet says how to prepare the primer again."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 8, p. 8-1 (what paint is made of, what the topcoat protects), p. 8-2 (what a primer does), p. 8-3 and 8-4 (kinds of primer, polyurethane), p. 8-9 (surface preparation, water break free surface, conversion coating, one system, time window), p. 8-11 (light primer coats), p. 8-12 (poor adhesion), p. 8-14 (fisheyes, water break test); Chapter 2, p. 2-36 and 2-37 (balance of control surfaces after repainting)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-23 (an intact paint finish as the barrier against corrosion)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6, p. 6-18 (equipment list, exterior paint, weight and arm); Section 8, p. 8-4 (finish and trim plate on the left forward doorpost, code of the exterior paint)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وزن الطلاء الخارجي في قائمة معدات 172S.",
+   "reason": "A new key read in the IM equipment list, p. 6-18, column WT LBS (white paint and stripe decals together); the reviewer read the same value on the page. The list of the real aircraft is the valid one."
+  },
+  {
+   "claim_ar": "أغلب مساحة الجنيح ودفة الارتفاع خلف خط المفصلة، فأغلب وزن الطلاء هناك.",
+   "reason": "A deduction from the shape of the surfaces; AF p. 2-36 only says that the balance must be checked after repainting."
+  },
+  {
+   "claim_ar": "مثال المالك واللوح مثال تعليمي وليس حادثة موثقة.",
+   "reason": "Made up to show the effect of poor preparation, AF p. 8-9 and 8-12."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

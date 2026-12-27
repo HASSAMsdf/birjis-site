@@ -1,0 +1,341 @@
+{
+ "id": "E261",
+ "track": "engineer",
+ "section": 1,
+ "module": "E29",
+ "order": 261,
+ "title_ar": "التآكل الخيطي تحت الطلاء",
+ "title_en": "Filiform corrosion under the paint",
+ "ata": [
+  "51"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميز التآكل الخيطي تحت الطلاء من عيب في الطلاء نفسه",
+  "أن يشرح لماذا يتقدم رأس الخيط",
+  "أن يعدد الأسباب الثلاثة التي تصنعه ويقطع كل واحد منها",
+  "أن يذكر المواضع الأكثر عرضة له على سيسنا 172"
+ ],
+ "objectives_en": [
+  "Tell filiform corrosion under the paint from a fault in the paint itself",
+  "Explain why the head of the thread moves on",
+  "Name the three causes that make it and cut each one",
+  "State the places on the Cessna 172 that are most open to it"
+ ],
+ "summary_ar": "خط رفيع متعرج يرفع طلاءً يبدو سليماً. تعرف كيف يزحف التآكل الخيطي بين المعدن والطلاء، ولماذا يتقدم رأسه، ولماذا يكون أعمق على الألومنيوم، وأين تبحث عنه على سيسنا 172، وكيف تمنعه.",
+ "summary_en": "A thin winding line lifts a paint that looks sound. You learn how filiform corrosion creeps between the metal and the paint, why its head moves on, why it goes deeper on aluminum, where to look for it on the Cessna 172 and how to prevent it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "شعرة تحت الطلاء؟",
+   "heading_en": "A hair under the paint?",
+   "text": "تغسل طائرة، فترى قرب برشامة خطاً رفيعاً متعرجاً، بارزاً قليلاً. يشبه شعرة حُبست تحت الطلاء. الطلاء فوقه لامع وغير مكسور. تمر عليه بإصبعك فتحس ببروزه.\n\nهذه ليست شعرة. هذا هو التآكل الخيطي (Filiform corrosion): تآكل يزحف بين المعدن والطلاء. مرّ اسمه في الدرس E033. هنا تتعلم كيف يتقدم، ولماذا هو أخطر على الألومنيوم، وكيف تمنعه.",
+   "text_en": "You are washing an aircraft, and near a rivet you see a thin winding line that stands up a little. It looks like a hair caught under the paint. The paint over it is shiny and unbroken. You pass a finger over it and feel the ridge.\n\nThis is not a hair. It is filiform corrosion, a corrosion that creeps between the metal and the paint. Its name came up in lesson E033. Here you learn how it moves forward, why it is worse on aluminum, and how to prevent it."
+  },
+  {
+   "type": "text",
+   "heading": "كيف يمشي الخيط؟",
+   "heading_en": "How does the thread move?",
+   "text": "في الدرس E260 احتاج التآكل إلى معدنين. هنا يكفي معدن واحد، لأن الفرق هو في الأكسجين. حيث يقل الأكسجين تحت الماء يصير المعدن المصعد (Anode) ويُؤكل. وحيث يكثر يبقى سليماً. يسمى هذا خلية تركيز الأكسجين (Oxygen concentration cell).\n\nيدخل ماء قليل تحت الطلاء من كسر فيه: خدش، أو حافة برشامة، أو طرف لوح. رأس الخيط، أي طرفه الذي يتقدم، مغلق تحت الطلاء، فالأكسجين فيه أقل ما يكون. لذلك يُؤكل المعدن عند الرأس، ويتقدم الرأس إلى معدن جديد. ويترك خلفه مسحوق التآكل. وحجم المسحوق أكبر من حجم المعدن الذي ذهب، فيرفع الطلاء على شكل خيط.",
+   "text_en": "In lesson E260 the corrosion needed two metals. Here one metal is enough, because the difference is in the oxygen. Where there is little oxygen under the water, the metal becomes the anode and is eaten. Where there is more, it stays sound. This is called an oxygen concentration cell.\n\nA little water gets under the paint at a break in it: a scratch, the rim of a rivet or the edge of a sheet. The head of the thread, the end that moves forward, is closed in under the paint, so it has the least oxygen. The metal is therefore eaten at the head, and the head moves on into new metal. It leaves corrosion powder behind it. The powder takes up more room than the metal that has gone, so it lifts the paint in the shape of a thread."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "thread_head",
+   "caption": "خيوط التآكل تحت طلاء القشرة: من فوق، ثم في مقطع على طول خيط واحد، ثم بعد العلاج. الأبعاد مكبّرة.",
+   "caption_en": "Corrosion threads under the paint of a skin: from above, then in a cut along one thread, then after treatment. Sizes are enlarged.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.105,
+     "text": "قشرة مطلية من فوق: صف براشيم، وحافة وصلة، وخدش صغير وصل إلى المعدن.",
+     "text_en": "A painted skin from above: a row of rivets, the edge of a lap, and a small scratch that has reached the metal."
+    },
+    {
+     "at": 0.12,
+     "show": 0.325,
+     "text": "الهواء رطب. يدخل ماء قليل من البراشيم والحافة والخدش، فتمتد تحت الطلاء خيوط متعرجة.",
+     "text_en": "The air is damp. A little water gets in at the rivets, the edge and the scratch, and winding threads spread under the paint."
+    },
+    {
+     "at": 0.34,
+     "show": 0.55,
+     "text": "مقطع على طول خيط. الأكسجين لا يصل إلى الرأس، فيُؤكل المعدن هناك ويتقدم الرأس، ويترك خلفه مسحوقاً يرفع الطلاء.",
+     "text_en": "A cut along one thread. The oxygen does not reach the head, so the metal is eaten there and the head moves on. It leaves powder behind that lifts the paint."
+    },
+    {
+     "at": 0.56,
+     "show": 0.785,
+     "text": "وفي الألومنيوم يمر الخيط تحت خيط أقدم منه، فيصير الضرر هنا أعمق.",
+     "text_en": "In aluminum the thread passes under an older one, so the damage here is deeper."
+    },
+    {
+     "at": 0.8,
+     "show": 0.895,
+     "text": "يُزال الطلاء، فتظهر الأخاديد في المعدن. ما رأيته من فوق كان أثرها فقط.",
+     "text_en": "The paint comes off, and the grooves in the metal show. What you saw from above was only their trace."
+    },
+    {
+     "at": 0.9,
+     "show": 0.995,
+     "text": "أُزيل التآكل وعادت الطبقات، والغسيل يبعد الأحماض، والهواء جاف. لا يجد الخيط باباً يبدأ منه.",
+     "text_en": "The corrosion is gone and the layers are back, washing takes the acids away, and the air is dry. The thread finds no door to start from."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثلاثة أشياء تصنعه",
+   "heading_en": "Three things make it",
+   "text": "الأول هواء رطب. يذكر كتاب الصيانة العام رطوبة نسبية (Relative humidity) بين {{fact:filiform.rh_min}} و{{fact:filiform.rh_max}}. لا يلزم مطر.\n\nالثاني سطح فيه حموضة خفيفة. تأتي من تلوث الهواء حين يستقر على القشرة ولا يُغسل.\n\nالثالث طلاء يترك طريقاً. قد يكون مكسوراً، وقد يمر منه بخار الماء والأكسجين ببطء، وقد يكون ضعيف الالتصاق لأن المعدن لم يُنظف جيداً قبل الطلاء. ولا يحميك أن الطلاء حديث ولامع: يقول الكتاب إن طلاء البولي يوريثان (Polyurethane finish) معرّض له بشكل خاص.",
+   "text_en": "First, damp air. The general maintenance handbook gives a relative humidity between {{fact:filiform.rh_min}} and {{fact:filiform.rh_max}}. No rain is needed.\n\nSecond, a surface that is slightly acid. The acid comes from pollution in the air, when it settles on the skin and is not washed off.\n\nThird, a paint that leaves a way in. It may be broken, it may let water vapor and oxygen through slowly, or it may stick badly because the metal was not cleaned well before painting. A modern, shiny paint does not protect you: the handbook says that polyurethane finishes are especially open to this corrosion."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا هو أسوأ على الألومنيوم؟",
+   "heading_en": "Why is it worse on aluminum?",
+   "text": "يصيب هذا التآكل الفولاذ والألومنيوم. على الفولاذ لا تتقاطع الخيوط. أما على الألومنيوم فقد يمر خيط تحت خيط آخر، فيصير الضرر هناك أعمق. لذلك لا تقدّر العمق من شكل الخيط فوق الطلاء.\n\nوإن تُرك دون علاج، فقد يقود إلى التآكل بين الحبيبي (Intergranular corrosion)، أي تآكل يدخل بين حبيبات المعدن نفسه. وأكثر ما يحدث ذلك حول البراشيم وعند الوصلات.",
+   "text_en": "This corrosion attacks steel and aluminum. On steel the threads do not cross. On aluminum one thread can pass under another, and the damage there is deeper. So do not judge the depth from the shape of the thread on top of the paint.\n\nIf it is left without treatment, it can lead to intergranular corrosion, a corrosion that goes in between the grains of the metal itself. This happens mostly round rivets and at seams."
+  },
+  {
+   "type": "text",
+   "heading": "أين تبحث على سيسنا 172؟",
+   "heading_en": "Where do you look on the Cessna 172?",
+   "text": "قشرة طائرتك ألومنيوم مطلي، وفيها صفوف طويلة من البراشيم. ويسمي دليل المعلومات موضعين هما الأكثر عرضة للتآكل على السطح المطلي: حول رؤوس البراشيم، وعند وصلات التراكب (Skin lap)، أي حيث تنتهي حافة لوح فوق لوح آخر. في الموضعين حافة في الطلاء، وشق صغير يحفظ الماء.\n\nوأضف إليهما الحواف الأمامية، لأن الحصى يكسر طلاءها. ويوصي الدليل بغسل السطح، وبشمع يغلق الخدوش الصغيرة، وبتكرار ذلك أكثر قرب البحر.",
+   "text_en": "The skin of your aircraft is painted aluminum with long rows of rivets. The information manual names the two places on the painted surface that are most open to corrosion: round the rivet heads, and at the skin laps, where the edge of one sheet ends over another. In both places there is an edge in the paint and a small gap that holds water.\n\nAdd the leading edges, because stones break their paint. The manual advises washing the surface, using a wax that seals small scratches, and doing this more often near the sea."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: قشرة الجناح والبدن والمثبت، وقشرة الحافة الأمامية",
+   "label_en": "Show on the aircraft: the skin of the wing, the fuselage and the stabilizer, and the leading edge skin",
+   "parts": [
+    "wing_skin",
+    "wing_leading_edge_skin",
+    "fuselage_skin",
+    "stabilizer_skin"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "steps",
+   "title": "حين ترى خيطاً تحت الطلاء",
+   "title_en": "When you see a thread under the paint",
+   "items": [
+    "اغسل المكان وجففه، ثم انظر إليه بضوء يأتي من الجانب. الضوء المائل يُظهر البروز.",
+    "لا تكشط الخيط بظفرك أو بأداة. كسر الطلاء يفتح للماء باباً جديداً.",
+    "تتبعه إلى بدايته: برشامة، أو حافة، أو خدش. ثم افحص بقية الصف نفسه.",
+    "صوّره واكتب مكانه وطوله في السجل، وأخبر الفني المسؤول.",
+    "يزيل الفني الطلاء إلى ما بعد نهاية الخيط، ثم يزيل التآكل بالطريقة التي يسمح بها دليل الصيانة، ويقيس ما بقي.",
+    "بعدها تُعاد طبقات الحماية في اليوم نفسه. ترتيبها في الدرسين E262 وE263."
+   ],
+   "items_en": [
+    "Wash and dry the place, then look at it in a light that comes from the side. The slanting light shows the ridge.",
+    "Do not scrape the thread with a nail or a tool. Breaking the paint opens a new door for the water.",
+    "Follow it to where it starts: a rivet, an edge or a scratch. Then inspect the rest of the same row.",
+    "Photograph it, write its place and length in the record, and tell the technician in charge.",
+    "The technician removes the paint to beyond the end of the thread, then removes the corrosion by the method the maintenance manual allows, and measures what is left.",
+    "After that the protective layers go back on the same day. Their order is in lessons E262 and E263."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تطلِ فوق الخيط",
+   "title_en": "Do not paint over the thread",
+   "text": "طبقة جديدة فوق الخيط تخفيه ولا توقفه. الماء والمسحوق ما زالا تحتها، والرأس يكمل طريقه. لا يوقفه إلا إزالة الطلاء والتآكل معاً، ثم حماية المعدن من جديد.",
+   "text_en": "A new coat over the thread hides it and does not stop it. The water and the powder are still under it, and the head goes on. Only removing the paint and the corrosion together, and then protecting the metal again, stops it."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تمنعه؟",
+   "heading_en": "How do you prevent it?",
+   "text": "اقطع كل سبب من أسبابه. اغسل الطائرة لتزيل الأملاح والأحماض. أصلح كل كسر في الطلاء قبل أن يدخله الماء. احفظ الطائرة في هواء جاف: يوصي الكتاب بأقل من {{fact:filiform.storage_rh}} رطوبة نسبية. ولا يكفي أن يكون للحظيرة سقف، فهواؤها قد يكون رطباً. وعند إعادة الطلاء، اختر نظاماً يقلل مرور الماء والأكسجين، فوق معدن نُظف كما يجب.",
+   "text_en": "Cut each of its causes. Wash the aircraft to take off salts and acids. Repair every break in the paint before water gets into it. Keep the aircraft in dry air: the handbook advises less than {{fact:filiform.storage_rh}} relative humidity. A hangar with a roof is not enough, because its air may be damp. When you repaint, choose a system that lets little water and oxygen through, over metal that has been cleaned properly."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرتان متشابهتان. الأولى تقف في حظيرة مغلقة رطبة ولا تُغسل. والثانية تقف في الخارج في مكان جاف، وتُغسل بانتظام. أيهما أقرب إلى التآكل الخيطي؟",
+   "q_en": "Two similar aircraft. The first stands in a closed, damp hangar and is not washed. The second stands outside in a dry place and is washed regularly. Which is closer to filiform corrosion?",
+   "a_ar": "الأولى. الهواء الرطب والحموضة التي لم تُغسل هما شرطا الخيط. السقف يمنع المطر، ولا يمنع رطوبة الهواء.",
+   "a_en": "The first. Damp air and acid that is not washed off are the conditions for the thread. A roof keeps the rain off, but not the humidity of the air."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن تحسب الخيط عيباً في شكل الطلاء فقط.\n\nثانياً: أن تكشف الخيط الذي تراه وتتوقف عنده، مع أن رأسه قد يكون أبعد.\n\nثالثاً: أن تقدّر عمق الضرر قبل إزالة الطلاء.\n\nرابعاً: أن تنسى سبب البداية، فيعود الخيط من الخدش نفسه.",
+   "text_en": "First: taking the thread for a fault in the look of the paint only.\n\nSecond: opening the thread you can see and stopping there, though its head may be farther on.\n\nThird: judging the depth of the damage before the paint is off.\n\nFourth: forgetting what started it, so that the thread comes back from the same scratch."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "التآكل الخيطي خيوط متعرجة تحت طلاء يبدو سليماً. يبدأ من كسر في الطلاء، ويتقدم رأسه لأن الأكسجين فيه قليل. يلزمه هواء رطب وسطح فيه حموضة. وعلى الألومنيوم تمر الخيوط بعضها تحت بعض، فيزيد العمق. امنعه بالغسيل والهواء الجاف وطلاء سليم ملتصق جيداً، ولا تطلِ فوقه أبداً.",
+   "text_en": "Filiform corrosion is winding threads under a paint that looks sound. It starts at a break in the paint, and its head moves on because it has little oxygen. It needs damp air and a surface that is slightly acid. On aluminum the threads pass under one another, and the depth grows. Prevent it with washing, dry air and sound paint that sticks well, and never paint over it."
+  }
+ ],
+ "key_terms": [
+  "filiform_corrosion",
+  "corrosion",
+  "oxygen_concentration_cell",
+  "anode",
+  "relative_humidity",
+  "polyurethane_finish",
+  "skin_lap",
+  "intergranular_corrosion",
+  "topcoat",
+  "rivet",
+  "paint_wax"
+ ],
+ "facts_used": [
+  "filiform.rh_min",
+  "filiform.rh_max",
+  "filiform.storage_rh"
+ ],
+ "parts": [
+  "wing_skin",
+  "wing_leading_edge_skin",
+  "fuselage_skin",
+  "stabilizer_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يميز التآكل الخيطي حين تنظر إلى قشرة مطلية؟",
+   "q_en": "What tells you that a painted skin has filiform corrosion?",
+   "choices_ar": [
+    "بقعة سوداء تنتشر من فتحة العادم",
+    "خيوط متعرجة بارزة تحت طلاء غير مكسور",
+    "طبقات معدن ترتفع مثل صفحات كتاب",
+    "انبعاج أملس في منتصف اللوح"
+   ],
+   "choices_en": [
+    "A black stain that spreads from the exhaust",
+    "Winding raised threads under unbroken paint",
+    "Layers of metal that lift like the pages of a book",
+    "A smooth dent in the middle of the sheet"
+   ],
+   "answer": 1,
+   "explain_ar": "الأثر الشبيه بالدودة تحت الطلاء هو علامته. أما الطبقات المرفوعة فهي التآكل التقشري.",
+   "explain_en": "The worm-like trace under the paint is its mark. Lifted layers are exfoliation corrosion."
+  },
+  {
+   "q_ar": "لماذا يُؤكل المعدن عند رأس الخيط بالذات؟",
+   "q_en": "Why is the metal eaten at the head of the thread in particular?",
+   "choices_ar": [
+    "لأن الرأس أسخن",
+    "لأن الطلاء هناك أسمك",
+    "لأن الشمس تصل إليه",
+    "لأن الأكسجين هناك أقل ما يكون"
+   ],
+   "choices_en": [
+    "Because the head is hotter",
+    "Because the paint is thicker there",
+    "Because the sun reaches it",
+    "Because the oxygen is lowest there"
+   ],
+   "answer": 3,
+   "explain_ar": "في خلية تركيز الأكسجين يتآكل المكان الذي يقل فيه الأكسجين. والرأس مغلق تحت الطلاء.",
+   "explain_en": "In an oxygen concentration cell the place with little oxygen corrodes. The head is closed in under the paint."
+  },
+  {
+   "q_ar": "ما الفرق بين الألومنيوم والفولاذ في هذا التآكل؟",
+   "q_en": "How do aluminum and steel differ in this corrosion?",
+   "choices_ar": [
+    "على الألومنيوم تمر الخيوط بعضها تحت بعض، فيزيد العمق",
+    "لا يصيب الألومنيوم أبداً",
+    "على الفولاذ تتقاطع الخيوط، وعلى الألومنيوم لا",
+    "لا فرق بينهما"
+   ],
+   "choices_en": [
+    "On aluminum the threads pass under one another, so the depth grows",
+    "It never attacks aluminum",
+    "On steel the threads cross, and on aluminum they do not",
+    "There is no difference"
+   ],
+   "answer": 0,
+   "explain_ar": "خيوط الفولاذ لا تتقاطع. وعلى الألومنيوم قد يمر خيط تحت آخر، ولهذا هو أعمق وأشد.",
+   "explain_en": "The threads on steel do not cross. On aluminum one can pass under another, so it is deeper and more severe."
+  },
+  {
+   "q_ar": "وجدت خيطاً يبدأ من برشامة على الجناح. ما العمل الصحيح؟",
+   "q_en": "You find a thread that starts at a rivet on the wing. What is the right action?",
+   "choices_ar": [
+    "طبقة طلاء جديدة فوقه قبل الرحلة",
+    "كشطه بالظفر لترى ما تحته",
+    "تسجيل مكانه وطوله، ثم إزالة الطلاء والتآكل وإعادة الحماية حسب الدليل",
+    "تلميعه بالشمع حتى يختفي البروز"
+   ],
+   "choices_en": [
+    "A new coat of paint over it before the flight",
+    "Scraping it with a nail to see what is under it",
+    "Recording its place and length, then removing the paint and the corrosion and protecting the metal again as the manual says",
+    "Polishing it with wax until the ridge disappears"
+   ],
+   "answer": 2,
+   "explain_ar": "التغطية تخفيه ولا توقفه. يلزم أن يذهب الطلاء والتآكل معاً، ثم تعود الطبقات.",
+   "explain_en": "Covering it hides it and does not stop it. The paint and the corrosion must both go, and then the layers go back on."
+  },
+  {
+   "q_ar": "أي عمل يقطع سبباً من أسباب التآكل الخيطي؟",
+   "q_en": "Which action cuts one of the causes of filiform corrosion?",
+   "choices_ar": [
+    "إيقاف الطائرة قرب البحر",
+    "غسل القشرة لإزالة الأحماض التي استقرت عليها",
+    "تغطية الطائرة وهي مبللة",
+    "ترك الخدوش الصغيرة إلى الفحص القادم"
+   ],
+   "choices_en": [
+    "Parking the aircraft near the sea",
+    "Washing the skin to take off the acids that have settled on it",
+    "Covering the aircraft while it is wet",
+    "Leaving small scratches until the next inspection"
+   ],
+   "answer": 1,
+   "explain_ar": "السطح الحمضي شرط من شروطه، والغسيل يزيله. أما الخدش المتروك فهو باب البداية.",
+   "explain_en": "An acid surface is one of its conditions, and washing removes it. A scratch that is left is the door where it starts."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, p. 8-3 (products take more room than the metal, paint hides early corrosion), p. 8-5 and 8-6 (filiform corrosion: trace, polyurethane, humidity, acid, crossing on aluminum, removal, prevention), p. 8-7 (oxygen concentration cell, Figure 8-8)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-7, paragraph 6-16 and Figure 6-8 (filiform corrosion)"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 8, p. 8-8, 8-9 and 8-12 (surface preparation, poor adhesion)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8, p. 8-22 (washing and waxing the painted surfaces; rivet heads and skin laps)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "أرقام الرطوبة النسبية الثلاثة للتآكل الخيطي.",
+   "reason": "Read on GEN p. 8-5 and 8-6 and in AC 43.13-1B p. 6-7; new keys, not verified by a second reader yet."
+  },
+  {
+   "claim_ar": "رأس الخيط هو موضع الأكسجين الأقل، ولذلك هو الذي يتقدم.",
+   "reason": "GEN calls filiform corrosion an oxygen concentration cell and says that the area of low oxygen corrodes; that this area is the head of the thread is a deduction and is not written there."
+  },
+  {
+   "claim_ar": "ضعف التصاق الطلاء بسبب إعداد السطح يفتح طريقاً للخيط.",
+   "reason": "AF ch. 8 links poor preparation with poor adhesion and E046 links it with filiform corrosion; the handbooks do not write the link in one sentence."
+  },
+  {
+   "claim_ar": "يبدأ الخيط من كسر في الطلاء: خدش، أو حافة برشامة، أو طرف لوح.",
+   "reason": "GEN p. 8-5 speaks of paint that lets water vapor and oxygen through and of a slightly acid surface, and the information manual, p. 8-22, names rivet heads and skin laps as the places most open to corrosion; that a thread starts at a break in the coat is general knowledge and is not written on those pages."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
