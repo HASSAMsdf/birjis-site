@@ -1,0 +1,351 @@
+{
+ "id": "P252",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 252,
+ "title_ar": "المناطق المحظورة والمقيدة والعسكرية",
+ "title_en": "Prohibited, restricted and military areas",
+ "acs": [
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يعرف نوع المنطقة من شكل حدها وحرفها ورقمها على الخريطة.",
+  "أن يجيب عند حد كل منطقة: هل أدخل؟ ومن أسأل قبل ذلك؟",
+  "أن يقرأ المنطقة حجماً له أرضية وسقف وساعات، لا خطاً على الورق.",
+  "أن يخطط لرحلة تمر قرب هذه المناطق، ومعها مخرج إن كانت إحداها نشطة."
+ ],
+ "objectives_en": [
+  "To know the kind of an area from the look of its border and from its letter and number on the chart.",
+  "To answer at the border of each area: may I enter, and whom do I ask first?",
+  "To read an area as a volume with a floor, a ceiling and hours, not as a line on paper.",
+  "To plan a flight that passes near these areas, with a way out if one of them is active."
+ ],
+ "summary_ar": "خمسة إطارات مخططة على الخريطة، وخمسة أجوبة مختلفة. واحدة لا تُدخل، وواحدة بإذن، وواحدة تدخلها بعد أن تسأل، وواحدة بعينيك، وواحدة في البحر تحذّرك ولا تمنعك. نطير بمحاذاة الخمس، ونرى أين يمر المسار فوقها وتحتها.",
+ "summary_en": "Five hatched frames on the chart, and five different answers. One you do not enter, one needs permission, one you enter after you ask, one you enter with your eyes open, and one at sea warns you but does not forbid. We fly past all five and see where the route goes over them and under them.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "عرّفك الدرس P007 بأسماء المجالات الخاصة. لكن في الرحلة لا يسألك أحد عن الأسماء. أنت بطائرة 172S، والخط الذي رسمته يقترب من إطار مخطط على الخريطة، والسؤال واحد: هل أدخل، أم ألتف، أم أنادي أولاً؟\n\nوالجواب يختلف من إطار إلى إطار. من يعامل الكل كجدار يطيل رحلته بلا سبب. ومن يعامل الكل كلون على الورق قد يدخل ميدان رماية.",
+   "text_en": "Lesson P007 gave you the names of the special areas. But in flight nobody asks you for names. You are in a 172S, the line that you drew comes near a hatched frame on the chart, and there is one question: do I enter, do I go around, or do I call first?\n\nThe answer changes from one frame to the next. Whoever treats them all as walls makes the trip longer for no reason. Whoever treats them all as color on paper may fly into a firing range."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد أمريكية للمثال",
+   "title_en": "U.S. rules, used as the example",
+   "text": "الأسماء والأجوبة هنا من كتب إدارة الطيران الأمريكية FAA. بلدك ينشر مناطقه وشروطها في دليل معلومات الطيران (AIP) الخاص به، وقد تختلف الأسماء والحروف والأحكام. فارجع إليه قبل أن تطير هناك.",
+   "text_en": "The names and the answers here come from the books of the U.S. Federal Aviation Administration (FAA). Your own country publishes its areas and their conditions in its aeronautical information publication (AIP), and the names, letters and rules may differ. Go back to it before you fly there."
+  },
+  {
+   "type": "text",
+   "heading": "كيف تبدو على الخريطة؟",
+   "heading_en": "How do they look on the chart?",
+   "text": "حد المنطقة خط تخرج منه شرطات صغيرة نحو الداخل. والأمثلة هنا من كتاب PHAK وصوره:\n• P-40: الحرف P للمنطقة المحظورة (Prohibited area).\n• R-4401: الحرف R للمنطقة المقيّدة (Restricted area).\n• W-237: الحرف W لمنطقة التحذير (Warning area).\n• Camden Ridge MOA: منطقة العمليات العسكرية (Military operations area, MOA) لها اسم بلا رقم، وحدّها أرجواني.\n• A-211: الحرف A لمنطقة التنبيه (Alert area).\n\nحدود الأنواع الثلاثة الأولى زرقاء. أما منطقة التنبيه فاقرأ لونها من مفتاح خريطتك.\n\nوالاسم نصف المعلومة فقط. ابحث عنه في جدول المناطق على الخريطة تجد الباقي: الارتفاعات، وساعات العمل، والجهة المسيطرة (Controlling agency) وترددها. والمناطق المؤقتة من النوعين R وMOA لا تُرسم أصلاً، بل تُعلن في النوتام (NOTAM) (راجع الدرس P253).",
+   "text_en": "The border of an area is a line with short strokes that point inward. The examples here are from the PHAK handbook and its pictures:\n• P-40: the letter P marks a prohibited area.\n• R-4401: the letter R marks a restricted area.\n• W-237: the letter W marks a warning area.\n• Camden Ridge MOA: a military operations area (MOA) has a name and no number, and its border is magenta.\n• A-211: the letter A marks an alert area.\n\nThe borders of the first three kinds are blue. For the alert area, read the color from the legend of your own chart.\n\nThe name is only half of the information. Look it up in the table of areas on the chart and you find the rest: the altitudes, the hours, the controlling agency and its frequency. Temporary R and MOA areas are not drawn at all; they are announced in NOTAMs (see lesson P253)."
+  },
+  {
+   "type": "steps",
+   "title": "خمسة حدود، خمسة أجوبة",
+   "title_en": "Five borders, five answers",
+   "items": [
+    "المحظورة P: لا. الطيران فيها ممنوع، لأسباب أمنية أو لأسباب أخرى تمس المصلحة الوطنية. عاملها كجدار، ولا ترسم خطك ملاصقاً له.",
+    "المقيّدة R: بإذن فقط ما دامت نشطة. قد تكون فيها مدفعية أو رماية جوية أو صواريخ لا تراها. نادِ الجهة المسيطرة على ترددها. فإن لم تسمع إذناً صريحاً، فأنت خارجها.",
+    "العمليات العسكرية MOA: يجوز لك بالرؤية أن تدخلها بلا إذن، وبحذر شديد. اسأل محطة خدمات الطيران (Flight service station, FSS) عن ساعاتها. وقبل أن تدخلها وهي نشطة، نادِ الجهة المسيطرة لتخبرك بالحركة.",
+    "التنبيه A: ادخل وعيناك في الخارج. فيها تدريب كثيف أو نشاط غير معتاد. لا يُستثنى فيها أحد من قواعد الطيران، وتجنب التصادم مسؤولية الجميع بالتساوي.",
+    "التحذير W: تبدأ من {{fact:sua.warning_from_coast}} عن الساحل نحو البحر، وقد يكون فيها خطر المنطقة المقيّدة نفسه. وهي تحذّر ولا تمنع، لأنها قد تمتد فوق مياه دولية. فاسأل عن حالتها كأنها مقيّدة."
+   ],
+   "items_en": [
+    "Prohibited, P: no. Flight in it is forbidden, for security or for other reasons of the national welfare. Treat it as a wall, and do not draw your line right against it.",
+    "Restricted, R: only with permission while it is active. In it there may be artillery, aerial gunnery or missiles that you will not see. Call the controlling agency on its frequency. If you do not hear a clear permission, you stay out.",
+    "Military operations, MOA: flying visually, you may enter without permission, and with extreme caution. Ask a flight service station (FSS) about its hours. Before you enter it while it is active, call the controlling agency so that it tells you about the traffic.",
+    "Alert, A: enter with your eyes outside. It holds heavy training or unusual activity. Nobody in it is excused from the rules of flight, and avoiding a collision is the equal responsibility of all.",
+    "Warning, W: it begins {{fact:sua.warning_from_coast}} from the coast and reaches out to sea, and it may hold the same danger as a restricted area. It warns and does not forbid, since it may lie over international waters. So ask about its status as if it were restricted."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "المنطقة صندوق لا خط",
+   "heading_en": "An area is a box, not a line",
+   "text": "لكل منطقة أرضية وسقف. فقد يمر مسارك في وسط الإطار على الورق، وأنت فوق سقفه أو تحت أرضيته، خارج المنطقة تماماً. لذلك اقرأ الارتفاعات قبل أن تقرر الالتفاف.\n\nلكن هذا الحساب يقف على مقياس الارتفاع وحده. إن كان ضبط الضغط قديماً فأنت لست حيث تظن (راجع الدرس P128). فاضبطه من أقرب مطار، واترك هامشاً عن الحد، ولا تطر على الخط نفسه.\n\nوهناك خطوط لا صناديق: مسارات التدريب العسكري (Military training routes, MTR)، ويُكتب عليها IR أو VR ورقم. عليها طائرات سريعة جداً على ارتفاعات منخفضة، وقد يمتد عرضها أميالاً على جانبي الخط. عبورها غير ممنوع، لكن انتبه عندها أشد الانتباه، واسأل محطة خدمات الطيران عن نشاطها.",
+   "text_en": "Every area has a floor and a ceiling. Your route may cross the middle of the frame on paper while you are above its ceiling or below its floor, completely outside the area. So read the altitudes before you decide to go around.\n\nBut this reasoning rests on the altimeter alone. If the pressure setting is old, you are not where you think you are (see lesson P128). So set it from the nearest airport, leave a margin from the limit, and do not fly on the line itself.\n\nThere are also lines and not boxes: the military training routes (MTR), marked IR or VR and a number. Very fast aircraft fly along them at low altitudes, and their width may reach several miles on either side of the line. Crossing them is not forbidden, but be extremely watchful there, and ask a flight service station about their activity."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "five_areas_flight",
+   "caption": "رحلة واحدة وخمس مناطق مثال، من فوق ومن الجنب. الارتفاعات والطائرات مكبّرة، ولون منطقة التنبيه للتمييز فقط.",
+   "caption_en": "One flight and five example areas, from above and from the side. The heights and the airplanes are enlarged, and the alert area's color only sets it apart.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "المحظورة P: الجواب لا. تلتف حولها، وتترك بينك وبين الحد هامشاً. في المنظر الجانبي تمر أمامها، لا فيها.",
+     "text_en": "Prohibited, P: the answer is no. You go around it and leave a margin from the border. In the side view you pass in front of it, not through it."
+    },
+    {
+     "at": 0.172,
+     "show": 0.33,
+     "text": "المقيّدة R: تنادي الجهة المسيطرة، فتقول إنها نشطة. فتصعد وتعبر فوق سقفها، مع أن خطك على الخريطة يقطعها.",
+     "text_en": "Restricted, R: you call the controlling agency, which says that it is active. So you climb and cross above its ceiling, although your line on the chart cuts through it."
+    },
+    {
+     "at": 0.38,
+     "show": 0.52,
+     "text": "العسكرية MOA: تسأل عن الحركة، ثم تدخل بحذر شديد. الطائرات السريعة تدور حولك، وأرضية المنطقة أعلى من سطح الأرض.",
+     "text_en": "Military, MOA: you ask about the traffic and then enter with extreme caution. Fast aircraft turn around you, and the floor of the area is above the ground."
+    },
+    {
+     "at": 0.58,
+     "show": 0.68,
+     "text": "التنبيه A: تدخل بلا إذن، وعيناك تمسحان الجانبين. حولك طائرات تدريب، والمسؤولية على الجميع.",
+     "text_en": "Alert, A: you enter without permission, your eyes sweeping both sides. Training airplanes are around you, and the responsibility is shared by all."
+    },
+    {
+     "at": 0.73,
+     "show": 0.85,
+     "text": "التحذير W في البحر، بعد الساحل بقليل. لا تمنعك، لكن خطرها حقيقي، فتدور وتطير بمحاذاة الساحل.",
+     "text_en": "Warning, W, lies at sea, a little beyond the coast. It does not forbid you, but its danger is real, so you turn and fly along the coast."
+    },
+    {
+     "at": 0.875,
+     "show": 0.98,
+     "text": "الرحلة كلها: خمسة حدود، وخمسة أجوبة، وخمسة سقوف مختلفة.",
+     "text_en": "The whole flight: five borders, five answers and five different ceilings."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الخريطة التي ترسم المناطق، ومقبض الاتصال لتسأل عن حالتها، وشريط الارتفاع لتعرف أأنت فوق السقف أم تحت الأرضية",
+   "label_en": "Show in the cockpit: the map that draws the areas, the COM knob to ask about their status, and the altitude tape to know whether you are above the ceiling or below the floor",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd",
+    "com_knob",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "في منطقة العمليات العسكرية: احسب السرعتين معاً",
+   "title_en": "In a military operations area: add the two speeds",
+   "text": "داخل منطقة نشطة قد تتجاوز الطائرات العسكرية {{fact:sua.moa_speed}} تحت {{fact:vfr.high_altitude}}. وسرعة رحلة 172S نحو {{fact:perf.cruise_ktas}}. فإن تقابلتما وجهاً لوجه، اقتربتما بثلاثة أضعاف سرعتك أو أكثر، ومر الميل البحري الواحد في أقل من عشر ثوانٍ. لا تعتمد على عينيك وحدهما: خذ معلومات الحركة من الجهة المسيطرة، وإن كانت مشغولة بتدريب قتالي فاختر طريقاً آخر.",
+   "text_en": "Inside an active area military aircraft may exceed {{fact:sua.moa_speed}} below {{fact:vfr.high_altitude}}. A 172S cruises at about {{fact:perf.cruise_ktas}}. If you meet head-on, you close at three times your own speed or more, and one nautical mile passes in less than ten seconds. Do not rely on your eyes alone: take traffic information from the controlling agency, and if the area is busy with combat training, choose another way."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "خريطة الشاشة تتقادم",
+   "title_en": "The map on the screen grows old",
+   "text": "تأخذ خريطة الشاشة هذه المناطق من قاعدة بيانات. وينبّه كتاب PHAK إلى أن طيارين كثيرين دخلوا مجالاً كانوا يحاولون تجنبه، لأن قاعدتهم قديمة. راجع تاريخها قبل الرحلة. فإن انتهت صلاحيتها، فلا تبنِ عليها قراراً، واعتمد الخريطة السارية.",
+   "text_en": "The map on the screen takes these areas from a database. The PHAK handbook warns that numerous pilots have entered airspace that they were trying to avoid, because their database was old. Check its date before the flight. If it has expired, do not base a decision on it, and use the current chart."
+  },
+  {
+   "type": "check",
+   "q_ar": "مسارك يقطع منطقة مقيّدة. الجدول يقول إنها نشطة طوال اليوم، وسقفها أعلى مما تستطيع 172S أن تبلغه براحة. ناديت الجهة المسيطرة مرتين ولم يجبك أحد. ماذا تفعل؟",
+   "q_en": "Your route crosses a restricted area. The table says that it is active all day, and its ceiling is higher than a 172S can comfortably reach. You have called the controlling agency twice and nobody answers. What do you do?",
+   "a_ar": "تلتف حولها. السكوت ليس إذناً، ولا يعني أن الميدان فارغ. ولهذا رسمت المسار البديل قبل الإقلاع، وحسبت وقوده.",
+   "a_en": "You go around it. Silence is not permission, and it does not mean that the range is empty. This is why you drew the other route before takeoff and worked out the fuel for it."
+  },
+  {
+   "type": "steps",
+   "title": "قبل الرحلة",
+   "title_en": "Before the flight",
+   "items": [
+    "مرر إصبعك على المسار كله، واكتب كل حرف ورقم واسم يلمسه أو يقترب منه.",
+    "اكتب بجانب كل منها: الأرضية والسقف، والساعات، والجهة، والتردد.",
+    "اسأل محطة خدمات الطيران عن المناطق بأسمائها. إحاطتها المعتادة تذكر نوتام المناطق المقيّدة، أما نوتام مناطق العمليات العسكرية والتحذير والمسارات العسكرية فيُعطى لك إذا طلبته.",
+    "ارسم مخرجاً لكل منطقة قد تجدها نشطة."
+   ],
+   "items_en": [
+    "Run your finger along the whole route, and write down every letter, number and name that it touches or comes near.",
+    "Beside each one write the floor and the ceiling, the hours, the agency and the frequency.",
+    "Ask the flight service station about the areas by name. Its standard briefing includes the NOTAMs for restricted areas, but those for military operations areas, warning areas and military routes are given to you if you ask.",
+    "Draw a way out for every area that you may find active."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "• معاملة كل إطار مخطط كأنه محظور، أو كأنه زينة.\n• الظن أن الساعات المكتوبة ثابتة. حالة المنطقة قد تتغير أثناء اليوم.\n• نسيان السقف والأرضية.\n• اعتبار عدم الرد إذناً.\n• الظن أن منطقة التحذير أخف خطراً لأنها لا تمنع.\n\nاحفظ الأجوبة الخمسة: P لا، وR بإذن، وMOA اسأل ثم احذر، وA انظر، وW عاملها كأنها مقيّدة. ثم اقرأ الارتفاع والساعة قبل أن تحكم.",
+   "text_en": "• Treating every hatched frame as forbidden, or as decoration.\n• Believing that the printed hours are fixed. The status of an area may change during the day.\n• Forgetting the ceiling and the floor.\n• Taking no answer as permission.\n• Believing that a warning area is less dangerous because it does not forbid.\n\nRemember the five answers: P, no; R, with permission; MOA, ask and then take care; A, look; W, treat it as if it were restricted. Then read the altitude and the hour before you judge."
+  }
+ ],
+ "key_terms": [
+  "special_use_airspace",
+  "prohibited_area",
+  "restricted_area",
+  "warning_area",
+  "moa",
+  "alert_area",
+  "controlling_agency",
+  "military_training_route",
+  "flight_service_station",
+  "sectional_chart",
+  "notam"
+ ],
+ "facts_used": [
+  "sua.warning_from_coast",
+  "sua.moa_speed",
+  "vfr.high_altitude",
+  "perf.cruise_ktas"
+ ],
+ "parts": [],
+ "cockpit": [
+  "mfd",
+  "com_knob",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "على خريطتك حد أرجواني مخطط داخله اسم بلا رقم. ما هذه المنطقة؟",
+   "q_en": "On your chart there is a magenta hatched border with a name and no number in it. What is this area?",
+   "choices_ar": [
+    "منطقة محظورة",
+    "منطقة مقيّدة",
+    "منطقة تحذير",
+    "منطقة عمليات عسكرية"
+   ],
+   "choices_en": [
+    "A prohibited area",
+    "A restricted area",
+    "A warning area",
+    "A military operations area"
+   ],
+   "answer": 3,
+   "explain_ar": "مناطق العمليات العسكرية تُعرف بالاسم. أما P وR وW وA فلكل منها حرف ورقم.",
+   "explain_en": "Military operations areas are known by name. P, R, W and A areas each have a letter and a number."
+  },
+  {
+   "q_ar": "ما الذي يسمح لك بعبور منطقة مقيّدة بالرؤية؟",
+   "q_en": "What lets you cross a restricted area in visual flight?",
+   "choices_ar": [
+    "إذن من الجهة المسيطرة أو المستعملة، أو تأكيدها أنها غير نشطة",
+    "أن تكون الرؤية ممتازة",
+    "أن تطير بسرعة",
+    "ألا ترى أي نشاط فيها"
+   ],
+   "choices_en": [
+    "Permission from the controlling or using agency, or its confirmation that the area is not active",
+    "Excellent visibility",
+    "Flying fast",
+    "Seeing no activity in it"
+   ],
+   "answer": 0,
+   "explain_ar": "أخطارها كثيراً ما تكون غير مرئية، كالمدفعية والصواريخ. فما تراه عينك لا يكفي.",
+   "explain_en": "Its hazards are often invisible, such as artillery and missiles. What your eye sees is not enough."
+  },
+  {
+   "q_ar": "تنوي أن تدخل منطقة عمليات عسكرية نشطة بالرؤية. ما أول ما تفعله؟",
+   "q_en": "You intend to enter an active military operations area in visual flight. What do you do first?",
+   "choices_ar": [
+    "تطلب خطة طيران آلية",
+    "تنادي الجهة المسيطرة لتأخذ معلومات الحركة",
+    "لا شيء، فهي مفتوحة",
+    "تطفئ أضواءك حتى لا تزعجهم"
+   ],
+   "choices_en": [
+    "Request an instrument flight plan",
+    "Call the controlling agency for traffic information",
+    "Nothing, because it is open",
+    "Turn off your lights so as not to disturb them"
+   ],
+   "answer": 1,
+   "explain_ar": "الدخول جائز بلا إذن، لكن هذا النداء هو ما يخبرك بالطائرات السريعة حولك.",
+   "explain_en": "Entry is allowed without permission, but this call is what tells you about the fast aircraft around you."
+  },
+  {
+   "q_ar": "لماذا تحذّر منطقة W ولا تمنع؟",
+   "q_en": "Why does a W area warn and not forbid?",
+   "choices_ar": [
+    "لأن نشاطها خفيف دائماً",
+    "لأنها لا تُستعمل إلا ليلاً",
+    "لأنها تمتد فوق البحر، وقد تكون فوق مياه دولية لا تنفرد بها الدولة",
+    "لأنها غير مرسومة على الخريطة"
+   ],
+   "choices_en": [
+    "Because its activity is always light",
+    "Because it is used only at night",
+    "Because it reaches over the sea, and may lie over international waters that no single state controls",
+    "Because it is not drawn on the chart"
+   ],
+   "answer": 2,
+   "explain_ar": "الخطر فيها قد يساوي خطر المنطقة المقيّدة. الذي يتغير هو السلطة لا الخطر.",
+   "explain_en": "Its danger may equal that of a restricted area. What changes is the authority, not the danger."
+  },
+  {
+   "q_ar": "يمر خطك في وسط منطقة مقيّدة أرضيتها أعلى من ارتفاع رحلتك. أين أنت منها؟",
+   "q_en": "Your line passes through the middle of a restricted area whose floor is higher than your cruising altitude. Where are you with respect to it?",
+   "choices_ar": [
+    "داخلها، لأن الخط يقطعها",
+    "خارجها وتحتها، ما دام ارتفاعك صحيحاً ومعك هامش",
+    "داخلها إذا كانت نشطة فقط",
+    "لا يمكن أن يكون للمنطقة أرضية"
+   ],
+   "choices_en": [
+    "Inside it, because the line crosses it",
+    "Outside and below it, as long as your altitude is correct and you keep a margin",
+    "Inside it only if it is active",
+    "An area cannot have a floor"
+   ],
+   "answer": 1,
+   "explain_ar": "المنطقة حجم له أرضية وسقف. فالارتفاع يقرر معك، لا الخط وحده.",
+   "explain_en": "An area is a volume with a floor and a ceiling. The altitude decides too, not the line alone."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "3-4-1 to 3-4-9, Special Use Airspace, pp. 3-4-1 to 3-4-4"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-4b8 and b10, preflight briefing: SUA NOTAMs, p. 7-1-12"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Special Use Airspace, Figures 15-2 to 15-6, pp. 15-3 to 15-5; Military Training Routes, p. 15-6"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, outdated database and special use airspace, p. 16-32"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 1, Special Use Airspace, pp. 1-2 to 1-4"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-5-2, Military Training Routes, pp. 3-5-1 to 3-5-3"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "منطقة التحذير تبدأ من {{fact:sua.warning_from_coast}} عن الساحل.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "سرعة الطائرات العسكرية داخل منطقة عمليات نشطة قد تتجاوز {{fact:sua.moa_speed}} تحت {{fact:vfr.high_altitude}}.",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "لون حد منطقة التنبيه على الخريطة.",
+   "reason": "صورة PHAK (الشكل 15-6، الصفحة 15-5) ترسمه بالأزرق، والدرس P053 يذكر الأرجواني. لم يُفتح دليل الخرائط الحالي (Chart Users' Guide) للتأكد، فيُحيل الدرس الطالب إلى مفتاح خريطته."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

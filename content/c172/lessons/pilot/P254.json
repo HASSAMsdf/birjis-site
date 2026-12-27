@@ -1,0 +1,357 @@
+{
+ "id": "P254",
+ "track": "pilot",
+ "section": 1,
+ "module": "P26",
+ "order": 254,
+ "title_ar": "اختيار حقل للهبوط",
+ "title_en": "Choosing a landing field",
+ "acs": [
+  "IX.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 15,
+ "objectives_ar": [
+  "أن يرى ما يستطيع بلوغه كدائرة تضيق مع كل قدم يخسرها، ويقول إلى أين تزيحها الريح.",
+  "أن يستنتج اتجاه الريح من الأرض: من الدخان والغبار وسطح الماء.",
+  "أن يفحص الحقل بخمسة أسئلة: الريح، والطول، والسطح، والميل، والعوائق.",
+  "أن يقدّم مسار الاقتراب المفتوح على حقل أجمل خلف أسلاك أو أشجار عالية.",
+  "أن يقرر مبكراً، وأن يغيّر رأيه مرة واحدة على الأكثر ولسبب واضح."
+ ],
+ "objectives_en": [
+  "See what he can reach as a circle that shrinks with every foot he loses, and say which way the wind moves it.",
+  "Work out the wind direction from the ground: from smoke, dust and the surface of water.",
+  "Examine a field with five questions: wind, length, surface, slope and obstacles.",
+  "Prefer an open approach path to a prettier field behind wires or tall trees.",
+  "Decide early, and change his mind once at most and for a clear reason."
+ ],
+ "summary_ar": "من الجو تبدو كل الحقول صالحة. هنا تتعلم كيف تفرزها: أيها داخل ما تستطيع بلوغه بعد أن تزيحه الريح، وأيها يسمح لك مسار النزول بدخوله، وما الذي يخفيه الارتفاع عنك، ولماذا يضيق الخيار كلما تأخر القرار.",
+ "summary_en": "From the air every field looks good. Here you learn to sort them: which one lies inside what you can reach once the wind has moved it, which one your descent path lets you enter, what height hides from you, and why the choice narrows the later you decide.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طِر بالطائرة أولاً: السرعة والموازنة قبل أن تنظر إلى أي حقل. بعدها يبدأ عمل هذا الدرس.\n\nسكت المحرك أو ضعف، وتحتك أرض واسعة فيها عشرات الحقول. من فوق تبدو كلها جيدة، وهنا يقع خطآن. طيار يبقى متردداً بينها حتى لا يبقى تحته إلا واحد سيئ. وطيار يختار أجملها لوناً، ثم يرى قبل حافته بلحظات خط أسلاك لم يره من فوق.\n\nالدرس P095 شرح الهبوط الاضطراري كله: السرعة، والنقطة المفتاحية، وإعادة التشغيل، والتأمين. وهنا ننظر عن قرب إلى سؤال واحد فقط: أي حقل؟",
+   "text_en": "Fly the airplane first: speed and trim before you look at any field. Then the work of this lesson begins.\n\nThe engine has gone quiet or weak, and below you is wide land with dozens of fields. From above they all look good, and two mistakes wait here. One pilot stays undecided among them until only a bad one is left below him. Another picks the one with the prettiest color, and moments before its edge he sees a line of wires that he could not see from above.\n\nLesson P095 explained the whole emergency landing: the speed, the key position, the restart and the securing. Here we look closely at one question only: which field?"
+  },
+  {
+   "type": "text",
+   "heading": "ما تستطيع بلوغه: دائرة تتحرك",
+   "heading_en": "What you can reach: a circle that moves",
+   "text": "تخيل حولك دائرة على الأرض، نصف قطرها مدى الانزلاق (Glide range). في السيسنا 172S عند سرعة أفضل انزلاق (Best glide speed) {{fact:speed.best_glide}} يكون نصف القطر نحو {{fact:glide.nm_per_1000ft}}، بلا ريح والقلابات مرفوعة. كلما نزلت ضاقت.\n\nالريح لا تغيّر ما تفعله الطائرة داخل الهواء، لكنها تحمل الهواء كله معها. فالدائرة تنزاح مع الريح: حقل تسوقك الريح نحوه قد يدخلها، وحقل أمامك ضد الريح قد يخرج منها، وهو على البعد نفسه.\n\nولا تستعمل الدائرة كلها. ستحتاج إلى ارتفاع لتدور وتصطف وتصحح، فالحقل عند حافتها ليس في يدك. الأفضل حقل تحتك أو قريب منك. وإن تساوى حقلان في البعد، فالذي تسوقك الريح نحوه أسهل بلوغاً.",
+   "text_en": "Imagine a circle on the ground around you whose radius is your glide range. In a Cessna 172S at the best glide speed of {{fact:speed.best_glide}} the radius is about {{fact:glide.nm_per_1000ft}}, with no wind and the flaps up. As you descend it shrinks.\n\nThe wind does not change what the airplane does within the air, but it carries all the air with it. So the circle shifts downwind: a field behind you with the wind may come inside, and a field ahead of you against the wind may fall outside, though it is just as far away.\n\nDo not use the whole circle. You will need height to turn, line up and correct, so a field at its edge is not in your hand. The best is a field below you or near you. And if two fields are equally far, the one downwind is easier to reach."
+  },
+  {
+   "type": "text",
+   "heading": "من أين تأتي الريح؟",
+   "heading_en": "Where does the wind come from?",
+   "text": "لا يوجد كيس ريح في الحقول، لكن الأرض تتكلم. الدخان يميل مع الريح. والغبار خلف سيارة أو جرّار ينجرف معها. وسطح بركة أو نهر يحمل خطوط الموج الصغيرة التي ترسمها. وتذكّر أيضاً ريح المطار الذي أقلعت منه، واتجاه انجرافك في الدقائق الأخيرة (راجع الدرس P172).\n\nالهبوط في وجه الريح يقلل السرعة الأرضية (Groundspeed)، وهذا أهم مما يبدو: إذا تضاعفت السرعة الأرضية صارت الطاقة التي يجب أن تتبدد أربعة أضعاف. لذلك كل عقدة تأخذها منك الريح الأمامية تنفعك عند اللمس.",
+   "text_en": "There is no wind sock in the fields, but the ground speaks. Smoke leans downwind. The dust behind a car or a tractor drifts with it. The surface of a pond or a river carries the small lines of waves that it draws. Remember too the wind at the airport you left, and the way you have been drifting in the last minutes (see lesson P172).\n\nLanding into the wind reduces the groundspeed, and this matters more than it seems: if the groundspeed doubles, the energy that must be used up becomes four times as great. So every knot that a headwind takes from you helps you at touchdown."
+  },
+  {
+   "type": "steps",
+   "title": "خمسة أسئلة لكل حقل",
+   "title_en": "Five questions for every field",
+   "items": [
+    "الريح: هل أستطيع أن أهبط فيه مواجهاً لها، أو قريباً من ذلك؟",
+    "الطول: هل يكفي على خط هبوطي، لا على أطول ضلع فيه؟",
+    "السطح: أرض مستوية متماسكة أفضل من طين أو أخاديد. والزرع الكثيف يوقفك سريعاً، لكنه يخفي ما تحته.",
+    "الميل: الأرض الصاعدة أمامك توقفك أسرع، والنازلة تبتعد من تحتك وتطيل درجك (راجع الدرس P218).",
+    "العوائق: ماذا يقف قبل الحافة التي سأدخل منها؟ ابحث عن الأعمدة والأشجار العالية والمباني."
+   ],
+   "items_en": [
+    "Wind: can I land in it facing the wind, or close to that?",
+    "Length: is it enough along my landing line, not along its longest side?",
+    "Surface: level, firm ground is better than mud or furrows. A dense crop stops you quickly, but it hides what is under it.",
+    "Slope: ground that rises ahead of you stops you sooner; ground that falls drops away beneath you and lengthens your roll (see lesson P218).",
+    "Obstacles: what stands before the edge I will enter over? Look for poles, tall trees and buildings."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "نادراً ما تجتمع الخمسة",
+   "heading_en": "The five seldom come together",
+   "text": "الحقل الكامل نادر، فستفاضل. والأسئلة الخمسة ليست مرتبة حسب الأهمية. ابدأ بآخرها، أي بمسار الاقتراب: حقل متوسط بمدخل مفتوح أفضل غالباً من حقل ممتاز خلف خط أشجار. وقد يكون الاقتراب من جهة مفتوحة أفضل من اقتراب مواجه للريح فوق عوائق.\n\nالسبب في السرعة. إذا أصبت عائقاً وأنت ما زلت تطير، أصبته بكل سرعتك. وإذا وصلت إليه في آخر الدرج، بعد أن أبطأتك الأرض، فالضربة أضعف بكثير. لذلك ضع العوائق خلف مكان توقفك لا قبل مكان لمسك.\n\nوالفسحة الصغيرة بين أشجار عالية فخ: لا تصل أرضها إلا بنزول شديد، فتلمس متأخراً وقد ضاع نصفها.",
+   "text_en": "The complete field is rare, so you will have to weigh things up. The five questions are not in order of importance. Begin with the last one, the approach path: an average field with an open entrance is usually better than an excellent one behind a line of trees. An approach from an open side may also be better than one that faces the wind over obstacles.\n\nThe reason is speed. If you hit an obstacle while you are still flying, you hit it with all your speed. If you reach it at the end of the roll, after the ground has slowed you, the blow is much weaker. So keep the obstacles beyond the place where you stop, not before the place where you touch down.\n\nA small clearing among tall trees is a trap: its ground can be reached only by a steep descent, so you touch down late, with half of it gone."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "field_entrance",
+   "caption": "مسار نزول واحد فوق أربعة حقول: أيها يسمح لك بالدخول؟",
+   "caption_en": "One descent path over four fields: which one lets you in?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "الدخان يقول إن الريح من اليسار. انزاحت دائرة ما تبلغه معها، فخرج منها حقل كان فيها.",
+     "text_en": "The smoke says that the wind is from the left. The circle of what you can reach has moved with it, and a field that was inside is now out."
+    },
+    {
+     "at": 0.17,
+     "show": 0.3,
+     "text": "الحقل 1 طويل ومواجه للريح، لكن عند مدخله طريق. من الجانب تظهر الأسلاك، ومسار نزولك يمر بها.",
+     "text_en": "Field 1 is long and faces the wind, but there is a road at its entrance. From the side the wires appear, and your descent path runs into them."
+    },
+    {
+     "at": 0.35,
+     "show": 0.48,
+     "text": "الحقل 2 فسحة بين أشجار عالية. تمر فوقها فتلمس متأخراً، وما بقي أقصر مما تحتاجه للتوقف.",
+     "text_en": "Field 2 is a clearing among tall trees. You pass over them and touch down late, and what is left is shorter than you need to stop."
+    },
+    {
+     "at": 0.53,
+     "show": 0.655,
+     "text": "الحقل 3 ينزل في جهة هبوطك. تبتعد الأرض من تحتك، فيضيع الحقل وأنت ما زلت في الهواء.",
+     "text_en": "Field 3 falls away in your landing direction. The ground drops from under you, and the field is used up while you are still in the air."
+    },
+    {
+     "at": 0.7,
+     "show": 0.8,
+     "text": "الحقل 4 مدخله مفتوح والريح في وجهك. وانظر إلى الدائرة: ضاقت مع نزولك، ولو تأخرت لما بقي خيار.",
+     "text_en": "Field 4 has an open entrance, and the wind is in your face. Look at the circle too: it shrank as you descended, and with more delay no choice would be left."
+    },
+    {
+     "at": 0.85,
+     "show": 0.98,
+     "text": "تلمس قرب المدخل وتتوقف قبل الأشجار. هي في آخر الدرج، فلا تصل إليها بسرعة الطيران.",
+     "text_en": "You touch down near the entrance and stop before the trees. They are at the end of the roll, so you never reach them at flying speed."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ما لا تراه من فوق",
+   "title_en": "What you cannot see from above",
+   "text": "أكثر الطرق، حتى الترابية منها، تسير معها خطوط كهرباء أو هاتف. الأسلاك نفسها لا ترى إلا متأخراً، فابحث عن الأعمدة. وإذا رأيت طريقاً عند حافة الحقل فافترض أن عليه أسلاكاً حتى يثبت العكس. والأخاديد والحجارة والميل الخفيف لا تظهر أيضاً إلا حين تنزل.",
+   "text_en": "Most roads, even dirt ones, have power or telephone lines running along them. The wires themselves are seen only late, so look for the poles. If you see a road at the edge of the field, assume that it has wires until you know otherwise. Furrows, stones and a gentle slope also show only when you are lower."
+  },
+  {
+   "type": "text",
+   "heading": "قرّر مبكراً، وغيّر مرة واحدة",
+   "heading_en": "Decide early, and change once",
+   "text": "من ارتفاع كبير اختر أولاً المنطقة الجيدة واتجه إليها، ثم اختر الحقل داخلها حين تتضح التفاصيل. بهذا لا تخسر ارتفاعك وأنت تحدق في حقل واحد بعيد.\n\nإذا ظهر حقل أفضل بوضوح وهو قريب، فانتقل إليه بلا ندم. لكن القاعدة العامة: مرة واحدة على الأكثر. من يغيّر رأيه كل لحظة ينتهي منعطفاً بميلان شديد قرب الأرض، وهذا أخطر من حقل غير مثالي دخله بهدوء.\n\nولا تختر الحقل الذي يحفظ الطائرة، بل الذي يحفظ من فيها. الجناحان والعجلات يمكن أن تضيع لتبقى المقصورة سليمة.",
+   "text_en": "From a great height first choose the good general area and head for it, then choose the field inside it when the details become clear. That way you do not lose your height staring at a single distant field.\n\nIf a clearly better field appears and it is near, move to it without regret. But the general rule is once at most. A pilot who changes his mind every moment ends up in a steep bank near the ground, and that is more dangerous than an imperfect field entered calmly.\n\nDo not choose the field that saves the airplane, but the one that saves the people in it. The wings and the wheels may be lost so that the cabin stays whole."
+  },
+  {
+   "type": "text",
+   "heading": "في السيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "جناحها فوقك، فالأرض تحتك مكشوفة وأنت مستوٍ. لكن حين تميل نحو الحقل ينزل الجناح الداخلي وقد يغطيه. فخطط أن ترى الحقل من نافذتك في معظم الطريق، وارفع الجناح لحظة إن اختفى.\n\nعجلاتها ثابتة، فلا قرار عندك في إنزالها. وعلى أرض لينة احمل عجلة الأنف عن الأرض ما استطعت (راجع الدرس P080). والقلابات تخفض سرعة اللمس، لكنها تقصر الانزلاق، فاتركها مرفوعة حتى تتأكد أنك ستصل.\n\nوإذا كان المحرك ما زال يعمل فعندك هدية: مرّ فوق الحقل على ارتفاع منخفض آمن وافحصه أولاً. قائمة 172S للهبوط الاحترازي (Precautionary landing) تجعل هذا المرور بقلابات {{fact:flaps.setting_20}} وسرعة {{fact:speed.precautionary}}. لا تنتظر حتى يصير الهبوط اضطرارياً.",
+   "text_en": "Its wing is above you, so the ground below is open to view while you are level. But when you bank toward the field, the inside wing goes down and may cover it. So plan to see the field from your window most of the way, and raise the wing for a moment if it disappears.\n\nIts wheels are fixed, so you have no decision to make about lowering them. On soft ground hold the nose wheel off as long as you can (see lesson P080). The flaps lower the touchdown speed, but they shorten the glide, so leave them up until you are sure you will arrive.\n\nAnd if the engine is still running you have a gift: fly over the field at a safe low height and inspect it first. The 172S checklist for a precautionary landing makes this pass with {{fact:flaps.setting_20}} of flaps and a speed of {{fact:speed.precautionary}}. Do not wait until the landing becomes a forced one."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: القلابات، وعجلة الأنف، والجناح الذي قد يغطي الحقل في الميلان",
+   "label_en": "On the model: the flaps, the nose wheel, and the wing that may cover the field in a bank",
+   "parts": [
+    "wing_flaps",
+    "nose_wheel_tire",
+    "wing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "في القمرة: شريط السرعة أولاً، وذراع القلابات أخيراً، وشاشة MFD لصفحة أقرب المطارات",
+   "label_en": "In the cockpit: the airspeed tape first, the flap lever last, and the MFD for the nearest airports page",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "flap_lever_indicator",
+    "mfd"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "حقل A طويل ومواجه للريح، وعلى طول حافته القريبة طريق ترابي. وحقل B أقصر قليلاً لكنه كافٍ، ومدخله مفتوح، وفي آخره أشجار. أيهما تختار، ولماذا؟",
+   "q_en": "Field A is long and faces the wind, with a dirt road along its near edge. Field B is a little shorter but long enough, its entrance is open, and there are trees at its far end. Which do you choose, and why?",
+   "a_ar": "B. الطريق عند مدخل A قد تسير معه أسلاك، وستعبرها وأنت تطير. وأشجار B في آخره، ولن تصل إليها إلا بعد أن تبطئك الأرض، وربما لا تصل إليها أبداً.",
+   "a_en": "B. The road at the entrance of A may have wires along it, and you would cross them while flying. The trees of B are at its far end, and you reach them only after the ground has slowed you, perhaps not at all."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "القائمة والتدريب",
+   "title_en": "The checklist and the practice",
+   "text": "قائمة الطائرة التي تطير بها هي الحكم، وكلامنا هنا للفهم فقط. تدرّب على اختيار الحقول ومحاكاة عطل المحرك مع مدرب فقط، وهو يحدد أين يتوقف النزول. لكن سؤالاً واحداً تستطيع أن تتدرب عليه في كل رحلة، والمحرك سليم: لو سكت الآن، أين سأهبط؟",
+   "text_en": "The checklist of the airplane you are flying is the judge; what we say here is only for understanding. Practice choosing fields and simulated engine failures only with an instructor, who decides where the descent stops. But one question you can practice on every flight, with a healthy engine: if it went quiet now, where would I land?"
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• اختيار حقل عند حافة الدائرة، ثم سحب المقود للوصول إليه.\n• نسيان أن الريح أزاحت الدائرة، والاتجاه إلى حقل بعيد ضدها.\n• الحكم على الحقل من لونه، لا من المدخل إليه.\n• رؤية الطريق ونسيان أسلاكه.\n• النزول إلى فسحة ضيقة بين الأشجار لأنها أقرب مكان خالٍ.\n• تغيير القرار مرة بعد مرة حتى ينفد الارتفاع.",
+   "text_en": "• Choosing a field at the edge of the circle, then pulling back on the wheel to reach it.\n• Forgetting that the wind has moved the circle, and heading for a distant field against it.\n• Judging the field by its color and not by the way in.\n• Seeing the road and forgetting its wires.\n• Going down into a tight clearing among trees because it is the nearest empty place.\n• Changing the decision again and again until the height is gone."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "ما تبلغه دائرة تضيق مع الارتفاع وتنزاح مع الريح. ابقَ في داخلها لا على حافتها. اسأل عن الريح والطول والسطح والميل والعوائق، وابدأ بالمدخل: العائق قبل اللمس أخطر من العائق بعده. ابحث عن الأعمدة قرب كل طريق. قرّر وأنت عالٍ، وغيّر مرة واحدة على الأكثر، واهبط بأقل سرعة تحت سيطرتك.",
+   "text_en": "What you can reach is a circle that shrinks with height and shifts with the wind. Stay inside it, not on its edge. Ask about wind, length, surface, slope and obstacles, and begin with the way in: an obstacle before touchdown is more dangerous than one after it. Look for poles near every road. Decide while you are high, change once at most, and land at the lowest speed under your control."
+  }
+ ],
+ "key_terms": [
+  "forced_landing",
+  "precautionary_landing",
+  "glide_range",
+  "best_glide_speed",
+  "key_position",
+  "groundspeed",
+  "headwind_component",
+  "obstruction"
+ ],
+ "facts_used": [
+  "speed.best_glide",
+  "glide.nm_per_1000ft",
+  "flaps.setting_20",
+  "speed.precautionary"
+ ],
+ "parts": [
+  "wing",
+  "wing_flaps",
+  "nose_wheel_tire",
+  "main_wheel_tire"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "flap_lever_indicator",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "تهب ريح قوية من الشمال، ومحركك ساكت. حقلان على البعد نفسه منك: واحد شمالك وواحد جنوبك. أيهما أسهل بلوغاً؟",
+   "q_en": "A strong wind blows from the north and your engine is silent. Two fields are equally far from you: one to the north, one to the south. Which is easier to reach?",
+   "choices_ar": [
+    "الشمالي، لأنك ستهبط فيه مواجهاً للريح",
+    "هما سواء، لأن البعد واحد",
+    "الجنوبي، لأن الريح تحمل الهواء الذي تنزلق فيه نحوه",
+    "الشمالي، لأن الريح ترفعك"
+   ],
+   "choices_en": [
+    "The northern one, because you will land in it into the wind",
+    "They are equal, because the distance is the same",
+    "The southern one, because the wind carries the air you glide in toward it",
+    "The northern one, because the wind lifts you"
+   ],
+   "answer": 2,
+   "explain_ar": "الريح تزيح دائرة ما تبلغه نحو الجنوب. وبعد أن تصل تستطيع أن تدور وتهبط مواجهاً للشمال، إن بقي ارتفاع.",
+   "explain_en": "The wind shifts your circle of reach to the south. Once there you can turn and land facing north, if height is left."
+  },
+  {
+   "q_ar": "ما أول ما تفرز به الحقول التي بلغتها دائرتك؟",
+   "q_en": "What do you sort the fields inside your circle by first?",
+   "choices_ar": [
+    "مسار الاقتراب: ماذا يقف قبل الحافة التي ستدخل منها",
+    "لون الزرع",
+    "قربها من بيت أو مطعم",
+    "أكبرها مساحة على الخريطة"
+   ],
+   "choices_en": [
+    "The approach path: what stands before the edge you will enter over",
+    "The color of the crop",
+    "How near they are to a house or a restaurant",
+    "The largest area on the chart"
+   ],
+   "answer": 0,
+   "explain_ar": "عائق في مسار الاقتراب تصيبه بسرعة الطيران، أو يجعلك تلمس متأخراً. الطول والسطح لا ينفعان إن لم تستطع الدخول.",
+   "explain_en": "An obstacle in the approach path is hit at flying speed, or makes you touch down late. Length and surface are of no use if you cannot get in."
+  },
+  {
+   "q_ar": "ترى طريقاً ترابياً ضيقاً على حافة حقل. ماذا تفترض؟",
+   "q_en": "You see a narrow dirt road at the edge of a field. What do you assume?",
+   "choices_ar": [
+    "أن الحقل خاص ولا يجوز الهبوط فيه",
+    "أن الأرض عنده صلبة دائماً",
+    "أن الريح تهب على طوله",
+    "أن أعمدة وأسلاكاً قد تسير معه، فتبحث عن الأعمدة"
+   ],
+   "choices_en": [
+    "That the field is private and landing is not allowed",
+    "That the ground there is always firm",
+    "That the wind blows along it",
+    "That poles and wires may run along it, so you look for the poles"
+   ],
+   "answer": 3,
+   "explain_ar": "حتى الطرق الترابية تسير معها غالباً خطوط كهرباء أو هاتف. الأعمدة ترى قبل الأسلاك.",
+   "explain_en": "Even dirt roads usually have power or telephone lines along them. The poles are seen before the wires."
+  },
+  {
+   "q_ar": "لماذا يفضَّل أن تكون العوائق في آخر الحقل لا قبله، إن كان لا بد منها؟",
+   "q_en": "If there must be obstacles, why is it better to have them at the far end of the field and not before it?",
+   "choices_ar": [
+    "لأنها تحجب الريح عن الطائرة",
+    "لأنك تصل إليها بعد أن تأخذ الأرض أكثر سرعتك",
+    "لأنها تساعدك على رؤية الأفق",
+    "لا فرق بين الحالتين"
+   ],
+   "choices_en": [
+    "Because they shield the airplane from the wind",
+    "Because you reach them after the ground has taken most of your speed",
+    "Because they help you see the horizon",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explain_ar": "الطاقة تتبع مربع السرعة. اصطدام بطيء في آخر الدرج أخف بكثير من اصطدام بسرعة الطيران.",
+   "explain_en": "The energy follows the square of the speed. A slow bump at the end of the roll is far lighter than an impact at flying speed."
+  },
+  {
+   "q_ar": "المحرك يعمل لكن الوقود يقترب من النفاد، وتحتك حقل جيد. ماذا تفعل حسب هذا الدرس؟",
+   "q_en": "The engine runs but the fuel is close to running out, and a good field is below you. What do you do according to this lesson?",
+   "choices_ar": [
+    "تكمل حتى يتوقف المحرك ثم تختار",
+    "تصعد حتى ينتهي الوقود",
+    "تهبط احترازياً الآن، بعد مرور منخفض آمن لفحص الحقل",
+    "تطفئ المحرك لتوفر الوقود ثم تنزلق"
+   ],
+   "choices_en": [
+    "Carry on until the engine stops, then choose",
+    "Climb until the fuel is gone",
+    "Make a precautionary landing now, after a safe low pass to inspect the field",
+    "Shut the engine down to save fuel, then glide"
+   ],
+   "answer": 2,
+   "explain_ar": "الهبوط الاحترازي يعطيك وقتاً لتختار وقدرة تصحح بها. من ينتظر يحوله إلى هبوط اضطراري.",
+   "explain_en": "A precautionary landing gives you time to choose and power to correct with. Waiting turns it into a forced landing."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Emergency Landings, Types and Psychological Hazards, pp. 18-1 to 18-2; Basic Safety Concepts, pp. 18-2 to 18-3"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Terrain Selection, Airplane Configuration and Approach, p. 18-4; Confined Areas and roads, p. 18-5"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9, Emergency Approaches and Landings (Simulated), p. 9-28 (reading the wind, late decisions); Chapter 3, Gliding, p. 3-23 (wind and gliding distance); Chapter 7, p. 7-8 (the lowered wing of a high-wing airplane)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11, Runway Surface and Gradient, p. 11-13"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IX, Task B, Emergency Approach and Landing, pp. 51 to 52 (R1, S3, S4)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, Precautionary Landing With Engine Power, p. 3-8; Maximum Glide, Figure 3-1, p. 3-23; Forced Landings, p. 3-24 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "ترتيب فحص الحقل بخمسة أسئلة يبدأ بمسار الاقتراب.",
+   "reason": "جمعناها بكلماتنا من عوامل AFH في الصفحتين 18-4 و18-5 (الريح، والأبعاد والميل، والعوائق) مع السطح؛ والترتيب للتعليم، وليس قائمة رسمية. تنتظر مراجعة مدرب."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

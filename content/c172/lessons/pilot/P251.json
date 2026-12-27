@@ -1,0 +1,339 @@
+{
+ "id": "P251",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 251,
+ "title_ar": "الطيران البصري الخاص (Special VFR)",
+ "title_en": "Special VFR",
+ "acs": [
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يشرح ما يغيّره تصريح الطيران بالرؤية الخاص في حدود الطقس، وما لا يغيّره.",
+  "أن يعرف ممن يطلبه، وأين يسري، وأين ينتهي.",
+  "أن يفرّق بين شروط النهار وشروط الليل، وأن يتحقق منها على نفسه وعلى طائرته.",
+  "أن يقرر متى يرفض هذا الباب ولو كان مفتوحاً له."
+ ],
+ "objectives_en": [
+  "To explain what a special VFR clearance changes in the weather minimums, and what it does not.",
+  "To know whom to ask for it, where it is valid and where it ends.",
+  "To tell the day conditions from the night conditions, and to check them on himself and on his airplane.",
+  "To decide when to refuse this door even though it is open to him."
+ ],
+ "summary_ar": "غيمة منخفضة فوق مطارك، والمدرج تحتها ظاهر. الطيران بالرؤية الخاص باب ضيق: تصريح من المراقبة، داخل منطقة المطار وحدها، وأنت خالٍ من السحب. من يطلبه، وممن، ولماذا يكاد يُغلق عند الغروب؟",
+ "summary_en": "A low cloud lies over your airport, and under it you can see the runway. Special VFR is a narrow door: a clearance from air traffic control, only inside the airport's own area, with you clear of clouds. Who asks for it, whom do you ask, and why does it almost close at sunset?",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "ترجع بطائرة 172S إلى مطارك، فتسمع في النشرة أن السقف نزل إلى أقل من {{fact:vfr.ceiling_surface_area}}، وأن الرؤية أقل من {{fact:vfr.vis_basic}}. الهواء حولك صافٍ، لكن ضباباً دخانياً (Haze) خفيفاً وغيمة منخفضة يغطيان المطار. فأُغلقت منطقته أمام الطيران بالرؤية العادي (راجع الدرس P008).\n\nأمامك ثلاثة طرق: أن تنتظر، أو أن تذهب إلى مطار آخر، أو أن تطلب من المراقبة الجوية الطيران بالرؤية الخاص (Special VFR)، ويسمى أيضاً الطيران البصري الخاص. ذكره الدرس P008 في فقرة واحدة. وهنا نفتحه: من يطلب، وممن، وماذا في التصريح، وأين ينتهي.",
+   "text_en": "You are coming back to your airport in a 172S, and the broadcast says that the ceiling has come down below {{fact:vfr.ceiling_surface_area}} and that the visibility is less than {{fact:vfr.vis_basic}}. The air around you is clear, but a light haze and a low cloud sit over the airport. So its area has closed to ordinary visual flight (see lesson P008).\n\nThree ways are open to you: to wait, to go to another airport, or to ask air traffic control for special VFR. Lesson P008 gave it one paragraph. Here we open it up: who asks, whom he asks, what is in the clearance and where it ends."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "هذه قواعد الولايات المتحدة",
+   "title_en": "These are the rules of the United States",
+   "text": "كل ما هنا من كتب إدارة الطيران الأمريكية FAA، وهي المثال الذي ندرس عليه. بلدك ينشر قواعده في دليل معلومات الطيران (AIP) الخاص به، وقد تختلف عنها. فاقرأه قبل أن تطير فيه.",
+   "text_en": "Everything here comes from the books of the U.S. Federal Aviation Administration (FAA), which are the example that we study. Your own country publishes its rules in its aeronautical information publication (AIP), and they may differ. Read it before you fly there."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يتغير، وما الذي لا يتغير؟",
+   "heading_en": "What changes, and what does not?",
+   "text": "المنطقة السطحية (Surface area) هي جزء المجال المراقب الذي يبدأ من الأرض حول المطار. داخلها يستبدل التصريح شرطين اثنين فقط:\n• السقف الأدنى والمسافات المعتادة عن السحب تسقط من الحساب، ويحل محلها شرط واحد: أن تبقى خالياً من السحب.\n• الرؤية المطلوبة تنزل من {{fact:vfr.vis_basic}} إلى {{fact:vfr.special_vfr_vis}} على الأقل. وهي الرؤية أثناء الطيران (Flight visibility)، أي ما تراه أنت من القمرة، ما دمت داخل المنطقة. وعند الإقلاع والهبوط يجب أن تبلغ الرؤية الأرضية (Ground visibility) الحد نفسه. فإن لم يقسها المطار ويعلنها، كفى ما تراه من القمرة.\n\nوما عدا ذلك باقٍ. أنت ما زلت تطير بعينيك، ولا يجوز لك أن تدخل أي غيمة. وهذا التصريح لا يجعل رحلتك آلية، وليس حقاً لك: يُمنح إذا سمحت الحركة، وبشرط ألا يؤخر الرحلات الآلية. والمروحيات لها شروط أخف، فلا تقس نفسك عليها.",
+   "text_en": "The surface area is the part of the controlled airspace that begins at the ground around the airport. Inside it, the clearance replaces only two conditions:\n• The minimum ceiling and the usual distances from clouds no longer count, and one condition takes their place: that you stay clear of clouds.\n• The visibility required comes down from {{fact:vfr.vis_basic}} to at least {{fact:vfr.special_vfr_vis}}. It is the flight visibility, that is, what you see from the cockpit, for as long as you are inside the area. For takeoff and landing the ground visibility must reach the same limit. If the airport does not measure and report it, what you see from the cockpit is enough.\n\nEverything else stays. You still fly by your own eyes, and you may not enter any cloud. The clearance does not make yours an instrument flight, and it is not your right: it is given when traffic permits, and only if it does not delay the instrument flights. Helicopters have lighter conditions, so do not measure yourself by them."
+  },
+  {
+   "type": "steps",
+   "title": "كيف تطلبه؟",
+   "title_en": "How do you ask for it?",
+   "items": [
+    "اسمع النشرة أولاً وأنت خارج المنطقة. وإن كان المطار بلا برج وفيه محطة آلية (AWOS أو ASOS)، فقل للمراقب إن معك «طقس الدقيقة الواحدة» (One-minute weather)، أي آخر ما أذاعته المحطة (راجع الدرس P162).",
+    "اعرف من تنادي. في الفئات B وC وD: برج المراقبة إن كان داخل المنطقة. وفي منطقة سطحية من الفئة E: أقرب برج، أو محطة خدمات الطيران (Flight service station, FSS)، أو مركز المراقبة.",
+    "قل من أنت، وأين أنت، وماذا تريد. لا تلزمك خطة طيران كاملة، لكن اذكر نيتك بتفصيل يكفي المراقب ليضعك بين غيرك.",
+    "انتظر خارج المنطقة حتى تسمع التصريح نفسه. كلمة Standby ليست تصريحاً.",
+    "أعد قراءة التصريح، ثم ادخل."
+   ],
+   "items_en": [
+    "Listen to the broadcast first, while you are outside the area. If the airport has no tower but has an automated station (AWOS or ASOS), tell the controller that you have the “one-minute weather”, that is, the latest that the station has broadcast (see lesson P162).",
+    "Know whom to call. In Classes B, C and D: the control tower, when it lies inside the area. In a Class E surface area: the nearest tower, a flight service station (FSS), or the center.",
+    "Say who you are, where you are and what you want. You do not need a complete flight plan, but state your intentions in enough detail for the controller to fit you in among the others.",
+    "Wait outside the area until you hear the clearance itself. The word “standby” is not a clearance.",
+    "Read the clearance back, and then enter."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "نداء للتمرين",
+   "title_en": "A call for practice",
+   "text": "Example Tower, Cessna One Two Three Alpha Bravo, five miles west, with information Bravo, request special VFR to land.\nالمطار والنداء مفترضان. لاحظ أن الطيار هو من نطق كلمتي special VFR.",
+   "text_en": "Example Tower, Cessna One Two Three Alpha Bravo, five miles west, with information Bravo, request special VFR to land.\nThe airport and the call sign are made up. Notice that it is the pilot who said the words “special VFR”."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا في التصريح؟",
+   "heading_en": "What is in the clearance?",
+   "text": "لن تجد فيه ارتفاعاً محدداً تلتزمه، لأن المراقب لا يرى أين تنتهي الغيمة، وأنت تراها. قد يطلب منك أن تبقى عند ارتفاع معين أو تحته بسبب حركة أخرى، لكنه يترك لك أن تطير عند الارتفاع الأدنى الآمن أو فوقه (راجع الدرس P009). وفي المواقع التي فيها رادار قد يوجهك.\n\nوالمراقب يفصل بينك وبين الرحلات الآلية، وبينك وبين رحلة أخرى بتصريح مثل تصريحك. أما الأرض والعوائق فعليك أنت وحدك. وعند حد المنطقة ينتهي كل شيء: التصريح والفصل معاً. فإن كنت مغادراً، فتأكد أن الطقس خارجها يحقق الحدود العادية.",
+   "text_en": "You will find no fixed altitude in it to hold, because the controller does not see where the cloud ends, and you do. He may ask you to stay at or below some altitude because of other traffic, but he leaves you able to fly at or above the minimum safe altitude (see lesson P009). Where there is radar he may give you vectors.\n\nThe controller separates you from the instrument flights, and from another flight that has a clearance like yours. The ground and the obstacles are yours alone. At the border of the area everything ends: the clearance and the separation together. So if you are leaving, make sure that the weather outside meets the ordinary minimums."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يكاد الباب يُغلق ليلاً؟",
+   "heading_en": "Why does the door almost close at night?",
+   "text": "بين الغروب والشروق لا يكفي التصريح للطائرة ذات الجناح الثابت. يلزم شرطان معاً: طيار يحمل التأهيل الآلي (Instrument rating)، وطائرة مجهزة للطيران الآلي. فالغيمة ليلاً قد لا تراها قبل أن تدخلها، وإن دخلتها فلا أفق لك إلا في الأجهزة.\n\nوطائرات 172S ليست سواء في هذا. الطائرة ذات الشاشات من طراز Nav III معتمدة للنهار والليل، بالرؤية وبالأجهزة. أما النسخة ذات العدادات فتُسلَّم مجهزة للنهار بالرؤية، وقد تُجهز لأكثر من ذلك. لذلك اقرأ لوحة حدود التشغيل الموضوعة أمام الطيار في طائرتك أنت: مكتوب عليها ما جُهزت له يوم صدور شهادتها.\n\nوفي بعض المناطق السطحية المزدحمة من الفئتين B وC لا يُسمح بهذا التصريح للطائرات ذات الجناح الثابت أبداً. وتجد ذلك مكتوباً على الخريطة الجوية القطاعية (راجع الدرس P053).",
+   "text_en": "Between sunset and sunrise the clearance is not enough for a fixed-wing airplane. Two conditions are needed together: a pilot who holds an instrument rating, and an airplane equipped for instrument flight. At night you may not see a cloud before you enter it, and once you are in it the only horizon you have is on the instruments.\n\nNot all 172S airplanes are alike in this. The Nav III model, with the displays, is approved for day and night, visual and instrument flight. The version with round gauges is delivered equipped for day visual flight, and may be equipped for more than that. So read the operating limitations placard in front of the pilot in your own airplane: it says what the airplane was equipped for on the day its certificate was issued.\n\nIn some busy Class B and Class C surface areas this clearance is never allowed for fixed-wing airplanes. You will find that written on the sectional chart (see lesson P053)."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "special_vfr_door",
+   "caption": "منطقة سطحية مثال، من فوق ومن الجنب، بمقياس أفقي واحد. الارتفاعات والطائرات مكبّرة: المجال الحقيقي أشد تسطحاً.",
+   "caption_en": "An example surface area, from above and from the side, at one horizontal scale. The heights and the airplanes are enlarged: real airspace is much flatter.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "غيمة منخفضة فوق المطار. الدائرة الكبيرة رؤية {{fact:vfr.vis_basic}} المطلوبة عادة، والصغيرة هي الرؤية الموجودة: {{fact:vfr.special_vfr_vis}}. المنطقة مغلقة، وأنت تدور خارجها.",
+     "text_en": "A low cloud over the airport. The large circle is the {{fact:vfr.vis_basic}} of visibility usually needed, and the small one is what there is: {{fact:vfr.special_vfr_vis}}. The area is closed, and you circle outside it."
+    },
+    {
+     "at": 0.16,
+     "show": 0.25,
+     "text": "تنادي البرج، وتطلب الطيران بالرؤية الخاص بلفظه. والبرج يقول: انتظر.",
+     "text_en": "You call the tower and ask for special VFR by its name. The tower says: stand by."
+    },
+    {
+     "at": 0.29,
+     "show": 0.387,
+     "text": "رحلة آلية تنزل من خلال الغيمة وتهبط أولاً. لا يؤخرها المراقب من أجلك.",
+     "text_en": "An instrument flight comes down through the cloud and lands first. The controller does not delay it for you."
+    },
+    {
+     "at": 0.45,
+     "show": 0.6,
+     "text": "جاء التصريح فانفتح الحد. الدائرة حول طائرتك أقل ما يجب أن تراه. ابق تحت الغيمة ولا تلمسها، وتجنّب العمود بنفسك.",
+     "text_en": "The clearance has come and the border is open. The circle around your airplane is the least that you must see. Stay below the cloud and do not touch it, and keep away from the mast yourself."
+    },
+    {
+     "at": 0.7,
+     "show": 0.815,
+     "text": "ثم تغادر. عند الحد ينتهي التصريح وينتهي الفصل، وتعود الحدود العادية.",
+     "text_en": "Then you leave. At the border the clearance ends, the separation ends, and the ordinary minimums return."
+    },
+    {
+     "at": 0.855,
+     "show": 0.985,
+     "text": "غربت الشمس. الباب نفسه يحتاج مفتاحين معاً: طياراً مؤهلاً آلياً، وطائرة مجهزة للطيران الآلي.",
+     "text_en": "The sun has set. The same door needs two keys together: an instrument-rated pilot, and an airplane equipped for instrument flight."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: مقبض الاتصال، ومفتاح تبديل التردد، ومفتاح الإرسال. بها تطلب التصريح قبل الحد، لا بعده",
+   "label_en": "Show in the cockpit: the COM knob, the frequency transfer key and the push-to-talk switch. With them you ask for the clearance before the border, not after it",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "mic_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ميل واحد أقل من دقيقة",
+   "title_en": "One mile is less than a minute",
+   "text": "الرؤية {{fact:vfr.special_vfr_vis}} رقم قانوني، لا رقم مريح. حتى على سرعة الاقتراب {{fact:speed.approach_flaps30}}، وبلا ريح، تقطع 172S هذه المسافة في أقل من دقيقة. فالعمود الذي يظهر الآن على حافة ما تراه تصل إليه قبل أن تنتهي الدقيقة. وإن كان السقف ينزل، فالخيار الآمن هو مطار آخر طقسه جيد. وحدودك الشخصية تقرر هنا، لا التصريح (راجع الدرس P052).",
+   "text_en": "A visibility of {{fact:vfr.special_vfr_vis}} is a legal number, not a comfortable one. Even at an approach speed of {{fact:speed.approach_flaps30}}, and with no wind, a 172S covers that distance in less than a minute. The mast that appears now at the edge of what you can see is one that you reach before the minute is over. And if the ceiling is coming down, the safe choice is another airport with good weather. Here your personal minimums decide, not the clearance (see lesson P052)."
+  },
+  {
+   "type": "check",
+   "q_ar": "غربت الشمس قبل قليل. معك رخصة طيار خاص بلا تأهيل آلي، وطائرتك 172S مجهزة للطيران الآلي، والبرج هادئ. هل يصلح أن تطلب هذا التصريح للهبوط؟",
+   "q_en": "The sun has just set. You hold a private pilot certificate without an instrument rating, your 172S is equipped for instrument flight, and the tower is quiet. Can you ask for this clearance to land?",
+   "a_ar": "لا. بعد الغروب يلزم الشرطان معاً، ومعك واحد فقط: الطائرة. اذهب إلى مطار طقسه يحقق الحدود العادية ليلاً. وإن وجدت نفسك محاصراً بالطقس فأخبر المراقبة بوضعك في الحال، فتلك حالة طوارئ لا طلب تصريح.",
+   "a_en": "No. After sunset both conditions are needed together, and you have only one: the airplane. Go to an airport whose weather meets the ordinary night minimums. And if you find yourself trapped by the weather, tell air traffic control your situation at once: that is an emergency, not a request for a clearance."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• دخول المنطقة أثناء انتظار الجواب.\n• الظن أن التصريح يسمح بالمرور داخل غيمة صغيرة.\n• انتظار أن يعرضه المراقب عليك. اطلبه أنت بلفظه.\n• الظن أن المراقب يحميك من التل والبرج.\n• متابعة الرحلة خارج المنطقة في الطقس السيئ نفسه، وقد انتهى التصريح عند الحد.\n• استعماله خطةً للرحلة. هو مخرج قصير قرب مطار، لا طريقة سفر.",
+   "text_en": "• Entering the area while you wait for the answer.\n• Believing that the clearance lets you pass through a small cloud.\n• Waiting for the controller to offer it. Ask for it yourself, by its name.\n• Believing that the controller protects you from the hill and the mast.\n• Continuing outside the area in the same bad weather, when the clearance ended at the border.\n• Using it as the plan for a trip. It is a short way out near an airport, not a way of travelling."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الطيران بالرؤية الخاص استثناء بتصريح، داخل المنطقة السطحية وحدها: رؤية ميل على الأقل، وأنت خالٍ من السحب. تطلبه أنت وتنتظره خارج الحد، ويأتي بعد الرحلات الآلية. والعوائق عليك. وليلاً يلزم طيار مؤهل آلياً وطائرة مجهزة. وكونه قانونياً لا يجعله حكيماً.",
+   "text_en": "Special VFR is an exception by clearance, inside the surface area only: a visibility of at least one mile, with you clear of clouds. You ask for it and wait for it outside the border, and it comes after the instrument flights. The obstacles are yours. At night it needs an instrument-rated pilot and an equipped airplane. That it is legal does not make it wise."
+  }
+ ],
+ "key_terms": [
+  "special_vfr",
+  "surface_area",
+  "ground_visibility",
+  "flight_visibility",
+  "ceiling",
+  "atc_clearance",
+  "control_tower",
+  "flight_service_station",
+  "instrument_rating",
+  "minimum_safe_altitude"
+ ],
+ "facts_used": [
+  "vfr.ceiling_surface_area",
+  "vfr.vis_basic",
+  "vfr.special_vfr_vis",
+  "speed.approach_flaps30"
+ ],
+ "parts": [],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "mic_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي شرط يبقى قائماً في الطيران بالرؤية الخاص مهما كان السقف؟",
+   "q_en": "Which condition remains in special VFR, whatever the ceiling is?",
+   "choices_ar": [
+    "أن تطير فوق الغيوم",
+    "أن تبقى خالياً من السحب",
+    "أن تلتزم ارتفاعاً يحدده المراقب",
+    "أن تقدم خطة طيران آلية"
+   ],
+   "choices_en": [
+    "That you fly above the clouds",
+    "That you stay clear of clouds",
+    "That you hold an altitude set by the controller",
+    "That you file an instrument flight plan"
+   ],
+   "answer": 1,
+   "explain_ar": "الطيران ما زال بالعين. لا يحدد التصريح ارتفاعاً بعينه، لأن عليك أن تبتعد عن السحب بنفسك.",
+   "explain_en": "The flight is still flown by eye. The clearance sets no particular altitude, because you must keep away from the clouds yourself."
+  },
+  {
+   "q_ar": "أنت خارج المنطقة السطحية وطلبت التصريح، فقال البرج: Standby. ماذا تفعل؟",
+   "q_en": "You are outside the surface area and have asked for the clearance, and the tower says “standby”. What do you do?",
+   "choices_ar": [
+    "تدخل ببطء وأنت تنتظر",
+    "تدخل لأن البرج رد عليك",
+    "تهبط ثم تشرح السبب",
+    "تبقى خارج الحد حتى تسمع التصريح"
+   ],
+   "choices_en": [
+    "Enter slowly while you wait",
+    "Enter, because the tower has answered you",
+    "Land and explain afterward",
+    "Stay outside the border until you hear the clearance"
+   ],
+   "answer": 3,
+   "explain_ar": "يلزم التصريح نفسه قبل الدخول. وقد تنتظر لأن الرحلات الآلية لا تؤخَّر من أجلك.",
+   "explain_en": "The clearance itself is needed before you enter. You may have to wait, because the instrument flights are not delayed for you."
+  },
+  {
+   "q_ar": "ماذا يلزم للطائرة ذات الجناح الثابت بين الغروب والشروق؟",
+   "q_en": "What does a fixed-wing airplane need between sunset and sunrise?",
+   "choices_ar": [
+    "طيار مؤهل آلياً، وطائرة مجهزة للطيران الآلي",
+    "ضوء هبوط يعمل فقط",
+    "رؤية ضعف رؤية النهار",
+    "لا شيء زائد عن النهار"
+   ],
+   "choices_en": [
+    "An instrument-rated pilot, and an airplane equipped for instrument flight",
+    "Only a landing light that works",
+    "Twice the visibility required by day",
+    "Nothing more than by day"
+   ],
+   "answer": 0,
+   "explain_ar": "يلزم الشرطان معاً، ولا يغني أحدهما عن الآخر.",
+   "explain_en": "Both conditions are needed together, and neither replaces the other."
+  },
+  {
+   "q_ar": "من المسؤول عن الابتعاد عن التلال والأعمدة أثناء هذا التصريح؟",
+   "q_en": "Who is responsible for keeping away from hills and masts under this clearance?",
+   "choices_ar": [
+    "المراقب",
+    "محطة خدمات الطيران",
+    "الطيار",
+    "لا أحد، فالمنطقة خالية من العوائق"
+   ],
+   "choices_en": [
+    "The controller",
+    "The flight service station",
+    "The pilot",
+    "Nobody, because the area has no obstacles"
+   ],
+   "answer": 2,
+   "explain_ar": "المراقب يفصل بين الطائرات. أما الأرض والعوائق فمسؤولية الطيار دائماً.",
+   "explain_en": "The controller separates airplanes. The ground and the obstacles are always the pilot's responsibility."
+  },
+  {
+   "q_ar": "غادرت المطار بهذا التصريح وعبرت حد المنطقة السطحية. ما الصحيح؟",
+   "q_en": "You have left the airport on this clearance and crossed the border of the surface area. What is true?",
+   "choices_ar": [
+    "التصريح يرافقك حتى وجهتك",
+    "انتهى التصريح، وانتهى معه الفصل، فتلزمك الحدود العادية للمجال الذي دخلته",
+    "تلزمك مساحة أكبر من السحب داخل المنطقة فقط",
+    "عليك أن تعود لتلغي التصريح"
+   ],
+   "choices_en": [
+    "The clearance goes with you to your destination",
+    "The clearance has ended, and the separation with it, so the ordinary minimums of the airspace that you entered apply",
+    "You need more distance from clouds only inside the area",
+    "You must go back to cancel the clearance"
+   ],
+   "answer": 1,
+   "explain_ar": "يسري التصريح داخل المنطقة السطحية وحدها.",
+   "explain_en": "The clearance is valid only inside the surface area."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "4-4-6, Special VFR Clearances, pp. 4-4-4 and 4-4-5"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-1-4, Basic VFR Weather Minimums, TBL 3-1-1 and paragraph b, p. 3-1-2; 6-1-2, doubt about the weather is an emergency condition, p. 6-1-1"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Basic VFR Weather Minimums, pp. 15-7 and 15-8"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11, clouds are difficult to see at night, p. 11-9"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.157 and 91.155(c), as cited in AIM 3-1-4 and 4-4-6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2, Kinds of Operation Limits, p. 2-10; Placards, p. 2-12"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Kinds of Operation Limits, p. 2-11"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "النسخة ذات العدادات من 172S تُسلَّم مجهزة للنهار بالرؤية وقد تُجهز لأكثر، ونسخة Nav III معتمدة للنهار والليل بالرؤية وبالأجهزة.",
+   "reason": "مقروء من دليلي النسختين (الصفحتان 2-10 و2-12، والصفحة 2-11)، والمرجع دائماً دليل طائرتك ولوحتها. ينتظر تأكيد مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
