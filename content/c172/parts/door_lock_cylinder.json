@@ -1,0 +1,92 @@
+{
+ "id": "door_lock_cylinder",
+ "no": 455,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "أسطوانة مفتاح الباب",
+ "name_en": "Door lock cylinder",
+ "function_ar": "أسطوانة في الباب الأيسر يديرها المفتاح من الخارج فتقفل مزلاج الباب والطائرة متوقفة.",
+ "function_en": "A cylinder in the left door that the key turns from outside to lock the door latch when the aircraft is parked.",
+ "description_ar": "أسطوانة مفتاح الباب (Door lock cylinder, ATA 52) قفل صغير وجهه مستدير فيه شق للمفتاح. لا يوجد مثلها على الباب الأيمن: يذكر دليل الطائرة أن القفل بالمفتاح في الباب الأيسر وحده، وأن مغادرة الطائرة تكون بقفل الأيمن من الداخل بمقبضه، ثم إغلاق الأيسر وقفله بمفتاح الإشعال نفسه. داخل الأسطوانة قلب يدور مع المفتاح الصحيح، وعلى ظهرها ذراع قصيرة تنقل الدوران إلى المزلاج. وهي قطعة أمان من نوع آخر: لا تمسك الباب في الطيران، فهذا عمل المزلاج ومقبضه، بل تمنع عبث الغرباء بالطائرة. مثال من الساحة: في صباح بارد لم يدر المفتاح، فضغط الطالب عليه بقوة حتى انثنى. تذكر عندها أن المفتاح نفسه سيشغل المحرك بعد دقائق. أخرجه المدرب، وأدخل الهواء الدافئ على القفل، ودار بإصبعين.",
+ "description_en": "The door lock cylinder (ATA 52) is a small lock whose round face has a slot for the key. There is none like it on the right door: the aircraft manual says that the key lock is in the left door only, and that leaving the aircraft is done by locking the right door from inside with its handle, then closing the left one and locking it with the ignition key itself. Inside the cylinder is a core that turns with the right key, and at its back a short arm passes the turning to the latch. It is a safety part of another kind: it does not hold the door in flight, which is the work of the latch and its handle, but it keeps strangers from interfering with the aircraft. Example from the ramp: on a cold morning the key did not turn, and the student pressed it so hard that it bent. Then he remembered that the same key would start the engine minutes later. The instructor took it out, blew warm air on the lock, and it turned with two fingers.",
+ "location_ar": "في الصفيحة الخارجية للباب الأيسر، قرب المقبض الخارجي عند الحافة الخلفية.",
+ "location_en": "In the outer skin of the left door, near the outside handle at the rear edge.",
+ "mesh_nodes": [
+  "door_lock_cylinder"
+ ],
+ "camera": {
+  "pos": [
+   -0.09,
+   1.28,
+   -0.93
+  ],
+  "target": [
+   -0.22,
+   1.16,
+   -0.55
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.14
+ ],
+ "inspection_ar": [
+  "أدر المفتاح في الاتجاهين: يدور بلا عنف ويرجع إلى وضع إخراجه.",
+  "تأكد أن الأسطوانة لا تدور مع المفتاح في ثقب الصفيحة.",
+  "من الداخل افحص الذراع: ثابتة، ولا تلمس وصلات المقبض وهي غير مقفلة.",
+  "استعمل مادة تزييت مناسبة للأقفال وبكمية قليلة، فالزيت الكثير يجمع الغبار."
+ ],
+ "inspection_en": [
+  "Turn the key both ways: it turns without force and returns to the position where it comes out.",
+  "Make sure that the cylinder does not turn with the key in the hole of the skin.",
+  "From inside check the arm: firm, and it does not touch the handle links when it is unlocked.",
+  "Use a lubricant that suits locks and in a small amount, because much oil gathers dust."
+ ],
+ "pilot_notes_ar": [
+  "المفتاح نفسه للباب وللإشعال، فلا تفتح به شيئاً آخر ولا تجبره.",
+  "قبل أن تغادر الطائرة: مفتاح الإشعال على وضع الإيقاف وفي يدك، ثم الباب الأيمن من الداخل، ثم الأيسر بالمفتاح.",
+  "قبل الطيران يُقفل البابان من الداخل بمقبضيهما كما يطلب الدليل. أما القفل بالمفتاح من الخارج فلطائرة ليس فيها أحد."
+ ],
+ "pilot_notes_en": [
+  "The same key serves the door and the ignition, so do not open anything else with it and do not force it.",
+  "Before you leave the aircraft: the ignition switch off and the key in your hand, then the right door from inside, then the left one with the key.",
+  "Before flight both doors are locked from inside with their handles, as the manual asks. Locking with the key from outside is for an aircraft with nobody in it."
+ ],
+ "related": [
+  "cabin_door",
+  "door_handle_exterior",
+  "door_latch_bolt",
+  "door_skin",
+  "ignition_switch",
+  "baggage_door_latch"
+ ],
+ "lessons": [
+  "E043",
+  "P018",
+  "P075"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-17 and 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-26 and 7-27"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مكان الأسطوانة بالنسبة إلى المقبض الخارجي وشكل ذراعها وما الذي تمسكه في المزلاج.",
+   "reason": "الدليلان يثبتان قفلاً بمفتاح في الباب الأيسر فقط، ولا يرسمان مكانه ولا ما خلفه. رُسم تحت المقبض وقربه. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

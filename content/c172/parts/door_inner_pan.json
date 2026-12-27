@@ -1,0 +1,95 @@
+{
+ "id": "door_inner_pan",
+ "no": 452,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "الهيكل الداخلي للباب",
+ "name_en": "Cabin door inner pan",
+ "function_ar": "الصفيحة المشكّلة خلف الجلد: تعطي الباب صلابته، وتحمل المزلاج والمقبض والنافذة.",
+ "function_en": "The formed sheet behind the skin: it gives the door its stiffness and carries the latch, the handle and the window.",
+ "description_ar": "الهيكل الداخلي للباب (Cabin door inner pan, ATA 52) صفيحة كبيرة شُكلت مثل صينية: قاع وجوانب قائمة وشفة على المحيط تلتقي بالصفيحة الخارجية. الجوانب هي سر صلابته، فالصينية لا تلتوي مثل ورقة. وفيها فتحة النافذة وفتحات أصغر، وحافة كل فتحة مثنية إلى الداخل، وهذا يخفف الوزن ويقوّي ما حول الفتحة. ومن هذه الفتحات تصل يد الفني إلى ما يعمل داخل الباب: المزلاج ومقبضه والوصلات بينهما. وعليها من جهة المقصورة تُركب البطانة، فلا يراها الراكب. وكل ما يسحبه الباب يمر بها: وزنه من المفصلتين، وشدة المزلاج من الحافة الخلفية، ويد الراكب من مسند الذراع. مثال من الورشة: شكا طيار أن المقبض الداخلي «لين». أبدل الفني البطانة بعد فكها، لكنه قبل ذلك مرر إصبعه حول قاعدة المقبض فوجد شقاً يدور مع برغي التثبيت. كان المقبض سليماً، وما تحته هو الذي لان.",
+ "description_en": "The cabin door inner pan (ATA 52) is a large sheet formed like a tray: a floor, standing sides and a flange round the edge that meets the outer skin. The sides are the secret of its stiffness, because a tray does not twist like a sheet of paper. In it are the window opening and smaller openings, and the edge of each opening is turned inwards, which saves weight and stiffens the area around the opening. Through these openings the hand of the mechanic reaches what works inside the door: the latch, its handle and the links between them. On its cabin side the trim is fitted, so the passenger does not see it. Everything the door pulls passes through it: its weight from the two hinges, the pull of the latch from the rear edge, and the hand of the passenger from the arm rest. Example from the workshop: a pilot complained that the inside handle was \"soft\". The mechanic removed the trim to replace it, but first he ran his finger round the base of the handle and found a crack that went round the fixing screw. The handle was sound, and what was under it had gone soft.",
+ "location_ar": "داخل كل باب من بابي المقصورة، بين الصفيحة الخارجية والبطانة.",
+ "location_en": "Inside each cabin door, between the outer skin and the trim.",
+ "mesh_nodes": [
+  "door_inner_pan"
+ ],
+ "camera": {
+  "pos": [
+   -1.14,
+   1.98,
+   -2.11
+  ],
+  "target": [
+   0.05,
+   1.19,
+   0.52
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  -0.22
+ ],
+ "inspection_ar": [
+  "ارفع البطانة وافحص زوايا الفتحات: الشق يبدأ عند الزاوية ويمشي نحو البرغي.",
+  "افحص ما حول قاعدة المقبض والمزلاج والمفصلتين، حيث تدخل القوة في صفيحة رقيقة.",
+  "نظف أسفل الهيكل من الرمل والأوراق، وتأكد أن الماء يجد طريقاً يخرج منه.",
+  "بعد التركيب تأكد أن البطانة لا تلمس الوصلات المتحركة في مدى المقبض كله."
+ ],
+ "inspection_en": [
+  "Lift the trim and check the corners of the openings: a crack starts at the corner and walks towards the screw.",
+  "Check around the base of the handle, the latch and the two hinges, where force enters a thin sheet.",
+  "Clean sand and paper from the bottom of the pan and make sure that water finds a way out.",
+  "After refitting make sure that the trim does not touch the moving links over the whole travel of the handle."
+ ],
+ "pilot_notes_ar": [
+  "لا تستعمل مسند الذراع لترفع نفسك من المقعد، فقوتك تنتهي في هذه الصفيحة.",
+  "صوت خشخشة داخل الباب عند فتحه يعني قطعة سقطت فيه، وقد تعلق في المزلاج. سجله."
+ ],
+ "pilot_notes_en": [
+  "Do not use the arm rest to lift yourself from the seat, because your force ends in this sheet.",
+  "A rattle inside the door when you open it means an object that fell in it, and it may jam the latch. Record it."
+ ],
+ "related": [
+  "cabin_door",
+  "door_skin",
+  "door_latch_bolt",
+  "door_handle_interior",
+  "door_window",
+  "door_hinge"
+ ],
+ "lessons": [
+  "E043",
+  "E044",
+  "E160",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-17 and 7-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-26 and 7-27"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, pp. 4-77 and 4-105; Chapter 6, p. 6-5"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الهيكل الداخلي وعدد فتحاته وأن حوافها مثنية.",
+   "reason": "الدليل يثبت أن الباب يحمل مقبضين ومزلاجاً ونافذة تُفتح، ولا يصف ما بداخله. الشكل من تشكيل الصفيح العام. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

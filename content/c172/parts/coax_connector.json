@@ -1,0 +1,96 @@
+{
+ "id": "coax_connector",
+ "no": 462,
+ "section": 1,
+ "group": "GG",
+ "ata": "23",
+ "name_ar": "وصلة الكابل المحوري",
+ "name_en": "Coaxial connector",
+ "function_ar": "وصلة مستديرة تربط الكابل المحوري بالهوائي أو بالجهاز، وتبقي الضفيرة متصلة حول الموصل.",
+ "function_en": "A round connector that joins the coaxial cable to the antenna or the unit and keeps the braid connected all round the conductor.",
+ "description_ar": "وصلة الكابل المحوري (Coaxial connector, ATA 23) تكمل ما يفعله الكابل: موصل في الوسط ودرع حوله بلا انقطاع. لها نصفان. نصف ثابت على قاعدة الهوائي أو على وجه الجهاز، يسميه كتاب هيكل الطائرة مقبساً بشفة تثبيت، ونصف على طرف الكابل له جلبة تدور فتشد النصفين معاً. وفي داخل نصف الكابل تُفرد الضفيرة وتُطوى على مخروط صغير وتُضغط، ويُلحم الموصل بإبرة الوسط. فهي أصغر قطعة في الطريق وأكثرها صنعة. ويذكر الكتاب أن كثيراً من أعطال أجهزة الراديو سببه إهمال صغير بعد الاستبدال: وصلة مرتخية أو كابلان تبادلا مكانيهما. مثال من الورشة: أُعيد الجهازان إلى الرف بعد فحص، فصار الأول ضعيفاً عند الالتفاف والثاني جيداً. لم يتعطل شيء. كانت الجلبة قد لُفت بالإصبع نصف لفة وتُركت. شُدت حتى استقرت، وجُرب الجهازان قبل التسليم.",
+ "description_en": "The coaxial connector (ATA 23) completes what the cable does: a conductor in the middle and a shield around it without a break. It has two halves. One is fixed on the antenna foot or on the face of the unit, and the airframe handbook calls it a flange mount receptacle, and the other is on the end of the cable with a sleeve that turns and draws the two halves together. Inside the cable half the braid is spread, folded over a small cone and pressed, and the conductor is soldered to the centre pin. So it is the smallest part of the road and the one with the most craft in it. The handbook says that many radio faults come from a small carelessness after a replacement: a loose connector, or two cables that changed places. Example from the workshop: two units were put back in the rack after a check, and the first became weak in turns while the second was good. Nothing had failed. The sleeve had been turned half a turn by finger and left. It was tightened until it seated, and both radios were tried before the aircraft was handed over.",
+ "location_ar": "تحت سقف المقصورة عند قاعدة هوائي الاتصال الأيمن، فوق البطانة. ومثلها على الطرف الآخر عند وحدة الإلكترونيات.",
+ "location_en": "Under the cabin roof at the foot of the right COM antenna, above the headliner. Another like it is at the other end, at the avionics unit.",
+ "mesh_nodes": [
+  "coax_connector"
+ ],
+ "camera": {
+  "pos": [
+   -0.05,
+   2.11,
+   0.79
+  ],
+  "target": [
+   -0.3,
+   2,
+   0.47
+  ]
+ },
+ "explode": [
+  0,
+  -0.17,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك الجلبة وحاول أن تديرها: مستقرة بلا لعب.",
+  "افحص خروج الكابل من الوصلة: لا انثناء حاد ولا ضفيرة ظاهرة.",
+  "افصلها وانظر إلى إبرة الوسط: مستقيمة، بلا أثر أخضر أو أبيض.",
+  "قبل فصل كابلين متشابهين ضع علامة على كل واحد، ثم جرّب كل جهاز بعد التركيب.",
+  "ابحث عن أثر ماء نزل من قاعدة الهوائي فوقها."
+ ],
+ "inspection_en": [
+  "Hold the sleeve and try to turn it: seated without play.",
+  "Check where the cable leaves the connector: no sharp bend and no braid showing.",
+  "Separate it and look at the centre pin: straight, with no green or white trace.",
+  "Before you separate two cables that look alike mark each one, then try each radio after fitting.",
+  "Look for a trace of water that came down from the antenna foot above it."
+ ],
+ "pilot_notes_ar": [
+  "جهاز يضعف أو ينقطع مع الاهتزاز أو الالتفاف ثم يعود يدل على وصلة. اكتب متى يحدث، فهذا يختصر البحث.",
+  "بعد أي عمل على الأجهزة جرّب الاتصال في الجهازين على الأرض قبل الإقلاع."
+ ],
+ "pilot_notes_en": [
+  "A radio that gets weak or cuts out with vibration or in a turn and then comes back points to a connector. Write when it happens, because this shortens the search.",
+  "After any work on the units try both radios on the ground before take-off."
+ ],
+ "related": [
+  "com_antenna",
+  "coax_cable",
+  "antenna_gasket",
+  "integrated_avionics_unit",
+  "wire_harness"
+ ],
+ "lessons": [
+  "E016",
+  "E096",
+  "E161",
+  "P064"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, pp. 7-63 and 7-67"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 9, pp. 9-95 and 9-96 (Figure 9-164); Chapter 11, pp. 11-40, 11-75 and 11-76 (Figure 11-164)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 11, paragraph 11-120, p. 11-52"
+  },
+  {
+   "id": "P43D",
+   "loc": "(i)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "نوع الوصلة عند هوائي 172S وشكل شفتها وعدد براغيها.",
+   "reason": "كتاب هيكل الطائرة يعرض عدة سلاسل من هذه الوصلات، والدليل لا يذكر أيها مستعمل. الشكل المرسوم وصلة بشفة تثبيت وجلبة تدور. يؤكده دليل تركيب الجهاز أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "baggage_floor",
+ "no": 446,
+ "section": 1,
+ "group": "GG",
+ "ata": "53",
+ "name_ar": "أرضية الأمتعة",
+ "name_en": "Baggage floor",
+ "function_ar": "صفيحة تحمل الأمتعة خلف المقعد الخلفي وتنقل وزنها إلى الأطر تحتها.",
+ "function_en": "A sheet that carries the baggage behind the rear seat and passes its weight to the frames under it.",
+ "description_ar": "أرضية الأمتعة (Baggage floor, ATA 53) هي الصفيحة التي تضع عليها الحقائب خلف المقعد الخلفي. تبدو أبسط قطعة في الحجرة، لكن لها حدان مختلفان. الأول وزن المنطقة، وهو المكتوب على لوحة باب الأمتعة. والثاني يذكره دليل الطائرة في رسم الحجرة: حد للحمل على كل مساحة من الأرضية. فصندوق صغير ثقيل قد يكون ضمن وزن المنطقة ومع ذلك يضغط على بقعة ضيقة أكثر مما تحتمل، وعلاجه لوح يوزع الحمل. والخطوط البارزة المضغوطة في الصفيحة ليست زينة: يشرح كتاب هيكل الطائرة أن الحرف البارز يقوّي الصفيح الرقيق بلا وزن يُذكر. وتحت الأرضية تمر كابلات التحكم نحو الذيل، وفي المجسّم يحميها غطاء مرتفع في الوسط. مثال من المطار: وضع الطالب بطارية تشغيل خارجية على زاوية صندوقها. أنزلها المدرب ووضع تحتها لوحاً ثم ربطها بالشبكة، وقال: الوزن مقبول، أما الزاوية فلا.",
+ "description_en": "The baggage floor (ATA 53) is the sheet on which you put bags behind the rear seat. It looks like the simplest part of the compartment, but it has two different limits. The first is the weight of the area, which is written on the placard at the baggage door. The second is given by the aircraft manual in its drawing of the compartment: a limit for the load on each piece of floor surface. So a small heavy box can be within the weight of the area and still press on a narrow spot more than it can bear, and the cure is a board that spreads the load. The raised lines pressed in the sheet are not decoration: the airframe handbook explains that a raised bead stiffens thin sheet with almost no weight. Under the floor the control cables run towards the tail, and in the model a raised cover in the middle protects them. Example from the airport: a student put a starting battery on the corner of its box. The instructor took it down, put a board under it and tied it with the net, and said: the weight is accepted, the corner is not.",
+ "location_ar": "خلف المقعد الخلفي، من نهاية ألواح أرضية المقصورة إلى الجدار الخلفي لحجرة الأمتعة.",
+ "location_en": "Behind the rear seat, from the end of the cabin floor panels to the aft wall of the baggage compartment.",
+ "mesh_nodes": [
+  "baggage_floor"
+ ],
+ "camera": {
+  "pos": [
+   -0.12,
+   2.72,
+   1.44
+  ],
+  "target": [
+   -1.16,
+   0.66,
+   0
+  ]
+ },
+ "explode": [
+  0,
+  0.3,
+  0
+ ],
+ "inspection_ar": [
+  "ارفع الشبكة والغطاء وابحث عن انبعاج أو ثقب من زاوية صندوق.",
+  "تأكد أن البراغي كلها موجودة وأن رؤوسها لا تمسك حقيبة.",
+  "افحص حول نقاط ربط الشبكة: شق أو ثقب متمدد يعني أن الحمل شدّها.",
+  "ارفع اللوح إذا انسكب سائل، وافحص تحته الكابلات وأسفل البدن: ماء وتآكل وأشياء منسية."
+ ],
+ "inspection_en": [
+  "Lift the net and the cover and look for a dent or a hole from the corner of a box.",
+  "Make sure that all screws are there and that their heads do not catch a bag.",
+  "Check around the tiedown points of the net: a crack or a stretched hole means that the load pulled them.",
+  "Lift the panel if a liquid was spilled, and under it check the cables and the bottom of the body: water, corrosion and forgotten objects."
+ ],
+ "pilot_notes_ar": [
+  "احسب الاثنين: وزن المنطقة، والحمل على مساحة الأرضية تحت القطعة الثقيلة.",
+  "اربط الحمولة دائماً. الأرضية تحملها، لكنها لا تمنعها من أن تطير نحوك في المطب."
+ ],
+ "pilot_notes_en": [
+  "Work out both: the weight of the area, and the load on the floor surface under a heavy item.",
+  "Always tie the load. The floor carries it, but it does not stop it from flying towards you in a bump."
+ ],
+ "related": [
+  "baggage_compartment",
+  "baggage_net",
+  "baggage_tiedown_ring",
+  "floor_panel",
+  "baggage_aft_wall",
+  "control_cable"
+ ],
+ "lessons": [
+  "E041",
+  "P037",
+  "P038",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 6, pp. 6-8 and 6-9; Section 7, p. 7-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 6, p. 6-14; Section 7, p. 7-22"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4, p. 4-77"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-15"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "الأرضية صفيحة واحدة بخطوط بارزة، وأماكن براغيها.",
+   "reason": "الدليلان يثبتان أرضية الحجرة ونقاط الربط عليها وحد الحمل على مساحتها، ولا يصفان بناءها. الشكل من البناء العام للصفيح. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "كابلات التحكم تمر تحت أرضية الأمتعة نفسها، وفوقها غطاء مرتفع في الوسط.",
+   "reason": "الكابلات تصل إلى الذيل حتماً، أما ارتفاع طريقها هنا فمن الرسم. يرسم الدليل أرضية الحجرة صاعدة نحو الخلف، وهي في المجسّم مستوية، فرُسم فوق الكابلات غطاء حتى لا تظهر بين الأمتعة. يحسمه مخطط الكابلات في دليل الصيانة."
+  }
+ ]
+}

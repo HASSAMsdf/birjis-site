@@ -1,0 +1,97 @@
+{
+ "id": "baggage_door_hinge",
+ "no": 458,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "مفصلة باب الأمتعة",
+ "name_en": "Baggage door hinge",
+ "function_ar": "مفصلة عند الحافة الأمامية لباب الأمتعة يدور عليها الباب مع اتجاه الهواء.",
+ "function_en": "A hinge at the front edge of the baggage door on which the door swings in the direction of the airflow.",
+ "description_ar": "مفصلة باب الأمتعة (Baggage door hinge, ATA 52) تصل باب الأمتعة بجلد البدن عند حافته الأمامية. ومكانها في الأمام ليس صدفة: لو كانت في الخلف وانفتح الباب في الطيران لأخذه الهواء مثل المظلة. أما وهي في الأمام فالهواء يدفع الباب نحو الإغلاق. وهي مفصلة صغيرة: صفيحتان لكل منهما عيون، ومحور يمر فيها كلها. وهذا النوع يذكره AC 43.13 وكتاب الفنيين العام بين مواضع التآكل، لأن المحور والعيون من معدنين مختلفين، والشق بينهما يحبس الماء والتراب. وعلاجها تنظيف وتزييت وتحريك عدة مرات. وباب الأمتعة في الجانب خلف العجلة الرئيسية، فيصله رذاذ الماء والطين منها. مثال من المطار: كان الباب يفتح إلى نصفه ثم يقف. دفعه الطالب ليصل إلى آخره، فانثنت صفيحة المفصلة على الجلد. قطرة زيت قبل شهر كانت تكفي.",
+ "description_en": "The baggage door hinge (ATA 52) joins the baggage door to the skin of the body at its front edge. Its place at the front is no accident: if it were at the rear and the door opened in flight, the air would catch it like a parachute. With the hinge at the front the air pushes the door towards closing. It is a small hinge: two plates with eyes, and an axle that passes through all of them. AC 43.13 and the general mechanics' handbook name this kind among the places of corrosion, because the axle and the eyes are of two different metals, and the gap between them holds water and dirt. Its cure is cleaning, lubricating and moving it several times. The baggage door is on the side behind the main wheel, so spray and mud from it reach the door. Example from the airport: the door opened half way and stopped. The student pushed it to make it reach the end, and the hinge plate bent on the skin. A drop of oil a month earlier would have been enough.",
+ "location_ar": "على الحافة الأمامية لباب الأمتعة في الجانب الأيسر من البدن.",
+ "location_en": "On the front edge of the baggage door on the left side of the body.",
+ "mesh_nodes": [
+  "baggage_door_hinge"
+ ],
+ "camera": {
+  "pos": [
+   -0.77,
+   1.19,
+   -0.89
+  ],
+  "target": [
+   -0.97,
+   1.08,
+   -0.53
+  ]
+ },
+ "explode": [
+  0.12,
+  0,
+  -0.1
+ ],
+ "inspection_ar": [
+  "افتح الباب ببطء وأصغِ: صرير أو توقف في منتصف الحركة يعني مفصلة جافة أو متآكلة.",
+  "ارفع الباب المفتوح من حافته برفق: لا لعب عند العيون.",
+  "افحص براغي المفصلة أو برشامها والجلد حولها: لا شق ولا تموج.",
+  "نظف الطين من العيون، ثم زيّتها وحركها عدة دورات."
+ ],
+ "inspection_en": [
+  "Open the door slowly and listen: a squeak or a stop half way means a dry or corroded hinge.",
+  "Lift the open door gently by its edge: no play at the eyes.",
+  "Check the screws or rivets of the hinge and the skin around them: no crack and no ripple.",
+  "Clean mud from the eyes, then lubricate them and move them through several cycles."
+ ],
+ "pilot_notes_ar": [
+  "بعد التحميل انظر إلى الحافة الأمامية قبل الخلفية: إذا لم تنطبق عند المفصلة فلا تُصلحها بضغط المزلاج.",
+  "لا تعلق حقيبة على الباب المفتوح ولا تتكئ عليه."
+ ],
+ "pilot_notes_en": [
+  "After loading look at the front edge before the rear one: if it does not fit at the hinge do not cure it by pressing the latch.",
+  "Do not hang a bag on the open door and do not lean on it."
+ ],
+ "related": [
+  "baggage_door",
+  "baggage_door_latch",
+  "baggage_door_seal",
+  "door_hinge_pin",
+  "baggage_compartment"
+ ],
+ "lessons": [
+  "E043",
+  "E033",
+  "P069"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "IM",
+   "loc": "Section 1 (Figure 1-1); Section 6 (Figure 6-4); Section 7, p. 7-14"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-15"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, pp. 8-13 and 8-14"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "المفصلة على الحافة الأمامية للباب، وعددها، وطريقة تثبيتها.",
+   "reason": "لا يظهر المفصل في رسوم دليل المعلومات. الحافة الأمامية استنتاج من المزلاج قرب الحافة الخلفية، وهي مسجلة في قائمة التحقق مع بطاقة الباب. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "محور المفصلة وعيونها من معدنين مختلفين في هذا الطراز.",
+   "reason": "هذا وصف الكتابين لهذا النوع من المفصلات عموماً، ومعدن مفصلة 172S لا يذكره مصدر عام."
+  }
+ ]
+}

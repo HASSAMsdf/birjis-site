@@ -1,0 +1,93 @@
+{
+ "id": "windshield_seal",
+ "no": 450,
+ "section": 1,
+ "group": "GG",
+ "ata": "56",
+ "name_ar": "مانع تسرب الزجاج الأمامي",
+ "name_en": "Windshield seal",
+ "function_ar": "شريط لين بين حافة الزجاج الأمامي والمعدن حوله: يمنع الماء، ويخفف الاهتزاز، ويوزع الضغط على البلاستيك.",
+ "function_en": "A soft strip between the edge of the windshield and the metal around it: it keeps out water, softens vibration and spreads the pressure on the plastic.",
+ "description_ar": "مانع تسرب الزجاج الأمامي (Windshield seal, ATA 56) شريط من مادة لينة يلتف على حافة الزجاج من وجهيه، فلا يلمس البلاستيك المعدن مباشرة. يذكر كتاب هيكل الطائرة أن الألواح البلاستيكية تُركب بين مطاط أو فلين أو مادة حشو أخرى، ويعطي ثلاثة أسباب: منع الماء، وتقليل الاهتزاز، وتوزيع قوة الضغط على الحافة. والسبب الثالث أهمها: البلاستيك يتشقق حيث تتركز القوة. والشريط يسمح للزجاج أن يتمدد وينكمش بالحرارة دون أن يخرج من مجراه. وهو غير حشوة الباب التي تنضغط وترتاح كل يوم، فهذا يبقى مضغوطاً سنين تحت الشمس، فيتصلب وينكمش عند الزوايا. مثال من الهنجر: وجد الطالب ماء على السجاد تحت اللوحة وظن أن الباب هو السبب. رش الفني الماء من أسفل الزجاج إلى أعلاه جزءاً بعد جزء، وجلس الطالب في الداخل، فظهرت القطرة عند الزاوية السفلى حيث انكمش الشريط.",
+ "description_en": "The windshield seal (ATA 56) is a strip of soft material folded over the edge of the windshield on both faces, so that the plastic does not touch the metal directly. The airframe handbook says that plastic panels are mounted between rubber, cork or another gasket material, and gives three reasons: to keep out water, to reduce vibration and to spread the clamping force on the edge. The third reason is the most important: plastic cracks where force is concentrated. The strip lets the windshield expand and shrink with heat without leaving its channel. It is not like the door seal, which is pressed and released every day. This one stays pressed for years under the sun, so it hardens and shrinks at the corners. Example from the hangar: a student found water on the carpet under the panel and thought that the door was the cause. The mechanic sprayed water from the bottom of the windshield to the top, part by part, while the student sat inside, and the drop appeared at the lower corner where the strip had shrunk.",
+ "location_ar": "حول حافة الزجاج الأمامي كلها، داخل المجرى بين البلاستيك والمعدن. يظهر منه خط رفيع فقط.",
+ "location_en": "Around the whole edge of the windshield, inside the channel between the plastic and the metal. Only a thin line of it is seen.",
+ "mesh_nodes": [
+  "windshield_seal"
+ ],
+ "camera": {
+  "pos": [
+   2.89,
+   2.9,
+   1.53
+  ],
+  "target": [
+   0.85,
+   1.68,
+   0
+  ]
+ },
+ "explode": [
+  0.2,
+  0.15,
+  0
+ ],
+ "inspection_ar": [
+  "انظر على طول الخط الظاهر: انكماش عند الزوايا أو جزء بارز أو تشقق.",
+  "ابحث عن أثر ماء جاف على الوجه الداخلي وعلى القائمين وتحت حاجب اللوحة.",
+  "نظفه بما يقبله البلاستيك: مذيب خاطئ على الشريط يصل إلى الزجاج ويملؤه شقوقاً دقيقة.",
+  "عند تغيير الزجاج أزل المانع القديم كله من المجرى، واترك الخلوص الذي يطلبه الدليل، ولا تعالج التسرب بشد المثبتات."
+ ],
+ "inspection_en": [
+  "Look along the visible line: shrinking at the corners, a part that stands out, or cracking.",
+  "Look for a dry water mark on the inner face, on the posts and under the glareshield.",
+  "Clean it with what the plastic accepts: a wrong solvent on the strip reaches the windshield and fills it with fine cracks.",
+  "When the windshield is changed take all the old seal out of the channel, leave the clearance that the manual asks for, and do not cure a leak by tightening the fasteners."
+ ],
+ "pilot_notes_ar": [
+  "سجادة رطبة تحت الدواسات بعد المطر خبر مهم: فوقها أسلاك وأجهزة. سجله ولا تكتفِ بتجفيفه.",
+  "صفير جديد من جهة الزجاج في الطيران قد يأتي من طرف شريط ارتفع. سجله بعد الهبوط."
+ ],
+ "pilot_notes_en": [
+  "A damp carpet under the pedals after rain is important news: above it are wires and units. Record it and do not just dry it.",
+  "A new whistle from the windshield in flight may come from the end of a strip that has lifted. Record it after landing."
+ ],
+ "related": [
+  "windshield",
+  "windshield_retainer",
+  "door_seal",
+  "door_post",
+  "glareshield"
+ ],
+ "lessons": [
+  "E043",
+  "E159",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 7, p. 7-57"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 3, paragraph 3-42, pp. 3-24 and 3-25"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-5"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مانع زجاج 172S الأمامي شريط لين يلتف على الحافة كلها، ومادته.",
+   "reason": "لا يذكره دليل المعلومات. تركيب البلاستيك بين مادة لينة قاعدة عامة في كتاب هيكل الطائرة وAC 43.13. قد يكون في هذا الطراز شريطاً لاصقاً أو معجون إحكام. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

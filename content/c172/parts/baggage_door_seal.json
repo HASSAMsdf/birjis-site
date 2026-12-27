@@ -1,0 +1,95 @@
+{
+ "id": "baggage_door_seal",
+ "no": 459,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "مانع تسرب باب الأمتعة",
+ "name_en": "Baggage door seal",
+ "function_ar": "شريط لين حول باب الأمتعة ينضغط عند إغلاقه، فيمنع الماء والهواء وما يحمله من عادم.",
+ "function_en": "A soft strip around the baggage door that is pressed when it closes, keeping out water and air and any exhaust gas in it.",
+ "description_ar": "مانع تسرب باب الأمتعة (Baggage door seal, ATA 52) شريط لين يدور مع حافة الباب، ينضغط بينه وبين إطار الفتحة عند الإغلاق. يظنه الطالب أقل أهمية من حشوة باب المقصورة لأن خلفه حقائب لا ركاباً، لكن الحجرة مفتوحة على المقصورة، وما يدخلها يصل إلى الجميع. وله ثلاث مهام. الماء: الباب منخفض خلف العجلة، ورذاذها يصيبه، وما يدخل ينزل إلى أسفل البدن ويبقى هناك. والهواء البارد وصفيره. والثالثة أخطرها: يعدّ AC 43.13 الأبواب بين المداخل التي يدخل منها العادم المتسرب حين تكون موانعها ناقصة. مثال من الورشة: بعد كل مطر كانت سجادة الحجرة رطبة قرب حافتها السفلى. مرر الفني ورقة حول الباب المغلق، فخرجت بلا مقاومة في الزاوية السفلى الأمامية. كان الشريط سليماً، لكنه انضغط هناك تحت حقيبة عُلقت حافتها في الباب.",
+ "description_en": "The baggage door seal (ATA 52) is a soft strip that runs with the edge of the door and is pressed between it and the frame of the opening when it closes. A student thinks it less important than the seal of the cabin door because behind it are bags and not passengers, but the compartment is open to the cabin, and what enters it reaches everybody. It has three jobs. Water: the door is low behind the wheel, spray hits it, and what enters goes down to the bottom of the body and stays there. Cold air and its whistle. The third is the most dangerous: AC 43.13 counts doors among the ways by which leaking exhaust gas enters when their seals are defective. Example from the workshop: after every rain the carpet of the compartment was damp near its lower edge. The mechanic ran a sheet of paper around the closed door, and it came out without resistance at the lower front corner. The strip was sound, but it had been flattened there by a bag whose edge was caught in the door.",
+ "location_ar": "حول محيط باب الأمتعة من الداخل، بين حافة الباب وإطار فتحته في الجانب الأيسر.",
+ "location_en": "Around the edge of the baggage door on the inside, between the edge of the door and the frame of its opening on the left side.",
+ "mesh_nodes": [
+  "baggage_door_seal"
+ ],
+ "camera": {
+  "pos": [
+   -1.59,
+   1.22,
+   -2.07
+  ],
+  "target": [
+   -1.19,
+   0.9,
+   -0.46
+  ]
+ },
+ "explode": [
+  0,
+  0,
+  0.18
+ ],
+ "inspection_ar": [
+  "مرر إصبعك على الشريط كله: لا تصلب ولا قطع ولا طرف منفصلاً عن مكانه.",
+  "ضع ورقة على الحافة وأغلق الباب واسحبها عند الزوايا الأربع: مقاومة متساوية.",
+  "عند المفصلات تأكد أن الشريط مستمر ولم يُقص حولها.",
+  "إذا وجدت سجادة رطبة فافحص أسفل البدن تحت الحجرة أيضاً."
+ ],
+ "inspection_en": [
+  "Run your finger over the whole strip: no hardening, no cut and no end that has left its place.",
+  "Put a sheet of paper on the edge, close the door and pull it at the four corners: equal resistance.",
+  "At the hinges make sure that the strip is continuous and was not cut away around them.",
+  "If you find a damp carpet check the bottom of the body under the compartment too."
+ ],
+ "pilot_notes_ar": [
+  "قبل إغلاق الباب مرر عينك على حافته: حزام حقيبة عليها يفتح ممراً للماء والعادم.",
+  "رائحة عادم من الخلف لا تُنسب إلى الباب قبل فحص العادم نفسه. اهبط واطلب الفحص."
+ ],
+ "pilot_notes_en": [
+  "Before you close the door run your eye along its edge: a bag strap on it opens a path for water and exhaust gas.",
+  "A smell of exhaust from the rear is not blamed on the door before the exhaust itself is checked. Land and ask for the check."
+ ],
+ "related": [
+  "baggage_door",
+  "baggage_door_hinge",
+  "baggage_door_latch",
+  "door_seal",
+  "baggage_compartment",
+  "baggage_floor"
+ ],
+ "lessons": [
+  "E043",
+  "E159",
+  "E080",
+  "P027"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, p. 8-23; Chapter 5, p. 5-51; Chapter 6, p. 6-15"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 6, p. 6-5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-14"
+  },
+  {
+   "id": "P43D",
+   "loc": "(b)(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "على باب أمتعة 172S شريط إحكام حول محيطه، ومقطعه، وهل يُلصق على الباب أم على الإطار.",
+   "reason": "دليل المعلومات يذكر باباً خارجياً يُقفل ولا يذكر مانعه. المصادر العامة تذكر موانع الأبواب لكل طائرة. رُسم الشريط على الباب. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  }
+ ]
+}

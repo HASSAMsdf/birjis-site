@@ -1,0 +1,101 @@
+{
+ "id": "door_hinge_pin",
+ "no": 456,
+ "section": 1,
+ "group": "GG",
+ "ata": "52",
+ "name_ar": "مسمار مفصلة الباب",
+ "name_en": "Door hinge pin",
+ "function_ar": "محور يمر في عيون نصفي المفصلة، فيدور الباب حوله ويبقى مربوطاً بالقائم.",
+ "function_en": "An axle through the eyes of the two hinge halves, on which the door turns while it stays tied to the post.",
+ "description_ar": "مسمار مفصلة الباب (Door hinge pin, ATA 52) قضيب قصير له رأس، يمر في عيون نصف المفصلة الذي على القائم والنصف الذي على الباب. هو أصغر ما في المفصلة، وكل حمل الباب يعبره، ومع كل فتح وإغلاق تدور حوله العيون. والتآكل فيه من نوعين. الأول احتكاك: يرق القضيب أو تتسع العين، فيظهر لعب صغير عند المفصلة وكبير عند الحافة البعيدة للباب، لأن الباب ذراع يضاعفه. والثاني كيميائي: يحذر كتابا الفنيين من مفصلات يجتمع فيها مسمار فولاذ وعين ألومنيوم، فالمعدنان المختلفان مع الماء والملح يصنعان تآكلاً مخفياً داخل العين. لذلك تُزيَّت المفصلة ثم تُحرَّك عدة مرات ليدخل الزيت. مثال من الورشة: دار المسمار مع الباب بدل أن يدور الباب حوله. قال الطالب إنه يعمل. قال الفني إن المسمار التصق بعين واحدة، وصار يحفر في الأخرى.",
+ "description_en": "The door hinge pin (ATA 52) is a short rod with a head that passes through the eyes of the hinge half on the post and of the half on the door. It is the smallest thing in the hinge, and the whole load of the door goes through it, and with every opening and closing the eyes turn around it. Wear in it is of two kinds. The first is rubbing: the rod gets thinner or the eye wider, and a small play appears at the hinge and a large one at the far edge of the door, because the door is an arm that multiplies it. The second is chemical: the two mechanics' handbooks warn of hinges in which a steel pin meets an aluminium eye, because the two different metals with water and salt make corrosion hidden inside the eye. So the hinge is lubricated and then moved several times to let the oil in. Example from the workshop: the pin was turning with the door instead of the door turning around it. The student said that it worked. The mechanic said that the pin had stuck to one eye and was now digging into the other.",
+ "location_ar": "في كل مفصلة من مفصلات بابي المقصورة، عند الحافة الأمامية للباب، ومحوره قائم تقريباً.",
+ "location_en": "In each hinge of the two cabin doors, at the front edge of the door, with its axis nearly upright.",
+ "mesh_nodes": [
+  "door_hinge_pin"
+ ],
+ "camera": {
+  "pos": [
+   0.74,
+   1.31,
+   0.89
+  ],
+  "target": [
+   0.49,
+   1.23,
+   0.56
+  ]
+ },
+ "explode": [
+  0,
+  0.16,
+  0
+ ],
+ "inspection_ar": [
+  "أمسك الحافة الخلفية للباب المفتوح وارفعها برفق وأنت تنظر إلى المفصلة: الحركة بين المسمار والعين تعني تآكلاً.",
+  "افحص رأس المسمار وما يمنعه من الخروج: لم يرتفع ولم يُفقد مانعه.",
+  "ابحث عن مسحوق أبيض أو بني عند حواف العيون، فهو تآكل يخرج من الداخل.",
+  "زيّت المفصلة وحركها عدة دورات، ثم امسح الزائد حتى لا يجمع الغبار."
+ ],
+ "inspection_en": [
+  "Hold the rear edge of the open door and lift it gently while you look at the hinge: movement between the pin and the eye means wear.",
+  "Check the head of the pin and what keeps it from coming out: it has not risen and its lock is not lost.",
+  "Look for white or brown powder at the edges of the eyes, because it is corrosion coming from inside.",
+  "Lubricate the hinge and move it through several cycles, then wipe off the excess so that it does not gather dust."
+ ],
+ "pilot_notes_ar": [
+  "انظر إلى المفصلتين حين تفتح الباب: رأس مسمار مرتفع يُرى بالعين.",
+  "صرير الباب ليس صوتاً مزعجاً فقط، بل مفصلة تعمل جافة. سجله."
+ ],
+ "pilot_notes_en": [
+  "Look at the two hinges when you open the door: a pin head that has risen is seen by eye.",
+  "A squeaking door is not only an annoying sound, it is a hinge working dry. Record it."
+ ],
+ "related": [
+  "door_hinge",
+  "cabin_door",
+  "door_post",
+  "door_skin",
+  "door_striker_plate"
+ ],
+ "lessons": [
+  "E043",
+  "E033",
+  "P018"
+ ],
+ "facts_used": [],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, pp. 8-13 and 8-14 (Figure 8-22)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, p. 6-15"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-17"
+  },
+  {
+   "id": "P43D",
+   "loc": "(c)"
+  }
+ ],
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل المسمار ورأسه وما يمنعه من الخروج، ومعدنه.",
+   "reason": "دليل المعلومات لا يذكر المفصلة. الكتابان يصفان مفصلات المسمار عموماً. يؤكده كتالوج قطع الهيكل أو دليل الصيانة عند الصانع."
+  },
+  {
+   "claim_ar": "مكان المفصلتين على الباب.",
+   "reason": "مكانهما على المجسّم تقديري ومسجل في قائمة التحقق، والمسمار يتبعهما."
+  }
+ ]
+}
