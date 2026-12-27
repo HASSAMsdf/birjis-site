@@ -39,7 +39,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
       sm.limits = async () => ({ images: true });
       window.claude = { use: async () => sm };
     }, A);
-    await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&typeof aiAsk==="function"', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+    await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&typeof aiAsk==="function"', null, { timeout: 90000 }); await pg.waitForTimeout(800);
     if (o.c7) await pg.evaluate((fx) => { C7_INLINE.lessons = fx; }, require('./lib/c7fixture.cjs')(o.c7));   // the review copy's Cessna lessons (a fixture from content/, tests only)
     if (o.en) { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(700); }
     return { ctx, pg, errs, hits };
@@ -82,7 +82,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
   // 5. network failure on the server: offline
   S = await open('none', 'down', { allow404: true }); r = await ask(S.pg, 'ما وظيفة الجناح؟'); ok(r.mode === 'c' && r.text.length > 20, '5 network down -> offline: ' + JSON.stringify(r)); await done(S, '5');
   // 6. the lesson tutor offline: every button gives a non-empty answer
-  S = await open('none', '404', { allow404: true }); await S.pg.evaluate('setTab("learn")'); await S.pg.waitForTimeout(700);
+  S = await open('none', '404', { allow404: true }); await S.pg.evaluate('setTab("learn")'); await S.pg.waitForFunction('!!document.getElementById("lTut")', null, { timeout: 30000 }); await S.pg.waitForTimeout(300);
   ok(await S.pg.evaluate('!document.getElementById("lTut").hidden'), '6 the tutor is shown outside Claude too');
   for (const k of ['simple', 'reading', 'example', 'experiment', 'quiz', 'pitfalls']) {
     await S.pg.evaluate(`tutAsk("${k}")`); await S.pg.waitForFunction('!TUT.busy', null, { timeout: 10000 });

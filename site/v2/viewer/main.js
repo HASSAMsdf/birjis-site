@@ -199,13 +199,14 @@ function boot() {
         if (glow.has(o)) { o.material.dispose(); o.material = b; glow.delete(o); o.renderOrder = 0; } o.userData.lit = key; if (!L) return;
         const m = b.clone(), sel = L === LIT.sel; o.renderOrder = 0;
         if (sel) { const q = own(b), faded = b.opacity < q.opacity;   // the part asked for is solid whatever is faded round it, and wears a plain strong amber: a glow alone cannot tint white paint. The skin alone stays see-through in the inside view, or it would hide what is in it
-          m.opacity = !faded || veiled ? q.opacity : Math.min(q.opacity, 0.48); m.transparent = q.transparent || veiled || m.opacity < 1; m.depthWrite = m.opacity === q.opacity ? q.depthWrite : false; if (veiled || faded) o.renderOrder = 6; }   // drawn after the faded ones, so no grey veil lies over its colour
+          m.opacity = !faded || veiled || (mode.iso && selected?.userData.internal) /* a sheet of the skin shown alone hides nothing */ ? q.opacity : Math.min(q.opacity, 0.48); m.transparent = q.transparent || veiled || m.opacity < 1; m.depthWrite = m.opacity === q.opacity ? q.depthWrite : false; if (veiled || faded) o.renderOrder = 6; }   // drawn after the faded ones, so no grey veil lies over its colour
         if (sel && b !== mats.glass) { m.color.copy(AMBER); m.metalness = 0; m.roughness = Math.max(m.roughness, 0.6); if (m.clearcoat) m.clearcoat = 0; } else if (sel && own(b).color) m.color.copy(own(b).color); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
         m.emissive = new THREE.Color(L[0]); m.emissiveIntensity = L[1]; glow.set(o, b); o.material = m; }); req(); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
-      const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material))
-        && !(mode.cut && CUT.includes(glow.get(h.object) || h.object.material) && cutPlane.distanceToPoint(h.point) < 0) /* a light or an antenna the cut took away is not there to click */);
-      if (veiled) { const h = hits.find((x) => solid(x.object)); if (h) return { g: partOf(h.object), point: h.point }; }   // the part chosen shows through the faded ones, so a click on it is a click on it
+      const ghost = mode.xray || mode.system || mode.cut; const all = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object)
+        && !(mode.cut && CUT.includes(glow.get(h.object) || h.object.material) && cutPlane.distanceToPoint(h.point) < 0) /* a light or an antenna the cut took away is not there to click */), hits = all.filter((h) => !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
+      const asked = all.find((x) => solid(x.object)), own1 = asked && { g: partOf(asked.object), point: asked.point };
+      if (veiled && own1) return own1;   // the part chosen shows through the faded ones, so a click on it is a click on it
       // a click goes through what the eye goes through: a window pane in front of a cabin part that shows through it (the seats, the control wheels,
       // the displays), and in the engine lab the see-through casing in front of the parts moving inside it. With nothing of that behind, the pane or the casing is chosen
       let first = null, through = "";
@@ -214,7 +215,7 @@ function boot() {
         if (!through && (glow.get(h.object) || h.object.material) === mats.glass) { through = "pane"; continue; }
         if (through === "pane" && !(g.userData.seen || g === P.g1000_displays_gi275)) return first;
         return hit; }
-      return first; }
+      return first || (mode.iso ? own1 : null) || null; }   // a sheet of the skin shown alone in the inside view: the skin is not there to click, but this one was asked for
     function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = ownBox(g); labObj.position.copy(point || b.getCenter(new THREE.Vector3()).setY(b.max.y)); labObj.visible = true; req(); }
     function select(id, { focus = true } = {}) {
       lookOff = false;   // another part: shown the way the reader chose
@@ -280,8 +281,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       let dir = camera.position.clone().sub(controls.target).normalize(), d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); const o = open(), one = groups.length === 1 && groups[0].userData.detail && !mode.lab ? groups[0] : null;
       // a small part: the camera goes close to one piece of it, from the side it comes off to (model.js closeUp)
       if (one) { one.updateWorldMatrix(true, false); c.copy(one.userData.at).applyMatrix4(one.matrixWorld); const q = closeUp(one); dir = new THREE.Vector3(...q.pos).sub(new THREE.Vector3(...q.target)); d = dir.length(); dir.normalize(); r = d * Math.sin((camera.fov * Math.PI) / 360) / k; if (dir.y < 0.1) controls.maxPolarAngle = Math.PI * 0.95; }
-      if (!mode.inside && !mode.lab) controls.minDistance = one ? d * 0.5 : 2.2;
-      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0]))));
+      const tiny = one ? Math.max(0.14, one.userData.focus[3] * 16) : Infinity;   // a hole or a pin of a few millimetres would be a dot of 5 pixels on a phone: near enough for it to be about 40 across
+      if (!mode.inside && !mode.lab) controls.minDistance = one ? Math.min(d, tiny) * 0.5 : 2.2; if (o) d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0])))); d = Math.min(d, tiny);
+      if (o) {
         // a low part, or one seen from below, would need the camera under the ground to stand above the card: the camera looks from a little higher instead
         const s = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360), flat = Math.hypot(dir.x, dir.z) || 1, hx = dir.x / flat, hz = dir.z / flat;
         for (let e = Math.asin(dir.y); e < 1.05 && c.y + s * Math.cos(e) + d * Math.sin(e) < 0.3; ) { e += 0.03; dir.set(hx * Math.cos(e), Math.sin(e), hz * Math.cos(e)); }
@@ -370,7 +372,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // the engine in the lab is lifted from the lab's place, not from its place in the aircraft; if the lab opens or closes while it moves, the lab has put it in place
     function lift(id) { const g = P[id], e = g.userData.ex.clone(), lab0 = mode.lab; if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g === eng && lab0 ? LAB_AT : g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
       tween(500, (k) => { if (g === eng && mode.lab !== lab0) return; g.position.lerpVectors(p0, to, k); }, () => { if (selected && under(selected, g)) label(selected); }); }
-    function isolate(id) { mode.iso = id; shaded(); show(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
+    function isolate(id) { mode.iso = id; shaded(); show(); if (selected) relight(true); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
     // parts asked for (from the list, a tour step, a lesson link, a click) must be drawn. Inside the part shown alone, it stays as it is. The part that
     // holds it (the wing round an aileron, the engine round an oil filter: their shape is in their parts) becomes the part shown alone, whole. Anything
     // else ends the showing alone. The engine lab is the engine shown alone: a part outside the engine closes it
@@ -535,6 +537,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       setEnv(envNow); contactShadow(); bake(400); relight(true); look?.lost(); req(); });
     addEventListener("pageshow", (e) => { if (e.persisted && !gone) req(); });   // back from the browser's page cache: one picture, in case the canvas was emptied meanwhile
 
+    show();   // the first picture shows what «إعادة الضبط» brings back (the tank's access cover under the wing needs the tank it is mounted in)
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
     hook = { level, three: THREE.REVISION, detail, shade, stats: () => { small(); renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
