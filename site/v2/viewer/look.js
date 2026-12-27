@@ -34,7 +34,9 @@ const METAL = {}; for (const [k, ids] of Object.entries({ bronze: "piston_pin_bu
 // what is lit on the displays: the sky blue and the ground brown on the attitude pictures, the map on black with its water and the green arcs of the engine strip
 const LIT = { pfd_screen: { sys_electrical: 0x2a78c8, sys_oil: 0x7d4e26, screen: 0x1c2228 }, standby_indicator: { sys_electrical: 0x2a78c8, sys_oil: 0x7d4e26 }, mfd_screen: { screen: 0x0b0e12, sys_electrical: 0x2459a6, sys_instruments: 0x36b35a } };
 const lit = (part, name) => LIT[part] && LIT[part][name];
-export function kindOf(part, name) { return /^sys_/.test(name) || name === "tip" ? KIND[part] || (name === "tip" ? "red" : SYSTEM[name.slice(4)]) : name === "metal" ? METAL[part] || "steel" : BASE[name] || null; }
+// the model draws these bolts dark so that they stand out on the sheet metal; they are plated steel
+const PLATED = new Set("wing_attach_bolt strut_upper_bolt strut_lower_bolt strut_attach_fitting stabilizer_attach_bolt fin_attach_bolt elevator_stop_bolt rudder_stop_bolt propeller_bolt engine_mount_bolt oil_filter_adapter".split(" "));
+export function kindOf(part, name) { return /^sys_/.test(name) || name === "tip" ? KIND[part] || (name === "tip" ? "red" : SYSTEM[name.slice(4)]) : name === "metal" ? METAL[part] || "steel" : name === "dark" && PLATED.has(part) ? "steel" : BASE[name] || null; }
 
 // ---- what the pixels of a part are worked out from, besides the page's own three.js material:
 // a fine break-up of the surface, from the place on the part (the shapes carry no texture coordinates), so the reflection is not that of a perfect mirror;

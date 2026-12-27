@@ -68,7 +68,7 @@ export function valvetrain(K) {
     ride(g, "hydraulic_lifter"); g.children.forEach((me) => { const f = me.updateMatrix; me.updateMatrix = function () { f.call(this); this.matrix.premultiply(back.makeRotationX(-cam.rotation.x)); }; }); }
 
   // ===== the idler gears, one on each side: each takes the turn of the crankshaft's gear and hands it on to the gear of its magneto (ignition.js), behind the camshaft's gear. In the lab they turn with the crankshaft
-  { const N = 19, NC = 18, { y, z } = GEARS.idler_gear, r = 0.035, x0 = -0.3905, x1 = -0.3735, a = Math.atan2(z, y), g0 = a + Math.PI + ((((a / TAU) * NC) % 1) * TAU) / N;   // its teeth stand in the gaps of the crankshaft's gear; the magneto's gear in ignition.js is fitted to this place and these teeth: move them together
+  { const N = 17, NC = 18, { y, z } = GEARS.idler_gear, r = 0.03135, x0 = -0.3905, x1 = -0.3735, a = Math.atan2(z, y), g0 = a + Math.PI + ((((a / TAU) * NC) % 1) * TAU) / N;   // its teeth stand in the gaps of the crankshaft's gear; the magneto's gear in ignition.js is fitted to this place and these teeth: move them together
     const wheel = E([teeth(N, r - 0.0038, r + 0.003, x0, x1, y, z, g0), at(lathe([[0, x1], [r - 0.0032, x1], [r - 0.0032, x0], [0, x0]], N, "x"), 0, y, z), turn([[0.0066, 0], [0.0062, 0.005], [0, 0.005]], [x1, y, z], [1, 0, 0], 6)]);
     const g = pair("idler_gear", ["accessory_housing", "accessory_housing"], (s) => [[s > 0 ? wheel.clone() : mir(wheel), M.metal]], { ...IO, explode: [-0.2, 0, 0], look: [-1, 0.45, 0.75] });
     [[g, z], [F.find("idler_gear_l"), -z]].forEach(([h, zz]) => geared(THREE, crank, h, { ...GEARS.idler_gear, z: zz })); }

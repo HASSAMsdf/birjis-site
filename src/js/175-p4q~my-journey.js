@@ -6,8 +6,8 @@ function nextLessons(n){
   let last=null; try{ last=JSON.parse(localStorage.getItem("atlas-lrn")||"null"); }catch(e){}
   const books=Object.keys(LESSONS), out=[]; if(!books.length) return out;
   const startB=last&&LESSONS[last.b]?last.b:books[0], order=books.slice(books.indexOf(startB)).concat(books.slice(0,books.indexOf(startB)));
-  for(const b of order){ const from=(b===startB&&last)?last.i:0, L=LESSONS[b];
-    for(let k=0;k<L.length;k++){ const i=(from+k)%L.length; if(lesOn(b,i)&&!LDONE.has(b+":"+i)){ out.push([b,i]); if(out.length>=n) return out; } } }
+  for(const b of order){ const L=lesOrd(b), from=Math.max(0,(b===startB&&last)?L.indexOf(+last.i):0);
+    for(let k=0;k<L.length;k++){ const i=L[(from+k)%L.length]; if(lesOn(b,i)&&!LDONE.has(b+":"+i)){ out.push([b,i]); if(out.length>=n) return out; } } }
   return out;
 }
 function weakBooks(){ const c={}; srsOpen().forEach(k=>{ const b=k.split(":")[0]; c[b]=(c[b]||0)+1; }); return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,2).map(b=>[b,c[b]]); }

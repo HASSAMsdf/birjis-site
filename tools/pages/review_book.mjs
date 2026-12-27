@@ -32,7 +32,7 @@ import { loadFacts, factOut, loadGlossary, loadLessons, loadParts, loadCockpitMo
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
-const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
+const byUnit = (L) => L.sort((a, b) => a.module.slice(1) - b.module.slice(1)), CAT = { engineer: byUnit(rd("content/catalog/engineer.json")), pilot: byUnit(rd("content/catalog/pilot.json")) }, PCAT = rd("content/catalog/parts.json").parts;
 const FACTS = Object.fromEntries(loadFacts().map((f) => [f.key, f])), GLOSS = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
 const LESSONS = Object.fromEntries(loadLessons().map((l) => [l.id, l])), PARTS = Object.fromEntries(loadParts().map((p) => [p.id, p]));
 const SOURCES = Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]));

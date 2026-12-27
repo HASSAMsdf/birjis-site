@@ -41,7 +41,14 @@ const C7L_MOD_EN={E1:"Systems, documents and records",E2:"Inspections and time l
   E5:"Structures",E6:"Flight controls",E7:"Landing gear",E8:"The engine",E9:"Fuel, induction, exhaust and heating",E10:"Ignition, lubrication, starting and the propeller",
   E11:"Electrical, lighting, instruments, avionics and weight",P1:"Pilot systems and documents",P2:"Aerodynamics",P3:"172S systems for the pilot",
   P4:"Instruments and the G1000 NXi",P5:"Performance, weight and balance",P6:"Weather",P7:"Navigation and cross-country flights",P8:"Airport operations and communications",
-  P9:"Preflight and ground operations",P10:"Takeoffs, landings and go-arounds",P11:"Maneuvers",P12:"Emergencies and human factors"};
+  P9:"Preflight and ground operations",P10:"Takeoffs, landings and go-arounds",P11:"Maneuvers",P12:"Emergencies and human factors",
+  E12:"Basic physics for maintenance",E13:"Mathematics and measurement",E14:"Hand tools and shop work",E15:"Basic electricity",E16:"Piston engine theory",
+  E17:"Basics of structure and loads",E18:"Daily ground servicing",E19:"How to inspect and record",E20:"Inside the engine",E21:"Inside the fuel and mixture system",
+  E22:"Inside induction, exhaust and ignition",E23:"Inside lubrication and the propeller",E24:"Engine life and health",E25:"Electricity inside the aircraft",
+  E26:"Sheet metal and rivets",E27:"Hydraulics and wheels",P13:"The first flying lesson",P14:"Principles of flight made simple",P15:"The instruments step by step",
+  P16:"Weather step by step",P17:"Operations at the airport",P18:"Navigation step by step",P19:"The human in the cockpit",P20:"Takeoffs and landings in detail",
+  P21:"Maneuvers in detail",P22:"Performance in detail",P23:"Reading weather reports",P24:"Radio and satellite navigation",P25:"Airspace layer by layer",
+  P26:"Emergencies in detail"};
 function c7lModT(m){ const t=String((typeof C7D!=="undefined"&&C7D.modules&&C7D.modules[m])||""); return t.replace(/،\s*\d+\s*(دروس|درساً|درسا|درس)\s*$/,"").trim(); }
 function c7lModEn(m){ const a=/\((ATA [^)]*)\)/.exec(c7lModT(m)), t=C7L_MOD_EN[m]; return "Module "+m+(t?": "+t:"")+(a?" ("+a[1]+")":""); }
 const c7lBook=b=>!!(LBOOK[b]&&LBOOK[b].ac==="c172");
@@ -208,7 +215,7 @@ function c7lAbsent(l){ const T=k=>esc(ilTA(C7L_FREE[k][0],C7L_FREE[k][1]));
   if(!l||!l.free) return c7lLock();
   return `<div class="acLockBox"><span class="acLock c7lfree" role="note" dir="auto"><b>${T(0)}</b> <span>${T(1)}</span></span></div>`; }
 function c7lHead(b,i,full){ const L=LESSONS[b], l=L[i];
-  return `<header class="lhd"><span class="status">الدرس ${i+1} من ${L.length} · ${LBOOK[b].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${full?starBtn(lessonKey(b,i)):""}</div><span class="len">${l.en}</span>${c7lMeta(l)}</header>`; }
+  return `<header class="lhd"><span class="status">الدرس ${lesNo(b,i)} من ${L.length} · ${LBOOK[b].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${full?starBtn(lessonKey(b,i)):""}</div><span class="len">${l.en}</span>${c7lMeta(l)}</header>`; }
 /* the module line under the title (and, once the lesson's text is here, its level and minutes): written per language, so it skips the
    translation layer and is drawn again on a language change */
 function c7lMeta(l){ const en=IL.lang==="en", T=k=>esc(ilTA(C7L_TXT[k][0],C7L_TXT[k][1])), D=l._doc, a=[en?esc(c7lModEn(l.mod)):`الوحدة <bdi>${esc(l.mod)}</bdi> · ${l.modT}`];
@@ -450,9 +457,9 @@ function c7lModLabel(l){ return IL.lang==="en"?esc(c7lModEn(l.mod)):`<bdi>${esc(
 (function(){
   const o=lrnIdx;
   lrnIdx=function(){ const b=LRN.book; if(!c7lBook(b)) return o();
-    let m=""; return LESSONS[b].map((l,i)=>{ const dn=LDONE.has(b+":"+i), rv=c7State("lesson",l.id)==="review", lk=!rv&&acLocked("lesson",b,i);
+    let m=""; return lesOrd(b).map((i,k)=>{ const l=LESSONS[b][i], dn=LDONE.has(b+":"+i), rv=c7State("lesson",l.id)==="review", lk=!rv&&acLocked("lesson",b,i);
       let h=""; if(l.mod!==m){ m=l.mod; h=`<p class="c7mh" data-il-skip>${c7lModLabel(l)}</p>`; }
-      return h+`<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':rv?` data-rv="1" title="${C7L_TXT.rvT[0]}"`:""}${lk?' data-lock="1"':""}><span>${dn?"✓":i+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); };
+      return h+`<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':rv?` data-rv="1" title="${C7L_TXT.rvT[0]}"`:""}${lk?' data-lock="1"':""}><span>${dn?"✓":k+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); };
   const oH=lrnHTML;
   lrnHTML=function(){ return oH().replace('<nav class="lidx" id="lIdx"','<div class="c7pickw" id="c7Pick" hidden></div>\n    <nav class="lidx" id="lIdx"'); };
 })();
@@ -462,7 +469,7 @@ function c7lPick(){
   const w=LRN.el&&LRN.el.querySelector("#c7Pick"); if(!w) return; const b=LRN.book;
   if(!c7lBook(b)){ w.hidden=true; w.innerHTML=""; return; }
   const L=LESSONS[b], mods=[], cur=L[LRN.i]&&L[LRN.i].mod, sts=L.map(l=>c7State("lesson",l.id));
-  L.forEach((l,i)=>{ if(!mods.length||mods[mods.length-1][0]!==l.mod) mods.push([l.mod,i,l]); });
+  lesOrd(b).forEach(i=>{ const l=L[i]; if(!mods.length||mods[mods.length-1][0]!==l.mod) mods.push([l.mod,i,l]); });
   const note=sts.every(s=>s==="review")?c7lNote("allrev"):sts.every(s=>s==="absent")?c7lNote("site"):"";
   w.hidden=false;
   w.innerHTML=`${note}<label class="c7pk"><span>${C7L_TXT.pick[0]}</span><select dir="${IL.lang==="en"?"ltr":"rtl"}" data-c7mod="1" data-il-skip>${mods.map(([m,i,l])=>`<option value="${i}"${m===cur?" selected":""}>${IL.lang==="en"?esc(c7lModEn(m)):esc(m)+" · "+l.modT}</option>`).join("")}</select></label>`;
