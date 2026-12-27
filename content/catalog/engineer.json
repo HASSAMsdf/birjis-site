@@ -2028,5 +2028,145 @@
   "title_en": "Heat treatment and strain hardening",
   "title_ar": "المعالجة الحرارية والتقسية بالتشكيل",
   "sources_hint": "GEN ch7"
+ },
+ {
+  "id": "E237",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 204,
+  "title_en": "Solid rivet heads and markings",
+  "title_ar": "رؤوس البرشام الصلب وعلاماته",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E238",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 205,
+  "title_en": "Rivet layout: spacing and edge distance",
+  "title_ar": "توزيع البراشيم: المسافات والبعد عن الحافة",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E239",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 206,
+  "title_en": "Driving a rivet and judging it",
+  "title_ar": "دق البرشام والحكم عليه",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E240",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 207,
+  "title_en": "Removing a rivet without hurting the hole",
+  "title_ar": "خلع البرشام دون إتلاف الثقب",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E241",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 208,
+  "title_en": "Blind rivets",
+  "title_ar": "البراشيم العمياء",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E242",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 209,
+  "title_en": "Bending sheet metal: bend radius and grain",
+  "title_ar": "ثني الصفيحة: نصف قطر الثني واتجاه الحبيبات",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E243",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 210,
+  "title_en": "Classes of skin damage",
+  "title_ar": "أصناف ضرر القشرة",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E244",
+  "track": "engineer",
+  "module": "E26",
+  "module_title_ar": "الصفائح والبراشيم",
+  "order": 211,
+  "title_en": "Stop-drilling a crack and patching it",
+  "title_ar": "ثقب نهاية الشق وترقيعه",
+  "sources_hint": "AF ch4"
+ },
+ {
+  "id": "E245",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 212,
+  "title_en": "Pascal's law in the brake line",
+  "title_ar": "قانون باسكال في خط المكبح",
+  "sources_hint": "AF ch12"
+ },
+ {
+  "id": "E246",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 213,
+  "title_en": "Hydraulic fluids and why they are never mixed",
+  "title_ar": "سوائل الهيدروليك ولماذا لا تُخلط",
+  "sources_hint": "AF ch12"
+ },
+ {
+  "id": "E247",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 214,
+  "title_en": "O-rings and seals",
+  "title_ar": "الحلقات المطاطية والحشوات",
+  "sources_hint": "AF ch12"
+ },
+ {
+  "id": "E248",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 215,
+  "title_en": "Bleeding air out of the brakes",
+  "title_ar": "إخراج الهواء من المكابح",
+  "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E250",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 216,
+  "title_en": "Tire construction and wear patterns",
+  "title_ar": "تركيب الإطار وأنماط تآكله",
+  "sources_hint": "AF ch13"
+ },
+ {
+  "id": "E251",
+  "track": "engineer",
+  "module": "E27",
+  "module_title_ar": "الهيدروليك والعجلات",
+  "order": 217,
+  "title_en": "Wheel halves and tie bolts: deflate first",
+  "title_ar": "نصفا العجلة وبراغيها: فرّغ الإطار أولاً",
+  "sources_hint": "AF ch13"
  }
 ]
