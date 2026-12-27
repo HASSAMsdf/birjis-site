@@ -1,0 +1,314 @@
+{
+ "id": "E212",
+ "track": "engineer",
+ "section": 1,
+ "module": "E23",
+ "order": 182,
+ "title_ar": "فتح مرشح الزيت وفحصه",
+ "title_en": "Cutting open an oil filter",
+ "ata": [
+  "79",
+  "79-20",
+  "72"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يشرح لماذا تُقطع علبة المرشح الملولب بأداة خاصة لا بمنشار.",
+  "أن يرتّب خطوات الفتح: التصفية، القطع، فرد الورق، الشطف، المغناطيس، ثم الضوء.",
+  "أن يميّز المعدن الحديدي من غير الحديدي ومن الكربون الذي يشبه المعدن.",
+  "أن يقارن ما وجده بسجل المرة السابقة قبل أن يحكم على المحرك."
+ ],
+ "objectives_en": [
+  "Explain why the can of a spin-on filter is cut with a special tool and not with a saw.",
+  "Put the steps in order: drain, cut, unfold the paper, rinse, magnet, then light.",
+  "Tell ferrous metal from nonferrous metal and from carbon that looks like metal.",
+  "Compare the find with the record of the last time before judging the engine."
+ ],
+ "summary_ar": "كيف تفتح مرشح الزيت القديم فتحاً نظيفاً، وتفرد ورقه، وتفرز ما بين طياته: لمعان ناعم أو رقائق أو كربون، ولماذا لا تحكم على ما وجدته قبل أن تقارنه بالمرة السابقة.",
+ "summary_en": "How to open the old oil filter cleanly, unfold its paper and sort what lies between the pleats: fine glitter, flakes or carbon, and why you do not judge what you found before you compare it with the last time.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا تفتح قطعة انتهى عملها؟",
+   "heading_en": "Why open a part whose work is done?",
+   "text": "المرشح القديم سيُرمى، فلماذا تمضي وقتاً في فتحه؟ لأن زيت المحرك كله مرّ فيه ساعات طويلة، فاحتفظ بما سقط من القطع التي تحتك. إنه يخبرك عن داخل المحرك والمحرك ما زال مغلقاً.\n\nعرفت في الدرس E086 أين يقع قطع المرشح بين خطوات تغيير الزيت، وفي الدرس E087 كيف يكمل المختبر ما تراه العين. هنا ننظر من قرب إلى هذا العمل وحده: كيف تفتح العلبة دون أن تفسد الدليل، وكيف تقرأ الورق.",
+   "text_en": "The old filter is going to be thrown away, so why spend time opening it? Because all the engine's oil went through it for many hours, and it kept what came off the parts that rub. It tells you about the inside of the engine while the engine is still closed.\n\nLesson E086 showed where cutting the filter stands among the steps of an oil change, and lesson E087 how the laboratory completes what the eye sees. Here we look closely at this one job: how to open the can without spoiling the evidence, and how to read the paper."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا في العلبة؟",
+   "heading_en": "What is in the can?",
+   "text": "مرشح الزيت كامل التدفق (Full-flow oil filter) في 172S مركّب على علبة الملحقات في مؤخرة المحرك. وهو من النوع الملولب (Spin-on filter): علبة معدنية مغلقة تُلف على قاعدتها وتُستبدل كاملة.\n\nفي داخلها عنصر المرشح (Filter element)، وهو ورق مشبع بالراتنج ومطوي طيات كثيرة. الطي يضع مساحة ورق كبيرة في علبة صغيرة، لكنه يخفي أيضاً ما علق بين الطيات. لذلك لا يكفي أن تنظر من الفتحة، ولا سبيل إلى الورق إلا بقطع العلبة.",
+   "text_en": "The full-flow oil filter of the 172S is mounted on the accessory housing at the rear of the engine. It is a spin-on filter: a closed metal can that screws onto its base and is replaced as a whole.\n\nInside is the filter element, resin-treated paper folded into many pleats. The folding puts a large area of paper into a small can, but it also hides what is caught between the pleats. So a look through the opening is not enough, and the only way to the paper is to cut the can."
+  },
+  {
+   "type": "steps",
+   "title": "من العلبة المغلقة إلى الورق المفرود",
+   "title_en": "From the closed can to the unfolded paper",
+   "items": [
+    "اترك زيت المرشح ينزل في وعاء نظيف، وابحث في هذا الزيت أيضاً عن معدن. سعة الحوض {{fact:oil.sump}} والسعة الكلية {{fact:oil.total}}، والفرق بينهما زيت المرشح.",
+    "ثبّت المرشح في أداة قطع مرشح الزيت (Oil filter cutter)، وقرّب الشفرة حتى تضغط على العلبة ضغطاً خفيفاً.",
+    "أدر العلبة دورة كاملة، وزد الضغط قليلاً عند الحاجة، حتى تنفصل القاعدة (Mounting plate) عن العلبة.",
+    "أخرج عنصر الورق، وافرد طياته برفق على سطح أبيض نظيف، وانظر إلى ما بينها قبل أن تغسل شيئاً.",
+    "حرّك الورق في دلو بلاستيك نظيف فيه مذيب تنظيف، فتنزل الجسيمات إلى السائل.",
+    "مرّر مغناطيساً نظيفاً على الورق وفي السائل، فيلتقط المعدن الحديدي (Ferrous metal).",
+    "صُبّ السائل في مرشح نظيف أو قطعة قماش، ثم افحص ما بقي بضوء قوي وعدسة بحثاً عن المعدن غير الحديدي."
+   ],
+   "items_en": [
+    "Let the oil of the filter run into a clean container, and look for metal in that oil too. The sump holds {{fact:oil.sump}} and the whole system {{fact:oil.total}}; the difference is the oil in the filter.",
+    "Fix the filter in the oil filter cutter, and bring the blade in until it presses lightly against the can.",
+    "Turn the can through a full circle, adding a little pressure when needed, until the mounting plate separates from the can.",
+    "Take out the paper element, unfold its pleats gently on a clean white surface, and look at what is between them before you wash anything.",
+    "Move the paper in a clean plastic bucket of cleaning solvent, so that the particles come off into the liquid.",
+    "Pass a clean magnet over the paper and through the liquid: it picks up the ferrous metal.",
+    "Pour the liquid through a clean filter or a cloth, then look over what is left with a bright light and a lens for nonferrous metal."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "لا تستعمل المنشار",
+   "title_en": "Do not use a saw",
+   "text": "المنشار يفتح العلبة، لكنه يصنع برادة فولاذ جديدة تسقط بين الطيات. بعدها لا تعرف: هل البرادة من المحرك أم من عملك؟ أداة القطع لها شفرة تضغط وتدور، فتفصل المعدن دون برادة. وللسبب نفسه نظّف الأداة والمغناطيس والدلو قبل أن تبدأ.",
+   "text_en": "A saw opens the can, but it makes new steel filings that fall between the pleats. After that you cannot know: did the filings come from the engine or from your own work? The cutter has a blade that presses and rolls, so it parts the metal without filings. For the same reason, clean the tool, the magnet and the bucket before you start."
+  },
+  {
+   "type": "text",
+   "heading": "اقرأ ما على الورق",
+   "heading_en": "Read what is on the paper",
+   "text": "اللمعان الناعم جداً من معدن غير حديدي، أي لا يجذبه المغناطيس، قد يكون طبيعياً إذا كان قليلاً، خصوصاً بعد عمل كبير على المحرك. والبرادة الناعمة بكمية ملحوظة تستدعي متابعة: يُصرّف الزيت ويُملأ من جديد، ويُشغّل المحرك على الأرض، ثم يُعاد الفحص وفق تعليمات صانع المحرك. أما الرقائق والقطع الثقيلة فعلامة تلف في الداخل.\n\nالمعدن الحديدي له حكم خاص: وجوده في أي كمية يدعو إلى القلق، لأن مصدره قطع فولاذية تعمل بحمل عالٍ، مثل الأعمدة والتروس وآلية الصمامات.\n\nوهناك الكربون. تتكسر ترسباته داخل المحرك قطعاً صلبة كالحصى، وقد تظنها معدناً. وهنا حد المغناطيس: يقول لك إن القطعة حديدية أو ليست كذلك، ولا يفرّق بين الألمنيوم والكربون. فإن شككت فأرسلها إلى تحليل محتوى المرشح (Filter debris analysis).",
+   "text_en": "Very fine glitter of nonferrous metal, which a magnet does not attract, can be normal if there is little of it, especially after major work on the engine. Fine filings in a noticeable amount call for a follow-up: the oil is drained and refilled, the engine is run on the ground, and the inspection is repeated, as the engine manufacturer's instructions say. Flakes and heavy pieces are a sign of damage inside.\n\nFerrous metal is a case of its own: any amount of it is a cause for concern, because it comes from steel parts that work under high load, such as shafts, gears and the valve train.\n\nThen there is carbon. Its deposits break up inside the engine into hard pieces like small stones, and you may take them for metal. This is the limit of the magnet: it tells you whether a piece is ferrous or not, but it cannot tell aluminum from carbon. If in doubt, send the pieces for filter debris analysis."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "filter_unfolds",
+   "caption": "من العلبة المقطوعة إلى حكم على المحرك",
+   "caption_en": "From the cut can to a judgment of the engine",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.183,
+     "text": "تضغط الشفرة ضغطاً خفيفاً وتدير العلبة دورة كاملة، فتنفصل القاعدة عنها دون برادة.",
+     "text_en": "You press the blade in lightly and turn the can through a full circle: the mounting plate separates from it without filings."
+    },
+    {
+     "at": 0.2,
+     "show": 0.41,
+     "text": "تُخرج الورق المطوي وتفرده، فتظهر الجسيمات التي كانت مخفية بين الطيات.",
+     "text_en": "You take out the folded paper and unfold it: the particles that were hidden between the pleats come into view."
+    },
+    {
+     "at": 0.43,
+     "show": 0.61,
+     "text": "تمرر المغناطيس فوق الورق: المعدن الحديدي يقفز إليه، ويبقى على الورق كل ما ليس حديدياً.",
+     "text_en": "You pass the magnet over the paper: the ferrous metal jumps to it, and everything that is not ferrous stays on the paper."
+    },
+    {
+     "at": 0.63,
+     "show": 0.75,
+     "text": "تحت الضوء والعدسة تفرز الباقي: لمعان معدن غير حديدي، وحصى كربون أسود قد تظنه معدناً.",
+     "text_en": "Under the light and the lens you sort the rest: the glitter of nonferrous metal, and black stones of carbon that you may take for metal."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "تقارن بالمرة السابقة: اللمعان والكربون كما كانا، لكن المعدن الحديدي ظهر لأول مرة. هذا وحده يوقف الطائرة.",
+     "text_en": "You compare with last time: the glitter and the carbon are as before, but ferrous metal has appeared for the first time. That alone stops the airplane."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "السؤال الأهم: ماذا كان في المرة السابقة؟",
+   "heading_en": "The main question: what was there last time?",
+   "text": "ما تجده اليوم وحده صورة بلا تاريخ. المحرك الذي يترك اللمعان القليل نفسه في كل مرشح يختلف عن محرك كان ورقه نظيفاً ثم ظهر فيه لمعان فجأة. لذلك سجّل في كل مرة الأشياء نفسها: ساعات المرشح، ونوع ما وجدته، وحجمه، وكميته، وصورة للورق تحت الضوء نفسه. وافحص معه مصفاة شفط الزيت (Oil suction screen) في الحوض، فهي تحجز القطع الأكبر قبل أن تصل إلى المضخة.",
+   "text_en": "What you find today, on its own, is a picture without a history. An engine that leaves the same little glitter in every filter is not like an engine whose paper was clean and then suddenly showed glitter. So record the same things every time: the hours on the filter, the kind of thing you found, its size, its amount, and a photograph of the paper in the same light. Check the oil suction screen in the sump along with it, since it holds back the larger pieces before they reach the pump."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المرشح على علبة الملحقات، ومصفاة الشفط في الحوض",
+   "label_en": "Show on the airplane: the filter on the accessory housing, and the suction screen in the sump",
+   "parts": [
+    "oil_filter",
+    "oil_sump_screen",
+    "accessory_housing"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "المعدن أولاً ثم الطيران",
+   "title_en": "The metal first, then the flight",
+   "text": "رقائق في المرشح أو أي معدن حديدي ليست ملاحظة للفحص القادم. أوقف الطائرة، واحفظ الورق وما وجدته في كيس نظيف، وارجع إلى تعليمات صانع المحرك الحالية. هي التي تقول هل يكفي فحص قريب أم يُفتح المحرك. ولا تعمل بالمذيب قرب لهب، والبس القفازات والنظارة، فحافة العلبة المقطوعة حادة.",
+   "text_en": "Flakes in the filter, or any ferrous metal, are not a note for the next inspection. Stop the airplane, keep the paper and what you found in a clean bag, and go to the engine manufacturer's current instructions. They say whether an early re-inspection is enough or the engine has to be opened. Do not work with the solvent near a flame, and wear gloves and glasses: the edge of the cut can is sharp."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: هزّ العلبة أو النظر من الفتحة، ثم كتابة «المرشح نظيف» والورق ما زال مطوياً.\n\nالثاني: غسل الورق قبل النظر إليه، فيضيع مكان الجسيمات وشكلها الأول.\n\nالثالث: الاكتفاء بالمغناطيس. مرشح لا يلتصق منه شيء قد يكون فيه ألمنيوم أو برونز.\n\nالرابع: الحكم من اللون. الكربون يلمع أحياناً، والمعدن المغطى بالزيت قد يبدو أسود.",
+   "text_en": "First: shaking the can or looking through the opening, then writing \"filter clean\" while the paper is still folded.\n\nSecond: washing the paper before looking at it, so that the place and the first shape of the particles are lost.\n\nThird: stopping at the magnet. A filter from which nothing sticks may still hold aluminum or bronze.\n\nFourth: judging by color. Carbon shines at times, and metal covered with oil can look black."
+  },
+  {
+   "type": "check",
+   "q_ar": "فتحت المرشح فوجدت قطعاً صغيرة صلبة سوداء، ولم يلتقط المغناطيس منها شيئاً. ما الذي عرفته، وما الذي لم تعرفه بعد؟",
+   "q_en": "You open the filter and find small hard black pieces, and the magnet picks up none of them. What do you know, and what do you not know yet?",
+   "a_ar": "عرفت أنها ليست حديدية. ولم تعرف بعد هل هي كربون أم معدن غير حديدي، فتنظر إليها نظيفة تحت العدسة، وترسلها إلى التحليل إن بقي الشك.",
+   "a_en": "You know that they are not ferrous. You do not know yet whether they are carbon or nonferrous metal, so you look at them clean under the lens and send them for analysis if the doubt remains."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "تقطع العلبة بأداة لا تصنع برادة، وتفرد الورق كله، ثم تفرز: المغناطيس للحديدي، والضوء والعدسة لغيره. القليل الناعم غير الحديدي قد يكون طبيعياً، والحديدي يقلق دائماً، والرقائق توقف الطائرة. والحكم يأتي من ثلاثة معاً: ما وجدته، وما سُجّل في المرة السابقة، وما يقوله صانع المحرك.",
+   "text_en": "You cut the can with a tool that makes no filings, unfold all of the paper, and then sort: the magnet for ferrous metal, the light and the lens for the rest. A little fine nonferrous metal can be normal, ferrous metal is always a concern, and flakes stop the airplane. The judgment comes from three things together: what you found, what was recorded last time, and what the engine manufacturer says."
+  }
+ ],
+ "key_terms": [
+  "full_flow_oil_filter",
+  "filter_element",
+  "oil_filter_cutter",
+  "ferrous_metal",
+  "carbon_deposit",
+  "filter_debris_analysis",
+  "oil_suction_screen",
+  "maintenance_record"
+ ],
+ "facts_used": [
+  "oil.sump",
+  "oil.total"
+ ],
+ "parts": [
+  "oil_filter",
+  "oil_sump_screen",
+  "accessory_housing"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا تُفتح علبة المرشح بأداة ذات شفرة تضغط وتدور، لا بمنشار؟",
+   "q_en": "Why is the filter can opened with a tool whose blade presses and rolls, and not with a saw?",
+   "choices_ar": [
+    "لأن المنشار يصنع برادة فولاذ تختلط بما في المرشح",
+    "لأن علبة المرشح أصلب من أن يقطعها المنشار",
+    "لأن المرشح يُعاد تركيبه بعد فحصه",
+    "لأن المنشار يمغنط الورق"
+   ],
+   "choices_en": [
+    "Because a saw makes steel filings that mix with what is in the filter",
+    "Because the filter can is too hard for a saw",
+    "Because the filter is fitted again after the inspection",
+    "Because a saw magnetizes the paper"
+   ],
+   "answer": 0,
+   "explain_ar": "الهدف قراءة ما تركه المحرك، وبرادة المنشار فولاذ جديد يفسد الدليل. والعلبة رقيقة تُقطع بسهولة، والمرشح القديم لا يُركّب مرة أخرى.",
+   "explain_en": "The aim is to read what the engine left, and saw filings are new steel that spoils the evidence. The can is thin and easy to cut, and the old filter is never fitted again."
+  },
+  {
+   "q_ar": "مررت المغناطيس على الورق المفرود فلم يلتقط شيئاً. ماذا تستنتج؟",
+   "q_en": "You pass the magnet over the unfolded paper and it picks up nothing. What do you conclude?",
+   "choices_ar": [
+    "المرشح نظيف ولا حاجة إلى نظر آخر",
+    "كل ما على الورق كربون",
+    "لا معدن حديدي ظاهر، ويبقى أن تبحث بالضوء عن معدن غير حديدي",
+    "المغناطيس ضعيف، فيُعاد العمل من أوله"
+   ],
+   "choices_en": [
+    "The filter is clean and needs no further look",
+    "Everything on the paper is carbon",
+    "There is no ferrous metal to be seen, and you still have to look for nonferrous metal with a light",
+    "The magnet is weak, so the job starts again"
+   ],
+   "answer": 2,
+   "explain_ar": "المغناطيس يجيب عن سؤال واحد: هل المعدن حديدي؟ الألمنيوم والبرونز لا ينجذبان إليه، ولا الكربون، فيبقى دور الضوء والعدسة.",
+   "explain_en": "The magnet answers one question: is the metal ferrous? Aluminum and bronze are not attracted to it, nor is carbon, so the light and the lens still have work to do."
+  },
+  {
+   "q_ar": "أي شيء من هذه يدعو إلى القلق مهما كانت كميته؟",
+   "q_en": "Which of these is a cause for concern whatever its amount?",
+   "choices_ar": [
+    "لمعان غير حديدي ناعم بعد عمل كبير على المحرك",
+    "معدن حديدي التصق بالمغناطيس",
+    "حبيبات كربون سوداء",
+    "زيت داكن اللون بين الطيات"
+   ],
+   "choices_en": [
+    "Fine nonferrous glitter after major work on the engine",
+    "Ferrous metal that stuck to the magnet",
+    "Black grains of carbon",
+    "Dark oil between the pleats"
+   ],
+   "answer": 1,
+   "explain_ar": "الحديد يأتي من قطع فولاذية عالية الحمل، كالأعمدة والتروس وآلية الصمامات. واللمعان الناعم القليل بعد عمل كبير قد يكون طبيعياً.",
+   "explain_en": "Iron comes from highly loaded steel parts such as shafts, gears and the valve train. A little fine glitter after major work can be normal."
+  },
+  {
+   "q_ar": "في المرشح السابق لمعان قليل، وفي هذا لمعان مثله وبضع رقائق تُمسك بالملقط. ما القرار؟",
+   "q_en": "The last filter had a little glitter. This one has the same glitter and a few flakes you can pick up with tweezers. What do you decide?",
+   "choices_ar": [
+    "تُسجَّل وتُفحص في تغيير الزيت القادم",
+    "يُغسل الورق ويُعاد المرشح",
+    "يُستبدل نوع الزيت",
+    "تتوقف الطائرة وتُتبع تعليمات صانع المحرك لمعرفة المصدر"
+   ],
+   "choices_en": [
+    "Record it and check at the next oil change",
+    "Wash the paper and fit the filter again",
+    "Change the type of oil",
+    "The airplane stops and the engine manufacturer's instructions are followed to find the source"
+   ],
+   "answer": 3,
+   "explain_ar": "الجديد هو الرقائق، والرقائق علامة تلف في الداخل. المقارنة هي التي كشفت أن شيئاً تغيّر.",
+   "explain_en": "What is new is the flakes, and flakes are a sign of damage inside. It was the comparison that showed that something had changed."
+  },
+  {
+   "q_ar": "ما الذي يجعل المقارنة بين مرشحين ذات معنى؟",
+   "q_en": "What gives a comparison between two filters its meaning?",
+   "choices_ar": [
+    "أن يكون الفاحص نفسه قد فتحهما",
+    "أن تُسجَّل في كل مرة الساعات والنوع والحجم والكمية بالطريقة نفسها",
+    "أن يكون لون الزيت واحداً",
+    "أن يكون المرشحان من محركين مختلفين"
+   ],
+   "choices_en": [
+    "That the same person opened both",
+    "That the hours, kind, size and amount are recorded the same way each time",
+    "That the oil has the same color",
+    "That the two filters come from different engines"
+   ],
+   "answer": 1,
+   "explain_ar": "كمية ما في المرشح تزيد مع ساعاته، فلا معنى للمقارنة دون الساعات ودون وصف ثابت لما وُجد.",
+   "explain_en": "The amount in a filter grows with its hours, so a comparison means nothing without the hours and a steady way of describing what was found."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-7 to 6-8 (full-flow spin-on filters, Figure 6-9), p. 6-17 (filter and screen content inspection), p. 6-18 (Figure 6-29, cutting open a spin-on filter), p. 6-20 (wear metals and their sources)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 8, p. 8-2 (metal particles in the oil)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-19 (oil filter on the accessory case)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, Oil (capacity of engine sump; oil and oil filter change)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,301 @@
+{
+ "id": "E216",
+ "track": "engineer",
+ "section": 1,
+ "module": "E24",
+ "order": 184,
+ "title_ar": "قياس التآكل: حدود الجديد وحدود الخدمة",
+ "title_en": "Measuring wear: new limits and service limits",
+ "ata": [
+  "72",
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يميّز بين حدود القطعة الجديدة وحدود الخدمة في جدول الحدود.",
+  "أن يشرح لماذا لا تكفي قراءة واحدة لقطر أسطوانة.",
+  "أن يحسب الاستدقاق والخروج عن الاستدارة من قراءات الأقطار.",
+  "أن يحكم على قطعة مقيسة: تُركّب كما هي، أو تُعالج، أو تُرفض."
+ ],
+ "objectives_en": [
+  "Tell the new-part limits from the serviceable limits in a table of limits.",
+  "Explain why one reading of a cylinder's diameter is not enough.",
+  "Work out taper and out-of-round from the diameter readings.",
+  "Judge a measured part: fit it as it is, recondition it, or reject it."
+ ],
+ "summary_ar": "كيف تقيس أسطوانة تآكلت: بأي أداة، وفي كم موضع، وماذا يعني الفرق بين القراءات، ومتى تبقى القطعة صالحة مع أنها لم تعد بمقاس الجديدة.",
+ "summary_en": "How to measure a worn cylinder: with which tool, in how many places, what the differences between the readings mean, and when a part is still serviceable though it no longer has the size of a new one.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "ليست جديدة، فهل هي صالحة؟",
+   "heading_en": "Not new, but is it serviceable?",
+   "text": "خرجت أسطوانة من محرك 172S في عَمرة. جدارها لامع، والعين لا ترى عيباً. لكن المكبس مرّ عليه ملايين المرات، والمعدن الذي ذهب لا يُرى، بل يُقاس. والسؤال ليس «هل تآكلت؟» لأنها تآكلت حتماً، بل «كم بقي لها؟».\n\nفي الدرس E116 تعلمت قراءة الميكرومتر، وفي E118 نقل قطر الثقب إلى الخارج. هنا نعرف أين تقيس، وكيف تحكم.",
+   "text_en": "A cylinder has come off a 172S engine in overhaul. Its wall shines and the eye finds no defect. But the piston has passed over it millions of times, and the metal that has gone is not seen, it is measured. The question is not \"has it worn?\", because it surely has, but \"how much is left?\".\n\nIn lesson E116 you learned to read a micrometer, and in E118 to carry the diameter of a hole outside. Here we learn where to measure, and how to judge."
+  },
+  {
+   "type": "text",
+   "heading": "جدول الحدود: خطان لا خط واحد",
+   "heading_en": "The table of limits: two lines, not one",
+   "text": "في دليل عَمرة المحرك جدول الحدود (Table of limits). لكل بُعد فيه رقمان مختلفان في المعنى:\n\nحدود القطعة الجديدة (New part limits): أصغر مقاس وأكبر مقاس تخرج بهما القطعة من المصنع.\n\nوحد الخدمة (Serviceable limit): أبعد ما يُقبل من التآكل. القطعة التي خرجت عن حدود الجديدة وبقيت ضمن حد الخدمة لا يُنتظر أن تتآكل إلى حد يُفشل المحرك قبل موعد العَمرة التالية. ومن تجاوزت حد الخدمة لا تُركّب كما هي.\n\nبهذا تعرف لماذا تُقبل في العَمرة قطعة ليست بمقاس الجديدة: لأن أمامها عمراً محسوباً، لا لأنها «تبدو جيدة». أما الأرقام نفسها فلا تُحفظ، بل تُقرأ من دليل العَمرة لطراز محركك.",
+   "text_en": "The engine's overhaul manual has a table of limits. For each dimension it holds two figures that mean different things:\n\nNew part limits: the smallest and the largest size with which the part leaves the factory.\n\nServiceable limit: the furthest wear that is accepted. A part that has left the new-part limits but is still within the serviceable limit is not expected to wear so far that the engine fails before the next overhaul is due. A part past its serviceable limit is not fitted as it is.\n\nSo you know why an overhaul accepts a part that no longer has the size of a new one: because it has a known life ahead of it, not because it \"looks good\". The figures themselves are not to be memorized; they are read in the overhaul manual of your engine model."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا تكفي قراءة واحدة",
+   "heading_en": "Why one reading is not enough",
+   "text": "الجدار لا يتآكل بالتساوي. في أعلى شوط المكبس، قرب رأس الأسطوانة، الحرارة أعلى والضغط أشد والغازات أكثر أذى، وحركة المكبس فيه أكثر حرية. لذلك يتسع القطر عند الأعلى أكثر من الأسفل. فرق القطرين اسمه الاستدقاق (Cylinder taper).\n\nوقد تصير الدائرة بيضوية: قطرها في اتجاه أكبر منه في الاتجاه المتعامد. هذا الفرق اسمه الخروج عن الاستدارة (Out-of-round). ومن يقيس في اتجاه واحد قد يقع على القطر الأصغر فيقبل أسطوانة تالفة.\n\nلذلك تؤخذ قراءتان على الأقل بينهما زاوية قائمة في كل مستوى تقيس فيه، وقد تحتاج إلى أكثر حتى تجد أكبر تآكل.",
+   "text_en": "The wall does not wear evenly. At the top of the piston's stroke, near the cylinder head, it is hotter, the pressure is higher and the gases are harsher, and the piston is freer to move. So the diameter grows more at the top than at the bottom. The difference between the two diameters is called the cylinder taper.\n\nThe circle may also turn oval: its diameter in one direction is larger than at right angles to it. This difference is called out-of-round. Whoever measures in one direction only may hit the smaller diameter and accept a bad cylinder.\n\nThat is why at least two readings, at a right angle to each other, are taken in every plane you measure, and you may need more to find the greatest wear."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "bore_two_ways",
+   "caption": "أسطوانة تُقاس في مستويين واتجاهين متعامدين. التآكل مكبّر كثيراً ليُرى",
+   "caption_en": "A cylinder measured in two planes and two directions at right angles. The wear is much enlarged so that it can be seen",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.145,
+     "text": "المكبس يصعد وينزل، والحرارة والضغط أشد في الأعلى. الجدار يبتعد هناك عن مكانه الأصلي أكثر من الأسفل.",
+     "text_en": "The piston runs up and down, and heat and pressure are higher at the top. There the wall moves away from its original place more than below."
+    },
+    {
+     "at": 0.17,
+     "show": 0.315,
+     "text": "المقياس يدخل من الطرف المفتوح ويلمس الجدارين في الأعلى. القراءة الأولى صغيرة، ولو توقفت هنا لقبلت الأسطوانة.",
+     "text_en": "The gauge goes in through the open end and touches both walls near the top. The first reading is small; stop here and you would accept the cylinder."
+    },
+    {
+     "at": 0.33,
+     "show": 0.52,
+     "text": "المستوى نفسه في الاتجاه المتعامد: القراءة أكبر. الفرق بينهما هو الخروج عن الاستدارة.",
+     "text_en": "The same plane at a right angle: the reading is larger. The difference between the two is the out-of-round."
+    },
+    {
+     "at": 0.55,
+     "show": 0.775,
+     "text": "المقياس ينزل إلى أسفل الجدار، والقراءتان هنا أصغر. الفرق بين الأعلى والأسفل في الاتجاه نفسه هو الاستدقاق.",
+     "text_en": "The gauge goes down to the bottom of the wall, and both readings are smaller here. The difference between top and bottom in the same direction is the taper."
+    },
+    {
+     "at": 0.79,
+     "show": 0.875,
+     "text": "الآن يأتي الحكم: أكبر قراءة خرجت عن حدود الجديدة، لكنها لم تبلغ حد الخدمة. الأسطوانة صالحة.",
+     "text_en": "Now comes the verdict: the largest reading has left the new-part limits but has not reached the serviceable limit. The cylinder is serviceable."
+    },
+    {
+     "at": 0.885,
+     "show": 1,
+     "text": "ساعات أخرى من العمل، فيتجاوز القطر نفسه حد الخدمة. لا تُركّب الأسطوانة كما هي.",
+     "text_en": "More hours of work, and the same diameter passes the serviceable limit. The cylinder is not fitted as it is."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قياس برميل الأسطوانة",
+   "title_en": "Measuring the cylinder barrel",
+   "items": [
+    "نظّف الجدار، وافحصه أولاً بحثاً عن الصدأ والنقر والخدوش.",
+    "تلمّس الحافة في أعلى مسار الحلقات. إن وجدت درجة فقِسها، ولا تقِس القطر فوقها.",
+    "افتح المقياس التلسكوبي في أعلى الجدار، وأقفله، واسحبه، وقِسه بالميكرومتر، ثم اكتب الرقم واتجاهه.",
+    "كرر القياس في المستوى نفسه في الاتجاه المتعامد.",
+    "انزل إلى أسفل الجدار، وخذ القراءتين في الاتجاهين نفسيهما.",
+    "اطرح: قراءتا المستوى الواحد تعطيان الخروج عن الاستدارة، وقراءتا الأعلى والأسفل في اتجاه واحد تعطيان الاستدقاق.",
+    "قارن أكبر قطر والفرقين بجدول الحدود، كل واحد بحدّه."
+   ],
+   "items_en": [
+    "Clean the wall, and first look it over for rust, pits and scores.",
+    "Feel for the edge at the top of ring travel. If there is a step, measure it, and do not take the diameter on it.",
+    "Open the telescoping gauge at the top of the wall, lock it, draw it out, measure it with the micrometer, and write down the figure and its direction.",
+    "Repeat it in the same plane at right angles.",
+    "Go down to the bottom of the wall and take the two readings in the same two directions.",
+    "Subtract: two readings of one plane give the out-of-round; the top and bottom readings in one direction give the taper.",
+    "Compare the largest diameter and the two differences with the table of limits, each with its own limit."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "احذر الدرجة والبرميل المضيّق",
+   "heading_en": "Beware of the step and the choked barrel",
+   "text": "حلقات المكبس لا تصل إلى آخر الجدار، فتترك فوق مسارها حافة من المعدن القديم. هذه الدرجة تؤذي الحلقات الجديدة، وتخدع أيضاً ساعة قياس الأسطوانة (Cylinder bore gauge): تصعد ذراعها على الدرجة، فتخطئ القراءة عند الأعلى.\n\nوبعض البراميل تُصنع أضيق قرب الرأس عمداً، كما في الدرس E066. في هذه لا تفترض أن الأعلى والأسفل كانا متساويين يوم صُنعت: اعرف من الدليل شكلها الأصلي أولاً، ثم احكم على ما أخذه التآكل.",
+   "text_en": "The piston rings do not reach the end of the wall, so they leave an edge of the old metal above their path. This step harms new rings, and it also deceives the cylinder bore gauge: its arm rides up on the step and the reading near the top is wrong.\n\nAnd some barrels are made narrower near the head on purpose, as in lesson E066. With these, do not assume that top and bottom were equal on the day they were made: first learn the original shape from the manual, then judge what wear has taken."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: الأسطوانات وحلقات المكبس وعمود المرفق",
+   "label_en": "Show on the aircraft: cylinders, piston rings and crankshaft",
+   "parts": [
+    "cylinder_assembly",
+    "piston_rings",
+    "crankshaft"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "العمود يصغر والثقب يكبر",
+   "heading_en": "A shaft shrinks, a hole grows",
+   "text": "عمود المرفق يُقاس بالمنطق نفسه مقلوباً. أعناقه التي تدور في المحامل تُقاس من الخارج بالميكرومتر، والتآكل يصغّرها. فحد الخدمة للعمود رقم أدنى لا يجوز النزول عنه، وحد الخدمة للثقب رقم أعلى لا يجوز تجاوزه.\n\nوالمهم في النهاية هو الفراغ بينهما: ثقب كبر قليلاً مع عمود صغر قليلاً قد يعطيان خلوصاً مرفوضاً، مع أن كل قطعة وحدها مقبولة. لذلك يذكر الجدول الخلوص بنداً مستقلاً، مثل ما بين المكبس والجدار.\n\nأما الانحناء فلا يظهر للميكرومتر. يُقاس بمقياس الساعة والعمود يدور (الدرس E117)، والعمود المنحني يُستبعد ولا يُقوَّم.",
+   "text_en": "The crankshaft is measured by the same logic turned round. Its journals, which turn in the bearings, are measured from outside with a micrometer, and wear makes them smaller. So the serviceable limit of a shaft is a lowest figure that must not be passed downward, and that of a hole is a highest figure that must not be passed upward.\n\nWhat matters in the end is the space between them: a hole that grew a little and a shaft that shrank a little may together give a clearance that is refused, although each part alone is accepted. That is why the table lists the clearance as an item of its own, such as the one between piston and wall.\n\nA bend does not show on a micrometer. It is measured with a dial indicator while the shaft turns (lesson E117), and a bent crankshaft is discarded, not straightened."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "القرار له ثلاثة أبواب",
+   "title_en": "Three ways to decide",
+   "text": "ضمن حد الخدمة: تُركّب كما هي. خارجه وفي الجدار معدن يكفي: يُوسَّع البرميل بالجلخ إلى المقاس التالي الذي يسمح به الصانع، وتُركّب له حلقات ومكبس بذلك المقاس. خارجه ولا مجال لتوسيع: تُرفض. وبعض الصانعين لا يسمح بالتوسيع أصلاً، فالجدار رقيق وسطحه المقسّى رقيق أيضاً.",
+   "text_en": "Within the serviceable limit: it is fitted as it is. Outside it, with enough metal left in the wall: the barrel is ground to the next oversize that the maker allows, and gets rings and a piston of that size. Outside it with no room to grind: it is rejected. Some makers allow no oversize at all, because the wall is thin and its hardened surface is thin too."
+  },
+  {
+   "type": "check",
+   "q_ar": "القراءتان في أعلى الأسطوانة متساويتان، والقراءتان في أسفلها متساويتان، لكن الأعلى أكبر من الأسفل. أي عيب هذا؟",
+   "q_en": "The two readings at the top of the cylinder are equal, and the two at the bottom are equal, but the top is larger than the bottom. Which defect is this?",
+   "a_ar": "استدقاق بلا خروج عن الاستدارة: الجدار ما زال دائرياً في كل مستوى، لكنه اتسع عند الأعلى أكثر.",
+   "a_en": "Taper without out-of-round: the wall is still a circle in every plane, but it has widened more at the top."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "أشهر الأخطاء قراءة واحدة، غالباً في أسهل موضع وهو الأسفل، أي حيث التآكل أقل. ثم المقارنة بحدود الجديدة وحدها، فتُرفض قطع صالحة، أو بحد الخدمة وحده لقطعة جديدة، فتُقبل قطعة لم تُصنع بالمقاس. ثم كتابة «مقبول» بلا أرقام: اكتب القراءات، فهي التي تكشف سرعة التآكل في المرة القادمة.\n\nالخلاصة: قِس في مستويين واتجاهين متعامدين على الأقل. الفرق داخل المستوى خروج عن الاستدارة، والفرق بين المستويين استدقاق. وحد الخدمة هو الذي يقرر، لا اللمعان.",
+   "text_en": "The commonest mistake is a single reading, usually in the easiest place, the bottom, just where the wear is least. Then comes comparing with the new-part limits only, which rejects good parts, or using the serviceable limit alone for a new part, which accepts one that was not made to size. Then writing \"acceptable\" without figures: write the readings, because they show next time how fast the wear goes.\n\nIn short: measure in at least two planes and two directions at right angles. A difference inside one plane is out-of-round, a difference between the planes is taper. The serviceable limit decides, not the shine."
+  }
+ ],
+ "key_terms": [
+  "table_of_limits",
+  "serviceable_limit",
+  "cylinder_bore",
+  "cylinder_taper",
+  "out_of_round",
+  "telescoping_gauge",
+  "micrometer",
+  "clearance",
+  "crankshaft"
+ ],
+ "facts_used": [],
+ "parts": [
+  "cylinder_assembly",
+  "piston_rings",
+  "crankshaft"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "قطر أسطوانة خرج عن حدود القطعة الجديدة وبقي ضمن حد الخدمة. ما الحكم؟",
+   "q_en": "A cylinder's diameter has left the new-part limits but is within the serviceable limit. What is the verdict?",
+   "choices_ar": [
+    "تُرفض لأنها لم تعد جديدة",
+    "تُركّب، فتآكلها ضمن المسموح",
+    "تُوسَّع بالجلخ في كل حال",
+    "تُركّب بعد أن يعود قطرها إلى مقاس الجديدة"
+   ],
+   "choices_en": [
+    "Rejected, because it is no longer new",
+    "Fitted: its wear is within what is allowed",
+    "Ground oversize in every case",
+    "Fitted after its diameter goes back to the new size"
+   ],
+   "answer": 1,
+   "explain_ar": "حد الخدمة موضوع لهذا بالضبط: قطعة تآكلت، ولا يُنتظر أن يُفشل تآكلها المحرك قبل العَمرة التالية.",
+   "explain_en": "The serviceable limit exists for exactly this: a part that has worn, but whose wear is not expected to fail the engine before the next overhaul."
+  },
+  {
+   "q_ar": "لماذا تؤخذ في كل مستوى قراءتان بينهما زاوية قائمة؟",
+   "q_en": "Why are two readings at a right angle taken in every plane?",
+   "choices_ar": [
+    "لأن الميكرومتر يحتاج إلى تسخين",
+    "لأن المتوسط أدق دائماً",
+    "لأن الدليل يطلب عدداً زوجياً",
+    "لأن الجدار قد يصير بيضوياً، والقراءة الواحدة قد تقع على القطر الأصغر"
+   ],
+   "choices_en": [
+    "Because the micrometer has to warm up",
+    "Because an average is always more exact",
+    "Because the manual asks for an even number",
+    "Because the wall may have gone oval, and one reading may hit the smaller diameter"
+   ],
+   "answer": 3,
+   "explain_ar": "المهم أكبر تآكل لا المتوسط. المتوسط يخفي البيضوية، والقراءتان المتعامدتان تكشفانها.",
+   "explain_en": "The greatest wear matters, not the average. An average hides the oval; two readings at right angles show it."
+  },
+  {
+   "q_ar": "أين يكون تآكل جدار الأسطوانة أكبر عادة؟",
+   "q_en": "Where is the wear of a cylinder wall usually greatest?",
+   "choices_ar": [
+    "في أعلى مسار الحلقات قرب الرأس",
+    "في منتصف الشوط تماماً",
+    "في أسفل الجدار قرب علبة المرفق",
+    "متساوٍ في كل الجدار"
+   ],
+   "choices_en": [
+    "At the top of ring travel, near the head",
+    "Exactly in the middle of the stroke",
+    "At the bottom of the wall, near the crankcase",
+    "The same all over the wall"
+   ],
+   "answer": 0,
+   "explain_ar": "هناك الحرارة والضغط أعلى والغازات أشد أذى. لذلك يتسع الأعلى أكثر، ويظهر الاستدقاق.",
+   "explain_en": "There the heat and pressure are higher and the gases harsher. So the top widens more, and taper appears."
+  },
+  {
+   "q_ar": "قِست عنق عمود المرفق بالميكرومتر بعد خدمة طويلة. ماذا تتوقع من التآكل؟",
+   "q_en": "You measure a crankshaft journal with a micrometer after long service. What do you expect of the wear?",
+   "choices_ar": [
+    "قراءة أكبر من الجديدة",
+    "قراءة أصغر من الجديدة",
+    "القراءة نفسها، لأن العمود لا يتآكل",
+    "لا شيء، فالأعناق لا تُقاس"
+   ],
+   "choices_en": [
+    "A reading larger than new",
+    "A reading smaller than new",
+    "The same reading, since a shaft does not wear",
+    "Nothing, journals are not measured"
+   ],
+   "answer": 1,
+   "explain_ar": "التآكل يأخذ معدناً من سطح العمود فيصغر قطره، ويأخذ من جدار الثقب فيكبر.",
+   "explain_en": "Wear takes metal off a shaft's surface, so its diameter shrinks; it takes metal off the wall of a hole, so the hole grows."
+  },
+  {
+   "q_ar": "ساعة قياس الأسطوانة تعطي قراءة غريبة عند أعلى الجدار فقط. ما السبب المرجح؟",
+   "q_en": "The cylinder bore gauge gives an odd reading only at the top of the wall. What is the likely cause?",
+   "choices_ar": [
+    "الأسطوانة جديدة",
+    "الجدار بارد من الأسفل",
+    "ذراع الأداة صعدت على الدرجة فوق مسار الحلقات",
+    "المكبس ما زال في الداخل"
+   ],
+   "choices_en": [
+    "The cylinder is new",
+    "The wall is cold at the bottom",
+    "The arm of the tool has ridden up on the step above ring travel",
+    "The piston is still inside"
+   ],
+   "answer": 2,
+   "explain_ar": "الدرجة معدن لم تصل إليه الحلقات. قِسها وحدها، وخذ القطر تحتها حيث مرّت الحلقات.",
+   "explain_en": "The step is metal the rings never reached. Measure it on its own, and take the diameter below it, where the rings have passed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, pp. 10-7 to 10-9 (dimensional inspection, table of limits, cylinder barrel, taper, out-of-roundness, step; crankshaft; Figure 10-6), p. 10-10 (Figure 10-9, telescoping gauge and micrometer), pp. 10-17 to 10-18 (grinding to the next allowed oversize)"
+  },
+  {
+   "id": "PP",
+   "loc": "Glossary, p. G-25 (serviceable limits)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2, p. 2-14 (section 43.2: overhaul to approved limits, rebuilding to new part tolerances and limits)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

@@ -1,0 +1,353 @@
+{
+ "id": "E222",
+ "track": "engineer",
+ "section": 1,
+ "module": "E24",
+ "order": 190,
+ "title_ar": "منطق تتبّع العطل: من العرض إلى السبب",
+ "title_en": "Troubleshooting logic: from symptom to cause",
+ "ata": [
+  "71",
+  "79"
+ ],
+ "level": "intermediate",
+ "duration_min": 12,
+ "objectives_ar": [
+  "أن يميّز بين العرض والسبب، ويصف العرض وصفاً يصلح للاختبار.",
+  "أن يختار الاختبار الذي يُسقط أكبر جزء من قائمة الأسباب بأقل كلفة.",
+  "أن يشرح لماذا يفيد وجود إشارتين مستقلتين لضغط الزيت في 172S.",
+  "أن يطبّق المنطق نفسه على خشونة المحرك: من ثماني شمعات إلى واحدة."
+ ],
+ "objectives_en": [
+  "Tell the symptom from the cause, and describe the symptom so that it can be tested.",
+  "Choose the test that removes the largest part of the list of causes at the lowest cost.",
+  "Explain why it helps that the 172S has two independent signals for oil pressure.",
+  "Apply the same logic to a rough engine: from eight spark plugs to one."
+ ],
+ "summary_ar": "كيف تنتقل من عرض واحد إلى سبب واحد دون تبديل قطع بالتخمين: اكتب القائمة، واختر الاختبار الرخيص الذي يقسمها نصفين، ثم أعد الاختبار نفسه بعد الإصلاح.",
+ "summary_en": "How to go from one symptom to one cause without changing parts by guesswork: write the list, choose the cheap test that cuts it in half, then repeat the same test after the repair.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطعة جديدة، والعطل باقٍ",
+   "heading_en": "A new part, and the fault remains",
+   "text": "كتب الطيار: «ضغط الزيت منخفض». بدّل فني صمام تنظيم الضغط، فبقي المؤشر منخفضاً. بدّل المضخة، ولم يتغير شيء. في اليوم الثالث وجد السبب: حساس تالف. المحرك كان سليماً من البداية.\n\nالفني لم يخطئ في العمل بيديه، بل في الترتيب. الدرس E071 أعطاك خطوات تشخيص الأعطال (Troubleshooting) عند تشغيل المحرك. هنا نأخذ خطوة واحدة منها: كيف تختار الاختبار التالي؟",
+   "text_en": "The pilot wrote: \"Oil pressure low\". A mechanic changed the pressure relief valve, and the gauge stayed low. He changed the pump, and nothing changed. On the third day he found the cause: a bad sensor. The engine had been sound from the start.\n\nThe mechanic's hands made no mistake; his order did. Lesson E071 gave you the steps of troubleshooting with the engine running. Here we take a single step of it: how do you choose the next test?"
+  },
+  {
+   "type": "text",
+   "heading": "العَرَض ليس السبب",
+   "heading_en": "The symptom is not the cause",
+   "text": "العَرَض (Symptom) هو ما يراه الطيار أو يسمعه. والسبب المحتمل (Probable cause) هو قطعة أو حالة قد تنتج هذا العرض. لعرض واحد أسباب كثيرة: جدول كتاب FAA لمحركات الطائرات يذكر لانخفاض ضغط الزيت أسباباً منها نقص الزيت، ومصفاة متسخة، ومؤشر تالف، ووسخ في صمام التنظيم، وتسرب، ومحامل متآكلة.\n\nالجدول لا يقول لك أيها عندك. فاسأل أولاً: متى ظهر العرض أول مرة؟ وهل ظهر فجأة أم ببطء؟ وماذا فُعل بالمحرك قبله؟ وكيف كانت حرارة الزيت؟ الجواب وحده قد يحذف نصف الجدول.",
+   "text_en": "The symptom is what the pilot sees or hears. A probable cause is a part or a condition that could produce that symptom. One symptom has many causes: for low oil pressure, the table in the FAA powerplant handbook names, among others, too little oil, a dirty strainer, a bad gauge, dirt in the relief valve, a leak and worn bearings.\n\nThe table does not tell you which one you have. So ask first: when did the symptom first appear? Suddenly or slowly? What was done to the engine before it? What was the oil temperature? The answers alone may strike out half of the table."
+  },
+  {
+   "type": "text",
+   "heading": "اختبار يقسم القائمة نصفين",
+   "heading_en": "A test that cuts the list in half",
+   "text": "رتّب المشتبه بهم على الطريق الذي يمر به الشيء نفسه. يخرج الزيت من الحوض، ويمر بالمصفاة والمضخة وصمام التنظيم والمحامل. ثم تسلك الإشارة طريقها: خط رفيع، فحساس، فأسلاك، فمؤشر. تركنا المبرّد والمرشح هنا للتبسيط، وتفاصيل الطريق كله في الدرس E086.\n\nقرأت مستوى الزيت في الحوض فوجدته صحيحاً، فبقي ثمانية. إن فحصتهم واحداً واحداً فقد تحتاج سبعة اختبارات. لكن قِس في وسط الطريق، عند منفذ الضغط على المحرك، بمقياس معلوم الصحة. إن كان الضغط هناك طبيعياً سقطت الأربعة الأولى كلها، وإن كان منخفضاً سقطت الأربعة الأخيرة. ثم قِس في وسط ما بقي. ثمانية، ثم أربعة، ثم اثنان، ثم واحد: ثلاثة اختبارات فقط. هذه طريقة التنصيف (Half-split method).",
+   "text_en": "Put the suspects in order along the road that the thing itself travels. The oil leaves the sump and passes the screen, the pump, the relief valve and the bearings. Then the signal goes its way: a thin line, a sensor, wires, a gauge. The oil cooler and the filter are left out here to keep it simple; lesson E086 has the whole road in detail.\n\nYou read the oil level in the sump and found it right, so eight are left. Check them one by one and you may need seven tests. But measure in the middle of the road, at the pressure port on the engine, with a gauge known to be good. If the pressure there is normal, the first four all fall away; if it is low, the last four do. Then measure in the middle of what is left. Eight, then four, then two, then one: only three tests. This is the half-split method."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "nine_suspects",
+   "caption": "تسعة مشتبه بهم على طريق واحد، وكل قياس في الوسط يُسقط النصف",
+   "caption_en": "Nine suspects along one road, and each measurement in the middle removes half",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.11,
+     "text": "المؤشر في الأحمر. على طريق الزيت خمسة مشتبه بهم، وعلى طريق الإشارة أربعة.",
+     "text_en": "The gauge is in the red. Five suspects stand along the road of the oil, and four along the road of the signal."
+    },
+    {
+     "at": 0.155,
+     "show": 0.265,
+     "text": "الأرخص أولاً: اسحب مقياس المستوى. الزيت كافٍ، فسقط واحد وبقي ثمانية.",
+     "text_en": "The cheapest first: pull the dipstick. There is enough oil, so one falls away and eight are left."
+    },
+    {
+     "at": 0.305,
+     "show": 0.42,
+     "text": "لضوء OIL PRESS مفتاح مستقل. جرّبته فأضاء، وهو الآن مطفأ. الشاهدان مختلفان، فقِس لتعرف.",
+     "text_en": "The OIL PRESS light has a switch of its own. You tested it and it lit; now it is out. The two witnesses disagree, so measure."
+    },
+    {
+     "at": 0.46,
+     "show": 0.595,
+     "text": "قِس في وسط الطريق بمقياس معلوم الصحة. الضغط طبيعي، فسقط طريق الزيت كله وبقي أربعة.",
+     "text_en": "Measure in the middle of the road with a gauge known to be good. The pressure is normal, so the whole road of the oil falls away and four are left."
+    },
+    {
+     "at": 0.625,
+     "show": 0.73,
+     "text": "قِس في وسط الباقي، عند قابس الحساس. الإشارة خاطئة قبل الأسلاك، فالأسلاك والمؤشر بريئان. بقي اثنان.",
+     "text_en": "Measure in the middle of the rest, at the sensor's plug. The signal is wrong before the wires, so the wires and the gauge are innocent. Two are left."
+    },
+    {
+     "at": 0.755,
+     "show": 0.88,
+     "text": "ضع حساساً سليماً على الخط نفسه، فيصعد المؤشر إلى الأخضر. السبب هو الحساس القديم.",
+     "text_en": "Put a good sensor on the same line, and the gauge climbs into the green. The cause is the old sensor."
+    },
+    {
+     "at": 0.9,
+     "show": 1,
+     "text": "أعد الاختبار نفسه بعد الإصلاح: المؤشر في الأخضر والضوء مطفأ. الآن انتهى العمل.",
+     "text_en": "Repeat the same test after the repair: the gauge is in the green and the light is out. Now the work is finished."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "الأرخص أولاً، بشرط",
+   "heading_en": "The cheapest first, on one condition",
+   "text": "الاختبار الجيد سؤال له جوابان، وكل جواب يغيّر القائمة. إن كنت ستفعل الشيء نفسه مهما كانت النتيجة، فلا تُجرِ الاختبار.\n\nثم وازن: كم سبباً يُسقط الاختبار، وكم يكلّف من الوقت والفك؟ قراءة مقياس مستوى الزيت تُسقط سبباً واحداً فقط، لكنها بلا أدوات وتحمي المحرك، فابدأ بها. أما فتح علبة المرفق لرؤية المحامل فيأتي أخيراً، حتى لو كان السبب في أعلى الجدول. لا يعرف الجدول تاريخ محركك ولا كلفة الوصول إلى القطعة، وأنت تعرفهما.",
+   "text_en": "A good test is a question with two answers, and each answer changes the list. If you would do the same thing whatever the result, do not run the test.\n\nThen weigh it: how many causes does the test remove, and what does it cost in time and dismantling? Reading the dipstick removes only one cause, but it needs no tools and protects the engine, so start with it. Opening the crankcase to see the bearings comes last, even if that cause stands at the top of the table. The table does not know the history of your engine or what it costs to reach a part; you do."
+  },
+  {
+   "type": "text",
+   "heading": "شاهدان في 172S",
+   "heading_en": "Two witnesses in the 172S",
+   "text": "في 172S إشارتان لضغط الزيت لا تعتمد إحداهما على الأخرى. المؤشر يأخذ قراءته من حساس موصول بمقدمة المحرك. وتنبيه OIL PRESS، ويُكتب OIL PRESSURE في الطائرة ذات الشاشات، يأخذ خبره من مفتاح ضغط (Pressure switch) منفصل، يعمل إذا نزل الضغط تحت {{fact:oil.press_min}}.\n\nفإن كان المؤشر في الأحمر والتنبيه مضاءً، فالشاهدان متفقان، والأرجح أن الضغط منخفض فعلاً. وإن كان المؤشر في الأحمر والتنبيه مطفأً، فأحدهما مخطئ. تأكد أولاً أن التنبيه نفسه يعمل: يجب أن يظهر والكهرباء موصولة والمحرك متوقف. وفي الطائرة ذات الشاشات تعني علامة X حمراء فوق المؤشر أن نظام القراءة نفسه لا يعمل.",
+   "text_en": "The 172S has two oil pressure signals, and neither depends on the other. The gauge takes its reading from a sensor connected to the front of the engine. The OIL PRESS warning, written OIL PRESSURE in the aircraft with displays, takes its news from a separate pressure switch, which works when the pressure falls below {{fact:oil.press_min}}.\n\nIf the gauge is in the red and the warning is lit, the two witnesses agree, and the pressure is most likely low indeed. If the gauge is in the red and the warning is out, one of them is wrong. First make sure that the warning itself works: it should show with the power on and the engine stopped. In the aircraft with displays, a red X over the indicator means that the indicating system itself does not work."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: ضغط الزيت وحرارته، ومفتاح المغناطيسين",
+   "label_en": "Show in the cockpit: oil pressure and temperature, and the magneto switch",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "ignition_switch"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "العرض صادق حتى يثبت العكس",
+   "title_en": "The symptom is true until proven false",
+   "text": "لا يُشغَّل محرك على الأرض وضغط زيته منخفض «لنرى». الشك في المؤشر سبب لقياس الضغط بالطريقة التي يحددها دليل الصيانة، لا سبب لتجاهله. وفي الطيران يتبع الطيار قائمة الطوارئ في دليل طائرته، ويهبط حتى لو ظن أن العطل في الحساس.",
+   "text_en": "Do not run an engine on the ground with low oil pressure \"to see\". Doubting the gauge is a reason to measure the pressure in the way the maintenance manual sets out, not a reason to ignore it. In flight the pilot follows the emergency procedure in his aircraft's handbook, and lands even if he believes that the sensor is at fault."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: طريق الزيت من مقياس المستوى إلى المحامل، والشمعات والمغناطيسان",
+   "label_en": "Show on the aircraft: the oil's road from the dipstick to the bearings, the spark plugs and the magnetos",
+   "parts": [
+    "oil_filler_dipstick",
+    "oil_sump_screen",
+    "oil_pump",
+    "crankcase",
+    "spark_plug",
+    "magnetos"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "المثال الثاني: ثماني شمعات",
+   "heading_en": "The second example: eight spark plugs",
+   "text": "محرك خشن، والاشتباه في شمعة. في أربع أسطوانات ثماني شمعات. أدر مفتاح الإشعال إلى مغناطيس واحد: لا تعمل الآن إلا أربع شمعات، واحدة في كل أسطوانة. فإن زادت الخشونة فالعيب في هذه الأربع أو أسلاكها. اختبار مجاني أسقط النصف.\n\nثم ابحث عن الأسطوانة الأبرد: حرارة عادمها أقل، ورأسها أبرد بعد تشغيل قصير، ويُعرف ذلك بأداة تقيس الحرارة لا بلمس اليد. بقيت شمعة واحدة وسلكها. أطفئ المحرك ودعه يبرد، ثم انقل الشمعة إلى أسطوانة أخرى وأعد التجربة: إن انتقل العيب معها فهي السبب، وإن بقي في مكانه فالشمعة بريئة، فابحث أولاً في السلك والمغناطيس.",
+   "text_en": "The engine is rough, and a spark plug is suspected. Four cylinders hold eight plugs. Turn the ignition switch to one magneto: now only four plugs work, one in each cylinder. If the engine gets rougher, the fault is in these four or their leads. A free test has removed half.\n\nThen look for the coldest cylinder: its exhaust is less hot, and its head is cooler after a short run; an instrument that measures temperature shows this, not the touch of a hand. One plug and its lead are left. Shut the engine down and let it cool, then move the plug to another cylinder and try again: if the fault moves with it, the plug is the cause; if it stays where it was, the plug is innocent, so look first at the lead and the magneto."
+  },
+  {
+   "type": "steps",
+   "title": "من العرض إلى السبب",
+   "title_en": "From the symptom to the cause",
+   "items": [
+    "صف العرض بكلمات تصلح للاختبار: ماذا، ومتى، وعند أي دورات، وهل يتكرر.",
+    "اكتب القائمة من جدول دليل الصيانة، وأضف ما فُعل بالطائرة أخيراً.",
+    "رتّب المشتبه بهم على طريق الزيت أو الوقود أو الكهرباء.",
+    "اختر الاختبار الرخيص الذي يُسقط أكبر عدد، واكتب نتيجته.",
+    "كرّر حتى يبقى سبب واحد يفسّر العرض كله.",
+    "أصلح، ثم أعد الاختبار الذي كشف العطل. لا ينتهي العمل قبل أن ينجح."
+   ],
+   "items_en": [
+    "Describe the symptom in words that can be tested: what, when, at what rpm, and whether it repeats.",
+    "Write the list from the table in the maintenance manual, and add what was last done to the aircraft.",
+    "Put the suspects in order along the road of the oil, the fuel or the electricity.",
+    "Choose the cheap test that removes the most, and write down its result.",
+    "Repeat until one cause is left that explains the whole symptom.",
+    "Repair, then repeat the test that showed the fault. The work is not finished until it passes."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "المؤشر في الأحمر، وتنبيه OIL PRESS مطفأ وقد تأكدت أنه يعمل. أين تقيس أولاً، ولماذا؟",
+   "q_en": "The gauge is in the red, and the OIL PRESS warning is out, though you know that it works. Where do you measure first, and why?",
+   "a_ar": "عند منفذ الضغط على المحرك بمقياس معلوم الصحة، بعد قراءة مستوى الزيت. هذا القياس يفصل بين نصفين: ضغط منخفض فعلاً، أو قراءة خاطئة. اختلاف الشاهدين يرجّح النصف الثاني، والقياس يثبته.",
+   "a_en": "At the pressure port on the engine, with a gauge known to be good, after reading the oil level. This measurement separates two halves: pressure that is really low, or a false reading. The two witnesses disagreeing makes the second half more likely; the measurement proves it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: تبديل القطع واحدة بعد أخرى حتى يختفي العطل. هذا أغلى اختبار، وقد يضيف عطلاً جديداً.\n\nالثاني: البدء بأول سطر في الجدول لأنه الأول.\n\nالثالث: القياس بمقياس لا تعرف صحته، فيصير عندك مجهولان.\n\nالرابع: التوقف عند أول شيء معيب تجده، وهو لا يفسّر العرض.\n\nالخامس: عطل متقطع (Intermittent fault) لم يظهر في الورشة، فيُكتب «لا عيب». اكتب ما جربته وفي أي ظروف.",
+   "text_en": "First: changing one part after another until the fault goes. This is the most expensive test, and it may add a new fault.\n\nSecond: starting with the first line of the table because it is the first.\n\nThird: measuring with a gauge that you do not know to be good, so that you now have two unknowns.\n\nFourth: stopping at the first faulty thing you find, though it does not explain the symptom.\n\nFifth: an intermittent fault that did not show in the shop, written up as \"no fault\". Write what you tried and under what conditions."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "العرض ليس السبب. اكتب القائمة على طريق الزيت أو الإشارة، وابدأ بما لا يكلّف شيئاً، ثم قِس في الوسط ليسقط النصف. في 172S شاهدان مستقلان لضغط الزيت، فقارن بينهما وصدّق الأسوأ حتى تقيس. وأعد الاختبار نفسه بعد الإصلاح.",
+   "text_en": "The symptom is not the cause. Write the list along the road of the oil or the signal, start with what costs nothing, then measure in the middle so that half falls away. The 172S has two independent witnesses for oil pressure, so compare them, and believe the worse one until you measure. Repeat the same test after the repair."
+  }
+ ],
+ "key_terms": [
+  "troubleshooting",
+  "symptom",
+  "probable_cause",
+  "half_split",
+  "pressure_switch",
+  "oil_pressure_relief_valve",
+  "oil_suction_screen",
+  "dipstick",
+  "engine_indication_system",
+  "intermittent_fault"
+ ],
+ "facts_used": [
+  "oil.press_min"
+ ],
+ "parts": [
+  "oil_filler_dipstick",
+  "oil_sump_screen",
+  "oil_pump",
+  "crankcase",
+  "spark_plug",
+  "magnetos"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "ignition_switch"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أي اختبار هو الأفضل بعد التأكد من مستوى الزيت؟",
+   "q_en": "Which test is best once the oil level is known to be right?",
+   "choices_ar": [
+    "تبديل المضخة، لأنها تصنع التدفق",
+    "فتح علبة المرفق لرؤية المحامل",
+    "قياس الضغط على المحرك بمقياس معلوم الصحة",
+    "تبديل كل الأسلاك"
+   ],
+   "choices_en": [
+    "Changing the pump, because it makes the flow",
+    "Opening the crankcase to see the bearings",
+    "Measuring the pressure on the engine with a gauge known to be good",
+    "Changing all the wires"
+   ],
+   "answer": 2,
+   "explain_ar": "هذا القياس يُسقط نصف القائمة بأي جواب: إما طريق الزيت وإما طريق الإشارة.",
+   "explain_en": "With either answer this measurement removes half of the list: the road of the oil or the road of the signal."
+  },
+  {
+   "q_ar": "ستة عشر سبباً على طريق واحد، وكل قياس يُسقط النصف. كم قياساً يكفي للوصول إلى سبب واحد؟",
+   "q_en": "Sixteen causes stand along one road, and each measurement removes half. How many measurements are enough to reach one cause?",
+   "choices_ar": [
+    "أربعة",
+    "ثمانية",
+    "خمسة عشر",
+    "ستة عشر"
+   ],
+   "choices_en": [
+    "Four",
+    "Eight",
+    "Fifteen",
+    "Sixteen"
+   ],
+   "answer": 0,
+   "explain_ar": "ستة عشر، ثم ثمانية، ثم أربعة، ثم اثنان، ثم واحد: أربع خطوات.",
+   "explain_en": "Sixteen, then eight, then four, then two, then one: four steps."
+  },
+  {
+   "q_ar": "المؤشر في الأحمر وتنبيه OIL PRESS مضاء معاً في 172S. ما الأرجح؟",
+   "q_en": "In a 172S the gauge is in the red and the OIL PRESS warning is lit too. What is most likely?",
+   "choices_ar": [
+    "الحساس تالف وحده",
+    "سلك المؤشر مقطوع",
+    "المفتاح والحساس تعطلا معاً",
+    "الضغط منخفض فعلاً"
+   ],
+   "choices_en": [
+    "The sensor alone is bad",
+    "The gauge's wire is broken",
+    "The switch and the sensor failed together",
+    "The pressure is really low"
+   ],
+   "answer": 3,
+   "explain_ar": "الإشارتان منفصلتان. أن تكذبا معاً في اللحظة نفسها أمر بعيد، فصدّقهما.",
+   "explain_en": "The two signals are separate. Both lying at the same moment is far-fetched, so believe them."
+  },
+  {
+   "q_ar": "نقلت الشمعة المشتبه بها إلى أسطوانة أخرى، وبقيت الأسطوانة الأولى باردة. ماذا تستنتج؟",
+   "q_en": "You moved the suspected plug to another cylinder, and the first cylinder stayed cold. What do you conclude?",
+   "choices_ar": [
+    "الشمعة هي السبب",
+    "الشمعة بريئة، فابحث في السلك والمغناطيس",
+    "المؤشر معطل",
+    "انتهى العمل"
+   ],
+   "choices_en": [
+    "The plug is the cause",
+    "The plug is innocent, so look at the lead and the magneto",
+    "The gauge is faulty",
+    "The work is finished"
+   ],
+   "answer": 1,
+   "explain_ar": "العيب لم ينتقل مع الشمعة، فهو في شيء بقي مكانه.",
+   "explain_en": "The fault did not move with the plug, so it is in something that stayed in place."
+  },
+  {
+   "q_ar": "أصلحت سلك الحساس وعاد المؤشر إلى الأخضر. ما الخطوة الأخيرة؟",
+   "q_en": "You repaired the sensor's wire, and the gauge is back in the green. What is the last step?",
+   "choices_ar": [
+    "تبديل الحساس احتياطاً",
+    "محو العرض من السجل",
+    "إعادة الاختبار الذي كشف العطل، ثم كتابة النتيجة في السجل",
+    "لا شيء"
+   ],
+   "choices_en": [
+    "Change the sensor to be safe",
+    "Erase the symptom from the record",
+    "Repeat the test that showed the fault, then write the result in the record",
+    "Nothing"
+   ],
+   "answer": 2,
+   "explain_ar": "الاختبار نفسه هو الذي يثبت أن السبب زال، لا مجرد أن المؤشر تحرك.",
+   "explain_en": "It is the same test that proves the cause is gone, not merely that the pointer moved."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 10, pp. 10-35 to 10-38 (engine troubleshooting: systematic analysis of symptoms; Figure 10-52, low oil pressure and low power; which system, then the whole engine or one cylinder; questions that help), pp. 10-43 to 10-44 (cold cylinder check)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-18 to 6-19 (troubleshooting oil systems, Figure 6-30, high or low indicated oil pressure)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 12, p. 12-78 (troubleshooting: recognizing the symptoms, identifying the possible cause, locating the failed component)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8, p. 8-1 (cold cylinder check; exchanging the spark plugs with another cylinder)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, pp. 7-19 to 7-20 (oil pressure transducer, separate pressure switch and OIL PRESS annunciator)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 3, pp. 3-32 to 3-33 (low oil pressure); Section 4, p. 4-7 (OIL PRESSURE annunciator shows with the master switch on, before start); Section 7, pp. 7-31 to 7-34 (oil pressure indication, separate low oil pressure switch, red X, magnetos and spark plugs)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
