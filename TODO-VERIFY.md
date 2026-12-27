@@ -797,3 +797,21 @@
 - **P191:** The glossary has قائمة التحقق for checklist, while this and most older lessons write قائمة الفحص; one word should be chosen for the whole site.
 - **P192:** Check 14 CFR 91.107 in eCFR; its text is not in our library. The catalogue title says إيجاز الركاب and the glossary says إحاطة الركاب; the lesson gives both, the owner may choose one. In the door step the handle on the 3D model stays upright (CLOSE) while the small drawing beside it turns to LOCK and OPEN. That a seat may slide in takeoff if its pin sits between two holes is not stated in the opened manuals, only the duty to check the lock (NAV3-IM 7-22, AFH 2-4).
 - **كلمات تنتظر اختيار المالك:** «قائمة الفحص» بالدروس و«قائمة التحقق» بالقاموس؛ «إيجاز الركاب» بالعنوان و«إحاطة الركاب» بالقاموس؛ «النوبة» بعنوان E180 و«تسليم المناوبة» بالقاموس. الدروس تذكر الاثنين.
+
+## أول 17 درس من القائمة الثانية (P193–P209، 2026-12-27)
+
+كل درس كتبه كاتب ودقّقه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- **P195:** perf.stop_sum_ex (1535 ft) is not printed in any source. I saw its two parts, 960 ft and 575 ft, on IM p. ii, the method on AFH p. 6-14, and the sum is right. I left it out of facts_confirmed for that reason; someone must decide whether a computed sum may become verified.
+- **P197:** The picture of P077 (scene aiming_point) pointed at the far end of the runway in the round out; corrected with this batch.
+- **P199:** Glossary proposal: the lesson body and the catalogue title use «الارتفاع المفاجئ» while glossary.d proposes «الانتفاخ» for ballooning. One term should be chosen.
+- **P200:** AFH pp. 9-31 and 9-33 say inertia forces the tail down when the main wheels strike. That fits a tailwheel airplane, not a 172, whose CG is ahead of the main wheels, so the lesson explains the bounce by a late pull or nosewheel-first contact. A human reviewer should confirm this choice.
+- **P201:** AFH p. 9-35 says lift is practically zero when the descent stops, which contradicts p. 9-10 (some lift continues), so the lesson leaves it out. Glossary: new «الهبوط القاسي» against the existing «فحص الهبوط العنيف».
+- **P202:** The tailwheel airplane is drawn with the 172 outline and only the wheels moved, and the CG-to-wheel distance is larger than real. The scene comment says so, but the page does not. The explanation that weight on the nosewheel makes the airplane act like a tailwheel type is physics, not a sentence in the AFH.
+- **P203:** The 172S main tire pressure is 42 psi in the NAV III manual (p. 8-23) and 38 psi in the 2004 manual; the lesson uses the verified 42. The speed stretches on the scale are only drawn, not measured. The scene is 5984 bytes, close to the 6000 limit.
+- **P205:** The shape of the track under a constant bank is computed, not printed for S-turns (AFH pp. 7-3 and 7-4 describe the same effect for a full turn). It is listed in needs_review.
+- **P206:** What happens when the wingtip is held on the point (closer on one side, farther on the other) is computed geometry, not an AFH sentence. It is listed in needs_review.
+- **P207:** The handbook example is rounded: the two airplanes compute to 6,443 ft and 6,550 ft, not exactly 6,500 ft. The text says 'nearly', and it is noted in needs_review.
+- **P208:** AFH gives no fixed order between the horn and the buffet. The order horn then buffet, and both almost together in a sudden pull, are inferred and listed in needs_review; an instructor who knows the 172S should confirm them.
+- **P209:** The statement that bank without pull does not raise the load factor is derived from the definition of load factor (PHAK Figure 5-53 is drawn for level turns). It is listed in needs_review.
+- **كلمات تنتظر اختيار المالك:** «إلغاء الإقلاع» بالقاموس و«الإقلاع المرفوض» بعنوان P195؛ «الانتفاخ» بالنص و«الارتفاع المفاجئ» بعنوان P199؛ «الهبوط القاسي» بالدرس P201 و«الهبوط العنيف» بفحص E.

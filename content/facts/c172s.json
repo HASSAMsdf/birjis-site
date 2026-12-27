@@ -6695,5 +6695,95 @@
   "loc": "Chapter 5, Load Factors and Stalling Speeds, p. 5-35",
   "status": "verified",
   "note": "Handbook example: the speed at which the same airplane then stalls; the square root of 4 is 2, and 2 times 50 is 100."
+ },
+ {
+  "key": "afh.drop_height",
+  "value": 6,
+  "unit": "in",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hard Landing, p. 9-35",
+  "status": "verified",
+  "note": "ارتفاع السقوط الحر في مثال الكتاب؛ الحساب صحيح: سرعة السقوط من هذا الارتفاع تعادل المعدل المذكور معه"
+ },
+ {
+  "key": "afh.drop_rate",
+  "value": 340,
+  "unit": "ft/min",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hard Landing, p. 9-35",
+  "status": "verified",
+  "note": "معدل النزول المكافئ لذلك السقوط، والكتاب يقول إنه تقريبي"
+ },
+ {
+  "key": "afh.cornering_angle",
+  "value": 10,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Crosswind After-Landing Roll, p. 9-18",
+  "status": "verified",
+  "note": "زاوية بين اتجاه الإطار ومساره يبلغ عندها الحمل الجانبي نصف الوزن المحمول"
+ },
+ {
+  "key": "afh.hydro_factor",
+  "value": 8.6,
+  "unit": "",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "معامل القاعدة: يُضرب في الجذر التربيعي لضغط الإطار بوحدة psi، والناتج بالعقدة؛ لبداية النوع الديناميكي فقط"
+ },
+ {
+  "key": "afh.hydro_ex_psi",
+  "value": 24,
+  "unit": "psi",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "ضغط الإطار الرئيسي في مثال الكتاب، لا ضغط سيسنا"
+ },
+ {
+  "key": "afh.hydro_ex_kt",
+  "value": 42,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "نتيجة مثال الكتاب، تقريباً؛ أُعيد حسابها من القاعدة فوافقت"
+ },
+ {
+  "key": "afh.hydro_film_dyn",
+  "value": 0.1,
+  "unit": "in",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "أقل عمق للماء في النوع الديناميكي (عُشر الإنش)"
+ },
+ {
+  "key": "afh.hydro_film_vis",
+  "value": 0.001,
+  "unit": "in",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "أكبر سماكة لطبقة الماء في النوع اللزج (واحد من ألف من الإنش)"
+ },
+ {
+  "key": "afh.hydro_rr_low",
+  "value": 20,
+  "unit": "kt",
+  "source_id": "AFH",
+  "loc": "Chapter 9, Hydroplaning, p. 9-37",
+  "status": "verified",
+  "note": "انزلاق المطاط اللين قد يستمر حتى هذه السرعة الأرضية أو أقل"
+ },
+ {
+  "key": "phak.hydro_factor",
+  "value": 9,
+  "unit": "",
+  "source_id": "PHAK",
+  "loc": "Chapter 11, Water on the Runway and Dynamic Hydroplaning, p. 11-14",
+  "status": "verified",
+  "note": "معامل القاعدة نفسها مقرّباً"
  }
 ]
