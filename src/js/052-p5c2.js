@@ -344,6 +344,7 @@ const GL = !HAS3D ? null : (()=>{
       if(flt!=="all"&&sys!==flt) op=Math.min(op,0.12);
       if(iso&&!iso.has(id)) op=Math.min(op,(s.ghost&&s.ghost[id])||(isInt?0.02:0.1));   /* (ed) around an isolated detailed part the cabin and other interiors almost vanish */   /* (ed) a structural part keeps the wing itself faintly visible */
       m.opacity=op; const tr=op<1; if(m.transparent!==tr){ m.transparent=tr; m.needsUpdate=true; } m.depthWrite=op>=0.5;
+      if(B.c7){ const sd=s.around&&op<0.5?THREE.FrontSide:THREE.DoubleSide; if(m.side!==sd){ m.side=sd; m.needsUpdate=true; } }   /* what is faded round the chosen part is drawn with one side of each surface: half the work */
       m.emissive.setRGB(0,0,0);
       if(u.mk==="nav") m.emissive.set("#FFF4D6").multiplyScalar(0.8);
       else if(u.mk==="navL") m.emissive.set("#FF2A2A").multiplyScalar(0.9);

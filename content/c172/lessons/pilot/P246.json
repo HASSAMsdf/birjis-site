@@ -1,0 +1,366 @@
+{
+ "id": "P246",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 246,
+ "title_ar": "المجال الجوي Class B",
+ "title_en": "Class B airspace",
+ "acs": [
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف شكل الفئة B: منطقة سطحية وفوقها طبقات تتسع كلما ارتفعت، وأن يشرح سبب هذا الشكل.",
+  "أن يقرر من رقمي القطاع على الخريطة هل طائرته تحت الفئة B أم داخلها أم فوقها.",
+  "أن يعدّ ما يلزم قبل الدخول: التصريح، والأجهزة، وشهادة الطيار.",
+  "أن يميز التصريح الصريح من كل رد آخر يسمعه.",
+  "أن يقارن بين المرور تحتها والمرور فوقها وعبورها بطائرة 172S."
+ ],
+ "objectives_en": [
+  "Describe the shape of Class B: a surface area with layers above it that widen as they rise, and explain the reason for the shape.",
+  "Decide from the two numbers of a chart sector whether the airplane is below Class B, inside it or above it.",
+  "List what is required before entry: the clearance, the equipment and the pilot certificate.",
+  "Tell an explicit clearance from every other reply that is heard.",
+  "Compare passing under it, over it and through it in a 172S."
+ ],
+ "summary_ar": "الفئة B حول أكثر المطارات ازدحاماً: منطقة سطحية وفوقها طبقات أوسع فأوسع. لا تدخلها إلا بتصريح صريح وبأجهزة تعمل، ويمكنك المرور تحتها أو فوقها. الأرقام من قواعد الولايات المتحدة.",
+ "summary_en": "Class B surrounds the busiest airports: a surface area with wider and wider layers above it. You enter it only with an explicit clearance and working equipment, and you may pass under or over it. The numbers are from the rules of the United States.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهمك هذا الدرس؟",
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تطير بطائرة 172S قرب مدينة كبيرة، والجو صافٍ، ولا ترى طائرة أخرى. ومع ذلك قد يكون فوقك بقليل حدّ لا يجوز أن تعبره بلا إذن. وراء هذا الحد تنزل الطائرات الكبيرة السريعة نحو مطار مزدحم، واحدة خلف أخرى. إنه المجال الجوي من الفئة B.\n\nالدرس P006 عرّفك بالفئات كلها. هنا نقف عند فئة واحدة، وننظر إليها من الجنب ومن فوق.",
+   "text_en": "You fly a 172S near a big city. The weather is clear and you see no other airplane. Yet just above you there may be a boundary that you must not cross without permission. Behind that boundary, large fast airplanes descend toward a busy airport, one after another. This is Class B airspace.\n\nLesson P006 introduced all the classes. Here we stop at one class, and look at it from the side and from above."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "قواعد من بلد واحد",
+   "title_en": "The rules of one country",
+   "text": "كل ما في هذا الدرس من كتب FAA، أي قواعد الولايات المتحدة، ونستعمله مثالاً. كل دولة تنشر قواعد مجالها الجوي في دليل معلومات الطيران الخاص بها (AIP). فتعلّم الفكرة من هنا، وخذ الأرقام والشروط من دليل بلدك.",
+   "text_en": "Everything in this lesson comes from the FAA books, that is, the rules of the United States, and we use it as an example. Every country publishes its own airspace rules in its Aeronautical Information Publication (AIP). So learn the idea here, and take the numbers and conditions from your own country's publication."
+  },
+  {
+   "type": "text",
+   "heading": "كعكة مقلوبة، ولها سبب",
+   "heading_en": "An upside-down cake, and there is a reason",
+   "text": "الطائرة القادمة إلى المطار تنزل على مهل من مسافة بعيدة. فهي بعيداً عن المطار ما زالت عالية، وقربه صارت منخفضة. لذلك يحتاج المراقب قرب المطار كل الارتفاعات حتى الأرض، ويحتاج بعيداً عنه الارتفاعات العالية فقط.\n\nمن هنا جاء الشكل. حول المطار منطقة سطحية (Surface area) تبدأ من الأرض. وفوقها طبقتان أو أكثر، كل طبقة أوسع من التي تحتها، مثل كعكة عرس مقلوبة. والسقف في الغالب {{fact:airspace.class_b_ceiling_typical}}.\n\nالحد الأسفل للطبقة اسمه الأرضية (Floor). تحت الأرضية أنت خارج الفئة B، وفوق السقف أنت خارجها أيضاً. وانتبه: لكل مطار رسمه الخاص، في عدد الطبقات وفي قياسها. فلا تحفظ شكلاً واحداً، بل اقرأ الخريطة.",
+   "text_en": "An airplane arriving at the airport descends gently from far away. Far from the airport it is still high, and near it it has become low. So near the airport the controller needs every altitude down to the ground, and farther out he needs only the high ones.\n\nThe shape comes from this. Around the airport there is a surface area, which starts at the ground. Above it there are two or more layers, each wider than the one below, like an upside-down wedding cake. The ceiling is usually {{fact:airspace.class_b_ceiling_typical}}.\n\nThe lower limit of a layer is called its floor. Below the floor you are outside Class B, and above the ceiling you are outside it too. Take note: each airport has its own drawing, in the number of the layers and in their size. So do not memorize one shape; read the chart."
+  },
+  {
+   "type": "text",
+   "heading": "رقمان في كل قطاع",
+   "heading_en": "Two numbers in every sector",
+   "text": "رموز الخريطة شرحها الدرس P053. وما يهمك الآن هو الرقمان المكتوبان في كل قطاع: السقف فوق، والأرضية تحت، بمئات الأقدام فوق متوسط مستوى سطح البحر. قارنهما بقراءة مقياس الارتفاع في طائرتك، بعد ضبطه على الضغط المحلي. فإن كنت أقل من الأرضية فأنت تحت الطبقة، لا داخلها. وفي المنطقة السطحية تجد مكان الأرضية الحروف SFC، أي إن القطاع يبدأ من السطح، فلا يوجد «تحت».\n\nوهناك خريطة أفضل لهذا المكان: خريطة المنطقة الطرفية (Terminal Area Chart). مقياسها ضعف مقياس الخريطة القطاعية، فترى عليها الطرق والمعالم التي تعرف بها أين يبدأ القطاع.",
+   "text_en": "Lesson P053 explained the chart symbols. What matters now is the two numbers written in each sector: the ceiling on top and the floor below it, in hundreds of feet above mean sea level. Compare them with the reading of your altimeter, once it is set to the local pressure. If you are lower than the floor, you are under the layer, not inside it. In the surface area you find the letters SFC in place of the floor: the sector starts at the surface, so there is no \"under\".\n\nThere is a better chart for this place: the Terminal Area Chart. Its scale is twice that of the sectional chart, so you see on it the roads and landmarks that tell you where a sector begins."
+  },
+  {
+   "type": "text",
+   "heading": "التصريح والأجهزة والشهادة",
+   "heading_en": "The clearance, the equipment and the certificate",
+   "text": "أولاً، التصريح (Clearance). يلزمك تصريح المراقبة الجوية قبل الدخول، ولو كان الطقس مثالياً. ونداء طائرتك وحده لا يكفي، ولا كلمة «انتظر»، ولا أن تكون على خدمة متابعة الرحلة. أنت المسؤول عن سماع التصريح الصريح بالدخول.\n\nثانياً، الأجهزة: راديو باتجاهين، ومرسل مجيب (Transponder) يرسل ارتفاعك، وجهاز ADS-B Out. في طراز الشاشات من 172S يأتي راديو الاتصال والمرسل المجيب مع الطائرة. أما ADS-B Out فلا تفترضه، بل راجع قائمة تجهيز طائرتك (الدرس P244).\n\nثالثاً، الشهادة: طيار خاص على الأقل، أو طالب أو صاحب شهادة أبسط استوفى شروط تدريب خاصة. وبعض المطارات الأكثر ازدحاماً لا يقلع منها ولا يهبط فيها إلا من يحمل شهادة طيار خاص على الأقل.\n\nوالمرسل المجيب وADS-B Out يلزمان في دائرة أوسع من الفئة B نفسها: {{fact:airspace.mode_c_veil}} حول المطار، من الأرض حتى {{fact:vfr.high_altitude}}. اسمها Mode C veil.",
+   "text_en": "First, the clearance. You need an ATC clearance before you enter, even in perfect weather. Your call sign alone is not enough, nor is the word \"standby\", nor being on flight following. You are responsible for hearing the explicit clearance to enter.\n\nSecond, the equipment: a two-way radio, a transponder that sends your altitude, and ADS-B Out. The 172S with displays comes with the communication radio and the transponder. Do not assume ADS-B Out, however; check the equipment list of your airplane (lesson P244).\n\nThird, the certificate: at least a private pilot, or a student or the holder of a simpler certificate who has met special training conditions. At some of the busiest airports, only a pilot with at least a private certificate may take off or land.\n\nThe transponder and ADS-B Out are required in a circle wider than Class B itself: {{fact:airspace.mode_c_veil}} around the airport, from the ground up to {{fact:vfr.high_altitude}}. It is called the Mode C veil."
+  },
+  {
+   "type": "text",
+   "heading": "تحتها، أو فوقها، أو عبرها",
+   "heading_en": "Under it, over it, or through it",
+   "text": "تحتها: لا تحتاج تصريحاً. وعلى ظهر بعض خرائط المنطقة الطرفية مسارات مقترحة لهذا الغرض اسمها VFR flyway. لكن المكان تحت الطبقات قد يكون مزدحماً جداً، والارتفاع المتاح لك قليل.\n\nفوقها: لا تحتاج تصريحاً أيضاً. والسقف العملي لطائرة 172S، وهو {{fact:perf.service_ceiling}}، أعلى من السقف المعتاد للفئة B. لكن الصعود إلى هناك بطيء، والمرسل المجيب وADS-B Out لازمان في كل ما فوقها أيضاً. ومن {{fact:vfr.high_altitude}} فصاعداً يصير حد الطقس أشد (الدرس P008).\n\nعبرها: تطلب التصريح، ويعطيه المراقب حين تسمح الحركة. وقد ترسم الخريطة مساراً جاهزاً للعبور اسمه VFR transition route. ومع ذلك تبقى خارجها حتى تسمع التصريح.",
+   "text_en": "Under it: you need no clearance. The back of some Terminal Area Charts shows suggested routes for this, called VFR flyways. But the space under the layers may be very crowded, and you have little height to use.\n\nOver it: you need no clearance either. The service ceiling of the 172S, {{fact:perf.service_ceiling}}, is higher than the usual ceiling of Class B. But the climb to that height is slow, and the transponder and ADS-B Out are required everywhere above it as well. From {{fact:vfr.high_altitude}} up, the weather minimums are stricter too (lesson P008).\n\nThrough it: you ask for a clearance, and the controller gives it when the traffic permits. The chart may show a ready-made route for crossing, called a VFR transition route. Even so, you stay outside until you hear the clearance."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "tiers_and_rings",
+   "caption": "الفئة B من الجنب ومن فوق، وثلاث طرق للمرور (الارتفاع مكبّر)",
+   "caption_en": "Class B from the side and from above, and three ways past it (height is stretched)",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.16,
+     "text": "فوق: مقطع من الجنب. تحت: منظر من فوق. كل حلقة تقابل طبقة، والوسطى وحدها تلمس الأرض.",
+     "text_en": "Top: a cut from the side. Bottom: the view from above. Each ring matches a layer, and only the middle one touches the ground."
+    },
+    {
+     "at": 0.17,
+     "show": 0.33,
+     "text": "دخلت الدائرة الواسعة حول المطار: أضاء المرسل المجيب وADS-B Out، وأنت بعيد عن الفئة B.",
+     "text_en": "You entered the wide circle around the airport: the transponder and ADS-B Out light up, though you are far from Class B."
+    },
+    {
+     "at": 0.34,
+     "show": 0.5,
+     "text": "مررت تحت أرضية طبقتين. أنت خارج الفئة B، فلم يُطلب منك شيء جديد.",
+     "text_en": "You passed below the floors of two layers. You are outside Class B, so nothing new is asked of you."
+    },
+    {
+     "at": 0.51,
+     "show": 0.655,
+     "text": "أمامك المنطقة السطحية. سمعت «انتظر» ولم تسمع تصريحاً، فتدور قبل الجدار.",
+     "text_en": "The surface area is ahead. You heard \"standby\" but no clearance, so you circle before the wall."
+    },
+    {
+     "at": 0.67,
+     "show": 0.825,
+     "text": "سمعت التصريح الصريح، فانفتح الجدار ودخلت.",
+     "text_en": "You heard the explicit clearance, so the wall opened and you entered."
+    },
+    {
+     "at": 0.84,
+     "text": "ثلاث طرق: فوق السقف، أو تحت الأرضيات وحول المنطقة السطحية، أو عبرها. المصباحان الأخضران، الراديو والتصريح، شرط للطريق الأخضر وحده. والآخران للطرق الثلاث.",
+     "text_en": "Three ways: over the ceiling, below the floors and around the surface area, or through it. The two green lamps, radio and clearance, are a condition of the green way alone. The other two are needed on all three."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قبل أن تصل إلى الحد",
+   "title_en": "Before you reach the boundary",
+   "items": [
+    "اكتب على خطتك أرضية كل قطاع على مسارك وسقفه.",
+    "اختر معلماً أرضياً واضحاً قبل الحد، تنادي منه وتستطيع أن تدور عنده.",
+    "نادِ المراقبة: من أنت، وأين، وعلى أي ارتفاع، وماذا تريد.",
+    "إن سمعت التصريح الصريح فأعد قراءته، ثم التزم بالمسار والارتفاع اللذين فيه.",
+    "إن لم تسمعه فابقَ خارج الحد: دُر عند المعلم، أو مرّ تحت الأرضية."
+   ],
+   "items_en": [
+    "Write on your plan the floor and the ceiling of every sector on your route.",
+    "Choose a clear landmark before the boundary, from which you call and where you can circle.",
+    "Call ATC: who you are, where, at what altitude, and what you want.",
+    "If you hear the explicit clearance, read it back, then keep to its route and altitude.",
+    "If you do not hear it, stay outside the boundary: circle at the landmark, or pass below the floor."
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: زر التردد ومفتاح تبديله، ومفتاح المرسل المجيب تحت الشاشة، وشريط الارتفاع الذي تقارنه بالأرضية",
+   "label_en": "Show in the cockpit: the frequency knob and its transfer key, the transponder key under the display, and the altitude tape that you compare with the floor",
+   "panel": "nxi",
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "pfd_softkeys",
+    "altitude_tape"
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائي الاتصال فوق المقصورة، وهوائي المرسل المجيب تحتها",
+   "label_en": "Show on the airplane: the communication antenna on top of the cabin, and the transponder antenna under it",
+   "parts": [
+    "com_antenna",
+    "transponder_antenna"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يتغير بعد الدخول؟",
+   "heading_en": "What changes after you enter?",
+   "text": "داخل الفئة B يفصلك المراقب عن الطائرات الأخرى كلها، ولو كنت تطير بالرؤية. وحد الطقس فيها رؤية {{fact:vfr.vis_basic}} وأن تبقى خارج السحب، بلا مسافة محددة منها. وقد يعطيك ارتفاعاً لا يوافق قاعدة ارتفاعات الطيران بالرؤية. فالتزم به حتى يسمح لك بالعودة إلى ارتفاعك المناسب.\n\nلكنك ما زلت أنت الطيار: تنظر وتتجنب، وتبتعد عن السحب والأرض ودوامات الطائرات الكبيرة. فإن قادك التوجيه إلى سحابة، فقل ذلك فوراً واطلب تعديلاً.",
+   "text_en": "Inside Class B the controller separates you from all other aircraft, even though you fly by visual rules. The weather minimum inside is a visibility of {{fact:vfr.vis_basic}} and staying clear of clouds, with no set distance from them. He may give you an altitude that does not match the VFR cruising altitude rule. Keep it until he lets you return to the altitude that suits you.\n\nBut you are still the pilot: you see and avoid, and you keep away from clouds, from the ground and from the wake of large airplanes. If an instruction leads you toward a cloud, say so at once and ask for a change."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تطِر ملتصقاً بالحد",
+   "title_en": "Do not fly right along the boundary",
+   "text": "الطائرات الكبيرة قد تطير على ارتفاع الأرضية تماماً. فاترك هامشاً تحتها وإلى جانبها، خاصة حيث تكون الأرضية على {{fact:aim.b_low_floor}} أو أقل فوق سطح الأرض.",
+   "text_en": "Large airplanes may fly exactly at the altitude of the floor. So leave a margin below it and beside it, above all where the floor is {{fact:aim.b_low_floor}} or less above the surface."
+  },
+  {
+   "type": "check",
+   "q_ar": "المراقب يرد: نداء طائرتك، ثم «رمزك كذا، انتظر». والحد أمامك مباشرة. ماذا تفعل؟",
+   "q_en": "The controller answers: your call sign, then \"squawk this code, standby\". The boundary is right ahead of you. What do you do?",
+   "a_ar": "أضبط الرمز، وأبقى خارج الحد. سمعت ندائي ورمزاً، ولم أسمع تصريحاً بالدخول. فأدور عند معلمي أو أمرّ تحت الأرضية حتى أسمعه.",
+   "a_en": "I set the code, and I stay outside the boundary. I heard my call sign and a code, but no clearance to enter. So I circle at my landmark or pass below the floor until I hear it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "• أن تعدّ نداء طائرتك تصريحاً.\n• أن تصعد قليلاً وأنت تحت الطبقة، فتدخلها دون أن تنتبه.\n• أن تنسى أن المرسل المجيب لازم خارج الفئة B أيضاً، داخل Mode C veil.\n• أن تظن أن التصريح يعفيك من النظر خارج الطائرة.",
+   "text_en": "• Taking your call sign for a clearance.\n• Climbing a little under a layer, and so entering it without noticing.\n• Forgetting that the transponder is required outside Class B too, inside the Mode C veil.\n• Thinking that the clearance frees you from looking outside."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الفئة B منطقة سطحية وفوقها طبقات تتسع كلما ارتفعت، لأن الطائرات تنزل نحو المطار من بعيد. اعرف أرضية كل قطاع وسقفه. تمرّ تحتها أو فوقها بلا تصريح، وتعبرها بتصريح صريح فقط، وبراديو ومرسل مجيب وADS-B Out. وأبقِ هامشاً بينك وبين الحد.",
+   "text_en": "Class B is a surface area with layers above it that widen as they rise, because airplanes descend toward the airport from far away. Know the floor and the ceiling of every sector. You pass under or over it without a clearance, and through it only with an explicit clearance, a radio, a transponder and ADS-B Out. Keep a margin between you and the boundary."
+  }
+ ],
+ "key_terms": [
+  "airspace_class",
+  "controlled_airspace",
+  "atc_clearance",
+  "transponder",
+  "ads_b",
+  "msl",
+  "sectional_chart",
+  "flight_following",
+  "see_and_avoid"
+ ],
+ "facts_used": [
+  "airspace.class_b_ceiling_typical",
+  "airspace.mode_c_veil",
+  "vfr.high_altitude",
+  "perf.service_ceiling",
+  "vfr.vis_basic",
+  "aim.b_low_floor"
+ ],
+ "parts": [
+  "com_antenna",
+  "transponder_antenna"
+ ],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "pfd_softkeys",
+  "altitude_tape"
+ ],
+ "quiz": [
+  {
+   "q_ar": "لماذا تتسع طبقات الفئة B كلما ارتفعت؟",
+   "q_en": "Why do the layers of Class B widen as they rise?",
+   "choices_ar": [
+    "لأن الهواء أخف في الأعلى",
+    "لأن الطائرات البعيدة عن المطار ما زالت عالية، ولا تنخفض إلا قربه",
+    "لأن الرادار لا يرى الطائرات المنخفضة",
+    "كي يسهل رسمها على الخريطة"
+   ],
+   "choices_en": [
+    "Because the air is thinner higher up",
+    "Because airplanes far from the airport are still high, and get low only near it",
+    "Because radar cannot see low airplanes",
+    "So that it is easier to draw on the chart"
+   ],
+   "answer": 1,
+   "explain_ar": "الشكل يتبع مسار النزول: قرب المطار كل الارتفاعات مشغولة حتى الأرض، وبعيداً عنه العالية فقط.",
+   "explain_en": "The shape follows the descent path: near the airport every altitude down to the ground is in use, and far from it only the high ones."
+  },
+  {
+   "q_ar": "أي رد يسمح لك بدخول الفئة B؟",
+   "q_en": "Which reply allows you to enter Class B?",
+   "choices_ar": [
+    "نداء طائرتك ثم «انتظر»",
+    "رمز جديد للمرسل المجيب",
+    "تأكيد أنك على خدمة متابعة الرحلة",
+    "تصريح صريح بالدخول إلى الفئة B"
+   ],
+   "choices_en": [
+    "Your call sign, then \"standby\"",
+    "A new transponder code",
+    "Confirmation that you are on flight following",
+    "An explicit clearance into Class B"
+   ],
+   "answer": 3,
+   "explain_ar": "الردود الثلاثة الأولى تعني أن المراقب يسمعك أو يتابعك. الدخول يحتاج تصريحاً صريحاً.",
+   "explain_en": "The first three replies mean that the controller hears you or follows you. Entry needs an explicit clearance."
+  },
+  {
+   "q_ar": "تطير تحت أرضية الطبقة الخارجية، وداخل Mode C veil. ما الذي يلزمك؟",
+   "q_en": "You fly below the floor of the outer layer, inside the Mode C veil. What is required?",
+   "choices_ar": [
+    "مرسل مجيب يرسل الارتفاع وADS-B Out يعملان، ولا تصريح",
+    "تصريح بالدخول فقط",
+    "لا شيء، فأنت خارج الفئة B",
+    "شهادة طيار تجاري"
+   ],
+   "choices_en": [
+    "A working transponder that sends altitude and ADS-B Out, and no clearance",
+    "Only a clearance to enter",
+    "Nothing, because you are outside Class B",
+    "A commercial pilot certificate"
+   ],
+   "answer": 0,
+   "explain_ar": "أنت خارج الفئة B فلا تصريح، لكنك داخل الدائرة الأوسع التي تطلب الجهازين.",
+   "explain_en": "You are outside Class B, so no clearance is needed, but you are inside the wider circle that requires the two devices."
+  },
+  {
+   "q_ar": "في القطاع أمامك سقف وأرضية، وارتفاعك أقل من الأرضية. أين أنت؟",
+   "q_en": "The sector ahead has a ceiling and a floor, and your altitude is lower than the floor. Where are you?",
+   "choices_ar": [
+    "داخل الفئة B",
+    "فوق الفئة B",
+    "تحت الطبقة، خارج الفئة B",
+    "في الفئة A"
+   ],
+   "choices_en": [
+    "Inside Class B",
+    "Above Class B",
+    "Under the layer, outside Class B",
+    "In Class A"
+   ],
+   "answer": 2,
+   "explain_ar": "الأرضية هي الحد الأسفل للطبقة. تحتها أنت خارجها، بشرط أن يكون مقياس ارتفاعك مضبوطاً على الضغط المحلي.",
+   "explain_en": "The floor is the lower limit of the layer. Below it you are outside, provided your altimeter is set to the local pressure."
+  },
+  {
+   "q_ar": "معك تصريح داخل الفئة B، والاتجاه المعطى يقودك إلى سحابة. ماذا تفعل؟",
+   "q_en": "You have a clearance inside Class B, and the assigned heading leads you into a cloud. What do you do?",
+   "choices_ar": [
+    "تدخل السحابة لأن المراقب يفصلك",
+    "تخبر المراقب فوراً وتطلب تعديلاً يبقيك خارج السحب",
+    "تطفئ المرسل المجيب وتخرج",
+    "تنزل دون أن تقول شيئاً"
+   ],
+   "choices_en": [
+    "Enter the cloud, because the controller separates you",
+    "Tell the controller at once and ask for a change that keeps you clear of clouds",
+    "Switch off the transponder and leave",
+    "Descend without saying anything"
+   ],
+   "answer": 1,
+   "explain_ar": "البقاء خارج السحب مسؤوليتك في الطيران بالرؤية، والتصريح لا ينقلها إلى المراقب.",
+   "explain_en": "Staying clear of clouds is your responsibility under visual rules, and the clearance does not pass it to the controller."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Class B Airspace, p. 15-2; Figure 15-8, p. 15-8; Airspace entry requirements, p. 15-9"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, VFR Terminal Area Charts, p. 16-2; Figure 16-25, sector limits (ceiling over SFC), p. 16-19"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-2-1d, p. 3-2-1; 3-2-3, Class B Airspace, pp. 3-2-2 to 3-2-5"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-5-5, Published VFR Routes, pp. 3-5-7 to 3-5-9"
+  },
+  {
+   "id": "AIM",
+   "loc": "4-1-20f, pp. 4-1-24 to 4-1-25"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Standard Avionics, transponder, p. 7-64; Antennas, p. 7-67 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "التحذير من الاقتراب من حد أرضيته {{fact:aim.b_low_floor}} أو أقل فوق سطح الأرض",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "وجود ADS-B Out في كل طائرة 172S",
+   "reason": "يختلف مع سنة الصنع وما أُضيف إلى الطائرة؛ المرجع قائمة تجهيز الطائرة نفسها (راجع P244)."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

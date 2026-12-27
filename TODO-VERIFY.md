@@ -1001,3 +1001,20 @@
 - `fuel_shutoff_valve`: No public source shows the valve body itself, so its outline is a general shape.
 
 **خامة القطع الداخلية:** القطعة الداخلية المرسومة بلون البدن كانت تصير زجاج بمنظر الداخل فما تبين ولا تنضغط (عازل الشمعة أولها)؛ صار إلها خامة `pale` بنفس اللون تبقى ثابتة.
+
+## دروس التوسعة P246–P262: ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `P249`: The library pages name the blue shading and its 1,200 ft AGL floor but do not state which side of the blue strip is sharp. The lesson's general rule (the color fades toward the lower floor) and the picture's blue strip should be checked by a person against the FAA Aeronautical Chart Users' Guide, which could not be downloaded here because the network settings refused it.
+- `P251`: The catalogue title says «الطيران البصري الخاص» but the glossary term is «الطيران بالرؤية الخاص». The lesson gives both and uses the glossary's word; the owner should choose one. The 172S equipment claim (round gauges / Nav III) stays in needs_review.
+- `P252`: Chart color of an alert area: PHAK Figure 15-6 (p. 15-5) shows blue, lesson P053 says magenta, and the current Chart Users' Guide could not be opened. The lesson sends the student to the chart legend. A human should check it, for P053 too.
+- `P253`: PHAK and the AIM of 12/24/26 print 'Notice to Airmen', while the glossary entry in content/glossary.d/P007.json says 'Notice to Air Missions'; the owner should decide. Handbook contradiction: AIM 3-5-3i and PHAK p. 15-6 say a TFR area is defined in statute miles, but the AIM's own examples use nautical miles; the lesson keeps the example's unit.
+- `P255`: The Arabic words for swell and swell face (glossary.d/P255.json) are the writer's proposal and still need a human check.
+- `P256`: The six-step general order ('one trial at a time') and coming in a little high with a weak engine are the lesson's own teaching synthesis. Both are listed in needs_review and need an instructor.
+- `P257`: 1) AFH p. 18-17 says a slip toward the door may open it wider and a slip away may close it. For a door hinged at the front this looks reversed. The lesson gives no direction, and a reviewer should decide. 2) AFH says leave the door alone, while the 172S manual describes closing it in the air. The lesson's rule (students leave it unless the instructor is aboard) needs an instructor's agreement.
+- `P258`: The size of the alternate-source error differs between IM p. 3-19 and NAV3-IM p. 3-30, so the lesson gives no number. Whether the standby instrument on newer NXi airplanes uses the same pressure lines must be checked in the NXi manual.
+- `P259`: The first action (put the lever back to the previous setting) is an inference: AFH ch. 18 does not state it and the 172S books (IM section 3, NAV3 section 3) have no asymmetric-flap procedure. A flight instructor should confirm it.
+- `P260`: The advice to choose a long and wide runway is an inference, not in the 172S books.
+- `P261`: The lesson gives the general 10-degree limit and also points to the 172S book's own timed turn, which uses a different bank (15 degrees for 60 seconds, NAV3 p. 3-26/3-27). The lesson explains the difference without printing the numbers; an instructor should confirm this is how it should be taught. Emergency radio rules (121.5, 7700) are from the American AIM.
+- `P262`: Statistics and migration months are American; months for Iraq need a local source. The propeller and induction filter remark, 'power first', and the go-around advice are inferences. AIM encourages the landing light while the 172S book (NAV3 p. 4-30) prefers the taxi light alone for visibility; the lesson says to follow the airplane's book.

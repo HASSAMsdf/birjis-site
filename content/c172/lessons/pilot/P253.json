@@ -1,0 +1,377 @@
+{
+ "id": "P253",
+ "track": "pilot",
+ "section": 1,
+ "module": "P25",
+ "order": 253,
+ "title_ar": "قراءة NOTAM وTFR",
+ "title_en": "Reading a NOTAM and a TFR",
+ "acs": [
+  "I.D",
+  "I.E"
+ ],
+ "level": "intermediate",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يقسم سطر النوتام إلى أجزائه الستة بترتيب كتابتها، ويقول معنى كل جزء.",
+  "أن يقرأ الوقت ذا الأرقام العشرة دون أن يخلط بين اليوم والشهر.",
+  "أن يرسم المنطقة التي يصفها النوتام: مركزها ونصف قطرها وسقفها وساعاتها.",
+  "أن يفرّق بين نوتام ينصح وقيد طيران مؤقت يمنع.",
+  "أن يعرف أين يبحث عن كل منهما قبل الرحلة، وماذا يطلب."
+ ],
+ "objectives_en": [
+  "To split a NOTAM line into its six parts, in the order in which they are written, and to say what each part means.",
+  "To read the ten-digit time without mixing up the day and the month.",
+  "To draw the area that a NOTAM describes: its center, its radius, its top and its hours.",
+  "To tell a NOTAM that advises from a temporary flight restriction that forbids.",
+  "To know where to look for both before the flight, and what to ask for."
+ ],
+ "summary_ar": "سطر من الحروف والأرقام قد يخبرك أن المدرج مغلق، أو أن السماء فوق وجهتك مشغولة. نقرأه جزءاً بعد جزء، بمثال مطبوع في كتاب، ونرى كيف يتحول إلى دائرة وسقف وساعات. ثم نقرأ قيد طيران مؤقتاً، ونعرف أين تجدهما قبل الرحلة.",
+ "summary_en": "A line of letters and digits may tell you that the runway is closed, or that the sky over your destination is busy. We read it part by part, with an example printed in a handbook, and see how it turns into a circle, a top and a set of hours. Then we read a temporary flight restriction, and learn where to find both before the flight.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "غداً رحلة قصيرة بطائرة 172S إلى مطار مجاور. تفتح النوتام (NOTAM)، فتجد سطراً كله حروف وأرقام. قد يقول السطر إن المدرج مغلق، أو إن محطة الملاحة متوقفة، أو إن عرضاً جوياً يملأ السماء فوق وجهتك. من لا يستطيع قراءته يعرف الخبر متأخراً، وهو على الاقتراب النهائي.\n\nعرّفك الدرس P007 بالنوتام وبقيد الطيران المؤقت (Temporary Flight Restriction, TFR)، ومتى تراجعهما. وهنا نقرأ السطر نفسه، جزءاً بعد جزء.",
+   "text_en": "Tomorrow there is a short flight in a 172S to a nearby airport. You open the NOTAMs and find a line that is all letters and digits. It may say that the runway is closed, that the navigation station is off the air, or that an air show fills the sky over your destination. Whoever cannot read it learns the news late, on final approach.\n\nLesson P007 introduced the NOTAM and the temporary flight restriction (TFR), and when to check them. Here we read the line itself, part by part."
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "أمثلة للتدريب فقط",
+   "title_en": "Examples for training only",
+   "text": "الصيغة والقواعد هنا من كتب إدارة الطيران الأمريكية FAA، والأمثلة منقولة من صفحاتها بتواريخ قديمة. اقرأها لتتدرب، لا لتطير بها. بلدك ينشر النوتام الخاص به، وينشر قواعده في دليل معلومات الطيران (AIP). فخذهما من المصدر الرسمي هناك.",
+   "text_en": "The format and the rules here come from the books of the U.S. Federal Aviation Administration (FAA), and the examples are taken from their pages, with old dates. Read them for practice, not for a flight. Your own country publishes its own NOTAMs, and its rules in its aeronautical information publication (AIP). Take both from the official source there."
+  },
+  {
+   "type": "steps",
+   "title": "سطر واحد من كتاب PHAK: ‎!DCA LDN NAV VOR OTS WEF 0708051600-0708052359",
+   "title_en": "One line from the PHAK handbook: !DCA LDN NAV VOR OTS WEF 0708051600-0708052359",
+   "items": [
+    "علامة التعجب ! تبدأ السطر. وما بعدها مرتب دائماً من اليسار إلى اليمين.",
+    "DCA هو الموقع المسؤول (Accountability location)، أي الذي يُسجَّل النوتام باسمه.",
+    "LDN هو الموقع المتأثر (Affected location). هنا محطة ملاحة، وقد يكون مطاراً. وكثيراً ما يكون الرمزان متطابقين.",
+    "NAV هي الكلمة المفتاحية (Keyword): موضوع النوتام في كلمة واحدة.",
+    "VOR OTS هي الحالة: محطة VOR خارج الخدمة. وقد يأتي قبل الحالة اسم السطح، مثل RWY 18/36 CLSD: المدرج 18/36 مغلق.",
+    "WEF تعني «يسري من»، وبعدها وقتان: متى تبدأ الحالة ومتى تنتهي. وفي أمثلة AIM الأحدث يُكتب الوقتان بلا WEF."
+   ],
+   "items_en": [
+    "The exclamation point ! begins the line. What follows is always in the same order, from left to right.",
+    "DCA is the accountability location, the one under whose name the NOTAM is kept.",
+    "LDN is the affected location. Here it is a navigation station, and it may be an airport. The two codes are often the same.",
+    "NAV is the keyword: the subject of the NOTAM in one word.",
+    "VOR OTS is the condition: the VOR is out of service. The name of the surface may come before the condition, as in RWY 18/36 CLSD: runway 18/36 is closed.",
+    "WEF means “with effect from”, and two times follow it: when the condition begins and when it ends. In the newer examples of the AIM the two times stand without WEF."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ابدأ من الكلمة المفتاحية",
+   "heading_en": "Begin with the keyword",
+   "text": "أمامك عشرات الأسطر، والكلمة المفتاحية تقول لك أيها يخصك: RWY مدرج، وTWY ممر، وAPRON ساحة وقوف، وAD المطار نفسه، وOBST عائق، وNAV ملاحة، وCOM اتصال، وSVC خدمة كالبرج أو الوقود، وAIRSPACE مجال جوي.\n\nوبعدها اختصارات ثابتة: CLSD مغلق، وU/S أو OTS خارج الخدمة، وBLW تحت، وSFC السطح، وUNL بلا حد أعلى. لا تخمّن اختصاراً لا تعرفه. في دليل AIM الأمريكي جدول بأكثرها استعمالاً.",
+   "text_en": "Dozens of lines lie in front of you, and the keyword tells you which ones concern you: RWY a runway, TWY a taxiway, APRON a ramp, AD the airport itself, OBST an obstruction, NAV navigation, COM communications, SVC a service such as the tower or fuel, and AIRSPACE airspace.\n\nAfter it come fixed contractions: CLSD closed, U/S or OTS out of service, BLW below, SFC the surface, and UNL no upper limit. Do not guess a contraction that you do not know. The U.S. AIM manual has a table of the most common ones."
+  },
+  {
+   "type": "text",
+   "heading": "الوقت عشرة أرقام",
+   "heading_en": "The time is ten digits",
+   "text": "كل رقمين معاً: السنة، ثم الشهر، ثم اليوم، ثم الساعة، ثم الدقيقة. وكلها بالتوقيت العالمي المنسق UTC (راجع الدرس P168). فالرمز 0708051600 هو الساعة 1600 من يوم 5 آب (أغسطس) 2007، لا من 8 أيار (مايو).\n\nوقد تجد مكان النهاية PERM، أي دائم، أو بعدها EST، أي إن النهاية تقديرية. وكلمة DLY تعني كل يوم في الساعات المكتوبة.",
+   "text_en": "Take the digits two at a time: the year, the month, the day, the hour and the minute. All of it is in Coordinated Universal Time, UTC (see lesson P168). So 0708051600 is 1600 on 5 August 2007, not on 8 May.\n\nIn place of the end you may find PERM, which means permanent, or after it EST, which means that the end is an estimate. DLY means every day, at the hours written."
+  },
+  {
+   "type": "text",
+   "heading": "سطر يرسم منطقة",
+   "heading_en": "A line that draws an area",
+   "text": "في الكتاب نفسه مثال عن عرض جوي، مطبوع من كلمته المفتاحية: AIRSPACE AIRSHOW ACFT، أي مجال جوي فيه طائرات عرض. وكل جزء بعد ذلك يرسم حداً:\n• 5000/BLW: كل ما هو عند {{fact:notam.airshow_top}} وتحتها. لا يكتب النوتام كلمة قدم، ولا أن القياس من مستوى سطح البحر. فإن كان القياس من الأرض كتب AGL.\n• NMR AIRPORT وقبلها رقم: نصف قطر بالأميال البحرية حول المطار، أي دائرة مركزها المطار ونصف قطرها {{fact:notam.airshow_radius}}.\n• AVOIDANCE ADZD: يُنصح بتجنبها.\n• WEF 0707152000-0707152200: من الساعة 2000 إلى الساعة 2200، يوم 15 تموز (يوليو) 2007.\n\nارسم هذه الأجزاء على خريطتك، فيصير السطر حجماً من الهواء له دائرة وسقف وساعات.",
+   "text_en": "The same book has an example about an air show, printed from its keyword on: AIRSPACE AIRSHOW ACFT, airspace with air show aircraft in it. Each part after that draws a limit:\n• 5000/BLW: everything at {{fact:notam.airshow_top}} and below. The NOTAM does not write the word feet, or that the height is from sea level. If it were from the ground, it would write AGL.\n• NMR AIRPORT with a number before it: a radius in nautical miles around the airport, that is, a circle centered on the airport with a radius of {{fact:notam.airshow_radius}}.\n• AVOIDANCE ADZD: avoidance is advised.\n• WEF 0707152000-0707152200: from 2000 to 2200 on 15 July 2007.\n\nDraw these parts on your chart, and the line becomes a volume of air with a circle, a top and a set of hours."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "notam_draws_area",
+   "caption": "المثال المطبوع في الشكل 1-19 من كتاب PHAK (سنة 2007)، والمطار من فوق ومن الجنب. الارتفاع مكبّر عن المسافة.",
+   "caption_en": "The example printed in Figure 1-19 of the PHAK handbook (year 2007), and the airport from above and from the side. The height is enlarged compared with the distance.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "AIRSPACE هي الكلمة المفتاحية، وبعدها السبب: طائرات عرض جوي. خطك المخطط يمر فوق المطار نفسه.",
+     "text_en": "AIRSPACE is the keyword, and the reason follows it: air show aircraft. Your planned line passes over that same airport."
+    },
+    {
+     "at": 0.13,
+     "show": 0.24,
+     "text": "الجزء الثاني يضع السقف. BLW تعني أن كل ما تحته مشمول، حتى الأرض، وخطك تحته.",
+     "text_en": "The second part sets the top. BLW means that everything below it is included, down to the ground, and your line is below it."
+    },
+    {
+     "at": 0.27,
+     "show": 0.38,
+     "text": "NMR AIRPORT ترسم دائرة مركزها المطار. الآن صار للمنطقة جدار من كل جهة.",
+     "text_en": "NMR AIRPORT draws a circle with the airport at its center. Now the area has a wall on every side."
+    },
+    {
+     "at": 0.41,
+     "show": 0.5,
+     "text": "ADZD تعني يُنصح. هذا النوتام لا يمنعك، لكنه يحذرك من طائرات تناور وقد لا تراك.",
+     "text_en": "ADZD means advised. This NOTAM does not forbid you, but it warns you of aircraft that are maneuvering and may not see you."
+    },
+    {
+     "at": 0.53,
+     "show": 0.67,
+     "text": "اقرأ الأرقام العشرة زوجاً زوجاً: سنة، شهر، يوم، ساعة، دقيقة، بتوقيت UTC. فتظهر النافذة على شريط الوقت.",
+     "text_en": "Read the ten digits pair by pair: year, month, day, hour, minute, in UTC. The window then appears on the time bar."
+    },
+    {
+     "at": 0.7,
+     "show": 0.78,
+     "text": "وقتك داخل النافذة، فتلتف حول الدائرة بهامش. في المنظر الجانبي تبدو الطائرة أمام المنطقة، وهي خارجها.",
+     "text_en": "Your time is inside the window, so you go around the circle with a margin. In the side view the airplane appears in front of the area, and it is outside it."
+    },
+    {
+     "at": 0.86,
+     "show": 0.95,
+     "text": "في العودة انتهت النافذة، وتأكدت أن النوتام لم يُمدَّد. فتمر على خطك الأول فوق المطار.",
+     "text_en": "On the way home the window is over, and you have made sure that the NOTAM was not extended. So you fly your first line over the airport."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "قيد طيران مؤقت: مثال AIM عن حريق، بترتيب كتابته",
+   "title_en": "A temporary flight restriction: the AIM's fire example, in the order written",
+   "items": [
+    "FLIGHT RESTRICTIONS أول عبارة فيه، ثم المكان. يصدره مركز بيانات الطيران (Flight Data Center, FDC)، فابحث عنه في نوتام FDC.",
+    "السريان: فوراً حتى 9601202359 UTC، أي الساعة 2359 من يوم 20 كانون الثاني (يناير) 1996.",
+    "المادة القانونية: 14 CFR 91.137(a)(2). منها تعرف نوع القيد.",
+    "المنطقة: دائرة نصف قطرها {{fact:notam.tfr_radius}} حول تقاطع طريقين، عند {{fact:notam.tfr_top}} وتحتها.",
+    "السبب: طائرات تكافح حريقاً.",
+    "من يدير العمل على الأرض وتردده، ثم محطة خدمات الطيران (Flight service station, FSS) المنسقة وترددها. هذه تسألها قبل أن تقترب."
+   ],
+   "items_en": [
+    "FLIGHT RESTRICTIONS is its first phrase, followed by the place. It is issued by the Flight Data Center (FDC), so look for it among the FDC NOTAMs.",
+    "Effective: immediately, until 9601202359 UTC, that is, 2359 on 20 January 1996.",
+    "The rule: 14 CFR 91.137(a)(2). It tells you the kind of restriction.",
+    "The area: a circle with a radius of {{fact:notam.tfr_radius}} around a crossroads, at {{fact:notam.tfr_top}} and below.",
+    "The reason: aircraft fighting a fire.",
+    "Who is in charge on the ground, with a frequency, and then the flight service station (FSS) that coordinates, with its frequency. Ask that station before you come near."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "كلمة تنصح وكلمة تمنع",
+   "title_en": "One word advises, another forbids",
+   "text": "AVOIDANCE ADZD نصيحة. لا تمنعك، لكن طيار العرض منشغل بمناورته، وقد لا يراك. أما FLIGHT RESTRICTIONS فقيد قانوني. بعض أنواعه يُدخل بإذن المراقبة، وبعضها لا يدخله إلا من سمّاه النص. فاقرأ من المستثنى، ولا تستنتج.\n\nواترك هامشاً واسعاً: على سرعة الرحلة {{fact:perf.cruise_ktas}} تقطع 172S المسافة من حد دائرة الحريق إلى مركزها في نحو دقيقتين.",
+   "text_en": "AVOIDANCE ADZD is advice. It does not forbid you, but the display pilot is busy with his maneuver and may not see you. FLIGHT RESTRICTIONS is a legal limit. Some kinds may be entered with permission from air traffic control, and others only by those whom the text names. So read who is excepted, and do not assume.\n\nLeave a wide margin: at a cruise speed of {{fact:perf.cruise_ktas}} a 172S goes from the edge of the fire's circle to its center in about two minutes."
+  },
+  {
+   "type": "text",
+   "heading": "أين تجدهما قبل الرحلة؟",
+   "heading_en": "Where do you find them before the flight?",
+   "text": "تجدهما في موقع البحث الرسمي عن النوتام، أو عند محطة خدمات الطيران. واقرأ نوتام أربعة أماكن: مطار المغادرة، والوجهة، والمطار البديل، ومركز مراقبة الطرق الجوية (Air Route Traffic Control Center, ARTCC) الذي يمر مسارك في منطقته. فباسم هذا المركز قد تجد المناطق الخاصة والقيود المؤقتة.\n\nقد يُنشر النوتام قبل بدئه بسبعة أيام على الأكثر، فقراءة الأسبوع الماضي لا تكفي. والإحاطة المعتادة تذكر ما يخص رحلتك، لكن النوتام العام غير المرتبط بمطار، ومنه قيود على الطيران، لا يُقرأ لك إلا إذا طلبته. وفي الطريق اسأل عن وجهتك مرة أخرى، خصوصاً إن كانت بلا برج.",
+   "text_en": "On the official NOTAM search site, or from a flight service station. Read the NOTAMs of four places: the departure airport, the destination, the alternate airport, and the air route traffic control center (ARTCC) whose area your route crosses. Special areas and temporary restrictions may be listed under the name of that center.\n\nA NOTAM may be published at most seven days before it begins, so last week's reading is not enough. The standard briefing gives what concerns your flight, but a general NOTAM that is not tied to an airport, and flight restrictions are among these, is read to you only if you ask. On the way, ask about your destination again, above all if it has no tower."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: خريطة الشاشة، ومقبض الاتصال. إن رسمت الشاشة قيداً مؤقتاً فهذا تنبيه فقط: ابق خارج الشكل كله، وتأكد من محطة خدمات الطيران أو المراقبة على الراديو",
+   "label_en": "Show in the cockpit: the map on the screen and the COM knob. If the screen draws a temporary restriction, it is only an advisory: stay out of the whole shape, and confirm it by radio with a flight service station or air traffic control",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd",
+    "com_knob"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "تمرين على مثال العرض الجوي: تصل إلى ذلك المطار نفسه الساعة 2130 UTC في اليوم المكتوب. هل يكفيك الالتفاف حول الدائرة؟",
+   "q_en": "An exercise on the air show example: you would arrive at that same airport at 2130 UTC on the day written. Is it enough to go around the circle?",
+   "a_ar": "لا، فوجهتك في مركز الدائرة، ووقتك داخل النافذة المكتوبة. أخّر الوصول إلى ما بعد 2200، أو اختر مطاراً آخر، وتأكد قبل الرحلة أن النوتام لم يُمدَّد.",
+   "a_en": "No. Your destination is the center of the circle, and your time is inside the written window. Arrive after 2200, or choose another airport, and make sure before the flight that the NOTAM has not been extended."
+  },
+  {
+   "type": "text",
+   "heading": "والصيغة الدولية؟",
+   "heading_en": "And the international format?",
+   "text": "النوتام الدولي يُنشر بصيغة منظمة الطيران المدني الدولي (ICAO): الخبر نفسه، وكل جزء في حقل له حرف. A المكان، وB البداية، وC النهاية، وD جدول الساعات إن وُجد، وE النص الكامل، وF أدنى ارتفاع وG أعلى ارتفاع إن وُجدا. والوقت فيه بترتيب الأرقام العشرة نفسه.",
+   "text_en": "An international NOTAM is published in the format of the International Civil Aviation Organization (ICAO): the same news, with each part in a field that has a letter. A is the place, B the start, C the end, D the schedule if there is one, E the full text, and F the lowest altitude and G the highest, if there are any. The time in it follows the same order of ten digits."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة والخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "• قراءة التاريخ يوماً ثم شهراً، أو الساعة بالتوقيت المحلي.\n• الاكتفاء بنوتام الوجهة، ونسيان المركز والبديل.\n• معاملة النصيحة والقيد بالطريقة نفسها.\n• الثقة بشاشة القمرة وحدها.\n\nاقرأ السطر بترتيبه: أين، وما الموضوع، وما الحالة، ومتى. وإن وصف منطقة، فارسم دائرتها وسقفها واكتب ساعاتها. ثم اسأل: هل ينصح أم يمنع؟",
+   "text_en": "• Reading the date as day and then month, or the hour as local time.\n• Stopping at the destination's NOTAMs, and forgetting the center and the alternate.\n• Treating advice and a restriction in the same way.\n• Trusting the cockpit screen alone.\n\nRead the line in its order: where, what subject, what condition, and when. If it describes an area, draw its circle and its top, and write down its hours. Then ask: does it advise, or does it forbid?"
+  }
+ ],
+ "key_terms": [
+  "notam",
+  "tfr",
+  "notam_keyword",
+  "accountability_location",
+  "affected_location",
+  "flight_data_center",
+  "utc",
+  "flight_service_station",
+  "artcc",
+  "alternate_airport"
+ ],
+ "facts_used": [
+  "notam.airshow_top",
+  "notam.airshow_radius",
+  "notam.tfr_radius",
+  "notam.tfr_top",
+  "perf.cruise_ktas"
+ ],
+ "parts": [],
+ "cockpit": [
+  "mfd",
+  "com_knob"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يقول لك السطر ‎!DCA LDN NAV VOR OTS؟",
+   "q_en": "What does the line !DCA LDN NAV VOR OTS tell you?",
+   "choices_ar": [
+    "برج DCA مغلق",
+    "مدرج LDN مغلق",
+    "محطة VOR في LDN خارج الخدمة",
+    "هناك عرض جوي فوق DCA"
+   ],
+   "choices_en": [
+    "The DCA tower is closed",
+    "The LDN runway is closed",
+    "The VOR at LDN is out of service",
+    "There is an air show over DCA"
+   ],
+   "answer": 2,
+   "explain_ar": "الرمز الثاني هو الموقع المتأثر، وNAV هي الموضوع، وOTS تعني خارج الخدمة.",
+   "explain_en": "The second code is the affected location, NAV is the subject, and OTS means out of service."
+  },
+  {
+   "q_ar": "تمرين: ينتهي نوتام عند 0711031830. متى ينتهي؟",
+   "q_en": "Exercise: a NOTAM ends at 0711031830. When does it end?",
+   "choices_ar": [
+    "3 تشرين الثاني (نوفمبر) 2007، الساعة 1830 UTC",
+    "11 آذار (مارس) 2007، الساعة 1830 UTC",
+    "7 تشرين الثاني (نوفمبر) 2003، الساعة 1830 UTC",
+    "3 تشرين الثاني (نوفمبر) 2007، الساعة 1830 بتوقيتك المحلي"
+   ],
+   "choices_en": [
+    "3 November 2007, 1830 UTC",
+    "11 March 2007, 1830 UTC",
+    "7 November 2003, 1830 UTC",
+    "3 November 2007, 1830 your local time"
+   ],
+   "answer": 0,
+   "explain_ar": "الترتيب: سنة، ثم شهر، ثم يوم، ثم ساعة ودقيقة، بتوقيت UTC دائماً.",
+   "explain_en": "The order is year, month, day, then hour and minute, always in UTC."
+  },
+  {
+   "q_ar": "كُتب في نوتام 5000/BLW بلا أي حرف آخر. من أين يُقاس هذا الارتفاع؟",
+   "q_en": "A NOTAM says 5000/BLW and nothing more. From where is this altitude measured?",
+   "choices_ar": [
+    "من الأرض تحت الطائرة",
+    "من سطح المدرج",
+    "من قاعدة السحب",
+    "من متوسط مستوى سطح البحر"
+   ],
+   "choices_en": [
+    "From the ground under the airplane",
+    "From the runway surface",
+    "From the base of the clouds",
+    "From mean sea level"
+   ],
+   "answer": 3,
+   "explain_ar": "في صيغة FAA لا تُكتب MSL ولا كلمة قدم. وإن كان القياس من الأرض كُتب AGL.",
+   "explain_en": "In the FAA format neither MSL nor the word feet is written. If the height is from the ground, AGL is written."
+  },
+  {
+   "q_ar": "بأي عبارة يبدأ نوتام قيد الطيران المؤقت؟",
+   "q_en": "With which phrase does the NOTAM of a temporary flight restriction begin?",
+   "choices_ar": [
+    "AVOIDANCE ADZD",
+    "FLIGHT RESTRICTIONS",
+    "AIRSHOW ACFT",
+    "RWY CLSD"
+   ],
+   "choices_en": [
+    "AVOIDANCE ADZD",
+    "FLIGHT RESTRICTIONS",
+    "AIRSHOW ACFT",
+    "RWY CLSD"
+   ],
+   "answer": 1,
+   "explain_ar": "هذه العبارة تعني قيداً قانونياً. أما ADZD فتعني النصيحة.",
+   "explain_en": "This phrase means a legal limit. ADZD only means advised."
+  },
+  {
+   "q_ar": "قرأت نوتام المغادرة والوجهة والبديل. ماذا بقي حتى تعرف القيود المؤقتة على الطريق؟",
+   "q_en": "You have read the NOTAMs of the departure, the destination and the alternate. What is left, to know the temporary restrictions on the way?",
+   "choices_ar": [
+    "لا شيء، فالمطارات تكفي",
+    "أن تنظر إلى الخريطة المطبوعة",
+    "نوتام مركز مراقبة الطرق الجوية الذي يمر مسارك في منطقته",
+    "أن تنتظر حتى ترسمها الشاشة"
+   ],
+   "choices_en": [
+    "Nothing, the airports are enough",
+    "Looking at the printed chart",
+    "The NOTAMs of the air route traffic control center whose area your route crosses",
+    "Waiting until the screen draws them"
+   ],
+   "answer": 2,
+   "explain_ar": "المناطق الخاصة والقيود المؤقتة بين المطارات تجدها في نوتام المركز. والخريطة المطبوعة لا ترسم المؤقت.",
+   "explain_en": "Special areas and temporary restrictions between airports are found in the center's NOTAMs. The printed chart does not draw what is temporary."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 1, Notices to Airmen (NOTAMs), pp. 1-12 to 1-14; Figure 1-19, p. 1-13; NOTAM Composition and time, pp. 1-13 and 1-14"
+  },
+  {
+   "id": "AIM",
+   "loc": "5-1-3, Notice to Airmen (NOTAM) Service, pp. 5-1-4 to 5-1-6; TBL 5-1-1, NOTAM Keywords, pp. 5-1-7 and 5-1-8; TBL 5-1-2, contractions, from p. 5-1-9"
+  },
+  {
+   "id": "AIM",
+   "loc": "3-5-3, Temporary Flight Restrictions, pp. 3-5-3 to 3-5-6; EXAMPLE 2, p. 3-5-5"
+  },
+  {
+   "id": "AIM",
+   "loc": "7-1-4b8 and b10, NOTAMs in the preflight briefing, p. 7-1-12; 7-1-9d6, cockpit displays of a TFR are advisory, p. 7-1-29"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15, Temporary Flight Restrictions (TFR), p. 15-6"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.103 and 91.137, as cited in AIM 5-1-3 and 3-5-3"
+  },
+  {
+   "id": "IM",
+   "loc": "Introduction, Performance - Specifications, p. ii"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "سقف منطقة العرض الجوي ونصف قطرها في مثال PHAK ({{fact:notam.airshow_top}} و{{fact:notam.airshow_radius}}).",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "نصف قطر القيد المؤقت وسقفه في مثال AIM ({{fact:notam.tfr_radius}} و{{fact:notam.tfr_top}}).",
+   "reason": "الرقم مقروء من صفحته المذكورة في content/facts.d، وينتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "السطر المرسوم في الحركة هو المثال المطبوع في الشكل 1-19.",
+   "reason": "يظهر في الصورة نص المثال كما طُبع، بأرقامه، لأنه موضوع الدرس. ينتظر موافقة مراجع بشري."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

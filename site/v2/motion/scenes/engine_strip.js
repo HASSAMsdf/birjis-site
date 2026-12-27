@@ -1,0 +1,39 @@
+// P256: a chart recorder of the engine (rpm, fuel flow, oil) and, beside it, the control that answers each sign, in the order of the 172S manual (NAV III, Section 3, pp. 3-13 and 3-31 to 3-33).
+// The number on the paper is the number on the control. Last, the same dying engine over two roads: a straight line over a forest and a path from field to field. The curves are a drawing, without values.
+import { seg, segLin, lerp, cl, alpha, mix, split, z1, tags, label, box, line, disc, rocker, plunger, side, ground, cross, tick, poly, tree, sky, D2R, PI2 } from "../draw.js";
+const S = [0, 0.21, 0.4, 0.6, 0.77, 1.001], N = [[0.2, 0.44, 0.66], [0.52], [0.3, 0.5, 0.7], [0.62], []], g1 = (u, a, b, w = 0.05) => segLin(u, a, a + w) * (1 - segLin(u, b, b + w));
+const buzz = (u, k = 1) => Math.sin(u * 210 * k) * 0.6 + Math.sin(u * 131 * k + 1) * 0.4;
+// share 0..1 of the row for each case: [rpm, fuel flow, oil pressure, oil temperature]
+const F = [
+  (u) => { const r = 1 - seg(u, 0.7, 0.88), d = g1(u, 0.2, 0.36); return [0.74 - 0.34 * d - 0.05 * g1(u, 0.44, 0.58) + buzz(u) * (0.055 * r + 0.07 * d), 0.62 - 0.14 * seg(u, 0.66, 0.74), 0.66, 0.34]; },
+  (u) => [0.74 - 0.5 * segLin(u, 0.33, 0.46) + 0.5 * seg(u, 0.56, 0.7) + 0.012 * buzz(u), 0.62 - 0.54 * segLin(u, 0.25, 0.31) + 0.54 * seg(u, 0.52, 0.6), 0.66, 0.34],
+  (u) => { const k = segLin(u, 0.04, 0.16) * (1 - 0.35 * seg(u, 0.32, 0.42) - 0.3 * seg(u, 0.52, 0.62) - 0.35 * seg(u, 0.72, 0.84)); return [0.7 + 0.17 * k * Math.sin(u * 46 - 0.9), 0.58 + 0.3 * k * Math.sin(u * 46), 0.66, 0.34]; },
+  (u) => { const t = seg(u, 0.62, 0.72); return [0.74 - 0.3 * t + 0.01 * buzz(u), 0.62 - 0.3 * t, 0.66 - 0.6 * segLin(u, 0.16, 0.42), 0.34 + 0.5 * segLin(u, 0.24, 0.6)]; },
+  (u) => [u < 0.62 ? 0.6 + buzz(u, 0.8) * (0.07 + 0.05 * Math.sin(u * 19)) : 0.6 * (1 - segLin(u, 0.62, 0.66)) + 0.05, 0, 0, 0],
+];
+export default {
+  id: "engine_strip", kind: "flight", dur: 24,
+  labels: { "الدورات": "RPM", "تدفق الوقود": "Fuel flow", "ضغط الزيت": "Oil pressure", "حرارته": "Its temperature", "المفتاح": "Key", "الخليط": "Mixture", "المضخة الكهربائية": "Electric pump", "الخزان الآخر": "Other tank", "الخانق": "Throttle", "خط مستقيم": "Straight line", "من حقل إلى حقل": "Field to field" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    let s = 0; while (s < 4 && p >= S[s + 1]) s++; const wide = W / H > 1.35, u = cl((p - S[s]) / (S[s + 1] - S[s]) * 1.12, 0, 1), [A, B] = split(W, H, s < 4 ? 0.6 : 0.27), z = z1(W, H), T = tags(g, W, H, C, env), rows = s < 4 ? 3 : 1, x0 = A[0] + 10 * z, w = A[2] - 20 * z, pad = 24 * z, rh = (A[3] - 8 * z) / rows, X = (v) => x0 + v * w;
+    const num = (n, x, y, on, r = 9) => { disc(g, x, y, r * z, on ? C.accent : C.panel, on ? C.accent : C.muted, 1.4); label(g, String(n), x, y, { s: 11.5, w: 700, c: on ? C.bg : C.muted }); };
+    // ---- the paper
+    for (let r = 0; r < rows; r++) { const y0 = A[1] + 4 * z + r * rh, yb = y0 + pad, h = Math.min(rh - pad - 6 * z, 120 * z), Y = (v) => yb + h * (1 - v); box(g, x0, yb, w, h, 4, mix(C.panel, C.bg, 0.45), C.line, 1.2); for (let i = 1; i < 8; i++) line(g, [[X(i / 8), yb], [X(i / 8), yb + h]], alpha(C.muted, 0.18), 1); line(g, [[x0, Y(0.5)], [x0 + w, Y(0.5)]], alpha(C.muted, 0.18), 1);
+      const tr = (k, c) => { const q = []; for (let i = 0; i <= 220; i++) { const v = i / 220; if (v > u) break; q.push([X(v), Y(cl(F[s](v)[k], 0.03, 0.97))]); } q.push([X(u), Y(cl(F[s](u)[k], 0.03, 0.97))]); line(g, q, c, 2.4); disc(g, ...q[q.length - 1], 4 * z, c); };
+      const bad = s === 3 && u > 0.3, col = [C.ink, C.fuel, bad ? C.power : C.hyd][r]; if (r === 2) tr(3, bad ? C.caution : C.muted); tr(r, col); T(["الدورات", "تدفق الوقود", "ضغط الزيت"][r], x0 + 4 * z, y0 + 12 * z, { at: "r", d: 0, c: col }); if (r === 2) T("حرارته", x0 + w * 0.62, y0 + 12 * z, { at: "r", d: 0, c: bad ? C.caution : C.muted });
+      N[s].forEach((v, i) => { if (u >= v) { line(g, [[X(v), yb], [X(v), yb + h]], alpha(C.accent, 0.75), 1.5, { dash: [3, 4] }); if (!r) num(i + 1, X(v), yb - 1 * z, 1, 8); } }); }
+    line(g, wide ? [[B[0], 0], [B[0], H]] : [[0, B[1]], [W, B[1]]], C.line, 1.5);
+    // ---- the control that answers
+    const cy = B[1] + B[3] * 0.54, cx = (i, n) => B[0] + B[2] * (i + 0.5) / n, on = (i) => seg(u, N[s][i], N[s][i] + 0.06), H0 = 66 * z, nm = (t, x, a) => T(t, x, cy + H0 * 0.66, { at: "b", d: 2, c: a ? C.accent : C.ink });
+    const pull = (x, v, t, n, a) => { plunger(g, x + 26 * z, cy, 15 * z, v, C, t === "الخليط" ? mix(C.power, C.panel, 0.25) : C.struct); nm(t, x, a); num(n, x, cy - H0 * 0.82, a); }, pump = (x, n, a) => { rocker(g, x, cy, H0, a, C); nm("المضخة الكهربائية", x, a); num(n, x, cy - H0 * 0.82, a > 0.5); };
+    if (s === 0) { const x = cx(0, 2), k = 0.0 + 45 * (g1(u, 0.2, 0.36) + 2 * g1(u, 0.44, 0.58)), pt = (d, r) => [x + Math.sin((40 - d) * D2R) * r, cy - Math.cos((40 - d) * D2R) * r]; disc(g, x, cy, 27 * z, C.panel, C.struct, 2.5); [["BOTH", 0], ["L", 45], ["R", 90], ["OFF", 135]].forEach(([t, d]) => { const q = pt(d, 43 * z); label(g, t, ...q, { s: 12, w: 700, c: Math.abs(k - d) < 8 ? C.accent : C.muted }); }); line(g, [pt(k + 180, 17 * z), pt(k, 23 * z)], C.accent, 6 * z); nm("المفتاح", x, u > 0.2 && u < 0.62); if (u < 0.44) num(1, x + 58 * z, cy + 16 * z, u >= 0.2); else num(2, x + 58 * z, cy + 16 * z, 1); pull(cx(1, 2), 0.12 + 0.3 * on(2), "الخليط", 3, u >= 0.66); }
+    if (s === 1) pump(cx(0, 1), 1, on(0));
+    if (s === 2) { pump(cx(0, 3), 1, on(0)); pull(cx(1, 3), 0.12 + 0.3 * on(1), "الخليط", 2, u >= 0.5); const x = cx(2, 3), a = lerp(-55, 55, on(2)) * D2R; disc(g, x, cy, 25 * z, C.panel, C.struct, 2.5); for (const q of [-55, 55]) disc(g, x + Math.sin(q * D2R) * 33 * z, cy - Math.cos(q * D2R) * 33 * z, 3.5 * z, C.fuel); line(g, [[x, cy], [x + Math.sin(a) * 21 * z, cy - Math.cos(a) * 21 * z]], C.fuel, 7 * z); nm("الخزان الآخر", x, u >= 0.7); num(3, x, cy - H0 * 0.82, u >= 0.7); }
+    if (s === 3) { pull(cx(0, 2), 0.1 + 0.5 * on(0), "الخانق", 1, u >= 0.62); const x = cx(1, 2), y = cy + 14 * z, a = seg(u, 0.72, 0.86); if (a > 0) { g.save(); g.globalAlpha = a; poly(g, [[x - 50 * z, y + 16 * z], [x + 50 * z, y + 16 * z], [x + 34 * z, y - 10 * z], [x - 34 * z, y - 10 * z]], mix(C.bg, C.hyd, 0.5), C.hyd); side(g, x + 6 * z, y - 44 * z, 54 * z, -3, C, { prop: false }); line(g, [[x - 8 * z, y - 28 * z], [x - 30 * z, y - 2 * z]], C.accent, 2.5, { dash: [5, 4] }); g.restore(); } }
+    // ---- one dying engine, two roads
+    if (s === 4) { const h = B[3] / 2, L = Math.min(62 * z, h * 0.62), low = ground(L); for (const r of [0, 1]) { const y = B[1] + r * h, gy = y + h * 0.86, XX = (v) => B[0] + v * B[2], q = 0.62, d = seg(u, q, 0.9), hi = y + h * 0.42; g.save(); g.beginPath(); g.rect(B[0], y, B[2], h); g.clip(); sky(g, B[0], y, B[2], h, C); g.fillStyle = mix(C.bg, C.hyd, 0.22); g.fillRect(B[0], gy, B[2], h);
+        const fld = r ? [[0.02, 0.2], [0.33, 0.53], [0.68, 0.97]] : [[-0.1, 0.05]], open = (v) => fld.some(([a, b]) => v > a - 0.02 && v < b + 0.02); for (const [a, b] of fld) { g.fillStyle = mix(C.accent, C.hyd, 0.45); g.fillRect(XX(a), gy, (b - a) * B[2], 5 * z); } for (let i = 0; i < 26; i++) { const v = (i + 0.4) / 26; if (!open(v)) tree(g, XX(v), gy + 3 * z, h * (0.24 + 0.05 * Math.sin(i * 2.7)), C); }
+        const at = Math.min(u, q) / q * 0.44 + 0.08, x = XX(at + 0.3 * d), yy = lerp(hi, r ? gy - low : gy - h * 0.2, d); if (u < q) { const e = XX(at + 0.3); line(g, [[XX(at) + L * 0.3, hi + low * 0.4], [e, gy]], open(at + 0.3) ? C.hyd : C.power, 2, { dash: [6, 5] }); } side(g, x, yy, L, r ? -3 * d * (1 - seg(u, 0.84, 0.9)) : -4 * d, C, { flip: true, prop: u < q }); if (u > 0.9) (r ? tick : cross)(g, x + 4 * z, yy - L * 0.55, 10 * z, C); T(r ? "من حقل إلى حقل" : "خط مستقيم", XX(0.98), y + 6 * z, { at: "bl", d: 5, c: r ? C.hyd : C.power }); g.restore(); if (r) line(g, [[B[0], y], [B[0] + B[2], y]], C.line, 1.5); } }
+  },
+};

@@ -134,6 +134,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400);
     const xr = await pg.evaluate(() => { const B = GL.dbg(); return Object.keys(PARTS).filter(k => k.startsWith('c7_') && PARTS[k].int && (B.byId[k] || []).some(m => m.visible && m.material.opacity >= 0.5)).length; });   // the engine group answers through its parts' meshes
     ok(xr === s.int && s.int >= 69, `X-ray shows the ${s.int} internal parts (${xr})`);
+    // an inside part that is chosen can be seen from every side: everything round it fades, a tap on it is a tap on it, and all comes back with it
+    { const op = () => pg.evaluate(() => { const B = GL.dbg(), f = (id) => { const L = (B.byId[id] || []).filter((m) => m.visible).map((m) => m.material.opacity); return L.length ? [Math.min(...L), Math.max(...L)] : null; }; return { pump: f('c7_oil_pump'), case: f('c7_crankcase'), skin: f('c7_fuselage'), elt: f('c7_elt') }; });
+      await pg.evaluate('S.xray=false; syncDock(); select("c7_oil_pump")'); await pg.waitForTimeout(900); await pg.waitForFunction('!GL.camState().goalOn', null, { timeout: 15000 }).catch(() => {}); const a = await op();
+      ok(a.pump && a.pump[0] >= 0.5 && a.case && a.case[1] < 0.5 && a.skin && a.skin[1] < 0.5 && !a.elt, 'an inside part chosen (oil pump): it is solid, the crankcase in front of it and the skin fade, what is far from it is not drawn ' + JSON.stringify(a));
+      const at = await pg.evaluate(() => { scrollTo(0, 0); const p = GL.project('c7_oil_pump'), r = document.getElementById('gl').getBoundingClientRect(), x = r.left + p.x, y = r.top + p.y, e = document.elementFromPoint(x, y); return { ok: p.ok, x: Math.round(x), y: Math.round(y), on: e && e.tagName }; });
+      ok(at.ok && at.on === 'CANVAS', 'the chosen oil pump is on screen, clear of the card ' + JSON.stringify(at)); if (at.ok) { await pg.mouse.click(at.x, at.y); await pg.waitForTimeout(400); const k = await pg.evaluate('S.sel'); ok(k === 'c7_oil_pump', 'a tap on it through the faded parts keeps it chosen: ' + k); }
+      await pg.evaluate('clearSel(); S.xray=true; S.xrayAuto=false; syncDock(); GL.sync()'); await pg.waitForTimeout(400); const z = await op();
+      ok(z.case && z.case[0] >= 0.5 && z.elt && z.elt[0] >= 0.5, 'nothing chosen: the inside parts are solid again ' + JSON.stringify(z)); }
     await pg.evaluate('S.xray=false; syncDock(); GL.sync()');
     // the pieces move in the viewer's own frame: once the explode (S.ex, eased per page frame) reaches its end, wait for two drawn frames (a slow frame, e.g. while
     // shaders recompile, can take longer than a fixed wait)

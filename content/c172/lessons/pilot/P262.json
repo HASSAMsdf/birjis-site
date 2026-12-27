@@ -1,0 +1,331 @@
+{
+  "id": "P262",
+  "track": "pilot",
+  "section": 1,
+  "module": "P26",
+  "order": 262,
+  "title_ar": "الطيور قرب المطار",
+  "title_en": "Birds near the airport",
+  "acs": [],
+  "level": "beginner",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يعرف متى وأين يكثر خطر الطيور",
+    "أن يشرح لماذا يصعد الطيار فوق السرب ولا ينزل تحته",
+    "أن يعرف ما يفعله إذا رأى الطيور قبل الإقلاع أو في أثنائه أو قرب الأرض",
+    "أن يبلّغ عن سرب بخمس معلومات",
+    "أن يتصرف بعد ضربة طائر في الجو وعلى الأرض"
+  ],
+  "objectives_en": [
+    "Know when and where the danger from birds is greatest",
+    "Explain why the pilot climbs over a flock and does not go down under it",
+    "Know what to do about birds seen before takeoff, during it or near the ground",
+    "Report a flock with five pieces of information",
+    "Act after a bird strike in the air and on the ground"
+  ],
+  "summary_ar": "معظم ضربات الطيور تقع قريباً من الأرض، حيث تقلع وتهبط. أين تكثر ومتى، ولماذا تصعد فوق السرب، وما الذي تبلّغ عنه، وماذا تفعل إذا ضرب طائر زجاج 172S.",
+  "summary_en": "Most bird strikes happen close to the ground, where you take off and land. Where and when they are common, why you climb over a flock, what you report, and what you do if a bird hits the windshield of a 172S.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why does it matter?",
+      "text": "طِر الطائرة أولاً: طائر أمامك لا يبرر حركة عنيفة، وبعد ضربة على الزجاج يبقى عملك الأول أن تقود الطائرة.\n\nالاصطدام بالطيور (Bird strike) خطر يخص مرحلتين تعرفهما جيداً: الإقلاع والهبوط. فأكثر من {{fact:aim.bird_strike_low_share}} من الضربات المبلّغ عنها تقع عند {{fact:aim.bird_strike_low_alt}} أو تحته. وهناك تكون سرعتك قليلة، وارتفاعك قليلاً، ويداك مشغولتين.",
+      "text_en": "Fly the airplane first: a bird ahead does not justify a violent movement, and after a hit on the windshield your first job is still to fly.\n\nA bird strike belongs to two phases that you know well: takeoff and landing. More than {{fact:aim.bird_strike_low_share}} of the reported strikes happen at or below {{fact:aim.bird_strike_low_alt}}. There your speed is low, your height is small, and your hands are busy."
+    },
+    {
+      "type": "text",
+      "heading": "متى وأين؟",
+      "heading_en": "When and where?",
+      "text": "يزيد الخطر في هجرة الطيور (Bird migration): من آذار إلى نيسان، ومن آب إلى تشرين الثاني. هذه الأشهر من دليل معلومات الطيران الأمريكي (AIM)، ونسميه هنا «الدليل»، فاسأل في مطارك عن موسمه.\n\nوتتجمع الطيور عند الماء والسواحل والبحيرات ومكبات النفايات والمحميات. وأخطرها الكبير، أو الكثير، أو الذي يطير في سرب متراص: النوارس والبط والإوز والنسور والصقور والبوم والزرازير.\n\nوقبل الرحلة ابحث عنها في النوتام (NOTAM) وفي صفحة المطار من دليل المطارات، فمطارات كثيرة تنبّه إلى الحيوانات قرب مدارجها.",
+      "text_en": "The danger grows during bird migration: from March to April, and from August to November. These months come from the American Aeronautical Information Manual (AIM), called \"the manual\" here, so ask at your airport about its own season.\n\nBirds gather near water, coasts, lakes, refuse dumps and wildlife refuges. The most dangerous are the large ones, the numerous ones, and those that fly in dense flocks: gulls, ducks, geese, vultures, hawks, owls and starlings.\n\nBefore the flight look for them in the NOTAMs and in the airport directory, because many airports warn of animals near their runways."
+    },
+    {
+      "type": "text",
+      "heading": "لماذا تصعد؟",
+      "heading_en": "Why do you climb?",
+      "text": "حين ترى سرباً أمامك في الطريق، يقول الدليل: اصعد. والسبب شكل السرب نفسه: قائده في الأعلى عادة، والبقية تنتشر تحته. فالهواء فوق القائد هو الأقرب إلى أن يكون خالياً، ومن ينزل تحته يدخل بين بقية الطيور.\n\nوالصعود في 172S يعني القدرة أولاً ثم الأنف، بحركة هادئة. فإذا سحبت المقود وحده نقصت السرعة، وقد تصل إلى الانهيار الهوائي (Stall). أنت تهرب من طائر، فلا تقع في خطر أكبر منه.",
+      "text_en": "When you see a flock ahead of you on the way, the manual says: climb. The reason is the shape of the flock itself: its leader is usually at the top, and the rest spread out below. So the air above the leader is the most likely to be clear, and a pilot who goes below it flies in among the rest of the birds.\n\nTo climb in a 172S means power first and then the nose, with a calm movement. If you only pull the wheel back the speed drops, and you may reach a stall. You are escaping from a bird, so do not fall into a greater danger."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "climb_over_flock",
+      "caption": "سرب أمامك: فوقه أم تحته؟",
+      "caption_en": "A flock ahead: over it or under it?",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.15,
+          "text": "طيور ترتفع من بحيرة قرب المطار، وأنت تقترب وضوءك الأمامي مضاء.",
+          "text_en": "Birds rise from a lake near the airport while you come closer with your forward light on."
+        },
+        {
+          "at": 0.17,
+          "show": 0.32,
+          "text": "انظر إلى شكل السرب: القائد في الأعلى عادة، والبقية تنتشر تحته.",
+          "text_en": "Look at the shape of the flock: the leader is usually at the top, and the rest spread out below."
+        },
+        {
+          "at": 0.37,
+          "show": 0.54,
+          "text": "من نزل لقي بقية السرب، وأصاب طائر زجاجه الأمامي.",
+          "text_en": "The pilot who went down met the rest of the flock, and a bird hit his windshield."
+        },
+        {
+          "at": 0.58,
+          "show": 0.76,
+          "text": "أنت تزيد القدرة، ثم ترفع الأنف بهدوء، فتمر فوق القائد.",
+          "text_en": "You add power, then raise the nose calmly, and pass above the leader."
+        },
+        {
+          "at": 0.84,
+          "text": "ثم تبلّغ بخمس معلومات: المكان، والنوع، والعدد، والارتفاع، والاتجاه.",
+          "text_en": "Then you report five things: place, kind, number, height and direction."
+        }
+      ]
+    },
+    {
+      "type": "check",
+      "q_ar": "أنت في الاقتراب النهائي، قريب من الأرض وبطيء، ورأيت طيوراً تقف على المدرج. هل تسحب المقود لتقفز فوقها؟",
+      "q_en": "You are on final approach, close to the ground and slow, and you see birds standing on the runway. Do you pull the wheel to jump over them?",
+      "a_ar": "لا. السحب وحده في السرعة القليلة يقربك من الانهيار. إذا كان المدرج غير خالٍ فإعادة المحاولة (Go-around) بإجراء طائرتك المعتاد: قدرة كاملة أولاً، ثم وضع الصعود. ثم أخبر المطار ليبعد الطيور قبل أن تعود.",
+      "a_en": "No. Pulling alone at low speed brings you close to a stall. If the runway is not clear, make a go-around with your airplane's usual procedure: full power first, then the climb attitude. Then tell the airport, so that the birds are moved before you come back."
+    },
+    {
+      "type": "steps",
+      "title": "في كل مرحلة",
+      "title_en": "In each phase",
+      "items": [
+        "قبل الإقلاع: انظر إلى المدرج كله. إذا كانت عليه طيور أو قربه، فلا تقلع، واطلب من إدارة المطار إبعادها.",
+        "في جري الإقلاع: ضربة الطائر من أسباب إلغاء الإقلاع. اعرف قبل أن تبدأ أين يبقى لك مدرج يكفي للوقوف.",
+        "قرب المطار وفي أماكن الطيور: أظهر طائرتك بضوء أمامي، ليلاً ونهاراً. يشجع الدليل على ضوء الهبوط (Landing light)، لكن كتاب 172S يوصي بضوء التدرج (Taxi light) وحده للظهور في دائرة المطار (Traffic pattern) وفي الطريق، ليطول عمر ضوء الهبوط. اتبع كتاب طائرتك.",
+        "في الطريق: ابتعد عن أماكن التجمع المعروفة، ولا تطر منخفضاً فوقها في موسم الهجرة."
+      ],
+      "items_en": [
+        "Before takeoff: look at the whole runway. If there are birds on it or near it, do not take off, and ask the airport management to move them.",
+        "During the takeoff roll: a bird strike is one of the reasons for rejecting a takeoff. Know before you start where enough runway remains for stopping.",
+        "Near the airport and in places with birds: make your airplane visible with a forward light, day and night. The manual encourages the landing light, but the 172S book recommends only the taxi light for visibility in the pattern and en route, so that the landing light lasts longer. Follow the book of your airplane.",
+        "On the way: keep away from known gathering places, and do not fly low over them in the migration season."
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: مفاتيح الأضواء ومنها ضوءا الهبوط والتدرج، والخانق، وشريط السرعة",
+      "label_en": "Show in the cockpit: the light switches, with the landing and taxi lights among them, the throttle and the airspeed tape",
+      "panel": "nxi",
+      "hotspots": [
+        "electrical_switches",
+        "throttle",
+        "airspeed_tape"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "بلّغ بخمس معلومات",
+      "heading_en": "Report five things",
+      "text": "سرب كبير رأيته أنت قد يقابل الطائرة التي بعدك. فأخبر البرج، أو محطة خدمة الطيران، أو المراقب: المكان، ونوع الطيور، وعددها التقريبي، وارتفاعها، واتجاه طيرانها. لا تحتاج اسم النوع بدقة، فكلمة «نوارس» أو «طيور كبيرة» تكفي.\n\nوإذا ضربك طائر، فقدّم بلاغ ضربة بعد الهبوط ولو لم تجد ضرراً، واسأل في مطارك عن الجهة التي تستلمه. من هذه البلاغات تعرف المطارات أين تعالج المشكلة.",
+      "text_en": "A large flock that you saw may meet the airplane behind you. So tell the tower, the flight service station or the controller: the place, the type of bird, the approximate number, their altitude and the direction of their flight. You do not need the exact species; \"gulls\" or \"large birds\" is enough.\n\nAnd if a bird hits you, file a strike report after landing even if you find no damage, and ask at your airport who receives it. From these reports airports learn where to treat the problem."
+    },
+    {
+      "type": "text",
+      "heading": "إذا ضربك طائر",
+      "heading_en": "If a bird hits you",
+      "text": "أخطر الضربات في الدليل اثنتان: طائر يدخل محركاً توربينياً، وطائر يضرب الزجاج الأمامي (Windshield). محرك 172S مكبسي لا توربيني، فالزجاج هو ما يهمك أكثر. وقد أربكت ضربات الزجاج طيارين، فانقطع اتصالهم بالراديو وصعب عليهم التحكم بالطائرة. فابدأ بالسرعة ووضع الأنف، ثم راقب المحرك: المروحة ومرشح هواء السحب (Induction air filter) في مقدمة الطائرة، وقد يصيبهما الطائر أيضاً.\n\nويقول كتاب 172S إن فتحة في الزجاج قد تنقص الأداء كثيراً، وإن فتح النوافذ الجانبية قد يخفف ذلك في بعض الحالات، وأنت تتجه إلى أقرب مطار. وإذا لم تقدر على الوصول، فاستعد لهبوط خارج المطار بقائمة الهبوط الاحترازي (Precautionary landing)، وقد مر بك في الدرس P254.",
+      "text_en": "The manual names two strikes as the most serious: a bird that enters a turbine engine, and a bird that hits the windshield. The engine of the 172S is a piston engine, not a turbine, so the windshield concerns you most. Windshield strikes have confused pilots, so that they lost radio contact and had trouble controlling the airplane. So begin with the airspeed and the nose attitude, and then watch the engine: the propeller and the induction air filter are at the front of the airplane, and the bird may hit them too.\n\nThe 172S manual says that an opening in the windshield may reduce the performance a lot, and that opening the side windows may lessen this in some cases, while you head for the nearest airport. If you cannot reach it, prepare for an off-airport landing with the precautionary landing checklist, which you met in lesson P254."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الزجاج الأمامي، والنافذة الجانبية، والمروحة، ومرشح هواء السحب، وضوءا الهبوط والتدرج",
+      "label_en": "Show on the airplane: the windshield, the side window, the propeller, the induction air filter and the landing and taxi lights",
+      "parts": [
+        "windshield",
+        "door_window",
+        "propeller",
+        "induction_air_filter",
+        "landing_taxi_lights"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "القائمة والمدرب",
+      "title_en": "The checklist and the instructor",
+      "text": "قائمة الطائرة التي تطيرها هي الحكم. ولا تتدرب على المراوغة أو الصعود المفاجئ وحدك، بل مع مدرب وعلى ارتفاع آمن. وبعد أي ضربة لا تطر ثانية حتى يفحص فني الطائرة: مكان الضربة من الخارج أولاً، ثم الهيكل من الداخل إذا ظهر ضرر، ثم الأنظمة القريبة منه.",
+      "text_en": "The checklist of the airplane you fly rules. Do not practise evasive turns or a sudden climb alone, but with an instructor and at a safe altitude. After any strike do not fly again until a mechanic has inspected the airplane: the outside around the hit first, then the internal structure if damage is found, then the systems near it."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "الإقلاع على أمل أن تطير الطيور في الوقت المناسب. النزول تحت السرب. سحب المقود بلا قدرة. النظر إلى الطائر ونسيان السرعة. وعدم التبليغ لأن الأمر «مرّ بسلام».\n\nالخلاصة: اسأل عن الطيور قبل الرحلة، وانظر إلى المدرج قبل الإقلاع، وأضئ ضوءك الأمامي. إذا ظهر سرب في الطريق فقدرة وصعود هادئ، ثم بلّغ. وإذا ضربك طائر فالطائرة أولاً، ثم أقرب مطار.",
+      "text_en": "Taking off in the hope that the birds will fly away in time. Going down under the flock. Pulling the wheel without power. Looking at the bird and forgetting the airspeed. And not reporting because \"it went well\".\n\nIn summary: ask about birds before the flight, look at the runway before takeoff, and turn on your forward light. If a flock appears on the way, add power and climb calmly, then report. If a bird hits you, the airplane comes first, then the nearest airport."
+    }
+  ],
+  "key_terms": [
+    "bird_strike",
+    "bird_migration",
+    "notam",
+    "stall",
+    "go_around",
+    "landing_light",
+    "taxi_light",
+    "windshield",
+    "propeller",
+    "precautionary_landing"
+  ],
+  "facts_used": [
+    "aim.bird_strike_low_share",
+    "aim.bird_strike_low_alt"
+  ],
+  "parts": [
+    "windshield",
+    "door_window",
+    "propeller",
+    "induction_air_filter",
+    "landing_taxi_lights"
+  ],
+  "cockpit": [
+    "electrical_switches",
+    "throttle",
+    "airspeed_tape"
+  ],
+  "quiz": [
+    {
+      "q_ar": "أين تقع معظم ضربات الطيور المبلّغ عنها؟",
+      "q_en": "Where do most reported bird strikes happen?",
+      "choices_ar": [
+        "فوق البحر فقط",
+        "قريباً من الأرض، حيث الإقلاع والهبوط",
+        "في الارتفاعات العالية",
+        "داخل الغيوم"
+      ],
+      "choices_en": [
+        "Only over the sea",
+        "Close to the ground, where takeoff and landing happen",
+        "At high altitudes",
+        "Inside cloud"
+      ],
+      "answer": 1,
+      "explain_ar": "أكثر الضربات المبلّغ عنها تقع على ارتفاع منخفض، وهناك تقلع الطائرات وتهبط. لكن الضربات العالية تكثر في الهجرة.",
+      "explain_en": "Most reported strikes happen at a low height, and that is where airplanes take off and land. But high strikes are common during migration."
+    },
+    {
+      "q_ar": "لماذا يوصي الدليل بالصعود عند رؤية سرب في الطريق؟",
+      "q_en": "Why does the manual recommend climbing when you see a flock on the way?",
+      "choices_ar": [
+        "لأن الطيور لا تستطيع الصعود",
+        "لأن الطائرة تصير أسرع في الصعود",
+        "لأن قائد السرب في الأعلى عادة والبقية تحته",
+        "لأن الطيور تخاف من ظل الطائرة"
+      ],
+      "choices_en": [
+        "Because birds cannot climb",
+        "Because the airplane is faster in a climb",
+        "Because the leader of the flock is usually at the top and the rest are below",
+        "Because birds fear the airplane's shadow"
+      ],
+      "answer": 2,
+      "explain_ar": "ينتشر السرب نزولاً من قائده، فالفراغ أرجح فوقه. أما تحته فقد تلقى بقية الطيور.",
+      "explain_en": "The flock spreads downward from its leader, so clear air is more likely above it. Below it you may meet the rest of the birds."
+    },
+    {
+      "q_ar": "كيف تصعد فوق السرب في 172S؟",
+      "q_en": "How do you climb over the flock in a 172S?",
+      "choices_ar": [
+        "تسحب المقود بأقصى ما يمكن",
+        "تنزل القلابات كلها",
+        "تطفئ ضوء الهبوط ثم تصعد",
+        "تزيد القدرة ثم ترفع الأنف بهدوء وتراقب السرعة"
+      ],
+      "choices_en": [
+        "Pull the wheel back as far as it goes",
+        "Lower full flaps",
+        "Turn off the landing light and then climb",
+        "Add power, then raise the nose calmly and watch the airspeed"
+      ],
+      "answer": 3,
+      "explain_ar": "القدرة تعطيك الصعود. السحب وحده يأكل السرعة وقد ينتهي بانهيار قريب من الأرض.",
+      "explain_en": "Power gives you the climb. Pulling alone eats the airspeed and may end in a stall near the ground."
+    },
+    {
+      "q_ar": "أنت جاهز للإقلاع وعلى المدرج مجموعة نوارس. ماذا تفعل؟",
+      "q_en": "You are ready for takeoff and there is a group of gulls on the runway. What do you do?",
+      "choices_ar": [
+        "تنتظر وتطلب من إدارة المطار إبعادها",
+        "تقلع بسرعة، فالصوت يبعدها",
+        "تقلع من منتصف المدرج",
+        "تطفئ الأضواء حتى لا تخيفها"
+      ],
+      "choices_en": [
+        "Wait and ask the airport management to move them",
+        "Take off quickly, the noise will move them",
+        "Take off from the middle of the runway",
+        "Turn off the lights so as not to scare them"
+      ],
+      "answer": 0,
+      "explain_ar": "الطيور قد تطير في وجهك في أسوأ لحظة. والدليل يوصي بطلب إبعادها قبل الإقلاع.",
+      "explain_en": "The birds may fly up in front of you at the worst moment. The manual recommends asking for them to be moved before takeoff."
+    },
+    {
+      "q_ar": "ضرب طائر الزجاج الأمامي وصارت فيه فتحة. ما أول ما تفعله؟",
+      "q_en": "A bird has hit the windshield and made an opening in it. What do you do first?",
+      "choices_ar": [
+        "تبحث عن الطائر في المقصورة",
+        "تملأ بلاغ الضربة",
+        "تحافظ على السرعة ووضع الأنف",
+        "تطفئ المحرك"
+      ],
+      "choices_en": [
+        "Look for the bird in the cabin",
+        "Fill in the strike report",
+        "Hold the airspeed and the nose attitude",
+        "Shut down the engine"
+      ],
+      "answer": 2,
+      "explain_ar": "الطائرة أولاً. ثم تتجه إلى أقرب مطار وتتبع كتاب طائرتك، والبلاغ بعد الهبوط.",
+      "explain_en": "The airplane first. Then you head for the nearest airport and follow your airplane's manual; the report comes after landing."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AIM",
+      "loc": "7-5-1 to 7-5-3, p. 7-5-1; 7-5-4 and 7-5-5, p. 7-5-2; 4-3-24c, p. 4-3-37"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 11, p. 11-6; Chapter 16, Rejected Takeoff, p. 16-15"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 3, Windshield Damage, p. 3-36; Section 4, Landing Lights, p. 4-30"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 3, Windshield Damage, p. 3-23"
+    },
+    {
+      "id": "GEN",
+      "loc": "Chapter 10, Bird Strike, p. 10-16"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "أكثر من {{fact:aim.bird_strike_low_share}} من الضربات المبلّغ عنها تقع عند {{fact:aim.bird_strike_low_alt}} أو تحته.",
+      "reason": "مقروءة في AIM 7-5-1b ص 7-5-1. إحصاء أمريكي ينتظر مراجعة بشرية."
+    },
+    {
+      "claim_ar": "أشهر الهجرة: آذار إلى نيسان، وآب إلى تشرين الثاني.",
+      "reason": "من AIM الأمريكي؛ مواسم المنطقة تحتاج مصدراً محلياً."
+    },
+    {
+      "claim_ar": "الصعود يكون بالقدرة أولاً ثم الأنف، ولا يصلح السحب وحده قرب الأرض؛ وإعادة المحاولة إذا وقفت الطيور على المدرج.",
+      "reason": "نصيحة الصعود في AIM 7-5-2d تخص الطريق؛ وربطها بالقدرة والسرعة في 172S استنتاج من مبادئ الطيران، يحتاج رأي مدرب."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "surface_area",
+  "en": "Surface area",
+  "ar": "المنطقة السطحية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جزء المجال المراقب الذي يبدأ من الأرض حول المطار، والكلمة مستعملة في الدرس P008"
+ },
+ {
+  "id": "ground_visibility",
+  "en": "Ground visibility",
+  "ar": "الرؤية الأرضية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الرؤية التي يبلغها المطار، والكلمة مستعملة في الدرس P008"
+ },
+ {
+  "id": "instrument_rating",
+  "en": "Instrument rating",
+  "ar": "التأهيل الآلي",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إضافة إلى رخصة الطيار تسمح بالطيران وفق القواعد الآلية"
+ }
+]

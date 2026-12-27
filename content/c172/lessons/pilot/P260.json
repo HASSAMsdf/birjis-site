@@ -1,0 +1,338 @@
+{
+  "id": "P260",
+  "track": "pilot",
+  "section": 1,
+  "module": "P26",
+  "order": 260,
+  "title_ar": "فقدان التحكم بالرافع",
+  "title_en": "Loss of elevator control",
+  "acs": [
+    "IX.C"
+  ],
+  "level": "advanced",
+  "duration_min": 11,
+  "objectives_ar": [
+    "أن يميز بين كابل واحد مقطوع ودفة ارتفاع لا تستجيب أبداً ودفة عالقة",
+    "أن يشرح لماذا تبقى عجلة الموازنة تعمل حين لا يعمل المقود",
+    "أن يقود النزول بالقدرة وحدها بعد أن يثبت الموازنة",
+    "أن يصف الهبوط بلا رافع في 172S، ولماذا يقع الخطر عند إغلاق الخانق"
+  ],
+  "objectives_en": [
+    "Tell apart one broken cable, an elevator that does not respond at all, and a jammed elevator",
+    "Explain why the trim wheel still works when the control wheel does not",
+    "Fly the descent with power alone once the trim is set",
+    "Describe the landing without elevator in the 172S, and why closing the throttle is the dangerous moment"
+  ],
+  "summary_ar": "المقود لا يحرك دفة الارتفاع. ما الذي يبقى يعمل في سيسنا 172S؟ كيف تمسك الموازنة السرعة وترسم القدرة طريق النزول، وكيف تهبط من دون أن تضرب عجلة الأنف أولاً.",
+  "summary_en": "The control wheel no longer moves the elevator. What still works in the Cessna 172S? How the trim holds the speed and power draws the descent, and how to land without hitting the nosewheel first.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم؟",
+      "heading_en": "Why does it matter?",
+      "text": "طِر الطائرة أولاً: أمسك السرعة والجناحين بما بقي يعمل، ثم فكّر في السبب.\n\nتسحب المقود فلا يرتفع الأنف. تدفعه فلا ينزل. فقدت دفة الارتفاع، وتسمى الرافع (Elevator)، لكنك لم تفقد الطائرة. بقيت لك أداتان تغيّران وضع الأنف (Pitch attitude): عجلة الموازنة (Trim wheel) والخانق (Throttle). هذا الدرس عن استعمالهما معاً حتى المدرج.",
+      "text_en": "Fly the airplane first: hold the speed and the wings with whatever still works, and only then think about the cause.\n\nYou pull the wheel and the nose does not rise. You push it and the nose does not go down. You have lost the elevator, but you have not lost the airplane. Two tools that change the pitch attitude are left: the trim wheel and the throttle. This lesson is about using them together all the way to the runway."
+    },
+    {
+      "type": "text",
+      "heading": "لماذا بقيت الموازنة؟",
+      "heading_en": "Why does the trim still work?",
+      "text": "في 172S يصل المقود إلى دفة الارتفاع بكابلات وذراع. أما عجلة الموازنة فلها طريق آخر: كابلاتها تذهب إلى مشغّل داخل المثبت الأفقي (Horizontal stabilizer)، وهو يحرك لسان الموازنة (Trim tab) على النصف الأيمن من الدفة. لذلك قد ينقطع طريق ويبقى الآخر.\n\nفإذا انفصلت الدفة عن المقود وبقيت حرة، صار اللسان هو من يقودها: يدفعه الهواء فيرفع الدفة أو يخفضها في حدود. أثره أضعف من المقود، ويضعف أكثر كلما أبطأت، لكنه يكفي عادة لهبوط آمن.",
+      "text_en": "In the 172S the control wheel reaches the elevator through cables and a bellcrank. The trim wheel has another route: its cables go to an actuator inside the horizontal stabilizer, and this moves the trim tab on the right half of the elevator. So one route may break while the other survives.\n\nIf the elevator is disconnected from the wheel and left free, the tab becomes its pilot: the air pushes on the tab, and the elevator goes up or down within limits. Its effect is weaker than the wheel's, and weaker still as you slow down, but it is usually enough for a safe landing."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: دفة الارتفاع ولسان الموازنة عليها، وكابلات التحكم، وعجلة الموازنة",
+      "label_en": "Show on the airplane: the elevator with its trim tab, the control cables, and the trim wheel",
+      "parts": [
+        "elevator",
+        "elevator_trim_tab",
+        "control_cable",
+        "trim_wheel_indicator"
+      ],
+      "mode": "xray"
+    },
+    {
+      "type": "text",
+      "heading": "كابل واحد أم الكل؟",
+      "heading_en": "One cable or everything?",
+      "text": "الكابل يسحب ولا يدفع (راجع الدرس E047). لذلك تحتاج الدفة إلى كابلين: واحد يرفعها وآخر ينزلها. حرّك المقود بلطف لتعرف ما بقي.\n\nإذا رجع المقود إلى الخلف بسهولة ولم يحدث شيء، وبقي الدفع ينزل الأنف، فكابل الرفع هو المقطوع. وازن كثيراً نحو رفع الأنف، ثم أمسك الوضع بدفع المقود. تزيد الدفع لينزل الأنف، وترخيه ليرتفع، وبإرخائه تسوّي عند الهبوط.\n\nوإذا كان الدفع هو الذي لا يفعل شيئاً، فاعكس كل ذلك: وازن كثيراً نحو خفض الأنف، وأمسك الوضع بالسحب. الفكرة واحدة: الموازنة تعمل في الجهة المفقودة، ويدك في الجهة الباقية.",
+      "text_en": "A cable pulls but cannot push (see lesson E047). So the elevator needs two cables: one raises it and one lowers it. Move the wheel gently to find out what is left.\n\nIf the wheel comes back easily and nothing happens, while pushing still lowers the nose, the up cable is the broken one. Trim a lot toward nose-up, then hold the attitude by pushing the wheel. You push more to lower the nose, relax the push to raise it, and by relaxing it you flare for landing.\n\nIf pushing is what does nothing, reverse all of this: trim a lot toward nose-down and hold the attitude by pulling. The idea is one: the trim works on the lost side and your hand on the side that is left."
+    },
+    {
+      "type": "text",
+      "heading": "لا مقود أبداً: القدرة ترسم الطريق",
+      "heading_en": "No wheel at all: power draws the path",
+      "text": "عرفت في الدرس P107 أن الموازنة تمسك سرعة، لا ارتفاعاً. هنا تصير هذه الجملة طريقة طيران. توازن الطائرة على سرعة واحدة، ثم تترك العجلة. القدرة الأقل تجعل الطائرة تنزل أسرع، والقدرة الأكثر تجعل النزول أبطأ أو توقفه، والسرعة تبقى قريبة من مكانها.\n\nغيّر القدرة قليلاً ثم انتظر. بعد كل تغيير يرتفع الأنف وينزل عدة مرات، وتصغر الحركة وحدها. فإذا لاحقتها بالخانق كبّرتها.",
+      "text_en": "You know from lesson P107 that the trim holds a speed, not an altitude. Here that sentence becomes a way of flying. You trim the airplane for one speed and then leave the trim wheel alone. Less power makes the airplane descend faster, more power makes the descent slower or stops it, and the speed stays close to where it was.\n\nChange the power a little, then wait. After each change the nose rises and falls a few times, and the motion shrinks by itself. If you chase it with the throttle, you make it bigger."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "power_flies_glide",
+      "caption": "موازنة ثابتة وقدرة تتغير: من الطيران المستوي إلى الملامسة",
+      "caption_en": "Trim left alone, power changing: from level flight to touchdown",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.12,
+          "text": "تسحب المقود وتدفعه، ودفة الارتفاع الحمراء لا تتبعه. الطائرة ما زالت تطير.",
+          "text_en": "You pull and push the wheel, and the red elevator does not follow. The airplane is still flying."
+        },
+        {
+          "at": 0.14,
+          "show": 0.32,
+          "text": "تنزل القلابات، وتضبط عجلة الموازنة والخانق معاً حتى تطير الطائرة مستوية بالسرعة المطلوبة. ثم تترك العجلة.",
+          "text_en": "You lower the flaps and set the trim wheel and the throttle together until the airplane flies level at the wanted speed. Then you leave the trim wheel alone."
+        },
+        {
+          "at": 0.335,
+          "show": 0.608,
+          "text": "الخانق وحده يرسم الطريق: قدرة أقل فالنزول أشد، وقدرة أكثر فالنزول أخف. عجلة الموازنة لا تتحرك.",
+          "text_en": "The throttle alone draws the path: less power, a steeper descent; more power, a gentler one. The trim wheel does not move."
+        },
+        {
+          "at": 0.625,
+          "show": 0.77,
+          "text": "الخطأ عند التسوية: تغلق الخانق بحكم العادة، فيصغر سهم الهواء على الذيل، وينزل الأنف، وتلامس عجلة الأنف أولاً.",
+          "text_en": "The mistake in the flare: you close the throttle out of habit, the arrow of air on the tail shrinks, the nose drops, and the nosewheel touches first."
+        },
+        {
+          "at": 0.79,
+          "show": 0.93,
+          "text": "الصواب: تدير عجلة الموازنة نحو رفع الأنف، وتضبط القدرة معها ولا تغلقها. يكبر سهم الذيل، وتستوي الطائرة، وتلامس العجلتان الرئيسيتان.",
+          "text_en": "The right way: you turn the trim wheel toward nose-up and adjust the power with it, without closing it. The arrow on the tail grows, the airplane comes level, and the main wheels touch."
+        },
+        {
+          "at": 0.94,
+          "text": "بعد الملامسة فقط تغلق الخانق، فتنزل عجلة الأنف بهدوء.",
+          "text_en": "Only after the touchdown do you close the throttle, and the nosewheel comes down gently."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "الهبوط بلا رافع في 172S، بالترتيب",
+      "title_en": "Landing without elevator in the 172S, in order",
+      "items": [
+        "وازن على طيران مستوٍ بسرعة نحو {{fact:speed.no_elevator_trim}} والقلابات {{fact:flaps.setting_20}}، بالخانق وعجلة الموازنة معاً. ولا تنزل القلابات إلا تحت حد سرعتها.",
+        "بعد ذلك لا تلمس الموازنة. اضبط زاوية النزول بالقدرة وحدها.",
+        "عند التسوية أدر عجلة الموازنة نحو أقصى رفع للأنف، واضبط القدرة في الوقت نفسه، حتى تستوي الطائرة.",
+        "أغلق الخانق عند الملامسة، لا قبلها."
+      ],
+      "items_en": [
+        "Trim for level flight at about {{fact:speed.no_elevator_trim}} with flaps at {{fact:flaps.setting_20}}, using the throttle and the trim wheel together. Lower the flaps only below their speed limit.",
+        "After that do not touch the trim. Set the angle of the descent with power alone.",
+        "In the flare turn the trim wheel toward full nose-up and adjust the power at the same time, until the airplane is level.",
+        "Close the throttle at touchdown, not before it."
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: عجلة الموازنة ومؤشرها، والخانق، وذراع القلابات، وشريط السرعة",
+      "label_en": "Show in the cockpit: the trim wheel and its indicator, the throttle, the flap lever and the airspeed tape",
+      "panel": "nxi",
+      "hotspots": [
+        "trim_wheel_indicator",
+        "throttle",
+        "flap_lever_indicator",
+        "airspeed_tape"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "لماذا إغلاق الخانق هو الفخ؟",
+      "heading_en": "Why is closing the throttle the trap?",
+      "text": "في كل هبوط تعلمته تغلق الخانق وتسحب المقود. هنا لا مقود. وحين تقل القدرة يضعف الهواء الذي يدفع الذيل إلى الأسفل، فينزل الأنف وحده، وهو عكس ما رأيته في الدرس P211. قرب الأرض يعني ذلك أن عجلة الأنف قد تلامس قبل العجلتين الرئيسيتين، وقد عرفت ثمن هذا في الدرس P201.\n\nلذلك اختر مدرجاً طويلاً وعريضاً واقتراباً طويلاً مستقيماً، حتى تكفيك تغييرات صغيرة. وأخبر البرج مبكراً بما فقدته.",
+      "text_en": "In every landing you have learned, you close the throttle and pull the wheel. Here there is no wheel. When the power falls, the air that pushes the tail down gets weaker and the nose drops by itself, the opposite of what you saw in lesson P211. Near the ground this means that the nosewheel may touch before the main wheels, and you know the price of that from lesson P201.\n\nSo choose a long, wide runway and a long, straight approach, so that small changes are enough. And tell the tower early what you have lost."
+    },
+    {
+      "type": "check",
+      "q_ar": "أنت على الاقتراب بلا رافع، وترى أن الطائرة ستنزل قبل بداية المدرج. ماذا تحرك؟",
+      "q_en": "You are on the approach without an elevator and you see that the airplane will come down short of the runway. What do you move?",
+      "a_ar": "الخانق وحده: قدرة أكثر قليلاً، ثم تنتظر حتى يهدأ الأنف وترى الطريق الجديد. الموازنة تبقى كما هي، لأن تحريكها يغيّر السرعة التي تطير عليها الطائرة.",
+      "a_en": "Only the throttle: a little more power, then you wait until the nose settles and you see the new path. The trim stays as it is, because moving it changes the speed that the airplane flies at."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "إذا علقت الدفة، وقائمة طائرتك",
+      "title_en": "If the elevator jams, and your checklist",
+      "text": "دفة عالقة لا تتحرك ليست دفة حرة: لا يستطيع اللسان أن يقودها. تبقى القدرة والقلابات، وتأثيرهما محدود، والهبوط أصعب. في كل الأحوال قائمة الطائرة التي تطيرها هي الحكم. ولا تتدرب على شيء من هذا إلا مع مدرب، وعلى ارتفاع آمن.",
+      "text_en": "A jammed elevator that does not move is not a free one: the tab cannot drive it. Power and flaps remain, their effect is limited, and the landing is harder. In every case the checklist of the airplane you fly rules. Practise none of this without an instructor, and only at a safe altitude."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "سحب المقود بقوة مرة بعد مرة، والسرعة تضيع. تحريك الموازنة مع كل خطأ في الارتفاع. تغيير القدرة قبل أن يهدأ الأنف. إغلاق الخانق فوق المدرج بحكم العادة. والإقلاع من دون تحريك الأوامر إلى نهاياتها والنظر إلى الدفة (راجع الدرس P013).\n\nالخلاصة: الموازنة للسرعة، والقدرة للطريق. وعند التسوية فقط تعملان معاً: موازنة نحو رفع الأنف مع القدرة، ثم خانق مغلق بعد أن تلامس العجلات.",
+      "text_en": "Pulling the wheel hard again and again while the speed goes away. Moving the trim for every error in height. Changing the power before the nose has settled. Closing the throttle over the runway out of habit. And taking off without moving the controls to their stops and looking at the elevator (see lesson P013).\n\nIn summary: trim for the speed, power for the path. Only in the flare do they work together: trim toward nose-up along with the power, and then the throttle closed after the wheels touch."
+    }
+  ],
+  "key_terms": [
+    "elevator",
+    "trim_wheel",
+    "trim_tab",
+    "trim_actuator",
+    "horizontal_stabilizer",
+    "control_cable",
+    "throttle",
+    "pitch_attitude",
+    "flaps",
+    "flare",
+    "wheelbarrowing"
+  ],
+  "facts_used": [
+    "speed.no_elevator_trim",
+    "flaps.setting_20"
+  ],
+  "parts": [
+    "elevator",
+    "elevator_trim_tab",
+    "control_cable",
+    "trim_wheel_indicator"
+  ],
+  "cockpit": [
+    "trim_wheel_indicator",
+    "throttle",
+    "flap_lever_indicator",
+    "airspeed_tape"
+  ],
+  "quiz": [
+    {
+      "q_ar": "انفصلت دفة الارتفاع عن المقود وبقيت حرة. لماذا تبقى عجلة الموازنة مفيدة؟",
+      "q_en": "The elevator is disconnected from the control wheel and left free. Why is the trim wheel still useful?",
+      "choices_ar": [
+        "لأنها تحرك المثبت الأفقي كله",
+        "لأن لها كابلات أخرى تحرك لساناً يدفعه الهواء فيحرك الدفة",
+        "لأنها تعيد وصل الكابل المقطوع",
+        "لأنها تغيّر زاوية القلابات"
+      ],
+      "choices_en": [
+        "Because it moves the whole horizontal stabilizer",
+        "Because it has other cables that move a tab, and the air on the tab moves the elevator",
+        "Because it reconnects the broken cable",
+        "Because it changes the flap angle"
+      ],
+      "answer": 1,
+      "explain_ar": "طريق الموازنة منفصل عن طريق المقود، ولسانها يقود الدفة الحرة في حدود.",
+      "explain_en": "The route of the trim is separate from that of the wheel, and its tab drives the free elevator within limits."
+    },
+    {
+      "q_ar": "سحب المقود لا يفعل شيئاً، ودفعه ينزل الأنف. ماذا تفعل بالموازنة؟",
+      "q_en": "Pulling the wheel does nothing, and pushing it lowers the nose. What do you do with the trim?",
+      "choices_ar": [
+        "تتركها في الوسط",
+        "توازن كثيراً نحو خفض الأنف وتمسك بالسحب",
+        "تحركها ذهاباً وإياباً",
+        "توازن كثيراً نحو رفع الأنف وتمسك بالدفع"
+      ],
+      "choices_en": [
+        "Leave it in the middle",
+        "Trim a lot toward nose-down and hold by pulling",
+        "Move it back and forth",
+        "Trim a lot toward nose-up and hold by pushing"
+      ],
+      "answer": 3,
+      "explain_ar": "كابل الرفع مقطوع، فالموازنة ترفع الأنف ويدك تمسكه بالجهة التي بقيت تعمل.",
+      "explain_en": "The up cable is broken, so the trim raises the nose and your hand holds it on the side that still works."
+    },
+    {
+      "q_ar": "بلا رافع في 172S، بماذا تضبط زاوية النزول بعد أن وازنت؟",
+      "q_en": "Without an elevator in the 172S, what sets the angle of the descent once you have trimmed?",
+      "choices_ar": [
+        "بالقدرة وحدها",
+        "بعجلة الموازنة وحدها",
+        "بالقلابات وضعاً بعد وضع",
+        "بالدواستين"
+      ],
+      "choices_en": [
+        "Power alone",
+        "The trim wheel alone",
+        "The flaps, setting by setting",
+        "The pedals"
+      ],
+      "answer": 0,
+      "explain_ar": "كتاب المعلومات يطلب ترك الموازنة كما هي بعد ضبطها، وضبط الزاوية بالقدرة.",
+      "explain_en": "The information manual asks you to leave the trim as it is once set, and to set the angle with power."
+    },
+    {
+      "q_ar": "ما الخطر إذا أغلقت الخانق فوق المدرج قبل الملامسة؟",
+      "q_en": "What is the danger if you close the throttle over the runway before touchdown?",
+      "choices_ar": [
+        "ترتفع الطائرة من جديد",
+        "تتدحرج نحو اليسار",
+        "ينزل الأنف وقد تلامس عجلة الأنف أولاً",
+        "تتوقف الموازنة عن العمل"
+      ],
+      "choices_en": [
+        "The airplane climbs again",
+        "It rolls to the left",
+        "The nose drops and the nosewheel may touch first",
+        "The trim stops working"
+      ],
+      "answer": 2,
+      "explain_ar": "مع القدرة الأقل يضعف الدفع على الذيل إلى الأسفل، ولا مقود يعوضه.",
+      "explain_en": "With less power the downward push on the tail gets weaker, and there is no wheel to make up for it."
+    },
+    {
+      "q_ar": "زدت القدرة قليلاً فأخذ الأنف يرتفع وينزل. ما الصواب؟",
+      "q_en": "You add a little power and the nose starts to rise and fall. What is right?",
+      "choices_ar": [
+        "تلاحق كل حركة بالخانق",
+        "تنتظر حتى تصغر الحركة وحدها",
+        "تنزل القلابات كاملة",
+        "تغلق الخانق وتبدأ من جديد"
+      ],
+      "choices_en": [
+        "Chase every movement with the throttle",
+        "Wait until the motion shrinks by itself",
+        "Lower the flaps fully",
+        "Close the throttle and start again"
+      ],
+      "answer": 1,
+      "explain_ar": "الطائرة مستقرة، فتصغر الحركة مرة بعد مرة حتى تهدأ. ملاحقتها تكبّرها.",
+      "explain_en": "The airplane is stable, so the motion shrinks each time until it settles. Chasing it makes it bigger."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 18, Loss of Elevator Control, p. 18-11"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 3, Landing Without Elevator Control, pp. 3-15 and 3-16"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 3, Landing Without Elevator Control, p. 3-25"
+    },
+    {
+      "id": "IM",
+      "loc": "Section 7, Empennage, Flight Controls and Trim System, p. 7-6; Figure 7-1, p. 7-8"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 5, Longitudinal Stability, pp. 5-16 and 5-17"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation IX, Task C, p. 53"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "سرعة الموازنة نحو {{fact:speed.no_elevator_trim}} في الهبوط بلا رافع.",
+      "reason": "مقروءة في كتاب معلومات 172S (ص 3-15) وكتاب NAV III (ص 3-25)، وتنتظر مراجعة بشرية ومطابقة POH الطائرة."
+    },
+    {
+      "claim_ar": "مدرج طويل وعريض واقتراب طويل مستقيم لهذه الحالة.",
+      "reason": "نصيحة منطقية من طريقة الطيران بالقدرة؛ لا يذكرها AFH (ص 18-11) ولا كتاب 172S صراحة. تحتاج تأكيد مدرب."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-27"
+}

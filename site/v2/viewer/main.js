@@ -166,6 +166,7 @@ function boot() {
     const CUT = [...SHELL, mats.light_red, mats.light_green, mats.light_white, skinDark];
 
     // ---- selection, hover, labels
+    const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null;   // the flowing fuel line's own material (animations, below)
     const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let selected = null, hovered = null, veiled = false /* everything but the inside part chosen is faded (ghost, below) */;
     const tag = document.createElement("div"); tag.className = "vlabel"; tag.style.transitionProperty = "none"; /* its place is measured right after it is set: reduced motion gives every element a very short transition */ const labObj = new CSS2DObject(tag); labObj.center.set(0.5, 1.12); labObj.visible = false;   // the name stands over the part, not on it
     scene.add(labObj);
@@ -305,7 +306,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // what stands clear of the parts asked for, in the aircraft as it is put together: faded round them it would only be in the way, so it is not drawn
     function clear(g, gs) { if (!boxes) { if (mode.explode || tweens.size) return false; boxes = new Map(Object.values(P).map((x) => [x, ownBox(x)])); }
       const b = boxes.get(g); return !b.isEmpty() && !gs.some((x) => { const w = boxes.get(x); return w.isEmpty() || w.clone().expandByScalar(Math.max(0.3, 0.5 * w.getSize(new THREE.Vector3()).length())).intersectsBox(b); }); }
-    function show() { if (veiled !== around()) ghost(); const all = Object.values(P), iso = mode.iso ? P[mode.iso] : null, isoLab = iso && under(iso, eng);
+    function show() { if (veiled !== around()) ghost();
+      if (fuelMat) { const off = veiled && !solid(fuelLine); fuelMat.transparent = off; fuelMat.opacity = off ? 0.12 : 1; fuelMat.depthWrite = !off; }   // it cannot wear a light, so it fades by itself
+      const all = Object.values(P), iso = mode.iso ? P[mode.iso] : null, isoLab = iso && under(iso, eng);
       const inWanted = (g) => (mode.inside && CABIN_IN.has(g.userData.part_id)) || (mode.cut ? true : mode.system ? g.userData.system === mode.system : mode.xray ? true : rest(g));
       const on = new Set(all.filter((g) => !g.userData.internal || inWanted(g))); if (veiled) { const gs = [selected, ...linked].filter(Boolean); for (const g of [...on]) if (g.userData.internal && clear(g, gs)) on.delete(g); }
       if (selected) on.add(selected); for (const g of linked) on.add(g);   // the part chosen always shows, and so do the parts of a tour step or of a lesson link
@@ -349,7 +352,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const level0 = () => { AIL.concat(FLP).forEach((x) => (x.rotation.z = 0)); ELV.rotation.z = 0; RUD.rotation.y = 0; };   // the control surfaces back to neutral, when «play» stops by its button or by reset
     const flowPts = new THREE.BufferGeometry(), FN = 260, fp = new Float32Array(FN * 3); for (let i = 0; i < FN; i++) { fp[i * 3] = 4 - Math.random() * 11; fp[i * 3 + 1] = 0.4 + Math.random() * 2.4; fp[i * 3 + 2] = (Math.random() - 0.5) * 12; }
     flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow); notAircraft.push(flow);
-    const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null; if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
+    if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
     // the turning propeller: at speed the two blades are a faint disc (drawn once on a canvas: denser toward the hub, the painted tips a ring)
     const blades = ["propeller_blades", "propeller_tips"].map((n) => M.groups.prop.getObjectByName(n)); let disc = null;

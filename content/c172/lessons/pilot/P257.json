@@ -1,0 +1,348 @@
+{
+ "id": "P257",
+ "track": "pilot",
+ "section": 1,
+ "module": "P26",
+ "order": 257,
+ "title_ar": "انفتاح الباب أثناء الطيران",
+ "title_en": "A door opens in flight",
+ "acs": [
+  "IX.C",
+  "II.B"
+ ],
+ "level": "beginner",
+ "duration_min": 13,
+ "objectives_ar": [
+  "أن يصف ما يفعله الباب حين ينفتح في الطيران، ولماذا لا يبقى مفتوحاً على آخره.",
+  "أن يشرح لماذا يأتي الخطر من انشغال الطيار، لا من الباب.",
+  "أن يكمل الصعود والدائرة والهبوط كما في أي رحلة، والباب متروك والأحزمة مربوطة.",
+  "أن يقارن بين نصيحة AFH وطريقة دليل 172S، ويعرف متى يترك الباب.",
+  "أن يميّز على المقبض الداخلي بين CLOSE وLOCK قبل كل إقلاع."
+ ],
+ "objectives_en": [
+  "Describe what the door does when it opens in flight, and why it does not stay wide open.",
+  "Explain why the danger comes from the pilot's distraction and not from the door.",
+  "Complete the climb, the pattern and the landing as on any flight, with the door left alone and the belts fastened.",
+  "Compare the advice of the AFH with the method in the 172S manual, and know when to leave the door alone.",
+  "Tell CLOSE from LOCK on the inside handle before every takeoff."
+ ],
+ "summary_ar": "صوت قوي وهواء وضجيج، والطائرة ما زالت تطير كما كانت. هنا ترى ما يفعله الباب المفتوح حقاً، ولماذا يخطئ الطيارون بعده، وكيف تكمل دائرة عادية وهبوطاً عادياً، وكيف تمنع ذلك كله بنظرة إلى المقبض.",
+ "summary_en": "A bang, a rush of air and noise, and the airplane still flies as before. Here you see what an open door really does, why pilots make mistakes after it, how to fly a normal pattern and a normal landing, and how one look at the handle prevents all of it.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "طِر بالطائرة أولاً، ثم فكّر في الباب. في هذه الجملة أهم ما في الدرس.\n\nارتفعت العجلات للتو. فجأة يدوّي صوت قوي إلى يمينك، ويدخل الهواء، ويعلو الضجيج حتى يضيع كلام الراكب. الصوت المفاجئ يوقف التفكير لحظة، وتسمى هذه ردة فعل الفزع (Startle response). ينظر الطيار إلى الباب ويمد يده إليه، فتبقى الطائرة بلا طيار قرب الأرض. الطائرة سليمة، والخطر بدأ من تلك النظرة.\n\nالدرس P018 ذكر الباب المفتوح في فقرة واحدة. هنا ننظر إليه عن قرب: ماذا يفعل الباب، وماذا تفعل أنت، ومتى تغلقه. والحكم دائماً لقائمة الطائرة التي تطير بها، ولا تتدرب على ذلك إلا مع مدرب.",
+   "text_en": "Fly the airplane first, and then think about the door. The most important part of this lesson is in that sentence.\n\nThe wheels have just left the ground. Suddenly there is a bang on your right, air comes in, and the noise grows until you cannot hear your passenger. A sudden noise stops your thinking for a moment, and this is called the startle response. The pilot looks at the door and reaches for it, and the airplane is left without a pilot near the ground. The airplane is sound, and the danger began with that look.\n\nLesson P018 mentioned the open door in one paragraph. Here we look at it closely: what the door does, what you do, and when you close it. The checklist of the airplane you fly always rules, and you practice this only with an instructor."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل الباب؟",
+   "heading_en": "What does the door do?",
+   "text": "مفصلات باب السيسنا 172S على حافته الأمامية، والمقبض قرب حافته الخلفية. فإذا أفلت مزلاج الباب (Door latch) انفتح من الخلف. ينفتح بضربة قوية، لكنه لا يبقى مفتوحاً على آخره. الهواء القادم من الأمام يدفعه نحو إطاره، فيستقر شبه مغلق، وبينه وبين الجسم شق.\n\nمن هذا الشق يأتي كل ما يخيف: ضجيج مستمر، وهواء في المقصورة، وربما ارتجاج (Buffet). وقد تميل الطائرة قليلاً أو ينحرف أنفها، فتصحح ذلك بالمقود والدواسات. أما الجناح فيرفع كما كان، والمحرك يدفع كما كان. ويقول AFH إن باب المقصورة المفتوح نادراً ما يمس قدرة طائرة خفيفة على الطيران.",
+   "text_en": "The hinges of the Cessna 172S door are on its front edge, and the handle is near its rear edge. So when the door latch lets go, the door opens from the rear. It opens with a bang, but it does not stay wide open. The air coming from the front pushes it toward its frame, and it settles almost closed, with a gap between it and the fuselage.\n\nEverything frightening comes from this gap: steady noise, air in the cabin, and perhaps a buffet. The airplane may roll a little or its nose may swing, and you correct that with the wheel and the pedals. But the wing lifts as before, and the engine pulls as before. The AFH says that an open cabin door seldom harms a light airplane's ability to fly."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "door_ajar",
+   "caption": "المقصورة من فوق: الباب ينفتح، والهواء يرده، والطائرة تنتظر طيارها",
+   "caption_en": "The cabin from above: the door opens, the air returns it, and the airplane waits for its pilot",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "قبل الإقلاع يبدو الباب الأيمن مغلقاً. لكن مقبضه قائم على CLOSE، ولم يصل إلى LOCK. ومفصلته في الأمام.",
+     "text_en": "Before takeoff the right door looks closed. But its handle stands at CLOSE and has not reached LOCK. Its hinge is at the front."
+    },
+    {
+     "at": 0.17,
+     "show": 0.35,
+     "text": "ينفتح بضربة، ثم يدفعه الهواء نحو إطاره فيبقى شق وضجيج. ومن الخلف ترى الطائرة تهتز لحظة وتكمل صعودها.",
+     "text_en": "It bangs open, and then the air pushes it toward its frame, leaving a gap and noise. From behind you see the airplane rock for a moment and continue its climb."
+    },
+    {
+     "at": 0.4,
+     "show": 0.55,
+     "text": "الآن الخطأ: فك حزامه ومد يده إلى الباب، فمال المقود معه. الباب لم يتغير، والطائرة هي التي تميل وتهبط.",
+     "text_en": "Now the mistake: he undid his belt and reached for the door, and the wheel turned with him. The door has not changed; it is the airplane that banks and sinks."
+    },
+    {
+     "at": 0.58,
+     "show": 0.79,
+     "text": "الصواب: اليدان على المقود، والحزام مربوط، والباب متروك. دائرة عادية كاملة، لا رجوع مستعجل بمنعطف حاد قرب الأرض.",
+     "text_en": "The right way: both hands on the wheel, the belt fastened, the door left alone. A complete normal pattern, not a hurried return with a steep turn near the ground."
+    },
+    {
+     "at": 0.83,
+     "show": 0.985,
+     "text": "توقفت على الأرض. افتح الباب، وأغلقه جيداً، وادفع المقبض إلى الأمام حتى LOCK. هذا ما كان ناقصاً.",
+     "text_en": "You have stopped on the ground. Open the door, close it properly, and push the handle forward to LOCK. This is what was missing."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "من باب مفتوح إلى حادث",
+   "heading_en": "From an open door to an accident",
+   "text": "يكتب AFH أن الحوادث لا يكاد يسببها الباب المفتوح نفسه. يسببها طيار انشغل بالباب، أو فقد السيطرة على طائرته. ويذكر الكتاب أيضاً طائرات ضاعت لأن طيارها شغله باب أمتعة مفتوح، والحجرة فارغة.\n\nوهذه ثلاثة طرق من الباب إلى الحادث:\n\n• يمد جسمه نحو الباب ويفك حزامه، فتتحرك يده الأخرى على المقود، وتميل الطائرة وتنقص السرعة وهو لا يرى.\n• يستعجل النزول، فينعطف بشدة على ارتفاع قليل. والمنعطف الحاد يرفع سرعة الانهيار (راجع الدرس P209).\n• يشغله الصوت، فينسى بنداً من قائمة الهبوط.",
+   "text_en": "The AFH writes that accidents are almost never caused by the open door itself. They are caused by a pilot who was busy with the door, or who lost control of his airplane. The book also mentions airplanes that were lost because an open baggage door distracted the pilot, with the compartment empty.\n\nThese are three roads from the door to the accident:\n\n• He leans toward the door and undoes his belt, so his other hand moves the wheel, and the airplane banks and slows while he is not looking.\n• He hurries to get down, so he turns steeply at low height. A steep turn raises the stall speed (see lesson P209).\n• The noise keeps him busy, and he forgets an item of the landing checklist."
+  },
+  {
+   "type": "steps",
+   "title": "إذا انفتح الباب بعد الإقلاع",
+   "title_en": "If the door opens after liftoff",
+   "items": [
+    "طِر: الوضع والسرعة أولاً، وعيناك إلى الأمام.",
+    "أكمل الصعود إلى ارتفاع دائرة المطار المعتاد. لا تستدر راجعاً إلى المدرج.",
+    "أبقِ حزام الأمان وحزام الكتف مربوطين، واترك الباب كما هو.",
+    "تجاهل الضجيج والاهتزاز، ولا تستعجل. طِر دائرة عادية بأضلاعها كلها.",
+    "أنجز قائمة الهبوط بنداً بنداً، ولا تقفز فوق شيء.",
+    "اهبط هبوطاً عادياً. وبعد أن تتوقف على الأرض، أغلق الباب وأقفله."
+   ],
+   "items_en": [
+    "Fly: attitude and speed first, with your eyes ahead.",
+    "Complete the climb to the normal traffic pattern altitude. Do not turn back to the runway.",
+    "Keep the seat belt and the shoulder harness fastened, and leave the door as it is.",
+    "Ignore the noise and the vibration, and do not hurry. Fly a normal pattern with all its legs.",
+    "Do the landing checklist item by item, and skip nothing.",
+    "Make a normal landing. Once you have stopped on the ground, close the door and lock it."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يقول دليل 172S؟",
+   "heading_en": "What does the 172S manual say?",
+   "text": "يقول الدليل إن انفتاح باب لم يُغلق جيداً لا يعني أن الهبوط صار واجباً. ويصف طريقة لإغلاقه في الجو: وازن الطائرة عند نحو {{fact:door.trim_speed}}، ثم ادفع الباب إلى الخارج دفعة قصيرة خفيفة، ثم أغلقه بقوة وأقفله.\n\nهنا يختلف المصدران: AFH يقول اتركه حتى الأرض، والدليل يشرح كيف تغلقه في الجو. لكنهما يتفقان على الأساس: الباب ليس حالة طوارئ، والطائرة قبل الباب.\n\nفمتى تترك الباب؟ في الإقلاع والصعود والدائرة والاقتراب، دائماً. وطريقة الدليل تحتاج إلى طائرة موازَنة على ارتفاع مريح، وإلى باب تبلغه وحزامك مربوط. إذا نقص شيء من ذلك فاترك الباب واهبط هبوطاً عادياً. وما دمت طالباً، فاترك الباب ما لم يكن مدربك معك.\n\nولا تحاول أن تحركه بالانزلاق الجانبي (Sideslip). الهواء القادم من الجنب قد يفتحه أكثر.",
+   "text_en": "The manual says that the opening of a door that was not closed properly does not mean that you now have to land. It describes a way to close it in the air: trim the airplane at about {{fact:door.trim_speed}}, then push the door outward with a short light push, and then close it firmly and lock it.\n\nHere the two sources differ: the AFH says to leave it until you are on the ground, and the manual explains how to close it in the air. But they agree on the basis: the door is not an emergency, and the airplane comes before the door.\n\nSo when do you leave the door alone? In the takeoff, the climb, the pattern and the approach, always. The manual's method needs a trimmed airplane at a comfortable height, and a door that you can reach with your belt fastened. If any of this is missing, leave the door alone and make a normal landing. As long as you are a student, leave the door alone unless your instructor is with you.\n\nDo not try to move it with a sideslip. Air coming from the side may open it wider."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تفك حزامك من أجل باب",
+   "title_en": "Never undo your belt for a door",
+   "text": "الحزام يبقيك في مقعدك وأمام المقود. والباب المفتوح يستطيع أن ينتظر حتى الأرض، أما الطائرة فلا تنتظر. وهذا ينطبق على الراكب أيضاً: لا يلمس الباب ولا يفك حزامه.",
+   "text_en": "The belt keeps you in your seat and in front of the wheel. The open door can wait until you are on the ground, but the airplane cannot wait. This goes for the passenger too: he does not touch the door or undo his belt."
+  },
+  {
+   "type": "text",
+   "heading": "كلمة واحدة تمنعه: LOCK",
+   "heading_en": "One word prevents it: LOCK",
+   "text": "للمقبض الداخلي في 172S ثلاثة أوضاع مكتوبة عند قاعدته: OPEN وCLOSE وLOCK. في وضع CLOSE يقف المقبض إلى الأعلى، ونابض يعيده إليه. الباب هنا مغلق، لكنه غير مقفل. ادفع المقبض إلى الأمام حتى يستوي مع مسند الذراع: هذا هو LOCK.\n\nالبابان مغلقان ومقفلان بند في قائمة ما قبل الإقلاع. ولا تكتفِ بكلمة الراكب: انظر إلى مقبضه، ثم ادفع الباب بيدك. وقل له قبل التشغيل ماذا يفعل إن انفتح (راجع الدرس P192).\n\nأما نافذة الباب فأمرها أهون: الدليل يسمح بفتحها في الطيران حتى {{fact:speed.windows_open_max}}. وباب الأمتعة لا تبلغه من مقعدك، فقاعدته واحدة: طِر واهبط هبوطاً عادياً.",
+   "text_en": "The inside handle of the 172S has three positions, written at its base: OPEN, CLOSE and LOCK. In CLOSE the handle stands up, and a spring returns it there. The door is then closed but not locked. Push the handle forward until it is flush with the arm rest: this is LOCK.\n\nBoth doors closed and locked is an item of the before-takeoff checklist. Do not settle for the passenger's word: look at his handle, and then push the door with your hand. Before you start the engine, tell him what to do if it opens (see lesson P192).\n\nThe door window is a smaller matter: the manual allows it to be opened in flight up to {{fact:speed.windows_open_max}}. You cannot reach the baggage door from your seat, so it has only one rule: fly, and make a normal landing."
+  },
+  {
+   "type": "show3d",
+   "label": "على المجسّم: باب المقصورة، ومفصلاته الأمامية، ومقبضه الداخلي، ونافذته",
+   "label_en": "On the model: the cabin door, its front hinges, its inside handle and its window",
+   "parts": [
+    "cabin_door",
+    "door_hinge",
+    "door_handle_interior",
+    "door_window"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "ما تنظر إليه بدل الباب: السرعة، والارتفاع، وعجلة الموازنة",
+   "label_en": "What you look at instead of the door: the airspeed, the altitude and the trim wheel",
+   "panel": "nxi",
+   "hotspots": [
+    "airspeed_tape",
+    "altitude_tape",
+    "trim_wheel_indicator"
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أنت على الضلع الموازي للمدرج والباب الأيمن شبه مفتوح. الراكب يمد يده إليه ويريد أن يفك حزامه. ماذا تقول، وماذا تفعل؟",
+   "q_en": "You are on the downwind leg with the right door almost closed but not shut. The passenger reaches for it and wants to undo his belt. What do you say, and what do you do?",
+   "a_ar": "أقول بهدوء: اترك الباب وأبقِ حزامك مربوطاً، سنهبط هبوطاً عادياً. ثم أعود إلى السرعة والارتفاع، وأكمل قائمة الهبوط وأضلاع الدائرة كلها. نغلق الباب بعد أن نتوقف.",
+   "a_en": "I say calmly: leave the door and keep your belt fastened, we will make a normal landing. Then I go back to the speed and the altitude, and I complete the landing checklist and all the legs of the pattern. We close the door after we have stopped."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "أخطاء شائعة",
+   "title_en": "Common mistakes",
+   "text": "• النظر إلى الباب والطائرة تصعد قرب الأرض.\n• الرجوع إلى المدرج بمنعطف حاد كأن في الطائرة حريقاً.\n• نسيان بنود الهبوط لأن الضجيج يملأ الرأس.\n• الاطمئنان إلى باب مغلق، ومقبضه في CLOSE لا في LOCK.\n• محاولة طريقة الإغلاق في الجو والطالب وحده في الدائرة.",
+   "text_en": "• Looking at the door while the airplane climbs near the ground.\n• Turning back to the runway steeply, as if the airplane were on fire.\n• Forgetting landing items because the noise fills your head.\n• Trusting a door that is shut, with its handle in CLOSE and not in LOCK.\n• Trying the method of closing it in the air when the student is alone in the pattern."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الباب المفتوح صوت وهواء، والطائرة تطير. دفعه الهواء حتى كاد يُغلق، فاتركه. أبقِ الأحزمة مربوطة، وأكمل الصعود والدائرة وقائمة الهبوط، واهبط كما تهبط كل يوم، ثم أغلقه على الأرض. وقبل الإقلاع القادم انظر إلى المقبض: LOCK.",
+   "text_en": "An open door is noise and air, and the airplane flies on. The air has pushed it almost shut, so leave it alone. Keep the belts fastened, complete the climb, the pattern and the landing checklist, land as you land every day, and then close it on the ground. Before the next takeoff look at the handle: LOCK."
+  }
+ ],
+ "key_terms": [
+  "door_latch",
+  "buffet",
+  "shoulder_harness",
+  "safety_belt",
+  "traffic_pattern",
+  "trim_wheel",
+  "startle_response"
+ ],
+ "facts_used": [
+  "door.trim_speed",
+  "speed.windows_open_max"
+ ],
+ "parts": [
+  "cabin_door",
+  "door_handle_interior",
+  "door_hinge",
+  "door_window",
+  "safety_belts",
+  "baggage_door"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "altitude_tape",
+  "trim_wheel_indicator"
+ ],
+ "quiz": [
+  {
+   "q_ar": "انفتح الباب بعد الإقلاع بضربة قوية. ماذا يفعل بعدها عادة؟",
+   "q_en": "The door bangs open after takeoff. What does it usually do next?",
+   "choices_ar": [
+    "ينخلع ويضرب الذيل",
+    "يبقى مفتوحاً على آخره حتى الهبوط",
+    "يستقر شبه مغلق لأن الهواء يدفعه نحو إطاره",
+    "ينغلق ويقفل وحده"
+   ],
+   "choices_en": [
+    "It tears off and strikes the tail",
+    "It stays wide open until the landing",
+    "It settles almost closed, because the air pushes it toward its frame",
+    "It closes and locks by itself"
+   ],
+   "answer": 2,
+   "explain_ar": "المفصلات في الأمام، فالهواء القادم من الأمام يرد الباب نحو إطاره ويبقى شق.",
+   "explain_en": "The hinges are at the front, so the air from the front returns the door toward its frame, and a gap remains."
+  },
+  {
+   "q_ar": "ما أول عمل بعد أن ينفتح الباب في الصعود الأول؟",
+   "q_en": "What is the first action when the door opens in the first climb?",
+   "choices_ar": [
+    "مد اليد لإمساك الباب",
+    "تثبيت الوضع والسرعة ومتابعة الصعود",
+    "الانعطاف فوراً نحو المدرج",
+    "إطفاء المحرك ليقل الضجيج"
+   ],
+   "choices_en": [
+    "Reaching out to hold the door",
+    "Holding the attitude and the speed and continuing the climb",
+    "Turning at once toward the runway",
+    "Shutting the engine down to reduce the noise"
+   ],
+   "answer": 1,
+   "explain_ar": "الطائرة تطير كما كانت. ما يهددها هو أن يتركها طيارها قرب الأرض.",
+   "explain_en": "The airplane flies as before. What threatens it is a pilot who leaves it near the ground."
+  },
+  {
+   "q_ar": "لماذا يُعد الاستعجال في الهبوط خطراً هنا؟",
+   "q_en": "Why is hurrying to land dangerous here?",
+   "choices_ar": [
+    "لأنه يقود إلى منعطفات حادة على ارتفاع قليل وإلى نسيان بنود القائمة",
+    "لأن الباب ينخلع في المنعطفات",
+    "لأن المحرك يسخن",
+    "لأن برج المراقبة يمنعه"
+   ],
+   "choices_en": [
+    "Because it leads to steep turns at low height and to forgotten checklist items",
+    "Because the door tears off in turns",
+    "Because the engine overheats",
+    "Because the control tower forbids it"
+   ],
+   "answer": 0,
+   "explain_ar": "لا شيء يستدعي العجلة. الدائرة العادية هي أقصر طريق آمن.",
+   "explain_en": "Nothing calls for haste. The normal pattern is the shortest safe way."
+  },
+  {
+   "q_ar": "قبل الإقلاع ترى مقبض باب الراكب قائماً إلى الأعلى. ما معنى ذلك؟",
+   "q_en": "Before takeoff you see the handle of the passenger's door standing up. What does that mean?",
+   "choices_ar": [
+    "الباب مقفل وجاهز",
+    "الباب مفتوح تماماً",
+    "المقبض مكسور ويجب إلغاء الرحلة",
+    "الباب مغلق لكنه غير مقفل، ويجب دفع المقبض إلى الأمام حتى LOCK"
+   ],
+   "choices_en": [
+    "The door is locked and ready",
+    "The door is fully open",
+    "The handle is broken and the flight must be cancelled",
+    "The door is closed but not locked, and the handle must be pushed forward to LOCK"
+   ],
+   "answer": 3,
+   "explain_ar": "الوضع القائم هو CLOSE. أما LOCK فالمقبض فيه مستوٍ مع مسند الذراع.",
+   "explain_en": "The upright position is CLOSE. In LOCK the handle is flush with the arm rest."
+  },
+  {
+   "q_ar": "ماذا يقول دليل 172S عن باب انفتح في الجو لأنه لم يُغلق جيداً؟",
+   "q_en": "What does the 172S manual say about a door that opened in the air because it was not closed properly?",
+   "choices_ar": [
+    "يجب الهبوط في أقرب حقل",
+    "يجب فك الحزام وإغلاقه فوراً",
+    "لا يعني وحده أن الهبوط واجب، ويصف طريقة لإغلاقه والطائرة موازَنة",
+    "يجب فتح الباب الآخر ليتعادل الهواء"
+   ],
+   "choices_en": [
+    "You must land in the nearest field",
+    "You must undo the belt and close it at once",
+    "It does not by itself mean that you have to land, and it describes a way to close it with the airplane trimmed",
+    "You must open the other door to balance the air"
+   ],
+   "answer": 2,
+   "explain_ar": "ومع ذلك فالطالب يترك الباب ويهبط هبوطاً عادياً، كما ينصح AFH.",
+   "explain_en": "Even so, a student leaves the door alone and makes a normal landing, as the AFH advises."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AFH",
+   "loc": "Chapter 18, Door Opening In-Flight, p. 18-17"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 13, Nose Baggage Compartment, p. 13-9 (pilots distracted by an open baggage door)"
+  },
+  {
+   "id": "ACS",
+   "loc": "Area of Operation IX, Task C, K5 (inadvertent door or window opening), R2 (distractions) and R4 (startle response), p. 53"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Entrance Doors and Cabin Windows, pp. 7-26 to 7-27; Section 4, Before Takeoff, item 4, p. 4-16 (facts only)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Entrance Doors and Cabin Windows, pp. 7-17 to 7-18 (facts only)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "إغلاق الباب في الجو: الدليل يصف له طريقة، وAFH يقول اتركه حتى الأرض.",
+   "reason": "المصدران مختلفان (NAV3-IM ص 7-26 وAFH ص 18-17). نقلنا القولين، وقاعدة «اتركه ما دمت طالباً، وفي الإقلاع والدائرة والاقتراب دائماً» جمع تعليمي منا ينتظر مراجعة مدرب."
+  },
+  {
+   "claim_ar": "سرعة الموازنة التي يذكرها الدليل قبل إغلاق الباب.",
+   "reason": "مقروءة من NAV3-IM ص 7-26 ومطابقة لـIM ص 7-18، وتنتظر تأكيد مراجع بشري."
+  },
+  {
+   "claim_ar": "الهواء القادم من الجنب قد يفتح الباب أكثر.",
+   "reason": "AFH ص 18-17 يقول إن الانزلاق نحو الباب يفتحه والانزلاق بعيداً عنه يغلقه، والمنطق الفيزيائي لباب مفصلاته في الأمام يبدو عكس ذلك. لذلك لم نذكر الجهة، وتركنا التأكيد لمراجع."
+  },
+  {
+   "claim_ar": "الهواء القادم من الأمام هو ما يرد الباب نحو إطاره.",
+   "reason": "AFH يقول إن الأبواب تستقر شبه مغلقة، ومكان المفصلات من بطاقة القطعة؛ والربط بينهما شرح منا."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
