@@ -1,0 +1,339 @@
+{
+  "id": "P214",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 214,
+  "title_ar": "الغوص الحلزوني",
+  "title_en": "The spiral dive",
+  "acs": [
+    "VII.D",
+    "VIII.E"
+  ],
+  "level": "advanced",
+  "duration_min": 13,
+  "objectives_ar": [
+    "أن يفرق بين النزول الحلزوني والدوران اللولبي من السرعة.",
+    "أن يشرح لماذا يزيد السحب المبكر الأمر سوءاً.",
+    "أن يرتب خطوات الخروج الخمس ويذكر سبب كل واحدة.",
+    "أن يذكر كيف يبدأ النزول الحلزوني دون أن يشعر به الطيار."
+  ],
+  "objectives_en": [
+    "Tell a spiral dive from a spin by the speed.",
+    "Explain why an early pull makes it worse.",
+    "Put the five recovery steps in order and give the reason for each.",
+    "Say how a spiral dive begins without the pilot feeling it."
+  ],
+  "summary_ar": "كيف تفرق بين النزول الحلزوني والدوران اللولبي من نظرة واحدة إلى السرعة، ولماذا يزيد السحب المبكر الحمل على السيسنا 172S، وما خطوات الخروج الخمس بترتيبها.",
+  "summary_en": "How to tell a spiral dive from a spin with one look at the speed, why an early pull adds load on the Cessna 172S, and the five steps of the recovery in their order.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "الأنف منخفض، والعالم يدور، والارتفاع يهرب. قد تكون في دوران لولبي (Spin)، وقد تكون في نزول حلزوني (Spiral dive)، ويسمى أيضاً الغوص الحلزوني. من بعيد يتشابهان، لكن أولهما انهيار والثاني طيران سريع جداً. وعلاج الأول لا يصلح للثاني.\n\nميّزنا بينهما بفقرة واحدة في الدرس P017. هنا نضعهما جنباً إلى جنب، ثم نخرج من الثاني خطوة خطوة.",
+      "text_en": "The nose is low, the world is turning, and the height is running away. You may be in a spin, or you may be in a spiral dive. From a distance they look alike, but the first is a stall and the second is very fast flight. The cure for the first does not suit the second.\n\nLesson P017 told them apart in one paragraph. Here we put them side by side, and then we come out of the second step by step."
+    },
+    {
+      "type": "text",
+      "heading": "سؤال واحد يفصل بينهما",
+      "heading_en": "One question separates them",
+      "text": "مؤشر الانعطاف لا يحسم: هو يُظهر انعطافاً في الحالتين. والارتفاع ينقص في الحالتين. انظر إلى السرعة.\n\nفي الدوران اللولبي الجناح منهار، فتبقى السرعة قليلة، قريبة من سرعة الانهيار، ولا تزداد. وفي 172S سرعة الانهيار والقلابات مرفوعة {{fact:speed.vs_kias_flaps0}}.\n\nفي النزول الحلزوني الجناح يعمل، والطائرة تتسارع في دائرة تضيق. ترى المؤشر يصعد نحو القوس الأصفر ثم الخط الأحمر عند {{fact:speed.vne}}، ويعلو صوت الهواء، ويضغطك المقعد لأن معامل الحمل (Load factor) يزداد.",
+      "text_en": "The turn indicator does not decide it: it shows a turn in both cases. The altitude falls in both cases. Look at the speed.\n\nIn a spin the wing is stalled, so the speed stays low, close to the stall speed, and does not grow. In the 172S the stall speed with flaps up is {{fact:speed.vs_kias_flaps0}}.\n\nIn a spiral dive the wing is working, and the airplane accelerates in a circle that gets tighter. You see the pointer climb toward the yellow arc and then the red line at {{fact:speed.vne}}, the sound of the air grows, and the seat presses you because the load factor is increasing."
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: شريط السرعة، ومؤشر الموقف، ومؤشر الوضع الأفقي، وشريط الارتفاع",
+      "label_en": "Show in the cockpit: the airspeed tape, the attitude indicator, the horizontal situation indicator and the altitude tape",
+      "panel": "nxi",
+      "hotspots": [
+        "airspeed_tape",
+        "attitude",
+        "hsi",
+        "altitude_tape"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "كيف يبدأ؟",
+      "heading_en": "How does it begin?",
+      "text": "يبدأ بهدوء. أغلبه يحدث حين يدخل طيار غيماً أو غباراً بلا قصد، ويصدق إحساسه بدل أجهزته (راجع الدرس P183). ميلان صغير، وأنف أخفض بقليل، ولا يشعر بشيء. قد يكون أول إنذار هو ارتفاع صوت الهواء.\n\nوتساعده طبيعة الطائرة. أغلب الطائرات مصممة بشيء من عدم الاستقرار الحلزوني (Spiral instability): إذا مال جناح ولم يصححه أحد، يزداد الميلان ببطء وينزل الأنف. لذلك لا تترك المقود بلا مراقبة، ولو كانت الطائرة موازنة.",
+      "text_en": "It begins quietly. Most cases happen when a pilot enters cloud or dust without meaning to, and trusts his feeling instead of his instruments (see lesson P183). A small bank, a nose slightly lower, and he feels nothing. The first warning may be the rising sound of the air.\n\nThe nature of the airplane helps it along. Most airplanes are designed with some spiral instability: if a wing drops and nobody corrects it, the bank slowly grows and the nose goes down. So do not leave the wheel unwatched, even when the airplane is trimmed."
+    },
+    {
+      "type": "text",
+      "heading": "الفخ: أن تسحب أولاً",
+      "heading_en": "The trap: pulling first",
+      "text": "ترى الأنف منخفضاً فتسحب. لكن رفع الجناح مائل معه، فسحبك يشد الطائرة إلى داخل الدائرة أكثر مما يرفع أنفها. تضيق الدائرة، ويقفز معامل الحمل، ويستمر النزول.\n\nوأسوأ منه أن تسحب وتسوّي الجناحين في الوقت نفسه. حد الهيكل يُتجاوز بسهولة أكبر حين يجتمع السحب مع الدوران حول المحور الطولي. وحد السيسنا في الفئة العادية والقلابات مرفوعة {{fact:load.normal_pos_flaps_up}}.",
+      "text_en": "You see the nose low, so you pull. But the lift of the wing is tilted together with the wing, so your pull drags the airplane into the circle more than it raises the nose. The circle tightens, the load factor jumps, and the descent goes on.\n\nWorse still is pulling and leveling the wings at the same time. The limit of the structure is passed more easily when a pull is combined with a roll. The limit of the Cessna in the normal category with flaps up is {{fact:load.normal_pos_flaps_up}}."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "spin_or_spiral",
+      "caption": "متشابهان من بعيد، ومختلفان على مؤشر السرعة",
+      "caption_en": "Alike from a distance, different on the speed indicator",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.17,
+          "text": "الطائرتان تدوران إلى اليسار وتنزلان، ومؤشر الانعطاف يقول الشيء نفسه للاثنتين. لا يكفي لتعرف أيهما طائرتك.",
+          "text_en": "Both airplanes turn left and descend, and the turn indicator says the same thing in both. That is not enough to know which one is yours."
+        },
+        {
+          "at": 0.19,
+          "show": 0.345,
+          "text": "انظر إلى السرعة: في الدوران اللولبي قليلة ولا تتحرك، وفي النزول الحلزوني تزداد نحو الخط الأحمر.",
+          "text_en": "Look at the speed: in the spin it is low and does not move, and in the spiral dive it grows toward the red line."
+        },
+        {
+          "at": 0.395,
+          "show": 0.55,
+          "text": "الخطأ: يسحب والجناحان مائلان. تضيق الدائرة ويصعد الحمل، والأنف يبقى منخفضاً.",
+          "text_en": "The mistake: he pulls with the wings banked. The circle tightens, the load climbs, and the nose stays low."
+        },
+        {
+          "at": 0.565,
+          "show": 0.675,
+          "text": "أولاً الخانق إلى الخمول. ثانياً دفعة صغيرة للمقود: ينزل الحمل وتتسع الدائرة.",
+          "text_en": "First, throttle to idle. Second, a small push on the wheel: the load comes down and the circle opens."
+        },
+        {
+          "at": 0.69,
+          "show": 0.79,
+          "text": "ثالثاً تسوية الجناحين تماماً، والأنف ما زال منخفضاً. لا سحب بعد.",
+          "text_en": "Third, roll the wings completely level while the nose is still low. No pull yet."
+        },
+        {
+          "at": 0.8,
+          "text": "رابعاً رفع الأنف بلطف، فتنقص السرعة. وخامساً قدرة الصعود حين تستقر السرعة.",
+          "text_en": "Fourth, raise the nose gently, and the speed falls. Fifth, climb power when the speed has settled."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "الخروج بخمس خطوات",
+      "title_en": "Out in five steps",
+      "items": [
+        "الخانق إلى الخمول، حالاً، ليبطئ التسارع.",
+        "ادفع المقود قليلاً. دفعة صغيرة تكفي ليعود معامل الحمل إلى نحو الواحد، قبل أن تدير الجناحين.",
+        "سوِّ الجناحين بالجنيحات والدواسة معاً، حتى يستويا تماماً، ولو كان الأنف ما زال منخفضاً.",
+        "ارفع الأنف بلطف إلى الطيران المستوي. السرعة قد تكون عند الخط الأحمر أو فوقه، فكل حركة بطيئة وناعمة.",
+        "حين تستقر السرعة عند أفضل معدل صعود، وهي {{fact:speed.vy_sl}} في 172S عند مستوى البحر، أعطِ قدرة الصعود وعد إلى ارتفاع آمن."
+      ],
+      "items_en": [
+        "Throttle to idle, at once, to slow the acceleration.",
+        "Push the wheel a little. A small push is enough to bring the load factor back to about one, before you roll the wings.",
+        "Roll the wings level with ailerons and rudder together, until they are completely level, even though the nose is still low.",
+        "Raise the nose gently to level flight. The speed may be at the red line or above it, so every movement is slow and soft.",
+        "When the speed has settled at the best rate of climb, {{fact:speed.vy_sl}} in the 172S at sea level, apply climb power and return to a safe altitude."
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "ماذا يضيف كتاب 172S؟",
+      "heading_en": "What does the 172S manual add?",
+      "text": "في كتاب معلومات 172S إجراء خاص بحالة واحدة: نزول حلزوني داخل الغيم وقد تعطل مصدر الموقف (AHRS) لشاشة الطيران. بعد إغلاق الخانق يطلب رفع القدمين عن الدواسات، ثم تسوية الجناحين بالجنيحات بالنظر إلى مؤشر الموقف الاحتياطي، ثم سحباً حذراً. لاحظ المشترك بين الإجراءين: القدرة أولاً، والجناحان قبل الأنف. وفي الاختلاف يُقدَّم إجراء دليل طائرتك.",
+      "text_en": "The 172S information manual has a procedure for one special case: a spiral dive in cloud when the attitude source (AHRS) of the flight display has failed. After closing the throttle it asks you to take your feet off the pedals, then to level the wings with the ailerons by the standby attitude indicator, and then to pull cautiously. Notice what the two procedures share: power first, and the wings before the nose. Where they differ, the procedure in your airplane's handbook comes first."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: الجنيحات التي تسوّي الجناحين، ودفة الارتفاع التي ترفع الأنف بعدها، ومؤشر الموقف الاحتياطي",
+      "label_en": "Show on the airplane: the ailerons that level the wings, the elevator that raises the nose after them, and the standby attitude indicator",
+      "parts": [
+        "aileron",
+        "elevator",
+        "wing",
+        "standby_indicator"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "check",
+      "q_ar": "الأنف منخفض والطائرة تدور إلى اليسار، والسرعة تزداد كل ثانية. هل تضغط دواسة يمنى كاملة وتدفع المقود بقوة كما في الدوران اللولبي؟",
+      "q_en": "The nose is low, the airplane is turning left, and the speed is growing every second. Do you press full right pedal and push the wheel hard, as in a spin?",
+      "a_ar": "لا. السرعة تزداد، فالجناح غير منهار وهذا نزول حلزوني. دواسة كاملة بهذه السرعة تحمّل الذيل والهيكل بلا فائدة. الخانق إلى الخمول، ودفعة صغيرة، ثم الجناحان، ثم الأنف.",
+      "a_en": "No. The speed is growing, so the wing is not stalled and this is a spiral dive. Full pedal at this speed loads the tail and the structure for nothing. Throttle to idle, a small push, then the wings, then the nose."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "درس للأرض",
+      "title_en": "A lesson for the ground",
+      "text": "لا تدخل نزولاً حلزونياً لتجربه. التعرف عليه والخروج منه يعرضهما مدرب مؤهل، على ارتفاع آمن، وضمن حدود السرعة والحمل في دليل طائرتك.",
+      "text_en": "Do not enter a spiral dive to try it. Recognizing it and coming out of it are shown by a qualified instructor, at a safe altitude, and within the speed and load limits of your airplane's handbook."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "ترك القدرة أو زيادتها. السحب والجناحان مائلان. السحب مع تسوية الجناحين معاً. نسيان الدفعة الصغيرة قبلها. نسيان القدرة بعد أن يبدأ الصعود.\n\nالخلاصة: سرعة قليلة ثابتة تعني دوراناً لولبياً، وسرعة تزداد تعني نزولاً حلزونياً. والخروج منه: قدرة، ثم حمل، ثم جناحان، ثم أنف، ثم قدرة. وأفضل من ذلك كله ميلان صغير تصححه قبل أن يكبر.",
+      "text_en": "Leaving the power on or adding more. Pulling while the wings are banked. Pulling and leveling the wings together. Forgetting the small push before that. Forgetting the power once the climb has begun.\n\nIn summary: a low, steady speed means a spin, and a growing speed means a spiral dive. The way out is: power, then load, then wings, then nose, then power. Better than all of this is a small bank that you correct before it grows."
+    }
+  ],
+  "key_terms": [
+    "spiral_dive",
+    "graveyard_spiral",
+    "spin",
+    "load_factor",
+    "limit_load_factor",
+    "spatial_disorientation",
+    "inadvertent_imc",
+    "stall",
+    "aileron",
+    "elevator"
+  ],
+  "facts_used": [
+    "speed.vs_kias_flaps0",
+    "speed.vne",
+    "load.normal_pos_flaps_up",
+    "speed.vy_sl"
+  ],
+  "parts": [
+    "aileron",
+    "elevator",
+    "wing",
+    "standby_indicator",
+    "throttle_control"
+  ],
+  "cockpit": [
+    "airspeed_tape",
+    "attitude",
+    "hsi",
+    "altitude_tape"
+  ],
+  "quiz": [
+    {
+      "q_ar": "أي قراءة تفصل بين الدوران اللولبي والنزول الحلزوني؟",
+      "q_en": "Which reading separates a spin from a spiral dive?",
+      "choices_ar": [
+        "الارتفاع ينقص",
+        "مؤشر الانعطاف يُظهر انعطافاً",
+        "السرعة: ثابتة قليلة أم تزداد",
+        "كمية الوقود"
+      ],
+      "choices_en": [
+        "The altitude is falling",
+        "The turn indicator shows a turn",
+        "The speed: low and steady, or growing",
+        "The fuel quantity"
+      ],
+      "answer": 2,
+      "explain_ar": "الارتفاع والانعطاف متشابهان في الحالتين. السرعة وحدها تكشف إن كان الجناح منهاراً.",
+      "explain_en": "Altitude and turn are alike in both cases. Only the speed shows whether the wing is stalled."
+    },
+    {
+      "q_ar": "ماذا يفعل السحب والطائرة مائلة بحدة؟",
+      "q_en": "What does pulling do while the airplane is steeply banked?",
+      "choices_ar": [
+        "يضيّق الدائرة ويرفع معامل الحمل",
+        "يسوّي الجناحين",
+        "يوقف النزول فوراً",
+        "يخفض السرعة إلى سرعة الانهيار"
+      ],
+      "choices_en": [
+        "It tightens the circle and raises the load factor",
+        "It levels the wings",
+        "It stops the descent at once",
+        "It brings the speed down to the stall speed"
+      ],
+      "answer": 0,
+      "explain_ar": "الرفع مائل مع الجناح، فيشد الطائرة إلى داخل الدائرة.",
+      "explain_en": "The lift is tilted with the wing, so it drags the airplane into the circle."
+    },
+    {
+      "q_ar": "ما ترتيب الخروج من النزول الحلزوني؟",
+      "q_en": "What is the order of the recovery from a spiral dive?",
+      "choices_ar": [
+        "السحب، ثم الجناحان، ثم القدرة",
+        "الدواسة الكاملة، ثم القلابات، ثم السحب",
+        "القدرة الكاملة، ثم السحب، ثم الجناحان",
+        "الخانق إلى الخمول، ودفعة صغيرة، ثم الجناحان، ثم الأنف بلطف"
+      ],
+      "choices_en": [
+        "Pull, then the wings, then the power",
+        "Full pedal, then flaps, then pull",
+        "Full power, then pull, then the wings",
+        "Throttle to idle, a small push, then the wings, then the nose gently"
+      ],
+      "answer": 3,
+      "explain_ar": "القدرة تبطئ التسارع، والدفعة تخفف الحمل، والأنف لا يُرفع إلا والجناحان مستويان تماماً.",
+      "explain_en": "The power slows the acceleration, the push takes off the load, and the nose is raised only when the wings are completely level."
+    },
+    {
+      "q_ar": "لماذا تدفع المقود قليلاً قبل تسوية الجناحين؟",
+      "q_en": "Why do you push the wheel a little before leveling the wings?",
+      "choices_ar": [
+        "لتزيد السرعة",
+        "ليقل معامل الحمل، فحد الهيكل يُتجاوز بسهولة أكبر حين يجتمع السحب مع إدارة الجناحين",
+        "ليعمل منبه الانهيار",
+        "لتنزل القلابات"
+      ],
+      "choices_en": [
+        "To gain speed",
+        "To reduce the load factor, because the limit of the structure is passed more easily when a pull and a roll come together",
+        "To make the stall horn work",
+        "To lower the flaps"
+      ],
+      "answer": 1,
+      "explain_ar": "الدفعة صغيرة: تكفي ليعود الحمل إلى نحو الواحد.",
+      "explain_en": "The push is small: just enough to bring the load back to about one."
+    },
+    {
+      "q_ar": "ما الموقف الأكثر شيوعاً الذي يبدأ فيه النزول الحلزوني؟",
+      "q_en": "What is the most common situation in which a spiral dive begins?",
+      "choices_ar": [
+        "الدحرجة على الأرض",
+        "دخول غير مقصود في غيم والطيار يصدق إحساسه",
+        "الهبوط بريح مواجهة",
+        "ملء الوقود"
+      ],
+      "choices_en": [
+        "Taxiing on the ground",
+        "Entering cloud without meaning to, while the pilot trusts his feeling",
+        "Landing into a headwind",
+        "Refueling"
+      ],
+      "answer": 1,
+      "explain_ar": "ميلان صغير لا يحس به الجسم يكبر ببطء حين لا ترى الأفق.",
+      "explain_en": "A small bank that the body does not feel grows slowly when you cannot see the horizon."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Spiral Dive, pp. 5-26 and 5-27, Figure 5-18 and Common Errors"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Recovery Phase, p. 5-25, a growing airspeed means that it is not a spin"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 5, Spiral Instability, p. 5-20; Load Factors, Spins, p. 5-36"
+    },
+    {
+      "id": "PHAK",
+      "loc": "Chapter 17, Graveyard Spiral, p. 17-7, Figure 17-5"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 3, Recovery from Spiral Dive in the Clouds (AHRS Failed), p. 3-29"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VII, Task D, p. 45; Area VIII, Task E, p. 49"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "خطوة الدفع القليل إلى الأمام قبل تسوية الجناحين من كتاب AFH، وإجراء 172S داخل الغيم لا يذكرها.",
+      "reason": "الإجراءان لحالتين مختلفتين، والدرس يذكر الفرق ويقدّم دليل الطائرة. يحتاج مراجعة مدرب."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

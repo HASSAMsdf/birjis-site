@@ -1,0 +1,336 @@
+{
+  "id": "P215",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 215,
+  "title_ar": "تجنّب الخروج عن وضعية الطيران والتعافي منه",
+  "title_en": "Upset prevention and recovery",
+  "acs": [
+    "VII.D",
+    "VIII.E"
+  ],
+  "level": "advanced",
+  "duration_min": 13,
+  "objectives_ar": [
+    "أن يعرّف الخروج عن وضعية الطيران بحدوده الأربعة.",
+    "أن يذكر الأبواب الأربعة التي تؤدي إليه.",
+    "أن يفرق بين الوقاية المبكرة والتصحيح المتناسب في وقته.",
+    "أن يرتب خطوات العودة الخمس ويطبقها على زر ومقود وخانق 172S."
+  ],
+  "objectives_en": [
+    "Define an airplane upset by its four limits.",
+    "Name the four doors that lead to it.",
+    "Tell early prevention from a proportional correction in time.",
+    "Put the five steps of the way back in order and apply them to the button, wheel and throttle of the 172S."
+  ],
+  "summary_ar": "كيف تعرف أن الطائرة خرجت عن وضعها المعتاد، ولماذا يكفي تصحيح صغير في وقته، وما الخطوات الخمس التي تعيد السيسنا 172S إلى الطيران المستوي إذا فات ذلك الوقت.",
+  "summary_en": "How to know that the airplane has left its normal attitude, why a small correction in time is enough, and the five steps that bring the Cessna 172S back to level flight when that time has passed.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "درست الانهيار بأنواعه، والدوران اللولبي، والنزول الحلزوني. كلها تنتمي إلى عائلة واحدة: طائرة خرجت عن المسار الذي أراده طيارها. يسمى ذلك فقدان السيطرة في الطيران (LOC-I)، وهو بحسب كتاب FAA السبب الأول لحوادث الطيران العام القاتلة في الولايات المتحدة.\n\nهذا الدرس يجمع العائلة في إطار واحد: كيف تعرف أن الطائرة خرجت، وكيف تمنع ذلك قبل أن يحدث، وما الترتيب الواحد الذي يعيدها.",
+      "text_en": "You have studied the kinds of stall, the spin and the spiral dive. They all belong to one family: an airplane that has left the path its pilot wanted. This is called loss of control in flight (LOC-I), and according to the FAA handbook it is the leading cause of fatal general aviation accidents in the United States.\n\nThis lesson puts the family into one frame: how to know that the airplane has left, how to prevent it before it happens, and the one order of work that brings it back."
+    },
+    {
+      "type": "text",
+      "heading": "متى نقول إن الطائرة خرجت؟",
+      "heading_en": "When do we say that the airplane is upset?",
+      "text": "الخروج عن وضعية الطيران (Airplane upset) حدث غير مقصود يتجاوز ما تراه عادة في الطيران أو التدريب. وله حدود مكتوبة: أنف مرتفع أكثر من {{fact:afh.upset_nose_up}}، أو منخفض أكثر من {{fact:afh.upset_nose_down}}، أو ميلان أكبر من {{fact:afh.upset_bank}}.\n\nوهناك حد رابع ينساه كثيرون: أن تكون داخل هذه الأرقام كلها، لكن بسرعة لا تناسب الموقف. طائرة مستوية تقترب من الانهيار قد خرجت أيضاً.\n\nلاحظ أن الحد إلى الأسفل أقرب بكثير من الحد إلى الأعلى. الأنف المنخفض يجمع السرعة ويأكل الارتفاع بسرعة.",
+      "text_en": "An airplane upset is an unintended event that goes beyond what you normally see in flight or training. It has written limits: nose up more than {{fact:afh.upset_nose_up}}, or nose down more than {{fact:afh.upset_nose_down}}, or a bank greater than {{fact:afh.upset_bank}}.\n\nThere is a fourth limit that many people forget: being inside all of these numbers, but at a speed that does not suit the situation. A level airplane that is close to a stall is upset as well.\n\nNotice that the limit downward is much nearer than the limit upward. A low nose gathers speed and eats height quickly."
+    },
+    {
+      "type": "text",
+      "heading": "أربعة أبواب",
+      "heading_en": "Four doors",
+      "text": "البيئة: اضطراب، أو رياح متغيرة، أو أثر طائرة كبيرة مرت قبلك (راجع الدرس P067)، أو جليد.\n\nالآلة: عطل نادر، مثل موازنة كهربائية تتحرك وحدها، أو طيار آلي لا يفعل ما تظنه.\n\nالإنسان: انتباه ذهب إلى شاشة أو راديو، أو مهام أكثر من طاقتك، أو توهان مكاني (Spatial disorientation) داخل الغيم.\n\nوالانهيار، بكل أنواعه.\n\nراقب الباب الثالث خاصة، فهو يترك الأبواب الأخرى مفتوحة: الهبة الصغيرة يردها طيار ينظر، وقد تكبر عند طيار مشغول.",
+      "text_en": "The environment: turbulence, changing wind, the wake of a large airplane that passed before you (see lesson P067), or ice.\n\nThe machine: a rare fault, such as an electric trim that runs by itself, or an autopilot that is not doing what you think.\n\nThe human: attention that went to a screen or a radio, more tasks than you can handle, or spatial disorientation in cloud.\n\nAnd the stall, in all its kinds.\n\nWatch the third door most of all, because it leaves the others open: a pilot who is looking answers a small gust, while with a busy pilot it may grow."
+    },
+    {
+      "type": "text",
+      "heading": "الوقاية لها ساعتان",
+      "heading_en": "Prevention has two clocks",
+      "text": "الساعة الأولى بالدقائق والساعات: قرارات تأخذها قبل الموقف. ألا تطير نحو طقس لا تقدر عليه، وألا تناور قرب الأرض، وألا تشد الانعطاف في دائرة المطار.\n\nالساعة الثانية بالثواني: ترى أن الطائرة بدأت تبتعد عن المسار الذي تريده، فتردها حالاً بحركة تناسب مقدار الانحراف. لا أقل فيستمر، ولا أكثر فتصنع أنت المشكلة التالية.\n\nوبين الساعتين عدو واحد هو المفاجأة. الحدث غير المتوقع قد يجمّد اليد أو يدفعها إلى حركة عنيفة بلا هدف. تسمى الاستجابة الجسدية له ردة فعل الفزع (Startle response). يخففها أن تكون قد رتبت الخطوات في رأسك من قبل.",
+      "text_en": "The first clock runs in minutes and hours: decisions you take before the situation. Do not fly toward weather you cannot handle, do not maneuver near the ground, and do not tighten a turn in the traffic pattern.\n\nThe second clock runs in seconds: you see that the airplane has begun to leave the path you want, and you bring it back at once with a movement that fits the size of the deviation. Not less, or it goes on; not more, or you make the next problem yourself.\n\nBetween the two clocks there is one enemy: surprise. An unexpected event can freeze the hand or push it into a violent movement without aim. The body's reaction to it is called the startle response. It is softened if you have already put the steps in order in your head."
+    },
+    {
+      "type": "steps",
+      "title": "ترتيب واحد للعودة",
+      "title_en": "One order for the way back",
+      "items": [
+        "افصل الطيار الآلي. لا تتقاسم الطائرة معه وأنت تنقذها.",
+        "ادفع المقود إلى الأمام لتخفف الحمل عن الجناح. تنخفض زاوية الهجوم، فيعود الجناح يطيعك.",
+        "أدر الجناحين بحزم نحو أقرب أفق، من الطريق الأقصر.",
+        "اضبط القدرة وعينك على السرعة: أقل إذا كانت تزداد، وأكثر إذا كانت تنقص.",
+        "عد إلى الطيران المستوي."
+      ],
+      "items_en": [
+        "Disconnect the autopilot. Do not share the airplane with it while you are saving it.",
+        "Push the wheel forward to take the load off the wing. The angle of attack comes down, and the wing obeys you again.",
+        "Roll the wings firmly toward the nearest horizon, the shortest way.",
+        "Adjust the power with your eye on the speed: less if it is growing, more if it is falling.",
+        "Return to level flight."
+      ]
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "attitude_box",
+      "caption": "خريطة الأوضاع: الخروج والعودة",
+      "caption_en": "A map of attitudes: out and back",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.135,
+          "text": "كل نقطة هنا وضع للطائرة: يمين ويسار للميلان، وأعلى وأسفل للأنف. الطيران المعتاد يبقى في الحقل الأخضر.",
+          "text_en": "Every point here is an attitude: right and left for bank, up and down for the nose. Normal flying stays in the green field."
+        },
+        {
+          "at": 0.155,
+          "show": 0.225,
+          "text": "هبة ترفع الجناح الأيسر والطيار ينظر. تصحيح صغير في وقته، فتعود الطائرة قبل أن تصل إلى الحافة.",
+          "text_en": "A gust lifts the left wing and the pilot is looking. A small correction in time brings the airplane back before it reaches the edge."
+        },
+        {
+          "at": 0.335,
+          "show": 0.485,
+          "text": "الهبة نفسها والعين على الشاشة. ينحرف الوضع ببطء ويعبر الحافة: ميلان كبير وأنف منخفض.",
+          "text_en": "The same gust with the eyes on a screen. The attitude drifts slowly and crosses the edge: a steep bank and a low nose."
+        },
+        {
+          "at": 0.5,
+          "show": 0.64,
+          "text": "افصل الطيار الآلي، ثم ادفع المقود لتخفف الحمل. لم تعد بعد، لكن الجناح صار يطيعك.",
+          "text_en": "Disconnect the autopilot, then push the wheel to unload. You are not back yet, but the wing now obeys you."
+        },
+        {
+          "at": 0.655,
+          "show": 0.75,
+          "text": "أدر الجناحين من الطريق الأقصر حتى يستويا. الأنف ما زال منخفضاً، وهذا مقبول الآن.",
+          "text_en": "Roll the wings the shortest way until they are level. The nose is still low, and for now that is acceptable."
+        },
+        {
+          "at": 0.76,
+          "text": "السرعة تزداد، فخفّض القدرة. ثم ارفع الأنف بلطف، فتعود إلى وسط الحقل.",
+          "text_en": "The speed is growing, so reduce the power. Then raise the nose gently, and you are back in the middle of the field."
+        }
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: زر فصل الطيار الآلي على المقود، ومؤشر الموقف، وشريط السرعة، والخانق",
+      "label_en": "Show in the cockpit: the autopilot disconnect button on the wheel, the attitude indicator, the airspeed tape and the throttle",
+      "panel": "nxi",
+      "hotspots": [
+        "ap_trim_disconnect",
+        "attitude",
+        "airspeed_tape",
+        "throttle"
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "في السيسنا 172S",
+      "heading_en": "In the Cessna 172S",
+      "text": "في الطائرات المزودة بطيار آلي يقع زر فصله على القرن الأيسر من مقود الطيار، ويقطع الموازنة الكهربائية أيضاً ما دام مضغوطاً. فالخطوة الأولى تغلق بابين معاً، وإصبعك قريبة منها.\n\nوالخطوات الأخرى تعرفها من دروسها: الأنف المرتفع والمنخفض بالأجهزة في P092، والانهيار في P090، والدوران اللولبي في P213، والنزول الحلزوني في P214. إذا عرفت نوع الموقف وكان له إجراء في دليل طائرتك، فذاك الإجراء أولاً. وهذا الترتيب العام للموقف الذي لا اسم له بعد.\n\nوتذكّر حد الهيكل: {{fact:load.normal_pos_flaps_up}} والقلابات مرفوعة. السحب العنيف في آخر الخطوات قد يؤذي أكثر من الموقف نفسه.",
+      "text_en": "In airplanes with an autopilot, its disconnect button is on the left horn of the pilot's wheel, and it also cuts the electric trim for as long as it is held. So the first step closes two doors at once, and your finger is close to it.\n\nYou know the other steps from their own lessons: nose high and nose low by instruments in P092, the stall in P090, the spin in P213 and the spiral dive in P214. If you know what kind of situation it is and your airplane's handbook has a procedure for it, that procedure comes first. This general order is for the situation that has no name yet.\n\nRemember the limit of the structure: {{fact:load.normal_pos_flaps_up}} with flaps up. A violent pull in the last steps can do more harm than the situation itself."
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: زر فصل الطيار الآلي، والجنيحات، ودفة الارتفاع، والخانق",
+      "label_en": "Show on the airplane: the autopilot disconnect button, the ailerons, the elevator and the throttle",
+      "parts": [
+        "ap_disconnect",
+        "aileron",
+        "elevator",
+        "throttle_control"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "check",
+      "q_ar": "مر أثر طائرة أخرى تحت جناحك الأيسر فمالت طائرتك إلى اليمين كثيراً والأنف منخفض. زميلك يسحب المقود أولاً ليرفع الأنف. ما الذي تقوله له؟",
+      "q_en": "The wake of another airplane passes under your left wing; your airplane banks steeply to the right with the nose low. Your friend first pulls the wheel to raise the nose. What do you tell him?",
+      "a_ar": "السحب والجناحان مائلان يحمّل الجناح ويشد الطائرة إلى داخل الانعطاف. خفف الحمل أولاً، ثم أدر الجناحين إلى اليسار نحو أقرب أفق، ثم راقب السرعة وخفّض القدرة، وبعدها ارفع الأنف.",
+      "a_en": "Pulling with the wings banked loads the wing and drags the airplane into the turn. Unload first, then roll left toward the nearest horizon, then watch the speed and reduce the power, and only after that raise the nose."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "المهارة تصدأ",
+      "title_en": "The skill gets rusty",
+      "text": "قراءة هذه الخطوات لا تكفي. مهارات الاستعادة معقدة وتضعف مع الوقت، وتُتعلم مع مدرب مؤهل لها، في طائرة مناسبة لما سيُعرض، وعلى ارتفاع آمن، ثم تُراجع بانتظام. لا تجربها وحدك.",
+      "text_en": "Reading these steps is not enough. Recovery skills are complex and fade with time. They are learned with an instructor who is qualified for them, in an airplane that suits what will be shown, at a safe altitude, and then reviewed regularly. Do not try them alone."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "الحكم الخاطئ على الموقف قبل النظر إلى الموقف والسرعة معاً. ترك الطيار الآلي يعمل. السحب قبل تخفيف الحمل. إدارة الجناحين من الطريق الأطول. نسيان السرعة أثناء العودة.\n\nالخلاصة: الوقاية قرار مبكر، ثم تصحيح صغير في وقته. وإذا خرجت الطائرة: افصل، خفف، أدر، قدرة، استوِ. خمس كلمات بترتيبها أفضل من يد سريعة بلا خطة.",
+      "text_en": "Judging the situation wrongly before looking at attitude and speed together. Leaving the autopilot on. Pulling before unloading. Rolling the long way round. Forgetting the speed on the way back.\n\nIn summary: prevention is an early decision, and then a small correction in time. If the airplane is upset: disconnect, unload, roll, power, level. Five words in their order are better than a quick hand without a plan."
+    }
+  ],
+  "key_terms": [
+    "upset",
+    "loss_of_control",
+    "startle_response",
+    "unusual_attitude",
+    "spatial_disorientation",
+    "angle_of_attack",
+    "stall",
+    "autopilot",
+    "load_factor",
+    "wake_turbulence",
+    "aeronautical_decision_making"
+  ],
+  "facts_used": [
+    "afh.upset_nose_up",
+    "afh.upset_nose_down",
+    "afh.upset_bank",
+    "load.normal_pos_flaps_up"
+  ],
+  "parts": [
+    "ap_disconnect",
+    "aileron",
+    "elevator",
+    "throttle_control",
+    "control_wheel"
+  ],
+  "cockpit": [
+    "ap_trim_disconnect",
+    "attitude",
+    "airspeed_tape",
+    "throttle"
+  ],
+  "quiz": [
+    {
+      "q_ar": "طائرة جناحاها مستويان وأنفها على الأفق، لكن سرعتها تقترب من الانهيار. هل خرجت عن وضعية الطيران؟",
+      "q_en": "An airplane has its wings level and its nose on the horizon, but its speed is close to the stall. Is it upset?",
+      "choices_ar": [
+        "لا، لأن الميلان صفر",
+        "لا، لأن الأنف على الأفق",
+        "نعم، لأن السرعة لا تناسب الموقف",
+        "نعم، لأن كل طيران مستوٍ خطر"
+      ],
+      "choices_en": [
+        "No, because the bank is zero",
+        "No, because the nose is on the horizon",
+        "Yes, because the speed does not suit the situation",
+        "Yes, because all level flight is dangerous"
+      ],
+      "answer": 2,
+      "explain_ar": "الحد الرابع هو السرعة غير المناسبة، ولو كان الوضع نفسه طبيعياً.",
+      "explain_en": "The fourth limit is an unsuitable speed, even when the attitude itself is normal."
+    },
+    {
+      "q_ar": "ما أول خطوة في الترتيب العام للعودة؟",
+      "q_en": "What is the first step in the general order of recovery?",
+      "choices_ar": [
+        "فصل الطيار الآلي",
+        "السحب بقوة",
+        "إنزال القلابات",
+        "الاتصال بالبرج"
+      ],
+      "choices_en": [
+        "Disconnecting the autopilot",
+        "Pulling hard",
+        "Lowering the flaps",
+        "Calling the tower"
+      ],
+      "answer": 0,
+      "explain_ar": "حتى تكون الطائرة بيدك وحدك، وتختفي مشكلة قد يكون هو سببها.",
+      "explain_en": "So that the airplane is in your hands alone, and a problem that the autopilot may have caused goes away."
+    },
+    {
+      "q_ar": "لماذا تخفف الحمل قبل إدارة الجناحين؟",
+      "q_en": "Why do you unload before rolling the wings?",
+      "choices_ar": [
+        "لتزيد زاوية الهجوم",
+        "لتنخفض زاوية الهجوم فيستجيب الجناح ويقل الجهد على الهيكل",
+        "ليتوقف المحرك",
+        "لأن الدواسات لا تعمل"
+      ],
+      "choices_en": [
+        "To increase the angle of attack",
+        "To reduce the angle of attack, so that the wing responds and the structure is less stressed",
+        "To stop the engine",
+        "Because the pedals do not work"
+      ],
+      "answer": 1,
+      "explain_ar": "جناح محمّل أو منهار لا يطيع الجنيحات كما يجب.",
+      "explain_en": "A loaded or stalled wing does not obey the ailerons as it should."
+    },
+    {
+      "q_ar": "هبة صغيرة أمالت الطائرة وأنت تنظر. ما الرد الأفضل؟",
+      "q_en": "A small gust has banked the airplane while you are looking. What is the best answer?",
+      "choices_ar": [
+        "أكبر حركة ممكنة بالمقود",
+        "الانتظار حتى تعود وحدها",
+        "إغلاق المحرك",
+        "تصحيح فوري يناسب مقدار الانحراف"
+      ],
+      "choices_en": [
+        "The largest movement of the wheel possible",
+        "Waiting until it comes back by itself",
+        "Shutting down the engine",
+        "An immediate correction that fits the size of the deviation"
+      ],
+      "answer": 3,
+      "explain_ar": "التصحيح المتناسب يمنع الموقف. والحركة الزائدة قد تصنع موقفاً جديداً.",
+      "explain_en": "A proportional correction prevents the upset. Too much movement can create a new one."
+    },
+    {
+      "q_ar": "ماذا تعني «أقرب أفق»؟",
+      "q_en": "What does \"the nearest horizon\" mean?",
+      "choices_ar": [
+        "المدرج الأقرب",
+        "إدارة الجناحين من الطريق الأقصر حتى يستويا",
+        "رفع الأنف إلى أعلى نقطة",
+        "الطيران نحو الشمس"
+      ],
+      "choices_en": [
+        "The nearest runway",
+        "Rolling the wings the shortest way until they are level",
+        "Raising the nose to its highest point",
+        "Flying toward the sun"
+      ],
+      "answer": 1,
+      "explain_ar": "الطريق الأقصر يوفر الوقت والارتفاع. الإدارة في الجهة الخطأ من الأخطاء المعروفة.",
+      "explain_en": "The shortest way saves time and height. Rolling the wrong way is one of the known mistakes."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Introduction and Defining an Airplane Upset, pp. 5-1 and 5-2"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Human Factors, Surprise and Startle Response, pp. 5-2 and 5-3; Upset Prevention, pp. 5-4 to 5-6"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Upset recovery template, p. 5-6, Figure 5-3; Common Errors, p. 5-7; UPRT Summary, p. 5-27"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 9, Supplement 3, autopilot, A/P DISC/TRIM INT switch on the control wheel, pp. S3-6 and S3-11"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VIII, Task E, Recovery from Unusual Flight Attitudes, p. 49"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "حدود الخروج عن وضعية الطيران (الأنف والميلان).",
+      "reason": "أرقام كتاب AFH (ص 5-1) لتعريف التدريب، وليست حدود طائرة بعينها. تنتظر المراجعة البشرية."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}

@@ -1,0 +1,347 @@
+{
+  "id": "P211",
+  "track": "pilot",
+  "section": 1,
+  "module": "P21",
+  "order": 211,
+  "title_ar": "انهيار موازن الرافع",
+  "title_en": "The elevator trim stall",
+  "acs": [
+    "IV.N",
+    "VII.C"
+  ],
+  "level": "intermediate",
+  "duration_min": 12,
+  "objectives_ar": [
+    "أن يشرح لماذا يرتفع الأنف وحده حين تُعطى القدرة الكاملة والموازنة على وضع الاقتراب.",
+    "أن يحدد اللحظات التي يظهر فيها هذا الخطر.",
+    "أن يرتب عمل اليد: دفع المقود مع الخانق، ثم الموازنة.",
+    "أن يصف الاستعادة إذا اقترب الانهيار."
+  ],
+  "objectives_en": [
+    "Explain why the nose rises by itself when full power is applied with the trim at the approach setting.",
+    "Name the moments when this danger appears.",
+    "Put the work of the hands in order: push the wheel with the throttle, then trim.",
+    "Describe the recovery if the stall is near."
+  ],
+  "summary_ar": "لماذا يرتفع الأنف وحده حين تدفع الخانق في إعادة المحاولة، وكيف يصير وضع الموازنة المريح فخاً، وماذا تفعل يدك أولاً حتى لا تصل السيسنا 172S إلى الانهيار.",
+  "summary_en": "Why the nose rises by itself when you push the throttle in a go-around, how a comfortable trim setting becomes a trap, and what your hand does first so that the Cessna 172S never reaches the stall.",
+  "body": [
+    {
+      "type": "text",
+      "heading": "لماذا يهم هذا الدرس؟",
+      "heading_en": "Why does this lesson matter?",
+      "text": "قررت إعادة المحاولة (Go-around)، ودفعت الخانق إلى آخره. قرار صحيح وحركة صحيحة. ثم ارتفع الأنف وحده، أعلى من وضع الصعود، ويدك لم تسحب شيئاً. من الذي رفعه؟\n\nرفعه وعد قديم أعطيته أنت قبل دقيقة، حين أدرت عجلة الموازنة لترتاح يدك في الاقتراب. يسمى ما يأتي بعده انهيار موازن الرافع (Elevator trim stall)، والرافع هو دفة الارتفاع. عرفت ترتيب إعادة المحاولة في الدرس P084، وهنا ننظر إلى فخ واحد في أولها.",
+      "text_en": "You have decided on a go-around and pushed the throttle all the way in. The right decision and the right movement. Then the nose rises by itself, higher than the climb attitude, and your hand has pulled nothing. Who raised it?\n\nIt was raised by an old promise that you made a minute ago, when you turned the trim wheel to rest your hand on the approach. What comes next is called the elevator trim stall. You know the order of a go-around from lesson P084; here we look at one trap at its very beginning."
+    },
+    {
+      "type": "text",
+      "heading": "الموازنة تتذكر حالة قديمة",
+      "heading_en": "The trim remembers an old situation",
+      "text": "في الاقتراب تطير ببطء والقدرة قليلة، فتوازن (Trim) نحو رفع الأنف حتى يختفي الضغط من يدك (راجع الدرس P107). عندها يمسك لسان الموازنة (Trim tab) دفة الارتفاع (Elevator) مرفوعة قليلاً، فيدفع الهواء الذيل إلى الأسفل ويبقى الأنف حيث تريد.\n\nهذا الوضع صحيح لتلك السرعة وتلك القدرة فقط. العجلة لا تعرف أن خطتك تغيرت.",
+      "text_en": "On the approach you fly slowly with little power, so you trim nose-up until the pressure leaves your hand (see lesson P107). The trim tab then holds the elevator slightly up, the air pushes the tail down, and the nose stays where you want it.\n\nThis setting is right only for that speed and that power. The trim wheel does not know that your plan has changed."
+    },
+    {
+      "type": "text",
+      "heading": "ماذا يتغير حين تدفع الخانق؟",
+      "heading_en": "What changes when you push the throttle?",
+      "text": "دفة الارتفاع في مكانها، لكن الهواء حولها تغير. القدرة الكاملة ترسل من المروحة تياراً أسرع فوق الذيل، فتصير الزاوية نفسها تدفع الذيل إلى الأسفل بقوة أكبر بكثير. فيرتفع الأنف بحدة، وينحرف إلى اليسار معه (راجع الدرس P014).\n\nوالقلابات النازلة في الاقتراب لا تساعدك: في أغلب الطائرات عالية الجناح يغيّر إنزالها الكبير الهواء الواصل إلى الذيل، فيميل الأنف إلى الارتفاع. والسيسنا 172S عالية الجناح.\n\nإذا لم تمسك الأنف استمر في الصعود فوق وضع الصعود، ونقصت السرعة، وكبرت زاوية الهجوم (Angle of attack) حتى حدها.",
+      "text_en": "The elevator is where it was, but the air around it has changed. Full power sends a faster stream from the propeller over the tail, so the same angle now pushes the tail down much harder. The nose rises sharply and swings to the left with it (see lesson P014).\n\nThe flaps you lowered for the approach do not help: in most high-wing airplanes a large flap setting changes the air that reaches the tail, and the nose tends to rise. The Cessna 172S is a high-wing airplane.\n\nIf you do not hold the nose, it keeps rising above the climb attitude, the speed falls, and the angle of attack grows to its limit."
+    },
+    {
+      "type": "motion",
+      "kind": "flight",
+      "scene": "trim_against_power",
+      "caption": "الموازنة القديمة مع قدرة جديدة",
+      "caption_en": "Old trim, new power",
+      "steps": [
+        {
+          "at": 0,
+          "show": 0.12,
+          "text": "نزول هادئ إلى المدرج والقدرة قليلة. لسان الموازنة يمسك الدفة مرفوعة قليلاً، ويدك مرتاحة.",
+          "text_en": "A calm glide to the runway with little power. The trim tab holds the elevator slightly up, and your hand is at rest."
+        },
+        {
+          "at": 0.14,
+          "show": 0.245,
+          "text": "تدفع الخانق كاملاً ويدك لا تفعل شيئاً: هواء المروحة أسرع على الدفة نفسها، فيكبر السهم على الذيل ويرتفع الأنف.",
+          "text_en": "You push full throttle and your hand does nothing: the propeller air is faster over the same elevator, so the arrow on the tail grows and the nose rises."
+        },
+        {
+          "at": 0.32,
+          "show": 0.43,
+          "text": "يعبر الأنف وضع الصعود إلى المنطقة الحمراء، والطائرة تبطئ: الانهيار وشيك.",
+          "text_en": "The nose passes the climb attitude into the red zone, and the airplane slows: the stall is near."
+        },
+        {
+          "at": 0.45,
+          "show": 0.625,
+          "text": "المقود إلى الأمام: تنزل الدفة فيصغر السهم، ويزول الخطر، ثم يعود الأنف إلى وضع الصعود.",
+          "text_en": "Wheel forward: the elevator comes down, the arrow shrinks, the danger passes, and the nose returns to the climb attitude."
+        },
+        {
+          "at": 0.66,
+          "show": 0.81,
+          "text": "الآن فقط تدير عجلة الموازنة إلى الأمام: يتغير لسانها، ويخف دفعك حتى يختفي، والأنف ثابت.",
+          "text_en": "Only now do you turn the trim wheel forward: its tab moves, your push fades away, and the nose stays still."
+        },
+        {
+          "at": 0.83,
+          "text": "اللحظة نفسها كما يجب: يدفع المقود مع الخانق معاً، فيقف الأنف على وضع الصعود ولا يتجاوزه.",
+          "text_en": "The same moment as it should be: the wheel is pushed together with the throttle, so the nose stops at the climb attitude and never passes it."
+        }
+      ]
+    },
+    {
+      "type": "show3d",
+      "label": "اعرض على الطائرة: المروحة، والذيل في تيارها، ودفة الارتفاع ولسان الموازنة عليها، وعجلة الموازنة",
+      "label_en": "Show on the airplane: the propeller, the tail in its stream, the elevator with its trim tab, and the trim wheel",
+      "parts": [
+        "propeller",
+        "horizontal_stabilizer",
+        "elevator",
+        "elevator_trim_tab",
+        "trim_wheel_indicator"
+      ],
+      "mode": "focus"
+    },
+    {
+      "type": "text",
+      "heading": "متى تقع فيه؟",
+      "heading_en": "When does it happen?",
+      "text": "في إعادة المحاولة من اقتراب عادي، أو من تدريب على هبوط اضطراري بلا قدرة. وقد يحدث أيضاً بعد الإقلاع مباشرة، إذا بقيت الموازنة على وضع الاقتراب. لذلك يوجد في 172S على غطاء المنصة الوسطى خط علامة: تكون الموازنة جاهزة للإقلاع حين يقف المؤشر أمامه، وهذا بند في قائمة ما قبل الإقلاع. تذكّره خاصة في إقلاع يتبع هبوطاً تدريبياً مباشرة.",
+      "text_en": "In a go-around from a normal approach, or from practice for a forced landing without power. It can also happen right after takeoff, if the trim was left at the approach setting. That is why the 172S has an index mark on the cover of the center pedestal: the trim is ready for takeoff when the pointer stands at the mark, and this is an item of the before-takeoff checklist. Remember it especially when a takeoff directly follows a practice landing."
+    },
+    {
+      "type": "steps",
+      "title": "الوقاية: يدك قبل الأنف",
+      "title_en": "Prevention: your hand before the nose",
+      "items": [
+        "ادفع الخانق كاملاً بسلاسة، وتوقع ما سيفعله الأنف قبل أن يفعله.",
+        "ادفع المقود في الوقت نفسه بالقوة التي يحتاجها الأنف ليبقى مستوياً أو على وضع صعود آمن. قد تكون قوة كبيرة، لكنها في مقدورك. وأضف الدواسة اليمنى.",
+        "ما إن يقف الأنف حيث وضعته، ارفع القلابات إلى {{fact:flaps.setting_20}}: كتاب معلومات 172S يطلبها بعد القدرة الكاملة مباشرة. واصعد بسرعة {{fact:speed.balked_landing}}.",
+        "حين تستقر على وضع الصعود وسرعته وازن موازنة تقريبية إلى الأمام، ثم دقّقها بعد أن يستقر كل شيء، وأكمل بقية إعادة المحاولة كما في الدرس P084."
+      ],
+      "items_en": [
+        "Push the throttle all the way in, smoothly, and expect what the nose will do before it does it.",
+        "Push the wheel at the same time, as hard as the nose needs to stay level or at a safe climb attitude. It may take a lot of force, but you can do it. Add right pedal.",
+        "As soon as the nose stands where you put it, raise the flaps to {{fact:flaps.setting_20}}: the 172S information manual asks for this immediately after full power. Climb at {{fact:speed.balked_landing}}.",
+        "When you are settled at the climb attitude and speed, trim roughly forward, then refine it after everything is steady, and complete the rest of the go-around as in lesson P084."
+      ]
+    },
+    {
+      "type": "cockpit",
+      "label": "اعرض في القمرة: عجلة الموازنة ومؤشرها، والخانق، ومؤشر الموقف، وشريط السرعة",
+      "label_en": "Show in the cockpit: the trim wheel and its indicator, the throttle, the attitude indicator and the airspeed tape",
+      "panel": "nxi",
+      "hotspots": [
+        "trim_wheel_indicator",
+        "throttle",
+        "attitude",
+        "airspeed_tape"
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "إذا اقترب الانهيار",
+      "title_en": "If the stall is near",
+      "items": [
+        "ادفع المقود بما يكفي لتخفض زاوية الهجوم ويزول تحذير الانهيار.",
+        "أعد الأنف إلى وضع الصعود العادي.",
+        "وازن لتخفف القوة الكبيرة عن يدك.",
+        "أكمل إجراء إعادة المحاولة، وعد إلى مسارك."
+      ],
+      "items_en": [
+        "Push the wheel enough to reduce the angle of attack and make the stall warning go away.",
+        "Bring the nose back to the normal climb attitude.",
+        "Trim to take the heavy force off your hand.",
+        "Complete the go-around procedure and return to your flight path."
+      ]
+    },
+    {
+      "type": "check",
+      "q_ar": "ارتفع الأنف فوق وضع الصعود، فترك زميلك المقود وبدأ يدير عجلة الموازنة بسرعة. ما الخطأ؟",
+      "q_en": "The nose rises above the climb attitude, and your friend lets go of the wheel and starts turning the trim wheel quickly. What is wrong?",
+      "a_ar": "ترك الأداة السريعة وأمسك البطيئة. المقود يخفض الأنف الآن، وعجلة الموازنة تحتاج وقتاً. يدفع أولاً حتى يزول التحذير ويعود الأنف إلى وضع الصعود، ثم يوازن ليرتاح.",
+      "a_en": "He left the quick tool and took the slow one. The control wheel lowers the nose now, while the trim wheel needs time. He pushes first, until the warning is gone and the nose is back at the climb attitude, and then he trims to rest his hand."
+    },
+    {
+      "type": "callout",
+      "tone": "safety",
+      "title": "درس للأرض فقط",
+      "title_en": "A lesson for the ground only",
+      "text": "هذا الانهيار عرض لا تمرين: لا يُطلب أداؤه إلا من المتقدمين لشهادة المدرب، ويعرضه مدرب مؤهل على ارتفاع آمن وضمن ما يسمح به دليل طائرتك. وإذا وصل إلى انهيار كامل فالاستعادة تحتاج أنفاً منخفضاً كثيراً وتكلفك ارتفاعاً كبيراً، وهذا ما لا تملكه قرب المدرج. فالمطلوب منك أن تمنعه، لا أن تجربه.",
+      "text_en": "This stall is a demonstration, not an exercise: only applicants for an instructor certificate may be asked to perform it, and a qualified instructor shows it at a safe altitude and within what your airplane's handbook allows. If it reaches a full stall, the recovery needs a very low nose and costs you a lot of height, which you do not have near the runway. Your task is to prevent it, not to try it."
+    },
+    {
+      "type": "text",
+      "heading": "أخطاء شائعة والخلاصة",
+      "heading_en": "Common mistakes and summary",
+      "text": "دفع الخانق واليد الأخرى مرتخية على المقود. انتظار الأنف حتى يرتفع ثم الرد عليه. البدء بعجلة الموازنة. البحث عن ذراع القلابات واليد الأخرى لا تمسك الأنف. الإقلاع بموازنة الهبوط.\n\nالخلاصة: الموازنة تحفظ وضعاً لسرعة وقدرة معينتين. إذا غيّرت القدرة فجأة عاد الضغط كله إلى يدك. اجعلها قاعدة واحدة: كلما دفعت الخانق بيد، فادفع المقود بالأخرى حتى يقف الأنف على وضع الصعود، ثم وازن.",
+      "text_en": "Pushing the throttle while the other hand is relaxed on the wheel. Waiting until the nose has risen and only then answering it. Starting with the trim wheel. Looking for the flap lever while the other hand is not holding the nose. Taking off with landing trim.\n\nIn summary: the trim keeps an attitude for one speed and one power setting. If you change the power suddenly, all the pressure comes back to your hand. Make it one rule: whenever one hand pushes the throttle, the other hand pushes the wheel until the nose stands at the climb attitude, and then you trim."
+    }
+  ],
+  "key_terms": [
+    "elevator_trim_stall",
+    "go_around",
+    "trim_tab",
+    "trim_wheel",
+    "elevator",
+    "angle_of_attack",
+    "stall",
+    "stall_warning",
+    "flaps",
+    "final_approach"
+  ],
+  "facts_used": [
+    "flaps.setting_20",
+    "speed.balked_landing"
+  ],
+  "parts": [
+    "elevator_trim_tab",
+    "elevator",
+    "horizontal_stabilizer",
+    "propeller",
+    "trim_wheel_indicator",
+    "control_wheel"
+  ],
+  "cockpit": [
+    "trim_wheel_indicator",
+    "throttle",
+    "attitude",
+    "airspeed_tape"
+  ],
+  "quiz": [
+    {
+      "q_ar": "لماذا يرتفع الأنف وحده عند إعطاء القدرة الكاملة؟",
+      "q_en": "Why does the nose rise by itself when full power is applied?",
+      "choices_ar": [
+        "تيار المروحة الأسرع يدفع الذيل إلى الأسفل بقوة أكبر والدفة على زاويتها",
+        "المحرك يصير أخف",
+        "القلابات ترتفع وحدها",
+        "الجناح يفقد رفعه"
+      ],
+      "choices_en": [
+        "The faster propeller stream pushes the tail down harder with the elevator at the same angle",
+        "The engine becomes lighter",
+        "The flaps come up by themselves",
+        "The wing loses its lift"
+      ],
+      "answer": 0,
+      "explain_ar": "الموازنة تمسك دفة الارتفاع كما كانت، والهواء حولها صار أسرع.",
+      "explain_en": "The trim holds the elevator where it was, and the air around it has become faster."
+    },
+    {
+      "q_ar": "ما أول ما تفعله اليد التي على المقود مع دفع الخانق؟",
+      "q_en": "What does the hand on the wheel do first as the throttle goes in?",
+      "choices_ar": [
+        "تترك المقود",
+        "تسحب لتبدأ الصعود",
+        "تدير عجلة الموازنة",
+        "تدفع بقدر ما يبقي الأنف مستوياً أو على وضع صعود آمن"
+      ],
+      "choices_en": [
+        "It lets go of the wheel",
+        "It pulls to begin the climb",
+        "It turns the trim wheel",
+        "It pushes as much as is needed to keep the nose level or at a safe climb attitude"
+      ],
+      "answer": 3,
+      "explain_ar": "الدفع في الوقت نفسه يمنع المشكلة. الموازنة تأتي بعده.",
+      "explain_en": "Pushing at the same time prevents the problem. The trim comes after it."
+    },
+    {
+      "q_ar": "متى توازن بعد دفع الخانق؟",
+      "q_en": "When do you trim after pushing the throttle?",
+      "choices_ar": [
+        "قبل دفع المقود",
+        "لا توازن أبداً في إعادة المحاولة",
+        "بعد أن تصل إلى وضع الصعود وسرعته، تقريبياً ثم بدقة",
+        "عند ملامسة المدرج"
+      ],
+      "choices_en": [
+        "Before pushing the wheel",
+        "You never trim in a go-around",
+        "After reaching the climb attitude and speed, roughly and then precisely",
+        "At touchdown"
+      ],
+      "answer": 2,
+      "explain_ar": "اليد تضع الأنف، والموازنة تريح اليد.",
+      "explain_en": "The hand places the nose, and the trim rests the hand."
+    },
+    {
+      "q_ar": "أي بند يمنع هذا الانهيار بعد الإقلاع؟",
+      "q_en": "Which item prevents this stall after takeoff?",
+      "choices_ar": [
+        "اختبار الراديو",
+        "وضع مؤشر الموازنة على علامة الإقلاع",
+        "إطفاء الأضواء",
+        "إنزال القلابات كاملة"
+      ],
+      "choices_en": [
+        "A radio check",
+        "Setting the trim pointer at the takeoff mark",
+        "Turning the lights off",
+        "Lowering full flaps"
+      ],
+      "answer": 1,
+      "explain_ar": "موازنة الاقتراب المنسية ترفع الأنف بقدرة الإقلاع كما ترفعه في إعادة المحاولة.",
+      "explain_en": "A forgotten approach trim raises the nose at takeoff power just as it does in a go-around."
+    },
+    {
+      "q_ar": "ما ثمن الاستعادة إذا وصل إلى انهيار كامل؟",
+      "q_en": "What does the recovery cost if it reaches a full stall?",
+      "choices_ar": [
+        "لا شيء تقريباً",
+        "سرعة زائدة فقط",
+        "أنف منخفض كثيراً وارتفاع كبير",
+        "انعطاف كامل"
+      ],
+      "choices_en": [
+        "Almost nothing",
+        "Only extra speed",
+        "A very low nose and a lot of height",
+        "A complete turn"
+      ],
+      "answer": 2,
+      "explain_ar": "لذلك تمنعه قبل أن يكتمل، فالارتفاع قرب المدرج قليل.",
+      "explain_en": "That is why you prevent it before it is complete: near the runway there is little height."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Elevator Trim Stall, pp. 5-20 and 5-21, Figure 5-14"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 9, Go-Arounds, Attitude, p. 9-11, trim set for low airspeed and rough trim"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 5, Fundamentals of Stall Recovery, p. 5-16, a training airplane's trim can be overpowered"
+    },
+    {
+      "id": "AFH",
+      "loc": "Chapter 12, Function of Flaps, p. 12-2, nose-up moment in most high-wing airplanes"
+    },
+    {
+      "id": "NAV3-IM",
+      "loc": "Section 4, Before Takeoff, Elevator Trim, p. 4-30; Balked Landing, pp. 4-23 and 4-47"
+    },
+    {
+      "id": "ACS",
+      "loc": "Area of Operation VII, Task C, PA.VII.C.R5, p. 44; Area IV, Task N, p. 34"
+    }
+  ],
+  "disclaimer": true,
+  "status": "draft",
+  "needs_review": [
+    {
+      "claim_ar": "إنزال القلابات الكبير يرفع الأنف في أغلب الطائرات عالية الجناح.",
+      "reason": "الكتاب (AFH، ص 12-2) يقول «أغلب» ولا يسمي طائرة، والدرس يذكر أن 172S عالية الجناح فقط. يحتاج تأكيداً من مدرب على 172S."
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-12-24"
+}
