@@ -15,8 +15,9 @@
 //    of the holding part beside a part shown alone, a lesson link taken apart framed where the parts end up (motion on);
 //  - renderer.info (draw calls, triangles, geometries, textures) before and after, the pixel-ratio ceiling (1.5 phone, 2 desktop),
 //    the loop asleep when nothing changes, and the console (any error or warning fails; the two known ones of the automated browser are listed).
-// Writes docs/cessna-3d-check.json. SITE_DIR=<dir> checks another build. The failure state and the 2D drawing are checked by tests/no3d_test.js.
-import { createRequire } from "node:module"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+// The long part (a real click on every part) is shared out between 3 copies of this script (CHECK3D_JOBS, --slice=k/n), each with a browser of its own.
+// --only=phone, --only=desktop or --only=rest runs one of its three parts (they can run beside each other). Writes docs/cessna-3d-check.json. SITE_DIR=<dir> checks another build. The failure state and the 2D drawing are checked by tests/no3d_test.js.
+import { spawn } from "node:child_process"; import { createRequire } from "node:module"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), SITE = process.env.SITE_DIR || path.join(ROOT, "dist/site");
 const T = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
@@ -40,7 +41,8 @@ const pointFor = (id) => { const v = window.__v3d, g = v.parts[id], cam = v.came
       out.push([Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)), x, y]); } });
   out.sort((p, q) => p[0] - q[0]); for (const [, x, y] of out.slice(0, 400)) if (document.elementFromPoint(x, y) === c && v.pickAt(x, y) === id) return { x, y }; return null; };
 
-for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, reducedMotion: "reduce" }, 1.5], ["desktop", { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2.5, reducedMotion: "reduce" }, 2]]) {
+const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7), REST = !ONLY || ONLY === "rest", SLICE = (process.argv.find((a) => a.startsWith("--slice=")) || "").slice(8).split("/").map(Number), JOBS = SLICE[1] ? 1 : Math.max(1, Number(process.env.CHECK3D_JOBS) || 3);
+for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, reducedMotion: "reduce" }, 1.5], ["desktop", { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2.5, reducedMotion: "reduce" }, 2]].filter((x) => !ONLY || x[0] === ONLY)) {
   const ctx = await b.newContext(opt), pg = await ctx.newPage(), noise = []; const R = (report.sizes[name] = { viewport: `${opt.viewport.width}x${opt.viewport.height}` });
   pg.on("pageerror", (e) => noise.push("pageerror: " + e.message)); pg.on("console", (m) => { if (/error|warning/.test(m.type()) && !KNOWN.some((k) => k.test(m.text()))) noise.push(m.type() + ": " + m.text().slice(0, 200)); });
   await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
@@ -60,7 +62,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   ok((await ev(() => __v3d.nodes().length)) === CAT.length, `${name}: ${CAT.length} named part nodes`);
 
   // the 100 parts
-  const info = await ev(() => Object.fromEntries(Object.entries(__v3d.parts).map(([id, g]) => [id, { own: (() => { let n = 0; g.traverse((o) => { if (!o.isMesh || o.userData.fx) return; let q = o; while (q && !(q.userData && q.userData.part_id)) q = q.parent; if (q === g) n++; }); return n; })(), engine: !!__v3d.parts.engine_io360.getObjectById(g.id), seen: !!g.userData.seen }])));
+  const info = await ev(() => Object.fromEntries(Object.entries(__v3d.parts).map(([id, g]) => [id, { own: (() => { let n = 0; g.traverse((o) => { if (!o.isMesh || o.userData.fx) return; let q = o; while (q && !(q.userData && q.userData.part_id)) q = q.parent; if (q === g) n++; }); return n; })(), engine: !!__v3d.parts.engine_io360.getObjectById(g.id), seen: !!g.userData.seen, internal: !!g.userData.internal }])));
   const xrayOn = () => ev(() => !!document.querySelector('#v3d [data-a="xray"][aria-pressed="true"]')), xray = (on) => ev((on) => { if (!!document.querySelector('#v3d [data-a="xray"][aria-pressed="true"]') !== on) __v3d.setMode("xray", on); }, on);
   // the camera on 24 directions round what it looks at (8 round, at three heights), at the distance it has
   const orbit = (k, near = Infinity) => ev(([k, near]) => { const v = __v3d, c = v.controls, cam = v.camera, d = Math.min(near ?? Infinity, cam.position.distanceTo(c.target)), az = ((k % 8) * Math.PI) / 4 + 0.3, el = [0.35, -0.25, 1.05][Math.floor(k / 8)];
@@ -69,11 +71,14 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   // fixed wait instead, a busy machine sometimes looked with the camera of the picture before, and the result differed from run to run)
   const drawn = () => ev(() => { __v3d.controls.update(); __v3d.stats(); });
   const look = async (id, views) => { await drawn(); let pt = await ev(pointFor, id); for (const w of views) { if (pt) break; await ev((w) => __v3d.view(w), w); await drawn(); pt = await ev(pointFor, id); }
-    if (!pt) { if (views.length) { await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); await drawn(); } for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); }
+    if (!pt) { if (HID.has(id) && views.length) return null; if (views.length) { await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); await drawn(); } for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); }
       // a small part is drawn when it is big enough on the screen: on a phone a reader pinches closer first, to 5 or 4 m from what the camera looks at
       if (!pt && views.length) await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); for (const near of [5, 4]) for (let k = 0; views.length && k < 24 && !pt; k++) { await orbit(k, near); pt = await ev(pointFor, id); } } return pt; };
-  const noShape = [], noClick = [], how = { normal: [], xray: [], lab: [] }; let listed = 0, clicked = 0;
-  for (const p of CAT) {
+  // a part that sits inside another body or behind a cover has no free point in the picture of the whole aircraft: the reader opens it from the list and shows it
+  // alone («اعزلها»), and there a click on it must answer. So does a part the model marks as internal, once the orbits found no point. A part that is seen from outside gets no such help
+  const HID = new Set(CAT.filter((p) => ["CABIN", "COWL", "PANEL", "TEARDOWN"].includes(p.show)).map((p) => p.id)), solo = async (id) => { await xray(false); await set("pick", id); await settle(60); await ev(() => document.querySelector('#v3d .vcard [data-c="iso"]').click()); await settle(60); await drawn(); let pt = await ev(pointFor, id); for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); } return pt; };
+  const noShape = [], noClick = [], how = { normal: [], xray: [], lab: [], alone: [] }; let listed = 0, clicked = 0;
+  for (const p of JOBS > 1 ? [] : SLICE[1] ? CAT.filter((_, i) => i % SLICE[1] === SLICE[0] - 1) : CAT) {
     await xray(false); await set("pick", p.id); await settle(120); let c = await cardOf();
     if (ok(c && c.title === p.name_ar && c.link.includes(`/parts/${p.id}/`), `${name}: «${p.id}» chosen in the list opens its card (${JSON.stringify(c)})`)) listed++;
     await pg.click("#v3d .vcard .x"); ok((await cardOf()) === null, `${name}: «${p.id}» card closes`);
@@ -83,14 +88,22 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
     let mode = (await xrayOn()) ? "xray" : "normal", pt = await look(p.id, ["general", "side", "front", "top"]);
     if (!pt && mode === "normal") { await xray(true); mode = "xray"; await ev((id) => { __v3d.select(id); __v3d.select(null); }, p.id); await settle(120); pt = await look(p.id, ["general", "side", "front", "top"]); }
     if (!pt && info[p.id].engine) { await xray(false); await ev(() => __v3d.lab(true)); await settle(300); mode = "lab"; pt = await look(p.id, []); }
+    if (!pt && (HID.has(p.id) || info[p.id].internal)) { if (mode === "lab") { await ev(() => __v3d.lab(false)); await settle(300); } mode = "alone"; pt = await solo(p.id); }
     if (pt) { await pg.mouse.click(pt.x, pt.y); await settle(80); c = await cardOf();
       // in the lab the parts keep moving: between finding the point and the click another one can come in front of it. A reader clicks again, and so does this (with a point looked for afresh)
       for (let again = 0; mode === "lab" && again < 4 && !(c && c.link.includes(`/parts/${p.id}/`)); again++) { await ev(() => __v3d.select(null)); pt = await look(p.id, []); if (!pt) break; await pg.mouse.click(pt.x, pt.y); await settle(80); c = await cardOf(); }
       if (ok(c && c.title === p.name_ar && c.link.includes(`/parts/${p.id}/`), `${name}: a click on «${p.id}» in the picture (${mode}) opens its card (${JSON.stringify(c)})`)) { clicked++; how[mode].push(p.id); } }
     else noClick.push(p.id);
-    await ev(() => __v3d.select(null)); if (mode === "lab") { await ev(() => __v3d.lab(false)); await settle(300); }
+    if (mode === "alone") await ev(() => document.querySelector('#v3d .vcard [data-c="iso"]')?.click()); await ev(() => __v3d.select(null)); if (mode === "lab") { await ev(() => __v3d.lab(false)); await settle(300); }
   }
-  R.parts = { total: CAT.length, cardFromList: listed, cardFromClick: clicked, clickedInNormalView: how.normal.length, clickedInInsideView: how.xray.length, clickedInEngineLab: how.lab, groupWithoutShape: noShape, noFreePoint: noClick };
+  if (SLICE[1]) { console.log("SLICE " + JSON.stringify({ listed, clicked, how, noShape, noClick, noise, checks })); await b.close(); srv.close(); process.exit(0); }
+  if (JOBS > 1) {
+    const at = (id) => CAT.findIndex((p) => p.id === id), lots = await Promise.all(Array.from({ length: JOBS }, (_, k) => new Promise((done) => { let out = ""; const c = spawn(process.execPath, [fileURLToPath(import.meta.url), `--only=${name}`, `--slice=${k + 1}/${JOBS}`], { stdio: ["ignore", "pipe", "inherit"] }); c.stdout.on("data", (d) => (out += d)); c.on("close", () => done(out)); })));
+    for (const [k, out] of lots.entries()) { for (const l of out.split("\n")) if (l.startsWith("FAIL ")) { bad++; console.log(l); }
+      const m = out.match(/^SLICE (.*)$/m); if (!ok(m, `${name}: share ${k + 1} of ${JOBS} of the clicks ran to its end`)) continue; const x = JSON.parse(m[1]);
+      listed += x.listed; clicked += x.clicked; checks += x.checks; noise.push(...x.noise); noShape.push(...x.noShape); noClick.push(...x.noClick); for (const h in how) how[h].push(...x.how[h]); }
+    for (const l of [noShape, noClick, ...Object.values(how)]) l.sort((p, q) => at(p) - at(q)); }
+  R.parts = { total: CAT.length, cardFromList: listed, cardFromClick: clicked, clickedInNormalView: how.normal.length, clickedInInsideView: how.xray.length, clickedInEngineLab: how.lab, clickedWhenShownAlone: how.alone, groupWithoutShape: noShape, noFreePoint: noClick };
   ok(listed === CAT.length, `${name}: all ${CAT.length} cards open from the list (${listed})`);
   ok(noClick.length === 0 && clicked === CAT.length - noShape.length, `${name}: every part with a shape has a point to click in the picture (${clicked} of ${CAT.length - noShape.length}; without one: ${noClick.join(", ") || "none"})`);
   ok(noShape.join() === "wing,engine_io360", `${name}: the only parts without a shape of their own are the wing and the engine groups, whose parts answer the clicks (${noShape.join(", ")})`);
@@ -202,7 +215,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   await press("reset"); await settle(700); R.framing = frames;
   ok(frames.every((f) => f.ok), `${name}: the general, front, side and top views show the whole aircraft inside the stage and above the tool bar (px past left/right/top/bar: ${frames.map((f) => `${f.view} ${f.out.join("/")}`).join("; ")})`);
   const strays = await ev(async () => { const v = __v3d, P = v.parts, w = (ms) => new Promise((o) => setTimeout(o, ms)), out = [], iso = () => document.querySelector('#v3d .vcard [data-c="iso"]');
-    const partOf = (o) => { for (let x = o; x; x = x.parent) if (x.userData.part_id) return x; return null; }, under = (a, g) => { for (let x = a; x; x = x.parent) if (x === g) return true; return false; };
+    const partOf = (o) => { for (let x = o; x; x = x.parent) if (x.userData.part_id) return x.userData.twin ? P[x.userData.part_id] : x; return null; }, under = (a, g) => { for (let x = a; x; x = x.parent) if (x === g) return true; return false; };
     const drawn = (o) => { if (!o.layers.isEnabled(0)) return false; for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
     for (const id of Object.keys(P)) { v.select(id); await w(20); iso().click(); await w(20); const s = new Set(); v.scene.traverse((o) => { if (!o.isMesh || !drawn(o)) return; const own = partOf(o); if (own && own.userData.part_id !== id && !under(own, P[id])) s.add(id + ":" + own.userData.part_id); }); out.push(...s); iso()?.click(); v.select(null); await w(10); }
     let off = 0; v.scene.traverse((o) => { if (o.isMesh && !o.layers.isEnabled(0)) off++; }); if (off) out.push(off + " shapes left off the drawn layer"); return out; });
@@ -218,14 +231,14 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   await ctx.close();
 }
 // the link ?parts=wing: the wing is chosen and its card is open
-{ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), pg = await ctx.newPage(), errs = []; pg.on("pageerror", (e) => errs.push(e.message));
+if (REST) { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), pg = await ctx.newPage(), errs = []; pg.on("pageerror", (e) => errs.push(e.message));
   await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
   await pg.goto(base + "/c172/?parts=wing#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await pg.waitForTimeout(700);
   const c = await pg.evaluate(() => { const c = document.querySelector("#v3d .vcard"); return c.hidden ? null : c.querySelector("a.btn").getAttribute("href"); });
   report.deepLink = { url: "/c172/?parts=wing", card: c }; ok(c && c.includes("/parts/wing/") && !errs.length, `the link ?parts=wing opens the wing's card (${c}; ${errs.join(" | ")})`); await ctx.close(); }
 // the graphics context taken away on a phone (the picture boards: the browser's white picture with a broken-image face and nothing said): the canvas is
 // hidden, a line in Arabic says what happened and a button loads the page again; when the context comes back the picture is there again by itself
-{ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), pg = await ctx.newPage(), errs = []; pg.on("pageerror", (e) => errs.push(e.message));
+if (REST) { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), pg = await ctx.newPage(), errs = []; pg.on("pageerror", (e) => errs.push(e.message));
   await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
   await pg.goto(base + "/c172/#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await pg.waitForTimeout(1200);
   const lostUI = () => pg.evaluate(() => { const box = document.querySelector("#v3d .vlost"), c = __v3d.renderer.domElement, s = document.querySelector("#v3d .vstage").getBoundingClientRect(), btn = box && box.querySelector("button");
@@ -238,7 +251,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
     `phone: the graphics context taken away hides the canvas behind a line in Arabic and a «أعد» button of 44 px or more, gone again when the context is back (${JSON.stringify({ l0: [l0.shown, l0.canvas], l1: [l1.shown, l1.covers, l1.top, l1.canvas, l1.button], l2: [l2.shown, l2.canvas] })}; ${errs.join(" | ")})`);
   await ctx.close(); }
 // motion on (every context above asks for reduced motion, which hid these from the checks until the review)
-{ const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), noise = []; pg.on("pageerror", (e) => noise.push("pageerror: " + e.message)); pg.on("console", (m) => { if (/error|warning/.test(m.type()) && !KNOWN.some((k) => k.test(m.text()))) noise.push(m.type() + ": " + m.text().slice(0, 200)); });
+if (REST) { const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), noise = []; pg.on("pageerror", (e) => noise.push("pageerror: " + e.message)); pg.on("console", (m) => { if (/error|warning/.test(m.type()) && !KNOWN.some((k) => k.test(m.text()))) noise.push(m.type() + ": " + m.text().slice(0, 200)); });
   await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
   // counts, for each display frame, how many times each callback asked for by requestAnimationFrame ran
   await pg.addInitScript(() => { const R = window.requestAnimationFrame.bind(window), a = (window.__raf = { ticks: [], t: -1 }); window.requestAnimationFrame = (f) => R((t) => { if (a.t !== t) { a.t = t; a.ticks.push({}); if (a.ticks.length > 600) a.ticks.shift(); } const o = a.ticks[a.ticks.length - 1], k = f.name || "anon"; o[k] = (o[k] || 0) + 1; return f(t); }); });
@@ -280,5 +293,6 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const sh0 = await shadowSum(); await press("lab"); await settle(1200); await lose(false); await press("lab"); await settle(1200); const sh1 = await shadowSum();
   ok(ao1 === "0" && ao2 === "1" && sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * 0.003, `motion on: the context lost while taken apart keeps the baked shade off the separated parts (${ao1}, back together ${ao2}), and lost in the engine lab leaves the aircraft's shadow on the ground (${sh0} / ${sh1})`);
   ok(noise.length === 0, `motion on: no console error or warning (${noise.slice(0, 4).join(" | ")})`); await ctx.close(); }
-fs.writeFileSync(path.join(ROOT, "docs/cessna-3d-check.json"), JSON.stringify({ generated_by: "npm run check:cessna3d", note: "software GL in an automated browser: these are counts, not speed on a real phone", ...report }, null, 1) + "\n");
+const OUT = path.join(ROOT, "docs/cessna-3d-check.json"); if (ONLY) { const old = JSON.parse(fs.readFileSync(OUT, "utf8")); report.sizes = { ...old.sizes, ...report.sizes }; for (const k of Object.keys(old)) if (report[k] == null) report[k] = old[k]; }
+fs.writeFileSync(OUT, JSON.stringify({ generated_by: "npm run check:cessna3d", note: "software GL in an automated browser: these are counts, not speed on a real phone", ...report }, null, 1) + "\n");
 await b.close(); srv.close(); console.log(bad ? `check:cessna3d FAILED (${bad} of ${checks})` : `check:cessna3d OK: ${checks} checks`); process.exit(bad ? 1 : 0);
