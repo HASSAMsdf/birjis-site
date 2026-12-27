@@ -1,0 +1,65 @@
+[
+ {
+  "id": "battery_capacity",
+  "en": "Battery capacity",
+  "ar": "سعة البطارية",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "ampere_hour",
+  "en": "Ampere-hour (Ah)",
+  "ar": "الأمبير ساعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "state_of_charge",
+  "en": "State of charge",
+  "ar": "حالة الشحن",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "hydrometer_float_part",
+  "en": "Float (of a hydrometer)",
+  "ar": "عوامة المكثاف",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "temperature_correction",
+  "en": "Temperature correction",
+  "ar": "تصحيح الحرارة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "constant_voltage_charging",
+  "en": "Constant-voltage charging",
+  "ar": "الشحن بجهد ثابت",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "constant_current_charging",
+  "en": "Constant-current charging",
+  "ar": "الشحن بتيار ثابت",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "battery_capacity_test",
+  "en": "Battery capacity test (load check)",
+  "ar": "اختبار السعة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "distilled_water",
+  "en": "Distilled water",
+  "ar": "الماء المقطر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ }
+]

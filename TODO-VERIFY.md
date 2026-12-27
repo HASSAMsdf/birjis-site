@@ -871,3 +871,26 @@
 - `P260`: The advice to choose a long and wide runway is an inference, not in the 172S books.
 - `P261`: The lesson gives the general 10-degree limit and also points to the 172S book's own timed turn, which uses a different bank (15 degrees for 60 seconds, NAV3 p. 3-26/3-27). The lesson explains the difference without printing the numbers; an instructor should confirm this is how it should be taught. Emergency radio rules (121.5, 7700) are from the American AIM.
 - `P262`: Statistics and migration months are American; months for Iraq need a local source. The propeller and induction filter remark, 'power first', and the go-around advice are inferences. AIM encourages the landing light while the 172S book (NAV3 p. 4-30) prefers the taxi light alone for visibility; the lesson says to follow the airplane's book.
+
+## دروس التوسعة، دفعة الصيانة والكهرباء (E212، E215–E224، E226–E236): ما تركه المراجع المستقل مفتوحاً (2026-12-27)
+
+كل درس كتبه كاتب وراجعه مراجع مستقل على صفحة المصدر. المفتوح (بالإنجليزي مثل ما كتبه المراجع):
+
+- `E215`: PP p. 10-1 uses TBO for the hours left, against its own Glossary p. G-27; the lesson follows the Glossary meaning.
+- `E217`: The books differ: GEN p. 10-33/10-34 says demagnetizing between shots is not normally required, AC 43.13-1B p. 5-25/5-27 asks for it. The lesson says the procedure may require it. The steel of the 172S engine mount and crankshaft is not named in the maintenance manual pages in the library (already in needs_review).
+- `E218`: AC 43.13-1B p. 5-29 calls penetrant generally more sensitive than magnetic particles on steel, while GEN p. 10-18/10-19 recommends magnetic particles for magnetic parts; the lesson follows GEN. The wheel maker's manual was not opened (in needs_review).
+- `E219`: Errors in the handbooks, not used in the lesson: GEN Figure 10-6 says ultrasonic inspection does not indicate depth, against GEN p. 10-23; AC 43.13-1B p. 5-17 gives an eddy current range up to 500 MHz that looks like a misprint.
+- `E220`: IM p. 8-12 asks for the propeller to be turned by hand every week, while NAV3 p. 8-13 says the engine maker does not recommend it in storage. The lesson follows the newer text; a human should check the engine maker's current bulletin. The respraying rule on PP p. 8-21 is written for engines stored in a shipping case.
+- `E221`: The final exploded view is a little small on a phone. PP p. 8-2 and AC p. 8-2 differ on when the engine may be run after a sudden reduction in speed; the lesson follows the stricter one.
+- `E222`: E086 says to start with the gauge and sensor when pressure is low and temperature normal, while E222 reads the dipstick first (PP p. 10-37 lists oil supply first, PP p. 6-19 lists the gauge first). E086 was outside my files; someone should choose one order. Measuring with a known-good gauge at the engine port is not described in the cited pages; the lesson leaves the method to the maintenance manual. The Arabic term for the half-split method awaits glossary review.
+- `E224`: The handbooks differ. GEN p. 12-90 puts 1.240 at the lower edge of medium charge, while AF p. 9-22 calls it one third discharged. GEN needs no correction from 70 to 90 °F, while AF corrects from 80 °F. The lesson follows AF, and a battery technician should confirm that choice.
+- `E226`: The claim that extra resistance in the sense wire or the unit's ground raises the bus voltage is sound reasoning, but no library page states it. It stays in needs_review for a technician.
+- `E227`: The validator warning for the bare number 10 (the wire size) stays on purpose. AF chapter 9 has misprints in this section, so the drops were worked out from the PP p. 4-51 table.
+- `E228`: The clearance from control cables differs between references: 3 in in PP p. 4-57, 1/2 in under light hand pressure in AF p. 9-82 and AC p. 11-53. The maintenance manual decides. The meaning of the changed letter in the example mark is read from the drawing only and stays in needs_review. The lower half of the picture is rather empty after step 3.
+- `E229`: No library page describes a pull test of a crimp, forbids a second squeeze, or lists the visual marks. All three are in needs_review for an avionics technician.
+- `E230`: splice.end_distance stays needs_review, as the rules ask.
+- `E231`: The three bundle facts stay needs_review, as the rules ask.
+- `E233`: The handbooks contradict themselves on two switch types: AF p. 9-97 calls the SPDT 'ON in both positions' beside a center OFF, and GEN p. 12-30 describes the DPST with the DPDT text. The lesson follows the correct meaning.
+- `E234`: elec.stby_batt_min is marked verified in content/facts/c172s.json but its page (loc) is empty, and I did not see the value at its source; someone should add the page.
+- `E235`: Errors in the handbooks, avoided by the lesson: GEN p. 7-7 names 6061 under the 7000 series; AF p. 4-30 says 3003 contains magnesium, while GEN p. 7-7/7-8 says manganese. The alloy of each 172S part is in the structural repair manual, which was not opened.
+- `E236`: The books differ on 2017 rivets: AC 43.13-1B p. 4-19 asks for cold storage only above a certain diameter, GEN p. 7-24 and older lesson E029 say it for all. The lesson speaks of 2024 only; E029 may need a small correction, which I did not make. GEN p. 7-52 and AF p. 4-31 call icebox rivets 'annealed'; the lesson corrects this.

@@ -1,0 +1,6 @@
+[
+ {"id": "capillary_action", "en": "Capillary action", "ar": "الخاصية الشعرية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ دخول السائل في فتحة ضيقة وصعوده فيها من نفسه"},
+ {"id": "penetrant_dwell_time", "en": "Penetrant dwell time", "ar": "زمن التشرب", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المدة التي يبقى فيها السائل النافذ على السطح قبل إزالته"},
+ {"id": "penetrant_developer", "en": "Developer (penetrant inspection)", "ar": "المظهِّر", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ طبقة بيضاء رقيقة تسحب السائل من الشق وتظهره"},
+ {"id": "fluorescent_penetrant", "en": "Fluorescent penetrant", "ar": "السائل النافذ الفلوري", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ يتوهج تحت الضوء الأسود"}
+]

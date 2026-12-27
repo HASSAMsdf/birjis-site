@@ -1,0 +1,6 @@
+[
+ {"id": "wrought_alloy", "en": "Wrought alloy", "ar": "السبيكة المشكّلة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سبيكة تأخذ شكلها بالدرفلة أو السحب أو الطرق، لا بالصب"},
+ {"id": "casting_alloy", "en": "Casting alloy", "ar": "سبيكة الصب", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ سبيكة تُصب سائلة في قالب"},
+ {"id": "cold_rolling", "en": "Cold rolling", "ar": "الدرفلة على البارد", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ تمرير اللوح بين أسطوانتين وهو بارد فيرقّ ويتقسى"},
+ {"id": "alclad_core", "en": "Core (clad sheet)", "ar": "قلب اللوح المكسو", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ السبيكة القوية بين طبقتي الكسوة"}
+]

@@ -1,0 +1,8 @@
+[
+ {"id": "flux_leakage", "en": "Flux leakage", "ar": "تسرب المجال", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ جزء من المجال المغناطيسي يخرج من سطح المعدن عند الشق"},
+ {"id": "circular_magnetization", "en": "Circular magnetization", "ar": "المغنطة الدائرية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المجال يدور حول القطعة"},
+ {"id": "longitudinal_magnetization", "en": "Longitudinal magnetization", "ar": "المغنطة الطولية", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ المجال يجري على طول القطعة"},
+ {"id": "magnetic_yoke", "en": "Magnetic yoke (electromagnetic yoke)", "ar": "النير المغناطيسي", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مغناطيس كهربائي له قدمان توضعان على السطح"},
+ {"id": "nonrelevant_indication", "en": "Nonrelevant indication", "ar": "الإشارة غير الدالة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ إشارة سببها شكل القطعة لا عيب فيها"},
+ {"id": "demagnetization", "en": "Demagnetization", "ar": "إزالة المغنطة", "ata": "51", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

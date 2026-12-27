@@ -1,0 +1,6 @@
+[
+ {"id": "symptom", "en": "Symptom (of a fault)", "ar": "العرض", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "probable_cause", "en": "Probable cause", "ar": "السبب المحتمل", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "half_split", "en": "Half-split method (troubleshooting)", "ar": "طريقة التنصيف", "ata": "71", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "pressure_switch", "en": "Pressure switch", "ar": "مفتاح الضغط", "ata": "79", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

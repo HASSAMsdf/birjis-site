@@ -8748,5 +8748,293 @@
   "loc": "7-5-1b, p. 7-5-1",
   "status": "verified",
   "note": "الارتفاع فوق الأرض الذي تقع عنده أو تحته أكثر ضربات الطيور المبلّغ عنها؛ وتكثر الضربات الأعلى منه في موسم الهجرة"
+ },
+ {
+  "key": "desiccant.lavender_rh",
+  "value": 30,
+  "unit": "%",
+  "source_id": "PP",
+  "loc": "Chapter 8, p. 8-19",
+  "status": "verified",
+  "note": "Relative humidity at which cobalt chloride treated silica gel turns lavender; the same page says that corrosion does not normally take place below it."
+ },
+ {
+  "key": "elec.battery_ah",
+  "value": 12.75,
+  "unit": "Ah",
+  "source_id": "IM",
+  "loc": "Section 6, p. 6-19 (item 24-02-R); also NAV3-IM Section 6, p. 6-18",
+  "status": "verified",
+  "note": "Capacity of the main battery in the standard equipment list, read on both pages. The battery that is fitted to one airplane is checked against its own equipment list."
+ },
+ {
+  "key": "batt.open_full",
+  "value": 26.4,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-91",
+  "status": "verified",
+  "note": "Open circuit voltage of a fully charged 12-cell lead-acid battery, about; the page works it out as 12 x 2.2, and the arithmetic is right."
+ },
+ {
+  "key": "batt.sg_full",
+  "value": "1.275–1.300",
+  "unit": "",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-22; also GEN Chapter 12, p. 12-90",
+  "status": "verified",
+  "note": "Specific gravity of the electrolyte of a fully charged lead-acid battery at 80 °F. The two pages agree."
+ },
+ {
+  "key": "batt.sg_third",
+  "value": "1.240",
+  "unit": "",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-22",
+  "status": "verified",
+  "note": "Specific gravity, about, when the battery is one third discharged, at 80 °F."
+ },
+ {
+  "key": "batt.sg_two_thirds",
+  "value": "1.200",
+  "unit": "",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-22",
+  "status": "verified",
+  "note": "Specific gravity, about, when the battery is two thirds discharged, at 80 °F."
+ },
+ {
+  "key": "batt.sg_ref_temp",
+  "value": 80,
+  "unit": "°F",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-22 and Figure 9-37, p. 9-23",
+  "status": "verified",
+  "note": "Electrolyte temperature at which no correction is added or subtracted."
+ },
+ {
+  "key": "batt.ex_temp",
+  "value": 40,
+  "unit": "°F",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-22 (example)",
+  "status": "verified",
+  "note": "The handbook example of a cold cell."
+ },
+ {
+  "key": "batt.ex_read",
+  "value": "1.260",
+  "unit": "",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-22 (example)",
+  "status": "verified",
+  "note": "The handbook example: what the hydrometer shows at 40 °F."
+ },
+ {
+  "key": "batt.ex_true",
+  "value": "1.244",
+  "unit": "",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-22 (example)",
+  "status": "verified",
+  "note": "The handbook example: the corrected value, 1.260 less 0.016 (Figure 9-37, p. 9-23); the arithmetic is right."
+ },
+ {
+  "key": "batt.sg_spread",
+  "value": "0.050",
+  "unit": "",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-24",
+  "status": "verified",
+  "note": "Difference of specific gravity between the cells of one battery at which its replacement should be considered."
+ },
+ {
+  "key": "batt.freeze_full",
+  "value": -62,
+  "unit": "°C",
+  "source_id": "AF",
+  "loc": "Chapter 9, Figure 9-36, p. 9-22",
+  "status": "verified",
+  "note": "Freezing point of the electrolyte at a specific gravity of 1.275 (the figure prints -80 °F beside it)."
+ },
+ {
+  "key": "batt.freeze_low",
+  "value": -15,
+  "unit": "°C",
+  "source_id": "AF",
+  "loc": "Chapter 9, Figure 9-36, p. 9-22",
+  "status": "verified",
+  "note": "Freezing point of the electrolyte at a specific gravity of 1.150 (the figure prints +5 °F beside it)."
+ },
+ {
+  "key": "elec.overvolt_trip",
+  "value": 31.75,
+  "unit": "V",
+  "source_id": "NAV3-IM",
+  "loc": "Section 3, p. 3-34",
+  "status": "verified",
+  "note": "Main battery bus voltage above which the alternator control unit disconnects the alternator; the page says approximately. An airplane with another panel follows its own handbook."
+ },
+ {
+  "key": "wire.ex_length",
+  "value": 50,
+  "unit": "ft",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-75 (Example A); also PP Chapter 4, p. 4-51",
+  "status": "verified",
+  "note": "Length of the wire run in the handbook example, the ground wire included."
+ },
+ {
+  "key": "wire.ex_current",
+  "value": 20,
+  "unit": "A",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-75 (Example A); also PP Chapter 4, p. 4-52",
+  "status": "verified",
+  "note": "Continuous load in the handbook example."
+ },
+ {
+  "key": "wire.drop_continuous",
+  "value": 1,
+  "unit": "V",
+  "source_id": "AF",
+  "loc": "Chapter 9, Figure 9-121, p. 9-74; also PP Chapter 4, Figure 4-85, p. 4-51",
+  "status": "verified",
+  "note": "Largest recommended voltage drop between the bus and the equipment in a 28-volt system, continuous operation."
+ },
+ {
+  "key": "wire.drop_intermittent",
+  "value": 2,
+  "unit": "V",
+  "source_id": "AF",
+  "loc": "Chapter 9, Figure 9-121, p. 9-74; also PP Chapter 4, Figure 4-85, p. 4-51",
+  "status": "verified",
+  "note": "The same for intermittent operation."
+ },
+ {
+  "key": "wire.intermittent_time",
+  "value": 2,
+  "unit": "min",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-52",
+  "status": "verified",
+  "note": "Longest time that the handbook calls intermittent."
+ },
+ {
+  "key": "wire.ex_drop_10",
+  "value": 1.26,
+  "unit": "V",
+  "source_id": "PP",
+  "loc": "Chapter 4, Figure 4-83, p. 4-51",
+  "status": "verified",
+  "note": "No. 10 copper wire: 1.26 ohms per 1,000 ft in the table; times 50 ft and 20 A gives 1.26 V. FAA-H-8083-31B p. 9-75 uses the same resistance (0.00126 ohms per foot)."
+ },
+ {
+  "key": "wire.ex_drop_8",
+  "value": "0.70",
+  "unit": "V",
+  "source_id": "PP",
+  "loc": "Chapter 4, Figure 4-83, p. 4-51",
+  "status": "verified",
+  "note": "No. 8 copper wire: 0.70 ohms per 1,000 ft in the table; times 50 ft and 20 A gives 0.70 V."
+ },
+ {
+  "key": "wiremark.example",
+  "value": "H215A20",
+  "unit": "",
+  "source_id": "PP",
+  "loc": "Chapter 4, Figure 4-88, p. 4-53; also AF Chapter 9, Figure 9-125, p. 9-76",
+  "status": "verified",
+  "note": "The mark that both handbooks print as their example. It is not a mark of the 172S."
+ },
+ {
+  "key": "wiremark.example_other_side",
+  "value": "H215B20",
+  "unit": "",
+  "source_id": "PP",
+  "loc": "Chapter 4, Figure 4-89, p. 4-54",
+  "status": "verified",
+  "note": "The mark on the other side of the same terminal stud in the handbook drawing."
+ },
+ {
+  "key": "wiremark.interval",
+  "value": 15,
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-76; also PP Chapter 4, p. 4-53",
+  "status": "verified",
+  "note": "Longest distance between two marks printed on the wire itself."
+ },
+ {
+  "key": "wiremark.from_end",
+  "value": 3,
+  "unit": "in",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-53",
+  "status": "verified",
+  "note": "Distance from each junction or end within which a mark stands."
+ },
+ {
+  "key": "route.line_gap",
+  "value": 6,
+  "unit": "in",
+  "source_id": "AC43.13",
+  "loc": "Chapter 11, p. 11-53; also PP Chapter 4, p. 4-57",
+  "status": "verified",
+  "note": "Separation from a flammable fluid line that both texts prefer. Closer needs clamps that hold the two apart."
+ },
+ {
+  "key": "route.line_never",
+  "value": 0.5,
+  "unit": "in",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-57; also AC43.13 Chapter 11, p. 11-53",
+  "status": "verified",
+  "note": "No wire nearer than this to a plumbing line."
+ },
+ {
+  "key": "route.control_gap",
+  "value": 3,
+  "unit": "in",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-57",
+  "status": "verified",
+  "note": "Clearance from control cables; mechanical guards where it cannot be reached. AC 43.13-1B p. 11-53 and FAA-H-8083-31B p. 9-82 accept half an inch when the wire is pushed by hand toward the control, with steel hardware."
+ },
+ {
+  "key": "splice.end_distance",
+  "value": 12,
+  "unit": "in",
+  "source_id": "AC43.13",
+  "loc": "Chapter 11, par. 11-167, p. 11-65",
+  "status": "verified",
+  "note": "أقل مسافة بين وصلة السلك ونهايته (موصل أو طرف)، ممارسة عامة مع استثناءات محددة؛ والنص نفسه في AF p. 9-79"
+ },
+ {
+  "key": "bundle.support_spacing",
+  "value": 24,
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-81",
+  "status": "verified",
+  "note": "أكبر مسافة بين مثبتين لحزمة الأسلاك، ممارسة عامة؛ والقيمة نفسها في AC 43.13-1B الفصل 11"
+ },
+ {
+  "key": "bundle.slack",
+  "value": "1/2",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-78",
+  "status": "verified",
+  "note": "أكبر انحراف معتاد للحزمة بين مثبتين بضغط يد عادي (Figure 9-130)، وقد يُتجاوز إذا لم يكن حولها سطح تحكه"
+ },
+ {
+  "key": "bundle.hole_clearance",
+  "value": "3/8",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 9, p. 9-82",
+  "status": "verified",
+  "note": "إذا قل الفراغ بين الحزمة وحافة الثقب عن هذه القيمة تُركّب حلقة واقية (Figure 9-139)"
  }
 ]
