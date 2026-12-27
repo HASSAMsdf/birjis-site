@@ -1,0 +1,333 @@
+{
+ "id": "P244",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 244,
+ "title_ar": "نظام ADS-B: الإرسال والاستقبال",
+ "title_en": "ADS-B Out and ADS-B In",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يفرّق بين ADS-B Out وADS-B In، ويقول من يرى من في كل حالة.",
+  "أن يشرح من أين يأتي الموقع الذي تبثه الطائرة، وفيم يختلف عن جواب المرسل المجيب.",
+  "أن يتتبع الطرق التي يصل بها رمز طائرة إلى الشاشة.",
+  "أن يعدد الطائرات التي لا تظهر، ويشرح لماذا لا تنبهه الشاشة إلى ذلك.",
+  "أن يستعمل العرض ليعرف أين ينظر، لا ليقرر المناورة."
+ ],
+ "objectives_en": [
+  "Tell ADS-B Out from ADS-B In, and say who sees whom in each case.",
+  "Explain where the position that the airplane broadcasts comes from, and how it differs from a transponder's reply.",
+  "Follow the paths by which an airplane's symbol reaches the display.",
+  "List the airplanes that do not appear, and explain why the display does not tell him so.",
+  "Use the display to know where to look, not to decide a maneuver."
+ ],
+ "summary_ar": "نصفان مختلفان: الإرسال يجعلك مرئياً، والاستقبال يجعلك ترى. من أين يأتي كل رمز على شاشتك: من طائرة تبث، أو محطة أرضية تعيد البث، أو رادار رأى مرسلاً مجيباً. ومن الذي لا يظهر أبداً، ولماذا تبقى عينك هي الأصل.",
+ "summary_en": "Two different halves: transmitting makes you visible, and receiving lets you see. Where each symbol on your display comes from: an airplane that broadcasts, a ground station that rebroadcasts, or a radar that saw a transponder. Who never appears, and why your eyes remain the basis.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "يقول لك زميلك: «طائرتي فيها ADS-B». هذه نصف جملة. هل تُرسل فقط، أم تُرسل وتستقبل؟ إن كانت تُرسل فقط فالمراقب والطيارون الآخرون يرونك، أما أنت فلا يعرض لك هذا النظام أحداً. وإن كانت تستقبل فقد ترى بعض الطائرات، لا كلها.\n\nالدرس P035 شرح كيف تقرأ رموز الحركة الجوية على الشاشة. وهنا نتتبع الرسائل نفسها: من يرسل، ولمن، ومن أين جاء كل رمز. وحين تعرف طريق الرسالة تعرف متى تغيب.",
+   "text_en": "A colleague tells you: \"My airplane has ADS-B.\" That is half a sentence. Does it only transmit, or does it transmit and receive? If it only transmits, the controller and other pilots see you, but the system shows you nobody. If it receives, you may see some of the airplanes, not all of them.\n\nLesson P035 explained how to read the traffic symbols on the display. Here we follow the messages themselves: who sends, to whom, and where each symbol came from. When you know the path of a message, you know when it will be missing."
+  },
+  {
+   "type": "text",
+   "heading": "الإرسال: ADS-B Out",
+   "heading_en": "Transmitting: ADS-B Out",
+   "text": "اسم البث التلقائي المعتمد للمراقبة (Automatic Dependent Surveillance–Broadcast, ADS-B) يصف عمله. تلقائي: لا يحتاج إلى سؤال من رادار ولا إلى ضغطة منك. ومعتمد: يعتمد على موقع تحسبه طائرتك نفسها من الأقمار الصناعية. وبث: الرسالة لكل من يستطيع سماعها، لا لجهة واحدة.\n\nمرة كل ثانية تقريباً تقول طائرتك: هذه هويتي، وهذا موقعي وارتفاعي وسرعتي. تسمعها محطات على الأرض فتوصلها إلى المراقب الجوي، وتسمعها أيضاً الطائرات القريبة المجهزة. وهذا يختلف عن المرسل المجيب (Transponder) الذي عرفته في الدرس P163: ذاك ينتظر سؤال الرادار ثم يجيب، والرادار هو الذي يقيس مكانك. وقد يقوم جهاز واحد بالعملين.\n\nوفي النظام الأمريكي توجب اللائحة 91.225 جهاز الإرسال في مجالات جوية محددة، وإذا كان في طائرتك فأبقه يعمل طوال الرحلة، ومنها التدرج، إلا إذا طلب المراقب غير ذلك. وفي بلدك ارجع إلى سلطة الطيران المدني.",
+   "text_en": "The name Automatic Dependent Surveillance–Broadcast (ADS-B) describes what it does. Automatic: it needs no question from a radar and no key press from you. Dependent: it depends on a position that your own airplane calculates from the satellites. Broadcast: the message is for everyone who can hear it, not for one receiver.\n\nAbout once every second your airplane says: this is my identity, and this is my position, my altitude and my speed. Stations on the ground hear it and pass it to the air traffic controller, and nearby airplanes with the right equipment hear it too. This differs from the transponder you met in lesson P163: that one waits for the radar's question and then answers, and it is the radar that measures where you are. One unit may do both jobs.\n\nIn the U.S. system, regulation 91.225 requires the transmitting equipment in certain airspace, and if your airplane has it, you keep it operating throughout the flight, taxiing included, unless the controller asks otherwise. In your own country, check with the civil aviation authority."
+  },
+  {
+   "type": "text",
+   "heading": "الاستقبال: ADS-B In",
+   "heading_en": "Receiving: ADS-B In",
+   "text": "جهاز الاستقبال قسم آخر، وليس إلزامياً في اللائحة نفسها. وتصل إليه الرسائل بأربعة طرق.\n\nمباشرة من الطائرات: طائرة قريبة تبث على الوصلة نفسها، فتسمعها أنت من دون الأرض.\n\nإعادة البث (Rebroadcast, ADS-R): في الولايات المتحدة وصلتان، {{fact:aim.adsb_uat}} و{{fact:aim.adsb_1090}}. فإن كان جهازك يستقبل وصلة واحدة لم تسمع مباشرة طائرة تبث على الأخرى، فتترجم المحطة الأرضية رسالتها وتعيد بثها لك.\n\nخدمة معلومات الحركة بالبث (Traffic Information Service–Broadcast, TIS-B): طائرة فيها مرسل مجيب فقط. يراها رادار الأرض، فترسل المحطة مكانها إليك. وهذا أبطأ من البث المباشر: يتجدد كل {{fact:aim.tisb_update}} تقريباً، حسب الرادار. وله شروط: أن ترسل طائرتك وتستقبل، وأن تكون في تغطية المحطة، وأن يرى الرادار الطائرة الأخرى.\n\nخدمة معلومات الطيران بالبث (Flight Information Service–Broadcast, FIS-B): ليست طائرات، بل طقس ومعلومات طيران، ولا تأتي إلا على {{fact:aim.adsb_uat}}.",
+   "text_en": "The receiver is a separate part, and that regulation does not require it. Messages reach it in four ways.\n\nDirectly from airplanes: a nearby airplane broadcasts on the same link, so you hear it without the ground.\n\nRebroadcast (ADS-R): in the United States there are two links, {{fact:aim.adsb_uat}} and {{fact:aim.adsb_1090}}. If your receiver takes only one link, you cannot directly hear an airplane that broadcasts on the other, so the ground station translates its message and rebroadcasts it to you.\n\nTraffic Information Service–Broadcast (TIS-B): an airplane that has only a transponder. The ground radar sees it, and the station sends its position to you. This is slower than the direct broadcast: it is updated about every {{fact:aim.tisb_update}}, depending on the radar. It has conditions: your airplane must both transmit and receive, you must be inside the station's coverage, and the radar must see the other airplane.\n\nFlight Information Service–Broadcast (FIS-B): not airplanes, but weather and aeronautical information, and it comes only on {{fact:aim.adsb_uat}}."
+  },
+  {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "who_is_heard",
+   "caption": "أربعة جيران في السماء: من يصل منهم إلى شاشتك، ومن أي طريق؟",
+   "caption_en": "Four neighbors in the sky: which of them reach your display, and by which path?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "طائرتك ترسل فقط: تسمعها المحطة الأرضية، فتظهر عند المراقب. وشاشتك أنت فارغة، مع أن حولك أربعة.",
+     "text_en": "Your airplane only transmits: the ground station hears it, so it appears to the controller. Your own display is empty, although there are four around you."
+    },
+    {
+     "at": 0.17,
+     "show": 0.28,
+     "text": "أُضيف جهاز استقبال. الطائرة 1 تبث على الوصلة نفسها، فتسمعها مباشرة من دون الأرض.",
+     "text_en": "A receiver is added. Airplane 1 broadcasts on the same link, so you hear it directly, without the ground."
+    },
+    {
+     "at": 0.34,
+     "show": 0.45,
+     "text": "الطائرة 2 تبث على الوصلة الأخرى، وجهازك يستقبل وصلة واحدة. فتعيد المحطة الأرضية بث رسالتها لك.",
+     "text_en": "Airplane 2 broadcasts on the other link, and your receiver takes only one. So the ground station rebroadcasts its message to you."
+    },
+    {
+     "at": 0.51,
+     "show": 0.62,
+     "text": "الطائرة 3 فيها مرسل مجيب فقط. يسألها الرادار فتجيب، ثم ترسل المحطة مكانها إليك، أبطأ من البث المباشر.",
+     "text_en": "Airplane 3 has only a transponder. The radar asks and it answers, then the station sends its position to you, slower than a direct broadcast."
+    },
+    {
+     "at": 0.68,
+     "show": 0.78,
+     "text": "المنطاد 4 لا يبث ولا يجيب الرادار، فلا طريق يوصل رمزه إلى شاشتك. عينك وحدها تجده.",
+     "text_en": "Balloon 4 neither broadcasts nor answers the radar, so no road brings its symbol to your display. Only your eyes can find it."
+    },
+    {
+     "at": 0.84,
+     "show": 0.95,
+     "text": "هبطت خلف التل: انقطع ما يأتي من الأرض وبقي البث المباشر. اختفى 2 و3 من شاشتك بلا تنبيه، وهما ما زالا في السماء، واختفيت أنت عند المراقب.",
+     "text_en": "You descended behind the hill: what comes from the ground stopped, and the direct broadcast remains. 2 and 3 disappeared from your display with no alert, yet they are still in the sky, and you disappeared from the controller's."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي لا يظهر على شاشتك؟",
+   "heading_en": "What does not appear on your display?",
+   "text": "طائرة لا تبث وليس فيها مرسل مجيب، كبعض الطائرات الشراعية والمناطيد: لا رسالة منها يسمعها جهازك، ولا جواب منها لسؤال الرادار، فلا رمز لها على شاشتك.\n\nوطائرة فيها مرسل مجيب، لكنها منخفضة لا يراها الرادار، أو أنك أنت خارج تغطية المحطة. والأسوأ أن الشاشة لا تقول لك إنك خرجت من التغطية: يختفي الرمز فقط.\n\nوقد يحدث العكس: يظهر رمز لا طائرة وراءه. فقد ترى نفسك حين تنعطف وأنت تصعد، لأن الرادار يتأخر عن موقعك الحقيقي، وقد ترى طائرة واحدة برمزين.\n\nوتذكّر أن الموقع الذي تبثه يعتمد على GPS. فإن ضاع موقعك أو انخدع جهازك فقد يفقدك المراقب، أو يراك في مكان خاطئ (راجع الدرس P243).",
+   "text_en": "An airplane that does not broadcast and has no transponder, such as some gliders and balloons: it sends no message for your receiver to hear and no answer to the radar's question, so it has no symbol on your display.\n\nAn airplane that has a transponder but is so low that the radar does not see it, or when you yourself are outside the station's coverage. Worse, the display does not tell you that you have left the coverage: the symbol simply disappears.\n\nThe opposite can happen too: a symbol with no airplane behind it. You may see yourself in a climbing turn, because the radar lags behind your true position, and you may see one airplane as two symbols.\n\nAnd remember that the position you broadcast depends on GPS. If your position is lost, or your receiver is deceived, the controller may lose you or see you in the wrong place (see lesson P243)."
+  },
+  {
+   "type": "text",
+   "heading": "في سيسنا 172S",
+   "heading_en": "In the Cessna 172S",
+   "text": "الجواب يختلف مع عمر الطائرة. دليل الجيل الأول من طراز الشاشات لا يذكر ADS-B في وصف أجهزتها. فيها مرسل مجيب، وخدمة حركة جوية أقدم تصل من الرادار الأرضي، ويمنع الدليل المناورة اعتماداً على خريطتها. وقد يكون الجهاز أُضيف إلى طائرتك بعد صنعها، أو جاء معها. فلا تفترض: ابحث في قائمة تجهيزها وملحقات دليلها عن جوابين. هل ترسل؟ وهل تستقبل، ومن أي مصدر؟\n\nوالإشارة تسير في خط النظر (Line of sight). فإذا كنت منخفضاً، أو حجب جسم الطائرة الهوائي في الانعطاف، ضعف الاتصال، والصعود يحسّنه في الغالب.",
+   "text_en": "The answer changes with the airplane's age. The manual of the first generation with displays does not mention ADS-B in the description of its equipment. That airplane has a transponder and an older traffic service that comes from the ground radar, and the manual prohibits maneuvering by its map. The equipment may have been added to your airplane after it was built, or it may have come with it. So do not assume: search its equipment list and the supplements of its manual for two answers. Does it transmit? And does it receive, and from which source?\n\nThe signal travels in line of sight. If you are low, or the airplane's body hides the antenna in a turn, the contact is weaker, and climbing usually improves it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائي المرسل المجيب تحت المقصورة، وهوائيا السقف اللذان يخدمان الاتصال وGPS معاً في طراز الشاشات، والشاشة التي تعرض الحركة",
+   "label_en": "Show on the airplane: the transponder antenna under the cabin, the two roof antennas that serve both communication and GPS in the version with displays, and the display that shows the traffic",
+   "parts": [
+    "transponder_antenna",
+    "com_antenna",
+    "mfd_screen"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: المفاتيح الوظيفية التي تضبط المرسل المجيب، والشاشة متعددة الوظائف التي تعرض الحركة",
+   "label_en": "Show in the cockpit: the softkeys that set the transponder, and the multi-function display that shows the traffic",
+   "panel": "nxi",
+   "hotspots": [
+    "pfd_softkeys",
+    "mfd"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "عرض يساعد عينك، لا نظام تجنب",
+   "title_en": "A display that helps your eye, not an avoidance system",
+   "text": "لا تناور أبداً لأن رمزاً ظهر على الشاشة، ما دمت لا ترى الطائرة نفسها. الرمز يقول لك أين تنظر، ثم تقرر عينك. وإذا سألك المراقب هل ترى الحركة، فلا تقل نعم إلا إن رأيتها من الزجاج، لا على الشاشة. وخلوّ الشاشة لا يعني خلوّ السماء: تابع المسح البصري (Scanning) في كل الرحلة (الدرس P068).",
+   "text_en": "Never maneuver just because a symbol appeared on the display while you do not see the airplane itself. The symbol tells you where to look; then your eyes decide. If the controller asks whether you have the traffic in sight, say yes only if you see it through the glass, not on the display. And an empty display does not mean an empty sky: keep scanning throughout the flight (lesson P068)."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرتك ترسل فقط ولا تستقبل. والطائرة التي أمامك ترسل وتستقبل. من يرى من؟",
+   "q_en": "Your airplane only transmits and does not receive. The airplane ahead of you transmits and receives. Who sees whom?",
+   "a_ar": "المراقب يراكما ما دمتما في تغطية المحطات. والطيار الآخر يرى رمزك على شاشته إن سمع بثك مباشرة أو أعادته له المحطة. أما أنت فلا يعطيك هذا النظام أي رمز، وعليك أن تجده بعينك.",
+   "a_en": "The controller sees both of you as long as you are within the stations' coverage. The other pilot sees your symbol on his display if he hears your broadcast directly or the station rebroadcasts it to him. The system gives you no symbol at all, and you must find him with your eyes."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الظن أن من يرسل يستقبل أيضاً. والظن أن كل رمز يتجدد كل ثانية، وبعضه يأتي من رادار بطيء. وإطفاء جهاز الإرسال على الأرض أو في الجو بلا طلب من المراقب. وإدخال رقم تعريف لا يطابق خطة الرحلة. والتحديق في الشاشة والعين متروكة في الداخل.",
+   "text_en": "Believing that whoever transmits also receives. Believing that every symbol is refreshed each second, when some come from a slow radar. Switching off the transmitter on the ground or in the air without a request from the controller. Entering an identification that does not match the flight plan. Staring at the display with your eyes kept inside."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الإرسال يجعلك مرئياً، والاستقبال يجعلك ترى. يأتيك الرمز مباشرة من طائرة تبث، أو عبر محطة تعيد البث، أو من رادار رأى مرسلاً مجيباً. ومن لا يبث ولا يجيب لا رمز له. فاعرف ما في طائرتك، وأبقِ الإرسال يعمل، وابحث بعينك.",
+   "text_en": "Transmitting makes you visible; receiving lets you see. A symbol comes to you directly from an airplane that broadcasts, or through a station that rebroadcasts, or from a radar that saw a transponder. Whoever neither broadcasts nor replies has no symbol. So know what your airplane has, keep the transmitter operating, and search with your eyes."
+  }
+ ],
+ "key_terms": [
+  "ads_b",
+  "ads_b_out",
+  "ads_b_in",
+  "transponder",
+  "tis_b",
+  "fis_b",
+  "see_and_avoid",
+  "scanning",
+  "gps",
+  "mfd"
+ ],
+ "facts_used": [
+  "aim.adsb_1090",
+  "aim.adsb_uat",
+  "aim.tisb_update"
+ ],
+ "parts": [
+  "transponder_antenna",
+  "com_antenna",
+  "mfd_screen"
+ ],
+ "cockpit": [
+  "pfd_softkeys",
+  "mfd"
+ ],
+ "quiz": [
+  {
+   "q_ar": "طائرتك فيها ADS-B Out فقط. ماذا تعرض شاشتك من الحركة الجوية عن طريق هذا النظام؟",
+   "q_en": "Your airplane has only ADS-B Out. What traffic does your display show through this system?",
+   "choices_ar": [
+    "كل الطائرات القريبة",
+    "لا شيء، فالإرسال وحده لا يستقبل",
+    "الطائرات التي ترسل فقط",
+    "الطائرات التي يتحدث معها المراقب"
+   ],
+   "choices_en": [
+    "All nearby airplanes",
+    "Nothing, because transmitting alone does not receive",
+    "Only the airplanes that transmit",
+    "The airplanes the controller is talking to"
+   ],
+   "answer": 1,
+   "explain_ar": "الإرسال يجعل غيرك يراك. ولكي ترى أنت تحتاج إلى جهاز استقبال وشاشة تعرض ما يصله.",
+   "explain_en": "Transmitting lets others see you. For you to see, you need a receiver and a display that shows what reaches it."
+  },
+  {
+   "q_ar": "من أين يأتي الموقع الذي تبثه طائرتك؟",
+   "q_en": "Where does the position that your airplane broadcasts come from?",
+   "choices_ar": [
+    "يقيسه رادار المراقبة ويرسله إلى الطائرة",
+    "يدخله الطيار بيده كل دقيقة",
+    "تحسبه المحطة الأرضية من قوة الإشارة",
+    "يحسبه مستقبل الأقمار الصناعية في الطائرة نفسها"
+   ],
+   "choices_en": [
+    "The control radar measures it and sends it to the airplane",
+    "The pilot enters it by hand every minute",
+    "The ground station calculates it from the signal strength",
+    "The satellite receiver in the airplane itself calculates it"
+   ],
+   "answer": 3,
+   "explain_ar": "لهذا سُمي «معتمداً»: يعتمد على ملاحة الطائرة نفسها. فإن أخطأ موقعها بثت موقعاً خاطئاً للجميع.",
+   "explain_en": "That is why it is called \"dependent\": it depends on the airplane's own navigation. If its position is wrong, it broadcasts a wrong position to everyone."
+  },
+  {
+   "q_ar": "طائرة قريبة فيها مرسل مجيب ولا تبث ADS-B. كيف قد يصل رمزها إليك؟",
+   "q_en": "A nearby airplane has a transponder but does not broadcast ADS-B. How might its symbol reach you?",
+   "choices_ar": [
+    "يراها رادار أرضي، فترسل المحطة الأرضية مكانها إليك",
+    "تسمع طائرتك جوابها وتحسب مكانها دائماً",
+    "يرسلها طيارها بالراديو",
+    "لا يصل إليك أبداً في أي مكان"
+   ],
+   "choices_en": [
+    "A ground radar sees it, and the ground station sends its position to you",
+    "Your airplane hears its replies and always calculates its position",
+    "Its pilot sends it by radio",
+    "It never reaches you anywhere"
+   ],
+   "answer": 0,
+   "explain_ar": "هذه خدمة TIS-B. وتحتاج إلى أن تكون تلك الطائرة في تغطية الرادار، وأنت في تغطية المحطة.",
+   "explain_en": "This is TIS-B. It needs that airplane to be within radar coverage, and you to be within the station's coverage."
+  },
+  {
+   "q_ar": "هبطت إلى وادٍ خارج تغطية المحطة الأرضية، فاختفى رمز طائرة كنت تتابعها. ما التفسير الصحيح؟",
+   "q_en": "You descended into a valley outside the ground station's coverage, and the symbol of an airplane you were following disappeared. What is the right explanation?",
+   "choices_ar": [
+    "ابتعدت الطائرة، فلا خطر منها",
+    "هبطت الطائرة في مطار قريب",
+    "انقطعت الرسائل التي تأتي من الأرض، وقد تكون الطائرة ما زالت في مكانها",
+    "الشاشة ستنبهك إن كانت الطائرة ما زالت قريبة"
+   ],
+   "choices_en": [
+    "The airplane has moved away, so it is no danger",
+    "The airplane landed at a nearby airport",
+    "The messages that come from the ground stopped, and the airplane may still be there",
+    "The display will alert you if the airplane is still close"
+   ],
+   "answer": 2,
+   "explain_ar": "لا يوجد مؤشر يقول إنك خرجت من التغطية. غياب الرمز معلومة عن الإشارة لا عن السماء.",
+   "explain_en": "There is no indication that you have left the coverage. A missing symbol tells you about the signal, not about the sky."
+  },
+  {
+   "q_ar": "ظهر على الشاشة رمز طائرة قريبة أمامك، ولا تراها بعينك. ما التصرف الصحيح؟",
+   "q_en": "The symbol of an airplane close ahead appears on the display, and you do not see it with your eyes. What is the correct action?",
+   "choices_ar": [
+    "تنعطف فوراً بعيداً عن الرمز",
+    "تركز على الشاشة حتى يبتعد",
+    "تقول للمراقب إنك تراها",
+    "تبحث عنها بعينك في الجهة التي يشير إليها الرمز، وتطلب معلومات من المراقب إن كنت معه"
+   ],
+   "choices_en": [
+    "Turn away from the symbol at once",
+    "Concentrate on the display until it moves away",
+    "Tell the controller that you have it in sight",
+    "Search with your eyes in the direction the symbol shows, and ask the controller for information if you are in contact"
+   ],
+   "answer": 3,
+   "explain_ar": "العرض يساعد العين على الإيجاد فقط. والرمز قد يكون متأخراً أو مكرراً، فلا مناورة بناءً عليه وحده.",
+   "explain_en": "The display only helps the eye to find the airplane. The symbol may be late or duplicated, so there is no maneuver based on it alone."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, 4-5-7, p. 4-5-14 to 4-5-19 (ADS-B Out and In, limitations)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, 4-5-8 to 4-5-10, p. 4-5-19 to 4-5-24 (TIS-B, FIS-B, ADS-R)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 4, 4-1-20, p. 4-1-21 to 4-1-25 (operation on the ground and in flight, line of sight); 4-4-15, p. 4-4-17 and 4-4-18; p. 4-4-19 (traffic in sight)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, 1-1-13, p. 1-1-23 and 1-1-24 (loss of GPS and surveillance)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14, Automatic Dependent Surveillance–Broadcast, p. 14-26"
+  },
+  {
+   "id": "IFH",
+   "loc": "Chapter 5, Automatic Dependent Surveillance—Broadcast, p. 5-28 to 5-30"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.225 (ADS-B Out equipment and use)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Operating Limitations, p. 2-18; Section 7, p. 7-64 and 7-67"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "وصلتا {{fact:aim.adsb_uat}} و{{fact:aim.adsb_1090}}، وتجدد TIS-B كل {{fact:aim.tisb_update}}",
+   "reason": "المفاتيح جديدة في facts.d بحالة needs_review؛ مقروءة من AIM 4-5-7 و4-5-8"
+  },
+  {
+   "claim_ar": "تجهيز كل طائرة 172S بـADS-B يختلف مع سنة صنعها وما أُضيف إليها",
+   "reason": "الدليل المقروء للجيل الأول لا يذكر النظام في القسم 7 ولا في الملحقات المتوفرة منه؛ ولم يُقرأ دليل للطائرات الأحدث. المرجع قائمة تجهيز الطائرة نفسها وملحقات دليلها"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}

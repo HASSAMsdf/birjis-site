@@ -1,0 +1,329 @@
+{
+ "id": "P243",
+ "track": "pilot",
+ "section": 1,
+ "module": "P24",
+ "order": 243,
+ "title_ar": "نظاما WAAS وRAIM: هل نثق بـGPS الآن؟",
+ "title_en": "WAAS and RAIM: can GPS be trusted now?",
+ "acs": [
+  "VI.B"
+ ],
+ "level": "intermediate",
+ "duration_min": 14,
+ "objectives_ar": [
+  "أن يفرّق بين دقة الموقع وسلامة الإشارة.",
+  "أن يشرح لماذا يحتاج RAIM إلى قمر زائد ليكشف الخطأ، وإلى قمرين ليعرف صاحبه.",
+  "أن يتتبع طريق تصحيح WAAS من المحطة المرجعية إلى الطائرة.",
+  "أن يتصرف تصرفاً صحيحاً أمام كل من رسالتي RAIM.",
+  "أن يعدد ما لا يكشفه أي من النظامين."
+ ],
+ "objectives_en": [
+  "Tell the accuracy of a position from the integrity of the signal.",
+  "Explain why RAIM needs one spare satellite to detect an error, and two to find out whose it is.",
+  "Follow the path of a WAAS correction from the reference station to the airplane.",
+  "Act correctly on each of the two RAIM messages.",
+  "List what neither system detects."
+ ],
+ "summary_ar": "الخريطة ترسم موقعك بوضوح حتى لو كان خاطئاً. كيف يفحص المستقبل نفسه بأقمار زائدة (RAIM)، وكيف تقيس محطات أرضية الخطأ وترسل تصحيحه (WAAS)، ومعنى كل رسالة تحذير، وما الذي لا يراه أي من النظامين.",
+ "summary_en": "The map draws your position clearly even when it is wrong. How the receiver checks itself with spare satellites (RAIM), how ground stations measure the error and send its correction (WAAS), what each warning message means, and what neither system sees.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لماذا يهم هذا الدرس؟",
+   "heading_en": "Why does this lesson matter?",
+   "text": "على الخريطة طائرة صغيرة واضحة، حوافها حادة، وموقعها يتغير بسلاسة. لكن الشاشة ترسمها بالوضوح نفسه سواء كان الحساب صحيحاً أم كان أحد الأقمار الصناعية يعطي بيانات خاطئة. والخطأ في إشارة قمر قد يبقى حتى {{fact:aim.sat_fix_delay}} قبل أن تكتشفه محطات التحكم بالأقمار وتصححه.\n\nلذلك يوجد سؤالان مختلفان. الأول: أين أنا؟ وجوابه في الدرس P178. والثاني: هل أستطيع أن أثق بهذا الجواب الآن؟ وهذا ما يسمى سلامة الإشارة (Integrity): أن يحذرك النظام في الوقت المناسب حين لا يصح أن تعتمد عليه. عرفت في الدرس P057 أن مراقبَين اثنين يجيبان عن السؤال الثاني. وهنا نرى كيف يعمل كل منهما، وماذا يقول لك.",
+   "text_en": "On the map there is a small, clear airplane with sharp edges, and its position changes smoothly. But the display draws it just as clearly whether the calculation is right or one of the satellites is giving wrong data. An error in a satellite's signal may last up to {{fact:aim.sat_fix_delay}} before the stations that control the satellites detect and correct it.\n\nSo there are two different questions. The first: where am I? Lesson P178 answers it. The second: can I trust this answer now? This is called integrity: that the system warns you in time when it should not be relied on. In lesson P057 you learned that two watchers answer the second question. Here we see how each of them works, and what it tells you."
+  },
+  {
+   "type": "text",
+   "heading": "المراقب الأول: جهازك نفسه (RAIM)",
+   "heading_en": "The first watcher: your own receiver (RAIM)",
+   "text": "مراقبة سلامة الإشارة ذاتياً (Receiver Autonomous Integrity Monitoring, RAIM) تعني أن المستقبل يفحص نفسه بنفسه، بلا مساعدة من الأرض. وسلاحه الوحيد هو قمر زائد عن الحاجة.\n\nيحتاج الموقع إلى {{fact:gps.min_sats_3d}} أقمار. فإن رأى الجهاز هذا العدد فقط خرج جواب واحد، ولا شيء يقارنه به: لو كذب أحد الأقمار لانزاح الجواب ولم يعترض أحد. أما بخمسة أقمار فيستطيع أن يترك واحداً كل مرة ويحسب من الباقين، فتخرج خمسة أجوبة. إن اجتمعت في نقطة واحدة فالإشارات سليمة، وإن تفرقت فواحد منها خاطئ. لكنه لا يعرف أيها.\n\nومع قمر سادس تعرف بعض الأجهزة: مجموعة واحدة فقط من خمسة أقمار تتفق فيما بينها، وهي المجموعة التي ليس فيها القمر المعطل. فيستبعده الجهاز ويكمل. هذا هو كشف العطل واستبعاده (Fault detection and exclusion, FDE). وفي بعض الأجهزة يحل ارتفاع مقياس الارتفاع محل قمر واحد، ولذلك يطلب الجهاز أن تُدخل ضغط ضبط مقياس الارتفاع (Altimeter setting) الحالي.",
+   "text_en": "Receiver Autonomous Integrity Monitoring (RAIM) means that the receiver checks itself, with no help from the ground. Its only weapon is one satellite more than it needs.\n\nA position needs {{fact:gps.min_sats_3d}} satellites. If the receiver sees only that many, one answer comes out and there is nothing to compare it with: if one satellite lied, the answer would shift and nobody would object. With five satellites, however, it can leave out one at a time and calculate from the rest, so five answers come out. If they gather at one point the signals are healthy; if they scatter, one of them is wrong. But it does not know which.\n\nWith a sixth satellite some receivers do know: only one group of five agrees within itself, the group that does not contain the faulty satellite. So the receiver excludes that satellite and carries on. This is fault detection and exclusion (FDE). In some receivers the altimeter's altitude takes the place of one satellite, and that is why the receiver asks you to enter the current altimeter setting."
+  },
+  {
+   "type": "text",
+   "heading": "المراقب الثاني: محطات على الأرض (WAAS)",
+   "heading_en": "The second watcher: stations on the ground (WAAS)",
+   "text": "نظام التعزيز واسع النطاق (Wide Area Augmentation System, WAAS) يراقب من الخارج. محطات مرجعية في أماكن مقيسة بدقة تستقبل الأقمار نفسها. والمحطة تعرف أين هي، فإن أعطاها قمر جواباً مختلفاً عرفت مقدار الخطأ فوراً. تجمع محطة رئيسية هذه المعلومات وتحسب التصحيح، ثم يُرسل إلى قمر ثابت بالنسبة إلى الأرض (Geostationary satellite)، فيبثه إلى الطائرات على تردد GPS نفسه.\n\nفتكسب طائرتك ثلاثة أشياء: تصحيحاً يزيد الدقة، وخبراً عن القمر الذي لا يصح استعماله، وقمراً إضافياً يُقاس البعد عنه مثل غيره. وإذا استبعد الجهاز قمراً سيئاً فقد لا تلاحظ أنت شيئاً، لأنه يكمل بالباقي.",
+   "text_en": "The Wide Area Augmentation System (WAAS) watches from outside. Reference stations at precisely surveyed places receive the same satellites. A station knows where it is, so if a satellite gives it a different answer, it knows the size of the error at once. A master station collects this information and calculates the correction, which is then sent up to a geostationary satellite, and that satellite broadcasts it to airplanes on the GPS frequency itself.\n\nSo your airplane gains three things: a correction that improves accuracy, news of any satellite that should not be used, and one more satellite whose range is measured like the others. If the receiver excludes a bad satellite you may notice nothing, because it carries on with the rest."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "sat_jury",
+   "caption": "مراقبان يسألان: هل الجواب صحيح؟",
+   "caption_en": "Two watchers ask: is the answer right?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "أربعة أقمار تعطي جواباً واحداً. لو أخطأ أحدها انزاح الجواب عن موقعك، ولا إنذار، لأن لا شيء يقارَن به.",
+     "text_en": "Four satellites give one answer. If one of them goes wrong, the answer shifts away from your position with no alert, because there is nothing to compare it with."
+    },
+    {
+     "at": 0.17,
+     "show": 0.29,
+     "text": "قمر خامس: يترك الجهاز واحداً كل مرة ويحسب من الباقين. خمسة أجوبة متفقة تعني أن الإشارات سليمة.",
+     "text_en": "A fifth satellite: the receiver leaves out one at a time and calculates from the rest. Five answers that agree mean the signals are healthy."
+    },
+    {
+     "at": 0.35,
+     "show": 0.47,
+     "text": "يخطئ قمر فتتفرق الأجوبة. يعرف الجهاز أن في الأقمار خطأ وينذرك، لكنه لا يعرف أيها.",
+     "text_en": "One satellite goes wrong and the answers scatter. The receiver knows that there is an error among them and alerts you, but not which one it is."
+    },
+    {
+     "at": 0.52,
+     "show": 0.66,
+     "text": "مع السادس يجرّب مجموعات من خمسة. المجموعة التي ليس فيها القمر 2 وحدها متفقة، فيستبعده ويكمل.",
+     "text_en": "With the sixth it tries groups of five. Only the group without satellite 2 agrees, so the receiver excludes it and carries on."
+    },
+    {
+     "at": 0.69,
+     "show": 0.84,
+     "text": "المراقب الثاني: محطات تعرف مكانها فتقيس الخطأ، وترسل التصحيح إلى قمر ثابت يبثه إلى طائرتك.",
+     "text_en": "The second watcher: stations that know where they are measure the error and send the correction to a geostationary satellite, which broadcasts it to your airplane."
+    },
+    {
+     "at": 0.87,
+     "show": 0.95,
+     "text": "خارج التغطية لا يصل التصحيح، فيعود الجهاز إلى فحص نفسه بالأقمار الزائدة.",
+     "text_en": "Outside the coverage no correction arrives, so the receiver goes back to checking itself with the spare satellites."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ماذا تقول لك الرسالة؟",
+   "heading_en": "What does the message tell you?",
+   "text": "رسائل RAIM نوعان، ومعناهما مختلف تماماً.\n\nالأول: لا توجد أقمار تكفي للمراقبة. قد يكون الموقع صحيحاً، لكن لا أحد يفحصه. تابع بحذر، وطابق الموقع بوسيلة ثانية.\n\nوالثاني: كُشف تناقض بين الإشارات. هنا يوجد سبب للشك في الموقع نفسه، فلا تعتمد عليه، وانتقل إلى وسيلة أخرى.\n\nوفي الطائرة ذات العدادات الدائرية والمزودة بجهاز GPS من ذلك الجيل، يذكر ملحق الدليل أنك إن تابعت به بعد رسالة فقدان RAIM أثناء الطيران على الطريق، فعليك أن تتحقق من الموقع كل {{fact:im.raim_verify}} بجهاز ملاحة آخر. وإن فُقدت المراقبة أثناء اقتراب بالأجهزة فلا يُكمَل الاقتراب.",
+   "text_en": "RAIM messages are of two kinds, and their meanings are completely different.\n\nThe first: there are not enough satellites for monitoring. The position may be right, but nobody is checking it. Continue with caution, and compare the position with a second means.\n\nThe second: a disagreement between the signals has been detected. Here there is a reason to doubt the position itself, so do not rely on it, and change to another means.\n\nIn the round-gauge airplane fitted with a GPS receiver of that generation, the manual's supplement states that if you go on using it en route after a loss-of-RAIM message, you must verify the position every {{fact:im.raim_verify}} with another navigation system. During an instrument approach, a loss of integrity monitoring means that the approach is not continued."
+  },
+  {
+   "type": "text",
+   "heading": "في طائرتك وفي منطقتك",
+   "heading_en": "In your airplane and in your region",
+   "text": "ليست كل طائرة سيسنا 172S مزودة بمستقبل WAAS. فدليل الجيل الأول ذي الشاشات يذكره للطائرات الأحدث من رقم تسلسلي معين فقط. ارجع إلى دليل طائرتك لتعرف أي المراقبَين معك.\n\nومحطات WAAS في أمريكا الشمالية، وتغطيته هناك. في أوروبا والهند أنظمة مشابهة، تسمى كلها أنظمة التعزيز بالأقمار الصناعية (Satellite-based augmentation system, SBAS). أما في غير مناطق التغطية فيعود المستقبل وحده إلى GPS والمراقبة الذاتية. فلا تفترض أن التصحيح يصلك في بلدك: اقرأ دليل معلومات الطيران الصادر عن سلطة الطيران المدني، والنوتام (NOTAM) قبل الرحلة.",
+   "text_en": "Not every Cessna 172S has a WAAS receiver. The manual of the first generation with displays lists it only for airplanes from a certain serial number on. Check your airplane's manual to find out which of the two watchers you have.\n\nThe WAAS stations are in North America, and that is where its coverage is. Europe and India have similar systems; all of them are called satellite-based augmentation systems (SBAS). Outside the coverage areas the receiver goes back by itself to GPS and self-monitoring. So do not assume that the correction reaches you in your country: read the aeronautical information publication of the civil aviation authority, and the NOTAMs before the flight."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: هوائيا السقف اللذان يخدمان الاتصال وGPS معاً في طراز الشاشات، وهوائي GPS المنفصل في طراز العدادات الدائرية، والشاشتان",
+   "label_en": "Show on the airplane: the two roof antennas, which serve both communication and GPS in the version with displays, the separate GPS antenna of the round-gauge version, and the two displays",
+   "parts": [
+    "com_antenna",
+    "gps_antenna",
+    "g1000_displays_gi275"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: الشاشة متعددة الوظائف وصفحاتها، ومؤشر الوضع الأفقي",
+   "label_en": "Show in the cockpit: the multi-function display and its pages, and the HSI",
+   "panel": "nxi",
+   "hotspots": [
+    "mfd",
+    "hsi"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "ما لا يراه المراقبان",
+   "title_en": "What the two watchers do not see",
+   "text": "الجهاز اللوحي والمستقبل المحمول ليس فيهما تنبيه RAIM، وكذلك كثير من المستقبلات المركّبة للطيران بالرؤية وحده. فإن ضاعت الأقمار أو أخطأت لم يخبرك أحد. وحتى الجهاز الذي يراقب نفسه قد ينخدع بالانتحال (Spoofing)، لأن الإشارات المزيفة قد تتفق فيما بينها. وقاعدة البيانات القديمة خطأ لا يراه أي منهما: الموقع صحيح والخريطة خاطئة. فالمراقب الثالث هو أنت: طابق الشاشة مع ما تراه في الخارج، ومع الساعة والحساب.",
+   "text_en": "A tablet or a handheld receiver has no RAIM alert, and neither do many receivers installed for visual flight only. So if satellites are lost or go wrong, nobody tells you. Even a receiver that monitors itself can be fooled by spoofing, because false signals may agree with one another. And an old database is an error that neither watcher sees: the position is right and the map is wrong. So the third watcher is you: compare the display with what you see outside, and with the clock and your calculation."
+  },
+  {
+   "type": "check",
+   "q_ar": "ظهرت رسالة أن الأقمار لا تكفي للمراقبة، والموقع على الخريطة ما زال يطابق النهر والطريق تحتك. ماذا تفعل؟",
+   "q_en": "A message says there are not enough satellites for monitoring, and the position on the map still matches the river and the road below you. What do you do?",
+   "a_ar": "الموقع صحيح الآن لأنني طابقته بنظري، لكن لا أحد يراقبه عني. أتابع مع مطابقة متكررة بالمعالم وبجهاز ملاحة آخر، وأستعد لترك GPS إن اختلفا.",
+   "a_en": "The position is right at this moment because I matched it by eye, but nobody is watching it for me. I continue with frequent checks against landmarks and another navigation system, and I am ready to leave the GPS if they disagree."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "فهم وضوح الصورة على أنه دليل على صحتها. واعتبار رسالتي RAIM شيئاً واحداً. وترك ضغط الضبط قديماً في جهاز يستعين بمقياس الارتفاع. وافتراض أن WAAS يعمل في كل مكان. والظن أن المراقبة الذاتية تحمي من الانتحال.",
+   "text_en": "Taking a clear picture as proof that it is right. Treating the two RAIM messages as one. Leaving an old altimeter setting in a receiver that uses it for help. Assuming that WAAS works everywhere. Believing that self-monitoring protects against spoofing."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "RAIM جهازك يفحص نفسه بقمر زائد: خمسة تكشف الخطأ، وستة تعرف صاحبه وتستبعده. وWAAS محطات أرضية تعرف مكانها، فتقيس الخطأ وترسل التصحيح والتحذير عبر قمر ثابت. فقدان المراقبة لا يعني أن الموقع خاطئ، بل أن لا أحد يضمنه. وأنت المراقب الأخير دائماً.",
+   "text_en": "RAIM is your own receiver checking itself with a spare satellite: five detect an error, six find out whose it is and exclude it. WAAS is a set of ground stations that know where they are, so they measure the error and send the correction and the warning through a geostationary satellite. Losing the monitoring does not mean that the position is wrong; it means that nobody guarantees it. And you are always the last watcher."
+  }
+ ],
+ "key_terms": [
+  "raim",
+  "waas",
+  "gps",
+  "integrity",
+  "fde",
+  "sbas",
+  "geostationary_satellite",
+  "gnss_spoofing",
+  "navigation_database",
+  "notam"
+ ],
+ "facts_used": [
+  "aim.sat_fix_delay",
+  "gps.min_sats_3d",
+  "im.raim_verify"
+ ],
+ "parts": [
+  "com_antenna",
+  "gps_antenna",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "mfd",
+  "hsi"
+ ],
+ "quiz": [
+  {
+   "q_ar": "يرى المستقبل أربعة أقمار فقط، وليس فيه مساعدة من مقياس الارتفاع. ماذا يستطيع؟",
+   "q_en": "The receiver sees only four satellites and gets no help from the altimeter. What can it do?",
+   "choices_ar": [
+    "يحسب موقعاً ويضمن صحته",
+    "يحسب موقعاً، لكنه لا يستطيع أن يفحصه",
+    "لا يحسب أي موقع",
+    "يستبعد القمر المعطل ويكمل"
+   ],
+   "choices_en": [
+    "Calculate a position and guarantee that it is right",
+    "Calculate a position, but it cannot check it",
+    "It cannot calculate any position",
+    "Exclude the faulty satellite and carry on"
+   ],
+   "answer": 1,
+   "explain_ar": "أربعة أقمار تعطي جواباً واحداً، ولا يبقى قمر زائد يقارَن به. فالموقع موجود، أما المراقبة فلا.",
+   "explain_en": "Four satellites give one answer, and no spare satellite is left to compare it with. The position is there, but the monitoring is not."
+  },
+  {
+   "q_ar": "لماذا يستبعد الجهاز القمر المعطل بستة أقمار ولا يستطيع ذلك بخمسة؟",
+   "q_en": "Why can the receiver exclude the faulty satellite with six satellites but not with five?",
+   "choices_ar": [
+    "لأن القمر السادس يعمل دائماً",
+    "لأن الإشارة تصبح أقوى",
+    "لأن الخمسة لا تكفي لحساب الموقع",
+    "لأن مجموعة من خمسة أقمار بلا القمر المعطل تتفق فيما بينها، فيعرفه الجهاز"
+   ],
+   "choices_en": [
+    "Because the sixth satellite always works",
+    "Because the signal becomes stronger",
+    "Because five are not enough to calculate a position",
+    "Because one group of five without the faulty satellite agrees within itself, so the receiver identifies it"
+   ],
+   "answer": 3,
+   "explain_ar": "بخمسة أقمار كل مجموعة من أربعة تعطي جواباً، ولا شيء يقول أيها الصحيح. أما بستة فالمجموعة المتفقة تكشف القمر الذي خرج منها.",
+   "explain_en": "With five satellites every group of four gives an answer, and nothing says which one is right. With six, the group that agrees reveals the satellite left out of it."
+  },
+  {
+   "q_ar": "كيف تعرف محطة WAAS المرجعية أن إشارة قمر فيها خطأ؟",
+   "q_en": "How does a WAAS reference station know that a satellite's signal has an error?",
+   "choices_ar": [
+    "موقعها مقيس بدقة من قبل، فتقارن ما تقوله الإشارة بما تعرفه",
+    "تسأل الطائرات القريبة عن مواقعها",
+    "تقيس ارتفاع القمر بالرادار",
+    "تنتظر رسالة من القمر نفسه"
+   ],
+   "choices_en": [
+    "Its position was surveyed precisely beforehand, so it compares what the signal says with what it knows",
+    "It asks nearby airplanes for their positions",
+    "It measures the satellite's height with radar",
+    "It waits for a message from the satellite itself"
+   ],
+   "answer": 0,
+   "explain_ar": "المحطة لا تبحث عن موقعها، فهو معروف. لذلك يظهر خطأ الإشارة لها مباشرة، ومنه يُحسب التصحيح.",
+   "explain_en": "The station does not look for its position; it is known. So the error in the signal shows directly, and the correction is calculated from it."
+  },
+  {
+   "q_ar": "ظهرت رسالة أن المراقبة كشفت تناقضاً بين الإشارات. ما معناها؟",
+   "q_en": "A message says that the monitoring has detected a disagreement between the signals. What does it mean?",
+   "choices_ar": [
+    "الأقمار قليلة، والموقع سليم على الأغلب",
+    "قاعدة البيانات منتهية",
+    "يوجد سبب للشك في الموقع نفسه، فانتقل إلى وسيلة أخرى",
+    "نظام WAAS صحح الخطأ"
+   ],
+   "choices_en": [
+    "There are few satellites, and the position is most likely sound",
+    "The database has expired",
+    "There is a reason to doubt the position itself, so change to another means",
+    "WAAS has corrected the error"
+   ],
+   "answer": 2,
+   "explain_ar": "هذا هو النوع الثاني من الرسائل. النوع الأول يقول إن الأقمار لا تكفي للفحص، أما هذا فيقول إن الفحص تم ووجد خطأ محتملاً.",
+   "explain_en": "This is the second kind of message. The first kind says there are not enough satellites for the check; this one says the check was made and found a potential error."
+  },
+  {
+   "q_ar": "تطير بطائرة فيها مستقبل WAAS في منطقة لا تغطيها أي من أنظمة التعزيز. ما الذي يحدث؟",
+   "q_en": "You fly an airplane with a WAAS receiver in a region that no augmentation system covers. What happens?",
+   "choices_ar": [
+    "يتوقف المستقبل عن العمل",
+    "يعود إلى GPS وحده، ويراقب المستقبل سلامة الإشارة بنفسه",
+    "تبقى الدقة والمراقبة كما هي",
+    "يصبح الموقع خاطئاً حتماً"
+   ],
+   "choices_en": [
+    "The receiver stops working",
+    "It goes back to GPS alone, and the receiver monitors the integrity by itself",
+    "The accuracy and the monitoring stay the same",
+    "The position is certainly wrong"
+   ],
+   "answer": 1,
+   "explain_ar": "خارج التغطية لا يصل تصحيح ولا تحذير من الأرض، فيعتمد المستقبل على الأقمار التي يراها وعلى المراقبة الذاتية.",
+   "explain_en": "Outside the coverage no correction or warning arrives from the ground, so the receiver depends on the satellites it sees and on self-monitoring."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, 1-1-17 a3, p. 1-1-26 (RAIM, FDE and the two messages); 1-1-17 b1, p. 1-1-27 (VFR receivers, database, antenna)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, 1-1-18, p. 1-1-41 to 1-1-47 (WAAS: stations, messages, coverage, reversion to GPS)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 1, 1-1-13, p. 1-1-23 and 1-1-24 (RAIM and spoofing)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 16, Global Positioning System, p. 16-31 to 16-33"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 9, Supplement 19, p. S19-4, S19-13 and S19-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 2, Operating Limitations, p. 2-19; Section 7, p. 7-63 and 7-67"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مدة بقاء خطأ القمر قبل تصحيحه: حتى {{fact:aim.sat_fix_delay}}",
+   "reason": "المفتاح جديد في facts.d بحالة needs_review؛ مقروء من AIM 1-1-17 a3"
+  },
+  {
+   "claim_ar": "التحقق من الموقع كل {{fact:im.raim_verify}} بعد رسالة فقدان RAIM",
+   "reason": "المفتاح جديد في facts.d بحالة needs_review؛ مقروء من ملحق جهاز GPS في دليل 172S القديم، ويخص الطيران بالأجهزة بذلك الجهاز"
+  },
+  {
+   "claim_ar": "مستقبل WAAS في 172S حسب الرقم التسلسلي",
+   "reason": "مأخوذ من دليل 2005/2006؛ المرجع دليل الطائرة نفسها"
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
