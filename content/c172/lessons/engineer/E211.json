@@ -1,0 +1,338 @@
+{
+ "id": "E211",
+ "track": "engineer",
+ "section": 1,
+ "module": "E23",
+ "order": 238,
+ "title_ar": "مبرد الزيت وصمام التجاوز",
+ "title_en": "The oil cooler and its bypass valve",
+ "ata": [
+  "79",
+  "79-20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يتتبع طريق الزيت البارد وطريق الزيت الساخن بين المضخة والمرشح.",
+  "أن يشرح كيف يغلق العنصر الحراري الطريق القصير.",
+  "أن يفرق بين صمام تجاوز المبرّد وصمام تجاوز المرشح وصمام تنفيس الضغط.",
+  "أن يرتب خطوات البحث عن سبب ارتفاع حرارة الزيت."
+ ],
+ "objectives_en": [
+  "Follow the way of cold oil and the way of hot oil between the pump and the filter.",
+  "Explain how the thermostatic element closes the short way.",
+  "Tell the cooler's bypass valve, the filter's bypass valve and the relief valve apart.",
+  "Put the search for the cause of high oil temperature in the right order."
+ ],
+ "summary_ar": "الزيت البارد يتجاوز المبرّد، والساخن يمر فيه، ولا أحد يضغط مفتاحاً. درس عن مبرّد الزيت في 172S وصمامه الحراري، وعن عطلين مختلفين يعطيان القراءة العالية نفسها.",
+ "summary_en": "Cold oil goes past the cooler, hot oil goes through it, and nobody presses a switch. A lesson about the oil cooler of the 172S and its thermostatic valve, and about two different faults that give the same high reading.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "زيت بارد ضار، وزيت ساخن ضار",
+   "heading_en": "Cold oil harms, hot oil harms",
+   "text": "الزيت الساخن جداً يخف، فيضعف غشاؤه في المحامل. والزيت البارد جداً يثخن، فيقاوم الجريان ويصل إلى المحامل متأخراً. إذن لا نريد مبرّداً يعمل دائماً، بل مبرّداً يعمل عند الحاجة.\n\nفي 172S لا يفعل الطيار هذا، ولا يوجد مفتاح له. يفعله صمام صغير تحركه حرارة الزيت نفسه. مررنا به سريعاً في الدرس E208، وهنا نفتحه.",
+   "text_en": "Oil that is too hot becomes thin, and its film in the bearings grows weak. Oil that is too cold is thick, resists flowing and reaches the bearings late. So we do not want a cooler that always works, but one that works when it is needed.\n\nIn the 172S the pilot does not do this, and there is no switch for it. A small valve does it, moved by the heat of the oil itself. We passed it quickly in lesson E208; here we open it."
+  },
+  {
+   "type": "text",
+   "heading": "المبرّد: زيت في جهة وهواء في جهة",
+   "heading_en": "The cooler: oil on one side, air on the other",
+   "text": "مبرّد الزيت (Oil cooler) في 172S على حاجز التبريد الخلفي الأيمن، ويصله بعلبة الملحقات خرطومان مرنان. يمر الزيت في ممرات ضيقة، وتمر حولها زعانف رقيقة يعبر الهواء بينها. لا يلتقي الزيت والهواء، والحرارة وحدها تنتقل عبر المعدن.\n\nوالهواء هو نفسه الذي يبرّد الأسطوانات: تحبسه الحواجز فوق المحرك، راجع الدرس E070، فيُدفع عبر المبرّد إلى الخلف. لهذا يضعف المبرّد إذا تمزق مانع في الحواجز، ولو كان هو نفسه نظيفاً.",
+   "text_en": "The oil cooler of the 172S is on the right rear cooling baffle, and two flexible hoses join it to the accessory housing. The oil goes through narrow passages, with thin fins round them and air passing between the fins. The oil and the air never meet; only the heat crosses the metal.\n\nThe air is the same air that cools the cylinders: the baffles hold it above the engine, see lesson E070, and it is pushed backward through the cooler. That is why the cooler becomes weak when a seal of the baffles is torn, even if the cooler itself is clean."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: المبرّد وخرطوماه وصمام التجاوز ومجس الحرارة",
+   "label_en": "Show on the airplane: the cooler, its hoses, the bypass valve and the temperature probe",
+   "parts": [
+    "oil_cooler",
+    "oil_cooler_hose",
+    "oil_cooler_bypass_valve",
+    "oil_temperature_probe"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "text",
+   "heading": "من يختار الطريق؟",
+   "heading_en": "Who chooses the way?",
+   "text": "بعد المضخة يصل الزيت إلى صمام التجاوز الحراري لمبرّد الزيت (Thermostatic oil cooler bypass valve). أمامه طريقان: قصير إلى المرشح مباشرة، وطويل عبر الخرطوم والمبرّد والخرطوم الآخر ثم المرشح.\n\nفي الصمام عنصر حراري (Thermostatic element) يغمره الزيت ويطول إذا سخن. ما دام الزيت بارداً يبقى العنصر قصيراً والطريق القصير مفتوحاً، فيمضي الزيت في الطريق الأسهل. وحين يسخن يتمدد العنصر ويدفع قرصاً نحو مقعده، فيضيق الطريق القصير ثم ينغلق، ولا يبقى إلا المبرّد.\n\nلاحظ أن الصمام لا «يفتح» المبرّد. طريق المبرّد مفتوح دائماً، والصمام يغلق الطريق الذي يغني عنه.",
+   "text_en": "After the pump the oil comes to the thermostatic oil cooler bypass valve. Two ways lie before it: a short one straight to the filter, and a long one through the hose, the cooler and the other hose, and then the filter.\n\nIn the valve is a thermostatic element, which stands in the oil and grows with heat. When the oil is cold the element is short and the short way is open, and the oil goes the easier way. When it warms up the element grows and pushes a disc toward its seat, so the short way narrows and then shuts, and only the cooler is left.\n\nNotice that the valve does not \"open\" the cooler. The cooler's way is always open; the valve closes the way that avoids it."
+  },
+  {
+   "type": "text",
+   "heading": "بين المفتوح والمغلق",
+   "heading_en": "Between open and shut",
+   "text": "لا يقفز العنصر من حال إلى حال. يصف كتاب المحركات مثالاً من محرك آخر متقابل الأسطوانات: يبدأ صمامه بالانغلاق قرب {{fact:oil.cooler_ex_begin}}، ولا ينغلق تماماً إلا قرب {{fact:oil.cooler_ex_shut}}. بين الحرارتين يذهب جزء إلى المبرّد ويمضي الباقي في الطريق القصير. إذا برد الزيت قليلاً قصر العنصر، وإذا سخن طال، فيستقر الزيت من تلقاء نفسه.\n\nهذان الرقمان مثال من الكتاب، لا قيمتان لهذه الطائرة. قيم صمامها وطريقة فحصه في وثائق صانع المحرك.",
+   "text_en": "The element does not jump from one state to the other. The powerplant handbook describes an example from another engine with opposed cylinders: its valve begins to close near {{fact:oil.cooler_ex_begin}}, and is completely closed only near {{fact:oil.cooler_ex_shut}}. Between the two temperatures a part goes to the cooler and the rest takes the short way. If the oil cools a little the element becomes shorter, if it heats it becomes longer, and so the oil settles by itself.\n\nThese two numbers are the handbook's example, not values for this airplane. The values of its valve and the way to test it are in the engine maker's documents."
+  },
+  {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "oil_cooler_choice",
+   "caption": "المبرّد وخرطوماه وصمامه من الخلف، ومقطع مبسط في الصمام. حركة العنصر في المقطع أكبر من حقيقتها.",
+   "caption_en": "The cooler, its two hoses and its valve from behind, with a simplified cut through the valve. The element's movement in the cut is larger than in reality.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "الزيت بارد: الصمام مفتوح، فيمضي الزيت من المضخة إلى المرشح مباشرة ويسخن بسرعة.",
+     "text_en": "The oil is cold: the valve is open, so the oil goes straight from the pump to the filter and warms up quickly."
+    },
+    {
+     "at": 0.2,
+     "show": 0.33,
+     "text": "يسخن الزيت فيتمدد العنصر ويضيّق الطريق القصير. جزء من الزيت يذهب إلى المبرّد.",
+     "text_en": "The oil warms, so the element grows and narrows the short way. Part of the oil goes to the cooler."
+    },
+    {
+     "at": 0.45,
+     "show": 0.57,
+     "text": "الزيت ساخن: انغلق الطريق القصير. يمر الزيت كله في الخرطوم والمبرّد، ويأخذ الهواء حرارته.",
+     "text_en": "The oil is hot: the short way is shut. All the oil goes through the hose and the cooler, and the air takes its heat."
+    },
+    {
+     "at": 0.66,
+     "show": 0.79,
+     "text": "عطل أول: الصمام عالق مفتوحاً. المبرّد نظيف، لكن الزيت لا يصل إليه، فترتفع الحرارة.",
+     "text_en": "First fault: the valve is stuck open. The cooler is clean, but the oil does not reach it, so the temperature rises."
+    },
+    {
+     "at": 0.86,
+     "show": 0.97,
+     "text": "عطل ثانٍ: الصمام سليم والزيت يصل، لكن الغبار سدّ زعانف المبرّد. القراءة نفسها، والمكان مختلف.",
+     "text_en": "Second fault: the valve is sound and the oil arrives, but dust has choked the cooler's fins. The same reading, a different place."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يقيسه المؤشر؟",
+   "heading_en": "What does the gauge measure?",
+   "text": "في محركات الحوض الرطب يوضع مجس حرارة الزيت (Oil temperature probe) بعد المبرّد، وفي 172S مكانه في علبة الملحقات عند المرشح. فالمؤشر يقول لك حرارة الزيت الذاهب إلى المحامل، لا حرارة الزيت العائد منها. لذلك يظهر عليه أي خلل في التبريد كقراءة غير معتادة.\n\nوفي البرد القارس قد تقلع الطائرة ومؤشر الحرارة لم يصل إلى الأخضر بعد. يقبل دليلها ذلك بعد تدفئة كافية، إذا تسارع المحرك بسلاسة وبقي ضغط الزيت طبيعياً وثابتاً.",
+   "text_en": "In wet-sump engines the oil temperature probe is placed after the cooler, and in the 172S it sits in the accessory housing near the filter. So the gauge tells you the temperature of the oil that goes to the bearings, not of the oil that comes back from them. That is why any fault in the cooling shows on it as an unusual reading.\n\nIn very cold weather the airplane may take off with the temperature indication not yet in the green. Its manual accepts this after a sufficient warm-up, if the engine accelerates smoothly and the oil pressure stays normal and steady."
+  },
+  {
+   "type": "cockpit",
+   "label": "اعرض في القمرة: حرارة الزيت مع ضغطه",
+   "label_en": "Show in the cockpit: the oil temperature together with its pressure",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip",
+    "oil_temp_press"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "حرارة الزيت عالية: ابحث بهذا الترتيب",
+   "title_en": "High oil temperature: search in this order",
+   "items": [
+    "مستوى الزيت: زيت قليل يدور أسرع ولا يجد وقتاً ليبرد.",
+    "المؤشر والمجس وموصله: هل القراءة حقيقية؟ قفزة مفاجئة تشير إلى الكهرباء، لأن الزيت يسخن ببطء.",
+    "هواء المبرّد: غبار أو حشرات بين الزعانف، أو مانع ممزق في الحواجز.",
+    "الخرطومان: التواء أو انثناء حاد يخنق الزيت، أو تسرب عند الوصلات.",
+    "صمام التجاوز: إذا كان كل ما سبق سليماً فقد يكون عالقاً على الطريق القصير. يُخرج ويُفحص كما يقول دليل صانع المحرك."
+   ],
+   "items_en": [
+    "The oil level: a small amount of oil goes round more often and has no time to cool.",
+    "The indicator, the probe and its connector: is the reading true? A sudden jump points to the electrical side, because oil heats slowly.",
+    "The cooler's air: dust or insects between the fins, or a torn seal in the baffles.",
+    "The two hoses: a twist or a sharp bend that chokes the oil, or a leak at the fittings.",
+    "The bypass valve: if all of the above is sound, it may be stuck on the short way. It is taken out and tested as the engine maker's manual says."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "ثلاثة صمامات، ثلاثة أسباب",
+   "title_en": "Three valves, three causes",
+   "text": "في طريق الزيت ثلاثة صمامات تتشابه أسماؤها. صمام تجاوز المبرّد تحركه الحرارة، ويختار طريق التبريد. صمام تجاوز المرشح يحركه فرق الضغط عبر الورق، راجع الدرس E210. صمام تنفيس الضغط يحركه ضغط النظام، ويعيد الزائد إلى الحوض، راجع الدرس E209. قبل أن تقول «الصمام معطل» قل أي صمام.",
+   "text_en": "The oil's way has three valves with similar names. The cooler's bypass valve is moved by temperature and chooses the way of cooling. The filter's bypass valve is moved by the difference of pressure across the paper; see lesson E210. The relief valve is moved by the pressure of the system and sends the surplus back to the sump; see lesson E209. Before you say \"the valve is faulty\", say which valve."
+  },
+  {
+   "type": "check",
+   "q_ar": "حرارة الزيت أعلى من المعتاد في كل رحلة. بعد إطفاء المحرك قرّب الفني يده من الخرطومين بحذر، فوجدهما أبرد بكثير من علبة الملحقات. ماذا يستنتج؟",
+   "q_en": "The oil temperature is higher than usual on every flight. With the engine shut down, the technician carefully brought his hand near the two hoses and found them much cooler than the accessory housing. What does he conclude?",
+   "a_ar": "الزيت الساخن لا يمر في الخرطومين، فالمبرّد لا يعمل مهما كان نظيفاً. الشبهة على صمام التجاوز العالق على الطريق القصير، أو على انسداد في طريق المبرّد. لو كان السبب غباراً على الزعانف لكان الخرطومان ساخنين.",
+   "a_en": "The hot oil does not go through the hoses, so the cooler is not working however clean it is. The suspicion falls on a bypass valve stuck on the short way, or on a blockage in the cooler's way. If dust on the fins were the cause, the hoses would be hot."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "الأول: أن تظن أن تجاوز المبرّد عطل. في الدقائق الأولى هو العمل الصحيح.\n\nالثاني: أن تنظف المبرّد وتنسى الحواجز التي تأتيه بالهواء.\n\nالثالث: أن تقرأ الحرارة وحدها. حرارة ترتفع وضغط ينزل معاً قد تعني زيتاً يضيع، وهذا وضع طوارئ لا بند صيانة.\n\nالرابع: أن تغطي فتحات التبريد في البرد بما تجده. في دليل الطائرة عدّة شتوية اختيارية (Winterization kit) من غطاءين، ومعها حرارة الهواء التي تُنزع عندها.",
+   "text_en": "First: thinking that going past the cooler is a fault. In the first minutes it is the right thing.\n\nSecond: cleaning the cooler and forgetting the baffles that bring it the air.\n\nThird: reading the temperature alone. Temperature rising and pressure falling together may mean that oil is being lost, and that is an emergency, not a maintenance item.\n\nFourth: covering the cooling openings in the cold with whatever you find. The airplane's manual has an optional winterization kit of two cover plates, with the air temperature above which it is removed."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "المبرّد يخرج حرارة الزيت إلى الهواء، وصمام التجاوز الحراري يقرر متى. الزيت البارد يأخذ الطريق القصير إلى المرشح، والساخن يمدد العنصر فيغلق القصير ويمر بالمبرّد. القراءة العالية لها أماكن كثيرة: زيت قليل، أو هواء ضائع، أو زعانف مسدودة، أو صمام عالق. ابدأ بالأسهل.",
+   "text_en": "The cooler gives the oil's heat to the air, and the thermostatic bypass valve decides when. Cold oil takes the short way to the filter; hot oil makes the element grow, so the short way shuts and the oil goes through the cooler. A high reading can come from many places: little oil, lost air, choked fins or a stuck valve. Begin with the easiest."
+  }
+ ],
+ "key_terms": [
+  "oil_cooler",
+  "thermostatic_bypass_valve",
+  "thermostatic_element",
+  "cooling_baffle",
+  "baffle_seal",
+  "viscosity",
+  "oil_film",
+  "wet_sump"
+ ],
+ "facts_used": [
+  "oil.cooler_ex_begin",
+  "oil.cooler_ex_shut"
+ ],
+ "parts": [
+  "oil_cooler",
+  "oil_cooler_bypass_valve",
+  "oil_cooler_hose",
+  "oil_temperature_probe",
+  "oil_filter_element",
+  "oil_pump_gears"
+ ],
+ "cockpit": [
+  "eis_strip",
+  "oil_temp_press"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين يذهب الزيت البارد بعد المضخة في 172S؟",
+   "q_en": "Where does cold oil go after the pump in the 172S?",
+   "choices_ar": [
+    "إلى المبرّد ثم الحوض",
+    "إلى جدران الأسطوانات",
+    "يعود إلى المضخة",
+    "إلى المرشح مباشرة"
+   ],
+   "choices_en": [
+    "To the cooler and then the sump",
+    "To the cylinder walls",
+    "Back to the pump",
+    "Straight to the filter"
+   ],
+   "answer": 3,
+   "explain_ar": "صمام التجاوز مفتوح والزيت بارد، فيأخذ الزيت الطريق القصير ويسخن أسرع.",
+   "explain_en": "The bypass valve is open while the oil is cold, so the oil takes the short way and warms up faster."
+  },
+  {
+   "q_ar": "ما الذي يحرك صمام تجاوز المبرّد؟",
+   "q_en": "What moves the cooler's bypass valve?",
+   "choices_ar": [
+    "فرق الضغط عبر ورق المرشح",
+    "عنصر يتمدد بحرارة الزيت",
+    "مفتاح في القمرة",
+    "هواء التبريد"
+   ],
+   "choices_en": [
+    "The pressure difference across the filter's paper",
+    "An element that grows with the oil's heat",
+    "A switch in the cockpit",
+    "The cooling air"
+   ],
+   "answer": 1,
+   "explain_ar": "العنصر مغمور في الزيت: يطول حين يسخن فيغلق الطريق القصير.",
+   "explain_en": "The element stands in the oil: it grows longer as it heats and closes the short way."
+  },
+  {
+   "q_ar": "علق الصمام مفتوحاً والمبرّد نظيف. ماذا يحدث في رحلة عادية؟",
+   "q_en": "The valve is stuck open and the cooler is clean. What happens on a normal flight?",
+   "choices_ar": [
+    "ترتفع حرارة الزيت لأنه لا يصل إلى المبرّد",
+    "تنخفض الحرارة كثيراً",
+    "ينقطع الزيت عن المحرك",
+    "لا يتغير شيء"
+   ],
+   "choices_en": [
+    "The oil temperature rises, because the oil does not reach the cooler",
+    "The temperature falls a lot",
+    "The oil supply to the engine is cut",
+    "Nothing changes"
+   ],
+   "answer": 0,
+   "explain_ar": "الطريق القصير مفتوح والزيت يختار الأسهل، فيدور ساخناً.",
+   "explain_en": "The short way is open and the oil takes the easier way, so it goes round hot."
+  },
+  {
+   "q_ar": "لماذا يوضع مجس حرارة الزيت بعد المبرّد؟",
+   "q_en": "Why is the oil temperature probe placed after the cooler?",
+   "choices_ar": [
+    "لأن المكان هناك أبرد فيعيش المجس أطول",
+    "ليقيس حرارة الهواء",
+    "ليقول لك حرارة الزيت الذاهب إلى المحامل",
+    "ليغلق الصمام"
+   ],
+   "choices_en": [
+    "Because it is cooler there and the probe lives longer",
+    "To measure the temperature of the air",
+    "To tell you the temperature of the oil that goes to the bearings",
+    "To close the valve"
+   ],
+   "answer": 2,
+   "explain_ar": "المهم للمحامل هو الزيت الذي يصل إليها. وأي خلل في التبريد يظهر هناك.",
+   "explain_en": "What matters to the bearings is the oil that reaches them. Any fault in the cooling shows there."
+  },
+  {
+   "q_ar": "حرارة الزيت عالية والمستوى صحيح والمؤشر سليم. ما الذي تفحصه قبل إخراج الصمام؟",
+   "q_en": "The oil temperature is high, the level is right and the indicator is sound. What do you check before taking the valve out?",
+   "choices_ar": [
+    "ترسي مضخة الزيت",
+    "ساعات المرشح فقط",
+    "شمعات الإشعال",
+    "زعانف المبرّد والحواجز والخرطومين"
+   ],
+   "choices_en": [
+    "The gears of the oil pump",
+    "Only the hours on the filter",
+    "The spark plugs",
+    "The cooler's fins, the baffles and the hoses"
+   ],
+   "answer": 3,
+   "explain_ar": "هذه تُرى بالعين ولا تحتاج فكّاً. الصمام يأتي بعدها.",
+   "explain_en": "These can be seen without taking anything apart. The valve comes after them."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, p. 6-9 to 6-10 and Figures 6-11, 6-12 (temperature probe after the cooler, cooler, flow control valve with an element that grows with heat), p. 6-14 (example of a cooler bypass valve on an opposed engine), p. 6-19, Figure 6-30 (high oil temperature)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, p. 7-17 (oil temperature gauge: slow change, causes of a high reading)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, p. 7-20 and 7-21 (oil temperature probe; cold oil and hot oil, cooler on the right rear baffle)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-49 (cold weather operation); Section 7, p. 7-32 (place of the oil temperature sensor), p. 7-34 (bypass valve and cooler); Section 9, Supplement 4, p. S4-4 (winterization kit)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شكل الصمام في الرسم: عنصر مثبت من طرف يدفع قرصاً إلى مقعد.",
+   "reason": "IM p. 7-21 gives only what the valve does. PP p. 6-9 to 6-10 describes an element (bellows) that grows with heat and closes the bypass outlet, on a cooler of another shape. The engine maker's parts catalogue was not opened."
+  },
+  {
+   "claim_ar": "صمام عالق على الطريق القصير يرفع الحرارة والمبرّد نظيف، ويبقى الخرطومان أبرد من العلبة.",
+   "reason": "It follows from the way of the oil in IM p. 7-21; no page opened prints this fault or the comparison of the hoses."
+  },
+  {
+   "claim_ar": "الهواء يعبر المبرّد من جهة الحواجز إلى الخلف.",
+   "reason": "IM p. 7-21 puts the cooler on the right rear baffle; the direction follows from the cooling air held above the engine. To be compared with the maintenance manual."
+  },
+  {
+   "claim_ar": "مثال الكتاب: يبدأ صمام المبرّد بالانغلاق قرب {{fact:oil.cooler_ex_begin}} وينغلق تماماً قرب {{fact:oil.cooler_ex_shut}}.",
+   "reason": "PP p. 6-14, for a dry-sump opposed engine in the handbook. Not values of the 172S."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-27"
+}
